@@ -28,6 +28,11 @@ public:
     // Ends the components with an id below `id`: their input is closed, their demuxer thread is joined, and later data for them is ignored.
     // A service change calls it, as its components are never used again (ids are not reused); without it every change left two threads behind.
     void retireBefore(int id);
+    // Another service: every component so far leaves the output (its demuxer ends, what it had queued is dropped), and the output starts
+    // again (new PSI tables, the timestamps go on) with the components declared and pushed from now on, once a picture and a sound track
+    // are there (as at the start). Component ids may be used again. Without this, a new service's init segment under an id of the old
+    // one would be read with the old track's settings (its picture size and parameter sets), and the picture would break.
+    void newService();
 
     std::string error() const;
     int streamCount() const;           // streams in the output, 0 until the header is written
