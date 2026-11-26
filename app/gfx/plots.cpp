@@ -169,7 +169,7 @@ static double gXLo = 0, gXHi = 0;   // the frequency view the spectrum and the w
 // ---- drag to tune (drag_tune.h): a left press tunes there and the held drag keeps tuning, snapped; Shift or Ctrl: fine steps
 static struct { int plot = -1; bool moved = false, centreDefer = false, touch = false; double lastMhz = NAN, pressMhz = NAN; ImVec2 p0; } gDT;
 static int gDTMenu = -1;
-static struct { ImVec2 mn, sz; int frame = -100; } gSpecRect;   // where the spectrum plot was drawn (--drag-selftest)   // a touch long press let go without moving on this plot: its menu opens (the spectrum's)
+static struct { ImVec2 mn, sz; int frame = -100; } gSpecRect, gWaterfallRect;   // plot positions for --drag-selftest
 bool specDragTunes(const App& a) { return a.specDrag == dragtune::Tune; }
 // the mode's own channel step in Hz (FM, DMR, the user's snap), 0 when the mode has none (the drag then follows the zoom)
 static double modeChannelStepHz(const App& a) {
@@ -1957,7 +1957,8 @@ static void wheelPolicy(App& a, inputmap::Area area, ImVec2 size) {
     // This simple, unmodified-wheel preference takes precedence over the advanced Controls mappings.
     // Modified-wheel shortcuts (Ctrl/Shift/Alt) still follow their existing mappings.
     if (!io.KeyCtrl && !io.KeyShift && !io.KeyAlt && !io.KeySuper) {
-        if (a.specWheelAction == 2) { plt::SetNextWheelAxes(3); return; } // always zoom, including on the VFO
+        // always zoom, including on the VFO; the waterfall zooms frequency only, its rows are time
+        if (a.specWheelAction == 2) { plt::SetNextWheelAxes(area == inputmap::Area::Waterfall ? 1 : 3); return; }
         if (a.specWheelAction == 1) {
             plt::SetNextWheelAxes(0); // never let BeginPlot zoom with a tuning notch
             if (io.MouseWheel == 0) return;
@@ -2490,6 +2491,7 @@ static void waterfallPlot(App& a, ImVec2 size, int extraFlags, bool movingView) 
         sharedLayer(a, false);
         notchLayer(a, false);
         plotMin = plt::GetPlotPos(); plotSize = plt::GetPlotSize();
+        gWaterfallRect = {plotMin, plotSize, ImGui::GetFrameCount()};
         if (look) {
             specLookCursor(a, 1, plotMin, plotSize);
             if (a.specReadout && curLook(a).tooltipBox && plt::IsPlotHovered() && !ImGui::IsMouseDown(0) && a.wf.rows > 0) {
@@ -2779,6 +2781,25 @@ int dragTuneSelfTest(App& a) {
     };
     constexpr int nG = (int)(sizeof gs / sizeof gs[0]);
     if (gi >= nG) {
+        // the "zoom only" wheel setting: a plain wheel over the waterfall zooms the frequency range
+        static int wheelAction = 0;
+        if (gWaterfallRect.frame >= ImGui::GetFrameCount() - 2 && gWaterfallRect.sz.y > 60) {
+            if (t == 1) {
+                wheelAction = a.specWheelAction; a.specWheelAction = 2;
+                lo0 = gXLo; hi0 = gXHi; f0 = a.freqMhz;
+                io.AddMousePosEvent(gWaterfallRect.mn.x + gWaterfallRect.sz.x * 0.5f,
+                                    gWaterfallRect.mn.y + gWaterfallRect.sz.y * 0.5f);
+            }
+            if (t == 3) io.AddMouseWheelEvent(0, 1);
+            if (t == 20) {
+                check(span() < (hi0 - lo0) * 0.98 && a.freqMhz == f0, "waterfall, zoom only: wheel up zoomed in without tuning");
+                hi0 = span();
+                io.AddMouseWheelEvent(0, -1);
+            }
+            if (t < 40) return -1;
+            check(span() > hi0 * 1.02 && a.freqMhz == f0, "waterfall, zoom only: wheel down zoomed out without tuning");
+            a.specWheelAction = wheelAction;
+        }
         a.specDrag = dragtune::Tune;
         printf("drag selftest: %d failed\n", fails);
         return fails;
