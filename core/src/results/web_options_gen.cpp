@@ -615,10 +615,12 @@ static bool set_102(Engine& e, const std::string& n, double v) {
     if (n == "setAudioSubcarrier") { call(r, &Rx<decltype(r)>::setAudioSubcarrier, v); return true; }
     return false;
 }
-static const char kOpt_105[] = R"JSON([{"n":"setThresholdDb","k":"num","l":"Threshold dB","h":"detection level over the background (default 13)","u":"dB","t":"s"},{"n":"setBeaconMhz","k":"num","l":"Beacon Mhz","h":"the transmit frequency for the Doppler scale (default 143.050)","u":"MHz","t":"s"}])JSON";
+static const char kOpt_105[] = R"JSON([{"n":"setThresholdDb","k":"num","l":"Threshold dB","h":"detection level over the background (default 13)","u":"dB","t":"s"},{"n":"setFftSize","k":"int","l":"Fft Size","h":"spectrogram size 1024..8192 (default 2048): finer in frequency or in time","t":"s"},{"n":"setBandwidthHz","k":"num","l":"Bandwidth Hz","h":"analysis bandwidth = work rate after the decimator, 3..48 kHz (default 12 kHz)","u":"Hz","t":"s"},{"n":"setBeaconMhz","k":"num","l":"Beacon Mhz","h":"the transmit frequency for the Doppler scale (default 143.050)","u":"MHz","t":"s"}])JSON";
 static bool set_105(Engine& e, const std::string& n, double v) {
     auto& r = e.mscatter();
     if (n == "setThresholdDb") { call(r, &Rx<decltype(r)>::setThresholdDb, v); return true; }
+    if (n == "setFftSize") { call(r, &Rx<decltype(r)>::setFftSize, v); return true; }
+    if (n == "setBandwidthHz") { call(r, &Rx<decltype(r)>::setBandwidthHz, v); return true; }
     if (n == "setBeaconMhz") { call(r, &Rx<decltype(r)>::setBeaconMhz, v); return true; }
     return false;
 }
