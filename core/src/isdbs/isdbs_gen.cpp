@@ -157,19 +157,24 @@ struct Generator::Impl {
             const float w = (float)(ph - p0);
             const float* r0 = &taps[(size_t)p0 * 2 * (size_t)half];
             const float* r1 = &taps[(size_t)(p0 + 1) * 2 * (size_t)half];
-            float re = 0, im = 0;
-            // output = sum over symbols k of s[k] h(t - k), k from k0 - half + 1 to k0 + half
-            const cf32* sy = &hist[(size_t)(k0 - half + 1 - base)];
-            for (int m = 0; m < 2 * half; m++) {
-                const float h = r0[m] + w * (r1[m] - r0[m]);
-                re += sy[m].real() * h; im += sy[m].imag() * h;
+            // output = sum over symbols k of s[k] h(t - k), k from k0 - half + 1 to k0 + half; the two neighbouring phase rows are summed
+            // separately and blended once (the same linear blend as per tap, with a third of the multiplies), in independent partial sums
+            const float* sy = reinterpret_cast<const float*>(&hist[(size_t)(k0 - half + 1 - base)]);
+            float a0r = 0, a0i = 0, a1r = 0, a1i = 0, b0r = 0, b0i = 0, b1r = 0, b1i = 0;
+            for (int m = 0; m < 2 * half; m += 2) {
+                const float sr0 = sy[2 * m], si0 = sy[2 * m + 1], sr1 = sy[2 * m + 2], si1 = sy[2 * m + 3];
+                a0r += sr0 * r0[m]; a0i += si0 * r0[m]; a1r += sr0 * r1[m]; a1i += si0 * r1[m];
+                b0r += sr1 * r0[m + 1]; b0i += si1 * r0[m + 1]; b1r += sr1 * r1[m + 1]; b1i += si1 * r1[m + 1];
             }
-            std::complex<double> o = std::complex<double>(re, im) * rot;
-            rot *= step;
+            const float d0r = a0r + b0r, d0i = a0i + b0i, d1r = a1r + b1r, d1i = a1i + b1i;
+            const float re = d0r + w * (d1r - d0r), im = d0i + w * (d1i - d0i);
+            // o = (re + i im) * rot, by hand: std::complex<double> operator* goes through the NaN-checking __muldc3 call
+            const double orr = re * rot.real() - im * rot.imag(), oi = re * rot.imag() + im * rot.real();
+            rot = std::complex<double>(rot.real() * step.real() - rot.imag() * step.imag(), rot.real() * step.imag() + rot.imag() * step.real());
             if ((i & 1023) == 1023) rot /= std::abs(rot);
             float nr = 0, ni = 0;
             if (noiseSigma > 0) { nr = nd(rng) * noiseSigma; ni = nd(rng) * noiseSigma; }
-            pending[old + i] = cf32(((float)o.real() + nr) * scale, ((float)o.imag() + ni) * scale);
+            pending[old + i] = cf32(((float)orr + nr) * scale, ((float)oi + ni) * scale);
             t += dt;
         }
         // drop symbols that can no longer be reached
