@@ -68,8 +68,6 @@ struct Generator::Impl {
     uint64_t xs = 0x9E3779B97F4A7C15ull;
     uint32_t nextRnd() { xs ^= xs << 13; xs ^= xs >> 7; xs ^= xs << 17; return (uint32_t)(xs >> 32); }
     float noiseSigma = 0, scale = 1;
-    std::vector<cf32> pending;                          // shaped samples not handed out yet
-    size_t pendPos = 0;
 
     bool second(uint64_t sf) const { return cfg.changeAfterSuper >= 0 && sf >= (uint64_t)cfg.changeAfterSuper; }
     const std::vector<StreamCfg>& streamsAt(uint64_t sf) const { return second(sf) ? cfg.streams2 : cfg.streams; }
@@ -145,11 +143,7 @@ struct Generator::Impl {
         }
     }
 
-    void produce(size_t n) {
-        pending.erase(pending.begin(), pending.begin() + (long)pendPos);
-        pendPos = 0;
-        const size_t old = pending.size();
-        pending.resize(old + n);
+    void produce(cf32* dst, size_t n) {   // straight into the caller's buffer: the cost of a call follows its size
         for (size_t i = 0; i < n; i++) {
             const long long k0 = (long long)std::floor(t);
             ensureSymbols(k0 + half + 2);
@@ -170,7 +164,7 @@ struct Generator::Impl {
             if ((i & 1023) == 1023) rot /= std::abs(rot);
             float nr = 0, ni = 0;
             if (noiseSigma > 0) { const uint32_t u = nextRnd(), v = nextRnd(); nr = noiseTab[u & 0x3FFFF] * noiseSigma; ni = noiseTab[v & 0x3FFFF] * noiseSigma; }
-            pending[old + i] = cf32(((float)orr + nr) * scale, ((float)oi + ni) * scale);
+            dst[i] = cf32(((float)orr + nr) * scale, ((float)oi + ni) * scale);
             t += dt;
         }
         // drop symbols that can no longer be reached
@@ -231,12 +225,9 @@ double Generator::sampleRate() const { return p_->cfg.sampleRate; }
 void Generator::generate(cf32* out, size_t n) {
     Impl& m = *p_;
     if (!m.ok) { std::fill(out, out + n, cf32(0, 0)); return; }
-    size_t done = 0;
-    while (done < n) {
-        if (m.pendPos >= m.pending.size()) m.produce(std::min<size_t>(65536, n - done > 4096 ? n - done : 4096));
-        const size_t take = std::min(n - done, m.pending.size() - m.pendPos);
-        memcpy(out + done, m.pending.data() + m.pendPos, take * sizeof(cf32));
-        m.pendPos += take;
+    for (size_t done = 0; done < n;) {
+        const size_t take = std::min<size_t>(n - done, 8192);
+        m.produce(out + done, take);
         done += take;
     }
 }
