@@ -24,6 +24,16 @@ int main() {
     EQ(announcement("Mode", "FM", Kind::Item), "Mode, FM");
     Words de; de.button = "Schaltfl\xc3\xa4" "che";
     EQ(announcement("Start", "", Kind::Button, false, de), "Start, Schaltfl\xc3\xa4" "che");
+    EQ(idName("##Play"), "Play");
+    EQ(idName("Name###id"), "");
+    EQ(idName("Plain"), "");
+    MessageQueue q; std::string out;
+    q.offer("first"); q.offer("second");
+    CHECK(q.due(10.0, out) && out == "second", "newest waiting message is spoken");
+    q.offer("third");
+    CHECK(!q.due(11.0, out), "no second message within 3 s");
+    CHECK(q.due(13.0, out) && out == "third", "the next one after the gap");
+    CHECK(!q.due(20.0, out), "nothing waiting");
     RateLimit r;
     CHECK(r.allow(10.0, "a", 0.5), "first announcement allowed");
     CHECK(!r.allow(10.2, "b", 0.5), "too soon");

@@ -58,6 +58,25 @@ struct RateLimit {
     }
 };
 
+// The name hidden after "##" ("##Play" -> "Play"), for an item with no visible text. "Name###id" has no hidden name: "".
+inline std::string idName(const std::string& label) {
+    const size_t p = label.find("##");
+    if (p == std::string::npos || label.compare(p, 3, "###") == 0) return std::string();
+    return label.substr(p + 2);
+}
+
+// Decoded messages: the newest one waiting is spoken, at most once per `minGap` seconds; a message that arrives while another waits replaces it.
+struct MessageQueue {
+    std::string pending; double lastT = -1e9;
+    void offer(const std::string& text) { if (!text.empty()) pending = text; }
+    bool due(double now, std::string& out, double minGap = 3.0) {
+        if (pending.empty() || now - lastT < minGap) return false;
+        out = pending; pending.clear(); lastT = now;
+        return true;
+    }
+};
+inline MessageQueue& messageQueue() { static MessageQueue q; return q; }
+
 // Platform speech (a11y_speech.cpp / a11y_speech_cocoa.mm). interrupt: cut off what is being said. Returns false when no speech is available.
 bool speak(const std::string& text, bool interrupt = true);
 

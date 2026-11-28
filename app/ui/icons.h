@@ -6,6 +6,7 @@
 #pragma once
 #include "imgui.h"
 #include "scale.h"
+#include <string>
 #include <cmath>
 
 enum class Ic {
@@ -207,7 +208,7 @@ inline bool iconButton(Ic id, const char* label, ImU32 bg, ImU32 bgHover, ImU32 
     const ImVec2 ts = label[0] ? ImGui::CalcTextSize(label) : ImVec2(0, 0);
     const ImVec2 sz(padX * 2 + s + (label[0] && s > 0 ? 6 : 0) + ts.x * (label[0] ? 1.f : 0.f), ImGui::GetFrameHeight());
     const ImVec2 p = ImGui::GetCursorScreenPos();
-    const bool clicked = ImGui::InvisibleButton("##ib", sz);
+    const bool clicked = ImGui::InvisibleButton((std::string(label) + "##ib").c_str(), sz);   // "Start##ib": the name is for the screen reader (#667)
     ImDrawList* dl = ImGui::GetWindowDrawList();
     if (pal::dev()) {   // flat: an outline and the label, no fill, no icon
         const bool hov = ImGui::IsItemHovered();
@@ -228,7 +229,7 @@ inline bool iconFlat(Ic id, const char* tip, bool active = false) {
     ImGui::PushID(tip);
     const float h = ImGui::GetFrameHeight();
     const ImVec2 p = ImGui::GetCursorScreenPos();
-    const bool clicked = ImGui::InvisibleButton("##if", ImVec2(h, h));
+    const bool clicked = ImGui::InvisibleButton((std::string(tip ? tip : "") + "##if").c_str(), ImVec2(h, h));   // the tip is the name (#667)
     const bool hov = ImGui::IsItemHovered();
     ImDrawList* dl = ImGui::GetWindowDrawList();
     if (hov || active) dl->AddRectFilled(p, ImVec2(p.x + h, p.y + h), active ? pal::remap(IM_COL32(24, 106, 166, 255)) : IM_COL32(46, 56, 68, 255), pal::rnd(5.f));

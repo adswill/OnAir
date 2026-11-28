@@ -115,7 +115,11 @@ double gA11yFreq = -1, gA11yFreqChangedAt = 0, gA11yFreqSpoken = -1;
 static void screenReaderFrame(App& a) {
     const bool on = plat::prefs().getB("screenReader", false);
     ImGuiA11yHook = on ? a11yHook : nullptr;
-    if (!on) { gFocus = A11yFocus(); gSpokenFocus = A11yFocus(); gA11yFamily = -1; return; }
+    // keyboard navigation (Tab, arrows, Space, Enter) and a visible focus ring only while the screen reader support is on
+    ImGuiIO& io = ImGui::GetIO();
+    if (on) io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard; else io.ConfigFlags &= ~ImGuiConfigFlags_NavEnableKeyboard;
+    io.ConfigNavCursorVisibleAlways = on;
+    if (!on) { gFocus = A11yFocus(); gSpokenFocus = A11yFocus(); gA11yFamily = -1; a11y::messageQueue().pending.clear(); return; }
     const double now = ImGui::GetTime();
     // the focus: the hook of the last frame saw the focused item (gFocus.id != 0)
     if (gFocus.id && gFocus.id != gSpokenFocus.id) {
@@ -125,7 +129,9 @@ static void screenReaderFrame(App& a) {
         a11y::Words w;
         w.button = tr("button"); w.checkbox = tr("checkbox"); w.input = tr("edit"); w.tree = tr("group"); w.checked = tr("checked"); w.unchecked = tr("not checked");
         w.expanded = tr("expanded"); w.collapsed = tr("collapsed"); w.unlabelled = tr("unlabelled");
-        a11y::speak(a11y::announcement(gFocus.label, "", k, (f & ((1 << 23) | (1 << 21))) != 0, w), true);
+        std::string name = gFocus.label;
+        if (a11y::visibleLabel(name).empty()) name = a11y::idName(name);   // an icon-only item: its hidden "##" name
+        a11y::speak(a11y::announcement(name, "", k, (f & ((1 << 23) | (1 << 21))) != 0, w), true);
     }
     if (gFocus.id) gSpokenFocus = gFocus;
     gFocus = A11yFocus();
@@ -141,6 +147,9 @@ static void screenReaderFrame(App& a) {
         if (gA11yFreqSpoken >= 0) { char b[64]; std::snprintf(b, sizeof b, "%.4f", gA11yFreq); a11y::speak(std::string(b) + " MHz", true); }
         gA11yFreqSpoken = gA11yFreq;
     }
+    // the newest decoded message, at most one per 3 s (msglog_ui::bar offers them)
+    std::string msg;
+    if (a11y::messageQueue().due(now, msg)) a11y::speak(msg, false);
 }
 
 void settingsFrame(App& a) {
