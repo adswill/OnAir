@@ -16,8 +16,8 @@
 //   36         8-bit only: a float32 scale; the samples are the signed bytes divided by it
 // A packet holds at most 20 000 IQ pairs.
 //
-// Over UDP (the address starts with "udp:") OnAir listens on a port and every datagram is one such packet, whole. ASSUMED: no sender
-// of this was at hand, only the fake one of tests/source/test_iqstream.cpp. A datagram that is not a packet is left out; one sender is
+// Over UDP (the address starts with "udp:") OnAir listens on a port and every datagram is one such packet, whole (seen from a
+// real sender: 2000 pairs of 8-bit samples in datagrams of 4040 bytes, which the network carries in pieces). A datagram that is not a packet is left out; one sender is
 // listened to at a time (another is taken when the first was silent for two seconds); a packet that comes late or twice is left out.
 //
 // What this file does with it, and nothing more:
