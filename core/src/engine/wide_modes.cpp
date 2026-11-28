@@ -127,6 +127,8 @@ template <class Rx, class Tel> struct Bank : BankBase {
 
 struct WideModes::Impl {
     std::function<void(const std::string&)> log;
+    std::mutex codecMu;
+    std::function<std::unique_ptr<codec::SpeechCodec>()> fusionCodec;
     std::map<int, std::unique_ptr<BankBase>> banks;
     WideBank<DmrReceiver, DmrTelemetry>* dmr = nullptr;
     WideBank<M17Receiver, M17Telemetry>* m17 = nullptr;
@@ -171,6 +173,11 @@ struct WideModes::Impl {
         o.audio = [](Rx& r, bool play) { audioSwitch(r, play); };
         o.clear = [](Rx& r) { clearIf(r, 0); };
         return o;
+    }
+    void giveFusionCodec(FusionReceiver& r) {
+        std::function<std::unique_ptr<codec::SpeechCodec>()> f;
+        { std::lock_guard<std::mutex> g(codecMu); f = fusionCodec; }
+        if (f) if (auto c = f()) r.setSpeechCodec(std::move(c));
     }
     // the trunking control channels: no sound, no setSilent
     template <class Rx, class Tel> WideOps<Rx, Tel> dataOps(double outRate) {
@@ -429,6 +436,7 @@ struct WideModes::Impl {
 
         // Yaesu Fusion: the callsigns of every carrier; the sound of the one listened to
         auto fu = baseOps<FusionReceiver, FusionTelemetry>(300000);
+        { auto base = fu.setup; fu.setup = [this, base](FusionReceiver& r) { base(r); giveFusionCodec(r); }; }
         fu.hasLog = [](const FusionTelemetry&) { return false; };
         fu.info = [](const FusionTelemetry& t) { return t.src.empty() ? std::string() : t.src + (t.dest.empty() ? "" : " > " + t.dest); };
         fusion = put(129, fu, &RxTelemetry::fusion);
@@ -555,6 +563,11 @@ void WideModes::setAudioFocus(int standardMode, int carrierId) {
         b->setMuted(true);
         if (chosen) { b->setSelected(carrierId); b->setMuted(false); }
     }
+}
+
+void WideModes::setFusionCodecFactory(std::function<std::unique_ptr<codec::SpeechCodec>()> f) {
+    { std::lock_guard<std::mutex> g(p_->codecMu); p_->fusionCodec = f; }
+    p_->fusion->forEach([this](FusionReceiver& r) { p_->giveFusionCodec(r); });
 }
 
 void WideModes::setVolume(float v) {

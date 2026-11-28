@@ -11,7 +11,9 @@
 #pragma once
 #include "dect2/dsp/carrierfind.h"
 #include "dect2/common/ring.h"
+#include "dect2/codec/speech_codec.h"
 #include <functional>
+#include <mutex>
 #include <memory>
 #include <string>
 #include <vector>
@@ -60,6 +62,8 @@ public:
     void setMuted(bool m);
     // Mute every decoder except the explicitly selected carrier in one mode.
     void setAudioFocus(int standardMode, int carrierId);
+    // Yaesu Fusion: the user's codec plug-in for every carrier receiver (each needs its own decoder state, so a factory; new carriers too)
+    void setFusionCodecFactory(std::function<std::unique_ptr<codec::SpeechCodec>()> f);
     void setVolume(float v);                                // the sound level of the carrier that plays (all carrier receivers, new ones too)
     // The radio's centre frequency: carriers still inside the span after a retune keep running; those that have gone keep their absolute
     // frequency in the logs (any thread)
