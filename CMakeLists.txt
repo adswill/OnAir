@@ -303,6 +303,7 @@ list(APPEND DECT2_MODES pactor)   # PACTOR-I monitor (family 203): core/src/pact
   list(APPEND DECT2_MODES espnow)   # ESP-NOW (family 898, on the Wi-Fi demodulator of core/src/wifi): core/src/espnow, app/espnow, tests/espnow
   list(APPEND DECT2_MODES pskdsp)   # PSK demodulator and analyser (family 202, #282): core/src/pskdsp, app/pskdsp, tests/pskdsp
   list(APPEND DECT2_MODES hfutil)   # HF utility modes (families 430 - 439): core/src/hfutil, app/hfutil, tests/hfutil (docs/HF-UTIL-3.8.md)
+  list(APPEND DECT2_MODES cmmb)   # CMMB, the Chinese mobile multimedia broadcasting channel (family 901, GY/T 220.1-2006): core/src/cmmb, app/cmmb, tests/cmmb
   list(APPEND DECT2_MODES rpr)   # Robust Packet (RPR, family 899), physical layer only: core/src/rpr, app/rpr, tests/rpr (docs/rpr.md)
   list(APPEND DECT2_MODES pactorhf)   # PACTOR-II (family 237), -III (238) and -IV (239), physical layer only: core/src/pactorhf, app/pactorhf, tests/pactorhf (docs/pactorhf.md)
   list(APPEND DECT2_MODES sensors)   # Sub-GHz sensors (family 241, docs/SENSORS-3.7.md): core/src/sensors, app/sensors, tests/sensors; decoders vendored from rtl_433 (third_party/rtl_433)

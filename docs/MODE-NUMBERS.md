@@ -163,6 +163,7 @@ Several branches picked numbers on their own; the later ones were moved (integ-3
 | Passband signal classifier | 894 | 896 | 895 | 894 | feat40-modes2 | 4.0; simulated signals only (docs/PASSBAND-4.0.md) |
 | VLF MSK transmitter monitor | 895 | 897 | 896 | 895 | feat40-modes2 | 4.0; simulated signals only (docs/VLFMSK-4.0.md) |
 | ESP-NOW | 898 | 900 | 899 | 898 | feat41-espnow | 4.1; on the Wi-Fi demodulator (DSSS 1 / 2 Mbit/s, OFDM 6 / 12 Mbit/s), issue #500; 896 / 897 left for the 4.0 signal modes' macro; simulated signals only; numbers may need to move at merge |
+| CMMB | 901 | 903 | 902 | 901 | feat47-625 | 4.7; Chinese mobile TV broadcast channel (GY/T 220.1-2006), based on a patch by xxj737 in #625; kNumFamilies 902, kPollSeqSlots 902; CATS holds 900, so numbers may need to move at merge |
 | Robust Packet (RPR) | 899 | 901 | 900 | 899 | feat41-rpr | 4.1; physical layer only (8 OFDM carriers, bursts, speed level, symbols), the coding is not public: needs a recording and a user test; family 899 is the last of kNumFamilies = 900; numbers may need to move at merge |
 | Kenwood FleetSync | 347 | 349 | 348 | 218 (shared with the channelised voice modes) | feat42-fleetsync | 4.2; ID bursts only (fleet, unit), the rest of the burst is not published |
 | CATS | 900 | 902 | 901 | 900 | feat47-643c | 4.7; balloon packet radio (#643), 9600 bd 2-FSK, LDPC; simulated signals only |
