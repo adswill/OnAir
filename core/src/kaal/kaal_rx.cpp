@@ -561,6 +561,7 @@ struct VoiceRx::Impl {
     std::vector<cd> acq;           // raw 48 kHz samples (DC not removed)
     size_t acqTry = 0;             // index into kAcqTry of the next acquisition attempt
     size_t minTry = 0;             // after a bad short lock the short tries (index < kLongTry) are skipped
+    double phOff = 0;              // keeps the symbol phase continuous when a carrier shift changes the rate (the phase is -rate * symbol index)
     bool probation = false;        // locked on a short buffer: the first words must decode, else the lock is dropped
     uint64_t probBase = 0, probGood = 0, probKeepGood = 0, probKeepBad = 0;
     bool tracking = false;
@@ -615,7 +616,7 @@ struct VoiceRx::Impl {
         tracking = false;
         locked = false;
         xr.clear(); xrBase = 0; mf.clear(); mfBase = 0;
-        ysym.clear(); ytime.clear(); yBase = 0; symNext = 0;
+        ysym.clear(); ytime.clear(); yBase = 0; symNext = 0; phOff = 0;
         pend.clear(); weak = 0;
         aligned = false; alignQ.clear(); blockQ.clear();
         pairKbit = 0; phase = 0; havePending = false; pending.clear();
@@ -832,7 +833,7 @@ struct VoiceRx::Impl {
         // pipeline init
         taps = tp;
         xr.clear(); xrBase = 0; mf.clear(); mfBase = 0;
-        ysym.clear(); ytime.clear(); yBase = 0; symNext = 0;
+        ysym.clear(); ytime.clear(); yBase = 0; symNext = 0; phOff = 0;
         tNext = P.tau0; step = kSps * (1.0 + P.eps);
         // the final sweep remover: with one variant in the buffer the offset shift is known better from the data CFO than from the search
         seed = sd;
@@ -902,7 +903,7 @@ struct VoiceRx::Impl {
             const int64_t i0 = (int64_t)std::floor(tNext);
             if (i0 + 8 >= mfEnd) break;
             cd y = interpAt(mf, mfBase, tNext);
-            const double ph = -P.rate * (double)symNext;
+            const double ph = -P.rate * (double)symNext + phOff;
             const double phw = pymod(ph, 2 * kPi);
             y *= cd(std::cos(phw), std::sin(phw));
             ysym.push_back(y);
@@ -1025,7 +1026,7 @@ struct VoiceRx::Impl {
         for (int i = 0; i < kPreambleLen; i++) {
             const int64_t k = j - yBase + i;
             const double t = ytime[(size_t)k];
-            const double ph = pymod(-P.rate * (double)(j + i), 2 * kPi);
+            const double ph = pymod(-P.rate * (double)(j + i) + phOff, 2 * kPi);
             const cd rot(std::cos(ph), std::sin(ph));
             const cd ref = std::conj(lay.pre[(size_t)i]);
             cp += interpAt(mf, mfBase, t + 0.5) * rot * ref;
@@ -1175,7 +1176,10 @@ void VoiceRx::shiftCarrier(double dHz) {
     Impl& s = *p_;
     if (!s.tracking) return;
     s.P.cfoHz += dHz;
-    s.P.rate += 2 * kPi * dHz / kSym;
+    const double dRate = 2 * kPi * dHz / kSym;
+    s.P.rate += dRate;
+    s.phOff = pymod(s.phOff + dRate * (double)s.symNext, 2 * kPi);   // no phase step at the change: the frames around it keep decoding
+    if (s.probation) { s.probBase = s.st.framesGood + s.st.framesBad; s.probGood = s.st.framesGood; }   // a refine is not a failed lock: judge the first 16 words after it
     s.st.cfoHz = (float)s.P.cfoHz;
     s.sw.shiftCarrier(dHz);
 }
