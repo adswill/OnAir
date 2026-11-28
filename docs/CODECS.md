@@ -362,6 +362,29 @@ OnAir for Android ships no patented codec and downloads none. Libraries you buil
 
 The check is `core/src/codec/codec_import.cpp` (test `codec_import`); the screen is `android/.../ui/settings/CodecsScreen.kt`.
 
+### Android: where the files go, and which build to use
+
+- **Where.** Import every file in the app: **Settings > Codecs > Import .so or .zip**, pick the file (or the zip) and say yes. The app copies it into its own private folder (`files/codecs`) by itself. Do **not** copy files by hand to `/storage/emulated/0/Android/data/...` or to Downloads: Android does not run code from shared storage, and OnAir does not look there.
+- **Android builds only.** The phone needs libraries built for **Android (bionic) and `arm64-v8a`**, for example with the Android NDK. A `.so` taken from a desktop Linux package or a Linux `aarch64` build (it needs `libc.so.6` or `ld-linux-aarch64.so.1`) cannot be loaded on Android. OnAir tells you at import: "This file is built for desktop Linux, not Android. Use the Android build of <codec>."
+- **"Installed" means it loads.** After the copy OnAir loads the file once (`dlopen`, then closes it again). If Android refuses it, the file is deleted again and the reason Android gives is shown. The Codecs screen and the receiver use the same test, so a codec listed as **Installed** is one the receiver can use. A file that is in the folder but cannot be loaded is shown as "cannot be used" with the reason, with a **Remove** button.
+- **The receiver names the missing file.** A voice panel that says "Voice decoder: not installed (silent)" lists the file names it looks for (`libmbe.so`, `libmbe-neo.so`, or an `onair-codec-<id>.so` plug-in). Codecs are never bundled, and this page links to no ready-made binaries.
+
+Which part you need (the voice codecs are patented; you build or obtain them yourself):
+
+| Mode | Plug-in `onair-codec-<id>` | Decoder library | Desktop (Windows, macOS, Linux) | Android |
+|---|---|---|---|---|
+| DMR, NXDN, dPMR (AMBE+2) | `ambe2` (optional) | `mbelib` or `mbelib-neo` | the decoder library alone is enough (`libmbe`); a plug-in `ambe2` alone is enough too. A plug-in built around mbelib also needs that mbelib next to it: if either part is missing the mode says "codec not installed" | the same files, built for Android: `libmbe.so` / `libmbe-neo.so`, or `onair-codec-ambe2.so` (plus the mbelib it was built around, when it does not contain it) |
+| D-STAR (AMBE) | `ambe` (optional) | `mbelib` or `mbelib-neo` | as above | as above, `onair-codec-ambe.so` |
+| P25 phase 1 (IMBE) | `imbe` (optional) | `mbelib` or `mbelib-neo` | as above | as above, `onair-codec-imbe.so` |
+| TETRA voice | `tetra` (required) | whatever your plug-in is built around (for example mbelib-neo) | plug-in **and** that library | `onair-codec-tetra.so` **and** that library (if the plug-in does not contain it), both for arm64-v8a |
+| TETRAPOL, Yaesu Fusion, Inmarsat Aero, Iridium | `tetrapol`, `ysf`, `aeroambe`, `iridium` (required) | whatever the plug-in is built around | plug-in **and** its library | the same two, built for Android |
+| HD Radio sound | none | patched FAAD2 `libfaad_hdc` | the library | `libfaad_hdc.so` |
+| CDR sound | none | DRA+ add-on `libonair_dra` | the library | `libonair_dra.so` |
+| MP3 recording, xHE-AAC | none | `libmp3lame`, `libfdk-aac` (optional) | the library | `libmp3lame.so`, `libfdk-aac.so` (Android also has its own xHE-AAC decoder) |
+| FreeDV, M17 | none | `libcodec2` | the library | `libcodec2.so` |
+
+"Plug-in" and "decoder library" are two different files: when a mode needs both and one is missing, the mode says the codec is not installed even though the other file is there. On Android, both must be Android builds, and each one must show as **Installed** on **Settings > Codecs**.
+
 ## AVS+, AVS2, AVS3 and DRA (DTMB television in China)
 
 DTMB channels in China send their pictures as AVS+ (stream type 0x42; some as AVS2, 0xD2, or AVS3, 0xD4) and some send their sound as

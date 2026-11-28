@@ -7,6 +7,7 @@
 #include <cstdio>
 #include <cstring>
 #include <string>
+#include <vector>
 
 using namespace dect2::codec;
 
@@ -25,6 +26,30 @@ static std::string elf(int cls, int data, int type, int machine, size_t size = 6
 static ImportCheck chk(const std::string& name, const std::string& bytes) {
     return checkCodecImport(name, reinterpret_cast<const unsigned char*>(bytes.data()), bytes.size());
 }
+
+// A minimal ELF64 shared library with one PT_LOAD (the whole file, vaddr = file offset), an optional PT_INTERP and a PT_DYNAMIC listing DT_NEEDED names.
+static void put(std::string& b, size_t off, unsigned long long v, int n) { for (int i = 0; i < n; ++i) b[off + i] = (char)((v >> (8 * i)) & 255); }
+static std::string elfWithDeps(const std::string& interp, const std::vector<std::string>& needed, int machine = 183) {
+    std::string strtab(1, '\0');
+    std::vector<size_t> offs;
+    for (const auto& n : needed) { offs.push_back(strtab.size()); strtab += n; strtab += '\0'; }
+    const size_t phnum = interp.empty() ? 2 : 3, phoff = 64, phend = phoff + 56 * phnum;
+    const size_t interpOff = phend, strOff = interpOff + (interp.empty() ? 0 : interp.size() + 1), dynOff = (strOff + strtab.size() + 7) & ~size_t(7);
+    const size_t dynSize = 16 * (needed.size() + 2), total = dynOff + dynSize;
+    std::string b = elf(2, 1, 3, machine, total);
+    put(b, 32, phoff, 8); put(b, 54, 56, 2); put(b, 56, phnum, 2);
+    size_t ph = phoff;
+    auto phdr = [&](unsigned type, size_t off, size_t size) { put(b, ph, type, 4); put(b, ph + 8, off, 8); put(b, ph + 16, off, 8); put(b, ph + 32, size, 8); ph += 56; };
+    phdr(1, 0, total);
+    if (!interp.empty()) { phdr(3, interpOff, interp.size() + 1); b.replace(interpOff, interp.size(), interp); }
+    phdr(2, dynOff, dynSize);
+    b.replace(strOff, strtab.size(), strtab);
+    size_t d = dynOff;
+    for (size_t o : offs) { put(b, d, 1, 8); put(b, d + 8, o, 8); d += 16; }
+    put(b, d, 5, 8); put(b, d + 8, strOff, 8);   // DT_STRTAB (the rest stays DT_NULL)
+    return b;
+}
+static ElfDeps deps(const std::string& s) { return elfDeps(reinterpret_cast<const unsigned char*>(s.data()), s.size()); }
 
 int main() {
     const std::string arm64 = elf(2, 1, 3, 183);
@@ -70,6 +95,42 @@ int main() {
     CHECK(!chk("libmbe.so", x64).ok);
     CHECK(!chk("libmbe.so", elf(2, 1, 3, 183, 8)).ok);
     CHECK(chk("libmbe.so", x64).problem.find("x86_64") != std::string::npos);
+
+    // ELF dependencies: an Android library names libc.so / libm.so, a desktop Linux one libc.so.6 / ld-linux
+    {
+        const std::string droid = elfWithDeps("", {"libc.so", "libm.so", "libdl.so", "liblog.so"});
+        const ElfDeps d = deps(droid);
+        CHECK(d.ok && d.interp.empty() && d.needed.size() == 4 && d.needed[0] == "libc.so" && d.needed[3] == "liblog.so");
+        CHECK(desktopLinuxProblem(d, "libmbe.so").empty());
+        CHECK(chk("libmbe.so", droid).ok);
+        const std::string glibc = elfWithDeps("/lib/ld-linux-aarch64.so.1", {"libm.so.6", "libc.so.6"});
+        const ElfDeps g = deps(glibc);
+        CHECK(g.ok && g.interp == "/lib/ld-linux-aarch64.so.1" && g.needed.size() == 2 && g.needed[1] == "libc.so.6");
+        const std::string msg = desktopLinuxProblem(g, "libmbe.so");
+        CHECK(msg == "This file is built for desktop Linux, not Android. Use the Android build of libmbe.so.");
+        CHECK(!desktopLinuxProblem(deps(elfWithDeps("", {"libc.so.6"})), "x").empty());                      // needed alone is enough
+        CHECK(!desktopLinuxProblem(deps(elfWithDeps("/lib/ld-linux-aarch64.so.1", {"libc.so"})), "x").empty());  // interpreter alone is enough
+        CHECK(!desktopLinuxProblem(deps(elfWithDeps("", {"libpthread.so.0"})), "x").empty());
+        CHECK(!deps(std::string("not an elf at all, just text........................................................")).ok);
+        CHECK(!deps(arm64).ok || deps(arm64).needed.empty());                                                // header only: nothing to list
+        CHECK(!deps(glibc.substr(0, 100)).ok || deps(glibc.substr(0, 100)).needed.empty());                  // truncated: no crash
+        // the whole check on a file on disk (no dlopen): the glibc file is refused with the plain reason, the Android-looking one passes
+        const char* tmp = "test_codec_import_tmp.so";
+        auto write = [&](const std::string& b) { FILE* f = std::fopen(tmp, "wb"); if (f) { std::fwrite(b.data(), 1, b.size(), f); std::fclose(f); } };
+        write(glibc);
+        FileCheck fc = checkCodecFile("libmbe.so", tmp, false);
+        CHECK(!fc.ok && fc.problem == msg);
+        write(droid);
+        fc = checkCodecFile("libmbe.so", tmp, false);
+        CHECK(fc.ok && fc.id == "mbe" && fc.abi == "arm64-v8a");
+        write(elfWithDeps("", {"libc.so"}, 62));
+        fc = checkCodecFile("libmbe.so", tmp, false);
+        CHECK(!fc.ok && fc.problem.find("x86_64") != std::string::npos);
+        std::remove(tmp);
+        fc = checkCodecFile("libmbe.so", "does-not-exist.so", true);
+        CHECK(!fc.ok && !fc.problem.empty());
+        CHECK(!checkCodecFile("libevil.so", "does-not-exist.so", false).ok);
+    }
 
     // the list shown in Settings > Codecs: every codec, no radio driver
     const std::vector<ImportableCodec> list = importableCodecs();

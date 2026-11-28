@@ -20,12 +20,13 @@ import java.util.zip.ZipInputStream
  */
 
 /** One importable codec as the core lists it, with the file installed in the app's folder (empty when none). */
-data class CodecEntry(val id: String, val name: String, val usedFor: String, val files: String, val source: String, val installedFile: String, val abi: String) {
+data class CodecEntry(val id: String, val name: String, val usedFor: String, val files: String, val source: String, val installedFile: String, val abi: String,
+                      val problem: String = "", val unusableFile: String = "") {
     val installed get() = installedFile.isNotEmpty()
     companion object {
         fun parseList(s: String): List<CodecEntry> = s.lines().filter { it.isNotBlank() }.mapNotNull { line ->
             val p = line.split('\t')
-            if (p.size < 5) null else CodecEntry(p[0], p[1], p[2], p[3], p[4], p.getOrElse(5) { "" }, p.getOrElse(6) { "" })
+            if (p.size < 5) null else CodecEntry(p[0], p[1], p[2], p[3], p[4], p.getOrElse(5) { "" }, p.getOrElse(6) { "" }, p.getOrElse(7) { "" }, p.getOrElse(8) { "" })
         }
     }
 }
@@ -87,7 +88,7 @@ object CodecImport {
         val pending = ArrayList<PendingCodec>()
         val refused = ArrayList<Pair<String, String>>()
         fun consider(file: String, temp: File) {
-            val c = CodecCheck.parse(OnAirNative.nativeCodecCheck(file, temp.absolutePath))
+            val c = CodecCheck.parse(OnAirNative.nativeCodecCheck(file, temp.absolutePath, false))
             if (c.ok) pending += PendingCodec(file, c.id, c.name, c.usedFor, c.abi, temp.length(), sha256(temp), temp.absolutePath)
             else { refused += file to c.problem; temp.delete() }
         }
@@ -118,10 +119,17 @@ object CodecImport {
         return CodecImportState(pending, refused)
     }
 
-    /** Moves the waiting files into the codecs folder (the old file of the same name is replaced). Returns the names installed. */
-    fun install(ctx: Context, pending: List<PendingCodec>): List<String> {
+    /** What [install] did: the names that loaded, and the files that were refused after the copy (name to the reason). */
+    data class InstallResult(val installed: List<String>, val failed: List<Pair<String, String>>)
+
+    /**
+     * Moves the waiting files into the codecs folder (the old file of the same name is replaced), then loads each one (dlopen, then dlclose): a file
+     * Android cannot load is deleted again and reported with the loader's reason, so "Installed" always means "loads".
+     */
+    fun install(ctx: Context, pending: List<PendingCodec>): InstallResult {
         val dest = codecDir(ctx).apply { mkdirs() }
         val done = ArrayList<String>()
+        val failed = ArrayList<Pair<String, String>>()
         for (p in pending) {
             val src = File(p.temp)
             val to = File(dest, p.file)
@@ -133,10 +141,12 @@ object CodecImport {
             if (to.exists()) { to.setWritable(true); to.delete() }
             check(part.renameTo(to)) { "the file could not be stored" }
             src.delete()
-            done += p.file
+            val c = CodecCheck.parse(OnAirNative.nativeCodecCheck(p.file, to.absolutePath, true))
+            if (c.ok) done += p.file
+            else { to.setWritable(true); to.delete(); failed += p.file to c.problem }
         }
         stageDir(ctx).deleteRecursively()
-        return done
+        return InstallResult(done, failed)
     }
 
     fun discard(ctx: Context) { stageDir(ctx).deleteRecursively() }

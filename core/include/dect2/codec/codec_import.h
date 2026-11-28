@@ -22,6 +22,27 @@ struct ElfInfo {
 // Checks the first bytes (at least 20 are needed) of a file.
 ElfInfo elfCheck(const unsigned char* data, size_t size);
 
+// What a 64-bit little-endian ELF file asks of the system: the program interpreter (PT_INTERP) and the libraries it needs (DT_NEEDED).
+// Works on the whole file (or at least up to the end of its dynamic section); ok is false when the bytes are not such an ELF.
+struct ElfDeps {
+    bool ok = false;
+    std::string interp;                  // "/lib/ld-linux-aarch64.so.1" or "" (an Android library has none)
+    std::vector<std::string> needed;     // "libc.so", "libm.so", "libc.so.6" ...
+};
+ElfDeps elfDeps(const unsigned char* data, size_t size);
+// Plain-words reason when the file is built for desktop Linux (glibc: libc.so.6, ld-linux..., libpthread.so.0 ...), "" when it is not.
+// `codecName` is the codec shown in the message ("libmbe.so").
+std::string desktopLinuxProblem(const ElfDeps& d, const std::string& codecName);
+
+struct FileCheck {
+    bool ok = false;                     // the file is usable: a valid name, an arm64-v8a ELF for Android, and (when tryLoad) it loaded
+    std::string id, name, usedFor, abi;
+    std::string problem;                 // plain words when !ok (dlerror() text when the loader refused it)
+};
+// The whole check of a library file on disk: name list, ELF/ABI, glibc dependencies and, when `tryLoad`, dlopen(RTLD_NOW) followed by dlclose.
+// This is the one definition of "usable" the Codecs screen uses. (dlopen runs the library's initialisers: call it only for the app's own codecs folder.)
+FileCheck checkCodecFile(const std::string& fileName, const std::string& path, bool tryLoad);
+
 struct ImportCheck {
     bool ok = false;
     std::string id;            // "dra", "mbe", "codecplugins" ... (the optional_libs.cpp ids)

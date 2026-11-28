@@ -44,6 +44,7 @@
     <string name="atv_honesty">This is the picture OnAir\'s own analogue receiver makes, the same as on the desktop; the sound comes from the receiver too. No codec is involved. A wide analogue channel is heavy for a phone: expect it to get warm and, on slower phones, not keep up.</string>
     <string name="codecs_title">Codecs</string>
     <string name="codecs_intro">OnAir includes no patented codecs and downloads nothing. Build or get a library yourself, copy it to the phone and import it here. It is stored in OnAir\'s own folder.</string>
+    <string name="codecs_unusable">The file %1$s is in the codecs folder but cannot be used: %2$s</string>
     <string name="codecs_installed">Installed</string>
     <string name="codecs_not_installed">Not installed</string>
     <string name="codecs_needed_for">Needed for: %1$s</string>

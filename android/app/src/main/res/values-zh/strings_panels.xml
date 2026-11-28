@@ -44,6 +44,7 @@
     <string name="atv_honesty">这是 OnAir 自己的模拟接收机生成的图像，与桌面版相同；声音同样来自接收机。不涉及编解码器。宽带模拟频道对手机负担很重：预计会发热，较慢的手机可能跟不上。</string>
     <string name="codecs_title">编解码器</string>
     <string name="codecs_intro">OnAir 不包含任何受专利保护的编解码器，也不会下载任何内容。请自行构建或获取库文件，复制到手机后在此导入。文件存放在 OnAir 自己的文件夹中。</string>
+    <string name="codecs_unusable">文件 %1$s 在编解码器文件夹中，但无法使用：%2$s</string>
     <string name="codecs_installed">已安装</string>
     <string name="codecs_not_installed">未安装</string>
     <string name="codecs_needed_for">用于：%1$s</string>

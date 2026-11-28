@@ -98,6 +98,10 @@ private fun CodecRow(c: CodecEntry, vm: ReceiverViewModel) {
         )
         Label(stringResource(R.string.codecs_needed_for, c.usedFor), size = 12)
         if (c.installed) Label(stringResource(R.string.codecs_file_abi, c.installedFile, c.abi), size = 11)
+        if (!c.installed && c.unusableFile.isNotEmpty()) {
+            Label(stringResource(R.string.codecs_unusable, c.unusableFile, c.problem), size = 12, color = p.warn)
+            PanelButton(stringResource(R.string.codecs_remove)) { vm.removeCodecFile(c.unusableFile) }
+        }
         Label(stringResource(R.string.codecs_names, c.files), size = 11)
         Label(stringResource(R.string.codecs_where, c.source), size = 11)
         if (c.installed) {

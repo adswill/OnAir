@@ -520,9 +520,9 @@ class ReceiverRepository(private val ctx: Context, private val store: SettingsSt
         val pending = _codecImport.value.pending
         scope.launch(Dispatchers.IO) {
             try {
-                val done = CodecImport.install(ctx, pending)
-                AppLog.i("app", "codec libraries installed: ${done.joinToString()}")
-                _codecImport.value = CodecImportState(message = done.joinToString())
+                val r = CodecImport.install(ctx, pending)
+                AppLog.i("app", "codec libraries installed: ${r.installed.joinToString()}; refused after the copy: ${r.failed.joinToString { it.first + ": " + it.second }}")
+                _codecImport.value = CodecImportState(refused = r.failed, message = r.installed.joinToString())
                 refreshCodecs()
                 refreshCodecList()
             } catch (e: Exception) {
