@@ -90,6 +90,8 @@ private fun ResultsBody(vm: ReceiverViewModel, settings: Settings, t: Telemetry)
                 }
             }
         }
+        // Discord request: the decoded lists (e.g. ISM / IoT devices) can be emptied, as on the desktop
+        if (t.tables.isNotEmpty()) Text(stringResource(R.string.results_clear), Modifier.clickable { vm.clearResults() }.padding(vertical = 6.dp, horizontal = 4.dp), fontWeight = FontWeight.Bold)
         if (mapTabs.isNotEmpty() && land) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             PositionMap(mapTabs, sel, { sel = it }, settings.mapConsent, vm::setMapConsent, Modifier.weight(1f).height(300.dp))
             Column(Modifier.weight(1f)) { for (tab in t.tables) ResultTableView(tab, sel) { sel = it } }
