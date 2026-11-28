@@ -24,6 +24,7 @@
 #include <mutex>
 #include <string>
 #include <thread>
+#include <vector>
 
 namespace dect2::cmmb {
 
@@ -76,8 +77,12 @@ double slotMer(const cf32* carriers, Modulation mod) {
     const QamPoint* pts = constellation(mod);
     const int npts = constellationSize(mod);
     if (!pts || npts < 1) return 0;
-    double acc = 0;
-    int n = 0;
+    // The squared decision errors of every 16th data carrier. Their mean is not the noise: a few
+    // carriers (the edges of the band, the ones next to the hole, a deep fade) are divided by a channel
+    // estimate that is almost nothing and come out far off, and one of them outweighs a thousand good
+    // ones. The median does not care, and for noise the median of the squared error is ln 2 of its mean.
+    static thread_local std::vector<float> errs;
+    errs.clear();
     int p = 0;
     for (int s = 0; s < g.symbols && p < g.payloadCarriers; s++) {
         const cf32* c = carriers + (size_t)s * (size_t)g.validCarriers;
@@ -91,14 +96,15 @@ double slotMer(const cf32* carriers, Modulation mod) {
                     const float d = dr * dr + di * di;
                     if (d < best) best = d;
                 }
-                acc += best;
-                n++;
+                errs.push_back(best);
             }
             if (data) p++;
         }
     }
-    if (!n) return 0;
-    return 10.0 * std::log10(1.0 / std::max(acc / (double)n, 1e-12));
+    if (errs.empty()) return 0;
+    std::nth_element(errs.begin(), errs.begin() + (long)(errs.size() / 2), errs.end());
+    const double mean = (double)errs[errs.size() / 2] / 0.6931471805599453;
+    return 10.0 * std::log10(1.0 / std::max(mean, 1e-12));
 }
 
 
@@ -311,20 +317,6 @@ void CmmbReceiver::feed(const cf32* x, size_t n) {
                 // C/N and MER from equalised data (same decision error). Pilot slotNoiseVariance is
                 // channel spread across the band — the chain refuses it for soft bits for that reason.
                 s.merDb = slotMer(carriers, s.cfg.mod);
-                if (s.slots < 3) {   // DIAG-TEMP
-                    for (int sy : {0, 1, 2, 10, 26, 52}) {   // DIAG-TEMP
-                        double mg = 0, er = 0, er1 = 0, er2 = 0; int n = 0, n1 = 0, n2 = 0;   // DIAG-TEMP
-                        const cf32* c = carriers + (size_t)sy * (size_t)geometry().validCarriers;   // DIAG-TEMP
-                        for (int i = 0; i < geometry().validCarriers; i++) {   // DIAG-TEMP
-                            if (!isDataCarrier(sy, i)) continue;   // DIAG-TEMP
-                            const double a = std::abs(c[i]);   // DIAG-TEMP
-                            const double e = std::hypot(std::fabs(c[i].real()) - 0.70710678, std::fabs(c[i].imag()) - 0.70710678);   // DIAG-TEMP
-                            mg += a; er += e; n++;   // DIAG-TEMP
-                            if (i < geometry().validCarriers / 2) { er1 += e; n1++; } else { er2 += e; n2++; }   // DIAG-TEMP
-                        }   // DIAG-TEMP
-                        fprintf(stderr, "DIAG-TEMP slot %d sym %d n %d |v| %.3f err %.3f lo %.3f hi %.3f\n", (int)s.slots, sy, n, n ? mg / n : 0, n ? er / n : 0, n1 ? er1 / n1 : 0, n2 ? er2 / n2 : 0);   // DIAG-TEMP
-                    }   // DIAG-TEMP
-                }   // DIAG-TEMP
                 s.snrDb = s.merDb;
                 fillCells(carriers, s.tel.cells);
                 s.slots++;
