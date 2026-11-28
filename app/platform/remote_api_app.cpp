@@ -488,6 +488,8 @@ struct State {
     RigAdapter rig{host};
     RigctlServer rigSrv{rig};
     RigctlConfig rigCfg;
+    CatSerialServer catSrv{rig};   // the TS-2000 CAT on a serial port, for OmniRig (off by default)
+    CatSerialConfig catCfg;
     UdpOut udp;
     UdpOutConfig udpCfg;
     // AI assistant (MCP, docs/MCP.md): its own listener on its own port, off by default; the transmit tools only while the user ticks the separate TX box (never remembered)
@@ -525,6 +527,7 @@ void applyAll() {
     s.srv.configure(s.cfg);
     s.rigCfg.token = s.cfg.token;   // rigctl uses the API token for "\auth"
     s.rigSrv.configure(s.rigCfg);
+    s.catSrv.configure(s.catCfg);
     s.udp.configure(s.udpCfg);
     applyStreamer();
 }
@@ -566,12 +569,13 @@ void remoteApiLoadPrefs(App& a) {
     c.ratePerSec = 20; c.rateBurst = 40;
     if (!apipol::tokenUsable(c.token)) { c.token = remoteApiNewToken(); d.setS("apiToken", c.token); }   // stored in the preferences only; never logged
     s.rigCfg.on = d.getB("rigctlOn", false); s.rigCfg.port = (int)d.getI("rigctlPort", 4532); s.rigCfg.allowLan = d.getI("rigctlLan", 0) != 0; s.rigCfg.token = c.token;
+    s.catCfg.on = d.getB("catOn", false); s.catCfg.port = d.getS("catPort", ""); s.catCfg.baud = (int)d.getI("catBaud", 57600);
     s.udpCfg.on = d.getB("udpOn", false); s.udpCfg.host = d.getS("udpHost", "255.255.255.255"); s.udpCfg.port = (int)d.getI("udpPort", 0);
     s.mcp.on = d.getB("mcpOn", false); s.mcp.port = (int)d.getI("mcpPort", 8766); s.mcp.lan = d.getI("mcpLan", 0) != 0; s.mcp.token = d.getS("mcpToken", "");
     s.mcp.localAuth = d.getB("mcpLocalAuth", false);   // the transmit switch is not remembered: it is off at every start
     if (!apipol::tokenUsable(s.mcp.token)) { s.mcp.token = remoteApiNewToken(); d.setS("mcpToken", s.mcp.token); }
     if (gDevMcp) s.mcp.on = true;
-    if (c.on || s.rigCfg.on || s.udpCfg.on) applyAll();
+    if (c.on || s.rigCfg.on || s.catCfg.on || s.udpCfg.on) applyAll();
     if (s.mcp.on) mcpApply(a);
 }
 
@@ -582,6 +586,7 @@ void remoteApiSavePrefs(const App& a) {
     const RemoteApiConfig& c = s.cfg;
     d.setB("apiOn", c.on); d.setI("apiPort", c.port); d.setI("apiLan", c.lan ? 1 : 0); d.setS("apiToken", c.token); d.setB("apiLocalAuth", c.requireTokenLocal);
     d.setB("rigctlOn", s.rigCfg.on); d.setI("rigctlPort", s.rigCfg.port); d.setI("rigctlLan", s.rigCfg.allowLan ? 1 : 0);
+    d.setB("catOn", s.catCfg.on); d.setS("catPort", s.catCfg.port); d.setI("catBaud", s.catCfg.baud);
     d.setB("udpOn", s.udpCfg.on); d.setS("udpHost", s.udpCfg.host); d.setI("udpPort", s.udpCfg.port);
     d.setB("mcpOn", s.mcp.on); d.setI("mcpPort", s.mcp.port); d.setI("mcpLan", s.mcp.lan ? 1 : 0); d.setS("mcpToken", s.mcp.token); d.setB("mcpLocalAuth", s.mcp.localAuth);
 }
@@ -655,6 +660,29 @@ void remoteApiSection(App& a) {
     ch2 |= ImGui::IsItemDeactivatedAfterEdit();
     ch2 |= ImGui::Checkbox(tr("rigctl: let other computers connect (changes need \\auth <token> first)"), &s.rigCfg.allowLan);
     if (s.rigCfg.on && !s.rigSrv.error().empty()) ImGui::TextColored(pal::badRed(), "%s", s.rigSrv.error().c_str());
+    ch2 |= ImGui::Checkbox(tr("CAT on a serial port (Kenwood TS-2000, for OmniRig)"), &s.catCfg.on);
+    ImGui::SameLine();
+    char cb[64];
+    snprintf(cb, sizeof cb, "%s", s.catCfg.port.c_str());
+    ImGui::SetNextItemWidth(110 * gUi);
+    if (ImGui::InputText(tr("CAT port"), cb, sizeof cb)) s.catCfg.port = cb;
+    ch2 |= ImGui::IsItemDeactivatedAfterEdit();
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("COM8, /dev/ttyUSB0 or a pty. Pair it with a virtual COM port (com0com, VSPE) and set OmniRig's rig type to Kenwood TS-2000 on the other end."));
+    ImGui::SameLine();
+    ImGui::SetNextItemWidth(90 * gUi);
+    static const int kCatBauds[] = {9600, 19200, 38400, 57600, 115200};
+    char bl[16];
+    snprintf(bl, sizeof bl, "%d", s.catCfg.baud);
+    if (ImGui::BeginCombo(tr("CAT baud"), bl)) {
+        for (int b : kCatBauds) {
+            char t[16];
+            snprintf(t, sizeof t, "%d", b);
+            if (ImGui::Selectable(t, b == s.catCfg.baud)) { s.catCfg.baud = b; ch2 = true; }
+        }
+        ImGui::EndCombo();
+    }
+    if (s.catCfg.on && !s.catSrv.error().empty()) ImGui::TextColored(pal::badRed(), "%s", s.catSrv.error().c_str());
+    else if (s.catCfg.on && s.catSrv.open()) ImGui::TextColored(pal::okGreen(), "%s", tr("CAT port open"));
     ch2 |= ImGui::Checkbox(tr("Send decoded messages as UDP JSON lines (network only, no file; use View > Integrations > Save messages for files)"), &s.udpCfg.on);
     char hb[32];
     snprintf(hb, sizeof hb, "%s", s.udpCfg.host.c_str());
@@ -668,7 +696,7 @@ void remoteApiSection(App& a) {
     s.udpCfg.port = std::max(0, std::min(65535, up));
     ch2 |= ImGui::IsItemDeactivatedAfterEdit();
     if (s.udpCfg.on && !s.udp.error().empty()) ImGui::TextColored(pal::badRed(), "%s", s.udp.error().c_str());
-    if (ch || ch2) { s.srv.configure(c); s.rigCfg.token = c.token; s.rigSrv.configure(s.rigCfg); s.udp.configure(s.udpCfg); applyStreamer(); remoteApiSavePrefs(a); savePrefs(a); }
+    if (ch || ch2) { s.srv.configure(c); s.rigCfg.token = c.token; s.rigSrv.configure(s.rigCfg); s.catSrv.configure(s.catCfg); s.udp.configure(s.udpCfg); applyStreamer(); remoteApiSavePrefs(a); savePrefs(a); }
 }
 
 // ---- AI assistant (MCP): Data feeds window, under the remote control API. Off by default; every action the AI takes is listed.
