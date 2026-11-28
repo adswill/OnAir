@@ -391,6 +391,29 @@ Drift kalmanDrift(const std::vector<Fix>& f, size_t i0, double windowS, double g
     return d;
 }
 
+Rates smoothedRates(const std::vector<Fix>& f, size_t i0, double windowS) {
+    Rates r;
+    if (f.size() < 3 || i0 + 3 > f.size()) return r;
+    const Fix& L = f.back();
+    size_t a = f.size() - 1;
+    while (a > i0 && (L.t - f[a - 1].t <= std::max(0.0, windowS) || f.size() - a < 3)) a--;
+    const size_t n = f.size() - a;
+    if (n < 3) return r;
+    double tm = 0;
+    for (size_t i = a; i < f.size(); i++) tm += f[i].t;
+    tm /= (double)n;
+    double stt = 0, ste = 0, stn = 0, stz = 0, me = 0, mn = 0, mz = 0;
+    for (size_t i = a; i < f.size(); i++) { me += eastM(f[i].lon, L.lon, L.lat); mn += northM(f[i].lat, L.lat); mz += f[i].alt; }
+    me /= (double)n; mn /= (double)n; mz /= (double)n;
+    for (size_t i = a; i < f.size(); i++) {
+        const double t = f[i].t - tm;
+        stt += t * t; ste += t * (eastM(f[i].lon, L.lon, L.lat) - me); stn += t * (northM(f[i].lat, L.lat) - mn); stz += t * (f[i].alt - mz);
+    }
+    if (stt <= 0) return r;
+    r.ok = true; r.ve = ste / stt; r.vn = stn / stt; r.vz = stz / stt; r.n = (int)n; r.spanS = L.t - f[a].t;
+    return r;
+}
+
 }  // namespace sondepred
 
 // ---- the tracker ------------------------------------------------------------------------------------------------------------------
@@ -420,6 +443,10 @@ void SondeLandTracker::addFix(double t, double lat, double lon, double alt, doub
 void SondeLandTracker::seed(const std::vector<SondeTrackPoint>& tr) {
     if (!f_.empty()) return;
     for (size_t i = 0; i < tr.size(); i++) addFix(tr[i].unixT ? (double)tr[i].unixT : (double)i, tr[i].lat, tr[i].lon, tr[i].altM, tr[i].tempC);
+}
+
+Rates SondeLandTracker::smoothedRates(double windowS) const {
+    return sondepred::smoothedRates(f_, descending() ? burstIndex() + 1 : 0, windowS);
 }
 
 size_t SondeLandTracker::burstIndex() const {
@@ -560,10 +587,12 @@ SondePrediction SondeLandTracker::predict(const SondePredictOpts& o, const Sonde
     // start from the newest fix itself: GPS is good to a few metres, a filtered position lags when the drift turns
     const double t0 = last.t;
     // descent rate
+    const Rates rt = sondepred::smoothedRates(f_, desc ? top + 1 : 0, o.rateWindowS);   // averaged over the window, not point to point
     DescentFit fit;
     if (desc && o.useFit) fit = fitDescent(f_, top, atm, approach ? std::max(60.0, std::min(o.descentTauS, 4 * o.approachWindowS)) : o.descentTauS);
     double K = o.defaultSeaLevelDescentMs, kSig = 0.15;
     if (fit.ok) { K = fit.K; kSig = std::max(0.02, fit.sigmaRel) + 0.02; P.fitted = true; P.noParachute = fit.noParachute; }
+    else if (desc && rt.ok && -rt.vz > 0.5) { K = -rt.vz * std::sqrt(atm.density(h0) / r0); kSig = 0.08; }
     else if (desc && dr.ok && -dr.vz > 0.5) { K = -dr.vz * std::sqrt(atm.density(h0) / r0); kSig = 0.08; }
     else if (desc) {
         size_t a = f_.size() - 1;
@@ -580,7 +609,8 @@ SondePrediction SondeLandTracker::predict(const SondePredictOpts& o, const Sonde
     M.holdE = dr.ok ? dr.ve : 0; M.holdN = dr.ok ? dr.vn : 0; M.sigV = dr.ok ? std::max(0.2, dr.sigmaV) : 3.0;
     double pe, pn, ps;
     const bool havePrior = M.prior(h0, t0, lat0, lon0, pe, pn, ps);
-    if (!havePrior && !dr.ok) {   // nothing at all: the last two fixes
+    if (!havePrior && !dr.ok && rt.ok) { M.holdE = rt.ve; M.holdN = rt.vn; }   // nothing else: the drift over the rate window
+    else if (!havePrior && !dr.ok) {   // nothing at all: the last two fixes
         const Fix& p = f_[f_.size() - 2]; const double dt = std::max(0.5, last.t - p.t);
         M.holdE = eastM(last.lon, p.lon, p.lat) / dt; M.holdN = northM(last.lat, p.lat) / dt;
     }
@@ -610,7 +640,7 @@ SondePrediction SondeLandTracker::predict(const SondePredictOpts& o, const Sonde
     P.driftVe = dr.ok ? dr.ve : M.holdE; P.driftVn = dr.ok ? dr.vn : M.holdN;
     P.ascentLayers = asc.okCount(); P.usedForecast = fc != nullptr;
     // climbing: the rest of the way up first
-    const double climbMs = (!desc && dr.ok && dr.vz > 0.5) ? dr.vz : 5.0;
+    const double climbMs = (!desc && rt.ok && rt.vz > 0.5) ? rt.vz : ((!desc && dr.ok && dr.vz > 0.5) ? dr.vz : 5.0);
     const double burstNom = P.climbing ? std::max(o.burstM, h0 + 100) : h0;
 
     // ---- the integration
