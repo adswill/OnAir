@@ -13,6 +13,7 @@
 #include "dect2/general/general_rx.h"
 #include "dect2/net/api_policy.h"
 #include "dect2/net/api_servers.h"
+#include "dect2/net/cat_ts2000.h"
 #include "dect2/net/remote_api.h"
 #include "dect2/integrations/commands.h"
 #include "dect2/mcp/mcp.h"
