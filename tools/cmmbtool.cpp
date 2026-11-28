@@ -235,7 +235,7 @@ int cmdRx(Args& g) {
     if (rate <= 0) rate = 10e6;
     f.seekg((std::streamoff)offset);
     chk.keep = !out.empty();
-    Receiver rx;
+    CmmbReceiver rx;
     rx.configure(rate, 8.0);
     rx.setConfig(cfg);
     if (!rx.ready()) { fprintf(stderr, "the sample rate is too low: the channel needs 8 Msps or more\n"); return 1; }
@@ -388,7 +388,7 @@ int cmdSweep(Args& g) {
         SigOpts s = o;
         s.sc.snrDb = snr;
         Signal sig(s.sc, makeSource(s));
-        Receiver rx;
+        CmmbReceiver rx;
         rx.configure(s.sc.rate, 8.0);
         // the receiver runs in the configuration of the signal it is given
         rx.setConfig(s.sc.tx);

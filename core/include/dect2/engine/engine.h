@@ -623,7 +623,7 @@ public:
     Fy3Receiver& fy3Ahrpt() { return rxFy3a_; }   // FY-3 AHRPT: satellite preset, symbol rate, roll-off, new pictures (telemetry through latestRx)
     Fy3Receiver& fy3Mpt() { return rxFy3m_; }     // FY-3 MPT: the same
     HfUtilReceiver& hfUtil(int kind) { return kind >= kHfuKinds ? rxHfm_[kind - kHfuKinds] : rxHfu_[kind]; }   // HF utility modes (families 430 .. 439, 603, 604)
-    cmmb::Receiver& cmmb() { return rxCmmb_; }   // CMMB: the broadcast channel receiver (the interface reads telemetry through latestRx)
+    cmmb::CmmbReceiver& cmmb() { return rxCmmb_; }   // CMMB: the broadcast channel receiver (the interface reads telemetry through latestRx)
     RprReceiver& rpr() { return rxRpr_; }   // Robust Packet (RPR): clear the results (telemetry through latestRx)
     PactorHfReceiver& pactorHf(int variant) { return variant == 3 ? rxPh3_ : variant == 4 ? rxPh4_ : rxPh2_; }   // PACTOR-II / -III / -IV: clear the results (telemetry through latestRx)
     std::vector<Tr290Check> tr290Checks() { std::lock_guard<std::mutex> k(tsMu_); return tr290_.checks(); }
@@ -1124,7 +1124,7 @@ private:
     Vdl3Receiver rxVdl3_;
     Cp16Receiver rxCp16_;
     Fy3Receiver rxFy3a_{0}, rxFy3m_{1};
-    cmmb::Receiver rxCmmb_;   // CMMB (family 901)
+    cmmb::CmmbReceiver rxCmmb_;   // CMMB (family 901)
     RprReceiver rxRpr_;   // Robust Packet (family 899)
     PactorHfReceiver rxPh2_{2}, rxPh3_{3}, rxPh4_{4};   // PACTOR-II (family 237), -III (238), -IV (239)
     ShortwaveReceiver rxSw_;

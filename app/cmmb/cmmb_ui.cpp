@@ -1,4 +1,4 @@
-// CMMB screens (China Mobile Multimedia Broadcasting, GY/T 220.1-2006): the Receiver tab with what the
+// CMMB screens (China Mobile Multimedia Broadcasting, GY/T 220.1-2006): the CmmbReceiver tab with what the
 // broadcast channel receiver is doing (the beacon lock, the slot number, the transmission indication
 // information, the codewords and the transport stream packets), the status bar and the options of the
 // built-in test signal, and the analysis row (constellation, C/N and MER history, codeword loss).

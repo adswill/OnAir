@@ -76,7 +76,7 @@ inline SignalConfig makeSignal(Modulation mod = Modulation::Qpsk, LdpcRate rate 
 inline Result run(const Scenario& o) {
     Result r;
     Signal sig(o.sc, testPacketSource(o.seed));
-    Receiver rx;
+    CmmbReceiver rx;
     rx.configure(o.sc.rate, o.rxBwMhz > 0 ? o.rxBwMhz : 8.0);
     // The 4.4 system information does not carry the constellation, the rate or the
     // Reed-Solomon code, so the receiver has to be told: here it runs in the configuration

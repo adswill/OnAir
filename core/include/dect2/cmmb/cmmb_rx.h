@@ -10,10 +10,10 @@
 
 namespace dect2::cmmb {
 
-class Receiver {
+class CmmbReceiver {
 public:
-    Receiver();
-    ~Receiver();
+    CmmbReceiver();
+    ~CmmbReceiver();
     void configure(double inputRateHz, double bwMhz = 8);
     // The configuration the chain runs in. The 4.4 system information does not carry it, so it is
     // set from outside; the chain is rebuilt, the state is kept.

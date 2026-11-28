@@ -205,11 +205,11 @@ void ReceiverState::report(const Chain::Stats& st) {
 }
 
 // The receiver.
-Receiver::Receiver() : state_(std::make_shared<ReceiverState>()) {}
+CmmbReceiver::CmmbReceiver() : state_(std::make_shared<ReceiverState>()) {}
 
-Receiver::~Receiver() = default;
+CmmbReceiver::~CmmbReceiver() = default;
 
-void Receiver::configure(double inputRateHz, double bwMhz) {
+void CmmbReceiver::configure(double inputRateHz, double bwMhz) {
     ReceiverState& s = *state_;
     std::lock_guard<std::mutex> lk(s.mu);
     s.inRate = inputRateHz;
@@ -238,12 +238,12 @@ void Receiver::configure(double inputRateHz, double bwMhz) {
     }
 }
 
-bool Receiver::ready() const {
+bool CmmbReceiver::ready() const {
     std::lock_guard<std::mutex> lk(state_->mu);
     return state_->rateOk;
 }
 
-void Receiver::setConfig(const TxConfig& cfg) {
+void CmmbReceiver::setConfig(const TxConfig& cfg) {
     ReceiverState& s = *state_;
     std::lock_guard<std::mutex> lk(s.mu);
     s.cfg = cfg;
@@ -256,11 +256,11 @@ void Receiver::setConfig(const TxConfig& cfg) {
     s.merDb = 0;
 }
 
-const TxConfig& Receiver::config() const {
+const TxConfig& CmmbReceiver::config() const {
     return state_->cfg;
 }
 
-void Receiver::reset() {
+void CmmbReceiver::reset() {
     ReceiverState& s = *state_;
     std::lock_guard<std::mutex> lk(s.mu);
     s.front.reset();
@@ -275,7 +275,7 @@ void Receiver::reset() {
     s.symPos = 0;
 }
 
-void Receiver::feed(const cf32* x, size_t n) {
+void CmmbReceiver::feed(const cf32* x, size_t n) {
     ReceiverState& s = *state_;
     std::shared_ptr<Chain> chain;
     std::function<void(const uint8_t*, size_t, double)> pktCb;
@@ -338,7 +338,7 @@ void Receiver::feed(const cf32* x, size_t n) {
         });
 }
 
-bool Receiver::telemetry(Telemetry& out, uint64_t lastSeq) {
+bool CmmbReceiver::telemetry(Telemetry& out, uint64_t lastSeq) {
     ReceiverState& s = *state_;
     std::lock_guard<std::mutex> lk(s.mu);
     if (s.seq <= lastSeq) return false;
@@ -346,17 +346,17 @@ bool Receiver::telemetry(Telemetry& out, uint64_t lastSeq) {
     return true;
 }
 
-void Receiver::setLogCallback(std::function<void(const std::string&)> cb) {
+void CmmbReceiver::setLogCallback(std::function<void(const std::string&)> cb) {
     std::lock_guard<std::mutex> lk(state_->mu);
     state_->logCb = std::move(cb);
 }
 
-void Receiver::setPacketCallback(std::function<void(const uint8_t*, size_t, double)> cb) {
+void CmmbReceiver::setPacketCallback(std::function<void(const uint8_t*, size_t, double)> cb) {
     std::lock_guard<std::mutex> lk(state_->mu);
     state_->pktCb = std::move(cb);
 }
 
-void Receiver::flush() {
+void CmmbReceiver::flush() {
     ReceiverState& s = *state_;
     std::shared_ptr<Chain> chain;
     std::function<void(const uint8_t*, size_t, double)> pktCb;
@@ -373,7 +373,7 @@ void Receiver::flush() {
     s.report(chain->stats());
 }
 
-void Receiver::setDecoderThreads(int n) {
+void CmmbReceiver::setDecoderThreads(int n) {
     ReceiverState& s = *state_;
     std::lock_guard<std::mutex> lk(s.mu);
     s.decThreads = std::max(0, std::min(16, n));
