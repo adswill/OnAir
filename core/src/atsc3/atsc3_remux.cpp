@@ -169,6 +169,7 @@ struct Atsc3Remux::Impl {
         // media segments with samples that the demuxer has read to the end since it gave its last packet: a demuxer that has lost the box
         // boundaries reads on and gives nothing, and is started again on the next segment
         std::atomic<int> segsNoPacket{0};
+        std::atomic<bool> retired{false};   // the service changed: no thread, no more data (set under mu)
         bool resync = false;            // the read was stopped for that (guarded by mu)
         std::map<uint32_t, uint32_t> trex;   // the default sample sizes of the init segment's tracks (guarded by mu)
         AVFormatContext* ic = nullptr;  // changed (under Impl::pmu) when the demuxer starts again; the old ones are kept until stop()
@@ -341,7 +342,7 @@ struct Atsc3Remux::Impl {
                 c->q.push_back(cp);
                 pcv.notify_all();
                 // do not let one component run far ahead of the muxer
-                while (c->q.size() > 4000 && !stopping.load()) pcv.wait_for(lk, std::chrono::milliseconds(50));
+                while (c->q.size() > 4000 && !stopping.load() && !c->retired.load()) pcv.wait_for(lk, std::chrono::milliseconds(50));
             }
             lk.unlock();
             av_packet_unref(pkt);
@@ -584,7 +585,14 @@ struct Atsc3Remux::Impl {
                 }
                 bool any = false, allDone = true;
                 for (Comp* c : cs) { if (!c->q.empty()) any = true; if (!c->done || !c->q.empty()) allDone = false; }
-                if (allDone) break;
+                if (allDone) {
+                    // only retired components (the service changed): the new service's components start the output again
+                    bool live = false;
+                    for (Comp* c : cs) if (!c->retired.load()) live = true;
+                    if (live || stopping) break;
+                    pcv.wait_for(lk, std::chrono::milliseconds(300));
+                    continue;
+                }
                 if (!any) { if (!stopping) pcv.wait_for(lk, std::chrono::milliseconds(300)); continue; }
                 for (Comp* c : cs) {
                     if (c->q.empty()) continue;
@@ -753,6 +761,7 @@ void Atsc3Remux::push(int id, const std::vector<uint8_t>& data) {
     {
         std::lock_guard<std::mutex> lk(c->mu);
         // an init segment that comes round again (a repeating or looped broadcast) would confuse the running demuxer: it has it already
+        if (c->retired.load()) return;   // data of a service that is no longer chosen
         const bool init = data.size() >= 8 && (!memcmp(&data[4], "ftyp", 4) || !memcmp(&data[4], "moov", 4));
         long samples = 0;
         if (init) {
@@ -786,6 +795,32 @@ void Atsc3Remux::push(int id, const std::vector<uint8_t>& data) {
     {
         std::lock_guard<std::mutex> lk(p_->mu);
         if (!p_->muxStarted) { p_->muxStarted = true; p_->muxThread = dect2::namedThread("onair-a3mux", [this] { p_->muxLoop(); }); }
+    }
+}
+
+void Atsc3Remux::retireComponents() {
+    std::vector<Impl::Comp*> cs;
+    {
+        std::lock_guard<std::mutex> lk(p_->mu);
+        for (auto& c : p_->comps) cs.push_back(c.second.get());
+    }
+    for (Impl::Comp* c : cs) {
+        std::lock_guard<std::mutex> lk(c->mu);
+        if (c->retired.load()) continue;
+        c->retired = true;
+        c->ended = true;
+        c->chunks.clear();   // what the old service still held is not wanted: its demuxer reaches the end at once
+        c->pos = 0;
+        c->cv.notify_all();
+    }
+    p_->pcv.notify_all();
+    // Join the threads that have finished, without waiting for the others (a service change must not stall): they are joined by a later
+    // change or by stop(). The count stays bounded because a retired thread ends quickly.
+    for (Impl::Comp* c : cs) {
+        bool fin;
+        { std::lock_guard<std::mutex> lk(p_->pmu); fin = c->done; }
+        std::lock_guard<std::mutex> lk(c->mu);   // the thread is only started under c->mu, never after retired is set
+        if (fin && c->retired.load() && c->th.joinable()) c->th.join();
     }
 }
 

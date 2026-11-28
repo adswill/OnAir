@@ -441,6 +441,7 @@ bool Atsc3Receiver::selectService(int id) {
         remuxIds_.clear();
         lastInit_.clear();
     }
+    remux_.retireComponents();   // the old service's demuxer threads end here instead of piling up (one pair per service change)
     startRoute();
     std::lock_guard<std::mutex> lk(mu_);
     return routeStarted_;
@@ -459,6 +460,7 @@ bool Atsc3Receiver::selectServiceIfNone(int id) {
         remuxIds_.clear();
         lastInit_.clear();
     }
+    remux_.retireComponents();   // the old service's demuxer threads end here instead of piling up (one pair per service change)
     startRoute();
     std::lock_guard<std::mutex> lk(mu_);
     return routeStarted_;
