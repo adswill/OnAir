@@ -53,6 +53,6 @@ object OnAirNative {
     external fun nativeDrmJournaline(objectId: Int): String
     external fun nativeCodecs(dir: String): String
     external fun nativeCodecList(dir: String): String
-    external fun nativeCodecCheck(name: String, path: String): String
+    external fun nativeCodecCheck(name: String, path: String, tryLoad: Boolean): String
     external fun nativeVersion(): String
 }

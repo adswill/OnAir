@@ -488,7 +488,9 @@ FN(jstring, nativeCodecs)(JNIEnv* e, jobject, jstring dir) {
 }
 
 // Settings > Codecs. The list of importable codecs with what is installed in the app's codecs folder `dir`:
-// one line per codec "id\tname\tusedFor\tfiles\tsource\tinstalledFile\tabi" (installedFile and abi empty when none).
+// one line per codec "id\tname\tusedFor\tfiles\tsource\tinstalledFile\tabi\tproblem". installedFile is set only when the file LOADS (dlopen, the same
+// test the receiver's loaders pass); a file that is there but cannot be used is in unusableFile's place with the reason in problem: "...\t\t\tabi\tproblem"
+// and the file name in the 9th column.
 FN(jstring, nativeCodecList)(JNIEnv* e, jobject, jstring dir) {
     const std::string d = jstr(e, dir);
     std::vector<std::string> names;
@@ -501,27 +503,21 @@ FN(jstring, nativeCodecList)(JNIEnv* e, jobject, jstring dir) {
     } catch (const std::exception&) {}
     std::string out;
     for (const auto& c : dect2::codec::importableCodecs()) {
-        std::string file, abi;
+        std::string file, abi, problem, bad;
         for (const auto& n : names) {
-            if (dect2::codec::checkCodecName(n).id == c.id) { file = n; break; }
+            if (dect2::codec::checkCodecName(n).id != c.id) continue;
+            const auto r = dect2::codec::checkCodecFile(n, d + "/" + n, true);
+            if (r.ok) { file = n; abi = r.abi; problem.clear(); bad.clear(); break; }
+            if (bad.empty()) { bad = n; abi = r.abi; problem = r.problem; }
         }
-        if (!file.empty()) {
-            unsigned char h[64] = {};
-            size_t got = 0;
-            if (FILE* f = std::fopen((d + "/" + file).c_str(), "rb")) { got = std::fread(h, 1, sizeof h, f); std::fclose(f); }
-            abi = dect2::codec::elfCheck(h, got).abi;
-        }
-        out += c.id + "\t" + c.name + "\t" + c.usedFor + "\t" + c.files + "\t" + c.source + "\t" + file + "\t" + abi + "\n";
+        out += c.id + "\t" + c.name + "\t" + c.usedFor + "\t" + c.files + "\t" + c.source + "\t" + file + "\t" + abi + "\t" + problem + "\t" + bad + "\n";
     }
     return mk(e, out);
 }
 // Is this file (picked by the user, copied to a temporary place) allowed into the codecs folder? "ok\tid\tname\tusedFor\tabi\tproblem".
-FN(jstring, nativeCodecCheck)(JNIEnv* e, jobject, jstring name, jstring path) {
-    const std::string n = jstr(e, name), p = jstr(e, path);
-    unsigned char h[64] = {};
-    size_t got = 0;
-    if (FILE* f = std::fopen(p.c_str(), "rb")) { got = std::fread(h, 1, sizeof h, f); std::fclose(f); }
-    const auto r = dect2::codec::checkCodecImport(n, h, got);
+// tryLoad (the file is already in the app's codecs folder): also dlopen it.
+FN(jstring, nativeCodecCheck)(JNIEnv* e, jobject, jstring name, jstring path, jboolean tryLoad) {
+    const auto r = dect2::codec::checkCodecFile(jstr(e, name), jstr(e, path), tryLoad == JNI_TRUE);
     return mk(e, std::string(r.ok ? "1" : "0") + "\t" + r.id + "\t" + r.name + "\t" + r.usedFor + "\t" + r.abi + "\t" + r.problem);
 }
 

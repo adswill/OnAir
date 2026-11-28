@@ -254,6 +254,12 @@ void textTable(Out& o, const char* name, const std::string& s, int maxLines = 40
     addTable(o, name, t);
 }
 
+// Which file is missing: the receiver loads the same files, with the same test, that Settings > Codecs shows as Installed.
+static std::string voiceMissing() {
+    return "not installed (silent): import libmbe.so or libmbe-neo.so (or an onair-codec-<id>.so plug-in) built for Android arm64-v8a in Settings > Codecs; "
+           "a file listed there as unusable does not load";
+}
+
 void dmr(Out& o, const DmrTelemetry& d) {
     static const char* const kind[] = {"Group voice", "Private voice", "All call", "Data", "Control"};
     static const char* const st[5] = {"-", "voice", "data", "idle", "control"};
@@ -263,7 +269,7 @@ void dmr(Out& o, const DmrTelemetry& d) {
     o.card("Slot 1 / 2", std::string(st[d.slot[0].state % 5]) + " / " + st[d.slot[1].state % 5]);
     o.card("BER", fmt("%.2f %%", d.ber * 100));
     o.card("Calls heard", std::to_string(d.calls));
-    o.card("Voice decoder", d.ambe ? "available" : "not installed (silent)");
+    o.card("Voice decoder", d.ambe ? "available" : voiceMissing());
     if (!d.cachInfo.empty()) o.card("CACH", d.cachInfo);
     Table t({"Slot", "Kind", "Source", "Target", "CC", "Seconds", "Voice frames", "FEC errors", "Flags", "Alias / note"});
     int n = 0;
@@ -288,7 +294,7 @@ void p25(Out& o, const P25Telemetry& p) {
     if (p.control) o.card("Control channel", "heard");
     if (p.site.valid) o.card("System / site", fmt("WACN %05X  sys %03X  site %d-%d", p.site.wacn < 0 ? 0 : p.site.wacn, p.site.sysId < 0 ? 0 : p.site.sysId, p.site.rfss, p.site.site));
     o.card("BER", fmt("%.2f %%", p.berPct));
-    o.card("Voice decoder", p.imbe ? "available" : "not installed (silent)");
+    o.card("Voice decoder", p.imbe ? "available" : voiceMissing());
     Table t({"Kind", "Source", "Target", "Seconds", "Frames", "BER %", "Freq MHz", "Flags", "Note"});
     static const char* const kind[] = {"Voice", "Grant", "Data"};
     int n = 0;
@@ -317,7 +323,7 @@ void nxdn(Out& o, const NxdnTelemetry& p) {
     if (p.baud) o.card("Rate", p.baud == 4800 ? "NXDN96 (4800)" : "NXDN48 (2400)");
     if (p.ran >= 0) o.card("RAN", std::to_string(p.ran));
     o.card("BER", fmt("%.2f %%", p.berPct));
-    o.card("Voice decoder", p.ambe ? "available" : "not installed (silent)");
+    o.card("Voice decoder", p.ambe ? "available" : voiceMissing());
     Table t({"Kind", "Source", "Target", "Type", "Seconds", "Frames", "BER %", "Flags", "Text"});
     static const char* const kind[] = {"Voice", "Status", "Data"};
     int n = 0;
@@ -337,7 +343,7 @@ void dpmr(Out& o, const DpmrTelemetry& p) {
     if (p.cc >= 0) o.card("Colour code", std::to_string(p.cc));
     if (p.channel) o.card("PMR446 channel", std::to_string(p.channel) + (p.scanning ? " (scanning)" : ""));
     o.card("BER", fmt("%.2f %%", p.berPct));
-    o.card("Voice decoder", p.ambe ? "available" : "not installed (silent)");
+    o.card("Voice decoder", p.ambe ? "available" : voiceMissing());
     Table t({"Kind", "Source", "Target", "CC", "Ch", "Seconds", "Frames", "BER %", "Flags", "Text"});
     static const char* const kind[] = {"Voice", "Status", "Message", "Packet"};
     int n = 0;
@@ -356,7 +362,7 @@ void dstar(Out& o, const DstarTelemetry& p) {
     common(o, p.state, p.snrDb, p.levelDb, p.cfoHz, p.blocksOk, p.blocksBad);
     o.card("Headers ok / bad", std::to_string(p.headersOk) + " / " + std::to_string(p.headersBad));
     o.card("BER", fmt("%.2f %%", p.berPct));
-    o.card("Voice decoder", p.ambe ? "available" : "not installed (silent)");
+    o.card("Voice decoder", p.ambe ? "available" : voiceMissing());
     Table t({"MY", "UR", "RPT1", "RPT2", "Seconds", "Frames", "BER %", "Position", "Message"});
     int n = 0;
     auto add = [&](const DstarCall& c) {
