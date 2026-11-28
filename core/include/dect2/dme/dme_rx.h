@@ -11,6 +11,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <deque>
+#include <functional>
 #include <string>
 
 namespace dect2::dme {
@@ -51,6 +52,7 @@ public:
     void feed(const float* env, size_t n);
 
     const Telemetry& telemetry() const { return t_; }
+    std::function<void(double)> pairCb;   // optional: called with the time (s) of every pulse pair found
     double timeSec() const { return sampleCount_ / (fs_ > 0 ? fs_ : 1.0); }
 
 private:
