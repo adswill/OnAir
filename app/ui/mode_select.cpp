@@ -6,6 +6,8 @@
 // Search matches the name, the sub line, the blurb and the extra search words of a kModes row.
 #include "../app.h"
 #include "../state/presets_app.h"
+#include "../state/tune_worker.h"
+#include "kit/mode_panel.h"
 #include "dect2/engine/rate_choice.h"
 #include "dect2/source/antenna_ports.h"
 #include "dect2/hdr/hdr_rx.h"
@@ -31,10 +33,12 @@ void selectMode(App& a, int fam, const char* subId) {
     const bool wasRunning = a.engine.running();
     if (wasRunning && a.engine.recordingStats().active) { a.engine.log("stop the recording before switching mode"); return; }   // stopping the radio would end it
     // #651: keep the frequency the radio is on (Shift-click, or "Keep frequency" in the Mode Browser): the decoder is chosen for the signal being heard
-    const bool keepFreq = ImGui::GetIO().KeyShift || plat::prefs().getB("modeKeepFreq", false);
+    const bool keepFreq = ImGui::GetIO().KeyShift || plat::prefs().getB("modeKeepFreq", false);   // Settings > General: Keep the frequency when changing mode (same pref)
     const double keepMhz = a.freqMhz;
-    if (wasRunning) a.engine.stop();
+    const bool wasSimple = modepanel::simple(a), hadSimple = modepanel::available(a);   // the view the user is in stays
+    if (wasRunning) { tunework::discard(a.engine); a.engine.stop(); }
     setMode(a, fam, sub);
+    if (hadSimple && modepanel::available(a)) modepanel::setSimple(a, wasSimple);   // simple stays simple, advanced stays advanced, unless the new mode has no simple view
     presetsapp::applyModeDefault(a);   // the mode's default preset, when the user set one
     firstBandPick(a);                 // E9: a shortwave mode's first opening goes to a band that is open now
     if (keepFreq && fam >= 6 && keepMhz > 0) a.freqMhz = keepMhz;   // before My station picks a radio: it judges the frequency kept
