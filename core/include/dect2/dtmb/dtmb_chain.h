@@ -41,6 +41,8 @@ public:
     // Where the LDPC decoding of the worker threads runs: 0 CPU, 1 GPU, 2 auto (the GPU when there is one and it is faster, measured while it runs).
     // The GPU takes several codewords at once. Without workers (tests) the decoding is always on the CPU. The decoded stream is the same on either.
     void setComputeMode(int mode);
+    // Offline sources (files, tests, tools) are not real time: when the decoders are behind, wait for them instead of dropping the oldest word (a dropped word is a hole in the transport stream)
+    void setLossless(bool on) { lossless_ = on; }
     static bool gpuUsable();    // the GPU has a kernel for these codes
     FecChain(const FecChain&) = delete;
     FecChain& operator=(const FecChain&) = delete;
@@ -98,7 +100,8 @@ private:
     int nWorkers_;
     std::vector<std::thread> threads_;
     mutable std::mutex mu_;
-    std::condition_variable cv_, doneCv_;
+    std::condition_variable cv_, doneCv_, spaceCv_;
+    std::atomic<bool> lossless_{false};
     std::deque<Job> queue_;
     std::map<uint64_t, Result> done_;
     uint64_t nextSeq_ = 0, nextOut_ = 0, generation_ = 0;

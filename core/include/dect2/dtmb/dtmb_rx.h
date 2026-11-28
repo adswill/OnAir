@@ -33,6 +33,8 @@ public:
     void flush();
     // Number of threads of the LDPC decoder (default: about half of the cores, at most 4); takes effect at the next lock
     void setDecoderThreads(int n);
+    // An offline source (file, test, tool): when the decoders fall behind, wait for them instead of dropping words; takes effect at the next lock. Not for live input.
+    void setLossless(bool on);
     // Where the LDPC decoder runs: 0 CPU, 1 GPU, 2 auto (default). The GPU decodes several codewords at once; the output is the same on either.
     void setComputeMode(int mode);
 

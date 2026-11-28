@@ -168,6 +168,7 @@ struct DtmbReceiver::Impl {
 
     // ---- channel decoder
     std::unique_ptr<FecChain> chain;
+    std::atomic<bool> lossless{false};   // offline source: wait for the decoders instead of dropping words
     std::atomic<int> decThreads{std::max(1, std::min(4, (int)std::thread::hardware_concurrency() / 2))};   // set from the interface thread
     std::atomic<int> computeMode{2};                      // 0 CPU, 1 GPU, 2 auto
     uint64_t pktTotal = 0;
@@ -792,6 +793,7 @@ struct DtmbReceiver::Impl {
     void makeChain() {
         chain = std::make_unique<FecChain>(profile, hdr, decThreads.load(), symRate);
         chain->setComputeMode(computeMode.load());
+        chain->setLossless(lossless.load());
         lastStats = ChainStats();
     }
 
@@ -1030,6 +1032,7 @@ void DtmbReceiver::setPacketCallback(std::function<void(const uint8_t*, size_t, 
 void DtmbReceiver::setComputeMode(int mode) {
     p_->computeMode = std::max(0, std::min(2, mode));   // the receiver thread hands it to the running chain at its next poll
 }
+void DtmbReceiver::setLossless(bool on) { p_->lossless = on; }
 void DtmbReceiver::setDecoderThreads(int n) { p_->decThreads = std::max(0, std::min(16, n)); }
 
 void DtmbReceiver::flush() {

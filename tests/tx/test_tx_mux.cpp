@@ -54,6 +54,7 @@ static TsStats runDtmb(int mapOpt, int rateOpt, double seconds, const std::vecto
     if (!g) return st;
     DtmbReceiver rx;
     rx.configure(fs, 8.0);
+    rx.setLossless(true);   // generated faster than real time: a busy machine must not make the decoder drop words
     int64_t firstPcr = -1, lastPcr = -1; int pcrPid = -1;
     rx.setPacketCallback([&](const uint8_t* p, size_t n, double) {
         for (size_t i = 0; i < n; i++) {
