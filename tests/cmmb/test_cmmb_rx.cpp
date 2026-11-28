@@ -48,6 +48,7 @@ int main(int argc, char** argv) {
         o.verbose = true;   // DIAG-TEMP
         kit::Result r = kit::run(o);
         expectGood("QPSK 1/2 RS(240,224), 40 dB", r, 0.95, 0.6);
+        CHECK(r.tel.merDb > 30.0 && r.tel.merDb < 42.0, "the MER %.1f dB at 40 dB, C/N %.1f dB", r.tel.merDb, r.tel.snrDb);
         CHECK(r.tel.modulation == 1 && r.tel.rate == 0 && r.tel.rsCode == 1, "the configuration in the telemetry");
         CHECK(r.tel.netMbps > 5.0 && r.tel.netMbps < 5.3, "the net rate %.3f Mbps", r.tel.netMbps);
         CHECK(r.tel.packets > 6000, "%llu packets", (unsigned long long)r.tel.packets);
