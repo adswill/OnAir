@@ -59,7 +59,7 @@ struct Generator::Impl {
     static constexpr int kPhases = 128;
     int half = 10;
     std::vector<float> taps;                            // kPhases + 1 rows of 2 * half
-    std::vector<cf32> hist;                             // symbols, hist[0] has index base
+    std::vector<float> histR, histI;                    // symbols (real and imaginary parts apart, so the shaping sums vectorise), index 0 is symbol base
     long long base = 0;
     double t = 0, dt = 0;                               // position of the next sample in symbols; symbols per sample
     std::complex<double> rot{1.0, 0.0}, step{1.0, 0.0};
@@ -136,10 +136,10 @@ struct Generator::Impl {
     }
 
     void ensureSymbols(long long upto) {   // symbols with index < upto exist
-        while (base + (long long)hist.size() < upto) {
+        while (base + (long long)histR.size() < upto) {
             std::vector<cf32> f;
             superFrame(f);
-            hist.insert(hist.end(), f.begin(), f.end());
+            for (const cf32& v : f) { histR.push_back(v.real()); histI.push_back(v.imag()); }
         }
     }
 
@@ -159,16 +159,20 @@ struct Generator::Impl {
             const float* r1 = &taps[(size_t)(p0 + 1) * 2 * (size_t)half];
             // output = sum over symbols k of s[k] h(t - k), k from k0 - half + 1 to k0 + half; the two neighbouring phase rows are summed
             // separately and blended once (the same linear blend as per tap, with a third of the multiplies), in independent partial sums
-            const float* sy = reinterpret_cast<const float*>(&hist[(size_t)(k0 - half + 1 - base)]);
-            float a0r = 0, a0i = 0, a1r = 0, a1i = 0, b0r = 0, b0i = 0, b1r = 0, b1i = 0;
-            for (int m = 0; m < 2 * half; m += 2) {
-                const float sr0 = sy[2 * m], si0 = sy[2 * m + 1], sr1 = sy[2 * m + 2], si1 = sy[2 * m + 3];
-                a0r += sr0 * r0[m]; a0i += si0 * r0[m]; a1r += sr0 * r1[m]; a1i += si0 * r1[m];
-                b0r += sr1 * r0[m + 1]; b0i += si1 * r0[m + 1]; b1r += sr1 * r1[m + 1]; b1i += si1 * r1[m + 1];
-            }
-            const float d0r = a0r + b0r, d0i = a0i + b0i, d1r = a1r + b1r, d1i = a1i + b1i;
+            const size_t at = (size_t)(k0 - half + 1 - base);
+            const float* sr = &histR[at];
+            const float* si = &histI[at];
+            // four lanes per sum, in independent loops the compiler turns into vector code (2 * half is a multiple of 4)
+            float a0r[4] = {0, 0, 0, 0}, a0i[4] = {0, 0, 0, 0}, a1r[4] = {0, 0, 0, 0}, a1i[4] = {0, 0, 0, 0};
+            for (int m = 0; m < 2 * half; m += 4)
+                for (int l = 0; l < 4; l++) {
+                    a0r[l] += sr[m + l] * r0[m + l]; a0i[l] += si[m + l] * r0[m + l];
+                    a1r[l] += sr[m + l] * r1[m + l]; a1i[l] += si[m + l] * r1[m + l];
+                }
+            const float d0r = (a0r[0] + a0r[2]) + (a0r[1] + a0r[3]), d0i = (a0i[0] + a0i[2]) + (a0i[1] + a0i[3]);
+            const float d1r = (a1r[0] + a1r[2]) + (a1r[1] + a1r[3]), d1i = (a1i[0] + a1i[2]) + (a1i[1] + a1i[3]);
             const float re = d0r + w * (d1r - d0r), im = d0i + w * (d1i - d0i);
-            // o = (re + i im) * rot, by hand: std::complex<double> operator* goes through the NaN-checking __muldc3 call
+            // o = (re + i im) * rot, in plain double arithmetic
             const double orr = re * rot.real() - im * rot.imag(), oi = re * rot.imag() + im * rot.real();
             rot = std::complex<double>(rot.real() * step.real() - rot.imag() * step.imag(), rot.real() * step.imag() + rot.imag() * step.real());
             if ((i & 1023) == 1023) rot /= std::abs(rot);
@@ -181,7 +185,8 @@ struct Generator::Impl {
         const long long keepFrom = (long long)std::floor(t) - half;
         if (keepFrom - base > 10 * kFrameSyms) {
             const long long cut = keepFrom - base;
-            hist.erase(hist.begin(), hist.begin() + cut);
+            histR.erase(histR.begin(), histR.begin() + cut);
+            histI.erase(histI.begin(), histI.begin() + cut);
             base += cut;
         }
     }
@@ -204,7 +209,8 @@ Generator::Generator(const GenConfig& cfg) : p_(new Impl) {
     m.dt = cfg.symbolRate * (1.0 + cfg.clockPpm * 1e-6) / cfg.sampleRate;
     m.t = 0;
     m.base = -(long long)m.half;
-    m.hist.assign((size_t)m.half, cf32(0, 0));
+    m.histR.assign((size_t)m.half, 0.f);
+    m.histI.assign((size_t)m.half, 0.f);
     const double w = 2.0 * dect2::math::kPi * cfg.cfoHz / cfg.sampleRate;
     m.step = std::complex<double>(std::cos(w), std::sin(w));
     if (cfg.snrDb < 150) {
