@@ -25,18 +25,6 @@
 
 const dect2::SondePrediction* sondePredict40(const dect2::SondeInfo& s, bool selected, const dect2::tawhiri::Result* tw);
 bool sondePredict40On();
-// The climb / fall rate of a sonde averaged over the "landing average" window (least squares over the full-rate fixes), for the online
-// prediction request. false when the sonde has no tracker yet or fewer than three fixes.
-bool sondeSmoothedVSpeed(const dect2::SondeInfo& s, double& v) {
-    auto& m = E();
-    auto it = m.find(s.serial);
-    if (it == m.end()) return false;
-    const dect2::sondepred::Rates r = it->second.tr.smoothedRates(std::min(60.0, std::max(0.0, plat::prefs().getD("sondeAvgS", 10.0))));
-    if (!r.ok) return false;
-    v = r.vz;
-    return true;
-}
-
 void sondePredict40Draw(ImDrawList* dl, const dect2::SondePrediction& p);
 void sondePredict40Advanced();
 void sondePredict40Network();
@@ -207,6 +195,18 @@ const dect2::SondePrediction* sondePredict40(const dect2::SondeInfo& s, bool sel
     e.pred = e.tr.predict(po, env);
     e.predAt = now; e.predFixes = e.tr.size();
     return e.pred.valid ? &e.pred : nullptr;
+}
+
+// The climb / fall rate of a sonde averaged over the "landing average" window (least squares over the full-rate fixes), for the online
+// prediction request. false when the sonde has no tracker yet or fewer than three fixes.
+bool sondeSmoothedVSpeed(const dect2::SondeInfo& s, double& v) {
+    auto& m = E();
+    auto it = m.find(s.serial);
+    if (it == m.end()) return false;
+    const dect2::sondepred::Rates r = it->second.tr.smoothedRates(std::min(60.0, std::max(0.0, plat::prefs().getD("sondeAvgS", 10.0))));
+    if (!r.ok) return false;
+    v = r.vz;
+    return true;
 }
 
 void sondePredict40Draw(ImDrawList* dl, const dect2::SondePrediction& p) {
