@@ -82,6 +82,14 @@ void flush(dect2::Engine& e, int maxMs) {
     if (w) w->slot.waitIdle(std::chrono::milliseconds(maxMs));
 }
 
+void discard(dect2::Engine& e, int maxMs) {
+    Worker* w = nullptr;
+    { std::lock_guard<std::mutex> lk(gMu); auto it = gW.find(&e); if (it != gW.end()) w = it->second.get(); }
+    if (!w) return;
+    w->slot.drop();   // a retune posted for the old mode would apply its old rate and centre to the restarted radio
+    w->slot.waitIdle(std::chrono::milliseconds(maxMs));
+}
+
 void forget(dect2::Engine& e) {
     std::unique_ptr<Worker> w;
     { std::lock_guard<std::mutex> lk(gMu); auto it = gW.find(&e); if (it != gW.end()) { w = std::move(it->second); gW.erase(it); } }

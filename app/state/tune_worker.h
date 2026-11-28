@@ -14,6 +14,7 @@ namespace tunework {
 void post(dect2::Engine& e, const dect2::TuneSettings& t, bool reset);   // reset: retuneReset (the decoders forget the old station)
 bool busy(const dect2::Engine& e);                                       // a retune is pending or running
 void flush(dect2::Engine& e, int maxMs = 500);                          // wait until e's retunes are done
+void discard(dect2::Engine& e, int maxMs = 500);                        // drop a pending retune and wait for the running one: a mode change makes them stale
 void forget(dect2::Engine& e);                                          // before the engine goes away: its thread ends
 void shutdown();                                                        // at exit: every thread ends
 

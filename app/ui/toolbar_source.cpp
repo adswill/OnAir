@@ -5,6 +5,7 @@
 // the ADC-bits table and the options of the selected source (test signal, IQ file, sound card, Hamlib rig).
 // Split from toolbar.cpp; shared declarations are in app.h and toolbar_internal.h.
 #include "../app.h"
+#include "../state/tune_worker.h"
 #include "../gfx/file_vfo.h"
 #include "ui_common.h"
 #include "dect2/engine/rate_choice.h"
@@ -106,6 +107,7 @@ void startReceiver(App& a) {
     stationAutoPick(a, true);   // My station: another free radio when this one is held by a different receiver
     // a running scan has the radio: the receiver opening it too would take it away from the scan (SDRplay) or fail
     if (a.scanner.progress().running && a.devices[a.devIdx].isRadio()) { a.engine.log("a scan is using the radio: stop the scan first"); return; }
+    tunework::discard(a.engine);   // a retune still queued for the previous mode or rate would re-tune the radio the engine opens now
     const bool isFile = a.devices[a.devIdx].kind == DeviceInfo::File;
     a.tune.centerHz = a.freqMhz * 1e6;
     fileStartPrep(a);   // a recording keeps its centre; the frequency box is the tune box (VFO)
