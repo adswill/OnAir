@@ -99,6 +99,7 @@ struct LteGenCfg {
     bool pagingDci = true;       // also send a P-RNTI DCI in subframe 9 (the receiver must ignore it)
     bool loadPdsch = true;       // fill the rest of the data region with random QPSK (other users)
     uint32_t seed = 1;
+    int mbmsBwIdx = -1;          // >= 0: a 5G Broadcast CAS, the PBCH carries a MIB-MBMS with this dl-Bandwidth-MBMS index (0..7: 3 5 6 15 25 50 75 100 RBs)
     std::vector<std::array<float, 4>> portTaps;   // per port: up to 2 taps (delay samples at 30.72 Msps, gain dB) as {d1, g1, d2, g2}; empty = flat
 };
 // Time samples at lteRate(lteNfft(nRb)) for nFrames frames (sum of the ports through their channels), rms about 0.2
@@ -115,7 +116,7 @@ struct LteFound {                // a cell found by the synchronisation signals
     float sssScore = 0;          // SSS match (0..1)
     float sssSig = 0;            // SSS significance: the match against the spread of all the other identities
 };
-struct LteMibInfo { bool ok = false; int nRb = 0, ports = 0, phichDur = 0, phichRes = 0, sfn = 0; int mibTail = 0; double frameStart = 0; };
+struct LteMibInfo { bool ok = false; int nRb = 0, ports = 0, phichDur = 0, phichRes = 0, sfn = 0; int mibTail = 0; double frameStart = 0; int mbmsBw = 0; };   // mbmsBw: resource blocks of a 5G Broadcast carrier (MIB-MBMS), 0 for an ordinary MIB
 // LTE-M (eMTC, Rel-13): the MIB's schedulingInfoSIB1-BR-r13 (TS 36.331 6.2.2) says whether the cell sends SystemInformationBlockType1-BR for
 // BL / CE devices: 0 not sent, 1 - 18 sent (TS 36.213 Table 7.1.6-1 repetitions, Table 7.1.7.2.7-1 transport block size), 19 - 31 reserved.
 inline int lteMibSib1Br(int mibTail) { return (mibTail >> 5) & 31; }
@@ -135,7 +136,7 @@ struct LteCellResult {
 
 // Search a block (at rate fs, the candidate carrier at fs offset `offsetHz` from 0 Hz) for LTE cells and decode what they broadcast.
 // maxCfoHz: the carrier offset searched (+-). wantSi: decode SIBs (needs the whole carrier inside the block).
-struct LteSearchOpts { double maxCfoHz = 25000; bool wantSi = true; int maxCells = 12; float minPssDb = 9.0f; };
+struct LteSearchOpts { double maxCfoHz = 25000; bool wantSi = true; int maxCells = 12; float minPssDb = 9.0f; bool mbms = false; };   // mbms: the PBCH carries a MIB-MBMS (5G Broadcast CAS); wantSi must be off
 std::vector<LteCellResult> lteSearchDecode(const cf32* x, size_t n, double fs, double offsetHz, const LteSearchOpts& o);
 // a quick PSS-only look (20 ms) at each offset: the offsets where some PSS stands minDb over the correlation mean, with its strength
 struct LtePssProbe { double offsetHz = 0; float db = 0; };

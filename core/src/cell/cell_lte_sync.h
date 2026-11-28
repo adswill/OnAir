@@ -65,7 +65,7 @@ void txdRes(const LteGrid& y, const LteChan& ch, const std::vector<std::pair<int
 uint32_t mibMask(int ports);
 // soft agreement of a decoded word, re-encoded, with the received values (1 = all agree, about 0 = noise)
 float agreement(const float* e, const Bits& enc);
-MibTry mibDecode(const std::vector<std::array<std::vector<float>, 3>>& llr, int pci, bool ext);
+MibTry mibDecode(const std::vector<std::array<std::vector<float>, 3>>& llr, int pci, bool ext, bool mbms = false);
 MibTry mibCombine(const std::vector<std::array<std::vector<float>, 3>>& llr, int pci, bool ext);
 int pcfichDecode(const LteGrid& g, const LteChan& ch, const LteCellCfg& c, int sf);
 // the known transmissions of a decoded cell in one subframe of the SI stage: its SIB1 PDSCH (subframe 5 of even frames) and its decoded DCIs

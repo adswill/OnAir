@@ -158,8 +158,8 @@ struct LteSearch {
             R.meas.rsrqDb = (float)(10 * std::log10(std::max(1e-20, 6 * rsrp6 / std::max(1e-20, rssi6))));
             R.meas.sinrDb = (float)(10 * std::log10(std::max(1e-20, rsrp6 / std::max(1e-20, nv6))));
         }
-        MibTry mt = mibDecode(llr, pci, ext);
-        if (!mt.ok && hard) mt = mibCombine(llr, pci, ext);
+        MibTry mt = mibDecode(llr, pci, ext, o.mbms);
+        if (!mt.ok && hard && !o.mbms) mt = mibCombine(llr, pci, ext);
         return mt;
     }
 
