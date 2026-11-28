@@ -56,24 +56,28 @@ struct Generator::Impl {
     uint64_t packets = 0;
     FrameEncoder enc;
     // pulse shaping
-    static constexpr int kPhases = 128;
+    static constexpr int kPhases = 1024;
     int half = 10;
     std::vector<float> taps;                            // kPhases + 1 rows of 2 * half
-    std::vector<cf32> hist;                             // symbols, hist[0] has index base
+    std::vector<float> histR, histI;                    // symbols (real and imaginary parts apart, so the shaping sums vectorise), index 0 is symbol base
     long long base = 0;
-    double t = 0, dt = 0;                               // position of the next sample in symbols; symbols per sample
+    static constexpr uint64_t kOne = 1ull << 40;
+    long long k0 = 0;                                   // symbol before the next sample, and the fraction after it (40 bits)
+    uint64_t frac = 0, dtFrac = 0;
+    long long dtInt = 0;
+    double dt = 0;                                      // symbols per sample
     std::complex<double> rot{1.0, 0.0}, step{1.0, 0.0};
     std::mt19937 rng;
-    std::normal_distribution<float> nd{0.f, 1.f};
+    std::vector<float> noiseTab;                        // Gaussian values drawn once, picked at random per sample
+    uint64_t xs = 0x9E3779B97F4A7C15ull;
+    uint32_t nextRnd() { xs ^= xs << 13; xs ^= xs >> 7; xs ^= xs << 17; return (uint32_t)(xs >> 32); }
     float noiseSigma = 0, scale = 1;
-    std::vector<cf32> pending;                          // shaped samples not handed out yet
-    size_t pendPos = 0;
 
     bool second(uint64_t sf) const { return cfg.changeAfterSuper >= 0 && sf >= (uint64_t)cfg.changeAfterSuper; }
     const std::vector<StreamCfg>& streamsAt(uint64_t sf) const { return second(sf) ? cfg.streams2 : cfg.streams; }
 
     // the eight frames of the next super-frame
-    void superFrame(std::vector<cf32>& out) {
+    __attribute__((noinline)) void superFrame(std::vector<cf32>& out) {
         const uint64_t sf = super++;
         std::vector<int> order;
         Tmcc now, announced;
@@ -135,48 +139,51 @@ struct Generator::Impl {
         }
     }
 
-    void ensureSymbols(long long upto) {   // symbols with index < upto exist
-        while (base + (long long)hist.size() < upto) {
+    __attribute__((noinline)) void ensureSymbols(long long upto) {   // symbols with index < upto exist
+        while (base + (long long)histR.size() < upto) {
             std::vector<cf32> f;
             superFrame(f);
-            hist.insert(hist.end(), f.begin(), f.end());
+            for (const cf32& v : f) { histR.push_back(v.real()); histI.push_back(v.imag()); }
         }
     }
 
-    void produce(size_t n) {
-        pending.erase(pending.begin(), pending.begin() + (long)pendPos);
-        pendPos = 0;
-        const size_t old = pending.size();
-        pending.resize(old + n);
+    void produce(cf32* dst, size_t n) {   // straight into the caller's buffer: the cost of a call follows its size
+        ensureSymbols(k0 + (long long)((double)n * dt) + half + 3);
+        const float* hr = histR.data();
+        const float* hi = histI.data();
+        const float* tp = taps.data();
+        const int span = 2 * half;
+        // pass 1: the shaped samples, the position kept in fixed point (symbol number and a 40-bit fraction), the nearest of the fine phases
         for (size_t i = 0; i < n; i++) {
-            const long long k0 = (long long)std::floor(t);
-            ensureSymbols(k0 + half + 2);
-            const double fr = t - (double)k0;
-            const double ph = fr * kPhases;
-            const int p0 = (int)ph;
-            const float w = (float)(ph - p0);
-            const float* r0 = &taps[(size_t)p0 * 2 * (size_t)half];
-            const float* r1 = &taps[(size_t)(p0 + 1) * 2 * (size_t)half];
-            float re = 0, im = 0;
-            // output = sum over symbols k of s[k] h(t - k), k from k0 - half + 1 to k0 + half
-            const cf32* sy = &hist[(size_t)(k0 - half + 1 - base)];
-            for (int m = 0; m < 2 * half; m++) {
-                const float h = r0[m] + w * (r1[m] - r0[m]);
-                re += sy[m].real() * h; im += sy[m].imag() * h;
-            }
-            std::complex<double> o = std::complex<double>(re, im) * rot;
-            rot *= step;
+            const int p0 = (int)(((frac >> 29) + 1) >> 1);   // 0 .. kPhases
+            const float* r0 = tp + (size_t)p0 * (size_t)span;
+            const size_t at = (size_t)(k0 - half + 1 - base);
+            const float* sr = hr + at;
+            const float* si = hi + at;
+            float a0r[4] = {0, 0, 0, 0}, a0i[4] = {0, 0, 0, 0};
+            for (int m = 0; m < span; m += 4)
+                for (int l = 0; l < 4; l++) { a0r[l] += sr[m + l] * r0[m + l]; a0i[l] += si[m + l] * r0[m + l]; }
+            dst[i] = cf32((a0r[0] + a0r[2]) + (a0r[1] + a0r[3]), (a0i[0] + a0i[2]) + (a0i[1] + a0i[3]));
+            frac += dtFrac;
+            k0 += dtInt;
+            if (frac >= kOne) { frac -= kOne; k0++; }
+        }
+        // pass 2: carrier offset, noise and level
+        for (size_t i = 0; i < n; i++) {
+            const double re = dst[i].real(), im = dst[i].imag();
+            const double orr = re * rot.real() - im * rot.imag(), oi = re * rot.imag() + im * rot.real();
+            rot = std::complex<double>(rot.real() * step.real() - rot.imag() * step.imag(), rot.real() * step.imag() + rot.imag() * step.real());
             if ((i & 1023) == 1023) rot /= std::abs(rot);
             float nr = 0, ni = 0;
-            if (noiseSigma > 0) { nr = nd(rng) * noiseSigma; ni = nd(rng) * noiseSigma; }
-            pending[old + i] = cf32(((float)o.real() + nr) * scale, ((float)o.imag() + ni) * scale);
-            t += dt;
+            if (noiseSigma > 0) { const uint32_t u = nextRnd(), v = nextRnd(); nr = noiseTab[u & 0x3FFFF] * noiseSigma; ni = noiseTab[v & 0x3FFFF] * noiseSigma; }
+            dst[i] = cf32(((float)orr + nr) * scale, ((float)oi + ni) * scale);
         }
         // drop symbols that can no longer be reached
-        const long long keepFrom = (long long)std::floor(t) - half;
+        const long long keepFrom = k0 - half;
         if (keepFrom - base > 10 * kFrameSyms) {
             const long long cut = keepFrom - base;
-            hist.erase(hist.begin(), hist.begin() + cut);
+            histR.erase(histR.begin(), histR.begin() + cut);
+            histI.erase(histI.begin(), histI.begin() + cut);
             base += cut;
         }
     }
@@ -197,15 +204,20 @@ Generator::Generator(const GenConfig& cfg) : p_(new Impl) {
             m.taps[(size_t)p * 2 * (size_t)m.half + (size_t)mm] = (float)dvbs::rrcAt(d, kRollOff);
         }
     m.dt = cfg.symbolRate * (1.0 + cfg.clockPpm * 1e-6) / cfg.sampleRate;
-    m.t = 0;
+    { const double fl = std::floor(m.dt); m.dtInt = (long long)fl; m.dtFrac = (uint64_t)std::llround((m.dt - fl) * (double)Impl::kOne); if (m.dtFrac >= Impl::kOne) { m.dtFrac -= Impl::kOne; m.dtInt++; } }
     m.base = -(long long)m.half;
-    m.hist.assign((size_t)m.half, cf32(0, 0));
+    m.histR.assign((size_t)m.half, 0.f);
+    m.histI.assign((size_t)m.half, 0.f);
     const double w = 2.0 * dect2::math::kPi * cfg.cfoHz / cfg.sampleRate;
     m.step = std::complex<double>(std::cos(w), std::sin(w));
     if (cfg.snrDb < 150) {
         const double esn0 = std::pow(10.0, cfg.snrDb / 10.0);
         const double var = (cfg.sampleRate / cfg.symbolRate) / esn0;   // complex noise power per sample for unit signal power
         m.noiseSigma = (float)std::sqrt(var / 2.0);
+        std::normal_distribution<float> nd(0.f, 1.f);
+        m.noiseTab.resize(1u << 18);
+        for (auto& v : m.noiseTab) v = nd(m.rng);
+        m.xs ^= (uint64_t)cfg.seed * 0xD1B54A32D192ED03ull + 1;
         m.scale = (float)(cfg.level / std::sqrt(1.0 + var));
     } else {
         m.scale = (float)cfg.level;
@@ -224,12 +236,9 @@ double Generator::sampleRate() const { return p_->cfg.sampleRate; }
 void Generator::generate(cf32* out, size_t n) {
     Impl& m = *p_;
     if (!m.ok) { std::fill(out, out + n, cf32(0, 0)); return; }
-    size_t done = 0;
-    while (done < n) {
-        if (m.pendPos >= m.pending.size()) m.produce(std::min<size_t>(65536, n - done > 4096 ? n - done : 4096));
-        const size_t take = std::min(n - done, m.pending.size() - m.pendPos);
-        memcpy(out + done, m.pending.data() + m.pendPos, take * sizeof(cf32));
-        m.pendPos += take;
+    for (size_t done = 0; done < n;) {
+        const size_t take = std::min<size_t>(n - done, 8192);
+        m.produce(out + done, take);
         done += take;
     }
 }
