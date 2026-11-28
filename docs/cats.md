@@ -15,8 +15,9 @@ Each decoded packet is a row in the packet list (newest first), with an event lo
 
 ## Error correction
 
-The packets are protected by a rate 1/2 LDPC code. LDPC correction is not done yet, so only packets that arrive clean (the CRC is good without any
-correction) are decoded. A packet with bit errors is counted as bad and not shown.
+The packets are protected by a rate 1/2 LDPC code (CCSDS TC and TM codes). The receiver decodes it with soft-decision min-sum: a packet with
+bit errors is corrected when the parity allows it, and accepted only when the CRC then matches. The sync word may have up to two wrong bits,
+and a damaged length field is retried with its least certain bits flipped. Tested in `cats_ldpc` (decode rate against SNR, hard decision and LDPC).
 
 ## Test signal
 
@@ -25,4 +26,4 @@ tested.
 
 ## Tests
 
-`cats_loop` (generator and receiver), `cats_mode` (wiring), `cats_engine` (engine standard 902, active standard 901, family 900).
+`cats_loop` (generator and receiver), `cats_ldpc` (LDPC correction and the SNR sweep), `cats_mode` (wiring), `cats_engine` (engine standard 902, active standard 901, family 900).

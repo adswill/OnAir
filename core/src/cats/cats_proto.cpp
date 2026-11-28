@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 // CATS framing and whiskers (cats.h). The LDPC chunk choice and the circulant encoder follow libCATS (Cam K. VE3KCN, BSD-3-Clause).
 #include "dect2/cats/cats.h"
+#include <algorithm>
 #include <cmath>
 #include <cstring>
 
@@ -12,14 +13,14 @@ extern const uint64_t tc128_matrix[], tc256_matrix[], tc512_matrix[], tm2048_mat
 }
 
 namespace {
-struct Code { int n, k, circ; const uint64_t* m; };   // code length and data length in bits, circulant size, matrix
+struct Code { int n, k, circ; const uint64_t* m; int id; };   // code length and data length in bits, circulant size, matrix
 
 const Code& pickCode(size_t len) {
-    static const Code c128{128, 64, 128 / 8, tables::tc128_matrix};
-    static const Code c256{256, 128, 256 / 8, tables::tc256_matrix};
-    static const Code c512{512, 256, 512 / 8, tables::tc512_matrix};
-    static const Code m2048{2048, 1024, 512 / 4, tables::tm2048_matrix};
-    static const Code m8192{8192, 4096, 2048 / 4, tables::tm8192_matrix};
+    static const Code c128{128, 64, 128 / 8, tables::tc128_matrix, 0};
+    static const Code c256{256, 128, 256 / 8, tables::tc256_matrix, 1};
+    static const Code c512{512, 256, 512 / 8, tables::tc512_matrix, 2};
+    static const Code m2048{2048, 1024, 512 / 4, tables::tm2048_matrix, 3};
+    static const Code m8192{8192, 4096, 2048 / 4, tables::tm8192_matrix, 4};
     if (len >= 512) return m8192;
     if (len >= 128) return m2048;
     if (len >= 32) return c512;
@@ -217,13 +218,81 @@ bool decodeBody(const std::vector<uint8_t>& body, Packet& out) {
     interleave(d, true);
     const size_t len = d[d.size() - 2] | (d[d.size() - 1] << 8);
     if (len < 3 || len >= d.size()) return false;
-    d.resize(len);   // data bits only; LDPC parity is not used to correct yet
+    d.resize(len);   // hard decision, data bits only; decodeSoft corrects with the parity
     whiten(d, len);
     const uint16_t want = (uint16_t)(d[len - 2] | (d[len - 1] << 8));
     out = Packet();
     out.dataFecOk = crc16(d.data(), len - 2) == want;
     if (!out.dataFecOk) return false;
     return parseWhiskers(d.data(), len - 2, out);
+}
+
+namespace {
+size_t bodySize(size_t len) {
+    size_t t = len + 2;
+    for (size_t i = 0; i < len;) { const Code& c = pickCode(len - i); t += (size_t)c.k / 8; i += (size_t)c.k / 8; }
+    return t;
+}
+
+bool softAttempt(const float* x, size_t L, Packet& out) {
+    size_t lo = 3, hi = L, len = 0;   // bodySize rises with len: find the len whose body is L bytes
+    while (lo <= hi) {
+        const size_t mid = (lo + hi) / 2, b = bodySize(mid);
+        if (b == L) { len = mid; break; }
+        if (b < L) lo = mid + 1; else { if (mid == 0) break; hi = mid - 1; }
+    }
+    if (!len) return false;
+    const size_t nb = L * 8;
+    double a = 0, v = 0;
+    for (size_t i = 0; i < nb; i++) a += std::fabs(x[i]);
+    a /= (double)nb;
+    for (size_t i = 0; i < nb; i++) { const double e = std::fabs(x[i]) - a; v += e * e; }
+    v = std::max(v / (double)nb, 0.04 * a * a);
+    if (a <= 0) return false;
+    std::vector<float> d(nb);   // deinterleaved LLRs, positive = bit 1
+    size_t k = 0;
+    for (size_t i = 0; i < 32; i++)
+        for (size_t j = i; j < nb; j += 32, k++) d[j] = (float)std::max(-20.0, std::min(20.0, 2.0 * a * x[k] / v));
+    std::vector<uint8_t> data(len, 0);
+    for (size_t i = 0; i < len;) {
+        const size_t rem = len - i;
+        const Code& c = pickCode(rem);
+        const size_t dl = (size_t)c.k / 8;
+        if (len + i + dl > L - 2) return false;
+        std::vector<float> in((size_t)c.n + (c.id == 3 ? 512 : c.id == 4 ? 2048 : 0), 0.f);
+        for (size_t j = 0; j < dl * 8; j++)
+            in[j] = j / 8 < rem ? d[(i + j / 8) * 8 + j % 8] : (((0xAA >> (7 - j % 8)) & 1) ? 30.f : -30.f);
+        for (size_t j = 0; j < dl * 8; j++) in[dl * 8 + j] = d[(len + i) * 8 + j];
+        std::vector<uint8_t> dec;
+        ldpcDecode(c.id, in, dec, 60);
+        std::memcpy(data.data() + i, dec.data(), std::min(rem, dl));
+        i += dl;
+    }
+    whiten(data, len);
+    const uint16_t want = (uint16_t)(data[len - 2] | (data[len - 1] << 8));
+    out = Packet();
+    if (crc16(data.data(), len - 2) != want) return false;
+    out.dataFecOk = true;
+    return parseWhiskers(data.data(), len - 2, out);
+}
+}  // namespace
+
+bool decodeSoft(const float* x, size_t n, Packet& out) {
+    if (n < 16 + 8 * 5) return false;
+    auto lenOf = [&](int flip) {
+        size_t L = 0;
+        for (int b = 0; b < 16; b++) { bool bit = x[b] > 0; if (b == flip) bit = !bit; if (bit) L |= (size_t)1 << ((b / 8) * 8 + (7 - b % 8)); }
+        return L;
+    };
+    int order[16];
+    for (int i = 0; i < 16; i++) order[i] = i;
+    std::sort(order, order + 16, [&](int a, int b) { return std::fabs(x[a]) < std::fabs(x[b]); });
+    for (int t = 0; t < 4; t++) {
+        const size_t L = lenOf(t == 0 ? -1 : order[t - 1]);
+        if (L < 5 || L > (size_t)kMaxLen * 2 + 4 || 16 + L * 8 > n) continue;
+        if (softAttempt(x + 16, L, out)) return true;
+    }
+    return false;
 }
 
 }  // namespace cats
