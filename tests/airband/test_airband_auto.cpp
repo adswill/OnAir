@@ -123,6 +123,16 @@ static void hopper() {
     CHECK(visits[3] > others, "the busy capture is revisited more often: %d against at most %d", visits[3], others);
     for (size_t g = 0; g < h.groups(); g++) if (g != 3) CHECK(maxGap[g] <= 200, "capture %zu rechecked within 200 s (gap %.0f)", g, maxGap[g]);
     printf("  hopper: %d hops in 900 s, busy capture %d visits, quiet ones %d at most\n", hops, visits[3], others);
+    // the reason of a move: a capture with activity is 'busy', an empty one is the next in turn
+    AirbandHopper b; b.plan(2.0e6); b.locate(b.centerOf(0), 0);
+    b.noteActivity(0.5 * (b.loOf(5) + b.hiOf(5)), 0.5);
+    int gb = -1;
+    for (double t = 1; t < 200 && gb < 0; t += 0.1) gb = b.tick(t, false, b.centerOf(0));
+    CHECK(gb == 5 && b.lastBusy(), "a move to the capture with activity says busy (%d)", gb);
+    AirbandHopper q; q.plan(2.0e6); q.locate(q.centerOf(0), 0);
+    int gq = -1;
+    for (double t = 1; t < 200 && gq < 0; t += 0.1) gq = q.tick(t, false, q.centerOf(0));
+    CHECK(gq > 0 && !q.lastBusy(), "a move to an empty capture says next (%d)", gq);
     // it stays while a transmission is open (up to the limit), then goes on
     AirbandHopper s; s.plan(2.0e6);
     s.locate(s.centerOf(2), 0);
