@@ -888,6 +888,164 @@ void restoreDefaultView(App& a) {
     savePrefs(a);
 }
 
+// Every menu of the full menu bar (File, Mode, View, Memory, Server, Settings, Help). Also the "More" menu of the simple bar, so nothing is lost.
+static void fullMenus(App& a) {
+    const bool running = a.engine.running();
+    menuAccelOpen((int)menugroups::TopMenu::File, tr("File"));
+    if (ImGui::BeginMenu(tr("File"))) {
+        if (ImGui::MenuItem(tr(running ? "Stop receiver" : "Start receiver"), "Space")) { if (running) a.engine.stop(); else startReceiver(a); }
+        ImGui::Separator();
+        workspaceMenu(a);
+        ImGui::Separator();
+        if (ImGui::MenuItem(tr("Streamer mode"), nullptr, streamer::on())) plat::prefs().setB("streamerMode", !streamer::on());   // hides the location and addresses (Settings > Streamer)
+        ImGui::Separator();
+        if (ImGui::MenuItem(tr("Exit program"), "Alt+F4")) { if (gWindow) glfwSetWindowShouldClose(gWindow, GLFW_TRUE); }
+        ImGui::EndMenu();
+    }
+    menuAccelOpen((int)menugroups::TopMenu::Mode, tr("Mode"));
+    if (ImGui::BeginMenu(tr("Mode"))) {
+        // one submenu per category of the Mode Browser (kGroupNames, table order); a category over 25 modes gets a second level of chunks
+        // (menu_groups.h). The keys 1-9 still pick the first nine listed modes in table order, whatever the submenus.
+        static std::vector<int> keyOf;
+        keyOf.assign(kNumModes, 0);
+        for (int g = 0, key = 0; g < kNumGroups; g++)
+            for (int i = 0; i < kNumModes; i++) if (kModes[i].group == g && modeListed(a, kModes[i])) keyOf[i] = ++key;
+        auto modeItem = [&](int i) {
+            char k[4]; snprintf(k, sizeof k, "%d", keyOf[i]);
+            if (ImGui::MenuItem(kModes[i].name, keyOf[i] <= 9 ? k : nullptr, modeSelected(a, kModes[i]))) selectMode(a, kModes[i].family, kModes[i].subId);   // only 1-9 are keys
+        };
+        for (int g = 0; g < kNumGroups; g++) {
+            if (!modeGroupListed(a, g)) continue;   // Modes shown: a hidden group leaves the menu
+            std::vector<int> rows;
+            bool hasCurrent = false;
+            for (int i = 0; i < kNumModes; i++) if (kModes[i].group == g && modeListed(a, kModes[i])) { rows.push_back(i); hasCurrent |= modeSelected(a, kModes[i]); }
+            const std::string title = std::string(tr(kGroupNames[g])) + "  (" + std::to_string(rows.size()) + ")" + (hasCurrent ? "  *" : "") + "###modegrp" + std::to_string(g);
+            if (!ImGui::BeginMenu(title.c_str())) continue;
+            const int n = (int)rows.size(), chunks = menugroups::chunkCount(n);
+            if (chunks == 1) { for (int i : rows) modeItem(i); }
+            else for (int c = 0; c < chunks; c++) {
+                int cb, ce; menugroups::chunkRange(n, c, cb, ce);
+                bool cur = false;
+                for (int j = cb; j < ce; j++) cur |= modeSelected(a, kModes[rows[j]]);
+                const std::string ct = std::string(kModes[rows[cb]].name) + "  ...  " + kModes[rows[ce - 1]].name + "  (" + std::to_string(ce - cb) + ")" + (cur ? "  *" : "") + "###modegrp" + std::to_string(g) + "_" + std::to_string(c);
+                if (!ImGui::BeginMenu(ct.c_str())) continue;
+                for (int j = cb; j < ce; j++) modeItem(rows[j]);
+                ImGui::EndMenu();
+            }
+            ImGui::EndMenu();
+        }
+        ImGui::Separator();
+        if (ImGui::MenuItem(tr("Browse all modes..."), "M")) modePickerOpen(a);
+        if (ImGui::MenuItem(tr("Modes shown..."))) a.modeVisOpen = true;
+        ImGui::EndMenu();
+    }
+    viewMenu(a);
+    const float mx0 = ImGui::GetCursorScreenPos().x, my0 = ImGui::GetWindowPos().y, my1 = my0 + ImGui::GetWindowHeight();
+    memoryMenu(a);
+    const float mx1 = ImGui::GetCursorScreenPos().x;
+    tourMark("memory", ImVec2(mx0, my0), ImVec2(mx1, my1));
+    mapSendServerMenu(a);
+    if (gAltMenu == menugroups::TopMenu::Settings) { settingsOpen() = !settingsOpen(); gAltMenu = menugroups::TopMenu::None; }   // Alt+S
+    if (ImGui::MenuItem(tr("Settings"), inputmap::shortcut(inputmap::Action::OpenSettings).c_str())) settingsOpen() = !settingsOpen();   // a window of its own, not a submenu (Ctrl+, by default; the menu shows the user's key)
+    const float sx1 = ImGui::GetCursorScreenPos().x;
+    tourMark("server", ImVec2(mx1, my0), ImVec2(sx1, my1));
+    const float hx0 = ImGui::GetCursorScreenPos().x;
+    menuAccelOpen((int)menugroups::TopMenu::Help, tr("Help"));
+    if (ImGui::BeginMenu(tr("Help"))) {
+        if (ImGui::MenuItem(tr("Credits"))) { a.creditsOpen = true; a.creditsTab = 0; }
+        ImGui::Separator();
+        if (ImGui::BeginMenu(tr("Setup and lessons"))) {
+            if (ImGui::MenuItem(tr("Run setup again"))) setupWizardOpen(a);
+            if (ImGui::MenuItem(tr("Lessons"))) a.lessonsOpen = true;
+            if (ImGui::MenuItem(tr("Continue the lessons"))) lessonsStart(a);
+            if (ImGui::MenuItem(tr("Concepts (glossary)"))) a.glossaryOpen = true;
+            if (ImGui::MenuItem(tr("Checkup"))) a.checkupOpen = true;
+            ImGui::EndMenu();
+        }
+        if (ImGui::BeginMenu(tr("Guided tours"))) {
+            if (ImGui::MenuItem(tr("Overview"))) tourStart(a);
+            ImGui::Separator();
+            int nt = 0;
+            const tour::Tour* ts = tour::tours(&nt);
+            for (int i = 0; i < nt; i++) if (ImGui::MenuItem(tr(ts[i].title))) tourStartTour(a, i);
+            ImGui::EndMenu();
+        }
+        if (ImGui::MenuItem(tr("Get me listening"))) listenWizardOpen(a);
+        if (ImGui::MenuItem(tr("Guided tour"))) tourStart(a);
+        ImGui::Separator();
+        if (ImGui::MenuItem(tr("Documentation"))) dect2::openUrl("https://on-air.dev/docs/");
+        if (ImGui::MenuItem(tr("Troubleshooting"))) dect2::openUrl("https://on-air.dev/docs/troubleshooting/");
+        if (ImGui::MenuItem(tr("Hardware"))) a.hardwareOpen = true;
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("This computer, the minimum requirements and which video and audio formats work here"));
+        if (ImGui::MenuItem(tr("Voice codecs"))) a.voiceCodecsOpen = true;
+        if (ImGui::MenuItem(tr("Voice monitor"))) voiceui::open();
+        if (ImGui::MenuItem(tr("Website"))) dect2::openUrl("https://on-air.dev/");
+        if (ImGui::MenuItem(tr("Join the OnAir Discord"))) dect2::openUrl(appcodec::discordInviteUrl());
+        if (ImGui::MenuItem(tr("Credits and licences"))) { a.creditsOpen = true; a.creditsTab = 1; }
+        ImGui::Separator();
+        if (ImGui::MenuItem(tr("Report a problem"), "Ctrl+D")) debugReportRequest();
+        ImGui::EndMenu();
+    }
+    tourMark("help", ImVec2(hx0, my0), ImVec2(ImGui::GetCursorScreenPos().x, my1));
+}
+
+// Simple menus (Settings > Appearance > Simple layout, #592): five task menus and one "More" with the complete set. Plain words; the
+// items are the ones of the full menus, not copies of their panels. DECT2_SIMPLEMENUS=1 forces it on (layout check, tools/ui_layout_check.sh).
+bool simpleMenus() {
+    if (const char* e = getenv("DECT2_SIMPLEMENUS")) return e[0] == '1';
+    return plat::prefs().getB("uiSimpleMenus", false);
+}
+
+static void toolById(App& a, menugroups::Tool id) {
+    int n = 0;
+    const menugroups::ToolItem* it = menugroups::toolItems(n);
+    for (int i = 0; i < n; i++) if (it[i].id == id) { toolMenuItem(a, it[i]); return; }
+}
+
+static void simpleMenuBar(App& a) {
+    using T = menugroups::Tool;
+    const bool running = a.engine.running();
+    if (ImGui::BeginMenu(tr("Listen"))) {
+        if (ImGui::MenuItem(tr(running ? "Stop receiver" : "Start receiver"), "Space")) { if (running) a.engine.stop(); else startReceiver(a); }
+        if (ImGui::MenuItem(tr("Choose a mode..."), "M")) modePickerOpen(a);
+        if (ImGui::MenuItem(tr("Get me listening"))) listenWizardOpen(a);
+        ImGui::Separator();
+        toolById(a, T::Frequencies);
+        memoryMenu(a);
+        ImGui::EndMenu();
+    }
+    if (ImGui::BeginMenu(tr("Decode"))) {
+        if (ImGui::MenuItem(tr("Choose a mode..."), "M")) modePickerOpen(a);
+        if (ImGui::MenuItem(tr("Modes shown..."))) a.modeVisOpen = true;
+        ImGui::Separator();
+        toolById(a, T::Messages);
+        toolById(a, T::Transcripts);
+        toolById(a, T::Map);
+        toolById(a, T::Heard);
+        ImGui::EndMenu();
+    }
+    if (ImGui::BeginMenu(tr("Record"))) {
+        if (ImGui::MenuItem(tr("Record the radio signal (IQ)"))) toggleIqRecording(a);
+        toolById(a, T::Recordings);
+        toolById(a, T::Scheduler);
+        toolById(a, T::Backup);
+        ImGui::EndMenu();
+    }
+    if (ImGui::MenuItem(tr("Settings"), inputmap::shortcut(inputmap::Action::OpenSettings).c_str())) settingsOpen() = !settingsOpen();
+    if (ImGui::BeginMenu(tr("Help"))) {
+        if (ImGui::MenuItem(tr("Guided tour"))) tourStart(a);
+        if (ImGui::MenuItem(tr("Run setup again"))) setupWizardOpen(a);
+        if (ImGui::MenuItem(tr("Documentation"))) dect2::openUrl("https://on-air.dev/docs/");
+        if (ImGui::MenuItem(tr("Troubleshooting"))) dect2::openUrl("https://on-air.dev/docs/troubleshooting/");
+        if (ImGui::MenuItem(tr("Report a problem"), "Ctrl+D")) debugReportRequest();
+        ImGui::EndMenu();
+    }
+    if (ImGui::BeginMenu(tr("More"))) {   // File, Mode, View, Memory, Server, Settings and Help as before
+        fullMenus(a);
+        ImGui::EndMenu();
+    }
+}
+
 float menuBar(App& a) {
     float menuH = 0;
     // #596: Alt+letter opens the menu (ImGui has no mnemonics); not while typing, not with Ctrl/Shift/Super, not on macOS where Option types characters
@@ -899,106 +1057,10 @@ float menuBar(App& a) {
                 if (ImGui::IsKeyPressed((ImGuiKey)k, false)) { gAltMenu = menugroups::menuForAccelerator((char)('a' + (k - ImGuiKey_A))); break; }
     }
     // a taller bar: the buttons at its right end (credit, Support, version, Clear all) and the menu titles get room below their text
-    ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(ImGui::GetStyle().FramePadding.x, ImGui::GetStyle().FramePadding.y + 3 * gUi));
+    ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(ImGui::GetStyle().FramePadding.x, ImGui::GetStyle().FramePadding.y + (simpleMenus() ? 6 : 3) * gUi));   // simple menus: a taller bar, bigger targets
     if (ImGui::BeginMainMenuBar()) {
         menuH = ImGui::GetWindowHeight();
-        const bool running = a.engine.running();
-        menuAccelOpen((int)menugroups::TopMenu::File, tr("File"));
-        if (ImGui::BeginMenu(tr("File"))) {
-            if (ImGui::MenuItem(tr(running ? "Stop receiver" : "Start receiver"), "Space")) { if (running) a.engine.stop(); else startReceiver(a); }
-            ImGui::Separator();
-            workspaceMenu(a);
-            ImGui::Separator();
-            if (ImGui::MenuItem(tr("Streamer mode"), nullptr, streamer::on())) plat::prefs().setB("streamerMode", !streamer::on());   // hides the location and addresses (Settings > Streamer)
-            ImGui::Separator();
-            if (ImGui::MenuItem(tr("Exit program"), "Alt+F4")) { if (gWindow) glfwSetWindowShouldClose(gWindow, GLFW_TRUE); }
-            ImGui::EndMenu();
-        }
-        menuAccelOpen((int)menugroups::TopMenu::Mode, tr("Mode"));
-        if (ImGui::BeginMenu(tr("Mode"))) {
-            // one submenu per category of the Mode Browser (kGroupNames, table order); a category over 25 modes gets a second level of chunks
-            // (menu_groups.h). The keys 1-9 still pick the first nine listed modes in table order, whatever the submenus.
-            static std::vector<int> keyOf;
-            keyOf.assign(kNumModes, 0);
-            for (int g = 0, key = 0; g < kNumGroups; g++)
-                for (int i = 0; i < kNumModes; i++) if (kModes[i].group == g && modeListed(a, kModes[i])) keyOf[i] = ++key;
-            auto modeItem = [&](int i) {
-                char k[4]; snprintf(k, sizeof k, "%d", keyOf[i]);
-                if (ImGui::MenuItem(kModes[i].name, keyOf[i] <= 9 ? k : nullptr, modeSelected(a, kModes[i]))) selectMode(a, kModes[i].family, kModes[i].subId);   // only 1-9 are keys
-            };
-            for (int g = 0; g < kNumGroups; g++) {
-                if (!modeGroupListed(a, g)) continue;   // Modes shown: a hidden group leaves the menu
-                std::vector<int> rows;
-                bool hasCurrent = false;
-                for (int i = 0; i < kNumModes; i++) if (kModes[i].group == g && modeListed(a, kModes[i])) { rows.push_back(i); hasCurrent |= modeSelected(a, kModes[i]); }
-                const std::string title = std::string(tr(kGroupNames[g])) + "  (" + std::to_string(rows.size()) + ")" + (hasCurrent ? "  *" : "") + "###modegrp" + std::to_string(g);
-                if (!ImGui::BeginMenu(title.c_str())) continue;
-                const int n = (int)rows.size(), chunks = menugroups::chunkCount(n);
-                if (chunks == 1) { for (int i : rows) modeItem(i); }
-                else for (int c = 0; c < chunks; c++) {
-                    int cb, ce; menugroups::chunkRange(n, c, cb, ce);
-                    bool cur = false;
-                    for (int j = cb; j < ce; j++) cur |= modeSelected(a, kModes[rows[j]]);
-                    const std::string ct = std::string(kModes[rows[cb]].name) + "  ...  " + kModes[rows[ce - 1]].name + "  (" + std::to_string(ce - cb) + ")" + (cur ? "  *" : "") + "###modegrp" + std::to_string(g) + "_" + std::to_string(c);
-                    if (!ImGui::BeginMenu(ct.c_str())) continue;
-                    for (int j = cb; j < ce; j++) modeItem(rows[j]);
-                    ImGui::EndMenu();
-                }
-                ImGui::EndMenu();
-            }
-            ImGui::Separator();
-            if (ImGui::MenuItem(tr("Browse all modes..."), "M")) modePickerOpen(a);
-            if (ImGui::MenuItem(tr("Modes shown..."))) a.modeVisOpen = true;
-            ImGui::EndMenu();
-        }
-        viewMenu(a);
-        const float mx0 = ImGui::GetCursorScreenPos().x, my0 = ImGui::GetWindowPos().y, my1 = my0 + ImGui::GetWindowHeight();
-        memoryMenu(a);
-        const float mx1 = ImGui::GetCursorScreenPos().x;
-        tourMark("memory", ImVec2(mx0, my0), ImVec2(mx1, my1));
-        mapSendServerMenu(a);
-        if (gAltMenu == menugroups::TopMenu::Settings) { settingsOpen() = !settingsOpen(); gAltMenu = menugroups::TopMenu::None; }   // Alt+S
-        if (ImGui::MenuItem(tr("Settings"), inputmap::shortcut(inputmap::Action::OpenSettings).c_str())) settingsOpen() = !settingsOpen();   // a window of its own, not a submenu (Ctrl+, by default; the menu shows the user's key)
-        const float sx1 = ImGui::GetCursorScreenPos().x;
-        tourMark("server", ImVec2(mx1, my0), ImVec2(sx1, my1));
-        const float hx0 = ImGui::GetCursorScreenPos().x;
-        menuAccelOpen((int)menugroups::TopMenu::Help, tr("Help"));
-        if (ImGui::BeginMenu(tr("Help"))) {
-            if (ImGui::MenuItem(tr("Credits"))) { a.creditsOpen = true; a.creditsTab = 0; }
-            ImGui::Separator();
-            if (ImGui::BeginMenu(tr("Setup and lessons"))) {
-                if (ImGui::MenuItem(tr("Run setup again"))) setupWizardOpen(a);
-                if (ImGui::MenuItem(tr("Lessons"))) a.lessonsOpen = true;
-                if (ImGui::MenuItem(tr("Continue the lessons"))) lessonsStart(a);
-                if (ImGui::MenuItem(tr("Concepts (glossary)"))) a.glossaryOpen = true;
-                if (ImGui::MenuItem(tr("Checkup"))) a.checkupOpen = true;
-                ImGui::EndMenu();
-            }
-            if (ImGui::BeginMenu(tr("Guided tours"))) {
-                if (ImGui::MenuItem(tr("Overview"))) tourStart(a);
-                ImGui::Separator();
-                int nt = 0;
-                const tour::Tour* ts = tour::tours(&nt);
-                for (int i = 0; i < nt; i++) if (ImGui::MenuItem(tr(ts[i].title))) tourStartTour(a, i);
-                ImGui::EndMenu();
-            }
-            if (ImGui::MenuItem(tr("Get me listening"))) listenWizardOpen(a);
-            if (ImGui::MenuItem(tr("Guided tour"))) tourStart(a);
-            ImGui::Separator();
-            if (ImGui::MenuItem(tr("Documentation"))) dect2::openUrl("https://on-air.dev/docs/");
-            if (ImGui::MenuItem(tr("Troubleshooting"))) dect2::openUrl("https://on-air.dev/docs/troubleshooting/");
-            if (ImGui::MenuItem(tr("Hardware"))) a.hardwareOpen = true;
-            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("This computer, the minimum requirements and which video and audio formats work here"));
-            if (ImGui::MenuItem(tr("Voice codecs"))) a.voiceCodecsOpen = true;
-            if (ImGui::MenuItem(tr("Voice monitor"))) voiceui::open();
-            if (ImGui::MenuItem(tr("Website"))) dect2::openUrl("https://on-air.dev/");
-            if (ImGui::MenuItem(tr("Join the OnAir Discord"))) dect2::openUrl(appcodec::discordInviteUrl());
-            if (ImGui::MenuItem(tr("Credits and licences"))) { a.creditsOpen = true; a.creditsTab = 1; }
-            ImGui::Separator();
-            if (ImGui::MenuItem(tr("Report a problem"), "Ctrl+D")) debugReportRequest();
-            ImGui::EndMenu();
-        }
-        tourMark("help", ImVec2(hx0, my0), ImVec2(ImGui::GetCursorScreenPos().x, my1));
+        if (simpleMenus()) simpleMenuBar(a); else fullMenus(a);
         menuBarRight(a);
         ImGui::EndMainMenuBar();
     }
@@ -1122,7 +1184,7 @@ void topBar(App& a, ImVec2 disp) {
         modePickerButton(a, "##modes_top");
         const float sumMax = (mw > 0 ? meterX : o.x + W - vw) - 16 * gUi - sumX - modesW;
         summary(a, sumX + modesW, o.y + 6 * gUi, 1.f, sumMax);
-        quickStrip(a, sumX + modesW + std::min(summaryWidth(a), sumMax) + 24 * gUi, (mw > 0 ? meterX : o.x + W - vw) - 18 * gUi, o.y, 40 * gUi);
+        if (!simpleMenus()) quickStrip(a, sumX + modesW + std::min(summaryWidth(a), sumMax) + 24 * gUi, (mw > 0 ? meterX : o.x + W - vw) - 18 * gUi, o.y, 40 * gUi);
         if (mw > 0) levelMeter(a, meterX, o.y, mw);
         ImGui::SetCursorScreenPos(ImVec2(o.x + W - vw + 4 * gUi, o.y + 8 * gUi));
         volumeControl(a, vw);

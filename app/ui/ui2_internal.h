@@ -70,6 +70,7 @@ bool sideDecoderShown(const App& a);
 void sideToolsBody(App& a);
 void sideLogBody(App& a);
 float menuBar(App& a);
+bool simpleMenus();   // Settings > Appearance > Simple layout (#592): five task menus and one More; ui2_shell.cpp
 void restoreDefaultView(App& a);   // the new interface, desktop (not touch), Sidebar layout, no docking: always reachable (Ctrl+Shift+M, View, Settings)
 void topBar(App& a, ImVec2 disp);
 void bottomBar(App& a, ImVec2 disp);

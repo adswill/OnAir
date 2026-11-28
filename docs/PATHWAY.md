@@ -2575,3 +2575,6 @@ Choose a mode: filter row measured and wrapped (both checkboxes on one row when 
 ## 2026-11-28 feat47-664: Memories and Frequencies windows on a second screen
 - Both panels get a "Pop out" button (View windows) that moves them into an OS window of their own with its own ImGui context (shared font atlas); "Put back" or the window's close button returns them. ui/own_window.cpp now holds two slots (memWin, freqWin prefs: out, position, size); a monitor unplugged since brings the window back to the first screen (ui/window_place.h, tested).
 - Written without a local build; checked by CI only. Risk: two extra ImGui contexts with the GLFW back end at once, first thing to check hands-on.
+
+## 2026-11-28 Simple layout option (#592, feat47-592)
+Settings > Appearance > Simple layout (key uiSimpleMenus, off by default): the menu bar shows Listen, Decode, Record, Settings, Help and one More that holds the full set (File, Mode, View, Memory, Server, Settings, Help); a taller bar, no quick strip in the top bar. ui2_shell.cpp: the old menus moved into fullMenus() unchanged. tools/ui_layout_check.sh: SIMPLEMENUS=1. Note: "Simple view" already names the per-mode Command view (Easy mode), so the new option is called Simple layout.
