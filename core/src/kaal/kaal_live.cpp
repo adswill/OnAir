@@ -68,6 +68,8 @@ struct KaalLiveReceiver::Impl {
     RationalResampler r48;
     std::vector<cf32> v48;
     bool v4locked = false;
+    bool v4valid = false;                    // the v4 lock has decoded a slot since it was made (a chirp-like v3 sweep can fool the acquisition)
+    uint64_t v4lockSeen = 0, v4okAtLock = 0, v4badAtLock = 0;
     std::unique_ptr<kaal::v4::SlotVoiceDecoder> v4dec;
     int v4play = -1;
     std::string v4call[4];
@@ -256,7 +258,14 @@ struct KaalLiveReceiver::Impl {
     }
 
     void v4drain() {
-        v4locked = v4rx.stats().locked;
+        const kaal::v4::RxStatsV4 s4 = v4rx.stats();
+        if (!s4.locked) v4valid = false;
+        else if (s4.locks != v4lockSeen) { v4lockSeen = s4.locks; v4okAtLock = s4.slotsOk; v4badAtLock = s4.slotsBad; v4valid = false; }
+        if (s4.locked && !v4valid) {   // a stray slot word can pass on a v3 signal: eight good ones, more than the bad ones, make it a real v4 lock
+            const uint64_t ok = s4.slotsOk - v4okAtLock, bad = s4.slotsBad - v4badAtLock;
+            v4valid = ok >= 8 && ok > bad;
+        }
+        v4locked = s4.locked && v4valid;   // a lock that decodes nothing must not stop the v3 receivers
         kaal::v4::RxSuperframe r;
         while (v4rx.popSuperframe(r)) {
             if (v4play < 0 || !kaal::v4::profileVoice(r.slot[v4play].profile))
@@ -291,7 +300,7 @@ struct KaalLiveReceiver::Impl {
         r48.configure(kWR, 48000.0);
         r48.reset();
         v4rx.configure(48000.0);
-        v4locked = false; v4dec.reset(); v4play = -1; v4texts = 0;
+        v4locked = false; v4valid = false; v4lockSeen = 0; v4okAtLock = 0; v4badAtLock = 0; v4dec.reset(); v4play = -1; v4texts = 0;
         for (auto& c : v4call) c.clear();
         win.resize((size_t)kN);
         for (int k = 0; k < kN; k++) win[(size_t)k] = (float)(0.5 - 0.5 * std::cos(2 * 3.141592653589793 * k / kN));
