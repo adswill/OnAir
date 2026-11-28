@@ -404,6 +404,7 @@ void Engine::applyReset() {
     for (auto& h : rxHfu_) h.reset();
     for (auto& h : rxHfm_) h.reset();
     rxRpr_.reset();
+    rxCats_.reset();
     rxCmmb_.reset();
     rxPh2_.reset();
     rxPh3_.reset();
@@ -572,6 +573,7 @@ void Engine::feedReceiver(int a, const cf32* x, size_t n) {
     if (x40::variantOfActive(a) >= 0) { rxX40_.feed(x, n); return; }   // 4.0 signal modes
     if (a >= 401 && a <= 412) { rxAvRoad_.feed(x, n); return; }   // aviation, rail and road modes
     if (a == 301) { rxAdsl_.feed(x, n); rxFlarm_.feed(x, n); return; }
+    if (a == 901) { rxCats_.feed(x, n); return; }   // CATS
     if (a == 902) { rxCmmb_.feed(x, n); return; }   // CMMB
     if (a == 900) { rxRpr_.feed(x, n); return; }   // Robust Packet
     if (a == 899) { rxEspnow_.feed(x, n); return; }   // ESP-NOW   // ADS-L hears FLARM from the same capture
@@ -773,6 +775,7 @@ void Engine::resetReceiver(int a) {
     case 237: rxFy3m_.reset(); break;
     case 431: case 432: case 433: case 434: case 435: case 436: case 437: case 438: case 439: case 440: rxHfu_[a - 431].reset(); break;
     case kHfuHdrFamily + 1: case kHfuAle3gFamily + 1: case kHfuLink11Family + 1: case kHfu4481Family + 1: rxHfm_[a - kHfuExtraActiveFirst].reset(); break;
+    case 901: rxCats_.reset(); break;
     case 900: rxRpr_.reset(); break;
     case 902: rxCmmb_.reset(); break;
     case 238: rxPh2_.reset(); break;

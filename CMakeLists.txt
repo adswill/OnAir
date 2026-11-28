@@ -272,7 +272,8 @@ target_sources(dect2core PRIVATE core/src/backup/backup.cpp)   # Tools > Backup 
   list(APPEND DECT2_MODES ease)   # first-use helpers across modes (3.8): core/src/ease, app/ease, tests/ease
   list(APPEND DECT2_MODES echolink)   # EchoLink client, GSM 06.10 codec, RF bridge rules (3.9, docs/ECHOLINK-3.9.md): core/src/echolink, app/echolink, tests/echolink
   list(APPEND DECT2_MODES smartnet tetradmo opensky)   # Motorola Type II (320), TETRA Direct Mode (321), OpenSky identifier (322): docs/VOICE-TRUNK-3.8.md
-  list(APPEND DECT2_MODES pactor)   # PACTOR-I monitor (family 203): core/src/pactor, app/pactor, tests/pactor
+  list(APPEND DECT2_MODES cats)   # CATS balloon packet radio (#643): core/src/cats, tests/cats
+list(APPEND DECT2_MODES pactor)   # PACTOR-I monitor (family 203): core/src/pactor, app/pactor, tests/pactor
   list(APPEND DECT2_MODES dvbsh)   # DVB-SH OFDM (SH-A) receiver and generator (family 746, docs/DVBSH-3.9.md): core/src/dvbsh, tests/dvbsh
   list(APPEND DECT2_MODES x40)   # 4.0 signal modes: RC PPM (family 881), UVB-76 (882), GRAVES echoes (883), Radio Jove (884), beacon monitor (885), docs/X40-4.0.md: core/src/x40, app/x40, tests/x40
   list(APPEND DECT2_MODES fbr)   # Fleet Broadcast, UHF SATCOM 16 x 75 Bd (family 870, docs/FBR-3.9.md): core/src/fbr, app/fbr, tests/fbr
@@ -480,7 +481,7 @@ endforeach()
 string(APPEND _mb_inc "};\n")
 file(CONFIGURE OUTPUT ${CMAKE_BINARY_DIR}/generated/modebuilder_examples.inc CONTENT "${_mb_inc}" @ONLY)
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${ONAIR_ROOT}/data/modes)
-add_library(dect2_modebuilder STATIC core/src/modebuilder/def.cpp core/src/modebuilder/bits.cpp core/src/modebuilder/fec.cpp core/src/modebuilder/frames.cpp core/src/modebuilder/gen.cpp core/src/modebuilder/rx.cpp core/src/modebuilder/library.cpp)
+add_library(dect2_modebuilder STATIC core/src/modebuilder/def.cpp core/src/modebuilder/bits.cpp core/src/modebuilder/fec.cpp core/src/modebuilder/frames.cpp core/src/modebuilder/gen.cpp core/src/modebuilder/rx.cpp core/src/modebuilder/library.cpp core/src/modebuilder/ofdm.cpp)   # ofdm.cpp uses the repo FFT (dsp_compat.cpp, which is in dect2core; a test linking only this library compiles it itself)
 target_include_directories(dect2_modebuilder PUBLIC core/include PRIVATE ${CMAKE_BINARY_DIR}/generated)
 target_link_libraries(dect2_modebuilder PUBLIC dect2_automation)
 target_link_libraries(dect2core PUBLIC dect2_modebuilder)
@@ -1702,12 +1703,21 @@ if(DECT2_BUILD_TESTS)
   # Mode Builder: CRC vectors, line codes, FEC, the JSON reader, and generated signals decoded back (noise, offsets, clock errors)
   add_executable(test_modebuilder tests/modebuilder/test_modebuilder.cpp)
   target_link_libraries(test_modebuilder PRIVATE dect2_modebuilder)
+  target_sources(test_modebuilder PRIVATE core/src/dsp/dsp_compat.cpp)   # the FFT without dect2core: portable kernels, as test_fft_bits
+  target_compile_definitions(test_modebuilder PRIVATE DECT2_PORTABLE)
   add_test(NAME modebuilder COMMAND test_modebuilder quick)
   add_test(NAME modebuilder_sweep COMMAND test_modebuilder sweep)
   add_executable(test_mb_signal tests/modebuilder/test_mb_signal.cpp)   # the Signal view (histogram / constellation data) of the Mode Builder
   target_link_libraries(test_mb_signal PRIVATE dect2_modebuilder)
+  target_sources(test_mb_signal PRIVATE core/src/dsp/dsp_compat.cpp)   # the FFT without dect2core: portable kernels, as test_fft_bits
+  target_compile_definitions(test_mb_signal PRIVATE DECT2_PORTABLE)
   target_compile_definitions(test_mb_signal PRIVATE _USE_MATH_DEFINES)
   add_test(NAME mb_signal COMMAND test_mb_signal)
+  add_executable(test_mb_blocks tests/modebuilder/test_mb_blocks.cpp)   # Walsh coding, cyclic framing, custom payloads and OFDM of the Mode Builder (#666)
+  target_link_libraries(test_mb_blocks PRIVATE dect2_modebuilder)
+  target_sources(test_mb_blocks PRIVATE core/src/dsp/dsp_compat.cpp)   # the FFT without dect2core: portable kernels, as test_fft_bits
+  target_compile_definitions(test_mb_blocks PRIVATE DECT2_PORTABLE)
+  add_test(NAME mb_blocks COMMAND test_mb_blocks)
 
   # automations: expression language, rules engine, Lua sandbox, templates, recipes
   add_executable(test_automation tests/automation/test_automation.cpp)
@@ -2030,6 +2040,10 @@ if(DECT2_BUILD_TESTS)
     target_link_libraries(test_pactorhf_mode PRIVATE dect2core)
     target_compile_definitions(test_pactorhf_mode PRIVATE DECT2_SOURCE_DIR="${ONAIR_ROOT}")
     add_test(NAME pactorhf_mode COMMAND test_pactorhf_mode)
+    add_executable(test_cats_mode tests/app/test_cats_mode.cpp)   # CATS: tuning, mode row, engine / panel wiring
+    target_link_libraries(test_cats_mode PRIVATE dect2core)
+    target_compile_definitions(test_cats_mode PRIVATE DECT2_SOURCE_DIR="${ONAIR_ROOT}")
+    add_test(NAME cats_mode COMMAND test_cats_mode)
     add_executable(test_rpr_mode tests/app/test_rpr_mode.cpp)   # Robust Packet: tuning, mode row, engine / panel wiring, honesty strings
     target_link_libraries(test_rpr_mode PRIVATE dect2core)
     target_compile_definitions(test_rpr_mode PRIVATE DECT2_SOURCE_DIR="${ONAIR_ROOT}")
@@ -3521,7 +3535,7 @@ if(DECT2_BUILD_TESTS)
   endforeach()
   # socket/thread timing tests and CPU speed limits: label "timing"; CI runs these apart from the -j 4 run, a failed one twice (ci.yml)
   foreach(t voice_inversion atsc3_synth_basic scan_synth dvbs_engine isdbt_rx radio_mode_glue atv_switch tx wifi_engine multitone_engine native_netradio native_sdrpp feeds feed_targets rooms_net discord_rpc remote_api plugin ais_engine marine_engine inmc_engine scan_soapy dvbc_engine qo100_dvbs_second asterix_engine tx_quality_b tx_quality_a_rt
-          halow_engine wisun_engine iono_engine dtmb_engine mesh_rates kaft_engine ebicab_engine rpr_engine protolab time_ntp native_tci native_kiwisdr iridium_engine
+          halow_engine wisun_engine iono_engine dtmb_engine mesh_rates kaft_engine ebicab_engine rpr_engine cats_engine protolab time_ntp native_tci native_kiwisdr iridium_engine
           time_machine pskdsp_engine atsc3_rxqueue ism_stall inmsat_engine winlink_extmodem sferics_ltpos audio_engine)   # wall-clock deadlines: failed next to the longest tests when ctest started those first (run 42886049629)
     if(TEST ${t})
       set_property(TEST ${t} APPEND PROPERTY LABELS timing)
