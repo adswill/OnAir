@@ -146,6 +146,9 @@ BeaconFit findBeacons(const std::vector<double>& pow, double f0Hz, double binHz,
     return r;
 }
 
+// The two beacons are 500 kHz apart: a sample clock 100 ppm off puts them 50 Hz apart in the same error, so beacons that agree to this are one LNB error.
+static constexpr double kBeaconAgreeHz = 60;
+
 void BeaconTracker::reset() { *this = BeaconTracker(); }
 
 double BeaconTracker::gateHz() const {
@@ -178,13 +181,13 @@ bool BeaconTracker::update(double t, const BeaconMeas m[2]) {
         const bool in0 = m[0].ok && std::fabs(m[0].errHz - p) <= gate, in1 = m[1].ok && std::fabs(m[1].errHz - p) <= gate;
         if (in0 || in1) {
             double z = in0 ? m[0].errHz : m[1].errHz;
-            if (in0 && in1) z = std::fabs(m[0].errHz - m[1].errHz) <= 6 ? 0.5 * (m[0].errHz + m[1].errHz) : std::fabs(m[0].errHz - p) <= std::fabs(m[1].errHz - p) ? m[0].errHz : m[1].errHz;   // two that disagree: the one nearer the prediction (the other has a carrier on it)
+            if (in0 && in1) z = std::fabs(m[0].errHz - m[1].errHz) <= kBeaconAgreeHz ? 0.5 * (m[0].errHz + m[1].errHz) : std::fabs(m[0].errHz - p) <= std::fabs(m[1].errHz - p) ? m[0].errHz : m[1].errHz;   // two that disagree: the one nearer the prediction (the other has a carrier on it)
             candN_ = 0;
             return accept(t, z);
         }
     }
     // no estimate yet, or both beacons are off the prediction: a candidate for a new level, taken when they keep agreeing
-    const bool two = g0 && g1 && std::fabs(m[0].errHz - m[1].errHz) < 12;
+    const bool two = g0 && g1 && std::fabs(m[0].errHz - m[1].errHz) < kBeaconAgreeHz;
     if (g0 && g1 && !two) { candN_ = 0; miss(t); return false; }      // the beacons disagree: something else than the beacons
     const double z = two ? 0.5 * (m[0].errHz + m[1].errHz) : g0 ? m[0].errHz : m[1].errHz;
     if (candN_ > 0 && std::fabs(z - candSum_ / candN_) < 15) { candN_++; candSum_ += z; candTwo_ = candTwo_ && two; }
