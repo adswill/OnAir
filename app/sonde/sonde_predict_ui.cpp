@@ -25,6 +25,18 @@
 
 const dect2::SondePrediction* sondePredict40(const dect2::SondeInfo& s, bool selected, const dect2::tawhiri::Result* tw);
 bool sondePredict40On();
+// The climb / fall rate of a sonde averaged over the "landing average" window (least squares over the full-rate fixes), for the online
+// prediction request. false when the sonde has no tracker yet or fewer than three fixes.
+bool sondeSmoothedVSpeed(const dect2::SondeInfo& s, double& v) {
+    auto& m = E();
+    auto it = m.find(s.serial);
+    if (it == m.end()) return false;
+    const dect2::sondepred::Rates r = it->second.tr.smoothedRates(std::min(60.0, std::max(0.0, plat::prefs().getD("sondeAvgS", 10.0))));
+    if (!r.ok) return false;
+    v = r.vz;
+    return true;
+}
+
 void sondePredict40Draw(ImDrawList* dl, const dect2::SondePrediction& p);
 void sondePredict40Advanced();
 void sondePredict40Network();
@@ -188,6 +200,7 @@ const dect2::SondePrediction* sondePredict40(const dect2::SondeInfo& s, bool sel
     dect2::SondePredictOpts po;
     po.useAscent = o.ascent; po.useFit = o.fit; po.useKalman = o.kalman; po.useTerrain = o.terrain;
     po.approachWindowS = o.approachS; po.windChangeMsPerH = o.windChange; po.driftCorrLenM = o.corrLen;
+    po.rateWindowS = std::min(60.0, std::max(0.0, plat::prefs().getD("sondeAvgS", 10.0)));   // the "landing average" slider also sets the rate window
     po.members = selected ? o.members : 0;
     // RS41, RS92, M10 and MRZ (ECEF) send heights above the WGS 84 ellipsoid, the terrain is above the geoid; DFM and iMet send mean sea level
     po.altEllipsoid = s.type == "RS41" || s.type == "RS92" || s.type == "M10" || (s.type == "MRZ" && s.subtype.find("lat/lon") == std::string::npos);
@@ -257,18 +270,28 @@ void sondePredict40Advanced() {
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("For the layers the ascent did not measure (above the highest point heard, or all of them when the ascent was missed).\nOpen-Meteo needs the download switch in \"me / prediction\"; the SondeHub prediction needs the online flight prediction there."));
     ImGui::SetNextItemWidth(std::min(120 * gUi, ImGui::GetContentRegionAvail().x));
     ch |= ImGui::SliderFloat(tr("final approach window##sp40w"), &o.approachS, 30, 120, "%.0f s");
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Seconds of the newest GPS fixes that give the wind the sonde is drifting in now, used in the last 2 km above ground. Shorter follows changes faster but is noisier; longer is steadier. Typical 60 s."));
     ImGui::SetNextItemWidth(std::min(120 * gUi, ImGui::GetContentRegionAvail().x));
     ch |= ImGui::SliderFloat(tr("drift reach below##sp40c"), &o.corrLen, 100, 3000, "%.0f m");
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("How far below the sonde the wind it is drifting in now is still trusted before the wind measured on the way up takes over again. Metres. Typical 600 m."));
     ImGui::SetNextItemWidth(std::min(120 * gUi, ImGui::GetContentRegionAvail().x));
     ch |= ImGui::SliderFloat(tr("wind change since ascent##sp40g"), &o.windChange, 0, 5, "%.1f m/s/h");
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("How much the wind you measured on the way up is assumed to have changed per hour. It does not move the landing point: it widens the uncertainty circles. m/s per hour, typical 1."));
     ImGui::SetNextItemWidth(std::min(120 * gUi, ImGui::GetContentRegionAvail().x));
     ch |= ImGui::SliderInt(tr("ensemble members##sp40m"), &o.members, 0, 1000);
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("How many random variations of fall rate, wind and start position are flown to draw the 50 % and 95 % circles. More is smoother but slower; 0 draws no circles. Typical 200."));
     {
         std::lock_guard<std::mutex> l(T().mu);
         if (!T().msg.empty()) ImGui::TextDisabled("%s", T().msg.c_str());
     }
     const std::string st = fetcher().status();
     if (!st.empty()) ImGui::TextDisabled("%s", st.c_str());
+    if (ImGui::TreeNode(trw("How the prediction works##sp40help"))) {
+        ImGui::PushTextWrapPos(std::min(430 * gUi, ImGui::GetContentRegionAvail().x));
+        ImGui::TextWrapped("%s", tr("While the sonde climbs, its own track is cut into 200 m layers and the wind of each layer is measured from how far it drifted. After the burst, the fall rate is fitted to the measured descent (a parachute falls faster in thin air), and the wind it drifts in now, from the newest fixes, replaces the ascent wind in the layers just below it, fading with depth. Climb rate, fall rate and drift are averaged over the \"landing average\" window (default 10 s), not taken from two neighbouring fixes. If the ascent was missed, an optional forecast fills the gaps. The path is then flown down to the ground, which is read from the terrain tiles if downloaded, else from the ground height you set. The circles come from flying a few hundred varied copies: half of them land inside the 50 % circle, 95 % inside the larger one."));
+        ImGui::PopTextWrapPos();
+        ImGui::TreePop();
+    }
     ImGui::Unindent();
     if (ch) save();
 }
