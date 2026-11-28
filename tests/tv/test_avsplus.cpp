@@ -10,6 +10,7 @@
 //   - the messages for the panel
 // It does NOT prove that any AVS+ bitstream decodes: that needs the patched FFmpeg and a real stream.
 //   test_avsplus [dir-with-a-stock-libavcodec-and-libavutil]
+#include <cstdlib>
 #include "dect2/tv/avsplus_dec.h"
 #include <cstdio>
 #include <cstring>
@@ -94,7 +95,8 @@ int main(int argc, char** argv) {
         fs::remove_all(tmp, ec); fs::create_directories(tmp, ec);
     }
 
-    if (argc < 2 || !fs::exists(argv[1])) { printf("no stock FFmpeg folder given: loader tests with real libraries skipped\n"); printf(fails ? "FAILED\n" : "OK\n"); return fails ? 1 : 0; }
+    const bool onCi = std::getenv("CI") || std::getenv("GITHUB_ACTIONS");
+    if (argc < 2 || !fs::exists(argv[1])) { if (onCi) { printf("FAILED: no stock FFmpeg folder on CI, the AC-3 and loader tests cannot run\n"); return 1; } printf("no stock FFmpeg folder given: loader tests with real libraries skipped\n"); printf(fails ? "FAILED\n" : "OK\n"); return fails ? 1 : 0; }
     const fs::path stock = argv[1];
 
     // ---- a real FFmpeg without the decoder: found, but no decoder, and a message that says so
@@ -203,7 +205,7 @@ int main(int argc, char** argv) {
             CHECK(loud, "decoded audio is silent");
             CHECK(ordered, "pcm times not increasing");
             av_packet_free(&p); av_frame_free(&f); avcodec_free_context(&e);
-        } else printf("stock FFmpeg has no ac3 encoder: AC-3 decode round trip skipped\n");
+        } else { CHECK(!onCi, "stock FFmpeg has no ac3 encoder on CI"); printf("stock FFmpeg has no ac3 encoder: AC-3 decode round trip skipped\n"); }
     }
 
     avsPlusSetLibraryDir("");
