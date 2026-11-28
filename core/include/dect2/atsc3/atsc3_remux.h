@@ -18,9 +18,6 @@ public:
 
     // Declares a component before its data arrives (so the output waits for it); `id` is chosen by the caller.
     void addComponent(int id);
-    // The service changed: the components so far are finished (their demuxer threads end and are joined, what they already hold is still
-    // muxed) and ignore further data. Without it every service change would leave its demuxer threads behind until stop().
-    void retireComponents();
     // `data` is an init segment (ftyp + moov) or a media segment (moof + mdat) in arrival order; init segments may be repeated.
     void push(int id, const std::vector<uint8_t>& data);
     // Blocks until transport stream bytes are available; returns the count (>= 1), or <= 0 when stopped and everything has been read.
