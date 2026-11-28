@@ -126,4 +126,24 @@ class VideoFramesTest {
         assertArrayEquals(seq, c.csd[0])   // up to the GOP header
         assertFalse(out[1].key)
     }
+
+    @Test fun avsKeyFramesGetTheCachedSequenceHeader() {
+        val sc = byteArrayOf(0, 0, 1)
+        // sequence header: profile 0x48, level 0x40, progressive 1, 720 x 576
+        val seq = sc + byteArrayOf(0xB0.toByte()) + BitWriter().bits(0x48, 8).bits(0x40, 8).bits(1, 1).bits(720, 14).bits(576, 14).bits(1, 2).bits(0, 20).toBytes()
+        val ipic = sc + byteArrayOf(0xB3.toByte(), 1, 2, 3)
+        val ppic = sc + byteArrayOf(0xB6.toByte(), 4, 5, 6)
+        val f = VideoFramer(VideoCodec.AVS)
+        val out = ArrayList<VideoAu>()
+        f.push(ipic, 1, 1, false) { a, _ -> out += a }          // key frame, but no sequence header seen yet
+        f.push(seq + ipic, 2, 2, false) { a, _ -> out += a }    // starts the decoding; carries its own header
+        f.push(ppic, 3, 3, false) { a, _ -> out += a }
+        f.push(ipic, 4, 4, false) { a, _ -> out += a }          // key frame without a header: the cached one goes in front
+        assertEquals(listOf(2L, 3L, 4L), out.map { it.ptsUs })
+        assertArrayEquals(seq + ipic, out[0].data)
+        assertArrayEquals(ppic, out[1].data)
+        assertArrayEquals(seq + ipic, out[2].data)
+        assertTrue(out[0].key && !out[1].key && out[2].key)
+        assertEquals(720, f.config!!.width); assertEquals(576, f.config!!.height)
+    }
 }

@@ -74,7 +74,12 @@ class TvMux(val packets: Long, val network: String, val tsid: Int, val services:
 fun interface DecoderCatalog {
     /** The name of a decoder for [mime] ("c2.android.avc.decoder"), or null when the phone has none. */
     fun decoderFor(mime: String): String?
+    /** Is the user-installed add-on's decoder there ("avsplus", "ac3", "eac3"; docs/CODECS.md)? False unless the catalog knows. */
+    fun addonAvailable(name: String): Boolean = false
 }
+
+/** The decoder name shown when the picture or sound comes from the user-installed add-on. */
+const val ADDON_DECODER = "OnAir add-on (user-installed)"
 
 /** How a stream of the service will be handled on this phone. */
 sealed class Playability {
@@ -92,6 +97,7 @@ sealed class Playability {
 fun videoCodecOf(s: TvStream): VideoCodec? = when {
     s.streamType == 0x1B || s.codec == "H.264" -> VideoCodec.H264
     s.streamType == 0x24 || s.codec == "HEVC" -> VideoCodec.HEVC
+    s.streamType == 0x42 -> VideoCodec.AVS
     s.streamType == 0x02 || s.codec == "MPEG-2" -> VideoCodec.MPEG2
     s.streamType == 0x01 || s.codec == "MPEG-1 video" -> VideoCodec.MPEG1
     else -> null
@@ -133,16 +139,23 @@ fun audioMimeOf(f: AudioFormat): String = when (f) {
 fun videoPlayability(s: TvStream, cat: DecoderCatalog): Playability {
     if (s.scrambled) return Playability.Scrambled
     val c = videoCodecOf(s) ?: return Playability.NotHandled(s.codec.ifBlank { "type 0x%02X".format(s.streamType) })
+    if (c == VideoCodec.AVS)   // AVS+: only the user-installed add-on (never bundled)
+        return if (cat.addonAvailable("avsplus")) Playability.Plays(c.label, c.mime, ADDON_DECODER) else Playability.NotHandled(s.codec.ifBlank { c.label })
     val d = cat.decoderFor(c.mime) ?: return Playability.NoDecoder(c.label, c.mime)
     return Playability.Plays(c.label, c.mime, d)
 }
+
+/** The add-on's name for a Dolby format ("ac3" / "eac3"), or null for any other. */
+fun addonAudioName(f: AudioFormat): String? = when (f) { AudioFormat.AC3 -> "ac3"; AudioFormat.EAC3 -> "eac3"; else -> null }
 
 fun audioPlayability(s: TvStream, cat: DecoderCatalog, firstPayload: ByteArray? = null): Playability {
     if (s.scrambled) return Playability.Scrambled
     val f = audioFormatOf(s, firstPayload) ?: return Playability.NotHandled(s.codec.ifBlank { "type 0x%02X".format(s.streamType) })
     val mime = audioMimeOf(f)
     // MPEG audio layer II: the phone's decoder when it has one, else the app's own (Mp2Decoder: layer II is free of patents)
+    // Dolby: the phone's decoder first, else the user-installed add-on
     val d = cat.decoderFor(mime) ?: (if (f == AudioFormat.MPEG_AUDIO) BUILTIN_MP2 else null)
+        ?: addonAudioName(f)?.takeIf { cat.addonAvailable(it) }?.let { ADDON_DECODER }
         ?: return Playability.NoDecoder(f.label, mime)
     return Playability.Plays(f.label, mime, d)
 }

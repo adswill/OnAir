@@ -11,7 +11,9 @@ package io.github.adswill.onair.tv
  */
 
 enum class VideoCodec(val mime: String, val label: String) {
-    H264("video/avc", "H.264"), HEVC("video/hevc", "HEVC (H.265)"), MPEG2("video/mpeg2", "MPEG-2"), MPEG1("video/mpeg2", "MPEG-1")
+    H264("video/avc", "H.264"), HEVC("video/hevc", "HEVC (H.265)"), MPEG2("video/mpeg2", "MPEG-2"), MPEG1("video/mpeg2", "MPEG-1"),
+    /** AVS / AVS+ (stream type 0x42): decoded by the user-installed add-on, no phone decoder; the mime is only a name. */
+    AVS("video/x-avs-addon", "AVS+")
 }
 
 /** What the decoder is configured with: [csd] go into csd-0 / csd-1 (each with Annex B start codes). */
@@ -51,6 +53,14 @@ fun rbsp(b: ByteArray, r: IntRange): ByteArray {
     }
     return out.toByteArray()
 }
+
+/** Picture size from an AVS sequence header (start code B0 first): profile 8, level 8, progressive 1, horizontal_size 14, vertical_size 14. Null when it cannot be read. */
+fun avsSeqSize(sh: ByteArray): Pair<Int, Int>? = try {
+    val br = BitReader(sh, 6 * 8L)
+    br.bits(1)
+    val w = br.bits(14); val h = br.bits(14)
+    if (w in 16..8192 && h in 16..8192) w to h else null
+} catch (e: RuntimeException) { null }
 
 private val startCode = byteArrayOf(0, 0, 0, 1)
 private fun withStartCode(b: ByteArray, r: IntRange) = startCode + b.copyOfRange(r.first, r.last + 1)
@@ -147,12 +157,15 @@ class VideoFramer(val codec: VideoCodec) {
             VideoCodec.H264 -> scanH264(pes)
             VideoCodec.HEVC -> scanHevc(pes)
             VideoCodec.MPEG2, VideoCodec.MPEG1 -> scanMpeg2(pes)
+            VideoCodec.AVS -> scanAvs(pes)
         }
         val cfg = currentConfig() ?: run { dropped++; return }
         if (!started) { if (!key) { dropped++; return }; started = true }
         config = cfg
         aus++
-        out(VideoAu(pes, ptsUs, dtsUs, key), cfg)
+        // AVS: a key frame the multiplexer sent without its sequence header gets the cached one in front
+        val data = if (codec == VideoCodec.AVS && key && !hasAvsSeq) (seqHeader ?: ByteArray(0)) + pes else pes
+        out(VideoAu(data, ptsUs, dtsUs, key), cfg)
     }
 
     private fun currentConfig(): VideoConfig? {
@@ -167,6 +180,11 @@ class VideoFramer(val codec: VideoCodec) {
                 val v = vps ?: return null; val s = sps ?: return null; val p = pps ?: return null
                 val (w, h) = hevcSpsSize(s.copyOfRange(4, s.size).let { rbsp(it, it.indices) }) ?: (1920 to 1080)
                 VideoConfig(codec, w, h, listOf(v + s + p)).let { if (it.sameAs(c)) c else it }
+            }
+            VideoCodec.AVS -> {
+                val sh = seqHeader?.takeIf { it.size >= 11 } ?: return null
+                val (w, h) = avsSeqSize(sh) ?: return null
+                VideoConfig(codec, w, h, listOf(sh)).let { if (it.sameAs(c)) c else it }
             }
             else -> {
                 val sh = seqHeader?.takeIf { it.size >= 8 } ?: return null
@@ -208,6 +226,35 @@ class VideoFramer(val codec: VideoCodec) {
                 34 -> pps = withStartCode(b, r)
                 in 16..21 -> key = true   // IRAP: BLA, IDR, CRA
             }
+        }
+        return key
+    }
+
+    private var hasAvsSeq = false
+
+    /**
+     * AVS / AVS+ (GB/T 20090.2): start code 00 00 01 B0 is the sequence header (kept, with its extension, up to the next picture or user data),
+     * B3 starts an I picture (a key frame), B6 a P or B picture.
+     */
+    private fun scanAvs(b: ByteArray): Boolean {
+        var key = false
+        hasAvsSeq = false
+        var i = 0
+        while (i + 4 <= b.size) {
+            if (b[i].toInt() == 0 && b[i + 1].toInt() == 0 && b[i + 2].toInt() == 1) {
+                when (b[i + 3].toInt() and 0xFF) {
+                    0xB0 -> {
+                        hasAvsSeq = true
+                        var j = i + 4
+                        while (j + 4 <= b.size && !(b[j].toInt() == 0 && b[j + 1].toInt() == 0 && b[j + 2].toInt() == 1 &&
+                                (b[j + 3].toInt() and 0xFF).let { it == 0xB3 || it == 0xB6 || it == 0xB2 })) j++
+                        if (j + 4 > b.size) j = b.size
+                        seqHeader = b.copyOfRange(i, j)
+                    }
+                    0xB3 -> key = true
+                }
+                i += 4
+            } else i++
         }
         return key
     }
