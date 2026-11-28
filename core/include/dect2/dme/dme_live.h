@@ -31,6 +31,8 @@ public:
     void feed(const cf32* x, size_t n);
     bool telemetry(DmeTelemetry& out, uint64_t lastSeq);
     void setLogCallback(std::function<void(const std::string&)> cb);
+    // Called on the analysis thread with the time (seconds since the last reset) of every pulse pair found: per-pair scoring, dect2cli --dme-pairs
+    void setPairCallback(std::function<void(double)> cb);
 
 private:
     mutable std::mutex mu_;

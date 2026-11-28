@@ -118,6 +118,7 @@ void Receiver::onPulse(double startSec) {
             else { t_.pairsY++; if (interrogation) t_.pairsYInterrogation++; }
             binPairs_++;
             havePrev_ = false;          // the second pulse is used up: the next pulse starts a new pair
+            if (pairCb) pairCb(prevStartSec_);
             onPair(prevStartSec_);
             return;
         }

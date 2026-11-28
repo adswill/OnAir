@@ -92,6 +92,11 @@ void DmeLiveReceiver::setLogCallback(std::function<void(const std::string&)> cb)
     log_ = std::move(cb);
 }
 
+void DmeLiveReceiver::setPairCallback(std::function<void(double)> cb) {
+    std::lock_guard<std::mutex> lk(mu_);
+    rx_.pairCb = std::move(cb);
+}
+
 ModeTuning dmeTuning() {
     ModeTuning t;
     t.stdMode = 123; t.id = "dme"; t.name = "DME";
