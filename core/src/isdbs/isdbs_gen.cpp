@@ -61,7 +61,11 @@ struct Generator::Impl {
     std::vector<float> taps;                            // kPhases + 1 rows of 2 * half
     std::vector<float> histR, histI;                    // symbols (real and imaginary parts apart, so the shaping sums vectorise), index 0 is symbol base
     long long base = 0;
-    double t = 0, dt = 0;                               // position of the next sample in symbols; symbols per sample
+    static constexpr uint64_t kOne = 1ull << 40;
+    long long k0 = 0;                                   // symbol before the next sample, and the fraction after it (40 bits)
+    uint64_t frac = 0, dtFrac = 0;
+    long long dtInt = 0;
+    double dt = 0;                                      // symbols per sample
     std::complex<double> rot{1.0, 0.0}, step{1.0, 0.0};
     std::mt19937 rng;
     std::vector<float> noiseTab;                        // Gaussian values drawn once, picked at random per sample
@@ -144,31 +148,38 @@ struct Generator::Impl {
     }
 
     void produce(cf32* dst, size_t n) {   // straight into the caller's buffer: the cost of a call follows its size
+        ensureSymbols(k0 + (long long)((double)n * dt) + half + 3);
+        const float* hr = histR.data();
+        const float* hi = histI.data();
+        const float* tp = taps.data();
+        const int span = 2 * half;
+        // pass 1: the shaped samples, the position kept in fixed point (symbol number and a 40-bit fraction), the nearest of the fine phases
         for (size_t i = 0; i < n; i++) {
-            const long long k0 = (long long)std::floor(t);
-            ensureSymbols(k0 + half + 2);
-            const double fr = t - (double)k0;
-            // nearest of kPhases fine phases: no blend, so one dot product per sample (the phase error is below -60 dB)
-            const int p0 = std::min((int)(fr * kPhases + 0.5), kPhases);
-            const float* r0 = &taps[(size_t)p0 * 2 * (size_t)half];
+            const int p0 = (int)(((frac >> 29) + 1) >> 1);   // 0 .. kPhases
+            const float* r0 = tp + (size_t)p0 * (size_t)span;
             const size_t at = (size_t)(k0 - half + 1 - base);
-            const float* sr = &histR[at];
-            const float* si = &histI[at];
+            const float* sr = hr + at;
+            const float* si = hi + at;
             float a0r[4] = {0, 0, 0, 0}, a0i[4] = {0, 0, 0, 0};
-            for (int m = 0; m < 2 * half; m += 4)
+            for (int m = 0; m < span; m += 4)
                 for (int l = 0; l < 4; l++) { a0r[l] += sr[m + l] * r0[m + l]; a0i[l] += si[m + l] * r0[m + l]; }
-            const float re = (a0r[0] + a0r[2]) + (a0r[1] + a0r[3]), im = (a0i[0] + a0i[2]) + (a0i[1] + a0i[3]);
-            // o = (re + i im) * rot, in plain double arithmetic
+            dst[i] = cf32((a0r[0] + a0r[2]) + (a0r[1] + a0r[3]), (a0i[0] + a0i[2]) + (a0i[1] + a0i[3]));
+            frac += dtFrac;
+            k0 += dtInt;
+            if (frac >= kOne) { frac -= kOne; k0++; }
+        }
+        // pass 2: carrier offset, noise and level
+        for (size_t i = 0; i < n; i++) {
+            const double re = dst[i].real(), im = dst[i].imag();
             const double orr = re * rot.real() - im * rot.imag(), oi = re * rot.imag() + im * rot.real();
             rot = std::complex<double>(rot.real() * step.real() - rot.imag() * step.imag(), rot.real() * step.imag() + rot.imag() * step.real());
             if ((i & 1023) == 1023) rot /= std::abs(rot);
             float nr = 0, ni = 0;
             if (noiseSigma > 0) { const uint32_t u = nextRnd(), v = nextRnd(); nr = noiseTab[u & 0x3FFFF] * noiseSigma; ni = noiseTab[v & 0x3FFFF] * noiseSigma; }
             dst[i] = cf32(((float)orr + nr) * scale, ((float)oi + ni) * scale);
-            t += dt;
         }
         // drop symbols that can no longer be reached
-        const long long keepFrom = (long long)std::floor(t) - half;
+        const long long keepFrom = k0 - half;
         if (keepFrom - base > 10 * kFrameSyms) {
             const long long cut = keepFrom - base;
             histR.erase(histR.begin(), histR.begin() + cut);
@@ -193,7 +204,7 @@ Generator::Generator(const GenConfig& cfg) : p_(new Impl) {
             m.taps[(size_t)p * 2 * (size_t)m.half + (size_t)mm] = (float)dvbs::rrcAt(d, kRollOff);
         }
     m.dt = cfg.symbolRate * (1.0 + cfg.clockPpm * 1e-6) / cfg.sampleRate;
-    m.t = 0;
+    { const double fl = std::floor(m.dt); m.dtInt = (long long)fl; m.dtFrac = (uint64_t)std::llround((m.dt - fl) * (double)Impl::kOne); if (m.dtFrac >= Impl::kOne) { m.dtFrac -= Impl::kOne; m.dtInt++; } }
     m.base = -(long long)m.half;
     m.histR.assign((size_t)m.half, 0.f);
     m.histI.assign((size_t)m.half, 0.f);
