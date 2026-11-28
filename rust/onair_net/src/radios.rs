@@ -330,6 +330,19 @@ mod soapy_args_tests {
     use super::*;
 
     #[test]
+    fn iq_stream_is_listed_and_round_trips() {
+        let text = b"iqstream,192.168.1.7,12779;iqstream,h2,0";
+        let mut radios = [Radio::default(); 3];
+        let mut arena = vec![0u8; text.len()];
+        assert_eq!(parse(text, &mut radios, &mut arena), 2);
+        assert_eq!((radios[0].kind, radios[1].kind), (IQ_STREAM, IQ_STREAM));
+        assert_eq!((type_key(IQ_STREAM), type_name(IQ_STREAM), default_port(IQ_STREAM)), ("iqstream", "IQ stream", 12000));
+        let mut out = [0u8; 64];
+        let len = format(&radios[..1], &arena, &mut out);
+        assert_eq!(&out[..len], b"iqstream,192.168.1.7,12779");
+    }
+
+    #[test]
     fn device_string_round_trips() {
         let s = b"soapyargs,custom,0,type=uhd,addr=10.0.0.55";
         let mut radios = [Radio::default(); 2];

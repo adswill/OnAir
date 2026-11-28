@@ -1671,6 +1671,9 @@ if(DECT2_BUILD_TESTS)
   add_executable(test_openwebrx tests/source/test_openwebrx.cpp)
   target_link_libraries(test_openwebrx PRIVATE dect2core)
   add_test(NAME native_openwebrx COMMAND test_openwebrx)
+  add_executable(test_iqstream tests/source/test_iqstream.cpp)   # the IQ stream source against a fake sender on localhost
+  target_link_libraries(test_iqstream PRIVATE dect2core)
+  add_test(NAME native_iqstream COMMAND test_iqstream)
   add_executable(test_pluto_probe tests/source/test_pluto_probe.cpp)
   target_link_libraries(test_pluto_probe PRIVATE dect2core)
   add_test(NAME native_pluto_probe COMMAND test_pluto_probe)
@@ -3569,7 +3572,7 @@ if(DECT2_BUILD_TESTS)
   endforeach()
   # socket/thread timing tests and CPU speed limits: label "timing"; CI runs these apart from the -j 4 run, a failed one twice (ci.yml)
   foreach(t voice_inversion atsc3_synth_basic scan_synth dvbs_engine isdbt_rx radio_mode_glue atv_switch tx wifi_engine multitone_engine native_netradio native_sdrpp feeds feed_targets rooms_net discord_rpc remote_api plugin ais_engine marine_engine inmc_engine scan_soapy dvbc_engine qo100_dvbs_second asterix_engine tx_quality_b tx_quality_a_rt
-          halow_engine wisun_engine iono_engine dtmb_engine mesh_rates kaft_engine ebicab_engine rpr_engine cats_engine protolab time_ntp native_tci native_kiwisdr iridium_engine native_openwebrx
+          halow_engine wisun_engine iono_engine dtmb_engine mesh_rates kaft_engine ebicab_engine rpr_engine cats_engine protolab time_ntp native_tci native_kiwisdr iridium_engine native_openwebrx native_iqstream
           time_machine pskdsp_engine atsc3_rxqueue ism_stall inmsat_engine winlink_extmodem sferics_ltpos audio_engine)   # wall-clock deadlines: failed next to the longest tests when ctest started those first (run 42886049629)
     if(TEST ${t})
       set_property(TEST ${t} APPEND PROPERTY LABELS timing)

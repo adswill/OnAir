@@ -485,7 +485,17 @@ void iqStreamFollow(App& a) {
     if (!iqStreamState(a.devices[a.devIdx].nativeArgs, st) || st.centreHz <= 0) return;
     const bool moved = st.change != a.iqStreamChange;
     a.iqStreamChange = st.change;
-    if (std::fabs(st.centreHz - a.tune.centerHz) <= 1.0 && std::fabs(st.centreHz - a.freqMhz * 1e6) <= 1.0) return;
+    // the sender changed its sample rate: the stream was opened again at the new one, and the receivers start again for it (Engine::retune)
+    const bool newRate = std::fabs(st.rateHz * st.factor - a.engine.radioRate()) > 0.5;
+    if (newRate) {
+        char b[160];
+        snprintf(b, sizeof b, "IQ stream: the sender now sends %.6g Msps", st.rateHz / 1e6);
+        a.engine.log(b);
+    }
+    if (std::fabs(st.centreHz - a.tune.centerHz) <= 1.0 && std::fabs(st.centreHz - a.freqMhz * 1e6) <= 1.0) {
+        if (newRate) a.engine.retune(a.tune);
+        return;
+    }
     a.freqMhz = st.centreHz / 1e6;
     a.tune.centerHz = st.centreHz;
     char b[160];

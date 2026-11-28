@@ -372,10 +372,10 @@ bool probeNetRadio(const NetRadio& r, int timeoutMs, std::string& err) {
     if (r.type == NetRadio::Tci) return native::tciProbe(host, netRadioPort(r), timeoutMs, err);   // WebSocket upgrade, then the server's "ready;"
     if (r.type == NetRadio::NrspSt) return native::nrspStProbe(host, netRadioPort(r), timeoutMs, err);   // WebSocket upgrade, then api_version
     if (r.type == NetRadio::SdrppServer) return native::sdrppProbe(host, netRadioPort(r), timeoutMs, err);   // GET_UI, then its menu
+    if (r.type == NetRadio::IqStream) return native::iqStreamProbe(host, netRadioPort(r), timeoutMs, err);   // a TCP connection; what arrives is looked at when the receiver starts
     const sock_t s = tcpConnect(host, netRadioPort(r), timeoutMs, err);
     if (s == kBadSock) return false;
     bool ok = true;
-    if (r.type == NetRadio::IqStream) return native::iqStreamProbe(host, netRadioPort(r), timeoutMs, err);   // a TCP connection; what arrives is looked at when the receiver starts
     if (r.type == NetRadio::RtlTcp) {   // an rtl_tcp server greets every client with "RTL0" (or its own magic) and its tuner
         sockRecvTimeout(s, timeoutMs);
         unsigned char hdr[12];

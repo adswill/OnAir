@@ -37,7 +37,7 @@ namespace native {
 namespace {
 
 constexpr int kConnectMs = 8000;
-constexpr int kFirstPacketMs = 5000;   // a start waits this long for the first packet
+std::atomic<int> gFirstPacketMs{5000};   // a start waits this long for the first packet
 constexpr int kReadMs = 200;           // the longest a read waits before it looks whether to stop
 constexpr size_t kHeaderBytes = 36;
 constexpr uint32_t kMaxPairs = 20000;
@@ -85,6 +85,8 @@ bool iqStreamDecodeHeader(const unsigned char* h, IqStreamHeader& o) {
     return o.samples <= kMaxPairs;
 }
 
+void iqStreamSetFirstPacketMsForTest(int ms) { gFirstPacketMs = ms; }
+
 bool iqStreamStateOf(const std::string& addr, IqStreamState& out) {
     std::lock_guard<std::mutex> lk(gStateMu);
     const auto it = gState.find(addr);
@@ -113,7 +115,7 @@ protected:
         // the first packet says the rate, which the receiver must know before it starts
         acc_.clear(); at_ = 0;
         haveSeq_ = false;
-        sockRecvTimeout(sock_, kFirstPacketMs);
+        sockRecvTimeout(sock_, gFirstPacketMs.load());
         IqStreamHeader h;
         std::string why;
         if (!firstPacket(h, why)) {
@@ -216,7 +218,8 @@ private:
             }
             const long long k = sockRecv(sock_, buf, sizeof buf);
             if (k <= 0) {
-                why = k < 0 && recvTimedOut() ? "connected, but sent no samples within 5 s (a sender held by its squelch sends nothing)" : "closed the connection";
+                why = k < 0 && recvTimedOut() ? "connected, but sent no samples within " + std::to_string((gFirstPacketMs.load() + 500) / 1000) + " s (a sender held by its squelch sends nothing)"
+                                              : "closed the connection";
                 return false;
             }
             acc_.insert(acc_.end(), buf, buf + k);
