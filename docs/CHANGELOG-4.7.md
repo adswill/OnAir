@@ -1,0 +1,89 @@
+# OnAir 4.7
+
+OnAir 4.7 adds new modes (CATS balloon packets, CMMB mobile TV, 5G Broadcast in the cell scanner), a new DME receiver that finds pulse pairs and reads the Morse ident far deeper into the noise, new radios and inputs (Perseus, OpenWebRX, Web-888 and UberSDR through the KiwiSDR entry, a sound card for the headless server, an OmniRig-ready CAT port), a screen-reader mode, a Simple layout, and fixes for the bugs reported on Discord and GitHub since 4.6. Most of it was tested on generated signals only: read **Known limits** at the end.
+
+
+## Downloads
+
+| System | File |
+|---|---|
+| macOS 15 or later, Apple silicon | `OnAir-4.7.0-macos-arm64.dmg` |
+| macOS 15 or later, Intel | `OnAir-4.7.0-macos-x86_64.dmg` |
+| Windows 10 / 11, 64-bit | `OnAir-4.7.0-windows-x64-setup.exe` or `OnAir-4.7.0-windows-x64.zip` |
+| Linux x86-64 | `onair_4.7.0_amd64.deb`, `OnAir-4.7.0-linux-x86_64.AppImage` or `onair-4.7.0-linux-x86_64-portable.tar.gz` |
+| Linux arm64 | `onair_4.7.0_arm64.deb`, `OnAir-4.7.0-linux-aarch64.AppImage` or `onair-4.7.0-linux-aarch64-portable.tar.gz` |
+| Android 9 or later, arm64 | `OnAir-4.7.0-android.apk` |
+
+`SHA256SUMS` lists the checksum of every file. **Measured** numbers come from OnAir's own generated test signals, not from over-the-air recordings, unless a line says so.
+
+## New modes
+
+- **CATS** (#643): the packet radio format of high-altitude balloons (9600 baud 2-FSK): identification, time, GPS position and altitude, comment. LDPC tables from libCATS (BSD-2-Clause), credited in THIRD_PARTY.md and the app.
+- **CMMB** (#625): China's STiMi mobile TV, based on a patch by @xxj737.
+- **5G Broadcast** (#441): Cell towers can also look for 5G Broadcast (FeMBMS) carriers and show their cell ID, bandwidth and frame number (tick "Also look for 5G Broadcast").
+
+## New features
+
+- **DME, a new receiver**: a matched filter on both pulses of a pair instead of an envelope threshold. On the published DME benchmark of the xng project (same signals, same scoring) OnAir now finds more pairs than xng at every signal level (3 dB: 9.4 % against 7.3 %, 8 dB: 98.4 % against 97.4 %), with fewer false pairs, no false pairs on noise alone, the Morse ident read in every file from 3 dB up, and less CPU (1.01 s against 1.76 s for 20 s of signal). Before: OnAir found no pairs below 8 dB and read the ident only at 20 dB. Measured on generated signals. `dect2cli --dme-pairs FILE` writes every pair time.
+- **Screen reader** (#667): Settings > Appearance > "Speak the interface": OnAir says the item you reach with Tab and the arrow keys, the mode, the frequency and new decodes through the system voice (Windows, macOS, Linux speech-dispatcher). The browser app has labels, live regions and keyboard focus.
+- **Simple layout** (#592): Settings > Appearance: fewer menus (Listen, Decode, Record, Settings, Help, More) and bigger buttons. The usual layout stays the default.
+- **Perseus SDR** (#662) through libperseus-sdr, loaded at run time.
+- **Web SDR inputs** (#593, #405): OpenWebRX as an input; the KiwiSDR entry also connects to Web-888 and UberSDR.
+- **Sound card in the headless server** (#554, based on a patch by @cleo2024): `--list-audio`, `--audio-device`.
+- **OmniRig and CAT programs** (Discord): a Kenwood TS-2000 CAT port on a serial port (Data feeds), so OmniRig, CSVUserlist or Scanner Linker can follow OnAir's frequency through a virtual COM pair. See docs/OMNIRIG.md.
+- **Pop-out windows** (#664): Memories and Frequencies can open in their own window, for a second screen.
+- **Pick a decoder without retuning** (#651): Shift-click a mode, or tick "Keep frequency" in the Mode Browser or in Settings > General.
+- **UAT** (Discord): aircraft on a map, and "Save raw messages" in dump978's text format.
+- **Radiosonde prediction** (Discord): climb and fall rates are averaged over the landing-average window, every slider has a plain explanation, and "Predict online now" asks the SondeHub (Tawhiri) predictor once and draws its landing next to OnAir's.
+- **HFDL map** (Discord): "Remove after 10 / 20 / 30 / 60 min" for aircraft not heard, with a count of those removed.
+- **DTMB transmit at 6 MHz** (#719), as used in Cuba.
+- **Digital TV transmit, per programme** (#458): resolution, video codec, video and audio bit rate for each programme of a multiplex, remembered per input; a warning when ATSC 1.0 receivers cannot play the chosen codec.
+- **Mode builder** (#666): Walsh coding, cyclic framing, custom payloads and OFDM.
+- **Meteor scatter** (#462): FFT size (1024 to 8192) and analysis bandwidth (3 to 48 kHz).
+- **Pluto**: an 8-bit sample option (half the USB load) for SoapySDR Pluto/Tezuka (#692); both receive inputs of a dual-RX Pluto clone (#398), the second as its own radio on the same frequency.
+- **MIDI** (#543): antenna power (bias-T) on a button, with the controller's LED following.
+- **Hamlib** (#709): the rig's sideband follows the mode (USB/LSB, packet USB for HF digital), with a switch to turn it off.
+- **Mesh** (#567): export and import of Meshtastic and MeshCore channel keys.
+- **FT8, FT4, WSPR** (#708): country chips next to the calls, and the decodes sent to GridTracker / WSJT-X UDP (off by default).
+- **Wide panorama** (#658): a 5, 10 or 20 MHz sweep with click-to-tune for radios narrower than that.
+- **Android**: AVS+ video and AC-3 sound through the add-on you install (#577, #684); DRM slideshow and Journaline (#645); OK and BAD counters under the SNR, DTMB and CDR included (#639); waterfall zoom buttons (#640); a Clear button for the decoded lists (Discord).
+- **Australian UHF CB** channel list (#672), **TETRA direct mode** documentation (#537), opening a TS file in the TV recorder panel (#498), an "Images..." entry in the View menu.
+
+## Changes
+
+- **README**: every mode is listed, by group; the changelog lives in docs/ and the releases.
+- **CI**: the full test run on GitHub's free runners went from hours to under half an hour, and a check of one change from about an hour to a few minutes (docs/CI-FAST.md).
+- **Codecs on Android**: "Installed" now means the library loads; a file built for desktop Linux is refused with a plain reason. docs/CODECS.md has an Android section and a table of which modes need a plug-in and which a decoder library.
+
+## Fixes
+
+- **Mode switching** (Discord): a retune still queued from the previous mode was applied after the switch, with the old mode's rate, so the radio could stop receiving until a restart; the view no longer jumps between simple and advanced.
+- **DMR over a wide span** (Discord): a typed sample rate above the mode's own now opens the radio's analogue filter (at 5 Msps and up the HackRF filter cut every carrier beyond ±0.9 MHz).
+- **Yaesu System Fusion** (Discord): the voice codec now reaches the whole-span receivers (calls were counted, none were heard).
+- **Android crash at start** (#720), **Android voice codecs found after import** (#683, #701).
+- **ATSC 3.0** (#650): a service switch could crash (component ids were reused).
+- **NXDN** (#716): call type, source and destination read at the right octets.
+- **RTL-SDR Blog V4 Lite** (#663) recognised again.
+- **My station** (#707): a mode change keeps the radio that reaches the mode's frequency.
+- **Web page** (#691): the mode list follows mode changes made through the API.
+- **LBJ** (#676): signal levels survive a restart.
+- **CP16** (#677): a looped transmission repeats.
+- **SSTV** (#717): a picture runs to its last line through fades; a new start tone starts a new picture.
+- **ACARS** (Discord): the message text wraps and can be made taller.
+- **QO-100** and **NDB**: beacon lock and carrier search with a frequency offset; **FleetSync** decodes through the engine again; **KAAL** no longer locks falsely on the v3 sweep; the ISDB-S transmitter is faster than real time again.
+- **Translations** (#679): the measurement tools' names and descriptions can be translated.
+
+## Contributors
+
+Pull requests merged since 4.6: #690, #695, #705 (with #704), #697, #714, #715, #698 and #696 (Felbs), #712 and #710 (webglobepl), #689, #686 and #687 (maedula), #680 (Giorgiofox). Patches: #625 (xxj737), #554 (cleo2024). Thank you.
+
+OnAir's own code carries one attribution term under GPL section 7(b) (see ADDITIONAL-TERMS.md): keep the notices and the line "Based on OnAir by Kristijonas Adomaitis - https://on-air.dev" in a program built from it.
+
+## Known limits
+
+Please read these before relying on a new feature.
+
+- **Almost everything new was tested on generated signals only**, and most of it was first built by the CI. Perseus, the dual-RX Pluto, the 8-bit Pluto option, OpenWebRX, the CAT port, the screen reader and the Android AVS+/AC-3 path were written without the hardware or a live server.
+- **NearLink / SparkLink** is not decoded: its radio layer is not published; a recording is needed.
+- **Not fixed**: the classic RX888 (#718, waiting for its USB ids), DRM xHE-AAC at 17.7 MHz (#516, #638), shortwave RTTY (#506), Tetrapol traffic (#408), the Windows 11 wizard buttons (#590, questions open), duplex coast stations on Marine VHF (#614, waiting for a recording).
+- **Tests**: some Windows tests have load-dependent timing flakes on the shared CI machines.
