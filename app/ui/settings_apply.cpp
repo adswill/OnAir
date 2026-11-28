@@ -12,8 +12,10 @@
 #include "../panels/automation_internal.h"
 #include "dect2/source/iq_record.h"
 #include "scale.h"
+#include "a11y_speech.h"
 #include <algorithm>
 #include <cstdint>
+#include <cstdio>
 #include <string>
 
 namespace {
@@ -99,7 +101,50 @@ void settingsStartup(App& a, bool plainStart) {
     gPendingStart = plat::prefs().getB("autoStartRx", false);
 }
 
+// Screen reader support (#667): the keyboard-focused item, the mode and the frequency are spoken through the system voice. The ImGui hook fills gFocus
+// while the focused item is drawn; the frame function speaks it when the focus moved.
+namespace {
+struct A11yFocus { ImGuiID id = 0; std::string label; int flags = 0; };
+A11yFocus gFocus, gSpokenFocus;
+void a11yHook(ImGuiID id, const char* label, int flags) { gFocus.id = id; gFocus.label = label ? label : ""; gFocus.flags = flags; }
+a11y::RateLimit gA11yRate;
+int gA11yFamily = -1;
+double gA11yFreq = -1, gA11yFreqChangedAt = 0, gA11yFreqSpoken = -1;
+}
+
+static void screenReaderFrame(App& a) {
+    const bool on = plat::prefs().getB("screenReader", false);
+    ImGuiA11yHook = on ? a11yHook : nullptr;
+    if (!on) { gFocus = A11yFocus(); gSpokenFocus = A11yFocus(); gA11yFamily = -1; return; }
+    const double now = ImGui::GetTime();
+    // the focus: the hook of the last frame saw the focused item (gFocus.id != 0)
+    if (gFocus.id && gFocus.id != gSpokenFocus.id) {
+        using K = a11y::Kind;
+        const int f = gFocus.flags;
+        K k = (f & (1 << 22)) ? K::Checkbox : (f & (1 << 20)) ? K::Tree : (f & (1 << 24)) ? K::Input : K::Button;   // ImGuiItemStatusFlags_Checkable / Openable / Inputable
+        a11y::Words w;
+        w.button = tr("button"); w.checkbox = tr("checkbox"); w.input = tr("edit"); w.tree = tr("group"); w.checked = tr("checked"); w.unchecked = tr("not checked");
+        w.expanded = tr("expanded"); w.collapsed = tr("collapsed"); w.unlabelled = tr("unlabelled");
+        a11y::speak(a11y::announcement(gFocus.label, "", k, (f & ((1 << 23) | (1 << 21))) != 0, w), true);
+    }
+    if (gFocus.id) gSpokenFocus = gFocus;
+    gFocus = A11yFocus();
+    // the mode
+    if (a.family != gA11yFamily) {
+        if (gA11yFamily >= 0)
+            for (const auto& m : allModes()) if (m.family == a.family) { if (gA11yRate.allow(now, m.name, 0.0)) a11y::speak(std::string(tr("Mode")) + ", " + tr(m.name), false); break; }
+        gA11yFamily = a.family;
+    }
+    // the frequency, once it has been still for a moment
+    if (a.freqMhz != gA11yFreq) { gA11yFreq = a.freqMhz; gA11yFreqChangedAt = now; }
+    else if (gA11yFreq != gA11yFreqSpoken && now - gA11yFreqChangedAt > 0.7) {
+        if (gA11yFreqSpoken >= 0) { char b[64]; std::snprintf(b, sizeof b, "%.4f", gA11yFreq); a11y::speak(std::string(b) + " MHz", true); }
+        gA11yFreqSpoken = gA11yFreq;
+    }
+}
+
 void settingsFrame(App& a) {
+    screenReaderFrame(a);
     const int frame = ImGui::GetFrameCount();
     pal::reduceMotion() = plat::prefs().getB("reduceMotion", false);
     ImGuiSliderWheel = plat::prefs().getB("sliderWheel", true);
