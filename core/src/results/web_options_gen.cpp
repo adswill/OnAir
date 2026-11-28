@@ -19,6 +19,7 @@
 #include "dect2/atv/atv_rx.h"
 #include "dect2/avroad/avroad_rx.h"
 #include "dect2/bletrk/bletrk_live.h"
+#include "dect2/cell/cell_rx.h"
 #include "dect2/cp16/cp16_rx.h"
 #include "dect2/cquam/cquam_rx.h"
 #include "dect2/cw/cw_rx.h"
@@ -325,6 +326,12 @@ static const char kOpt_32[] = R"JSON([{"n":"setCanFilter","k":"int","l":"Can Fil
 static bool set_32(Engine& e, const std::string& n, double v) {
     auto& r = e.m17();
     if (n == "setCanFilter") { call(r, &Rx<decltype(r)>::setCanFilter, v); return true; }
+    return false;
+}
+static const char kOpt_33[] = R"JSON([{"n":"setMbms","k":"bool","l":"Mbms","h":"also look for 5G Broadcast carriers (CAS with a MIB-MBMS, TS 36.331); off by default","t":"s"}])JSON";
+static bool set_33(Engine& e, const std::string& n, double v) {
+    auto& r = e.cell();
+    if (n == "setMbms") { call(r, &Rx<decltype(r)>::setMbms, v); return true; }
     return false;
 }
 static const char kOpt_35[] = R"JSON([{"n":"setFocusHz","k":"num","l":"Focus Hz","h":"the signal nearest this offset from the dial becomes the focus (a new one when none is near)","u":"Hz","t":"s"},{"n":"setThresholdDb","k":"num","l":"Threshold dB","h":"how far over the noise floor a carrier must be to be followed (default 10)","u":"dB","t":"s"},{"n":"setSidetone","k":"bool","l":"Sidetone","h":"a tone for the focused signal (off by default)","t":"s"},{"n":"setSidetoneHz","k":"num","l":"Sidetone Hz","u":"Hz","t":"s"},{"n":"setSpotShiftHz","k":"num","l":"Spot Shift Hz","h":"internal (slice skimmers): added to a signal's offset for the PSK Reporter spot","u":"Hz","t":"a"},{"n":"setTimingDecoder","k":"int","l":"Timing Decoder","t":"a"}])JSON";
@@ -1409,6 +1416,7 @@ const OptEntry kOpt[] = {
     {30, kOpt_30, set_30},
     {31, kOpt_31, set_31},
     {32, kOpt_32, set_32},
+    {33, kOpt_33, set_33},
     {35, kOpt_35, set_35},
     {36, kOpt_36, set_36},
     {37, kOpt_37, set_37},

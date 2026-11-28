@@ -191,6 +191,7 @@ struct CellReceiver::Impl {
     std::atomic<uint64_t> gen{0};
     std::atomic<bool> idle{true};
     std::atomic<bool> clearReq{false};
+    std::atomic<bool> mbms{false};   // also look for 5G Broadcast carriers (CAS with a MIB-MBMS)
     // capture (analysis thread)
     std::vector<cf32> acc;
     size_t want = 0;
@@ -323,7 +324,7 @@ struct CellReceiver::Impl {
                 if (!nearBy) addCand(c.freqHz, true);
             }
         } else for (const auto& c : car) addCand(c.freqHz, true);
-        std::vector<std::pair<Cand, std::vector<cell::LteCellResult>>> found;
+        std::vector<std::pair<Cand, std::vector<cell::LteCellResult>>> found, mfound;
         for (size_t k = 0; k < cands.size(); k++) {
             if (gen.load() != g) return;   // retuned meanwhile: these samples belong to another frequency
             cell::LteSearchOpts o;
@@ -335,6 +336,17 @@ struct CellReceiver::Impl {
                 if (!r.empty()) cands[k].off = cands[k].raw;
             }
             if (!r.empty()) found.push_back({cands[k], std::move(r)});
+            if (mbms.load()) {   // 5G Broadcast: the same synchronisation signals, the PBCH carries a MIB-MBMS (no system information to read)
+                cell::LteSearchOpts om;
+                om.maxCfoHz = cands[k].maxCfo; om.wantSi = false; om.mbms = true;
+                auto rm = cell::lteSearchDecode(x.data(), x.size(), fs, cands[k].off, om);
+                if (rm.empty() && cands[k].snapped && std::fabs(cands[k].raw - cands[k].off) > 20e3) {
+                    om.maxCfoHz = 60000;
+                    rm = cell::lteSearchDecode(x.data(), x.size(), fs, cands[k].raw, om);
+                }
+                rm.erase(std::remove_if(rm.begin(), rm.end(), [](const cell::LteCellResult& c) { return !c.mib.ok || c.mib.mbmsBw <= 0; }), rm.end());
+                if (!rm.empty()) mfound.push_back({cands[k], std::move(rm)});
+            }
         }
         std::lock_guard<std::mutex> lk(mu);
         if (gen.load() != g) return;
@@ -344,6 +356,7 @@ struct CellReceiver::Impl {
         for (auto& cc : tel.carriers) cc.freqHz += center;
         tel.lastBlockCenterHz = center;
         for (auto& fr : found) for (auto& r : fr.second) merge(fr.first, r, center, sec);
+        for (auto& fr : mfound) for (auto& r : fr.second) merge(fr.first, r, center, sec);
         std::stable_sort(tel.cells.begin(), tel.cells.end(), [](const CellTower& a, const CellTower& b) { return a.lastSec > b.lastSec; });
         if (tel.cells.size() > kCellMax) tel.cells.resize(kCellMax);
         refreshState(sec);
@@ -378,6 +391,21 @@ struct CellReceiver::Impl {
             if (ear >= 0) { const LteBandChoice bc = lteBandFor(nominal, 0); t->band = bc.band; t->bandConfirmed = false; t->bandsAlso = bc.also; }
         }
         t->tdd = r.found.tdd; t->extCp = r.found.extCp;
+        if (r.mib.ok && r.mib.mbmsBw > 0) {   // a 5G Broadcast carrier: the MIB-MBMS gives bandwidth and SFN; no antenna ports (ports 0 marks it, cellMbms())
+            const bool wasMbms = cellMbms(*t);
+            t->hasMib = true; t->nRb = r.mib.mbmsBw; t->ports = 0; t->phichDur = 0; t->phichRes = 0; t->sfn = r.mib.sfn; t->mibTail = 0;
+            t->rsrpDb = r.meas.rsrpDb; t->rsrqDb = r.meas.rsrqDb; t->sinrDb = r.meas.sinrDb; t->pssDb = r.found.pssDb;
+            t->cfoHz = actual - (center > 0 ? nominal : cd.off);
+            t->clockPpm = r.found.clockPpm;
+            t->lastWall = wallNow(); t->lastSec = sec; t->seen++;
+            if (!wasMbms) {
+                char mb[200];
+                snprintf(mb, sizeof mb, "5G Broadcast: cell %d at %.1f MHz, %.1f MHz wide, SFN %d, SNR %.0f dB", t->pci, nominal / 1e6, cellBwMhz(*t), t->sfn, t->sinrDb);
+                event(mb, sec);
+            }
+            return;
+        }
+        if (cellMbms(*t)) return;   // an ordinary pass found only the synchronisation signals of a known 5G Broadcast carrier: keep its MIB-MBMS
         if (r.mib.ok) { t->hasMib = true; t->nRb = r.mib.nRb; t->ports = r.mib.ports; t->phichDur = r.mib.phichDur; t->phichRes = r.mib.phichRes; t->sfn = r.mib.sfn; t->mibTail = r.mib.mibTail; }
         t->rsrpDb = r.meas.rsrpDb; t->rsrqDb = r.meas.rsrqDb; t->sinrDb = r.meas.sinrDb; t->pssDb = r.found.pssDb;
         t->cfoHz = actual - (center > 0 ? nominal : cd.off);
@@ -505,6 +533,7 @@ void CellReceiver::setCenterHz(double hz) {
 }
 bool CellReceiver::ready() const { std::lock_guard<std::mutex> lk(p_->mu); return p_->rateSet >= cellTuning().minSampleRate - 1; }
 void CellReceiver::reset() { p_->gen++; }
+void CellReceiver::setMbms(bool on) { p_->mbms = on; }
 void CellReceiver::clearCells() { p_->clearReq = true; std::lock_guard<std::mutex> lk(p_->mu); p_->tel.cells.clear(); p_->tel.events.clear(); p_->tel.warnings.clear(); p_->pws.clear(); p_->tel.blocksOk = p_->tel.blocksBad = 0; p_->clearReq = false; p_->publish(); }
 void CellReceiver::setLogCallback(std::function<void(const std::string&)> cb) { std::lock_guard<std::mutex> lk(p_->mu); p_->log = std::move(cb); }
 

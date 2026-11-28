@@ -67,6 +67,9 @@ struct CellTower {
     uint64_t seen = 0;            // blocks in which it was found
     uint64_t siMsgs = 0;          // system information messages decoded
 };
+// A 5G Broadcast (FeMBMS) carrier: its PBCH holds a MIB-MBMS, so nRb is the dl-Bandwidth-MBMS in resource blocks and there are no antenna ports (ports 0).
+inline bool cellMbms(const CellTower& c) { return c.hasMib && c.ports == 0 && c.nRb > 0; }
+inline double cellBwMhz(const CellTower& c) { switch (c.nRb) { case 6: return 1.4; case 15: return 3; case 25: return 5; case 50: return 10; case 75: return 15; case 100: return 20; default: return c.nRb * 0.2; } }
 
 // A public warning read from SIB10/11/12: the same message from several cells is one entry
 struct CellWarning { int64_t wallTime = 0; double sec = 0; int pci = -1, cells = 1, sib = 12; std::string plmn, category, text, lang; uint32_t messageId = 0, serial = 0; bool etws = false; };
