@@ -147,7 +147,7 @@ void netRadioWindow(App& a) {
     if (!ImGui::Begin(trw("Network radios"), &a.netAddOpen, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_AlwaysAutoResize)) { ImGui::End(); return; }
     const bool busy = a.netAddProbe != nullptr;
     ImGui::BeginDisabled(busy);
-    static const char* kTypes[] = {"PlutoSDR (by IP)", "rtl_tcp", "SoapyRemote", "SpyServer", "Hermes Lite 2", "Red Pitaya", "SDR++ server", "SDRplay nRSP-ST (SDRconnect)", "KiwiSDR / Web-888 / UberSDR", "SoapySDR (device string)", "TCI (network)", "Web SDR: OpenWebRX"};
+    static const char* kTypes[] = {"PlutoSDR (by IP)", "rtl_tcp", "SoapyRemote", "SpyServer", "Hermes Lite 2", "Red Pitaya", "SDR++ server", "SDRplay nRSP-ST (SDRconnect)", "KiwiSDR / Web-888 / UberSDR", "SoapySDR (device string)", "TCI (network)", "Web SDR: OpenWebRX", "IQ stream"};
     ImGui::SetNextItemWidth(200 * gUi);
     if (ImGui::Combo("Type", &a.netAddType, kTypes, IM_ARRAYSIZE(kTypes))) {
         const auto t = (NetRadio::Type)a.netAddType;
@@ -478,6 +478,24 @@ void hamlibRigWindow(App& a) {
 
 
 // While a Hamlib receiver runs: what was turned on the rig (its dial, its mode) is taken over into the frequency box and the mode setting.
+// While an IQ stream runs its sender has the receiver, so the stream's frequency is the one that counts: the frequency box goes there
+// when the stream starts and whenever the sender retunes, and comes back to it when another frequency is typed (OnAir cannot tune the sender).
+void iqStreamFollow(App& a) {
+    IqStreamState st;
+    if (!iqStreamState(a.devices[a.devIdx].nativeArgs, st) || st.centreHz <= 0) return;
+    const bool moved = st.change != a.iqStreamChange;
+    a.iqStreamChange = st.change;
+    if (std::fabs(st.centreHz - a.tune.centerHz) <= 1.0 && std::fabs(st.centreHz - a.freqMhz * 1e6) <= 1.0) return;
+    a.freqMhz = st.centreHz / 1e6;
+    a.tune.centerHz = st.centreHz;
+    char b[160];
+    snprintf(b, sizeof b, moved ? "IQ stream: the sender is on %.6f MHz" : "IQ stream: it stays on %.6f MHz, its sender has the receiver (tune it there)", st.centreHz / 1e6);
+    a.engine.log(b);
+    a.engine.retune(a.tune);
+    a.peak.clear();
+    savePrefs(a);
+}
+
 void hamlibFollowRig(App& a) {
     const HamlibRigState st = hamlibRigState();
     if (!st.active) { a.hamlibRigSeq = 0; a.hamlibLinkWas = true; return; }

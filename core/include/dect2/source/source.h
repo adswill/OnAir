@@ -191,7 +191,8 @@ struct DeviceInfo {
     bool isAudio() const { return kind == Audio; }
     // a sound card, or a rig (Hamlib) whose own receiver gives the audio: the samples are at the dial, there is no DC spike to tune away from,
     // so a mode's tuneOffsetHz must not move the rig (#358: FT8 on an IC-7300 came out 20 kHz high)
-    bool tunesAtDial() const { return kind == Audio || kind == Hamlib; }
+    // An IQ stream (source_iqstream.cpp) too: its sender has the receiver, so OnAir cannot move it off the dial
+    bool tunesAtDial() const { return kind == Audio || kind == Hamlib || (kind == Native && board == "iqstream"); }
     bool network = false;                  // reached over a network link, not USB (set where the name does not say "(network)": a Pluto found by mDNS)
     bool isNetwork() const { return network || name.find(" (network") != std::string::npos; }   // rtl_tcp, SpyServer, KiwiSDR, a Pluto by IP, ...
 };

@@ -47,6 +47,7 @@
 
 
 namespace dect2 {
+struct IqStreamState;   // dect2/net/netradio.h
 namespace native {
 
 // ------------------------------------------------------------------ loading a library at run time
@@ -701,6 +702,21 @@ bool nrspStProbe(const std::string& host, int port, int timeoutMs, std::string& 
 void nrspStCaps(DeviceInfo& d);
 // A KiwiSDR (source_kiwisdr.cpp, docs/kiwisdr.md), WebSocket port 8073: kiwiProbe connects, authenticates and waits for sample_rate, then lets the slot go.
 // The source delivers the Kiwi's 12 kHz IQ interpolated to 21 x (252 kHz) or 84 x (1.008 MHz). kiwiSetBackoffForTest: the pauses before a new connection.
+// An IQ stream another program serves (source_iqstream.cpp), receive only. iqStreamDecodeHeader: the 36 bytes in front of every packet
+// (false: not such a header). iqStreamProbe: the TCP connection can be made.
+struct IqStreamHeader {
+    uint32_t size = 0, seq = 0, rateHz = 0, bandwidthHz = 0;   // the packet's bytes (header included), its number, the sample rate and the signal's width
+    double centreHz = 0;
+    uint64_t timeNs = 0;      // of the first sample, since 1970
+    int bits = 0;             // per I and per Q: 32 (float), 16 (half float) or 8 (signed, after a float32 scale)
+    size_t payloadAt = 0;     // where the samples start in the packet
+    uint32_t samples = 0;     // IQ pairs in the packet
+};
+bool iqStreamDecodeHeader(const unsigned char* h, IqStreamHeader& out);
+DeviceInfo iqStreamDevice(const std::string& host, int port);
+std::unique_ptr<IqSource> makeIqStream(const DeviceInfo& d);
+bool iqStreamProbe(const std::string& host, int port, int timeoutMs, std::string& err);
+bool iqStreamStateOf(const std::string& addr, dect2::IqStreamState& out);
 DeviceInfo kiwiSdrDevice(const std::string& host, int port);
 std::unique_ptr<IqSource> makeKiwiSdr(const DeviceInfo& d);
 bool kiwiProbe(const std::string& host, int port, int timeoutMs, std::string& err);

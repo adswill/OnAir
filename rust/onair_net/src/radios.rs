@@ -29,6 +29,8 @@ pub const SOAPY_ARGS: u32 = 9;
 pub const TCI: u32 = 10;
 /// OpenWebRX (a web SDR on the network, WebSocket on port 8073); its `remote` text is an optional path override.
 pub const OPENWEBRX: u32 = 11;
+/// IQ stream: complex samples another program serves over TCP, each packet with a header that says the rate and the frequency.
+pub const IQ_STREAM: u32 = 12;
 
 /// The key of a type in the settings text (an unknown type is written as rtl_tcp).
 pub fn type_key(t: u32) -> &'static str {
@@ -44,6 +46,7 @@ pub fn type_key(t: u32) -> &'static str {
         SOAPY_ARGS => "soapyargs",
         TCI => "tci",
         OPENWEBRX => "openwebrx",
+        IQ_STREAM => "iqstream",
         _ => "rtltcp",
     }
 }
@@ -62,6 +65,7 @@ pub fn type_name(t: u32) -> &'static str {
         SOAPY_ARGS => "SoapySDR (device string)",
         TCI => "TCI (network)",
         OPENWEBRX => "Web SDR: OpenWebRX",
+        IQ_STREAM => "IQ stream",
         _ => "rtl_tcp",
     }
 }
@@ -78,6 +82,7 @@ pub fn default_port(t: u32) -> i32 {
         KIWI_SDR | OPENWEBRX => 8073,
         SOAPY_ARGS => 0,
         TCI => 50001,
+        IQ_STREAM => 12000,
         _ => 1234,
     }
 }
@@ -160,6 +165,7 @@ fn type_from_key(t: &[u8]) -> Option<u32> {
         b"soapyargs" => SOAPY_ARGS,
         b"tci" => TCI,
         b"openwebrx" => OPENWEBRX,
+        b"iqstream" => IQ_STREAM,
         _ => return None,
     })
 }

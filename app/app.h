@@ -261,6 +261,7 @@ struct App {
     std::vector<RigModelInfo> hamlibModels;   // Hamlib's model list, loaded the first time the window opens
     std::vector<SerialPortInfo> hamlibPorts;  // serial ports found when the window opened or Refresh was pressed
     bool hamlibWasOpen = false;
+    uint64_t iqStreamChange = 0;          // IQ stream: the change of the sender's frequency that was last taken over into the frequency box
     uint64_t hamlibRigSeq = 0;            // the last rig-side change applied to the frequency and mode boxes
     bool hamlibLinkWas = true;            // the CAT link state last logged
     char hamlibAddPath[256] = "";

@@ -204,9 +204,14 @@ void statusBar(App& a) {
     }
     // a radio on the network: the samples that did not arrive (the connection dropped and came back, or the receiver was too slow)
     if (a.engine.running() && a.devIdx >= 0 && a.devIdx < (int)a.devices.size() && a.devices[a.devIdx].kind == DeviceInfo::Native &&
-        (a.devices[a.devIdx].board == "rtltcp" || a.devices[a.devIdx].board == "spyserver" || a.devices[a.devIdx].board == "sdrpp")) {
+        (a.devices[a.devIdx].board == "rtltcp" || a.devices[a.devIdx].board == "spyserver" || a.devices[a.devIdx].board == "sdrpp" || a.devices[a.devIdx].board == "iqstream")) {
         const uint64_t lost = a.engine.droppedSamples();
         if (lost) ImGui::TextColored(pal::warnAmber(), tr("Network radio: %llu samples lost (underruns)"), (unsigned long long)lost);
+        IqStreamState iq;
+        if (a.devices[a.devIdx].board == "iqstream" && iqStreamState(a.devices[a.devIdx].nativeArgs, iq)) {
+            ImGui::TextColored(pal::okGreen(), tr("IQ stream: %.6f MHz, %.6g Msps, %d-bit, %.1f Mbit/s"), iq.centreHz / 1e6, iq.rateHz / 1e6, iq.bits, iq.mbitPerSec);
+            if (iq.lostSamples) { ImGui::SameLine(); ImGui::TextColored(pal::warnAmber(), tr("%llu samples of the stream lost"), (unsigned long long)iq.lostSamples); }
+        }
         RtlTcpThroughput tp;
         if (a.devices[a.devIdx].board == "rtltcp" && rtlTcpThroughput(a.devices[a.devIdx].nativeArgs, tp)) {
             const bool slow = tp.askedHz > 0 && tp.achievedHz < tp.askedHz * 0.95;

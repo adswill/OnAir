@@ -13,7 +13,7 @@
 namespace dect2 {
 
 struct NetRadio {
-    enum Type { Pluto = 0, RtlTcp = 1, SoapyRemote = 2, SpyServer = 3, HermesLite2 = 4, RedPitaya = 5, SdrppServer = 6, NrspSt = 7, KiwiSdr = 8, SoapyArgs = 9, Tci = 10, OpenWebRx = 11 } type = RtlTcp;
+    enum Type { Pluto = 0, RtlTcp = 1, SoapyRemote = 2, SpyServer = 3, HermesLite2 = 4, RedPitaya = 5, SdrppServer = 6, NrspSt = 7, KiwiSdr = 8, SoapyArgs = 9, Tci = 10, OpenWebRx = 11, IqStream = 12 } type = RtlTcp;
     std::string host;   // name or address ("ip:" in front of a Pluto's is accepted and dropped)
     int port = 0;       // 0 = the type's default (a Pluto: libiio's own, 30431)
     std::string remote; // KiwiSDR: the password ("" = none; stored in the settings, never shown or logged). SoapyRemote: which of the server's radios to ask for, "mirisdr" or "driver=mirisdr,serial=1" (empty: the ones it lists). SoapyArgs: the SoapySDR device string (host is only a label)
@@ -23,6 +23,18 @@ struct NetRadio {
 // What an rtl_tcp stream measured over its last second (valid = a window completed), for the status line
 struct RtlTcpThroughput { bool valid = false; double mbitPerSec = 0, achievedHz = 0, askedHz = 0; uint64_t bytes = 0, lostBytes = 0; };
 bool rtlTcpThroughput(const std::string& addr, RtlTcpThroughput& out);   // addr = DeviceInfo::nativeArgs of the rtl_tcp radio
+
+// What a running IQ stream (source_iqstream.cpp) says of itself: the sender has the receiver, so the frequency and the rate are the
+// stream's. change counts the changes of the frequency and the sample type (and the start): the app then puts its frequency box there.
+struct IqStreamState {
+    bool running = false;
+    uint64_t change = 0;
+    double centreHz = 0, rateHz = 0, bandwidthHz = 0, mbitPerSec = 0;
+    int bits = 0;        // per I and per Q: 8, 16 or 32
+    int factor = 1;      // the receiver gets rateHz times this (a narrow stream is interpolated)
+    uint64_t lostSamples = 0;
+};
+bool iqStreamState(const std::string& addr, IqStreamState& out);   // addr = DeviceInfo::nativeArgs of the stream; false while it does not run
 
 // SoapyRemote: one radio a server offers (the keys of its enumeration, "remote:" prefix dropped)
 struct RemoteSoapyDevice { std::string driver, serial, label; };

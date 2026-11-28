@@ -519,6 +519,7 @@ void toolbarParts(App& a, int mask, bool vertical) {
     if (mask & TbDecoder) { bbfSyncImpl(); if (const char* bk = dect2::bbf::keyForFamily(a.family); *bk) { if (!vertical) vSeparator(); bbfWidget(a, bk); } }
     if (!vertical) flowEnd();
 
+    if (running && a.devices[a.devIdx].kind == DeviceInfo::Native && a.devices[a.devIdx].board == "iqstream") iqStreamFollow(a);   // the sender's frequency moves the frequency box
     if (running && a.devices[a.devIdx].kind == DeviceInfo::Hamlib) hamlibFollowRig(a);   // the rig's knob moves the frequency box
     else if (!running) a.hamlibRigSeq = 0;
     if (retune && running && !a.second.drawing && fileVfoActive(a)) {   // a recording: the typed / stepped frequency is the tune box
