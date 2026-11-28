@@ -479,14 +479,9 @@ endforeach()
 string(APPEND _mb_inc "};\n")
 file(CONFIGURE OUTPUT ${CMAKE_BINARY_DIR}/generated/modebuilder_examples.inc CONTENT "${_mb_inc}" @ONLY)
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${ONAIR_ROOT}/data/modes)
-add_library(dect2_modebuilder STATIC core/src/modebuilder/def.cpp core/src/modebuilder/bits.cpp core/src/modebuilder/fec.cpp core/src/modebuilder/frames.cpp core/src/modebuilder/gen.cpp core/src/modebuilder/rx.cpp core/src/modebuilder/library.cpp core/src/modebuilder/ofdm.cpp core/src/dsp/dsp_compat.cpp)   # ofdm.cpp uses the repo FFT (dsp_compat)
+add_library(dect2_modebuilder STATIC core/src/modebuilder/def.cpp core/src/modebuilder/bits.cpp core/src/modebuilder/fec.cpp core/src/modebuilder/frames.cpp core/src/modebuilder/gen.cpp core/src/modebuilder/rx.cpp core/src/modebuilder/library.cpp core/src/modebuilder/ofdm.cpp)   # ofdm.cpp uses the repo FFT (dsp_compat.cpp, which is in dect2core; a test linking only this library compiles it itself)
 target_include_directories(dect2_modebuilder PUBLIC core/include PRIVATE ${CMAKE_BINARY_DIR}/generated)
 target_link_libraries(dect2_modebuilder PUBLIC dect2_automation)
-if(DECT2_PORTABLE)
-  target_compile_definitions(dect2_modebuilder PUBLIC DECT2_PORTABLE)
-elseif(APPLE)
-  target_link_libraries(dect2_modebuilder PUBLIC "-framework Accelerate")
-endif()
 target_link_libraries(dect2core PUBLIC dect2_modebuilder)
 
 # the scheduler (due times, overlaps, missed jobs, disk guard, file names) and the recordings manager (scan, search, cleanup rule, trim, trash): pure logic, no radio
@@ -1706,14 +1701,20 @@ if(DECT2_BUILD_TESTS)
   # Mode Builder: CRC vectors, line codes, FEC, the JSON reader, and generated signals decoded back (noise, offsets, clock errors)
   add_executable(test_modebuilder tests/modebuilder/test_modebuilder.cpp)
   target_link_libraries(test_modebuilder PRIVATE dect2_modebuilder)
+  target_sources(test_modebuilder PRIVATE core/src/dsp/dsp_compat.cpp)   # the FFT without dect2core: portable kernels, as test_fft_bits
+  target_compile_definitions(test_modebuilder PRIVATE DECT2_PORTABLE)
   add_test(NAME modebuilder COMMAND test_modebuilder quick)
   add_test(NAME modebuilder_sweep COMMAND test_modebuilder sweep)
   add_executable(test_mb_signal tests/modebuilder/test_mb_signal.cpp)   # the Signal view (histogram / constellation data) of the Mode Builder
   target_link_libraries(test_mb_signal PRIVATE dect2_modebuilder)
+  target_sources(test_mb_signal PRIVATE core/src/dsp/dsp_compat.cpp)   # the FFT without dect2core: portable kernels, as test_fft_bits
+  target_compile_definitions(test_mb_signal PRIVATE DECT2_PORTABLE)
   target_compile_definitions(test_mb_signal PRIVATE _USE_MATH_DEFINES)
   add_test(NAME mb_signal COMMAND test_mb_signal)
   add_executable(test_mb_blocks tests/modebuilder/test_mb_blocks.cpp)   # Walsh coding, cyclic framing, custom payloads and OFDM of the Mode Builder (#666)
   target_link_libraries(test_mb_blocks PRIVATE dect2_modebuilder)
+  target_sources(test_mb_blocks PRIVATE core/src/dsp/dsp_compat.cpp)   # the FFT without dect2core: portable kernels, as test_fft_bits
+  target_compile_definitions(test_mb_blocks PRIVATE DECT2_PORTABLE)
   add_test(NAME mb_blocks COMMAND test_mb_blocks)
 
   # automations: expression language, rules engine, Lua sandbox, templates, recipes
