@@ -413,7 +413,9 @@ struct NdbReceiver::Impl {
                 cfN = 0;
                 if (cfP > 1e-18 && std::abs(cfR) > 0.06 * cfP) {
                     const double f = std::max(-3000.0, std::min(3000.0, std::arg(cfR) * kFs / (2 * kPi)));
-                    cfEst = std::fabs(f - cfEst) > 100 ? f : cfEst + 0.5 * (f - cfEst);
+                    // only a real offset is corrected here (the +-200 Hz loop below handles the small ones, as before)
+                    const double g = std::fabs(f) > 400 ? f : 0.0;
+                    cfEst = std::fabs(g - cfEst) > 100 ? g : cfEst + 0.5 * (g - cfEst);
                 }
             }
             cfPh = std::remainder(cfPh + 2 * kPi * cfEst / kFs, 2 * kPi);
