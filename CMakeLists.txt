@@ -3070,7 +3070,11 @@ if(DECT2_BUILD_TESTS)
 
   add_executable(fuzz_rx tests/bench/fuzz_rx.cpp)
   target_link_libraries(fuzz_rx PRIVATE dect2core)
-  add_test(NAME fuzz_rx COMMAND fuzz_rx)
+  # 4 shards of the cases in fuzz_rx.cpp (ONAIR_FUZZ_SHARD=k/N, as fuzz_engine_modes): one run of all of them took past the CI limit on Windows
+  foreach(k RANGE 1 4)
+    add_test(NAME fuzz_rx_${k} COMMAND fuzz_rx)
+    set_tests_properties(fuzz_rx_${k} PROPERTIES ENVIRONMENT "ONAIR_FUZZ_SHARD=${k}/4")
+  endforeach()
   # every mode through the engine under malformed input, IQ and lifecycle (tests/fuzz/fuzz_engine_modes.cpp; a child process per mode), and the
   # C++ byte parsers without a fuzz_<mode>_proto of their own; both meant for DECT2_SANITIZE=ON (the engine run takes long: label slow)
   if(NOT WIN32)   # a child process per mode (posix_spawn)

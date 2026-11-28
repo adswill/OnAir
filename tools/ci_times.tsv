@@ -663,7 +663,10 @@ fuzz_p25_proto	6.0	5.7	5.9
 fuzz_packet_proto	3.6	5.2	4.3
 fuzz_pager_proto	48.5	28.2	40.1
 fuzz_parsers	1.0	1.2	0.8
-fuzz_rx	5.4	6.2	4.8
+fuzz_rx_1	1.4	1.6	1.2
+fuzz_rx_2	1.4	1.6	1.2
+fuzz_rx_3	1.4	1.6	1.2
+fuzz_rx_4	1.4	1.6	1.2
 fuzz_same_proto	0.2	0.4	0.3
 fuzz_tetra_proto	0.1	0.2	0.1
 fuzz_ts_proto	0.3	0.4	0.5
