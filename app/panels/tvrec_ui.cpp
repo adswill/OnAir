@@ -783,6 +783,14 @@ void tvRecordingsTab(App& a) {
     // ---- recorded
     if (ImGui::CollapsingHeader(trw("Recorded"), ImGuiTreeNodeFlags_DefaultOpen)) {
         if (t - s.lastRecs > 5) { s.recs = listRecordings(s.cfg.dir); s.lastRecs = t; }
+        if (ImGui::Button(tr("Open TS file...##tvopents"))) {
+            const std::string f = plat::openFileDialog();
+            if (!f.empty()) {   // any transport stream, T2-MI included: played like a recording, its services come from its own PAT / SDT
+                RecordingEntry oe; oe.tsPath = f; oe.title = f.substr(f.find_last_of("/\\") == std::string::npos ? 0 : f.find_last_of("/\\") + 1);
+                startFile(a, oe);
+            }
+        }
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Plays a transport stream (.ts) from disk in the player, T2-MI recordings too."));
         if (s.recs.empty()) ImGui::TextDisabled("%s", tr("No recordings yet."));
         const auto act = s.rec.active();
         if (ImGui::BeginTable("recs", 5, ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_ScrollY, ImVec2(0, 260 * gUi))) {
