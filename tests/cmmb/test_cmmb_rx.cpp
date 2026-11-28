@@ -74,7 +74,9 @@ int main(int argc, char** argv) {
         o.sc = kit::makeSignal(Modulation::Qpsk, LdpcRate::Half, RsCode::R224, 30);
         o.sc.echoes.push_back({6.0, 60.0});
         o.seconds = 2.0;
+        o.verbose = true;   // DIAG-TEMP
         kit::Result r = kit::run(o);
+        for (size_t i = 0; i < r.log.size() && i < 80; i++) printf("  LOG %s\n", r.log[i].c_str());   // DIAG-TEMP
         expectGood("QPSK 1/2 RS(240,224), 30 dB, echo 6 dB at +60", r, 0.9, 0.6);
     }
 
