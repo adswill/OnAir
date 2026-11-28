@@ -46,6 +46,8 @@ void IqDetector::reset() {
     warm_ = (int64_t)(0.002 * fo_) + (int64_t)taps_.size();
     pend_ = false;
     nms_.clear();
+    lmed_ = 0;
+    lastSup_ = -1e9;
     recent_.clear();
     bins_.assign(kBins, 0);
     folded_.clear();
@@ -127,10 +129,23 @@ void IqDetector::emit() {
     const int bin = std::min(kBins - 1, (int)(ph * kBins));
     bins_[(size_t)bin]++;
     folded_.push_back({t, bin});
-    // the pair shape: both pulses there; a pair when strong enough and the strongest within 40 us
+    // the pair shape: both pulses there; a pair when strong enough, clearly stronger than the candidates sharing a pulse with it and
+    // the strongest within 40 us
     const double lo = std::min(pA_, pB_), hi = std::max(pA_, pB_);
     if (lo < minK || lo < minRatio * hi) return;
-    nms_.push_back({t, pZ_, pCh_, pZ_ >= pairK, false});
+    const int s = sp_[pCh_];
+    auto Z = [&](int64_t k) {
+        const double r = std::sqrt((double)pw_[(size_t)(k & (kRing - 1))]) + std::sqrt((double)pw_[(size_t)((k + s) & (kRing - 1))]);
+        return 0.5 * r * r / noise_;
+    };
+    const double z = Z(pIdx_);
+    double nb = 0;
+    for (int j = -1; j <= 1; j++) {
+        nb = std::max(nb, Z(pIdx_ - s + j));                                    // the earlier pulse with the one before it
+        if (pIdx_ + 2 * s + 1 < outCount_) nb = std::max(nb, Z(pIdx_ + s + j));   // the later pulse with the one after it (X only)
+    }
+    const double kEff = std::clamp(adaptFrac * std::exp(lmed_), pairK, std::max(pairK, adaptMaxK));
+    nms_.push_back({t, z, pCh_, z >= kEff && z - nb >= marginK, false});
     decide(t);
 }
 
@@ -147,6 +162,10 @@ void IqDetector::decide(double now) {
             if (j != k && std::fabs(o.t - c.t) <= kNmsSec && (o.z > c.z || (o.z == c.z && j < k))) best = false;
         }
         if (!best) continue;
+        const bool lone = c.z < sureK && c.t - lastSup_ > supportSec;
+        lastSup_ = c.t;
+        if (lone) continue;
+        lmed_ += std::log(c.z) > lmed_ ? 0.02 : -0.02;
         const Channel ch = c.ch == 0 ? Channel::X : Channel::Y;
         if (ch == Channel::X) pairsX++;
         else { pairsY++; if (c.ch == 2) pairsYInterrogation++; }
