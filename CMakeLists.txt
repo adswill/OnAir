@@ -3762,8 +3762,9 @@ if(DECT2_BUILD_TESTS)
     endif()
   endforeach()
   # CPU-budget checks that a loaded runner fails (sonde_all_rf: 2.7x real time against a limit of 3 next to a test of 777 s on Windows,
-  # run 46026040650): the timing tier, two at a time, a failure tried once more
-  foreach(_t sonde_all_rf)
+  # run 46026040650; hfdl_speed: 0.33/0.48/0.68 x real time alone, 1.36 at 16 Msps beside other tests, run 46178054008): the timing
+  # tier, two at a time, a failure tried once more
+  foreach(_t sonde_all_rf hfdl_speed)
     if(TEST ${_t})
       set_property(TEST ${_t} APPEND PROPERTY LABELS timing)
     endif()
