@@ -58,6 +58,14 @@ std::string uatFisbProductName(uint16_t productId) {
     }
 }
 
+std::string uatRawLine(const UatRawFrame& raw) {
+    std::string s(raw.uplink ? "+" : "-");
+    s += hexOf(raw.data, raw.dataBytes);
+    s += ';';
+    if (raw.rsErrors > 0) s += "rs=" + std::to_string(raw.rsErrors) + ';';
+    return s;
+}
+
 bool uatDecodeFrame(const UatRawFrame& raw, UatDecoded& out) {
     out = UatDecoded();
     out.hex = hexOf(raw.data, raw.dataBytes);
