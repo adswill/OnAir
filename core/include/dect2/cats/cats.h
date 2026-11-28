@@ -57,7 +57,15 @@ bool parseWhiskers(const uint8_t* p, size_t n, Packet& out);
 
 // 2-FSK baseband at fs (a multiple of 9600, at least 4 x): modulate a frame; demodulate a capture (any number of frames).
 std::vector<std::complex<float>> modulate(const std::vector<uint8_t>& frame, double fs, double offsetHz = 0);
-std::vector<Packet> demodulate(const std::vector<std::complex<float>>& iq, double fs);
+// soft = false keeps the hard-decision path only (exact sync word, CRC on the data bits), for comparison.
+std::vector<Packet> demodulate(const std::vector<std::complex<float>>& iq, double fs, bool soft = true);
+
+// LDPC (CCSDS TC128/256/512 = id 0..2, TM2048/TM8192 = id 3..4, rate 1/2): normalized min-sum on llr (data, parity, then the
+// punctured bits of the TM codes; positive = bit 1, 0 = unknown). Writes the hard-decided data bytes; true when every parity check holds.
+bool ldpcDecode(int codeId, const std::vector<float>& llr, std::vector<uint8_t>& data, int maxIter = 60);
+// Soft frame decode: x = per-symbol soft values after the sync word (positive = bit 1): 16 length bits, then the body. Tries the
+// length as received and with each of the three least certain length bits flipped; accepts on the CRC.
+bool decodeSoft(const float* x, size_t n, Packet& out);
 
 }  // namespace cats
 }  // namespace dect2

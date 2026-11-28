@@ -20,7 +20,7 @@ std::vector<std::complex<float>> modulate(const std::vector<uint8_t>& frame, dou
     return iq;
 }
 
-std::vector<Packet> demodulate(const std::vector<std::complex<float>>& iq, double fs) {
+std::vector<Packet> demodulate(const std::vector<std::complex<float>>& iq, double fs, bool soft) {
     std::vector<Packet> res;
     const int sps = (int)std::lround(fs / kBaud);
     if (sps < 4 || iq.size() < (size_t)sps * 100) return res;
@@ -42,16 +42,23 @@ std::vector<Packet> demodulate(const std::vector<std::complex<float>>& iq, doubl
         uint64_t reg = 0;
         for (size_t k = 0; k < nsym; k++) {
             reg = ((reg << 1) | (s[k] > mean ? 1 : 0)) & 0xFFFFFFFFFFull;
-            if (reg != kPat || k + 17 >= nsym) continue;
+            if (k + 17 >= nsym) continue;
+            const uint64_t diff = reg ^ kPat;
+            if (diff && (!soft || __builtin_popcountll(diff) > 2)) continue;   // the soft path takes a sync word with up to 2 wrong bits
             size_t p = k + 1;
             auto byteAt = [&](size_t q) { uint8_t b = 0; for (int i = 0; i < 8; i++) b = (uint8_t)((b << 1) | (s[q + i] > mean ? 1 : 0)); return b; };
             const size_t L = byteAt(p) | (byteAt(p + 8) << 8);
-            p += 16;
-            if (L < 5 || L > (size_t)kMaxLen * 2 + 4 || p + L * 8 > nsym) continue;
-            std::vector<uint8_t> body(L);
-            for (size_t i = 0; i < L; i++) body[i] = byteAt(p + i * 8);
             Packet pk;
-            if (decodeBody(body, pk)) found.push_back({(size_t)off + k * sps, pk});
+            if (L >= 5 && L <= (size_t)kMaxLen * 2 + 4 && p + 16 + L * 8 <= nsym) {
+                std::vector<uint8_t> body(L);
+                for (size_t i = 0; i < L; i++) body[i] = byteAt(p + 16 + i * 8);
+                if (decodeBody(body, pk)) { found.push_back({(size_t)off + k * sps, pk}); continue; }
+            }
+            if (soft) {
+                std::vector<float> x(nsym - p);
+                for (size_t i = 0; i < x.size(); i++) x[i] = s[p + i] - (float)mean;
+                if (decodeSoft(x.data(), x.size(), pk)) found.push_back({(size_t)off + k * sps, pk});
+            }
         }
     }
     (void)resume;
