@@ -96,7 +96,11 @@ std::string rawFile() {
     char b[48];
     const std::time_t t = std::time(nullptr);
     std::tm tm{};
+#ifdef _WIN32
+    localtime_s(&tm, &t);
+#else
     localtime_r(&t, &tm);
+#endif
     strftime(b, sizeof b, "uat-raw-%Y-%m-%d.txt", &tm);
     return recordingsSub("uat") + "/" + b;
 }
