@@ -14,6 +14,7 @@
 #include "app.h"
 #include "map/pos_predict.h"
 #include "map/derived_kin.h"
+#include "hfdl_expire.h"
 #include "state/results_export.h"
 #include "map/rangeplot_ui.h"
 #include "dect2/hfdl/hfdl_proto.h"
@@ -49,6 +50,8 @@ struct State {
     uint32_t selAir = 0;
     RangeView range;                     // the receiver-range plot (Range view)
     bool onlyPos = false;                // aircraft tables: only those with a position (pref hfdlOnlyPos)
+    int expireMin = 0;                   // map and list: take an aircraft off after this many minutes unheard, 0 = never (pref hfdlExpireMin)
+    hfdlexpire::State expire;            // the aircraft removed by expireMin, and the running count
     int hopMode = 0;                     // band choice: 0 stay on the band, 1 find a working band, 2 busiest band (pref hfdlHopMode; before 4.0 the bool hfdlHop)
     dect2::HfdlBandHopper hopper;        // "Find a working band"
     dect2::HfdlBusiestBand busiest;      // "Busiest band"
@@ -69,6 +72,7 @@ void loadState() {
     S.map.zoom = (int)d.getI("hfdlZoom", 2);
     S.hopMode = d.has("hfdlHopMode") ? (int)std::max(0L, std::min(2L, d.getI("hfdlHopMode", 0))) : (d.getB("hfdlHop", false) ? 1 : 0);
     S.onlyPos = d.getB("hfdlOnlyPos", false);
+    S.expireMin = hfdlexpire::clampMinutes(d.getI("hfdlExpireMin", 0));
     S.map.lat = 40; S.map.lon = -30;
     S.range.plot.configure(5.0, 0.0, 20040.0);   // HF reaches anywhere: the sanity limit is half way round the Earth, not the VHF 1000 km
     if (const char* e = getenv("DECT2_HFDL_VIEW")) S.viewMode = std::max(0, std::min(5, atoi(e)));   // dev: open on a view (screenshots)
@@ -337,6 +341,19 @@ void messageView(App& a) {
 
 // ---------------------------------------------------------------- map
 
+// the "Remove after" choices as the combo shows them
+const char* expireLabel(int minutes) {
+    switch (minutes) {
+        case 10: return "10 min";
+        case 20: return "20 min";
+        case 30: return "30 min";
+        case 60: return "60 min";
+        default: return tr("Never");
+    }
+}
+
+bool expired(const dect2::HfdlAircraft& c) { return hfdlexpire::isHidden(S.expire, c.key); }
+
 void mapCanvas(App& a, ImVec2 size) {
     const dect2::HfdlTelemetry& t = a.rx.hfdl;
     const bool on = live(a);
@@ -344,7 +361,7 @@ void mapCanvas(App& a, ImVec2 size) {
     if (S.mapFollow && on) {
         double la0 = 90, la1 = -90, lo0 = 180, lo1 = -180; int n = 0;
         auto add = [&](double la, double lo) { la0 = std::min(la0, la); la1 = std::max(la1, la); lo0 = std::min(lo0, lo); lo1 = std::max(lo1, lo); n++; };
-        for (const auto& c : t.aircraft) if (c.hasPos) add(c.lat, c.lon);
+        for (const auto& c : t.aircraft) if (c.hasPos && !expired(c)) add(c.lat, c.lon);
         for (const auto& g : t.stations) if (g.hasPos && g.heardDirect) add(g.lat, g.lon);
         if (n && receiverLocationSet()) { double rl, ro; receiverLocation(rl, ro); add(rl, ro); }
         if (n) {
@@ -374,6 +391,7 @@ void mapCanvas(App& a, ImVec2 size) {
     }
     if (on) {
         for (const auto& c : t.aircraft) {
+            if (expired(c)) continue;   // taken off by "Remove after"
             const ImU32 col = adsbmap::acColour(adsbmap::AcSrc::Hfdl, t.nowSec - c.lastHeardSec);
             dect2::track::PosEstimate pe;
             const dect2::track::Key ekey = dect2::track::keyFromIcao(c.icao ? c.icao : c.key);
@@ -426,14 +444,26 @@ void mapCanvas(App& a, ImVec2 size) {
     ImGui::SameLine(0, 6 * gUi);
     gPred.controls();
     ImGui::SameLine(0, 6 * gUi);
-    if (gPred.clearButton()) a.engine.hfdl().clearResults();
+    if (gPred.clearButton()) { a.engine.hfdl().clearResults(); S.expire = hfdlexpire::State{}; }
+    ImGui::SameLine(0, 6 * gUi);
+    ImGui::TextDisabled("%s", tr("Remove after"));
+    ImGui::SameLine(0, 4 * gUi);
+    ImGui::SetNextItemWidth(100 * gUi);
+    if (ImGui::BeginCombo("##hfexpire", expireLabel(S.expireMin))) {
+        for (int i = 0; i < hfdlexpire::kChoiceCount; i++) {
+            const int m = hfdlexpire::kChoices[i];
+            if (ImGui::Selectable(expireLabel(m), m == S.expireMin)) { S.expireMin = m; plat::prefs().setI("hfdlExpireMin", m); }
+        }
+        ImGui::EndCombo();
+    }
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Take an aircraft off the map and the list this long after its last transmission. Never keeps every aircraft."));
     ImGui::SameLine(0, 6 * gUi);
     adsbmap::tileControls("never the position itself");
     plat::prefs().setI("hfdlZoom", S.map.zoom);
     ImGui::SetCursorScreenPos(ImVec2(p0.x + 8 * gUi, p0.y + size.y - ImGui::GetTextLineHeight() - 6 * gUi));
     if (!on) adsbmap::legend(size.x, "start the receiver");
     else if (!placed) adsbmap::legend(size.x, "no position report yet");
-    else adsbmap::legend(size.x, "%d of %zu aircraft placed", placed, t.aircraft.size());
+    else { size_t shown = 0; for (const auto& c : t.aircraft) if (!expired(c)) shown++; adsbmap::legend(size.x, "%d of %zu aircraft placed", placed, shown); }
     ImGui::SetCursorScreenPos(ImVec2(p0.x, p0.y + size.y));
     ImGui::Dummy(ImVec2(0, 0));   // an item after SetCursorScreenPos: ImGui otherwise reports "extend window/parent boundaries"
 }
@@ -447,9 +477,10 @@ void mapSide(App& a) {
         ImGui::TextDisabled("Dots: aircraft positions from performance and frequency data and ACARS position reports. Squares: the ground stations (bright: heard).");
         ImGui::PopTextWrapPos();
         if (!on) return;
+        if (S.expireMin > 0) ImGui::TextDisabled("%ld aircraft removed (not heard for %d min)", S.expire.removed, S.expireMin);
         int n = 0;
         for (const auto& x : t.aircraft) {
-            if (!x.hasPos) continue;
+            if (!x.hasPos || expired(x)) continue;
             char id[16]; snprintf(id, sizeof id, "##hp%d", ++n);
             const std::string rg = rangeText(x, false);
             const std::string row = airName(x) + "  " + (rg == "-" ? "" : rg + "  ") + ago(t.nowSec, x.posTime) + " ago" + id;
@@ -482,6 +513,13 @@ void mapView(App& a) {
     const float sideW = std::max(220.f * gUi, std::min(340.f * gUi, av.x * 0.3f));
     const ImVec2 size(std::max(200.f, av.x - sideW - 8 * gUi), std::max(160.f, av.y));
     const ImVec2 p0 = ImGui::GetCursorScreenPos();
+    if (live(a)) {   // "Remove after": once per frame, before the map and the list read the removed set
+        std::vector<hfdlexpire::Seen> seen;
+        seen.reserve(a.rx.hfdl.aircraft.size());
+        for (const auto& c : a.rx.hfdl.aircraft) seen.push_back({c.key, c.lastHeardSec});
+        hfdlexpire::update(S.expire, seen, a.rx.hfdl.nowSec, S.expireMin);
+        if (hfdlexpire::isHidden(S.expire, S.selAir)) S.selAir = 0;
+    }
     mapCanvas(a, size);
     ImGui::SetCursorScreenPos(ImVec2(p0.x + size.x + 8 * gUi, p0.y));
     ImGui::BeginChild("##hfmapside", ImVec2(sideW, size.y));
