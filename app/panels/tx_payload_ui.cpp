@@ -362,7 +362,7 @@ void muxIdentity(TxUi& s) {
                     ImGui::BeginDisabled(!have);
                     if (ImGui::Selectable(codn[k], s.svcCodec[i] == k)) s.svcCodec[i] = k;
                     ImGui::EndDisabled();
-                    if (!have && ImGui::IsItemHovered(ImGuiHoverFlags_AllowWhenDisabled)) ImGui::SetTooltip("%s", tr("This build has no encoder for it. Patented codecs are not shipped with OnAir; a system FFmpeg that has one is used."));
+                    if (!have && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) ImGui::SetTooltip("%s", tr("This build has no encoder for it. Patented codecs are not shipped with OnAir; a system FFmpeg that has one is used."));
                 }
                 ImGui::EndCombo();
             }
