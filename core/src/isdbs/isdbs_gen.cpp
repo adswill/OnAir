@@ -56,7 +56,7 @@ struct Generator::Impl {
     uint64_t packets = 0;
     FrameEncoder enc;
     // pulse shaping
-    static constexpr int kPhases = 128;
+    static constexpr int kPhases = 1024;
     int half = 10;
     std::vector<float> taps;                            // kPhases + 1 rows of 2 * half
     std::vector<float> histR, histI;                    // symbols (real and imaginary parts apart, so the shaping sums vectorise), index 0 is symbol base
@@ -64,7 +64,9 @@ struct Generator::Impl {
     double t = 0, dt = 0;                               // position of the next sample in symbols; symbols per sample
     std::complex<double> rot{1.0, 0.0}, step{1.0, 0.0};
     std::mt19937 rng;
-    std::normal_distribution<float> nd{0.f, 1.f};
+    std::vector<float> noiseTab;                        // Gaussian values drawn once, picked at random per sample
+    uint64_t xs = 0x9E3779B97F4A7C15ull;
+    uint32_t nextRnd() { xs ^= xs << 13; xs ^= xs >> 7; xs ^= xs << 17; return (uint32_t)(xs >> 32); }
     float noiseSigma = 0, scale = 1;
     std::vector<cf32> pending;                          // shaped samples not handed out yet
     size_t pendPos = 0;
@@ -152,32 +154,22 @@ struct Generator::Impl {
             const long long k0 = (long long)std::floor(t);
             ensureSymbols(k0 + half + 2);
             const double fr = t - (double)k0;
-            const double ph = fr * kPhases;
-            const int p0 = (int)ph;
-            const float w = (float)(ph - p0);
+            // nearest of kPhases fine phases: no blend, so one dot product per sample (the phase error is below -60 dB)
+            const int p0 = std::min((int)(fr * kPhases + 0.5), kPhases);
             const float* r0 = &taps[(size_t)p0 * 2 * (size_t)half];
-            const float* r1 = &taps[(size_t)(p0 + 1) * 2 * (size_t)half];
-            // output = sum over symbols k of s[k] h(t - k), k from k0 - half + 1 to k0 + half; the two neighbouring phase rows are summed
-            // separately and blended once (the same linear blend as per tap, with a third of the multiplies), in independent partial sums
             const size_t at = (size_t)(k0 - half + 1 - base);
             const float* sr = &histR[at];
             const float* si = &histI[at];
-            // four lanes per sum, in independent loops the compiler turns into vector code (2 * half is a multiple of 4)
-            float a0r[4] = {0, 0, 0, 0}, a0i[4] = {0, 0, 0, 0}, a1r[4] = {0, 0, 0, 0}, a1i[4] = {0, 0, 0, 0};
+            float a0r[4] = {0, 0, 0, 0}, a0i[4] = {0, 0, 0, 0};
             for (int m = 0; m < 2 * half; m += 4)
-                for (int l = 0; l < 4; l++) {
-                    a0r[l] += sr[m + l] * r0[m + l]; a0i[l] += si[m + l] * r0[m + l];
-                    a1r[l] += sr[m + l] * r1[m + l]; a1i[l] += si[m + l] * r1[m + l];
-                }
-            const float d0r = (a0r[0] + a0r[2]) + (a0r[1] + a0r[3]), d0i = (a0i[0] + a0i[2]) + (a0i[1] + a0i[3]);
-            const float d1r = (a1r[0] + a1r[2]) + (a1r[1] + a1r[3]), d1i = (a1i[0] + a1i[2]) + (a1i[1] + a1i[3]);
-            const float re = d0r + w * (d1r - d0r), im = d0i + w * (d1i - d0i);
+                for (int l = 0; l < 4; l++) { a0r[l] += sr[m + l] * r0[m + l]; a0i[l] += si[m + l] * r0[m + l]; }
+            const float re = (a0r[0] + a0r[2]) + (a0r[1] + a0r[3]), im = (a0i[0] + a0i[2]) + (a0i[1] + a0i[3]);
             // o = (re + i im) * rot, in plain double arithmetic
             const double orr = re * rot.real() - im * rot.imag(), oi = re * rot.imag() + im * rot.real();
             rot = std::complex<double>(rot.real() * step.real() - rot.imag() * step.imag(), rot.real() * step.imag() + rot.imag() * step.real());
             if ((i & 1023) == 1023) rot /= std::abs(rot);
             float nr = 0, ni = 0;
-            if (noiseSigma > 0) { nr = nd(rng) * noiseSigma; ni = nd(rng) * noiseSigma; }
+            if (noiseSigma > 0) { const uint32_t u = nextRnd(), v = nextRnd(); nr = noiseTab[u & 0x3FFFF] * noiseSigma; ni = noiseTab[v & 0x3FFFF] * noiseSigma; }
             pending[old + i] = cf32(((float)orr + nr) * scale, ((float)oi + ni) * scale);
             t += dt;
         }
@@ -217,6 +209,10 @@ Generator::Generator(const GenConfig& cfg) : p_(new Impl) {
         const double esn0 = std::pow(10.0, cfg.snrDb / 10.0);
         const double var = (cfg.sampleRate / cfg.symbolRate) / esn0;   // complex noise power per sample for unit signal power
         m.noiseSigma = (float)std::sqrt(var / 2.0);
+        std::normal_distribution<float> nd(0.f, 1.f);
+        m.noiseTab.resize(1u << 18);
+        for (auto& v : m.noiseTab) v = nd(m.rng);
+        m.xs ^= (uint64_t)cfg.seed * 0xD1B54A32D192ED03ull + 1;
         m.scale = (float)(cfg.level / std::sqrt(1.0 + var));
     } else {
         m.scale = (float)cfg.level;
