@@ -319,7 +319,7 @@ float agreement(const float* e, const Bits& enc) {
 }
 
 
-MibTry mibDecode(const std::vector<std::array<std::vector<float>, 3>>& llr, int pci, bool ext) {
+MibTry mibDecode(const std::vector<std::array<std::vector<float>, 3>>& llr, int pci, bool ext, bool mbms) {
     MibTry out;
     const int M = ltePbchBits(ext), per = M / 4;
     const Bits cs = gold((uint32_t)pci, (size_t)M);
@@ -355,18 +355,26 @@ MibTry mibDecode(const std::vector<std::array<std::vector<float>, 3>>& llr, int 
                     if (a <= 0 || s / a < 0.2) continue;
                     int v = 0;
                     for (int i = 0; i < 3; i++) v = (v << 1) | b[(size_t)i];
-                    if (v > 5) continue;
+                    if (v > 5 && !mbms) continue;
                     MibTry t;
                     t.ok = true;
                     t.mib.ok = true;
-                    t.mib.nRb = lteBwIndexToRb(v);
-                    t.mib.phichDur = b[3];
-                    t.mib.phichRes = (b[4] << 1) | b[5];
                     int s8 = 0;
-                    for (int i = 6; i < 14; i++) s8 = (s8 << 1) | b[(size_t)i];
+                    if (mbms) {
+                        // MasterInformationBlock-MBMS (TS 36.331): dl-Bandwidth-MBMS (3 bits), systemFrameNumber (8 bits), spare (13 bits)
+                        static const int bwMbms[8] = {3, 5, 6, 15, 25, 50, 75, 100};
+                        t.mib.mbmsBw = bwMbms[v];
+                        t.mib.nRb = 6;   // the PBCH sits in the central 6 resource blocks whatever the carrier
+                        for (int i = 3; i < 11; i++) s8 = (s8 << 1) | b[(size_t)i];
+                    } else {
+                        t.mib.nRb = lteBwIndexToRb(v);
+                        t.mib.phichDur = b[3];
+                        t.mib.phichRes = (b[4] << 1) | b[5];
+                        for (int i = 6; i < 14; i++) s8 = (s8 << 1) | b[(size_t)i];
+                        for (int i = 14; i < 24; i++) t.mib.mibTail = (t.mib.mibTail << 1) | b[(size_t)i];
+                    }
                     t.mib.sfn = (s8 * 4 + j0) & 1023;
                     t.mib.ports = portsOf[pi];
-                    for (int i = 14; i < 24; i++) t.mib.mibTail = (t.mib.mibTail << 1) | b[(size_t)i];
                     t.frame = f0;
                     for (size_t k = 0; k < got.size(); k++) {
                         const MibTry& o = got[k];
