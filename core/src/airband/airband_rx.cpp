@@ -319,6 +319,7 @@ struct AirbandReceiver::Impl {
     double hopClock = 0, nextLearn = 0;
     uint32_t hopSeq = 0;
     double hopTarget = 0;
+    bool hopBusy = false;
     bool learnReq = false; std::string learnIn;       // under mu: a loaded state
 
     void addAuto(const AirbandChannel& cfg, bool pinned) {
@@ -815,7 +816,7 @@ struct AirbandReceiver::Impl {
         tel.seen = watch.seen();
         tel.autoMode = autoOn; tel.hopOn = hopOn;
         tel.hopGroups = (int)hop.groups(); tel.hopGroup = hopOn ? (int)hop.current() : -1;
-        tel.hopTargetHz = hopTarget; tel.hopSeq = hopSeq;
+        tel.hopTargetHz = hopTarget; tel.hopSeq = hopSeq; tel.hopBusy = hopBusy;
         std::lock_guard<std::mutex> lk(mu);
         pub = tel;
         if (sigSec() >= nextLearn) { nextLearn = sigSec() + 10; learnPub = autoSel.save(); }
@@ -885,7 +886,7 @@ void AirbandReceiver::feed(const cf32* x, size_t n) {
             bool open = false;
             for (const auto& c : m.ch) open |= c.active;
             const int g = m.hop.tick(m.hopClock, open, m.center);
-            if (g >= 0) { m.hopTarget = m.hop.centerOf((size_t)g); m.hopSeq++; }
+            if (g >= 0) { m.hopTarget = m.hop.centerOf((size_t)g); m.hopBusy = m.hop.lastBusy(); m.hopSeq++; }
         }
         while ((double)m.nIn >= m.nextReport) { m.nextReport += 0.25 * m.curRate; m.report(); }
     }

@@ -103,6 +103,8 @@ public:
     double activityOf(size_t g) const { return g < grp_.size() ? grp_[g].act : 0; }
     // The dwell now planned for the current capture, seconds
     double dwellSec() const;
+    // The last capture tick() asked for had a transmission heard in it (busy), not just the next one in turn
+    bool lastBusy() const { return lastBusy_; }
     static constexpr double kMinDwell = 1.4, kMaxDwell = 8, kOpenGrace = 1.0, kOpenMax = 45, kRevisitMax = 75;
 private:
     struct G { double lo = 0, hi = 0, center = 0, act = 0, lastVisit = -1e9; int dead = 0; bool heard = false; };
@@ -110,6 +112,7 @@ private:
     size_t cur_ = 0;
     double arrive_ = 0, lastOpen_ = -1e9, spanKey_ = 0;
     bool waiting_ = false;       // retune asked, not yet arrived
+    bool lastBusy_ = false;
     double askedAt_ = 0;
 };
 

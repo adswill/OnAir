@@ -204,6 +204,7 @@ int AirbandHopper::tick(double clock, bool anyOpen, double centerHz) {
         if (p > bp) { bp = p; best = i; }
     }
     if (best == cur_) return -1;
+    lastBusy_ = grp_[best].act >= 1.0;
     cur_ = best; waiting_ = true; askedAt_ = clock;
     return (int)best;
 }

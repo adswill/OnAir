@@ -80,6 +80,7 @@ struct AirbandTelemetry {
     int hopGroup = -1, hopGroups = 0;   // the capture the radio is on, and how many there are
     double hopTargetHz = 0;      // the capture the receiver wants next (the app tunes there when hopSeq changes; same meaning as AirbandGroup::centerHz)
     uint32_t hopSeq = 0;         // grows with every hop asked for
+    bool hopBusy = false;        // the last hop asked for went to a capture where something was heard (false: the next one in turn)
     std::vector<AirbandChannelState> channels;
     std::vector<AirbandSeen> seen;           // carriers on the raster that are not in the list, strongest activity first
     std::vector<AirbandActivity> activity;   // newest first, at most kAirbandLogMax

@@ -35,6 +35,8 @@ struct State {
     bool nrOn = false; float nrStr = 80;   // neural noise remover
     bool scan = false, hold = false;
     bool autoOn = true, hopOn = true;    // 4.5: open what keys up by itself, hop across the whole band (no list needed)
+    bool hopBusy = false; double hopMhz = 0;   // the last move the scanner made by itself: why (busy / next) and where (MHz)
+    double nextHopLog = 0;              // the event log gets a move note at most every 5 s of signal time
     uint32_t hopSeen = 0;                // the last hop the receiver asked for that was acted on
     double nextLearnSave = 0;
     std::string learnSaved;
@@ -281,6 +283,12 @@ void channelView(App& a) {
         else if (inBand) ImGui::TextDisabled("%s", tr("No signal: every channel is quiet."));
     }
     if (S.autoOn) { ImGui::PushTextWrapPos(0); ImGui::TextDisabled("%s", tr("Auto opens every carrier that transmits. Use Listen to hear a carrier you see. Guide: docs/AIRBAND-AUTO.md")); ImGui::PopTextWrapPos(); }   // #668
+    if (live(a) && S.autoOn && S.hopOn && S.chans.empty() && tel.hopOn && tel.hopGroups > 1) {   // the scanner moves the dial by itself: say so
+        ImGui::PushTextWrapPos(0);
+        ImGui::TextColored(pal::warnAmber(), "%s", tr("Scanning: moves to busy channels by itself — turn off Hop across the band to stay on one frequency"));
+        if (S.hopMhz > 0) ImGui::TextDisabled(tr("Now at %.3f MHz, moved there: %s"), S.hopMhz, (S.hopBusy ? tr("busy") : tr("next")));
+        ImGui::PopTextWrapPos();
+    }
     if (live(a) && tel.autoMode) {   // what the scanner opened by itself
         std::string on, idle;
         for (size_t i = S.chans.size(); i < tel.channels.size(); i++) {
@@ -571,7 +579,15 @@ void tick(App& a) {
     for (auto& c : S.clips->takeFinished()) { S.fresh.insert(S.fresh.begin(), c); if (S.fresh.size() > 300) S.fresh.pop_back(); }
     if (live(a)) {
         const auto& t = a.rx.airband;
-        if (S.hopOn && S.autoOn && t.hopSeq != S.hopSeen && t.hopTargetHz > 0) { S.hopSeen = t.hopSeq; airportTuneCentre(a, t.hopTargetHz); }
+        if (S.hopOn && S.autoOn && t.hopSeq != S.hopSeen && t.hopTargetHz > 0) {
+            S.hopSeen = t.hopSeq; airportTuneCentre(a, t.hopTargetHz);
+            S.hopBusy = t.hopBusy; S.hopMhz = t.hopTargetHz / 1e6;
+            if (t.timeSec >= S.nextHopLog || t.timeSec < S.nextHopLog - 60) {   // one note per 5 s at most: a move every few seconds would flood the log
+                S.nextHopLog = t.timeSec + 5;
+                char buf[120]; snprintf(buf, sizeof buf, "Airband scan: moved to %.3f MHz (%s)", S.hopMhz, S.hopBusy ? "busy" : "next");
+                a.engine.log(buf);
+            }
+        }
         if (t.timeSec >= S.nextLearnSave || t.timeSec < S.nextLearnSave - 120) {   // what was learned goes with the settings now and then
             S.nextLearnSave = t.timeSec + 30;
             const std::string l = r.learnedState();
