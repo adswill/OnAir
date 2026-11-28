@@ -49,7 +49,7 @@ step "literal colours in panels (tools/lint/ui_literals.py, only goes down)" pyt
 step "FFI widths" python3 tools/check_ffi_widths.py
 step "CI test selection (tools/ci_select.py)" python3 tools/test_ci_select.py
 step "mode numbers (source)" python3 tools/gate/gate_check.py modes
-step "MODES.md is current" python3 tools/gen_modes_list.py --check
+step "MODES.md and README mode list are current" python3 tools/gen_modes_list.py --check
 step "web schema is current" python3 tools/gen_web_schema.py --check
 step "web mode options are current" python3 tools/gen_web_options.py --check
 step "web_policy classification (source)" python3 tools/gate/gate_check.py web_policy
