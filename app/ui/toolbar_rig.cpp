@@ -147,7 +147,7 @@ void netRadioWindow(App& a) {
     if (!ImGui::Begin(trw("Network radios"), &a.netAddOpen, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_AlwaysAutoResize)) { ImGui::End(); return; }
     const bool busy = a.netAddProbe != nullptr;
     ImGui::BeginDisabled(busy);
-    static const char* kTypes[] = {"PlutoSDR (by IP)", "rtl_tcp", "SoapyRemote", "SpyServer", "Hermes Lite 2", "Red Pitaya", "SDR++ server", "SDRplay nRSP-ST (SDRconnect)", "KiwiSDR", "SoapySDR (device string)", "TCI (network)"};
+    static const char* kTypes[] = {"PlutoSDR (by IP)", "rtl_tcp", "SoapyRemote", "SpyServer", "Hermes Lite 2", "Red Pitaya", "SDR++ server", "SDRplay nRSP-ST (SDRconnect)", "KiwiSDR / Web-888 / UberSDR", "SoapySDR (device string)", "TCI (network)", "Web SDR: OpenWebRX"};
     ImGui::SetNextItemWidth(200 * gUi);
     if (ImGui::Combo("Type", &a.netAddType, kTypes, IM_ARRAYSIZE(kTypes))) {
         const auto t = (NetRadio::Type)a.netAddType;
@@ -186,7 +186,16 @@ void netRadioWindow(App& a) {
     if (a.netAddType == NetRadio::Tci)
         ImGui::TextDisabled("%s", tr("TCI: the Transceiver Control Interface of ExpertSDR3 (and SunSDR or other programs with a TCI server), port 50001. Turn its TCI server on and type "
                                      "that computer's address. OnAir only receives (the IQ stream, 48 to 384 kHz); it never transmits. No password is needed."));
+    if (a.netAddType == NetRadio::OpenWebRx) {
+        ImGui::SetNextItemWidth(200 * gUi);
+        ImGui::InputTextWithHint(tr("Path"), tr("blank for the usual /ws/"), a.netAddRemote, sizeof a.netAddRemote);
+        ImGui::PushTextWrapPos(400 * gUi);
+        ImGui::TextDisabled("%s", tr("An OpenWebRX web SDR on the internet or your network (port 8073). OnAir takes the server's demodulated 12 kHz audio for the channel you tune (USB, LSB, AM or narrow FM, set under Radio settings), "
+                                     "so it suits narrow modes such as FT8, WSPR, RTTY or SSTV, not wide ones. No password is used. Leave when you are done: servers have few user slots."));
+        ImGui::PopTextWrapPos();
+    }
     if (a.netAddType == NetRadio::KiwiSdr) {
+        ImGui::TextDisabled("%s", tr("KiwiSDR, Web-888 and UberSDR all speak the KiwiSDR protocol (UberSDR through its KiwiSDR-compatible endpoint), so they all connect here."));
         ImGui::SetNextItemWidth(200 * gUi);
         ImGui::InputTextWithHint(tr("Password"), tr("blank if the owner set none"), a.netAddPass, sizeof a.netAddPass, ImGuiInputTextFlags_Password);
         if (ImGui::Button(tr("Find KiwiSDR…"))) a.kiwiFindOpen = true;
@@ -210,7 +219,7 @@ void netRadioWindow(App& a) {
     }
     if (ImGui::Button(tr("Connect"))) {
         NetRadio r;
-        if (a.netAddType == NetRadio::SoapyRemote || a.netAddType == NetRadio::SoapyArgs) r.remote = a.netAddRemote;
+        if (a.netAddType == NetRadio::SoapyRemote || a.netAddType == NetRadio::SoapyArgs || a.netAddType == NetRadio::OpenWebRx) r.remote = a.netAddRemote;
         if (a.netAddType == NetRadio::KiwiSdr) r.remote = a.netAddPass;
         r.type = (NetRadio::Type)a.netAddType;
         r.host = a.netAddHost;

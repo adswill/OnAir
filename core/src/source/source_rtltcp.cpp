@@ -370,6 +370,7 @@ void applyRadioOptionCaps(DeviceInfo& d, const TuneSettings& t) {
     if (d.kind == DeviceInfo::Native && d.board == "nrspst") { native::nrspStCaps(d); return; }
     if (d.kind == DeviceInfo::Native && d.board == "tci") { native::tciCaps(d); return; }
     if (d.kind == DeviceInfo::Native && d.board == "kiwisdr") { native::kiwiSdrCaps(d); return; }
+    if (d.kind == DeviceInfo::Native && d.board == "openwebrx") { native::openWebRxCaps(d); return; }
     if (d.kind == DeviceInfo::Native && d.board == "sdrpp") { native::sdrppCaps(d); return; }          // its rates, gain and controls as last seen
     if (d.kind != DeviceInfo::Native || d.board != "rtltcp") return;
     native::setCaps(d, radioOption(t, "server", "auto") == "other" || native::noted(d.nativeArgs), radioOption(t, "anyrate", "0") == "1");

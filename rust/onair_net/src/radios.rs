@@ -27,6 +27,8 @@ pub const KIWI_SDR: u32 = 8;
 pub const SOAPY_ARGS: u32 = 9;
 /// TCI (Transceiver Control Interface of ExpertSDR3 and others; WebSocket on port 50001), receive only.
 pub const TCI: u32 = 10;
+/// OpenWebRX (a web SDR on the network, WebSocket on port 8073); its `remote` text is an optional path override.
+pub const OPENWEBRX: u32 = 11;
 
 /// The key of a type in the settings text (an unknown type is written as rtl_tcp).
 pub fn type_key(t: u32) -> &'static str {
@@ -41,6 +43,7 @@ pub fn type_key(t: u32) -> &'static str {
         KIWI_SDR => "kiwisdr",
         SOAPY_ARGS => "soapyargs",
         TCI => "tci",
+        OPENWEBRX => "openwebrx",
         _ => "rtltcp",
     }
 }
@@ -58,6 +61,7 @@ pub fn type_name(t: u32) -> &'static str {
         KIWI_SDR => "KiwiSDR",
         SOAPY_ARGS => "SoapySDR (device string)",
         TCI => "TCI (network)",
+        OPENWEBRX => "Web SDR: OpenWebRX",
         _ => "rtl_tcp",
     }
 }
@@ -71,7 +75,7 @@ pub fn default_port(t: u32) -> i32 {
         HERMES_LITE2 | RED_PITAYA => 1024,
         SDRPP_SERVER => 5259,
         NRSP_ST => 5454,
-        KIWI_SDR => 8073,
+        KIWI_SDR | OPENWEBRX => 8073,
         SOAPY_ARGS => 0,
         TCI => 50001,
         _ => 1234,
@@ -155,6 +159,7 @@ fn type_from_key(t: &[u8]) -> Option<u32> {
         b"kiwisdr" => KIWI_SDR,
         b"soapyargs" => SOAPY_ARGS,
         b"tci" => TCI,
+        b"openwebrx" => OPENWEBRX,
         _ => return None,
     })
 }
@@ -181,7 +186,7 @@ pub fn parse(s: &[u8], radios: &mut [Radio], arena: &mut [u8]) -> usize {
         let hl = clean_host(raw_host, &mut arena[used..used + raw_host.len()]);
         let mut port = atoi(&item[c2 + 1..]);
         let mut remote = Span::default();
-        if let (Some(c3), SOAPY_REMOTE | KIWI_SDR | SOAPY_ARGS) = (c3, kind) {
+        if let (Some(c3), SOAPY_REMOTE | KIWI_SDR | SOAPY_ARGS | OPENWEBRX) = (c3, kind) {
             remote = Span { off: (base + c3 + 1) as u32, len: (item.len() - c3 - 1) as u32 };
         }
         if !(0..=65535).contains(&port) {
@@ -253,7 +258,7 @@ pub fn format(radios: &[Radio], pool: &[u8], out: &mut [u8]) -> usize {
             }
         }
         put(&digits[d..], &mut n);
-        if r.kind == SOAPY_REMOTE || r.kind == KIWI_SDR || r.kind == SOAPY_ARGS {
+        if r.kind == SOAPY_REMOTE || r.kind == KIWI_SDR || r.kind == SOAPY_ARGS || r.kind == OPENWEBRX {
             let rem = sl(r.remote);
             if rem.iter().any(|&c| c != b';') {
                 put(b",", &mut n);
@@ -285,6 +290,18 @@ mod kiwi_tests {
         assert_eq!(radios[1].remote.len, 0);
         assert_eq!(radios[2].remote.len, 0);
         assert_eq!((type_key(KIWI_SDR), type_name(KIWI_SDR), default_port(KIWI_SDR)), ("kiwisdr", "KiwiSDR", 8073));
+    }
+
+    #[test]
+    fn openwebrx_is_listed_and_keeps_its_path() {
+        let text = b"openwebrx,sdr.example.org,0,/ws/;openwebrx,h2,8074";
+        let mut radios = [Radio::default(); 3];
+        let mut arena = vec![0u8; text.len()];
+        let n = parse(text, &mut radios, &mut arena);
+        assert_eq!(n, 2);
+        assert_eq!(radios[0].kind, OPENWEBRX);
+        assert_eq!(&text[radios[0].remote.off as usize..(radios[0].remote.off + radios[0].remote.len) as usize], b"/ws/");
+        assert_eq!((type_key(OPENWEBRX), type_name(OPENWEBRX), default_port(OPENWEBRX)), ("openwebrx", "Web SDR: OpenWebRX", 8073));
     }
 
     #[test]
