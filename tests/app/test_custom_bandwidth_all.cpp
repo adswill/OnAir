@@ -346,6 +346,20 @@ int main(int argc, char** argv) {
     CHECK(readFile("core/src/net/remote_api.cpp").find("/api/v1/capture_bandwidth") != std::string::npos, "the remote API has no capture_bandwidth");
     CHECK(readFile("core/src/mcp/mcp_tools.cpp").find("capture_bandwidth_khz") != std::string::npos, "the MCP set_radio tool has no capture_bandwidth_khz");
 
+    // DMR whole span (Discord): a typed rate above the mode's own must open the radio's analogue filter with it (1.75 MHz at 5 Msps cut every carrier outside +-0.9 MHz)
+    {
+        const ModeTuning* d = modeTuning(10);
+        DeviceInfo hackrf; hackrf.kind = DeviceInfo::HackRF;
+        if (d) for (double hz : {5e6, 6e6, 8e6, 10e6, 20e6}) {
+            TuneSettings t = ownTune(*d);
+            const double own = t.basebandFilterHz;
+            rxApplyRate(t, hz, rateLimitsOf(hackrf), d->minSampleRate);
+            const uint32_t bw = hackrfFilterFor(t);
+            CHECK(bw >= 0.45 * hz || own == 0, "DMR at %g Msps: the HackRF filter stays at %u Hz", hz / 1e6, bw);
+        }
+        if (d) { TuneSettings t = ownTune(*d); const double own = t.basebandFilterHz; rxApplyRate(t, d->sampleRate, rateLimitsOf(hackrf), d->minSampleRate); CHECK(t.basebandFilterHz == own, "DMR at its own rate: the filter must not change"); }
+    }
+
     if (fails) std::printf("custom bandwidth, all modes: %d FAILED\n", fails);
     else std::printf("custom bandwidth, all modes: all passed (%zu mode-table rows, %d with a tuning, %d engine standards incl. plugin, %d engine starts)\n", rows.size(), rowsWithTuning, planned, engines);
     return fails ? 1 : 0;
