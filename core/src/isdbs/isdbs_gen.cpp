@@ -73,7 +73,7 @@ struct Generator::Impl {
     const std::vector<StreamCfg>& streamsAt(uint64_t sf) const { return second(sf) ? cfg.streams2 : cfg.streams; }
 
     // the eight frames of the next super-frame
-    void superFrame(std::vector<cf32>& out) {
+    __attribute__((noinline)) void superFrame(std::vector<cf32>& out) {
         const uint64_t sf = super++;
         std::vector<int> order;
         Tmcc now, announced;
@@ -135,7 +135,7 @@ struct Generator::Impl {
         }
     }
 
-    void ensureSymbols(long long upto) {   // symbols with index < upto exist
+    __attribute__((noinline)) void ensureSymbols(long long upto) {   // symbols with index < upto exist
         while (base + (long long)histR.size() < upto) {
             std::vector<cf32> f;
             superFrame(f);
