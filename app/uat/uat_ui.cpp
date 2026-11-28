@@ -29,6 +29,8 @@ State S;
 
 bool live(const App& a) { return a.rx.standard == 84; }
 
+std::string rawFile();   // below: the raw messages file of today
+
 void loadState() {
     if (S.loaded) return;
     S.loaded = true;
