@@ -344,6 +344,7 @@ gain helper %d/%d ...	assistente guadagno %d/%d ...
 ADC OVERLOAD - %s	SOVRACCARICO ADC - %s
 AGC is lowering the gain	L'AGC sta riducendo il guadagno
 reduce the gain (or enable AGC)	riduci il guadagno (o attiva l'AGC)
+reduce the gain	riduci il guadagno
 ADC level high	Livello ADC alto
 ADC level low - raise the gain	Livello ADC basso - aumenta il guadagno
 ADC sees almost nothing - antenna / gain?	L'ADC non vede quasi nulla - antenna / guadagno?

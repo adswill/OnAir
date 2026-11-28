@@ -1088,6 +1088,9 @@ void autogainControl(App& a, bool vertical, bool running);   // the "Auto gain" 
 // what each does, "Reset to overall gain". True when a stage changed (the caller retunes and turns Auto off). Draws nothing for a radio with a single gain.
 bool manualStageControls(App& a, bool vertical);
 void autogainMeters(App& a);                   // the meter strip: ADC headroom bar + clip lamp, noise floor, warnings with advice
+// What to say after "ADC OVERLOAD - ": auto gain is at work, or `byHand`; plain "reduce the gain" where the gain is only a factor on
+// samples that arrive finished (a stream) and auto gain is never at work. English, for tr().
+const char* adcOverloadAdvice(const App& a, const char* byHand);
 bool autogainStatus(App& a);                   // the progress / result line of a one-shot; true when it drew something
 // The integration API (first-run wizard, automations): how 1 = Auto, 2 = Optimise once, 3 = Safe start. False when no radio is running.
 bool autogainRun(App& a, int how);
