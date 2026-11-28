@@ -45,6 +45,7 @@ int main(int argc, char** argv) {
         kit::Scenario o;
         o.sc = kit::makeSignal(Modulation::Qpsk, LdpcRate::Half, RsCode::R224, 40);
         o.seconds = 2.0;
+        o.verbose = true;   // DIAG-TEMP
         kit::Result r = kit::run(o);
         expectGood("QPSK 1/2 RS(240,224), 40 dB", r, 0.95, 0.6);
         CHECK(r.tel.modulation == 1 && r.tel.rate == 0 && r.tel.rsCode == 1, "the configuration in the telemetry");

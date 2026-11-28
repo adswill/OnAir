@@ -54,6 +54,8 @@ constexpr int kToothSpan = 10;
 // The reason is the hole in the middle of the band: the impulse response is the one of the channel
 // spread by the kernel of the hole, so the taps around the peak do not carry the channel alone.
 constexpr int kTdTaps = 0;
+// How many samples before the end of a slot the buffer is cut (see the end of FrontEnd::process).
+constexpr int kSlotMargin = 96;
 
 // The scratch of the transform: one pair of split buffers per thread, so that two threads may use the
 // same Fft object. The tables themselves are shared and read only.
@@ -933,7 +935,13 @@ void FrontEnd::process(const cf32* samples, size_t count, std::vector<cf32>& sym
     }
 
     // ---- the buffer: the slot is done with
-    const size_t drop = (size_t)slotStart + slotLen;
+    // The next beacon is found a little earlier or later than the nominal slot length from this one
+    // (the peak of the correlation moves by a few samples with the channel: an echo shifts it). The
+    // buffer is therefore cut kSlotMargin samples short of the end of this slot, so that a beacon that
+    // comes early still has its whole slot in the buffer. Cut at the end of the slot, an early beacon
+    // gave a negative slot start, the search failed on it, and the slots of the stretch were thrown away.
+    const size_t end = (size_t)slotStart + slotLen;
+    const size_t drop = end > (size_t)kSlotMargin ? end - (size_t)kSlotMargin : 0;
     if (drop > 0 && drop <= st.buf.size()) {
         st.buf.erase(st.buf.begin(), st.buf.begin() + (long)drop);
         st.base += (long)drop;

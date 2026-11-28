@@ -173,7 +173,8 @@ inline Result run(const Scenario& o) {
             if (o.verbose)
                 printf("      t=%.2f state %d slot %d ok %llu bad %llu packets %llu good %llu missing %llu\n", now, t.state,
                        t.slotNumber, (unsigned long long)t.blocksOk, (unsigned long long)t.blocksBad,
-                       (unsigned long long)t.packets, (unsigned long long)r.good, (unsigned long long)r.missing);
+                       (unsigned long long)t.packets, (unsigned long long)r.good, (unsigned long long)r.missing);   // DIAG-TEMP
+            if (o.verbose) printf("      DIAG-TEMP mer %.2f cn %.2f cfo %.1f\n", t.merDb, t.snrDb, t.cfoHz);   // DIAG-TEMP
         }
     }
     const double c0 = threadCpuSeconds();
