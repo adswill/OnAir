@@ -87,6 +87,27 @@ class TvServicesTest {
         assertTrue(videoPlayability(TvStream(1, 0x42, "AVS", "video", "", 0.0, false), typical) is Playability.NotHandled)
     }
 
+    @Test fun avsAndDolbyPlayWithTheUserInstalledAddOnOnly() {
+        fun withAddon(vararg names: String) = object : DecoderCatalog {
+            override fun decoderFor(mime: String): String? = null
+            override fun addonAvailable(name: String) = name in names
+        }
+        val avs = TvStream(1, 0x42, "AVS", "video", "", 0.0, false)
+        val ac3 = TvStream(2, 6, "AC-3", "audio", "", 0.0, false)
+        assertTrue(videoPlayability(avs, withAddon()) is Playability.NotHandled)
+        assertTrue(videoPlayability(avs, withAddon("ac3")) is Playability.NotHandled)   // another decoder of the add-on is no AVS+
+        assertEquals(ADDON_DECODER, (videoPlayability(avs, withAddon("avsplus")) as Playability.Plays).decoder)
+        assertTrue(videoPlayability(TvStream(1, 0x42, "AVS", "video", "", 0.0, true), withAddon("avsplus")) is Playability.Scrambled)
+        assertTrue(audioPlayability(ac3, withAddon()) is Playability.NoDecoder)
+        assertEquals(ADDON_DECODER, (audioPlayability(ac3, withAddon("ac3")) as Playability.Plays).decoder)
+        assertTrue(audioPlayability(ac3, withAddon("eac3")) is Playability.NoDecoder)
+        // the phone's own decoder is preferred
+        assertEquals("dec.audio/ac3", (audioPlayability(ac3, object : DecoderCatalog {
+            override fun decoderFor(mime: String) = "dec.$mime"
+            override fun addonAvailable(name: String) = true
+        }) as Playability.Plays).decoder)
+    }
+
     @Test fun plainNotesForWhatThePhoneCannotPlay() {
         val s = TvMux.parse(json).services
         // MPEG-2 video without a phone decoder: said plainly; its MP2 sound plays with the app's own layer II decoder
