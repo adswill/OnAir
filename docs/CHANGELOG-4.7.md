@@ -18,7 +18,7 @@ OnAir 4.7 adds new modes (CATS balloon packets, CMMB mobile TV, 5G Broadcast in 
 
 ## New modes
 
-- **CATS** (#643): the packet radio format of high-altitude balloons (9600 baud 2-FSK): identification, time, GPS position and altitude, comment. LDPC tables from libCATS (BSD-2-Clause), credited in THIRD_PARTY.md and the app.
+- **CATS** (#643): the packet radio format of high-altitude balloons (9600 baud 2-FSK): identification, time, GPS position and altitude, comment. With its LDPC code the receiver reads 93 % of packets at 5 dB signal-to-noise, where it read 3 % without it (measured on generated signals). LDPC tables from libCATS (BSD-2-Clause), credited in THIRD_PARTY.md and the app.
 - **CMMB** (#625): China's STiMi mobile TV, based on a patch by @xxj737.
 - **5G Broadcast** (#441): Cell towers can also look for 5G Broadcast (FeMBMS) carriers and show their cell ID, bandwidth and frame number (tick "Also look for 5G Broadcast").
 
@@ -68,9 +68,12 @@ OnAir 4.7 adds new modes (CATS balloon packets, CMMB mobile TV, 5G Broadcast in 
 - **Web page** (#691): the mode list follows mode changes made through the API.
 - **LBJ** (#676): signal levels survive a restart.
 - **CP16** (#677): a looped transmission repeats.
+- **NXDN**: voice no longer starts on a late join without a traffic header.
 - **SSTV** (#717): a picture runs to its last line through fades; a new start tone starts a new picture.
 - **ACARS** (Discord): the message text wraps and can be made taller.
 - **QO-100** and **NDB**: beacon lock and carrier search with a frequency offset; **FleetSync** decodes through the engine again; **KAAL** no longer locks falsely on the v3 sweep; the ISDB-S transmitter is faster than real time again.
+- **Airband scanner**: it says when it moves the dial, so a frequency change while scanning is no longer a surprise.
+- **Spektrum DSM**: stopping the decoder could hang on long noise blocks.
 - **Translations** (#679): the measurement tools' names and descriptions can be translated.
 
 ## Contributors
@@ -86,4 +89,7 @@ Please read these before relying on a new feature.
 - **Almost everything new was tested on generated signals only**, and most of it was first built by the CI. Perseus, the dual-RX Pluto, the 8-bit Pluto option, OpenWebRX, the CAT port, the screen reader and the Android AVS+/AC-3 path were written without the hardware or a live server.
 - **NearLink / SparkLink** is not decoded: its radio layer is not published; a recording is needed.
 - **Not fixed**: the classic RX888 (#718, waiting for its USB ids), DRM xHE-AAC at 17.7 MHz (#516, #638), shortwave RTTY (#506), Tetrapol traffic (#408), the Windows 11 wizard buttons (#590, questions open), duplex coast stations on Marine VHF (#614, waiting for a recording).
+- **NAVTEX** in heavy noise: the error rate at the test's hardest level is above the test's own target (it has been since the test was added).
+- **GNSS**: acquisition of weak satellites in the multi-constellation test can pick a false peak.
+- **CP16** (#677): looped sending is fixed; text that does not show after a single short pass is still being looked at.
 - **Tests**: some Windows tests have load-dependent timing flakes on the shared CI machines.
