@@ -767,6 +767,7 @@ public:
     WideSession& wideAllSession() { return wideAll_; }   // entries(), status() and the controls (any thread)
     void setWideAllBudget(double frac) { wideAllBudget_.store(frac); }   // CPU limit as a share of one core (0: none); default 0.8
     void setWideMuted(bool m) { wide_.setMuted(m); }
+    void setFusionCodecFactory(std::function<std::unique_ptr<codec::SpeechCodec>()> f) { wide_.setFusionCodecFactory(std::move(f)); }   // Yaesu Fusion in the whole-span bank: a decoder per carrier
     void setWideVolume(float v) { wide_.setVolume(v); }   // the volume slider reaches every carrier receiver of the whole-span modes
     void setWideSelected(int carrierId) { wide_.setSelected(carrierId); }   // the carrier whose sound plays and whose detail shows (0: the best locked)
     static bool wideSupported(int analysisMode) { return WideModes::supports(analysisMode); }

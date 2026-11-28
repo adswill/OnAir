@@ -705,6 +705,11 @@ DeviceInfo kiwiSdrDevice(const std::string& host, int port);
 std::unique_ptr<IqSource> makeKiwiSdr(const DeviceInfo& d);
 bool kiwiProbe(const std::string& host, int port, int timeoutMs, std::string& err);
 void kiwiSdrCaps(DeviceInfo& d);
+// An OpenWebRX web SDR (source_openwebrx.cpp), WebSocket port 8073: the server's demodulated 12 kHz audio as IQ. openWebRxProbe connects and reads the server's config.
+DeviceInfo openWebRxDevice(const std::string& host, int port);
+std::unique_ptr<IqSource> makeOpenWebRx(const DeviceInfo& d);
+bool openWebRxProbe(const std::string& host, int port, int timeoutMs, std::string& err);
+void openWebRxCaps(DeviceInfo& d);
 void kiwiSetBackoffForTest(int minMs, int maxMs);
 void kiwiSetStallForTest(int ms);   // how long without IQ samples before the connection counts as stalled and is opened again (8 s)
 // a TCI text message "name:a,b;name2;" into (lower-case name, arguments); false when it has no complete command

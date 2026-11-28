@@ -34,6 +34,7 @@ void sondeLiveKmlControls(const dect2::SondeInfo* s);   // sonde_live_ui.cpp: th
 void sondeLiveKmlTick(const dect2::SondeInfo* sel);
 bool sondePredictedCourse(const dect2::SondeInfo& s, std::vector<dect2::sondecourse::Point>& out);   // the predicted rest of the flight, for the live KML and the NMEA course
 // sonde_predict_ui.cpp: the landing prediction 4.0
+bool sondeSmoothedVSpeed(const dect2::SondeInfo& s, double& v);   // the climb / fall rate averaged over the landing-average window
 const dect2::SondePrediction* sondePredict40(const dect2::SondeInfo& s, bool selected, const dect2::tawhiri::Result* tw);
 bool sondePredict40On();
 void sondePredict40Draw(ImDrawList* dl, const dect2::SondePrediction& p);
@@ -56,6 +57,8 @@ struct State {
     bool autoStart = false;            // start by itself at the next launch window (off until ticked)
     int64_t autoFired = 0;             // the last window that used its start
     bool predOnline = false;           // 4.0: the Tawhiri flight prediction of the selected sonde (off until ticked: it asks the SondeHub predictor)
+    std::string predOnceSerial;        // "Predict online now": this sonde's prediction is drawn once, without the tick box
+    bool predAskNow = false;           // the button was pressed: ask now, whatever the minimum gap
     float predBurstKm = 30.f, predDescent = 5.f;
     std::string selShown;              // the serial selected() returned last (the one with the ensemble)
 };
@@ -84,14 +87,18 @@ void loadState() {
 
 // the online prediction (Tawhiri through SondeHub) of the selected sonde: dotted, with the burst and the landing, marked "prediction"
 void predictionDraw(ImDrawList* dl, const SondeInfo* sel, float mapW, ImVec2 p0, ImVec2 size) {
-    if (!S.predOnline || !sel || !sel->hasPos) return;
+    const bool once = sel && !S.predOnceSerial.empty() && sel->serial == S.predOnceSerial;
+    if ((!S.predOnline && !once) || !sel || !sel->hasPos) return;
     const double now = (double)time(nullptr);
     dect2::tawhiri::Request rq;
     std::string why;
-    if (dect2::tawhiri::requestFor(*sel, S.predBurstKm * 1000.0, S.predDescent, now, rq, &why)) {
+    dect2::SondeInfo avg = *sel;   // the climb / fall rate averaged over the landing-average window, not the instantaneous one
+    { double v; if (sondeSmoothedVSpeed(*sel, v)) avg.vSpeed = v; }
+    if (dect2::tawhiri::requestFor(avg, S.predBurstKm * 1000.0, S.predDescent, now, rq, &why)) {
         predictor().minGapS = rq.descending && rq.altM < 3000 ? 15 : 60;   // low and falling: the landing point matters, ask every 15 s
-        predictor().request(sel->serial, rq, ImGui::GetTime());
-    }
+        if (S.predOnline) predictor().request(sel->serial, rq, ImGui::GetTime());
+        else if (S.predAskNow) { predictor().minGapS = 0; predictor().request(sel->serial, rq, ImGui::GetTime()); S.predAskNow = false; }
+    } else S.predAskNow = false;
     dect2::tawhiri::Result r; double made = 0;
     std::string note;
     if (predictor().result(sel->serial, r, made) && r.ok) {
@@ -309,10 +316,14 @@ void mapView(App& a, ImVec2 size) {
         ImGui::Separator();
         if (ImGui::Checkbox(tr("Online flight prediction of the selected sonde (Tawhiri, SondeHub predictor)##sondepred"), &S.predOnline)) plat::prefs().setB("sondePredOnline", S.predOnline);
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Sends the sonde's position, altitude, climb or fall rate and time to api.v2.sondehub.org/tawhiri, at most once a minute, and draws the predicted path dotted with the burst and landing. Off: nothing is asked."));
+        if (ImGui::Button(tr("Predict online now (one request)##sondepnow"))) { S.predOnceSerial = S.selShown; S.predAskNow = true; }
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Asks the public SondeHub predictor (Tawhiri) once for the selected sonde and draws its landing point and path dotted, next to OnAir's own prediction. Nothing is asked until you press it, and nothing repeats unless the tick box above is on. Needs a network connection; if it fails, the reason is shown on the map."));
         ImGui::SetNextItemWidth(120 * gUi);
         if (ImGui::SliderFloat(tr("burst altitude (km)##sondepb"), &S.predBurstKm, 15, 40, "%.1f")) plat::prefs().setD("sondePredBurstKm", S.predBurstKm);
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Height the online predictor assumes the balloon bursts at, while the sonde still climbs. Kilometres. Typical 25 to 35 (a 350 g balloon: about 30)."));
         ImGui::SetNextItemWidth(120 * gUi);
         if (ImGui::SliderFloat(tr("descent at sea level (m/s)##sondepd"), &S.predDescent, 2, 12, "%.1f")) plat::prefs().setD("sondePredDescent", S.predDescent);
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("How fast the parachute falls near the ground, assumed by the online predictor before the burst. Metres per second. Typical 5 (RS41 about 5, DFM about 6)."));
         ImGui::TextDisabled("%s", tr("Used while the sonde climbs; once it falls, the measured fall rate is used."));
         if (!predictor().lastUrl().empty()) { ImGui::PushTextWrapPos(420 * gUi); ImGui::TextDisabled("%s %s", tr("last request:"), predictor().lastUrl().c_str()); ImGui::PopTextWrapPos(); }
         ImGui::Separator();
@@ -691,7 +702,7 @@ void decoder(App& a, bool&) {
         float w = avgWindowS();
         ImGui::TextDisabled("landing average"); ImGui::SameLine(); ImGui::SetNextItemWidth(std::min(100 * gUi, ImGui::GetContentRegionAvail().x));
         if (ImGui::SliderFloat("##sdavg", &w, 0.f, 60.f, "%.0f s")) plat::prefs().setD("sondeAvgS", w);
-        if (ImGui::IsItemHovered()) ImGui::SetTooltip("A sonde under its parachute swings and spirals, which makes the landing prediction jump.\nThe drift is averaged over this many seconds (default 10) and the wind of the layers still below is taken from the way up.\n0 uses the instantaneous velocity. (The 3.9 estimate, used when the landing prediction 4.0 below is off.)");
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("A sonde under its parachute swings and spirals, which makes the landing prediction jump.\nThe drift and the climb / fall rate are averaged over this many seconds (default 10), also for the 4.0 prediction and for the online prediction request, and the wind of the layers still below is taken from the way up.\n0 uses the instantaneous velocity (the last few fixes in 4.0).");
         sondePredict40Advanced();
     }
 }
