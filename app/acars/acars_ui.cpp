@@ -24,6 +24,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <ctime>
+#include <vector>
 
 namespace {
 
@@ -42,6 +43,10 @@ struct State {
     adsbmap::View map;
     bool mapFollow = true;               // the map fits the aircraft until the user moves it
     std::string selReg;                  // the aircraft chosen on the map
+    float listH = 0;                     // the message list's height in unscaled points, set by the grip under it (0 = automatic)
+    float textH = 0;                     // the text box's height in unscaled points, set by the grip under it (0 = fits the text, up to a cap)
+    std::vector<char> textBuf;           // the selected message's text, copied for the read-only text box
+    uint64_t textSerial = 0;             // serial of the message in textBuf
 };
 State S;
 
@@ -54,6 +59,8 @@ void loadState() {
     snprintf(S.chans, sizeof S.chans, "%s", d.getS("acarsChans", "").c_str());
     S.thrDb = (float)d.getD("acarsThr", 8.0);
     S.map.zoom = (int)d.getI("acarsZoom", 6);
+    S.listH = (float)d.getD("acarsListH", 0.0);
+    S.textH = (float)d.getD("acarsTextH", 0.0);
     if (const char* e = getenv("DECT2_ACARS_VIEW")) if (!strcmp(e, "map")) S.viewMode = 1;   // dev: open on the map (screenshots)
 }
 
@@ -170,6 +177,34 @@ bool passes(const dect2::AcarsMessage& m) {
     return true;
 }
 
+// A thin grip between two parts of a panel: drag it to resize (the height in unscaled points goes to val and to the pref key when released),
+// double click for the automatic size. curPx is the height now, in pixels; minPx and maxPx bound the drag, in pixels.
+void heightGrip(const char* id, float& val, const char* prefKey, float curPx, float minPx, float maxPx) {
+    ImGui::InvisibleButton(id, ImVec2(ImGui::GetContentRegionAvail().x, 6 * gUi));
+    const bool hov = ImGui::IsItemHovered(), act = ImGui::IsItemActive();
+    if (hov || act) ImGui::SetMouseCursor(ImGuiMouseCursor_ResizeNS);
+    const ImVec2 p0 = ImGui::GetItemRectMin(), p1 = ImGui::GetItemRectMax();
+    if (hov || act) {
+        const float m = (p0.y + p1.y) * 0.5f, cx = (p0.x + p1.x) * 0.5f;
+        ImGui::GetWindowDrawList()->AddRectFilled(ImVec2(cx - 30 * gUi, m - 1.5f * gUi), ImVec2(cx + 30 * gUi, m + 1.5f * gUi),
+                                                  ImGui::GetColorU32(act ? ImGuiCol_SeparatorActive : ImGuiCol_SeparatorHovered));
+        if (hov && !act) ImGui::SetTooltip("%s", tr("Drag to resize, double click for the automatic size"));
+    }
+    if (hov && ImGui::IsMouseDoubleClicked(0)) { val = 0; plat::prefs().setD(prefKey, 0); return; }
+    if (act && ImGui::IsMouseDragging(0, 0)) val = std::max(minPx, std::min(std::max(minPx, maxPx), curPx + ImGui::GetIO().MouseDelta.y)) / gUi;
+    if (ImGui::IsItemDeactivated()) plat::prefs().setD(prefKey, val);
+}
+
+// a cell's full text in a wrapped tooltip, for a cell that shows it cut short
+void wrappedTip(const std::string& text) {
+    if (text.empty() || !ImGui::IsItemHovered()) return;
+    ImGui::BeginTooltip();
+    ImGui::PushTextWrapPos(ImGui::GetFontSize() * 36.f);
+    ImGui::TextUnformatted(text.c_str());
+    ImGui::PopTextWrapPos();
+    ImGui::EndTooltip();
+}
+
 void detailPane(const App& a, const dect2::AcarsMessage* m) {
     if (!m) { { ImGui::PushTextWrapPos(0); ImGui::TextDisabled("Click a message to read all of it."); ImGui::PopTextWrapPos(); } return; }
     auto kv = [&](const char* k, const char* fmt, auto... v) { ImGui::TextDisabled("%s", k); kvColumn(110 * gUi); ImGui::PushFont(a.mono, 0); ImGui::PushTextWrapPos(0); ImGui::Text(fmt, v...); ImGui::PopTextWrapPos(); ImGui::PopFont(); };
@@ -193,11 +228,21 @@ void detailPane(const App& a, const dect2::AcarsMessage* m) {
     }
     ImGui::Spacing();
     ImGui::TextDisabled("Text");
-    ImGui::BeginChild("##actext", ImVec2(0, 0), ImGuiChildFlags_Borders);
+    if (m->text.empty()) { ImGui::TextDisabled("(no text)"); return; }
+    // a read-only, wrapped text box: as tall as the text (up to a cap, then it scrolls); the grip under it sets the height, remembered
+    if (S.textSerial != m->serial || S.textBuf.size() != m->text.size() + 1) {
+        S.textSerial = m->serial;
+        S.textBuf.assign(m->text.begin(), m->text.end());
+        S.textBuf.push_back('\0');
+    }
     ImGui::PushFont(a.mono, 0);
-    if (m->text.empty()) ImGui::TextDisabled("(no text)"); else ImGui::TextWrapped("%s", m->text.c_str());
+    const float wrapW = ImGui::GetContentRegionAvail().x - 2 * ImGui::GetStyle().FramePadding.x - ImGui::GetStyle().ScrollbarSize;
+    const float fit = ImGui::CalcTextSize(m->text.c_str(), nullptr, false, wrapW).y + 2 * ImGui::GetStyle().FramePadding.y + ImGui::GetTextLineHeight();
+    const float cap = std::max(120.f * gUi, ImGui::GetWindowHeight() * 0.6f);
+    const float boxH = std::max(60.f * gUi, S.textH > 0 ? S.textH * gUi : std::min(fit, cap));
+    ImGui::InputTextMultiline("##actext", S.textBuf.data(), S.textBuf.size(), ImVec2(ImGui::GetContentRegionAvail().x, boxH), ImGuiInputTextFlags_ReadOnly);
     ImGui::PopFont();
-    ImGui::EndChild();
+    heightGrip("##actextgrip", S.textH, "acarsTextH", boxH, 60 * gUi, ImGui::GetWindowHeight());
 }
 
 void messageView(App& a) {
@@ -215,7 +260,7 @@ void messageView(App& a) {
         if (!note.empty()) { ImGui::SameLine(); ImGui::TextDisabled("%s", note.c_str()); }
     }
     const float H = ImGui::GetContentRegionAvail().y;
-    const float listH = std::max(120.f * gUi, H * 0.58f);
+    const float listH = S.listH > 0 ? std::max(80.f * gUi, std::min(S.listH * gUi, H - 100.f * gUi)) : std::max(120.f * gUi, H * 0.58f);
     if (ImGui::BeginTable("##acmsg", 7, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_BordersInnerV, ImVec2(0, listH))) {
         ImGui::TableSetupScrollFreeze(0, 1);
         ImGui::TableSetupColumn(dect2::timefmt::headTime()); ImGui::TableSetupColumn("MHz"); ImGui::TableSetupColumn("Reg"); ImGui::TableSetupColumn("Flight");
@@ -235,13 +280,16 @@ void messageView(App& a) {
                 ImGui::TableNextColumn(); ImGui::TextUnformatted(m.downlink ? m.flightId.c_str() : "");
                 ImGui::TableNextColumn(); ImGui::PushStyleColor(ImGuiCol_Text, pal::accent()); ImGui::TextUnformatted(m.label.c_str()); ImGui::PopStyleColor();
                 ImGui::TableNextColumn(); ImGui::TextUnformatted(ellipsize(m.labelText, ImGui::GetContentRegionAvail().x).c_str());   // whole in the pane below
+                wrappedTip(m.labelText);
                 ImGui::TableNextColumn(); ImGui::TextUnformatted(ellipsize(m.decoded.empty() ? oneLine(m.text) : "[" + m.decoded + "] " + oneLine(m.text), ImGui::GetContentRegionAvail().x).c_str());   // a preview: the whole text is in the pane below
+                wrappedTip(m.decoded.empty() ? m.text : "[" + m.decoded + "] " + m.text);
             }
         }
         ImGui::EndTable();
         if (!on) { ImGui::PushTextWrapPos(0); ImGui::TextDisabled("%s", a.engine.running() ? "starting" : "start the receiver to see messages"); ImGui::PopTextWrapPos(); }
         else if (!shown) { ImGui::PushTextWrapPos(0); ImGui::TextDisabled(t.messages.empty() ? "no message yet" : "no message matches the filter"); ImGui::PopTextWrapPos(); }
     }
+    heightGrip("##acsplit", S.listH, "acarsListH", listH, 80 * gUi, H - 100 * gUi);   // drag to give the list more or less room
     ImGui::Spacing();
     ImGui::BeginChild("##acdet", ImVec2(0, 0));
     detailPane(a, on ? findMsg(t, S.selected) : nullptr);
