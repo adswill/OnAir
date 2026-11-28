@@ -60,7 +60,12 @@ inline void rxApplyWidth(dect2::TuneSettings& t, double widthMhz, double minRate
 // a rate the user chose for this mode (0 = the mode's own): any positive rate goes to the driver; a value outside the radio's list only warns
 inline dect2::RateCheck rxApplyRate(dect2::TuneSettings& t, double chosenHz, const dect2::RateLimits& L, double minRate) {
     dect2::RateCheck c = dect2::checkManualRate(L, minRate, chosenHz);
-    if (chosenHz > 0 && c.ok) { t.sampleRate = chosenHz; t.rateChosen = true; }
+    if (chosenHz > 0 && c.ok) {
+        // A rate above the mode's own opens the radio's analogue filter with it: the mode's narrow filter (DMR: 1.75 MHz for 2.4 Msps) would cut every
+        // carrier outside it, so a whole-span DMR capture at 5 Msps saw nothing beyond +-0.9 MHz. 0 = automatic (follows the rate).
+        if (chosenHz > t.sampleRate && t.basebandFilterHz > 0 && t.basebandFilterHz < 0.45 * chosenHz) t.basebandFilterHz = 0;
+        t.sampleRate = chosenHz; t.rateChosen = true;
+    }
     return c;
 }
 // The one-line warning for a custom width: the rate that carries it against what this radio lists and what the decoder works with (empty: none).
