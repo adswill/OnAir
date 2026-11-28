@@ -79,7 +79,7 @@ bool iconButton(const char* id, Ic ic, const char* tip, bool active) {
     const Tokens& k = tokens();
     const float bs = std::floor(px(k.controlH + 2));
     const ImVec2 p = ImGui::GetCursorScreenPos();
-    const bool hit = ImGui::InvisibleButton(id, ImVec2(bs, bs));
+    const bool hit = ImGui::InvisibleButton((std::string(tip ? tip : "") + id).c_str(), ImVec2(bs, bs));   // "Stop (Space)##railRun": the tip is the name (#667)
     const bool hov = ImGui::IsItemHovered();
     ImDrawList* dl = ImGui::GetWindowDrawList();
     if (hov) dl->AddRectFilled(p, ImVec2(p.x + bs, p.y + bs), C(k.hover));

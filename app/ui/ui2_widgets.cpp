@@ -262,7 +262,7 @@ float freqDigitsFor(App& a, double& mhz, const std::function<void(double)>& tune
 
 // a start / stop button drawn as a play triangle or a stop square
 bool runButton(bool running, float size, const char* tip) {
-    const bool clicked = ImGui::InvisibleButton("##run", ImVec2(size, size));
+    const bool clicked = ImGui::InvisibleButton((std::string(tip ? tip : "") + "##run").c_str(), ImVec2(size, size));   // the tip is the name (#667)
     const bool hov = ImGui::IsItemHovered();
     const ImVec2 p0 = ImGui::GetItemRectMin(), p1 = ImGui::GetItemRectMax();
     ImDrawList* dl = ImGui::GetWindowDrawList();
