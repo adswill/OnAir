@@ -5,7 +5,9 @@
 // Pairs: the IQ is summed down to about 1.25 MS/s and passed through a filter matched to the 3.5 us pulse (Gaussian, 1.5 us sigma;
 // a cos2 pulse of the same width loses little). The pair statistic is |a|^2 + |b|^2 of the filter output at the two pulses (12 us apart
 // for X, 30 / 36 us for Y), non-coherent so the carrier phase and a carrier offset of tens of kHz do not matter, over a running noise
-// estimate (CFAR). Both pulses must be there (neither far below the other), the strongest point within 15 us is the pair.
+// estimate (CFAR). Both pulses must be there (neither far below the other), the strongest point within 15 us is a candidate, and a
+// candidate is a pair only when no stronger candidate lies within 40 us of it (a pulse of a pair with noise 12 / 30 / 36 us away is
+// always weaker than the pair itself).
 // Ident: every local maximum of the pair statistic above a low threshold is folded at the 1350 pairs/s period (740.7 us): while the
 // ident is keyed its pairs pile up in one phase bin even when most of them are below the pair threshold. Key-down is that bin's count
 // over the last 20 ms; dot and dash are told apart by a dot length that follows the beacon (0.1 - 0.16 s).
@@ -46,6 +48,7 @@ private:
     void sample(std::complex<float> y);
     void candidate(int64_t idx, double z, double a, double b, int ch);
     void emit();
+    void decide(double now);
     void tick();
     void element(double dur);
     void letter();
@@ -70,6 +73,8 @@ private:
     double pZ_ = 0, pA_ = 0, pB_ = 0;
     int pCh_ = 0;
     int64_t win_ = 0;
+    struct Cand { double t, z; int ch; bool pair, done; };
+    std::deque<Cand> nms_;   // candidates with the pair shape, for the 40 us suppression
     std::deque<std::pair<double, Channel>> recent_;
     // ident fold
     static constexpr int kBins = 370;

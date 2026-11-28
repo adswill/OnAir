@@ -16,6 +16,7 @@ constexpr double kNoiseTau = 0.05;      // noise floor time constant, s
 constexpr double kFoldSec = 0.02;       // the ident fold counts the last 20 ms
 constexpr double kTickSec = 0.001;
 constexpr size_t kIdentMax = 40;
+constexpr double kNmsSec = 40e-6;       // a pair suppresses the weaker candidates this close to it
 } // namespace
 
 void IqDetector::configure(double sampleRate) {
@@ -44,6 +45,7 @@ void IqDetector::reset() {
     noise_ = 0;
     warm_ = (int64_t)(0.002 * fo_) + (int64_t)taps_.size();
     pend_ = false;
+    nms_.clear();
     recent_.clear();
     bins_.assign(kBins, 0);
     folded_.clear();
@@ -95,7 +97,7 @@ void IqDetector::sample(std::complex<float> v) {
         for (int c = 0; c < 3; c++) {
             const double b = pw_[(size_t)((i + sp_[c]) & (kRing - 1))];
             // the channel the beacon is on keeps the plain threshold; the others need a little more (fewer false pairs)
-            const double extra = (channel == Channel::None ? (c ? 1.5 : 0.0) : ((c == 0) == (channel == Channel::X) ? 0.0 : 3.0));
+            const double extra = (channel == Channel::None ? (c ? 3.0 : 0.0) : ((c == 0) == (channel == Channel::X) ? 0.0 : 3.0));
             const double z = (a + b) / noise_ - extra;
             if (z > best) { best = z; bb = b; bc = c; }
         }
@@ -125,18 +127,38 @@ void IqDetector::emit() {
     const int bin = std::min(kBins - 1, (int)(ph * kBins));
     bins_[(size_t)bin]++;
     folded_.push_back({t, bin});
-    // a pair: strong enough, and both pulses there
+    // the pair shape: both pulses there; a pair when strong enough and the strongest within 40 us
     const double lo = std::min(pA_, pB_), hi = std::max(pA_, pB_);
-    if (pZ_ < pairK || lo < minK || lo < minRatio * hi) return;
-    const Channel ch = pCh_ == 0 ? Channel::X : Channel::Y;
-    if (ch == Channel::X) pairsX++;
-    else { pairsY++; if (pCh_ == 2) pairsYInterrogation++; }
-    recent_.push_back({t, ch});
-    if (pairCb) pairCb(t);
+    if (lo < minK || lo < minRatio * hi) return;
+    nms_.push_back({t, pZ_, pCh_, pZ_ >= pairK, false});
+    decide(t);
+}
+
+void IqDetector::decide(double now) {
+    for (size_t k = 0; k < nms_.size(); k++) {
+        Cand& c = nms_[k];
+        if (c.done) continue;
+        if (now - c.t <= kNmsSec) break;
+        c.done = true;
+        if (!c.pair) continue;
+        bool best = true;
+        for (size_t j = 0; j < nms_.size() && best; j++) {
+            const Cand& o = nms_[j];
+            if (j != k && std::fabs(o.t - c.t) <= kNmsSec && (o.z > c.z || (o.z == c.z && j < k))) best = false;
+        }
+        if (!best) continue;
+        const Channel ch = c.ch == 0 ? Channel::X : Channel::Y;
+        if (ch == Channel::X) pairsX++;
+        else { pairsY++; if (c.ch == 2) pairsYInterrogation++; }
+        recent_.push_back({c.t, ch});
+        if (pairCb) pairCb(c.t);
+    }
+    while (!nms_.empty() && nms_.front().done && now - nms_.front().t > 3 * kNmsSec) nms_.pop_front();
 }
 
 void IqDetector::tick() {
     const double now = timeSec();
+    decide(now - 100e-6);   // candidates are emitted about 50 us behind the input
     while (!folded_.empty() && folded_.front().first < now - kFoldSec) { bins_[(size_t)folded_.front().second]--; folded_.pop_front(); }
     int c = 0;
     for (int k = 0; k < kBins; k++) c = std::max(c, bins_[(size_t)((k + kBins - 1) % kBins)] + bins_[(size_t)k] + bins_[(size_t)((k + 1) % kBins)]);

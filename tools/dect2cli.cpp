@@ -16,6 +16,8 @@
 //   dect2cli --standard orbcomm --freq 137.25 --orbcomm-downlinks 2   (Orbcomm: up to two downlinks in the passband; satellites, Doppler and packets in the status line and the log)
 //   dect2cli --standard tetra --freq 392.5   (TETRA network information: the cells found are listed at the end; receive only, nothing is decrypted)
 //     onair_dvb_554.000MHz_10Msps_20261009-071530.cs8, which reopens with the right rate and format)
+//   dect2cli --standard dme --file x.cf32 --rate 2.5 --dme-pairs pairs.txt   (DME: the time of every pulse pair found, in seconds from the start,
+//     one per line; DECT2_NOPACE=1 plays a file as fast as the receiver goes instead of in real time)
 //   dect2cli --standard ble --ble-channel 37|38|39   (Bluetooth LE advertising, receive only: devices and packets in the status line and the log)
 #include "dect2/wisun/wisun_proto.h"
 #include "dect2/ais/ais_proto.h"
@@ -81,6 +83,7 @@ int main(int argc, char** argv) {
     std::string wavPath;
     std::vector<int16_t> wav;
     std::string record, iridiumBits;
+    std::string dmePairs;   // --dme-pairs: DME pulse pair times to this file
     OutputConfig out;
     T2ExportConfig t2x;
     int isdbtBw = 6, isdbtSynthBw = 0;
@@ -146,6 +149,7 @@ int main(int argc, char** argv) {
         else if (a == "--format") { fmtSet = true; std::string f = next(); file.format = f == "cu8" ? FileFormat::CU8 : f == "cf32" ? FileFormat::CF32 : FileFormat::CS8; }
         else if (a == "--record") record = next();
         else if (a == "--iridium-bits") iridiumBits = next();
+        else if (a == "--dme-pairs") dmePairs = next();   // with --standard dme: the time (s) of every pulse pair, one per line
         else if (a == "--iridium-parsed") { fprintf(stderr, "--iridium-parsed: OnAir writes .bits only; run iridium-toolkit's iridium-parser.py on an --iridium-bits file for output.parsed\n"); return 1; }
         else if (a == "--ts") out.file = true, out.path = next();
         else if (a == "--udp") { std::string hp = next(); auto c = hp.find(':'); out.udp = true; out.host = hp.substr(0, c); if (c != std::string::npos) out.port = atoi(hp.c_str() + c + 1); }
@@ -262,6 +266,12 @@ int main(int argc, char** argv) {
     if (!ipPcap.empty()) e.dvbs().setIpPcap(ipPcap);
     if (!sbLog.empty()) e.satbeacon().setLogFile(sbLog);   // satellite beacon: carrier measurements and frames as CSV
     if (!msLog.empty()) e.mscatter().setLogFile(msLog);   // meteor scatter: the pings are appended to a CSV file
+    FILE* dmePairsF = nullptr;
+    if (!dmePairs.empty()) {   // DME: one pair time per line (written from the analysis thread; closed after e.stop())
+        dmePairsF = fopen(dmePairs.c_str(), "w");
+        if (!dmePairsF) { fprintf(stderr, "--dme-pairs: cannot write %s\n", dmePairs.c_str()); return 1; }
+        e.dme().setPairCallback([dmePairsF](double t) { fprintf(dmePairsF, "%.7f\n", t); });
+    }
     e.hfbeacon().setSilent(true);   // HF beacons: no sound in the command line
     e.dji().clearResults();       // DJI drones: the drones and signals are printed with each line
     e.wb().clearResults();
@@ -613,6 +623,7 @@ int main(int argc, char** argv) {
         if (os.udpOpen) printf("udp: %llu datagrams, dropped %llu\n", (unsigned long long)os.udpDatagrams, (unsigned long long)os.udpDropped);
     }
     e.stop();
+    if (dmePairsF) { e.dme().setPairCallback(nullptr); fclose(dmePairsF); }
     {   // where the CPU went (common/cpu_meter.h): seconds of CPU per account and the whole process
         std::string line = "cpu:";
         char b[96];

@@ -128,6 +128,26 @@ void score(const std::vector<double>& truth, std::vector<double> det, double off
     fals = (int)det.size() - hit;
 }
 
+// where the false pairs are: offset (us, rounded) of each unmatched detection from the nearest true pair, the three commonest
+std::string falseWhere(const std::vector<double>& truth, std::vector<double> det, double off) {
+    std::sort(det.begin(), det.end());
+    std::map<long, int> h;
+    for (double d : det) {
+        const double t = d - off;
+        auto it = std::lower_bound(truth.begin(), truth.end(), t);
+        double best = 1e9;
+        if (it != truth.end()) best = *it - t;
+        if (it != truth.begin() && std::fabs(*(it - 1) - t) < std::fabs(best)) best = *(it - 1) - t;
+        if (std::fabs(best) > 1.5e-6) h[std::lround(-best * 1e6)]++;
+    }
+    std::vector<std::pair<int, long>> v;
+    for (const auto& e : h) v.push_back({e.second, e.first});
+    std::sort(v.rbegin(), v.rend());
+    std::string o;
+    for (size_t k = 0; k < v.size() && k < 3; k++) o += std::to_string(v[k].second) + "us:" + std::to_string(v[k].first) + " ";
+    return o;
+}
+
 double measureOffset(const Sig& s, const Run& r) {
     std::vector<double> d;
     for (double t : r.det) {
@@ -153,7 +173,7 @@ int main() {
     printf("%-14s %8s %8s %8s %9s  %s\n", "row", "pairs%", "ref%", "false/s", "ref f/s", "ident (3 files)");
     auto row = [&](const char* name, double snr, double cfo, bool cos2, double dot, double refP, double refF, bool needIdent) {
         int hit = 0, fal = 0, tot = 0, idOk = 0;
-        std::string ids;
+        std::string ids, where;
         double dur = 0;
         for (unsigned k = 0; k < 3; k++) {
             const Sig s = make(snr, dot > 0.13 ? 6.0 : 5.0, 100 + k * 17 + (unsigned)(snr * 10) + (unsigned)(cfo / 1000) + (cos2 ? 7 : 0) + (unsigned)(dot * 1000), cfo, cos2, dot);
@@ -162,10 +182,12 @@ int main() {
             score(s.truth, r.det, off, h, f);
             hit += h; fal += f; tot += (int)s.truth.size(); dur += s.dur;
             if (r.ident == "SFO") idOk++;
+            if (k == 0 && f > 0) where = falseWhere(s.truth, r.det, off);
             ids += "'" + r.ident + "' ";
         }
         const double pct = 100.0 * hit / std::max(1, tot), fps = fal / dur;
         printf("%-14s %8.1f %8.1f %8.2f %9s  %d/3 %s\n", name, pct, refP, fps, refF > 50 ? "-" : std::to_string(refF).substr(0, 4).c_str(), idOk, ids.c_str());
+        if (!where.empty()) printf("%-14s false pairs from the nearest true pair (first file): %s\n", "", where.c_str());
         CHECK(pct >= refP, "%s: pairs %.1f %% below %.1f %%", name, pct, refP);
         if (refF < 50) CHECK(fps <= refF, "%s: false pairs %.2f/s above %.2f/s", name, fps, refF);
         if (needIdent) CHECK(idOk == 3, "%s: ident read %d of 3 times: %s", name, idOk, ids.c_str());
