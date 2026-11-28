@@ -128,6 +128,7 @@ private:
     std::shared_ptr<RouteService> route_;   // shared: onUdp keeps its copy while a service change (another thread) replaces route_
     std::shared_ptr<MmtpService> mmtp_;            // shared for the same reason; an MMTP service counts in routeGen_ as a route does
     std::map<std::string, int> remuxIds_;          // component key -> remux component id
+    int lastRemuxId_ = 0;                          // the last remux component id given out; ids are not reused after a service change (#650)
     std::map<int, std::vector<uint8_t>> lastInit_;
     struct CtiPlp;
     PlpResult runCti(const PlpResult& in, int probe);   // de-interleaves a CTI PLP's cells in frame order and decodes the FEC blocks that are complete
