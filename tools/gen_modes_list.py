@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
+# Also writes the same list, collapsed per group, into README.md between <!-- MODES:START --> and <!-- MODES:END -->.
 # Writes MODES.md: every mode in the mode list (app/ui/mode_table.cpp), grouped as the app groups them, with its one-line summary.
 # One place to answer "do we support X?" without searching the code. The quick gate runs it with --check, so the file can't go stale.
 #   python3 tools/gen_modes_list.py           rewrite MODES.md
@@ -13,6 +14,8 @@ import mode_families  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TABLE = os.path.join(ROOT, "app", "ui", "mode_table.cpp")
 OUT = os.path.join(ROOT, "MODES.md")
+README = os.path.join(ROOT, "README.md")
+START, END = "<!-- MODES:START -->", "<!-- MODES:END -->"
 
 
 def strings(s):
@@ -67,18 +70,58 @@ def render(groups, rows):
     return "\n".join(lines)
 
 
+def short(text, limit=110):
+    """First sentence of a summary, cut at a comma or bracket if it is still long."""
+    t = re.split(r"(?<=[a-z0-9)])\.\s", text.strip(), maxsplit=1)[0].rstrip(".")
+    if len(t) > limit:
+        cut = max(t.rfind(", ", 0, limit), t.rfind(" (", 0, limit))
+        t = t[:cut] if cut > 30 else t[:limit].rsplit(" ", 1)[0]
+    return t
+
+
+def render_readme(groups, rows):
+    gis = sorted({r[0] for r in rows})
+    out = ["%d modes in %d groups. Open a group to see every mode in it." % (len(rows), len(gis)), ""]
+    for gi in gis:
+        title = groups[gi] if 0 <= gi < len(groups) else "Other"
+        members = [r for r in rows if r[0] == gi]
+        out += ["<details><summary><b>%s</b> (%d modes)</summary>" % (nice(title), len(members)), ""]
+        for _, name, summary, fam in members:
+            d = short(summary)
+            out.append("- **%s** - %s" % (name, d) if d else "- **%s**" % name)
+        out += ["", "</details>", ""]
+    return "\n".join(out)
+
+
+def patch_readme(cur, block, total):
+    a, b = cur.find(START), cur.find(END)
+    if a < 0 or b < a:
+        return None
+    cur = cur[:a + len(START)] + "\n" + block + "\n" + cur[b:]
+    return re.sub(r"<!-- modecount -->.*?<!-- /modecount -->", "<!-- modecount -->%d<!-- /modecount -->" % total, cur)
+
+
 def main():
     groups, rows = load()
     text = render(groups, rows)
+    rd = open(README, encoding="utf-8").read() if os.path.exists(README) else ""
+    new_rd = patch_readme(rd, render_readme(groups, rows), len(rows))
+    if new_rd is None:
+        print("README.md has no %s ... %s block" % (START, END))
+        return 1
     if "--check" in sys.argv:
         cur = open(OUT, encoding="utf-8").read() if os.path.exists(OUT) else ""
         if cur != text:
             print("MODES.md is out of date: run python3 tools/gen_modes_list.py")
             return 1
-        print("MODES.md: %d modes, up to date" % len(rows))
+        if rd != new_rd:
+            print("README.md mode list is out of date: run python3 tools/gen_modes_list.py")
+            return 1
+        print("MODES.md and README.md mode list: %d modes, up to date" % len(rows))
         return 0
     open(OUT, "w", encoding="utf-8").write(text)
-    print("wrote MODES.md: %d modes" % len(rows))
+    open(README, "w", encoding="utf-8").write(new_rd)
+    print("wrote MODES.md and README.md: %d modes" % len(rows))
     return 0
 
 
