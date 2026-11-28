@@ -16,6 +16,10 @@
 //   36         8-bit only: a float32 scale; the samples are the signed bytes divided by it
 // A packet holds at most 20 000 IQ pairs.
 //
+// Over UDP (the address starts with "udp:") OnAir listens on a port and every datagram is one such packet, whole. ASSUMED: no sender
+// of this was at hand, only the fake one of tests/source/test_iqstream.cpp. A datagram that is not a packet is left out; one sender is
+// listened to at a time (another is taken when the first was silent for two seconds); a packet that comes late or twice is left out.
+//
 // What this file does with it, and nothing more:
 //  - the first packet gives the rate, the frequency and the sample type, so a start waits for it;
 //  - the samples go to the receiver as they are, times the gain. A stream slower than the rate the mode asks for is interpolated to a
@@ -43,6 +47,38 @@ constexpr size_t kHeaderBytes = 36;
 constexpr uint32_t kMaxPairs = 20000;
 constexpr int kMaxFactor = 512;        // the most a narrow stream is interpolated by
 constexpr double kGainMaxDb = 140;
+constexpr double kSenderHoldSec = 2.0; // UDP: another sender is taken when the one listened to was silent this long
+
+// UDP: a socket that listens on host:port of this computer (IPv4; 0.0.0.0 = every network interface; a multicast group is joined)
+sock_t udpListen(const std::string& host, int port, std::string& err) {
+    netInit();
+    in_addr ip{};
+    if (port < 1 || port > 65535 || inet_pton(AF_INET, host.c_str(), &ip) != 1) {
+        err = "bad address " + host + ":" + std::to_string(port) + " (0.0.0.0 for every network interface, an address of this computer or a multicast group, and the port)";
+        return kBadSock;
+    }
+    const bool multi = (ntohl(ip.s_addr) >> 28) == 14;
+    const sock_t s = socket(AF_INET, SOCK_DGRAM, 0);
+    if (s == kBadSock) { err = "cannot open a UDP socket"; return kBadSock; }
+    if (multi) { int on = 1; setsockopt(s, SOL_SOCKET, SO_REUSEADDR, (const char*)&on, sizeof on); }   // a group can have several listeners
+    sockaddr_in a{};
+    a.sin_family = AF_INET;
+    a.sin_port = htons((uint16_t)port);
+    a.sin_addr.s_addr = multi ? htonl(INADDR_ANY) : ip.s_addr;
+    if (bind(s, (const sockaddr*)&a, sizeof a) != 0) {
+        err = "cannot listen on UDP port " + std::to_string(port) + " at " + host + " (another program has the port, or the address is not one of this computer)";
+        sockClose(s);
+        return kBadSock;
+    }
+    if (multi) {
+        ip_mreq mr{};
+        mr.imr_multiaddr = ip;
+        mr.imr_interface.s_addr = htonl(INADDR_ANY);
+        if (setsockopt(s, IPPROTO_IP, IP_ADD_MEMBERSHIP, (const char*)&mr, sizeof mr) != 0) { err = "cannot join the multicast group " + host; sockClose(s); return kBadSock; }
+    }
+    for (int rcv : {16 << 20, 8 << 20, 4 << 20}) if (setsockopt(s, SOL_SOCKET, SO_RCVBUF, (const char*)&rcv, sizeof rcv) == 0) break;   // a datagram that finds no room is lost
+    return s;
+}
 
 uint32_t le32(const unsigned char* p) { return (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24); }
 uint64_t le64(const unsigned char* p) { return (uint64_t)le32(p) | ((uint64_t)le32(p + 4) << 32); }
@@ -97,15 +133,15 @@ bool iqStreamStateOf(const std::string& addr, IqStreamState& out) {
 
 class IqStreamSource : public NativeSource {
 public:
-    explicit IqStreamSource(std::string addr) : addr_(std::move(addr)) {}
+    explicit IqStreamSource(std::string addr) : addr_(std::move(addr)), udp_(addr_.compare(0, 4, "udp:") == 0) {}
     ~IqStreamSource() override { stop(); }
 
 protected:
     bool openDevice(const TuneSettings& s, std::string& err) override {
         std::string host, e;
         int port = 0;
-        if (!netp::splitHostPort(addr_, host, port)) { err = "IQ stream: bad address " + addr_ + " (host:port)"; openFailure_ = OpenFailure::Final; return false; }
-        const sock_t k = tcpConnect(host, port, kConnectMs, e);
+        if (!netp::splitHostPort(udp_ ? addr_.substr(4) : addr_, host, port)) { err = "IQ stream: bad address " + addr_ + " (host:port)"; openFailure_ = OpenFailure::Final; return false; }
+        const sock_t k = udp_ ? udpListen(host, port, e) : tcpConnect(host, port, kConnectMs, e);
         if (k == kBadSock) { err = "IQ stream: " + e; openFailure_ = OpenFailure::Final; return false; }
         {
             std::lock_guard<std::mutex> lk(sockMu_);   // against abortOpen() from stop()
@@ -115,10 +151,11 @@ protected:
         // the first packet says the rate, which the receiver must know before it starts
         acc_.clear(); at_ = 0;
         haveSeq_ = false;
-        sockRecvTimeout(sock_, gFirstPacketMs.load());
+        haveFrom_ = false;
+        sockRecvTimeout(sock_, udp_ ? kReadMs : gFirstPacketMs.load());
         IqStreamHeader h;
         std::string why;
-        if (!firstPacket(h, why)) {
+        if (!(udp_ ? firstDatagram(h, why) : firstPacket(h, why))) {
             err = "IQ stream: " + addr_ + " " + why;
             openFailure_ = OpenFailure::Final;
             return false;
@@ -171,7 +208,7 @@ protected:
     }
     void streamLoop() override {
         setThreadPriority(ThreadPriority::Realtime);
-        {   // a deep receive buffer: the sender leaves packets out when it finds the connection full
+        if (!udp_) {   // a deep receive buffer: the sender leaves packets out when it finds the connection full
             const int want = 8 << 20;
             setsockopt(sock_, SOL_SOCKET, SO_RCVBUF, (const char*)&want, sizeof want);
         }
@@ -180,12 +217,18 @@ protected:
         winBytes_ = 0;
         bool ok = drain();   // what came with the first packet
         while (run_ && ok) {
-            const long long k = sockRecv(sock_, buf.data(), buf.size());
+            sockaddr_in from{};
+            const long long k = udp_ ? recvDatagram(buf.data(), buf.size(), from) : sockRecv(sock_, buf.data(), buf.size());
             if (k < 0 && recvTimedOut()) continue;   // a silent sender (its squelch is closed) is waited for
-            if (k <= 0) break;                       // closed or failed
-            acc_.insert(acc_.end(), buf.data(), buf.data() + k);
-            winBytes_ += (uint64_t)k;
-            ok = drain();
+            if (udp_) {
+                if (k < 0) break;
+                ok = datagram(buf.data(), (size_t)k, from);
+            } else {
+                if (k <= 0) break;                   // closed or failed
+                acc_.insert(acc_.end(), buf.data(), buf.data() + k);
+                winBytes_ += (uint64_t)k;
+                ok = drain();
+            }
             meter();
         }
         if (run_) {
@@ -224,6 +267,59 @@ private:
             }
             acc_.insert(acc_.end(), buf, buf + k);
         }
+    }
+    long long recvDatagram(unsigned char* b, size_t n, sockaddr_in& from) {
+        socklen_t fl = sizeof from;
+        return recvfrom(sock_, (char*)b, (int)n, 0, (sockaddr*)&from, &fl);
+    }
+    // UDP: is this datagram from the sender that is listened to? The first one is; another takes over after kSenderHoldSec of silence
+    bool fromSender(const sockaddr_in& from) {
+        const auto now = std::chrono::steady_clock::now();
+        const bool same = haveFrom_ && from.sin_addr.s_addr == from_.sin_addr.s_addr && from.sin_port == from_.sin_port;
+        if (haveFrom_ && !same) {
+            if (std::chrono::duration<double>(now - fromT_).count() < kSenderHoldSec) return false;
+            fprintf(stderr, "IQ stream: %s: another sender took over\n", addr_.c_str());
+            fflush(stderr);
+            haveSeq_ = false;
+        }
+        from_ = from; haveFrom_ = true; fromT_ = now;
+        return true;
+    }
+    // UDP: waits for the first datagram that is a packet (it stays in acc_ for the stream thread)
+    bool firstDatagram(IqStreamHeader& h, std::string& why) {
+        std::vector<unsigned char> buf(65536);
+        const auto t0 = std::chrono::steady_clock::now();
+        bool other = false;
+        while (std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count() < gFirstPacketMs.load()) {
+            if (openCancelled()) { why = "stopped"; return false; }
+            sockaddr_in from{};
+            const long long k = recvDatagram(buf.data(), buf.size(), from);
+            if (k < 0 && recvTimedOut()) continue;
+            if (k < 0) { why = "cannot be read"; return false; }
+            if ((size_t)k < kHeaderBytes || !iqStreamDecodeHeader(buf.data(), h) || h.size > (size_t)k) { other = true; continue; }
+            fromSender(from);
+            acc_.assign(buf.data(), buf.data() + h.size);
+            return true;
+        }
+        const std::string sec = std::to_string((gFirstPacketMs.load() + 500) / 1000) + " s";
+        why = other ? "got datagrams within " + sec + ", but none is a packet of an IQ stream with a header"
+                    : "got nothing within " + sec + " (does the sender send to this computer and this port? A sender held by its squelch sends nothing)";
+        return false;
+    }
+    // UDP: one datagram of the running stream. false: the stream cannot go on as it is (why_)
+    bool datagram(const unsigned char* p, size_t n, const sockaddr_in& from) {
+        IqStreamHeader h;
+        if (n < kHeaderBytes || !iqStreamDecodeHeader(p, h) || h.size > n) return true;   // something else on the port
+        if (!fromSender(from)) return true;
+        winBytes_ += n;
+        if (h.rateHz != base_) { why_ = "changed its sample rate: the stream is opened again"; return false; }
+        if (haveSeq_) {
+            const int32_t step = (int32_t)(h.seq - seq_);
+            if (step <= 0 && step > -1000 && ++late_ <= 16) return true;   // late or twice (more in a row: the sender started to count again)
+        }
+        late_ = 0;
+        packet(h, p);
+        return true;
     }
     void setFormat(const IqStreamHeader& h) {
         centre_ = h.centreHz;
@@ -314,6 +410,11 @@ private:
     }
 
     std::string addr_, why_;
+    const bool udp_;                   // datagrams to a port of this computer, not a TCP connection to the sender
+    sockaddr_in from_{};               // UDP: the sender that is listened to, and when it was last heard
+    bool haveFrom_ = false;
+    int late_ = 0;                     // UDP: packets in a row with a number that was already there
+    std::chrono::steady_clock::time_point fromT_{};
     sock_t sock_ = kBadSock;
     std::mutex sockMu_;
     std::vector<unsigned char> acc_;   // the bytes that arrived and are not yet a whole packet (from at_)
@@ -336,14 +437,15 @@ private:
 };
 
 // The entry of the stream a sender serves at host:port
-DeviceInfo iqStreamDevice(const std::string& host, int port) {
+DeviceInfo iqStreamDevice(const std::string& host, int port, bool udp) {
     DeviceInfo d;
     d.kind = DeviceInfo::Native;
     d.board = "iqstream";
     const bool v6 = host.find(':') != std::string::npos;
-    d.nativeArgs = (v6 ? "[" + host + "]" : host) + ":" + std::to_string(port);
+    const std::string hp = (v6 ? "[" + host + "]" : host) + ":" + std::to_string(port);
+    d.nativeArgs = (udp ? "udp:" : "") + hp;
     d.serial = d.nativeArgs;
-    d.name = "IQ stream " + d.nativeArgs + " (network)";
+    d.name = (udp ? "IQ stream UDP " : "IQ stream ") + hp + " (network)";
     // the stream has the rate and the frequency: these only say that OnAir takes what comes
     d.minRateHz = 1e3; d.maxRateHz = 100e6;
     d.minFreqHz = 0; d.maxFreqHz = 281e12;
@@ -354,9 +456,9 @@ DeviceInfo iqStreamDevice(const std::string& host, int port) {
 
 std::unique_ptr<IqSource> makeIqStream(const DeviceInfo& d) { return std::make_unique<IqStreamSource>(d.nativeArgs); }
 
-bool iqStreamProbe(const std::string& host, int port, int timeoutMs, std::string& err) {
+bool iqStreamProbe(const std::string& host, int port, int timeoutMs, std::string& err, bool udp) {
     std::string e;
-    const sock_t k = tcpConnect(host, port, timeoutMs, e);
+    const sock_t k = udp ? udpListen(host, port, e) : tcpConnect(host, port, timeoutMs, e);
     if (k == kBadSock) { err = e; return false; }
     sockShutdown(k);
     sockClose(k);

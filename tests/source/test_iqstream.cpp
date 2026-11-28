@@ -155,6 +155,179 @@ static void headerTests() {
     }
 }
 
+// The same packets as UDP datagrams to a port of this computer
+struct UdpFake {
+    sock_t s = kBadSock;
+    std::thread th;
+    std::atomic<bool> run{true};
+    std::atomic<uint32_t> rate{200000};
+    std::atomic<uint64_t> centre{100000000};
+    std::atomic<int> bits{8}, silent{0}, gap{0}, junk{0}, junkOnly{0}, twice{0}, back{0};
+    sockaddr_in to{};
+
+    void put(const std::string& p) { sendto(s, p.data(), (int)p.size(), 0, (const sockaddr*)&to, sizeof to); }
+    void start(int port) {
+        netInit();
+        s = socket(AF_INET, SOCK_DGRAM, 0);
+        to.sin_family = AF_INET;
+        to.sin_port = htons((uint16_t)port);
+        to.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+        th = std::thread([this] {
+            uint32_t seq = 7;
+            while (run) {
+                if (junkOnly.load()) put(std::string(300, 'x'));
+                else if (!silent.load()) {
+                    if (junk.exchange(0)) put(std::string(300, 'x'));
+                    if (gap.exchange(0)) seq += 3;
+                    if (back.exchange(0)) seq -= 50;   // the sender counts from an earlier number again
+                    const std::string p = packet(seq, rate, 150000, centre, bits, 500);
+                    put(p);
+                    if (twice.exchange(0)) put(p);
+                    seq++;
+                }
+                std::this_thread::sleep_for(std::chrono::milliseconds(2));
+            }
+        });
+    }
+    void stop() { run = false; if (th.joinable()) th.join(); if (s != kBadSock) sockClose(s); s = kBadSock; }
+};
+
+static sock_t udpBound(int port) {   // port 0: any free one
+    netInit();
+    const sock_t s = socket(AF_INET, SOCK_DGRAM, 0);
+    sockaddr_in a{};
+    a.sin_family = AF_INET;
+    a.sin_port = htons((uint16_t)port);
+    a.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+    if (bind(s, (const sockaddr*)&a, sizeof a) != 0) { sockClose(s); return kBadSock; }
+    return s;
+}
+
+static void udpTests() {
+    // the list: its own type, listening on every interface unless told otherwise
+    NetRadio nr;
+    nr.type = NetRadio::IqStreamUdp;
+    nr.host = netRadioDefaultHost(NetRadio::IqStreamUdp);
+    CHECK(nr.host == "0.0.0.0" && netRadioDefaultPort(NetRadio::IqStreamUdp) == 12000 && std::string(netRadioTypeName(NetRadio::IqStreamUdp)) == "IQ stream (UDP)");
+    CHECK(netRadiosToString({nr}) == "iqstreamudp,0.0.0.0,0" && netRadiosFromString("iqstreamudp,0.0.0.0,0").size() == 1 && netRadiosFromString("iqstreamudp,0.0.0.0,0")[0] == nr);
+    CHECK(netRadioDevices({nr}).size() == 1 && netRadioDevices({nr})[0].nativeArgs == "udp:0.0.0.0:12000");
+
+    // a free port of this computer
+    int port = 0;
+    {
+        const sock_t s = udpBound(0);
+        sockaddr_in a{};
+        socklen_t len = sizeof a;
+        getsockname(s, (sockaddr*)&a, &len);
+        port = ntohs(a.sin_port);
+        sockClose(s);
+    }
+    nr.host = "127.0.0.1";
+    nr.port = port;
+    std::string err;
+    CHECK(probeNetRadio(nr, 500, err));
+    const auto devs = netRadioDevices({nr});
+    CHECK(devs.size() == 1);
+    if (devs.empty()) return;
+    const DeviceInfo d = devs[0];
+    const std::string addr = "udp:127.0.0.1:" + std::to_string(port);
+    CHECK(d.kind == DeviceInfo::Native && d.board == "iqstream" && d.nativeArgs == addr && d.name == netRadioDeviceName(nr) && d.name.find("UDP") != std::string::npos && d.tunesAtDial());
+
+    native::iqStreamSetFirstPacketMsForTest(400);
+    IqStreamState st;
+    std::vector<cf32> buf;
+    TuneSettings t;
+    t.sampleRate = 0;
+    t.gainDb = 0;
+    // nobody sends: told so, and the port is free again
+    {
+        auto src = makeNativeSource(d);
+        IqRing ring(1u << 18);
+        err.clear();
+        CHECK(!src->start(t, ring, err) && err.find("got nothing") != std::string::npos);
+        src->stop();
+        UdpFake j;
+        j.junkOnly = 1;
+        j.start(port);
+        err.clear();
+        CHECK(!src->start(t, ring, err) && err.find("none is a packet") != std::string::npos);
+        src->stop();
+        j.stop();
+    }
+    UdpFake a, b;
+    a.start(port);
+    {
+        auto src = makeNativeSource(d);
+        IqRing ring(1u << 20);
+        err.clear();
+        CHECK(src->start(t, ring, err));
+        if (!err.empty()) fprintf(stderr, "udp start: %s%c", err.c_str(), 10);
+        CHECK(std::fabs(src->sampleRate() - 200000) < 0.5);
+        CHECK(fresh(ring, buf, 4000) && allNear(buf, 0.25f, -0.5f, 1e-6f));
+        CHECK(iqStreamState(addr, st) && st.centreHz == 100e6 && st.rateHz == 200000 && st.bits == 8 && st.factor == 1 && st.lostSamples == 0);
+        CHECK(eventually([&] { return iqStreamState(addr, st) && st.mbitPerSec > 0; }));
+        // the port is taken while the stream runs
+        std::string e2;
+        CHECK(!probeNetRadio(nr, 500, e2) && e2.find("cannot listen") != std::string::npos);
+        // the other sample types, a retune of the sender
+        a.bits = 16;
+        CHECK(eventually([&] { return iqStreamState(addr, st) && st.bits == 16; }));
+        CHECK(fresh(ring, buf, 4000) && allNear(buf, 0.25f, -0.5f, 1e-6f));
+        a.bits = 32;
+        CHECK(eventually([&] { return iqStreamState(addr, st) && st.bits == 32; }));
+        CHECK(fresh(ring, buf, 4000) && allNear(buf, 0.25f, -0.5f, 1e-6f));
+        a.centre = 10368000000ull;
+        CHECK(eventually([&] { return iqStreamState(addr, st) && st.centreHz == 10368e6; }));
+        // a datagram that is not a packet and one that comes twice: left out, nothing counted as lost
+        a.junk = 1; a.twice = 1;
+        std::this_thread::sleep_for(std::chrono::milliseconds(100));
+        CHECK(fresh(ring, buf, 4000) && allNear(buf, 0.25f, -0.5f, 1e-6f));
+        CHECK(iqStreamState(addr, st) && st.lostSamples == 0);
+        // three datagrams lost on the way
+        a.gap = 1;
+        CHECK(eventually([&] { return iqStreamState(addr, st) && st.lostSamples == 1500; }));
+        // the sender counts from an earlier number again: the stream goes on after a few packets, nothing more counted as lost
+        a.back = 1;
+        std::this_thread::sleep_for(std::chrono::milliseconds(200));
+        CHECK(fresh(ring, buf, 4000) && iqStreamState(addr, st) && st.lostSamples == 1500);
+        // a second sender on the same port is not mixed in while the first one sends, and is taken when the first is silent
+        b.centre = 433000000;
+        b.start(port);
+        std::this_thread::sleep_for(std::chrono::milliseconds(400));
+        CHECK(iqStreamState(addr, st) && st.centreHz == 10368e6);
+        a.silent = 1;
+        CHECK(eventually([&] { return iqStreamState(addr, st) && st.centreHz == 433e6; }));
+        CHECK(fresh(ring, buf, 4000) && allNear(buf, 0.25f, -0.5f, 1e-6f));
+        // the sender changes its sample rate: the stream is opened again at the new rate
+        b.rate = 48000;
+        CHECK(eventually([&] { return iqStreamState(addr, st) && st.rateHz == 48000 && std::fabs(src->sampleRate() - 48000) < 0.5; }));
+        CHECK(fresh(ring, buf, 4000) && allNear(buf, 0.25f, -0.5f, 1e-6f));
+        src->stop();
+        CHECK(!iqStreamState(addr, st));
+        CHECK(probeNetRadio(nr, 500, e2));   // the port is free again
+    }
+    a.stop(); b.stop();
+    // the port belongs to another program
+    {
+        const sock_t held = udpBound(port);
+        CHECK(held != kBadSock);
+        auto src = makeNativeSource(d);
+        IqRing ring(1u << 18);
+        err.clear();
+        CHECK(!src->start(t, ring, err) && err.find("cannot listen") != std::string::npos);
+        sockClose(held);
+    }
+    // not an address
+    {
+        DeviceInfo x = d;
+        x.nativeArgs = "udp:nowhere:5";
+        auto src = makeNativeSource(x);
+        IqRing ring(1u << 18);
+        err.clear();
+        CHECK(!src->start(t, ring, err) && err.find("bad address") != std::string::npos);
+    }
+}
+
 int main() {
 #ifndef _WIN32
     signal(SIGPIPE, SIG_IGN);
@@ -291,8 +464,8 @@ int main() {
         srv.rate = 250000;
         CHECK(eventually([&] { return iqStreamState(srv.addr(), st) && st.rateHz == 250000; }));
         CHECK(std::fabs(e.radioRate() - 200000) < 0.5);   // not yet: the app sees the state and retunes
-        e.retune(t);
-        CHECK(e.running() && std::fabs(e.radioRate() - 250000) < 0.5);
+        // (the app retunes every frame until the rates agree: the stream says its new rate a moment before the source has it)
+        CHECK(eventually([&] { e.retune(t); return e.running() && std::fabs(e.radioRate() - 250000) < 0.5; }, 2000));
         CHECK(iqStreamState(srv.addr(), st) && st.rateHz == 250000);
         e.stop();
         srv.rate = 200000;
@@ -342,6 +515,8 @@ int main() {
         err.clear();
         CHECK(!src->start(t, ring, err) && err.find("bad address") != std::string::npos);
     }
+
+    udpTests();
 
     if (fails) { fprintf(stderr, "iqstream: %d FAILED\n", fails); return 1; }
     printf("iqstream OK\n");

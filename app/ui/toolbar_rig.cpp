@@ -147,14 +147,14 @@ void netRadioWindow(App& a) {
     if (!ImGui::Begin(trw("Network radios"), &a.netAddOpen, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_AlwaysAutoResize)) { ImGui::End(); return; }
     const bool busy = a.netAddProbe != nullptr;
     ImGui::BeginDisabled(busy);
-    static const char* kTypes[] = {"PlutoSDR (by IP)", "rtl_tcp", "SoapyRemote", "SpyServer", "Hermes Lite 2", "Red Pitaya", "SDR++ server", "SDRplay nRSP-ST (SDRconnect)", "KiwiSDR / Web-888 / UberSDR", "SoapySDR (device string)", "TCI (network)", "Web SDR: OpenWebRX", "IQ stream"};
+    static const char* kTypes[] = {"PlutoSDR (by IP)", "rtl_tcp", "SoapyRemote", "SpyServer", "Hermes Lite 2", "Red Pitaya", "SDR++ server", "SDRplay nRSP-ST (SDRconnect)", "KiwiSDR / Web-888 / UberSDR", "SoapySDR (device string)", "TCI (network)", "Web SDR: OpenWebRX", "IQ stream", "IQ stream (UDP)"};
     ImGui::SetNextItemWidth(200 * gUi);
     if (ImGui::Combo("Type", &a.netAddType, kTypes, IM_ARRAYSIZE(kTypes))) {
         const auto t = (NetRadio::Type)a.netAddType;
         a.netAddPort = netRadioDefaultPort(t);
         const std::string h = a.netAddHost;
         const bool found = std::any_of(a.netFound.begin(), a.netFound.end(), [&](const FoundNetRadio& f) { return f.host == h; });
-        if (h.empty() || h == netRadioDefaultHost(NetRadio::Pluto) || found) snprintf(a.netAddHost, sizeof a.netAddHost, "%s", netRadioDefaultHost(t));
+        if (h.empty() || h == netRadioDefaultHost(NetRadio::Pluto) || h == netRadioDefaultHost(NetRadio::IqStreamUdp) || found) snprintf(a.netAddHost, sizeof a.netAddHost, "%s", netRadioDefaultHost(t));
         a.netAddErr.clear();
         if (netTypeSearches(t)) { a.netAddHost[0] = 0; startNetDiscovery(a); }   // its address comes from the answers
     }
@@ -167,7 +167,7 @@ void netRadioWindow(App& a) {
                                      "driver=uhd,addr=10.0.0.55 or driver=remote,remote=tcp://host:55132. Connect adds it to the Radio list."));
     } else {
     ImGui::SetNextItemWidth(200 * gUi);
-    ImGui::InputTextWithHint(tr("Address"), a.netAddType == NetRadio::Pluto ? "192.168.2.1" : netTypeSearches(a.netAddType) ? "192.168.1.20" : "192.168.1.20 or raspberrypi.local", a.netAddHost, sizeof a.netAddHost);
+    ImGui::InputTextWithHint(tr("Address"), a.netAddType == NetRadio::Pluto ? "192.168.2.1" : a.netAddType == NetRadio::IqStreamUdp ? "0.0.0.0" : netTypeSearches(a.netAddType) ? "192.168.1.20" : "192.168.1.20 or raspberrypi.local", a.netAddHost, sizeof a.netAddHost);
     if (netTypeSearches(a.netAddType)) netRadioSearchUi(a);
     ImGui::SetNextItemWidth(120 * gUi);
     ImGui::InputInt(tr("Port"), &a.netAddPort, 0, 0);
@@ -192,6 +192,15 @@ void netRadioWindow(App& a) {
         ImGui::PushTextWrapPos(400 * gUi);
         ImGui::TextDisabled("%s", tr("An OpenWebRX web SDR on the internet or your network (port 8073). OnAir takes the server's demodulated 12 kHz audio for the channel you tune (USB, LSB, AM or narrow FM, set under Radio settings), "
                                      "so it suits narrow modes such as FT8, WSPR, RTTY or SSTV, not wide ones. No password is used. Leave when you are done: servers have few user slots."));
+        ImGui::PopTextWrapPos();
+    }
+    if (a.netAddType == NetRadio::IqStream || a.netAddType == NetRadio::IqStreamUdp) {
+        ImGui::PushTextWrapPos(400 * gUi);
+        ImGui::TextDisabled("%s", tr(a.netAddType == NetRadio::IqStream
+            ? "The samples another program serves on a TCP port, each packet with a header that says the frequency and the sample rate. Type the address and "
+              "the port of that program. Receive only: the frequency is tuned in the program that sends, and OnAir follows it."
+            : "The same stream as UDP datagrams sent to this computer. Address: 0.0.0.0 listens on every network interface (or type one address of this "
+              "computer, or a multicast group); Port: the port the sender sends to. Receive only: the frequency is tuned in the program that sends."));
         ImGui::PopTextWrapPos();
     }
     if (a.netAddType == NetRadio::KiwiSdr) {
