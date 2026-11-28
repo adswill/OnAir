@@ -54,6 +54,7 @@ public:
 
 private:
     void sample(std::complex<float> y);
+    double extraK(int c) const;
     void candidate(int64_t idx, double z, double a, double b, int ch);
     void emit();
     void decide(double now);

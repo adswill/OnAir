@@ -98,14 +98,17 @@ void IqDetector::sample(std::complex<float> v) {
         int bc = 0;
         for (int c = 0; c < 3; c++) {
             const double b = pw_[(size_t)((i + sp_[c]) & (kRing - 1))];
-            // the channel the beacon is on keeps the plain threshold; the others need a little more (fewer false pairs)
-            const double extra = (channel == Channel::None ? (c ? 3.0 : 0.0) : ((c == 0) == (channel == Channel::X) ? 0.0 : 3.0));
-            const double z = (a + b) / noise_ - extra;
+            const double z = (a + b) / noise_ - extraK(c);
             if (z > best) { best = z; bb = b; bc = c; }
         }
         if (best >= identK) candidate(i, best, a / noise_, bb / noise_, bc);
     }
     if (m >= nextTick_) { nextTick_ += tickN_; tick(); }
+}
+
+// the channel the beacon is on keeps the plain threshold; the others need a little more (fewer false pairs)
+double IqDetector::extraK(int c) const {
+    return channel == Channel::None ? (c ? 3.0 : 0.0) : ((c == 0) == (channel == Channel::X) ? 0.0 : 3.0);
 }
 
 void IqDetector::candidate(int64_t idx, double z, double a, double b, int ch) {
@@ -133,17 +136,22 @@ void IqDetector::emit() {
     // the strongest within 40 us
     const double lo = std::min(pA_, pB_), hi = std::max(pA_, pB_);
     if (lo < minK || lo < minRatio * hi) return;
-    const int s = sp_[pCh_];
-    auto Z = [&](int64_t k) {
-        const double r = std::sqrt((double)pw_[(size_t)(k & (kRing - 1))]) + std::sqrt((double)pw_[(size_t)((k + s) & (kRing - 1))]);
-        return 0.5 * r * r / noise_;
+    // amplitude statistic of the pair starting at k on channel c, less the off-channel extra (as in sample())
+    const int64_t last = outCount_ - 1;
+    auto Z = [&](int64_t k, int c) {
+        const double r = std::sqrt((double)pw_[(size_t)(k & (kRing - 1))]) + std::sqrt((double)pw_[(size_t)((k + sp_[c]) & (kRing - 1))]);
+        return 0.5 * r * r / noise_ - extraK(c);
     };
-    const double z = Z(pIdx_);
-    double nb = 0;
-    for (int j = -1; j <= 1; j++) {
-        nb = std::max(nb, Z(pIdx_ - s + j));                                    // the earlier pulse with the one before it
-        if (pIdx_ + 2 * s + 1 < outCount_) nb = std::max(nb, Z(pIdx_ + s + j));   // the later pulse with the one after it (X only)
-    }
+    const double z = Z(pIdx_, pCh_);
+    // the candidates sharing one of its pulses, on every channel (those whose later pulse is not in yet are left out)
+    double nb = -1e9;
+    for (const int64_t P : {pIdx_, pIdx_ + sp_[pCh_]})
+        for (int c = 0; c < 3; c++)
+            for (const int64_t k0 : {P - sp_[c], P}) {
+                if (k0 == pIdx_ && c == pCh_) continue;
+                for (int j = -1; j <= 1; j++)
+                    if (k0 + j + sp_[c] <= last && last - (k0 + j) < kRing) nb = std::max(nb, Z(k0 + j, c));
+            }
     const double kEff = std::clamp(adaptFrac * std::exp(lmed_), pairK, std::max(pairK, adaptMaxK));
     nms_.push_back({t, z, pCh_, z >= kEff && z - nb >= marginK, false});
     decide(t);
