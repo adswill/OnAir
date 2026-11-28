@@ -217,7 +217,13 @@ struct RcLinkReceiver::Impl {
     int64_t dsmDoneFrom = -1, dsmDoneTo = -1;
     std::vector<std::pair<int64_t, int64_t>> dsmDone;   // the packets decoded lately: first chip after the SOP, end
     int64_t dsmNeed() const { return (int64_t)((24 + 128 + 19 * 64 + 96) * fs / 1e6); }
-    void dsmDrain(bool all) {
+    // Work bound. At most kDsmPend pieces wait (the oldest is dropped beyond that). Each feed block may run dsmBudget(n) searches, about two per
+    // millisecond of signal, and the rest wait for the next block; flush (stop) runs kDsmFlush and drops the rest. On noise the pieces queued faster
+    // than they drained, so stop() waited for all of them.
+    static constexpr size_t kDsmPend = 64;
+    static constexpr int kDsmFlush = 32;
+    int dsmBudget(size_t n) const { return std::max(4, (int)(2.0 * (double)n / fs * 1000.0)); }
+    void dsmDrain(bool all, int budget) {
         std::sort(dsmPend.begin(), dsmPend.end(), [](const Burst& a, const Burst& b) { return a.start < b.start; });
         size_t i = 0;
         for (; i < dsmPend.size(); i++) {
@@ -228,7 +234,9 @@ struct RcLinkReceiver::Impl {
             if (centre > 0) { const double ch = 2400e6 + std::round((centre + b0.freqHz - 2400e6) / 1e6) * 1e6 - centre; if (std::fabs(ch - b0.freqHz) > 50e3) fq.push_back(ch); }
             fq.push_back(b0.freqHz - 400e3);
             fq.push_back(b0.freqHz + 400e3);
+            if (budget < (int)fq.size()) break;   // this piece waits for the next block
             for (double f : fq) {
+                budget--;
                 Burst b = b0;
                 b.freqHz = f;
                 b.start = std::max(finder.begin(), b0.start - dsmNeed());
@@ -289,7 +297,10 @@ struct RcLinkReceiver::Impl {
 
     void onBurst(const Burst& b) {
         { std::lock_guard<std::mutex> g(m); tel.bursts++; if (tel.state == 0) tel.state = 1; }
-        if ((protocols & Dsm) && fs >= 4e6 && b.bwHz < 3.5e6) dsmPend.push_back(b);
+        if ((protocols & Dsm) && fs >= 4e6 && b.bwHz < 3.5e6) {
+            if (dsmPend.size() >= kDsmPend) dsmPend.erase(dsmPend.begin());
+            dsmPend.push_back(b);
+        }
         bool done = false;
         for (const FskDef& d : defs) {
             if (done) break;
@@ -415,7 +426,7 @@ void RcLinkReceiver::feed(const cf32* x, size_t n) {
     if (rebuild) { std::lock_guard<std::mutex> g(s.m); s.rebuild(); }
     if (s.fs <= 0) return;
     if (!s.defs.empty() || (s.protocols & Dsm)) s.finder.feed(x, n, [&](const Burst& b) { s.onBurst(b); });
-    if (!s.dsmPend.empty()) s.dsmDrain(false);
+    if (!s.dsmPend.empty()) s.dsmDrain(false, s.dsmBudget(n));
     for (LoraChain& c : s.chains) {
         c.normal->feed(x, n);
         s.drainLora(c, *c.normal);
@@ -431,7 +442,7 @@ void RcLinkReceiver::feed(const cf32* x, size_t n) {
 void RcLinkReceiver::flush() {
     Impl& s = *p_;
     if (!s.defs.empty() || (s.protocols & Dsm)) s.finder.flush([&](const Burst& b) { s.onBurst(b); });
-    if (!s.dsmPend.empty()) s.dsmDrain(true);
+    if (!s.dsmPend.empty()) { s.dsmDrain(true, Impl::kDsmFlush); s.dsmPend.clear(); }
     s.updatePreambles();
 }
 
