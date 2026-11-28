@@ -18,6 +18,8 @@
 extern "C" {
 #include <libavcodec/avcodec.h>
 #include <libavutil/imgutils.h>
+#include <libavutil/channel_layout.h>
+#include <cmath>
 }
 
 using namespace dect2;
@@ -154,6 +156,54 @@ int main(int argc, char** argv) {
         CHECK(avsPlusPoll(0), "the new libraries were not picked up: '%s'", avsPlusLibrary().message.c_str());
         AvsPlusDecoder d;
         CHECK(d.open(), "open after pickup: %s", d.error().c_str());
+    }
+
+    // ---- AC-3 from the same library under its own decoder name (a stock FFmpeg has "ac3"): header parse, PCM out as stereo S16
+    {
+        avsPlusSetLibraryDir(stock.string());
+        CHECK(addonDecoderAvailable("ac3"), "ac3 decoder not served by the stock library");
+        CHECK(!addonDecoderAvailable("no_such_decoder"), "a missing decoder name was served");
+        const AVCodec* enc = avcodec_find_encoder_by_name("ac3");
+        if (enc) {
+            AVCodecContext* e = avcodec_alloc_context3(enc);
+            e->sample_rate = 48000; e->bit_rate = 192000; e->sample_fmt = AV_SAMPLE_FMT_FLTP;
+            av_channel_layout_default(&e->ch_layout, 2);
+            e->time_base = AVRational{1, 48000};
+            CHECK(avcodec_open2(e, enc, nullptr) >= 0, "ac3 encoder open");
+            AVFrame* f = av_frame_alloc();
+            f->format = e->sample_fmt; f->nb_samples = e->frame_size; f->sample_rate = 48000;
+            av_channel_layout_copy(&f->ch_layout, &e->ch_layout);
+            av_frame_get_buffer(f, 0);
+            AVPacket* p = av_packet_alloc();
+            AddonAudioDecoder d;
+            CHECK(d.open("ac3"), "open ac3: %s", d.error().c_str());
+            int frames = 0; bool loud = false, rateOk = true; int64_t lastPts = INT64_MIN; bool ordered = true;
+            for (int i = 0; i < 12; i++) {
+                av_frame_make_writable(f);
+                for (int c = 0; c < 2; c++) for (int k = 0; k < f->nb_samples; k++) ((float*)f->data[c])[k] = 0.4f * sinf(0.05f * (float)(k + i * f->nb_samples) * (c + 1));
+                f->pts = (int64_t)i * f->nb_samples;
+                if (avcodec_send_frame(e, f) < 0) break;
+                while (avcodec_receive_packet(e, p) >= 0) {
+                    Ac3Header h;
+                    CHECK(parseAc3Header(p->data, (size_t)p->size, h) && h.sampleRate == 48000 && h.acmod == 2 && h.channels == 2 && !h.eac3, "ac3 header");
+                    CHECK(d.send(p->data, (size_t)p->size, 1000 + frames * 100), "send ac3: %s", d.error().c_str());
+                    av_packet_unref(p);
+                    AddonPcm pcm;
+                    while (d.receive(pcm)) {
+                        frames++;
+                        if (pcm.sampleRate != 48000 || pcm.channels != 2 || pcm.samples.size() != 1536 * 2) rateOk = false;
+                        for (int16_t v : pcm.samples) if (v > 2000 || v < -2000) loud = true;
+                        if (pcm.pts <= lastPts) ordered = false;
+                        lastPts = pcm.pts;
+                    }
+                }
+            }
+            CHECK(frames >= 8, "pcm frames out %d", frames);
+            CHECK(rateOk, "pcm rate / channels / length");
+            CHECK(loud, "decoded audio is silent");
+            CHECK(ordered, "pcm times not increasing");
+            av_packet_free(&p); av_frame_free(&f); avcodec_free_context(&e);
+        } else printf("stock FFmpeg has no ac3 encoder: AC-3 decode round trip skipped\n");
     }
 
     avsPlusSetLibraryDir("");
