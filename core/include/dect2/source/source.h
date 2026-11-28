@@ -193,6 +193,9 @@ struct DeviceInfo {
     // so a mode's tuneOffsetHz must not move the rig (#358: FT8 on an IC-7300 came out 20 kHz high)
     // An IQ stream (source_iqstream.cpp) too: its sender has the receiver, so OnAir cannot move it off the dial
     bool tunesAtDial() const { return kind == Audio || kind == Hamlib || (kind == Native && board == "iqstream"); }
+    // An IQ stream's gain only scales samples that somebody else's receiver took: it changes no noise floor, no overload and no
+    // intermodulation, so nothing that looks for the best gain (auto gain, Optimise gain) has anything to find there
+    bool gainIsDigital() const { return kind == Native && board == "iqstream"; }
     bool network = false;                  // reached over a network link, not USB (set where the name does not say "(network)": a Pluto found by mDNS)
     bool isNetwork() const { return network || name.find(" (network") != std::string::npos; }   // rtl_tcp, SpyServer, KiwiSDR, a Pluto by IP, ...
 };

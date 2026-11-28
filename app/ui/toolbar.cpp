@@ -247,12 +247,13 @@ static void toolbarGain(App& a, bool vertical, bool running, bool& retune) {
     if (!vertical) flowNext();
     autogainControl(a, vertical, running);
     static bool showManual = false;
-    if (a.agcOn) {
+    const bool autoOn = a.agcOn && !curDev.gainIsDigital();   // (an IQ stream has no auto gain: its slider stays in view)
+    if (autoOn) {
         if (!vertical) ImGui::SameLine(0, 6 * gUi);
         if (ImGui::SmallButton(showManual ? tr("Advanced: hide") : tr("Advanced"))) showManual = !showManual;
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Set the gain by hand. Touching a gain turns Auto off."));
     }
-    if (!a.agcOn || showManual) {
+    if (!autoOn || showManual) {
     if (generic) {
         // in the side panel the slider gets its own row (on the header's row it pushed AGC and Auto-tune past the panel edge)
         if (vertical) { const float w = panel::rowLabel(tr("Gain"), tr("The radio's overall gain")); ImGui::SetNextItemWidth(touch::on() ? -FLT_MIN : w); }

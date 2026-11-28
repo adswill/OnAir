@@ -352,6 +352,7 @@ int main() {
     const DeviceInfo d = devs[0];
     CHECK(d.kind == DeviceInfo::Native && d.board == "iqstream" && d.nativeArgs == srv.addr() && d.name == netRadioDeviceName(nr) && d.tunesAtDial());
     CHECK(d.gainMinDb == 0 && d.gainMaxDb == 140 && d.minFreqHz == 0);
+    CHECK(d.gainIsDigital() && !DeviceInfo().gainIsDigital());   // no auto gain on a stream
     IqStreamState st;
     CHECK(!iqStreamState(srv.addr(), st));   // not running yet
 
