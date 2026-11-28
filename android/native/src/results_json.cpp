@@ -674,7 +674,7 @@ void cdrResults(Out& o, const CdrTelemetry& t, int listen, std::string& extra) {
     o.card("Carrier error", fmt("%.0f Hz", t.cfoHz));
     if (t.tm > 0) o.card("Transmission mode", std::to_string(t.tm));
     if (t.innerKhz > 0 || t.outerKhz > 0) o.card("Digital part", fmt("%d .. %d kHz either side", t.innerKhz, t.outerKhz));
-    o.card("LDPC ok / bad", std::to_string(t.blocksOk) + " / " + std::to_string(t.blocksBad));
+    o.card("Blocks ok / bad", std::to_string(t.blocksOk) + " / " + std::to_string(t.blocksBad));   // the shared label: the phone shows it under the SNR (#639)
     if (!t.network.empty()) o.card("Network", t.network);
     if (!t.country.empty()) o.card("Country", t.country);
     int playing = 0;      // the same choice as CdrReceiver makes for -1: the first audio service
@@ -761,7 +761,7 @@ void tvCards(Out& o, const RxTelemetry& rx) {
             o.card("System information", fmt("%s, rate %s, interleaver %d (index %d)", map[d.mapping], rt[d.rate], d.interleaver, d.siIndex));
         else o.card("System information", d.header >= 0 ? "not decoded yet" : "-");
         if (d.netMbps > 0) o.card("Payload rate", fmt("%.2f Mbit/s", d.netMbps));
-        o.card("LDPC ok / bad", std::to_string(d.blocksOk) + " / " + std::to_string(d.blocksBad));
+        o.card("Blocks ok / bad", std::to_string(d.blocksOk) + " / " + std::to_string(d.blocksBad));   // the shared label: the phone shows it under the SNR (#639)
         o.card("TS packets", std::to_string(d.packets));
         if (d.frames) o.card("Frames without a usable header", fmt("%.0f %%", d.frameLossPct));
         if (d.cwDropped) o.card("Codewords dropped (phone too slow)", std::to_string(d.cwDropped));
