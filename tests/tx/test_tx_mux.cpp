@@ -113,6 +113,13 @@ static void encodeBudget() {   // #458: the bit rate split and the overflow chec
     int w, h; muxResolution(2, w, h); CHECK(w == 1280 && h == 720, "720p");
 }
 
+// #458: ATSC 1.0 (8-VSB) carries MPEG-2 video only; the other standards and codecs are not flagged
+static void atscCodecs() {
+    CHECK(!muxCodecNotCarried(true, 0), "ATSC 1.0 with MPEG-2 is carried");
+    CHECK(muxCodecNotCarried(true, 1) && muxCodecNotCarried(true, 2), "ATSC 1.0 flags H.264 and HEVC");
+    CHECK(!muxCodecNotCarried(false, 1) && !muxCodecNotCarried(false, 2), "other standards are not flagged");
+}
+
 static void differentResolutions() {
     DemoTsService a; a.name = "HD"; a.enc.res = 2; a.enc.videoKbps = 1500;
     DemoTsService b; b.name = "SD"; b.picture = 1; b.enc.res = 3; b.enc.audioKbps = 64;
@@ -126,6 +133,7 @@ static void differentResolutions() {
 
 int main() {
     encodeBudget();
+    atscCodecs();
     differentResolutions();
     // QPSK 0.4 carries about 5.4 Mbit/s: with the old fixed 20 Mbit/s padding the PCR ran at a fifth of the signal
     for (int k = 0; k < 3; k++) {

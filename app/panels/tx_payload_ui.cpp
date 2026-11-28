@@ -301,6 +301,35 @@ void analogNfmBox(TxUi& s, bool running) {
     if (s.analogVoice) audioSourceRow(s, running);
 }
 
+// Per-programme encoding (#458) is remembered per input: a video file or a camera. The test card and the generator have none.
+std::string svcSourceKey(const TxUi& s, int i) {
+    if (s.svcSrc[i] == 1) return s.svcFile[i][0] ? std::string("file:") + s.svcFile[i] : std::string();
+    if (s.svcSrc[i] == 2) return s.svcCam[i][0] ? std::string("cam:") + s.svcCam[i] : std::string();
+    return std::string();
+}
+
+std::string svcEncPrefKey(const std::string& src) {
+    uint64_t h = 1469598103934665603ull;   // FNV-1a: the same key on every run
+    for (unsigned char c : src) { h ^= c; h *= 1099511628211ull; }
+    char b[40];
+    snprintf(b, sizeof b, "tx.svcenc.%016llx", (unsigned long long)h);
+    return b;
+}
+
+// The settings this source had last time, or the defaults when it has none.
+void loadSvcEnc(TxUi& s, int i) {
+    int v[4] = {0, 0, 0, 0};
+    sscanf(plat::basePrefs().getS(svcEncPrefKey(s.svcEncFor[i]).c_str(), "").c_str(), "%d,%d,%d,%d", &v[0], &v[1], &v[2], &v[3]);
+    s.svcRes[i] = v[0]; s.svcCodec[i] = v[1]; s.svcVKbps[i] = v[2]; s.svcAKbps[i] = v[3];
+}
+
+void saveSvcEnc(const TxUi& s, int i) {
+    if (s.svcEncFor[i].empty()) return;
+    char b[64];
+    snprintf(b, sizeof b, "%d,%d,%d,%d", s.svcRes[i], s.svcCodec[i], s.svcVKbps[i], s.svcAKbps[i]);
+    plat::basePrefs().setS(svcEncPrefKey(s.svcEncFor[i]).c_str(), b);
+}
+
 void muxIdentity(TxUi& s) {
     typo::separatorText(tr("Multiplex"));
     ImGui::SetNextItemWidth(200 * gUi);
@@ -346,6 +375,9 @@ void muxIdentity(TxUi& s) {
             if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("* = it is sending to the transmitter now. Start it in Tools > Digital video generator with Output \"Transmitter\" and the same number. An empty service name takes the generator's own. Its mux rate is its share of the channel."));
         }
         if (s.svcSrc[i] != 3) {   // the encoder of this programme (#458); a generator programme is encoded by its generator
+            const std::string src = svcSourceKey(s, i);
+            if (src != s.svcEncFor[i]) { s.svcEncFor[i] = src; if (!src.empty()) loadSvcEnc(s, i); }
+            const int e0[4] = {s.svcRes[i], s.svcCodec[i], s.svcVKbps[i], s.svcAKbps[i]};
             static const char* resn[] = {"Default (640x360)", "1920x1080", "1280x720", "720x576", "720x480"};
             static const char* codn[] = {"MPEG-2", "H.264", "HEVC (H.265)"};
             snprintf(lb, sizeof lb, "%s %d", tr("Resolution"), i + 1);
@@ -366,6 +398,10 @@ void muxIdentity(TxUi& s) {
                 }
                 ImGui::EndCombo();
             }
+            if (dect2::muxCodecNotCarried(s.modeId == "atsc", s.svcCodec[i])) {
+                ImGui::SameLine();
+                ImGui::TextColored(pal::warnAmber(), "%s", tr("ATSC 1.0 receivers only play MPEG-2 video"));
+            }
             snprintf(lb, sizeof lb, "%s %d", tr("Video bit rate"), i + 1);
             const char* vm[] = {tr("Default (1200 kbit/s)"), tr("Auto (share of the channel)"), tr("Custom")};
             int mode = s.svcVKbps[i] < 0 ? 1 : s.svcVKbps[i] > 0 ? 2 : 0;
@@ -385,6 +421,8 @@ void muxIdentity(TxUi& s) {
             ImGui::SetNextItemWidth(100 * gUi);
             if (ImGui::InputInt(lb, &s.svcAKbps[i], 16, 64)) s.svcAKbps[i] = s.svcAKbps[i] <= 0 ? 0 : dect2::muxAudioKbps(s.svcAKbps[i]);
             if (s.svcAKbps[i] == 0) { ImGui::SameLine(); ImGui::TextDisabled("%s", tr("0 = default (128)")); }
+            if (s.modeId == "atsc") ImGui::TextDisabled("%s", tr("The sound is MP2; ATSC receivers may expect AC-3."));
+            if (e0[0] != s.svcRes[i] || e0[1] != s.svcCodec[i] || e0[2] != s.svcVKbps[i] || e0[3] != s.svcAKbps[i]) saveSvcEnc(s, i);
         }
         if (s.svcSrc[i] == 1) {
             snprintf(lb, sizeof lb, "%s %d", tr("Video file"), i + 1);

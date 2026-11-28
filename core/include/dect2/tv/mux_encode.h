@@ -63,4 +63,7 @@ inline MuxBudget muxBudget(double netBps, const std::vector<MuxEncode>& p) {
     return b;
 }
 
+// A video codec the standard cannot carry (#458): ATSC 1.0 (8-VSB) carries MPEG-2 video only. The UI warns; it never refuses or changes the choice.
+inline bool muxCodecNotCarried(bool atsc1, int codec) { return atsc1 && codec != 0; }
+
 } // namespace dect2
