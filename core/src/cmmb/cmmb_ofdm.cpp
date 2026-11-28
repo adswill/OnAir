@@ -468,7 +468,10 @@ void deRotateSlot(FrontEndState& st, int slotStart, size_t len, double cfoHz) {
     const cf32 step((float)std::cos(dw), (float)std::sin(dw));
     const double ph0 = -2.0 * kPi * cfoHz * (double)st.base / kChannelRate;
     cf32 rot((float)std::cos(ph0), (float)std::sin(ph0));
-    for (size_t j = (size_t)slotStart; j < need; j++) {
+    // the buffer holds the slot but not always the 4096 samples after it: read only what is there
+    // (the rest of st.rot stays zero), or the loop reads past the end of the heap block
+    const size_t stop = std::min(need, st.buf.size());
+    for (size_t j = (size_t)slotStart; j < stop; j++) {
         st.rot[j] = mul(st.buf[j], rot);
         rot = mul(rot, step);
         if ((j & 1023) == 1023) rot /= std::abs(rot);
