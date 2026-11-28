@@ -1369,15 +1369,36 @@ static void testInstancesAndTransmitter(const fs::path& dir, const fs::path& pic
 // ---- 8b. the generator's sound for the analog transmitter (#545) ----
 // The analog TV sound carrier opens "generator:N" as its sound file: it must hear what the generator encodes (here a 440 Hz WAV, encoded at
 // 44.1 kHz so the resampler to the transmitter's 48 kHz is in the way), not the 1 kHz tone it fell back to before.
-static double toneLevel(const std::vector<float>& st, size_t from, double hz) {   // amplitude of hz in the left channel, 48 kHz
+static double toneLevel(const std::vector<float>& st, size_t from, double hz, size_t count = 0) {   // amplitude of hz in the left channel, 48 kHz
     double re = 0, im = 0;
-    const size_t n = st.size() / 2 - from;
+    const size_t n = count ? count : st.size() / 2 - from;
     for (size_t i = 0; i < n; i++) {
         const double ph = 2 * M_PI * hz * (double)i / 48000.0;
         re += st[2 * (from + i)] * std::cos(ph);
         im -= st[2 * (from + i)] * std::sin(ph);
     }
     return n ? 2 * std::sqrt(re * re + im * im) / (double)n : 0;
+}
+// The 440 Hz and 1 kHz amplitudes per 100 ms window (whole cycles of both, so they do not leak into each other), over the windows with no
+// gap of silence; the median over them, so one skip in the stream costs one window and not the level.
+static void windowedLevels(const std::vector<float>& st, double& a440, double& a1k, size_t& windows) {
+    const size_t W = 4800;
+    std::vector<double> l440, l1k;
+    for (size_t from = 0; from + W <= st.size() / 2; from += W) {
+        size_t run = 0, longest = 0;
+        for (size_t i = 0; i < W; i++) { run = st[2 * (from + i)] == 0.f ? run + 1 : 0; longest = std::max(longest, run); }
+        if (longest >= 96) continue;   // 2 ms of exact silence is a gap (a tone's own zero crossings are one sample long)
+        l440.push_back(toneLevel(st, from, 440, W));
+        l1k.push_back(toneLevel(st, from, 1000, W));
+    }
+    windows = l440.size();
+    auto median = [](std::vector<double> v) {
+        if (v.empty()) return 0.0;
+        std::nth_element(v.begin(), v.begin() + (std::ptrdiff_t)(v.size() / 2), v.end());
+        return v[v.size() / 2];
+    };
+    a440 = median(l440);
+    a1k = median(l1k);
 }
 
 static void testGeneratorSound(const fs::path& dir, const fs::path& pic) {
@@ -1397,24 +1418,31 @@ static void testGeneratorSound(const fs::path& dir, const fs::path& pic) {
     std::vector<float> got, blk(2 * 960);
     in.read(blk.data(), 960);
     CHECK(std::all_of(blk.begin(), blk.end(), [](float v) { return v == 0.f; }), "silence while the generator is not running");
+    // The generator is live (paced by the clock). On a slow runner it makes sound slower than real time, and AudioIn runs dry between
+    // its blocks, which reads as silence. So the test does not measure a wall-clock span: it reads until two seconds of blocks carry
+    // sound (the timeout is long; a slow runner just takes longer), then measures the windows of that sound that have no gap.
     VideoGenerator g;
     CHECK(g.start(c, err), "start: %s", err.c_str());
     const auto t0 = std::chrono::steady_clock::now();
     auto next = t0;
-    while (std::chrono::steady_clock::now() - t0 < std::chrono::milliseconds(3000)) {   // the transmitter reads at its own clock, 20 ms a block
-        next += std::chrono::milliseconds(20);
+    size_t sounding = 0;
+    while (sounding < 2 * 48000 && std::chrono::steady_clock::now() - t0 < std::chrono::seconds(60)) {
+        next += std::chrono::milliseconds(20);   // the transmitter reads at its own clock, 20 ms a block
         std::this_thread::sleep_until(next);
         in.read(blk.data(), 960);
         got.insert(got.end(), blk.begin(), blk.end());
+        if (std::any_of(blk.begin(), blk.end(), [](float v) { return v != 0.f; })) sounding += 960;
         while (generatorQueued(3) > 0) { uint8_t pk[188]; generatorPop(3, pk); }   // the TS goes nowhere here
     }
     g.stop();
     in.stop();
     CHECK(!generatorHasAudioSink(3), "stop() removes the sound sink");
-    const size_t from = got.size() / 2 > 48000 ? got.size() / 2 - 48000 : 0;   // the last second
-    const double a440 = toneLevel(got, from, 440), a1k = toneLevel(got, from, 1000);
-    std::printf("generator sound: 440 Hz at %.3f, 1 kHz at %.4f (%zu frames read)\n", a440, a1k, got.size() / 2);
-    CHECK(a440 > 0.1 && a1k < a440 * 0.05, "the transmitter hears the generator's 440 Hz (%.3f), not a 1 kHz tone (%.4f)", a440, a1k);
+    CHECK(sounding >= 2 * 48000, "the generator made two seconds of sound (%zu frames)", sounding);
+    double a440 = 0, a1k = 0;
+    size_t windows = 0;
+    windowedLevels(got, a440, a1k, windows);
+    std::printf("generator sound: 440 Hz at %.3f, 1 kHz at %.4f (%zu gap-free windows, %zu frames read)\n", a440, a1k, windows, got.size() / 2);
+    CHECK(windows >= 5 && a440 > 0.1 && a1k < a440 * 0.05, "the transmitter hears the generator's 440 Hz (%.3f), not a 1 kHz tone (%.4f)", a440, a1k);
 }
 
 // ---- 9. several generators in one multiplex (#492) ----
