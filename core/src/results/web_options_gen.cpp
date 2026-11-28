@@ -31,6 +31,7 @@
 #include "dect2/dvbc2/dvbc2_rx.h"
 #include "dect2/dvbs/dvbs_rx.h"
 #include "dect2/dvbsh/dvbsh_engine.h"
+#include "dect2/dvbsh/dvbsh_rx.h"
 #include "dect2/edacs/edacs_rx.h"
 #include "dect2/elektro/elektro_rx.h"
 #include "dect2/espnow/espnow_rx.h"
@@ -1380,6 +1381,13 @@ static bool set_900(Engine& e, const std::string& n, double v) {
     if (n == "setAnalysisInterval") { call(r, &Rx<decltype(r)>::setAnalysisInterval, v); return true; }
     return false;
 }
+static const char kOpt_902[] = R"JSON([{"n":"setLowPriority","k":"bool","l":"Low Priority","h":"hierarchical modulation: decode the LP stream","t":"s"},{"n":"setMaxInterleaverBytes","k":"int","l":"Max Interleaver Bytes","h":"default 768 MB","t":"s"}])JSON";
+static bool set_902(Engine& e, const std::string& n, double v) {
+    auto& r = e.cmmb();
+    if (n == "setLowPriority") { call(r, &Rx<decltype(r)>::setLowPriority, v); return true; }
+    if (n == "setMaxInterleaverBytes") { call(r, &Rx<decltype(r)>::setMaxInterleaverBytes, v); return true; }
+    return false;
+}
 struct OptEntry { int standard; const char* schema; bool (*set)(Engine&, const std::string&, double); };
 const OptEntry kOpt[] = {
     {7, kOpt_7, set_7},
@@ -1564,6 +1572,7 @@ const OptEntry kOpt[] = {
     {897, kOpt_897, set_897},
     {899, kOpt_899, set_899},
     {900, kOpt_900, set_900},
+    {902, kOpt_902, set_902},
 };
 } // namespace
 

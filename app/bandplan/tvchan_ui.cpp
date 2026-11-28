@@ -22,6 +22,7 @@ namespace {
 // the standards of the mode on screen
 unsigned stdMaskOf(const App& a) {
     if (a.family == 7) return tp::Dtmb;
+    if (a.family == 901) return tp::Dtmb;   // CMMB: the service uses the same channel plan as DTMB
     if (a.family == 8) return tp::Analog;
     if (a.family == 468) return tp::DvbC;
     if (a.isdbtMode) return tp::IsdbT;

@@ -59,6 +59,7 @@ namespace {
 // the names the plans use for the standard the TV mode decodes
 std::vector<std::string> tvModes(const App& a) {
     if (a.family == 7) return {"DTMB"};
+    if (a.family == 901) return {"CMMB", "DTMB"};   // CMMB: the same channel plan as DTMB
     if (a.isdbtMode) return {"ISDB-T"};
     if (a.atsc3Mode) return {"ATSC 3.0"};
     if (a.atscMode) return {"ATSC"};

@@ -203,6 +203,9 @@ void Engine::configureTvReceivers(const DeviceInfo& dev, const TuneSettings& tun
     rxDtmb_.configure(rate_, chanBw);
     rxDtmb_.setPacketCallback([this](const uint8_t* pk, size_t n, double secs) { onTsPackets(pk, n, secs); });   // runs on the receiver thread
     rxDtmb_.setLogCallback([this](const std::string& s) { rxLog(s); });
+    rxCmmb_.configure(rate_, chanBw);
+    rxCmmb_.setPacketCallback([this](const uint8_t* pk, size_t n, double secs) { onTsPackets(pk, n, secs); });   // runs on the receiver thread
+    rxCmmb_.setLogCallback([this](const std::string& s) { rxLog(s); });
     rxAtv_.configure(rate_);
     rxAtv_.setLogCallback([this](const std::string& s) { rxLog(s); });
     rxDmr_.configure(rate_);

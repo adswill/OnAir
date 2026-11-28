@@ -1,0 +1,53 @@
+# CMMB (China Mobile Multimedia Broadcasting, GY/T 220.1-2006): the broadcast channels of the Chinese mobile TV service.
+# The service rides on the same channel plan as DTMB (GB 4943 / GY/T 106, the DS raster of 8 MHz channels), so the numbers and
+# the frequencies are the DTMB ones; the standard itself fixes the channel (8 MHz) and the physical layer, not the frequencies.
+# freq_mhz|name|bandwidth_khz|notes[|mode|region|category]   @mode / @region / @category / @source set the defaults for the lines below
+@mode cmmb
+@region CN
+@category broadcast
+@source GB 4943 / GY/T 106 channel plan (the DS raster of 8 MHz channels, the same plan as DTMB); the physical layer is GY/T 220.1-2006
+474|CMMB channel DS-13|8000|8 MHz channels, DS-13 to DS-24 (470-566 MHz)
+482|CMMB channel DS-14|8000|8 MHz channels, DS-13 to DS-24 (470-566 MHz)
+490|CMMB channel DS-15|8000|8 MHz channels, DS-13 to DS-24 (470-566 MHz)
+498|CMMB channel DS-16|8000|8 MHz channels, DS-13 to DS-24 (470-566 MHz)
+506|CMMB channel DS-17|8000|8 MHz channels, DS-13 to DS-24 (470-566 MHz)
+514|CMMB channel DS-18|8000|8 MHz channels, DS-13 to DS-24 (470-566 MHz)
+522|CMMB channel DS-19|8000|8 MHz channels, DS-13 to DS-24 (470-566 MHz)
+530|CMMB channel DS-20|8000|8 MHz channels, DS-13 to DS-24 (470-566 MHz)
+538|CMMB channel DS-21|8000|8 MHz channels, DS-13 to DS-24 (470-566 MHz)
+546|CMMB channel DS-22|8000|8 MHz channels, DS-13 to DS-24 (470-566 MHz)
+554|CMMB channel DS-23|8000|8 MHz channels, DS-13 to DS-24 (470-566 MHz)
+562|CMMB channel DS-24|8000|8 MHz channels, DS-13 to DS-24 (470-566 MHz)
+610|CMMB channel DS-25|8000|8 MHz channels, DS-25 to DS-57 (606-870 MHz); the top ones were cleared for mobile in places
+618|CMMB channel DS-26|8000|8 MHz channels, DS-25 to DS-57 (606-870 MHz); the top ones were cleared for mobile in places
+626|CMMB channel DS-27|8000|8 MHz channels, DS-25 to DS-57 (606-870 MHz); the top ones were cleared for mobile in places
+634|CMMB channel DS-28|8000|8 MHz channels, DS-25 to DS-57 (606-870 MHz); the top ones were cleared for mobile in places
+642|CMMB channel DS-29|8000|8 MHz channels, DS-25 to DS-57 (606-870 MHz); the top ones were cleared for mobile in places
+650|CMMB channel DS-30|8000|8 MHz channels, DS-25 to DS-57 (606-870 MHz); the top ones were cleared for mobile in places
+658|CMMB channel DS-31|8000|8 MHz channels, DS-25 to DS-57 (606-870 MHz); the top ones were cleared for mobile in places
+666|CMMB channel DS-32|8000|8 MHz channels, DS-25 to DS-57 (606-870 MHz); the top ones were cleared for mobile in places
+674|CMMB channel DS-33|8000|8 MHz channels, DS-25 to DS-57 (606-870 MHz); the top ones were cleared for mobile in places
+682|CMMB channel DS-34|8000|8 MHz channels, DS-25 to DS-57 (606-870 MHz); the top ones were cleared for mobile in places
+690|CMMB channel DS-35|8000|8 MHz channels, DS-25 to DS-57 (606-870 MHz); the top ones were cleared for mobile in places
+698|CMMB channel DS-36|8000|8 MHz channels, DS-25 to DS-57 (606-870 MHz); the top ones were cleared for mobile in places
+706|CMMB channel DS-37|8000|8 MHz channels, DS-25 to DS-57 (606-870 MHz); the top ones were cleared for mobile in places
+714|CMMB channel DS-38|8000|8 MHz channels, DS-25 to DS-57 (606-870 MHz); the top ones were cleared for mobile in places
+722|CMMB channel DS-39|8000|8 MHz channels, DS-25 to DS-57 (606-870 MHz); the top ones were cleared for mobile in places
+730|CMMB channel DS-40|8000|8 MHz channels, DS-25 to DS-57 (606-870 MHz); the top ones were cleared for mobile in places
+738|CMMB channel DS-41|8000|8 MHz channels, DS-25 to DS-57 (606-870 MHz); the top ones were cleared for mobile in places
+746|CMMB channel DS-42|8000|8 MHz channels, DS-25 to DS-57 (606-870 MHz); the top ones were cleared for mobile in places
+754|CMMB channel DS-43|8000|8 MHz channels, DS-25 to DS-57 (606-870 MHz); the top ones were cleared for mobile in places
+762|CMMB channel DS-44|8000|8 MHz channels, DS-25 to DS-57 (606-870 MHz); the top ones were cleared for mobile in places
+770|CMMB channel DS-45|8000|8 MHz channels, DS-25 to DS-57 (606-870 MHz); the top ones were cleared for mobile in places
+778|CMMB channel DS-46|8000|8 MHz channels, DS-25 to DS-57 (606-870 MHz); the top ones were cleared for mobile in places
+786|CMMB channel DS-47|8000|8 MHz channels, DS-25 to DS-57 (606-870 MHz); the top ones were cleared for mobile in places
+794|CMMB channel DS-48|8000|8 MHz channels, DS-25 to DS-57 (606-870 MHz); the top ones were cleared for mobile in places
+802|CMMB channel DS-49|8000|8 MHz channels, DS-25 to DS-57 (606-870 MHz); the top ones were cleared for mobile in places
+810|CMMB channel DS-50|8000|8 MHz channels, DS-25 to DS-57 (606-870 MHz); the top ones were cleared for mobile in places
+818|CMMB channel DS-51|8000|8 MHz channels, DS-25 to DS-57 (606-870 MHz); the top ones were cleared for mobile in places
+826|CMMB channel DS-52|8000|8 MHz channels, DS-25 to DS-57 (606-870 MHz); the top ones were cleared for mobile in places
+834|CMMB channel DS-53|8000|8 MHz channels, DS-25 to DS-57 (606-870 MHz); the top ones were cleared for mobile in places
+842|CMMB channel DS-54|8000|8 MHz channels, DS-25 to DS-57 (606-870 MHz); the top ones were cleared for mobile in places
+850|CMMB channel DS-55|8000|8 MHz channels, DS-25 to DS-57 (606-870 MHz); the top ones were cleared for mobile in places
+858|CMMB channel DS-56|8000|8 MHz channels, DS-25 to DS-57 (606-870 MHz); the top ones were cleared for mobile in places
+866|CMMB channel DS-57|8000|8 MHz channels, DS-25 to DS-57 (606-870 MHz); the top ones were cleared for mobile in places
