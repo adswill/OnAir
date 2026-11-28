@@ -723,6 +723,7 @@ static void viewMenu(App& a) {
         }
         if (ImGui::BeginMenu(tr("Time"))) { timeDisplayChoice(true); ImGui::EndMenu(); }
         if (ImGui::BeginMenu(tr("Language"))) { languageMenuItems(a); ImGui::EndMenu(); }
+        if (ImGui::MenuItem(tr("Images..."), nullptr, &a.galleryOpen)) savePrefs(a);   // the picture gallery (panels/gallery_ui.cpp); also Tools > Images
         if (ImGui::MenuItem(tr("Controls (keys and mouse) ..."), inputmap::shortcut(inputmap::Action::ControlsWin).c_str(), &inputmap::windowOpen())) {}
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("What the mouse wheel, keys and extra mouse buttons do on the spectrum and waterfall: zoom, tune, pan, step size, shortcuts"));
         ImGui::Separator();
