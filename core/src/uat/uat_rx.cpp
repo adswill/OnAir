@@ -7,6 +7,7 @@
 #include "dect2/uat/uat_proto.h"
 #include "dect2/uat/uat_track.h"
 #include <atomic>
+#include <fstream>
 #include <mutex>
 
 namespace dect2 {
@@ -24,6 +25,8 @@ struct UatReceiver::Impl {
     double lastGood = -1e9, lastActivity = -1e9;
     float snrEma = 0;
     bool snrInit = false;
+    std::mutex rawMu;
+    std::string rawPath;
 };
 
 UatReceiver::UatReceiver() : p_(std::make_unique<Impl>()) {
@@ -31,6 +34,13 @@ UatReceiver::UatReceiver() : p_(std::make_unique<Impl>()) {
     p->demod.setSink([p](UatRawFrame& raw) {
         UatDecoded dec;
         if (!uatDecodeFrame(raw, dec)) return;
+        {
+            std::lock_guard<std::mutex> rk(p->rawMu);
+            if (!p->rawPath.empty()) {
+                std::ofstream f(p->rawPath, std::ios::binary | std::ios::app);
+                if (f) f << uatRawLine(raw) << '\n';
+            }
+        }
         p->tracker.apply(dec, raw.levelDbfs, raw.timeSec);
         std::lock_guard<std::mutex> lk(p->mu);
         p->lastGood = raw.timeSec;
@@ -106,6 +116,7 @@ void UatReceiver::setLogCallback(std::function<void(const std::string&)> cb) {
 void UatReceiver::setReference(double la, double lo) { std::lock_guard<std::mutex> lk(p_->mu); p_->tracker.setReference(la, lo); }
 void UatReceiver::clearReference() { std::lock_guard<std::mutex> lk(p_->mu); p_->tracker.clearReference(); }
 void UatReceiver::setExpiry(double s) { std::lock_guard<std::mutex> lk(p_->mu); p_->tracker.setExpiry(s); }
+void UatReceiver::setRawLog(const std::string& path) { std::lock_guard<std::mutex> lk(p_->rawMu); p_->rawPath = path; }
 void UatReceiver::clearResults() { std::lock_guard<std::mutex> lk(p_->mu); p_->tracker.reset(); p_->seq++; }
 std::string UatReceiver::saveResults() const { std::lock_guard<std::mutex> lk(p_->mu); return p_->tracker.saveResults(); }
 bool UatReceiver::loadResults(const std::string& blob) {

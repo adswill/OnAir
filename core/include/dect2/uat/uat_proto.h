@@ -27,4 +27,8 @@ bool uatDecodeFrame(const UatRawFrame& raw, UatDecoded& out);
 
 std::string uatFisbProductName(uint16_t productId);
 
+// One frame as a line of the dump978 raw text format: "-<hex>;" for a downlink frame, "+<hex>;" for an uplink one, then "rs=N;" when
+// Reed-Solomon corrected N bytes. No newline.
+std::string uatRawLine(const UatRawFrame& raw);
+
 } // namespace dect2

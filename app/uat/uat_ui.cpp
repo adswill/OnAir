@@ -3,6 +3,8 @@
 
 // UAT (978 MHz): aircraft table, FIS-B weather text, message log.
 #include "../panels/photo_links_ui.h"
+#include "../adsb/adsb_map.h"
+#include "../state/recdir.h"
 #include "../ui/typography.h"
 #include "app.h"
 #include "dect2/uat/uat_rx.h"
@@ -10,6 +12,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <ctime>
 
 namespace {
 
@@ -17,10 +20,16 @@ struct State {
     bool loaded = false;
     double refLat = 39.0, refLon = -77.0;
     uint32_t sel = 0xFFFFFFFFu;
+    adsbmap::View map;
+    bool mapInit = false;
+    bool saveRaw = false;
+    std::string rawPath;
 };
 State S;
 
 bool live(const App& a) { return a.rx.standard == 84; }
+
+std::string rawFile();   // below: the raw messages file of today
 
 void loadState() {
     if (S.loaded) return;
@@ -28,6 +37,9 @@ void loadState() {
     plat::Prefs& d = plat::prefs();
     if (d.has("uatLat")) S.refLat = d.getD("uatLat", S.refLat);
     if (d.has("uatLon")) S.refLon = d.getD("uatLon", S.refLon);
+    S.saveRaw = d.getB("uatSaveRaw", false);
+    S.rawPath = rawFile();
+    S.map.lat = S.refLat; S.map.lon = S.refLon; S.map.zoom = 7;
 }
 
 void setRef(App& a, double la, double lo) {
@@ -40,6 +52,7 @@ void setRef(App& a, double la, double lo) {
 void tick(App& a) {
     loadState();
     if (live(a)) a.engine.uat().setReference(S.refLat, S.refLon);
+    a.engine.uat().setRawLog(S.saveRaw && live(a) ? S.rawPath : std::string());
 }
 
 void tuner(App& a, bool&) {
@@ -76,12 +89,68 @@ void aircraftTable(const dect2::UatTelemetry& t) {
     }
 }
 
+ImU32 overlayCol() { const unsigned c = adsbmap::overlayText(); return 0xFF000000u | ((c & 255) << 16) | (c & 0xFF00) | ((c >> 16) & 255); }
+
+// One text file per day in the recordings folder, one line per decoded frame (dump978 raw format).
+std::string rawFile() {
+    char b[48];
+    const std::time_t t = std::time(nullptr);
+    std::tm tm{};
+    localtime_r(&t, &tm);
+    strftime(b, sizeof b, "uat-raw-%Y-%m-%d.txt", &tm);
+    return recordingsSub("uat") + "/" + b;
+}
+
+void aircraftMap(const dect2::UatTelemetry& t) {
+    const ImVec2 size(ImGui::GetContentRegionAvail().x, std::max(120.f, ImGui::GetContentRegionAvail().y - 4 * gUi));
+    const ImVec2 p0 = ImGui::GetCursorScreenPos();
+    adsbmap::draw(S.map, size);
+    ImDrawList* dl = ImGui::GetWindowDrawList();
+    dl->PushClipRect(p0, ImVec2(p0.x + size.x, p0.y + size.y), true);
+    ImVec2 click;
+    const bool clicked = adsbmap::clickedAt(click);
+    float bestD = 14 * gUi;
+    int placed = 0;
+    for (const auto& ac : t.aircraft) {
+        if (!ac.hasPos) continue;
+        placed++;
+        const ImVec2 q = adsbmap::project(ac.lat, ac.lon);
+        const bool sel = S.sel == ac.icao;
+        const ImU32 col = adsbmap::acColour(adsbmap::AcSrc::Adsb, ac.ageSec);
+        if (ac.track.size() > 1) {
+            ImVec2 prev = adsbmap::project(ac.track[0].first, ac.track[0].second);
+            for (size_t i = 1; i < ac.track.size(); i++) { const ImVec2 p = adsbmap::project(ac.track[i].first, ac.track[i].second); dl->AddLine(prev, p, (col & 0x00FFFFFF) | 0x90000000, 1.5f); prev = p; }
+        }
+        const float r = (sel ? 13.f : 11.f) * gUi, ang = (ac.hasHeading ? ac.headingDeg : 0.f) * 3.14159265f / 180.f, ch = std::cos(ang), sh = std::sin(ang);
+        auto gv = [&](float x, float y) { return ImVec2(q.x + (x * ch - y * sh) * r, q.y + (x * sh + y * ch) * r); };
+        ImVec2 g[12] = { gv(0, -1), gv(0.08f, -0.2f), gv(1.15f, 0.05f), gv(1.15f, 0.18f), gv(0.08f, 0.08f), gv(0.07f, 0.55f),
+                         gv(-0.07f, 0.55f), gv(-0.08f, 0.08f), gv(-1.15f, 0.18f), gv(-1.15f, 0.05f), gv(-0.08f, -0.2f), gv(0, -1) };
+        dl->AddConcavePolyFilled(g, 12, col);
+        dl->AddPolyline(g, 12, overlayCol(), ImDrawFlags_Closed, sel ? 1.6f : 1.f);
+        char b[96];
+        if (ac.hasAlt) snprintf(b, sizeof b, "%s %s  %d ft", ac.callsign.empty() ? "" : ac.callsign.c_str(), ac.tisb ? "TIS-B" : "UAT", ac.altFt);
+        else snprintf(b, sizeof b, "%06X %s", ac.icao & 0xFFFFFF, ac.callsign.c_str());
+        if (adsbmap::labelsAt(S.map.zoom, sel)) dl->AddText(ImVec2(q.x + 9 * gUi, q.y - 7 * gUi), overlayCol(), b);
+        if (clicked) { const float dd = std::hypot(click.x - q.x, click.y - q.y); if (dd < bestD) { bestD = dd; S.sel = ac.icao; } }
+    }
+    dl->PopClipRect();
+    adsbmap::legend(size.x, "%d of %zu UAT aircraft placed", placed, t.aircraft.size());
+}
+
 void tab(App& a) {
     const dect2::UatTelemetry& t = a.rx.uat;
     if (!live(a)) { ImGui::TextDisabled("%s", a.engine.running() ? tr("starting") : tr("Start the receiver.")); }
     else if (t.aircraft.empty() && t.fisb.empty()) { ImGui::PushTextWrapPos(0); ImGui::TextDisabled("%s", tr("No UAT message yet. UAT is on 978 MHz and is used in the United States; aircraft and FIS-B ground stations appear here as they are heard.")); ImGui::PopTextWrapPos(); }
     // Its own tab bar: the items used to land in the main tab bar of the window (Overview, UAT, Receiver ...), where clicks did nothing
     if (!ImGui::BeginTabBar("uat_views")) return;
+    if (typo::beginTabItem(tr("Map"))) {
+        adsbmap::tileControls("never the position itself");
+        if (ImGui::Checkbox(tr("Save raw messages"), &S.saveRaw)) { S.rawPath = rawFile(); plat::prefs().setB("uatSaveRaw", S.saveRaw); }
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Append every decoded UAT frame, one line each (-hex; downlink, +hex; uplink, rs=N; for corrected bytes), to a file in the recordings folder, uat/uat-raw-<date>.txt."));
+        if (S.saveRaw) { ImGui::SameLine(); ImGui::TextDisabled("%s", rawFile().c_str()); }
+        aircraftMap(t);
+        ImGui::EndTabItem();
+    }
     if (typo::beginTabItem("Aircraft")) { aircraftTable(t); ImGui::EndTabItem(); }
     if (typo::beginTabItem("FIS-B")) {
         for (const auto& p : t.fisb) {
