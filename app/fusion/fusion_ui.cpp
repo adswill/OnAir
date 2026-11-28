@@ -36,6 +36,16 @@ void field(const char* label, const std::string& v) {
     else ImGui::Text("%s: %s", label, v.c_str());
 }
 
+// the whole-span bank makes a receiver per carrier: each opens its own decoder from the same plug-in
+std::function<std::unique_ptr<dect2::codec::SpeechCodec>()> codecFactory() {
+    return [] {
+        std::unique_ptr<dect2::codec::SpeechCodec> c;
+        // the notice was accepted when the first one loaded; called from the engine thread, so no UI state is touched
+        dect2::codec::loadSpeechCodecInDirs("ysf", appcodec::codecSearchPaths(), true, c);
+        return c;
+    };
+}
+
 void tick(App& a) {
     if (!a.engine.running()) { S.wasRunning = false; return; }
     dect2::FusionReceiver& r = a.engine.fusion();
@@ -44,6 +54,7 @@ void tick(App& a) {
         appcodec::speechCodecPoll("ysf", S.codec).status == dect2::codec::CodecStatus::Ready && S.codec) {
         r.setSpeechCodec(std::move(S.codec), std::string());
         S.codecGiven = true;
+        a.engine.setFusionCodecFactory(codecFactory());
     }
     if (!S.wasRunning || a.volume != S.pushedVol || a.muted != S.pushedMute) {
         r.setVolume(a.volume); r.setMuted(a.muted);
@@ -62,6 +73,7 @@ void codecBlock(App& a) {
         if (appcodec::speechCodecGate("ysf", S.codec)) {
             a.engine.fusion().setSpeechCodec(std::move(S.codec), std::string());
             S.codecGiven = true;
+            a.engine.setFusionCodecFactory(codecFactory());
         }
     }
     if (ImGui::TreeNode("Install helper##ysf")) { appcodec::codecInstallHelper("ysf"); ImGui::TreePop(); }

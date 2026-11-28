@@ -228,7 +228,7 @@ void ServerHost::codecTick(bool force) {
     // the two modes that take their decoder from the host rather than from the registry
     if (!tetraVoice_.hasCodec() && codec::pluginLoaded("tetra")) tetraVoice_.setCodec(codec::pluginVocoder("tetra"));
     if (!fusionCodec_ && codec::pluginLoaded("ysf")) {
-        if (auto c = codec::pluginVocoder("ysf")) { e_.fusion().setSpeechCodec(std::move(c)); fusionCodec_ = true; }
+        if (auto c = codec::pluginVocoder("ysf")) { e_.fusion().setSpeechCodec(std::move(c)); e_.setFusionCodecFactory([] { return codec::pluginVocoder("ysf"); }); fusionCodec_ = true; }
     }
 }
 
