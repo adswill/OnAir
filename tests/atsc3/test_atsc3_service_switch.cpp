@@ -72,7 +72,7 @@ int main(int argc, char** argv) {
         "<Service serviceId=\"1002\" majorChannelNo=\"7\" minorChannelNo=\"2\" serviceCategory=\"1\" shortServiceName=\"TWO\" sltSvcSeqNum=\"0\"><BroadcastSvcSignaling slsProtocol=\"1\" slsDestinationIpAddress=\"239.255.5.2\" slsDestinationUdpPort=\"3000\" slsSourceIpAddress=\"10.1.1.5\"/></Service></SLT>";
     std::vector<std::vector<uint8_t>> lls;
     sendUdp(lls, kLlsAddress, kLlsPort, makeLls(1, 0, 1, slt));
-    const auto s1 = serviceStream(dst1, vinit, vseg, ainit, aseg), s2 = serviceStream(dst2, vinit, vseg, ainit, aseg);
+    const auto s1 = serviceStream(dst1, vinit, vseg, ainit, aseg), s2 = serviceStream(dst2, ainit, aseg, vinit, vseg);   // the second service has other codecs on the same flows: a remux component must not be reused for it
     printf("  %zu + %zu IP packets for the two services\n", s1.size(), s2.size());
 
     Atsc3Receiver rx;

@@ -513,7 +513,9 @@ int Atsc3Receiver::componentId(const std::string& key) {
     std::lock_guard<std::mutex> lk(mu_);
     auto it = remuxIds_.find(key);
     if (it != remuxIds_.end()) return it->second;
-    const int id = (int)remuxIds_.size() + 1;
+    // never reused after a service change: the remux keeps its component for an id (its demuxer is open on that init segment), and the new
+    // service's init segment of other codecs on the same id was read by that demuxer mid-stream (#650)
+    const int id = ++lastRemuxId_;
     remuxIds_[key] = id;
     return id;
 }

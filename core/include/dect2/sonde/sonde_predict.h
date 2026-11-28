@@ -124,6 +124,13 @@ struct Drift {
 // changes with a time constant of windowS / 5; gpsSigmaM is the position noise (GPS plus the swing under the parachute).
 Drift kalmanDrift(const std::vector<Fix>& f, size_t i0, double windowS, double gpsSigmaM);
 
+// Least squares slope of east, north and height against time over the fixes of the newest windowS seconds (fixes before index i0 are
+// left out, so a descent window never reaches the burst). Climb / fall rate and drift from this are averaged over the window instead
+// of taken from two neighbouring fixes, which jump by more than the real rate when the sonde swings or the GPS height is noisy.
+// At least three fixes are used (older ones are added when the window holds fewer); not ok with fewer than three fixes.
+struct Rates { bool ok = false; double ve = 0, vn = 0, vz = 0; int n = 0; double spanS = 0; };
+Rates smoothedRates(const std::vector<Fix>& f, size_t i0, double windowS);
+
 }  // namespace sondepred
 
 struct SondePredictOpts {
@@ -142,6 +149,7 @@ struct SondePredictOpts {
     bool altEllipsoid = false;      // the sonde's heights are above the ellipsoid: the geoid height is added to the terrain's
     double defaultSeaLevelDescentMs = 5.0;
     double burstM = 30000;          // assumed burst while still climbing
+    double rateWindowS = 10;        // climb / fall rate and the last-resort drift are the least squares slope over this many seconds
     double descentTauS = 300;       // weight of the descent fit (shorter in the final approach)
 };
 
@@ -183,6 +191,8 @@ public:
     double lastT() const { return f_.empty() ? 0 : f_.back().t; }
     int rejected() const { return rejected_; }
     size_t burstIndex() const;      // highest fix
+    // climb / fall rate and drift averaged over windowS (falling: only the fixes after the burst)
+    sondepred::Rates smoothedRates(double windowS) const;
     bool descending() const;        // fell 150 m below the highest fix, still falling
     sondepred::LayerWinds ascentWinds(double layerM) const;
     sondepred::LayerWinds descentWinds(double layerM) const;
