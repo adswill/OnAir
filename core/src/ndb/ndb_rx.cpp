@@ -87,6 +87,9 @@ struct NdbReceiver::Impl {
     Smooth envLp[kTones];
     double peak = 0;
     cd carrierLp{0, 0}, fLp{0, 0}, fPrev{0, 0};
+    // coarse carrier frequency: the weak path pre-filters at +-1.5 kHz and tracks +-200 Hz, so a radio that is a kHz or two off the carrier (a tune error)
+    // is first brought to 0 Hz by the lag-1 phase of the unfiltered 8 kHz stream, taken only when a carrier dominates it
+    cd cfR{0, 0}, cfPrevZ{0, 0}; double cfP = 0, cfEst = 0, cfPh = 0; int cfN = 0;
     double fPh = 0, fEst = 0;
     double cmag = 0, carrPwr = 0;
     bool carrierOk() const { return !weak || carrPwr > kCarrierRatio * 0.0033 * pwr; }   // the carrier line must stand out of the noise in the 3 Hz estimate
@@ -136,6 +139,7 @@ struct NdbReceiver::Impl {
         for (int i = 0; i < kTones; i++) envLp[i].set(20, kFs);
         cSlow.set(20, kFs);
         for (int i = 0; i < 2; i++) { preI[i].lowpass(1500, kFs, 0.7071); preQ[i].lowpass(1500, kFs, 0.7071); }
+        cfR = 0; cfPrevZ = 0; cfP = 0; cfEst = 0; cfPh = 0; cfN = 0;
         peak = 0; carrierLp = 0; cmag = 0; carrPwr = 0; fLp = 0; fPrev = 0; fPh = 0; fEst = 0;
         for (auto& h : depthHist) h.clear();
         for (auto& h : foldHist) h.clear();
@@ -400,6 +404,21 @@ struct NdbReceiver::Impl {
     }
 
     void at8k(cd z) {
+        if (weak) {
+            const double lam = 1.0 - 1.0 / 4000;
+            cfR = cfR * lam + z * std::conj(cfPrevZ);
+            cfP = cfP * lam + std::norm(z);
+            cfPrevZ = z;
+            if (++cfN >= 800) {
+                cfN = 0;
+                if (cfP > 1e-18 && std::abs(cfR) > 0.06 * cfP) {
+                    const double f = std::max(-3000.0, std::min(3000.0, std::arg(cfR) * kFs / (2 * kPi)));
+                    cfEst = std::fabs(f - cfEst) > 100 ? f : cfEst + 0.5 * (f - cfEst);
+                }
+            }
+            cfPh = std::remainder(cfPh + 2 * kPi * cfEst / kFs, 2 * kPi);
+            z *= cd(std::cos(-cfPh), std::sin(-cfPh));
+        }
         if (weak) z = cd(preI[1].run(preI[0].run(z.real())), preQ[1].run(preQ[0].run(z.imag())));
         tNow += 1.0 / kFs;
         const double env = std::abs(z);
@@ -508,7 +527,7 @@ struct NdbReceiver::Impl {
         if (census) census->snapshot(t.census);
         const double level = 10.0 * std::log10(pwr + 1e-20);
         t.levelDb = (float)level;
-        t.cfoHz = cfo;
+        t.cfoHz = cfo + (weak ? cfEst : 0.0);
         t.snrDb = snr;
         t.depth = depth;
         t.wpm = (float)timing.wpm();
