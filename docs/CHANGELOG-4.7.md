@@ -92,4 +92,5 @@ Please read these before relying on a new feature.
 - **NAVTEX** in heavy noise: the error rate at the test's hardest level is above the test's own target (it has been since the test was added).
 - **GNSS**: acquisition of weak satellites in the multi-constellation test can pick a false peak.
 - **CP16** (#677): looped sending is fixed; text that does not show after a single short pass is still being looked at.
+- **ATSC 3.0**: each service change keeps two demuxer threads until the receiver stops; thousands of quick changes (a stress test) reach the macOS thread limit. Normal use is not affected.
 - **Tests**: some Windows tests have load-dependent timing flakes on the shared CI machines.
