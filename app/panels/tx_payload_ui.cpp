@@ -16,6 +16,7 @@
 #include "../ui/cjk_fonts.h"
 #include "dect2/tv/videogen.h"
 #include "dect2/tv/ts_udp_in.h"
+#include "dect2/tv/demo_ts.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -343,6 +344,47 @@ void muxIdentity(TxUi& s) {
             ImGui::SameLine();
             ImGui::TextDisabled("(?)");
             if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("* = it is sending to the transmitter now. Start it in Tools > Digital video generator with Output \"Transmitter\" and the same number. An empty service name takes the generator's own. Its mux rate is its share of the channel."));
+        }
+        if (s.svcSrc[i] != 3) {   // the encoder of this programme (#458); a generator programme is encoded by its generator
+            static const char* resn[] = {"Default (640x360)", "1920x1080", "1280x720", "720x576", "720x480"};
+            static const char* codn[] = {"MPEG-2", "H.264", "HEVC (H.265)"};
+            snprintf(lb, sizeof lb, "%s %d", tr("Resolution"), i + 1);
+            ImGui::SetNextItemWidth(160 * gUi);
+            if (ImGui::BeginCombo(lb, resn[std::max(0, std::min(4, s.svcRes[i]))])) {
+                for (int k = 0; k < 5; k++) if (ImGui::Selectable(resn[k], s.svcRes[i] == k)) s.svcRes[i] = k;
+                ImGui::EndCombo();
+            }
+            snprintf(lb, sizeof lb, "%s %d", tr("Video codec"), i + 1);
+            ImGui::SetNextItemWidth(160 * gUi);
+            if (ImGui::BeginCombo(lb, codn[std::max(0, std::min(2, s.svcCodec[i]))])) {
+                for (int k = 0; k < 3; k++) {
+                    const bool have = dect2::muxCodecAvailable(k);
+                    ImGui::BeginDisabled(!have);
+                    if (ImGui::Selectable(codn[k], s.svcCodec[i] == k)) s.svcCodec[i] = k;
+                    ImGui::EndDisabled();
+                    if (!have && ImGui::IsItemHovered(ImGuiHoverFlags_AllowWhenDisabled)) ImGui::SetTooltip("%s", tr("This build has no encoder for it. Patented codecs are not shipped with OnAir; a system FFmpeg that has one is used."));
+                }
+                ImGui::EndCombo();
+            }
+            snprintf(lb, sizeof lb, "%s %d", tr("Video bit rate"), i + 1);
+            const char* vm[] = {tr("Default (1200 kbit/s)"), tr("Auto (share of the channel)"), tr("Custom")};
+            int mode = s.svcVKbps[i] < 0 ? 1 : s.svcVKbps[i] > 0 ? 2 : 0;
+            ImGui::SetNextItemWidth(200 * gUi);
+            if (ImGui::BeginCombo(lb, vm[mode])) {
+                for (int k = 0; k < 3; k++) if (ImGui::Selectable(vm[k], mode == k)) s.svcVKbps[i] = k == 0 ? 0 : k == 1 ? -1 : (s.svcVKbps[i] > 0 ? s.svcVKbps[i] : 1200);
+                ImGui::EndCombo();
+            }
+            if (s.svcVKbps[i] > 0) {
+                ImGui::SameLine();
+                snprintf(lb, sizeof lb, "kbit/s##vk%d", i);
+                ImGui::SetNextItemWidth(100 * gUi);
+                ImGui::InputInt(lb, &s.svcVKbps[i], 100, 1000);
+                s.svcVKbps[i] = std::max(100, std::min(100000, s.svcVKbps[i]));
+            }
+            snprintf(lb, sizeof lb, "%s %d", tr("Audio bit rate (kbit/s)"), i + 1);
+            ImGui::SetNextItemWidth(100 * gUi);
+            if (ImGui::InputInt(lb, &s.svcAKbps[i], 16, 64)) s.svcAKbps[i] = s.svcAKbps[i] <= 0 ? 0 : dect2::muxAudioKbps(s.svcAKbps[i]);
+            if (s.svcAKbps[i] == 0) { ImGui::SameLine(); ImGui::TextDisabled("%s", tr("0 = default (128)")); }
         }
         if (s.svcSrc[i] == 1) {
             snprintf(lb, sizeof lb, "%s %d", tr("Video file"), i + 1);

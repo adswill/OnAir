@@ -756,6 +756,16 @@ std::unique_ptr<TxGenerator> makeTxGenerator(const TxModeSpec& m, const TxReques
     auto namedTs = [&](std::function<void(uint8_t*)> file, double br) {
         if (file) return file;
         if (auto gm = generatorMux(r, br > 1e6 ? br : 20e6)) return gm;
+        {   // #458: the programmes' video and audio rates against the channel
+            std::vector<MuxEncode> e;
+            for (const auto& p : r.mux) e.push_back(p.enc);
+            const MuxBudget mb = muxBudget(br > 1e6 ? br : 20e6, e);
+            if (mb.over) {
+                char t[160];
+                snprintf(t, sizeof t, ". Warning: the programmes ask for %.2f Mbit/s, the channel carries %.2f: lower their bit rates, or pictures will lag and break up", mb.needBps / 1e6, mb.capBps / 1e6);
+                const_cast<TxRequest&>(r).fileNote += t;
+            }
+        }
         return demoTsSource(br > 1e6 ? br : 20e6, ident(r));
     };
     if (m.stdMode == 0) {

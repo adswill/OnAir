@@ -289,6 +289,7 @@ TxRequest makeReq(const TxUi& s, const TxModeSpec& mode, bool carrier) {
         DemoTsService p;
         p.name = s.svc[i][0] ? s.svc[i] : (s.name[0] && i == 0 ? s.name : std::string("OnAir ") + std::to_string(i + 1));
         p.picture = i % 3;
+        p.enc.res = s.svcRes[i]; p.enc.codec = s.svcCodec[i]; p.enc.videoKbps = s.svcVKbps[i]; p.enc.audioKbps = s.svcAKbps[i];
         if (s.svcSrc[i] == 1) p.file = s.svcFile[i];
         if (s.svcSrc[i] == 2) { p.liveCamera = true; p.camera = s.svcCam[i]; }
         if (s.svcSrc[i] == 3) { p.generator = std::max(1, std::min(dect2::vgen::kMaxInstances, s.svcGen[i])); p.name = s.svc[i]; }   // empty name: the generator's own

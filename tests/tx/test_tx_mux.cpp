@@ -18,7 +18,7 @@
 #include "../common/test_util.h"
 using namespace dect2;
 
-struct TsStats { std::map<int, int> pmtPid; std::set<int> pmtSeen; std::map<int, int> lastCc; uint64_t ccBad = 0; std::set<int> programmes; std::set<std::string> names; std::map<int, uint64_t> pids; double pcrSec = 0; uint64_t packets = 0; };
+struct TsStats { std::map<int, int> pmtPid; std::set<int> pmtSeen; std::map<int, int> lastCc; uint64_t ccBad = 0; std::set<int> programmes; std::set<std::string> names; std::map<int, uint64_t> pids; std::map<int, std::string> vid; double pcrSec = 0; uint64_t packets = 0; };
 
 static void parseSections(const uint8_t* p, TsStats& s) {
     const int pid = ((p[1] & 0x1F) << 8) | p[2];
@@ -39,11 +39,12 @@ static void parseSections(const uint8_t* p, TsStats& s) {
     }
 }
 
-static TsStats runDtmb(int mapOpt, int rateOpt, double seconds) {
+static TsStats runDtmb(int mapOpt, int rateOpt, double seconds, const std::vector<DemoTsService>* mux = nullptr) {
     const TxModeSpec* m = txModeById("dtmb");
     TxRequest r; r.modeId = "dtmb"; r.serviceId = 100;
     DemoTsService a; a.name = "Programme A"; DemoTsService b; b.name = "Programme B"; b.picture = 1;
     r.mux = {a, b};
+    if (mux) r.mux = *mux;
     r.synth.modeOpt[1] = mapOpt; r.synth.modeOpt[2] = rateOpt;
     TsStats st;
     const double fs = 10e6;
@@ -59,6 +60,7 @@ static TsStats runDtmb(int mapOpt, int rateOpt, double seconds) {
             const uint8_t* k = p + i * 188; st.packets++;
             const int pid = ((k[1] & 0x1F) << 8) | k[2]; st.pids[pid]++;
             parseSections(k, st);
+            if ((pid == 0x100 || pid == 0x110) && (k[3] & 0x10) && st.vid[pid].size() < 400000) { const int off = 4 + ((k[3] & 0x20) ? 1 + k[4] : 0); if (off < 188) st.vid[pid].append((const char*)k + off, 188 - off); }
             if (pid != 0x1FFF && (k[3] & 0x10)) {
                 const int cc = k[3] & 15; auto it = st.lastCc.find(pid);
                 if (it != st.lastCc.end() && cc != it->second && cc != ((it->second + 1) & 15)) st.ccBad++;
@@ -91,7 +93,40 @@ static void t2Rate(int plpMod, int plpCod) {   // the bit rate the generator rep
     CHECK(std::fabs(g.tsBitrate(native) - 24e6) > 1e6 || plpMod == 3, "this PLP is not the 24 Mbit/s the old code assumed");
 }
 
+// the MPEG-2 sequence header (00 00 01 B3) carries the picture size: 12 bits wide, 12 bits high
+static bool seqSize(const std::string& v, int& w, int& h) {
+    for (size_t i = 0; i + 7 < v.size(); i++)
+        if ((uint8_t)v[i] == 0 && (uint8_t)v[i + 1] == 0 && (uint8_t)v[i + 2] == 1 && (uint8_t)v[i + 3] == 0xB3) { w = ((uint8_t)v[i + 4] << 4) | ((uint8_t)v[i + 5] >> 4); h = (((uint8_t)v[i + 5] & 15) << 8) | (uint8_t)v[i + 6]; return true; }
+    return false;
+}
+
+static void encodeBudget() {   // #458: the bit rate split and the overflow check
+    std::vector<MuxEncode> e(3);
+    e[0].videoKbps = 3000; e[1].videoKbps = -1; e[2].videoKbps = -1; e[2].audioKbps = 192;
+    auto v = muxResolveVideoKbps(10e6, e);
+    CHECK(v[0] == 3000 && v[1] == v[2] && v[1] > 2000 && v[1] < 3200, "auto share %d %d", v[1], v[2]);
+    const MuxBudget fit = muxBudget(10e6, e);
+    CHECK(!fit.over && fit.needBps <= fit.capBps + 1000, "auto fills the channel without overflow: %.0f of %.0f", fit.needBps, fit.capBps);
+    e[0].videoKbps = 9000;
+    CHECK(muxBudget(10e6, e).over, "9 Mbit/s video plus two more programmes overflows a 10 Mbit/s channel");
+    CHECK(MuxEncode().isDefault() && muxAudioKbps(0) == 128 && muxAudioKbps(100) == 96 && muxAudioKbps(999) == 384, "audio rates snap to MP2 rates");
+    int w, h; muxResolution(2, w, h); CHECK(w == 1280 && h == 720, "720p");
+}
+
+static void differentResolutions() {
+    DemoTsService a; a.name = "HD"; a.enc.res = 2; a.enc.videoKbps = 1500;
+    DemoTsService b; b.name = "SD"; b.picture = 1; b.enc.res = 3; b.enc.audioKbps = 64;
+    std::vector<DemoTsService> mux = {a, b};
+    TsStats s = runDtmb(2, 2, 6.0, &mux);
+    int w = 0, h = 0, w2 = 0, h2 = 0;
+    CHECK(seqSize(s.vid[0x100], w, h) && w == 1280 && h == 720, "programme A decoded back at %dx%d, wanted 1280x720", w, h);
+    CHECK(seqSize(s.vid[0x110], w2, h2) && w2 == 720 && h2 == 576, "programme B decoded back at %dx%d, wanted 720x576", w2, h2);
+    CHECK(s.ccBad == 0, "%llu continuity counter jumps", (unsigned long long)s.ccBad);
+}
+
 int main() {
+    encodeBudget();
+    differentResolutions();
     // QPSK 0.4 carries about 5.4 Mbit/s: with the old fixed 20 Mbit/s padding the PCR ran at a fifth of the signal
     for (int k = 0; k < 3; k++) {
         const int maps[3] = {0, 3, 2}, rates[3] = {0, 1, 2};
