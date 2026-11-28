@@ -1164,7 +1164,7 @@ private:
     TetraDmoReceiver rxTetraDmo_;
     OpenSkyReceiver rxOpenSky_;
     MarineVhfReceiver rxMarineVhf_;
-    ChanVoiceReceiver rxChv_;   // one receiver for the seven channelised voice modes (active standards 341 - 347)
+    ChanVoiceReceiver rxChv_;   // one receiver for the eight channelised voice modes (active standards 341 - 348)
     P25p2Receiver rxP25p2_;
     MilhfReceiver rxMilhf_;
     SbasReceiver rxSbas_;
