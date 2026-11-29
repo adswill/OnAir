@@ -80,6 +80,9 @@ std::vector<Case> cases() {
     v.push_back({"dvbs2-8psk", "DVB-S2 8PSK 3/4, 10 MBd, roll-off 0.20, pilots, radio at 20 Msps", stdOf("dvbs"), 20e6, 0, [](TuneSettings& t) {
         t.synth.modeOpt[0] = 0; t.synth.modeOpt[1] = 1; t.synth.modeOpt[2] = 7; t.synth.modeOpt[3] = 2; t.synth.modeOpt[5] = 1; t.synth.modeVal[0] = 10e6; }});
     v.push_back({"dvbs2-qpsk", "DVB-S2 QPSK 2/3, 5 MBd (the test default), radio at 10 Msps", stdOf("dvbs"), 10e6, 0, [](TuneSettings&) {}});
+    // QO-100 wideband transponder, the typical amateur reception (issue #734): 1.5 MBd QPSK 4/5, pilots, roll-off 0.35, radio at 10 Msps
+    v.push_back({"dvbs2-qo100", "DVB-S2 QPSK 4/5, 1.5 MBd, roll-off 0.35, pilots, radio at 10 Msps (QO-100 wideband)", stdOf("dvbs"), 10e6, 0, [](TuneSettings& t) {
+        t.synth.modeOpt[0] = 0; t.synth.modeOpt[1] = 0; t.synth.modeOpt[2] = 8; t.synth.modeOpt[3] = 0; t.synth.modeOpt[5] = 1; t.synth.modeVal[0] = 1.5e6; }});
     v.push_back({"dvbs2-16apsk", "DVB-S2 16APSK 3/4, 8 MBd, roll-off 0.20, pilots, radio at 20 Msps", stdOf("dvbs"), 20e6, 0, [](TuneSettings& t) {
         t.synth.modeOpt[0] = 0; t.synth.modeOpt[1] = 2; t.synth.modeOpt[2] = 7; t.synth.modeOpt[3] = 2; t.synth.modeOpt[5] = 1; t.synth.modeVal[0] = 8e6; }});
     v.push_back({"dvbs2-32apsk", "DVB-S2 32APSK 4/5, 8 MBd, roll-off 0.20, pilots, radio at 20 Msps", stdOf("dvbs"), 20e6, 0, [](TuneSettings& t) {
