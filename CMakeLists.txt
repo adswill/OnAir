@@ -282,6 +282,7 @@ target_sources(dect2core PRIVATE core/src/backup/backup.cpp)   # Tools > Backup 
   list(APPEND DECT2_MODES auracast)   # Auracast (LE Audio broadcast) metadata receiver core (family 902, engine standard 904): core/src/auracast, tests/auracast
   list(APPEND DECT2_MODES lrfhss)   # LR-FHSS (family 903): core/src/lrfhss, tests/lrfhss
   list(APPEND DECT2_MODES cats)   # CATS balloon packet radio (#643): core/src/cats, tests/cats
+  list(APPEND DECT2_MODES muse)   # MUSE Hi-Vision (family 908, engine standard 910): core/src/muse, tests/muse
   list(APPEND DECT2_MODES crossfire)   # TBS Crossfire identification (family 906, engine standard 908): the receiver is rclink's, app/crossfire, tests/crossfire
   list(APPEND DECT2_MODES whart)   # WirelessHART (family 907, engine standard 909): core/src/whart (wide 802.15.4 channelised, DLPDU and network headers), tests/whart
   list(APPEND DECT2_MODES sidewalk)   # Amazon Sidewalk sub-GHz FSK link (family 905, engine standard 907): core/src/sidewalk, tests/sidewalk
