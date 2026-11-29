@@ -4,6 +4,7 @@
 // The engine's two worker threads: the spectrum thread (feedSpectrum, spectrumLoop) and the analysis thread (analysisLoop) that
 // moves samples from the ring into the active receiver.
 #include "dect2/engine/engine.h"
+#include "dect2/engine/spec_light.h"
 #include "engine_internal.h"
 #include "dect2/source/converter.h"
 #include "dect2/net/share.h"
@@ -50,6 +51,9 @@ void Engine::spectrumLoop() {
     setThreadPriority(ThreadPriority::High);   // the display stays smooth (macOS: a performance core)
     cpu::bindThread(cpuSpec_.load());
     std::vector<cf32> chunk;
+    specLightStep_ = 0;
+    speclight::State light;   // #734: step the automatic bins down when this thread uses over 60% of real time
+    double busy = 0; auto winStart = std::chrono::steady_clock::now();
     for (;;) {
         cpu::tick();
         {
@@ -71,7 +75,18 @@ void Engine::spectrumLoop() {
         }
         analyzer_.feed(chunk.data(), chunk.size());
         zoom_.feed(chunk.data(), chunk.size());   // the zoom spectrum (nothing when off)
-        tSpec_ += std::chrono::duration<double>(std::chrono::steady_clock::now() - a0).count();
+        const auto a1 = std::chrono::steady_clock::now();
+        const double dt = std::chrono::duration<double>(a1 - a0).count();
+        tSpec_ += dt; busy += dt;
+        if (const double wall = std::chrono::duration<double>(a1 - winStart).count(); wall >= 1.0) {
+            const int before = light.step;
+            speclight::update(light, busy / wall);
+            busy = 0; winStart = a1;
+            if (light.step != before) {
+                specLightStep_ = light.step;
+                if (specFft_.load() <= 0) analyzer_.resize(autoSpecBins());   // only the automatic size follows; a chosen one stays
+            }
+        }
         {   // the block's storage goes back for the next one
             std::lock_guard<std::mutex> lk(specQMu_);
             if (specFree_.size() < 8) specFree_.push_back(std::move(chunk));

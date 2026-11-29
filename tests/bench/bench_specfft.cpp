@@ -5,6 +5,7 @@
 // per-frame passes of the app (copies, trace and waterfall averaging, history levels). Usage: bench_spectrum [fs_Msps] [seconds]
 // Prints ms per spectrum frame for each part and the CPU share at the frame rate the sample rate allows (max 30 a second).
 #include "dect2/dsp/spectrum.h"
+#include "dect2/engine/spec_light.h"
 #include "dect2/dsp/dsp_compat.h"
 #include "gfx/spec_pipe.h"
 #include <chrono>
@@ -83,6 +84,24 @@ static void framerate(double fs, size_t n, bool setRate) {
 }
 
 #ifndef BENCH_OLD_ANALYZER
+// #734: the automatic setting at this rate, before (65536 bins, 2 blocks a frame) and after (capped, 1 block): FFTs per second and CPU.
+static void autoLoad(double fs) {
+    const size_t before = 65536, after = SpectrumAnalyzer::autoSize(fs);
+    const size_t bb = SpectrumAnalyzer::kDefaultBlocks, ab = speclight::blocksFor(fs, bb);
+    for (int k = 0; k < 2; k++) {
+        const size_t n = k ? after : before, blocks = k ? ab : bb;
+        SpectrumAnalyzer an(n); an.setSampleRate(fs); an.setBlocksPerFrame(blocks);
+        std::vector<cf32> chunk((size_t)(fs / 30));
+        std::mt19937 rng(5);
+        std::normal_distribution<float> nd(0.f, 0.05f);
+        for (auto& c : chunk) c = cf32(nd(rng), nd(rng));
+        SpectrumFrame f; int frames = 0;
+        const auto t0 = Clock::now();
+        for (int i = 0; i < 90; i++) { an.feed(chunk.data(), chunk.size()); frames += an.takeFrame(f); }
+        const double cpu = since(t0);
+        printf("autoload fs %4.1f Msps %s: N=%7zu x %zu blocks, %5.1f FFTs/s, %5.1f ms CPU per second of signal\n", fs / 1e6, k ? "after " : "before", n, blocks, frames * (double)blocks / 3.0, 1e3 * cpu / 3.0);
+    }
+}
 // The CPU the fast waterfall rows cost on top of the ordinary frames: CPU per second of signal with rows off and on.
 static void fastRowCost(double fs, double rps) {
     std::vector<cf32> chunk((size_t)(fs / 30));
@@ -106,6 +125,9 @@ static void fastRowCost(double fs, double rps) {
 
 int main(int argc, char** argv) {
     const double fs = (argc > 1 ? atof(argv[1]) : 10.0) * 1e6;
+#ifndef BENCH_OLD_ANALYZER
+    autoLoad(fs);
+#endif
     const double secs = argc > 2 ? atof(argv[2]) : 3.0;
     std::mt19937 rng(1);
     std::normal_distribution<float> nd(0.f, 0.05f);
