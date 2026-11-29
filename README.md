@@ -2,7 +2,7 @@
 
 <h1 align="center">OnAir</h1>
 
-<p align="center"><b>Receive TV, radio, aircraft, ships, satellites, two-way radio, pagers, time signals and more: <!-- modecount -->402<!-- /modecount --> modes with one software-defined radio.</b><br>
+<p align="center"><b>Receive TV, radio, aircraft, ships, satellites, two-way radio, pagers, time signals and more: <!-- modecount -->404<!-- /modecount --> modes with one software-defined radio.</b><br>
 Free and open source, for macOS, Windows, Linux and Android.</p>
 
 <p align="center">
@@ -34,7 +34,7 @@ Free and open source, for macOS, Windows, Linux and Android.</p>
 
 OnAir turns a low-cost software-defined radio (a HackRF, an RTL-SDR, an Airspy and many others) into a receiver for most of what is on the air. Plug in an antenna, pick a mode, and watch the spectrum, the sync, the error correction and the decoded data.
 
-- <!-- modecount -->402<!-- /modecount --> modes in 35 groups, from TV and DAB to aircraft, ships, satellites, two-way radio, pagers and sensors.
+- <!-- modecount -->404<!-- /modecount --> modes in 35 groups, from TV and DAB to aircraft, ships, satellites, two-way radio, pagers and sensors.
 - Works with HackRF, RTL-SDR, Airspy, SDRplay, BladeRF, LimeSDR, USRP, Pluto and more, plus network radios, sound cards and Hamlib rigs.
 - Runs on macOS, Windows, Linux and Android. Free and open source (GPL-3.0-or-later).
 - A receiver first. It can also send test signals through a transmit-capable radio into a dummy load (off by default, behind a licence notice; see [Transmit](docs/TRANSMIT.md)).
@@ -78,7 +78,7 @@ Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md
 ## Modes
 
 <!-- MODES:START -->
-402 modes in 35 groups. Open a group to see every mode in it.
+404 modes in 35 groups. Open a group to see every mode in it.
 
 <details><summary><b>TV</b> (19 modes)</summary>
 
@@ -334,7 +334,7 @@ Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md
 
 </details>
 
-<details><summary><b>Two-way Radio</b> (23 modes)</summary>
+<details><summary><b>Two-way Radio</b> (24 modes)</summary>
 
 - **DMR** - DMR (Digital Mobile Radio), two-slot TDMA
 - **Digital voice (auto)** - Digital voice, automatic: every system in the span found from the signal itself, with how sure
@@ -345,6 +345,7 @@ Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md
 - **CB radio** - CB radio: channel 9 and 19, AM / FM / USB / LSB per transmission, a busy-channel list
 - **FRS / GMRS** - FRS / GMRS: channels 1 to 22, the CTCSS / DCS tone heard on each, call log and recording (receive only)
 - **PMR446 analog** - PMR446 analog: channels 1 to 16, the CTCSS / DCS tone heard on each, call log and recording (receive only)
+- **FM (two-way radio)** - FM two-way radio: PMR446, FRS / GMRS, MURS and business channels, in the general receiver (narrow FM
 - **MDC-1200** - MDC-1200: unit ID, opcode and argument of each burst, with the carrier it came on
 - **Wireless mic finder** - Wireless mic finder: candidates in the microphone bands, analog FM or not, audio of the one you pick
 - **Kenwood FleetSync** - Kenwood FleetSync: fleet and unit number of each burst, with the carrier it came on (receive only)
@@ -518,8 +519,9 @@ Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md
 
 </details>
 
-<details><summary><b>Amateur - Voice & Packet</b> (10 modes)</summary>
+<details><summary><b>Amateur - Voice & Packet</b> (11 modes)</summary>
 
+- **Simplex FM** - Simplex FM: amateur voice on 2 m, 70 cm and 10 m, in the general receiver (narrow FM, squelch on)
 - **CATS** - CATS: balloon packet radio, 9600 bd 2-FSK, callsign, position, altitude, comment
 - **FreeDV** - FreeDV: open digital voice on HF
 - **M17** - M17: open digital voice, text messages and positions on VHF / UHF

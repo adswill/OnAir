@@ -282,6 +282,8 @@ void squelchUi(App& a) {
 
 void extraChannelsUi(App& a);
 bool amBroadcast(const App& a);
+bool fmVoice(const App& a);
+void fmVoicePresetsUi(App& a);
 void autoDemodTick(App& a);
 void demodGrid(int cols);
 void audioFiltersUi(App& a);
@@ -382,6 +384,35 @@ void guessUi(App& a) {
         const int d = g.mode == "AM" ? dect2::GenAm : g.mode == "USB" ? dect2::GenUsb : g.mode == "LSB" ? dect2::GenLsb : g.mode == "CW" ? dect2::GenCw : g.mode == "FM" ? dect2::GenWfm : g.mode == "NFM" ? dect2::GenNfm : -1;
         if (d >= 0) { ImGui::SameLine(); if (ImGui::SmallButton("Use")) { setDemod(d); setListen(a, g.offsetHz, false); } }
         ImGui::PopID();
+    }
+}
+
+// Simplex FM (amateur calling frequencies of the IARU region) and FM (two-way radio) (PMR446, FRS / GMRS, MURS): narrow FM, 12.5 or 25 kHz filter
+void fmVoicePresetsUi(App& a) {
+    struct P { const char* name; double mhz; };
+    static const P kR1[] = {{"2 m 145.500", 145.500}, {"70 cm 433.500", 433.500}, {"10 m 29.600", 29.600}};
+    static const P kR2[] = {{"2 m 146.520", 146.520}, {"70 cm 446.000", 446.000}, {"6 m 52.525", 52.525}, {"10 m 29.600", 29.600}};
+    static const P kR3[] = {{"2 m 146.500", 146.500}, {"10 m 29.600", 29.600}};
+    static const P kTw[] = {{"PMR446 1", 446.00625}, {"PMR446 8", 446.09375}, {"PMR446 16", 446.19375}, {"FRS 1", 462.5625}, {"FRS 8", 467.5625},
+                            {"GMRS 15", 462.550}, {"GMRS 20", 462.675}, {"MURS 1", 151.820}, {"MURS 4", 154.570}};
+    const dect2::SubMode* sm = curSub(a);
+    const bool simplex = sm && !strcmp(sm->id, "simplexfm");
+    const int reg = voiceRegion();
+    const P* list = simplex ? (reg == 2 ? kR2 : reg == 3 ? kR3 : kR1) : kTw;
+    const size_t n = simplex ? (reg == 2 ? sizeof kR2 : reg == 3 ? sizeof kR3 : sizeof kR1) / sizeof(P) : sizeof kTw / sizeof(P);
+    ImGui::TextDisabled("%s", simplex ? "simplex calling" : "channels");
+    for (size_t i = 0; i < n; i++) {
+        nxt(4);
+        if (ImGui::SmallButton(list[i].name)) { setDemod(dect2::GenNfm); S.chanOff = 0; tuneFreq(a, list[i].mhz); S.lastDial = a.freqMhz; save(); }
+    }
+    tip(simplex ? "The simplex calling frequencies of the IARU region (the region comes from the Ham setup or the locator)" : "Licence-free and common two-way radio channels: PMR446 (Europe), FRS / GMRS (USA), MURS (USA)");
+    nxt(10); ImGui::TextDisabled("filter");
+    for (double w : {12500.0, 25000.0}) {
+        nxt(4);
+        const bool on = std::fabs(S.width[dect2::GenNfm] - w) < 1;
+        if (on) ImGui::PushStyleColor(ImGuiCol_Button, ImGui::GetStyleColorVec4(ImGuiCol_ButtonActive));
+        if (ImGui::SmallButton(w < 20000 ? "12.5 kHz" : "25 kHz")) { setDemod(dect2::GenNfm); S.width[dect2::GenNfm] = dect2::generalClampWidth(dect2::GenNfm, w); save(); }
+        if (on) ImGui::PopStyleColor();
     }
 }
 
@@ -570,6 +601,7 @@ void controls(App& a) {
     demodGrid(ImGui::GetContentRegionAvail().x >= 10 * 54 * gUi ? 10 : 0);
     guessUi(a);
     if (amBroadcast(a)) broadcastPresetsUi(a);
+    if (fmVoice(a)) fmVoicePresetsUi(a);
     // filter width presets
     ImGui::SameLine(0, 16 * gUi);
     ImGui::TextDisabled("filter");
@@ -709,9 +741,16 @@ void extraChannelsUi(App& a) {
 }
 
 bool amBroadcast(const App& a) { const dect2::SubMode* sm = curSub(a); return sm && !strcmp(sm->id, "am"); }
+bool fmVoice(const App& a) { const dect2::SubMode* sm = curSub(a); return sm && (!strcmp(sm->id, "simplexfm") || !strcmp(sm->id, "twowayfm")); }
 
 void tick(App& a) {
     load();
+    {   // the Simplex FM and FM (two-way radio) entries open in narrow FM with the squelch on (once per visit)
+        static bool wasFm = false;
+        const bool fm = fmVoice(a);
+        if (fm && !wasFm) { if (S.demod != dect2::GenNfm) setDemod(dect2::GenNfm); S.sqOn = true; S.sqAuto = true; }
+        wasFm = fm;
+    }
     {   // the AM broadcast entry opens in AM (once per visit; the demodulator can be changed afterwards)
         static bool wasAm = false;
         const bool am = amBroadcast(a);
