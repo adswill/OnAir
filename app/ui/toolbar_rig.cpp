@@ -202,6 +202,22 @@ void netRadioWindow(App& a) {
             : "The same stream as UDP datagrams sent to this computer. Address: 0.0.0.0 listens on every network interface (or type one address of this "
               "computer, or a multicast group); Port: the port the sender sends to. Receive only: the frequency is tuned in the program that sends."));
         ImGui::PopTextWrapPos();
+        static const char* kSamples[] = {"with a header (automatic)", "cu8: unsigned bytes", "cs8: signed bytes", "cs16: 16-bit", "cs16be: 16-bit, big endian", "cf32: 32-bit float", "cf32be: 32-bit float, big endian"};
+        ImGui::SetNextItemWidth(200 * gUi);
+        ImGui::Combo(tr("Samples"), &a.netAddIqType, kSamples, IM_ARRAYSIZE(kSamples));
+        if (a.netAddIqType > 0) {
+            ImGui::SetNextItemWidth(120 * gUi);
+            ImGui::InputDouble(tr("Sample rate (kHz)"), &a.netAddIqRateKhz, 0, 0, "%.3f");
+            a.netAddIqRateKhz = std::max(1.0, std::min(100000.0, a.netAddIqRateKhz));
+            ImGui::SetNextItemWidth(120 * gUi);
+            ImGui::InputInt(tr("Skip bytes"), &a.netAddIqSkip, 0, 0);
+            a.netAddIqSkip = std::max(0, std::min(65535, a.netAddIqSkip));
+            ImGui::PushTextWrapPos(400 * gUi);
+            ImGui::TextDisabled("%s", tr("A stream without a header is only I and Q, one after the other: say what they are and how fast they come. Nothing in it says the frequency, "
+                                         "so it is the one set in OnAir: set there what the sender is tuned to. Skip bytes: left out in front of every datagram (UDP) or of the connection (TCP), "
+                                         "for a sender that puts something of its own there."));
+            ImGui::PopTextWrapPos();
+        }
     }
     if (a.netAddType == NetRadio::KiwiSdr) {
         ImGui::TextDisabled("%s", tr("KiwiSDR, Web-888 and UberSDR all speak the KiwiSDR protocol (UberSDR through its KiwiSDR-compatible endpoint), so they all connect here."));
@@ -230,6 +246,13 @@ void netRadioWindow(App& a) {
         NetRadio r;
         if (a.netAddType == NetRadio::SoapyRemote || a.netAddType == NetRadio::SoapyArgs || a.netAddType == NetRadio::OpenWebRx) r.remote = a.netAddRemote;
         if (a.netAddType == NetRadio::KiwiSdr) r.remote = a.netAddPass;
+        if ((a.netAddType == NetRadio::IqStream || a.netAddType == NetRadio::IqStreamUdp) && a.netAddIqType > 0) {
+            IqStreamRaw raw;
+            raw.type = (IqStreamRaw::Type)(a.netAddIqType - 1);
+            raw.rateHz = std::round(a.netAddIqRateKhz * 1e3);
+            raw.skip = a.netAddIqSkip;
+            r.remote = iqStreamRawText(raw);
+        }
         r.type = (NetRadio::Type)a.netAddType;
         r.host = a.netAddHost;
         r.port = a.netAddPort;
@@ -491,7 +514,7 @@ void hamlibRigWindow(App& a) {
 // when the stream starts and whenever the sender retunes, and comes back to it when another frequency is typed (OnAir cannot tune the sender).
 void iqStreamFollow(App& a) {
     IqStreamState st;
-    if (!iqStreamState(a.devices[a.devIdx].nativeArgs, st) || st.centreHz <= 0) return;
+    if (!iqStreamState(a.devices[a.devIdx].nativeArgs, st) || !st.header || st.centreHz <= 0) return;   // without a header: the frequency is OnAir's own
     const bool moved = st.change != a.iqStreamChange;
     a.iqStreamChange = st.change;
     // the sender changed its sample rate: the stream was opened again at the new one, and the receivers start again for it (Engine::retune)

@@ -199,7 +199,7 @@ pub fn parse(s: &[u8], radios: &mut [Radio], arena: &mut [u8]) -> usize {
         let hl = clean_host(raw_host, &mut arena[used..used + raw_host.len()]);
         let mut port = atoi(&item[c2 + 1..]);
         let mut remote = Span::default();
-        if let (Some(c3), SOAPY_REMOTE | KIWI_SDR | SOAPY_ARGS | OPENWEBRX) = (c3, kind) {
+        if let (Some(c3), SOAPY_REMOTE | KIWI_SDR | SOAPY_ARGS | OPENWEBRX | IQ_STREAM | IQ_STREAM_UDP) = (c3, kind) {
             remote = Span { off: (base + c3 + 1) as u32, len: (item.len() - c3 - 1) as u32 };
         }
         if !(0..=65535).contains(&port) {
@@ -271,7 +271,7 @@ pub fn format(radios: &[Radio], pool: &[u8], out: &mut [u8]) -> usize {
             }
         }
         put(&digits[d..], &mut n);
-        if r.kind == SOAPY_REMOTE || r.kind == KIWI_SDR || r.kind == SOAPY_ARGS || r.kind == OPENWEBRX {
+        if matches!(r.kind, SOAPY_REMOTE | KIWI_SDR | SOAPY_ARGS | OPENWEBRX | IQ_STREAM | IQ_STREAM_UDP) {
             let rem = sl(r.remote);
             if rem.iter().any(|&c| c != b';') {
                 put(b",", &mut n);
@@ -353,6 +353,11 @@ mod soapy_args_tests {
         assert_eq!((type_key(IQ_STREAM_UDP), type_name(IQ_STREAM_UDP), default_port(IQ_STREAM_UDP), default_host(IQ_STREAM_UDP)), ("iqstreamudp", "IQ stream (UDP)", 12000, "0.0.0.0"));
         let len = format(&radios[..1], &arena, &mut out);
         assert_eq!(&out[..len], udp);
+        // a stream without a header keeps what its samples are
+        let raw = b"iqstreamudp,0.0.0.0,12001,cs16,rate=2000000,skip=12;iqstream,h3,7355,cf32,rate=48000";
+        assert_eq!(parse(raw, &mut radios, &mut arena), 2);
+        assert_eq!(&raw[radios[0].remote.off as usize..(radios[0].remote.off + radios[0].remote.len) as usize], b"cs16,rate=2000000,skip=12");
+        assert_eq!(&raw[radios[1].remote.off as usize..(radios[1].remote.off + radios[1].remote.len) as usize], b"cf32,rate=48000");
     }
 
     #[test]

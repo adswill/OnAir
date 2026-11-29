@@ -5,7 +5,8 @@
 // sample types, sizes that do not fit), the samples of each type and the gain, the interpolation of a narrow stream, what the stream
 // says of itself (iqStreamState), a sender that retunes, a sequence gap, a sender that closes, one that changes its sample rate (the
 // source opens the stream again, and the engine starts its receivers again at the next retune), one that sends nothing or something
-// else, and the network radio list.
+// else, and the network radio list. Then the same over UDP, and a stream without a header (IqStreamRaw): every sample type, the bytes
+// left out in front, pairs that arrive in pieces.
 #include "../../core/src/net/tcp_client.h"
 #include "../../core/src/source/native_common.h"
 #include "dect2/engine/engine.h"
@@ -328,6 +329,217 @@ static void udpTests() {
     }
 }
 
+// A stream without a header: `pairs` times I = 0.25, Q = -0.5 as the sample type says (unsigned bytes cannot say them exactly: 159 and 64)
+static std::string rawPairs(int type, int pairs) {
+    std::string one;
+    const auto f32 = [&](float v, bool be) { unsigned char b[4]; std::memcpy(b, &v, 4); for (int i = 0; i < 4; i++) one += (char)b[be ? 3 - i : i]; };
+    const auto i16 = [&](int v, bool be) { const char lo = (char)(v & 255), hi = (char)(v >> 8 & 255); one += be ? hi : lo; one += be ? lo : hi; };
+    switch (type) {
+    case IqStreamRaw::Cu8: one += (char)159; one += (char)64; break;
+    case IqStreamRaw::Cs8: one += (char)32; one += (char)-64; break;
+    case IqStreamRaw::Cs16: i16(8192, false); i16(-16384, false); break;
+    case IqStreamRaw::Cs16be: i16(8192, true); i16(-16384, true); break;
+    case IqStreamRaw::Cf32: f32(0.25f, false); f32(-0.5f, false); break;
+    default: f32(0.25f, true); f32(-0.5f, true); break;
+    }
+    std::string s;
+    for (int i = 0; i < pairs; i++) s += one;
+    return s;
+}
+
+// A sender of bare samples over TCP: `prefix` bytes of something else first, then pairs in pieces that do not end on a pair
+struct RawTcp {
+    sock_t ls = kBadSock;
+    int port = 0;
+    std::thread th;
+    std::atomic<bool> run{true};
+    std::atomic<int> type{IqStreamRaw::Cs16}, prefix{0}, connections{0};
+
+    bool start() {
+        netInit();
+        ls = socket(AF_INET, SOCK_STREAM, 0);
+        sockaddr_in a{};
+        a.sin_family = AF_INET;
+        a.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+        if (bind(ls, (sockaddr*)&a, sizeof a) != 0 || listen(ls, 4) != 0) return false;
+        socklen_t len = sizeof a;
+        getsockname(ls, (sockaddr*)&a, &len);
+        port = ntohs(a.sin_port);
+        sockSetNonBlocking(ls, true);
+        th = std::thread([this] {
+            while (run) {
+                sock_t c = accept(ls, nullptr, nullptr);
+                if (c == kBadSock) { std::this_thread::sleep_for(std::chrono::milliseconds(5)); continue; }
+                sockSetNonBlocking(c, false);
+                connections++;
+                const std::string data = std::string((size_t)prefix.load(), (char)0x7F) + rawPairs(type, 4000);
+                size_t at = 0;
+                while (run && sockPeekClosed(c) != 0) {
+                    const size_t n = std::min<size_t>(1001, data.size() - at);   // 1001: not a whole number of pairs
+                    if (!sockSendAll(c, data.data() + at, n)) break;
+                    at += n;
+                    if (at == data.size()) at = (size_t)prefix.load();   // (only the connection starts with the prefix)
+                    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+                }
+                sockShutdown(c);
+                sockClose(c);
+            }
+        });
+        return true;
+    }
+    void stop() { run = false; if (th.joinable()) th.join(); if (ls != kBadSock) sockClose(ls); ls = kBadSock; }
+};
+
+static void rawTests() {
+    // what the samples are, as text
+    IqStreamRaw r;
+    std::string err;
+    CHECK(iqStreamRawParse("cs16,rate=2000000,skip=12", r, err) && r.type == IqStreamRaw::Cs16 && r.rateHz == 2e6 && r.skip == 12);
+    CHECK(iqStreamRawText(r) == "cs16,rate=2000000,skip=12");
+    CHECK(iqStreamRawParse("rate=48000,cf32be", r, err) && r.type == IqStreamRaw::Cf32be && r.skip == 0 && iqStreamRawText(r) == "cf32be,rate=48000");
+    CHECK(!iqStreamRawParse("cs24,rate=48000", r, err) && err.find("unknown sample type") != std::string::npos);
+    CHECK(!iqStreamRawParse("rate=48000", r, err) && err.find("no sample type") != std::string::npos);
+    CHECK(!iqStreamRawParse("cu8", r, err) && err.find("sample rate") != std::string::npos);
+    CHECK(!iqStreamRawParse("cu8,rate=500", r, err) && !iqStreamRawParse("cu8,rate=48000,skip=-1", r, err) && !iqStreamRawParse("cu8,rate=48000,skip=70000", r, err));
+    CHECK(r.type == IqStreamRaw::Cf32be);   // a text that cannot be used leaves the result alone
+    CHECK(iqStreamRawBits(IqStreamRaw::Cu8) == 8 && iqStreamRawBits(IqStreamRaw::Cs8) == 8 && iqStreamRawBits(IqStreamRaw::Cs16) == 16 && iqStreamRawBits(IqStreamRaw::Cs16be) == 16 &&
+          iqStreamRawBits(IqStreamRaw::Cf32) == 32 && iqStreamRawBits(IqStreamRaw::Cf32be) == 32);
+
+    RawTcp srv;
+    CHECK(srv.start());
+    NetRadio nr;
+    nr.type = NetRadio::IqStream;
+    nr.host = "127.0.0.1";
+    nr.port = srv.port;
+    // the list keeps what the samples are, and the test of the connection says when it cannot be used
+    nr.remote = "cs16,rate=250000,skip=7";
+    const std::string text = "iqstream,127.0.0.1," + std::to_string(srv.port) + ",cs16,rate=250000,skip=7";
+    CHECK(netRadiosToString({nr}) == text && netRadiosFromString(text).size() == 1 && netRadiosFromString(text)[0] == nr);
+    NetRadio bad = nr;
+    bad.remote = "cs24,rate=250000";
+    CHECK(!probeNetRadio(bad, 1000, err) && err.find("unknown sample type") != std::string::npos);
+    CHECK(srv.connections == 0);
+    {
+        const auto dv = netRadioDevices({bad});
+        CHECK(dv.size() == 1);
+        if (!dv.empty()) {
+            auto src = makeNativeSource(dv[0]);
+            IqRing ring(1u << 18);
+            TuneSettings t;
+            err.clear();
+            CHECK(!src->start(t, ring, err) && err.find("unknown sample type") != std::string::npos);
+        }
+    }
+    CHECK(probeNetRadio(nr, 2000, err));
+
+    std::vector<cf32> buf;
+    IqStreamState st;
+    // every sample type over TCP; the unsigned bytes with seven bytes of something else in front of the connection
+    for (int type = 0; type < IqStreamRaw::TypeCount; type++) {
+        IqStreamRaw w;
+        w.type = (IqStreamRaw::Type)type;
+        w.rateHz = 250000;
+        w.skip = type == IqStreamRaw::Cu8 ? 7 : 0;
+        srv.type = type; srv.prefix = w.skip;
+        nr.remote = iqStreamRawText(w);
+        const auto dv = netRadioDevices({nr});
+        CHECK(dv.size() == 1);
+        if (dv.empty()) continue;
+        const DeviceInfo d = dv[0];
+        CHECK(d.board == "iqstream" && d.nativeArgs == "127.0.0.1:" + std::to_string(srv.port) + "|" + nr.remote && d.name.find(iqStreamRawTypeKey(type)) != std::string::npos && d.name == netRadioDeviceName(nr));
+        auto src = makeNativeSource(d);
+        IqRing ring(1u << 20);
+        TuneSettings t;
+        t.centerHz = 433e6;
+        t.sampleRate = 0;
+        t.gainDb = 0;
+        err.clear();
+        CHECK(src->start(t, ring, err) && err.empty());
+        CHECK(std::fabs(src->sampleRate() - 250000) < 0.5);
+        const float tol = type == IqStreamRaw::Cu8 ? 0.004f : 1e-6f;
+        CHECK(fresh(ring, buf, 9000) && allNear(buf, 0.25f, -0.5f, tol));
+        if (!allNear(buf, 0.25f, -0.5f, tol)) fprintf(stderr, "  type %s: %g %g\n", iqStreamRawTypeKey(type), buf[0].real(), buf[0].imag());
+        // the stream does not say where it is: it is where the receiver was set to, and a retune moves it without a note
+        CHECK(iqStreamState(d.nativeArgs, st) && st.running && !st.header && st.centreHz == 433e6 && st.rateHz == 250000 && st.bits == iqStreamRawBits(type) && st.factor == 1 && st.lostSamples == 0);
+        t.centerHz = 434e6; t.gainDb = 20;
+        err.clear();
+        CHECK(src->retune(t, err) && err.empty());
+        CHECK(iqStreamState(d.nativeArgs, st) && st.centreHz == 434e6);
+        CHECK(fresh(ring, buf, 9000) && allNear(buf, 2.5f, -5.f, tol * 10));
+        CHECK(eventually([&] { return iqStreamState(d.nativeArgs, st) && st.mbitPerSec > 0; }));
+        src->stop();
+        CHECK(!iqStreamState(d.nativeArgs, st));
+    }
+    // a narrow one for a receiver that asks for more
+    {
+        srv.type = IqStreamRaw::Cs8; srv.prefix = 0;
+        nr.remote = "cs8,rate=25000";
+        const DeviceInfo d = netRadioDevices({nr})[0];
+        auto src = makeNativeSource(d);
+        IqRing ring(1u << 20);
+        TuneSettings t;
+        t.sampleRate = 240000;
+        t.gainDb = 0;
+        err.clear();
+        CHECK(src->start(t, ring, err));
+        CHECK(std::fabs(src->sampleRate() - 250000) < 0.5 && iqStreamState(d.nativeArgs, st) && st.factor == 10 && st.rateHz == 25000);
+        CHECK(fresh(ring, buf, 60000));
+        buf.erase(buf.begin(), buf.begin() + 20000);
+        CHECK(allNear(buf, 0.25f, -0.5f, 0.01f));
+        src->stop();
+    }
+    srv.stop();
+
+    // over UDP: every datagram is whole pairs after twelve bytes of something else; a byte too many at the end is left out
+    {
+        const sock_t probe = udpBound(0);
+        sockaddr_in a{};
+        socklen_t len = sizeof a;
+        getsockname(probe, (sockaddr*)&a, &len);
+        const int port = ntohs(a.sin_port);
+        sockClose(probe);
+        NetRadio un;
+        un.type = NetRadio::IqStreamUdp;
+        un.host = "127.0.0.1";
+        un.port = port;
+        un.remote = "cs16be,rate=200000,skip=12";
+        CHECK(probeNetRadio(un, 1000, err));
+        const DeviceInfo d = netRadioDevices({un})[0];
+        CHECK(d.nativeArgs == "udp:127.0.0.1:" + std::to_string(port) + "|" + un.remote);
+        auto src = makeNativeSource(d);
+        IqRing ring(1u << 20);
+        TuneSettings t;
+        t.centerHz = 145e6;
+        t.sampleRate = 0;
+        t.gainDb = 0;
+        err.clear();
+        CHECK(src->start(t, ring, err) && err.empty());   // nobody sends yet: nothing to wait for
+        CHECK(iqStreamState(d.nativeArgs, st) && !st.header && st.rateHz == 200000 && st.bits == 16 && st.centreHz == 145e6 && st.mbitPerSec == 0);
+        std::atomic<bool> run{true};
+        std::thread tx([&] {
+            netInit();
+            const sock_t s = socket(AF_INET, SOCK_DGRAM, 0);
+            sockaddr_in to{};
+            to.sin_family = AF_INET;
+            to.sin_port = htons((uint16_t)port);
+            to.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+            const std::string dg = std::string(12, (char)0x55) + rawPairs(IqStreamRaw::Cs16be, 500) + "x";
+            const std::string small(5, 'y');   // shorter than what is left out
+            while (run) {
+                sendto(s, dg.data(), (int)dg.size(), 0, (const sockaddr*)&to, sizeof to);
+                sendto(s, small.data(), (int)small.size(), 0, (const sockaddr*)&to, sizeof to);
+                std::this_thread::sleep_for(std::chrono::milliseconds(2));
+            }
+            sockClose(s);
+        });
+        CHECK(fresh(ring, buf, 6000) && allNear(buf, 0.25f, -0.5f, 1e-6f));
+        CHECK(eventually([&] { return iqStreamState(d.nativeArgs, st) && st.mbitPerSec > 0; }));
+        src->stop();
+        run = false;
+        tx.join();
+    }
+}
+
 int main() {
 #ifndef _WIN32
     signal(SIGPIPE, SIG_IGN);
@@ -518,6 +730,7 @@ int main() {
     }
 
     udpTests();
+    rawTests();
 
     if (fails) { fprintf(stderr, "iqstream: %d FAILED\n", fails); return 1; }
     printf("iqstream OK\n");

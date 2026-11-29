@@ -209,7 +209,8 @@ void statusBar(App& a) {
         if (lost) ImGui::TextColored(pal::warnAmber(), tr("Network radio: %llu samples lost (underruns)"), (unsigned long long)lost);
         IqStreamState iq;
         if (a.devices[a.devIdx].board == "iqstream" && iqStreamState(a.devices[a.devIdx].nativeArgs, iq)) {
-            ImGui::TextColored(pal::okGreen(), tr("IQ stream: %.6f MHz, %.6g Msps, %d-bit, %.1f Mbit/s"), iq.centreHz / 1e6, iq.rateHz / 1e6, iq.bits, iq.mbitPerSec);
+            if (iq.header) ImGui::TextColored(pal::okGreen(), tr("IQ stream: %.6f MHz, %.6g Msps, %d-bit, %.1f Mbit/s"), iq.centreHz / 1e6, iq.rateHz / 1e6, iq.bits, iq.mbitPerSec);
+            else ImGui::TextColored(iq.mbitPerSec > 0 ? pal::okGreen() : pal::warnAmber(), tr("IQ stream without a header: taken as %.6g Msps, %d-bit; %.1f Mbit/s arrive"), iq.rateHz / 1e6, iq.bits, iq.mbitPerSec);
             if (iq.lostSamples) { ImGui::SameLine(); ImGui::TextColored(pal::warnAmber(), tr("%llu samples of the stream lost"), (unsigned long long)iq.lostSamples); }
         }
         RtlTcpThroughput tp;

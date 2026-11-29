@@ -20,6 +20,11 @@
 // real sender: 2000 pairs of 8-bit samples in datagrams of 4040 bytes, which the network carries in pieces). A datagram that is not a packet is left out; one sender is
 // listened to at a time (another is taken when the first was silent for two seconds); a packet that comes late or twice is left out.
 //
+// Without a header (the address is followed by '|' and an IqStreamRaw text, "cs16,rate=2000000,skip=0") the stream is nothing but
+// interleaved I and Q: unsigned or signed bytes, 16-bit integers or 32-bit floats. The rate is the one typed, the frequency is the
+// one OnAir is set to (nothing in the stream says it), and lost samples cannot be seen. Over TCP the bytes are one stream; over UDP
+// every datagram holds whole pairs. "skip" leaves bytes out in front: of every datagram, or of the connection (another format's header).
+//
 // What this file does with it, and nothing more:
 //  - the first packet gives the rate, the frequency and the sample type, so a start waits for it;
 //  - the samples go to the receiver as they are, times the gain. A stream slower than the rate the mode asks for is interpolated to a
@@ -36,6 +41,48 @@
 #include <map>
 
 namespace dect2 {
+
+const char* iqStreamRawTypeKey(int type) {
+    static const char* const k[IqStreamRaw::TypeCount] = {"cu8", "cs8", "cs16", "cs16be", "cf32", "cf32be"};
+    return type >= 0 && type < IqStreamRaw::TypeCount ? k[type] : "";
+}
+int iqStreamRawBits(int type) { return type <= IqStreamRaw::Cs8 ? 8 : type <= IqStreamRaw::Cs16be ? 16 : 32; }
+
+std::string iqStreamRawText(const IqStreamRaw& r) {
+    char b[96];
+    snprintf(b, sizeof b, "%s,rate=%.0f", iqStreamRawTypeKey(r.type), r.rateHz);
+    std::string t = b;
+    if (r.skip > 0) t += ",skip=" + std::to_string(r.skip);
+    return t;
+}
+
+bool iqStreamRawParse(const std::string& text, IqStreamRaw& out, std::string& err) {
+    IqStreamRaw r;
+    bool type = false;
+    size_t pos = 0;
+    while (pos <= text.size()) {
+        size_t e = text.find(',', pos);
+        if (e == std::string::npos) e = text.size();
+        const std::string kv = text.substr(pos, e - pos);
+        pos = e + 1;
+        if (kv.empty()) continue;
+        if (kv.compare(0, 5, "rate=") == 0) r.rateHz = atof(kv.c_str() + 5);
+        else if (kv.compare(0, 5, "skip=") == 0) r.skip = atoi(kv.c_str() + 5);
+        else {
+            int t = 0;
+            while (t < IqStreamRaw::TypeCount && kv != iqStreamRawTypeKey(t)) t++;
+            if (t == IqStreamRaw::TypeCount) { err = "unknown sample type \"" + kv + "\" (cu8, cs8, cs16, cs16be, cf32 or cf32be)"; return false; }
+            r.type = (IqStreamRaw::Type)t;
+            type = true;
+        }
+    }
+    if (!type) { err = "no sample type (cu8, cs8, cs16, cs16be, cf32 or cf32be)"; return false; }
+    if (!(r.rateHz >= 1e3 && r.rateHz <= 100e6)) { err = "a stream without a header needs its sample rate, 1 kHz to 100 MHz"; return false; }
+    if (r.skip < 0 || r.skip > 65535) { err = "skip: 0 to 65535 bytes"; return false; }
+    out = r;
+    return true;
+}
+
 namespace native {
 
 namespace {
@@ -133,14 +180,19 @@ bool iqStreamStateOf(const std::string& addr, IqStreamState& out) {
 
 class IqStreamSource : public NativeSource {
 public:
-    explicit IqStreamSource(std::string addr) : addr_(std::move(addr)), udp_(addr_.compare(0, 4, "udp:") == 0) {}
+    explicit IqStreamSource(std::string addr) : addr_(std::move(addr)), udp_(addr_.compare(0, 4, "udp:") == 0) {
+        const size_t bar = addr_.find('|'), from = udp_ ? 4 : 0;
+        where_ = addr_.substr(from, bar == std::string::npos ? bar : bar - from);
+        if (bar != std::string::npos) { raw_ = true; rawOk_ = iqStreamRawParse(addr_.substr(bar + 1), rawFmt_, rawErr_); }
+    }
     ~IqStreamSource() override { stop(); }
 
 protected:
     bool openDevice(const TuneSettings& s, std::string& err) override {
         std::string host, e;
         int port = 0;
-        if (!netp::splitHostPort(udp_ ? addr_.substr(4) : addr_, host, port)) { err = "IQ stream: bad address " + addr_ + " (host:port)"; openFailure_ = OpenFailure::Final; return false; }
+        if (!netp::splitHostPort(where_, host, port)) { err = "IQ stream: bad address " + where_ + " (host:port)"; openFailure_ = OpenFailure::Final; return false; }
+        if (raw_ && !rawOk_) { err = "IQ stream: " + rawErr_; openFailure_ = OpenFailure::Final; return false; }
         const sock_t k = udp_ ? udpListen(host, port, e) : tcpConnect(host, port, kConnectMs, e);
         if (k == kBadSock) { err = "IQ stream: " + e; openFailure_ = OpenFailure::Final; return false; }
         {
@@ -152,6 +204,18 @@ protected:
         acc_.clear(); at_ = 0;
         haveSeq_ = false;
         haveFrom_ = false;
+        if (raw_) {   // nothing to wait for: what the samples are was typed
+            base_ = rawFmt_.rateHz;
+            bits_ = iqStreamRawBits(rawFmt_.type);
+            bandwidth_ = 0;
+            centre_ = s.centerHz;
+            skipLeft_ = (size_t)rawFmt_.skip;
+            change_++;
+            fprintf(stderr, "IQ stream: %s without a header, taken as %s at %.6g Msps\n", where_.c_str(), iqStreamRawTypeKey(rawFmt_.type), base_ / 1e6);
+            fflush(stderr);
+            sockRecvTimeout(sock_, kReadMs);
+            return configure(s, err, false);
+        }
         sockRecvTimeout(sock_, udp_ ? kReadMs : gFirstPacketMs.load());
         IqStreamHeader h;
         std::string why;
@@ -189,6 +253,10 @@ protected:
             publish();
         }
         requested_ = s.sampleRate;
+        if (raw_) {   // the stream does not say where it is: it is where OnAir is set to
+            if (centre_.load() != s.centerHz) { centre_ = s.centerHz; if (live) publish(); }
+            return true;
+        }
         const double c = centre_.load();
         if (live && s.centerHz > 0 && std::fabs(s.centerHz - c) > 1.0) {
             char b[200];
@@ -215,19 +283,21 @@ protected:
         std::vector<unsigned char> buf(1 << 20);
         statT0_ = std::chrono::steady_clock::now();
         winBytes_ = 0;
-        bool ok = drain();   // what came with the first packet
+        bool ok = raw_ || drain();   // what came with the first packet
         while (run_ && ok) {
             sockaddr_in from{};
             const long long k = udp_ ? recvDatagram(buf.data(), buf.size(), from) : sockRecv(sock_, buf.data(), buf.size());
             if (k < 0 && recvTimedOut()) continue;   // a silent sender (its squelch is closed) is waited for
             if (udp_) {
                 if (k < 0) break;
-                ok = datagram(buf.data(), (size_t)k, from);
+                if (raw_) rawDatagram(buf.data(), (size_t)k, from);
+                else ok = datagram(buf.data(), (size_t)k, from);
             } else {
                 if (k <= 0) break;                   // closed or failed
                 acc_.insert(acc_.end(), buf.data(), buf.data() + k);
                 winBytes_ += (uint64_t)k;
-                ok = drain();
+                if (raw_) rawBytes();
+                else ok = drain();
             }
             meter();
         }
@@ -357,26 +427,84 @@ private:
             if (h.centreHz != centre_.load()) { fprintf(stderr, "IQ stream: %s is now on %.6f MHz\n", addr_.c_str(), h.centreHz / 1e6); fflush(stderr); }
             setFormat(h);
         }
-        const size_t n = h.samples;
+        const unsigned char* d = p + h.payloadAt;
+        if (h.bits == 32) emit(d, h.samples, Fmt::F32, 1);
+        else if (h.bits == 16) emit(d, h.samples, Fmt::Half, 1);
+        else {
+            float scale;
+            std::memcpy(&scale, p + kHeaderBytes, 4);
+            emit(d, h.samples, Fmt::S8, std::isfinite(scale) && scale > 0 ? 1 / scale : 1 / 128.f);
+        }
+    }
+    // without a header, TCP: the whole pairs in acc_; what is left of a pair waits for the rest
+    void rawBytes() {
+        const size_t at = std::min(skipLeft_, acc_.size());
+        skipLeft_ -= at;
+        const size_t pair = (size_t)bits_ / 4, n = (acc_.size() - at) / pair;
+        rawEmit(acc_.data() + at, n);
+        acc_.erase(acc_.begin(), acc_.begin() + (std::ptrdiff_t)(at + n * pair));
+    }
+    // without a header, UDP: the whole pairs of one datagram
+    void rawDatagram(const unsigned char* p, size_t n, const sockaddr_in& from) {
+        if (!fromSender(from)) return;
+        winBytes_ += n;
+        const size_t skip = (size_t)rawFmt_.skip;
+        if (n > skip) rawEmit(p + skip, (n - skip) / ((size_t)bits_ / 4));
+    }
+    void rawEmit(const unsigned char* d, size_t n) {
+        switch (rawFmt_.type) {
+        case IqStreamRaw::Cu8: emit(d, n, Fmt::U8, 1 / 127.5f); break;
+        case IqStreamRaw::Cs8: emit(d, n, Fmt::S8, 1 / 128.f); break;
+        case IqStreamRaw::Cs16: emit(d, n, Fmt::S16, 1 / 32768.f); break;
+        case IqStreamRaw::Cs16be: emit(d, n, Fmt::S16be, 1 / 32768.f); break;
+        case IqStreamRaw::Cf32: emit(d, n, Fmt::F32, 1); break;
+        default: emit(d, n, Fmt::F32be, 1); break;
+        }
+    }
+    enum class Fmt { F32, F32be, Half, S16, S16be, S8, U8 };
+    // n IQ pairs at d to the receiver: each value times k (what makes full scale 1) times the gain
+    void emit(const unsigned char* d, size_t n, Fmt f, float k) {
         if (!n) return;
         conv_.resize(n);
-        const unsigned char* d = p + h.payloadAt;
-        const float g = gain_.load();
-        if (h.bits == 32) {
+        const float g = gain_.load() * k;
+        switch (f) {
+        case Fmt::F32:
             for (size_t i = 0; i < n; i++) {
                 float re, im;
                 std::memcpy(&re, d + 8 * i, 4); std::memcpy(&im, d + 8 * i + 4, 4);
                 conv_[i] = cf32(re * g, im * g);
             }
-        } else if (h.bits == 16) {
+            break;
+        case Fmt::F32be:
+            for (size_t i = 0; i < n; i++) {
+                const unsigned char* q = d + 8 * i;
+                const uint32_t a = ((uint32_t)q[0] << 24) | ((uint32_t)q[1] << 16) | ((uint32_t)q[2] << 8) | q[3];
+                const uint32_t b = ((uint32_t)q[4] << 24) | ((uint32_t)q[5] << 16) | ((uint32_t)q[6] << 8) | q[7];
+                float re, im;
+                std::memcpy(&re, &a, 4); std::memcpy(&im, &b, 4);
+                conv_[i] = cf32(re * g, im * g);
+            }
+            break;
+        case Fmt::Half: {
             const float* lut = halfLut();
             for (size_t i = 0; i < n; i++)
                 conv_[i] = cf32(lut[d[4 * i] | (d[4 * i + 1] << 8)] * g, lut[d[4 * i + 2] | (d[4 * i + 3] << 8)] * g);
-        } else {
-            float scale;
-            std::memcpy(&scale, p + kHeaderBytes, 4);
-            const float k = std::isfinite(scale) && scale > 0 ? g / scale : g / 128.f;
-            for (size_t i = 0; i < n; i++) conv_[i] = cf32((float)(int8_t)d[2 * i] * k, (float)(int8_t)d[2 * i + 1] * k);
+            break;
+        }
+        case Fmt::S16:
+            for (size_t i = 0; i < n; i++)
+                conv_[i] = cf32((float)(int16_t)(d[4 * i] | (d[4 * i + 1] << 8)) * g, (float)(int16_t)(d[4 * i + 2] | (d[4 * i + 3] << 8)) * g);
+            break;
+        case Fmt::S16be:
+            for (size_t i = 0; i < n; i++)
+                conv_[i] = cf32((float)(int16_t)((d[4 * i] << 8) | d[4 * i + 1]) * g, (float)(int16_t)((d[4 * i + 2] << 8) | d[4 * i + 3]) * g);
+            break;
+        case Fmt::S8:
+            for (size_t i = 0; i < n; i++) conv_[i] = cf32((float)(int8_t)d[2 * i] * g, (float)(int8_t)d[2 * i + 1] * g);
+            break;
+        case Fmt::U8:
+            for (size_t i = 0; i < n; i++) conv_[i] = cf32(((float)d[2 * i] - 127.5f) * g, ((float)d[2 * i + 1] - 127.5f) * g);
+            break;
         }
         scrubNonFinite(conv_.data(), n);
         if (factor_ > 1) {
@@ -405,11 +533,17 @@ private:
         st.factor = factor_;
         st.mbitPerSec = mbit_;
         st.lostSamples = lost_;
+        st.header = !raw_;
         std::lock_guard<std::mutex> lk(gStateMu);
         gState[addr_] = st;
     }
 
     std::string addr_, why_;
+    std::string where_;                // host:port of addr_
+    bool raw_ = false, rawOk_ = false; // a stream without a header, and whether what was typed for it can be used
+    IqStreamRaw rawFmt_;
+    std::string rawErr_;
+    size_t skipLeft_ = 0;              // TCP without a header: bytes of the connection still to leave out
     const bool udp_;                   // datagrams to a port of this computer, not a TCP connection to the sender
     sockaddr_in from_{};               // UDP: the sender that is listened to, and when it was last heard
     bool haveFrom_ = false;
@@ -437,15 +571,18 @@ private:
 };
 
 // The entry of the stream a sender serves at host:port
-DeviceInfo iqStreamDevice(const std::string& host, int port, bool udp) {
+DeviceInfo iqStreamDevice(const std::string& host, int port, bool udp, const std::string& raw) {
     DeviceInfo d;
     d.kind = DeviceInfo::Native;
     d.board = "iqstream";
     const bool v6 = host.find(':') != std::string::npos;
     const std::string hp = (v6 ? "[" + host + "]" : host) + ":" + std::to_string(port);
-    d.nativeArgs = (udp ? "udp:" : "") + hp;
+    d.nativeArgs = (udp ? "udp:" : "") + hp + (raw.empty() ? "" : "|" + raw);
     d.serial = d.nativeArgs;
-    d.name = (udp ? "IQ stream UDP " : "IQ stream ") + hp + " (network)";
+    IqStreamRaw r;
+    std::string e;
+    const bool known = !raw.empty() && iqStreamRawParse(raw, r, e);
+    d.name = (udp ? "IQ stream UDP " : "IQ stream ") + hp + (known ? std::string(" ") + iqStreamRawTypeKey(r.type) : "") + " (network)";
     // the stream has the rate and the frequency: these only say that OnAir takes what comes
     d.minRateHz = 1e3; d.maxRateHz = 100e6;
     d.minFreqHz = 0; d.maxFreqHz = 281e12;
@@ -456,8 +593,10 @@ DeviceInfo iqStreamDevice(const std::string& host, int port, bool udp) {
 
 std::unique_ptr<IqSource> makeIqStream(const DeviceInfo& d) { return std::make_unique<IqStreamSource>(d.nativeArgs); }
 
-bool iqStreamProbe(const std::string& host, int port, int timeoutMs, std::string& err, bool udp) {
+bool iqStreamProbe(const std::string& host, int port, int timeoutMs, std::string& err, bool udp, const std::string& raw) {
     std::string e;
+    IqStreamRaw r;
+    if (!raw.empty() && !iqStreamRawParse(raw, r, err)) return false;
     const sock_t k = udp ? udpListen(host, port, e) : tcpConnect(host, port, timeoutMs, e);
     if (k == kBadSock) { err = e; return false; }
     sockShutdown(k);

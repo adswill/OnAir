@@ -3685,3 +3685,7 @@ Spectrum detail: fine	Dettaglio spettro: fine
 Spectrum detail: finest	Dettaglio spettro: finissimo
 How finely the narrowband spectrum and waterfall are resolved: fine has half the bin width of normal, finest a quarter, so CW and digital carriers stand out and close stations separate. Costs a little more CPU, and the lock restarts when you change it.	Quanto finemente sono risolti lo spettro a banda stretta e la cascata: fine ha metà della larghezza di bin di normale, finissimo un quarto, così le portanti CW e digitali risaltano e le stazioni vicine si separano. Usa un po' più di CPU e l'aggancio riparte quando lo cambi.
 Put back	Riaggancia
+Samples	Campioni
+Skip bytes	Byte da saltare
+A stream without a header is only I and Q, one after the other: say what they are and how fast they come. Nothing in it says the frequency, so it is the one set in OnAir: set there what the sender is tuned to. Skip bytes: left out in front of every datagram (UDP) or of the connection (TCP), for a sender that puts something of its own there.	Uno stream senza intestazione contiene solo I e Q, uno dopo l'altro: indica cosa sono e a che velocità arrivano. Nulla nello stream dice la frequenza, quindi vale quella impostata in OnAir: imposta lì quella su cui è sintonizzato il mittente. Byte da saltare: scartati all'inizio di ogni datagramma (UDP) o della connessione (TCP), per un mittente che vi mette qualcosa di suo.
+IQ stream without a header: taken as %.6g Msps, %d-bit; %.1f Mbit/s arrive	Stream IQ senza intestazione: letto come %.6g Msps, %d bit; arrivano %.1f Mbit/s

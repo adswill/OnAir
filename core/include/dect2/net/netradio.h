@@ -33,7 +33,19 @@ struct IqStreamState {
     int bits = 0;        // per I and per Q: 8, 16 or 32
     int factor = 1;      // the receiver gets rateHz times this (a narrow stream is interpolated)
     uint64_t lostSamples = 0;
+    bool header = true;  // false: bare samples (IqStreamRaw): the rate was typed, and the frequency is the one OnAir is set to
 };
+// An IQ stream without a header: nothing but interleaved I and Q, so what they are has to be told. As text (a network radio's
+// `remote`): "cs16,rate=2000000,skip=0"; an empty text is the stream with a header.
+struct IqStreamRaw {
+    enum Type { Cu8 = 0, Cs8, Cs16, Cs16be, Cf32, Cf32be, TypeCount } type = Cs16;   // unsigned and signed bytes, 16-bit integers, 32-bit floats (be: big endian)
+    double rateHz = 0;   // 1 kHz to 100 MHz
+    int skip = 0;        // bytes left out in front: of every datagram (UDP), of the connection (TCP)
+};
+const char* iqStreamRawTypeKey(int type);   // "cu8", "cs8", "cs16", "cs16be", "cf32", "cf32be"
+int iqStreamRawBits(int type);              // per I and per Q: 8, 16 or 32
+std::string iqStreamRawText(const IqStreamRaw& r);
+bool iqStreamRawParse(const std::string& text, IqStreamRaw& out, std::string& err);
 bool iqStreamState(const std::string& addr, IqStreamState& out);   // addr = DeviceInfo::nativeArgs of the stream; false while it does not run
 
 // SoapyRemote: one radio a server offers (the keys of its enumeration, "remote:" prefix dropped)

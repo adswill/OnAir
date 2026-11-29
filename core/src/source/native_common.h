@@ -715,9 +715,10 @@ struct IqStreamHeader {
 bool iqStreamDecodeHeader(const unsigned char* h, IqStreamHeader& out);
 // udp: the packets come as datagrams to host:port of this computer (0.0.0.0: every network interface; a multicast group is joined);
 // the probe then says whether that port can be listened on.
-DeviceInfo iqStreamDevice(const std::string& host, int port, bool udp = false);
+// raw: the text of an IqStreamRaw for a stream without a header ("": with one). It follows the address in nativeArgs after a '|'.
+DeviceInfo iqStreamDevice(const std::string& host, int port, bool udp = false, const std::string& raw = "");
 std::unique_ptr<IqSource> makeIqStream(const DeviceInfo& d);
-bool iqStreamProbe(const std::string& host, int port, int timeoutMs, std::string& err, bool udp = false);
+bool iqStreamProbe(const std::string& host, int port, int timeoutMs, std::string& err, bool udp = false, const std::string& raw = "");
 bool iqStreamStateOf(const std::string& addr, dect2::IqStreamState& out);
 void iqStreamSetFirstPacketMsForTest(int ms);   // how long a start waits for the first packet (5 s)
 DeviceInfo kiwiSdrDevice(const std::string& host, int port);
