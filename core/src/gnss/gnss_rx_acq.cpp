@@ -165,7 +165,7 @@ void GnssReceiver::Impl::runGalAcq(double seconds, double signalNow) {
     for (auto& t : trackers) nGal += t->sys == GnssGalileo;
     if (dbgP3()) {   // TEMP
         static thread_local double lastT = -1; const double tn = (double)inSamples / rate;
-        if (tn < lastT || tn - lastT >= 1.0) { lastT = tn; int np = 0; for (auto& t : trackers) np += !t->carrierLocked(); fprintf(stderr, "P3 [%p] t=%.2f gal r=%u lean=%d nGal=%d nTr=%zu nUnlocked=%d idleUntil=%.1f credit=%.0f gpsStage=%d gpsBlocks=%d\n", (void*)this, tn, r, (int)lean, nGal, trackers.size(), np, galIdleUntil, galCredit, (int)stage, gpsAcq.blocksNow()); }
+        if (tn < lastT || tn - lastT >= 1.0) { lastT = tn; int np = 0; for (auto& t : trackers) np += !t->carrierLocked(); fprintf(stderr, "P3 [%p] t=%.2f gal r=%u lean=%d nGal=%d nTr=%zu nUnlocked=%d idleUntil=%.1f credit=%.0f gpsStage=%d gpsBlocks=%d win=%.0f+-%.0f galBlocks=%d\n", (void*)this, tn, r, (int)lean, nGal, trackers.size(), np, galIdleUntil, galCredit, (int)stage, gpsAcq.blocksNow(), gpsAcq.windowCenterHz(), gpsAcq.windowHalfHz(), galAcq.blocksNow()); }
     }
     if (r != galRoundSeen) {
         galRoundSeen = r;
