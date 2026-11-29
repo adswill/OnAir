@@ -47,6 +47,8 @@ struct Result {
     bool ran = false;
     double ttff = -1;                   // first fix, signal seconds from the start
     int fixes = 0;
+    Stat horizP, vertP, speedErrP, courseErrP;   // the same from the least-squares fix (GnssFix::plain*), for the table
+    double scatterP = 0;
     Stat horiz, vert;                   // fix error against the true position at the fix's own epoch, after the first fix
     double scatter = 0;                 // rms distance of the fixes from their mean position, metres (static user)
     Stat speedErr, courseErr;           // when the receiver gives a velocity
@@ -62,7 +64,7 @@ Result measure(GnssSim& sim, const Options& o, bool wantRange) {
     res.ran = true;
     res.ttff = r.firstFix;
     uint32_t lastCount = 0;
-    std::vector<double> la, lo;
+    std::vector<double> la, lo, laP, loP;
     for (auto& t : r.reports) {
         const GnssFix& f = t.fix;
         if (!f.valid || f.fixCount == lastCount) continue;
@@ -73,24 +75,36 @@ Result measure(GnssSim& sim, const Options& o, bool wantRange) {
         double h, v;
         fixErrorAt(sim, f, &h, &v);
         res.horiz.add(h); res.vert.add(v);
+        {
+            GnssFix g = f;
+            g.latDeg = f.plainLatDeg; g.lonDeg = f.plainLonDeg; g.heightM = f.plainHeightM;
+            double hp, vp;
+            fixErrorAt(sim, g, &hp, &vp);
+            res.horizP.add(hp); res.vertP.add(vp);
+            laP.push_back(g.latDeg); loP.push_back(g.lonDeg);
+        }
         la.push_back(f.latDeg); lo.push_back(f.lonDeg);
         if (f.hasVelocity) {
             double sp, co;
             trueVelocity(sim, f.gpsTow, &sp, &co);
             res.speedErr.add(f.speedMps - sp);
-            if (sp > 1.0) res.courseErr.add(std::fmod(f.courseDeg - co + 540.0, 360.0) - 180.0);
+            res.speedErrP.add(f.plainSpeedMps - sp);
+            if (sp > 1.0) { res.courseErr.add(std::fmod(f.courseDeg - co + 540.0, 360.0) - 180.0); res.courseErrP.add(std::fmod(f.plainCourseDeg - co + 540.0, 360.0) - 180.0); }
             res.velFixes++;
         }
     }
-    if (la.size() > 1) {
+    auto scatterOf = [](const std::vector<double>& a, const std::vector<double>& b) {
+        if (a.size() < 2) return 0.0;
         double mla = 0, mlo = 0;
-        for (size_t i = 0; i < la.size(); i++) { mla += la[i]; mlo += lo[i]; }
-        mla /= (double)la.size(); mlo /= (double)la.size();
+        for (size_t i = 0; i < a.size(); i++) { mla += a[i]; mlo += b[i]; }
+        mla /= (double)a.size(); mlo /= (double)a.size();
         double s = 0;
         const double k = 3.14159265358979 / 180.0 * 6378137.0;
-        for (size_t i = 0; i < la.size(); i++) { const double dn = (la[i] - mla) * k, de = (lo[i] - mlo) * k * std::cos(mla * 3.14159265358979 / 180.0); s += dn * dn + de * de; }
-        res.scatter = std::sqrt(s / (double)la.size());
-    }
+        for (size_t i = 0; i < a.size(); i++) { const double dn = (a[i] - mla) * k, de = (b[i] - mlo) * k * std::cos(mla * 3.14159265358979 / 180.0); s += dn * dn + de * de; }
+        return std::sqrt(s / (double)a.size());
+    };
+    res.scatter = scatterOf(la, lo);
+    res.scatterP = scatterOf(laP, loP);
     res.tracked = lockedCount(r.tel);
     for (auto& s : sim.sats()) res.transmitted += s.transmitted ? 1 : 0;
     if (wantRange && r.firstFix >= 0) {
@@ -197,6 +211,11 @@ std::string errCell(const Stat& s, const char* unit = "m") {
     if (!s.n()) return "no fix";
     return num(s.rms()) + " " + unit + " rms, " + num(s.p95()) + " " + unit + " 95%, " + std::to_string(s.n()) + " fixes";
 }
+// Kalman figure, then the plain least-squares one
+std::string errCellKP(const Stat& k, const Stat& p, const char* unit = "m") {
+    if (!k.n()) return "no fix";
+    return num(k.rms()) + " " + unit + " rms, " + num(k.p95()) + " " + unit + " 95%, " + std::to_string(k.n()) + " fixes | plain " + num(p.rms()) + " rms, " + num(p.p95()) + " 95%";
+}
 
 } // namespace
 
@@ -214,23 +233,23 @@ int main() {
     rows.push_back({"time to first fix, cold (8-10 GPS satellites, 44 dB-Hz)", st.ttff >= 0 ? num(st.ttff, "%.1f") + " s" : "no fix"});
     rows.push_back({"time to first fix, warm", "N/A (phase 2: the receiver takes no stored almanac or position)"});
     rows.push_back({"time to first fix, hot", "N/A (phase 2: the receiver takes no stored ephemeris or clock)"});
-    rows.push_back({"horizontal error, static user", errCell(st.horiz)});
-    rows.push_back({"vertical error, static user", errCell(st.vert)});
-    rows.push_back({"static scatter (fixes about their mean)", st.fixes > 1 ? num(st.scatter) + " m rms" : "no fix"});
+    rows.push_back({"horizontal error, static user", errCellKP(st.horiz, st.horizP)});
+    rows.push_back({"vertical error, static user", errCellKP(st.vert, st.vertP)});
+    rows.push_back({"static scatter (fixes about their mean)", st.fixes > 1 ? num(st.scatter) + " m rms | plain " + num(st.scatterP) + " m rms" : "no fix"});
     rows.push_back({"pseudorange error, static (rms over satellites)", num(st.prRms) + " m"});
-    rows.push_back({"velocity error, static (speed)", st.velFixes ? num(st.speedErr.rms(), "%.3f") + " m/s rms, " + num(st.speedErr.p95(), "%.3f") + " 95%, " + std::to_string(st.velFixes) + " fixes" : "no velocity"});
-    rows.push_back({"velocity error, moving (speed)", mv.velFixes ? num(mv.speedErr.rms(), "%.3f") + " m/s rms, " + num(mv.speedErr.p95(), "%.3f") + " 95%, " + std::to_string(mv.velFixes) + " fixes" : "no velocity"});
-    rows.push_back({"velocity error, moving (course)", mv.courseErr.n() ? num(mv.courseErr.rms(), "%.1f") + " deg rms, " + num(mv.courseErr.p95(), "%.1f") + " 95%" : "no velocity"});
-    rows.push_back({std::string("moving user, 15 m/s with a 90 degree turn: horizontal"), errCell(mv.horiz)});
-    rows.push_back({"moving user: vertical", errCell(mv.vert)});
-    rows.push_back({"multipath (echoes 15-80 m, 5-10 dB down): horizontal", errCell(mp.horiz)});
-    rows.push_back({"multipath: vertical", errCell(mp.vert)});
+    rows.push_back({"velocity error, static (speed)", st.velFixes ? num(st.speedErr.rms(), "%.3f") + " m/s rms, " + num(st.speedErr.p95(), "%.3f") + " 95%, " + std::to_string(st.velFixes) + " fixes | plain " + num(st.speedErrP.rms(), "%.3f") + " rms" : "no velocity"});
+    rows.push_back({"velocity error, moving (speed)", mv.velFixes ? num(mv.speedErr.rms(), "%.3f") + " m/s rms, " + num(mv.speedErr.p95(), "%.3f") + " 95%, " + std::to_string(mv.velFixes) + " fixes | plain " + num(mv.speedErrP.rms(), "%.3f") + " rms" : "no velocity"});
+    rows.push_back({"velocity error, moving (course)", mv.courseErr.n() ? num(mv.courseErr.rms(), "%.1f") + " deg rms, " + num(mv.courseErr.p95(), "%.1f") + " 95% | plain " + num(mv.courseErrP.rms(), "%.1f") + " rms" : "no velocity"});
+    rows.push_back({std::string("moving user, 15 m/s with a 90 degree turn: horizontal"), errCellKP(mv.horiz, mv.horizP)});
+    rows.push_back({"moving user: vertical", errCellKP(mv.vert, mv.vertP)});
+    rows.push_back({"multipath (echoes 15-80 m, 5-10 dB down): horizontal", errCellKP(mp.horiz, mp.horizP)});
+    rows.push_back({"multipath: vertical", errCellKP(mp.vert, mp.vertP)});
     rows.push_back({"multipath: pseudorange error (rms over satellites)", num(mp.prRms) + " m (clean " + num(st.prRms) + " m)"});
-    rows.push_back({"oscillator 2 ppm + 0.5 Hz/s drift: first fix / horizontal", (osc.ttff >= 0 ? num(osc.ttff, "%.1f") + " s / " : std::string("no fix / ")) + errCell(osc.horiz)});
+    rows.push_back({"oscillator 2 ppm + 0.5 Hz/s drift: first fix / horizontal", (osc.ttff >= 0 ? num(osc.ttff, "%.1f") + " s / " : std::string("no fix / ")) + errCellKP(osc.horiz, osc.horizP)});
     const char* lv[3] = {"36", "30", "25"};
     for (int i = 0; i < 3; i++) {
         const Result& r = gRes[3 + i];
-        rows.push_back({std::string("satellites tracked, zenith ") + lv[i] + " dB-Hz", std::to_string(r.tracked) + " of " + std::to_string(r.transmitted) + (r.fixes ? ", fix with " + std::to_string(r.nSatsInFix) + " satellites, " + num(r.horiz.rms()) + " m rms" : ", no fix")});
+        rows.push_back({std::string("satellites tracked, zenith ") + lv[i] + " dB-Hz", std::to_string(r.tracked) + " of " + std::to_string(r.transmitted) + (r.fixes ? ", fix with " + std::to_string(r.nSatsInFix) + " satellites, " + num(r.horiz.rms()) + " m rms (plain " + num(r.horizP.rms()) + ")" : ", no fix")});
     }
     size_t w = 0;
     for (auto& r : rows) w = std::max(w, r.first.size());
@@ -241,6 +260,9 @@ int main() {
     int bad = 0;
     if (!st.velFixes || st.speedErr.rms() >= 0.2) { printf("FAIL static speed rms %.3f m/s (limit 0.2, %d fixes)\n", st.speedErr.rms(), st.velFixes); bad++; }
     if (!mv.velFixes || mv.speedErr.rms() >= 0.2) { printf("FAIL moving speed rms %.3f m/s (limit 0.2, %d fixes)\n", mv.speedErr.rms(), mv.velFixes); bad++; }
+    // 4.8 phase 1 part B: the Kalman filter must not be worse than the plain solution it started from
+    if (!st.horiz.n() || st.scatter >= 0.63) { printf("FAIL Kalman static scatter %.2f m (limit 0.63)\n", st.scatter); bad++; }
+    if (!mv.horiz.n() || mv.horiz.rms() > 0.81 || mv.vert.rms() > 1.73) { printf("FAIL Kalman moving %.2f m H / %.2f m V (limits 0.81 / 1.73)\n", mv.horiz.rms(), mv.vert.rms()); bad++; }
     printf("  noise only, 30 s, no satellite: channels locked   %d\n", gNoiseLocks);
     if (gNoiseLocks != 0) { printf("false lock in noise\n"); return 1; }
     if (fails || bad) { printf("%d failure(s)\n", fails + bad); return 1; }
