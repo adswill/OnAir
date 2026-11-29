@@ -56,6 +56,7 @@ struct Fake {
     sock_t ls = kBadSock;
     int port = 0;
     std::thread th;
+    std::vector<std::thread> conns;   // one thread per connection: the stream and the waterfall of a client are open together
     std::atomic<bool> run{true};
     std::atomic<int> dropNow{0}, timeLimit{0}, junk{0}, gap{0}, hugeFrame{0}, connections{0}, resetSeq{0}, slowFrame{0};
     std::atomic<int> noIq{0};   // 1: MSG lines instead of IQ frames, 2: mono audio frames instead of IQ (the connection stays open: a stall)
@@ -64,6 +65,10 @@ struct Fake {
     std::string path;
     bool streaming = false, gotMod = false, gotAgc = false;
     std::atomic<uint32_t> seq{100};
+    std::atomic<double> carrierHz{0};   // W/F lines: a +40 dB line at this RF frequency over a -100 dBm floor
+    std::atomic<double> wfMaxHz{30e6};
+    std::atomic<int> wfBins{1024};
+    std::atomic<int> wfLines{0};
 
     bool has(const std::string& l) { std::lock_guard<std::mutex> lk(mu); for (auto& x : log) if (x == l) return true; return false; }
     bool hasPrefix(const std::string& p) { std::lock_guard<std::mutex> lk(mu); for (auto& x : log) if (x.compare(0, p.size(), p) == 0) return true; return false; }
@@ -87,7 +92,7 @@ struct Fake {
         th = std::thread([this] { loop(); });
         return true;
     }
-    void stop() { run = false; if (th.joinable()) th.join(); if (ls != kBadSock) sockClose(ls); }
+    void stop() { run = false; if (th.joinable()) th.join(); for (auto& c : conns) if (c.joinable()) c.join(); if (ls != kBadSock) sockClose(ls); }
 
     static void wsSend(sock_t c, int op, const std::string& p) {
         std::string f;
@@ -127,7 +132,10 @@ struct Fake {
         const std::string key = head.substr(k + 19, head.find("\r\n", k) - k - 19);
         const std::string r = "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: " + wsAcceptKey(key) + "\r\n\r\n";
         sockSendAll(c, r.data(), r.size());
-        { std::lock_guard<std::mutex> lk(mu); streaming = false; gotMod = gotAgc = false; }
+        const bool wf = path.size() > 4 && path.compare(path.size() - 4, 4, "/W/F") == 0;
+        int wfZoom = -1;
+        double wfCfHz = 0;
+        if (!wf) { std::lock_guard<std::mutex> lk(mu); streaming = false; gotMod = gotAgc = false; }
         int tick = 0;
         while (run) {
             if (dropNow.exchange(0)) return;
@@ -156,7 +164,23 @@ struct Fake {
             if (resetSeq.exchange(0)) seq = 0;   // the server counts from a new start
             bool s;
             { std::lock_guard<std::mutex> lk(mu); s = streaming; }
-            if (s && (++tick % 3) == 0) {
+            if (wf && wfZoom >= 0 && (++tick % 3) == 0) {   // a waterfall line of the view the client asked for, 1024 pixels (or what the fake is set to)
+                const int nb = wfBins.load();
+                const double mx = wfMaxHz.load(), binHz = mx / ((double)nb * std::ldexp(1.0, wfZoom)), total = (double)nb * std::ldexp(1.0, wfZoom);
+                double x0 = std::floor((wfCfHz - binHz * nb / 2) / binHz);
+                x0 = std::min(std::max(x0, 0.0), total - nb);
+                std::string fr = "W/F";
+                fr += (char)0;
+                const uint32_t xb = (uint32_t)x0, fz = (uint32_t)wfZoom, sq = (uint32_t)wfLines++;
+                for (uint32_t v : {xb, fz, sq}) for (int b = 0; b < 4; b++) fr += (char)(v >> (8 * b) & 255);
+                const double car = carrierHz.load();
+                for (int i = 0; i < nb; i++) {
+                    const double lo = (x0 + i) * binHz;
+                    fr += (char)((car >= lo && car < lo + binHz) ? 255 - 60 : 255 - 100);
+                }
+                wsSend(c, 2, fr);
+            }
+            if (!wf && s && (++tick % 3) == 0) {
                 const int q = noIq.load();
                 if (q == 1) wsSend(c, 2, msgFrame("stats_cpu=12"));
                 else if (q == 2) wsSend(c, 2, sndFrame(seq++, 512, 1, 1, 0x00));
@@ -175,6 +199,7 @@ struct Fake {
             if (op == 8) return;
             if (op != 1) continue;
             { std::lock_guard<std::mutex> lk(mu); log.push_back(p); }
+            if (wf && p.compare(0, 9, "SET zoom=") == 0) { wfZoom = atoi(p.c_str() + 9); const size_t k2 = p.find("cf="); wfCfHz = k2 == std::string::npos ? 0 : atof(p.c_str() + k2 + 3) * 1000; continue; }
             if (p.compare(0, 8, "SET auth") == 0) {
                 if (mode == Busy) { wsSend(c, 2, msgFrame("sample_rate=11998.9")); wsSend(c, 2, msgFrame("too_busy=4")); continue; }
                 if (mode == BadPw) { wsSend(c, 2, msgFrame("sample_rate=11998.9")); wsSend(c, 2, msgFrame("badp=1")); continue; }
@@ -200,9 +225,7 @@ struct Fake {
             if (c == kBadSock) { std::this_thread::sleep_for(std::chrono::milliseconds(5)); continue; }
             sockSetNonBlocking(c, false);
             connections++;
-            serve(c);
-            sockShutdown(c);
-            sockClose(c);
+            conns.emplace_back([this, c] { serve(c); sockShutdown(c); sockClose(c); });
         }
     }
 };
@@ -280,6 +303,129 @@ static void pureTests() {
     }
 }
 
+
+// A W/F line as the server builds it (the same rule as the fake): bins fftBins << zoom over maxHz, the line starts at xBin, one carrier
+static std::string wfLineFor(double maxHz, int fftBins, int zoom, double cfHz, double carrierHz, uint32_t* xbOut = nullptr) {
+    const double total = (double)fftBins * std::ldexp(1.0, zoom), binHz = maxHz / total;
+    double x0 = std::floor((cfHz - binHz * fftBins / 2) / binHz);
+    x0 = std::min(std::max(x0, 0.0), total - fftBins);
+    std::string fr = "W/F";
+    fr += (char)0;
+    const uint32_t v3[3] = {(uint32_t)x0, (uint32_t)zoom, 7};
+    for (uint32_t v : v3) for (int b = 0; b < 4; b++) fr += (char)(v >> (8 * b) & 255);
+    for (int i = 0; i < fftBins; i++) { const double lo = (x0 + i) * binHz; fr += (char)((carrierHz >= lo && carrierHz < lo + binHz) ? 195 : 155); }
+    if (xbOut) *xbOut = (uint32_t)x0;
+    return fr;
+}
+
+static void wfPureTests() {
+    // zoom for a span: the largest zoom that still holds it
+    CHECK(kiwi::wfZoomForSpan(30e6, 30e6) == 0 && kiwi::wfZoomForSpan(30e6, 252000) == 6 && kiwi::wfZoomForSpan(30e6, 1.008e6) == 4 && kiwi::wfZoomForSpan(30e6, 100) == 14);
+    CHECK(kiwi::wfViewCmd(6, 7174000) == "SET zoom=6 cf=7174.000");
+    CHECK(std::fabs(kiwi::wfSpanHz(30e6, 7) - 234375.0) < 1e-6 && std::fabs(kiwi::wfBinHz(30e6, 1024, 0) - 29296.875) < 1e-6);
+    // bin to frequency at every zoom: a carrier in the line comes back at its frequency (within a pixel) after the cut to 4096 bins, for the Kiwi's 1024 pixels
+    // and for a line of another size (a Web-888 style server); centres across the band, including both edges where the server clamps the view
+    for (int bins : {1024, 2048}) for (int z = 0; z <= 14; z++) for (double cf : {5e3, 1.1e6, 7.1e6, 15e6, 29.9e6}) {
+        const double span = kiwi::wfSpanHz(30e6, z), binHz = kiwi::wfBinHz(30e6, (size_t)bins, z);
+        const double carrier = cf + 0.3 * span * 0.5;   // inside the line when it is not clamped
+        uint32_t xb = 0;
+        const std::string fr = wfLineFor(30e6, bins, z, cf, carrier, &xb);
+        kiwi::Wf w;
+        CHECK(kiwi::parseWf((const unsigned char*)fr.data(), fr.size(), w) && kiwi::wfZoom(w) == z && w.pixels == (size_t)bins);
+        // window: a quarter of the line's span around the carrier, where the line covers it (it can be clamped at the edges)
+        const double win = std::max(binHz * 16, span / 4);
+        std::vector<float> db;
+        const bool ok = kiwi::wfResample((const unsigned char*)fr.data(), w, 30e6, (size_t)bins, carrier, win, 4096, db);
+        const double lo = kiwi::wfPixelHz(w, 0, 30e6, (size_t)bins), hi = lo + binHz * bins;
+        if (carrier - win / 2 >= lo && carrier + win / 2 <= hi && carrier >= lo && carrier < hi) {
+            CHECK(ok);
+            if (ok) {
+                size_t pk = 0;
+                for (size_t i = 1; i < db.size(); i++) if (db[i] > db[pk]) pk = i;
+                const double hz = carrier - win / 2 + (pk + 0.5) * win / 4096;
+                CHECK(std::fabs(hz - carrier) <= 1.01 * binHz + win / 4096);   // within one source pixel
+                CHECK(std::fabs(db[pk] - (-60)) < 3.0 && std::fabs(db[0] - (-100)) < 3.0);
+            }
+        }
+    }
+    // a window the line does not hold is refused (a view that was just changed)
+    { uint32_t xb; const std::string fr = wfLineFor(30e6, 1024, 6, 7.1e6, 7.1e6, &xb); kiwi::Wf w; kiwi::parseWf((const unsigned char*)fr.data(), fr.size(), w);
+      std::vector<float> db;
+      CHECK(!kiwi::wfResample((const unsigned char*)fr.data(), w, 30e6, 1024, 7.1e6 + 2e6, 252000, 512, db) && !kiwi::wfResample((const unsigned char*)fr.data(), w, 30e6, 1024, 7.1e6, 5e6, 512, db)); }
+    // where the Kiwi's IQ lands for a mode with a tune offset (the question of a signal 100 kHz off): the dial sits at -offset from the radio's centre, so the
+    // axis centre (radio centre) minus the offset is the dial, for every offset the modes use
+    for (double off : {0.0, 20e3, 100e3, 250e3, 1e6}) {
+        const int L = std::fabs(off) > 100000 ? 84 : 21;
+        kiwi::Upsampler u;
+        u.configure(L, off);
+        std::vector<std::complex<float>> in(1200, std::complex<float>(0.5f, -0.25f)), out;   // a carrier on the dial: DC at the Kiwi's centre
+        u.process(in.data(), in.size(), out);
+        const double fs = 12000.0 * L;
+        if (std::fabs(off) < fs / 2 - 20000) {
+            CHECK(goertzel(out, 20000, 4000, -off, fs) > 0.5);
+            if (off != 0) CHECK(goertzel(out, 20000, 4000, off, fs) < 0.02);
+        }
+    }
+}
+
+static void wfLiveTests() {
+    Fake f; CHECK(f.start());
+    f.carrierHz = 7110e3;
+    NetRadio nr; nr.type = NetRadio::KiwiSdr; nr.host = "127.0.0.1"; nr.port = f.port;
+    const auto devs = netRadioDevices({nr});
+    CHECK(devs.size() == 1);
+    if (devs.empty()) { f.stop(); return; }
+    bool hasNowf = false;
+    for (const auto& st : devs[0].settings) hasNowf = hasNowf || st.key == "nowf";
+    CHECK(hasNowf);
+    auto src = native::makeKiwiSdr(devs[0]);
+    IqRing ring(1u << 22);
+    TuneSettings t;
+    t.centerHz = 7074e3 + 100e3;   // a mode with a 100 kHz tune offset: the radio centre is 7174 kHz, the dial 7074 kHz
+    t.sampleRate = 2e6;
+    t.radio["tune_offset_hz"] = "100000";
+    std::string err;
+    CHECK(src->start(t, ring, err));
+    CHECK(eventually([&] { return f.hasPrefix("SET zoom="); }));
+    CHECK(f.has("SET zoom=6 cf=7174.000"));   // 252 kHz of window: the 469 kHz view
+    { std::lock_guard<std::mutex> lk(f.mu); CHECK(f.path.size() > 4 && f.path.compare(f.path.size() - 4, 4, "/W/F") == 0); }
+    WideLine wl;
+    CHECK(eventually([&] { return src->wideSpectrum(4096, wl); }));
+    CHECK(wl.db.size() == 4096);
+    if (wl.db.size() == 4096) {
+        size_t pk = 0;
+        for (size_t i = 1; i < wl.db.size(); i++) if (wl.db[i] > wl.db[pk]) pk = i;
+        const double hz = (7174e3 - 126e3) + (pk + 0.5) * 252000.0 / 4096;   // the window's left edge + the bin
+        CHECK(std::fabs(hz - 7110e3) < 600);   // one pixel of the 469 kHz view is 458 Hz
+        CHECK(std::fabs(wl.db[pk] + 60) < 3.0 && std::fabs(wl.db[10] + 100) < 3.0);
+    }
+    // the view follows a retune and a new line arrives
+    const uint64_t s0 = wl.seq;
+    t.centerHz = 14074e3 + 100e3;
+    f.carrierHz = 14090e3;
+    CHECK(src->retune(t, err));
+    CHECK(eventually([&] { return f.has("SET zoom=6 cf=14174.000"); }));
+    CHECK(eventually([&] { return src->wideSpectrum(4096, wl) && wl.seq != s0 && wl.db.size() == 4096 && [&] { size_t pk = 0; for (size_t i = 1; i < wl.db.size(); i++) if (wl.db[i] > wl.db[pk]) pk = i; return std::fabs((14174e3 - 126e3) + (pk + 0.5) * 252000.0 / 4096 - 14090e3) < 600; }(); }));
+    src->stop();
+    f.stop();
+    // the setting that turns it off: no second connection, no wide spectrum
+    Fake g; CHECK(g.start());
+    nr.port = g.port;
+    auto d2 = netRadioDevices({nr})[0];
+    auto s2 = native::makeKiwiSdr(d2);
+    IqRing ring2(1u << 20);
+    TuneSettings t2 = t;
+    t2.centerHz = 7074e3;
+    t2.radio.erase("tune_offset_hz");
+    t2.radio["nowf"] = "1";
+    CHECK(s2->start(t2, ring2, err));
+    std::this_thread::sleep_for(std::chrono::milliseconds(600));
+    WideLine w2;
+    CHECK(!s2->wideSpectrum(1024, w2) && !g.hasPrefix("SET zoom=") && g.connections == 1);
+    s2->stop();
+    g.stop();
+}
+
 static void listTests() {
     const std::string js =
         "var kiwisdr_com = [\n{ \"name\": \"Test Kiwi 1\", \"sdr_hw\": \"KiwiSDR 2 v1.800\", \"bands\": \"0-30000000\", \"users\": 1, \"users_max\": 4, \"gps\": \"(51.5, -0.12)\","
@@ -321,7 +467,9 @@ int main() {
     signal(SIGPIPE, SIG_IGN);
 #endif
     pureTests();
+    wfPureTests();
     listTests();
+    wfLiveTests();
     native::kiwiSetBackoffForTest(80, 400);
     native::kiwiSetStallForTest(3000);   // the cut frame of the slow-link step pauses 1.4 s (past the 1 s receive timeout): the stall limit needs a wide margin over it on a loaded runner
 
@@ -378,6 +526,7 @@ int main() {
     auto src = native::makeKiwiSdr(d);
     IqRing ring(1u << 22);
     TuneSettings t;
+    t.radio["nowf"] = "1";   // the 12 kHz stream alone: the waterfall connection has its own test (wfLiveTests)
     t.centerHz = 7074e3 + 20000;   // a mode with a 20 kHz tune offset: the dial is 7074 kHz
     t.sampleRate = 2e6;
     t.radio["tune_offset_hz"] = "20000";
