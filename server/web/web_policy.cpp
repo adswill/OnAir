@@ -104,6 +104,7 @@ const std::set<std::string>& restrictedKnownKinds() {
     "sitor", "pactor2", "pactor3", "pactor4",
     "espnow",   // 4.1: ESP-NOW; blocked until the owner approves it for web listeners
     "cats",     // 4.7: CATS balloon packet radio; blocked until the owner approves it for web listeners
+    "sidewalk",     // 4.8: Amazon Sidewalk FSK link; blocked until the owner approves it for web listeners
     "cmmb",     // 4.7: CMMB mobile TV broadcast receiver; blocked until the owner approves it for web listeners
     "rpr",      // 4.1: Robust Packet (physical layer, needs a recording); blocked until the owner approves it for web listeners
     };
