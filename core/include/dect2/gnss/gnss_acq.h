@@ -70,7 +70,7 @@ public:
     double windowHalfHz() const { return 0.5 * binHz_ * (qHi_ - qLo_ + 1); }
     int blocksNow() const { return blocks_; }
     void endRound() { if (state_ == 1) qPos_ = queue_.size(); }   // give up the round in progress: the next call takes a new segment
-    static constexpr int kMaxBlocks = 64;
+    static constexpr int kMaxBlocks = 256;
     // A sample clock that does not follow the oscillator (measured on the satellites already tracked): the code runs this fraction faster against
     // the samples than its Doppler says. The integration follows it (the narrow peak of a BOC code smears within 16 ms at 20 ppm otherwise).
     void setCodeRateError(double frac) { codeRateFrac_ = frac; }

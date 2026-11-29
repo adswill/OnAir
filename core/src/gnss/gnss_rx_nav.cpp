@@ -203,7 +203,7 @@ void GnssReceiver::Impl::runTrackers(double signalNow) {
         if (trackers[i]->lost()) {
             okRetired += trackers[i]->framesOk(); badRetired += trackers[i]->framesBad();
             // a lost satellite is found again sooner by a short round than at the end of a long one
-            if (trackers[i]->band == 0 && longRound && trackers[i]->lockSeconds() > 0.5) { gpsAcq.endRound(); longRound = false; }
+            if (trackers[i]->band == 0 && longRound && trackers[i]->lockSeconds() > 0.5) { gpsAcq.endRound(); longRound = false; longLevel = 0; }
             const std::string why = trackers[i]->lostReason();
             logf(satName(trackers[i]->sys, trackers[i]->prn) + (trackers[i]->wasPullInTimeout() ? " not confirmed" : " lost") + (why.empty() ? "" : ": " + why));
             diagTrackerEnded(satName(trackers[i]->sys, trackers[i]->prn), trackers[i]->wasPullInTimeout(), why);
