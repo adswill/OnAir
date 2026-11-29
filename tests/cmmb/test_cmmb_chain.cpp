@@ -164,7 +164,10 @@ int main() {
         }
         Chain chain(cfg, 1);
         chain.setBlocking(blocking);
+        // the worker holds its slots while the burst comes in: the queue keeps kQueueLimit of them, so the drops are exact
+        if (!blocking) chain.pauseWorkerForTest(true);
         for (auto& c : all) chain.pushSlot(c.data(), c.size());
+        chain.pauseWorkerForTest(false);
         chain.flush([](const uint8_t*, size_t, double) {});
         const Chain::Stats st = chain.stats();
         printf("  overload, %-12s %llu slots dropped, codewords %llu ok, %llu bad, %llu dropped\n", blocking ? "blocking:" : "non-blocking:",
@@ -174,7 +177,13 @@ int main() {
         CHECK(st.codewordsDropped == st.slotsDropped * (uint64_t)nCw, "%llu slots, %llu codewords dropped", (unsigned long long)st.slotsDropped,
               (unsigned long long)st.codewordsDropped);
         if (blocking) CHECK(st.slotsDropped == 0, "%llu slots dropped with back-pressure", (unsigned long long)st.slotsDropped);
-        else CHECK(st.slotsDropped > 0, "a burst of %d slots into one worker dropped nothing", slots);
+        else {
+            const uint64_t kQueueLimit = 4;   // the slots a worker keeps waiting (cmmb_chain.cpp)
+            CHECK(st.slotsDropped == (uint64_t)slots - kQueueLimit, "%llu slots dropped, expected %d", (unsigned long long)st.slotsDropped,
+                  slots - (int)kQueueLimit);
+            CHECK(st.codewordsOk + st.codewordsBad == kQueueLimit * (uint64_t)nCw, "the %llu kept slots decode",
+                  (unsigned long long)kQueueLimit);
+        }
     }
 
     printf(failures ? "cmmb_chain: %d FAILED\n" : "cmmb_chain: all passed\n", failures);

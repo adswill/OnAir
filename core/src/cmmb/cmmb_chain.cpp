@@ -150,6 +150,7 @@ struct ChainState {
     std::mutex mu;
     std::condition_variable cv, doneCv, spaceCv;
     std::atomic<bool> blocking{false};
+    std::atomic<bool> paused{false};   // test hook: the workers take no slot while set
     std::deque<Job> queue;
     std::map<uint64_t, Result> done;
     uint64_t nextSeq = 0, nextOut = 0;
@@ -349,7 +350,7 @@ void ChainState::workerLoop() {
         Job job;
         {
             std::unique_lock<std::mutex> lk(mu);
-            cv.wait(lk, [this] { return stop || !queue.empty(); });
+            cv.wait(lk, [this] { return stop || (!paused.load() && !queue.empty()); });
             if (stop) return;
             job = std::move(queue.front());
             queue.pop_front();
@@ -784,6 +785,14 @@ void Chain::poll(const PacketCb& cb) { state_->collect(cb, false); }
 void Chain::flush(const PacketCb& cb) { state_->collect(cb, true); }
 
 void Chain::setBlocking(bool on) { state_->blocking = on; }
+
+void Chain::pauseWorkerForTest(bool on) {
+    {
+        std::lock_guard<std::mutex> lk(state_->mu);
+        state_->paused = on;
+    }
+    state_->cv.notify_all();
+}
 
 Chain::Stats Chain::stats() const {
     std::lock_guard<std::mutex> lk(state_->mu);
