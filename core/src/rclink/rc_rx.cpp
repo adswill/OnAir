@@ -44,6 +44,18 @@ ModeTuning rcLinkTuning() {
     return t;
 }
 
+ModeTuning crossfireTuning() {
+    ModeTuning t;
+    t.stdMode = 908;
+    t.id = "crossfire";
+    t.name = "TBS Crossfire";
+    t.minMhz = 860; t.maxMhz = 930; t.defMhz = 915;
+    t.sampleRate = 8e6;
+    t.bandwidthMhz = 8;
+    t.minSampleRate = 6e6;   // lower rates hear too few of the hop channels to see the pattern
+    return t;
+}
+
 namespace {
 struct FskDef {
     int proto = 0;

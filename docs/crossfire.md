@@ -4,6 +4,12 @@ Crossfire is a long range radio-control link on 868 MHz (Europe) and 915 MHz (Am
 **identifies and measures it; it does not decode any packet**. The CRSF serial protocol that is published is the wired protocol between a receiver and a
 flight controller, not the radio one.
 
+## As its own mode
+"TBS Crossfire" is its own entry in the mode list (family 906, engine standard 908, minimum capture rate 6 Msps, 860 - 930 MHz, default 915 MHz). It runs the
+RC link receiver (`RcLinkReceiver`) with only the Crossfire identifier on, so it never names another RC link. The screen lists the links recognised (band,
+packet rate, hop channels heard, spread, signal level) and the measurements behind each. Below 6 Msps too few of the hop channels are inside the capture to see the
+pattern, so the mode refuses lower rates. Receive only; identification and measurements only.
+
 ## What OnAir shows
 A "TBS Crossfire" link line (protocol bit `rclink::Crossfire`) with: packet rate (about 150 Hz), number of channels used and the span they cover, FSK shift,
 burst length, signal strength, the band (when the radio's centre frequency is known) and whether the uplink and downlink bursts are both seen.
@@ -27,6 +33,9 @@ and 4 Hz LoRa modes, and the binding / firmware-update LoRa mode, are not identi
 units (about 15 kHz apart), so only the lattice, not an absolute frequency, is used.
 
 ## Tests
+`tests/crossfire/test_crossfire_engine.cpp` runs the mode's receiver at 6 and 8 Msps with carrier offset, off-centre capture, clock error, the 868 plan and an unknown
+centre; `tests/app/test_crossfire_mode.cpp` checks the wiring. The signal generator is `tests/rclink/xf_test_gen.h`.
+
 `tests/rclink/test_rclink_crossfire.cpp` builds its signal from the facts above only (random payload, assumed preamble and Gaussian filter: it is not a
 recording and not the real frame). Hop pattern, both bands, race / paired / CE / AU plans, carrier offsets, off-centre capture, clock error and a noise sweep
 are covered; FrSky, FlySky, S-FHSS, a fixed periodic transmitter, a 9 ms and a 50 Hz hopper, a hopper off the grid, a 500 kHz LoRa hopper and noise are never named.

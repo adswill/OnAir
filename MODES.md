@@ -2,7 +2,7 @@
 
 Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/mode_table.cpp` by `tools/gen_modes_list.py`; don't edit by hand. The quick gate fails when this file is out of date.
 
-**397 modes.**
+**398 modes.**
 
 ## TV (18)
 
@@ -311,7 +311,7 @@ Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/m
 - **DECT NR+** - DECT NR+ (ETSI TS 103 636): the license-exempt 1.9 GHz mesh standard. Tune the channel centre (1881.792 MHz and up in 0.864 MHz steps), 4 Msps. Control field only
 - **Flipper Zero Sub-GHz chat** - Flipper Zero Sub-GHz chat: talk to Flippers on 433.92 MHz, plain or AES-encrypted (receive and send)
 
-## Radio Control & Drones (9)
+## Radio Control & Drones (10)
 
 - **RC model PPM (72 MHz)** - RC model PPM: channel count and stick values
 - **ExpressLRS** - ExpressLRS: open-source RC link. Receive only. Tune the middle of the hop plan (EU868 866.4 MHz) with a wide sample rate
@@ -320,6 +320,7 @@ Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/m
 - **FlySky RC (AFHDS / 2A)** - FlySky AFHDS / AFHDS 2A: 2.4 GHz RC link monitor, receive only. Needs a 2.4 GHz SDR
 - **Futaba RC (S-FHSS)** - Futaba S-FHSS: 2.4 GHz RC link monitor, receive only. Needs a 2.4 GHz SDR
 - **Spektrum RC (DSM2 / DSMX)** - Spektrum DSM2 / DSMX: 2.4 GHz RC link monitor, receive only. 8 Msps or more around 2.44 GHz
+- **TBS Crossfire** - TBS Crossfire 868 / 915 MHz long-range RC link, identification and measurements only: the radio protocol is not published, so no packet is decoded. The 150 Hz FSK mode is recognised from its hop pattern (6.67 ms hops on a 260 kHz grid, uplink and downlink); you see the band, the hop channels heard, the packet rate and the signal level. The 50 Hz and 4 Hz LoRa modes are not identified.
 - **wfb-ng / OpenHD** - wfb-ng / OpenHD: open digital video links for drones (Wi-Fi radios in monitor mode). Receive only. 20 Msps. Video stays encrypted, structure only
 - **nRF24L01 (needs a user test)** - nRF24L01: Enhanced ShockBurst frames of mice, sensors and remotes on one 2.4 GHz channel (needs a 2.4 GHz SDR)
 

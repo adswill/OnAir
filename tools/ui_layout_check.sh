@@ -131,6 +131,7 @@ cmmb	--mode cmmb	Overview|CMMB
 rpr	--mode rpr	Overview|Robust Packet|Receiver|History
 cats	--mode cats	Overview|CATS|Receiver|History
 sidewalk	--mode sidewalk	Overview|Sidewalk|Receiver|History
+crossfire	--mode crossfire	Overview|Crossfire|Receiver|History
 inmsat	--mode inmsat	Overview|Inmarsat|Receiver|History
 nrf24	--mode nrf24	Overview|nRF24|Receiver|History
 atis	--mode atis	Overview|ATIS|Receiver|History

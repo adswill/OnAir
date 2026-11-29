@@ -168,6 +168,7 @@ Several branches picked numbers on their own; the later ones were moved (integ-3
 | Kenwood FleetSync | 347 | 349 | 348 | 218 (shared with the channelised voice modes) | feat42-fleetsync | 4.2; ID bursts only (fleet, unit), the rest of the burst is not published |
 | CATS | 900 | 902 | 901 | 900 | feat47-643c | 4.7; balloon packet radio (#643), 9600 bd 2-FSK, LDPC; simulated signals only |
 | Amazon Sidewalk | 905 | 907 | 906 | 905 | feat48-sidewalk | 4.8; sub-GHz FSK link headers only (beacons, message headers, hop sequence), payloads encrypted; simulated signals only |
+| TBS Crossfire | 906 | 908 | 907 | 906 | feat48-crossfire | 4.8; identification only (150 Hz FSK hop pattern, band, rate, channels), the radio protocol is not public; runs the RC link receiver with only the Crossfire identifier on; simulated signals only |
 | Plugins | 999 | 1001 | - | - | | |
 | Mode Builder | 19999 | - | - | - | mode-builder-030 | |
 | custom modes (Mode Builder) | 20000+ | family + 2 | - | - | mode-builder-030 | kCustomFamilyBase, saved by number in modes/registered.txt |

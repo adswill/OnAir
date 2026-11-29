@@ -20,6 +20,7 @@ INC = g.INC
 ENGINE_H = os.path.join(INC, "dect2", "engine", "engine.h")
 OUT = os.path.join(ROOT, "core", "src", "results", "web_options_gen.cpp")
 SIMPLE_OPTS = 4
+SHARED_MEMBER = {907}   # TBS Crossfire (engine.crossfire()) reports through the RC link telemetry member: no options of its own
 
 NUM_T = {"int": "int", "unsigned": "int", "unsigned int": "int", "uint32_t": "int", "int32_t": "int", "uint16_t": "int", "int16_t": "int",
          "uint8_t": "int", "int8_t": "int", "size_t": "int", "long": "int", "float": "num", "double": "num", "bool": "bool"}
@@ -164,6 +165,9 @@ def main():
     skipped = collections.Counter()
     for sd in sorted(smap):
         mem = smap[sd]
+        if sd in SHARED_MEMBER:   # a second mode that uses another mode's telemetry member: the accessor would reach the other mode's receiver
+            report["shares a member"] += 1
+            continue
         if mem not in acc:
             report["no accessor"] += 1
             continue
