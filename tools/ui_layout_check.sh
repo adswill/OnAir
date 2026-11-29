@@ -133,6 +133,7 @@ cats	--mode cats	Overview|CATS|Receiver|History
 sidewalk	--mode sidewalk	Overview|Sidewalk|Receiver|History
 dvbnip	--mode dvbnip	Overview|DVB-NIP|Receiver|History
 lrfhss	--mode lrfhss	Overview|LR-FHSS|Receiver|History
+whart	--mode whart	Overview|WirelessHART|Receiver|History
 inmsat	--mode inmsat	Overview|Inmarsat|Receiver|History
 nrf24	--mode nrf24	Overview|nRF24|Receiver|History
 atis	--mode atis	Overview|ATIS|Receiver|History

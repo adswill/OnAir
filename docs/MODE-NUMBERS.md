@@ -169,6 +169,7 @@ Several branches picked numbers on their own; the later ones were moved (integ-3
 | CATS | 900 | 902 | 901 | 900 | feat47-643c | 4.7; balloon packet radio (#643), 9600 bd 2-FSK, LDPC; simulated signals only |
 | Amazon Sidewalk | 905 | 907 | 906 | 905 | feat48-sidewalk | 4.8; sub-GHz FSK link headers only (beacons, message headers, hop sequence), payloads encrypted; simulated signals only |
 | DVB-NIP | 904 | 906 | 905 | 904 | feat48-dvbnip | 4.8; native IP over DVB-S2 (ETSI TS 103 876), FLUTE announcement and files; kNumFamilies 905, kPollSeqSlots 905; simulated signals only |
+| WirelessHART | 907 | 909 | 908 | 907 | feat48-whart | 4.8; 2.4 GHz 802.15.4 channels read as WirelessHART link and network headers (networks, devices, packet types), payloads encrypted; simulated signals only |
 | LR-FHSS | 903 | 905 | 904 | 903 | feat48-lrfhss | 4.8; LoRa uplink with hopping (EU868 DR8-DR11, US915 DR5/DR6), LoRaWAN headers only; simulated signals only |
 | Plugins | 999 | 1001 | - | - | | |
 | Mode Builder | 19999 | - | - | - | mode-builder-030 | |

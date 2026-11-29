@@ -759,6 +759,7 @@ void Engine::configureDataReceivers(const DeviceInfo& dev, const TuneSettings& t
     rxDvbNip_.configure(rate_);
     rxDvbNip_.setLogCallback([this](const std::string& s) { rxLog(s); });
     rxLrfhss_.configure(rate_);
+    rxWhart_.configure(rate_);
     rxLrfhss_.setLogCallback([this](const std::string& s) { rxLog(s); });
     rxPh2_.configure(rate_);
     rxPh2_.setLogCallback([this](const std::string& s) { rxLog(s); });

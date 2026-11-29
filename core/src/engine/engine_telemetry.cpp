@@ -443,6 +443,7 @@ int Engine::pollMode(int a, RxTelemetry& t, uint64_t* seqs) {
     case 905: return pollStd(rxDvbNip_, 905, t, seqs[904], &RxTelemetry::dvbnip);   // DVB-NIP (slot 904)
     case 901: return pollStd(rxCats_, 901, t, seqs[900], &RxTelemetry::cats);   // CATS (slot 900)
     case 906: return pollStd(rxSidewalk_, 906, t, seqs[905], &RxTelemetry::sidewalk);   // Amazon Sidewalk (slot 905)
+    case 908: return pollStd(rxWhart_, 908, t, seqs[907], &RxTelemetry::whart);   // WirelessHART (slot 907)
     case 904: return pollStd(rxLrfhss_, 904, t, seqs[903], &RxTelemetry::lrfhss);   // LR-FHSS (slot 903)
     case 902: return pollStd(rxCmmb_, 902, t, seqs[901], &RxTelemetry::cmmb);   // CMMB (slot 901)
     case 900: return pollStd(rxRpr_, 900, t, seqs[899], &RxTelemetry::rpr);   // Robust Packet (slot 899)

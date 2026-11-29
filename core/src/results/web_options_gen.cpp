@@ -102,6 +102,7 @@
 #include "dect2/vdes/vdes_rx.h"
 #include "dect2/vdl2/vdl2_rx.h"
 #include "dect2/vor/vor_rx.h"
+#include "dect2/whart/whart_rx.h"
 #include "dect2/wifi/wifi_rx.h"
 #include "dect2/wisun/wisun_rx.h"
 #include "dect2/wmbus/wmbus_live.h"
@@ -1407,6 +1408,12 @@ static bool set_905(Engine& e, const std::string& n, double v) {
     if (n == "setBlocking") { call(r, &Rx<decltype(r)>::setBlocking, v); return true; }
     return false;
 }
+static const char kOpt_908[] = R"JSON([{"n":"setChannelMask","k":"int","l":"Channel Mask","t":"s"}])JSON";
+static bool set_908(Engine& e, const std::string& n, double v) {
+    auto& r = e.whart();
+    if (n == "setChannelMask") { call(r, &Rx<decltype(r)>::setChannelMask, v); return true; }
+    return false;
+}
 struct OptEntry { int standard; const char* schema; bool (*set)(Engine&, const std::string&, double); };
 const OptEntry kOpt[] = {
     {7, kOpt_7, set_7},
@@ -1594,6 +1601,7 @@ const OptEntry kOpt[] = {
     {900, kOpt_900, set_900},
     {904, kOpt_904, set_904},
     {905, kOpt_905, set_905},
+    {908, kOpt_908, set_908},
 };
 } // namespace
 

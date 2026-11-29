@@ -3078,3 +3078,22 @@ case 906: {
     { Table tb({"Utc", "Time Sec", "Text"}); int n = 0; for (auto it = t.events.rbegin(); it != t.events.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.utc), cell(e.timeSec), cell(e.text)}); } if (n) addTable(o, "Events", tb); }
     break;
 }
+case 908: {
+    const auto& t = rx.whart; (void)t;
+    cardIf(o, "Cfo Hz", t.cfoHz);
+    cardIf(o, "Snr Db", t.snrDb);
+    cardIf(o, "Level Db", t.levelDb);
+    cardIf(o, "Blocks Ok", t.blocksOk);
+    cardIf(o, "Blocks Bad", t.blocksBad);
+    cardIf(o, "Time Sec", t.timeSec);
+    cardIf(o, "Input Rate", t.inputRate);
+    cardIf(o, "Channels Listened", t.channelsListened);
+    cardIf(o, "Channel Mask", t.channelMask);
+    cardIf(o, "Adverts", t.adverts);
+    cardIf(o, "Join Key Frames", t.joinKeyFrames);
+    cardIf(o, "Pps", t.pps);
+    { Table tb({"Network Id", "Devices", "Packets", "Channels Seen", "Adverts", "Last Asn", "Join Control", "Channel Map"}); int n = 0; for (auto it = t.networks.rbegin(); it != t.networks.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.networkId), cell(e.devices), cell(e.packets), cell(e.channelsSeen), cell(e.adverts), cell(e.lastAsn), cell(e.joinControl), cell(e.channelMap)}); } if (n) addTable(o, "Networks", tb); }
+    { Table tb({"Nickname", "Eui64", "Network Id", "Role", "Channel", "Rssi", "Packets", "Last"}); int n = 0; for (auto it = t.devices.rbegin(); it != t.devices.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.nickname), cell(e.eui64), cell(e.networkId), cell(e.role), cell(e.channel), cell(e.rssi), cell(e.packets), cell(e.last)}); } if (n) addTable(o, "Devices", tb); }
+    { Table tb({"Wall Time", "Sec", "Channel", "Type", "Priority", "Src", "Dst", "Info"}); int n = 0; for (auto it = t.log.rbegin(); it != t.log.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.wallTime), cell(e.sec), cell(e.channel), cell(e.type), cell(e.priority), cell(e.src), cell(e.dst), cell(e.info)}); } if (n) addTable(o, "Log", tb); }
+    break;
+}

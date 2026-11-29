@@ -217,6 +217,7 @@
 #include "dect2/vor/vor_tel.h"
 #include "dect2/w1a/w1a_tel.h"
 #include "dect2/wb/wb_tel.h"
+#include "dect2/whart/whart_tel.h"
 #include "dect2/wifi/wifi_clients.h"
 #include "dect2/wifi/wifi_tel.h"
 #include "dect2/wisun/wisun_tel.h"
@@ -920,6 +921,10 @@ static void ev_dect2__DvbNipTelemetry(std::string& s, const dect2::DvbNipTelemet
 static void ev_dect2__SidewalkPacketRow(std::string& s, const dect2::SidewalkPacketRow& v);
 static void ev_dect2__SidewalkEvent(std::string& s, const dect2::SidewalkEvent& v);
 static void ev_dect2__SidewalkTelemetry(std::string& s, const dect2::SidewalkTelemetry& v);
+static void ev_dect2__WhNetwork(std::string& s, const dect2::WhNetwork& v);
+static void ev_dect2__WhDevice(std::string& s, const dect2::WhDevice& v);
+static void ev_dect2__WhFrame(std::string& s, const dect2::WhFrame& v);
+static void ev_dect2__WhartTelemetry(std::string& s, const dect2::WhartTelemetry& v);
 static void ev_dect2__DvbsIpFlow(std::string& s, const dect2::DvbsIpFlow& v) {
     detail::J o(s);
     o.key("src"); detail::vstr(s, v.src, 4096);
@@ -15032,6 +15037,83 @@ static void ev_dect2__SidewalkTelemetry(std::string& s, const dect2::SidewalkTel
     o.end();
 }
 
+static void ev_dect2__WhNetwork(std::string& s, const dect2::WhNetwork& v) {
+    detail::J o(s);
+    o.key("networkId"); detail::vnum(s, (double)(v.networkId));
+    o.key("devices"); detail::vnum(s, (double)(v.devices));
+    o.key("packets"); detail::vu64(s, (unsigned long long)(v.packets));
+    o.key("channelsSeen"); detail::vnum(s, (double)(v.channelsSeen));
+    o.key("adverts"); detail::vu64(s, (unsigned long long)(v.adverts));
+    o.key("lastAsn"); detail::vu64(s, (unsigned long long)(v.lastAsn));
+    o.key("joinControl"); detail::vnum(s, (double)(v.joinControl));
+    o.key("channelMap"); detail::vnum(s, (double)(v.channelMap));
+    o.key("rssi"); detail::vnum(s, (double)(v.rssi));
+    o.key("firstSec"); detail::vnum(s, (double)(v.firstSec));
+    o.key("lastSec"); detail::vnum(s, (double)(v.lastSec));
+    o.key("lastWall"); detail::vi64(s, (long long)(v.lastWall));
+    o.end();
+}
+
+static void ev_dect2__WhDevice(std::string& s, const dect2::WhDevice& v) {
+    detail::J o(s);
+    o.key("nickname"); detail::vstr(s, v.nickname, 4096);
+    o.key("eui64"); detail::vstr(s, v.eui64, 4096);
+    o.key("networkId"); detail::vnum(s, (double)(v.networkId));
+    o.key("role"); detail::vstr(s, v.role, 4096);
+    o.key("channel"); detail::vnum(s, (double)(v.channel));
+    o.key("joined"); detail::vbool(s, v.joined);
+    o.key("rssi"); detail::vnum(s, (double)(v.rssi));
+    o.key("packets"); detail::vu64(s, (unsigned long long)(v.packets));
+    o.key("firstSec"); detail::vnum(s, (double)(v.firstSec));
+    o.key("lastSec"); detail::vnum(s, (double)(v.lastSec));
+    o.key("lastWall"); detail::vi64(s, (long long)(v.lastWall));
+    o.key("last"); detail::vstr(s, v.last, 4096);
+    o.key("nickNum"); detail::vnum(s, (double)(v.nickNum));
+    o.key("euiNum"); detail::vu64(s, (unsigned long long)(v.euiNum));
+    o.end();
+}
+
+static void ev_dect2__WhFrame(std::string& s, const dect2::WhFrame& v) {
+    detail::J o(s);
+    o.key("wallTime"); detail::vi64(s, (long long)(v.wallTime));
+    o.key("sec"); detail::vnum(s, (double)(v.sec));
+    o.key("channel"); detail::vnum(s, (double)(v.channel));
+    o.key("networkId"); detail::vnum(s, (double)(v.networkId));
+    o.key("type"); detail::vstr(s, v.type, 4096);
+    o.key("priority"); detail::vstr(s, v.priority, 4096);
+    o.key("src"); detail::vstr(s, v.src, 4096);
+    o.key("dst"); detail::vstr(s, v.dst, 4096);
+    o.key("len"); detail::vnum(s, (double)(v.len));
+    o.key("rssi"); detail::vnum(s, (double)(v.rssi));
+    o.key("seq"); detail::vnum(s, (double)(v.seq));
+    o.key("info"); detail::vstr(s, v.info, 4096);
+    o.end();
+}
+
+static void ev_dect2__WhartTelemetry(std::string& s, const dect2::WhartTelemetry& v) {
+    detail::J o(s);
+    o.key("seq"); detail::vu64(s, (unsigned long long)(v.seq));
+    o.key("state"); detail::vnum(s, (double)(v.state));
+    o.key("cfoHz"); detail::vnum(s, (double)(v.cfoHz));
+    o.key("snrDb"); detail::vnum(s, (double)(v.snrDb));
+    o.key("levelDb"); detail::vnum(s, (double)(v.levelDb));
+    o.key("dataValid"); detail::vbool(s, v.dataValid);
+    o.key("blocksOk"); detail::vu64(s, (unsigned long long)(v.blocksOk));
+    o.key("blocksBad"); detail::vu64(s, (unsigned long long)(v.blocksBad));
+    o.key("timeSec"); detail::vnum(s, (double)(v.timeSec));
+    o.key("inputRate"); detail::vnum(s, (double)(v.inputRate));
+    o.key("channelsListened"); detail::vnum(s, (double)(v.channelsListened));
+    o.key("channelMask"); detail::vnum(s, (double)(v.channelMask));
+    o.key("adverts"); detail::vu64(s, (unsigned long long)(v.adverts));
+    o.key("joinKeyFrames"); detail::vu64(s, (unsigned long long)(v.joinKeyFrames));
+    o.key("pps"); detail::vnum(s, (double)(v.pps));
+    o.key("ppsHist"); { detail::Arr a(s); const size_t n = (v.ppsHist).size(); for (size_t i = 0; i < n && i < 2048; i++) { a.next(); detail::vnum(s, (double)((v.ppsHist)[i])); } a.end(); }
+    o.key("networks"); { detail::Arr a(s); const size_t n = (v.networks).size(); for (size_t i = 0; i < n && i < 200; i++) { a.next(); ev_dect2__WhNetwork(s, (v.networks)[i]); } a.end(); }
+    o.key("devices"); { detail::Arr a(s); const size_t n = (v.devices).size(); for (size_t i = 0; i < n && i < 200; i++) { a.next(); ev_dect2__WhDevice(s, (v.devices)[i]); } a.end(); }
+    o.key("log"); { detail::Arr a(s); const size_t n = (v.log).size(); for (size_t i = 0; i < n && i < 200; i++) { a.next(); ev_dect2__WhFrame(s, (v.log)[i]); } a.end(); }
+    o.end();
+}
+
 static const char kSchema_dect2__DvbsIpFlow[] = R"JSON([{"n":"src","l":"Src","k":"text"},{"n":"dst","l":"Dst","k":"text"},{"n":"protocol","l":"Protocol","k":"text"},{"n":"sport","l":"Sport","k":"num"},{"n":"dport","l":"Dport","k":"num"},{"n":"packets","l":"Packets","k":"num"},{"n":"bytes","l":"Bytes","k":"num"},{"n":"encrypted","l":"The headers are good but the UDP checksums fail: the payload was changed in transit","k":"bool"}])JSON";
 static const char kSchema_dect2__DvbsIpLabel[] = R"JSON([{"n":"label","l":"Label","k":"text"},{"n":"pdus","l":"Pdus","k":"num"},{"n":"bytes","l":"Bytes","k":"num"},{"n":"ip","l":"Ip","k":"num"},{"n":"addrs","l":"Addrs","k":"lines"},{"n":"modcods","l":"\"QPSK 5/6 41 %, 16APSK 3/4 59 %\": where the bytes went","k":"text"}])JSON";
 static const char kSchema_dect2__DvbsMediaFlow[] = R"JSON([{"n":"dst","l":"Dst","k":"text"},{"n":"src","l":"Src","k":"text"},{"n":"kind","l":"Kind","k":"text"},{"n":"codec","l":"Codec","k":"text"},{"n":"port","l":"Port","k":"num"},{"n":"packets","l":"Packets","k":"num"},{"n":"bytes","l":"Bytes","k":"num"},{"n":"lost","l":"Lost","k":"num"},{"n":"kbps","l":"Kbps","k":"num"},{"n":"services","l":"MPEG-TS flows: the programmes found in them","k":"lines"},{"n":"scrambled","l":"Transport packets of the flow are scrambled: only labelled","k":"bool"}])JSON";
@@ -15722,6 +15804,10 @@ static const char kSchema_dect2__DvbNipTelemetry[] = R"JSON([{"n":"seq","l":"Gro
 static const char kSchema_dect2__SidewalkPacketRow[] = R"JSON([{"n":"utc","l":"Utc","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"channel","l":"Grid channel 0..128","k":"num"},{"n":"chanMhz","l":"Chan Mhz","u":"MHz","k":"num"},{"n":"rssiDb","l":"Burst power, dB re full scale","u":"dB","k":"num"},{"n":"cfoHz","l":"CFO Hz","u":"Hz","k":"num"},{"n":"kind","l":"\"beacon\", \"data\", \"network data\", \"ack\"","k":"text"},{"n":"beacon","l":"Beacon","k":"bool"},{"n":"gwId","l":"Beacon","k":"num"},{"n":"panId","l":"Beacon","k":"num"},{"n":"hopSeed","l":"Hop Seed","k":"num"},{"n":"hopSeq","l":"Hop Seq","k":"num"},{"n":"hasAddr","l":"Has Addr","k":"bool"},{"n":"src","l":"Formats: 0 cloud, 1 global device id","k":"num"},{"n":"dst","l":"Formats: 0 cloud, 1 global device id","k":"num"},{"n":"srcFmt","l":"Formats: 0 cloud, 1 global device id","k":"num"},{"n":"dstFmt","l":"Formats: 0 cloud, 1 global device id","k":"num"},{"n":"seqNum","l":"Seq Num","k":"num"},{"n":"payloadLen","l":"Payload Len","k":"num"},{"n":"crcVariant","l":"CRC Variant","k":"num"}])JSON";
 static const char kSchema_dect2__SidewalkEvent[] = R"JSON([{"n":"utc","l":"Utc","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"text","l":"Text","k":"text"}])JSON";
 static const char kSchema_dect2__SidewalkTelemetry[] = R"JSON([{"n":"seq","l":"Seq","k":"num"},{"n":"state","l":"0 nothing heard, 1 packets decoded","k":"num"},{"n":"cfoHz","l":"CFO Hz","u":"Hz","k":"num"},{"n":"snrDb","l":"SNR dB","u":"dB","k":"num"},{"n":"levelDb","l":"Level dB","u":"dB","k":"num"},{"n":"dataValid","l":"Data Valid","k":"bool"},{"n":"blocksOk","l":"Blocks OK","k":"num"},{"n":"blocksBad","l":"Blocks Bad","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"inputRate","l":"Input Rate","k":"num"},{"n":"channelsListened","l":"Channels Listened","k":"num"},{"n":"perChannel","l":"Packets per listened channel","k":"list"},{"n":"channelIds","l":"Grid channel of each entry","k":"list"},{"n":"packets","l":"Newest first","k":"table","s":"dect2::SidewalkPacketRow","f":[{"n":"utc","l":"Utc","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"channel","l":"Grid channel 0..128","k":"num"},{"n":"chanMhz","l":"Chan Mhz","u":"MHz","k":"num"},{"n":"rssiDb","l":"Burst power, dB re full scale","u":"dB","k":"num"},{"n":"cfoHz","l":"CFO Hz","u":"Hz","k":"num"},{"n":"kind","l":"\"beacon\", \"data\", \"network data\", \"ack\"","k":"text"},{"n":"beacon","l":"Beacon","k":"bool"},{"n":"gwId","l":"Beacon","k":"num"},{"n":"panId","l":"Beacon","k":"num"},{"n":"hopSeed","l":"Hop Seed","k":"num"},{"n":"hopSeq","l":"Hop Seq","k":"num"},{"n":"hasAddr","l":"Has Addr","k":"bool"},{"n":"src","l":"Formats: 0 cloud, 1 global device id","k":"num"},{"n":"dst","l":"Formats: 0 cloud, 1 global device id","k":"num"},{"n":"srcFmt","l":"Formats: 0 cloud, 1 global device id","k":"num"},{"n":"dstFmt","l":"Formats: 0 cloud, 1 global device id","k":"num"},{"n":"seqNum","l":"Seq Num","k":"num"},{"n":"payloadLen","l":"Payload Len","k":"num"},{"n":"crcVariant","l":"CRC Variant","k":"num"}]},{"n":"events","l":"Events","k":"table","s":"dect2::SidewalkEvent","f":[{"n":"utc","l":"Utc","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"text","l":"Text","k":"text"}]},{"n":"levelHist","l":"Level Hist","k":"list"}])JSON";
+static const char kSchema_dect2__WhNetwork[] = R"JSON([{"n":"networkId","l":"Network ID","k":"num"},{"n":"devices","l":"Devices heard in it","k":"num"},{"n":"packets","l":"Packets","k":"num"},{"n":"channelsSeen","l":"Bit k: heard on channel 11 + k","k":"num"},{"n":"adverts","l":"Adverts","k":"num"},{"n":"lastAsn","l":"From the last advertisement, 0 when none","k":"num"},{"n":"joinControl","l":"Join Control","k":"num"},{"n":"channelMap","l":"The advertised channel map","k":"num"},{"n":"rssi","l":"DBFS of the last frame","u":"dBFS","k":"num"},{"n":"firstSec","l":"First Sec","u":"s","k":"num"},{"n":"lastSec","l":"Last Sec","u":"s","k":"num"},{"n":"lastWall","l":"Last Wall","k":"num"}])JSON";
+static const char kSchema_dect2__WhDevice[] = R"JSON([{"n":"nickname","l":"\"0xF980\", \"\" when not heard","k":"text"},{"n":"eui64","l":"\"00:1B:1E:00:01:02:03:04\", \"\" when not heard","k":"text"},{"n":"networkId","l":"Network ID","k":"num"},{"n":"role","l":"\"gateway / manager\"","k":"text"},{"n":"channel","l":"The channel of the last frame","k":"num"},{"n":"joined","l":"Sent under the network key","k":"bool"},{"n":"rssi","l":"Rssi","k":"num"},{"n":"packets","l":"Packets","k":"num"},{"n":"firstSec","l":"First Sec","u":"s","k":"num"},{"n":"lastSec","l":"Last Sec","u":"s","k":"num"},{"n":"lastWall","l":"Last Wall","k":"num"},{"n":"last","l":"The last frame's one-line summary","k":"text"},{"n":"nickNum","l":"The nickname as a number","k":"num"},{"n":"euiNum","l":"The EUI-64 as a number","k":"num"}])JSON";
+static const char kSchema_dect2__WhFrame[] = R"JSON([{"n":"wallTime","l":"Wall Time","k":"num"},{"n":"sec","l":"Sec","k":"num"},{"n":"channel","l":"11","k":"num"},{"n":"networkId","l":"Network ID","k":"num"},{"n":"type","l":"ACK, Advertise, Keep-Alive, Disconnect, Data","k":"text"},{"n":"priority","l":"Priority","k":"text"},{"n":"src","l":"Src","k":"text"},{"n":"dst","l":"Dst","k":"text"},{"n":"len","l":"PSDU bytes, FCS included","k":"num"},{"n":"rssi","l":"Rssi","k":"num"},{"n":"seq","l":"The DLPDU sequence number","k":"num"},{"n":"info","l":"Info","k":"text"}])JSON";
+static const char kSchema_dect2__WhartTelemetry[] = R"JSON([{"n":"seq","l":"Seq","k":"num"},{"n":"state","l":"0 nothing heard, 1 WirelessHART frames heard in the last seconds","k":"num"},{"n":"cfoHz","l":"CFO Hz","u":"Hz","k":"num"},{"n":"snrDb","l":"Not measured: 0","u":"dB","k":"num"},{"n":"levelDb","l":"Input level, dBFS","u":"dB","k":"num"},{"n":"dataValid","l":"Data Valid","k":"bool"},{"n":"blocksOk","l":"WirelessHART frames","k":"num"},{"n":"blocksBad","l":"802.15.4 frames with a good FCS that are not WirelessHART","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"inputRate","l":"Input Rate","k":"num"},{"n":"channelsListened","l":"Channels of the window being decoded","k":"num"},{"n":"channelMask","l":"Bit k: channel 11 + k is inside the window","k":"num"},{"n":"adverts","l":"Adverts","k":"num"},{"n":"joinKeyFrames","l":"Join Key Frames","k":"num"},{"n":"pps","l":"Pps","k":"num"},{"n":"ppsHist","l":"Pps Hist","k":"list"},{"n":"networks","l":"Most recently heard first","k":"table","s":"dect2::WhNetwork","f":[{"n":"networkId","l":"Network ID","k":"num"},{"n":"devices","l":"Devices heard in it","k":"num"},{"n":"packets","l":"Packets","k":"num"},{"n":"channelsSeen","l":"Bit k: heard on channel 11 + k","k":"num"},{"n":"adverts","l":"Adverts","k":"num"},{"n":"lastAsn","l":"From the last advertisement, 0 when none","k":"num"},{"n":"joinControl","l":"Join Control","k":"num"},{"n":"channelMap","l":"The advertised channel map","k":"num"},{"n":"rssi","l":"DBFS of the last frame","u":"dBFS","k":"num"},{"n":"firstSec","l":"First Sec","u":"s","k":"num"},{"n":"lastSec","l":"Last Sec","u":"s","k":"num"},{"n":"lastWall","l":"Last Wall","k":"num"}]},{"n":"devices","l":"Most recently heard first: the last-heard table","k":"table","s":"dect2::WhDevice","f":[{"n":"nickname","l":"\"0xF980\", \"\" when not heard","k":"text"},{"n":"eui64","l":"\"00:1B:1E:00:01:02:03:04\", \"\" when not heard","k":"text"},{"n":"networkId","l":"Network ID","k":"num"},{"n":"role","l":"\"gateway / manager\"","k":"text"},{"n":"channel","l":"The channel of the last frame","k":"num"},{"n":"joined","l":"Sent under the network key","k":"bool"},{"n":"rssi","l":"Rssi","k":"num"},{"n":"packets","l":"Packets","k":"num"},{"n":"firstSec","l":"First Sec","u":"s","k":"num"},{"n":"lastSec","l":"Last Sec","u":"s","k":"num"},{"n":"lastWall","l":"Last Wall","k":"num"},{"n":"last","l":"The last frame's one-line summary","k":"text"},{"n":"nickNum","l":"The nickname as a number","k":"num"},{"n":"euiNum","l":"The EUI-64 as a number","k":"num"}]},{"n":"log","l":"Newest first, at most kWhLogMax","k":"table","s":"dect2::WhFrame","f":[{"n":"wallTime","l":"Wall Time","k":"num"},{"n":"sec","l":"Sec","k":"num"},{"n":"channel","l":"11","k":"num"},{"n":"networkId","l":"Network ID","k":"num"},{"n":"type","l":"ACK, Advertise, Keep-Alive, Disconnect, Data","k":"text"},{"n":"priority","l":"Priority","k":"text"},{"n":"src","l":"Src","k":"text"},{"n":"dst","l":"Dst","k":"text"},{"n":"len","l":"PSDU bytes, FCS included","k":"num"},{"n":"rssi","l":"Rssi","k":"num"},{"n":"seq","l":"The DLPDU sequence number","k":"num"},{"n":"info","l":"Info","k":"text"}]}])JSON";
 struct StdEntry { int standard; const char* member; const char* structName; const char* schema; bool (*put)(const RxTelemetry&, std::string&); };
 static bool put_7(const RxTelemetry& rx, std::string& s) { ev_dect2__DvbsTelemetry(s, rx.dvbs); return true; }
 static bool put_8(const RxTelemetry& rx, std::string& s) { ev_dect2__DtmbTelemetry(s, rx.dtmb); return true; }
@@ -16072,6 +16158,7 @@ static bool put_902(const RxTelemetry& rx, std::string& s) { ev_dect2__cmmb__Tel
 static bool put_904(const RxTelemetry& rx, std::string& s) { ev_dect2__LrfhssTelemetry(s, rx.lrfhss); return true; }
 static bool put_905(const RxTelemetry& rx, std::string& s) { ev_dect2__DvbNipTelemetry(s, rx.dvbnip); return true; }
 static bool put_906(const RxTelemetry& rx, std::string& s) { ev_dect2__SidewalkTelemetry(s, rx.sidewalk); return true; }
+static bool put_908(const RxTelemetry& rx, std::string& s) { ev_dect2__WhartTelemetry(s, rx.whart); return true; }
 static const StdEntry kStd[] = {
     {7, "dvbs", "dect2::DvbsTelemetry", kSchema_dect2__DvbsTelemetry, put_7},
     {8, "dtmb", "dect2::DtmbTelemetry", kSchema_dect2__DtmbTelemetry, put_8},
@@ -16422,6 +16509,7 @@ static const StdEntry kStd[] = {
     {904, "lrfhss", "dect2::LrfhssTelemetry", kSchema_dect2__LrfhssTelemetry, put_904},
     {905, "dvbnip", "dect2::DvbNipTelemetry", kSchema_dect2__DvbNipTelemetry, put_905},
     {906, "sidewalk", "dect2::SidewalkTelemetry", kSchema_dect2__SidewalkTelemetry, put_906},
+    {908, "whart", "dect2::WhartTelemetry", kSchema_dect2__WhartTelemetry, put_908},
 };
 static const char* const kGroups[] = {"TV", "BROADCAST RADIO", "AIRCRAFT DATALINKS", "NAVAIDS & RADAR", "DRONES & LIGHT AVIATION", "MARITIME", "NAVIGATION", "MOBILE & DATA SATELLITES", "CUBESATS & SMALL SATS", "RESCUE & TRACKING", "WEATHER SATS - LOW RATE", "WEATHER SATS - HIGH RATE", "WEATHER & SONDES", "SCIENCE & SENSING", "TWO-WAY RADIO", "CELLULAR & RAIL", "PAGERS", "SMART DEVICES & RFID", "MESH & LORA", "RADIO CONTROL & DRONES", "WIRELESS NETWORKS", "VEHICLES & ROADS", "AMATEUR - WEAK SIGNAL", "AMATEUR - TEXT MODES", "AMATEUR - IMAGES & DATA", "AMATEUR - VOICE & PACKET", "HF DATA", "HF TELEGRAPH & FSK", "HF MONITORING", "RECEIVERS & ANALYSERS", "METERS", "INTERFERENCE HUNTING", "PLUGINS", "Kris custom modes", "CUSTOM MODES"};
 static const WebModeRow kRows[] = {
@@ -16679,6 +16767,7 @@ static const WebModeRow kRows[] = {
     {51, "Bluetooth LE", 20, "Bluetooth LE: the advertising packets devices broadcast openly", "", 53, 52, "ble"},
     {143, "BLE tracker detector", 20, "BLE tracker detector: item trackers around you, and an alert for one that follows you", "", 145, 144, "bletrk"},
     {65, "Zigbee / 802.15.4", 18, "Zigbee / 802.15.4: networks and devices from the headers every sniffer sees (receive only, no decryption; needs a fast 2.4 GHz radio)", "", 67, 66, "zigbee"},
+    {907, "WirelessHART", 18, "WirelessHART: networks, devices and packet types from the link and network headers (payloads encrypted)", "", 909, 908, "whart"},
     {244, "Thread", 18, "Thread: networks and devices from beacons and 802.15.4 headers, 6LoWPAN where sent in the clear (receive only, encrypted traffic is shown as encrypted; needs a fast 2.4 GHz radio)", "", 246, 245, "thread"},
     {70, "Wi-Fi HaLow (802.11ah)", 18, "Wi-Fi HaLow / 802.11ah: the long-range sub-GHz networks around you from their beacons (receive only, no decryption)", "", 72, 71, "halow"},
     {898, "ESP-NOW", 20, "ESP-NOW: ESP8266 / ESP32 packets on a 2.4 GHz Wi-Fi channel, devices and payloads (receive only; needs 20 MHz of bandwidth)", "", 900, 899, "espnow"},
