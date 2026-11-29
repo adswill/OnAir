@@ -43,6 +43,7 @@ struct FeedConfig {
     AprsGateConfig aprsGate;                                   // rate limits and the duplicate window of the iGate (aprs_gate.h)
     std::vector<FeedTarget> targets;                           // outbound aggregator targets (feed_targets.h), each off until enabled
     std::vector<SondeUploadTarget> sondeTargets;               // radiosonde upload to APRS-IS aggregators (sonde_upload.h), each off until enabled
+    bool felinetOn = false; int felinetSsid = 0; std::string felinetId;   // CATS packets to FELiNET / aprs.fi (felinet.h): off by default; the random station id is made once and saved
     SondeHubConfig sondeHub;                                   // radiosonde upload to SondeHub (sondehub.h), off until enabled
     std::string stationId = "OnAir";                           // station_id in the ACARS / VDL2 JSON
 };
