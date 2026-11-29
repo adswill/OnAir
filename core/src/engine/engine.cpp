@@ -560,6 +560,15 @@ void Engine::feedReceiver(int a, const cf32* x, size_t n) {
         if (!amCensusReady_ || c != amCensusC_ || r != amCensusR_) { amCensusC_ = c; amCensusR_ = r; amCensusReady_ = amCensus_.configure(r, c); }
         if (amCensusReady_) amCensus_.feed(x, n);
     }
+    if (amFindOn_.load(std::memory_order_relaxed)) {               // the AM signal finder: every AM carrier of the capture, analysis only
+        const double c = captureCentreHz(), r = rate_.load();
+        if (!amFindReady_ || c != amFindC_ || r != amFindR_) {
+            amFindC_ = c; amFindR_ = r; amFindCfgRaster_ = amFindRaster_; amFindSamples_ = 0;
+            AmFindConfig fc; fc.rasterHz = amFindRaster_;
+            amFindReady_ = amFind_.configure(r, c, fc);
+        }
+        if (amFindReady_) { amFind_.feed(x, n); amFindSamples_ += (double)n; amFindClock_ = amFindSamples_ / amFindR_; }
+    }
     if (pagerFindOn_.load(std::memory_order_relaxed) && a == 24) {   // the pager scan: every pager carrier of the capture, beside the mode's own receiver
         const double c = captureCentreHz(), r = rate_.load();
         if (!pagerFindReady_ || c != pagerFindC_ || r != pagerFindR_) { pagerFindC_ = c; pagerFindR_ = r; pagerFindReady_ = pagerFind_.configure(r, c); }
