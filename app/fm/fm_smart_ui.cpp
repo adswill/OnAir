@@ -74,12 +74,20 @@ void fmAfPanel(App& a) {
     const FmTelemetry& fm = a.rx.fm;
     (void)fm;
     const auto& c = gAf.candidates();
-    if (!c.empty() && ImGui::BeginTable("##fmaf", 3, ImGuiTableFlags_SizingFixedFit)) {
+    // one row per frequency: MHz and Listen keep their width (no wrapping), the status takes the rest and wraps only at the panel edge. The caller
+    // pushes a wrap position of 0, which made a fixed-fit column one character wide (the text measured against a zero-width column)
+    if (!c.empty() && ImGui::BeginTable("##fmaf", 3, ImGuiTableFlags_None)) {
+        ImGui::TableSetupColumn("##mhz", ImGuiTableColumnFlags_WidthFixed);
+        ImGui::TableSetupColumn("##st", ImGuiTableColumnFlags_WidthStretch);
+        ImGui::TableSetupColumn("##go", ImGuiTableColumnFlags_WidthFixed);
         for (const auto& x : c) {
-            ImGui::TableNextRow(); ImGui::TableNextColumn(); ImGui::Text("%.1f MHz", x.mhz);
+            ImGui::TableNextRow(); ImGui::TableNextColumn();
+            ImGui::PushTextWrapPos(-1.f); ImGui::Text("%.1f MHz", x.mhz); ImGui::PopTextWrapPos();
             ImGui::TableNextColumn();
+            ImGui::PushTextWrapPos(0.f);
             if (x.rejected) ImGui::TextDisabled("%s", tr("other station"));
             else if (x.inSpan) ImGui::Text("%.0f dB", x.levelDb); else ImGui::TextDisabled("%s", tr("outside the capture"));
+            ImGui::PopTextWrapPos();
             ImGui::TableNextColumn();
             ImGui::PushID((int)(x.mhz * 10));
             if (ImGui::SmallButton(tr("Listen"))) fmTune(a, x.mhz);
