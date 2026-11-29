@@ -83,7 +83,7 @@ ReceivingActivity::ReceivingActivity() { if (gActive.fetch_add(1) == 0) activity
 ReceivingActivity::~ReceivingActivity() { if (gActive.fetch_sub(1) == 1) activityEnd(); }
 int receivingActivityCount() { return gActive.load(); }
 
-#if !defined(__APPLE__)
+#if !defined(__APPLE__) || defined(DECT2_IOS)
 void activityBegin() {}
 void activityEnd() {}
 #endif
@@ -113,7 +113,7 @@ Probe probePlatform() {
     p.onBattery = anyBat && !ac;
     return p;
 }
-#elif !defined(__APPLE__)
+#elif !defined(__APPLE__) || defined(DECT2_IOS)
 Probe probePlatform() { return {}; }
 #endif
 

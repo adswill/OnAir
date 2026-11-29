@@ -1,0 +1,49 @@
+# iPhone app core (ios/): builds the C++ core (CMake target dect2core, with DECT2_IOS) as static libraries for the iOS simulator
+# and for a device. Nothing is published: the libraries are workflow artifacts only.
+name: iOS core
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    name: dect2core (${{ matrix.name }})
+    runs-on: macos-15
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: simulator-arm64, sysroot: iphonesimulator, rust: aarch64-apple-ios-sim }
+          - { name: device-arm64, sysroot: iphoneos, rust: aarch64-apple-ios }
+    steps:
+      - uses: actions/checkout@v7
+      - name: Tools and headers (FFmpeg, libusb, HackRF: headers only, as on Android)
+        run: |
+          brew install pkg-config ninja ccache ffmpeg libusb hackrf
+          android/tools/stage_host_headers.sh "$RUNNER_TEMP/host-headers"
+          echo "PKG_CONFIG_LIBDIR=$RUNNER_TEMP/host-headers/lib/pkgconfig" >> "$GITHUB_ENV"
+      - name: Rust target
+        run: rustup target add ${{ matrix.rust }}
+      - name: Configure
+        run: |
+          cmake -S . -B build-ios -G Ninja -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_SYSROOT=${{ matrix.sysroot }} -DCMAKE_OSX_ARCHITECTURES=arm64 \
+            -DCMAKE_OSX_DEPLOYMENT_TARGET=16.0 -DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY \
+            -DDECT2_BUILD_APP=OFF -DDECT2_BUILD_TESTS=OFF -DDECT2_WITH_SOAPY=OFF -DDECT2_HAVE_HAMLIB=OFF -DDECT2_WITH_RFNM=OFF
+      - name: Build dect2core
+        run: cmake --build build-ios --target dect2core -j "$(sysctl -n hw.ncpu)" > build-ios.log 2>&1 || { grep -nE "error|undefined" build-ios.log | head -60; tail -n 30 build-ios.log; exit 1; }
+      - name: Collect the static libraries
+        run: |
+          mkdir -p out/${{ matrix.name }}
+          find build-ios -name '*.a' -exec cp {} out/${{ matrix.name }}/ \;
+          ls -la out/${{ matrix.name }}
+      - uses: actions/upload-artifact@v7
+        with: { name: onair-ios-core-${{ matrix.name }}, path: out/${{ matrix.name }}, retention-days: 7 }
