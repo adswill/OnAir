@@ -47,6 +47,12 @@ void selectMode(App& a, int fam, const char* subId) {
     if (wasRunning) {
         a.engine.log("switching receiver mode");
         startReceiver(a);
+        // the skimmers (CW 34, PSK 36) read a whole window around the dial: with the frequency kept the signal on the dial is the one to
+        // hear and show, not the strongest one next to it (#651: CW on 14010 played the signal at 14008)
+        if (keepFreq && keepMhz > 0 && a.engine.running()) {
+            if (fam == 34) a.engine.cw().setFocusHz(0);
+            else if (fam == 36) a.engine.psk().setFocusHz(0);
+        }
     }
 }
 bool modeSelected(const App& a, const ModeDef& m) {
