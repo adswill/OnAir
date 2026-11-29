@@ -40,7 +40,7 @@ int main() {
     Bytes r2f = {0x04, (uint8_t)(1 + 5 + 4), 0x05, 'A','B', 0xFF, 0x00, 0x00, 'M','E', 0xFD, 0x00};
     (void)r2; w2.insert(w2.end(), r2f.begin(), r2f.end());
     CHECK(felinet::igateForm(w2, "ME", 0, out));
-    Bytes want2 = fixedId; const Bytes rr = {0x04, 1 + 5 + 4 + 1, 0x05, 'A','B', 0xFF, 0x00, 0x00, 'M','E', 0xFF, 0x00, 0x00, 0xFE}; want2.insert(want2.end(), rr.begin(), rr.end());
+    Bytes want2 = fixedId; const Bytes rr = {0x04, 1 + 5 + 5 + 1, 0x05, 'A','B', 0xFF, 0x00, 0x00, 'M','E', 0xFF, 0x00, 0x00, 0xFE}; want2.insert(want2.end(), rr.begin(), rr.end());
     CHECK(out == withCrc(want2));
     // already passed us: not uploaded; a planned hop that is someone else: dropped from the route, we are appended
     Bytes w3 = fixedId; const Bytes r3 = {0x04, 1 + 5 + 4, 0x05, 'M','E', 0xFF, 0x00, 0x00, 'X','Y', 0xFD, 0x00};
