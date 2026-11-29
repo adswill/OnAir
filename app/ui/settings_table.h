@@ -58,6 +58,7 @@ inline const std::vector<Info>& table() {
         {"themeMode", kAppearance, N_("Light or high contrast"), N_("Dark (default), light, or black/white/yellow high contrast."), "theme light dark contrast accessibility", K::Custom},
         {"accent", kAppearance, N_("Own accent colour"), N_("Replace the accent colour of the interface."), "colour color theme", K::Custom},
         {"uiVariant", kAppearance, N_("Layout of the interface"), N_("Sidebar (default), Scope, Tiles, Faceplate and the Scope variants, Panel."), "layout variant", K::Choice, 0, 0, 0, "Sidebar|Scope|Tiles|Faceplate|Scope: Cinema|Scope: Meters|Scope: Dock|Panel"},
+        {"meterStyle", kAppearance, N_("Meters"), N_("Level, gain and S-meter bars: Bars (default) or Analogue dials, small moving-coil meters with a needle, a peak marker and coloured zones."), "meter dial needle analogue gain level bar s-meter", K::Choice, 0, 0, 0, N_("Bars|Analogue dials")},
         {"layoutUnified", kAppearance, N_("Unified layout"), N_("Spectrum and waterfall stay above the decoded views instead of separate tabs."), "classic tabs", K::Bool, 0},
         {"uiTextScale", kAppearance, N_("Text size"), N_("Scale of all text and controls (also Ctrl+ and Ctrl-)."), "ui scale zoom font size", K::Float, 1, 0.8, 2, nullptr, nullptr, "", false, false, "%.2f"},
         {"uiTypography", kAppearance, N_("Font look"), N_("Clean (default), Current or Compact."), "typography fonts cjk", K::Custom, 0, 0, 0, nullptr, nullptr, "", false, true},

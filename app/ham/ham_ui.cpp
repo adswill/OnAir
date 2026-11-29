@@ -6,6 +6,7 @@
 // new grid / worked before, the QSO panel with the auto-sequence steps, the six messages, macros), Log, Awards, Map, Spots, Contest, Guide
 // (ham_log_ui.cpp, ham_map_ui.cpp, ham_setup_ui.cpp). The logic is in core/include/dect2/ham/ (tested). Transmission goes only through the
 // slot scheduler below and HamSlotTx, behind the gate hamTxAllowed (explicit Arm; no licence, a band outside the amateur bands, a country plan miss are warnings): docs/HAM_PLAN.md.
+#include "../ui/kit/kit.h"
 #include "../app.h"
 #include "ham_kbd_ui.h"
 #include "ham_ops_ui.h"
@@ -256,6 +257,7 @@ std::string hhmmss(double utc) {
 // a level bar: 0 .. 1, green / yellow / red
 void meter(const char* label, float v, bool on, const char* text) {
     ImGui::TextUnformatted(label); ImGui::SameLine();
+    if (kit::dialsOn()) { kit::DialSpec d; d.dim = !on; d.warnAt = 0.75f; d.errorAt = 0.9f; d.text = text; kit::dial(label, v, ImVec2(110 * gUi, 0), d); return; }
     const ImVec2 p = ImGui::GetCursorScreenPos(), sz(110 * gUi, ImGui::GetTextLineHeight());
     ImDrawList* dl = ImGui::GetWindowDrawList();
     dl->AddRectFilled(p, ImVec2(p.x + sz.x, p.y + sz.y), IM_COL32(40, 40, 40, 255), 2);

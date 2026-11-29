@@ -5,6 +5,7 @@
 // presets, squelch (auto or level), AGC or a fixed gain, de-emphasis, CW pitch, the shared volume, an S-meter and recording to WAV,
 // over the spectrum and the waterfall. On those plots the channel is a marker: a click puts it there (inside the band the radio
 // covers, without retuning; outside it the radio is retuned), its filter edges can be dragged.
+#include "../ui/kit/kit.h"
 #include "app.h"
 #include "dect2/general/sig_guess.h"
 #include "gfx/plot.h"
@@ -235,6 +236,20 @@ void startRecording(App& a) {
 void sMeter(const App& a) {
     const auto& t = T(a);
     const bool on = live(a) && t.levelDb > -199;
+    if (kit::dialsOn()) {   // the large dial: -130 to 0 dBFS, the squelch threshold as the amber mark, the noise as the held marker
+        kit::DialSpec d; d.big = true; d.dim = !on; d.warnAt = 0.8f; d.errorAt = 0.95f; d.loLabel = "-130"; d.hiLabel = "0";
+        if (on && t.squelchDb > -199) d.mark = std::min(1.f, std::max(0.f, (t.squelchDb + 130.f) / 130.f));
+        kit::dial("##smeter", on ? std::min(1.f, std::max(0.f, (t.levelDb + 130.f) / 130.f)) : 0.f, ImVec2(std::min(360 * gUi, ImGui::GetContentRegionAvail().x), 0), d);
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("Channel level, -130 to 0 dBFS (after the channel filter).\nAmber mark: the squelch threshold.");
+        nxt(8);
+        if (on) {
+            if (t.dataValid) ImGui::Text("%.1f dBFS  SNR %.1f dB", t.levelDb, t.snrDb);
+            else ImGui::Text("%.1f dBFS", t.levelDb);
+            nxt(8);
+            ImGui::TextColored(t.squelchOpen ? pal::okGreen() : pal::grey(), "%s", t.squelchOpen ? "open" : "closed");
+        } else ImGui::TextDisabled("%s", a.engine.running() ? "no level yet" : "stopped");
+        return;
+    }
     const float w = std::min(360 * gUi, ImGui::GetContentRegionAvail().x), h = ImGui::GetFrameHeight() * 0.7f;
     const ImVec2 p = ImGui::GetCursorScreenPos();
     ImDrawList* dl = ImGui::GetWindowDrawList();

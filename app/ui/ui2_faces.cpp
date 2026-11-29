@@ -143,6 +143,18 @@ void drawMeters(const std::vector<Meter>& ms, float w) {
     ImDrawList* dl = ImGui::GetWindowDrawList();
     for (const Meter& m : ms) {
         const ImVec2 p = ImGui::GetCursorScreenPos();
+        if (kit::dialsOn()) {   // Settings > Appearance > Meters: a small analogue dial, the label and the value beside it; the zone carries the level
+            kit::DialSpec d; d.warnAt = m.level == 1 || m.level == 0 ? 1.f : 0.f; d.errorAt = m.level == 3 ? 0.f : 1.f;
+            const float dh = ImGui::GetTextLineHeight() + 9 * gUi + 12 * gUi;
+            kit::dial(m.label.c_str(), m.frac, ImVec2(dh * 1.2f, dh), d);
+            const ImVec2 q(p.x + dh * 1.2f + 6 * gUi, p.y);
+            dl->AddText(q, u32(T.dim), m.label.c_str());
+            ImGui::PushFont(ImGui::GetFont(), fontBase() * 1.45f);
+            dl->AddText(ImGui::GetFont(), ImGui::GetFontSize(), ImVec2(q.x, q.y + ImGui::GetTextLineHeight() * 0.9f), u32(T.bright), m.value.c_str());
+            ImGui::PopFont();
+            (void)w;
+            continue;
+        }
         const float bh = 9 * gUi;
         dl->AddText(p, u32(T.dim), m.label.c_str());
         ImGui::PushFont(ImGui::GetFont(), fontBase() * 1.45f);
