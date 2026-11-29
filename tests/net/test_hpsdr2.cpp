@@ -32,7 +32,7 @@ static sock_t bindUdp(int& port) {
     return s;
 }
 
-// A radio: base port B listens for discovery and the General packet, B+1 the DDC specific, B+3 the high priority packets.
+// A radio on the fixed Protocol 2 ports: 1024 discovery and General packet, 1025 DDC specific, 1027 high priority from the PC.
 struct FakeP2 {
     int base = 0;
     std::atomic<bool> stop{false};
@@ -42,23 +42,14 @@ struct FakeP2 {
     std::atomic<int> highPackets{0};
     std::thread th;
     sock_t sb = kBadSock, sd = kBadSock, sh = kBadSock, tx = kBadSock;
-    bool start() {
-        for (int tries = 0; tries < 50 && sh == kBadSock; tries++) {   // four consecutive free ports
-            int p = 0;
-            sb = bindUdp(p);
-            if (sb == kBadSock) return false;
-            int p1 = p + 1, p3 = p + 3;
-            sd = bindUdp(p1);
-            sh = bindUdp(p3);
-            if (sd == kBadSock || sh == kBadSock || p1 != p + 1 || p3 != p + 3) {
-                for (sock_t* s : {&sb, &sd, &sh}) if (*s != kBadSock) { sockClose(*s); *s = kBadSock; }
-                continue;
-            }
-            base = p;
-        }
-        int z = 0;
+    bool start() {   // the real fixed ports: 1024 discovery + General, 1025 DDC specific, 1027 high priority
+        int p = 1024, p1 = 1025, p3 = 1027, z = 0;
+        sb = bindUdp(p);
+        sd = bindUdp(p1);
+        sh = bindUdp(p3);
         tx = bindUdp(z);
-        if (sh == kBadSock || tx == kBadSock) return false;
+        if (sb == kBadSock || sd == kBadSock || sh == kBadSock || tx == kBadSock) return false;
+        base = 1024;
         th = std::thread([this] { run(); });
         return true;
     }
@@ -126,7 +117,7 @@ static void testPackets() {
     CHECK(q.size() == 60 && q[4] == 2 && q[0] == 0);
     unsigned char r[60] = {}; r[4] = 3; r[5] = 0; r[6] = 0x1C; r[7] = 0xC0; r[8] = 1; r[9] = 2; r[10] = 3; r[11] = 10; r[12] = 39; r[13] = 8; r[20] = 4;
     native::Hpsdr2Info i;
-    CHECK(native::hpsdr2ParseDiscovery(r, 60, i) && i.busy && i.board == 10 && i.protocolVersion == 39 && i.firmware == 8 && i.adcs == 4 && i.mac[1] == 0x1C && i.mac[5] == 3);
+    CHECK(native::hpsdr2ParseDiscovery(r, 60, i) && i.busy && i.board == 10 && i.protocolVersion == 39 && i.firmware == 8 && i.adcs == 2 && i.mac[1] == 0x1C && i.mac[5] == 3);
     CHECK(std::string(native::hpsdr2BoardName(i.board)).find("Saturn") != std::string::npos);
     r[0] = 0xEF; r[1] = 0xFE;
     CHECK(!native::hpsdr2ParseDiscovery(r, 60, i));   // a Protocol 1 reply is not ours
@@ -134,7 +125,7 @@ static void testPackets() {
     CHECK(!native::hpsdr2ParseDiscovery(r, 60, i) && !native::hpsdr2ParseDiscovery(r, 5, i));
     // DDC specific: DDC0 enabled, 192 kHz, 24 bit
     const auto d = native::hpsdr2DdcSpecificPacket(7, 2, 1, 192);
-    CHECK(d.size() == 1444 && d[3] == 7 && d[4] == 2 && d[7] == 1 && d[17] == 0 && d[18] == 0 && d[19] == 192 && d[21] == 24 && d[23] == 0 && d[22] == 0);
+    CHECK(d.size() == 1444 && d[3] == 7 && d[4] == 2 && d[7] == 1 && d[17] == 0 && d[18] == 0 && d[19] == 192 && d[22] == 24 && d[20] == 0 && d[21] == 0);
     // high priority: run bit, phase word of 7.1 MHz at a 122.88 MHz clock, attenuation
     const auto h = native::hpsdr2HighPriorityPacket(1, true, 7.1e6, 12);
     const uint32_t pw = (uint32_t)h[9] << 24 | (uint32_t)h[10] << 16 | (uint32_t)h[11] << 8 | h[12];
@@ -157,8 +148,7 @@ static void testPackets() {
 
 static void testStream() {
     FakeP2 fake;
-    CHECK(fake.start());
-    if (!fake.base) { fake.end(); return; }
+    if (!fake.start()) { printf("hpsdr2: ports 1024/1025/1027 busy here, stream test skipped\n"); fake.end(); return; }
     NetRadio nr; nr.type = NetRadio::Hpsdr2; nr.host = "127.0.0.1"; nr.port = fake.base;
     std::string err;
     CHECK(probeNetRadio(nr, 1500, err));

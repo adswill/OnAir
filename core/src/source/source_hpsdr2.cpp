@@ -56,9 +56,9 @@ std::vector<unsigned char> hpsdr2DiscoveryPacket() {
 
 const char* hpsdr2BoardName(int board) {
     switch (board) {
-    case 0: return "Metis";
+    case 0: return "Atlas / Metis";
     case 1: return "Hermes";
-    case 2: return "Griffin";
+    case 2: return "Hermes 2 (ANAN-10E/100B)";
     case 3: return "Angelia (ANAN-100D/200D)";
     case 4: return "Orion (ANAN-100D/200D)";
     case 5: return "Orion MkII (ANAN-7000DLE/8000DLE)";
@@ -78,7 +78,7 @@ bool hpsdr2ParseDiscovery(const unsigned char* b, size_t n, Hpsdr2Info& out) {
     out.board = b[11];
     out.protocolVersion = b[12];
     out.firmware = b[13];
-    out.adcs = n > 20 && b[20] >= 1 && b[20] <= 8 ? b[20] : 1;
+    out.adcs = (out.board == 0 || out.board == 1 || out.board == 2 || out.board == 6) ? 1 : 2;   // piHPSDR: Angelia and later have two ADCs (byte 20 is the DDC count)
     return true;
 }
 
@@ -115,8 +115,7 @@ std::vector<unsigned char> hpsdr2DdcSpecificPacket(uint32_t seq, int adcs, unsig
         unsigned char* d = &b[17 + 6 * n];
         d[0] = 0;   // ADC0
         put16(d + 1, (unsigned)rateKhz);
-        d[3] = 0;
-        d[4] = 24;
+        d[5] = 24;  // bits per sample, at byte 22 + 6n (bytes 20 and 21 are reserved)
     }
     return b;
 }
@@ -209,7 +208,24 @@ std::string ipText(const sockaddr_in& a) {
 
 std::vector<uint32_t> broadcastList() {
     std::vector<uint32_t> r{0xffffffffu};
-#ifndef _WIN32
+#ifdef _WIN32
+    ULONG len = 16384;
+    std::vector<unsigned char> buf(len);
+    auto* ad = (IP_ADAPTER_ADDRESSES*)buf.data();
+    const ULONG fl = GAA_FLAG_SKIP_ANYCAST | GAA_FLAG_SKIP_MULTICAST | GAA_FLAG_SKIP_DNS_SERVER;
+    if (GetAdaptersAddresses(AF_INET, fl, nullptr, ad, &len) == ERROR_BUFFER_OVERFLOW) { buf.resize(len); ad = (IP_ADAPTER_ADDRESSES*)buf.data(); }
+    if (GetAdaptersAddresses(AF_INET, fl, nullptr, ad, &len) == NO_ERROR) {
+        for (auto* a = ad; a; a = a->Next) {   // the directed broadcast of every interface that is up
+            if (a->OperStatus != IfOperStatusUp || a->IfType == IF_TYPE_SOFTWARE_LOOPBACK) continue;
+            for (auto* u = a->FirstUnicastAddress; u; u = u->Next) {
+                if (!u->Address.lpSockaddr || u->Address.lpSockaddr->sa_family != AF_INET) continue;
+                const unsigned bits = u->OnLinkPrefixLength;
+                if (bits == 0 || bits >= 32) continue;
+                r.push_back(ntohl(((const sockaddr_in*)u->Address.lpSockaddr)->sin_addr.s_addr) | (0xffffffffu >> bits));
+            }
+        }
+    }
+#else
     ifaddrs* ifa = nullptr;
     if (getifaddrs(&ifa) == 0) {
         for (auto* i = ifa; i; i = i->ifa_next) {
@@ -219,10 +235,10 @@ std::vector<uint32_t> broadcastList() {
         }
         freeifaddrs(ifa);
     }
+#endif
     std::sort(r.begin(), r.end());
     r.erase(std::unique(r.begin(), r.end()), r.end());
-#endif
-    return r;   // Windows: the limited broadcast only
+    return r;
 }
 
 // the radios that answer a discovery packet sent to each of `to` within timeoutMs
