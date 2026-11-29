@@ -10,6 +10,13 @@
 #include "voice/voice_monitor_ui.h"
 #include "codec/speech_codec_ui.h"
 #include "dect2/fusion/fusion_rx.h"
+#include "dect2/common/time_fmt.h"
+#include "../adsb/adsb_map.h"
+#include "ui/kit/theme_tokens.h"
+#include "ui/ui_common.h"
+#include <algorithm>
+#include <cmath>
+#include <vector>
 #include <cstdio>
 #include <memory>
 #include <string>
@@ -24,6 +31,7 @@ struct State {
     bool pushedMute = false;
     bool codecGiven = false;                          // the plug-in was handed to the receiver
     std::unique_ptr<dect2::codec::SpeechCodec> codec;
+    adsbmap::View map; bool mapFollow = true, mapLoaded = false;
 } S;
 
 const char* frameName(int fi) { return fi == 0 ? "header" : fi == 1 ? "communication" : fi == 2 ? "terminator" : fi == 3 ? "test" : "-"; }
@@ -44,6 +52,72 @@ std::function<std::unique_ptr<dect2::codec::SpeechCodec>()> codecFactory() {
         dect2::codec::loadSpeechCodecInDirs("ysf", appcodec::codecSearchPaths(), true, c);
         return c;
     };
+}
+
+// the call log: when, who called whom, through which repeater
+void logView(App& a) {
+    const auto& calls = a.rx.fusion.calls;
+    if (!ImGui::BeginTable("##ysflog", 5, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_BordersInnerV, ImVec2(0, ImGui::GetContentRegionAvail().y))) return;
+    ImGui::TableSetupScrollFreeze(0, 1);
+    ImGui::TableSetupColumn("UTC"); ImGui::TableSetupColumn(tr("Source")); ImGui::TableSetupColumn(tr("Destination"));
+    ImGui::TableSetupColumn(tr("Repeater downlink")); ImGui::TableSetupColumn(tr("Repeater uplink"));
+    ImGui::TableHeadersRow();
+    for (const auto& c : calls) {
+        ImGui::TableNextRow();
+        ImGui::TableNextColumn(); ImGui::TextDisabled("%s", dect2::timefmt::clock(c.utc).c_str());
+        ImGui::TableNextColumn(); ImGui::TextUnformatted(c.src.c_str());
+        ImGui::TableNextColumn(); ImGui::TextUnformatted(c.dest.empty() ? "-" : c.dest.c_str());
+        ImGui::TableNextColumn(); ImGui::TextUnformatted(c.down.empty() ? "-" : c.down.c_str());
+        ImGui::TableNextColumn(); ImGui::TextUnformatted(c.up.empty() ? "-" : c.up.c_str());
+    }
+    ImGui::EndTable();
+    if (calls.empty()) ImGui::TextDisabled("%s", tr("no call yet"));
+}
+
+// the positions the radios sent (GPS block of the slow data), the newest of each callsign, on the map
+void mapView(App& a) {
+    const dect2::FusionTelemetry& t = a.rx.fusion;
+    struct Pt { std::string call; double lat, lon; };
+    std::vector<Pt> pts;
+    auto add = [&](const std::string& call, double la, double lo) {
+        for (const Pt& p : pts) if (p.call == call) return;
+        pts.push_back({call, la, lo});
+    };
+    if (t.hasGps && !t.src.empty()) add(t.src, t.gpsLat, t.gpsLon);
+    for (const auto& c : t.calls) if (c.hasGps) add(c.src, c.lat, c.lon);
+    if (!S.mapLoaded) { S.mapLoaded = true; S.map.zoom = 9; }
+    const ImVec2 size(ImGui::GetContentRegionAvail().x, std::max(120.f, ImGui::GetContentRegionAvail().y));
+    const ImVec2 p0 = ImGui::GetCursorScreenPos();
+    if (S.mapFollow && !pts.empty()) {
+        double la0 = 90, la1 = -90, lo0 = 180, lo1 = -180;
+        for (const Pt& p : pts) { la0 = std::min(la0, p.lat); la1 = std::max(la1, p.lat); lo0 = std::min(lo0, p.lon); lo1 = std::max(lo1, p.lon); }
+        S.map.lat = (la0 + la1) / 2; S.map.lon = (lo0 + lo1) / 2;
+        const double span = std::max(0.005, std::max(lo1 - lo0, (la1 - la0) * 1.4));
+        S.map.zoom = std::max(2, std::min(14, (int)std::floor(std::log2(0.7 * size.x * 360.0 / (256.0 * span)))));
+    }
+    const double lat0 = S.map.lat, lon0 = S.map.lon; const int zoom0 = S.map.zoom;
+    adsbmap::draw(S.map, size);
+    adsbmap::fullCorner(p0, size);
+    if (S.map.lat != lat0 || S.map.lon != lon0 || S.map.zoom != zoom0) S.mapFollow = false;
+    ImDrawList* dl = ImGui::GetWindowDrawList();
+    dl->PushClipRect(p0, ImVec2(p0.x + size.x, p0.y + size.y), true);
+    for (const Pt& p : pts) {
+        const ImVec2 q = adsbmap::project(p.lat, p.lon);
+        dl->AddCircleFilled(q, 5.f * gUi, kit::u32(kit::tokens().accent));
+        dl->AddCircle(q, 5.f * gUi, adsbmap::tint(adsbmap::panelColour(), 200));
+        if (adsbmap::labelsAt(S.map.zoom, false)) {
+            const unsigned c = adsbmap::overlayText();
+            dl->AddText(ImVec2(q.x + 9 * gUi, q.y - 7 * gUi), adsbmap::tint(c, 230), p.call.c_str());
+        }
+    }
+    dl->PopClipRect();
+    ImGui::SetCursorScreenPos(ImVec2(p0.x + 8 * gUi, p0.y + 8 * gUi));
+    mapCornerButtons(S.map, S.mapFollow, "never the position itself");
+    ImGui::SetCursorScreenPos(ImVec2(p0.x + 8 * gUi, p0.y + size.y - ImGui::GetTextLineHeight() - 6 * gUi));
+    if (pts.empty()) adsbmap::legend(size.x, "%s", tr("no positions yet (GPS in the slow data)"));
+    else adsbmap::legend(size.x, "%zu positions", pts.size());
+    ImGui::SetCursorScreenPos(ImVec2(p0.x, p0.y + size.y));
+    ImGui::Dummy(ImVec2(0, 0));
 }
 
 void tick(App& a) {
@@ -93,8 +167,10 @@ void tab(App& a) {
     }
     kit::modeHeader({128, "Yaesu Fusion", live(a) ? 1 : a.engine.running() ? 2 : 0, -1000.f, a.freqMhz * 1e6});
     static int fview = 0;
-    kit::modeNav("ysfv", fview, {{tr("Live"), 0}, {tr("Calls"), 1}});
+    kit::modeNav("ysfv", fview, {{tr("Live"), 0}, {tr("Calls"), 1}, {tr("Log"), 2}, {tr("Map"), 3}});
     if (fview == 1) { kit::sessionItems(128, 1, "ysf"); return; }
+    if (fview == 2) { logView(a); return; }
+    if (fview == 3) { mapView(a); return; }
     if (!live(a)) {
         ImGui::TextDisabled("%s", a.engine.running() ? "starting" : "tune to a Yaesu Fusion channel (2 m or 70 cm, 12.5 kHz) and start the receiver");
         codecBlock(a);

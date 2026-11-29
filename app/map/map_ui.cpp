@@ -6,6 +6,7 @@
 #include "../app.h"
 #include "../adsb/adsb_map.h"
 #include "wx_overlay.h"
+#include "ui/kit/theme_tokens.h"
 #include "dect2/geo/maidenhead.h"
 #include <algorithm>
 #include <cmath>
@@ -48,6 +49,61 @@ ImU32 layerColour(int l, int alpha = 255) {
     static const ImU32 c[] = {IM_COL32(255, 200, 60, 255), IM_COL32(80, 170, 255, 255), IM_COL32(120, 230, 120, 255), IM_COL32(255, 120, 200, 255), IM_COL32(200, 160, 255, 255), IM_COL32(240, 240, 240, 255), IM_COL32(255, 160, 70, 255), IM_COL32(110, 210, 230, 255)};
     const ImU32 v = c[std::max(0, std::min(7, l))];
     return (v & 0x00FFFFFF) | ((ImU32)alpha << 24);
+}
+
+// An APRS symbol drawn with our own vector icons (ImGui primitives, no artwork): `icon` is a dect2::AprsIcon, the shape fits a box of
+// 2r around q; `col` fills it, the map's panel colour outlines the details. The overlay character (0-9, A-Z) is drawn on top.
+void drawAprsIcon(ImDrawList* dl, ImVec2 q, int icon, float r, ImU32 col, char overlay) {
+    const unsigned pc = adsbmap::panelColour();
+    const ImU32 ink = adsbmap::tint(pc, 255);
+    const float th = std::max(1.f, r * 0.16f);
+    auto P = [&](float x, float y) { return ImVec2(q.x + x * r, q.y + y * r); };
+    auto fillR = [&](float x0, float y0, float x1, float y1, ImU32 c) { dl->AddRectFilled(P(x0, y0), P(x1, y1), c, r * 0.12f); };
+    auto circ = [&](float x, float y, float rad, ImU32 c) { dl->AddCircleFilled(P(x, y), rad * r, c, 14); };
+    auto line = [&](float x0, float y0, float x1, float y1, ImU32 c) { dl->AddLine(P(x0, y0), P(x1, y1), c, th); };
+    auto tri = [&](float x0, float y0, float x1, float y1, float x2, float y2, ImU32 c) { dl->AddTriangleFilled(P(x0, y0), P(x1, y1), P(x2, y2), c); };
+    auto wheels = [&](float a, float b, float y) { circ(a, y, 0.26f, ink); circ(b, y, 0.26f, ink); circ(a, y, 0.11f, col); circ(b, y, 0.11f, col); };
+    using namespace dect2;
+    switch (icon) {
+    case AprsIconCar: case AprsIconJeep: case AprsIconPolice:
+        fillR(-1, -0.1f, 1, 0.55f, col); tri(-0.6f, -0.1f, -0.35f, -0.65f, 0.35f, -0.65f, col); tri(0.35f, -0.65f, 0.6f, -0.1f, 0.35f, -0.1f, col);
+        line(-0.3f, -0.55f, -0.3f, -0.1f, ink); line(0.1f, -0.55f, 0.1f, -0.1f, ink); wheels(-0.55f, 0.55f, 0.6f);
+        if (icon == AprsIconPolice) fillR(-0.15f, -0.95f, 0.15f, -0.65f, ink);
+        if (icon == AprsIconJeep) line(-0.9f, -0.35f, 0.9f, -0.35f, ink);
+        break;
+    case AprsIconVan: fillR(-1, -0.55f, 1, 0.55f, col); line(0.35f, -0.55f, 0.35f, -0.05f, ink); line(0.35f, -0.05f, 1, -0.05f, ink); wheels(-0.55f, 0.55f, 0.6f); break;
+    case AprsIconTruck: fillR(-1, -0.65f, 0.3f, 0.5f, col); fillR(0.4f, -0.2f, 1, 0.5f, col); line(0.4f, -0.2f, 0.4f, 0.5f, ink); wheels(-0.6f, 0.65f, 0.6f); circ(0, 0.6f, 0.26f, ink); circ(0, 0.6f, 0.11f, col); break;
+    case AprsIconBus: fillR(-1, -0.6f, 1, 0.55f, col); line(-0.9f, -0.2f, 0.9f, -0.2f, ink); line(-0.3f, -0.55f, -0.3f, -0.2f, ink); line(0.3f, -0.55f, 0.3f, -0.2f, ink); wheels(-0.55f, 0.55f, 0.6f); break;
+    case AprsIconRv: fillR(-1, -0.65f, 0.55f, 0.55f, col); fillR(0.55f, -0.2f, 1, 0.55f, col); fillR(-0.7f, -0.4f, -0.3f, 0, ink); wheels(-0.6f, 0.6f, 0.6f); break;
+    case AprsIconAmbulance: fillR(-1, -0.6f, 1, 0.55f, col); line(-0.4f, -0.3f, -0.4f, 0.3f, ink); line(-0.7f, 0, -0.1f, 0, ink); fillR(0.35f, -0.4f, 0.8f, -0.05f, ink); wheels(-0.55f, 0.55f, 0.6f); break;
+    case AprsIconFire: fillR(-1, -0.4f, 1, 0.5f, col); fillR(0.45f, -0.75f, 1, -0.4f, col); line(-0.9f, -0.6f, 0.3f, -0.6f, col); line(-0.9f, -0.8f, 0.3f, -0.8f, col); wheels(-0.55f, 0.55f, 0.6f); break;
+    case AprsIconTrain: fillR(-0.7f, -0.8f, 0.7f, 0.4f, col); fillR(-0.45f, -0.55f, 0.45f, -0.05f, ink); circ(-0.3f, 0.2f, 0.12f, ink); circ(0.3f, 0.2f, 0.12f, ink); line(-0.9f, 0.8f, 0.9f, 0.8f, col); line(-0.5f, 0.4f, -0.8f, 0.8f, col); line(0.5f, 0.4f, 0.8f, 0.8f, col); break;
+    case AprsIconHouse: tri(-1, -0.1f, 0, -0.95f, 1, -0.1f, col); fillR(-0.7f, -0.1f, 0.7f, 0.85f, col); fillR(-0.15f, 0.25f, 0.2f, 0.85f, ink); break;
+    case AprsIconDigipeater: dl->AddQuadFilled(P(0, -1), P(1, 0), P(0, 1), P(-1, 0), col); dl->AddCircleFilled(P(0, 0), 0.32f * r, ink, 12); break;
+    case AprsIconIgate: dl->AddCircleFilled(P(0, 0), r, col, 18); line(-0.7f, 0, 0.5f, 0, ink); tri(0.7f, 0, 0.2f, -0.45f, 0.2f, 0.45f, ink); break;
+    case AprsIconWeather: circ(0, 0, 0.5f, col); for (int i = 0; i < 8; i++) { const float a = i * 0.7853982f; line(std::cos(a) * 0.7f, std::sin(a) * 0.7f, std::cos(a), std::sin(a), col); } circ(0, 0, 0.2f, ink); break;
+    case AprsIconBalloon: circ(0, -0.4f, 0.6f, col); line(-0.35f, 0.1f, -0.1f, 0.6f, col); line(0.35f, 0.1f, 0.1f, 0.6f, col); fillR(-0.2f, 0.6f, 0.2f, 0.95f, col); break;
+    case AprsIconAircraft: line(0, -1, 0, 0.9f, col); tri(0, -0.2f, -1, 0.3f, 1, 0.3f, col); tri(0, 0.6f, -0.45f, 0.95f, 0.45f, 0.95f, col); circ(0, -0.8f, 0.2f, col); break;
+    case AprsIconHelicopter: circ(-0.1f, 0.1f, 0.5f, col); line(0.3f, 0.1f, 1, -0.2f, col); line(-1, -0.65f, 0.8f, -0.65f, col); line(-0.1f, -0.65f, -0.1f, -0.3f, col); line(-0.6f, 0.85f, 0.3f, 0.85f, col); line(-0.4f, 0.55f, -0.4f, 0.85f, col); break;
+    case AprsIconBoat: tri(0, -1, 0, 0.35f, 0.75f, 0.35f, col); tri(-0.1f, -0.7f, -0.1f, 0.35f, -0.65f, 0.35f, col); dl->AddQuadFilled(P(-1, 0.5f), P(1, 0.5f), P(0.6f, 0.95f), P(-0.6f, 0.95f), col); break;
+    case AprsIconShip: dl->AddQuadFilled(P(-1, 0.1f), P(1, 0.1f), P(0.65f, 0.8f), P(-0.8f, 0.8f), col); fillR(-0.5f, -0.4f, 0.4f, 0.1f, col); fillR(-0.15f, -0.9f, 0.15f, -0.4f, col); break;
+    case AprsIconPerson: circ(0, -0.7f, 0.3f, col); line(0, -0.4f, 0, 0.3f, col); line(-0.55f, -0.15f, 0.55f, -0.15f, col); line(0, 0.3f, -0.4f, 0.95f, col); line(0, 0.3f, 0.4f, 0.95f, col); break;
+    case AprsIconJogger: circ(0.2f, -0.75f, 0.28f, col); line(0.1f, -0.45f, -0.1f, 0.25f, col); line(-0.5f, -0.1f, 0.6f, -0.35f, col); line(-0.1f, 0.25f, -0.6f, 0.9f, col); line(-0.1f, 0.25f, 0.5f, 0.55f, col); break;
+    case AprsIconBicycle: dl->AddCircle(P(-0.6f, 0.4f), 0.45f * r, col, 14, th); dl->AddCircle(P(0.6f, 0.4f), 0.45f * r, col, 14, th); line(-0.6f, 0.4f, -0.1f, -0.3f, col); line(-0.1f, -0.3f, 0.6f, 0.4f, col); line(-0.1f, -0.3f, 0.5f, -0.3f, col); line(-0.6f, 0.4f, 0.2f, 0.4f, col); break;
+    case AprsIconMotorcycle: dl->AddCircle(P(-0.65f, 0.45f), 0.4f * r, col, 14, th); dl->AddCircle(P(0.65f, 0.45f), 0.4f * r, col, 14, th); tri(-0.65f, 0.45f, 0.1f, -0.45f, 0.65f, 0.45f, col); line(0.4f, -0.5f, 0.75f, -0.1f, col); break;
+    case AprsIconRepeater: circ(0, 0.1f, 0.22f, col); dl->AddCircle(P(0, 0.1f), 0.6f * r, col, 16, th); dl->AddCircle(P(0, 0.1f), r, col, 20, th); break;
+    case AprsIconTower: line(-0.7f, 0.95f, 0, -0.6f, col); line(0.7f, 0.95f, 0, -0.6f, col); line(-0.4f, 0.25f, 0.4f, 0.25f, col); line(-0.55f, 0.6f, 0.55f, 0.6f, col); circ(0, -0.75f, 0.2f, col); break;
+    case AprsIconSchool: tri(-1, -0.15f, 0, -0.9f, 1, -0.15f, col); fillR(-0.8f, -0.15f, 0.8f, 0.85f, col); fillR(-0.2f, 0.3f, 0.2f, 0.85f, ink); line(0, -0.9f, 0, -1, col); break;
+    case AprsIconHospital: fillR(-1, -1, 1, 1, col); fillR(-0.2f, -0.65f, 0.2f, 0.65f, ink); fillR(-0.65f, -0.2f, 0.65f, 0.2f, ink); break;
+    case AprsIconTent: tri(-1, 0.85f, 0, -0.9f, 1, 0.85f, col); tri(0, 0.85f, -0.25f, 0.85f, 0, 0.1f, ink); tri(0, 0.85f, 0.25f, 0.85f, 0, 0.1f, ink); break;
+    case AprsIconSatellite: fillR(-0.3f, -0.3f, 0.3f, 0.3f, col); fillR(-1, -0.2f, -0.45f, 0.2f, col); fillR(0.45f, -0.2f, 1, 0.2f, col); line(0, -0.3f, 0, -0.8f, col); circ(0, -0.85f, 0.15f, col); break;
+    case AprsIconPhone: fillR(-0.5f, -1, 0.5f, 1, col); fillR(-0.35f, -0.75f, 0.35f, 0.5f, ink); circ(0, 0.75f, 0.12f, ink); break;
+    default: dl->AddCircleFilled(q, 0.55f * r, col); return;
+    }
+    if (overlay) { const char t[2] = {overlay, 0}; const ImVec2 ts = ImGui::CalcTextSize(t); const float k = r * 1.2f / std::max(1.f, ts.y);
+        ImFont* f = ImGui::GetFont(); const float fs = ImGui::GetFontSize() * k;
+        const ImVec2 tp(q.x - ts.x * k * 0.5f, q.y - fs * 0.5f);
+        dl->AddText(f, fs, ImVec2(tp.x + 1, tp.y + 1), ink, t); dl->AddText(f, fs, tp, kit::u32(kit::tokens().text), t); }
 }
 
 // the results of every receiver, once a second (they stay after the mode stops: the telemetry of a receiver that is not running is its kept list)
@@ -133,7 +189,9 @@ void drawLayers(ImDrawList* dl, const ImVec2& p0, const ImVec2& size) {
         const ImVec2 q = adsbmap::project(m.lat, m.lon);
         if (q.x < p0.x - 20 || q.x > p0.x + size.x + 20 || q.y < p0.y - 20 || q.y > p0.y + size.y + 20) continue;
         const bool sel = m.layer == S.selLayer && m.id == S.selId;
-        if (m.headingDeg >= 0) {   // a triangle pointing the way it goes
+        if (m.layer == dect2::LayerAprs && m.icon != dect2::AprsIconNone) {
+            drawAprsIcon(dl, q, m.icon, 8 * gUi, col, m.overlay);
+        } else if (m.headingDeg >= 0) {   // a triangle pointing the way it goes
             const float h = (float)(m.headingDeg * M_PI / 180.0), sx = std::sin(h), sy = -std::cos(h), r = 6 * gUi;
             dl->AddTriangleFilled(ImVec2(q.x + sx * r, q.y + sy * r), ImVec2(q.x - sx * r * 0.7f - sy * r * 0.6f, q.y - sy * r * 0.7f + sx * r * 0.6f),
                                   ImVec2(q.x - sx * r * 0.7f + sy * r * 0.6f, q.y - sy * r * 0.7f - sx * r * 0.6f), col);
