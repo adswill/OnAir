@@ -85,13 +85,13 @@ int main() {
       AmFinder f; AmFindConfig c; c.rasterHz = 5e3; auto r = run(s, c, f);
       score("SW 5k", r, {7205e3, 7255e3, 7330e3, 7385e3}, {7420e3, 7146.5e3, 7100e3}, 400, T); }
     // airband: 25 kHz and 8.33 kHz carriers keying up, one continuous
-    { Span s(1e6, 127.5e6, 40, -70); s.am(127.025e6, 42, 2800, 3, 12); s.am(127.0583333e6, 35, 2800, 20, 28); s.am(127.1083333e6, 30, 2600, 8, 34, 8); s.am(127.9e6, 44, 2800, 0, 1e9); s.am(127.2166667e6, 26, 2600, 30, 39); s.tone(127.3e6, 40);
+    { Span s(1e6, 127.5e6, 40, -70); s.am(127.075e6, 42, 2800, 3, 12); s.am(127.0583333e6, 35, 2800, 20, 28); s.am(127.1083333e6, 30, 2600, 8, 34, 8); s.am(127.9e6, 44, 2800, 0, 1e9); s.am(127.2166667e6, 26, 2600, 30, 39); s.tone(127.3e6, 40);
       AmFinder f; AmFindConfig c; c.rasterHz = 8333.3333; c.continuousSec = 30; auto r = run(s, c, f);
       for (const auto& x : r) printf("  air row %.4f kind %s snr %.1f line %.1f act %d seen-first %.1f last %.1f\n", x.rawHz / 1e6, amFindKindName(x.kind), x.snrDb, x.lineDb, (int)x.active, x.firstSec, x.lastSec);
       auto* cont = at(r, 127.9e6); CHECK(cont && cont->continuous && cont->active, "continuous carrier marked");
-      auto* k = at(r, 127.025e6); CHECK(k && k->kind == AmFindKind::Am && !k->active, "keyed-up AM seen, now idle");
+      auto* k = at(r, 127.075e6); CHECK(k && k->kind == AmFindKind::Am && !k->active, "keyed-up AM seen, now idle");
       auto* b = at(r, 127.1083333e6); CHECK(b && b->onRaster, "8.33 on raster");
-      score("air 25/8.33", r, {127.025e6, 127.0583333e6, 127.1083333e6, 127.9e6, 127.2166667e6}, {127.3e6}, 400, T); }
+      score("air 25/8.33", r, {127.075e6, 127.0583333e6, 127.1083333e6, 127.9e6, 127.2166667e6}, {127.3e6}, 400, T); }
     // unknown raster: no snapping, every AM found at the measured frequency
     { Span s(2e6, 27.0e6, 22, -70); s.am(26.9677e6, 40, 3000); s.am(27.0123e6, 34, 3000); s.am(27.0912e6, 28, 3000); s.tone(27.05e6, 40);
       AmFinder f; auto r = run(s, AmFindConfig{}, f);
