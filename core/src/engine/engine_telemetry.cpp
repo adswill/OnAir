@@ -444,6 +444,7 @@ int Engine::pollMode(int a, RxTelemetry& t, uint64_t* seqs) {
     case 901: return pollStd(rxCats_, 901, t, seqs[900], &RxTelemetry::cats);   // CATS (slot 900)
     case 906: return pollStd(rxSidewalk_, 906, t, seqs[905], &RxTelemetry::sidewalk);   // Amazon Sidewalk (slot 905)
     case 908: return pollStd(rxWhart_, 908, t, seqs[907], &RxTelemetry::whart);   // WirelessHART (slot 907)
+    case 903: return pollStd(rxAuracast_, 903, t, seqs[902], &RxTelemetry::auracast);   // Auracast (slot 902)
     case 904: return pollStd(rxLrfhss_, 904, t, seqs[903], &RxTelemetry::lrfhss);   // LR-FHSS (slot 903)
     case 907: return pollStd(rxXf_, 907, t, seqs[906], &RxTelemetry::rclink);   // TBS Crossfire (slot 906), the RC link telemetry
     case 902: return pollStd(rxCmmb_, 902, t, seqs[901], &RxTelemetry::cmmb);   // CMMB (slot 901)

@@ -132,6 +132,7 @@ rpr	--mode rpr	Overview|Robust Packet|Receiver|History
 cats	--mode cats	Overview|CATS|Receiver|History
 sidewalk	--mode sidewalk	Overview|Sidewalk|Receiver|History
 dvbnip	--mode dvbnip	Overview|DVB-NIP|Receiver|History
+auracast	--mode auracast	Overview|Auracast|Receiver|History
 lrfhss	--mode lrfhss	Overview|LR-FHSS|Receiver|History
 crossfire	--mode crossfire	Overview|Crossfire|Receiver|History
 whart	--mode whart	Overview|WirelessHART|Receiver|History

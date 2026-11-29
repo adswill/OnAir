@@ -19,6 +19,8 @@
 #include "dect2/astro/astro_tel.h"
 #include "dect2/atis/atis_tel.h"
 #include "dect2/atv/atv_tel.h"
+#include "dect2/auracast/auracast.h"
+#include "dect2/auracast/auracast_tel.h"
 #include "dect2/avroad/avroad_tel.h"
 #include "dect2/bgan/bgan_tel.h"
 #include "dect2/ble/ble_tel.h"
@@ -904,6 +906,11 @@ static void ev_dect2__CatsPacketRow(std::string& s, const dect2::CatsPacketRow& 
 static void ev_dect2__CatsEvent(std::string& s, const dect2::CatsEvent& v);
 static void ev_dect2__CatsTelemetry(std::string& s, const dect2::CatsTelemetry& v);
 static void ev_dect2__cmmb__Telemetry(std::string& s, const dect2::cmmb::Telemetry& v);
+static void ev_dect2__auracast__BaseSubgroup(std::string& s, const dect2::auracast::BaseSubgroup& v);
+static void ev_dect2__auracast__Base(std::string& s, const dect2::auracast::Base& v);
+static void ev_dect2__auracast__SyncInfo(std::string& s, const dect2::auracast::SyncInfo& v);
+static void ev_dect2__AuracastBroadcast(std::string& s, const dect2::AuracastBroadcast& v);
+static void ev_dect2__AuracastTelemetry(std::string& s, const dect2::AuracastTelemetry& v);
 static void ev_dect2__LrfhssPacketRow(std::string& s, const dect2::LrfhssPacketRow& v);
 static void ev_dect2__LrfhssTelemetry(std::string& s, const dect2::LrfhssTelemetry& v);
 static void ev_dect2__dvbnip__NifStream(std::string& s, const dect2::dvbnip::NifStream& v);
@@ -14778,6 +14785,114 @@ static void ev_dect2__cmmb__Telemetry(std::string& s, const dect2::cmmb::Telemet
     o.end();
 }
 
+static void ev_dect2__auracast__BaseSubgroup(std::string& s, const dect2::auracast::BaseSubgroup& v) {
+    detail::J o(s);
+    o.key("numBis"); detail::vnum(s, (double)(v.numBis));
+    o.key("codingFormat"); detail::vnum(s, (double)(v.codingFormat));
+    o.key("companyId"); detail::vnum(s, (double)(v.companyId));
+    o.key("vendorCodec"); detail::vnum(s, (double)(v.vendorCodec));
+    o.key("samplingHz"); detail::vnum(s, (double)(v.samplingHz));
+    o.key("frameMs"); detail::vnum(s, (double)(v.frameMs));
+    o.key("octets"); detail::vnum(s, (double)(v.octets));
+    o.key("framesPerSdu"); detail::vnum(s, (double)(v.framesPerSdu));
+    o.key("chanAlloc"); detail::vnum(s, (double)(v.chanAlloc));
+    o.key("hasChanAlloc"); detail::vbool(s, v.hasChanAlloc);
+    o.key("programInfo"); detail::vstr(s, v.programInfo, 4096);
+    o.key("language"); detail::vstr(s, v.language, 4096);
+    o.key("streamingContexts"); detail::vnum(s, (double)(v.streamingContexts));
+    o.key("bisIndex"); { detail::Arr a(s); const size_t n = (v.bisIndex).size(); for (size_t i = 0; i < n && i < 2048; i++) { a.next(); detail::vnum(s, (double)((v.bisIndex)[i])); } a.end(); }
+    o.key("bisChanAlloc"); { detail::Arr a(s); const size_t n = (v.bisChanAlloc).size(); for (size_t i = 0; i < n && i < 2048; i++) { a.next(); detail::vnum(s, (double)((v.bisChanAlloc)[i])); } a.end(); }
+    o.end();
+}
+
+static void ev_dect2__auracast__Base(std::string& s, const dect2::auracast::Base& v) {
+    detail::J o(s);
+    o.key("presentationDelayUs"); detail::vnum(s, (double)(v.presentationDelayUs));
+    o.key("subgroups"); { detail::Arr a(s); const size_t n = (v.subgroups).size(); for (size_t i = 0; i < n && i < 200; i++) { a.next(); ev_dect2__auracast__BaseSubgroup(s, (v.subgroups)[i]); } a.end(); }
+    o.end();
+}
+
+static void ev_dect2__auracast__SyncInfo(std::string& s, const dect2::auracast::SyncInfo& v) {
+    detail::J o(s);
+    o.key("offsetUnits"); detail::vnum(s, (double)(v.offsetUnits));
+    o.key("us300"); detail::vbool(s, v.us300);
+    o.key("intervalUnits"); detail::vnum(s, (double)(v.intervalUnits));
+    o.key("sca"); detail::vnum(s, (double)(v.sca));
+    o.key("aa"); detail::vnum(s, (double)(v.aa));
+    o.key("crcInit"); detail::vnum(s, (double)(v.crcInit));
+    o.key("eventCounter"); detail::vnum(s, (double)(v.eventCounter));
+    o.end();
+}
+
+static void ev_dect2__AuracastBroadcast(std::string& s, const dect2::AuracastBroadcast& v) {
+    detail::J o(s);
+    o.key("sid"); detail::vnum(s, (double)(v.sid));
+    o.key("address"); detail::vstr(s, v.address, 4096);
+    o.key("hasId"); detail::vbool(s, v.hasId);
+    o.key("broadcastId"); detail::vnum(s, (double)(v.broadcastId));
+    o.key("name"); detail::vstr(s, v.name, 4096);
+    o.key("hasPublic"); detail::vbool(s, v.hasPublic);
+    o.key("encrypted"); detail::vbool(s, v.encrypted);
+    o.key("standardQuality"); detail::vbool(s, v.standardQuality);
+    o.key("highQuality"); detail::vbool(s, v.highQuality);
+    o.key("programInfo"); detail::vstr(s, v.programInfo, 4096);
+    o.key("language"); detail::vstr(s, v.language, 4096);
+    o.key("hasBase"); detail::vbool(s, v.hasBase);
+    o.key("base"); ev_dect2__auracast__Base(s, v.base);
+    o.key("codingFormat"); detail::vnum(s, (double)(v.codingFormat));
+    o.key("samplingHz"); detail::vnum(s, (double)(v.samplingHz));
+    o.key("octets"); detail::vnum(s, (double)(v.octets));
+    o.key("frameMs"); detail::vnum(s, (double)(v.frameMs));
+    o.key("numBis"); detail::vnum(s, (double)(v.numBis));
+    o.key("presentationDelayUs"); detail::vnum(s, (double)(v.presentationDelayUs));
+    o.key("hasSync"); detail::vbool(s, v.hasSync);
+    o.key("sync"); ev_dect2__auracast__SyncInfo(s, v.sync);
+    o.key("hasBig"); detail::vbool(s, v.hasBig);
+    o.key("bigEncrypted"); detail::vbool(s, v.bigEncrypted);
+    o.key("bigInfo"); { detail::Arr a(s); const size_t n = (v.bigInfo).size(); for (size_t i = 0; i < n && i < 2048; i++) { a.next(); detail::vnum(s, (double)((v.bigInfo)[i])); } a.end(); }
+    o.key("rssiDbfs"); detail::vnum(s, (double)(v.rssiDbfs));
+    o.key("channel"); detail::vnum(s, (double)(v.channel));
+    o.key("firstSec"); detail::vnum(s, (double)(v.firstSec));
+    o.key("lastSec"); detail::vnum(s, (double)(v.lastSec));
+    o.key("announcements"); detail::vnum(s, (double)(v.announcements));
+    o.key("periodics"); detail::vnum(s, (double)(v.periodics));
+    o.key("bigPhy"); detail::vnum(s, (double)(v.bigPhy));
+    o.key("bigLocked"); detail::vbool(s, v.bigLocked);
+    o.key("bisPdus"); detail::vu64(s, (unsigned long long)(v.bisPdus));
+    o.key("bisSdus"); detail::vu64(s, (unsigned long long)(v.bisSdus));
+    o.key("bisLostSdus"); detail::vu64(s, (unsigned long long)(v.bisLostSdus));
+    o.key("bisSlotsHeard"); detail::vu64(s, (unsigned long long)(v.bisSlotsHeard));
+    o.key("bisSlotsOutOfWindow"); detail::vu64(s, (unsigned long long)(v.bisSlotsOutOfWindow));
+    o.key("keyKnown"); detail::vbool(s, v.keyKnown);
+    o.key("bisMicFailures"); detail::vu64(s, (unsigned long long)(v.bisMicFailures));
+    o.key("audioReceived"); detail::vbool(s, v.audioReceived);
+    o.key("audioFrames"); detail::vu64(s, (unsigned long long)(v.audioFrames));
+    o.key("audioConcealed"); detail::vu64(s, (unsigned long long)(v.audioConcealed));
+    o.key("audioStatus"); detail::vstr(s, v.audioStatus, 4096);
+    o.key("controlPdus"); detail::vu64(s, (unsigned long long)(v.controlPdus));
+    o.key("chMapUpdates"); detail::vu64(s, (unsigned long long)(v.chMapUpdates));
+    o.key("bigTerminated"); detail::vbool(s, v.bigTerminated);
+    o.key("bigTerminateReason"); detail::vnum(s, (double)(v.bigTerminateReason));
+    o.end();
+}
+
+static void ev_dect2__AuracastTelemetry(std::string& s, const dect2::AuracastTelemetry& v) {
+    detail::J o(s);
+    o.key("seq"); detail::vu64(s, (unsigned long long)(v.seq));
+    o.key("state"); detail::vnum(s, (double)(v.state));
+    o.key("cfoHz"); detail::vnum(s, (double)(v.cfoHz));
+    o.key("snrDb"); detail::vnum(s, (double)(v.snrDb));
+    o.key("levelDb"); detail::vnum(s, (double)(v.levelDb));
+    o.key("dataValid"); detail::vbool(s, v.dataValid);
+    o.key("blocksOk"); detail::vu64(s, (unsigned long long)(v.blocksOk));
+    o.key("blocksBad"); detail::vu64(s, (unsigned long long)(v.blocksBad));
+    o.key("timeSec"); detail::vnum(s, (double)(v.timeSec));
+    o.key("inputRate"); detail::vnum(s, (double)(v.inputRate));
+    o.key("channelsListened"); detail::vnum(s, (double)(v.channelsListened));
+    o.key("broadcasts"); { detail::Arr a(s); const size_t n = (v.broadcasts).size(); for (size_t i = 0; i < n && i < 200; i++) { a.next(); ev_dect2__AuracastBroadcast(s, (v.broadcasts)[i]); } a.end(); }
+    o.end();
+}
+
 static void ev_dect2__LrfhssPacketRow(std::string& s, const dect2::LrfhssPacketRow& v) {
     detail::J o(s);
     o.key("utc"); detail::vi64(s, (long long)(v.utc));
@@ -15787,6 +15902,11 @@ static const char kSchema_dect2__CatsPacketRow[] = R"JSON([{"n":"utc","l":"When 
 static const char kSchema_dect2__CatsEvent[] = R"JSON([{"n":"utc","l":"Utc","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"text","l":"Text","k":"text"}])JSON";
 static const char kSchema_dect2__CatsTelemetry[] = R"JSON([{"n":"seq","l":"Seq","k":"num"},{"n":"state","l":"0 nothing heard, 1 packets decoded","k":"num"},{"n":"cfoHz","l":"CFO Hz","u":"Hz","k":"num"},{"n":"snrDb","l":"SNR dB","u":"dB","k":"num"},{"n":"levelDb","l":"Level dB","u":"dB","k":"num"},{"n":"dataValid","l":"Data Valid","k":"bool"},{"n":"blocksOk","l":"Packets decoded","k":"num"},{"n":"blocksBad","l":"Blocks Bad","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"inputRate","l":"Input Rate","k":"num"},{"n":"packets","l":"Newest first","k":"table","s":"dect2::CatsPacketRow","f":[{"n":"utc","l":"When it was received","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"callsign","l":"Callsign","k":"text"},{"n":"ssid","l":"Ssid","k":"num"},{"n":"icon","l":"Icon","k":"num"},{"n":"hasTime","l":"Has Time","k":"bool"},{"n":"unixTime","l":"The packet's own timestamp","k":"num"},{"n":"hasGps","l":"Has Gps","k":"bool"},{"n":"lat","l":"Lat","k":"num"},{"n":"lon","l":"Lon","k":"num"},{"n":"altM","l":"Alt M","k":"num"},{"n":"speedMps","l":"Speed Mps","k":"num"},{"n":"headingDeg","l":"Heading Deg","u":"deg","k":"num"},{"n":"comment","l":"Comment","k":"text"},{"n":"whiskers","l":"Whiskers","k":"num"}],"map":{"lat":"lat","lon":"lon","label":"callsign"}},{"n":"events","l":"Newest first","k":"table","s":"dect2::CatsEvent","f":[{"n":"utc","l":"Utc","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"text","l":"Text","k":"text"}]},{"n":"levelHist","l":"Level Hist","k":"list"}])JSON";
 static const char kSchema_dect2__cmmb__Telemetry[] = R"JSON([{"n":"seq","l":"Seq","k":"num"},{"n":"state","l":"0 no lock, 1 locked, 2 decoding","k":"num"},{"n":"cfoHz","l":"CFO Hz","u":"Hz","k":"num"},{"n":"snrDb","l":"SNR dB","u":"dB","k":"num"},{"n":"dataValid","l":"Data Valid","k":"bool"},{"n":"blocksOk","l":"Blocks OK","k":"num"},{"n":"blocksBad","l":"Blocks Bad","k":"num"},{"n":"blocksDropped","l":"LDPC codewords skipped","k":"num"},{"n":"locked","l":"Locked","k":"bool"},{"n":"slotNumber","l":"Slot Number","k":"num"},{"n":"modulation","l":"0 BPSK, 1 QPSK, 2 16QAM","k":"num"},{"n":"rate","l":"0 = 1/2, 1 = 3/4","k":"num"},{"n":"rsCode","l":"Rs Code","k":"num"},{"n":"merDb","l":"Mer dB","u":"dB","k":"num"},{"n":"ldpcIterations","l":"Ldpc Iterations","k":"num"},{"n":"packets","l":"Packets","k":"num"},{"n":"rsErrors","l":"Rs Errors","k":"num"},{"n":"netMbps","l":"Net Mbps","k":"num"},{"n":"scramblerOption","l":"Scrambler Option","k":"num"},{"n":"mfIdMask","l":"Bit i set when MF_ID i was seen","k":"num"},{"n":"cells","l":"Equalised data carriers of the last slot","k":"const"}])JSON";
+static const char kSchema_dect2__auracast__BaseSubgroup[] = R"JSON([{"n":"numBis","l":"Num Bis","k":"num"},{"n":"codingFormat","l":"0x06 = LC3","k":"num"},{"n":"companyId","l":"0x06 = LC3","k":"num"},{"n":"vendorCodec","l":"0x06 = LC3","k":"num"},{"n":"samplingHz","l":"Sampling Hz","u":"Hz","k":"num"},{"n":"frameMs","l":"Frame ms","u":"ms","k":"num"},{"n":"octets","l":"Octets","k":"num"},{"n":"framesPerSdu","l":"Frames per Sdu","k":"num"},{"n":"chanAlloc","l":"Chan Alloc","k":"num"},{"n":"hasChanAlloc","l":"Has Chan Alloc","k":"bool"},{"n":"programInfo","l":"Language: ISO 639-3, e.g. \"eng\"","k":"text"},{"n":"language","l":"Language: ISO 639-3, e.g. \"eng\"","k":"text"},{"n":"streamingContexts","l":"Streaming Contexts","k":"num"},{"n":"bisIndex","l":"Bis Index","k":"list"},{"n":"bisChanAlloc","l":"Per BIS","k":"list"}])JSON";
+static const char kSchema_dect2__auracast__Base[] = R"JSON([{"n":"presentationDelayUs","l":"Presentation Delay Us","u":"us","k":"num"},{"n":"subgroups","l":"Subgroups","k":"table","s":"dect2::auracast::BaseSubgroup","f":[{"n":"numBis","l":"Num Bis","k":"num"},{"n":"codingFormat","l":"0x06 = LC3","k":"num"},{"n":"companyId","l":"0x06 = LC3","k":"num"},{"n":"vendorCodec","l":"0x06 = LC3","k":"num"},{"n":"samplingHz","l":"Sampling Hz","u":"Hz","k":"num"},{"n":"frameMs","l":"Frame ms","u":"ms","k":"num"},{"n":"octets","l":"Octets","k":"num"},{"n":"framesPerSdu","l":"Frames per Sdu","k":"num"},{"n":"chanAlloc","l":"Chan Alloc","k":"num"},{"n":"hasChanAlloc","l":"Has Chan Alloc","k":"bool"},{"n":"programInfo","l":"Language: ISO 639-3, e.g. \"eng\"","k":"text"},{"n":"language","l":"Language: ISO 639-3, e.g. \"eng\"","k":"text"},{"n":"streamingContexts","l":"Streaming Contexts","k":"num"},{"n":"bisIndex","l":"Bis Index","k":"list"},{"n":"bisChanAlloc","l":"Per BIS","k":"list"}]}])JSON";
+static const char kSchema_dect2__auracast__SyncInfo[] = R"JSON([{"n":"offsetUnits","l":"Packet offset","u":"ms","k":"num"},{"n":"us300","l":"Packet offset","u":"ms","k":"bool"},{"n":"intervalUnits","l":"Packet offset","u":"ms","k":"num"},{"n":"sca","l":"Sca","k":"num"},{"n":"aa","l":"Aa","k":"num"},{"n":"crcInit","l":"CRC Init","k":"num"},{"n":"eventCounter","l":"Event Counter","k":"num"}])JSON";
+static const char kSchema_dect2__AuracastBroadcast[] = R"JSON([{"n":"sid","l":"Sid","k":"num"},{"n":"address","l":"\"C6:55:44:33:22:11\"","k":"text"},{"n":"hasId","l":"Has ID","k":"bool"},{"n":"broadcastId","l":"Broadcast ID","k":"num"},{"n":"name","l":"Name","k":"text"},{"n":"hasPublic","l":"Has Public","k":"bool"},{"n":"encrypted","l":"Encrypted","k":"bool"},{"n":"standardQuality","l":"Standard Quality","k":"bool"},{"n":"highQuality","l":"High Quality","k":"bool"},{"n":"programInfo","l":"Program Info","k":"text"},{"n":"language","l":"Language","k":"text"},{"n":"hasBase","l":"Has Base","k":"bool"},{"n":"base","l":"Base","k":"obj","s":"dect2::auracast::Base","f":[{"n":"presentationDelayUs","l":"Presentation Delay Us","u":"us","k":"num"},{"n":"subgroups","l":"Subgroups","k":"table","s":"dect2::auracast::BaseSubgroup","f":[{"n":"numBis","l":"Num Bis","k":"num"},{"n":"codingFormat","l":"0x06 = LC3","k":"num"},{"n":"companyId","l":"0x06 = LC3","k":"num"},{"n":"vendorCodec","l":"0x06 = LC3","k":"num"},{"n":"samplingHz","l":"Sampling Hz","u":"Hz","k":"num"},{"n":"frameMs","l":"Frame ms","u":"ms","k":"num"},{"n":"octets","l":"Octets","k":"num"},{"n":"framesPerSdu","l":"Frames per Sdu","k":"num"},{"n":"chanAlloc","l":"Chan Alloc","k":"num"},{"n":"hasChanAlloc","l":"Has Chan Alloc","k":"bool"},{"n":"programInfo","l":"Language: ISO 639-3, e.g. \"eng\"","k":"text"},{"n":"language","l":"Language: ISO 639-3, e.g. \"eng\"","k":"text"},{"n":"streamingContexts","l":"Streaming Contexts","k":"num"},{"n":"bisIndex","l":"Bis Index","k":"list"},{"n":"bisChanAlloc","l":"Per BIS","k":"list"}]}]},{"n":"codingFormat","l":"Coding Format","k":"num"},{"n":"samplingHz","l":"Sampling Hz","u":"Hz","k":"num"},{"n":"octets","l":"Octets","k":"num"},{"n":"frameMs","l":"Frame ms","u":"ms","k":"num"},{"n":"numBis","l":"Num Bis","k":"num"},{"n":"presentationDelayUs","l":"Presentation Delay Us","u":"us","k":"num"},{"n":"hasSync","l":"Has Sync","k":"bool"},{"n":"sync","l":"Sync","k":"obj","s":"dect2::auracast::SyncInfo","f":[{"n":"offsetUnits","l":"Packet offset","u":"ms","k":"num"},{"n":"us300","l":"Packet offset","u":"ms","k":"bool"},{"n":"intervalUnits","l":"Packet offset","u":"ms","k":"num"},{"n":"sca","l":"Sca","k":"num"},{"n":"aa","l":"Aa","k":"num"},{"n":"crcInit","l":"CRC Init","k":"num"},{"n":"eventCounter","l":"Event Counter","k":"num"}]},{"n":"hasBig","l":"Has Big","k":"bool"},{"n":"bigEncrypted","l":"Big Encrypted","k":"bool"},{"n":"bigInfo","l":"Big Info","k":"list"},{"n":"rssiDbfs","l":"Rssi dBFS","u":"dBFS","k":"num"},{"n":"channel","l":"RF channel index the announcement was heard on","k":"num"},{"n":"firstSec","l":"First Sec","u":"s","k":"num"},{"n":"lastSec","l":"Last Sec","u":"s","k":"num"},{"n":"announcements","l":"Packets decoded","k":"num"},{"n":"periodics","l":"Packets decoded","k":"num"},{"n":"bigPhy","l":"From the BIGInfo: 0 LE 1M","k":"num"},{"n":"bigLocked","l":"The BIS timing is locked and PDUs are being received","k":"bool"},{"n":"bisPdus","l":"Bis Pdus","k":"num"},{"n":"bisSdus","l":"Bis Sdus","k":"num"},{"n":"bisLostSdus","l":"Bis Lost Sdus","k":"num"},{"n":"bisSlotsHeard","l":"Subevents the receiver tried, and those whose channel is outside the capture","k":"num"},{"n":"bisSlotsOutOfWindow","l":"Subevents the receiver tried, and those whose channel is outside the capture","k":"num"},{"n":"keyKnown","l":"Encrypted BIG: a Broadcast Code was given and the Group Session Key derived","k":"bool"},{"n":"bisMicFailures","l":"Encrypted BIS PDUs whose MIC did not match","k":"num"},{"n":"audioReceived","l":"LC3 sound decoded","k":"bool"},{"n":"audioFrames","l":"LC3 frames decoded, and lost ones concealed","k":"num"},{"n":"audioConcealed","l":"LC3 frames decoded, and lost ones concealed","k":"num"},{"n":"audioStatus","l":"\"audio not received","k":"text"},{"n":"controlPdus","l":"BIG Control PDUs heard","k":"num"},{"n":"chMapUpdates","l":"BIG_CHANNEL_MAP_IND applied at its instant","k":"num"},{"n":"bigTerminated","l":"BIG_TERMINATE_IND reached its instant: the BIG is no longer followed","k":"bool"},{"n":"bigTerminateReason","l":"BIG_TERMINATE_IND reached its instant: the BIG is no longer followed","k":"num"}])JSON";
+static const char kSchema_dect2__AuracastTelemetry[] = R"JSON([{"n":"seq","l":"Seq","k":"num"},{"n":"state","l":"0 nothing heard, 1 broadcasts heard","k":"num"},{"n":"cfoHz","l":"CFO Hz","u":"Hz","k":"num"},{"n":"snrDb","l":"SNR dB","u":"dB","k":"num"},{"n":"levelDb","l":"The strongest broadcast, dB re full scale","u":"dB","k":"num"},{"n":"dataValid","l":"Data Valid","k":"bool"},{"n":"blocksOk","l":"Extended PDUs that passed the CRC","k":"num"},{"n":"blocksBad","l":"Extended PDUs that passed the CRC","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"inputRate","l":"Input Rate","k":"num"},{"n":"channelsListened","l":"Channels Listened","k":"num"},{"n":"broadcasts","l":"Broadcasts","k":"table","s":"dect2::AuracastBroadcast","f":[{"n":"sid","l":"Sid","k":"num"},{"n":"address","l":"\"C6:55:44:33:22:11\"","k":"text"},{"n":"hasId","l":"Has ID","k":"bool"},{"n":"broadcastId","l":"Broadcast ID","k":"num"},{"n":"name","l":"Name","k":"text"},{"n":"hasPublic","l":"Has Public","k":"bool"},{"n":"encrypted","l":"Encrypted","k":"bool"},{"n":"standardQuality","l":"Standard Quality","k":"bool"},{"n":"highQuality","l":"High Quality","k":"bool"},{"n":"programInfo","l":"Program Info","k":"text"},{"n":"language","l":"Language","k":"text"},{"n":"hasBase","l":"Has Base","k":"bool"},{"n":"base","l":"Base","k":"obj","s":"dect2::auracast::Base","f":[{"n":"presentationDelayUs","l":"Presentation Delay Us","u":"us","k":"num"},{"n":"subgroups","l":"Subgroups","k":"table","s":"dect2::auracast::BaseSubgroup","f":[{"n":"numBis","l":"Num Bis","k":"num"},{"n":"codingFormat","l":"0x06 = LC3","k":"num"},{"n":"companyId","l":"0x06 = LC3","k":"num"},{"n":"vendorCodec","l":"0x06 = LC3","k":"num"},{"n":"samplingHz","l":"Sampling Hz","u":"Hz","k":"num"},{"n":"frameMs","l":"Frame ms","u":"ms","k":"num"},{"n":"octets","l":"Octets","k":"num"},{"n":"framesPerSdu","l":"Frames per Sdu","k":"num"},{"n":"chanAlloc","l":"Chan Alloc","k":"num"},{"n":"hasChanAlloc","l":"Has Chan Alloc","k":"bool"},{"n":"programInfo","l":"Language: ISO 639-3, e.g. \"eng\"","k":"text"},{"n":"language","l":"Language: ISO 639-3, e.g. \"eng\"","k":"text"},{"n":"streamingContexts","l":"Streaming Contexts","k":"num"},{"n":"bisIndex","l":"Bis Index","k":"list"},{"n":"bisChanAlloc","l":"Per BIS","k":"list"}]}]},{"n":"codingFormat","l":"Coding Format","k":"num"},{"n":"samplingHz","l":"Sampling Hz","u":"Hz","k":"num"},{"n":"octets","l":"Octets","k":"num"},{"n":"frameMs","l":"Frame ms","u":"ms","k":"num"},{"n":"numBis","l":"Num Bis","k":"num"},{"n":"presentationDelayUs","l":"Presentation Delay Us","u":"us","k":"num"},{"n":"hasSync","l":"Has Sync","k":"bool"},{"n":"sync","l":"Sync","k":"obj","s":"dect2::auracast::SyncInfo","f":[{"n":"offsetUnits","l":"Packet offset","u":"ms","k":"num"},{"n":"us300","l":"Packet offset","u":"ms","k":"bool"},{"n":"intervalUnits","l":"Packet offset","u":"ms","k":"num"},{"n":"sca","l":"Sca","k":"num"},{"n":"aa","l":"Aa","k":"num"},{"n":"crcInit","l":"CRC Init","k":"num"},{"n":"eventCounter","l":"Event Counter","k":"num"}]},{"n":"hasBig","l":"Has Big","k":"bool"},{"n":"bigEncrypted","l":"Big Encrypted","k":"bool"},{"n":"bigInfo","l":"Big Info","k":"list"},{"n":"rssiDbfs","l":"Rssi dBFS","u":"dBFS","k":"num"},{"n":"channel","l":"RF channel index the announcement was heard on","k":"num"},{"n":"firstSec","l":"First Sec","u":"s","k":"num"},{"n":"lastSec","l":"Last Sec","u":"s","k":"num"},{"n":"announcements","l":"Packets decoded","k":"num"},{"n":"periodics","l":"Packets decoded","k":"num"},{"n":"bigPhy","l":"From the BIGInfo: 0 LE 1M","k":"num"},{"n":"bigLocked","l":"The BIS timing is locked and PDUs are being received","k":"bool"},{"n":"bisPdus","l":"Bis Pdus","k":"num"},{"n":"bisSdus","l":"Bis Sdus","k":"num"},{"n":"bisLostSdus","l":"Bis Lost Sdus","k":"num"},{"n":"bisSlotsHeard","l":"Subevents the receiver tried, and those whose channel is outside the capture","k":"num"},{"n":"bisSlotsOutOfWindow","l":"Subevents the receiver tried, and those whose channel is outside the capture","k":"num"},{"n":"keyKnown","l":"Encrypted BIG: a Broadcast Code was given and the Group Session Key derived","k":"bool"},{"n":"bisMicFailures","l":"Encrypted BIS PDUs whose MIC did not match","k":"num"},{"n":"audioReceived","l":"LC3 sound decoded","k":"bool"},{"n":"audioFrames","l":"LC3 frames decoded, and lost ones concealed","k":"num"},{"n":"audioConcealed","l":"LC3 frames decoded, and lost ones concealed","k":"num"},{"n":"audioStatus","l":"\"audio not received","k":"text"},{"n":"controlPdus","l":"BIG Control PDUs heard","k":"num"},{"n":"chMapUpdates","l":"BIG_CHANNEL_MAP_IND applied at its instant","k":"num"},{"n":"bigTerminated","l":"BIG_TERMINATE_IND reached its instant: the BIG is no longer followed","k":"bool"},{"n":"bigTerminateReason","l":"BIG_TERMINATE_IND reached its instant: the BIG is no longer followed","k":"num"}]}])JSON";
 static const char kSchema_dect2__LrfhssPacketRow[] = R"JSON([{"n":"utc","l":"Utc","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"freqHz","l":"Header carrier relative to the dial","u":"Hz","k":"num"},{"n":"levelDb","l":"Tone level re full scale","u":"dB","k":"num"},{"n":"seqId","l":"Seq ID","k":"num"},{"n":"cr","l":"Cr","k":"num"},{"n":"grid","l":"Grid","k":"num"},{"n":"headers","l":"Headers","k":"num"},{"n":"len","l":"Len","k":"num"},{"n":"ocwKhz","l":"Ocw Khz","u":"kHz","k":"num"},{"n":"hopCount","l":"Hop Count","k":"num"},{"n":"hops","l":"Channel indices of the hops, e.g. \"12 40 7 ...\"","k":"text"},{"n":"lorawan","l":"Lorawan","k":"bool"},{"n":"mtype","l":"Mtype","k":"num"},{"n":"fport","l":"Fport","k":"num"},{"n":"devAddr","l":"Dev Addr","k":"num"},{"n":"fcnt","l":"Fcnt","k":"num"},{"n":"summary","l":"Payload stays encrypted","k":"text"},{"n":"hex","l":"Payload stays encrypted","k":"text"}])JSON";
 static const char kSchema_dect2__LrfhssTelemetry[] = R"JSON([{"n":"seq","l":"Seq","k":"num"},{"n":"state","l":"State","k":"num"},{"n":"cfoHz","l":"CFO Hz","u":"Hz","k":"num"},{"n":"snrDb","l":"SNR dB","u":"dB","k":"num"},{"n":"levelDb","l":"Level dB","u":"dB","k":"num"},{"n":"dataValid","l":"Data Valid","k":"bool"},{"n":"blocksOk","l":"Packets with good CRC-16","k":"num"},{"n":"blocksBad","l":"Packets with good CRC-16","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"inputRate","l":"Input Rate","k":"num"},{"n":"ocwKhz","l":"Setting","u":"kHz","k":"num"},{"n":"packets","l":"Newest first","k":"table","s":"dect2::LrfhssPacketRow","f":[{"n":"utc","l":"Utc","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"freqHz","l":"Header carrier relative to the dial","u":"Hz","k":"num"},{"n":"levelDb","l":"Tone level re full scale","u":"dB","k":"num"},{"n":"seqId","l":"Seq ID","k":"num"},{"n":"cr","l":"Cr","k":"num"},{"n":"grid","l":"Grid","k":"num"},{"n":"headers","l":"Headers","k":"num"},{"n":"len","l":"Len","k":"num"},{"n":"ocwKhz","l":"Ocw Khz","u":"kHz","k":"num"},{"n":"hopCount","l":"Hop Count","k":"num"},{"n":"hops","l":"Channel indices of the hops, e.g. \"12 40 7 ...\"","k":"text"},{"n":"lorawan","l":"Lorawan","k":"bool"},{"n":"mtype","l":"Mtype","k":"num"},{"n":"fport","l":"Fport","k":"num"},{"n":"devAddr","l":"Dev Addr","k":"num"},{"n":"fcnt","l":"Fcnt","k":"num"},{"n":"summary","l":"Payload stays encrypted","k":"text"},{"n":"hex","l":"Payload stays encrypted","k":"text"}]},{"n":"levelHist","l":"Level Hist","k":"list"}])JSON";
 static const char kSchema_dect2__dvbnip__NifStream[] = R"JSON([{"n":"linkLayer","l":"\"GSE-Lite\", \"TS\"","k":"text"},{"n":"providerName","l":"Provider Name","k":"text"},{"n":"carrierId","l":"Carrier ID","k":"num"},{"n":"linkId","l":"Link ID","k":"num"},{"n":"serviceId","l":"Service ID","k":"num"},{"n":"bootstrap","l":"Bootstrap","k":"bool"},{"n":"bootstrapType","l":"Bootstrap Type","k":"text"},{"n":"bootstrapStatus","l":"Bootstrap Status","k":"text"},{"n":"s2x","l":"DVBS2X_NIPDeliveryParameters","k":"bool"},{"n":"frequencyKHz","l":"As signalled","u":"Hz","k":"num"},{"n":"polarization","l":"Polarization","k":"text"},{"n":"modulation","l":"Modulation","k":"text"},{"n":"fec","l":"FEC","k":"text"},{"n":"receiverProfiles","l":"Receiver Profiles","k":"text"},{"n":"s2xMode","l":"S2x Mode","k":"text"},{"n":"rollOff","l":"Roll Off","k":"num"},{"n":"symbolRateKs","l":"Symbol Rate Ks","k":"num"},{"n":"isi","l":"Input_stream_identifier","k":"num"}])JSON";
@@ -16155,6 +16275,7 @@ static bool put_899(const RxTelemetry& rx, std::string& s) { ev_dect2__EspnowTel
 static bool put_900(const RxTelemetry& rx, std::string& s) { ev_dect2__RprTelemetry(s, rx.rpr); return true; }
 static bool put_901(const RxTelemetry& rx, std::string& s) { ev_dect2__CatsTelemetry(s, rx.cats); return true; }
 static bool put_902(const RxTelemetry& rx, std::string& s) { ev_dect2__cmmb__Telemetry(s, rx.cmmb); return true; }
+static bool put_903(const RxTelemetry& rx, std::string& s) { ev_dect2__AuracastTelemetry(s, rx.auracast); return true; }
 static bool put_904(const RxTelemetry& rx, std::string& s) { ev_dect2__LrfhssTelemetry(s, rx.lrfhss); return true; }
 static bool put_905(const RxTelemetry& rx, std::string& s) { ev_dect2__DvbNipTelemetry(s, rx.dvbnip); return true; }
 static bool put_906(const RxTelemetry& rx, std::string& s) { ev_dect2__SidewalkTelemetry(s, rx.sidewalk); return true; }
@@ -16507,6 +16628,7 @@ static const StdEntry kStd[] = {
     {900, "rpr", "dect2::RprTelemetry", kSchema_dect2__RprTelemetry, put_900},
     {901, "cats", "dect2::CatsTelemetry", kSchema_dect2__CatsTelemetry, put_901},
     {902, "cmmb", "dect2::cmmb::Telemetry", kSchema_dect2__cmmb__Telemetry, put_902},
+    {903, "auracast", "dect2::AuracastTelemetry", kSchema_dect2__AuracastTelemetry, put_903},
     {904, "lrfhss", "dect2::LrfhssTelemetry", kSchema_dect2__LrfhssTelemetry, put_904},
     {905, "dvbnip", "dect2::DvbNipTelemetry", kSchema_dect2__DvbNipTelemetry, put_905},
     {906, "sidewalk", "dect2::SidewalkTelemetry", kSchema_dect2__SidewalkTelemetry, put_906},
@@ -16761,6 +16883,7 @@ static const WebModeRow kRows[] = {
     {502, "Pulsar folding", 13, "Pulsar folding: dedisperse and fold a record to find a pulsar, needs a dish or array", "", 504, 503, "hamsci"},
     {20, "LoRaWAN", 18, "LoRaWAN: IoT devices around you, from the headers every gateway receives", "lorawan", 22, 21, "mesh"},
     {903, "LR-FHSS", 18, "LR-FHSS: long-range hopping LoRa uplinks, with hop pattern, DevAddr and frame counter", "", 905, 904, "lrfhss"},
+    {902, "Auracast", 20, "Auracast: Bluetooth LE Audio broadcasts, with name, language and LC3 sound", "", 904, 903, "auracast"},
     {20, "Meshtastic", 18, "Meshtastic: LoRa mesh network nodes and messages", "meshtastic", 22, 21, "mesh"},
     {20, "MeshCore", 18, "MeshCore: LoRa mesh network nodes and messages", "meshcore", 22, 21, "mesh"},
     {480, "UMTS cells", 15, "UMTS: 3G cells by primary scrambling code", "", 482, 481, "umts"},

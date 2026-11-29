@@ -3034,6 +3034,19 @@ case 901: {
     { Table tb({"Utc", "Time Sec", "Text"}); int n = 0; for (auto it = t.events.rbegin(); it != t.events.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.utc), cell(e.timeSec), cell(e.text)}); } if (n) addTable(o, "Events", tb); }
     break;
 }
+case 903: {
+    const auto& t = rx.auracast; (void)t;
+    cardIf(o, "Cfo Hz", t.cfoHz);
+    cardIf(o, "Snr Db", t.snrDb);
+    cardIf(o, "Level Db", t.levelDb);
+    cardIf(o, "Blocks Ok", t.blocksOk);
+    cardIf(o, "Blocks Bad", t.blocksBad);
+    cardIf(o, "Time Sec", t.timeSec);
+    cardIf(o, "Input Rate", t.inputRate);
+    cardIf(o, "Channels Listened", t.channelsListened);
+    { Table tb({"Sid", "Address", "Broadcast Id", "Name", "Program Info", "Language", "Coding Format", "Audio Status"}); int n = 0; for (auto it = t.broadcasts.rbegin(); it != t.broadcasts.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.sid), cell(e.address), cell(e.broadcastId), cell(e.name), cell(e.programInfo), cell(e.language), cell(e.codingFormat), cell(e.audioStatus)}); } if (n) addTable(o, "Broadcasts", tb); }
+    break;
+}
 case 904: {
     const auto& t = rx.lrfhss; (void)t;
     cardIf(o, "Cfo Hz", t.cfoHz);
