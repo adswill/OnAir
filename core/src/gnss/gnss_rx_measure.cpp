@@ -437,17 +437,7 @@ void GnssReceiver::Impl::runKalman(double S, const GnssSolution& sl, const std::
     fix.kalmanUsed = true;
     for (int a = 0; a < 3; a++) fix.ecef[a] = o.x[a];
     fix.latDeg = lat; fix.lonDeg = lon; fix.heightM = h;
-    if (fix.hasVelocity) {
-        const double l2 = lat * 3.14159265358979 / 180.0, o2 = lon * 3.14159265358979 / 180.0;
-        const double s1 = std::sin(l2), c1 = std::cos(l2), s2 = std::sin(o2), c2 = std::cos(o2);
-        const double e = -s2 * o.v[0] + c2 * o.v[1];
-        const double n = -s1 * c2 * o.v[0] - s1 * s2 * o.v[1] + c1 * o.v[2];
-        const double u = c1 * c2 * o.v[0] + c1 * s2 * o.v[1] + s1 * o.v[2];
-        fix.velEnuMps[0] = e; fix.velEnuMps[1] = n; fix.velEnuMps[2] = u;
-        fix.vertSpeedMps = u;
-        fix.speedMps = std::sqrt(e * e + n * n);
-        fix.courseDeg = fix.speedMps > 0.05 ? std::fmod(std::atan2(e, n) * 180.0 / 3.14159265358979 + 360.0, 360.0) : 0.0;
-    }
+    // the velocity stays the Doppler one: carrier-averaged, it is already better than the filter's (which only uses it to carry the position forward)
 }
 
 // The receiver's own frequency error from the Doppler of the satellites: measured minus what the geometry says, and the clock drift

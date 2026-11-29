@@ -11,7 +11,7 @@ namespace dect2 {
 namespace {
 constexpr double kC = 299792458.0;
 constexpr double kOmegaE = 7.2921151467e-5;
-constexpr double kStaticAcc = 0.02, kMovingAcc = 2.0;     // process noise, m/s^2 (1 sigma)
+constexpr double kStaticAcc = 0.02, kMovingAcc = 3.0;     // process noise, m/s^2 (1 sigma)
 constexpr double kPrInflate = 3.0;                        // the Hatch-smoothed ranges are correlated over the window: their variance counts this much more
 constexpr double kRrSigma = 0.05;                         // m/s at weight 1
 constexpr double kBiasVar = 9.0;                          // m^2: the clock biases start every epoch from the least-squares ones
@@ -23,7 +23,7 @@ void GnssKalman::initFrom(const GnssKfIn& in) {
     for (int a = 0; a < 3; a++) { x_[a] = in.lsX[a]; x_[3 + a] = in.haveVel ? in.lsVel[a] : 0.0; acc_[a] = 0; P_[a * N + a] = 25.0; P_[(3 + a) * N + 3 + a] = in.haveVel ? 0.25 : 100.0; }
     for (int s = 0; s < 4; s++) { x_[6 + s] = in.lsBias[s]; P_[(6 + s) * N + 6 + s] = kBiasVar; }
     for (int g = 0; g < 2; g++) { x_[10 + g] = 0; P_[(10 + g) * N + 10 + g] = 1e4; }
-    t_ = in.t; valid_ = true; far_ = 0; nis_ = 0;
+    t_ = in.t; valid_ = true; far_ = 0; nis_ = 0; wasMov_ = false;
     for (int a = 0; a < 3; a++) prevV_[a] = x_[3 + a];
 }
 
@@ -50,10 +50,18 @@ bool GnssKalman::update(const GnssKfIn& in, GnssKfOut& out) {
     }
     const bool fresh = (t_ == in.t);
     // mode: the Doppler speed says moving, or the position innovations have been too large for the static model
-    if (in.haveVel && in.plainSpeed > 0.8) hold_ = 6;
+    if (in.haveVel && in.plainSpeed > 0.4) hold_ = 6;
     else if (hold_ > 0) hold_--;
     if (nis_ >= 2) hold_ = std::max(hold_, 6);
     const bool mov = hold_ > 0;
+    if (mov && !wasMov_ && in.haveVel) {           // standing still has held the velocity at zero: it restarts from the Doppler one
+        for (int a = 0; a < 3; a++) {
+            x_[3 + a] = in.lsVel[a]; prevV_[a] = in.lsVel[a]; acc_[a] = 0;
+            for (int j = 0; j < N; j++) { P_[(3 + a) * N + j] = 0; P_[j * N + 3 + a] = 0; }
+            P_[(3 + a) * N + 3 + a] = 0.25;
+        }
+    }
+    wasMov_ = mov;
     if (!fresh) {
         const double q = (mov ? kMovingAcc : kStaticAcc) * (mov ? kMovingAcc : kStaticAcc);
         // constant velocity (plus the feed-forward acceleration when moving); white-noise acceleration
@@ -99,7 +107,7 @@ bool GnssKalman::update(const GnssKfIn& in, GnssKfOut& out) {
         std::memset(r.h, 0, sizeof r.h);
         r.h[0] = -dx / rng; r.h[1] = -dy / rng; r.h[2] = -dz / rng; r.h[6 + p.sys] = 1.0;
         r.nu = p.pr - (rng + x_[6 + p.sys]);
-        r.r = kPrInflate * sigU * sigU / std::max(p.weight, 0.02);
+        r.r = (mov ? 1.0 : kPrInflate) * sigU * sigU / std::max(p.weight, 0.02);
         double vp = 0;
         for (int i = 0; i < 3; i++) for (int j = 0; j < 3; j++) vp += r.h[i] * P_[i * N + j] * r.h[j];
         const double gate = std::max(10.0, 4.0 * std::sqrt(vp + r.r));
@@ -112,8 +120,12 @@ bool GnssKalman::update(const GnssKfIn& in, GnssKfOut& out) {
         // re-linearise on the way: the state moved with the earlier rows
         scalar(r.h, r.nu, r.r);
     }
+    // standing still: the velocity is zero (a pseudo-measurement), so noisy Doppler cannot walk the position
+    if (!mov) {
+        for (int a = 0; a < 3; a++) { double h[N] = {}; h[3 + a] = 1.0; scalar(h, -x_[3 + a], 0.02 * 0.02); }
+    }
     // range-rate rows: rr = u . (vSat - vUser) + drift[group], measured at the middle of the epoch
-    for (const GnssRangeRateRow& w : in.rr) {
+    if (mov) for (const GnssRangeRateRow& w : in.rr) {
         double h[N] = {};
         double vm[3];
         for (int a = 0; a < 3; a++) vm[a] = x_[3 + a] - (mov ? 0.5 * dt * acc_[a] : 0.0);

@@ -46,6 +46,7 @@ private:
     double x_[N] = {};
     double P_[N * N] = {};
     double t_ = 0, acc_[3] = {0, 0, 0}, prevV_[3] = {0, 0, 0};
+    bool wasMov_ = false;
     int hold_ = 0, far_ = 0, nis_ = 0;
     void initFrom(const GnssKfIn& in);
     bool scalar(const double* h, double nu, double r);
