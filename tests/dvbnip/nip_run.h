@@ -9,6 +9,7 @@
 #include <algorithm>
 #include <cmath>
 #include <functional>
+#include <string>
 #include <vector>
 
 namespace niptest {
@@ -23,7 +24,7 @@ struct NipRun {
 };
 
 inline NipRun runNip(dvbs::DvbsSignalConfig c, GseKind kind, const AlcParams& ann, const AlcParams& other, bool fdtFirst, double secs,
-                     const std::function<void(std::vector<cf32>&)>& fault = nullptr, double manualRs = 0) {
+                     const std::function<void(std::vector<cf32>&)>& fault = nullptr, double manualRs = 0, std::vector<std::string>* log = nullptr) {
     const NipTestStream t = makeTestStream();
     NipCarousel car(carouselDatagrams(t, ann, other, fdtFirst), kind);
     c.tx.gseField = car.field();
@@ -40,6 +41,7 @@ inline NipRun runNip(dvbs::DvbsSignalConfig c, GseKind kind, const AlcParams& an
     rx.setBlocking(true);
     rx.configure(c.sampleRate);
     if (manualRs > 0) rx.setSymbolRate(manualRs);
+    if (log) rx.setLogCallback([log](const std::string& s) { log->push_back(s); });
     uint64_t seq = 0;
     NipRun r;
     for (size_t i = 0; i < x.size(); i += 65536) {
