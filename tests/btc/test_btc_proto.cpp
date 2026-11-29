@@ -105,6 +105,10 @@ int main() {
         for (int i = 0; i < 20000; i++) { for (auto& b : r) b = g() & 1; Fhs q; fp += decodeFhs(r.data(), r.size(), q); }
         CHECK(fp == 0, "%d FHS decoded from random bits", fp);
         CHECK(bdAddr(f) == "12:34:5E:A1:B2:C3" && lapText(0x00ABC) == "000ABC", "address text %s", bdAddr(f).c_str());
+        // the vendor from the address's first three octets: the Wi-Fi OUI table (28:CD:C1 is in it, 00:01:02 is not)
+        Fhs bv; bv.nap = 0x28CD; bv.uap = 0xC1; bv.lap = 0x123456;
+        CHECK(bdVendor(bv) == "Raspberry Pi", "vendor %s", bdVendor(bv).c_str());
+        bv.nap = 0x0001; bv.uap = 0x02; CHECK(bdVendor(bv).empty(), "unknown OUI gave %s", bdVendor(bv).c_str());
     }
     // class of device
     {

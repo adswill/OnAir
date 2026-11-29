@@ -45,6 +45,7 @@ struct Fhs {
 bool decodeFhs(const uint8_t* bits, size_t n, Fhs& out);
 
 std::string bdAddr(const Fhs& f);                 // "00:11:22:33:44:55" (NAP:UAP:LAP)
+std::string bdVendor(const Fhs& f);              // the vendor of the first three octets (NAP, UAP): the Wi-Fi OUI table; "" unknown
 std::string lapText(uint32_t lap);                // "9E8B33"
 const char* acKind(uint32_t lap);                 // "GIAC (inquiry)", "LIAC (limited inquiry)", "" for a device or piconet
 std::string codText(uint32_t cod);                // "Phone: smartphone (Telephony, Object Transfer)"

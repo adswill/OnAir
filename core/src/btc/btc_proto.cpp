@@ -3,6 +3,7 @@
 
 // Bluetooth Classic discovery: see btc_proto.h. The sync word generator matrix and the packet unpacking follow libbtbb (GPL-2.0-or-later).
 #include "dect2/btc/btc_proto.h"
+#include "dect2/wifi/wifi_proto.h"   // the OUI table (core/src/wifi/wifi_oui.cpp), shared with the Wi-Fi scanner
 #include <cstdio>
 
 namespace dect2 {
@@ -160,6 +161,7 @@ std::string bdAddr(const Fhs& f) {
     snprintf(b, sizeof b, "%02X:%02X:%02X:%02X:%02X:%02X", f.nap >> 8, f.nap & 0xFF, f.uap, (f.lap >> 16) & 0xFF, (f.lap >> 8) & 0xFF, f.lap & 0xFF);
     return b;
 }
+std::string bdVendor(const Fhs& f) { return dect2::wifi::ouiVendor(((uint32_t)f.nap << 8) | f.uap); }
 std::string lapText(uint32_t lap) { char b[12]; snprintf(b, sizeof b, "%06X", lap & 0xFFFFFF); return b; }
 const char* acKind(uint32_t lap) { return lap == kGiac ? "GIAC (inquiry)" : lap == kLiac ? "LIAC (limited inquiry)" : ""; }
 
