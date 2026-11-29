@@ -521,6 +521,7 @@
         <item>CMMB</item>
         <item>Amazon Sidewalk</item>
         <item>DVB-NIP</item>
+        <item>LR-FHSS</item>
     </string-array>
     <string-array name="mode_blurbs">
         <item>DVB-T2 / DVB-T, detected automatically</item>
@@ -1005,6 +1006,7 @@
         <item>CMMB mobile multimedia broadcasting (China, GY/T 220.1-2006): the broadcast channel of the Chinese mobile TV standard, 8 MHz channel; the transport stream comes out of the receiver</item>
         <item>Amazon Sidewalk (Echo, Ring and Tile devices bridge it), sub-GHz 50 kbit/s FSK on 902.2 - 927.8 MHz, receive only: every 200 kHz channel of the capture at once, the beacons (gateway and network IDs, hop seed) and the data frame headers (source, destination, sequence, length). The payloads are encrypted and are not decoded.</item>
         <item>DVB-NIP (ETSI TS 103 876): native IP over a DVB-S2 satellite carrier, GSE-Lite with IP multicast inside. Reads the announcement channel (network and service information, DVB-I service lists, the multicast gateway configuration) and receives the files of the sessions it names, which you can save. Receive only. Not covered: ROUTE sessions, IPv6 multicast, compressed headers, content protection, playing the DASH services. Simulated signals only</item>
+        <item>LR-FHSS (the long-range frequency-hopping LoRa uplink, used by LoRaWAN devices and satellite IoT), receive only: each packet is a few seconds of narrow carriers hopping over a 137, 336 or 1523 kHz channel. Shows the hop pattern, DevAddr, frame counter and port (payloads stay encrypted). EU868 data rates DR8 - DR11 and US915 DR5 / DR6; set the channel frequency in the tuning bar. Simulated signals only</item>
     </string-array>
     <string-array name="mode_subs">
         <item>T2 and T, automatic</item>
@@ -1489,6 +1491,7 @@
         <item>China, mobile TV</item>
         <item></item>
         <item>Satellite, IP</item>
+        <item>IoT uplink, hopping</item>
     </string-array>
     <string-array name="mode_keys">
         <item></item>
@@ -1973,5 +1976,6 @@
         <item>cmmb china mobile multimedia broadcast cmmb2006 gyt220 cmb mobile tv</item>
         <item></item>
         <item>dvb-nip dvbnip native ip gse gse-lite dvb-s2 satellite multicast flute nif sif dvb-i service list mabr ts 103 876</item>
+        <item>lrfhss lr-fhss lora long range frequency hopping lorawan satellite iot direct to satellite lacuna semtech ocw 137 336 1523 devaddr dr8 dr9 dr10 dr11 dr5 dr6 868 915</item>
     </string-array>
 </resources>

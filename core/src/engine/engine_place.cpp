@@ -274,6 +274,7 @@ void Engine::configureReceiver(int a, double r) {
     case 901: rxCats_.configure(r); break;
     case 906: rxSidewalk_.configure(r); break;
     case 905: rxDvbNip_.configure(r); break;
+    case 904: rxLrfhss_.configure(r); break;
     case 900: rxRpr_.configure(r); break;
     case 238: rxPh2_.configure(r); break;
     case 239: rxPh3_.configure(r); break;
@@ -523,6 +524,7 @@ void Engine::placeReceiver(int a, double o, double centreHz, double dialHz, doub
     case kHfuHdrFamily + 1: case kHfuAle3gFamily + 1: case kHfuLink11Family + 1: case kHfu4481Family + 1: rxHfm_[a - kHfuExtraActiveFirst].setSignalOffset(o); break;
     case 901: rxCats_.setSignalOffset(o); break;
     case 906: rxSidewalk_.setSignalOffset(o); rxSidewalk_.setCentreHz(centreHz); break;
+    case 904: rxLrfhss_.setSignalOffset(o); break;
     case 900: rxRpr_.setSignalOffset(o); break;
     case 238: rxPh2_.setSignalOffset(o); break;
     case 239: rxPh3_.setSignalOffset(o); break;

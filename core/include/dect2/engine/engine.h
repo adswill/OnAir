@@ -155,6 +155,7 @@
 #include "dect2/cats/cats_rx.h"
 #include "dect2/sidewalk/sidewalk_rx.h"
 #include "dect2/dvbnip/dvbnip_rx.h"
+#include "dect2/lrfhss/lrfhss_rx.h"
 #include "dect2/shortwave/shortwave_rx.h"
 #include "dect2/pskdsp/pskdsp_rx.h"
 #include "dect2/wisun/wisun_rx.h"
@@ -629,6 +630,7 @@ public:
     DvbNipReceiver& dvbnip() { return rxDvbNip_; }   // DVB-NIP (family 904): the physical layer controls and the received files (telemetry through latestRx)
     CatsReceiver& cats() { return rxCats_; }   // CATS (family 900): clear the results (telemetry through latestRx)
     SidewalkReceiver& sidewalk() { return rxSidewalk_; }   // Amazon Sidewalk (family 905): clear the results (telemetry through latestRx)
+    LrfhssReceiver& lrfhss() { return rxLrfhss_; }   // LR-FHSS (family 903): clear the results, channel width (telemetry through latestRx)
     cmmb::CmmbReceiver& cmmb() { return rxCmmb_; }   // CMMB: the broadcast channel receiver (the interface reads telemetry through latestRx)
     RprReceiver& rpr() { return rxRpr_; }   // Robust Packet (RPR): clear the results (telemetry through latestRx)
     PactorHfReceiver& pactorHf(int variant) { return variant == 3 ? rxPh3_ : variant == 4 ? rxPh4_ : rxPh2_; }   // PACTOR-II / -III / -IV: clear the results (telemetry through latestRx)
@@ -1137,6 +1139,7 @@ private:
     CatsReceiver rxCats_;   // CATS (family 900)
     SidewalkReceiver rxSidewalk_;   // Amazon Sidewalk (family 905)
     DvbNipReceiver rxDvbNip_;   // DVB-NIP (family 904)
+    LrfhssReceiver rxLrfhss_;   // LR-FHSS (family 903)
     PactorHfReceiver rxPh2_{2}, rxPh3_{3}, rxPh4_{4};   // PACTOR-II (family 237), -III (238), -IV (239)
     ShortwaveReceiver rxSw_;
     PskdReceiver rxPskd_;

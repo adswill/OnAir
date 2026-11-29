@@ -331,6 +331,7 @@ void Engine::placeNarrowReceivers(const DeviceInfo& dev, const TuneSettings& tun
         rxRpr_.setSignalOffset(o);
         rxCats_.setSignalOffset(o);
         rxSidewalk_.setSignalOffset(o);
+        rxLrfhss_.setSignalOffset(o);
         rxPh2_.setSignalOffset(o);
         rxPh3_.setSignalOffset(o);
         rxPh4_.setSignalOffset(o);
@@ -757,6 +758,8 @@ void Engine::configureDataReceivers(const DeviceInfo& dev, const TuneSettings& t
     rxSidewalk_.setLogCallback([this](const std::string& s) { rxLog(s); });
     rxDvbNip_.configure(rate_);
     rxDvbNip_.setLogCallback([this](const std::string& s) { rxLog(s); });
+    rxLrfhss_.configure(rate_);
+    rxLrfhss_.setLogCallback([this](const std::string& s) { rxLog(s); });
     rxPh2_.configure(rate_);
     rxPh2_.setLogCallback([this](const std::string& s) { rxLog(s); });
     rxPh3_.configure(rate_);

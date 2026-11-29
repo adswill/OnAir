@@ -133,6 +133,7 @@
 #include "dect2/loraraw/loraraw_tel.h"
 #include "dect2/lorasat/lorasat_tel.h"
 #include "dect2/lorawan/lorawan_tel.h"
+#include "dect2/lrfhss/lrfhss_tel.h"
 #include "dect2/ltr/ltr_tel.h"
 #include "dect2/m17/m17_tel.h"
 #include "dect2/mac/mac_tel.h"
@@ -902,6 +903,8 @@ static void ev_dect2__CatsPacketRow(std::string& s, const dect2::CatsPacketRow& 
 static void ev_dect2__CatsEvent(std::string& s, const dect2::CatsEvent& v);
 static void ev_dect2__CatsTelemetry(std::string& s, const dect2::CatsTelemetry& v);
 static void ev_dect2__cmmb__Telemetry(std::string& s, const dect2::cmmb::Telemetry& v);
+static void ev_dect2__LrfhssPacketRow(std::string& s, const dect2::LrfhssPacketRow& v);
+static void ev_dect2__LrfhssTelemetry(std::string& s, const dect2::LrfhssTelemetry& v);
 static void ev_dect2__dvbnip__NifStream(std::string& s, const dect2::dvbnip::NifStream& v);
 static void ev_dect2__dvbnip__NifNetwork(std::string& s, const dect2::dvbnip::NifNetwork& v);
 static void ev_dect2__dvbnip__Nif(std::string& s, const dect2::dvbnip::Nif& v);
@@ -14770,6 +14773,48 @@ static void ev_dect2__cmmb__Telemetry(std::string& s, const dect2::cmmb::Telemet
     o.end();
 }
 
+static void ev_dect2__LrfhssPacketRow(std::string& s, const dect2::LrfhssPacketRow& v) {
+    detail::J o(s);
+    o.key("utc"); detail::vi64(s, (long long)(v.utc));
+    o.key("timeSec"); detail::vnum(s, (double)(v.timeSec));
+    o.key("freqHz"); detail::vnum(s, (double)(v.freqHz));
+    o.key("levelDb"); detail::vnum(s, (double)(v.levelDb));
+    o.key("seqId"); detail::vnum(s, (double)(v.seqId));
+    o.key("cr"); detail::vnum(s, (double)(v.cr));
+    o.key("grid"); detail::vnum(s, (double)(v.grid));
+    o.key("headers"); detail::vnum(s, (double)(v.headers));
+    o.key("len"); detail::vnum(s, (double)(v.len));
+    o.key("ocwKhz"); detail::vnum(s, (double)(v.ocwKhz));
+    o.key("hopCount"); detail::vnum(s, (double)(v.hopCount));
+    o.key("hops"); detail::vstr(s, v.hops, 4096);
+    o.key("lorawan"); detail::vbool(s, v.lorawan);
+    o.key("mtype"); detail::vnum(s, (double)(v.mtype));
+    o.key("fport"); detail::vnum(s, (double)(v.fport));
+    o.key("devAddr"); detail::vnum(s, (double)(v.devAddr));
+    o.key("fcnt"); detail::vnum(s, (double)(v.fcnt));
+    o.key("summary"); detail::vstr(s, v.summary, 4096);
+    o.key("hex"); detail::vstr(s, v.hex, 4096);
+    o.end();
+}
+
+static void ev_dect2__LrfhssTelemetry(std::string& s, const dect2::LrfhssTelemetry& v) {
+    detail::J o(s);
+    o.key("seq"); detail::vu64(s, (unsigned long long)(v.seq));
+    o.key("state"); detail::vnum(s, (double)(v.state));
+    o.key("cfoHz"); detail::vnum(s, (double)(v.cfoHz));
+    o.key("snrDb"); detail::vnum(s, (double)(v.snrDb));
+    o.key("levelDb"); detail::vnum(s, (double)(v.levelDb));
+    o.key("dataValid"); detail::vbool(s, v.dataValid);
+    o.key("blocksOk"); detail::vu64(s, (unsigned long long)(v.blocksOk));
+    o.key("blocksBad"); detail::vu64(s, (unsigned long long)(v.blocksBad));
+    o.key("timeSec"); detail::vnum(s, (double)(v.timeSec));
+    o.key("inputRate"); detail::vnum(s, (double)(v.inputRate));
+    o.key("ocwKhz"); detail::vnum(s, (double)(v.ocwKhz));
+    o.key("packets"); { detail::Arr a(s); const size_t n = (v.packets).size(); for (size_t i = 0; i < n && i < 200; i++) { a.next(); ev_dect2__LrfhssPacketRow(s, (v.packets)[i]); } a.end(); }
+    o.key("levelHist"); { detail::Arr a(s); const size_t n = (v.levelHist).size(); for (size_t i = 0; i < n && i < 2048; i++) { a.next(); detail::vnum(s, (double)((v.levelHist)[i])); } a.end(); }
+    o.end();
+}
+
 static void ev_dect2__dvbnip__NifStream(std::string& s, const dect2::dvbnip::NifStream& v) {
     detail::J o(s);
     o.key("linkLayer"); detail::vstr(s, v.linkLayer, 4096);
@@ -15660,6 +15705,8 @@ static const char kSchema_dect2__CatsPacketRow[] = R"JSON([{"n":"utc","l":"When 
 static const char kSchema_dect2__CatsEvent[] = R"JSON([{"n":"utc","l":"Utc","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"text","l":"Text","k":"text"}])JSON";
 static const char kSchema_dect2__CatsTelemetry[] = R"JSON([{"n":"seq","l":"Seq","k":"num"},{"n":"state","l":"0 nothing heard, 1 packets decoded","k":"num"},{"n":"cfoHz","l":"CFO Hz","u":"Hz","k":"num"},{"n":"snrDb","l":"SNR dB","u":"dB","k":"num"},{"n":"levelDb","l":"Level dB","u":"dB","k":"num"},{"n":"dataValid","l":"Data Valid","k":"bool"},{"n":"blocksOk","l":"Packets decoded","k":"num"},{"n":"blocksBad","l":"Blocks Bad","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"inputRate","l":"Input Rate","k":"num"},{"n":"packets","l":"Newest first","k":"table","s":"dect2::CatsPacketRow","f":[{"n":"utc","l":"When it was received","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"callsign","l":"Callsign","k":"text"},{"n":"ssid","l":"Ssid","k":"num"},{"n":"icon","l":"Icon","k":"num"},{"n":"hasTime","l":"Has Time","k":"bool"},{"n":"unixTime","l":"The packet's own timestamp","k":"num"},{"n":"hasGps","l":"Has Gps","k":"bool"},{"n":"lat","l":"Lat","k":"num"},{"n":"lon","l":"Lon","k":"num"},{"n":"altM","l":"Alt M","k":"num"},{"n":"speedMps","l":"Speed Mps","k":"num"},{"n":"headingDeg","l":"Heading Deg","u":"deg","k":"num"},{"n":"comment","l":"Comment","k":"text"},{"n":"whiskers","l":"Whiskers","k":"num"}],"map":{"lat":"lat","lon":"lon","label":"callsign"}},{"n":"events","l":"Newest first","k":"table","s":"dect2::CatsEvent","f":[{"n":"utc","l":"Utc","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"text","l":"Text","k":"text"}]},{"n":"levelHist","l":"Level Hist","k":"list"}])JSON";
 static const char kSchema_dect2__cmmb__Telemetry[] = R"JSON([{"n":"seq","l":"Seq","k":"num"},{"n":"state","l":"0 no lock, 1 locked, 2 decoding","k":"num"},{"n":"cfoHz","l":"CFO Hz","u":"Hz","k":"num"},{"n":"snrDb","l":"SNR dB","u":"dB","k":"num"},{"n":"dataValid","l":"Data Valid","k":"bool"},{"n":"blocksOk","l":"Blocks OK","k":"num"},{"n":"blocksBad","l":"Blocks Bad","k":"num"},{"n":"blocksDropped","l":"LDPC codewords skipped","k":"num"},{"n":"locked","l":"Locked","k":"bool"},{"n":"slotNumber","l":"Slot Number","k":"num"},{"n":"modulation","l":"0 BPSK, 1 QPSK, 2 16QAM","k":"num"},{"n":"rate","l":"0 = 1/2, 1 = 3/4","k":"num"},{"n":"rsCode","l":"Rs Code","k":"num"},{"n":"merDb","l":"Mer dB","u":"dB","k":"num"},{"n":"ldpcIterations","l":"Ldpc Iterations","k":"num"},{"n":"packets","l":"Packets","k":"num"},{"n":"rsErrors","l":"Rs Errors","k":"num"},{"n":"netMbps","l":"Net Mbps","k":"num"},{"n":"scramblerOption","l":"Scrambler Option","k":"num"},{"n":"mfIdMask","l":"Bit i set when MF_ID i was seen","k":"num"},{"n":"cells","l":"Equalised data carriers of the last slot","k":"const"}])JSON";
+static const char kSchema_dect2__LrfhssPacketRow[] = R"JSON([{"n":"utc","l":"Utc","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"freqHz","l":"Header carrier relative to the dial","u":"Hz","k":"num"},{"n":"levelDb","l":"Tone level re full scale","u":"dB","k":"num"},{"n":"seqId","l":"Seq ID","k":"num"},{"n":"cr","l":"Cr","k":"num"},{"n":"grid","l":"Grid","k":"num"},{"n":"headers","l":"Headers","k":"num"},{"n":"len","l":"Len","k":"num"},{"n":"ocwKhz","l":"Ocw Khz","u":"kHz","k":"num"},{"n":"hopCount","l":"Hop Count","k":"num"},{"n":"hops","l":"Channel indices of the hops, e.g. \"12 40 7 ...\"","k":"text"},{"n":"lorawan","l":"Lorawan","k":"bool"},{"n":"mtype","l":"Mtype","k":"num"},{"n":"fport","l":"Fport","k":"num"},{"n":"devAddr","l":"Dev Addr","k":"num"},{"n":"fcnt","l":"Fcnt","k":"num"},{"n":"summary","l":"Payload stays encrypted","k":"text"},{"n":"hex","l":"Payload stays encrypted","k":"text"}])JSON";
+static const char kSchema_dect2__LrfhssTelemetry[] = R"JSON([{"n":"seq","l":"Seq","k":"num"},{"n":"state","l":"State","k":"num"},{"n":"cfoHz","l":"CFO Hz","u":"Hz","k":"num"},{"n":"snrDb","l":"SNR dB","u":"dB","k":"num"},{"n":"levelDb","l":"Level dB","u":"dB","k":"num"},{"n":"dataValid","l":"Data Valid","k":"bool"},{"n":"blocksOk","l":"Packets with good CRC-16","k":"num"},{"n":"blocksBad","l":"Packets with good CRC-16","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"inputRate","l":"Input Rate","k":"num"},{"n":"ocwKhz","l":"Setting","u":"kHz","k":"num"},{"n":"packets","l":"Newest first","k":"table","s":"dect2::LrfhssPacketRow","f":[{"n":"utc","l":"Utc","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"freqHz","l":"Header carrier relative to the dial","u":"Hz","k":"num"},{"n":"levelDb","l":"Tone level re full scale","u":"dB","k":"num"},{"n":"seqId","l":"Seq ID","k":"num"},{"n":"cr","l":"Cr","k":"num"},{"n":"grid","l":"Grid","k":"num"},{"n":"headers","l":"Headers","k":"num"},{"n":"len","l":"Len","k":"num"},{"n":"ocwKhz","l":"Ocw Khz","u":"kHz","k":"num"},{"n":"hopCount","l":"Hop Count","k":"num"},{"n":"hops","l":"Channel indices of the hops, e.g. \"12 40 7 ...\"","k":"text"},{"n":"lorawan","l":"Lorawan","k":"bool"},{"n":"mtype","l":"Mtype","k":"num"},{"n":"fport","l":"Fport","k":"num"},{"n":"devAddr","l":"Dev Addr","k":"num"},{"n":"fcnt","l":"Fcnt","k":"num"},{"n":"summary","l":"Payload stays encrypted","k":"text"},{"n":"hex","l":"Payload stays encrypted","k":"text"}]},{"n":"levelHist","l":"Level Hist","k":"list"}])JSON";
 static const char kSchema_dect2__dvbnip__NifStream[] = R"JSON([{"n":"linkLayer","l":"\"GSE-Lite\", \"TS\"","k":"text"},{"n":"providerName","l":"Provider Name","k":"text"},{"n":"carrierId","l":"Carrier ID","k":"num"},{"n":"linkId","l":"Link ID","k":"num"},{"n":"serviceId","l":"Service ID","k":"num"},{"n":"bootstrap","l":"Bootstrap","k":"bool"},{"n":"bootstrapType","l":"Bootstrap Type","k":"text"},{"n":"bootstrapStatus","l":"Bootstrap Status","k":"text"},{"n":"s2x","l":"DVBS2X_NIPDeliveryParameters","k":"bool"},{"n":"frequencyKHz","l":"As signalled","u":"Hz","k":"num"},{"n":"polarization","l":"Polarization","k":"text"},{"n":"modulation","l":"Modulation","k":"text"},{"n":"fec","l":"FEC","k":"text"},{"n":"receiverProfiles","l":"Receiver Profiles","k":"text"},{"n":"s2xMode","l":"S2x Mode","k":"text"},{"n":"rollOff","l":"Roll Off","k":"num"},{"n":"symbolRateKs","l":"Symbol Rate Ks","k":"num"},{"n":"isi","l":"Input_stream_identifier","k":"num"}])JSON";
 static const char kSchema_dect2__dvbnip__NifNetwork[] = R"JSON([{"n":"actual","l":"ActualBroadcastNetwork","k":"bool"},{"n":"type","l":"Type","k":"text"},{"n":"name","l":"Name","k":"text"},{"n":"providerName","l":"Provider Name","k":"text"},{"n":"orbitalPosition","l":"Degrees, west negative","u":"deg","k":"num"},{"n":"hasPosition","l":"Has Position","k":"bool"},{"n":"networkId","l":"Network ID","k":"num"},{"n":"streams","l":"Streams","k":"table","s":"dect2::dvbnip::NifStream","f":[{"n":"linkLayer","l":"\"GSE-Lite\", \"TS\"","k":"text"},{"n":"providerName","l":"Provider Name","k":"text"},{"n":"carrierId","l":"Carrier ID","k":"num"},{"n":"linkId","l":"Link ID","k":"num"},{"n":"serviceId","l":"Service ID","k":"num"},{"n":"bootstrap","l":"Bootstrap","k":"bool"},{"n":"bootstrapType","l":"Bootstrap Type","k":"text"},{"n":"bootstrapStatus","l":"Bootstrap Status","k":"text"},{"n":"s2x","l":"DVBS2X_NIPDeliveryParameters","k":"bool"},{"n":"frequencyKHz","l":"As signalled","u":"Hz","k":"num"},{"n":"polarization","l":"Polarization","k":"text"},{"n":"modulation","l":"Modulation","k":"text"},{"n":"fec","l":"FEC","k":"text"},{"n":"receiverProfiles","l":"Receiver Profiles","k":"text"},{"n":"s2xMode","l":"S2x Mode","k":"text"},{"n":"rollOff","l":"Roll Off","k":"num"},{"n":"symbolRateKs","l":"Symbol Rate Ks","k":"num"},{"n":"isi","l":"Input_stream_identifier","k":"num"}]}])JSON";
 static const char kSchema_dect2__dvbnip__Nif[] = R"JSON([{"n":"version","l":"VersionUpdate, NIFType","k":"text"},{"n":"type","l":"VersionUpdate, NIFType","k":"text"},{"n":"networks","l":"Networks","k":"table","s":"dect2::dvbnip::NifNetwork","f":[{"n":"actual","l":"ActualBroadcastNetwork","k":"bool"},{"n":"type","l":"Type","k":"text"},{"n":"name","l":"Name","k":"text"},{"n":"providerName","l":"Provider Name","k":"text"},{"n":"orbitalPosition","l":"Degrees, west negative","u":"deg","k":"num"},{"n":"hasPosition","l":"Has Position","k":"bool"},{"n":"networkId","l":"Network ID","k":"num"},{"n":"streams","l":"Streams","k":"table","s":"dect2::dvbnip::NifStream","f":[{"n":"linkLayer","l":"\"GSE-Lite\", \"TS\"","k":"text"},{"n":"providerName","l":"Provider Name","k":"text"},{"n":"carrierId","l":"Carrier ID","k":"num"},{"n":"linkId","l":"Link ID","k":"num"},{"n":"serviceId","l":"Service ID","k":"num"},{"n":"bootstrap","l":"Bootstrap","k":"bool"},{"n":"bootstrapType","l":"Bootstrap Type","k":"text"},{"n":"bootstrapStatus","l":"Bootstrap Status","k":"text"},{"n":"s2x","l":"DVBS2X_NIPDeliveryParameters","k":"bool"},{"n":"frequencyKHz","l":"As signalled","u":"Hz","k":"num"},{"n":"polarization","l":"Polarization","k":"text"},{"n":"modulation","l":"Modulation","k":"text"},{"n":"fec","l":"FEC","k":"text"},{"n":"receiverProfiles","l":"Receiver Profiles","k":"text"},{"n":"s2xMode","l":"S2x Mode","k":"text"},{"n":"rollOff","l":"Roll Off","k":"num"},{"n":"symbolRateKs","l":"Symbol Rate Ks","k":"num"},{"n":"isi","l":"Input_stream_identifier","k":"num"}]}]}])JSON";
@@ -16022,6 +16069,7 @@ static bool put_899(const RxTelemetry& rx, std::string& s) { ev_dect2__EspnowTel
 static bool put_900(const RxTelemetry& rx, std::string& s) { ev_dect2__RprTelemetry(s, rx.rpr); return true; }
 static bool put_901(const RxTelemetry& rx, std::string& s) { ev_dect2__CatsTelemetry(s, rx.cats); return true; }
 static bool put_902(const RxTelemetry& rx, std::string& s) { ev_dect2__cmmb__Telemetry(s, rx.cmmb); return true; }
+static bool put_904(const RxTelemetry& rx, std::string& s) { ev_dect2__LrfhssTelemetry(s, rx.lrfhss); return true; }
 static bool put_905(const RxTelemetry& rx, std::string& s) { ev_dect2__DvbNipTelemetry(s, rx.dvbnip); return true; }
 static bool put_906(const RxTelemetry& rx, std::string& s) { ev_dect2__SidewalkTelemetry(s, rx.sidewalk); return true; }
 static const StdEntry kStd[] = {
@@ -16371,6 +16419,7 @@ static const StdEntry kStd[] = {
     {900, "rpr", "dect2::RprTelemetry", kSchema_dect2__RprTelemetry, put_900},
     {901, "cats", "dect2::CatsTelemetry", kSchema_dect2__CatsTelemetry, put_901},
     {902, "cmmb", "dect2::cmmb::Telemetry", kSchema_dect2__cmmb__Telemetry, put_902},
+    {904, "lrfhss", "dect2::LrfhssTelemetry", kSchema_dect2__LrfhssTelemetry, put_904},
     {905, "dvbnip", "dect2::DvbNipTelemetry", kSchema_dect2__DvbNipTelemetry, put_905},
     {906, "sidewalk", "dect2::SidewalkTelemetry", kSchema_dect2__SidewalkTelemetry, put_906},
 };
@@ -16621,6 +16670,7 @@ static const WebModeRow kRows[] = {
     {501, "Riometer", 13, "Riometer: ionospheric absorption from the cosmic noise level, receive only", "", 503, 502, "hamsci"},
     {502, "Pulsar folding", 13, "Pulsar folding: dedisperse and fold a record to find a pulsar, needs a dish or array", "", 504, 503, "hamsci"},
     {20, "LoRaWAN", 18, "LoRaWAN: IoT devices around you, from the headers every gateway receives", "lorawan", 22, 21, "mesh"},
+    {903, "LR-FHSS", 18, "LR-FHSS: long-range hopping LoRa uplinks, with hop pattern, DevAddr and frame counter", "", 905, 904, "lrfhss"},
     {20, "Meshtastic", 18, "Meshtastic: LoRa mesh network nodes and messages", "meshtastic", 22, 21, "mesh"},
     {20, "MeshCore", 18, "MeshCore: LoRa mesh network nodes and messages", "meshcore", 22, 21, "mesh"},
     {480, "UMTS cells", 15, "UMTS: 3G cells by primary scrambling code", "", 482, 481, "umts"},

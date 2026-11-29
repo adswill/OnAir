@@ -60,6 +60,7 @@
 #include "dect2/iono/iono_rx.h"
 #include "dect2/iridium/iridium_rx.h"
 #include "dect2/ism/ism_rx.h"
+#include "dect2/lrfhss/lrfhss_rx.h"
 #include "dect2/m17/m17_rx.h"
 #include "dect2/marine/marine_rx.h"
 #include "dect2/mesh/mesh_rx.h"
@@ -1391,6 +1392,12 @@ static bool set_900(Engine& e, const std::string& n, double v) {
     if (n == "setAnalysisInterval") { call(r, &Rx<decltype(r)>::setAnalysisInterval, v); return true; }
     return false;
 }
+static const char kOpt_904[] = R"JSON([{"n":"setOcwKhz","k":"int","l":"Ocw Khz","h":"0 automatic (137, 336, 1523 tried), else the operating channel width","u":"kHz","t":"s"}])JSON";
+static bool set_904(Engine& e, const std::string& n, double v) {
+    auto& r = e.lrfhss();
+    if (n == "setOcwKhz") { call(r, &Rx<decltype(r)>::setOcwKhz, v); return true; }
+    return false;
+}
 static const char kOpt_905[] = R"JSON([{"n":"setRollOff","k":"num","l":"Roll Off","t":"s"},{"n":"setIsi","k":"int","l":"Isi","t":"s"},{"n":"setPlScrambling","k":"int","l":"Pl Scrambling","t":"s"},{"n":"setBlocking","k":"bool","l":"Blocking","t":"s"}])JSON";
 static bool set_905(Engine& e, const std::string& n, double v) {
     auto& r = e.dvbnip();
@@ -1585,6 +1592,7 @@ const OptEntry kOpt[] = {
     {897, kOpt_897, set_897},
     {899, kOpt_899, set_899},
     {900, kOpt_900, set_900},
+    {904, kOpt_904, set_904},
     {905, kOpt_905, set_905},
 };
 } // namespace
