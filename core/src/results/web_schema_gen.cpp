@@ -151,6 +151,7 @@
 #include "dect2/mscatter/mscatter_tel.h"
 #include "dect2/mt63/mt63_tel.h"
 #include "dect2/multitone/multitone_tel.h"
+#include "dect2/muse/muse_tel.h"
 #include "dect2/navic/navic.h"
 #include "dect2/nbiot/nbiot_tel.h"
 #include "dect2/ndb/ndb_tel.h"
@@ -933,6 +934,7 @@ static void ev_dect2__WhNetwork(std::string& s, const dect2::WhNetwork& v);
 static void ev_dect2__WhDevice(std::string& s, const dect2::WhDevice& v);
 static void ev_dect2__WhFrame(std::string& s, const dect2::WhFrame& v);
 static void ev_dect2__WhartTelemetry(std::string& s, const dect2::WhartTelemetry& v);
+static void ev_dect2__MuseTelemetry(std::string& s, const dect2::MuseTelemetry& v);
 static void ev_dect2__DvbsIpFlow(std::string& s, const dect2::DvbsIpFlow& v) {
     detail::J o(s);
     o.key("src"); detail::vstr(s, v.src, 4096);
@@ -15255,6 +15257,29 @@ static void ev_dect2__WhartTelemetry(std::string& s, const dect2::WhartTelemetry
     o.end();
 }
 
+static void ev_dect2__MuseTelemetry(std::string& s, const dect2::MuseTelemetry& v) {
+    detail::J o(s);
+    o.key("seq"); detail::vu64(s, (unsigned long long)(v.seq));
+    o.key("state"); detail::vnum(s, (double)(v.state));
+    o.key("cfoHz"); detail::vnum(s, (double)(v.cfoHz));
+    o.key("snrDb"); detail::vnum(s, (double)(v.snrDb));
+    o.key("dataValid"); detail::vbool(s, v.dataValid);
+    o.key("blocksOk"); detail::vu64(s, (unsigned long long)(v.blocksOk));
+    o.key("blocksBad"); detail::vu64(s, (unsigned long long)(v.blocksBad));
+    o.key("lines"); detail::vu64(s, (unsigned long long)(v.lines));
+    o.key("missed"); detail::vu64(s, (unsigned long long)(v.missed));
+    o.key("frames"); detail::vu64(s, (unsigned long long)(v.frames));
+    o.key("locks"); detail::vu64(s, (unsigned long long)(v.locks));
+    o.key("reanchors"); detail::vu64(s, (unsigned long long)(v.reanchors));
+    o.key("syncQuality"); detail::vnum(s, (double)(v.syncQuality));
+    o.key("lineErrPpm"); detail::vnum(s, (double)(v.lineErrPpm));
+    o.key("levelsOk"); detail::vbool(s, v.levelsOk);
+    o.key("pulseOk"); detail::vbool(s, v.pulseOk);
+    o.key("fieldMotion"); detail::vnum(s, (double)(v.fieldMotion));
+    o.key("inputRate"); detail::vnum(s, (double)(v.inputRate));
+    o.end();
+}
+
 static const char kSchema_dect2__DvbsIpFlow[] = R"JSON([{"n":"src","l":"Src","k":"text"},{"n":"dst","l":"Dst","k":"text"},{"n":"protocol","l":"Protocol","k":"text"},{"n":"sport","l":"Sport","k":"num"},{"n":"dport","l":"Dport","k":"num"},{"n":"packets","l":"Packets","k":"num"},{"n":"bytes","l":"Bytes","k":"num"},{"n":"encrypted","l":"The headers are good but the UDP checksums fail: the payload was changed in transit","k":"bool"}])JSON";
 static const char kSchema_dect2__DvbsIpLabel[] = R"JSON([{"n":"label","l":"Label","k":"text"},{"n":"pdus","l":"Pdus","k":"num"},{"n":"bytes","l":"Bytes","k":"num"},{"n":"ip","l":"Ip","k":"num"},{"n":"addrs","l":"Addrs","k":"lines"},{"n":"modcods","l":"\"QPSK 5/6 41 %, 16APSK 3/4 59 %\": where the bytes went","k":"text"}])JSON";
 static const char kSchema_dect2__DvbsMediaFlow[] = R"JSON([{"n":"dst","l":"Dst","k":"text"},{"n":"src","l":"Src","k":"text"},{"n":"kind","l":"Kind","k":"text"},{"n":"codec","l":"Codec","k":"text"},{"n":"port","l":"Port","k":"num"},{"n":"packets","l":"Packets","k":"num"},{"n":"bytes","l":"Bytes","k":"num"},{"n":"lost","l":"Lost","k":"num"},{"n":"kbps","l":"Kbps","k":"num"},{"n":"services","l":"MPEG-TS flows: the programmes found in them","k":"lines"},{"n":"scrambled","l":"Transport packets of the flow are scrambled: only labelled","k":"bool"}])JSON";
@@ -15955,6 +15980,7 @@ static const char kSchema_dect2__WhNetwork[] = R"JSON([{"n":"networkId","l":"Net
 static const char kSchema_dect2__WhDevice[] = R"JSON([{"n":"nickname","l":"\"0xF980\", \"\" when not heard","k":"text"},{"n":"eui64","l":"\"00:1B:1E:00:01:02:03:04\", \"\" when not heard","k":"text"},{"n":"networkId","l":"Network ID","k":"num"},{"n":"role","l":"\"gateway / manager\"","k":"text"},{"n":"channel","l":"The channel of the last frame","k":"num"},{"n":"joined","l":"Sent under the network key","k":"bool"},{"n":"rssi","l":"Rssi","k":"num"},{"n":"packets","l":"Packets","k":"num"},{"n":"firstSec","l":"First Sec","u":"s","k":"num"},{"n":"lastSec","l":"Last Sec","u":"s","k":"num"},{"n":"lastWall","l":"Last Wall","k":"num"},{"n":"last","l":"The last frame's one-line summary","k":"text"},{"n":"nickNum","l":"The nickname as a number","k":"num"},{"n":"euiNum","l":"The EUI-64 as a number","k":"num"}])JSON";
 static const char kSchema_dect2__WhFrame[] = R"JSON([{"n":"wallTime","l":"Wall Time","k":"num"},{"n":"sec","l":"Sec","k":"num"},{"n":"channel","l":"11","k":"num"},{"n":"networkId","l":"Network ID","k":"num"},{"n":"type","l":"ACK, Advertise, Keep-Alive, Disconnect, Data","k":"text"},{"n":"priority","l":"Priority","k":"text"},{"n":"src","l":"Src","k":"text"},{"n":"dst","l":"Dst","k":"text"},{"n":"len","l":"PSDU bytes, FCS included","k":"num"},{"n":"rssi","l":"Rssi","k":"num"},{"n":"seq","l":"The DLPDU sequence number","k":"num"},{"n":"info","l":"Info","k":"text"}])JSON";
 static const char kSchema_dect2__WhartTelemetry[] = R"JSON([{"n":"seq","l":"Seq","k":"num"},{"n":"state","l":"0 nothing heard, 1 WirelessHART frames heard in the last seconds","k":"num"},{"n":"cfoHz","l":"CFO Hz","u":"Hz","k":"num"},{"n":"snrDb","l":"Not measured: 0","u":"dB","k":"num"},{"n":"levelDb","l":"Input level, dBFS","u":"dB","k":"num"},{"n":"dataValid","l":"Data Valid","k":"bool"},{"n":"blocksOk","l":"WirelessHART frames","k":"num"},{"n":"blocksBad","l":"802.15.4 frames with a good FCS that are not WirelessHART","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"inputRate","l":"Input Rate","k":"num"},{"n":"channelsListened","l":"Channels of the window being decoded","k":"num"},{"n":"channelMask","l":"Bit k: channel 11 + k is inside the window","k":"num"},{"n":"adverts","l":"Adverts","k":"num"},{"n":"joinKeyFrames","l":"Join Key Frames","k":"num"},{"n":"pps","l":"Pps","k":"num"},{"n":"ppsHist","l":"Pps Hist","k":"list"},{"n":"networks","l":"Most recently heard first","k":"table","s":"dect2::WhNetwork","f":[{"n":"networkId","l":"Network ID","k":"num"},{"n":"devices","l":"Devices heard in it","k":"num"},{"n":"packets","l":"Packets","k":"num"},{"n":"channelsSeen","l":"Bit k: heard on channel 11 + k","k":"num"},{"n":"adverts","l":"Adverts","k":"num"},{"n":"lastAsn","l":"From the last advertisement, 0 when none","k":"num"},{"n":"joinControl","l":"Join Control","k":"num"},{"n":"channelMap","l":"The advertised channel map","k":"num"},{"n":"rssi","l":"DBFS of the last frame","u":"dBFS","k":"num"},{"n":"firstSec","l":"First Sec","u":"s","k":"num"},{"n":"lastSec","l":"Last Sec","u":"s","k":"num"},{"n":"lastWall","l":"Last Wall","k":"num"}]},{"n":"devices","l":"Most recently heard first: the last-heard table","k":"table","s":"dect2::WhDevice","f":[{"n":"nickname","l":"\"0xF980\", \"\" when not heard","k":"text"},{"n":"eui64","l":"\"00:1B:1E:00:01:02:03:04\", \"\" when not heard","k":"text"},{"n":"networkId","l":"Network ID","k":"num"},{"n":"role","l":"\"gateway / manager\"","k":"text"},{"n":"channel","l":"The channel of the last frame","k":"num"},{"n":"joined","l":"Sent under the network key","k":"bool"},{"n":"rssi","l":"Rssi","k":"num"},{"n":"packets","l":"Packets","k":"num"},{"n":"firstSec","l":"First Sec","u":"s","k":"num"},{"n":"lastSec","l":"Last Sec","u":"s","k":"num"},{"n":"lastWall","l":"Last Wall","k":"num"},{"n":"last","l":"The last frame's one-line summary","k":"text"},{"n":"nickNum","l":"The nickname as a number","k":"num"},{"n":"euiNum","l":"The EUI-64 as a number","k":"num"}]},{"n":"log","l":"Newest first, at most kWhLogMax","k":"table","s":"dect2::WhFrame","f":[{"n":"wallTime","l":"Wall Time","k":"num"},{"n":"sec","l":"Sec","k":"num"},{"n":"channel","l":"11","k":"num"},{"n":"networkId","l":"Network ID","k":"num"},{"n":"type","l":"ACK, Advertise, Keep-Alive, Disconnect, Data","k":"text"},{"n":"priority","l":"Priority","k":"text"},{"n":"src","l":"Src","k":"text"},{"n":"dst","l":"Dst","k":"text"},{"n":"len","l":"PSDU bytes, FCS included","k":"num"},{"n":"rssi","l":"Rssi","k":"num"},{"n":"seq","l":"The DLPDU sequence number","k":"num"},{"n":"info","l":"Info","k":"text"}]}])JSON";
+static const char kSchema_dect2__MuseTelemetry[] = R"JSON([{"n":"seq","l":"Seq","k":"num"},{"n":"state","l":"0 searching, 1 line sync","k":"num"},{"n":"cfoHz","l":"Carrier offset from the centre of the input","u":"Hz","k":"num"},{"n":"snrDb","l":"Picture quality indicator: 0 .. 40 from the share of missed lines and the level fit","u":"dB","k":"num"},{"n":"dataValid","l":"Pictures are coming out","k":"bool"},{"n":"blocksOk","l":"Frames decoded with the reference levels and frame pulses found / without","k":"num"},{"n":"blocksBad","l":"Frames decoded with the reference levels and frame pulses found / without","k":"num"},{"n":"lines","l":"Lines","k":"num"},{"n":"missed","l":"Missed","k":"num"},{"n":"frames","l":"Frames","k":"num"},{"n":"locks","l":"Locks","k":"num"},{"n":"reanchors","l":"Reanchors","k":"num"},{"n":"syncQuality","l":"0..1: share of lines that were found where expected","k":"num"},{"n":"lineErrPpm","l":"Tracked line period against 480 pixels at 16.2 MHz","u":"ppm","k":"num"},{"n":"levelsOk","l":"Levels OK","k":"bool"},{"n":"pulseOk","l":"Pulse OK","k":"bool"},{"n":"fieldMotion","l":"Control signal of the last frame: motion information of field 0","k":"num"},{"n":"inputRate","l":"Input Rate","k":"num"}])JSON";
 struct StdEntry { int standard; const char* member; const char* structName; const char* schema; bool (*put)(const RxTelemetry&, std::string&); };
 static bool put_7(const RxTelemetry& rx, std::string& s) { ev_dect2__DvbsTelemetry(s, rx.dvbs); return true; }
 static bool put_8(const RxTelemetry& rx, std::string& s) { ev_dect2__DtmbTelemetry(s, rx.dtmb); return true; }
@@ -16308,6 +16334,7 @@ static bool put_905(const RxTelemetry& rx, std::string& s) { ev_dect2__DvbNipTel
 static bool put_906(const RxTelemetry& rx, std::string& s) { ev_dect2__SidewalkTelemetry(s, rx.sidewalk); return true; }
 static bool put_907(const RxTelemetry& rx, std::string& s) { ev_dect2__RcTelemetry(s, rx.rclink); return true; }
 static bool put_908(const RxTelemetry& rx, std::string& s) { ev_dect2__WhartTelemetry(s, rx.whart); return true; }
+static bool put_909(const RxTelemetry& rx, std::string& s) { ev_dect2__MuseTelemetry(s, rx.muse); return true; }
 static const StdEntry kStd[] = {
     {7, "dvbs", "dect2::DvbsTelemetry", kSchema_dect2__DvbsTelemetry, put_7},
     {8, "dtmb", "dect2::DtmbTelemetry", kSchema_dect2__DtmbTelemetry, put_8},
@@ -16661,6 +16688,7 @@ static const StdEntry kStd[] = {
     {906, "sidewalk", "dect2::SidewalkTelemetry", kSchema_dect2__SidewalkTelemetry, put_906},
     {907, "rclink", "dect2::RcTelemetry", kSchema_dect2__RcTelemetry, put_907},
     {908, "whart", "dect2::WhartTelemetry", kSchema_dect2__WhartTelemetry, put_908},
+    {909, "muse", "dect2::MuseTelemetry", kSchema_dect2__MuseTelemetry, put_909},
 };
 static const char* const kGroups[] = {"TV", "BROADCAST RADIO", "AIRCRAFT DATALINKS", "NAVAIDS & RADAR", "DRONES & LIGHT AVIATION", "MARITIME", "NAVIGATION", "MOBILE & DATA SATELLITES", "CUBESATS & SMALL SATS", "RESCUE & TRACKING", "WEATHER SATS - LOW RATE", "WEATHER SATS - HIGH RATE", "WEATHER & SONDES", "SCIENCE & SENSING", "TWO-WAY RADIO", "CELLULAR & RAIL", "PAGERS", "SMART DEVICES & RFID", "MESH & LORA", "RADIO CONTROL & DRONES", "WIRELESS NETWORKS", "VEHICLES & ROADS", "AMATEUR - WEAK SIGNAL", "AMATEUR - TEXT MODES", "AMATEUR - IMAGES & DATA", "AMATEUR - VOICE & PACKET", "HF DATA", "HF TELEGRAPH & FSK", "HF MONITORING", "RECEIVERS & ANALYSERS", "METERS", "INTERFERENCE HUNTING", "PLUGINS", "Kris custom modes", "CUSTOM MODES"};
 static const WebModeRow kRows[] = {
@@ -16682,6 +16710,7 @@ static const WebModeRow kRows[] = {
     {8, "Analog TV", 0, "Analogue television (PAL, SECAM, NTSC)", "", 10, 9, "atv"},
     {101, "FPV video (analog)", 0, "Analog FPV video (frequency modulated PAL / NTSC, 5.8 GHz bands A / B / E / F / Raceband / Low race and 1.2 GHz): every channel with its level, a scan that tunes to the strongest transmitter, the live picture with its sound subcarrier (6.0 / 6.5 MHz), snapshots and a recording as numbered pictures. The on-screen display of the flight controller is part of the picture, not decoded. Needs a radio with 20 Msps (a HackRF)", "", 103, 102, "fpv"},
     {47, "MAC", 0, "MAC/packet satellite TV: picture, 4:3 / 16:9, channel name, digital sound, EuroCrypt detected", "", 49, 48, "mac"},
+    {908, "MUSE", 0, "MUSE Hi-Vision: the 1125-line 16:9 analogue HDTV of the Japanese BS satellites, FM, about 27 MHz wide; picture only, the sound is not decoded", "", 910, 909, "muse"},
     {2, "DAB / DAB+", 1, "DAB and DAB+ digital radio", "", 4, 3, ""},
     {5, "FM", 1, "FM broadcast radio with stereo and RDS", "", 7, 6, ""},
     {10, "DRM", 1, "DRM digital radio: DRM30 below 30 MHz, DRM+ in the VHF bands", "", 12, 11, "drm"},

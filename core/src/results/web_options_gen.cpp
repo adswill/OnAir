@@ -69,6 +69,7 @@
 #include "dect2/mpt1327/mpt1327_engine.h"
 #include "dect2/mscatter/mscatter_live.h"
 #include "dect2/mt63/mt63_rx.h"
+#include "dect2/muse/muse_rx.h"
 #include "dect2/ndb/ndb_rx.h"
 #include "dect2/nfc/nfc_engine.h"
 #include "dect2/orbcomm/orbcomm_rx.h"
@@ -1415,6 +1416,12 @@ static bool set_908(Engine& e, const std::string& n, double v) {
     if (n == "setChannelMask") { call(r, &Rx<decltype(r)>::setChannelMask, v); return true; }
     return false;
 }
+static const char kOpt_909[] = R"JSON([{"n":"setDeviationHz","k":"num","l":"Deviation Hz","h":"FM deviation of 112 levels (default 1.9 MHz)","u":"Hz","t":"s"}])JSON";
+static bool set_909(Engine& e, const std::string& n, double v) {
+    auto& r = e.muse();
+    if (n == "setDeviationHz") { call(r, &Rx<decltype(r)>::setDeviationHz, v); return true; }
+    return false;
+}
 struct OptEntry { int standard; const char* schema; bool (*set)(Engine&, const std::string&, double); };
 const OptEntry kOpt[] = {
     {7, kOpt_7, set_7},
@@ -1603,6 +1610,7 @@ const OptEntry kOpt[] = {
     {904, kOpt_904, set_904},
     {905, kOpt_905, set_905},
     {908, kOpt_908, set_908},
+    {909, kOpt_909, set_909},
 };
 } // namespace
 
