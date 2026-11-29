@@ -2578,3 +2578,6 @@ Choose a mode: filter row measured and wrapped (both checkboxes on one row when 
 
 ## 2026-11-28 Simple layout option (#592, feat47-592)
 Settings > Appearance > Simple layout (key uiSimpleMenus, off by default): the menu bar shows Listen, Decode, Record, Settings, Help and one More that holds the full set (File, Mode, View, Memory, Server, Settings, Help); a taller bar, no quick strip in the top bar. ui2_shell.cpp: the old menus moved into fullMenus() unchanged. tools/ui_layout_check.sh: SIMPLEMENUS=1. Note: "Simple view" already names the per-mode Command view (Easy mode), so the new option is called Simple layout.
+
+## 2026-11-29 Cast to a TV or speaker (feat48-cast)
+Outputs tab: Find devices (SSDP), pick a DLNA / UPnP renderer, Cast sends SetAVTransportURI + Play with the network tuner stream; stop sends Stop. Chromecast not done (TLS optional in the core), see docs/CAST.md. Untested on real TVs.

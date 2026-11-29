@@ -7,6 +7,7 @@
 #include <random>
 
 void scanTabCommon(App& a);
+void castPanel(App& a);   // cast_panel.cpp
 void scanDbHost(App& a, void (*inner)(App&));   // scan_db_ui.cpp: "Shared data" view and the share dialog around the scan tab
 
 static void scanTabMode(App& a);
@@ -365,5 +366,6 @@ void outputsTab(App& a) {
         else if (st == airplay::State::Failed) ImGui::TextColored(ImVec4(0.95f, 0.4f, 0.3f, 1), "%s", airplay::message().c_str());
         { ImGui::PushTextWrapPos(0); ImGui::TextDisabled("Starting takes several seconds. The picture is H.264 or HEVC as broadcast; the sound is converted to AAC. OnAir plays on as usual: mute it here if you do not want it twice."); ImGui::PopTextWrapPos(); }
     }
+    castPanel(a);
 }
 
