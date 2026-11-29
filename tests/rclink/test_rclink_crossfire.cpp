@@ -36,6 +36,8 @@ struct Sig {
     double seconds = 0.7, periodSec = 1.0 / 150.0, cfo = 0, upMs = 2.7, downMs = 1.8;
     bool hop = true;                       // false: one fixed channel
     bool lora = false;                     // 500 kHz LoRa chirps instead of FSK
+    bool randomTimes = false;              // burst times drawn at random instead of the 6.67 ms lattice (a random hopper)
+    float amp = 0.4f;
     double rateBd = 85.1e3, devHz = 42.48e3, spacing = 0;   // spacing != 0: override the channel grid (hopper off the grid)
     unsigned seed = 5;
 };
@@ -48,7 +50,7 @@ void render(std::vector<cf32>& x, double fs, double centre, const Sig& s, float 
         const int up = s.hop ? (int)(rng() % (unsigned)s.plan.chans) : 3;
         const int down = s.plan.shared ? up : up + s.plan.chans;
         (void)total;
-        const double t0 = 0.01 + k * s.periodSec;
+        const double t0 = s.randomTimes ? 0.01 + (rng() % 1000000) * 1e-6 * (s.seconds - 0.04) : 0.01 + k * s.periodSec;
         const double t1 = t0 + s.upMs * 1e-3 + 1.0e-3;
         for (int dir = 0; dir < 2; dir++) {
             const int c = dir ? down : up;
@@ -86,7 +88,7 @@ int cfFrames(const RcTelemetry& t) { int n = 0; for (const auto& f : t.frames) i
 // returns the number of Crossfire identifications
 int trial(const Sig& s, double fs, double centre, double sigma, double ppm = 0, std::string* detail = nullptr, bool knownCentre = true) {
     std::vector<cf32> x((size_t)(s.seconds * fs), cf32(0, 0));
-    render(x, fs, centre, s, 0.4f);
+    render(x, fs, centre, s, s.amp);
     if (ppm != 0) x = impair::clock(x, ppm);
     addNoise(x, sigma, 3);
     RcLinkReceiver rx;
@@ -158,16 +160,35 @@ int main() {
         const int n = trial(cases[0].s, fs, 915.035e6, 0.01, 0, &d, false);
         CHECK(n >= 1, "centre unknown: %d", n);
     }
-    {   // noise sweep: identification must stop at low SNR and never turn into something else
+    {   // noise sweep. sigma is per I/Q component over the whole 8 MHz capture; a burst fills only about 170 kHz, so the SNR that matters is in that width:
+        // inSnr = burst power / noise power in 170 kHz. (The wideband amplitude ratio 20 log(amp/sigma) is far lower and not the receiver's SNR.)
+        auto inSnr = [&](double sigma) { return 10 * std::log10(0.4 * 0.4 / (2 * sigma * sigma * 170e3 / fs)); };
         double lastOk = 1e9;
-        for (double sigma : {0.02, 0.05, 0.1, 0.15, 0.2, 0.3, 0.5}) {
+        for (double sigma : {0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 1.0, 1.4, 2.0}) {
             Sig s;
             const int n = trial(s, fs, 915.035e6, sigma);
-            printf("  noise sigma %.2f (burst amplitude 0.4 = %.1f dB over one noise component): %d identification(s)\n", sigma, 20 * std::log10(0.4 / sigma), n);
+            printf("  noise sigma %.2f: %.1f dB burst power over noise in 170 kHz (wideband amplitude ratio %.1f dB): %d identification(s)\n", sigma, inSnr(sigma), 20 * std::log10(0.4 / sigma), n);
             if (n >= 1) lastOk = sigma;
         }
-        printf("  identified up to noise sigma %.2f (%.1f dB amplitude over noise)\n", lastOk, 20 * std::log10(0.4 / lastOk));
-        CHECK(lastOk >= 0.03, "identification stops already at sigma %.2f", lastOk);
+        printf("  identified down to %.1f dB SNR in the burst width (noise sigma %.2f)\n", inSnr(lastOk), lastOk);
+        CHECK(inSnr(lastOk) <= 15.0, "identification stops already at %.1f dB SNR in the burst width", inSnr(lastOk));
+    }
+    {   // false alarms: noise only, and random (non-periodic) FSK hoppers on the grid at every level down to the noise. Never one identification.
+        const int seeds = longRun ? 40 : 12;
+        int alarms = 0, runs = 0;
+        for (double sigma : {0.02, 0.1, 0.3, 0.5, 1.0, 2.0})
+            for (int sd = 0; sd < seeds; sd++) {
+                std::vector<cf32> x((size_t)(0.7 * fs), cf32(0, 0));
+                addNoise(x, sigma, 100 + (unsigned)sd);
+                RcLinkReceiver rx; rx.setProtocols(Crossfire);
+                alarms += cfFrames(run(rx, x, fs, 915.035e6)); runs++;
+                for (float amp : {0.4f, 0.8f, 2.0f}) {
+                    Sig s; s.randomTimes = true; s.amp = amp; s.seed = 40 + (unsigned)sd;
+                    alarms += trial(s, fs, 915.035e6, sigma); runs++;
+                }
+            }
+        printf("  false alarms: %d in %d runs (noise only and random hoppers, noise sigma 0.02 .. 2.0)\n", alarms, runs);
+        CHECK(alarms == 0, "%d false identifications in %d runs", alarms, runs);
     }
     // ---- 3. never named
     {
