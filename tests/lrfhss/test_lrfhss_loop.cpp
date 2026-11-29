@@ -20,7 +20,7 @@ static void one(const char* tag, const Cfg& c, int cr, int headers, int seq, int
           (unsigned long long)r.ok, (unsigned long long)r.bad, r.rows.size());
     if (n == 1) {
         const LrfhssPacketRow& row = r.rows[0];
-        CHECK(row.lorawan && row.mtype == 2 && row.fport == 7 && row.devAddr == 0x26011BDAu + seed && row.fcnt == (uint16_t)(1000 + seed),
+        CHECK(row.lorawan && row.mtype == 2 && row.fport == (frmLen > 0 ? 7 : -1) && row.devAddr == 0x26011BDAu + seed && row.fcnt == (uint16_t)(1000 + seed),
               "%s: frame fields lorawan %d mtype %d fport %d devAddr %08x fcnt %u", tag, row.lorawan, row.mtype, row.fport, row.devAddr, row.fcnt);
         CHECK(row.cr == cr && row.grid == c.grid && row.headers == headers && row.seqId == seq && row.len == (int)t.phy.size(),
               "%s: row cr %d grid %d headers %d seq %d len %d", tag, row.cr, row.grid, row.headers, row.seqId, row.len);

@@ -8,6 +8,7 @@
 #include "dect2/common/ring.h"
 #include "dect2/engine/mode_tuning.h"
 #include "dect2/lrfhss/lrfhss_tel.h"
+#include "dect2/engine/mode_synth.h"
 #include <functional>
 #include <memory>
 #include <string>
@@ -33,5 +34,8 @@ private:
 };
 
 ModeTuning lrfhssTuning();   // stdMode 905 (family 903)
+// Test signal: a LoRaWAN uplink sent as LR-FHSS every few seconds (four different frames in turn). SynthConfig: snrDb in 488 Hz (one symbol rate),
+// cfoHz the carrier offset; modeOpt[0] the code rate (0 1/3, 1 2/3, 2 1/2, 3 5/6), modeOpt[1] the channel width in kHz (0 = 137; 137, 336 or 1523).
+std::unique_ptr<ModeSynth> makeLrfhssSynth(const SynthConfig& cfg, double sampleRate);
 
 } // namespace dect2

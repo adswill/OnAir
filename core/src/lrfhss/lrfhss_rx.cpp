@@ -24,6 +24,7 @@
 #include <cstdio>
 #include <functional>
 #include <mutex>
+#include <random>
 #include <vector>
 
 namespace dect2 {
@@ -715,6 +716,54 @@ ModeTuning lrfhssTuning() {
     t.minSampleRate = 500000;
     t.tuneOffsetHz = 0;
     return t;
+}
+
+// ---------------------------------------------------------------- test signal
+namespace {
+class LrfhssSynth : public ModeSynth {
+public:
+    LrfhssSynth(const SynthConfig& s, double rate) : rate_(rate), rng_(11) {
+        lrfhss::Params p;
+        p.cr = std::clamp(s.modeOpt[0], 0, 3);
+        p.ocwKhz = s.modeOpt[1] > 0 ? s.modeOpt[1] : 137;
+        p.headers = 3;
+        const double sigma2 = 0.2 * 0.2 * rate / (lrfhss::kSymRate * std::pow(10.0, s.snrDb / 10.0));
+        noiseSigma_ = s.snrDb >= 99 ? 0.0 : std::sqrt(sigma2 / 2.0);
+        for (int k = 0; k < 4; k++) {
+            lorawan::Build b;
+            b.mtype = 2; b.devAddr = 0x26010100u + (uint32_t)k; b.fcnt = (uint16_t)(100 + k); b.fport = 1;
+            for (int i = 0; i < 10; i++) b.frm.push_back((uint8_t)(0x30 + k * 16 + i));
+            b.mic = 0xA5C30000u + (uint32_t)k;
+            const std::vector<uint8_t> phy = lorawan::build(b);
+            p.seqId = 17 + 41 * k;
+            const size_t n = (size_t)((lrfhss::packetSeconds(p, (int)phy.size()) + 0.8) * rate);
+            std::vector<std::complex<float>> buf(n, std::complex<float>(0, 0));
+            lrfhss::addPacket(buf, rate, 0.2 * rate, p, phy, s.cfoHz, 0.2f);
+            cycles_.push_back(std::move(buf));
+        }
+    }
+    double sampleRate() const override { return rate_; }
+    void generate(cf32* out, size_t n) override {
+        std::normal_distribution<float> g(0.f, 1.f);
+        for (size_t i = 0; i < n; i++) {
+            const auto& c = cycles_[cur_];
+            std::complex<float> v = c[pos_];
+            if (noiseSigma_ > 0) v += std::complex<float>(g(rng_), g(rng_)) * (float)noiseSigma_;
+            out[i] = cf32(v.real(), v.imag());
+            if (++pos_ >= c.size()) { pos_ = 0; cur_ = (cur_ + 1) % cycles_.size(); }
+        }
+    }
+private:
+    double rate_, noiseSigma_ = 0;
+    std::mt19937 rng_;
+    std::vector<std::vector<std::complex<float>>> cycles_;
+    size_t cur_ = 0, pos_ = 0;
+};
+} // namespace
+
+std::unique_ptr<ModeSynth> makeLrfhssSynth(const SynthConfig& cfg, double sampleRate) {
+    if (sampleRate < 500000) return nullptr;
+    return std::make_unique<LrfhssSynth>(cfg, sampleRate);
 }
 
 } // namespace dect2
