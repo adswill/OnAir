@@ -34,11 +34,13 @@ int main() {
     });
     // off-centre: a wide input with the carrier 3 MHz from the middle, plus the radio's clock 80 ppm off
     for (double off : {-3e6, 3e6}) jobs.add([off] {
-        dvbs::DvbsSignalConfig c = nipSignalConfig(GseKind::Lite, 10e6, kQef + 4.0);
+        // 16 dB: the search for the carrier in a 10 MHz wide input needs the carrier to stand out of the noise of the whole span (the spectrum plateau is Es/N0 less 7 dB)
+        dvbs::DvbsSignalConfig c = nipSignalConfig(GseKind::Lite, 10e6, 16.0);
         const NipRun r = runNip(c, GseKind::Lite, AlcParams(), AlcParams(), true, 3.5, [&](std::vector<cf32>& x) { impair::shift(x, off, 10e6); x = impair::clock(x, 80); });
         char w[64]; snprintf(w, sizeof w, "off-centre %+.0f MHz, clock +80 ppm", off / 1e6);
         report(w, r);
         CHECK(r.exact(), "%s: %d of %d files, docs %d", w, r.filesOk, r.filesTotal, r.docs);
+        CHECK(std::fabs(r.tel.cfoHz - off * (1 + 80e-6)) < 20e3, "%s: carrier reported at %+.1f kHz", w, r.tel.cfoHz / 1e3);
     });
     // symbol clock (the uplink's) and sample clock errors
     for (double ppm : {-100.0, 100.0}) jobs.add([ppm] {
