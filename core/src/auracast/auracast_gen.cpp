@@ -2,11 +2,14 @@
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
 #include "dect2/auracast/auracast_gen.h"
+#include "dect2/auracast/auracast_big.h"
+#include "dect2/auracast/auracast_isoal.h"
 #include "dect2/ble/ble_proto.h"
 #include "dect2/dsp/gen_util.h"
 #include "dect2/common/mathconst.h"
 #include <algorithm>
 #include <cmath>
+#include <functional>
 
 namespace dect2 {
 namespace auracast {
@@ -55,15 +58,45 @@ std::vector<uint8_t> makeAuxAdv(const GenConfig& c) {
     e.data = adAnnouncement(c.broadcastId, c.publicAnn, c.features, c.name);
     return buildExt(e);
 }
-std::vector<uint8_t> makeAuxSync(const GenConfig& c) {
+namespace {
+double clockScale(const GenConfig& c) { return 1.0 / (1.0 + c.clockPpm * 1e-6); }
+double anchorSec(const GenConfig& c, uint64_t e) { return c.big.startSec + (double)(e - c.big.firstEvent) * c.big.info.isoIntervalUs() * 1e-6 * clockScale(c); }
+std::vector<uint8_t> auxSyncWith(const GenConfig& c, const std::vector<uint8_t>& bigBytes);
+}
+
+std::vector<uint8_t> testSdu(int bis, uint64_t idx, const GenConfig& c) {
+    const int j = c.big.sduJitter;
+    const size_t len = (size_t)(c.big.sduLen + (int)((idx * 5 + (uint64_t)bis) % (uint64_t)(j + 1)));
+    std::vector<uint8_t> v(len);
+    for (size_t i = 0; i < len; i++) v[i] = (uint8_t)(idx * 31 + (uint64_t)bis * 7 + i * 13 + (i >> 3));
+    return v;
+}
+
+BigInfo bigInfoAt(const GenConfig& c, double tSec) {
+    BigInfo b = c.big.info;
+    uint64_t e = c.big.firstEvent;
+    while (anchorSec(c, e) < tSec + 0.003) e++;
+    const double offUs = (anchorSec(c, e) - tSec) * 1e6;
+    b.offsetUnits300 = c.big.force300 || offUs >= 491460;
+    const double u = b.offsetUnits300 ? 300.0 : 30.0;
+    b.offset = (int)std::floor(offUs / u);
+    b.payloadCount = e * (uint64_t)b.bn;
+    return b;
+}
+
+std::vector<uint8_t> makeAuxSync(const GenConfig& c) { return auxSyncWith(c, c.bigInfo); }
+
+namespace {
+std::vector<uint8_t> auxSyncWith(const GenConfig& c, const std::vector<uint8_t>& bigBytes) {
     ExtPdu e;
     e.advMode = 0;
     e.txPower = 0;
-    std::vector<uint8_t> big = c.bigInfo;
+    std::vector<uint8_t> big = bigBytes;
     if (big.empty()) { big.resize(kBigInfoPlain); for (size_t i = 0; i < big.size(); i++) big[i] = (uint8_t)(i * 7 + 3); }
     e.acad = adStruct(kAdBigInfo, big);
     e.data = adBase(c.base.subgroups.empty() ? defaultBase() : c.base);
     return buildExt(e);
+}
 }
 
 namespace {
@@ -99,16 +132,63 @@ void burst(std::vector<cf32>& out, size_t start, const std::vector<uint8_t>& bit
 }
 }
 
+namespace {
+// Payload number q of BIS n
+BisPayload bisPayload(const GenConfig& c, int n, uint64_t q) {
+    const BigInfo& b = c.big.info;
+    const int m = std::max(1, (int)std::llround(b.isoIntervalUs() / std::max(1, b.sduInterval)));    // SDUs per ISO interval
+    std::vector<BisPayload> pl;
+    if (!b.framed) {
+        const int f = std::max(1, b.bn / m);
+        isoalFragment(testSdu(n, q / (uint64_t)f, c), b.maxPdu, f, pl);
+        return pl[(size_t)(q % (uint64_t)f)];
+    }
+    const uint64_t ev = q / (uint64_t)b.bn;
+    std::vector<std::vector<uint8_t>> sdus; std::vector<uint32_t> tofs;
+    for (int i = 0; i < m; i++) { sdus.push_back(testSdu(n, ev * (uint64_t)m + (uint64_t)i, c)); tofs.push_back((uint32_t)(i * b.sduInterval)); }
+    isoalSegment(sdus, tofs, b.maxPdu, b.bn, pl);
+    return pl[(size_t)(q % (uint64_t)b.bn)];
+}
+void bigEvents(std::vector<cf32>& out, const GenConfig& c, const std::function<void(size_t, const std::vector<uint8_t>&, double)>& put) {
+    const BigInfo& b = c.big.info;
+    std::vector<int> chans;
+    const double sc = clockScale(c);
+    for (uint64_t e = c.big.firstEvent;; e++) {
+        const double ta = anchorSec(c, e);
+        if (ta > c.seconds - 0.012) break;
+        for (int n = 1; n <= b.numBis; n++) {
+            const uint32_t aa = bisAccessAddress(b.seedAa, n);
+            if (!csa2Subevents(channelIdentifier(aa), b.chMap, (uint16_t)(e & 0xFFFF), b.nse, chans)) return;
+            for (int s = 1; s <= b.nse; s++) {
+                if (c.big.dropPct && (uint32_t)((e * 2654435761u + (uint64_t)n * 40503u + (uint64_t)s * 977u) >> 5) % 100u < (uint32_t)c.big.dropPct) continue;
+                const int g = (s - 1) / b.bn, j = (s - 1) % b.bn;
+                const uint64_t src = g < b.irc ? e : e + (uint64_t)b.pto * (uint64_t)(g - b.irc + 1);
+                const BisPayload p = bisPayload(c, n, src * (uint64_t)b.bn + (uint64_t)j);
+                std::vector<uint8_t> pdu = {(uint8_t)p.llid, (uint8_t)p.data.size()};
+                pdu.insert(pdu.end(), p.data.begin(), p.data.end());
+                const int ch = chans[(size_t)(s - 1)];
+                const double t = ta + ((n - 1) * (double)b.bisSpacing + (s - 1) * (double)b.subInterval) * 1e-6 * sc;
+                put((size_t)std::llround(t * c.rate), airBits(pdu, aa, (uint32_t)b.baseCrcInit << 8 | (uint32_t)n, ch), ble::channelMhz(ch) * 1e6 - c.centerHz + c.cfoHz);
+            }
+        }
+    }
+    (void)out;
+}
+}
+
 std::vector<cf32> makeCapture(const GenConfig& c) {
     std::vector<cf32> out((size_t)std::llround(c.seconds * c.rate), cf32(0, 0));
     const auto advBits = airBits(makeAuxAdv(c), ble::kAdvAccess, ble::kAdvCrcInit, c.advChannel);
-    const auto syncBits = airBits(makeAuxSync(c), c.syncAa, c.syncCrcInit, c.syncChannel);
+    const auto syncBits0 = airBits(makeAuxSync(c), c.syncAa, c.syncCrcInit, c.syncChannel);
     const double offA = ble::channelMhz(c.advChannel) * 1e6 - c.centerHz + c.cfoHz;
     const double offS = ble::channelMhz(c.syncChannel) * 1e6 - c.centerHz + c.cfoHz;
     for (double t = 0.002; t < c.seconds - 0.012; t += c.intervalSec) {
         burst(out, (size_t)(t * c.rate), advBits, c.rate, offA, c.clockPpm, c.amp);
+        const auto syncBits = c.big.on ? airBits(auxSyncWith(c, buildBigInfo(bigInfoAt(c, t + 0.006))), c.syncAa, c.syncCrcInit, c.syncChannel) : syncBits0;
         burst(out, (size_t)((t + 0.006) * c.rate), syncBits, c.rate, offS, c.clockPpm, c.amp);
     }
+    if (c.big.on)
+        bigEvents(out, c, [&](size_t at, const std::vector<uint8_t>& bits, double off) { burst(out, at, bits, c.rate, off, c.clockPpm, c.amp); });
     if (c.snrDb < 99) {
         const double nb = c.amp * c.amp / std::pow(10.0, c.snrDb / 10);
         genutil::NoiseSource ns(c.seed);

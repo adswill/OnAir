@@ -5,18 +5,23 @@
 //
 // A capture of 8 Msps or more is channelised: every BLE channel (2 MHz apart) whose centre lies inside the window is mixed down, filtered,
 // FM-demodulated (LE 1M PHY, GFSK, 1 Msym/s) and searched for the access addresses in use: the advertising address 0x8E89BED6 at first, and
-// the periodic advertising train's address of each announcement as soon as its SyncInfo has been read. No hop timing is followed: the
-// periodic packets are found on whichever channel of the window they arrive, and the RF channel index of the channel they were found on is
+// the periodic advertising train's address of each announcement as soon as its SyncInfo has been read. The announcement and periodic packets need no hop timing: they
+// are found on whichever channel of the window they arrive, and the RF channel index of the channel they were found on is
 // the whitening index. Packets that pass the CRC-24 are decoded (auracast.h).
 //
 // Shown: broadcast ID, name, public or encrypted, program info, language, codec settings, number of BIS, presentation delay, SyncInfo and the
-// BIGInfo bytes with its encrypted flag, RSSI. BIS audio is NOT received: following a BIG needs its channel selection and subevent timing
-// (Core spec vol 6 part B), which this core does not implement, so audioStatus() says so in plain words. Encrypted broadcasts show
-// their metadata only; nothing is ever decrypted.
+// BIGInfo bytes with its encrypted flag, RSSI.
+//
+// The BIG is followed from its BIGInfo: every BIS PDU is predicted from the BIG anchor, the BIS access address, channel selection #2 and the
+// subevent layout, demodulated from the window (only channels inside the capture can be heard), CRC-checked and de-duplicated by payload
+// counter (repeated and pre-transmitted copies), and the ISOAL gives back the SDUs (takeSdus). The SDUs are the LC3 frames (or whatever the
+// BIG carries); this core does not decode them, so audioStatus() says so in plain words. Encrypted broadcasts show their metadata only;
+// their BIS PDUs are counted and nothing is ever decrypted.
 //
 // Written to the engine's contract: configure() once, feed() from the analysis thread (never blocks), the getters from the interface thread.
 #pragma once
 #include "dect2/auracast/auracast.h"
+#include "dect2/auracast/auracast_isoal.h"
 #include "dect2/common/ring.h"
 #include <cstddef>
 #include <cstdint>
@@ -41,8 +46,22 @@ struct AuracastBroadcast {
     int channel = -1;                      // RF channel index the announcement was heard on
     double firstSec = 0, lastSec = 0;
     int announcements = 0, periodics = 0;  // packets decoded
-    bool audioReceived = false;            // always false in this core
+    int bigPhy = -1;                       // from the BIGInfo: 0 LE 1M (followed), 1 LE 2M, 2 LE Coded (not followed)
+    bool bigLocked = false;                // the BIS timing is locked and PDUs are being received
+    uint64_t bisPdus = 0, bisSdus = 0, bisLostSdus = 0;
+    uint64_t bisSlotsHeard = 0, bisSlotsOutOfWindow = 0;   // subevents the receiver tried, and those whose channel is outside the capture
+    bool audioReceived = false;            // always false in this core (the SDUs are not decoded)
     std::string audioStatus;               // "audio not received (...)"
+};
+
+// One SDU of a BIS (an LC3 frame, or a group of frames, as the BIG carries it)
+struct AuracastSdu {
+    int broadcast = -1;                    // index into broadcasts()
+    int bis = 0;                           // BIS number 1..31
+    uint64_t index = 0, counter = 0;       // unframed: SDU number; framed: number from the first SDU seen. counter: payload counter of its first PDU
+    int timeOffsetUs = -1;                 // framed BIGs only
+    double timeSec = 0;                    // capture time when it was completed
+    std::vector<uint8_t> data;
 };
 
 class AuracastReceiver {
@@ -55,6 +74,7 @@ public:
     void clearResults();
     void feed(const cf32* x, size_t n);
     std::vector<AuracastBroadcast> broadcasts() const;     // a copy, newest information
+    std::vector<AuracastSdu> takeSdus();                   // the SDUs completed since the last call, oldest first
     uint64_t packetsGood() const;                          // extended PDUs that passed the CRC
     int channelsInWindow() const;
 private:

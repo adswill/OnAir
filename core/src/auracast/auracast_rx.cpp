@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
 #include "dect2/auracast/auracast_rx.h"
+#include "dect2/auracast/auracast_big.h"
 #include "dect2/ble/ble_proto.h"
 #include "dect2/common/bits.h"
 #include "dect2/common/mathconst.h"
@@ -20,6 +21,8 @@ constexpr int kSps = 4, kMean = 160, kBlock = 1024;
 constexpr int kMaxBytes = ble::kMaxPdu + 3;
 constexpr int kNeed = (kMaxBytes * 8 + 2) * kSps + 8;
 constexpr int kHist = 40 * kSps + 16;
+constexpr int kStartOff = 158;                   // preamble start to the sample read for the last access address bit (8 + 31 bits at kSps, plus half a bit)
+constexpr int kLostEvents = 150;                 // BIG events without a good PDU before the timing lock is dropped
 
 struct SyncAddr { uint32_t aa, crc; int bc; };   // bc: index into the broadcast table (-1 for the advertising address)
 
@@ -52,6 +55,20 @@ struct AuracastReceiver::Impl {
     };
     std::vector<Chan> chans;
 
+    // ---- BIG following
+    struct Slot { double t; int bis, se, ch; uint64_t counter; };
+    struct BisState { auracast::IsoalReassembler iso; };
+    struct Big {
+        int bc = -1; auracast::BigInfo bi;
+        bool locked = false, built = false, gotAny = false, gotTiming = false;
+        double a0 = 0, period = 0, nominal = 0; uint64_t eRef = 0, ev = 0;
+        std::vector<Slot> slots; size_t pos = 0; int missRun = 0;
+        std::vector<BisState> bis;
+    };
+    std::vector<Big> bigs;
+    std::vector<AuracastSdu> sdus;
+    int64_t holdFrom = INT64_MAX;
+
     Impl() { aas.push_back({ble::kAdvAccess, ble::kAdvCrcInit, -1}); }
 
     void init() {
@@ -82,6 +99,8 @@ struct AuracastReceiver::Impl {
             chans.push_back(std::move(c));
         }
         nIn = 0;
+        bigs.clear(); holdFrom = INT64_MAX;
+        for (auto& b : table) b.bigLocked = false;
     }
 
     void feedBlock(const cf32* x, int k) {
@@ -117,6 +136,7 @@ struct AuracastReceiver::Impl {
         }
         nIn = end;
         sec = rate > 0 ? nIn / rate : 0;
+        if (!bigs.empty()) runBigs();
     }
 
     void demod(Chan& c, const std::vector<std::complex<float>>& y) {
@@ -148,7 +168,7 @@ struct AuracastReceiver::Impl {
             if (cd.at < c.doneUntil) continue;
             decode(c, cd);
         }
-        const int64_t keepFrom = (c.cands.empty() ? end : c.cands.front().at) - kHist;
+        const int64_t keepFrom = std::min((c.cands.empty() ? end : c.cands.front().at) - kHist, holdFrom);
         if (keepFrom - c.base > 65536) {
             const size_t drop = (size_t)(keepFrom - c.base);
             c.fb.erase(c.fb.begin(), c.fb.begin() + (ptrdiff_t)drop);
@@ -199,10 +219,10 @@ struct AuracastReceiver::Impl {
         if (!auracast::parseExt(pdu.data(), (size_t)total - 3, e)) return;
         std::lock_guard<std::mutex> lk(mu);
         good++;
-        handle(c, sa, e, rssi);
+        handle(c, sa, e, rssi, best - kStartOff);
     }
 
-    void handle(Chan& c, const SyncAddr& sa, const auracast::ExtPdu& e, float rssi) {
+    void handle(Chan& c, const SyncAddr& sa, const auracast::ExtPdu& e, float rssi, int64_t pktStart) {
         int bc = sa.bc;
         auracast::Announce an;
         auracast::parseAnnounce(e.data, an);
@@ -242,9 +262,177 @@ struct AuracastReceiver::Impl {
                     if (!s.language.empty()) b.language = s.language;
                 }
             }
-            if (an.hasBig) { b.hasBig = true; b.bigEncrypted = an.bigEncrypted; b.bigInfo = an.bigInfo; }
+            if (an.hasBig) {
+                b.hasBig = true; b.bigEncrypted = an.bigEncrypted; b.bigInfo = an.bigInfo;
+                auracast::BigInfo bi;
+                if (auracast::parseBigInfo(an.bigInfo.data(), an.bigInfo.size(), bi)) { b.bigPhy = bi.phy; seedBig(bc, bi, pktStart); }
+            }
         }
-        b.audioStatus = b.encrypted || b.bigEncrypted ? "audio not received (encrypted broadcast: metadata only)" : "audio not received (following the broadcast's audio streams is not built in)";
+        refreshStatus(b);
+    }
+
+    static void refreshStatus(AuracastBroadcast& b) {
+        if (b.encrypted || b.bigEncrypted) b.audioStatus = "audio not received (encrypted broadcast: metadata only)";
+        else if (b.bigLocked) b.audioStatus = "audio not received (the audio streams are received; the LC3 decoder is not installed)";
+        else if (b.hasBig && b.bigPhy == 1) b.audioStatus = "audio not received (the audio streams use the 2 Mbit/s radio mode, which is not built in)";
+        else if (b.hasBig && b.bigPhy == 2) b.audioStatus = "audio not received (the audio streams use the long-range radio mode, which is not built in)";
+        else if (b.hasBig) b.audioStatus = "audio not received (looking for the broadcast's audio streams)";
+        else b.audioStatus = "audio not received (no audio stream information yet)";
+    }
+
+    // ---- the BIG follower
+    static bool bigValid(const auracast::BigInfo& b) {
+        if (b.numBis < 1 || b.numBis > 31 || b.nse < 1 || b.nse > 31 || b.bn < 1 || b.bn > 7 || b.nse % b.bn) return false;
+        if (b.irc < 1 || b.irc > b.nse / b.bn || b.pto > 15 || b.maxPdu < 1 || b.isoIntervalUnits < 4 || b.isoIntervalUnits > 3200) return false;
+        if (b.subInterval < 400 || b.bisSpacing < 400 || b.phy != 0 || dect2::bits::popcount((uint64_t)(b.chMap & ((1ull << 37) - 1))) < 2) return false;
+        const double span = (b.numBis - 1.0) * b.bisSpacing + (b.nse - 1.0) * b.subInterval;
+        return span + 400 <= b.isoIntervalUs();
+    }
+
+    int64_t headEnd() const { return chans.empty() ? 0 : chans[0].base + (int64_t)chans[0].fb.size(); }
+
+    // A BIGInfo heard in the periodic packet that started at pktStart (output samples): the BIG anchor lies offset .. offset + one unit after it
+    void seedBig(int bc, const auracast::BigInfo& bi, int64_t pktStart) {
+        if (!bigValid(bi)) return;
+        Big* bg = nullptr;
+        for (Big& b : bigs) if (b.bc == bc) bg = &b;
+        if (!bg) { bigs.emplace_back(); bg = &bigs.back(); bg->bc = bc; }
+        if (bg->locked) return;
+        const double unit = bi.offsetUnits300 ? 300.0 : 30.0;
+        bg->bi = bi;
+        bg->nominal = bi.isoIntervalUs() * 4.0; bg->period = bg->nominal;
+        bg->a0 = (double)pktStart + (bi.offsetUs() + unit / 2) * 4.0;
+        bg->eRef = bi.payloadCount / (uint64_t)bi.bn;
+        if (bg->bis.size() != (size_t)bi.numBis) {
+            bg->bis.assign((size_t)bi.numBis, BisState());
+            const int m = std::max(1, (int)std::llround(bi.isoIntervalUs() / std::max(1, bi.sduInterval)));
+            for (BisState& s : bg->bis) s.iso.configure(bi.framed, std::max(1, bi.bn / m));
+        }
+        if (!bg->built && bg->pos == 0 && bg->ev == 0) {   // first time: the first event not yet over
+            const double minT = (double)headEnd() - 8000;
+            const double k = std::ceil((minT - bg->a0) / bg->period);
+            bg->ev = bg->eRef + (k > 0 ? (uint64_t)k : 0);
+        }
+    }
+
+    void buildEvent(Big& bg) {
+        const auracast::BigInfo& b = bg.bi;
+        bg.slots.clear();
+        std::vector<int> chs;
+        for (int n = 1; n <= b.numBis; n++) {
+            if (!auracast::csa2Subevents(auracast::channelIdentifier(auracast::bisAccessAddress(b.seedAa, n)), b.chMap, (uint16_t)(bg.ev & 0xFFFF), b.nse, chs)) continue;
+            for (int s = 1; s <= b.nse; s++) {
+                const int g = (s - 1) / b.bn, j = (s - 1) % b.bn;
+                const uint64_t src = g < b.irc ? bg.ev : bg.ev + (uint64_t)b.pto * (uint64_t)(g - b.irc + 1);
+                bg.slots.push_back({((n - 1) * (double)b.bisSpacing + (s - 1) * (double)b.subInterval) * 4.0, n, s, chs[(size_t)(s - 1)], src * (uint64_t)b.bn + (uint64_t)j});
+            }
+        }
+        std::stable_sort(bg.slots.begin(), bg.slots.end(), [](const Slot& a, const Slot& c) { return a.t < c.t; });
+        bg.pos = 0; bg.built = true; bg.gotAny = false; bg.gotTiming = false;
+    }
+
+    struct BisRx { int64_t startObs = 0; uint8_t llid = 0; std::vector<uint8_t> data; };
+    // Looks for access address aa within +-W samples of pCentre (the sample of its last bit), reads the PDU and checks the CRC
+    bool bisScan(Chan& c, uint32_t aa, uint32_t crcInit, int maxLen, int64_t pCentre, int W, BisRx& r) {
+        auto at = [&](int64_t k) { return c.fb[(size_t)(k - c.base)]; };
+        int64_t best = -1; double bestEye = 120e3, m1b = 0, m0b = 0;
+        for (int64_t p = pCentre - W; p <= pCentre + W; p++) {
+            double m1 = 0, m0 = 0; int n1 = 0, n0 = 0;
+            for (int k = 0; k < 32; k++) { const float v = at(p - (31 - k) * kSps); if (aa >> k & 1) { m1 += v; n1++; } else { m0 += v; n0++; } }
+            if (!n1 || !n0) return false;
+            m1 /= n1; m0 /= n0;
+            if (m1 - m0 <= bestEye) continue;
+            const double thr = (m1 + m0) / 2;
+            int bad = 0;
+            for (int k = 0; k < 32; k++) if ((at(p - (31 - k) * kSps) > thr) != (bool)(aa >> k & 1)) bad++;
+            if (bad > 1) continue;
+            bestEye = m1 - m0; best = p; m1b = m1; m0b = m0;
+        }
+        if (best < 0) return false;
+        const double thr = (m1b + m0b) / 2;
+        auto byteAt = [&](int i) { int v = 0; for (int b = 0; b < 8; b++) if (at(best + (int64_t)(i * 8 + b + 1) * kSps) > thr) v |= 1 << b; return v; };
+        uint8_t hdr[2] = {(uint8_t)byteAt(0), (uint8_t)byteAt(1)};
+        ble::whiten(hdr, 2, curCh);
+        const int len = hdr[1];
+        if (len > maxLen) return false;
+        const int total = 2 + len + 3;
+        std::vector<uint8_t> pdu((size_t)total);
+        for (int i = 0; i < total; i++) pdu[(size_t)i] = (uint8_t)byteAt(i);
+        ble::whiten(pdu.data(), pdu.size(), curCh);
+        const uint32_t crc = (uint32_t)pdu[(size_t)total - 3] | (uint32_t)pdu[(size_t)total - 2] << 8 | (uint32_t)pdu[(size_t)total - 1] << 16;
+        if (ble::crc24(pdu.data(), (size_t)total - 3, crcInit) != crc) return false;
+        r.startObs = best - kStartOff; r.llid = pdu[0] & 3;
+        r.data.assign(pdu.begin() + 2, pdu.end() - 3);
+        return true;
+    }
+    int curCh = 0;
+
+    double anchorOf(const Big& bg, uint64_t e) const { return bg.a0 + ((double)e - (double)bg.eRef) * bg.period; }
+
+    void runBigs() {
+        std::lock_guard<std::mutex> lk(mu);
+        holdFrom = INT64_MAX;
+        const int64_t end = headEnd();
+        for (Big& bg : bigs) {
+            AuracastBroadcast& tb = table[(size_t)bg.bc];
+            const auracast::BigInfo& b = bg.bi;
+            const int maxLen = b.maxPdu + (b.encrypted ? 4 : 0);
+            const int need = ((2 + maxLen + 3) * 8 + 2) * kSps;
+            const double unit = b.offsetUnits300 ? 300.0 : 30.0;
+            for (int guard = 0; guard < 20000; guard++) {
+                if (bg.bis.empty()) break;
+                if (!bg.built) buildEvent(bg);
+                if (bg.pos >= bg.slots.size()) { finishEvent(bg, tb); continue; }
+                const Slot& s = bg.slots[bg.pos];
+                const double t = anchorOf(bg, bg.ev) + s.t * (bg.period / bg.nominal);
+                const int W = bg.locked ? 24 + 24 * std::min(bg.missRun, 8) : (int)(unit * 2) + 40;
+                const int64_t pc = (int64_t)std::llround(t) + kStartOff;
+                if (end < pc + W + need) { holdFrom = std::min(holdFrom, (int64_t)t - W - 400); break; }
+                bg.pos++;
+                Chan* ch = nullptr;
+                for (Chan& c : chans) if (c.idx == s.ch) ch = &c;
+                if (!ch) { tb.bisSlotsOutOfWindow++; continue; }
+                if (pc - W - 31 * kSps < ch->base) continue;       // the samples are gone
+                tb.bisSlotsHeard++;
+                BisRx r; curCh = s.ch;
+                const uint32_t aa = auracast::bisAccessAddress(b.seedAa, s.bis);
+                if (!bisScan(*ch, aa, (uint32_t)b.baseCrcInit << 8 | (uint32_t)s.bis, maxLen, pc, W, r) || r.llid == 3) continue;
+                bg.gotAny = true; tb.bisPdus++;
+                if (!bg.gotTiming) {                                  // timing from the first PDU of the event
+                    bg.gotTiming = true;
+                    const double aObs = (double)r.startObs - s.t * (bg.period / bg.nominal);
+                    if (!bg.locked) { bg.a0 = aObs; bg.eRef = bg.ev; bg.locked = true; bg.missRun = 0; tb.bigLocked = true; refreshStatus(tb); }
+                    else {
+                        const double apred = anchorOf(bg, bg.ev), err = aObs - apred;
+                        const double n = (double)bg.ev - (double)bg.eRef;
+                        if (n > 0) bg.period += 0.2 * err / n;
+                        bg.a0 = apred + 0.7 * err; bg.eRef = bg.ev;
+                    }
+                }
+                if (b.encrypted) continue;
+                BisState& bs = bg.bis[(size_t)s.bis - 1];
+                if (!bs.iso.started()) bs.iso.start(bg.ev * (uint64_t)b.bn);
+                bs.iso.push(s.counter, r.llid, r.data.data(), r.data.size());
+            }
+        }
+    }
+
+    void finishEvent(Big& bg, AuracastBroadcast& tb) {
+        const auracast::BigInfo& b = bg.bi;
+        bg.missRun = bg.gotAny ? 0 : bg.missRun + 1;
+        if (bg.locked && bg.missRun > kLostEvents) { bg.locked = false; tb.bigLocked = false; refreshStatus(tb); }
+        for (size_t i = 0; i < bg.bis.size(); i++) {
+            std::vector<auracast::IsoSdu> out;
+            if (!bg.bis[i].iso.started()) continue;
+            tb.bisLostSdus += (uint64_t)bg.bis[i].iso.finalize((bg.ev + 1) * (uint64_t)b.bn, out);
+            for (auracast::IsoSdu& u : out) {
+                AuracastSdu x; x.broadcast = bg.bc; x.bis = (int)i + 1; x.index = u.index; x.counter = u.counter; x.timeOffsetUs = u.timeOffsetUs;
+                x.timeSec = sec; x.data = std::move(u.data);
+                sdus.push_back(std::move(x)); tb.bisSdus++;
+            }
+        }
+        if (sdus.size() > 8192) sdus.erase(sdus.begin(), sdus.begin() + (ptrdiff_t)(sdus.size() - 8192));
+        bg.ev++; bg.built = false;
     }
 };
 
@@ -258,7 +446,8 @@ void AuracastReceiver::reset() {
     for (auto& b : p_->table) if (b.hasSync) p_->aas.push_back({b.sync.aa, b.sync.crcInit, (int)(&b - p_->table.data())});
     p_->init();
 }
-void AuracastReceiver::clearResults() { std::lock_guard<std::mutex> lk(p_->mu); p_->table.clear(); p_->aas.resize(1); p_->good = 0; }
+void AuracastReceiver::clearResults() { std::lock_guard<std::mutex> lk(p_->mu); p_->table.clear(); p_->bigs.clear(); p_->sdus.clear(); p_->aas.resize(1); p_->good = 0; }
+std::vector<AuracastSdu> AuracastReceiver::takeSdus() { std::lock_guard<std::mutex> lk(p_->mu); std::vector<AuracastSdu> v; v.swap(p_->sdus); return v; }
 void AuracastReceiver::feed(const cf32* x, size_t n) {
     if (p_->chans.empty()) return;
     while (n > 0) { const int k = (int)std::min<size_t>(n, kBlock); p_->feedBlock(x, k); x += k; n -= (size_t)k; }

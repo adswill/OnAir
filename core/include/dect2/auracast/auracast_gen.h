@@ -14,6 +14,16 @@
 namespace dect2 {
 namespace auracast {
 
+// A full BIG on top of the announcement: BIS PDUs of every BIS on the channels CSA #2 picks, timed from the BIGInfo's anchor, with SDUs from testSdu().
+struct BigGen {
+    bool on = false;
+    BigInfo info;                       // numBis, nse, bn, subInterval, pto, bisSpacing, irc, maxPdu, isoIntervalUnits, seedAa, baseCrcInit, chMap (37 bits), framed, sduInterval (us), maxSdu, phy = 0 (LE 1M)
+    uint64_t firstEvent = 100;          // bigEventCounter of the first event; bisPayloadCounter = event x BN
+    double startSec = 0.0125;           // anchor of that first event
+    int sduLen = 50, sduJitter = 0;     // SDU length: sduLen + (index x 5 + bis) % (sduJitter + 1)
+    bool force300 = false;              // always describe the offset in 300 us units (the receiver must search the unit)
+    int dropPct = 0;                    // percent of BIS PDUs not sent (fixed pattern), to test the repeated transmissions
+};
 struct GenConfig {
     double rate = 8e6, centerHz = 2426e6, seconds = 1.0;
     double snrDb = 30;                 // carrier to noise in 1 MHz; >= 99: none
@@ -28,8 +38,13 @@ struct GenConfig {
     int sid = 3, did = 0x123;
     uint32_t syncAa = 0x50655F2A, syncCrcInit = 0x1234AB;
     Base base;                          // filled by defaultBase() when subgroups is empty
-    std::vector<uint8_t> bigInfo;       // the BIGInfo bytes (kBigInfoPlain / kBigInfoEncrypted long); default: 33 test bytes
+    std::vector<uint8_t> bigInfo;       // the BIGInfo bytes (kBigInfoPlain / kBigInfoEncrypted long); default: 33 test bytes (ignored when big.on)
+    BigGen big;
 };
+// The SDU number idx of BIS n (deterministic: the loopback test compares the received SDUs with it)
+std::vector<uint8_t> testSdu(int bis, uint64_t idx, const GenConfig& c);
+// The BIGInfo carried by a periodic packet that starts at tSec (offset to the next anchor, payload counter of that event)
+BigInfo bigInfoAt(const GenConfig& c, double tSec);
 Base defaultBase();
 std::vector<uint8_t> airBits(const std::vector<uint8_t>& pdu, uint32_t aa, uint32_t crcInit, int channel);   // preamble, AA, whitened PDU + CRC (LSB first)
 // The two PDUs the generator sends (for byte-exact checks)
