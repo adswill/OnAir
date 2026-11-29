@@ -5,10 +5,12 @@
 // ATSC 1.0 receiver: one decodes the samples, one passes the transport stream on.
 #pragma once
 #include "atsc3_sync.h"
+#include "dect2/tv/ts.h"
 #include <atomic>
 #include <condition_variable>
 #include <deque>
 #include <functional>
+#include <map>
 #include <memory>
 #include <mutex>
 #include <thread>
@@ -38,6 +40,11 @@ struct Atsc3Telemetry {
     uint64_t plpMask = ~0ull;            // the PLPs being decoded (bit i: PLP i); all bits: every PLP (Atsc3Receiver::plpDecodeMask())
     long plpsLeftOut = 0;                // PLPs left out of frames so far (one per PLP and frame)
     double load = 0;                     // decoding time / signal time over the last seconds (1 = just keeping up)
+    // the programme guide (ESG) per SLT service id, refreshed every few seconds; null until a guide service has sent programmes
+    std::shared_ptr<const std::map<int, std::vector<EpgEvent>>> guide;
+    size_t guideFragments = 0;           // Service, Content and Schedule fragments of the guide held so far (it is complete when this stops growing)
+    bool guideComplete = false;          // every fragment the guide's delivery descriptor (SGDD) lists has arrived, and `guide` holds them
+    int bsid = 0;                        // the broadcast stream id of the SLT, 0 until it has arrived
 };
 
 class Atsc3Rx {
@@ -55,6 +62,9 @@ public:
     static constexpr double kQueueSeconds = 6.0;
     void setPacketCallback(std::function<void(const uint8_t*, size_t, double)> f) { cb_ = std::move(f); }
     void selectService(int serviceId);                  // -1: the first video service that appears
+    // Guide only (a channel scan): no service is selected or played; only the PLPs of the signalling and of the guide are decoded, once
+    // they are known. Call before the first samples.
+    void setGuideOnly(bool on) { guideOnly_ = on; }
     void setDecodeAllPlps(bool on);                     // decode every PLP, not only those of the chosen service and the signalling
     bool telemetry(Atsc3Telemetry& t, uint64_t lastSeq);
     void stop();
@@ -78,7 +88,7 @@ private:
     std::unique_ptr<atsc3::Atsc3Sync> sync_;
     std::function<void(const uint8_t*, size_t, double)> cb_;
     std::atomic<int> want_{-1};
-    std::atomic<bool> allPlps_{false};
+    std::atomic<bool> allPlps_{false}, guideOnly_{false};
     std::atomic<long> dropped_{0}, tsBytes_{0};
     std::atomic<double> droppedSec_{0};
     std::atomic<double> busySec_{0}, signalSec_{0};

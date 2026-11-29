@@ -39,7 +39,8 @@ void Atsc3Rx::start() {
     sync_.reset(new Atsc3Sync(rate_, rx_.get()));
     sync_->setThreads(std::max(2, std::min(4, (int)std::thread::hardware_concurrency() / 2)));
     if (allPlps_) rx_->setDecodeAllPlps(true);
-    if (want_ >= 0) rx_->selectService(want_); else rx_->setAutoSelect(true);
+    if (guideOnly_) rx_->setGuideOnly(true);
+    else if (want_ >= 0) rx_->selectService(want_); else rx_->setAutoSelect(true);
     stop_ = false;
     queued_ = 0;
     lost_ = 0;
@@ -106,7 +107,7 @@ void Atsc3Rx::setDecodeAllPlps(bool on) {
 }
 
 void Atsc3Rx::autoSelect() {
-    if (!rx_ || rx_->selectedService() >= 0) return;
+    if (!rx_ || guideOnly_ || rx_->selectedService() >= 0) return;
     for (auto& s : rx_->services()) {
         if (s.category == 1 && !s.hidden && (s.slsProtocol == 1 || s.slsProtocol == 2)) { rx_->selectServiceIfNone(s.serviceId); return; }
     }
@@ -114,7 +115,9 @@ void Atsc3Rx::autoSelect() {
 
 void Atsc3Rx::worker() {
     DenormalsOff ftz;   // x86: no microcode assists on denormal values (nothing elsewhere)
-    double lastTel = 0;
+    double lastTel = 0, lastGuide = 0;
+    size_t guideFragments = 0;
+    std::shared_ptr<const std::map<int, std::vector<EpgEvent>>> guide;
     while (!stop_) {
         std::vector<cf32> blk;
         bool have = false;
@@ -167,6 +170,20 @@ void Atsc3Rx::worker() {
             t.selected = rx_->selectedService();
             t.serviceReady = rx_->serviceReady();
             t.frame = rx_->frameInfo();
+            {   // joining the guide's fragments costs more than the rest of the telemetry: only when fragments came, and at once when it is whole
+                const size_t nf = rx_->guideFragments();
+                const bool whole = nf > 0 && rx_->guideComplete();
+                if (nf != guideFragments && (whole || now - lastGuide > 1.0)) {
+                    lastGuide = now;
+                    guideFragments = nf;
+                    auto g = std::make_shared<std::map<int, std::vector<EpgEvent>>>(rx_->guide());
+                    if (!g->empty()) guide = std::move(g);
+                }
+                t.guide = guide;
+                t.guideFragments = nf;
+                t.guideComplete = whole && nf == guideFragments && guide;
+            }
+            t.bsid = rx_->bsid();
             t.tsBytes = tsBytes_;
             t.droppedBlocks = dropped_;
             t.droppedSec = droppedSec_;

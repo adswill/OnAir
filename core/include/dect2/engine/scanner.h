@@ -7,6 +7,7 @@
 #include "engine.h"
 #include <atomic>
 #include <functional>
+#include <map>
 #include <mutex>
 #include <string>
 #include <thread>
@@ -27,6 +28,9 @@ struct ScanConfig {
     double occupancyDb = 5.0;      // in-band power must exceed the out-of-band floor by this much
     double lockTimeoutSec = 5.0;   // time allowed to lock (the receiver alternates DVB-T2 and DVB-T searches)
     double serviceTimeoutSec = 9;  // time allowed to read the service list (identify = true)
+    // ATSC 3.0: the service list comes from the SLT and the programme guide (ESG) is collected with it. The scan's receiver plays nothing
+    // and decodes only the PLPs of the signalling and the guide, so a multiplex costs little more than the guide's repetition period.
+    double guideTimeoutSec = 30;   // the most a multiplex may take for its guide (it ends as soon as the guide is whole)
     TuneSettings tune;             // gain / amp / filter settings
     bool autoGain = false;         // re-optimise the gain on every occupied channel before locking (dect2::ag::autogainRun, docs/AUTOGAIN.md);
                                    // the amp and the antenna power stay as they are
@@ -59,6 +63,16 @@ struct ScanResult {
     double gainDb = -1000;         // the gain the scan used on this channel (ScanConfig::autoGain; -1000: the toolbar's)
 };
 
+// What an ATSC 3.0 scan read on a multiplex besides ScanResult (which is saved field by field, results_fields.h, and stays as it is): the
+// broadcast stream id, the services of the SLT and the programme guide per SLT service id (null: the multiplex sent none in time).
+struct ScanGuide {
+    double freqMHz = 0;
+    int bsid = 0;
+    std::vector<atsc3::SltService> services;
+    std::shared_ptr<const std::map<int, std::vector<EpgEvent>>> guide;
+    double seconds = 0;            // how long the service list and the guide took
+};
+
 struct ScanProgress {
     bool running = false;
     int index = 0, total = 0;
@@ -76,6 +90,7 @@ public:
     void stop();
     ScanProgress progress() const;
     std::vector<ScanResult> results() const;
+    std::vector<ScanGuide> guides() const;        // ATSC 3.0 multiplexes of this scan, in the order found
     void setResults(std::vector<ScanResult> r);   // restore persisted scan results (not while a scan runs)
     static std::vector<double> channels(const ScanConfig& cfg);
 
@@ -84,6 +99,7 @@ private:
     bool sleepOrCancel(double seconds);
     mutable std::mutex mu_;
     std::vector<ScanResult> results_;
+    std::vector<ScanGuide> guides_;
     ScanProgress prog_;
     ScanConfig cfg_;
     DeviceInfo dev_;
