@@ -814,6 +814,8 @@ double txModeTuneOffsetHz(const TxModeSpec& m) {
     return mt ? mt->tuneOffsetHz : 0;
 }
 
+double txOwnIfTuneOffsetHz(const TxModeSpec& m, double ifHz) { return -ifHz - txModeTuneOffsetHz(m); }
+
 // The Multiplex services whose source is a Digital video generator (#492): their live streams remuxed into one multiplex, each its own
 // programme (ts_remux.h). Empty when no service names a generator. The other services are not in it (they are encoded test cards).
 static std::function<void(uint8_t*)> generatorMux(const TxRequest& r, double br) {

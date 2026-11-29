@@ -34,6 +34,14 @@ static double rms(const std::vector<cf32>& x, size_t skip) {
 static double db(double p) { return 10 * std::log10(std::max(p, 1e-30)); }
 
 int main() {
+    // #726: the MeshCore screen sent 300 kHz above the dial. Its radio tune (own offset plus the session's mode offset) must leave the radio ifHz below the dial.
+    for (const char* id : {"meshcore", "mesh", "esubghz"}) {
+        const TxModeSpec* m = txModeById(id);
+        CHECK(m != nullptr, "mode %s", id);
+        if (!m) continue;
+        CHECK(std::string(id) != "meshcore" || txModeTuneOffsetHz(*m) != 0, "meshcore has a tuning offset");
+        CHECK(std::fabs(txOwnIfTuneOffsetHz(*m, 250e3) + txModeTuneOffsetHz(*m) + 250e3) < 1e-6, "%s: the radio is not ifHz below the dial", id);
+    }
     const double fs = 2.5e6;   // QO-100 needs at least 2 Msps
     const size_t n = 500000;
     // SSB: the chosen sideband carries the tone, the other is empty
