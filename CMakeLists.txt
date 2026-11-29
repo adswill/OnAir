@@ -2971,6 +2971,9 @@ if(DECT2_BUILD_TESTS)
   add_executable(test_tx_audio_tone tests/tx/test_tx_audio_tone.cpp)   # #722: the user's sound in a multi-programme DVB-T multiplex is the same tone in every programme
   target_link_libraries(test_tx_audio_tone PRIVATE dect2core ${CMAKE_DL_LIBS})
   add_test(NAME tx_audio_tone COMMAND test_tx_audio_tone)
+  add_executable(test_tx_file_pace tests/tx/test_tx_file_pace.cpp)   # #722: a transport stream file is spaced by its own PCR on the channel and loops without a jump
+  target_link_libraries(test_tx_file_pace PRIVATE dect2core ${CMAKE_DL_LIBS})
+  add_test(NAME tx_file_pace COMMAND test_tx_file_pace)
   add_executable(test_hw_guard tests/tv/test_hw_guard.cpp)
   target_link_libraries(test_hw_guard PRIVATE dect2core)
   add_test(NAME hw_guard COMMAND test_hw_guard)

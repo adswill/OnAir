@@ -88,7 +88,13 @@ TxPayloadKind txPayloadKind(const std::string& id);
 // Open a video / MPEG-TS path for a TV generator. On success `outTs` is a looping 188-byte packet source (raw .ts, or remuxed via libavformat).
 // "generator:N": the live stream of Digital video generator N (tv/videogen.h), null packets while it is not sending to the transmitter.
 // Empty path: false, note says demo. A file that is not TS and cannot be remuxed: false with an error in note (the caller keeps the demo).
-bool txOpenMpegTs(const std::string& path, std::function<void(uint8_t*)>& outTs, std::string& note);
+// A transport stream file's way to a channel (#722): atRate(bit rate of the channel) gives the packet source spaced by the file's PCR clock
+// (null packets between), looping with PCR/PTS/DTS and continuity carried on; fileBps is the file's own mean rate. Set for files only.
+struct TsFilePace {
+    std::function<std::function<void(uint8_t*)>(double)> atRate;
+    double fileBps = 0;
+};
+bool txOpenMpegTs(const std::string& path, std::function<void(uint8_t*)>& outTs, std::string& note, TsFilePace* pace = nullptr);
 
 // Power spectrum of n complex samples (Hann, FFT size nfft, DC at bin 0). For a carrier at IF centre, bin 0 is the peak.
 void txSpectrumDb(const cf32* x, size_t n, int nfft, std::vector<float>& db);
