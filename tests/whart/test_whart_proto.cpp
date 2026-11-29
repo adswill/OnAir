@@ -51,7 +51,7 @@ int main() {
         CHECK(analyse(psdu.data(), psdu.size(), d) && d.asn == 0x3E8A5ull && d.joinControl == 2 && d.channelMap == 0x7FFE && d.mapChannels == 14 && d.broadcast && !d.networkKey, "advertise: ASN %llX map %04X", (unsigned long long)d.asn, d.channelMap);
         CHECK(d.info.find("Advertise") != std::string::npos && d.info.find("ASN 256165") != std::string::npos, "advertise info: %s", d.info.c_str());
         // the sequence number does not belong to the ASN, the channel map is empty or names channel 26, the ASN is not a slot count: not an advertisement
-        for (int k = 0; k < 4; k++) {
+        for (int k = 0; k < 6; k++) {
             DlBuild c = b;
             if (k == 0) c.seq = 0x10;
             if (k == 1) c.payload = buildAdvertise(0x3E8A5ull, 2, 0x0000);
