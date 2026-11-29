@@ -60,6 +60,22 @@ class SettingItem(val group: Int, val title: String, val keywords: String, val c
     fun matches(q: String): Boolean = q.isBlank() || title.contains(q, true) || keywords.contains(q, true)
 }
 
+/** One lazy-list row of the Settings screen: a group header (item == null) or the setting at index `item` of the shown list. */
+class SettingsRow(val key: String, val group: Int, val item: Int?)
+
+object SettingsLayout {
+    /** Rows for settings with the given groups: stable-sorted by group so each group has one header; keys are unique by construction. */
+    fun rows(groups: List<Int>): List<SettingsRow> {
+        val out = ArrayList<SettingsRow>()
+        var last = Int.MIN_VALUE
+        for (i in groups.indices.sortedBy { groups[it] }) {
+            if (groups[i] != last) { last = groups[i]; out += SettingsRow("g$last", last, null) }
+            out += SettingsRow("s$i", groups[i], i)
+        }
+        return out
+    }
+}
+
 /**
  * Settings, grouped like the desktop's Settings window (Display, Tuning, Mode list, Sound, Accessibility, Privacy, Help) and
  * searchable: the search box keeps every setting whose title or keywords contain the text. Radio and tuner settings are on the
@@ -196,14 +212,10 @@ fun SettingsContent(
         }
         if (shown.isEmpty()) Text(stringResource(R.string.no_settings_match), Modifier.padding(16.dp), color = p.muted, fontFamily = LocalTextFamily.current)
         LazyColumn(Modifier.fillMaxSize().padding(horizontal = 12.dp)) {
-            var last = -1
-            for (si in shown) {
-                if (si.group != last) {
-                    val g = si.group
-                    item(key = "g$g") { GroupHeader(groups[g], p.series.getOrElse(g) { p.accent }) }
-                    last = g
-                }
-                item(key = "s" + si.group + si.title) { si.content() }
+            for (row in SettingsLayout.rows(shown.map { it.group })) {
+                val si = row.item
+                if (si == null) item(key = row.key) { GroupHeader(groups[row.group], p.series.getOrElse(row.group) { p.accent }) }
+                else item(key = row.key) { shown[si].content() }
             }
             item { Spacer(Modifier.height(24.dp)) }
         }
