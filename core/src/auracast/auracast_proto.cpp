@@ -223,5 +223,37 @@ void parseAcad(const std::vector<uint8_t>& acad, Announce& o) {
     });
 }
 
+namespace {
+uint64_t getBits(const uint8_t* d, int pos, int n) { uint64_t v = 0; for (int i = 0; i < n; i++) v |= (uint64_t)(d[(pos + i) >> 3] >> ((pos + i) & 7) & 1) << i; return v; }
+void putBits(uint8_t* d, int pos, int n, uint64_t v) { for (int i = 0; i < n; i++) if (v >> i & 1) d[(pos + i) >> 3] |= (uint8_t)(1 << ((pos + i) & 7)); }
+}
+
+bool parseBigInfo(const uint8_t* d, size_t n, BigInfo& o) {
+    if (n != kBigInfoPlain && n != kBigInfoEncrypted) return false;
+    int p = 0;
+    auto g = [&](int w) { const uint64_t v = getBits(d, p, w); p += w; return v; };
+    o.offset = (int)g(14); o.offsetUnits300 = g(1) != 0; o.isoIntervalUnits = (int)g(12); o.numBis = (int)g(5);
+    o.nse = (int)g(5); o.bn = (int)g(3); o.subInterval = (int)g(20); o.pto = (int)g(4); o.bisSpacing = (int)g(20); o.irc = (int)g(4);
+    o.maxPdu = (int)g(8); g(8);
+    o.seedAa = (uint32_t)g(32); o.sduInterval = (int)g(20); o.maxSdu = (int)g(12); o.baseCrcInit = (uint16_t)g(16);
+    o.chMap = g(37); o.phy = (int)g(3); o.payloadCount = g(39); o.framed = g(1) != 0;
+    o.encrypted = n == kBigInfoEncrypted;
+    if (o.encrypted) { memcpy(o.giv, d + 33, 8); memcpy(o.gskd, d + 41, 16); }
+    return o.numBis >= 1 && o.nse >= 1 && o.bn >= 1 && o.isoIntervalUnits >= 4;
+}
+
+std::vector<uint8_t> buildBigInfo(const BigInfo& b) {
+    std::vector<uint8_t> v(b.encrypted ? kBigInfoEncrypted : kBigInfoPlain, 0);
+    int p = 0;
+    auto w = [&](int n, uint64_t x) { putBits(v.data(), p, n, x); p += n; };
+    w(14, (uint64_t)b.offset); w(1, b.offsetUnits300); w(12, (uint64_t)b.isoIntervalUnits); w(5, (uint64_t)b.numBis);
+    w(5, (uint64_t)b.nse); w(3, (uint64_t)b.bn); w(20, (uint64_t)b.subInterval); w(4, (uint64_t)b.pto); w(20, (uint64_t)b.bisSpacing); w(4, (uint64_t)b.irc);
+    w(8, (uint64_t)b.maxPdu); w(8, 0);
+    w(32, b.seedAa); w(20, (uint64_t)b.sduInterval); w(12, (uint64_t)b.maxSdu); w(16, b.baseCrcInit);
+    w(37, b.chMap); w(3, (uint64_t)b.phy); w(39, b.payloadCount); w(1, b.framed);
+    if (b.encrypted) { memcpy(v.data() + 33, b.giv, 8); memcpy(v.data() + 41, b.gskd, 16); }
+    return v;
+}
+
 } // namespace auracast
 } // namespace dect2

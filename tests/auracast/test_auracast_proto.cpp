@@ -44,6 +44,22 @@ int main() {
     parseAcad(s3.acad, b3);
     CHECK(b3.bigEncrypted, "BIGInfo length says encrypted");
 
+    // BIGInfo: layout is 33 / 57 octets and every field survives a build and parse, at the field limits too
+    for (int enc = 0; enc < 2; enc++) {
+        BigInfo bi; bi.offset = 0x3ABC; bi.offsetUnits300 = true; bi.isoIntervalUnits = 8; bi.numBis = 2; bi.nse = 4; bi.bn = 2; bi.subInterval = 1500; bi.pto = 1;
+        bi.bisSpacing = 3000; bi.irc = 2; bi.maxPdu = 100; bi.seedAa = 0x78E52493; bi.sduInterval = 10000; bi.maxSdu = 100; bi.baseCrcInit = 0xBEEF;
+        bi.chMap = 0x1FFFFFFFFFULL; bi.phy = 1; bi.payloadCount = 0x7FFFFFFFFFULL; bi.framed = true; bi.encrypted = enc != 0;
+        for (int i = 0; i < 8; i++) bi.giv[i] = (uint8_t)(0x10 + i);
+        for (int i = 0; i < 16; i++) bi.gskd[i] = (uint8_t)(0xA0 + i);
+        const auto bb = buildBigInfo(bi); BigInfo r;
+        CHECK(bb.size() == (enc ? kBigInfoEncrypted : kBigInfoPlain) && parseBigInfo(bb.data(), bb.size(), r), "BIGInfo size / parse");
+        CHECK(r.offset == bi.offset && r.offsetUnits300 && r.isoIntervalUnits == 8 && r.numBis == 2 && r.nse == 4 && r.bn == 2 && r.subInterval == 1500 && r.pto == 1 && r.bisSpacing == 3000 && r.irc == 2 && r.maxPdu == 100, "BIGInfo timing fields");
+        CHECK(r.seedAa == 0x78E52493 && r.sduInterval == 10000 && r.maxSdu == 100 && r.baseCrcInit == 0xBEEF && r.chMap == bi.chMap && r.phy == 1 && r.payloadCount == bi.payloadCount && r.framed, "BIGInfo identity fields");
+        CHECK(r.encrypted == bi.encrypted && (!enc || (!memcmp(r.giv, bi.giv, 8) && !memcmp(r.gskd, bi.gskd, 16))), "BIGInfo GIV / GSKD");
+        CHECK(r.offsetUs() == 0x3ABC * 300.0 && r.isoIntervalUs() == 10000.0, "BIGInfo times");
+    }
+    { BigInfo r; uint8_t z[40] = {}; CHECK(!parseBigInfo(z, 32, r) && !parseBigInfo(z, 34, r) && !parseBigInfo(z, 33, r), "BIGInfo bad length / all zero"); }
+
     // AuxPtr round trip, and malformed input never parses
     ExtPdu x; x.advMode = 1; x.hasAux = true; x.aux.channel = 21; x.aux.us300 = true; x.aux.offsetUnits = 1234; x.aux.phy = 1; x.sid = 5; x.did = 0xABC;
     const auto px = buildExt(x);

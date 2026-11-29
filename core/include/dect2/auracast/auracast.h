@@ -76,6 +76,19 @@ std::vector<uint8_t> adStruct(int type, const std::vector<uint8_t>& v);
 std::vector<uint8_t> adAnnouncement(uint32_t broadcastId, bool publicAnn, int features, const std::string& name);
 std::vector<uint8_t> adBase(const Base& b);
 
+// The BIGInfo (Core spec vol 6 part B 4.4.6.11): 33 octets, 57 when encrypted (GIV and GSKD follow). Bit fields are packed least significant bit first.
+struct BigInfo {
+    int offset = 0; bool offsetUnits300 = false;       // BIG_Offset in units of 30 us, or 300 us
+    int isoIntervalUnits = 0;                          // x 1.25 ms
+    int numBis = 0, nse = 0, bn = 0, subInterval = 0, pto = 0, bisSpacing = 0, irc = 0, maxPdu = 0;   // sub interval and spacing in us
+    uint32_t seedAa = 0; int sduInterval = 0, maxSdu = 0; uint16_t baseCrcInit = 0;
+    uint64_t chMap = 0; int phy = 0; uint64_t payloadCount = 0; bool framed = false;   // chMap: 37 bits, bit n = channel n used
+    bool encrypted = false; uint8_t giv[8] = {}, gskd[16] = {};
+    double isoIntervalUs() const { return isoIntervalUnits * 1250.0; }
+    double offsetUs() const { return offset * (offsetUnits300 ? 300.0 : 30.0); }
+};
+bool parseBigInfo(const uint8_t* d, size_t n, BigInfo& o);   // false unless n is 33 or 57
+std::vector<uint8_t> buildBigInfo(const BigInfo& b);
 const char* samplingName(int idx);   // 1..13 -> "16 kHz" ...
 int samplingHzOf(int idx);
 
