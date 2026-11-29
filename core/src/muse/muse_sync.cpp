@@ -141,7 +141,7 @@ struct MuseSync::Impl {
         const bool strong = ok && std::fabs(d) > kStrongD;
         // frame anchor: the only equal-polarity pair is rows 1 and 2
         if (prevSign != 0 && sign == prevSign && strong && prevStrong) {
-            if (row != 2) { st.reanchors += row >= 0 ? 1 : 0; if (st.anchorLog.size() < 8) st.anchorLog.push_back({st.lines, row}); active = false; pend.row = pend.has ? 1 : -1; }
+            if (row >= 0 && (row + 1) % kH != 2) { st.reanchors++; if (st.anchorLog.size() < 8) st.anchorLog.push_back({st.lines, row}); active = false; pend.row = pend.has ? 1 : -1; }
             row = 2;
         } else if (row >= 0) row = (row + 1) % kH;
         if (pend.has) storeLine(pend.ph, ph, pend.row);
