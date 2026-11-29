@@ -12,6 +12,8 @@
 // A message row has the standard, the baud rate, the measured tones, the bytes in hex and as ASCII (non-printing as a dot), and the number of framing errors. It does not know the meaning of the bytes (the time code of CHU
 // has its own format: it is shown as the bytes). Receive only.
 #include "x40_dsp.h"
+#include "dect2/x40/fskmodem_cfg.h"
+#include <algorithm>
 #include <deque>
 
 namespace dect2::x40 {
@@ -131,11 +133,18 @@ private:
         const double inBand = pw[0] + pw[1]; if (ex[0] + ex[1] < 0.5 * noise * (2100.0 / bh)) return false;
         const int pol = ex[0] >= ex[1] ? 0 : 1; if (ex[pol ? 0 : 1] > 0.25 * ex[pol]) return false;         // one sideband carries the signal
         const double sgn = pol == 0 ? 1.0 : -1.0;
+        // Custom (settings): baud and shift clamped to 10 - 9600 Bd and 10 - 2000 Hz; the tones at 1700 Hz -/+ half the shift; Custom alone when chosen
+        const FskModemConfig& cfg = fskModemConfig();
+        const bool customOnly = cfg.choice.load() == 1;
+        const double cBaud = std::min(9600.0, std::max(10.0, cfg.baudHz.load())), cShift = std::min(2000.0, std::max(10.0, cfg.shiftHz.load()));
+        customName_ = fmt("Custom FSK, %.0f baud, %.0f Hz shift", cBaud, cShift);
+        const Std custom{customName_.c_str(), 1700 - cShift / 2, 1700 + cShift / 2, cBaud};
+        auto stdAt = [&](int k) -> const Std& { return k < kNumStd ? kStd[k] : custom; };
         int pick = -1; double bestScore = 0, bestOff = 0; Trial bestT;
-        for (int k = 0; k < kNumStd; k++) {
+        for (int k = customOnly ? kNumStd : 0; k < (customOnly ? kNumStd + 1 : kNumStd); k++) {
             // the share of the power that lies near the two tones (a 300 baud signal is spread by about its baud rate)
             for (double off = -40; off <= 40; off += 10) {
-                const Std& st = kStd[k];
+                const Std& st = stdAt(k);
                 const double halfW = 0.5 * st.baud + 40;
                 double nm = 0, nsp = 0; int bm = 0, bsp = 0; for (int q = 0; q < N; q++) { const double f = sgn * (q < N / 2 ? q : q - N) * bh; if (f > 0) { if (std::fabs(f - (st.mark + off)) < halfW) { nm += psd[q]; bm++; } if (std::fabs(f - (st.space + off)) < halfW) { nsp += psd[q]; bsp++; } } }
                 nm = std::max(0.0, nm - noise * bm); nsp = std::max(0.0, nsp - noise * bsp);   // over the noise, as the sideband gate
@@ -146,8 +155,8 @@ private:
         }
         if (pick < 0) return false;
         // the dial error to 2 Hz around the best shift, by the same score
-        { const Std& st = kStd[pick]; double bs = bestScore; const double c0 = bestOff; for (double off = c0 - 8; off <= c0 + 8; off += 2) { Trial t = trial(b, st, off, sgn); if (t.bytes.size() >= bestT.bytes.size() && t.cap > bs) { bs = t.cap; bestOff = off; bestT = t; } } }
-        const Std& st = kStd[pick]; const std::vector<uint8_t>& bytes = bestT.bytes; const double off = bestOff;
+        { const Std& st = stdAt(pick); double bs = bestScore; const double c0 = bestOff; for (double off = c0 - 8; off <= c0 + 8; off += 2) { Trial t = trial(b, st, off, sgn); if (t.bytes.size() >= bestT.bytes.size() && t.cap > bs) { bs = t.cap; bestOff = off; bestT = t; } } }
+        const Std& st = stdAt(pick); const std::vector<uint8_t>& bytes = bestT.bytes; const double off = bestOff;
         Res r; r.ok = true; r.negative = pol == 1; r.std = st.name; r.mark = st.mark + off; r.space = st.space + off; r.offset = off; r.dur = dur; r.nbytes = (int)bytes.size(); r.frameErr = std::max(bestT.ferr, 0);
         res_ = r; nMsg_++;
         std::string hex, asc; for (size_t q = 0; q < bytes.size() && q < 48; q++) { hex += fmt("%02X ", bytes[q]); asc += (bytes[q] >= 32 && bytes[q] < 127) ? (char)bytes[q] : '.'; }
@@ -157,10 +166,15 @@ private:
         return true;
     }
     Decimator dec_; double rate_ = 1, binHz_ = 1, t_ = 0, startT_ = 0; int nMsg_ = 0, onCnt_ = 0, offCnt_ = 0; size_t skip_ = 0; bool have_ = false, inBurst_ = false;
-    std::vector<float> win_; std::vector<cf32> fr_, burst_, prevFr_; std::deque<float> hist_; Res res_;
+    std::vector<float> win_; std::vector<cf32> fr_, burst_, prevFr_; std::deque<float> hist_; Res res_; std::string customName_;
 };
 }
 
 std::unique_ptr<Decoder> makeFskModem() { return std::make_unique<ModemDec>(); }
 
 } // namespace dect2::x40
+
+namespace dect2 {
+FskModemConfig& fskModemConfig() { static FskModemConfig c; return c; }
+
+} // namespace dect2
