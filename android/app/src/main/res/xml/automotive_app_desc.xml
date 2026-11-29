@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android Auto: OnAir is a media app (auto/AutoMediaService.kt) -->
+<automotiveApp>
+    <uses name="media" />
+</automotiveApp>

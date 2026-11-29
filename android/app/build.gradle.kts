@@ -151,6 +151,8 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
     implementation("androidx.datastore:datastore-preferences:1.1.1")
+    // Android Auto / car media browsing (auto/AutoMediaService.kt): MediaBrowserServiceCompat + MediaSessionCompat only. Apache-2.0
+    implementation("androidx.media:media:1.7.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
 
     // JVM unit tests (src/test: UI logic, navigation, deep links, USB device filter, permission/hot-plug flow with fakes, network radio forms): ./gradlew testDebugUnitTest

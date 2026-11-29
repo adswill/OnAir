@@ -205,6 +205,8 @@
 
     <!-- mode picker -->
     <string name="favourites">Favourites</string>
+    <!-- Android Auto: the folder with every radio the car can play -->
+    <string name="auto_all_radio">All radio</string>
     <string name="filter_hide_unused">Hide modes I do not use</string>
     <string name="filter_hide_unused_help">Modes you hide with Manage stay out of the list.</string>
     <string name="filter_only_capable">Only modes my radio can run</string>
