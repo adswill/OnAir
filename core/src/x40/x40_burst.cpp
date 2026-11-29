@@ -86,7 +86,7 @@ private:
         nAll_++;
         hist_.push_back({t0, b.centre, dur}); if (hist_.size() > (size_t)kMaxHist) hist_.pop_front();
         out->good((float)(b.dbSum / b.n), 0);
-        out->row("Burst", f(b.centre), fmt("at %.3f s, length %.2f ms, %s (%.1f kHz wide), %.0f dB over the noise", t0, dur * 1000, b.wMax <= 3.5 * binHz_ ? "narrow" : "wide", std::max(b.wMax, binHz_) / 1000, b.dbSum / b.n), (float)(b.dbSum / b.n));
+        out->row("Burst", f(b.centre), fmt("at %.3f s, length %.2f ms, %s (%.1f kHz wide), %.0f dB over the noise", t0, dur * 1000, b.wMax <= 3.5 * binHz_ ? "narrow" : "wide", std::max(b.wMax, binHz_) / 1000, b.dbSum / b.n), (float)(b.dbSum / b.n), b.centre);
     }
     void evaluate() {
         std::vector<Rep> reps; std::vector<char> used(hist_.size(), 0);
@@ -102,7 +102,7 @@ private:
         }
         for (auto& r : reps) {
             bool known = false; for (auto& o : repeats_) if (std::fabs(o.hz - r.hz) < 1.5 * binHz_) { known = true; r.logged = o.logged; if (!o.logged) { } }
-            if (!r.logged) { r.logged = true; out->row("Repeating", f(r.hz), fmt("every %.3f s (%d bursts, spread %.1f %%)", r.period, r.n, r.spread * 100), 0.f); }
+            if (!r.logged) { r.logged = true; out->row("Repeating", f(r.hz), fmt("every %.3f s (%d bursts, spread %.1f %%)", r.period, r.n, r.spread * 100), 0.f, r.hz); }
             (void)known;
         }
         repeats_ = reps;

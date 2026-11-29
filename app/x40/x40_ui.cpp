@@ -5,12 +5,23 @@
 #include "app.h"
 #include "dect2/x40/x40_rx.h"
 #include "dect2/x40/x40_tel.h"
+#include "dect2/common/diag.h"
 #include "dect2/x40/stl_cfg.h"
 #include "dect2/x40/scada_proto.h"
 #include "../ism/ook_scatter_ui.h"
 #include <algorithm>
 #include <cstdio>
 #include <string>
+
+bool notchAdd(App& a, double rfHz);
+
+// A row with a frequency: a click tunes the radio there and listens (the table is shown while the mode is live)
+static void x40TuneRow(App& a, const dect2::X40Row& r) {
+    const double mhz = (radioCenterMhz(a) * 1e6 + r.hz) / 1e6;
+    a.freqMhz = mhz;
+    if (a.engine.running()) { a.tune.centerHz = mhz * 1e6; a.engine.retune(a.tune); }
+    else startReceiver(a);
+}
 
 void scadaTab(App& a);    // scada_ui.cpp: SCADA radio telemetry, the Messages and Devices tabs
 void scadaList(App& a);
@@ -34,15 +45,32 @@ template <int V> void tab(App& a) {
         ImGui::Separator();
     }
     if (t.rows.empty()) { ImGui::TextDisabled("%s", tr("nothing decoded yet")); return; }
-    if (ImGui::BeginTable("##x40", 4, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_Resizable, ImVec2(0, ImGui::GetContentRegionAvail().y))) {
+    const bool notchCol = V == dect2::x40::Birdie;
+    if (ImGui::BeginTable("##x40", notchCol ? 5 : 4, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_Resizable, ImVec2(0, ImGui::GetContentRegionAvail().y))) {
         ImGui::TableSetupColumn(tr("Time")); ImGui::TableSetupColumn(tr("Kind")); ImGui::TableSetupColumn(tr("ID")); ImGui::TableSetupColumn(tr("Decoded"), ImGuiTableColumnFlags_WidthStretch);
+        if (notchCol) ImGui::TableSetupColumn(tr("Notch"), ImGuiTableColumnFlags_WidthFixed, 110 * gUi);
         ImGui::TableHeadersRow();
+        int ri = 0;
         for (const X40Row& r : t.rows) {
+            ImGui::PushID(ri++);
             ImGui::TableNextRow();
-            ImGui::TableNextColumn(); ImGui::Text("%.1f", r.timeSec);
+            ImGui::TableNextColumn();
+            if (r.hasHz) {
+                if (ImGui::Selectable("##tune", false, ImGuiSelectableFlags_SpanAllColumns | ImGuiSelectableFlags_AllowOverlap)) x40TuneRow(a, r);
+                if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Click to tune the radio to this frequency and listen."));
+                ImGui::SameLine(0, 0);
+            }
+            ImGui::Text("%.1f", r.timeSec);
             ImGui::TableNextColumn(); ImGui::TextUnformatted(tr(r.kind.c_str()));
             ImGui::TableNextColumn(); ImGui::TextUnformatted(r.id.c_str());
             ImGui::TableNextColumn(); ImGui::TextUnformatted(r.text.c_str());
+            if (notchCol) {
+                ImGui::TableNextColumn();
+                if (r.hasHz && r.kind != "Gone" && ImGui::SmallButton(tr("Notch this carrier"))) {
+                    if (!notchAdd(a, radioCenterMhz(a) * 1e6 + r.hz)) DIAG(740101, "The notch list is full; delete one first.");
+                }
+            }
+            ImGui::PopID();
         }
         ImGui::EndTable();
     }

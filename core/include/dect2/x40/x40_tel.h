@@ -14,6 +14,8 @@ struct X40Row {
     double timeSec = 0;
     std::string kind, id, text;      // what it is (English, shown through tr()), a short value, the readout
     float levelDb = 0;
+    bool hasHz = false;              // the row names a frequency: hz is its offset from the radio centre (click to tune and listen)
+    double hz = 0;
 };
 
 struct X40Telemetry {
