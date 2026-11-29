@@ -49,7 +49,10 @@ struct P3iReceiver::Impl {
     cf32 prev = cf32(1.f, 0.f);
     int64_t n = 0;                 // work samples since the start
     float dring[kSps] = {};
-    float S = 0, mean = 0;
+    float S = 0, dsum = 0;
+    float d256[256] = {};
+    float rawring[kRing] = {};
+    float mring[kRing] = {};
     float sring[kRing] = {};
     float pring[kRing] = {};
     uint32_t reg[kSps] = {};
@@ -94,7 +97,10 @@ struct P3iReceiver::Impl {
 
     void resetState() {
         if (!rsPass) rs.reset();
-        phase = 0; prev = cf32(1.f, 0.f); n = 0; S = 0; mean = 0; hpos = 0;
+        phase = 0; prev = cf32(1.f, 0.f); n = 0; S = 0; dsum = 0; hpos = 0;
+        for (float& f : d256) f = 0;
+        for (float& f : rawring) f = 0;
+        for (float& f : mring) f = 0;
         for (cf32& c : hist) c = cf32(0.f, 0.f);
         for (float& f : dring) f = 0;
         for (float& f : sring) f = 0;
@@ -115,7 +121,8 @@ struct P3iReceiver::Impl {
         uint8_t f[p3i::kAfterSync] = {};
         double pw = 0;
         for (int k = 0; k < kBits; k++) {
-            const float v = sring[(endN + (int64_t)kSps * (k + 1)) & (kRing - 1)];
+            const int64_t q = (endN + (int64_t)kSps * (k + 1)) & (kRing - 1);
+            const float v = rawring[q] - mring[(endN) & (kRing - 1)];
             if ((v > 0) != inv) f[k >> 3] |= (uint8_t)(0x80 >> (k & 7));
         }
         const int64_t a = endN - 127, b = endN + (int64_t)kSps * kBits;
@@ -165,8 +172,13 @@ struct P3iReceiver::Impl {
         const float d = std::atan2(z.imag(), z.real());
         S += d - dring[n & (kSps - 1)];
         dring[n & (kSps - 1)] = d;
-        mean += (S - mean) * (1.f / 4096.f);
-        const float v = S - mean;
+        // DC (carrier offset) from the last 32 bits, which the preamble and sync word keep balanced
+        dsum += d - d256[n & 255];
+        d256[n & 255] = d;
+        const float off = dsum * (float)kSps / 256.f;
+        const float v = S - off;
+        rawring[n & (kRing - 1)] = S;
+        mring[n & (kRing - 1)] = off;
         sring[n & (kRing - 1)] = v;
         pring[n & (kRing - 1)] = pw;
         blkSum += pw;
@@ -277,7 +289,7 @@ ModeTuning p3iTuning() {
     t.sampleRate = 1000000;
     t.basebandHz = 0;
     t.bandwidthMhz = 0.1;
-    t.minSampleRate = 400000;
+    t.minSampleRate = 300000;
     t.tuneOffsetHz = 0;
     return t;
 }
