@@ -136,11 +136,11 @@ static void testPackets() {
     // 24 bit big endian, signed
     unsigned char p[16 + 12] = {0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 24, 0, 2};
     unsigned char* s = p + 16;
-    s[0] = 0x7F; s[1] = 0xFF; s[2] = 0xFF; s[3] = 0x80; s[4] = 0; s[5] = 0; s[6] = 0; s[7] = 0; s[8] = 0x40; s[9] = 0; s[10] = 0; s[11] = 1;
+    s[0] = 0x7F; s[1] = 0xFF; s[2] = 0xFF; s[3] = 0x80; s[4] = 0; s[5] = 0; s[6] = 0x40; s[7] = 0; s[8] = 0; s[9] = 0; s[10] = 0; s[11] = 1;
     uint32_t seq = 0;
     std::vector<cf32> v;
     CHECK(native::hpsdr2ParseIq(p, sizeof p, seq, v) && seq == 258 && v.size() == 2);
-    if (v.size() == 2) CHECK(std::fabs(v[0].real() - 0.99999988f) < 1e-6 && v[0].imag() == -1.0f && v[1].real() == 0.0f && std::fabs(v[1].imag() - 1.0f / 8388608.0f) < 1e-12 && std::fabs(0.5f - 0x400000 / 8388608.0f) < 1e-9);
+    if (v.size() == 2) CHECK(std::fabs(v[0].real() - 0.99999988f) < 1e-6 && v[0].imag() == -1.0f && v[1].real() == 0.5f && std::fabs(v[1].imag() - 1.0f / 8388608.0f) < 1e-12);
     CHECK(!native::hpsdr2ParseIq(p, 20, seq, v));   // cut short
     p[13] = 16;
     CHECK(!native::hpsdr2ParseIq(p, sizeof p, seq, v));   // not 24 bit
