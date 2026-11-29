@@ -751,6 +751,8 @@ void Engine::configureDataReceivers(const DeviceInfo& dev, const TuneSettings& t
     rxRpr_.setLogCallback([this](const std::string& s) { rxLog(s); });
     rxCats_.configure(rate_);
     rxCats_.setLogCallback([this](const std::string& s) { rxLog(s); });
+    rxDvbNip_.configure(rate_);
+    rxDvbNip_.setLogCallback([this](const std::string& s) { rxLog(s); });
     rxPh2_.configure(rate_);
     rxPh2_.setLogCallback([this](const std::string& s) { rxLog(s); });
     rxPh3_.configure(rate_);
