@@ -87,6 +87,7 @@ jobs:
         run: |
           set -eu
           cd work
+          sudo chown "$(id -u):$(id -g)" OnAir-*.img
           xz -T0 -6 -v "OnAir-${OVER}-raspberrypi-arm64.img"
           sha256sum "OnAir-${OVER}-raspberrypi-arm64.img.xz" > "OnAir-${OVER}-raspberrypi-arm64.img.xz.sha256"
           ls -l OnAir-*.img.xz
