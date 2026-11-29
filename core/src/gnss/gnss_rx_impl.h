@@ -38,7 +38,7 @@ constexpr size_t kBlock = 16384;
 // 31 kHz on a HackRF (20 ppm) and 160 kHz on a dongle without one (100 ppm). The windows widen in that order while nothing is found.
 constexpr double kSatDopplerHz = 5500.0;
 constexpr double kMidHz = 45000.0, kWideHz = 170000.0;
-constexpr int kShortMs = 16, kLongMs = 64;
+constexpr int kShortMs = 16, kLongMs = 64, kMidMs = 128, kXLongMs = 256;
 
 struct SatNav {
     GpsEphemeris eph;            // the complete, consistent ephemeris
@@ -232,6 +232,7 @@ struct GnssReceiver::Impl {
     uint32_t stageRounds = 0;
     int roundHits = 0, lastRoundHits = 0;   // finds in the round in progress and in the last one
     bool longRound = false;
+    int longLevel = 0;                      // with satellites locked: 0 short, 1 long (64 ms), 2 extra long (256 ms) rounds
     double lastCfo = 0;
     bool lastCfoValid = false;
     double firstLock = -1;

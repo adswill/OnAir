@@ -20,7 +20,7 @@ void GnssReceiver::Impl::replanGps(double center, unsigned mask) {
     wantGps = wantGps && fits;
     if (wantGps) {
         if (!gpsActive || std::fabs(gpsBand.offsetHz() - off) > 1.0 || lastRate != rate || mask != gpsMaskNow) {
-            gpsBand.init(rate, off, kGpsFsOut, (size_t)1 << 19);
+            gpsBand.init(rate, off, kGpsFsOut, (size_t)1 << 21);
             GnssAcqConfig ac;
             ac.sys = GnssGps; ac.fftLog2 = 12; ac.fsOut = kGpsFsOut; ac.blocks = kShortMs; ac.rfHz = kGpsL1Hz;
             // a false alarm costs little: the hit is looked for again (confirm) and a channel that does not lock gives up
@@ -255,7 +255,7 @@ void GnssReceiver::Impl::resetState() {
     iono = GpsIono(); utc = GpsUtc(); almToa = -1; almWna = -1; almGot = false;
     fix = GnssFix(); clockSet = false; hasPrior = false; nextMeas = 1.0; fixCount = 0; firstFix = -1; lastFixSignal = -1;
     okRetired = badRetired = 0; cfoEst = driftEst = 0; cfoValid = false; sbasTotal = 0;
-    stage = 0; stageRounds = 0; firstLock = -1; roundHits = lastRoundHits = 0; longRound = false;
+    stage = 0; stageRounds = 0; firstLock = -1; roundHits = lastRoundHits = 0; longRound = false; longLevel = 0;
     for (auto& s : sol) s = SolInfo();
     nextReport = 0.25; acqCredit = 0; havePredicted = false;
     tel = GnssTelemetry(); telReady = false;
@@ -291,10 +291,12 @@ void GnssReceiver::Impl::planSearch() {
         lastCfo = c; lastCfoValid = true;
         stage = 0; stageRounds = r;
         // a long round for the weak satellites once a short one finds nothing new (a short round finds the strong ones, and the lost ones again, sooner)
-        if (newRound) longRound = !longRound && lastRoundHits == 0;
-        if (longRound) ms = kLongMs;
+        // after a short round that finds nothing new: a long one, then an extra long one (weak signals), then a short one again
+        if (newRound) longLevel = lastRoundHits == 0 ? (longLevel + 1) % 3 : 0;
+        longRound = longLevel > 0;
+        if (longLevel == 1) ms = kLongMs; else if (longLevel == 2) ms = kXLongMs;
     } else {
-        longRound = false;
+        longRound = false; longLevel = 0;
         if (newRound) {
             stageRounds = r;
             if (nPull == 0) {
@@ -312,7 +314,7 @@ void GnssReceiver::Impl::planSearch() {
             // the frequency error that worked before (this run, or the one remembered for this radio)
             if (lastCfoValid) c = lastCfo; else if (cfoHintValid.load()) c = cfoHintHz.load();
         } else h = st == 1 ? kMidHz : kWideHz;
-        if (stage >= 3) ms = kLongMs;
+        if (stage == 3) ms = kMidMs; else if (stage > 3) ms = kLongMs;
     }
     gpsAcq.setPlan(c, h, ms);
 }
