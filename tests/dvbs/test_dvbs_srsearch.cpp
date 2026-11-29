@@ -86,8 +86,8 @@ int main() {
         }
         // noise: down to the QEF point of the code in a span that holds little more than the carrier
         for (double d : {0.0, 1.0, 3.0})
-            for (double off : {-1e6, 0.0, 1e6}) for (double ppm : {-100.0, 100.0})
-                cs.push_back({2, 2e6, 4e6, off, ppm, 0.35, s2QefEsN0(kQpsk, 5, false) + d, 4.0});
+            for (double off : {-1e6, 0.0, 1e6}) for (double ppm : {-100.0, 100.0})   // off-centre at 6 Msps: at 4 Msps the 2.7 MHz carrier would stick out of the input
+                cs.push_back({2, 2e6, off == 0 ? 4e6 : 6e6, off, ppm, 0.35, s2QefEsN0(kQpsk, 5, false) + d, 4.0});
     }
     for (const Case& k : cs) jobs.add([k] { runOne(k); });
     jobs.run();
