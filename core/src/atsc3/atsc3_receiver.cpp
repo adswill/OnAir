@@ -405,6 +405,12 @@ void Atsc3Receiver::onUdp(const UdpDatagram& d, int plpId) {
                 services_.clear();
                 for (auto& g : lls_) services_.insert(services_.end(), g.second.slt.services.begin(), g.second.slt.services.end());
                 start = start || (selected_ >= 0 && !routeStarted_);
+                for (auto& sv : services_) {   // the guide services: received whichever service is selected
+                    if (sv.category != 4 || sv.slsProtocol != 1 || esgRoutes_.count(sv.serviceId)) continue;
+                    auto r = std::make_shared<RouteService>(sv.slsSrcIp, sv.slsDstIp, sv.slsDstPort);
+                    r->onObject = [this](const RouteComponent&, const RouteObject& o) { esg_.pushObject(o.data); };
+                    esgRoutes_[sv.serviceId] = r;
+                }
                 if (selected_ < 0 && autoSelect_) {
                     for (auto& sv : services_)
                         if (sv.category == 1 && !sv.hidden && (sv.slsProtocol == 1 || sv.slsProtocol == 2)) { selected_ = sv.serviceId; start = true; break; }
@@ -416,14 +422,17 @@ void Atsc3Receiver::onUdp(const UdpDatagram& d, int plpId) {
     }
     std::shared_ptr<RouteService> r;
     std::shared_ptr<MmtpService> m;
+    std::vector<std::shared_ptr<RouteService>> guides;
     {
         std::lock_guard<std::mutex> lk(mu_);
         r = route_;
         m = mmtp_;
+        for (auto& g : esgRoutes_) guides.push_back(g.second);
     }
     bool mine = r && r->push(d);
     if (m && m->push(d)) mine = true;
-    if (mine && plpId >= 0) {   // the selected service's signaling or media: never backed off while it decodes at all
+    for (auto& g : guides) mine = g->push(d) || mine;   // the guide services
+    if (mine && plpId >= 0) {   // the selected service's signaling or media, or the guide: never backed off while it decodes at all
         std::lock_guard<std::mutex> lk(mu_);
         servicePlps_.insert(plpId);
     }
@@ -573,6 +582,15 @@ std::set<uint64_t> Atsc3Receiver::serviceFlowsLocked() const {
     return f;
 }
 
+std::set<uint64_t> Atsc3Receiver::guideFlowsLocked() const {
+    std::set<uint64_t> f;
+    for (const auto& g : esgRoutes_) {
+        for (const SltService& s : services_) if (s.serviceId == g.first) f.insert(flowKey(s.slsDstIp, s.slsDstPort));
+        for (const RouteComponent& c : g.second->components()) f.insert(flowKey(c.dstIp, c.dstPort));
+    }
+    return f;
+}
+
 // The choice goes into the plan of the frame just committed (decodePlan), so it takes effect kPlanLag frames later, at the same frame for any
 // number of decoding threads.
 void Atsc3Receiver::updatePlpSelection(const FrameResult& fr, const Bootstrap& bs, bool wantedClean, bool sawTs) {
@@ -606,7 +624,10 @@ void Atsc3Receiver::choosePlpsLocked(const FrameResult& fr, const Bootstrap& bs,
         }
         plpLayout_ = layout;
     }
-    const std::set<uint64_t> flows = serviceFlowsLocked();
+    // guide only (a channel scan): the guide services stand in for the selected service
+    const bool guideOnly = guideOnly_ && selected_ < 0;
+    const std::set<uint64_t> guideFlows = guideFlowsLocked();
+    const std::set<uint64_t> flows = guideOnly ? guideFlows : serviceFlowsLocked();
     if (flows != learnedFlows_) {
         relearnLocked("the selected service or its signalling changed");
         learnedFlows_ = flows;
@@ -618,13 +639,14 @@ void Atsc3Receiver::choosePlpsLocked(const FrameResult& fr, const Bootstrap& bs,
     if (full) fullFrames_++;
     const uint64_t cur = plpMask_.load(std::memory_order_relaxed);
     // a service whose packets stop coming while its PLPs decode cleanly may have moved to a PLP that is left out
-    if (cur != ~0ull && sigTime_ - std::max(lastServiceRx_, cleanSince_) > 2.0) {
+    // (not for the guide alone: it comes in bursts, and a scan does not stay long enough for it to move)
+    if (!guideOnly && cur != ~0ull && sigTime_ - std::max(lastServiceRx_, cleanSince_) > 2.0) {
         relearnLocked("no packet of the selected service came for 2 s although its PLPs decode cleanly");
         return;
     }
     // ... and so may one of its flows alone (audio, or another ROUTE session) while the others stay: a flow that came at least twice and
     // then stays away for more than 2 s and 2.5 times its longest gap so far
-    if (cur != ~0ull) {
+    if (!guideOnly && cur != ~0ull) {
         for (const auto& [f, r] : flowRx_) {
             const double quiet = sigTime_ - std::max(r.last, cleanSince_);
             if (r.seen >= 2 && quiet > std::max(2.0, 2.5 * r.maxGap)) {
@@ -633,11 +655,13 @@ void Atsc3Receiver::choosePlpsLocked(const FrameResult& fr, const Bootstrap& bs,
             }
         }
     }
+    bool guideReady = false;
+    for (const auto& g : esgRoutes_) guideReady = guideReady || g.second->ready();
     const char* why = nullptr;
     uint64_t want = 0;
     if (allPlps_) why = "every PLP was asked for";
     else if (sawTs) why = "a PLP carries an MPEG-2 transport stream";
-    else if (flows.empty() || !serviceReadyLocked()) why = "no service is playing";
+    else if (flows.empty() || !(guideOnly ? guideReady : serviceReadyLocked())) why = guideOnly ? "the guide service is not known yet" : "no service is playing";
     else if (fullFrames_ < 4 || sigTime_ - learnFrom_ < 2.0) why = "the service's PLPs are still being learnt";
     else {
         // the PLPs that carried signalling in the last 30 s of signal: a signalling PLP is kept, so it keeps coming; a PLP taken for one by
@@ -665,6 +689,14 @@ void Atsc3Receiver::choosePlpsLocked(const FrameResult& fr, const Bootstrap& bs,
         if (cur != ~0ull) relearnLocked(why);
         return;
     }
+    // the guide rides along with a playing service: its PLPs, where known, stay decoded (it is not waited for and not watched)
+    if (!guideOnly)
+        for (uint64_t f : guideFlows) {
+            auto a = flowPlps_.find(f);
+            if (a != flowPlps_.end()) want |= a->second & all;
+            auto b = lmtPlps_.find(f);
+            if (b != lmtPlps_.end()) want |= b->second & all;
+        }
     const uint64_t next = (want & all) == all ? ~0ull : want;
     if (next == cur) return;
     if (next != ~0ull) {
@@ -673,6 +705,14 @@ void Atsc3Receiver::choosePlpsLocked(const FrameResult& fr, const Bootstrap& bs,
     }
     plpMask_ = next;
 }
+
+int Atsc3Receiver::bsid() const {
+    std::lock_guard<std::mutex> lk(mu_);
+    for (const auto& g : lls_) if (!g.second.slt.bsid.empty()) return g.second.slt.bsid[0];
+    return 0;
+}
+
+std::map<int, std::vector<EpgEvent>> Atsc3Receiver::guide() const { return esg_.events(services()); }
 
 std::vector<SltService> Atsc3Receiver::services() const { std::lock_guard<std::mutex> lk(mu_); return services_; }
 bool Atsc3Receiver::serviceReady() const { std::lock_guard<std::mutex> lk(mu_); return serviceReadyLocked(); }

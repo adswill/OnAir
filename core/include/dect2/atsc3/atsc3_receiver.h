@@ -5,6 +5,7 @@
 // MMTP for the selected service -> MP4 fragments -> transport stream (readTs(), the input of the HLS pipeline).
 #pragma once
 #include "atsc3_alp.h"
+#include "atsc3_esg.h"
 #include "atsc3_frame.h"
 #include "atsc3_ip.h"
 #include "atsc3_mmtp.h"
@@ -85,6 +86,15 @@ public:
     std::string mpd() const;
     // The components of the selected service. For an MMTP service, one per asset of the MP table: `tsi` is the asset's packet id.
     std::vector<RouteComponent> components() const;
+    // The programme guide (ESG, A/332) received so far, per SLT service id: the guide services of the SLT (category 4) are received alongside
+    // the selected one whichever that is, so the guide covers every channel of the multiplex.
+    std::map<int, std::vector<EpgEvent>> guide() const;
+    size_t guideFragments() const { return esg_.fragments(); }
+    bool guideComplete() const { return esg_.complete(); }   // every fragment the guide's delivery descriptor lists is here
+    int bsid() const;                                         // the broadcast stream id of the SLT, 0 until it has arrived
+    // Guide only (a channel scan): no service is selected or played, and once the PLPs of the low level signalling and of the guide
+    // services are known, only those are decoded. Set before the first frame; selectService() is not to be called with it.
+    void setGuideOnly(bool on) { guideOnly_ = on; }
 
     // PLP selection. While a service plays and the receiver knows which PLPs carry it (from the link mapping table, from the S-TSID, or from the
     // PLPs its packets came on while every PLP was decoded), only those PLPs and the ones with the low level signalling are decoded: the FEC of
@@ -125,6 +135,8 @@ private:
     bool autoSelect_ = false;
     bool routeStarted_ = false;
     uint64_t routeGen_ = 0;                        // counts the routes made: objects of a route that a service change replaced are dropped (#650)
+    std::map<int, std::shared_ptr<RouteService>> esgRoutes_;   // the guide services (SLT category 4, ROUTE), by service id
+    EsgStore esg_;
     std::shared_ptr<RouteService> route_;   // shared: onUdp keeps its copy while a service change (another thread) replaces route_
     std::shared_ptr<MmtpService> mmtp_;            // shared for the same reason; an MMTP service counts in routeGen_ as a route does
     std::map<std::string, int> remuxIds_;          // component key -> remux component id
@@ -149,6 +161,7 @@ private:
     void updatePlpSelection(const FrameResult& fr, const Bootstrap& bs, bool wantedClean, bool sawTs);   // after each decoded frame; also writes the choice into the frame's plan
     void choosePlpsLocked(const FrameResult& fr, const Bootstrap& bs, bool wantedClean, bool sawTs);
     void relearnLocked(const char* why);
+    std::set<uint64_t> guideFlowsLocked() const;            // the same of the guide services
     std::set<uint64_t> serviceFlowsLocked() const;          // (destination address << 16 | port) of the selected service's flows
     bool serviceReadyLocked() const;
     std::map<uint64_t, uint64_t> flowPlps_;                 // flow -> the PLPs it was seen on since the selection was last reset
@@ -163,6 +176,7 @@ private:
     int fullFrames_ = 0;                                    // frames with every PLP decoded since the selection was reset
     std::atomic<uint64_t> plpMask_{~0ull};
     std::atomic<bool> allPlps_{false};
+    std::atomic<bool> guideOnly_{false};
 };
 
 } // namespace atsc3
