@@ -6,8 +6,6 @@ run-name: Raspberry Pi image ${{ inputs.version || inputs.deb_run_id || 'latest 
 # It only produces an artifact (OnAir-<version>-raspberrypi-arm64.img.xz + .sha256): nothing is attached to a release here.
 # Where the .deb comes from: deb_run_id (the linux-arm64 artifact of a Release run), else version (a published release, e.g. 4.7.0), else the latest release.
 on:
-  push:
-    branches: [feat48-piimage]   # TEMPORARY: a workflow can only be dispatched once it is on main; remove before merging
   workflow_dispatch:
     inputs:
       version:
