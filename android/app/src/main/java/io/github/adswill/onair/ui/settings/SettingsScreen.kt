@@ -180,6 +180,7 @@ fun SettingsContent(
         },
         SettingItem(2, stringResource(R.string.fox_title), "fox hunt find transmitter locate direction finding walk gps compass beep") { LinkRow(OnAirIcons.Target, stringResource(R.string.fox_title), onOpenFoxHunt) },
         SettingItem(6, stringResource(R.string.run_setup), "setup wizard first run lessons help") { LinkRow(OnAirIcons.Glyph, stringResource(R.string.run_setup), onRunSetup) },
+        SettingItem(3, stringResource(R.string.watch_title), "watch smartwatch wear alerts notification watch list aircraft ship pager call sign") { WatchSettings(s) },
         SettingItem(6, stringResource(R.string.update_title), "update upgrade version apk download install mirror github china check") { UpdateSettings(s) },
         SettingItem(6, stringResource(R.string.verbose_log), "verbose logging debug usb diagnostics advanced") {
             SwitchRow(stringResource(R.string.verbose_log), s.verboseLog, vm::setVerbose, help = stringResource(R.string.verbose_log_help))

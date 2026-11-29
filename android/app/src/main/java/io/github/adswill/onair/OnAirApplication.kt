@@ -14,5 +14,6 @@ class OnAirApplication : Application() {
         AppGraph.init(this)
         AppLog.i("app", CrashLog.header())
         AppGraph.repository                      // starts the receiver thread, reads the settings and the mode table
+        io.github.adswill.onair.watch.WatchAlerts(this, AppGraph.repository).start()   // watch-list alerts (off until the user turns them on)
     }
 }

@@ -365,4 +365,33 @@
     <string name="fox_saved">Saved.</string>
     <string name="fox_save_failed">Could not save the file.</string>
     <string name="fox_privacy">Saved where you choose; nothing is uploaded.</string>
+    <!-- Smartwatch alerts (4.8) -->
+    <string name="channel_watch">Watch-list alerts</string>
+    <string name="channel_watch_desc">A short alert when something on your watch list is received. Your smartwatch shows it too.</string>
+    <string name="watch_title">Watch alerts</string>
+    <string name="watch_send">Send alerts to my watch</string>
+    <string name="watch_send_help">When something on your list is received, OnAir sends a notification. A smartwatch paired with this phone shows it and can open the app or mute alerts for an hour. Off until you turn it on.</string>
+    <string name="watch_kind_aircraft">Aircraft (ICAO or callsign)</string>
+    <string name="watch_kind_ship">Ships (MMSI or name)</string>
+    <string name="watch_kind_ham">Ham call signs</string>
+    <string name="watch_kind_pager">Pager keywords or capcodes</string>
+    <string name="watch_kind_freq">Signals on a frequency (MHz)</string>
+    <string name="watch_kind_aircraft_short">ICAO</string>
+    <string name="watch_kind_ship_short">Ship</string>
+    <string name="watch_kind_ham_short">Call</string>
+    <string name="watch_kind_pager_short">Pager</string>
+    <string name="watch_kind_freq_short">Signal</string>
+    <string name="watch_add_kind">What to watch for</string>
+    <string name="watch_add_text">ICAO, MMSI, call sign, keyword or MHz</string>
+    <string name="watch_add">Add</string>
+    <string name="watch_remove">Remove</string>
+    <string name="watch_quiet">Quiet hours</string>
+    <string name="watch_quiet_help">No alerts between these hours.</string>
+    <string name="watch_quiet_from">From</string>
+    <string name="watch_quiet_to">Until</string>
+    <string name="watch_overhead">overhead</string>
+    <string name="watch_open">Open</string>
+    <string name="watch_mute_hour">Mute 1 h</string>
+    <string name="watch_digest_title">%d more on your watch list</string>
+    <string name="watch_digest_text">Open OnAir to see them.</string>
 </resources>

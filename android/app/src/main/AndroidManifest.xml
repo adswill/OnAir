@@ -79,6 +79,7 @@
         </provider>
         <!-- The package installer's answer to an in-app update (update/UpdateManager.kt); only the system sends to it, through our own PendingIntent. -->
         <receiver android:name=".update.InstallResultReceiver" android:exported="false" />
+        <receiver android:name=".watch.WatchActionReceiver" android:exported="false" />
     </application>
 
 </manifest>
