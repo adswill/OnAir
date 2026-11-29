@@ -507,6 +507,20 @@ struct ZigbeeReceiver::Impl {
         dect2::thread::Frame th;
         if (thread) {   // Thread: no Zigbee NWK / APS reading, the 6LoWPAN layer instead
             th = dect2::thread::analyse(f, psdu.data(), psdu.size());
+            if (f.encrypted && f.secLevel == 5) {   // Thread: link-layer AES-CCM, only with a network key the user imported
+                voicekeys::CallKeyInfo ki; ki.protocol = voicekeys::Protocol::Thread;
+                for (const auto& k : voicekeys::KeyStore::instance().candidates(ki)) {
+                    std::vector<uint8_t> plain;
+                    if (k.key.size() != 16 || !dect2::thread::decryptMac(f, psdu.data(), psdu.size(), k.key.data(), plain)) continue;
+                    std::vector<uint8_t> clear(psdu.begin(), psdu.begin() + (long)f.payloadAt);
+                    clear.insert(clear.end(), plain.begin(), plain.end());
+                    zigbee::Frame zc = f; zc.encrypted = false; zc.decrypted = true; zc.payloadLen = plain.size();
+                    th = dect2::thread::analyse(zc, clear.data(), clear.size());
+                    if (!th.info.empty()) th.info = "decrypted with your key: " + th.info;
+                    f.decrypted = true; f.encrypted = false;
+                    break;
+                }
+            }
             f.hasNwk = f.hasAps = f.zbBeacon = false;
             if (!th.info.empty()) f.info = th.info;
         }
