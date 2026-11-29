@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   core:
-    name: dect2core (${{ matrix.name }})
+    name: dect2core (${{ matrix.target }})
     runs-on: macos-15
     timeout-minutes: 120
     strategy:
@@ -50,11 +50,11 @@ jobs:
           cmake --build build-ios --target dect2core -j "$(sysctl -n hw.ncpu)" > build-ios.log 2>&1 || { grep -nE "error|undefined" build-ios.log | head -60; tail -n 30 build-ios.log; exit 1; }
       - name: Collect the static libraries
         run: |
-          mkdir -p out/${{ matrix.name }}
-          find build-ios -name '*.a' -exec cp {} out/${{ matrix.name }}/ \;
-          ls -la out/${{ matrix.name }}
+          mkdir -p out/${{ matrix.target }}
+          find build-ios -name '*.a' -exec cp {} out/${{ matrix.target }}/ \;
+          ls -la out/${{ matrix.target }}
       - uses: actions/upload-artifact@v7
         with:
-          name: onair-ios-core-${{ matrix.name }}
-          path: out/${{ matrix.name }}
+          name: onair-ios-core-${{ matrix.target }}
+          path: out/${{ matrix.target }}
           retention-days: 7
