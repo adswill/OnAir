@@ -11,7 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -60,7 +60,7 @@ object AircraftPanel : ModePanel {
                 all.isEmpty() -> Label(stringResource(R.string.panel_nothing))
                 rows.isEmpty() -> Label(stringResource(R.string.panel_no_match))
                 else -> LazyColumn(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    items(rows, key = { it.icao }) { a ->
+                    itemsIndexed(rows, key = { i, a -> "${a.icao}#$i" }) { _, a ->
                         Column(Modifier.fillMaxWidth().background(p.panel).padding(horizontal = 10.dp, vertical = 6.dp)) {
                             Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
                                 Text(a.title, color = if (a.emergency) p.bad else p.accent, fontFamily = Mono, fontSize = 14.sp)
@@ -103,7 +103,7 @@ object VesselPanel : ModePanel {
                 all.isEmpty() -> Label(stringResource(R.string.panel_nothing))
                 rows.isEmpty() -> Label(stringResource(R.string.panel_no_match))
                 else -> LazyColumn(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    items(rows, key = { it.mmsi + it.name }) { v ->
+                    itemsIndexed(rows, key = { i, v -> "${v.mmsi}#$i" }) { _, v ->
                         Column(Modifier.fillMaxWidth().background(p.panel).padding(horizontal = 10.dp, vertical = 6.dp)) {
                             Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
                                 Text(v.title, color = p.accent, fontFamily = Mono, fontSize = 14.sp)
