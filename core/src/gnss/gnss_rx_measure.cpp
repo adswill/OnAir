@@ -322,28 +322,67 @@ void GnssReceiver::Impl::measure(double S) {
 // weighted solve of gnss_velocity.cpp. The satellite velocity is the earth-fixed finite difference of its position either side of the transmit time.
 void GnssReceiver::Impl::solveVelocity(const GnssSolution& sl, const std::vector<GnssObs>& obs, const std::vector<GnssMeasurement>& meas, const std::vector<size_t>& idx) {
     rrRows.clear();
+    std::map<int, RrPrev> nowCyc;
+    double tEpoch = 0, tRx = 0;
+    int nMid = 0;
     for (size_t k = 0; k < obs.size(); k++) {
         if (!sl.used[k]) continue;
         const GnssMeasurement& m = meas[idx[k]];
         if (m.sys == GnssGlonass) continue;
+        // the carrier's change since the last epoch gives the Doppler averaged over the epoch (the tracker's own value is its loop's instant, noisy
+        // at a few tenths of m/s); it is a midpoint value, so the satellite state is taken at the midpoint too and the user's change is extrapolated below
+        double dop = m.dopplerHz, dtAvg = 0;
+        if (m.hasCarrier) {
+            const int key = m.sys * 1000 + obs[k].prn;
+            nowCyc[key] = {m.rxTime, m.carrierCycles};
+            auto it = rrPrev.find(key);
+            if (it != rrPrev.end()) {
+                const double dt = m.rxTime - it->second.t;
+                if (dt > 0.5 && dt < 1.6) {
+                    const double avg = (m.carrierCycles - it->second.cycles) / dt;
+                    if (std::fabs(avg - m.dopplerHz) < 30.0) { dop = avg; dtAvg = dt; }
+                }
+            }
+        }
+        tRx = m.rxTime;
+        if (dtAvg > 0) { tEpoch += dtAvg; nMid++; }
         const SatNav& s = navOf(m.sys, obs[k].prn);
-        double p1[3], p2[3], c1, c2;
-        gpsEphemerisState(s.eph, m.txTow - 0.25, p1, &c1);
-        gpsEphemerisState(s.eph, m.txTow + 0.25, p2, &c2);
+        double p1[3], p2[3], p3[3], c1, c2, c3;
+        const double tm = m.txTow - dtAvg * 0.5;
+        gpsEphemerisState(s.eph, tm - 0.25, p1, &c1);
+        gpsEphemerisState(s.eph, tm + 0.25, p2, &c2);
+        gpsEphemerisState(s.eph, tm, p3, &c3);
         GnssRangeRateRow r;
         r.index = (int)k;
         r.group = m.sys == GnssBeidou ? 1 : 0;
-        double d[3] = {obs[k].sat[0] - sl.x[0], obs[k].sat[1] - sl.x[1], obs[k].sat[2] - sl.x[2]};
+        double d[3] = {p3[0] - sl.x[0], p3[1] - sl.x[1], p3[2] - sl.x[2]};
         const double rg = std::sqrt(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]);
         if (rg < 1e6) continue;
         for (int a = 0; a < 3; a++) { r.u[a] = d[a] / rg; r.satVel[a] = (p2[a] - p1[a]) / 0.5; }
-        r.rangeRate = -m.dopplerHz * kC / carrierOf(m.sys, m.fcn);
+        r.rangeRate = -dop * kC / carrierOf(m.sys, m.fcn);
         r.elDeg = sl.elDeg[k]; r.cn0 = m.cn0;
         const double se = std::sin(std::max(r.elDeg, 5.0) * 3.14159265358979 / 180.0);
         r.weight = se * se * std::min(4.0, std::pow(10.0, (m.cn0 - 44.0) / 10.0));
         rrRows.push_back(r);
     }
-    const GnssVelocity v = gnssVelocitySolve(rrRows, fix.latDeg, fix.lonDeg);
+    rrPrev.swap(nowCyc);
+    GnssVelocity v = gnssVelocitySolve(rrRows, fix.latDeg, fix.lonDeg);
+    const GnssVelocity vm = v;
+    // a carrier-averaged velocity belongs to the middle of the epoch: when moving, carry it forward by half an epoch with the change since the last one
+    if (v.ok && nMid * 2 >= (int)rrRows.size() && nMid > 0) {
+        const double dtE = tEpoch / nMid, tNow = tRx;
+        if (v.speedMps > 1.0 && tNow - velMidPrevT > 0.5 && tNow - velMidPrevT < 1.6) {
+            const double f = 0.5 * dtE / (tNow - velMidPrevT);
+            for (int a = 0; a < 3; a++) v.enu[a] += f * (v.enu[a] - velMidPrev[a]);
+            v.speedMps = std::sqrt(v.enu[0] * v.enu[0] + v.enu[1] * v.enu[1]);
+            v.courseDeg = std::fmod(std::atan2(v.enu[0], v.enu[1]) * 180.0 / 3.14159265358979 + 360.0, 360.0);
+            v.vertSpeedMps = v.enu[2];
+        }
+        velMidPrevT = tNow;
+        // keep the unextrapolated midpoint velocity for the next epoch
+        for (int a = 0; a < 3; a++) velMidPrev[a] = vm.enu[a];
+    }
+
     fix.hasVelocity = v.ok;
     if (!v.ok) { fix.speedMps = 0; fix.courseDeg = 0; fix.vertSpeedMps = 0; fix.velSats = 0; fix.velSigmaMps = 0; for (int a = 0; a < 3; a++) fix.velEnuMps[a] = 0; return; }
     fix.speedMps = v.speedMps; fix.courseDeg = v.courseDeg; fix.vertSpeedMps = v.vertSpeedMps;

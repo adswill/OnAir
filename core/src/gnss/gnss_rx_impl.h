@@ -222,6 +222,9 @@ struct GnssReceiver::Impl {
     double clkOff = 0, clkAvg = 0, histNext = 0;
     uint64_t sbasTotal = 0;
     double cfoEst = 0, driftEst = 0;
+    struct RrPrev { double t = 0, cycles = 0; };
+    std::map<int, RrPrev> rrPrev;             // per satellite: the carrier of the last epoch (its change over the epoch is a far quieter Doppler than the tracker's instant one)
+    double velMidPrev[3] = {0, 0, 0}, velMidPrevT = -1e9;
     std::vector<GnssRangeRateRow> rrRows;     // the Doppler range-rate rows of the last epoch (read by the velocity solve; part B's filter takes them too)
     bool cfoValid = false;
     // the search plan: the stage of widening while nothing is found, and the last frequency error that worked
