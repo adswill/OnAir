@@ -222,9 +222,9 @@ static void testChromecastLoopback() {
     th.join();
     dect2::sockClose(ls);
     std::lock_guard<std::mutex> g(mu);
-    CHECK(seen.size() >= 5 && seen[0] == "connection:receiver-0" && seen[1] == "receiver:receiver-0" && seen[2] == "connection:TR9" && seen[3] == "media:TR9", "conversation order (%zu)", seen.size());
+    CHECK(seen.size() >= 5 && !seen.empty() && seen[0] == "connection:receiver-0" && seen[1] == "receiver:receiver-0" && seen[2] == "connection:TR9" && seen[3] == "media:TR9", "conversation order (%zu)", seen.size());
     CHECK(loadPayload.find("\"streamType\":\"LIVE\"") != std::string::npos && loadPayload.find("x-mpegURL") != std::string::npos && loadPayload.find("\"sessionId\":\"S9\"") != std::string::npos, "LOAD payload");
-    CHECK(seen.back() == "receiver:receiver-0", "STOP sent last");
+    CHECK(!seen.empty() && seen.back() == "receiver:receiver-0", "STOP sent last");
 }
 
 int main() {

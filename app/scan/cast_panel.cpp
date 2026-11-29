@@ -18,16 +18,16 @@ void castPanel(App& a) {
     static std::string msg, deviceName;
     const bool haveCc = dect2::cast::Chromecaster::available();
     ImGui::Spacing();
-    ImGui::PushTextWrapPos(0); ImGui::TextColored(pal::heading(), "Cast to a TV or speaker"); ImGui::PopTextWrapPos();
+    ImGui::PushTextWrapPos(0); ImGui::TextColored(pal::heading(), "%s", tr("Cast to a TV or speaker")); ImGui::PopTextWrapPos();
     const int sid = a.engine.player().selected();
     const bool searching = caster.searching() || chrome.searching();
     ImGui::BeginDisabled(searching);
-    if (ImGui::Button("Find devices")) { caster.discover(); if (haveCc) chrome.discover(); pick = -1; msg.clear(); }
+    if (ImGui::Button(tr("Find devices"))) { caster.discover(); if (haveCc) chrome.discover(); pick = -1; msg.clear(); }
     ImGui::EndDisabled();
     ImGui::SameLine();
-    if (searching) ImGui::TextDisabled("looking on your network...");
+    if (searching) ImGui::TextDisabled(tr("looking on your network..."));
     const auto devs = caster.devices();
-    if (!searching && devs.empty() && ImGui::IsItemHovered() == false) ImGui::TextDisabled("Press Find devices. Nothing is sent on the network before that.");
+    if (!searching && devs.empty() && ImGui::IsItemHovered() == false) ImGui::TextDisabled(tr("Press Find devices. Nothing is sent on the network before that."));
     const auto ccs = chrome.devices();
     const int nUp = (int)devs.size();
     for (int i = 0; i < nUp; i++)
@@ -35,7 +35,7 @@ void castPanel(App& a) {
     for (int i = 0; i < (int)ccs.size(); i++)
         if (ImGui::Selectable((ccs[i].name + " (Chromecast)##cc" + std::to_string(i)).c_str(), pick == nUp + i)) pick = nUp + i;
     ImGui::BeginDisabled(pick < 0 || pick >= nUp + (int)ccs.size() || sid < 0);
-    if (ImGui::Button("Cast the playing service")) {
+    if (ImGui::Button(tr("Cast the playing service"))) {
         // the renderer fetches the stream from this computer: the network tuner must be reachable on the network, with a key
         NetTunerStats ns = a.net.stats();
         if (!ns.running || !a.netLan || !a.netKey[0]) {
@@ -64,14 +64,14 @@ void castPanel(App& a) {
             }
             msg = casting ? "" : err;
             a.engine.log(casting ? "casting to " + deviceName : "casting failed: " + err);
-        } else msg = "The network tuner is not reachable from the network.";
+        } else msg = tr("The network tuner is not reachable from the network.");
     }
     ImGui::EndDisabled();
-    if (sid < 0 && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) ImGui::SetTooltip("Play a service first (click it in the list), then pick a device.");
+    if (sid < 0 && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) ImGui::SetTooltip("%s", tr("Play a service first (click it in the list), then pick a device."));
     if (casting) {
-        ImGui::SameLine(); ImGui::TextColored(ImVec4(0.4f, 0.9f, 0.5f, 1), "casting to %s", deviceName.c_str());
+        ImGui::SameLine(); ImGui::TextColored(ImVec4(0.4f, 0.9f, 0.5f, 1), tr("casting to %s"), deviceName.c_str());
         ImGui::SameLine();
-        if (ImGui::SmallButton("stop casting")) {
+        if (ImGui::SmallButton(tr("stop casting"))) {
             std::string err;
             chrome.stop();
             for (auto& d : devs) if (d.name == deviceName) caster.stop(d, err);
@@ -81,15 +81,15 @@ void castPanel(App& a) {
     }
     if (!msg.empty()) { ImGui::PushTextWrapPos(0); ImGui::TextColored(ImVec4(0.95f, 0.4f, 0.3f, 1), "%s", msg.c_str()); ImGui::PopTextWrapPos(); }
     ImGui::PushTextWrapPos(0);
-    ImGui::TextDisabled("Smart TVs and many speakers (DLNA / UPnP). No device in the list? They must be on the same Wi-Fi network as this computer, and the TV's media renderer must be on. Starting takes several seconds. The picture and sound go out as broadcast; your own sound plays on as usual.");
+    ImGui::TextDisabled("%s", tr("Smart TVs and many speakers (DLNA / UPnP). No device in the list? They must be on the same Wi-Fi network as this computer, and the TV's media renderer must be on. Starting takes several seconds. The picture and sound go out as broadcast; your own sound plays on as usual."));
     ImGui::PopTextWrapPos();
 }
 
 // The Cast button of the TV and radio panels: opens the same device list; shows Stop while casting.
 void castButton(App& a) {
-    if (ImGui::Button(gCasting ? "Stop cast##castbtn" : "Cast##castbtn")) {
+    if (ImGui::Button(((gCasting ? std::string(tr("Stop cast")) : std::string(tr("Cast"))) + "##castbtn").c_str())) {
         ImGui::OpenPopup("##castpop");   // while casting, the list has the stop button
     }
-    if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) ImGui::SetTooltip("Send the playing service to a TV or speaker on your network. Nothing is sent until you press Find devices.");
+    if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) ImGui::SetTooltip("%s", tr("Send the playing service to a TV or speaker on your network. Nothing is sent until you press Find devices."));
     if (ImGui::BeginPopup("##castpop")) { castPanel(a); ImGui::EndPopup(); }
 }

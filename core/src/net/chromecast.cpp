@@ -95,9 +95,9 @@ struct Rd {
 
 std::string encodeCastMessage(const CastMsg& m) {
     std::string o;
-    o += "\x08\x00";             // protocol_version = CASTV2_1_0
+    o.append("\x08\x00", 2);           // protocol_version = CASTV2_1_0
     putStr(o, 2, m.src); putStr(o, 3, m.dst); putStr(o, 4, m.ns);
-    o += "\x28\x00";             // payload_type = STRING
+    o.append("\x28\x00", 2);           // payload_type = STRING
     putStr(o, 6, m.payload);
     return o;
 }
