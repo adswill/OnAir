@@ -277,7 +277,7 @@ struct BtcReceiver::Impl {
         const char* ak = btc::acKind(h.lap);
         std::string info;
         if (fhs) {
-            d->hasFhs = true; d->addr = btc::bdAddr(f); d->cod = btc::codText(f.cod); d->major = btc::codMajor(f.cod); d->codRaw = f.cod; d->clk = f.clk;
+            d->hasFhs = true; d->addr = btc::bdAddr(f); d->vendor = btc::bdVendor(f); d->cod = btc::codText(f.cod); d->major = btc::codMajor(f.cod); d->codRaw = f.cod; d->clk = f.clk;
             d->kind = "discoverable device";
             tel.fhsCount++;
             info = "inquiry response: " + d->addr + ", " + d->cod;
