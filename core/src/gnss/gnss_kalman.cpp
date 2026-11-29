@@ -11,11 +11,11 @@ namespace dect2 {
 namespace {
 constexpr double kC = 299792458.0;
 constexpr double kOmegaE = 7.2921151467e-5;
-constexpr double kStaticAcc = 0.02, kMovingAcc = 3.0;     // process noise, m/s^2 (1 sigma)
+constexpr double kStaticAcc = 0.02, kMovingAcc = 6.0;     // process noise, m/s^2 (1 sigma)
 constexpr double kPrInflate = 3.0;                        // the Hatch-smoothed ranges are correlated over the window: their variance counts this much more
 constexpr double kRrSigma = 0.05;                         // m/s at weight 1
 constexpr double kBiasVar = 9.0;                          // m^2: the clock biases start every epoch from the least-squares ones
-constexpr double kDriftQ = 0.1;                           // (m/s)^2 per s
+constexpr double kDriftQ = 0.5;                           // (m/s)^2 per s
 }
 
 void GnssKalman::initFrom(const GnssKfIn& in) {
@@ -110,7 +110,7 @@ bool GnssKalman::update(const GnssKfIn& in, GnssKfOut& out) {
         r.r = (mov ? 1.0 : kPrInflate) * sigU * sigU / std::max(p.weight, 0.02);
         double vp = 0;
         for (int i = 0; i < 3; i++) for (int j = 0; j < 3; j++) vp += r.h[i] * P_[i * N + j] * r.h[j];
-        const double gate = std::max(10.0, 4.0 * std::sqrt(vp + r.r));
+        const double gate = std::max(30.0, 5.0 * std::sqrt(vp + r.r));
         if (std::fabs(r.nu) > gate) continue;
         nisSum += r.nu * r.nu / (vp + r.r); nisN++;
         rows.push_back(r);
@@ -121,8 +121,10 @@ bool GnssKalman::update(const GnssKfIn& in, GnssKfOut& out) {
         scalar(r.h, r.nu, r.r);
     }
     // standing still: the velocity is zero (a pseudo-measurement), so noisy Doppler cannot walk the position
-    if (!mov) {
-        for (int a = 0; a < 3; a++) { double h[N] = {}; h[3 + a] = 1.0; scalar(h, -x_[3 + a], 0.02 * 0.02); }
+    // only when the Doppler speed says still (or there is no Doppler speed): a wrong zero would drag the fix with a weak sky or a drifting oscillator
+    if (!mov && (!in.haveVel || in.plainSpeed < 0.25)) {
+        const double sz = in.haveVel ? 0.02 : 0.1;
+        for (int a = 0; a < 3; a++) { double h[N] = {}; h[3 + a] = 1.0; scalar(h, -x_[3 + a], sz * sz); }
     }
     // range-rate rows: rr = u . (vSat - vUser) + drift[group], measured at the middle of the epoch
     if (mov) for (const GnssRangeRateRow& w : in.rr) {
@@ -139,6 +141,8 @@ bool GnssKalman::update(const GnssKfIn& in, GnssKfOut& out) {
         scalar(h, nu, r);
     }
     for (int a = 0; a < 3; a++) { out.x[a] = x_[a]; out.v[a] = x_[3 + a]; }
+    // a thin sky (fewer than 6 ranges used): the filter has too little to improve on the least-squares fix, which it keeps; the state still runs on
+    if (rows.size() < 6) for (int a = 0; a < 3; a++) out.x[a] = in.lsX[a];
     // the acceleration for the next epoch's feed-forward: change of the filtered velocity over the epoch just closed
     if (!fresh && dt > 0.2) for (int a = 0; a < 3; a++) acc_[a] = 0.7 * (x_[3 + a] - prevV_[a]) / dt;
     for (int a = 0; a < 3; a++) prevV_[a] = x_[3 + a];
