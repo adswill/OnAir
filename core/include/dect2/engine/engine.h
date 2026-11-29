@@ -386,7 +386,7 @@ public:
     // no spectrum fft when headless, autobw needs it
     void setSpectrumEnabled(bool on) { analyzer_.setTransform(on); }
     // display cost: FFT blocks averaged per spectrum frame (16 = every sample at 10 Msps; 4 = a quarter of the FFT work, a noisier trace)
-    void setSpectrumBlocksPerFrame(int n) { analyzer_.setBlocksPerFrame((size_t)(n < 1 ? 1 : n)); zoom_.setBlocksPerFrame((size_t)(n < 1 ? 1 : n)); }
+    void setSpectrumBlocksPerFrame(int n) { specBlocksUser_ = n < 1 ? 1 : n; analyzer_.setBlocksPerFrame((size_t)(n < 1 ? 1 : n)); zoom_.setBlocksPerFrame((size_t)(n < 1 ? 1 : n)); }
     // 4.0 display resolution (docs/WATERFALL-4.0.md): the window of the display transforms (specwin::Type), the overlap of long ones
     // (negative: automatic) and the zoom spectrum. setSpectrumZoom: the view the screen shows (its centre offsetHz from the capture's centre,
     // spanHz wide, px pixels; spanHz 0 = off). When the full-band FFT has fewer bins than pixels there, the visible part is mixed down,
@@ -406,7 +406,7 @@ public:
     void setSpectrumFastRows(double rowsPerSec) { fastRps_ = rowsPerSec; analyzer_.setFastRows(rowsPerSec, rate_.load()); }
     size_t takeFastRows(std::vector<float>& rows, size_t& bins, double& dt, uint64_t& dropped) { return analyzer_.takeFastRows(rows, bins, dt, dropped); }
     int spectrumFft() const { return specFft_.load(); }   // the choice (0: automatic)
-    void setSpectrumFft(int n) { specFft_ = n; analyzer_.setSampleRate(rate_.load()); if (n > 0) analyzer_.resize((size_t)n); else analyzer_.resize(SpectrumAnalyzer::autoSize(rate_.load())); }   // 0: automatic from the sample rate
+    void setSpectrumFft(int n) { specFft_ = n; analyzer_.setSampleRate(rate_.load()); if (n > 0) analyzer_.resize((size_t)n); else analyzer_.resize(autoSpecBins()); }   // 0: automatic from the sample rate
 
     bool latestRx(RxTelemetry& out, uint64_t lastSeq);
 
@@ -947,6 +947,11 @@ private:
     }
     void applyReset();
     std::vector<uint8_t> frameBuf_;
+    // #734 light mode: the spectrum thread steps its automatic bins down when it uses more than 60% of real time (spec_light.h)
+    std::atomic<int> specBlocksUser_{0};   // 0 = the app never chose: wide rates use one block
+    std::atomic<int> specLightStep_{0};
+    size_t autoSpecBins() const;
+    void applySpecBlocks();
     double tSpec_ = 0, tRx_ = 0, tRxCpu_ = 0;   // analysis thread: wall and CPU seconds in the receiver
     double nSamp_ = 0;
     uint64_t logP1Count_ = 0;

@@ -6,6 +6,7 @@
 #include "dect2/common/diag.h"
 #include "dect2/rs/common.h"
 #include "dect2/engine/engine.h"
+#include "dect2/engine/spec_light.h"
 #include "dect2/source/hw_time.h"
 #include "dect2/tv/dvb_text.h"
 #include "dect2/automation/engine.h"
@@ -39,6 +40,15 @@
 #include <vector>
 
 namespace dect2 {
+
+size_t Engine::autoSpecBins() const {
+    const double fs = rate_.load();
+    return speclight::binsAtStep(SpectrumAnalyzer::autoSize(fs), fs, specLightStep_.load());
+}
+void Engine::applySpecBlocks() {
+    const int u = specBlocksUser_.load();
+    analyzer_.setBlocksPerFrame(u > 0 ? (size_t)u : speclight::blocksFor(rate_.load(), SpectrumAnalyzer::kDefaultBlocks));
+}
 static bool isSatDetectActive(int a) { return satmisc::isSatDetectStd(a + 1); }
 
 
@@ -472,7 +482,8 @@ void Engine::applyReset() {
     rxVdl4_.reset();
     rxHrpt_.reset();
     autoMark_ = nSamp_ / std::max(1.0, rate_.load()); lastLockSec_ = autoMark_;
-    analyzer_.resize(specFft_.load() > 0 ? (size_t)specFft_.load() : SpectrumAnalyzer::autoSize(rate_.load()));   // finer bins for a wide capture
+    analyzer_.resize(specFft_.load() > 0 ? (size_t)specFft_.load() : autoSpecBins());   // finer bins for a wide capture
+    applySpecBlocks();
     analyzer_.setSampleRate(rate_.load());
     analyzer_.reset();
     zoom_.reset();   // the zoom spectrum's samples belong to the old tuning too (its plan stays: the screen asks again each frame)
