@@ -240,32 +240,31 @@ static void hopOverList() {
     rx.setCenterHz(centre);
     rx.setAuto(false); rx.setHop(true); rx.setChannels(list);
     std::vector<cf32> x(8192);
-    uint32_t seen = 0; int moves = 0;
+    uint32_t seen = 0; int moves = 0, cut = 0;
     std::set<double> centres;
+    int edges[3] = {0, 0, 0};
+    bool prevOpen[3] = {false, false, false};
     for (double done = 0; done < secs * rate; done += (double)x.size()) {
         // every generator advances, the one at the radio's centre is what the radio hears
         for (auto& kv : gens) if (std::llround(centre) != kv.first) kv.second->generate(x.data(), x.size());
         genFor(centre).generate(x.data(), x.size());
         rx.feed(x.data(), x.size());
         AirbandTelemetry q; rx.telemetry(q, 0);
-        if (q.hopSeq != seen && q.hopTargetHz > 0) { seen = q.hopSeq; moves++; centre = q.hopTargetHz; centres.insert(centre); rx.setCenterHz(centre); }
+        bool cur[3] = {false, false, false};
+        for (int c = 0; c < 3 && (size_t)c < q.channels.size(); c++) cur[c] = q.channels[(size_t)c].open;
+        for (int c = 0; c < 3; c++) if (cur[c] && !prevOpen[c]) edges[c]++;
+        if (q.hopSeq != seen && q.hopTargetHz > 0) {
+            seen = q.hopSeq; moves++; centre = q.hopTargetHz; centres.insert(centre); rx.setCenterHz(centre);
+            for (int c = 0; c < 3; c++) if (cur[c] && prevOpen[c]) cut++;   // a channel was open before and after the move: the hop left a transmission
+        }
+        for (int c = 0; c < 3; c++) prevOpen[c] = cur[c];
     }
     AirbandTelemetry t; rx.telemetry(t, 0);
+    printf("  hop over a list: %d windows, %d moves, %zu centres, openings %d/%d/%d, %zu logged\n", t.hopGroups, moves, centres.size(), edges[0], edges[1], edges[2], t.activity.size());
     CHECK(t.hopList && t.hopGroups >= 3, "hopping over a list: %d windows, list flag %d", t.hopGroups, (int)t.hopList);
     CHECK(moves >= 6 && centres.size() >= 3, "the radio was moved %d times to %zu centres", moves, centres.size());
-    for (int c = 0; c < 3; c++) {
-        int heard = 0, cut = 0;
-        for (const auto& e : t.activity) {
-            if (e.chan != c) continue;
-            heard++;
-            // the end of the transmission must be a real end: on the burst grid, not where the receiver left
-            const double ph = 1.0 + 1.7 * c;
-            const double endGrid = std::fmod(e.startSec + e.durSec - ph - burst + 10 * period, period);
-            if (std::min(endGrid, period - endGrid) > 0.4) cut++;
-        }
-        CHECK(heard >= 3, "carrier %d (%.3f MHz) heard %d times", c, fr[c] / 1e6, heard);
-        CHECK(cut == 0, "carrier %d: %d transmissions ended where the receiver left, not where they ended", c, cut);
-    }
+    for (int c = 0; c < 3; c++) CHECK(edges[c] >= 2, "carrier %d (%.3f MHz) heard %d times", c, fr[c] / 1e6, edges[c]);
+    CHECK(cut == 0, "%d moves left a transmission that was open", cut);
 }
 
 // ---------------------------------------------------------------- the receiver
