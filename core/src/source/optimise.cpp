@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
 #include "dect2/source/optimise.h"
+#include <cmath>
 
 namespace dect2 {
 
@@ -47,6 +48,32 @@ std::string SignalOptimiser::verdict() const {
     if (sawOverload_) return "The radio overloads at higher gain: keep the gain lower or add a filter";
     if (improved_) return "Found a better setting";
     return "Nothing helped: the signal is weak, a better antenna or a better position would help";
+}
+
+void OptimiseRun::start(double now, double g, double lo, double hi, double step, Timing t) {
+    std::vector<OptCandidate> c;
+    for (double v = lo; v <= hi + 1e-9; v += step) if (std::fabs(v - g) > 1e-9) c.push_back({OptCandidate::Gain, v});
+    t_ = t; start_ = g; tStep_ = now; sum_ = 0; n_ = nLocked_ = done_ = 0; over_ = false;
+    total_ = (int)c.size() + 1;
+    opt_.start(c, g, 0, 0, 0.5);
+}
+bool OptimiseRun::cancel() { return opt_.cancel(); }
+bool OptimiseRun::tick(double now, const OptSample& s) {
+    if (!opt_.active()) return false;
+    if (now - tStep_ < t_.settleSec) return false;   // the new gain is still reaching the samples
+    n_++;
+    if (s.locked) { nLocked_++; sum_ += s.marginDb; }
+    if (s.overload) over_ = true;
+    if (now - tStep_ < t_.settleSec + t_.measureSec) return false;
+    const bool locked = nLocked_ * 2 > n_;   // the mode held the lock for most of the window
+    OptMeasure m;
+    m.locked = locked; m.overload = over_;
+    m.score = locked ? sum_ / nLocked_ : -50;   // no lock reads far below any real margin
+    const double before = opt_.current().gainDb;
+    opt_.update(m);
+    done_++;
+    tStep_ = now; sum_ = 0; n_ = nLocked_ = 0; over_ = false;
+    return opt_.current().gainDb != before || !opt_.active();
 }
 
 }  // namespace dect2

@@ -1072,6 +1072,8 @@ void applyFfmpegDirFromPrefs();   // Settings > Advanced: external FFmpeg folder
 void loadFeedPrefs(App& a);         // feeds_ui.cpp: the data feed settings, and starts the ones that are on
 void saveFeedPrefs(const App& a);
 void gainOptButtons(App& a, bool running);   // gain_opt_ui.cpp: "Optimise gain" / "Cancel" and "Undo gain" on the gain row
+void marginOptimiseButton(App& a);            // gain_opt_ui.cpp: "Optimise" / "Cancel" beside the margin meter (runs from gainOptTick)
+void marginOptimiseTick(App& a);
 void gainOptTick(App& a);                      // every frame (gainControl): runs the sweep
 // agc_ui.cpp: the auto-gain loop's glue to the app
 void agcReset(App& a);                         // the AGC starts afresh (switched on, or the gain was changed by something else)

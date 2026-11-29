@@ -92,6 +92,32 @@ int main() {
     opt5.start(c2, 30, 1e6, 0);
     opt5.update({0, false, false}); opt5.update({0, false, false}); opt5.update({0, false, false});
     CHECK(opt5.finished() && opt5.verdict().find("antenna") != std::string::npos, "no-lock verdict: %s", opt5.verdict().c_str());
+    // OptimiseRun against a fake radio with a margin peak at 30 dB gain; overloads from 45 dB; the clock runs at 10 Hz
+    {
+        auto drive = [&](OptimiseRun& r, double& gain, double& t, double stopAt) {
+            while (r.active() && t < stopAt) {
+                bool over;
+                const double sc = fakeScore(gain, 1e6, over);
+                if (r.tick(t, {true, sc, over})) gain = r.gainDb();
+                t += 0.1;
+            }
+        };
+        OptimiseRun r;
+        double gain = 50, t = 0;
+        r.start(t, gain, 10, 60, 5);
+        drive(r, gain, t, 1e4);
+        CHECK(r.finished() && r.improved(), "run finished and improved");
+        CHECK(std::fabs(gain - 30) < 1e-9, "run lands on the peak, got %g", gain);
+        CHECK(r.progress() > 0.99, "progress complete");
+        OptimiseRun rc;
+        gain = 50; t = 0;
+        rc.start(t, gain, 10, 60, 5);
+        drive(rc, gain, t, 20);   // part way: the gain has moved off the start
+        CHECK(rc.active() && gain != 50, "cancel test: search under way, gain %g", gain);
+        CHECK(rc.cancel(), "cancel while running");
+        gain = rc.gainDb();
+        CHECK(gain == 50 && !rc.active(), "cancel restores the start gain, got %g", gain);
+    }
     printf(fails ? "margin tests FAILED (%d)\n" : "margin tests passed\n", fails);
     return fails ? 1 : 0;
 }

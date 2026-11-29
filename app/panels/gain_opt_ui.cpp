@@ -4,7 +4,11 @@
 // "Optimise gain": the button, the sweep that drives GainOptimiser (core/src/source/gain_opt.cpp) from the engine's telemetry and spectrum, the progress / result
 // line and the undo. The AGC is paused for the sweep and stays off after it (it would move the gain the sweep chose); Undo puts the gain and the AGC back.
 #include "../app.h"
+#include "dect2/source/margin.h"
+#include "dect2/source/optimise.h"
+#include "ui/theme.h"
 #include <cmath>
+#include <map>
 
 using namespace dect2;
 
@@ -44,7 +48,75 @@ const char* howText(GainOptimiser::Result r) {
     }
 }
 
+// One-click Optimise next to the margin meter (core/source/optimise.h): steps the gain, reads the mode's margin back, keeps the best, Cancel puts the start back
+struct MarginRun {
+    OptimiseRun run;
+    GainSetting undo{};
+    int undoDb = 0;
+    bool undoAgc = false, ran = false;
+    double endedAt = 0;
+    std::string text;
+};
+std::map<const App*, MarginRun>& marginRuns() { static std::map<const App*, MarginRun> m; return m; }
+
+void marginRestore(App& a, MarginRun& m) {
+    setGain(a, m.undoDb, &m.undo);
+    apply(a);
+    a.agcOn = m.undoAgc; agcReset(a);
+}
+
 } // namespace
+
+void marginOptimiseTick(App& a) {
+    MarginRun& m = marginRuns()[&a];
+    if (!m.run.active()) return;
+    const bool ok = a.engine.running() && a.devIdx >= 0 && a.devIdx < (int)a.devices.size() && a.devices[(size_t)a.devIdx].isRadio() && !a.gopt.opt.active();
+    if (!ok) { m.run.cancel(); if (a.devIdx >= 0 && a.devIdx < (int)a.devices.size() && a.devices[(size_t)a.devIdx].isRadio()) marginRestore(a, m); m.text.clear(); return; }
+    const Margin mg = marginFor(a.rx);
+    OptSample sm; sm.locked = mg.valid; sm.marginDb = mg.db; sm.overload = a.spec.stats.clipFraction > 0.001f;
+    if (m.run.tick(ImGui::GetTime(), sm)) {
+        setGain(a, (int)std::lround(m.run.gainDb()));
+        apply(a);
+    }
+    if (!m.run.active()) {
+        m.ran = true; m.endedAt = ImGui::GetTime();
+        m.text = m.run.verdict();
+        if (!m.run.improved()) marginRestore(a, m); else savePrefs(a);
+        a.agcOn = m.undoAgc;
+        a.engine.log("margin optimise: " + std::to_string((int)std::lround(m.run.gainDb())) + " dB (was " + std::to_string(m.undoDb) + " dB): " + m.text);
+    }
+}
+
+// the button beside the margin meter: Optimise, or Cancel with progress while it runs, then the plain-words verdict for a while
+void marginOptimiseButton(App& a) {
+    MarginRun& m = marginRuns()[&a];
+    int lo = 0, hi = 0;
+    if (m.run.active()) {
+        ImGui::SameLine(0, 14 * gUi);
+        ImGui::TextColored(pal::heading(), "%s %d %%", tr("Optimising"), (int)std::lround(m.run.progress() * 100));
+        ImGui::SameLine(0, 8 * gUi);
+        if (ImGui::SmallButton(tr("Cancel"))) { m.run.cancel(); marginRestore(a, m); m.text.clear(); m.ran = false; }
+        return;
+    }
+    const bool can = a.engine.running() && a.devIdx >= 0 && a.devIdx < (int)a.devices.size() && gainRange(a, lo, hi) && !a.gopt.opt.active() && !a.sweep.active() && marginFor(a.rx).valid;
+    ImGui::SameLine(0, 14 * gUi);
+    ImGui::BeginDisabled(!can);
+    if (ImGui::SmallButton(tr("Optimise"))) {
+        m.undoDb = currentGain(a);
+        m.undo = GainSetting{a.tune.lnaDb, a.tune.vgaDb, a.tune.ampOn};
+        m.undoAgc = a.agcOn; m.ran = false; m.text.clear();
+        a.agcOn = false;
+        m.run.start(ImGui::GetTime(), m.undoDb, lo, hi, std::max(2, (hi - lo) / 12));
+        a.engine.log("margin optimise: stepping the gain " + std::to_string(lo) + " to " + std::to_string(hi) + " dB from " + std::to_string(m.undoDb) + " dB");
+    }
+    ImGui::EndDisabled();
+    if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+        ImGui::SetTooltip("%s", tr("Steps the gain, reads how far above the decode threshold the signal is at each step and keeps the best setting. Takes under a minute and needs a locked signal. Cancel puts the gain back."));
+    if (m.ran && ImGui::GetTime() - m.endedAt < 25 && !m.text.empty()) {
+        ImGui::SameLine(0, 8 * gUi);
+        ImGui::TextColored(m.run.improved() ? pal::okGreen() : pal::warnAmber(), "%s", tr(m.text.c_str()));
+    }
+}
 
 void gainOptButtons(App& a, bool running) {
     GainOptSession& s = a.gopt;
@@ -91,6 +163,7 @@ void gainOptButtons(App& a, bool running) {
 }
 
 void gainOptTick(App& a) {
+    marginOptimiseTick(a);
     GainOptSession& s = a.gopt;
     if (!s.opt.active()) return;
     const bool ok = a.engine.running() && a.devIdx >= 0 && a.devIdx < (int)a.devices.size() && a.devices[(size_t)a.devIdx].isRadio() && !a.sweep.active();

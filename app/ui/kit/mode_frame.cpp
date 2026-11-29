@@ -8,7 +8,7 @@
 #include "dect2/session/session_store.h"
 #include "dect2/session/track_book.h"
 #include "dect2/source/margin.h"
-#include "dect2/source/margin.h"
+#include "ui/theme.h"
 #include "i18n/i18n.h"
 #include "ui/scale.h"
 #include <cstdio>
@@ -141,7 +141,7 @@ void modeHeader(const HeaderInfo& h) {
     for (size_t i = 0; i < keep; i++) {
         ImGui::SameLine(0, i ? 14 * u : 0);
         if (i == 0) ImGui::TextUnformatted(f[i].c_str());
-        else if (mg.valid && f[i] == mgText) ImGui::TextColored(mg.level == dect2::MarginLevel::Green ? ImVec4(0.35f, 0.8f, 0.45f, 1) : mg.level == dect2::MarginLevel::Amber ? ImVec4(0.9f, 0.7f, 0.2f, 1) : ImVec4(0.9f, 0.35f, 0.3f, 1), "%s", f[i].c_str());
+        else if (mg.valid && f[i] == mgText) ImGui::TextColored(mg.level == dect2::MarginLevel::Green ? pal::okGreen() : mg.level == dect2::MarginLevel::Amber ? pal::warnAmber() : pal::badRed(), "%s", f[i].c_str());
         else ImGui::TextDisabled("%s", f[i].c_str());
     }
     if (ImGui::IsItemHovered() || ImGui::IsMouseHoveringRect(p, ImVec2(p.x + avail, p.y + ImGui::GetTextLineHeight()))) {
@@ -149,6 +149,7 @@ void modeHeader(const HeaderInfo& h) {
         for (size_t i = keep; i < f.size(); i++) tip += "\n" + f[i];
         ImGui::SetTooltip("%s", tip.c_str());
     }
+    if (gTabOwner && (mg.valid || avail >= 360 * u)) marginOptimiseButton(*gTabOwner);   // one-click Optimise beside the margin meter
 }
 
 }  // namespace kit
