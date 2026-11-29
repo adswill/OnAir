@@ -33,8 +33,8 @@ targets:
           - $(SRCROOT)/../core/include
           - $(SRCROOT)/../android/native/src
         GCC_PREPROCESSOR_DEFINITIONS: ["DECT2_IOS=1", "ONAIR_VERSION=\\\"4.8-ios\\\""]
-        "OTHER_LDFLAGS[sdk=iphonesimulator*]": ["-Wl,-filelist,$(SRCROOT)/build/simulator.filelist", "-lc++", "-lz", "-lresolv"]
-        "OTHER_LDFLAGS[sdk=iphoneos*]": ["-Wl,-filelist,$(SRCROOT)/build/device.filelist", "-lc++", "-lz", "-lresolv"]
+        "OTHER_LDFLAGS[sdk=iphonesimulator*]": ["$(inherited)", "-Wl,-filelist,$(SRCROOT)/build/simulator.filelist", "-lc++", "-lz", "-lresolv"]
+        "OTHER_LDFLAGS[sdk=iphoneos*]": ["$(inherited)", "-Wl,-filelist,$(SRCROOT)/build/device.filelist", "-lc++", "-lz", "-lresolv"]
         OTHER_LDFLAGS: ["$(inherited)", "-framework", "Accelerate", "-framework", "AudioToolbox", "-framework", "CoreAudio", "-framework", "CoreFoundation", "-framework", "Security", "-framework", "SystemConfiguration"]
         ENABLE_USER_SCRIPT_SANDBOXING: NO
     info:
