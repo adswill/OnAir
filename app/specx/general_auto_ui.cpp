@@ -223,7 +223,8 @@ void generalAutoPlot(App& a, int plotId, ImVec2 plotMin, ImVec2 plotSize, double
         const float bx0 = xOf(mhz - l->d.bwHz / 2e6), bx1 = xOf(mhz + l->d.bwHz / 2e6);
         dl->AddRectFilled(ImVec2(bx0, plotMin.y), ImVec2(std::max(bx1, bx0 + 2.f), plotMax.y), confCol(l->confidence, plotId ? 22 : 26));
         char t[160];
-        snprintf(t, sizeof t, "%s  %s  %.0f%%", l->d.name.c_str(), bwText(l->d.bwHz).c_str(), l->confidence * 100);
+        if (l->d.detail.empty()) snprintf(t, sizeof t, "%s  %s  %.0f%%", l->d.name.c_str(), bwText(l->d.bwHz).c_str(), l->confidence * 100);
+        else snprintf(t, sizeof t, "%s: %s  %s  %.0f%%", l->d.name.c_str(), l->d.detail.c_str(), bwText(l->d.bwHz).c_str(), l->confidence * 100);   // a display emission: its timing
         const bool cd = canOpen(l->d);
         const char* dec = tr("Decode");
         const float tw = font->CalcTextSizeA(fs, FLT_MAX, 0, t).x, dw = cd ? font->CalcTextSizeA(fs, FLT_MAX, 0, dec).x + 2 * padX : 0, xw = font->CalcTextSizeA(fs, FLT_MAX, 0, "x").x + 2 * padX;

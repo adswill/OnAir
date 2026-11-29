@@ -86,6 +86,21 @@ int main() {
         CHECK(r.matches.size() >= 2 && listed(r, "1920x1080 50 Hz"), "alternatives not listed (%zu)", r.matches.size());
         printf("%s", t.c_str());
     }
+    {   // #475: a 1080p60 display seen only at its third harmonic (445.5 MHz), the common case when the fundamental is weak
+        const int ti = findTiming("1920x1080 60 Hz");
+        const double p = timings()[(size_t)ti].pclkHz;
+        // a narrow capture, and a wide one (56 Msps, the harmonic well off the centre, as in the overview): the timing must come out, not only "a display"
+        struct W { double rate, seconds, centreOff; };
+        const W kW[] = {{2e6, 0.3, 230e3}, {2e6, 0.3, -400e3}, {10e6, 0.1, 1.3e6}, {56e6, 0.02, -3.2e6}};
+        int seed = 500;
+        for (const W& w : kW) for (double ppm : {-6.7, 60.0}) {
+            GenConfig g;
+            g.timing = ti; g.rateHz = w.rate; g.rfCentreHz = 3 * p + w.centreOff; g.seconds = w.seconds; g.ppm = ppm; g.levelDb = 36; g.combDb = -20; g.seed = (uint64_t)seed++;
+            const std::vector<cf32> x = generateIq(g);
+            const Result r = analyseIq(x.data(), x.size(), g.rateHz, g.rfCentreHz);
+            CHECK(r.found && std::string(nameOf(r)) == "1920x1080 60 Hz", "h3 %.0f Msps off %+.0f kHz %+.1f ppm: found %d best %s (%s)", w.rate / 1e6, w.centreOff / 1e3, ppm, r.found, nameOf(r), r.summary.c_str());
+        }
+    }
     {   // not a display
         // a lone carrier at a clock frequency: one line is not enough
         std::vector<float> db(20000, -100.f);

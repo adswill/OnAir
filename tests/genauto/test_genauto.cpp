@@ -247,7 +247,26 @@ static void endToEnd() {
     }
 }
 
+// the label of a display emission carries its timing (#475): the overview label said only "Local display / HDMI emission"
+static void displayTiming() {
+    sigid::Result r;
+    r.f.valid = true; r.f.rfHz = 445.5e6; r.f.obwHz = 4.32e6;
+    r.verdict = sigid::VerdictLikely;
+    sigid::Candidate c;
+    c.name = "Local display / HDMI emission, not your SDR"; c.family = "Interference"; c.confidence = 0.96;
+    c.why = "1920x1080 60 Hz (CEA-861 VIC 16), pixel clock 148.4990 MHz, 96 %";
+    r.cands.push_back(c);
+    Detection d;
+    CHECK(fromResult(r, 445.5e6, d), "display candidate gives a detection");
+    CHECK(d.detail == "1920x1080 60 Hz", "timing in the label detail: '%s'", d.detail.c_str());
+    r.cands[0].why = "Display-like clock 148.4990 MHz, not a standard timing, about 2200 pixels per line, 60 %";
+    CHECK(fromResult(r, 445.5e6, d) && d.detail == "Display-like clock 148.4990 MHz", "unknown timing detail '%s'", d.detail.c_str());
+    r.cands[0].family = "Digital voice";
+    CHECK(fromResult(r, 445.5e6, d) && d.detail.empty(), "other families carry no detail");
+}
+
 int main() {
+    displayTiming();
     stateMachine();
     endToEnd();
     return testSummary("genauto");
