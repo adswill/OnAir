@@ -9,6 +9,8 @@
 #include "dect2/muse/muse_proto.h"
 #include <complex>
 #include <vector>
+#include "dect2/engine/mode_synth.h"
+#include <memory>
 
 namespace dect2::muse {
 
@@ -33,3 +35,8 @@ std::vector<std::complex<float>> museFmIq(const std::vector<float>& bb, double f
 double museRrc(double t, double beta = 0.1);
 
 } // namespace dect2::muse
+
+namespace dect2 {
+// Engine test signal: a smooth colour test picture in MUSE, repeated for ever (SynthConfig: snrDb = carrier to noise in 20 MHz, cfoHz). Needs 20 Msps or more.
+std::unique_ptr<ModeSynth> makeMuseSynth(const SynthConfig& cfg, double sampleRate);
+} // namespace dect2

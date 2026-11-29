@@ -278,6 +278,7 @@ void Engine::configureReceiver(int a, double r) {
     case 903: { double c; { std::lock_guard<std::mutex> lk(tuneMu_); c = lastTune_.centerHz; } rxAuracast_.configure(r, c); break; }   // Auracast: the capture's RF centre
     case 907: rxXf_.configure(r); break;
     case 908: rxWhart_.configure(r); break;
+    case 909: rxMuse_.configure(r); break;
     case 900: rxRpr_.configure(r); break;
     case 238: rxPh2_.configure(r); break;
     case 239: rxPh3_.configure(r); break;
@@ -531,6 +532,7 @@ void Engine::placeReceiver(int a, double o, double centreHz, double dialHz, doub
     case 903: rxAuracast_.setSignalOffset(o); break;
     case 907: rxXf_.setSignalOffset(o); rxXf_.setCenterHz(centreHz); break;
     case 908: rxWhart_.setCenterHz(lastDev_.isRadio() ? centreHz : 0.0); break;
+    case 909: rxMuse_.setSignalOffset(o); break;
     case 900: rxRpr_.setSignalOffset(o); break;
     case 238: rxPh2_.setSignalOffset(o); break;
     case 239: rxPh3_.setSignalOffset(o); break;

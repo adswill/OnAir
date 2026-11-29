@@ -121,6 +121,7 @@
 #include "dect2/sidewalk/sidewalk_tel.h"
 #include "dect2/lrfhss/lrfhss_tel.h"
 #include "dect2/auracast/auracast_tel.h"
+#include "dect2/muse/muse_tel.h"
 #include "dect2/whart/whart_tel.h"
 #include "dect2/esubghz/esubghz_tel.h"
 #include "dect2/roshf/roshf_tel.h"
@@ -295,6 +296,7 @@ struct RxTelemetry {
     SidewalkTelemetry sidewalk;   // valid when standard == 906 (Amazon Sidewalk, family 905, engine standard 907)
     DvbNipTelemetry dvbnip;   // valid when standard == 905 (DVB-NIP, family 904, engine standard 906)
     WhartTelemetry whart;   // valid when standard == 908 (WirelessHART, family 907, engine standard 909)
+    MuseTelemetry muse;   // valid when standard == 909 (MUSE, family 908, engine standard 910)
     AuracastTelemetry auracast;   // valid when standard == 903 (Auracast, family 902, engine standard 904)
     LrfhssTelemetry lrfhss;   // valid when standard == 904 (LR-FHSS, family 903, engine standard 905)
     cmmb::Telemetry cmmb;   // valid when standard == 902 (CMMB, family 901, engine standard 903)
