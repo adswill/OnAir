@@ -6,6 +6,7 @@
 #include "dect2/muse/muse_picture.h"
 #include "dect2/muse/muse_sync.h"
 #include <algorithm>
+#include <array>
 #include <chrono>
 #include <cmath>
 #include <cstdio>
@@ -26,7 +27,7 @@ static MusePicture makePicture() {
                 for (int k = 0; k < 3; k++) c[k] = (float)(bars[i][k] * (1 - m) + bars[std::min(7, i + 1)][k] * m);
             } else {
                 const double dx = x - p.w / 2.0, dy = y - 796.0;
-                const float v = (float)(0.5 + 0.4 * std::cos(kPi * 2.1e-4 * (dx * dx + dy * dy)));
+                const float v = (float)(0.5 + 0.4 * std::cos(kPi * 1.1e-4 * (dx * dx + dy * dy)));
                 c[0] = c[1] = c[2] = v;
             }
             for (int k = 0; k < 3; k++) p.rgba[((size_t)y * p.w + x) * 4 + k] = (uint8_t)std::lround(std::clamp(c[k], 0.f, 1.f) * 255);
@@ -36,6 +37,16 @@ static MusePicture makePicture() {
 }
 
 struct Psnr { double luma, rgb; };
+// luma PSNR over rows [y0,y1) with the decoded picture shifted by (dx,dy) against the reference
+static double psnrRegion(const MusePicture& ref, const MuseRgba& got, int y0, int y1, int dx = 0, int dy = 0) {
+    double e = 0; size_t n = 0;
+    for (int y = y0; y < y1; y++)
+        for (int x = 24; x < 1098; x++) {
+            const uint8_t* a = &ref.rgba[((size_t)y * 1122 + x) * 4]; const uint8_t* b = &got.rgba[((size_t)(y + dy) * 1122 + x + dx) * 4];
+            const double d = (0.212 * a[0] + 0.701 * a[1] + 0.087 * a[2]) - (0.212 * b[0] + 0.701 * b[1] + 0.087 * b[2]); e += d * d; n++;
+        }
+    return 10 * std::log10(255.0 * 255.0 / std::max(e / n, 1e-6));
+}
 static Psnr psnr(const MusePicture& ref, const MuseRgba& got) {
     double ey = 0, er = 0; size_t n = 0;
     for (int y = 24; y < 1008; y++)
@@ -49,7 +60,7 @@ static Psnr psnr(const MusePicture& ref, const MuseRgba& got) {
     return {10 * std::log10(255.0 * 255.0 / std::max(ey / n, 1e-6)), 10 * std::log10(255.0 * 255.0 / std::max(er / n, 1e-6))};
 }
 
-struct Result { bool locked = false; int frames = 0; double lockMs = -1, firstFrameMs = -1; Psnr p{0, 0}; bool ctrlOk = false, levelsOk = false, pulseOk = false; double ppm = 0; unsigned missed = 0, reanchors = 0; };
+struct Result { bool locked = false; int frames = 0; double lockMs = -1, firstFrameMs = -1; Psnr p{0, 0}; std::vector<float> levels; std::array<Control, 2> ctrl; bool ctrlOk = false, levelsOk = false, pulseOk = false; double ppm = 0; unsigned missed = 0, reanchors = 0; };
 
 static Result run(const std::vector<float>& rf, const MusePicture& pic) {
     Result r;
@@ -70,6 +81,7 @@ static Result run(const std::vector<float>& rf, const MusePicture& pic) {
     if (!all.empty()) {
         const MuseSyncFrame& f = all.back();
         r.firstFrameMs = all.front().endSample / d.outRate() * 1e3;
+        r.levels = f.levels; r.ctrl = f.ctrl;
         r.levelsOk = f.levelsOk; r.pulseOk = f.pulseOk;
         r.ctrlOk = f.ctrl[0].motionInfo == 1 && f.ctrl[1].motionInfo == 1 && f.ctrl[0].hMotion == 5 && f.ctrl[1].still == 1;
         r.p = psnr(pic, musePicture(f.levels, f.ctrl));
@@ -95,10 +107,29 @@ int main() {
     Control c; c.motionInfo = 1; c.still = 1; c.hMotion = 5;
     const MuseFrameOut fr = museGenerateFrame(pic, c);
 
+    // 0. picture stage alone (generator baseband straight into the decoder): where is the loss?
+    {
+        std::array<Control, 2> cc; cc[0] = c; cc[0].fieldPhaseY = 0; cc[1] = c; cc[1].fieldPhaseY = 1;
+        const MuseRgba d = musePicture(fr.baseband, cc);
+        std::printf("direct decode: luma PSNR bars %.1f dB, plate %.1f dB, whole %.1f dB\n", psnrRegion(pic, d, 24, 540), psnrRegion(pic, d, 580, 1008), psnrRegion(pic, d, 24, 1008));
+        for (int dy = -1; dy <= 1; dy++) { std::printf("  shift dy %+d:", dy); for (int dx = -2; dx <= 2; dx++) std::printf(" %.1f", psnrRegion(pic, d, 580, 1008, dx, dy)); std::printf("\n"); }
+        for (int dy = -1; dy <= 1; dy++) { std::printf("  bars shift dy %+d:", dy); for (int dx = -2; dx <= 2; dx++) std::printf(" %.1f", psnrRegion(pic, d, 30, 530, dx, dy)); std::printf("\n"); }
+        std::vector<float> rx(fr.baseband.size()); museEmulateRx(fr.baseband.data(), rx.data());
+        double e = 0; size_t n = 0;
+        for (int f = 0; f < 2; f++) for (int r = 0; r < kFieldRows; r++) for (int k = 0; k < kLumaW; k++) { const size_t i = (size_t)(kLumaRow0[f] + r) * kW + kLumaCol0 + k; const double q = rx[i] - fr.target[i]; e += q * q; n++; }
+        std::printf("  receiver stages vs target in the luma area: rms %.3f levels\n", std::sqrt(e / n));
+    }
+
     // 1. clean chain
     const std::vector<float> rf4 = museFmRf(repeat(fr.baseband, 4));
     const Result a = run(rf4, pic);
     print("clean", a);
+    if (!a.levels.empty()) {
+        double e = 0; size_t n = 0;
+        for (int f = 0; f < 2; f++) for (int r = 0; r < kFieldRows; r++) for (int k = 0; k < kLumaW; k++) { const size_t i = (size_t)(kLumaRow0[f] + r) * kW + kLumaCol0 + k; const double q = a.levels[i] - fr.baseband[i]; e += q * q; n++; }
+        std::printf("  sync levels vs generator baseband (luma area): rms %.3f levels; field phases %d %d, chroma phases %d %d\n", std::sqrt(e / n),
+                    a.ctrl[0].fieldPhaseY.value_or(-1), a.ctrl[1].fieldPhaseY.value_or(-1), a.ctrl[0].framePhaseC.value_or(-1), a.ctrl[1].framePhaseC.value_or(-1));
+    }
     if (!a.locked || a.frames < 2) { fails++; std::printf("FAIL: no lock / frames\n"); }
     if (a.p.luma < 28.0) { fails++; std::printf("FAIL: luma PSNR %.1f < 28\n", a.p.luma); }
     if (!a.ctrlOk || !a.levelsOk || !a.pulseOk) { fails++; std::printf("FAIL: control / levels / frame pulses\n"); }
