@@ -8,9 +8,11 @@
 #include "dect2/tv/demo_ts.h"
 #include "dect2/source/synth_media.h"
 #include "../common/tmp_path.h"
+extern "C" {
 #include <libavcodec/avcodec.h>
 #include <libavformat/avformat.h>
 #include <libavutil/channel_layout.h>
+}
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
