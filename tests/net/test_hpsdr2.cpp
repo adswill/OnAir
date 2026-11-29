@@ -27,8 +27,13 @@ static sock_t bindUdp(int& port) {
     socklen_t l = sizeof a;
     getsockname(s, (sockaddr*)&a, &l);
     port = ntohs(a.sin_port);
+#ifdef _WIN32
+    const DWORD tv = 50;   // Windows takes milliseconds as a DWORD; a timeval there reads as 0 = block forever
+    setsockopt(s, SOL_SOCKET, SO_RCVTIMEO, (const char*)&tv, sizeof tv);
+#else
     timeval tv{0, 50000};
     setsockopt(s, SOL_SOCKET, SO_RCVTIMEO, (const char*)&tv, sizeof tv);
+#endif
     return s;
 }
 
@@ -192,6 +197,13 @@ static void testStream() {
 }
 
 int main() {
+    // an overall deadline: a hang must fail the test with a message, never run into the ctest timeout
+    std::thread([] {
+        std::this_thread::sleep_for(std::chrono::seconds(40));
+        printf("hpsdr2: FAILED, no result after 40 s (hung)\n");
+        fflush(stdout);
+        std::_Exit(2);
+    }).detach();
     testPackets();
     testStream();
     printf(fails ? "hpsdr2: FAILED\n" : "hpsdr2: all passed\n");
