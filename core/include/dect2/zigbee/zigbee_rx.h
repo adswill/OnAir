@@ -24,6 +24,7 @@
 #include <functional>
 #include <memory>
 #include <string>
+#include <vector>
 
 namespace dect2 {
 
@@ -37,6 +38,9 @@ public:
     void configure(double inputRateHz);
     void setSignalOffset(double hz);
     void setThreadMode(bool on);          // Thread: the same 802.15.4 receiver, the frames read as 6LoWPAN / Thread (thread_proto.h) instead of Zigbee
+    // Every good frame as received (PSDU with its FCS, level in dBFS, signal time in seconds), called from feed(). Set it before the first feed().
+    // rawOnly: the receiver keeps no tables or log (only its counters): the caller reads the frames itself (WirelessHART mode).
+    void setFrameCallback(std::function<void(const std::vector<uint8_t>&, float, double)> cb, bool rawOnly = false);
     void setCenterHz(double hz);          // the radio's centre: which channel the tuned frequency is (0: unknown)
     // 4.1: a frame whose FCS fails is tried with the second choice of its 4 least sure symbols (default on; off: hard symbols as in 4.0)
     void setSoftDecisions(bool on);

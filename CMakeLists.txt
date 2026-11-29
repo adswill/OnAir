@@ -274,6 +274,7 @@ target_sources(dect2core PRIVATE core/src/backup/backup.cpp)   # Tools > Backup 
   list(APPEND DECT2_MODES smartnet tetradmo opensky)   # Motorola Type II (320), TETRA Direct Mode (321), OpenSky identifier (322): docs/VOICE-TRUNK-3.8.md
   list(APPEND DECT2_MODES lrfhss)   # LR-FHSS (family 903): core/src/lrfhss, tests/lrfhss
   list(APPEND DECT2_MODES cats)   # CATS balloon packet radio (#643): core/src/cats, tests/cats
+  list(APPEND DECT2_MODES whart)   # WirelessHART (family 907, engine standard 909): core/src/whart (wide 802.15.4 channelised, DLPDU and network headers), tests/whart
   list(APPEND DECT2_MODES sidewalk)   # Amazon Sidewalk sub-GHz FSK link (family 905, engine standard 907): core/src/sidewalk, tests/sidewalk
 list(APPEND DECT2_MODES pactor)   # PACTOR-I monitor (family 203): core/src/pactor, app/pactor, tests/pactor
   list(APPEND DECT2_MODES dvbsh)   # DVB-SH OFDM (SH-A) receiver and generator (family 746, docs/DVBSH-3.9.md): core/src/dvbsh, tests/dvbsh

@@ -106,6 +106,7 @@ const std::set<std::string>& restrictedKnownKinds() {
     "cats",     // 4.7: CATS balloon packet radio; blocked until the owner approves it for web listeners
     "sidewalk",     // 4.8: Amazon Sidewalk FSK link; blocked until the owner approves it for web listeners
     "lrfhss",   // 4.8: LR-FHSS (LoRa satellite uplink); blocked until the owner approves it for web listeners
+    "whart",        // 4.8: WirelessHART monitor; blocked until the owner approves it for web listeners
     "cmmb",     // 4.7: CMMB mobile TV broadcast receiver; blocked until the owner approves it for web listeners
     "rpr",      // 4.1: Robust Packet (physical layer, needs a recording); blocked until the owner approves it for web listeners
     };
