@@ -46,8 +46,8 @@ std::string hostPort(const std::string& host, int port) {
 
 // the type tables and the settings text of the list are in net_proto.h (C++ or the Rust crate onair_net)
 const char* netRadioTypeName(NetRadio::Type t) {
-    static const std::string names[14] = {netp::radioTypeName(0), netp::radioTypeName(1), netp::radioTypeName(2), netp::radioTypeName(3), netp::radioTypeName(4), netp::radioTypeName(5), netp::radioTypeName(6), netp::radioTypeName(7), netp::radioTypeName(8), netp::radioTypeName(9), netp::radioTypeName(10), netp::radioTypeName(11), netp::radioTypeName(12), netp::radioTypeName(13)};
-    return names[(unsigned)t < 14 ? (unsigned)t : 1].c_str();
+    static const std::string names[15] = {netp::radioTypeName(0), netp::radioTypeName(1), netp::radioTypeName(2), netp::radioTypeName(3), netp::radioTypeName(4), netp::radioTypeName(5), netp::radioTypeName(6), netp::radioTypeName(7), netp::radioTypeName(8), netp::radioTypeName(9), netp::radioTypeName(10), netp::radioTypeName(11), netp::radioTypeName(12), netp::radioTypeName(13), netp::radioTypeName(14)};
+    return names[(unsigned)t < 15 ? (unsigned)t : 1].c_str();
 }
 int netRadioDefaultPort(NetRadio::Type t) { return netp::radioDefaultPort((uint32_t)t); }
 const char* netRadioDefaultHost(NetRadio::Type t) {
@@ -243,6 +243,7 @@ std::string netRadioDeviceName(const NetRadio& r) {
     case NetRadio::HermesLite2: return native::hermesLite2Device(cleanHost(r.host), netRadioPort(r)).name;
     case NetRadio::RedPitaya: return native::redPitayaDevice(cleanHost(r.host), netRadioPort(r)).name;
     case NetRadio::SdrppServer: return native::sdrppDevice(cleanHost(r.host), netRadioPort(r)).name;
+    case NetRadio::Hpsdr2: return native::hpsdr2Device(cleanHost(r.host), netRadioPort(r)).name;
     case NetRadio::NrspSt: return native::nrspStDevice(cleanHost(r.host), netRadioPort(r)).name;
     case NetRadio::KiwiSdr: return native::kiwiSdrDevice(cleanHost(r.host), netRadioPort(r)).name;
     case NetRadio::OpenWebRx: return native::openWebRxDevice(cleanHost(r.host), netRadioPort(r)).name;
@@ -289,6 +290,7 @@ std::vector<DeviceInfo> netRadioDevices(const std::vector<NetRadio>& v) {
         case NetRadio::SpyServer: out.push_back(native::spyServerDevice(cleanHost(r.host), netRadioPort(r))); break;
         case NetRadio::HermesLite2: for (auto& d : native::hermesLite2Devices(cleanHost(r.host), netRadioPort(r))) out.push_back(d); break;   // one per receiver
         case NetRadio::RedPitaya: for (auto& d : native::redPitayaDevices(cleanHost(r.host), netRadioPort(r))) out.push_back(d); break;
+        case NetRadio::Hpsdr2: out.push_back(native::hpsdr2Device(cleanHost(r.host), netRadioPort(r))); break;
         case NetRadio::SdrppServer: out.push_back(native::sdrppDevice(cleanHost(r.host), netRadioPort(r))); break;
         case NetRadio::NrspSt: out.push_back(native::nrspStDevice(cleanHost(r.host), netRadioPort(r))); break;
         case NetRadio::Tci: out.push_back(native::tciDevice(cleanHost(r.host), netRadioPort(r))); break;
@@ -370,6 +372,7 @@ bool probeNetRadio(const NetRadio& r, int timeoutMs, std::string& err) {
     if (r.type == NetRadio::SpyServer) return native::spyServerProbe(host, netRadioPort(r), timeoutMs, err);   // HELLO, then its DEVICE_INFO
     if (r.type == NetRadio::HermesLite2) return native::hermesLite2Probe(host, netRadioPort(r), timeoutMs, err);   // UDP: a discovery to it
     if (r.type == NetRadio::RedPitaya) return native::redPitayaProbe(host, netRadioPort(r), timeoutMs, err);
+    if (r.type == NetRadio::Hpsdr2) return native::hpsdr2Probe(host, netRadioPort(r), timeoutMs, err);   // UDP: a Protocol 2 discovery to it
     if (r.type == NetRadio::KiwiSdr) { kiwiSetPassword(hostPort(host, netRadioPort(r)), r.remote); return native::kiwiProbe(host, netRadioPort(r), timeoutMs, err); }   // upgrade, auth, sample_rate; then the slot is given back
     if (r.type == NetRadio::OpenWebRx) { openWebRxSetPath(hostPort(host, netRadioPort(r)), r.remote); return native::openWebRxProbe(host, netRadioPort(r), timeoutMs, err); }
     if (r.type == NetRadio::Tci) return native::tciProbe(host, netRadioPort(r), timeoutMs, err);   // WebSocket upgrade, then the server's "ready;"
