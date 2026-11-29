@@ -193,6 +193,38 @@ inline void fixError(const GnssSim& sim, const GnssFix& f, double* horiz, double
     *vert = f.heightM - h;
 }
 
+// error of a fix against where the (possibly moving) simulated receiver really was at the fix's own epoch (GnssFix::gpsTow, true GPS time within 1 us): metres
+inline void fixErrorAt(const GnssSim& sim, const GnssFix& f, double* horiz, double* vert) {
+    double r[3];
+    sim.receiverEcefAt(f.gpsTow, r);
+    double lat, lon, h;
+    ecefToLla(r, &lat, &lon, &h);
+    const double dlat = (f.latDeg - lat) * 3.14159265358979 / 180.0 * 6378137.0;
+    const double dlon = (f.lonDeg - lon) * 3.14159265358979 / 180.0 * 6378137.0 * std::cos(lat * 3.14159265358979 / 180.0);
+    *horiz = std::sqrt(dlat * dlat + dlon * dlon);
+    *vert = f.heightM - h;
+}
+
+// true ground speed (m/s) and course (degrees from north) of the simulated receiver at true GPS time `tow`
+inline void trueVelocity(const GnssSim& sim, double tow, double* speed, double* courseDeg) {
+    double r[3], v[3], lat, lon, h;
+    sim.receiverEcefAt(tow, r);
+    sim.receiverVelEcefAt(tow, v);
+    ecefToLla(r, &lat, &lon, &h);
+    const double la = lat * 3.14159265358979 / 180.0, lo = lon * 3.14159265358979 / 180.0;
+    const double e = -std::sin(lo) * v[0] + std::cos(lo) * v[1];
+    const double n = -std::sin(la) * std::cos(lo) * v[0] - std::sin(la) * std::sin(lo) * v[1] + std::cos(la) * v[2];
+    *speed = std::sqrt(e * e + n * n);
+    *courseDeg = std::fmod(std::atan2(e, n) * 180.0 / 3.14159265358979 + 360.0, 360.0);
+}
+
+// How the receiver starts. Only a cold start is a real one today: GnssReceiver takes no almanac, ephemeris or clock from outside (it has setApproxPosition and
+// setFrequencyHint, which only choose the search order).
+// TODO(4.8 phase 2, warm/hot start): when the receiver can be given its remembered state, fill in Warm (time, position and almanac known) and Hot (ephemeris
+// known too) here and return true; gnss_bench then prints their time to first fix instead of N/A.
+enum class StartMode { Cold, Warm, Hot };
+inline bool applyStart(GnssReceiver&, const GnssSim&, StartMode m) { return m == StartMode::Cold; }
+
 // pseudorange errors of the measurements made after `from` seconds, per satellite: the receiver's transmit-time reading against the ideal one, in metres
 struct RangeStats { int n = 0; double mean = 0, rms = 0, maxAbs = 0; };
 inline RangeStats rangeError(const GnssSim& sim, const Run& r, int prn, double from) {
