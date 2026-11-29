@@ -3,7 +3,9 @@
 
 // Teletext: Hamming 8/4 against the table from ETS 300 706, then a page encoded into TS packets and decoded again.
 #include "dect2/tv/teletext.h"
+#include "dect2/tv/ttx_font.h"
 #include <cstdio>
+#include <cmath>
 #include <cstring>
 #include <string>
 #include <algorithm>
@@ -62,6 +64,53 @@ static void ham2418(int data, uint8_t* out) {
     for (int b = 0; b < 5; b++) if (syn >> b & 1) w |= 1u << ((1 << b) - 1);
     if (!(__builtin_popcount(w) & 1)) w |= 1u << 23;
     out[0] = w & 0xFF; out[1] = (w >> 8) & 0xFF; out[2] = (w >> 16) & 0xFF;
+}
+
+// the dot-matrix font: geometry of a cell, double-height halves, national subset characters
+static float spanY(const TtxRect* r, int n, float& lo) { float hi = 0; lo = 1; for (int i = 0; i < n; i++) { lo = std::min(lo, r[i].y0); hi = std::max(hi, r[i].y1); } return hi; }
+static void testFont() {
+    TtxRect r[kTtxMaxRects], t[kTtxMaxRects], b[kTtxMaxRects];
+    // glyph width fills the cell (5 of 6 columns, bold) and stays inside it
+    int n = ttxGlyphRects('H', 0, r);
+    CHECK(n > 0, "H has pixels");
+    float x0 = 1, x1 = 0;
+    for (int i = 0; i < n; i++) { x0 = std::min(x0, r[i].x0); x1 = std::max(x1, r[i].x1); CHECK(r[i].x0 >= 0 && r[i].x1 <= 1 && r[i].y0 >= 0 && r[i].y1 <= 1, "H inside the cell"); }
+    CHECK(x1 - x0 > 0.7f, "glyph fills the cell width (%.2f)", x1 - x0);
+    float lo; const float hi = spanY(r, n, lo);
+    CHECK(hi - lo > 0.65f, "glyph is tall (%.2f)", hi - lo);
+    // double height: the left stem of H crosses the row boundary, so the top half must end at 1 and the bottom half start at 0 (no gap row)
+    const int nt = ttxGlyphRects('H', 1, t), nb = ttxGlyphRects('H', 2, b);
+    CHECK(nt > 0 && nb > 0, "both halves drawn");
+    float tHi = 0, bLo = 1;
+    for (int i = 0; i < nt; i++) tHi = std::max(tHi, t[i].y1);
+    for (int i = 0; i < nb; i++) bLo = std::min(bLo, b[i].y0);
+    CHECK(tHi == 1.f && bLo == 0.f, "halves meet: top ends %.3f, bottom starts %.3f", tHi, bLo);
+    float tLo; spanY(t, nt, tLo); CHECK(tLo < 0.5f, "top half starts in its row");
+    float bHi = spanY(b, nb, lo); CHECK(bHi < 1.f, "bottom half leaves the baseline margin (%.2f)", bHi);
+    // the same total ink: stretching must not lose or add rows
+    float area1 = 0, area2 = 0;
+    for (int i = 0; i < n; i++) area1 += (r[i].x1 - r[i].x0) * (r[i].y1 - r[i].y0);
+    for (int i = 0; i < nt; i++) area2 += (t[i].x1 - t[i].x0) * (t[i].y1 - t[i].y0);
+    for (int i = 0; i < nb; i++) area2 += (b[i].x1 - b[i].x0) * (b[i].y1 - b[i].y0);
+    CHECK(std::fabs(area2 - 2 * area1) < 0.01f, "double height has twice the ink: %.3f vs %.3f", area2, 2 * area1);
+    CHECK(ttxGlyphRects(' ', 0, r) == 0, "space is blank");
+    CHECK(ttxGlyphRects(0x4E2D, 0, r) == -1, "a character outside the font falls back");
+    // every character of every Latin national subset is in the font and differs from a blank
+    for (int nat = 0; nat < 7; nat++)
+        for (int c = 0x20; c < 0x80; c++) {
+            const uint32_t u = ttxG0((uint8_t)c, nat);
+            const int k = ttxGlyphRects(u, 0, r);
+            if (u == 0xBC || u == 0xBD || u == 0xBE) continue;   // vulgar fractions use the system font
+            CHECK(k >= 0, "national %d code 0x%02X (U+%04X) has a glyph", nat, c, (unsigned)u);
+            CHECK(c == 0x20 ? k == 0 : k > 0, "national %d code 0x%02X is %s", nat, c, c == 0x20 ? "blank" : "drawn");
+        }
+    // a few characters per set map to distinct pictures
+    auto sig = [&](uint32_t u) { TtxRect q[kTtxMaxRects]; const int k = ttxGlyphRects(u, 0, q); std::string s; for (int i = 0; i < k; i++) { char z[48]; snprintf(z, sizeof z, "%.3f,%.3f,%.3f,%.3f;", q[i].x0, q[i].y0, q[i].x1, q[i].y1); s += z; } return s; };
+    CHECK(ttxG0(0x5B, 1) == 0xC4 && sig(0xC4) != sig('A'), "German 0x5B is A with diaeresis, not A");
+    CHECK(ttxG0(0x23, 0) == 0xA3 && sig(0xA3) != sig('#'), "English 0x23 is the pound sign");
+    CHECK(ttxG0(0x7B, 4) == 0xE2 && sig(0xE2) != sig('a'), "French 0x7B is a circumflex");
+    CHECK(ttxG0(0x5B, 6) == 0x165 && sig(0x165) != sig('t'), "Czech 0x5B is t caron");
+    CHECK(ttxG0(0x7E, 1) == 0xDF && sig(0xDF) != sig('B'), "German 0x7E is sharp s");
 }
 
 int main() {
@@ -279,6 +328,7 @@ int main() {
         feedUnits(d3, du4);
         CHECK(d3.page(888, p) && p.rowMask == 1, "erased subtitle page has only its header (mask %x)", p.rowMask);
     }
+    testFont();
     printf(fails ? "teletext tests FAILED\n" : "teletext tests passed\n");
     return fails ? 1 : 0;
 }
