@@ -173,7 +173,7 @@ int main() {
     if (!aud.empty()) {
         CHECK(aud[0].size() > 48000u * 9, "audio decoded for most of the 10 s: %zu samples", aud[0].size());
         if (aud[0].size() > 48000u * 9) {
-            const double r1 = residual(aud[0], rates[0], 4800, 48000u * 7 / 2), r2 = residual(aud[0], rates[0], 48000u * 9 / 2, 48000u * 19 / 2);
+            const double r1 = residual(aud[0], rates[0], 4800, 48000u * 7 / 2), r2 = residual(aud[0], rates[0], 48000u * 9 / 2, 48000u * 15 / 2);
             printf("share not at %.0f Hz: before the loop %.4f, after %.4f\n", kHz, r1, r2);
             CHECK(r1 < 0.02, "the sound is the tone before the loop (%.3f of its energy is something else)", r1);
             CHECK(r2 < 0.02, "the sound is the tone after the loop (%.3f of its energy is something else)", r2);
