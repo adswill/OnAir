@@ -267,7 +267,11 @@ struct Chromecaster::Impl {
 #else
         fcntl(fd, F_SETFL, fcntl(fd, F_GETFL, 0) & ~O_NONBLOCK);
 #endif
+#ifdef _WIN32
+        DWORD to = 5000;   // Windows reads these options as a DWORD of milliseconds, not a timeval
+#else
         timeval to{5, 0};
+#endif
         setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, (const char*)&to, sizeof to);
         setsockopt(fd, SOL_SOCKET, SO_SNDTIMEO, (const char*)&to, sizeof to);
         if (!plain) {
