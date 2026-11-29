@@ -5,7 +5,7 @@ name: iOS core
 on:
   push:
     branches: ['feat48-ios']
-    paths: ['.github/workflows/ios.yml', 'CMakeLists.txt', 'cmake/**', 'core/**', 'rust/**']
+    paths: ['.github/workflows/ios.yml', 'CMakeLists.txt', 'cmake/**', 'core/**', 'rust/**', 'ios/**', 'android/native/src/results_json.cpp']
   workflow_dispatch:
 
 concurrency:
@@ -58,3 +58,25 @@ jobs:
           name: onair-ios-core-${{ matrix.target }}
           path: out/${{ matrix.target }}
           retention-days: 7
+
+  app:
+    name: OnAir app (simulator tests)
+    runs-on: macos-15
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - name: Tools and headers
+        run: |
+          brew install pkg-config ninja ccache ffmpeg libusb hackrf xcodegen
+          android/tools/stage_host_headers.sh "$RUNNER_TEMP/host-headers"
+          echo "PKG_CONFIG_LIBDIR=$RUNNER_TEMP/host-headers/lib/pkgconfig" >> "$GITHUB_ENV"
+      - name: Build the core for the simulator
+        run: ios/scripts/build_core.sh simulator
+      - name: Generate the project
+        run: cd ios && xcodegen
+      - name: Test on an available iPhone simulator
+        run: |
+          SIM=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone [0-9A-Za-z ]+ \(' | sed 's/ ($//')
+          echo "simulator: $SIM"
+          cd ios && xcodebuild test -project OnAir.xcodeproj -scheme OnAir -destination "platform=iOS Simulator,name=$SIM" CODE_SIGNING_ALLOWED=NO > ../xcodebuild.log 2>&1 || { grep -nE "error:|undefined|Test Case.*failed|\*\* TEST" ../xcodebuild.log | head -60; tail -n 40 ../xcodebuild.log; exit 1; }
+          grep -E "Test Suite|Executed" ../xcodebuild.log | tail -5
