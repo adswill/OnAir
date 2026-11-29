@@ -62,7 +62,7 @@ struct Case {
 };
 
 int stdOf(const char* id) {
-    for (int s = 8; s < 200; s++) if (const ModeTuning* m = modeTuning(s)) if (!strcmp(m->id, id)) return m->stdMode;
+    for (int s = 8; s < 1000; s++) if (const ModeTuning* m = modeTuning(s)) if (!strcmp(m->id, id)) return m->stdMode;
     return -1;
 }
 
