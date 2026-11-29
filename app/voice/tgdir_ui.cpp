@@ -105,7 +105,7 @@ void section(TgKind k) {
         flowNext(6 * gUi);
         ImGui::BeginDisabled(snap.count(k) == 0);
         if (ImGui::Button(tr("Export CSV ...##tg"))) {
-            const std::string p = saveFileDialog(k == TgKind::Tetra ? "tetra_talkgroups.csv" : k == TgKind::P25 ? "p25_talkgroups.csv" : k == TgKind::Nxdn ? "nxdn_talkgroups.csv" : "dmr_talkgroups.csv");
+            const std::string p = saveFileDialog(k == TgKind::Tetra ? "tetra_talkgroups.csv" : k == TgKind::P25 ? "p25_talkgroups.csv" : k == TgKind::Nxdn ? "nxdn_talkgroups.csv" : k == TgKind::Edacs ? "edacs_talkgroups.csv" : k == TgKind::SmartNet ? "smartnet_talkgroups.csv" : "dmr_talkgroups.csv");
             if (!p.empty()) { std::ofstream f(fs::u8path(p), std::ios::binary); if (f) { f << snap.exportCsv(false, k); gMsg = tr("exported"); } else { DIAG(522337, "Writing the talkgroup export file %s failed (the folder may be read-only), so nothing was exported.", p.c_str()); gMsg = tr("could not write the file"); } }
         }
         ImGui::EndDisabled();

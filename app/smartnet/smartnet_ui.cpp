@@ -8,6 +8,7 @@
 #include "dect2/smartnet/smartnet_tel.h"
 #include "platform/platform.h"
 #include "trunkpool/trunk1.h"
+#include "voice/tgdir_ui.h"
 #include <algorithm>
 #include <cstdio>
 #include <cstdlib>
@@ -150,8 +151,9 @@ void tab(App& a) {
             ImGui::TableNextRow();
             ImGui::TableNextColumn(); ImGui::TextColored(c.active ? pal::okGreen() : ImGui::GetStyleColorVec4(ImGuiCol_Text), "%s", c.listening ? tr("listening") : c.state.c_str());
             ImGui::TableNextColumn();
-            char lbl[40]; snprintf(lbl, sizeof lbl, "%s%d##sncl%llu", c.group ? "" : "unit ", c.tg, (unsigned long long)c.id);
-            if (ImGui::Selectable(lbl) && c.group) { S.listen = c.tg; S.dirty = true; }
+            const std::string tgTxt = c.group ? tgdirui::withName(dect2::TgKind::SmartNet, std::to_string(c.tg), (uint32_t)c.tg) : std::to_string(c.tg);   // the directory's name beside a group
+            const std::string lbl = std::string(c.group ? "" : "unit ") + tgTxt + "##sncl" + std::to_string(c.id);
+            if (ImGui::Selectable(lbl.c_str()) && c.group) { S.listen = c.tg; S.dirty = true; }
             ImGui::TableNextColumn(); ImGui::TextUnformatted(idOf(c.src).c_str());
             ImGui::TableNextColumn(); ImGui::TextUnformatted(mhz(c.freqHz).c_str());
             ImGui::TableNextColumn(); ImGui::Text("%s%s%s", c.digital ? tr("digital") : tr("analog"), c.emergency ? tr(" emergency") : "", c.encrypted ? tr(" encrypted") : "");
@@ -166,7 +168,7 @@ void tab(App& a) {
         ImGui::TableHeadersRow();
         for (const dect2::SmartnetTalkgroup& g : t.talkgroups) {
             ImGui::TableNextRow();
-            ImGui::TableNextColumn(); ImGui::TextColored(g.active ? pal::okGreen() : ImGui::GetStyleColorVec4(ImGuiCol_Text), "%d", g.tg);
+            ImGui::TableNextColumn(); ImGui::TextColored(g.active ? pal::okGreen() : ImGui::GetStyleColorVec4(ImGuiCol_Text), "%s", tgdirui::withName(dect2::TgKind::SmartNet, std::to_string(g.tg), (uint32_t)g.tg).c_str());
             ImGui::TableNextColumn(); ImGui::Text("%u", g.calls);
             ImGui::TableNextColumn(); ImGui::TextUnformatted(idOf(g.lastSrc).c_str());
             ImGui::TableNextColumn(); ImGui::TextUnformatted(mhz(g.lastFreqHz).c_str());
@@ -183,6 +185,7 @@ void tab(App& a) {
 void receiver(App& a) {
     if (!live(a)) return;
     ImGui::TextUnformatted(dect2::smartnetSummary(a.rx.smartnet).c_str());
+    tgdirui::section(dect2::TgKind::SmartNet);
 }
 
 void list(App& a) {

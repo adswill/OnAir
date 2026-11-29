@@ -11,6 +11,7 @@
 #include "dect2/common/u8file.h"
 #include "platform/platform.h"
 #include "trunkpool/trunk1.h"
+#include "voice/tgdir_ui.h"
 #include <algorithm>
 #include <cstdio>
 #include <cstdlib>
@@ -112,6 +113,8 @@ void tick(App& a) {
 
 std::string mhz(double hz) { if (hz <= 0) return "-"; char b[32]; snprintf(b, sizeof b, "%.4f MHz", hz / 1e6); return b; }
 std::string idOf(int v) { return v < 0 ? std::string("?") : std::to_string(v); }
+// a group with the directory's name beside it (a unit keeps the plain number)
+std::string groupText(int v, bool group) { return group && v >= 0 ? tgdirui::withName(dect2::TgKind::Edacs, idOf(v), (uint32_t)v) : idOf(v); }
 
 void voiceSection(App& a, const dect2::EdacsTelemetry& t) {
     ImGui::Spacing();
@@ -166,7 +169,7 @@ void messageSection(App& a, const dect2::EdacsTelemetry& t) {
             ImGui::TableNextColumn(); ImGui::TextColored(c.active ? pal::okGreen() : ImGui::GetStyleColorVec4(ImGuiCol_Text), "%s", c.followed ? "listening" : c.active ? "on air" : "ended");
             ImGui::TableNextColumn(); ImGui::Text("%d", c.lcn);
             ImGui::TableNextColumn(); ImGui::TextUnformatted(mhz(c.freqHz).c_str());
-            ImGui::TableNextColumn(); ImGui::Text("%s%s", c.group ? "" : "unit ", idOf(c.gid).c_str());
+            ImGui::TableNextColumn(); ImGui::Text("%s%s", c.group ? "" : "unit ", groupText(c.gid, c.group).c_str());
             ImGui::TableNextColumn(); ImGui::TextUnformatted(idOf(c.lid).c_str());
             ImGui::TableNextColumn(); ImGui::Text("%.1f", c.durSec);
             ImGui::TableNextColumn();
@@ -179,7 +182,7 @@ void messageSection(App& a, const dect2::EdacsTelemetry& t) {
         ImGui::TableHeadersRow();
         for (const dect2::EdacsTalkgroup& g : t.talkgroups) {
             ImGui::TableNextRow();
-            ImGui::TableNextColumn(); ImGui::TextColored(g.active ? pal::okGreen() : ImGui::GetStyleColorVec4(ImGuiCol_Text), "%d", g.gid);
+            ImGui::TableNextColumn(); ImGui::TextColored(g.active ? pal::okGreen() : ImGui::GetStyleColorVec4(ImGuiCol_Text), "%s", groupText(g.gid, true).c_str());
             ImGui::TableNextColumn(); ImGui::Text("%u", g.calls);
             ImGui::TableNextColumn(); ImGui::TextUnformatted(idOf(g.lastLid).c_str());
             ImGui::TableNextColumn(); ImGui::Text("%d", g.lastLcn);
@@ -232,6 +235,7 @@ void receiver(App& a) {
     const dect2::EdacsTelemetry& t = a.rx.edacs;
     ImGui::Text("%s", dect2::edacsSummary(t).c_str());
     ImGui::Text("good %llu, bad %llu, level %.1f dBFS", (unsigned long long)t.blocksOk, (unsigned long long)t.blocksBad, t.levelDb);
+    tgdirui::section(dect2::TgKind::Edacs);
 }
 
 void list(App& a) {
