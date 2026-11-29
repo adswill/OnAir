@@ -28,9 +28,9 @@ on:
         description: "job time limit in minutes (long sweeps)"
         default: "90"
       os:
-        description: "linux, macos or windows (Windows: a separate MSYS2 UCRT64 job like the Windows shards of ci.yml)"
+        description: "linux, linux-arm (ubuntu-24.04-arm, arm64 NEON), macos or windows (Windows: a separate MSYS2 UCRT64 job like the Windows shards of ci.yml)"
         type: choice
-        options: [linux, macos, windows]
+        options: [linux, linux-arm, macos, windows]
         default: linux
       verbose:
         description: "run ctest with -V (prints the output of passing tests)"
@@ -62,7 +62,7 @@ jobs:
   quick:
     if: inputs.os != 'windows'
     name: Quick ${{ inputs.os }}
-    runs-on: ${{ inputs.os == 'macos' && 'macos-15' || 'ubuntu-24.04' }}
+    runs-on: ${{ inputs.os == 'macos' && 'macos-15' || inputs.os == 'linux-arm' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
     timeout-minutes: ${{ fromJSON(inputs.minutes || '90') }}
     env:
       CCACHE_DIR: ${{ github.workspace }}/.ccache
@@ -115,7 +115,7 @@ jobs:
         if: inputs.tests == 'auto'
         run: |
           BASE=$(git merge-base HEAD "origin/${{ inputs.base || 'main' }}")
-          python3 tools/ci_select.py --build-dir build --base "$BASE" --scope auto --times tools/ci_times.tsv --plat ${{ inputs.os }} --out sel | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 tools/ci_select.py --build-dir build --base "$BASE" --scope auto --times tools/ci_times.tsv --plat ${{ inputs.os == 'linux-arm' && 'linux' || inputs.os }} --out sel | tee -a "$GITHUB_STEP_SUMMARY"
           if grep -q '^scope=wide' sel/summary.txt; then
             echo "::error::this change reaches shared code (scope wide: every non-slow test). One job would take more than an hour; run the shards instead:"
             echo "  gh workflow run ci.yml -R $GITHUB_REPOSITORY --ref $GITHUB_REF_NAME -f platforms=linux"

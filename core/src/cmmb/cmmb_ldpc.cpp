@@ -32,6 +32,9 @@
 #include <cmath>
 #include <cstring>
 #include <stdexcept>
+#if defined(__ARM_NEON) && !defined(DECT2_NO_SIMD)
+#include <arm_neon.h>
+#endif
 
 namespace dect2::cmmb {
 
@@ -196,6 +199,7 @@ struct LdpcDecoderState {
     int deg = 0;                  // the degree of a check node: 6 or 12
     std::vector<uint16_t> checkVars;   // rows * deg: the codeword positions of every check
     std::vector<uint8_t> checkSlot;    // rows * deg: the slot of the variable in its own check list
+    std::vector<uint16_t> checkEdge;   // rows * deg: the offset v*3+slot of the edge in v2c and c2v
     std::vector<uint16_t> varIndex;     // the transmitted index of every codeword position
     std::vector<uint16_t> colOrder;     // Annex C: the codeword position of every transmitted bit
     std::vector<float> v2c;             // 9216 * 3: the messages of the variables to the checks
@@ -225,6 +229,7 @@ std::shared_ptr<LdpcDecoderState> buildDecoderState(LdpcRate rate) {
 
     s->checkVars.assign((size_t)s->rows * s->deg, 0);
     s->checkSlot.assign((size_t)s->rows * s->deg, 0);
+    s->checkEdge.assign((size_t)s->rows * s->deg, 0);
     std::vector<uint8_t> varCount((size_t)kLdpcLength, 0);
     for (int r = 0; r < s->rows; r++) {
         for (int i = 0; i < s->deg; i++) {
@@ -233,6 +238,7 @@ std::shared_ptr<LdpcDecoderState> buildDecoderState(LdpcRate rate) {
             const int slot = varCount[(size_t)v]++;
             if (slot >= 3) throw std::runtime_error("CMMB LDPC: a column of H heavier than three");
             s->checkSlot[(size_t)r * s->deg + i] = (uint8_t)slot;
+            s->checkEdge[(size_t)r * s->deg + i] = (uint16_t)(v * 3 + slot);
         }
     }
     s->v2c.assign((size_t)kLdpcLength * 3, 0.f);
@@ -274,7 +280,7 @@ int LdpcDecoder::syndrome(const float* llr) const {
 // (kColOrderHalf, kColOrderThreeQuarters) must not be applied on top of H: the captured broadcast
 // data only satisfies the parity checks without it (with it the decoder converges on two thirds of
 // the codewords only), so the columns of Annex D are the transmitted positions already.
-bool LdpcDecoder::decode(const float* llr, uint8_t* out, int maxIterations) {
+bool LdpcDecoder::decodeReference(const float* llr, uint8_t* out, int maxIterations) {
     LdpcDecoderState& s = *state_;
     const int rows = s.rows, deg = s.deg;
     const float kAlpha = 0.75f;           // the normalisation of the min-sum rule
@@ -356,6 +362,143 @@ bool LdpcDecoder::decode(const float* llr, uint8_t* out, int maxIterations) {
     for (int i = 0; i < kLdpcLength; i++) {
         if (s.hard[i]) bitSet(out, i);
     }
+    return s.converged;
+}
+
+// The fast decoder: the same arithmetic as decodeReference (bit-exact), laid out for SIMD. The variable update runs four variables at a
+// time on the interleaved (3 per variable) message arrays; the check update gathers four checks into lanes, takes the two smallest
+// magnitudes without branches (min1 = min(min1, a), min2 = min(min2, max(min1, a))) and writes the messages back. An edge gets min2 when
+// its magnitude equals min1, which is the reference's rule too: with a tie min2 == min1.
+namespace {
+#if defined(__ARM_NEON) && !defined(DECT2_NO_SIMD)
+struct F4 {
+    float32x4_t v;
+    static F4 set(float x) { return {vdupq_n_f32(x)}; }
+    static F4 load(const float* p) { return {vld1q_f32(p)}; }
+    void store(float* p) const { vst1q_f32(p, v); }
+    friend F4 vmin(F4 a, F4 b) { return {vminq_f32(a.v, b.v)}; }
+    friend F4 vmax(F4 a, F4 b) { return {vmaxq_f32(a.v, b.v)}; }
+};
+#endif
+} // namespace
+
+bool LdpcDecoder::decode(const float* llr, uint8_t* out, int maxIterations) {
+    LdpcDecoderState& s = *state_;
+    const int rows = s.rows, deg = s.deg;
+    const float alpha = 0.75f, kClip = 1000.f;
+    const int maxIter = maxIterations;
+    float* const v2c = s.v2c.data();
+    float* const c2v = s.c2v.data();
+    std::fill(s.c2v.begin(), s.c2v.end(), 0.f);
+    for (int v = 0; v < kLdpcLength; v++) {
+        const float l = llr[v];
+        s.llr[v] = l;
+        s.hard[v] = (uint8_t)(l < 0.f ? 1 : 0);
+        v2c[(size_t)v * 3] = v2c[(size_t)v * 3 + 1] = v2c[(size_t)v * 3 + 2] = l;
+    }
+    const uint16_t* const cv = s.checkVars.data();
+    const uint16_t* const ce = s.checkEdge.data();
+    const uint8_t* const hard = s.hard.data();
+    // early termination: the syndrome of the hard decisions, checked before every iteration, stops at the first broken check
+    auto parityOk = [&]() {
+        for (int r = 0; r < rows; r++) {
+            int p = 0;
+            for (int i = 0; i < deg; i++) p ^= hard[cv[(size_t)r * deg + i]];
+            if (p) return false;
+        }
+        return true;
+    };
+    s.iterations = 0;
+    s.converged = false;
+    for (int iter = 1; iter <= maxIter; iter++) {
+        s.iterations = iter;
+        if (parityOk()) { s.converged = true; break; }
+        if (iter == maxIter) break;
+        // the variable nodes, four at a time
+        for (int v = 0; v < kLdpcLength; v += 4) {
+            float c0[4], c1[4], c2[4], l4[4];
+            for (int k = 0; k < 4; k++) { c0[k] = c2v[(size_t)(v + k) * 3]; c1[k] = c2v[(size_t)(v + k) * 3 + 1]; c2[k] = c2v[(size_t)(v + k) * 3 + 2]; l4[k] = s.llr[(size_t)v + k]; }
+            float tt[4];
+#if defined(__ARM_NEON) && !defined(DECT2_NO_SIMD)
+            const F4 L = F4::load(l4), A = F4::load(c0), B = F4::load(c1), C = F4::load(c2);
+            F4 t = L;
+            t.v = vaddq_f32(vaddq_f32(vaddq_f32(L.v, A.v), B.v), C.v);
+            const F4 hi = F4::set(kClip), lo = F4::set(-kClip);
+            F4 m0 = {vsubq_f32(t.v, A.v)}, m1 = {vsubq_f32(t.v, B.v)}, m2 = {vsubq_f32(t.v, C.v)};
+            m0 = vmax(vmin(m0, hi), lo); m1 = vmax(vmin(m1, hi), lo); m2 = vmax(vmin(m2, hi), lo);
+            float o0[4], o1[4], o2[4];
+            m0.store(o0); m1.store(o1); m2.store(o2); t.store(tt);
+#else
+            float o0[4], o1[4], o2[4];
+            for (int k = 0; k < 4; k++) {
+                float total = l4[k]; total += c0[k]; total += c1[k]; total += c2[k];
+                tt[k] = total;
+                float a = total - c0[k], b = total - c1[k], c = total - c2[k];
+                a = a > kClip ? kClip : (a < -kClip ? -kClip : a); b = b > kClip ? kClip : (b < -kClip ? -kClip : b); c = c > kClip ? kClip : (c < -kClip ? -kClip : c);
+                o0[k] = a; o1[k] = b; o2[k] = c;
+            }
+#endif
+            for (int k = 0; k < 4; k++) {
+                v2c[(size_t)(v + k) * 3] = o0[k]; v2c[(size_t)(v + k) * 3 + 1] = o1[k]; v2c[(size_t)(v + k) * 3 + 2] = o2[k];
+                s.hard[(size_t)v + k] = (uint8_t)(tt[k] < 0.f ? 1 : 0);
+            }
+        }
+        // the check nodes, four at a time
+        for (int r = 0; r < rows; r += 4) {
+            float m[12][4];
+            const uint16_t* e = ce + (size_t)r * deg;
+            for (int i = 0; i < deg; i++)
+                for (int k = 0; k < 4; k++) m[i][k] = v2c[e[(size_t)k * deg + i]];
+            float out4[12][4];
+#if defined(__ARM_NEON) && !defined(DECT2_NO_SIMD)
+            const float32x4_t big = vdupq_n_f32(1e30f), zero = vdupq_n_f32(0.f), al = vdupq_n_f32(alpha), cl = vdupq_n_f32(kClip), ncl = vdupq_n_f32(-kClip);
+            float32x4_t min1 = big, min2 = big;
+            uint32x4_t neg = vdupq_n_u32(0);
+            float32x4_t a[12];
+            for (int i = 0; i < deg; i++) {
+                const float32x4_t x = vld1q_f32(m[i]);
+                neg = veorq_u32(neg, vcltq_f32(x, zero));
+                a[i] = vabsq_f32(x);
+                min2 = vminq_f32(min2, vmaxq_f32(min1, a[i]));
+                min1 = vminq_f32(min1, a[i]);
+            }
+            for (int i = 0; i < deg; i++) {
+                const float32x4_t x = vld1q_f32(m[i]);
+                const float32x4_t mag = vbslq_f32(vceqq_f32(a[i], min1), min2, min1);
+                // the sign is the product of the signs of the other messages: the parity of all, flipped by this one
+                const uint32x4_t flip = veorq_u32(neg, vcltq_f32(x, zero));
+                float32x4_t y = vmulq_f32(vbslq_f32(flip, vnegq_f32(mag), mag), al);
+                y = vmaxq_f32(vminq_f32(y, cl), ncl);
+                vst1q_f32(out4[i], y);
+            }
+#else
+            for (int k = 0; k < 4; k++) {
+                float min1 = 1e30f, min2 = 1e30f, a[12];
+                int neg = 0;
+                for (int i = 0; i < deg; i++) {
+                    const float x = m[i][k];
+                    neg ^= x < 0.f;
+                    a[i] = std::fabs(x);
+                    const float hi = min1 > a[i] ? min1 : a[i];
+                    min2 = min2 < hi ? min2 : hi;
+                    min1 = min1 < a[i] ? min1 : a[i];
+                }
+                for (int i = 0; i < deg; i++) {
+                    const float mag = a[i] == min1 ? min2 : min1;
+                    const int flip = neg ^ (m[i][k] < 0.f);
+                    float y = (flip ? -mag : mag) * alpha;
+                    y = y > kClip ? kClip : (y < -kClip ? -kClip : y);
+                    out4[i][k] = y;
+                }
+            }
+#endif
+            for (int i = 0; i < deg; i++)
+                for (int k = 0; k < 4; k++) c2v[e[(size_t)k * deg + i]] = out4[i][k];
+        }
+    }
+    std::memset(out, 0, (size_t)((kLdpcLength + 7) / 8));
+    for (int i = 0; i < kLdpcLength; i++)
+        if (s.hard[i]) bitSet(out, i);
     return s.converged;
 }
 

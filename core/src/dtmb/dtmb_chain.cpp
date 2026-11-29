@@ -3,6 +3,7 @@
 
 // DTMB channel decoder (see dtmb_chain.h).
 #include "dect2/common/thread_name.h"
+#include "dect2/common/stage_prof.h"
 #include "dect2/dtmb/dtmb_chain.h"
 #include "dect2/dtmb/dtmb_map.h"
 #include "../dvbs/dvbs_compute.h"
@@ -216,7 +217,8 @@ FecChain::Result FecChain::decode(const Job& j, LdpcCode::Decoder& dec, int maxI
     Result r;
     std::vector<uint8_t> info((size_t)code_.infoBits());
     const double t0 = nowSec();
-    const LdpcCode::Result lr = dec.decode(j.llr.data(), info.data(), maxIter);
+    LdpcCode::Result lr;
+    { DECT2_STAGE("dtmb.ldpc"); lr = dec.decode(j.llr.data(), info.data(), maxIter); }
     r.iterations = lr.iterations;
     r.ldpcSec = nowSec() - t0;
     if (!lr.ok) return r;
@@ -224,6 +226,7 @@ FecChain::Result FecChain::decode(const Job& j, LdpcCode::Decoder& dec, int maxI
 }
 
 FecChain::Result FecChain::afterLdpc(const Job& j, uint8_t* info, Result r) const {
+    DECT2_STAGE("dtmb.bch+ts");
     const int nb = bchBlocks(prof_.rate);
     std::vector<uint8_t> bits((size_t)nb * kBchK);
     for (int b = 0; b < nb; b++) {

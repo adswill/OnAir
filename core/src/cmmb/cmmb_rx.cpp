@@ -10,6 +10,7 @@
 // configuration it was built for (QPSK, rate 1/2, RS(240,224), the scrambler option 0) and says
 // so in the telemetry.
 #include "dect2/cmmb/cmmb_rx.h"
+#include "dect2/common/stage_prof.h"
 
 #include "dect2/cmmb/cmmb_chain.h"
 #include "dect2/cmmb/cmmb_defs.h"
@@ -282,6 +283,7 @@ void CmmbReceiver::reset() {
 }
 
 void CmmbReceiver::feed(const cf32* x, size_t n) {
+    DECT2_STAGE("cmmb.front+ofdm+rx");
     ReceiverState& s = *state_;
     std::shared_ptr<Chain> chain;
     std::function<void(const uint8_t*, size_t, double)> pktCb;

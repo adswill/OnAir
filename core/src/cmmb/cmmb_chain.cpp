@@ -17,6 +17,7 @@
 // slot that is late never reorders the packets; when the workers are too far behind the oldest
 // waiting slot is dropped (the stream keeps flowing) and counted.
 #include "dect2/cmmb/cmmb_chain.h"
+#include "dect2/common/stage_prof.h"
 #include <cstdlib>
 #include <cstdio>
 
@@ -244,18 +245,23 @@ void ChainState::decodeSlot(LdpcDecoder& dec, const Job& job, Result& r) {
     std::vector<uint8_t> bits((kLdpcLength + 7) / 8, 0);
     // TEMPORARY: the decoded codewords of the first slot, to compare them with the soft bits
     std::vector<uint8_t> dumpCw;
+    // the diagnostics below cost more than the decoder itself (a mutex, three scans of every codeword, vectors that grow for ever): only with CMMB_DIAG=1
+    static const bool diag = std::getenv("CMMB_DIAG") != nullptr;
+    static const bool dumpBits = std::getenv("CMMB_DUMPBITS") != nullptr;
+    static const bool dump3 = std::getenv("CMMB_DUMP3") != nullptr;
     const bool dump = std::getenv("CMMB_DUMP2") != nullptr;
     if (dump) dumpCw.reserve((size_t)nCw * (kLdpcLength + 7) / 8);
     for (int c = 0; c < nCw; c++) {
         const float* cl = &job.llr[(size_t)c * kLdpcLength];
-        const bool ok = dec.decode(cl, bits.data());
+        bool ok;
+        { DECT2_STAGE("cmmb.ldpc"); ok = dec.decode(cl, bits.data()); }
         r.iterations = dec.iterations();
         if (ok) r.ok++;
         else r.bad++;
         if (dump) dumpCw.insert(dumpCw.end(), bits.begin(), bits.end());
-        if (std::getenv("CMMB_DUMPBITS")) r.allBits.insert(r.allBits.end(), bits.begin(), bits.end());
+        if (dumpBits) r.allBits.insert(r.allBits.end(), bits.begin(), bits.end());
         // TEMPORARY diagnostic: the bit errors of the input against the decoded output
-        {
+        if (diag) {
             int err = 0;
             int rawOnes = 0;
             for (int i = 0; i < kLdpcLength; i++) {
@@ -316,7 +322,7 @@ void ChainState::decodeSlot(LdpcDecoder& dec, const Job& job, Result& r) {
         }
     }
     // TEMPORARY: the raw byte stream of the first slots, before the byte interleaver is undone
-    if (std::getenv("CMMB_DUMP3") && job.seq < 40) {
+    if (dump3 && job.seq < 40) {
         FILE* f = std::fopen("/Volumes/data-ext/tmp/cmmb_raw.bin", "ab");
         if (f) {
             std::fwrite(r.bytes.data(), 1, r.bytes.size(), f);
@@ -326,7 +332,7 @@ void ChainState::decodeSlot(LdpcDecoder& dec, const Job& job, Result& r) {
     // TEMPORARY: every decoded bit of the first slots, codeword after codeword, in codeword order.
     // Nothing is extracted or permuted here: this is the payload of the slot as the LDPC gives it,
     // so the position of the transport stream grid can be found from the data itself.
-    if (std::getenv("CMMB_DUMPBITS") && job.seq < 2) {
+    if (dumpBits && job.seq < 2) {
         FILE* f = std::fopen("/Volumes/data-ext/tmp/cmmb_bits.bin", "ab");
         if (f) {
             std::fwrite(r.allBits.data(), 1, r.allBits.size(), f);
