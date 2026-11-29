@@ -46,12 +46,13 @@ public:
         for (int i = 0; i < 5; i++) t.facts.push_back({fmt("phase noise at %s", nm[i]), std::isnan(res_.L[i]) ? std::string("-") : fmt("%.1f dBc/Hz", res_.L[i])});
         t.facts.push_back({"integrated phase jitter, 100 Hz - 100 kHz", fmt("%.2f mrad RMS, %.2f ps at the carrier frequency%s", res_.jitterRad * 1000, res_.jitterPs, centre_ > 0 ? "" : " (no tuned frequency: ps not valid)")});
         for (size_t i = 0; i < res_.spurs.size() && i < 4; i++) t.facts.push_back({fmt("spur %zu", i + 1), fmt("%+.0f Hz from the carrier, %.1f dBc", res_.spurs[i].first, res_.spurs[i].second)});
+        if (res_.curve.size() >= 2) { X40Plot p; p.title = "Phase noise"; p.xLabel = "offset from the carrier"; p.xUnit = "Hz"; p.yLabel = "L(f)"; p.yUnit = "dBc/Hz"; p.logX = true; X40PlotSeries sr; sr.name = "L(f)"; sr.pts = res_.curve; p.series.push_back(std::move(sr)); t.plots.push_back(std::move(p)); }
         t.facts.push_back({"carrier", fmt("%+.2f Hz from the tuned frequency, %.1f dB over the noise in the channel", fc_, res_.cnr)});
         t.facts.push_back({"measurement", fmt("%d blocks of %.2f s averaged, bins of %.2f Hz, window ENBW %.2f bins", nAvg_, kN / rate_, binHz_, enbwBins_)});
     }
     void setCenterHz(double hz) override { centre_ = hz; }
 private:
-    struct Res { bool ok = false; double L[5] = {0, 0, 0, 0, 0}; double jitterRad = 0, jitterPs = 0, cnr = 0; std::vector<std::pair<double, double>> spurs; };
+    struct Res { bool ok = false; std::vector<std::pair<double, double>> curve; double L[5] = {0, 0, 0, 0, 0}; double jitterRad = 0, jitterPs = 0, cnr = 0; std::vector<std::pair<double, double>> spurs; };
     void block() {
         have_ = true;
         std::vector<cf32> a((size_t)kN); for (int i = 0; i < kN; i++) a[i] = buf_[i] * win_[i];
@@ -86,6 +87,13 @@ private:
             const int k0 = (int)std::lround(f * 0.85 / binHz_), k1 = std::max(k0 + 1, (int)std::lround(f * 1.15 / binHz_)); double s = 0; int c = 0;
             for (int k = k0; k <= k1; k++) { s += S[k] + S[kN - k]; c += 2; }
             r.L[i] = 10 * std::log10(std::max(s / c, 1e-30) / (kN * sw2_) / binHz_ / C);
+        }
+        // the curve L(f): the carrier spectrum itself, single sideband (power per Hz at +f and -f averaged, +-15 % around f) over the carrier power C, 8 points per decade from 10 Hz up
+        for (double f = 10; f <= 100000.0 * 1.001; f *= std::pow(10.0, 0.125)) {
+            if (f > 0.8 * rate_ / 2 || f < 3 * binHz_) continue;
+            const int k0 = (int)std::lround(f * 0.85 / binHz_), k1 = std::max(k0 + 1, (int)std::lround(f * 1.15 / binHz_)); double s = 0; int c = 0;
+            for (int k = k0; k <= k1 && k < kN / 2; k++) { s += S[k] + S[kN - k]; c += 2; }
+            if (c) r.curve.push_back({f, 10 * std::log10(std::max(s / c, 1e-30) / (kN * sw2_) / binHz_ / C)});
         }
         // integrated jitter 100 Hz - 100 kHz: sigma^2 = 2 integral L(f) df (L single sideband)
         double integ = 0; const int kLo = (int)std::lround(100 / binHz_), kHi = std::min(kN / 2 - 1, (int)std::lround(std::min(100000.0, 0.4 * rate_) / binHz_));

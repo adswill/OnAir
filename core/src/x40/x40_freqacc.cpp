@@ -52,15 +52,18 @@ public:
             t.facts.push_back({"drift", centre_ > 0 ? fmt("%+.3f ppm per hour (%+.4f Hz/s)", slope * 3600 / centre_ * 1e6, slope) : fmt("%+.4f Hz/s", slope)});
         }
         std::string av;
+        X40Plot ap; ap.title = "Allan deviation"; ap.xLabel = "averaging time"; ap.xUnit = "s"; ap.logX = ap.logY = true;
+        ap.yLabel = centre_ > 0 ? "Allan deviation" : "Allan deviation (Hz)"; ap.yUnit = centre_ > 0 ? "" : "Hz";
+        X40PlotSeries as; as.name = "ADEV";
+        std::vector<double> yv; yv.reserve(rd_.size()); for (const Rd& r : rd_) yv.push_back(r.hz);
         for (int tau = 1; tau <= 16; tau *= 2) {
             // Allan deviation of the offset at tau = 2 * tau seconds: non-overlapping averages of `tau` readings
-            const int groups = m / tau; if (groups < 4) break;
-            std::vector<double> y; for (int g = 0; g < groups; g++) { double s = 0; for (int i = 0; i < tau; i++) s += rd_[g * tau + i].hz; y.push_back(s / tau); }
-            double s2 = 0; for (size_t g = 1; g < y.size(); g++) s2 += (y[g] - y[g - 1]) * (y[g] - y[g - 1]);
-            const double adevHz = std::sqrt(s2 / (2.0 * (y.size() - 1)));
+            const double adevHz = x40Adev(yv, (size_t)tau); if (adevHz < 0) break;
             if (!av.empty()) av += ", ";
             av += centre_ > 0 ? fmt("%.1f s: %.2e", tau * winSec_, adevHz / centre_) : fmt("%.1f s: %.3f Hz", tau * winSec_, adevHz);
+            if (adevHz > 0) as.pts.push_back({tau * winSec_, centre_ > 0 ? adevHz / centre_ : adevHz});
         }
+        if (as.pts.size() >= 2) { ap.series.push_back(as); t.plots.push_back(ap); }
         t.facts.push_back({"Allan deviation", av.empty() ? std::string("after about 15 readings") : av});
         t.facts.push_back({"readings", fmt("%d (one every %.2f s)", nRead_, winSec_)});
     }

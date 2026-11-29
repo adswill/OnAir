@@ -3,6 +3,7 @@
 
 // Telemetry of the 4.0 signal modes (family block 881 - 896, docs/X40-4.0.md) and their screens.
 #pragma once
+#include <cmath>
 #include <cstdint>
 #include <string>
 #include <utility>
@@ -17,6 +18,24 @@ struct X40Row {
     bool hasHz = false;              // the row names a frequency: hz is its offset from the radio centre (click to tune and listen)
     double hz = 0;
 };
+
+// One generic plot of a measurement tool: series of (x, y) points with axis labels, units and optional log axes. The app draws every one the same way (x40PlotDraw).
+struct X40PlotSeries { std::string name; std::vector<std::pair<double, double>> pts; };
+struct X40Plot {
+    std::string title, xLabel, xUnit, yLabel, yUnit;   // English, shown through tr()
+    bool logX = false, logY = false;
+    std::vector<X40PlotSeries> series;
+};
+
+// Allan deviation of readings y (one per sample interval) at an averaging time of tau samples: non-overlapping averages of tau readings,
+// sigma^2 = mean of (difference of neighbouring averages)^2 / 2. Returns -1 when there are fewer than 4 averages.
+inline double x40Adev(const std::vector<double>& y, size_t tau) {
+    const size_t groups = tau ? y.size() / tau : 0; if (groups < 4) return -1;
+    std::vector<double> a(groups);
+    for (size_t g = 0; g < groups; g++) { double s = 0; for (size_t i = 0; i < tau; i++) s += y[g * tau + i]; a[g] = s / (double)tau; }
+    double s2 = 0; for (size_t g = 1; g < groups; g++) s2 += (a[g] - a[g - 1]) * (a[g] - a[g - 1]);
+    return std::sqrt(s2 / (2.0 * (double)(groups - 1)));
+}
 
 struct X40Telemetry {
     // ---- the part every mode has: the engine copies it into RxTelemetry; keep these members and what they mean
@@ -35,6 +54,7 @@ struct X40Telemetry {
     std::vector<std::pair<std::string, std::string>> facts;   // label (English, shown through tr()), value
     std::vector<X40Row> rows;        // newest first
     std::vector<std::vector<std::pair<float, float>>> ookBursts;
+    std::vector<X40Plot> plots;      // the tool's curves (noise floor per band, Allan deviation, phase noise)
 };
 
 inline std::string x40Summary(const X40Telemetry& t) { return t.headline; }

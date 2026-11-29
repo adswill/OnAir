@@ -12,6 +12,7 @@
 #include "dect2/x40/stl_cfg.h"
 #include "dect2/x40/scada_proto.h"
 #include "../ism/ook_scatter_ui.h"
+#include "ui/theme.h"
 #include <algorithm>
 #include <cstdio>
 #include <string>
@@ -31,8 +32,35 @@ void scadaList(App& a);
 
 namespace {
 
+using dect2::X40Plot;
 using dect2::X40Row;
 using dect2::X40Telemetry;
+
+// The one plot helper of the measurement tools: every X40Plot (noise floor per band, Allan deviation, phase noise) is drawn here from the same data,
+// with the axis labels and units it carries, log axes if it asks, and the accent colour (several series fade by their order).
+void x40PlotDraw(const X40Plot& p, int id) {
+    char lbl[96];
+    ImGui::PushID(id);
+    ImGui::TextDisabled("%s", tr(p.title.c_str()));
+    if (plt::BeginPlot("##x40plot", ImVec2(-1, 150 * gUi), plt::Flags_NoLegend)) {
+        auto lab = [&](const std::string& l, const std::string& u, char* o) { snprintf(o, 96, u.empty() ? "%s" : "%s (%s)", tr(l.c_str()), tr(u.c_str())); };
+        char xl[96]; lab(p.xLabel, p.xUnit, xl); lab(p.yLabel, p.yUnit, lbl);
+        plt::SetupAxes(xl, lbl, plt::AxisFlags_AutoFit, plt::AxisFlags_AutoFit);
+        if (p.logX) plt::SetupAxisScale(plt::X1, plt::Scale_Log10);
+        if (p.logY) plt::SetupAxisScale(plt::Y1, plt::Scale_Log10);
+        const int n = (int)p.series.size();
+        for (int i = 0; i < n; i++) {
+            const auto& pts = p.series[(size_t)i].pts;
+            std::vector<double> xs(pts.size()), ys(pts.size());
+            for (size_t k = 0; k < pts.size(); k++) { xs[k] = pts[k].first; ys[k] = pts[k].second; }
+            plt::Spec sp; sp.LineColor = pal::accent(n > 1 ? 0.35f + 0.65f * (float)(i + 1) / (float)n : 1.f); sp.LineWeight = 1.5f;
+            if (n == 1) sp.Marker = plt::Marker_Circle;
+            plt::PlotLine(p.series[(size_t)i].name.c_str(), xs.data(), ys.data(), (int)xs.size(), sp);
+        }
+        plt::EndPlot();
+    }
+    ImGui::PopID();
+}
 
 template <int V> bool live(const App& a) { return a.rx.standard == dect2::x40::activeOfVariant(V); }
 
@@ -47,6 +75,7 @@ template <int V> void tab(App& a) {
         ookScatterPanel(bs, (int)bs.size() - 1, scatter);
         ImGui::Separator();
     }
+    { int pi = 0; for (const dect2::X40Plot& p : t.plots) x40PlotDraw(p, pi++); }
     if (t.rows.empty()) { ImGui::TextDisabled("%s", tr("nothing decoded yet")); return; }
     const bool notchCol = V == dect2::x40::Birdie;
     if (ImGui::BeginTable("##x40", notchCol ? 5 : 4, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_Resizable, ImVec2(0, ImGui::GetContentRegionAvail().y))) {
