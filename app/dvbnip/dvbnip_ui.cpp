@@ -68,7 +68,7 @@ void infoView(App& a) {
     ImGui::TextDisabled("%s: %s", tr("Announcement channel from"), t.announceSource.c_str());
     if (t.streamChanges) ImGui::TextDisabled("%s: %llu", tr("Times the stream changed"), (unsigned long long)t.streamChanges);
     ImGui::Spacing();
-    if (t.haveNif && ImGui::CollapsingHeader(tr("Network information"), ImGuiTreeNodeFlags_DefaultOpen)) {
+    if (t.haveNif && ImGui::CollapsingHeader(trw("Network information"), ImGuiTreeNodeFlags_DefaultOpen)) {
         for (const auto& n : t.nif.networks) {
             ImGui::Text("%s%s", n.name.empty() ? tr("(unnamed network)") : n.name.c_str(), n.actual ? "  (this one)" : "");
             if (n.hasPosition) { ImGui::SameLine(); ImGui::TextDisabled("%.1f deg", n.orbitalPosition); }
@@ -78,7 +78,7 @@ void infoView(App& a) {
             }
         }
     }
-    if (t.haveSif && ImGui::CollapsingHeader(tr("Service information"), ImGuiTreeNodeFlags_DefaultOpen)) {
+    if (t.haveSif && ImGui::CollapsingHeader(trw("Service information"), ImGuiTreeNodeFlags_DefaultOpen)) {
         for (const auto& s : t.sif.streams)
             for (const auto& u : s.uris) ImGui::BulletText("%s", u.c_str());
     }
