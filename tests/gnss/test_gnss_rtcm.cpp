@@ -67,8 +67,8 @@ static void test1005() {
 }
 
 static void test1019() {
-    BW w; w.u(1019, 12); w.u(17, 6); w.u(2300, 10); w.u(3, 4); w.u(1, 2); w.s(-100, 14); w.u(77, 8); w.u(5000, 16);
-    w.s(-3, 8); w.s(-1234, 16); w.s(-654321, 22); w.u(555, 10); w.s(-2000, 16); w.s(1500, 16); w.s(-1000000000, 32);
+    BW w; w.u(1019, 12); w.u(17, 6); w.u(700, 10); w.u(3, 4); w.u(1, 2); w.s(-100, 14); w.u(77, 8); w.u(5000, 16);
+    w.s(-3, 8); w.s(-1234, 16); w.s(-653210, 22); w.u(555, 10); w.s(-2000, 16); w.s(1500, 16); w.s(-1000000000, 32);
     w.s(-300, 16); w.u(10000000, 32); w.s(400, 16); w.u(2702160000ULL, 32); w.u(6000, 16);
     w.s(-100, 16); w.s(500000000, 32); w.s(200, 16); w.s(1000000000, 32); w.s(-2048, 16); w.s(-500000000, 32);
     w.s(-5000, 24); w.s(-7, 8); w.u(2, 6); w.u(1, 1); w.u(1, 1);
@@ -76,10 +76,10 @@ static void test1019() {
     bool ok; const Message m = decodeFrame(w.b, ok);
     CHECK(ok && m.kind == MsgKind::Kepler && m.kepler.sys == Sys::GPS);
     const Kepler& k = m.kepler;
-    CHECK(k.prn == 17 && k.week == 2300 && k.ura == 3 && k.codeOnL2 == 1 && k.iode == 77 && k.iodc == 555 && k.health == 2 && k.l2pFlag == 1 && k.fitFlag == 1);
+    CHECK(k.prn == 17 && k.week == 700 && k.ura == 3 && k.codeOnL2 == 1 && k.iode == 77 && k.iodc == 555 && k.health == 2 && k.l2pFlag == 1 && k.fitFlag == 1);
     const double pi = 3.14159265358979323846;
     NEAR(k.idot, -100.0 * std::ldexp(1.0, -43) * pi, 1e-18); NEAR(k.toc, 80000, 1e-9); NEAR(k.af2, -3.0 * std::ldexp(1.0, -55), 1e-25);
-    NEAR(k.af1, -1234.0 * std::ldexp(1.0, -43), 1e-20); NEAR(k.af0, -654321.0 * std::ldexp(1.0, -31), 1e-15);
+    NEAR(k.af1, -1234.0 * std::ldexp(1.0, -43), 1e-20); NEAR(k.af0, -653210.0 * std::ldexp(1.0, -31), 1e-15);
     NEAR(k.crs, -2000.0 / 32, 1e-12); NEAR(k.deltaN, 1500.0 * std::ldexp(1.0, -43) * pi, 1e-18); NEAR(k.m0, -1e9 * std::ldexp(1.0, -31) * pi, 1e-9);
     NEAR(k.e, 1e7 * std::ldexp(1.0, -33), 1e-12); NEAR(k.sqrtA, 2702160000.0 * std::ldexp(1.0, -19), 1e-9); NEAR(k.toe, 96000, 1e-9);
     NEAR(k.omega0, 5e8 * std::ldexp(1.0, -31) * pi, 1e-9); NEAR(k.omegaDot, -5000.0 * std::ldexp(1.0, -43) * pi, 1e-17); NEAR(k.tgd, -7.0 * std::ldexp(1.0, -31), 1e-15);
@@ -107,7 +107,7 @@ static void test1230() {
 
 // MSM test encoder: ns satellites 1..ns, signals sigIds, every cell present, values derived from the indices
 static std::vector<uint8_t> encodeMsm(int type, int level, bool glo, int ns, const std::vector<int>& sigIds, uint32_t epoch30) {
-    BW w; w.u(type, 12); w.u(4321, 12); w.u(epoch30, 30); w.u(0, 1); w.u(3, 3); w.u(0, 7); w.u(0, 2); w.u(0, 2); w.u(0, 1); w.u(0, 3);
+    BW w; w.u(type, 12); w.u(3210, 12); w.u(epoch30, 30); w.u(0, 1); w.u(3, 3); w.u(0, 7); w.u(0, 2); w.u(0, 2); w.u(0, 1); w.u(0, 3);
     uint64_t sm = 0; for (int i = 0; i < ns; i++) sm |= 1ull << (63 - i);
     w.u(sm, 64);
     uint32_t gm = 0; for (int id : sigIds) gm |= 1u << (32 - id);
@@ -135,7 +135,7 @@ static void testMsm() {
         bool ok; const Message m = decodeFrame(encodeMsm(level == 4 ? 1074 : 1077, level, false, 3, sigs, 345600123), ok);
         CHECK(ok && m.kind == MsgKind::Obs);
         const ObsEpoch& o = m.obs;
-        CHECK(o.sys == Sys::GPS && o.msm == level && o.stationId == 4321 && o.iods == 3 && o.sats.size() == 3);
+        CHECK(o.sys == Sys::GPS && o.msm == level && o.stationId == 3210 && o.iods == 3 && o.sats.size() == 3);
         NEAR(o.towMs, 345600123, 0);
         for (int i = 0; i < 3; i++) {
             const ObsSat& s = o.sats[(size_t)i];
