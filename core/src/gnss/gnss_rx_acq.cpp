@@ -9,10 +9,8 @@
 
 namespace dect2 {
 
-static bool dbgP3() { static const bool on = std::getenv("GNSS_P3C_DBG") != nullptr; return on; }   // TEMP
 
 void GnssReceiver::Impl::startFromHit(const GnssAcqHit& found) {
-    if (dbgP3()) fprintf(stderr, "P3 [%p] t=%.2f gps hit prn %d dop %.0f ratio %.2f blocks %d\n", (void*)this, (double)inSamples / rate, found.prn, found.dopplerHz, found.ratio, found.blocks);   // TEMP
     if (trackers.size() >= (size_t)kMaxChannels) {
         DIAG_DEBUG_EVERY(191602, 10.0, "All %d tracking channels are in use, so a new GPS acquisition hit on PRN %d is ignored.", kMaxChannels, found.prn);
         return;
@@ -22,7 +20,6 @@ void GnssReceiver::Impl::startFromHit(const GnssAcqHit& found) {
     GnssAcqHit h;
     units += (uint64_t)(6 * std::max(8, found.blocks));
     if (!(found.prn > 32 && !l1Standalone ? auxAcq : gpsAcq).confirm(gpsBand, found.prn, found.dopplerHz, found.blocks, &h)) {
-        if (dbgP3()) fprintf(stderr, "P3 [%p] gps confirm FAILED prn %d\n", (void*)this, found.prn);   // TEMP
         DIAG_DEBUG_EVERY(595975, 10.0, "A GPS acquisition hit on PRN %d at %+.0f Hz was not confirmed by a second look, so it is dropped as a false alarm.", found.prn, found.dopplerHz);
         return;
     }
@@ -49,7 +46,6 @@ void GnssReceiver::Impl::startGalFromHit(const GnssAcqHit& found) {
     GnssAcqHit h;
     units += (uint64_t)(4 * 6 * std::max(8, found.blocks));
     if (!galAcq.confirm(gpsBand, found.prn, found.dopplerHz, found.blocks >= 12 ? 2 * found.blocks : found.blocks, &h)) {
-        if (dbgP3()) fprintf(stderr, "P3 [%p] gal confirm FAILED prn %d\n", (void*)this, found.prn);   // TEMP
         DIAG_DEBUG_EVERY(607479, 10.0, "A Galileo acquisition hit on PRN %d at %+.0f Hz was not confirmed by a second look, so it is dropped as a false alarm.", found.prn, found.dopplerHz);
         return;
     }
@@ -163,10 +159,6 @@ void GnssReceiver::Impl::runGalAcq(double seconds, double signalNow) {
     const uint32_t r = galAcq.rounds();
     int nGal = 0;
     for (auto& t : trackers) nGal += t->sys == GnssGalileo;
-    if (dbgP3()) {   // TEMP
-        static thread_local double lastT = -1; const double tn = (double)inSamples / rate;
-        if (tn < lastT || tn - lastT >= 1.0) { lastT = tn; int np = 0; for (auto& t : trackers) np += !t->carrierLocked(); fprintf(stderr, "P3 [%p] t=%.2f gal r=%u lean=%d nGal=%d nTr=%zu nUnlocked=%d idleUntil=%.1f credit=%.0f gpsStage=%d gpsBlocks=%d win=%.0f+-%.0f galBlocks=%d\n", (void*)this, tn, r, (int)lean, nGal, trackers.size(), np, galIdleUntil, galCredit, (int)stage, gpsAcq.blocksNow(), gpsAcq.windowCenterHz(), gpsAcq.windowHalfHz(), galAcq.blocksNow()); }
-    }
     if (r != galRoundSeen) {
         galRoundSeen = r;
         if (galRoundHits == 0 && nGal == 0 && !lean) {
@@ -201,7 +193,6 @@ void GnssReceiver::Impl::runGalAcq(double seconds, double signalNow) {
     galCredit -= used;
     units += (uint64_t)used * 4;
     galRoundHits += (int)hits.size();
-    if (dbgP3()) for (auto& h : hits) fprintf(stderr, "P3 [%p] t=%.2f gal hit prn %d dop %.0f ratio %.2f blocks %d\n", (void*)this, (double)inSamples / rate, h.prn, h.dopplerHz, h.ratio, h.blocks);   // TEMP
     for (auto& h : hits) startGalFromHit(h);
 }
 
