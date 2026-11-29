@@ -100,7 +100,7 @@ int main() {
             if (ok >= 54) thr = snr;
         }
         printf("P3i threshold (90%% of packets): %.1f dB in 50 kHz\n", thr);
-        CHECK(thr <= 14.0, "threshold %.1f dB is worse than 14 dB", thr);
+        CHECK(thr <= 13.0, "threshold %.1f dB is worse than 13 dB", thr);
     }
     // ---- bad CRC, noise, FLARM
     {
