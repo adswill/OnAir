@@ -10,7 +10,10 @@
 #include "ui/kit/mode_panel.h"
 #include "ui/kit/session_list.h"
 #include "ui/kit/mode_frame.h"
+#include "ui/kit/mode_export_ui.h"
+#include "dect2/export/mode_exports.h"
 #include "app.h"
+#include "dect2/common/diag.h"
 #include "ais/ais_seen_ui.h"
 #include "state/results_export.h"
 #include "../adsb/adsb_map.h"
@@ -485,6 +488,16 @@ void vesselTable(App& a, bool compact) {
                    v.sog >= 0 ? resexp::num(v.sog, 1) : "", v.hasPos ? resexp::num(v.lat, 6) : "", v.hasPos ? resexp::num(v.lon, 6) : "", resexp::num(v.ageSec, 0), chLabel(v.channel),
                    v.longRange ? "1" : "0", v.lastUtc > 0 ? resexp::num(v.lastUtc, 3) : "", dect2::aisMmsiInfo(v.mmsi).iso, dect2::aisMmsiKindText(dect2::aisMmsiInfo(v.mmsi).kind)}, v.lastUtc);
         resexp::saveButton(x, "ais", note, "svais");
+        {
+            static std::string tnote;
+            ImGui::SameLine();
+            const char* tip = tr("Every vessel with a position as a point and every track as a line, for Google Earth (KML) or a GPS app (GPX)");
+            const int r1 = kit::exportButton(tr("Tracks KML..."), tip, "ais-tracks", ".kml", [&] { const auto g = dect2::xport::aisGeo(t.vessels); return dect2::xport::toKml(g.points, g.tracks, "AIS"); }, tnote);
+            ImGui::SameLine();
+            const int r2 = kit::exportButton(tr("Tracks GPX..."), tip, "ais-tracks", ".gpx", [&] { const auto g = dect2::xport::aisGeo(t.vessels); return dect2::xport::toGpx(g.points, g.tracks, "AIS"); }, tnote);
+            if (r1 < 0 || r2 < 0) DIAG(481201, "The AIS tracks file could not be written (%s).", tnote.c_str());
+            if (!tnote.empty()) note = tnote;
+        }
         if (!note.empty()) { ImGui::SameLine(); ImGui::TextDisabled("%s", note.c_str()); }
     }
     ImGuiTableFlags fl = ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_Sortable;
