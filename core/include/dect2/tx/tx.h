@@ -126,6 +126,9 @@ std::unique_ptr<TxSink> makeNullTxSink();
 // radio's DC spike, and the mode's generator puts its signal tuneOffsetHz below the radio's centre; a transmitter must tune the same way, or the
 // signal goes out that far below the frequency asked for (APRS 50 kHz down, #351). The modes with their own transmit chain place theirs themselves.
 double txModeTuneOffsetHz(const TxModeSpec& m);
+// For a sender that puts its frames ifHz above the radio's centre itself (the MeshCore and Flipper chat screens): the TxTune::offsetHz that leaves the
+// radio ifHz below the dial. A session adds txModeTuneOffsetHz(m) on top, so that part is taken off here (#726: MeshCore went out 300 kHz high).
+double txOwnIfTuneOffsetHz(const TxModeSpec& m, double ifHz);
 
 // The analog FM voice's CTCSS tone: fm.ctcssIdx 1 .. 50 is the standard tone of that number (67.0 .. 254.1 Hz), 0 or beyond is none.
 double txCtcssToneHz(int idx);

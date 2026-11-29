@@ -213,7 +213,7 @@ void sendTick(App& a) {
     q.payload = meshCoreTxPayload(frames);
     q.loop = true;   // the generator ends after the frames
     q.tune.centerHz = a.freqMhz * 1e6;
-    q.tune.offsetHz = -kTxIfHz;
+    q.tune.offsetHz = txOwnIfTuneOffsetHz(*mode, kTxIfHz);   // the session adds the mode's tuning offset: without this the frames went out 300 kHz high (#726)
     q.tune.gainDb = dev.txGainMaxDb > dev.txGainMinDb ? std::clamp((double)D.txGain, dev.txGainMinDb, dev.txGainMaxDb) : D.txGain;
     q.tune.ampOn = false;
     q.opt["meshcore.ifHz"] = kTxIfHz;
