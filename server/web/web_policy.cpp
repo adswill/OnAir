@@ -71,7 +71,7 @@ const std::set<std::string>& pagerKinds() {
 const std::set<std::string>& restrictedKnownKinds() {
     static const std::set<std::string> s = {
     "aero", "ale", "ant", "ardop", "astro", "atsc", "atsc3", "atv", "ble", "bletracker", "btc", "cdr", "cell", "codar", "contestia", "cquam",
-    "cubesat", "ax100m5", "ax100m6", "usp", "ngham", "u482c", "beesat", "cw", "dab", "datawell", "dect", "dgps", "dji", "dme", "dominoex", "drm", "dsc", "dtmb", "dvb", "dvbc", "dvbc2", "dvbs", "eczas",
+    "cubesat", "ax100m5", "ax100m6", "usp", "ngham", "u482c", "beesat", "cw", "dab", "datawell", "dect", "dgps", "dji", "dme", "dominoex", "drm", "dsc", "dtmb", "dvb", "dvbc", "dvbc2", "dvbnip", "dvbs", "eczas",
     "adsl", "cv2x", "dsrc", "eot", "ermes", "fanet", "its", "ogn", "eloran", "flarm", "fpv", "freedv", "fsq", "fst4", "ft2", "globalstar", "gnss", "goesdcs", "hrdcp", "gsmr", "halow", "hamdrm", "hdr", "hell",
     "hfbeacon", "hfdig", "hfdl", "ifkp", "ils", "inmc", "iono", "iridium", "isdbt", "isdbtsb", "dvbsh", "ism", "js8", "jt4", "jt65", "jt9", "kaal", "kaft",
     "kait", "kapp", "kavb", "kaws", "klw", "lbj", "loraaprs", "loraraw", "lorawan", "mac", "marine", "mesh", "meshcom", "meshcore",
@@ -104,6 +104,10 @@ const std::set<std::string>& restrictedKnownKinds() {
     "sitor", "pactor2", "pactor3", "pactor4",
     "espnow",   // 4.1: ESP-NOW; blocked until the owner approves it for web listeners
     "cats",     // 4.7: CATS balloon packet radio; blocked until the owner approves it for web listeners
+    "crossfire",    // 4.8: TBS Crossfire identification; blocked until the owner approves it for web listeners
+    "sidewalk",     // 4.8: Amazon Sidewalk FSK link; blocked until the owner approves it for web listeners
+    "lrfhss",   // 4.8: LR-FHSS (LoRa satellite uplink); blocked until the owner approves it for web listeners
+    "whart",        // 4.8: WirelessHART monitor; blocked until the owner approves it for web listeners
     "cmmb",     // 4.7: CMMB mobile TV broadcast receiver; blocked until the owner approves it for web listeners
     "rpr",      // 4.1: Robust Packet (physical layer, needs a recording); blocked until the owner approves it for web listeners
     };

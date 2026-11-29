@@ -17,6 +17,7 @@ const char* protoName(int p) {
     case Flysky: return "FlySky";
     case Sfhss: return "Futaba S-FHSS";
     case Dsm: return "Spektrum DSM";
+    case Crossfire: return "TBS Crossfire";
     }
     return "?";
 }

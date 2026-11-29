@@ -2,9 +2,9 @@
 
 Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/mode_table.cpp` by `tools/gen_modes_list.py`; don't edit by hand. The quick gate fails when this file is out of date.
 
-**396 modes.**
+**401 modes.**
 
-## TV (18)
+## TV (19)
 
 - **DVB** - DVB-T2 and DVB-T, automatic (Europe, Middle East, Africa, Asia, Australia)
 - **TV (auto)** - TV, automatic: the standard and its parameters are measured from the signal
@@ -13,6 +13,7 @@ Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/m
 - **ISDB-T** - ISDB-T (Japan, Brazil, South America)
 - **ISDB-TSB** - ISDB-TSB: Japanese narrow-band broadcasting of one or three ISDB-T segments (430 kHz or 1.3 MHz). Tune the centre of the band, 2 Msps
 - **DVB-S/S2** - DVB-S / S2 / S2X satellite television, needs a dish and an LNB
+- **DVB-NIP** - DVB-NIP: internet data over DVB-S2, service lists and files (receive only)
 - **Internet TV (IPTV)** - Internet TV: playlists and stream addresses (HLS, MPEG-TS, UDP, RTP), no radio needed
 - **TV sat beacon decoder** - TV sat beacon decoder: carrier level, offset and drift, with telemetry frames and a decoded view when the beacon carries data
 - **DTMB** - DTMB digital terrestrial television (China, Hong Kong, Macau, Cuba, Pakistan)
@@ -293,14 +294,17 @@ Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/m
 - **Z-Wave** - Z-Wave: smart home networks, nodes and commands from the headers (receive only, encrypted payloads stay encrypted)
 - **SCADA radio telemetry (Modbus, DNP3)** - SCADA telemetry: Modbus RTU and DNP3 over utility data radios (receive only; check local law)
 
-## Mesh & LoRa (14)
+## Mesh & LoRa (17)
 
 - **LoRaWAN** - LoRaWAN: IoT devices around you, from the headers every gateway receives
+- **LR-FHSS** - LR-FHSS: long-range hopping LoRa uplinks, with hop pattern, DevAddr and frame counter
 - **Meshtastic** - Meshtastic: LoRa mesh network nodes and messages
 - **MeshCore** - MeshCore: LoRa mesh network nodes and messages
 - **Zigbee / 802.15.4** - Zigbee / 802.15.4: networks and devices from the headers every sniffer sees (receive only, no decryption; needs a fast 2.4 GHz radio)
+- **WirelessHART** - WirelessHART: networks, devices and packet types from the link and network headers (payloads encrypted)
 - **Thread** - Thread: networks and devices from beacons and 802.15.4 headers, 6LoWPAN where sent in the clear (receive only, encrypted traffic is shown as encrypted; needs a fast 2.4 GHz radio)
 - **Wi-Fi HaLow (802.11ah)** - Wi-Fi HaLow / 802.11ah: the long-range sub-GHz networks around you from their beacons (receive only, no decryption)
+- **Amazon Sidewalk** - Amazon Sidewalk (Echo, Ring and Tile devices bridge it), sub-GHz 50 kbit/s FSK on 902.2 - 927.8 MHz, receive only: every 200 kHz channel of the capture at once, the beacons (gateway and network IDs, hop seed) and the data frame headers (source, destination, sequence, length). The payloads are encrypted and are not decoded.
 - **Wi-SUN FAN** - Wi-SUN FAN: smart meter and street light mesh networks, nodes and links (receive only, no decryption)
 - **LoRa (raw)** - LoRa (raw): point-to-point LoRa frames as hex and text, SF / bandwidth set or searched (receive only, no decryption)
 - **Sigfox** - Sigfox: uplink device IDs, counters and payloads at 868 / 902 MHz (receive only, no keys)
@@ -310,7 +314,7 @@ Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/m
 - **DECT NR+** - DECT NR+ (ETSI TS 103 636): the license-exempt 1.9 GHz mesh standard. Tune the channel centre (1881.792 MHz and up in 0.864 MHz steps), 4 Msps. Control field only
 - **Flipper Zero Sub-GHz chat** - Flipper Zero Sub-GHz chat: talk to Flippers on 433.92 MHz, plain or AES-encrypted (receive and send)
 
-## Radio Control & Drones (9)
+## Radio Control & Drones (10)
 
 - **RC model PPM (72 MHz)** - RC model PPM: channel count and stick values
 - **ExpressLRS** - ExpressLRS: open-source RC link. Receive only. Tune the middle of the hop plan (EU868 866.4 MHz) with a wide sample rate
@@ -319,6 +323,7 @@ Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/m
 - **FlySky RC (AFHDS / 2A)** - FlySky AFHDS / AFHDS 2A: 2.4 GHz RC link monitor, receive only. Needs a 2.4 GHz SDR
 - **Futaba RC (S-FHSS)** - Futaba S-FHSS: 2.4 GHz RC link monitor, receive only. Needs a 2.4 GHz SDR
 - **Spektrum RC (DSM2 / DSMX)** - Spektrum DSM2 / DSMX: 2.4 GHz RC link monitor, receive only. 8 Msps or more around 2.44 GHz
+- **TBS Crossfire** - TBS Crossfire 868 / 915 MHz long-range RC link, identification and measurements only: the radio protocol is not published, so no packet is decoded. The 150 Hz FSK mode is recognised from its hop pattern (6.67 ms hops on a 260 kHz grid, uplink and downlink); you see the band, the hop channels heard, the packet rate and the signal level. The 50 Hz and 4 Hz LoRa modes are not identified.
 - **wfb-ng / OpenHD** - wfb-ng / OpenHD: open digital video links for drones (Wi-Fi radios in monitor mode). Receive only. 20 Msps. Video stays encrypted, structure only
 - **nRF24L01 (needs a user test)** - nRF24L01: Enhanced ShockBurst frames of mice, sensors and remotes on one 2.4 GHz channel (needs a 2.4 GHz SDR)
 

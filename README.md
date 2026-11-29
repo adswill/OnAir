@@ -2,7 +2,7 @@
 
 <h1 align="center">OnAir</h1>
 
-<p align="center"><b>Receive TV, radio, aircraft, ships, satellites, two-way radio, pagers, time signals and more: <!-- modecount -->396<!-- /modecount --> modes with one software-defined radio.</b><br>
+<p align="center"><b>Receive TV, radio, aircraft, ships, satellites, two-way radio, pagers, time signals and more: <!-- modecount -->401<!-- /modecount --> modes with one software-defined radio.</b><br>
 Free and open source, for macOS, Windows, Linux and Android.</p>
 
 <p align="center">
@@ -34,7 +34,7 @@ Free and open source, for macOS, Windows, Linux and Android.</p>
 
 OnAir turns a low-cost software-defined radio (a HackRF, an RTL-SDR, an Airspy and many others) into a receiver for most of what is on the air. Plug in an antenna, pick a mode, and watch the spectrum, the sync, the error correction and the decoded data.
 
-- <!-- modecount -->396<!-- /modecount --> modes in 35 groups, from TV and DAB to aircraft, ships, satellites, two-way radio, pagers and sensors.
+- <!-- modecount -->401<!-- /modecount --> modes in 35 groups, from TV and DAB to aircraft, ships, satellites, two-way radio, pagers and sensors.
 - Works with HackRF, RTL-SDR, Airspy, SDRplay, BladeRF, LimeSDR, USRP, Pluto and more, plus network radios, sound cards and Hamlib rigs.
 - Runs on macOS, Windows, Linux and Android. Free and open source (GPL-3.0-or-later).
 - A receiver first. It can also send test signals through a transmit-capable radio into a dummy load (off by default, behind a licence notice; see [Transmit](docs/TRANSMIT.md)).
@@ -78,9 +78,9 @@ Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md
 ## Modes
 
 <!-- MODES:START -->
-396 modes in 35 groups. Open a group to see every mode in it.
+401 modes in 35 groups. Open a group to see every mode in it.
 
-<details><summary><b>TV</b> (18 modes)</summary>
+<details><summary><b>TV</b> (19 modes)</summary>
 
 - **DVB** - DVB-T2 and DVB-T, automatic (Europe, Middle East, Africa, Asia, Australia)
 - **TV (auto)** - TV, automatic: the standard and its parameters are measured from the signal
@@ -89,6 +89,7 @@ Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md
 - **ISDB-T** - ISDB-T (Japan, Brazil, South America)
 - **ISDB-TSB** - ISDB-TSB: Japanese narrow-band broadcasting of one or three ISDB-T segments (430 kHz or 1.3 MHz)
 - **DVB-S/S2** - DVB-S / S2 / S2X satellite television, needs a dish and an LNB
+- **DVB-NIP** - DVB-NIP: internet data over DVB-S2, service lists and files (receive only)
 - **Internet TV (IPTV)** - Internet TV: playlists and stream addresses (HLS, MPEG-TS, UDP, RTP), no radio needed
 - **TV sat beacon decoder** - TV sat beacon decoder: carrier level, offset and drift
 - **DTMB** - DTMB digital terrestrial television (China, Hong Kong, Macau, Cuba, Pakistan)
@@ -405,14 +406,17 @@ Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md
 
 </details>
 
-<details><summary><b>Mesh & LoRa</b> (14 modes)</summary>
+<details><summary><b>Mesh & LoRa</b> (17 modes)</summary>
 
 - **LoRaWAN** - LoRaWAN: IoT devices around you, from the headers every gateway receives
+- **LR-FHSS** - LR-FHSS: long-range hopping LoRa uplinks, with hop pattern, DevAddr and frame counter
 - **Meshtastic** - Meshtastic: LoRa mesh network nodes and messages
 - **MeshCore** - MeshCore: LoRa mesh network nodes and messages
 - **Zigbee / 802.15.4** - Zigbee / 802.15.4: networks and devices from the headers every sniffer sees (receive only
+- **WirelessHART** - WirelessHART: networks, devices and packet types from the link and network headers (payloads encrypted)
 - **Thread** - Thread: networks and devices from beacons and 802.15.4 headers, 6LoWPAN where sent in the clear
 - **Wi-Fi HaLow (802.11ah)** - Wi-Fi HaLow / 802.11ah: the long-range sub-GHz networks around you from their beacons (receive only
+- **Amazon Sidewalk** - Amazon Sidewalk (Echo, Ring and Tile devices bridge it), sub-GHz 50 kbit/s FSK on 902.2 - 927.8 MHz
 - **Wi-SUN FAN** - Wi-SUN FAN: smart meter and street light mesh networks, nodes and links (receive only, no decryption)
 - **LoRa (raw)** - LoRa (raw): point-to-point LoRa frames as hex and text, SF / bandwidth set or searched (receive only
 - **Sigfox** - Sigfox: uplink device IDs, counters and payloads at 868 / 902 MHz (receive only, no keys)
@@ -424,7 +428,7 @@ Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md
 
 </details>
 
-<details><summary><b>Radio Control & Drones</b> (9 modes)</summary>
+<details><summary><b>Radio Control & Drones</b> (10 modes)</summary>
 
 - **RC model PPM (72 MHz)** - RC model PPM: channel count and stick values
 - **ExpressLRS** - ExpressLRS: open-source RC link
@@ -433,6 +437,7 @@ Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md
 - **FlySky RC (AFHDS / 2A)** - FlySky AFHDS / AFHDS 2A: 2.4 GHz RC link monitor, receive only
 - **Futaba RC (S-FHSS)** - Futaba S-FHSS: 2.4 GHz RC link monitor, receive only
 - **Spektrum RC (DSM2 / DSMX)** - Spektrum DSM2 / DSMX: 2.4 GHz RC link monitor, receive only
+- **TBS Crossfire** - TBS Crossfire 868 / 915 MHz long-range RC link
 - **wfb-ng / OpenHD** - wfb-ng / OpenHD: open digital video links for drones (Wi-Fi radios in monitor mode)
 - **nRF24L01 (needs a user test)** - nRF24L01: Enhanced ShockBurst frames of mice, sensors and remotes on one 2.4 GHz channel (needs a 2.4 GHz SDR)
 

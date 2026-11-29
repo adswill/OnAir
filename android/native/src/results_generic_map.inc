@@ -3034,3 +3034,82 @@ case 901: {
     { Table tb({"Utc", "Time Sec", "Text"}); int n = 0; for (auto it = t.events.rbegin(); it != t.events.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.utc), cell(e.timeSec), cell(e.text)}); } if (n) addTable(o, "Events", tb); }
     break;
 }
+case 904: {
+    const auto& t = rx.lrfhss; (void)t;
+    cardIf(o, "Cfo Hz", t.cfoHz);
+    cardIf(o, "Snr Db", t.snrDb);
+    cardIf(o, "Level Db", t.levelDb);
+    cardIf(o, "Blocks Ok", t.blocksOk);
+    cardIf(o, "Blocks Bad", t.blocksBad);
+    cardIf(o, "Time Sec", t.timeSec);
+    cardIf(o, "Input Rate", t.inputRate);
+    cardIf(o, "Ocw Khz", t.ocwKhz);
+    { Table tb({"Utc", "Time Sec", "Freq Hz", "Level Db", "Seq Id", "Hops", "Summary", "Hex"}); int n = 0; for (auto it = t.packets.rbegin(); it != t.packets.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.utc), cell(e.timeSec), cell(e.freqHz), cell(e.levelDb), cell(e.seqId), cell(e.hops), cell(e.summary), cell(e.hex)}); } if (n) addTable(o, "Packets", tb); }
+    break;
+}
+case 905: {
+    const auto& t = rx.dvbnip; (void)t;
+    cardIf(o, "Cfo Hz", t.cfoHz);
+    cardIf(o, "Snr Db", t.snrDb);
+    cardIf(o, "Blocks Ok", t.blocksOk);
+    cardIf(o, "Blocks Bad", t.blocksBad);
+    cardIf(o, "Gse Frames", t.gseFrames);
+    cardIf(o, "Ip Packets", t.ipPackets);
+    cardIf(o, "Udp Datagrams", t.udpDatagrams);
+    cardIf(o, "Announce Source", t.announceSource);
+    cardIf(o, "Stream Changes", t.streamChanges);
+    cardIf(o, "Service Count", t.serviceCount);
+    { Table tb({"Name", "Provider", "Version"}); int n = 0; for (auto it = t.serviceLists.rbegin(); it != t.serviceLists.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.name), cell(e.provider), cell(e.version)}); } if (n) addTable(o, "Service Lists", tb); }
+    { Table tb({"Name", "Protocol", "Group", "Source", "Port", "Packets", "Bad", "Fdt Instances"}); int n = 0; for (auto it = t.sessions.rbegin(); it != t.sessions.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.name), cell(e.protocol), cell(e.group), cell(e.source), cell(e.port), cell(e.packets), cell(e.bad), cell(e.fdtInstances)}); } if (n) addTable(o, "Sessions", tb); }
+    { Table tb({"Session", "Location", "Type", "Toi", "Length", "Symbols Have", "Symbols Total", "Kind"}); int n = 0; for (auto it = t.files.rbegin(); it != t.files.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.session), cell(e.location), cell(e.type), cell(e.toi), cell(e.length), cell(e.symbolsHave), cell(e.symbolsTotal), cell(e.kind)}); } if (n) addTable(o, "Files", tb); }
+    break;
+}
+case 906: {
+    const auto& t = rx.sidewalk; (void)t;
+    cardIf(o, "Cfo Hz", t.cfoHz);
+    cardIf(o, "Snr Db", t.snrDb);
+    cardIf(o, "Level Db", t.levelDb);
+    cardIf(o, "Blocks Ok", t.blocksOk);
+    cardIf(o, "Blocks Bad", t.blocksBad);
+    cardIf(o, "Time Sec", t.timeSec);
+    cardIf(o, "Input Rate", t.inputRate);
+    cardIf(o, "Channels Listened", t.channelsListened);
+    { Table tb({"Utc", "Time Sec", "Channel", "Chan Mhz", "Rssi Db", "Cfo Hz", "Kind", "Gw Id"}); int n = 0; for (auto it = t.packets.rbegin(); it != t.packets.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.utc), cell(e.timeSec), cell(e.channel), cell(e.chanMhz), cell(e.rssiDb), cell(e.cfoHz), cell(e.kind), cell(e.gwId)}); } if (n) addTable(o, "Packets", tb); }
+    { Table tb({"Utc", "Time Sec", "Text"}); int n = 0; for (auto it = t.events.rbegin(); it != t.events.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.utc), cell(e.timeSec), cell(e.text)}); } if (n) addTable(o, "Events", tb); }
+    break;
+}
+case 907: {
+    const auto& t = rx.rclink; (void)t;
+    cardIf(o, "Cfo Hz", t.cfoHz);
+    cardIf(o, "Snr Db", t.snrDb);
+    cardIf(o, "Level Db", t.levelDb);
+    cardIf(o, "Blocks Ok", t.blocksOk);
+    cardIf(o, "Blocks Bad", t.blocksBad);
+    cardIf(o, "Time Sec", t.timeSec);
+    cardIf(o, "Input Rate", t.inputRate);
+    cardIf(o, "Protocols", t.protocols);
+    cardIf(o, "Bursts", t.bursts);
+    cardIf(o, "Lora Preambles", t.loraPreambles);
+    { Table tb({"Utc", "Time Sec", "Proto", "Id", "Type", "Detail", "Hex", "Freq Hz"}); int n = 0; for (auto it = t.frames.rbegin(); it != t.frames.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.utc), cell(e.timeSec), cell(e.proto), cell(e.id), cell(e.type), cell(e.detail), cell(e.hex), cell(e.freqHz)}); } if (n) addTable(o, "Frames", tb); }
+    { Table tb({"Proto", "Id", "Last Type", "Last Detail", "Count", "First Seen", "Last Seen", "Lat"}); int n = 0; for (auto it = t.devices.rbegin(); it != t.devices.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.proto), cell(e.id), cell(e.lastType), cell(e.lastDetail), cell(e.count), cell(e.firstSeen), cell(e.lastSeen), cell(e.lat)}); } if (n) addTable(o, "Devices", tb); }
+    break;
+}
+case 908: {
+    const auto& t = rx.whart; (void)t;
+    cardIf(o, "Cfo Hz", t.cfoHz);
+    cardIf(o, "Snr Db", t.snrDb);
+    cardIf(o, "Level Db", t.levelDb);
+    cardIf(o, "Blocks Ok", t.blocksOk);
+    cardIf(o, "Blocks Bad", t.blocksBad);
+    cardIf(o, "Time Sec", t.timeSec);
+    cardIf(o, "Input Rate", t.inputRate);
+    cardIf(o, "Channels Listened", t.channelsListened);
+    cardIf(o, "Channel Mask", t.channelMask);
+    cardIf(o, "Adverts", t.adverts);
+    cardIf(o, "Join Key Frames", t.joinKeyFrames);
+    cardIf(o, "Pps", t.pps);
+    { Table tb({"Network Id", "Devices", "Packets", "Channels Seen", "Adverts", "Last Asn", "Join Control", "Channel Map"}); int n = 0; for (auto it = t.networks.rbegin(); it != t.networks.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.networkId), cell(e.devices), cell(e.packets), cell(e.channelsSeen), cell(e.adverts), cell(e.lastAsn), cell(e.joinControl), cell(e.channelMap)}); } if (n) addTable(o, "Networks", tb); }
+    { Table tb({"Nickname", "Eui64", "Network Id", "Role", "Channel", "Rssi", "Packets", "Last"}); int n = 0; for (auto it = t.devices.rbegin(); it != t.devices.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.nickname), cell(e.eui64), cell(e.networkId), cell(e.role), cell(e.channel), cell(e.rssi), cell(e.packets), cell(e.last)}); } if (n) addTable(o, "Devices", tb); }
+    { Table tb({"Wall Time", "Sec", "Channel", "Type", "Priority", "Src", "Dst", "Info"}); int n = 0; for (auto it = t.log.rbegin(); it != t.log.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.wallTime), cell(e.sec), cell(e.channel), cell(e.type), cell(e.priority), cell(e.src), cell(e.dst), cell(e.info)}); } if (n) addTable(o, "Log", tb); }
+    break;
+}

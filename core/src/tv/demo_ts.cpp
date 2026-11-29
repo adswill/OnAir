@@ -262,7 +262,8 @@ bool encode(Clip& clip, const DemoTsIdentity& id, const SynthMedia* media = null
         };
         // Synthetic content: the user's picture / video and sound replace the test card and the beep (one pass of the file, looped by the mux)
         std::unique_ptr<SynthMediaVideo> mv;
-        std::unique_ptr<SynthMediaAudio> ma;
+        std::vector<std::unique_ptr<SynthMediaAudio>> mas((size_t)nsvc);   // one reader per programme: they share the file, not the read position (#722)
+        bool ma = false;
         double clipSeconds = kSeconds;
         if (media && media->active()) {
             std::string err;
@@ -271,11 +272,14 @@ bool encode(Clip& clip, const DemoTsIdentity& id, const SynthMedia* media = null
                 if (!mv->open(media->path, err)) { synthMediaSetStatus("Could not use the picture: " + err + ". The built-in test card is used."); DIAG(333549, "The synthetic content picture could not be loaded (%s), so the built-in test card is used.", err.c_str()); mv.reset(); }
             }
             if (!media->audio.empty() || media->kind == 2) {
-                ma = std::make_unique<SynthMediaAudio>();
-                if (!ma->load(*media, kSeconds, err)) { if (!media->audio.empty()) { synthMediaSetStatus("Could not use the sound: " + err + ". The built-in beep is used."); DIAG(936766, "The synthetic content sound could not be loaded (%s), so the built-in beep is used.", err.c_str()); } ma.reset(); }
+                for (auto& m : mas) {
+                    m = std::make_unique<SynthMediaAudio>();
+                    if (!m->load(*media, kSeconds, err)) { if (!media->audio.empty()) { synthMediaSetStatus("Could not use the sound: " + err + ". The built-in beep is used."); DIAG(936766, "The synthetic content sound could not be loaded (%s), so the built-in beep is used.", err.c_str()); } for (auto& x : mas) x.reset(); break; }
+                }
+                ma = mas[0] != nullptr;
             }
             if (mv && !mv->isStill() && mv->duration() > 0) clipSeconds = std::min<double>(kSeconds, std::max(1.0, mv->duration()));
-            else if (mv && ma) clipSeconds = std::min<double>(kSeconds, std::max(1.0, ma->seconds()));
+            else if (mv && ma) clipSeconds = std::min<double>(kSeconds, std::max(1.0, mas[0]->seconds()));
             else if (mv) clipSeconds = 4;
             if (mv || ma) synthMediaSetStatus(std::string("Carrying ") + (mv ? "your picture" : "the built-in test card") + (ma ? " and your sound" : " and the built-in beep") + ".");
         }
@@ -298,7 +302,7 @@ bool encode(Clip& clip, const DemoTsIdentity& id, const SynthMedia* media = null
                 avcodec_send_frame(pe[s].vx, pe[s].vf); drain(pe[s].vx, pe[s].vs);
                 while ((double)pe[s].aPts / kRate < (double)(n + 1) / kFps) {
                     av_frame_make_writable(pe[s].af);
-                    if (ma) fillPcm(pe[s].ax, pe[s].af, *ma); else
+                    if (ma) fillPcm(pe[s].ax, pe[s].af, *mas[(size_t)s]); else
                     fillBeep(pe[s].ax, pe[s].af, pe[s].aPts, s);
                     pe[s].af->pts = pe[s].aPts; pe[s].aPts += pe[s].af->nb_samples;
                     avcodec_send_frame(pe[s].ax, pe[s].af); drain(pe[s].ax, pe[s].as);

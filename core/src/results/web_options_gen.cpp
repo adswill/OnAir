@@ -30,6 +30,7 @@
 #include "dect2/dtmb/dtmb_rx.h"
 #include "dect2/dvbc/dvbc_rx.h"
 #include "dect2/dvbc2/dvbc2_rx.h"
+#include "dect2/dvbnip/dvbnip_rx.h"
 #include "dect2/dvbs/dvbs_rx.h"
 #include "dect2/dvbsh/dvbsh_engine.h"
 #include "dect2/edacs/edacs_rx.h"
@@ -59,6 +60,7 @@
 #include "dect2/iono/iono_rx.h"
 #include "dect2/iridium/iridium_rx.h"
 #include "dect2/ism/ism_rx.h"
+#include "dect2/lrfhss/lrfhss_rx.h"
 #include "dect2/m17/m17_rx.h"
 #include "dect2/marine/marine_rx.h"
 #include "dect2/mesh/mesh_rx.h"
@@ -100,6 +102,7 @@
 #include "dect2/vdes/vdes_rx.h"
 #include "dect2/vdl2/vdl2_rx.h"
 #include "dect2/vor/vor_rx.h"
+#include "dect2/whart/whart_rx.h"
 #include "dect2/wifi/wifi_rx.h"
 #include "dect2/wisun/wisun_rx.h"
 #include "dect2/wmbus/wmbus_live.h"
@@ -1390,6 +1393,27 @@ static bool set_900(Engine& e, const std::string& n, double v) {
     if (n == "setAnalysisInterval") { call(r, &Rx<decltype(r)>::setAnalysisInterval, v); return true; }
     return false;
 }
+static const char kOpt_904[] = R"JSON([{"n":"setOcwKhz","k":"int","l":"Ocw Khz","h":"0 automatic (137, 336, 1523 tried), else the operating channel width","u":"kHz","t":"s"}])JSON";
+static bool set_904(Engine& e, const std::string& n, double v) {
+    auto& r = e.lrfhss();
+    if (n == "setOcwKhz") { call(r, &Rx<decltype(r)>::setOcwKhz, v); return true; }
+    return false;
+}
+static const char kOpt_905[] = R"JSON([{"n":"setRollOff","k":"num","l":"Roll Off","t":"s"},{"n":"setIsi","k":"int","l":"Isi","t":"s"},{"n":"setPlScrambling","k":"int","l":"Pl Scrambling","t":"s"},{"n":"setBlocking","k":"bool","l":"Blocking","t":"s"}])JSON";
+static bool set_905(Engine& e, const std::string& n, double v) {
+    auto& r = e.dvbnip();
+    if (n == "setRollOff") { call(r, &Rx<decltype(r)>::setRollOff, v); return true; }
+    if (n == "setIsi") { call(r, &Rx<decltype(r)>::setIsi, v); return true; }
+    if (n == "setPlScrambling") { call(r, &Rx<decltype(r)>::setPlScrambling, v); return true; }
+    if (n == "setBlocking") { call(r, &Rx<decltype(r)>::setBlocking, v); return true; }
+    return false;
+}
+static const char kOpt_908[] = R"JSON([{"n":"setChannelMask","k":"int","l":"Channel Mask","t":"s"}])JSON";
+static bool set_908(Engine& e, const std::string& n, double v) {
+    auto& r = e.whart();
+    if (n == "setChannelMask") { call(r, &Rx<decltype(r)>::setChannelMask, v); return true; }
+    return false;
+}
 struct OptEntry { int standard; const char* schema; bool (*set)(Engine&, const std::string&, double); };
 const OptEntry kOpt[] = {
     {7, kOpt_7, set_7},
@@ -1575,6 +1599,9 @@ const OptEntry kOpt[] = {
     {897, kOpt_897, set_897},
     {899, kOpt_899, set_899},
     {900, kOpt_900, set_900},
+    {904, kOpt_904, set_904},
+    {905, kOpt_905, set_905},
+    {908, kOpt_908, set_908},
 };
 } // namespace
 

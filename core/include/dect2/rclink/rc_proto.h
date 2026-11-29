@@ -21,7 +21,7 @@
 namespace dect2 {
 namespace rclink {
 
-enum Proto { Reticulum = 1, Elrs = 2, Sik = 4, Frsky = 8, Flysky = 16, Sfhss = 32, Dsm = 64 };
+enum Proto { Reticulum = 1, Elrs = 2, Sik = 4, Frsky = 8, Flysky = 16, Sfhss = 32, Dsm = 64, Crossfire = 128 };
 const char* protoName(int p);
 
 // one decoded frame, protocol independent, as the tables show it
