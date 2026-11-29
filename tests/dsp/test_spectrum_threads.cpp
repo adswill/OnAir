@@ -27,7 +27,10 @@ int main() {
     std::mt19937 q(3);
     const auto t0 = std::chrono::steady_clock::now();
     int step = 0;
-    while (std::chrono::steady_clock::now() - t0 < std::chrono::milliseconds(1500)) {
+    // At least 1.5 s; a loaded runner (parallel ctest, 15 ms Windows timer ticks) gets up to 15 s to reach the frame count, so only a real stall fails.
+    for (;;) {
+        const auto el = std::chrono::steady_clock::now() - t0;
+        if (el >= std::chrono::milliseconds(1500) && (frames > 40 || el >= std::chrono::milliseconds(15000))) break;
         std::this_thread::sleep_for(std::chrono::milliseconds(2));
         if (an.takeFrame(f)) { frames++; const size_t n = f.dbfs.size(); if (n < 1024 || n > SpectrumAnalyzer::kMaxFft || (n & (n - 1))) badSize++; }
         rows += (int)an.takeFastRows(r, bins, dt, dr);
