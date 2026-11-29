@@ -76,10 +76,12 @@ struct AirbandTelemetry {
     bool scan = false;           // scan: one channel at a time, stops on activity
     int scanChan = -1;           // the channel the scan stopped on (-1 = scanning)
     bool autoMode = false;       // the autonomous scanner is on
-    bool hopOn = false;          // hopping across captures is on and in use (auto, no user list, radio too narrow for the band)
+    bool hopOn = false;          // the hop switch is on (the receiver hops when the radio is too narrow for the band, or for the list)
     int hopGroup = -1, hopGroups = 0;   // the capture the radio is on, and how many there are
     double hopTargetHz = 0;      // the capture the receiver wants next (the app tunes there when hopSeq changes; same meaning as AirbandGroup::centerHz)
     uint32_t hopSeq = 0;         // grows with every hop asked for
+    double hopNextHz = 0;        // the capture it would move to next (0: none)
+    bool hopList = false;        // the captures cover the user's list (otherwise they tile the band)
     bool hopBusy = false;        // the last hop asked for went to a capture where something was heard (false: the next one in turn)
     std::vector<AirbandChannelState> channels;
     std::vector<AirbandSeen> seen;           // carriers on the raster that are not in the list, strongest activity first

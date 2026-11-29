@@ -133,9 +133,98 @@ bool AirbandAuto::load(const std::string& s) {
     return true;
 }
 
+// ---------------------------------------------------------------- capture windows
+
+double airbandWindowSpanHz(double rate) { return rate > 0 ? 0.8 * rate : 0; }
+
+namespace {
+constexpr double kDcHalfHz = 12500;   // a channel closer than this to the capture centre sits in the DC spike
+constexpr double kNudgeStepHz = 6250;
+bool dcFree(double c, const std::vector<double>& f) { for (double x : f) if (std::fabs(x - c) < kDcHalfHz) return false; return true; }
+bool within(double c, const std::vector<double>& f, double half) { for (double x : f) if (std::fabs(x - c) > half + 1e-3) return false; return true; }
+}   // namespace
+
+std::vector<AirbandWindow> planWindows(const std::vector<double>& chan, double rate, double bandLo, double bandHi, const std::vector<double>& prio, bool withGuard) {
+    std::vector<AirbandWindow> out;
+    const double span = airbandWindowSpanHz(rate);
+    if (span < 4 * kDcHalfHz) return out;
+    struct E { double f; size_t idx; };
+    std::vector<E> e;
+    for (size_t i = 0; i < chan.size(); i++) if (std::isfinite(chan[i]) && chan[i] >= bandLo && chan[i] <= bandHi) e.push_back({chan[i], i});
+    const double g = 121.5e6;
+    bool haveGuard = !withGuard || g < bandLo || g > bandHi;
+    for (const auto& x : e) haveGuard |= std::fabs(x.f - g) < 600;
+    const bool addGuard = !haveGuard;
+    if (addGuard) e.push_back({g, (size_t)-1});
+    std::sort(e.begin(), e.end(), [](const E& a, const E& b) { return a.f < b.f; });
+    const double pack = span - 4 * kDcHalfHz;   // room to nudge the centre off a channel
+    size_t i = 0;
+    while (i < e.size()) {
+        size_t j = i;
+        while (j + 1 < e.size() && e[j + 1].f - e[i].f <= pack) j++;
+        for (;; j--) {
+            std::vector<double> f;
+            for (size_t k = i; k <= j; k++) f.push_back(e[k].f);
+            const double mid = 0.5 * (f.front() + f.back());
+            bool ok = false; double c = mid;
+            for (int n = 0; n <= 8 && !ok; n++) {
+                for (int sgn : {1, -1}) {
+                    const double t = mid + sgn * n * kNudgeStepHz;
+                    if (within(t, f, span / 2) && dcFree(t, f)) { c = t; ok = true; break; }
+                    if (n == 0) break;
+                }
+            }
+            if (!ok && j > i) continue;   // too tight: leave the last channel to the next window
+            AirbandWindow w;
+            w.centerHz = c; w.loHz = c - span / 2; w.hiHz = c + span / 2; w.freqs = f;
+            for (size_t k = i; k <= j; k++) {
+                if (e[k].idx == (size_t)-1) { w.guard = true; w.priority = true; continue; }
+                w.members.push_back(e[k].idx);
+                for (double p : prio) if (std::fabs(p - e[k].f) < 600) w.priority = true;
+            }
+            out.push_back(w);
+            i = j + 1;
+            break;
+        }
+    }
+    return out;
+}
+
+std::vector<AirbandWindow> planGapWindows(const std::vector<AirbandWindow>& listed, double rate, double bandLo, double bandHi) {
+    std::vector<AirbandWindow> out;
+    const double span = airbandWindowSpanHz(rate);
+    if (span <= 0 || bandHi <= bandLo) return out;
+    std::vector<std::pair<double, double>> cov;
+    for (const auto& w : listed) cov.push_back({w.loHz, w.hiHz});
+    std::sort(cov.begin(), cov.end());
+    std::vector<std::pair<double, double>> gaps;
+    double at = bandLo;
+    for (const auto& c : cov) {
+        if (c.second <= at) continue;
+        if (c.first > at) gaps.push_back({at, std::min(c.first, bandHi)});
+        at = std::max(at, c.second);
+        if (at >= bandHi) break;
+    }
+    if (at < bandHi) gaps.push_back({at, bandHi});
+    for (const auto& gp : gaps) {
+        const double len = gp.second - gp.first;
+        if (len < 0.1 * span) continue;   // a sliver next to a listed window is seen from there
+        const int n = std::max(1, (int)std::ceil(len / span - 1e-9));
+        for (int k = 0; k < n; k++) {
+            AirbandWindow w;
+            w.centerHz = gp.first + (k + 0.5) * len / n;
+            w.loHz = w.centerHz - span / 2; w.hiHz = w.centerHz + span / 2;
+            w.gap = true;
+            out.push_back(w);
+        }
+    }
+    return out;
+}
+
 // ---------------------------------------------------------------- AirbandHopper
 
 void AirbandHopper::plan(double span) {
+    if (list_) { list_ = false; grp_.clear(); spanKey_ = 0; }
     const double bw = kBandHiHz - kBandLoHz;
     const int n = span <= 0 ? 1 : std::max(1, (int)std::ceil(bw / span - 1e-9));
     const double key = n;
@@ -167,15 +256,51 @@ void AirbandHopper::locate(double centerHz, double clock) {
 
 void AirbandHopper::noteActivity(double f, double clock) {
     (void)clock;
+    if (cur_ < grp_.size() && f >= grp_[cur_].lo - 1 && f < grp_[cur_].hi + 1) { grp_[cur_].act += 1; grp_[cur_].heard = true; return; }
     for (size_t i = 0; i < grp_.size(); i++) {
-        if (f >= grp_[i].lo - 1 && f < grp_[i].hi + 1) { grp_[i].act += 1; if (i == cur_) grp_[i].heard = true; break; }
+        if (f >= grp_[i].lo - 1 && f < grp_[i].hi + 1) { grp_[i].act += 1; break; }
     }
 }
 
 double AirbandHopper::dwellSec() const {
     if (cur_ >= grp_.size()) return kMinDwell;
     const G& g = grp_[cur_];
+    if (list_ && !g.gap) return g.act > 0 ? std::min(kMaxDwell, kListDwell + 1.5 * std::min(g.act, 4.0)) : kListDwell;   // a dead listed window is judged fast
     return std::min(kMaxDwell, kMinDwell + 1.5 * std::min(g.act, 4.0));
+}
+
+double AirbandHopper::score(size_t i, double clock) const {
+    const G& g = grp_[i];
+    const double age = std::min(clock - g.lastVisit, 600.0);
+    double p = age * (1.0 + g.act) / (1.0 + g.dead);
+    if (g.gap) p *= kGapShare;
+    if (age >= (g.gap ? 2 * kRevisitMax : kRevisitMax)) p *= 100;
+    if (g.prio && hops_ - g.visitHop >= kPrioEvery) p *= 1000;   // a priority window is looked at every kPrioEvery hops at the latest
+    return p;
+}
+
+int AirbandHopper::peekNext(double clock) const {
+    if (grp_.size() < 2) return -1;
+    int best = -1; double bp = -1;
+    for (size_t i = 0; i < grp_.size(); i++) {
+        if (i == cur_) continue;
+        const double p = score(i, clock);
+        if (p > bp) { bp = p; best = (int)i; }
+    }
+    return best;
+}
+
+void AirbandHopper::planList(const std::vector<AirbandWindow>& w) {
+    bool same = list_ && w.size() == grp_.size();
+    for (size_t i = 0; same && i < w.size(); i++) same = std::fabs(w[i].centerHz - grp_[i].center) < 1 && w[i].gap == grp_[i].gap && w[i].priority == grp_[i].prio;
+    if (same) return;
+    list_ = true; spanKey_ = -1;
+    grp_.assign(w.size(), G());
+    for (size_t i = 0; i < w.size(); i++) {
+        G& g = grp_[i];
+        g.lo = w[i].loHz; g.hi = w[i].hiHz; g.center = w[i].centerHz; g.gap = w[i].gap; g.prio = w[i].priority;
+    }
+    cur_ = 0; arrive_ = 0; waiting_ = false; hops_ = 0;
 }
 
 int AirbandHopper::tick(double clock, bool anyOpen, double centerHz) {
@@ -185,7 +310,7 @@ int AirbandHopper::tick(double clock, bool anyOpen, double centerHz) {
         locate(centerHz, clock);   // the retune never came: where the radio really is
         return -1;
     }
-    const double elapsed = clock - arrive_;
+    const double elapsed = clock - arrive_ - (list_ ? kSettleSec : 0.0);
     if (anyOpen) lastOpen_ = clock;
     if (elapsed < kOpenMax && (anyOpen || clock - lastOpen_ < kOpenGrace)) return -1;
     if (elapsed < dwellSec()) return -1;
@@ -193,19 +318,17 @@ int AirbandHopper::tick(double clock, bool anyOpen, double centerHz) {
     me.dead = me.heard ? 0 : std::min(me.dead + 1, 6);
     me.act *= 0.9;
     me.lastVisit = clock;
+    me.visitHop = hops_;
     size_t best = cur_;
     double bp = -1;
     for (size_t i = 0; i < grp_.size(); i++) {
         if (i == cur_) continue;
-        const G& g = grp_[i];
-        const double age = std::min(clock - g.lastVisit, 600.0);
-        double p = age * (1.0 + g.act) / (1.0 + g.dead);
-        if (age >= kRevisitMax) p *= 100;
+        const double p = score(i, clock);
         if (p > bp) { bp = p; best = i; }
     }
     if (best == cur_) return -1;
     lastBusy_ = grp_[best].act >= 1.0;
-    cur_ = best; waiting_ = true; askedAt_ = clock;
+    cur_ = best; waiting_ = true; askedAt_ = clock; hops_++;
     return (int)best;
 }
 

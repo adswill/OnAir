@@ -153,6 +153,59 @@ static void hopper() {
     CHECK(f.current() == 0, "no retune: the current capture is where the radio is (%zu)", f.current());
 }
 
+// ---------------------------------------------------------------- capture windows over a list (4.8)
+
+static void windows() {
+    // 2.4 Msps, a list spanning 118 - 137 MHz: every channel is covered by some window, none sits on DC, the guard is in
+    std::vector<double> f;
+    for (double x = 118.0e6; x <= 136.99e6; x += 1.3e6) f.push_back(x);
+    f.push_back(121.5e6); f.push_back(126.2e6); f.push_back(132.075e6);
+    const double span = airbandWindowSpanHz(2.4e6);
+    const auto w = planWindows(f, 2.4e6, 118e6, 137e6);
+    CHECK(w.size() >= 2 && w.size() <= 12, "2.4 Msps over 118-137: %zu windows", w.size());
+    std::vector<int> hit(f.size(), 0);
+    bool dcOk = true, widthOk = true, guard = false;
+    for (const auto& x : w) {
+        guard |= x.guard;
+        for (size_t m : x.members) { hit[m]++; widthOk &= std::fabs(f[m] - x.centerHz) <= span / 2 + 1; }
+        for (double q : x.freqs) dcOk &= std::fabs(q - x.centerHz) >= 12500;
+    }
+    int missed = 0;
+    for (int h : hit) missed += h != 1;
+    CHECK(missed == 0, "every channel in exactly one window (%d not)", missed);
+    CHECK(dcOk, "no window centre puts a channel on DC");
+    CHECK(widthOk, "every channel is inside the usable width of its window");
+    CHECK(guard, "121.500 is in a window although it was not listed twice");
+    // everything fits: one window
+    const auto one = planWindows({124.0e6, 124.35e6, 124.9e6}, 2.4e6, 118e6, 137e6, {}, false);
+    CHECK(one.size() == 1 && one[0].members.size() == 3, "one window when it all fits (%zu)", one.size());
+    // a channel exactly on the middle of a window is moved off DC
+    const auto dc = planWindows({124.0e6}, 2.4e6, 118e6, 137e6, {}, false);
+    CHECK(dc.size() == 1 && std::fabs(dc[0].centerHz - 124.0e6) >= 12500, "a lone channel is not on DC (%.0f)", dc.empty() ? 0.0 : dc[0].centerHz - 124.0e6);
+    // the guard joins when it is in range, and makes its window a priority one
+    const auto g = planWindows({130.0e6}, 2.4e6, 118e6, 137e6);
+    bool gp = false;
+    for (const auto& x : g) gp |= x.guard && x.priority;
+    CHECK(g.size() == 2 && gp, "guard added as its own priority window (%zu)", g.size());
+    // a priority channel marks its window
+    const auto pw = planWindows({119.0e6, 135.0e6}, 2.4e6, 118e6, 137e6, {135.0e6}, false);
+    CHECK(pw.size() == 2 && !pw[0].priority && pw[1].priority, "priority window marked");
+    // the hopper cycles every window of the plan, not only the current one (red when only the current one is returned)
+    AirbandHopper h; h.planList(w);
+    CHECK(h.groups() == w.size() && h.needed(), "the hopper holds all %zu windows", w.size());
+    h.locate(h.centerOf(0), 0);
+    std::set<size_t> seen = {0};
+    double t = 0;
+    for (int i = 0; i < 600 && seen.size() < w.size(); i++, t += 0.1) {
+        const int n = h.tick(t, false, h.centerOf(h.current()));
+        if (n >= 0) { seen.insert((size_t)n); h.locate(h.centerOf((size_t)n), t); }
+    }
+    CHECK(seen.size() == w.size(), "every window was visited: %zu of %zu", seen.size(), w.size());
+    // gap windows cover what the listed windows do not
+    const auto gaps = planGapWindows(one, 2.4e6, 118e6, 137e6);
+    CHECK(!gaps.empty() && gaps[0].gap, "gap windows for the rest of the band (%zu)", gaps.size());
+}
+
 // ---------------------------------------------------------------- the receiver
 
 static const double kDial = 121.500e6;
@@ -275,6 +328,7 @@ static void receiver() {
 int main() {
     logic();
     hopper();
+    windows();
     receiver();
     return testSummary("airband auto");
 }
