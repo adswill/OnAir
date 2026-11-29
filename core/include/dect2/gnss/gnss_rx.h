@@ -60,6 +60,8 @@ public:
     void setElevationMask(double deg);                   // satellites below this elevation are not used in the fix (default 5)
     // Carrier smoothing of the pseudoranges (Hatch): the window in measurement epochs, one a second (default 100; 0 or 1 turns it off)
     void setCarrierSmoothing(int epochs);
+    // The position/velocity Kalman filter on the epoch's pseudoranges and range rates (default on); off: the fix is the least-squares solution
+    void setKalman(bool on);
     // The navigation data base, for tests and tools (copies; false when the data is not complete yet)
     bool getEphemeris(int prn, GpsEphemeris& e, int* week = nullptr) const;               // GPS
     bool getEphemerisOf(int sys, int prn, GpsEphemeris& e, int* week = nullptr) const;   // any system with one (GPS, QZSS, Galileo, BeiDou)

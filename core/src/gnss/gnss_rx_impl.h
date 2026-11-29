@@ -14,6 +14,7 @@
 #include "dect2/gnss/gnss_msg.h"
 #include "dect2/gnss/gnss_nav.h"
 #include "dect2/gnss/gnss_velocity.h"
+#include "gnss_kalman.h"
 #include "dect2/gnss/gnss_solve.h"
 #include "dect2/gnss/gnss_track.h"
 #include "dect2/net/feeds.h"
@@ -101,6 +102,8 @@ struct GnssReceiver::Impl {
     std::atomic<int> acqRate{10};
     std::atomic<double> elMask{5.0};
     std::atomic<int> smoothEpochs{100};
+    std::atomic<bool> kalmanOn{true};
+    GnssKalman kalman;                        // the position/velocity filter (gnss_kalman.cpp), fed by applyFix
     // Carrier smoothing (Hatch) of the pseudoranges, one state per satellite (key: system * 256 + keyOf)
     struct Hatch { int n = 0; double prS = 0, prRaw = 0, phaseM = 0; int clockOf = -1; };   // clockOf: the system whose clock unknown the range was taken against
     std::map<int, Hatch> hatch;
@@ -422,6 +425,7 @@ struct GnssReceiver::Impl {
     void measure(double S);
 
     // The receiver's own frequency error from the Doppler of the satellites: measured minus what the geometry says, and the clock drift
+    void runKalman(double S, const GnssSolution& sl, const std::vector<GnssObs>& obs);
     void solveVelocity(const GnssSolution& sl, const std::vector<GnssObs>& obs, const std::vector<GnssMeasurement>& meas, const std::vector<size_t>& idx);
     void estimateClock(const GnssSolution& sl, const std::vector<GnssObs>& obs, const std::vector<GnssMeasurement>& meas, const std::vector<size_t>& idx, double tr0);
 
