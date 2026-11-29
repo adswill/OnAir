@@ -389,7 +389,7 @@ public:
     bool start(const TuneSettings& s, IqRing& ring, std::string& err) override {
         ring_ = &ring;
         try {
-            dev_ = makeDevice(args_, err);
+            dev_ = makeDevice(soapylogic::withTezukaFormat(args_, radioOption(s, kCs8Key, "0") == "1"), err);   // #692: the Tezuka module reads the 8-bit choice when the device is made
             if (!dev_ && !err.empty()) return false;
             if (!dev_) { DIAG_ERROR(815658, "SoapySDR could not open the radio %s, so the receiver stays closed.", args_.c_str()); err = "cannot open " + args_; const std::string h = soapyRemoteFailureHelp(args_); if (!h.empty()) err = h; return false; }
             rememberRanges(key_, dev_);   // for the next listing
