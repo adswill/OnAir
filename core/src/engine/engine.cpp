@@ -21,6 +21,7 @@
 #include "dect2/isdbt/isdbt.h"
 #include "dect2/engine/modes.h"
 #include "dect2/t2/t2rx.h"
+#include "dect2/common/stage_prof.h"
 #include <chrono>
 #include "dect2/common/platform.h"
 #include "dect2/dsp/sample_convert.h"   // dropNonFinite
@@ -209,7 +210,15 @@ void Engine::stop() {
         double dur = nSamp_ / std::max(1.0, rate_.load());
         snprintf(b, sizeof b, "source stopped (CPU load: spectrum %.0f%%, receiver %.0f%% of real time)", 100 * tSpec_ / std::max(1e-9, dur), 100 * tRx_ / std::max(1e-9, dur));
         log(b);
-        log(t2rxProfile());
+        {   // CMMB and DTMB time their stages with prof::Stage (switch on with DECT2_STAGE_PROF=1); the T2 clock is for T2
+            std::string st;
+            for (const auto& e : prof::stageProfSnapshot()) {
+                if (e.second.second == 0 || (e.first.rfind("cmmb.", 0) != 0 && e.first.rfind("dtmb.", 0) != 0)) continue;
+                char b2[120]; snprintf(b2, sizeof b2, "%s%s %.2f s (%llu calls)", st.empty() ? "" : ", ", e.first.c_str(), e.second.first, (unsigned long long)e.second.second);
+                st += b2;
+            }
+            log(st.empty() ? t2rxProfile() : "receiver stages (CPU): " + st);
+        }
         automation::receiverState("stopped", "receiver stopped");
     }
     rxA3_.stop();
@@ -559,6 +568,15 @@ void Engine::feedReceiver(int a, const cf32* x, size_t n) {
         const double c = captureCentreHz(), r = rate_.load();
         if (!amCensusReady_ || c != amCensusC_ || r != amCensusR_) { amCensusC_ = c; amCensusR_ = r; amCensusReady_ = amCensus_.configure(r, c); }
         if (amCensusReady_) amCensus_.feed(x, n);
+    }
+    if (amFindOn_.load(std::memory_order_relaxed)) {               // the AM signal finder: every AM carrier of the capture, analysis only
+        const double c = captureCentreHz(), r = rate_.load();
+        if (!amFindReady_ || c != amFindC_ || r != amFindR_) {
+            amFindC_ = c; amFindR_ = r; amFindCfgRaster_ = amFindRaster_; amFindSamples_ = 0;
+            AmFindConfig fc; fc.rasterHz = amFindRaster_;
+            amFindReady_ = amFind_.configure(r, c, fc);
+        }
+        if (amFindReady_) { amFind_.feed(x, n); amFindSamples_ += (double)n; amFindClock_ = amFindSamples_ / amFindR_; }
     }
     if (pagerFindOn_.load(std::memory_order_relaxed) && a == 24) {   // the pager scan: every pager carrier of the capture, beside the mode's own receiver
         const double c = captureCentreHz(), r = rate_.load();

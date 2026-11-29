@@ -163,6 +163,12 @@ inline bool writeFile(const std::string& path, const Rules& r) {
     f.flush();
     return (bool)f;
 }
+// the copy in the data folder wins over settings.conf at start, so every change of the lists must reach it, not only the ones made in Modes shown
+inline bool syncFile(const std::string& path, const std::string& hiddenModes, const std::string& hiddenGroups, const std::string& favs, bool favsOnly) {
+    Rules r;
+    r.hiddenModes = parseList(hiddenModes); r.hiddenGroups = parseList(hiddenGroups); r.favs = parseList(favs); r.favsOnly = favsOnly;
+    return writeFile(path, r);
+}
 inline bool readFile(const std::string& path, Rules& out) {
     std::ifstream f(u8path(path), std::ios::binary);
     if (!f) return false;

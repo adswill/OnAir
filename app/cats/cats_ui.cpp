@@ -8,6 +8,9 @@
 #include "i18n/i18n.h"
 #include "dect2/cats/cats_rx.h"
 #include "dect2/cats/cats_tel.h"
+#include "../adsb/adsb_map.h"
+#include "ui/kit/theme_tokens.h"
+#include "ui/ui_common.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -16,7 +19,7 @@
 
 namespace {
 
-struct State { int view = 0; } S;
+struct State { int view = 0; adsbmap::View map; bool follow = true; bool loaded = false; } S;
 
 bool live(const App& a) { return a.rx.standard == 901; }   // the engine reports its standard code minus one
 
@@ -63,12 +66,94 @@ void eventsView(App& a) {
     if (ev.empty()) ImGui::TextDisabled("%s", tr("nothing heard yet"));
 }
 
+// the balloon's track: one point per packet with a position, oldest to newest, the newest one labelled
+void trackView(App& a) {
+    const auto& pk = a.rx.cats.packets;   // newest first
+    if (!S.loaded) { S.loaded = true; S.map.zoom = 8; }
+    const ImVec2 size(ImGui::GetContentRegionAvail().x, std::max(120.f, ImGui::GetContentRegionAvail().y));
+    const ImVec2 p0 = ImGui::GetCursorScreenPos();
+    std::vector<const dect2::CatsPacketRow*> pts;
+    for (size_t i = pk.size(); i-- > 0;) if (pk[i].hasGps) pts.push_back(&pk[i]);
+    if (S.follow && !pts.empty()) {
+        double la0 = 90, la1 = -90, lo0 = 180, lo1 = -180;
+        for (const auto* p : pts) { la0 = std::min(la0, p->lat); la1 = std::max(la1, p->lat); lo0 = std::min(lo0, p->lon); lo1 = std::max(lo1, p->lon); }
+        S.map.lat = (la0 + la1) / 2; S.map.lon = (lo0 + lo1) / 2;
+        const double span = std::max(0.005, std::max(lo1 - lo0, (la1 - la0) * 1.4));
+        S.map.zoom = std::max(2, std::min(14, (int)std::floor(std::log2(0.7 * size.x * 360.0 / (256.0 * span)))));
+    }
+    const double lat0 = S.map.lat, lon0 = S.map.lon; const int zoom0 = S.map.zoom;
+    adsbmap::draw(S.map, size);
+    adsbmap::fullCorner(p0, size);
+    if (S.map.lat != lat0 || S.map.lon != lon0 || S.map.zoom != zoom0) S.follow = false;
+    ImDrawList* dl = ImGui::GetWindowDrawList();
+    dl->PushClipRect(p0, ImVec2(p0.x + size.x, p0.y + size.y), true);
+    const ImU32 col = kit::u32(kit::tokens().warn);
+    ImVec2 prev(0, 0);
+    for (size_t i = 0; i < pts.size(); i++) {
+        const ImVec2 q = adsbmap::project(pts[i]->lat, pts[i]->lon);
+        if (i) dl->AddLine(prev, q, (col & 0x00FFFFFF) | (140u << 24), 1.5f * gUi);
+        const bool last = i + 1 == pts.size();
+        dl->AddCircleFilled(q, (last ? 5.f : 2.5f) * gUi, col);
+        if (last) {
+            dl->AddCircle(q, 5.f * gUi, adsbmap::tint(adsbmap::panelColour(), 200));
+            const unsigned t = adsbmap::overlayText();
+            char b[96]; snprintf(b, sizeof b, "%s-%d  %.0f m", pts[i]->callsign.c_str(), pts[i]->ssid, pts[i]->altM);
+            dl->AddText(ImVec2(q.x + 9 * gUi, q.y - 7 * gUi), adsbmap::tint(t, 230), b);
+        }
+        prev = q;
+    }
+    dl->PopClipRect();
+    ImGui::SetCursorScreenPos(ImVec2(p0.x + 8 * gUi, p0.y + 8 * gUi));
+    mapCornerButtons(S.map, S.follow, "never the position itself");
+    ImGui::SetCursorScreenPos(ImVec2(p0.x + 8 * gUi, p0.y + size.y - ImGui::GetTextLineHeight() - 6 * gUi));
+    if (pts.empty()) adsbmap::legend(size.x, "%s", tr("no position yet"));
+    else adsbmap::legend(size.x, "%zu positions", pts.size());
+    ImGui::SetCursorScreenPos(ImVec2(p0.x, p0.y + size.y));
+    ImGui::Dummy(ImVec2(0, 0));
+}
+
+// altitude against time: one point per packet with a position (the balloon's climb and descent)
+void altitudeView(App& a) {
+    const auto& pk = a.rx.cats.packets;
+    std::vector<const dect2::CatsPacketRow*> pts;
+    for (size_t i = pk.size(); i-- > 0;) if (pk[i].hasGps) pts.push_back(&pk[i]);
+    const ImVec2 size(ImGui::GetContentRegionAvail().x, std::max(120.f, ImGui::GetContentRegionAvail().y));
+    ImGui::InvisibleButton("##catsalt", size);
+    const ImVec2 p0 = ImGui::GetItemRectMin(), p1 = ImGui::GetItemRectMax();
+    ImDrawList* dl = ImGui::GetWindowDrawList();
+    const unsigned bg = adsbmap::panelColour(), tx = adsbmap::overlayText();
+    const ImU32 txt = adsbmap::tint(tx, 220);
+    dl->AddRectFilled(p0, p1, adsbmap::tint(bg, 255));
+    if (pts.size() < 2) { dl->AddText(ImVec2(p0.x + 10 * gUi, p0.y + 10 * gUi), txt, tr("needs two packets with a position")); return; }
+    double aMax = 100, t0 = (double)pts.front()->utc, t1 = (double)pts.back()->utc;
+    for (const auto* p : pts) aMax = std::max(aMax, p->altM);
+    aMax = std::ceil(aMax / 1000.0) * 1000.0;
+    if (t1 <= t0) t1 = t0 + 1;
+    const float l = p0.x + 52 * gUi, r = p1.x - 12 * gUi, t = p0.y + 12 * gUi, b = p1.y - 24 * gUi;
+    for (int i = 0; i <= 4; i++) {
+        const float y = b - (b - t) * i / 4.f; char lb[24]; snprintf(lb, sizeof lb, "%.0f m", aMax * i / 4);
+        dl->AddLine(ImVec2(l, y), ImVec2(r, y), adsbmap::tint(tx, 50));
+        dl->AddText(ImVec2(p0.x + 4 * gUi, y - 7 * gUi), txt, lb);
+    }
+    dl->AddText(ImVec2(l, b + 4 * gUi), txt, dect2::timefmt::clock((int64_t)t0).c_str());
+    const std::string te = dect2::timefmt::clock((int64_t)t1);
+    dl->AddText(ImVec2(r - ImGui::CalcTextSize(te.c_str()).x, b + 4 * gUi), txt, te.c_str());
+    const ImU32 col = kit::u32(kit::tokens().warn);
+    ImVec2 prev(0, 0);
+    for (size_t i = 0; i < pts.size(); i++) {
+        const ImVec2 q(l + (float)((pts[i]->utc - t0) / (t1 - t0)) * (r - l), b - (float)(pts[i]->altM / aMax) * (b - t));
+        if (i) dl->AddLine(prev, q, col, 1.5f * gUi);
+        dl->AddCircleFilled(q, 2.5f * gUi, col);
+        prev = q;
+    }
+}
+
 void tab(App& a) {
     presets(a);
     ImGui::Spacing();
-    subNav("catsv", S.view, {"Packets", "Events"});
+    subNav("catsv", S.view, {"Packets", "Events", "Track", "Altitude"});
     if (!live(a)) { ImGui::TextDisabled("%s", a.engine.running() ? tr("starting") : tr("stopped")); return; }
-    if (S.view == 0) packetsView(a); else eventsView(a);
+    if (S.view == 0) packetsView(a); else if (S.view == 1) eventsView(a); else if (S.view == 2) trackView(a); else altitudeView(a);
 }
 
 void list(App& a) {

@@ -5,6 +5,7 @@
 // tracking (timing, carrier offset, channel from the headers), header leakage removal and equalisation of the OFDM body, system information,
 // then the channel decoder. See docs/modes/dtmb.md.
 #include "dect2/dtmb/dtmb_rx.h"
+#include "dect2/common/stage_prof.h"
 #include "dect2/channels/chan_locate.h"
 #include "dect2/dtmb/dtmb_chain.h"
 #include "dect2/dtmb/dtmb_demod.h"
@@ -968,6 +969,7 @@ void DtmbReceiver::Impl::widthTick(const cf32* x, size_t n) {
 void DtmbReceiver::setAutoWidth(bool on) { p_->autoW = on; if (!on) p_->widthRequest = 0; }
 
 void DtmbReceiver::feed(const cf32* x, size_t n) {
+    DECT2_STAGE("dtmb.front+demod+rx");
     Impl& s = *p_;
     if (!s.rateOk || !n) return;
     if (s.resetReq.exchange(false)) s.doReset();

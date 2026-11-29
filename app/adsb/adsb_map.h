@@ -30,6 +30,7 @@ void unproject(ImVec2 p, double& lat, double& lon);   // the other way: where on
 bool clickedAt(ImVec2& p);                     // the map was clicked (not dragged); where
 unsigned seaColour();                          // 0xRRGGBB of the map background now
 unsigned overlayText();                        // 0xRRGGBB text colour readable on it (labels over the map)
+inline ImU32 tint(unsigned rgb, int alpha) { return (ImU32)(alpha << 24) | ((rgb & 0xFF) << 16) | (rgb & 0xFF00) | ((rgb >> 16) & 0xFF); }   // 0xRRGGBB and an alpha (0-255) as an ImU32
 unsigned panelColour();                        // 0xRRGGBB backing for panels drawn over the map
 unsigned legible(unsigned rgb);                // a marker/line colour pushed to hold contrast on the map background
 bool tilesAvailable();                         // at least one tile is on screen

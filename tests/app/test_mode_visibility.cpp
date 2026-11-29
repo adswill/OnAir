@@ -91,6 +91,18 @@ int main() {
         check(!writeFile(dir + "/dest/modes-shown.txt", a), "refused replace and in-place both fail: false");
         fs::remove_all(fs::path(dir));
     }
+    {   // favourites starred in the picker (settings strings only) must reach modes-shown.txt, which wins at start; names hold " / "
+        namespace fs = std::filesystem;
+        const std::string dir = (fs::temp_directory_path() / "modevis_favs_test").string();
+        fs::remove_all(fs::path(dir));
+        Rules old; old.favs.insert("General receiver");
+        check(writeFile(dir + "/modes-shown.txt", old), "favs: old file written");
+        const std::string favs = joinList(parseList("DAB / DAB+|FM|General receiver"));
+        check(syncFile(dir + "/modes-shown.txt", "", "", favs, false), "favs: sync");
+        Rules back;
+        check(readFile(dir + "/modes-shown.txt", back) && back.favs.size() == 3 && back.favs.count("DAB / DAB+") && back.favs.count("FM") && back.favs.count("General receiver"), "favs: all restored after a restart");
+        fs::remove_all(fs::path(dir));
+    }
     if (!fails) printf("ok\n");
     return fails;
 }

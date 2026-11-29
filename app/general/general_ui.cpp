@@ -607,6 +607,7 @@ void controls(App& a) {
     audioFiltersUi(a);
     noiseRemoverUi(a);
     extraChannelsUi(a);
+    if (S.demod == dect2::GenAm) amFindPanel(a);   // 4.8: find the AM signals of the span and tune to them
 }
 
 // ---- audio filters: high-pass, low-pass and a notch for a whistle (they apply to what is heard and recorded)

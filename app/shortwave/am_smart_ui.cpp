@@ -47,6 +47,7 @@ void idInit(App& a) {
 void amSmartPanel(App& a) {
     if (!typo::collapsingHeader(trw("Band census"), ImGuiTreeNodeFlags_DefaultOpen)) return;
     idInit(a);
+    amFindPanel(a);
     bool on = a.engine.amCensusOn();
     if (ImGui::Checkbox(tr("Find every station in the capture"), &on)) a.engine.setAmCensus(on);
     const double dial = generalListenHz(a);
