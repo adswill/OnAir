@@ -45,7 +45,7 @@ apt-get update
 # the .deb brings its own FFmpeg and radio libraries; the SoapySDR modules add more radios, libfaad2 the SBR of DAB+ (as the Docker image)
 apt-get install -y --no-install-recommends /tmp/onair.deb avahi-daemon libnss-mdns soapysdr-module-all libfaad2 ca-certificates
 getent passwd onair >/dev/null || useradd --system --home-dir /var/lib/onair --create-home --shell /usr/sbin/nologin --groups plugdev,audio onair
-systemctl enable avahi-daemon.service onair-firstboot.service onair-server.service
+systemctl enable avahi-daemon.service
 apt-get clean
 rm -rf /var/lib/apt/lists/* /tmp/onair.deb /usr/share/man/* /usr/share/info/*
 EOS
