@@ -142,6 +142,7 @@ bool GnssKalman::update(const GnssKfIn& in, GnssKfOut& out) {
     }
     for (int a = 0; a < 3; a++) { out.x[a] = x_[a]; out.v[a] = x_[3 + a]; }
     // a thin sky (fewer than 6 ranges used): the filter has too little to improve on the least-squares fix, which it keeps; the state still runs on
+    if (mov && rows.size() >= 6) for (int a = 0; a < 3; a++) out.x[a] = 0.5 * (out.x[a] + in.lsX[a]);
     if (rows.size() < 6) for (int a = 0; a < 3; a++) out.x[a] = in.lsX[a];
     // the acceleration for the next epoch's feed-forward: change of the filtered velocity over the epoch just closed
     if (!fresh && dt > 0.2) for (int a = 0; a < 3; a++) acc_[a] = 0.7 * (x_[3 + a] - prevV_[a]) / dt;
