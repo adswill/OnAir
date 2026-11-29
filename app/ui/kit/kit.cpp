@@ -3,6 +3,8 @@
 
 #include "kit.h"
 #include "../ui2_internal.h"
+#include "dial_logic.h"
+#include <unordered_map>
 #include <algorithm>
 #include <cmath>
 #include <cstdarg>
@@ -194,9 +196,68 @@ void tooltip(const char* text, const char* keyHint) {
     if (keyHint) ImGui::SetTooltip("%s  [%s]", text, keyHint); else ImGui::SetTooltip("%s", text);
 }
 
+bool& dialsOn() { static bool v = false; return v; }
+
+void dial(const char* id, float frac, ImVec2 size, const DialSpec& sp) {
+    const Tokens& k = tokens();
+    ImGui::PushID(id);
+    const ImGuiID key = ImGui::GetID("##dial");
+    ImGui::PopID();
+    struct State { dial::Needle n; int frame = -1; };
+    static std::unordered_map<ImGuiID, State> states;
+    State& st = states[key];
+    const int fr = ImGui::GetFrameCount();
+    if (st.frame != fr) {   // once per frame, however often the dial is drawn
+        st.n.step(sp.dim ? 0.f : frac, ImGui::GetIO().DeltaTime);
+        if (pal::reduceMotion()) { st.n.pos = std::min(1.f, std::max(0.f, sp.dim ? 0.f : frac)); st.n.vel = 0.f; }
+        st.frame = fr;
+    }
+    const float h = size.y > 0 ? size.y : px(sp.big ? 74.f : 36.f);
+    const float r = std::min(h / 1.78f, (size.x > 0 ? size.x : ImGui::GetContentRegionAvail().x) / 2.f - px(2));
+    const float textW = sp.text ? ImGui::CalcTextSize(sp.text).x + px(8) : 0.f;
+    const float w = size.x > 0 ? size.x : std::min(ImGui::GetContentRegionAvail().x, 2.f * r + px(4) + textW);
+    const ImVec2 p = ImGui::GetCursorScreenPos();
+    ImGui::Dummy(ImVec2(w, h));
+    ImDrawList* dl = ImGui::GetWindowDrawList();
+    const ImVec2 c(p.x + r + px(2), p.y + r + px(2));
+    const float th = px(sp.big ? 4.f : 3.f);
+    auto at = [&](float rad, float f) { const float a = dial::angle(f); return ImVec2(c.x + rad * std::cos(a), c.y + rad * std::sin(a)); };
+    dl->AddCircleFilled(c, r + px(1), C(k.bg2), 32);   // the face
+    auto zone = [&](float f0, float f1, const ImVec4& col) {
+        if (f1 <= f0) return;
+        dl->PathArcTo(c, r - th * 0.5f - px(1), dial::angle(f0), dial::angle(f1), 24);
+        dl->PathStroke(C(sp.dim ? k.textDim : col), 0, th);
+    };
+    const float wa = std::min(1.f, std::max(0.f, sp.warnAt)), ea = std::min(1.f, std::max(wa, sp.errorAt));
+    zone(0.f, wa, k.ok); zone(wa, ea, k.warn); zone(ea, 1.f, k.error);
+    const int minor = sp.big ? 20 : 8;
+    for (int i = 0; i <= minor; i++) {   // ticks: every fourth (every fifth when big) is a long one
+        const bool major = i % (sp.big ? 5 : 4) == 0;
+        const float f = (float)i / (float)minor, in = r - th - px(major ? 5.f : 3.f);
+        dl->AddLine(at(in, f), at(r - th - px(1), f), C(k.textDim), px(1));
+    }
+    if (sp.big && sp.loLabel) { const ImVec2 q = at(r * 0.58f, 0.f); dl->AddText(ImVec2(q.x - px(2), q.y), C(k.textDim), sp.loLabel); }
+    if (sp.big && sp.hiLabel) { const ImVec2 q = at(r * 0.58f, 1.f); dl->AddText(ImVec2(q.x - ImGui::CalcTextSize(sp.hiLabel).x + px(2), q.y), C(k.textDim), sp.hiLabel); }
+    if (sp.mark >= 0.f) dl->AddLine(at(r - th - px(7), std::min(1.f, sp.mark)), at(r + px(1), std::min(1.f, sp.mark)), C(k.warn), px(2));
+    const float pk = sp.peak >= 0.f ? std::min(1.f, sp.peak) : st.n.peak;   // the peak-hold marker
+    if (!sp.dim && pk > 0.01f) { dl->AddLine(at(r - th - px(5), pk), at(r + px(1), pk), C(k.accent), px(2)); }
+    const float nf = sp.dim ? 0.f : st.n.shown();   // the needle: a thin line from the hub, a short tail behind it
+    const ImVec2 tip = at(r - th - px(2), nf), tail = at(-r * 0.18f, nf);
+    dl->AddLine(tail, tip, C(sp.dim ? k.textDim : k.text), px(sp.big ? 2.f : 1.5f));
+    dl->AddCircleFilled(c, px(sp.big ? 4.f : 3.f), C(k.bg3), 12);
+    dl->AddCircle(c, px(sp.big ? 4.f : 3.f), C(k.controlBorder), 12);
+    dl->PathArcTo(c, r * 0.9f, 1.15f * dial::kPi, 1.85f * dial::kPi, 16);   // the glass: a faint highlight across the top
+    dl->PathFillConvex(C(ImVec4(k.text.x, k.text.y, k.text.z, 0.06f)));
+    if (sp.text && w > 2.f * r + px(8)) {
+        const ImVec2 ts = ImGui::CalcTextSize(sp.text);
+        dl->AddText(ImVec2(p.x + 2.f * r + px(8), p.y + std::max(0.f, (h - ts.y) * 0.5f)), C(k.text), sp.text);
+    }
+}
+
 void meter(float frac, float width, float warnAt, float errorAt) {
     const Tokens& k = tokens();
     frac = std::min(1.f, std::max(0.f, frac));
+    if (dialsOn()) { DialSpec d; d.warnAt = warnAt; d.errorAt = errorAt; { const ImVec2 q = ImGui::GetCursorScreenPos(); char id[40]; snprintf(id, sizeof id, "##km%d_%d", (int)q.x, (int)q.y); dial(id, frac, ImVec2(width, 0), d); } return; }
     const float h = px(k.s8);
     const ImVec2 p = ImGui::GetCursorScreenPos();
     ImGui::Dummy(ImVec2(width, h));

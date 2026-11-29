@@ -9,6 +9,7 @@
 // "Auto" is a.agcOn (so everything that turns the AGC off when the user touches a gain, the remote API's "agc", --agc, still works); Optimise
 // once and Safe start run once and leave the result (with Undo). The amp and the antenna power are never switched unless the user allowed the
 // amp in the popup ("Let auto gain switch the amp", saved per radio as before: agcamp.<radio>).
+#include "../ui/kit/kit.h"
 #include "../app.h"
 #include "../ui/panel_layout.h"
 #include "../ui/touch.h"
@@ -187,6 +188,21 @@ void applyCmd(App& a, const ag::AgCommand& cmd) {
 void drawHeadroomBar(App& a, float w) {
     AgUi& s = S(a);
     const ag::AgMeters& m = s.c.meters();
+    if (kit::dialsOn()) {   // the headroom dial: full scale at the right, the target as a mark; the clip lamp stays a lamp after it
+        const double tgt = s.set.v2 ? s.c.target().minHeadroomDb : s.c.headroomTarget();
+        const double head = m.valid ? std::max(0.0, std::min(48.0, m.headroomDb)) : 48;
+        kit::DialSpec d; d.dim = !m.valid; d.mark = (float)(1.0 - std::min(48.0, tgt) / 48.0);
+        d.warnAt = (float)(1.0 - (tgt - 3) / 48.0); d.errorAt = (float)(1.0 - 1.0 / 48.0);
+        char tx[32]; snprintf(tx, sizeof tx, "%.0f dB", m.headroomDb);
+        if (m.valid) d.text = tx;
+        kit::dial("##aghd", (float)(1.0 - head / 48.0), ImVec2(std::min(w, 150 * gUi), 0), d);
+        if (m.clipping) s.lastClipAt = ImGui::GetTime();
+        const bool lamp = ImGui::GetTime() - s.lastClipAt < 2.0;
+        ImGui::SameLine(0, 6 * gUi);
+        ImGui::TextColored(lamp ? pal::badRed() : pal::grey(0.5f), "%s", lamp ? tr("CLIP") : "  ");
+        ImGui::SameLine(0, 6 * gUi);
+        return;
+    }
     const float h = ImGui::GetFrameHeight() * 0.62f;
     const ImVec2 p = ImGui::GetCursorScreenPos();
     ImGui::InvisibleButton("##aghb", ImVec2(w, ImGui::GetFrameHeight()));
