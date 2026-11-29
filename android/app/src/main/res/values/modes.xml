@@ -519,6 +519,7 @@
         <item>Robust Packet (RPR, needs a user test)</item>
         <item>CATS</item>
         <item>CMMB</item>
+        <item>Amazon Sidewalk</item>
     </string-array>
     <string-array name="mode_blurbs">
         <item>DVB-T2 / DVB-T, detected automatically</item>
@@ -1001,6 +1002,7 @@
         <item>Robust Packet (RPR, SCS), receive only, physical layer: eight OFDM carriers 60 Hz apart around 1500 Hz (500 Hz wide), 50 baud, D-BPSK (speed level 1, code rate 1/2) or D-QPSK (level 2, rate 3/4), upper sideband, usually 10147.3 kHz. Finds the carrier comb, the bursts, the symbol clock and the speed level and shows the demodulated symbols. The convolutional code polynomials, the interleaver, the scrambler, the callsign compression and the packet types are not public, so no AX.25 frames or text are produced yet: needs a recording (and a user test: no real signal was available)</item>
         <item>CATS (Communication And Telemetry System, cats.radio), receive only: the packet radio high-altitude balloons use in place of APRS. 2-FSK at 9600 bd (4.8 kHz deviation), LDPC rate 1/2; the identification (callsign and SSID), timestamp, GPS position and altitude, speed and comment whiskers are shown. No common calling frequency is fixed: set the frequency in the tuning bar (70 cm is typical). Simulated signals only</item>
         <item>CMMB mobile multimedia broadcasting (China, GY/T 220.1-2006): the broadcast channel of the Chinese mobile TV standard, 8 MHz channel; the transport stream comes out of the receiver</item>
+        <item>Amazon Sidewalk (Echo, Ring and Tile devices bridge it), sub-GHz 50 kbit/s FSK on 902.2 - 927.8 MHz, receive only: every 200 kHz channel of the capture at once, the beacons (gateway and network IDs, hop seed) and the data frame headers (source, destination, sequence, length). The payloads are encrypted and are not decoded.</item>
     </string-array>
     <string-array name="mode_subs">
         <item>T2 and T, automatic</item>
@@ -1483,6 +1485,7 @@
         <item>HF packet, OFDM</item>
         <item>balloon packet, 9600 bd</item>
         <item>China, mobile TV</item>
+        <item></item>
     </string-array>
     <string-array name="mode_keys">
         <item></item>
@@ -1965,5 +1968,6 @@
         <item>rpr robust packet scs hf aprs winlink ax25 ax.25 ofdm dbpsk dqpsk 8 carriers 500 hz 10147.3 30m tracker dsp tnc</item>
         <item>cats communication and telemetry system balloon packet radio high altitude aprs replacement 9600 baud 2fsk ldpc libcats ve3kcn</item>
         <item>cmmb china mobile multimedia broadcast cmmb2006 gyt220 cmb mobile tv</item>
+        <item></item>
     </string-array>
 </resources>
