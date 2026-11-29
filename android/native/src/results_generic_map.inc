@@ -3034,3 +3034,16 @@ case 901: {
     { Table tb({"Utc", "Time Sec", "Text"}); int n = 0; for (auto it = t.events.rbegin(); it != t.events.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.utc), cell(e.timeSec), cell(e.text)}); } if (n) addTable(o, "Events", tb); }
     break;
 }
+case 904: {
+    const auto& t = rx.lrfhss; (void)t;
+    cardIf(o, "Cfo Hz", t.cfoHz);
+    cardIf(o, "Snr Db", t.snrDb);
+    cardIf(o, "Level Db", t.levelDb);
+    cardIf(o, "Blocks Ok", t.blocksOk);
+    cardIf(o, "Blocks Bad", t.blocksBad);
+    cardIf(o, "Time Sec", t.timeSec);
+    cardIf(o, "Input Rate", t.inputRate);
+    cardIf(o, "Ocw Khz", t.ocwKhz);
+    { Table tb({"Utc", "Time Sec", "Freq Hz", "Level Db", "Seq Id", "Hops", "Summary", "Hex"}); int n = 0; for (auto it = t.packets.rbegin(); it != t.packets.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.utc), cell(e.timeSec), cell(e.freqHz), cell(e.levelDb), cell(e.seqId), cell(e.hops), cell(e.summary), cell(e.hex)}); } if (n) addTable(o, "Packets", tb); }
+    break;
+}

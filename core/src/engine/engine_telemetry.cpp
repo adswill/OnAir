@@ -441,6 +441,7 @@ int Engine::pollMode(int a, RxTelemetry& t, uint64_t* seqs) {
     case 431: case 432: case 433: case 434: case 435: case 436: case 437: case 438: case 439: case 440: return pollStd(rxHfu_[a - 431], a, t, hfuSeq_[a - 431], &RxTelemetry::hfutil);   // HF utility modes
     case 604: case 605: case 606: case 607:   /* kHfuHdrFamily + 1 .. kHfu4481Family + 1 */ return pollStd(rxHfm_[a - kHfuExtraActiveFirst], a, t, hfmSeq_[a - kHfuExtraActiveFirst], &RxTelemetry::hfutil);   // STANAG 4539 (603), 3G-ALE (604), Link 11 (605), STANAG 4481 (606)
     case 901: return pollStd(rxCats_, 901, t, seqs[900], &RxTelemetry::cats);   // CATS (slot 900)
+    case 904: return pollStd(rxLrfhss_, 904, t, seqs[903], &RxTelemetry::lrfhss);   // LR-FHSS (slot 903)
     case 902: return pollStd(rxCmmb_, 902, t, seqs[901], &RxTelemetry::cmmb);   // CMMB (slot 901)
     case 900: return pollStd(rxRpr_, 900, t, seqs[899], &RxTelemetry::rpr);   // Robust Packet (slot 899)
     case 238: return pollStd(rxPh2_, 238, t, seqs[197], &RxTelemetry::pactorhf);   // PACTOR-II (slot 197)

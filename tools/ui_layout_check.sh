@@ -130,6 +130,7 @@ ebicab	--mode ebicab	Overview|Balise|Receiver|History
 cmmb	--mode cmmb	Overview|CMMB
 rpr	--mode rpr	Overview|Robust Packet|Receiver|History
 cats	--mode cats	Overview|CATS|Receiver|History
+lrfhss	--mode lrfhss	Overview|LR-FHSS|Receiver|History
 inmsat	--mode inmsat	Overview|Inmarsat|Receiver|History
 nrf24	--mode nrf24	Overview|nRF24|Receiver|History
 atis	--mode atis	Overview|ATIS|Receiver|History
