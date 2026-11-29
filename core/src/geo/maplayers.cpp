@@ -91,11 +91,43 @@ std::vector<MapMarker> markersFromVdes(const VdesTelemetry& t) {
     return v;
 }
 
+int aprsIconFor(char table, char code) {
+    const bool alt = table != '/';   // '\\' and the overlay characters are the alternate table
+    if (!alt) {
+        switch (code) {
+        case '>': return AprsIconCar;       case 'k': case 'u': return AprsIconTruck;   case 'v': return AprsIconVan;
+        case '-': return AprsIconHouse;     case '#': return AprsIconDigipeater;        case '&': case 'I': return AprsIconIgate;
+        case '_': return AprsIconWeather;   case 'O': return AprsIconBalloon;           case '^': case '\'': return AprsIconAircraft;
+        case 'X': return AprsIconHelicopter; case 'Y': case 'y': return AprsIconBoat;   case 's': return AprsIconShip;
+        case '[': return AprsIconPerson;    case 'b': return AprsIconBicycle;           case '<': return AprsIconMotorcycle;
+        case 'a': return AprsIconAmbulance; case 'f': case ':': return AprsIconFire;    case '!': case 'P': return AprsIconPolice;
+        case 'K': return AprsIconSchool;    case 'h': return AprsIconHospital;          case ';': return AprsIconTent;
+        case 'S': return AprsIconSatellite; case '$': return AprsIconPhone;             case 'r': case '`': return AprsIconTower;
+        case 'e': return AprsIconJogger;    case 'U': return AprsIconBus;               case '=': return AprsIconTrain;
+        case 'R': return AprsIconRv;        case 'j': return AprsIconJeep;
+        default: return AprsIconNone;
+        }
+    }
+    switch (code) {
+    case '#': case '&': return code == '#' ? AprsIconDigipeater : AprsIconIgate;
+    case '_': return AprsIconWeather;   case 'O': return AprsIconBalloon;   case '^': return AprsIconAircraft;
+    case 'S': return AprsIconSatellite; case 'r': return AprsIconRepeater;  case 'h': return AprsIconHospital;
+    case 'a': return AprsIconAmbulance; case 'k': return AprsIconTruck;     case '>': return AprsIconCar;
+    case 's': return AprsIconBoat;      case 'K': return AprsIconSchool;    case 'n': return AprsIconTower;
+    case '[': return AprsIconJogger;    case ';': return AprsIconTent;      case 'v': return AprsIconVan;
+    case 'j': return AprsIconJeep;      case 'R': return AprsIconRv;
+    default: return AprsIconNone;
+    }
+}
+
+char aprsOverlay(char table) { return (table >= '0' && table <= '9') || (table >= 'A' && table <= 'Z') ? table : 0; }
+
 std::vector<MapMarker> markersFromAprs(const PacketTelemetry& t) {
     std::vector<MapMarker> v;
     for (const PacketStation& s : t.stations) {
         if (!s.hasPos) continue;
         MapMarker m; m.layer = LayerAprs; m.id = s.call; m.label = s.call;
+        if (s.symTable) { m.icon = aprsIconFor(s.symTable, s.symCode); m.overlay = aprsOverlay(s.symTable); }
         m.lat = s.lat; m.lon = s.lon;
         if (s.hasAlt) { m.hasAlt = true; m.altM = s.altM; }
         if (s.hasSpeed) { m.hasSpeed = true; m.speedKt = s.speedKnots; }

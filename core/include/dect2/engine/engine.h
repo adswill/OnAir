@@ -32,6 +32,7 @@
 #include "dect2/fm/fm_census.h"
 #include "dect2/dab/dab_census.h"
 #include "dect2/general/am_census.h"
+#include "dect2/general/am_find.h"
 #include "dect2/pager/pager_find.h"
 #include "dect2/general/am_diversity.h"
 #include "dect2/dvbs/dvbs_rx.h"
@@ -540,6 +541,11 @@ public:
     bool amCensusOn() const { return amCensusOn_.load(); }
     std::vector<AmCensusRow> amCensusRows() const { return amCensus_.rows(); }
     double amCensusStepHz() const { return amCensus_.stepHz(); }
+    // 4.8 AM signal finder: every AM carrier of the capture, any span and band; the raster (0 none) snaps the frequencies
+    void setAmFind(bool on, double rasterHz = 0) { amFindRaster_ = rasterHz; if (!on || rasterHz != amFindCfgRaster_) amFindReady_ = false; amFindOn_ = on; }
+    bool amFindOn() const { return amFindOn_.load(); }
+    std::vector<AmFound> amFindRows() const { return amFind_.found(); }
+    double amFindClockSec() const { return amFindClock_.load(); }
     // Pager scan (issue #269): while on (pager mode), the capture also goes to a PagerFinder that lists the pager carriers of the span with their speed
     // and page count. Stops feeding by itself after maxSec seconds of signal; turning it off and on starts a new scan.
     void setPagerFind(bool on) { if (on) pagerFindReady_ = false; pagerFindOn_ = on; }
@@ -988,6 +994,11 @@ private:
     FmCensus fmCensus_;
     DabCensus dabCensus_; std::atomic<bool> dabCensusOn_{false}; bool dabCensusReady_ = false; double dabCensusC_ = 0, dabCensusR_ = 0;
     AmCensus amCensus_;
+    AmFinder amFind_;
+    std::atomic<bool> amFindOn_{false};
+    std::atomic<double> amFindClock_{0};
+    bool amFindReady_ = false;
+    double amFindC_ = 0, amFindR_ = 0, amFindRaster_ = 0, amFindCfgRaster_ = 0, amFindSamples_ = 0;
     PagerFinder pagerFind_; std::atomic<bool> pagerFindOn_{false}; bool pagerFindReady_ = false; double pagerFindC_ = 0, pagerFindR_ = 0;
     std::atomic<bool> fmCensusOn_{false}, amCensusOn_{false}, amDivOn_{false};
     bool fmCensusReady_ = false, amCensusReady_ = false;

@@ -22,11 +22,21 @@
 #include <functional>
 #include <memory>
 #include <string>
+#include <vector>
 
 namespace dect2 {
 namespace voice { class Monitor; }
 
+// One finished transmission of the call log: who called whom, through which repeater, when, and the position the radio sent
+struct FusionCall {
+    int64_t utc = 0;                // when it ended (UTC seconds)
+    std::string src, dest, down, up;
+    bool hasGps = false; double lat = 0, lon = 0;
+};
+constexpr size_t kFusionCallsMax = 200;
+
 struct FusionTelemetry {
+    std::vector<FusionCall> calls;  // newest first
     uint64_t seq = 0;
     int state = 0;                  // 0 no input, 1 listening, 2 a transmission is being received
     double cfoHz = 0;

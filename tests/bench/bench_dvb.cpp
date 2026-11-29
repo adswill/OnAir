@@ -14,6 +14,7 @@
 // change it either). Not part of ctest: a full run takes minutes. docs/PERFORMANCE-DVB.md has the figures and how to read them.
 #include "dect2/atsc/atsc_rx.h"
 #include "dect2/atsc3/atsc3_rx.h"
+#include "dect2/cmmb/cmmb_rx.h"
 #include "dect2/common/ring.h"
 #include "dect2/common/stage_prof.h"
 #include "dect2/dsp/exact_resampler.h"
@@ -61,7 +62,7 @@ struct Case {
 };
 
 int stdOf(const char* id) {
-    for (int s = 8; s < 200; s++) if (const ModeTuning* m = modeTuning(s)) if (!strcmp(m->id, id)) return m->stdMode;
+    for (int s = 8; s < 1000; s++) if (const ModeTuning* m = modeTuning(s)) if (!strcmp(m->id, id)) return m->stdMode;
     return -1;
 }
 
@@ -94,6 +95,8 @@ std::vector<Case> cases() {
     v.push_back({"atsc3-256qam", "ATSC 3.0 256QAM 10/15 64K, radio at 10 Msps", 5, 10e6, 6, [](TuneSettings& t) { t.synth.modeOpt[0] = 3; t.synth.modeOpt[1] = 9; }});
     v.push_back({"isdbt", "ISDB-T 6 MHz (the test signal), radio at 8 Msps", 6, 8e6, 6, [](TuneSettings& t) { t.isdbtBwMhz = 6; t.synth.isdbtBwMhz = 6; }});
     v.push_back({"dtmb", "DTMB 8 MHz (the test signal), radio at 10 Msps", stdOf("dtmb"), 10e6, 8, [](TuneSettings&) {}});
+    v.push_back({"cmmb", "CMMB 8 MHz (the test signal: QPSK 1/2), radio at 10 Msps", stdOf("cmmb"), 10e6, 8, [](TuneSettings&) {}});
+    v.push_back({"cmmb-16qam34", "CMMB 8 MHz, 16QAM, LDPC 3/4, radio at 10 Msps", stdOf("cmmb"), 10e6, 8, [](TuneSettings& t) { t.synth.modeOpt[0] = 2; t.synth.modeOpt[1] = 1; }});
     return v;
 }
 
@@ -271,6 +274,17 @@ Rx makeRx(const Case& c, std::function<void(const uint8_t*, size_t)> ts) {
             rx->configure(rate); rx->setBlocking(true); rx->setPacketCallback(tsCb);
             r.feed = [rx](const cf32* x, size_t n) { rx->feed(x, n); };
             r.finish = [rx] { rx->flush(); };
+            r.destroy = [rx]() mutable { rx.reset(); };
+        } else if (c.id.rfind("cmmb", 0) == 0) {
+            auto rx = std::make_shared<dect2::cmmb::CmmbReceiver>();
+            rx->configure(rate, c.bwMhz); rx->setPacketCallback(tsCb);
+            if (c.id == "cmmb-16qam34") { dect2::cmmb::TxConfig tc = rx->config(); tc.mod = dect2::cmmb::Modulation::Qam16; tc.rate = dect2::cmmb::LdpcRate::ThreeQuarters; rx->setConfig(tc); }
+            r.feed = [rx](const cf32* x, size_t n) { rx->feed(x, n); };
+            r.finish = [rx, id = c.id] {
+                rx->flush();
+                dect2::cmmb::Telemetry t;
+                if (rx->telemetry(t, 0)) fprintf(stderr, "   %s: locked %d, LDPC blocks ok %llu bad %llu dropped %llu, RS errors %llu, iterations %d, MER %.1f dB\n", id.c_str(), (int)t.locked, (unsigned long long)t.blocksOk, (unsigned long long)t.blocksBad, (unsigned long long)t.blocksDropped, (unsigned long long)t.rsErrors, t.ldpcIterations, t.merDb);
+            };
             r.destroy = [rx]() mutable { rx.reset(); };
         } else if (c.id == "dtmb") {
             auto rx = std::make_shared<DtmbReceiver>();

@@ -1183,6 +1183,7 @@ case 129: {
     cardIf(o, "Dch Ok", t.dchOk);
     cardIf(o, "Dch Bad", t.dchBad);
     cardIf(o, "Voice Sub Frames", t.voiceSubFrames);
+    { Table tb({"Utc", "Src", "Dest", "Down", "Up", "Lat", "Lon"}); int n = 0; for (auto it = t.calls.rbegin(); it != t.calls.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.utc), cell(e.src), cell(e.dest), cell(e.down), cell(e.up), cell(e.lat), cell(e.lon)}); } if (n) addTable(o, "Calls", tb); }
     break;
 }
 case 130: {
