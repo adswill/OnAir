@@ -269,6 +269,7 @@ target_sources(dect2core PRIVATE core/src/doctor/reception_doctor.cpp)   # Recep
 target_sources(dect2core PRIVATE core/src/station/station.cpp core/src/station/heard.cpp core/src/station/fun.cpp core/src/engine/wide_placed.cpp core/src/doctor/decode_progress.cpp)   # My station: radios, antennas, which mode can use what (docs/STATION-3.8.md)
 target_sources(dect2core PRIVATE core/src/sweep/station_health.cpp core/src/source/agc.cpp)   # station and antenna health report (docs/STATION_HEALTH.md)
 target_sources(dect2core PRIVATE core/src/source/autogain.cpp core/src/source/autogain_radio.cpp core/src/source/autogain_measure.cpp core/src/source/autogain_v2.cpp core/src/source/gain_meter.cpp core/src/source/gain_cal.cpp core/src/dsp/spur_notch.cpp core/src/dsp/notch_bank.cpp)   # automatic gain for every radio and mode (docs/AUTOGAIN.md)
+target_sources(dect2core PRIVATE core/src/source/margin.cpp core/src/source/optimise.cpp)   # signal margin meter and one-click Optimise search logic
 target_sources(dect2core PRIVATE core/src/wirecap/wire.cpp core/src/wirecap/wire_format.cpp)   # Wireshark output (docs/WIRESHARK-3.8.md)
 target_sources(dect2core PRIVATE core/src/backup/backup.cpp)   # Tools > Backup and restore (docs/BACKUP.md)
 # The modes added after FM (DVB-S/S2, DTMB, analog TV, DMR, DRM, ADS-B): every core/src/<mode>/*.cpp belongs to its mode, so a mode can add files without editing this list
@@ -2485,6 +2486,9 @@ if(DECT2_BUILD_TESTS)
   add_executable(test_gain tests/source/test_gain.cpp)
   target_link_libraries(test_gain PRIVATE dect2core)
   add_test(NAME gain COMMAND test_gain)
+  add_executable(test_margin tests/source/test_margin.cpp)
+  target_link_libraries(test_margin PRIVATE dect2core)
+  add_test(NAME margin COMMAND test_margin)
   add_executable(test_gain_opt tests/source/test_gain_opt.cpp)
   target_link_libraries(test_gain_opt PRIVATE dect2core)
   add_test(NAME gain_opt COMMAND test_gain_opt)
