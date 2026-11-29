@@ -161,7 +161,7 @@ static void windows() {
     // 2.4 Msps, a list spanning 118 - 137 MHz: every channel is covered by some window, none sits on DC, the guard is in
     std::vector<double> f;
     for (double x = 118.0e6; x <= 136.99e6; x += 1.3e6) f.push_back(x);
-    f.push_back(121.5e6); f.push_back(126.2e6); f.push_back(132.075e6);
+    f.push_back(126.2e6); f.push_back(132.075e6);   // 121.500 is not listed: the plan adds it
     const double span = airbandWindowSpanHz(2.4e6);
     const auto w = planWindows(f, 2.4e6, 118e6, 137e6);
     CHECK(w.size() >= 2 && w.size() <= 12, "2.4 Msps over 118-137: %zu windows", w.size());
