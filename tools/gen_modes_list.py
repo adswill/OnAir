@@ -26,6 +26,13 @@ def strings(s):
     return out
 
 
+def untested_note(t):
+    """The public lists leave out the app's "(simulated only)" notes (owner, 2026-11-29); other bracketed remarks stay."""
+    t = re.sub(r"\s*\((?:simulated|generated)(?: signals)? only\)", "", t)
+    t = re.sub(r"[;,]\s*(?:simulated|generated)(?: signals)? only\)", ")", t)
+    return t
+
+
 def load():
     src = open(TABLE, encoding="utf-8").read()
     g = re.search(r"kGroupNames\[kNumGroups\]\s*=\s*\{(.*?)\};", src, re.S)
@@ -43,7 +50,7 @@ def load():
         name = st[0]
         # row layout: name, long description, short summary, tag line, ...; prefer the short summary
         summary = st[2] if len(st) > 2 and st[2] else st[1]
-        rows.append((grp, name, summary.strip(), mode_families.family(m.group(1))))
+        rows.append((grp, name, untested_note(summary.strip()), mode_families.family(m.group(1))))
     return groups, rows
 
 

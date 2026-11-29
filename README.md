@@ -113,7 +113,7 @@ Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md
 - **AM stereo (C-QUAM)** - AM stereo: C-QUAM on medium wave, stereo found by its 25 Hz pilot
 - **CDR** - CDR: China's digital radio in the FM band
 - **FM modulation monitor** - FM monitor: deviation, pilot, RDS, MPX power
-- **STL link (studio-to-transmitter)** - STL link: composite or mono analogue studio-to-transmitter audio (simulated only)
+- **STL link (studio-to-transmitter)** - STL link: composite or mono analogue studio-to-transmitter audio
 - **AM modulation monitor** - AM monitor: depth, peaks, hum, bandwidth
 
 </details>
@@ -236,7 +236,7 @@ Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md
 - **Argos** - Argos: PTT uplink IDs and data at 401.65 MHz, or the 465.9875 MHz satellite downlink with its Doppler
 - **GOES DCS** - GOES DCS: river gauges, weather stations and buoys reporting through the GOES and Meteosat satellites
 - **Meteosat HRDCP** - Meteosat HRDCP: high rate weather and hydrology platforms reporting through Meteosat
-- **ELT 121.5 MHz** - ELT 121.5 MHz: swept-tone detection (simulated only)
+- **ELT 121.5 MHz** - ELT 121.5 MHz: swept-tone detection
 
 </details>
 
@@ -356,7 +356,7 @@ Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md
 - **TETRA DMO** - TETRA Direct Mode: DSB and DNB bursts, DM-SETUP and the calls
 - **OpenSky identifier** - OpenSky: identification only, the channel is measured and nothing is decoded
 - **EDACS trunking** - EDACS trunking: control channel frames, calls and analog voice following of a trunked system
-- **Voice inversion scrambler** - Voice inversion scrambler: detection and descrambling of full-band inversion (simulated only)
+- **Voice inversion scrambler** - Voice inversion scrambler: detection and descrambling of full-band inversion
 - **DCR (Japan digital convenience radio)** - DCR: user codes, call signs, calls and data (351 MHz channel scan)
 
 </details>
@@ -383,7 +383,7 @@ Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md
 - **ERMES paging** - ERMES: European paging on 169 MHz
 - **POCSAG** - POCSAG pager messages
 - **FLEX** - FLEX pager messages
-- **Golay paging (GSC)** - GSC pager messages (simulated only)
+- **Golay paging (GSC)** - GSC pager messages
 - **Multitone Paging** - Multitone Paging: tone and FFSK pagers for hospitals and sites, detector only (receive only)
 
 </details>
@@ -401,7 +401,7 @@ Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md
 - **Wireless M-Bus (meters)** - Wireless M-Bus: the utility meters around you, their IDs and readings (encrypted data stays encrypted)
 - **NFC / RFID 13.56 MHz** - NFC / RFID 13.56 MHz: ISO 14443 A/B and ISO 15693 frames, tag UIDs and NDEF (receive only, nothing cloned)
 - **Z-Wave** - Z-Wave: smart home networks, nodes and commands from the headers (receive only
-- **SCADA radio telemetry (Modbus, DNP3)** - SCADA telemetry: Modbus RTU and DNP3 over utility data radios (receive only; check local law; simulated only)
+- **SCADA radio telemetry (Modbus, DNP3)** - SCADA telemetry: Modbus RTU and DNP3 over utility data radios (receive only; check local law)
 
 </details>
 
@@ -523,7 +523,7 @@ Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md
 - **LoRa APRS** - LoRa APRS: APRS stations over LoRa on 433 MHz
 - **MeshCom** - MeshCom: amateur LoRa mesh messages and positions on 433 MHz
 - **Ham FM repeaters** - Ham FM repeaters: 2 m and 70 cm outputs with offsets, the tone heard on each, call log and recording
-- **HF packet 300 Bd** - HF packet 300 Bd: AX.25 frames, full decode (simulated only)
+- **HF packet 300 Bd** - HF packet 300 Bd: AX.25 frames, full decode
 
 </details>
 
@@ -532,16 +532,16 @@ Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md
 - **PACTOR-II** - PACTOR-II: HF D-PSK carriers, symbols and frame structure (physical layer only; no text)
 - **PACTOR-III** - PACTOR-III: HF multi-carrier D-PSK, carrier set and frame structure (physical layer only; no text)
 - **PACTOR-IV** - PACTOR-IV: HF 1800 baud single carrier, detection and constellation estimate (physical layer only; no text)
-- **MIL-STD-188-110 serial** - MIL-STD-188-110: serial tone HF data modem with STANAG 5066 framing (simulated signals only)
-- **STANAG 4285** - STANAG 4285: NATO HF data modem with STANAG 5066 framing (simulated signals only)
-- **STANAG 4539** - STANAG 4539: MIL-STD-188-110C high-rate HF data modem, 3200 to 12800 bit/s (simulated signals only)
+- **MIL-STD-188-110 serial** - MIL-STD-188-110: serial tone HF data modem with STANAG 5066 framing
+- **STANAG 4285** - STANAG 4285: NATO HF data modem with STANAG 5066 framing
+- **STANAG 4539** - STANAG 4539: MIL-STD-188-110C high-rate HF data modem, 3200 to 12800 bit/s
 - **3G-ALE** - 3G-ALE: third-generation HF link setup, traffic management and HDL / LDL data bursts BW0 to BW4
-- **Link 11 CLEW** - Link 11 CLEW: message detector and frame structure, no data (simulated signals only)
-- **ARQ-E** - ARQ-E: HF duplex ARQ teleprinter (simulated signals only)
-- **ARQ-N** - ARQ-N: HF duplex ARQ teleprinter (simulated signals only)
-- **AUTOSPEC** - AUTOSPEC: HF FEC teleprinter (simulated signals only)
-- **SPREAD** - SPREAD: HF FEC teleprinter with bit spreading (simulated signals only)
-- **G-TOR** - G-TOR: HF ARQ monitor (simulated signals only)
+- **Link 11 CLEW** - Link 11 CLEW: message detector and frame structure, no data
+- **ARQ-E** - ARQ-E: HF duplex ARQ teleprinter
+- **ARQ-N** - ARQ-N: HF duplex ARQ teleprinter
+- **AUTOSPEC** - AUTOSPEC: HF FEC teleprinter
+- **SPREAD** - SPREAD: HF FEC teleprinter with bit spreading
+- **G-TOR** - G-TOR: HF ARQ monitor
 - **Robust Packet (RPR, needs a user test)** - Robust Packet: HF AX.25 packet, 8 OFDM carriers, speed level and bursts (physical layer only
 - **HF ALE** - HF ALE: who calls whom, soundings and AMD messages
 - **PACTOR-I (experimental)** - PACTOR-I: HF ARQ and FEC packets of both stations, monitor only (experimental)
@@ -550,29 +550,29 @@ Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md
 
 <details><summary><b>HF Telegraph & FSK</b> (17 modes)</summary>
 
-- **STANAG 4481 FSK** - STANAG 4481 FSK: naval broadcast, single or 16-channel FSK, plain text shown (simulated signals only)
-- **Piccolo Mk VI** - Piccolo Mk VI: HF MFSK teleprinter (simulated signals only)
-- **Coquelet-8** - Coquelet-8: HF MFSK teleprinter (simulated signals only)
-- **CIS-36-50 / 50-50 (BEE)** - CIS-36-50 / CIS-50-50 (BEE): message framing of the Russian Navy FSK system, characters as hex (receive only
-- **CIS-14** - CIS-14: 96 Bd FSK, 14-bit frames shown raw (receive only, simulated only)
-- **CIS-12 (MS5)** - CIS-12 (MS5): 12-carrier PSK modem, pilot and phase steps (physical layer only, simulated only)
-- **CIS-36 (MFSK)** - CIS-36 MFSK: identification only (simulated only)
-- **CIS OFDM HDR** - CIS OFDM HDR (CIS-45 / 60 / 93): identification only (simulated only)
-- **CIS-128** - CIS-128: identification only (simulated only)
-- **CIS-3000** - CIS-3000: identification only (simulated only)
+- **STANAG 4481 FSK** - STANAG 4481 FSK: naval broadcast, single or 16-channel FSK, plain text shown
+- **Piccolo Mk VI** - Piccolo Mk VI: HF MFSK teleprinter
+- **Coquelet-8** - Coquelet-8: HF MFSK teleprinter
+- **CIS-36-50 / 50-50 (BEE)** - CIS-36-50 / CIS-50-50 (BEE): message framing of the Russian Navy FSK system, characters as hex (receive only)
+- **CIS-14** - CIS-14: 96 Bd FSK, 14-bit frames shown raw (receive only)
+- **CIS-12 (MS5)** - CIS-12 (MS5): 12-carrier PSK modem, pilot and phase steps (physical layer only)
+- **CIS-36 (MFSK)** - CIS-36 MFSK: identification only
+- **CIS OFDM HDR** - CIS OFDM HDR (CIS-45 / 60 / 93): identification only
+- **CIS-128** - CIS-128: identification only
+- **CIS-3000** - CIS-3000: identification only
 - **FSK modems (Bell 103, V.21, V.23, Bell 202)** - FSK modems: Bell 103, V.21, V.23 and Bell 202 bytes
-- **XPA (10 / 20 Bd)** - XPA: five-figure groups of the 10 / 20 Bd MFSK number sender (simulated only)
-- **XPA2** - XPA2: five-figure groups of the 7.8 Bd MFSK number sender (simulated only)
-- **CROWD36** - CROWD36: characters of the 34-tone 40 Bd MFSK (simulated only)
-- **FSK200/500 (F01)** - FSK200/500 (F01): figure groups of the 200 Bd FSK (simulated only)
-- **FSK200/1000 (F06, F06a)** - FSK200/1000 (F06, F06a): blocks, figure groups and files (simulated only)
-- **GW FSK (100 Bd)** - GW FSK: Globe Wireless channel markers, ship packets and positions (simulated only)
+- **XPA (10 / 20 Bd)** - XPA: five-figure groups of the 10 / 20 Bd MFSK number sender
+- **XPA2** - XPA2: five-figure groups of the 7.8 Bd MFSK number sender
+- **CROWD36** - CROWD36: characters of the 34-tone 40 Bd MFSK
+- **FSK200/500 (F01)** - FSK200/500 (F01): figure groups of the 200 Bd FSK
+- **FSK200/1000 (F06, F06a)** - FSK200/1000 (F06, F06a): blocks, figure groups and files
+- **GW FSK (100 Bd)** - GW FSK: Globe Wireless channel markers, ship packets and positions
 
 </details>
 
 <details><summary><b>HF Monitoring</b> (9 modes)</summary>
 
-- **EFR teleswitch** - EFR: DCF49 / DCF39 radio teleswitch telegrams (simulated signals only)
+- **EFR teleswitch** - EFR: DCF49 / DCF39 radio teleswitch telegrams
 - **UVB-76 buzzer monitor** - UVB-76: buzz rate and breaks
 - **VLF MSK transmitter monitor** - VLF MSK: carrier, bit rate, on / off
 - **Datawell Buoy HF Link** - Datawell Buoy HF Link: wave heights, periods and spectra from wave buoys on HF (receive only)
@@ -653,7 +653,7 @@ Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md
 
 <!-- MODES:END -->
 
-Every receiver is built from published specifications and tested on generated signals and, where recordings exist, on real captures. The same list as one page: [MODES.md](MODES.md); notes per family: [docs/MODES-DETAIL.md](docs/MODES-DETAIL.md). The KA family are modes designed for OnAir: [details](docs/KA-FAMILY.md).
+Every receiver is built from published specifications. The same list as one page: [MODES.md](MODES.md); notes per family: [docs/MODES-DETAIL.md](docs/MODES-DETAIL.md). The KA family are modes designed for OnAir: [details](docs/KA-FAMILY.md).
 
 ## Highlights
 
