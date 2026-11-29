@@ -122,6 +122,7 @@ inline const char* radioBlurb(const std::string& board, const std::string& name)
         {"blade", N_("bladeRF: a wideband transceiver for advanced use.")},
         {"usrp", N_("USRP: a laboratory-grade transceiver.")},
         {"hermes", N_("Hermes Lite 2: a short-wave transceiver on the network.")},
+        {"hpsdr2", N_("ANAN or OpenHPSDR Protocol 2 radio (ANAN-7000DLE, 8000DLE, G2) on the network. Receive only.")},
         {"kiwi", N_("KiwiSDR: a short-wave receiver somewhere on the internet, shared by its owner.")},
         {"spyserver", N_("SpyServer: a radio shared by another computer over the network.")},
         {"openwebrx", N_("OpenWebRX: a receiver shared on a web page by its owner, used through its address.")},

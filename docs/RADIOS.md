@@ -64,6 +64,7 @@ Add them from the source list: **Add network radio…**, choose the type, type i
 | **TCI (network)** (Expert Electronics' Transceiver Control Interface of ExpertSDR3, SunSDR and other programs with a TCI server; receive only, see [docs/NETWORK_RADIOS.md](NETWORK_RADIOS.md)) | the computer running the TCI server | 50001 |
 | **IQ stream** and **IQ stream (UDP)** (the IQ samples another program sends, with a header that says the frequency and the rate or as bare samples; receive only, see [docs/IQ-STREAM.md](IQ-STREAM.md)) | TCP: the computer that sends. UDP: `127.0.0.1` by default (`0.0.0.0` to listen on every network interface) | the sender's |
 | **Hermes Lite 2** | found by itself on your networks (or type its address) | 1024 |
+| **ANAN / OpenHPSDR (Protocol 2)** | found by itself on your networks (or type its address); ANAN-7000DLE, 8000DLE, G2 (Saturn), ANAN-100/200 with Protocol 2 firmware; receive only, untested on real hardware, see [OPENHPSDR-P2.md](OPENHPSDR-P2.md) | 1024 |
 | **Red Pitaya** (SDR transceiver app, HPSDR protocol 1) | found by itself on your networks (or type its address) | 1024 |
 
 - rtl_tcp carries 8-bit samples at up to about 2.5 Msps (more with the Auto server radio setting). SoapyRemote needs SoapySDR with the SoapyRemote module on both computers; if it picks the wrong radio or lists none, type the radio's driver (for example `mirisdr`) in "Remote driver". Do not confuse SpyServer's port 5555 with SoapyRemote's 55132.

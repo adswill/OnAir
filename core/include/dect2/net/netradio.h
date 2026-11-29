@@ -13,7 +13,7 @@
 namespace dect2 {
 
 struct NetRadio {
-    enum Type { Pluto = 0, RtlTcp = 1, SoapyRemote = 2, SpyServer = 3, HermesLite2 = 4, RedPitaya = 5, SdrppServer = 6, NrspSt = 7, KiwiSdr = 8, SoapyArgs = 9, Tci = 10, OpenWebRx = 11, IqStream = 12, IqStreamUdp = 13 } type = RtlTcp;
+    enum Type { Pluto = 0, RtlTcp = 1, SoapyRemote = 2, SpyServer = 3, HermesLite2 = 4, RedPitaya = 5, SdrppServer = 6, NrspSt = 7, KiwiSdr = 8, SoapyArgs = 9, Tci = 10, OpenWebRx = 11, IqStream = 12, IqStreamUdp = 13, Hpsdr2 = 14 } type = RtlTcp;
     std::string host;   // name or address ("ip:" in front of a Pluto's is accepted and dropped)
     int port = 0;       // 0 = the type's default (a Pluto: libiio's own, 30431)
     std::string remote; // KiwiSDR: the password ("" = none; stored in the settings, never shown or logged). SoapyRemote: which of the server's radios to ask for, "mirisdr" or "driver=mirisdr,serial=1" (empty: the ones it lists). SoapyArgs: the SoapySDR device string (host is only a label)
@@ -107,6 +107,8 @@ std::vector<FoundNetRadio> discoverHermesLite2(int timeoutMs);
 // The same for Red Pitaya boards running the HPSDR-compatible SDR transceiver: the discovery reply's board id is 1 (Hermes), so another
 // Hermes-protocol radio with that id would be listed too (it cannot be told apart by the reply)
 std::vector<FoundNetRadio> discoverRedPitaya(int timeoutMs);
+// OpenHPSDR Protocol 2 radios (ANAN-7000DLE/8000DLE, G2, ...): a Protocol 2 discovery packet broadcast on each network (UDP port 1024)
+std::vector<FoundNetRadio> discoverHpsdr2(int timeoutMs);
 // The rate limits of a radio as its own settings (TuneSettings::radio) make them: an rtl_tcp server set to (or found serving) another
 // radio than an RTL-SDR goes up to 20 Msps without the RTL-SDR's rate gap; a SpyServer offers the decimation steps it was last
 // seen with. Other radios are left as they are.

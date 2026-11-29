@@ -771,5 +771,22 @@ std::vector<DeviceInfo> redPitayaDevices(const std::string& host, int port);
 std::unique_ptr<IqSource> makeRedPitaya(const DeviceInfo& d);
 bool redPitayaProbe(const std::string& host, int port, int timeoutMs, std::string& err);
 
+// An OpenHPSDR Protocol 2 radio (source_hpsdr2.cpp: ANAN-7000DLE/8000DLE, G2 / Saturn, ANAN-100/200 with Protocol 2 firmware), UDP base port 1024. Receive only.
+// The packet builders and parsers are plain functions so the tests can check the bytes.
+struct Hpsdr2Info { bool busy = false; unsigned char mac[6] = {}; int board = 0, protocolVersion = 0, firmware = 0, adcs = 1; };
+std::vector<unsigned char> hpsdr2DiscoveryPacket();
+bool hpsdr2ParseDiscovery(const unsigned char* b, size_t n, Hpsdr2Info& out);
+const char* hpsdr2BoardName(int board);
+std::string hpsdr2Detail(const Hpsdr2Info& i);
+std::vector<unsigned char> hpsdr2GeneralPacket(uint32_t seq, int basePort, int statusPort, int ddcPort);
+std::vector<unsigned char> hpsdr2DdcSpecificPacket(uint32_t seq, int adcs, unsigned ddcMask, int rateKhz);
+std::vector<unsigned char> hpsdr2HighPriorityPacket(uint32_t seq, bool run, double ddc0Hz, int attenuationDb);
+uint32_t hpsdr2PhaseWord(double hz);
+bool hpsdr2ParseIq(const unsigned char* b, size_t n, uint32_t& seq, std::vector<cf32>& out);
+bool hpsdr2ParseStatus(const unsigned char* b, size_t n, bool& ptt, int& adcOverload);
+DeviceInfo hpsdr2Device(const std::string& host, int port);
+std::unique_ptr<IqSource> makeHpsdr2(const DeviceInfo& d);
+bool hpsdr2Probe(const std::string& host, int port, int timeoutMs, std::string& err);
+
 } // namespace native
 } // namespace dect2
