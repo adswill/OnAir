@@ -40,7 +40,6 @@ struct DvbNipReceiver::Impl {
     };
     struct IsiGse { dvbsip::GseIp gse; dvbsip::HemDeframer hem; };
 
-    DvbsReceiver rx;
     mutable std::recursive_mutex mu;
     std::map<int, IsiGse> isi;
     dvbsip::IpSink sink;
@@ -55,6 +54,9 @@ struct DvbNipReceiver::Impl {
     uint64_t streamChanges = 0, gseFrames = 0, ipPackets = 0, udp = 0, version = 0;
     FileCallback fileCb;
     std::function<void(const std::string&)> logCb;
+    // declared last, so destroyed first: its decoder threads call onFrame() (mu, isi, sink, sess) until ~DvbsReceiver stops them, so every member
+    // they touch must still be alive then (declared first, it outlived them: a frame delivered during the teardown wrote to freed memory)
+    DvbsReceiver rx;
 
     void log(const std::string& m) { std::function<void(const std::string&)> cb; { std::lock_guard<std::recursive_mutex> lk(mu); cb = logCb; } if (cb) cb(m); }
 
