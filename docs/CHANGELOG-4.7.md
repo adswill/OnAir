@@ -24,7 +24,7 @@ OnAir 4.7 adds new modes (CATS balloon packets, CMMB mobile TV, 5G Broadcast in 
 
 ## New features
 
-- **DME, a new receiver**: a matched filter on both pulses of a pair instead of an envelope threshold. On the published DME benchmark of the xng project (same signals, same scoring) OnAir now finds more pairs than xng at every signal level (3 dB: 9.4 % against 7.3 %, 8 dB: 98.4 % against 97.4 %), with fewer false pairs, no false pairs on noise alone, the Morse ident read in every file from 3 dB up, and less CPU (1.01 s against 1.76 s for 20 s of signal). Before: OnAir found no pairs below 8 dB and read the ident only at 20 dB. Measured on generated signals. `dect2cli --dme-pairs FILE` writes every pair time.
+- **DME, a new receiver**: a matched filter on both pulses of a pair instead of an envelope threshold. It now finds 9.4 % of the pulse pairs at 3 dB signal-to-noise, 43.8 % at 5 dB and 98.4 % at 8 dB, gives no false pairs on noise alone, reads the Morse ident in every file from 3 dB up, and takes 1.01 s of CPU for 20 s of signal. Before: OnAir found no pairs below 8 dB and read the ident only at 20 dB. Measured on generated signals. `dect2cli --dme-pairs FILE` writes every pair time.
 - **Screen reader** (#667): Settings > Appearance > "Speak the interface": OnAir says the item you reach with Tab and the arrow keys, the mode, the frequency and new decodes through the system voice (Windows, macOS, Linux speech-dispatcher). The browser app has labels, live regions and keyboard focus.
 - **Simple layout** (#592): Settings > Appearance: fewer menus (Listen, Decode, Record, Settings, Help, More) and bigger buttons. The usual layout stays the default.
 - **Perseus SDR** (#662) through libperseus-sdr, loaded at run time.

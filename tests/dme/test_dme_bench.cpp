@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
-// DME benchmark with the parameters another project published for its DME decoder (written here from those parameters, no code taken):
+// DME benchmark:
 // 2.5 MS/s complex IQ, 2700 random X pulse pairs per second (12 us spacing, 60 us dead time), Gaussian pulses 3.5 us FWHM (or cos2),
 // the Morse ident "SFO" keyed as a regular 1350 pairs/s train (dot 0.125 s, also 0.1 and 0.16 s), AWGN. SNR = peak pulse power over
 // the noise in 1 MHz. A found pair counts when it is within 1.5 us of a true pair after removing one constant timing offset (measured
 // at 25 dB); every other one (double detections too) is a false pair. The receiver is the engine's DmeLiveReceiver (IQ in).
-// The targets are the published figures of that decoder; the table is printed for every row.
+// Each row has a minimum share of pairs found and a maximum false-pair rate; the table is printed for every row.
 #include "dect2/common/cpu_meter.h"
 #include "dect2/dme/dme_live.h"
 #include <algorithm>
@@ -162,7 +162,7 @@ double measureOffset(const Sig& s, const Run& r) {
 } // namespace
 
 int main() {
-    // the published figures of the other decoder: pairs found (%), false pairs per second (where given)
+    // the targets per row: pairs found (%), false pairs per second (where given)
     const std::map<int, std::pair<double, double>> ref = {{3, {7.3, 2.5}}, {4, {17.6, 99}}, {5, {37.1, 3.9}}, {6, {63.5, 99}}, {7, {86.5, 99}},
                                                          {8, {97.4, 0.4}}, {9, {99.8, 99}}, {10, {99.9, 0.0}}, {12, {99.9, 0.0}}, {15, {99.9, 0.0}}, {20, {99.9, 0.0}}};
     printf("DME bench (2.5 MS/s, 5 s x 3 per row, SFO ident)\n");
@@ -170,7 +170,7 @@ int main() {
     const Run calr = decode(cal);
     const double off = measureOffset(cal, calr);
     printf("timing offset at 25 dB: %.2f us (%zu pairs)\n", off * 1e6, calr.det.size());
-    printf("%-14s %8s %8s %8s %9s  %s\n", "row", "pairs%", "ref%", "false/s", "ref f/s", "ident (3 files)");
+    printf("%-14s %8s %8s %8s %9s  %s\n", "row", "pairs%", "target%", "false/s", "max f/s", "ident (3 files)");
     auto row = [&](const char* name, double snr, double cfo, bool cos2, double dot, double refP, double refF, bool needIdent) {
         int hit = 0, fal = 0, tot = 0, idOk = 0;
         std::string ids, where;
@@ -206,10 +206,10 @@ int main() {
         const Run r = decode(s);
         const double fps = r.det.size() / s.dur;
         printf("%-14s %8s %8s %8.3f %9s  ident '%s'\n", "noise 20 s", "-", "-", fps, "0.05", r.ident.c_str());
-        printf("CPU: %.2f s for 20 s of 2.5 MS/s on one thread (ref 1.76 s)\n", r.cpu);
+        printf("CPU: %.2f s for 20 s of 2.5 MS/s on one thread (budget 1.76 s)\n", r.cpu);
         CHECK(fps <= 0.05, "noise only: %.3f false pairs/s", fps);
         CHECK(r.ident.empty(), "noise only: ident '%s'", r.ident.c_str());
-#ifndef _WIN32   // 1.76 s is xng's figure on a Linux/macOS machine; the shared MinGW runners are not comparable
+#ifndef _WIN32   // the 1.76 s budget was measured on Linux/macOS; the shared MinGW runners are not comparable
         CHECK(r.cpu <= 1.76, "CPU %.2f s for 20 s", r.cpu);
 #endif
     }
