@@ -185,6 +185,9 @@ std::string usrpDeviceArgs(const std::string& args_, bool warn) {
 std::mutex gDevMu;
 std::map<std::string, std::pair<UhdApi::usrp_t*, int>> gDevs;
 std::map<std::string, int> gRxOnTxRx;   // device arguments of the receivers that listen on the TX/RX connector (the transmitter needs it)
+std::map<UhdApi::usrp_t*, double> gRxRun;   // the rate a streaming receiver runs at, per UHD handle: a B2xx transmitter must not move it (#677)
+double rxRunRate(UhdApi::usrp_t* d) { std::lock_guard<std::mutex> lk(gDevMu); auto it = gRxRun.find(d); return it == gRxRun.end() ? 0.0 : it->second; }
+void setRxRunRate(UhdApi::usrp_t* d, double hz) { std::lock_guard<std::mutex> lk(gDevMu); if (hz > 0) gRxRun[d] = hz; else gRxRun.erase(d); }
 bool rxHoldsTxRx(const std::string& dargs) { std::lock_guard<std::mutex> lk(gDevMu); auto it = gRxOnTxRx.find(dargs); return it != gRxOnTxRx.end() && it->second > 0; }
 void rxTxRx(const std::string& dargs, int d) { std::lock_guard<std::mutex> lk(gDevMu); gRxOnTxRx[dargs] += d; }
 bool usrpAcquire(const std::string& dargs, UhdApi::usrp_t** out) {
@@ -323,6 +326,7 @@ protected:
             double actual = std::min(want, hi);
             uhd().get_rx_rate(dev_, ch, &actual);
             rate_ = actual;
+            setRxRunRate(dev_, actual);
             requested_ = s.sampleRate;
             checkRate(s.sampleRate, err);
             uhd().set_rx_bandwidth(dev_, std::max(0.2e6, s.basebandFilterHz > 0 ? s.basebandFilterHz : rate_ * 0.95), ch);
@@ -350,6 +354,7 @@ protected:
     }
     void closeDevice() override {
         stopReceiving();
+        setRxRunRate(dev_, 0);
         if (onTxRx_) { rxTxRx(dargsKept_, -1); onTxRx_ = false; }
         usrpRelease(&dev_);
     }
@@ -548,7 +553,8 @@ public:
         if (size_t n = 0; uhd().get_tx_num_channels && uhd().get_tx_num_channels(dev_, &n) == 0 && ch >= n) {
             DIAG_ERROR(775676, "The USRP has %d transmit outputs but output %d was picked, so the transmitter does not start.", (int)n, (int)ch + 1); err = "USRP: this radio has " + std::to_string(n) + " transmit output(s), output " + std::to_string(ch + 1) + " was picked"; shut(); return false;
         }
-        const double rate = usrpTxPlan(t, 0, {}).rateHz;
+        // a USB B2xx has one converter clock: with the receiver streaming, the transmitter runs at the receiver's rate (usrpSharedTxRate)
+        const double rate = usrpSharedTxRate(usrpTxPlan(t, 0, {}).rateHz, rxRunRate(dev_), contains(args_, "type=b200"));
         if (uhd().set_tx_rate(dev_, rate, ch) != 0) { DIAG_ERROR(178851, "The USRP refused a transmit sample rate of %.0f Hz (UHD: %s), so the transmitter does not start.", (double)rate, uhd().text(dev_).c_str()); err = "USRP: the sample rate " + mhz(rate) + " Msps was refused: " + uhd().text(dev_); shut(); return false; }
         rate_ = rate;
         uhd().get_tx_rate(dev_, ch, &rate_);
