@@ -17,17 +17,17 @@ permissions:
 
 jobs:
   core:
-    name: dect2core (${{ matrix.target }})
+    name: dect2core
     runs-on: macos-15
     timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
         include:
-          - name: simulator-arm64
+          - target: simulator-arm64
             sysroot: iphonesimulator
             rust: aarch64-apple-ios-sim
-          - name: device-arm64
+          - target: device-arm64
             sysroot: iphoneos
             rust: aarch64-apple-ios
     steps:
