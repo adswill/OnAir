@@ -154,7 +154,7 @@ std::string firstObject(const std::string& arr) {   // the first object of the u
     size_t n = 0; for (size_t p = e; (p = arr.find("},{\"software_name\"", p)) != std::string::npos; p++) n++;
     return arr.substr(1, e) + "   (+" + std::to_string(n) + " " + tr("more frames like it") + ")";
 }
-void applyFelinet(const dect2::FeedConfig& c) {
+void felinetApply(const dect2::FeedConfig& c) {
     dect2::felinet::Config f;
     f.enabled = c.felinetOn;
     const size_t dash = c.aprsCall.find('-');
@@ -510,6 +510,7 @@ void feedsOpenTab(App& a, int tab) {
     gTabForce = true;
 }
 
+void applyFelinet(const dect2::FeedConfig& c) { felinetApply(c); }
 void loadFeedPrefs(App& a) {
     plat::Prefs& d = plat::prefs();
     dect2::FeedConfig& c = a.feeds;
