@@ -613,6 +613,7 @@ static void toolMenuItem(App& a, const menugroups::ToolItem& it) {
         case T::Conversations: ImGui::MenuItem(lab, nullptr, &a.ssbConvOpen); break;
         case T::Watchlists: ImGui::MenuItem(lab, nullptr, &a.watchlistOpen); break;
         case T::Automations: ImGui::MenuItem(lab, nullptr, &a.automationOpen); break;
+        case T::RecordOnDecode: ImGui::MenuItem(lab, nullptr, &a.triggerOpen); break;
         case T::Plugins: ImGui::MenuItem(lab, nullptr, &a.pluginsOpen); break;
         case T::PluginStore: if (ImGui::MenuItem(lab)) pluginStoreOpen(a);   // the plugin window on its Store tab (the marketplace)
             tip(tr("Browse, install and update plugins from the signed plugin registry. Nothing is fetched until you ask.")); break;

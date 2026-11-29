@@ -22,6 +22,7 @@ enum class Tool {
     Memory, Datasets, Packs, Frequencies, FreqTab, Transmit, Map, Sweep, StationHealth, Heard, Insights, MyStation, Doctor, RfFp,
     WideAll, Trunking, Scanner, VoiceScout, Propagation, AntDesigner, Rotator, VoiceKeys, Calibrate,
     PluginStore,   // new in 4.0: opens the plugin window on its Store tab
+    RecordOnDecode,   // new in 4.8: opens the Record on decode window (rules and triggered recordings)
 };
 constexpr int kTopLevel = -1;   // shown above the groups
 constexpr int kNumToolGroups = 9;
@@ -51,7 +52,7 @@ inline const ToolItem* toolItems(int& n) {
         {Tool::Packs, N_("Data packs..."), 4}, {Tool::Backup, N_("Backup and restore..."), 4},
         {Tool::Feeds, N_("Data feeds..."), 5}, {Tool::EchoLink, N_("EchoLink..."), 5}, {Tool::Wireshark, N_("Wireshark..."), 5},
         {Tool::Swarm, N_("LAN swarm..."), 5}, {Tool::Integrations, N_("Integrations..."), 5},
-        {Tool::Watchlists, N_("Watchlists..."), 6}, {Tool::Automations, N_("Automations..."), 6}, {Tool::Plugins, N_("Plugins..."), 6},
+        {Tool::Watchlists, N_("Watchlists..."), 6}, {Tool::Automations, N_("Automations..."), 6}, {Tool::RecordOnDecode, N_("Record on decode..."), 6}, {Tool::Plugins, N_("Plugins..."), 6},
         {Tool::ModeBuilder, N_("Mode Builder..."), 6},
         {Tool::Transmit, N_("Transmit..."), 7}, {Tool::TxStudio, N_("TX studio..."), 7}, {Tool::VideoGen, N_("Digital video generator..."), 7},
         {Tool::Esp32, N_("nRF24 / ESP32 radio..."), 7},
