@@ -32,6 +32,7 @@ struct Packet {
     std::string comment;
     int whiskers = 0;      // whiskers seen, including the ones not decoded
     bool dataFecOk = true; // the CRC matched
+    std::vector<uint8_t> raw;   // the whisker bytes as received (CRC removed): the FELiNET upload re-encodes them
 };
 
 // Packet building: whiskers appended in order. add* return false when the packet would pass 8191 bytes.
