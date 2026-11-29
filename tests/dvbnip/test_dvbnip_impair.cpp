@@ -18,6 +18,8 @@ static std::atomic<int> sweepLowest{1000};   // the lowest delta (tenths of a dB
 
 static void report(const char* what, const NipRun& r) {
     jprintf("  %-46s %d of %d files, docs %d, %llu UDP, cfo %+.1f kHz, snr %.1f dB\n", what, r.filesOk, r.filesTotal, r.docs, (unsigned long long)r.tel.udpDatagrams, r.tel.cfoHz / 1e3, r.tel.snrDb);
+    if (r.filesOk != r.filesTotal) jprintf("      state %d, standard %d %s %s, symbol rate %.0f, GSE frames %llu, IP %llu, blocks %llu ok %llu bad, note: %s\n", r.tel.phy.state, r.tel.phy.standard, r.tel.phy.modulationName.c_str(), r.tel.phy.codeRate.c_str(), r.tel.phy.symbolRate,
+                                           (unsigned long long)r.tel.gseFrames, (unsigned long long)r.tel.ipPackets, (unsigned long long)r.tel.blocksOk, (unsigned long long)r.tel.blocksBad, r.tel.phy.signalNote.c_str());
 }
 
 int main() {
@@ -41,6 +43,13 @@ int main() {
         report(w, r);
         CHECK(r.exact(), "%s: %d of %d files, docs %d", w, r.filesOk, r.filesTotal, r.docs);
         CHECK(std::fabs(r.tel.cfoHz - off * (1 + 80e-6)) < 20e3, "%s: carrier reported at %+.1f kHz", w, r.tel.cfoHz / 1e3);
+    });
+    // the same offsets without the clock error, and one more step in, to see what the -3 MHz case depends on
+    for (double off : {-3e6, -2e6}) jobs.add([off] {
+        dvbs::DvbsSignalConfig c = nipSignalConfig(GseKind::Lite, 10e6, 16.0);
+        const NipRun r = runNip(c, GseKind::Lite, AlcParams(), AlcParams(), true, 3.5, [&](std::vector<cf32>& x) { impair::shift(x, off, 10e6); });
+        char w[64]; snprintf(w, sizeof w, "off-centre %+.0f MHz, no clock error", off / 1e6);
+        report(w, r);
     });
     // symbol clock (the uplink's) and sample clock errors
     for (double ppm : {-100.0, 100.0}) jobs.add([ppm] {
