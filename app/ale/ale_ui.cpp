@@ -6,6 +6,9 @@
 // every word decoded (type, characters, vote and Golay errors).
 #include "dect2/common/time_fmt.h"
 #include "app.h"
+#include "dect2/common/diag.h"
+#include "ui/kit/mode_export_ui.h"
+#include "dect2/export/mode_exports.h"
 #include "dect2/ale/ale_proto.h"
 #include "dect2/ale/ale_rx.h"
 #include "dect2/ale/ale_tel.h"
@@ -92,6 +95,14 @@ void presets(App& a) {
     listenControls(a, S.listen, "aleListen", "ale", "Play the sideband (dial + 200 Hz to 3.8 kHz) on the sound card; decoding is the same either way");
     flowNext(8 * gUi);
     if (ImGui::Button("Clear##ale")) a.engine.ale().clearLog();
+    {
+        static std::string note;
+        flowNext(6 * gUi);
+        if (kit::exportButton("Save calls CSV...", "The call and sounding log as a table", "ale-calls", ".csv", [&] { return dect2::xport::toCsv(dect2::xport::aleEventsTable(a.rx.ale.events)); }, note) < 0) DIAG(481209, "The ALE call log could not be written (%s).", note.c_str());
+        flowNext(4 * gUi);
+        if (kit::exportButton("Stations CSV...", "The stations heard as a table", "ale-stations", ".csv", [&] { return dect2::xport::toCsv(dect2::xport::aleStationsTable(a.rx.ale.stations)); }, note) < 0) DIAG(481213, "The ALE station list could not be written (%s).", note.c_str());
+        if (!note.empty()) { flowNext(6 * gUi); ImGui::TextDisabled("%s", note.c_str()); }
+    }
     flowEnd();
 }
 
