@@ -162,6 +162,10 @@ struct GnssFix {
     uint32_t fixCount = 0;                           // fixes since the start
     double speedMps = 0, courseDeg = 0;              // from the Doppler of the tracked satellites when there are enough, else 0
     bool hasVelocity = false;
+    double vertSpeedMps = 0;                         // up positive, same source
+    double velEnuMps[3] = {0, 0, 0};                 // east, north, up
+    double velSigmaMps = 0;                          // 1-sigma of the horizontal velocity
+    int velSats = 0;                                 // satellites in the velocity solution
 };
 
 // ---------------------------------------------------------------- interference and spoofing monitor (gnss_interf.h makes these)

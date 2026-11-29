@@ -89,6 +89,7 @@ std::string acarsJson(const AcarsMessage& m, const std::string& station);
 std::string vdl2Json(const Vdl2Message& m, const std::string& station);
 std::string jsonEscape(const std::string& s);
 std::string gnssRmc(const GnssFix& f);
+std::string gnssVtg(const GnssFix& f);
 std::string gnssGga(const GnssFix& f);
 std::string bleJson(const std::string& mac, const std::string& name, float rssi);
 // kind: "lora", "meshtastic", "meshcore", "lorawan", ... extra: more JSON object fields without braces (may be empty)

@@ -281,6 +281,15 @@ std::string gnssRmc(const GnssFix& f) {
     return nmeaLine(body);
 }
 
+// VTG: course and speed over the ground, written next to RMC; no velocity gives empty fields
+std::string gnssVtg(const GnssFix& f) {
+    if (!f.valid) return "";
+    char body[120];
+    if (f.hasVelocity) snprintf(body, sizeof body, "GPVTG,%.1f,T,,M,%.2f,N,%.2f,K,A", f.courseDeg, f.speedMps * 1.943844, f.speedMps * 3.6);
+    else snprintf(body, sizeof body, "GPVTG,,T,,M,,N,,K,N");
+    return nmeaLine(body);
+}
+
 std::string gnssGga(const GnssFix& f) {
     if (!f.valid) return "";
     std::string slat, slon; char ns = 'N', ew = 'E';

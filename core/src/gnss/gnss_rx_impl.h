@@ -13,6 +13,7 @@
 #include "dect2/gnss/gnss_glo.h"
 #include "dect2/gnss/gnss_msg.h"
 #include "dect2/gnss/gnss_nav.h"
+#include "dect2/gnss/gnss_velocity.h"
 #include "dect2/gnss/gnss_solve.h"
 #include "dect2/gnss/gnss_track.h"
 #include "dect2/net/feeds.h"
@@ -221,6 +222,10 @@ struct GnssReceiver::Impl {
     double clkOff = 0, clkAvg = 0, histNext = 0;
     uint64_t sbasTotal = 0;
     double cfoEst = 0, driftEst = 0;
+    struct RrPrev { double t = 0, cycles = 0; };
+    std::map<int, RrPrev> rrPrev;             // per satellite: the carrier of the last epoch (its change over the epoch is a far quieter Doppler than the tracker's instant one)
+    double velMidPrev[3] = {0, 0, 0}, velMidPrevT = -1e9;
+    std::vector<GnssRangeRateRow> rrRows;     // the Doppler range-rate rows of the last epoch (read by the velocity solve; part B's filter takes them too)
     bool cfoValid = false;
     // the search plan: the stage of widening while nothing is found, and the last frequency error that worked
     int stage = 0;
@@ -417,6 +422,7 @@ struct GnssReceiver::Impl {
     void measure(double S);
 
     // The receiver's own frequency error from the Doppler of the satellites: measured minus what the geometry says, and the clock drift
+    void solveVelocity(const GnssSolution& sl, const std::vector<GnssObs>& obs, const std::vector<GnssMeasurement>& meas, const std::vector<size_t>& idx);
     void estimateClock(const GnssSolution& sl, const std::vector<GnssObs>& obs, const std::vector<GnssMeasurement>& meas, const std::vector<size_t>& idx, double tr0);
 
     void predictSky(double tow);
