@@ -3500,6 +3500,9 @@ if(DECT2_BUILD_TESTS)
   add_executable(test_ros_detect tests/ros/test_ros_detect.cpp)   # ROS identifier: reported-grid test signals, sub-modes, negatives, the signal identifier row
   target_link_libraries(test_ros_detect PRIVATE dect2core)
   add_test(NAME ros_detect COMMAND test_ros_detect)
+  add_executable(test_afsk_advice tests/packet/test_afsk_advice.cpp)   # APRS / Packet level hints: too low, clipping, tone balance thresholds
+  target_link_libraries(test_afsk_advice PRIVATE dect2core)
+  add_test(NAME afsk_advice COMMAND test_afsk_advice)
 
   # tests/<mode>/test_<mode>_*.cpp: one test program each; tools/<mode>tool.cpp: the mode's generator / receiver tool
   foreach(m ${DECT2_MODES})

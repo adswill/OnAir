@@ -86,6 +86,9 @@ struct PacketReceiver::Impl {
     std::unordered_map<std::string, double> heard;   // source > destination : text -> last time (signal seconds), for digipeated copies
     double twistSum = 0; int twistN = 0;
     std::vector<float> a48, f9[2];
+    float peakNow = 0;                     // largest |sample| of the audio fed to the AFSK demodulators, since the last report
+    float peakRing[4] = {0, 0, 0, 0};      // the last four reports (0.25 s each): the last second
+    unsigned peakPos = 0;
 
     int64_t nextReport = 0;
     uint64_t seq = 0;
@@ -149,6 +152,7 @@ struct PacketReceiver::Impl {
         const double off = fe.offsetHz;
         fe.reset(); fe.offsetHz = off;
         audio48.reset(); audio8.reset(); listen.reset(); lp9600[0].reset(); lp9600[1].reset();
+        peakNow = 0; for (auto& v : peakRing) v = 0;
         for (auto& a : afsk) a.reset();
         for (auto& a : fsk) a.reset();
         emph.reset();
@@ -410,6 +414,10 @@ struct PacketReceiver::Impl {
         t.cfoHz = audioIn ? 0 : fe.cfoHz();
         t.snrDb = (float)fe.snrEma;
         t.levelDb = fe.takeLevelDb();
+        peakRing[peakPos++ & 3] = peakNow; peakNow = 0;
+        float pk = 0;
+        for (float v : peakRing) pk = std::max(pk, v);
+        t.peakDbfs = (float)(20 * std::log10(std::max(pk, 1e-10f)));
         if (twistN) {
             t.twistDb = (float)(twistSum / twistN);
             t.twistFrames = (uint32_t)twistN;
@@ -442,6 +450,7 @@ struct PacketReceiver::Impl {
         if (listen.on.load() && !a48.empty()) { a8.clear(); audio8.process(a48.data(), a48.size(), a8); listen.play(a8.data(), a8.size()); }
         if (!a48.empty()) {
             emph.process(a48.data(), a48.size());
+            for (float v : a48) peakNow = std::max(peakNow, std::fabs(v));
             for (auto& a : afsk) a.process(a48.data(), a48.size());
         }
         for (int i = 0; i < 2; i++) {

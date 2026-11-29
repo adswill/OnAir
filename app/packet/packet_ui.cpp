@@ -14,6 +14,8 @@
 #include "packet_board_ui.h"
 #include "dect2/geo/maidenhead.h"
 #include "dect2/packet/packet_beacons.h"
+#include "dect2/packet/afsk_advice.h"
+#include <cmath>
 #include "dect2/packet/packet_tel.h"
 #include <algorithm>
 #include <cmath>
@@ -559,6 +561,15 @@ void receiver(App& a) {
     kv("APRS packets", "%llu of %llu good frames", (unsigned long long)t.aprsFrames, (unsigned long long)t.blocksOk);
     kv("signal", "%.1f dB over the noise, carrier error %+.0f Hz", t.snrDb, t.cfoHz);
     kv("input", "%.3f Msps, %.1f dBFS", t.inputRate / 1e6, t.levelDb);
+    for (const dect2::AfskHint& h : dect2::afskAdvice(t.levelDb, t.peakDbfs, t.twistDb, S.audioIn)) {
+        if (h.kind == dect2::AfskHintKind::TooLow) kit::statusText(kit::Status::Warn, tr("audio too low: raise the volume or gain"));
+        else if (h.kind == dect2::AfskHintKind::Clipping) kit::statusText(kit::Status::Warn, tr("audio clipping: lower the volume or gain"));
+        else {
+            char b[200];
+            snprintf(b, sizeof b, tr("the 1200 and 2200 Hz tones differ by %.0f dB (check de-emphasis / audio filter)"), std::fabs(h.twistDb));
+            kit::statusText(kit::Status::Warn, b);
+        }
+    }
     kv("stations", "%zu in the table", t.stations.size());
     kv("signal time", "%.1f s", t.timeSec);
 }
