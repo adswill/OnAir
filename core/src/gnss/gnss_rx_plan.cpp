@@ -318,7 +318,7 @@ void GnssReceiver::Impl::planSearch() {
         } else h = st == 1 ? kMidHz : kWideHz;
         if (stage == 3) ms = kMidMs; else if (stage >= 3) ms = kLongMs;
     }
-    if (newRound && std::getenv("GNSS_P3C_DBG")) fprintf(stderr, "P3 t=%.2f gps round %u done: next stage %d ms %d c %.0f h %.0f nLocked %d nPull %d lastRoundHits %d\n", (double)inSamples / rate, r, (int)stage, ms, c, h, nLocked, nPull, lastRoundHits);   // TEMP
+    if (newRound && std::getenv("GNSS_P3C_DBG")) fprintf(stderr, "P3 [%p] t=%.2f gps round %u done: next stage %d ms %d c %.0f h %.0f nLocked %d nPull %d lastRoundHits %d\n", (void*)this, (double)inSamples / rate, r, (int)stage, ms, c, h, nLocked, nPull, lastRoundHits);   // TEMP
     gpsAcq.setPlan(c, h, ms);
 }
 
