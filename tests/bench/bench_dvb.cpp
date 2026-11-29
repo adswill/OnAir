@@ -280,7 +280,7 @@ Rx makeRx(const Case& c, std::function<void(const uint8_t*, size_t)> ts) {
             r.destroy = [rx]() mutable { rx.reset(); };
         } else if (c.id.rfind("cmmb", 0) == 0) {
             auto rx = std::make_shared<dect2::cmmb::CmmbReceiver>();
-            rx->configure(rate, c.bwMhz); rx->setPacketCallback(tsCb);
+            rx->configure(rate, c.bwMhz); rx->setLossless(true); rx->setPacketCallback(tsCb);
             if (c.id == "cmmb-16qam34") { dect2::cmmb::TxConfig tc = rx->config(); tc.mod = dect2::cmmb::Modulation::Qam16; tc.rate = dect2::cmmb::LdpcRate::ThreeQuarters; rx->setConfig(tc); }
             r.feed = [rx](const cf32* x, size_t n) { rx->feed(x, n); };
             r.finish = [rx, id = c.id] {
@@ -291,7 +291,7 @@ Rx makeRx(const Case& c, std::function<void(const uint8_t*, size_t)> ts) {
             r.destroy = [rx]() mutable { rx.reset(); };
         } else if (c.id == "dtmb") {
             auto rx = std::make_shared<DtmbReceiver>();
-            rx->configure(rate, c.bwMhz); rx->setPacketCallback(tsCb);
+            rx->configure(rate, c.bwMhz); rx->setLossless(true); rx->setPacketCallback(tsCb);
             r.feed = [rx](const cf32* x, size_t n) { rx->feed(x, n); };
             r.finish = [rx] { rx->flush(); };
             r.destroy = [rx]() mutable { rx.reset(); };

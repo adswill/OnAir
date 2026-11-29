@@ -148,7 +148,8 @@ struct ChainState {
     std::vector<std::thread> threads;
     std::unique_ptr<LdpcDecoder> inlineDec;
     std::mutex mu;
-    std::condition_variable cv, doneCv;
+    std::condition_variable cv, doneCv, spaceCv;
+    std::atomic<bool> blocking{false};
     std::deque<Job> queue;
     std::map<uint64_t, Result> done;
     uint64_t nextSeq = 0, nextOut = 0;
@@ -219,6 +220,7 @@ void ChainState::shutdown() {
     }
     cv.notify_all();
     doneCv.notify_all();
+    spaceCv.notify_all();
     for (auto& t : threads) t.join();
     threads.clear();
 }
@@ -352,6 +354,7 @@ void ChainState::workerLoop() {
             job = std::move(queue.front());
             queue.pop_front();
             running++;
+            spaceCv.notify_one();
         }
         Result r;
         r.seq = job.seq;
@@ -367,7 +370,8 @@ void ChainState::workerLoop() {
 }
 
 void ChainState::submit(Job&& j) {
-    std::lock_guard<std::mutex> lk(mu);
+    std::unique_lock<std::mutex> lk(mu);
+    if (workers > 0 && blocking.load()) spaceCv.wait(lk, [this] { return stop || queue.size() < kQueueLimit; });
     j.seq = nextSeq++;
     if (workers == 0) {                   // no workers: the decoding happens inside the call
         Result r;
@@ -557,7 +561,7 @@ void ChainState::collect(const Chain::PacketCb& cb, bool wait) {
             r = std::move(it->second);
             done.erase(it);
             nextOut++;
-            if (r.dropped) { st.codewordsDropped += (uint64_t)nCw; gSlotsDropped++; }
+            if (r.dropped) { st.codewordsDropped += (uint64_t)nCw; gSlotsDropped++; st.slotsDropped++; }
             else {
                 st.codewordsOk += (uint64_t)r.ok;
                 st.codewordsBad += (uint64_t)r.bad;
@@ -778,6 +782,8 @@ void Chain::pushSlot(const cf32* carriers, size_t count) { state_->pushSlot(carr
 void Chain::poll(const PacketCb& cb) { state_->collect(cb, false); }
 
 void Chain::flush(const PacketCb& cb) { state_->collect(cb, true); }
+
+void Chain::setBlocking(bool on) { state_->blocking = on; }
 
 Chain::Stats Chain::stats() const {
     std::lock_guard<std::mutex> lk(state_->mu);

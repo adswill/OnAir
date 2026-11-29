@@ -83,6 +83,7 @@ inline Result run(const Scenario& o) {
     // of the signal that is played into it.
     rx.setConfig(o.sc.tx);
     rx.setDecoderThreads(o.threads);
+    rx.setLossless(true);   // generated faster than real time: a busy machine must not make the decoder drop slots
 
     uint32_t expect = 0xFFFFFFFFu;
     double now = 0;

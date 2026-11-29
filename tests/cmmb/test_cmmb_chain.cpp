@@ -35,9 +35,11 @@ static uint64_t packetsOf(int slots, const TxConfig& cfg) {
 
 // The carriers of the slots of the transmitter into the chain: the numbered packets come out.
 static Outcome run(const TxConfig& cfg, int slots, int workers, uint32_t seed, double snrDb) {
+    // the slots are pushed in a burst, faster than real time: wait for the workers instead of dropping
     Outcome o;
     FrameTx tx(cfg, testPacketSource(seed));
     Chain chain(cfg, workers);
+    chain.setBlocking(true);
     std::vector<cf32> slot((size_t)geometry().slotSamples);
     std::vector<cf32> carriers;
     std::mt19937 rng(21);
@@ -137,11 +139,42 @@ int main() {
         printf("  %-38s %llu good, %llu wrong, %llu missing; codewords %llu/%llu\n", name, (unsigned long long)o.good,
                (unsigned long long)o.wrong, (unsigned long long)o.missing, (unsigned long long)o.st.codewordsOk,
                (unsigned long long)o.st.codewordsBad);
-        CHECK(o.good == packetsOf(8, cfg), "%llu packets, expected %llu", (unsigned long long)o.good,
-              (unsigned long long)packetsOf(8, cfg));
+        CHECK(o.good == packetsOf(8, cfg), "%llu packets, expected %llu (codewords %llu ok, %llu bad, %llu dropped)", (unsigned long long)o.good,
+              (unsigned long long)packetsOf(8, cfg), (unsigned long long)o.st.codewordsOk, (unsigned long long)o.st.codewordsBad,
+              (unsigned long long)o.st.codewordsDropped);
         CHECK(o.wrong == 0, "%llu wrong packets", (unsigned long long)o.wrong);
         CHECK(o.missing == 0, "%llu packets missing", (unsigned long long)o.missing);
         CHECK(o.backwards == 0, "the packets came out of order");
+        CHECK(o.st.slotsDropped == 0, "%llu slots dropped", (unsigned long long)o.st.slotsDropped);
+    }
+
+    // ---- overload: a live chain drops slots and says so; a blocking one drops none
+    for (bool blocking : {false, true}) {
+        const int slots = 24, nCw = 15 * bitsPerSymbol(cfg.mod);
+        FrameTx tx(cfg, testPacketSource(5));
+        std::vector<cf32> slot((size_t)geometry().slotSamples);
+        std::vector<std::vector<cf32>> all;
+        std::mt19937 rng(21);
+        dect2::normal_distribution<float> nd(0.f, 1.f);
+        const float sd = (float)std::sqrt(std::pow(10.0, -0.3) / 2.0);   // 3 dB: no codeword decodes, every one runs all its iterations
+        for (int i = 0; i < slots; i++) {
+            tx.nextSlot(slot.data());
+            all.push_back(tx.lastCarriers());
+            for (auto& v : all.back()) v += cf32(sd * nd(rng), sd * nd(rng));
+        }
+        Chain chain(cfg, 1);
+        chain.setBlocking(blocking);
+        for (auto& c : all) chain.pushSlot(c.data(), c.size());
+        chain.flush([](const uint8_t*, size_t, double) {});
+        const Chain::Stats st = chain.stats();
+        printf("  overload, %-12s %llu slots dropped, codewords %llu ok, %llu bad, %llu dropped\n", blocking ? "blocking:" : "non-blocking:",
+               (unsigned long long)st.slotsDropped, (unsigned long long)st.codewordsOk, (unsigned long long)st.codewordsBad,
+               (unsigned long long)st.codewordsDropped);
+        CHECK(st.codewordsOk + st.codewordsBad + st.codewordsDropped == (uint64_t)slots * (uint64_t)nCw, "every codeword is decoded or counted as dropped");
+        CHECK(st.codewordsDropped == st.slotsDropped * (uint64_t)nCw, "%llu slots, %llu codewords dropped", (unsigned long long)st.slotsDropped,
+              (unsigned long long)st.codewordsDropped);
+        if (blocking) CHECK(st.slotsDropped == 0, "%llu slots dropped with back-pressure", (unsigned long long)st.slotsDropped);
+        else CHECK(st.slotsDropped > 0, "a burst of %d slots into one worker dropped nothing", slots);
     }
 
     printf(failures ? "cmmb_chain: %d FAILED\n" : "cmmb_chain: all passed\n", failures);

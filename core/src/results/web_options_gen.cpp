@@ -20,6 +20,7 @@
 #include "dect2/avroad/avroad_rx.h"
 #include "dect2/bletrk/bletrk_live.h"
 #include "dect2/cell/cell_rx.h"
+#include "dect2/cmmb/cmmb_rx.h"
 #include "dect2/cp16/cp16_rx.h"
 #include "dect2/cquam/cquam_rx.h"
 #include "dect2/cw/cw_rx.h"
@@ -1394,6 +1395,12 @@ static bool set_900(Engine& e, const std::string& n, double v) {
     if (n == "setAnalysisInterval") { call(r, &Rx<decltype(r)>::setAnalysisInterval, v); return true; }
     return false;
 }
+static const char kOpt_902[] = R"JSON([{"n":"setLossless","k":"bool","l":"Lossless","t":"s"}])JSON";
+static bool set_902(Engine& e, const std::string& n, double v) {
+    auto& r = e.cmmb();
+    if (n == "setLossless") { call(r, &Rx<decltype(r)>::setLossless, v); return true; }
+    return false;
+}
 static const char kOpt_904[] = R"JSON([{"n":"setOcwKhz","k":"int","l":"Ocw Khz","h":"0 automatic (137, 336, 1523 tried), else the operating channel width","u":"kHz","t":"s"}])JSON";
 static bool set_904(Engine& e, const std::string& n, double v) {
     auto& r = e.lrfhss();
@@ -1600,6 +1607,7 @@ const OptEntry kOpt[] = {
     {897, kOpt_897, set_897},
     {899, kOpt_899, set_899},
     {900, kOpt_900, set_900},
+    {902, kOpt_902, set_902},
     {904, kOpt_904, set_904},
     {905, kOpt_905, set_905},
     {908, kOpt_908, set_908},

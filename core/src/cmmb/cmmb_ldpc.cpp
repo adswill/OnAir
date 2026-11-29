@@ -34,6 +34,8 @@
 #include <stdexcept>
 #if defined(__ARM_NEON) && !defined(DECT2_NO_SIMD)
 #include <arm_neon.h>
+#elif defined(__SSE2__) && !defined(DECT2_NO_SIMD)
+#include <emmintrin.h>
 #endif
 
 namespace dect2::cmmb {
@@ -428,6 +430,15 @@ bool LdpcDecoder::decode(const float* llr, uint8_t* out, int maxIterations) {
             m0 = vmax(vmin(m0, hi), lo); m1 = vmax(vmin(m1, hi), lo); m2 = vmax(vmin(m2, hi), lo);
             float o0[4], o1[4], o2[4];
             m0.store(o0); m1.store(o1); m2.store(o2); t.store(tt);
+#elif defined(__SSE2__) && !defined(DECT2_NO_SIMD)
+            const __m128 L = _mm_loadu_ps(l4), A = _mm_loadu_ps(c0), B = _mm_loadu_ps(c1), C = _mm_loadu_ps(c2);
+            const __m128 t = _mm_add_ps(_mm_add_ps(_mm_add_ps(L, A), B), C);
+            const __m128 hi = _mm_set1_ps(kClip), lo = _mm_set1_ps(-kClip);
+            float o0[4], o1[4], o2[4];
+            _mm_storeu_ps(o0, _mm_max_ps(_mm_min_ps(_mm_sub_ps(t, A), hi), lo));
+            _mm_storeu_ps(o1, _mm_max_ps(_mm_min_ps(_mm_sub_ps(t, B), hi), lo));
+            _mm_storeu_ps(o2, _mm_max_ps(_mm_min_ps(_mm_sub_ps(t, C), hi), lo));
+            _mm_storeu_ps(tt, t);
 #else
             float o0[4], o1[4], o2[4];
             for (int k = 0; k < 4; k++) {
@@ -470,6 +481,27 @@ bool LdpcDecoder::decode(const float* llr, uint8_t* out, int maxIterations) {
                 float32x4_t y = vmulq_f32(vbslq_f32(flip, vnegq_f32(mag), mag), al);
                 y = vmaxq_f32(vminq_f32(y, cl), ncl);
                 vst1q_f32(out4[i], y);
+            }
+#elif defined(__SSE2__) && !defined(DECT2_NO_SIMD)
+            const __m128 big = _mm_set1_ps(1e30f), zero = _mm_setzero_ps(), al = _mm_set1_ps(alpha), cl = _mm_set1_ps(kClip), ncl = _mm_set1_ps(-kClip);
+            const __m128 signBit = _mm_set1_ps(-0.f);
+            __m128 min1 = big, min2 = big, neg = zero;
+            __m128 a[12];
+            for (int i = 0; i < deg; i++) {
+                const __m128 x = _mm_loadu_ps(m[i]);
+                neg = _mm_xor_ps(neg, _mm_cmplt_ps(x, zero));
+                a[i] = _mm_andnot_ps(signBit, x);
+                min2 = _mm_min_ps(min2, _mm_max_ps(min1, a[i]));
+                min1 = _mm_min_ps(min1, a[i]);
+            }
+            for (int i = 0; i < deg; i++) {
+                const __m128 x = _mm_loadu_ps(m[i]);
+                const __m128 eq = _mm_cmpeq_ps(a[i], min1);
+                const __m128 mag = _mm_or_ps(_mm_and_ps(eq, min2), _mm_andnot_ps(eq, min1));
+                const __m128 flip = _mm_xor_ps(neg, _mm_cmplt_ps(x, zero));
+                __m128 y = _mm_mul_ps(_mm_xor_ps(mag, _mm_and_ps(flip, signBit)), al);
+                y = _mm_max_ps(_mm_min_ps(y, cl), ncl);
+                _mm_storeu_ps(out4[i], y);
             }
 #else
             for (int k = 0; k < 4; k++) {
