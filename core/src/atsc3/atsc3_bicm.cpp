@@ -4,6 +4,7 @@
 #include "dect2/common/diag.h"
 #include "dect2/common/stage_prof.h"
 #include "dect2/atsc3/atsc3_bicm.h"
+#include "dect2/atsc3/atsc3_ldpc_q16.h"
 #include "atsc3_data_tables.h"
 #include "atsc3_ldpc.h"
 #include "dect2/dsp/ldpc.h"
@@ -410,6 +411,51 @@ void Bicm::decodeBatch(const std::vector<const cf32*>& cells, float noiseVar, st
         // a word it failed on fails again on the CPU, after 25 to 75 ms that a 256QAM PLP on a weak signal cannot spare (the receiver falls behind
         // the samples and loses the frames that would have decoded). Only a batch the GPU did not run goes to the CPU.
         if (!gOk.empty() && GpuLdpc::instance().boxCorrKernels()) return;
+        // The CPU decoder where the machine has AVX2: the words still open (a batch the GPU did not take, or the words a GPU kernel without
+        // the correction left) at once, a word to each int16 lane of a vector (atsc3_ldpc_q16.c). A word with more than 36 % of its
+        // checks still failing after 8 sweeps is given up there: noise, or a damaged block. DECT2_ATSC3_NOQ16=1 turns the lanes off;
+        // without AVX2 the kernel returns an error; in both cases the words are decoded one by one below, as before.
+        static const bool noQ16 = getenv("DECT2_ATSC3_NOQ16") != nullptr;
+        if (!noQ16 && dect2_ldpc_q16_available()) {
+            DECT2_STAGE("a3.ldpc");
+            const std::vector<int>& cptr = qc->chkStart();
+            const std::vector<int>& cidx = qc->chkVar();
+            const int n = cfg_.nInner, nc = (int)cptr.size() - 1;
+            std::vector<int> open;
+            for (int b = 0; b < nb; b++) if (!ok[(size_t)b]) open.push_back(b);
+            const int no = (int)open.size();
+            std::vector<float> all((size_t)no * (size_t)n);
+            double sum = 0;
+            bool sized = nc > 0 && !cidx.empty() && no > 0;
+            for (int i = 0; i < no && sized; i++) {
+                llrs(cells[(size_t)open[(size_t)i]], noiseVar, llr, wOf(open[(size_t)i]));
+                if (llr.size() != (size_t)n) { sized = false; break; }
+                std::copy(llr.begin(), llr.end(), all.begin() + (size_t)i * (size_t)n);
+                for (float v : llr) sum += std::fabs(v);
+            }
+            const double mean = sized ? sum / ((double)no * n) : 0;
+            if (mean > 0) {
+                const int nedges = cptr[(size_t)nc];
+                std::vector<int16_t> work((size_t)n * 16 + (size_t)nc * 48 + (size_t)nedges);
+                std::vector<int32_t> its((size_t)no), bad((size_t)no);
+                std::vector<uint8_t> qHard((size_t)no * (size_t)n), qOk((size_t)no, 0);
+                const float scale = (float)(1024.0 / mean);
+                const int abortT = (int)std::lround(0.36 * nc);
+                const int rc = dect2_ldpc_layered_q16(all.data(), no, n, nc, nedges, cptr.data(), cidx.data(), 50, qcAlpha(n, cfg_.rate15), scale, 1,
+                                                8, abortT, 0, qHard.data(), qOk.data(), its.data(), bad.data(), work.data());
+                for (int i = 0; i < no && rc == 0; i++) {
+                    if (!qOk[(size_t)i]) continue;
+                    const int b = open[(size_t)i];
+                    hard.assign(qHard.begin() + (size_t)i * (size_t)n, qHard.begin() + (size_t)(i + 1) * (size_t)n);
+                    if (finish(hard, payload[(size_t)b])) { ok[(size_t)b] = 1; decoded++; }
+                }
+                // What the lanes leave open is not tried word by word: measured on 90 s of a multiplex with a 256QAM 11/15 PLP near its
+                // threshold, the word-by-word decoder took 1926 of those words, spent half of all the decoding time on them and brought
+                // home one (a second pass of the lanes with the normalisation at 0.9: one as well). On 60 s of it, CPU only, 4063 of
+                // 42401 blocks fail with the lanes and 4168 without them.
+                if (rc == 0) return;
+            }
+        }
         // A word the CPU decoder fails on costs it all 50 iterations (50 to 75 ms for a 64800 bit word). When it has failed on more than a quarter
         // of a full batch and no word of the batch decoded, it is a damaged frame or a signal below the threshold: as on the Type A path below, the
         // rest of the batch is not tried, or the whole receiver waits for seconds and falls behind the samples. Counted on the CPU decoder, not on
