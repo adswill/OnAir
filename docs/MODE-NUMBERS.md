@@ -167,6 +167,7 @@ Several branches picked numbers on their own; the later ones were moved (integ-3
 | Robust Packet (RPR) | 899 | 901 | 900 | 899 | feat41-rpr | 4.1; physical layer only (8 OFDM carriers, bursts, speed level, symbols), the coding is not public: needs a recording and a user test; family 899 is the last of kNumFamilies = 900; numbers may need to move at merge |
 | Kenwood FleetSync | 347 | 349 | 348 | 218 (shared with the channelised voice modes) | feat42-fleetsync | 4.2; ID bursts only (fleet, unit), the rest of the burst is not published |
 | CATS | 900 | 902 | 901 | 900 | feat47-643c | 4.7; balloon packet radio (#643), 9600 bd 2-FSK, LDPC; simulated signals only |
+| DVB-NIP | 904 | 906 | 905 | 904 | feat48-dvbnip | 4.8; native IP over DVB-S2 (ETSI TS 103 876), FLUTE announcement and files; kNumFamilies 905, kPollSeqSlots 905; simulated signals only |
 | Plugins | 999 | 1001 | - | - | | |
 | Mode Builder | 19999 | - | - | - | mode-builder-030 | |
 | custom modes (Mode Builder) | 20000+ | family + 2 | - | - | mode-builder-030 | kCustomFamilyBase, saved by number in modes/registered.txt |
