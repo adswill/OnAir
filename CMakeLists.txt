@@ -384,7 +384,7 @@ target_sources(dect2core PRIVATE core/src/net/tls_conn.cpp core/src/net/remote_j
 target_sources(dect2core PRIVATE core/src/net/sonde_upload.cpp)   # radiosonde upload to APRS-IS aggregators
 target_sources(dect2core PRIVATE core/src/net/sondehub.cpp)   # radiosonde upload to SondeHub (docs/SONDEHUB-4.0.md)
 target_sources(dect2core PRIVATE core/src/integrations/mqtt.cpp core/src/integrations/integrations.cpp core/src/integrations/msg_archive.cpp core/src/integrations/commands.cpp)   # Integrations: MQTT client, webhook and JSON-lines sinks (docs/INTEGRATIONS.md)
-target_sources(dect2core PRIVATE core/src/net/swarm.cpp core/src/net/swarm_net.cpp core/src/net/swarm_ctl.cpp core/src/net/cast.cpp)   # LAN swarm: announce packets, merged results, range splitting, pairing handshake, memory sync
+target_sources(dect2core PRIVATE core/src/net/swarm.cpp core/src/net/swarm_net.cpp core/src/net/swarm_ctl.cpp core/src/net/cast.cpp core/src/net/chromecast.cpp)   # LAN swarm: announce packets, merged results, range splitting, pairing handshake, memory sync
 if(UNIX AND NOT APPLE AND NOT DECT2_WITH_TLS)
   find_package(OpenSSL QUIET)   # Linux: https for Internet TV (docs/IPTV.md) uses the system's OpenSSL 3 when it is installed
   if(OPENSSL_FOUND)

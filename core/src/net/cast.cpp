@@ -108,12 +108,20 @@ bool parseDescription(const std::string& x, const std::string& loc, Device& out)
     d.location = loc; d.host = u.host; d.port = u.port;
     d.name = tagText(x, "friendlyName");
     size_t pos = 0;
+    std::string conn, connT;
+    bool haveAv = false;
     while (true) {
         size_t a = x.find("<service>", pos);
         if (a == std::string::npos) break;
         size_t b = x.find("</service>", a);
         if (b == std::string::npos) break;
         const std::string st = tagText(x, "serviceType", a, b);
+        if (st.find(":service:ConnectionManager:") != std::string::npos) {
+            std::string cu = tagText(x, "controlURL", a, b);
+            if (!cu.empty() && cu[0] == '/') { conn = cu; connT = st; }
+            pos = b + 10;
+            continue;
+        }
         if (st.find(":service:AVTransport:") != std::string::npos) {
             std::string cu = tagText(x, "controlURL", a, b);
             if (cu.empty()) return false;
@@ -126,13 +134,15 @@ bool parseDescription(const std::string& x, const std::string& loc, Device& out)
                 cu = (sl == std::string::npos ? "/" : u.path.substr(0, sl + 1)) + cu;
             }
             d.controlPath = cu; d.serviceType = st;
-            if (d.name.empty()) d.name = d.host;
-            out = d;
-            return true;
+            haveAv = true;
         }
         pos = b + 10;
     }
-    return false;
+    if (!haveAv) return false;
+    d.connPath = conn; d.connType = connT;
+    if (d.name.empty()) d.name = d.host;
+    out = d;
+    return true;
 }
 
 bool locationAllowed(const std::string& loc, bool allowLoopback) {
@@ -150,10 +160,10 @@ std::string xmlEscape(const std::string& s) {
     return o;
 }
 
-std::string buildDidl(const std::string& uri, const std::string& title) {
+std::string buildDidl(const std::string& uri, const std::string& title, const std::string& mime) {
     return "<DIDL-Lite xmlns=\"urn:schemas-upnp-org:metadata-1-0/DIDL-Lite/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" "
            "xmlns:upnp=\"urn:schemas-upnp-org:metadata-1-0/upnp/\"><item id=\"0\" parentID=\"-1\" restricted=\"1\"><dc:title>" + xmlEscape(title) +
-           "</dc:title><upnp:class>object.item.videoItem.videoBroadcast</upnp:class><res protocolInfo=\"http-get:*:video/mpeg:*\">" + xmlEscape(uri) +
+           "</dc:title><upnp:class>" + (mime.compare(0, 6, "audio/") == 0 ? "object.item.audioItem.audioBroadcast" : "object.item.videoItem.videoBroadcast") + "</upnp:class><res protocolInfo=\"http-get:*:" + xmlEscape(mime) + ":*\">" + xmlEscape(uri) +
            "</res></item></DIDL-Lite>";
 }
 
@@ -161,12 +171,55 @@ std::string buildSoapBody(const std::string& st, const std::string& action, cons
     return "<?xml version=\"1.0\" encoding=\"utf-8\"?><s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\" "
            "s:encodingStyle=\"http://schemas.xmlsoap.org/soap/encoding/\"><s:Body><u:" + action + " xmlns:u=\"" + st + "\">" + args + "</u:" + action + "></s:Body></s:Envelope>";
 }
-std::string buildSetUriBody(const Device& d, const std::string& uri, const std::string& title) {
+std::string buildSetUriBody(const Device& d, const std::string& uri, const std::string& title, const std::string& mime) {
     return buildSoapBody(d.serviceType, "SetAVTransportURI", "<InstanceID>0</InstanceID><CurrentURI>" + xmlEscape(uri) + "</CurrentURI><CurrentURIMetaData>" +
-                                                                 xmlEscape(buildDidl(uri, title)) + "</CurrentURIMetaData>");
+                                                                 xmlEscape(buildDidl(uri, title, mime)) + "</CurrentURIMetaData>");
 }
 std::string buildPlayBody(const Device& d) { return buildSoapBody(d.serviceType, "Play", "<InstanceID>0</InstanceID><Speed>1</Speed>"); }
 std::string buildStopBody(const Device& d) { return buildSoapBody(d.serviceType, "Stop", "<InstanceID>0</InstanceID>"); }
+
+std::string buildProtocolInfoBody(const Device& d) { return buildSoapBody(d.connType, "GetProtocolInfo", ""); }
+std::string buildConnRequest(const Device& d, const std::string& action, const std::string& body) {
+    return "POST " + d.connPath + " HTTP/1.1\r\nHOST: " + d.host + ":" + std::to_string(d.port) + "\r\nContent-Type: text/xml; charset=\"utf-8\"\r\nSOAPACTION: \"" +
+           d.connType + "#" + action + "\"\r\nContent-Length: " + std::to_string(body.size()) + "\r\nConnection: close\r\n\r\n" + body;
+}
+
+static std::string xmlUnescape(std::string s) {
+    static const char* const ent[][2] = {{"&lt;", "<"}, {"&gt;", ">"}, {"&quot;", "\""}, {"&apos;", "'"}, {"&amp;", "&"}};
+    for (auto& e : ent) for (size_t p = 0; (p = s.find(e[0], p)) != std::string::npos; p += strlen(e[1])) s.replace(p, strlen(e[0]), e[1]);
+    return s;
+}
+std::vector<std::string> parseSinkList(const std::string& x) {
+    std::vector<std::string> out;
+    const std::string list = xmlUnescape(tagText(x, "Sink"));
+    size_t a = 0;
+    while (a <= list.size() && out.size() < 512) {
+        size_t b = list.find(',', a);
+        if (b == std::string::npos) b = list.size();
+        const std::string e = trim(list.substr(a, b - a));
+        if (!e.empty()) out.push_back(e);
+        a = b + 1;
+    }
+    return out;
+}
+Format chooseFormat(const std::vector<std::string>& sinks, bool wantVideo) {
+    if (sinks.empty()) return wantVideo ? Format::Ts : Format::Audio;
+    bool ts = false, hls = false, audio = false;
+    for (const auto& e : sinks) {
+        const std::string l = lower(e);
+        if (l.rfind("http-get:", 0) != 0) continue;
+        if (l.find("video/mpeg") != std::string::npos || l.find("video/mp2t") != std::string::npos || l.find("video/vnd.dlna.mpeg-tts") != std::string::npos) ts = true;
+        else if (l.find("mpegurl") != std::string::npos) hls = true;
+        else if (l.find(":audio/") != std::string::npos) audio = true;
+    }
+    if (wantVideo && ts) return Format::Ts;
+    if (hls) return Format::Hls;
+    if (ts) return Format::Ts;
+    return audio ? Format::Audio : Format::None;
+}
+const char* mimeFor(Format f) {
+    switch (f) { case Format::Hls: return "application/vnd.apple.mpegurl"; case Format::Audio: return "audio/mpeg"; default: return "video/mpeg"; }
+}
 
 std::string buildSoapRequest(const Device& d, const std::string& action, const std::string& body) {
     return "POST " + d.controlPath + " HTTP/1.1\r\nHOST: " + d.host + ":" + std::to_string(d.port) + "\r\nContent-Type: text/xml; charset=\"utf-8\"\r\nSOAPACTION: \"" +
@@ -283,5 +336,28 @@ bool Caster::play(const Device& d, const std::string& url, const std::string& ti
     return soap(d, "Play", buildPlayBody(d), err);
 }
 bool Caster::stop(const Device& d, std::string& err) { return soap(d, "Stop", buildStopBody(d), err); }
+
+bool Caster::sinks(const Device& d, std::vector<std::string>& out, std::string& err) {
+    out.clear();
+    if (d.connPath.empty() || d.connType.empty()) return true;
+    std::string resp;
+    const int code = httpExchange(d.host, d.port, buildConnRequest(d, "GetProtocolInfo", buildProtocolInfoBody(d)), 5000, resp, err);
+    if (code != 200) { err = d.name + " did not say which formats it plays"; return false; }
+    out = parseSinkList(resp);
+    return true;
+}
+bool Caster::playBest(const Device& d, const std::string& tsUrl, const std::string& hlsUrl, const std::string& title, Format& used, std::string& err) {
+    std::vector<std::string> sk; std::string e2;
+    sinks(d, sk, e2);   // a device that does not answer is tried with the transport stream, as before
+    used = chooseFormat(sk);
+    if (used == Format::None || used == Format::Audio) {
+        err = d.name + " only plays audio files or formats OnAir cannot send";
+        DIAG(514733, "The device %s lists no video format OnAir can send (transport stream or HLS), so casting did not start.", d.name.c_str());
+        return false;
+    }
+    const std::string& url = used == Format::Hls ? hlsUrl : tsUrl;
+    if (!soap(d, "SetAVTransportURI", buildSetUriBody(d, url, title, mimeFor(used)), err)) return false;
+    return soap(d, "Play", buildPlayBody(d), err);
+}
 
 }   // namespace dect2::cast

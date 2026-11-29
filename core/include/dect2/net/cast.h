@@ -4,7 +4,7 @@
 // Cast to a TV or speaker: finds UPnP / DLNA media renderers on the home network (SSDP) and tells one of them to play an address
 // (SOAP SetAVTransportURI, then Play). OnAir itself serves the programme (the network tuner); the renderer fetches it.
 // Nothing is sent until discover() is called, i.e. until the user opens Cast. Private IPv4 addresses on this network only.
-// Chromecast (Cast v2, TLS port 8009) is not done: the TLS library is optional in OnAir, so it is documented as next (docs/CAST.md).
+// Chromecast (Cast v2) is in dect2/net/chromecast.h; it needs the optional TLS library.
 #pragma once
 #include <atomic>
 #include <memory>
@@ -23,7 +23,18 @@ struct Device {
     std::string host; int port = 80;
     std::string controlPath;   // AVTransport controlURL, path part
     std::string serviceType;   // e.g. urn:schemas-upnp-org:service:AVTransport:1
+    std::string connPath;      // ConnectionManager controlURL, path part (empty when the device has none)
+    std::string connType;      // e.g. urn:schemas-upnp-org:service:ConnectionManager:1
 };
+
+// What a renderer can play, from its ConnectionManager GetProtocolInfo Sink list. Ts: MPEG transport stream, Hls: an HLS playlist, Audio: audio formats only.
+enum class Format { Ts, Hls, Audio, None };
+std::vector<std::string> parseSinkList(const std::string& soapResponse);   // the protocolInfo entries of a GetProtocolInfo reply (XML entities decoded)
+// Prefers Ts, then Hls, then Audio. An empty list (the device has no ConnectionManager, or the answer was unusable) means Ts, as before.
+Format chooseFormat(const std::vector<std::string>& sinks, bool wantVideo = true);
+const char* mimeFor(Format f);   // the MIME type to announce in the DIDL for that format
+std::string buildProtocolInfoBody(const Device& d);   // ConnectionManager GetProtocolInfo
+std::string buildConnRequest(const Device& d, const std::string& action, const std::string& body);
 
 struct SsdpReply { std::string st, usn, location; };
 
@@ -35,9 +46,9 @@ bool parseDescription(const std::string& xml, const std::string& locationUrl, De
 bool locationAllowed(const std::string& locationUrl, bool allowLoopback = false);
 
 std::string xmlEscape(const std::string& s);
-std::string buildDidl(const std::string& uri, const std::string& title);
+std::string buildDidl(const std::string& uri, const std::string& title, const std::string& mime = "video/mpeg");
 std::string buildSoapBody(const std::string& serviceType, const std::string& action, const std::string& argsXml);
-std::string buildSetUriBody(const Device& d, const std::string& uri, const std::string& title);
+std::string buildSetUriBody(const Device& d, const std::string& uri, const std::string& title, const std::string& mime = "video/mpeg");
 std::string buildPlayBody(const Device& d);
 std::string buildStopBody(const Device& d);
 std::string buildSoapRequest(const Device& d, const std::string& action, const std::string& body);   // the full HTTP request text
@@ -54,6 +65,10 @@ public:
     std::vector<Device> devices() const;
     bool play(const Device& d, const std::string& streamUrl, const std::string& title, std::string& err);   // blocking, a few seconds at most
     bool stop(const Device& d, std::string& err);
+    // Asks the renderer what it plays (GetProtocolInfo). An empty list with err empty means it has no ConnectionManager.
+    bool sinks(const Device& d, std::vector<std::string>& out, std::string& err);
+    // Picks the stream address by what the renderer plays: tsUrl for Ts, hlsUrl for Hls. Fails with a plain message for an audio-only device.
+    bool playBest(const Device& d, const std::string& tsUrl, const std::string& hlsUrl, const std::string& title, Format& used, std::string& err);
 private:
     struct Impl;
     std::unique_ptr<Impl> p_;

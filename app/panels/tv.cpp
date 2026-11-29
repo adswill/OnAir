@@ -98,6 +98,8 @@ void tvRecordStart(App& a) {
 }
 
 // Record, timer, pause / live buffer
+void castButton(App& a);   // scan/cast_panel.cpp
+
 void tvPlaybackRow(App& a) {
     Player& pl = a.engine.player();
     const Player::ShiftStats ss = pl.shift();
@@ -130,6 +132,8 @@ void tvPlaybackRow(App& a) {
         ImGui::EndCombo();
     }
     if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) ImGui::SetTooltip(tr("Memory for the live buffer (filled %.0f MB). When it is full the oldest part is dropped."), ss.bufferBytes / 1e6);
+    flowNext(6 * gUi);
+    castButton(a);
     ImGui::EndDisabled();
 }
 

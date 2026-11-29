@@ -493,7 +493,7 @@ void customRow(App& a, const Info& i) {
         if (ImGui::Button(tr("Open folder"))) dect2::openUrl(d);
         ImGui::SameLine();
         if (ImGui::Button(tr("Copy path"))) ImGui::SetClipboardText(d.c_str());
-    } else if (k == "privacyInfo") {
+    } else if (k == "privacyInfo" || k == "castInfo") {
         ImGui::TextWrapped("%s", tr(i.tip));
     } else if (k == "saveLog") {
         if (ImGui::Button(tr("Save log"))) {
