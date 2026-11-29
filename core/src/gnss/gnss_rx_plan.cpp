@@ -314,7 +314,7 @@ void GnssReceiver::Impl::planSearch() {
             // the frequency error that worked before (this run, or the one remembered for this radio)
             if (lastCfoValid) c = lastCfo; else if (cfoHintValid.load()) c = cfoHintHz.load();
         } else h = st == 1 ? kMidHz : kWideHz;
-        if (stage == 3) ms = kMidMs; else if (stage > 3) ms = kLongMs;
+        if (stage == 3 && !galActive) ms = kMidMs; else if (stage >= 3) ms = kLongMs;   // TEST: 128 ms only without Galileo
     }
     gpsAcq.setPlan(c, h, ms);
 }
