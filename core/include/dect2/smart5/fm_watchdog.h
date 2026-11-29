@@ -72,6 +72,7 @@ private:
     FmWatchStatus st_;
     std::vector<FmWatchEvent> ev_;
     std::map<int, PiState> pis_;
+    int lastPi_ = 0;
     double last_ = -1, silentSince_ = -1, noPilotSince_ = -1;
     std::vector<uint8_t> over_; size_t overPos_ = 0; int overN_ = 0;
 };

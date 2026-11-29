@@ -30,7 +30,7 @@ std::string FmWatchStatus::summary() const {
     return s;
 }
 
-void FmWatchdog::reset() { st_ = {}; ev_.clear(); pis_.clear(); last_ = -1; silentSince_ = noPilotSince_ = -1; over_.clear(); overPos_ = 0; overN_ = 0; }
+void FmWatchdog::reset() { st_ = {}; ev_.clear(); pis_.clear(); last_ = -1; lastPi_ = 0; silentSince_ = noPilotSince_ = -1; over_.clear(); overPos_ = 0; overN_ = 0; }
 
 void FmWatchdog::raise(bool& flag, bool now, double t, int pi, const char* kind, const std::string& text) {
     if (flag == now) return;
@@ -49,6 +49,12 @@ void FmWatchdog::update(const FmWatchInput& in, double now) {
         raise(st_.deadAir, false, now, in.pi, "dead air", "");
         raise(st_.pilotLost, false, now, in.pi, "pilot", "");
         return;
+    }
+    if (in.pi != lastPi_) {   // retuned: the flags and figures belong to the old station (the per-PI memory stays)
+        lastPi_ = in.pi;
+        silentSince_ = noPilotSince_ = -1;
+        st_ = {};
+        over_.clear(); overPos_ = 0; overN_ = 0;
     }
     PiState& ps = pis_[in.pi];
     ps.heardSec += dt;

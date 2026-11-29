@@ -58,6 +58,10 @@ static void testWatchdog() {
     }
     CHECK(w.status().clockWrong && std::fabs(w.status().clockErrS - 143) < 1.5, "clock err %.1f", w.status().clockErrS);
     CHECK(std::fabs(w.status().clockDriftSPerDay - 48) < 4, "drift %.1f", w.status().clockDriftSPerDay);
+    // retune to a station with no 4A clock: the old station's clock error must not stay
+    in.pi = 0x5202; in.clockUtc = 0; in.clockAt = 0; in.radioText = "other";
+    w.update(in, t += 1);
+    CHECK(!w.status().clockWrong && w.status().clockErrS == 0 && w.status().clockSamples == 0, "clock flag stuck after retune");
     // over-deviation: 3 % of reports above 75 kHz
     FmWatchdog w2; FmWatchInput g = in; g.radioText = ""; g.clockUtc = 0;
     for (int i = 0; i < 1200; i++) { g.devKhz = (i % 33 == 0) ? 82 : 60; w2.update(g, i * 0.1); }
