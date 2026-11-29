@@ -1,0 +1,37 @@
+name: Temporary PR 731 generators
+on:
+  push:
+    branches:
+      - x40-chinese-localization
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: x40-chinese-localization
+      - name: Regenerate checked-in metadata
+        run: |
+          python3 tools/gen_modes_list.py
+          python3 tools/gen_web_schema.py
+          (
+            cd android
+            python3 tools/check_jni.py
+            python3 tools/gen_modes.py
+            python3 tools/gen_results_map.py
+          )
+          rm .github/workflows/pr731-generate.yml
+          git config user.name "BG2GGF"
+          git config user.email "3504986858@qq.com"
+          git add MODES.md README.md core/src/results/web_schema_gen.cpp
+          git add android/tools/mode_order.txt android/app/src/main/res/values/modes.xml
+          git add android/app/src/main/java/io/github/adswill/onair/Modes.kt
+          git add android/native/src/results_generic_map.inc
+          if git diff --cached --quiet; then
+            echo "No generated changes to commit"
+            exit 0
+          fi
+          git commit -m "Regenerate metadata for X40 translations" -m "Signed-off-by: BG2GGF <3504986858@qq.com>"
+          git push origin HEAD:x40-chinese-localization
