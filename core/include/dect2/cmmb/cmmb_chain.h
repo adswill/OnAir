@@ -50,6 +50,9 @@ public:
     // An offline source (file, test, tool): pushSlot waits for queue space instead of dropping the oldest slot.
     // Not for live input, where dropping on overload keeps the stream real time. Takes effect at once.
     void setBlocking(bool on);
+    // Test hook: holds the workers before they take the next slot, so an overload is exact. The workers
+    // check one atomic flag per wait; nothing else changes when it is off.
+    void pauseWorkerForTest(bool on);
 
 private:
     // The configuration, the worker threads, their queues and the counters.
