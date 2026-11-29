@@ -156,6 +156,7 @@
 #include "dect2/sidewalk/sidewalk_rx.h"
 #include "dect2/dvbnip/dvbnip_rx.h"
 #include "dect2/lrfhss/lrfhss_rx.h"
+#include "dect2/auracast/auracast_rx.h"
 #include "dect2/whart/whart_rx.h"
 #include "dect2/shortwave/shortwave_rx.h"
 #include "dect2/pskdsp/pskdsp_rx.h"
@@ -633,6 +634,7 @@ public:
     RcLinkReceiver& crossfire() { return rxXf_; }   // TBS Crossfire (family 906): identification only (telemetry through latestRx, the RC link layout)
     SidewalkReceiver& sidewalk() { return rxSidewalk_; }   // Amazon Sidewalk (family 905): clear the results (telemetry through latestRx)
     WhartReceiver& whart() { return rxWhart_; }   // WirelessHART (family 907): clear the tables, channel mask (telemetry through latestRx)
+    AuracastReceiver& auracast() { return rxAuracast_; }   // Auracast (family 902): broadcast codes, clear the results (telemetry through latestRx)
     LrfhssReceiver& lrfhss() { return rxLrfhss_; }   // LR-FHSS (family 903): clear the results, channel width (telemetry through latestRx)
     cmmb::CmmbReceiver& cmmb() { return rxCmmb_; }   // CMMB: the broadcast channel receiver (the interface reads telemetry through latestRx)
     RprReceiver& rpr() { return rxRpr_; }   // Robust Packet (RPR): clear the results (telemetry through latestRx)
@@ -1143,6 +1145,7 @@ private:
     SidewalkReceiver rxSidewalk_;   // Amazon Sidewalk (family 905)
     DvbNipReceiver rxDvbNip_;   // DVB-NIP (family 904)
     WhartReceiver rxWhart_;   // WirelessHART (family 907)
+    AuracastReceiver rxAuracast_;   // Auracast (family 902)
     LrfhssReceiver rxLrfhss_;   // LR-FHSS (family 903)
     RcLinkReceiver rxXf_;   // TBS Crossfire (family 906): the RC link receiver with only the Crossfire identifier on
     PactorHfReceiver rxPh2_{2}, rxPh3_{3}, rxPh4_{4};   // PACTOR-II (family 237), -III (238), -IV (239)
