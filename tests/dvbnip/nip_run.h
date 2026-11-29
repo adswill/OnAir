@@ -23,7 +23,7 @@ struct NipRun {
 };
 
 inline NipRun runNip(dvbs::DvbsSignalConfig c, GseKind kind, const AlcParams& ann, const AlcParams& other, bool fdtFirst, double secs,
-                     const std::function<void(std::vector<cf32>&)>& fault = nullptr) {
+                     const std::function<void(std::vector<cf32>&)>& fault = nullptr, double manualRs = 0) {
     const NipTestStream t = makeTestStream();
     NipCarousel car(carouselDatagrams(t, ann, other, fdtFirst), kind);
     c.tx.gseField = car.field();
@@ -39,6 +39,7 @@ inline NipRun runNip(dvbs::DvbsSignalConfig c, GseKind kind, const AlcParams& an
     DvbNipReceiver rx;
     rx.setBlocking(true);
     rx.configure(c.sampleRate);
+    if (manualRs > 0) rx.setSymbolRate(manualRs);
     uint64_t seq = 0;
     NipRun r;
     for (size_t i = 0; i < x.size(); i += 65536) {
