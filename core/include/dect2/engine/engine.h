@@ -761,6 +761,7 @@ public:
     // ATSC 3.0: the service list and statistics, and which service to receive (-1 = the first video service)
     bool atsc3Telemetry(Atsc3Telemetry& t) const { std::lock_guard<std::mutex> lk(atsc3Mu_); t = atsc3Tel_; return atsc3Tel_.seq != 0; }
     void atsc3Select(int serviceId) { rxA3_.selectService(serviceId); }
+    void setAtsc3GuideOnly(bool on) { rxA3_.setGuideOnly(on); }   // before start(): the scan's receiver reads the service list and the guide, plays nothing
 
     // Decoded results: the lists every mode keeps (messages, aircraft, vessels, cells, pictures...) live through mode switches, retunes
     // and restarts of the receiver, and are saved to a folder (one file per receiver) so the next run starts with them. Only a mode's

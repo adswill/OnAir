@@ -52,7 +52,7 @@ const char* netRadioTypeName(NetRadio::Type t) {
 int netRadioDefaultPort(NetRadio::Type t) { return netp::radioDefaultPort((uint32_t)t); }
 const char* netRadioDefaultHost(NetRadio::Type t) {
     static const std::string pluto = netp::radioDefaultHost(0);
-    static const std::string udp = netp::radioDefaultHost((uint32_t)NetRadio::IqStreamUdp);   // every network interface
+    static const std::string udp = netp::radioDefaultHost((uint32_t)NetRadio::IqStreamUdp);   // this computer only by default (type 0.0.0.0 to listen on every interface)
     return t == NetRadio::Pluto ? pluto.c_str() : t == NetRadio::IqStreamUdp ? udp.c_str() : "";
 }
 int netRadioPort(const NetRadio& r) { return netp::radioPort((uint32_t)r.type, r.port); }

@@ -96,7 +96,7 @@ pub fn default_host(t: u32) -> &'static str {
     if t == PLUTO {
         "192.168.2.1"
     } else if t == IQ_STREAM_UDP {
-        "0.0.0.0"
+        "127.0.0.1"
     } else {
         ""
     }
@@ -350,7 +350,7 @@ mod soapy_args_tests {
         let udp = b"iqstreamudp,0.0.0.0,12001";
         assert_eq!(parse(udp, &mut radios, &mut arena), 1);
         assert_eq!(radios[0].kind, IQ_STREAM_UDP);
-        assert_eq!((type_key(IQ_STREAM_UDP), type_name(IQ_STREAM_UDP), default_port(IQ_STREAM_UDP), default_host(IQ_STREAM_UDP)), ("iqstreamudp", "IQ stream (UDP)", 12000, "0.0.0.0"));
+        assert_eq!((type_key(IQ_STREAM_UDP), type_name(IQ_STREAM_UDP), default_port(IQ_STREAM_UDP), default_host(IQ_STREAM_UDP)), ("iqstreamudp", "IQ stream (UDP)", 12000, "127.0.0.1"));
         let len = format(&radios[..1], &arena, &mut out);
         assert_eq!(&out[..len], udp);
         // a stream without a header keeps what its samples are

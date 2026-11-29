@@ -6,7 +6,7 @@ same computer (address `127.0.0.1`) or on another one. Two network radio types d
 | Type | Who connects | Address | Port |
 |---|---|---|---|
 | **IQ stream** | OnAir connects to the sender (TCP) | the computer that sends | the port the sender serves the stream on |
-| **IQ stream (UDP)** | the sender sends to OnAir (UDP datagrams) | `0.0.0.0` (every network interface), one address of this computer, or a multicast group | the port the sender sends to |
+| **IQ stream (UDP)** | the sender sends to OnAir (UDP datagrams) | `127.0.0.1` by default (this computer only); `0.0.0.0` for every network interface, one address of this computer, or a multicast group | the port the sender sends to |
 
 **Network radios > Type IQ stream** (or **IQ stream (UDP)**), the address and the port, **Connect**. The default port 12000 is only a
 placeholder: use the sender's. The entry is then in the Radio list and is remembered.

@@ -53,7 +53,7 @@ Add them from the source list: **Add network radio…**, choose the type, type i
 | **KiwiSDR** (HF receiver on the network, 12 kHz IQ; experimental, see [docs/kiwisdr.md](kiwisdr.md)) | the receiver (or **Find KiwiSDR** for the public list) | 8073 |
 | **SDRplay nRSP-ST** (through SDRconnect's WebSocket API; experimental, see [docs/nrsp-st.md](nrsp-st.md)) | the computer running SDRconnect, with its WebSocket server on | 5454 |
 | **TCI (network)** (Expert Electronics' Transceiver Control Interface of ExpertSDR3, SunSDR and other programs with a TCI server; receive only, see [docs/NETWORK_RADIOS.md](NETWORK_RADIOS.md)) | the computer running the TCI server | 50001 |
-| **IQ stream** and **IQ stream (UDP)** (the IQ samples another program sends, with a header that says the frequency and the rate or as bare samples; receive only, see [docs/IQ-STREAM.md](IQ-STREAM.md)) | TCP: the computer that sends. UDP: `0.0.0.0`, this computer listens | the sender's |
+| **IQ stream** and **IQ stream (UDP)** (the IQ samples another program sends, with a header that says the frequency and the rate or as bare samples; receive only, see [docs/IQ-STREAM.md](IQ-STREAM.md)) | TCP: the computer that sends. UDP: `127.0.0.1` by default (`0.0.0.0` to listen on every network interface) | the sender's |
 | **Hermes Lite 2** | found by itself on your networks (or type its address) | 1024 |
 | **Red Pitaya** (SDR transceiver app, HPSDR protocol 1) | found by itself on your networks (or type its address) | 1024 |
 

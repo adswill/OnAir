@@ -206,13 +206,13 @@ static sock_t udpBound(int port) {   // port 0: any free one
 }
 
 static void udpTests() {
-    // the list: its own type, listening on every interface unless told otherwise
+    // the list: its own type, listening on this computer only unless told otherwise
     NetRadio nr;
     nr.type = NetRadio::IqStreamUdp;
     nr.host = netRadioDefaultHost(NetRadio::IqStreamUdp);
-    CHECK(nr.host == "0.0.0.0" && netRadioDefaultPort(NetRadio::IqStreamUdp) == 12000 && std::string(netRadioTypeName(NetRadio::IqStreamUdp)) == "IQ stream (UDP)");
-    CHECK(netRadiosToString({nr}) == "iqstreamudp,0.0.0.0,0" && netRadiosFromString("iqstreamudp,0.0.0.0,0").size() == 1 && netRadiosFromString("iqstreamudp,0.0.0.0,0")[0] == nr);
-    CHECK(netRadioDevices({nr}).size() == 1 && netRadioDevices({nr})[0].nativeArgs == "udp:0.0.0.0:12000");
+    CHECK(nr.host == "127.0.0.1" && netRadioDefaultPort(NetRadio::IqStreamUdp) == 12000 && std::string(netRadioTypeName(NetRadio::IqStreamUdp)) == "IQ stream (UDP)");
+    CHECK(netRadiosToString({nr}) == "iqstreamudp,127.0.0.1,0" && netRadiosFromString("iqstreamudp,127.0.0.1,0").size() == 1 && netRadiosFromString("iqstreamudp,127.0.0.1,0")[0] == nr);
+    CHECK(netRadioDevices({nr}).size() == 1 && netRadioDevices({nr})[0].nativeArgs == "udp:127.0.0.1:12000");
 
     // a free port of this computer
     int port = 0;

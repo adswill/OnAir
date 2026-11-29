@@ -167,7 +167,7 @@ void netRadioWindow(App& a) {
                                      "driver=uhd,addr=10.0.0.55 or driver=remote,remote=tcp://host:55132. Connect adds it to the Radio list."));
     } else {
     ImGui::SetNextItemWidth(200 * gUi);
-    ImGui::InputTextWithHint(tr("Address"), a.netAddType == NetRadio::Pluto ? "192.168.2.1" : a.netAddType == NetRadio::IqStreamUdp ? "0.0.0.0" : netTypeSearches(a.netAddType) ? "192.168.1.20" : "192.168.1.20 or raspberrypi.local", a.netAddHost, sizeof a.netAddHost);
+    ImGui::InputTextWithHint(tr("Address"), a.netAddType == NetRadio::Pluto ? "192.168.2.1" : a.netAddType == NetRadio::IqStreamUdp ? "127.0.0.1" : netTypeSearches(a.netAddType) ? "192.168.1.20" : "192.168.1.20 or raspberrypi.local", a.netAddHost, sizeof a.netAddHost);
     if (netTypeSearches(a.netAddType)) netRadioSearchUi(a);
     ImGui::SetNextItemWidth(120 * gUi);
     ImGui::InputInt(tr("Port"), &a.netAddPort, 0, 0);

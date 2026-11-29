@@ -38,6 +38,7 @@ std::vector<double> Scanner::channels(const ScanConfig& c) {
 
 ScanProgress Scanner::progress() const { std::lock_guard<std::mutex> lk(mu_); return prog_; }
 std::vector<ScanResult> Scanner::results() const { std::lock_guard<std::mutex> lk(mu_); return results_; }
+std::vector<ScanGuide> Scanner::guides() const { std::lock_guard<std::mutex> lk(mu_); return guides_; }
 void Scanner::setResults(std::vector<ScanResult> r) {
     std::lock_guard<std::mutex> lk(mu_);
     if (prog_.running) return;
@@ -72,6 +73,7 @@ bool Scanner::start(const DeviceInfo& dev, const ScanConfig& cfg, std::string& e
     {
         std::lock_guard<std::mutex> lk(mu_);
         results_.clear();
+        guides_.clear();
         prog_ = ScanProgress();
         prog_.running = true;
         prog_.total = (int)channels(cfg).size();
@@ -122,7 +124,7 @@ void Scanner::run() {
     tune.centerHz = freqs.empty() ? 0 : freqs[0] * 1e6;
     if (cfg_.atsc) { tune.bandwidthMhz = 6; tune.sampleRate = 8e6; e.setStandard(3); }   // ATSC: always 6 MHz, no bandwidth detection
     if (cfg_.isdbt) { tune.bandwidthMhz = 6; tune.sampleRate = 8e6; e.setStandard(6); }   // ISDB-T: 6 MHz channels as well
-    if (cfg_.atsc3) { tune.bandwidthMhz = 6; tune.sampleRate = 8e6; e.setStandard(5); }   // ATSC 3.0 needs at least 6.144 Msps; 8 leaves room for the channel edges
+    if (cfg_.atsc3) { tune.bandwidthMhz = 6; tune.sampleRate = 8e6; e.setStandard(5); e.setAtsc3GuideOnly(cfg_.identifyServices); }   // ATSC 3.0 needs at least 6.144 Msps; 8 leaves room for the channel edges
     if (cfg_.dtmb) { tune.bandwidthMhz = cfg_.bwMhz < 7 ? 6 : 8; tune.sampleRate = 10e6; e.setStandard(9); }   // DTMB: 8 MHz channels (6 MHz in Cuba), no bandwidth detection
     // the width of the channels: the 6 MHz modes and DTMB have their own, whatever bwMhz the scan tab was left on
     const double chBw = cfg_.atsc || cfg_.isdbt || cfg_.atsc3 ? 6.0 : cfg_.dtmb ? (cfg_.bwMhz < 7 ? 6.0 : 8.0) : cfg_.bwMhz;
@@ -444,7 +446,45 @@ void Scanner::run() {
             r.plpInfo = s + " (" + std::to_string(t.l1post.numPlp) + " PLP)";
         }
         // ---- service list
-        if (cfg_.identifyServices) {
+        if (cfg_.identifyServices && a3lock) {
+            // ATSC 3.0: the services are in the SLT (the receiver plays nothing here, so there is no transport stream to read them from),
+            // and the guide service sends the programmes. The guide is whole when every fragment its delivery descriptor lists has arrived.
+            setPhase("reading services and guide", (int)i, f);
+            auto ts0 = Clock::now();
+            auto since = [&] { return std::chrono::duration<double>(Clock::now() - ts0).count(); };
+            Atsc3Telemetry a;
+            size_t frags = 0;
+            double lastNew = -1, sltAt = -1;
+            while (since() < cfg_.guideTimeoutSec && !cancel_) {
+                std::this_thread::sleep_for(std::chrono::milliseconds(100));
+                if (!e.atsc3Telemetry(a)) continue;
+                if (!a.services.empty() && sltAt < 0) sltAt = since();
+                if (a.guideFragments != frags) { frags = a.guideFragments; lastNew = since(); }
+                bool hasGuide = false;
+                for (auto& sv : a.services) hasGuide = hasGuide || (sv.category == 4 && sv.slsProtocol == 1);
+                if (sltAt >= 0 && !hasGuide && since() - sltAt > 1.0) break;                       // no guide service on this multiplex
+                if (a.guideComplete) break;                                                       // every fragment its descriptor lists
+                if (frags > 0 && since() - lastNew > 8.0 && a.guide) break;                       // no descriptor seen, and it has stopped growing
+                if (sltAt < 0 && since() > cfg_.serviceTimeoutSec) break;                         // not even the service list
+                if (sltAt >= 0 && frags == 0 && since() - sltAt > 12.0) break;                    // a guide service is listed, but nothing of it comes
+            }
+            {
+                ScanGuide g;
+                g.freqMHz = f; g.bsid = a.bsid; g.services = a.services; g.guide = a.guide; g.seconds = since();
+                std::lock_guard<std::mutex> lk(mu_);
+                guides_.push_back(std::move(g));
+            }
+            for (auto& sv : a.services) {
+                if (sv.category == 4 || sv.hidden) continue;
+                char b[160];
+                if (sv.majorChannel > 0) snprintf(b, sizeof b, "%d.%d %s", sv.majorChannel, sv.minorChannel, sv.shortName.c_str());
+                else snprintf(b, sizeof b, "%s", sv.shortName.c_str());
+                r.services.push_back(b);
+            }
+            e.latestRx(t, 0);
+            uint64_t tot = t.blocksOk + t.blocksBad;
+            r.fecGood = tot ? (double)t.blocksOk / tot : 0;
+        } else if (cfg_.identifyServices) {
             setPhase("reading services", (int)i, f);
             auto ts0 = Clock::now();
             double firstNames = -1;
