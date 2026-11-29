@@ -1,0 +1,14 @@
+[Unit]
+Description=OnAir image: apply onair-config.txt (hostname, Wi-Fi, port, password)
+DefaultDependencies=no
+After=local-fs.target systemd-remount-fs.service
+Before=network-pre.target avahi-daemon.service NetworkManager.service onair-server.service
+Wants=network-pre.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/onair-firstboot
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

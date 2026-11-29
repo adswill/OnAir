@@ -1,0 +1,101 @@
+name: Raspberry Pi image
+run-name: Raspberry Pi image ${{ inputs.version || inputs.deb_run_id || 'latest release' }}
+
+# The ready Raspberry Pi image (docs/RASPBERRY-PI.md): the official Raspberry Pi OS Lite arm64 image with the OnAir arm64 .deb installed,
+# the headless server and its web page switched on, onair.local through avahi, and onair-config.txt on the boot drive.
+# It only produces an artifact (OnAir-<version>-raspberrypi-arm64.img.xz + .sha256): nothing is attached to a release here.
+# Where the .deb comes from: deb_run_id (the linux-arm64 artifact of a Release run), else version (a published release, e.g. 4.7.0), else the latest release.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release whose arm64 .deb goes into the image (e.g. 4.7.0); empty = the latest published release"
+        required: false
+      deb_run_id:
+        description: "Instead: the id of a Release workflow run whose linux-arm64 artifact holds the .deb"
+        required: false
+      base_url:
+        description: "Raspberry Pi OS Lite arm64 .img.xz to start from (a .sha256 must sit next to it); empty = the current official one"
+        required: false
+  workflow_call:
+    inputs:
+      version: { type: string, required: false, default: "" }
+      deb_run_id: { type: string, required: false, default: "" }
+      base_url: { type: string, required: false, default: "" }
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - name: Tools
+        run: |
+          tools/release/retry.sh sudo apt-get update
+          tools/release/retry.sh sudo apt-get install -y -o Acquire::Retries=5 qemu-user-static binfmt-support parted e2fsprogs zerofree dosfstools xz-utils file
+          test -x /usr/bin/qemu-aarch64-static
+      - name: The OnAir arm64 .deb
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          RUN_ID: ${{ inputs.deb_run_id }}
+        run: |
+          set -eu
+          mkdir -p work/deb
+          if [ -n "$RUN_ID" ]; then
+            gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY" -n linux-arm64 -D work/deb
+          else
+            if [ -z "$VERSION" ]; then VERSION=$(gh release view -R "$GITHUB_REPOSITORY" --json tagName -q .tagName); fi
+            VERSION=${VERSION#v}
+            gh release download "v$VERSION" -R "$GITHUB_REPOSITORY" -p "onair_${VERSION}_arm64.deb" -D work/deb
+          fi
+          DEB=$(ls work/deb/onair_*_arm64.deb | head -n1)
+          echo "DEB=$DEB" >> "$GITHUB_ENV"
+          V=$(dpkg-deb -f "$DEB" Version)
+          echo "OVER=$V" >> "$GITHUB_ENV"
+          dpkg-deb -f "$DEB" Architecture | grep -qx arm64
+          ls -l "$DEB"
+      - name: Raspberry Pi OS Lite arm64 (official, checksum verified)
+        env:
+          BASE_URL: ${{ inputs.base_url }}
+        run: |
+          set -eu
+          cd work
+          if [ -z "$BASE_URL" ]; then
+            BASE_URL=$(curl -fsSL --retry 5 --retry-all-errors -o /dev/null -w '%{url_effective}' -L https://downloads.raspberrypi.com/raspios_lite_arm64_latest)
+          fi
+          case "$BASE_URL" in https://downloads.raspberrypi.com/*|https://downloads.raspberrypi.org/*) ;; *) echo "base image must come from downloads.raspberrypi.com"; exit 1 ;; esac
+          echo "base image: $BASE_URL"
+          curl -fsSL --retry 8 --retry-all-errors --retry-delay 20 -o base.img.xz "$BASE_URL"
+          curl -fsSL --retry 5 --retry-all-errors -o base.sha256 "$BASE_URL.sha256"
+          WANT=$(cut -d' ' -f1 base.sha256)
+          echo "$WANT  base.img.xz" | sha256sum -c -
+          echo "BASE_NAME=$(basename "$BASE_URL")" >> "$GITHUB_ENV"
+          ls -l base.img.xz
+      - name: Build the image and test it
+        run: |
+          set -euo pipefail
+          sudo TEST_HOOK="$PWD/tools/package/test_pi_image.sh" tools/package/build_pi_image.sh work/base.img.xz "$DEB" "work/OnAir-${OVER}-raspberrypi-arm64.img" 2>&1 | tee work/build.log
+        shell: bash
+      - name: Compress
+        run: |
+          set -eu
+          cd work
+          sudo chown "$(id -u):$(id -g)" OnAir-*.img
+          xz -T0 -6 -v "OnAir-${OVER}-raspberrypi-arm64.img"
+          sha256sum "OnAir-${OVER}-raspberrypi-arm64.img.xz" > "OnAir-${OVER}-raspberrypi-arm64.img.xz.sha256"
+          ls -l OnAir-*.img.xz
+          { echo "### Raspberry Pi image"; echo '```'; ls -l OnAir-*.img.xz; cat OnAir-*.sha256; echo "base: $BASE_NAME"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: raspberrypi-image
+          path: |
+            work/OnAir-*-raspberrypi-arm64.img.xz
+            work/OnAir-*-raspberrypi-arm64.img.xz.sha256
+          retention-days: 14
+          compression-level: 0
+          if-no-files-found: error

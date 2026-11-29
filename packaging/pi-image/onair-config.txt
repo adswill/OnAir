@@ -1,0 +1,14 @@
+# OnAir settings for this Raspberry Pi. Edit this file on any computer (the SD card shows it as a drive called "bootfs"),
+# put the card back in the Pi and start it. It is read at every start; lines starting with # are ignored. Docs: docs/RASPBERRY-PI.md
+#
+# Name on the network: you reach the page as http://<hostname>.local:<port>/   (letters, digits and - only)
+hostname=onair
+# Port of the web page (default 8073)
+port=8073
+# Password of the web page (8 characters or more). Empty: OnAir makes one at the first start and writes it to
+# onair-password.txt on this drive. A password you change inside the web page is kept; change it here to replace it.
+password=
+# Wi-Fi (leave empty when the Pi is on a network cable). wifi_country is the two-letter code of your country, e.g. GB, US, AE, LT.
+wifi_ssid=
+wifi_password=
+wifi_country=
