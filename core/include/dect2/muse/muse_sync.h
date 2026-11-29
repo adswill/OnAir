@@ -10,6 +10,7 @@
 #include <array>
 #include <cstdint>
 #include <memory>
+#include <utility>
 #include <vector>
 
 namespace dect2::muse {
@@ -27,6 +28,7 @@ struct MuseSyncStats {
     bool locked = false;
     int64_t lockSample = -1;            // input sample index of the first locked line (-1 = never locked)
     uint64_t lines = 0, missed = 0, reanchors = 0, frames = 0, locks = 0;
+    std::vector<std::pair<uint64_t, int>> anchorLog;   // (line number, expected row) of the first anchors that disagreed with the row count
     double periodRatio = 1.0;           // tracked line period divided by the nominal 480 pixel periods
 };
 

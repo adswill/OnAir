@@ -62,7 +62,7 @@ struct MuseSync::Impl {
     // Strongest edge within +-4 pixels of pred. Returns false when none is strong enough.
     bool measure(double pred, double& t, float& d) const {
         double bt = pred; float bd = 0;
-        for (double x = pred - 4 * T; x <= pred + 4 * T; x += 0.5 * T) { const float v = detector(x); if (std::fabs(v) > std::fabs(bd)) { bd = v; bt = x; } }
+        for (double x = pred - 1.5 * T; x <= pred + 1.5 * T; x += 0.25 * T) { const float v = detector(x); if (std::fabs(v) > std::fabs(bd)) { bd = v; bt = x; } }
         if (std::fabs(bd) < kMinD) return false;
         // parabola on |D| for a sub-step estimate, then the ramp zero crossing
         const float a = std::fabs(detector(bt - 0.5 * T)), b = std::fabs(bd), c = std::fabs(detector(bt + 0.5 * T));
@@ -141,7 +141,7 @@ struct MuseSync::Impl {
         const bool strong = ok && std::fabs(d) > kStrongD;
         // frame anchor: the only equal-polarity pair is rows 1 and 2
         if (prevSign != 0 && sign == prevSign && strong && prevStrong) {
-            if (row != 2) { st.reanchors += row >= 0 ? 1 : 0; active = false; pend.row = pend.has ? 1 : -1; }
+            if (row != 2) { st.reanchors += row >= 0 ? 1 : 0; if (st.anchorLog.size() < 8) st.anchorLog.push_back({st.lines, row}); active = false; pend.row = pend.has ? 1 : -1; }
             row = 2;
         } else if (row >= 0) row = (row + 1) % kH;
         if (pend.has) storeLine(pend.ph, ph, pend.row);

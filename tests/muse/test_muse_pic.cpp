@@ -64,6 +64,7 @@ static Result run(const std::vector<float>& rf, const MusePicture& pic) {
     }
     const MuseSyncStats st = s.stats();
     r.locked = st.lockSample >= 0; r.frames = (int)all.size(); r.missed = (unsigned)st.missed; r.reanchors = (unsigned)st.reanchors;
+    for (auto& a : st.anchorLog) std::printf("  anchor mismatch at line %llu (row count said %d)\n", (unsigned long long)a.first, a.second);
     r.ppm = (st.periodRatio - 1.0) * 1e6;
     if (r.locked) r.lockMs = st.lockSample / d.outRate() * 1e3;
     if (!all.empty()) {
