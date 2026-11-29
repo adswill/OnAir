@@ -19,6 +19,7 @@
 #include <ctime>
 #include <map>
 #include <mutex>
+#include <thread>
 
 namespace dect2 {
 
@@ -146,6 +147,126 @@ void closeWs(WsClient& ws) {
     ws.attach(kBadSock);
 }
 
+// The receiver's waterfall: a second WebSocket, /kiwi/<time>/W/F (what the Kiwi's own page opens next to the sound one), "SET zoom=<z> cf=<kHz>" picks the
+// view, lines of one byte per pixel come back (kiwisdr_proto.h has the layout and the bin-to-frequency rule). The newest line is kept; wideSpectrum()
+// of the source cuts the window the engine shows out of it. One try per session start and a pause of 10 to 60 s after a loss; a refusal (busy, password)
+// leaves the spectrum as it was.
+class WfLink {
+public:
+    ~WfLink() { stop(); }
+    void start(const std::string& host, int port, const std::string& pw, double maxHz) {
+        stop();
+        host_ = host; port_ = port; pw_ = pw; maxHz_ = maxHz;
+        run_ = true;
+        th_ = std::thread([this] { loop(); });
+    }
+    void stop() {
+        run_ = false;
+        { std::lock_guard<std::mutex> lk(sockMu_); if (sock_ != kBadSock) sockShutdown(sock_); }
+        if (th_.joinable()) th_.join();
+        std::lock_guard<std::mutex> lk(mu_);
+        have_ = false;
+    }
+    // the window [centre - span/2, centre + span/2) the engine shows; the view follows it
+    void want(double centerHz, double spanHz) { wantCf_ = centerHz; wantSpan_ = spanHz; }
+    bool line(double centerHz, double spanHz, size_t bins, WideLine& out) {
+        std::lock_guard<std::mutex> lk(mu_);
+        if (!have_ || std::chrono::steady_clock::now() - lineAt_ > std::chrono::seconds(5)) return false;
+        if (!kiwi::wfResample(frame_.data(), hdr_, maxHzNow(), hdr_.pixels, centerHz, spanHz, bins, out.db)) return false;
+        out.seq = lines_;
+        return true;
+    }
+    uint64_t lines() { std::lock_guard<std::mutex> lk(mu_); return lines_; }
+
+private:
+    double maxHzNow() const { return maxHzLine_ > 1e6 ? maxHzLine_ : maxHz_; }
+    void loop() {
+        int pause = 10000;
+        while (run_) {
+            const bool held = session();
+            if (!run_ || held) break;   // refused: no second try
+            for (int ms = 0; ms < pause && run_; ms += 100) std::this_thread::sleep_for(std::chrono::milliseconds(100));
+            pause = std::min(pause * 2, 60000);
+        }
+    }
+    // true: the receiver refused (do not retry)
+    bool session() {
+        WsClient ws;
+        std::string err;
+        const sock_t sk = tcpConnect(host_, port_, kConnectMs, err);
+        if (sk == kBadSock) return false;
+        { std::lock_guard<std::mutex> lk(sockMu_); sock_ = sk; }
+        ws.attach(sk);
+        sockRecvTimeout(sk, kKeepaliveMs);
+        bool refused = false;
+        const std::string path = "/kiwi/" + std::to_string((long long)std::time(nullptr)) + "/W/F";
+        std::string e;
+        if (ws.handshake(host_, port_, path, e) && ws.sendText(kiwi::authCmd(pw_)) && ws.sendText("SET ident_user=OnAir") &&
+            ws.sendText(kiwi::wfLevelCmd(-10, -110)) && ws.sendText("SET wf_speed=2") && ws.sendText("SET wf_comp=0")) {
+            sentZoom_ = -1; sentCf_ = 0;
+            auto lastKeep = std::chrono::steady_clock::time_point{};
+            std::vector<unsigned char> m;
+            std::vector<std::pair<std::string, std::string>> kv;
+            while (run_) {
+                const auto now = std::chrono::steady_clock::now();
+                if (now - lastKeep >= std::chrono::milliseconds(kKeepaliveMs)) { if (!ws.sendText("SET keepalive")) break; lastKeep = now; }
+                if (!sendView(ws)) break;
+                const auto kind = ws.readMessage(m, kMaxMessage);
+                if (kind == WsClient::Kind::Timeout) continue;
+                if (kind != WsClient::Kind::Binary) break;
+                if (m.size() >= 3 && memcmp(m.data(), "MSG", 3) == 0) {
+                    if (!kiwi::parseMsg(m.data(), m.size(), kv)) continue;
+                    for (const auto& p : kv) {
+                        std::string text;
+                        if (classify(p.first, p.second, text) != Why::None) refused = true;
+                        if (p.first == "bandwidth") { const double b = atof(p.second.c_str()); if (b > 1e6 && b < 1e9) { std::lock_guard<std::mutex> lk(mu_); maxHzLine_ = b; } }
+                    }
+                    if (refused) break;
+                    continue;
+                }
+                kiwi::Wf w;
+                if (!kiwi::parseWf(m.data(), m.size(), w) || w.pixels < 64 || w.pixels > 8192) continue;
+                std::lock_guard<std::mutex> lk(mu_);
+                hdr_ = w;
+                frame_.assign(m.begin(), m.end());
+                have_ = true;
+                lineAt_ = now;
+                lines_++;
+            }
+        }
+        { std::lock_guard<std::mutex> lk(sockMu_); sock_ = kBadSock; }
+        if (sk != kBadSock) { ws.sendClose(); sockShutdown(sk); sockClose(sk); }
+        return refused;
+    }
+    bool sendView(WsClient& ws) {
+        const double span = wantSpan_, cf = wantCf_;
+        if (span <= 0) return true;
+        double maxHz; { std::lock_guard<std::mutex> lk(mu_); maxHz = maxHzNow(); }
+        const int z = kiwi::wfZoomForSpan(maxHz, span);
+        const double binHz = kiwi::wfBinHz(maxHz, 1024, z);
+        if (z == sentZoom_ && std::fabs(cf - sentCf_) < 8 * binHz) return true;
+        if (!ws.sendText(kiwi::wfViewCmd(z, cf))) return false;
+        sentZoom_ = z; sentCf_ = cf;
+        return true;
+    }
+
+    std::string host_, pw_;
+    int port_ = 0;
+    double maxHz_ = kMaxFreq, maxHzLine_ = 0;
+    std::atomic<bool> run_{false};
+    std::atomic<double> wantCf_{0}, wantSpan_{0};
+    std::thread th_;
+    std::mutex mu_, sockMu_;
+    sock_t sock_ = kBadSock;
+    int sentZoom_ = -1;
+    double sentCf_ = 0;
+    kiwi::Wf hdr_;
+    std::vector<unsigned char> frame_;
+    bool have_ = false;
+    uint64_t lines_ = 0;
+    std::chrono::steady_clock::time_point lineAt_{};
+};
+
 }  // namespace
 
 bool kiwiParseMsgForTest(const unsigned char* p, size_t n, std::vector<std::pair<std::string, std::string>>& kv) { return kiwi::parseMsg(p, n, kv); }
@@ -198,6 +319,7 @@ protected:
         sentDial_ = -1; sentCut_ = -1; sentAgc_ = -1; sentGain_ = -1;
         expectSeq_ = 0; haveSeq_ = false;
         maxHz_ = info.maxHz;
+        wfOn_ = !radioFlag(s, "nowf", false);   // the receiver's own waterfall next to the IQ stream (a second connection, as the Kiwi's page does)
         // set-up commands that need no tuning
         bool ok = ws_.sendText("SET ident_user=OnAir") && ws_.sendText("SET compression=0") && ws_.sendText("SET squelch=0 max=0") && ws_.sendText("SET genattn=0") && ws_.sendText("SET gen=0 mix=-1");
         if (!ok) { closeWs(ws_); err = "KiwiSDR: the connection to " + addr_ + " dropped"; if (established_) schedule(Why::Closed); else openFailure_ = OpenFailure::Final; return false; }
@@ -214,6 +336,7 @@ protected:
         fprintf(stderr, "KiwiSDR: connected to %s%s%s\n", addr_.c_str(), info.version.empty() ? "" : ", version ", info.version.c_str());
         fflush(stderr);
         noteStatus(addr_, [&](KiwiStatus& st) { st.connected = true; st.message.clear(); st.version = info.version; });
+        if (wfOn_) { wf_.want(centerHz_, rate_); wf_.start(host, port, passFor(addr_), maxHz_); }
         lastReason_.clear();
         streamStart_ = now;
         established_ = true;
@@ -231,6 +354,8 @@ protected:
             dial = std::min(std::max(dial, kMinFreq), std::min(maxHz_, kMaxFreq));
         }
         pendShift_ = off;
+        centerHz_ = s.centerHz;
+        if (wfOn_) wf_.want(s.centerHz, rate_);
         int cut = atoi(radioOption(s, "passband", "5000").c_str());
         if (cut < 500 || cut > 6000) cut = 5000;
         const bool agcOn = radioOption(s, "agc", "auto") != "manual";
@@ -247,10 +372,16 @@ protected:
     }
 
     void closeDevice() override {
+        wf_.stop();
         closeWs(ws_);
         noteStatus(addr_, [](KiwiStatus& st) { st.connected = false; });
     }
     bool restartForRate() const override { return false; }
+    bool wideSpectrum(size_t bins, WideLine& out) override {
+        if (!wfOn_ || rate_ <= 0) return false;
+        wf_.want(centerHz_, rate_);
+        return wf_.line(centerHz_, rate_, bins, out);
+    }
     void interrupt() override { if (ws_.sock() != kBadSock) sockShutdown(ws_.sock()); }
 
     void streamLoop() override {
@@ -370,6 +501,9 @@ private:
     std::string addr_;
     WsClient ws_;
     kiwi::Upsampler ups_;
+    WfLink wf_;
+    std::atomic<bool> wfOn_{false};
+    std::atomic<double> centerHz_{0};
     double maxHz_ = kMaxFreq;
     std::atomic<double> pendShift_{0};
     double curShift_ = 0;
@@ -396,6 +530,7 @@ static void setCaps(DeviceInfo& d) {
                                        {"3000", "5000", "5900"}, {"+-3.0 kHz", "+-5.0 kHz", "+-5.9 kHz"}, "5000"));
     d.settings.push_back(choiceSetting("agc", "Gain control", "Automatic gain (the Kiwi's AGC), or the manual gain set by the gain slider (0 to 120 dB in the Kiwi's own scale).",
                                        {"auto", "manual"}, {"AGC", "Manual (gain slider)"}, "auto"));
+    d.settings.push_back(boolSetting("nowf", "No wide waterfall", "By default OnAir also opens the receiver's waterfall connection (what its web page does) and shows that as the spectrum, so you see the band around the frequency, not only the 12 kHz of IQ. Turn on to use the 12 kHz of IQ only (one connection fewer on a busy receiver).", false, true));
     d.settings.push_back(boolSetting("swapiq", "Swap I and Q", "Mirrors the spectrum. Turn on if signals that should be on the upper side of the frequency appear on the lower side."));
 }
 

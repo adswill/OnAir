@@ -136,6 +136,61 @@ inline bool parseWf(const unsigned char* p, size_t n, Wf& o) {
     return true;
 }
 
+// The waterfall's geometry (public Kiwi facts, kiwiclient and the Kiwi's web page; ASSUMED where marked): the receiver's band (0 .. maxHz, "bandwidth" in the
+// MSG messages, 30 MHz) is cut into fftBins << zoom bins (a line has fftBins pixels, 1024 on a Kiwi); a line starts at bin x_bin_server (from the header, so a
+// server that clamps the requested centre is still read right) and bin k is at k * maxHz / (fftBins << zoom). Pixel byte v is the level (v - 255) dBm (ASSUMED
+// from the web page's colour scale; it does not depend on the maxdb / mindb the client set). The zoom flag word is flags << 16 | zoom (kiwiclient reads zoom & 0xffff).
+constexpr double kWfDbOffset = 255.0;
+constexpr int kWfZoomMax = 14;
+inline int wfZoom(const Wf& w) { return (int)(w.flagsZoom & 0xffff); }
+inline double wfSpanHz(double maxHz, int zoom) { return maxHz / std::ldexp(1.0, zoom); }
+inline double wfBinHz(double maxHz, size_t fftBins, int zoom) { return maxHz / ((double)fftBins * std::ldexp(1.0, zoom)); }
+// the zoom whose span still holds spanHz (the largest such zoom), 0 .. zoomMax
+inline int wfZoomForSpan(double maxHz, double spanHz, int zoomMax = kWfZoomMax) {
+    int z = 0;
+    while (z < zoomMax && wfSpanHz(maxHz, z + 1) >= spanHz) z++;
+    return z;
+}
+// "SET zoom=<z> cf=<kHz>": the view of zoom z centred on cfHz (the server clamps it into the band)
+inline std::string wfViewCmd(int zoom, double cfHz) {
+    char b[64];
+    snprintf(b, sizeof b, "SET zoom=%d cf=%.3f", zoom, cfHz / 1000.0);
+    return b;
+}
+inline std::string wfLevelCmd(int maxDb, int minDb) { return "SET maxdb=" + std::to_string(maxDb) + " mindb=" + std::to_string(minDb); }
+// the RF frequency of the lower edge of pixel i of a line
+inline double wfPixelHz(const Wf& w, size_t i, double maxHz, size_t fftBins) {
+    return ((double)w.xBin + (double)i) * wfBinHz(maxHz, fftBins, wfZoom(w));
+}
+// A line (pixels at p + w.pixOff) resampled to `bins` values over [centerHz - spanHz/2, centerHz + spanHz/2) in dB: more source pixels than output bins -> the
+// strongest one (a narrow signal stays visible), fewer -> linear. false when the line does not cover the whole window (a view that was just changed).
+inline bool wfResample(const unsigned char* p, const Wf& w, double maxHz, size_t fftBins, double centerHz, double spanHz, size_t bins, std::vector<float>& out) {
+    if (w.pixels < 2 || bins == 0 || spanHz <= 0) return false;
+    const double binHz = wfBinHz(maxHz, fftBins, wfZoom(w));
+    const double loHz = wfPixelHz(w, 0, maxHz, fftBins), hiHz = loHz + binHz * (double)w.pixels;
+    const double winLo = centerHz - spanHz / 2, winHi = centerHz + spanHz / 2;
+    if (winLo < loHz - 0.5 * binHz || winHi > hiHz + 0.5 * binHz) return false;
+    const unsigned char* px = p + w.pixOff;
+    auto db = [&](double idx) {
+        const double i = std::min(std::max(idx, 0.0), (double)(w.pixels - 1));
+        const size_t a = (size_t)i, b = std::min(a + 1, w.pixels - 1);
+        const double f = i - (double)a;
+        return (float)((double)px[a] * (1 - f) + (double)px[b] * f - kWfDbOffset);
+    };
+    out.resize(bins);
+    const double outHz = spanHz / (double)bins;
+    for (size_t j = 0; j < bins; j++) {
+        const double a = (winLo + outHz * (double)j - loHz) / binHz, b = (winLo + outHz * (double)(j + 1) - loHz) / binHz;   // source pixel range (edges)
+        if (b - a > 1.0) {
+            const size_t i0 = (size_t)std::min(std::max(a, 0.0), (double)(w.pixels - 1)), i1 = (size_t)std::min(std::max(b, 0.0), (double)(w.pixels));
+            unsigned char m = 0;
+            for (size_t i = i0; i < std::max(i1, i0 + 1) && i < w.pixels; i++) m = std::max(m, px[i]);
+            out[j] = (float)((double)m - kWfDbOffset);
+        } else out[j] = db(0.5 * (a + b) - 0.5);   // pixel i covers [i, i+1): its value belongs at i + 0.5
+    }
+    return true;
+}
+
 // ---- commands ------------------------------------------------------------------------------------------------------------------------------
 inline std::string freqKHz(double hz) {
     char b[48];
