@@ -14,6 +14,8 @@
 #include <cmath>
 #include <cstdio>
 #include <functional>
+#include <map>
+#include <memory>
 #include <set>
 #include <string>
 #include <vector>
@@ -153,6 +155,118 @@ static void hopper() {
     CHECK(f.current() == 0, "no retune: the current capture is where the radio is (%zu)", f.current());
 }
 
+// ---------------------------------------------------------------- capture windows over a list (4.8)
+
+static void windows() {
+    // 2.4 Msps, a list spanning 118 - 137 MHz: every channel is covered by some window, none sits on DC, the guard is in
+    std::vector<double> f;
+    for (double x = 118.0e6; x <= 136.99e6; x += 1.3e6) f.push_back(x);
+    f.push_back(126.2e6); f.push_back(132.075e6);   // 121.500 is not listed: the plan adds it
+    const double span = airbandWindowSpanHz(2.4e6);
+    const auto w = planWindows(f, 2.4e6, 118e6, 137e6);
+    CHECK(w.size() >= 2 && w.size() <= 12, "2.4 Msps over 118-137: %zu windows", w.size());
+    std::vector<int> hit(f.size(), 0);
+    bool dcOk = true, widthOk = true, guard = false;
+    for (const auto& x : w) {
+        guard |= x.guard;
+        for (size_t m : x.members) { hit[m]++; widthOk &= std::fabs(f[m] - x.centerHz) <= span / 2 + 1; }
+        for (double q : x.freqs) dcOk &= std::fabs(q - x.centerHz) >= 12500;
+    }
+    int missed = 0;
+    for (int h : hit) missed += h != 1;
+    CHECK(missed == 0, "every channel in exactly one window (%d not)", missed);
+    CHECK(dcOk, "no window centre puts a channel on DC");
+    CHECK(widthOk, "every channel is inside the usable width of its window");
+    CHECK(guard, "121.500 is in a window although it was not listed twice");
+    // everything fits: one window
+    const auto one = planWindows({124.0e6, 124.35e6, 124.9e6}, 2.4e6, 118e6, 137e6, {}, false);
+    CHECK(one.size() == 1 && one[0].members.size() == 3, "one window when it all fits (%zu)", one.size());
+    // a channel exactly on the middle of a window is moved off DC
+    const auto dc = planWindows({124.0e6}, 2.4e6, 118e6, 137e6, {}, false);
+    CHECK(dc.size() == 1 && std::fabs(dc[0].centerHz - 124.0e6) >= 12500, "a lone channel is not on DC (%.0f)", dc.empty() ? 0.0 : dc[0].centerHz - 124.0e6);
+    // the guard joins when it is in range, and makes its window a priority one
+    const auto g = planWindows({130.0e6}, 2.4e6, 118e6, 137e6);
+    bool gp = false;
+    for (const auto& x : g) gp |= x.guard && x.priority;
+    CHECK(g.size() == 2 && gp, "guard added as its own priority window (%zu)", g.size());
+    // a priority channel marks its window
+    const auto pw = planWindows({119.0e6, 135.0e6}, 2.4e6, 118e6, 137e6, {135.0e6}, false);
+    CHECK(pw.size() == 2 && !pw[0].priority && pw[1].priority, "priority window marked");
+    // the hopper cycles every window of the plan, not only the current one (red when only the current one is returned)
+    AirbandHopper h; h.planList(w);
+    CHECK(h.groups() == w.size() && h.needed(), "the hopper holds all %zu windows", w.size());
+    h.locate(h.centerOf(0), 0);
+    std::set<size_t> seen = {0};
+    double t = 0;
+    for (int i = 0; i < 600 && seen.size() < w.size(); i++, t += 0.1) {
+        const int n = h.tick(t, false, h.centerOf(h.current()));
+        if (n >= 0) { seen.insert((size_t)n); h.locate(h.centerOf((size_t)n), t); }
+    }
+    CHECK(seen.size() == w.size(), "every window was visited: %zu of %zu", seen.size(), w.size());
+    // gap windows cover what the listed windows do not
+    const auto gaps = planGapWindows(one, 2.4e6, 118e6, 137e6);
+    CHECK(!gaps.empty() && gaps[0].gap, "gap windows for the rest of the band (%zu)", gaps.size());
+}
+
+
+// A list wider than the capture (2.4 Msps, carriers in three windows of the band): the receiver asks for every window in turn, the test
+// plays the radio (moves the centre where it is asked, generates the band as seen from there) and every carrier must be heard, ending
+// where its transmission ends (a hop never cuts a transmission that is open).
+static void hopOverList() {
+    const double rate = 2.4e6, secs = 90;
+    const double fr[3] = {119.0e6, 126.0e6, 134.0e6};    // far apart: three windows
+    const double burst = 3.0, period = 9.0;
+    std::vector<AirbandChannel> list;
+    for (double f : fr) { AirbandChannel c; c.freqHz = f; list.push_back(c); }
+    // one generator per window centre, all running in step so the signal time is the same wherever the radio is
+    std::map<long long, std::unique_ptr<AirbandGenerator>> gens;
+    auto genFor = [&](double centre) -> AirbandGenerator& {
+        const long long key = std::llround(centre);
+        auto it = gens.find(key);
+        if (it != gens.end()) return *it->second;
+        AirbandGenConfig g; g.rate = rate; g.dialOffsetHz = -airbandTuning().tuneOffsetHz; g.snrDb = 25;
+        for (int i = 0; i < 3; i++) {
+            const double off = fr[i] - (centre - airbandTuning().tuneOffsetHz);
+            if (std::fabs(off) > 0.45 * rate) continue;
+            AirbandGenChannel x; x.offsetHz = off; x.audio = 0; x.mod = 0.8;
+            for (double t = 1.0 + 1.7 * i; t < secs; t += period) x.bursts.push_back({t, burst});
+            g.chans.push_back(x);
+        }
+        return *(gens[key] = std::make_unique<AirbandGenerator>(g));
+    };
+    AirbandReceiver rx;
+    rx.setSilent(true); rx.configure(rate);
+    double centre = 119.5e6;
+    rx.setCenterHz(centre);
+    rx.setAuto(false); rx.setHop(true); rx.setChannels(list);
+    std::vector<cf32> x(8192);
+    uint32_t seen = 0; int moves = 0, cut = 0;
+    std::set<double> centres;
+    int edges[3] = {0, 0, 0};
+    bool prevOpen[3] = {false, false, false};
+    for (double done = 0; done < secs * rate; done += (double)x.size()) {
+        // every generator advances, the one at the radio's centre is what the radio hears
+        for (auto& kv : gens) if (std::llround(centre) != kv.first) kv.second->generate(x.data(), x.size());
+        genFor(centre).generate(x.data(), x.size());
+        rx.feed(x.data(), x.size());
+        AirbandTelemetry q; rx.telemetry(q, 0);
+        bool cur[3] = {false, false, false};
+        for (int c = 0; c < 3 && (size_t)c < q.channels.size(); c++) cur[c] = q.channels[(size_t)c].open;
+        for (int c = 0; c < 3; c++) if (cur[c] && !prevOpen[c]) edges[c]++;
+        if (q.hopSeq != seen && q.hopTargetHz > 0) {
+            seen = q.hopSeq; moves++; centre = q.hopTargetHz; centres.insert(centre); rx.setCenterHz(centre);
+            for (int c = 0; c < 3; c++) if (cur[c] && prevOpen[c]) cut++;   // a channel was open before and after the move: the hop left a transmission
+        }
+        for (int c = 0; c < 3; c++) prevOpen[c] = cur[c];
+    }
+    AirbandTelemetry t; rx.telemetry(t, 0);
+    printf("  hop over a list: %d windows, %d moves, %zu centres, openings %d/%d/%d, %zu logged\n", t.hopGroups, moves, centres.size(), edges[0], edges[1], edges[2], t.activity.size());
+    CHECK(t.hopList && t.hopGroups >= 3, "hopping over a list: %d windows, list flag %d", t.hopGroups, (int)t.hopList);
+    CHECK(moves >= 6 && centres.size() >= 3, "the radio was moved %d times to %zu centres", moves, centres.size());
+    for (int c = 0; c < 3; c++) CHECK(edges[c] >= 2, "carrier %d (%.3f MHz) heard %d times", c, fr[c] / 1e6, edges[c]);
+    CHECK(cut == 0, "%d moves left a transmission that was open", cut);
+}
+
 // ---------------------------------------------------------------- the receiver
 
 static const double kDial = 121.500e6;
@@ -275,6 +389,8 @@ static void receiver() {
 int main() {
     logic();
     hopper();
+    windows();
+    hopOverList();
     receiver();
     return testSummary("airband auto");
 }
