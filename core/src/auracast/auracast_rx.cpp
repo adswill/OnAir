@@ -14,6 +14,7 @@
 #include <cmath>
 #include <cstring>
 #include <deque>
+#include <functional>
 #include <mutex>
 
 namespace dect2 {
@@ -41,6 +42,8 @@ struct AuracastReceiver::Impl {
     std::vector<AuracastBroadcast> table;
     std::vector<SyncAddr> aas;
     uint64_t good = 0;
+    uint64_t telSeq = 0; double telAt = -1; size_t logged = 0;     // telemetry(): the number of the last one built, when, and the broadcasts already logged
+    std::function<void(const std::string&)> logCb;
     double sec = 0;
     int64_t nIn = 0;
     int L = 1, L2 = 1;
@@ -633,5 +636,32 @@ void AuracastReceiver::feed(const cf32* x, size_t n) {
 std::vector<AuracastBroadcast> AuracastReceiver::broadcasts() const { std::lock_guard<std::mutex> lk(p_->mu); return p_->table; }
 uint64_t AuracastReceiver::packetsGood() const { std::lock_guard<std::mutex> lk(p_->mu); return p_->good; }
 int AuracastReceiver::channelsInWindow() const { return (int)p_->chans.size(); }
+bool AuracastReceiver::ready() const { std::lock_guard<std::mutex> lk(p_->mu); return !p_->chans.empty(); }
+void AuracastReceiver::setLogCallback(std::function<void(const std::string&)> cb) { std::lock_guard<std::mutex> lk(p_->mu); p_->logCb = std::move(cb); }
+bool AuracastReceiver::telemetry(AuracastTelemetry& out, uint64_t lastSeq) {
+    std::vector<std::string> lines; std::function<void(const std::string&)> cb;
+    {
+        std::lock_guard<std::mutex> lk(p_->mu);
+        if (p_->telAt < 0 || p_->sec - p_->telAt >= 0.25) { p_->telSeq++; p_->telAt = p_->sec; }
+        if (p_->telSeq == lastSeq) return false;
+        out = AuracastTelemetry();
+        out.seq = p_->telSeq;
+        out.broadcasts = p_->table;
+        out.state = out.broadcasts.empty() ? 0 : 1;
+        out.dataValid = !out.broadcasts.empty();
+        out.blocksOk = p_->good;
+        out.timeSec = p_->sec; out.inputRate = p_->rate;
+        out.channelsListened = (int)p_->chans.size();
+        for (const auto& b : out.broadcasts) out.levelDb = std::max(out.levelDb, b.rssiDbfs);
+        for (; p_->logged < p_->table.size(); p_->logged++) {
+            const auto& b = p_->table[p_->logged];
+            lines.push_back("Auracast: heard " + (b.name.empty() ? b.address : b.name) + (b.encrypted ? " (encrypted)" : ""));
+        }
+        if (p_->table.size() < p_->logged) p_->logged = p_->table.size();   // the table was cleared
+        cb = p_->logCb;
+    }
+    if (cb) for (const auto& l : lines) cb(l);
+    return true;
+}
 
 } // namespace dect2

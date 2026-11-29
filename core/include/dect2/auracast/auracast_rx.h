@@ -21,44 +21,19 @@
 // Written to the engine's contract: configure() once, feed() from the analysis thread (never blocks), the getters from the interface thread.
 #pragma once
 #include "dect2/auracast/auracast.h"
+#include "dect2/auracast/auracast_tel.h"
 #include "dect2/auracast/auracast_isoal.h"
 #include "dect2/common/ring.h"
+#include "dect2/engine/mode_synth.h"
+#include "dect2/engine/mode_tuning.h"
 #include <cstddef>
 #include <cstdint>
+#include <functional>
 #include <memory>
 #include <string>
 #include <vector>
 
 namespace dect2 {
-
-struct AuracastBroadcast {
-    uint8_t advA[6] = {}; int sid = -1;
-    std::string address;                   // "C6:55:44:33:22:11"
-    bool hasId = false; uint32_t broadcastId = 0;
-    std::string name;
-    bool hasPublic = false; bool encrypted = false; bool standardQuality = false, highQuality = false;
-    std::string programInfo, language;
-    bool hasBase = false; auracast::Base base;
-    int codingFormat = 0xFF, samplingHz = 0, octets = 0; double frameMs = 0; int numBis = 0, presentationDelayUs = 0;
-    bool hasSync = false; auracast::SyncInfo sync;
-    bool hasBig = false; bool bigEncrypted = false; std::vector<uint8_t> bigInfo;
-    float rssiDbfs = -200;
-    int channel = -1;                      // RF channel index the announcement was heard on
-    double firstSec = 0, lastSec = 0;
-    int announcements = 0, periodics = 0;  // packets decoded
-    int bigPhy = -1;                       // from the BIGInfo: 0 LE 1M (followed), 1 LE 2M, 2 LE Coded (not followed)
-    bool bigLocked = false;                // the BIS timing is locked and PDUs are being received
-    uint64_t bisPdus = 0, bisSdus = 0, bisLostSdus = 0;
-    uint64_t bisSlotsHeard = 0, bisSlotsOutOfWindow = 0;   // subevents the receiver tried, and those whose channel is outside the capture
-    bool keyKnown = false;                 // encrypted BIG: a Broadcast Code was given and the Group Session Key derived
-    uint64_t bisMicFailures = 0;           // encrypted BIS PDUs whose MIC did not match (wrong Broadcast Code, or damaged)
-    bool audioReceived = false;            // LC3 sound decoded (needs liblc3 installed by the user, auracast_lc3.h)
-    uint64_t audioFrames = 0, audioConcealed = 0;   // LC3 frames decoded, and lost ones concealed
-    std::string audioStatus;               // "audio not received (...)" or what is playing
-    uint64_t controlPdus = 0;              // BIG Control PDUs heard (unencrypted BIGs)
-    uint64_t chMapUpdates = 0;             // BIG_CHANNEL_MAP_IND applied at its instant
-    bool bigTerminated = false; int bigTerminateReason = 0;   // BIG_TERMINATE_IND reached its instant: the BIG is no longer followed (Controller error code)
-};
 
 // One SDU of a BIS (an LC3 frame, or a group of frames, as the BIG carries it)
 struct AuracastSdu {
@@ -89,10 +64,19 @@ public:
     bool takeAudio(int broadcast, int bis, std::vector<float>& out, int& rateHz);
     int audioChannels(int broadcast, int bis) const;       // channels in the PCM of that BIS (0 when it has no audio stream)
     uint64_t packetsGood() const;                          // extended PDUs that passed the CRC
+    // Engine contract (like every mode): telemetry for the interface when a new one is out (about 4 per second of signal), ready() once configured at 8 Msps or more
+    bool ready() const;
+    bool telemetry(AuracastTelemetry& out, uint64_t lastSeq);
+    void setLogCallback(std::function<void(const std::string&)> cb);   // told once about every broadcast heard for the first time
     int channelsInWindow() const;
 private:
     struct Impl;
     std::unique_ptr<Impl> p_;
 };
+
+ModeTuning auracastTuning();
+// Test signal (the announcement and the periodic train of one broadcast, as auracast_gen.h makes them) for a radio centred on 2440 MHz.
+// SynthConfig: snrDb in 1 MHz, cfoHz the carrier error. Needs a sample rate of 8 Msps or more.
+std::unique_ptr<ModeSynth> makeAuracastSynth(const SynthConfig& cfg, double sampleRate);
 
 } // namespace dect2
