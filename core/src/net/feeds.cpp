@@ -482,6 +482,8 @@ void Feeds::gnss(const GnssFix& f) {
     if (!wantGnss() || !f.valid) return;
     std::string rmc = feedfmt::gnssRmc(f), gga = feedfmt::gnssGga(f);
     if (!rmc.empty()) push(kFeedGnss, std::move(rmc));
+    std::string vtg = feedfmt::gnssVtg(f);
+    if (!vtg.empty()) push(kFeedGnss, std::move(vtg));
     if (!gga.empty()) push(kFeedGnss, std::move(gga));
 }
 
