@@ -79,6 +79,16 @@ data class Settings(
     val updateMirrorOn: Boolean = false,
     /** The mirror's address ({url} is replaced by the GitHub address). Only contacted when the user chose the mirror. */
     val updateMirror: String = "https://mirror.on-air.dev/{url}",
+    /** Smartwatch alerts (4.8): watch-list hits as notifications a watch mirrors. Off until the user turns it on. */
+    val watchOn: Boolean = false,
+    /** The watch list, one "kind|text" per line (watch/WatchTerm). */
+    val watchTerms: String = "",
+    /** Which kinds send alerts: bits of WatchKind (31 = all). */
+    val watchKinds: Int = 31,
+    val watchQuietOn: Boolean = false,
+    /** Quiet hours as minutes of the day. */
+    val watchQuietStart: Int = 22 * 60,
+    val watchQuietEnd: Int = 7 * 60,
 ) {
     fun freqFor(modeIndex: Int, def: Double): Double = freqMhz[modeIndex]?.takeIf { it > 0 } ?: def
     fun radioFor(kind: Int): RadioOptions = radio[SourceKind.of(kind)] ?: RadioOptions("")
@@ -133,6 +143,12 @@ class SettingsStore(ctx: Context) {
         val updateSource = intPreferencesKey("updateSource")
         val updateMirrorOn = booleanPreferencesKey("updateMirrorOn")
         val updateMirror = stringPreferencesKey("updateMirror")
+        val watchOn = booleanPreferencesKey("watchOn")
+        val watchTerms = stringPreferencesKey("watchTerms")
+        val watchKinds = intPreferencesKey("watchKinds")
+        val watchQuietOn = booleanPreferencesKey("watchQuietOn")
+        val watchQuietStart = intPreferencesKey("watchQuietStart")
+        val watchQuietEnd = intPreferencesKey("watchQuietEnd")
         fun freq(mode: Int) = stringPreferencesKey("f.$mode")
         fun radio(kind: SourceKind) = stringPreferencesKey("radio.${kind.code}")
     }
@@ -187,6 +203,12 @@ class SettingsStore(ctx: Context) {
             updateSource = p[K.updateSource] ?: d.updateSource,
             updateMirrorOn = p[K.updateMirrorOn] ?: d.updateMirrorOn,
             updateMirror = p[K.updateMirror] ?: d.updateMirror,
+            watchOn = p[K.watchOn] ?: d.watchOn,
+            watchTerms = p[K.watchTerms] ?: d.watchTerms,
+            watchKinds = p[K.watchKinds] ?: d.watchKinds,
+            watchQuietOn = p[K.watchQuietOn] ?: d.watchQuietOn,
+            watchQuietStart = p[K.watchQuietStart] ?: d.watchQuietStart,
+            watchQuietEnd = p[K.watchQuietEnd] ?: d.watchQuietEnd,
         )
     }
 
@@ -236,6 +258,12 @@ class SettingsStore(ctx: Context) {
         put(K.updateSource, s.updateSource, old.updateSource)
         put(K.updateMirrorOn, s.updateMirrorOn, old.updateMirrorOn)
         put(K.updateMirror, s.updateMirror, old.updateMirror)
+        put(K.watchOn, s.watchOn, old.watchOn)
+        put(K.watchTerms, s.watchTerms, old.watchTerms)
+        put(K.watchKinds, s.watchKinds, old.watchKinds)
+        put(K.watchQuietOn, s.watchQuietOn, old.watchQuietOn)
+        put(K.watchQuietStart, s.watchQuietStart, old.watchQuietStart)
+        put(K.watchQuietEnd, s.watchQuietEnd, old.watchQuietEnd)
         p[K.schema] = SCHEMA
         for ((m, f) in s.freqMhz) if (old.freqMhz[m] != f) p[K.freq(m)] = f.toString()
         for ((k, r) in s.radio) if (old.radio[k] != r) p[K.radio(k)] = r.encoded
