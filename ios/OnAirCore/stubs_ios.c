@@ -166,3 +166,7 @@ KEEP long sws_scale(void) { return -1; }
 KEEP long sws_setColorspaceDetails(void) { return -1; }
 KEEP void* av_frame_get_side_data(void* frame, int type) { (void)frame; (void)type; return NULL; }
 KEEP void* av_pix_fmt_desc_get(void) { return NULL; }
+KEEP long libusb_bulk_transfer(void) { return -1; }
+KEEP long libusb_get_configuration(void) { return -1; }
+KEEP long libusb_get_port_numbers(void) { return -1; }
+KEEP long libusb_set_configuration(void) { return -1; }
