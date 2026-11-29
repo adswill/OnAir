@@ -53,6 +53,9 @@ struct ReceiverView: View {
                     radio.tune((dragStart ?? radio.centreHz) - g.translation.width / geo.size.width * radio.spanHz)
                 }.onEnded { _ in dragStart = nil })
             }
+            if !radio.summary.isEmpty {
+                Text(radio.summary).font(.footnote.monospacedDigit()).lineLimit(3).padding(.horizontal)
+            }
             Text("Drag the spectrum to tune").font(.footnote).foregroundStyle(.secondary)
         }
     }

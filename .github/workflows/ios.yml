@@ -61,22 +61,26 @@ jobs:
 
   app:
     name: OnAir app (simulator tests)
+    needs: core
     runs-on: macos-15
-    timeout-minutes: 120
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
-      - name: Tools and headers
+      - name: Tools
+        run: brew install xcodegen
+      - uses: actions/download-artifact@v7
+        with:
+          name: onair-ios-core-simulator-arm64
+          path: ios/build/simulator
+      - name: Library list for the Xcode project (the core is not rebuilt here)
         run: |
-          brew install pkg-config ninja ccache ffmpeg libusb hackrf xcodegen
-          android/tools/stage_host_headers.sh "$RUNNER_TEMP/host-headers"
-          echo "PKG_CONFIG_LIBDIR=$RUNNER_TEMP/host-headers/lib/pkgconfig" >> "$GITHUB_ENV"
-      - name: Build the core for the simulator
-        run: ios/scripts/build_core.sh simulator
+          ls "$PWD"/ios/build/simulator/*.a > ios/build/simulator.filelist
+          cat ios/build/simulator.filelist
       - name: Generate the project
         run: cd ios && xcodegen
       - name: Test on an available iPhone simulator
         run: |
           SIM=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone [0-9A-Za-z ]+ \(' | sed 's/ ($//')
           echo "simulator: $SIM"
-          cd ios && xcodebuild test -project OnAir.xcodeproj -scheme OnAir -destination "platform=iOS Simulator,name=$SIM" CODE_SIGNING_ALLOWED=NO > ../xcodebuild.log 2>&1 || { grep -nE "error:|undefined|Test Case.*failed|\*\* TEST" ../xcodebuild.log | head -60; tail -n 40 ../xcodebuild.log; exit 1; }
+          cd ios && xcodebuild test -project OnAir.xcodeproj -scheme OnAir -destination "platform=iOS Simulator,name=$SIM" CODE_SIGNING_ALLOWED=NO > ../xcodebuild.log 2>&1 || { grep -nE "error:|undefined|Test Case.*failed|\*\* TEST|_[a-z_0-9]+, referenced" ../xcodebuild.log | head -60; tail -n 40 ../xcodebuild.log; exit 1; }
           grep -E "Test Suite|Executed" ../xcodebuild.log | tail -5

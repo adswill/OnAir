@@ -93,7 +93,21 @@ final class RadioModel: ObservableObject {
             if rowsData.count > RadioModel.rows { rowsData.removeFirst() }
             waterfall = Self.render(rowsData)
         }
-        if let j = onair_telemetry_json() { summary = String(cString: j); onair_free(j) }
+        if let j = onair_telemetry_json() {
+            let text = String(cString: j); onair_free(j)
+            summary = Self.statusLine(json: text, mode: mode)
+        }
+    }
+
+    /// One line from the core's telemetry JSON: mode, lock state, signal level, then the mode's summary (the decoded text, e.g. the RDS name).
+    static func statusLine(json: String, mode: ModeKind) -> String {
+        guard let d = json.data(using: .utf8), let o = try? JSONSerialization.jsonObject(with: d) as? [String: Any] else { return mode.rawValue }
+        var parts = [mode.rawValue]
+        if let cards = o["cards"] as? [[String]] {
+            for c in cards where c.count == 2 && (c[0] == "State" || c[0] == "Level" || c[0] == "SNR") { parts.append(c[1]) }
+        }
+        if let sum = o["summary"] as? String, !sum.isEmpty { parts.append(sum) }
+        return parts.joined(separator: " · ")
     }
 
     /// Waterfall: newest row on top, dBFS -110 ... -30 mapped to a blue - yellow - white ramp.
