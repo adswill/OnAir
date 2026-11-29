@@ -61,13 +61,14 @@ bool kindFromText(const std::string& t, TgKind& k, bool& any) {
     if (n == "dmr") { k = TgKind::Dmr; return true; }
     if (n == "tetra") { k = TgKind::Tetra; return true; }
     if (n == "p25") { k = TgKind::P25; return true; }
+    if (n == "nxdn") { k = TgKind::Nxdn; return true; }
     if (n == "any" || n.empty() || n == "all") { any = true; return true; }
     return false;
 }
 
 }  // namespace
 
-const char* tgKindName(TgKind k) { return k == TgKind::Tetra ? "TETRA" : k == TgKind::P25 ? "P25" : "DMR"; }
+const char* tgKindName(TgKind k) { return k == TgKind::Tetra ? "TETRA" : k == TgKind::P25 ? "P25" : k == TgKind::Nxdn ? "NXDN" : "DMR"; }
 
 size_t TgDir::import(const std::string& csvIn, TgKind panelKind, size_t* skipped) {
     size_t added = 0, skip = 0;

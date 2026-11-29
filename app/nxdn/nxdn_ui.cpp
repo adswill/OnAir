@@ -15,6 +15,7 @@
 #include "voice/voice_monitor_ui.h"
 #include "voice/watch_ui.h"
 #include "voice/radioid_ui.h"
+#include "voice/tgdir_ui.h"
 #include "dect2/codec/codec_registry.h"
 #include "../codec/speech_codec_ui.h"
 #include "dect2/nxdn/nxdn_ambe.h"
@@ -44,7 +45,10 @@ std::string clock(int64_t t) {
     return dect2::timefmt::clock(t);
 }
 
-std::string dstOf(const dect2::NxdnCall& c) { return (c.callType == 1 ? "TG " : "") + dect2::nxdnId(c.dst); }
+std::string dstOf(const dect2::NxdnCall& c) {
+    if (c.callType == 1 && c.dst >= 0) return tgdirui::withName(dect2::TgKind::Nxdn, "TG " + std::to_string(c.dst), (uint32_t)c.dst);   // with the directory's name
+    return (c.callType == 1 ? "TG " : "") + dect2::nxdnId(c.dst);
+}
 // the unit id, with the name from the radio ID list when one is loaded
 std::string unitOf(int id) { return radioidui::withName(dect2::RadioIdKind::Nxdn, dect2::nxdnId(id), id > 0 ? (uint32_t)id : 0); }
 const char* kindOf(const dect2::NxdnCall& c) { return c.kind == 1 ? "status" : c.kind == 2 ? "data" : "voice"; }
@@ -210,6 +214,7 @@ void list(App& a) {
 
 void receiver(App& a) {
     radioidui::section(dect2::RadioIdKind::Nxdn);
+    tgdirui::section(dect2::TgKind::Nxdn);
     wideCarriersTable(a, 0);
     if (!live(a)) { ImGui::TextDisabled("%s", a.engine.running() ? "starting" : "stopped"); return; }
     const dect2::NxdnTelemetry& t = a.rx.nxdn;
