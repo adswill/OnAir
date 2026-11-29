@@ -37,7 +37,7 @@ auracast::GenConfig mk(int dropPct) {
     auracast::BigInfo& i = b.info;
     i.numBis = 2; i.nse = 1; i.bn = 1; i.pto = 0; i.irc = 1; i.maxPdu = 100;
     i.isoIntervalUnits = 16;
-    i.subInterval = 800; i.bisSpacing = 800;
+    i.subInterval = 1200; i.bisSpacing = 1200;   // a 100 octet PDU is 880 us on the air
     i.seedAa = 0x78E52493; i.baseCrcInit = 0xA5C3; i.phy = 0;
     i.sduInterval = 20000; i.maxSdu = 100; i.framed = false;
     i.chMap = 1ull << 10 | 1ull << 11;
