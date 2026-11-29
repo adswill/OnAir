@@ -483,6 +483,18 @@ Alternatively, **Save for iridium-toolkit** writes a `.bits` file. Then:
 3. Install the `ir77_ambe_decode` program from osmo-ir77 (<http://git.osmocom.org/osmo-ir77>), as the toolkit's README explains, and
    use its `stats-voc.py` or `voc-cluster.py` to play the voice.
 
+## Auracast (LC3)
+
+Auracast (Bluetooth LE Audio broadcast) carries its sound as LC3. OnAir finds, follows and shows every broadcast without any codec; to hear one you install **liblc3** (the free LC3 library from Google, Apache-2.0). OnAir loads it when it is needed and never ships it. Install the library for your computer, then press **Rescan all** in Help > Voice codecs:
+
+| OS | Install | File OnAir looks for |
+|---|---|---|
+| Linux | `sudo apt install liblc3-1` (Debian and Ubuntu; other distributions call it `liblc3` or `lc3`) | `liblc3.so.1`, `liblc3.so` |
+| macOS | `brew install lc3` or build it from <https://github.com/google/liblc3> with `meson` | `liblc3.1.dylib`, `liblc3.dylib` |
+| Windows | build it from the same source (MSYS2: `meson setup build && ninja -C build`) and put the DLL in the OnAir codecs folder | `lc3.dll`, `liblc3.dll` |
+
+The codecs folders are searched first, then the system. Without the library the mode says "install liblc3 for sound" and keeps showing the broadcast list, metadata and stream statistics. Encrypted broadcasts play only after you type their Broadcast Code.
+
 ## AAC, xHE-AAC and the other FFmpeg codecs
 
 DAB/DAB+ (MP2, AAC), DRM (AAC, xHE-AAC) and the TV modes decode with FFmpeg, which is built into every OnAir download (FFmpeg 8.0).

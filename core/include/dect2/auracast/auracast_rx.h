@@ -15,7 +15,7 @@
 // The BIG is followed from its BIGInfo: every BIS PDU is predicted from the BIG anchor, the BIS access address, channel selection #2 and the
 // subevent layout, demodulated from the window (only channels inside the capture can be heard), CRC-checked and de-duplicated by payload
 // counter (repeated and pre-transmitted copies), and the ISOAL gives back the SDUs (takeSdus). The SDUs are the LC3 frames (or whatever the
-// BIG carries); this core does not decode them, so audioStatus() says so in plain words. Encrypted broadcasts show their metadata only;
+// BIG carries); LC3 frames are decoded when the user has installed liblc3 (takeAudio), else audioStatus() says so in plain words. Encrypted broadcasts show their metadata only;
 // their BIS PDUs are counted, and decrypted only with a Broadcast Code the user typed in (setBroadcastCode).
 //
 // Written to the engine's contract: configure() once, feed() from the analysis thread (never blocks), the getters from the interface thread.
@@ -52,8 +52,12 @@ struct AuracastBroadcast {
     uint64_t bisSlotsHeard = 0, bisSlotsOutOfWindow = 0;   // subevents the receiver tried, and those whose channel is outside the capture
     bool keyKnown = false;                 // encrypted BIG: a Broadcast Code was given and the Group Session Key derived
     uint64_t bisMicFailures = 0;           // encrypted BIS PDUs whose MIC did not match (wrong Broadcast Code, or damaged)
-    bool audioReceived = false;            // always false in this core (the SDUs are not decoded)
-    std::string audioStatus;               // "audio not received (...)"
+    bool audioReceived = false;            // LC3 sound decoded (needs liblc3 installed by the user, auracast_lc3.h)
+    uint64_t audioFrames = 0, audioConcealed = 0;   // LC3 frames decoded, and lost ones concealed
+    std::string audioStatus;               // "audio not received (...)" or what is playing
+    uint64_t controlPdus = 0;              // BIG Control PDUs heard (unencrypted BIGs)
+    uint64_t chMapUpdates = 0;             // BIG_CHANNEL_MAP_IND applied at its instant
+    bool bigTerminated = false; int bigTerminateReason = 0;   // BIG_TERMINATE_IND reached its instant: the BIG is no longer followed (Controller error code)
 };
 
 // One SDU of a BIS (an LC3 frame, or a group of frames, as the BIG carries it)
@@ -80,6 +84,10 @@ public:
     void feed(const cf32* x, size_t n);
     std::vector<AuracastBroadcast> broadcasts() const;     // a copy, newest information
     std::vector<AuracastSdu> takeSdus();                   // the SDUs completed since the last call, oldest first
+    // LC3 sound of one BIS of broadcast number `broadcast` (index into broadcasts()): float PCM, interleaved when the BIS carries more than one channel
+    // (audioChannels), appended to out since the last call. rateHz is the sample rate. false when there is none (no library, not LC3, nothing new).
+    bool takeAudio(int broadcast, int bis, std::vector<float>& out, int& rateHz);
+    int audioChannels(int broadcast, int bis) const;       // channels in the PCM of that BIS (0 when it has no audio stream)
     uint64_t packetsGood() const;                          // extended PDUs that passed the CRC
     int channelsInWindow() const;
 private:

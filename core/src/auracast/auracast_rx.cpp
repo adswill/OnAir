@@ -4,6 +4,7 @@
 #include "dect2/auracast/auracast_rx.h"
 #include "dect2/auracast/auracast_big.h"
 #include "dect2/auracast/auracast_crypto.h"
+#include "dect2/auracast/auracast_lc3.h"
 #include "dect2/ble/ble_proto.h"
 #include "dect2/common/bits.h"
 #include "dect2/common/mathconst.h"
@@ -76,6 +77,45 @@ struct AuracastReceiver::Impl {
     std::vector<Big> bigs;
     std::map<uint32_t, std::array<uint8_t, 16>> codes;   // Broadcast Codes the user typed in, by broadcast ID
     std::vector<AuracastSdu> sdus;
+    // LC3 sound, one stream per (broadcast, BIS)
+    struct AudioStream { auracast::Lc3Stream dec; bool tried = false; bool haveLast = false; uint64_t last = 0; std::vector<float> pcm; int rate = 0, channels = 0; std::string why; };
+    std::map<std::pair<int, int>, AudioStream> streams;
+    // The BASE settings of BIS number bis, or false (not LC3 / no BASE yet)
+    static bool lc3ConfigOf(const AuracastBroadcast& tb, int bis, auracast::Lc3Config& c) {
+        if (!tb.hasBase) return false;
+        for (const auto& sg : tb.base.subgroups)
+            for (size_t k = 0; k < sg.bisIndex.size(); k++) {
+                if (sg.bisIndex[k] != bis) continue;
+                if (sg.codingFormat != 0x06) return false;
+                const uint32_t alloc = k < sg.bisChanAlloc.size() && sg.bisChanAlloc[k] ? sg.bisChanAlloc[k] : sg.chanAlloc;
+                c.samplingHz = sg.samplingHz; c.frameMs = sg.frameMs; c.octets = sg.octets; c.framesPerSdu = std::max(1, sg.framesPerSdu);
+                c.channels = std::max(1, (int)dect2::bits::popcount((uint64_t)alloc));
+                return true;
+            }
+        return false;
+    }
+    void audioSdu(int bc, int bis, uint64_t index, const std::vector<uint8_t>& data) {
+        AuracastBroadcast& tb = table[(size_t)bc];
+        auracast::Lc3Config cfg;
+        if (!lc3ConfigOf(tb, bis, cfg)) return;
+        AudioStream& st = streams[{bc, bis}];
+        if (!st.tried || (st.dec.configured() && !(st.dec.config() == cfg))) {
+            st.tried = true; std::string why;
+            if (st.dec.configure(cfg, why)) { st.rate = cfg.samplingHz; st.channels = cfg.channels; st.why.clear(); }
+            else st.why = why;
+            st.haveLast = false;
+        }
+        if (!st.dec.configured()) return;
+        const int lost = st.haveLast && index > st.last + 1 ? (int)std::min<uint64_t>(index - st.last - 1, 16) : 0;
+        st.haveLast = true; st.last = index;
+        const size_t before = st.pcm.size();
+        if (!st.dec.decodeSdu(data.data(), data.size(), lost, st.pcm)) return;
+        const uint64_t frames = (st.pcm.size() - before) / ((size_t)st.dec.samplesPerFrame() * (size_t)cfg.channels);
+        tb.audioFrames += frames; tb.audioConcealed = st.dec.concealed();
+        if (!tb.audioReceived) { tb.audioReceived = true; refreshStatus(tb); }
+        const size_t cap = (size_t)st.rate * 10 * (size_t)cfg.channels;
+        if (st.pcm.size() > cap) st.pcm.erase(st.pcm.begin(), st.pcm.begin() + (ptrdiff_t)(st.pcm.size() - cap));
+    }
     int64_t holdFrom = INT64_MAX;
 
     Impl() { aas.push_back({ble::kAdvAccess, ble::kAdvCrcInit, -1}); }
@@ -316,7 +356,10 @@ struct AuracastReceiver::Impl {
         const bool enc = b.encrypted || b.bigEncrypted;
         if (enc && !b.keyKnown) b.audioStatus = "audio not received (encrypted broadcast: type its Broadcast Code to listen, metadata only until then)";
         else if (enc && b.bisMicFailures > 0 && b.bisSdus == 0) b.audioStatus = "audio not received (the Broadcast Code does not fit: check it and type it again)";
-        else if (b.bigLocked) b.audioStatus = "audio not received (the audio streams are received; the LC3 decoder is not installed)";
+        else if (b.bigLocked && b.audioReceived) b.audioStatus = "LC3 sound decoded (" + std::to_string(b.samplingHz) + " Hz)";
+        else if (b.bigLocked && b.codingFormat != 0xFF && b.codingFormat != 0x06) b.audioStatus = "audio not received (this broadcast does not use LC3)";
+        else if (b.bigLocked && !auracast::lc3Available()) b.audioStatus = "audio not received (install liblc3 for sound, see the ? help)";
+        else if (b.bigLocked) b.audioStatus = "audio not received (the audio streams are received; waiting for the first sound)";
         else if (b.hasBig && b.bigPhy == 2) b.audioStatus = "audio not received (the audio streams use the long-range radio mode, which is not built in)";
         else if (b.hasBig) b.audioStatus = "audio not received (looking for the broadcast's audio streams)";
         else b.audioStatus = "audio not received (no audio stream information yet)";
@@ -489,6 +532,7 @@ struct AuracastReceiver::Impl {
             for (auracast::IsoSdu& u : out) {
                 AuracastSdu x; x.broadcast = bg.bc; x.bis = (int)i + 1; x.index = u.index; x.counter = u.counter; x.timeOffsetUs = u.timeOffsetUs;
                 x.timeSec = sec; x.data = std::move(u.data);
+                audioSdu(bg.bc, x.bis, u.index, x.data);
                 sdus.push_back(std::move(x)); tb.bisSdus++;
             }
         }
@@ -518,7 +562,19 @@ bool AuracastReceiver::setBroadcastCode(uint32_t id, const std::string& code) {
     }
     return true;
 }
-void AuracastReceiver::clearResults() { std::lock_guard<std::mutex> lk(p_->mu); p_->table.clear(); p_->bigs.clear(); p_->sdus.clear(); p_->aas.resize(1); p_->good = 0; }
+void AuracastReceiver::clearResults() { std::lock_guard<std::mutex> lk(p_->mu); p_->table.clear(); p_->bigs.clear(); p_->sdus.clear(); p_->streams.clear(); p_->aas.resize(1); p_->good = 0; }
+bool AuracastReceiver::takeAudio(int bc, int bis, std::vector<float>& out, int& rateHz) {
+    std::lock_guard<std::mutex> lk(p_->mu);
+    auto it = p_->streams.find({bc, bis});
+    if (it == p_->streams.end() || it->second.pcm.empty()) return false;
+    out.insert(out.end(), it->second.pcm.begin(), it->second.pcm.end()); it->second.pcm.clear(); rateHz = it->second.rate;
+    return true;
+}
+int AuracastReceiver::audioChannels(int bc, int bis) const {
+    std::lock_guard<std::mutex> lk(p_->mu);
+    auto it = p_->streams.find({bc, bis});
+    return it == p_->streams.end() || !it->second.dec.configured() ? 0 : it->second.channels;
+}
 std::vector<AuracastSdu> AuracastReceiver::takeSdus() { std::lock_guard<std::mutex> lk(p_->mu); std::vector<AuracastSdu> v; v.swap(p_->sdus); return v; }
 void AuracastReceiver::feed(const cf32* x, size_t n) {
     if (p_->chans.empty()) return;
