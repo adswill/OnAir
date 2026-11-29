@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   core:
-    name: dect2core
+    name: dect2core (${{ matrix.target }})
     runs-on: macos-15
     timeout-minutes: 120
     strategy:
@@ -32,7 +32,7 @@ jobs:
             rust: aarch64-apple-ios
     steps:
       - uses: actions/checkout@v7
-      - name: Tools and headers (FFmpeg, libusb, HackRF: headers only, as on Android)
+      - name: Tools and headers (FFmpeg, libusb, HackRF, headers only as on Android)
         run: |
           brew install pkg-config ninja ccache ffmpeg libusb hackrf
           android/tools/stage_host_headers.sh "$RUNNER_TEMP/host-headers"
