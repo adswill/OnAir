@@ -12,7 +12,7 @@ namespace dect2 {
 const char* amFindKindName(AmFindKind k) { return k == AmFindKind::Am ? "AM" : k == AmFindKind::Data ? "data" : k == AmFindKind::Ssb ? "SSB" : "carrier"; }
 
 namespace {
-constexpr double kFrameSec = 0.25, kContinuousSec = 90, kForgetSec = 600, kMissSec = 0.6;
+constexpr double kFrameSec = 0.25, kForgetSec = 600, kMissSec = 0.6;
 constexpr double kShadowHz = 3500;
 }
 
@@ -163,7 +163,7 @@ struct AmFinder::Impl {
                     }
                 t->bw = std::max(t->bw * 0.8f, ext[0] + ext[1]); if (t->bw < ext[0] + ext[1]) t->bw = ext[0] + ext[1];
             }
-            t->kind = t->dataHits >= 2 ? AmFindKind::Data : t->mod >= 2 ? AmFindKind::Am : AmFindKind::Carrier;
+            t->kind = t->dataHits >= 2 ? AmFindKind::Data : (t->mod >= 2 && t->snr >= cfg.minAmSnrDb) ? AmFindKind::Am : AmFindKind::Carrier;
         }
         // sideband energy without a line: SSB. 100 Hz cells over the span, runs that no line explains
         {
@@ -199,7 +199,7 @@ struct AmFinder::Impl {
         for (const auto& t : tr) {
             if (t.seen < 3) continue;
             AmFound f; f.rawHz = t.hz; f.kind = t.kind; f.snrDb = t.snr; f.lineDb = t.line; f.bandwidthHz = t.bw; f.active = t.active;
-            f.firstSec = t.first; f.lastSec = t.last; f.activeSec = t.active ? secs - t.onSince : 0; f.continuous = t.active && f.activeSec >= kContinuousSec;
+            f.firstSec = t.first; f.lastSec = t.last; f.activeSec = t.active ? secs - t.onSince : 0; f.continuous = t.active && f.activeSec >= cfg.continuousSec;
             f.hz = t.hz;
             if (cfg.rasterHz > 0 && !t.run) {
                 const double off = rasterKnown ? rasterOff : 0, r = cfg.rasterHz;

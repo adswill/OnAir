@@ -36,6 +36,8 @@ struct AmFindConfig {
     double onDb = 10;            // a line counts above this over the local floor (per bin)
     double rasterHz = 0;         // 0: none known
     double rasterTolHz = 450;
+    double continuousSec = 90;   // on this long: a continuous carrier (not tuned to by auto tune)
+    double minAmSnrDb = 5;       // a line weaker than this (carrier over 3 kHz of noise) is a carrier, not an AM
 };
 
 class AmFinder {
