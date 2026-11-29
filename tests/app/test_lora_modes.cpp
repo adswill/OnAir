@@ -45,7 +45,7 @@ int main() {
     const std::string cm = readFile("CMakeLists.txt");
     CHECK(has(cm, " lorawan lorasat "), "modes missing in CMakeLists.txt");
     const std::string lw = readFile("app/lorawan/lorawan_ui.cpp");
-    for (const char* s : {"Receive only and keyless", "never decrypts", "never checks a MIC", "DevAddr", "FPort", "Gateway downlinks"}) CHECK(has(lw, s), "LoRaWAN panel string missing: %s", s);
+    for (const char* s : {"Receive only", "import your own device keys", "OnAir never", "DevAddr", "FPort", "Gateway downlinks"}) CHECK(has(lw, s), "LoRaWAN panel string missing: %s", s);
     const std::string ls = readFile("app/lorasat/lorasat_ui.cpp");
     for (const char* s : {"unverified", "Doppler", "Presets", "Receive only"}) CHECK(has(ls, s), "LoRa satellite panel string missing: %s", s);
     const std::string passes = readFile("app/panels/passes_ui.cpp");
