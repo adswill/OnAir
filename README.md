@@ -70,7 +70,7 @@ No radio? Open an IQ recording through the *IQ recording file* source (cs8, cu8,
 | Kind | Radios |
 |---|---|
 | **USB radios** | HackRF One / Pro (the reference radio), RTL-SDR, Airspy R2 / Mini / HF+, HydraSDR, SDRplay RSP, BladeRF, LimeSDR, USRP, PlutoSDR, Fobos, RX888, RFNM, DXpatrol, Icom IC-R8600 and more |
-| **Network radios** | rtl_tcp, SpyServer, SDR++ server, SoapyRemote, KiwiSDR, TCI, Hermes Lite 2, Red Pitaya |
+| **Network radios** | rtl_tcp, SpyServer, SDR++ server, SoapyRemote, KiwiSDR, TCI, IQ stream (TCP / UDP), Hermes Lite 2, Red Pitaya |
 | **Other** | Sound cards and Hamlib rigs |
 
 Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md](docs/RADIOS.md) and [DEVICES.md](DEVICES.md). Network radios: [docs/NETWORK_RADIOS.md](docs/NETWORK_RADIOS.md).
