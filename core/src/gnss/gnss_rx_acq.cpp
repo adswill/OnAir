@@ -182,7 +182,8 @@ void GnssReceiver::Impl::runGalAcq(double seconds, double signalNow) {
     if (lean) galAcq.setPlan(gpsAcq.windowCenterHz(), std::min(gpsAcq.windowHalfHz(), 20000.0), galLong ? 3 * kGalMs : kGalMs);
     else galAcq.setPlan(cfoEst, 5000.0, galLong ? 3 * kGalMs : kGalMs);
     // a unit is one FFT of 16384 points here, about five times the GPS one
-    galCredit = std::min(galCredit + seconds * 1000.0 * (double)acqRate.load() / 3.0, 300.0);
+    // with no Galileo satellite tracked and no GPS fix the search has the whole budget the GPS one gets, like the other systems do while nothing is tracked
+    galCredit = std::min(galCredit + seconds * 1000.0 * (double)acqRate.load() / (lean && nGal == 0 ? 1.0 : 3.0), 300.0);
     if (galCredit < 8) return;
     std::vector<GnssAcqHit> hits;
     const int used = galAcq.work(gpsBand, (int)galCredit, [this](int p) { return trackedGal(p); }, hits);
