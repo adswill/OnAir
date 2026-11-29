@@ -4,12 +4,82 @@
 // DGPS beacon screens: the station ID, bit rate, carrier offset, level, message counts, the decoded messages (corrections, reference station position, almanac, text).
 #include "app.h"
 #include "dect2/dgps/dgps_engine.h"
+#include "../adsb/adsb_map.h"
+#include "ui/ui_common.h"
+#include <algorithm>
+#include <cmath>
 #include <cstdio>
 #include <string>
+#include <vector>
 
 namespace {
 
 bool live(const App& a) { return a.rx.standard == 121; }   // family 120, engine standard 122, active standard 121
+
+struct MapState { adsbmap::View map; bool follow = true, loaded = false; int view = 0; std::string msg; } M;
+
+// the beacons known: the reference station of this signal (type 3, its range from the almanac) and the almanac (type 7)
+struct Station { int id; double lat, lon, khz; int rangeKm, bitRate; bool reference; };
+std::vector<Station> stationsOf(const dect2::DgpsTelemetry& t) {
+    std::vector<Station> v;
+    int refRange = 0; double refKhz = 0; int refRate = 0;
+    for (const dect2::DgpsBeacon& b : t.almanac) if (b.stationId == t.stationId) { refRange = b.rangeKm; refKhz = b.frequencyKhz; refRate = b.bitRate; }
+    if (t.hasPosition) v.push_back({t.stationId, t.lat, t.lon, refKhz, refRange, refRate ? refRate : (int)t.bitRate, true});
+    for (const dect2::DgpsBeacon& b : t.almanac) if (!(t.hasPosition && b.stationId == t.stationId)) v.push_back({b.stationId, b.latitude, b.longitude, b.frequencyKhz, b.rangeKm, b.bitRate, false});
+    return v;
+}
+
+bool exportStations(const std::string& path, const std::vector<Station>& v) {
+    FILE* f = fopen(path.c_str(), "w");
+    if (!f) return false;
+    fprintf(f, "station,latitude,longitude,frequency_khz,range_km,bit_rate,reference\n");
+    for (const Station& s : v) fprintf(f, "%d,%.5f,%.5f,%.1f,%d,%d,%d\n", s.id, s.lat, s.lon, s.khz, s.rangeKm, s.bitRate, s.reference ? 1 : 0);
+    fclose(f);
+    return true;
+}
+
+void mapView(App&, const dect2::DgpsTelemetry& t) {
+    const std::vector<Station> st = stationsOf(t);
+    if (!M.loaded) { M.loaded = true; M.map.zoom = 6; }
+    if (ImGui::SmallButton("Save the station list...")) {
+        const std::string p = saveFileDialog("dgps-stations.csv");
+        if (!p.empty()) M.msg = exportStations(p, st) ? "saved" : "could not write the file";
+    }
+    if (!M.msg.empty()) { ImGui::SameLine(); ImGui::TextDisabled("%s", M.msg.c_str()); }
+    const ImVec2 size(ImGui::GetContentRegionAvail().x, std::max(120.f, ImGui::GetContentRegionAvail().y));
+    const ImVec2 p0 = ImGui::GetCursorScreenPos();
+    if (M.follow && t.hasPosition) { M.map.lat = t.lat; M.map.lon = t.lon; }
+    const double lat0 = M.map.lat, lon0 = M.map.lon; const int zoom0 = M.map.zoom;
+    adsbmap::draw(M.map, size);
+    adsbmap::fullCorner(p0, size);
+    if (M.map.lat != lat0 || M.map.lon != lon0 || M.map.zoom != zoom0) M.follow = false;
+    ImDrawList* dl = ImGui::GetWindowDrawList();
+    dl->PushClipRect(p0, ImVec2(p0.x + size.x, p0.y + size.y), true);
+    for (const Station& s : st) {
+        const ImVec2 q = adsbmap::project(s.lat, s.lon);
+        const ImU32 col = s.reference ? IM_COL32(255, 200, 60, 255) : IM_COL32(150, 190, 230, 255);
+        const double km = s.rangeKm > 0 ? s.rangeKm : (s.reference ? 150.0 : 0.0);   // an unannounced range: a typical 150 km for the reference station
+        if (km > 0) {
+            const float rpx = std::fabs(adsbmap::project(s.lat + km / 111.32, s.lon).y - q.y);
+            if (rpx > 2 && rpx < 6000) dl->AddCircle(q, rpx, (col & 0x00FFFFFF) | ((s.reference ? 200u : 90u) << 24), 72, 1.5f * gUi);
+        }
+        dl->AddCircleFilled(q, (s.reference ? 6.f : 4.f) * gUi, col);
+        dl->AddCircle(q, (s.reference ? 6.f : 4.f) * gUi, IM_COL32(0, 0, 0, 200));
+        if (s.reference || adsbmap::labelsAt(M.map.zoom, false)) {
+            char b[64]; if (s.khz > 0) snprintf(b, sizeof b, "%d  %.1f kHz", s.id, s.khz); else snprintf(b, sizeof b, "%d", s.id);
+            const unsigned c = adsbmap::overlayText();
+            dl->AddText(ImVec2(q.x + 9 * gUi, q.y - 7 * gUi), IM_COL32((c >> 16) & 255, (c >> 8) & 255, c & 255, 230), b);
+        }
+    }
+    dl->PopClipRect();
+    ImGui::SetCursorScreenPos(ImVec2(p0.x + 8 * gUi, p0.y + 8 * gUi));
+    mapCornerButtons(M.map, M.follow, "never the position itself");
+    ImGui::SetCursorScreenPos(ImVec2(p0.x + 8 * gUi, p0.y + size.y - ImGui::GetTextLineHeight() - 6 * gUi));
+    if (st.empty()) adsbmap::legend(size.x, "no reference station position yet (message type 3)");
+    else adsbmap::legend(size.x, "%zu stations, ring = range", st.size());
+    ImGui::SetCursorScreenPos(ImVec2(p0.x, p0.y + size.y));
+    ImGui::Dummy(ImVec2(0, 0));
+}
 
 std::string typesText(const dect2::DgpsTelemetry& t) {
     if (t.typesSeen.empty()) return "-";
@@ -27,6 +97,8 @@ void tab(App& a) {
         return;
     }
     const dect2::DgpsTelemetry& t = a.rx.dgps;
+    subNav("dgpsv", M.view, {"Messages", "Map"});
+    if (M.view == 1) { mapView(a, t); return; }
     ImGui::Text("DGPS beacon: MSK at %.0f bit/s, RTCM SC-104 messages", t.dataValid ? t.bitRate : 200.0);
     ImGui::Spacing();
     if (t.dataValid) ImGui::Text("Station ID: %d", t.stationId);
