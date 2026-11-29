@@ -48,6 +48,7 @@ void modeVisibilityLoad(App& a) {
     modevis::Rules r;
     a.modeGroupsOpen = modegroups::migrateList(a.modeGroupsOpen);   // 4.5 group names -> the 4.6 groups that took over their modes (mode_groups.h)
     if (modevis::readFile(filePath(), r)) {   // the file is written at every change, so it is the newer of the two
+        if (modevis::mergeFavs(r, a.modeFavs)) modevis::writeFile(filePath(), r);
         a.modeHidden = modevis::joinList(r.hiddenModes); a.modeHiddenGroups = modevis::joinList(r.hiddenGroups);
         a.modeFavs = modevis::joinList(r.favs); a.modeFavsOnly = r.favsOnly;
     } else if (!a.modeHidden.empty() || !a.modeHiddenGroups.empty() || !a.modeFavs.empty() || a.modeFavsOnly) {   // from settings.conf only (an older version): make the file

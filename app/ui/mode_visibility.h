@@ -169,6 +169,12 @@ inline bool syncFile(const std::string& path, const std::string& hiddenModes, co
     r.hiddenModes = parseList(hiddenModes); r.hiddenGroups = parseList(hiddenGroups); r.favs = parseList(favs); r.favsOnly = favsOnly;
     return writeFile(path, r);
 }
+// upgrade from 4.7 or older: favourites starred in the picker reached only settings.conf, so the file can miss some; keep both (true: the file needs writing)
+inline bool mergeFavs(Rules& file, const std::string& settingsFavs) {
+    const size_t n = file.favs.size();
+    for (const std::string& f : parseList(settingsFavs)) file.favs.insert(f);
+    return file.favs.size() != n;
+}
 inline bool readFile(const std::string& path, Rules& out) {
     std::ifstream f(u8path(path), std::ios::binary);
     if (!f) return false;
