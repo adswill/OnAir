@@ -1,0 +1,86 @@
+# iPhone app core (ios/): builds the C++ core (CMake target dect2core, with DECT2_IOS) as static libraries for the iOS simulator
+# and for a device. Nothing is published: the libraries are workflow artifacts only.
+name: iOS core
+
+on:
+  push:
+    branches: ['feat48-ios']
+    paths: ['.github/workflows/ios.yml', 'CMakeLists.txt', 'cmake/**', 'core/**', 'rust/**', 'ios/**', 'android/native/src/results_json.cpp']
+  workflow_dispatch:
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    name: dect2core (${{ matrix.target }})
+    runs-on: macos-15
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: simulator-arm64
+            sysroot: iphonesimulator
+            rust: aarch64-apple-ios-sim
+          - target: device-arm64
+            sysroot: iphoneos
+            rust: aarch64-apple-ios
+    steps:
+      - uses: actions/checkout@v7
+      - name: Tools and headers (FFmpeg, libusb, HackRF, headers only as on Android)
+        run: |
+          brew install pkg-config ninja ccache ffmpeg libusb hackrf
+          android/tools/stage_host_headers.sh "$RUNNER_TEMP/host-headers"
+          echo "PKG_CONFIG_LIBDIR=$RUNNER_TEMP/host-headers/lib/pkgconfig" >> "$GITHUB_ENV"
+      - name: Rust target
+        run: rustup target add ${{ matrix.rust }}
+      - name: Configure
+        run: |
+          cmake -S . -B build-ios -G Ninja -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_SYSROOT=${{ matrix.sysroot }} -DCMAKE_OSX_ARCHITECTURES=arm64 \
+            -DCMAKE_OSX_DEPLOYMENT_TARGET=16.0 -DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY \
+            -DDECT2_BUILD_APP=OFF -DDECT2_BUILD_TESTS=OFF -DDECT2_WITH_SOAPY=OFF -DDECT2_HAVE_HAMLIB=OFF -DDECT2_WITH_RFNM=OFF
+      - name: Build dect2core
+        run: |
+          cmake --build build-ios --target dect2core -j "$(sysctl -n hw.ncpu)" > build-ios.log 2>&1 || { grep -nE "error|undefined" build-ios.log | head -60; tail -n 30 build-ios.log; exit 1; }
+      - name: Collect the static libraries
+        run: |
+          mkdir -p out/${{ matrix.target }}
+          find build-ios -name '*.a' -exec cp {} out/${{ matrix.target }}/ \;
+          ls -la out/${{ matrix.target }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: onair-ios-core-${{ matrix.target }}
+          path: out/${{ matrix.target }}
+          retention-days: 7
+
+  app:
+    name: OnAir app (simulator tests)
+    needs: core
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - name: Tools
+        run: brew install xcodegen
+      - uses: actions/download-artifact@v7
+        with:
+          name: onair-ios-core-simulator-arm64
+          path: ios/build/simulator
+      - name: Library list for the Xcode project (the core is not rebuilt here)
+        run: |
+          ls "$PWD"/ios/build/simulator/*.a > ios/build/simulator.filelist
+          cat ios/build/simulator.filelist
+      - name: Generate the project
+        run: cd ios && xcodegen
+      - name: Test on an available iPhone simulator
+        run: |
+          SIM=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone [0-9A-Za-z ]+ \(' | sed 's/ ($//')
+          echo "simulator: $SIM"
+          cd ios && xcodebuild test -project OnAir.xcodeproj -scheme OnAir -destination "platform=iOS Simulator,name=$SIM" CODE_SIGNING_ALLOWED=NO > ../xcodebuild.log 2>&1 || { grep -nE "error:|undefined|Test Case.*failed|\*\* TEST|_[a-z_0-9]+, referenced" ../xcodebuild.log | head -60; tail -n 40 ../xcodebuild.log; exit 1; }
+          grep -E "Test Suite|Executed" ../xcodebuild.log | tail -5
