@@ -1341,6 +1341,7 @@ bool modeListed(const App& a, const ModeDef& m, const char* query = nullptr);   
 bool modeHiddenNow(const App& a, const ModeDef& m);                           // hidden by the user (a search still finds it: tag it "hidden")
 bool modeGroupListed(const App& a, int group, const char* query = nullptr);   // at least one mode of the group is listed
 void modeVisibilityWindow(App& a);
+void modeVisibilitySync(const App& a);                 // write the lists to modes-shown.txt after changing them outside the window
 void modeVisibilityLoad(App& a);                       // at start, after loadPrefs: modes-shown.txt (the data folder) wins over settings.conf
 std::string modeVisibilityText(const App& a);          // the rules as text, kept inside a workspace
 void modeVisibilityApplyText(App& a, const std::string& text);   // and put back (saved at once)
