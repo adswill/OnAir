@@ -75,7 +75,7 @@ double snapRollOff(double a) {
 // roll-offs give a weak one).
 constexpr int kCyclicN = 1 << 18;
 constexpr size_t kRawKeep = (size_t)1 << 21;   // input kept while searching: a narrow carrier is measured on a second of it (cyclicRateNarrow)
-double cyclicRate(const std::vector<cf32>& x, double fs, double centre, double rs0, int kCyclicN = dect2::kCyclicN, float minRatio = 12.f) {
+double cyclicRate(const std::vector<cf32>& x, double fs, double centre, double rs0, int kCyclicN = dect2::kCyclicN, float minRatio = 12.f, double loF = 0.6) {
     if (x.size() < (size_t)kCyclicN) return 0;
     std::vector<cf32> v(x.end() - kCyclicN, x.end());
     Fft fft(kCyclicN);
@@ -96,7 +96,7 @@ double cyclicRate(const std::vector<cf32>& x, double fs, double centre, double r
     fft.forward(v.data());
     // A rate above fs / 2 shows as its alias fs - rate: the squared envelope is real, so bin N - k holds the same as bin k, and the bins up to N
     // stand for the rates up to fs. A rate and its alias look the same; of the two the one nearer rs0 is taken.
-    const int k0 = std::max(2, (int)std::floor(0.6 * rs0 * kCyclicN / fs)), k1 = std::min(kCyclicN - 2, (int)std::ceil(1.25 * rs0 * kCyclicN / fs));
+    const int k0 = std::max(2, (int)std::floor(loF * rs0 * kCyclicN / fs)), k1 = std::min(kCyclicN - 2, (int)std::ceil(1.25 * rs0 * kCyclicN / fs));
     if (k1 <= k0 + 8) return 0;
     const double kr = rs0 * kCyclicN / fs;
     std::vector<float> mag((size_t)(k1 - k0 + 1));
@@ -369,7 +369,10 @@ struct DvbsReceiver::Impl {
         const bool carrier = specRes.valid && specRes.zscore >= 8.f && specRes.fitRms < 2.5f;
         double rs = manual > 0 ? manual : specRes.rateHz;
         if (manual <= 0 && carrier) {
-            const double rc = cyclicRate(raw, fs, specRes.centerHz, rs);
+            double rc = cyclicRate(raw, fs, specRes.centerHz, rs);
+            // No line within 0.6 to 1.25 times the width: the width may be too large (a carrier near the edge of a wide input, its far skirt
+            // bent by the radio's filter, measured 3.57 Msym/s for 2). A strong line further down is looked for, and only a clear one is taken.
+            if (rc <= 0) rc = cyclicRate(raw, fs, specRes.centerHz, rs, kCyclicN, 20.f, 0.4);
             if (rc > 0) {
                 if (std::fabs(rc / rs - 1) > 0.01) logf("symbol rate %.3f Msym/s from the spectrum's width, %.4f from its cyclic line", rs / 1e6, rc / 1e6);
                 rs = rc;
