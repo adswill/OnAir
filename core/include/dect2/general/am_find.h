@@ -71,7 +71,7 @@ public:
     double step(double nowSec, const std::vector<AmFound>& s, double curHz);
     double target() const { return cur_; }
 private:
-    bool near(double a, double b) const;
+    bool within(double a, double b) const;
     bool locked(double hz) const;
     double cur_ = 0, lastActive_ = -1e9;
 };

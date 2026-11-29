@@ -237,23 +237,23 @@ double AmFinder::binHz() const { return p_->bin; }
 
 // ---------------------------------------------------------------- auto tune
 
-bool AmAutoTune::near(double a, double b) const { return std::fabs(a - b) <= cfg.matchHz; }
-bool AmAutoTune::locked(double hz) const { for (double l : cfg.lockoutHz) if (near(l, hz)) return true; return false; }
+bool AmAutoTune::within(double a, double b) const { return std::fabs(a - b) <= cfg.matchHz; }
+bool AmAutoTune::locked(double hz) const { for (double l : cfg.lockoutHz) if (within(l, hz)) return true; return false; }
 
 double AmAutoTune::step(double now, const std::vector<AmFound>& s, double curHz) {
     const AmFound* curSig = nullptr;
-    for (const auto& f : s) if (f.kind == AmFindKind::Am && curHz > 0 && near(f.hz, curHz)) curSig = &f;
+    for (const auto& f : s) if (f.kind == AmFindKind::Am && curHz > 0 && within(f.hz, curHz)) curSig = &f;
     if (curSig && curSig->active) lastActive_ = now;
     const bool holding = curHz > 0 && (curSig && curSig->active ? true : now - lastActive_ < cfg.hangSec);
     const AmFound* best = nullptr; bool bestPrio = false;
     for (const auto& f : s) {
         if (f.kind != AmFindKind::Am || !f.active || f.continuous || f.snrDb < cfg.minSnrDb || locked(f.hz)) continue;
-        bool prio = false; for (double p : cfg.priorityHz) if (near(p, f.hz)) prio = true;
+        bool prio = false; for (double p : cfg.priorityHz) if (within(p, f.hz)) prio = true;
         if (!best || (prio && !bestPrio) || (prio == bestPrio && f.snrDb > best->snrDb)) { best = &f; bestPrio = prio; }
     }
     if (!best) return 0;
-    if (curHz > 0 && near(best->hz, curHz)) return 0;
-    if (holding && !(bestPrio && !(curSig && [&] { for (double p : cfg.priorityHz) if (near(p, curSig->hz)) return true; return false; }()))) return 0;
+    if (curHz > 0 && within(best->hz, curHz)) return 0;
+    if (holding && !(bestPrio && !(curSig && [&] { for (double p : cfg.priorityHz) if (within(p, curSig->hz)) return true; return false; }()))) return 0;
     cur_ = best->hz; lastActive_ = now;
     return best->hz;
 }
