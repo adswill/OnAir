@@ -87,11 +87,12 @@ Ctx* makeClientCtx(std::string& err, bool insecure) {
     if (!roots) { err = "TLS: no trusted certificate authorities found on this computer (set SSL_CERT_FILE to a CA bundle .pem file)"; SSL_CTX_free(c); return nullptr; }
     return new Ctx{c};
 }
-Conn* connect(Ctx* c, sock_t s, const std::string& host, std::string& err) {
+Conn* connect(Ctx* c, sock_t s, const std::string& host, std::string& err, bool alpnH2) {
     SSL* ssl = SSL_new(c->c);
     if (!ssl) { err = sslErr(); return nullptr; }
     SSL_set_fd(ssl, (int)s);
     SSL_set_tlsext_host_name(ssl, host.c_str());
+    if (alpnH2) { static const unsigned char h2[] = {2, 'h', '2'}; SSL_set_alpn_protos(ssl, h2, sizeof h2); }
     if (SSL_CTX_get_verify_mode(c->c) != SSL_VERIFY_NONE) SSL_set1_host(ssl, host.c_str());
     if (SSL_connect(ssl) != 1) { { long vr = SSL_get_verify_result(ssl); err = vr != X509_V_OK ? std::string("certificate problem: ") + X509_verify_cert_error_string(vr) : "TLS handshake failed: " + sslErr(); } SSL_free(ssl); return nullptr; }
     return new Conn{ssl};
@@ -108,7 +109,7 @@ Ctx* makeCtx(const std::string&, const std::string&, std::string& err) { err = "
 void freeCtx(Ctx*) {}
 Conn* accept(Ctx*, sock_t, std::string& err) { err = "no TLS"; return nullptr; }
 Ctx* makeClientCtx(std::string& err, bool) { err = "this build has no TLS support (built without OpenSSL)"; return nullptr; }
-Conn* connect(Ctx*, sock_t, const std::string&, std::string& err) { err = "no TLS"; return nullptr; }
+Conn* connect(Ctx*, sock_t, const std::string&, std::string& err, bool) { err = "no TLS"; return nullptr; }
 long read(Conn*, void*, size_t) { return -1; }
 long write(Conn*, const void*, size_t) { return -1; }
 bool pending(Conn*) { return false; }
