@@ -9,6 +9,7 @@
 #include "dect2/cats/cats_rx.h"
 #include "dect2/cats/cats_tel.h"
 #include "../adsb/adsb_map.h"
+#include "ui/kit/theme_tokens.h"
 #include "ui/ui_common.h"
 #include <algorithm>
 #include <cmath>
@@ -86,7 +87,7 @@ void trackView(App& a) {
     if (S.map.lat != lat0 || S.map.lon != lon0 || S.map.zoom != zoom0) S.follow = false;
     ImDrawList* dl = ImGui::GetWindowDrawList();
     dl->PushClipRect(p0, ImVec2(p0.x + size.x, p0.y + size.y), true);
-    const ImU32 col = IM_COL32(255, 160, 70, 255);
+    const ImU32 col = kit::u32(kit::tokens().warn);
     ImVec2 prev(0, 0);
     for (size_t i = 0; i < pts.size(); i++) {
         const ImVec2 q = adsbmap::project(pts[i]->lat, pts[i]->lon);
@@ -94,10 +95,10 @@ void trackView(App& a) {
         const bool last = i + 1 == pts.size();
         dl->AddCircleFilled(q, (last ? 5.f : 2.5f) * gUi, col);
         if (last) {
-            dl->AddCircle(q, 5.f * gUi, IM_COL32(0, 0, 0, 200));
+            dl->AddCircle(q, 5.f * gUi, adsbmap::tint(adsbmap::panelColour(), 200));
             const unsigned t = adsbmap::overlayText();
             char b[96]; snprintf(b, sizeof b, "%s-%d  %.0f m", pts[i]->callsign.c_str(), pts[i]->ssid, pts[i]->altM);
-            dl->AddText(ImVec2(q.x + 9 * gUi, q.y - 7 * gUi), IM_COL32((t >> 16) & 255, (t >> 8) & 255, t & 255, 230), b);
+            dl->AddText(ImVec2(q.x + 9 * gUi, q.y - 7 * gUi), adsbmap::tint(t, 230), b);
         }
         prev = q;
     }
@@ -121,8 +122,8 @@ void altitudeView(App& a) {
     const ImVec2 p0 = ImGui::GetItemRectMin(), p1 = ImGui::GetItemRectMax();
     ImDrawList* dl = ImGui::GetWindowDrawList();
     const unsigned bg = adsbmap::panelColour(), tx = adsbmap::overlayText();
-    const ImU32 txt = IM_COL32((tx >> 16) & 255, (tx >> 8) & 255, tx & 255, 220);
-    dl->AddRectFilled(p0, p1, IM_COL32((bg >> 16) & 255, (bg >> 8) & 255, bg & 255, 255));
+    const ImU32 txt = adsbmap::tint(tx, 220);
+    dl->AddRectFilled(p0, p1, adsbmap::tint(bg, 255));
     if (pts.size() < 2) { dl->AddText(ImVec2(p0.x + 10 * gUi, p0.y + 10 * gUi), txt, tr("needs two packets with a position")); return; }
     double aMax = 100, t0 = (double)pts.front()->utc, t1 = (double)pts.back()->utc;
     for (const auto* p : pts) aMax = std::max(aMax, p->altM);
@@ -131,13 +132,13 @@ void altitudeView(App& a) {
     const float l = p0.x + 52 * gUi, r = p1.x - 12 * gUi, t = p0.y + 12 * gUi, b = p1.y - 24 * gUi;
     for (int i = 0; i <= 4; i++) {
         const float y = b - (b - t) * i / 4.f; char lb[24]; snprintf(lb, sizeof lb, "%.0f m", aMax * i / 4);
-        dl->AddLine(ImVec2(l, y), ImVec2(r, y), IM_COL32(128, 128, 128, 60));
+        dl->AddLine(ImVec2(l, y), ImVec2(r, y), adsbmap::tint(tx, 50));
         dl->AddText(ImVec2(p0.x + 4 * gUi, y - 7 * gUi), txt, lb);
     }
     dl->AddText(ImVec2(l, b + 4 * gUi), txt, dect2::timefmt::clock((int64_t)t0).c_str());
     const std::string te = dect2::timefmt::clock((int64_t)t1);
     dl->AddText(ImVec2(r - ImGui::CalcTextSize(te.c_str()).x, b + 4 * gUi), txt, te.c_str());
-    const ImU32 col = IM_COL32(255, 160, 70, 255);
+    const ImU32 col = kit::u32(kit::tokens().warn);
     ImVec2 prev(0, 0);
     for (size_t i = 0; i < pts.size(); i++) {
         const ImVec2 q(l + (float)((pts[i]->utc - t0) / (t1 - t0)) * (r - l), b - (float)(pts[i]->altM / aMax) * (b - t));

@@ -12,6 +12,7 @@
 #include "dect2/fusion/fusion_rx.h"
 #include "dect2/common/time_fmt.h"
 #include "../adsb/adsb_map.h"
+#include "ui/kit/theme_tokens.h"
 #include "ui/ui_common.h"
 #include <algorithm>
 #include <cmath>
@@ -102,11 +103,11 @@ void mapView(App& a) {
     dl->PushClipRect(p0, ImVec2(p0.x + size.x, p0.y + size.y), true);
     for (const Pt& p : pts) {
         const ImVec2 q = adsbmap::project(p.lat, p.lon);
-        dl->AddCircleFilled(q, 5.f * gUi, IM_COL32(110, 210, 230, 255));
-        dl->AddCircle(q, 5.f * gUi, IM_COL32(0, 0, 0, 200));
+        dl->AddCircleFilled(q, 5.f * gUi, kit::u32(kit::tokens().accent));
+        dl->AddCircle(q, 5.f * gUi, adsbmap::tint(adsbmap::panelColour(), 200));
         if (adsbmap::labelsAt(S.map.zoom, false)) {
             const unsigned c = adsbmap::overlayText();
-            dl->AddText(ImVec2(q.x + 9 * gUi, q.y - 7 * gUi), IM_COL32((c >> 16) & 255, (c >> 8) & 255, c & 255, 230), p.call.c_str());
+            dl->AddText(ImVec2(q.x + 9 * gUi, q.y - 7 * gUi), adsbmap::tint(c, 230), p.call.c_str());
         }
     }
     dl->PopClipRect();

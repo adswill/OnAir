@@ -5,6 +5,7 @@
 #include "app.h"
 #include "dect2/dgps/dgps_engine.h"
 #include "../adsb/adsb_map.h"
+#include "ui/kit/theme_tokens.h"
 #include "ui/ui_common.h"
 #include <algorithm>
 #include <cmath>
@@ -57,18 +58,18 @@ void mapView(App&, const dect2::DgpsTelemetry& t) {
     dl->PushClipRect(p0, ImVec2(p0.x + size.x, p0.y + size.y), true);
     for (const Station& s : st) {
         const ImVec2 q = adsbmap::project(s.lat, s.lon);
-        const ImU32 col = s.reference ? IM_COL32(255, 200, 60, 255) : IM_COL32(150, 190, 230, 255);
+        const ImU32 col = s.reference ? kit::u32(kit::tokens().warn) : kit::u32(kit::tokens().textDim);
         const double km = s.rangeKm > 0 ? s.rangeKm : (s.reference ? 150.0 : 0.0);   // an unannounced range: a typical 150 km for the reference station
         if (km > 0) {
             const float rpx = std::fabs(adsbmap::project(s.lat + km / 111.32, s.lon).y - q.y);
             if (rpx > 2 && rpx < 6000) dl->AddCircle(q, rpx, (col & 0x00FFFFFF) | ((s.reference ? 200u : 90u) << 24), 72, 1.5f * gUi);
         }
         dl->AddCircleFilled(q, (s.reference ? 6.f : 4.f) * gUi, col);
-        dl->AddCircle(q, (s.reference ? 6.f : 4.f) * gUi, IM_COL32(0, 0, 0, 200));
+        dl->AddCircle(q, (s.reference ? 6.f : 4.f) * gUi, adsbmap::tint(adsbmap::panelColour(), 200));
         if (s.reference || adsbmap::labelsAt(M.map.zoom, false)) {
             char b[64]; if (s.khz > 0) snprintf(b, sizeof b, "%d  %.1f kHz", s.id, s.khz); else snprintf(b, sizeof b, "%d", s.id);
             const unsigned c = adsbmap::overlayText();
-            dl->AddText(ImVec2(q.x + 9 * gUi, q.y - 7 * gUi), IM_COL32((c >> 16) & 255, (c >> 8) & 255, c & 255, 230), b);
+            dl->AddText(ImVec2(q.x + 9 * gUi, q.y - 7 * gUi), adsbmap::tint(c, 230), b);
         }
     }
     dl->PopClipRect();

@@ -6,6 +6,7 @@
 #include "../app.h"
 #include "../adsb/adsb_map.h"
 #include "wx_overlay.h"
+#include "ui/kit/theme_tokens.h"
 #include "dect2/geo/maidenhead.h"
 #include <algorithm>
 #include <cmath>
@@ -54,7 +55,7 @@ ImU32 layerColour(int l, int alpha = 255) {
 // 2r around q; `col` fills it, the map's panel colour outlines the details. The overlay character (0-9, A-Z) is drawn on top.
 void drawAprsIcon(ImDrawList* dl, ImVec2 q, int icon, float r, ImU32 col, char overlay) {
     const unsigned pc = adsbmap::panelColour();
-    const ImU32 ink = IM_COL32((pc >> 16) & 255, (pc >> 8) & 255, pc & 255, 255);
+    const ImU32 ink = adsbmap::tint(pc, 255);
     const float th = std::max(1.f, r * 0.16f);
     auto P = [&](float x, float y) { return ImVec2(q.x + x * r, q.y + y * r); };
     auto fillR = [&](float x0, float y0, float x1, float y1, ImU32 c) { dl->AddRectFilled(P(x0, y0), P(x1, y1), c, r * 0.12f); };
@@ -102,7 +103,7 @@ void drawAprsIcon(ImDrawList* dl, ImVec2 q, int icon, float r, ImU32 col, char o
     if (overlay) { const char t[2] = {overlay, 0}; const ImVec2 ts = ImGui::CalcTextSize(t); const float k = r * 1.2f / std::max(1.f, ts.y);
         ImFont* f = ImGui::GetFont(); const float fs = ImGui::GetFontSize() * k;
         const ImVec2 tp(q.x - ts.x * k * 0.5f, q.y - fs * 0.5f);
-        dl->AddText(f, fs, ImVec2(tp.x + 1, tp.y + 1), ink, t); dl->AddText(f, fs, tp, IM_COL32(255, 255, 255, 255), t); }
+        dl->AddText(f, fs, ImVec2(tp.x + 1, tp.y + 1), ink, t); dl->AddText(f, fs, tp, kit::u32(kit::tokens().text), t); }
 }
 
 // the results of every receiver, once a second (they stay after the mode stops: the telemetry of a receiver that is not running is its kept list)
