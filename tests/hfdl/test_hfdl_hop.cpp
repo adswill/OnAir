@@ -115,6 +115,13 @@ int main() {
         CHECK(!h.status().empty());
         h.reset(); o.nowSec = 0; o.band = 99; CHECK(h.update(o) == 99 ? false : true);   // an out of range band index must not crash
     }
+    // 8: #685: the band choice runs with Whole span on (the default); only "stay", a non-HFDL mode or a second receiver drawing stop it
+    CHECK(hfdlHopRuns(1, true, false, true));
+    CHECK(hfdlHopRuns(2, true, false, true));
+    CHECK(hfdlHopRuns(2, true, false, false));
+    CHECK(!hfdlHopRuns(0, true, false, true));
+    CHECK(!hfdlHopRuns(1, false, false, true));
+    CHECK(!hfdlHopRuns(1, true, true, true));
     printf(fails ? "hfdl_hop: %d FAILED\n" : "hfdl_hop: all ok\n", fails);
     return fails ? 1 : 0;
 }

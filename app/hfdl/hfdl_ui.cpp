@@ -174,7 +174,7 @@ void feedRange(const dect2::HfdlTelemetry& t) {
 void resetHop() { S.hopper.reset(); S.busiest.reset(); }
 
 void hopTick(App& a) {
-    if (S.hopMode == 0 || !live(a) || a.second.drawing || a.wideDecode) { if (S.hopWasOn) { resetHop(); S.hopWasOn = false; } return; }
+    if (!dect2::hfdlHopRuns(S.hopMode, live(a), a.second.drawing, a.wideDecode)) { if (S.hopWasOn) { resetHop(); S.hopWasOn = false; } return; }
     static double lastT = -10;
     const double now = ImGui::GetTime();
     if (now - lastT < 1.0) return;
@@ -753,7 +753,7 @@ void tuner(App& a, bool&) {
         ImGui::SetNextItemWidth(std::min(200 * gUi, ImGui::GetContentRegionAvail().x));
         if (ImGui::Combo("##hfhop", &S.hopMode, kHop, 3)) { plat::prefs().setI("hfdlHopMode", S.hopMode); resetHop(); }
         if (ImGui::IsItemHovered())
-            ImGui::SetTooltip("How OnAir chooses the HFDL band (it retunes the radio by itself in the two automatic choices; off while Whole span is on):\n"
+            ImGui::SetTooltip("How OnAir chooses the HFDL band (it retunes the radio by itself in the two automatic choices, also with Whole span on):\n"
                               "Stay on this band: never retunes.\n"
                               "Find a working band: leaves a silent band and stays on the first band where it decodes something, even if another band is busier.\n"
                               "Busiest band: listens to each band for about a minute and a quarter, scores it (messages per minute, aircraft and ground stations heard,\n"
