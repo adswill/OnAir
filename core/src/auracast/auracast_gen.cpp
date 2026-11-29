@@ -4,6 +4,7 @@
 #include "dect2/auracast/auracast_gen.h"
 #include "dect2/auracast/auracast_big.h"
 #include "dect2/auracast/auracast_isoal.h"
+#include "dect2/auracast/auracast_crypto.h"
 #include "dect2/ble/ble_proto.h"
 #include "dect2/dsp/gen_util.h"
 #include "dect2/common/mathconst.h"
@@ -153,6 +154,8 @@ void bigEvents(std::vector<cf32>& out, const GenConfig& c, const std::function<v
     const BigInfo& b = c.big.info;
     std::vector<int> chans;
     const double sc = clockScale(c);
+    uint8_t gsk[16] = {};
+    if (b.encrypted) { uint8_t code[16]; broadcastCodeOctets(c.big.broadcastCode, code); groupSessionKey(code, b.gskd, gsk); }
     for (uint64_t e = c.big.firstEvent;; e++) {
         const double ta = anchorSec(c, e);
         if (ta > c.seconds - 0.012) break;
@@ -164,8 +167,9 @@ void bigEvents(std::vector<cf32>& out, const GenConfig& c, const std::function<v
                 const int g = (s - 1) / b.bn, j = (s - 1) % b.bn;
                 const uint64_t src = g < b.irc ? e : e + (uint64_t)b.pto * (uint64_t)(g - b.irc + 1);
                 const BisPayload p = bisPayload(c, n, src * (uint64_t)b.bn + (uint64_t)j);
-                std::vector<uint8_t> pdu = {(uint8_t)p.llid, (uint8_t)p.data.size()};
-                pdu.insert(pdu.end(), p.data.begin(), p.data.end());
+                const std::vector<uint8_t> body = b.encrypted && !p.data.empty() ? bisEncrypt(gsk, b.giv, aa, src * (uint64_t)b.bn + (uint64_t)j, p.llid, p.data) : p.data;
+                std::vector<uint8_t> pdu = {(uint8_t)p.llid, (uint8_t)body.size()};
+                pdu.insert(pdu.end(), body.begin(), body.end());
                 const int ch = chans[(size_t)(s - 1)];
                 const double t = ta + ((n - 1) * (double)b.bisSpacing + (s - 1) * (double)b.subInterval) * 1e-6 * sc;
                 put((size_t)std::llround(t * c.rate), airBits(pdu, aa, (uint32_t)b.baseCrcInit << 8 | (uint32_t)n, ch, b.phy), ble::channelMhz(ch) * 1e6 - c.centerHz + c.cfoHz);

@@ -22,6 +22,7 @@ struct BigGen {
     double startSec = 0.0125;           // anchor of that first event
     int sduLen = 50, sduJitter = 0;     // SDU length: sduLen + (index x 5 + bis) % (sduJitter + 1)
     bool force300 = false;              // always describe the offset in 300 us units (the receiver must search the unit)
+    std::string broadcastCode;          // info.encrypted: the Broadcast Code the PDUs are encrypted with (info.giv / info.gskd are the BIGInfo's)
     int dropPct = 0;                    // percent of BIS PDUs not sent (fixed pattern), to test the repeated transmissions
 };
 struct GenConfig {

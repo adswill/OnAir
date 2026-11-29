@@ -3,10 +3,13 @@
 
 #include "dect2/auracast/auracast_rx.h"
 #include "dect2/auracast/auracast_big.h"
+#include "dect2/auracast/auracast_crypto.h"
 #include "dect2/ble/ble_proto.h"
 #include "dect2/common/bits.h"
 #include "dect2/common/mathconst.h"
 #include <algorithm>
+#include <array>
+#include <map>
 #include <cmath>
 #include <cstring>
 #include <deque>
@@ -68,8 +71,10 @@ struct AuracastReceiver::Impl {
         double a0 = 0, period = 0, nominal = 0; uint64_t eRef = 0, ev = 0;
         std::vector<Slot> slots; size_t pos = 0; int missRun = 0;
         std::vector<BisState> bis;
+        bool haveKey = false; uint8_t gsk[16] = {};
     };
     std::vector<Big> bigs;
+    std::map<uint32_t, std::array<uint8_t, 16>> codes;   // Broadcast Codes the user typed in, by broadcast ID
     std::vector<AuracastSdu> sdus;
     int64_t holdFrom = INT64_MAX;
 
@@ -308,7 +313,9 @@ struct AuracastReceiver::Impl {
     }
 
     static void refreshStatus(AuracastBroadcast& b) {
-        if (b.encrypted || b.bigEncrypted) b.audioStatus = "audio not received (encrypted broadcast: metadata only)";
+        const bool enc = b.encrypted || b.bigEncrypted;
+        if (enc && !b.keyKnown) b.audioStatus = "audio not received (encrypted broadcast: type its Broadcast Code to listen, metadata only until then)";
+        else if (enc && b.bisMicFailures > 0 && b.bisSdus == 0) b.audioStatus = "audio not received (the Broadcast Code does not fit: check it and type it again)";
         else if (b.bigLocked) b.audioStatus = "audio not received (the audio streams are received; the LC3 decoder is not installed)";
         else if (b.hasBig && b.bigPhy == 2) b.audioStatus = "audio not received (the audio streams use the long-range radio mode, which is not built in)";
         else if (b.hasBig) b.audioStatus = "audio not received (looking for the broadcast's audio streams)";
@@ -452,7 +459,18 @@ struct AuracastReceiver::Impl {
                         bg.a0 = apred + 0.7 * err; bg.eRef = bg.ev;
                     }
                 }
-                if (b.encrypted) continue;
+                if (b.encrypted) {
+                    if (!bg.haveKey) {                                   // only ever with a Broadcast Code the user typed in
+                        auto it = codes.find(tb.broadcastId);
+                        if (!tb.hasId || it == codes.end()) continue;
+                        auracast::groupSessionKey(it->second.data(), b.gskd, bg.gsk); bg.haveKey = true; tb.keyKnown = true; refreshStatus(tb);
+                    }
+                    if (!r.data.empty()) {                               // padding PDUs carry no payload and no MIC
+                        std::vector<uint8_t> plain;
+                        if (!auracast::bisDecrypt(bg.gsk, b.giv, auracast::bisAccessAddress(b.seedAa, s.bis), s.counter, (uint8_t)r.llid, r.data.data(), r.data.size(), plain)) { if (tb.bisMicFailures++ == 0) refreshStatus(tb); continue; }
+                        r.data.swap(plain);
+                    }
+                }
                 BisState& bs = bg.bis[(size_t)s.bis - 1];
                 if (!bs.iso.started()) bs.iso.start(bg.ev * (uint64_t)b.bn);
                 bs.iso.push(s.counter, r.llid, r.data.data(), r.data.size());
@@ -488,6 +506,17 @@ void AuracastReceiver::reset() {
     p_->aas.resize(1);
     for (auto& b : p_->table) if (b.hasSync) p_->aas.push_back({b.sync.aa, b.sync.crcInit, (int)(&b - p_->table.data())});
     p_->init();
+}
+bool AuracastReceiver::setBroadcastCode(uint32_t id, const std::string& code) {
+    std::lock_guard<std::mutex> lk(p_->mu);
+    std::array<uint8_t, 16> k;
+    if (!auracast::broadcastCodeOctets(code, k.data())) return false;
+    if (code.empty()) p_->codes.erase(id); else p_->codes[id] = k;
+    for (auto& g : p_->bigs) {
+        AuracastBroadcast& t = p_->table[(size_t)g.bc];
+        if (t.hasId && t.broadcastId == id) { g.haveKey = false; t.keyKnown = false; p_->refreshStatus(t); }
+    }
+    return true;
 }
 void AuracastReceiver::clearResults() { std::lock_guard<std::mutex> lk(p_->mu); p_->table.clear(); p_->bigs.clear(); p_->sdus.clear(); p_->aas.resize(1); p_->good = 0; }
 std::vector<AuracastSdu> AuracastReceiver::takeSdus() { std::lock_guard<std::mutex> lk(p_->mu); std::vector<AuracastSdu> v; v.swap(p_->sdus); return v; }

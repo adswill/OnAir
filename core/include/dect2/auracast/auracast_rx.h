@@ -16,7 +16,7 @@
 // subevent layout, demodulated from the window (only channels inside the capture can be heard), CRC-checked and de-duplicated by payload
 // counter (repeated and pre-transmitted copies), and the ISOAL gives back the SDUs (takeSdus). The SDUs are the LC3 frames (or whatever the
 // BIG carries); this core does not decode them, so audioStatus() says so in plain words. Encrypted broadcasts show their metadata only;
-// their BIS PDUs are counted and nothing is ever decrypted.
+// their BIS PDUs are counted, and decrypted only with a Broadcast Code the user typed in (setBroadcastCode).
 //
 // Written to the engine's contract: configure() once, feed() from the analysis thread (never blocks), the getters from the interface thread.
 #pragma once
@@ -50,6 +50,8 @@ struct AuracastBroadcast {
     bool bigLocked = false;                // the BIS timing is locked and PDUs are being received
     uint64_t bisPdus = 0, bisSdus = 0, bisLostSdus = 0;
     uint64_t bisSlotsHeard = 0, bisSlotsOutOfWindow = 0;   // subevents the receiver tried, and those whose channel is outside the capture
+    bool keyKnown = false;                 // encrypted BIG: a Broadcast Code was given and the Group Session Key derived
+    uint64_t bisMicFailures = 0;           // encrypted BIS PDUs whose MIC did not match (wrong Broadcast Code, or damaged)
     bool audioReceived = false;            // always false in this core (the SDUs are not decoded)
     std::string audioStatus;               // "audio not received (...)"
 };
@@ -70,6 +72,9 @@ public:
     ~AuracastReceiver();
     void configure(double inputRateHz, double centerHz);   // the capture: rate >= 8 Msps, RF centre in Hz
     void setSignalOffset(double hz);                       // a known error of the radio's centre: channels are mixed at their nominal frequency less this
+    // The Broadcast Code (up to 16 characters, as the broadcaster's owner knows it) of the encrypted broadcast with this ID. An empty code forgets it.
+    // Without a code an encrypted BIG stays metadata only; with a wrong one every BIS PDU fails its MIC and is counted in bisMicFailures. false when longer than 16 octets.
+    bool setBroadcastCode(uint32_t broadcastId, const std::string& code);
     void reset();                                          // the demodulators and the sync addresses; the broadcast table stays
     void clearResults();
     void feed(const cf32* x, size_t n);
