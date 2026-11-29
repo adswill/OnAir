@@ -261,6 +261,7 @@ struct App {
     std::vector<RigModelInfo> hamlibModels;   // Hamlib's model list, loaded the first time the window opens
     std::vector<SerialPortInfo> hamlibPorts;  // serial ports found when the window opened or Refresh was pressed
     bool hamlibWasOpen = false;
+    uint64_t iqStreamChange = 0;          // IQ stream: the change of the sender's frequency that was last taken over into the frequency box
     uint64_t hamlibRigSeq = 0;            // the last rig-side change applied to the frequency and mode boxes
     bool hamlibLinkWas = true;            // the CAT link state last logged
     char hamlibAddPath[256] = "";
@@ -280,6 +281,9 @@ struct App {
     char netAddHost[128] = "";
     int netAddPort = 1234;
     char netAddRemote[256] = "";   // SoapyRemote: the server radio to ask for ("mirisdr", "driver=sdrplay,serial=1")
+    int netAddIqType = 0;          // IQ stream: 0 = packets with a header, else 1 + IqStreamRaw::Type of a stream without one
+    double netAddIqRateKhz = 2000; // ... its sample rate
+    int netAddIqSkip = 0;          // ... bytes to leave out in front
     char netAddPass[128] = "";     // KiwiSDR: the receiver's password (blank: none); wiped after the radio is added, never logged
     // "Find KiwiSDR": the public list, downloaded only when the user clicks (kiwiFindWindow, toolbar_rig.cpp)
     struct KiwiFetch { std::atomic<bool> done{false}; bool ok = false; std::string err; std::vector<KiwiServer> list; };
@@ -1087,6 +1091,9 @@ void autogainControl(App& a, bool vertical, bool running);   // the "Auto gain" 
 // what each does, "Reset to overall gain". True when a stage changed (the caller retunes and turns Auto off). Draws nothing for a radio with a single gain.
 bool manualStageControls(App& a, bool vertical);
 void autogainMeters(App& a);                   // the meter strip: ADC headroom bar + clip lamp, noise floor, warnings with advice
+// What to say after "ADC OVERLOAD - ": auto gain is at work, or `byHand`; plain "reduce the gain" where the gain is only a factor on
+// samples that arrive finished (a stream) and auto gain is never at work. English, for tr().
+const char* adcOverloadAdvice(const App& a, const char* byHand);
 bool autogainStatus(App& a);                   // the progress / result line of a one-shot; true when it drew something
 // The integration API (first-run wizard, automations): how 1 = Auto, 2 = Optimise once, 3 = Safe start. False when no radio is running.
 bool autogainRun(App& a, int how);

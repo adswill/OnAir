@@ -7,6 +7,7 @@
 #include "dect2/audio/ac4_dec.h"
 #include "tv_dolby_text.h"
 #include "dect2/tv/epg.h"
+#include "dect2/atsc3/atsc3_esg.h"
 
 #include <cctype>
 #include <ctime>
@@ -285,6 +286,10 @@ void teletextTab(App& a) {
 
 const EpgEvent* epgCurrent(const App& a, int sid, const EpgEvent** next) {
     auto it = a.epg.find(sid);
+    if (a.rx.standard == 4 && sid >= 0 && sid < atsc3::kGuideSidBase) {   // ATSC 3.0: program 1 is the service selected in the receiver, its guide is by SLT id
+        Atsc3Telemetry t;
+        if (a.engine.atsc3Telemetry(t) && t.selected >= 0) { auto g = a.epg.find(atsc3::kGuideSidBase + t.selected); if (g != a.epg.end()) it = g; }
+    }
     if (it == a.epg.end()) return nullptr;
     const int64_t now = utcNowOf(a);
     const EpgEvent* cur = nullptr;

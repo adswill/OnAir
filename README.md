@@ -70,7 +70,7 @@ No radio? Open an IQ recording through the *IQ recording file* source (cs8, cu8,
 | Kind | Radios |
 |---|---|
 | **USB radios** | HackRF One / Pro (the reference radio), RTL-SDR, Airspy R2 / Mini / HF+, HydraSDR, SDRplay RSP, BladeRF, LimeSDR, USRP, PlutoSDR, Fobos, RX888, RFNM, DXpatrol, Icom IC-R8600 and more |
-| **Network radios** | rtl_tcp, SpyServer, SDR++ server, SoapyRemote, KiwiSDR, TCI, Hermes Lite 2, Red Pitaya |
+| **Network radios** | rtl_tcp, SpyServer, SDR++ server, SoapyRemote, KiwiSDR, TCI, IQ stream (TCP / UDP), Hermes Lite 2, Red Pitaya |
 | **Other** | Sound cards and Hamlib rigs |
 
 Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md](docs/RADIOS.md) and [DEVICES.md](DEVICES.md). Network radios: [docs/NETWORK_RADIOS.md](docs/NETWORK_RADIOS.md).
@@ -601,36 +601,36 @@ Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md
 
 <details><summary><b>Meters</b> (17 modes)</summary>
 
-- **Modulation quality (MER) meter** - MER meter: modulation, symbol rate, MER, EVM
-- **Carrier frequency accuracy meter** - Frequency meter: offset, ppm, drift, Allan deviation
-- **PTT and duty-cycle logger** - PTT logger: transmissions, lengths, duty cycle
-- **SDR input health meter** - Input health: level, clipping, DC, IQ mismatch
-- **Phase noise meter** - Phase noise: L(f), spurs, jitter
-- **SSB transmitter test meter** - SSB test: carrier, opposite sideband, IMD3/5/7
-- **FM SINAD meter** - FM SINAD: SINAD, THD, deviation
-- **FSK parameter analyser** - FSK analyser: baud, levels, shift, index
-- **Noise figure (Y-factor) meter** - Noise figure: Y-factor, NF for the source ENR
-- **CW keying quality meter** - CW keying: wpm, dah ratio, gaps, weight, rise, chirp
-- **Noise floor logger** - Noise floor: sub-band floors, rises, baseline
-- **Narrowband FM deviation and CTCSS meter** - NFM meter: voice deviation, CTCSS tone and deviation
-- **AFSK (TNC) tone tuner** - AFSK tuner: tones, twist, deviation per burst
-- **Transmitter frequency stability meter** - Tx stability: key-up step, settling, drift, offset
-- **Crest factor (PAPR / CCDF) meter** - PAPR: crest factor and CCDF against Gaussian
-- **Occupied bandwidth meter** - Occupied bandwidth: 99 %, x dB, centre, adjacent power
-- **SDR stream glitch detector** - Glitches: dropped samples, zero runs, repeats, level steps
+- **Modulation quality (MER) meter** - Modulation quality meter: the MER and EVM of a BPSK, QPSK or 8-PSK carrier found blind (symbol rate, order
+- **Carrier frequency accuracy meter** - Carrier frequency accuracy meter: tune a carrier of a known frequency (a time-signal or broadcast station
+- **PTT and duty-cycle logger** - PTT and duty-cycle logger for one 12.5 kHz channel: every transmission with its start, length
+- **SDR input health meter** - SDR input health meter: the level of the samples that reach the program (RMS, peak, crest factor
+- **Phase noise meter** - Phase noise meter: the single-sideband phase noise of a carrier (a generator, an oscillator
+- **SSB transmitter test meter** - SSB transmitter test meter: tune the dial frequency while the transmitter sends one test tone or two: carrier
+- **FM SINAD meter** - FM SINAD meter: a carrier modulated with a test tone (1 kHz) read through the radio: SINAD in 300 - 3000 Hz
+- **FSK parameter analyser** - FSK parameter analyser for an unknown FSK or GFSK signal: the symbol rate, 2 or 4 levels, the shift
+- **Noise figure (Y-factor) meter** - Noise figure (Y-factor) meter: switch a noise source on and off in front of the receiver and read the step in
+- **CW keying quality meter** - CW keying quality meter for a keyed carrier within 1.5 kHz of the tuned frequency: speed in wpm (PARIS)
+- **Noise floor logger** - Noise floor logger for a wide capture: the noise floor in 16 sub-bands, once a second, over hours
+- **Narrowband FM deviation and CTCSS meter** - Narrowband FM deviation and CTCSS meter for two-way radio: the voice peak deviation (300 - 3000 Hz)
+- **AFSK (TNC) tone tuner** - AFSK tone tuner for 1200 baud packet (Bell 202, APRS, AX.25) on FM: for each burst the mark and space tones
+- **Transmitter frequency stability meter** - Transmitter frequency stability meter for one channel: for every transmission of a second or more the
+- **Crest factor (PAPR / CCDF) meter** - Crest factor meter: the distribution of the instantaneous power of the captured signal against its mean:
+- **Occupied bandwidth meter** - Occupied bandwidth meter (ITU-R SM.328): for the strongest signal of a wide capture
+- **SDR stream glitch detector** - SDR stream glitch detector, for debugging a radio link or a driver: dropped and repeated samples
 
 </details>
 
 <details><summary><b>Interference Hunting</b> (8 modes)</summary>
 
-- **Power-line noise locator** - Noise locator: impulse rate, repetition, level
-- **Spectrum occupancy monitor** - Occupancy: busy channels, duty cycle, transmissions
-- **Intermodulation finder** - Intermod finder: products of strong signals and their verdict
-- **Spur and image finder** - Spur finder: DC spike, images, harmonics, fixed spurs
-- **Frequency-hopper analyser** - Hopper analyser: hop rate, channels, spacing, dwell
-- **Persistent carrier (birdie) finder** - Birdie finder: persistent carriers, level, drift
-- **Burst finder** - Burst finder: frequency, length, bandwidth, repetition
-- **Spectral kurtosis RFI finder** - Spectral kurtosis: clean share, pulsed and steady regions
+- **Power-line noise locator** - Power-line and impulse noise analyser: finds the impulses in a band and measures their rate and level
+- **Spectrum occupancy monitor** - Spectrum occupancy monitor: the whole captured span in 25 kHz channels
+- **Intermodulation finder** - Intermodulation finder for a wide capture: finds the strong signals and the peaks at 2 f1 - f2
+- **Spur and image finder** - Spur and image finder for your own SDR: the DC spike, the mirror image of each strong signal at -f
+- **Frequency-hopper analyser** - Frequency-hopper analyser for a wide capture: the hop rate, dwell and guard time, the number of channels
+- **Persistent carrier (birdie) finder** - Persistent carrier finder for a wide capture: the narrow, steady carriers (birdies, spurs
+- **Burst finder** - Burst finder for a wide capture: every short transmission wherever it is in the span, with frequency, length
+- **Spectral kurtosis RFI finder** - Spectral kurtosis RFI finder (the estimator used in radio astronomy) for a wide capture: which frequencies
 
 </details>
 

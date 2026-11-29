@@ -182,7 +182,7 @@ static void statusNotes(App& a, bool run, AdcStatus adc) {
         if (a.sweep.active()) ImGui::TextColored(pal::heading(), tr("gain helper %d/%d ..."), std::max(0, a.sweep.current()) + 1, (int)a.sweep.entries().size());
         else if (autogainStatus(a)) {}
         else if (gainOptStatus(a)) {}
-        else if (adc == AdcStatus::Overload) ImGui::TextColored(ImVec4(0.95f, 0.35f, 0.25f, 1), tr("ADC OVERLOAD - %s"), tr(a.agcOn ? "AGC is lowering the gain" : "reduce the gain (or enable AGC)"));
+        else if (adc == AdcStatus::Overload) ImGui::TextColored(ImVec4(0.95f, 0.35f, 0.25f, 1), tr("ADC OVERLOAD - %s"), tr(adcOverloadAdvice(a, N_("reduce the gain (or enable AGC)"))));
         else if (adc == AdcStatus::High) ImGui::TextColored(ImVec4(0.95f, 0.70f, 0.15f, 1), "%s", tr("ADC level high"));
         else if (adc == AdcStatus::Low) ImGui::TextColored(ImVec4(0.95f, 0.70f, 0.15f, 1), "%s", tr("ADC level low - raise the gain"));
         else if (adc == AdcStatus::NoSignal) ImGui::TextColored(ImVec4(0.95f, 0.70f, 0.15f, 1), "%s", tr("ADC sees almost nothing - antenna / gain?"));
@@ -204,9 +204,15 @@ void statusBar(App& a) {
     }
     // a radio on the network: the samples that did not arrive (the connection dropped and came back, or the receiver was too slow)
     if (a.engine.running() && a.devIdx >= 0 && a.devIdx < (int)a.devices.size() && a.devices[a.devIdx].kind == DeviceInfo::Native &&
-        (a.devices[a.devIdx].board == "rtltcp" || a.devices[a.devIdx].board == "spyserver" || a.devices[a.devIdx].board == "sdrpp")) {
+        (a.devices[a.devIdx].board == "rtltcp" || a.devices[a.devIdx].board == "spyserver" || a.devices[a.devIdx].board == "sdrpp" || a.devices[a.devIdx].board == "iqstream")) {
         const uint64_t lost = a.engine.droppedSamples();
         if (lost) ImGui::TextColored(pal::warnAmber(), tr("Network radio: %llu samples lost (underruns)"), (unsigned long long)lost);
+        IqStreamState iq;
+        if (a.devices[a.devIdx].board == "iqstream" && iqStreamState(a.devices[a.devIdx].nativeArgs, iq)) {
+            if (iq.header) ImGui::TextColored(pal::okGreen(), tr("IQ stream: %.6f MHz, %.6g Msps, %d-bit, %.1f Mbit/s"), iq.centreHz / 1e6, iq.rateHz / 1e6, iq.bits, iq.mbitPerSec);
+            else ImGui::TextColored(iq.mbitPerSec > 0 ? pal::okGreen() : pal::warnAmber(), tr("IQ stream without a header: taken as %.6g Msps, %d-bit; %.1f Mbit/s arrive"), iq.rateHz / 1e6, iq.bits, iq.mbitPerSec);
+            if (iq.lostSamples) { ImGui::SameLine(); ImGui::TextColored(pal::warnAmber(), tr("%llu samples of the stream lost"), (unsigned long long)iq.lostSamples); }
+        }
         RtlTcpThroughput tp;
         if (a.devices[a.devIdx].board == "rtltcp" && rtlTcpThroughput(a.devices[a.devIdx].nativeArgs, tp)) {
             const bool slow = tp.askedHz > 0 && tp.achievedHz < tp.askedHz * 0.95;

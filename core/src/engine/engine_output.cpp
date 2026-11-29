@@ -4,6 +4,7 @@
 // What the engine hands out after decoding: the per-frame PLP callback (onPlp, with its lock-timing counters), the EPG and
 // BB statistics getters, and the latest receiver telemetry and spectrum frame.
 #include "dect2/engine/engine.h"
+#include "dect2/atsc3/atsc3_esg.h"
 #include "dect2/common/diag.h"
 #include "engine_internal.h"
 #include "dect2/source/converter.h"
@@ -95,12 +96,17 @@ void Engine::clearServices() { std::lock_guard<std::mutex> lk(tsMu_); demux_.res
 TsSnapshot Engine::tsSnapshot() { std::lock_guard<std::mutex> lk(tsMu_); return tsSnap_; }
 std::map<int, std::vector<EpgEvent>> Engine::epg() {
     if (mtvActive_.load()) { if (auto m = mtvGet()) return m->epg(m->selected()); }
+    std::shared_ptr<const std::map<int, std::vector<EpgEvent>>> guide;
+    if (activeStd_.load() == 4) { std::lock_guard<std::mutex> lk(atsc3Mu_); guide = atsc3Tel_.guide; }
     std::lock_guard<std::mutex> lk(tsMu_);
-    return demux_.epg();
+    auto m = demux_.epg();
+    if (guide) for (const auto& kv : *guide) m[atsc3::kGuideSidBase + kv.first] = kv.second;   // the ATSC 3.0 guide (ESG), every service of the multiplex
+    return m;
 }
 
 bool Engine::epgIsPsip() {
     if (mtvActive_.load()) return false;
+    if (activeStd_.load() == 4) { std::lock_guard<std::mutex> lk(atsc3Mu_); if (atsc3Tel_.guide) return true; }   // the ESG, like PSIP, comes from the player side
     std::lock_guard<std::mutex> lk(tsMu_);
     return demux_.epgIsPsip();
 }

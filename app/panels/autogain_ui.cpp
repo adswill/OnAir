@@ -70,8 +70,7 @@ AgUi& S(const App& a) { return forRx(a.rxId); }
 const char* kModeNames[] = {"Off", "Auto", "Optimise once", "Safe start"};
 
 std::string calKey(const DeviceInfo& d) { return d.serial.empty() ? d.name : d.serial; }
-bool radioOk(const App& a) { return a.devIdx >= 0 && a.devIdx < (int)a.devices.size() && a.devices[(size_t)a.devIdx].isRadio(); }
-
+bool radioOk(const App& a) { return a.devIdx >= 0 && a.devIdx < (int)a.devices.size() && a.devices[(size_t)a.devIdx].isRadio() && !a.devices[(size_t)a.devIdx].gainIsDigital(); }
 void loadSettings() {
     AgShared& s = shared();
     if (s.loaded) return;
@@ -438,6 +437,13 @@ void gear() {
 
 } // namespace
 
+const char* adcOverloadAdvice(const App& a, const char* byHand) {
+    const bool dev = a.devIdx >= 0 && a.devIdx < (int)a.devices.size();
+    if (dev && a.devices[(size_t)a.devIdx].gainIsDigital()) return N_("reduce the gain");
+    return a.agcOn ? N_("AGC is lowering the gain") : byHand;
+}
+
+
 // ------------------------------------------------------------------------------------------------------------------------------ the API
 void autogainSetTrace(const char* path) {
     AgUi& s = forRx(1);   // the debug trace follows the first receiver
@@ -590,7 +596,7 @@ bool manualStageControls(App& a, bool vertical) {
 void autogainControl(App& a, bool vertical, bool running) {
     AgUi& s = S(a);
     loadSettings();
-    int cur = s.oneShot == ag::AgMode::Once ? 2 : s.oneShot == ag::AgMode::Safe ? 3 : a.agcOn ? 1 : 0;
+    int cur = !radioOk(a) ? 0 : s.oneShot == ag::AgMode::Once ? 2 : s.oneShot == ag::AgMode::Safe ? 3 : a.agcOn ? 1 : 0;
     ImGui::AlignTextToFramePadding();
     if (vertical) {   // the label column of the gain rows; the box fills the row up to the settings cog
         const float w = panel::rowLabel(tr("Auto gain"));

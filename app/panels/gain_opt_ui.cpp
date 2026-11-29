@@ -13,7 +13,7 @@ namespace {
 // the radio's gain scale for the sweep, in whole dB: a generic radio's own range; the HackRF's three stages as one total (gainForTotal)
 bool gainRange(const App& a, int& lo, int& hi) {
     const DeviceInfo& d = a.devices[(size_t)a.devIdx];
-    if (!d.isRadio()) return false;
+    if (!d.isRadio() || d.gainIsDigital()) return false;
     // the amp is not the sweep's to switch: it stays as the user set it (its 14 dB are then part of every total), and joins only above the range when allowed
     if (d.isGeneric()) { lo = (int)std::ceil(d.gainMinDb); hi = std::min((int)std::floor(d.gainMaxDb), agcMaxTotal(const_cast<App&>(a))); return hi > lo; }
     lo = a.tune.ampOn ? 14 : 0; hi = agcMaxTotal(const_cast<App&>(a));
