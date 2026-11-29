@@ -158,7 +158,6 @@ void GnssReceiver::Impl::runGalAcq(double seconds, double signalNow) {
     for (auto& t : trackers) nGal += t->sys == GnssGalileo;
     if (r != galRoundSeen) {
         galRoundSeen = r;
-        { char d[160]; snprintf(d, sizeof d, "DBG gal round %u lean %d idle %.1f credit %.1f gpsC %.0f gpsH %.0f", r, (int)lean, galIdleUntil, galCredit, gpsAcq.windowCenterHz(), gpsAcq.windowHalfHz()); logf(d); }
         if (galRoundHits == 0 && nGal == 0 && !lean) {
             galIdleUntil = signalNow + 10.0 * (1 << std::min(galEmptyRounds, 3));
             galEmptyRounds++;

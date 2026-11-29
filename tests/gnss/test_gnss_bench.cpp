@@ -115,6 +115,7 @@ struct Acq {
 };
 
 constexpr int kCases = 11;
+int gNoiseLocks = -1;                  // channels locked in 30 s of noise with no satellite (must be 0)
 bool gLong = false;
 Result gRes[kCases];
 Acq gAcq[4] = {{"GPS L1 C/A", gnssSystemBit(GnssGps), 1575.42e6, 4e6},
@@ -181,6 +182,13 @@ void runCase(size_t k, CaseOut& out) {
             if (lockedCount(r.tel) >= 1) a.lowestLocked = cn0;
             else { a.firstMissed = cn0; break; }          // lower levels are not tried once one is missed
         }
+        if (k == 7) {
+            GnssSimConfig cfg; cfg.systems = 0; cfg.centerHz = a.center; cfg.noiseSeed = 5;
+            GnssSim sim(cfg, a.rate);
+            Options o; o.rate = a.rate; o.secs = 30; o.centerMhz = a.center / 1e6; o.chunk = 50000;
+            Run r = run(sim, o);
+            gNoiseLocks = lockedCount(r.tel);
+        }
     }
 }
 
@@ -228,6 +236,8 @@ int main() {
     for (auto& a : gAcq) printf("  [%s levels]\n%s", a.name, a.diag.c_str());
     printf("gnss_bench (%s run, simulated signals)\n", gLong ? "long" : "default");
     for (auto& r : rows) printf("  %-*s  %s\n", (int)w, r.first.c_str(), r.second.c_str());
+    printf("  noise only, 30 s, no satellite: channels locked   %d\n", gNoiseLocks);
+    if (gNoiseLocks != 0) { printf("false lock in noise\n"); return 1; }
     if (fails) { printf("%d failure(s)\n", fails); return 1; }
     printf("OK\n");
     return 0;
