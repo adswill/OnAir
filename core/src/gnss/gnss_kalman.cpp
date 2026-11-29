@@ -11,7 +11,7 @@ namespace dect2 {
 namespace {
 constexpr double kC = 299792458.0;
 constexpr double kOmegaE = 7.2921151467e-5;
-constexpr double kStaticAcc = 0.02, kMovingAcc = 6.0;     // process noise, m/s^2 (1 sigma)
+constexpr double kStaticAcc = 0.02, kMovingAcc = 3.0;     // process noise, m/s^2 (1 sigma)
 constexpr double kPrInflate = 3.0;                        // the Hatch-smoothed ranges are correlated over the window: their variance counts this much more
 constexpr double kRrSigma = 0.05;                         // m/s at weight 1
 constexpr double kBiasVar = 9.0;                          // m^2: the clock biases start every epoch from the least-squares ones
@@ -50,7 +50,7 @@ bool GnssKalman::update(const GnssKfIn& in, GnssKfOut& out) {
     }
     const bool fresh = (t_ == in.t);
     // mode: the Doppler speed says moving, or the position innovations have been too large for the static model
-    if (in.haveVel && in.plainSpeed > 0.4) hold_ = 6;
+    if (in.haveVel && in.plainSpeed > std::max(0.4, 3.0 * in.velSigma)) hold_ = 6;
     else if (hold_ > 0) hold_--;
     if (nis_ >= 2) hold_ = std::max(hold_, 6);
     const bool mov = hold_ > 0;
@@ -107,7 +107,7 @@ bool GnssKalman::update(const GnssKfIn& in, GnssKfOut& out) {
         std::memset(r.h, 0, sizeof r.h);
         r.h[0] = -dx / rng; r.h[1] = -dy / rng; r.h[2] = -dz / rng; r.h[6 + p.sys] = 1.0;
         r.nu = p.pr - (rng + x_[6 + p.sys]);
-        r.r = (mov ? 1.0 : kPrInflate) * sigU * sigU / std::max(p.weight, 0.02);
+        r.r = (mov ? 0.5 : kPrInflate) * sigU * sigU / std::max(p.weight, 0.02);
         double vp = 0;
         for (int i = 0; i < 3; i++) for (int j = 0; j < 3; j++) vp += r.h[i] * P_[i * N + j] * r.h[j];
         const double gate = std::max(30.0, 5.0 * std::sqrt(vp + r.r));

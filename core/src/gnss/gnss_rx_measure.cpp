@@ -417,7 +417,7 @@ void GnssReceiver::Impl::runKalman(double S, const GnssSolution& sl, const std::
         in.lsVel[0] = -slo * e - sla * clo * n + cla * clo * u;
         in.lsVel[1] = clo * e - sla * slo * n + cla * slo * u;
         in.lsVel[2] = cla * n + sla * u;
-        in.plainSpeed = fix.speedMps;
+        in.plainSpeed = fix.speedMps; in.velSigma = fix.velSigmaMps;
     }
     for (size_t k = 0; k < obs.size() && k < sl.used.size(); k++) {
         if (!sl.used[k] || obs[k].sys < 0 || obs[k].sys > 3) continue;

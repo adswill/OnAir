@@ -26,6 +26,7 @@ struct GnssKfIn {
     bool haveVel = false;
     double lsVel[3] = {0, 0, 0}; // ECEF m/s of the Doppler solution
     double plainSpeed = 0;
+    double velSigma = 0;         // the 1-sigma of that speed, m/s (0 when unknown)
     std::vector<GnssKfPr> pr;
     std::vector<GnssRangeRateRow> rr;
 };
