@@ -3,6 +3,9 @@
 name: iOS core
 
 on:
+  push:
+    branches: ['feat48-ios']
+    paths: ['.github/workflows/ios.yml', 'CMakeLists.txt', 'cmake/**', 'core/**', 'rust/**']
   workflow_dispatch:
 
 concurrency:
