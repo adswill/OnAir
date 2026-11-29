@@ -63,6 +63,21 @@ namespace {
 double clockScale(const GenConfig& c) { return 1.0 / (1.0 + c.clockPpm * 1e-6); }
 double anchorSec(const GenConfig& c, uint64_t e) { return c.big.startSec + (double)(e - c.big.firstEvent) * c.big.info.isoIntervalUs() * 1e-6 * clockScale(c); }
 std::vector<uint8_t> auxSyncWith(const GenConfig& c, const std::vector<uint8_t>& bigBytes);
+// BIG Control PDUs: the channel map in force in event e, the CSSN, and which control PDU (0 none, 1 channel map, 2 terminate) the event carries
+bool ctrlUsable(const GenConfig& c) { return c.big.on && !c.big.info.encrypted; }
+uint64_t mapInstant(const GenConfig& c) { return c.big.chMapEvent + (uint64_t)c.big.ctrlLead; }
+uint64_t termInstant(const GenConfig& c) { return c.big.terminateEvent + (uint64_t)c.big.ctrlLead; }
+uint64_t chMapIn(const GenConfig& c, uint64_t e) { return ctrlUsable(c) && c.big.chMapEvent && e >= mapInstant(c) ? c.big.chMapNew : c.big.info.chMap; }
+int ctrlOf(const GenConfig& c, uint64_t e) {
+    if (!ctrlUsable(c)) return 0;
+    if (c.big.chMapEvent && e >= c.big.chMapEvent && e < c.big.chMapEvent + 6) return 1;
+    if (c.big.terminateEvent && e >= c.big.terminateEvent && e < c.big.terminateEvent + 6) return 2;
+    return 0;
+}
+int cssnOf(const GenConfig& c, uint64_t e) {
+    if (!ctrlUsable(c)) return 0;
+    return ((c.big.chMapEvent && e >= c.big.chMapEvent ? 1 : 0) + (c.big.terminateEvent && e >= c.big.terminateEvent ? 1 : 0)) & 7;
+}
 }
 
 std::vector<uint8_t> testSdu(int bis, uint64_t idx, const GenConfig& c) {
@@ -78,6 +93,7 @@ BigInfo bigInfoAt(const GenConfig& c, double tSec) {
     uint64_t e = c.big.firstEvent;
     while (anchorSec(c, e) < tSec + 0.003) e++;
     const double offUs = (anchorSec(c, e) - tSec) * 1e6;
+    b.chMap = chMapIn(c, e);
     b.offsetUnits300 = c.big.force300 || offUs >= 491460;
     const double u = b.offsetUnits300 ? 300.0 : 30.0;
     b.offset = (int)std::floor(offUs / u);
@@ -159,21 +175,42 @@ void bigEvents(std::vector<cf32>& out, const GenConfig& c, const std::function<v
     for (uint64_t e = c.big.firstEvent;; e++) {
         const double ta = anchorSec(c, e);
         if (ta > c.seconds - 0.012) break;
+        if (ctrlUsable(c) && c.big.terminateEvent && e >= termInstant(c)) break;      // the BIG is terminated at the instant
+        const uint64_t map = chMapIn(c, e);
+        const int ctrl = ctrlOf(c, e);
+        const uint8_t hdrBits = (uint8_t)(cssnOf(c, e) << 2 | (ctrl ? 0x20 : 0));
         for (int n = 1; n <= b.numBis; n++) {
             const uint32_t aa = bisAccessAddress(b.seedAa, n);
-            if (!csa2Subevents(channelIdentifier(aa), b.chMap, (uint16_t)(e & 0xFFFF), b.nse, chans)) return;
+            if (!csa2Subevents(channelIdentifier(aa), map, (uint16_t)(e & 0xFFFF), b.nse, chans)) return;
             for (int s = 1; s <= b.nse; s++) {
                 if (c.big.dropPct && (uint32_t)((e * 2654435761u + (uint64_t)n * 40503u + (uint64_t)s * 977u) >> 5) % 100u < (uint32_t)c.big.dropPct) continue;
                 const int g = (s - 1) / b.bn, j = (s - 1) % b.bn;
                 const uint64_t src = g < b.irc ? e : e + (uint64_t)b.pto * (uint64_t)(g - b.irc + 1);
                 const BisPayload p = bisPayload(c, n, src * (uint64_t)b.bn + (uint64_t)j);
                 const std::vector<uint8_t> body = b.encrypted && !p.data.empty() ? bisEncrypt(gsk, b.giv, aa, src * (uint64_t)b.bn + (uint64_t)j, p.llid, p.data) : p.data;
-                std::vector<uint8_t> pdu = {(uint8_t)p.llid, (uint8_t)body.size()};
+                std::vector<uint8_t> pdu = {(uint8_t)(p.llid | hdrBits), (uint8_t)body.size()};
                 pdu.insert(pdu.end(), body.begin(), body.end());
                 const int ch = chans[(size_t)(s - 1)];
                 const double t = ta + ((n - 1) * (double)b.bisSpacing + (s - 1) * (double)b.subInterval) * 1e-6 * sc;
                 put((size_t)std::llround(t * c.rate), airBits(pdu, aa, (uint32_t)b.baseCrcInit << 8 | (uint32_t)n, ch, b.phy), ble::channelMhz(ch) * 1e6 - c.centerHz + c.cfoHz);
             }
+        }
+        if (ctrl) {                                                       // the control subevent: one PDU on the control link's channel
+            const uint32_t aa = bisAccessAddress(b.seedAa, 0);
+            if (!csa2Subevents(channelIdentifier(aa), map, (uint16_t)(e & 0xFFFF), 1, chans)) return;
+            std::vector<uint8_t> pl;
+            if (ctrl == 1) {
+                pl.push_back(0);
+                for (int i = 0; i < 5; i++) pl.push_back((uint8_t)(c.big.chMapNew >> (8 * i)));
+                pl.push_back((uint8_t)mapInstant(c)); pl.push_back((uint8_t)(mapInstant(c) >> 8));
+            } else {
+                pl.push_back(1); pl.push_back(c.big.terminateReason);
+                pl.push_back((uint8_t)termInstant(c)); pl.push_back((uint8_t)(termInstant(c) >> 8));
+            }
+            std::vector<uint8_t> pdu = {(uint8_t)(3 | cssnOf(c, e) << 2), (uint8_t)pl.size()};
+            pdu.insert(pdu.end(), pl.begin(), pl.end());
+            const double t = ta + (std::max(b.numBis * (double)b.bisSpacing, b.nse * (double)b.subInterval)) * 1e-6 * sc;
+            put((size_t)std::llround(t * c.rate), airBits(pdu, aa, (uint32_t)b.baseCrcInit << 8, chans[0], b.phy), ble::channelMhz(chans[0]) * 1e6 - c.centerHz + c.cfoHz);
         }
     }
     (void)out;

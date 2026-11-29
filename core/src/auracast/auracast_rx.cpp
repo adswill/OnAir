@@ -73,6 +73,10 @@ struct AuracastReceiver::Impl {
         std::vector<Slot> slots; size_t pos = 0; int missRun = 0;
         std::vector<BisState> bis;
         bool haveKey = false; uint8_t gsk[16] = {};
+        // BIG Control PDUs: the last CSSN acted on, and the changes waiting for their instant (16-bit, compared with the event counter)
+        int cssn = -1; bool dead = false;
+        bool pendMap = false; uint64_t newMap = 0; uint16_t mapInstant = 0;
+        bool pendTerm = false; uint8_t termReason = 0; uint16_t termInstant = 0;
     };
     std::vector<Big> bigs;
     std::map<uint32_t, std::array<uint8_t, 16>> codes;   // Broadcast Codes the user typed in, by broadcast ID
@@ -356,6 +360,7 @@ struct AuracastReceiver::Impl {
         const bool enc = b.encrypted || b.bigEncrypted;
         if (enc && !b.keyKnown) b.audioStatus = "audio not received (encrypted broadcast: type its Broadcast Code to listen, metadata only until then)";
         else if (enc && b.bisMicFailures > 0 && b.bisSdus == 0) b.audioStatus = "audio not received (the Broadcast Code does not fit: check it and type it again)";
+        else if (b.bigTerminated) b.audioStatus = "audio stopped (the broadcaster ended this broadcast)";
         else if (b.bigLocked && b.audioReceived) b.audioStatus = "LC3 sound decoded (" + std::to_string(b.samplingHz) + " Hz)";
         else if (b.bigLocked && b.codingFormat != 0xFF && b.codingFormat != 0x06) b.audioStatus = "audio not received (this broadcast does not use LC3)";
         else if (b.bigLocked && !auracast::lc3Available()) b.audioStatus = "audio not received (install liblc3 for sound, see the ? help)";
@@ -382,7 +387,7 @@ struct AuracastReceiver::Impl {
         Big* bg = nullptr;
         for (Big& b : bigs) if (b.bc == bc) bg = &b;
         if (!bg) { bigs.emplace_back(); bg = &bigs.back(); bg->bc = bc; }
-        if (bg->locked) return;
+        if (bg->locked || bg->dead) return;
         const double unit = bi.offsetUnits300 ? 300.0 : 30.0;
         bg->bi = bi;
         bg->nominal = bi.isoIntervalUs() * 4.0; bg->period = bg->nominal;
@@ -412,11 +417,16 @@ struct AuracastReceiver::Impl {
                 bg.slots.push_back({((n - 1) * (double)b.bisSpacing + (s - 1) * (double)b.subInterval) * 4.0, n, s, chs[(size_t)(s - 1)], src * (uint64_t)b.bn + (uint64_t)j});
             }
         }
+        // the control subevent: one PDU on the BIG Control link (bis 0), BIG_Control_Offset after the anchor (sequential: numBis x spacing, interleaved: NSE x sub interval; the larger of the two is the right one for either)
+        const double ctrlOff = std::max(b.numBis * (double)b.bisSpacing, b.nse * (double)b.subInterval);
+        if (!b.encrypted && ctrlOff + 400 <= b.isoIntervalUs() &&
+            auracast::csa2Subevents(auracast::channelIdentifier(auracast::bisAccessAddress(b.seedAa, 0)), b.chMap, (uint16_t)(bg.ev & 0xFFFF), 1, chs))
+            bg.slots.push_back({ctrlOff * 4.0, 0, 1, chs[0], 0});
         std::stable_sort(bg.slots.begin(), bg.slots.end(), [](const Slot& a, const Slot& c) { return a.t < c.t; });
         bg.pos = 0; bg.built = true; bg.gotAny = false; bg.gotTiming = false;
     }
 
-    struct BisRx { int64_t startObs = 0; uint8_t llid = 0; std::vector<uint8_t> data; };
+    struct BisRx { int64_t startObs = 0; uint8_t llid = 0, hdr0 = 0; std::vector<uint8_t> data; };
     // Looks for access address aa within +-W samples of pCentre (the sample of its last bit), reads the PDU and checks the CRC
     bool bisScan(Chan& c, uint32_t aa, uint32_t crcInit, int maxLen, int64_t pCentre, int W, BisRx& r) {
         const int sps = c.sps, startOff = sps == kSps ? kStartOff : kStartOff2;
@@ -453,7 +463,7 @@ struct AuracastReceiver::Impl {
         ble::whiten(pdu.data(), pdu.size(), curCh);
         const uint32_t crc = (uint32_t)pdu[(size_t)total - 3] | (uint32_t)pdu[(size_t)total - 2] << 8 | (uint32_t)pdu[(size_t)total - 1] << 16;
         if (ble::crc24(pdu.data(), (size_t)total - 3, crcInit) != crc) return false;
-        r.startObs = (int64_t)std::llround(best) - startOff; r.llid = pdu[0] & 3;
+        r.startObs = (int64_t)std::llround(best) - startOff; r.llid = pdu[0] & 3; r.hdr0 = pdu[0];
         r.data.assign(pdu.begin() + 2, pdu.end() - 3);
         return true;
     }
@@ -472,9 +482,10 @@ struct AuracastReceiver::Impl {
             const int sps = b.phy == 1 ? kSps2 : kSps, startOff = b.phy == 1 ? kStartOff2 : kStartOff;
             const int need = ((2 + maxLen + 3) * 8 + 2) * sps + 4;
             const double unit = b.offsetUnits300 ? 300.0 : 30.0;
+            if (bg.dead) continue;
             for (int guard = 0; guard < 20000; guard++) {
                 if (bg.bis.empty()) break;
-                if (!bg.built) buildEvent(bg);
+                if (!bg.built) { applyControl(bg, tb); if (bg.dead) break; buildEvent(bg); }
                 if (bg.pos >= bg.slots.size()) { finishEvent(bg, tb); continue; }
                 const Slot& s = bg.slots[bg.pos];
                 const double t = anchorOf(bg, bg.ev) + s.t * (bg.period / bg.nominal);
@@ -484,6 +495,10 @@ struct AuracastReceiver::Impl {
                 bg.pos++;
                 Chan* ch = nullptr;
                 for (Chan& c : (b.phy == 1 ? chans2 : chans)) if (c.idx == s.ch) ch = &c;
+                if (s.bis == 0) {                                     // BIG Control subevent: not counted with the BIS slots; clear (unencrypted) BIGs only
+                    if (ch && pc - W - 31 * sps - 1 >= ch->base) { BisRx cr; curCh = s.ch; if (bisScan(*ch, auracast::bisAccessAddress(b.seedAa, 0), (uint32_t)b.baseCrcInit << 8, 10, pc, W, cr) && cr.llid == 3) onControl(bg, tb, cr.hdr0, cr.data); }
+                    continue;
+                }
                 if (!ch) { tb.bisSlotsOutOfWindow++; continue; }
                 if (pc - W - 31 * sps - 1 < ch->base) continue;       // the samples are gone
                 tb.bisSlotsHeard++;
@@ -519,6 +534,41 @@ struct AuracastReceiver::Impl {
                 bs.iso.push(s.counter, r.llid, r.data.data(), r.data.size());
             }
         }
+    }
+
+    // A BIG Control PDU (header octet, payload): BIG_CHANNEL_MAP_IND (opcode 0: map, instant) or BIG_TERMINATE_IND (opcode 1: reason, instant).
+    // Each PDU is sent in several events with the same CSSN: only a changed CSSN is acted on. An instant that has already passed is ignored.
+    void onControl(Big& bg, AuracastBroadcast& tb, uint8_t hdr0, const std::vector<uint8_t>& d) {
+        if (d.empty()) return;
+        tb.controlPdus++;
+        const int cssn = hdr0 >> 2 & 7;
+        if (cssn == bg.cssn) return;
+        const uint16_t ev16 = (uint16_t)(bg.ev & 0xFFFF);
+        if (d[0] == 0 && d.size() >= 8) {
+            uint64_t m = 0;
+            for (int i = 0; i < 5; i++) m |= (uint64_t)d[(size_t)i + 1] << (8 * i);
+            m &= (1ull << 37) - 1;
+            const uint16_t inst = (uint16_t)(d[6] | d[7] << 8);
+            bg.cssn = cssn;
+            if (dect2::bits::popcount(m) < 2 || (int16_t)(ev16 - inst) >= 0) return;
+            bg.pendMap = true; bg.newMap = m; bg.mapInstant = inst;
+            if (bg.bi.phy == 1) mask2 |= m;
+        } else if (d[0] == 1 && d.size() >= 4) {
+            const uint16_t inst = (uint16_t)(d[2] | d[3] << 8);
+            bg.cssn = cssn;
+            if ((int16_t)(ev16 - inst) >= 0) return;
+            bg.pendTerm = true; bg.termReason = d[1]; bg.termInstant = inst;
+        }
+    }
+    // Start of an event: the changes whose instant is this event (or has passed) take effect
+    void applyControl(Big& bg, AuracastBroadcast& tb) {
+        const uint16_t ev16 = (uint16_t)(bg.ev & 0xFFFF);
+        if (bg.pendTerm && (int16_t)(ev16 - bg.termInstant) >= 0) {
+            bg.pendTerm = bg.pendMap = false; bg.dead = true; bg.locked = false;
+            tb.bigTerminated = true; tb.bigTerminateReason = bg.termReason; tb.bigLocked = false; refreshStatus(tb);
+            return;
+        }
+        if (bg.pendMap && (int16_t)(ev16 - bg.mapInstant) >= 0) { bg.bi.chMap = bg.newMap; bg.pendMap = false; tb.chMapUpdates++; }
     }
 
     void finishEvent(Big& bg, AuracastBroadcast& tb) {

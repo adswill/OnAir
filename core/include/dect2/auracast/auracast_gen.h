@@ -24,6 +24,12 @@ struct BigGen {
     bool force300 = false;              // always describe the offset in 300 us units (the receiver must search the unit)
     std::string broadcastCode;          // info.encrypted: the Broadcast Code the PDUs are encrypted with (info.giv / info.gskd are the BIGInfo's)
     int dropPct = 0;                    // percent of BIS PDUs not sent (fixed pattern), to test the repeated transmissions
+    // BIG Control PDUs (unencrypted BIGs only), each sent in 6 consecutive events starting at the given event; the instant is that event + ctrlLead
+    uint64_t chMapEvent = 0;            // first event of a BIG_CHANNEL_MAP_IND (0: none); from the instant on the BIG uses chMapNew
+    uint64_t chMapNew = 0;              // new channel map (37 bits)
+    uint64_t terminateEvent = 0;        // first event of a BIG_TERMINATE_IND (0: none); no event is sent from the instant on
+    uint8_t terminateReason = 0x16;     // Controller error code carried (0x16: connection terminated by local host)
+    int ctrlLead = 8;                   // instant = first event + ctrlLead (at least 6)
 };
 struct GenConfig {
     double rate = 8e6, centerHz = 2426e6, seconds = 1.0;
