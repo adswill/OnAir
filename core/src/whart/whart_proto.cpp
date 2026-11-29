@@ -66,10 +66,13 @@ bool analyse(const uint8_t* p, size_t n, Dlpdu& d) {
         snprintf(b, sizeof b, "Disconnect from %s", srcText(d).c_str());
         break;
     case Advertise: {
+        // ASN (5), join control (1), channel map size in bits (1), the map (ceil(size / 8) bytes), then the graph ID and the superframe list (not read)
         if (!d.broadcast || d.payloadLen < 8) return false;
         uint64_t asn = 0;
         for (int i = 4; i >= 0; i--) asn = asn << 8 | pl[i];
-        const uint16_t map = rd16(pl + 6);
+        const int mapBits = pl[6], mapBytes = (mapBits + 7) / 8;
+        if (mapBits < 1 || mapBits > 16 || d.payloadLen < (size_t)(7 + mapBytes)) return false;
+        const uint16_t map = mapBytes == 1 ? pl[7] : rd16(pl + 7);
         // the sequence number is the low byte of the ASN of the slot the advertisement is sent in; the ASN is a 40-bit slot count from the network's start
         const int diff = (int)((asn - (uint64_t)d.seq) & 0xFF);
         if (!(diff == 0 || diff == 1 || diff == 0xFF)) return false;
@@ -144,7 +147,9 @@ std::vector<uint8_t> buildAdvertise(uint64_t asn, int joinControl, uint16_t chan
     std::vector<uint8_t> v;
     for (int i = 0; i < 5; i++) v.push_back((uint8_t)(asn >> (8 * i)));
     v.push_back((uint8_t)joinControl);
+    v.push_back(16);   // channel map size in bits
     wr16(v, channelMap);
+    wr16(v, 0x0001);   // graph ID
     return v;
 }
 

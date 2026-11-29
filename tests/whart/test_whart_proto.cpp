@@ -56,6 +56,8 @@ int main() {
             if (k == 0) c.seq = 0x10;
             if (k == 1) c.payload = buildAdvertise(0x3E8A5ull, 2, 0x0000);
             if (k == 2) c.payload = buildAdvertise(0x3E8A5ull, 2, 0x8001);
+            if (k == 4) { c.payload = buildAdvertise(0x3E8A5ull, 2, 0x7FFF); c.payload[6] = 0; }    // map size 0
+            if (k == 5) { c.payload = buildAdvertise(0x3E8A5ull, 2, 0x7FFF); c.payload[6] = 40; }   // map larger than the 2.4 GHz band
             if (k == 3) c.payload = buildAdvertise(0x10000000A5ull, 2, 0x7FFF);
             const auto p2 = whart::build(c);
             Dlpdu e;
