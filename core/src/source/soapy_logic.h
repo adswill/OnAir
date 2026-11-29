@@ -174,6 +174,18 @@ inline bool isPlutoDriver(std::string driverKey) {
 inline bool useCs8(const std::string& driverKey, bool userOn, const std::vector<std::string>& formats) {
     return userOn && isPlutoDriver(driverKey) && std::find(formats.begin(), formats.end(), std::string("CS8")) != formats.end();
 }
+// The Tezuka SoapyPlutoSDR module (F5OEO) sends the 8-bit wire only when the device is MADE with tezuka_format=CS8; asking for CS8 in
+// setupStream alone gives its ordinary path ("Using format CF32/CS8" without "Tezuka" in the log, no saving on the cable). So the
+// device arguments of a Pluto-type entry get the key when the user switched 8-bit on (other drivers and an existing key are left alone).
+inline std::string withTezukaFormat(const std::string& args, bool cs8On) {
+    if (!cs8On) return args;
+    std::string low = args;
+    for (auto& c : low) c = (char)std::tolower((unsigned char)c);
+    low.erase(std::remove(low.begin(), low.end(), ' '), low.end());
+    if (low.find("tezuka_format=") != std::string::npos) return args;
+    if (low.find("driver=tezuka") == std::string::npos && low.find("driver=plutosdr") == std::string::npos) return args;
+    return args + (args.empty() ? "" : ",") + "tezuka_format=CS8";
+}
 // Interleaved signed 8-bit I/Q to float, full scale 128 -> 1.0 (same scale as the 16-bit wire's 1/32768 after the driver's own scaling)
 inline void cs8ToCf32(const int8_t* in, std::complex<float>* out, size_t n) {
     for (size_t i = 0; i < n; i++) out[i] = std::complex<float>((float)in[2 * i] * (1.0f / 128.0f), (float)in[2 * i + 1] * (1.0f / 128.0f));

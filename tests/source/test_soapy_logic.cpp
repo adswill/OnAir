@@ -54,7 +54,12 @@ int main() {
       CHECK(o[0].real() == -1.0f && o[0].imag() == 127.0f / 128.0f && o[1].real() == 0.5f && o[1].imag() == -0.5f && o[2].real() == 0.0f && o[2].imag() == 1.0f / 128.0f);
       const std::vector<std::string> f = {"CS8", "CS16", "CF32"}, g = {"CS16", "CF32"};
       CHECK(isPlutoDriver("plutosdr") && isPlutoDriver("Tezuka") && !isPlutoDriver("rtlsdr"));
-      CHECK(useCs8("plutosdr", true, f) && !useCs8("plutosdr", false, f) && !useCs8("plutosdr", true, g) && !useCs8("rtlsdr", true, f)); }
+      CHECK(useCs8("plutosdr", true, f) && !useCs8("plutosdr", false, f) && !useCs8("plutosdr", true, g) && !useCs8("rtlsdr", true, f));
+      CHECK(withTezukaFormat("driver=tezuka,uri=usb:7.39.5", true) == "driver=tezuka,uri=usb:7.39.5,tezuka_format=CS8");
+      CHECK(withTezukaFormat("driver=plutosdr, uri=ip:libresdr.local", true).find("tezuka_format=CS8") != std::string::npos);
+      CHECK(withTezukaFormat("driver=tezuka,uri=usb:1", false) == "driver=tezuka,uri=usb:1");
+      CHECK(withTezukaFormat("driver=rtlsdr", true) == "driver=rtlsdr");
+      CHECK(withTezukaFormat("driver=tezuka,tezuka_format=CS16", true) == "driver=tezuka,tezuka_format=CS16"); }
     printf(fails ? "FAILED\n" : "soapy_logic OK\n");
     return fails ? 1 : 0;
 }
