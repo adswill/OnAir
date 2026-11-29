@@ -195,7 +195,10 @@ void decodeFecBlocks(const Bicm& bicm, const std::vector<std::vector<cf32>>& blo
     std::vector<char> ok(n, 0);
     // the blocks are independent: they go to the decoder in batches (one block per vector lane), the batches on a few threads
     auto decode = [&](const std::vector<size_t>& idx) {
-        const size_t bs = 16, nBatches = (idx.size() + bs - 1) / bs;
+        // 16 blocks to a batch, fewer when that would leave threads idle: a PLP with 34 blocks in a frame made three batches (16, 16, 2),
+        // so two threads did all the work whatever the machine had, and a 64800-bit QPSK PLP decoded at 0.4 times real time.
+        const size_t nth = (size_t)std::max(1, threads);
+        const size_t bs = std::max<size_t>(1, std::min<size_t>(16, (idx.size() + nth - 1) / nth)), nBatches = (idx.size() + bs - 1) / bs;
         auto work = [&](std::atomic<size_t>& next) {
             for (size_t k; (k = next++) < nBatches;) {
                 const size_t from = k * bs, to = std::min(idx.size(), from + bs);
