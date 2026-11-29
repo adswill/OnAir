@@ -9,7 +9,6 @@
 #include "dect2/x40/x40_rx.h"
 #include "dect2/x40/x40_tel.h"
 #include "dect2/x40/stl_cfg.h"
-#include "dect2/x40/fskmodem_cfg.h"
 #include "dect2/x40/scada_proto.h"
 #include "../ism/ook_scatter_ui.h"
 #include <algorithm>
@@ -130,28 +129,6 @@ void stlControls() {
     ImGui::TreePop();
 }
 
-// FSK modem: the standards tried (the four pairs automatically, or Custom alone at the baud rate and shift under Advanced); kept with the other x40 settings
-void fskControls() {
-    dect2::FskModemConfig& c = dect2::fskModemConfig();
-    static bool loaded = false;
-    plat::Prefs& p = plat::prefs();
-    if (!loaded) { loaded = true; c.choice = (int)std::max(0L, std::min(1L, p.getI("x40FskChoice", 0))); c.baudHz = p.getD("x40FskBaud", 600); c.shiftHz = p.getD("x40FskShift", 400); }
-    static const char* const names[2] = {N_("Standards: automatic (Bell 103, V.21, V.23, Bell 202)"), N_("Custom")};
-    int ch = c.choice.load() == 1 ? 1 : 0;
-    ImGui::SetNextItemWidth(320 * gUi);
-    if (ImGui::BeginCombo("##fskstd", tr(names[ch]))) {
-        for (int i = 0; i < 2; i++) if (ImGui::Selectable(tr(names[i]), ch == i)) { c.choice = i; p.setI("x40FskChoice", i); }
-        ImGui::EndCombo();
-    }
-    if (!ImGui::TreeNode(trw("Custom baud and shift (advanced)"))) return;
-    float baud = (float)c.baudHz.load(), shift = (float)c.shiftHz.load();
-    ImGui::TextDisabled("%s", tr("Baud rate (10 - 9600)")); ImGui::SetNextItemWidth(140 * gUi);
-    if (ImGui::DragFloat("##fskbaud", &baud, 5.f, 10.f, 9600.f, "%.0f Bd")) { c.baudHz = (double)baud; p.setD("x40FskBaud", baud); }
-    ImGui::TextDisabled("%s", tr("Tone shift (10 - 2000 Hz)")); ImGui::SetNextItemWidth(140 * gUi);
-    if (ImGui::DragFloat("##fskshift", &shift, 5.f, 10.f, 2000.f, "%.0f Hz")) { c.shiftHz = (double)shift; p.setD("x40FskShift", shift); }
-    ImGui::TreePop();
-}
-
 template <int V> void decoder(App& a, bool&) {
     if (ImGui::SmallButton(trw("Clear"))) {
         a.engine.x40().clearResults(V);
@@ -164,7 +141,6 @@ template <int V> void decoder(App& a, bool&) {
         kit::exportNote(note);
     }
     if constexpr (V == dect2::x40::Stl) stlControls();
-    if constexpr (V == dect2::x40::FskModem) fskControls();
 }
 
 template <int V> void status(App& a) {
