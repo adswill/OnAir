@@ -27,7 +27,7 @@ static Res run(const SignalConfig& sc, double seconds) {
     double now = 0;
     rx.setPacketCallback([&](const uint8_t* p, size_t n, double) {
         for (size_t i = 0; i < n; i++) {
-            uint32_t num = 0;
+            uint32_t num = 0xFFFFFFFFu;
             if (checkTestPacket(p + i * 188, 1, &num)) { r.good++; if (r.firstGood < 0) r.firstGood = now; } else r.wrong++;
         }
     });
