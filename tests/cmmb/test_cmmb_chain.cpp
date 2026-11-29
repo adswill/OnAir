@@ -137,8 +137,9 @@ int main() {
         printf("  %-38s %llu good, %llu wrong, %llu missing; codewords %llu/%llu\n", name, (unsigned long long)o.good,
                (unsigned long long)o.wrong, (unsigned long long)o.missing, (unsigned long long)o.st.codewordsOk,
                (unsigned long long)o.st.codewordsBad);
-        CHECK(o.good == packetsOf(8, cfg), "%llu packets, expected %llu", (unsigned long long)o.good,
-              (unsigned long long)packetsOf(8, cfg));
+        CHECK(o.good == packetsOf(8, cfg), "%llu packets, expected %llu (codewords %llu ok, %llu bad, %llu dropped)", (unsigned long long)o.good,
+              (unsigned long long)packetsOf(8, cfg), (unsigned long long)o.st.codewordsOk, (unsigned long long)o.st.codewordsBad,
+              (unsigned long long)o.st.codewordsDropped);
         CHECK(o.wrong == 0, "%llu wrong packets", (unsigned long long)o.wrong);
         CHECK(o.missing == 0, "%llu packets missing", (unsigned long long)o.missing);
         CHECK(o.backwards == 0, "the packets came out of order");
