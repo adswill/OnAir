@@ -5,6 +5,8 @@
 #pragma once
 #include "p3i_proto.h"
 #include "dect2/common/ring.h"
+#include "dect2/engine/mode_synth.h"
+#include <memory>
 #include <vector>
 
 namespace dect2 {
@@ -22,5 +24,8 @@ struct P3iTx {
 std::vector<cf32> p3iBurst(const P3iTx& tx, double rate, double clockPpm = 0);
 // Radio samples: bursts plus white noise. snrDb: a 0 dB burst's power over the noise in 50 kHz (< -100: no noise).
 std::vector<cf32> p3iScene(double rate, double durationSec, const std::vector<P3iTx>& txs, double snrDb, double clockPpm = 0, unsigned seed = 1);
+
+// Engine test signal: four made-up aircraft circling around a reference position (SynthConfig: snrDb in 50 kHz, cfoHz, modeVal[0..1] = latitude, longitude; 0, 0: 54.70, 25.30).
+std::unique_ptr<ModeSynth> makeP3iSynth(const SynthConfig& cfg, double sampleRate);
 
 } // namespace dect2

@@ -273,6 +273,7 @@ void Engine::configureReceiver(int a, double r) {
     case kHfuHdrFamily + 1: case kHfuAle3gFamily + 1: case kHfuLink11Family + 1: case kHfu4481Family + 1: rxHfm_[a - kHfuExtraActiveFirst].configure(r); break;
     case 901: rxCats_.configure(r); break;
     case 906: rxSidewalk_.configure(r); break;
+    case 910: rxP3i_.configure(r); break;
     case 905: rxDvbNip_.configure(r); break;
     case 904: rxLrfhss_.configure(r); break;
     case 903: { double c; { std::lock_guard<std::mutex> lk(tuneMu_); c = lastTune_.centerHz; } rxAuracast_.configure(r, c); break; }   // Auracast: the capture's RF centre
@@ -527,6 +528,7 @@ void Engine::placeReceiver(int a, double o, double centreHz, double dialHz, doub
     case kHfuHdrFamily + 1: case kHfuAle3gFamily + 1: case kHfuLink11Family + 1: case kHfu4481Family + 1: rxHfm_[a - kHfuExtraActiveFirst].setSignalOffset(o); break;
     case 901: rxCats_.setSignalOffset(o); break;
     case 906: rxSidewalk_.setSignalOffset(o); rxSidewalk_.setCentreHz(centreHz); break;
+    case 910: rxP3i_.setSignalOffset(o); break;
     case 904: rxLrfhss_.setSignalOffset(o); break;
     case 903: rxAuracast_.setSignalOffset(o); break;
     case 907: rxXf_.setSignalOffset(o); rxXf_.setCenterHz(centreHz); break;

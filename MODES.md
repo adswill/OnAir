@@ -2,7 +2,7 @@
 
 Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/mode_table.cpp` by `tools/gen_modes_list.py`; don't edit by hand. The quick gate fails when this file is out of date.
 
-**402 modes.**
+**403 modes.**
 
 ## TV (19)
 
@@ -69,12 +69,13 @@ Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/m
 - **eLoran / Loran-C** - eLoran / Loran-C: 100 kHz hyperbolic navigation pulses, GRI and station arrival times
 - **ILS marker beacons (75 MHz)** - ILS marker beacons: outer, middle and inner marker tones and keying
 
-## Drones & Light Aviation (5)
+## Drones & Light Aviation (6)
 
 - **Drone Remote ID** - Drone Remote ID: drones and their operators, from the identification every drone must broadcast
 - **FANET** - FANET: paragliders and gliders over LoRa
 - **OGN tracker** - OGN tracker: gliders broadcasting on 868 MHz
 - **FLARM** - FLARM aircraft: gliders and light aircraft on 868 MHz
+- **PilotAware P3i** - PilotAware P3i aircraft on 869.525 MHz
 - **DJI drones** - DJI drones: OcuSync / Lightbridge-like signals by shape, and DroneID packets decoded
 
 ## Maritime (8)

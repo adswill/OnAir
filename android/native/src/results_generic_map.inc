@@ -3126,3 +3126,20 @@ case 908: {
     { Table tb({"Wall Time", "Sec", "Channel", "Type", "Priority", "Src", "Dst", "Info"}); int n = 0; for (auto it = t.log.rbegin(); it != t.log.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.wallTime), cell(e.sec), cell(e.channel), cell(e.type), cell(e.priority), cell(e.src), cell(e.dst), cell(e.info)}); } if (n) addTable(o, "Log", tb); }
     break;
 }
+case 910: {
+    const auto& t = rx.p3i; (void)t;
+    cardIf(o, "Cfo Hz", t.cfoHz);
+    cardIf(o, "Snr Db", t.snrDb);
+    cardIf(o, "Blocks Ok", t.blocksOk);
+    cardIf(o, "Blocks Bad", t.blocksBad);
+    cardIf(o, "Time Sec", t.timeSec);
+    cardIf(o, "Input Rate", t.inputRate);
+    cardIf(o, "Noise Db", t.noiseDb);
+    cardIf(o, "Level Db", t.levelDb);
+    cardIf(o, "Syncs", t.syncs);
+    cardIf(o, "Ref Lat", t.refLat);
+    cardIf(o, "Ref Lon", t.refLon);
+    cardIf(o, "Max Range Km", t.maxRangeKm);
+    { Table tb({"Id", "Ac Type Raw", "Lat", "Lon", "Alt M", "Speed Kt", "Track Deg", "Dist Km"}); int n = 0; for (auto it = t.aircraft.rbegin(); it != t.aircraft.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.id), cell(e.acTypeRaw), cell(e.lat), cell(e.lon), cell(e.altM), cell(e.speedKt), cell(e.trackDeg), cell(e.distKm)}); } if (n) addTable(o, "Aircraft", tb); }
+    break;
+}

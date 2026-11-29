@@ -162,6 +162,7 @@
 #include "dect2/orbcomm/orbcomm_tel.h"
 #include "dect2/p25/p25_tel.h"
 #include "dect2/p25p2/p25p2_tel.h"
+#include "dect2/p3i/p3i_tel.h"
 #include "dect2/packet/aprs_board.h"
 #include "dect2/packet/packet_path.h"
 #include "dect2/packet/packet_tel.h"
@@ -932,6 +933,9 @@ static void ev_dect2__WhNetwork(std::string& s, const dect2::WhNetwork& v);
 static void ev_dect2__WhDevice(std::string& s, const dect2::WhDevice& v);
 static void ev_dect2__WhFrame(std::string& s, const dect2::WhFrame& v);
 static void ev_dect2__WhartTelemetry(std::string& s, const dect2::WhartTelemetry& v);
+static void ev_dect2__P3iTrackPoint(std::string& s, const dect2::P3iTrackPoint& v);
+static void ev_dect2__P3iAircraft(std::string& s, const dect2::P3iAircraft& v);
+static void ev_dect2__P3iTelemetry(std::string& s, const dect2::P3iTelemetry& v);
 static void ev_dect2__DvbsIpFlow(std::string& s, const dect2::DvbsIpFlow& v) {
     detail::J o(s);
     o.key("src"); detail::vstr(s, v.src, 4096);
@@ -15240,6 +15244,55 @@ static void ev_dect2__WhartTelemetry(std::string& s, const dect2::WhartTelemetry
     o.end();
 }
 
+static void ev_dect2__P3iTrackPoint(std::string& s, const dect2::P3iTrackPoint& v) {
+    detail::J o(s);
+    o.key("lat"); detail::vnum(s, (double)(v.lat));
+    o.key("lon"); detail::vnum(s, (double)(v.lon));
+    o.end();
+}
+
+static void ev_dect2__P3iAircraft(std::string& s, const dect2::P3iAircraft& v) {
+    detail::J o(s);
+    o.key("id"); detail::vnum(s, (double)(v.id));
+    o.key("acTypeRaw"); detail::vnum(s, (double)(v.acTypeRaw));
+    o.key("lat"); detail::vnum(s, (double)(v.lat));
+    o.key("lon"); detail::vnum(s, (double)(v.lon));
+    o.key("altM"); detail::vnum(s, (double)(v.altM));
+    o.key("speedKt"); detail::vnum(s, (double)(v.speedKt));
+    o.key("trackDeg"); detail::vnum(s, (double)(v.trackDeg));
+    o.key("hasRange"); detail::vbool(s, v.hasRange);
+    o.key("distKm"); detail::vnum(s, (double)(v.distKm));
+    o.key("bearingDeg"); detail::vnum(s, (double)(v.bearingDeg));
+    o.key("levelDb"); detail::vnum(s, (double)(v.levelDb));
+    o.key("packets"); detail::vnum(s, (double)(v.packets));
+    o.key("ageSec"); detail::vnum(s, (double)(v.ageSec));
+    o.key("track"); { detail::Arr a(s); const size_t n = (v.track).size(); for (size_t i = 0; i < n && i < 200; i++) { a.next(); ev_dect2__P3iTrackPoint(s, (v.track)[i]); } a.end(); }
+    o.end();
+}
+
+static void ev_dect2__P3iTelemetry(std::string& s, const dect2::P3iTelemetry& v) {
+    detail::J o(s);
+    o.key("seq"); detail::vu64(s, (unsigned long long)(v.seq));
+    o.key("state"); detail::vnum(s, (double)(v.state));
+    o.key("cfoHz"); detail::vnum(s, (double)(v.cfoHz));
+    o.key("snrDb"); detail::vnum(s, (double)(v.snrDb));
+    o.key("dataValid"); detail::vbool(s, v.dataValid);
+    o.key("blocksOk"); detail::vu64(s, (unsigned long long)(v.blocksOk));
+    o.key("blocksBad"); detail::vu64(s, (unsigned long long)(v.blocksBad));
+    o.key("timeSec"); detail::vnum(s, (double)(v.timeSec));
+    o.key("inputRate"); detail::vnum(s, (double)(v.inputRate));
+    o.key("noiseDb"); detail::vnum(s, (double)(v.noiseDb));
+    o.key("levelDb"); detail::vnum(s, (double)(v.levelDb));
+    o.key("syncs"); detail::vu64(s, (unsigned long long)(v.syncs));
+    o.key("refValid"); detail::vbool(s, v.refValid);
+    o.key("refLat"); detail::vnum(s, (double)(v.refLat));
+    o.key("refLon"); detail::vnum(s, (double)(v.refLon));
+    o.key("maxRangeKm"); detail::vnum(s, (double)(v.maxRangeKm));
+    o.key("aircraftCount"); detail::vnum(s, (double)(v.aircraftCount));
+    o.key("aircraft"); { detail::Arr a(s); const size_t n = (v.aircraft).size(); for (size_t i = 0; i < n && i < 200; i++) { a.next(); ev_dect2__P3iAircraft(s, (v.aircraft)[i]); } a.end(); }
+    o.end();
+}
+
 static const char kSchema_dect2__DvbsIpFlow[] = R"JSON([{"n":"src","l":"Src","k":"text"},{"n":"dst","l":"Dst","k":"text"},{"n":"protocol","l":"Protocol","k":"text"},{"n":"sport","l":"Sport","k":"num"},{"n":"dport","l":"Dport","k":"num"},{"n":"packets","l":"Packets","k":"num"},{"n":"bytes","l":"Bytes","k":"num"},{"n":"encrypted","l":"The headers are good but the UDP checksums fail: the payload was changed in transit","k":"bool"}])JSON";
 static const char kSchema_dect2__DvbsIpLabel[] = R"JSON([{"n":"label","l":"Label","k":"text"},{"n":"pdus","l":"Pdus","k":"num"},{"n":"bytes","l":"Bytes","k":"num"},{"n":"ip","l":"Ip","k":"num"},{"n":"addrs","l":"Addrs","k":"lines"},{"n":"modcods","l":"\"QPSK 5/6 41 %, 16APSK 3/4 59 %\": where the bytes went","k":"text"}])JSON";
 static const char kSchema_dect2__DvbsMediaFlow[] = R"JSON([{"n":"dst","l":"Dst","k":"text"},{"n":"src","l":"Src","k":"text"},{"n":"kind","l":"Kind","k":"text"},{"n":"codec","l":"Codec","k":"text"},{"n":"port","l":"Port","k":"num"},{"n":"packets","l":"Packets","k":"num"},{"n":"bytes","l":"Bytes","k":"num"},{"n":"lost","l":"Lost","k":"num"},{"n":"kbps","l":"Kbps","k":"num"},{"n":"services","l":"MPEG-TS flows: the programmes found in them","k":"lines"},{"n":"scrambled","l":"Transport packets of the flow are scrambled: only labelled","k":"bool"}])JSON";
@@ -15939,6 +15992,9 @@ static const char kSchema_dect2__WhNetwork[] = R"JSON([{"n":"networkId","l":"Net
 static const char kSchema_dect2__WhDevice[] = R"JSON([{"n":"nickname","l":"\"0xF980\", \"\" when not heard","k":"text"},{"n":"eui64","l":"\"00:1B:1E:00:01:02:03:04\", \"\" when not heard","k":"text"},{"n":"networkId","l":"Network ID","k":"num"},{"n":"role","l":"\"gateway / manager\"","k":"text"},{"n":"channel","l":"The channel of the last frame","k":"num"},{"n":"joined","l":"Sent under the network key","k":"bool"},{"n":"rssi","l":"Rssi","k":"num"},{"n":"packets","l":"Packets","k":"num"},{"n":"firstSec","l":"First Sec","u":"s","k":"num"},{"n":"lastSec","l":"Last Sec","u":"s","k":"num"},{"n":"lastWall","l":"Last Wall","k":"num"},{"n":"last","l":"The last frame's one-line summary","k":"text"},{"n":"nickNum","l":"The nickname as a number","k":"num"},{"n":"euiNum","l":"The EUI-64 as a number","k":"num"}])JSON";
 static const char kSchema_dect2__WhFrame[] = R"JSON([{"n":"wallTime","l":"Wall Time","k":"num"},{"n":"sec","l":"Sec","k":"num"},{"n":"channel","l":"11","k":"num"},{"n":"networkId","l":"Network ID","k":"num"},{"n":"type","l":"ACK, Advertise, Keep-Alive, Disconnect, Data","k":"text"},{"n":"priority","l":"Priority","k":"text"},{"n":"src","l":"Src","k":"text"},{"n":"dst","l":"Dst","k":"text"},{"n":"len","l":"PSDU bytes, FCS included","k":"num"},{"n":"rssi","l":"Rssi","k":"num"},{"n":"seq","l":"The DLPDU sequence number","k":"num"},{"n":"info","l":"Info","k":"text"}])JSON";
 static const char kSchema_dect2__WhartTelemetry[] = R"JSON([{"n":"seq","l":"Seq","k":"num"},{"n":"state","l":"0 nothing heard, 1 WirelessHART frames heard in the last seconds","k":"num"},{"n":"cfoHz","l":"CFO Hz","u":"Hz","k":"num"},{"n":"snrDb","l":"Not measured: 0","u":"dB","k":"num"},{"n":"levelDb","l":"Input level, dBFS","u":"dB","k":"num"},{"n":"dataValid","l":"Data Valid","k":"bool"},{"n":"blocksOk","l":"WirelessHART frames","k":"num"},{"n":"blocksBad","l":"802.15.4 frames with a good FCS that are not WirelessHART","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"inputRate","l":"Input Rate","k":"num"},{"n":"channelsListened","l":"Channels of the window being decoded","k":"num"},{"n":"channelMask","l":"Bit k: channel 11 + k is inside the window","k":"num"},{"n":"adverts","l":"Adverts","k":"num"},{"n":"joinKeyFrames","l":"Join Key Frames","k":"num"},{"n":"pps","l":"Pps","k":"num"},{"n":"ppsHist","l":"Pps Hist","k":"list"},{"n":"networks","l":"Most recently heard first","k":"table","s":"dect2::WhNetwork","f":[{"n":"networkId","l":"Network ID","k":"num"},{"n":"devices","l":"Devices heard in it","k":"num"},{"n":"packets","l":"Packets","k":"num"},{"n":"channelsSeen","l":"Bit k: heard on channel 11 + k","k":"num"},{"n":"adverts","l":"Adverts","k":"num"},{"n":"lastAsn","l":"From the last advertisement, 0 when none","k":"num"},{"n":"joinControl","l":"Join Control","k":"num"},{"n":"channelMap","l":"The advertised channel map","k":"num"},{"n":"rssi","l":"DBFS of the last frame","u":"dBFS","k":"num"},{"n":"firstSec","l":"First Sec","u":"s","k":"num"},{"n":"lastSec","l":"Last Sec","u":"s","k":"num"},{"n":"lastWall","l":"Last Wall","k":"num"}]},{"n":"devices","l":"Most recently heard first: the last-heard table","k":"table","s":"dect2::WhDevice","f":[{"n":"nickname","l":"\"0xF980\", \"\" when not heard","k":"text"},{"n":"eui64","l":"\"00:1B:1E:00:01:02:03:04\", \"\" when not heard","k":"text"},{"n":"networkId","l":"Network ID","k":"num"},{"n":"role","l":"\"gateway / manager\"","k":"text"},{"n":"channel","l":"The channel of the last frame","k":"num"},{"n":"joined","l":"Sent under the network key","k":"bool"},{"n":"rssi","l":"Rssi","k":"num"},{"n":"packets","l":"Packets","k":"num"},{"n":"firstSec","l":"First Sec","u":"s","k":"num"},{"n":"lastSec","l":"Last Sec","u":"s","k":"num"},{"n":"lastWall","l":"Last Wall","k":"num"},{"n":"last","l":"The last frame's one-line summary","k":"text"},{"n":"nickNum","l":"The nickname as a number","k":"num"},{"n":"euiNum","l":"The EUI-64 as a number","k":"num"}]},{"n":"log","l":"Newest first, at most kWhLogMax","k":"table","s":"dect2::WhFrame","f":[{"n":"wallTime","l":"Wall Time","k":"num"},{"n":"sec","l":"Sec","k":"num"},{"n":"channel","l":"11","k":"num"},{"n":"networkId","l":"Network ID","k":"num"},{"n":"type","l":"ACK, Advertise, Keep-Alive, Disconnect, Data","k":"text"},{"n":"priority","l":"Priority","k":"text"},{"n":"src","l":"Src","k":"text"},{"n":"dst","l":"Dst","k":"text"},{"n":"len","l":"PSDU bytes, FCS included","k":"num"},{"n":"rssi","l":"Rssi","k":"num"},{"n":"seq","l":"The DLPDU sequence number","k":"num"},{"n":"info","l":"Info","k":"text"}]}])JSON";
+static const char kSchema_dect2__P3iTrackPoint[] = R"JSON([{"n":"lat","l":"Lat","k":"num"},{"n":"lon","l":"Lon","k":"num"}])JSON";
+static const char kSchema_dect2__P3iAircraft[] = R"JSON([{"n":"id","l":"24 bit ICAO address","k":"num"},{"n":"acTypeRaw","l":"The type byte as sent","k":"num"},{"n":"lat","l":"Lat","k":"num"},{"n":"lon","l":"Lon","k":"num"},{"n":"altM","l":"GNSS altitude, metres","k":"num"},{"n":"speedKt","l":"Speed Kt","k":"num"},{"n":"trackDeg","l":"Track Deg","u":"deg","k":"num"},{"n":"hasRange","l":"From the receiver position","k":"bool"},{"n":"distKm","l":"From the receiver position","u":"km","k":"num"},{"n":"bearingDeg","l":"From the receiver position","u":"deg","k":"num"},{"n":"levelDb","l":"Level over the noise floor of the last packet","u":"dB","k":"num"},{"n":"packets","l":"Packets","k":"num"},{"n":"ageSec","l":"Age Sec","u":"s","k":"num"},{"n":"track","l":"Track","k":"table","s":"dect2::P3iTrackPoint","f":[{"n":"lat","l":"Lat","k":"num"},{"n":"lon","l":"Lon","k":"num"}],"map":{"lat":"lat","lon":"lon","label":"lat"}}])JSON";
+static const char kSchema_dect2__P3iTelemetry[] = R"JSON([{"n":"seq","l":"Seq","k":"num"},{"n":"state","l":"0 no signal, 1 syncs but no good packet lately, 2 receiving packets","k":"num"},{"n":"cfoHz","l":"CFO Hz","u":"Hz","k":"num"},{"n":"snrDb","l":"SNR dB","u":"dB","k":"num"},{"n":"dataValid","l":"Data Valid","k":"bool"},{"n":"blocksOk","l":"Good packets / syncs that failed the checks","k":"num"},{"n":"blocksBad","l":"Good packets / syncs that failed the checks","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"inputRate","l":"Input Rate","k":"num"},{"n":"noiseDb","l":"Noise dB","u":"dB","k":"num"},{"n":"levelDb","l":"Level dB","u":"dB","k":"num"},{"n":"syncs","l":"Syncs","k":"num"},{"n":"refValid","l":"Ref Valid","k":"bool"},{"n":"refLat","l":"Ref Lat","k":"num"},{"n":"refLon","l":"Ref Lon","k":"num"},{"n":"maxRangeKm","l":"Max Range Km","u":"km","k":"num"},{"n":"aircraftCount","l":"Aircraft Count","k":"num"},{"n":"aircraft","l":"Most recently heard first","k":"table","s":"dect2::P3iAircraft","f":[{"n":"id","l":"24 bit ICAO address","k":"num"},{"n":"acTypeRaw","l":"The type byte as sent","k":"num"},{"n":"lat","l":"Lat","k":"num"},{"n":"lon","l":"Lon","k":"num"},{"n":"altM","l":"GNSS altitude, metres","k":"num"},{"n":"speedKt","l":"Speed Kt","k":"num"},{"n":"trackDeg","l":"Track Deg","u":"deg","k":"num"},{"n":"hasRange","l":"From the receiver position","k":"bool"},{"n":"distKm","l":"From the receiver position","u":"km","k":"num"},{"n":"bearingDeg","l":"From the receiver position","u":"deg","k":"num"},{"n":"levelDb","l":"Level over the noise floor of the last packet","u":"dB","k":"num"},{"n":"packets","l":"Packets","k":"num"},{"n":"ageSec","l":"Age Sec","u":"s","k":"num"},{"n":"track","l":"Track","k":"table","s":"dect2::P3iTrackPoint","f":[{"n":"lat","l":"Lat","k":"num"},{"n":"lon","l":"Lon","k":"num"}],"map":{"lat":"lat","lon":"lon","label":"lat"}}],"map":{"lat":"lat","lon":"lon","label":"id"}}])JSON";
 struct StdEntry { int standard; const char* member; const char* structName; const char* schema; bool (*put)(const RxTelemetry&, std::string&); };
 static bool put_7(const RxTelemetry& rx, std::string& s) { ev_dect2__DvbsTelemetry(s, rx.dvbs); return true; }
 static bool put_8(const RxTelemetry& rx, std::string& s) { ev_dect2__DtmbTelemetry(s, rx.dtmb); return true; }
@@ -16292,6 +16348,7 @@ static bool put_905(const RxTelemetry& rx, std::string& s) { ev_dect2__DvbNipTel
 static bool put_906(const RxTelemetry& rx, std::string& s) { ev_dect2__SidewalkTelemetry(s, rx.sidewalk); return true; }
 static bool put_907(const RxTelemetry& rx, std::string& s) { ev_dect2__RcTelemetry(s, rx.rclink); return true; }
 static bool put_908(const RxTelemetry& rx, std::string& s) { ev_dect2__WhartTelemetry(s, rx.whart); return true; }
+static bool put_910(const RxTelemetry& rx, std::string& s) { ev_dect2__P3iTelemetry(s, rx.p3i); return true; }
 static const StdEntry kStd[] = {
     {7, "dvbs", "dect2::DvbsTelemetry", kSchema_dect2__DvbsTelemetry, put_7},
     {8, "dtmb", "dect2::DtmbTelemetry", kSchema_dect2__DtmbTelemetry, put_8},
@@ -16645,6 +16702,7 @@ static const StdEntry kStd[] = {
     {906, "sidewalk", "dect2::SidewalkTelemetry", kSchema_dect2__SidewalkTelemetry, put_906},
     {907, "rclink", "dect2::RcTelemetry", kSchema_dect2__RcTelemetry, put_907},
     {908, "whart", "dect2::WhartTelemetry", kSchema_dect2__WhartTelemetry, put_908},
+    {910, "p3i", "dect2::P3iTelemetry", kSchema_dect2__P3iTelemetry, put_910},
 };
 static const char* const kGroups[] = {"TV", "BROADCAST RADIO", "AIRCRAFT DATALINKS", "NAVAIDS & RADAR", "DRONES & LIGHT AVIATION", "MARITIME", "NAVIGATION", "MOBILE & DATA SATELLITES", "CUBESATS & SMALL SATS", "RESCUE & TRACKING", "WEATHER SATS - LOW RATE", "WEATHER SATS - HIGH RATE", "WEATHER & SONDES", "SCIENCE & SENSING", "TWO-WAY RADIO", "CELLULAR & RAIL", "PAGERS", "SMART DEVICES & RFID", "MESH & LORA", "RADIO CONTROL & DRONES", "WIRELESS NETWORKS", "VEHICLES & ROADS", "AMATEUR - WEAK SIGNAL", "AMATEUR - TEXT MODES", "AMATEUR - IMAGES & DATA", "AMATEUR - VOICE & PACKET", "HF DATA", "HF TELEGRAPH & FSK", "HF MONITORING", "RECEIVERS & ANALYSERS", "METERS", "INTERFERENCE HUNTING", "PLUGINS", "Kris custom modes", "CUSTOM MODES"};
 static const WebModeRow kRows[] = {
@@ -16832,6 +16890,7 @@ static const WebModeRow kRows[] = {
     {778, "SDR stream glitch detector", 30, "SDR stream glitch detector, for debugging a radio link or a driver: dropped and repeated samples (a phase step of the strongest steady tone, with the number of samples), runs of zero samples, a block sent twice, and level steps of 1 dB or more (an AGC or gain change), each with its time. A drop cannot be seen without a steady tone 20 dB over the noise. Simulated signals only", "", 780, 779, "x40"},
     {300, "ADS-L", 2, "ADS-L: light aircraft conspicuity on 868 and 869.5 MHz", "", 302, 301, "adsl"},
     {66, "FLARM", 4, "FLARM aircraft: gliders and light aircraft on 868 MHz", "", 68, 67, "flarm"},
+    {909, "PilotAware P3i", 4, "PilotAware P3i aircraft on 869.525 MHz", "", 911, 910, "p3i"},
     {68, "DJI drones", 4, "DJI drones: OcuSync / Lightbridge-like signals by shape, and DroneID packets decoded", "", 70, 69, "dji"},
     {61, "CubeSat telemetry", 8, "CubeSat telemetry: frames from amateur satellites, named and dumped", "", 63, 62, "cube"},
     {840, "AX100 Mode 5", 8, "AX100 Mode 5 (ASM + Golay): GOMspace satellite frames, CSP packets", "", 842, 841, "cube"},

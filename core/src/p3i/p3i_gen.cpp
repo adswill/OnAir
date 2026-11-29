@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 #include "dect2/p3i/p3i_gen.h"
+#include "dect2/source/source.h"
+#include <algorithm>
 #include <cmath>
+#include <deque>
 #include <random>
 
 namespace dect2 {
@@ -62,6 +65,67 @@ std::vector<cf32> p3iScene(double rate, double durationSec, const std::vector<P3
         for (cf32& v : x) v += cf32(nd(rng) * sg, nd(rng) * sg);
     }
     return x;
+}
+
+namespace {
+// Four made-up aircraft circle around a reference position and each send a packet about once a second (a little jitter, so they do not collide).
+class P3iSynth : public ModeSynth {
+public:
+    P3iSynth(const SynthConfig& cfg, double rate) : rate_(rate), cfo_(cfg.cfoHz), rng_(9), nd_(0.f, 1.f) {
+        const bool def = cfg.modeVal[0] == 0 && cfg.modeVal[1] == 0;
+        lat0_ = def ? 54.70 : cfg.modeVal[0];
+        lon0_ = def ? 25.30 : cfg.modeVal[1];
+        const double sig = cfg.snrDb < -100 ? 0.0 : std::sqrt(rate / 50000.0 / std::pow(10.0, cfg.snrDb / 10.0) / 2.0);
+        amp_ = sig > 0.4 ? (float)(0.4 / sig) : 0.5f;
+        sigma_ = (float)(sig * amp_);
+    }
+    double sampleRate() const override { return rate_; }
+    void generate(cf32* out, size_t n) override {
+        const int64_t end = pos_ + (int64_t)n;
+        while (scheduledTo_ < end + (int64_t)(rate_ * 0.5)) scheduleSecond();
+        for (size_t i = 0; i < n; i++) out[i] = cf32(0.f, 0.f);
+        for (auto it = bursts_.begin(); it != bursts_.end();) {
+            const int64_t s0 = it->start, s1 = it->start + (int64_t)it->s.size();
+            if (s1 <= pos_) { it = bursts_.erase(it); continue; }
+            const int64_t a = std::max(s0, pos_), b = std::min(s1, end);
+            for (int64_t k = a; k < b; k++) out[(size_t)(k - pos_)] += it->s[(size_t)(k - s0)] * amp_;
+            ++it;
+        }
+        if (sigma_ > 0.f) for (size_t i = 0; i < n; i++) { const float re = nd_(rng_) * sigma_; out[i] += cf32(re, nd_(rng_) * sigma_); }
+        pos_ = end;
+    }
+private:
+    struct Burst { int64_t start; std::vector<cf32> s; };
+    void scheduleSecond() {
+        const double sec0 = (double)scheduledTo_ / rate_;
+        static const uint32_t ids[4] = {0x4CA2D1, 0x406F21, 0x3E1A07, 0x400C55};
+        for (int i = 0; i < 4; i++) {
+            const double t = sec0 + 0.05 + 0.2 * i + 0.03 * (double)(rng_() & 15) / 16.0;
+            const double r = 2500.0 + 1200.0 * i, speed = 35.0 + 8.0 * i;   // m, m/s
+            const double th = speed / r * t + i;
+            const double lat = lat0_ + r * std::cos(th) / 111320.0, lon = lon0_ + r * std::sin(th) / (111320.0 * std::cos(lat0_ * M_PI / 180.0));
+            P3iTx tx;
+            tx.timeSec = 0; tx.cfoHz = cfo_;
+            tx.pkt.icao = ids[i]; tx.pkt.lat = lat; tx.pkt.lon = lon;
+            tx.pkt.altM = 600 + 150 * i; tx.pkt.speedKt = (int)(speed * 1.944); tx.pkt.acType = 1 + i;
+            tx.pkt.trackDeg = (int)std::fmod(std::fmod((th + M_PI / 2) * 180.0 / M_PI, 360.0) + 360.0, 360.0);
+            Burst b; b.start = (int64_t)(t * rate_); b.s = p3iBurst(tx, rate_);
+            bursts_.push_back(std::move(b));
+        }
+        scheduledTo_ += (int64_t)rate_;
+    }
+    double rate_, cfo_, lat0_, lon0_;
+    std::mt19937 rng_;
+    std::normal_distribution<float> nd_;
+    float amp_ = 0.5f, sigma_ = 0.f;
+    int64_t pos_ = 0, scheduledTo_ = 0;
+    std::deque<Burst> bursts_;
+};
+} // namespace
+
+std::unique_ptr<ModeSynth> makeP3iSynth(const SynthConfig& cfg, double sampleRate) {
+    if (sampleRate < 400000.0 - 1) return nullptr;
+    return std::make_unique<P3iSynth>(cfg, sampleRate);
 }
 
 } // namespace dect2

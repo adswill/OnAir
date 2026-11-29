@@ -8,6 +8,7 @@
 #include "dect2/p3i/p3i_rx.h"
 #include "dect2/dsp/exact_resampler.h"
 #include "dect2/p3i/p3i_proto.h"
+#include "dect2/results/results_io.h"
 #include "dect2/p3i/p3i_tel.h"
 #include <algorithm>
 #include <cmath>
@@ -214,6 +215,23 @@ struct P3iReceiver::Impl {
         t.timeSec = now();
     }
 
+    std::string save() {
+        std::lock_guard<std::mutex> lk(telMu);
+        std::vector<P3iAircraft> v;
+        for (auto& r : rec) v.push_back(r.second.a);
+        return results::pack(v, t.blocksOk, t.blocksBad, t.maxRangeKm);
+    }
+    bool load(const std::string& blob) {
+        std::vector<P3iAircraft> v; uint64_t ok = 0, bad = 0; float mr = 0;
+        if (!results::unpack(blob, v, ok, bad, mr)) return false;
+        std::lock_guard<std::mutex> lk(telMu);
+        rec.clear();
+        for (auto& a : v) { Rec& r = rec[a.id]; r.a = a; r.lastSeen = t.timeSec; r.lastTrack = -1e9; }
+        t.blocksOk = ok; t.blocksBad = bad; t.maxRangeKm = mr;
+        pubCount = ~0ull;
+        return true;
+    }
+
     bool telemetry(P3iTelemetry& out, uint64_t last) {
         std::lock_guard<std::mutex> lk(telMu);
         const double tn = t.timeSec;
@@ -247,6 +265,8 @@ bool P3iReceiver::ready() const { return p_->isReady; }
 void P3iReceiver::reset() { std::lock_guard<std::mutex> lk(p_->procMu); p_->resetState(); }
 void P3iReceiver::feed(const cf32* x, size_t n) { p_->feed(x, n); }
 bool P3iReceiver::telemetry(P3iTelemetry& o, uint64_t s) { return p_->telemetry(o, s); }
+std::string P3iReceiver::saveResults() const { return p_->save(); }
+bool P3iReceiver::loadResults(const std::string& blob) { return p_->load(blob); }
 void P3iReceiver::clearResults() { std::lock_guard<std::mutex> lk(p_->telMu); p_->rec.clear(); p_->t.blocksOk = p_->t.blocksBad = p_->t.syncs = 0; p_->t.maxRangeKm = 0; }
 void P3iReceiver::setLogCallback(std::function<void(const std::string&)> cb) { p_->log = std::move(cb); }
 

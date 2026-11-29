@@ -525,6 +525,7 @@
         <item>WirelessHART</item>
         <item>TBS Crossfire</item>
         <item>Auracast</item>
+        <item>PilotAware P3i</item>
     </string-array>
     <string-array name="mode_blurbs">
         <item>DVB-T2 / DVB-T, detected automatically</item>
@@ -1013,6 +1014,7 @@
         <item>WirelessHART (IEC 62591, the industrial process-control mesh on the 2.4 GHz band), receive only: the 20 MHz window is split into the 802.15.4 channels it holds, so the network\'s channel hopping does not matter. Shows networks by network ID, devices by nickname or EUI-64, packet types per channel, advertisements and a last-heard table. Payloads are encrypted: headers only. Simulated signals only</item>
         <item>TBS Crossfire 868 / 915 MHz long-range RC link, identification and measurements only: the radio protocol is not published, so no packet is decoded. The 150 Hz FSK mode is recognised from its hop pattern (6.67 ms hops on a 260 kHz grid, uplink and downlink); you see the band, the hop channels heard, the packet rate and the signal level. The 50 Hz and 4 Hz LoRa modes are not identified.</item>
         <item>Auracast (Bluetooth LE Audio broadcast), receive only, over a wide 2.4 GHz capture (8 Msps or more): lists every broadcast heard with its name, language, program information, whether it is public or encrypted and its audio settings. Listen plays the sound of a public broadcast; the sound is LC3, which needs the liblc3 library you install yourself (see the \? help). Encrypted broadcasts play only with the Broadcast Code you type in. Simulated signals only</item>
+        <item>PilotAware P3i: the traffic-awareness broadcast of PilotAware units in light aircraft and gliders on 869.525 MHz (2-FSK, 38.4 kbit/s). Each packet gives the ICAO address, position, altitude, speed and track; they are shown in a table and on the live map with distance and bearing from your receiver. Receive only. The aircraft type is shown as the raw code and no climb rate is sent.</item>
     </string-array>
     <string-array name="mode_subs">
         <item>T2 and T, automatic</item>
@@ -1501,6 +1503,7 @@
         <item>IoT mesh, headers only</item>
         <item></item>
         <item>LE Audio broadcast</item>
+        <item>Light aircraft, 869.525 MHz</item>
     </string-array>
     <string-array name="mode_keys">
         <item></item>
@@ -1989,5 +1992,6 @@
         <item>whart wirelesshart hart iec 62591 industrial process control wireless mesh 802.15.4 2.4 ghz network id nickname eui-64 advertise isa100 emerson</item>
         <item></item>
         <item>auracast le audio broadcast bluetooth lc3 liblc3 broadcast code bis big 2.4 ghz 2440</item>
+        <item>pilotaware p3i pilot aware light aircraft glider traffic awareness 869.525 869 ogn flarm adsl</item>
     </string-array>
 </resources>

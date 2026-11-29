@@ -30,6 +30,8 @@ public:
     void feed(const cf32* x, size_t n);
     bool telemetry(P3iTelemetry& out, uint64_t lastSeq);
     void clearResults();
+    std::string saveResults() const;                     // for the results file (results_io.h)
+    bool loadResults(const std::string& blob);           // false: not this build's format, nothing changes
     void setLogCallback(std::function<void(const std::string&)> cb);
 private:
     struct Impl;
