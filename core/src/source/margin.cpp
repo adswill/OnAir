@@ -11,9 +11,9 @@ namespace dect2 {
 namespace {
 struct Row { int standard; double db; };
 // Decode thresholds in the receiver's own SNR / MER / Es/N0 number (docs/SENSITIVITY*.md, tools/sens). Only the broadcast modes whose telemetry number
-// and the harness SNR are the same quantity are listed; every other mode takes its class default and is marked estimated.
+// and the harness SNR are the same quantity are listed (DAB 3, ISDB-T 18, DVB-C 22 dB: the 90 % points of docs/SENSITIVITY.md and -3.6.md); every other mode takes its class default and is marked estimated.
 const Row kRows[] = {
-    {0, 6.0}, {1, 6.5}, {2, 15.0}, {3, 4.0}, {4, 4.0}, {5, 6.0}, {6, 12.0}, {7, 3.0}, {8, 9.0}, {41, 14.0},
+    {0, 6.0}, {1, 6.5}, {2, 15.0}, {3, 3.0}, {4, 4.0}, {5, 18.0}, {6, 12.0}, {7, 3.0}, {8, 9.0}, {41, 22.0},
 };
 }  // namespace
 

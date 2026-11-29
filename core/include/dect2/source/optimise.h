@@ -40,4 +40,30 @@ private:
     bool active_ = false, done_ = false, improved_ = false, sawOverload_ = false, overloadedBest_ = false, anyLocked_ = false, gotStart_ = false;
 };
 
+// Drives SignalOptimiser against a live radio over time: sets one gain, waits `settleSec` for it to reach the samples, averages the margin over
+// `measureSec`, then moves on. The caller applies gainDb() whenever tick() returns true and feeds the mode's margin every frame. Receive only.
+struct OptSample { bool locked = false; double marginDb = 0; bool overload = false; };
+struct OptTiming { double settleSec = 1.5, measureSec = 3.0; };
+class OptimiseRun {
+public:
+    using Timing = OptTiming;
+    // gains lo..hi in `step` dB are tried (the start gain is measured first)
+    void start(double now, double startGain, double lo, double hi, double step, Timing t = {});
+    bool tick(double now, const OptSample& s);   // true when gainDb() changed
+    bool cancel();                               // true if it was running; gainDb() is then the start
+    bool active() const { return opt_.active(); }
+    bool finished() const { return opt_.finished(); }
+    bool improved() const { return opt_.improved(); }
+    double gainDb() const { return opt_.current().gainDb; }
+    double startGainDb() const { return start_; }
+    double progress() const { return total_ ? double(opt_.active() ? done_ : total_) / total_ : 0; }
+    std::string verdict() const { return opt_.verdict(); }
+private:
+    SignalOptimiser opt_;
+    Timing t_;
+    double start_ = 0, tStep_ = 0, sum_ = 0;
+    int n_ = 0, nLocked_ = 0, done_ = 0, total_ = 0;
+    bool over_ = false;
+};
+
 }  // namespace dect2
