@@ -2,7 +2,7 @@
 
 Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/mode_table.cpp` by `tools/gen_modes_list.py`; don't edit by hand. The quick gate fails when this file is out of date.
 
-**402 modes.**
+**404 modes.**
 
 ## TV (19)
 
@@ -230,7 +230,7 @@ Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/m
 - **Ionospheric sounders** - Ionospheric sounders: chirp ionosondes and the ionogram they give
 - **Radio astronomy** - Radio astronomy: the hydrogen line of the Milky Way
 
-## Two-way Radio (23)
+## Two-way Radio (24)
 
 - **DMR** - DMR (Digital Mobile Radio), two-slot TDMA
 - **Digital voice (auto)** - Digital voice, automatic: every system in the span found from the signal itself, with how sure
@@ -241,6 +241,7 @@ Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/m
 - **CB radio** - CB radio: channel 9 and 19, AM / FM / USB / LSB per transmission, a busy-channel list, call log and recording (receive only)
 - **FRS / GMRS** - FRS / GMRS: channels 1 to 22, the CTCSS / DCS tone heard on each, call log and recording (receive only)
 - **PMR446 analog** - PMR446 analog: channels 1 to 16, the CTCSS / DCS tone heard on each, call log and recording (receive only)
+- **FM (two-way radio)** - FM two-way radio: PMR446, FRS / GMRS, MURS and business channels, in the general receiver (narrow FM, squelch on)
 - **MDC-1200** - MDC-1200: unit ID, opcode and argument of each burst, with the carrier it came on (receive only; Kenwood FleetSync is a separate mode)
 - **Wireless mic finder** - Wireless mic finder: candidates in the microphone bands, analog FM or not, audio of the one you pick (needs a wide radio)
 - **Kenwood FleetSync** - Kenwood FleetSync: fleet and unit number of each burst, with the carrier it came on (receive only)
@@ -392,8 +393,9 @@ Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/m
 - **SSTV** - SSTV: slow-scan television pictures
 - **HamDRM** - HamDRM: digital SSTV pictures (EasyPal, QSSTV DRM)
 
-## Amateur - Voice & Packet (10)
+## Amateur - Voice & Packet (11)
 
+- **Simplex FM** - Simplex FM: amateur voice on 2 m, 70 cm and 10 m, in the general receiver (narrow FM, squelch on)
 - **CATS** - CATS: balloon packet radio, 9600 bd 2-FSK, callsign, position, altitude, comment
 - **FreeDV** - FreeDV: open digital voice on HF
 - **M17** - M17: open digital voice, text messages and positions on VHF / UHF
