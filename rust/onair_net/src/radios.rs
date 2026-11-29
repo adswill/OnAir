@@ -29,6 +29,10 @@ pub const SOAPY_ARGS: u32 = 9;
 pub const TCI: u32 = 10;
 /// OpenWebRX (a web SDR on the network, WebSocket on port 8073); its `remote` text is an optional path override.
 pub const OPENWEBRX: u32 = 11;
+/// IQ stream: complex samples another program serves over TCP, each packet with a header that says the rate and the frequency.
+pub const IQ_STREAM: u32 = 12;
+/// IQ stream over UDP: the same packets, one a datagram, sent to a port this computer listens on (the host is the address listened on).
+pub const IQ_STREAM_UDP: u32 = 13;
 
 /// The key of a type in the settings text (an unknown type is written as rtl_tcp).
 pub fn type_key(t: u32) -> &'static str {
@@ -44,6 +48,8 @@ pub fn type_key(t: u32) -> &'static str {
         SOAPY_ARGS => "soapyargs",
         TCI => "tci",
         OPENWEBRX => "openwebrx",
+        IQ_STREAM => "iqstream",
+        IQ_STREAM_UDP => "iqstreamudp",
         _ => "rtltcp",
     }
 }
@@ -62,6 +68,8 @@ pub fn type_name(t: u32) -> &'static str {
         SOAPY_ARGS => "SoapySDR (device string)",
         TCI => "TCI (network)",
         OPENWEBRX => "Web SDR: OpenWebRX",
+        IQ_STREAM => "IQ stream",
+        IQ_STREAM_UDP => "IQ stream (UDP)",
         _ => "rtl_tcp",
     }
 }
@@ -78,14 +86,17 @@ pub fn default_port(t: u32) -> i32 {
         KIWI_SDR | OPENWEBRX => 8073,
         SOAPY_ARGS => 0,
         TCI => 50001,
+        IQ_STREAM | IQ_STREAM_UDP => 12000,
         _ => 1234,
     }
 }
 
-/// The default host of a type ("192.168.2.1" for a Pluto).
+/// The default host of a type ("192.168.2.1" for a Pluto, every network interface for an IQ stream over UDP).
 pub fn default_host(t: u32) -> &'static str {
     if t == PLUTO {
         "192.168.2.1"
+    } else if t == IQ_STREAM_UDP {
+        "0.0.0.0"
     } else {
         ""
     }
@@ -160,6 +171,8 @@ fn type_from_key(t: &[u8]) -> Option<u32> {
         b"soapyargs" => SOAPY_ARGS,
         b"tci" => TCI,
         b"openwebrx" => OPENWEBRX,
+        b"iqstream" => IQ_STREAM,
+        b"iqstreamudp" => IQ_STREAM_UDP,
         _ => return None,
     })
 }
@@ -186,7 +199,7 @@ pub fn parse(s: &[u8], radios: &mut [Radio], arena: &mut [u8]) -> usize {
         let hl = clean_host(raw_host, &mut arena[used..used + raw_host.len()]);
         let mut port = atoi(&item[c2 + 1..]);
         let mut remote = Span::default();
-        if let (Some(c3), SOAPY_REMOTE | KIWI_SDR | SOAPY_ARGS | OPENWEBRX) = (c3, kind) {
+        if let (Some(c3), SOAPY_REMOTE | KIWI_SDR | SOAPY_ARGS | OPENWEBRX | IQ_STREAM | IQ_STREAM_UDP) = (c3, kind) {
             remote = Span { off: (base + c3 + 1) as u32, len: (item.len() - c3 - 1) as u32 };
         }
         if !(0..=65535).contains(&port) {
@@ -258,7 +271,7 @@ pub fn format(radios: &[Radio], pool: &[u8], out: &mut [u8]) -> usize {
             }
         }
         put(&digits[d..], &mut n);
-        if r.kind == SOAPY_REMOTE || r.kind == KIWI_SDR || r.kind == SOAPY_ARGS || r.kind == OPENWEBRX {
+        if matches!(r.kind, SOAPY_REMOTE | KIWI_SDR | SOAPY_ARGS | OPENWEBRX | IQ_STREAM | IQ_STREAM_UDP) {
             let rem = sl(r.remote);
             if rem.iter().any(|&c| c != b';') {
                 put(b",", &mut n);
@@ -322,6 +335,30 @@ mod kiwi_tests {
 #[cfg(test)]
 mod soapy_args_tests {
     use super::*;
+
+    #[test]
+    fn iq_stream_is_listed_and_round_trips() {
+        let text = b"iqstream,192.168.1.7,12779;iqstream,h2,0";
+        let mut radios = [Radio::default(); 3];
+        let mut arena = vec![0u8; text.len()];
+        assert_eq!(parse(text, &mut radios, &mut arena), 2);
+        assert_eq!((radios[0].kind, radios[1].kind), (IQ_STREAM, IQ_STREAM));
+        assert_eq!((type_key(IQ_STREAM), type_name(IQ_STREAM), default_port(IQ_STREAM)), ("iqstream", "IQ stream", 12000));
+        let mut out = [0u8; 64];
+        let len = format(&radios[..1], &arena, &mut out);
+        assert_eq!(&out[..len], b"iqstream,192.168.1.7,12779");
+        let udp = b"iqstreamudp,0.0.0.0,12001";
+        assert_eq!(parse(udp, &mut radios, &mut arena), 1);
+        assert_eq!(radios[0].kind, IQ_STREAM_UDP);
+        assert_eq!((type_key(IQ_STREAM_UDP), type_name(IQ_STREAM_UDP), default_port(IQ_STREAM_UDP), default_host(IQ_STREAM_UDP)), ("iqstreamudp", "IQ stream (UDP)", 12000, "0.0.0.0"));
+        let len = format(&radios[..1], &arena, &mut out);
+        assert_eq!(&out[..len], udp);
+        // a stream without a header keeps what its samples are
+        let raw = b"iqstreamudp,0.0.0.0,12001,cs16,rate=2000000,skip=12;iqstream,h3,7355,cf32,rate=48000";
+        assert_eq!(parse(raw, &mut radios, &mut arena), 2);
+        assert_eq!(&raw[radios[0].remote.off as usize..(radios[0].remote.off + radios[0].remote.len) as usize], b"cs16,rate=2000000,skip=12");
+        assert_eq!(&raw[radios[1].remote.off as usize..(radios[1].remote.off + radios[1].remote.len) as usize], b"cf32,rate=48000");
+    }
 
     #[test]
     fn device_string_round_trips() {

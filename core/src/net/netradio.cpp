@@ -46,13 +46,14 @@ std::string hostPort(const std::string& host, int port) {
 
 // the type tables and the settings text of the list are in net_proto.h (C++ or the Rust crate onair_net)
 const char* netRadioTypeName(NetRadio::Type t) {
-    static const std::string names[12] = {netp::radioTypeName(0), netp::radioTypeName(1), netp::radioTypeName(2), netp::radioTypeName(3), netp::radioTypeName(4), netp::radioTypeName(5), netp::radioTypeName(6), netp::radioTypeName(7), netp::radioTypeName(8), netp::radioTypeName(9), netp::radioTypeName(10), netp::radioTypeName(11)};
-    return names[(unsigned)t < 12 ? (unsigned)t : 1].c_str();
+    static const std::string names[14] = {netp::radioTypeName(0), netp::radioTypeName(1), netp::radioTypeName(2), netp::radioTypeName(3), netp::radioTypeName(4), netp::radioTypeName(5), netp::radioTypeName(6), netp::radioTypeName(7), netp::radioTypeName(8), netp::radioTypeName(9), netp::radioTypeName(10), netp::radioTypeName(11), netp::radioTypeName(12), netp::radioTypeName(13)};
+    return names[(unsigned)t < 14 ? (unsigned)t : 1].c_str();
 }
 int netRadioDefaultPort(NetRadio::Type t) { return netp::radioDefaultPort((uint32_t)t); }
 const char* netRadioDefaultHost(NetRadio::Type t) {
     static const std::string pluto = netp::radioDefaultHost(0);
-    return t == NetRadio::Pluto ? pluto.c_str() : "";
+    static const std::string udp = netp::radioDefaultHost((uint32_t)NetRadio::IqStreamUdp);   // every network interface
+    return t == NetRadio::Pluto ? pluto.c_str() : t == NetRadio::IqStreamUdp ? udp.c_str() : "";
 }
 int netRadioPort(const NetRadio& r) { return netp::radioPort((uint32_t)r.type, r.port); }
 
@@ -245,6 +246,8 @@ std::string netRadioDeviceName(const NetRadio& r) {
     case NetRadio::NrspSt: return native::nrspStDevice(cleanHost(r.host), netRadioPort(r)).name;
     case NetRadio::KiwiSdr: return native::kiwiSdrDevice(cleanHost(r.host), netRadioPort(r)).name;
     case NetRadio::OpenWebRx: return native::openWebRxDevice(cleanHost(r.host), netRadioPort(r)).name;
+    case NetRadio::IqStream: return native::iqStreamDevice(cleanHost(r.host), netRadioPort(r), false, r.remote).name;
+    case NetRadio::IqStreamUdp: return native::iqStreamDevice(cleanHost(r.host), netRadioPort(r), true, r.remote).name;
     case NetRadio::SoapyArgs: return "SoapySDR " + r.remote;
     case NetRadio::Tci: return native::tciDevice(cleanHost(r.host), netRadioPort(r)).name;
     default: return native::rtlTcpDevice(cleanHost(r.host), netRadioPort(r)).name;
@@ -281,6 +284,8 @@ std::vector<DeviceInfo> netRadioDevices(const std::vector<NetRadio>& v) {
         switch (r.type) {
         case NetRadio::Pluto: out.push_back(native::plutoDevice(plutoUri(r))); break;
         case NetRadio::RtlTcp: out.push_back(native::rtlTcpDevice(cleanHost(r.host), netRadioPort(r))); break;
+        case NetRadio::IqStream: out.push_back(native::iqStreamDevice(cleanHost(r.host), netRadioPort(r), false, r.remote)); break;
+        case NetRadio::IqStreamUdp: out.push_back(native::iqStreamDevice(cleanHost(r.host), netRadioPort(r), true, r.remote)); break;
         case NetRadio::SpyServer: out.push_back(native::spyServerDevice(cleanHost(r.host), netRadioPort(r))); break;
         case NetRadio::HermesLite2: for (auto& d : native::hermesLite2Devices(cleanHost(r.host), netRadioPort(r))) out.push_back(d); break;   // one per receiver
         case NetRadio::RedPitaya: for (auto& d : native::redPitayaDevices(cleanHost(r.host), netRadioPort(r))) out.push_back(d); break;
@@ -370,6 +375,8 @@ bool probeNetRadio(const NetRadio& r, int timeoutMs, std::string& err) {
     if (r.type == NetRadio::Tci) return native::tciProbe(host, netRadioPort(r), timeoutMs, err);   // WebSocket upgrade, then the server's "ready;"
     if (r.type == NetRadio::NrspSt) return native::nrspStProbe(host, netRadioPort(r), timeoutMs, err);   // WebSocket upgrade, then api_version
     if (r.type == NetRadio::SdrppServer) return native::sdrppProbe(host, netRadioPort(r), timeoutMs, err);   // GET_UI, then its menu
+    if (r.type == NetRadio::IqStream) return native::iqStreamProbe(host, netRadioPort(r), timeoutMs, err, false, r.remote);   // a TCP connection; what arrives is looked at when the receiver starts
+    if (r.type == NetRadio::IqStreamUdp) return native::iqStreamProbe(host, netRadioPort(r), timeoutMs, err, true, r.remote);   // the port can be listened on
     const sock_t s = tcpConnect(host, netRadioPort(r), timeoutMs, err);
     if (s == kBadSock) return false;
     bool ok = true;
