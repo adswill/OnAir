@@ -14,6 +14,8 @@
 #include <cmath>
 #include <cstdio>
 #include <functional>
+#include <map>
+#include <memory>
 #include <set>
 #include <string>
 #include <vector>
@@ -206,6 +208,66 @@ static void windows() {
     CHECK(!gaps.empty() && gaps[0].gap, "gap windows for the rest of the band (%zu)", gaps.size());
 }
 
+
+// A list wider than the capture (2.4 Msps, carriers in three windows of the band): the receiver asks for every window in turn, the test
+// plays the radio (moves the centre where it is asked, generates the band as seen from there) and every carrier must be heard, ending
+// where its transmission ends (a hop never cuts a transmission that is open).
+static void hopOverList() {
+    const double rate = 2.4e6, secs = 90;
+    const double fr[3] = {119.0e6, 126.0e6, 134.0e6};    // far apart: three windows
+    const double burst = 3.0, period = 9.0;
+    std::vector<AirbandChannel> list;
+    for (double f : fr) { AirbandChannel c; c.freqHz = f; list.push_back(c); }
+    // one generator per window centre, all running in step so the signal time is the same wherever the radio is
+    std::map<long long, std::unique_ptr<AirbandGenerator>> gens;
+    auto genFor = [&](double centre) -> AirbandGenerator& {
+        const long long key = std::llround(centre);
+        auto it = gens.find(key);
+        if (it != gens.end()) return *it->second;
+        AirbandGenConfig g; g.rate = rate; g.dialOffsetHz = -airbandTuning().tuneOffsetHz; g.snrDb = 25;
+        for (int i = 0; i < 3; i++) {
+            const double off = fr[i] - (centre - airbandTuning().tuneOffsetHz);
+            if (std::fabs(off) > 0.45 * rate) continue;
+            AirbandGenChannel x; x.offsetHz = off; x.audio = 0; x.mod = 0.8;
+            for (double t = 1.0 + 1.7 * i; t < secs; t += period) x.bursts.push_back({t, burst});
+            g.chans.push_back(x);
+        }
+        return *(gens[key] = std::make_unique<AirbandGenerator>(g));
+    };
+    AirbandReceiver rx;
+    rx.setSilent(true); rx.configure(rate);
+    double centre = 119.5e6;
+    rx.setCenterHz(centre);
+    rx.setAuto(false); rx.setHop(true); rx.setChannels(list);
+    std::vector<cf32> x(8192);
+    uint32_t seen = 0; int moves = 0;
+    std::set<double> centres;
+    for (double done = 0; done < secs * rate; done += (double)x.size()) {
+        // every generator advances, the one at the radio's centre is what the radio hears
+        for (auto& kv : gens) if (std::llround(centre) != kv.first) kv.second->generate(x.data(), x.size());
+        genFor(centre).generate(x.data(), x.size());
+        rx.feed(x.data(), x.size());
+        AirbandTelemetry q; rx.telemetry(q, 0);
+        if (q.hopSeq != seen && q.hopTargetHz > 0) { seen = q.hopSeq; moves++; centre = q.hopTargetHz; centres.insert(centre); rx.setCenterHz(centre); }
+    }
+    AirbandTelemetry t; rx.telemetry(t, 0);
+    CHECK(t.hopList && t.hopGroups >= 3, "hopping over a list: %d windows, list flag %d", t.hopGroups, (int)t.hopList);
+    CHECK(moves >= 6 && centres.size() >= 3, "the radio was moved %d times to %zu centres", moves, centres.size());
+    for (int c = 0; c < 3; c++) {
+        int heard = 0, cut = 0;
+        for (const auto& e : t.activity) {
+            if (e.chan != c) continue;
+            heard++;
+            // the end of the transmission must be a real end: on the burst grid, not where the receiver left
+            const double ph = 1.0 + 1.7 * c;
+            const double endGrid = std::fmod(e.startSec + e.durSec - ph - burst + 10 * period, period);
+            if (std::min(endGrid, period - endGrid) > 0.4) cut++;
+        }
+        CHECK(heard >= 3, "carrier %d (%.3f MHz) heard %d times", c, fr[c] / 1e6, heard);
+        CHECK(cut == 0, "carrier %d: %d transmissions ended where the receiver left, not where they ended", c, cut);
+    }
+}
+
 // ---------------------------------------------------------------- the receiver
 
 static const double kDial = 121.500e6;
@@ -329,6 +391,7 @@ int main() {
     logic();
     hopper();
     windows();
+    hopOverList();
     receiver();
     return testSummary("airband auto");
 }

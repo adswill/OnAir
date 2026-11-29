@@ -128,10 +128,10 @@ const dect2::AirbandChannelState* stateOf(const App& a, size_t i) {
 void controls(App& a) {
     if (ImGui::Checkbox(tr("Auto##airauto"), &S.autoOn)) save();
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Open every carrier that keys up on the airband raster by itself: no list and no airport needed. 121.500 (guard) is always open and has priority. What it hears is remembered."));
-    if (S.autoOn) {
+    {
         flowNext(6 * gUi);
         if (ImGui::Checkbox(tr("Hop across the band##airhop"), &S.hopOn)) save();
-        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("When the radio cannot take 118 - 137 MHz at once and the list is empty: move between captures, stay where something is said, come back to busy ones more often."));
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("When the radio cannot take the whole band (or your whole channel list) at once: it moves between captures by itself, stays where something is said, and comes back to busy ones more often. Channels marked P are visited at least every fourth move. A list that fits in one capture never hops."));
     }
     flowNext(12 * gUi);
     if (ImGui::Checkbox("Scan", &S.scan)) save();
@@ -283,10 +283,11 @@ void channelView(App& a) {
         else if (inBand) ImGui::TextDisabled("%s", tr("No signal: every channel is quiet."));
     }
     if (S.autoOn) { ImGui::PushTextWrapPos(0); ImGui::TextDisabled("%s", tr("Auto opens every carrier that transmits. Use Listen to hear a carrier you see. Guide: docs/AIRBAND-AUTO.md")); ImGui::PopTextWrapPos(); }   // #668
-    if (live(a) && S.autoOn && S.hopOn && S.chans.empty() && tel.hopOn && tel.hopGroups > 1) {   // the scanner moves the dial by itself: say so
+    if (live(a) && S.hopOn && tel.hopOn && tel.hopGroups > 1) {   // the scanner moves the dial by itself: say so
         ImGui::PushTextWrapPos(0);
         ImGui::TextColored(pal::warnAmber(), "%s", tr("Scanning: moves to busy channels by itself — turn off Hop across the band to stay on one frequency"));
         if (S.hopMhz > 0) ImGui::TextDisabled(tr("Now at %.3f MHz, moved there: %s"), S.hopMhz, (S.hopBusy ? tr("busy") : tr("next")));
+        if (tel.hopNextHz > 0) ImGui::TextDisabled(tr("Window %d of %d, next %.3f MHz"), tel.hopGroup + 1, tel.hopGroups, tel.hopNextHz / 1e6);
         ImGui::PopTextWrapPos();
     }
     if (live(a) && tel.autoMode) {   // what the scanner opened by itself
@@ -299,7 +300,7 @@ void channelView(App& a) {
         if (!on.empty()) ImGui::TextColored(pal::okGreen(), tr("Auto, on air: %s"), on.c_str());
         if (!idle.empty()) ImGui::TextDisabled(tr("Auto, watching: %s"), idle.c_str());
         if (on.empty() && idle.empty()) ImGui::TextDisabled("%s", tr("Auto: waiting for a carrier to key up."));
-        if (tel.hopOn && tel.hopGroups > 1) ImGui::TextDisabled(tr("Scanning the band in %d captures, now %d."), tel.hopGroups, tel.hopGroup + 1);
+        if (tel.hopOn && tel.hopGroups > 1 && S.chans.empty()) ImGui::TextDisabled(tr("Scanning the band in %d captures, now %d."), tel.hopGroups, tel.hopGroup + 1);
     }
     const int nc = 11;
     if (!ImGui::BeginTable("##airch", nc, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_ScrollX, ImVec2(0, ImGui::GetContentRegionAvail().y - ImGui::GetFrameHeightWithSpacing()))) return;
@@ -404,7 +405,7 @@ void channelView(App& a) {
         ImGui::TableNextColumn(); if (ImGui::Checkbox("##s", &c.solo)) save();
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("Solo: while any channel is solo, only the solo channels play.");
         ImGui::TableNextColumn();
-        if (ImGui::Checkbox("##p", &c.priority)) { if (c.priority) for (size_t k = 0; k < S.chans.size(); k++) if (k != i) S.chans[k].priority = false; save(); }
+        if (ImGui::Checkbox("##p", &c.priority)) save();
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("Priority: takes over the scan when it opens, and pushes the other channels down in the mix.");
         ImGui::PopID();
     }
@@ -579,7 +580,7 @@ void tick(App& a) {
     for (auto& c : S.clips->takeFinished()) { S.fresh.insert(S.fresh.begin(), c); if (S.fresh.size() > 300) S.fresh.pop_back(); }
     if (live(a)) {
         const auto& t = a.rx.airband;
-        if (S.hopOn && S.autoOn && t.hopSeq != S.hopSeen && t.hopTargetHz > 0) {
+        if (S.hopOn && t.hopSeq != S.hopSeen && t.hopTargetHz > 0) {
             S.hopSeen = t.hopSeq; airportTuneCentre(a, t.hopTargetHz);
             S.hopBusy = t.hopBusy; S.hopMhz = t.hopTargetHz / 1e6;
             if (t.timeSec >= S.nextHopLog || t.timeSec < S.nextHopLog - 60) {   // one note per 5 s at most: a move every few seconds would flood the log
