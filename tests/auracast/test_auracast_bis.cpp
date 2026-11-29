@@ -154,6 +154,6 @@ int main() {
           if (pass == 2) thr = snr; else if (snr < thr - 3) break;
       }
       printf("auracast BIS threshold: SDUs received at %.0f dB carrier to noise in 1 MHz (2 of 2 seeds)\n", thr);
-      CHECK(thr <= 24, "threshold %.0f dB is above 24 dB", thr); }
+      CHECK(thr <= 15, "threshold %.0f dB is above 15 dB", thr); }
     return testSummary("auracast_bis");
 }
