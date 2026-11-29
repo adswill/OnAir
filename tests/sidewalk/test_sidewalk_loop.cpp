@@ -4,6 +4,7 @@
 // Amazon Sidewalk FSK: CRC / whitening / header round trips, hopping sequence, and GFSK loopback with carrier offset, off-centre channels,
 // clock error, the alternative whitening seed and FCS conventions, and a noise sweep (the 90 % decode SNR is printed).
 #include "dect2/sidewalk/sidewalk.h"
+#include <algorithm>
 #include <cmath>
 #include <random>
 using namespace dect2::sidewalk;
