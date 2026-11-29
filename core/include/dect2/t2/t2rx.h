@@ -115,6 +115,7 @@
 #include "dect2/hfutil/hfutil_tel.h"
 #include "dect2/pactorhf/pactorhf_tel.h"
 #include "dect2/cmmb/cmmb_tel.h"
+#include "dect2/dvbnip/dvbnip_tel.h"
 #include "dect2/rpr/rpr_tel.h"
 #include "dect2/cats/cats_tel.h"
 #include "dect2/sidewalk/sidewalk_tel.h"
@@ -289,6 +290,7 @@ struct RxTelemetry {
     Fy3Telemetry fy3m;        // valid when standard == 237 (FY-3 MPT, family 236, engine standard 238)
     CatsTelemetry cats;   // valid when standard == 901 (CATS, family 900, engine standard 902)
     SidewalkTelemetry sidewalk;   // valid when standard == 906 (Amazon Sidewalk, family 905, engine standard 907)
+    DvbNipTelemetry dvbnip;   // valid when standard == 905 (DVB-NIP, family 904, engine standard 906)
     cmmb::Telemetry cmmb;   // valid when standard == 902 (CMMB, family 901, engine standard 903)
     RprTelemetry rpr;   // valid when standard == 900 (Robust Packet, family 899, engine standard 901)
     PactorHfTelemetry pactorhf;   // valid when standard == 238, 239 or 240 (PACTOR-II / -III / -IV, families 237 .. 239, engine standards 239 .. 241)

@@ -57,6 +57,8 @@
 #include "dect2/dvbc/dvbc_tel.h"
 #include "dect2/dvbc2/dvbc2.h"
 #include "dect2/dvbc2/dvbc2_rx.h"
+#include "dect2/dvbnip/dvbnip_meta.h"
+#include "dect2/dvbnip/dvbnip_tel.h"
 #include "dect2/dvbs/dvbs_tel.h"
 #include "dect2/ebicab/ebicab_proto.h"
 #include "dect2/ebicab/ebicab_tel.h"
@@ -900,6 +902,18 @@ static void ev_dect2__CatsPacketRow(std::string& s, const dect2::CatsPacketRow& 
 static void ev_dect2__CatsEvent(std::string& s, const dect2::CatsEvent& v);
 static void ev_dect2__CatsTelemetry(std::string& s, const dect2::CatsTelemetry& v);
 static void ev_dect2__cmmb__Telemetry(std::string& s, const dect2::cmmb::Telemetry& v);
+static void ev_dect2__dvbnip__NifStream(std::string& s, const dect2::dvbnip::NifStream& v);
+static void ev_dect2__dvbnip__NifNetwork(std::string& s, const dect2::dvbnip::NifNetwork& v);
+static void ev_dect2__dvbnip__Nif(std::string& s, const dect2::dvbnip::Nif& v);
+static void ev_dect2__dvbnip__SifStream(std::string& s, const dect2::dvbnip::SifStream& v);
+static void ev_dect2__dvbnip__Sif(std::string& s, const dect2::dvbnip::Sif& v);
+static void ev_dect2__dvbnip__DvbiService(std::string& s, const dect2::dvbnip::DvbiService& v);
+static void ev_dect2__dvbnip__DvbiServiceList(std::string& s, const dect2::dvbnip::DvbiServiceList& v);
+static void ev_dect2__dvbnip__GwSession(std::string& s, const dect2::dvbnip::GwSession& v);
+static void ev_dect2__dvbnip__GatewayConfig(std::string& s, const dect2::dvbnip::GatewayConfig& v);
+static void ev_dect2__DvbNipSessionTel(std::string& s, const dect2::DvbNipSessionTel& v);
+static void ev_dect2__DvbNipFileTel(std::string& s, const dect2::DvbNipFileTel& v);
+static void ev_dect2__DvbNipTelemetry(std::string& s, const dect2::DvbNipTelemetry& v);
 static void ev_dect2__SidewalkPacketRow(std::string& s, const dect2::SidewalkPacketRow& v);
 static void ev_dect2__SidewalkEvent(std::string& s, const dect2::SidewalkEvent& v);
 static void ev_dect2__SidewalkTelemetry(std::string& s, const dect2::SidewalkTelemetry& v);
@@ -14756,6 +14770,169 @@ static void ev_dect2__cmmb__Telemetry(std::string& s, const dect2::cmmb::Telemet
     o.end();
 }
 
+static void ev_dect2__dvbnip__NifStream(std::string& s, const dect2::dvbnip::NifStream& v) {
+    detail::J o(s);
+    o.key("linkLayer"); detail::vstr(s, v.linkLayer, 4096);
+    o.key("providerName"); detail::vstr(s, v.providerName, 4096);
+    o.key("carrierId"); detail::vnum(s, (double)(v.carrierId));
+    o.key("linkId"); detail::vnum(s, (double)(v.linkId));
+    o.key("serviceId"); detail::vnum(s, (double)(v.serviceId));
+    o.key("bootstrap"); detail::vbool(s, v.bootstrap);
+    o.key("bootstrapType"); detail::vstr(s, v.bootstrapType, 4096);
+    o.key("bootstrapStatus"); detail::vstr(s, v.bootstrapStatus, 4096);
+    o.key("s2x"); detail::vbool(s, v.s2x);
+    o.key("frequencyKHz"); detail::vnum(s, (double)(v.frequencyKHz));
+    o.key("polarization"); detail::vstr(s, v.polarization, 4096);
+    o.key("modulation"); detail::vstr(s, v.modulation, 4096);
+    o.key("fec"); detail::vstr(s, v.fec, 4096);
+    o.key("receiverProfiles"); detail::vstr(s, v.receiverProfiles, 4096);
+    o.key("s2xMode"); detail::vstr(s, v.s2xMode, 4096);
+    o.key("rollOff"); detail::vnum(s, (double)(v.rollOff));
+    o.key("symbolRateKs"); detail::vnum(s, (double)(v.symbolRateKs));
+    o.key("isi"); detail::vnum(s, (double)(v.isi));
+    o.end();
+}
+
+static void ev_dect2__dvbnip__NifNetwork(std::string& s, const dect2::dvbnip::NifNetwork& v) {
+    detail::J o(s);
+    o.key("actual"); detail::vbool(s, v.actual);
+    o.key("type"); detail::vstr(s, v.type, 4096);
+    o.key("name"); detail::vstr(s, v.name, 4096);
+    o.key("providerName"); detail::vstr(s, v.providerName, 4096);
+    o.key("orbitalPosition"); detail::vnum(s, (double)(v.orbitalPosition));
+    o.key("hasPosition"); detail::vbool(s, v.hasPosition);
+    o.key("networkId"); detail::vnum(s, (double)(v.networkId));
+    o.key("streams"); { detail::Arr a(s); const size_t n = (v.streams).size(); for (size_t i = 0; i < n && i < 200; i++) { a.next(); ev_dect2__dvbnip__NifStream(s, (v.streams)[i]); } a.end(); }
+    o.end();
+}
+
+static void ev_dect2__dvbnip__Nif(std::string& s, const dect2::dvbnip::Nif& v) {
+    detail::J o(s);
+    o.key("version"); detail::vstr(s, v.version, 4096);
+    o.key("type"); detail::vstr(s, v.type, 4096);
+    o.key("networks"); { detail::Arr a(s); const size_t n = (v.networks).size(); for (size_t i = 0; i < n && i < 200; i++) { a.next(); ev_dect2__dvbnip__NifNetwork(s, (v.networks)[i]); } a.end(); }
+    o.end();
+}
+
+static void ev_dect2__dvbnip__SifStream(std::string& s, const dect2::dvbnip::SifStream& v) {
+    detail::J o(s);
+    o.key("networkId"); detail::vnum(s, (double)(v.networkId));
+    o.key("carrierId"); detail::vnum(s, (double)(v.carrierId));
+    o.key("linkId"); detail::vnum(s, (double)(v.linkId));
+    o.key("serviceId"); detail::vnum(s, (double)(v.serviceId));
+    o.key("uris"); { detail::Arr a(s); const size_t n = (v.uris).size(); for (size_t i = 0; i < n && i < 2048; i++) { a.next(); detail::vstr(s, (v.uris)[i], 4096); } a.end(); }
+    o.key("applications"); { detail::Arr a(s); const size_t n = (v.applications).size(); for (size_t i = 0; i < n && i < 2048; i++) { a.next(); detail::vstr(s, (v.applications)[i], 4096); } a.end(); }
+    o.end();
+}
+
+static void ev_dect2__dvbnip__Sif(std::string& s, const dect2::dvbnip::Sif& v) {
+    detail::J o(s);
+    o.key("version"); detail::vstr(s, v.version, 4096);
+    o.key("providerName"); detail::vstr(s, v.providerName, 4096);
+    o.key("streams"); { detail::Arr a(s); const size_t n = (v.streams).size(); for (size_t i = 0; i < n && i < 200; i++) { a.next(); ev_dect2__dvbnip__SifStream(s, (v.streams)[i]); } a.end(); }
+    o.end();
+}
+
+static void ev_dect2__dvbnip__DvbiService(std::string& s, const dect2::dvbnip::DvbiService& v) {
+    detail::J o(s);
+    o.key("uniqueId"); detail::vstr(s, v.uniqueId, 4096);
+    o.key("name"); detail::vstr(s, v.name, 4096);
+    o.key("provider"); detail::vstr(s, v.provider, 4096);
+    o.key("displayName"); detail::vstr(s, v.displayName, 4096);
+    o.key("sourceType"); detail::vstr(s, v.sourceType, 4096);
+    o.key("uri"); detail::vstr(s, v.uri, 4096);
+    o.key("serviceType"); detail::vstr(s, v.serviceType, 4096);
+    o.end();
+}
+
+static void ev_dect2__dvbnip__DvbiServiceList(std::string& s, const dect2::dvbnip::DvbiServiceList& v) {
+    detail::J o(s);
+    o.key("name"); detail::vstr(s, v.name, 4096);
+    o.key("provider"); detail::vstr(s, v.provider, 4096);
+    o.key("version"); detail::vstr(s, v.version, 4096);
+    o.key("services"); { detail::Arr a(s); const size_t n = (v.services).size(); for (size_t i = 0; i < n && i < 200; i++) { a.next(); ev_dect2__dvbnip__DvbiService(s, (v.services)[i]); } a.end(); }
+    o.end();
+}
+
+static void ev_dect2__dvbnip__GwSession(std::string& s, const dect2::dvbnip::GwSession& v) {
+    detail::J o(s);
+    o.key("protocol"); detail::vstr(s, v.protocol, 4096);
+    o.key("source"); detail::vstr(s, v.source, 4096);
+    o.key("group"); detail::vstr(s, v.group, 4096);
+    o.key("port"); detail::vnum(s, (double)(v.port));
+    o.key("tsi"); detail::vi64(s, (long long)(v.tsi));
+    o.key("maxBitrate"); detail::vu64(s, (unsigned long long)(v.maxBitrate));
+    o.key("gatewayConfig"); detail::vbool(s, v.gatewayConfig);
+    o.end();
+}
+
+static void ev_dect2__dvbnip__GatewayConfig(std::string& s, const dect2::dvbnip::GatewayConfig& v) {
+    detail::J o(s);
+    o.key("sessions"); { detail::Arr a(s); const size_t n = (v.sessions).size(); for (size_t i = 0; i < n && i < 200; i++) { a.next(); ev_dect2__dvbnip__GwSession(s, (v.sessions)[i]); } a.end(); }
+    o.end();
+}
+
+static void ev_dect2__DvbNipSessionTel(std::string& s, const dect2::DvbNipSessionTel& v) {
+    detail::J o(s);
+    o.key("name"); detail::vstr(s, v.name, 4096);
+    o.key("protocol"); detail::vstr(s, v.protocol, 4096);
+    o.key("group"); detail::vstr(s, v.group, 4096);
+    o.key("source"); detail::vstr(s, v.source, 4096);
+    o.key("port"); detail::vnum(s, (double)(v.port));
+    o.key("announcement"); detail::vbool(s, v.announcement);
+    o.key("packets"); detail::vu64(s, (unsigned long long)(v.packets));
+    o.key("bad"); detail::vu64(s, (unsigned long long)(v.bad));
+    o.key("fdtInstances"); detail::vu64(s, (unsigned long long)(v.fdtInstances));
+    o.key("files"); detail::vu64(s, (unsigned long long)(v.files));
+    o.key("filesComplete"); detail::vu64(s, (unsigned long long)(v.filesComplete));
+    o.key("bytes"); detail::vu64(s, (unsigned long long)(v.bytes));
+    o.end();
+}
+
+static void ev_dect2__DvbNipFileTel(std::string& s, const dect2::DvbNipFileTel& v) {
+    detail::J o(s);
+    o.key("session"); detail::vstr(s, v.session, 4096);
+    o.key("location"); detail::vstr(s, v.location, 4096);
+    o.key("type"); detail::vstr(s, v.type, 4096);
+    o.key("toi"); detail::vu64(s, (unsigned long long)(v.toi));
+    o.key("length"); detail::vu64(s, (unsigned long long)(v.length));
+    o.key("symbolsHave"); detail::vu64(s, (unsigned long long)(v.symbolsHave));
+    o.key("symbolsTotal"); detail::vu64(s, (unsigned long long)(v.symbolsTotal));
+    o.key("complete"); detail::vbool(s, v.complete);
+    o.key("md5"); detail::vnum(s, (double)(v.md5));
+    o.key("kind"); detail::vstr(s, v.kind, 4096);
+    o.end();
+}
+
+static void ev_dect2__DvbNipTelemetry(std::string& s, const dect2::DvbNipTelemetry& v) {
+    detail::J o(s);
+    o.key("seq"); detail::vu64(s, (unsigned long long)(v.seq));
+    o.key("state"); detail::vnum(s, (double)(v.state));
+    o.key("cfoHz"); detail::vnum(s, (double)(v.cfoHz));
+    o.key("snrDb"); detail::vnum(s, (double)(v.snrDb));
+    o.key("dataValid"); detail::vbool(s, v.dataValid);
+    o.key("blocksOk"); detail::vu64(s, (unsigned long long)(v.blocksOk));
+    o.key("blocksBad"); detail::vu64(s, (unsigned long long)(v.blocksBad));
+    o.key("phy"); ev_dect2__DvbsTelemetry(s, v.phy);
+    o.key("gseFrames"); detail::vu64(s, (unsigned long long)(v.gseFrames));
+    o.key("ipPackets"); detail::vu64(s, (unsigned long long)(v.ipPackets));
+    o.key("udpDatagrams"); detail::vu64(s, (unsigned long long)(v.udpDatagrams));
+    o.key("announcement"); detail::vbool(s, v.announcement);
+    o.key("announceSource"); detail::vstr(s, v.announceSource, 4096);
+    o.key("streamChanges"); detail::vu64(s, (unsigned long long)(v.streamChanges));
+    o.key("haveNif"); detail::vbool(s, v.haveNif);
+    o.key("haveSif"); detail::vbool(s, v.haveSif);
+    o.key("haveGateway"); detail::vbool(s, v.haveGateway);
+    o.key("nif"); ev_dect2__dvbnip__Nif(s, v.nif);
+    o.key("sif"); ev_dect2__dvbnip__Sif(s, v.sif);
+    o.key("serviceLists"); { detail::Arr a(s); const size_t n = (v.serviceLists).size(); for (size_t i = 0; i < n && i < 200; i++) { a.next(); ev_dect2__dvbnip__DvbiServiceList(s, (v.serviceLists)[i]); } a.end(); }
+    o.key("gateway"); ev_dect2__dvbnip__GatewayConfig(s, v.gateway);
+    o.key("sessions"); { detail::Arr a(s); const size_t n = (v.sessions).size(); for (size_t i = 0; i < n && i < 200; i++) { a.next(); ev_dect2__DvbNipSessionTel(s, (v.sessions)[i]); } a.end(); }
+    o.key("files"); { detail::Arr a(s); const size_t n = (v.files).size(); for (size_t i = 0; i < n && i < 200; i++) { a.next(); ev_dect2__DvbNipFileTel(s, (v.files)[i]); } a.end(); }
+    o.key("serviceCount"); detail::vu64(s, (unsigned long long)(v.serviceCount));
+    o.end();
+}
+
 static void ev_dect2__SidewalkPacketRow(std::string& s, const dect2::SidewalkPacketRow& v) {
     detail::J o(s);
     o.key("utc"); detail::vi64(s, (long long)(v.utc));
@@ -15483,6 +15660,18 @@ static const char kSchema_dect2__CatsPacketRow[] = R"JSON([{"n":"utc","l":"When 
 static const char kSchema_dect2__CatsEvent[] = R"JSON([{"n":"utc","l":"Utc","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"text","l":"Text","k":"text"}])JSON";
 static const char kSchema_dect2__CatsTelemetry[] = R"JSON([{"n":"seq","l":"Seq","k":"num"},{"n":"state","l":"0 nothing heard, 1 packets decoded","k":"num"},{"n":"cfoHz","l":"CFO Hz","u":"Hz","k":"num"},{"n":"snrDb","l":"SNR dB","u":"dB","k":"num"},{"n":"levelDb","l":"Level dB","u":"dB","k":"num"},{"n":"dataValid","l":"Data Valid","k":"bool"},{"n":"blocksOk","l":"Packets decoded","k":"num"},{"n":"blocksBad","l":"Blocks Bad","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"inputRate","l":"Input Rate","k":"num"},{"n":"packets","l":"Newest first","k":"table","s":"dect2::CatsPacketRow","f":[{"n":"utc","l":"When it was received","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"callsign","l":"Callsign","k":"text"},{"n":"ssid","l":"Ssid","k":"num"},{"n":"icon","l":"Icon","k":"num"},{"n":"hasTime","l":"Has Time","k":"bool"},{"n":"unixTime","l":"The packet's own timestamp","k":"num"},{"n":"hasGps","l":"Has Gps","k":"bool"},{"n":"lat","l":"Lat","k":"num"},{"n":"lon","l":"Lon","k":"num"},{"n":"altM","l":"Alt M","k":"num"},{"n":"speedMps","l":"Speed Mps","k":"num"},{"n":"headingDeg","l":"Heading Deg","u":"deg","k":"num"},{"n":"comment","l":"Comment","k":"text"},{"n":"whiskers","l":"Whiskers","k":"num"}],"map":{"lat":"lat","lon":"lon","label":"callsign"}},{"n":"events","l":"Newest first","k":"table","s":"dect2::CatsEvent","f":[{"n":"utc","l":"Utc","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"text","l":"Text","k":"text"}]},{"n":"levelHist","l":"Level Hist","k":"list"}])JSON";
 static const char kSchema_dect2__cmmb__Telemetry[] = R"JSON([{"n":"seq","l":"Seq","k":"num"},{"n":"state","l":"0 no lock, 1 locked, 2 decoding","k":"num"},{"n":"cfoHz","l":"CFO Hz","u":"Hz","k":"num"},{"n":"snrDb","l":"SNR dB","u":"dB","k":"num"},{"n":"dataValid","l":"Data Valid","k":"bool"},{"n":"blocksOk","l":"Blocks OK","k":"num"},{"n":"blocksBad","l":"Blocks Bad","k":"num"},{"n":"blocksDropped","l":"LDPC codewords skipped","k":"num"},{"n":"locked","l":"Locked","k":"bool"},{"n":"slotNumber","l":"Slot Number","k":"num"},{"n":"modulation","l":"0 BPSK, 1 QPSK, 2 16QAM","k":"num"},{"n":"rate","l":"0 = 1/2, 1 = 3/4","k":"num"},{"n":"rsCode","l":"Rs Code","k":"num"},{"n":"merDb","l":"Mer dB","u":"dB","k":"num"},{"n":"ldpcIterations","l":"Ldpc Iterations","k":"num"},{"n":"packets","l":"Packets","k":"num"},{"n":"rsErrors","l":"Rs Errors","k":"num"},{"n":"netMbps","l":"Net Mbps","k":"num"},{"n":"scramblerOption","l":"Scrambler Option","k":"num"},{"n":"mfIdMask","l":"Bit i set when MF_ID i was seen","k":"num"},{"n":"cells","l":"Equalised data carriers of the last slot","k":"const"}])JSON";
+static const char kSchema_dect2__dvbnip__NifStream[] = R"JSON([{"n":"linkLayer","l":"\"GSE-Lite\", \"TS\"","k":"text"},{"n":"providerName","l":"Provider Name","k":"text"},{"n":"carrierId","l":"Carrier ID","k":"num"},{"n":"linkId","l":"Link ID","k":"num"},{"n":"serviceId","l":"Service ID","k":"num"},{"n":"bootstrap","l":"Bootstrap","k":"bool"},{"n":"bootstrapType","l":"Bootstrap Type","k":"text"},{"n":"bootstrapStatus","l":"Bootstrap Status","k":"text"},{"n":"s2x","l":"DVBS2X_NIPDeliveryParameters","k":"bool"},{"n":"frequencyKHz","l":"As signalled","u":"Hz","k":"num"},{"n":"polarization","l":"Polarization","k":"text"},{"n":"modulation","l":"Modulation","k":"text"},{"n":"fec","l":"FEC","k":"text"},{"n":"receiverProfiles","l":"Receiver Profiles","k":"text"},{"n":"s2xMode","l":"S2x Mode","k":"text"},{"n":"rollOff","l":"Roll Off","k":"num"},{"n":"symbolRateKs","l":"Symbol Rate Ks","k":"num"},{"n":"isi","l":"Input_stream_identifier","k":"num"}])JSON";
+static const char kSchema_dect2__dvbnip__NifNetwork[] = R"JSON([{"n":"actual","l":"ActualBroadcastNetwork","k":"bool"},{"n":"type","l":"Type","k":"text"},{"n":"name","l":"Name","k":"text"},{"n":"providerName","l":"Provider Name","k":"text"},{"n":"orbitalPosition","l":"Degrees, west negative","u":"deg","k":"num"},{"n":"hasPosition","l":"Has Position","k":"bool"},{"n":"networkId","l":"Network ID","k":"num"},{"n":"streams","l":"Streams","k":"table","s":"dect2::dvbnip::NifStream","f":[{"n":"linkLayer","l":"\"GSE-Lite\", \"TS\"","k":"text"},{"n":"providerName","l":"Provider Name","k":"text"},{"n":"carrierId","l":"Carrier ID","k":"num"},{"n":"linkId","l":"Link ID","k":"num"},{"n":"serviceId","l":"Service ID","k":"num"},{"n":"bootstrap","l":"Bootstrap","k":"bool"},{"n":"bootstrapType","l":"Bootstrap Type","k":"text"},{"n":"bootstrapStatus","l":"Bootstrap Status","k":"text"},{"n":"s2x","l":"DVBS2X_NIPDeliveryParameters","k":"bool"},{"n":"frequencyKHz","l":"As signalled","u":"Hz","k":"num"},{"n":"polarization","l":"Polarization","k":"text"},{"n":"modulation","l":"Modulation","k":"text"},{"n":"fec","l":"FEC","k":"text"},{"n":"receiverProfiles","l":"Receiver Profiles","k":"text"},{"n":"s2xMode","l":"S2x Mode","k":"text"},{"n":"rollOff","l":"Roll Off","k":"num"},{"n":"symbolRateKs","l":"Symbol Rate Ks","k":"num"},{"n":"isi","l":"Input_stream_identifier","k":"num"}]}])JSON";
+static const char kSchema_dect2__dvbnip__Nif[] = R"JSON([{"n":"version","l":"VersionUpdate, NIFType","k":"text"},{"n":"type","l":"VersionUpdate, NIFType","k":"text"},{"n":"networks","l":"Networks","k":"table","s":"dect2::dvbnip::NifNetwork","f":[{"n":"actual","l":"ActualBroadcastNetwork","k":"bool"},{"n":"type","l":"Type","k":"text"},{"n":"name","l":"Name","k":"text"},{"n":"providerName","l":"Provider Name","k":"text"},{"n":"orbitalPosition","l":"Degrees, west negative","u":"deg","k":"num"},{"n":"hasPosition","l":"Has Position","k":"bool"},{"n":"networkId","l":"Network ID","k":"num"},{"n":"streams","l":"Streams","k":"table","s":"dect2::dvbnip::NifStream","f":[{"n":"linkLayer","l":"\"GSE-Lite\", \"TS\"","k":"text"},{"n":"providerName","l":"Provider Name","k":"text"},{"n":"carrierId","l":"Carrier ID","k":"num"},{"n":"linkId","l":"Link ID","k":"num"},{"n":"serviceId","l":"Service ID","k":"num"},{"n":"bootstrap","l":"Bootstrap","k":"bool"},{"n":"bootstrapType","l":"Bootstrap Type","k":"text"},{"n":"bootstrapStatus","l":"Bootstrap Status","k":"text"},{"n":"s2x","l":"DVBS2X_NIPDeliveryParameters","k":"bool"},{"n":"frequencyKHz","l":"As signalled","u":"Hz","k":"num"},{"n":"polarization","l":"Polarization","k":"text"},{"n":"modulation","l":"Modulation","k":"text"},{"n":"fec","l":"FEC","k":"text"},{"n":"receiverProfiles","l":"Receiver Profiles","k":"text"},{"n":"s2xMode","l":"S2x Mode","k":"text"},{"n":"rollOff","l":"Roll Off","k":"num"},{"n":"symbolRateKs","l":"Symbol Rate Ks","k":"num"},{"n":"isi","l":"Input_stream_identifier","k":"num"}]}]}])JSON";
+static const char kSchema_dect2__dvbnip__SifStream[] = R"JSON([{"n":"networkId","l":"Network ID","k":"num"},{"n":"carrierId","l":"Carrier ID","k":"num"},{"n":"linkId","l":"Link ID","k":"num"},{"n":"serviceId","l":"Service ID","k":"num"},{"n":"uris","l":"Service lists, manifests, content guides","k":"lines"},{"n":"applications","l":"InteractiveApplications/ApplicationURI","k":"lines"}])JSON";
+static const char kSchema_dect2__dvbnip__Sif[] = R"JSON([{"n":"version","l":"Version","k":"text"},{"n":"providerName","l":"Provider Name","k":"text"},{"n":"streams","l":"Streams","k":"table","s":"dect2::dvbnip::SifStream","f":[{"n":"networkId","l":"Network ID","k":"num"},{"n":"carrierId","l":"Carrier ID","k":"num"},{"n":"linkId","l":"Link ID","k":"num"},{"n":"serviceId","l":"Service ID","k":"num"},{"n":"uris","l":"Service lists, manifests, content guides","k":"lines"},{"n":"applications","l":"InteractiveApplications/ApplicationURI","k":"lines"}]}])JSON";
+static const char kSchema_dect2__dvbnip__DvbiService[] = R"JSON([{"n":"uniqueId","l":"Unique ID","k":"text"},{"n":"name","l":"Name","k":"text"},{"n":"provider","l":"Provider","k":"text"},{"n":"displayName","l":"Display Name","k":"text"},{"n":"sourceType","l":"Source Type","k":"text"},{"n":"uri","l":"Uri","k":"text"},{"n":"serviceType","l":"Service Type","k":"text"}])JSON";
+static const char kSchema_dect2__dvbnip__DvbiServiceList[] = R"JSON([{"n":"name","l":"Name","k":"text"},{"n":"provider","l":"Provider","k":"text"},{"n":"version","l":"Version","k":"text"},{"n":"services","l":"Services","k":"table","s":"dect2::dvbnip::DvbiService","f":[{"n":"uniqueId","l":"Unique ID","k":"text"},{"n":"name","l":"Name","k":"text"},{"n":"provider","l":"Provider","k":"text"},{"n":"displayName","l":"Display Name","k":"text"},{"n":"sourceType","l":"Source Type","k":"text"},{"n":"uri","l":"Uri","k":"text"},{"n":"serviceType","l":"Service Type","k":"text"}]}])JSON";
+static const char kSchema_dect2__dvbnip__GwSession[] = R"JSON([{"n":"protocol","l":"\"FLUTE\" or \"ROUTE\"","k":"text"},{"n":"source","l":"NetworkSourceAddress, NetworkDestinationGroupAddress","k":"text"},{"n":"group","l":"NetworkSourceAddress, NetworkDestinationGroupAddress","k":"text"},{"n":"port","l":"Port","k":"num"},{"n":"tsi","l":"MediaTransportSessionIdentifier, -1 not given","k":"num"},{"n":"maxBitrate","l":"Max Bitrate","k":"num"},{"n":"gatewayConfig","l":"The session that carries the gateway configuration","k":"bool"}])JSON";
+static const char kSchema_dect2__dvbnip__GatewayConfig[] = R"JSON([{"n":"sessions","l":"Sessions","k":"table","s":"dect2::dvbnip::GwSession","f":[{"n":"protocol","l":"\"FLUTE\" or \"ROUTE\"","k":"text"},{"n":"source","l":"NetworkSourceAddress, NetworkDestinationGroupAddress","k":"text"},{"n":"group","l":"NetworkSourceAddress, NetworkDestinationGroupAddress","k":"text"},{"n":"port","l":"Port","k":"num"},{"n":"tsi","l":"MediaTransportSessionIdentifier, -1 not given","k":"num"},{"n":"maxBitrate","l":"Max Bitrate","k":"num"},{"n":"gatewayConfig","l":"The session that carries the gateway configuration","k":"bool"}]}])JSON";
+static const char kSchema_dect2__DvbNipSessionTel[] = R"JSON([{"n":"name","l":"Protocol \"FLUTE\"","k":"text"},{"n":"protocol","l":"Protocol \"FLUTE\"","k":"text"},{"n":"group","l":"Protocol \"FLUTE\"","k":"text"},{"n":"source","l":"Protocol \"FLUTE\"","k":"text"},{"n":"port","l":"Port","k":"num"},{"n":"announcement","l":"Announcement","k":"bool"},{"n":"packets","l":"Packets","k":"num"},{"n":"bad","l":"Bad","k":"num"},{"n":"fdtInstances","l":"Fdt Instances","k":"num"},{"n":"files","l":"Files","k":"num"},{"n":"filesComplete","l":"Files Complete","k":"num"},{"n":"bytes","l":"Bytes","k":"num"}])JSON";
+static const char kSchema_dect2__DvbNipFileTel[] = R"JSON([{"n":"session","l":"\"announcement\" or \"group:port\" of a service session","k":"text"},{"n":"location","l":"Content-Location and Content-Type from the FDT","k":"text"},{"n":"type","l":"Content-Location and Content-Type from the FDT","k":"text"},{"n":"toi","l":"Toi","k":"num"},{"n":"length","l":"Length","k":"num"},{"n":"symbolsHave","l":"Symbols Have","k":"num"},{"n":"symbolsTotal","l":"Symbols Total","k":"num"},{"n":"complete","l":"Complete","k":"bool"},{"n":"md5","l":"1 matched, 0 did not, -1 none given","k":"num"},{"n":"kind","l":"\"nif\", \"sif\", \"servicelist\", \"gateway\", \"slep\", \"mpd\", \"segment\", \"\" for a complete file","k":"text"}])JSON";
+static const char kSchema_dect2__DvbNipTelemetry[] = R"JSON([{"n":"seq","l":"Grows with every change of the physical layer report or of anything below, never restarts","k":"num"},{"n":"state","l":"0 searching, 1 partly locked, 2 locked and decoding","k":"num"},{"n":"cfoHz","l":"CFO Hz","u":"Hz","k":"num"},{"n":"snrDb","l":"SNR dB","u":"dB","k":"num"},{"n":"dataValid","l":"Announcement files are arriving","k":"bool"},{"n":"blocksOk","l":"Blocks OK","k":"num"},{"n":"blocksBad","l":"Blocks Bad","k":"num"},{"n":"phy","l":"The whole physical layer report","k":"obj","s":"dect2::DvbsTelemetry","f":[{"n":"seq","l":"Grows with every report and never restarts","k":"num"},{"n":"state","l":"0 searching, 1 partly locked, 2 locked and decoding","k":"num"},{"n":"cfoHz","l":"Carrier offset: where the carrier is relative to the centre of the input","u":"Hz","k":"num"},{"n":"snrDb","l":"Signal-to-noise ratio of what the mode decodes: Es/N0 in dB, from the symbols","u":"dB","k":"num"},{"n":"dataValid","l":"Payload is coming out","k":"bool"},{"n":"blocksOk","l":"FEC frames","k":"num"},{"n":"blocksBad","l":"FEC frames","k":"num"},{"n":"standard","l":"0 not known yet, 1 DVB-S, 2 DVB-S2, 3 DVB-S2X","k":"num"},{"n":"signalNote","l":"Signal Note","k":"text"},{"n":"symbolRate","l":"Hz, the rate the receiver is using now","u":"Hz","k":"num"},{"n":"symbolRateManual","l":"Symbol Rate Manual","k":"bool"},{"n":"symbolRateSpectrum","l":"Hz, from the -3 dB width of the spectrum","u":"Hz","k":"num"},{"n":"symbolRateLoop","l":"Hz, what the timing loop settled on","u":"Hz","k":"num"},{"n":"spectrumSnrDb","l":"Plateau of the carrier over the noise floor in the spectrum","u":"dB","k":"num"},{"n":"spectrumFitRms","l":"How well the spectrum looks like a raised cosine carrier","k":"num"},{"n":"rollOff","l":"The roll-off the matched filter uses","k":"num"},{"n":"rollOffSource","l":"0 assumed, 1 measured from the spectrum, 2 signalled in the stream","k":"num"},{"n":"modulation","l":"0 QPSK, 1 8PSK","k":"num"},{"n":"modulationName","l":"\"QPSK\" ","k":"text"},{"n":"codeRate","l":"\"2/3\" ","k":"text"},{"n":"frameSize","l":"DVB-S2: 0 not known, 1 normal","k":"num"},{"n":"modcod","l":"DVB-S2 MODCOD number","k":"num"},{"n":"pilots","l":"Pilots","k":"bool"},{"n":"inverted","l":"The spectrum is turned around","k":"bool"},{"n":"vcm","l":"The MODCOD changes from frame to frame","k":"bool"},{"n":"isi","l":"DVB-S2 multiple input streams: the stream that is decoded, -1 single stream or not known","k":"num"},{"n":"plScramblingCode","l":"DVB-S2 physical layer scrambling code","k":"num"},{"n":"netBitrate","l":"Transport stream bit rate","k":"num"},{"n":"merDb","l":"Modulation error ratio of the symbols","u":"dB","k":"num"},{"n":"preFecBer","l":"Bit error rate before the error correction","k":"num"},{"n":"ldpcIterAvg","l":"DVB-S2: average LDPC iterations per frame","k":"num"},{"n":"computeMode","l":"The choice that is set: 0 CPU, 1 GPU, 2 auto","k":"num"},{"n":"gpuAvailable","l":"A graphics processor that the error correction can use","k":"bool"},{"n":"onGpu","l":"The last frames","k":"bool"},{"n":"bchOk","l":"DVB-S2 BCH decoder: frames fixed or clean / not decodable","k":"num"},{"n":"bchBad","l":"DVB-S2 BCH decoder: frames fixed or clean / not decodable","k":"num"},{"n":"rsClean","l":"DVB-S Reed-Solomon","k":"num"},{"n":"rsCorrected","l":"DVB-S Reed-Solomon","k":"num"},{"n":"rsFailed","l":"DVB-S Reed-Solomon","k":"num"},{"n":"packets","l":"Transport stream packets delivered","k":"num"},{"n":"packetsBad","l":"... of which carry the transport error indicator","k":"num"},{"n":"framesSeen","l":"DVB-S2 PLFRAMEs seen","k":"num"},{"n":"framesDummy","l":"Dummy PLFRAMEs among them","k":"num"},{"n":"framesUnsupported","l":"DVB-S2X frames among them that are followed but not decoded","k":"num"},{"n":"crcErrors","l":"DVB-S2 user packet CRC-8 mismatches","k":"num"},{"n":"gseFrames","l":"DVB-S2 frames that carry a generic stream","k":"num"},{"n":"lockSpectrum","l":"A carrier was found in the spectrum","k":"bool"},{"n":"lockTiming","l":"The symbol timing loop has settled","k":"bool"},{"n":"lockCarrier","l":"The carrier phase is tracked","k":"bool"},{"n":"lockFrame","l":"DVB-S2: PLFRAME headers are found where they should be","k":"bool"},{"n":"lockFec","l":"The error correction delivers","k":"bool"},{"n":"tsLock","l":"Transport stream packets are flowing","k":"bool"},{"n":"secsSinceLock","l":"Seconds since the transport stream lock was gained","k":"num"},{"n":"cells","l":"Recent symbols after carrier recovery, at most 2048, unit mean power","k":"const"},{"n":"psdDb","l":"Spectrum of the input, 0 dB at the peak, over the whole input rate","u":"dB","k":"list"},{"n":"psdSpanHz","l":"The width psdDb covers","u":"Hz","k":"num"},{"n":"carrierLoHz","l":"The -3 dB edges of the carrier in the spectrum, relative to the centre","u":"Hz","k":"num"},{"n":"carrierHiHz","l":"The -3 dB edges of the carrier in the spectrum, relative to the centre","u":"Hz","k":"num"},{"n":"merHistory","l":"MER of the last frames or blocks of symbols, oldest first","k":"list"},{"n":"ip","l":"IP data in the stream","k":"obj","s":"dect2::DvbsIpTel","f":[{"n":"active","l":"IP packets are being decoded","k":"bool"},{"n":"source","l":"\"GSE","k":"text"},{"n":"gseFields","l":"Gse Fields","k":"num"},{"n":"packets","l":"Packets","k":"num"},{"n":"bytes","l":"Bytes","k":"num"},{"n":"ipv4","l":"Ipv4","k":"num"},{"n":"ipv6","l":"Ipv6","k":"num"},{"n":"fragments","l":"Fragments","k":"num"},{"n":"reassembled","l":"Reassembled","k":"num"},{"n":"mpePackets","l":"Mpe Packets","k":"num"},{"n":"ulePackets","l":"Ule Packets","k":"num"},{"n":"protocols","l":"By name or port, most packets first","k":"list"},{"n":"udpPorts","l":"By name or port, most packets first","k":"list"},{"n":"tcpPorts","l":"By name or port, most packets first","k":"list"},{"n":"flows","l":"The biggest, by bytes","k":"table","s":"dect2::DvbsIpFlow","f":[{"n":"src","l":"Src","k":"text"},{"n":"dst","l":"Dst","k":"text"},{"n":"protocol","l":"Protocol","k":"text"},{"n":"sport","l":"Sport","k":"num"},{"n":"dport","l":"Dport","k":"num"},{"n":"packets","l":"Packets","k":"num"},{"n":"bytes","l":"Bytes","k":"num"},{"n":"encrypted","l":"The headers are good but the UDP checksums fail: the payload was changed in transit","k":"bool"}]},{"n":"flowCount","l":"Flow Count","k":"num"},{"n":"encryptedFlows","l":"Encrypted Flows","k":"num"},{"n":"otherPdus","l":"Non-IP GSE PDUs by protocol type","k":"list"},{"n":"otherEntropy","l":"Bits per byte of those","k":"num"},{"n":"otherEncrypted","l":"They read as random bytes: ciphertext, not decoded","k":"bool"},{"n":"labels","l":"The busiest GSE labels","k":"table","s":"dect2::DvbsIpLabel","f":[{"n":"label","l":"Label","k":"text"},{"n":"pdus","l":"Pdus","k":"num"},{"n":"bytes","l":"Bytes","k":"num"},{"n":"ip","l":"Ip","k":"num"},{"n":"addrs","l":"Addrs","k":"lines"},{"n":"modcods","l":"\"QPSK 5/6 41 %, 16APSK 3/4 59 %\": where the bytes went","k":"text"}]},{"n":"media","l":"Multicast RTP and MPEG-TS streams","k":"table","s":"dect2::DvbsMediaFlow","f":[{"n":"dst","l":"Dst","k":"text"},{"n":"src","l":"Src","k":"text"},{"n":"kind","l":"Kind","k":"text"},{"n":"codec","l":"Codec","k":"text"},{"n":"port","l":"Port","k":"num"},{"n":"packets","l":"Packets","k":"num"},{"n":"bytes","l":"Bytes","k":"num"},{"n":"lost","l":"Lost","k":"num"},{"n":"kbps","l":"Kbps","k":"num"},{"n":"services","l":"MPEG-TS flows: the programmes found in them","k":"lines"},{"n":"scrambled","l":"Transport packets of the flow are scrambled: only labelled","k":"bool"}]},{"n":"sdp","l":"SAP/SDP announcements","k":"table","s":"dect2::DvbsSdp","f":[{"n":"name","l":"Media: \"audio 5004","k":"text"},{"n":"info","l":"Media: \"audio 5004","k":"text"},{"n":"address","l":"Media: \"audio 5004","k":"text"},{"n":"source","l":"Media: \"audio 5004","k":"text"},{"n":"media","l":"Media: \"audio 5004","k":"text"},{"n":"seen","l":"Seen","k":"num"}]},{"n":"labelCount","l":"Label Count","k":"num"},{"n":"pcapPath","l":"The PCAP file being written","k":"text"},{"n":"pcapPackets","l":"Pcap Packets","k":"num"},{"n":"pcapBytes","l":"Pcap Bytes","k":"num"}]},{"n":"superframe","l":"The super-frames found","k":"text"},{"n":"streams","l":"The input streams of a DVB-S2 carrier","k":"table","s":"dect2::DvbsStream","f":[{"n":"isi","l":"0 for a single stream","k":"num"},{"n":"single","l":"Single","k":"bool"},{"n":"decoded","l":"The transport stream that is being decoded","k":"bool"},{"n":"content","l":"\"transport stream\", \"GSE\", \"GSE-HEM\", \"GSE-Lite\", \"transport packets in a generic stream","k":"text"},{"n":"ccm","l":"Ccm","k":"bool"},{"n":"issyi","l":"Issyi","k":"bool"},{"n":"npd","l":"Npd","k":"bool"},{"n":"hem","l":"Hem","k":"bool"},{"n":"frames","l":"Frames","k":"num"},{"n":"modcods","l":"\"QPSK 1/3 100 %\"","k":"text"},{"n":"bps","l":"Useful bit rate","k":"num"}]},{"n":"cid","l":"Carrier identification, when looked for","k":"obj","s":"dect2::DvbsCid","f":[{"n":"on","l":"Looking for it","k":"bool"},{"n":"acquired","l":"Acquired","k":"bool"},{"n":"offsetHz","l":"Against the host carrier's centre","u":"Hz","k":"num"},{"n":"snrDb","l":"Despread, per bit","u":"dB","k":"num"},{"n":"bits","l":"Bits","k":"num"},{"n":"frames","l":"Frames","k":"num"},{"n":"badFrames","l":"Bad Frames","k":"num"},{"n":"clockPpm","l":"Clock Ppm","u":"ppm","k":"num"},{"n":"haveGuid","l":"Have Guid","k":"bool"},{"n":"guid","l":"\"CC:XX:...:XX\"","k":"text"},{"n":"mac","l":"The MAC address the identifier encapsulates, if it does","k":"text"},{"n":"havePosition","l":"Have Position","k":"bool"},{"n":"latitude","l":"Latitude","k":"num"},{"n":"longitude","l":"Longitude","k":"num"},{"n":"telephone","l":"Telephone","k":"text"},{"n":"text","l":"Text","k":"text"}]},{"n":"carriers","l":"Every carrier seen in the spectrum","k":"table","s":"dect2::DvbsCarrier","f":[{"n":"centerHz","l":"Offset from the centre of the input","u":"Hz","k":"num"},{"n":"rateHz","l":"Symbol rate from the -3 dB width","u":"Hz","k":"num"},{"n":"rollOff","l":"0: not measured","k":"num"},{"n":"snrDb","l":"Plateau over the noise floor","u":"dB","k":"num"},{"n":"levelDb","l":"Plateau level relative to the strongest carrier","u":"dB","k":"num"},{"n":"selected","l":"The receiver works on this one","k":"bool"}]},{"n":"symbolDumpPath","l":"The symbol file being written","k":"text"},{"n":"symbolDumpCount","l":"Symbols written","k":"num"},{"n":"carrierPicked","l":"The user chose a carrier from the survey","k":"bool"},{"n":"carrierPickHz","l":"... at this offset","u":"Hz","k":"num"}]},{"n":"gseFrames","l":"Gse Frames","k":"num"},{"n":"ipPackets","l":"Ip Packets","k":"num"},{"n":"udpDatagrams","l":"Udp Datagrams","k":"num"},{"n":"announcement","l":"The announcement channel was seen","k":"bool"},{"n":"announceSource","l":"Source address of the announcement channel","k":"text"},{"n":"streamChanges","l":"Times the announcement channel source address changed","k":"num"},{"n":"haveNif","l":"Have Nif","k":"bool"},{"n":"haveSif","l":"Have Sif","k":"bool"},{"n":"haveGateway","l":"Have Gateway","k":"bool"},{"n":"nif","l":"Nif","k":"obj","s":"dect2::dvbnip::Nif","f":[{"n":"version","l":"VersionUpdate, NIFType","k":"text"},{"n":"type","l":"VersionUpdate, NIFType","k":"text"},{"n":"networks","l":"Networks","k":"table","s":"dect2::dvbnip::NifNetwork","f":[{"n":"actual","l":"ActualBroadcastNetwork","k":"bool"},{"n":"type","l":"Type","k":"text"},{"n":"name","l":"Name","k":"text"},{"n":"providerName","l":"Provider Name","k":"text"},{"n":"orbitalPosition","l":"Degrees, west negative","u":"deg","k":"num"},{"n":"hasPosition","l":"Has Position","k":"bool"},{"n":"networkId","l":"Network ID","k":"num"},{"n":"streams","l":"Streams","k":"table","s":"dect2::dvbnip::NifStream","f":[{"n":"linkLayer","l":"\"GSE-Lite\", \"TS\"","k":"text"},{"n":"providerName","l":"Provider Name","k":"text"},{"n":"carrierId","l":"Carrier ID","k":"num"},{"n":"linkId","l":"Link ID","k":"num"},{"n":"serviceId","l":"Service ID","k":"num"},{"n":"bootstrap","l":"Bootstrap","k":"bool"},{"n":"bootstrapType","l":"Bootstrap Type","k":"text"},{"n":"bootstrapStatus","l":"Bootstrap Status","k":"text"},{"n":"s2x","l":"DVBS2X_NIPDeliveryParameters","k":"bool"},{"n":"frequencyKHz","l":"As signalled","u":"Hz","k":"num"},{"n":"polarization","l":"Polarization","k":"text"},{"n":"modulation","l":"Modulation","k":"text"},{"n":"fec","l":"FEC","k":"text"},{"n":"receiverProfiles","l":"Receiver Profiles","k":"text"},{"n":"s2xMode","l":"S2x Mode","k":"text"},{"n":"rollOff","l":"Roll Off","k":"num"},{"n":"symbolRateKs","l":"Symbol Rate Ks","k":"num"},{"n":"isi","l":"Input_stream_identifier","k":"num"}]}]}]},{"n":"sif","l":"Sif","k":"obj","s":"dect2::dvbnip::Sif","f":[{"n":"version","l":"Version","k":"text"},{"n":"providerName","l":"Provider Name","k":"text"},{"n":"streams","l":"Streams","k":"table","s":"dect2::dvbnip::SifStream","f":[{"n":"networkId","l":"Network ID","k":"num"},{"n":"carrierId","l":"Carrier ID","k":"num"},{"n":"linkId","l":"Link ID","k":"num"},{"n":"serviceId","l":"Service ID","k":"num"},{"n":"uris","l":"Service lists, manifests, content guides","k":"lines"},{"n":"applications","l":"InteractiveApplications/ApplicationURI","k":"lines"}]}]},{"n":"serviceLists","l":"Service Lists","k":"table","s":"dect2::dvbnip::DvbiServiceList","f":[{"n":"name","l":"Name","k":"text"},{"n":"provider","l":"Provider","k":"text"},{"n":"version","l":"Version","k":"text"},{"n":"services","l":"Services","k":"table","s":"dect2::dvbnip::DvbiService","f":[{"n":"uniqueId","l":"Unique ID","k":"text"},{"n":"name","l":"Name","k":"text"},{"n":"provider","l":"Provider","k":"text"},{"n":"displayName","l":"Display Name","k":"text"},{"n":"sourceType","l":"Source Type","k":"text"},{"n":"uri","l":"Uri","k":"text"},{"n":"serviceType","l":"Service Type","k":"text"}]}]},{"n":"gateway","l":"Gateway","k":"obj","s":"dect2::dvbnip::GatewayConfig","f":[{"n":"sessions","l":"Sessions","k":"table","s":"dect2::dvbnip::GwSession","f":[{"n":"protocol","l":"\"FLUTE\" or \"ROUTE\"","k":"text"},{"n":"source","l":"NetworkSourceAddress, NetworkDestinationGroupAddress","k":"text"},{"n":"group","l":"NetworkSourceAddress, NetworkDestinationGroupAddress","k":"text"},{"n":"port","l":"Port","k":"num"},{"n":"tsi","l":"MediaTransportSessionIdentifier, -1 not given","k":"num"},{"n":"maxBitrate","l":"Max Bitrate","k":"num"},{"n":"gatewayConfig","l":"The session that carries the gateway configuration","k":"bool"}]}]},{"n":"sessions","l":"Sessions","k":"table","s":"dect2::DvbNipSessionTel","f":[{"n":"name","l":"Protocol \"FLUTE\"","k":"text"},{"n":"protocol","l":"Protocol \"FLUTE\"","k":"text"},{"n":"group","l":"Protocol \"FLUTE\"","k":"text"},{"n":"source","l":"Protocol \"FLUTE\"","k":"text"},{"n":"port","l":"Port","k":"num"},{"n":"announcement","l":"Announcement","k":"bool"},{"n":"packets","l":"Packets","k":"num"},{"n":"bad","l":"Bad","k":"num"},{"n":"fdtInstances","l":"Fdt Instances","k":"num"},{"n":"files","l":"Files","k":"num"},{"n":"filesComplete","l":"Files Complete","k":"num"},{"n":"bytes","l":"Bytes","k":"num"}]},{"n":"files","l":"The files of every session, announcement first","k":"table","s":"dect2::DvbNipFileTel","f":[{"n":"session","l":"\"announcement\" or \"group:port\" of a service session","k":"text"},{"n":"location","l":"Content-Location and Content-Type from the FDT","k":"text"},{"n":"type","l":"Content-Location and Content-Type from the FDT","k":"text"},{"n":"toi","l":"Toi","k":"num"},{"n":"length","l":"Length","k":"num"},{"n":"symbolsHave","l":"Symbols Have","k":"num"},{"n":"symbolsTotal","l":"Symbols Total","k":"num"},{"n":"complete","l":"Complete","k":"bool"},{"n":"md5","l":"1 matched, 0 did not, -1 none given","k":"num"},{"n":"kind","l":"\"nif\", \"sif\", \"servicelist\", \"gateway\", \"slep\", \"mpd\", \"segment\", \"\" for a complete file","k":"text"}]},{"n":"serviceCount","l":"Services in all the service lists","k":"num"}])JSON";
 static const char kSchema_dect2__SidewalkPacketRow[] = R"JSON([{"n":"utc","l":"Utc","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"channel","l":"Grid channel 0..128","k":"num"},{"n":"chanMhz","l":"Chan Mhz","u":"MHz","k":"num"},{"n":"rssiDb","l":"Burst power, dB re full scale","u":"dB","k":"num"},{"n":"cfoHz","l":"CFO Hz","u":"Hz","k":"num"},{"n":"kind","l":"\"beacon\", \"data\", \"network data\", \"ack\"","k":"text"},{"n":"beacon","l":"Beacon","k":"bool"},{"n":"gwId","l":"Beacon","k":"num"},{"n":"panId","l":"Beacon","k":"num"},{"n":"hopSeed","l":"Hop Seed","k":"num"},{"n":"hopSeq","l":"Hop Seq","k":"num"},{"n":"hasAddr","l":"Has Addr","k":"bool"},{"n":"src","l":"Formats: 0 cloud, 1 global device id","k":"num"},{"n":"dst","l":"Formats: 0 cloud, 1 global device id","k":"num"},{"n":"srcFmt","l":"Formats: 0 cloud, 1 global device id","k":"num"},{"n":"dstFmt","l":"Formats: 0 cloud, 1 global device id","k":"num"},{"n":"seqNum","l":"Seq Num","k":"num"},{"n":"payloadLen","l":"Payload Len","k":"num"},{"n":"crcVariant","l":"CRC Variant","k":"num"}])JSON";
 static const char kSchema_dect2__SidewalkEvent[] = R"JSON([{"n":"utc","l":"Utc","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"text","l":"Text","k":"text"}])JSON";
 static const char kSchema_dect2__SidewalkTelemetry[] = R"JSON([{"n":"seq","l":"Seq","k":"num"},{"n":"state","l":"0 nothing heard, 1 packets decoded","k":"num"},{"n":"cfoHz","l":"CFO Hz","u":"Hz","k":"num"},{"n":"snrDb","l":"SNR dB","u":"dB","k":"num"},{"n":"levelDb","l":"Level dB","u":"dB","k":"num"},{"n":"dataValid","l":"Data Valid","k":"bool"},{"n":"blocksOk","l":"Blocks OK","k":"num"},{"n":"blocksBad","l":"Blocks Bad","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"inputRate","l":"Input Rate","k":"num"},{"n":"channelsListened","l":"Channels Listened","k":"num"},{"n":"perChannel","l":"Packets per listened channel","k":"list"},{"n":"channelIds","l":"Grid channel of each entry","k":"list"},{"n":"packets","l":"Newest first","k":"table","s":"dect2::SidewalkPacketRow","f":[{"n":"utc","l":"Utc","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"channel","l":"Grid channel 0..128","k":"num"},{"n":"chanMhz","l":"Chan Mhz","u":"MHz","k":"num"},{"n":"rssiDb","l":"Burst power, dB re full scale","u":"dB","k":"num"},{"n":"cfoHz","l":"CFO Hz","u":"Hz","k":"num"},{"n":"kind","l":"\"beacon\", \"data\", \"network data\", \"ack\"","k":"text"},{"n":"beacon","l":"Beacon","k":"bool"},{"n":"gwId","l":"Beacon","k":"num"},{"n":"panId","l":"Beacon","k":"num"},{"n":"hopSeed","l":"Hop Seed","k":"num"},{"n":"hopSeq","l":"Hop Seq","k":"num"},{"n":"hasAddr","l":"Has Addr","k":"bool"},{"n":"src","l":"Formats: 0 cloud, 1 global device id","k":"num"},{"n":"dst","l":"Formats: 0 cloud, 1 global device id","k":"num"},{"n":"srcFmt","l":"Formats: 0 cloud, 1 global device id","k":"num"},{"n":"dstFmt","l":"Formats: 0 cloud, 1 global device id","k":"num"},{"n":"seqNum","l":"Seq Num","k":"num"},{"n":"payloadLen","l":"Payload Len","k":"num"},{"n":"crcVariant","l":"CRC Variant","k":"num"}]},{"n":"events","l":"Events","k":"table","s":"dect2::SidewalkEvent","f":[{"n":"utc","l":"Utc","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"text","l":"Text","k":"text"}]},{"n":"levelHist","l":"Level Hist","k":"list"}])JSON";
@@ -15833,6 +16022,7 @@ static bool put_899(const RxTelemetry& rx, std::string& s) { ev_dect2__EspnowTel
 static bool put_900(const RxTelemetry& rx, std::string& s) { ev_dect2__RprTelemetry(s, rx.rpr); return true; }
 static bool put_901(const RxTelemetry& rx, std::string& s) { ev_dect2__CatsTelemetry(s, rx.cats); return true; }
 static bool put_902(const RxTelemetry& rx, std::string& s) { ev_dect2__cmmb__Telemetry(s, rx.cmmb); return true; }
+static bool put_905(const RxTelemetry& rx, std::string& s) { ev_dect2__DvbNipTelemetry(s, rx.dvbnip); return true; }
 static bool put_906(const RxTelemetry& rx, std::string& s) { ev_dect2__SidewalkTelemetry(s, rx.sidewalk); return true; }
 static const StdEntry kStd[] = {
     {7, "dvbs", "dect2::DvbsTelemetry", kSchema_dect2__DvbsTelemetry, put_7},
@@ -16181,6 +16371,7 @@ static const StdEntry kStd[] = {
     {900, "rpr", "dect2::RprTelemetry", kSchema_dect2__RprTelemetry, put_900},
     {901, "cats", "dect2::CatsTelemetry", kSchema_dect2__CatsTelemetry, put_901},
     {902, "cmmb", "dect2::cmmb::Telemetry", kSchema_dect2__cmmb__Telemetry, put_902},
+    {905, "dvbnip", "dect2::DvbNipTelemetry", kSchema_dect2__DvbNipTelemetry, put_905},
     {906, "sidewalk", "dect2::SidewalkTelemetry", kSchema_dect2__SidewalkTelemetry, put_906},
 };
 static const char* const kGroups[] = {"TV", "BROADCAST RADIO", "AIRCRAFT DATALINKS", "NAVAIDS & RADAR", "DRONES & LIGHT AVIATION", "MARITIME", "NAVIGATION", "MOBILE & DATA SATELLITES", "CUBESATS & SMALL SATS", "RESCUE & TRACKING", "WEATHER SATS - LOW RATE", "WEATHER SATS - HIGH RATE", "WEATHER & SONDES", "SCIENCE & SENSING", "TWO-WAY RADIO", "CELLULAR & RAIL", "PAGERS", "SMART DEVICES & RFID", "MESH & LORA", "RADIO CONTROL & DRONES", "WIRELESS NETWORKS", "VEHICLES & ROADS", "AMATEUR - WEAK SIGNAL", "AMATEUR - TEXT MODES", "AMATEUR - IMAGES & DATA", "AMATEUR - VOICE & PACKET", "HF DATA", "HF TELEGRAPH & FSK", "HF MONITORING", "RECEIVERS & ANALYSERS", "METERS", "INTERFERENCE HUNTING", "PLUGINS", "Kris custom modes", "CUSTOM MODES"};
@@ -16192,6 +16383,7 @@ static const WebModeRow kRows[] = {
     {4, "ISDB-T", 0, "ISDB-T (Japan, Brazil, South America)", "", 6, 5, ""},
     {730, "ISDB-TSB", 0, "ISDB-TSB: Japanese narrow-band broadcasting of one or three ISDB-T segments (430 kHz or 1.3 MHz). Tune the centre of the band, 2 Msps", "", 732, 731, ""},
     {6, "DVB-S/S2", 0, "DVB-S / S2 / S2X satellite television, needs a dish and an LNB", "", 8, 7, "dvbs"},
+    {904, "DVB-NIP", 0, "DVB-NIP: internet data over DVB-S2, service lists and files (receive only; simulated only)", "", 906, 905, "dvbnip"},
     {209, "Internet TV (IPTV)", 0, "Internet TV: playlists and stream addresses (HLS, MPEG-TS, UDP, RTP), no radio needed", "", 211, 210, ""},
     {144, "TV sat beacon decoder", 0, "TV sat beacon decoder: carrier level, offset and drift, with telemetry frames and a decoded view when the beacon carries data", "", 146, 145, "satbeacon"},
     {7, "DTMB", 0, "DTMB digital terrestrial television (China, Hong Kong, Macau, Cuba, Pakistan)", "", 9, 8, "dtmb"},

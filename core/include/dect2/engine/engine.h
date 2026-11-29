@@ -154,6 +154,7 @@
 #include "dect2/rpr/rpr_rx.h"
 #include "dect2/cats/cats_rx.h"
 #include "dect2/sidewalk/sidewalk_rx.h"
+#include "dect2/dvbnip/dvbnip_rx.h"
 #include "dect2/shortwave/shortwave_rx.h"
 #include "dect2/pskdsp/pskdsp_rx.h"
 #include "dect2/wisun/wisun_rx.h"
@@ -625,6 +626,7 @@ public:
     Fy3Receiver& fy3Ahrpt() { return rxFy3a_; }   // FY-3 AHRPT: satellite preset, symbol rate, roll-off, new pictures (telemetry through latestRx)
     Fy3Receiver& fy3Mpt() { return rxFy3m_; }     // FY-3 MPT: the same
     HfUtilReceiver& hfUtil(int kind) { return kind >= kHfuKinds ? rxHfm_[kind - kHfuKinds] : rxHfu_[kind]; }   // HF utility modes (families 430 .. 439, 603, 604)
+    DvbNipReceiver& dvbnip() { return rxDvbNip_; }   // DVB-NIP (family 904): the physical layer controls and the received files (telemetry through latestRx)
     CatsReceiver& cats() { return rxCats_; }   // CATS (family 900): clear the results (telemetry through latestRx)
     SidewalkReceiver& sidewalk() { return rxSidewalk_; }   // Amazon Sidewalk (family 905): clear the results (telemetry through latestRx)
     cmmb::CmmbReceiver& cmmb() { return rxCmmb_; }   // CMMB: the broadcast channel receiver (the interface reads telemetry through latestRx)
@@ -926,6 +928,7 @@ private:
         rx_.setComputeMode(gpupol::effectiveMode(computeMode_, gpu_.allowed[gpupol::T2]));
         rxT_.setComputeMode(gpupol::effectiveMode(computeMode_, gpu_.allowed[gpupol::T]));
         rxDvbs_.setComputeMode(gpupol::effectiveMode(computeMode_, gpu_.allowed[gpupol::DvbS]));
+        rxDvbNip_.setComputeMode(gpupol::effectiveMode(computeMode_, gpu_.allowed[gpupol::DvbS]));
         rxDtmb_.setComputeMode(gpupol::effectiveMode(computeMode_, gpu_.allowed[gpupol::Dtmb]));
     }
     void applyReset();
@@ -1133,6 +1136,7 @@ private:
     RprReceiver rxRpr_;   // Robust Packet (family 899)
     CatsReceiver rxCats_;   // CATS (family 900)
     SidewalkReceiver rxSidewalk_;   // Amazon Sidewalk (family 905)
+    DvbNipReceiver rxDvbNip_;   // DVB-NIP (family 904)
     PactorHfReceiver rxPh2_{2}, rxPh3_{3}, rxPh4_{4};   // PACTOR-II (family 237), -III (238), -IV (239)
     ShortwaveReceiver rxSw_;
     PskdReceiver rxPskd_;

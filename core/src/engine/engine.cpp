@@ -406,6 +406,7 @@ void Engine::applyReset() {
     rxRpr_.reset();
     rxCats_.reset();
     rxSidewalk_.reset();
+    rxDvbNip_.reset();
     rxCmmb_.reset();
     rxPh2_.reset();
     rxPh3_.reset();
@@ -576,6 +577,7 @@ void Engine::feedReceiver(int a, const cf32* x, size_t n) {
     if (a == 301) { rxAdsl_.feed(x, n); rxFlarm_.feed(x, n); return; }
     if (a == 901) { rxCats_.feed(x, n); return; }   // CATS
     if (a == 906) { rxSidewalk_.feed(x, n); return; }   // Amazon Sidewalk
+    if (a == 905) { rxDvbNip_.feed(x, n); return; }   // DVB-NIP
     if (a == 902) { rxCmmb_.feed(x, n); return; }   // CMMB
     if (a == 900) { rxRpr_.feed(x, n); return; }   // Robust Packet
     if (a == 899) { rxEspnow_.feed(x, n); return; }   // ESP-NOW   // ADS-L hears FLARM from the same capture
@@ -779,6 +781,7 @@ void Engine::resetReceiver(int a) {
     case kHfuHdrFamily + 1: case kHfuAle3gFamily + 1: case kHfuLink11Family + 1: case kHfu4481Family + 1: rxHfm_[a - kHfuExtraActiveFirst].reset(); break;
     case 901: rxCats_.reset(); break;
     case 906: rxSidewalk_.reset(); break;
+    case 905: rxDvbNip_.reset(); break;
     case 900: rxRpr_.reset(); break;
     case 902: rxCmmb_.reset(); break;
     case 238: rxPh2_.reset(); break;

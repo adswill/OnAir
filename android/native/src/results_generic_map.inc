@@ -3034,6 +3034,23 @@ case 901: {
     { Table tb({"Utc", "Time Sec", "Text"}); int n = 0; for (auto it = t.events.rbegin(); it != t.events.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.utc), cell(e.timeSec), cell(e.text)}); } if (n) addTable(o, "Events", tb); }
     break;
 }
+case 905: {
+    const auto& t = rx.dvbnip; (void)t;
+    cardIf(o, "Cfo Hz", t.cfoHz);
+    cardIf(o, "Snr Db", t.snrDb);
+    cardIf(o, "Blocks Ok", t.blocksOk);
+    cardIf(o, "Blocks Bad", t.blocksBad);
+    cardIf(o, "Gse Frames", t.gseFrames);
+    cardIf(o, "Ip Packets", t.ipPackets);
+    cardIf(o, "Udp Datagrams", t.udpDatagrams);
+    cardIf(o, "Announce Source", t.announceSource);
+    cardIf(o, "Stream Changes", t.streamChanges);
+    cardIf(o, "Service Count", t.serviceCount);
+    { Table tb({"Name", "Provider", "Version"}); int n = 0; for (auto it = t.serviceLists.rbegin(); it != t.serviceLists.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.name), cell(e.provider), cell(e.version)}); } if (n) addTable(o, "Service Lists", tb); }
+    { Table tb({"Name", "Protocol", "Group", "Source", "Port", "Packets", "Bad", "Fdt Instances"}); int n = 0; for (auto it = t.sessions.rbegin(); it != t.sessions.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.name), cell(e.protocol), cell(e.group), cell(e.source), cell(e.port), cell(e.packets), cell(e.bad), cell(e.fdtInstances)}); } if (n) addTable(o, "Sessions", tb); }
+    { Table tb({"Session", "Location", "Type", "Toi", "Length", "Symbols Have", "Symbols Total", "Kind"}); int n = 0; for (auto it = t.files.rbegin(); it != t.files.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.session), cell(e.location), cell(e.type), cell(e.toi), cell(e.length), cell(e.symbolsHave), cell(e.symbolsTotal), cell(e.kind)}); } if (n) addTable(o, "Files", tb); }
+    break;
+}
 case 906: {
     const auto& t = rx.sidewalk; (void)t;
     cardIf(o, "Cfo Hz", t.cfoHz);
