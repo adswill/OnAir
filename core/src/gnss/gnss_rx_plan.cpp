@@ -2,6 +2,8 @@
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
 // GNSS receiver, planning the channels and the search: replan for the tuning and rate, reset, and the acquisition plans.
+#include <cstdlib>
+#include <cstdio>
 #include "gnss_rx_impl.h"
 #include "dect2/common/diag.h"
 
@@ -314,8 +316,9 @@ void GnssReceiver::Impl::planSearch() {
             // the frequency error that worked before (this run, or the one remembered for this radio)
             if (lastCfoValid) c = lastCfo; else if (cfoHintValid.load()) c = cfoHintHz.load();
         } else h = st == 1 ? kMidHz : kWideHz;
-        if (stage == 3 && !galActive) ms = kMidMs; else if (stage >= 3) ms = kLongMs;   // TEST: 128 ms only without Galileo
+        if (stage == 3) ms = kMidMs; else if (stage >= 3) ms = kLongMs;
     }
+    if (newRound && std::getenv("GNSS_P3C_DBG")) fprintf(stderr, "P3 t=%.2f gps round %u done: next stage %d ms %d c %.0f h %.0f nLocked %d nPull %d lastRoundHits %d\n", (double)inSamples / rate, r, (int)stage, ms, c, h, nLocked, nPull, lastRoundHits);   // TEMP
     gpsAcq.setPlan(c, h, ms);
 }
 
