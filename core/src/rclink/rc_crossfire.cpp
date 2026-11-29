@@ -125,7 +125,7 @@ XfLink CrossfireTracker::evaluate() const {
         out.paired = (d > 0.5e-3 && d < 4.5e-3) || (T - d > 0.5e-3 && T - d < 4.5e-3);
     }
     if (centre_ > 0) {
-        const double f = centre_ + 0.5 * (fmin + fmax);
+        const double f = 0.5 * (fmin + fmax);   // burst frequencies already include the centre
         if (f > 855e6 && f < 890e6) out.band = 868;
         else if (f > 898e6 && f < 932e6) out.band = 915;
     }
