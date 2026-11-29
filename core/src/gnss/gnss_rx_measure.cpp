@@ -5,6 +5,7 @@
 #include "gnss_rx_impl.h"
 #include "dect2/common/diag.h"
 #include "dect2/automation/engine.h"
+#include "dect2/gnss/gnss_velocity.h"
 
 namespace dect2 {
 
@@ -103,6 +104,7 @@ void GnssReceiver::Impl::applyFix(double S, bool solved, GnssSolution& sl, std::
             logf(m);
         }
         fix.firstFixSecs = firstFix;
+        solveVelocity(sl, obs, meas, idx);
         estimateClock(sl, obs, meas, idx, tr0);
         predictSky(tGps);
     } else if (fix.valid && S - lastFixSignal > 20.0) {
@@ -314,6 +316,39 @@ void GnssReceiver::Impl::measure(double S) {
     applyFix(S, solved, sl, obs, meas, idx, tr0);
     lastMeas = meas;
     if (measCb) measCb(meas);
+}
+
+// Velocity from the Doppler: one range-rate row per used satellite (GLONASS left out: each channel has a carrier and an error of its own), then the
+// weighted solve of gnss_velocity.cpp. The satellite velocity is the earth-fixed finite difference of its position either side of the transmit time.
+void GnssReceiver::Impl::solveVelocity(const GnssSolution& sl, const std::vector<GnssObs>& obs, const std::vector<GnssMeasurement>& meas, const std::vector<size_t>& idx) {
+    rrRows.clear();
+    for (size_t k = 0; k < obs.size(); k++) {
+        if (!sl.used[k]) continue;
+        const GnssMeasurement& m = meas[idx[k]];
+        if (m.sys == GnssGlonass) continue;
+        const SatNav& s = navOf(m.sys, obs[k].prn);
+        double p1[3], p2[3], c1, c2;
+        gpsEphemerisState(s.eph, m.txTow - 0.25, p1, &c1);
+        gpsEphemerisState(s.eph, m.txTow + 0.25, p2, &c2);
+        GnssRangeRateRow r;
+        r.index = (int)k;
+        r.group = m.sys == GnssBeidou ? 1 : 0;
+        double d[3] = {obs[k].sat[0] - sl.x[0], obs[k].sat[1] - sl.x[1], obs[k].sat[2] - sl.x[2]};
+        const double rg = std::sqrt(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]);
+        if (rg < 1e6) continue;
+        for (int a = 0; a < 3; a++) { r.u[a] = d[a] / rg; r.satVel[a] = (p2[a] - p1[a]) / 0.5; }
+        r.rangeRate = -m.dopplerHz * kC / carrierOf(m.sys, m.fcn);
+        r.elDeg = sl.elDeg[k]; r.cn0 = m.cn0;
+        const double se = std::sin(std::max(r.elDeg, 5.0) * 3.14159265358979 / 180.0);
+        r.weight = se * se * std::min(4.0, std::pow(10.0, (m.cn0 - 44.0) / 10.0));
+        rrRows.push_back(r);
+    }
+    const GnssVelocity v = gnssVelocitySolve(rrRows, fix.latDeg, fix.lonDeg);
+    fix.hasVelocity = v.ok;
+    if (!v.ok) { fix.speedMps = 0; fix.courseDeg = 0; fix.vertSpeedMps = 0; fix.velSats = 0; fix.velSigmaMps = 0; for (int a = 0; a < 3; a++) fix.velEnuMps[a] = 0; return; }
+    fix.speedMps = v.speedMps; fix.courseDeg = v.courseDeg; fix.vertSpeedMps = v.vertSpeedMps;
+    for (int a = 0; a < 3; a++) fix.velEnuMps[a] = v.enu[a];
+    fix.velSigmaMps = v.sigmaEnuMps; fix.velSats = v.nUsed;
 }
 
 // The receiver's own frequency error from the Doppler of the satellites: measured minus what the geometry says, and the clock drift

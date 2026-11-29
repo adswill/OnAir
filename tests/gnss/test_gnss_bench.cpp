@@ -201,8 +201,9 @@ int main() {
     rows.push_back({"vertical error, static user", errCell(st.vert)});
     rows.push_back({"static scatter (fixes about their mean)", st.fixes > 1 ? num(st.scatter) + " m rms" : "no fix"});
     rows.push_back({"pseudorange error, static (rms over satellites)", num(st.prRms) + " m"});
-    rows.push_back({"velocity error (speed)", mv.velFixes ? num(mv.speedErr.rms(), "%.3f") + " m/s rms, " + num(mv.speedErr.p95(), "%.3f") + " 95%" : "N/A (phase 1: the receiver gives no velocity)"});
-    rows.push_back({"velocity error (course)", mv.courseErr.n() ? num(mv.courseErr.rms(), "%.1f") + " deg rms" : "N/A (phase 1)"});
+    rows.push_back({"velocity error, static (speed)", st.velFixes ? num(st.speedErr.rms(), "%.3f") + " m/s rms, " + num(st.speedErr.p95(), "%.3f") + " 95%, " + std::to_string(st.velFixes) + " fixes" : "no velocity"});
+    rows.push_back({"velocity error, moving (speed)", mv.velFixes ? num(mv.speedErr.rms(), "%.3f") + " m/s rms, " + num(mv.speedErr.p95(), "%.3f") + " 95%, " + std::to_string(mv.velFixes) + " fixes" : "no velocity"});
+    rows.push_back({"velocity error, moving (course)", mv.courseErr.n() ? num(mv.courseErr.rms(), "%.1f") + " deg rms, " + num(mv.courseErr.p95(), "%.1f") + " 95%" : "no velocity"});
     rows.push_back({std::string("moving user, 15 m/s with a 90 degree turn: horizontal"), errCell(mv.horiz)});
     rows.push_back({"moving user: vertical", errCell(mv.vert)});
     rows.push_back({"multipath (echoes 15-80 m, 5-10 dB down): horizontal", errCell(mp.horiz)});
@@ -218,7 +219,11 @@ int main() {
     for (auto& r : rows) w = std::max(w, r.first.size());
     printf("gnss_bench (%s run, simulated signals)\n", gLong ? "long" : "default");
     for (auto& r : rows) printf("  %-*s  %s\n", (int)w, r.first.c_str(), r.second.c_str());
-    if (fails) { printf("%d failure(s)\n", fails); return 1; }
+    // 4.8 phase 1 (velocity): the Doppler velocity must be good to 0.2 m/s rms, standing still and moving, at 44 dB-Hz
+    int bad = 0;
+    if (!st.velFixes || st.speedErr.rms() >= 0.2) { printf("FAIL static speed rms %.3f m/s (limit 0.2, %d fixes)\n", st.speedErr.rms(), st.velFixes); bad++; }
+    if (!mv.velFixes || mv.speedErr.rms() >= 0.2) { printf("FAIL moving speed rms %.3f m/s (limit 0.2, %d fixes)\n", mv.speedErr.rms(), mv.velFixes); bad++; }
+    if (fails || bad) { printf("%d failure(s)\n", fails + bad); return 1; }
     printf("OK\n");
     return 0;
 }
