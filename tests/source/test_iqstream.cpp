@@ -12,6 +12,7 @@
 #include "dect2/engine/engine.h"
 #include "dect2/net/netradio.h"
 #include <atomic>
+#include <bit>
 #include <chrono>
 #include <cmath>
 #include <cstdio>
@@ -46,9 +47,9 @@ static std::string packet(uint32_t seq, uint32_t rate, uint32_t bw, uint64_t cen
     put32(s, (uint32_t)ns); put32(s, (uint32_t)(ns >> 32));
     put32(s, (uint32_t)(centre >> 32) << 16 | 2);
     put32(s, 0x20000u | (bits == 8 ? 0x100u : 0u) | (uint32_t)bits);
-    if (bits == 8) { const float sc = 100.f; uint32_t u; std::memcpy(&u, &sc, 4); put32(s, u); }
+    if (bits == 8) put32(s, std::bit_cast<uint32_t>(100.f));
     for (int i = 0; i < pairs; i++) {
-        if (bits == 32) { const float a = 0.25f, b = -0.5f; uint32_t u; std::memcpy(&u, &a, 4); put32(s, u); std::memcpy(&u, &b, 4); put32(s, u); }
+        if (bits == 32) { put32(s, std::bit_cast<uint32_t>(0.25f)); put32(s, std::bit_cast<uint32_t>(-0.5f)); }
         else if (bits == 16) { s += (char)0x00; s += (char)0x34; s += (char)0x00; s += (char)0xB8; }   // half floats: 0.25 and -0.5
         else { s += (char)25; s += (char)-50; }
     }
@@ -332,7 +333,7 @@ static void udpTests() {
 // A stream without a header: `pairs` times I = 0.25, Q = -0.5 as the sample type says (unsigned bytes cannot say them exactly: 159 and 64)
 static std::string rawPairs(int type, int pairs) {
     std::string one;
-    const auto f32 = [&](float v, bool be) { unsigned char b[4]; std::memcpy(b, &v, 4); for (int i = 0; i < 4; i++) one += (char)b[be ? 3 - i : i]; };
+    const auto f32 = [&](float v, bool be) { const uint32_t u = std::bit_cast<uint32_t>(v); for (int i = 0; i < 4; i++) one += (char)(u >> 8 * (be ? 3 - i : i) & 255); };
     const auto i16 = [&](int v, bool be) { const char lo = (char)(v & 255), hi = (char)(v >> 8 & 255); one += be ? hi : lo; one += be ? lo : hi; };
     switch (type) {
     case IqStreamRaw::Cu8: one += (char)159; one += (char)64; break;

@@ -38,6 +38,7 @@
 #include "dect2/dsp/resampler.h"
 #include "dect2/net/net_proto.h"
 #include "dect2/net/netradio.h"
+#include <bit>
 #include <map>
 
 namespace dect2 {
@@ -431,8 +432,7 @@ private:
         if (h.bits == 32) emit(d, h.samples, Fmt::F32, 1);
         else if (h.bits == 16) emit(d, h.samples, Fmt::Half, 1);
         else {
-            float scale;
-            std::memcpy(&scale, p + kHeaderBytes, 4);
+            const float scale = std::bit_cast<float>(le32(p + kHeaderBytes));
             emit(d, h.samples, Fmt::S8, std::isfinite(scale) && scale > 0 ? 1 / scale : 1 / 128.f);
         }
     }
@@ -469,20 +469,14 @@ private:
         const float g = gain_.load() * k;
         switch (f) {
         case Fmt::F32:
-            for (size_t i = 0; i < n; i++) {
-                float re, im;
-                std::memcpy(&re, d + 8 * i, 4); std::memcpy(&im, d + 8 * i + 4, 4);
-                conv_[i] = cf32(re * g, im * g);
-            }
+            for (size_t i = 0; i < n; i++) conv_[i] = cf32(std::bit_cast<float>(le32(d + 8 * i)) * g, std::bit_cast<float>(le32(d + 8 * i + 4)) * g);
             break;
         case Fmt::F32be:
             for (size_t i = 0; i < n; i++) {
                 const unsigned char* q = d + 8 * i;
                 const uint32_t a = ((uint32_t)q[0] << 24) | ((uint32_t)q[1] << 16) | ((uint32_t)q[2] << 8) | q[3];
                 const uint32_t b = ((uint32_t)q[4] << 24) | ((uint32_t)q[5] << 16) | ((uint32_t)q[6] << 8) | q[7];
-                float re, im;
-                std::memcpy(&re, &a, 4); std::memcpy(&im, &b, 4);
-                conv_[i] = cf32(re * g, im * g);
+                conv_[i] = cf32(std::bit_cast<float>(a) * g, std::bit_cast<float>(b) * g);
             }
             break;
         case Fmt::Half: {

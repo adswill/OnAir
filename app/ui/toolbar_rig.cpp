@@ -531,7 +531,8 @@ void iqStreamFollow(App& a) {
     a.freqMhz = st.centreHz / 1e6;
     a.tune.centerHz = st.centreHz;
     char b[160];
-    snprintf(b, sizeof b, moved ? "IQ stream: the sender is on %.6f MHz" : "IQ stream: it stays on %.6f MHz, its sender has the receiver (tune it there)", st.centreHz / 1e6);
+    if (moved) snprintf(b, sizeof b, "IQ stream: the sender is on %.6f MHz", st.centreHz / 1e6);
+    else snprintf(b, sizeof b, "IQ stream: it stays on %.6f MHz, its sender has the receiver (tune it there)", st.centreHz / 1e6);
     a.engine.log(b);
     a.engine.retune(a.tune);
     a.peak.clear();
