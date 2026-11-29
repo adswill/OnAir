@@ -48,7 +48,7 @@ void GnssReceiver::Impl::startGalFromHit(const GnssAcqHit& found) {
     if (trackedGal(found.prn)) return;
     GnssAcqHit h;
     units += (uint64_t)(4 * 6 * std::max(8, found.blocks));
-    if (!galAcq.confirm(gpsBand, found.prn, found.dopplerHz, found.blocks, &h)) {
+    if (!galAcq.confirm(gpsBand, found.prn, found.dopplerHz, found.blocks >= 12 ? 2 * found.blocks : found.blocks, &h)) {
         if (dbgP3()) fprintf(stderr, "P3 [%p] gal confirm FAILED prn %d\n", (void*)this, found.prn);   // TEMP
         DIAG_DEBUG_EVERY(607479, 10.0, "A Galileo acquisition hit on PRN %d at %+.0f Hz was not confirmed by a second look, so it is dropped as a false alarm.", found.prn, found.dopplerHz);
         return;
