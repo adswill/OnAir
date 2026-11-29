@@ -69,6 +69,7 @@ static void tickReceiver(App& a) {
     voiceInversionTick(a);
     voiceKeysTick(a);
     timeMachineTick(a);
+    triggerTick(a);
     gainControl(a);
     followBandwidth(a);
     feedDirection(a);
@@ -292,6 +293,7 @@ static void floatingWindows(App& a, ImVec2 disp) {
     pluginManagerWindow(a);
     msgdbWindow(a);
     watchlistWindow(a);
+    triggerWindow(a);
     ssbConvWindow(a);
     integrationsWindow(a);
     txTick(a);
