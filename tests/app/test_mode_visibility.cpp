@@ -103,6 +103,11 @@ int main() {
         check(readFile(dir + "/modes-shown.txt", back) && back.favs.size() == 3 && back.favs.count("DAB / DAB+") && back.favs.count("FM") && back.favs.count("General receiver"), "favs: all restored after a restart");
         fs::remove_all(fs::path(dir));
     }
+    {   // upgrade: an old modes-shown.txt with only "General receiver" and settings.conf with all three: none lost at start
+        Rules file; file.favs.insert("General receiver");
+        check(mergeFavs(file, "DAB / DAB+|FM|General receiver") && file.favs.size() == 3 && file.favs.count("DAB / DAB+") && file.favs.count("FM"), "favs: settings.conf favourites kept on upgrade");
+        check(!mergeFavs(file, "FM"), "favs: nothing new, no write");
+    }
     if (!fails) printf("ok\n");
     return fails;
 }
