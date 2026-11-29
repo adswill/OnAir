@@ -527,6 +527,7 @@
         <item>Auracast</item>
         <item>FM (two-way radio)</item>
         <item>Simplex FM</item>
+        <item>PilotAware P3i</item>
     </string-array>
     <string-array name="mode_blurbs">
         <item>DVB-T2 / DVB-T, detected automatically</item>
@@ -1017,6 +1018,7 @@
         <item>Auracast (Bluetooth LE Audio broadcast), receive only, over a wide 2.4 GHz capture (8 Msps or more): lists every broadcast heard with its name, language, program information, whether it is public or encrypted and its audio settings. Listen plays the sound of a public broadcast; the sound is LC3, which needs the liblc3 library you install yourself (see the \? help). Encrypted broadcasts play only with the Broadcast Code you type in. Simulated signals only</item>
         <item>Plain analogue FM two-way radio (the general receiver in narrow FM with squelch, 12.5 or 25 kHz filter, PMR446, FRS / GMRS and MURS channel presets)</item>
         <item>Simplex FM voice on the amateur bands (the general receiver in narrow FM with squelch, 12.5 or 25 kHz filter, calling-frequency presets for the IARU region)</item>
+        <item>PilotAware P3i: the traffic-awareness broadcast of PilotAware units in light aircraft and gliders on 869.525 MHz (2-FSK, 38.4 kbit/s). Each packet gives the ICAO address, position, altitude, speed and track; they are shown in a table and on the live map with distance and bearing from your receiver. Receive only. The aircraft type is shown as the raw code and no climb rate is sent.</item>
     </string-array>
     <string-array name="mode_subs">
         <item>T2 and T, automatic</item>
@@ -1507,6 +1509,7 @@
         <item>LE Audio broadcast</item>
         <item>NFM, 12.5 kHz</item>
         <item>NFM, 2 m / 70 cm</item>
+        <item>Light aircraft, 869.525 MHz</item>
     </string-array>
     <string-array name="mode_keys">
         <item></item>
@@ -1997,5 +2000,6 @@
         <item>auracast le audio broadcast bluetooth lc3 liblc3 broadcast code bis big 2.4 ghz 2440</item>
         <item>fm nfm analogue analog two way radio walkie talkie pmr446 frs gmrs murs business vhf uhf 12.5 khz squelch</item>
         <item>simplex fm nfm 2m 70cm 145.500 433.500 146.520 446.000 calling frequency amateur ham voice analogue analog repeater walkie</item>
+        <item>pilotaware p3i pilot aware light aircraft glider traffic awareness 869.525 869 ogn flarm adsl</item>
     </string-array>
 </resources>

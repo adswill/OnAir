@@ -74,6 +74,7 @@
 #include "dect2/nfc/nfc_engine.h"
 #include "dect2/orbcomm/orbcomm_rx.h"
 #include "dect2/p25p2/p25p2_rx.h"
+#include "dect2/p3i/p3i_rx.h"
 #include "dect2/packet/packet_rx.h"
 #include "dect2/pactor/pactor_rx.h"
 #include "dect2/pager/pager_rx.h"
@@ -1422,6 +1423,12 @@ static bool set_908(Engine& e, const std::string& n, double v) {
     if (n == "setChannelMask") { call(r, &Rx<decltype(r)>::setChannelMask, v); return true; }
     return false;
 }
+static const char kOpt_910[] = R"JSON([{"n":"setExpiry","k":"num","l":"Expiry","h":"an aircraft silent this long leaves the table (default 120)","t":"s"}])JSON";
+static bool set_910(Engine& e, const std::string& n, double v) {
+    auto& r = e.p3i();
+    if (n == "setExpiry") { call(r, &Rx<decltype(r)>::setExpiry, v); return true; }
+    return false;
+}
 struct OptEntry { int standard; const char* schema; bool (*set)(Engine&, const std::string&, double); };
 const OptEntry kOpt[] = {
     {7, kOpt_7, set_7},
@@ -1611,6 +1618,7 @@ const OptEntry kOpt[] = {
     {904, kOpt_904, set_904},
     {905, kOpt_905, set_905},
     {908, kOpt_908, set_908},
+    {910, kOpt_910, set_910},
 };
 } // namespace
 

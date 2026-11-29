@@ -163,7 +163,7 @@ extern const ModeUi kEsubghzUi;
 extern const ModeUi kRprUi, kCatsUi, kSidewalkUi;
 extern const ModeUi kRprUi, kCatsUi, kDvbNipUi;
 extern const ModeUi kRprUi, kCatsUi, kLrfhssUi, kAuracastUi;
-extern const ModeUi kRprUi, kCatsUi, kSidewalkUi, kCrossfireUi;
+extern const ModeUi kRprUi, kCatsUi, kSidewalkUi, kCrossfireUi, kP3iUi;
 extern const ModeUi kWhartUi;
 extern const ModeUi kRprUi;
 extern const ModeUi kCmmbUi;
@@ -397,6 +397,7 @@ const ModeUi* modeUi(int family) {
     case 899: return &kRprUi;
     case 900: return &kCatsUi;
     case 905: return &kSidewalkUi;
+    case 909: return &kP3iUi;
     case 904: return &kDvbNipUi;
     case 903: return &kLrfhssUi;
     case 902: return &kAuracastUi;

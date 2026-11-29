@@ -283,6 +283,7 @@ target_sources(dect2core PRIVATE core/src/backup/backup.cpp)   # Tools > Backup 
   list(APPEND DECT2_MODES auracast)   # Auracast (LE Audio broadcast) metadata receiver core (family 902, engine standard 904): core/src/auracast, tests/auracast
   list(APPEND DECT2_MODES lrfhss)   # LR-FHSS (family 903): core/src/lrfhss, tests/lrfhss
   list(APPEND DECT2_MODES cats)   # CATS balloon packet radio (#643): core/src/cats, tests/cats
+  list(APPEND DECT2_MODES p3i)   # PilotAware P3i traffic awareness, 869.525 MHz (family 909, engine standard 911): core/src/p3i, tests/p3i
   list(APPEND DECT2_MODES crossfire)   # TBS Crossfire identification (family 906, engine standard 908): the receiver is rclink's, app/crossfire, tests/crossfire
   list(APPEND DECT2_MODES whart)   # WirelessHART (family 907, engine standard 909): core/src/whart (wide 802.15.4 channelised, DLPDU and network headers), tests/whart
   list(APPEND DECT2_MODES sidewalk)   # Amazon Sidewalk sub-GHz FSK link (family 905, engine standard 907): core/src/sidewalk, tests/sidewalk
@@ -2122,6 +2123,10 @@ if(DECT2_BUILD_TESTS)
     target_link_libraries(test_sidewalk_mode PRIVATE dect2core)
     target_compile_definitions(test_sidewalk_mode PRIVATE DECT2_SOURCE_DIR="${ONAIR_ROOT}")
     add_test(NAME sidewalk_mode COMMAND test_sidewalk_mode)
+    add_executable(test_p3i_mode tests/app/test_p3i_mode.cpp)   # PilotAware P3i: tuning, mode row, engine / panel wiring
+    target_link_libraries(test_p3i_mode PRIVATE dect2core)
+    target_compile_definitions(test_p3i_mode PRIVATE DECT2_SOURCE_DIR="${ONAIR_ROOT}")
+    add_test(NAME p3i_mode COMMAND test_p3i_mode)
     add_executable(test_cats_mode tests/app/test_cats_mode.cpp)   # CATS: tuning, mode row, engine / panel wiring
     target_link_libraries(test_cats_mode PRIVATE dect2core)
     target_compile_definitions(test_cats_mode PRIVATE DECT2_SOURCE_DIR="${ONAIR_ROOT}")
@@ -3667,7 +3672,7 @@ if(DECT2_BUILD_TESTS)
   endforeach()
   # socket/thread timing tests and CPU speed limits: label "timing"; CI runs these apart from the -j 4 run, a failed one twice (ci.yml)
   foreach(t voice_inversion atsc3_synth_basic scan_synth dvbs_engine isdbt_rx radio_mode_glue atv_switch tx wifi_engine multitone_engine native_netradio native_sdrpp feeds feed_targets rooms_net discord_rpc remote_api plugin ais_engine marine_engine inmc_engine scan_soapy dvbc_engine qo100_dvbs_second asterix_engine tx_quality_b tx_quality_a_rt
-          halow_engine wisun_engine iono_engine dtmb_engine mesh_rates kaft_engine ebicab_engine rpr_engine cats_engine sidewalk_engine dvbnip_engine lrfhss_engine auracast_engine whart_engine protolab time_ntp native_tci native_kiwisdr iridium_engine native_openwebrx native_iqstream
+          halow_engine wisun_engine iono_engine dtmb_engine mesh_rates kaft_engine ebicab_engine rpr_engine cats_engine p3i_engine sidewalk_engine dvbnip_engine lrfhss_engine auracast_engine whart_engine protolab time_ntp native_tci native_kiwisdr iridium_engine native_openwebrx native_iqstream
           time_machine pskdsp_engine atsc3_rxqueue ism_stall inmsat_engine winlink_extmodem sferics_ltpos audio_engine)   # wall-clock deadlines: failed next to the longest tests when ctest started those first (run 42886049629)
     if(TEST ${t})
       set_property(TEST ${t} APPEND PROPERTY LABELS timing)
