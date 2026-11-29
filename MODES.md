@@ -2,7 +2,7 @@
 
 Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/mode_table.cpp` by `tools/gen_modes_list.py`; don't edit by hand. The quick gate fails when this file is out of date.
 
-**401 modes.**
+**402 modes.**
 
 ## TV (19)
 
@@ -327,8 +327,9 @@ Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/m
 - **wfb-ng / OpenHD** - wfb-ng / OpenHD: open digital video links for drones (Wi-Fi radios in monitor mode). Receive only. 20 Msps. Video stays encrypted, structure only
 - **nRF24L01 (needs a user test)** - nRF24L01: Enhanced ShockBurst frames of mice, sensors and remotes on one 2.4 GHz channel (needs a 2.4 GHz SDR)
 
-## Wireless Networks (7)
+## Wireless Networks (8)
 
+- **Auracast** - Auracast: Bluetooth LE Audio broadcasts, with name, language and LC3 sound
 - **Bluetooth LE** - Bluetooth LE: the advertising packets devices broadcast openly
 - **BLE tracker detector** - BLE tracker detector: item trackers around you, and an alert for one that follows you
 - **ESP-NOW** - ESP-NOW: ESP8266 / ESP32 packets on a 2.4 GHz Wi-Fi channel, devices and payloads (receive only; needs 20 MHz of bandwidth)

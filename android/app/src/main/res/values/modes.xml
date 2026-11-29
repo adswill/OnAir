@@ -524,6 +524,7 @@
         <item>LR-FHSS</item>
         <item>WirelessHART</item>
         <item>TBS Crossfire</item>
+        <item>Auracast</item>
     </string-array>
     <string-array name="mode_blurbs">
         <item>DVB-T2 / DVB-T, detected automatically</item>
@@ -1011,6 +1012,7 @@
         <item>LR-FHSS (the long-range frequency-hopping LoRa uplink, used by LoRaWAN devices and satellite IoT), receive only: each packet is a few seconds of narrow carriers hopping over a 137, 336 or 1523 kHz channel. Shows the hop pattern, DevAddr, frame counter and port (payloads stay encrypted). EU868 data rates DR8 - DR11 and US915 DR5 / DR6; set the channel frequency in the tuning bar. Simulated signals only</item>
         <item>WirelessHART (IEC 62591, the industrial process-control mesh on the 2.4 GHz band), receive only: the 20 MHz window is split into the 802.15.4 channels it holds, so the network\'s channel hopping does not matter. Shows networks by network ID, devices by nickname or EUI-64, packet types per channel, advertisements and a last-heard table. Payloads are encrypted: headers only. Simulated signals only</item>
         <item>TBS Crossfire 868 / 915 MHz long-range RC link, identification and measurements only: the radio protocol is not published, so no packet is decoded. The 150 Hz FSK mode is recognised from its hop pattern (6.67 ms hops on a 260 kHz grid, uplink and downlink); you see the band, the hop channels heard, the packet rate and the signal level. The 50 Hz and 4 Hz LoRa modes are not identified.</item>
+        <item>Auracast (Bluetooth LE Audio broadcast), receive only, over a wide 2.4 GHz capture (8 Msps or more): lists every broadcast heard with its name, language, program information, whether it is public or encrypted and its audio settings. Listen plays the sound of a public broadcast; the sound is LC3, which needs the liblc3 library you install yourself (see the \? help). Encrypted broadcasts play only with the Broadcast Code you type in. Simulated signals only</item>
     </string-array>
     <string-array name="mode_subs">
         <item>T2 and T, automatic</item>
@@ -1498,6 +1500,7 @@
         <item>IoT uplink, hopping</item>
         <item>IoT mesh, headers only</item>
         <item></item>
+        <item>LE Audio broadcast</item>
     </string-array>
     <string-array name="mode_keys">
         <item></item>
@@ -1984,6 +1987,7 @@
         <item>dvb-nip dvbnip native ip gse gse-lite dvb-s2 satellite multicast flute nif sif dvb-i service list mabr ts 103 876</item>
         <item>lrfhss lr-fhss lora long range frequency hopping lorawan satellite iot direct to satellite lacuna semtech ocw 137 336 1523 devaddr dr8 dr9 dr10 dr11 dr5 dr6 868 915</item>
         <item>whart wirelesshart hart iec 62591 industrial process control wireless mesh 802.15.4 2.4 ghz network id nickname eui-64 advertise isa100 emerson</item>
+        <item></item>
         <item></item>
     </string-array>
 </resources>

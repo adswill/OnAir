@@ -89,6 +89,7 @@ The table below is the list of topic pages.
 | [sidewalk.md](sidewalk.md) | Amazon Sidewalk | Sub-GHz 50 kbit/s FSK: beacons and message headers on every 200 kHz channel at once, payloads encrypted (simulated signals). |
 | [dvbnip.md](dvbnip.md) | DVB-NIP | Native IP over DVB-S2 (ETSI TS 103 876): announcement channel, service lists, files you can save (ROUTE, IPv6 and DASH playback not covered; simulated signals). |
 | [whart.md](whart.md) | WirelessHART | Industrial 2.4 GHz mesh: networks, devices, packet types and advertisements from the headers (payloads encrypted; simulated signals). |
+| [auracast.md](auracast.md) | Auracast | Bluetooth LE Audio broadcasts: names, languages, codec settings, LC3 sound with a library you install (simulated signals). |
 | [lrfhss.md](lrfhss.md) | LR-FHSS | Long-range hopping LoRa uplinks: hop pattern, DevAddr, frame counter, port (payloads encrypted; simulated signals). |
 | [fleetsync.md](fleetsync.md) | Kenwood FleetSync | FleetSync and FleetSync II ID bursts on FM carriers: fleet and unit number (receive only). |
 

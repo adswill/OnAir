@@ -162,7 +162,7 @@ extern const ModeUi kPactor2Ui, kPactor3Ui, kPactor4Ui;
 extern const ModeUi kEsubghzUi;
 extern const ModeUi kRprUi, kCatsUi, kSidewalkUi;
 extern const ModeUi kRprUi, kCatsUi, kDvbNipUi;
-extern const ModeUi kRprUi, kCatsUi, kLrfhssUi;
+extern const ModeUi kRprUi, kCatsUi, kLrfhssUi, kAuracastUi;
 extern const ModeUi kRprUi, kCatsUi, kSidewalkUi, kCrossfireUi;
 extern const ModeUi kWhartUi;
 extern const ModeUi kRprUi;
@@ -399,6 +399,7 @@ const ModeUi* modeUi(int family) {
     case 905: return &kSidewalkUi;
     case 904: return &kDvbNipUi;
     case 903: return &kLrfhssUi;
+    case 902: return &kAuracastUi;
     case 906: return &kCrossfireUi;
     case 907: return &kWhartUi;
     case 901: return &kCmmbUi;   // CMMB
