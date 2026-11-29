@@ -180,11 +180,11 @@ void GnssTracker::epoch(const GnssBand& band, int N, double startIdx) {
         }
         pullEpochs_++;
         // frequency settled: try the phase lock loop
-        if (pullEpochs_ > 300 && std::fabs(fllErr_) < 10.0 && cnInit_ >= 50 && cn0Db_ > 24.0) {
+        if (pullEpochs_ > 300 && std::fabs(fllErr_) < 10.0 && cnInit_ >= 50 && cn0Db_ > 20.0) {
             locked_ = true; pllInt_ = 0; pllF0_ = fcar_; lockIdx_ = 0; locked_epochs_ = 0;
-        } else if ((pullEpochs_ > 1500 && cnInit_ >= 50 && cn0Db_ < 24.0) || pullEpochs_ > 6000 || std::fabs(fcar_ - fcar0_) > 3000.0) {
+        } else if ((pullEpochs_ > 1500 && cnInit_ >= 50 && cn0Db_ < 20.0) || pullEpochs_ > 6000 || std::fabs(fcar_ - fcar0_) > 3000.0) {
             lost_ = true; pullInTimeout_ = true;
-            lostWhy_ = std::fabs(fcar_ - fcar0_) > 3000.0 ? "carrier ran off more than 3 kHz while pulling in" : cn0Db_ < 24.0 ? "too weak to lock (C/N0 under 24 dB)" : "carrier did not settle";
+            lostWhy_ = std::fabs(fcar_ - fcar0_) > 3000.0 ? "carrier ran off more than 3 kHz while pulling in" : cn0Db_ < 20.0 ? "too weak to lock (C/N0 under 20 dB)" : "carrier did not settle";
         }
     } else {
         // Costas phase loop, second order, 15 Hz
@@ -217,7 +217,7 @@ void GnssTracker::epoch(const GnssBand& band, int N, double startIdx) {
         if (locked_epochs_ > 300 && lockIdx_ < 0.1) { lowLockEpochs_++; if (lowLockEpochs_ > 500) { phaseDrop_ = true; locked_ = false; pullEpochs_ = 0; fllErr_ = 1e3; lowLockEpochs_ = 0; bitSync_ = frameSync_ = false; std::memset(hist_, 0, sizeof hist_); bitHistTotal_ = 0; } }
         else lowLockEpochs_ = 0;
         if (cnInit_ >= 50 && locked_epochs_ > 1000) {
-            if (cn0Db_ < 17.0) { if (++lowCn0Epochs_ > 3000) { lost_ = true; lostWhy_ = "signal faded (C/N0 under 17 dB for 3 s)"; } } else lowCn0Epochs_ = 0;
+            if (cn0Db_ < 13.0) { if (++lowCn0Epochs_ > 5000) { lost_ = true; lostWhy_ = "signal faded (C/N0 under 13 dB for 5 s)"; } } else lowCn0Epochs_ = 0;
         }
     }
     prevI_ = I; prevQ_ = Q; havePrev_ = true;

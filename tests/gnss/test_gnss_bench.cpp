@@ -111,15 +111,19 @@ struct Acq {
     unsigned sys;
     double center, rate;
     double lowestLocked = -1, firstMissed = -1;   // C/N0 of the satellite itself, dB-Hz
+    std::string diag;                              // per level: what the receiver's log said (found / lost lines), for finding why a level is missed
 };
 
 constexpr int kCases = 11;
+int gNoiseLocks = -1;                  // channels locked in 30 s of noise with no satellite (must be 0)
 bool gLong = false;
 Result gRes[kCases];
 Acq gAcq[4] = {{"GPS L1 C/A", gnssSystemBit(GnssGps), 1575.42e6, 4e6},
                {"Galileo E1-B", gnssSystemBit(GnssGalileo), 1575.42e6, 4e6},
                {"BeiDou B1I", gnssSystemBit(GnssBeidou), kBdsB1Hz, 5e6},
                {"GLONASS L1OF", gnssSystemBit(GnssGlonass), kGloL1Hz, 10e6}};
+
+std::string num(double v, const char* f = "%.2f");
 
 // 0 static, 1 moving, 2 multipath, 3..5 sky at 36 / 30 / 25 dB-Hz, 6 oscillator, 7..10 acquisition threshold of one system
 void runCase(size_t k, CaseOut& out) {
@@ -169,13 +173,26 @@ void runCase(size_t k, CaseOut& out) {
             for (auto& s : sim.sats()) if (s.transmitted) cn0 = s.cn0;
             Options o; o.rate = a.rate; o.secs = 22 * scale; o.centerMhz = a.center / 1e6; o.chunk = 50000;
             Run r = run(sim, o);
+            {
+                int nFound = 0; std::string last;
+                for (auto& l : r.log) { if (l.find("found:") != std::string::npos) nFound++; if (l.find("lost") != std::string::npos || l.find("dropped") != std::string::npos) last = l; }
+                if (a.sys == gnssSystemBit(GnssGalileo)) { int c = 0; for (auto& l : r.log) if (l.find("DBG") != std::string::npos && c++ < 6) a.diag += "      " + l + "\n"; a.diag += "      log lines " + std::to_string(r.log.size()) + "\n"; }
+                a.diag += "    " + num(cn0, "%.1f") + " dB-Hz: " + std::to_string(nFound) + " found, " + std::to_string(lockedCount(r.tel)) + " locked" + (last.empty() ? "" : ", last: " + last) + "\n";
+            }
             if (lockedCount(r.tel) >= 1) a.lowestLocked = cn0;
             else { a.firstMissed = cn0; break; }          // lower levels are not tried once one is missed
+        }
+        if (k == 7) {
+            GnssSimConfig cfg; cfg.systems = 0; cfg.centerHz = a.center; cfg.noiseSeed = 5;
+            GnssSim sim(cfg, a.rate);
+            Options o; o.rate = a.rate; o.secs = 30; o.centerMhz = a.center / 1e6; o.chunk = 50000;
+            Run r = run(sim, o);
+            gNoiseLocks = lockedCount(r.tel);
         }
     }
 }
 
-std::string num(double v, const char* f = "%.2f") { char b[64]; snprintf(b, sizeof b, f, v); return b; }
+std::string num(double v, const char* f) { char b[64]; snprintf(b, sizeof b, f, v); return b; }
 std::string errCell(const Stat& s, const char* unit = "m") {
     if (!s.n()) return "no fix";
     return num(s.rms()) + " " + unit + " rms, " + num(s.p95()) + " " + unit + " 95%, " + std::to_string(s.n()) + " fixes";
@@ -217,12 +234,15 @@ int main() {
     }
     size_t w = 0;
     for (auto& r : rows) w = std::max(w, r.first.size());
+    for (auto& a : gAcq) printf("  [%s levels]\n%s", a.name, a.diag.c_str());
     printf("gnss_bench (%s run, simulated signals)\n", gLong ? "long" : "default");
     for (auto& r : rows) printf("  %-*s  %s\n", (int)w, r.first.c_str(), r.second.c_str());
     // 4.8 phase 1 (velocity): the Doppler velocity must be good to 0.2 m/s rms, standing still and moving, at 44 dB-Hz
     int bad = 0;
     if (!st.velFixes || st.speedErr.rms() >= 0.2) { printf("FAIL static speed rms %.3f m/s (limit 0.2, %d fixes)\n", st.speedErr.rms(), st.velFixes); bad++; }
     if (!mv.velFixes || mv.speedErr.rms() >= 0.2) { printf("FAIL moving speed rms %.3f m/s (limit 0.2, %d fixes)\n", mv.speedErr.rms(), mv.velFixes); bad++; }
+    printf("  noise only, 30 s, no satellite: channels locked   %d\n", gNoiseLocks);
+    if (gNoiseLocks != 0) { printf("false lock in noise\n"); return 1; }
     if (fails || bad) { printf("%d failure(s)\n", fails + bad); return 1; }
     printf("OK\n");
     return 0;
