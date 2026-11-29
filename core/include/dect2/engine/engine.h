@@ -159,6 +159,7 @@
 #include "dect2/dvbnip/dvbnip_rx.h"
 #include "dect2/lrfhss/lrfhss_rx.h"
 #include "dect2/auracast/auracast_rx.h"
+#include "dect2/muse/muse_rx.h"
 #include "dect2/whart/whart_rx.h"
 #include "dect2/shortwave/shortwave_rx.h"
 #include "dect2/pskdsp/pskdsp_rx.h"
@@ -642,6 +643,7 @@ public:
     SidewalkReceiver& sidewalk() { return rxSidewalk_; }   // Amazon Sidewalk (family 905): clear the results (telemetry through latestRx)
     P3iReceiver& p3i() { return rxP3i_; }   // PilotAware P3i (family 909): receiver position, expiry, clear (telemetry through latestRx)
     WhartReceiver& whart() { return rxWhart_; }   // WirelessHART (family 907): clear the tables, channel mask (telemetry through latestRx)
+    MuseReceiver& muse() { return rxMuse_; }   // MUSE Hi-Vision (family 908): pictures (telemetry through latestRx)
     AuracastReceiver& auracast() { return rxAuracast_; }   // Auracast (family 902): broadcast codes, clear the results (telemetry through latestRx)
     LrfhssReceiver& lrfhss() { return rxLrfhss_; }   // LR-FHSS (family 903): clear the results, channel width (telemetry through latestRx)
     cmmb::CmmbReceiver& cmmb() { return rxCmmb_; }   // CMMB: the broadcast channel receiver (the interface reads telemetry through latestRx)
@@ -1165,6 +1167,7 @@ private:
     P3iReceiver rxP3i_;   // PilotAware P3i (family 909)
     DvbNipReceiver rxDvbNip_;   // DVB-NIP (family 904)
     WhartReceiver rxWhart_;   // WirelessHART (family 907)
+    MuseReceiver rxMuse_;   // MUSE (family 908)
     AuracastReceiver rxAuracast_;   // Auracast (family 902)
     LrfhssReceiver rxLrfhss_;   // LR-FHSS (family 903)
     RcLinkReceiver rxXf_;   // TBS Crossfire (family 906): the RC link receiver with only the Crossfire identifier on

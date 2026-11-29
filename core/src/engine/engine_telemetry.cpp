@@ -445,6 +445,7 @@ int Engine::pollMode(int a, RxTelemetry& t, uint64_t* seqs) {
     case 906: return pollStd(rxSidewalk_, 906, t, seqs[905], &RxTelemetry::sidewalk);   // Amazon Sidewalk (slot 905)
     case 910: return pollStd(rxP3i_, 910, t, seqs[909], &RxTelemetry::p3i);   // PilotAware P3i (slot 909)
     case 908: return pollStd(rxWhart_, 908, t, seqs[907], &RxTelemetry::whart);   // WirelessHART (slot 907)
+    case 909: return pollStd(rxMuse_, 909, t, seqs[908], &RxTelemetry::muse);   // MUSE (slot 908)
     case 903: return pollStd(rxAuracast_, 903, t, seqs[902], &RxTelemetry::auracast);   // Auracast (slot 902)
     case 904: return pollStd(rxLrfhss_, 904, t, seqs[903], &RxTelemetry::lrfhss);   // LR-FHSS (slot 903)
     case 907: return pollStd(rxXf_, 907, t, seqs[906], &RxTelemetry::rclink);   // TBS Crossfire (slot 906), the RC link telemetry

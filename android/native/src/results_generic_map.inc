@@ -3127,6 +3127,22 @@ case 908: {
     { Table tb({"Wall Time", "Sec", "Channel", "Type", "Priority", "Src", "Dst", "Info"}); int n = 0; for (auto it = t.log.rbegin(); it != t.log.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.wallTime), cell(e.sec), cell(e.channel), cell(e.type), cell(e.priority), cell(e.src), cell(e.dst), cell(e.info)}); } if (n) addTable(o, "Log", tb); }
     break;
 }
+case 909: {
+    const auto& t = rx.muse; (void)t;
+    cardIf(o, "Cfo Hz", t.cfoHz);
+    cardIf(o, "Snr Db", t.snrDb);
+    cardIf(o, "Blocks Ok", t.blocksOk);
+    cardIf(o, "Blocks Bad", t.blocksBad);
+    cardIf(o, "Lines", t.lines);
+    cardIf(o, "Missed", t.missed);
+    cardIf(o, "Frames", t.frames);
+    cardIf(o, "Locks", t.locks);
+    cardIf(o, "Reanchors", t.reanchors);
+    cardIf(o, "Sync Quality", t.syncQuality);
+    cardIf(o, "Line Err Ppm", t.lineErrPpm);
+    cardIf(o, "Field Motion", t.fieldMotion);
+    break;
+}
 case 910: {
     const auto& t = rx.p3i; (void)t;
     cardIf(o, "Cfo Hz", t.cfoHz);

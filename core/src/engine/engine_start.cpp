@@ -265,6 +265,7 @@ void Engine::placeNarrowReceivers(const DeviceInfo& dev, const TuneSettings& tun
         rxNxdn_.setSignalOffset(o);
         rxDpmr_.setSignalOffset(o);
         rxMac_.setSignalOffset(o);
+        rxMuse_.setSignalOffset(o);
         rxP25_.setSignalOffset(o);
         rxGsmr_.setSignalOffset(o);
         rxGsmr_.setCenterHz(dev.kind != DeviceInfo::File ? radioTune(tune).centerHz : 0.0);   // the carriers' ARFCNs
@@ -768,6 +769,8 @@ void Engine::configureDataReceivers(const DeviceInfo& dev, const TuneSettings& t
     rxAuracast_.configure(rate_, tune.centerHz);
     rxAuracast_.setLogCallback([this](const std::string& s) { rxLog(s); });
     rxWhart_.configure(rate_);
+    rxMuse_.configure(rate_);
+    rxMuse_.setLogCallback([this](const std::string& s) { rxLog(s); });
     rxLrfhss_.setLogCallback([this](const std::string& s) { rxLog(s); });
     rxXf_.configure(rate_);
     rxXf_.setProtocols(rclink::Crossfire);

@@ -431,6 +431,7 @@ void Engine::applyReset() {
     rxAuracast_.reset();
     rxXf_.reset();
     rxWhart_.reset();
+    rxMuse_.reset();
     rxCmmb_.reset();
     rxPh2_.reset();
     rxPh3_.reset();
@@ -617,6 +618,7 @@ void Engine::feedReceiver(int a, const cf32* x, size_t n) {
     if (a == 903) { rxAuracast_.feed(x, n); return; }   // Auracast
     if (a == 907) { rxXf_.feed(x, n); return; }   // TBS Crossfire
     if (a == 908) { rxWhart_.feed(x, n); return; }   // WirelessHART
+    if (a == 909) { rxMuse_.feed(x, n); return; }   // MUSE
     if (a == 902) { rxCmmb_.feed(x, n); return; }   // CMMB
     if (a == 900) { rxRpr_.feed(x, n); return; }   // Robust Packet
     if (a == 899) { rxEspnow_.feed(x, n); return; }   // ESP-NOW   // ADS-L hears FLARM from the same capture
@@ -826,6 +828,7 @@ void Engine::resetReceiver(int a) {
     case 903: rxAuracast_.reset(); break;
     case 907: rxXf_.reset(); break;
     case 908: rxWhart_.reset(); break;
+    case 909: rxMuse_.reset(); break;
     case 900: rxRpr_.reset(); break;
     case 902: rxCmmb_.reset(); break;
     case 238: rxPh2_.reset(); break;

@@ -38,6 +38,7 @@ extern const ModeUi kHfdlUi;
 extern const ModeUi kNxdnUi;
 extern const ModeUi kDpmrUi;
 extern const ModeUi kMacUi;
+extern const ModeUi kMuseUi;
 extern const ModeUi kGsmrUi;
 extern const ModeUi kDvbcUi;
 extern const ModeUi kIsdbsUi;
@@ -233,6 +234,7 @@ const ModeUi* modeUi(int family) {
     case 38: return &kNxdnUi;
     case 45: return &kDpmrUi;
     case 47: return &kMacUi;
+    case 908: return &kMuseUi;
     case 39: return &kGsmrUi;
     case 41: return &kSpecxUi;
     case 40: return &kDvbcUi;

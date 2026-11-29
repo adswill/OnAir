@@ -528,6 +528,7 @@
         <item>FM (two-way radio)</item>
         <item>Simplex FM</item>
         <item>PilotAware P3i</item>
+        <item>MUSE</item>
     </string-array>
     <string-array name="mode_blurbs">
         <item>DVB-T2 / DVB-T, detected automatically</item>
@@ -1019,6 +1020,7 @@
         <item>Plain analogue FM two-way radio (the general receiver in narrow FM with squelch, 12.5 or 25 kHz filter, PMR446, FRS / GMRS and MURS channel presets)</item>
         <item>Simplex FM voice on the amateur bands (the general receiver in narrow FM with squelch, 12.5 or 25 kHz filter, calling-frequency presets for the IARU region)</item>
         <item>PilotAware P3i: the traffic-awareness broadcast of PilotAware units in light aircraft and gliders on 869.525 MHz (2-FSK, 38.4 kbit/s). Each packet gives the ICAO address, position, altitude, speed and track; they are shown in a table and on the live map with distance and bearing from your receiver. Receive only. The aircraft type is shown as the raw code and no climb rate is sent.</item>
+        <item>Japanese Hi-Vision analogue HDTV (1990s satellite)</item>
     </string-array>
     <string-array name="mode_subs">
         <item>T2 and T, automatic</item>
@@ -1510,6 +1512,7 @@
         <item>NFM, 12.5 kHz</item>
         <item>NFM, 2 m / 70 cm</item>
         <item>Light aircraft, 869.525 MHz</item>
+        <item>MUSE, 16:9 picture</item>
     </string-array>
     <string-array name="mode_keys">
         <item></item>
@@ -2001,5 +2004,6 @@
         <item>fm nfm analogue analog two way radio walkie talkie pmr446 frs gmrs murs business vhf uhf 12.5 khz squelch</item>
         <item>simplex fm nfm 2m 70cm 145.500 433.500 146.520 446.000 calling frequency amateur ham voice analogue analog repeater walkie</item>
         <item>pilotaware p3i pilot aware light aircraft glider traffic awareness 869.525 869 ogn flarm adsl</item>
+        <item>muse hi-vision hdtv bs japan analogue satellite</item>
     </string-array>
 </resources>

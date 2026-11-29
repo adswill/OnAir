@@ -122,6 +122,7 @@
 #include "dect2/p3i/p3i_tel.h"
 #include "dect2/lrfhss/lrfhss_tel.h"
 #include "dect2/auracast/auracast_tel.h"
+#include "dect2/muse/muse_tel.h"
 #include "dect2/whart/whart_tel.h"
 #include "dect2/esubghz/esubghz_tel.h"
 #include "dect2/roshf/roshf_tel.h"
@@ -297,6 +298,7 @@ struct RxTelemetry {
     P3iTelemetry p3i;   // valid when standard == 910 (PilotAware P3i, family 909, engine standard 911)
     DvbNipTelemetry dvbnip;   // valid when standard == 905 (DVB-NIP, family 904, engine standard 906)
     WhartTelemetry whart;   // valid when standard == 908 (WirelessHART, family 907, engine standard 909)
+    MuseTelemetry muse;   // valid when standard == 909 (MUSE, family 908, engine standard 910)
     AuracastTelemetry auracast;   // valid when standard == 903 (Auracast, family 902, engine standard 904)
     LrfhssTelemetry lrfhss;   // valid when standard == 904 (LR-FHSS, family 903, engine standard 905)
     cmmb::Telemetry cmmb;   // valid when standard == 902 (CMMB, family 901, engine standard 903)
