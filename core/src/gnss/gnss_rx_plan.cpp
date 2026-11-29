@@ -12,7 +12,8 @@ void GnssReceiver::Impl::replanGps(double center, unsigned mask) {
     // SBAS and QZSS without GPS in the mask (the SBAS mode): the one search that GPS normally has runs over their PRNs, the auxiliary one stays empty
     const unsigned auxBits = gnssSystemBit(GnssQzss) | gnssSystemBit(GnssSbas);
     const bool l1Only = !(mask & gnssSystemBit(GnssGps)) && (mask & auxBits);
-    bool wantGps = (mask & (gnssSystemBit(GnssGps) | auxBits)) != 0;
+    // Galileo alone (no GPS in the mask) still runs the GPS search: it supplies the frequency window the Galileo search follows (runGalAcq)
+    bool wantGps = (mask & (gnssSystemBit(GnssGps) | gnssSystemBit(GnssGalileo) | auxBits)) != 0;
     const double off = kGpsL1Hz - center;
     // the band must fit: the signal's main lobe (+-1.023 MHz) inside half the input rate, and the input must be fast enough
     const bool fits = rate >= 2.0e6 && std::fabs(off) + 1.0e6 <= 0.5 * rate;
