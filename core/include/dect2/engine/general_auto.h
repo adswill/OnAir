@@ -25,6 +25,7 @@ struct Detection {
     double bwHz = 0;               // occupied width
     double snrDb = 0;
     std::string name, modeId, subId, family;   // the best candidate: "DVB-T / T2", mode id, sub-mode id, group
+    std::string detail;            // a short extra for the label: a display emission's timing ("1920x1080 60 Hz"); empty otherwise
     double confidence = 0;         // 0..1, the identifier's calibrated number
     int verify = 0;                // sigid::VerifyState of the candidate
     bool likely = false;           // sigid::VerdictLikely
