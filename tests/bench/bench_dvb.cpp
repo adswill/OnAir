@@ -14,6 +14,7 @@
 // change it either). Not part of ctest: a full run takes minutes. docs/PERFORMANCE-DVB.md has the figures and how to read them.
 #include "dect2/atsc/atsc_rx.h"
 #include "dect2/atsc3/atsc3_rx.h"
+#include "dect2/cmmb/cmmb_rx.h"
 #include "dect2/common/ring.h"
 #include "dect2/common/stage_prof.h"
 #include "dect2/dsp/exact_resampler.h"
@@ -94,6 +95,8 @@ std::vector<Case> cases() {
     v.push_back({"atsc3-256qam", "ATSC 3.0 256QAM 10/15 64K, radio at 10 Msps", 5, 10e6, 6, [](TuneSettings& t) { t.synth.modeOpt[0] = 3; t.synth.modeOpt[1] = 9; }});
     v.push_back({"isdbt", "ISDB-T 6 MHz (the test signal), radio at 8 Msps", 6, 8e6, 6, [](TuneSettings& t) { t.isdbtBwMhz = 6; t.synth.isdbtBwMhz = 6; }});
     v.push_back({"dtmb", "DTMB 8 MHz (the test signal), radio at 10 Msps", stdOf("dtmb"), 10e6, 8, [](TuneSettings&) {}});
+    v.push_back({"cmmb", "CMMB 8 MHz (the test signal: QPSK 1/2), radio at 10 Msps", stdOf("cmmb"), 10e6, 8, [](TuneSettings&) {}});
+    v.push_back({"cmmb-16qam34", "CMMB 8 MHz, 16QAM, LDPC 3/4, radio at 10 Msps", stdOf("cmmb"), 10e6, 8, [](TuneSettings& t) { t.synth.modeOpt[0] = 2; t.synth.modeOpt[1] = 1; }});
     return v;
 }
 
@@ -269,6 +272,12 @@ Rx makeRx(const Case& c, std::function<void(const uint8_t*, size_t)> ts) {
         } else if (c.id == "dvbc") {
             auto rx = std::make_shared<DvbcReceiver>();
             rx->configure(rate); rx->setBlocking(true); rx->setPacketCallback(tsCb);
+            r.feed = [rx](const cf32* x, size_t n) { rx->feed(x, n); };
+            r.finish = [rx] { rx->flush(); };
+            r.destroy = [rx]() mutable { rx.reset(); };
+        } else if (c.id.rfind("cmmb", 0) == 0) {
+            auto rx = std::make_shared<dect2::cmmb::CmmbReceiver>();
+            rx->configure(rate, c.bwMhz); rx->setPacketCallback(tsCb);
             r.feed = [rx](const cf32* x, size_t n) { rx->feed(x, n); };
             r.finish = [rx] { rx->flush(); };
             r.destroy = [rx]() mutable { rx.reset(); };

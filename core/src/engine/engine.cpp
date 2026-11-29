@@ -21,6 +21,7 @@
 #include "dect2/isdbt/isdbt.h"
 #include "dect2/engine/modes.h"
 #include "dect2/t2/t2rx.h"
+#include "dect2/common/stage_prof.h"
 #include <chrono>
 #include "dect2/common/platform.h"
 #include "dect2/dsp/sample_convert.h"   // dropNonFinite
@@ -209,7 +210,15 @@ void Engine::stop() {
         double dur = nSamp_ / std::max(1.0, rate_.load());
         snprintf(b, sizeof b, "source stopped (CPU load: spectrum %.0f%%, receiver %.0f%% of real time)", 100 * tSpec_ / std::max(1e-9, dur), 100 * tRx_ / std::max(1e-9, dur));
         log(b);
-        log(t2rxProfile());
+        {   // CMMB and DTMB time their stages with prof::Stage (switch on with DECT2_STAGE_PROF=1); the T2 clock is for T2
+            std::string st;
+            for (const auto& e : prof::stageProfSnapshot()) {
+                if (e.second.second == 0 || (e.first.rfind("cmmb.", 0) != 0 && e.first.rfind("dtmb.", 0) != 0)) continue;
+                char b2[120]; snprintf(b2, sizeof b2, "%s%s %.2f s (%llu calls)", st.empty() ? "" : ", ", e.first.c_str(), e.second.first, (unsigned long long)e.second.second);
+                st += b2;
+            }
+            log(st.empty() ? t2rxProfile() : "receiver stages (CPU): " + st);
+        }
         automation::receiverState("stopped", "receiver stopped");
     }
     rxA3_.stop();
