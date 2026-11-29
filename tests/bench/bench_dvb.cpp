@@ -278,8 +278,13 @@ Rx makeRx(const Case& c, std::function<void(const uint8_t*, size_t)> ts) {
         } else if (c.id.rfind("cmmb", 0) == 0) {
             auto rx = std::make_shared<dect2::cmmb::CmmbReceiver>();
             rx->configure(rate, c.bwMhz); rx->setPacketCallback(tsCb);
+            if (c.id == "cmmb-16qam34") { dect2::cmmb::TxConfig tc = rx->config(); tc.mod = dect2::cmmb::Modulation::Qam16; tc.rate = dect2::cmmb::LdpcRate::ThreeQuarters; rx->setConfig(tc); }
             r.feed = [rx](const cf32* x, size_t n) { rx->feed(x, n); };
-            r.finish = [rx] { rx->flush(); };
+            r.finish = [rx, id = c.id] {
+                rx->flush();
+                dect2::cmmb::Telemetry t;
+                if (rx->telemetry(t, 0)) fprintf(stderr, "   %s: locked %d, LDPC blocks ok %llu bad %llu dropped %llu, RS errors %llu, iterations %d, MER %.1f dB\n", id.c_str(), (int)t.locked, (unsigned long long)t.blocksOk, (unsigned long long)t.blocksBad, (unsigned long long)t.blocksDropped, (unsigned long long)t.rsErrors, t.ldpcIterations, t.merDb);
+            };
             r.destroy = [rx]() mutable { rx.reset(); };
         } else if (c.id == "dtmb") {
             auto rx = std::make_shared<DtmbReceiver>();
