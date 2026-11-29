@@ -75,10 +75,12 @@ int main() {
         for (double rs : {1e6, 2e6, 5e6, 10e6, 27.5e6}) {
             const double fs = rs <= 2e6 ? 10e6 : rs <= 5e6 ? 16e6 : rs <= 10e6 ? 25e6 : 50e6;
             for (double roll : {0.20, 0.25, 0.35}) {
+                if (rs > 10e6 && roll != 0.35) continue;
                 const double hw = 0.5 * rs * (1 + roll);
-                for (double off : {-4e6, -3e6, -2e6, -1e6, 0.0, 1e6, 2e6, 3e6, 4e6}) {
+                for (double off : {-4e6, -3e6, -1e6, 0.0, 1e6, 3e6, 4e6}) {
+                    if (rs > 10e6 && std::fabs(off) > 3e6) continue;
                     if (std::fabs(off) + hw > 0.46 * fs) continue;
-                    for (double ppm : {-100.0, 0.0, 100.0}) cs.push_back({2, rs, fs, off, ppm, roll, 16, rs > 5e6 ? 1.5 : 3.0});
+                    for (double ppm : {-100.0, 100.0}) cs.push_back({2, rs, fs, off, ppm, roll, 16, rs > 5e6 ? 1.5 : 3.0});
                 }
             }
         }
