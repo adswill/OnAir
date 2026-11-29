@@ -52,6 +52,7 @@ struct KbdConfig {
     int variant = -1;                   // the others (-1: the default of the family)
     double centreHz = 1500;             // audio frequency of the middle of the signal
     bool autoCentre = true;             // look for the signal in the audio while none is locked
+    bool edgeTones = false;             // Olivia / Contestia transmitter: start and end the burst with the two edge tones (lowest and highest tone together, 1 s each)
     bool autoParams = false;            // Auto: the tones and bandwidth, or the variant, are found from the signal (kbdAutoAnalyse); the values above are then only the starting point
 };
 
