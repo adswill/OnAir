@@ -5,6 +5,9 @@
 // multicast group, a file, demo traffic, the radar's position). The data comes from a network or a file, not from the radio: the receiver (in the engine
 // object) runs by itself. Receive only; the UDP port is closed until Listen is pressed and listens on this computer only unless the box is ticked.
 #include "app.h"
+#include "dect2/common/diag.h"
+#include "ui/kit/mode_export_ui.h"
+#include "dect2/export/mode_exports.h"
 #include "../adsb/adsb_map.h"
 #include "dect2/asterix/asterix_engine.h"
 #include "dect2/geo/maidenhead.h"
@@ -123,6 +126,18 @@ void controls(App& a) {
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("Made-up aircraft in all three categories (a radar, an ADS-B ground station and a system track server), sent through the same decoder.");
     ImGui::SameLine(0, 8 * gUi);
     if (ImGui::Button("Clear")) { rx.clear(); S.sel = 0; }
+    {
+        static std::string note;
+        ImGui::SameLine(0, 8 * gUi);
+        if (kit::exportButton("Save tracks CSV...", "The tracks as a table", "asterix-tracks", ".csv", [&] { return dect2::xport::toCsv(dect2::xport::asterixTable(t.tracks)); }, note) < 0) DIAG(481204, "The ASTERIX track table could not be written (%s).", note.c_str());
+        ImGui::SameLine(0, 4 * gUi);
+        if (kit::exportButton("Sources CSV...", "What each sensor or system centre sent", "asterix-sources", ".csv", [&] { return dect2::xport::toCsv(dect2::xport::asterixSourcesTable(t.sources)); }, note) < 0) DIAG(481205, "The ASTERIX source table could not be written (%s).", note.c_str());
+        ImGui::SameLine(0, 4 * gUi);
+        if (kit::exportButton("KML...", "Track positions and trails for Google Earth", "asterix", ".kml", [&] { const auto g = dect2::xport::asterixGeo(t.tracks); return dect2::xport::toKml(g.points, g.tracks, "ASTERIX"); }, note) < 0) DIAG(481206, "The ASTERIX positions file could not be written (%s).", note.c_str());
+        ImGui::SameLine(0, 4 * gUi);
+        if (kit::exportButton("GPX...", "Track positions and trails for a GPS app", "asterix", ".gpx", [&] { const auto g = dect2::xport::asterixGeo(t.tracks); return dect2::xport::toGpx(g.points, g.tracks, "ASTERIX"); }, note) < 0) DIAG(481214, "The ASTERIX GPX file could not be written (%s).", note.c_str());
+        kit::exportNote(note);
+    }
 
     ImGui::AlignTextToFramePadding();
     ImGui::TextDisabled("radar / system centre"); ImGui::SameLine(0, 5 * gUi);

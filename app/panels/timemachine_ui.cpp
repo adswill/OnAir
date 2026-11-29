@@ -172,6 +172,8 @@ void timeMachineUi(App& a) {
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", st.lastPath.c_str());
     }
     if (!gMsg.empty() && !st.saving && st.error.empty() && st.lastPath.empty()) ImGui::TextDisabled("%s", gMsg.c_str());
+    if (ImGui::SmallButton(tr("Record on decode..."))) a.triggerOpen = true;
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Save the samples around any decode that matches a rule you set"));
     ImGui::PopTextWrapPos();
     if (ch) persist();
     ImGui::EndPopup();

@@ -23,8 +23,13 @@ By the code (not run against a live Kiwi): modes with a minimum rate up to 252 k
 FST4, MSK144 off the HF bands, RTTY, SSTV, PSK, Olivia and the other keyboard modes, FreeDV, HamDRM), CW, PSK, JS8, HFDL, ALE, the general receiver (AM, SSB, CW, NFM
 in a window of 12 kHz) and the AM broadcast entry. A Kiwi's 12 kHz window cannot hold: HF beacons across a band (they need megahertz), wide modes, and
 anything above 30 MHz. DRM: the Kiwi has its own DRM extension; OnAir does not use it and its DRM mode wants a wider capture, so DRM from a Kiwi is not
-offered. The spectrum and waterfall in OnAir show the 12 kHz around the tuned frequency (the 0 to 30 MHz waterfall of the Kiwi is not shown; its frame
-layout is parsed and tested, nothing connects to it).
+offered. The spectrum and waterfall in OnAir show the receiver's own waterfall, not the 12 kHz of IQ: OnAir opens the second connection that the Kiwi's web page opens
+(`/kiwi/<time>/W/F`), asks it for the zoom whose span just holds the window OnAir shows (252 kHz of window: zoom 6, 469 kHz wide, about 460 Hz per pixel; the
+general receiver's 1.008 MHz: zoom 4) centred on the radio's centre, and cuts the window out of each 1024-pixel line. A retune moves the view. Where the
+receiver clamps the view at the edge of its band, or when no line has come for 5 seconds, the 12 kHz IQ spectrum is shown instead. A Web-888 or UberSDR
+server is read the same way: the pixel count of a line and the `bandwidth` message give the geometry, and the line header (`x_bin_server`, zoom) places
+every pixel, so a server that clamps the centre is still drawn at the right frequencies. The setting **No wide waterfall** (radio settings) keeps to the
+12 kHz IQ only and opens one connection fewer. Not shown yet: the whole 0 to 30 MHz at once (the plots are as wide as the radio's sample rate, 252 kHz).
 
 ## Public receivers are somebody's hobby
 

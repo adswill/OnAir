@@ -8,6 +8,9 @@
 // offset, stepping through bands when the capture is narrower than the list). Clicking a row tunes and listens (Listen).
 #include "dect2/common/timecompat.h"
 #include "app.h"
+#include "dect2/common/diag.h"
+#include "ui/kit/mode_export_ui.h"
+#include "dect2/export/mode_exports.h"
 #include "../d40/d40_ui.h"
 #include "hfprop_ui.h"
 #include "iono_obs_ui.h"
@@ -209,6 +212,12 @@ void beaconsView(App& a) {
     if (ImGui::BeginCombo("##hfbs", so[S.sort])) { for (int i = 0; i < 4; i++) if (ImGui::Selectable(so[i], S.sort == i)) S.sort = i; ImGui::EndCombo(); }
     flowNext();
     if (resultsClearButton("hfbeacon")) a.engine.clearResults(69);
+    {
+        static std::string note;
+        flowNext(6 * gUi);
+        if (kit::exportButton("Save CSV...", "Every beacon of the list with what was heard, as a table", "hf-beacons", ".csv", [&] { return dect2::xport::toCsv(dect2::xport::hfbBeaconTable(S.list, t.beacons)); }, note) < 0) DIAG(481217, "The beacon table could not be written (%s).", note.c_str());
+        if (!note.empty()) { flowNext(6 * gUi); ImGui::TextDisabled("%s", note.c_str()); }
+    }
     if (!S.listErr.empty()) ImGui::TextColored(pal::warnAmber(), "%s", S.listErr.c_str());
     if (on && t.clockValid && std::fabs(t.clockOffsetSec) < 1e-9) {
         // the NCDXF slots are 10 s long and follow the computer clock

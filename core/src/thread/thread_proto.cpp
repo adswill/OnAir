@@ -5,6 +5,8 @@
 #include "dect2/thread/thread_proto.h"
 #include <cstdio>
 #include <cstring>
+#include "dect2/mesh/mesh_crypto.h"
+#include "dect2/voicekeys/net_crypto.h"
 
 namespace dect2 {
 namespace thread {
@@ -194,3 +196,20 @@ Frame analyse(const zigbee::Frame& zf, const uint8_t* psdu, size_t n) {
 
 } // namespace thread
 } // namespace dect2
+
+namespace dect2 {
+namespace thread {
+bool decryptMac(const zigbee::Frame& f, const uint8_t* psdu, size_t n, const uint8_t key[16], std::vector<uint8_t>& plain) {
+    if (!f.ok || f.secLevel != 5 || f.secKeyMode != 1 || f.srcMode != 3 || f.secKeyIndex < 1) return false;
+    if (f.payloadAt + f.payloadLen + 4 > n) return false;
+    uint8_t nonce[13];
+    for (int i = 0; i < 8; i++) nonce[i] = (uint8_t)(f.srcExt >> (56 - 8 * i));
+    for (int i = 0; i < 4; i++) nonce[8 + i] = (uint8_t)(f.frameCounter >> (24 - 8 * i));
+    nonce[12] = 5;
+    const uint8_t msg[10] = {0, 0, 0, (uint8_t)((f.secKeyIndex - 1) & 0x7F), 'T', 'h', 'r', 'e', 'a', 'd'};
+    uint8_t h[32];
+    meshcrypto::hmacSha256(key, 16, msg, sizeof msg, h);
+    return voicekeys::ccmStarDecrypt(h + 16, nonce, psdu, f.payloadAt, psdu + f.payloadAt, f.payloadLen, 4, plain);
+}
+}  // namespace thread
+}  // namespace dect2

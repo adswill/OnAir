@@ -4,6 +4,7 @@
 // Inmarsat BGAN screens: one click (Scan 1525 - 1559 MHz) walks the band and lists every forward bearer found, with bearer type, satellite, spot beam, network and
 // load, plus the plain-language log of the system information the network broadcasts. Signalling and structure only; see docs/BGAN-3.7.md.
 #include "app.h"
+#include "dect2/common/diag.h"
 #include "i18n/i18n.h"
 #include "dect2/bgan/bgan_rx.h"
 #include "dect2/bgan/bgan_gen.h"
@@ -11,6 +12,8 @@
 #include "ui/kit/kit.h"
 #include "ui/kit/mode_frame.h"
 #include "ui/kit/mode_panel.h"
+#include "ui/kit/mode_export_ui.h"
+#include "dect2/export/mode_exports.h"
 #include <algorithm>
 #include <cstdio>
 #include <string>
@@ -60,6 +63,14 @@ void header(App& a) {
     if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) ImGui::SetTooltip("%s", tr("Automatic: steps the radio across the band, a few seconds at each step, and lists every BGAN carrier it can identify."));
     flowNext(6 * gUi);
     if (ImGui::Button(tr("Clear##bgan"))) a.engine.bgan().clearResults();
+    {
+        static std::string note;
+        flowNext(6 * gUi);
+        if (kit::exportButton(tr("Save carriers CSV..."), tr("The carriers found as a table"), "bgan-carriers", ".csv", [&] { return dect2::xport::toCsv(dect2::xport::bganTable(a.rx.bgan.rows)); }, note) < 0) DIAG(481208, "The BGAN carrier table could not be written (%s).", note.c_str());
+        flowNext(4 * gUi);
+        if (kit::exportButton(tr("Save signalling..."), tr("The network, satellites, spot beams and log as plain text"), "bgan-signalling", ".txt", [&] { return dect2::xport::bganText(a.rx.bgan); }, note) < 0) DIAG(481215, "The BGAN signalling text could not be written (%s).", note.c_str());
+        if (!note.empty()) { flowNext(6 * gUi); ImGui::TextDisabled("%s", note.c_str()); }
+    }
     flowNext(10 * gUi);
     if (live(a)) {
         const dect2::BganTelemetry& t = a.rx.bgan;

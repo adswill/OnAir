@@ -321,6 +321,7 @@ inline Bw_MHzT ifBandwidth(double channelHz, double filterHz, double rate, doubl
     while (i > 0 && (int)bws[i] * 1e3 > rate * 1.001) i--;
     return bws[i];
 }
+
 }   // namespace sdrplay
 }   // namespace dect2
 
@@ -379,5 +380,21 @@ static_assert(sizeof(StreamCbParamsT) == 20 && offsetof(StreamCbParamsT, numSamp
 static_assert(sizeof(CallbackFnsT) == 24 && offsetof(CallbackFnsT, StreamBCbFn) == 8 && offsetof(CallbackFnsT, EventCbFn) == 16, "CallbackFnsT");
 #endif
 
+
+// Low-IF plan (API spec 3.15, "IF mode"): the tuner's IF and the ADC rate / analogue filter the API accepts with it. The API delivers the stream already
+// centred on the tuned frequency (it removes the IF itself), so there is no DC spike at the centre and OnAir does not mix anything. 450 kHz: ADC 2 MHz,
+// filters up to 600 kHz; 1620 kHz: ADC 6 MHz, 1.536 MHz filter; 2048 kHz: ADC 8 MHz, filters 5-8 MHz. Decimation (powers of two up to 32) brings the
+// output rate down to wantRate (the largest output rate not below it).
+struct LowIfPlan { If_kHzT ifType; double fsHz; int decimation; Bw_MHzT bw; double outRate; };
+inline LowIfPlan lowIfPlan(int ifKhz, double wantRate, Bw_MHzT zeroIfBw) {
+    LowIfPlan p{IF_Zero, 0, 1, zeroIfBw, 0};
+    if (ifKhz == 450) { p.ifType = IF_0_450; p.fsHz = 2e6; if ((int)p.bw > 600) p.bw = BW_0_600; }
+    else if (ifKhz == 1620) { p.ifType = IF_1_620; p.fsHz = 6e6; p.bw = BW_1_536; }
+    else if (ifKhz == 2048) { p.ifType = IF_2_048; p.fsHz = 8e6; if ((int)p.bw < 5000) p.bw = BW_5_000; }
+    else return p;
+    while (p.decimation < 32 && p.fsHz / (p.decimation * 2) >= wantRate - 1) p.decimation *= 2;
+    p.outRate = p.fsHz / p.decimation;
+    return p;
+}
 }   // namespace sdrplay
 }   // namespace dect2

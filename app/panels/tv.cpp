@@ -18,6 +18,8 @@
 #include "dect2/common/u8file.h"
 #include "../ui/input_map.h"
 
+void castButton(App& a);   // scan/cast_panel.cpp (outside the anonymous namespace: defined there)
+
 namespace {
 // ---- channel logos: a PNG the user picked for a service, copied to <data>/tv-logos/<service>.png and shown on the service card
 struct LogoTex { gfx::Image* img = nullptr; int w = 0, h = 0; };
@@ -99,7 +101,6 @@ void tvRecordStart(App& a) {
 }
 
 // Record, timer, pause / live buffer
-void castButton(App& a);   // scan/cast_panel.cpp
 
 void tvPlaybackRow(App& a) {
     Player& pl = a.engine.player();

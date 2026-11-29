@@ -76,6 +76,27 @@ private:
     bool on_ = true;
 };
 
+// ---------------------------------------------------------------- capture windows (4.8)
+
+// One capture the radio can sit on: it holds every frequency in freqs inside its usable width, and no channel sits on 0 Hz (DC).
+struct AirbandWindow {
+    double centerHz = 0, loHz = 0, hiHz = 0;   // lo / hi: the usable width around the centre
+    std::vector<double> freqs;                 // the channels it holds (the guard included when it fell in), ascending
+    std::vector<size_t> members;               // indices into the channels given (the guard has none)
+    bool guard = false;                        // 121.500 is in it
+    bool priority = false;                     // a priority channel (or the guard) is in it
+    bool gap = false;                          // a part of the band no listed channel covers: kept for finding new stations
+};
+// The usable width of a capture at a sample rate: 80 % of it (DC and the filter edges stay out), at most 0 when the rate is 0
+double airbandWindowSpanHz(double sampleRateHz);
+// Packs the listed channels into the fewest captures (greedy from the lowest) that each fit in the usable width, and adds 121.500 when it
+// lies inside [bandLoHz, bandHiHz]. Channels outside the band are ignored. A window centre is nudged so no channel sits within 12.5 kHz of
+// DC. priorityHz: channels that make their window a priority one. withGuard false: leave 121.500 out. The windows come in order of frequency.
+std::vector<AirbandWindow> planWindows(const std::vector<double>& channelsHz, double sampleRateHz, double bandLoHz, double bandHiHz,
+                                       const std::vector<double>& priorityHz = {}, bool withGuard = true);
+// Tiles of the band that none of the given windows covers (so new stations are still found); each fits in the usable width
+std::vector<AirbandWindow> planGapWindows(const std::vector<AirbandWindow>& listed, double sampleRateHz, double bandLoHz, double bandHiHz);
+
 // ---------------------------------------------------------------- hopping
 
 class AirbandHopper {
@@ -84,12 +105,18 @@ public:
     // Tiles 118 - 137 MHz into captures that each fit in spanHz. One capture (or none): nothing to hop. Keeps what it learned
     // when the plan stays the same.
     void plan(double spanHz);
+    // 4.8: hop over a list. The windows come from planWindows (+ planGapWindows); every one is visited, priority ones every kPrioEvery hops,
+    // busy ones more often, gap ones at a lower share. Keeps what it learned when the windows stay the same.
+    void planList(const std::vector<AirbandWindow>& w);
     size_t groups() const { return grp_.size(); }
     bool needed() const { return grp_.size() > 1; }
     double centerOf(size_t g) const { return g < grp_.size() ? grp_[g].center : 0; }
     double loOf(size_t g) const { return g < grp_.size() ? grp_[g].lo : 0; }
     double hiOf(size_t g) const { return g < grp_.size() ? grp_[g].hi : 0; }
     size_t current() const { return cur_; }
+    // The window tick() would pick next (-1 when none): for the status line
+    int peekNext(double clock) const;
+    bool listWindows() const { return list_; }
     // clock: seconds of signal fed so far (never goes back). Called often. anyOpen: a transmission is open in the capture now.
     // centerHz: where the radio is tuned now (the fallback when a retune that was asked for never shows).
     // Returns the capture to move to, or -1 to stay.
@@ -105,14 +132,21 @@ public:
     double dwellSec() const;
     // The last capture tick() asked for had a transmission heard in it (busy), not just the next one in turn
     bool lastBusy() const { return lastBusy_; }
+    // kSettle: the first part of a visit is thrown away (the tuner settles). kListDwell: a dead window that holds listed channels is judged
+    // this fast (their squelch needs no band watch). kGapShare: the revisit weight of a gap window against a listed one.
+    static constexpr double kSettleSec = 0.05, kListDwell = 0.4, kGapShare = 0.35;
+    static constexpr int kPrioEvery = 4;
     static constexpr double kMinDwell = 1.4, kMaxDwell = 8, kOpenGrace = 1.0, kOpenMax = 45, kRevisitMax = 75;
 private:
-    struct G { double lo = 0, hi = 0, center = 0, act = 0, lastVisit = -1e9; int dead = 0; bool heard = false; };
+    struct G { double lo = 0, hi = 0, center = 0, act = 0, lastVisit = -1e9; int dead = 0; bool heard = false; bool gap = false, prio = false; int visitHop = 0; };
+    double score(size_t i, double clock) const;
     std::vector<G> grp_;
     size_t cur_ = 0;
     double arrive_ = 0, lastOpen_ = -1e9, spanKey_ = 0;
     bool waiting_ = false;       // retune asked, not yet arrived
     bool lastBusy_ = false;
+    bool list_ = false;          // the windows come from a list
+    int hops_ = 0;
     double askedAt_ = 0;
 };
 

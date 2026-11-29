@@ -12,6 +12,9 @@
 #include "dect2/common/time_fmt.h"
 #include "../adsb/adsb_map.h"
 #include "app.h"
+#include "dect2/common/diag.h"
+#include "ui/kit/mode_export_ui.h"
+#include "dect2/export/mode_exports.h"
 #include "dect2/ble/ble_proto.h"
 #include "dect2/rid/rid_proto.h"
 #include "dect2/rid/rid_rx.h"
@@ -93,6 +96,17 @@ void filters(App& a) {
     flowNext(10 * gUi);
     if (ImGui::Button("Clear")) { a.engine.rid().clearDrones(); S.sel.clear(); }
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("Forget every drone and message heard so far");
+    {
+        static std::string note;
+        const auto& dr = a.rx.rid.drones;
+        flowNext(6 * gUi);
+        if (kit::exportButton("Save CSV...", "The drones heard so far as a table", "rid", ".csv", [&] { return dect2::xport::toCsv(dect2::xport::ridTable(dr)); }, note) < 0) DIAG(481202, "The drone table could not be written (%s).", note.c_str());
+        flowNext(4 * gUi);
+        if (kit::exportButton("Save KML...", "Drone, operator and trail positions for Google Earth", "rid", ".kml", [&] { const auto g = dect2::xport::ridGeo(dr); return dect2::xport::toKml(g.points, g.tracks, "Remote ID"); }, note) < 0) DIAG(481203, "The drone positions file could not be written (%s).", note.c_str());
+        flowNext(4 * gUi);
+        if (kit::exportButton("GPX...", "Drone, operator and trail positions for a GPS app", "rid", ".gpx", [&] { const auto g = dect2::xport::ridGeo(dr); return dect2::xport::toGpx(g.points, g.tracks, "Remote ID"); }, note) < 0) DIAG(481216, "The drone GPX file could not be written (%s).", note.c_str());
+        if (!note.empty()) { flowNext(6 * gUi); ImGui::TextDisabled("%s", note.c_str()); }
+    }
     flowBreak();
 }
 

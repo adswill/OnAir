@@ -3,6 +3,9 @@
 
 // The screens of the 4.0 signal modes (families 881 - 885, docs/X40-4.0.md): one table of what was decoded, one Receiver page. One click: the mode tunes and needs no settings.
 #include "app.h"
+#include "dect2/common/diag.h"
+#include "ui/kit/mode_export_ui.h"
+#include "dect2/export/mode_exports.h"
 #include "dect2/x40/x40_rx.h"
 #include "dect2/x40/x40_tel.h"
 #include "dect2/common/diag.h"
@@ -158,6 +161,12 @@ template <int V> void decoder(App& a, bool&) {
     if (ImGui::SmallButton(trw("Clear"))) {
         a.engine.x40().clearResults(V);
         if constexpr (V == dect2::x40::Scada) { dect2::scada::Store& st = dect2::scada::store(); std::lock_guard<std::mutex> lk(st.mu); st.tr.clear(); st.phy.clear(); st.version++; }
+    }
+    {
+        static std::string note;
+        ImGui::SameLine();
+        if (kit::exportButton(trw("Save CSV..."), trw("The decoded rows as a table"), "meters", ".csv", [&] { return dect2::xport::toCsv(dect2::xport::x40Table(a.rx.x40.rows)); }, note) < 0) DIAG(481211, "The meter table could not be written (%s).", note.c_str());
+        kit::exportNote(note);
     }
     if constexpr (V == dect2::x40::Stl) stlControls();
 }

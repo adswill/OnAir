@@ -33,6 +33,8 @@ pub const OPENWEBRX: u32 = 11;
 pub const IQ_STREAM: u32 = 12;
 /// IQ stream over UDP: the same packets, one a datagram, sent to a port this computer listens on (the host is the address listened on).
 pub const IQ_STREAM_UDP: u32 = 13;
+/// ANAN / OpenHPSDR Protocol 2 radio (ANAN-7000DLE, 8000DLE, G2 / Saturn), UDP.
+pub const HPSDR2: u32 = 14;
 
 /// The key of a type in the settings text (an unknown type is written as rtl_tcp).
 pub fn type_key(t: u32) -> &'static str {
@@ -50,6 +52,7 @@ pub fn type_key(t: u32) -> &'static str {
         OPENWEBRX => "openwebrx",
         IQ_STREAM => "iqstream",
         IQ_STREAM_UDP => "iqstreamudp",
+        HPSDR2 => "hpsdr2",
         _ => "rtltcp",
     }
 }
@@ -70,6 +73,7 @@ pub fn type_name(t: u32) -> &'static str {
         OPENWEBRX => "Web SDR: OpenWebRX",
         IQ_STREAM => "IQ stream",
         IQ_STREAM_UDP => "IQ stream (UDP)",
+        HPSDR2 => "ANAN / OpenHPSDR (Protocol 2)",
         _ => "rtl_tcp",
     }
 }
@@ -80,7 +84,7 @@ pub fn default_port(t: u32) -> i32 {
         PLUTO => 0,
         SOAPY_REMOTE => 55132,
         SPY_SERVER => 5555,
-        HERMES_LITE2 | RED_PITAYA => 1024,
+        HERMES_LITE2 | RED_PITAYA | HPSDR2 => 1024,
         SDRPP_SERVER => 5259,
         NRSP_ST => 5454,
         KIWI_SDR | OPENWEBRX => 8073,
@@ -173,6 +177,7 @@ fn type_from_key(t: &[u8]) -> Option<u32> {
         b"openwebrx" => OPENWEBRX,
         b"iqstream" => IQ_STREAM,
         b"iqstreamudp" => IQ_STREAM_UDP,
+        b"hpsdr2" => HPSDR2,
         _ => return None,
     })
 }

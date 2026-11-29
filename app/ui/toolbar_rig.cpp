@@ -33,7 +33,7 @@
        "other systems: github.com/pothosware/SoapyRemote), then restart OnAir. The radio's computer must run SoapySDRServer --bind."),
 };
 
-static bool netTypeSearches(int t) { return t == NetRadio::HermesLite2 || t == NetRadio::RedPitaya; }   // found by a discovery broadcast
+static bool netTypeSearches(int t) { return t == NetRadio::HermesLite2 || t == NetRadio::RedPitaya || t == NetRadio::Hpsdr2; }   // found by a discovery broadcast
 
 // looks for Hermes Lite 2 (or Red Pitaya) radios, by the type chosen, on a worker thread (the broadcast waits 1.5 s for answers); netRadioWindow() takes the result
 static void startNetDiscovery(App& a) {
@@ -42,8 +42,8 @@ static void startNetDiscovery(App& a) {
     a.netDiscovery = d;
     a.netFound.clear();
     a.netSearched = false;
-    const bool rp = a.netAddType == NetRadio::RedPitaya;
-    dect2::namedThread("onair-rigdisc", [d, rp] { d->found = rp ? discoverRedPitaya(1500) : discoverHermesLite2(1500); d->done = true; }).detach();
+    const int ty = a.netAddType;
+    dect2::namedThread("onair-rigdisc", [d, ty] { d->found = ty == NetRadio::Hpsdr2 ? discoverHpsdr2(1500) : ty == NetRadio::RedPitaya ? discoverRedPitaya(1500) : discoverHermesLite2(1500); d->done = true; }).detach();
 }
 
 // a finished connection test or discovery: add the radio and pick it, or say why not
@@ -81,14 +81,15 @@ static void netRadioPoll(App& a) {
 // the Search button and the radios a discovery broadcast found (Hermes Lite 2, Red Pitaya)
 static void netRadioSearchUi(App& a) {
     const bool rpType = a.netAddType == NetRadio::RedPitaya;
+    const bool p2Type = a.netAddType == NetRadio::Hpsdr2;
     ImGui::SameLine();
     ImGui::BeginDisabled(a.netDiscovery != nullptr);
     if (ImGui::Button(tr("Search"))) { a.netAddHost[0] = 0; startNetDiscovery(a); }
     ImGui::EndDisabled();
-    if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) ImGui::SetTooltip("%s", rpType ? tr("Look for Red Pitaya boards on this computer's networks again") : tr("Look for Hermes Lite 2 radios on this computer's networks again"));
-    if (a.netDiscovery) ImGui::TextDisabled("%s", rpType ? tr("searching for Red Pitaya boards…") : tr("searching for Hermes Lite 2 radios…"));
+    if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) ImGui::SetTooltip("%s", p2Type ? tr("Look for ANAN / OpenHPSDR radios on this computer's networks again") : rpType ? tr("Look for Red Pitaya boards on this computer's networks again") : tr("Look for Hermes Lite 2 radios on this computer's networks again"));
+    if (a.netDiscovery) ImGui::TextDisabled("%s", p2Type ? tr("searching for ANAN / OpenHPSDR radios…") : rpType ? tr("searching for Red Pitaya boards…") : tr("searching for Hermes Lite 2 radios…"));
     else if (a.netSearched && a.netFound.empty())
-        ImGui::TextColored(ImVec4(0.95f, 0.78f, 0.25f, 1), "%s", rpType ? tr("No Red Pitaya answered on this computer's networks (is its SDR transceiver app running?): type its address.") : tr("No Hermes Lite 2 answered on this computer's networks: type its address."));
+        ImGui::TextColored(ImVec4(0.95f, 0.78f, 0.25f, 1), "%s", p2Type ? tr("No ANAN / OpenHPSDR Protocol 2 radio answered on this computer's networks (is it on, and does it run Protocol 2 firmware?): type its address.") : rpType ? tr("No Red Pitaya answered on this computer's networks (is its SDR transceiver app running?): type its address.") : tr("No Hermes Lite 2 answered on this computer's networks: type its address."));
     else if (a.netFound.size() > 1 || (a.netFound.size() == 1 && a.netFound[0].host != a.netAddHost)) {
         ImGui::TextDisabled("%s", tr("Found:"));
         for (size_t i = 0; i < a.netFound.size(); i++) {
@@ -147,7 +148,7 @@ void netRadioWindow(App& a) {
     if (!ImGui::Begin(trw("Network radios"), &a.netAddOpen, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_AlwaysAutoResize)) { ImGui::End(); return; }
     const bool busy = a.netAddProbe != nullptr;
     ImGui::BeginDisabled(busy);
-    static const char* kTypes[] = {"PlutoSDR (by IP)", "rtl_tcp", "SoapyRemote", "SpyServer", "Hermes Lite 2", "Red Pitaya", "SDR++ server", "SDRplay nRSP-ST (SDRconnect)", "KiwiSDR / Web-888 / UberSDR", "SoapySDR (device string)", "TCI (network)", "Web SDR: OpenWebRX", "IQ stream", "IQ stream (UDP)"};
+    static const char* kTypes[] = {"PlutoSDR (by IP)", "rtl_tcp", "SoapyRemote", "SpyServer", "Hermes Lite 2", "Red Pitaya", "SDR++ server", "SDRplay nRSP-ST (SDRconnect)", "KiwiSDR / Web-888 / UberSDR", "SoapySDR (device string)", "TCI (network)", "Web SDR: OpenWebRX", "IQ stream", "IQ stream (UDP)", "ANAN / OpenHPSDR (Protocol 2)"};
     ImGui::SetNextItemWidth(200 * gUi);
     if (ImGui::Combo("Type", &a.netAddType, kTypes, IM_ARRAYSIZE(kTypes))) {
         const auto t = (NetRadio::Type)a.netAddType;

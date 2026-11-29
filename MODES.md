@@ -2,9 +2,9 @@
 
 Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/mode_table.cpp` by `tools/gen_modes_list.py`; don't edit by hand. The quick gate fails when this file is out of date.
 
-**402 modes.**
+**406 modes.**
 
-## TV (19)
+## TV (20)
 
 - **DVB** - DVB-T2 and DVB-T, automatic (Europe, Middle East, Africa, Asia, Australia)
 - **TV (auto)** - TV, automatic: the standard and its parameters are measured from the signal
@@ -24,6 +24,7 @@ Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/m
 - **Analog TV** - Analogue television (PAL, SECAM, NTSC)
 - **FPV video (analog)** - Analog FPV video (frequency modulated PAL / NTSC, 5.8 GHz bands A / B / E / F / Raceband / Low race and 1.2 GHz): every channel with its level, a scan that tunes to the strongest transmitter, the live picture with its sound subcarrier (6.0 / 6.5 MHz), snapshots and a recording as numbered pictures. The on-screen display of the flight controller is part of the picture, not decoded. Needs a radio with 20 Msps (a HackRF)
 - **MAC** - MAC/packet satellite TV: picture, 4:3 / 16:9, channel name, digital sound, EuroCrypt detected
+- **MUSE** - MUSE Hi-Vision: the 1125-line 16:9 analogue HDTV of the Japanese BS satellites, FM, about 27 MHz wide; picture only, the sound is not decoded
 - **CMMB** - CMMB, the Chinese mobile multimedia broadcasting channel (GY/T 220.1-2006): beacon, OFDM, RS and LDPC, transport stream out
 
 ## Broadcast Radio (10)
@@ -69,12 +70,13 @@ Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/m
 - **eLoran / Loran-C** - eLoran / Loran-C: 100 kHz hyperbolic navigation pulses, GRI and station arrival times
 - **ILS marker beacons (75 MHz)** - ILS marker beacons: outer, middle and inner marker tones and keying
 
-## Drones & Light Aviation (5)
+## Drones & Light Aviation (6)
 
 - **Drone Remote ID** - Drone Remote ID: drones and their operators, from the identification every drone must broadcast
 - **FANET** - FANET: paragliders and gliders over LoRa
 - **OGN tracker** - OGN tracker: gliders broadcasting on 868 MHz
 - **FLARM** - FLARM aircraft: gliders and light aircraft on 868 MHz
+- **PilotAware P3i** - PilotAware P3i aircraft on 869.525 MHz
 - **DJI drones** - DJI drones: OcuSync / Lightbridge-like signals by shape, and DroneID packets decoded
 
 ## Maritime (8)
@@ -230,7 +232,7 @@ Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/m
 - **Ionospheric sounders** - Ionospheric sounders: chirp ionosondes and the ionogram they give
 - **Radio astronomy** - Radio astronomy: the hydrogen line of the Milky Way
 
-## Two-way Radio (23)
+## Two-way Radio (24)
 
 - **DMR** - DMR (Digital Mobile Radio), two-slot TDMA
 - **Digital voice (auto)** - Digital voice, automatic: every system in the span found from the signal itself, with how sure
@@ -241,6 +243,7 @@ Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/m
 - **CB radio** - CB radio: channel 9 and 19, AM / FM / USB / LSB per transmission, a busy-channel list, call log and recording (receive only)
 - **FRS / GMRS** - FRS / GMRS: channels 1 to 22, the CTCSS / DCS tone heard on each, call log and recording (receive only)
 - **PMR446 analog** - PMR446 analog: channels 1 to 16, the CTCSS / DCS tone heard on each, call log and recording (receive only)
+- **FM (two-way radio)** - FM two-way radio: PMR446, FRS / GMRS, MURS and business channels, in the general receiver (narrow FM, squelch on)
 - **MDC-1200** - MDC-1200: unit ID, opcode and argument of each burst, with the carrier it came on (receive only; Kenwood FleetSync is a separate mode)
 - **Wireless mic finder** - Wireless mic finder: candidates in the microphone bands, analog FM or not, audio of the one you pick (needs a wide radio)
 - **Kenwood FleetSync** - Kenwood FleetSync: fleet and unit number of each burst, with the carrier it came on (receive only)
@@ -392,8 +395,9 @@ Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/m
 - **SSTV** - SSTV: slow-scan television pictures
 - **HamDRM** - HamDRM: digital SSTV pictures (EasyPal, QSSTV DRM)
 
-## Amateur - Voice & Packet (10)
+## Amateur - Voice & Packet (11)
 
+- **Simplex FM** - Simplex FM: amateur voice on 2 m, 70 cm and 10 m, in the general receiver (narrow FM, squelch on)
 - **CATS** - CATS: balloon packet radio, 9600 bd 2-FSK, callsign, position, altitude, comment
 - **FreeDV** - FreeDV: open digital voice on HF
 - **M17** - M17: open digital voice, text messages and positions on VHF / UHF

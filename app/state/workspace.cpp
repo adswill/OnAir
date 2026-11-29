@@ -22,7 +22,7 @@ const PanelFlag kPanels[] = {
     {"passive-radar", &App::passiveRadarOpen}, {"passes", &App::passesOpen}, {"station-health", &App::stationHealthOpen}, {"reception-doctor", &App::doctorOpen}, {"rf-fingerprint", &App::rfFpOpen}, {"everything-in-view", &App::wideAllOpen}, {"multi-radio-trunking", &App::trunkPoolOpen},
     {"fm-hunter", &App::voiceScoutOpen}, {"sweep", &App::sweepOpen}, {"scanner", &App::scannerOpen}, {"scanview", &App::scanViewOpen}, {"memory", &App::memoryOpen}, {"packs", &App::packsOpen}, {"datasets", &App::datasetsOpen},
     {"frequencies", &App::freqOpen}, {"map", &App::mapOpen}, {"propagation", &App::propOpen}, {"rotator", &App::rotatorOpen}, {"feeds", &App::feedsOpen}, {"echolink", &App::echolinkOpen},
-    {"conversations", &App::ssbConvOpen}, {"watchlist", &App::watchlistOpen}, {"integrations", &App::integrationsOpen}, {"messages", &App::msgdbOpen}, {"protocol-lab", &App::protolabOpen}, {"mode-builder", &App::modeBuilderOpen}, {"signal-lab", &App::signallabOpen},
+    {"conversations", &App::ssbConvOpen}, {"watchlist", &App::watchlistOpen}, {"triggered-recordings", &App::triggerOpen}, {"integrations", &App::integrationsOpen}, {"messages", &App::msgdbOpen}, {"protocol-lab", &App::protolabOpen}, {"mode-builder", &App::modeBuilderOpen}, {"signal-lab", &App::signallabOpen},
     {"automation", &App::automationOpen},
     {"antenna-designer", &App::antdOpen},
 };

@@ -20,6 +20,7 @@
 #include "dect2/avroad/avroad_rx.h"
 #include "dect2/bletrk/bletrk_live.h"
 #include "dect2/cell/cell_rx.h"
+#include "dect2/cmmb/cmmb_rx.h"
 #include "dect2/cp16/cp16_rx.h"
 #include "dect2/cquam/cquam_rx.h"
 #include "dect2/cw/cw_rx.h"
@@ -69,10 +70,12 @@
 #include "dect2/mpt1327/mpt1327_engine.h"
 #include "dect2/mscatter/mscatter_live.h"
 #include "dect2/mt63/mt63_rx.h"
+#include "dect2/muse/muse_rx.h"
 #include "dect2/ndb/ndb_rx.h"
 #include "dect2/nfc/nfc_engine.h"
 #include "dect2/orbcomm/orbcomm_rx.h"
 #include "dect2/p25p2/p25p2_rx.h"
+#include "dect2/p3i/p3i_rx.h"
 #include "dect2/packet/packet_rx.h"
 #include "dect2/pactor/pactor_rx.h"
 #include "dect2/pager/pager_rx.h"
@@ -1394,6 +1397,12 @@ static bool set_900(Engine& e, const std::string& n, double v) {
     if (n == "setAnalysisInterval") { call(r, &Rx<decltype(r)>::setAnalysisInterval, v); return true; }
     return false;
 }
+static const char kOpt_902[] = R"JSON([{"n":"setLossless","k":"bool","l":"Lossless","t":"s"}])JSON";
+static bool set_902(Engine& e, const std::string& n, double v) {
+    auto& r = e.cmmb();
+    if (n == "setLossless") { call(r, &Rx<decltype(r)>::setLossless, v); return true; }
+    return false;
+}
 static const char kOpt_904[] = R"JSON([{"n":"setOcwKhz","k":"int","l":"Ocw Khz","h":"0 automatic (137, 336, 1523 tried), else the operating channel width","u":"kHz","t":"s"}])JSON";
 static bool set_904(Engine& e, const std::string& n, double v) {
     auto& r = e.lrfhss();
@@ -1413,6 +1422,18 @@ static const char kOpt_908[] = R"JSON([{"n":"setChannelMask","k":"int","l":"Chan
 static bool set_908(Engine& e, const std::string& n, double v) {
     auto& r = e.whart();
     if (n == "setChannelMask") { call(r, &Rx<decltype(r)>::setChannelMask, v); return true; }
+    return false;
+}
+static const char kOpt_909[] = R"JSON([{"n":"setDeviationHz","k":"num","l":"Deviation Hz","h":"FM deviation of 112 levels (default 1.9 MHz)","u":"Hz","t":"s"}])JSON";
+static bool set_909(Engine& e, const std::string& n, double v) {
+    auto& r = e.muse();
+    if (n == "setDeviationHz") { call(r, &Rx<decltype(r)>::setDeviationHz, v); return true; }
+    return false;
+}
+static const char kOpt_910[] = R"JSON([{"n":"setExpiry","k":"num","l":"Expiry","h":"an aircraft silent this long leaves the table (default 120)","t":"s"}])JSON";
+static bool set_910(Engine& e, const std::string& n, double v) {
+    auto& r = e.p3i();
+    if (n == "setExpiry") { call(r, &Rx<decltype(r)>::setExpiry, v); return true; }
     return false;
 }
 struct OptEntry { int standard; const char* schema; bool (*set)(Engine&, const std::string&, double); };
@@ -1600,9 +1621,12 @@ const OptEntry kOpt[] = {
     {897, kOpt_897, set_897},
     {899, kOpt_899, set_899},
     {900, kOpt_900, set_900},
+    {902, kOpt_902, set_902},
     {904, kOpt_904, set_904},
     {905, kOpt_905, set_905},
     {908, kOpt_908, set_908},
+    {909, kOpt_909, set_909},
+    {910, kOpt_910, set_910},
 };
 } // namespace
 

@@ -83,6 +83,7 @@ void toggleFav(App& a, const ModeDef& m) {
     std::set<std::string> f = modevis::parseList(a.modeFavs);
     if (!f.erase(m.name)) f.insert(m.name);
     a.modeFavs = modevis::joinList(f);
+    modeVisibilitySync(a);
     savePrefs(a);
 }
 

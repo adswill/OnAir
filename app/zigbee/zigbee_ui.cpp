@@ -4,7 +4,7 @@
 // Zigbee / IEEE 802.15.4 screens: the PAN list (PAN ID, extended PAN ID, channel, coordinator, devices, level, packets, last seen), the device list
 // (short and extended address, vendor from the OUI, role, level), the live frame log (time, channel, frame type, source > destination, length, FCS)
 // with a packets-per-second plot, the channel picker (11 - 26) and the channel scan.
-// Receive only: nothing is ever sent, joined or answered; encrypted payloads are not decrypted (the network key is not obtainable here), only frames
+// Receive only: nothing is ever sent, joined or answered; encrypted payloads are read only with a network key you import yourself (Voice keys window), otherwise only frames
 // sent in the clear are shown in full.
 #include "dect2/common/time_fmt.h"
 #include "app.h"
@@ -77,12 +77,12 @@ bool passes(const dect2::ZbDevice& d) {
 
 void receiveNote() {
     ImGui::PushTextWrapPos(0);
-    ImGui::TextDisabled("Receive only: OnAir never transmits, joins or answers a network. Encrypted payloads are not decrypted (the network key is not obtainable here); "
-                        "only frames sent in the clear are shown in full: beacons, MAC commands, headers and the few unencrypted messages. Needs a fast radio "
+    ImGui::TextDisabled("Receive only: OnAir never transmits, joins or answers a network. Encrypted payloads are read only with a network key you import yourself (Tools > Voice keys: protocol Zigbee, or Thread for Thread); "
+                        "without one only frames sent in the clear are shown in full: beacons, MAC commands, headers and the few unencrypted messages. Needs a fast radio "
                         "(4 Msps or more, 2.4 GHz: not an RTL-SDR).");
     if (S.curThread)
         ImGui::TextDisabled("Thread: nearly all frames are AES-CCM encrypted at the link layer. For them the 802.15.4 header, the frame counter and the key index are shown "
-                            "and the content (6LoWPAN, IPv6, MLE, CoAP) is marked encrypted. Beacons (network name, extended PAN ID), Joiner scans (MLE Discovery) and other "
+                            "and the content (6LoWPAN, IPv6, MLE, CoAP) is marked encrypted until you import your own Thread network key (Tools > Voice keys). Beacons (network name, extended PAN ID), Joiner scans (MLE Discovery) and other "
                             "clear frames are decoded.");
     ImGui::PopTextWrapPos();
 }

@@ -7,6 +7,7 @@
 #include "../app.h"
 #include "../transcribe/transcribe_app.h"
 #include "dect2/tv/epg.h"
+#include "dect2/tv/ttx_font.h"
 #include <cmath>
 
 namespace {
@@ -90,11 +91,21 @@ void drawTtxGrid(ImDrawList* dl, ImFont* f, ImVec2 o, float cw, float ch, const 
                     dl->AddRectFilled(ImVec2(p0.x + cx * cw / 2 + gx, p0.y + cy * ch / 3 + gx), ImVec2(p0.x + (cx + 1) * cw / 2 - gx, p0.y + (cy + 1) * ch / 3 - gx), ttxColour(cell.fg));
                 }
             } else if (cell.ch > ' ') {
-                const std::string t = utf8(cell.ch);
+                TtxRect rc[kTtxMaxRects];
+                const int nr = ttxGlyphRects(cell.ch, cell.dh, rc);
+                if (nr >= 0) {   // the built-in dot-matrix font: the glyph fills the cell, the halves of a double-height character meet exactly
+                    const ImU32 col = ttxColour(cell.fg);
+                    for (int i = 0; i < nr; i++) {
+                        const float x0 = std::round(p0.x + rc[i].x0 * cw), x1 = std::max(std::round(p0.x + rc[i].x1 * cw), std::round(p0.x + rc[i].x0 * cw) + 1.f);
+                        dl->AddRectFilled(ImVec2(x0, std::round(p0.y + rc[i].y0 * ch)), ImVec2(x1, std::round(p0.y + rc[i].y1 * ch)), col);
+                    }
+                    continue;
+                }
+                const std::string t = utf8(cell.ch);   // a character outside the built-in set: the system font, clipped to the cell
                 const float fs = cell.dh ? ch * 2.0f * 0.8f : ch * 0.8f;
-                if (cell.dh == 1) { dl->PushClipRect(p0, p1, true); dl->AddText(f, fs, ImVec2(p0.x, p0.y), ttxColour(cell.fg), t.c_str()); dl->PopClipRect(); }
-                else if (cell.dh == 2) { dl->PushClipRect(p0, p1, true); dl->AddText(f, fs, ImVec2(p0.x, p0.y - ch), ttxColour(cell.fg), t.c_str()); dl->PopClipRect(); }
-                else dl->AddText(f, fs, ImVec2(p0.x, p0.y), ttxColour(cell.fg), t.c_str());
+                dl->PushClipRect(p0, p1, true);
+                dl->AddText(f, fs, ImVec2(p0.x, cell.dh == 2 ? p0.y - ch : p0.y), ttxColour(cell.fg), t.c_str());
+                dl->PopClipRect();
             }
         }
 }

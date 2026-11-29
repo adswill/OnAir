@@ -13,6 +13,23 @@ static int fails = 0;
 #define CHECK(c, ...) do { if (!(c)) { fails++; printf("FAIL line %d: ", __LINE__); printf(__VA_ARGS__); printf("\n"); } } while (0)
 
 int main() {
+    {   // APRS symbols: table and code to our own icon, overlay characters
+        CHECK(aprsIconFor('/', '>') == AprsIconCar && aprsIconFor('/', 'k') == AprsIconTruck && aprsIconFor('/', '-') == AprsIconHouse, "primary table");
+        CHECK(aprsIconFor('/', '#') == AprsIconDigipeater && aprsIconFor('\\', '#') == AprsIconDigipeater && aprsIconFor('D', '#') == AprsIconDigipeater, "digipeater, any table");
+        CHECK(aprsIconFor('/', '&') == AprsIconIgate && aprsIconFor('/', '_') == AprsIconWeather && aprsIconFor('/', 'O') == AprsIconBalloon, "igate, weather, balloon");
+        CHECK(aprsIconFor('/', 'X') == AprsIconHelicopter && aprsIconFor('/', 'U') == AprsIconBus && aprsIconFor('/', '=') == AprsIconTrain, "heli, bus, train");
+        CHECK(aprsIconFor('\\', 'r') == AprsIconRepeater && aprsIconFor('/', 'r') == AprsIconTower, "repeater vs antenna");
+        CHECK(aprsIconFor('/', '~') == AprsIconNone && aprsIconFor('\\', '~') == AprsIconNone, "unknown symbol has no icon");
+        CHECK(aprsOverlay('7') == '7' && aprsOverlay('Q') == 'Q' && aprsOverlay('/') == 0 && aprsOverlay('\\') == 0 && aprsOverlay('a') == 0, "overlay characters");
+        PacketTelemetry t;
+        PacketStation s; s.call = "N0CALL-9"; s.hasPos = true; s.lat = 10; s.lon = 20; s.symTable = 'J'; s.symCode = '#';
+        PacketStation u; u.call = "N0CALL-1"; u.hasPos = true; u.symTable = '/'; u.symCode = '>';
+        PacketStation w; w.call = "N0CALL-2"; w.hasPos = true;   // no symbol decoded
+        t.stations = {s, u, w};
+        auto m = markersFromAprs(t);
+        CHECK(m.size() == 3 && m[0].icon == AprsIconDigipeater && m[0].overlay == 'J', "overlay digipeater marker");
+        CHECK(m[1].icon == AprsIconCar && m[1].overlay == 0 && m[2].icon == AprsIconNone, "car marker, no symbol");
+    }
     {   // ADS-B: only aircraft with a position; callsign or address as label
         AdsbTelemetry t;
         AdsbAircraft a; a.icao = 0x4840D6; a.callsign = "KLM1023"; a.hasPos = true; a.lat = 52.3; a.lon = 4.7; a.hasAlt = true; a.altFt = 10000;

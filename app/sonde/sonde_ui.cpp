@@ -8,11 +8,13 @@
 #include <filesystem>
 #include "dect2/sonde/sonde_flight.h"
 #include "app.h"
+#include "dect2/common/diag.h"
 #include "map/my_location.h"
 #include "ui/kit/export.h"
 #include "ui/kit/mode_panel.h"
 #include "ui/kit/session_list.h"
 #include "ui/kit/mode_frame.h"
+#include "dect2/export/mode_exports.h"
 #include "dect2/sonde/sonde_land.h"
 #include "dect2/sonde/sonde_course.h"
 #include "dect2/sonde/sonde_map_overlay.h"
@@ -472,7 +474,11 @@ void detailCard(const App& a) {
             std::ofstream o(std::filesystem::path(reinterpret_cast<const char8_t*>(p.c_str())), std::ios::binary);
             o << body;
             tnote = o ? std::string("saved ") + p : std::string("could not write ") + p;
+            if (!o) DIAG(481207, "The radiosonde file could not be written (%s).", p.c_str());
         };
+        if (ImGui::SmallButton("Save CSV...")) put(".csv", dect2::xport::toCsv(dect2::xport::sondeTrackTable(s)));
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("The track points of this flight as a table: time, latitude, longitude and altitude"));
+        ImGui::SameLine();
         if (ImGui::SmallButton("track KML...")) put(".kml", dect2::xport::toKml(fl.points, fl.tracks, s.serial));
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("The flight for Google Earth or OsmAnd: the ascent and the descent as lines with altitude, the launch, the burst and the landing (or the predicted landing).");
         ImGui::SameLine();

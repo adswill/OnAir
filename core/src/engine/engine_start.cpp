@@ -265,6 +265,7 @@ void Engine::placeNarrowReceivers(const DeviceInfo& dev, const TuneSettings& tun
         rxNxdn_.setSignalOffset(o);
         rxDpmr_.setSignalOffset(o);
         rxMac_.setSignalOffset(o);
+        rxMuse_.setSignalOffset(o);
         rxP25_.setSignalOffset(o);
         rxGsmr_.setSignalOffset(o);
         rxGsmr_.setCenterHz(dev.kind != DeviceInfo::File ? radioTune(tune).centerHz : 0.0);   // the carriers' ARFCNs
@@ -331,6 +332,7 @@ void Engine::placeNarrowReceivers(const DeviceInfo& dev, const TuneSettings& tun
         rxRpr_.setSignalOffset(o);
         rxCats_.setSignalOffset(o);
         rxSidewalk_.setSignalOffset(o);
+        rxP3i_.setSignalOffset(o);
         rxLrfhss_.setSignalOffset(o);
         rxAuracast_.setSignalOffset(o);
         rxXf_.setSignalOffset(o);
@@ -759,12 +761,16 @@ void Engine::configureDataReceivers(const DeviceInfo& dev, const TuneSettings& t
     rxSidewalk_.configure(rate_);
     rxSidewalk_.setCentreHz(tune.centerHz);
     rxSidewalk_.setLogCallback([this](const std::string& s) { rxLog(s); });
+    rxP3i_.configure(rate_);
+    rxP3i_.setLogCallback([this](const std::string& s) { rxLog(s); });
     rxDvbNip_.configure(rate_);
     rxDvbNip_.setLogCallback([this](const std::string& s) { rxLog(s); });
     rxLrfhss_.configure(rate_);
     rxAuracast_.configure(rate_, tune.centerHz);
     rxAuracast_.setLogCallback([this](const std::string& s) { rxLog(s); });
     rxWhart_.configure(rate_);
+    rxMuse_.configure(rate_);
+    rxMuse_.setLogCallback([this](const std::string& s) { rxLog(s); });
     rxLrfhss_.setLogCallback([this](const std::string& s) { rxLog(s); });
     rxXf_.configure(rate_);
     rxXf_.setProtocols(rclink::Crossfire);

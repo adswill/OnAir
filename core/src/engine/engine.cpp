@@ -6,6 +6,7 @@
 #include "dect2/common/diag.h"
 #include "dect2/rs/common.h"
 #include "dect2/engine/engine.h"
+#include "dect2/engine/spec_light.h"
 #include "dect2/source/hw_time.h"
 #include "dect2/tv/dvb_text.h"
 #include "dect2/automation/engine.h"
@@ -21,6 +22,7 @@
 #include "dect2/isdbt/isdbt.h"
 #include "dect2/engine/modes.h"
 #include "dect2/t2/t2rx.h"
+#include "dect2/common/stage_prof.h"
 #include <chrono>
 #include "dect2/common/platform.h"
 #include "dect2/dsp/sample_convert.h"   // dropNonFinite
@@ -38,6 +40,15 @@
 #include <vector>
 
 namespace dect2 {
+
+size_t Engine::autoSpecBins() const {
+    const double fs = rate_.load();
+    return speclight::binsAtStep(SpectrumAnalyzer::autoSize(fs), fs, specLightStep_.load());
+}
+void Engine::applySpecBlocks() {
+    const int u = specBlocksUser_.load();
+    analyzer_.setBlocksPerFrame(u > 0 ? (size_t)u : speclight::blocksFor(rate_.load(), SpectrumAnalyzer::kDefaultBlocks));
+}
 static bool isSatDetectActive(int a) { return satmisc::isSatDetectStd(a + 1); }
 
 
@@ -209,7 +220,15 @@ void Engine::stop() {
         double dur = nSamp_ / std::max(1.0, rate_.load());
         snprintf(b, sizeof b, "source stopped (CPU load: spectrum %.0f%%, receiver %.0f%% of real time)", 100 * tSpec_ / std::max(1e-9, dur), 100 * tRx_ / std::max(1e-9, dur));
         log(b);
-        log(t2rxProfile());
+        {   // CMMB and DTMB time their stages with prof::Stage (switch on with DECT2_STAGE_PROF=1); the T2 clock is for T2
+            std::string st;
+            for (const auto& e : prof::stageProfSnapshot()) {
+                if (e.second.second == 0 || (e.first.rfind("cmmb.", 0) != 0 && e.first.rfind("dtmb.", 0) != 0)) continue;
+                char b2[120]; snprintf(b2, sizeof b2, "%s%s %.2f s (%llu calls)", st.empty() ? "" : ", ", e.first.c_str(), e.second.first, (unsigned long long)e.second.second);
+                st += b2;
+            }
+            log(st.empty() ? t2rxProfile() : "receiver stages (CPU): " + st);
+        }
         automation::receiverState("stopped", "receiver stopped");
     }
     rxA3_.stop();
@@ -406,11 +425,13 @@ void Engine::applyReset() {
     rxRpr_.reset();
     rxCats_.reset();
     rxSidewalk_.reset();
+    rxP3i_.reset();
     rxDvbNip_.reset();
     rxLrfhss_.reset();
     rxAuracast_.reset();
     rxXf_.reset();
     rxWhart_.reset();
+    rxMuse_.reset();
     rxCmmb_.reset();
     rxPh2_.reset();
     rxPh3_.reset();
@@ -463,7 +484,8 @@ void Engine::applyReset() {
     rxVdl4_.reset();
     rxHrpt_.reset();
     autoMark_ = nSamp_ / std::max(1.0, rate_.load()); lastLockSec_ = autoMark_;
-    analyzer_.resize(specFft_.load() > 0 ? (size_t)specFft_.load() : SpectrumAnalyzer::autoSize(rate_.load()));   // finer bins for a wide capture
+    analyzer_.resize(specFft_.load() > 0 ? (size_t)specFft_.load() : autoSpecBins());   // finer bins for a wide capture
+    applySpecBlocks();
     analyzer_.setSampleRate(rate_.load());
     analyzer_.reset();
     zoom_.reset();   // the zoom spectrum's samples belong to the old tuning too (its plan stays: the screen asks again each frame)
@@ -560,6 +582,15 @@ void Engine::feedReceiver(int a, const cf32* x, size_t n) {
         if (!amCensusReady_ || c != amCensusC_ || r != amCensusR_) { amCensusC_ = c; amCensusR_ = r; amCensusReady_ = amCensus_.configure(r, c); }
         if (amCensusReady_) amCensus_.feed(x, n);
     }
+    if (amFindOn_.load(std::memory_order_relaxed)) {               // the AM signal finder: every AM carrier of the capture, analysis only
+        const double c = captureCentreHz(), r = rate_.load();
+        if (!amFindReady_ || c != amFindC_ || r != amFindR_) {
+            amFindC_ = c; amFindR_ = r; amFindCfgRaster_ = amFindRaster_; amFindSamples_ = 0;
+            AmFindConfig fc; fc.rasterHz = amFindRaster_;
+            amFindReady_ = amFind_.configure(r, c, fc);
+        }
+        if (amFindReady_) { amFind_.feed(x, n); amFindSamples_ += (double)n; amFindClock_ = amFindSamples_ / amFindR_; }
+    }
     if (pagerFindOn_.load(std::memory_order_relaxed) && a == 24) {   // the pager scan: every pager carrier of the capture, beside the mode's own receiver
         const double c = captureCentreHz(), r = rate_.load();
         if (!pagerFindReady_ || c != pagerFindC_ || r != pagerFindR_) { pagerFindC_ = c; pagerFindR_ = r; pagerFindReady_ = pagerFind_.configure(r, c); }
@@ -581,11 +612,13 @@ void Engine::feedReceiver(int a, const cf32* x, size_t n) {
     if (a == 301) { rxAdsl_.feed(x, n); rxFlarm_.feed(x, n); return; }
     if (a == 901) { rxCats_.feed(x, n); return; }   // CATS
     if (a == 906) { rxSidewalk_.feed(x, n); return; }   // Amazon Sidewalk
+    if (a == 910) { rxP3i_.feed(x, n); return; }   // PilotAware P3i
     if (a == 905) { rxDvbNip_.feed(x, n); return; }   // DVB-NIP
     if (a == 904) { rxLrfhss_.feed(x, n); return; }   // LR-FHSS
     if (a == 903) { rxAuracast_.feed(x, n); return; }   // Auracast
     if (a == 907) { rxXf_.feed(x, n); return; }   // TBS Crossfire
     if (a == 908) { rxWhart_.feed(x, n); return; }   // WirelessHART
+    if (a == 909) { rxMuse_.feed(x, n); return; }   // MUSE
     if (a == 902) { rxCmmb_.feed(x, n); return; }   // CMMB
     if (a == 900) { rxRpr_.feed(x, n); return; }   // Robust Packet
     if (a == 899) { rxEspnow_.feed(x, n); return; }   // ESP-NOW   // ADS-L hears FLARM from the same capture
@@ -789,11 +822,13 @@ void Engine::resetReceiver(int a) {
     case kHfuHdrFamily + 1: case kHfuAle3gFamily + 1: case kHfuLink11Family + 1: case kHfu4481Family + 1: rxHfm_[a - kHfuExtraActiveFirst].reset(); break;
     case 901: rxCats_.reset(); break;
     case 906: rxSidewalk_.reset(); break;
+    case 910: rxP3i_.reset(); break;
     case 905: rxDvbNip_.reset(); break;
     case 904: rxLrfhss_.reset(); break;
     case 903: rxAuracast_.reset(); break;
     case 907: rxXf_.reset(); break;
     case 908: rxWhart_.reset(); break;
+    case 909: rxMuse_.reset(); break;
     case 900: rxRpr_.reset(); break;
     case 902: rxCmmb_.reset(); break;
     case 238: rxPh2_.reset(); break;

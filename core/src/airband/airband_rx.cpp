@@ -320,6 +320,8 @@ struct AirbandReceiver::Impl {
     uint32_t hopSeq = 0;
     double hopTarget = 0;
     bool hopBusy = false;
+    bool settleNext = false;             // a hop was asked for: the next reset throws the first part of the input away (the tuner settles)
+    int64_t settleIn = 0;
     bool learnReq = false; std::string learnIn;       // under mu: a loaded state
 
     void addAuto(const AirbandChannel& cfg, bool pinned) {
@@ -427,8 +429,8 @@ struct AirbandReceiver::Impl {
         if (curRate > 0) design();
         watch.configure(curRate, center); nextWatch = 0.5;
         buildChannels(list);
-        hop.plan(airbandUsableSpanHz(curRate));
-        hop.locate(center, hopClock);
+        replanHop();
+        if (settleNext) { settleIn = (int64_t)(AirbandHopper::kSettleSec * curRate); settleNext = false; }
         int inb = 0;
         for (const auto& c : ch) inb += c.inBand;
         if (cb && curRate > 0) {
@@ -438,10 +440,26 @@ struct AirbandReceiver::Impl {
         }
     }
 
+    // The capture windows the hopper moves between: the tiles of the band when the list is empty, otherwise windows that cover every listed
+    // channel (and a few gap windows for finding new stations) when the list does not fit in one capture
+    void replanHop() {
+        if (userN == 0) hop.plan(airbandUsableSpanHz(curRate));
+        else {
+            std::vector<double> f, pr;
+            for (size_t i = 0; i < userN; i++) { f.push_back(ch[i].cfg.freqHz); if (ch[i].cfg.priority) pr.push_back(ch[i].cfg.freqHz); }
+            auto w = planWindows(f, curRate, 108e6, 400e6, pr, false);   // a list that fits one capture is left alone (no hopping)
+            if (w.size() > 1) {
+                w = planWindows(f, curRate, 108e6, 400e6, pr, true);    // it hops: the guard is looked at too
+ auto g = planGapWindows(w, curRate, AirbandHopper::kBandLoHz, AirbandHopper::kBandHiHz); w.insert(w.end(), g.begin(), g.end()); }
+            hop.planList(w);
+        }
+        hop.locate(center, hopClock);
+    }
+
     void applyFlags(const std::vector<AirbandChannel>& list) {
         bool same = list.size() == userN && ch.size() >= userN;
         for (size_t i = 0; same && i < list.size(); i++) same = list[i].freqHz == ch[i].cfg.freqHz && list[i].is833 == ch[i].cfg.is833;
-        if (!same) { buildChannels(list); return; }
+        if (!same) { buildChannels(list); replanHop(); return; }
         for (size_t i = 0; i < list.size(); i++) ch[i].cfg = list[i];
     }
 
@@ -816,6 +834,7 @@ struct AirbandReceiver::Impl {
         tel.seen = watch.seen();
         tel.autoMode = autoOn; tel.hopOn = hopOn;
         tel.hopGroups = (int)hop.groups(); tel.hopGroup = hopOn ? (int)hop.current() : -1;
+        { const int nx = hopOn ? hop.peekNext(hopClock) : -1; tel.hopNextHz = nx >= 0 ? hop.centerOf((size_t)nx) : 0; tel.hopList = hop.listWindows(); }
         tel.hopTargetHz = hopTarget; tel.hopSeq = hopSeq; tel.hopBusy = hopBusy;
         std::lock_guard<std::mutex> lk(mu);
         pub = tel;
@@ -869,8 +888,11 @@ void AirbandReceiver::feed(const cf32* x, size_t n) {
     const size_t piece = (size_t)std::max(1024.0, 0.02 * m.curRate);
     for (size_t o = 0; o < n; o += piece) {
         const size_t k = std::min(piece, n - o);
-        for (size_t i = 0; i < m.ch.size(); i++) if (m.ch[i].inBand) m.runChannel(m.ch[i], (int)i, m.clean.data() + o, k);
-        m.watch.feed(m.clean.data() + o, k);
+        if (m.settleIn > 0) m.settleIn -= (int64_t)k;   // just after a hop: the tuner has not settled, nothing is judged on these samples
+        else {
+            for (size_t i = 0; i < m.ch.size(); i++) if (m.ch[i].inBand) m.runChannel(m.ch[i], (int)i, m.clean.data() + o, k);
+            m.watch.feed(m.clean.data() + o, k);
+        }
         m.nIn += (int64_t)k;
         m.output();
         if (m.sigSec() >= m.nextEst) { m.nextEst += 0.5; m.estimateTune(); }
@@ -882,11 +904,12 @@ void AirbandReceiver::feed(const cf32* x, size_t n) {
             m.watch.update(m.sigSec(), m.tuneErr, m.tuneKnown, listed);
             m.autoStep();
         }
-        if (m.autoOn && m.hopOn && m.userN == 0 && m.hop.needed() && m.center > 100e6 && m.center < 160e6) {
+        if (m.hopOn && (m.autoOn || m.userN > 0) && m.hop.needed() && m.center > 100e6 && m.center < 410e6) {
             bool open = false;
             for (const auto& c : m.ch) open |= c.active;
+            if (m.scan && m.scanHold && m.scanCh >= 0) open = true;   // Hold: the scan stays where it is
             const int g = m.hop.tick(m.hopClock, open, m.center);
-            if (g >= 0) { m.hopTarget = m.hop.centerOf((size_t)g); m.hopBusy = m.hop.lastBusy(); m.hopSeq++; }
+            if (g >= 0) { m.hopTarget = m.hop.centerOf((size_t)g); m.hopBusy = m.hop.lastBusy(); m.hopSeq++; m.settleNext = m.hop.listWindows(); }
         }
         while ((double)m.nIn >= m.nextReport) { m.nextReport += 0.25 * m.curRate; m.report(); }
     }

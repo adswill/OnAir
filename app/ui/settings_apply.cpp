@@ -13,6 +13,7 @@
 #include "dect2/source/iq_record.h"
 #include "scale.h"
 #include "a11y_speech.h"
+#include "kit/kit.h"
 #include <algorithm>
 #include <cstdint>
 #include <cstdio>
@@ -156,6 +157,7 @@ void settingsFrame(App& a) {
     screenReaderFrame(a);
     const int frame = ImGui::GetFrameCount();
     pal::reduceMotion() = plat::prefs().getB("reduceMotion", false);
+    kit::dialsOn() = plat::prefs().getI("meterStyle", 0) == 1;   // Settings > Appearance > Meters
     ImGuiSliderWheel = plat::prefs().getB("sliderWheel", true);
     if (gPendingMode && frame >= 2) {
         gPendingMode = false;
