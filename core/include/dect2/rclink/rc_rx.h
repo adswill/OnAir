@@ -49,5 +49,6 @@ private:
 struct RcElrsDomain { const char* name; double startHz, stopHz; int channels; };
 const std::vector<RcElrsDomain>& rcElrsDomains();       // FHSS.cpp, in the order of its table
 ModeTuning rcLinkTuning();
+ModeTuning crossfireTuning();   // TBS Crossfire (family 906, engine standard 908): the same receiver with only the Crossfire identifier on
 
 } // namespace dect2

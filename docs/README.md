@@ -85,6 +85,7 @@ The table below is the list of topic pages.
 | [ebicab.md](ebicab.md) | EBICab / Eurobalise | Balise up-link telegrams per SUBSET-036 (needs a user test); EBICab formats not public. |
 | [rpr.md](rpr.md) | Robust Packet (RPR) | HF OFDM packet: carriers, bursts and speed level (physical layer only; the coding is not public; needs a recording). |
 | [cats.md](cats.md) | CATS | Balloon packet radio, 9600 baud 2-FSK: callsign, time, position, altitude, comment (clean packets only; simulated signals). |
+| [crossfire.md](crossfire.md) | TBS Crossfire | 868 / 915 MHz RC link identified from its 150 Hz hop pattern: band, packet rate, hop channels, level (identification only; simulated signals). |
 | [sidewalk.md](sidewalk.md) | Amazon Sidewalk | Sub-GHz 50 kbit/s FSK: beacons and message headers on every 200 kHz channel at once, payloads encrypted (simulated signals). |
 | [dvbnip.md](dvbnip.md) | DVB-NIP | Native IP over DVB-S2 (ETSI TS 103 876): announcement channel, service lists, files you can save (ROUTE, IPv6 and DASH playback not covered; simulated signals). |
 | [lrfhss.md](lrfhss.md) | LR-FHSS | Long-range hopping LoRa uplinks: hop pattern, DevAddr, frame counter, port (payloads encrypted; simulated signals). |

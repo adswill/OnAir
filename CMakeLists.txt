@@ -274,6 +274,7 @@ target_sources(dect2core PRIVATE core/src/backup/backup.cpp)   # Tools > Backup 
   list(APPEND DECT2_MODES smartnet tetradmo opensky)   # Motorola Type II (320), TETRA Direct Mode (321), OpenSky identifier (322): docs/VOICE-TRUNK-3.8.md
   list(APPEND DECT2_MODES lrfhss)   # LR-FHSS (family 903): core/src/lrfhss, tests/lrfhss
   list(APPEND DECT2_MODES cats)   # CATS balloon packet radio (#643): core/src/cats, tests/cats
+  list(APPEND DECT2_MODES crossfire)   # TBS Crossfire identification (family 906, engine standard 908): the receiver is rclink's, app/crossfire, tests/crossfire
   list(APPEND DECT2_MODES sidewalk)   # Amazon Sidewalk sub-GHz FSK link (family 905, engine standard 907): core/src/sidewalk, tests/sidewalk
 list(APPEND DECT2_MODES pactor)   # PACTOR-I monitor (family 203): core/src/pactor, app/pactor, tests/pactor
   list(APPEND DECT2_MODES dvbsh)   # DVB-SH OFDM (SH-A) receiver and generator (family 746, docs/DVBSH-3.9.md): core/src/dvbsh, tests/dvbsh
@@ -2062,6 +2063,10 @@ if(DECT2_BUILD_TESTS)
     target_link_libraries(test_pactorhf_mode PRIVATE dect2core)
     target_compile_definitions(test_pactorhf_mode PRIVATE DECT2_SOURCE_DIR="${ONAIR_ROOT}")
     add_test(NAME pactorhf_mode COMMAND test_pactorhf_mode)
+    add_executable(test_crossfire_mode tests/app/test_crossfire_mode.cpp)   # TBS Crossfire: tuning, mode row, engine / panel wiring
+    target_link_libraries(test_crossfire_mode PRIVATE dect2core)
+    target_compile_definitions(test_crossfire_mode PRIVATE DECT2_SOURCE_DIR="${ONAIR_ROOT}")
+    add_test(NAME crossfire_mode COMMAND test_crossfire_mode)
     add_executable(test_sidewalk_mode tests/app/test_sidewalk_mode.cpp)   # Amazon Sidewalk: tuning, mode row, engine / panel wiring
     target_link_libraries(test_sidewalk_mode PRIVATE dect2core)
     target_compile_definitions(test_sidewalk_mode PRIVATE DECT2_SOURCE_DIR="${ONAIR_ROOT}")

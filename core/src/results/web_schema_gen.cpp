@@ -16072,6 +16072,7 @@ static bool put_902(const RxTelemetry& rx, std::string& s) { ev_dect2__cmmb__Tel
 static bool put_904(const RxTelemetry& rx, std::string& s) { ev_dect2__LrfhssTelemetry(s, rx.lrfhss); return true; }
 static bool put_905(const RxTelemetry& rx, std::string& s) { ev_dect2__DvbNipTelemetry(s, rx.dvbnip); return true; }
 static bool put_906(const RxTelemetry& rx, std::string& s) { ev_dect2__SidewalkTelemetry(s, rx.sidewalk); return true; }
+static bool put_907(const RxTelemetry& rx, std::string& s) { ev_dect2__RcTelemetry(s, rx.rclink); return true; }
 static const StdEntry kStd[] = {
     {7, "dvbs", "dect2::DvbsTelemetry", kSchema_dect2__DvbsTelemetry, put_7},
     {8, "dtmb", "dect2::DtmbTelemetry", kSchema_dect2__DtmbTelemetry, put_8},
@@ -16422,6 +16423,7 @@ static const StdEntry kStd[] = {
     {904, "lrfhss", "dect2::LrfhssTelemetry", kSchema_dect2__LrfhssTelemetry, put_904},
     {905, "dvbnip", "dect2::DvbNipTelemetry", kSchema_dect2__DvbNipTelemetry, put_905},
     {906, "sidewalk", "dect2::SidewalkTelemetry", kSchema_dect2__SidewalkTelemetry, put_906},
+    {907, "rclink", "dect2::RcTelemetry", kSchema_dect2__RcTelemetry, put_907},
 };
 static const char* const kGroups[] = {"TV", "BROADCAST RADIO", "AIRCRAFT DATALINKS", "NAVAIDS & RADAR", "DRONES & LIGHT AVIATION", "MARITIME", "NAVIGATION", "MOBILE & DATA SATELLITES", "CUBESATS & SMALL SATS", "RESCUE & TRACKING", "WEATHER SATS - LOW RATE", "WEATHER SATS - HIGH RATE", "WEATHER & SONDES", "SCIENCE & SENSING", "TWO-WAY RADIO", "CELLULAR & RAIL", "PAGERS", "SMART DEVICES & RFID", "MESH & LORA", "RADIO CONTROL & DRONES", "WIRELESS NETWORKS", "VEHICLES & ROADS", "AMATEUR - WEAK SIGNAL", "AMATEUR - TEXT MODES", "AMATEUR - IMAGES & DATA", "AMATEUR - VOICE & PACKET", "HF DATA", "HF TELEGRAPH & FSK", "HF MONITORING", "RECEIVERS & ANALYSERS", "METERS", "INTERFERENCE HUNTING", "PLUGINS", "Kris custom modes", "CUSTOM MODES"};
 static const WebModeRow kRows[] = {
@@ -16785,6 +16787,7 @@ static const WebModeRow kRows[] = {
     {360, "FlySky RC (AFHDS / 2A)", 19, "FlySky AFHDS / AFHDS 2A: 2.4 GHz RC link monitor, receive only. Needs a 2.4 GHz SDR", "flysky", 362, 361, "rclink"},
     {360, "Futaba RC (S-FHSS)", 19, "Futaba S-FHSS: 2.4 GHz RC link monitor, receive only. Needs a 2.4 GHz SDR", "sfhss", 362, 361, "rclink"},
     {360, "Spektrum RC (DSM2 / DSMX)", 19, "Spektrum DSM2 / DSMX: 2.4 GHz RC link monitor, receive only. 8 Msps or more around 2.44 GHz", "spektrum", 362, 361, "rclink"},
+    {906, "TBS Crossfire", 19, "TBS Crossfire 868 / 915 MHz long-range RC link, identification and measurements only: the radio protocol is not published, so no packet is decoded. The 150 Hz FSK mode is recognised from its hop pattern (6.67 ms hops on a 260 kHz grid, uplink and downlink); you see the band, the hop channels heard, the packet rate and the signal level. The 50 Hz and 4 Hz LoRa modes are not identified.", "", 908, 907, "rclink"},
     {600, "wfb-ng / OpenHD", 19, "wfb-ng / OpenHD: open digital video links for drones (Wi-Fi radios in monitor mode). Receive only. 20 Msps. Video stays encrypted, structure only", "wfbng", 602, 601, "xlink"},
     {600, "New Packet Radio (NPR-70)", 20, "New Packet Radio (NPR-70): 4GFSK IP modems on 70 cm. Tune the channel centre, 4 Msps. Sync words and network ID only", "npr", 602, 601, "xlink"},
     {600, "WINMOR", 20, "WINMOR: Winlink HF sound card modem, retired in 2020. Tune the dial frequency (upper sideband), any sample rate. Pilot detection only", "winmor", 602, 601, "xlink"},

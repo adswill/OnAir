@@ -33,6 +33,8 @@ public:
     int64_t begin() const { return base_; }
     int64_t end() const { return base_ + (int64_t)hist_.size(); }
     double rate() const { return fs_; }
+    int frameLen() const { return N_; }      // analysis window and hop, in samples (a burst carries one window of pre- and post-roll)
+    int frameHop() const { return hop_; }
 private:
     struct Open { int lo, hi, lastFrame; int64_t startFrame; double e, ef, peak; int frames; double width; };   // lo..hi: the bins of the last frame
     void frame(const cf32* w, const std::function<void(const Burst&)>& cb);
