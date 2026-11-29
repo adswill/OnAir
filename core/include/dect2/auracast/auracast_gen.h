@@ -17,7 +17,7 @@ namespace auracast {
 // A full BIG on top of the announcement: BIS PDUs of every BIS on the channels CSA #2 picks, timed from the BIGInfo's anchor, with SDUs from testSdu().
 struct BigGen {
     bool on = false;
-    BigInfo info;                       // numBis, nse, bn, subInterval, pto, bisSpacing, irc, maxPdu, isoIntervalUnits, seedAa, baseCrcInit, chMap (37 bits), framed, sduInterval (us), maxSdu, phy = 0 (LE 1M)
+    BigInfo info;                       // numBis, nse, bn, subInterval, pto, bisSpacing, irc, maxPdu, isoIntervalUnits, seedAa, baseCrcInit, chMap (37 bits), framed, sduInterval (us), maxSdu, phy 0 (LE 1M) or 1 (LE 2M: 2 Msym/s, two-octet preamble)
     uint64_t firstEvent = 100;          // bigEventCounter of the first event; bisPayloadCounter = event x BN
     double startSec = 0.0125;           // anchor of that first event
     int sduLen = 50, sduJitter = 0;     // SDU length: sduLen + (index x 5 + bis) % (sduJitter + 1)
@@ -46,7 +46,7 @@ std::vector<uint8_t> testSdu(int bis, uint64_t idx, const GenConfig& c);
 // The BIGInfo carried by a periodic packet that starts at tSec (offset to the next anchor, payload counter of that event)
 BigInfo bigInfoAt(const GenConfig& c, double tSec);
 Base defaultBase();
-std::vector<uint8_t> airBits(const std::vector<uint8_t>& pdu, uint32_t aa, uint32_t crcInit, int channel);   // preamble, AA, whitened PDU + CRC (LSB first)
+std::vector<uint8_t> airBits(const std::vector<uint8_t>& pdu, uint32_t aa, uint32_t crcInit, int channel, int phy = 0);   // preamble, AA, whitened PDU + CRC (LSB first)
 // The two PDUs the generator sends (for byte-exact checks)
 std::vector<uint8_t> makeAuxAdv(const GenConfig& c);
 std::vector<uint8_t> makeAuxSync(const GenConfig& c);

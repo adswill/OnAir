@@ -25,14 +25,14 @@ Base defaultBase() {
     return b;
 }
 
-std::vector<uint8_t> airBits(const std::vector<uint8_t>& pdu, uint32_t aa, uint32_t crcInit, int channel) {
+std::vector<uint8_t> airBits(const std::vector<uint8_t>& pdu, uint32_t aa, uint32_t crcInit, int channel, int phy) {
     std::vector<uint8_t> air = pdu;
     const uint32_t c = ble::crc24(pdu.data(), pdu.size(), crcInit);
     air.push_back((uint8_t)c); air.push_back((uint8_t)(c >> 8)); air.push_back((uint8_t)(c >> 16));
     ble::whiten(air.data(), air.size(), channel);
     std::vector<uint8_t> bits;
     const uint8_t pre = (aa & 1) ? 0x55 : 0xAA;
-    for (int i = 0; i < 8; i++) bits.push_back(pre >> i & 1);
+    for (int r = 0; r < (phy == 1 ? 2 : 1); r++) for (int i = 0; i < 8; i++) bits.push_back(pre >> i & 1);   // the 2M preamble is two octets
     for (int i = 0; i < 32; i++) bits.push_back(aa >> i & 1);
     for (uint8_t v : air) for (int i = 0; i < 8; i++) bits.push_back(v >> i & 1);
     return bits;
@@ -100,7 +100,7 @@ std::vector<uint8_t> auxSyncWith(const GenConfig& c, const std::vector<uint8_t>&
 }
 
 namespace {
-void burst(std::vector<cf32>& out, size_t start, const std::vector<uint8_t>& bits, double rate, double offHz, double ppm, double amp) {
+void burst(std::vector<cf32>& out, size_t start, const std::vector<uint8_t>& bits, double rate, double offHz, double ppm, double amp, double symRate = 1e6) {
     using dect2::math::kPi;
     constexpr int kSpan = 6, kRes = 512;
     static const std::vector<double> pulse = [] {
@@ -115,7 +115,7 @@ void burst(std::vector<cf32>& out, size_t start, const std::vector<uint8_t>& bit
         return pulse[j] + (pulse[j + 1] - pulse[j]) * (x - (double)j);
     };
     const int nb = (int)bits.size();
-    const double pad = 3, bps = 1e6 * (1 + ppm * 1e-6) / rate;
+    const double pad = 3, bps = symRate * (1 + ppm * 1e-6) / rate;
     const size_t ns = (size_t)std::ceil((nb + 2 * pad) / bps);
     double ph = 0;
     for (size_t i = 0; i < ns && start + i < out.size(); i++) {
@@ -123,7 +123,7 @@ void burst(std::vector<cf32>& out, size_t start, const std::vector<uint8_t>& bit
         double f = 0;
         const int k0 = (int)std::floor(u);
         for (int k = k0 - 2; k <= k0 + 2; k++) if (k >= 0 && k < nb) f += (bits[(size_t)k] ? 1.0 : -1.0) * g(u - k - 0.5);
-        ph += 2 * kPi * (f * 250e3 + offHz) / rate;
+        ph += 2 * kPi * (f * symRate / 4 + offHz) / rate;
         ph = std::remainder(ph, 2 * kPi);
         const double edge = std::min(u + pad, nb + pad - u) / 2;
         const double a = edge >= 1 ? amp : edge <= 0 ? 0.0 : amp * (0.5 - 0.5 * std::cos(kPi * edge));
@@ -168,7 +168,7 @@ void bigEvents(std::vector<cf32>& out, const GenConfig& c, const std::function<v
                 pdu.insert(pdu.end(), p.data.begin(), p.data.end());
                 const int ch = chans[(size_t)(s - 1)];
                 const double t = ta + ((n - 1) * (double)b.bisSpacing + (s - 1) * (double)b.subInterval) * 1e-6 * sc;
-                put((size_t)std::llround(t * c.rate), airBits(pdu, aa, (uint32_t)b.baseCrcInit << 8 | (uint32_t)n, ch), ble::channelMhz(ch) * 1e6 - c.centerHz + c.cfoHz);
+                put((size_t)std::llround(t * c.rate), airBits(pdu, aa, (uint32_t)b.baseCrcInit << 8 | (uint32_t)n, ch, b.phy), ble::channelMhz(ch) * 1e6 - c.centerHz + c.cfoHz);
             }
         }
     }
@@ -188,7 +188,7 @@ std::vector<cf32> makeCapture(const GenConfig& c) {
         burst(out, (size_t)((t + 0.006) * c.rate), syncBits, c.rate, offS, c.clockPpm, c.amp);
     }
     if (c.big.on)
-        bigEvents(out, c, [&](size_t at, const std::vector<uint8_t>& bits, double off) { burst(out, at, bits, c.rate, off, c.clockPpm, c.amp); });
+        bigEvents(out, c, [&](size_t at, const std::vector<uint8_t>& bits, double off) { burst(out, at, bits, c.rate, off, c.clockPpm, c.amp, c.big.info.phy == 1 ? 2e6 : 1e6); });
     if (c.snrDb < 99) {
         const double nb = c.amp * c.amp / std::pow(10.0, c.snrDb / 10);
         genutil::NoiseSource ns(c.seed);

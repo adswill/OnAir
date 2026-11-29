@@ -20,6 +20,7 @@ struct Case {
     int bn, nse, irc, pto;
     int sduIntervalUs, sduLen, jitter;
     bool wide = false;           // 16 Msps at 2440 MHz, advertising on 17/18, BIS on 14-16, 19, 20
+    int phy = 0;                 // 0 LE 1M, 1 LE 2M
 };
 
 auracast::GenConfig mk(const Case& c) {
@@ -33,7 +34,7 @@ auracast::GenConfig mk(const Case& c) {
     i.isoIntervalUnits = 16;                                  // 20 ms
     i.subInterval = c.interleaved ? 800 * c.numBis : 800;
     i.bisSpacing = c.interleaved ? 800 : 800 * c.nse;
-    i.seedAa = 0x78E52493; i.baseCrcInit = 0xA5C3; i.phy = 0;
+    i.seedAa = 0x78E52493; i.baseCrcInit = 0xA5C3; i.phy = c.phy;
     i.sduInterval = c.sduIntervalUs; i.maxSdu = c.sduLen + c.jitter; i.framed = c.framed;
     i.chMap = c.wide ? (1ull << 14 | 1ull << 15 | 1ull << 16 | 1ull << 19 | 1ull << 20) : (1ull << 10 | 1ull << 11);
     return g;
@@ -155,5 +156,44 @@ int main() {
       }
       printf("auracast BIS threshold: SDUs received at %.0f dB carrier to noise in 1 MHz (2 of 2 seeds)\n", thr);
       CHECK(thr <= 15, "threshold %.0f dB is above 15 dB", thr); }
+
+    // LE 2M PHY (BIGInfo phy 1): 1 to 4 BIS, unframed and framed, and the same impairments
+    const Case c2m[] = {
+        {"2M 1 BIS, BN1 NSE1", 1, false, false, 1, 1, 1, 0, 20000, 50, 0, false, 1},
+        {"2M 2 BIS seq, IRC2", 2, false, false, 1, 2, 2, 0, 20000, 50, 10, false, 1},
+        {"2M 2 BIS interleaved pre-transm.", 2, true, false, 1, 3, 1, 1, 20000, 50, 0, false, 1},
+        {"2M 2 BIS seq framed", 2, false, true, 1, 2, 2, 0, 20000, 50, 0, false, 1},
+        {"2M 2 BIS interleaved framed", 2, true, true, 1, 2, 2, 0, 20000, 50, 0, false, 1},
+        {"2M multi-fragment SDUs (BN3)", 2, false, false, 3, 3, 1, 0, 20000, 150, 20, false, 1},
+        {"2M 4 BIS seq unframed (16 Msps)", 4, false, false, 1, 2, 1, 0, 20000, 50, 0, true, 1},
+        {"2M 4 BIS interleaved framed (16 Msps)", 4, true, true, 1, 2, 1, 0, 20000, 50, 0, true, 1},
+        {"2M 3 BIS pre-transm. (16 Msps)", 3, false, false, 1, 3, 1, 1, 20000, 50, 0, true, 1},
+    };
+    for (const Case& c : c2m) { auracast::GenConfig g = mk(c); ok(c.name, g, g.centerHz, c); }
+    { const Case& c = c2m[2]; auracast::GenConfig g = mk(c); g.big.firstEvent = 65530; ok("2M event counter wrap", g, g.centerHz, c); }
+    const Case imp2[2] = {c2m[2], c2m[3]};
+    for (const Case& c : imp2) {
+        char t[80];
+        for (double cfo : {-100e3, 100e3}) { auracast::GenConfig g = mk(c); g.cfoHz = cfo; snprintf(t, sizeof t, "%s: offset %.0f kHz", c.name, cfo / 1e3); ok(t, g, g.centerHz, c); }
+        for (double oc : {-150e3, 150e3}) { auracast::GenConfig g = mk(c); g.centerHz += oc; snprintf(t, sizeof t, "%s: off-centre %.0f kHz", c.name, oc / 1e3); ok(t, g, mk(c).centerHz, c); }
+        for (double ppm : {-50.0, 50.0}) { auracast::GenConfig g = mk(c); g.clockPpm = ppm; snprintf(t, sizeof t, "%s: clock %.0f ppm", c.name, ppm); ok(t, g, g.centerHz, c); }
+        { auracast::GenConfig g = mk(c); g.cfoHz = 100e3; g.clockPpm = -50; g.centerHz += 150e3; snprintf(t, sizeof t, "%s: all three", c.name); ok(t, g, mk(c).centerHz, c); }
+    }
+    { const Case& c = c2m[1]; auracast::GenConfig g = mk(c); g.big.dropPct = 10; ok("2M IRC 2, 10% of PDUs lost", g, g.centerHz, c, 0.85); }
+    { const Case& c = c2m[2];
+      double thr = 99;
+      for (double snr = 30; snr >= 3; snr -= 3) {
+          int pass = 0;
+          for (uint32_t seed = 1; seed <= 2; seed++) {
+              auracast::GenConfig g = mk(c); g.snrDb = snr; g.seed = seed;
+              const Result r = run(g, g.centerHz, c);
+              CHECK(r.wrong == 0, "2M noise %.0f dB: %d wrong SDUs", snr, r.wrong);
+              if (verdict(r, c, 0.8).empty()) pass++;
+          }
+          printf("2M noise %2.0f dB: %d of 2 seeds followed\n", snr, pass);
+          if (pass == 2) thr = snr; else if (snr < thr - 3) break;
+      }
+      printf("auracast 2M BIS threshold: SDUs received at %.0f dB carrier to noise in 1 MHz (2 of 2 seeds)\n", thr);
+      CHECK(thr <= 18, "2M threshold %.0f dB is above 18 dB", thr); }
     return testSummary("auracast_bis");
 }
