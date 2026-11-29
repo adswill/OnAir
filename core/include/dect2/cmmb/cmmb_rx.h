@@ -27,6 +27,8 @@ public:
     void setPacketCallback(std::function<void(const uint8_t* packets, size_t nPackets, double secs)> cb);
     void flush();
     void setDecoderThreads(int n);
+    // An offline source (file, test, tool): when the decoders fall behind, wait for them instead of dropping slots. Not for live input.
+    void setLossless(bool on);
 
 private:
     // The front end, the chain, the telemetry and the callbacks.

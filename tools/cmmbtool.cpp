@@ -240,6 +240,7 @@ int cmdRx(Args& g) {
     rx.setConfig(cfg);
     if (!rx.ready()) { fprintf(stderr, "the sample rate is too low: the channel needs 8 Msps or more\n"); return 1; }
     if (threads >= 0) rx.setDecoderThreads(threads);
+    rx.setLossless(true);   // a file or a generated signal: wait for the decoders
     rx.setPacketCallback([&](const uint8_t* p, size_t n, double) { chk.packets(p, n); });
     rx.setLogCallback([](const std::string& s) { printf("  [log] %s\n", s.c_str()); });
     const size_t bps = format == "cf32" ? 8 : format == "cs16" ? 4 : 2, block = 1 << 18;
@@ -393,6 +394,7 @@ int cmdSweep(Args& g) {
         // the receiver runs in the configuration of the signal it is given
         rx.setConfig(s.sc.tx);
         if (threads >= 0) rx.setDecoderThreads(threads);
+        rx.setLossless(true);
         Checker chk; chk.on = true; chk.seed = s.seed;
         double first = -1, now = 0;
         rx.setPacketCallback([&](const uint8_t* p, size_t n, double) { chk.packets(p, n); if (first < 0 && chk.good) first = now; });
