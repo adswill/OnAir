@@ -37,6 +37,17 @@ struct GnssSimConfig {
     unsigned noiseSeed = 0;          // the noise (0 = the same as seed)
     bool galGgto = true;             // Galileo word type 10 carries the GST-GPS offset (else all ones: not available)
     bool sbasContent = false;        // SBAS messages carry structured content (sbas::synthData: PRN mask, fast corrections, ionospheric grid, ...) instead of random bits
+    // ---- measurement rig (phase 0 of the 4.8 GNSS revamp); every default leaves the signal exactly as before
+    // moving user: the receiver starts at lat/lon/height with this speed and heading (degrees from north), flat-tangent motion; between turnStartS and turnEndS
+    // (seconds after the first sample) the heading changes at turnDegPerS (positive = clockwise). Range, Doppler and code rate follow the true motion.
+    double speedMps = 0, headingDeg = 0, turnDegPerS = 0, turnStartS = 0, turnEndS = 0;
+    // multipath: a satellite gets an echo with probability mpProbZenith + (mpProbLow - mpProbZenith) * (1 - elevation / 90); a second echo with mpSecondProb.
+    // An echo has an extra path uniform in [mpMinM, mpMaxM] metres, a level uniform in [mpMinDb, mpMaxDb] dB below the direct signal, a random carrier phase,
+    // and an extra path that drifts at mpPathRateMps (a reflector's geometry moves as the satellite does).
+    double mpProbZenith = 0, mpProbLow = 0, mpSecondProb = 0;
+    double mpMinM = 20, mpMaxM = 20, mpMinDb = 6, mpMaxDb = 6, mpPathRateMps = 0.003;
+    // oscillator warming up: the carrier moves this many Hz per second at L1 (the sample clock is left alone); the static error is cfoHz / sroPpm above
+    double tcxoDriftHzPerS = 0;
     bool bdsGpsOffset = true;        // BeiDou D1 subframe 5 page 9 carries BDT - GPS (A0GPS, A1GPS; else zero: not broadcast)
 };
 
@@ -58,7 +69,9 @@ public:
     double sampleRate() const;
     void generate(cf32* out, size_t n);          // the next n samples
     const std::vector<GnssSimSat>& sats() const; // the whole constellation (30 GPS satellites first, then the other systems asked for); `transmitted` marks the visible ones
-    const double* receiverEcef() const;         // the true position
+    const double* receiverEcef() const;         // the true position (at the start for a moving user)
+    void receiverEcefAt(double trueTow, double out[3]) const;      // the true position at true GPS time of week (a moving user)
+    void receiverVelEcefAt(double trueTow, double out[3]) const;   // the true velocity, m/s in ECEF
     int week() const;                            // the GPS week of the start (full week number)
     double startTow() const;                     // GPS time of week of the first sample, true time
     GpsIono iono() const;                        // the broadcast Klobuchar parameters

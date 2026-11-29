@@ -3582,7 +3582,7 @@ if(DECT2_BUILD_TESTS)
   # the full CI runs them nightly and on release tags.
   foreach(t gain overload channel t2_payload dvbt_rx dab_rx atsc3_synth_options
             atv_impair atv_interf atv_engine drm_impair drm_rx drm_smooth drm_mrr adsb_engine ism_rx ism_iot_rx btc_rx
-            protolab_sweep signallab_eval gnss_loops gnss_rates gnss_sweep gnss_rate20 gnss_gap gnss_qzss_sbas gnss_galileo gnss_beidou gnss_glonass gnss_smooth iq_modes sbas_engine)
+            protolab_sweep signallab_eval gnss_loops gnss_rates gnss_sweep gnss_rate20 gnss_gap gnss_qzss_sbas gnss_galileo gnss_beidou gnss_glonass gnss_smooth gnss_bench iq_modes sbas_engine)
     if(TEST ${t})
       set_tests_properties(${t} PROPERTIES LABELS slow)
     endif()
@@ -3594,7 +3594,7 @@ if(DECT2_BUILD_TESTS)
     set_tests_properties(gnss_glonass_b PROPERTIES ENVIRONMENT GNSS_PART=1 LABELS slow)
   endif()
   # the GNSS tests run for minutes (gnss_beidou ~14 min alone), so give them room under parallel load
-  foreach(t gnss_beidou gnss_galileo gnss_glonass gnss_glonass_b gnss_qzss_sbas)
+  foreach(t gnss_beidou gnss_galileo gnss_glonass gnss_glonass_b gnss_qzss_sbas gnss_bench)
     if(TEST ${t})
       set_tests_properties(${t} PROPERTIES TIMEOUT 2400)
     endif()
