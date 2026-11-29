@@ -175,6 +175,7 @@ void runCase(size_t k, CaseOut& out) {
             {
                 int nFound = 0; std::string last;
                 for (auto& l : r.log) { if (l.find("found:") != std::string::npos) nFound++; if (l.find("lost") != std::string::npos || l.find("dropped") != std::string::npos) last = l; }
+                if (a.sys == gnssSystemBit(GnssGalileo)) { int c = 0; for (auto& l : r.log) if (l.find("DBG") != std::string::npos && c++ < 6) a.diag += "      " + l + "\n"; a.diag += "      log lines " + std::to_string(r.log.size()) + "\n"; }
                 a.diag += "    " + num(cn0, "%.1f") + " dB-Hz: " + std::to_string(nFound) + " found, " + std::to_string(lockedCount(r.tel)) + " locked" + (last.empty() ? "" : ", last: " + last) + "\n";
             }
             if (lockedCount(r.tel) >= 1) a.lowestLocked = cn0;
