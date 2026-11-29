@@ -174,7 +174,8 @@ void GnssReceiver::Impl::runGalAcq(double seconds, double signalNow) {
             galEmptyRounds++;
         } else galEmptyRounds = 0;
         galRoundHits = 0;
-        galLong = (nGal > 0 && r % 3 == 2) || (lean && nGal == 0 && r % 2 == 1);
+        galLong = (nGal > 0 && r % 3 == 2) || (lean && nGal == 0 && r >= 1);
+        galXLong = lean && nGal == 0 && r % 4 == 3;
     }
     if (signalNow < galIdleUntil) return;
     // the sample clock error against the code, from the GPS channels whose code loop has settled (median)
@@ -189,7 +190,7 @@ void GnssReceiver::Impl::runGalAcq(double seconds, double signalNow) {
             galAcq.setCodeRateError(codeRateFrac);
         }
     }
-    if (lean) galAcq.setPlan(gpsAcq.windowCenterHz(), std::min(gpsAcq.windowHalfHz(), 20000.0), galLong ? 3 * kGalMs : kGalMs);
+    if (lean) galAcq.setPlan(gpsAcq.windowCenterHz(), std::min(gpsAcq.windowHalfHz(), 20000.0), galXLong ? 6 * kGalMs : galLong ? 3 * kGalMs : kGalMs);
     else galAcq.setPlan(cfoEst, 5000.0, galLong ? 3 * kGalMs : kGalMs);
     // a unit is one FFT of 16384 points here, about five times the GPS one
     // with no Galileo satellite tracked and no GPS fix the search has the whole budget the GPS one gets, like the other systems do while nothing is tracked

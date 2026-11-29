@@ -150,7 +150,7 @@ struct GnssReceiver::Impl {
     int auxRoundHits = 0, auxEmptyRounds = 0;
     double auxIdleUntil = 0;
     uint32_t galRoundSeen = 0;
-    bool galLong = false;
+    bool galLong = false, galXLong = false;
     double codeRateFrac = 0;
     int galRoundHits = 0, galEmptyRounds = 0;
     double galIdleUntil = 0;
