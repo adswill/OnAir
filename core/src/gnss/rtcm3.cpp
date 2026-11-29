@@ -71,11 +71,11 @@ bool msmInfo(int type, Sys& sys, int& level) {
 
 namespace {
 struct Sig { int id; const char* code; double mhz; };
-// RTCM 10403.3 MSM signal ids. GLONASS frequencies (MHz) are the channel 0 values and are shifted by the channel below.
+// MSM signal ids, checked against the RTKLIB tables (GPS, GLONASS incl. 3I/3Q/3X, Galileo, QZSS and the BeiDou 1I.. 6x 7x ids; the BeiDou 5D/5P/5X and 1D/1P/1X ids of RTCM 10403.3 are not in RTKLIB and stand as written). BeiDou codes use the RINEX 3.03 "2x" names for B1I. GLONASS frequencies (MHz) are the channel 0 values and are shifted by the channel below.
 const Sig kGps[] = {{2, "1C", 1575.42}, {3, "1P", 1575.42}, {4, "1W", 1575.42}, {5, "1Y", 1575.42}, {6, "1M", 1575.42}, {8, "2C", 1227.60}, {9, "2P", 1227.60}, {10, "2W", 1227.60}, {11, "2Y", 1227.60},
                     {12, "2M", 1227.60}, {15, "2S", 1227.60}, {16, "2L", 1227.60}, {17, "2X", 1227.60}, {22, "5I", 1176.45}, {23, "5Q", 1176.45}, {24, "5X", 1176.45},
                     {30, "1S", 1575.42}, {31, "1L", 1575.42}, {32, "1X", 1575.42}};
-const Sig kGlo[] = {{2, "1C", 1602.0}, {3, "1P", 1602.0}, {8, "2C", 1246.0}, {9, "2P", 1246.0}};
+const Sig kGlo[] = {{2, "1C", 1602.0}, {3, "1P", 1602.0}, {8, "2C", 1246.0}, {9, "2P", 1246.0}, {11, "3I", 1202.025}, {12, "3Q", 1202.025}, {13, "3X", 1202.025}};   // 3x: the CDMA G3 signal, one frequency for all satellites
 const Sig kGal[] = {{2, "1C", 1575.42}, {3, "1A", 1575.42}, {4, "1B", 1575.42}, {5, "1X", 1575.42}, {6, "1Z", 1575.42}, {8, "6C", 1278.75}, {9, "6A", 1278.75}, {10, "6B", 1278.75},
                     {11, "6X", 1278.75}, {12, "6Z", 1278.75}, {14, "7I", 1207.14}, {15, "7Q", 1207.14}, {16, "7X", 1207.14}, {18, "8I", 1191.795}, {19, "8Q", 1191.795},
                     {20, "8X", 1191.795}, {22, "5I", 1176.45}, {23, "5Q", 1176.45}, {24, "5X", 1176.45}};
@@ -100,7 +100,7 @@ bool msmSignal(Sys sys, int sigId, char code[4], double& freqHz, int ch) {
     if (!s) return false;
     std::memcpy(code, s->code, 2);
     freqHz = s->mhz * 1e6;
-    if (sys == Sys::GLO) {
+    if (sys == Sys::GLO && s->id < 10) {                       // FDMA G1 and G2; the CDMA G3 ids (11 .. 13) need no channel
         if (ch < -7 || ch > 6) freqHz = 0;
         else freqHz += ch * (s->id < 6 ? 562500.0 : 437500.0);
     }
