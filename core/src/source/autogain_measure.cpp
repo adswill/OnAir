@@ -5,6 +5,7 @@
 // wants. See docs/AUTOGAIN.md.
 #include <string>
 #include "dect2/source/autogain.h"
+#include "dect2/airband/airband_gain.h"
 #include <algorithm>
 #include <cmath>
 
@@ -266,6 +267,9 @@ void applyModeRefinement(ModeTarget& t, int std_) {
     switch (std_) {
     case 16: case 18: case 21: case 25: case 26: case 29: case 30: case 37: case 46: case 53: case 67:
         t.usePeakHold = true; t.minHeadroomDb = std::max(t.minHeadroomDb, 5.0);
+        break;
+    case 28:   // airband: AM bursts on idle carriers (airband_gain.h)
+        airband::applyAirbandGainProfile(t);
         break;
     case 22: case 73:
         t.kind = ModeKind::Gnss; t.metric = Metric::Sensitivity; t.policy = Policy::Sensitivity;
