@@ -654,6 +654,14 @@ static void toolsOfMenu(App& a, menugroups::Menu m, bool memorySubmenu) {
         if (items[i].id == menugroups::Tool::Memory && memorySubmenu) memoryMenu(a, false);   // the Memory submenu: panel, store, show as a tab, the quick list
         else toolMenuItem(a, items[i]);
     }
+    {   // stubs of the removed items that sit directly in their menu (one release)
+        int nm = 0; const menugroups::MovedItem* mv = menugroups::movedItems(nm);
+        for (int i = 0; i < nm; i++) {
+            if (mv[i].menu != m || mv[i].sub != menugroups::kTopLevel) continue;
+            bool dup = false; for (int j = 0; j < i; j++) if (mv[j].menu == m && mv[j].sub == menugroups::kTopLevel && !strcmp(mv[j].label, mv[i].label)) dup = true;
+            if (!dup) ImGui::MenuItem(tr(mv[i].label), nullptr, false, false);
+        }
+    }
     for (int s = 0; s < menugroups::kNumSubMenus; s++) {
         if (menugroups::subMenu(s).menu != m) continue;
         if (!ImGui::BeginMenu(tr(menugroups::subMenu(s).title))) continue;
