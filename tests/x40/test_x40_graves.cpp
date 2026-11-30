@@ -3,6 +3,7 @@
 
 // GRAVES carrier and meteor echoes: carrier offset and drift, echo Doppler and strength, noise; noise alone and a carrier alone give no echo.
 #include "x40_gen.h"
+#include "dect2/x40/graves_hours.h"
 using namespace x40gen; using namespace dect2;
 static int fails = 0;
 #define CHECK(c, ...) do { if (!(c)) { printf("FAIL: "); printf(__VA_ARGS__); printf("\n"); fails++; } } while (0)
@@ -54,6 +55,15 @@ int main() {
     {
         std::vector<cf32> z((size_t)(fs * 120)); addNoise(z, 1.0, 4);
         auto t = run(x40::Graves, z, fs); CHECK(t.rows.empty(), "noise only: %zu rows", t.rows.size());
+    }
+    // echoes per hour: three echoes in hour 1 give that hour's count; the 24-hour window drops older hours
+    {
+        auto h = x40::echoesPerHour({3700, 3800, 5000}, 3900);   // now is 1 h 05 min: hours 0 and 1 are in the window
+        CHECK(h.size() == 2 && h[0].first == 0 && h[0].second == 0 && h[1].first == 1 && h[1].second == 3, "one hour: %zu slots", h.size());
+        auto old = x40::echoesPerHour({100, 90000}, 25 * 3600.0);   // hour 0 falls out of the last 24 h; 90000 s is hour 25 and counts
+        CHECK(old.size() == 24 && old.front().first == 2 && old.back().first == 25 && old.back().second == 1, "window: %zu slots", old.size());
+        double total = 0; for (auto& p : old) total += p.second;
+        CHECK(total == 1, "window total %.0f (only the echo at 90000 s is in the window)", total);
     }
     printf(fails ? "x40 graves: %d FAILED\n" : "x40 graves: ok\n", fails);
     return fails ? 1 : 0;
