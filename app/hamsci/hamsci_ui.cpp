@@ -13,6 +13,7 @@
 #include "dect2/hamsci/hamsci_gen.h"
 #include "dect2/hamsci/hamsci_qrss_png.h"
 #include "dect2/hamsci/hamsci_rx.h"
+#include "dect2/propopen/opening_detect.h"
 #include "platform/platform.h"
 #include "ui/kit/kit.h"
 #include "ui/kit/mode_frame.h"
@@ -29,6 +30,8 @@
 using namespace dect2;
 
 namespace {
+
+struct OpenRow { int64_t utc; bool started; float snrDb; };   // one opening start or end (NaN S/N at an end)
 
 struct State {
     bool loaded = false, wasRunning = false;
@@ -47,6 +50,10 @@ struct State {
     bool pngAuto = false;      // QRSS / DFCW: one PNG per UTC day (and on stop) into the qrss folder
     long long pngDay = -1;     // the UTC day the auto save is counting
     std::string pngMsg;
+    bool notifyOpen = true;          // beacon events: notify on openings and their ends
+    propopen::OpeningDetector det;   // beacon events: starts and ends of openings from the checks
+    uint64_t seenChecks = 0;         // checks already fed to det
+    std::vector<OpenRow> openRows;   // beacon events: openings seen this session, newest first
 };
 State gS[kHamsciKinds];
 
@@ -72,6 +79,7 @@ void load(int K) {
     s.psrHours = (float)plat::prefs().getD("hsPsrHours", 1.0);
     s.qdcSaved = plat::prefs().getS("hsRioQdc", "");
     s.evtThr = (float)plat::prefs().getD(("hsEvtThr_" + id).c_str(), 0.0);
+    s.notifyOpen = plat::prefs().getB("hsNotifyOpen", true);
 }
 
 void save(const char* key, double v) { plat::prefs().setD(key, v); plat::prefs().flush(); }
@@ -300,8 +308,45 @@ void evtPlot(const char* id, const std::vector<float>& v, const std::string& nam
     ImGui::PlotLines(id, v.data(), (int)v.size(), 0, nullptr, FLT_MAX, FLT_MAX, ImVec2(ImGui::GetContentRegionAvail().x, std::max(70.f, 90 * gUi)));
 }
 
+// Beacon events: every new check of the beacon goes into the opening detector. A start or an end is listed and, when the
+// owner wants it, sent as a notification (the title names the band).
+void feedOpenings(App& a, State& s, const hamsci::EvtState& e) {
+    if (e.checkCount < s.seenChecks) s.seenChecks = e.checkCount;   // the monitor was reset
+    const size_t fresh = (size_t)std::min<uint64_t>(e.checkCount - s.seenChecks, e.checks.size());
+    for (size_t i = e.checks.size() - fresh; i < e.checks.size(); i++) {
+        const propopen::OpeningEvent ev = s.det.update(e.checks[i]);
+        if (ev == propopen::OpeningEvent::None) continue;
+        const bool started = ev == propopen::OpeningEvent::Started;
+        s.openRows.insert(s.openRows.begin(), OpenRow{(int64_t)std::time(nullptr), started, e.checks[i]});
+        if (s.openRows.size() > 50) s.openRows.pop_back();
+        if (s.notifyOpen) {
+            char band[32];
+            std::snprintf(band, sizeof band, "%.3f MHz", (double)a.freqMhz);
+            plat::notify(std::string(tr(started ? "Opening" : "Opening ended")) + ": " + band, tr(started ? "Beacon heard again" : "Beacon no longer heard"));
+        }
+    }
+    s.seenChecks = e.checkCount;
+}
+
+void openingRows(App& a, const State& s) {
+    if (s.openRows.empty()) return;
+    if (!ImGui::BeginTable("##hsopen", 3, ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_BordersInnerV)) return;
+    ImGui::TableSetupColumn("UTC"); ImGui::TableSetupColumn(tr("Event")); ImGui::TableSetupColumn(tr("dB"));
+    ImGui::TableHeadersRow();
+    ImGui::PushFont(a.mono, 0);
+    for (const OpenRow& r : s.openRows) {
+        ImGui::TableNextRow();
+        ImGui::TableNextColumn(); ImGui::TextDisabled("%s", dect2::timefmt::clock(r.utc).c_str());
+        ImGui::TableNextColumn(); ImGui::TextUnformatted(tr(r.started ? "Opening" : "Opening ended"));
+        ImGui::TableNextColumn(); if (std::isnan(r.snrDb)) ImGui::TextDisabled("-"); else ImGui::Text("%.1f", (double)r.snrDb);
+    }
+    ImGui::PopFont();
+    ImGui::EndTable();
+}
+
 void evtTab(App& a, const HamsciTelemetry& t, State& s, int K) {
     const auto& e = t.evt;
+    if (K == kHsAurora) feedOpenings(a, s, e);
     evtSpectrogram(a, t, K, std::max(150.f, 200 * gUi));
     ImGui::Spacing();
     if (K == kHsSchumann) {
@@ -325,6 +370,11 @@ void evtTab(App& a, const HamsciTelemetry& t, State& s, int K) {
         if (e.avgSpec.size() > 2) { ImGui::TextDisabled("%s", tr("Five minute average spectrum, dB over the baseline")); ImGui::PlotLines("##schavg", e.avgSpec.data(), (int)e.avgSpec.size(), 0, nullptr, -2.f, 14.f, ImVec2(ImGui::GetContentRegionAvail().x, std::max(80.f, 100 * gUi))); }
     }
     kv(a, tr("events"), "%d", e.eventsTotal);
+    if (K == kHsAurora) {
+        if (ImGui::Checkbox(tr("Notify on openings"), &s.notifyOpen)) { plat::prefs().setB("hsNotifyOpen", s.notifyOpen); plat::prefs().flush(); }
+        ImGui::SameLine(); ImGui::TextDisabled("(?)");
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("A system notification when the beacon is heard in two checks in a row (opening) and when it is gone for two checks (end)."));
+    }
     evtPlot("##evtt1", e.trend, e.trendName);
     evtPlot("##evtt2", e.trend2, e.trend2Name);
     if (e.hourly.size() == 24) {
@@ -347,6 +397,7 @@ void evtTab(App& a, const HamsciTelemetry& t, State& s, int K) {
     }
     if (!s.saved.empty()) ImGui::TextDisabled("%s", s.saved.c_str());
     ImGui::Spacing();
+    if (K == kHsAurora) openingRows(a, s);
     if (ImGui::CollapsingHeader(trw("Event list"), ImGuiTreeNodeFlags_DefaultOpen)) decodeList(a, t);
 }
 
