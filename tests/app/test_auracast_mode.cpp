@@ -25,7 +25,7 @@ int main() {
     const dect2::ModeTuning mt = dect2::auracastTuning();
     CHECK(mt.stdMode == 904 && dect2::modeTuningById("auracast") && dect2::modeTuningById("auracast")->stdMode == 904 && dect2::modeTuning(904), "tuning table");
     CHECK(mt.minSampleRate >= 8000000, "minimum sample rate");
-    CHECK(has(readFile("app/ui/mode_table.cpp"), "{902, \"Auracast\", 20,"), "mode row");
+    CHECK(has(readFile("app/ui/mode_table.cpp"), "{902, \"Auracast\", 21,"), "mode row");
     CHECK(has(readFile("app/panels/modeui.cpp"), "case 902: return &kAuracastUi;"), "panel hook");
     { const std::string a = readFile("app/app.h"); const size_t q = a.find("constexpr int kNumFamilies = "); CHECK(q != std::string::npos && atoi(a.c_str() + q + 29) >= 903, "kNumFamilies"); }
     { const std::string e = readFile("core/include/dect2/engine/engine.h"); const size_t q = e.find("kPollSeqSlots = "); CHECK(q != std::string::npos && atoi(e.c_str() + q + 16) >= 903, "kPollSeqSlots"); }

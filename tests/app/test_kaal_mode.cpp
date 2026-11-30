@@ -32,10 +32,10 @@ int main() {
     };
 
     const std::string table = readSource("app/ui/mode_table.cpp");
-    need("app/ui/mode_table.cpp", table, "{122, \"KAAL\", 33,");
-    need("app/ui/mode_table.cpp", table, "{123, \"KAVB\", 33,");
-    need("app/ui/mode_table.cpp", table, "{124, \"KAPP\", 33,");
-    need("app/ui/mode_table.cpp", table, "{125, \"KAFT\", 33,");
+    need("app/ui/mode_table.cpp", table, "{122, \"KAAL\", 34,");
+    need("app/ui/mode_table.cpp", table, "{123, \"KAVB\", 34,");
+    need("app/ui/mode_table.cpp", table, "{124, \"KAPP\", 34,");
+    need("app/ui/mode_table.cpp", table, "{125, \"KAFT\", 34,");
     need("app/ui/mode_table.cpp", table, "N_(\"PLUGINS\"), \"Kris custom modes\", N_(\"CUSTOM MODES\")}");   // the Mode Builder's group follows
     need("app/ui/mode_table.cpp", table, "rgb(233, 163, 101), rgb(147, 191, 179)};");
 

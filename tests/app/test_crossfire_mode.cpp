@@ -25,7 +25,7 @@ int main() {
     const dect2::ModeTuning mt = dect2::crossfireTuning();
     CHECK(mt.stdMode == 908 && dect2::modeTuningById("crossfire") && dect2::modeTuningById("crossfire")->stdMode == 908 && dect2::modeTuning(908), "tuning table");
     CHECK(mt.minSampleRate == 6e6 && mt.minMhz == 860 && mt.maxMhz == 930 && mt.defMhz == 915, "tuning range");
-    CHECK(has(readFile("app/ui/mode_table.cpp"), "{906, \"TBS Crossfire\", 19,"), "mode row");
+    CHECK(has(readFile("app/ui/mode_table.cpp"), "{906, \"TBS Crossfire\", 20,"), "mode row");
     CHECK(has(readFile("app/panels/modeui.cpp"), "case 906: return &kCrossfireUi;"), "panel hook");
     { const std::string a = readFile("app/app.h"); const size_t q = a.find("constexpr int kNumFamilies = "); CHECK(q != std::string::npos && atoi(a.c_str() + q + 29) >= 907, "kNumFamilies"); }
     { const std::string e = readFile("core/include/dect2/engine/engine.h"); const size_t q = e.find("kPollSeqSlots = "); CHECK(q != std::string::npos && atoi(e.c_str() + q + 16) >= 907, "kPollSeqSlots"); }

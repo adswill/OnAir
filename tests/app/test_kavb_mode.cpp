@@ -27,7 +27,7 @@ int main() {
     };
 
     const std::string table = readSource("app/ui/mode_table.cpp");
-    need("app/ui/mode_table.cpp", table, "{123, \"KAVB\", 33,");
+    need("app/ui/mode_table.cpp", table, "{123, \"KAVB\", 34,");
     absent("app/ui/mode_table.cpp", table, "KAVB (WIP)");
     const std::string modeui = readSource("app/panels/modeui.cpp");
     need("app/panels/modeui.cpp", modeui, "case 123: return &kKavbUi;");

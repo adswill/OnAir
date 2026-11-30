@@ -24,7 +24,7 @@ static bool has(const std::string& s, const char* t) { return s.find(t) != std::
 int main() {
     const dect2::ModeTuning mt = dect2::p3iTuning();
     CHECK(mt.stdMode == 911 && dect2::modeTuningById("p3i") && dect2::modeTuningById("p3i")->stdMode == 911 && dect2::modeTuning(911), "tuning table");
-    CHECK(has(readFile("app/ui/mode_table.cpp"), "{909, \"PilotAware P3i\", 4,"), "mode row");
+    CHECK(has(readFile("app/ui/mode_table.cpp"), "{909, \"PilotAware P3i\", 5,"), "mode row");
     CHECK(has(readFile("app/panels/modeui.cpp"), "case 909: return &kP3iUi;"), "panel hook");
     { const std::string a = readFile("app/app.h"); const size_t q = a.find("constexpr int kNumFamilies = "); CHECK(q != std::string::npos && atoi(a.c_str() + q + 29) >= 910, "kNumFamilies"); }
     { const std::string e = readFile("core/include/dect2/engine/engine.h"); const size_t q = e.find("kPollSeqSlots = "); CHECK(q != std::string::npos && atoi(e.c_str() + q + 16) >= 910, "kPollSeqSlots"); }
