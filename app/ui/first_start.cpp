@@ -6,6 +6,7 @@
 // docs/EASE-3.8.md. The decisions are in ease_logic.h.
 #include "../app.h"
 #include "ease_logic.h"
+#include "start_open_logic.h"
 #include "typography.h"
 #include "imgui.h"
 #include "dect2/engine/mode_tuning.h"
@@ -266,4 +267,37 @@ void firstStartHint(App& a) {
             S.msg.clear();
         }
     }
+}
+
+// ---- 4.9 Start as a receiver: Settings > General > Open in (ui/start_open_logic.h). Only the App side is here; the choice is pure logic.
+namespace {
+bool startOpenHasRadio(const App& a) {
+    for (const DeviceInfo& d : a.devices) if (d.isRadio()) return true;
+    return false;
+}
+}
+
+// The General receiver (family 55); on the FM band its listening frequency moves there (its Auto from the band plan then picks WFM).
+void startOpenGeneral(App& a, bool fmBand, double fmMhz) {
+    selectMode(a, 55);
+    if (fmBand && fmMhz > 0) generalSetListenHz(a, fmMhz * 1e6);
+}
+
+// At the first frame after the start-up: the Open in choice (a fixed start-up mode, or the choice "the mode of the last run", changes nothing).
+void startOpenFrame(App& a) {
+    const int open = startopen::choiceOf(plat::prefs().getI("openIn", startopen::OpenLastMode));
+    const bool pinned = plat::prefs().getI("startFamily", -1) >= 0;
+    switch (startopen::plan(open, plat::prefs().getB("setupDone", false), startOpenHasRadio(a), pinned)) {
+    case startopen::Plan::General: startOpenGeneral(a, false, 0); break;
+    case startopen::Plan::GeneralFm: startOpenGeneral(a, true, startopen::fmMhzOf(plat::prefs().getS("setupCountry", ""))); break;
+    case startopen::Plan::Decoder: if (a.family == 55) selectMode(a, 5); break;   // the FM receiver stands in for General
+    case startopen::Plan::Saved: break;
+    }
+}
+
+// The setup wizard's own start: the first ticked interest's mode, or the General receiver on the FM band (true: it was handled).
+bool startOpenWizard(App& a, const std::string& startModeId, double fmMhz) {
+    if (!startopen::wizardGeneralFm(startopen::choiceOf(plat::prefs().getI("openIn", startopen::OpenLastMode)), startModeId, startOpenHasRadio(a))) return false;
+    startOpenGeneral(a, true, fmMhz);
+    return true;
 }

@@ -20,7 +20,7 @@
 #include <string>
 
 namespace {
-bool gPendingMode = false, gPendingStart = false, gExitAsk = false, gExitOk = false, gRestoreDone = false;
+bool gPendingMode = false, gPendingStart = false, gPendingOpen = false, gExitAsk = false, gExitOk = false, gRestoreDone = false;
 double gLastRecCheck = 0;
 
 // the IQ file of the radio, as the Record IQ button names it (diag_ui.cpp)
@@ -100,6 +100,7 @@ void settingsStartup(App& a, bool plainStart) {
     }
     gPendingMode = plat::prefs().getI("startFamily", -1) >= 0;
     gPendingStart = plat::prefs().getB("autoStartRx", false);
+    gPendingOpen = true;   // 4.9: Settings > General > Open in, applied at the first frame (startOpenFrame)
 }
 
 // Screen reader support (#667): the keyboard-focused item, the mode and the frequency are spoken through the system voice. The ImGui hook fills gFocus
@@ -173,6 +174,7 @@ void settingsFrame(App& a) {
             }
         }
     }
+    if (gPendingOpen && frame >= 2) { gPendingOpen = false; startOpenFrame(a); }
     if (gPendingStart && frame >= 30 && !gPendingMode) {   // after the radio list and the mode have settled
         gPendingStart = false;
         if (!a.engine.running() && a.devIdx >= 0 && a.devIdx < (int)a.devices.size() && a.devices[a.devIdx].isRadio()) {

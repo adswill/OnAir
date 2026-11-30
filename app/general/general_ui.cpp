@@ -75,7 +75,7 @@ struct State {
     bool sqOnD[dect2::GenDemodCount] = {}, sqAutoD[dect2::GenDemodCount] = {}, agcD[dect2::GenDemodCount] = {};
     float sqDbD[dect2::GenDemodCount] = {}, gainD[dect2::GenDemodCount] = {};
     bool snapOn = true;          // clicks and drags of the VFO snap to the step (genSnap)
-    bool autoDemod = false;      // Auto: the demodulator and the filter from the band plan for the tuned frequency (genAutoDemod, off by default)
+    bool autoDemod = false;      // Auto: the demodulator and the filter from the band plan for the tuned frequency (genAutoDemod: on for a fresh profile, see main_start.cpp)
     double autoLastHz = -1;      // where Auto last looked (it acts when the frequency moves to another band)
     std::string autoWhy;         // what it picked, for the tooltip
     std::string autoBand;        // the band it picked for (a new band: a new pick; inside one band the user's choice stays)
@@ -1047,7 +1047,7 @@ void generalSideRadio(App& a) {
     gSide = true;
     demodGrid(0);
     if (ImGui::Checkbox(tr("Auto from the band plan"), &S.autoDemod)) { S.autoLastHz = -1; S.autoBand.clear(); save(); }
-    tip("Off by default. On: when the frequency moves to another band, the demodulator and the filter are set for it from the band plan (FM broadcast: WFM; AM and airband: AM; PMR and marine: NFM; amateur bands: CW, LSB, USB or FM by the segment). Inside one band a demodulator you pick yourself stays.");
+    tip("On for a new profile; off for an existing one, and a saved choice is kept. On: when the frequency moves to another band, the demodulator and the filter are set for it from the band plan (FM broadcast: WFM; AM and airband: AM; PMR and marine: NFM; amateur bands: CW, LSB, USB or FM by the segment). Inside one band a demodulator you pick yourself stays.");
     if (S.autoDemod && !S.autoWhy.empty()) { ImGui::PushTextWrapPos(0); ImGui::TextDisabled("%s", S.autoWhy.c_str()); ImGui::PopTextWrapPos(); }
     ImGui::Spacing();
     widthPresets();
@@ -1124,8 +1124,10 @@ float generalDemodChip(App& a) {
     ImGui::PopStyleColor();
     const float right = ImGui::GetItemRectMax().x;
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s\n%s", tr("The demodulator and the filter: click to change them (also in the sidebar, and a right click on the VFO band)"), shortcutHelp());
+    float end = right;
+    if (S.autoDemod) { ImGui::SameLine(0, 6 * gUi); ImGui::TextDisabled("%s", tr("Auto")); end = ImGui::GetItemRectMax().x; }   // 4.9: the demodulator follows the band plan
     if (ImGui::BeginPopup("##gdchippop")) { demodMenuBody(); ImGui::EndPopup(); }
-    return right;
+    return end;
 }
 
 void generalShortcuts(App& a) { (void)a; load(); shortcuts(); }

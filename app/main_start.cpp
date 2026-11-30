@@ -21,6 +21,7 @@
 #include "canvas/canvas.h"
 #include "ui/tour_logic.h"
 #include "ui/setup_logic.h"
+#include "ui/start_open_logic.h"
 #include "dect2/source/iq_file.h"
 #include "panels/gallery.h"
 #include "dect2/engine/crash_report.h"
@@ -70,6 +71,10 @@ void startApp(App& app, int argc, char** argv) {
         for (const auto& it : plat::basePrefs().dumpAll()) keys.push_back(it.key);
         bool fresh = !plat::prefs().getB("setupDone", false);   // no settings of any earlier use (the wizard's own and the system's keys do not count)
         for (const std::string& k : keys) if (!setup::isOwnOrSystemKey(k) && k != "apiToken") fresh = false;   // the API token is made at the first start
+        if (fresh) {   // 4.9: a fresh profile starts as a receiver (Open in: Listen (General)) with Auto from the band plan on; a saved choice is kept
+            if (!plat::prefs().has("openIn")) plat::prefs().setI("openIn", startopen::freshOpen());
+            if (!plat::prefs().has("genAutoDemod")) plat::prefs().setB("genAutoDemod", startopen::freshAutoBand());
+        }
         modepanel::startup(fresh);   // Simple / Advanced default (ui/kit/mode_panel.h)
         setupPending = setup::wizardPending(argc == 1, plat::prefs().getB("setupDone", false), keys, failedStarts >= 2, plat::prefs().has("setupStep"));
     }
