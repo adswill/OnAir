@@ -22,6 +22,7 @@ struct Mode { const char* name; double spacing; };
 const Mode kModes[] = {{"Mode 1", 3}, {"Mode 2", 5}, {"Mode A", 8}, {"Mode B", 17}, {"Mode C", 21}, {"Mode D", 25}};
 constexpr int kNumModes = 6;
 constexpr double kGroupUs = 37.0, kTolUs = 0.35;
+constexpr double kMinPeak = 8.0;                                                                                              // peak over the floor a pulse needs (18 dB)
 
 class SsrDec : public Decoder {
 public:
@@ -69,13 +70,16 @@ private:
         const double half = 0.5 * peak_;
         const size_t span = endIdx - startIdx_ + 1;
         if (span + 4 >= kRing) return;
-        const size_t s0 = startIdx_ > 6 ? startIdx_ - 6 : 0;
+        // the search starts 2 samples before the pulse: at 2 Msps P2 is only 4 samples after P1, so 6 would reach back into P1 and pair its leading edge with P2's trailing edge (P2 then read as 3 us wide and dropped)
+        const size_t s0 = startIdx_ > 2 ? startIdx_ - 2 : 0;
         double lead = -1, trail = -1;
         for (size_t k = s0 + 1; k <= endIdx; k++) { const double a = at(k - 1), b = at(k); if (a < half && b >= half) { lead = (double)(k - 1) + (half - a) / (b - a); break; } }
         for (size_t k = endIdx; k > s0; k--) { const double a = at(k - 1), b = at(k); if (a >= half && b < half) { trail = (double)(k - 1) + (a - half) / (a - b); break; } }
         if (lead < 0 || trail < 0 || trail <= lead) return;
         Pulse p; p.lead = lead * dt_ * 1e6; p.width = (trail - lead) * dt_ * 1e6; p.peak = (double)peak_ / std::max((double)nf_, 1e-9);
         if (!((p.width >= 0.45 && p.width <= 2.2) || (p.width >= 12 && p.width <= 33))) return;
+        // a real interrogation is about 110 times the floor; noise spikes that pass the start level (4 times) reach 4 to 9, and groups of them were read as modes at 2 Msps
+        if (p.peak < kMinPeak) return;
         pulses_.push_back(p);
         // an interrogation is read once 37 us have passed since its first pulse
         while (!pulses_.empty() && p.lead - pulses_.front().lead > kGroupUs) { group(); }

@@ -27,8 +27,9 @@ int main() {
         if (got == 2) { const double d = atof(t.rows.back().id.c_str()); CHECK(std::fabs(d - dop) < 12.0, "dop %.0f measured %.0f", dop, d); }
         // the Doppler-against-time plot: one point per echo, in time order
         if (got == 2) {
-            CHECK(t.plots.size() == 1 && t.plots[0].series.size() == 1, "plot count %zu", t.plots.size());
-            if (t.plots.size() == 1 && t.plots[0].series.size() == 1) {
+            // two plots since 4.9: the Doppler against time (first) and the echoes per hour over the last 24 h (second, added in 4.9 by a3f168dd0)
+            CHECK(t.plots.size() == 2 && t.plots[0].series.size() == 1 && t.plots[1].series.size() == 1, "plot count %zu", t.plots.size());
+            if (t.plots.size() == 2 && t.plots[0].series.size() == 1) {
                 const auto& pts = t.plots[0].series[0].pts;
                 CHECK(pts.size() == 2, "plot points %zu", pts.size());
                 if (pts.size() == 2) {

@@ -44,7 +44,8 @@ int main() {
             if (fs == 2e6 && k == 0) { printf("  2 Msps Mode 1 (3 us spacing is 6 samples): %d of %d\n", cnt, expect); continue; }       // not reliable at 2 Msps: said in the mode text
             CHECK(cnt >= (int)(expect * 0.9) && cnt <= expect * 1.1, "%.0f Msps %s: %d interrogations (about %d sent)", fs / 1e6, names[k], cnt, expect);
             int other = 0; for (auto& kv : g.n) if (kv.first.rfind(names[k], 0) != 0) other += kv.second;
-            CHECK(other == 0, "%.0f Msps %s: %d interrogations of other modes", fs / 1e6, names[k], other);
+            std::string on; for (auto& kv : g.n) if (kv.first.rfind(names[k], 0) != 0) on += kv.first + " x" + std::to_string(kv.second) + "; ";
+            CHECK(other == 0, "%.0f Msps %s: %d interrogations of other modes (%s)", fs / 1e6, names[k], other, on.c_str());
             const double sp = spacingOf(g, names[k]); CHECK(std::fabs(sp - ssrSpacing(k)) < 0.12, "%.0f Msps %s: spacing %.2f us (want %.0f)", fs / 1e6, names[k], sp, ssrSpacing(k));
         }
     }

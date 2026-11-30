@@ -173,7 +173,12 @@ private:
         double peak = 0; for (auto& p : pul_) peak = std::max(peak, p.amp);
         const double half = peak * 0.7071;
         std::vector<double> runs; bool in = false; double tStart = 0; size_t cnt = 0;
-        auto cross = [&](size_t a, size_t b) { return pul_[a].t + (half - pul_[a].amp) / std::max(1e-12, pul_[b].amp - pul_[a].amp) * (pul_[b].t - pul_[a].t); };
+        // the crossing between pulses a and b, whichever way the level goes (a falling edge has a negative slope; clamping it made the dwell negative and dropped the fact)
+        auto cross = [&](size_t a, size_t b) {
+            const double d = pul_[b].amp - pul_[a].amp;
+            const double f = std::fabs(d) > 1e-12 ? std::min(1.0, std::max(0.0, (half - pul_[a].amp) / d)) : 0.5;
+            return pul_[a].t + f * (pul_[b].t - pul_[a].t);
+        };
         for (size_t k = 0; k < pul_.size(); k++) {
             const bool above = pul_[k].amp >= half;
             if (above && !in) { in = true; cnt = 0; tStart = k ? cross(k - 1, k) : pul_[k].t; }
