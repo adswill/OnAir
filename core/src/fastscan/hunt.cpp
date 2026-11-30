@@ -266,6 +266,49 @@ Proof proveSync(const HuntTarget& t, const cf32* iq, size_t n, double rate, doub
     return pr;
 }
 
+// Bluetooth LE advertising: the 32-bit access address as one coherent matched filter over the whole pattern (1 Mbit/s GFSK, +-250 kHz).
+// A single discriminator sample per symbol has too little SNR at a weak capture; the complex sum over all 32 symbols does not.
+Proof proveBle(const HuntTarget& t, const cf32* iq, size_t n, double rate, double offHz) {
+    Proof pr;
+    const SyncSpec sp = syncSpec(t.id);
+    if (sp.pats.empty()) { pr.what = t.name + ": no pattern"; return pr; }
+    const int d = std::max(1, (int)(rate / (t.symRate * 8)));
+    const double rOut = rate / d;
+    const auto z = channel(iq, n, rate, offHz, d);
+    const std::vector<double>& p = sp.pats[0];
+    const size_t L = (size_t)std::floor((double)p.size() * rOut / t.symRate);
+    if (L < 8 || z.size() < L) { pr.what = t.name + ": too few samples"; return pr; }
+    const double kDev = 250e3;   // modulation index 0.5 at 1 Mbit/s
+    std::vector<cd> T(L);
+    double ph = 0;
+    for (size_t m = 0; m < L; m++) {
+        const size_t j = std::min((size_t)((double)m * t.symRate / rOut), p.size() - 1);
+        T[m] = cd(std::cos(ph), std::sin(ph));
+        ph += 2 * M_PI * p[j] * kDev / rOut;
+    }
+    std::vector<double> pw(z.size() + 1, 0.0);   // running energy of the capture
+    for (size_t i = 0; i < z.size(); i++) pw[i + 1] = pw[i] + std::norm(z[i]);
+    const double tn = std::sqrt((double)L), kThr = 0.6;   // normalised correlation: 1 for a clean copy, about 0.1 for noise
+    double best = 0;
+    int hits = 0;
+    bool inRun = false;
+    for (size_t s = 0; s + L <= z.size(); s++) {
+        cd c(0, 0);
+        for (size_t m = 0; m < L; m++) c += z[s + m] * std::conj(T[m]);
+        const double e = pw[s + L] - pw[s];
+        const double r = e > 1e-12 ? std::abs(c) / (tn * std::sqrt(e)) : 0;
+        best = std::max(best, r);
+        if (r >= kThr) { if (!inRun) hits++; inRun = true; }
+        else inRun = false;
+    }
+    pr.score = best;
+    pr.ok = hits >= sp.minHits;
+    char b[96];
+    snprintf(b, sizeof b, "%s sync r=%.2f hits=%d", t.name.c_str(), best, hits);
+    pr.what = b;
+    return pr;
+}
+
 Proof provePocsag(const HuntTarget& t, const cf32* iq, size_t n, double rate, double offHz) {
     Proof pr;
     const uint32_t kSync = 0x7CD215D8u;
@@ -777,6 +820,7 @@ Proof proveTarget(const HuntTarget& t, const cf32* iq, size_t n, double rate, do
     else if (t.id == "am") pr = proveAm(t, iq, n, rate, offHz);
     else if (t.id == "nfm" || t.id == "wfm") pr = proveFm(t, iq, n, rate, offHz, t.id == "wfm");
     else if (t.id == "aprs" || t.id == "ais") pr = proveHdlc(t, iq, n, rate, offHz);
+    else if (t.id == "ble") pr = proveBle(t, iq, n, rate, offHz);
     else if (t.id == "adsb") pr = proveAdsb(t, iq, n, rate, offHz);
     else if (t.id == "acars") pr = proveAcars(t, iq, n, rate, offHz);
     else if (t.id == "vdl2") pr = proveVdl2(t, iq, n, rate, offHz);
