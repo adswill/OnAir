@@ -9,6 +9,7 @@
 #include "dect2/hfdig/hfdig_sstv.h"
 #include "dect2/hfdig/hfdig_tel.h"
 #include "dect2/engine/modes.h"
+#include "../../core/src/hfdig/hfdig_sstv_modes.h"
 #include <chrono>
 #include <cmath>
 #include <cstdio>
@@ -243,6 +244,23 @@ int main() {
         }
     }
 
+    {   // Robot B&W line timing: line period = 60000 / lines per minute, sync + porch + scan fills the line, scan starts after sync + porch
+        struct B { const char* name; int vis, w, h; double lpm, sync, scan; } const bw[4] = {
+            {"Robot 8 B&W", 2, 160, 120, 900, 10.0, 56.0}, {"Robot 12 B&W", 6, 160, 120, 600, 7.0, 93.0},
+            {"Robot 24 B&W", 10, 320, 240, 600, 9.0, 88.0}, {"Robot 36 B&W", 14, 320, 240, 400, 9.0, 138.0}};
+        for (const B& b : bw) {
+            const sstv::Spec* sp = nullptr;
+            for (const sstv::Spec& s : sstv::table()) if (std::string(s.info.name) == b.name) sp = &s;
+            CHECK(sp != nullptr, "%s missing from the table", b.name);
+            if (!sp) continue;
+            CHECK(sp->info.vis == b.vis && sp->info.width == b.w && sp->info.height == b.h, "%s: vis %d %dx%d", b.name, sp->info.vis, sp->info.width, sp->info.height);
+            CHECK(std::fabs(sp->info.lineMs - 60000.0 / b.lpm) < 1e-6, "%s: line %.3f ms, want %.3f", b.name, sp->info.lineMs, 60000.0 / b.lpm);
+            CHECK(std::fabs(sp->scans[0].lenMs - b.scan) < 1e-9, "%s: scan %.3f ms", b.name, sp->scans[0].lenMs);
+            const double porch = sp->scans[0].startMs - sp->info.syncMs;
+            CHECK(porch >= -1e-9 && std::fabs(sp->info.syncMs + porch + b.scan - sp->info.lineMs) < 1e-6, "%s: sync %.3f + porch %.3f + scan %.3f != line %.3f", b.name, sp->info.syncMs, porch, b.scan, sp->info.lineMs);
+            CHECK(std::fabs(sp->info.syncMs - b.sync) < 1e-9, "%s: sync %.3f ms", b.name, sp->info.syncMs);
+        }
+    }
     printf("%s\n", fails ? "FAILED" : "ok");
     return fails ? 1 : 0;
 }

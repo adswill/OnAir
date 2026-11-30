@@ -62,9 +62,14 @@ inline std::vector<Spec> buildTable() {
     // Wraase SC2-180: sync 5.5225, porch 0.5 (1500), red, green, blue 235 ms each
     t.push_back({{55, "Wraase SC2-180", 320, 256, 5.5225 + 0.5 + 3 * 235.0, 5.5225}, Kind::Seq, 0, 256,
                  {{6.0225, 235, 320, kR}, {241.0225, 235, 320, kG}, {476.0225, 235, 320, kB}}, {}});
-    // Robot 24 B&W (VIS 10, the green code of the handbook's 9, 10, 11): 240 lines of 100 ms, sync 9, porch 3, Y 88 ms.
+    // Robot 24 B&W (VIS 10, the green code of the handbook's 9, 10, 11): 240 lines of 100 ms, sync 9, porch 3, Y 88 ms (the handbook's "sync 12" is sync plus porch: 12 + 88 = 100; its scan of 93 ms cannot fit a 600 lpm line).
     // Robot 36 B&W (VIS 14, the green code of 13, 14, 15): 240 lines of 150 ms, sync 9, porch 3, Y 138 ms. Both: SSTV Handbook ch. 5
     // (sstv-handbook.com, Nov 2025): duration / 240 rows gives the line time, the sync and porch are the Robot colour ones.
+    // Robot 8 B&W (VIS 2) and Robot 12 B&W (VIS 6), 160 x 120: line period = 60000 / lines per minute (900 and 600 lpm). B&W 8: sync 10, scan 56,
+    // so the line has a 0.667 ms porch (66.667 - 10 - 56); B&W 12: sync 7, scan 93, no porch. The line rates and scan times are the sstv-handbook
+    // table "Formats of slow-scan TV transmission"; the sync-plus-scan sums fit the line periods (checked against QSSTV's and slowrx's Robot tables).
+    t.push_back({{2, "Robot 8 B&W", 160, 120, 60000.0 / 900, 10.0}, Kind::RobotBW, 0, 120, {{60000.0 / 900 - 56.0, 56, 160, kY}}, {}});
+    t.push_back({{6, "Robot 12 B&W", 160, 120, 100.0, 7.0}, Kind::RobotBW, 0, 120, {{7, 93, 160, kY}}, {}});
     t.push_back({{10, "Robot 24 B&W", 320, 240, 100.0, 9.0}, Kind::RobotBW, 0, 240, {{12, 88, 320, kY}}, {}});
     t.push_back({{14, "Robot 36 B&W", 320, 240, 150.0, 9.0}, Kind::RobotBW, 0, 240, {{12, 138, 320, kY}}, {}});
     return t;
