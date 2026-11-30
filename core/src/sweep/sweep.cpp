@@ -115,6 +115,26 @@ static void hopPower(const cf32* x, const HopPlan& plan, const SweepConfig& c, c
     std::rotate(out.begin(), out.begin() + N / 2, out.end());
 }
 
+std::vector<float> flattenHopGains(const std::vector<float>& db, size_t hopBins, size_t edgeBins) {
+    if (hopBins == 0) return {};
+    const size_t H = db.size() / hopBins;
+    std::vector<float> off(H, 0.f);
+    if (H < 2 || edgeBins == 0) return off;
+    const size_t e = std::min(edgeBins, hopBins / 2);
+    for (size_t h = 0; h + 1 < H; h++) {
+        const size_t seam = (h + 1) * hopBins;   // first bin of hop h + 1; the bin before it is the last of hop h
+        std::vector<float> d(e);
+        for (size_t k = 0; k < e; k++) d[k] = db[seam + k] - db[seam - 1 - k];   // the bins k steps either side of the seam
+        std::nth_element(d.begin(), d.begin() + e / 2, d.end());
+        off[h + 1] = off[h] - d[e / 2];   // hop h + 1 moves so that its side of the seam meets hop h
+    }
+    float mean = 0;
+    for (float v : off) mean += v;
+    mean /= (float)H;
+    for (float& v : off) v -= mean;
+    return off;
+}
+
 bool runSweep(SweepSource& src, const SweepConfig& c, Sweep& out, std::string& err, const std::atomic<bool>* cancel) {
     const auto t0 = Clock::now();
     const HopPlan plan = planHops(c, src.sampleRate());
@@ -154,6 +174,13 @@ bool runSweep(SweepSource& src, const SweepConfig& c, Sweep& out, std::string& e
         const float fl = noiseFloorDb(hopDb.data(), n, c.floorPercentile, plan.averages);
         hopFloors.push_back(fl);
         for (size_t j = 0; j < n; j++) { s.db[g0 + j] = hopDb[j]; s.floorDb[g0 + j] = fl; }
+    }
+    if (c.flattenHops) {   // the hops move by the seam steps (the bins and their floors together)
+        const std::vector<float> g = flattenHopGains(s.db, (size_t)U, std::max<size_t>(4, (size_t)U / 20));
+        for (size_t h = 0; h < g.size() && h < hopFloors.size(); h++) {
+            for (size_t j = h * (size_t)U; j < std::min(s.db.size(), (h + 1) * (size_t)U); j++) { s.db[j] += g[h]; s.floorDb[j] += g[h]; }
+            hopFloors[h] += g[h];
+        }
     }
     std::vector<float> hf = hopFloors;
     std::nth_element(hf.begin(), hf.begin() + hf.size() / 2, hf.end());

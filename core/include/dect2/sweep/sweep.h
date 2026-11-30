@@ -22,6 +22,7 @@ struct SweepConfig {
     double dwellSec = 0.010;      // capture time per hop (after the settle time); sets how many FFTs are averaged
     double settleSec = 0.003;     // discarded after each retune (calibrateSettle() measures it)
     double cropFrac = 0.15;       // fraction of the rate dropped at each edge of a hop (filter roll-off)
+    bool flattenHops = false;     // level-match the hops at their seams, so a gain step between retunes does not show (flattenHopGains); the panorama sets it
     double overlap = 0.5;         // FFT block overlap (Hann window)
     bool dcSkip = true;           // remove the DC spike: subtract the mean and replace the three bins at DC by their neighbours
     double floorPercentile = 50;  // noise floor = this percentile of the bin power of a hop (bias-corrected); raise it on empty bands, lower in crowded ones
@@ -101,6 +102,11 @@ struct HopPlan {
     std::vector<double> centers;
 };
 HopPlan planHops(const SweepConfig& c, double sourceRateHz);
+
+// Gain flattening for contiguous hops (SweepConfig::flattenHops): hop h is hopBins wide. Returns the dB offset of each hop, averaging to zero, so that
+// its lower edge meets the upper edge of the hop before it. The step is the median over edgeBins bins each side of the seam, so one strong signal
+// on a seam does not move it. Fewer than two hops give zeros.
+std::vector<float> flattenHopGains(const std::vector<float>& db, size_t hopBins, size_t edgeBins);
 
 // One complete sweep. false: cancelled or the source failed (err)
 bool runSweep(SweepSource& src, const SweepConfig& c, Sweep& out, std::string& err, const std::atomic<bool>* cancel = nullptr);
