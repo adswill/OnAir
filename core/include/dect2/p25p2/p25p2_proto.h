@@ -136,6 +136,8 @@ int macMsgLen(int op);                 // bytes including the opcode; 0 when the
 // group paging, unit to unit answer style variable lists) are ((byte1 & 3) + 1) * 2 + 2 and * 3 + 2 bytes; a manufacturer message (top bits 10) has
 // its length in the low 6 bits of byte 2, falling back to the table when that is 0; every other opcode takes the table. 0: unknown, parsing stops.
 int macMsgLenAt(const uint8_t* m, int avail);
+// A MAC message whose layout is not decoded (0x08, 0x11, 0x12): its opcode, length and payload bytes as hex
+std::string macRawText(int op, const uint8_t* payload, int n);
 
 struct MacHeader { int opcode = 0, offset = 0; };
 inline uint8_t macHeaderByte(int opcode, int offset) { return (uint8_t)(((opcode & 7) << 5) | ((offset & 7) << 2)); }

@@ -299,6 +299,7 @@ struct P25Receiver::Impl {
     std::unique_ptr<voicekeys::Decryptor> dec;
     uint8_t curMi[9] = {};
     bool triedKey = false;              // we have already looked up a key for this encryption state (so we do not re-match every frame)
+    int lcOtherShown = -1;              // the last link control LCO other than group or unit that was shown for this call (its payload as hex)
     std::string decStatus;              // "decrypted with key <name>" / "encrypted: add your key" / "key mismatch"
     std::vector<float> aud8, pcmOut;
     Up6 up;   // 8 -> 48 kHz (dsp/up6.h)
@@ -437,7 +438,7 @@ struct P25Receiver::Impl {
         tel.now = n;
         if (late) tel.lateEntries++;
         imbe = tel.imbe ? std::make_unique<P25Imbe>() : nullptr;
-        dec.reset(); triedKey = false; decStatus.clear();
+        dec.reset(); triedKey = false; decStatus.clear(); lcOtherShown = -1;
         std::memset(curMi, 0, sizeof curMi);
     }
 
@@ -503,7 +504,12 @@ struct P25Receiver::Impl {
         if (one) {
             (ok ? tel.lcOk : tel.lcBad)++;
             p25::Lc l;
-            if (ok && p25::lcParse(hex, l) && (l.lco == p25::kLcGroup || l.lco == p25::kLcUnit) && l.mfid <= 1) {
+            const bool lcOk = ok && p25::lcParse(hex, l);
+            if (lcOk && l.lco != p25::kLcGroup && l.lco != p25::kLcUnit && l.lco != lcOtherShown) {   // talker alias, location, terminator: payload as hex
+                lcOtherShown = l.lco;
+                event(p25::lcRawText(l.lco, l.mfid, l.raw));
+            }
+            if (lcOk && (l.lco == p25::kLcGroup || l.lco == p25::kLcUnit) && l.mfid <= 1) {
                 const bool grp = l.lco == p25::kLcGroup;
                 const int dst = grp ? l.tg : l.dst;
                 P25Call& n = tel.now;
@@ -681,7 +687,7 @@ struct P25Receiver::Impl {
             if (tel.affiliations.size() > 2000) tel.affiliations.pop_back();
             break;
         }
-        case p25::kCcDeny: case p25::kCcQueue: {
+        case p25::kCcDeny: case p25::kCcQueue: case p25::kCcMessage: {
             P25Call r; r.wallTime = wall; r.startSec = sigSec(); r.kind = 3; r.src = c.unit; r.group = false; r.nac = nac; r.endSeen = true; r.text = c.text;
             pushLog(r);
             break;
