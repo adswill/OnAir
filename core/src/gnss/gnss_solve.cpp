@@ -261,6 +261,9 @@ bool gnssSolve(std::vector<GnssObs>& obs, const GnssSolveOptions& opt, GnssSolut
             for (int a = 0; a < 3; a++) for (int b = 0; b < 3; b++) { double s2 = 0; for (int k = 0; k < 3; k++) for (int d2 = 0; d2 < 3; d2++) s2 += R[a][k] * covW[k * nUnk + d2] * R[b][d2]; Qw[a][b] = s2; }
             out.hErrM = (float)(std::sqrt(std::max(0.0, Qw[0][0] + Qw[1][1])) * out.sigmaUere);
             out.vErrM = (float)(std::sqrt(std::max(0.0, Qw[2][2])) * out.sigmaUere);
+            // protection levels: per-axis sigma (the larger horizontal axis) times 6.0, vertical times 5.33
+            out.hPlM = (float)(6.0 * std::sqrt(std::max(0.0, std::max(Qw[0][0], Qw[1][1]))) * out.sigmaUere);
+            out.vPlM = (float)(5.33 * std::sqrt(std::max(0.0, Qw[2][2])) * out.sigmaUere);
         }
     }
     return true;

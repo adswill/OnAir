@@ -54,6 +54,7 @@ void GnssReceiver::Impl::applyFix(double S, bool solved, GnssSolution& sl, std::
         fix.hdop = sl.hdop; fix.vdop = sl.vdop; fix.pdop = sl.pdop; fix.tdop = sl.tdop;
         fix.hErrM = sl.hErrM;
         fix.vErrM = sl.vErrM;
+        fix.hPlM = sl.hPlM; fix.vPlM = sl.vPlM;
         fix.residualRmsM = (float)sl.rmsResidual;
         std::string names;
         for (int s = 0; s < GnssSystems; s++) if (fix.nSatsPerSystem[s] > 0) names += std::string(names.empty() ? "" : " + ") + gnssSystemName(s);

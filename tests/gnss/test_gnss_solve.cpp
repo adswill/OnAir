@@ -150,6 +150,29 @@ int main() {
         CHECK(err3(sim, sl2) > 3 * err3(sim, sl), "the check did not help (%.1f against %.1f)", err3(sim, sl), err3(sim, sl2));
     }
     {
+        // two bad pseudoranges (150 m each): the check leaves out one, then the second, and the fix stays close
+        std::mt19937 rng(11);
+        auto obs = makeObs(sim, t, bias, false, &rng, 1.5);
+        GnssSolveOptions opt; opt.tropo = false;
+        auto bad = obs;
+        bad[1].pr += 150.0;
+        bad[4].pr += 150.0;
+        GnssSolution sl;
+        CHECK(gnssSolve(bad, opt, sl), "no solution with two bad satellites");
+        CHECK(sl.excluded == 2 && !sl.used[1] && !sl.used[4], "the two bad satellites were not both excluded (excluded %d)", sl.excluded);
+        CHECK(err3(sim, sl) < 10.0, "position error with two outliers %.1f m", err3(sim, sl));
+    }
+    {
+        // protection levels bound the error of a clean fix: horizontal above the horizontal error, vertical above the vertical
+        std::mt19937 rng(13);
+        auto obs = makeObs(sim, t, bias, false, &rng, 1.5);
+        GnssSolveOptions opt; opt.tropo = false;
+        GnssSolution sl;
+        CHECK(gnssSolve(obs, opt, sl), "no solution");
+        CHECK(sl.hPlM >= sl.hErrM && sl.vPlM >= sl.vErrM, "protection levels %.1f/%.1f below the errors %.1f/%.1f", sl.hPlM, sl.vPlM, sl.hErrM, sl.vErrM);
+        CHECK(sl.hPlM > 0 && sl.vPlM > 0, "protection levels not computed");
+    }
+    {
         // many noisy fixes: the scatter of the horizontal error agrees with HDOP times the pseudorange noise (weights are 1/sin^2 el, so sigma_i = s / sin(el))
         std::mt19937 rng(11);
         dect2::normal_distribution<double> nd(0.0, 1.0);

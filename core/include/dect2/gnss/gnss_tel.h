@@ -170,6 +170,8 @@ struct GnssFix {
     float hdop = 0, vdop = 0, pdop = 0, tdop = 0;
     float hErrM = 0;                                 // estimated horizontal error (1 sigma), metres: DOP times the measured pseudorange scatter
     float vErrM = 0;
+    float hPlM = 0;                                  // horizontal protection level, metres (the error bound at 6 sigma of the weighted geometry)
+    float vPlM = 0;                                  // vertical protection level, metres (5.33 sigma)
     float residualRmsM = 0;                          // rms of the pseudorange residuals
     std::string type;                                // "GPS 7 satellites", "GPS + BeiDou 9 satellites", "no fix"
     double firstFixSecs = -1;                        // signal time from the start of the signal to the first fix, -1 until there is one
