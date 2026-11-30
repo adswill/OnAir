@@ -855,6 +855,14 @@ void Atsc3Remux::retireBefore(int id) {
     if (p_->stopping.load()) { for (auto& t : old) t.join(); return; }   // stop() is running: the threads have been told to end
     if (!p_->reaper.joinable()) p_->reaper = dect2::namedThread("onair-a3reap", [this] { p_->reapLoop(); });
     for (auto& t : old) p_->reapQ.push_back(std::move(t));
+    // a bound: under fast switching the demuxers wind down slower than services change, so the queue grew without end. Past a few waiting
+    // threads the switch joins the oldest itself (they were told to end a service or more ago, so the wait is short and only under fast switching).
+    constexpr size_t kMaxRetired = 2;
+    while (p_->reapQ.size() > kMaxRetired) {
+        std::thread t = std::move(p_->reapQ.front());
+        p_->reapQ.pop_front();
+        t.join();
+    }
     p_->rcv.notify_one();
 }
 
