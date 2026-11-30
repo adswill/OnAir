@@ -4469,3 +4469,403 @@ Altitude to	Aukštis iki
 Squawk##adsbsq	Squawk##adsbsq
 Category##adsbcat	Kategorija##adsbcat
 Emitter category: A light to heavy and rotorcraft, B gliders, balloons, drones, C surface vehicles. One letter takes every category of it.	Skleidėjo kategorija: A – lengvi iki sunkių ir sraigtasparniai, B – planeriai, balionai, dronai, C – antžeminės transporto priemonės. Viena raidė paima visas jos kategorijas.
+Ground and airborne	Ant žemės ir ore
+Ground only	Tik ant žemės
+Airborne only	Tik ore
+Military address blocks only	Tik karinių adresų blokai
+US AE0000-AFFFFF and UK 43C000-43CFFF. Other countries' military aircraft are not in a known block.	JAV AE0000-AFFFFF ir JK 43C000-43CFFF. Kitų šalių karinių orlaivių nėra žinomuose blokuose.
+Mode S only	Tik Mode S
+Aircraft heard only as radar replies: no position, so they are not on the map.	Orlaiviai girdimi tik kaip radaro atsakymai: nėra padėties, todėl žemėlapyje jų nėra.
+Clear all##adsbflt	Išvalyti visus##adsbflt
+%zu of %zu shown	%zu iš %zu rodoma
+Show all##adsbflt	Rodyti visus##adsbflt
+Mode S	Mode S
+First heard ever today (ADS-B, History)	Pirmą kartą šiandien girdėtas (ADS-B, Istorija)
+Listen on airband	Klausytis aviacijos juostos
+No airport with airband frequencies near this aircraft.	Netoli šio orlaivio nėra oro uosto su aviacijos juostos dažniais.
+Switches this receiver to Airband, tuned to the nearest airport. The channel is a best guess from the aircraft's height and position.	Perjungia šį imtuvą į Aviacijos juostą, sureguliuotą į artimiausią oro uostą. Kanalas – geriausias spėjimas pagal orlaivio aukštį ir padėtį.
+roll	ritimas
+TAS	TAS
+track rate	trajektorijos greitis
+QNH	QNH
+humidity	drėgmė
+autopilot modes	autopiloto režimai
+integrity	vientisumas
+ACAS	ACAS
+UAT In	UAT įeina
+RA active	RA aktyvus
+IDENT	IDENT
+ATC services	ATC paslaugos
+length/width code	ilgio/pločio kodas
+trust	patikimumas
+much louder than aircraft at that range	gerokai stipriau nei orlaiviai tokiame atstume
+much weaker than aircraft at that range	gerokai silpniau nei orlaiviai tokiame atstume
+claimed position is beyond the radio horizon	deklaruota padėtis už radijo horizonto
+position jumps	padėties šuoliai
+claimed speed does not match the positions	deklaruotas greitis neatitinka padėčių
+registration callsign does not match the address	registracijos šaukinys neatitinka adreso
+same callsign on another address far away	tas pats šaukinys kitame toli esančiame adrese
+Checks what this aircraft claims against what the receiver can measure. A low score is a hint, not proof: a shaded antenna, ducting or a faulty transponder look similar.	Tikrina, ką šis orlaivis deklaruoja, palyginti su tuo, ką imtuvas gali išmatuoti. Žemas balas yra užuomina, o ne įrodymas: pritemdyta antena, dujotakis ar sugedęs transponderis atrodo panašiai.
+advisory	patarimas
+threat to 	grėsmė 
+requested	prašyta
+acknowledged	patvirtinta
+refused	atmesta
+cancelled	atšaukta
+All heights	Visi aukščiai
+By height (overlaid)	Pagal aukštį (perklota)
+Position hidden in Streamer mode	Padėtis paslėpta Transliuotojo režime
+Radar	Radaras
+Range stats	Nuotolio statistika
+Atmosphere	Atmosfera
+Overhead	Virš galvos
+Replay	Pakartoti
+Records board (personal best distances)##recb	Įrašų lenta (asmeniniai geriausi atstumai)##recb
+Set the receiver position (Tuner, Locate): records are distances from it.	Nustatykite imtuvo padėtį (Derintuvas, Nustatyti vietą): įrašai yra atstumai nuo jos.
+No records yet: they fill as the modes hear positions.	Įrašų dar nėra: jie pildosi, kai režimai girdi padėtis.
+Who	Kas
+When	Kada
+Reset all records##recb	Atstatyti visus įrašus##recb
+Forget every record?	Pamiršti kiekvieną įrašą?
+Reset##recbyes	Atstatyti##recbyes
+Cancel##recbno	Atšaukti##recbno
+receiver position	imtuvo padėtis
+Set	Nustatyti
+position set	padėtis nustatyta
+position set from the locator	padėtis nustatyta pagal lokatorių
+not a position: try 54.687, 25.280 or a locator such as KO24	ne padėtis: pabandykite 54.687, 25.280 arba lokatorių, pvz., KO24
+Optional, for distance and bearing. ADS-L positions are complete without it (FLARM needs it, or takes the position of the first ADS-L aircraft).	Neprivaloma, atstumui ir krypčiai. ADS-L padėtys yra pilnos ir be jos (FLARM jos reikia arba paima pirmo ADS-L orlaivio padėtį).
+Climb	Kilimas
+An aircraft that was flying and now stands still on the ground more than 3 km from any airfield in the airport table: a possible out-landing (a retrieve, or a crew that may need help). Each landing is listed once.	Orlaivis, kuris skrido, o dabar stovi ant žemės daugiau nei 3 km nuo bet kurio aerodromo oro uostų lentelėje: galimas atsitupimas (išvežimas arba įgula, kuriai gali reikėti pagalbos). Kiekvienas nusileidimas įrašomas vieną kartą.
+Receive only. Positions are what the aircraft broadcast. Packets from a random privacy address are shown here but never shared to the public map.	Tik priėmimas. Padėtys – tai, ką orlaiviai transliuoja. Paketai iš atsitiktinio privataus adreso čia rodomi, bet niekada nebendrinami viešame žemėlapyje.
+Out-landings	Atsitupimai
+Alt	Aukštis
+no aircraft heard yet	dar nėra girdėto orlaivio
+payloads	duomenų krovinių
+reserved key	rezervuotas raktas
+FLARM beside it	šalia FLARM
+farthest	toliausias
+simulated aircraft around the receiver position, four made-up devices on every channel	imituoti orlaiviai aplink imtuvo padėtį, keturi išgalvoti įrenginiai kiekviename kanale
+Every aircraft with a position as a point, for Google Earth (KML) or a GPS app (GPX)	Kiekvienas orlaivis su padėtimi kaip taškas, Google Earth (KML) ar GPS programai (GPX)
+Positions KML...	Padėčių KML...
+Positions GPX...	Padėčių GPX...
+Log-ons	Prisijungimai
+Signal units	Signalo vienetai
+Save each transmission	Įrašyti kiekvieną perdavimą
+Every squelch opening of every channel becomes a short WAV named with the channel, the frequency and the UTC time. How many are kept, and for how many days, is set in the list below.	Kiekvienas kiekvieno kanalo tylos slopinimo atsidarymas tampa trumpu WAV failu, pavadintu kanalu, dažniu ir UTC laiku. Kiek jų saugoma ir kiek dienų, nustatoma žemiau esančiame sąraše.
+Auto##airauto	Auto##airauto
+Open every carrier that keys up on the airband raster by itself: no list and no airport needed. 121.500 (guard) is always open and has priority. What it hears is remembered.	Automatiškai atidaro kiekvieną nešlį, kuris įsijungia aviacijos juostos tinkle: be sąrašo ir oro uosto nereikia. 121.500 (apsauga) visada atidaryta ir turi pirmenybę. Tai, ką ji girdi, įsimenama.
+Blacklist	Juodasis sąrašas
+Carriers listed here are never opened by Auto. Block one from the seen carriers below, or type its frequency.	Čia išvardyti nešliai niekada neatidaromi automatiškai. Blokuokite vieną iš žemiau matytų nešlių arba įveskite jo dažnį.
+Add##airblack	Pridėti##airblack
+not a channel: 118.000 - 136.990 on the 25 or 8.33 kHz raster, or 225.000 - 399.975 (military UHF) on the 25 kHz raster	ne kanalas: 118.000 – 136.990 25 arba 8.33 kHz tinkle, arba 225.000 – 399.975 (karinis UHF) 25 kHz tinkle
+Remove##airblack	Pašalinti##airblack
+Hop across the band##airhop	Peršokti per juostą##airhop
+When the radio cannot take the whole band (or your whole channel list) at once: it moves between captures by itself, stays where something is said, and comes back to busy ones more often. Channels marked P are visited at least every fourth move. A list that fits in one capture never hops.	Kai radijas negali paimti visos juostos (ar viso kanalų sąrašo) iš karto: jis pats persijungia tarp įrašymų, lieka ten, kur kas nors sakoma, ir dažniau grįžta prie užimtų. Kanalai, pažymėti P, aplankomi bent kas ketvirtą perjungimą. Sąrašas, kuris telpa vienu įrašymu, niekada nešokinėja.
+Hold##airhold	Laikyti##airhold
+Military UHF##airmil	Karinis UHF##airmil
+Scanning: moves to busy channels by itself — turn off Hop across the band to stay on one frequency	Skenavimas: pats persijungia į užimtus kanalus – išjunkite Peršokti per juostą, kad liktumėte viename dažnyje
+Now at %.3f MHz, moved there: %s	Dabar ties %.3f MHz, perjungta čia: %s
+busy	užimtas
+next	kitas
+Window %d of %d, next %.3f MHz	Langas %d iš %d, kitas %.3f MHz
+Auto, on air: %s	Auto, ore: %s
+Auto, watching: %s	Auto, stebima: %s
+Auto: waiting for a carrier to key up.	Auto: laukiama, kol nešlys įsijungs.
+Scanning the band in %d captures, now %d.	Juosta skenuojama %d įrašymais, dabar %d.
+Stop##lis	Sustabdyti##lis
+Listen##lis	Klausytis##lis
+30 s##rpl	30 s##rpl
+last 30 s of 	paskutinės 30 s 
+Saved: play it in Recordings.	Įrašyta: paleiskite įrašuose.
+Replay: the last 30 s of transmissions on this channel (the gaps left out), saved as a clip in Recordings.	Pakartojimas: paskutinės 30 s šio kanalo perdavimų (praleisti tarpai), įrašyta kaip klipas įrašuose.
+Only active##airact	Tik aktyvūs##airact
+Add all##seenall	Pridėti visus##seenall
+Listen##seen	Klausytis##seen
+Hear it now without adding it to the list.	Išgirskite dabar nepridėdami į sąrašą.
+Add##seen	Pridėti##seen
+Block##seen	Blokuoti##seen
+Auto never opens this carrier by itself. Undo it in Blacklist.	Auto šio nešlio savarankiškai neatidaro. Atšaukite juodajame sąraše.
+Recordings	Įrašai
+Loaded %s, the nearest airport (%.0f km): %zu channels.	Įkeltas %s, artimiausias oro uostas (%.0f km): %zu kanalai.
+Listening to %s %s, %.3f MHz (best guess from the aircraft's height and position).	Klausomasi %s %s, %.3f MHz (geriausias spėjimas pagal orlaivio aukštį ir padėtį).
+Listening to %s: all its channels.	Klausomasi %s: visi jo kanalai.
+Airports##airportsec	Oro uostai##airportsec
+Near me##aptnear	Netoli manęs##aptnear
+Load channels##aptload	Įkelti kanalus##aptload
+Add to list##aptadd	Pridėti į sąrašą##aptadd
+Save as memory set##aptmem	Įrašyti kaip atminties rinkinį##aptmem
+Downloading ...##aptweb	Atsisiunčiama ...##aptweb
+Refresh from the web##aptweb	Atnaujinti iš tinklo##aptweb
+Import CSV ...##aptimp	Importuoti CSV ...##aptimp
+Back to built-in##aptback	Grįžti prie įmontuoto##aptback
+Filter (on)	Filtras (įjungtas)
+Show only some stations: Class A, Class B, base stations, aids to navigation, groups of ship types, and countries	Rodyti tik kai kurias stotis: A klasės, B klasės, bazines stotis, navigacijos pagalbines priemones, laivų tipų grupes ir šalis
+Station class	Stoties klasė
+Ship type (ships without a type heard yet are "Not received")	Laivo tipas (laivai, kurių tipo dar negirdėta, rodomi kaip „Negauta“)
+Country (flag state of the MMSI); none ticked shows all	Šalis (MMSI vėliavinė valstybė); jei nieko nepažymėta, rodomos visos
+no station heard yet	dar negirdėta nė vienos stoties
+Moving only (0.5 kn or more)	Tik judantys (0,5 mazgo ar daugiau)
+Show everything	Rodyti viską
+Alerts go to Automations as ais.cpa and ais.geofence (notification, sound, webhook, recording ...). Both are off until you turn them on.	Įspėjimai siunčiami į Automatizavimus kaip ais.cpa ir ais.geofence (pranešimas, garsas, webhook, įrašymas ...). Abu išjungti, kol neįjungsite.
+Close-approach alerts (CPA)	Artėjimo įspėjimai (CPA)
+Set the receiver position first (Settings): the closest approach is measured to it.	Pirma nustatykite imtuvo padėtį (Nustatymai): artimiausias priartėjimas matuojamas iki jos.
+closer than (nm)	arčiau nei (jūrmylės)
+within (minutes)	per (minutes)
+Geofences	Geografinės ribos
+One per line:  name;lat,lon,radius_nm   or   name;poly;lat,lon lat,lon lat,lon ...	Po vieną eilutę:  pavadinimas;platuma,ilguma,spindulys_nm   arba   pavadinimas;poly;platuma,ilguma platuma,ilguma ...
+Alerts use the station filter (the Filter button above the table): only the stations it shows raise them.	Įspėjimai naudoja stočių filtrą (Filtro mygtukas virš lentelės): juos sukelia tik stotys, kurias jis rodo.
+Spoof, clone and dark-ship checks	Klastotės, klonų ir tamsių laivų patikros
+Flags positions no ship could reach, one MMSI in two places, aids that moved, wrong station class, impossible speeds, renamed ships, and ships that went silent inside the sea this receiver covers. Automatic; alerts go to Automations as ais.anomaly.	Pažymi padėtis, kurių nė vienas laivas nepasiekė, vieną MMSI dviejose vietose, pasikeitusias pagalbines priemones, neteisingą stoties klasę, neįmanomus greičius, pervadintus laivus ir laivus, kurie nutilo šio imtuvo aptarnaujamoje jūroje. Automatiškai; įspėjimai siunčiami į Automatizavimus kaip ais.anomaly.
+dark ship: silent for (minutes)	tamsus laivas: tylus (minutes)
+jump: speed limit (kn)	šuolis: greičio riba (mazgai)
+same ship again after (minutes)	tas pats laivas vėl po (minutių)
+my own ship is moving	mano laivas juda
+speed (kn)	greitis (mazgai)
+course (deg)	kursas (laipsniai)
+Anomalies	Anomalijos
+ships tracked	stebimi laivai
+bearing sectors known	žinomi krypčių sektoriai
+farthest range	toliausias nuotolis
+Set the receiver position (Settings) to turn on the dark-ship check.	Nustatykite imtuvo padėtį (Nustatymai), kad įjungtumėte tamsaus laivo patikrą.
+Learning what this receiver hears in each direction (the dark-ship check starts by itself).	Mokomasi, ką šis imtuvas girdi kiekviena kryptimi (tamsaus laivo patikra prasideda savaime).
+UTC	UTC
+Ship	Laivas
+Recent alerts	Naujausi įspėjimai
+UN/LOCODE: two letters for the country and three for the place, as many crews type it.	UN/LOCODE: dvi raidės šaliai ir trys vietai, kaip dažnai įvedama.
+other spellings, comma separated	kiti rašymo variantai, atskirti kableliais
+Port is here (receiver position)##aposr	Uostas yra čia (imtuvo padėtis)##aposr
+The port's position gives the distance and an ETA from each vessel's speed. Without it only the declared ETA is shown.	Uosto padėtis duoda atstumą ir numatomą atvykimo laiką (ETA) pagal kiekvieno laivo greitį. Be jos rodomas tik deklaruotas ETA.
+Type a port to see the vessels that give it as their destination.	Įveskite uostą, kad pamatytumėte laivus, kurie jį nurodo kaip paskirtį.
+%zu vessels heading for %s	%zu laivai, plaukiantys į %s
+ETA (declared)	ETA (deklaruotas)
+ETA (speed)	ETA (greitis)
+Draught	Grimzlė
+Destination as sent	Paskirtis, kaip siųsta
+Channels in the capture: %s%s%s%s	Kanalai įrašyme: %s%s%s%s
+AIS 1 + 2 (162.000)	AIS 1 + 2 (162.000)
+all four (159.400)	visi keturi (159.400)
+One capture of %.1f Msps or more holds AIS 1, AIS 2 and the long-range channels 75 and 76 (message 27)	Vienas %.1f Msps ar didesnio dažnio įrašymas apima AIS 1, AIS 2 ir ilgojo nuotolio kanalus 75 ir 76 (pranešimas 27)
+Hop: AIS 1 + 2 for 1 min, 75 + 76 for 3 min 20 s	Šuolis: AIS 1 + 2 1 min., 75 + 76 3 min. 20 s
+For a radio that cannot hold all four channels: message 27 comes every 3 minutes, so a dwell a little longer than that hears every class A ship in range once	Radijui, kuris negali apimti visų keturių kanalų: pranešimas 27 ateina kas 3 minutes, todėl kiek ilgesnis užsibuvimas nei tai išgirs kiekvieną A klasės laivą diapazone po vieną kartą
+Satellite mode (Doppler +-4.5 kHz, collisions)	Palydovo režimas (Doplerio ±4,5 kHz, susidūrimai)
+For IQ received by a satellite in low earth orbit: wider channel filters, Doppler tracking, and decoding of bursts that land on top of each other (more CPU)	IQ, gautam žemos orbitos palydovu: platesni kanalų filtrai, Doplerio sekimas ir dekodavimas sprogimų, kurie sutampa vienas su kitu (daugiau CPU)
+Vessels ever heard: %zu   today: %u, of them new: %u   farthest today: %.0f km	Kada nors girdėti laivai: %zu   šiandien: %u, iš jų nauji: %u   toliausias šiandien: %.0f km
+Farthest ever: class A %.0f km (%s), class B %.0f km (%s), others %.0f km (%s)	Toliausias kada nors: A klasė %.0f km (%s), B klasė %.0f km (%s), kiti %.0f km (%s)
+Set the receiver position for distances (Tuner, Locate).	Nustatykite imtuvo padėtį atstumams (Derintuvas, Nustatyti vietą).
+Days CSV...##aisseen	Dienų CSV...##aisseen
+No days yet: the log fills while the receiver runs.	Dienų dar nėra: žurnalas pildosi, kol imtuvas veikia.
+unique vessels per day (30 days)	unikalūs laivai per dieną (30 dienų)
+vessels per hour today (local, 0-23)	laivai per valandą šiandien (vietinis, 0–23)
+Find MMSI, name or type	Ieškoti MMSI, pavadinimo ar tipo
+%zu vessels	%zu laivai
+First heard	Pirmą kartą girdėta
+Days	Dienos
+unknown country	nežinoma šalis
+start the receiver	paleiskite imtuvą
+no stations heard yet	dar negirdėta nė vienos stoties
+click a station	spustelėkite stotį
+MMSI type	MMSI tipas
+fix device	padėties įrenginys
+fix accuracy	padėties tikslumas
+high, 10 m or better	aukštas, 10 m ar geresnis
+low, over 10 m	žemas, daugiau nei 10 m
+in use	naudojamas
+not in use	nenaudojamas
+on the map	žemėlapyje
+Content	Turinys
+nothing interpreted yet	dar nieko neinterpretuota
+click a row	spustelėkite eilutę
+Name or MMSI boxes on the map. Zoomed in: from zoom 10 on. Off: only the selected vessel and the one under the pointer. All: every vessel. Click to change.	Pavadinimo ar MMSI langeliai žemėlapyje. Priartinus: nuo 10 mastelio. Išjungta: tik pasirinktas laivas ir tas, kuris po žymekliu. Visi: kiekvienas laivas. Spustelėkite, kad pakeistumėte.
+Every vessel with a position as a point and every track as a line, for Google Earth (KML) or a GPS app (GPX)	Kiekvienas laivas su padėtimi kaip taškas ir kiekviena trajektorija kaip linija, Google Earth (KML) ar GPS programai (GPX)
+Tracks KML...	Trajektorijos KML...
+Tracks GPX...	Trajektorijos GPX...
+Flag	Vėliava
+Send to chart app (UDP)	Siųsti į navigacijos programą (UDP)
+Sends every AIS sentence as NMEA 0183 (!AIVDM) over UDP, for chart programs. Most use 127.0.0.1 and the port they listen on (for example 10110 or 2947).	Siunčia kiekvieną AIS sakinį kaip NMEA 0183 (!AIVDM) per UDP, navigacijos programoms. Dauguma naudoja 127.0.0.1 ir prievadą, kurį jos klauso (pvz., 10110 ar 2947).
+NMEA	NMEA
+Arrivals	Atvykimai
+start the receiver to see vessels	paleiskite imtuvą, kad pamatytumėte laivus
+%u stations	%u stotys
+signal, no good message	signalas, be gero pranešimo
+%llu good, %llu failed the CRC	%llu geri, %llu nepavyko CRC
+%llu detected	%llu aptikta
+%.1f dB in 48 kHz, carrier error %+.0f Hz	%.1f dB 48 kHz, nešlio paklaida %+.0f Hz
+Doppler %+.0f Hz (%+.1f Hz/s); %llu recovered, %llu after cancelling	Doplerio %+.0f Hz (%+.1f Hz/s); %llu atkurta, %llu po atšaukimo
+%u ships sent message 27	%u laivai išsiuntė pranešimą 27
+%u in the table	%u lentelėje
+ALE channels##alechans	ALE kanalai##alechans
+The scan visits the enabled channels from the top down. Frequencies are the upper sideband dial, in kHz.	Skenavimas aplanko įjungtus kanalus nuo viršaus žemyn. Dažniai – viršutinės šoninės juostos skalė, kHz.
+kHz	kHz
+Label	Žymė
+Order	Eilės tvarka
+Add##alech	Pridėti##alech
+Not an ALE channel: 1500 to 30000 kHz.	Ne ALE kanalas: 1500–30000 kHz.
+Reset to defaults##alech	Atstatyti į numatytuosius##alech
+ALE channel	ALE kanalas
+Channels...##alechans	Kanalai...##alechans
+Add, remove, reorder and enable the channels the scan visits. Reset to defaults restores the built-in list.	Pridėkite, pašalinkite, pertvarkykite ir įjunkite kanalus, kuriuos aplanko skenavimas. Atstatyti į numatytuosius grąžina įmontuotą sąrašą.
+Every call and sounding heard is a measurement of the path from that station on that frequency at that time of day. The best channel to reach each station now is worked out from those, from what was heard in the last half hour, and from the HF propagation monitor.	Kiekvienas girdimas šaukimas ir zondavimas yra šio kelio matavimas nuo tos stoties tuo dažniu tuo paros metu. Geriausias kanalas pasiekti kiekvieną stotį dabar apskaičiuojamas iš jų, iš to, ką girdėta per paskutines pusvalandį, ir iš HF sklidimo monitoriaus.
+Nothing measured yet: leave ALE running on a few channels (soundings come every half hour or so).	Matavimų dar nėra: palikite ALE veikti keliuose kanaluose (zondavimai ateina maždaug kas pusvalandį).
+Best now (MHz)	Geriausias dabar (MHz)
+All channels of	Visi kanalai
+Bars: mean level at each UTC hour (-5 to 25 dB); the outlined hour is now.	Juostos: vidutinis lygis kiekvienai UTC valandai (nuo -5 iki 25 dB); pažymėta valanda yra dabar.
+Save TCX##anttcx	Įrašyti TCX##anttcx
+no sensor data yet	jutiklių duomenų dar nėra
+What Argos sends	Ką siunčia Argos
+other (not A2)	kita (ne A2)
+Platform ID	Platformos ID
+as a 20 bit ID	kaip 20 bitų ID
+User data	Naudotojo duomenys
+Length field	Ilgio laukas
+(as received; its coding is not public)	(kaip gauta; jo kodavimas neviešas)
+Sync bits	Sinchronizacijos bitai
+(as received; the pattern is not public)	(kaip gauta; šablonas neviešas)
+A carrier, then a modulation that is not A2 Manchester (A3 QPSK, ZE, Argos-4?): not decoded, its specification is not public	Nešlys, tada moduliacija, kuri nėra A2 Manchester (A3 QPSK, ZE, Argos-4?): nedekoduojama, jos specifikacija neviešai prieinama
+from the dial	pagal skalę
+unmodulated	nemoduliuotas
+Burst	Impulsas
+no burst heard yet; a PTT sends about once a minute, and only nearby ones are heard on the ground	impulsas dar negirdėtas; PTT siunčia maždaug kas minutę, o žemėje girdimi tik artimi
+Offset	Poslinkis
+no points yet	taškų dar nėra
+no A2 platform decoded yet	dar nedekoduota nė viena A2 platforma
+Last data	Paskutiniai duomenys
+Burst frequencies of	Impulsų dažniai
+a PTT on the ground drifts slowly; one on a moving vehicle or aircraft shows its Doppler	Žemėje esantis PTT lėtai dreifuoja; judančioje transporto priemonėje ar orlaivyje – rodo savo Doplerį
+The receiver is on the uplink. Tune to 465.9875 MHz (or pick Downlink above) during a MetOp pass; the pass planner (Tools > Satellite passes) lists MetOp-B / -C with the Argos downlink.	Imtuvas yra aukštyn kryptimi. Derinkite į 465.9875 MHz (arba pasirinkite Žemyn aukščiau) MetOp praskridimo metu; praskridimų planuoklis (Įrankiai > Palydovų praskridimai) rodo MetOp-B / -C su Argos žemyn kryptimi.
+followed	sekama
+line over noise	linija virš triukšmo
+Bits	Bitai
+HDLC flags	HDLC vėliavėlės
+Coding	Kodavimas
+not settled yet	dar neišspręsta
+with a good FCS	su gera FCS
+Doppler, last 10 minutes (green measured; no MetOp above the horizon, or no TLEs / receiver position for a prediction)	Doplerio, paskutinės 10 minučių (žalia – išmatuota; MetOp nėra virš horizonto arba nėra TLE / imtuvo padėties prognozei)
+Doppler, last 10 minutes: green measured, orange predicted for 	Doplerio, paskutinės 10 minučių: žalia – išmatuota, oranžinė – prognozuota 
+The two curves differ by the radio's own frequency error. When the pass planner tracks the pass it retunes for the Doppler, and the measured curve is what is left.	Dvi kreivės skiriasi radijo paties dažnio paklaida. Kai praskridimų planuoklis seka praskridimą, jis perderina dėl Doplerio, o išmatuota kreivė yra tai, kas lieka.
+good	gera
+Uplink 401.65 MHz	Aukštyn 401.65 MHz
+Downlink 465.9875 MHz	Žemyn 465.9875 MHz
+Automatic: the downlink above 430 MHz, the uplink below (and for a file)	Automatinis: žemyn virš 430 MHz, aukštyn žemiau (ir failui)
+Downlink	Žemyn
+tune to 401.650 MHz (PTT uplink) or 465.9875 MHz (satellite downlink) and start the receiver	derinti į 401.650 MHz (PTT aukštyn) arba 465.9875 MHz (palydovo žemyn) ir paleisti imtuvą
+decoded lately	neseniai dekoduota
+Link	Ryšys
+downlink (satellite)	žemyn (palydovas)
+uplink (PTTs)	aukštyn (PTT)
+start the receiver to see platforms	paleiskite imtuvą, kad pamatytumėte platformas
+a burst of another modulation	kito moduliavimo impulsas
+drift	dreifas
+step per burst	žingsnis kiekvienam impulsui
++-90 degrees instead of +-1.1 rad phase modulation	±90 laipsnių vietoj ±1,1 rad fazės moduliacijos
+pass Doppler	praskridimo Doplerio
+Three made-up platforms in turn (24, 56 and 248 data bits) at their own frequencies. The 24 synchronisation bits are a stand-in: the real pattern is not public.	Trys išgalvotos platformos iš eilės (24, 56 ir 248 duomenų bitai) savo dažniais. 24 sinchronizacijos bitai yra pakaitalas: tikras šablonas neviešas.
+A continuous 400 bit/s Manchester signal with made-up HDLC frames, following the Doppler curve of a pass.	Nuolatinis 400 bit/s Manchester signalas su išgalvotais HDLC kadrais, sekantis praskridimo Doplerio kreivę.
+Tune an inland VHF channel (156.3 - 162.0 MHz). The ATIS follows each transmission.	Derinkite vidaus VHF kanalą (156.3 – 162.0 MHz). ATIS seka kiekvieną perdavimą.
+ATIS (ETSI EN 300 698-1 annex B) is sent by the radio of a ship on the European inland waterways when the operator lets go of the push-to-talk key: 1200 baud, 1300 / 2100 Hz tones in the DSC code. It is not AIS. The number is 9 + the country digits + the call sign (or 9 + the MMSI on radios programmed that way). The voice plays as narrow FM; the check symbol and the second copy of every symbol repair most errors.	ATIS (ETSI EN 300 698-1 priedas B) siunčia laivo radijas Europos vidaus vandens keliuose, kai operatorius atleidžia kalbėjimo mygtuką: 1200 bodų, 1300 / 2100 Hz tonai DSC kode. Tai ne AIS. Numeris – 9 + šalies skaitmenys + šaukinys (arba 9 + MMSI radijams, užprogramuotiems taip). Balsas groja kaip siaura FM; kontrolinis simbolis ir antra kiekvieno simbolio kopija taiso daugumą klaidų.
+Play the channel as narrow FM; decoding is the same either way	Groti kanalą kaip siaurą FM; dekodavimas tas pats bet kuriuo atveju
+ATIS number	ATIS numeris
+Call sign	Šaukinys
+ok, repaired	gerai, pataisyta
+no messages yet	žinučių dar nėra
+Name for the selected number	Pasirinkto numerio pavadinimas
+Save name##atis	Įrašyti pavadinimą##atis
+Kept in your ship name table (shared with the DSC and AIS screens), under the nine digits after the 9	Išsaugoma jūsų laivo pavadinimų lentelėje (bendra su DSC ir AIS ekranais), po devyniais skaitmenimis po 9
+Call sign to ATIS number (ETSI EN 300 698-1 annex C): 9, the country digits (MID), the second letter of the call sign as 01 to 26, the four digits.	Šaukinys į ATIS numerį (ETSI EN 300 698-1 priedas C): 9, šalies skaitmenys (MID), šaukinio antra raidė kaip 01–26, keturi skaitmenys.
+Call sign##atiscs	Šaukinys##atiscs
+MID (country digits)##atismid	MID (šalies skaitmenys)##atismid
+two letters and four digits, for example PC8075	dvi raidės ir keturi skaitmenys, pavyzdžiui PC8075
+ATIS number to call sign	ATIS numeris į šaukinį
+ATIS number##atisnum	ATIS numeris##atisnum
+ten digits	dešimt skaitmenų
+as an MMSI:	kaip MMSI:
+messages	žinutės
+check failed	patikra nepavyko
+other DSC calls	kiti DSC kvietimai
+carrier offset	nešlio poslinkis
+over the floor	virš triukšmo
+Tones	Tonai
+Emergency alerts	Avarijos pranešimai
+area	zona
+issued by	išleido
+Double-click (or press F) for full screen, Esc to leave	Du kartus spustelėkite (arba paspauskite F) viso ekrano, Esc – išeiti
+Enhance video	Pagerinti vaizdą
+Light: less noise, cheap. Full: also repairs combing, cleans colour edges, sharpens. Works live and on recordings.	Lengvas: mažiau triukšmo, pigu. Pilnas: be to, taiso šukavimą, valo spalvų kraštus, paryškina. Veikia tiesiogiai ir su įrašais.
+Picture size: square pixels at 720 or 1080 lines, in the shape the picture has (4:3 or 16:9).	Vaizdo dydis: kvadratiniai pikseliai 720 ar 1080 eilučių, pagal vaizdo formą (4:3 ar 16:9).
+Extra sharpening that fades out as the noise rises and stops above a limit, so noise is not sharpened (Full). 0 = off.	Papildomas paryškinimas, kuris silpnėja didėjant triukšmui ir nustoja virš ribos, kad triukšmas nebūtų paryškintas (Pilnas). 0 = išjungta.
+Adaptive deinterlace##vdeint	Adaptyvus deinterliacingas##vdeint
+Still parts keep the full picture; moving parts get their missing lines interpolated, so no combing.	Nejudančios dalys išlaiko visą vaizdą; judančioms dalims trūkstamos eilutės interpoliuojamos, todėl šukavimo nėra.
+Motion denoise##vmc	Judesio triukšmo mažinimas##vmc
+Less noise on weak signals: earlier pictures are blended in along the motion, so moving edges stay sharp. Off for strong signals.	Mažiau triukšmo silpniems signalams: ankstesni vaizdai sumaišomi išilgai judesio, todėl judančios kraštinės lieka ryškios. Stipriems signalams išjungta.
+captions	subtitrai
+Teletext	Teletekstas
+pages	puslapiai
+3-D comb (still pictures)	3-D šukavimas (nejudantys vaizdai)
+Takes colour from the frame before where the picture is still, so it is cut cleanly. Moving parts keep the normal comb. Off by default.	Ima spalvą iš ankstesnio kadro, kai vaizdas nejuda, todėl ji švariai iškerpama. Judančios dalys lieka įprastu šukavimu. Pagal numatymą išjungta.
+Sound noise gate	Garso triukšmo vartai
+Mutes the FM sound between words, where only noise is left. Off keeps all sound. At weak signals it can also mute speech.	Nutildo FM garsą tarp žodžių, kur lieka tik triukšmas. Išjungta palieka visą garsą. Silpniems signalams gali nutildyti ir kalbą.
+Weak FM sound	Silpnas FM garsas
+Demodulates the FM sound with a phase-locked loop instead of the discriminator, which can keep the sound at weaker signals. Off keeps the classic demodulator.	Demoduliuoja FM garsą fazės užrakinimo kilpa, o ne diskriminatoriumi; tai gali išlaikyti garsą silpnesniuose signaluose. Išjungta palieka klasikinį demoduliatorių.
+Click a broadcast to select it.	Spustelėkite transliaciją, kad ją pasirinktumėte.
+Stream %d	Srautas %d
+Broadcast Code (up to 16 characters)	Transliacijos kodas (iki 16 simbolių)
+Access	Prieiga
+Codec	Kodekas
+Streams	Srautai
+public	viešas
+no broadcast yet	transliacijų dar nėra
+Broadcasts	Transliacijos
+No TV signal on this frequency: still listening...	Šiame dažnyje TV signalo nėra: vis dar klausoma...
+No TV signal found here. Tune to a TV channel (or pick the standard by hand in the mode list).	Čia TV signalo nerasta. Derinkite į TV kanalą (arba pasirinkite standartą rankiniu būdu režimų sąraše).
+Unsure what this is (%s): looking again...	Nesu tikras, kas tai yra (%s): ieškoma iš naujo...
+Unsure: %s. Pick the standard by hand in the mode list.	Neaiškus: %s. Pasirinkite standartą rankiniu būdu režimų sąraše.
+Found %s. The %s receiver is locking...	Rasta %s. %s imtuvas užsirakina...
+Listening for a digital voice signal...	Klausomasi skaitmeninio balso signalo...
+Unsure: 	Neaiškus: 
+. Still listening...	. Vis dar klausoma...
+Found %s (%.0f %% sure): %s	Rasta %s (%.0f %% tikrumas): %s
+Listening to the channel...	Klausomasi kanalo...
+TV (auto)	TV (automatinis)
+Digital voice (auto)	Skaitmeninis balsas (automatinis)
+Try again	Bandyti dar kartą
+heading	kryptis
+%d vehicles	%d transporto priemonės
+Sweep peak	Pikas per švytėjimą
+time (s)	laikas (s)
+peak (dB)	pikas (dB)
+nothing yet	dar nieko nėra
+Could not reach the map server	Nepavyko pasiekti žemėlapio serverio
+Sign in with GitHub first.	Pirma prisijunkite su GitHub.
+The map server did not save it	Žemėlapio serveris neįrašė
+Saved.	Įrašyta.
+GitHub sign-in goes through the OnAir plugin marketplace, which is not set up in this build yet.	Prisijungimas per GitHub vyksta per OnAir papildinių turgų, kuris šioje versijoje dar nesukonfigūruotas.
+Sign-in cancelled.	Prisijungimas nutrauktas.
+The code expired. Press Sign in with GitHub again.	Kodas nebegalioja. Paspauskite Prisijungti su GitHub dar kartą.
+Signed in as	Prisijungta kaip
+The sign-in was refused on GitHub.	Prisijungimas GitHub buvo atmestas.
+Signed in with GitHub as	Prisijungta su GitHub kaip
+Sign out##badges	Atsijungti##badges
+Signs OnAir out of GitHub for the map badges and the plugin marketplace (one sign-in serves both).	Atjungia OnAir nuo GitHub ženkliukams žemėlapyje ir papildinių turgui (vienas prisijungimas tinka abiem).
+Asking GitHub for a code...	Prašoma GitHub kodo...
+Open GitHub, sign in there and enter this code:	Atidarykite GitHub, prisijunkite ten ir įveskite šį kodą:
+Open GitHub##badges	Atidaryti GitHub##badges
+Copy code##badges	Kopijuoti kodą##badges
+Cancel##badgesignin	Atšaukti##badgesignin
+Sign in with GitHub to earn badges for what you share to the live map, and to show them on a public profile if you want. OnAir shows a code that you enter on github.com; OnAir never sees your password and keeps no GitHub token. The same sign-in is used by the plugin marketplace.	Prisijunkite su GitHub, kad gautumėte ženkliukų už tai, ką bendrinate gyvajame žemėlapyje, ir rodytumėte juos viešame profilyje, jei norite. OnAir rodo kodą, kurį įvedate github.com; OnAir niekada nemato jūsų slaptažodžio ir nesaugo GitHub prieigos rakto. Tas pats prisijungimas naudojamas papildinių turgaus.
+Sign in with GitHub##badges	Prisijungti su GitHub##badges
+Badge earned	Ženkliukas gautas
+View##badgetoast	Rodyti##badgetoast
+Badges...##mapbadges	Ženkliukai...##mapbadges
+Sign in with GitHub and earn badges for what you share to the live map; your profile and the leaderboard are on map.on-air.dev.	Prisijunkite su GitHub ir gaukite ženkliukų už tai, ką bendrinate gyvajame žemėlapyje; jūsų profilis ir lyderių lentelė yra map.on-air.dev.
+Badges	Ženkliukai
+Earn badges	Gauti ženkliukus
+Your map posts carry your OnAir sign-in, and the map counts what you share for stats and badges. Off: posts are anonymous as before.	Jūsų žemėlapio įrašai nešiojasi jūsų OnAir prisijungimą, o žemėlapis skaičiuoja, ką bendrinate, statistikai ir ženkliukams. Išjungta: įrašai, kaip ir anksčiau, anoniminiai.
+Public profile and leaderboard	Viešas profilis ir lyderių lentelė
+Shows your badges and stats at map.on-air.dev/u/<your GitHub login>, lists you on the leaderboard and puts your top badge next to your map name. Off: only you can see them.	Rodo jūsų ženkliukus ir statistiką adresu map.on-air.dev/u/<jūsų GitHub prisijungimas>, įtraukia jus į lyderių lentelę ir šalia jūsų žemėlapio vardo rodo pagrindinį ženkliuką. Išjungta: tik jūs galite jį matyti.
+Use my area for range badges	Naudoti mano zoną nuotolio ženkliukams
+Sends the 6-character locator square of your receiver position (about 5 x 2.5 km) with each post, so the map can measure how far you hear. The map uses it for that post and does not store it. Off: no range badges.	Su kiekvienu įrašu siunčia jūsų imtuvo padėties 6 simbolių lokatoriaus kvadratą (apie 5 x 2,5 km), kad žemėlapis galėtų išmatuoti, kiek toli girdite. Žemėlapis tai naudoja tik tam įrašui ir nesaugo. Išjungta: nuotolio ženkliukų nebus.
+Set your receiver position first (ADS-B map > receiver location).	Pirma nustatykite imtuvo padėtį (ADS-B žemėlapis > imtuvo vieta).
+Link my map name to this account	Susieti mano žemėlapio vardą su šia paskyra
+Then only stations signed in with your GitHub account can use the name, and your badge can show next to it.	Tada vardą gali naudoti tik stotys, prisijungusios su jūsų GitHub paskyra, ir šalia jo gali būti rodomas jūsų ženkliukas.
+Linked map name:	Susietas žemėlapio vardas:
+Sharing to the map is off.	Bendrinimas su žemėlapiu išjungtas.

@@ -1391,3 +1391,403 @@ Altitude to
 Squawk##adsbsq
 Category##adsbcat
 Emitter category: A light to heavy and rotorcraft, B gliders, balloons, drones, C surface vehicles. One letter takes every category of it.
+Ground and airborne
+Ground only
+Airborne only
+Military address blocks only
+US AE0000-AFFFFF and UK 43C000-43CFFF. Other countries' military aircraft are not in a known block.
+Mode S only
+Aircraft heard only as radar replies: no position, so they are not on the map.
+Clear all##adsbflt
+%zu of %zu shown
+Show all##adsbflt
+Mode S
+First heard ever today (ADS-B, History)
+Listen on airband
+No airport with airband frequencies near this aircraft.
+Switches this receiver to Airband, tuned to the nearest airport. The channel is a best guess from the aircraft's height and position.
+roll
+TAS
+track rate
+QNH
+humidity
+autopilot modes
+integrity
+ACAS
+UAT In
+RA active
+IDENT
+ATC services
+length/width code
+trust
+much louder than aircraft at that range
+much weaker than aircraft at that range
+claimed position is beyond the radio horizon
+position jumps
+claimed speed does not match the positions
+registration callsign does not match the address
+same callsign on another address far away
+Checks what this aircraft claims against what the receiver can measure. A low score is a hint, not proof: a shaded antenna, ducting or a faulty transponder look similar.
+advisory
+threat to 
+requested
+acknowledged
+refused
+cancelled
+All heights
+By height (overlaid)
+Position hidden in Streamer mode
+Radar
+Range stats
+Atmosphere
+Overhead
+Replay
+Records board (personal best distances)##recb
+Set the receiver position (Tuner, Locate): records are distances from it.
+No records yet: they fill as the modes hear positions.
+Who
+When
+Reset all records##recb
+Forget every record?
+Reset##recbyes
+Cancel##recbno
+receiver position
+Set
+position set
+position set from the locator
+not a position: try 54.687, 25.280 or a locator such as KO24
+Optional, for distance and bearing. ADS-L positions are complete without it (FLARM needs it, or takes the position of the first ADS-L aircraft).
+Climb
+An aircraft that was flying and now stands still on the ground more than 3 km from any airfield in the airport table: a possible out-landing (a retrieve, or a crew that may need help). Each landing is listed once.
+Receive only. Positions are what the aircraft broadcast. Packets from a random privacy address are shown here but never shared to the public map.
+Out-landings
+Alt
+no aircraft heard yet
+payloads
+reserved key
+FLARM beside it
+farthest
+simulated aircraft around the receiver position, four made-up devices on every channel
+Every aircraft with a position as a point, for Google Earth (KML) or a GPS app (GPX)
+Positions KML...
+Positions GPX...
+Log-ons
+Signal units
+Save each transmission
+Every squelch opening of every channel becomes a short WAV named with the channel, the frequency and the UTC time. How many are kept, and for how many days, is set in the list below.
+Auto##airauto
+Open every carrier that keys up on the airband raster by itself: no list and no airport needed. 121.500 (guard) is always open and has priority. What it hears is remembered.
+Blacklist
+Carriers listed here are never opened by Auto. Block one from the seen carriers below, or type its frequency.
+Add##airblack
+not a channel: 118.000 - 136.990 on the 25 or 8.33 kHz raster, or 225.000 - 399.975 (military UHF) on the 25 kHz raster
+Remove##airblack
+Hop across the band##airhop
+When the radio cannot take the whole band (or your whole channel list) at once: it moves between captures by itself, stays where something is said, and comes back to busy ones more often. Channels marked P are visited at least every fourth move. A list that fits in one capture never hops.
+Hold##airhold
+Military UHF##airmil
+Scanning: moves to busy channels by itself — turn off Hop across the band to stay on one frequency
+Now at %.3f MHz, moved there: %s
+busy
+next
+Window %d of %d, next %.3f MHz
+Auto, on air: %s
+Auto, watching: %s
+Auto: waiting for a carrier to key up.
+Scanning the band in %d captures, now %d.
+Stop##lis
+Listen##lis
+30 s##rpl
+last 30 s of 
+Saved: play it in Recordings.
+Replay: the last 30 s of transmissions on this channel (the gaps left out), saved as a clip in Recordings.
+Only active##airact
+Add all##seenall
+Listen##seen
+Hear it now without adding it to the list.
+Add##seen
+Block##seen
+Auto never opens this carrier by itself. Undo it in Blacklist.
+Recordings
+Loaded %s, the nearest airport (%.0f km): %zu channels.
+Listening to %s %s, %.3f MHz (best guess from the aircraft's height and position).
+Listening to %s: all its channels.
+Airports##airportsec
+Near me##aptnear
+Load channels##aptload
+Add to list##aptadd
+Save as memory set##aptmem
+Downloading ...##aptweb
+Refresh from the web##aptweb
+Import CSV ...##aptimp
+Back to built-in##aptback
+Filter (on)
+Show only some stations: Class A, Class B, base stations, aids to navigation, groups of ship types, and countries
+Station class
+Ship type (ships without a type heard yet are "Not received")
+Country (flag state of the MMSI); none ticked shows all
+no station heard yet
+Moving only (0.5 kn or more)
+Show everything
+Alerts go to Automations as ais.cpa and ais.geofence (notification, sound, webhook, recording ...). Both are off until you turn them on.
+Close-approach alerts (CPA)
+Set the receiver position first (Settings): the closest approach is measured to it.
+closer than (nm)
+within (minutes)
+Geofences
+One per line:  name;lat,lon,radius_nm   or   name;poly;lat,lon lat,lon lat,lon ...
+Alerts use the station filter (the Filter button above the table): only the stations it shows raise them.
+Spoof, clone and dark-ship checks
+Flags positions no ship could reach, one MMSI in two places, aids that moved, wrong station class, impossible speeds, renamed ships, and ships that went silent inside the sea this receiver covers. Automatic; alerts go to Automations as ais.anomaly.
+dark ship: silent for (minutes)
+jump: speed limit (kn)
+same ship again after (minutes)
+my own ship is moving
+speed (kn)
+course (deg)
+Anomalies
+ships tracked
+bearing sectors known
+farthest range
+Set the receiver position (Settings) to turn on the dark-ship check.
+Learning what this receiver hears in each direction (the dark-ship check starts by itself).
+UTC
+Ship
+Recent alerts
+UN/LOCODE: two letters for the country and three for the place, as many crews type it.
+other spellings, comma separated
+Port is here (receiver position)##aposr
+The port's position gives the distance and an ETA from each vessel's speed. Without it only the declared ETA is shown.
+Type a port to see the vessels that give it as their destination.
+%zu vessels heading for %s
+ETA (declared)
+ETA (speed)
+Draught
+Destination as sent
+Channels in the capture: %s%s%s%s
+AIS 1 + 2 (162.000)
+all four (159.400)
+One capture of %.1f Msps or more holds AIS 1, AIS 2 and the long-range channels 75 and 76 (message 27)
+Hop: AIS 1 + 2 for 1 min, 75 + 76 for 3 min 20 s
+For a radio that cannot hold all four channels: message 27 comes every 3 minutes, so a dwell a little longer than that hears every class A ship in range once
+Satellite mode (Doppler +-4.5 kHz, collisions)
+For IQ received by a satellite in low earth orbit: wider channel filters, Doppler tracking, and decoding of bursts that land on top of each other (more CPU)
+Vessels ever heard: %zu   today: %u, of them new: %u   farthest today: %.0f km
+Farthest ever: class A %.0f km (%s), class B %.0f km (%s), others %.0f km (%s)
+Set the receiver position for distances (Tuner, Locate).
+Days CSV...##aisseen
+No days yet: the log fills while the receiver runs.
+unique vessels per day (30 days)
+vessels per hour today (local, 0-23)
+Find MMSI, name or type
+%zu vessels
+First heard
+Days
+unknown country
+start the receiver
+no stations heard yet
+click a station
+MMSI type
+fix device
+fix accuracy
+high, 10 m or better
+low, over 10 m
+in use
+not in use
+on the map
+Content
+nothing interpreted yet
+click a row
+Name or MMSI boxes on the map. Zoomed in: from zoom 10 on. Off: only the selected vessel and the one under the pointer. All: every vessel. Click to change.
+Every vessel with a position as a point and every track as a line, for Google Earth (KML) or a GPS app (GPX)
+Tracks KML...
+Tracks GPX...
+Flag
+Send to chart app (UDP)
+Sends every AIS sentence as NMEA 0183 (!AIVDM) over UDP, for chart programs. Most use 127.0.0.1 and the port they listen on (for example 10110 or 2947).
+NMEA
+Arrivals
+start the receiver to see vessels
+%u stations
+signal, no good message
+%llu good, %llu failed the CRC
+%llu detected
+%.1f dB in 48 kHz, carrier error %+.0f Hz
+Doppler %+.0f Hz (%+.1f Hz/s); %llu recovered, %llu after cancelling
+%u ships sent message 27
+%u in the table
+ALE channels##alechans
+The scan visits the enabled channels from the top down. Frequencies are the upper sideband dial, in kHz.
+kHz
+Label
+Order
+Add##alech
+Not an ALE channel: 1500 to 30000 kHz.
+Reset to defaults##alech
+ALE channel
+Channels...##alechans
+Add, remove, reorder and enable the channels the scan visits. Reset to defaults restores the built-in list.
+Every call and sounding heard is a measurement of the path from that station on that frequency at that time of day. The best channel to reach each station now is worked out from those, from what was heard in the last half hour, and from the HF propagation monitor.
+Nothing measured yet: leave ALE running on a few channels (soundings come every half hour or so).
+Best now (MHz)
+All channels of
+Bars: mean level at each UTC hour (-5 to 25 dB); the outlined hour is now.
+Save TCX##anttcx
+no sensor data yet
+What Argos sends
+other (not A2)
+Platform ID
+as a 20 bit ID
+User data
+Length field
+(as received; its coding is not public)
+Sync bits
+(as received; the pattern is not public)
+A carrier, then a modulation that is not A2 Manchester (A3 QPSK, ZE, Argos-4?): not decoded, its specification is not public
+from the dial
+unmodulated
+Burst
+no burst heard yet; a PTT sends about once a minute, and only nearby ones are heard on the ground
+Offset
+no points yet
+no A2 platform decoded yet
+Last data
+Burst frequencies of
+a PTT on the ground drifts slowly; one on a moving vehicle or aircraft shows its Doppler
+The receiver is on the uplink. Tune to 465.9875 MHz (or pick Downlink above) during a MetOp pass; the pass planner (Tools > Satellite passes) lists MetOp-B / -C with the Argos downlink.
+followed
+line over noise
+Bits
+HDLC flags
+Coding
+not settled yet
+with a good FCS
+Doppler, last 10 minutes (green measured; no MetOp above the horizon, or no TLEs / receiver position for a prediction)
+Doppler, last 10 minutes: green measured, orange predicted for 
+The two curves differ by the radio's own frequency error. When the pass planner tracks the pass it retunes for the Doppler, and the measured curve is what is left.
+good
+Uplink 401.65 MHz
+Downlink 465.9875 MHz
+Automatic: the downlink above 430 MHz, the uplink below (and for a file)
+Downlink
+tune to 401.650 MHz (PTT uplink) or 465.9875 MHz (satellite downlink) and start the receiver
+decoded lately
+Link
+downlink (satellite)
+uplink (PTTs)
+start the receiver to see platforms
+a burst of another modulation
+drift
+step per burst
++-90 degrees instead of +-1.1 rad phase modulation
+pass Doppler
+Three made-up platforms in turn (24, 56 and 248 data bits) at their own frequencies. The 24 synchronisation bits are a stand-in: the real pattern is not public.
+A continuous 400 bit/s Manchester signal with made-up HDLC frames, following the Doppler curve of a pass.
+Tune an inland VHF channel (156.3 - 162.0 MHz). The ATIS follows each transmission.
+ATIS (ETSI EN 300 698-1 annex B) is sent by the radio of a ship on the European inland waterways when the operator lets go of the push-to-talk key: 1200 baud, 1300 / 2100 Hz tones in the DSC code. It is not AIS. The number is 9 + the country digits + the call sign (or 9 + the MMSI on radios programmed that way). The voice plays as narrow FM; the check symbol and the second copy of every symbol repair most errors.
+Play the channel as narrow FM; decoding is the same either way
+ATIS number
+Call sign
+ok, repaired
+no messages yet
+Name for the selected number
+Save name##atis
+Kept in your ship name table (shared with the DSC and AIS screens), under the nine digits after the 9
+Call sign to ATIS number (ETSI EN 300 698-1 annex C): 9, the country digits (MID), the second letter of the call sign as 01 to 26, the four digits.
+Call sign##atiscs
+MID (country digits)##atismid
+two letters and four digits, for example PC8075
+ATIS number to call sign
+ATIS number##atisnum
+ten digits
+as an MMSI:
+messages
+check failed
+other DSC calls
+carrier offset
+over the floor
+Tones
+Emergency alerts
+area
+issued by
+Double-click (or press F) for full screen, Esc to leave
+Enhance video
+Light: less noise, cheap. Full: also repairs combing, cleans colour edges, sharpens. Works live and on recordings.
+Picture size: square pixels at 720 or 1080 lines, in the shape the picture has (4:3 or 16:9).
+Extra sharpening that fades out as the noise rises and stops above a limit, so noise is not sharpened (Full). 0 = off.
+Adaptive deinterlace##vdeint
+Still parts keep the full picture; moving parts get their missing lines interpolated, so no combing.
+Motion denoise##vmc
+Less noise on weak signals: earlier pictures are blended in along the motion, so moving edges stay sharp. Off for strong signals.
+captions
+Teletext
+pages
+3-D comb (still pictures)
+Takes colour from the frame before where the picture is still, so it is cut cleanly. Moving parts keep the normal comb. Off by default.
+Sound noise gate
+Mutes the FM sound between words, where only noise is left. Off keeps all sound. At weak signals it can also mute speech.
+Weak FM sound
+Demodulates the FM sound with a phase-locked loop instead of the discriminator, which can keep the sound at weaker signals. Off keeps the classic demodulator.
+Click a broadcast to select it.
+Stream %d
+Broadcast Code (up to 16 characters)
+Access
+Codec
+Streams
+public
+no broadcast yet
+Broadcasts
+No TV signal on this frequency: still listening...
+No TV signal found here. Tune to a TV channel (or pick the standard by hand in the mode list).
+Unsure what this is (%s): looking again...
+Unsure: %s. Pick the standard by hand in the mode list.
+Found %s. The %s receiver is locking...
+Listening for a digital voice signal...
+Unsure: 
+. Still listening...
+Found %s (%.0f %% sure): %s
+Listening to the channel...
+TV (auto)
+Digital voice (auto)
+Try again
+heading
+%d vehicles
+Sweep peak
+time (s)
+peak (dB)
+nothing yet
+Could not reach the map server
+Sign in with GitHub first.
+The map server did not save it
+Saved.
+GitHub sign-in goes through the OnAir plugin marketplace, which is not set up in this build yet.
+Sign-in cancelled.
+The code expired. Press Sign in with GitHub again.
+Signed in as
+The sign-in was refused on GitHub.
+Signed in with GitHub as
+Sign out##badges
+Signs OnAir out of GitHub for the map badges and the plugin marketplace (one sign-in serves both).
+Asking GitHub for a code...
+Open GitHub, sign in there and enter this code:
+Open GitHub##badges
+Copy code##badges
+Cancel##badgesignin
+Sign in with GitHub to earn badges for what you share to the live map, and to show them on a public profile if you want. OnAir shows a code that you enter on github.com; OnAir never sees your password and keeps no GitHub token. The same sign-in is used by the plugin marketplace.
+Sign in with GitHub##badges
+Badge earned
+View##badgetoast
+Badges...##mapbadges
+Sign in with GitHub and earn badges for what you share to the live map; your profile and the leaderboard are on map.on-air.dev.
+Badges
+Earn badges
+Your map posts carry your OnAir sign-in, and the map counts what you share for stats and badges. Off: posts are anonymous as before.
+Public profile and leaderboard
+Shows your badges and stats at map.on-air.dev/u/<your GitHub login>, lists you on the leaderboard and puts your top badge next to your map name. Off: only you can see them.
+Use my area for range badges
+Sends the 6-character locator square of your receiver position (about 5 x 2.5 km) with each post, so the map can measure how far you hear. The map uses it for that post and does not store it. Off: no range badges.
+Set your receiver position first (ADS-B map > receiver location).
+Link my map name to this account
+Then only stations signed in with your GitHub account can use the name, and your badge can show next to it.
+Linked map name:
+Sharing to the map is off.
