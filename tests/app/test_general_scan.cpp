@@ -108,6 +108,13 @@ int main() {
         CHECK(t.lockout(now) && same(t.target().mhz, 145.025));
         for (double f : run(t, now, 12)) CHECK(!same(f, 145.000));
     }
+    {   // a hand move of the dial stops the scan: more than half a 25 kHz step away; a half step or the same value does not
+        CHECK(!movedByHand(145.000, 145.000, 25));
+        CHECK(!movedByHand(145.000, 145.0125, 25));          // exactly half a step
+        CHECK(movedByHand(145.000, 145.0375, 25));           // 1.5 steps
+        CHECK(movedByHand(145.000, 144.9625, 25));           // 1.5 steps down
+        CHECK(!movedByHand(145.000, 145.0075, 25));          // 0.3 step
+    }
     {   // the same demodulator or the other scanner
         std::vector<Mem> all = {M(100), M(101)}; all[1].mode = "am";
         CHECK(needsOtherMode(all, "nfm") && sameMode(all, "nfm").size() == 1);
