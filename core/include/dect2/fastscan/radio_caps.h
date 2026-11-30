@@ -38,6 +38,9 @@ SweepCaps sweepCapsForBoard(const std::string& board, double maxRateHz);
 inline uint32_t discardSamplesFor(const SweepCaps& c, double rateHz) {
     return c.discardSamples ? c.discardSamples : (uint32_t)(c.settleSec * rateHz + 0.5);
 }
+// SDRplay scan mode (source_sdrplay.cpp): a retune on a radio opened for scanning changes the frequency only. The gain
+// is set when the radio opens, so a hop sends just the frequency update. False: the hop must also send the gain.
+inline bool sdrplayHopUpdatesGain(bool liveRetune, bool scanMode) { return !(liveRetune && scanMode); }
 // Full-range time estimate for one pass over spanHz from the caps: hops x (latency + one dwell), in seconds.
 double estimateFullRangeSec(const SweepCaps& c, double spanHz, double dwellSec);
 

@@ -34,13 +34,19 @@ static void testCaps() {
     printf("  full 1 GHz pass at 1 ms dwell: RTL-SDR %.2f s  Airspy %.2f s  SDRplay %.2f s  HackRF %.3f s  bladeRF %.3f s  Lime %.3f s  USRP %.3f s\n", rtl, air,
            estimateFullRangeSec(sweepCapsById("sdrplay"), span, dw), hk, estimateFullRangeSec(sweepCapsById("bladerf"), span, dw), lime,
            estimateFullRangeSec(sweepCapsById("usrp"), span, dw));
-    // SDRplay scan mode: 8 MHz zero IF, a short settle, 7 MHz kept per hop, no DC mask
-    const SweepCaps& sp = sweepCapsById("sdrplay");
-    CHECK(sp.maxRateHz == 8e6 && sp.maxIfBwHz == 8e6 && sp.settleSec <= 0.006 && sp.usableFrac * sp.maxRateHz >= 6.5e6 && discardSamplesFor(sp, sp.maxRateHz) == 48000);
     // the profile carries the caps
     const RadioProfile p = profileForBoard("lime", 0);
     CHECK(p.id == "lime" && p.edgeOverlapFrac > 0 && p.minHz == sweepCapsById("lime").minHz);
     CHECK(radioProfile("hackrf").nativeSweep && radioProfile("rtlsdr").edgeOverlapFrac == 0);
+}
+
+static void SdrplayScanMode() {
+    // SDRplay scan mode: 8 MHz zero IF, a short settle, 7 MHz kept per hop, no DC mask
+    const SweepCaps& sp = sweepCapsById("sdrplay");
+    CHECK(sp.maxRateHz == 8e6 && sp.maxIfBwHz == 8e6 && sp.settleSec <= 0.006 && sp.usableFrac * sp.maxRateHz >= 6.5e6 && discardSamplesFor(sp, sp.maxRateHz) == 48000);
+    // a hop on a scanning radio sends the frequency only; a normal retune, and the first open, also send the gain
+    CHECK(!sdrplayHopUpdatesGain(true, true));
+    CHECK(sdrplayHopUpdatesGain(true, false) && sdrplayHopUpdatesGain(false, true) && sdrplayHopUpdatesGain(false, false));
 }
 
 static void testPlanOverlap() {
@@ -146,6 +152,7 @@ static void testSweepBlocks() {
 
 int main() {
     testCaps();
+    SdrplayScanMode();
     testPlanOverlap();
     testRevisit();
     testSweepBlocks();

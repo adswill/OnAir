@@ -8,6 +8,7 @@
 #include "dect2/common/diag.h"
 #define DECT2_SDRPLAY_CALL DECT2_CALL
 #include "sdrplay_api_min.h"
+#include "dect2/fastscan/radio_caps.h"
 #include <chrono>
 #include <condition_variable>
 #include <memory>
@@ -449,9 +450,12 @@ protected:
         const double f = std::max(0.0, s.centerHz);
         if (f < fMin || f > 2e9) addNote(err, std::string(dev_.hwVer == sp::kRsp1 ? "the SDRplay RSP1 is" : "SDRplay RSPs are") + " specified for " + (dev_.hwVer == sp::kRsp1 ? "10 kHz" : "1 kHz") + " to 2 GHz; the driver may not reach " + std::to_string((long long)std::llround(f / 1e3)) + " kHz or the signal may be weak or absent");
         if (std::fabs(f - ch.tunerParams.rfFreq.rfHz) > 0.5) { ch.tunerParams.rfFreq.rfHz = f; why |= sp::Update_Tuner_Frf; }
-        int lna = 0, gr = 40;
-        sdrplayGain(dev_.hwVer, f, s.gainDb, lna, gr, port_ == 2, radioOption(s, "gainsplit", "sensitivity") == "linearity");
-        sdrplayStageOverride(dev_.hwVer, f, s, lna, gr, port_ == 2);
+        // scan mode hops send only the frequency: the gain stays what the radio opened with (a different LNA state per band would be a second update)
+        int lna = ch.tunerParams.gain.LNAstate, gr = ch.tunerParams.gain.gRdB;
+        if (fastscan::sdrplayHopUpdatesGain(live, scan_)) {
+            sdrplayGain(dev_.hwVer, f, s.gainDb, lna, gr, port_ == 2, radioOption(s, "gainsplit", "sensitivity") == "linearity");
+            sdrplayStageOverride(dev_.hwVer, f, s, lna, gr, port_ == 2);
+        }
         if (lna != ch.tunerParams.gain.LNAstate || gr != ch.tunerParams.gain.gRdB) {
             ch.tunerParams.gain.LNAstate = (unsigned char)lna;
             ch.tunerParams.gain.gRdB = gr;
