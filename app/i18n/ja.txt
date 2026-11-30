@@ -6517,7 +6517,6 @@ Automatic (needs a start-of-message pattern)	自動 (メッセージ開始パタ
 1200 bit/s uncoded	1200 bit/s 非符号化
 Baud (0 = automatic)	ボー (0 = 自動)
 Shift Hz (0 = automatic)	シフト Hz (0 = 自動)
-Look %.0f°, beamwidth %.0f°, noise gain %.1f dB	見通し %.0f°、ビーム幅 %.0f°、ノイズゲイン %.1f dB
 Encrypted traffic stays as bytes; nothing is decrypted.	暗号化された通信はバイト列のまま残ります。復号は行いません。
 Plain-text channels are shown; encrypted streams only by speed and bit count. Nothing is decrypted.	平文のチャンネルは表示します。暗号化されたストリームは速度とビット数のみ表示します。復号は行いません。
 Frame structure only: the bit mapping and codes of Link 11 are not public.	フレーム構造のみ。Link 11 のビット配置と符号は公開されていません。
