@@ -4493,3 +4493,6 @@ Add your own decoders as plug-ins (a native library plus a manifest). Plug-ins a
 Scripts and rules	Scripts y reglas
 Run a program or script when something is decoded, with the decoded fields in its arguments. Off until you tick Allow running programs in Automations.	Ejecuta un programa o script cuando se decodifica algo, con los campos decodificados en sus argumentos. Desactivado hasta que marques Permitir ejecutar programas en Automatizaciones.
 Settings profiles	Perfiles de ajustes
+The speed in the rig's own menu must match (Icom: CI-V baud rate). Data bits 	La velocidad del menú del equipo debe coincidir (Icom: velocidad CI-V). Bits de datos 
+stop bits 	bits de parada 
+ are set from the model.	 los fija el modelo.
