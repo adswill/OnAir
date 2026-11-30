@@ -6706,3 +6706,153 @@ Station info	Stationsinfo
 Type a message and press Enter	Nachricht tippen und Enter drücken
 Packets in %llu, out %llu, lost %llu	Pakete ein %llu, aus %llu, verloren %llu
 Directory servers	Verzeichnisserver
+UDP port (audio; control is the next one)	UDP-Port (Audio; die Steuerung ist der nächste)
+Host a conference (everyone who connects hears everyone)	Konferenz hosten (jeder, der sich verbindet, hört alle)
+Stations at most	Stationen höchstens
+Use the conference's own callsign (*NAME*), registered for it at echolink.org.	Das Rufzeichen der Konferenz (*NAME*) verwenden, bei echolink.org für sie registriert.
+Proxy (relay)	Proxy (Relais)
+For a computer whose UDP ports cannot be reached: everything goes through one TCP connection to an EchoLink proxy.	Für einen Rechner, dessen UDP-Ports nicht erreichbar sind: alles läuft über eine TCP-Verbindung zu einem EchoLink-Proxy.
+Proxy host	Proxy-Host
+empty = no proxy	leer = kein Proxy
+Proxy port	Proxy-Port
+empty = public proxy	leer = öffentlicher Proxy
+Proxy password	Proxy-Passwort
+Takes effect at the next log-in (Log out, then Log in).	Wirkt beim nächsten Anmelden (abmelden, dann anmelden).
+VOX threshold (dBFS)	VOX-Schwelle (dBFS)
+VOX hold (ms)	VOX-Haltezeit (ms)
+Find sound devices	Tongeräte suchen
+Speakers	Lautsprecher
+IP address	IP-Adresse
+Connect to this address	Mit dieser Adresse verbinden
+Not an IPv4 address, or already connected.	Keine IPv4-Adresse oder bereits verbunden.
+Link to RF channel	Verbindung zum Funkkanal
+Linking EchoLink to a radio	EchoLink mit einem Funkgerät verbinden
+I understand, turn the link on	Ich verstehe, Verbindung einschalten
+Radio audio in (its speaker)	Funkgerät-Audioeingang (sein Lautsprecher)
+Radio audio out (its microphone)	Funkgerät-Audioausgang (sein Mikrofon)
+Squelch (dBFS)	Rauschsperre (dBFS)
+The radio's own VOX	Das eigene VOX des Funkgeräts
+Hamlib (CAT, RTS or DTR)	Hamlib (CAT, RTS oder DTR)
+Keying	Tastung
+Hamlib model	Hamlib-Modell
+Port or host:port	Port oder Host:Port
+CAT command	CAT-Befehl
+RTS line	RTS-Leitung
+DTR line	DTR-Leitung
+PTT by	PTT über
+Tail (ms)	Nachlauf (ms)
+Transmit time-out (s, 0 = none)	Sende-Timeout (s, 0 = keins)
+EchoLink	EchoLink
+Log in and list stations	Anmelden und Stationen auflisten
+Log out	Abmelden
+working...	arbeitet...
+Connection	Verbindung
+RF link	Funkverbindung
+Proxy:	Proxy:
+UDP ports 5198 and 5199 must reach this computer (forward them on the router) for stations to hear you, or use a proxy (Advanced).	Die UDP-Ports 5198 und 5199 müssen diesen Computer erreichen (am Router weiterleiten), damit dich Stationen hören, oder einen Proxy nutzen (Erweitert).
+connecting...	verbinde...
+Payload (hex)	Nutzlast (hex)
+Observation only: this radio never transmits WiFi, never deauthenticates and never captures passwords.	Nur Beobachtung: dieses Funkgerät sendet nie WLAN, hebt nie Authentifizierungen auf und erfasst nie Passwörter.
+networks	Netze
+clients	Clients
+Clients	Clients
+Asked for	Angefragt
+no networks yet	noch keine Netze
+Show the strongest five	Die fünf stärksten anzeigen
+Networks per channel (bar) and the strongest signal seen on it (dBm). Few networks on a channel = a good one to use; channels 1, 6 and 11 do not overlap.	Netze pro Kanal (Balken) und das stärkste dort gesehene Signal (dBm). Wenige Netze auf einem Kanal = ein guter Kanal; die Kanäle 1, 6 und 11 überlappen nicht.
+Data (hex)	Daten (hex)
+Frame (hex)	Rahmen (hex)
+Every parameter of the selected radio. Changes apply with Listen (or Apply while listening).	Jeder Parameter des gewählten Funkgeräts. Änderungen wirken mit Hören (oder Übernehmen während des Hörens).
+Baud (serial)	Baud (seriell)
+Channel (0-125)	Kanal (0-125)
+Data rate	Datenrate
+Auto acknowledge	Automatische Bestätigung
+Retry delay (x250 us, 0-15)	Wiederholverzögerung (x250 µs, 0-15)
+Retries (0-15)	Wiederholungen (0-15)
+Payload length (0 = dynamic, 1-32)	Nutzlänge (0 = dynamisch, 1-32)
+Power	Leistung
+Promiscuous (find unknown addresses)	Promiskuitiv (unbekannte Adressen finden)
+The chip is set to a 2-byte address with no CRC and the raw bytes are searched for frames by OnAir. Sees much less than the SDR mode: only frames the chip's matcher lets through.	Der Chip ist auf eine 2-Byte-Adresse ohne CRC eingestellt, und OnAir sucht die Rohbytes nach Rahmen ab. Er sieht viel weniger als der SDR-Modus: nur Rahmen, die der Abgleich des Chips durchlässt.
+Channel (0 = hop)	Kanal (0 = springen)
+Hop time (ms)	Sprungzeit (ms)
+Channels (bit mask 37/38/39)	Kanäle (Bitmaske 37/38/39)
+Power (0-7)	Leistung (0-7)
+Channel (11-26)	Kanal (11-26)
+WiFi is receive only: this radio never transmits WiFi.	WLAN ist nur Empfang: dieses Funkgerät sendet nie WLAN.
+The firmware does not transmit 802.15.4 yet.	Die Firmware sendet 802.15.4 noch nicht.
+Arm	Scharf schalten
+Text instead of hex	Text statt Hex
+No acknowledge	Keine Bestätigung
+Send	Senden
+The payload is not valid hex.	Die Nutzlast ist kein gültiges Hex.
+sent	gesendet
+nRF24 / ESP32 radio	nRF24-/ESP32-Funkgerät
+An ESP32 board on USB (with an nRF24L01+ module for 2.4 GHz packets) as a receiver: nRF24 packets, Bluetooth LE advertising and WiFi networks. Firmware: firmware/esp32. Not yet tried on a real board.	Ein ESP32-Board am USB (mit einem nRF24L01+-Modul für 2,4-GHz-Pakete) als Empfänger: nRF24-Pakete, Bluetooth-LE-Werbung und WLAN-Netze. Firmware: firmware/esp32. Noch nicht auf einem echten Board getestet.
+Rescan	Neu suchen
+No USB serial port found. Plug the ESP32 in (a USB-serial driver may be needed).	Kein serieller USB-Port gefunden. Schließe den ESP32 an (ein USB-Seriell-Treiber kann nötig sein).
+No nRF24 module found on the SPI bus (check the wiring and the 3.3 V supply).	Kein nRF24-Modul am SPI-Bus gefunden (Verkabelung und 3,3-V-Versorgung prüfen).
+Auto, hopping	Automatisch, springend
+An ESP32 that is not joined to an access point sends ESP-NOW on channel 1 unless its program sets another; one joined to a network uses the network's channel. Auto steps through the channels.	Ein ESP32 ohne Zugangspunkt sendet ESP-NOW auf Kanal 1, sofern sein Programm keinen anderen einstellt; einer, der einem Netz beigetreten ist, nutzt dessen Kanal. Automatisch schaltet die Kanäle nacheinander durch.
+Dwell	Verweilzeit
+Channel 14	Kanal 14
+Japan only, 2484 MHz	Nur Japan, 2484 MHz
+List frames with a bad FCS	Rahmen mit falscher FCS auflisten
+ESP-NOW frames whose checksum failed are listed in Messages, marked; they never count as a device	ESP-NOW-Rahmen mit fehlerhafter Prüfsumme werden in den Nachrichten markiert aufgelistet; sie zählen nie als Gerät
+Forget every device and message heard so far	Alle bisher gehörten Geräte und Nachrichten vergessen
+start the receiver to see the ESP-NOW devices around you	Empfänger starten, um die ESP-NOW-Geräte in deiner Nähe zu sehen
+no ESP-NOW devices yet	noch keine ESP-NOW-Geräte
+Put in front of every line you send ("Name: text"), as a Flipper puts its own name	Vor jede gesendete Zeile setzen ("Name: Text"), wie ein Flipper seinen eigenen Namen setzt
+Encryption	Verschlüsselung
+the Flippers' password	das Passwort der Flipper
+key set	Schlüssel gesetzt
+needs 64 hex digits	braucht 64 Hex-Ziffern
+no key yet	noch kein Schlüssel
+The key as a Flipper shows it under Key > Display:	Der Schlüssel, so wie ihn ein Flipper unter Schlüssel > Anzeigen zeigt:
+Send with	Senden mit
+no radio that can transmit	kein Funkgerät, das senden kann
+TX gain	Sendeverstärkung
+The radio's own TX gain. A Flipper in the same room needs very little; the HackRF's +14 dB amplifier stays off	Die eigene Sendeverstärkung des Funkgeräts. Ein Flipper im selben Raum braucht sehr wenig; der +14-dB-Verstärker des HackRF bleibt aus
+half duplex: the receiver pauses while a line is sent	Halbduplex: der Empfänger pausiert, während eine Zeile gesendet wird
+the receiver keeps listening while it sends	der Empfänger hört weiter, während er sendet
+start the receiver to hear the Flippers (you can still send)	Empfänger starten, um die Flipper zu hören (senden geht trotzdem)
+nothing heard yet: on the Flipper open Apps > Sub-GHz > ESubGhzChat, the same frequency, and the same encryption	noch nichts gehört: am Flipper Apps > Sub-GHz > ESubGhzChat öffnen, dieselbe Frequenz und dieselbe Verschlüsselung wählen
+an encrypted line this key does not open (set the Flippers' password or key above)	eine verschlüsselte Zeile, die dieser Schlüssel nicht öffnet (Passwort der Flipper oder Schlüssel oben setzen)
+a repeat of an encrypted line, dropped (as a Flipper drops it)	eine Wiederholung einer verschlüsselten Zeile, verworfen (wie ein Flipper sie verwirft)
+type a line for the Flippers, Enter sends	eine Zeile für die Flipper tippen, Enter sendet
+Connect a radio that can transmit (HackRF, PlutoSDR, LimeSDR, USRP, bladeRF)	Ein Funkgerät anschließen, das senden kann (HackRF, PlutoSDR, LimeSDR, USRP, bladeRF)
+sending on	sendet auf
+more waiting	weitere warten
+lines go out on	Zeilen gehen auf
+, encrypted (AES-256-GCM)	, verschlüsselt (AES-256-GCM)
+Forget the chat and the packets heard so far	Chat und bisher gehörte Pakete vergessen
+Octets	Oktetts
+Payload	Nutzlast
+no Flipper heard yet	noch kein Flipper gehört
+sending	sendet
+paused for sending	pausiert zum Senden
+Chat frequency	Chat-Frequenz
+Clear##fbr	Leeren##fbr
+Invert bits##fbr	Bits invertieren##fbr
+bearing	Peilung
+FLARM proximity	FLARM-Nähe
+Proximity alert	Näherungsalarm
+Alerts once when an aircraft enters the distance and altitude band around the receiver position (the station). Off by default.	Meldet einmal, wenn ein Flugzeug in den Entfernungs- und Höhenbereich um die Empfängerposition (die Station) eintritt. Standardmäßig aus.
+distance and +/- altitude band	Entfernung und +/- Höhenbereich
+other station	andere Station
+outside the capture	außerhalb der Aufnahme
+Go to the strongest	Zum stärksten wechseln
+Moves to the strongest alternative frequency and keeps it only if the programme code (PI) is the same.	Wechselt zur stärksten alternativen Frequenz und behält sie nur, wenn der Programmcode (PI) gleich ist.
+Follow automatically	Automatisch folgen
+When this station gets weak, moves to a stronger frequency of the same programme, as a car radio does.	Wird diese Station schwach, wechselt sie wie ein Autoradio auf eine stärkere Frequenz desselben Programms.
+Census: every station at once	Zählung: alle Stationen gleichzeitig
+Reads every station inside the capture at the same time, without tuning. A wider capture covers more of the band.	Liest alle Stationen innerhalb der Aufnahme gleichzeitig, ohne abzustimmen. Eine breitere Aufnahme deckt mehr vom Band ab.
+Run census	Zählung starten
+needs a capture of at least 1 MHz	braucht eine Aufnahme von mindestens 1 MHz
+Distant stations	Ferne Stationen
+Save DX log (CSV)	DX-Protokoll speichern (CSV)
+Now playing	Läuft gerade
+Text (eRT)	Text (eRT)
+Type and flags	Typ und Kennzeichen
+music	Musik
+speech	Sprache
+On a weak station the stereo part carries most of the hiss: Auto mixes it down towards mono as the signal gets weaker. Pick Stereo below to keep full stereo.	Bei einer schwachen Station trägt der Stereoanteil den Großteil des Rauschens: Automatisch mischt ihn mit schwächerem Signal Richtung Mono. Unten Stereo wählen, um volles Stereo zu behalten.
