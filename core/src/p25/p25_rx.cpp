@@ -25,6 +25,7 @@
 #include <vector>
 #include "dect2/common/mathconst.h"
 #include "dect2/dsp/mean_afc.h"
+#include "dect2/dsp/adaptive_chan.h"
 
 namespace dect2 {
 
@@ -76,6 +77,7 @@ int mlHex(const float* sb, int n, const HexTab& t) {
 struct P25Receiver::Impl {
     std::mutex mu;
     double rateSet = 0, offsetSet = 0;
+    bool adaptSet = true, adaptOn = true;
     std::atomic<bool> resetReq{true};
     std::function<void(const std::string&)> log;
     std::function<void(const float*, size_t)> tapSet, tap;
@@ -113,6 +115,12 @@ struct P25Receiver::Impl {
         if (std::fabs(afcHz + hz) > MeanAfc::kMaxTotalHz) return;
         afcHz += hz;
         loStep = std::polar(1.0, -2 * kPi * (offset + afcHz) / rate);
+    }
+    // Adaptive re-centring: once a frame decodes, the measured residual carrier error is moved into the oscillator, ahead of the channel filter.
+    // The channel filter itself stays the fixed +-6 kHz design (same bandwidth). Residuals inside the 300 Hz margin are left alone.
+    void adaptChan(double residualHz) {
+        if (!adaptOn || std::fabs(residualHz) <= kAdaptChanMarginHz) return;
+        moveLo(residualHz);
     }
 
     void initFront() {
@@ -407,6 +415,7 @@ struct P25Receiver::Impl {
             tel.inverted = g < 0;
             tel.deviationHz = (float)(3 * std::fabs(g));
             tel.cfoHz = d + afcHz;
+            adaptChan(d);
             snrAvg = snrAvg == 0 ? snr : 0.8 * snrAvg + 0.2 * snr;
             tel.snrDb = (float)snrAvg;
         }
@@ -860,7 +869,7 @@ struct P25Receiver::Impl {
         if (loadReq) { shiftTimes(loaded, tel.timeSec - loadedAt); moveLists(tel, loaded); loadReq = false; }
     }
     void resetState() {
-        { std::lock_guard<std::mutex> lk(mu); rate = rateSet; offset = offsetSet; }
+        { std::lock_guard<std::mutex> lk(mu); rate = rateSet; offset = offsetSet; adaptOn = adaptSet; }
         if (tel.now.active) endCall(false);
         initFront();
         initFilter();
@@ -902,6 +911,7 @@ P25Receiver::P25Receiver() : p_(std::make_unique<Impl>()) {}
 P25Receiver::~P25Receiver() = default;
 
 void P25Receiver::configure(double r) { std::lock_guard<std::mutex> lk(p_->mu); p_->rateSet = r; p_->resetReq = true; }
+void P25Receiver::setAdaptiveChannel(bool on) { std::lock_guard<std::mutex> lk(p_->mu); if (on != p_->adaptSet) { p_->adaptSet = on; p_->resetReq = true; } }
 void P25Receiver::setSignalOffset(double hz) { std::lock_guard<std::mutex> lk(p_->mu); if (hz != p_->offsetSet) { p_->offsetSet = hz; p_->resetReq = true; } }
 bool P25Receiver::ready() const { std::lock_guard<std::mutex> lk(p_->mu); return p_->rateSet >= p25Tuning().minSampleRate - 1; }
 void P25Receiver::reset() { p_->resetReq = true; }
