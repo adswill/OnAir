@@ -12,7 +12,7 @@ name: ccache warm-up
 
 on:
   push:
-    branches: [main, 'integ-*']
+    branches: [main]
     paths-ignore: ['**.md', 'docs/**', 'website/**', 'LICENSE*']
   schedule:
     - cron: "7 1 * * *"
