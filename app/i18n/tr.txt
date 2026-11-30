@@ -6040,3 +6040,153 @@ Auto acknowledge	Otomatik onay
 Retry delay (x250 us, 0-15)	Yeniden deneme gecikmesi (x250 us, 0-15)
 Retries (0-15)	Yeniden deneme sayısı (0-15)
 Payload length (0 = dynamic, 1-32)	Yük uzunluğu (0 = dinamik, 1-32)
+Power	Güç
+Promiscuous (find unknown addresses)	Karışık mod (bilinmeyen adresleri bul)
+The chip is set to a 2-byte address with no CRC and the raw bytes are searched for frames by OnAir. Sees much less than the SDR mode: only frames the chip's matcher lets through.	Çip 2 baytlık bir adrese ve CRC olmadan ayarlanır; ham baytlar OnAir tarafından çerçeveler için taranır. SDR modundan çok daha az görür: yalnızca çipin eşleştiricisinin geçirdiği çerçeveler.
+Channel (0 = hop)	Kanal (0 = atla)
+Hop time (ms)	Atlama süresi (ms)
+Channels (bit mask 37/38/39)	Kanallar (bit maskesi 37/38/39)
+Active scan	Etkin tarama
+Power (0-7)	Güç (0-7)
+Channel (11-26)	Kanal (11-26)
+WiFi is receive only: this radio never transmits WiFi.	WiFi yalnızca alımdır: bu radyo asla WiFi yayınlamaz.
+The firmware does not transmit 802.15.4 yet.	Yazılım henüz 802.15.4 yayınlamıyor.
+Arm	Hazırla
+Text instead of hex	Hex yerine metin
+No acknowledge	Onay yok
+Send	Gönder
+The payload is not valid hex.	Yük geçerli bir hex değil.
+sent	gönderildi
+nRF24 / ESP32 radio	nRF24 / ESP32 radyosu
+An ESP32 board on USB (with an nRF24L01+ module for 2.4 GHz packets) as a receiver: nRF24 packets, Bluetooth LE advertising and WiFi networks. Firmware: firmware/esp32. Not yet tried on a real board.	USB üzerinden bir alıcı olarak ESP32 kartı (2,4 GHz paketleri için bir nRF24L01+ modülüyle): nRF24 paketleri, Bluetooth LE reklamları ve WiFi ağları. Yazılım: firmware/esp32. Henüz gerçek bir kartta denenmedi.
+Rescan	Yeniden tara
+No USB serial port found. Plug the ESP32 in (a USB-serial driver may be needed).	USB seri bağlantı noktası bulunamadı. ESP32'yi takın (bir USB-seri sürücüsü gerekebilir).
+No nRF24 module found on the SPI bus (check the wiring and the 3.3 V supply).	SPI veri yolunda nRF24 modülü bulunamadı (bağlantıyı ve 3,3 V beslemeyi kontrol edin).
+Auto, hopping	Otomatik, atlamalı
+An ESP32 that is not joined to an access point sends ESP-NOW on channel 1 unless its program sets another; one joined to a network uses the network's channel. Auto steps through the channels.	Bir erişim noktasına katılmamış ESP32, programı başka bir kanal ayarlamadıkça ESP-NOW'ı 1. kanaldan gönderir; bir ağa katılmış olan ağın kanalını kullanır. Otomatik kanallar arasında gezer.
+Dwell	Bekleme
+Channel 14	Kanal 14
+Japan only, 2484 MHz	Yalnızca Japonya, 2484 MHz
+List frames with a bad FCS	Hatalı FCS'li çerçeveleri listele
+ESP-NOW frames whose checksum failed are listed in Messages, marked; they never count as a device	Sağlama toplamı tutmayan ESP-NOW çerçeveleri, işaretli olarak İletiler'de listelenir; hiçbir zaman cihaz sayılmazlar
+Forget every device and message heard so far	Şimdiye kadar duyulan tüm cihaz ve iletileri unut
+start the receiver to see the ESP-NOW devices around you	çevrenizdeki ESP-NOW cihazlarını görmek için alıcıyı başlatın
+no ESP-NOW devices yet	henüz ESP-NOW cihazı yok
+Put in front of every line you send ("Name: text"), as a Flipper puts its own name	Gönderdiğiniz her satırın başına konur ("Ad: metin"), bir Flipper kendi adını koyduğu gibi
+Encryption	Şifreleme
+the Flippers' password	Flipper'ların parolası
+key set	anahtar ayarlı
+needs 64 hex digits	64 hex basamak gerekir
+no key yet	henüz anahtar yok
+The key as a Flipper shows it under Key > Display:	Flipper'ın Anahtar > Görüntüle altında gösterdiği anahtar:
+Send with	Şununla gönder:
+no radio that can transmit	yayın yapabilen radyo yok
+TX gain	TX kazancı
+The radio's own TX gain. A Flipper in the same room needs very little; the HackRF's +14 dB amplifier stays off	Radyonun kendi TX kazancı. Aynı odadaki bir Flipper çok az ister; HackRF'in +14 dB yükselticisi kapalı kalır
+half duplex: the receiver pauses while a line is sent	yarı çift yönlü: bir satır gönderilirken alıcı duraklar
+the receiver keeps listening while it sends	alıcı gönderirken dinlemeye devam eder
+start the receiver to hear the Flippers (you can still send)	Flipper'ları duymak için alıcıyı başlatın (yine de gönderebilirsiniz)
+nothing heard yet: on the Flipper open Apps > Sub-GHz > ESubGhzChat, the same frequency, and the same encryption	henüz bir şey duyulmadı: Flipper'da Uygulamalar > Sub-GHz > ESubGhzChat'i, aynı frekansı ve aynı şifrelemeyi açın
+an encrypted line this key does not open (set the Flippers' password or key above)	bu anahtarın açamadığı şifreli bir satır (Flipper'ların parolasını ya da yukarıdaki anahtarı ayarlayın)
+a repeat of an encrypted line, dropped (as a Flipper drops it)	şifreli bir satırın yinelemesi, atıldı (bir Flipper'ın yaptığı gibi)
+type a line for the Flippers, Enter sends	Flipper'lar için bir satır yazın, Enter gönderir
+Connect a radio that can transmit (HackRF, PlutoSDR, LimeSDR, USRP, bladeRF)	Yayın yapabilen bir radyo bağlayın (HackRF, PlutoSDR, LimeSDR, USRP, bladeRF)
+sending on	şuradan gönderiliyor:
+more waiting	daha fazlası bekliyor
+lines go out on	satırlar şu frekansta gider
+Forget the chat and the packets heard so far	Sohbeti ve şimdiye kadar duyulan paketleri unut
+Octets	Oktetler
+Payload	Yük
+no Flipper heard yet	henüz Flipper duyulmadı
+sending	gönderiliyor
+paused for sending	gönderme için duraklatıldı
+Chat frequency	Sohbet frekansı
+Receive only. Fleet Broadcast is a 16 channel, 75 Bd multiplex sent as 1200 Bd differential BPSK from UHF military SATCOM satellites. Channel 0 is for synchronisation; the other channels are usually random-looking, encrypted data. This screen finds the carrier, the clock and the frame and shows what each channel looks like. Nothing is decoded and nothing is decrypted.	Yalnızca alım. Fleet Broadcast, UHF askeri SATCOM uydularından 1200 Bd farksal BPSK olarak gönderilen 16 kanallı, 75 Bd çoklamadır. 0. kanal senkronizasyon içindir; diğer kanallar genellikle rastgele görünümlü, şifreli veridir. Bu ekran taşıyıcıyı, saati ve çerçeveyi bulur ve her kanalın nasıl göründüğünü gösterir. Hiçbir şey çözülmez ve hiçbir şey şifresi açılmaz.
+sync pattern (repeats)	senkron deseni (yinelenir)
+reversals 1010...	ters çevirmeler 1010...
+idle (constant)	boşta (sabit)
+random-looking, probably encrypted: not decoded	rastgele görünümlü, büyük olasılıkla şifreli: çözülmez
+not enough data	yeterli veri yok
+One row per frame, newest at the bottom, one column per channel (0 on the left); a filled cell is a 1 bit.	Her çerçeve için bir satır, en yeni en altta, kanal başına bir sütun (0 solda); dolu bir hücre 1 bittir.
+start the receiver to look for a Fleet Broadcast carrier	Fleet Broadcast taşıyıcısını aramak için alıcıyı başlatın
+Clear##fbr	Temizle##fbr
+Forget the log and the symbol count	Günlüğü ve sembol sayısını unut
+no bits yet: waiting for a BPSK carrier with a 1200 Bd clock	henüz bit yok: 1200 Bd saatli bir BPSK taşıyıcısı bekleniyor
+Several columns of the 16-bit frame repeat, so the frame start cannot be told. The columns are shown as they come.	16 bitlik çerçevenin birkaç sütunu yineleniyor, bu yüzden çerçeve başlangıcı söylenemez. Sütunlar geldikleri gibi gösterilir.
+Bits are flowing but no column repeats yet (the sync pattern of channel 0 is not published: a repeat of 3 to 64 frames is looked for). The columns are shown as they come.	Bitler akıyor ama henüz yinelenen bir sütun yok (0. kanalın senkron deseni yayımlanmamıştır: 3 ila 64 çerçevelik bir yineleme aranır). Sütunlar geldikleri gibi gösterilir.
+Col	Sütun
+Changes	Değişiklikler
+Ones	Birler
+Last 64 bits (hex)	Son 64 bit (hex)
+Frames as 16 bit words (hex, channel 0 is the top bit, newest last)	16 bitlik sözcükler olarak çerçeveler (hex, 0. kanal en üst bit, en yeni sonda)
+No plain text is expected here: the public description has never seen any on Fleet Broadcast. A random-looking channel is shown as hex and left alone.	Burada düz metin beklenmiyor: herkese açık açıklama Fleet Broadcast'te hiç görmemiş. Rastgele görünümlü bir kanal hex olarak gösterilir ve olduğu gibi bırakılır.
+no BPSK carrier heard yet	henüz BPSK taşıyıcısı duyulmadı
+listed carrier	listelenen taşıyıcı
+acquisition	edinim
+symbol clock	sembol saati
+decision quality	karar kalitesi
+Last bits as received (the polarity is not published)	Alındığı gibi son bitler (kutupluluk yayımlanmamıştır)
+What each part rests on:	Her bölüm neye dayanıyor:
+Carriers 250.450, 250.550 and 250.650 MHz; 16 channel, 75 Bd multiplex; differential BPSK at 1200 Bd; channel 0 for synchronisation; the other channels usually random-looking, encrypted data, sometimes KG-84; no plain text ever seen: the description on r00t.cz (Fleet Broadcast Decoder v0.5, 2009).	Taşıyıcılar 250,450, 250,550 ve 250,650 MHz; 16 kanallı, 75 Bd çoklama; 1200 Bd'de farksal BPSK; senkronizasyon için 0. kanal; diğer kanallar genellikle rastgele görünümlü, şifreli veri, bazen KG-84; hiç düz metin görülmedi: r00t.cz üzerindeki açıklama (Fleet Broadcast Decoder v0.5, 2009).
+The software on that page is personal-use, binary only: none of it is used. Everything here is written from the description.	O sayfadaki yazılım kişisel kullanıma yönelik, yalnızca ikili: hiçbiri kullanılmaz. Buradaki her şey açıklamadan yazılmıştır.
+Not published, so not claimed: the sync pattern of channel 0, the pulse shape, the bit polarity, any message framing inside a channel, which satellite uses which carrier. The frame start is found as the one column of the 16-bit frame that repeats (3 to 64 frames) and taken for channel 0: that is an assumption, not a check against the real sync word. Use the polarity switch if the idle channels look swapped.	Yayımlanmadığı için iddia edilmez: 0. kanalın senkron deseni, darbe biçimi, bit kutupluluğu, bir kanal içindeki ileti çerçevelemesi, hangi uydunun hangi taşıyıcıyı kullandığı. Çerçeve başlangıcı, yinelenen (3 ila 64 çerçeve) 16 bitlik çerçevenin tek sütunu olarak bulunur ve 0. kanal sayılır: bu bir varsayımdır, gerçek senkron sözcüğüyle bir denetim değildir. Boşta kanallar yer değiştirmiş görünürse kutupluluk anahtarını kullanın.
+Checked only on simulated signals built from the description (the test sync pattern is our own 31-bit sequence). No real recording was available. Nothing is decrypted and nothing is transmitted. Know your local rules before receiving.	Yalnızca açıklamadan üretilen simüle sinyallerde denendi (test senkron deseni kendi 31 bitlik dizimizdir). Gerçek bir kayıt yoktu. Hiçbir şeyin şifresi açılmaz ve hiçbir şey yayınlanmaz. Almadan önce yerel kurallarınızı öğrenin.
+Carriers (click to tune)	Taşıyıcılar (ayarlamak için tıklayın)
+The three Fleet Broadcast carriers listed on r00t.cz. The satellite's Doppler shift of a few kHz is searched around the tuned frequency.	r00t.cz üzerinde listelenen üç Fleet Broadcast taşıyıcısı. Uydunun birkaç kHz'lik Doppler kayması ayarlanan frekans çevresinde aranır.
+Invert bits##fbr	Bitleri ters çevir##fbr
+The bit polarity is not published. Switch it when the idle channels look swapped.	Bit kutupluluğu yayımlanmamıştır. Boşta kanallar yer değiştirmiş görünürse bunu değiştirin.
+bearing	yön açısı
+FLARM proximity	FLARM yakınlığı
+Proximity alert	Yakınlık uyarısı
+Alerts once when an aircraft enters the distance and altitude band around the receiver position (the station). Off by default.	Bir uçak alıcı konumunun (istasyonun) etrafındaki mesafe ve irtifa bandına girdiğinde bir kez uyarır. Varsayılan olarak kapalı.
+distance and +/- altitude band	mesafe ve +/- irtifa bandı
+other station	başka istasyon
+outside the capture	yakalamanın dışında
+Go to the strongest	En güçlüye git
+Moves to the strongest alternative frequency and keeps it only if the programme code (PI) is the same.	En güçlü alternatif frekansa geçer ve yalnızca program kodu (PI) aynıysa orada kalır.
+Follow automatically	Otomatik izle
+When this station gets weak, moves to a stronger frequency of the same programme, as a car radio does.	Bu istasyon zayıfladığında, bir araba radyosunun yaptığı gibi aynı programın daha güçlü bir frekansına geçer.
+Census: every station at once	Sayım: tüm istasyonlar birden
+Reads every station inside the capture at the same time, without tuning. A wider capture covers more of the band.	Ayarlamadan, yakalama içindeki her istasyonu aynı anda okur. Daha geniş bir yakalama banda daha fazlasını kapsar.
+Run census	Sayımı çalıştır
+needs a capture of at least 1 MHz	en az 1 MHz'lik bir yakalama gerekir
+Antenna direction	Anten yönü
+Turn the antenna to a heading, type it, press Add reading. After 4 or more headings that go around the compass the best direction is shown.	Anteni bir yöne çevirin, yazın ve Okuma ekle'ye basın. Pusulayı çevreleyen 4 ya da daha fazla yönden sonra en iyi yön gösterilir.
+heading (deg)	yön (derece)
+Add reading	Okuma ekle
+Distant stations	Uzak istasyonlar
+Save DX log (CSV)	DX günlüğünü kaydet (CSV)
+Could not copy the file into the settings folder	Dosya ayarlar klasörüne kopyalanamadı
+Table %d%s. Locations from your table (%zu).	Tablo %d%s. Tablodan konumlar (%zu).
+Table %d%s. Locations are shown as codes: import your country's location table.	Tablo %d%s. Konumlar kod olarak gösterilir: ülkenizin konum tablosunu içe aktarın.
+Your location table is number %d, the station uses table %d: the names may be wrong.	Konum tablonuz %d numaralı, istasyon %d numaralı tabloyu kullanıyor: adlar yanlış olabilir.
+No messages yet.	Henüz ileti yok.
+diversion advised	sapma önerilir
+TMC tables and log	TMC tabloları ve günlük
+Your files: %zu events, %zu locations (in %s).	Dosyalarınız: %zu olay, %zu konum (%s içinde).
+Import file...	Dosya içe aktar...
+An event list or a location table (CSV with ; , or tab, or a TISA .DAT file); the columns are found on their own	Bir olay listesi ya da konum tablosu (; , veya sekmeli CSV ya da bir TISA .DAT dosyası); sütunlar kendiliğinden bulunur
+Import folder...	Klasör içe aktar...
+Every list and table in a folder, such as the TISA exchange files (POINTS, ROADS, SEGMENTS, NAMES, OFFSETS ...)	Bir klasördeki her liste ve tablo, örneğin TISA değişim dosyaları (POINTS, ROADS, SEGMENTS, NAMES, OFFSETS ...)
+Remove all	Hepsini kaldır
+The TMC files were removed from the settings folder.	TMC dosyaları ayarlar klasöründen kaldırıldı.
+Event language	Olay dili
+Write a log (CSV and text)	Günlük yaz (CSV ve metin)
+Log file...	Günlük dosyası...
+No log file set: choose one and every new message is written to it.	Günlük dosyası ayarlanmamış: bir tane seçin, her yeni ileti oraya yazılır.
+Logging to %s.csv and .txt	%s.csv ve .txt dosyalarına günlük yazılıyor
+Now playing	Şu an çalan
+Text (eRT)	Metin (eRT)
+Type and flags	Tür ve bayraklar
+music	müzik
+speech	konuşma
+On a weak station the stereo part carries most of the hiss: Auto mixes it down towards mono as the signal gets weaker. Pick Stereo below to keep full stereo.	Zayıf bir istasyonda stereo kısım parazitin çoğunu taşır: Otomatik, sinyal zayıfladıkça onu mono'ya doğru karıştırır. Tam stereoyu korumak için aşağıdan Stereo seçin.
+Subcarriers	Alt taşıyıcılar
+RDS2 text	RDS2 metni
+Listen to	Dinlenen
+the programme	program
+Multipath	Çok yollu
+echo found, equaliser on	yankı bulundu, ekolayzır açık
+RDS details	RDS ayrıntıları
+Programme type name	Program türü adı
+Station clock	İstasyon saati
