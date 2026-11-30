@@ -571,6 +571,7 @@ struct AtvVideo::Impl {
     bool lastColourNow = false;
     std::vector<float> bpf, lumBuf, bp, ti, tq, yiL, yqL, yRowP, cuRow, cvRow, cvtY, cvtU, cvtV, cvtR, czP, czW;
     std::vector<float> combPrev, combC;         // NTSC line comb: the line one line period back, and the chrominance taken out
+    std::vector<float> palPrev, palD, palBpD, palOut;      // PAL two-line comb scratch (atv_comb_pal.h)
     std::vector<int> czIdx;
     int zdec = 2;
     AtvChromaAvg chromaAvg;

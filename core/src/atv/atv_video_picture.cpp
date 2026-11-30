@@ -6,6 +6,7 @@
 #include "atv_luma_clean.h"
 #include "dect2/atv/atv_blend.h"
 #include "dect2/atv/atv_comb.h"
+#include "dect2/atv/atv_comb_pal.h"
 
 namespace dect2 {
 
@@ -75,6 +76,19 @@ void AtvVideo::Impl::extractPicture(double tL, int row, int field) {
             combPrevLine(rv.data(), kMask, (double)sa - P, len, combPrev.data());
             ntscCombChroma(rawv.data(), combPrev.data(), bp.data(), combC.data(), len);
             for (size_t k = 0; k < len; k++) lum[k] = rawv[k] - combC[k];
+        if (colourNow && colourKind == kAtvPal) {
+            // PAL: the chroma from the line two back (atv_comb_pal.h); the band-pass where the two lines disagree
+            palPrev.resize(len);
+            for (size_t k = 0; k < len; k++) {
+                const double x = (double)(sa + (int64_t)k) - 2.0 * P;
+                if (x < 0) { palPrev[k] = rawv[k]; continue; }
+                const uint64_t i = (uint64_t)x;
+                const float f = (float)(x - (double)i);
+                palPrev[k] = rvAt(i) * (1.f - f) + rvAt(i + 1) * f;
+            }
+            const double span = std::max(1e-9, Tr - Br);
+            const float thr2 = (float)(4.0 * noiseVar + (0.05 * span) * (0.05 * span));
+            atvPalCombLuma(rawv.data(), palPrev.data(), bpf.data(), nb, bp.data(), len, thr2, lum.data(), palD, palBpD, palOut);
         } else {
             for (size_t k = 0; k < len; k++) lum[k] -= bp[k];
         }
