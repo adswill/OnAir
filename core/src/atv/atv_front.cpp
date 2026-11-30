@@ -282,6 +282,7 @@ void AtvSound::configure(double fs) {
     s.s3.design(lowpass(15e3, 22e3, s.fs2, 50, 301), s.d3);
     s.rsOk = s.rs.configure(s.fs2 / s.d3, 48000.0);                 // exact ratio, whatever the radio's rate
     s.gate.configure(s.fs2);
+    s.gate.setGateOn(gate_);
     reset();
 }
 
@@ -289,6 +290,11 @@ void AtvSound::setAm(bool on, double depth) {
     if (on == am_ && depth == amDepth_) return;
     am_ = on; amDepth_ = depth > 0.05 ? depth : 0.8;
     if (p_) p_->envEma = 0;
+}
+
+void AtvSound::setGate(bool on) {
+    gate_ = on;
+    if (p_) p_->gate.setGateOn(on);
 }
 
 void AtvSound::setSystem(double devKhz, double preEmphUs) {

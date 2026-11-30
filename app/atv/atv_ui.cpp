@@ -40,6 +40,8 @@ struct State {
     bool snow = false;                          // show the noise of an empty channel instead of nothing (kept in the settings)
     int soundSys = 0;                           // 0 automatic (NICAM, A2), 1 FM / AM sound carrier only
     int dualCh = 0;                             // two-language sound: 0 first, 1 second
+    bool sndGate = false;                       // FM sound noise gate (off: it can mute speech at weak signals)
+    int pushedSndGate = -1;
     int denoise = -1;                           // temporal noise reduction: -1 automatic (slows the drawing of a still picture), 0 off, 1 light, 2 medium, 3 strong
     int pushedDenoise = -9;
     int pushedSnow = -1, pushedSoundSys = -1, pushedDualCh = -1;
@@ -82,6 +84,7 @@ void loadState() {
     S.aspect[2] = (int)std::clamp(plat::prefs().getI("atvAspect2", 0), 0L, 2L);
     S.aspect[3] = (int)std::clamp(plat::prefs().getI("atvAspect3", 0), 0L, 2L);
     S.dualCh = (int)plat::prefs().getI("atvDualCh", 0) == 1 ? 1 : 0;
+    S.sndGate = plat::prefs().getI("atvSndGate", 0) != 0;
 }
 
 const ImVec4 kDim(0.62f, 0.65f, 0.68f, 1);
@@ -102,6 +105,7 @@ void pushControls(App& a) {
     if (S.pushedDenoise != S.denoise) { rx.setNoiseReduction(S.denoise); S.pushedDenoise = S.denoise; }
     if (S.pushedSnow != (int)S.snow) { rx.setShowSnow(S.snow); S.pushedSnow = (int)S.snow; }
     if (S.pushedSoundSys != S.soundSys) { rx.setSoundSystem(S.soundSys); S.pushedSoundSys = S.soundSys; }
+    if (S.pushedSndGate != (int)S.sndGate) { rx.setSoundGate(S.sndGate); S.pushedSndGate = (int)S.sndGate; }
     if (S.pushedDualCh != S.dualCh) { rx.setDualSound(S.dualCh); S.pushedDualCh = S.dualCh; }
     if (S.pushedLines != a.atvNbtvLines || S.pushedFps != a.atvNbtvFps) { rx.setNbtv(a.atvNbtvLines, a.atvNbtvFps); S.pushedLines = a.atvNbtvLines; S.pushedFps = a.atvNbtvFps; }
     const int mod = a.atvNbtv ? 1 + a.atvNbtv : a.atvFm ? 1 : 0;
@@ -115,7 +119,7 @@ void tick(App& a) {
     if (run) {
         if (!S.wasRunning) {   // a new run: send everything again
             S.pushedDeint = -1; S.pushedSys = -2; S.pushedCol = -2; S.pushedDet = -1; S.pushedMod = -1; S.pushedSat = -1.f; S.pushedHue = -999.f; S.pushedVol = -1.f;
-            S.pushedLines = -1; S.pushedFps = -1.f; S.pushedSnow = S.pushedSoundSys = S.pushedDualCh = -1; S.pushedDenoise = -9;
+            S.pushedLines = -1; S.pushedFps = -1.f; S.pushedSnow = S.pushedSoundSys = S.pushedDualCh = S.pushedSndGate = -1; S.pushedDenoise = -9;
             S.pushedColourOn = !S.colourOn;
         }
         pushControls(a);
@@ -693,6 +697,12 @@ void decoder(App& a, bool&) {
         ImGui::EndCombo();
     }
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("Automatic: NICAM-728 digital sound or A2 two-carrier sound (stereo, two languages) when the channel has it, else the FM or AM sound.");
+    {   // FM sound noise gate: off by default, it also mutes speech at weak signals; the click suppressor always runs
+        bool g = S.sndGate;
+        ImGui::SameLine(0, 5 * gUi);
+        if (ImGui::Checkbox(tr("Sound noise gate"), &g)) { S.sndGate = g; plat::prefs().setI("atvSndGate", g ? 1 : 0); }
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Mutes the FM sound between words, where only noise is left. Off keeps all sound. At weak signals it can also mute speech."));
+    }
     nextIf(280);
     ImGui::TextDisabled("Two languages"); ImGui::SameLine(0, 5 * gUi); ImGui::SetNextItemWidth(fit(90));
     if (ImGui::BeginCombo("##atvdual", S.dualCh == 0 ? "First" : "Second")) {

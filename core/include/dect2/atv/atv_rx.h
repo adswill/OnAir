@@ -54,6 +54,7 @@ public:
     // for hunting weak signals. Off by default. Such pictures have AtvFrame::untuned set.
     void setShowSnow(bool on);
     void setSoundSystem(int mode);                       // 0 automatic (NICAM-728 or A2 when there, else the FM sound), 1 the FM / AM sound carrier only
+    void setSoundGate(bool on);                          // FM sound: the noise gate mutes the sound between words (off by default; the click suppressor always runs)
     void setDualSound(int channel);                      // two-language NICAM or A2: 0 the first channel (sound A), 1 the second (sound B)
     void setDetector(int mode);                          // 0 automatic (synchronous when the carrier is locked), 1 envelope detector only
     uint64_t btscRuns() const;                           // blocks the BTSC decoder has run on (diagnostics: 0 on a system that cannot carry BTSC)

@@ -64,6 +64,8 @@ public:
     // AM sound: the envelope of the carrier, `depth` = the modulation depth that is full scale; no de-emphasis. false: FM (the default)
     void setAm(bool on, double depth = 0.8);
     bool am() const { return am_; }
+    // FM: the noise gate on the audio (atv_soundgate.h). Off by default; the click suppressor runs either way
+    void setGate(bool on);
     // consumes n samples (DC removed); appends audio at 48 kHz to `out`
     void process(const cf32* x, size_t n, std::vector<float>& out);
     bool present() const { return present_; }
@@ -74,7 +76,7 @@ private:
     struct Impl;
     std::shared_ptr<Impl> p_;
     double fs_ = 0, carrier_ = 0, trim_ = 0;
-    bool present_ = false, am_ = false;
+    bool present_ = false, am_ = false, gate_ = false;
     double amDepth_ = 0.8;
     float devKhz_ = 0, levelDb_ = -120;
 };

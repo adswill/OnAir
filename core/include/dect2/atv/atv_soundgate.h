@@ -2,8 +2,9 @@
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
 // Clean-up of the analogue TV FM sound, on the de-emphasised audio at the discriminator rate, before the 15 kHz low-pass (atv_front.cpp).
-// Noise gate: the out-of-band noise of the raw discriminator (above the audio band, before de-emphasis) is averaged. The gate closes
-// (attack) above threshold + hysteresis and opens again (release) below the threshold, so hiss between words and near the FM threshold is muted.
+// Noise gate (off by default, setGateOn): the out-of-band noise of the raw discriminator (above the audio band, before de-emphasis) is averaged.
+// The gate closes (attack) above threshold + hysteresis and opens again (release) below the threshold, so hiss between words and near the FM
+// threshold is muted. The threshold is not calibrated, so at low CNR it also mutes speech: it stays off unless the user asks for it.
 // Click suppressor: a sample far above the running median of its 9-sample neighbourhood, with quiet neighbours, is replaced by the mean of
 // its two neighbours. That needs look-ahead, so the output comes out kDelay samples late (zeros before the first input).
 #pragma once
@@ -49,6 +50,9 @@ public:
     }
 
     bool open() const { return open_; }
+    // the noise gate: off = only the click suppressor runs and the gain stays at 1
+    void setGateOn(bool on) { gateOn_ = on; if (!on) open_ = true; }
+    bool gateOn() const { return gateOn_; }
 
     // in place: x holds n audio samples and is replaced by the output, which lags the input by kDelay samples;
     // disc holds the raw discriminator (same length), discScale maps it to full deviation = 1 (1 / deviation in Hz)
@@ -57,14 +61,16 @@ public:
         const double thr = p_.thresholdDb, close = thr + p_.hysteresisDb;
         for (size_t j = 0; j < n; j++) {
             const float v = x[j];
-            // noise estimate: two cascaded one-pole high-passes, mean square
-            const double d = disc[j] * discScale;
-            const double s1 = hpA_ * (y1_ + d - x1_);  x1_ = d;  y1_ = s1;
-            const double s2 = hpA_ * (y2_ + s1 - x2_); x2_ = s1; y2_ = s2;
-            ema_ += noiseK_ * (s2 * s2 - ema_);
-            const double db = 10 * std::log10(std::max(ema_, 1e-12));
-            if (open_) { if (db > close) open_ = false; }
-            else if (db < thr) open_ = true;
+            if (gateOn_) {
+                // noise estimate: two cascaded one-pole high-passes, mean square
+                const double d = disc[j] * discScale;
+                const double s1 = hpA_ * (y1_ + d - x1_);  x1_ = d;  y1_ = s1;
+                const double s2 = hpA_ * (y2_ + s1 - x2_); x2_ = s1; y2_ = s2;
+                ema_ += noiseK_ * (s2 * s2 - ema_);
+                const double db = 10 * std::log10(std::max(ema_, 1e-12));
+                if (open_) { if (db > close) open_ = false; }
+                else if (db < thr) open_ = true;
+            }
             // click suppressor: the window is the samples c-4 .. c+4, c being the newest input minus kDelay
             ring_[t_ & 15] = v;
             t_++;
@@ -86,7 +92,7 @@ private:
     double fs_ = 0, hpA_ = 1, noiseK_ = 1, attK_ = 0, relK_ = 0;
     Params p_;
     double x1_ = 0, y1_ = 0, x2_ = 0, y2_ = 0, ema_ = 0, gain_ = 1;
-    bool open_ = true;
+    bool open_ = true, gateOn_ = false;
     float ring_[16] = {};
     int64_t t_ = 0;
 };

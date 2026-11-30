@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
-// The analogue TV FM sound gate (atv_soundgate.h): on a speech-like signal at 8 dB CNR the gate gives fewer clicks and less noise in the
+// The analogue TV FM sound gate (atv_soundgate.h): on a speech-like signal at 8 dB CNR the noise gate (switched on) gives fewer clicks and less noise in the
 // pauses than the raw audio; at 30 dB the audio passes unchanged apart from the look-ahead delay. Simulated signals only.
 #include "dect2/atv/atv_soundgate.h"
 #include <algorithm>
@@ -59,11 +59,13 @@ Sig make(double cnrDb, bool clicks, bool clickDisc) {
 }
 
 // the audio for each input sample j (out[j] belongs to input j): the raw input, or the gate's output read back after its look-ahead
-std::vector<float> run(const Sig& s, bool gate) {
+// gate: the click suppressor runs; muteGate: the noise gate is switched on too (off by default)
+std::vector<float> run(const Sig& s, bool gate, bool muteGate = false) {
     std::vector<float> y(s.x);
     if (gate) {
         dect2::AtvSoundGate g;
         g.configure(kFs);
+        g.setGateOn(muteGate);
         g.process(y.data(), s.disc.data(), kN, 1.0);
         for (size_t j = 0; j + dect2::AtvSoundGate::kDelay < kN; j++) y[j] = y[j + dect2::AtvSoundGate::kDelay];
     }
@@ -109,7 +111,7 @@ int main() {
     // 8 dB CNR, clicks in the audio and the discriminator: fewer clicks and less noise in the pauses with the gate
     {
         const Sig s = make(8, true, true);
-        const std::vector<float> raw = run(s, false), gated = run(s, true);
+        const std::vector<float> raw = run(s, false), gated = run(s, true, true);
         const int cr = clicksIn(raw, m), cg = clicksIn(gated, m);
         const double pr = pauseRms(raw, s, m), pg = pauseRms(gated, s, m);
         CHECK(cr > 20, "8 dB: only %d clicks in the raw audio\n", cr);
