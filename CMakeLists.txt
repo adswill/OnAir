@@ -583,6 +583,9 @@ target_link_libraries(dect2_msgdb PUBLIC dect2_sqlite dect2_automation)
 target_link_libraries(dect2core PUBLIC dect2_msgdb)
 # the session framework (docs/MODE-EXPERIENCE.md): the Session model, the SQLite session database, the store with its writer thread, privacy and retention.
 # Built into the core, and (for the standalone tests, which need no radio code) into a small library of its own with the one file of hashes it uses.
+# scan radio pool and scan session (pure logic, no radio code)
+file(GLOB DECT2_SCAN_SRC CONFIGURE_DEPENDS core/src/scan/*.cpp)
+target_sources(dect2core PRIVATE ${DECT2_SCAN_SRC})
 file(GLOB DECT2_SESSION_SRC CONFIGURE_DEPENDS core/src/session/*.cpp)
 target_sources(dect2core PRIVATE ${DECT2_SESSION_SRC})
 # the mode adapters (ADS-B, AIS, APRS, pagers -> sessions) need the receivers' telemetry types, so they live in the core only
@@ -1244,6 +1247,9 @@ if(DECT2_BUILD_TESTS)
   add_test(NAME msgdb COMMAND test_msgdb)
   # the session framework (docs/MODE-EXPERIENCE.md, Wave 0a). Standalone programs on dect2_session_lite, so they build without the radio code and also
   # link under -DDECT2_SANITIZE_THREAD=ON quickly (the TSAN job of ci.yml builds only test_session_store_threads).
+  add_executable(test_scan_radio_pool tests/scan/test_radio_pool.cpp ${DECT2_SCAN_SRC})   # scan radio pool: roles, dispatch, parking, loss, queue
+  target_include_directories(test_scan_radio_pool PRIVATE core/include)
+  add_test(NAME scan_radio_pool COMMAND test_scan_radio_pool)
   add_executable(test_family_mask tests/session/test_family_mask.cpp)
   target_link_libraries(test_family_mask PRIVATE dect2_automation)
   add_test(NAME family_mask COMMAND test_family_mask)
