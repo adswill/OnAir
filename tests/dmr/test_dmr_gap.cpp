@@ -23,7 +23,7 @@ static void fail(const char* fmt, ...) {   // one printf with a constant format,
 int main() {
     const uint8_t three[3] = {0x00, 0x0A, 0xFF};
     CHECK(dmr::rawHex(three, 3) == "00 0A FF", "three bytes shown in full, upper-case hex");
-    CHECK(dmr::rawHex(three, 2, 2) == "00 0A ...", "more bytes than maxBytes: truncated with ...");
+    CHECK(dmr::rawHex(three, 3, 2) == "00 0A ...", "more bytes than maxBytes: truncated with ...");
     CHECK(dmr::rawHex(three, 0) == "", "no bytes: empty text");
     CHECK(dmr::rawHex(three, 3, 3) == "00 0A FF", "exactly maxBytes: no ellipsis");
 
