@@ -19,6 +19,7 @@ struct Rds2Stream {
     float okPct = 0;
     uint64_t groups = 0;
     std::vector<std::string> lastGroups;   // raw groups, newest last, as redsea hex
+    std::string ps, rt;                    // the RDS2 station name and radio text, decoded as on 57 kHz ("" until they come)
 };
 struct ScaChannel {
     double carrierHz = 0;

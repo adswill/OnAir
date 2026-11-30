@@ -191,7 +191,7 @@ void FmSubcarriers::feed(const float* x, size_t n) {
 FmSubcarrierStatus FmSubcarriers::status() const {
     const Impl& I = *p_;
     FmSubcarrierStatus st;
-    for (int i = 0; i < 3; i++) { const Rds2Chan& c = I.r[i]; st.rds2[i].carrierHz = c.f; st.rds2[i].synced = c.rds.synced; st.rds2[i].okPct = c.rds.okPct; st.rds2[i].groups = c.rds.groups; st.rds2[i].lastGroups = c.last; }
+    for (int i = 0; i < 3; i++) { const Rds2Chan& c = I.r[i]; st.rds2[i].carrierHz = c.f; st.rds2[i].synced = c.rds.synced; st.rds2[i].okPct = c.rds.okPct; st.rds2[i].groups = c.rds.groups; st.rds2[i].lastGroups = c.last; st.rds2[i].ps = c.rds.ps; st.rds2[i].rt = c.rds.rt; }
     std::lock_guard<std::mutex> lk(I.mu);
     for (int i = 0; i < 2; i++) { const ScaChan& c = I.s[i]; st.sca[i].carrierHz = c.f; st.sca[i].present = c.present; st.sca[i].snrDb = c.snr; }
     return st;

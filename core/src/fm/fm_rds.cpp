@@ -318,6 +318,17 @@ void RdsDecoder::decodeGroup(const uint16_t b[4], const uint8_t err[4], double n
 
     if (code == rtPlusGroup_ && cOk) { rtPlusGroup(b[1], b[2], b[3]); return; }
     if (code == ertGroup_ && cOk) { ertGroup(b[1], b[2], b[3]); return; }
+    // the groups no other view decodes: kept as hex (rds_raw.h). Payload of an open data application first, when 3A announced its group type
+    if (cOk && (type == 5 || type == 6 || type == 7 || type == 9 || type == 11 || type == 12 || type == 13)) {
+        char hx[16];
+        if (verB) snprintf(hx, sizeof hx, "%04X", b[3]);   // version B: block C is the PI, the data is block D
+        else snprintf(hx, sizeof hx, "%04X %04X", b[2], b[3]);
+        const std::string grp = std::to_string(type) + (verB ? "B" : "A");
+        int aid = -1;
+        for (const auto& p : info.oda) if (p.second == code) aid = p.first;
+        if (aid >= 0) rdsKeepRaw(info.raw, grp, aid, low, hx);
+        else if (type != 11 && type != 12) rdsKeepRaw(info.raw, grp, -1, low, hx);
+    }
 
     if (type == 0) {
         ta = (low >> 4) & 1; ms = (low >> 3) & 1;

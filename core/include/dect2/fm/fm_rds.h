@@ -11,6 +11,7 @@
 // other networks' names (EON, 14A). A group that holds a corrected block is used only when the same group has come before, so that a
 // miscorrection cannot put a wrong character on screen.
 #pragma once
+#include "rds_raw.h"
 #include "rds_tmc.h"
 #include <cstdint>
 #include <functional>
@@ -47,6 +48,7 @@ struct RdsInfo {
     int clockOffsetMin = 0;             // the local time offset sent with it, minutes
     double clockAt = 0;                 // when it was received (seconds since 1970, the computer's clock)
     std::vector<std::pair<int, int>> oda;   // open data applications (3A): (AID, group type code 0..31: type * 2 + version B)
+    std::vector<RdsRaw> raw;            // payload of the groups no other view decodes (5, 6, 7, 9, 13 and other open data applications), see rds_raw.h
     std::vector<RtPlusTag> rtPlus;      // RadioText+ tags of the current item, newest per type
     bool rtPlusRunning = false;         // RT+ "item running" flag
     std::string ert;                    // enhanced RadioText (UTF-8)

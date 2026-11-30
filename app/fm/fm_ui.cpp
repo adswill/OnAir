@@ -418,6 +418,11 @@ void fmRadioPanel(App& a) {
             static int scaSel = -1;
             for (int i = 0; i < 2; i++) if (fm.sub.sca[i].present) { char b[64]; snprintf(b, sizeof b, "%sSCA %.0f kHz", subTxt.empty() ? "" : ", ", fm.sub.sca[i].carrierHz / 1e3); subTxt += b; }
             if (!subTxt.empty()) row(Ic::Wave, tr("Subcarriers"), "%s", subTxt.c_str());
+            for (const auto& c : fm.sub.rds2) {   // RDS2 name and radio text, shown like the RDS ones
+                std::string t = fmTrim(c.ps);
+                if (!c.rt.empty()) t += (t.empty() ? "" : "  ") + c.rt;
+                if (c.synced && !t.empty()) row(Ic::Wave, tr("RDS2 text"), "%s", t.c_str());
+            }
             if (fm.sub.sca[0].present || fm.sub.sca[1].present || scaSel >= 0) {
                 row(Ic::Speaker, tr("Listen to"), "%s", "");
                 ImGui::SameLine();
@@ -541,6 +546,12 @@ void fmRadioPanel(App& a) {
                     o += b;
                 }
                 ImGui::TextDisabled("%s: %s", tr("Data applications"), o.c_str());
+            }
+            for (const auto& r : fm.rds.raw) {   // payload no other view decodes, as hex
+                char who[32];
+                if (r.aid >= 0) snprintf(who, sizeof who, "ODA %04X %s", r.aid, r.group.c_str());
+                else snprintf(who, sizeof who, "%s", r.group.c_str());
+                ImGui::TextDisabled("%s  B%02X  %s  x%llu", who, r.low, r.hex.c_str(), (unsigned long long)r.count);
             }
             ImGui::TextDisabled("%s: %llu good, %llu repaired, %llu lost", tr("Blocks"), (unsigned long long)fm.rds.blocksGood,
                                 (unsigned long long)fm.rds.blocksCorrected, (unsigned long long)fm.rds.blocksBad);
