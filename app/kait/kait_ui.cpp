@@ -8,12 +8,15 @@
 #include "../panels/tx_state.h"
 #include "dect2/kait/kait_frame.h"
 #include "dect2/kait/kait_image.h"
+#include "dect2/kait/kait_save.h"
 #include "dect2/kait/kait_tel.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <cstring>
+#include <ctime>
 #include <filesystem>
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -27,6 +30,8 @@ struct Pic {
     uint64_t seq = 0;
     std::string saveMsg;
     enhui::LiveTex enh;   // the Enhance control on the picture
+    bool autoSave = false, autoLoaded = false;
+    std::shared_ptr<const dect2::kait::Image> savedImg;   // the picture auto-save wrote last
 } P;
 
 void uploadPicture(const dect2::KaitTelemetry& t) {
@@ -49,18 +54,42 @@ void uploadPicture(const dect2::KaitTelemetry& t) {
     P.seq = t.imageSeq;
 }
 
+bool writePicturePng(const dect2::kait::Image& im, const std::string& path) {
+    std::vector<uint8_t> rgba((size_t)im.w * (size_t)im.h * 4);
+    for (size_t i = 0; i < (size_t)im.w * (size_t)im.h; i++) {
+        rgba[4 * i] = im.rgb[3 * i];
+        rgba[4 * i + 1] = im.rgb[3 * i + 1];
+        rgba[4 * i + 2] = im.rgb[3 * i + 2];
+        rgba[4 * i + 3] = 255;
+    }
+    return gfx::writePng(path.c_str(), rgba.data(), im.w, im.h);
+}
+
 void savePicture(const dect2::KaitTelemetry& t) {
     if (!t.image) return;
     const std::string path = saveFileDialog("kait.png");
     if (path.empty()) return;
-    std::vector<uint8_t> rgba((size_t)t.image->w * (size_t)t.image->h * 4);
-    for (size_t i = 0; i < (size_t)t.image->w * (size_t)t.image->h; i++) {
-        rgba[4 * i] = t.image->rgb[3 * i];
-        rgba[4 * i + 1] = t.image->rgb[3 * i + 1];
-        rgba[4 * i + 2] = t.image->rgb[3 * i + 2];
-        rgba[4 * i + 3] = 255;
-    }
-    P.saveMsg = gfx::writePng(path.c_str(), rgba.data(), t.image->w, t.image->h) ? "saved " + path : "could not write " + path;
+    P.saveMsg = writePicturePng(*t.image, path) ? "saved " + path : "could not write " + path;
+}
+
+// Auto-save: a picture whose burst is fully received (every layer good) goes to <data folder>/kait/<local time>.png, once per picture.
+void autoSavePicture(const dect2::KaitTelemetry& t) {
+    if (!P.autoSave || !t.image || !t.headerOk || t.nLayers <= 0 || t.layersComplete < t.nLayers || t.image == P.savedImg) return;
+    const dect2::kait::Image& im = *t.image;
+    if (im.w <= 0 || im.h <= 0 || im.rgb.size() < (size_t)im.w * (size_t)im.h * 3) return;
+    P.savedImg = t.image;   // held, so the same picture is not written again on the next frame
+    const std::string dir = plat::dataDir() + "/kait";
+    std::error_code ec;
+    std::filesystem::create_directories(std::filesystem::path(reinterpret_cast<const char8_t*>(dir.c_str())), ec);
+    const std::time_t now = std::time(nullptr);
+    std::tm lt{};
+#ifdef _WIN32
+    localtime_s(&lt, &now);
+#else
+    localtime_r(&now, &lt);
+#endif
+    const std::string path = dir + "/" + dect2::kait::pictureFileName(lt);
+    P.saveMsg = writePicturePng(im, path) ? "saved " + path : "could not write " + path;
 }
 
 void tab(App& a) {
@@ -98,6 +127,12 @@ void tab(App& a) {
         if (ImGui::Button("Save picture...")) savePicture(t);
         if (!P.saveMsg.empty()) { ImGui::SameLine(); ImGui::TextDisabled("%s", P.saveMsg.c_str()); }
     }
+    if (!P.autoLoaded) { P.autoLoaded = true; P.autoSave = plat::prefs().getB("kaitAutoSave", false); }
+    if (ImGui::Checkbox(tr("Auto-save pictures"), &P.autoSave)) plat::prefs().setB("kaitAutoSave", P.autoSave);
+    ImGui::SameLine();
+    ImGui::TextDisabled("(?)");
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Saves each picture as a PNG once every layer of its burst is received, into the data folder under kait, named by the time it was saved."));
+    autoSavePicture(t);
     ImGui::Spacing();
 
     char b[200];
