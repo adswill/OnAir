@@ -124,12 +124,11 @@ FrameInfo AmbeProtector::process(const char fr[4][24], const uint8_t rel[4][24],
         have_ = true; repeats_ = 0;
         return fi;
     }
-    // conceal: repeat the last good frame with a falling gain, then silence
+    // conceal: the first bad frame in a row repeats the last good frame once, every later one is muted (never invented speech)
     fi.concealed = true; fi.repaired = false;
     concealedFrames++; repairedFrames -= fi.c0Flips + fi.c1Flips > 0 ? 1 : 0;
     repeats_++;
-    static const float kGain[kMaxRepeats + 1] = {1.f, 0.7f, 0.4f, 0.15f};
-    fi.gain = repeats_ <= kMaxRepeats ? kGain[repeats_] : 0.f;
+    fi.gain = repeats_ <= kMaxRepeats ? 1.f : 0.f;
     if (have_) memcpy(out, last_, 96);
     else fi.gain = 0.f;
     return fi;
@@ -139,6 +138,25 @@ FrameInfo AmbeProtector::processHard(const char fr[4][24], char out[4][24]) {
     uint8_t rel[4][24];
     memset(rel, 128, sizeof(rel));
     return process(fr, rel, out);
+}
+
+FrameInfo FrameConcealer::step(const char* in, char* out, size_t n, bool bad, int errs) {
+    FrameInfo fi;
+    frames++;
+    if (!bad) {
+        memcpy(out, in, n);
+        last_.assign(in, in + n);
+        have_ = true; repeats_ = 0;
+        fi.c0Flips = errs; fi.repaired = errs > 0;
+        if (fi.repaired) repairedFrames++;
+        return fi;
+    }
+    fi.concealed = true;
+    concealedFrames++;
+    repeats_++;
+    fi.gain = repeats_ == 1 ? 0.7f : 0.f;
+    if (have_) memcpy(out, last_.data(), n); else { memcpy(out, in, n); fi.gain = 0.f; }
+    return fi;
 }
 
 void permuteReliability(const int perm[96], const uint8_t rel72[72], uint8_t rel[4][24]) {

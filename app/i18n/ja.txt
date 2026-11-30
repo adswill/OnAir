@@ -2394,50 +2394,11 @@ Save the rewind	巻き戻しを保存
 Seconds to keep after the event	イベント後に保持する秒数
 FM broadcast	FMラジオ
 Airband	航空無線
-DAB / VHF band III	DAB / VHFバンドIII
-UHF TV	UHFテレビ
-868 MHz ISM	868 MHz ISM
-ADS-B 1090 MHz	ADS-B 1090 MHz
-Measuring %s (%d/%d)	%s を測定中 (%d/%d)
 Pick a radio first (the test signal and files cannot be measured)	先に無線機を選んでください (テスト信号とファイルは測定できません)
-None of the measuring bands is inside this radio's range	測定する帯域がこの無線機の範囲内にありません
-%s: the ADC is overloaded (%.2f%% of the samples clip). Lower the gain or add an attenuator.	%s: ADC が過負荷です (サンプルの %.2f%% がクリップしています)。ゲインを下げるか、アッテネータを入れてください。
-%s: a strong signal (%.0f dB over the floor) overloads the ADC while other bands are starved at this gain. Add a band-stop filter for that band (an FM notch for the FM band) instead of lowering the gain.	%s: 強い信号 (ノイズフロアより %.0f dB 上) が ADC を過負荷にしていて、このゲインでは他の帯域の信号が弱すぎます。ゲインを下げる代わりに、その帯域用のバンドストップフィルタ (FM 帯なら FM ノッチ) を入れてください。
-%s: the ADC level is high (%.1f dBFS rms), little headroom is left for strong signals. Lower the gain a little.	%s: ADC のレベルが高く (%.1f dBFS rms)、強い信号に対する余裕がほとんどありません。ゲインを少し下げてください。
-%s: the receiver noise is only %.1f dB above the ADC's own, so weak signals are lost. Raise the gain.	%s: 受信機のノイズが ADC 自身のノイズより %.1f dB しか高くないため、弱い信号が失われます。ゲインを上げてください。
-%s: the receiver noise is only %.1f dB above the ADC's own and the gain is already at its maximum. Add a low-noise amplifier (LNA) next to the antenna.	%s: 受信機のノイズが ADC 自身のノイズより %.1f dB しか高くなく、ゲインはすでに最大です。アンテナのそばに低雑音アンプ (LNA) を入れてください。
-%s: the gain could be about %.0f dB lower without losing sensitivity, which gives more headroom against strong signals.	%s: 感度を落とさずにゲインを約 %.0f dB 下げられます。強い信号に対する余裕が増えます。
-%s: the noise floor is %.0f dB higher than in the quietest band. Look for a local noise source (LED lighting, switching power supplies, computers), move the antenna away from it, or add a ferrite choke on the cable.	%s: ノイズフロアが最も静かな帯域より %.0f dB 高くなっています。近くのノイズ源 (LED 照明、スイッチング電源、パソコン) を探し、アンテナを離すか、ケーブルにフェライトコアを付けてください。
-No %s stations were found, though there are normally some. Check the antenna and the cable; the band may also be empty in your area.	%s の局が見つかりませんでした。通常はいくつかあるはずです。アンテナとケーブルを確認してください。お住まいの地域でその帯域が空いている可能性もあります。
-The strongest %s station is only %.0f dB over the noise (a healthy antenna gives at least %.0f dB). Move the antenna higher or outdoors, or add a band filter and an LNA.	最も強い %s の局でもノイズより %.0f dB しか高くありません (良いアンテナなら少なくとも %.0f dB)。アンテナを高い場所か屋外に移すか、バンドフィルタと LNA を追加してください。
-The radio's clock is %+.1f ppm off. Enter %+.1f as the frequency correction (ppm) in the radio's settings.	無線機のクロックが %+.1f ppm ずれています。無線機の設定の周波数補正 (ppm) に %+.1f を入力してください。
-The radio's clock is %+.1f ppm off: fine.	無線機のクロックのずれは %+.1f ppm: 問題ありません。
-ADS-B range is short: the farthest aircraft was %.0f nm away (a clear outdoor antenna reaches 150 nm or more); the weakest direction is around %.0f degrees. Move the antenna higher, with a clear view of the sky.	ADS-B の到達距離が短いです。最も遠い航空機は %.0f nm でした (見通しの良い屋外アンテナなら 150 nm 以上届きます)。最も弱い方向は約 %.0f 度です。空がよく見える高い場所にアンテナを移してください。
-No aircraft at all in %.0f sectors of 10 degrees starting at %.0f degrees, while the neighbouring directions reach far: something blocks the view there (a wall, a hill, a building).	%.0f 度から始まる 10 度ごとの %.0f 個のセクターで航空機が 1 機も見つかりません。隣接する方向は遠くまで届いているので、そこで何か (壁、丘、建物) が視界をふさいでいます。
-ADS-B range: not enough positions yet. Run the ADS-B mode with the antenna position set for a few minutes, then run the report again.	ADS-B の到達距離: 位置情報がまだ足りません。アンテナ位置を設定して ADS-B モードを数分動かしてから、もう一度レポートを実行してください。
-Nothing wrong found. The gain, noise floor and reference stations look healthy.	問題は見つかりませんでした。ゲイン、ノイズフロア、基準局は良好です。
-Station health report	局の状態レポート
-Gain: %.0f dB	ゲイン: %.0f dB
-%s: noise floor %.1f dBFS per bin, ADC margin %.1f dB, strongest signal %.0f dB over the floor, ADC level %.1f dBFS, clipping %.2f%%	%s: ノイズフロア 1 ビンあたり %.1f dBFS、ADC マージン %.1f dB、最強信号はフロアより %.0f dB 上、ADC レベル %.1f dBFS、クリップ %.2f%%
-   %s stations found: %d, strongest %.0f dB over the floor	   見つかった %s の局: %d、最強はフロアより %.0f dB 上
-The numbers are relative to the receiver itself (not calibrated to dBm).	数値は受信機自身を基準にした相対値です (dBm には校正されていません)。
-Station health	局の状態
-Measures the noise floor and the ADC level on a few bands, looks for FM, DAB and DVB-T stations, and tells you what to change at the antenna. The receiver stops while it measures (about a minute).	いくつかの帯域でノイズフロアと ADC レベルを測り、FM、DAB、DVB-T の局を探して、アンテナで何を変えるべきかを教えます。測定中は受信が止まります (約 1 分)。
-known carrier MHz (optional)	既知のキャリア MHz (任意)
 A carrier whose frequency you trust (an ATSC pilot, a cell tower's beacon, a time signal). The report gives the radio's clock error in ppm from it. Leave at 0 to skip.	周波数を信頼できるキャリア (ATSC パイロット、携帯基地局のビーコン、標準時信号など)。レポートはそこから無線機のクロック誤差を ppm で出します。0 のままにすると省略します。
-Save report...	レポートを保存...
-Save as JSON...	JSON で保存...
-Noise floor	ノイズフロア
-ADC margin	ADC マージン
-%.1f dBFS	%.1f dBFS
-%.0f dB	%.0f dB
 none found	見つかりません
-%s: %d, best %.0f dB	%s: %d、最良 %.0f dB
 Clock error: %+.2f ppm (%+.0f Hz at %.4f MHz)	クロック誤差: %+.2f ppm (%+.0f Hz、%.4f MHz にて)
 No carrier found at the frequency given	指定した周波数にキャリアが見つかりません
-What to do	対処方法
-ADS-B range by direction	方向別の ADS-B 到達距離
-Check station	局をチェック
 # interference hunter
 Unknown	不明
 Switching power supply	スイッチング電源
@@ -4069,3 +4030,442 @@ Smooth the spectrum line	スペクトラム線を滑らかに
 Mild smoothing passes over the line; As the look keeps the look's own choice.	線に軽い平滑化をかけます。「見た目に従う」はその見た目の設定を使います。
 As the look|Off|1|2|3|4	見た目に従う|オフ|1|2|3|4
 Frequency scale	周波数目盛り
+Frequencies, or offsets from the tuned frequency.	周波数、または同調周波数からのオフセット。
+As the look|Frequencies|Offsets from the tuned frequency	表示形式|周波数|同調周波数からのオフセット
+Scale text size	スケール文字の大きさ
+Size of the scale numbers, times the look's own.	スケールの数字の大きさ (表示形式の設定に対する倍率)。
+The wheel zoom eases in over a few frames. Off: it jumps.	ホイールによるズームは数フレームかけて滑らかになります。オフ: 即座に切り替わります。
+Waterfall floor below the noise (dB)	ノイズフロア未満の滝表示の下限 (dB)
+With the range following the noise floor: how far under the noise the darkest colour sits.	範囲をノイズフロアに追従させる場合: 最も暗い色がノイズより何 dB 下にくるか。
+Waterfall range (dB)	滝表示の範囲 (dB)
+With the range following the noise floor: from the darkest to the brightest colour.	範囲をノイズフロアに追従させる場合: 最も暗い色から最も明るい色までの幅。
+Default range: bottom (dB)	既定の範囲: 下限 (dB)
+Where the spectrum's scale starts after Reset and the range key (Ctrl+Home by default).	リセットと範囲キー (既定は Ctrl+Home) で、スペクトラムの目盛りが始まる位置。
+Default range: top (dB)	既定の範囲: 上限 (dB)
+Where the spectrum's scale ends after Reset and the range key.	リセットと範囲キーで、スペクトラムの目盛りが終わる位置。
+Range keys step (dB)	範囲キーの刻み幅 (dB)
+How far the range keys (Ctrl+Up and Ctrl+Down by default) move the scale.	範囲キー (既定は Ctrl+上下) で目盛りが動く量。
+Spectrum click	スペクトラムのクリック
+Retune the radio or only move the decode offset (sticky LO).	受信機ごと同調するか、復号のオフセットだけを動かすか (固定 LO)。
+Click centres the radio	クリックで受信機の中心を移動
+A click on the spectrum puts the radio centre there.	スペクトラムをクリックすると、受信機の中心がその位置に移ります。
+Tune: press on the spectrum or waterfall to tune there and drag to keep tuning, Shift or Ctrl for fine steps; drag the frequency scale, right- or middle-drag, or the wheel over the scale to pan. Pan: a drag moves the view and a click tunes (the old OnAir).	同調: スペクトラムや滝表示を押すとその位置に合わせ、ドラッグで同調し続けます。Shift または Ctrl で細かく調整。周波数目盛りをドラッグ (右またはミドルドラッグ)、または目盛り上のホイールで表示を移動。表示移動: ドラッグで表示を動かし、クリックで同調します (従来の OnAir)。
+Dragging the band moves the tuned frequency	帯域をドラッグすると同調周波数が動く
+When you drag the view past the edge of the band, the tuned frequency moves with the radio. Off: only the radio centre moves.	表示を帯域の端を越えてドラッグすると、同調周波数も受信機と一緒に動きます。オフ: 受信機の中心だけが動きます。
+Click snaps to a multiple of (Hz)	クリック時に次の倍数に合わせる (Hz)
+0 uses the mode's own step.	0 でモード自身の刻み幅を使います。
+Measure the channel width by itself	チャンネル幅を単独で測定
+The engine measures the width and switches (DVB).	エンジンが幅を測定して切り替えます (DVB)。
+Automatic gain	自動ゲイン
+The radio's gain is set by itself (Auto in the gain control); off: the gains you set.	受信機のゲインを自動で設定します (ゲイン調整の Auto)。オフ: 設定したゲインを使います。
+Remove the DC spike	DC スパイクを除去
+Takes the centre spike of the radio out of the samples.	受信機の中心にあるスパイクをサンプルから取り除きます。
+Correct IQ imbalance	IQ の不均衡を補正
+Removes the mirror image a radio's IQ imbalance makes.	受信機の IQ の不均衡によって生じる鏡像を取り除きます。
+Tune off-centre by itself	中心をずらして自動で同調
+Keeps the wanted signal away from the radio's centre spike.	受信した信号を受信機の中心スパイクから遠ざけます。
+Notch fixed spurs	固定スプリアスをノッチ
+Finds carriers that never move (the radio's own) and removes them.	動かない搬送波 (受信機自身のもの) を見つけて取り除きます。
+Cuts short pulses (ignition, power lines).	短いパルス (点火ノイズ、送電線) を切り取ります。
+Noise blanker threshold	ノイズブランカーのしきい値
+Times the mean level that counts as a pulse. Lower cuts more.	パルスとみなす平均レベルの倍率。下げるほど多く切ります。
+Noise blanker width (us)	ノイズブランカーの幅 (us)
+How long each cut is.	1 回に切り取る長さ。
+Video pop-out stays on top	切り出した映像を最前面に
+The pop-out video window stays above other windows.	切り出した映像ウィンドウを他のウィンドウより前に保ちます。
+Show subtitles	字幕を表示
+Subtitles of the video modes, when the station sends them.	放送が字幕を送っている場合、映像モードの字幕を表示します。
+TV sound speakers	TV 音声のスピーカー
+Automatic plays 5.1 or 7.1 TV sound (Dolby Digital, Dolby Digital Plus, the bed of Dolby Atmos) on as many speakers as the output device has, and mixes it to stereo otherwise. Or always stereo, stereo with Dolby Surround (Lt/Rt) matrix for a surround decoder, 5.1 or 7.1.	自動: 5.1 または 7.1 の TV 音声 (Dolby Digital、Dolby Digital Plus、Dolby Atmos のベッド) を、出力機器のスピーカー数に合わせて再生し、足りない場合はステレオにミックスします。ステレオ固定、Dolby Surround (Lt/Rt) マトリクス付きステレオ、5.1、7.1 も選べます。
+Automatic (the device's speakers)|Stereo|Stereo, Dolby Surround (Lt/Rt)|5.1|7.1	自動 (機器のスピーカー)|ステレオ|ステレオ、Dolby Surround (Lt/Rt)|5.1|7.1
+Pass Dolby audio through to my receiver (bitstream, experimental)	Dolby 音声をレシーバーへそのまま送る (ビットストリーム、実験的)
+Sends Dolby Digital and Dolby Digital Plus (with its Dolby Atmos) untouched over HDMI or optical to an AV receiver or soundbar, which decodes it: OnAir decodes nothing. Works only with devices that accept a bitstream; a laptop's own speakers cannot take it. Not tested on real hardware yet. The volume is then set on the receiver.	Dolby Digital と Dolby Digital Plus (Dolby Atmos を含む) を加工せず HDMI または光デジタルで AV レシーバーやサウンドバーへ送り、そこで復号します。OnAir では復号しません。ビットストリームに対応した機器でのみ動作し、PC 内蔵スピーカーでは使えません。実機での試験はまだです。音量はレシーバーで設定します。
+Output device	出力機器
+The sound output for every mode that has not picked its own in its Audio pop-up. Default: the system's.	各モードの Audio ポップアップで個別に選ばれていない場合に使う音声出力。既定: システムの設定。
+Audio AGC for new modes	新しいモードの音声 AGC
+The audio level control a mode starts with the first time you use it. Each mode keeps its own after that.	モードを初めて使うときの音量制御の初期値。以降はモードごとに保存されます。
+Off|Fast|Slow	オフ|高速|低速
+Squelch for new modes	新しいモードのスケルチ
+The squelch a mode starts with the first time you use it: off, by level, or by speech-to-noise.	モードを初めて使うときのスケルチの初期値: オフ、レベル、または音声対雑音比。
+Off|Level|Speech to noise	オフ|レベル|音声対雑音比
+Squelch opens at (dB)	スケルチが開く値 (dB)
+Level squelch: dBFS. Speech to noise: dB.	レベルスケルチ: dBFS。音声対雑音比: dB。
+FM bass (dB)	FM の低音 (dB)
+Tone control of FM broadcast.	FM 放送の音色調整。
+FM treble (dB)	FM の高音 (dB)
+FM warm sound	FM のソフトサウンド
+A gentle -3 dB above 6 kHz.	6 kHz 以上を約 -3 dB 緩やかに下げます。
+FM audio bandwidth	FM の音声帯域
+Full is 15 kHz; narrower is quieter on a weak station.	全帯域は 15 kHz。狭くすると弱い局で音が静かになります。
+Full (15 kHz)|12 kHz|8 kHz|5 kHz	全帯域 (15 kHz)|12 kHz|8 kHz|5 kHz
+Hide short drop-outs	途切れを短く埋める
+Fills short gaps in TV and DAB sound instead of a click.	TV や DAB の短い音声途切れを、クリック音ではなく補間で埋めます。
+Loudness boost (dB)	ラウドネス増幅 (dB)
+Extra gain after the volume slider, with a soft limiter against clipping. Raise it when the sound is too quiet even at full volume; 0 is the old level.	音量スライダーの後に追加のゲインを加え、クリップを防ぐソフトリミッターを付けます。全開でも小さい場合に上げてください。0 が従来の音量です。
+Sound card rate (Hz)	サウンドカードのレート (Hz)
+The sample rate of the sound card input and output.	サウンドカードの入出力のサンプルレート。
+Passthrough output	パススルー出力
+The output that goes to the receiver. Empty: the TV sound's output. Linux: an ALSA device such as hdmi:CARD=0,DEV=0 (the receiver's HDMI port).	レシーバーへ送る出力。空欄: TV 音声の出力。Linux: ALSA デバイス (例: hdmi:CARD=0,DEV=0 はレシーバーの HDMI 端子)。
+IQ recording format	IQ 録音の形式
+8-bit (small), float (exact) or X-Midas BLUE .tmp with float samples.	8 ビット (小容量)、float (正確)、または float サンプルの X-Midas BLUE .tmp。
+Recordings folder	録音フォルダー
+Where recordings (IQ, audio, images, logs) are saved. Choose your own folder; default is inside the data folder.	録音 (IQ、音声、画像、ログ) の保存先。好きなフォルダーを選べます。既定はデータフォルダー内です。
+Data folder	データフォルダー
+Where recordings, layouts and settings live.	録音、レイアウト、設定の保存先。
+IQ file name	IQ ファイル名
+Tokens: {mode} {freq} (MHz) {khz} {rate} (Msps) {date} {time} {utcdate} {utctime}. Empty: onair_{mode}_{freq}MHz_{rate}Msps_{date}-{time}. Keep {freq}MHz and {rate}Msps so OnAir can read the file back.	置換文字: {mode} {freq} (MHz) {khz} {rate} (Msps) {date} {time} {utcdate} {utctime}。空欄: onair_{mode}_{freq}MHz_{rate}Msps_{date}-{time}。OnAir が読み戻せるよう {freq}MHz と {rate}Msps は残してください。
+Split IQ recordings every (MB)	IQ 録音を指定サイズごとに分割 (MB)
+Starts a new file when one reaches this size. 0: one file.	1 ファイルがこのサイズに達すると新しいファイルを開始します。0: 分割しない。
+Stop recording below free space (MB)	空き容量がこの値を下回ると IQ 録音を停止 (MB)
+An IQ recording stops when the disk has less than this left. 0: only when it is full.	ディスクの空きがこの値未満になると IQ 録音が止まります。0: 満杯になったときだけ止まります。
+SigMF metadata beside IQ files	IQ ファイルと一緒に SigMF メタデータを保存
+A .sigmf-meta file with the frequency, rate and mode next to each recording.	録音ごとに、周波数・レート・モードを記した .sigmf-meta ファイルを作ります。
+Audio recording format	音声録音の形式
+WAV, FLAC or MP3 (MP3 needs the LAME library).	WAV、FLAC、または MP3 (MP3 には LAME ライブラリが必要)。
+Record audio only while there is sound	音がある間だけ音声を録音
+Leaves the silence out.	無音部分を除きます。
+One audio file per transmission	送信ごとに 1 つの音声ファイル
+A new file each time the sound starts again.	音が再び鳴り始めるたびに新しいファイルを作ります。
+Keep recording audio across retunes	再同調をまたいで音声録音を続ける
+Off: a retune ends the file.	オフ: 再同調するとファイルは終わります。
+FM: force mono	FM: 強制モノラル
+A weak station is quieter in mono.	弱い局はモノラルの方が静かに聞こえます。
+FM stereo	FM ステレオ
+Auto, mono, or stereo whenever a pilot is there.	自動、モノラル、またはパイロット信号があるときのステレオ。
+FM de-emphasis	FM のディエンファシス
+50 us (Europe, most of the world) or 75 us (Americas); Off for a flat response.	50 us (欧州、世界の多く)、75 us (南北アメリカ)。フラットにするにはオフ。
+RDS meanings	RDS の意味
+Auto picks RBDS for odd tenths of a MHz; or force RDS (Europe) or RBDS (US).	自動: 0.1 MHz の奇数位置では RBDS を使用。または RDS (欧州) / RBDS (米国) を固定。
+FM squelch (dB SNR)	FM スケルチ (dB SNR)
+0 is off.	0 でオフ。
+Default|1 min|5 min|30 min|1 h|6 h|24 h|Never|Custom	既定|1 分|5 分|30 分|1 時間|6 時間|24 時間|なし|カスタム
+Teletext start page	テレテキストの開始ページ
+The page the teletext view opens on.	テレテキスト表示を開いたときに表示されるページ。
+Preferred TV language	優先 TV 言語
+Language code for audio and subtitle choice, e.g. eng.	音声と字幕の選択に使う言語コード (例: eng)。
+TV pause buffer (MB)	TV の一時停止バッファー (MB)
+How much of the TV service is kept so Pause can go on later.	一時停止後に再開できるよう保持する TV 番組の量。
+Station latitude	局の緯度
+Degrees, north positive. Used by the maps, passes, ADS-B and distances.	度単位、北が正。地図、パス、ADS-B、距離計算に使います。
+Station longitude	局の経度
+Degrees, east positive.	度単位、東が正。
+Station locator	局のロケーター
+The Maidenhead locator of the position above. Type a locator or coordinates here and the latitude and longitude follow. The FT8, WSPR, PSK Reporter and Winlink locators use it unless you choose another there.	上記位置のメイデンヘッドロケーター。ここにロケーターか座標を入力すると緯度・経度も変わります。FT8、WSPR、PSK Reporter、Winlink のロケーターは、別に選んでいない限りこれを使います。
+Station height (m)	局の高さ (m)
+Height of the antenna above sea level in metres. Used by the pass planner's look angles and Doppler.	アンテナの海抜高さ (メートル)。パスプランナーの仰角とドップラーに使います。
+Station name	局の名前
+A name for this place (e.g. Home, Field day). Shown in exports; every screen uses the same one.	この場所の名前 (例: 自宅、フィールドデー)。書き出しに表示され、どの画面でも同じ名前を使います。
+Show my location on maps	地図に自分の位置を表示
+A marker at the station position on every map, and the distance and bearing from it to the pointer and to the selected object. Nothing is drawn until a position is set.	全地図に局の位置マーカーを表示し、マーカーからポインターと選択中の対象までの距離と方位を示します。位置を設定するまでは何も表示されません。
+Range rings around my location	自分の位置の周りの範囲リング
+Circles around the marker at the distances below.	上の距離ごとに、マーカーの周りに円を描きます。
+Range ring distances	範囲リングの距離
+Comma separated, in the distance unit of Settings > Units (nm or km), up to 8, e.g. 50,100,200.	カンマ区切り、設定 > 単位 の距離単位 (nm または km) で、最大 8 個。例: 50,100,200。
+Keys, mouse buttons and wheel	キー、マウスボタン、ホイール
+Every action with its keys: Set records a key, Clear removes it, Default puts it back. Conflicts are marked; import and export the whole set.	各操作のキー割り当て。設定で記録、クリアで削除、既定に戻すで初期化。競合は印が付きます。全体を読み込み・書き出しできます。
+Mouse wheel changes sliders	マウスホイールでスライダーを変更
+On (default): the wheel over a slider changes its value. Off: the wheel scrolls the panel instead, and sliders change only by dragging, clicking or the keyboard.	オン (既定): スライダー上のホイールで値を変えます。オフ: ホイールはパネルをスクロールし、スライダーはドラッグ・クリック・キーボードでのみ変わります。
+System notifications	システム通知
+Alerts (watch lists, automations, pass reminders) also go to the system's notification centre.	アラート (監視リスト、自動化、パスのリマインダー) をシステムの通知センターにも送ります。
+Banner in OnAir	OnAir 内のバナー
+Alerts show a banner at the top of the OnAir window.	アラートを OnAir ウィンドウの上部にバナーで表示します。
+Banner time (seconds)	バナーの表示時間 (秒)
+How long the banner stays.	バナーを表示する時間。
+Alert sounds	アラート音
+Alerts that play a sound play it. Off: silent.	音付きのアラートは音を鳴らします。オフ: 無音。
+Quiet hours	おやすみ時間
+No system notifications and no alert sounds between the two times below (the banner still shows).	下の 2 つの時刻の間は、システム通知とアラート音を止めます (バナーは表示されます)。
+Quiet from (minutes after midnight)	この時刻から静音 (深夜 0 時からの経過分)
+e.g. 1320 is 22:00. Local time.	例: 1320 は 22:00。現地時間。
+Quiet until (minutes after midnight)	この時刻まで静音 (深夜 0 時からの経過分)
+e.g. 420 is 07:00. Local time.	例: 420 は 07:00。現地時間。
+Look for a new official version when the app starts.	アプリ起動時に新しい正式版を確認します。
+Offer test versions too. Off: stable only.	テスト版も提案します。オフ: 安定版のみ。
+Download updates by itself	アップデートを自動でダウンロード
+Download and install when a new version is found.	新しいバージョンが見つかったら、ダウンロードしてインストールします。
+Automatic uses GitHub; or GitHub only; or a mirror only.	自動は GitHub を使います。GitHub のみ、またはミラーのみも選べます。
+If GitHub cannot be reached, try the mirror address below for the update check.	GitHub に接続できない場合は、アップデート確認に下のミラーアドレスを使います。
+Mirror address	ミラーアドレス
+https://host/{url} or a base address. The mirror sees that you check for updates.	https://host/{url} またはベースのアドレス。ミラーからもアップデート確認が行われることが分かります。
+UDP output host	UDP 出力のホスト
+Where the transport stream output sends its packets.	トランスポートストリームのパケットを送る先。
+UDP output port	UDP 出力のポート
+The UDP port that the transport stream is sent to.	トランスポートストリームを送る UDP ポート。
+UDP output as RTP	UDP 出力を RTP で送る
+Wrap the transport stream in RTP packets. Off: plain UDP.	トランスポートストリームを RTP パケットで包みます。オフ: 通常の UDP。
+Map tile server	地図タイルサーバー
+Address of the map tiles with {z} {x} {y}. Empty: OpenStreetMap (https://tile.openstreetmap.org/{z}/{x}/{y}.png). Tiles of another server are cached apart. The server sees which map area you look at.	{z} {x} {y} を含むタイルのアドレス。空欄: OpenStreetMap (https://tile.openstreetmap.org/{z}/{x}/{y}.png)。別のサーバーのタイルは別にキャッシュされます。サーバーには見ている地図の範囲が分かります。
+Map colours	地図の色
+The background (sea) colour, grid, outline, text and tile tint of every map, with presets and a reset. The default look is unchanged until you pick a colour.	各地図の背景 (海)、グリッド、輪郭、文字、タイルの色合い。プリセットとリセットがあります。色を選ぶまで既定の見た目は変わりません。
+Map tile cache size (MB)	地図タイルのキャッシュサイズ (MB)
+When the tiles take more room, the ones used longest ago are deleted.	タイルがこのサイズを超えると、最も前に使われたものから削除します。
+Map badges	地図のバッジ
+Sign in with GitHub and earn badges for what you share to the live map (Server > Badges). Off until you sign in and turn on Earn badges; your profile and the leaderboard are on map.on-air.dev.	GitHub でサインインし、ライブマップに共有した内容でバッジを獲得します (サーバー > バッジ)。サインインして「バッジを獲得」をオンにするまでオフ。プロフィールとランキングは map.on-air.dev にあります。
+Keep map tiles between runs	地図タイルを次回起動後も保持
+Off: the tiles of a session are deleted when OnAir ends.	オフ: セッションのタイルは OnAir を終了すると削除されます。
+Streamer mode	配信モード
+Keeps private details off the screen while you stream or share it. The switches below say which. Also File > Streamer mode; a notice stays in the status line while it is on.	配信や画面共有中に、個人情報を画面から隠します。下のスイッチで対象を選べます。ファイル > 配信モードからも設定でき、オンの間はステータス行に通知が残ります。
+Hide my location	自分の位置を隠す
+The station position, locator, name and height are not shown; maps, markers, range rings, distance and bearing from home and the region guess treat the position as not set. The stored position is not changed.	局の位置、ロケーター、名前、高さは表示されません。地図、マーカー、範囲リング、自宅からの距離と方位、地域の推定は位置未設定として扱われます。保存された位置は変わりません。
+Hide callsigns and serial numbers	コールサインとシリアル番号を隠す
+The callsigns you entered for the ham uploads and services (PSKReporter, WSPRnet, SondeHub, Winlink, EchoLink, APRS, packet) and the rotator serial read as empty while Streamer mode is on, so nothing that needs them uploads or sends. Off by default. Typing in those fields while it is on does nothing; your saved values return when you turn it off.	ハムのアップロードやサービス (PSKReporter、WSPRnet、SondeHub、Winlink、EchoLink、APRS、パケット) に入力したコールサインと、ローテーターのシリアル番号が、配信モードの間は空欄として扱われ、それらを必要とする送信は行われません。既定はオフ。オンの間にこれらの欄へ入力しても反映されず、オフに戻すと保存済みの値が戻ります。
+Hide network addresses	ネットワークアドレスを隠す
+The UDP output host, the update mirror and the map tile server are not shown in Settings.	UDP 出力のホスト、アップデートのミラー、地図タイルサーバーは設定に表示されません。
+Hide file paths	ファイルパスを隠す
+The data folder path is not shown in Settings.	データフォルダーのパスは設定に表示されません。
+What leaves this computer	このコンピューターから出る通信
+The update check (when on) sends one HTTPS request to api.github.com, or to your mirror, with the header User-Agent: OnAir/<version>. GitHub therefore sees your IP address and the app version, nothing else. The plug-in Store (View > Plugins > Store) contacts its registry only when you press Refresh, open a plug-in's page or install one: HTTPS requests to the registry address with the header User-Agent: OnAir-Store/<version>; that server sees your IP address and the app version, nothing else. Sending your station to the map server and the Discord status are opt-in and off until you turn them on. The HFDL live ground-station list (below) is off until you turn it on.	アップデート確認 (オンの場合) は、api.github.com またはミラーへ User-Agent: OnAir/<version> ヘッダー付きの HTTPS リクエストを 1 回送ります。GitHub に見えるのは IP アドレスとアプリのバージョンだけです。プラグインストア (表示 > プラグイン > ストア) は、更新を押した時、プラグインのページを開いた時、またはインストールした時だけレジストリに接続します (User-Agent: OnAir-Store/<version>)。局の情報を地図サーバーへ送ることと Discord の状態表示は任意で、オンにするまでオフです。HFDL のライブ地上局一覧 (下記) もオンにするまでオフです。
+Casting to a TV or speaker	テレビやスピーカーへのキャスト
+OnAir looks for TVs, speakers and Chromecasts on your network only when you press Find devices in the Cast list: one search packet (SSDP or mDNS) goes to your local network, never to the Internet. Casting sends the playing service from this computer to that device on your own network, using an address with a secret key; nothing is uploaded.	OnAir がテレビ、スピーカー、Chromecast を探すのは、キャスト一覧で「機器を検索」を押した時だけです。検索パケット 1 つ (SSDP または mDNS) が自分のローカルネットワークに送られ、インターネットには送られません。キャストは再生中のサービスをこのコンピューターから自分のネットワーク上の機器へ送るもので、何もアップロードされません。
+Fetch online map tiles	オンライン地図タイルを取得
+The map screens load OpenStreetMap tiles (or your tile server's). Only tile numbers are sent; the server sees your IP address and the area. Off: offline maps only.	地図画面は OpenStreetMap (またはタイルサーバー) のタイルを読み込みます。送られるのはタイル番号だけですが、サーバーには IP アドレスと地域が見えます。オフ: オフライン地図のみ。
+HFDL: live ground-station list (hfdl.observer)	HFDL: ライブ地上局一覧 (hfdl.observer)
+The HFDL Nearby view and the automatic band choice ask hfdl.observer which frequencies the ground stations use now: one HTTPS request to hfdl.observer/active.json at most every few minutes, only while the view is open or a band choice is automatic, with the header User-Agent: OnAir/<version>. The site sees your IP address and the app version; your position is never sent. Off: the squitters this receiver hears only. Never in Offline mode.	HFDL の近くの局の表示と自動の帯域選択は、地上局が今使っている周波数を hfdl.observer に問い合わせます。リクエストは hfdl.observer/active.json へ、数分に 1 回を上限に、表示中または帯域選択が自動の間だけ送られ、User-Agent: OnAir/<version> ヘッダー付きです。サイトに見えるのは IP アドレスとアプリのバージョンで、位置は送られません。オフ: この受信機が聞こえる電波のみ。オフラインモードでは決して使いません。
+HFDL live list: minutes between requests	HFDL ライブ一覧: リクエスト間隔 (分)
+How often the live ground-station list is asked for while it is used (2 minutes at the least).	使用中にライブ地上局一覧を取得する頻度 (最短 2 分)。
+Low power mode	省電力モード
+Slower redraws and background work to save battery.	バッテリーを節約するため、描画と裏での処理を遅くします。
+Save power when hidden	非表示時は省電力
+Slower spectrum updates while the window is hidden or minimised.	ウィンドウが非表示または最小化されている間、スペクトラムの更新を遅くします。
+No drawing while the window is minimised or hidden. Decoding goes on.	ウィンドウが最小化または非表示の間は描画しません。復号は続きます。
+Use GPU where available	可能な場合は GPU を使う
+Error correction (LDPC, Viterbi) runs on the graphics card for the modes that have a GPU stage. Off: the CPU does it all. The decoded result is the same.	GPU 段のあるモードでは、誤り訂正 (LDPC、Viterbi) をグラフィックスカードで行います。オフ: すべて CPU。復号結果は同じです。
+GPU per mode	モード別の GPU
+Override the tick above for one mode. Modes without a GPU stage show a disabled tick and the reason.	一つのモードについて上のチェックを上書きします。GPU 段のないモードは、無効のチェックと理由を表示します。
+DVB error correction on	DVB の誤り訂正をオン
+CPU, GPU or Automatic (default) for the DVB-T2 LDPC decoder.	DVB-T2 LDPC デコーダー用の CPU、GPU、または自動 (既定)。
+Performance overlay	性能オーバーレイ
+Frame rate, CPU per thread and wake-ups in a corner.	フレームレート、スレッドごとの CPU 使用率、起床回数を隅に表示します。
+Plug-ins	プラグイン
+Add your own decoders as plug-ins (a native library plus a manifest). Plug-ins are listed in the mode list under PLUGINS. They run native code with this program's rights: install only ones you trust. The Store tab installs signed plug-ins from a registry when you ask (nothing is fetched by itself).	独自の復号器をプラグインとして追加できます (ネイティブライブラリとマニフェスト)。プラグインはモード一覧の PLUGINS に表示されます。このプログラムの権限でネイティブコードを実行するため、信頼できるものだけを入れてください。ストアタブは、依頼した時だけレジストリから署名付きプラグインを入れます (自動では取得しません)。
+Scripts and rules	スクリプトとルール
+Run a program or script when something is decoded, with the decoded fields in its arguments. Off until you tick Allow running programs in Automations.	何かが復号された時に、復号したフィールドを引数にしてプログラムやスクリプトを実行します。自動化で「プログラムの実行を許可」にチェックするまでオフ。
+Settings profiles	設定プロファイル
+Save every setting of this window and the keys under a name, switch between them (e.g. Home, Portable, Night), and export or import a profile as a file.	このウィンドウのすべての設定とキーに名前を付けて保存し、切り替えられます (例: 自宅、ポータブル、夜間)。プロファイルはファイルとして書き出し・読み込みできます。
+Verbose logging	詳細ログ
+USB transfer counts, data rates, stall restarts and frame times in the log. For bug reports.	ログに USB 転送の回数、データ速度、停止からの再開、フレーム時間を記録します。不具合報告用。
+FFmpeg libraries	FFmpeg ライブラリ
+Bundled (default): the FFmpeg inside OnAir. External folder: your own FFmpeg build (shared libavcodec, libavutil, e.g. an official build with software codecs) is used by the optional add-ons that load FFmpeg at run time (AC-4, AVS+). OnAir ships and downloads no extra codecs; the TV, DAB and DRM decoders keep using the bundled FFmpeg.	同梱 (既定): OnAir 内の FFmpeg を使います。外部フォルダー: 自分の FFmpeg ビルド (共有 libavcodec、libavutil。ソフトウェアコーデック付きの公式ビルドなど) を、実行時に FFmpeg を読み込むオプションの追加機能 (AC-4、AVS+) が使います。OnAir は追加のコーデックを同梱も取得もしません。TV、DAB、DRM の復号器は引き続き同梱の FFmpeg を使います。
+Optional libraries and codecs	オプションのライブラリとコーデック
+Every library OnAir loads at run time and does not ship (MP3, AAC, voice codecs, radio drivers), with found or missing, the folder to put it in and the official source.	OnAir が実行時に読み込み、同梱しないライブラリ (MP3、AAC、音声コーデック、受信機ドライバー) の一覧。見つかったか、置くべきフォルダー、公式の入手先を表示します。
+Log SDRconnect websocket traffic	SDRconnect の WebSocket 通信を記録
+Write every message OnAir sends to and receives from SDRconnect (nRSP-ST) with a time stamp to sdrconnect-ws.log in the data folder. For bug reports. IQ data is not logged.	OnAir と SDRconnect (nRSP-ST) の間のメッセージを時刻付きで、データフォルダー内の sdrconnect-ws.log に書き出します。不具合報告用。IQ データは記録されません。
+Receiver on its own thread	受信機を専用スレッドで動かす
+At high sample rates the receiver runs on a second CPU core, behind the front end, so a fast computer keeps up with more. Automatic: from 4 Msps on a computer with 4 or more cores, not in Low power mode. The results are the same; takes effect at the next Start.	高いサンプルレートでは、受信機がフロントエンドの後ろで 2 つ目の CPU コアを使い、高速なコンピューターでより多くの帯域を処理できます。自動: 4 コア以上のコンピューターで 4 Msps 以上の時。省電力モードでは使いません。結果は同じです。次の開始時に反映されます。
+Decoding threads (-1 = automatic)	復号スレッド数 (-1 = 自動)
+How many worker threads the decoders use, 0 to 64. -1 lets OnAir choose from the number of CPU cores. A lower number leaves cores free for other programs; takes effect at the next start. The DECT2_THREADS environment variable still wins.	復号器が使うワーカースレッド数 (0〜64)。-1 は CPU コア数から OnAir が選びます。少なくすると他のプログラム用にコアが空きます。次の起動時に反映されます。DECT2_THREADS 環境変数があればそちらが優先されます。
+MIDI controller	MIDI コントローラー
+A MIDI knob moves the radio gain: the HackRF LNA and VGA, or the overall gain of a radio that has one. Set the controller numbers below. Buttons with a light (antenna power) get the light switched on and off from the app.	MIDI のノブで受信機のゲインを動かします。HackRF の LNA と VGA、またはゲイン調整を持つ受信機の全体ゲインです。下でコントローラー番号を設定してください。ライト付きのボタン (アンテナ電源) は、アプリからライトのオンとオフを切り替えます。
+MIDI port	MIDI ポート
+Part of the port's name. Empty uses the first MIDI input.	ポート名の一部。空欄: 最初の MIDI 入力を使います。
+MIDI channel (0 = any)	MIDI チャンネル (0 = すべて)
+The one channel listened to, 1 to 16; 0 listens to all.	聞くチャンネル (1〜16)。0 はすべてのチャンネルを聞きます。
+MIDI knob: LNA (controller number, -1 = none)	MIDI ノブ: LNA (コントローラー番号、-1 = なし)
+The controller number that sets the HackRF LNA (0 to 40 dB in 8 dB steps).	HackRF の LNA を設定するコントローラー番号 (0〜40 dB、8 dB 刻み)。
+MIDI knob: VGA (controller number, -1 = none)	MIDI ノブ: VGA (コントローラー番号、-1 = なし)
+The controller number that sets the HackRF VGA (0 to 62 dB in 2 dB steps).	HackRF の VGA を設定するコントローラー番号 (0〜62 dB、2 dB 刻み)。
+MIDI knob: overall gain (controller number, -1 = none)	MIDI ノブ: 全体ゲイン (コントローラー番号、-1 = なし)
+The controller number that sets the overall gain of a radio that has one (SoapySDR and native drivers).	ゲイン調整を持つ受信機の全体ゲインを設定するコントローラー番号 (SoapySDR とネイティブドライバー)。
+MIDI button: antenna power (number, -1 = none)	MIDI ボタン: アンテナ電源 (番号、-1 = なし)
+The controller or note number that switches the bias-tee (antenna power) of a radio that has it. A controller number turns it on at 64 or more and off below; a note toggles it on each press. The button's light follows the setting.	バイアス T (アンテナ電源) を持つ受信機を切り替えるコントローラーまたはノート番号。コントローラー番号は 64 以上でオン、未満でオフになります。ノートは押すたびに切り替わります。ボタンのライトは設定に従います。
+MIDI antenna power button is a note	MIDI のアンテナ電源ボタンはノート
+On: the number above is a note (a pad or key) and its light is a note too. Off: it is a controller number.	オン: 上の番号はノート (パッドまたは鍵盤) で、ライトもノートになります。オフ: コントローラー番号です。
+Save the log	ログを保存
+Write the log lines of this run to a text file in the data folder.	この実行のログ行をデータフォルダー内のテキストファイルに書き出します。
+Export or import settings	設定の書き出しと読み込み
+Write all these settings to a file, or read them back.	これらの設定をすべてファイルに書き出すか、ファイルから読み込みます。
+Reset every setting	すべての設定をリセット
+Put every setting of this window back to its default.	このウィンドウのすべての設定を既定値に戻します。
+Automatic (the device's speakers)	自動 (機器のスピーカー)
+Stereo, Dolby Surround (Lt/Rt)	ステレオ、Dolby Surround (Lt/Rt)
+The last frequency	前回の周波数
+A fixed frequency	固定の周波数
+Ask	確認する
+Always restore	いつも復元する
+Never offer	提案しない
+While receiving or recording	受信または録音中
+Always	いつも
+Every frame	毎フレーム
+60 rows/s	60 行/秒
+10 rows/s	10 行/秒
+5 rows/s	5 行/秒
+2 rows/s	2 行/秒
+1 row/s	1 行/秒
+1 row per 10 s	10 秒に 1 行
+1 row per minute	1 分に 1 行
+Soft white	ソフトホワイト
+Amber	アンバー
+Green	グリーン
+Cyan	シアン
+Yellow	イエロー
+Orange (CB safe)	オレンジ (色覚に配慮)
+Sky blue (CB safe)	空色 (色覚に配慮)
+Pink	ピンク
+Light blue	ライトブルー
+Pale cyan	淡いシアン
+Pale steel	淡いスチール
+Grey (default)	グレー (既定)
+As the look	表示形式どおり
+Speech to noise	音声対雑音比
+Full (15 kHz)	全帯域 (15 kHz)
+Current profile:	現在のプロファイル:
+Pick a saved profile	保存済みのプロファイルを選ぶ
+Switch to it	これに切り替える
+Profile %s: %d settings	プロファイル %s: 設定 %d 件
+Could not read that profile	そのプロファイルを読み込めませんでした
+Yes, delete it	はい、削除します
+Could not delete it	削除できませんでした
+Profile deleted	プロファイルを削除しました
+Name, e.g. Night	名前 (例: 夜間)
+Save the current settings as this profile	現在の設定をこのプロファイルとして保存
+Import a profile file...	プロファイルファイルを読み込む...
+That file is not a settings profile	そのファイルは設定プロファイルではありません
+Imported as profile 	プロファイルとして読み込みました
+ (Switch to it to use it)	 (使うにはこれに切り替えてください)
+Could not store the profile	プロファイルを保存できませんでした
+The mode of the last run	前回実行したモード
+Search modes	モードを検索
+The system's default	システムの既定
+That device is not connected: the system's default is used.	その機器は接続されていません: システムの既定を使います。
+Open Plug-ins...	プラグインを開く...
+Open Badges...	バッジを開く...
+Open Automations...	自動化を開く...
+Running programs is allowed.	プログラムの実行は許可されています。
+Running programs is off.	プログラムの実行はオフです。
+Open Modes shown...	表示するモードを開く...
+Open the key editor	キーエディターを開く
+Bundled (default)	同梱 (既定)
+External folder	外部フォルダー
+Folder with libavcodec and libavutil	libavcodec と libavutil があるフォルダー
+Takes effect the next time an add-on looks for its library (restart if unsure).	次にアドオンがライブラリを探すときに反映されます (不明な場合は再起動)。
+Copy path	パスをコピー
+Save log	ログを保存
+Imported %d settings	設定を %d 件読み込みました
+Reset every setting...	すべての設定をリセット...
+Every setting in this window, the keys included, goes back to its default. Continue?	キーを含め、このウィンドウのすべての設定が既定に戻ります。続けますか?
+All settings reset	すべての設定をリセットしました
+Hidden in Streamer mode	配信モードでは非表示
+restart needed	再起動が必要
+Settings##settingswin	設定##settingswin
+Search all settings	すべての設定を検索
+matching settings	一致する設定
+%d keyboard actions match	キー操作 %d 件が一致
+Show them	表示する
+Nothing matches. Try another word, e.g. colour, update, audio.	一致するものがありません。別の語を試してください (例: 色、アップデート、音声)。
+Reset this page	このページをリセット
+Advanced##adv	詳細##adv
+* marks a setting that differs from its default. Changes apply at once and are saved.	* は既定と異なる設定を示します。変更は即座に反映され、保存されます。
+Zoom in	拡大
+Zoom out	縮小
+Weather	気象
+Starting...	開始中...
+Start the receiver to see aircraft.	受信を開始すると航空機が表示されます。
+Airport weather (METAR, SPECI, TAF) found in the text of ACARS, VDL2 and HFDL messages: weather requests, D-ATIS and printer uplinks. Flight category from ceiling and visibility (FAA: LIFR, IFR, MVFR, VFR).	空港の気象 (METAR、SPECI、TAF) を ACARS、VDL2、HFDL のメッセージ本文から検出します: 気象の問い合わせ、D-ATIS、プリンターのアップリンク。雲底と視程から飛行カテゴリー (FAA: LIFR、IFR、MVFR、VFR) を求めます。
+no weather report in the messages yet	まだ気象報告はありません
+Arrival ATIS	到着 ATIS
+Departure ATIS	出発 ATIS
+ATIS	ATIS
+Registration	登録記号
+needs the ICAO address	ICAO アドレスが必要
+Flight	便名
+Altitude	高度
+From me	自局から
+set my location (View > Map)	自分の位置を設定 (表示 > 地図)
+nearest	最寄り
+ICAO or IATA code, Enter. Empty: the nearest large or medium airport to the receiver.	ICAO または IATA コード、Enter。空欄: 受信機に最も近い大型または中型の空港。
+Landed: came down near the field and reported the ground, or was lost low on the approach. Took off: from the ground (or first heard low) climbing out. Within 8 km, below 2000 ft above the field.	着陸: 飛行場の近くに降下して地上を報告したか、進入の低高度で途絶えた。離陸: 地上から (または低高度で初めて聞こえて) 上昇。飛行場から 8 km 以内、飛行場の上空 2000 ft 未満。
+Reg	登録
+Runway	滑走路
+landed	着陸
+took off	離陸
+No movements yet.	まだ動きはありません。
+A sounding from the aircraft: wind and temperature per 1000 ft layer from the last 30 minutes (Comm-B 4,4 / 5,0 / 6,0, within 80 nm).	航空機からの風と気温の観測: 直近 30 分の 1000 ft 層ごとの風と気温 (Comm-B 4,4 / 5,0 / 6,0、80 nm 以内)。
+No aircraft has sent wind or temperature yet (needs Comm-B replies: an interrogating radar nearby).	まだ風と気温を送った航空機はありません (Comm-B 応答が必要です。近くに質問するレーダーが必要)。
+tropopause	対流圏界面
+freezing level	氷点高度
+jet core	ジェット気流の中心
+Layer (ft)	層 (ft)
+Wind	風
+Temp C	気温 C
+ISA dev	ISA 偏差
+Lapse	気温減率
+Samples	標本数
+Altimetry cross-check (GNSS minus barometric height against the other aircraft at the same level)	高度計の照合 (同じ高度の他の航空機と比べた GNSS 高度と気圧高度の差)
+nothing found	見つかりません
+no elevation files (add them in Propagation, Terrain): worked out over sea level	標高ファイルがありません (伝搬 > 地形 で追加): 海抜 0 m として計算
+Theoretical range (terrain horizon)	理論的な到達距離 (地形の水平線)
+Show on the map##hz	地図に表示##hz
+Import upintheair.json...##hz	upintheair.json を読み込む...##hz
+The file heywhatsthat.com makes for your panorama (the tar1090 range outline). Download it in your browser; OnAir only reads it.	パノラマ用に heywhatsthat.com が作るファイル (tar1090 の到達範囲の輪郭)。ブラウザーでダウンロードしてください。OnAir は読み込むだけです。
+Work out from elevation files##hz	標高ファイルから計算##hz
+From the SRTM / GeoTIFF files you added in the propagation tool, at the antenna position, for 10 000, 20 000 and 40 000 ft.	伝搬ツールで追加した SRTM / GeoTIFF ファイルから、アンテナ位置について 10 000、20 000、40 000 ft で計算します。
+Antenna above ground (m)##hz	アンテナの地上高 (m)##hz
+Remove##hz	削除##hz
+Overhead now:	現在の上空:
+Within	以内
+below	未満
+0: any altitude	0: 高度を問わず
+Save CSV...##adsboh	CSV を保存...##adsboh
+could not write the file	ファイルに書き込めませんでした
+%zu today; every day is kept in %s	今日 %zu 件。毎日の記録は %s に保存されます
+Set the receiver position first (Tuner, Locate): distances are measured from it.	先に受信機の位置を設定してください (チューナー、現在地): 距離はそこから測ります。
+Closest	最も近い
+ground	地上
+Nothing has come this close today.	今日はこれほど近くまで来たものはありません。
+Airframes ever heard: %zu   today: %u, of them new: %u   positions today: %llu   farthest today: %.0f km	これまでに聞いた機体: %zu   今日: %u、うち新規: %u   今日の位置: %llu   今日の最遠: %.0f km
+Farthest ever: %.0f km (%s). Kept in %s, also after a restart.	これまでの最遠: %.0f km (%s)。%s に保存され、再起動後も残ります。
+30 days	30 日
+365 days	365 日
+Save CSV...##adsbseen	CSV を保存...##adsbseen
+No days yet: the store fills while the receiver runs.	まだ記録がありません: 受信機の動作中に蓄積されます。
+unique aircraft per day	1 日あたりの機体数 (重複なし)
+positions per day	1 日あたりの位置数
+farthest per day, km	1 日あたりの最遠距離 (km)
+Aviation (kt, ft, nm)	航空 (kt、ft、nm)
+How the map and the table show the aircraft: altitude colours, track width, and when to drop an aircraft that is no longer heard	地図と表が航空機をどう表示するか: 高度の色、航跡の太さ、もう受信できなくなった機体を外すタイミング
+Aircraft and their tracks: low is warm, high is cool, on the ground is grey. Off: white, grey when the signal is old.	航空機と航跡: 低いほど暖色、高いほど寒色、地上は灰色。オフ: 白。信号が古くなると灰色。
+Label text size (%)	ラベルの文字サイズ (%)
+The size of the text in the boxes beside the aircraft on the map. 100 is the normal size.	地図上の航空機の横に出るラベルの文字の大きさ。100 が通常の大きさです。
+Show in the label	ラベルに表示
+Altitude and speed	高度と速度
+Squawk and category	スコークとカテゴリー
+Registration and operator	登録記号と運航者
+An aircraft that has not been heard for this long leaves the table and the map. Never keeps them until the list is cleared (the table holds at most 2000).	一定時間受信されなかった機体は、表と地図から外れます。0 は一覧をクリアするまで残します (表は最大 2000 件)。
+Search callsign, hex, reg, type	コールサイン、16 進、登録記号、機種を検索
+Every word must be found in the address, callsign, registration, type or operator (any case).	入力した語はすべて、アドレス、コールサイン、登録記号、機種、運航者のいずれかに含まれている必要があります (大文字小文字は問いません)。
+Filter *##adsbflt	フィルター *##adsbflt
+Filter##adsbflt	フィルター##adsbflt
+Altitude from	高度 (下限)
+Altitude to	高度 (上限)
+Squawk##adsbsq	スコーク##adsbsq
+Category##adsbcat	カテゴリー##adsbcat
+Emitter category: A light to heavy and rotorcraft, B gliders, balloons, drones, C surface vehicles. One letter takes every category of it.	発信源カテゴリー: A は軽量から重量機と回転翼機、B はグライダー、気球、ドローン、C は地上車両。1 文字でその種類のすべてを選びます。
+Ground and airborne	地上と空中
+Ground only	地上のみ
+Airborne only	空中のみ
+Military address blocks only	軍用のアドレス帯のみ
+US AE0000-AFFFFF and UK 43C000-43CFFF. Other countries' military aircraft are not in a known block.	米国 AE0000-AFFFFF と英国 43C000-43CFFF。他国の軍用機は既知のアドレス帯に含まれません。
+Mode S only	Mode S のみ
+Aircraft heard only as radar replies: no position, so they are not on the map.	レーダー応答としてのみ受信された機体: 位置がないため地図には表示されません。
+Clear all##adsbflt	すべて消去##adsbflt
+%zu of %zu shown	%zu 件中 %zu 件を表示
+Show all##adsbflt	すべて表示##adsbflt
+Mode S	Mode S
+First heard ever today (ADS-B, History)	今日初めて受信 (ADS-B、履歴)
+Listen on airband	エアバンドで聞く
+No airport with airband frequencies near this aircraft.	この機体の近くにエアバンド周波数のある空港はありません。
+Switches this receiver to Airband, tuned to the nearest airport. The channel is a best guess from the aircraft's height and position.	受信機をエアバンドに切り替え、最寄りの空港に同調します。チャンネルは機体の高度と位置からの推定です。
+roll	ロール
+TAS	TAS
+track rate	航跡の変化率
+QNH	QNH
+humidity	湿度
+autopilot modes	自動操縦モード
+integrity	完全性
+ACAS	ACAS
+UAT In	UAT 受信
+RA active	RA 作動中
+IDENT	IDENT
+ATC services	ATC サービス
+length/width code	全長/全幅コード
+trust	信頼度
