@@ -308,13 +308,14 @@ void aprsTable(const App& a, bool compact) {
         if (!on || sortedStations(a).empty()) { ImGui::PushTextWrapPos(0); ImGui::TextDisabled("%s", none); ImGui::PopTextWrapPos(); }
         return;
     }
-    if (!ImGui::BeginTable("##maprs", 10, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_ScrollX | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_Resizable,
+    if (!ImGui::BeginTable("##maprs", 11, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_ScrollX | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_Resizable,
                            ImVec2(0, ImGui::GetContentRegionAvail().y))) return;
     ImGui::TableSetupScrollFreeze(0, 1);
     ImGui::TableSetupColumn("Net"); ImGui::TableSetupColumn("Call", ImGuiTableColumnFlags_WidthFixed, hdrW("Call", "A61ABC-15")); ImGui::TableSetupColumn("Sym");
     ImGui::TableSetupColumn("Position", ImGuiTableColumnFlags_WidthFixed, hdrW("Position", "25.0805N 155.1403E")); ImGui::TableSetupColumn("Last");
     ImGui::TableSetupColumn("Heard"); ImGui::TableSetupColumn("SNR dB", ImGuiTableColumnFlags_WidthFixed, hdrW("SNR dB", "-12.5"));
     ImGui::TableSetupColumn("Frames", ImGuiTableColumnFlags_WidthFixed, hdrW("Frames", "9999")); ImGui::TableSetupColumn("Path", ImGuiTableColumnFlags_WidthFixed, 150 * gUi);
+    ImGui::TableSetupColumn("Status", ImGuiTableColumnFlags_WidthFixed, hdrW("Status", "Emergency"));
     ImGui::TableSetupColumn("Comment", ImGuiTableColumnFlags_WidthFixed, 320 * gUi);
     ImGui::TableHeadersRow();
     if (on) {
@@ -332,6 +333,7 @@ void aprsTable(const App& a, bool compact) {
             ImGui::TableNextColumn(); ImGui::Text("%.1f", s->lastSnrDb);
             ImGui::TableNextColumn(); ImGui::Text("%u", s->st.count);
             ImGui::TableNextColumn(); ImGui::TextUnformatted(s->st.isObject ? ("by " + s->st.via).c_str() : s->path.c_str());
+            ImGui::TableNextColumn(); ImGui::TextUnformatted(s->micEStatus.c_str());
             ImGui::TableNextColumn();
             if (s->batteryPct >= 0) { ImGui::Text("battery %d %%", s->batteryPct); ImGui::SameLine(0, 6 * gUi); }
             ImGui::TextUnformatted(s->st.comment.c_str());

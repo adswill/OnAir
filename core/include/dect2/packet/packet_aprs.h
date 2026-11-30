@@ -14,8 +14,10 @@ struct Weather {
     double windDirDeg = NAN, windMph = NAN, gustMph = NAN, tempF = NAN;
     double rain1hIn = NAN, rain24hIn = NAN, rainMidnightIn = NAN;     // inches
     double humidityPct = NAN, pressureMbar = NAN;
+    double luminosityWm2 = NAN, snow24hIn = NAN, rawRain = NAN;       // L / l, s, #
     bool any() const { return !std::isnan(windDirDeg) || !std::isnan(windMph) || !std::isnan(gustMph) || !std::isnan(tempF) || !std::isnan(rain1hIn) ||
-                              !std::isnan(rain24hIn) || !std::isnan(rainMidnightIn) || !std::isnan(humidityPct) || !std::isnan(pressureMbar); }
+                              !std::isnan(rain24hIn) || !std::isnan(rainMidnightIn) || !std::isnan(humidityPct) || !std::isnan(pressureMbar) ||
+                              !std::isnan(luminosityWm2) || !std::isnan(snow24hIn) || !std::isnan(rawRain); }
 };
 
 struct Info {

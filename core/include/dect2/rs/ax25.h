@@ -47,7 +47,7 @@ typedef struct OnairAprsInfo {
     int32_t kind;           // packet type id, see onair_ax25_aprs_type_name (0 = not set)
     int32_t course_deg;
     double lat, lon, alt_m, speed_knots;
-    double wx[9];           // wind direction, wind, gust, temperature F, rain 1 h, rain 24 h, rain since midnight, humidity, pressure (NaN = not measured)
+    double wx[12];          // wind direction, wind, gust, temperature F, rain 1 h, rain 24 h, rain since midnight, humidity, pressure, luminosity W/m2, snow 24 h inches, raw rain counter (NaN = not measured)
     OnairSpan name, comment, text, msg_no, mic_status, summary;
     uint8_t has_pos, has_alt, has_course, has_speed, live, is_ack, is_rej, has_wx;
     uint8_t sym_table, sym_code;

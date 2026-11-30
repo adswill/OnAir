@@ -27,6 +27,12 @@ pub struct Weather {
     pub humidity_pct: f64,
     /// Barometric pressure, mbar.
     pub pressure_mbar: f64,
+    /// Luminosity, W/m2 (`L` 000-999, or `l` 1000-1999 with 1000 added).
+    pub luminosity_wm2: f64,
+    /// Snowfall in the last 24 hours, inches (`s`).
+    pub snow_24h_in: f64,
+    /// Raw rain counter, the unscaled count of the rain gauge (`#`).
+    pub raw_rain: f64,
 }
 
 impl Default for Weather {
@@ -42,6 +48,9 @@ impl Default for Weather {
             rain_midnight_in: n,
             humidity_pct: n,
             pressure_mbar: n,
+            luminosity_wm2: n,
+            snow_24h_in: n,
+            raw_rain: n,
         }
     }
 }
@@ -57,7 +66,10 @@ impl Weather {
             && self.rain_24h_in.is_nan()
             && self.rain_midnight_in.is_nan()
             && self.humidity_pct.is_nan()
-            && self.pressure_mbar.is_nan())
+            && self.pressure_mbar.is_nan()
+            && self.luminosity_wm2.is_nan()
+            && self.snow_24h_in.is_nan()
+            && self.raw_rain.is_nan())
     }
 }
 
@@ -160,6 +172,10 @@ pub fn parse_weather(s: &[u8], w: &mut Weather) -> bool {
             b'P' => w.rain_midnight_in = v / 100.0,
             b'h' => w.humidity_pct = if v == 0.0 { 100.0 } else { v }, // 00 means 100 %
             b'b' => w.pressure_mbar = v / 10.0,
+            b'L' => w.luminosity_wm2 = v,
+            b'l' => w.luminosity_wm2 = v + 1000.0,
+            b's' => w.snow_24h_in = v,
+            b'#' => w.raw_rain = v,
             _ => {}
         }
         p += 1 + n;
@@ -213,6 +229,22 @@ pub fn put_summary(o: &mut Arena, w: &Weather) {
         o.put(b"rain ");
         o.fixed(2, w.rain_1h_in);
         o.put(b" in/h");
+    }
+    if !w.luminosity_wm2.is_nan() {
+        sep(o);
+        o.fixed(0, w.luminosity_wm2);
+        o.put(b" W/m2");
+    }
+    if !w.snow_24h_in.is_nan() {
+        sep(o);
+        o.put(b"snow ");
+        o.fixed(0, w.snow_24h_in);
+        o.put(b" in/24h");
+    }
+    if !w.raw_rain.is_nan() {
+        sep(o);
+        o.put(b"raw rain ");
+        o.fixed(0, w.raw_rain);
     }
 }
 
