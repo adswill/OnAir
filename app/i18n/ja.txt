@@ -7116,3 +7116,150 @@ Updates (off by default)	更新（初期設定ではオフ）
 OnAir never fetches datasets by itself. With this switched on, the buttons below fetch a small manifest (manifest.json) from the sources you list, and only from them. Each file is checked against the sha256 and size in the manifest before it is installed. The data you imported yourself is never replaced without your click.	OnAir はデータセットを自動で取得することはありません。この設定をオンにすると、下のボタンが、一覧に登録された情報源からのみ小さなマニフェスト（manifest.json）を取得します。各ファイルは、インストール前にマニフェストの sha256 とサイズで検証されます。ご自身でインポートしたデータが、ご自身のクリックなしに置き換えられることはありません。
 Allow update checks (my click only)	更新の確認を許可（クリックした時のみ）
 Offline mode	オフラインモード
+When this is on, the amateur radio contacts you decode (FT8, FT4, WSPR) and the QSOs you log are sent to map.on-air.dev for the public map: the callsigns of both stations, the mode, the band and frequency, the time, and where each station is as the centre of its locator square (4 characters, about 110 x 55 km, unless you choose 6). Your own station is drawn at your locator square, never at an exact location. Logbook notes, signal reports, your QRZ or other account details and your receiver location are not sent. Callsigns are public information, but this is your choice: it needs "Send data to map server" to be on as well, repeats are sent once, and you can turn it off at any time in the Server menu.	オンにすると、デコードしたアマチュア無線の交信（FT8、FT4、WSPR）とご自身が記録したQSOが、公開マップ map.on-air.dev に送信されます。送られるのは両局のコールサイン、モード、バンドと周波数、時刻、そして各局の位置（ロケーターの正方形の中心。4文字で約110 x 55 km、6文字を選んだ場合はより詳細）です。ご自身の局は、正確な位置ではなくロケーターの正方形の上に表示されます。ログブックのメモ、信号レポート、QRZなどのアカウント情報、受信地の位置は送信されません。コールサインは公開情報ですが、送信するかどうかはご自身の選択です。「Send data to map server」もオンにする必要があり、同じ交信は一度だけ送られます。サーバーメニューからいつでもオフにできます。
+#name or channel name	#名前またはチャンネル名
+Messages to this callsign are marked "to you". Without an SSID every SSID of it counts. Empty: the APRS-IS login callsign (Feeds). Switch on the "APRS message to me" automation for a notification.	このコールサイン宛てのメッセージには「to you」の印が付きます。SSIDを省略すると、そのコールサインのすべてのSSIDが対象になります。空欄の場合はAPRS-ISのログインコールサイン（フィード）が使われます。通知を受け取るには「APRS message to me」の自動処理をオンにしてください。
+No network access from this window while on	オンの間、このウィンドウからネットワークにはアクセスしません
+Sources (a manifest is read from <source>/manifest.json):	情報源（マニフェストは <source>/manifest.json から読み込まれます）:
+Add source	情報源を追加
+A source is https://host[/path], with no user name, query or spaces.	情報源は https://ホスト[/パス] の形式で、ユーザー名、クエリ、空白は使えません。
+Check for updates	更新を確認
+switch on 'Allow update checks' first	先に「更新の確認を許可」をオンにしてください
+offline mode is on	オフラインモードがオンです
+Install	インストール
+Ignored (address outside your sources):	無視されたもの（登録された情報源以外のアドレス）:
+Manifest format (JSON): {"format":"onair-datasets-1","entries":[{"id","version","url","sha256","licence","size"}]}	マニフェスト形式（JSON）: {"format":"onair-datasets-1","entries":[{"id","version","url","sha256","licence","size"}]}
+The reference data OnAir uses. Your own file layered over a dataset wins over the bundled one (by key for lists), and Reset to bundled removes it again. Map tiles, satellite elements and station lists that you download are in View > Data packs.	OnAirが使う参照データです。データセットの上に重ねたご自身のファイルは、同梱版より優先されます（リストはキー単位）。「同梱版に戻す」で取り消せます。ダウンロードした地図タイル、衛星軌道要素、局リストは「表示 > データパック」にあります。
+Credits and licences of every dataset: Help > Credits (THIRD_PARTY.md). Data you import stays on your computer.	各データセットのクレジットとライセンスは「ヘルプ > クレジット」（THIRD_PARTY.md）にあります。インポートしたデータはご自身のコンピューター内に残ります。
+Datasets	データセット
+Huffman table loaded	ハフマンテーブルを読み込みました
+Experimental	実験的
+PACTOR-I is decoded from its public description only; no real recording was available. PACTOR-II, -III and -IV have their own modes (physical layer only: their coding is proprietary and not decoded).	PACTOR-Iは公開されている仕様のみに基づいてデコードしています。実際の録音は入手できていません。PACTOR-II、-III、-IV には専用のモードがあります（物理層のみで、符号化は独自仕様のためデコードしません）。
+PACTOR has no calling frequency: these buttons only jump to the digital part of each band.	PACTORには呼び出し周波数がありません。これらのボタンは各バンドのデジタル部分へ移動するだけです。
+CRC failed (kept for memory ARQ)	CRCエラー（メモリARQ用に保持）
+unproto / FEC repeat  	非接続 / FEC繰り返し
+repeat  	繰り返し
+memory ARQ  	メモリARQ
+break-in  	ブレークイン
+Side	側
+no packets yet	まだパケットはありません
+Huffman table incomplete: unknown codes show as ~. Put the table of the public ARRL PACTOR page (Annex, section 9) in a file and load it:	ハフマンテーブルが不完全です。不明なコードは ~ と表示されます。ARRLのPACTORページ（附属書、9節）の公開テーブルをファイルに保存して読み込んでください:
+Load table##pac	テーブルを読み込む##pac
+could not read the table	テーブルを読み込めませんでした
+Seen as	検出形式
+speed level	速度レベル
+Detected from the signal only. The data cannot be decoded: PACTOR-II, -III and -IV are proprietary (SCS) and their coding is not public. The PACTOR-II / -III / -IV modes show the symbols.	信号からの検出のみです。データはデコードできません。PACTOR-II、-III、-IV は独自仕様（SCS）で、符号化は公開されていません。PACTOR-II / -III / -IV のモードではシンボルを表示します。
+tone pair	トーン対
+control signals	制御信号
+repeats	繰り返し
+memory ARQ saves	メモリARQ保存
+changeovers	切り替え
+connect packets	接続パケット
+Physical layer only	物理層のみ
+The channel coding of PACTOR-II, -III and -IV is proprietary (SCS) and not published. This mode finds the carriers, the symbol clock and the repeating frame structure and shows the symbols; it does not produce text.	PACTOR-II、-III、-IV のチャンネル符号化はSCSの独自仕様で、公開されていません。このモードはキャリア、シンボルクロック、繰り返しフレーム構造を検出してシンボルを表示しますが、テキストは生成しません。
+The signal on the channel looks like	チャンネル上の信号の形状
+occupies about	占有帯域は約
+clock line	クロック線
+constellation	コンステレーション
+estimate, no equaliser	推定、イコライザーなし
+analysis	解析
+frame repeats	フレーム繰り返し
+constant part	固定部分
+none found yet	まだ見つかりません
+Newest symbols: timing recovered and power normalised, no equaliser yet	最新のシンボル：タイミング再生と電力正規化済み、イコライザーはまだありません
+The newest phase steps of the first carriers (one digit per symbol, 0 to 3 = steps of 90 degrees in D-QPSK):	先頭キャリアの最新の位相ステップ（1シンボルにつき1桁、0～3はD-QPSKの90度刻み）:
+analyses	解析
+with a signal	信号あり
+Show only pages whose address, name or text contains this.	アドレス、名前、テキストにこれを含むページのみ表示します。
+POCSAG + FLEX (both)	POCSAG + FLEX（両方）
+Decode POCSAG and FLEX at the same time on this channel, whichever mode entry is selected. They share one demodulator; only the channel you are tuned to is heard, so use it when a network or neighbouring channels carry both.	選択中のモードに関係なく、このチャンネルでPOCSAGとFLEXを同時にデコードします。復調器は1つを共有します。受信しているチャンネルのみが聞こえるため、1つのネットワークや隣接チャンネルで両方使われている場合に使用してください。
+POCSAG is the ITU-R M.584 / CCIR Radiopaging Code No. 1 (RPC1): the same signal, so CCIR paging on the pager bands is decoded here at 512, 1200 and 2400 baud. The CCIR 5-tone selective calls are in the Tones mode.	POCSAG は ITU-R M.584 / CCIR ラジオページング符号 第1番（RPC1）です。同じ信号なので、ページング帯域のCCIRページングは 512、1200、2400 ボーでここでデコードされます。CCIR 5トーン選択呼び出しは「トーン」モードにあります。
+Selective call tones (CCIR / ZVEI / EEA / EIA / DZVEI...)	選択呼び出しトーン（CCIR / ZVEI / EEA / EIA / DZVEI...）
+Also decode five-tone sequential calls (CCIR, ZVEI1/2, EEA, EIA, DZVEI) on the same channel audio, alongside POCSAG and FLEX. They appear in the table with the standard in the Protocol column and the digits as the message.	POCSAG、FLEXと並行して、同じチャンネル音声の5トーン逐次呼び出し（CCIR、ZVEI1/2、EEA、EIA、DZVEI）もデコードします。表には「プロトコル」列に規格が、メッセージとして数字が表示されます。
+Hide automatic pages	自動ページを非表示
+Hides the capcodes that send the same text at a steady pace (test and keep-alive pages), as found in View > Insights > Pagers.	「表示 > インサイト > ページャー」で見つかった、一定間隔で同じテキストを送るキャプコード（テストおよびキープアライブのページ）を非表示にします。
+Combine repeats	繰り返しを統合
+Networks send a page more than once. When a copy has code words the error correction cannot repair, the same words from an earlier copy of the same page are used, so the message comes out complete. Pages made this way are marked.	ネットワークは同じページを複数回送信します。ある複製のコードワードを誤り訂正で修復できない場合、同じページの前の複製から同じ単語を使うため、メッセージが完全に得られます。このように作成されたページには印が付きます。
+Repair text	テキストを修復
+When a code word is lost, the missing characters are filled in from words this address sent before, but only when one reading clearly beats the others. Guessed characters are shown in colour and listed in the tooltip; characters that cannot be guessed stay as ?.	コードワードが失われた場合、そのアドレスが以前に送った単語から欠けた文字を補います。ただし、ある読み方が他より明らかに優れている場合に限ります。推測した文字は色付きで表示され、ツールチップに一覧されます。推測できない文字は ? のままです。
+Read positions and fields	位置とフィールドを読み取る
+Finds coordinates (decimal, degrees and minutes, UTM, MGRS) and place names from pager_places.csv (name,lat,lon per line) in the data folder, names the parts each address always sends, and groups pages of several addresses about one event. All of it stays on this computer.	データフォルダー内の pager_places.csv（1行に name,lat,lon）から座標（10進数、度分、UTM、MGRS）と地名を検出し、各アドレスが常に送る部分に名前を付け、1つの出来事に関する複数アドレスのページをまとめます。これらはすべてこのコンピューター内で処理されます。
+Include medical pages	医療関連のページを含める
+Off by default for privacy: pages that look medical are not analysed, grouped or learned from.	プライバシー保護のため初期設定はオフです。医療関連と思われるページは解析、グループ化、学習されません。
+Name this address	このアドレスに名前を付ける
+Ignore this address	このアドレスを無視
+Right-click to ignore this address.	右クリックでこのアドレスを無視します。
+Right-click to choose how pages to this address are read, or to ignore it.	右クリックで、このアドレス宛てのページの読み取り方を選ぶか、無視するかを設定します。
+Repaired from %d copies of this page: code words lost in this copy were taken from an earlier one.	このページの %d 件の複製から修復しました: この複製で失われたコードワードは、以前の複製から取得しました。
+%zu ignored pages hidden	無視したページ %zu 件を非表示
+Show ignored	無視したものを表示
+Ignored pages are shown	無視したページを表示中
+Hide ignored	無視したものを非表示
+Ignore list	無視リスト
+Capcodes (RICs) whose pages are hidden from Messages, separated by spaces or commas; a range like 2000-2099. Works for POCSAG and FLEX. The pages are still received.	メッセージから非表示にするページのキャプコード（RIC）を、スペースまたはカンマで区切って入力します（2000-2099 のような範囲も可）。POCSAGとFLEXで有効です。ページは引き続き受信されます。
+Import names...	名前をインポート...
+Could not read the file	ファイルを読み込めませんでした
+added	追加
+replaced	置き換え
+Load capcode names from a CSV file: columns capcode (or a range like 1000-1099), name, category, protocol (POCSAG, FLEX or empty for both). Semicolon or tab separated files work too. Names with the same capcode and protocol are replaced, the rest stay.	CSVファイルからキャプコード名を読み込みます。列は capcode（または 1000-1099 のような範囲）、name、category、protocol（POCSAG、FLEX、両方の場合は空欄）です。セミコロンまたはタブ区切りのファイルも使えます。同じキャプコードとプロトコルの名前は置き換えられ、それ以外は残ります。
+Export names...	名前をエクスポート...
+Could not write the file	ファイルを書き込めませんでした
+Save the capcode names as a CSV file (opens in a spreadsheet).	キャプコード名をCSVファイルとして保存します（表計算ソフトで開けます）。
+Clear names	名前を消去
+Find pagers	ページャーを探す
+No known pager frequencies for your region.	お住まいの地域の既知のページャー周波数はありません。
+Listens 20 s on each known pager frequency of your region and stops where a page is decoded.	地域の既知のページャー周波数それぞれを20秒ずつ受信し、ページがデコードされた時点で停止します。
+Stop finding	検索を停止
+Found pages here.	ここでページが見つかりました。
+No pages heard on the known frequencies.	既知の周波数ではページが受信されませんでした。
+Listening on %.4f MHz (%d of %d).	%.4f MHz で受信中（%d / %d）。
+Nothing heard yet. Your radio is wide enough to decode every pager carrier in its band at once.	まだ何も受信していません。受信帯域は十分広く、帯域内のすべてのページャーキャリアを一度にデコードできます。
+Turn on Whole span	「全帯域」をオンにする
+No thanks##pgwide	結構です##pgwide
+Scan the span for pagers	帯域内のページャーをスキャン
+Looks at every 25 kHz channel of the capture for a minute and a half and lists those that send POCSAG or FLEX with their speed and page count. Click a row to tune to it.	取り込み中のすべての25 kHzチャンネルを1分半調べ、POCSAGまたはFLEXを送信しているものを、速度とページ数とともに一覧表示します。行をクリックすると、そのチャンネルに合わせます。
+Scan again##pgscan	再スキャン##pgscan
+Stop scanning##pgscan	スキャンを停止##pgscan
+Scan finished (%.0f s of signal).	スキャンが完了しました（信号 %.0f 秒分）。
+Scanning the span: %.0f s of signal. Pages come in bursts, so give it a minute.	帯域をスキャン中: 信号 %.0f 秒分。ページはまとまって届くため、1分ほどお待ちください。
+Frequency MHz	周波数 MHz
+Pages	ページ
+no pages yet	まだページはありません
+least attenuation: this radio sets its own level	最小減衰: この受信機は独自にレベルを設定します
+can be damaged by strong signals	強い信号で破損する可能性があります
+The amp can fry itself on strong signals while it is on. Leave it off unless the antenna is weak and nothing strong is near.	アンプは、オンの間に強い信号を受けると自身が壊れることがあります。アンテナの感度が低く、近くに強い信号がない場合を除き、オフのままにしてください。
+IP datagrams	IPデータグラム
+%llu IP packets received	受信したIPパケット %llu 件
+Write them to a pcap file	pcapファイルに書き出す
+Every IP packet (DVB-H MPE, DVB-C2 GSE) goes to broadcast_ip.pcap in the data folder (libpcap, link type RAW). Open it in Wireshark. Switching it on again starts a new file.	すべてのIPパケット（DVB-H MPE、DVB-C2 GSE）が、データフォルダー内の broadcast_ip.pcap（libpcap、リンク種別 RAW）に書き込まれます。Wiresharkで開けます。オフからオンに切り替えると、新しいファイルが始まります。
+Advanced: forward over UDP	詳細: UDP で転送
+port	ポート
+whole IP packets (not just the UDP payload)	IPパケット全体（UDPペイロードだけでなく）
+Off: the payload of each UDP datagram goes to the address, so a player can open udp://@:port (port 0 keeps each datagram's own port). On: every IP packet is sent whole, for an analyser.	オフ: 各UDPデータグラムのペイロードがアドレスへ送られるため、プレーヤーで udp://@:port を開けます（ポート0の場合、各データグラム自身のポートを保持します）。オン: すべてのIPパケットをそのまま送信し、アナライザー向けにします。
+forward	転送
+pcap: %llu packets, %.1f MB in %s	pcap: パケット %llu 件、%.1f MB（%s）
+UDP: %llu datagrams to %s:%d, %llu not UDP, %llu send errors	UDP: データグラム %llu 件を %s:%d へ、UDP以外 %llu 件、送信エラー %llu 件
+the L1 signalling part 2 has not been decoded yet	L1シグナリングのパート2はまだデコードされていません
+data slice %d PLP %d: %s %s, payload %s	データスライス %d、PLP %d: %s %s、ペイロード %s
+density	密度
+clusters	クラスター
+no errors	エラーなし
+Satellite by its own network table:	衛星の独自ネットワークテーブルによる:
+transponders	トランスポンダー
+guide of other transport streams (EIT other)	他のトランスポートストリームの番組表（EIT other）
+voice noise remover	音声ノイズ除去
+Voice noise remover (neural)	音声ノイズ除去（ニューラル）
+Removes steady background noise from speech with a small neural network (RNNoise). For voice only: it treats music and data tones as noise. Adds about 20 ms of delay.	小さなニューラルネットワーク（RNNoise）で音声から定常的な背景雑音を除去します。音声専用です。音楽やデータトーンも雑音として扱われます。約20 ms の遅延が加わります。
+Removes steady background noise from speech with a small neural network (RNNoise). For voice only: it treats music and data tones as noise, so leave it off for those. Adds about 20 ms of delay.	小さなニューラルネットワーク（RNNoise）で音声の定常的な背景雑音を除去します。音声専用のため、音楽やデータトーンは雑音として扱われます。これらを受信する場合はオフのままにしてください。約20 ms の遅延が加わります。
+Type the exact frequency in Hz (20 to 20000).	正確な周波数をHzで入力してください（20～20000）。
+Remove CTCSS/DCS tone	CTCSS/DCSトーンを除去
+Cuts the sub-audible tone (CTCSS 67 to 254 Hz, DCS) that two-way radios send under the voice, with a steep 300 Hz high-pass like the radios use. Leave it off for music.	無線機が音声に重ねて送る可聴域未満のトーン（CTCSS 67～254 Hz、DCS）を、無線機と同様の急峻な300 Hzハイパスフィルターで除去します。音楽の場合はオフのままにしてください。
+%.0f Hz  (click: put the notch here)	%.0f Hz（クリック: ここにノッチを設定）
+Stop recording	録音を停止
+Record audio (WAV)	音声を録音（WAV）
+only while the squelch is open	スケルチが開いている間のみ
+Nothing is written to the recording while the squelch holds the sound off.	スケルチが音声を止めている間は、録音に何も書き込まれません。
+Swap L/R	L/R を入れ替え
+Left only	左のみ
+Right only	右のみ
+Fast	高速
