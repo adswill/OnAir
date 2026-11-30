@@ -3684,3 +3684,492 @@ Spectrum detail: fine	Détail du spectre : fin
 Spectrum detail: finest	Détail du spectre : très fin
 How finely the narrowband spectrum and waterfall are resolved: fine has half the bin width of normal, finest a quarter, so CW and digital carriers stand out and close stations separate. Costs a little more CPU, and the lock restarts when you change it.	Finesse de résolution du spectre bande étroite et de la cascade : fin a la moitié de la largeur de bin de normal, très fin un quart, ce qui fait ressortir les porteuses CW et numériques et sépare les stations proches. Utilise un peu plus de CPU et l'accrochage redémarre quand on le change.
 Put back	Ré-ancrer
+ATSC 8-VSB receiver	Récepteur ATSC 8-VSB
+Hide this radio	Masquer cette radio
+Hidden radios (click to show)	Radios masquées (cliquer pour afficher)
+Search the network for radios	Chercher des radios sur le réseau
+Group radios…	Grouper les radios…
+Add Hamlib rig…	Ajouter un rig Hamlib…
+Rig link lost, reconnecting:	Liaison rig perdue, reconnexion :
+Advanced: hide	Avancé : masquer
+Set the gain by hand. Touching a gain turns Auto off.	Régler le gain à la main. Toucher un gain désactive Auto.
+The radio's overall gain	Gain global de la radio
+The RF amplifier's gain (the radio sets it in 8 dB steps)	Gain de l'amplificateur RF (la radio le règle par pas de 8 dB)
+The baseband gain after the mixer (2 dB steps)	Gain en bande de base après le mélangeur (pas de 2 dB)
+Corrections	Corrections
+DC spike	Pic DC
+What to do about the radio's own spike in the middle of the spectrum	Que faire contre le pic propre de la radio au milieu du spectre
+Antenna power	Alimentation de l'antenne
+GNSS antennas	Antennes GNSS
+Look for ANAN / OpenHPSDR radios on this computer's networks again	Rechercher à nouveau les radios ANAN / OpenHPSDR sur les réseaux de cet ordinateur
+searching for ANAN / OpenHPSDR radios…	recherche de radios ANAN / OpenHPSDR…
+No ANAN / OpenHPSDR radio answered: type its address.	Aucune radio ANAN / OpenHPSDR n'a répondu : saisissez son adresse.
+No Red Pitaya answered: type its address.	Aucune Red Pitaya n'a répondu : saisissez son adresse.
+No Hermes Lite 2 answered: type its address.	Aucune Hermes Lite 2 n'a répondu : saisissez son adresse.
+About the search	À propos de la recherche
+Is the radio on, and does it run Protocol 2 firmware? The search only looks on this computer's networks.	La radio est-elle allumée, et utilise-t-elle le micrologiciel Protocol 2 ? La recherche ne regarde que les réseaux de cet ordinateur.
+Is its SDR transceiver app running? The search only looks on this computer's networks.	Son application d'émetteur-récepteur SDR tourne-t-elle ? La recherche ne regarde que les réseaux de cet ordinateur.
+The search only looks on this computer's networks. Is the radio on?	La recherche ne regarde que les réseaux de cet ordinateur. La radio est-elle allumée ?
+Device string	Chaîne de périphérique
+Device string help	Aide sur la chaîne de périphérique
+About adding a PlutoSDR	À propos de l'ajout d'un PlutoSDR
+About SDR++ server	À propos du serveur SDR++
+About nRSP-ST	À propos du nRSP-ST
+About TCI	À propos de TCI
+blank for the usual /ws/	vide pour le chemin habituel /ws/
+About OpenWebRX	À propos d'OpenWebRX
+About this stream	À propos de ce flux
+Skip bytes	Octets à sauter
+About raw streams	À propos des flux bruts
+About KiwiSDR	À propos de KiwiSDR
+KiwiSDR, Web-888 and UberSDR all speak the KiwiSDR protocol (UberSDR through its KiwiSDR-compatible endpoint), so they all connect here.	KiwiSDR, Web-888 et UberSDR parlent tous le protocole KiwiSDR (UberSDR par son point d'accès compatible KiwiSDR), ils se connectent donc tous ici.
+About public receivers	À propos des récepteurs publics
+About remote drivers	À propos des pilotes distants
+Server setup	Configuration du serveur
+Search: r8600, icom, 3079 …	Recherche : r8600, icom, 3079 …
+Click, then type part of the name (r8600, icom, ft-991) or the Hamlib number (3079) to filter the list.	Cliquez, puis tapez une partie du nom (r8600, icom, ft-991) ou le numéro Hamlib (3079) pour filtrer la liste.
+The Hamlib model number (rigctl -l), typed directly. IC-R8600 is 3079, IC-7300 is 3073, 2 is a rigctld on the network.	Le numéro de modèle Hamlib (rigctl -l), saisi directement. IC-R8600 est 3079, IC-7300 est 3073, 2 est un rigctld sur le réseau.
+This Hamlib has no model with that number.	Cette version de Hamlib n'a aucun modèle avec ce numéro.
+Driver status	État du pilote
+choose a port	choisir un port
+No serial ports found: plug the rig in and press Refresh.	Aucun port série trouvé : branchez le rig puis appuyez sur Actualiser.
+Network (rigctld) …	Réseau (rigctld) …
+Look for serial ports again (after plugging the rig in).	Chercher à nouveau les ports série (après avoir branché le rig).
+Port or address	Port ou adresse
+Type it by hand if the list does not show your port. host:port is for a rigctld (model 2) on this or another computer.	Saisissez-le à la main si la liste n'affiche pas votre port. hôte:port sert à un rigctld (modèle 2) sur cet ordinateur ou un autre.
+A host:port address needs model 2 (rigctld), not this serial rig.	Une adresse hôte:port demande le modèle 2 (rigctld), pas ce rig série.
+The speed in the rig's own menu must match (Icom: CI-V baud rate). Data bits 	La vitesse du menu du rig doit correspondre (Icom : débit CI-V). Les bits de données 
+stop bits 	les bits d'arrêt 
+ are set from the model.	 sont réglés par le modèle.
+None (CAT only)	Aucun (CAT seul)
+Sound card	Carte son
+The sound card the rig's audio or IQ comes in on (the rig's USB audio, a VAC or a line input). None: CAT control only, silence as IQ.	La carte son par laquelle arrivent l'audio ou l'IQ du rig (l'audio USB du rig, un VAC ou une entrée ligne). Aucune : contrôle CAT seul, silence en IQ.
+Choose the rig's port or type its address.	Choisissez le port du rig ou saisissez son adresse.
+Added rigs (listed with the others)	Rigs ajoutés (listés avec les autres)
+Rig connected:	Rig connecté :
+Hamlib rigs	Rigs Hamlib
+This build has no Hamlib. Rebuild with -DDECT2_HAVE_HAMLIB=ON after installing Hamlib.	Cette version n'a pas Hamlib. Recompilez avec -DDECT2_HAVE_HAMLIB=ON après avoir installé Hamlib.
+About CAT radios	À propos des radios CAT
+A radio controlled over CAT (an Icom IC-R8600, an IC-7300, a rigctld on the network): OnAir and the rig follow each other's frequency and mode. IQ or audio comes from a sound card. OnAir never transmits through this.	Une radio pilotée en CAT (un Icom IC-R8600, un IC-7300, un rigctld sur le réseau) : OnAir et le rig suivent mutuellement la fréquence et le mode. L'IQ ou l'audio vient d'une carte son. OnAir n'émet jamais par ce biais.
+Hamlib + audio	Hamlib + audio
+Hamlib follows the rig's frequency and mode both ways; IQ or audio is captured at the sound card's rate.	Hamlib suit la fréquence et le mode du rig dans les deux sens ; l'IQ ou l'audio est capté au débit de la carte son.
+radio runs at %s	la radio tourne à %s
+The radio is running at %s; %s was asked for. The driver rounded the rate, or OnAir runs the radio faster on purpose (offset tuning away from the DC spike, Decimate in OnAir) and brings it back to the asked rate itself.	La radio tourne à %s ; %s était demandé. Le pilote a arrondi le débit, ou OnAir fait tourner la radio plus vite exprès (réglage décalé loin du pic DC, Décimer dans OnAir) et la ramène elle-même au débit demandé.
+The radio's sample rate for this mode, remembered for this radio. The standard rate is the mode's own; tick Custom to choose any rate: the ones the radio lists, or a typed one that goes to the driver as it is. A rate the radio does not list, or below what the decoder needs, only gets a warning.	Le débit d'échantillonnage de la radio pour ce mode, mémorisé pour cette radio. Le débit standard est celui du mode ; cochez Personnalisé pour choisir n'importe quel débit : ceux que la radio liste, ou un débit saisi transmis tel quel au pilote. Un débit que la radio ne liste pas, ou inférieur à ce que le décodeur exige, produit seulement un avertissement.
+Custom##srcustom	Personnalisé##srcustom
+content	contenu
+built-in	intégré
+Built-in	Intégré
+Picture file	Fichier image
+no file	aucun fichier
+built-in sound	son intégré
+your sound	votre son
+Audio file...	Fichier audio...
+Clear##saud	Effacer##saud
+the video's own	celui de la vidéo
+File info	Infos du fichier
+The centre frequency and the rate of the recording. The spectrum stays on the centre; the tune box moves across the recorded band.	La fréquence centrale et le débit de l'enregistrement. Le spectre reste sur le centre ; la case de réglage se déplace dans la bande enregistrée.
+Centre frequency (MHz)	Fréquence centrale (MHz)
+Auto-detect	Détection auto
+Reads the rate, format and centre from the SigMF / BLUE / WAV header, else from the file name (for example 100.5MHz_2Msps).	Lit le débit, le format et le centre dans l'en-tête SigMF / BLUE / WAV, sinon dans le nom du fichier (par exemple 100.5MHz_2Msps).
+Ignore DC spike	Ignorer le pic DC
+A notch at the recording's centre in front of the demodulator: the SDR's own DC spike / LO leakage does not reach the signal. The spectrum still shows the spike.	Un filtre coupe-bande au centre de l'enregistrement, avant le démodulateur : le pic DC du SDR et la fuite de l'oscillateur n'atteignent pas le signal. Le spectre montre toujours le pic.
+Hamlib CAT	Hamlib CAT
+Frequency and mode go to the rig over the serial port. Set a sound card id when adding the rig for IQ or a speaker tap; leave it empty for CAT-only (silence IQ).	La fréquence et le mode vont au rig par le port série. Indiquez un identifiant de carte son à l'ajout du rig pour l'IQ ou une prise audio ; laissez vide pour le CAT seul (IQ silencieux).
+Unified	Unifié
+Unified: the spectrum and waterfall stay on screen above the decoded views (F6 folds them)	Unifié : le spectre et la cascade restent à l'écran au-dessus des vues décodées (F6 les replie)
+Look	Apparence
+Dev A	Dev A
+Dev B	Dev B
+Studio	Studio
+Mono Pro	Mono Pro
+Daylight	Jour
+Talk to EchoLink stations, links, repeaters and conferences over the Internet	Parler aux stations, liaisons, relais et conférences EchoLink par Internet
+Packets of a mode in Wireshark: capture interface, pcapng files and GSMTAP	Paquets d'un mode dans Wireshark : interface de capture, fichiers pcapng et GSMTAP
+An ESP32 board (with an nRF24L01+ module) on USB: receive nRF24 packets, Bluetooth LE and WiFi networks; transmit behind the Arm switch	Une carte ESP32 (avec un module nRF24L01+) en USB : reçoit les paquets nRF24, le Bluetooth LE et les réseaux WiFi ; émission derrière l'interrupteur Armer
+Blind analysis of an unknown digital signal from the spectrum or a recording, stage by stage with confidences, a bit viewer and a Mode Builder export	Analyse aveugle d'un signal numérique inconnu, depuis le spectre ou un enregistrement, étape par étape avec des confiances, une visionneuse de bits et un export vers le Mode Builder
+Build a decoder without code: describe the modulation, sync word, frame, FEC, CRC and fields, test it on a recording, add it to the mode list	Construire un décodeur sans code : décrire la modulation, le mot de synchro, la trame, le FEC, le CRC et les champs, le tester sur un enregistrement, l'ajouter à la liste des modes
+Make a transmit signal as a file: spectrum, waterfall, measurements and a decoder check. No radio, nothing is transmitted	Créer un signal d'émission sous forme de fichier : spectre, cascade, mesures et contrôle du décodeur. Pas de radio, rien n'est émis
+Encode a camera, a still picture or a video file with an overlay into an MPEG transport stream: a .ts file or a UDP / RTP stream (port 5000)	Encoder une caméra, une image fixe ou une vidéo avec incrustation dans un flux de transport MPEG : un fichier .ts ou un flux UDP / RTP (port 5000)
+Send decoded events (aircraft, ships, APRS, pagers, sondes ...) to an MQTT broker, Home Assistant, a webhook or a JSON-lines file. Off until you set it up	Envoyer les événements décodés (avions, navires, APRS, pagers, sondes ...) à un broker MQTT, Home Assistant, un webhook ou un fichier JSON-lines. Désactivé tant que vous ne l'avez pas configuré
+Finds SSB voice on the span and organises it into conversations you can just listen to: auto-listen, record, timeline	Repère la voix SSB dans la bande et la range en conversations à écouter simplement : écoute automatique, enregistrement, chronologie
+Reference data (frequency lists, airports, band plans): source, licence, your own files over the bundled ones, opt-in updates	Données de référence (listes de fréquences, aéroports, plans de bande) : source, licence, vos fichiers à la place de ceux fournis, mises à jour sur demande
+Design and model wire antennas: templates, impedance and SWR across a band, radiation pattern, optimiser, calculators	Concevoir et modéliser des antennes filaires : modèles, impédance et ROS sur une bande, diagramme de rayonnement, optimiseur, calculateurs
+One box for a call sign, ICAO address, MMSI or frequency, across the history of every mode	Un seul endroit pour un indicatif, une adresse ICAO, un MMSI ou une fréquence, sur tout l'historique de tous les modes
+What your decodes show: who hears you, antenna pattern, APRS health, talkgroup busy hours, trunk load, automatic pages, overdue broadcasts	Ce que montrent vos décodages : qui vous entend, diagramme d'antenne, santé APRS, heures d'occupation des talkgroups, charge trunk, pages automatiques, diffusions en retard
+Your radios and antennas, entered once: modes pick the right ones and the mode list shows what can be received	Vos radios et antennes, saisies une fois : les modes choisissent les bonnes et la liste des modes montre ce qui peut être reçu
+Verbose	Détaillé
+Adds USB transfer counts, bytes per second, stall restarts and frame times to the log.	Ajoute au journal les compteurs de transferts USB, les octets par seconde, les redémarrages sur blocage et les durées de trame.
+Save log...	Enregistrer le journal...
+This mode is too slow for this computer: samples are being dropped. Try a lower sample rate or a narrower mode.	Ce mode est trop lent pour cet ordinateur : des échantillons sont perdus. Essayez un débit plus bas ou un mode plus étroit.
+load	charger
+The receiver is running; the word follows the mode's lock	Le récepteur tourne ; le mot suit le verrouillage du mode
+A channel scan has the radio	Un balayage de canaux occupe la radio
+The receiver is stopped: press Start (Space)	Le récepteur est arrêté : appuyez sur Démarrer (Espace)
+The listening frequency, to the hertz	La fréquence d'écoute, au hertz près
+The time, as set in Settings > Time display	L'heure, réglée dans Paramètres > Affichage de l'heure
+Timed jobs and satellite passes: tune the radio, record audio, IQ or the log, then put everything back	Tâches programmées et passages de satellites : régler la radio, enregistrer l'audio, l'IQ ou le journal, puis tout remettre en place
+Every recording in one list: search, play, trim, convert, tag, delete with undo, and a size budget per folder	Tous les enregistrements dans une seule liste : chercher, lire, couper, convertir, étiqueter, supprimer avec annulation, et un budget de taille par dossier
+Blind analysis of an unknown digital signal: select it on the spectrum (Identify or Shift+drag) or load a recording	Analyse aveugle d'un signal numérique inconnu : le sélectionner sur le spectre (Identifier ou Maj+glisser) ou charger un enregistrement
+Make a transmit signal as a file, with spectrum, waterfall, measurements and a decoder check. No radio, nothing is transmitted.	Créer un signal d'émission sous forme de fichier, avec spectre, cascade, mesures et contrôle du décodeur. Pas de radio, rien n'est émis.
+Browse, install and update plugins from the signed plugin registry. Nothing is fetched until you ask.	Parcourir, installer et mettre à jour les extensions depuis le registre signé. Rien n'est téléchargé sans votre demande.
+Where a transmitter can be received: predicted SNR on the map from power, frequency, time and the SNR you need. No terrain.	Où un émetteur peut être reçu : rapport signal/bruit prévu sur la carte selon la puissance, la fréquence, l'heure et le rapport voulu. Pas de relief.
+Your own decryption keys for digital voice (P25, NXDN). Nothing is decrypted without a key you add.	Vos propres clés de déchiffrement pour la voix numérique (P25, NXDN). Rien n'est déchiffré sans une clé que vous ajoutez.
+Measure this radio's frequency error (ppm) against an FM station, an ATSC pilot, a time-signal carrier, or by typing what you see	Mesurer l'erreur de fréquence (ppm) de cette radio avec une station FM, une porteuse pilote ATSC, une porteuse de signal horaire, ou en saisissant ce que vous voyez
+Screen arrangement	Disposition de l'écran
+Try the new layout: the spectrum and waterfall stay on screen above the decoded views	Essayer la nouvelle disposition : le spectre et la cascade restent à l'écran au-dessus des vues décodées
+Fit panels to their content	Adapter les panneaux à leur contenu
+The list on the right and the lower row take only the room they need: an empty row is hidden, a small plot moves beside the list, a list of a line or two becomes a strip over the spectrum. Off: the fixed sizes.	La liste de droite et la rangée du bas ne prennent que la place nécessaire : une rangée vide est masquée, un petit graphe se place à côté de la liste, une liste d'une ou deux lignes devient une bande sur le spectre. Désactivé : les tailles fixes.
+Theme	Thème
+Colour scheme	Jeu de couleurs
+Dev A (graphite)	Dev A (graphite)
+Dev B (terminal green)	Dev B (vert terminal)
+Studio (slate, rounded)	Studio (ardoise, arrondi)
+Mono Pro (OLED, amber)	Mono Pro (OLED, ambre)
+Daylight (light, blue)	Jour (clair, bleu)
+Controls (keys and mouse) ...	Commandes (clavier et souris) ...
+What the mouse wheel, keys and extra mouse buttons do on the spectrum and waterfall: zoom, tune, pan, step size, shortcuts	Ce que font la molette, les touches et les boutons supplémentaires de la souris sur le spectre et la cascade : zoom, réglage, déplacement, pas, raccourcis
+Power and system	Énergie et système
+Adds USB transfer counts, bytes per second, stall detections and restarts and frame times to the log. For bug reports: switch it on, reproduce the problem, then Save bug report (Diagnostics).	Ajoute au journal les compteurs de transferts USB, les octets par seconde, les détections et redémarrages sur blocage et les durées de trame. Pour un rapport de bogue : activez-le, reproduisez le problème, puis Enregistrer le rapport (Diagnostic).
+Low power mode: off	Mode économie : désactivé
+Low power mode: automatic (on battery or hot)	Mode économie : automatique (sur batterie ou en surchauffe)
+Low power mode: always	Mode économie : toujours
+While it applies: the spectrum and telemetry update less often, the window redraws at 30 fps when you type and at 10 fps behind other windows. A playing TV picture keeps its frame rate.	Pendant son application : le spectre et la télémétrie se mettent à jour moins souvent, la fenêtre se redessine à 30 i/s pendant la saisie et à 10 i/s derrière d'autres fenêtres. Une image TV en cours garde sa cadence.
+Save power when hidden: off	Économiser l'énergie si masqué : désactivé
+Save power when hidden: on battery	Économiser l'énergie si masqué : sur batterie
+Save power when hidden: always	Économiser l'énergie si masqué : toujours
+While the window is minimised or hidden: the spectrum and telemetry update a few times a second and scans wait. Decoding and audio go on.	Quand la fenêtre est réduite ou masquée : le spectre et la télémétrie se mettent à jour quelques fois par seconde et les balayages attendent. Le décodage et l'audio continuent.
+Back to the default interface: the new interface with classic panels, the Sidebar arrangement, no docking, no touch mode	Retour à l'interface par défaut : la nouvelle interface avec les panneaux classiques, la disposition Barre latérale, sans amarrage ni mode tactile
+Forgets the saved window positions of every mode and the sizes of the panels	Oublie les positions enregistrées des fenêtres de chaque mode et les tailles des panneaux
+Fill the display, hiding the taskbar (F11 or Alt+Enter). The same shortcut leaves it.	Remplir l'écran en masquant la barre des tâches (F11 ou Alt+Entrée). Le même raccourci quitte ce mode.
+Exit program	Quitter le programme
+Browse all modes...	Parcourir tous les modes...
+Modes shown...	Modes affichés...
+Setup and lessons	Configuration et leçons
+Run setup again	Relancer la configuration
+Continue the lessons	Reprendre les leçons
+Moved: use Signal check (was Checkup)	Déplacé : utilisez Test du signal (anciennement Contrôle)
+Moved: use the (?) tips (was Concepts glossary)	Déplacé : utilisez les astuces (?) (anciennement le glossaire des concepts)
+Guided tours	Visites guidées
+This computer, the minimum requirements and which video and audio formats work here	Cet ordinateur, la configuration minimale et les formats vidéo et audio qui fonctionnent ici
+Voice codecs	Codecs vocaux
+Voice monitor	Moniteur vocal
+Choose a mode...	Choisir un mode...
+Record the radio signal (IQ)	Enregistrer le signal radio (IQ)
+How far the listening frequency is from the radio's centre frequency	Écart entre la fréquence d'écoute et la fréquence centrale de la radio
+The bandwidth of the mode's channel filter (Reset this mode puts the default back)	La largeur du filtre de canal du mode (Réinitialiser ce mode remet la valeur par défaut)
+Ham voice	Voix radioamateur
+Click: tune	Clic : régler
+Amateur voice by the IARU band plan of your region: lower sideband below 10 MHz, upper sideband above (60 m upper), FM for the 10 m, 6 m, 2 m and 70 cm segments. A click tunes the segment's calling or middle frequency and sets the demodulator and filter. The segments are the IARU plans; your country's plan can be narrower. 30 m has no voice; 11 m is CB, not amateur. The region follows your locator (Ham setup, receiver position or setup location); choose it by hand under Advanced. See docs/ham-voice.md.	Voix radioamateur selon le plan de bande IARU de votre région : bande latérale inférieure sous 10 MHz, supérieure au-dessus (60 m en supérieure), FM pour les segments 10 m, 6 m, 2 m et 70 cm. Un clic règle la fréquence d'appel ou médiane du segment et règle le démodulateur et le filtre. Les segments sont ceux du plan IARU ; le plan de votre pays peut être plus étroit. Le 30 m n'a pas de voix ; le 11 m est la CB, pas l'amateur. La région suit votre locator (Configuration radioamateur, position du récepteur ou lieu de configuration) ; choisissez-la à la main dans Avancé. Voir docs/ham-voice.md.
+Advanced##hvadv	Avancé##hvadv
+Region##hvreg	Région##hvreg
+Advanced##gwfmadv	Avancé##gwfmadv
+Mono##gwfmmono	Mono##gwfmmono
+Zero beat	Zéro-battement
+Auto quality	Qualité auto
+Noise: auto	Bruit : auto
+Noise: off	Bruit : désactivé
+Noise: gentle	Bruit : léger
+Noise: strong	Bruit : fort
+Enhanced treble	Aigus renforcés
+Detector: auto	Détecteur : auto
+Synchronous	Synchrone
+Sync upper only	Synchrone BLS uniquement
+Sync lower only	Synchrone BLI uniquement
+Use the 4.0 layout	Utiliser la disposition 4.0
+Auto from the band plan##gautom	Auto selon le plan de bande##gautom
+Auto from the band plan	Auto selon le plan de bande
+shortcuts	raccourcis
+Broadcast bands (AM)	Bandes de radiodiffusion (AM)
+The demodulator and the filter: click to change them (also in the sidebar, and a right click on the VFO band)	Le démodulateur et le filtre : cliquez pour les changer (aussi dans la barre latérale, et un clic droit sur la bande VFO)
+Band: a press tunes the last frequency you had there, with its demodulator (PageUp / PageDown)	Bande : un appui règle la dernière fréquence de cette bande, avec son démodulateur (PageUp / PageDown)
+Record: click for the audio, Shift+click for the radio signal (IQ). R also records the audio.	Enregistrer : clic pour l'audio, Maj+clic pour le signal radio (IQ). R enregistre aussi l'audio.
+step	pas
+Tune to the stored A frequency (empty until stored). Shift-click stores the VFO frequency in A.	Régler sur la fréquence A mémorisée (vide tant qu'elle n'est pas mémorisée). Maj+clic mémorise la fréquence VFO dans A.
+Tune to the stored B frequency (empty until stored). Shift-click stores the VFO frequency in B.	Régler sur la fréquence B mémorisée (vide tant qu'elle n'est pas mémorisée). Maj+clic mémorise la fréquence VFO dans B.
+Swap	Échanger
+Exchange the A and B frequencies	Échanger les fréquences A et B
+AMSS	AMSS
+Add notch here	Ajouter un coupe-bande ici
+A narrow band-stop at the place you right-clicked, in front of the spectrum and the decoders. Edit its width or remove it in the Auto gain options (Notches).	Un coupe-bande étroit à l'endroit du clic droit, avant le spectre et les décodeurs. Réglez sa largeur ou supprimez-le dans les options de gain Auto (Coupe-bandes).
+The notch list is full (8). Delete one in the Auto gain options (Notches).	La liste des coupe-bandes est pleine (8). Supprimez-en un dans les options de gain Auto (Coupe-bandes).
+Meshtastic channel link	Lien de canal Meshtastic
+Paste the link the Meshtastic app shares (Channels, Share, or the text of its QR code). It holds the channel keys, so it is hidden here.	Collez le lien partagé par l'application Meshtastic (Canaux, Partager, ou le texte de son QR code). Il contient les clés du canal, donc il est masqué ici.
+Import##mturl	Importer##mturl
+Copy link##mturl	Copier le lien##mturl
+Table size	Taille du tableau
+How many rows the lists keep before the oldest leave: standard is 100 packets, 150 nodes, 100 messages, 150 APRS stations, 200 LoRaWAN devices. Larger sizes use more memory and a little more CPU; Save results exports what is kept.	Nombre de lignes conservées par les listes avant que les plus anciennes sortent : standard 100 paquets, 150 nœuds, 100 messages, 150 stations APRS, 200 appareils LoRaWAN. Des tailles plus grandes utilisent plus de mémoire et un peu plus de processeur ; Enregistrer les résultats exporte ce qui est conservé.
+Export keys...##mkexp	Exporter les clés...##mkexp
+Saves every key to a text file: one line each, protocol, channel name and key. Keep it safe, the keys are not encrypted.	Enregistre toutes les clés dans un fichier texte : une ligne par clé, protocole, nom du canal et clé. Gardez-le en lieu sûr, les clés ne sont pas chiffrées.
+Import keys...##mkimp	Importer les clés...##mkimp
+1 receive-only radio hidden	1 radio en réception seule masquée
+%d receive-only radios hidden	%d radios en réception seule masquées
+hide##rxonly	masquer##rxonly
+show##rxonly	afficher##rxonly
+Key a rig's PTT while transmitting	Activer le PTT du rig pendant l'émission
+For an amplifier, transverter or sequencer behind the SDR: the rig's PTT (CAT, RTS, DTR or VOX, as set up for the rig in the Ham view) is keyed just before the RF starts and released right after it stops. If the rig does not answer, the transmission goes on and a note says so.	Pour un amplificateur, un transverter ou un séquenceur derrière le SDR : le PTT du rig (CAT, RTS, DTR ou VOX, réglé pour le rig dans la vue Radioamateur) est activé juste avant le début de la RF et relâché juste après son arrêt. Si le rig ne répond pas, l'émission continue et une note le signale.
+No Hamlib rig in the radio list: add one with Add Hamlib rig.	Aucun rig Hamlib dans la liste des radios : ajoutez-en un avec Ajouter un rig Hamlib.
+Rig	Rig
+PTT by %s (the rig's profile in the Ham view).	PTT par %s (le profil du rig dans la vue Radioamateur).
+Send to	Envoyer vers
+Dummy load (test, no RF)	Charge fictive (test, sans RF)
+IQ file	Fichier IQ
+The signal goes to the transmit radio below. TRANSMIT needs ARM first.	Le signal va à la radio d'émission ci-dessous. ÉMETTRE exige d'abord ARMER.
+Runs the signal generator at the radio's sample rate into nothing: no radio is opened and nothing is sent. The preview, meters and log show what would go out.	Fait tourner le générateur de signal au débit de la radio vers le vide : aucune radio n'est ouverte et rien n'est envoyé. L'aperçu, les mesures et le journal montrent ce qui serait émis.
+Writes the same IQ to a file instead (SigMF, WAV, raw ...): no radio is needed.	Écrit le même IQ dans un fichier à la place (SigMF, WAV, brut ...) : aucune radio n'est nécessaire.
+Test scene settings (shared with the receiver's test signal)	Réglages de la scène de test (partagés avec le signal de test du récepteur)
+Noise, SNR and frequency offsets here are for the receiver's test signal: the transmitter always sends the clean signal.	Le bruit, le rapport signal/bruit et les décalages de fréquence ici concernent le signal de test du récepteur : l'émetteur envoie toujours le signal propre.
+Other programs	Autres programmes
+Calibration of this radio	Étalonnage de cette radio
+This radio's frequency correction, I/Q balance, carrier leak and measured output power. Saved per radio and applied to every transmission on it.	Correction de fréquence, équilibre I/Q, fuite de porteuse et puissance de sortie mesurée de cette radio. Enregistré par radio et appliqué à chaque émission sur elle.
+Quit OnAir?##exitask	Quitter OnAir ?##exitask
+A recording is running: it ends when OnAir quits.	Un enregistrement tourne : il s'arrête quand OnAir se ferme.
+The receiver is running.	Le récepteur tourne.
+Quit OnAir?	Quitter OnAir ?
+Settings > General > Confirm before quitting	Paramètres > Général > Confirmer avant de quitter
+Quit	Quitter
+IQ recording stopped: the disk is almost full	Enregistrement IQ arrêté : le disque est presque plein
+button	bouton
+checkbox	case à cocher
+edit	champ de saisie
+checked	coché
+not checked	non coché
+expanded	déplié
+collapsed	replié
+unlabelled	sans étiquette
+General	Général
+Appearance	Apparence
+Recording and files	Enregistrement et fichiers
+Network and updates	Réseau et mises à jour
+Privacy	Confidentialité
+Streamer	Streamer
+Plug-ins and scripts	Extensions et scripts
+Keyboard and mouse	Clavier et souris
+Notifications	Notifications
+Profiles	Profils
+The interface language. Same as the system follows the computer.	La langue de l'interface. Identique à celle de l'ordinateur.
+Choose which modes the mode lists, picker and keys 1-9 show.	Choisit les modes affichés dans les listes, le sélecteur et les touches 1 à 9.
+Start-up mode	Mode au démarrage
+The mode OnAir opens with: the one you had last (default) or always the same one.	Le mode avec lequel OnAir s'ouvre : celui de la dernière fois (par défaut) ou toujours le même.
+Open in	Ouvrir dans
+The screen OnAir opens with: the mode of the last run (default), Listen (General), or the decoder (the mode of the last run, never General). A new profile opens in Listen (General) on the FM band.	La fenêtre avec laquelle OnAir s'ouvre : le mode de la dernière fois (par défaut), Écoute (Général) ou le décodeur (le mode de la dernière fois, jamais Général). Un nouveau profil s'ouvre sur Écoute (Général), bande FM.
+The mode of the last run|Listen (General)|The decoder	Le mode de la dernière fois|Écoute (Général)|Le décodeur
+Start-up frequency	Fréquence au démarrage
+The frequency OnAir starts on: the last one (default) or a fixed frequency below.	La fréquence de départ d'OnAir : la dernière (par défaut) ou une fréquence fixe ci-dessous.
+The last frequency|A fixed frequency	La dernière fréquence|Une fréquence fixe
+Fixed start-up frequency (MHz)	Fréquence de démarrage fixe (MHz)
+Used when Start-up frequency is A fixed frequency.	Utilisé quand Fréquence au démarrage vaut Une fréquence fixe.
+Start the receiver when OnAir starts	Démarrer la réception au lancement d'OnAir
+Opens the radio you used last and starts receiving at once. Off (default): press Start.	Ouvre la radio utilisée en dernier et commence à recevoir tout de suite. Désactivé (par défaut) : appuyez sur Démarrer.
+After a crash, restore the last session	Après un plantage, restaurer la dernière session
+When OnAir did not end normally: ask (default), restore it at once, or never offer it.	Quand OnAir ne s'est pas fermé normalement : demander (par défaut), restaurer tout de suite ou ne jamais proposer.
+Ask|Always restore|Never offer	Demander|Toujours restaurer|Ne jamais proposer
+Keep the frequency when changing mode	Garder la fréquence au changement de mode
+Changing mode keeps the frequency the radio is on instead of jumping to the new mode's default (the Mode Browser has the same checkbox; Shift-click does it once).	Changer de mode garde la fréquence de la radio au lieu de sauter à la fréquence par défaut du nouveau mode (le navigateur de modes a la même case ; Maj+clic le fait une fois).
+Confirm before quitting	Confirmer avant de quitter
+Ask before the window closes: never (default), only while the radio receives or records, or always.	Demander avant la fermeture de la fenêtre : jamais (par défaut), seulement pendant la réception ou l'enregistrement, ou toujours.
+Never|While receiving or recording|Always	Jamais|Pendant la réception ou l'enregistrement|Toujours
+Rich Presence: tell Discord which mode you listen to. Off until you turn it on.	Presence riche : indique à Discord le mode que vous écoutez. Désactivé tant que vous ne l'activez pas.
+Show the frequency in Discord	Afficher la fréquence dans Discord
+Include the tuned frequency in the Discord status.	Ajoute la fréquence réglée au statut Discord.
+Colour palette	Palette de couleurs
+Terminal, Instrument, Mono, Dev A (graphite) or Dev B (terminal green).	Terminal, Instrument, Mono, Dev A (graphite) ou Dev B (vert terminal).
+Simple layout	Disposition simple
+Fewer menus: Listen, Decode, Record, Settings and Help, larger buttons, everything else under More. Off by default; nothing else changes.	Moins de menus : Écouter, Décoder, Enregistrer, Paramètres et Aide, boutons plus grands, le reste sous Plus. Désactivé par défaut ; rien d'autre ne change.
+Speak the interface (screen reader)	Lire l'interface (lecteur d'écran)
+OnAir says the item you reach with the Tab and arrow keys, the mode and the frequency out loud through the system voice (Windows speech, VoiceOver voice on macOS, speech-dispatcher on Linux). Works together with the keyboard: Tab, the arrow keys, Space and Enter. Off by default.	OnAir énonce à voix haute l'élément atteint avec les touches Tab et les flèches, le mode et la fréquence, par la voix du système (synthèse Windows, voix VoiceOver sur macOS, speech-dispatcher sous Linux). Fonctionne avec le clavier : Tab, flèches, Espace et Entrée. Désactivé par défaut.
+Reduce motion	Réduire les animations
+Indicators that pulse (the transmit lamp, the direction finder, the guided tour) stay steady instead.	Les indicateurs qui clignotent (le voyant d'émission, le radiogoniomètre, la visite guidée) restent fixes.
+Light or high contrast	Clair ou contraste élevé
+Dark (default), light, or black/white/yellow high contrast.	Sombre (par défaut), clair, ou contraste élevé noir/blanc/jaune.
+Replace the accent colour of the interface.	Remplace la couleur d'accent de l'interface.
+Layout of the interface	Disposition de l'interface
+Sidebar (default), Scope, Tiles, Faceplate and the Scope variants, Panel.	Barre latérale (par défaut), Écran, Tuiles, Façade et les variantes Écran, Panneau.
+Level, gain and S-meter bars: Bars (default) or Analogue dials, small moving-coil meters with a needle, a peak marker and coloured zones.	Barres de niveau, de gain et de S-mètre : Barres (par défaut) ou Cadrans analogiques, petits galvanomètres avec aiguille, repère de crête et zones colorées.
+Bars|Analogue dials	Barres|Cadrans analogiques
+Unified layout	Disposition unifiée
+Spectrum and waterfall stay above the decoded views instead of separate tabs.	Le spectre et la cascade restent au-dessus des vues décodées au lieu d'onglets séparés.
+RX / TX / Ham / Scan buttons size	Taille des boutons RX / TX / Radioamateur / Balayage
+Size of the big RX, TX, Ham and Scan buttons at the top. 1 is the default; smaller leaves more room.	Taille des gros boutons RX, TX, Radioamateur et Balayage en haut. 1 est la valeur par défaut ; plus petit laisse plus de place.
+Scale of all text and controls (also Ctrl+ and Ctrl-).	Échelle de tout le texte et des commandes (aussi Ctrl+ et Ctrl-).
+Font look	Style de police
+Clean (default), Current or Compact.	Net (par défaut), Actuel ou Compact.
+Back to the new interface, Sidebar layout, no touch mode, no docking. Also Ctrl+Shift+M and View > Restore the default view.	Retour à la nouvelle interface, disposition Barre latérale, sans mode tactile, sans amarrage. Aussi Ctrl+Maj+M et Affichage > Restaurer la vue par défaut.
+Big buttons, an on-screen keypad and a full-screen mode picker for tablets.	Gros boutons, un pavé à l'écran et un sélecteur de mode plein écran pour les tablettes.
+Touch control size	Taille des commandes tactiles
+Height and padding of the touch interface's buttons, top bar and dock. Smaller leaves more room for the panels on small screens.	Hauteur et marges des boutons de l'interface tactile, de la barre du haut et du dock. Plus petit laisse plus de place aux panneaux sur petit écran.
+Small|Compact|Default|Large|Extra large	Petite|Compacte|Par défaut|Grande|Très grande
+Touch text size	Taille du texte tactile
+Extra text scale of the touch interface.	Échelle de texte supplémentaire de l'interface tactile.
+Time display	Affichage de l'heure
+Show times in UTC or in this computer's local time, with or without the zone label.	Affiche les heures en UTC ou en heure locale de cet ordinateur, avec ou sans le nom du fuseau.
+Aircraft units	Unités des avions
+ADS-B, Mode A/C and HFDL: aviation units (knots, feet, nautical miles) or metric (km/h or m/s, metres, km). Only what is shown and exported changes; the feeds stay in aviation units.	ADS-B, Mode A/C et HFDL : unités aéronautiques (nœuds, pieds, milles nautiques) ou métriques (km/h ou m/s, mètres, km). Seuls l'affichage et l'export changent ; les flux restent en unités aéronautiques.
+Aviation (kt, ft, nm)|Metric	Aéronautique (kt, ft, nm)|Métrique
+Metric speed	Vitesse métrique
+km/h or m/s, when the aircraft units are metric.	km/h ou m/s, quand les unités des avions sont métriques.
+Previews of the looks	Aperçus des styles
+Hover a colour palette, layout, font look, text size or waterfall colour map (in Settings and the View menu) to see a small picture of the interface with it. Nothing changes until you pick one.	Survolez une palette de couleurs, une disposition, un style de police, une taille de texte ou une table de couleurs de cascade (dans Paramètres et le menu Affichage) pour voir une petite image de l'interface. Rien ne change tant que vous n'en choisissez pas un.
+Mouse wheel action	Action de la molette de la souris
+Without modifiers, choose whether the wheel tunes by the step on the VFO band and zooms elsewhere, always tunes, or always zooms. Ctrl and Shift retain their usual zoom actions.	Sans touche, choisit si la molette règle par pas sur la bande VFO et zoome ailleurs, règle toujours, ou zoome toujours. Ctrl et Maj gardent leurs actions de zoom habituelles.
+tune on VFO band else zoom|tune only|zoom only	régler sur bande VFO sinon zoom|régler seulement|zoom seulement
+Waterfall colours	Couleurs de la cascade
+The colour map of the waterfall.	La table de couleurs de la cascade.
+Waterfall range follows the noise floor	L'étendue de la cascade suit le bruit de fond
+The intensity range tracks the noise so weak signals show.	La plage d'intensité suit le bruit pour que les signaux faibles apparaissent.
+Waterfall contrast curve	Courbe de contraste de la cascade
+Below 1 lifts weak signals.	En dessous de 1, les signaux faibles ressortent.
+Waterfall colour intensity	Intensité des couleurs de la cascade
+How vivid the waterfall colours are, apart from the level range: 0 is grey, 1 the map as it is, 2 twice as saturated.	Vivacité des couleurs de la cascade, hors plage de niveaux : 0 est gris, 1 la table telle quelle, 2 deux fois plus saturée.
+Waterfall brightness	Luminosité de la cascade
+Shifts every level.	Décale tous les niveaux.
+Waterfall contrast	Contraste de la cascade
+Stretches the levels.	Étire les niveaux.
+Clock time on the waterfall	Heure de l'horloge sur la cascade
+Label rows with the clock time instead of seconds ago.	Affiche l'heure de l'horloge au lieu des secondes écoulées.
+Average slow rows	Moyenne des lignes lentes
+A slow waterfall shows the average of the frames in between, not the highest level.	Une cascade lente affiche la moyenne des trames intermédiaires, pas le niveau le plus haut.
+Waterfall time smoothing (seconds)	Lissage temporel de la cascade (secondes)
+Averages each waterfall row with the rows before it. 0 (default) shows every spectrum frame as it is, with no smoothing in time; higher values smooth the noise but smear short bursts over several rows.	Fait la moyenne de chaque ligne de cascade avec les lignes précédentes. 0 (par défaut) montre chaque trame de spectre telle quelle, sans lissage dans le temps ; des valeurs plus hautes lissent le bruit mais étalent les courtes rafales sur plusieurs lignes.
+Waterfall noise reduction	Réduction du bruit de la cascade
+A 2D smoothing of the waterfall.	Un lissage 2D de la cascade.
+Spectrum range follows the noise floor	L'étendue du spectre suit le bruit de fond
+The dB range of the spectrum follows the view.	L'étendue en dB du spectre suit l'affichage.
+Levels in dB per Hz	Niveaux en dB par Hz
+The noise floor stays put when the FFT size changes. Off: dB per bin.	Le bruit de fond reste en place quand la taille FFT change. Désactivé : dB par case.
+Show dBm instead of dBFS	Afficher en dBm au lieu de dBFS
+Levels as dBm where the radio is calibrated.	Niveaux en dBm là où la radio est étalonnée.
+Fill under the spectrum line	Remplir sous la courbe du spectre
+Colour the area under the spectrum line.	Colore la zone sous la courbe du spectre.
+Show the grid lines behind the spectrum.	Afficher les lignes de grille derrière le spectre.
+Mark the strongest peaks on the spectrum.	Marquer les pics les plus forts du spectre.
+Level readout at the cursor	Lecture du niveau au curseur
+Show the level and frequency under the mouse pointer.	Affiche le niveau et la fréquence sous le pointeur de la souris.
+Spectrum line thickness	Épaisseur de la courbe du spectre
+How thick the spectrum line is drawn.	Épaisseur du tracé du spectre.
+Spectrum averaging (seconds)	Moyenne du spectre (secondes)
+Time constant of the averaged trace. 0 shows the raw frames.	Constante de temps de la courbe moyennée. 0 montre les trames brutes.
+Max-hold fall (dB per second)	Descente du maintien de crête (dB par seconde)
+How fast the max-hold line falls. 0 keeps it until reset.	Vitesse de descente de la courbe de maintien de crête. 0 la garde jusqu'à la remise à zéro.
+Bins of the spectrum. Automatic picks 8192 to 32768 from the sample rate; more bins show finer detail and cost more CPU.	Cases du spectre. Automatique choisit 8192 à 32768 selon le débit ; plus de cases montrent plus de détails et coûtent plus de processeur.
+Automatic|4096|8192|16384|32768|65536|131072|262144	Automatique|4096|8192|16384|32768|65536|131072|262144
+Waterfall speed	Vitesse de la cascade
+Rows per second. Every frame (default) is about 30; slower rows each keep the highest level of the frames in between.	Lignes par seconde. Chaque trame (par défaut) fait environ 30 ; des lignes plus lentes gardent chacune le niveau le plus haut des trames intermédiaires.
+Every frame|60 rows/s|10 rows/s|5 rows/s|2 rows/s|1 row/s|1 row per 10 s|1 row per minute	Chaque trame|60 lignes/s|10 lignes/s|5 lignes/s|2 lignes/s|1 ligne/s|1 ligne par 10 s|1 ligne par minute
+Max-hold line	Courbe de maintien de crête
+A second line that keeps the highest level, falling at the rate above.	Une seconde courbe qui garde le niveau le plus haut, en descendant à la vitesse ci-dessus.
+Min-hold line	Courbe de minimum
+A line under the signals at the lowest level (the noise floor).	Une courbe sous les signaux, au niveau le plus bas (le bruit de fond).
+A line at the noise floor with its level.	Une courbe au niveau du bruit de fond, avec son niveau.
+Station names on the spectrum	Noms des stations sur le spectre
+Names from the band plan, the frequency database, FM, DAB, DVB and the memories on the spectrum and the waterfall.	Noms du plan de bande, de la base de fréquences, de la FM, de la DAB, de la DVB et des mémoires sur le spectre et la cascade.
+Spectrum line colour	Couleur de la courbe du spectre
+The colour of the spectrum line. The colour-blind safe ones read for everybody.	La couleur de la courbe du spectre. Les couleurs adaptées au daltonisme se lisent pour tous.
+Soft white|Amber|Green|Cyan|Yellow|Orange (CB safe)|Sky blue (CB safe)|Pink|Light blue|Pale cyan|Pale steel	Blanc doux|Ambre|Vert|Cyan|Jaune|Orange (adapté CB)|Bleu ciel (adapté CB)|Rose|Bleu clair|Cyan pâle|Acier pâle
+Max-hold line colour	Couleur de la courbe de maintien de crête
+The usual grey, or one of the line colours.	Le gris habituel, ou une des couleurs de courbe.
+Grey (default)|Soft white|Amber|Green|Cyan|Yellow|Orange (CB safe)|Sky blue (CB safe)|Pink|Light blue|Pale cyan|Pale steel	Gris (par défaut)|Blanc doux|Ambre|Vert|Cyan|Jaune|Orange (adapté CB)|Bleu ciel (adapté CB)|Rose|Bleu clair|Cyan pâle|Acier pâle
+Smooth the spectrum line	Lisser la courbe du spectre
+Mild smoothing passes over the line; As the look keeps the look's own choice.	Des passes de lissage légères sur la courbe ; Selon le style garde le choix du style.
+As the look|Off|1|2|3|4	Selon le style|Désactivé|1|2|3|4
+Frequency scale	Échelle des fréquences
+Frequencies, or offsets from the tuned frequency.	Fréquences, ou écarts par rapport à la fréquence réglée.
+As the look|Frequencies|Offsets from the tuned frequency	Selon le style|Fréquences|Écarts par rapport à la fréquence réglée
+Scale text size	Taille du texte de l'échelle
+Size of the scale numbers, times the look's own.	Taille des chiffres de l'échelle, multipliée par celle du style.
+The wheel zoom eases in over a few frames. Off: it jumps.	Le zoom à la molette s'adoucit sur quelques trames. Désactivé : il saute.
+Waterfall floor below the noise (dB)	Plancher de la cascade sous le bruit (dB)
+With the range following the noise floor: how far under the noise the darkest colour sits.	Quand l'étendue suit le bruit de fond : à quelle distance sous le bruit se trouve la couleur la plus sombre.
+Waterfall range (dB)	Étendue de la cascade (dB)
+With the range following the noise floor: from the darkest to the brightest colour.	Quand l'étendue suit le bruit de fond : de la couleur la plus sombre à la plus claire.
+Default range: bottom (dB)	Étendue par défaut : bas (dB)
+Where the spectrum's scale starts after Reset and the range key (Ctrl+Home by default).	Où commence l'échelle du spectre après Réinitialiser et la touche d'étendue (Ctrl+Début par défaut).
+Default range: top (dB)	Étendue par défaut : haut (dB)
+Where the spectrum's scale ends after Reset and the range key.	Où finit l'échelle du spectre après Réinitialiser et la touche d'étendue.
+Range keys step (dB)	Pas des touches d'étendue (dB)
+How far the range keys (Ctrl+Up and Ctrl+Down by default) move the scale.	De combien les touches d'étendue (Ctrl+Haut et Ctrl+Bas par défaut) déplacent l'échelle.
+Spectrum click	Clic sur le spectre
+Retune the radio or only move the decode offset (sticky LO).	Régler la radio ou seulement décaler le décodage (LO fixe).
+Click centres the radio	Le clic centre la radio
+A click on the spectrum puts the radio centre there.	Un clic sur le spectre place le centre de la radio à cet endroit.
+Tune: press on the spectrum or waterfall to tune there and drag to keep tuning, Shift or Ctrl for fine steps; drag the frequency scale, right- or middle-drag, or the wheel over the scale to pan. Pan: a drag moves the view and a click tunes (the old OnAir).	Réglage : appuyez sur le spectre ou la cascade pour régler là et glissez pour continuer à régler ; Maj ou Ctrl pour des pas fins ; glissez l'échelle des fréquences, faites glisser avec le bouton droit ou du milieu, ou la molette sur l'échelle pour déplacer. Déplacement : un glissement déplace la vue et un clic règle (l'ancien OnAir).
+Dragging the band moves the tuned frequency	Glisser la bande déplace la fréquence réglée
+When you drag the view past the edge of the band, the tuned frequency moves with the radio. Off: only the radio centre moves.	Quand vous faites glisser la vue au-delà du bord de la bande, la fréquence réglée suit la radio. Désactivé : seul le centre de la radio bouge.
+Click snaps to a multiple of (Hz)	Le clic s'accroche à un multiple de (Hz)
+0 uses the mode's own step.	0 utilise le pas propre au mode.
+Measure the channel width by itself	Mesurer seul la largeur du canal
+The engine measures the width and switches (DVB).	Le moteur mesure la largeur et bascule (DVB).
+Automatic gain	Gain automatique
+The radio's gain is set by itself (Auto in the gain control); off: the gains you set.	Le gain de la radio se règle tout seul (Auto dans la commande de gain) ; désactivé : les gains que vous réglez.
+Remove the DC spike	Retirer le pic DC
+Takes the centre spike of the radio out of the samples.	Retire du signal le pic central de la radio.
+Correct IQ imbalance	Corriger le déséquilibre IQ
+Removes the mirror image a radio's IQ imbalance makes.	Supprime l'image miroir due au déséquilibre IQ d'une radio.
+Tune off-centre by itself	Régler hors centre tout seul
+Keeps the wanted signal away from the radio's centre spike.	Garde le signal utile loin du pic central de la radio.
+Notch fixed spurs	Coupe-bande sur les parasites fixes
+Finds carriers that never move (the radio's own) and removes them.	Trouve les porteuses qui ne bougent jamais (celles de la radio) et les retire.
+Cuts short pulses (ignition, power lines).	Coupe les impulsions brèves (allumage, lignes électriques).
+Noise blanker threshold	Seuil du limiteur d'impulsions
+Times the mean level that counts as a pulse. Lower cuts more.	Multiple du niveau moyen qui compte comme impulsion. Plus bas coupe davantage.
+Noise blanker width (us)	Largeur du limiteur d'impulsions (µs)
+How long each cut is.	Durée de chaque coupure.
+Video pop-out stays on top	Vidéo détachée toujours au premier plan
+The pop-out video window stays above other windows.	La fenêtre vidéo détachée reste au-dessus des autres fenêtres.
+Show subtitles	Afficher les sous-titres
+Subtitles of the video modes, when the station sends them.	Sous-titres des modes vidéo, quand la station les envoie.
+TV sound speakers	Haut-parleurs du son TV
+Automatic plays 5.1 or 7.1 TV sound (Dolby Digital, Dolby Digital Plus, the bed of Dolby Atmos) on as many speakers as the output device has, and mixes it to stereo otherwise. Or always stereo, stereo with Dolby Surround (Lt/Rt) matrix for a surround decoder, 5.1 or 7.1.	Automatique joue le son TV 5.1 ou 7.1 (Dolby Digital, Dolby Digital Plus, la base de Dolby Atmos) sur autant de haut-parleurs que l'appareil de sortie en a, et le mixe en stéréo sinon. Ou toujours stéréo, stéréo avec matrice Dolby Surround (Lt/Rt) pour un décodeur surround, 5.1 ou 7.1.
+Automatic (the device's speakers)|Stereo|Stereo, Dolby Surround (Lt/Rt)|5.1|7.1	Automatique (haut-parleurs de l'appareil)|Stéréo|Stéréo, Dolby Surround (Lt/Rt)|5.1|7.1
+Pass Dolby audio through to my receiver (bitstream, experimental)	Transmettre le son Dolby à mon récepteur (flux binaire, expérimental)
+Sends Dolby Digital and Dolby Digital Plus (with its Dolby Atmos) untouched over HDMI or optical to an AV receiver or soundbar, which decodes it: OnAir decodes nothing. Works only with devices that accept a bitstream; a laptop's own speakers cannot take it. Not tested on real hardware yet. The volume is then set on the receiver.	Envoie Dolby Digital et Dolby Digital Plus (avec son Dolby Atmos) sans les toucher, par HDMI ou optique, vers un récepteur AV ou une barre de son qui les décode : OnAir ne décode rien. Ne fonctionne qu'avec les appareils qui acceptent un flux binaire ; les haut-parleurs d'un ordinateur portable ne le peuvent pas. Pas encore testé sur du vrai matériel. Le volume se règle alors sur le récepteur.
+Output device	Périphérique de sortie
+The sound output for every mode that has not picked its own in its Audio pop-up. Default: the system's.	La sortie son de chaque mode qui n'a pas choisi la sienne dans sa fenêtre Audio. Par défaut : celle du système.
+Audio AGC for new modes	CAG audio pour les nouveaux modes
+The audio level control a mode starts with the first time you use it. Each mode keeps its own after that.	Le contrôle de niveau audio qu'un mode prend la première fois qu'on l'utilise. Chaque mode garde ensuite le sien.
+Off|Fast|Slow	Désactivé|Rapide|Lent
+Squelch for new modes	Squelch pour les nouveaux modes
+The squelch a mode starts with the first time you use it: off, by level, or by speech-to-noise.	Le squelch qu'un mode prend la première fois qu'on l'utilise : désactivé, par niveau ou par rapport signal/bruit de la voix.
+Off|Level|Speech to noise	Désactivé|Niveau|Voix sur bruit
+Squelch opens at (dB)	Squelch s'ouvre à (dB)
+Level squelch: dBFS. Speech to noise: dB.	Squelch de niveau : dBFS. Voix sur bruit : dB.
+FM bass (dB)	Graves FM (dB)
+Tone control of FM broadcast.	Réglage de tonalité de la radiodiffusion FM.
+FM treble (dB)	Aigus FM (dB)
+FM warm sound	Son chaud FM
+A gentle -3 dB above 6 kHz.	Une légère atténuation de -3 dB au-dessus de 6 kHz.
+FM audio bandwidth	Bande passante audio FM
+Full is 15 kHz; narrower is quieter on a weak station.	Complète = 15 kHz ; plus étroite = plus silencieuse sur une station faible.
+Full (15 kHz)|12 kHz|8 kHz|5 kHz	Complète (15 kHz)|12 kHz|8 kHz|5 kHz
+Hide short drop-outs	Masquer les coupures brèves
+Fills short gaps in TV and DAB sound instead of a click.	Comble les petites pauses du son TV et DAB au lieu d'un clic.
+Loudness boost (dB)	Gain de volume (dB)
+Extra gain after the volume slider, with a soft limiter against clipping. Raise it when the sound is too quiet even at full volume; 0 is the old level.	Gain supplémentaire après le curseur de volume, avec un limiteur doux contre l'écrêtage. Augmentez-le quand le son est trop faible même au volume maximal ; 0 correspond à l'ancien niveau.
+Sound card rate (Hz)	Débit de la carte son (Hz)
+The sample rate of the sound card input and output.	Le débit d'échantillonnage de l'entrée et de la sortie de la carte son.
+Passthrough output	Sortie en transparence
+The output that goes to the receiver. Empty: the TV sound's output. Linux: an ALSA device such as hdmi:CARD=0,DEV=0 (the receiver's HDMI port).	La sortie qui va vers le récepteur. Vide : la sortie du son TV. Linux : un périphérique ALSA comme hdmi:CARD=0,DEV=0 (le port HDMI du récepteur).
+IQ recording format	Format d'enregistrement IQ
+8-bit (small), float (exact) or X-Midas BLUE .tmp with float samples.	8 bits (léger), flottant (exact) ou X-Midas BLUE .tmp avec échantillons flottants.
+Recordings folder	Dossier des enregistrements
+Where recordings (IQ, audio, images, logs) are saved. Choose your own folder; default is inside the data folder.	Où sont enregistrés les enregistrements (IQ, audio, images, journaux). Choisissez votre dossier ; par défaut, il est dans le dossier de données.
+Data folder	Dossier de données
+Where recordings, layouts and settings live.	Où vivent les enregistrements, les dispositions et les réglages.
+IQ file name	Nom des fichiers IQ
+Tokens: {mode} {freq} (MHz) {khz} {rate} (Msps) {date} {time} {utcdate} {utctime}. Empty: onair_{mode}_{freq}MHz_{rate}Msps_{date}-{time}. Keep {freq}MHz and {rate}Msps so OnAir can read the file back.	Jetons : {mode} {freq} (MHz) {khz} {rate} (Msps) {date} {time} {utcdate} {utctime}. Vide : onair_{mode}_{freq}MHz_{rate}Msps_{date}-{time}. Gardez {freq}MHz et {rate}Msps pour qu'OnAir puisse relire le fichier.
+Split IQ recordings every (MB)	Couper les enregistrements IQ tous les (Mo)
+Starts a new file when one reaches this size. 0: one file.	Ouvre un nouveau fichier quand l'un atteint cette taille. 0 : un seul fichier.
+Stop recording below free space (MB)	Arrêter l'enregistrement sous (Mo) d'espace libre
+An IQ recording stops when the disk has less than this left. 0: only when it is full.	Un enregistrement IQ s'arrête quand il reste moins que cela sur le disque. 0 : seulement quand il est plein.
+SigMF metadata beside IQ files	Métadonnées SigMF à côté des fichiers IQ
+A .sigmf-meta file with the frequency, rate and mode next to each recording.	Un fichier .sigmf-meta avec la fréquence, le débit et le mode à côté de chaque enregistrement.
+Audio recording format	Format d'enregistrement audio
+WAV, FLAC or MP3 (MP3 needs the LAME library).	WAV, FLAC ou MP3 (le MP3 nécessite la bibliothèque LAME).
+Record audio only while there is sound	N'enregistrer le son que s'il y a du signal
+Leaves the silence out.	Retire les silences.
+One audio file per transmission	Un fichier audio par émission
+A new file each time the sound starts again.	Un nouveau fichier à chaque reprise du son.
+Keep recording audio across retunes	Continuer l'enregistrement audio lors des changements de réglage
+Off: a retune ends the file.	Désactivé : un changement de réglage termine le fichier.
+FM: force mono	FM : forcer le mono
+A weak station is quieter in mono.	Une station faible est plus silencieuse en mono.
