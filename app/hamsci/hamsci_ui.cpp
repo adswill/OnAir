@@ -8,6 +8,7 @@
 #include "app.h"
 #include "gfx/gfx.h"
 #include "i18n/i18n.h"
+#include "dect2/astro/eme_panel.h"
 #include "dect2/common/time_fmt.h"
 #include "dect2/hamsci/hamsci_gen.h"
 #include "dect2/hamsci/hamsci_qrss_png.h"
@@ -349,6 +350,30 @@ void evtTab(App& a, const HamsciTelemetry& t, State& s, int K) {
     if (ImGui::CollapsingHeader(trw("Event list"), ImGuiTreeNodeFlags_DefaultOpen)) decodeList(a, t);
 }
 
+// ---- Moon echo (EME): the Moon from this receiver, its next rise and set (local time) and the echo Doppler at the tuned frequency.
+// Worked out once a second, or again when the position or the frequency changes.
+void emePanel(App& a) {
+    double lat = 0, lon = 0;
+    if (!receiverLocationSet()) { ImGui::TextDisabled("%s", tr("Set the receiver position (Tuner, Locate): the Moon is found from it.")); return; }
+    receiverLocation(lat, lon);
+    static long cSec = -1;
+    static double cLat = 0, cLon = 0, cFreq = 0;
+    static astro::eme::Panel p;
+    const long now = (long)std::time(nullptr);
+    const double freqHz = a.freqMhz * 1e6;
+    if (now != cSec || lat != cLat || lon != cLon || freqHz != cFreq) {
+        cSec = now; cLat = lat; cLon = lon; cFreq = freqHz;
+        p = astro::eme::panel(astro::eme::Station{lat, lon}, (double)now, freqHz);
+    }
+    kv(a, tr("Moon azimuth"), "%.1f deg", p.moon.hor.azDeg);
+    kv(a, tr("Moon elevation"), "%.1f deg", p.moon.hor.elDeg);
+    const std::string rise = p.riseOk ? timefmt::format((int64_t)std::llround(p.riseUnix), timefmt::Zone::Local, timefmt::Style::Clock, false) : std::string("-");
+    const std::string set = p.setOk ? timefmt::format((int64_t)std::llround(p.setUnix), timefmt::Zone::Local, timefmt::Style::Clock, false) : std::string("-");
+    kv(a, tr("Next moonrise (local)"), "%s", rise.c_str());
+    kv(a, tr("Next moonset (local)"), "%s", set.c_str());
+    kv(a, tr("Echo Doppler at tuned frequency"), "%+.1f Hz", p.moon.dopplerHz);
+}
+
 // ---- QRSS / DFCW picture: Save PNG and the daily / on-stop file in the qrss folder
 std::string qrssPngSave(const App& a, int K, long long endUtc, bool withTime) {
     const HamsciTelemetry& t = a.rx.hamsci;
@@ -409,7 +434,8 @@ void tab(App& a, int K) {
     case kHsRiometer: rioTab(a, t); break;
     case kHsPulsar: pulsarTab(a, t, s); break;
     case kHsJt6m: if (!t.text.empty()) kv(a, tr("averaged message"), "%s", t.text.c_str()); decodeList(a, t); break;
-    case kHsSchumann: case kHsWhistler: case kHsEme: case kHsJove: case kHsCallisto: case kHsAurora: evtTab(a, t, s, K); break;
+    case kHsEme: emePanel(a); evtTab(a, t, s, K); break;
+    case kHsSchumann: case kHsWhistler: case kHsJove: case kHsCallisto: case kHsAurora: evtTab(a, t, s, K); break;
     default: decodeList(a, t); break;
     }
 }
