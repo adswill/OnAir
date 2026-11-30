@@ -681,7 +681,6 @@ NB-IoT, band scan	NB-IoT, scansione bande
 NCDXF/IARU, Long Dashes, single letters	NCDXF/IARU, linee lunghe, lettere singole
 Network	Rete
 Network radio: %llu samples lost (underruns)	Radio di rete: %llu campioni persi (underrun)
-No Hermes Lite 2 answered on this computer's networks: type its address.	Nessun Hermes Lite 2 ha risposto sulle reti di questo computer: digita il suo indirizzo.
 No radio found	Nessuna radio trovata
 No sound output	Nessuna uscita audio
 North America	Nord America
@@ -877,7 +876,6 @@ FM	FM
 Dark	Scuro
 High contrast (black, white, yellow)	Alto contrasto (nero, bianco, giallo)
 Look for Red Pitaya boards on this computer's networks again	Cerca di nuovo schede Red Pitaya sulle reti di questo computer
-No Red Pitaya answered on this computer's networks (is its SDR transceiver app running?): type its address.	Nessuna Red Pitaya ha risposto sulle reti di questo computer (la sua app transceiver SDR è in esecuzione?): digita il suo indirizzo.
 searching for Red Pitaya boards…	ricerca di schede Red Pitaya…
 All time	Sempre
 Automatic update	Aggiornamento automatico

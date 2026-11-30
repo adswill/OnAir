@@ -63,7 +63,6 @@ MMSI
 Mode
 Morse identification, up to four letters.
 NAVTEX sends the text (ZCZC / NNNN are added when missing). DSC (when that service is selected) uses the MMSI.
-No Red Pitaya answered on this computer's networks (is its SDR transceiver app running?): type its address.
 PAN / short address
 Path
 Payload text
@@ -751,7 +750,6 @@ NB-IoT, band scan
 NCDXF/IARU, Long Dashes, single letters
 Network
 Network radio: %llu samples lost (underruns)
-No Hermes Lite 2 answered on this computer's networks: type its address.
 No radio found
 No sound output
 North America

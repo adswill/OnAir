@@ -89,9 +89,11 @@ static void netRadioSearchUi(App& a) {
     ImGui::EndDisabled();
     if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) ImGui::SetTooltip("%s", p2Type ? tr("Look for ANAN / OpenHPSDR radios on this computer's networks again") : rpType ? tr("Look for Red Pitaya boards on this computer's networks again") : tr("Look for Hermes Lite 2 radios on this computer's networks again"));
     if (a.netDiscovery) ImGui::TextDisabled("%s", p2Type ? tr("searching for ANAN / OpenHPSDR radios…") : rpType ? tr("searching for Red Pitaya boards…") : tr("searching for Hermes Lite 2 radios…"));
-    else if (a.netSearched && a.netFound.empty())
-        ImGui::TextColored(ImVec4(0.95f, 0.78f, 0.25f, 1), "%s", p2Type ? tr("No ANAN / OpenHPSDR Protocol 2 radio answered on this computer's networks (is it on, and does it run Protocol 2 firmware?): type its address.") : rpType ? tr("No Red Pitaya answered on this computer's networks (is its SDR transceiver app running?): type its address.") : tr("No Hermes Lite 2 answered on this computer's networks: type its address."));
-    else if (a.netFound.size() > 1 || (a.netFound.size() == 1 && a.netFound[0].host != a.netAddHost)) {
+    else if (a.netSearched && a.netFound.empty()) {
+        ImGui::TextColored(ImVec4(0.95f, 0.78f, 0.25f, 1), "%s", p2Type ? tr("No ANAN / OpenHPSDR radio answered: type its address.") : rpType ? tr("No Red Pitaya answered: type its address.") : tr("No Hermes Lite 2 answered: type its address."));
+        ImGui::SameLine();
+        helpHint(tr("About the search"), p2Type ? tr("Is the radio on, and does it run Protocol 2 firmware? The search only looks on this computer's networks.") : rpType ? tr("Is its SDR transceiver app running? The search only looks on this computer's networks.") : tr("The search only looks on this computer's networks. Is the radio on?"));
+    } else if (a.netFound.size() > 1 || (a.netFound.size() == 1 && a.netFound[0].host != a.netAddHost)) {
         ImGui::TextDisabled("%s", tr("Found:"));
         for (size_t i = 0; i < a.netFound.size(); i++) {
             const auto& f = a.netFound[i];
