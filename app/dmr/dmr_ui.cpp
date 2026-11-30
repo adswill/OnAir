@@ -373,6 +373,13 @@ void callsView(App& a) {
         if (ImGui::TreeNode("Install helper")) { appcodec::codecInstallHelper("ambe2"); ImGui::TreePop(); }
     }
     if (on && !t.cachInfo.empty() && t.cachInfo != "null") ImGui::TextDisabled("CACH: %s", t.cachInfo.c_str());
+    if (on && t.trunk.type && ImGui::TreeNode(trw("Trunked system"))) {   // type detected from the control blocks: no setting
+        ImGui::TextUnformatted(dect2::dmrTrunkSummary(t.trunk).c_str());
+        for (const auto& a : t.trunk.adjacent) ImGui::TextDisabled("%s %d: %s %d", tr("Adjacent site"), a.site, tr("rest channel"), a.rest);
+        for (const auto& a : t.trunk.active) ImGui::Text("LSN %2d: %s %d", a.lsn, tr("group"), a.tg);
+        for (const auto& g : t.trunk.grants) if (t.trunk.active.empty()) ImGui::Text("%d > %d  %s %d", g.src, g.tg, tr("channel"), g.channel);
+        ImGui::TreePop();
+    }
     if (on && t.xpt.seen && ImGui::TreeNode(trw("Hytera XPT"))) {   // recognised from its control blocks: no setting
         ImGui::TextUnformatted(dect2::xptSummary(t.xpt).c_str());
         ImGui::TextDisabled("%s", tr("Field positions from DSD-FME's findings; the maker publishes no description."));

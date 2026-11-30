@@ -173,6 +173,7 @@ private:
     double nco_ = 0;                                // where the front end's oscillator is (the sum of what it was told), for the acceptance limit
     double centre_ = 0;                             // where the channel is believed to be (setCentre): the acceptance limit is around it
     std::function<void(const std::string&)> log_;
+    dmr::CapPlus capPlus_;                          // Capacity Plus multi-block channel status (dmr_trunk.h)
     DmrTelemetry tel_;                              // counters and logs accumulate here
     std::vector<float> eye_;
     int cc_ = -1;
