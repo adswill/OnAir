@@ -35,6 +35,7 @@ struct State {
     int aspect[4] = {0, 0, 0, 0};               // picture format per modulation (AM, FM video, NBTV on AM, NBTV on FM): 0 Auto, 1 4:3, 2 16:9 (atv_aspect.h)
     int sysHint = -1, colHint = -1;             // -1 automatic
     bool colourOn = true;
+    bool comb3d = false, pushedComb3d = false;
     float saturation = 1.f, hue = 0.f;
     int detector = 0;                           // 0 automatic, 1 envelope only
     bool snow = false;                          // show the noise of an empty channel instead of nothing (kept in the settings)
@@ -101,6 +102,7 @@ void pushControls(App& a) {
     if (S.pushedDeint != S.deint) { rx.setDeinterlace(S.deint); S.pushedDeint = S.deint; }
     if (S.pushedSys != S.sysHint || S.pushedCol != S.colHint) { rx.setStandard(S.sysHint, S.colHint); S.pushedSys = S.sysHint; S.pushedCol = S.colHint; }
     if (S.pushedColourOn != S.colourOn) { rx.setColour(S.colourOn); S.pushedColourOn = S.colourOn; }
+    if (S.pushedComb3d != S.comb3d) { rx.setComb3d(S.comb3d); S.pushedComb3d = S.comb3d; }
     if (S.pushedSat != S.saturation) { rx.setSaturation(S.saturation); S.pushedSat = S.saturation; }
     if (S.pushedHue != S.hue) { rx.setHue(S.hue); S.pushedHue = S.hue; }
     if (S.pushedDet != S.detector) { rx.setDetector(S.detector); S.pushedDet = S.detector; }
@@ -123,6 +125,7 @@ void tick(App& a) {
             S.pushedDeint = -1; S.pushedSys = -2; S.pushedCol = -2; S.pushedDet = -1; S.pushedMod = -1; S.pushedSat = -1.f; S.pushedHue = -999.f; S.pushedVol = -1.f;
             S.pushedLines = -1; S.pushedFps = -1.f; S.pushedSnow = S.pushedSoundSys = S.pushedDualCh = S.pushedSndGate = -1; S.pushedDenoise = -9;
             S.pushedColourOn = !S.colourOn;
+            S.pushedComb3d = !S.comb3d;
         }
         pushControls(a);
         if (a.volume != S.pushedVol || a.muted != S.pushedMute) {
@@ -655,6 +658,7 @@ void tuner(App& a, bool& retune) {
 void decoder(App& a, bool&) {
     loadState();
     ImGui::Checkbox("Colour", &S.colourOn);
+    ImGui::Checkbox(tr("3-D comb (still pictures)"), &S.comb3d);
     nextIf(120);
     bool env = S.detector == 1;
     if (ImGui::Checkbox("Envelope detector", &env)) S.detector = env ? 1 : 0;

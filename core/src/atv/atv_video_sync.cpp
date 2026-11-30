@@ -29,6 +29,13 @@ void AtvVideo::Impl::process(const float* v, const float* i, const float* q, siz
                 done += c;
             }
         }
+        // the sample history of a colour frame (3-D comb), with the same polarity as the rings
+        for (size_t done = 0; done < m;) {
+            const size_t idx = (size_t)((n0 + done) & fMask), c = std::min(m - done, fr.size() - idx);
+            if (pol > 0) std::memcpy(&fr[idx], v + k0 + done, c * sizeof(float));
+            else for (size_t t = 0; t < c; t++) fr[idx + t] = -v[k0 + done + t];
+            done += c;
+        }
         // two running means; what leaves the sum is read back from the rings
         {
             double s1 = sum1, s2 = sum2;
