@@ -6944,7 +6944,7 @@ Moves every level up or down the colour scale (double click: 0)	Verschiebt jeden
 Spreads the levels apart (above 1) or together (below 1) around the middle (double click: 1)	Spreizt die Pegel um die Mitte auseinander (über 1) oder näher zusammen (unter 1) (Doppelklick: 1)
 Gamma	Gamma
 Colour intensity	Farbintensität
-How vivid the colours are, apart from the level range: 0 is grey, 100% the map as it is, 200% twice as saturated (double click: 100%)	Wie kräftig die Farben sind, unabhängig vom Pegelbereich: 0 ist grau, 100 % die Karte wie sie ist, 200 % doppelt so gesättigt (Doppelklick: 100 %)
+How vivid the colours are, apart from the level range: 0 is grey, 100% the map as it is, 200% twice as saturated (double click: 100%)	Wie kräftig die Farben sind, unabhängig vom Pegelbereich: 0 ist grau, 100 Prozent die Karte wie sie ist, 200 Prozent doppelt so gesättigt (Doppelklick: 100 Prozent)
 Reset levels	Pegel zurücksetzen
 Smooth noise (2D low-pass)	Rauschen glätten (2D-Tiefpass)
 Softens the speckle of the noise: each point is averaged with its neighbours across and in time. Off by default: it also softens the weakest narrow signals.	Mildert das Körnen des Rauschens: jeder Punkt wird mit seinen Nachbarn über Frequenz und Zeit gemittelt. Standardmäßig aus: es weicht auch die schwächsten schmalen Signale auf.
