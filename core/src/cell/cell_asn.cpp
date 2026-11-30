@@ -549,6 +549,55 @@ void putOpenAlt(BitWriter& w, int index, BitWriter& inner) {
     for (int b : inner.bits()) w.bit(b != 0);
 }
 
+// SIB7 (36.331 SystemInformationBlockType7 and CarrierFreqsInfoListGERAN / CarrierFreqsInfoGERAN / CarrierFreqsGERAN, spec ASN.1 at
+// 17700-17720 and 27029-27045). The extension tails are skipped with the group or the SIB; the speed scale factors and the
+// ncc-Permitted / threshX values are read past and not kept. The field values are the unit ones of the spec: T-reselection in seconds,
+// q-RxLevMin in dBm = 2 x value - 115 (SIB7 field descriptions).
+void sib7Read(BitReader& r, LteSib7& s) {
+    const bool ext = r.bit();
+    const bool hasSf = r.bit(), hasList = r.bit();
+    s.tReselGeran = r.range(0, 7);    // T-Reselection INTEGER (0..7)
+    if (hasSf) { r.u(2); r.u(2); }     // SpeedStateScaleFactors: sf-Medium, sf-High (4 values each)
+    if (hasList) {
+        const int n = r.range(1, 16);  // SIZE (1..maxGNFG), maxGNFG = 16
+        s.groups.assign(r.ok() ? (size_t)n : 0, LteGeranGroup());
+        for (auto& g : s.groups) {
+            if (!r.ok()) break;
+            const bool gext = r.bit();      // CarrierFreqsInfoGERAN extension marker
+            g.startArfcn = (int)r.u(10);    // ARFCN-ValueGERAN 0..1023
+            g.band = (int)r.u(1);           // BandIndicatorGERAN {dcs1800, pcs1900}
+            g.arfcns.push_back(g.startArfcn);
+            const uint32_t alt = r.u(2);    // followingARFCNs: 0 explicit list, 1 equally spaced, 2 bitmap
+            if (alt == 0) {
+                const int m = r.range(0, 31);            // SIZE (0..31)
+                for (int k = 0; k < m && r.ok(); k++) g.arfcns.push_back((int)r.u(10));
+            } else if (alt == 1) {
+                const int d = r.range(1, 8);             // arfcn-Spacing INTEGER (1..8)
+                const int m = r.range(0, 31);            // numberOfFollowingARFCNs INTEGER (0..31)
+                for (int k = 1; k <= m; k++) g.arfcns.push_back((g.startArfcn + k * d) % 1024);
+            } else if (alt == 2) {
+                const int oct = r.range(1, 16);          // OCTET STRING SIZE (1..16)
+                for (int j = 0; j < oct && r.ok(); j++) {
+                    const uint32_t by = r.u(8);
+                    for (int b = 7; b >= 0; b--)         // the leading bit of an octet is the lowest offset
+                        if ((by >> b) & 1) g.arfcns.push_back((g.startArfcn + j * 8 + (7 - b) + 1) % 1024);
+                }
+            } else {
+                r.fail();
+            }
+            // commonInfo: cellReselectionPriority and p-MaxGERAN are optional and come first as presence bits
+            const bool hasPrio = r.bit(), hasPmax = r.bit();
+            if (hasPrio) g.cellReselPrio = (int)r.u(3);
+            r.u(8);                                      // ncc-Permitted BIT STRING (SIZE 8)
+            g.qRxLevMinDbm = (int)r.u(6) * 2 - 115;     // q-RxLevMin INTEGER (0..45)
+            if (hasPmax) r.u(6);                         // p-MaxGERAN INTEGER (0..39)
+            r.u(5); r.u(5);                              // threshX-High, threshX-Low ReselectionThreshold (0..31)
+            if (gext) r.skipExtensions();
+        }
+    }
+    if (ext) r.skipExtensions();
+}
+
 } // namespace
 
 bool lteParseBcch(const Bits& msg, LteBcch& out) {
@@ -593,6 +642,7 @@ bool lteParseBcch(const Bits& msg, LteBcch& out) {
         else if (t == 3) { sib3(c, out.sib3); out.has3 = r.ok(); }
         else if (t == 4) { sib4(c, out.sib4); out.has4 = r.ok(); }
         else if (t == 5) { sib5(c, out.sib5); out.has5 = r.ok(); }
+        else if (t == 7) { sib7Read(r, out.sib7); out.has7 = r.ok(); }
         else if (t == 9) { sib9Read(r, out.hnbName); out.has9 = r.ok(); }
         else if (t == 10) { LteWarnSeg w; sib10Read(r, w); if (r.ok()) out.warn.push_back(std::move(w)); }
         else if (t == 11) { LteWarnSeg w; sib11or12Read(r, w, 11); if (r.ok()) out.warn.push_back(std::move(w)); }

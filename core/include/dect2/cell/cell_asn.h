@@ -89,6 +89,18 @@ struct LteSib5 { std::vector<LteSib5Freq> freqs; };
 struct LteUtraFdd { int carrierFreq = 0, cellReselPrio = -1, threshHigh = 0, threshLow = 0, qRxLevMinDbm = 0, pMaxUtra = 0, qQualMin = 0; };   // ARFCN-ValueUTRA; thresholds as indices
 struct LteSib6 { std::vector<LteUtraFdd> fdd; int tdd = 0; int tReselUtraSec = -1; int sfMedium = -1, sfHigh = -1; };   // sf: SpeedStateScaleFactors index 0..3 = 0.25, 0.5, 0.75, 1.0
 
+// SIB7 (36.331 6.3.1, SystemInformationBlockType7): T-reselection for GERAN and the GERAN carrier groups. Receive only: the test
+// signal does not send it. The ARFCN set of each group is expanded: startingARFCN, then the followingARFCNs as explicit list,
+// equally spaced (s + k*d, mod 1024) or bitmap (bit n of the map is s + n, mod 1024).
+struct LteGeranGroup {
+    int startArfcn = 0;               // startingARFCN, 0..1023
+    int band = 0;                     // BandIndicatorGERAN: 0 dcs1800, 1 pcs1900
+    std::vector<int> arfcns;          // the whole set, startingARFCN first
+    int cellReselPrio = -1;           // cellReselectionPriority 0..7, -1 absent
+    int qRxLevMinDbm = 0;             // q-RxLevMin: field value x 2 - 115 dBm
+};
+struct LteSib7 { int tReselGeran = 0; std::vector<LteGeranGroup> groups; };   // tReselGeran: seconds, 0..7
+
 // SIB10 (ETWS primary), SIB11 (ETWS secondary, segmented) and SIB12 (CMAS, segmented), 36.331 sec 6.3.1. Public warnings, in the clear.
 struct LteWarnSeg {
     int sib = 12;                     // 10, 11 or 12
@@ -107,6 +119,9 @@ struct LteBcch {
     LteSib1 sib1;
     bool has2 = false, has3 = false, has4 = false, has5 = false, has6 = false;
     LteSib2 sib2; LteSib3 sib3; LteSib4 sib4; LteSib5 sib5; LteSib6 sib6;
+    bool has2 = false, has3 = false, has4 = false, has5 = false;
+    LteSib2 sib2; LteSib3 sib3; LteSib4 sib4; LteSib5 sib5;
+    LteSib7 sib7; bool has7 = false;
     std::vector<int> sibsSeen;        // SIB numbers in an SI message (also those not read)
     std::vector<LteWarnSeg> warn;     // SIB10 / 11 / 12 in this message
     bool has9 = false, has16 = false;

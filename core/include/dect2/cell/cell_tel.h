@@ -18,6 +18,8 @@ struct CellSched { int periodRf = 0; std::vector<int> sibs; };
 struct CellPciRange { int start = 0, count = 1; };   // SIB4 black-listed PCIs: first PCI and how many
 
 // One LTE cell, keyed by its frequency and physical cell id
+struct CellGeranGroup { int band = 0, startArfcn = 0, cellReselPrio = -1, qRxLevMinDbm = 0; std::vector<int> arfcns; };   // SIB7 carrier group
+
 struct CellTower {
     // found by the synchronisation signals and the MIB
     double freqHz = 0;            // the carrier (the raster frequency when the radio's frequency is known, else the offset from the dial)
@@ -58,6 +60,10 @@ struct CellTower {
     bool hasSib6 = false;
     int tReselUtraSec = -1, sfMedium = -1, sfHigh = -1, tddCarriers = 0;
     std::vector<std::string> utraFdd;
+    // SIB7: GERAN reselection (T-reselection in seconds, the carrier groups with their ARFCN sets)
+    bool hasSib7 = false;
+    int tReselGeran = 0;
+    std::vector<CellGeranGroup> geran;
     // SIB3
     bool hasSib3 = false;
     int qHystDb = 0, prio = 0, sIntraDb = -1, sNonIntraDb = -1, threshServingLowDb = 0, tReselSec = 0;
