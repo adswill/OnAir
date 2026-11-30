@@ -3,6 +3,7 @@
 
 // UMTS (3G) cells: the table of cells found, by primary scrambling code. The cell's operator and identity are in the broadcast channel, which is not decoded.
 #include "app.h"
+#include "state/results_export.h"
 #include "i18n/i18n.h"
 #include "dect2/umts/umts_rx.h"
 #include <cstdio>
@@ -17,6 +18,16 @@ void tab(App& a) {
     ImGui::SameLine(); if (ImGui::Button(cl)) a.engine.umts().clearResults();
     if (!live(a)) { ImGui::TextDisabled("%s", tr("Start the receiver with this mode selected.")); return; }
     const UmtsTelemetry& t = a.rx.umts;
+    {
+        static std::string note;
+        resexp::Table x; x.cols = {"code", "group", "ec_io_db", "level_dbfs", "carrier_offset_hz", "blocks", "mcc", "mnc", "cell_identity"};
+        for (const auto& c : t.cells)
+            x.add({std::to_string(c.psc), std::to_string(c.group), resexp::num(c.ecIoDb, 1), resexp::num(c.rscpDbfs, 1), resexp::num(c.cfoHz, 0),
+                   std::to_string(c.blocks), c.mcc >= 0 ? std::to_string(c.mcc) : "", c.mcc >= 0 ? std::to_string(c.mnc) : "",
+                   c.cellIdentity >= 0 ? std::to_string(c.cellIdentity) : ""});
+        resexp::saveButton(x, "umts", note, "svumts");
+        if (!note.empty()) { ImGui::SameLine(); ImGui::TextDisabled("%s", note.c_str()); }
+    }
     if (ImGui::BeginTable("##umtscells", 8, ImGuiTableFlags_Borders | ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY)) {
         ImGui::TableSetupColumn(tr("Code")); ImGui::TableSetupColumn(tr("Group")); ImGui::TableSetupColumn("Ec/Io"); ImGui::TableSetupColumn(tr("Level")); ImGui::TableSetupColumn(tr("Carrier offset")); ImGui::TableSetupColumn(tr("Blocks")); ImGui::TableSetupColumn("MCC-MNC"); ImGui::TableSetupColumn(tr("Cell identity"));
         ImGui::TableHeadersRow();
