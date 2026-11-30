@@ -55,6 +55,7 @@ public:
     // The RTTY text, SSTV pictures, FT8 / FT4 / FT2 / WSPR decodes and HamDRM files stay through reset(), configure() and retunes:
     // only clearResults() empties them (mask as setDecoders(): 1 RTTY, 2 SSTV, 8 FT8 / FT4 / FT2 / WSPR, 16 HamDRM)
     void clearResults(int mask = 31);
+    void sstvManualStart(int mode); void sstvManualStop(); void sstvRedecode(int mode, double slantPpm, double offsetPx);   // SSTV by hand (hfdig_sstv.h)
     void setSstvNoiseFilter(bool on);                    // SSTV picture filter (on by default); takes effect at once, from any thread
     std::string saveResults() const;                     // for the results file (results_io.h)
     bool loadResults(const std::string& blob);           // false: not this build's format, nothing changes

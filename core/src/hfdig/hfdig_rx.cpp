@@ -231,6 +231,9 @@ void HfdigReceiver::reset() {
     p_->pub.seq = s;
 }
 
+void HfdigReceiver::sstvManualStart(int mode) { p_->sstv->manualStart(mode); }
+void HfdigReceiver::sstvManualStop() { p_->sstv->manualStop(); }
+void HfdigReceiver::sstvRedecode(int mode, double s, double o) { p_->sstv->redecode(mode, s, o); }
 void HfdigReceiver::setSstvNoiseFilter(bool on) { p_->sstv->setNoiseFilter(on); }
 
 void HfdigReceiver::clearResults(int mask) {
