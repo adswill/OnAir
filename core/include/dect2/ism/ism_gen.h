@@ -29,6 +29,7 @@ enum class IsmTx {
     Nexus, Tx141th, AcuriteTower, Wh1080, F007th, OregonV3, OregonV21, Schrader, Ev1527, Toyota, Renault, Ford, Efergy, CurrentCost,
     Bresser6in1, Bresser5in1, Tx29, Wh24, MbusT, ZwaveR1, ZwaveR2, ZwaveR3, KnxRf, HomeMatic, EnOcean, Dash7,
     X10Rf, Insteon, Infactory, Wh31e, Nissan, GmTpms, EfergyOptical, Emt7110, ScmPlus,   // 3.9
+    Davis,     // 4.9
     Count
 };
 const char* ismTxName(IsmTx p);

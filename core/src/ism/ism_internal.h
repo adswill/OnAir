@@ -226,6 +226,8 @@ void decGmTpms(Bits& B, Out& out);
 void decEfergyOptical(Bits& B, Out& out);
 void decEmt7110(Bits& B, Out& out);
 void decScmPlus(Bits& B, Out& out);
+// 4.9 (ism_dec_davis.cpp)
+void decDavis(Bits& B, Out& out);
 
 } // namespace ism_detail
 using namespace ism_detail;
