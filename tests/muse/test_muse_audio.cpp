@@ -2,23 +2,41 @@
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 // MUSE sound: tone and chirp through the encoder, a noisy channel and the decoder, both modes; then symbol errors the BCH must repair.
 #include "dect2/muse/muse_audio.h"
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <random>
 using namespace dect2::muse;
 
-static double snrDb(const std::vector<int16_t>& ref, const std::vector<int16_t>& dec, int nch, int ch, int span) {
-    double best = -99;
+// SNR of decoded channel `ch` against the reference at the best lag (decoded sample m is reference sample m + lag). Coarse search: normalised correlation over a short
+// span at every lag; fine: the exact SNR over the full span at the few best lags and their neighbours.
+static double snrAt(const std::vector<int16_t>& ref, const std::vector<int16_t>& dec, int nch, int ch, int span, long lag) {
     const long nd = (long)dec.size() / nch;
-    for (long lag = 0; lag < 20000; lag += 1) {   // decoded sample m is reference sample m + lag
-        double se = 0, ss = 0; long n = 0;
-        for (long m = nd / 4; m < nd / 4 + span && m < nd; m++) {
-            const long r = m + lag; if (r >= (long)ref.size()) break;
-            const double e = dec[m * nch + ch] - ref[r]; se += e * e; ss += (double)ref[r] * ref[r]; n++;
-        }
-        if (n < span / 2 || se <= 0) continue;
-        best = std::max(best, 10 * std::log10(ss / se));
+    double se = 0, ss = 0; long n = 0;
+    for (long m = nd / 4; m < nd / 4 + span && m < nd; m++) {
+        const long r = m + lag; if (r < 0 || r >= (long)ref.size()) break;
+        const double e = dec[m * nch + ch] - ref[r]; se += e * e; ss += (double)ref[r] * ref[r]; n++;
     }
+    return (n < span / 2 || se <= 0) ? -99 : 10 * std::log10(ss / se);
+}
+
+static double snrDb(const std::vector<int16_t>& ref, const std::vector<int16_t>& dec, int nch, int ch, int span) {
+    const long nd = (long)dec.size() / nch;
+    const int cs = 400;
+    std::vector<std::pair<double, long>> cand;
+    for (long lag = 0; lag < 20000; lag++) {
+        double dot = 0, ss = 0; long n = 0;
+        for (long m = nd / 4; m < nd / 4 + cs && m < nd; m++) {
+            const long r = m + lag; if (r >= (long)ref.size()) break;
+            dot += (double)dec[m * nch + ch] * ref[r]; ss += (double)ref[r] * ref[r]; n++;
+        }
+        if (n < cs / 2 || ss <= 0) continue;
+        cand.push_back({dot / std::sqrt(ss), lag});
+    }
+    std::sort(cand.begin(), cand.end(), [](auto& x, auto& y) { return x.first > y.first; });
+    double best = -99;
+    for (size_t i = 0; i < cand.size() && i < 6; i++)
+        for (long d = -1; d <= 1; d++) best = std::max(best, snrAt(ref, dec, nch, ch, span, cand[i].second + d));
     return best;
 }
 
