@@ -3670,3 +3670,253 @@ Spectrum detail: fine	Детализация спектра: мелкая
 Spectrum detail: finest	Детализация спектра: самая мелкая
 How finely the narrowband spectrum and waterfall are resolved: fine has half the bin width of normal, finest a quarter, so CW and digital carriers stand out and close stations separate. Costs a little more CPU, and the lock restarts when you change it.	Насколько мелко разрешаются узкополосный спектр и водопад: мелкая даёт половину ширины бина обычной, самая мелкая четверть, поэтому CW и цифровые несущие заметнее, а близкие станции разделяются. Немного больше нагрузка на процессор; при смене захват перезапускается.
 Put back	Вернуть обратно
+ATSC 8-VSB receiver	Приёмник ATSC 8-VSB
+Hide this radio	Скрыть это радио
+Hidden radios (click to show)	Скрытые радио (нажмите, чтобы показать)
+Search the network for radios	Поиск радио в сети
+Group radios…	Группировать радио…
+Add Hamlib rig…	Добавить трансивер Hamlib…
+Rig link lost, reconnecting:	Связь с трансивером потеряна, переподключение:
+Advanced: hide	Дополнительно: скрыть
+Set the gain by hand. Touching a gain turns Auto off.	Усиление задаётся вручную. Изменение любого усиления выключает авто.
+The radio's overall gain	Общее усиление радио
+The RF amplifier's gain (the radio sets it in 8 dB steps)	Усиление ВЧ-усилителя (радио меняет его шагами по 8 дБ)
+The baseband gain after the mixer (2 dB steps)	Усиление базовой полосы после смесителя (шаги по 2 дБ)
+Corrections	Поправки
+DC spike	Пик постоянной составляющей
+What to do about the radio's own spike in the middle of the spectrum	Что делать с собственным пиком радио в середине спектра
+Antenna power	Питание антенны
+GNSS antennas	Антенны GNSS
+The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir, and please report it if it happens again. 	В этой установке OnAir нет модуля SoapyRemote, поэтому удалённое радио недоступно. Переустановите OnAir и сообщите, если это повторится. 
+The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir (or run brew install soapyremote), and please report it if it happens again. 	В этой установке OnAir нет модуля SoapyRemote, поэтому удалённое радио недоступно. Переустановите OnAir (или выполните brew install soapyremote) и сообщите, если это повторится. 
+SoapySDR here has no SoapyRemote client module, so it cannot reach a remote radio. Install it (Debian/Ubuntu: sudo apt install soapysdr-module-remote; 	В SoapySDR здесь нет клиентского модуля SoapyRemote, поэтому удалённое радио недоступно. Установите его (Debian/Ubuntu: sudo apt install soapysdr-module-remote; 
+Look for ANAN / OpenHPSDR radios on this computer's networks again	Снова искать радио ANAN / OpenHPSDR в сетях этого компьютера
+searching for ANAN / OpenHPSDR radios…	ищем радио ANAN / OpenHPSDR…
+No ANAN / OpenHPSDR radio answered: type its address.	Радио ANAN / OpenHPSDR не отозвалось: введите его адрес.
+No Red Pitaya answered: type its address.	Red Pitaya не отозвалась: введите её адрес.
+No Hermes Lite 2 answered: type its address.	Hermes Lite 2 не отозвалась: введите её адрес.
+About the search	О поиске
+Is the radio on, and does it run Protocol 2 firmware? The search only looks on this computer's networks.	Радио включено и работает с прошивкой Protocol 2? Поиск ведётся только в сетях этого компьютера.
+Is its SDR transceiver app running? The search only looks on this computer's networks.	Запущено ли у него приложение SDR-трансивера? Поиск ведётся только в сетях этого компьютера.
+The search only looks on this computer's networks. Is the radio on?	Поиск ведётся только в сетях этого компьютера. Радио включено?
+Device string	Строка устройства
+Device string help	Справка по строке устройства
+The SoapySDR device arguments exactly as the driver wants them (key=value, comma separated), for radios that are not found by themselves: 	Аргументы устройства SoapySDR ровно в том виде, как их требует драйвер (key=value, через запятую), для радио, которые не находятся сами: 
+About adding a PlutoSDR	О добавлении PlutoSDR
+About SDR++ server	О сервере SDR++
+SDR++ running as a server (sdrpp --server). It takes one client at a time: close SDR++'s own client first. 	SDR++ работает как сервер (sdrpp --server). Одновременно принимает одного клиента: сначала закройте собственный клиент SDR++. 
+About nRSP-ST	О nRSP-ST
+The nRSP-ST is reached through SDRconnect: run SDRconnect (or its headless build) on a computer with the WebSocket server on (port 5454) and its nRSP-ST selected, 	К nRSP-ST подключаются через SDRconnect: запустите SDRconnect (или его версию без окна) на компьютере с включённым сервером WebSocket (порт 5454) и выбранным nRSP-ST, 
+About TCI	О TCI
+TCI: the Transceiver Control Interface of ExpertSDR3 (and SunSDR or other programs with a TCI server), port 50001. Turn its TCI server on and type 	TCI: интерфейс управления трансивером ExpertSDR3 (и SunSDR или других программ с сервером TCI), порт 50001. Включите в нём сервер TCI и введите 
+blank for the usual /ws/	пусто для обычного /ws/
+About OpenWebRX	О OpenWebRX
+An OpenWebRX web SDR on the internet or your network (port 8073). OnAir takes the server's demodulated 12 kHz audio for the channel you tune (USB, LSB, AM or narrow FM, set under Radio settings), 	Веб-SDR OpenWebRX в интернете или вашей сети (порт 8073). OnAir берёт демодулированный звук 12 kHz сервера для настроенного канала (USB, LSB, AM или узкополосный FM, задаётся в настройках радио), 
+About this stream	О потоке
+Skip bytes	Пропустить байты
+About raw streams	Поток без заголовка содержит только I и Q, один за другим: укажите, что это, и с какой скоростью они идут. В нём ничего не сказано о частоте,
+A stream without a header is only I and Q, one after the other: say what they are and how fast they come. Nothing in it says the frequency, 	О сырых потоках 
+About KiwiSDR	О KiwiSDR
+KiwiSDR, Web-888 and UberSDR all speak the KiwiSDR protocol (UberSDR through its KiwiSDR-compatible endpoint), so they all connect here.	KiwiSDR, Web-888 и UberSDR работают по протоколу KiwiSDR (UberSDR через совместимую с KiwiSDR точку подключения), поэтому подключаются здесь все.
+About public receivers	О публичных приёмниках
+A KiwiSDR is a receiver on the internet that covers 0 to 30 MHz; OnAir takes its 12 kHz IQ stream. 	KiwiSDR — приёмник в интернете, охватывающий 0–30 МГц; OnAir берёт его поток IQ на 12 kHz. 
+About remote drivers	О удалённых драйверах
+Server setup	Настройка сервера
+On the radio's computer run SoapySDRServer --bind="0.0.0.0:55132" (port 55132, open it in the firewall). 	На компьютере с радио запустите SoapySDRServer --bind="0.0.0.0:55132" (порт 55132, откройте его в брандмауэре). 
+Search: r8600, icom, 3079 …	Поиск: r8600, icom, 3079 …
+Click, then type part of the name (r8600, icom, ft-991) or the Hamlib number (3079) to filter the list.	Нажмите и введите часть названия (r8600, icom, ft-991) или номер Hamlib (3079), чтобы отфильтровать список.
+The Hamlib model number (rigctl -l), typed directly. IC-R8600 is 3079, IC-7300 is 3073, 2 is a rigctld on the network.	Номер модели Hamlib (rigctl -l), вводится напрямую. IC-R8600 — 3079, IC-7300 — 3073, 2 — rigctld в сети.
+This Hamlib has no model with that number.	В этой сборке Hamlib нет модели с таким номером.
+Driver status	Состояние драйвера
+choose a port	выберите порт
+No serial ports found: plug the rig in and press Refresh.	Последовательные порты не найдены: подключите трансивер и нажмите «Обновить».
+Network (rigctld) …	Сеть (rigctld) …
+Look for serial ports again (after plugging the rig in).	Снова искать последовательные порты (после подключения трансивера).
+Port or address	Порт или адрес
+Type it by hand if the list does not show your port. host:port is for a rigctld (model 2) on this or another computer.	Введите вручную, если в списке нет вашего порта. host:port — для rigctld (модель 2) на этом или другом компьютере.
+A host:port address needs model 2 (rigctld), not this serial rig.	Адрес host:port требует модель 2 (rigctld), а не этот последовательный трансивер.
+The speed in the rig's own menu must match (Icom: CI-V baud rate). Data bits 	Скорость в меню трансивера должна совпадать (Icom: скорость CI-V). Биты данных 
+stop bits 	стоп-биты 
+ are set from the model.	 задаются моделью.
+None (CAT only)	Нет (только CAT)
+Sound card	Звуковая карта
+The sound card the rig's audio or IQ comes in on (the rig's USB audio, a VAC or a line input). None: CAT control only, silence as IQ.	Звуковая карта, на которую поступает звук или IQ трансивера (USB-аудио трансивера, VAC или линейный вход). Нет: только управление CAT, IQ без сигнала.
+Choose the rig's port or type its address.	Выберите порт трансивера или введите его адрес.
+Added rigs (listed with the others)	Добавленные трансиверы (в общем списке)
+Rig connected:	Трансивер подключён:
+Hamlib rigs	Трансиверы Hamlib
+This build has no Hamlib. Rebuild with -DDECT2_HAVE_HAMLIB=ON after installing Hamlib.	В этой сборке нет Hamlib. Соберите заново с -DDECT2_HAVE_HAMLIB=ON после установки Hamlib.
+About CAT radios	О радио с CAT
+A radio controlled over CAT (an Icom IC-R8600, an IC-7300, a rigctld on the network): OnAir and the rig follow each other's frequency and mode. IQ or audio comes from a sound card. OnAir never transmits through this.	Радио с управлением по CAT (Icom IC-R8600, IC-7300, rigctld в сети): OnAir и трансивер следуют за частотой и режимом друг друга. IQ или звук поступают со звуковой карты. OnAir через это никогда не передаёт.
+Hamlib + audio	Hamlib + звук
+Hamlib follows the rig's frequency and mode both ways; IQ or audio is captured at the sound card's rate.	Hamlib следует за частотой и режимом трансивера в обе стороны; IQ или звук записываются с частотой звуковой карты.
+radio runs at %s	радио работает на %s
+The radio is running at %s; %s was asked for. The driver rounded the rate, or OnAir runs the radio faster on purpose (offset tuning away from the DC spike, Decimate in OnAir) and brings it back to the asked rate itself.	Радио работает на %s; запрошено %s. Драйвер округлил частоту дискретизации, либо OnAir сознательно работает быстрее (смещённая настройка от пика DC, децимация в OnAir) и сам возвращает запрошенную скорость.
+The radio's sample rate for this mode, remembered for this radio. The standard rate is the mode's own; tick Custom to choose any rate: the ones the radio lists, or a typed one that goes to the driver as it is. A rate the radio does not list, or below what the decoder needs, only gets a warning.	Частота дискретизации радио для этого режима, запоминается для этого радио. Стандартная частота — своя у режима; отметьте «Свой», чтобы выбрать любую: из списка радио или введённую вручную, которая передаётся драйверу как есть. Частота, которой нет в списке радио, или ниже нужной декодеру, только даёт предупреждение.
+Custom##srcustom	Свой##srcustom
+content	содержимое
+built-in	встроенный
+Built-in	Встроенный
+Picture file	Файл изображения
+no file	нет файла
+built-in sound	встроенный звук
+your sound	ваш звук
+Audio file...	Аудиофайл...
+Clear##saud	Очистить##saud
+the video's own	собственное видео
+File info	Сведения о файле
+The centre frequency and the rate of the recording. The spectrum stays on the centre; the tune box moves across the recorded band.	Центральная частота и скорость записи. Спектр остаётся по центру; окно настройки движется по записанной полосе.
+Centre frequency (MHz)	Центральная частота (МГц)
+Auto-detect	Автоопределение
+Reads the rate, format and centre from the SigMF / BLUE / WAV header, else from the file name (for example 100.5MHz_2Msps).	Читает скорость, формат и центр из заголовка SigMF / BLUE / WAV, иначе из имени файла (например, 100.5MHz_2Msps).
+Ignore DC spike	Игнорировать пик DC
+A notch at the recording's centre in front of the demodulator: the SDR's own DC spike / LO leakage does not reach the signal. The spectrum still shows the spike.	Режекция в центре записи перед демодулятором: собственный пик DC и утечка гетеродина SDR не попадают в сигнал. Спектр пик всё равно показывает.
+Hamlib CAT	Hamlib CAT
+Frequency and mode go to the rig over the serial port. Set a sound card id when adding the rig for IQ or a speaker tap; leave it empty for CAT-only (silence IQ).	Частота и режим передаются трансиверу через последовательный порт. Укажите ID звуковой карты при добавлении трансивера для IQ или вывода на динамик; оставьте пустым для только CAT (IQ без сигнала).
+Unified	Единый
+Unified: the spectrum and waterfall stay on screen above the decoded views (F6 folds them)	Единый: спектр и водопад остаются над окнами декодеров (F6 сворачивает их)
+Look	Вид
+Dev A	Dev A
+Dev B	Dev B
+Studio	Studio
+Mono Pro	Mono Pro
+Daylight	Daylight
+Talk to EchoLink stations, links, repeaters and conferences over the Internet	Связь через Интернет со станциями, линками, ретрансляторами и конференциями EchoLink
+Packets of a mode in Wireshark: capture interface, pcapng files and GSMTAP	Пакеты режимов в Wireshark: интерфейс захвата, файлы pcapng и GSMTAP
+An ESP32 board (with an nRF24L01+ module) on USB: receive nRF24 packets, Bluetooth LE and WiFi networks; transmit behind the Arm switch	Плата ESP32 (с модулем nRF24L01+) по USB: приём пакетов nRF24, Bluetooth LE и сетей WiFi; передача за переключателем Arm
+Blind analysis of an unknown digital signal from the spectrum or a recording, stage by stage with confidences, a bit viewer and a Mode Builder export	Слепой анализ неизвестного цифрового сигнала со спектра или записи по этапам с оценками уверенности, просмотрщиком битов и экспортом в Mode Builder
+Build a decoder without code: describe the modulation, sync word, frame, FEC, CRC and fields, test it on a recording, add it to the mode list	Собрать декодер без кода: опишите модуляцию, синхрослово, кадр, FEC, CRC и поля, проверьте на записи, добавьте в список режимов
+Make a transmit signal as a file: spectrum, waterfall, measurements and a decoder check. No radio, nothing is transmitted	Создать сигнал передачи как файл: спектр, водопад, измерения и проверка декодера. Без радио, ничего не передаётся
+Encode a camera, a still picture or a video file with an overlay into an MPEG transport stream: a .ts file or a UDP / RTP stream (port 5000)	Кодировать камеру, неподвижное изображение или видеофайл с наложением в транспортный поток MPEG: файл .ts или поток UDP / RTP (порт 5000)
+Send decoded events (aircraft, ships, APRS, pagers, sondes ...) to an MQTT broker, Home Assistant, a webhook or a JSON-lines file. Off until you set it up	Отправлять декодированные события (самолёты, суда, APRS, пейджеры, зонды ...) брокеру MQTT, Home Assistant, webhook или файлу JSON-lines. Выключено, пока не настроено
+Finds SSB voice on the span and organises it into conversations you can just listen to: auto-listen, record, timeline	Находит голос SSB в полосе и группирует его в разговоры, которые можно просто слушать: автопрослушивание, запись, хронология
+Reference data (frequency lists, airports, band plans): source, licence, your own files over the bundled ones, opt-in updates	Справочные данные (списки частот, аэропорты, планы диапазонов): источник, лицензия, свои файлы вместо встроенных, обновления по желанию
+Design and model wire antennas: templates, impedance and SWR across a band, radiation pattern, optimiser, calculators	Проектирование и моделирование проволочных антенн: шаблоны, импеданс и КСВ по диапазону, диаграмма направленности, оптимизатор, калькуляторы
+One box for a call sign, ICAO address, MMSI or frequency, across the history of every mode	Одно окно для позывного, адреса ICAO, MMSI или частоты по истории всех режимов
+What your decodes show: who hears you, antenna pattern, APRS health, talkgroup busy hours, trunk load, automatic pages, overdue broadcasts	Что показывают ваши декодеры: кто вас слышит, диаграмма антенны, состояние APRS, часы занятости групп, нагрузка транка, автоматические вызовы, просроченные передачи
+Your radios and antennas, entered once: modes pick the right ones and the mode list shows what can be received	Ваши радио и антенны, введённые один раз: режимы выбирают подходящие, список режимов показывает, что можно принять
+Verbose	Подробно
+Adds USB transfer counts, bytes per second, stall restarts and frame times to the log.	Добавляет в журнал счётчики передач USB, байты в секунду, перезапуски при простое и время кадров.
+Save log...	Сохранить журнал...
+This mode is too slow for this computer: samples are being dropped. Try a lower sample rate or a narrower mode.	Этот режим слишком тяжёл для компьютера: отбрасываются отсчёты. Попробуйте меньшую частоту дискретизации или более узкий режим.
+load	нагрузка
+The receiver is running; the word follows the mode's lock	Приёмник работает; слово появляется по захвату режима
+A channel scan has the radio	Сканирование каналов занимает радио
+The receiver is stopped: press Start (Space)	Приёмник остановлен: нажмите «Старт» (Пробел)
+The listening frequency, to the hertz	Частота прослушивания с точностью до герца
+The time, as set in Settings > Time display	Время, как задано в Настройки > Отображение времени
+Timed jobs and satellite passes: tune the radio, record audio, IQ or the log, then put everything back	Задания по времени и пролёты спутников: настроить радио, записать звук, IQ или журнал, затем всё вернуть
+Every recording in one list: search, play, trim, convert, tag, delete with undo, and a size budget per folder	Все записи в одном списке: поиск, воспроизведение, обрезка, конвертация, метки, удаление с отменой и лимит размера для каждой папки
+Blind analysis of an unknown digital signal: select it on the spectrum (Identify or Shift+drag) or load a recording	Слепой анализ неизвестного цифрового сигнала: выделите его на спектре (Identify или Shift+перетаскивание) или загрузите запись
+Make a transmit signal as a file, with spectrum, waterfall, measurements and a decoder check. No radio, nothing is transmitted.	Создать сигнал передачи как файл, со спектром, водопадом, измерениями и проверкой декодера. Без радио, ничего не передаётся.
+Browse, install and update plugins from the signed plugin registry. Nothing is fetched until you ask.	Просмотр, установка и обновление плагинов из подписанного реестра. Ничего не загружается, пока вы не попросите.
+Where a transmitter can be received: predicted SNR on the map from power, frequency, time and the SNR you need. No terrain.	Где можно принять передатчик: прогноз SNR на карте по мощности, частоте, времени и нужному SNR. Без учёта рельефа.
+Your own decryption keys for digital voice (P25, NXDN). Nothing is decrypted without a key you add.	Ваши ключи расшифровки цифрового голоса (P25, NXDN). Без добавленного вами ключа ничего не расшифровывается.
+Measure this radio's frequency error (ppm) against an FM station, an ATSC pilot, a time-signal carrier, or by typing what you see	Измерить погрешность частоты радио (ppm) по станции FM, пилот-сигналу ATSC, несущей службы времени или введя значение вручную
+Screen arrangement	Расположение экрана
+Try the new layout: the spectrum and waterfall stay on screen above the decoded views	Новый макет: спектр и водопад остаются над окнами декодеров
+Fit panels to their content	Подгонять панели под содержимое
+The list on the right and the lower row take only the room they need: an empty row is hidden, a small plot moves beside the list, a list of a line or two becomes a strip over the spectrum. Off: the fixed sizes.	Список справа и нижний ряд занимают только нужное место: пустой ряд скрывается, маленький график переносится рядом со списком, список из одной-двух строк становится полосой над спектром. Выключено: фиксированные размеры.
+Theme	Тема
+Colour scheme	Цветовая схема
+Dev A (graphite)	Dev A (графит)
+Dev B (terminal green)	Dev B (зелёный терминал)
+Studio (slate, rounded)	Studio (сланец, скруглённая)
+Mono Pro (OLED, amber)	Mono Pro (OLED, янтарная)
+Daylight (light, blue)	Daylight (светлая, синяя)
+Controls (keys and mouse) ...	Управление (клавиши и мышь) ...
+What the mouse wheel, keys and extra mouse buttons do on the spectrum and waterfall: zoom, tune, pan, step size, shortcuts	Что делают колесо мыши, клавиши и дополнительные кнопки мыши на спектре и водопаде: масштаб, настройка, сдвиг, шаг, горячие клавиши
+Power and system	Питание и система
+Adds USB transfer counts, bytes per second, stall detections and restarts and frame times to the log. For bug reports: switch it on, reproduce the problem, then Save bug report (Diagnostics).	Добавляет в журнал счётчики передач USB, байты в секунду, обнаружения и перезапуски простоя и время кадров. Для отчётов об ошибках: включите, повторите проблему, затем «Сохранить отчёт об ошибке» (Диагностика).
+Low power mode: off	Режим экономии: выкл.
+Low power mode: automatic (on battery or hot)	Режим экономии: авто (от батареи или при нагреве)
+Low power mode: always	Режим экономии: всегда
+While it applies: the spectrum and telemetry update less often, the window redraws at 30 fps when you type and at 10 fps behind other windows. A playing TV picture keeps its frame rate.	Пока режим действует: спектр и телеметрия обновляются реже, окно перерисовывается с 30 кадрами/с при вводе и с 10 кадрами/с за другими окнами. Воспроизводимое ТВ-изображение сохраняет частоту кадров.
+Save power when hidden: off	Экономия при скрытии: выкл.
+Save power when hidden: on battery	Экономия при скрытии: от батареи
+Save power when hidden: always	Экономия при скрытии: всегда
+While the window is minimised or hidden: the spectrum and telemetry update a few times a second and scans wait. Decoding and audio go on.	Когда окно свёрнуто или скрыто: спектр и телеметрия обновляются несколько раз в секунду, сканирования ждут. Декодирование и звук продолжаются.
+Back to the default interface: the new interface with classic panels, the Sidebar arrangement, no docking, no touch mode	Вернуться к стандартному интерфейсу: новый интерфейс с классическими панелями, расположение «Боковая панель», без стыковки и сенсорного режима
+Forgets the saved window positions of every mode and the sizes of the panels	Забыть сохранённые положения окон всех режимов и размеры панелей
+Fill the display, hiding the taskbar (F11 or Alt+Enter). The same shortcut leaves it.	Заполнить экран, скрыв панель задач (F11 или Alt+Enter). Та же комбинация выходит из режима.
+Exit program	Выход из программы
+Browse all modes...	Все режимы...
+Modes shown...	Показываемые режимы...
+Setup and lessons	Настройка и уроки
+Run setup again	Запустить настройку снова
+Continue the lessons	Продолжить уроки
+Moved: use Signal check (was Checkup)	Перемещено: используйте «Проверку сигнала» (раньше «Проверка»)
+Moved: use the (?) tips (was Concepts glossary)	Перемещено: используйте подсказки (?) (раньше глоссарий понятий)
+Guided tours	Экскурсии с подсказками
+This computer, the minimum requirements and which video and audio formats work here	Этот компьютер, минимальные требования и какие видео- и аудиоформаты здесь работают
+Voice codecs	Голосовые кодеки
+Voice monitor	Монитор голоса
+Choose a mode...	Выберите режим...
+Record the radio signal (IQ)	Записать сигнал радио (IQ)
+How far the listening frequency is from the radio's centre frequency	На сколько частота прослушивания отстоит от центральной частоты радио
+The bandwidth of the mode's channel filter (Reset this mode puts the default back)	Полоса канального фильтра режима (сброс этого режима возвращает значение по умолчанию)
+Ham voice	Любительская голосовая связь
+Click: tune	Щелчок: настройка
+Amateur voice by the IARU band plan of your region: lower sideband below 10 MHz, upper sideband above (60 m upper), FM for the 10 m, 6 m, 2 m and 70 cm segments. A click tunes the segment's calling or middle frequency and sets the demodulator and filter. The segments are the IARU plans; your country's plan can be narrower. 30 m has no voice; 11 m is CB, not amateur. The region follows your locator (Ham setup, receiver position or setup location); choose it by hand under Advanced. See docs/ham-voice.md.	Любительская связь по плану диапазонов IARU вашего региона: нижняя боковая ниже 10 МГц, верхняя выше (верхняя на 60 м), FM на участках 10 м, 6 м, 2 м и 70 см. Щелчок настраивает вызывную или среднюю частоту участка и задаёт демодулятор и фильтр. Участки — планы IARU; план вашей страны может быть уже. На 30 м голоса нет; 11 м — это CB, а не любительский диапазон. Регион определяется по локатору (Любительская настройка, положение приёмника или место установки); выберите вручную в разделе «Дополнительно». См. docs/ham-voice.md.
+Advanced##hvadv	Дополнительно##hvadv
+Region##hvreg	Регион##hvreg
+Advanced##gwfmadv	Дополнительно##gwfmadv
+Mono##gwfmmono	Моно##gwfmmono
+Zero beat	Нулевые биения
+Auto quality	Авто-качество
+Noise: auto	Шум: авто
+Noise: off	Шум: выкл.
+Noise: gentle	Шум: мягко
+Noise: strong	Шум: сильно
+Enhanced treble	Усиленные верха
+Detector: auto	Детектор: авто
+Synchronous	Синхронный
+Sync upper only	Только верхняя боковая
+Sync lower only	Только нижняя боковая
+Use the 4.0 layout	Использовать макет 4.0
+Auto from the band plan##gautom	Авто по плану диапазона##gautom
+Auto from the band plan	Авто по плану диапазона
+shortcuts	горячие клавиши
+Broadcast bands (AM)	Вещательные диапазоны (AM)
+The demodulator and the filter: click to change them (also in the sidebar, and a right click on the VFO band)	Демодулятор и фильтр: щелчок меняет их (также в боковой панели; правый щелчок по полосе VFO)
+Band: a press tunes the last frequency you had there, with its demodulator (PageUp / PageDown)	Диапазон: нажатие настраивает на последнюю частоту здесь с её демодулятором (PageUp / PageDown)
+Record: click for the audio, Shift+click for the radio signal (IQ). R also records the audio.	Запись: щелчок — звук, Shift+щелчок — сигнал радио (IQ). R тоже записывает звук.
+step	шаг
+Tune to the stored A frequency (empty until stored). Shift-click stores the VFO frequency in A.	Настроить на сохранённую частоту A (пусто, пока не сохранена). Shift+щелчок сохраняет частоту VFO в A.
+Tune to the stored B frequency (empty until stored). Shift-click stores the VFO frequency in B.	Настроить на сохранённую частоту B (пусто, пока не сохранена). Shift+щелчок сохраняет частоту VFO в B.
+Swap	Поменять
+Exchange the A and B frequencies	Поменять местами частоты A и B
+AMSS	AMSS
+Add notch here	Добавить режекцию здесь
+A narrow band-stop at the place you right-clicked, in front of the spectrum and the decoders. Edit its width or remove it in the Auto gain options (Notches).	Узкий режекторный фильтр в месте правого щелчка, перед спектром и декодерами. Ширину или удаление меняйте в параметрах авто-усиления (Режекции).
+The notch list is full (8). Delete one in the Auto gain options (Notches).	Список режекций полон (8). Удалите одну в параметрах авто-усиления (Режекции).
+Meshtastic channel link	Ссылка на канал Meshtastic
+Paste the link the Meshtastic app shares (Channels, Share, or the text of its QR code). It holds the channel keys, so it is hidden here.	Вставьте ссылку, которой делится приложение Meshtastic (Каналы, Поделиться или текст его QR-кода). Ссылка содержит ключи канала, поэтому скрыта.
+Import##mturl	Импорт##mturl
+Copy link##mturl	Копировать ссылку##mturl
+Table size	Размер таблицы
+How many rows the lists keep before the oldest leave: standard is 100 packets, 150 nodes, 100 messages, 150 APRS stations, 200 LoRaWAN devices. Larger sizes use more memory and a little more CPU; Save results exports what is kept.	Сколько строк хранят списки до вытеснения старых: стандарт — 100 пакетов, 150 узлов, 100 сообщений, 150 станций APRS, 200 устройств LoRaWAN. Большие размеры занимают больше памяти и немного больше ЦП; «Сохранить результаты» экспортирует сохранённое.
+Export keys...##mkexp	Экспорт ключей...##mkexp
+Saves every key to a text file: one line each, protocol, channel name and key. Keep it safe, the keys are not encrypted.	Сохраняет каждый ключ в текстовый файл: по строке на ключ — протокол, имя канала и ключ. Храните в безопасности: ключи не зашифрованы.
+Import keys...##mkimp	Импорт ключей...##mkimp
+1 receive-only radio hidden	Скрыто 1 радио только для приёма
+%d receive-only radios hidden	Скрыто радио только для приёма: %d
+hide##rxonly	скрыть##rxonly
+show##rxonly	показать##rxonly
+Key a rig's PTT while transmitting	Манипулировать PTT трансивера при передаче
+For an amplifier, transverter or sequencer behind the SDR: the rig's PTT (CAT, RTS, DTR or VOX, as set up for the rig in the Ham view) is keyed just before the RF starts and released right after it stops. If the rig does not answer, the transmission goes on and a note says so.	Для усилителя, трансвертера или секвенсора за SDR: PTT трансивера (CAT, RTS, DTR или VOX, как настроено в разделе Ham) включается незадолго до начала ВЧ и выключается сразу после её остановки. Если трансивер не отвечает, передача продолжается, и об этом выводится примечание.
+No Hamlib rig in the radio list: add one with Add Hamlib rig.	В списке радио нет трансивера Hamlib: добавьте его через «Добавить трансивер Hamlib».
+Rig	Трансивер
+PTT by %s (the rig's profile in the Ham view).	PTT через %s (профиль трансивера в разделе Ham).
+Send to	Отправить на
+Dummy load (test, no RF)	Эквивалент нагрузки (тест, без ВЧ)
+IQ file	Файл IQ
+The signal goes to the transmit radio below. TRANSMIT needs ARM first.	Сигнал идёт на передающее радио ниже. Для ПЕРЕДАЧИ сначала нужен ARM.
+Runs the signal generator at the radio's sample rate into nothing: no radio is opened and nothing is sent. The preview, meters and log show what would go out.	Запускает генератор сигнала с частотой дискретизации радио «в никуда»: радио не открывается, ничего не отправляется. Предпросмотр, измерители и журнал показывают, что было бы передано.
+Writes the same IQ to a file instead (SigMF, WAV, raw ...): no radio is needed.	Записывает тот же IQ в файл (SigMF, WAV, raw ...) вместо этого: радио не нужно.
+Test scene settings (shared with the receiver's test signal)	Настройки тестовой сцены (общие с тестовым сигналом приёмника)
+Noise, SNR and frequency offsets here are for the receiver's test signal: the transmitter always sends the clean signal.	Шум, SNR и смещения частоты здесь относятся к тестовому сигналу приёмника: передатчик всегда отправляет чистый сигнал.
+Other programs	Другие программы
+Calibration of this radio	Калибровка этого радио
+This radio's frequency correction, I/Q balance, carrier leak and measured output power. Saved per radio and applied to every transmission on it.	Поправка частоты этого радио, баланс I/Q, утечка несущей и измеренная выходная мощность. Сохраняется для каждого радио и применяется ко всем его передачам.
+Quit OnAir?##exitask	Выйти из OnAir?##exitask
