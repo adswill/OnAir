@@ -8,11 +8,15 @@
 #include "app.h"
 #include "dect2/codar/codar_rx.h"
 #include "dect2/codar/codar_tel.h"
+#include "codar/codar_timeline.h"
+#include "radar/radar_timeline.h"
+#include "radar/radar_timeline_ui.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdarg>
 #include <cstdio>
 #include <ctime>
+#include <map>
 #include <string>
 #include <vector>
 
@@ -25,6 +29,8 @@ struct State {
     double lastHop = 0;
     int selId = 0;                       // the radar clicked: its details and its marks
     size_t scanIdx = 0;
+    dect2::radar::RadarTimeline timeline;   // every radar heard since the last Clear, one row each (fed in tick())
+    std::map<int, double> timelineFed;      // per station: the last sweep time already in the timeline
 };
 State S;
 
@@ -68,7 +74,7 @@ void radarsView(App& a) {
     receiveNote();
     if (!live(a)) { ImGui::TextDisabled("%s", a.engine.running() ? "starting" : "start the receiver to look for ocean radar sweeps"); return; }
     const dect2::CodarTelemetry& t = a.rx.codar;
-    if (ImGui::Button("Clear") && live(a)) a.engine.codar().clearResults();
+    if (ImGui::Button("Clear") && live(a)) { a.engine.codar().clearResults(); S.timeline.clear(); S.timelineFed.clear(); }
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("Forget every radar and event heard so far");
     ImGui::SameLine(0, 8 * gUi);
     ImGui::TextDisabled("%llu sweeps counted, %llu tracks rejected (not linear, too wide or too slow)", (unsigned long long)t.blocksOk, (unsigned long long)t.blocksBad);
@@ -180,6 +186,21 @@ void heardView(App& a) {
         for (const auto& e : t.events) { char b[200]; snprintf(b, sizeof b, "%s%s\tradar %d\t%.4f MHz\t%s\t%.1f dB\n", clock(e.wall).c_str(), dect2::timefmt::sfx(), e.station, e.centreMhz, e.band.c_str(), e.snrDb); txt += b; }
         ImGui::SetClipboardText(txt.c_str());
     }
+    {
+        // one row per radar heard, from the first sweep to the last (fed in tick())
+        const float tlH = std::min(200.f * gUi, (float)(S.timeline.size() + 2) * 22.f * gUi);
+        ImGui::BeginChild("##cdtl", ImVec2(0, tlH), false);
+        dect2::radar::drawRadarTimeline(S.timeline, 22 * gUi, [&t](const dect2::radar::RadarEmitter& e) -> std::string {
+            for (const dect2::CdStation& s : t.stations) {
+                if (e.key != dect2::radar::codarKey(s.id)) continue;
+                char b[96];
+                if (s.centreMhz > 0) snprintf(b, sizeof b, "#%d  %.4f MHz", s.id, s.centreMhz); else snprintf(b, sizeof b, "#%d", s.id);
+                return b;
+            }
+            return e.key;
+        });
+        ImGui::EndChild();
+    }
     if (!ImGui::BeginTable("##cdev", 5, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_BordersInnerV, ImVec2(0, ImGui::GetContentRegionAvail().y))) return;
     ImGui::TableSetupScrollFreeze(0, 1);
     ImGui::TableSetupColumn(dect2::timefmt::headTime()); ImGui::TableSetupColumn("Radar"); ImGui::TableSetupColumn("Frequency"); ImGui::TableSetupColumn("Band"); ImGui::TableSetupColumn("SNR", ImGuiTableColumnFlags_WidthStretch);
@@ -206,6 +227,7 @@ void hopTo(App& a, double mhz) {
 
 void tick(App& a) {
     loadState();
+    dect2::radar::feedCodarStations(S.timeline, S.timelineFed, a.rx.codar.stations);
     const bool fileSrc = a.devIdx >= 0 && a.devIdx < (int)a.devices.size() && a.devices[(size_t)a.devIdx].kind == DeviceInfo::File;
     if (!a.engine.running() || !live(a) || !S.scan || fileSrc) { S.lastHop = ImGui::GetTime(); return; }
     if (ImGui::GetTime() - S.lastHop < S.dwellSec) return;
