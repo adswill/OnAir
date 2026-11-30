@@ -1,4 +1,5 @@
 // SBAS L1 message content (RTCA DO-229, public description). See sbas_msg.h for the bit numbering.
+// The fast correction rules (fastCorrectionFor) follow RTKLIB sbas.c (BSD 2-clause, Copyright (C) 2007-2011 T. Takasu).
 #include "dect2/sbas/sbas_msg.h"
 #include "dect2/gnss/gnss_msg.h"
 #include <algorithm>
@@ -132,6 +133,22 @@ IonoSummary Network::ionoSummary(const GeoState& g, int band) {
     }
     if (s.nValue) s.meanM = (float)(sum / s.nValue);
     return s;
+}
+
+bool fastCorrectionFor(const GeoState& g, int prn, double tRx, double& prcM) {
+    if (!g.maskValid) return false;
+    for (int slot = 0; slot < (int)g.slotBit.size() && slot < kMaxSlots; slot++) {
+        if (Network::slotPrn(g, slot) != prn) continue;
+        const FastCorr& f = g.fast[(size_t)slot];
+        if (!f.valid || f.iodp != g.iodp || f.udrei < 0 || f.udrei > 13) return false;
+        const int group = slot / 13;
+        if (g.iodf[group] >= 0 && f.iodf != g.iodf[group]) return false;
+        const double age = (tRx - f.timeS) + (g.tLat > 0 ? g.tLat : 0);
+        if (std::fabs(age) > kMaxFastAgeS) return false;
+        prcM = f.prcM;
+        return true;
+    }
+    return false;
 }
 
 void Network::clear() { geos_.clear(); log_.clear(); total_ = bad_ = 0; std::memset(perType_, 0, sizeof perType_); }

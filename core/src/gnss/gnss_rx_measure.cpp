@@ -328,6 +328,15 @@ void GnssReceiver::Impl::measure(double S) {
         opt.hasPrior = hasPrior;
         for (int k = 0; k < 3; k++) opt.prior[k] = prior[k];
         opt.maskDeg = elMask.load();
+        // SBAS fast corrections (sbas::correctPseudorange) for the GPS satellites the decoded messages cover
+        for (auto& o : obs) {
+            if (o.sys != GnssGps) continue;
+            for (const auto& kv : sbasNet.geos()) {
+                bool ok = false;
+                const double pr = sbas::correctPseudorange(o.pr, kv.second, o.prn, S, &ok);
+                if (ok) { o.pr = pr; break; }
+            }
+        }
         solved = gnssSolve(obs, opt, sl);
         if (!solved) DIAG_DEBUG_EVERY(674781, 10.0, "The position solver found no solution from %zu satellites with ephemerides, so no fix is updated this second.", obs.size());
         if (solved) {
