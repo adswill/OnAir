@@ -492,6 +492,11 @@ struct CellReceiver::Impl {
                 t->acEmergencyBarred = s.acEmergencyBarred; t->acSignallingBarred = s.acSignallingBarred; t->acDataBarred = s.acDataBarred;
                 t->acSigFactor = s.acSigFactor; t->acSigTime = s.acSigTime; t->acDataFactor = s.acDataFactor; t->acDataTime = s.acDataTime;
             }
+            if (bc.has7) {   // SIB7: GERAN carrier groups and T-reselection
+                t->hasSib7 = true; t->tReselGeran = bc.sib7.tReselGeran;
+                t->geran.clear();
+                for (const auto& g : bc.sib7.groups) t->geran.push_back({g.band, g.startArfcn, g.cellReselPrio, g.qRxLevMinDbm, g.arfcns});
+            }
             if (bc.has3) {
                 const cell::LteSib3& s = bc.sib3;
                 t->hasSib3 = true;

@@ -373,6 +373,15 @@ void detail(App& a) {
         if (c.acSigFactor >= 0) ImGui::TextDisabled(tr("Access barring, signalling: %s"), dect2::cell::lteBarringText(c.acSigFactor, c.acSigTime).c_str());
         if (c.acDataFactor >= 0) ImGui::TextDisabled(tr("Access barring, data: %s"), dect2::cell::lteBarringText(c.acDataFactor, c.acDataTime).c_str());
     }
+    if (c.hasSib7) {   // SIB7: GERAN reselection, the ARFCN list of each carrier group (ARFCN values per TS 45.005)
+        ImGui::TextDisabled(tr("GERAN reselection: %d s"), c.tReselGeran);
+        for (const auto& g : c.geran) {
+            std::string list;
+            for (size_t k = 0; k < g.arfcns.size(); k++) list += (k ? ", " : "") + std::to_string(g.arfcns[k]);
+            const std::string prio = g.cellReselPrio >= 0 ? std::to_string(g.cellReselPrio) : std::string("-");
+            ImGui::TextDisabled(tr("GERAN %s ARFCN %s (prio %s, Qrxlevmin %d dBm)"), g.band ? "PCS1900" : "DCS1800", list.c_str(), prio.c_str(), g.qRxLevMinDbm);
+        }
+    }
     if (!c.hnbName.empty()) ImGui::Text("SIB9: home eNB name %s", c.hnbName.c_str());
     if (c.hasTime) {
         char tb[40] = "";
