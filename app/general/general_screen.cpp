@@ -134,6 +134,7 @@ void drawerTabs(App& a) {
         if (tabItem(N_("History"), Ic::Chart)) { historyLogTab(a); ImGui::EndTabItem(); }
         memoryTabItem(a);
         freqdbTabItem(a);
+        if (tabItem(N_("Recordings"), Ic::Record)) { recordingLibraryBody(a); ImGui::EndTabItem(); }
         secondModeTabs(a);
         ImGui::EndTabBar();
     }
