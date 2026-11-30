@@ -13,6 +13,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
+#include <cstdio>  // PROBE
 
 namespace dect2 {
 
@@ -59,6 +60,7 @@ public:
     void process(float* x, const float* disc, size_t n, double discScale = 1.0) {
         if (fs_ <= 0) return;
         const double thr = p_.thresholdDb, close = thr + p_.hysteresisDb;
+        double dbMin = 1e9, dbMax = -1e9; size_t nClosed = 0;  // PROBE
         for (size_t j = 0; j < n; j++) {
             const float v = x[j];
             if (gateOn_) {
@@ -68,6 +70,7 @@ public:
                 const double s2 = hpA_ * (y2_ + s1 - x2_); x2_ = s1; y2_ = s2;
                 ema_ += noiseK_ * (s2 * s2 - ema_);
                 const double db = 10 * std::log10(std::max(ema_, 1e-12));
+                dbMin = std::min(dbMin, db); dbMax = std::max(dbMax, db); if (!open_) nClosed++;  // PROBE
                 if (open_) { if (db > close) open_ = false; }
                 else if (db < thr) open_ = true;
             }
@@ -86,6 +89,7 @@ public:
             gain_ = target + (gain_ - target) * (target < gain_ ? attK_ : relK_);
             x[j] = (float)(y * gain_);
         }
+        if (gateOn_) printf("GATEDBG thr=%g close=%g noise_db min=%.1f max=%.1f closed_frac=%.3f\n", thr, close, dbMin, dbMax, (double)nClosed / (double)n);  // PROBE
     }
 
 private:
