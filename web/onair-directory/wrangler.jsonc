@@ -10,7 +10,7 @@
   },
   "d1_databases": [
     // production: the id `wrangler d1 list` shows for onair-directory (not a secret)
-    { "binding": "DB", "database_name": "onair-directory", "database_id": "REPLACE-WITH-D1-ID" }
+    { "binding": "DB", "database_name": "onair-directory", "database_id": "dcc1da6b-f781-4728-96e2-78a81713ab2c" }
   ],
   "routes": [{ "pattern": "web.on-air.dev", "custom_domain": true }],
   "triggers": { "crons": ["17 * * * *"] },
