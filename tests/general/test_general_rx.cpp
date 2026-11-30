@@ -528,6 +528,41 @@ int main() {
         CHECK(fin, "noise remover on keeps the sample count (%zu vs %zu) and stays finite", a2.size(), a0.size());
     }
 
+    // tone gate (NFM): a 1 kHz station opens the squelch only when the 67.0 Hz CTCSS tone (index 0) is heard too; gate off is as before
+    {
+        auto open = [&](int ctcss, bool withTone) {
+            GeneralReceiver r;
+            r.configure(kRate);
+            r.setSignalOffset(0);
+            r.setSilent(true);
+            r.setDemod(GenNfm);
+            r.setWidthHz(generalDefaultWidth(GenNfm));
+            r.setSquelch(true, false, -30);
+            r.setToneGate(ctcss, -1);
+            std::vector<cf32> buf(20000);
+            GeneralTelemetry last;
+            uint64_t seq = 0, n = 0;
+            double ph = 0;
+            for (int blk = 0; blk < 300; blk++) {   // 3 s at 2 MHz
+                for (cf32& z : buf) {
+                    const double t = (double)n++ / kRate;
+                    double dev = 2500.0 * std::sin(2 * kPi * 1000.0 * t);   // 1 kHz station, deviation 2.5 kHz
+                    if (withTone) dev += 750.0 * std::sin(2 * kPi * 67.0 * t);   // sub-audible CTCSS, deviation 750 Hz
+                    ph = std::fmod(ph + 2 * kPi * dev / kRate, 2 * kPi);
+                    z = cf32((float)(0.3 * std::cos(ph)), (float)(0.3 * std::sin(ph)));
+                }
+                r.feed(buf.data(), buf.size());
+                GeneralTelemetry g;
+                if (r.telemetry(g, seq)) { seq = g.seq; last = g; }
+            }
+            return last.squelchOpen;
+        };
+        const bool offNoTone = open(-1, false), gateNoTone = open(0, false), gateTone = open(0, true);
+        CHECK(offNoTone, "tone gate off: the station opens the squelch");
+        CHECK(!gateNoTone, "tone gate 67.0 Hz: a station without the tone keeps the squelch shut");
+        CHECK(gateTone, "tone gate 67.0 Hz: the station with the tone opens the squelch");
+    }
+
     printf(fails ? "general rx: %d FAILED\n" : "general rx: all passed\n", fails);
     return fails ? 1 : 0;
 }
