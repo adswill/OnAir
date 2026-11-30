@@ -9,6 +9,7 @@
 #include <string>
 #include "../app.h"
 #include "../memory/memory_ui.h"
+#include "../panels/debug_report.h"
 #include "../ui/ui_common.h"
 #include "fast_scan_ui.h"
 #include "scan_plan.h"
@@ -185,6 +186,9 @@ void controlBar(App& a, const ScanLive& l) {
         scannerControl(a, 2);
     }
     ImGui::EndDisabled();
+    ImGui::SameLine();
+    if (ImGui::Button(tr("Report"))) debugReportRequest();
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Make a problem report (a debug dump, the log and a screenshot) to attach to a GitHub issue."));
     ImGui::SameLine();
     if (run) {
         static const char* const kSt[4] = {N_("idle"), N_("listening"), N_("ACTIVE"), N_("hold")};
