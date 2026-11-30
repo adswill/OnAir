@@ -6379,3 +6379,153 @@ not detected: needs 7	não detectado: precisa de 7
 period, DM	período, DM
 Folded profile (one pulse period)	Perfil dobrado (um período de pulso)
 S/N against dispersion measure	S/N contra medida de dispersão
+S/N against period	S/N contra período
+What antenna this needs	Que antena isto precisa
+A pulsar is thousands of times weaker than the noise in a single sample. It shows only after minutes to hours of folding, and only if the antenna collects enough: roughly one square metre of effective area with a low-noise amplifier at the feed (a dish of 1.5 to 2 m, or an array of several long Yagis) for the brightest northern pulsar B0329+54 at 408 MHz. A whip, a discone or a wideband dipole (0.1 m2) will not show any pulsar. The numbers come from the radiometer equation below and from simulated data; this mode has not been tested on a real pulsar.	Um pulsar é milhares de vezes mais fraco que o ruído em uma única amostra. Ele só aparece após minutos a horas de dobramento, e somente se a antena captar energia suficiente: cerca de um metro quadrado de área efetiva com um amplificador de baixo ruído na alimentação (uma parabólica de 1,5 a 2 m, ou um arranjo de várias Yagis longas) para o pulsar do norte mais brilhante, B0329+54, em 408 MHz. Uma whip, um discone ou um dipolo de banda larga (0,1 m2) não mostrarão pulsar algum. Os números vêm da equação do radiômetro abaixo e de dados simulados; este modo não foi testado com um pulsar real.
+flux (Jy)	fluxo (Jy)
+system temperature (K)	temperatura do sistema (K)
+hours	horas
+effective area for S/N 5	área efetiva para S/N 5
+bottom	inferior
+top	superior
+per column, newest on the right	por coluna, o mais novo à direita
+Published Hz	Hz publicado
+Found Hz	Hz encontrado
+dB over baseline	dB acima da linha de base
+Five minute average spectrum, dB over the baseline	Espectro médio de cinco minutos, dB acima da linha de base
+events	eventos
+Notify on openings	Avisar nas aberturas
+A system notification when the beacon is heard in two checks in a row (opening) and when it is gone for two checks (end).	Uma notificação do sistema quando o beacon é ouvido em duas verificações seguidas (abertura) e quando some por duas verificações (fim).
+Events per UTC hour of the day	Eventos por hora UTC do dia
+Copy events (CSV)	Copiar eventos (CSV)
+Copy trend (CSV)	Copiar tendência (CSV)
+Save CSV files	Salvar arquivos CSV
+could not write to the data folder	não foi possível gravar na pasta de dados
+Event list	Lista de eventos
+Set the receiver position (Tuner, Locate): the Moon is found from it.	Defina a posição do receptor (Sintonizador, Localizar): a Lua é calculada a partir dela.
+Moon azimuth	Azimute da Lua
+Moon elevation	Elevação da Lua
+Next moonrise (local)	Próximo nascer da Lua (local)
+Next moonset (local)	Próximo pôr da Lua (local)
+Echo Doppler at tuned frequency	Doppler do eco na frequência sintonizada
+Save one PNG per UTC day	Salvar um PNG por dia UTC
+averaged message	mensagem média
+automatic settings	ajustes automáticos
+off (manual)	desligado (manual)
+Automatic settings: the receiver finds the variant, the tone, the element length or the search range itself. Changing a manual value turns Auto off for this mode.	Ajustes automáticos: o receptor encontra sozinho a variante, o tom, o tamanho do elemento ou a faixa de busca. Alterar um valor manual desliga o Auto neste modo.
+ADVANCED	AVANÇADO
+Tone (Hz)	Tom (Hz)
+Element length (s)	Duração do elemento (s)
+Dash below the dot frequency	Traço abaixo da frequência do ponto
+Step threshold	Limite de passo
+Longitude (deg E)	Longitude (graus E)
+Event threshold	Limite de evento
+Periods are from memory and drift with the Earth's motion; the search covers 0.02 % around the period. Check the ATNF pulsar catalogue before a long run.	Os períodos vêm da memória e variam com o movimento da Terra; a busca cobre 0,02 % em torno do período. Confira o catálogo de pulsares da ATNF antes de uma execução longa.
+Search now##psr	Buscar agora##psr
+Detection threshold (0 = automatic)	Limiar de detecção (0 = automático)
+Schumann transients, Jove and CALLISTO bursts: dB over the background. Whistlers: path score. Moon echo and beacon openings: sigma over the noise. Lower finds weaker events and more false ones.	Transientes de Schumann, explosões Jove e CALLISTO: dB acima do fundo. Assobios: escore do caminho. Eco da Lua e aberturas de beacon: sigma acima do ruído. Um valor menor encontra eventos mais fracos e mais falsos.
+Solar flare at 17 minutes	Explosão solar em 17 minutos
+Pulse S/N over the band	S/N do pulso na banda
+The lower sideband is much worse: probably a station on the channel below. The decoder relies on the cleaner side.	A banda lateral inferior está bem pior: provavelmente uma estação no canal de baixo. O decodificador usa o lado mais limpo.
+The upper sideband is much worse: probably a station on the channel above. The decoder relies on the cleaner side.	A banda lateral superior está bem pior: provavelmente uma estação no canal de cima. O decodificador usa o lado mais limpo.
+Traffic map	Mapa de tráfego
+My ionosphere	Minha ionosfera
+Set your position (ADS-B antenna position) first: the paths start there.	Defina antes a sua posição (posição da antena ADS-B): os caminhos partem dali.
+Decodes needed in a distance bin before a band counts as heard there (for the estimate).	Decodificações necessárias em uma faixa de distância para que uma banda conte como ouvida ali (para a estimativa).
+Forget all	Esquecer tudo
+Heard, per band and UTC hour (colour: best SNR)	Ouvidos, por banda e hora UTC (cor: melhor SNR)
+Reception map (paths coloured by SNR red to green, shaded: night, orange line: terminator, yellow dot: sub-solar point)	Mapa de recepção (caminhos coloridos por SNR, do vermelho ao verde; sombreado: noite; linha laranja: terminador; ponto amarelo: ponto subsolar)
+MUF estimate per distance = the highest band with decodes there (an observation, not a model), and the model's MUF now	Estimativa de MUF por distância = a banda mais alta com decodificações ali (uma observação, não um modelo), e a MUF do modelo agora
+Predicted vs observed (green: agree, orange: heard but not predicted, blue: predicted open but not heard, grey: no data)	Previsto x observado (verde: concordam, laranja: ouvido mas não previsto, azul: previsto aberto mas não ouvido, cinza: sem dados)
+Automatic listens for FreeDV 700D, 700E and 1600 at the same time.	Automático escuta FreeDV 700D, 700E e 1600 ao mesmo tempo.
+%s may be a busted copy: %s	%s pode ser uma cópia com erro: %s
+Auto##ftx	Auto##ftx
+Listens with every sub-mode and period at once and shows what decodes; a wrong one fails its check. Uses more CPU than one setting.	Escuta com todos os submodos e períodos ao mesmo tempo e mostra o que decodifica; um errado falha na verificação. Usa mais CPU do que uma configuração.
+manual settings (Advanced)	ajustes manuais (Avançado)
+Auto: listening on every setting	Auto: escutando em todos os ajustes
+Found: %g s	Encontrado: %g s
+Found: %s, %g s	Encontrado: %s, %g s
+Found: %s	Encontrado: %s
+Advanced##ftxopt	Avançado##ftxopt
+Changing one of these turns Auto off.	Alterar um destes desliga o Auto.
+The same position as in every other mode (ADS-B antenna position, Passes, Map). It is marked on the map below.	A mesma posição de todos os outros modos (posição da antena ADS-B, Passagens, Mapa). Ela é marcada no mapa abaixo.
+computer clock corrected by %+.1f s	relógio do computador corrigido em %+.1f s
+no band on this hour	nenhuma banda nesta hora
+: no dial frequency for this mode	: nenhuma frequência de dial para este modo
+now 	agora 
+Band hopping##hfhop	Troca de banda##hfhop
+Hop bands every 2 minutes	Trocar de banda a cada 2 minutos
+For one narrow radio: at the start of each 2-minute slot the dial moves to the next band switched on for this UTC hour. The radio follows when it is under OnAir's control.	Para um rádio estreito: no início de cada slot de 2 minutos o dial vai para a próxima banda ligada nesta hora UTC. O rádio acompanha quando está sob controle do OnAir.
+Coordinated (the same band as other stations)	Coordenado (a mesma banda das outras estações)
+The 20-minute cycle 160, 80, 60, 40, 30, 20, 17, 15, 12, 10 m, one band per 2-minute slot from the hour, as WSJT-X's coordinated hopping. A band you switched off gives its slot to the next one. Your own frequencies are not part of that cycle: with this on they are used only in an hour where no standard band is ticked; switch it off to hop to them in turn.	O ciclo de 20 minutos 160, 80, 60, 40, 30, 20, 17, 15, 12, 10 m, uma banda por slot de 2 minutos a partir da hora, como a troca coordenada do WSJT-X. Uma banda desligada cede o slot para a próxima. Suas próprias frequências não fazem parte desse ciclo: com isto ligado, elas são usadas somente em uma hora em que nenhuma banda padrão esteja marcada; desligue para pular para elas em turno.
+copy down	copiar para baixo
+Your own frequencies	Suas próprias frequências
+The dial frequency in MHz (upper sideband), for example 14.0910 for a DXpedition. Any frequency from 100 kHz to 1.3 GHz is accepted; one outside the amateur bands or away from the usual dial only gets a warning.	A frequência do dial em MHz (banda lateral superior), por exemplo 14,0910 para uma DXpedition. Qualquer frequência de 100 kHz a 1,3 GHz é aceita; uma fora das bandas de radioamador ou longe do dial usual recebe apenas um aviso.
+label (optional)	rótulo (opcional)
+Hop to this frequency (when its mode is the one shown here and the hour is ticked in the table).	Pular para esta frequência (quando o modo dela for o mostrado aqui e a hora estiver marcada na tabela).
+RSID heard	RSID ouvido
+Finds the tones and bandwidth, or the variant, from the signal and tries them on the decoder. Follows the signal when it changes.	Encontra os tons e a largura de banda, ou a variante, a partir do sinal e os testa no decodificador. Acompanha o sinal quando ele muda.
+Auto: starts with the receiver	Auto: começa com o receptor
+Found: %d tones, %d Hz	Encontrado: %d tons, %d Hz
+Auto: listening...	Auto: escutando...
+Advanced##kbd	Avançado##kbd
+The audio frequency of the middle of the signal, 300 .. 3500 Hz from the dial. Click the signal in the spectrum or waterfall to set it: the dial stays where it is.	A frequência de áudio do centro do sinal, 300 a 3500 Hz a partir do dial. Clique no sinal no espectro ou na cascata para defini-la: o dial fica onde está.
+Finds the speed, shift and polarity from the signal and follows it when it changes. Needs about 6 s of signal.	Encontra a velocidade, o deslocamento e a polaridade a partir do sinal e acompanha quando ele muda. Precisa de cerca de 6 s de sinal.
+Found: %g baud, %g Hz shift, %s	Encontrado: %g baud, deslocamento de %g Hz, %s
+reversed	invertido
+normal	normal
+Auto: no RTTY found yet	Auto: nenhum RTTY encontrado ainda
+Auto: listening for RTTY...	Auto: escutando RTTY...
+Advanced##rtty	Avançado##rtty
+Reverse	Inverter
+The mark tone is the upper one (normal: the lower one).	O tom de marca é o superior (normal: o inferior).
+Weather reports (SYNOP land stations, SHIP ships) found in the text, newest first	Relatórios meteorológicos (estações terrestres SYNOP, navios SHIP) encontrados no texto, o mais recente primeiro
+Copy reports	Copiar relatórios
+SITOR-A / AMTOR (ARQ) links are monitored too: both stations, repeats dropped. Tested on simulated signals.	Os enlaces SITOR-A / AMTOR (ARQ) também são monitorados: as duas estações, repetições descartadas. Testado com sinais simulados.
+SITOR-A	SITOR-A
+selective call	chamada seletiva
+Save...	Salvar...
+no SITOR-A link heard yet	nenhum enlace SITOR-A ouvido ainda
+Never	Nunca
+Remove after	Remover após
+Take an aircraft off the map and the list this long after its last transmission. Never keeps every aircraft.	Retirar uma aeronave do mapa e da lista este tempo após sua última transmissão. Nunca mantém todas as aeronaves.
+Only aircraft with a position	Somente aeronaves com posição
+Nearby	Próximas
+Band and channels	Banda e canais
+Automatic (needs a start-of-message pattern)	Automático (precisa de um padrão de início de mensagem)
+2400 bit/s coded, short	2400 bit/s codificado, curto
+1200 bit/s coded, short	1200 bit/s codificado, curto
+600 bit/s coded, short	600 bit/s codificado, curto
+300 bit/s coded, short	300 bit/s codificado, curto
+150 bit/s coded, short	150 bit/s codificado, curto
+75 bit/s coded, short	75 bit/s codificado, curto
+3600 bit/s uncoded	3600 bit/s não codificado
+2400 bit/s uncoded	2400 bit/s não codificado
+1200 bit/s uncoded	1200 bit/s não codificado
+Baud (0 = automatic)	Baud (0 = automático)
+Shift Hz (0 = automatic)	Deslocamento Hz (0 = automático)
+Encrypted traffic stays as bytes; nothing is decrypted.	O tráfego criptografado fica como bytes; nada é descriptografado.
+Plain-text channels are shown; encrypted streams only by speed and bit count. Nothing is decrypted.	Canais em texto claro são mostrados; fluxos criptografados só pela velocidade e contagem de bits. Nada é descriptografado.
+Frame structure only: the bit mapping and codes of Link 11 are not public.	Somente a estrutura de quadros: o mapeamento de bits e os códigos do Link 11 não são públicos.
+channels on	canais ligados
+Doppler tone offset	Deslocamento do tom Doppler
+frequency error	erro de frequência
+3G-ALE PDUs	PDUs 3G-ALE
+STANAG 5066 D_PDUs	D_PDUs STANAG 5066
+tone centre	centro do tom
+shift	deslocamento
+good / bad	bom / ruim
+follow	seguir
+no payload heard yet	nenhuma carga útil ouvida ainda
+Alt m	Alt m
+Climb m/s	Subida m/s
+Batt V	Bat V
+Sats	Satélites
+waiting for samples	aguardando amostras
+no payload decoded yet	nenhuma carga útil decodificada ainda
+frequency	frequência
+payload ID	ID da carga útil
+packet	pacote
+position	posição
+altitude	altitude
+climb	subida
