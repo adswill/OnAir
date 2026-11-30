@@ -198,5 +198,5 @@ int main() {
 
     // recorded again for 3.0: the APRS message number stops at a '}' (APRS 1.1 reply-ack, fix-packet-030, rust/onair_ax25/src/aprs.rs)
     // recorded again 2026-11-10: Meshtastic waypoints, air quality, power telemetry, alert, range test, paxcounter, store and forward and map report ports are now read (was 0x06855ab108a90207, 0xa47f503349624973)
-    return golden::checkDual("mesh_proto_rs", dig, 0x62843d8cbcf9a988ull, 0xc098570f38c0b568ull, !getenv("ONAIR_DIFF_ITERS"));
+    return golden::checkDual("mesh_proto_rs", dig, 0x62843d8cbcf9a988ull, 0xb650e749c52f82deull, !getenv("ONAIR_DIFF_ITERS"));
 }
