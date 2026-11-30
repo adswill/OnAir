@@ -4,8 +4,11 @@
 // Speech for screen reader users (#667), macOS: AVSpeechSynthesizer speaks in the system voice.
 #include "a11y_speech.h"
 #import <AVFoundation/AVFoundation.h>
+#import <AppKit/AppKit.h>
 
 namespace a11y {
+bool systemScreenReaderRunning() { return [[NSWorkspace sharedWorkspace] isVoiceOverEnabled]; }
+
 bool speak(const std::string& text, bool interrupt) {
     static AVSpeechSynthesizer* synth = [[AVSpeechSynthesizer alloc] init];
     if (text.empty()) return true;

@@ -13,6 +13,7 @@
 #include "dect2/source/iq_record.h"
 #include "scale.h"
 #include "a11y_speech.h"
+#include "dect2/a11y/screen_reader.h"
 #include "kit/kit.h"
 #include <algorithm>
 #include <cstdint>
@@ -115,7 +116,11 @@ double gA11yFreq = -1, gA11yFreqChangedAt = 0, gA11yFreqSpoken = -1;
 }
 
 static void screenReaderFrame(App& a) {
-    const bool on = plat::prefs().getB("screenReader", false);
+    // 4.9 (#667): until the user sets the switch, a running screen reader turns it on (and the switch then shows it on)
+    static const bool sysOn = a11y::systemScreenReaderRunning();
+    const bool userSet = plat::prefs().has("screenReader");
+    if (!userSet && sysOn) plat::prefs().setB("screenReader", true);
+    const bool on = dect2::screen_reader::screenReaderOn(userSet, plat::prefs().getB("screenReader", false), sysOn);
     ImGuiA11yHook = on ? a11yHook : nullptr;
     // keyboard navigation (Tab, arrows, Space, Enter) and a visible focus ring only while the screen reader support is on
     ImGuiIO& io = ImGui::GetIO();
