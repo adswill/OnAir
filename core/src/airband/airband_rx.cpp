@@ -11,6 +11,7 @@
 #include "dect2/airband/airband_gen.h"
 #include "dect2/airband/airband_seen.h"
 #include "dect2/airband/airband_auto.h"
+#include "dect2/airband/airband_blacklist.h"
 #include "dect2/audio/audioout.h"
 #include "dect2/audio/neural_nr.h"
 #include "dect2/dsp/fftutil.h"
@@ -316,6 +317,7 @@ struct AirbandReceiver::Impl {
     bool autoSet = false, hopSet = false, autoOn = false, hopOn = false;
     std::vector<std::pair<double, bool>> listenReq;   // under mu
     std::string learnPub;                              // under mu
+    std::vector<double> black;                         // under mu: never opened by the scanner (587)
     double hopClock = 0, nextLearn = 0;
     uint32_t hopSeq = 0;
     double hopTarget = 0;
@@ -357,10 +359,12 @@ struct AirbandReceiver::Impl {
         }
         // requests: loaded state, clicks on carriers
         std::vector<std::pair<double, bool>> lq;
+        std::vector<double> blackNow;
         {
             std::lock_guard<std::mutex> lk(mu);
             if (learnReq) { autoSel.load(learnIn); learnReq = false; hop.seed(autoSel.learned()); }
             lq.swap(listenReq);
+            blackNow = black;
         }
         for (const auto& q : lq) {
             bool found = false;
@@ -379,7 +383,9 @@ struct AirbandReceiver::Impl {
             v.lastEndSec = c.lastEndSec; v.madeSec = c.madeSec; v.pinned = c.pinned; v.peakExcessDb = c.snrDb;
             views.push_back(v);
         }
-        const AirbandAutoStep st = autoSel.step(now, watch.seen(), views, 117.9e6, 400.1e6);
+        std::vector<AirbandSeen> openable;   // the blacklist (587): these are seen and shown, never opened by the scanner
+        for (const auto& x : watch.seen()) if (!airbandBlocked(x.freqHz, blackNow)) openable.push_back(x);
+        const AirbandAutoStep st = autoSel.step(now, openable, views, 117.9e6, 400.1e6);
         for (double f : st.drop) dropAuto(f);
         for (const auto& a : st.add) {
             bool dup = false;
@@ -954,6 +960,7 @@ void AirbandReceiver::setScan(bool on) { std::lock_guard<std::mutex> lk(p_->mu);
 void AirbandReceiver::setScanHold(bool on) { std::lock_guard<std::mutex> lk(p_->mu); p_->holdSet = on; }
 void AirbandReceiver::setAuto(bool on) { std::lock_guard<std::mutex> lk(p_->mu); p_->autoSet = on; }
 void AirbandReceiver::setHop(bool on) { std::lock_guard<std::mutex> lk(p_->mu); p_->hopSet = on; }
+void AirbandReceiver::setBlacklist(const std::vector<double>& freqHz) { std::lock_guard<std::mutex> lk(p_->mu); p_->black = freqHz; }
 void AirbandReceiver::listenTo(double f, bool n833) { std::lock_guard<std::mutex> lk(p_->mu); if (p_->listenReq.size() < 16) p_->listenReq.push_back({f, n833}); }
 std::string AirbandReceiver::learnedState() const { std::lock_guard<std::mutex> lk(p_->mu); return p_->learnPub; }
 void AirbandReceiver::setLearnedState(const std::string& s) { std::lock_guard<std::mutex> lk(p_->mu); p_->learnIn = s; p_->learnReq = true; p_->learnPub = s; }

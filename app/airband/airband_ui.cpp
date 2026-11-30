@@ -13,6 +13,7 @@
 #include "dect2/airband/airband_mil.h"
 #include "airband/airport_ui.h"
 #include "dect2/airband/airband_store.h"
+#include "dect2/airband/airband_blacklist.h"
 #include "dect2/airband/airband_tel.h"
 #include "dect2/airband/airband_clips.h"
 #include "state/recdir.h"
@@ -48,6 +49,9 @@ struct State {
     int view = 0;                        // 0 channels, 1 on the air, 2 activity, 3 spectrum
     char addName[24] = "", addLabel[32] = "";
     std::string addErr;
+    std::vector<double> black;           // 587: carriers the autonomous scanner never opens (saved as airBlack)
+    char blackAdd[24] = "";
+    std::string blackErr;
     int editing = -1;
     bool editFocus = false;              // the rename field takes the keyboard on its first frame
     char editLabel[32] = "";
@@ -78,6 +82,7 @@ void save() {
     d.setB("airHold", S.hold); d.setB("airOnlyActive", S.onlyActive);
     d.setB("airNr", S.nrOn); d.setD("airNrStr", S.nrStr);
     d.setB("airAuto", S.autoOn); d.setB("airHop", S.hopOn);
+    d.setS("airBlack", dect2::airbandBlacklistEncode(S.black));
     d.flush();
     S.dirty = true;
 }
@@ -98,6 +103,7 @@ void load(const App& a) {
     S.nrOn = d.getB("airNr", false); S.nrStr = (float)std::clamp(d.getD("airNrStr", 80), 0.0, 100.0);
     S.rec = d.getB("airRecEach", false);
     S.autoOn = d.getB("airAuto", true); S.hopOn = d.getB("airHop", true);
+    S.black = dect2::airbandBlacklistDecode(d.getS("airBlack", ""));
     S.learnSaved = d.getS("airLearn", "");
 }
 
@@ -129,6 +135,33 @@ const dect2::AirbandChannelState* stateOf(const App& a, size_t i) {
 void controls(App& a) {
     if (ImGui::Checkbox(tr("Auto##airauto"), &S.autoOn)) save();
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Open every carrier that keys up on the airband raster by itself: no list and no airport needed. 121.500 (guard) is always open and has priority. What it hears is remembered."));
+    const bool blackOpen = ImGui::TreeNode("airblack", "%s (%d)", tr("Blacklist"), (int)S.black.size());   // 587: carriers the scanner never opens
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Carriers listed here are never opened by Auto. Block one from the seen carriers below, or type its frequency."));
+    if (blackOpen) {
+        ImGui::SetNextItemWidth(120 * gUi);
+        ImGui::InputText("##airblackadd", S.blackAdd, sizeof S.blackAdd);
+        ImGui::SameLine();
+        if (ImGui::SmallButton(tr("Add##airblack"))) {
+            double f = 0; bool n833 = false;
+            if (dect2::airbandParse(S.blackAdd, f, n833)) {
+                if (!dect2::airbandBlocked(f, S.black)) S.black.push_back(f);
+                S.blackAdd[0] = 0; S.blackErr.clear(); save();
+            } else S.blackErr = tr("not a channel: 118.000 - 136.990 on the 25 or 8.33 kHz raster, or 225.000 - 399.975 (military UHF) on the 25 kHz raster");
+        }
+        if (!S.blackErr.empty()) ImGui::TextDisabled("%s", S.blackErr.c_str());
+        int drop = -1;
+        for (size_t i = 0; i < S.black.size(); i++) {
+            const double f = S.black[i], m = std::fmod(f, 25e3);
+            const bool is833 = std::min(m, 25e3 - m) > 1;
+            ImGui::PushID((int)i);
+            ImGui::Text("%s", dect2::airbandName(f, is833).c_str());
+            ImGui::SameLine();
+            if (ImGui::SmallButton(tr("Remove##airblack"))) drop = (int)i;
+            ImGui::PopID();
+        }
+        if (drop >= 0) { S.black.erase(S.black.begin() + drop); save(); }
+        ImGui::TreePop();
+    }
     {
         flowNext(6 * gUi);
         if (ImGui::Checkbox(tr("Hop across the band##airhop"), &S.hopOn)) save();
@@ -486,6 +519,9 @@ void seenView(App& a) {
             dect2::AirbandChannel c; c.freqHz = x.freqHz; c.is833 = x.is833; c.label = lb;
             applyChannels({c}, false);
         }
+        ImGui::SameLine();
+        if (ImGui::SmallButton(tr("Block##seen"))) { if (!dect2::airbandBlocked(x.freqHz, S.black)) S.black.push_back(x.freqHz); save(); }
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Auto never opens this carrier by itself. Undo it in Blacklist."));
         ImGui::PopID();
     }
     ImGui::EndTable();
@@ -583,7 +619,7 @@ void tick(App& a) {
     dect2::AirbandReceiver& r = a.engine.airband();
     r.setNoiseRemover(S.nrOn, S.nrStr / 100.f);
     if (!S.wasRunning || S.dirty) {
-        r.setAuto(S.autoOn); r.setHop(S.hopOn);
+        r.setAuto(S.autoOn); r.setHop(S.hopOn); r.setBlacklist(S.black);
         if (!S.wasRunning && !S.learnSaved.empty()) r.setLearnedState(S.learnSaved);
         r.setChannels(S.chans); r.setSquelchDb(S.squelch); r.setHangSec(S.hang); r.setScan(S.scan); r.setScanHold(S.hold);
         clipChannels();
