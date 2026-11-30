@@ -312,6 +312,28 @@ int main() {
         for (size_t i = 100 * 480 + R; i < y.size(); i++) if (!std::isfinite(y[i])) bad++;
         CHECK(bad == 0, "a single NaN must not silence the chain: %zu bad samples a second later", bad);
     }
+    // CTCSS/DCS remover: 123 Hz tone under voice >= 40 dB down, 1 kHz within 1 dB; the NFM preset has it on; typed notch value round-trips
+    {
+        auto tone = [&](double hz) { std::vector<float> x((size_t)R * 3); for (size_t i = 0; i < x.size(); i++) x[i] = (float)(0.2 * std::sin(2 * kPi * hz * i / R)); return x; };
+        auto lvl = [&](double hz, bool on) {
+            AudioCleanupConfig cfg; AudioCleanup ac; ac.setConfig(&cfg); ac.prepare(R);
+            auto s = only(); s.subHp = on; cfg.set(s);
+            const auto x = tone(hz), y = run(ac, x);
+            return db(power(y, R * 2, R * 3)) - db(power(x, R * 2, R * 3));
+        };
+        const double d123 = lvl(123.0, true), d1k = lvl(1000.0, true), dOff = lvl(123.0, false);
+        printf("sub-audible remover: 123 Hz %.1f dB, 1 kHz %.2f dB, off %.2f dB\n", d123, d1k, dOff);
+        CHECK(d123 <= -40.0, "123 Hz tone only %.1f dB down", d123);
+        CHECK(std::fabs(d1k) <= 1.0, "1 kHz changed by %.2f dB", d1k);
+        CHECK(std::fabs(dOff) <= 0.1, "off must be transparent: %.2f dB", dOff);
+        CHECK(audioCleanupPreset(AudioProfile::NFM).subHp && !audioCleanupPreset(AudioProfile::AM).subHp, "NFM preset on, others off");
+        AudioCleanupConfig cfg; auto s = only(); s.notch = true; s.notchHz = 23.f; cfg.set(s);
+        CHECK(std::fabs(cfg.get().notchHz - 23.f) < 1e-3f, "typed notch 23 Hz lost: %.2f", cfg.get().notchHz);
+        s.notchHz = 5.f; cfg.set(s);
+        CHECK(std::fabs(cfg.get().notchHz - 20.f) < 1e-3f, "notch floor");
+        CHECK(cfg.get().subHp == false, "subHp stored");
+        s.subHp = true; cfg.set(s); CHECK(cfg.get().subHp, "subHp round-trip");
+    }
     printf(fails ? "audio cleanup: %d FAILED\n" : "audio cleanup: all passed\n", fails);
     return fails ? 1 : 0;
 }

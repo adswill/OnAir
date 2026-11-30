@@ -27,6 +27,7 @@ struct AudioCleanupSettings {
     bool gate = false;  float gateOffsetDb = 9.f;                // mute below noise floor + offset
     bool voice = false; float voiceAmount = 0.6f;                // speech EQ
     bool deess = false; float deessAmount = 0.5f;
+    bool subHp = false;            // removes CTCSS / DCS sub-audible tones: steep 8th-order high-pass at 300 Hz (on in the NFM preset)
     bool recCleaned = false;       // "Record audio" saves the cleaned sound instead of the raw one
     bool skipSilence = false;      // with recCleaned: nothing is recorded while the gate is closed
 };
@@ -42,7 +43,7 @@ public:
     AudioCleanupSettings get() const;
     // fields read by the audio thread
     std::atomic<bool> master{false}, nr{false}, neural{false}, autoNotch{false}, notch{false}, level{false}, levelHold{true}, gate{false}, voice{false}, deess{false};
-    std::atomic<bool> recCleaned{false}, skipSilence{false};
+    std::atomic<bool> recCleaned{false}, skipSilence{false}, subHp{false};
     std::atomic<float> nrStrength{0.5f}, neuralStrength{1.0f}, notchHz{1000.f}, notchWidth{0.5f}, levelTargetDb{-20.f}, levelAmount{0.7f}, gateOffsetDb{9.f},
         voiceAmount{0.6f}, deessAmount{0.5f};
     // what the running chains do, for the UI (written by the audio threads, any of them: the last one wins)

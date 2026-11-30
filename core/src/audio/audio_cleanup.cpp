@@ -298,7 +298,8 @@ struct Chan {
     bool nnWas = false;
     AutoNotch an;
     Svf manual; Ramp manG; float manHz = 0, manQ = 0;
-    Ramp nrW, anW, eqW, dsW, lvW, gtW;
+    Ramp nrW, anW, eqW, dsW, lvW, gtW, subW;
+    Biquad sub[4];   // sub-audible tone remover: 8th-order Butterworth high-pass at 300 Hz
     // voice EQ
     Biquad hp, pres, warm;
     // de-esser
@@ -322,12 +323,13 @@ struct Chan {
         cNrW = onePole(0.010f, r); cEq = onePole(0.020f, r);
         cGateA = onePole(0.002f, r); cGateR = onePole(0.030f, r); cEnv = onePole(0.025f, r);
         hp.highpass(100.f, 0.707f, r);
+        { static const float q8[4] = {0.5098f, 0.6013f, 0.9000f, 2.5629f}; for (int k = 0; k < 4; k++) sub[k].highpass(std::min(300.f, 0.2f * r), q8[k], r); }
         pres.peaking(std::min(2800.f, 0.4f * r), 1.0f, 5.f, r);
         warm.peaking(280.f, 0.8f, -2.5f, r);
         reset();
     }
     void reset() {
-        nr.reset(); an.reset(); manual.reset(); hp.reset(); pres.reset(); warm.reset(); sib.reset();
+        nr.reset(); for (auto& b : sub) b.reset(); subW = Ramp(); an.reset(); manual.reset(); hp.reset(); pres.reset(); warm.reset(); sib.reset();
         manG = Ramp(); nrW = anW = eqW = dsW = lvW = gtW = Ramp();
         sibEnv = fullEnv = 0; dsGain = 1; gEnvP = 0; gFloorDb = -90; gFloor.reset(); lFloor.reset(); gGain = 0.001f; gHang = 0; gOpen = true; gPrimed = false;
         lP = 0; lGainDb = 0; lGainLin = 1; lPrimed = false;
@@ -336,13 +338,25 @@ struct Chan {
     // in/out may alias. All stage switches come from s.
     void process(const float* in, float* out, int n, const AudioCleanupSettings& s, std::atomic<float>* slotOut) {
         if (out != in) std::memcpy(out, in, (size_t)n * sizeof(float));
+        // 0. CTCSS / DCS remover (before everything else, so the other stages never see the tone)
+        {
+            const float tgt = s.subHp ? 1.f : 0.f;
+            if (!subW.idle(tgt)) {
+                const float c = onePole(0.010f, rate);
+                for (int i = 0; i < n; i++) {
+                    const float x = out[i]; float y = x;
+                    for (auto& b : sub) y = b.run(y);
+                    out[i] = x + subW.step(tgt, c) * (y - x);
+                }
+            } else for (auto& b : sub) b.reset();
+        }
         // 1. notch: automatic (tracks tones), manual
         if (s.autoNotch || an.g[0] > 1e-3f || an.g[1] > 1e-3f || an.g[2] > 1e-3f || an.g[3] > 1e-3f) an.process(out, n, s.autoNotch);
         for (int t = 0; t < AutoNotch::S; t++) slotOut[t].store(an.slotHz(t), std::memory_order_relaxed);
         {
             const float tgt = s.notch ? 1.f : 0.f;
             if (!manG.idle(tgt)) {
-                const float hz = std::max(30.f, std::min(s.notchHz, 0.45f * rate));
+                const float hz = std::max(20.f, std::min(s.notchHz, 0.45f * rate));
                 const float q = 60.f * std::pow(0.05f, s.notchWidth);   // width 0 -> Q 60, 1 -> Q 3
                 if (hz != manHz || q != manQ) { manHz = hz; manQ = q; manual.set(hz, q, rate); }
                 const float c = onePole(0.010f, rate);
@@ -515,19 +529,19 @@ AudioCleanupConfig& AudioCleanupConfig::global() { static AudioCleanupConfig c; 
 
 void AudioCleanupConfig::set(const AudioCleanupSettings& s) {
     auto cl = [](float v, float lo, float hi) { return std::max(lo, std::min(hi, v)); };
-    nrStrength = cl(s.nrStrength, 0, 1); notchHz = cl(s.notchHz, 30, 20000); notchWidth = cl(s.notchWidth, 0, 1);
+    nrStrength = cl(s.nrStrength, 0, 1); notchHz = cl(s.notchHz, 20, 20000); notchWidth = cl(s.notchWidth, 0, 1);
     levelTargetDb = cl(s.levelTargetDb, -40, -6); levelAmount = cl(s.levelAmount, 0, 1); gateOffsetDb = cl(s.gateOffsetDb, 3, 30);
     voiceAmount = cl(s.voiceAmount, 0, 1); deessAmount = cl(s.deessAmount, 0, 1);
     neural = s.neural; neuralStrength = cl(s.neuralStrength, 0, 1);
     nr = s.nr; autoNotch = s.autoNotch; notch = s.notch; level = s.level; levelHold = s.levelHold; gate = s.gate; voice = s.voice; deess = s.deess;
-    recCleaned = s.recCleaned; skipSilence = s.skipSilence;
+    recCleaned = s.recCleaned; skipSilence = s.skipSilence; subHp = s.subHp;
     master = s.master;
 }
 AudioCleanupSettings AudioCleanupConfig::get() const {
     AudioCleanupSettings s;
     s.master = master; s.neural = neural; s.neuralStrength = neuralStrength; s.nr = nr; s.nrStrength = nrStrength; s.autoNotch = autoNotch; s.notch = notch; s.notchHz = notchHz; s.notchWidth = notchWidth;
     s.level = level; s.levelTargetDb = levelTargetDb; s.levelAmount = levelAmount; s.levelHold = levelHold; s.gate = gate; s.gateOffsetDb = gateOffsetDb;
-    s.voice = voice; s.voiceAmount = voiceAmount; s.deess = deess; s.deessAmount = deessAmount; s.recCleaned = recCleaned; s.skipSilence = skipSilence;
+    s.voice = voice; s.voiceAmount = voiceAmount; s.deess = deess; s.deessAmount = deessAmount; s.recCleaned = recCleaned; s.skipSilence = skipSilence; s.subHp = subHp;
     return s;
 }
 
@@ -551,7 +565,7 @@ AudioCleanupSettings audioCleanupPreset(AudioProfile p) {
         case AudioProfile::Off: break;   // data modes: everything off, bypass
         case AudioProfile::Generic: s.nr = true; s.nrStrength = 0.5f; s.autoNotch = true; s.level = true; s.levelAmount = 0.6f; break;
         case AudioProfile::AM: s.nr = true; s.nrStrength = 0.5f; s.autoNotch = true; s.level = true; s.levelAmount = 0.8f; s.gate = true; s.gateOffsetDb = 10.f; s.voice = true; s.voiceAmount = 0.3f; break;
-        case AudioProfile::NFM: s.nr = true; s.nrStrength = 0.6f; s.autoNotch = true; s.level = true; s.levelAmount = 0.7f; s.gate = true; s.gateOffsetDb = 9.f; s.voice = true; s.voiceAmount = 0.5f; s.deess = true; s.deessAmount = 0.4f; break;
+        case AudioProfile::NFM: s.nr = true; s.nrStrength = 0.6f; s.autoNotch = true; s.level = true; s.levelAmount = 0.7f; s.gate = true; s.gateOffsetDb = 9.f; s.voice = true; s.voiceAmount = 0.5f; s.deess = true; s.deessAmount = 0.4f; s.subHp = true; break;
         case AudioProfile::WFM: s.level = true; s.levelAmount = 0.4f; s.levelHold = false; s.levelTargetDb = -18.f; break;   // music: no noise reduction, no gate, a gentle leveller + limiter
         case AudioProfile::SSB: s.nr = true; s.nrStrength = 0.7f; s.autoNotch = true; s.level = true; s.levelAmount = 0.8f; s.voice = true; s.voiceAmount = 0.4f; break;
         case AudioProfile::CW: s.nr = true; s.nrStrength = 0.3f; s.level = true; s.levelAmount = 0.5f; break;   // the audio filter of the mode comes first; the auto notch would remove the wanted tone

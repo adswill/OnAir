@@ -47,6 +47,7 @@ AudioCleanupSettings loadProfile(int p) {
     s.gate = pr.getB(key(p, "gt").c_str(), d.gate); s.gateOffsetDb = (float)pr.getD(key(p, "gto").c_str(), d.gateOffsetDb);
     s.voice = pr.getB(key(p, "vo").c_str(), d.voice); s.voiceAmount = (float)pr.getD(key(p, "voa").c_str(), d.voiceAmount);
     s.deess = pr.getB(key(p, "ds").c_str(), d.deess); s.deessAmount = (float)pr.getD(key(p, "dsa").c_str(), d.deessAmount);
+    s.subHp = pr.getB(key(p, "sh").c_str(), d.subHp);
     s.recCleaned = pr.getB(key(p, "rc").c_str(), d.recCleaned); s.skipSilence = pr.getB(key(p, "ss").c_str(), d.skipSilence);
     return s;
 }
@@ -62,6 +63,7 @@ void saveProfile(int p) {
     pr.setB(key(p, "gt").c_str(), s.gate); pr.setD(key(p, "gto").c_str(), s.gateOffsetDb);
     pr.setB(key(p, "vo").c_str(), s.voice); pr.setD(key(p, "voa").c_str(), s.voiceAmount);
     pr.setB(key(p, "ds").c_str(), s.deess); pr.setD(key(p, "dsa").c_str(), s.deessAmount);
+    pr.setB(key(p, "sh").c_str(), s.subHp);
     pr.setB(key(p, "rc").c_str(), s.recCleaned); pr.setB(key(p, "ss").c_str(), s.skipSilence);
 }
 
@@ -206,11 +208,16 @@ bool audioCleanupButton(App& a) {
             c |= sw(tr("Manual notch"), s.notch, tr("Cuts one frequency out of the sound, for a tone you can see in the audio spectrum."));
             if (s.notch) {
                 ImGui::SameLine(0, 10 * gUi);
-                if (slider("##acmnf", s.notchHz, 100, 6000, "%.0f Hz", 130)) c = true;
+                if (slider("##acmnf", s.notchHz, 20, 6000, "%.0f Hz", 130)) c = true;
+                ImGui::SameLine(0, 4 * gUi);
+                ImGui::SetNextItemWidth(62 * gUi);
+                if (ImGui::InputFloat("##acmnt", &s.notchHz, 0.f, 0.f, "%.0f Hz")) { s.notchHz = std::min(std::max(s.notchHz, 20.f), 20000.f); c = true; }
+                if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Type the exact frequency in Hz (20 to 20000)."));
                 ImGui::SameLine(0, 6 * gUi);
                 float wd = s.notchWidth * 100.f;
                 if (slider("##acmnw", wd, 0, 100, tr("width %.0f %%"), 110)) { s.notchWidth = wd / 100.f; c = true; }
             }
+            c |= sw(tr("Remove CTCSS/DCS tone"), s.subHp, tr("Cuts the sub-audible tone (CTCSS 67 to 254 Hz, DCS) that two-way radios send under the voice, with a steep 300 Hz high-pass like the radios use. Leave it off for music."));
             // 3. leveller
             c |= sw(tr("Leveller"), s.level, tr("Brings quiet and loud stations to the same loudness, with a soft limiter against peaks."));
             if (s.level) {
