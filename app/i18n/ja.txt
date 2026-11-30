@@ -6069,3 +6069,452 @@ Meteosat and Himawari platforms: 402.0 to 402.435 MHz, centre 402.22 MHz.	Meteos
 Sequence	シーケンス
 1200 bit/s, offset QPSK, convolutional and Reed-Solomon code	1200 bit/s、オフセット QPSK、畳み込み符号および Reed-Solomon 符号
 message	メッセージ
+Look %.0f°, beamwidth %.0f°, noise gain %.1f dB	見通し %.0f°、ビーム幅 %.0f°、ノイズゲイン %.1f dB
+sequence	シーケンス
+alert	アラート
+self-timed	自己タイミング
+gzip	gzip
+compressed	圧縮あり
+not compressed	非圧縮
+health	ヘルス
+check	チェック
+CRC good	CRC 良好
+CRC bad	CRC 不良
+code frames	コードフレーム
+byte errors corrected	訂正されたバイト誤り
+binary	バイナリ
+bytes (hex)	バイト (16 進)
+Import names...##dcsnm	名前をインポート...##dcsnm
+Loads a CSV of platform names: address (8 hex digits), name, latitude, longitude, agency. The file is kept in the data folder, and the names replace the addresses.	プラットフォーム名の CSV を読み込みます: アドレス (16 進 8 桁)、名前、緯度、経度、機関。ファイルはデータフォルダーに保存され、名前がアドレスに置き換わります。
+Meteosat HRDCP 402.3 MHz	Meteosat HRDCP 402.3 MHz
+The HRDCP assignments lie in 402.2005 - 402.4345 MHz: 0.25 Msps around 402.3 MHz holds them all.	HRDCP の割り当ては 402.2005 - 402.4345 MHz にあり、402.3 MHz 付近の 0.25 Msps ですべて収まります。
+Relay downlink 1679.85 MHz	中継ダウンリンク 1679.85 MHz
+Meteosat / Himawari 402.22 MHz	Meteosat / Himawari 402.22 MHz
+Uplink 401.85 MHz	アップリンク 401.85 MHz
+The satellite retransmits the uplink carriers around 1679.85 MHz: one dish hears a hemisphere of platforms. Tested on simulated signals only.	衛星は 1679.85 MHz 付近のアップリンク搬送波を再送信します。1 台のアンテナで半球内のプラットフォームを受信できます。シミュレーション信号でのみ試験済みです。
+Auto (from the band)	自動 (バンドから)
+How the channel numbers are counted: NESDIS (GOES), EUMETSAT TD 16 table 11 (Meteosat), or none for Himawari (JMA publishes frequencies only). Auto uses GOES below 402.0 MHz and Meteosat from there up.	チャンネル番号の数え方: NESDIS (GOES)、EUMETSAT TD 16 表 11 (Meteosat)、Himawari はなし (JMA は周波数のみ公表)。自動では 402.0 MHz 未満は GOES、それ以上は Meteosat を使います。
+Meteosat high rate data collection platforms: a 2 s carrier, then the message at 1200 bit/s offset QPSK with a convolutional and a Reed-Solomon code and a CRC, on a 3 kHz assignment of 402.2 to 402.435 MHz. The 8-digit hex address names the platform.	Meteosat の高速データ収集プラットフォーム: 2 秒の搬送波の後、1200 bit/s のオフセット QPSK でメッセージを送信し、畳み込み符号と Reed-Solomon 符号、CRC を付加します。402.2 から 402.435 MHz の 3 kHz 割り当てを使います。8 桁の 16 進アドレスがプラットフォームを表します。
+The test signal is HRDCP platforms at 402.2945 and 402.3245 MHz; the noise is set as Eb/N0.	テスト信号は 402.2945 と 402.3245 MHz の HRDCP プラットフォームで、雑音は Eb/N0 で設定します。
+Access flags: ACS %s, NECI %s	アクセスフラグ: ACS %s、NECI %s
+set	設定あり
+not set	設定なし
+Cell reselection: CBQ %s, reselect offset %d dB, temporary offset %d dB, penalty time code %d	セル再選択: CBQ %s、再選択オフセット %d dB、一時オフセット %d dB、ペナルティ時間コード %d
+SI13: BCCH change mark %d, SI change field %d, RAC %d, SPGC CCCH support %s, priority access threshold %d, network control order %d	SI13: BCCH 変更マーク %d、SI 変更フィールド %d、RAC %d、SPGC CCCH 対応 %s、優先アクセスしきい値 %d、ネットワーク制御命令 %d
+GPRS cell options (octets 7 - 23): %s	GPRS セルオプション (オクテット 7 - 23): %s
+SI13: GPRS mobile allocation or PBCCH present, not decoded	SI13: GPRS 移動割り当てまたは PBCCH あり、未デコード
+contents not decoded, raw octets:	内容は未デコード、生のオクテット:
+GPRS / EDGE: the cell sends SI13	GPRS / EDGE: セルが SI13 を送信
+3G / 4G neighbour information: the cell sends SI2quater	3G / 4G 隣接セル情報: セルが SI2quater を送信
+Band: %s	バンド: %s
+CCCH load: %llu blocks, %.0f%% paging, %.0f%% assignments, %.0f%% rejects, %.0f%% idle (message kinds only, no contents read)	CCCH 負荷: %llu ブロック、ページング %.0f%%、割り当て %.0f%%、拒否 %.0f%%、アイドル %.0f%% (メッセージの種類のみ、内容は読み取りません)
+downlink / uplink MHz (R = railway band)	ダウンリンク / アップリンク MHz (R = 鉄道バンド)
+Extended neighbours: ARFCN list:	拡張隣接セル: ARFCN 一覧:
+more BCCH neighbours (SI2bis):	追加の BCCH 隣接セル (SI2bis):
+When is the band open##bandopen	バンドが開く時間帯##bandopen
+7 days##bo	7 日##bo
+30 days##bo	30 日##bo
+your own spots by band and UTC hour: the number is the days with spots in that hour; the tooltip has the spots and the farthest	バンドと UTC 時刻別の自局スポット: 数字はその時間帯にスポットがあった日数です。ツールチップにスポット数と最遠距離が表示されます。
+No spots yet.	まだスポットはありません。
+My name	自分の名前
+My QTH	自分の QTH
+Audio Hz	音声 Hz
+The middle of your signal in the audio passband. Choose a clear spot on the waterfall.	音声帯域内での信号の中心です。ウォーターフォールで空いている場所を選んでください。
+Start and end tones	開始・終了トーン
+Two tones at the lowest and highest tone of the signal, one second at the start and at the end, so the other station can tune you in on the waterfall.	信号の最低と最高のトーンを開始時と終了時に 1 秒ずつ送信し、相手局がウォーターフォールであなたに合わせられるようにします。
+Match speed	速度を合わせる
+Your keyer follows the speed of the CW station in focus (the decoder's WPM), rounded, 5 to 45 WPM.	キーヤーは注目中の CW 局の速度 (デコーダーの WPM) に合わせ、四捨五入して 5 から 45 WPM の範囲になります。
+Focus RX here	ここに RX をフォーカス
+Set RX here	ここに RX を設定
+ARMED: click to disarm	準備完了: クリックで解除
+Arm TX	TX を準備
+Nothing is sent unless this is armed. Without a licence or outside the amateur bands OnAir warns you and still sends: you are responsible.	準備されていない限り何も送信されません。免許がない場合やアマチュアバンド外では OnAir が警告しますが、送信は行われます。責任はご自身にあります。
+Halt TX	TX を停止
+Hellschreiber is a picture: see the Hellschreiber view of the receiver.	Hellschreiber は画像です: 受信機の Hellschreiber 表示をご覧ください。
+Callsigns heard (click to work):	受信したコールサイン (クリックで交信):
+RST sent	送信 RST
+RST rcvd	受信 RST
+Macros:	マクロ:
+Sends the buffer as one transmission. Needs Arm; a missing licence or a frequency outside the amateur bands is a warning, not a lock.	バッファを 1 回の送信としてまとめて送ります。TX の準備が必要です。免許がない場合やアマチュアバンド外の周波数は警告のみで、ロックはされません。
+Log QSO	QSO を記録
+Edit QSO	QSO を編集
+Log a QSO	QSO を記録
+Submode	サブモード
+Power W	出力 W
+Date (YYYYMMDD)	日付 (YYYYMMDD)
+On (HHMMSS)	開始 (HHMMSS)
+Off (HHMMSS)	終了 (HHMMSS)
+QTH	QTH
+QSL sent	QSL 送信
+QSL rcvd	QSL 受信
+Exch sent	送信交換情報
+Exch rcvd	受信交換情報
+DUPE in this contest	このコンテストで重複
+Worked before on	以前に交信したバンド
+Log it	記録する
+Ctrl+Enter saves	Ctrl+Enter で保存
+Built-in country table (about 200 entities)	内蔵の国テーブル (約 200 件)
+entities	件
+prefixes	プレフィックス
+Search: call, grid, country, band:20m, mode:FT8, qsl:n ...	検索: コール、グリッド、国、band:20m、mode:FT8、qsl:n ...
+Add QSO	QSO を追加
+Undo	元に戻す
+Redo	やり直す
+Import ADIF	ADIF を読み込む
+Writes the QSOs shown (all of them when the search is empty) as an ADIF file, e.g. to sign with TQSL for LoTW.	表示中の QSO (検索が空の場合はすべて) を ADIF ファイルに書き出します。例えば LoTW 用に TQSL で署名する場合などに使います。
+Country file	国ファイル
+Mark QSL not received	QSL 未受信にする
+Mark QSL received	QSL 受信済みにする
+Show on the map	地図に表示
+Show all QSOs with this call	このコールのすべての QSO を表示
+QSOs	QSO
+grids	グリッド
+confirmed	確認済み
+Longest distance	最長距離
+QSOs in the last hour of operating	運用の最後の 1 時間の QSO
+Per band	バンド別
+Per mode	モード別
+Per continent	大陸別
+Per hour of the day	時間帯別
+worked	交信済み
+W worked, C confirmed (QSL card or LoTW). Mark a QSL in the log with a right click on the QSO.	W 交信済み、C 確認済み (QSL カードまたは LoTW)。ログの QSO を右クリックして QSL をマークできます。
+Still needed	未交信
+total W / C	合計 W / C
+Contest mode	コンテストモード
+Every QSO logged gets the contest id and the exchange; the serial number counts up; dupes are marked in the decode list.	記録されるすべての QSO にコンテスト ID と交換情報が付き、シリアル番号が増えます。重複はデコードリストで印が付きます。
+My CQ zone	自分の CQ ゾーン
+My ITU zone	自分の ITU ゾーン
+My grid	自分のグリッド
+My exchange	自分の交換情報
+From my station	自局から
+Next serial	次のシリアル
+Go on from the log	ログから続ける
+Sent exchange	送信交換情報
+Dupe sheet	重複シート
+QSOs in	取り込む QSO
+Cabrillo export	Cabrillo 書き出し
+Operators	オペレーター
+Club	クラブ
+Export Cabrillo...	Cabrillo を書き出す...
+Grayline	グレーライン
+Long path	長経路
+CQ only	CQ のみ
+sun at my station	自局での太陽
+, in the grayline now	、現在グレーライン上
+Enter your grid locator for the paths, distances and bearings.	経路、距離、方位を計算するためにグリッドロケーターを入力してください。
+New only	新規のみ
+This band	このバンド
+call or country	コールまたは国
+Stations heard in the last hour (from your own decodes). Double click: call the station.	直近 1 時間に受信した局 (自局のデコードから)。ダブルクリック: その局を呼びます。
+Your callsign and your grid locator go into every message and every log entry.	コールサインとグリッドロケーターは、すべてのメッセージと記録に入ります。
+From my position: 	自局の位置:
+4 or 6 characters, e.g. KO24 or KO24pq. The Map view of OnAir shows the locator of any place.	4 文字または 6 文字 (例: KO24、KO24pq)。OnAir の地図表示では任意の場所のロケーターを確認できます。
+That does not look like a callsign.	コールサインのようには見えません。
+A grid is 2 letters, 2 digits and optionally 2 letters (KO24 / KO24pq).	グリッドは英字 2 文字、数字 2 桁、任意で英字 2 文字です (KO24 / KO24pq)。
+Callsign of	コールサイン:
+OnAir transmits only after you press Arm. It warns you when no licence is set or the signal lies outside an amateur band or your country's plan, and then leaves the decision to you: you are responsible for being allowed to transmit. Your own licence class and band plan are yours to follow.	OnAir は TX の準備を押した後にのみ送信します。免許が設定されていない場合や、信号がアマチュアバンドまたはお住まいの国の周波数計画の外にある場合は警告しますが、判断はご自身に委ねられます。送信が許可されているかどうかは、ご自身の責任です。ご自身の免許クラスとバンドプランに従ってください。
+You are also responsible for your hardware: overdriving the output or a long duty cycle can damage the radio. While you transmit, and for 10 minutes after, nothing is uploaded to the OnAir map server.	ハードウェアの責任もご自身にあります。出力のオーバードライブや長いデューティーサイクルは無線機を損傷する恐れがあります。送信中、およびその後 10 分間は、OnAir の地図サーバーに何もアップロードされません。
+Licence class	免許クラス
+choose or type	選択または入力
+Use the region of my grid	グリッドの地域を使う
+The band bar warns when the dial is outside your region's band.	ダイヤルが地域のバンド外にあるとバンドバーが警告します。
+I hold an amateur licence for this callsign and will follow its rules	このコールサインのアマチュア免許を持っており、その規則に従います
+Without it OnAir warns you when you transmit: you are responsible for being allowed to.	これがない場合、送信時に OnAir が警告します。送信が許可されているかどうかは、ご自身の責任です。
+Written into the log (TX_PWR) and shown to you; OnAir does not set the rig's power.	ログ (TX_PWR) に記録され、表示されます。OnAir は無線機の出力を設定しません。
+Callsign lookup (optional)	コールサイン検索 (任意)
+PTT: a Hamlib rig keys the transmitter over CAT; none means VOX (the rig keys on the audio). Audio out is the sound card that feeds the rig. Receive audio comes from the radio source chosen in the toolbar (an SDR, or the rig's sound card as an audio source).	PTT: Hamlib の無線機は CAT 経由で送信機を切り替えます。なしの場合は VOX (音声で切り替え) です。音声出力は無線機に接続するサウンドカードです。受信音声はツールバーで選んだ無線ソース (SDR、または無線機のサウンドカードを音声ソースとして使用) から来ます。
+Start with a low level and raise it until the rig shows a little power and no ALC.	低いレベルから始め、無線機にわずかな出力が表示され ALC が動かなくなるまで上げます。
+licence class	免許クラス
+power	出力
+antenna	アンテナ
+Next: pick a band in the band bar, wait for the decodes, then double click a CQ (or press F7 to answer the best one). Arm TX before the first transmission. F1 opens the guide.	次の手順: バンドバーでバンドを選び、デコードを待ってから CQ をダブルクリックします (F7 で最適な局に応答)。最初の送信の前に TX を準備してください。F1 でガイドを開きます。
+Arm TX has no shortcut on purpose: it is always a click.	TX の準備には意図的にショートカットがありません。常にクリックです。
+Keyboard shortcuts	キーボードショートカット
+The dial frequency (MHz). The band bar below goes to the frequency you last used on that band in this mode.	ダイヤル周波数 (MHz)。下のバンドバーは、このモードでそのバンドを最後に使った周波数に移動します。
+Receive level. Right click to calibrate it to S units (enter what a known signal reads in dBm).	受信レベル。右クリックで S 単位に校正します (既知の信号が示す dBm を入力)。
+dBm = dBFS +	dBm = dBFS +
+0 = not calibrated. S9 is -73 dBm below 30 MHz and -93 dBm above.	0 = 未校正。S9 は 30 MHz 未満で -73 dBm、それ以上で -93 dBm です。
+Usual	通常
+Back to the usual frequency of this mode on this band (forgets the remembered one).	このバンドでこのモードの通常の周波数に戻します (記憶された周波数は消去されます)。
+More modes	その他のモード
+Every other amateur mode OnAir decodes (JS8Call, SSTV, digital voice, packet, SSB / AM / FM): opens its own screen. Your log, callbook and spots stay in the Ham view.	OnAir がデコードするその他のアマチュアモード (JS8Call、SSTV、デジタル音声、パケット、SSB / AM / FM) は、それぞれ専用の画面で開きます。ログ、コールブック、スポットはハム表示に残ります。
+Spot sources (off by default)	スポットの情報源 (既定はオフ)
+Privacy: a DX cluster and the Reverse Beacon Network are telnet servers that ask for your callsign; OnAir sends only that. POTA and SOTA spots are read from their public pages; nothing about you is sent. PSK Reporter is asked which stations heard your callsign (the callsign is in the request). Nothing runs while it is off.	プライバシー: DX クラスターと Reverse Beacon Network は、コールサインを求める telnet サーバーです。OnAir が送るのはコールサインだけです。POTA と SOTA のスポットは公開ページから読み取り、あなたに関する情報は送信しません。PSK Reporter には、どの局があなたのコールサインを受信したかを問い合わせます (コールサインはリクエストに含まれます)。オフの間は何も動作しません。
+DX cluster	DX クラスター
+cluster host	クラスターのホスト
+RBN (CW, RTTY)	RBN (CW、RTTY)
+RBN digital (FT8, FT4)	RBN デジタル (FT8、FT4)
+PSK Reporter: who hears me	PSK Reporter: 誰が私を受信しているか
+Enter your callsign first: the cluster, RBN and PSK Reporter need it.	先にコールサインを入力してください。クラスター、RBN、PSK Reporter で必要です。
+Alert on needed stations	必要な局の通知
+new DXCC	新しい DXCC
+on a new band	新しいバンド
+in a new mode	新しいモード
+new zone	新しいゾーン
+new state	新しい州
+new grid	新しいグリッド
+new prefix	新しいプレフィックス
+watch list: calls or patterns, e.g. 3Y0J VP8* */MM	監視リスト: コールまたはパターン (例: 3Y0J VP8* */MM)
+Last alert:	直近の通知:
+This band only	このバンドのみ
+Needed only	必要なもののみ
+works split	スプリットで交信
+transmit on	送信周波数
+Forget the split	スプリット設定を忘れる
+Needed	必要
+Ref	参照
+Spotter	スポッター
+Parks on the Air, Summits on the Air, WWFF and IOTA. While an activation runs, every logged QSO carries your reference (MY_SIG, MY_POTA_REF ...). A station picked from a POTA or SOTA spot gets its reference in the log too.	Parks on the Air、Summits on the Air、WWFF、IOTA。運用中は、記録されるすべての QSO に参照番号 (MY_SIG、MY_POTA_REF など) が付きます。POTA または SOTA のスポットから選んだ局も、ログに参照番号が記録されます。
+My reference	自分の参照番号
+does not look like a reference of this program	このプログラムの参照番号の形式ではありません
+Restart the activation now	今すぐ運用を再開
+Start the activation	運用を開始
+activated	運用中
+QSOs still needed today	本日まだ必要な QSO
+Export the POTA file for 	POTA 用ファイルを書き出す:
+Upload the file at pota.app yourself; OnAir does not send it.	pota.app でファイルを自分でアップロードしてください。OnAir は送信しません。
+Export the SOTA CSV	SOTA CSV を書き出す
+Hunting	ハンティング
+Stations picked from POTA / SOTA spots; their reference goes into the log with the QSO.	POTA / SOTA のスポットから選んだ局。その参照番号は QSO と一緒にログに記録されます。
+Clear the list	リストを消去
+Optional. With an account at QRZ.com (XML subscription) or HamQTH, OnAir looks up the name, QTH and grid of the station you work. Your user name and password stay in OnAir's settings on this computer and are sent only to that service, over HTTPS, in the request body. Off: only the cache and your own log are used.	任意。QRZ.com (XML 購読) または HamQTH のアカウントがあると、OnAir は交信相手の局の名前、QTH、グリッドを検索します。ユーザー名とパスワードはこのコンピューターの OnAir 設定に保存され、HTTPS でリクエスト本文に含めてそのサービスにのみ送信されます。オフの場合は、キャッシュと自分のログのみを使います。
+Online lookup	オンライン検索
+User	ユーザー
+Calls in the cache:	キャッシュ内のコール:
+county	郡
+uses LoTW	LoTW を使用
+uses eQSL	eQSL を使用
+looking up...	検索中...
+lookup	検索
+Country (ISO code)	国 (ISO コード)
+no built-in band plan for it: the region is used	内蔵のバンドプランがないため、地域を使用します
+Use my position: 	自局の位置を使う:
+Antennas	アンテナ
+e.g. dipole 40 m, 3 el Yagi	例: 40 m ダイポール、3 エレ八木
+Band hopping	バンド切り替え
+While no QSO runs, the band follows the schedule (UTC). "auto" picks the band with the most decodes in the last hour and visits every band now and then.	QSO が行われていない間は、バンドはスケジュール (UTC) に従います。「auto」は直近 1 時間にデコードが最も多いバンドを選び、時々すべてのバンドを訪れます。
+now:	現在:
+Logbook tools: Cabrillo, QSL confirmations, backups, LoTW	ログブックツール: Cabrillo、QSL 確認、バックアップ、LoTW
+Import Cabrillo	Cabrillo を読み込む
+QSL confirmations from a downloaded ADIF file:	ダウンロードした ADIF ファイルからの QSL 確認:
+Back up the log now	今すぐログをバックアップ
+backups (one a day, the last 30 kept) in	バックアップ (1 日 1 回、直近 30 件を保存) の場所:
+OnAir does not hold your LoTW certificate. With TQSL installed, OnAir writes the QSOs not yet sent to a file and asks TQSL to sign and upload it; TQSL uses your own certificate and station location.	OnAir は LoTW の証明書を保持しません。TQSL がインストールされていれば、OnAir は未送信の QSO をファイルに書き出し、TQSL に署名とアップロードを依頼します。TQSL はご自身の証明書と局の所在地を使います。
+TQSL program	TQSL プログラム
+Station location	局の所在地
+Sign and upload with TQSL	TQSL で署名してアップロード
+TQSL is running...	TQSL を実行中...
+Logbook uploads (off by default)	ログブックのアップロード (既定はオフ)
+Privacy: when a service is switched on, each logged QSO is sent to it over HTTPS: the other station's callsign and grid, mode, band and frequency, the reports, the UTC time, and your own callsign and grid. Nothing else, and nothing at all while a service is off. Your keys and passwords stay on this computer and go only to that service. LoTW is not supported (it needs TQSL certificates): export the ADIF log and sign it with TQSL.	プライバシー: サービスをオンにすると、記録された各 QSO が HTTPS でそのサービスに送信されます。送信内容は、相手局のコールサインとグリッド、モード、バンド、周波数、レポート、UTC 時刻、そしてご自身のコールサインとグリッドです。それ以外は送信されず、サービスがオフの間は何も送信されません。キーとパスワードはこのコンピューターに保存され、そのサービスにのみ送信されます。LoTW はサポートされていません (TQSL 証明書が必要です): ADIF ログを書き出し、TQSL で署名してください。
+Upload automatically after logging	記録後に自動アップロード
+QRZ API key	QRZ API キー
+Club Log email	Club Log のメールアドレス
+Club Log app password	Club Log のアプリパスワード
+Club Log API key	Club Log API キー
+eQSL user	eQSL ユーザー
+eQSL password	eQSL パスワード
+Upload now	今すぐアップロード
+Waiting	待機中
+Slots: blue heard, red sent, orange not sent; outlined: your next transmissions; E / O even / odd	スロット: 青は受信、赤は送信、オレンジは未送信。枠線は次の送信。E / O は偶数 / 奇数
+Sub-mode	サブモード
+not an amateur band: you are responsible for being allowed to transmit here	アマチュアバンドではありません: ここで送信が許可されているかどうかは、ご自身の責任です
+Setup	設定
+Station setup: callsign, grid, licence, band plan, power, antenna, rig and audio (F2)	局の設定: コールサイン、グリッド、免許、バンドプラン、出力、アンテナ、無線機と音声 (F2)
+Enter your callsign and a 4 or 6 character grid locator.	コールサインと 4 文字または 6 文字のグリッドロケーターを入力してください。
+No licence set: you are responsible for being allowed to transmit.	免許が設定されていません: 送信が許可されているかどうかは、ご自身の責任です。
+PTT rig	PTT 無線機
+Audio out	音声出力
+Audio level into the rig. Set it so the rig shows no ALC action and the power stays low.	無線機への音声レベル。無線機の ALC が動作せず、出力が低いままになるように設定してください。
+Split (fake it)	スプリット (擬似)
+Slot modes with a CAT rig: for each transmission the rig's dial moves in 500 Hz steps so your audio stays between 1500 and 2000 Hz (cleaner, no harmonics in the passband), and comes back after. The RF frequency is the same.	CAT 無線機のスロットモード: 送信ごとに無線機のダイヤルを 500 Hz 単位で動かし、音声が 1500 から 2000 Hz の間に収まるようにして (よりクリーンで、通過帯域に高調波が入りません)、後で元に戻します。RF 周波数は同じです。
+Stops at once: the burst is cut, PTT released, the QSO and the beacon stopped, TX disarmed (Esc)	すぐに停止: バーストを打ち切り、PTT を解除し、QSO とビーコンを停止し、TX の準備を解除します (Esc)
+Nothing is sent unless this is armed. Without a licence, outside the amateur bands or outside your country's plan OnAir warns you and still sends: you are responsible. Disarmed again when you halt or the watchdog fires.	準備されていない限り何も送信されません。免許がない場合、アマチュアバンド外、またはお住まいの国の計画外では、OnAir が警告しますが送信は行われます。責任はご自身にあります。停止した場合やウォッチドッグが作動した場合は、再び準備が解除されます。
+Hold TX frequency: calling a station does not move your TX frequency to theirs.	TX 周波数を保持: 局を呼んでも、TX 周波数は相手の周波数に移動しません。
+Auto-seq	自動シーケンス
+Answers the replies to your CQ or call by itself: report, R-report, RR73, 73.	CQ または呼び出しへの応答を自動で返します: レポート、R レポート、RR73、73。
+TX slot	TX スロット
+Even	偶数
+Odd	奇数
+1 slot in	1 スロットおき
+Duty cycle: one 2 minute slot in N. 1 sends in every slot: a long duty cycle can damage the radio.	デューティーサイクル: N スロットに 1 回、2 分のスロット。1 はすべてのスロットで送信します。長いデューティーサイクルは無線機を損傷する恐れがあります。
+Stop beacon	ビーコンを停止
+Start beacon	ビーコンを開始
+Call CQ in your TX slots (F6)	TX スロットで CQ を呼ぶ (F6)
+Answer best CQ	最適な CQ に応答
+Calls the most wanted CQ of the last slot: a new DXCC first, then new on the band, a new grid, not worked before, the strongest (F7)	直前のスロットで最も必要な CQ を呼びます: 新しい DXCC を最優先、次に新しいバンド、新しいグリッド、未交信、最も強い局の順です (F7)
+Clear DX	DX をクリア
+Ends the QSO without sending anything more (F4)	これ以上何も送信せずに QSO を終了します (F4)
+What your CQ says: CQ DX asks for distant stations only, CQ POTA for park hunters ...	CQ の内容: CQ DX は遠方の局のみ、CQ POTA は公園ハンター向け...
+Field Day: your class and ARRL / RAC section, e.g. 2B EMA	Field Day: 免許クラスと ARRL / RAC の地区 (例: 2B EMA)
+RTTY Roundup: 579 and your state / province, or a serial number from DX, e.g. 579 MA or 579 0001	RTTY Roundup: 579 と州 / 県、または DX からのシリアル番号 (例: 579 MA、579 0001)
+Rig and audio	無線機と音声
+Automation: band hopping	自動化: バンド切り替え
+Receive audio before the AGC. Keep it out of the red: about -30 to -10 dBFS is good.	AGC の前の受信音声。赤くならないようにしてください。約 -30 から -10 dBFS が適正です。
+The audio level sent to the rig while transmitting (the Level slider). The rig's own ALC and power meters are what count.	送信中に無線機へ送る音声レベル (レベルスライダー)。判断基準は無線機自体の ALC と出力メーターです。
+Logged	記録済み
+Answer this CQ	この CQ に応答
+Call this station	この局を呼ぶ
+Set my TX frequency here	自分の TX 周波数をここに設定
+QSOs with this call in the log	ログ内のこのコールとの QSO
+Worked before:	以前の交信:
+Split: they listen on	スプリット: 相手の受信周波数
+Set the rig's split	無線機のスプリットを設定
+Split off	スプリットをオフ
+Pick a station in the list, or call CQ	リストから局を選ぶか、CQ を呼ぶ
+Not armed: nothing will be sent	未準備: 何も送信されません
+free text or a macro	自由入力またはマクロ
+Send next	次を送信
+Cancel the chosen message	選択したメッセージを取り消す
+Delete this macro	このマクロを削除
+Keep as a macro	マクロとして保存
+Contest	コンテスト
+Last logged:	最後に記録:
+Open the log	ログを開く
+no text yet	テキストはまだありません
+Change dB	dB を変更
+Sudden change	急激な変化
+out of span	範囲外
+level, one value per minute (right = now)	レベル、1 分ごとの値 (右 = 現在)
+the history starts after the first minute	履歴は 1 分経過後から始まります
+sudden changes	急激な変化
+A step of more than the threshold within ten minutes on a station that is clearly present is marked. Sunrise and sunset along the path also change a signal (slowly); check a mark against the GOES X-ray flux before calling it a flare.	はっきり存在する局で、10 分以内にしきい値を超える段差があった場合に印が付きます。経路上の日の出と日の入りも信号を (ゆっくり) 変化させます。フレアと判断する前に、印を GOES の X 線フラックスと照合してください。
+noise power	雑音電力
+sidereal time	恒星時
+absorption	吸収
+quiet-day curve	静穏日の曲線
+interference rejected	除去された干渉
+Absorption, one value per minute (right = now)	吸収、1 分ごとの値 (右 = 現在)
+Noise power, one value per minute	雑音電力、1 分ごとの値
+Needs a receiver whose gain does not change (turn off automatic gain), an antenna that looks straight up, and a clean frequency near 30 MHz. A gain change looks like absorption.	利得が変わらない受信機 (自動利得をオフ) と、真上を向いたアンテナ、30 MHz 付近のクリーンな周波数が必要です。利得の変化は吸収のように見えます。
+observed	観測
+best S/N	最良 S/N
+detected	検出
+not detected: needs 7	未検出: 7 が必要
+period, DM	周期、DM
+Folded profile (one pulse period)	畳み込みプロファイル (1 パルス周期)
+S/N against dispersion measure	分散量に対する S/N
+S/N against period	周期に対する S/N
+What antenna this needs	必要なアンテナ
+A pulsar is thousands of times weaker than the noise in a single sample. It shows only after minutes to hours of folding, and only if the antenna collects enough: roughly one square metre of effective area with a low-noise amplifier at the feed (a dish of 1.5 to 2 m, or an array of several long Yagis) for the brightest northern pulsar B0329+54 at 408 MHz. A whip, a discone or a wideband dipole (0.1 m2) will not show any pulsar. The numbers come from the radiometer equation below and from simulated data; this mode has not been tested on a real pulsar.	パルサーは 1 サンプルあたりの雑音より何千倍も弱いです。数分から数時間の畳み込みの後にのみ現れ、アンテナが十分に集める場合に限ります。408 MHz の最も明るい北天のパルサー B0329+54 では、給電部に低雑音増幅器を備えた実効面積およそ 1 平方メートル (1.5 から 2 m のパラボラ、または複数の長い八木のアレイ) が必要です。ホイップ、ディスコーン、広帯域ダイポール (0.1 m2) ではパルサーは見えません。数値は下記のラジオメーター方程式とシミュレーションデータに基づきます。このモードは実際のパルサーではまだ試験されていません。
+flux (Jy)	フラックス (Jy)
+system temperature (K)	システム温度 (K)
+hours	時間
+effective area for S/N 5	S/N 5 のための実効面積
+bottom	下
+top	上
+per column, newest on the right	列ごと、最新は右側
+Published Hz	公表 Hz
+Found Hz	検出 Hz
+dB over baseline	ベースライン上の dB
+Five minute average spectrum, dB over the baseline	5 分平均スペクトラム、ベースライン上の dB
+events	イベント
+Notify on openings	開通時に通知
+A system notification when the beacon is heard in two checks in a row (opening) and when it is gone for two checks (end).	ビーコンが 2 回連続で受信されたとき (開通) と、2 回連続で聞こえなくなったとき (終了) にシステム通知を出します。
+Events per UTC hour of the day	UTC 時刻別のイベント数
+Copy events (CSV)	イベントをコピー (CSV)
+Copy trend (CSV)	傾向をコピー (CSV)
+Save CSV files	CSV ファイルを保存
+could not write to the data folder	データフォルダーに書き込めませんでした
+Event list	イベント一覧
+Set the receiver position (Tuner, Locate): the Moon is found from it.	受信機の位置 (チューナー、位置特定) を設定してください。月はそこから求められます。
+Moon azimuth	月の方位角
+Moon elevation	月の仰角
+Next moonrise (local)	次の月の出 (現地時間)
+Next moonset (local)	次の月の入り (現地時間)
+Echo Doppler at tuned frequency	同調周波数でのエコーのドップラー
+Save one PNG per UTC day	UTC 日ごとに PNG を 1 つ保存
+averaged message	平均化されたメッセージ
+automatic settings	自動設定
+off (manual)	オフ (手動)
+Automatic settings: the receiver finds the variant, the tone, the element length or the search range itself. Changing a manual value turns Auto off for this mode.	自動設定: 受信機が亜種、トーン、要素長、または検索範囲を自ら見つけます。手動の値を変更すると、このモードの自動はオフになります。
+ADVANCED	詳細
+Tone (Hz)	トーン (Hz)
+Element length (s)	要素長 (秒)
+Dash below the dot frequency	ドットの周波数より低いダッシュ
+Step threshold	ステップのしきい値
+Longitude (deg E)	経度 (東経の度)
+Event threshold	イベントのしきい値
+Periods are from memory and drift with the Earth's motion; the search covers 0.02 % around the period. Check the ATNF pulsar catalogue before a long run.	周期は記憶に基づくもので、地球の運動により変化します。検索は周期の前後 0.02 % をカバーします。長時間の運用の前に ATNF パルサーカタログを確認してください。
+Search now##psr	今すぐ検索##psr
+Detection threshold (0 = automatic)	検出しきい値 (0 = 自動)
+Schumann transients, Jove and CALLISTO bursts: dB over the background. Whistlers: path score. Moon echo and beacon openings: sigma over the noise. Lower finds weaker events and more false ones.	シューマン過渡現象、Jove と CALLISTO のバースト: 背景上の dB。ホイッスラー: 経路スコア。月エコーとビーコンの開通: 雑音上のシグマ。下げると弱いイベントが多く見つかりますが、誤検出も増えます。
+Solar flare at 17 minutes	17 分の太陽フレア
+Pulse S/N over the band	帯域全体のパルス S/N
+The lower sideband is much worse: probably a station on the channel below. The decoder relies on the cleaner side.	下側波帯の方が大幅に悪いです: 下のチャンネルの局の可能性があります。デコーダーはよりクリーンな側を使います。
+The upper sideband is much worse: probably a station on the channel above. The decoder relies on the cleaner side.	上側波帯の方が大幅に悪いです: 上のチャンネルの局の可能性があります。デコーダーはよりクリーンな側を使います。
+Traffic map	トラフィックマップ
+My ionosphere	自分の電離層
+Set your position (ADS-B antenna position) first: the paths start there.	先に位置 (ADS-B アンテナの位置) を設定してください。経路はそこから始まります。
+Decodes needed in a distance bin before a band counts as heard there (for the estimate).	バンドがその距離帯で受信されたとみなされるまでに必要なデコード数 (推定用)。
+Forget all	すべて忘れる
+Heard, per band and UTC hour (colour: best SNR)	バンドと UTC 時刻別の受信 (色: 最良 SNR)
+Reception map (paths coloured by SNR red to green, shaded: night, orange line: terminator, yellow dot: sub-solar point)	受信マップ (経路は SNR に応じて赤から緑で色分け、影: 夜、オレンジの線: 昼夜境界、黄色の点: 太陽直下点)
+MUF estimate per distance = the highest band with decodes there (an observation, not a model), and the model's MUF now	距離ごとの MUF 推定 = そこでデコードがあった最も高いバンド (観測であり、モデルではありません)、およびモデルの現在の MUF
+Predicted vs observed (green: agree, orange: heard but not predicted, blue: predicted open but not heard, grey: no data)	予測と観測 (緑: 一致、オレンジ: 受信したが予測されず、青: 予測では開通だが未受信、灰色: データなし)
+Automatic listens for FreeDV 700D, 700E and 1600 at the same time.	自動では FreeDV 700D、700E、1600 を同時に受信します。
+%s may be a busted copy: %s	%s は壊れたコピーの可能性があります: %s
+Auto##ftx	自動##ftx
+Listens with every sub-mode and period at once and shows what decodes; a wrong one fails its check. Uses more CPU than one setting.	すべてのサブモードと周期を同時に受信し、デコードされたものを表示します。誤ったものは検査に失敗します。単一の設定より多くの CPU を使います。
+manual settings (Advanced)	手動設定 (詳細)
+Auto: listening on every setting	自動: すべての設定で受信中
+Found: %g s	検出: %g s
+Found: %s, %g s	検出: %s、%g s
+Found: %s	検出: %s
+Advanced##ftxopt	詳細##ftxopt
+Changing one of these turns Auto off.	これらのいずれかを変更すると、自動はオフになります。
+The same position as in every other mode (ADS-B antenna position, Passes, Map). It is marked on the map below.	他のすべてのモード (ADS-B アンテナの位置、パス、マップ) と同じ位置です。下の地図に印が付きます。
+computer clock corrected by %+.1f s	コンピューターの時計を %+.1f 秒補正しました
+no band on this hour	この時間帯にバンドはありません
+: no dial frequency for this mode	: このモードにはダイヤル周波数がありません
+now 	現在
+Band hopping##hfhop	バンド切り替え##hfhop
+Hop bands every 2 minutes	2 分ごとにバンドを切り替え
+For one narrow radio: at the start of each 2-minute slot the dial moves to the next band switched on for this UTC hour. The radio follows when it is under OnAir's control.	狭帯域の無線機 1 台向け: 2 分ごとのスロットの開始時に、ダイヤルがこの UTC 時刻に有効な次のバンドへ移動します。無線機が OnAir の制御下にあるときは、無線機も追従します。
+Coordinated (the same band as other stations)	協調 (他局と同じバンド)
+The 20-minute cycle 160, 80, 60, 40, 30, 20, 17, 15, 12, 10 m, one band per 2-minute slot from the hour, as WSJT-X's coordinated hopping. A band you switched off gives its slot to the next one. Your own frequencies are not part of that cycle: with this on they are used only in an hour where no standard band is ticked; switch it off to hop to them in turn.	WSJT-X の協調ホッピングと同じく、20 分サイクルの 160、80、60、40、30、20、17、15、12、10 m を、時刻から 2 分スロットごとに 1 バンドずつ使います。オフにしたバンドは、そのスロットを次のバンドに譲ります。ご自身の周波数はこのサイクルに含まれません。これがオンの場合は、標準バンドがチェックされていない時間帯にのみ使われます。オフにすると、順番にそれらへ切り替わります。
+copy down	下にコピー
+Your own frequencies	自分の周波数
+The dial frequency in MHz (upper sideband), for example 14.0910 for a DXpedition. Any frequency from 100 kHz to 1.3 GHz is accepted; one outside the amateur bands or away from the usual dial only gets a warning.	MHz 単位のダイヤル周波数 (上側波帯)。例えば DXpedition 用の 14.0910。100 kHz から 1.3 GHz までのどの周波数も受け付けます。アマチュアバンド外や通常のダイヤルから離れた周波数では警告のみ表示されます。
+label (optional)	ラベル (任意)
+Hop to this frequency (when its mode is the one shown here and the hour is ticked in the table).	この周波数へ切り替えます (そのモードがここに表示されているものであり、表の時間帯にチェックが入っている場合)。
+RSID heard	RSID 受信
+Finds the tones and bandwidth, or the variant, from the signal and tries them on the decoder. Follows the signal when it changes.	信号からトーンと帯域幅、または亜種を見つけ、デコーダーで試します。信号が変わると追従します。
+Auto: starts with the receiver	自動: 受信機と同時に開始
+Found: %d tones, %d Hz	検出: %d トーン、%d Hz
+Auto: listening...	自動: 受信中...
+Advanced##kbd	詳細##kbd
+The audio frequency of the middle of the signal, 300 .. 3500 Hz from the dial. Click the signal in the spectrum or waterfall to set it: the dial stays where it is.	信号の中心の音声周波数 (ダイヤルから 300 から 3500 Hz)。スペクトラムまたはウォーターフォールの信号をクリックして設定します。ダイヤルはそのままです。
+Finds the speed, shift and polarity from the signal and follows it when it changes. Needs about 6 s of signal.	信号から速度、シフト、極性を見つけ、変化すると追従します。約 6 秒の信号が必要です。
+Found: %g baud, %g Hz shift, %s	検出: %g ボー、%g Hz シフト、%s
+reversed	反転
+normal	通常
+Auto: no RTTY found yet	自動: まだ RTTY は見つかりません
+Auto: listening for RTTY...	自動: RTTY を受信中...
+Advanced##rtty	詳細##rtty
+Reverse	反転
+The mark tone is the upper one (normal: the lower one).	マーク音は上側のトーンです (通常: 下側)。
+Weather reports (SYNOP land stations, SHIP ships) found in the text, newest first	テキスト内にある気象報告 (SYNOP 陸上局、SHIP 船舶)、新しい順
+Copy reports	報告をコピー
+SITOR-A / AMTOR (ARQ) links are monitored too: both stations, repeats dropped. Tested on simulated signals.	SITOR-A / AMTOR (ARQ) の通信も監視します: 両局を対象とし、重複は除きます。シミュレーション信号で試験済みです。
+SITOR-A	SITOR-A
+selective call	選択呼出
+Save...	保存...
+no SITOR-A link heard yet	まだ SITOR-A の通信は受信されていません
+Never	しない
+Remove after	以下の後に削除
+Take an aircraft off the map and the list this long after its last transmission. Never keeps every aircraft.	最後の送信からこの時間が経過すると、航空機を地図と一覧から除きます。「しない」は全機を保持します。
+Only aircraft with a position	位置が分かっている航空機のみ
+Nearby	近く
+Band and channels	バンドとチャンネル
+Automatic (needs a start-of-message pattern)	自動 (メッセージ開始パターンが必要)
+2400 bit/s coded, short	2400 bit/s 符号化、短
+1200 bit/s coded, short	1200 bit/s 符号化、短
+600 bit/s coded, short	600 bit/s 符号化、短
+300 bit/s coded, short	300 bit/s 符号化、短
+150 bit/s coded, short	150 bit/s 符号化、短
+75 bit/s coded, short	75 bit/s 符号化、短
+3600 bit/s uncoded	3600 bit/s 非符号化
+2400 bit/s uncoded	2400 bit/s 非符号化
+1200 bit/s uncoded	1200 bit/s 非符号化
+Baud (0 = automatic)	ボー (0 = 自動)
+Shift Hz (0 = automatic)	シフト Hz (0 = 自動)
