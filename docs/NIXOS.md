@@ -13,6 +13,16 @@ nix run github:adswill/OnAir#onair-server # the headless server (docs/headless-s
 
 This does not give your user access to the USB radio: for that use the NixOS module below, which installs the udev rules (`packaging/linux/install-udev-rules.sh` writes into `/etc` and does not suit NixOS).
 
+## Binary cache (no 50-minute build)
+
+Every published release runs the `nix` workflow, which pushes the built packages to a Cachix binary cache when the repository has one set up (variable `CACHIX_CACHE`, secret `CACHIX_AUTH_TOKEN`). With the cache added, `nix run` / `nix build` download OnAir instead of compiling it:
+
+```
+cachix use <cache name>   # or add its substituter and public key to nix.conf / nix.settings
+```
+
+The cache name and its public key are listed in the release notes once the cache exists.
+
 ## Overlay
 
 ```nix
