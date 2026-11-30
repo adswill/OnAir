@@ -21,6 +21,8 @@
 #include "../state/listen_freq.h"
 #include "view_span.h"
 #include "../general/general_panels.h"
+#include "../general/general_names.h"
+#include "dect2/channels/freq_db.h"
 #include "dect2/specan/specan_dsp.h"
 #include <ctime>
 
@@ -1882,7 +1884,14 @@ static void specLookCursor(const App& a, int plotId, ImVec2 pos, ImVec2 size) {
     const slook::Rgba& c = curLook(a).label;
     ImGui::GetWindowDrawList()->AddLine(ImVec2(x, pos.y), ImVec2(x, pos.y + size.y), ImGui::ColorConvertFloat4ToU32(ImVec4(c.r, c.g, c.b, 0.28f)), 1.f);
 }
-static void specLookTip(const App& a, double mhz, double db, bool dbm, ImVec2 pos, ImVec2 size, bool approx = false) {
+// The name of the memory or known frequency within 3 kHz of mhz, for the waterfall readout (empty when none)
+static std::string specLookName(double mhz) {
+    std::vector<gennames::NamedMhz> list;
+    for (const auto& m : memoryBank().all()) list.push_back({m.freqHz / 1e6, m.name});
+    for (const auto& e : dect2::builtinFrequencies()) list.push_back({e.hz / 1e6, e.name});
+    return gennames::nearestName(list, mhz, 0.003);
+}
+static void specLookTip(const App& a, double mhz, double db, bool dbm, ImVec2 pos, ImVec2 size, bool approx = false, const std::string& name = std::string()) {
     const slook::LookSet& L = curLook(a);
     const plt::Rect r = plt::GetPlotLimits();
     const double perPx = (r.X.Max - r.X.Min) / std::max(1.f, size.x);
@@ -1890,9 +1899,11 @@ static void specLookTip(const App& a, double mhz, double db, bool dbm, ImVec2 po
     char lb[64];
     if (std::isfinite(db)) snprintf(lb, sizeof lb, "%.*f MHz  %s%.1f %s", dec, mhz, approx ? "~" : "", db, dbm ? "dBm" : "dB");
     else snprintf(lb, sizeof lb, "%.*f MHz", dec, mhz);
+    std::string text = lb;
+    if (!name.empty()) text += "\n" + name;   // the memory or known frequency's name on its own line
     ImFont* font = L.monoLabels && a.mono ? a.mono : ImGui::GetFont();
     const float fs = ImGui::GetFontSize();
-    const ImVec2 ts = font->CalcTextSizeA(fs, FLT_MAX, 0, lb);
+    const ImVec2 ts = font->CalcTextSizeA(fs, FLT_MAX, 0, text.c_str());
     const ImVec2 m = ImGui::GetIO().MousePos;
     const float pad = 5 * gUi;
     float bx = m.x + 14 * gUi, by = m.y - ts.y - 2 * pad - 10 * gUi;
@@ -1903,7 +1914,7 @@ static void specLookTip(const App& a, double mhz, double db, bool dbm, ImVec2 po
     const ImVec2 p0(std::round(bx), std::round(by)), p1(std::round(bx + ts.x + 2 * pad), std::round(by + ts.y + 2 * pad));
     dl->AddRectFilled(p0, p1, ImGui::ColorConvertFloat4ToU32(v4(L.tipBg)), 2 * gUi);
     dl->AddRect(p0, p1, ImGui::ColorConvertFloat4ToU32(v4(L.tipBorder)), 2 * gUi);
-    dl->AddText(font, fs, ImVec2(p0.x + pad, p0.y + pad), ImGui::ColorConvertFloat4ToU32(v4(L.tipText)), lb);
+    dl->AddText(font, fs, ImVec2(p0.x + pad, p0.y + pad), ImGui::ColorConvertFloat4ToU32(v4(L.tipText)), text.c_str());
 }
 
 // ---- View > Controls: the wheel and the extra key actions over the spectrum and waterfall (ui/input_map.h) ----
@@ -2488,7 +2499,7 @@ static void waterfallPlot(App& a, ImVec2 size, int extraFlags, bool movingView) 
                     const uint8_t l = a.wf.lv[(size_t)((a.wf.writeRow + ago) % H) * a.wf.cols + col];
                     db = a.wf.minDb + l / 255.0 * (a.wf.maxDb - a.wf.minDb) + (a.specDbm ? dbmOffset(a) : 0.f);
                 }
-                specLookTip(a, mp.x, db, a.specDbm, plotMin, plotSize, true);
+                specLookTip(a, mp.x, db, a.specDbm, plotMin, plotSize, true, specLookName(mp.x));
             }
         }
         wfScaleBar(a, plotMin, plotSize);
