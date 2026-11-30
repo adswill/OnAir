@@ -42,7 +42,7 @@ struct AdsbOptions {
     bool fixUnknown = false;     // also accept a repaired DF11 / 17 / 18 from an address that has not been heard cleanly
     double expirySec = 60;       // an aircraft that is silent for this long leaves the table
     double dropSec = 0;          // when set: this is the time to leave the table (the display option; expirySec still limits how long a fix is trusted)
-    bool learnModeS = true;      // accept aircraft that only answer radar (address / parity replies) once the same address was recovered 3 times with consistent altitude or squawk
+    bool learnModeS = false;     // show radar-only (Mode S) aircraft: an address / parity reply counts only with 3 replies in 10 s that carry data and agree
 };
 
 // One aircraft update that comes decoded (an SBS / BaseStation line from another receiver)
@@ -88,7 +88,6 @@ public:
     bool knownAddress(uint32_t icao, double now) const;
     void snapshot(AdsbTelemetry& t, double now) const;   // aircraft, frames, statistics (not seq, state or the noise figures)
     size_t aircraftCount() const { return rec_.size(); }
-    size_t modeSCandidates() const { return cand_.size(); }   // addresses recovered from replies that are not accepted yet
     bool refValid() const { return refValid_; }
 
     // statistics
@@ -124,9 +123,10 @@ private:
     void noteStats(const Rec& r);
     bool tryCorrect(AdsbRaw& raw, int len, uint32_t rem, double now);
     bool plausibleReply(const AdsbRaw& raw, int df, int len, uint32_t icao) const;
-    // Mode S only aircraft: an address / parity reply from an address not in the table is a candidate; 3 consistent replies within 30 s accept it
-    struct CandHit { double t; int alt; int squawk; float level; };   // alt kNoAltitude / squawk -1 when the reply has none
-    struct Cand { std::vector<CandHit> hits; };
+    // Mode S only aircraft: an address / parity reply from an address not in the table is a candidate. 3 replies within 10 s that carry an altitude
+    // (DF4 / DF20, within 100 ft) or a squawk (DF5 / DF21, the same) accept it; replies without such data never count.
+    struct CandHit { double t; int alt; int squawk; };   // alt kNoAltitude / squawk -1 when the reply does not carry it
+    struct Cand { std::vector<CandHit> alt, sq; double last = -1e9; };
     bool learnModeS(const AdsbRaw& raw, int df, int len, uint32_t icao, double now);
     std::unordered_map<uint32_t, Cand> cand_;
 

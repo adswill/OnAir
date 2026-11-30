@@ -218,33 +218,36 @@ bool AdsbTracker::plausibleReply(const AdsbRaw& raw, int df, int len, uint32_t i
     return true;
 }
 
-// Candidate learner. The address of an address / parity reply is whatever the remainder says, so noise gives random addresses that never come
-// back; a real aircraft answers radar every few seconds with an altitude that moves slowly and a squawk that does not change.
+// Candidate learner for radar-only aircraft. The address of an address / parity reply is whatever the parity leaves, so noise gives random
+// addresses that never come back. A reply counts only when it carries data: an altitude (DF4 / DF20) or a squawk (DF5 / DF21). Three such
+// replies within 10 s that agree (altitudes within 100 ft, or the same squawk) accept the address; a disagreeing reply starts that run again.
 bool AdsbTracker::learnModeS(const AdsbRaw& raw, int df, int len, uint32_t icao, double now) {
     if (icao < 0x000100 || icao == 0xFFFFFF) return false;                        // all zeros, the lowest block and all ones are not aircraft addresses
-    if (df == 16 || len < 56) return false;                                      // DF16 is what a damaged DF17 most often turns into
-    if ((df == 4 || df == 5 || df == 20 || df == 21) && (bitsAt(raw, 6, 3) > 5 || bitsAt(raw, 9, 5) != 0)) return false;   // flight status 6 / 7 and a downlink request are not in a plain reply
+    if ((df != 4 && df != 5 && df != 20 && df != 21) || len < 56) return false;
+    if (bitsAt(raw, 6, 3) > 5 || bitsAt(raw, 9, 5) != 0) return false;          // flight status 6 / 7 and a downlink request are not in a plain reply
     for (int pos = 0; pos < len; pos++) if (singleBitSyndrome(len, pos) == icao) return false;   // the remainder of a good message with one bad bit: damage, not an address
     int alt = adsb::kNoAltitude, sq = -1;
-    if (df == 0 || df == 4 || df == 16 || df == 20) { if (!decodeAc13(bitsAt(raw, 20, 13), alt) || alt < -1200) return false; }
+    if (df == 4 || df == 20) { if (!decodeAc13(bitsAt(raw, 20, 13), alt) || alt < -1200) return false; }
     else sq = decodeId13(bitsAt(raw, 20, 13));
-    if (cand_.size() >= 256 && cand_.find(icao) == cand_.end()) {      // bounded: drop the candidate whose last reply is oldest
+    if (alt == adsb::kNoAltitude && sq < 0) return false;                         // no data: never counts
+    if (cand_.size() >= 256 && cand_.find(icao) == cand_.end()) {                // bounded: drop the candidate whose last reply is oldest
         auto old = cand_.begin();
-        for (auto it = cand_.begin(); it != cand_.end(); ++it) if (it->second.hits.back().t < old->second.hits.back().t) old = it;
+        for (auto it = cand_.begin(); it != cand_.end(); ++it) if (it->second.last < old->second.last) old = it;
         cand_.erase(old);
     }
-    auto& h = cand_[icao].hits;
-    while (!h.empty() && now - h.front().t > 30.0) h.erase(h.begin());
-    if (!h.empty() && now - h.back().t < 1.0) return false;               // radar replies come seconds apart; a burst of near copies is one event (or damage), not three
-    for (const CandHit& p : h) {                                          // inconsistent with an earlier reply: start again from this one
-        const double dt = std::max(0.0, now - p.t);
-        bool bad = std::fabs(raw.levelDbfs - p.level) > kReplyLevelDb;
-        if (alt != adsb::kNoAltitude && p.alt != adsb::kNoAltitude && std::abs(alt - p.alt) > 400 + 100.0 * dt) bad = true;   // 6000 ft/min plus slack
-        if (sq >= 0 && p.squawk >= 0 && sq != p.squawk) bad = true;
-        if (bad) { h.clear(); break; }
+    Cand& c = cand_[icao];
+    auto prune = [now](std::vector<CandHit>& v) { while (!v.empty() && now - v.front().t > 10.0) v.erase(v.begin()); };
+    prune(c.alt); prune(c.sq);
+    if (now - c.last < 1.0) return false;                                         // radar replies come seconds apart; a burst of near copies is one event (or damage)
+    c.last = now;
+    if (alt != adsb::kNoAltitude) {
+        for (const CandHit& p : c.alt) if (std::abs(alt - p.alt) > 100) { c.alt.clear(); break; }
+        c.alt.push_back({now, alt, -1});
+    } else {
+        for (const CandHit& p : c.sq) if (p.squawk != sq) { c.sq.clear(); break; }
+        c.sq.push_back({now, adsb::kNoAltitude, sq});
     }
-    h.push_back({now, alt, sq, raw.levelDbfs});
-    if (h.size() < 3) return false;
+    if (c.alt.size() < 3 && c.sq.size() < 3) return false;
     cand_.erase(icao);
     return true;
 }
@@ -671,8 +674,8 @@ void AdsbTracker::applyMsg(Rec& r, const AdsbFrame& f) {
 
 void AdsbTracker::tick(double now) {
     now_ = std::max(now_, now);
-    for (auto it = cand_.begin(); it != cand_.end();) {   // candidates age out after 30 s
-        if (it->second.hits.empty() || now - it->second.hits.back().t > 30.0) it = cand_.erase(it);
+    for (auto it = cand_.begin(); it != cand_.end();) {   // candidates age out after 10 s
+        if (now - it->second.last > 10.0) it = cand_.erase(it);
         else ++it;
     }
     while (now >= stats_.nextSample && stats_.rateSeries.size() < 2000) {   // a point every 10 s: message rate and aircraft in the table

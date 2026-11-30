@@ -176,11 +176,12 @@ static bool set_11(Engine& e, const std::string& n, double v) {
     if (n == "setChannelFilterHz") { call(r, &Rx<decltype(r)>::setChannelFilterHz, v); return true; }
     return false;
 }
-static const char kOpt_12[] = R"JSON([{"n":"setCorrection","k":"int","l":"Correction","h":"error correction of DF11 / 17 / 18: 0 off, 1 one bit, 2 up to three bits among the least certain ones (the app default), 3 up to five for known aircraft whose altitude fits","t":"s"},{"n":"setDropSec","k":"num","l":"Drop Sec","h":"the display option: how long a silent aircraft stays in the table and on the map (0: the expiry above; a huge value: never)","u":"s","t":"s"},{"n":"setExpiry","k":"num","l":"Expiry","h":"an aircraft that has been silent this long leaves the table (default 60)","t":"s"},{"n":"setCoherent","k":"bool","l":"Coherent","t":"s"},{"n":"setOverlap","k":"bool","l":"Overlap","h":"test knob: overlapping-reply recovery (AdsbDemod::setOverlap), on by default","t":"a"},{"n":"setEffort","k":"int","l":"Effort","t":"a"}])JSON";
+static const char kOpt_12[] = R"JSON([{"n":"setCorrection","k":"int","l":"Correction","h":"error correction of DF11 / 17 / 18: 0 off, 1 one bit, 2 up to three bits among the least certain ones (the app default), 3 up to five for known aircraft whose altitude fits","t":"s"},{"n":"setDropSec","k":"num","l":"Drop Sec","h":"the display option: how long a silent aircraft stays in the table and on the map (0: the expiry above; a huge value: never)","u":"s","t":"s"},{"n":"setLearnModeS","k":"bool","l":"Learn Mode S","h":"Show radar-only (Mode S) aircraft","t":"s"},{"n":"setExpiry","k":"num","l":"Expiry","h":"an aircraft that has been silent this long leaves the table (default 60)","t":"s"},{"n":"setCoherent","k":"bool","l":"Coherent","t":"a"},{"n":"setOverlap","k":"bool","l":"Overlap","h":"test knob: overlapping-reply recovery (AdsbDemod::setOverlap), on by default","t":"a"},{"n":"setEffort","k":"int","l":"Effort","t":"a"}])JSON";
 static bool set_12(Engine& e, const std::string& n, double v) {
     auto& r = e.adsb();
     if (n == "setCorrection") { call(r, &Rx<decltype(r)>::setCorrection, v); return true; }
     if (n == "setDropSec") { call(r, &Rx<decltype(r)>::setDropSec, v); return true; }
+    if (n == "setLearnModeS") { call(r, &Rx<decltype(r)>::setLearnModeS, v); return true; }
     if (n == "setExpiry") { call(r, &Rx<decltype(r)>::setExpiry, v); return true; }
     if (n == "setCoherent") { call(r, &Rx<decltype(r)>::setCoherent, v); return true; }
     if (n == "setOverlap") { call(r, &Rx<decltype(r)>::setOverlap, v); return true; }
