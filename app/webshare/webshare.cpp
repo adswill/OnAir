@@ -1114,7 +1114,6 @@ void tabAccess(App& a, const Plan& plan, bool running) {
     textField(tr("Contact (optional, shown publicly)"), "##wsContact", S.contact, 80, 260);
     if (ImGui::Checkbox(tr("Let the directory check once an hour that my server answers"), &S.reach)) markDirty();
     if (ImGui::Checkbox(tr("Share automatically when OnAir starts"), &S.autostart)) markDirty();
-    if (S.autostart) { ImGui::SameLine(); if (ImGui::Checkbox(tr("and list it again without asking"), &S.autoList)) markDirty(); }
 
     ImGui::Spacing();
     testBlock(S, plan, url, !url.empty() && g.phase == Phase::Sharing);
@@ -1134,18 +1133,18 @@ void listingControls(ShareSettings& S, const Plan& plan, const std::string& url,
     const bool previewing = g.previewRunning > 0;
     if (!sharing || !valid || previewing) ImGui::BeginDisabled();
     if (s2.s == Step2::Off || s2.s == Step2::PreviewFailed || s2.s == Step2::ListFailed || stale) {
-        if (ImGui::Button(stale ? tr("Preview the new listing") : tr("List on web.on-air.dev ..."))) {
-            if (S.loc.empty()) { double lat = 0, lon = 0; receiverLocation(lat, lon); S.loc = locationText(lat, lon, S.locDecimals); markDirty(); }
-            { std::lock_guard<std::mutex> l(g.m); g.s2 = Step2State{}; g.s2.s = Step2::Previewing; }
+        if (ImGui::Button(stale ? tr("Update the listing") : tr("List on web.on-air.dev"))) {
+            S.listPublic = true; markDirty();
+            { std::lock_guard<std::mutex> l(g.m); g.s2 = Step2State{}; g.s2.s = Step2::Previewing; g.autoListPending = true; }
             const ShareSettings Sc = S;
             if (!g.demo) spawnJob([Sc, plan, url] { previewWorker(Sc, plan, url); });
         }
     }
     if (!sharing || !valid || previewing) ImGui::EndDisabled();
     if (previewing || s2.s == Step2::Previewing) { ImGui::SameLine(); ImGui::TextDisabled("%s", tr("Making the preview ...")); }
-    if (stale) wrapped(warnCol(), tr("You changed something that is part of the listing. Preview it again before it is sent."));
+    if (stale) wrapped(warnCol(), tr("You changed something that is part of the listing. Press Update the listing."));
 
-    if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) ImGui::SetTooltip("%s", tr("Adds this radio to the public list at web.on-air.dev. You see exactly what will be sent first, and nothing is sent until you confirm."));
+    if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) ImGui::SetTooltip("%s", tr("Adds this radio to the public list at web.on-air.dev. Never sent: listener addresses or what anyone listens to."));
     if (s2.s == Step2::PreviewFailed) problemBlock(s2.problem, tr("The preview failed."));
     if (s2.s == Step2::PreviewReady && !stale) {
         ImGui::TextWrapped("%s", tr("This is exactly what will be sent to the public directory every 5 minutes. Never sent: listener addresses or what anyone listens to."));
@@ -1237,9 +1236,15 @@ void statusBlock(App& a, const std::vector<RigCaps>& rigs, const RigCaps& rig, c
         const bool noRadio = rigs.empty() && !g.demo;
         if (noRadio) wrapped(warnCol(), tr("No radio found. Plug in a radio and press Refresh under Advanced > Radio and range, or pick the test signal."));
         if (!valid || noRadio) ImGui::BeginDisabled();
-        if (ImGui::Button(tr("Share this radio"), ImVec2(220 * gUi, 34 * gUi))) startSharing(a, S, rig, plan);
+        if (ImGui::Button(tr("Share this radio"), ImVec2(220 * gUi, 34 * gUi))) { g.autoListStart = listsOnShare(S); startSharing(a, S, rig, plan); }
         if (!valid || noRadio) ImGui::EndDisabled();
         if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) ImGui::SetTooltip("%s", valid ? tr("Starts a web page for your radio and gives it a public link. No router settings and no files to edit. Everything you can change is under Advanced.") : why.c_str());
+        if (S.link != "lan") {
+            ImGui::SameLine();
+            if (ImGui::Checkbox(tr("List on web.on-air.dev"), &S.listPublic)) markDirty();
+            ImGui::SameLine(); ImGui::TextDisabled("(?)");
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Shows the name, frequency range and listener count in the public list. No location unless you add one under Advanced. Untick for a private link only."));
+        }
         return;
     }
     if (ph == Phase::Downloading || ph == Phase::Starting || ph == Phase::Stopping) {
@@ -1384,6 +1389,7 @@ void tickState(const std::vector<RigCaps>& rigs, const RigCaps& rig, const Plan&
                 g.url = rv.url;
                 g.relayFallback = false;
                 g.applyNote = tr("The link now goes through the OnAir relay. The earlier Cloudflare address no longer works.");
+                if (listsOnShare(g.S)) g.autoListStart = true;   // the listing follows: the relay address stays the same on every share
                 g.publicState = -1;
                 const long tp = g.tunnelPid.exchange(0);
                 if (tp > 0) plat::stopChild(tp);
@@ -1510,7 +1516,7 @@ void drawPopups(App& a) {
     if (g.S.autostart && !g.autostartTried && !g.demo && !rigs.empty()) {
         g.autostartTried = true;
         std::string why;
-        if (settingsValid(g.S, why) && g.phase == Phase::Idle && std::any_of(rigs.begin(), rigs.end(), [&](const RigCaps& r) { return r.name == g.S.rig; })) { g.autoListStart = g.S.autoList && g.S.listPublic; startSharing(a, g.S, rig, plan); }
+        if (settingsValid(g.S, why) && g.phase == Phase::Idle && std::any_of(rigs.begin(), rigs.end(), [&](const RigCaps& r) { return r.name == g.S.rig; })) { g.autoListStart = listsOnShare(g.S); startSharing(a, g.S, rig, plan); }
     }
     tickState(rigs, rig, plan);
     if (!g.open) return;
