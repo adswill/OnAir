@@ -5444,3 +5444,502 @@ complete	kész
 Could not write	Nem sikerült írni
 The file is no longer held by the receiver	A fájlt a vevő már nem tartja
 no file yet	még nincs fájl
+Files	Fájlok
+Announcement channel	Bejelentési csatorna
+no session yet	még nincs munkamenet
+Some sessions use ROUTE. OnAir lists them but does not receive them yet.	Néhány munkamenet ROUTE-ot használ. Az OnAir kilistázza őket, de még nem veszi őket.
+DVB-NIP: internet data sent over a DVB-S2 satellite carrier. Set the carrier in the tuning bar.	DVB-NIP: internetes adat DVB-S2 műholdas vivőn küldve. A vivőt a hangolósávban állítsa be.
+no services yet	még nincs szolgáltatás
+symbol rate	szimbólumsebesség
+GSE frames	GSE-keretek
+IP packets	IP-csomagok
+UDP datagrams	UDP-datagramok
+Announcement	Bejelentés
+Auto measures the width of the carrier in the spectrum. Set it by hand for weak or narrow carriers.	Az automatikus a spektrumból méri a vivő szélességét. Gyenge vagy keskeny vivőknél állítsa kézzel.
+Feed hunter: try every narrow carrier	Adatfolyam-vadász: minden keskeny vivő kipróbálása
+Contribution feeds: carriers up to 12 Msym/s, tried one by one for 20 seconds. Carriers that appear after the first 30 seconds are marked new. A carrier that never locks may be another standard or not TV at all.	Kontribúciós adatfolyamok: legfeljebb 12 Msym/s-os vivők, egyenként 20 másodpercig próbálva. Az első 30 másodperc után megjelenő vivők újként vannak jelölve. Az a vivő, amely soha nem záródik be, lehet másik szabvány, vagy egyáltalán nem TV.
+No narrow carrier found yet.	Még nincs keskeny vivő.
+trying	próbálkozás
+Try the rest again	A többi újrapróbálása
+ISS HamTV preset	ISS HamTV előbeállítás
+ISS HamTV: 2395 MHz, DVB-S, 2.0 Msym/s, FEC 1/2. Needs an S-band antenna and pass tracking; check ARISS for whether it is on.	ISS HamTV: 2395 MHz, DVB-S, 2,0 Msym/s, FEC 1/2. S-sávú antennát és átvonulás-követést igényel; az ARISS oldalán ellenőrizze, hogy be van-e kapcsolva.
+TPS decoded	TPS dekódolva
+OFDM found	OFDM megtalálva
+Searching	Keresés
+Codewords ok/bad	Kódszavak jó/rossz
+SNR from the continual pilots (dB)	SNR a folyamatos pilotokból (dB)
+Start the receiver with DVB-SH selected.	Indítsa a vevőt a DVB-SH kiválasztásával.
+channel width	csatornaszélesség
+waveform	hullámforma
+TDM (SH-B)	TDM (SH-B)
+TDM	TDM
+code rate	kódolási arány
+time interleaver	időfelcserélő
+low latency	kis késleltetés
+signalled; the low latency bursts (annex B) are not separated	jelezve; a kis késleltetésű burst-ök (B melléklet) nincsenek szétválasztva
+OFDM	OFDM
+cell id	cellaazonosító
+TPS frames	TPS-keretek
+codewords	kódszavak
+input rate	bemeneti sebesség
+too low for DVB-SH	túl alacsony a DVB-SH-hoz
+Automatic tries 5, 8, 7, 6 and 1.7 MHz until OFDM symbols are found.	Az automatikus 5, 8, 7, 6 és 1,7 MHz-et próbál, amíg OFDM-szimbólumok nem találhatók.
+OFDM and TDM	OFDM és TDM
+OFDM (SH-A)	OFDM (SH-A)
+Automatic tries each channel width as OFDM and then as TDM (the satellite form, whose symbol rate is found from the table of the standard).	Az automatikus minden csatornaszélességet OFDM-ként, majd TDM-ként próbál ki (a műholdas forma, amelynek szimbólumsebességét a szabvány táblázatából találja meg).
+TDM scrambling code	TDM-keverőkód
+The physical layer scrambling sequence number n of the TDM waveform; 0 is the default of a single-beam system.	A TDM-hullámforma fizikai rétegének keverősorozat-száma (n); a 0 az egysugaras rendszer alapértéke.
+Low-priority stream	Alacsony prioritású adatfolyam
+Hierarchical 16-QAM carries two streams: the robust high-priority one (default) and the low-priority one.	A hierarchikus 16-QAM két adatfolyamot visz: a robusztus, magas prioritású (alapértelmezett) és az alacsony prioritásút.
+This satellite is below your horizon.	Ez a műhold a látóhatár alatt van.
+Point the antenna %s (%.0f deg), %.1f deg up.	Irányítsa az antennát: %s (%.0f fok), %.1f fokkal felfelé.
+Chosen from your position as the highest satellite.	A helyzetéből a legmagasabban álló műhold alapján választva.
+Undo##easesat	Visszavonás##easesat
+Auto band	Automatikus sáv
+Listens 30 s on each band used in your region, settles where devices are heard and keeps sampling the others. One radio can still miss a device that sends rarely. Tuning by hand turns it off.	30 másodpercig hallgat minden olyan sávon, amelyet a régiójában használnak, megáll ott, ahol eszközöket hall, a többit pedig tovább mintavételezi. Egy rádió így is kihagyhat olyan eszközt, amely ritkán ad. Kézi hangolásnál ez kikapcsol.
+Starts when the receiver runs.	A vevő indulásakor indul.
+Auto band off: you tuned by hand.	Automatikus sáv ki: kézzel hangolt.
+On %.2f MHz, where decodes arrive.	%.2f MHz-en, ahol a dekódolt adatok érkeznek.
+Looking for devices, now on %.2f MHz.	Eszközök keresése, most %.2f MHz-en.
+%d repeaters from Open Repeater, downloaded %s	%d ismétlő az Open Repeatertől, letöltve: %s
+%d repeaters, %d rows skipped	%d ismétlő, %d sor kihagyva
+Repeaters near me	Közeli ismétlők
+Lists the repeaters closest to your position from a list you import. Clicking one tunes to it.	Az importált listából kilistázza a helyzetéhez legközelebbi ismétlőket. Egyre kattintva arra hangol.
+Import list...	Lista importálása...
+Download from Open Repeater	Letöltés az Open Repeaterről
+Downloads the repeaters within 300 km of your position from openrepeater.org (CC0 data) with your own API key (free account, 30 requests a day), and keeps a copy on this computer. Needs your position (View > Map) and the key below.	A helyzetétől 300 km-en belüli ismétlőket letölti az openrepeater.org oldalról (CC0 adat) a saját API-kulcsával (ingyenes fiók, napi 30 kérés), és másolatot tart erről a számítógépről. Szüksége van a helyzetére (Nézet > Térkép) és az alábbi kulcsra.
+Open Repeater API key	Open Repeater API-kulcs
+Repeater data: Open Repeater (openrepeater.org), CC0. Your key and the list stay on this computer; nothing is bundled.	Ismétlőadatok: Open Repeater (openrepeater.org), CC0. A kulcsa és a lista ezen a számítógépen marad; nincs mellékelve semmi.
+OnAir ships no repeater list. Download one from Open Repeater with your own free API key, or export a CSV from a repeater directory you use (columns for the output frequency and the position) and import it here. It stays on this computer.	Az OnAir nem tartalmaz ismétlőlistát. Töltsön le egyet az Open Repeatertől a saját ingyenes API-kulcsával, vagy exportáljon CSV-t egy használt ismétlőkönyvtárból (a kimeneti frekvencia és a helyzet oszlopaival), és importálja ide. Ez a számítógépen marad.
+Set your position (View > Map) to see the ones near you.	Állítsa be a helyzetét (Nézet > Térkép), hogy lássa a közelieket.
+None within 300 km in this list.	Ebben a listában nincs 300 km-en belül.
+Call	Hívójel
+Transponders this network announces	A hálózat által hirdetett transzponderek
+Pol	Pol
+Mod	Mod
+this one	ez
+Align	Beállítás
+A large level bar with peak hold, for pointing a dish.	Nagy szintsáv csúcstartással, antenna irányításhoz.
+Align the dish	Antenna beállítása
+no signal yet	még nincs jel
+Peak %.1f dB	Csúcs %.1f dB
+Sound tone	Hangjelzés
+Rises with the level, so you can aim without looking at the screen. Off until ticked.	A szinttel együtt emelkedik, így a képernyőre nézés nélkül is tud irányítani. Pipáig ki van kapcsolva.
+Move the dish in small steps and let the bar settle after each one.	Kis lépésekben mozgassa az antennát, és minden lépés után várja meg, amíg a sáv megáll.
+The voice codec for this mode is not installed. Calls and data still decode, the sound stays off.	Ehhez a módhoz nincs telepítve a hangkodek. A hívások és az adatok továbbra is dekódolódnak, a hang viszont kikapcsolva marad.
+Hide##codecnote	Elrejtés##codecnote
+Needs a user test	Felhasználói tesztet igényel
+Written from the public Eurobalise specification (UNISIG SUBSET-036) only; no real recording was available. EBICab 700 and 900 telegram formats are not public and are not decoded: such bursts are listed with their length.	Kizárólag a nyilvános Eurobalise-specifikáció (UNISIG SUBSET-036) alapján készült; valódi felvétel nem állt rendelkezésre. Az EBICab 700 és 900 távirat-formátumai nem nyilvánosak, ezért nem dekódolhatók: az ilyen burst-öket a hosszukkal együtt listázza.
+Radio: HackRF or another receiver that reaches 4.2 MHz at 4 Msps or more, antenna: a small loop near the track-side antenna.	Rádió: HackRF vagy más vevő, amely 4 Msps-nél legalább 4,2 MHz-et elér; antenna: kis hurok a pálya melletti antenna közelében.
+The up-link is a magnetic field around 4.234 MHz (FSK 3.951 / 4.516 MHz, 564.48 kbit/s). It exists only while a train's 27.095 MHz tele-powering field is over the balise. The radio is tuned 1 MHz higher so the signal stays clear of the DC spike.	A felmenő összeköttetés 4,234 MHz körüli mágneses tér (FSK 3,951 / 4,516 MHz, 564,48 kbit/s). Csak akkor létezik, amikor a vonat 27,095 MHz-es távtáplálási tere a balízis felett van. A rádió 1 MHz-cel magasabbra van hangolva, hogy a jel tiszta maradjon az egyenáramú csúcstól.
+Copies	Másolatok
+no telegrams yet	még nincs távirat
+Balise in group	Balízis a csoportban
+Group size	Csoportméret
+no balises yet	még nincs balízis
+First bits (hex) and hint	Első bitek (hex) és tipp
+no other bursts	nincs más burst
+Balise	Balízis
+telegrams	távirat
+without a telegram	távirat nélkül
+data rate	adatsebesség
+Telegram	Távirat
+The speakers could not be opened.	A hangszórókat nem lehetett megnyitni.
+The radio's sound output could not be opened.	A rádió hangkimenetét nem lehetett megnyitni.
+Transmit time-out: the radio waits until the EchoLink station stops.	Adásidőkorlát: a rádió addig vár, amíg az EchoLink-állomás abbahagyja.
+password	jelszó
+saved (type to change)	mentve (módosításhoz írja be)
+A callsign validated by EchoLink (echolink.org) is needed. The password is kept in the settings and never shown or logged.	Szükség van az EchoLink (echolink.org) által érvényesített hívójelre. A jelszó a beállításokban marad, soha nem jelenik meg és nem kerül naplóba.
+Repeaters	Ismétlők
+Conferences	Konferenciák
+Search callsign, place or node	Hívójel, hely vagy csomópont keresése
+Refresh list	Lista frissítése
+Description	Leírás
+Node	Csomópont
+Add to the conference	Hozzáadás a konferenciához
+Connect to	Csatlakozás ehhez
+That station is not in the list any more: refresh it.	Ez az állomás már nincs a listában: frissítse.
+Disconnect everyone	Mindenki leválasztása
+Disconnect	Leválasztás
+Hosting a conference: %s connected	Konferencia házigazdája: %s csatlakozott
+Packets in / lost	Csomagok be / elveszett
+calling	hívás
+RECEIVING	VEVÉS
+quiet	csend
+not transmitting	nem ad
+Hold to talk	Nyomva tartva beszél
+Talk (latched)	Beszéd (rögzített)
+VOX	VOX
+Station info	Állomásinformáció
+Type a message and press Enter	Írjon üzenetet, és nyomjon Entert
+Packets in %llu, out %llu, lost %llu	Csomag be %llu, ki %llu, elveszett %llu
+Directory servers	Könyvtárszerverek
+UDP port (audio; control is the next one)	UDP-port (hang; a vezérlés a következő)
+Accept calls from other stations	Hívások fogadása más állomásoktól
+Host a conference (everyone who connects hears everyone)	Konferencia indítása (aki csatlakozik, mindenki hallja egymást)
+Stations at most	Legfeljebb állomás
+Use the conference's own callsign (*NAME*), registered for it at echolink.org.	A konferencia saját hívójelének (*NÉV*) használata, amelyet az echolink.org oldalon regisztráltak hozzá.
+Proxy (relay)	Proxy (átjátszó)
+For a computer whose UDP ports cannot be reached: everything goes through one TCP connection to an EchoLink proxy.	Olyan számítógéphez, amelynek UDP-portjai nem érhetők el: minden egyetlen TCP-kapcsolaton keresztül megy egy EchoLink-proxyhoz.
+Proxy host	Proxy-gazdagép
+empty = no proxy	üresen = nincs proxy
+Proxy port	Proxy-port
+empty = public proxy	üresen = nyilvános proxy
+Proxy password	Proxy-jelszó
+Takes effect at the next log-in (Log out, then Log in).	A következő bejelentkezéskor lép életbe (jelentkezzen ki, majd be).
+VOX threshold (dBFS)	VOX-küszöb (dBFS)
+VOX hold (ms)	VOX-tartás (ms)
+Find sound devices	Hangeszközök keresése
+Speakers	Hangszórók
+IP address	IP-cím
+Connect to this address	Csatlakozás ehhez a címhez
+Not an IPv4 address, or already connected.	Nem IPv4-cím, vagy már csatlakozva van.
+Link to RF channel	Összekötés RF-csatornával
+(off by default)	(alapértelmezésben ki)
+Linking EchoLink to a radio	Az EchoLink összekötése rádióval
+I understand, turn the link on	Értem, bekapcsolom az összekötést
+Radio audio in (its speaker)	Rádió hangbemenet (a hangszórója)
+Radio audio out (its microphone)	Rádió hangkimenet (a mikrofonja)
+Squelch (dBFS)	Zajzár (dBFS)
+The radio's own VOX	A rádió saját VOX-a
+Hamlib (CAT, RTS or DTR)	Hamlib (CAT, RTS vagy DTR)
+Keying	Kulcsolás
+Hamlib model	Hamlib-modell
+Port or host:port	Port vagy gazdagép:port
+CAT command	CAT-parancs
+RTS line	RTS-vonal
+DTR line	DTR-vonal
+PTT by	PTT-vezérlés
+Tail (ms)	Utóhang (ms)
+Transmit time-out (s, 0 = none)	Adásidőkorlát (s, 0 = nincs)
+EchoLink	EchoLink
+Log in and list stations	Bejelentkezés és állomáslista
+Log out	Kijelentkezés
+working...	dolgozom...
+Account	Fiók
+Connection	Kapcsolat
+RF link	RF-összeköttetés
+Proxy:	Proxy:
+UDP ports 5198 and 5199 must reach this computer (forward them on the router) for stations to hear you, or use a proxy (Advanced).	Ahhoz, hogy az állomások halljanak, az 5198-as és 5199-es UDP-portnak el kell érnie ezt a számítógépet (továbbítsa őket az útválasztón), vagy használjon proxyt (Haladó).
+connecting...	csatlakozás...
+Payload (hex)	Hasznos adat (hex)
+Observation only: this radio never transmits WiFi, never deauthenticates and never captures passwords.	Csak megfigyelés: ez a rádió soha nem ad WiFi-jelet, nem szünteti meg a hitelesítést, és soha nem rögzít jelszavakat.
+networks	hálózatok
+clients	kliensek
+Clients	Kliensek
+Asked for	Kért
+no networks yet	még nincs hálózat
+Show the strongest five	A legerősebb öt megjelenítése
+Networks per channel (bar) and the strongest signal seen on it (dBm). Few networks on a channel = a good one to use; channels 1, 6 and 11 do not overlap.	Hálózatok csatornánként (sáv), és a rajtuk látott legerősebb jel (dBm). Kevés hálózat egy csatornán = jó választás; az 1., 6. és 11. csatorna nem fedi egymást.
+Data (hex)	Adat (hex)
+Frame (hex)	Keret (hex)
+Every parameter of the selected radio. Changes apply with Listen (or Apply while listening).	A kiválasztott rádió minden paramétere. A módosítások a Hallgatással lépnek életbe (vagy hallgatás közben az Alkalmazással).
+Baud (serial)	Baud (soros)
+Channel (0-125)	Csatorna (0-125)
+Data rate	Adatsebesség
+Address width (3-5)	Címszélesség (3-5)
+Address (hex, first byte first)	Cím (hex, első bájt elöl)
+Auto acknowledge	Automatikus nyugtázás
+Retry delay (x250 us, 0-15)	Újrapróbálkozási késleltetés (x250 µs, 0-15)
+Retries (0-15)	Újrapróbálkozások (0-15)
+Payload length (0 = dynamic, 1-32)	Hasznos adat hossza (0 = dinamikus, 1-32)
+Power	Teljesítmény
+Promiscuous (find unknown addresses)	Mindenevő mód (ismeretlen címek keresése)
+The chip is set to a 2-byte address with no CRC and the raw bytes are searched for frames by OnAir. Sees much less than the SDR mode: only frames the chip's matcher lets through.	A chip 2 bájtos címre van állítva CRC nélkül, az OnAir a nyers bájtokban keres kereteket. Sokkal kevesebbet lát, mint az SDR-mód: csak azokat a kereteket, amelyeket a chip illesztője átenged.
+Channel (0 = hop)	Csatorna (0 = ugrálás)
+Hop time (ms)	Ugrási idő (ms)
+Channels (bit mask 37/38/39)	Csatornák (bitmaszk 37/38/39)
+Active scan	Aktív keresés
+Power (0-7)	Teljesítmény (0-7)
+Channel (11-26)	Csatorna (11-26)
+WiFi is receive only: this radio never transmits WiFi.	A WiFi csak vétel: ez a rádió soha nem ad WiFi-jelet.
+The firmware does not transmit 802.15.4 yet.	A firmware még nem ad 802.15.4 jelet.
+Arm	Élesítés
+Text instead of hex	Szöveg hex helyett
+No acknowledge	Nyugtázás nélkül
+Send	Küldés
+The payload is not valid hex.	A hasznos adat nem érvényes hex.
+sent	elküldve
+nRF24 / ESP32 radio	nRF24 / ESP32 rádió
+An ESP32 board on USB (with an nRF24L01+ module for 2.4 GHz packets) as a receiver: nRF24 packets, Bluetooth LE advertising and WiFi networks. Firmware: firmware/esp32. Not yet tried on a real board.	ESP32-kártya USB-n (nRF24L01+ modullal a 2,4 GHz-es csomagokhoz) vevőként: nRF24-csomagok, Bluetooth LE hirdetések és WiFi-hálózatok. Firmware: firmware/esp32. Valódi kártyán még nem próbálták ki.
+Rescan	Újrakeresés
+No USB serial port found. Plug the ESP32 in (a USB-serial driver may be needed).	Nincs USB-soros port. Csatlakoztassa az ESP32-t (lehet, hogy USB-soros illesztőprogramra van szükség).
+No nRF24 module found on the SPI bus (check the wiring and the 3.3 V supply).	Nem található nRF24-modul az SPI-buszon (ellenőrizze a bekötést és a 3,3 V-os tápellátást).
+Listen (all channels)\0Scan (active)\0	Hallgatás (minden csatorna)\0Keresés (aktív)\0
+Auto, hopping	Automatikus, ugrálással
+An ESP32 that is not joined to an access point sends ESP-NOW on channel 1 unless its program sets another; one joined to a network uses the network's channel. Auto steps through the channels.	Az a ESP32, amely nem csatlakozik hozzáférési ponthoz, az 1. csatornán küld ESP-NOW-t, hacsak a programja mást nem állít be; a hálózathoz csatlakozó a hálózat csatornáját használja. Az automatikus végigpróbálja a csatornákat.
+Dwell	Tartózkodási idő
+Channel 14	14. csatorna
+Japan only, 2484 MHz	Csak Japánban, 2484 MHz
+List frames with a bad FCS	Hibás FCS-ű keretek listázása
+ESP-NOW frames whose checksum failed are listed in Messages, marked; they never count as a device	A hibás ellenőrző összegű ESP-NOW-keretek jelölve megjelennek az Üzenetek között; soha nem számítanak eszköznek
+Forget every device and message heard so far	Eddig hallott összes eszköz és üzenet elfelejtése
+start the receiver to see the ESP-NOW devices around you	indítsa el a vevőt, hogy lássa a környező ESP-NOW-eszközöket
+no ESP-NOW devices yet	még nincs ESP-NOW-eszköz
+Put in front of every line you send ("Name: text"), as a Flipper puts its own name	Minden elküldött sor elé kerül ("Név: szöveg"), ahogyan a Flipper a saját nevét teszi
+Encryption	Titkosítás
+the Flippers' password	a Flipperek jelszava
+key set	kulcs beállítva
+needs 64 hex digits	64 hex számjegyet igényel
+no key yet	még nincs kulcs
+The key as a Flipper shows it under Key > Display:	A kulcs úgy, ahogy a Flipper a Kulcs > Megjelenítés alatt mutatja:
+Send with	Küldés ezzel
+no radio that can transmit	nincs adásra képes rádió
+TX gain	Adóerősítés
+The radio's own TX gain. A Flipper in the same room needs very little; the HackRF's +14 dB amplifier stays off	A rádió saját adóerősítése. Ugyanabban a szobában lévő Flipperhez nagyon kevés kell; a HackRF +14 dB-es erősítője kikapcsolva marad
+half duplex: the receiver pauses while a line is sent	félduplex: a vevő szünetel, amíg egy sor elküldése folyik
+the receiver keeps listening while it sends	a vevő küldés közben is hallgat
+start the receiver to hear the Flippers (you can still send)	indítsa el a vevőt a Flipperek hallásához (küldeni így is tud)
+nothing heard yet: on the Flipper open Apps > Sub-GHz > ESubGhzChat, the same frequency, and the same encryption	még nem hallatszott semmi: a Flipperen nyissa meg az Alkalmazások > Sub-GHz > ESubGhzChat menüpontot, ugyanazon a frekvencián és ugyanazzal a titkosítással
+(encrypted)	(titkosított)
+an encrypted line this key does not open (set the Flippers' password or key above)	titkosított sor, amelyet ez a kulcs nem nyit meg (állítsa be fent a Flipperek jelszavát vagy kulcsát)
+a repeat of an encrypted line, dropped (as a Flipper drops it)	titkosított sor ismétlése, eldobva (ahogyan a Flipper eldobja)
+type a line for the Flippers, Enter sends	írjon sort a Flippereknek, az Enter küld
+Connect a radio that can transmit (HackRF, PlutoSDR, LimeSDR, USRP, bladeRF)	Csatlakoztasson adásra képes rádiót (HackRF, PlutoSDR, LimeSDR, USRP, bladeRF)
+sending on	küldés ezen:
+ (receiver paused)	 (vevő szünetel)
+more waiting	további várakozás
+lines go out on	a sorok ezen mennek ki:
+, encrypted (AES-256-GCM)	, titkosítva (AES-256-GCM)
+, in the clear	, titkosítatlanul
+Forget the chat and the packets heard so far	Eddigi csevegés és hallott csomagok elfelejtése
+Octets	Oktettek
+Payload	Hasznos adat
+no Flipper heard yet	még nem hallatszott Flipper
+sending	küldés
+paused for sending	küldéshez szüneteltetve
+Chat frequency	Csevegési frekvencia
+433.92 MHz is the app's default; the Flippers must all use the same frequency	A 433,92 MHz az alkalmazás alapértelmezése; a Flipperek mindegyikének ugyanazt a frekvenciát kell használnia
+Receive only. Fleet Broadcast is a 16 channel, 75 Bd multiplex sent as 1200 Bd differential BPSK from UHF military SATCOM satellites. Channel 0 is for synchronisation; the other channels are usually random-looking, encrypted data. This screen finds the carrier, the clock and the frame and shows what each channel looks like. Nothing is decoded and nothing is decrypted.	Csak vétel. A Fleet Broadcast egy 16 csatornás, 75 Bd-os multiplex, amelyet 1200 Bd-os differenciális BPSK-ként küldenek UHF katonai SATCOM-műholdakról. A 0. csatorna a szinkronizálásra szolgál; a többi csatorna általában véletlenszerűnek látszó, titkosított adat. Ez a képernyő megtalálja a vivőt, az órajelet és a keretet, és megmutatja, hogyan néz ki az egyes csatorna. Semmi sincs dekódolva, és semmi sincs visszafejtve.
+sync pattern (repeats)	szinkronminta (ismétlődik)
+reversals 1010...	váltások 1010...
+idle (constant)	üresjárat (állandó)
+random-looking, probably encrypted: not decoded	véletlenszerűnek látszik, valószínűleg titkosított: nincs dekódolva
+not enough data	nincs elég adat
+One row per frame, newest at the bottom, one column per channel (0 on the left); a filled cell is a 1 bit.	Keretenként egy sor, a legújabb alul, csatornánként egy oszlop (0 balra); a kitöltött cella 1-es bit.
+start the receiver to look for a Fleet Broadcast carrier	indítsa el a vevőt a Fleet Broadcast-vivő kereséséhez
+Clear##fbr	Törlés##fbr
+Forget the log and the symbol count	A napló és a szimbolumszámláló elfelejtése
+no bits yet: waiting for a BPSK carrier with a 1200 Bd clock	még nincsenek bitek: BPSK-vivőre vár 1200 Bd-os órajellel
+Several columns of the 16-bit frame repeat, so the frame start cannot be told. The columns are shown as they come.	A 16 bites keret több oszlopa ismétlődik, így a keret kezdete nem állapítható meg. Az oszlopok érkezési sorrendben jelennek meg.
+Bits are flowing but no column repeats yet (the sync pattern of channel 0 is not published: a repeat of 3 to 64 frames is looked for). The columns are shown as they come.	A bitek folynak, de még nincs ismétlődő oszlop (a 0. csatorna szinkronmintája nincs közzétéve: 3-64 keretes ismétlést keresünk). Az oszlopok érkezési sorrendben jelennek meg.
+Col	Osz.
+Changes	Változások
+Ones	Egyesek
+Last 64 bits (hex)	Utolsó 64 bit (hex)
+Frames as 16 bit words (hex, channel 0 is the top bit, newest last)	Keretek 16 bites szavakként (hex, a 0. csatorna a legfelső bit, a legújabb utolsó)
+No plain text is expected here: the public description has never seen any on Fleet Broadcast. A random-looking channel is shown as hex and left alone.	Itt nem várható sima szöveg: a nyilvános leírásban a Fleet Broadcasten soha nem látták. A véletlenszerűnek látszó csatornát hexként mutatjuk, és nem nyúlunk hozzá.
+no BPSK carrier heard yet	még nem hallatszott BPSK-vivő
+listed carrier	listázott vivő
+acquisition	felvétel
+symbol clock	szimbólumórajel
+decision quality	döntési minőség
+Last bits as received (the polarity is not published)	Az utolsó bitek a vétel szerint (a polaritás nincs közzétéve)
+What each part rests on:	Mindegyik rész erre támaszkodik:
+Carriers 250.450, 250.550 and 250.650 MHz; 16 channel, 75 Bd multiplex; differential BPSK at 1200 Bd; channel 0 for synchronisation; the other channels usually random-looking, encrypted data, sometimes KG-84; no plain text ever seen: the description on r00t.cz (Fleet Broadcast Decoder v0.5, 2009).	Vivők 250,450, 250,550 és 250,650 MHz; 16 csatornás, 75 Bd-os multiplex; differenciális BPSK 1200 Bd-en; 0. csatorna a szinkronizálásra; a többi csatorna általában véletlenszerűnek látszó, titkosított adat, néha KG-84; soha nem láttak sima szöveget: az r00t.cz-s leírás (Fleet Broadcast Decoder v0.5, 2009).
+16 channels of 75 Bd make 1200 Bd: a frame is 16 bits, one bit per channel. A US Navy FLTSATCOM shore-terminal description also gives 75 bit/s subchannels sent time-division multiplexed at 1200 bit/s.	16 csatorna 75 Bd-vel 1200 Bd-t ad: egy keret 16 bit, csatornánként egy bit. Egy amerikai haditengerészeti FLTSATCOM part menti terminál-leírás is 75 bit/s-os alcsatornákat ad, amelyeket 1200 bit/s-on idő-osztásos multiplexelve küldenek.
+The software on that page is personal-use, binary only: none of it is used. Everything here is written from the description.	Az azon az oldalon lévő szoftver csak személyes használatra készült, csak bináris: semmit nem használunk belőle. Minden itt a leírás alapján készült.
+Not published, so not claimed: the sync pattern of channel 0, the pulse shape, the bit polarity, any message framing inside a channel, which satellite uses which carrier. The frame start is found as the one column of the 16-bit frame that repeats (3 to 64 frames) and taken for channel 0: that is an assumption, not a check against the real sync word. Use the polarity switch if the idle channels look swapped.	Nincs közzétéve, ezért nem állítjuk: a 0. csatorna szinkronmintája, az impulzusalak, a bitpolaritás, a csatornán belüli üzenetkeretezés, és hogy melyik műhold melyik vivőt használja. A keret kezdetét a 16 bites keret azon oszlopa adja, amely ismétlődik (3-64 keret), és ezt a 0. csatornának vesszük: ez feltételezés, nem ellenőrzés a valódi szinkronszóval. Ha az üresjárati csatornák felcserélve látszanak, használja a polaritáskapcsolót.
+Checked only on simulated signals built from the description (the test sync pattern is our own 31-bit sequence). No real recording was available. Nothing is decrypted and nothing is transmitted. Know your local rules before receiving.	Csak a leírásból épített szimulált jeleken ellenőrizve (a tesztszinkronminta a saját, 31 bites sorozatunk). Valódi felvétel nem állt rendelkezésre. Semmi sincs visszafejtve, és semmi sincs adva. Vétel előtt ismerje a helyi szabályokat.
+Carriers (click to tune)	Vivők (kattintásra hangol)
+The three Fleet Broadcast carriers listed on r00t.cz. The satellite's Doppler shift of a few kHz is searched around the tuned frequency.	Az r00t.cz oldalon felsorolt három Fleet Broadcast-vivő. A műhold néhány kHz-es Doppler-eltolódását a hangolt frekvencia körül keressük.
+Invert bits##fbr	Bitek invertálása##fbr
+The bit polarity is not published. Switch it when the idle channels look swapped.	A bitpolaritás nincs közzétéve. Kapcsolja át, ha az üresjárati csatornák felcserélve látszanak.
+bearing	irány
+FLARM proximity	FLARM-közelség
+Proximity alert	Közelségriasztás
+Alerts once when an aircraft enters the distance and altitude band around the receiver position (the station). Off by default.	Egyszer riaszt, amikor egy repülőgép belép a vevőhely (az állomás) körüli távolság- és magassági sávba. Alapértelmezésben ki van kapcsolva.
+distance and +/- altitude band	távolság és +/- magassági sáv
+other station	másik állomás
+outside the capture	a felvételen kívül
+Go to the strongest	Ugrás a legerősebbre
+Moves to the strongest alternative frequency and keeps it only if the programme code (PI) is the same.	A legerősebb alternatív frekvenciára lép, és csak akkor marad rajta, ha a műsorkód (PI) ugyanaz.
+Follow automatically	Automatikus követés
+When this station gets weak, moves to a stronger frequency of the same programme, as a car radio does.	Amikor ez az állomás gyengül, ugyanannak a műsornak erősebb frekvenciájára lép, ahogyan az autórádió is teszi.
+Census: every station at once	Összeírás: minden állomás egyszerre
+Reads every station inside the capture at the same time, without tuning. A wider capture covers more of the band.	Egyszerre olvas minden állomást a felvételen belül, hangolás nélkül. A szélesebb felvétel a sáv többi részét is lefedi.
+Run census	Összeírás indítása
+needs a capture of at least 1 MHz	legalább 1 MHz-es felvételt igényel
+Antenna direction	Antenna iránya
+Turn the antenna to a heading, type it, press Add reading. After 4 or more headings that go around the compass the best direction is shown.	Fordítsa az antennát egy irányba, írja be, majd nyomja meg a Mérés hozzáadása gombot. Legalább 4 olyan irány után, amely körbejárja az iránytűt, a legjobb irány látszik.
+heading (deg)	irány (fok)
+Add reading	Mérés hozzáadása
+Distant stations	Távoli állomások
+Save DX log (CSV)	DX-napló mentése (CSV)
+Could not copy the file into the settings folder	A fájlt nem lehetett átmásolni a beállítások mappájába
+%d files imported, %d skipped (not TMC lists or tables).	%d fájl importálva, %d kihagyva (nem TMC-listák vagy -táblázatok).
+Table %d%s. Locations from your table (%zu).	%d. tábla%s. Helyek a táblázatából (%zu).
+, enhanced mode	, bővített mód
+Table %d%s. Locations are shown as codes: import your country's location table.	%d. tábla%s. A helyek kódként jelennek meg: importálja országa helytáblázatát.
+Your location table is number %d, the station uses table %d: the names may be wrong.	Az Ön helytáblázata a(z) %d. számú, az állomás a %d. táblát használja: a nevek hibásak lehetnek.
+No messages yet.	Még nincs üzenet.
+diversion advised	kitérő ajánlott
+%s; received %d min ago, expires in %d min	%s; %d perce érkezett, %d perc múlva lejár
+TMC tables and log	TMC-táblázatok és napló
+Your files: %zu events, %zu locations (in %s).	Az Ön fájljai: %zu esemény, %zu hely (itt: %s).
+Import file...	Fájl importálása...
+An event list or a location table (CSV with ; , or tab, or a TISA .DAT file); the columns are found on their own	Eseménylista vagy helytáblázat (CSV ;, vagy tabulátorral, vagy TISA .DAT fájl); az oszlopokat magától megtalálja
+Import folder...	Mappa importálása...
+Every list and table in a folder, such as the TISA exchange files (POINTS, ROADS, SEGMENTS, NAMES, OFFSETS ...)	Egy mappa minden listája és táblázata, például a TISA-csereállományok (POINTS, ROADS, SEGMENTS, NAMES, OFFSETS ...)
+Remove all	Összes eltávolítása
+The TMC files were removed from the settings folder.	A TMC-fájlokat eltávolítottuk a beállítások mappájából.
+Event language	Eseménynyelv
+Write a log (CSV and text)	Napló írása (CSV és szöveg)
+Log file...	Naplófájl...
+No log file set: choose one and every new message is written to it.	Nincs naplófájl beállítva: válasszon egyet, és minden új üzenet beíródik.
+Logging to %s.csv and .txt	Naplózás ide: %s.csv és .txt
+Now playing	Most szól
+Text (eRT)	Szöveg (eRT)
+Type and flags	Típus és jelzők
+music	zene
+speech	beszéd
+On a weak station the stereo part carries most of the hiss: Auto mixes it down towards mono as the signal gets weaker. Pick Stereo below to keep full stereo.	Gyenge állomásnál a sztereó rész hordozza a legtöbb susogást: az Automatikus a jel gyengülésével egyre inkább monóra keveri. Válassza alul a Sztereót a teljes sztereó megtartásához.
+Subcarriers	Alvivők
+RDS2 text	RDS2-szöveg
+Listen to	Hallgatás
+the programme	a műsort
+Multipath	Többutas terjedés
+echo found, equaliser on	visszhang található, kiegyenlítő bekapcsolva
+RDS details	RDS-részletek
+Programme type name	Műsortípus neve
+Station clock	Állomásóra
+Country code (ECC)	Országkód (ECC)
+Programme item	Műsorelem
+Other network	Másik hálózat
+Data applications	Adatalkalmazások
+Blocks	Blokkok
+Played (RadioText+ songs)##fmpl	Lejátszva (RadioText+ dalok)##fmpl
+Combines the two fields of an interlaced picture. Keeps more detail, but moving objects may show comb-like edges.	Egyesíti a soros kép két mezőjét. Több részletet tart meg, de a mozgó tárgyakon fésű-szerű élek látszhatnak.
+Displays each field in turn and fills its missing lines from neighbouring lines. Motion looks smoother, but vertical detail is reduced.	Minden mezőt sorban megjelenít, a hiányzó sorait a szomszédos sorokból tölti ki. A mozgás simábbnak látszik, de a függőleges részletesség csökken.
+Aspect	Képarány
+The shape of the picture on screen. 16:9 stretches an anamorphic 16:9 picture back to its width. Auto follows the wide screen signalling when the video carries it, else 4:3.	A képernyőn látható kép alakja. A 16:9 a 16:9-es anamorf képet visszanyújtja a szélességére. Az Automatikus követi a szélesvásznú jelzést, ha a videó hordozza, különben 4:3.
+Repeater downlink	Ismétlő lefelé irányuló összeköttetése
+Repeater uplink	Ismétlő felfelé irányuló összeköttetése
+no positions yet (GPS in the slow data)	még nincs pozíció (GPS a lassú adatban)
+GPS	GPS
+GPS bytes after the fields	GPS-bájtok a mezők után
+Hex	Hex
+New picture	Új kép
+Steps through the memories marked 'Include in the memory scan' in this demodulator and stops while the squelch is open. A memory that needs another mode hands the scan to the Scanner window.	Végigmegy a demodulátorban az „Bevétel a memóriakeresésbe” jelöléssel ellátott memóriákon, és a zajzár nyitva állása alatt megáll. Az a memória, amelyhez másik mód kell, a keresést a Pásztázó ablaknak adja át.
+Scan this band	Ez a sáv keresése
+Steps through the band the VFO is in, from the band plan, at its channel spacing.	Végigmegy azon a sávon, amelyben a VFO van, a sávterv szerint, a csatornatávolságával.
+The VFO is not inside a band of the active band plan.	A VFO nincs az aktív sávterv egyik sávján belül.
+Lock out	Kizárás
+Skips this frequency from now on (a memory keeps the lockout) and moves on.	Mostantól kihagyja ezt a frekvenciát (a memória megtartja a kizárást), és továbblép.
+Make priority	Elsőbbségi legyen
+Marks this memory as the priority channel (one at a time): it is looked at every few seconds while the scan runs.	Ezt a memóriát elsőbbségi csatornának jelöli (egyszerre csak egy): a keresés közben néhány másodpercenként ránéz.
+Resume delay: how long after the squelch closes the scan stays before moving on.	Folytatási késleltetés: mennyi ideig marad a keresés a zajzár zárása után, mielőtt továbblépne.
+Squelch is off: the scan will not stop.	A zajzár ki van kapcsolva: a keresés nem fog megállni.
+FFT size: bins in the spectrum. More is finer but costs more CPU; Auto follows the sample rate.	FFT-méret: a spektrum sávjainak száma. Több finomabb, de több CPU-t igényel; az Automatikus a mintavételi sebességet követi.
+averaging off	átlagolás ki
+averaging %.2f s	átlagolás %.2f s
+Time constant of the averaged spectrum line: longer is calmer	Az átlagolt spektrumvonal időállandója: hosszabb nyugodtabb
+waterfall: max speed	vízesés: maximális sebesség
+waterfall: %g rows/s	vízesés: %g sor/s
+max (a row a frame)	maximum (egy sor képkockánként)
+%g rows/s (CW, fast)	%g sor/s (CW, gyors)
+%g rows/s	%g sor/s
+Waterfall speed. Slower rows hold a longer time in the picture; the Waterfall corner button has every rate, the detail and the export.	A vízesés sebessége. A lassabb sorok tovább maradnak a képen; a vízesés sarkában lévő gomb az összes sebességet, a részleteket és az exportot tartalmazza.
+4.0 General layout	4.0 általános elrendezés
+Off: the General receiver goes back to the layout of 3.9 (the Listen tab). The same switch is in its Listen tab.	Ki: az Általános vevő visszatér a 3.9-es elrendezéshez (a Hallgatás fül). Ugyanez a kapcsoló a Hallgatás fülén is megvan.
+Output device and levels: the speaker settings button above	Kimeneti eszköz és szintek: a fenti hangszóró-beállítások gomb
+Bookmarks	Könyvjelzők
+Signals	Jelek
+MORE  receiver details, history, memories, second mode	TÖBB  vevő részletei, előzmények, memóriák, második mód
+Bandwidth lines use the free space beside each name and fade at neighbouring labels. Hover a name for its full bandwidth.	A sávszélesség-vonalak az egyes nevek melletti szabad helyet használják, és a szomszédos címkéknél elhalványulnak. Vigye az egeret a név fölé a teljes sávszélességért.
+Bandwidth: %s	Sávszélesség: %s
+Identify: on###idbtn	Azonosítás: be###idbtn
+Identify###idbtn	Azonosítás###idbtn
+channel filter %d kHz	csatornaszűrő %d kHz
+drag to change the channel filter (%s)	húzza a csatornaszűrő megváltoztatásához (%s)
+%.4f MHz  (step %s%s)	%.4f MHz  (lépés %s%s)
+, fine	, finom
+row from 	sor innen 
+ ago	 ezelőtt
+click to decode %.4f MHz (radio centre stays)	kattintson a %.4f MHz dekódolásához (a rádió középpontja marad)
+click to centre the radio on %.4f MHz	kattintson, hogy a rádió középpontja %.4f MHz-re kerüljön
+drag to tune, Shift for fine steps; drag the scale or right-drag to pan	húzza a hangoláshoz, Shift a finom lépésekhez; húzza a skálát, vagy jobb gombbal húzva mozgassa
+The width is measured from the spectrum of the channel (7.56 MHz of signal on an 8 MHz channel, 5.67 MHz on a 6 MHz one).	A szélességet a csatorna spektrumából méri (8 MHz-es csatornán 7,56 MHz jel, 6 MHz-esen 5,67 MHz).
+Found: %.0f MHz	Megtalálva: %.0f MHz
+A receiver set to the wrong width finds nothing: leave it on Automatic unless the channel plan says otherwise.	A rossz szélességre állított vevő nem talál semmit: hagyja Automatikus módban, hacsak a csatornaterv mást nem mond.
+Whole span: on###widebtn	Teljes tartomány: be###widebtn
+Whole span###widebtn	Teljes tartomány###widebtn
+The limit of decoders is reached: the weakest carriers are not decoded. Each decoder uses CPU.	Elérte a dekóderek korlátját: a leggyengébb vivők nincsenek dekódolva. Minden dekóder CPU-t használ.
+Whole span: on###mtvbtn	Teljes tartomány: be###mtvbtn
+Whole span###mtvbtn	Teljes tartomány###mtvbtn
+capture at least %g MHz for two %g MHz channels	legalább %g MHz felvétel két %g MHz-es csatornához
+capture at least 3 MHz: DVB-S/S2 transponders are found in the spectrum	legalább 3 MHz felvétel: a DVB-S/S2 transzponderek a spektrumban találhatók
+Each receiver uses CPU. The default is 3 on a computer with 8 cores or more, 2 on a smaller one. The strongest signals are decoded first.	Minden vevő CPU-t használ. Az alapérték 3 egy legalább 8 magos számítógépen, 2 egy kisebben. A legerősebb jelek dekódolódnak elsőként.
+Notch (follows the tuning). The spectrum shows the signal after the notch, so a carrier under it reads low here.	Notch (a hangolást követi). A spektrum a notch utáni jelet mutatja, ezért az alatta lévő vivő itt alacsonyabbnak látszik.
+Notch (stays at this RF frequency). The spectrum shows the signal after the notch, so a carrier under it reads low here.	Notch (ezen az RF-frekvencián marad). A spektrum a notch utáni jelet mutatja, ezért az alatta lévő vivő itt alacsonyabbnak látszik.
+Zoom	Nagyítás
+Frequency zoom (top = narrowest view, down to about 1 kHz)	Frekvencianagyítás (felül = legszűkebb nézet, lefelé kb. 1 kHz-ig)
+Max	Max
+Top of the dB range (higher = more vertical stretch)	A dB-tartomány teteje (magasabb = nagyobb függőleges nyújtás)
+Min	Min
+Bottom of the dB range (raises or lowers the trace on screen)	A dB-tartomány alja (a képernyőn emeli vagy süllyeszti a vonalat)
+Keep the spectrum and waterfall ranges on the noise floor of the view (click again to stop following; moving Min or Max stops it too)	A spektrum- és vízesés-tartományokat a nézet zajszintjén tartja (újra kattintva leáll a követés; a Min vagy Max mozgatása is megállítja)
+The waterfall's colours. Navy heat (the default) and Blue green keep the noise floor dark with its texture; the auto range puts the floor where each palette reads best.	A vízesés színei. A Tengerészkék hő (az alapérték) és a Kékeszöld a zajpadlót sötéten tartja a textúrájával; az automatikus tartomány a padlót ott helyezi el, ahol az egyes palettákon a legjobban látszik.
+Reads the same with the common colour blindnesses	A gyakori színtévesztések mellett is ugyanúgy olvasható
+Start from	Kezdje innen
+Add a stop	Megálló hozzáadása
+Reset spectrum	Spektrum visszaállítása
+Restore the default spectrum and waterfall levels and the usual half-and-half split (does not change panel layout)	Visszaállítja az alapértelmezett spektrum- és vízesésszinteket és a szokásos felezett felosztást (a panel elrendezését nem változtatja)
+Brightness	Fényerő
+Moves every level up or down the colour scale (double click: 0)	Minden szintet fel vagy le mozdít a színskálán (dupla kattintás: 0)
+Spreads the levels apart (above 1) or together (below 1) around the middle (double click: 1)	Szétterjeszti a szinteket (1 felett) vagy összehúzza őket (1 alatt) a közép körül (dupla kattintás: 1)
+Gamma	Gamma
+Colour intensity	Színintenzitás
+How vivid the colours are, apart from the level range: 0 is grey, 100% the map as it is, 200% twice as saturated (double click: 100%)	Milyen élénkek a színek a szinttartománytól függetlenül: 0 szürke, 100 százalék a térkép eredeti állapota, 200 százalék kétszer telítettebb (dupla kattintás: 100 százalék)
+Reset levels	Szintek visszaállítása
+Smooth noise (2D low-pass)	Zaj simítása (2D aluláteresztő)
+Softens the speckle of the noise: each point is averaged with its neighbours across and in time. Off by default: it also softens the weakest narrow signals.	Lágyítja a zaj szemcsézettségét: minden pontot a szomszédaival átlagol térben és időben. Alapértelmezésben ki: a leggyengébb keskeny jeleket is lágyítja.
+Auto: under the floor	Automatikus: a padló alatt
+How far under the noise floor the colours start: more lifts the noise into brighter colours (the floor is followed over about 2 s; double click: the look's value)	Milyen messze a zajpadló alatt kezdődnek a színek: több a zajt világosabb színekbe emeli (a padlót kb. 2 mp alatt követi; dupla kattintás: a megjelenés értéke)
+Auto: range	Automatikus: tartomány
+How many dB the colours span from their start: a signal this far over the start is at the hot end (double click: the look's value)	Hány dB-en át terjednek a színek a kezdetüktől: a kezdettől ennyivel magasabb jel a meleg végén van (dupla kattintás: a megjelenés értéke)
+Each mode keeps its own colours	Minden mód megtartja a saját színeit
+The colour map chosen in a mode comes back the next time that mode is chosen	Egy módban kiválasztott színtérkép a következő alkalommal visszatér, amikor azt a módot választja
+Custom gradient	Egyéni színátmenet
+Detail (columns across the band)	Részletesség (oszlopok a sávban)
+Standard	Szabványos
+Finer columns keep narrow signals sharp when zoomed in (NFM, SSB, DMR, TETRA). Up to 64k columns (32 MB); never more than the FFT has bins.	A finomabb oszlopok nagyításkor is élesen tartják a keskeny jeleket (NFM, SSB, DMR, TETRA). Legfeljebb 64k oszlop (32 MB); soha nem több, mint ahány sávja van az FFT-nek.
+Now %d columns: the FFT has %zu bins. A bigger FFT size (Spectrum menu) gives more.	Most %d oszlop: az FFT %zu sávval rendelkezik. Nagyobb FFT-méret (Spektrum menü) többet ad.
+Fast (Morse / CW)	Gyors (Morse / CW)
+CW / fast	CW / gyors
+100 rows a second, each from a short transform (about 20 ms of signal), whatever the frame rate: dots and dashes of Morse get several rows each. The picture then holds about 5 seconds. Costs a little CPU for the extra transforms.	Másodpercenként 100 sor, mindegyik rövid transzformációból (kb. 20 ms jel), a képkockasebességtől függetlenül: a Morse-pöttyök és -vonalak több sort kapnak. A kép ekkor kb. 5 másodpercet tart. Kis CPU-többletet igényel a további transzformációk miatt.
+%g rows a second: a row every %.1f ms.	%g sor másodpercenként: soronként %.1f ms.
+Palette	Paletta
+Classic	Klasszikus
+Tuner style	Hangoló stílusa
+How the tuned band is drawn over the spectrum and the waterfall.	Hogyan rajzolódik ki a hangolt sáv a spektrum és a vízesés fölé.
+As the look has them	ahogy a megjelenés tartalmazza
+Offsets from the tuned frequency	Eltolások a hangolt frekvenciától
+Axis labels	Tengelyfeliratok
+Label size	Címke mérete
+look (%d)	megjelenés (%d)
+Smoothing	Simítás
+Mild smoothing of the trace across (after a peak-keeping reduction to one point a pixel). Far left: as the look has it.	Enyhe simítás a vonal mentén (miután csúcsmegtartó módon képpontonként egy pontra csökkent). Teljesen balra: ahogy a megjelenés tartalmazza.
+Noise floor line	Zajpadló-vonal
+A line at the noise floor of the view (the 20th percentile of the trace) with its level	Vonal a nézet zajpadlóján (a vonal 20. percentilise) a szintjével együtt
+Fit dB range	DB-tartomány illesztése
+Set the dB range once: 12 dB under the noise floor to 10 dB over the strongest signal (the sliders on the right set it by hand)	Egyszer állítja be a dB-tartományt: 12 dB-lel a zajpadló alatt a legerősebb jel 10 dB-es fölé (a jobb oldali csúszkák kézzel állítják be)
+Smooth zoom	Sima nagyítás
+The wheel zoom (around the mouse) eases in over a few frames	A görgős nagyítás (az egér körül) néhány képkocka alatt simul be
+Mode step	Módlépés
+Click snap	Kattintásrögzítés
+A click on the spectrum or the waterfall tunes to a multiple of this step (Mode step: 100 kHz for FM, 12.5 kHz for PMR, else 1 kHz)	A spektrumra vagy a vízesésre kattintás ennek a lépésnek a többszörösére hangol (Módlépés: 100 kHz FM-hez, 12,5 kHz PMR-hez, egyébként 1 kHz)
+Live line too	Élő vonal is
+The unaveraged spectrum, faint, under the averaged line	Az át nem átlagolt spektrum, halványan, az átlagolt vonal alatt
+Min hold	Min. tartás
+The lowest level of each bin: the noise floor under the signals (it rises back at the max-hold fall rate)	Minden sáv legalacsonyabb szintje: a zajpadló a jelek alatt (a maximum-tartás csökkenési sebességével emelkedik vissza)
+Grey	Szürke
+Colour of the hold lines	A tartóvonalak színe
+Shared channels	Megosztott csatornák
+Names of the channels other people shared for your country and city (Scan > Shared channels). Turning it on downloads that list from github.com/adswill/OnAir-channels.	Más felhasználók által az Ön országához és városához megosztott csatornák nevei (Keresés > Megosztott csatornák). Bekapcsolásakor ezt a listát letölti a github.com/adswill/OnAir-channels oldalról.
+Line thickness	Vonalvastagság
+Trace colour	Vonal színe
+Bins in the spectrum: more is finer but costs more CPU. Auto follows the sample rate. 128k and 256k are for zooming into narrow signals; they update slower and cost the most.	A spektrum sávjai: több finomabb, de több CPU-t igényel. Az Automatikus a mintavételi sebességet követi. A 128k és 256k a keskeny jelek nagyításához valók; ezek lassabban frissülnek, és a legtöbbet igénylik.
+512k and 1M update a few times a second. With the zoom FFT on (Resolution below) a zoomed-in view gets a bin per pixel anyway, at far less CPU.	Az 512k és 1M másodpercenként néhányszor frissül. Az alábbi Felbontás-nál bekapcsolt nagyítási FFT-vel a nagyított nézet úgyis képpontonként egy sávot kap, sokkal kevesebb CPU-val.
+Resolution (advanced)	Felbontás (haladó)
+Zoom FFT	Nagyítási FFT
