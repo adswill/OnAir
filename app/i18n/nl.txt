@@ -6207,3 +6207,453 @@ sun at my station	zon bij mijn station
 , in the grayline now	, nu in de grayline
 Enter your grid locator for the paths, distances and bearings.	Voer uw vaklocator in voor de paden, afstanden en peilingen.
 New only	Alleen nieuwe
+The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir, and please report it if it happens again. 	De SoapyRemote-module ontbreekt in deze installatie van OnAir, dus kan er geen externe radio worden bereikt. Installeer OnAir opnieuw en meld het als het weer gebeurt. 
+The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir (or run brew install soapyremote), and please report it if it happens again. 	De SoapyRemote-module ontbreekt in deze installatie van OnAir, dus kan er geen externe radio worden bereikt. Installeer OnAir opnieuw (of voer brew install soapyremote uit) en meld het als het weer gebeurt. 
+SoapySDR here has no SoapyRemote client module, so it cannot reach a remote radio. Install it (Debian/Ubuntu: sudo apt install soapysdr-module-remote; 	SoapySDR heeft hier geen SoapyRemote-clientmodule, dus kan er geen externe radio worden bereikt. Installeer die (Debian/Ubuntu: sudo apt install soapysdr-module-remote; 
+The SoapySDR device arguments exactly as the driver wants them (key=value, comma separated), for radios that are not found by themselves: 	De SoapySDR-apparaatargumenten precies zoals de driver ze wil (sleutel=waarde, gescheiden door komma's), voor radio's die niet vanzelf gevonden worden: 
+SDR++ running as a server (sdrpp --server). It takes one client at a time: close SDR++'s own client first. 	SDR++ als server (sdrpp --server). Er kan maar één client tegelijk verbinden: sluit eerst de eigen client van SDR++. 
+The nRSP-ST is reached through SDRconnect: run SDRconnect (or its headless build) on a computer with the WebSocket server on (port 5454) and its nRSP-ST selected, 	De nRSP-ST wordt bereikt via SDRconnect: start SDRconnect (of de headless versie) op een computer met de WebSocket-server aan (poort 5454) en de nRSP-ST geselecteerd, 
+TCI: the Transceiver Control Interface of ExpertSDR3 (and SunSDR or other programs with a TCI server), port 50001. Turn its TCI server on and type 	TCI: de Transceiver Control Interface van ExpertSDR3 (en SunSDR of andere programma's met een TCI-server), poort 50001. Zet de TCI-server aan en typ 
+An OpenWebRX web SDR on the internet or your network (port 8073). OnAir takes the server's demodulated 12 kHz audio for the channel you tune (USB, LSB, AM or narrow FM, set under Radio settings), 	Een OpenWebRX-websdr op internet of in je netwerk (poort 8073). OnAir neemt het gedemoduleerde audiosignaal van 12 kHz van de server voor het kanaal waarop je afstemt (USB, LSB, AM of smalbandige FM, in te stellen onder Radio-instellingen), 
+A stream without a header is only I and Q, one after the other: say what they are and how fast they come. Nothing in it says the frequency, 	Een stroom zonder header bestaat alleen uit I en Q, na elkaar: zeg wat ze zijn en hoe snel ze binnenkomen. Er staat niets in over de frequentie, 
+A KiwiSDR is a receiver on the internet that covers 0 to 30 MHz; OnAir takes its 12 kHz IQ stream. 	Een KiwiSDR is een ontvanger op internet die 0 tot 30 MHz bestrijkt; OnAir neemt de IQ-stroom van 12 kHz over. 
+On the radio's computer run SoapySDRServer --bind="0.0.0.0:55132" (port 55132, open it in the firewall). 	Start op de computer van de radio SoapySDRServer --bind="0.0.0.0:55132" (poort 55132, open hem in de firewall). 
+Argos collects data from small transmitters (PTTs) on buoys, floats, animals and weather stations through low-orbit satellites. A PTT sends a burst every 	Argos verzamelt via satellieten in een lage baan data van kleine zenders (PTT's) op boeien, drijvers, dieren en weerstations. Een PTT stuurt elke 
+TV channel. A channel number belongs to a standard and a country: channel 2 is 57 MHz in the US, 47-54 MHz is E2 in Europe. 	TV-kanaal. Een kanaalnummer hoort bij een standaard en een land: kanaal 2 is 57 MHz in de VS, 47-54 MHz is E2 in Europa. 
+Receive only: item trackers are recognised from their public advertisements. OnAir never connects to one, sends to one or reads its owner's data. 	Alleen ontvangen: itemtrackers worden herkend aan hun openbare advertenties. OnAir maakt nooit verbinding met er een, stuurt er nooit naar en leest nooit de gegevens van de eigenaar. 
+A tracker that stays near a fixed receiver, such as a neighbour's tag, is reported too, and the levels are the radio's own, not calibrated distances. 	Een tracker die dicht bij een vaste ontvanger blijft, zoals de tag van een buurman, wordt ook gemeld, en de niveaus zijn die van de radio zelf, geen gekalibreerde afstanden. 
+A blank workspace. Add block (or a right click here) puts a block on the canvas: start with a Radio source, then a Spectrum and waterfall, a Decoder, a Demodulator and an Audio output that use it. 	Een lege werkruimte. Blok toevoegen (of hier rechtsklikken) zet een blok op het canvas: begin met een Radiobron, dan een Spectrum en waterval, een Decoder, een Demodulator en een Audio-uitgang die het gebruiken. 
+CIS-36-50 and CIS-50-50 (BEE, T-600): 2-FSK, 36 / 50 Bd idle and 50 / 100 Bd traffic, found automatically. The start word, the session key 	CIS-36-50 en CIS-50-50 (BEE, T-600): 2-FSK, 36 / 50 Bd in rust en 50 / 100 Bd verkeer, automatisch gevonden. Het startwoord, de sessiesleutel 
+CIS-14 (AMOR): 2-FSK at 96 Bd. The 14-bit frame is found from its period and its fields are shown raw (state bits, two 5-bit words, 	CIS-14 (AMOR): 2-FSK op 96 Bd. Het frame van 14 bits wordt gevonden aan de hand van zijn periode en de velden worden ruw getoond (statusbits, twee woorden van 5 bits, 
+CIS-12 (MS5, AT-3004D, FIRE): 12 carriers 700 - 2900 Hz at 120 Bd with a 3300 Hz pilot. Physical layer only: the pilot, the PSK order 	CIS-12 (MS5, AT-3004D, FIRE): 12 dragers 700 - 2900 Hz op 120 Bd met een pilot van 3300 Hz. Alleen de fysieke laag: de pilot, de PSK-orde 
+A DAB transmitter sends only its own TII code (MainId / SubId), not where it stands. Some networks also send a table of positions (FIG 0/22), 	Een DAB-zender stuurt alleen zijn eigen TII-code (MainId / SubId), niet waar hij staat. Sommige netwerken sturen ook een tabel met posities (FIG 0/22), 
+DVB-SH (satellite and terrestrial mobile TV, S band 2170 - 2200 MHz, also UHF and L band): the OFDM form (SH-A) and the TDM satellite form (SH-B) 	DVB-SH (satelliet- en terrestrische mobiele tv, S-band 2170 - 2200 MHz, ook UHF en L-band): de OFDM-vorm (SH-A) en de TDM-satellietvorm (SH-B) 
+DVB-SH OFDM (SH-A): 1K, 2K, 4K or 8K carriers, QPSK or 16-QAM (also hierarchical), the 3GPP2 turbo code at rates 1/5 to 2/3, a bit 	DVB-SH OFDM (SH-A): 1K, 2K, 4K of 8K dragers, QPSK of 16-QAM (ook hiërarchisch), de 3GPP2-turbocode met snelheden 1/5 tot 2/3, een bit 
+A link sends what the radio receives to the EchoLink connection and transmits what EchoLink sends. Running a link or 	Een koppeling stuurt wat de radio ontvangt naar de EchoLink-verbinding en zendt uit wat EchoLink stuurt. Een koppeling draaien of 
+Long wave needs an SDRplay, an Airspy HF+, an RTL-SDR in direct sampling mode, or an upconverter in front of a radio that starts at a few MHz (set it under the radio's settings), 	Langegolf heeft een SDRplay, een Airspy HF+, een RTL-SDR in direct-samplingmodus of een upconverter nodig voor een radio die bij enkele MHz begint (in te stellen onder de instellingen van de radio), 
+The computer clock when each time packet began, minus the stamp in the packet and the path delay, averaged over the last packets. It includes the 	De computerklok bij het begin van elk tijdpakket, min de tijdstempel in het pakket en de padvertraging, gemiddeld over de laatste pakketten. Het bevat de 
+Receive only: OnAir never transmits. Needs a radio with 20 MHz of bandwidth on 2.4 GHz (HackRF, Pluto, LimeSDR, USRP, bladeRF). 	Alleen ontvangen: OnAir zendt nooit uit. Heeft een radio nodig met 20 MHz bandbreedte op 2,4 GHz (HackRF, Pluto, LimeSDR, USRP, bladeRF). 
+Transmitting needs a licence or permission where you are. You are responsible for what you emit and for not interfering with others 	Zenden vereist een vergunning of toestemming waar je bent. Je bent verantwoordelijk voor wat je uitzendt en dat je anderen niet stoort 
+The Flipper's Sub-GHz chat: CC1101 GFSK, 9.99 kbaud, 19 kHz deviation, sync word 0x464C, packets of up to 60 octets with a CRC-16. 	De Sub-GHz-chat van de Flipper: CC1101 GFSK, 9,99 kbaud, 19 kHz deviatie, syncwoord 0x464C, pakketten van maximaal 60 octetten met een CRC-16. 
+The event text or the location is not in your TMC files. Location tables are national data and are not included: 	De gebeurtenistekst of de locatie staat niet in je TMC-bestanden. Locatietabellen zijn nationale gegevens en zijn niet meegeleverd: 
+The receiver's channel filter. Narrower keeps a strong neighbour out (150 kHz copes with one 10 dB stronger 150 kHz away); 	Het kanaalfilter van de ontvanger. Smaller houdt een sterke buur buiten de deur (150 kHz kan omgaan met één 10 dB sterker signaal 150 kHz verderop); 
+  zoom FFT	  zoom-FFT
+Low-power drawing lowers the frame rate and simplifies the aircraft map (no trails, labels only for the selected aircraft). 	Tekenen op laag vermogen verlaagt de beeldsnelheid en vereenvoudigt de vliegtuigkaart (geen sporen, alleen labels voor het geselecteerde vliegtuig). 
+ (low power)	 (laag vermogen)
+Receive only: OnAir never transmits, probes, joins or answers a network, and nothing is decrypted. The security type is what the beacon 	Alleen ontvangen: OnAir zendt nooit uit, test geen netwerken, sluit zich er niet bij aan en antwoordt er niet op, en er wordt niets ontsleuteld. Het beveiligingstype is wat het baken 
+The data field is decoded for one spatial stream with BCC coding at MCS 0 - 10. With several streams (a radio with one antenna cannot separate them), STBC, 	Het datagedeelte wordt gedecodeerd voor één ruimtelijke stroom met BCC-codering bij MCS 0 - 10. Met meerdere stromen (een radio met één antenne kan ze niet scheiden), STBC, 
+This band	Deze band
+call or country	roepnaam of land
+Stations heard in the last hour (from your own decodes). Double click: call the station.	Zenders gehoord in het laatste uur (uit je eigen decodes). Dubbelklik: roep het station op.
+Your callsign and your grid locator go into every message and every log entry.	Je roepnaam en je locatorvakje gaan in elk bericht en elk logboekitem.
+From my position: 	Vanaf mijn positie: 
+4 or 6 characters, e.g. KO24 or KO24pq. The Map view of OnAir shows the locator of any place.	4 of 6 tekens, bijvoorbeeld KO24 of KO24pq. De kaartweergave van OnAir toont de locator van elke plaats.
+That does not look like a callsign.	Dat lijkt niet op een roepnaam.
+A grid is 2 letters, 2 digits and optionally 2 letters (KO24 / KO24pq).	Een vakje bestaat uit 2 letters, 2 cijfers en optioneel 2 letters (KO24 / KO24pq).
+Callsign of	Roepnaam van
+OnAir transmits only after you press Arm. It warns you when no licence is set or the signal lies outside an amateur band or your country's plan, and then leaves the decision to you: you are responsible for being allowed to transmit. Your own licence class and band plan are yours to follow.	OnAir zendt pas uit nadat je op Scherp zet. Het waarschuwt je wanneer er geen vergunning is ingesteld of het signaal buiten een amateurband of het bandplan van je land ligt, en laat de beslissing dan aan jou: je bent zelf verantwoordelijk dat je mag zenden. Je eigen vergunningsklasse en bandplan moet je zelf volgen.
+You are also responsible for your hardware: overdriving the output or a long duty cycle can damage the radio. While you transmit, and for 10 minutes after, nothing is uploaded to the OnAir map server.	Je bent ook verantwoordelijk voor je hardware: de uitgang overbelasten of een lange duty cycle kan de radio beschadigen. Terwijl je zendt, en 10 minuten daarna, wordt er niets naar de OnAir-kaartserver geüpload.
+Licence class	Vergunningsklasse
+choose or type	kies of typ
+Use the region of my grid	Gebruik de regio van mijn vakje
+The band bar warns when the dial is outside your region's band.	De bandbalk waarschuwt wanneer de afstemming buiten de band van je regio ligt.
+I hold an amateur licence for this callsign and will follow its rules	Ik heb een amateurvergunning voor deze roepnaam en volg de regels ervan
+Without it OnAir warns you when you transmit: you are responsible for being allowed to.	Zonder deze vergunning waarschuwt OnAir je bij het zenden: je bent zelf verantwoordelijk dat je mag zenden.
+Written into the log (TX_PWR) and shown to you; OnAir does not set the rig's power.	Wordt in het logboek geschreven (TX_PWR) en aan je getoond; OnAir stelt het vermogen van het apparaat niet in.
+Callsign lookup (optional)	Roepnaamzoeker (optioneel)
+PTT: a Hamlib rig keys the transmitter over CAT; none means VOX (the rig keys on the audio). Audio out is the sound card that feeds the rig. Receive audio comes from the radio source chosen in the toolbar (an SDR, or the rig's sound card as an audio source).	PTT: een Hamlib-apparaat schakelt de zender in via CAT; geen betekent VOX (het apparaat schakelt op het geluid). Audio-uit is de geluidskaart die het apparaat voedt. Ontvangstgeluid komt van de radiobron die je in de werkbalk kiest (een SDR, of de geluidskaart van het apparaat als audiobron).
+Start with a low level and raise it until the rig shows a little power and no ALC.	Begin met een laag niveau en verhoog het tot het apparaat een beetje vermogen toont en geen ALC.
+licence class	vergunningsklasse
+power	vermogen
+antenna	antenne
+Next: pick a band in the band bar, wait for the decodes, then double click a CQ (or press F7 to answer the best one). Arm TX before the first transmission. F1 opens the guide.	Volgende: kies een band in de bandbalk, wacht op de decodes, dubbelklik dan op een CQ (of druk op F7 om de beste te beantwoorden). Zet TX scherp voor de eerste uitzending. F1 opent de gids.
+Arm TX has no shortcut on purpose: it is always a click.	Zet TX scherp heeft bewust geen sneltoets: het is altijd een klik.
+Keyboard shortcuts	Sneltoetsen
+The dial frequency (MHz). The band bar below goes to the frequency you last used on that band in this mode.	De afstemfrequentie (MHz). De bandbalk eronder gaat naar de frequentie die je het laatst in deze modus op die band gebruikte.
+Receive level. Right click to calibrate it to S units (enter what a known signal reads in dBm).	Ontvangstniveau. Rechtsklik om het te kalibreren op S-eenheden (vul in wat een bekend signaal in dBm aangeeft).
+dBm = dBFS +	dBm = dBFS +
+0 = not calibrated. S9 is -73 dBm below 30 MHz and -93 dBm above.	0 = niet gekalibreerd. S9 is -73 dBm onder 30 MHz en -93 dBm erboven.
+Usual	Gebruikelijk
+Back to the usual frequency of this mode on this band (forgets the remembered one).	Terug naar de gebruikelijke frequentie van deze modus op deze band (vergeet de onthouden).
+More modes	Meer modi
+Every other amateur mode OnAir decodes (JS8Call, SSTV, digital voice, packet, SSB / AM / FM): opens its own screen. Your log, callbook and spots stay in the Ham view.	Elke andere amateurmodus die OnAir decodeert (JS8Call, SSTV, digitale spraak, pakket, SSB / AM / FM): opent zijn eigen scherm. Je logboek, callbook en spots blijven in de Ham-weergave.
+Spot sources (off by default)	Spotbronnen (standaard uit)
+Privacy: a DX cluster and the Reverse Beacon Network are telnet servers that ask for your callsign; OnAir sends only that. POTA and SOTA spots are read from their public pages; nothing about you is sent. PSK Reporter is asked which stations heard your callsign (the callsign is in the request). Nothing runs while it is off.	Privacy: een DX-cluster en het Reverse Beacon Network zijn telnetservers die naar je roepnaam vragen; OnAir stuurt alleen die. POTA- en SOTA-spots worden van hun openbare pagina's gelezen; er wordt niets over jou verstuurd. PSK Reporter wordt gevraagd welke zenders je roepnaam hebben gehoord (de roepnaam zit in het verzoek). Er draait niets zolang het uit staat.
+DX cluster	DX-cluster
+cluster host	clusterhost
+RBN (CW, RTTY)	RBN (CW, RTTY)
+RBN digital (FT8, FT4)	RBN digitaal (FT8, FT4)
+PSK Reporter: who hears me	PSK Reporter: wie hoort mij
+Enter your callsign first: the cluster, RBN and PSK Reporter need it.	Vul eerst je roepnaam in: het cluster, RBN en PSK Reporter hebben die nodig.
+Alert on needed stations	Waarschuw bij nodige zenders
+new DXCC	nieuw DXCC
+on a new band	op een nieuwe band
+in a new mode	in een nieuwe modus
+new zone	nieuwe zone
+new state	nieuwe staat
+new grid	nieuw vakje
+new prefix	nieuw prefix
+watch list: calls or patterns, e.g. 3Y0J VP8* */MM	watchlist: roepnamen of patronen, bijvoorbeeld 3Y0J VP8* */MM
+Last alert:	Laatste waarschuwing:
+This band only	Alleen deze band
+Needed only	Alleen nodige
+works split	werkt split
+transmit on	zenden op
+Forget the split	Vergeet de split
+Needed	Nodig
+Ref	Ref
+Spotter	Spotter
+Parks on the Air, Summits on the Air, WWFF and IOTA. While an activation runs, every logged QSO carries your reference (MY_SIG, MY_POTA_REF ...). A station picked from a POTA or SOTA spot gets its reference in the log too.	Parks on the Air, Summits on the Air, WWFF en IOTA. Zolang een activatie loopt, krijgt elke gelogde QSO je referentie (MY_SIG, MY_POTA_REF ...). Een station dat je uit een POTA- of SOTA-spot kiest, krijgt ook zijn referentie in het logboek.
+My reference	Mijn referentie
+does not look like a reference of this program	lijkt niet op een referentie van dit programma
+Restart the activation now	Start de activatie nu opnieuw
+Start the activation	Start de activatie
+activated	geactiveerd
+QSOs still needed today	QSO's die vandaag nog nodig zijn
+Export the POTA file for 	Exporteer het POTA-bestand voor 
+Upload the file at pota.app yourself; OnAir does not send it.	Upload het bestand zelf op pota.app; OnAir stuurt het niet.
+Export the SOTA CSV	Exporteer het SOTA-CSV-bestand
+Hunting	Jagen
+Stations picked from POTA / SOTA spots; their reference goes into the log with the QSO.	Stations gekozen uit POTA- / SOTA-spots; hun referentie gaat met de QSO in het logboek.
+Clear the list	Wis de lijst
+Optional. With an account at QRZ.com (XML subscription) or HamQTH, OnAir looks up the name, QTH and grid of the station you work. Your user name and password stay in OnAir's settings on this computer and are sent only to that service, over HTTPS, in the request body. Off: only the cache and your own log are used.	Optioneel. Met een account bij QRZ.com (XML-abonnement) of HamQTH zoekt OnAir de naam, QTH en het vakje op van het station waarmee je werkt. Je gebruikersnaam en wachtwoord blijven in de instellingen van OnAir op deze computer en worden alleen naar die dienst gestuurd, via HTTPS, in de aanvraag. Uit: alleen de cache en je eigen logboek worden gebruikt.
+Online lookup	Online opzoeken
+User	Gebruiker
+Calls in the cache:	Roepnamen in de cache:
+county	county
+uses LoTW	gebruikt LoTW
+uses eQSL	gebruikt eQSL
+looking up...	zoeken...
+lookup	opzoeken
+Country (ISO code)	Land (ISO-code)
+no built-in band plan for it: the region is used	geen ingebouwd bandplan ervoor: de regio wordt gebruikt
+Use my position: 	Gebruik mijn positie: 
+Antennas	Antennes
+e.g. dipole 40 m, 3 el Yagi	bijvoorbeeld dipool 40 m, 3-el Yagi
+Band hopping	Bandwisselen
+While no QSO runs, the band follows the schedule (UTC). "auto" picks the band with the most decodes in the last hour and visits every band now and then.	Zolang er geen QSO loopt, volgt de band het schema (UTC). "auto" kiest de band met de meeste decodes in het laatste uur en bezoekt af en toe elke band.
+now:	nu:
+Logbook tools: Cabrillo, QSL confirmations, backups, LoTW	Logboekhulpmiddelen: Cabrillo, QSL-bevestigingen, back-ups, LoTW
+Import Cabrillo	Importeer Cabrillo
+QSL confirmations from a downloaded ADIF file:	QSL-bevestigingen uit een gedownload ADIF-bestand:
+Back up the log now	Maak nu een back-up van het logboek
+backups (one a day, the last 30 kept) in	back-ups (één per dag, de laatste 30 worden bewaard) in
+OnAir does not hold your LoTW certificate. With TQSL installed, OnAir writes the QSOs not yet sent to a file and asks TQSL to sign and upload it; TQSL uses your own certificate and station location.	OnAir bewaart je LoTW-certificaat niet. Met TQSL geïnstalleerd schrijft OnAir de QSO's die nog niet zijn verstuurd naar een bestand en vraagt TQSL dat te ondertekenen en te uploaden; TQSL gebruikt je eigen certificaat en stationslocatie.
+TQSL program	TQSL-programma
+Station location	Stationslocatie
+Sign and upload with TQSL	Ondertekenen en uploaden met TQSL
+TQSL is running...	TQSL draait...
+Logbook uploads (off by default)	Logboekuploads (standaard uit)
+Privacy: when a service is switched on, each logged QSO is sent to it over HTTPS: the other station's callsign and grid, mode, band and frequency, the reports, the UTC time, and your own callsign and grid. Nothing else, and nothing at all while a service is off. Your keys and passwords stay on this computer and go only to that service. LoTW is not supported (it needs TQSL certificates): export the ADIF log and sign it with TQSL.	Privacy: wanneer een dienst aan staat, wordt elke gelogde QSO via HTTPS naar die dienst gestuurd: de roepnaam en het vakje van het andere station, modus, band en frequentie, de rapporten, de UTC-tijd, en je eigen roepnaam en vakje. Niets anders, en helemaal niets zolang een dienst uit staat. Je sleutels en wachtwoorden blijven op deze computer en gaan alleen naar die dienst. LoTW wordt niet ondersteund (het heeft TQSL-certificaten nodig): exporteer het ADIF-logboek en onderteken het met TQSL.
+Upload automatically after logging	Automatisch uploaden na het loggen
+QRZ API key	QRZ API-sleutel
+Club Log email	Club Log e-mail
+Club Log app password	Club Log app-wachtwoord
+Club Log API key	Club Log API-sleutel
+eQSL user	eQSL-gebruiker
+eQSL password	eQSL-wachtwoord
+Upload now	Nu uploaden
+Waiting	Wachten
+Slots: blue heard, red sent, orange not sent; outlined: your next transmissions; E / O even / odd	Slots: blauw gehoord, rood verzonden, oranje niet verzonden; omlijnd: je volgende uitzendingen; E / O even / oneven
+Sub-mode	Submodus
+not an amateur band: you are responsible for being allowed to transmit here	geen amateurband: je bent zelf verantwoordelijk dat je hier mag zenden
+Setup	Instellen
+Station setup: callsign, grid, licence, band plan, power, antenna, rig and audio (F2)	Stationsinstelling: roepnaam, vakje, vergunning, bandplan, vermogen, antenne, apparaat en audio (F2)
+Enter your callsign and a 4 or 6 character grid locator.	Vul je roepnaam en een locator van 4 of 6 tekens in.
+No licence set: you are responsible for being allowed to transmit.	Geen vergunning ingesteld: je bent zelf verantwoordelijk dat je mag zenden.
+PTT rig	PTT-apparaat
+Audio out	Audio-uit
+Audio level into the rig. Set it so the rig shows no ALC action and the power stays low.	Audioniveau naar het apparaat. Stel het zo in dat het apparaat geen ALC-actie toont en het vermogen laag blijft.
+Split (fake it)	Split (nagebootst)
+Slot modes with a CAT rig: for each transmission the rig's dial moves in 500 Hz steps so your audio stays between 1500 and 2000 Hz (cleaner, no harmonics in the passband), and comes back after. The RF frequency is the same.	Slotmodi met een CAT-apparaat: voor elke uitzending schuift de afstemming van het apparaat in stappen van 500 Hz zodat je audio tussen 1500 en 2000 Hz blijft (schoner, geen harmonischen in de doorlaat), en komt daarna terug. De RF-frequentie blijft gelijk.
+Stops at once: the burst is cut, PTT released, the QSO and the beacon stopped, TX disarmed (Esc)	Stopt direct: de uitzending wordt afgebroken, PTT losgelaten, de QSO en het baken gestopt, TX ontscherpt (Esc)
+Nothing is sent unless this is armed. Without a licence, outside the amateur bands or outside your country's plan OnAir warns you and still sends: you are responsible. Disarmed again when you halt or the watchdog fires.	Er wordt niets verstuurd tenzij dit scherp staat. Zonder vergunning, buiten de amateurbanden of buiten het bandplan van je land waarschuwt OnAir je en zendt toch: jij bent verantwoordelijk. Wordt weer ontscherpt wanneer je stopt of de waakhond afgaat.
+Hold TX frequency: calling a station does not move your TX frequency to theirs.	TX-frequentie vasthouden: een station oproepen verplaatst je TX-frequentie niet naar die van hen.
+Auto-seq	Automatische volgorde
+Answers the replies to your CQ or call by itself: report, R-report, RR73, 73.	Beantwoordt zelf de reacties op je CQ of oproep: rapport, R-rapport, RR73, 73.
+TX slot	TX-slot
+Even	Even
+Odd	Oneven
+1 slot in	1 slot op
+Duty cycle: one 2 minute slot in N. 1 sends in every slot: a long duty cycle can damage the radio.	Duty cycle: één slot van 2 minuten op N. 1 zendt in elk slot: een lange duty cycle kan de radio beschadigen.
+Stop beacon	Baken stoppen
+Start beacon	Baken starten
+Call CQ in your TX slots (F6)	Roep CQ in je TX-slots (F6)
+Answer best CQ	Beantwoord de beste CQ
+Calls the most wanted CQ of the last slot: a new DXCC first, then new on the band, a new grid, not worked before, the strongest (F7)	Roept de meest gewilde CQ van het laatste slot: eerst een nieuw DXCC, dan nieuw op de band, een nieuw vakje, nog niet gewerkt, de sterkste (F7)
+Clear DX	DX wissen
+Ends the QSO without sending anything more (F4)	Beëindigt de QSO zonder nog iets te sturen (F4)
+What your CQ says: CQ DX asks for distant stations only, CQ POTA for park hunters ...	Wat je CQ zegt: CQ DX vraagt alleen om verre stations, CQ POTA voor parkjagers ...
+Field Day: your class and ARRL / RAC section, e.g. 2B EMA	Field Day: je klasse en ARRL- / RAC-sectie, bijvoorbeeld 2B EMA
+RTTY Roundup: 579 and your state / province, or a serial number from DX, e.g. 579 MA or 579 0001	RTTY Roundup: 579 en je staat / provincie, of een serienummer van DX, bijvoorbeeld 579 MA of 579 0001
+Rig and audio	Apparaat en audio
+Automation: band hopping	Automatisering: bandwisselen
+Receive audio before the AGC. Keep it out of the red: about -30 to -10 dBFS is good.	Ontvangstaudio vóór de AGC. Houd hem uit het rood: ongeveer -30 tot -10 dBFS is goed.
+The audio level sent to the rig while transmitting (the Level slider). The rig's own ALC and power meters are what count.	Het audioniveau dat tijdens het zenden naar het apparaat gaat (de schuifregelaar Niveau). Tellen doen de eigen ALC- en vermogensmeters van het apparaat.
+Logged	Gelogd
+Answer this CQ	Beantwoord deze CQ
+Call this station	Roep dit station op
+Set my TX frequency here	Zet mijn TX-frequentie hier
+QSOs with this call in the log	QSO's met deze roepnaam in het logboek
+Worked before:	Eerder gewerkt:
+Split: they listen on	Split: zij luisteren op
+Set the rig's split	Stel de split van het apparaat in
+Split off	Split uit
+Pick a station in the list, or call CQ	Kies een station uit de lijst, of roep CQ
+Not armed: nothing will be sent	Niet scherp: er wordt niets verstuurd
+free text or a macro	vrije tekst of een macro
+Send next	Verstuur volgende
+Cancel the chosen message	Annuleer het gekozen bericht
+Delete this macro	Verwijder deze macro
+Keep as a macro	Bewaar als macro
+Contest	Wedstrijd
+Last logged:	Laatst gelogd:
+Open the log	Open het logboek
+no text yet	nog geen tekst
+Change dB	Verandering dB
+Sudden change	Plotselinge verandering
+out of span	buiten bereik
+level, one value per minute (right = now)	niveau, één waarde per minuut (rechts = nu)
+the history starts after the first minute	de geschiedenis begint na de eerste minuut
+sudden changes	plotselinge veranderingen
+A step of more than the threshold within ten minutes on a station that is clearly present is marked. Sunrise and sunset along the path also change a signal (slowly); check a mark against the GOES X-ray flux before calling it a flare.	Een sprong groter dan de drempel binnen tien minuten bij een station dat duidelijk aanwezig is, wordt gemarkeerd. Zonsopkomst en zonsondergang langs het pad veranderen een signaal ook (langzaam); controleer een markering met de GOES-röntgenflux voordat je het een flare noemt.
+noise power	ruisvermogen
+sidereal time	sterrentijd
+absorption	absorptie
+quiet-day curve	curve van een rustige dag
+interference rejected	storing verworpen
+Absorption, one value per minute (right = now)	Absorptie, één waarde per minuut (rechts = nu)
+Noise power, one value per minute	Ruisvermogen, één waarde per minuut
+Needs a receiver whose gain does not change (turn off automatic gain), an antenna that looks straight up, and a clean frequency near 30 MHz. A gain change looks like absorption.	Heeft een ontvanger nodig waarvan de versterking niet verandert (zet automatische versterking uit), een antenne die recht omhoog kijkt, en een schone frequentie nabij 30 MHz. Een versterkingswijziging lijkt op absorptie.
+observed	waargenomen
+best S/N	beste S/N
+detected	gedetecteerd
+not detected: needs 7	niet gedetecteerd: heeft 7 nodig
+period, DM	periode, DM
+Folded profile (one pulse period)	Gevouwen profiel (één pulsperiode)
+S/N against dispersion measure	S/N tegen dispersiemaat
+S/N against period	S/N tegen periode
+What antenna this needs	Welke antenne hiervoor nodig is
+A pulsar is thousands of times weaker than the noise in a single sample. It shows only after minutes to hours of folding, and only if the antenna collects enough: roughly one square metre of effective area with a low-noise amplifier at the feed (a dish of 1.5 to 2 m, or an array of several long Yagis) for the brightest northern pulsar B0329+54 at 408 MHz. A whip, a discone or a wideband dipole (0.1 m2) will not show any pulsar. The numbers come from the radiometer equation below and from simulated data; this mode has not been tested on a real pulsar.	Een pulsar is duizenden keren zwakker dan de ruis in één meting. Hij komt pas na minuten tot uren vouwen naar boven, en alleen als de antenne genoeg opvangt: ongeveer één vierkante meter effectief oppervlak met een ruisarme versterker bij de voeding (een schotel van 1,5 tot 2 m, of een array van meerdere lange Yagi's) voor de helderste noordelijke pulsar B0329+54 op 408 MHz. Een zweepantenne, een discone of een breedbanddipool (0,1 m2) toont geen enkele pulsar. De getallen komen uit de radiometervergelijking hieronder en uit gesimuleerde data; deze modus is nog niet getest op een echte pulsar.
+flux (Jy)	flux (Jy)
+system temperature (K)	systeemtemperatuur (K)
+hours	uren
+effective area for S/N 5	effectief oppervlak voor S/N 5
+bottom	onder
+top	boven
+per column, newest on the right	per kolom, nieuwste rechts
+Published Hz	Gepubliceerde Hz
+Found Hz	Gevonden Hz
+dB over baseline	dB boven basislijn
+Five minute average spectrum, dB over the baseline	Vijf minuten gemiddeld spectrum, dB boven de basislijn
+events	gebeurtenissen
+Notify on openings	Melden bij openingen
+A system notification when the beacon is heard in two checks in a row (opening) and when it is gone for two checks (end).	Een systeemmelding wanneer het baken in twee controles na elkaar wordt gehoord (opening) en wanneer het twee controles lang weg is (einde).
+Events per UTC hour of the day	Gebeurtenissen per UTC-uur van de dag
+Copy events (CSV)	Kopieer gebeurtenissen (CSV)
+Copy trend (CSV)	Kopieer trend (CSV)
+Save CSV files	Sla CSV-bestanden op
+could not write to the data folder	kon niet naar de gegevensmap schrijven
+Event list	Gebeurtenislijst
+Set the receiver position (Tuner, Locate): the Moon is found from it.	Stel de positie van de ontvanger in (Tuner, Locaties): de Maan wordt daaruit berekend.
+Moon azimuth	Maan-azimut
+Moon elevation	Maanhoogte
+Next moonrise (local)	Volgende maanopkomst (lokaal)
+Next moonset (local)	Volgende maanondergang (lokaal)
+Echo Doppler at tuned frequency	Echo-Doppler op de afgestemde frequentie
+Save one PNG per UTC day	Sla één PNG per UTC-dag op
+averaged message	gemiddeld bericht
+automatic settings	automatische instellingen
+off (manual)	uit (handmatig)
+Automatic settings: the receiver finds the variant, the tone, the element length or the search range itself. Changing a manual value turns Auto off for this mode.	Automatische instellingen: de ontvanger zoekt zelf de variant, de toon, de elementlengte of het zoekbereik. Een handmatige waarde wijzigen zet Auto voor deze modus uit.
+ADVANCED	GEAVANCEERD
+Tone (Hz)	Toon (Hz)
+Element length (s)	Elementlengte (s)
+Dash below the dot frequency	Streepje onder de puntfrequentie
+Step threshold	Drempel sprong
+Longitude (deg E)	Lengtegraad (graden O)
+Event threshold	Drempel gebeurtenis
+Periods are from memory and drift with the Earth's motion; the search covers 0.02 % around the period. Check the ATNF pulsar catalogue before a long run.	Periodes komen uit het geheugen en verschuiven met de beweging van de Aarde; de zoektocht dekt 0,02 % aan weerszijden van de periode. Controleer de ATNF-pulsarcatalogus voor een lange run.
+Search now##psr	Nu zoeken##psr
+Detection threshold (0 = automatic)	Detectiedrempel (0 = automatisch)
+Schumann transients, Jove and CALLISTO bursts: dB over the background. Whistlers: path score. Moon echo and beacon openings: sigma over the noise. Lower finds weaker events and more false ones.	Schumann-transiënten, Jove- en CALLISTO-uitbarstingen: dB boven de achtergrond. Whistlers: padscore. Maanecho en openingen van bakens: sigma boven de ruis. Lager vindt zwakkere gebeurtenissen en meer valse.
+Solar flare at 17 minutes	Zonnevlam om 17 minuten
+Pulse S/N over the band	Puls-S/N over de band
+The lower sideband is much worse: probably a station on the channel below. The decoder relies on the cleaner side.	De onderste zijband is veel slechter: waarschijnlijk een station op het kanaal eronder. De decoder vertrouwt op de schonere kant.
+The upper sideband is much worse: probably a station on the channel above. The decoder relies on the cleaner side.	De bovenste zijband is veel slechter: waarschijnlijk een station op het kanaal erboven. De decoder vertrouwt op de schonere kant.
+Traffic map	Verkeerskaart
+My ionosphere	Mijn ionosfeer
+What this receiver has heard, by band: beacons (NCDXF/IARU, Long Dashes, single letters, carriers) and the FT8 / FT4 / FT2 / WSPR stations decoded in the HF digital screen. 	Wat deze ontvanger per band heeft gehoord: bakens (NCDXF/IARU, Long Dashes, losse letters, dragers) en de FT8- / FT4- / FT2- / WSPR-stations die in het digitale HF-scherm zijn gedecodeerd. 
+What this receiver has actually heard, kept in a local file (30 days, 4 MB) and never uploaded: FT8 / FT4 / WSPR stations with a locator and beacons 	Wat deze ontvanger echt heeft gehoord, bewaard in een lokaal bestand (30 dagen, 4 MB) en nooit geüpload: FT8- / FT4- / WSPR-stations met een locator en bakens 
+Set your position (ADS-B antenna position) first: the paths start there.	Stel eerst je positie in (positie van de ADS-B-antenne): de paden beginnen daar.
+Decodes needed in a distance bin before a band counts as heard there (for the estimate).	Decodes nodig in een afstandsklasse voordat een band daar als gehoord telt (voor de schatting).
+Forget all	Vergeet alles
+Heard, per band and UTC hour (colour: best SNR)	Gehoord, per band en UTC-uur (kleur: beste SNR)
+Reception map (paths coloured by SNR red to green, shaded: night, orange line: terminator, yellow dot: sub-solar point)	Ontvangstkaart (paden gekleurd naar SNR van rood tot groen, gearceerd: nacht, oranje lijn: terminator, gele stip: subzonnepunt)
+MUF estimate per distance = the highest band with decodes there (an observation, not a model), and the model's MUF now	MUF-schatting per afstand = de hoogste band met decodes daar (een waarneming, geen model), en de MUF van het model nu
+Predicted vs observed (green: agree, orange: heard but not predicted, blue: predicted open but not heard, grey: no data)	Voorspeld tegen waargenomen (groen: overeen, oranje: gehoord maar niet voorspeld, blauw: voorspeld open maar niet gehoord, grijs: geen gegevens)
+Automatic listens for FreeDV 700D, 700E and 1600 at the same time.	Automatisch luisteren naar FreeDV 700D, 700E en 1600 tegelijk.
+%s may be a busted copy: %s	%s is misschien een kapotte kopie: %s
+Auto##ftx	Auto##ftx
+Listens with every sub-mode and period at once and shows what decodes; a wrong one fails its check. Uses more CPU than one setting.	Luistert tegelijk naar elke submodus en periode en toont wat decodeert; een verkeerde faalt bij de controle. Gebruikt meer cpu dan één instelling.
+manual settings (Advanced)	handmatige instellingen (Geavanceerd)
+Auto: listening on every setting	Auto: luistert naar elke instelling
+Found: %g s	Gevonden: %g s
+Found: %s, %g s	Gevonden: %s, %g s
+Found: %s	Gevonden: %s
+Advanced##ftxopt	Geavanceerd##ftxopt
+Changing one of these turns Auto off.	Eén van deze wijzigen zet Auto uit.
+The same position as in every other mode (ADS-B antenna position, Passes, Map). It is marked on the map below.	Dezelfde positie als in elke andere modus (positie van de ADS-B-antenne, Passen, Kaart). Hij staat op de kaart hieronder aangegeven.
+computer clock corrected by %+.1f s	computerklok gecorrigeerd met %+.1f s
+no band on this hour	geen band op dit uur
+: no dial frequency for this mode	: geen afstemfrequentie voor deze modus
+now 	nu 
+Band hopping##hfhop	Bandwisselen##hfhop
+Hop bands every 2 minutes	Wissel elke 2 minuten van band
+For one narrow radio: at the start of each 2-minute slot the dial moves to the next band switched on for this UTC hour. The radio follows when it is under OnAir's control.	Voor één smalle radio: aan het begin van elk slot van 2 minuten gaat de afstemming naar de volgende band die voor dit UTC-uur aan staat. De radio volgt wanneer hij onder controle van OnAir staat.
+Coordinated (the same band as other stations)	Gecoördineerd (dezelfde band als andere stations)
+The 20-minute cycle 160, 80, 60, 40, 30, 20, 17, 15, 12, 10 m, one band per 2-minute slot from the hour, as WSJT-X's coordinated hopping. A band you switched off gives its slot to the next one. Your own frequencies are not part of that cycle: with this on they are used only in an hour where no standard band is ticked; switch it off to hop to them in turn.	De cyclus van 20 minuten 160, 80, 60, 40, 30, 20, 17, 15, 12, 10 m, één band per slot van 2 minuten vanaf het hele uur, zoals het gecoördineerde wisselen van WSJT-X. Een band die je hebt uitgezet geeft zijn slot aan de volgende. Je eigen frequenties horen niet bij die cyclus: met dit aan worden ze alleen gebruikt in een uur waarin geen standaardband is aangevinkt; zet het uit om er om de beurt naartoe te wisselen.
+copy down	noteer
+Your own frequencies	Je eigen frequenties
+The dial frequency in MHz (upper sideband), for example 14.0910 for a DXpedition. Any frequency from 100 kHz to 1.3 GHz is accepted; one outside the amateur bands or away from the usual dial only gets a warning.	De afstemfrequentie in MHz (bovenzijband), bijvoorbeeld 14.0910 voor een DXpedition. Elke frequentie van 100 kHz tot 1,3 GHz wordt geaccepteerd; een frequentie buiten de amateurbanden of ver van de gebruikelijke afstemming krijgt alleen een waarschuwing.
+label (optional)	label (optioneel)
+Hop to this frequency (when its mode is the one shown here and the hour is ticked in the table).	Wissel naar deze frequentie (wanneer de modus de hier getoonde is en het uur in de tabel is aangevinkt).
+RSID heard	RSID gehoord
+Finds the tones and bandwidth, or the variant, from the signal and tries them on the decoder. Follows the signal when it changes.	Zoekt de tonen en bandbreedte, of de variant, uit het signaal en probeert ze op de decoder. Volgt het signaal wanneer het verandert.
+Auto: starts with the receiver	Auto: start met de ontvanger
+Found: %d tones, %d Hz	Gevonden: %d tonen, %d Hz
+Auto: listening...	Auto: luistert...
+Advanced##kbd	Geavanceerd##kbd
+The audio frequency of the middle of the signal, 300 .. 3500 Hz from the dial. Click the signal in the spectrum or waterfall to set it: the dial stays where it is.	De audiofrequentie van het midden van het signaal, 300 .. 3500 Hz vanaf de afstemming. Klik op het signaal in het spectrum of de waterval om hem in te stellen: de afstemming blijft waar hij is.
+Finds the speed, shift and polarity from the signal and follows it when it changes. Needs about 6 s of signal.	Zoekt de snelheid, verschuiving en polariteit uit het signaal en volgt het wanneer het verandert. Heeft ongeveer 6 s signaal nodig.
+Found: %g baud, %g Hz shift, %s	Gevonden: %g baud, %g Hz verschuiving, %s
+reversed	omgekeerd
+normal	normaal
+Auto: no RTTY found yet	Auto: nog geen RTTY gevonden
+Auto: listening for RTTY...	Auto: luistert naar RTTY...
+Advanced##rtty	Geavanceerd##rtty
+Reverse	Omkeren
+The mark tone is the upper one (normal: the lower one).	De markeertoon is de hogere (normaal: de lagere).
+Weather reports (SYNOP land stations, SHIP ships) found in the text, newest first	Weerberichten (SYNOP-landstations, SHIP-schepen) gevonden in de tekst, nieuwste eerst
+Copy reports	Kopieer berichten
+SITOR-A / AMTOR (ARQ) links are monitored too: both stations, repeats dropped. Tested on simulated signals.	SITOR-A / AMTOR (ARQ)-verbindingen worden ook bewaakt: beide stations, herhalingen vervallen. Getest op gesimuleerde signalen.
+SITOR-A	SITOR-A
+selective call	selectieve oproep
+Save...	Opslaan...
+no SITOR-A link heard yet	nog geen SITOR-A-verbinding gehoord
+Never	Nooit
+Remove after	Verwijder na
+Take an aircraft off the map and the list this long after its last transmission. Never keeps every aircraft.	Haal een vliegtuig zo lang na zijn laatste uitzending van de kaart en de lijst. Nooit houdt elk vliegtuig vast.
+Only aircraft with a position	Alleen vliegtuigen met een positie
+Nearby	In de buurt
+Band and channels	Band en kanalen
+Automatic (needs a start-of-message pattern)	Automatisch (heeft een startpatroon voor berichten nodig)
+2400 bit/s coded, short	2400 bit/s gecodeerd, kort
+1200 bit/s coded, short	1200 bit/s gecodeerd, kort
+600 bit/s coded, short	600 bit/s gecodeerd, kort
+300 bit/s coded, short	300 bit/s gecodeerd, kort
+150 bit/s coded, short	150 bit/s gecodeerd, kort
+75 bit/s coded, short	75 bit/s gecodeerd, kort
+3600 bit/s uncoded	3600 bit/s ongecodeerd
+2400 bit/s uncoded	2400 bit/s ongecodeerd
+1200 bit/s uncoded	1200 bit/s ongecodeerd
+Baud (0 = automatic)	Baud (0 = automatisch)
+Shift Hz (0 = automatic)	Verschuiving Hz (0 = automatisch)
+Encrypted traffic stays as bytes; nothing is decrypted.	Versleuteld verkeer blijft als bytes; er wordt niets ontsleuteld.
+Plain-text channels are shown; encrypted streams only by speed and bit count. Nothing is decrypted.	Kanalen in klare tekst worden getoond; versleutelde stromen alleen op snelheid en aantal bits. Er wordt niets ontsleuteld.
+Frame structure only: the bit mapping and codes of Link 11 are not public.	Alleen de framestructuur: de bitindeling en codes van Link 11 zijn niet openbaar.
+channels on	kanalen aan
+Doppler tone offset	Doppler-toonverschuiving
+frequency error	frequentiefout
+3G-ALE PDUs	3G-ALE PDU's
+STANAG 5066 D_PDUs	STANAG 5066 D_PDU's
+tone centre	toonmidden
+shift	verschuiving
+good / bad	goed / slecht
+follow	volgen
+no payload heard yet	nog geen lading gehoord
+Alt m	Hoogte m
+Climb m/s	Stijging m/s
+Batt V	Accu V
+Sats	Sats
+waiting for samples	wacht op samples
+no payload decoded yet	nog geen lading gedecodeerd
+frequency	frequentie
+payload ID	lading-ID
+packet	pakket
+position	positie
+altitude	hoogte
+climb	stijging
+satellites	satellieten
+temperature	temperatuur
+battery	accu
+from you	van jou
+copy sentence	kopieer zin
+copy position	kopieer positie
+Sentence	Zin
+Payload IDs: one "id, callsign" per line (the format of horusdemodlib's payload_id_list.txt). Custom fields: the JSON of 	Lading-ID's: één "id, roepnaam" per regel (het formaat van horusdemodlib's payload_id_list.txt). Eigen velden: de JSON van 
+Payload IDs	Lading-ID's
+Custom fields (v2 bytes 21 to 29)	Eigen velden (v2-bytes 21 tot 29)
+Defaults	Standaardwaarden
+start the receiver to see balloons	start de ontvanger om ballonnen te zien
+%zu heard, %d active	%zu gehoord, %d actief
+span search	bereik zoeken
+Tones Hz	Tonen Hz
+Packets / syncs	Pakketten / syncs
+ (dial)	 (afstemming)
+Horus Binary	Horus Binary
+RTTY	RTTY
+Altitude against time	Hoogte tegen tijd
+Dial channel: spectrum and the tones followed	Afstemkanaal: spectrum en de gevolgde tonen
+Payloads	Ladingen
+CHANNELS	KANALEN
+How many balloons are followed at once (1: the dial channel only).	Hoeveel ballonnen tegelijk worden gevolgd (1: alleen het afstemkanaal).
+clear list	wis lijst
+SNR of each balloon in 3 kHz. Horus Binary decodes down to about -6 dB, RTTY 100 Bd to about 0 dB.	SNR van elke ballon in 3 kHz. Horus Binary decodeert tot ongeveer -6 dB, RTTY 100 Bd tot ongeveer 0 dB.
+mirrored (LSB)	gespiegeld (LSB)
+Threads	Threads
+The integrations file could not be read:	Het integratiebestand kon niet worden gelezen:
+Aircraft (ADS-B)	Vliegtuigen (ADS-B)
+ACARS	ACARS
+VDL Mode 2	VDL Mode 2
+HFDL	HFDL
+Pagers	Pagers
+Ships (AIS)	Schepen (AIS)
+DSC	DSC
+Radiosondes	Radiosondes
+GNSS	GNSS
+LoRa and mesh	LoRa en mesh
+Bluetooth	Bluetooth
+Drone Remote ID	Drone Remote ID
+Signals (SARSAT, beacons, ...)	Signalen (SARSAT, bakens, ...)
+Text messages (Inmarsat-C, Aero, NAVTEX ...)	Tekstberichten (Inmarsat-C, Aero, NAVTEX ...)
+Digital voice calls (who called whom, never audio)	Digitale spraakoproepen (wie belde wie, nooit audio)
+Sub-GHz sensors (readings)	Sub-GHz-sensoren (metingen)
+HF digital and CW decodes	HF-digitaal en CW-decodes
+FM and DAB text (now playing)	FM- en DAB-tekst (nu aan het spelen)
+Finished pictures	Voltooide beelden
+Plug-in events	Plug-in-gebeurtenissen
+Finished sessions	Voltooide sessies
+Satellite passes	Satellietpassages
+Time signals	Tijdsignalen
+Receiver status	Ontvangerstatus
+Publish to an MQTT broker	Publiceren naar een MQTT-broker
+OnAir connects only to the broker you type here, and only while this is ticked. There is no default server.	OnAir maakt alleen verbinding met de broker die je hier typt, en alleen zolang dit is aangevinkt. Er is geen standaardserver.
+Broker address	Adres van de broker
+e.g. 192.168.1.20 or broker.example.org	bijvoorbeeld 192.168.1.20 of broker.example.org
+Port##mqtt	Poort##mqtt
+TLS (encrypted)	TLS (versleuteld)
+Client id	Client-id
+empty: made up at random	leeg: wordt willekeurig gemaakt
+Example:	Voorbeeld:
+Placeholders: {family} {type} {sub} {mode} {ident} {freq_mhz} {field:NAME}	Plaatshouders: {family} {type} {sub} {mode} {ident} {freq_mhz} {field:NAME}
+Retain messages (the broker keeps the last one per topic)	Berichten bewaren (de broker houdt het laatste per onderwerp)
+Delivery	Aflevering
+Home Assistant discovery	Home Assistant-detectie
+Announces five sensors (last aircraft, vessel, APRS station, pager message, radiosonde) and an online / offline state. The announcements are retained, as Home Assistant expects.	Kondigt vijf sensoren aan (laatste vliegtuig, schip, APRS-station, pagerbericht, radiosonde) en een online- / offlinestatus. De aankondigingen worden bewaard, zoals Home Assistant verwacht.
+Discovery prefix	Detectievoorvoegsel
+State topic base	Basis van statusonderwerp
+Accept commands over MQTT	Opdrachten via MQTT accepteren
+Subscribes to <base>/cmd/<name> and runs the receiver controls: start, stop, frequency (145.5MHz), samplerate, gain, autogain, mode, volume, mute, record (iq, audio, stop). The answer goes to <base>/cmdresult. Receive only: there is no transmit command. Anyone who can publish to your broker can retune this receiver, so give the broker a login.	Abonneert op <base>/cmd/<name> en bedient de ontvangerregelaars: start, stop, frequency (145.5MHz), samplerate, gain, autogain, mode, volume, mute, record (iq, audio, stop). Het antwoord gaat naar <base>/cmdresult. Alleen ontvangen: er is geen zendopdracht. Wie naar je broker kan publiceren, kan deze ontvanger omafstemmen, geef de broker dus een login.
+Send a test message	Stuur een testbericht
+Post every event to a webhook	Stuur elke gebeurtenis naar een webhook
