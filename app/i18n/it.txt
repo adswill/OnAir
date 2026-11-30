@@ -6983,3 +6983,142 @@ Waterfall and detector resolution. A larger FFT separates the echo from the beac
 Analysis bandwidth around the centre. A narrower one lowers the noise, a wider one finds the beacon further from the centre. Restarts the detector.	Banda di analisi attorno al centro. Una più stretta riduce il rumore, una più larga trova il beacon più lontano dal centro. Riavvia il rilevatore.
 Satellites seen in the GRAVES radar's reflection: lines that last longer than a meteor and sweep in Doppler, named from the bistatic Doppler curve of every satellite with known elements (Dijon to your location).	Satelliti visti nella riflessione del radar GRAVES: linee più lunghe di una meteora che scorrono in Doppler, denominate dalla curva Doppler bistatica di ogni satellite con elementi noti (da Digione alla tua posizione).
 echoes	echi
+named	denominato
+No orbital elements yet: open View > Passes once to download them.	Ancora nessun elemento orbitale: apri Visualizza > Passaggi una volta per scaricarli.
+or a neighbour	o un vicino
+NavIC L5, 1176.45 MHz. Needs an L5 antenna, and the satellites are receivable around India only. Checked on simulated signals only.	NavIC L5, 1176,45 MHz. Serve un'antenna L5, e i satelliti si ricevono solo intorno all'India. Verificato solo su segnali simulati.
+Subframes	Sottotrame
+Time of week	Ora della settimana
+Week	Settimana
+Import stations...	Importa stazioni...
+A CSV with one station per line: ident, frequency in kHz, latitude, longitude, name. A heard beacon matches a station with the same ident and a frequency within 1 kHz.	Un CSV con una stazione per riga: ident, frequenza in kHz, latitudine, longitudine, nome. Un beacon ricevuto corrisponde a una stazione con lo stesso ident e una frequenza entro 1 kHz.
+Could not read that file	Impossibile leggere quel file
+Lines skipped	Righe saltate
+Beacons in the band	Beacon nella banda
+Ident	Ident
+Tune to 13.56 MHz and start the receiver. NFC only carries a few centimetres: hold a loop antenna within a few cm of the reader.	Sintonizza 13,56 MHz e avvia il ricevitore. L'NFC arriva solo a pochi centimetri: tieni un'antenna a spira a pochi cm dal lettore.
+No frames yet. NFC only carries a few centimetres: hold a loop antenna within a few cm of the reader, with the card on the reader.	Ancora nessun frame. L'NFC arriva solo a pochi centimetri: tieni un'antenna a spira a pochi cm dal lettore, con la carta appoggiata sul lettore.
+Needs a 2.4 GHz SDR	Serve un SDR a 2,4 GHz
+Radios that reach 2.4 GHz and work here: HackRF One / Pro, PlutoSDR (with the extended frequency range), bladeRF, LimeSDR, USRP B200 / B210 / B205mini. Not possible: RTL-SDR (up to 1.7 GHz), Airspy R2 / Mini, SDRplay RSP1A / RSPduo / RSPdx and sound cards.	Ricevitori che arrivano a 2,4 GHz e funzionano qui: HackRF One / Pro, PlutoSDR (con l'intervallo di frequenza esteso), bladeRF, LimeSDR, USRP B200 / B210 / B205mini. Non possibili: RTL-SDR (fino a 1,7 GHz), Airspy R2 / Mini, SDRplay RSP1A / RSPduo / RSPdx e schede audio.
+Tune to a channel: 2400 + N MHz (N = 0..125). 250 kbit/s, 1 and 2 Mbit/s are tried together.	Sintonizza un canale: 2400 + N MHz (N = 0..125). Vengono provati insieme 250 kbit/s, 1 e 2 Mbit/s.
+Enhanced ShockBurst frames of nRF24L01(+) chips (wireless mice and keyboards, sensors, toys, RC links). The address is not on the air as such: it is found by trying 3 to 5 byte addresses and accepting a frame whose CRC is valid. A frame with a CRC-8 (less certain than a CRC-16 one) is shown once it is seen three times. Frames of other 2.4 GHz systems (Bluetooth LE, Wi-Fi, Zigbee) are not ESB and give no frame.	Frame Enhanced ShockBurst dei chip nRF24L01(+) (mouse e tastiere wireless, sensori, giocattoli, collegamenti RC). L'indirizzo non è trasmesso come tale: si trova provando indirizzi da 3 a 5 byte e accettando un frame con CRC valido. Un frame con CRC-8 (meno certo di un CRC-16) viene mostrato quando è visto tre volte. I frame di altri sistemi a 2,4 GHz (Bluetooth LE, Wi-Fi, Zigbee) non sono ESB e non danno frame.
+ESP32 radio...	Radio ESP32...
+Use an ESP32 board with an nRF24L01+ module on USB instead of an SDR: receive and send nRF24 packets, Bluetooth LE and WiFi networks	Usa una scheda ESP32 con un modulo nRF24L01+ via USB invece di un SDR: ricevi e invia pacchetti nRF24, reti Bluetooth LE e WiFi
+no addresses yet	ancora nessun indirizzo
+by rate	per velocità
+without a frame	senza frame
+no data	nessun dato
+OpenSky identifier: the channel is measured, nothing is decoded	Identificatore OpenSky: il canale viene misurato, nulla viene decodificato
+OpenSky's air interface is not public and its traffic is encrypted.	L'interfaccia radio di OpenSky non è pubblica e il suo traffico è cifrato.
+analysing (about 1.5 s of signal)	analisi in corso (circa 1,5 s di segnale)
+Frequency levels	Livelli di frequenza
+Level spread	Dispersione dei livelli
+Occupied width (90 %)	Larghezza occupata (90 %)
+Burst period	Periodo dei burst
+carrier on	portante accesa
+Continuous carrier	Portante continua
+Patches	Patch
+none heard	nessuno ricevuto
+Supergroup	Supergruppo
+Units on this site	Unità su questo sito
+Talkgroups	Talkgroup
+Follow	Segui
+Where your antenna is (decimal degrees, degrees minutes seconds, or a Maidenhead locator). It gives the distance and bearing of every aircraft. The same setting as the ADS-B screen's.	Dove si trova la tua antenna (gradi decimali, gradi minuti secondi, o locatore Maidenhead). Serve a calcolare distanza e rilevamento di ogni aereo. È la stessa impostazione della schermata ADS-B.
+ICAO	ICAO
+Type code	Codice tipo
+P3i proximity	Prossimità P3i
+Alerts once when an aircraft enters the distance and altitude band around the receiver position. Off by default.	Avvisa una volta quando un aereo entra nella fascia di distanza e quota intorno alla posizione del ricevitore. Disattivato per impostazione predefinita.
+energy on 869.525 MHz, no decodable packet yet	energia su 869,525 MHz, nessun pacchetto decodificabile ancora
+listening on 869.525 MHz (tune it, at least 400 ksps)	in ascolto su 869,525 MHz (sintonizza, almeno 400 ksps)
+Receive only. PilotAware P3i: 2-FSK 38.4 kbit/s on 869.525 MHz. Positions are what the aircraft broadcast openly. The aircraft type is shown as the raw code (its numbering is not public); no climb rate is sent.	Solo ricezione. PilotAware P3i: 2-FSK 38,4 kbit/s su 869,525 MHz. Le posizioni sono quelle che gli aerei trasmettono apertamente. Il tipo di aereo è mostrato come codice grezzo (la sua numerazione non è pubblica); non viene inviato alcun rateo di salita.
+simulated aircraft around the receiver position, four made-up devices	aerei simulati attorno alla posizione del ricevitore, quattro dispositivi inventati
+reports, the last 24 h	segnalazioni, le ultime 24 h
+This station has not sent that value.	Questa stazione non ha inviato quel valore.
+No weather station heard yet. APRS weather stations (the blue-green ones on the map) appear here with their temperature, wind, rain, humidity and pressure.	Nessuna stazione meteo ricevuta. Le stazioni meteo APRS (quelle verde-azzurre sulla mappa) compaiono qui con temperatura, vento, pioggia, umidità e pressione.
+Wind km/h	Vento km/h
+Gust	Raffica
+Rain 1 h / 24 h / today mm	Pioggia 1 h / 24 h / oggi mm
+Humidity %	Umidità %
+Pressure hPa	Pressione hPa
+My callsign	Il mio nominativo
+Messages to this callsign are marked "to you". Without an SSID every SSID of it counts. Empty: the APRS-IS login callsign (Feeds). Switch on the "APRS message to me" automation for a notification.	I messaggi per questo nominativo sono contrassegnati come “per te”. Senza SSID contano tutti i suoi SSID. Vuoto: il nominativo di accesso APRS-IS (Feed). Attiva l'automazione “Messaggio APRS per me” per una notifica.
+Bulletins	Bollettini
+No bulletin heard yet. Bulletins (BLN0-9), announcements (BLNA-Z), group bulletins and weather service bulletins (NWS, SKY, CWA, BOM) are listed here.	Nessun bollettino ricevuto. Bollettini (BLN0-9), annunci (BLNA-Z), bollettini di gruppo e bollettini dei servizi meteo (NWS, SKY, CWA, BOM) sono elencati qui.
+copies	copie
+Only mine	Solo i miei
+Only the conversations with your callsign.	Solo le conversazioni con il tuo nominativo.
+No APRS message heard yet. Messages between stations appear here as conversations, with their acknowledgements.	Nessun messaggio APRS ricevuto. I messaggi tra stazioni compaiono qui come conversazioni, con le loro conferme.
+new to you	nuovo per te
+rejected	rifiutato
+no ack heard	nessuna conferma ricevuta
+No digipeater heard yet. Frames show them in their path once they repeat a packet.	Nessun digipeater ricevuto. I frame li mostrano nel loro percorso quando ripetono un pacchetto.
+Digipeater	Digipeater
+Repeats	Ripetizioni
+IGate	IGate
+looping	in loop
+silent	silenzioso
+11 m / CB band	11 m / banda CB
+Packet on the 11 m / CB band: 27.235 MHz, FM. CB rules differ by country; check yours.	Pacchetto sulla banda 11 m / CB: 27,235 MHz, FM. Le regole CB variano da paese a paese; verifica le tue.
+How many frames (200) and stations (300) are kept before the oldest leave. Larger lists suit a full day of monitoring; they use more memory.	Quanti frame (200) e stazioni (300) vengono conservati prima che escano i più vecchi. Liste più grandi servono a una giornata intera di monitoraggio; usano più memoria.
+Emphasis	Enfasi
+1200 baud tone balance. Auto (best for most): the receiver tries several mark / space weights at once and covers +-6 dB. De-emphasis: for stations sending through a microphone input (pre-emphasised; the 2200 Hz tone louder). Pre-emphasis: for a sound card on a radio's speaker output (de-emphasised; the 1200 Hz tone louder).	Bilanciamento dei toni a 1200 baud. Auto (migliore per la maggior parte): il ricevitore prova più pesi mark / space insieme e copre ±6 dB. De-enfasi: per stazioni che trasmettono da un ingresso microfono (pre-enfatizzato; tono a 2200 Hz più forte). Pre-enfasi: per una scheda audio sull'uscita altoparlante di una radio (de-enfatizzato; tono a 1200 Hz più forte).
+Fix bits	Correggi bit
+A frame that fails its check is tried again with one wrong bit (or two in a row) corrected. More frames from weak stations; a repaired frame is marked [1 bit fixed]. Off by default: a few repaired frames could be wrong.	Un frame che non supera il controllo viene riprovato correggendo un bit errato (o due di seguito). Più frame da stazioni deboli; un frame riparato è contrassegnato [1 bit corretto]. Disattivato di default: alcuni frame riparati potrebbero essere sbagliati.
+Vote	Voto
+Several demodulators run side by side. When none of them gets a frame right, their copies are voted bit by bit and the few bits they disagree on are tried until the check fits. More frames at the edge of reception; frames made this way are marked [repaired by vote]. On by default.	Più demodulatori funzionano in parallelo. Quando nessuno ottiene un frame giusto, le loro copie vengono votate bit per bit e i pochi bit in disaccordo vengono provati finché il controllo torna. Più frame al limite della ricezione; i frame ottenuti così sono contrassegnati [riparato con voto]. Attivo di default.
+FM audio	Audio FM
+Radio IQ	IQ radio
+Radio IQ: an SDR (or a sound card carrying IQ). FM audio: a sound card on a radio's discriminator (9600 baud too) or speaker output (1200 baud), with the sound card chosen as the radio.	IQ radio: un SDR (o una scheda audio che trasporta IQ). Audio FM: una scheda audio sul discriminatore di una radio (anche 9600 baud) o sull'uscita altoparlante (1200 baud), con la scheda audio scelta come radio.
+Channel busy %.0f %% of the last 10 minutes by %d stations	Canale occupato %.0f %% degli ultimi 10 minuti da %d stazioni
+Median gap s	Intervallo mediano s
+Shortest s	Più breve s
+Airtime %	Tempo di trasmissione %
+Same text	Stesso testo
+beacons fast	beacon veloci
+big share	quota grande
+same text again and again	stesso testo ripetuto
+Winlink	Winlink
+Channel use	Uso del canale
+Digipeaters	Digipeater
+bundled	incluso
+user-installed	installato dall'utente
+outdated	obsoleto
+download pack	scarica pacchetto
+Everything is up to date.	Tutto è aggiornato.
+Updates available.	Aggiornamenti disponibili.
+No .tsv, .csv, .txt or .json file in that folder.	Nessun file .tsv, .csv, .txt o .json in quella cartella.
+Cannot read that file (or it is larger than 64 MB).	Impossibile leggere quel file (o è più grande di 64 MB).
+Import into: %s	Importa in: %s
+%zu record(s), %zu error(s), %zu warning(s)	%zu record, %zu errore/i, %zu avviso/i
+... %zu more	... altri %zu
+A file with errors is never imported. Fix the lines above and try again.	Un file con errori non viene mai importato. Correggi le righe sopra e riprova.
+Dataset	Dataset
+Version	Versione
+Status / updated	Stato / aggiornato
+Actions	Azioni
+Credit	Crediti
+View > Data packs	Visualizza > Pacchetti dati
+Folder...	Cartella...
+Really reset	Ripristinare davvero
+Reset to bundled	Ripristina quelli inclusi
+Updates (off by default)	Aggiornamenti (disattivati di default)
+OnAir never fetches datasets by itself. With this switched on, the buttons below fetch a small manifest (manifest.json) from the sources you list, and only from them. Each file is checked against the sha256 and size in the manifest before it is installed. The data you imported yourself is never replaced without your click.	OnAir non scarica mai dataset da solo. Con questa opzione attiva, i pulsanti qui sotto scaricano un piccolo manifest (manifest.json) dalle fonti che elenchi, e solo da quelle. Ogni file viene verificato con sha256 e dimensione del manifest prima di essere installato. I dati che hai importato tu non vengono mai sostituiti senza il tuo clic.
+Allow update checks (my click only)	Consenti controlli aggiornamenti (solo al mio clic)
+Offline mode	Modalità offline
+No network access from this window while on	Nessun accesso alla rete da questa finestra quando è attiva
+Sources (a manifest is read from <source>/manifest.json):	Fonti (il manifest viene letto da <fonte>/manifest.json):
+Add source	Aggiungi fonte
+A source is https://host[/path], with no user name, query or spaces.	Una fonte è https://host[/percorso], senza nome utente, query o spazi.
+Check for updates	Controlla aggiornamenti
+switch on 'Allow update checks' first	attiva prima “Consenti controlli aggiornamenti”
+offline mode is on	la modalità offline è attiva
+Install	Installa
+Ignored (address outside your sources):	Ignorati (indirizzo fuori dalle tue fonti):
+The reference data OnAir uses. Your own file layered over a dataset wins over the bundled one (by key for lists), and Reset to bundled removes it again. Map tiles, satellite elements and station lists that you download are in View > Data packs.	I dati di riferimento usati da OnAir. Il tuo file sovrapposto a un dataset ha la precedenza su quello incluso (per chiave nelle liste), e Ripristina quelli inclusi lo rimuove di nuovo. Tile della mappa, elementi satellitari ed elenchi di stazioni scaricati sono in Visualizza > Pacchetti dati.
+Credits and licences of every dataset: Help > Credits (THIRD_PARTY.md). Data you import stays on your computer.	Crediti e licenze di ogni dataset: Guida > Crediti (THIRD_PARTY.md). I dati importati restano sul tuo computer.
+Datasets	Dataset
+Huffman table loaded	Tabella di Huffman caricata
+Experimental	Sperimentale
+PACTOR-I is decoded from its public description only; no real recording was available. PACTOR-II, -III and -IV have their own modes (physical layer only: their coding is proprietary and not decoded).	PACTOR-I è decodificato solo dalla sua descrizione pubblica; non era disponibile alcuna registrazione reale. PACTOR-II, -III e -IV hanno modalità proprie (solo livello fisico: la loro codifica è proprietaria e non viene decodificata).
+PACTOR has no calling frequency: these buttons only jump to the digital part of each band.	PACTOR non ha una frequenza di chiamata: questi pulsanti portano solo alla parte digitale di ogni banda.
+CRC failed (kept for memory ARQ)	CRC errato (conservato per ARQ con memoria)
