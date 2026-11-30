@@ -88,6 +88,7 @@ void metersView(App& a) {
         for (const auto& r : d.records) {
             kvRow(a, r.quantity.c_str(), "%s%s%s", r.value.c_str(), r.note.empty() ? "" : "   ", r.note.c_str());
         }
+        wmbusTrendView(a, key(d));
         break;
     }
 }
