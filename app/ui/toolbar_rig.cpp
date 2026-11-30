@@ -7,6 +7,7 @@
 #include "dect2/audio/audioin.h"
 #include "dect2/common/thread_name.h"
 #include "../app.h"
+#include "ui_common.h"
 #include "dect2/engine/rate_choice.h"
 #include "dect2/engine/updater.h"
 #include "dect2/source/antenna_ports.h"
@@ -164,7 +165,7 @@ void netRadioWindow(App& a) {
         snprintf(a.netAddHost, sizeof a.netAddHost, "%s", "custom");
         ImGui::SetNextItemWidth(360 * gUi);
         ImGui::InputTextWithHint(tr("Device string"), "type=uhd,addr=10.0.0.55", a.netAddRemote, sizeof a.netAddRemote);
-        ImGui::TextDisabled("%s", tr("The SoapySDR device arguments exactly as the driver wants them (key=value, comma separated), for radios that are not found by themselves: "
+        helpHint(tr("Device string help"), tr("The SoapySDR device arguments exactly as the driver wants them (key=value, comma separated), for radios that are not found by themselves: "
                                      "driver=uhd,addr=10.0.0.55 or driver=remote,remote=tcp://host:55132. Connect adds it to the Radio list."));
     } else {
     ImGui::SetNextItemWidth(200 * gUi);
@@ -176,33 +177,29 @@ void netRadioWindow(App& a) {
     }
     if (a.netAddType == NetRadio::Pluto) {
         ImGui::SameLine(); ImGui::TextDisabled("%s", tr("0 = libiio's default"));
-        ImGui::TextDisabled("%s", tr("Type the PlutoSDR's IP (USB gadget 192.168.2.1, or its Ethernet address) and Connect. It is then in the Radio list."));
+        helpHint(tr("About adding a PlutoSDR"), tr("Type the PlutoSDR's IP (USB gadget 192.168.2.1, or its Ethernet address) and Connect. It is then in the Radio list."));
     }
     if (a.netAddType == NetRadio::SdrppServer)
-        ImGui::TextDisabled("%s", tr("SDR++ running as a server (sdrpp --server). It takes one client at a time: close SDR++'s own client first. "
+        helpHint(tr("About SDR++ server"), tr("SDR++ running as a server (sdrpp --server). It takes one client at a time: close SDR++'s own client first. "
                                      "Its source's settings (gain mode, bias tee, AGC, ...) show up under Radio settings once connected."));
     if (a.netAddType == NetRadio::NrspSt)
-        ImGui::TextDisabled("%s", tr("The nRSP-ST is reached through SDRconnect: run SDRconnect (or its headless build) on a computer with the WebSocket server on (port 5454) and its nRSP-ST selected, "
+        helpHint(tr("About nRSP-ST"), tr("The nRSP-ST is reached through SDRconnect: run SDRconnect (or its headless build) on a computer with the WebSocket server on (port 5454) and its nRSP-ST selected, "
                                      "and type that computer's address. No password is needed or stored."));
     if (a.netAddType == NetRadio::Tci)
-        ImGui::TextDisabled("%s", tr("TCI: the Transceiver Control Interface of ExpertSDR3 (and SunSDR or other programs with a TCI server), port 50001. Turn its TCI server on and type "
+        helpHint(tr("About TCI"), tr("TCI: the Transceiver Control Interface of ExpertSDR3 (and SunSDR or other programs with a TCI server), port 50001. Turn its TCI server on and type "
                                      "that computer's address. OnAir only receives (the IQ stream, 48 to 384 kHz); it never transmits. No password is needed."));
     if (a.netAddType == NetRadio::OpenWebRx) {
         ImGui::SetNextItemWidth(200 * gUi);
         ImGui::InputTextWithHint(tr("Path"), tr("blank for the usual /ws/"), a.netAddRemote, sizeof a.netAddRemote);
-        ImGui::PushTextWrapPos(400 * gUi);
-        ImGui::TextDisabled("%s", tr("An OpenWebRX web SDR on the internet or your network (port 8073). OnAir takes the server's demodulated 12 kHz audio for the channel you tune (USB, LSB, AM or narrow FM, set under Radio settings), "
+        helpHint(tr("About OpenWebRX"), tr("An OpenWebRX web SDR on the internet or your network (port 8073). OnAir takes the server's demodulated 12 kHz audio for the channel you tune (USB, LSB, AM or narrow FM, set under Radio settings), "
                                      "so it suits narrow modes such as FT8, WSPR, RTTY or SSTV, not wide ones. No password is used. Leave when you are done: servers have few user slots."));
-        ImGui::PopTextWrapPos();
     }
     if (a.netAddType == NetRadio::IqStream || a.netAddType == NetRadio::IqStreamUdp) {
-        ImGui::PushTextWrapPos(400 * gUi);
-        ImGui::TextDisabled("%s", tr(a.netAddType == NetRadio::IqStream
+        helpHint(tr("About this stream"), tr(a.netAddType == NetRadio::IqStream
             ? "The samples another program serves on a TCP port, each packet with a header that says the frequency and the sample rate. Type the address and "
               "the port of that program. Receive only: the frequency is tuned in the program that sends, and OnAir follows it."
             : "The same stream as UDP datagrams sent to this computer. Address: 0.0.0.0 listens on every network interface (or type one address of this "
               "computer, or a multicast group); Port: the port the sender sends to. Receive only: the frequency is tuned in the program that sends."));
-        ImGui::PopTextWrapPos();
         static const char* kSamples[] = {"with a header (automatic)", "cu8: unsigned bytes", "cs8: signed bytes", "cs16: 16-bit", "cs16be: 16-bit, big endian", "cf32: 32-bit float", "cf32be: 32-bit float, big endian"};
         ImGui::SetNextItemWidth(200 * gUi);
         ImGui::Combo(tr("Samples"), &a.netAddIqType, kSamples, IM_ARRAYSIZE(kSamples));
@@ -213,35 +210,29 @@ void netRadioWindow(App& a) {
             ImGui::SetNextItemWidth(120 * gUi);
             ImGui::InputInt(tr("Skip bytes"), &a.netAddIqSkip, 0, 0);
             a.netAddIqSkip = std::max(0, std::min(65535, a.netAddIqSkip));
-            ImGui::PushTextWrapPos(400 * gUi);
-            ImGui::TextDisabled("%s", tr("A stream without a header is only I and Q, one after the other: say what they are and how fast they come. Nothing in it says the frequency, "
+            helpHint(tr("About raw streams"), tr("A stream without a header is only I and Q, one after the other: say what they are and how fast they come. Nothing in it says the frequency, "
                                          "so it is the one set in OnAir: set there what the sender is tuned to. Skip bytes: left out in front of every datagram (UDP) or of the connection (TCP), "
                                          "for a sender that puts something of its own there."));
-            ImGui::PopTextWrapPos();
         }
     }
     if (a.netAddType == NetRadio::KiwiSdr) {
-        ImGui::TextDisabled("%s", tr("KiwiSDR, Web-888 and UberSDR all speak the KiwiSDR protocol (UberSDR through its KiwiSDR-compatible endpoint), so they all connect here."));
+        helpHint(tr("About KiwiSDR"), tr("KiwiSDR, Web-888 and UberSDR all speak the KiwiSDR protocol (UberSDR through its KiwiSDR-compatible endpoint), so they all connect here."));
         ImGui::SetNextItemWidth(200 * gUi);
         ImGui::InputTextWithHint(tr("Password"), tr("blank if the owner set none"), a.netAddPass, sizeof a.netAddPass, ImGuiInputTextFlags_Password);
         if (ImGui::Button(tr("Find KiwiSDR…"))) a.kiwiFindOpen = true;
         ImGui::SameLine();
         ImGui::TextDisabled("%s", tr("pick a public receiver from the list"));
-        ImGui::PushTextWrapPos(400 * gUi);
-        ImGui::TextDisabled("%s", tr("A KiwiSDR is a receiver on the internet that covers 0 to 30 MHz; OnAir takes its 12 kHz IQ stream. "
+        helpHint(tr("About public receivers"), tr("A KiwiSDR is a receiver on the internet that covers 0 to 30 MHz; OnAir takes its 12 kHz IQ stream. "
                                      "Public ones have few user slots and many end a session after about 30 minutes: use one connection per receiver and leave when you are done. "
                                      "The password is kept in OnAir's settings."));
-        ImGui::PopTextWrapPos();
     }
     if (a.netAddType == NetRadio::SoapyRemote && !soapySupported()) ImGui::TextColored(ImVec4(0.95f, 0.78f, 0.25f, 1), "%s", tr("This build has no SoapySDR, which SoapyRemote needs."));
     if (a.netAddType == NetRadio::SoapyRemote) {
         ImGui::InputTextWithHint(tr("Remote driver"), "mirisdr  (empty: list what the server offers)", a.netAddRemote, sizeof a.netAddRemote);
-        ImGui::TextDisabled("%s", tr("The radio's SoapySDR driver on the server, or a key=value list: driver=sdrplay,serial=1."));
-        ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + 460 * gUi);
-        ImGui::TextDisabled("%s", tr("On the radio's computer run SoapySDRServer --bind=\"0.0.0.0:55132\" (port 55132, open it in the firewall). "
+        helpHint(tr("About remote drivers"), tr("The radio's SoapySDR driver on the server, or a key=value list: driver=sdrplay,serial=1."));
+        helpHint(tr("Server setup"), tr("On the radio's computer run SoapySDRServer --bind=\"0.0.0.0:55132\" (port 55132, open it in the firewall). "
                                      "The samples go over UDP by default, which works on a LAN; through the internet, a VPN or NAT add prot=tcp to the field "
                                      "(driver=sdrplay,prot=tcp). Client and server should run the same SoapyRemote version."));
-        ImGui::PopTextWrapPos();
     }
     if (ImGui::Button(tr("Connect"))) {
         NetRadio r;
@@ -495,9 +486,7 @@ void hamlibRigWindow(App& a) {
         a.hamlibPorts = listSerialPorts();
         a.hamlibModelQuery[0] = 0;
     }
-    ImGui::PushTextWrapPos(440 * gUi);
-    ImGui::TextDisabled("%s", tr("A radio controlled over CAT (an Icom IC-R8600, an IC-7300, a rigctld on the network): OnAir and the rig follow each other's frequency and mode. IQ or audio comes from a sound card. OnAir never transmits through this."));
-    ImGui::PopTextWrapPos();
+    helpHint(tr("About CAT radios"), tr("A radio controlled over CAT (an Icom IC-R8600, an IC-7300, a rigctld on the network): OnAir and the rig follow each other's frequency and mode. IQ or audio comes from a sound card. OnAir never transmits through this."));
 
     const RigModelInfo* cur = hamlibRigPicker(a);
 
@@ -616,7 +605,7 @@ void kiwiFindWindow(App& a) {
     ImGui::SetNextItemWidth(200 * gUi);
     ImGui::InputTextWithHint("##kiwifilter", tr("filter by name, place or antenna"), a.kiwiFilter, sizeof a.kiwiFilter);
     if (!a.netAddErr.empty() && a.kiwiList.empty()) ImGui::TextColored(ImVec4(1.f, 0.45f, 0.4f, 1), "%s", tr(a.netAddErr.c_str()));
-    ImGui::TextDisabled("%s", tr("Public receivers have few user slots, and many end a session after about 30 minutes. Pick one that is not full, and leave it when you are done."));
+    helpHint(tr("About public receivers"), tr("Public receivers have few user slots, and many end a session after about 30 minutes. Pick one that is not full, and leave it when you are done."));
     std::string flt = a.kiwiFilter;
     for (auto& c : flt) c = (char)tolower((unsigned char)c);
     auto matches = [&](const KiwiServer& k) {

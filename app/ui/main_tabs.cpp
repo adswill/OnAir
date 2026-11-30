@@ -8,6 +8,7 @@
 #include <unistd.h>
 #endif
 #include "app.h"
+#include "ui_common.h"
 #include "ease/ease_ui.h"
 #include "imgui_internal.h"
 #include "ui/kit/kit.h"
@@ -54,7 +55,7 @@ void receiverTab(App& a) {
     if (a.isdbtMode) { isdbtReceiverTab(a); return; }
     if (a.rx.standard == 2 || a.atscMode) {
         const AtscTelemetry& at = a.rx.atsc;
-        { ImGui::PushTextWrapPos(0); ImGui::TextDisabled("%s", tr("ATSC 8-VSB receiver: matched filter, pilot loop, symbol clock, field sync, per-field equaliser, trellis, Reed-Solomon")); ImGui::PopTextWrapPos(); }
+        helpHint(tr("ATSC 8-VSB receiver"), tr("ATSC 8-VSB receiver: matched filter, pilot loop, symbol clock, field sync, per-field equaliser, trellis, Reed-Solomon"));
         ImGui::Spacing();
         auto row = [&](const char* k, const char* fmt, auto... v) {   // a long value wraps under itself in a narrow tab
         ImGui::TextDisabled("%s", k); ImGui::SameLine(std::min(190 * gUi, ImGui::GetContentRegionAvail().x * 0.45f));

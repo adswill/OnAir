@@ -28,3 +28,5 @@ void mapCornerButtons(adsbmap::View& map, bool& follow, const char* tileNote);
 
 // A tooltip of wrapped text, width in pixels (already scaled by gUi), for the hovered item
 void wrapTooltip(float width, const char* text);
+// A short dim label with a (?) after it; the long text (the old paragraph) is its tooltip. 4.9 rule: help goes behind a (?), never in an always-visible paragraph.
+void helpHint(const char* label, const char* longText);
