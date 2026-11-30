@@ -2594,3 +2594,6 @@ The Tools menu (52 entries) is now Receive, Decode, Analyse and Advanced; the fe
 
 ## 2026-11-30 Analogue TV sound detectors only on the systems that carry them (feat49-atv-c)
 BTSC now runs only on NTSC-M and NTSC-N, so a PAL signal no longer runs the BTSC decoder (reported as about a fifth of the ATV CPU on PAL). NICAM-728 runs only on B/G, I, D/K and L, A2 only on B/G and D/K. Test: atv_sound_gate (PAL counted at zero, NTSC-M still runs BTSC and locks).
+
+## 2026-11-30 GTH6 / CF-06-AH radiosonde frame decoded (feat49-h-gth6)
+The CF-06-AH (CF6) frame of the GTH family is decoded: position, GPS time of day, speed and heading, checked by its first CRC-16 (the Reed-Solomon parity is not used). Layout from radiosonde_auto_rx demod/mod/cf06ht03mod.c (credited). Tests: sonde_gth (generator frames, stream decode). Not checked against a real CF-06-AH recording.
