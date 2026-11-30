@@ -1897,3 +1897,321 @@ Good. You set the squelch.
 Receiver on its own thread
 Train telemetry, 457.9 MHz
 Video link, structure only
+    Record##tvrec
+  (open index.html there for a gallery)
+  zoom FFT
+ (automatic)
+ (complete)
+ (continuous)
+ (control message frame type)
+ (dial)
+ (image)
+ (learning the station's curve: 3 days)
+ (lengths vary)
+ (low power)
+ (measured)
+ (no RF)
+ (not from the marketplace)
+ (on air)
+ (receiver paused)
+ (spur)
+ (unconfirmed)
+ Reallocated or analog-only today.
+ ago
+ emergency
+ encrypted
+ hops
+ hops, direct
+ patch
+%+.1f kHz at AOS, %+.1f kHz at LOS
+%.0f Hz  (click: put the notch here)
+%.0f dB headroom
+%.0f kHz searched
+%.1f characters/s
+%.1f kB written
+%.2f%% blanked
+%.4f MHz, %.1f s ago
+%.4f MHz, %.1f s ago: click to tune
+%d do not fit in one capture on this radio and stay off until you tune to them.
+%d errors: the definition does not run until they are fixed
+%d frames late: the encoder is too slow for real time
+%d message(s) held part way:
+%d min left
+%d receive-only radios hidden
+%d receivers moved to a better radio.
+%d sent, %d failed
+%d snapshots
+%d sound files, played in name order
+%d vehicles
+%d videos, played in name order
+%g rows/s
+%llu IP packets received
+%llu detected
+%llu frames
+%llu good, %llu failed the CRC
+%llu samples of the stream lost
+%llu saved, last: %s
+%s (set by the driver)
+%s every %s
+%s may be a busted copy: %s
+%s: %d channels seen, the first hour is not over yet
+%s: only you switch it
+%u in the table
+%u stations
+%zu conversations, %zu active now
+%zu files, about %s in all
+%zu heard, %d active
+%zu ignored pages hidden
+%zu known launch sites (%d from your file)
+%zu of %zu shown
+%zu record(s), %zu error(s), %zu warning(s)
+%zu songs (kept in %s)
+%zu today; every day is kept in %s
+%zu vessels
+%zu vessels heading for %s
+(a wide signal is slow to make: turn this off and use Generate)
+(as received; its coding is not public)
+(as received; the pattern is not public)
+(choose)
+(connect and read position)
+(empty)
+(empty: all; numbers separated by commas)
+(encrypted)
+(kept in memory for this run only)
+(no history yet)
+(no identity)
+(no title)
+(none yet)
+(none, anonymous)
+(none, pick one in the Recording tab)
+(not checked: needs the device key)
+(not named yet)
+(not sent yet)
+(off by default)
+(on by itself for the downlink)
+(silence, noise, repeats)
+(simplified)
+(too slow)
+(unnamed network)
+(updating the orbits from celestrak.org)
++ Channel
++ Range
++ add generator##vgadd
+, CPU guard on
+, a standard rate
+, daylight saving
+, encrypted
+, fine
+, in the clear
+, lock lost
+, multipath
+, receiver paused
+, spectrum inverted
+, system information unchanged
+, voice
+-3 dB width
+. Still listening...
+... %zu more
+0 = automatic (2.4 for RTL-SDRs)
+0 = default (128)
+0 uses the mode's own step.
+0: any altitude
+1 Channel
+1 day
+1 hour
+1 minute
+1 receive-only radio hidden
+1. Sign in
+11 m / CB band
+15 minutes
+2 hours
+2. Choose the plugin file (.onairplugin, up to 25 MiB)
+3 Symbol rate
+3. Describe it
+30 days
+30 days##bo
+365 days
+3D view
+4. Preview
+4.0 General layout
+433.92 MHz is the app's default; the Flippers must all use the same frequency
+48 kHz is the broadcast standard; use 32 or 44.1 kHz only if your receiver needs it.
+5 minutes
+6 hours
+60 Hz mains
+7 days##bo
+90 left##faxrl
+90 right##faxrr
+: a different transmitter of this network
+: no dial frequency for this mode
+: press Calibrate before measuring.
+; next: 
+< Back to the list
+A Maidenhead locator (JN55wi) or coordinates (54.68, 25.28). Press Enter.
+A PNG, JPEG, BMP or other picture. It is scaled to the resolution below with the picture fit you choose.
+A band with text running through it; direction and speed per block
+A carrier must be this far above the noise floor to be found
+A click on the spectrum puts the radio centre there.
+A conversation ends after silence of (s)
+A dipole (two rods in a V or a line)
+A dipole is poor at this frequency.
+A discone (a cone of rods, usually outdoors)
+A discone covers FM, airband, AIS and ADS-B. It is a good all-round choice.
+A discone is poor above 1.3 GHz.
+A discone is poor below 25 MHz.
+A drag moves the view, a click tunes
+A file with errors is never imported. Fix the lines above and try again.
+A grid is 2 letters, 2 digits and optionally 2 letters (KO24 / KO24pq).
+A hit starts this far above the dynamic noise floor of its own channel.
+A large level bar with peak hold, for pointing a dish.
+A long wire is good for short wave and FT8.
+A loop is good for long, medium and short wave.
+A moved or resized block settles on the grid and against the edges of the others
+A name for this place (e.g. Home, Field day). Shown in exports; every screen uses the same one.
+A network needs both MCC and MNC (or neither).
+A network radio is limited by its link: keep the sample rate low if the sound breaks up.
+A new carrier must stay on this long before it is decoded
+A new over starts after a pause of (s)
+A password is set. It is stored only as a salted hash, never as text.
+A quiet carrier keeps its decoder this long
+A radio on the network is not found by looking: add it under Setup wizard or the source list.
+A receiver set to the wrong width finds nothing: leave it on Automatic unless the channel plan says otherwise.
+A recording is the usual way to use this link
+A regular 100 / 120 Hz impulse train (mains interference) is being ignored.
+A repeat needs an end: turn off Repeat until stopped, or set the timeout timer.
+A satellite is only heard while it passes overhead, a few minutes at a time. The Passes window lists when the next ones come, from your location.
+A second sensor fills what the first does not send (for example a rain gauge next to a thermometer).
+A short telescopic or magnet whip. Fine for FM and strong local signals.
+A short-wave loop is weak above 30 MHz: for VHF and UHF use a whip, a dipole or a discone.
+A slow waterfall shows the average of the frames in between, not the highest level.
+A station's pilot is not always exact: repeat on two or three stations. Strong, steady stations are best.
+A test signal made inside OnAir (a TV programme, FM and more). You can try everything with it; recordings (IQ files) open from Source.
+A transceiver controlled over CAT, with its sound card for audio.
+A weak station is quieter in mono.
+A wire many metres long. Good for short wave, needs an unun or tuner.
+A zero-hop advert: only the nodes that hear you directly
+ACTIVE now
+ADVANCED
+AIS age
+ALE channel
+ALE channels##alechans
+APRS network health
+APRS packets
+ARM
+ARMED
+ARMED: click to disarm
+ATC services
+ATIS number
+ATIS number to call sign
+ATIS number##atisnum
+ATSC 1.0 receivers only play MPEG-2 video
+ATSC 8-VSB receiver
+Abort
+About 1 km
+About 1 m
+About 10 km (default)
+About 10 m
+About 100 km (very private)
+About 100 m
+About 6 s on each channel, so a whole frame fits. Every station heard is listed once with its strongest frequency; Stop keeps the list.
+About SDR++ server
+About adding a PlutoSDR
+About rules
+About the Doppler fit
+About this mode
+Absorption, one value per minute (right = now)
+Accept calls from other stations
+Accept commands over MQTT
+Access
+Access and listing
+Access barring, data: %s
+Access barring, signalling: %s
+Access barring: emergency calls %s
+Account
+Actions
+Active
+Active (has an amplifier)
+Active only
+Active scan
+Active: 
+Activity by hour
+Activity monitor
+Adaptive deinterlace##vdeint
+Add Aaronia's udev rule as its installer explains, then unplug and replug the SPECTRAN.
+Add QSO
+Add a Radio source block first
+Add a field
+Add a gateway
+Add a marker here
+Add a notch at the tuned frequency
+Add a rule
+Add a stop
+Add all (keep both)
+Add all##seenall
+Add antenna
+Add as##wideall_addkind
+Add block
+Add built-in list...
+Add channel
+Add decoder here
+Add here
+Add key...
+Add notch here
+Add rule
+Add selected region##wideall_addsel
+Add server
+Add source
+Add the alert##sensal
+Add the current level
+Add to favourites
+Add to list##aptadd
+Add to loop
+Add to the carrier book
+Add to the conference
+Add tuned signal##wideall_addtun
+Add##airblack
+Add##alech
+Add##csm_add
+Add##seen
+Add##tg
+Add##tn
+Add##tp_radd
+Added %zu, merged %zu, left out %zu.
+Added rigs (listed with the others)
+Added to the definition's own offset; read it off the waterfall of the recording
+Address (hex, first byte first)
+Address width (3-5)
+Address##hook
+Address##netaddr
+Adds a row at the present output level; type what the meter reads next to it.
+Adds the band-plan ranges of the chosen country to the list
+Adds the talkgroup, or replaces the name when the number is already in the list
+Adds this channel from your last scan to the public list. You see exactly what is sent first.
+Adjacent site
+Adjust (bytes)
+Advanced network output (address, port, TTL, RTP, HTTP server, multicast adapter)
+Advanced parameters
+Advanced##adv
+Advanced##aprsgate
+Advanced##ftxopt
+Advanced##ghostadv
+Advanced##gwfmadv
+Advanced##hvadv
+Advanced##kbd
+Advanced##libadv
+Advanced##lt
+Advanced##mcadv
+Advanced##rtty
+Advanced##sondehubadv
+Advanced##ssdv
+Advanced##tp_adv
+Advanced##tpoladv
+Advanced##wxadv
+Advanced: DMR slot timing
+Advanced: DTMF timing and level
+Advanced: every tab of this mode with all the detail
+Advanced: font for other scripts
+Advanced: forward over UDP
+Advanced: how listeners reach you
+Advanced: sample rate and gain
+Advert to neighbours

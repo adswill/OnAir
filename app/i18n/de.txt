@@ -5178,3 +5178,323 @@ Good. You set the squelch.	Gut. Du hast die Rauschsperre eingestellt.
 Receiver on its own thread	Empfänger im eigenen Thread
 Train telemetry, 457.9 MHz	Zugtelemetrie, 457,9 MHz
 Video link, structure only	Videolink, nur Struktur
+#  i18n-de-2 batch 1 (machine translation, listed in unreviewed/de.txt)
+    Record##tvrec	    Aufnahme##tvrec
+  (open index.html there for a gallery)	  (dort index.html öffnen für eine Galerie)
+  zoom FFT	  Zoom-FFT
+ (automatic)	 (automatisch)
+ (complete)	 (vollständig)
+ (continuous)	 (kontinuierlich)
+ (control message frame type)	 (Frame-Typ der Steuernachricht)
+ (dial)	 (Skala)
+ (image)	 (Bild)
+ (learning the station's curve: 3 days)	 (lernt die Kurve der Station: 3 Tage)
+ (lengths vary)	 (Längen variieren)
+ (low power)	 (niedrige Leistung)
+ (measured)	 (gemessen)
+ (no RF)	 (kein HF)
+ (not from the marketplace)	 (nicht aus dem Marktplatz)
+ (on air)	 (auf Sendung)
+ (receiver paused)	 (Empfänger pausiert)
+ (spur)	 (Nebenaussendung)
+ (unconfirmed)	 (unbestätigt)
+ Reallocated or analog-only today.	 Heute neu verteilt oder nur analog.
+ ago	 vor
+ emergency	Notfall
+ encrypted	verschlüsselt
+ hops	 Sprünge
+ hops, direct	 Sprünge, direkt
+ patch	 Patch
+%+.1f kHz at AOS, %+.1f kHz at LOS	%+.1f kHz bei AOS, %+.1f kHz bei LOS
+%.0f Hz  (click: put the notch here)	%.0f Hz  (Klick: Kerbe hierher setzen)
+%.0f dB headroom	%.0f dB Reserve
+%.0f kHz searched	%.0f kHz durchsucht
+%.1f characters/s	%.1f Zeichen/s
+%.1f kB written	%.1f kB geschrieben
+%.2f%% blanked	%.2f%% ausgeblendet
+%.4f MHz, %.1f s ago	%.4f MHz, vor %.1f s
+%.4f MHz, %.1f s ago: click to tune	%.4f MHz, vor %.1f s: zum Abstimmen klicken
+%d do not fit in one capture on this radio and stay off until you tune to them.	%d passen nicht in eine Aufnahme auf diesem Empfänger und bleiben aus, bis du sie abstimmst.
+%d errors: the definition does not run until they are fixed	%d Fehler: die Definition läuft erst, wenn sie behoben sind
+%d frames late: the encoder is too slow for real time	%d Frames verspätet: der Encoder ist für Echtzeit zu langsam
+%d message(s) held part way:	%d Nachricht(en) teilweise zurückgehalten:
+%d min left	noch %d min
+%d receive-only radios hidden	%d reine Empfänger ausgeblendet
+%d receivers moved to a better radio.	%d Empfänger auf ein besseres Gerät verschoben.
+%d sent, %d failed	%d gesendet, %d fehlgeschlagen
+%d snapshots	%d Schnappschüsse
+%d sound files, played in name order	%d Tondateien, in Namensreihenfolge abgespielt
+%d vehicles	%d Fahrzeuge
+%d videos, played in name order	%d Videos, in Namensreihenfolge abgespielt
+%g rows/s	%g Zeilen/s
+%llu IP packets received	%llu IP-Pakete empfangen
+%llu detected	%llu erkannt
+%llu frames	%llu Frames
+%llu good, %llu failed the CRC	%llu gut, %llu mit CRC-Fehler
+%llu samples of the stream lost	%llu Samples des Streams verloren
+%llu saved, last: %s	%llu gespeichert, zuletzt: %s
+%s (set by the driver)	%s (vom Treiber gesetzt)
+%s every %s	%s alle %s
+%s may be a busted copy: %s	%s könnte eine fehlerhafte Kopie sein: %s
+%s: %d channels seen, the first hour is not over yet	%s: %d Kanäle gesehen, die erste Stunde ist noch nicht vorbei
+%s: only you switch it	%s: nur du schaltest es ein
+%u in the table	%u in der Tabelle
+%u stations	%u Stationen
+%zu conversations, %zu active now	%zu Gespräche, %zu jetzt aktiv
+%zu files, about %s in all	%zu Dateien, insgesamt etwa %s
+%zu heard, %d active	%zu gehört, %d aktiv
+%zu ignored pages hidden	%zu ignorierte Seiten ausgeblendet
+%zu known launch sites (%d from your file)	%zu bekannte Startplätze (%d aus deiner Datei)
+%zu of %zu shown	%zu von %zu angezeigt
+%zu record(s), %zu error(s), %zu warning(s)	%zu Datensatz/Datensätze, %zu Fehler, %zu Warnung(en)
+%zu songs (kept in %s)	%zu Titel (gespeichert in %s)
+%zu today; every day is kept in %s	%zu heute; jeder Tag wird in %s gespeichert
+%zu vessels	%zu Schiffe
+%zu vessels heading for %s	%zu Schiffe mit Kurs auf %s
+(a wide signal is slow to make: turn this off and use Generate)	(ein breites Signal braucht lange: ausschalten und Erzeugen nutzen)
+(as received; its coding is not public)	(wie empfangen; seine Codierung ist nicht öffentlich)
+(as received; the pattern is not public)	(wie empfangen; das Muster ist nicht öffentlich)
+(choose)	(auswählen)
+(connect and read position)	(verbinden und Position lesen)
+(empty)	(leer)
+(empty: all; numbers separated by commas)	(leer: alle; Zahlen durch Kommas getrennt)
+(encrypted)	(verschlüsselt)
+(kept in memory for this run only)	(nur für diesen Lauf im Speicher gehalten)
+(no history yet)	(noch kein Verlauf)
+(no identity)	(keine Kennung)
+(no title)	(kein Titel)
+(none yet)	(noch keine)
+(none, anonymous)	(keine, anonym)
+(none, pick one in the Recording tab)	(keine, im Reiter Aufnahme eine wählen)
+(not checked: needs the device key)	(nicht geprüft: braucht den Gerätschlüssel)
+(not named yet)	(noch nicht benannt)
+(not sent yet)	(noch nicht gesendet)
+(off by default)	(standardmäßig aus)
+(on by itself for the downlink)	(für den Downlink von selbst an)
+(silence, noise, repeats)	(Stille, Rauschen, Wiederholungen)
+(simplified)	(vereinfacht)
+(too slow)	(zu langsam)
+(unnamed network)	(unbenanntes Netz)
+(updating the orbits from celestrak.org)	(Bahnen werden von celestrak.org aktualisiert)
++ Channel	+ Kanal
++ Range	+ Bereich
++ add generator##vgadd	+ Generator hinzufügen##vgadd
+, CPU guard on	, CPU-Schutz an
+, a standard rate	, eine Standardrate
+, daylight saving	, Sommerzeit
+, encrypted	, verschlüsselt
+, fine	, fein
+, in the clear	, unverschlüsselt
+, lock lost	, Lock verloren
+, multipath	, Mehrwegeausbreitung
+, receiver paused	, Empfänger pausiert
+, spectrum inverted	, Spektrum invertiert
+, system information unchanged	, Systeminformation unverändert
+, voice	, Sprache
+-3 dB width	-3-dB-Breite
+. Still listening...	. Höre noch zu...
+... %zu more	... %zu weitere
+0 = automatic (2.4 for RTL-SDRs)	0 = automatisch (2,4 für RTL-SDRs)
+0 = default (128)	0 = Standard (128)
+0 uses the mode's own step.	0 nutzt die eigene Schrittweite des Modus.
+0: any altitude	0: jede Höhe
+1 Channel	1 Kanal
+1 day	1 Tag
+1 hour	1 Stunde
+1 minute	1 Minute
+1 receive-only radio hidden	1 reiner Empfänger ausgeblendet
+1. Sign in	1. Anmelden
+11 m / CB band	11-m-Band / CB-Funk
+15 minutes	15 Minuten
+2 hours	2 Stunden
+2. Choose the plugin file (.onairplugin, up to 25 MiB)	2. Plugin-Datei wählen (.onairplugin, bis 25 MiB)
+3 Symbol rate	3 Symbolrate
+3. Describe it	3. Beschreiben
+30 days	30 Tage
+30 days##bo	30 Tage##bo
+365 days	365 Tage
+3D view	3D-Ansicht
+4. Preview	4. Vorschau
+4.0 General layout	4.0 Allgemeine Anordnung
+433.92 MHz is the app's default; the Flippers must all use the same frequency	433,92 MHz ist die Standardfrequenz der App; alle Flipper müssen dieselbe Frequenz nutzen
+48 kHz is the broadcast standard; use 32 or 44.1 kHz only if your receiver needs it.	48 kHz ist der Rundfunkstandard; 32 oder 44,1 kHz nur, wenn dein Empfänger es braucht.
+#  i18n-de-2 batch 2 (machine translation, listed in unreviewed/de.txt)
+5 minutes	5 Minuten
+6 hours	6 Stunden
+60 Hz mains	60-Hz-Netz
+7 days##bo	7 Tage##bo
+90 left##faxrl	90 links##faxrl
+90 right##faxrr	90 rechts##faxrr
+: a different transmitter of this network	: ein anderer Sender dieses Netzes
+: no dial frequency for this mode	: keine Skalenfrequenz für diesen Modus
+: press Calibrate before measuring.	: vor dem Messen Kalibrieren drücken.
+; next: 	; als Nächstes: 
+< Back to the list	< Zurück zur Liste
+A Maidenhead locator (JN55wi) or coordinates (54.68, 25.28). Press Enter.	Ein Maidenhead-Locator (JN55wi) oder Koordinaten (54.68, 25.28). Enter drücken.
+A PNG, JPEG, BMP or other picture. It is scaled to the resolution below with the picture fit you choose.	Ein PNG, JPEG, BMP oder anderes Bild. Es wird mit der gewählten Bildanpassung auf die unten stehende Auflösung skaliert.
+A band with text running through it; direction and speed per block	Ein Band mit durchlaufendem Text; Richtung und Geschwindigkeit je Block
+A carrier must be this far above the noise floor to be found	Ein Träger muss so weit über dem Rauschboden liegen, um gefunden zu werden
+A click on the spectrum puts the radio centre there.	Ein Klick im Spektrum setzt die Empfängermitte dorthin.
+A conversation ends after silence of (s)	Ein Gespräch endet nach einer Stille von (s)
+A dipole (two rods in a V or a line)	Ein Dipol (zwei Stäbe in V- oder Linienform)
+A dipole is poor at this frequency.	Ein Dipol ist bei dieser Frequenz schlecht.
+A discone (a cone of rods, usually outdoors)	Ein Discone (ein Stabkegel, meist im Freien)
+A discone covers FM, airband, AIS and ADS-B. It is a good all-round choice.	Ein Discone deckt UKW-Rundfunk, Flugfunk, AIS und ADS-B ab. Eine gute Allround-Wahl.
+A discone is poor above 1.3 GHz.	Ein Discone ist über 1,3 GHz schlecht.
+A discone is poor below 25 MHz.	Ein Discone ist unter 25 MHz schlecht.
+A drag moves the view, a click tunes	Ziehen verschiebt die Ansicht, ein Klick stimmt ab
+A file with errors is never imported. Fix the lines above and try again.	Eine Datei mit Fehlern wird nie importiert. Die Zeilen oben korrigieren und erneut versuchen.
+A grid is 2 letters, 2 digits and optionally 2 letters (KO24 / KO24pq).	Ein Locator besteht aus 2 Buchstaben, 2 Ziffern und optional 2 Buchstaben (KO24 / KO24pq).
+A hit starts this far above the dynamic noise floor of its own channel.	Ein Treffer beginnt so weit über dem dynamischen Rauschboden seines Kanals.
+A large level bar with peak hold, for pointing a dish.	Großer Pegelbalken mit Spitzenhaltung, zum Ausrichten einer Schüssel.
+A long wire is good for short wave and FT8.	Ein langer Draht ist gut für Kurzwelle und FT8.
+A loop is good for long, medium and short wave.	Eine Schleife ist gut für Lang-, Mittel- und Kurzwelle.
+A moved or resized block settles on the grid and against the edges of the others	Ein verschobener oder größenveränderter Block rastet am Raster und an den Kanten der anderen ein
+A name for this place (e.g. Home, Field day). Shown in exports; every screen uses the same one.	Ein Name für diesen Ort (z. B. Zuhause, Feldtag). Wird in Exporten angezeigt; jeder Bildschirm nutzt denselben.
+A network needs both MCC and MNC (or neither).	Ein Netz braucht MCC und MNC beide (oder keins).
+A network radio is limited by its link: keep the sample rate low if the sound breaks up.	Ein Netzwerkempfänger ist durch seine Verbindung begrenzt: Samplerate niedrig halten, wenn der Ton aussetzt.
+A new carrier must stay on this long before it is decoded	Ein neuer Träger muss so lange bleiben, bevor er dekodiert wird
+A new over starts after a pause of (s)	Ein neuer Funkspruch beginnt nach einer Pause von (s)
+A password is set. It is stored only as a salted hash, never as text.	Ein Passwort ist gesetzt. Es wird nur als gesalzener Hash gespeichert, nie als Text.
+A quiet carrier keeps its decoder this long	Ein ruhiger Träger behält seinen Decoder so lange
+A radio on the network is not found by looking: add it under Setup wizard or the source list.	Ein Empfänger im Netz wird nicht von selbst gefunden: unter Einrichtungsassistent oder in der Quellenliste hinzufügen.
+A receiver set to the wrong width finds nothing: leave it on Automatic unless the channel plan says otherwise.	Ein Empfänger mit falscher Breite findet nichts: auf Automatisch lassen, außer der Kanalplan sagt etwas anderes.
+A recording is the usual way to use this link	Eine Aufnahme ist die übliche Art, diese Verbindung zu nutzen
+A regular 100 / 120 Hz impulse train (mains interference) is being ignored.	Eine regelmäßige 100-/120-Hz-Impulsfolge (Netzstörung) wird ignoriert.
+A repeat needs an end: turn off Repeat until stopped, or set the timeout timer.	Eine Wiederholung braucht ein Ende: Wiederholen bis zum Stopp ausschalten oder den Zeitlimit-Timer setzen.
+A satellite is only heard while it passes overhead, a few minutes at a time. The Passes window lists when the next ones come, from your location.	Ein Satellit ist nur hörbar, während er überfliegt, jeweils einige Minuten. Das Fenster Überflüge zeigt von deinem Standort aus, wann die nächsten kommen.
+A second sensor fills what the first does not send (for example a rain gauge next to a thermometer).	Ein zweiter Sensor ergänzt, was der erste nicht sendet (zum Beispiel ein Regenmesser neben einem Thermometer).
+A short telescopic or magnet whip. Fine for FM and strong local signals.	Eine kurze Teleskop- oder Magnetantenne. Gut für UKW und starke lokale Signale.
+A short-wave loop is weak above 30 MHz: for VHF and UHF use a whip, a dipole or a discone.	Eine Kurzwellenschleife ist über 30 MHz schwach: für VHF und UHF eine Stabantenne, einen Dipol oder einen Discone nutzen.
+A slow waterfall shows the average of the frames in between, not the highest level.	Ein langsamer Wasserfall zeigt den Durchschnitt der Frames dazwischen, nicht den höchsten Pegel.
+A station's pilot is not always exact: repeat on two or three stations. Strong, steady stations are best.	Der Pilotton einer Station ist nicht immer genau: auf zwei oder drei Stationen wiederholen. Starke, stabile Stationen sind am besten.
+A test signal made inside OnAir (a TV programme, FM and more). You can try everything with it; recordings (IQ files) open from Source.	Ein Testsignal aus OnAir (ein TV-Programm, UKW und mehr). Damit kannst du alles ausprobieren; Aufnahmen (IQ-Dateien) öffnest du über Quelle.
+A transceiver controlled over CAT, with its sound card for audio.	Ein über CAT gesteuertes Sende-Empfangsgerät, mit seiner Soundkarte für Audio.
+A weak station is quieter in mono.	Eine schwache Station ist in Mono leiser.
+A wire many metres long. Good for short wave, needs an unun or tuner.	Ein mehrere Meter langer Draht. Gut für Kurzwelle, braucht einen Unun oder Tuner.
+A zero-hop advert: only the nodes that hear you directly	Eine Null-Sprung-Anzeige: nur die Knoten, die dich direkt hören
+ACTIVE now	JETZT AKTIV
+ADVANCED	ERWEITERT
+AIS age	AIS-Alter
+ALE channel	ALE-Kanal
+ALE channels##alechans	ALE-Kanäle##alechans
+APRS network health	APRS-Netzzustand
+APRS packets	APRS-Pakete
+ARM	SCHARF
+ARMED	SCHARF
+ARMED: click to disarm	SCHARF: klicken zum Entschärfen
+ATC services	Flugsicherungsdienste
+ATIS number	ATIS-Nummer
+ATIS number to call sign	ATIS-Nummer zu Rufzeichen
+ATIS number##atisnum	ATIS-Nummer##atisnum
+ATSC 1.0 receivers only play MPEG-2 video	ATSC-1.0-Empfänger spielen nur MPEG-2-Video ab
+ATSC 8-VSB receiver	ATSC-8-VSB-Empfänger
+Abort	Abbrechen
+About 1 km	Etwa 1 km
+About 1 m	Etwa 1 m
+About 10 km (default)	Etwa 10 km (Standard)
+About 10 m	Etwa 10 m
+About 100 km (very private)	Etwa 100 km (sehr privat)
+About 100 m	Etwa 100 m
+About 6 s on each channel, so a whole frame fits. Every station heard is listed once with its strongest frequency; Stop keeps the list.	Etwa 6 s je Kanal, damit ein ganzer Frame hineinpasst. Jede gehörte Station ist einmal mit ihrer stärksten Frequenz aufgeführt; Stopp behält die Liste.
+About SDR++ server	Über den SDR++-Server
+About adding a PlutoSDR	Über das Hinzufügen eines PlutoSDR
+About rules	Über Regeln
+About the Doppler fit	Über die Doppleranpassung
+About this mode	Über diesen Modus
+Absorption, one value per minute (right = now)	Absorption, ein Wert pro Minute (rechts = jetzt)
+Accept calls from other stations	Anrufe von anderen Stationen annehmen
+Accept commands over MQTT	Befehle über MQTT annehmen
+Access	Zugang
+Access and listing	Zugang und Auflistung
+Access barring, data: %s	Zugangssperre, Daten: %s
+Access barring, signalling: %s	Zugangssperre, Signalisierung: %s
+Access barring: emergency calls %s	Zugangssperre: Notrufe %s
+Account	Konto
+Actions	Aktionen
+Active	Aktiv
+Active (has an amplifier)	Aktiv (mit Verstärker)
+Active only	Nur aktive
+Active scan	Aktiver Scan
+Active: 	Aktiv: 
+Activity by hour	Aktivität nach Stunde
+Activity monitor	Aktivitätsmonitor
+Adaptive deinterlace##vdeint	Adaptives Deinterlacing##vdeint
+Add Aaronia's udev rule as its installer explains, then unplug and replug the SPECTRAN.	Die udev-Regel von Aaronia wie im Installer beschrieben hinzufügen, dann den SPECTRAN ab- und wieder anstecken.
+Add QSO	QSO hinzufügen
+Add a Radio source block first	Zuerst einen Block Quelle hinzufügen
+Add a field	Feld hinzufügen
+Add a gateway	Gateway hinzufügen
+Add a marker here	Hier eine Markierung setzen
+Add a notch at the tuned frequency	Kerbe bei der abgestimmten Frequenz hinzufügen
+Add a rule	Regel hinzufügen
+Add a stop	Halt hinzufügen
+Add all (keep both)	Alle hinzufügen (beide behalten)
+Add all##seenall	Alle hinzufügen##seenall
+Add antenna	Antenne hinzufügen
+Add as##wideall_addkind	Hinzufügen als##wideall_addkind
+Add block	Block hinzufügen
+Add built-in list...	Eingebaute Liste hinzufügen...
+Add channel	Kanal hinzufügen
+Add decoder here	Decoder hier hinzufügen
+Add here	Hier hinzufügen
+Add key...	Schlüssel hinzufügen...
+Add notch here	Kerbe hier hinzufügen
+Add rule	Regel hinzufügen
+Add selected region##wideall_addsel	Ausgewählten Bereich hinzufügen##wideall_addsel
+Add server	Server hinzufügen
+Add source	Quelle hinzufügen
+Add the alert##sensal	Warnung hinzufügen##sensal
+Add the current level	Aktuellen Pegel hinzufügen
+Add to favourites	Zu Favoriten hinzufügen
+Add to list##aptadd	Zu Liste hinzufügen##aptadd
+Add to loop	Zur Schleife hinzufügen
+Add to the carrier book	Zum Trägerbuch hinzufügen
+Add to the conference	Zur Konferenz hinzufügen
+Add tuned signal##wideall_addtun	Abgestimmtes Signal hinzufügen##wideall_addtun
+Add##airblack	Hinzufügen##airblack
+Add##alech	Hinzufügen##alech
+Add##csm_add	Hinzufügen##csm_add
+Add##seen	Hinzufügen##seen
+Add##tg	Hinzufügen##tg
+Add##tn	Hinzufügen##tn
+Add##tp_radd	Hinzufügen##tp_radd
+Added %zu, merged %zu, left out %zu.	%zu hinzugefügt, %zu zusammengeführt, %zu ausgelassen.
+Added rigs (listed with the others)	Hinzugefügte Geräte (mit den anderen aufgeführt)
+Added to the definition's own offset; read it off the waterfall of the recording	Zum eigenen Versatz der Definition addiert; vom Wasserfall der Aufnahme ablesen
+Address (hex, first byte first)	Adresse (hex, erstes Byte zuerst)
+Address width (3-5)	Adressbreite (3-5)
+Address##hook	Adresse##hook
+Address##netaddr	Adresse##netaddr
+Adds a row at the present output level; type what the meter reads next to it.	Fügt eine Zeile beim aktuellen Ausgangspegel hinzu; daneben eintragen, was das Messgerät anzeigt.
+Adds the band-plan ranges of the chosen country to the list	Fügt der Liste die Bandplan-Bereiche des gewählten Landes hinzu
+Adds the talkgroup, or replaces the name when the number is already in the list	Fügt die Talkgroup hinzu oder ersetzt den Namen, wenn die Nummer schon in der Liste steht
+Adds this channel from your last scan to the public list. You see exactly what is sent first.	Fügt diesen Kanal aus deinem letzten Scan der öffentlichen Liste hinzu. Du siehst vorher genau, was gesendet wird.
+Adjacent site	Benachbarter Standort
+Adjust (bytes)	Anpassen (Byte)
+Advanced network output (address, port, TTL, RTP, HTTP server, multicast adapter)	Erweiterte Netzausgabe (Adresse, Port, TTL, RTP, HTTP-Server, Multicast-Adapter)
+Advanced parameters	Erweiterte Parameter
+Advanced##adv	Erweitert##adv
+Advanced##aprsgate	Erweitert##aprsgate
+Advanced##ftxopt	Erweitert##ftxopt
+Advanced##ghostadv	Erweitert##ghostadv
+Advanced##gwfmadv	Erweitert##gwfmadv
+Advanced##hvadv	Erweitert##hvadv
+Advanced##kbd	Erweitert##kbd
+Advanced##libadv	Erweitert##libadv
+Advanced##lt	Erweitert##lt
+Advanced##mcadv	Erweitert##mcadv
+Advanced##rtty	Erweitert##rtty
+Advanced##sondehubadv	Erweitert##sondehubadv
+Advanced##ssdv	Erweitert##ssdv
+Advanced##tp_adv	Erweitert##tp_adv
+Advanced##tpoladv	Erweitert##tpoladv
+Advanced##wxadv	Erweitert##wxadv
+Advanced: DMR slot timing	Erweitert: DMR-Slot-Timing
+Advanced: DTMF timing and level	Erweitert: DTMF-Timing und Pegel
+Advanced: every tab of this mode with all the detail	Erweitert: jeder Reiter dieses Modus mit allen Details
+Advanced: font for other scripts	Erweitert: Schrift für andere Schriftsysteme
+Advanced: forward over UDP	Erweitert: über UDP weiterleiten
+Advanced: how listeners reach you	Erweitert: wie Hörer dich erreichen
+Advanced: sample rate and gain	Erweitert: Samplerate und Verstärkung
+Advert to neighbours	Den Nachbarn ankündigen
