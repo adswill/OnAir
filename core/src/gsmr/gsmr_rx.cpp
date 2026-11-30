@@ -375,6 +375,7 @@ struct GsmrReceiver::Impl {
                 auto it = std::find_if(t->rawSi.begin(), t->rawSi.end(), [&](const GsmrCell::RawSi& r) { return r.type == m.type; });
                 if (it == t->rawSi.end()) t->rawSi.push_back(GsmrCell::RawSi{m.type, m.raw}); else it->frame = m.raw;
             }
+            if (m.type == gsmr::kSi13) { t->si13 = gsmr::parseSi13Rest(m.raw.data()); t->hasSi13 = true; }
             if (m.hasLai) {
                 const bool first = !t->hasLai || t->lac != m.si3.lai.lac || t->mnc != m.si3.lai.mnc;
                 t->hasLai = true;
@@ -398,6 +399,7 @@ struct GsmrReceiver::Impl {
             }
             if (m.type == gsmr::kSi3 || m.type == gsmr::kSi4) {
                 t->reselHystDb = s.reselHystDb; t->msTxPwrMax = s.msTxPwrMax; t->rxLevAccessMin = s.rxLevAccessMin; t->neci = s.neci; t->acs = s.acs;
+                t->cellRest = gsmr::parseCellRest(m.raw.data(), m.type == gsmr::kSi3 ? 19 : 13);
             }
             if (m.type == gsmr::kSi1 || m.type == gsmr::kSi2 || m.type == gsmr::kSi3 || m.type == gsmr::kSi4) {
                 t->maxRetrans = s.maxRetrans; t->txInteger = s.txInteger; t->cellBar = s.cellBar; t->acBarred = s.acBarred;
