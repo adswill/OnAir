@@ -2611,35 +2611,7 @@ Hop time (ms)
 Channels (bit mask 37/38/39)
 Active scan
 Power (0-7)
-The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir, and please report it if it happens again. 
-The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir (or run brew install soapyremote), and please report it if it happens again. 
-SoapySDR here has no SoapyRemote client module, so it cannot reach a remote radio. Install it (Debian/Ubuntu: sudo apt install soapysdr-module-remote; 
-The SoapySDR device arguments exactly as the driver wants them (key=value, comma separated), for radios that are not found by themselves: 
-SDR++ running as a server (sdrpp --server). It takes one client at a time: close SDR++'s own client first. 
-The nRSP-ST is reached through SDRconnect: run SDRconnect (or its headless build) on a computer with the WebSocket server on (port 5454) and its nRSP-ST selected, 
-TCI: the Transceiver Control Interface of ExpertSDR3 (and SunSDR or other programs with a TCI server), port 50001. Turn its TCI server on and type 
-An OpenWebRX web SDR on the internet or your network (port 8073). OnAir takes the server's demodulated 12 kHz audio for the channel you tune (USB, LSB, AM or narrow FM, set under Radio settings), 
-A stream without a header is only I and Q, one after the other: say what they are and how fast they come. Nothing in it says the frequency, 
-A KiwiSDR is a receiver on the internet that covers 0 to 30 MHz; OnAir takes its 12 kHz IQ stream. 
-Argos collects data from small transmitters (PTTs) on buoys, floats, animals and weather stations through low-orbit satellites. A PTT sends a burst every 
-TV channel. A channel number belongs to a standard and a country: channel 2 is 57 MHz in the US, 47-54 MHz is E2 in Europe. 
-Receive only: item trackers are recognised from their public advertisements. OnAir never connects to one, sends to one or reads its owner's data. 
-A tracker that stays near a fixed receiver, such as a neighbour's tag, is reported too, and the levels are the radio's own, not calibrated distances. 
-A blank workspace. Add block (or a right click here) puts a block on the canvas: start with a Radio source, then a Spectrum and waterfall, a Decoder, a Demodulator and an Audio output that use it. 
-CIS-36-50 and CIS-50-50 (BEE, T-600): 2-FSK, 36 / 50 Bd idle and 50 / 100 Bd traffic, found automatically. The start word, the session key 
-CIS-14 (AMOR): 2-FSK at 96 Bd. The 14-bit frame is found from its period and its fields are shown raw (state bits, two 5-bit words, 
-CIS-12 (MS5, AT-3004D, FIRE): 12 carriers 700 - 2900 Hz at 120 Bd with a 3300 Hz pilot. Physical layer only: the pilot, the PSK order 
-A DAB transmitter sends only its own TII code (MainId / SubId), not where it stands. Some networks also send a table of positions (FIG 0/22), 
-DVB-SH (satellite and terrestrial mobile TV, S band 2170 - 2200 MHz, also UHF and L band): the OFDM form (SH-A) and the TDM satellite form (SH-B) 
-DVB-SH OFDM (SH-A): 1K, 2K, 4K or 8K carriers, QPSK or 16-QAM (also hierarchical), the 3GPP2 turbo code at rates 1/5 to 2/3, a bit 
-A link sends what the radio receives to the EchoLink connection and transmits what EchoLink sends. Running a link or 
-Long wave needs an SDRplay, an Airspy HF+, an RTL-SDR in direct sampling mode, or an upconverter in front of a radio that starts at a few MHz (set it under the radio's settings), 
-The computer clock when each time packet began, minus the stamp in the packet and the path delay, averaged over the last packets. It includes the 
 Listen (all channels)\0Scan (active)\0
-Receive only: OnAir never transmits. Needs a radio with 20 MHz of bandwidth on 2.4 GHz (HackRF, Pluto, LimeSDR, USRP, bladeRF). 
-Transmitting needs a licence or permission where you are. You are responsible for what you emit and for not interfering with others 
-The Flipper's Sub-GHz chat: CC1101 GFSK, 9.99 kbaud, 19 kHz deviation, sync word 0x464C, packets of up to 60 octets with a CRC-16. 
-The event text or the location is not in your TMC files. Location tables are national data and are not included: 
 diversion advised
 %s; received %d min ago, expires in %d min
 TMC tables and log
@@ -2726,7 +2698,6 @@ row from
 click to decode %.4f MHz (radio centre stays)
 click to centre the radio on %.4f MHz
 drag to tune, Shift for fine steps; drag the scale or right-drag to pan
-The receiver's channel filter. Narrower keeps a strong neighbour out (150 kHz copes with one 10 dB stronger 150 kHz away); 
 The width is measured from the spectrum of the channel (7.56 MHz of signal on an 8 MHz channel, 5.67 MHz on a 6 MHz one).
 Found: %.0f MHz
 A receiver set to the wrong width finds nothing: leave it on Automatic unless the channel plan says otherwise.
