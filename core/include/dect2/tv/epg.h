@@ -92,8 +92,8 @@ bool dvbTime(const uint8_t* p, int64_t& unixSec);
 struct EpgLimits {
     size_t maxPerService = 3000;       // events kept per service (the farthest in the future are dropped first)
     size_t maxServices = 400;
-    int64_t keepPastSec = 6 * 3600;    // events that ended longer ago are expired
-    int64_t maxFutureSec = 21 * 86400; // events starting later than this are ignored (corrupt start times)
+    int64_t keepPastSec = 3600;        // events that ended more than an hour ago are expired
+    int64_t maxFutureSec = 7 * 86400;  // the window is 7 days ahead: later starts are ignored and pruned
 };
 
 tvjson::Value epgItemToValue(const EpgItem& e);

@@ -377,7 +377,9 @@ size_t EpgDb::prune(int64_t now) {
     for (auto it = db_.begin(); it != db_.end();) {
         auto& v = it->second;
         const size_t before = v.size();
-        v.erase(std::remove_if(v.begin(), v.end(), [&](const EpgItem& e) { return e.end() < now - lim_.keepPastSec; }), v.end());
+        v.erase(std::remove_if(v.begin(), v.end(), [&](const EpgItem& e) {
+                    return e.end() < now - lim_.keepPastSec || (now > 0 && e.start > now + lim_.maxFutureSec);
+                }), v.end());
         removed += before - v.size();
         if (v.empty()) it = db_.erase(it); else ++it;
     }
