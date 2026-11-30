@@ -4,6 +4,7 @@
 #include "scan_view.h"
 #include "../app.h"
 #include "log_tab.h"
+#include "alerts_ui.h"
 #include <cstdlib>
 
 bool& scanViewFlag() {
@@ -22,7 +23,7 @@ void tabChannels(App& a) { channelsTab(a); }
 void tabRadios(App& a) { radiosTab(a); }
 void tabLists(App& a) { listsTab(a); }
 void tabLog(App& a) { logTab(a); }
-void tabLearn(App&) {}
+void tabLearn(App& a) { alertsSection(a); }
 }  // namespace
 
 void scanPanel(App& a) {

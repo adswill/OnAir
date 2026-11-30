@@ -844,6 +844,7 @@ if(DECT2_BUILD_APP)
   list(APPEND APP_SOURCES app/state/tune_worker.cpp)   # the radio retune off the UI thread, newest request wins
   list(APPEND APP_SOURCES app/scan/fast_scan_ui.cpp app/scan/hunt_run.cpp app/ui/input_map.cpp)
   list(APPEND APP_SOURCES app/scan/scan_view.cpp app/scan/hunt_tab.cpp app/scan/channels_tab.cpp app/scan/radios_tab.cpp app/ui/view_switch.cpp app/ui/view_switch_ui.cpp)   # the Scan view and the RX / TX / Ham / Scan choice (app/ui/view_switch.h)
+  list(APPEND APP_SOURCES app/scan/scan_view.cpp app/scan/hunt_tab.cpp app/scan/alerts_ui.cpp app/ui/view_switch.cpp app/ui/view_switch_ui.cpp)   # the Scan view and the RX / TX / Ham / Scan choice (app/ui/view_switch.h)
   list(APPEND APP_SOURCES app/ui/settings_apply.cpp)
   if(APPLE)
     list(APPEND APP_SOURCES app/ui/a11y_speech_cocoa.mm)   # #667: screen reader speech
@@ -1727,6 +1728,9 @@ if(DECT2_BUILD_TESTS)
   add_executable(test_scan_lists tests/scan/test_scan_lists.cpp)   # Lists tab: tag filter, memories + band ranges, lockout rows, priority clock, hunt windows
   target_link_libraries(test_scan_lists PRIVATE dect2core)
   add_test(NAME scan_lists COMMAND test_scan_lists)
+  add_executable(test_scan_alerts tests/scan/test_scan_alerts.cpp)   # scan alerts: rule matching, keyword case-insensitive, cooldown, webhook JSON payload, rule storage (core/include/dect2/scan/alerts.h)
+  target_include_directories(test_scan_alerts PRIVATE core/include)
+  add_test(NAME scan_alerts COMMAND test_scan_alerts)
   add_executable(test_survey tests/sweep/test_survey.cpp)
   target_link_libraries(test_survey PRIVATE dect2core)
   add_test(NAME survey COMMAND test_survey)
