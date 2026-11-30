@@ -6,7 +6,8 @@
 //   relay.on-air.dev/relay/v1/status   {"v":1,"ok":true}
 //   relay.on-air.dev/api/v1/servers    the opt-in public list
 //   <label>-r.on-air.dev/...           a shared radio: the Room that holds the label's host link
-import { OFFLINE } from './lib.js';
+//   RELAY_PATH_LABELS=1 (staging on workers.dev, no wildcard DNS): <main>/l/<label>/... instead, and a cookie routes the page's absolute paths
+import { OFFLINE, pathLabel, LABEL_COOKIE as COOKIE } from './lib.js';
 export { Room } from './room.js';
 export { Registry } from './registry.js';
 
@@ -34,7 +35,13 @@ export default {
     const main = (env.RELAY_MAIN_HOST || 'relay.on-air.dev').toLowerCase();
     const reg = env.REGISTRY.get(env.REGISTRY.idFromName('global'));
 
+    let label = '', fwd = request;
     if (bare === main) {
+      const p = url.pathname;
+      const pl = env.RELAY_PATH_LABELS === '1' ? pathLabel(p, request.headers.get('cookie')) : null;
+      if (pl) { label = pl.label; if (pl.rest !== null) { const nu = new URL(url); nu.pathname = pl.rest; fwd = new Request(nu, request); } }
+    }
+    if (bare === main && !label) {
       const p = url.pathname;
       if (p === '/relay/v1/host') {
         if ((request.headers.get('upgrade') || '').toLowerCase() !== 'websocket') return text(400, 'WebSocket upgrade required\n');
@@ -59,10 +66,12 @@ export default {
       return text(200, 'OnAir relay\n');
     }
 
-    const suffix = (env.RELAY_LABEL_SUFFIX || '-r.on-air.dev').toLowerCase();
-    if (!bare.endsWith(suffix)) return text(404, 'unknown host\n');
-    const label = bare.slice(0, -suffix.length);
-    if (!/^[a-z2-7]{10}$/.test(label)) return text(404, 'unknown host\n');
+    if (!label) {
+      const suffix = (env.RELAY_LABEL_SUFFIX || '-r.on-air.dev').toLowerCase();
+      if (!bare.endsWith(suffix)) return text(404, 'unknown host\n');
+      label = bare.slice(0, -suffix.length);
+      if (!/^[a-z2-7]{10}$/.test(label)) return text(404, 'unknown host\n');
+    }
 
     const now = Date.now();
     if (now - bans.t > BANS_MS) { try { bans = { t: now, set: new Set(await reg.ipBans()) }; } catch { /* keep the old list */ } }
@@ -75,9 +84,10 @@ export default {
       let p = ptr.get(label);
       if (!p || now - p.t > PTR_MS || attempt > 0) { p = { t: Date.now(), room: await reg.lookup(label) }; ptr.set(label, p); if (ptr.size > 5000) ptr.clear(); }
       if (!p.room) return offline();
-      const res = await env.ROOM.get(env.ROOM.idFromString(p.room)).fetch(new Request(request, { headers: h }));
+      const res = await env.ROOM.get(env.ROOM.idFromString(p.room)).fetch(new Request(fwd, { headers: h }));
       if (res.headers.get('x-relay-gone') === '1' && canRetry && attempt === 0) { ptr.delete(label); continue; }   // the cached room lost its link: ask again once
       if (res.headers.get('x-relay-gone') === '1') { const r = new Response(res.body, res); r.headers.delete('x-relay-gone'); return r; }
+      if (fwd !== request && res.status !== 101) { const r = new Response(res.body, res); r.headers.append('set-cookie', `${COOKIE}=${label}; Path=/; Secure; HttpOnly; SameSite=Lax`); return r; }
       return res;
     }
     return offline();
