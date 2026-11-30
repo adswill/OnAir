@@ -3685,3 +3685,503 @@ Spectrum detail: fine	Spectrumdetail: fijn
 Spectrum detail: finest	Spectrumdetail: fijnst
 How finely the narrowband spectrum and waterfall are resolved: fine has half the bin width of normal, finest a quarter, so CW and digital carriers stand out and close stations separate. Costs a little more CPU, and the lock restarts when you change it.	Hoe fijn het smalbandspectrum en de waterval worden opgelost: fijn heeft de halve binbreedte van normaal, fijnst een kwart, zodat CW- en digitale dragers beter opvallen en dicht bij elkaar liggende stations scheiden. Kost iets meer CPU en de vergrendeling start opnieuw als je dit wijzigt.
 Put back	Terug vastzetten
+ATSC 8-VSB receiver	ATSC 8-VSB-ontvanger
+Hide this radio	Verberg deze radio
+Hidden radios (click to show)	Verborgen radio's (klik om te tonen)
+Search the network for radios	Zoek radio's op het netwerk
+Group radios…	Radio's groeperen…
+Add Hamlib rig…	Hamlib-zender toevoegen…
+Rig link lost, reconnecting:	Verbinding met zender verbroken, opnieuw verbinden:
+Advanced: hide	Geavanceerd: verbergen
+Set the gain by hand. Touching a gain turns Auto off.	Stel de versterking handmatig in. Een versterking aanraken zet Auto uit.
+The radio's overall gain	De totale versterking van de radio
+The RF amplifier's gain (the radio sets it in 8 dB steps)	De versterking van de RF-versterker (de radio stelt die in stappen van 8 dB in)
+The baseband gain after the mixer (2 dB steps)	De basisbandversterking na de mixer (stappen van 2 dB)
+Corrections	Correcties
+DC spike	DC-piek
+What to do about the radio's own spike in the middle of the spectrum	Wat te doen met de eigen piek van de radio in het midden van het spectrum
+Antenna power	Antennevoeding
+GNSS antennas	GNSS-antennes
+The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir, and please report it if it happens again. 	De SoapyRemote-module ontbreekt in deze installatie van OnAir, daardoor kan er geen externe radio worden bereikt. Installeer OnAir opnieuw en meld het als dit opnieuw gebeurt. 
+The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir (or run brew install soapyremote), and please report it if it happens again. 	De SoapyRemote-module ontbreekt in deze installatie van OnAir, daardoor kan er geen externe radio worden bereikt. Installeer OnAir opnieuw (of voer brew install soapyremote uit) en meld het als dit opnieuw gebeurt. 
+SoapySDR here has no SoapyRemote client module, so it cannot reach a remote radio. Install it (Debian/Ubuntu: sudo apt install soapysdr-module-remote; 	SoapySDR heeft hier geen SoapyRemote-clientmodule, daardoor kan er geen externe radio worden bereikt. Installeer die (Debian/Ubuntu: sudo apt install soapysdr-module-remote; 
+Look for ANAN / OpenHPSDR radios on this computer's networks again	Zoek opnieuw naar ANAN- / OpenHPSDR-radio's op de netwerken van deze computer
+searching for ANAN / OpenHPSDR radios…	zoeken naar ANAN- / OpenHPSDR-radio's…
+No ANAN / OpenHPSDR radio answered: type its address.	Geen ANAN- / OpenHPSDR-radio heeft gereageerd: typ het adres.
+No Red Pitaya answered: type its address.	Geen Red Pitaya heeft gereageerd: typ het adres.
+No Hermes Lite 2 answered: type its address.	Geen Hermes Lite 2 heeft gereageerd: typ het adres.
+About the search	Over het zoeken
+Is the radio on, and does it run Protocol 2 firmware? The search only looks on this computer's networks.	Staat de radio aan en draait hij Protocol 2-firmware? Het zoeken kijkt alleen op de netwerken van deze computer.
+Is its SDR transceiver app running? The search only looks on this computer's networks.	Draait de SDR-transceiverapp ervan? Het zoeken kijkt alleen op de netwerken van deze computer.
+The search only looks on this computer's networks. Is the radio on?	Het zoeken kijkt alleen op de netwerken van deze computer. Staat de radio aan?
+Device string	Apparaatstring
+Device string help	Hulp bij apparaatstring
+The SoapySDR device arguments exactly as the driver wants them (key=value, comma separated), for radios that are not found by themselves: 	De SoapySDR-apparaatargumenten precies zoals het stuurprogramma ze wil (sleutel=waarde, komma-gescheiden), voor radio's die niet vanzelf gevonden worden: 
+About adding a PlutoSDR	Over het toevoegen van een PlutoSDR
+About SDR++ server	Over de SDR++-server
+SDR++ running as a server (sdrpp --server). It takes one client at a time: close SDR++'s own client first. 	SDR++ draait als server (sdrpp --server). Er kan één client tegelijk verbinden: sluit eerst de eigen client van SDR++. 
+About nRSP-ST	Over de nRSP-ST
+The nRSP-ST is reached through SDRconnect: run SDRconnect (or its headless build) on a computer with the WebSocket server on (port 5454) and its nRSP-ST selected, 	De nRSP-ST wordt bereikt via SDRconnect: start SDRconnect (of de headless-versie) op een computer met de WebSocket-server aan (poort 5454) en de nRSP-ST geselecteerd, 
+About TCI	Over TCI
+TCI: the Transceiver Control Interface of ExpertSDR3 (and SunSDR or other programs with a TCI server), port 50001. Turn its TCI server on and type 	TCI: de Transceiver Control Interface van ExpertSDR3 (en SunSDR of andere programma's met een TCI-server), poort 50001. Zet de TCI-server aan en typ 
+blank for the usual /ws/	leeg voor de gebruikelijke /ws/
+About OpenWebRX	Over OpenWebRX
+An OpenWebRX web SDR on the internet or your network (port 8073). OnAir takes the server's demodulated 12 kHz audio for the channel you tune (USB, LSB, AM or narrow FM, set under Radio settings), 	Een OpenWebRX-websdr op internet of in je netwerk (poort 8073). OnAir neemt het gedemoduleerde audiosignaal van 12 kHz van de server voor het kanaal waarop je afstemt (USB, LSB, AM of smalbandige FM, in te stellen bij Radio-instellingen), 
+About this stream	Over deze stream
+Skip bytes	Bytes overslaan
+About raw streams	Over ruwe streams
+A stream without a header is only I and Q, one after the other: say what they are and how fast they come. Nothing in it says the frequency, 	Een stream zonder header bestaat alleen uit I en Q, na elkaar: geef aan wat ze zijn en hoe snel ze binnenkomen. Er staat niets in over de frequentie, 
+About KiwiSDR	Over KiwiSDR
+KiwiSDR, Web-888 and UberSDR all speak the KiwiSDR protocol (UberSDR through its KiwiSDR-compatible endpoint), so they all connect here.	KiwiSDR, Web-888 en UberSDR spreken allemaal het KiwiSDR-protocol (UberSDR via het KiwiSDR-compatibele eindpunt), dus ze verbinden hier allemaal.
+About public receivers	Over openbare ontvangers
+A KiwiSDR is a receiver on the internet that covers 0 to 30 MHz; OnAir takes its 12 kHz IQ stream. 	Een KiwiSDR is een ontvanger op internet die 0 tot 30 MHz bestrijkt; OnAir neemt de IQ-stream van 12 kHz ervan over. 
+About remote drivers	Over externe stuurprogramma's
+Server setup	Serverinstelling
+On the radio's computer run SoapySDRServer --bind="0.0.0.0:55132" (port 55132, open it in the firewall). 	Start op de computer van de radio SoapySDRServer --bind="0.0.0.0:55132" (poort 55132, open hem in de firewall). 
+Search: r8600, icom, 3079 …	Zoeken: r8600, icom, 3079 …
+Click, then type part of the name (r8600, icom, ft-991) or the Hamlib number (3079) to filter the list.	Klik en typ een deel van de naam (r8600, icom, ft-991) of het Hamlib-nummer (3079) om de lijst te filteren.
+The Hamlib model number (rigctl -l), typed directly. IC-R8600 is 3079, IC-7300 is 3073, 2 is a rigctld on the network.	Het Hamlib-modelnummer (rigctl -l), direct ingetypt. IC-R8600 is 3079, IC-7300 is 3073, 2 is een rigctld op het netwerk.
+This Hamlib has no model with that number.	Deze Hamlib heeft geen model met dat nummer.
+Driver status	Status stuurprogramma
+choose a port	kies een poort
+No serial ports found: plug the rig in and press Refresh.	Geen seriële poorten gevonden: sluit de zender aan en druk op Vernieuwen.
+Network (rigctld) …	Netwerk (rigctld) …
+Look for serial ports again (after plugging the rig in).	Zoek opnieuw naar seriële poorten (na het aansluiten van de zender).
+Port or address	Poort of adres
+Type it by hand if the list does not show your port. host:port is for a rigctld (model 2) on this or another computer.	Typ het met de hand in als de lijst je poort niet toont. host:port is voor een rigctld (model 2) op deze of een andere computer.
+A host:port address needs model 2 (rigctld), not this serial rig.	Een host:port-adres vereist model 2 (rigctld), niet deze seriële zender.
+The speed in the rig's own menu must match (Icom: CI-V baud rate). Data bits 	De snelheid in het eigen menu van de zender moet overeenkomen (Icom: CI-V-baudrate). Databits 
+stop bits 	stopbits 
+ are set from the model.	worden door het model ingesteld.
+None (CAT only)	Geen (alleen CAT)
+Sound card	Geluidskaart
+The sound card the rig's audio or IQ comes in on (the rig's USB audio, a VAC or a line input). None: CAT control only, silence as IQ.	De geluidskaart waarop het audio- of IQ-signaal van de zender binnenkomt (de USB-audio van de zender, een VAC of een lijningang). Geen: alleen CAT-besturing, stilte als IQ.
+Choose the rig's port or type its address.	Kies de poort van de zender of typ het adres.
+Added rigs (listed with the others)	Toegevoegde zenders (in de lijst met de andere)
+Rig connected:	Zender verbonden:
+Hamlib rigs	Hamlib-zenders
+This build has no Hamlib. Rebuild with -DDECT2_HAVE_HAMLIB=ON after installing Hamlib.	Deze build heeft geen Hamlib. Bouw opnieuw met -DDECT2_HAVE_HAMLIB=ON nadat je Hamlib hebt geïnstalleerd.
+About CAT radios	Over CAT-radio's
+A radio controlled over CAT (an Icom IC-R8600, an IC-7300, a rigctld on the network): OnAir and the rig follow each other's frequency and mode. IQ or audio comes from a sound card. OnAir never transmits through this.	Een radio die via CAT wordt bediend (een Icom IC-R8600, een IC-7300, een rigctld op het netwerk): OnAir en de zender volgen elkaars frequentie en modus. IQ of audio komt van een geluidskaart. OnAir zendt hier nooit mee.
+Hamlib + audio	Hamlib + audio
+Hamlib follows the rig's frequency and mode both ways; IQ or audio is captured at the sound card's rate.	Hamlib volgt de frequentie en modus van de zender in beide richtingen; IQ of audio wordt opgenomen met de snelheid van de geluidskaart.
+radio runs at %s	radio draait op %s
+The radio is running at %s; %s was asked for. The driver rounded the rate, or OnAir runs the radio faster on purpose (offset tuning away from the DC spike, Decimate in OnAir) and brings it back to the asked rate itself.	De radio draait op %s; gevraagd was %s. Het stuurprogramma heeft de snelheid afgerond, of OnAir laat de radio bewust sneller draaien (afstemmen met verschuiving weg van de DC-piek, Decimeren in OnAir) en brengt hem zelf terug naar de gevraagde snelheid.
+The radio's sample rate for this mode, remembered for this radio. The standard rate is the mode's own; tick Custom to choose any rate: the ones the radio lists, or a typed one that goes to the driver as it is. A rate the radio does not list, or below what the decoder needs, only gets a warning.	De samplefrequentie van de radio voor deze modus, onthouden voor deze radio. De standaardfrequentie is die van de modus zelf; vink Aangepast aan om elke frequentie te kiezen: de frequenties die de radio opgeeft, of een getypte die ongewijzigd naar het stuurprogramma gaat. Een frequentie die de radio niet opgeeft, of lager dan de decoder nodig heeft, geeft alleen een waarschuwing.
+Custom##srcustom	Aangepast##srcustom
+content	inhoud
+built-in	ingebouwd
+Built-in	Ingebouwd
+Picture file	Afbeeldingsbestand
+no file	geen bestand
+built-in sound	ingebouwd geluid
+your sound	je eigen geluid
+Audio file...	Audiobestand...
+Clear##saud	Wissen##saud
+the video's own	van de video zelf
+File info	Bestandsinfo
+The centre frequency and the rate of the recording. The spectrum stays on the centre; the tune box moves across the recorded band.	De middenfrequentie en de snelheid van de opname. Het spectrum blijft op het midden; het afstemvak schuift over de opgenomen band.
+Centre frequency (MHz)	Middenfrequentie (MHz)
+Auto-detect	Automatisch detecteren
+Reads the rate, format and centre from the SigMF / BLUE / WAV header, else from the file name (for example 100.5MHz_2Msps).	Leest de snelheid, het formaat en het midden uit de SigMF- / BLUE- / WAV-header, anders uit de bestandsnaam (bijvoorbeeld 100.5MHz_2Msps).
+Ignore DC spike	DC-piek negeren
+A notch at the recording's centre in front of the demodulator: the SDR's own DC spike / LO leakage does not reach the signal. The spectrum still shows the spike.	Een notch op het midden van de opname voor de demodulator: de eigen DC-piek / LO-lekkage van de SDR bereikt het signaal niet. Het spectrum toont de piek nog wel.
+Hamlib CAT	Hamlib CAT
+Frequency and mode go to the rig over the serial port. Set a sound card id when adding the rig for IQ or a speaker tap; leave it empty for CAT-only (silence IQ).	Frequentie en modus gaan naar de zender via de seriële poort. Stel bij het toevoegen van de zender een geluidskaart-id in voor IQ of een luidsprekeraftakking; laat dit leeg voor alleen CAT (stilte als IQ).
+Unified	Uniform
+Unified: the spectrum and waterfall stay on screen above the decoded views (F6 folds them)	Uniform: het spectrum en de waterval blijven boven de gedecodeerde weergaven in beeld (F6 klapt ze in)
+Look	Uiterlijk
+Dev A	Dev A
+Dev B	Dev B
+Studio	Studio
+Mono Pro	Mono Pro
+Daylight	Daglicht
+Talk to EchoLink stations, links, repeaters and conferences over the Internet	Praat via internet met EchoLink-stations, -verbindingen, repeaters en conferenties
+Packets of a mode in Wireshark: capture interface, pcapng files and GSMTAP	Pakketten van een modus in Wireshark: opnameinterface, pcapng-bestanden en GSMTAP
+An ESP32 board (with an nRF24L01+ module) on USB: receive nRF24 packets, Bluetooth LE and WiFi networks; transmit behind the Arm switch	Een ESP32-bord (met een nRF24L01+-module) via USB: ontvang nRF24-pakketten, Bluetooth LE- en WiFi-netwerken; zend achter de Arm-schakelaar
+Blind analysis of an unknown digital signal from the spectrum or a recording, stage by stage with confidences, a bit viewer and a Mode Builder export	Blinde analyse van een onbekend digitaal signaal uit het spectrum of een opname, stap voor stap met betrouwbaarheden, een bitviewer en een Mode Builder-export
+Build a decoder without code: describe the modulation, sync word, frame, FEC, CRC and fields, test it on a recording, add it to the mode list	Bouw een decoder zonder code: beschrijf de modulatie, syncwoord, frame, FEC, CRC en velden, test hem op een opname en voeg hem toe aan de moduslijst
+Make a transmit signal as a file: spectrum, waterfall, measurements and a decoder check. No radio, nothing is transmitted	Maak een zendsignaal als bestand: spectrum, waterval, metingen en een decodercontrole. Geen radio, er wordt niets verzonden
+Encode a camera, a still picture or a video file with an overlay into an MPEG transport stream: a .ts file or a UDP / RTP stream (port 5000)	Codeer een camera, een stilstaand beeld of een videobestand met overlay naar een MPEG-transportstroom: een .ts-bestand of een UDP/RTP-stream (poort 5000)
+Send decoded events (aircraft, ships, APRS, pagers, sondes ...) to an MQTT broker, Home Assistant, a webhook or a JSON-lines file. Off until you set it up	Stuur gedecodeerde gebeurtenissen (vliegtuigen, schepen, APRS, pagers, sondes ...) naar een MQTT-broker, Home Assistant, een webhook of een JSON-lines-bestand. Uit tot je het instelt
+Finds SSB voice on the span and organises it into conversations you can just listen to: auto-listen, record, timeline	Vindt SSB-spraak in de band en ordent die in gesprekken waar je naar kunt luisteren: automatisch luisteren, opnemen, tijdlijn
+Reference data (frequency lists, airports, band plans): source, licence, your own files over the bundled ones, opt-in updates	Referentiegegevens (frequentielijsten, luchthavens, bandplannen): bron, licentie, je eigen bestanden boven de meegeleverde, updates alleen als je ze aanzet
+Design and model wire antennas: templates, impedance and SWR across a band, radiation pattern, optimiser, calculators	Ontwerp en modelleer draadantennes: sjablonen, impedantie en SWR over een band, stralingspatroon, optimalisatie, rekenmodules
+One box for a call sign, ICAO address, MMSI or frequency, across the history of every mode	Eén vak voor een roepnaam, ICAO-adres, MMSI of frequentie, over de geschiedenis van elke modus
+What your decodes show: who hears you, antenna pattern, APRS health, talkgroup busy hours, trunk load, automatic pages, overdue broadcasts	Wat je decodes laten zien: wie jou hoort, antennepatroon, APRS-status, drukke uren per talkgroup, trunkbelasting, automatische oproepen, achterstallige uitzendingen
+Your radios and antennas, entered once: modes pick the right ones and the mode list shows what can be received	Je radio's en antennes, één keer ingevoerd: modi kiezen de juiste en de modulijst toont wat ontvangen kan worden
+Verbose	Uitgebreid
+Adds USB transfer counts, bytes per second, stall restarts and frame times to the log.	Voegt USB-overdrachttellingen, bytes per seconde, herstarts bij vastlopen en beeldtijden toe aan het logboek.
+Save log...	Logboek opslaan...
+This mode is too slow for this computer: samples are being dropped. Try a lower sample rate or a narrower mode.	Deze modus is te traag voor deze computer: samples gaan verloren. Probeer een lagere samplefrequentie of een smallere modus.
+load	laden
+The receiver is running; the word follows the mode's lock	De ontvanger draait; het woord volgt de vergrendeling van de modus
+A channel scan has the radio	Een kanaalscan gebruikt de radio
+The receiver is stopped: press Start (Space)	De ontvanger staat stil: druk op Start (Spatie)
+The listening frequency, to the hertz	De luisterfrequentie, tot op de hertz
+The time, as set in Settings > Time display	De tijd, zoals ingesteld bij Instellingen > Tijdweergave
+Timed jobs and satellite passes: tune the radio, record audio, IQ or the log, then put everything back	Geplande taken en satellietpassages: stem de radio af, neem audio, IQ of het logboek op en zet daarna alles terug
+Every recording in one list: search, play, trim, convert, tag, delete with undo, and a size budget per folder	Elke opname in één lijst: zoeken, afspelen, bijsnijden, converteren, labelen, verwijderen met ongedaan maken, en een groottebudget per map
+Blind analysis of an unknown digital signal: select it on the spectrum (Identify or Shift+drag) or load a recording	Blinde analyse van een onbekend digitaal signaal: selecteer het in het spectrum (Herkennen of Shift+slepen) of laad een opname
+Make a transmit signal as a file, with spectrum, waterfall, measurements and a decoder check. No radio, nothing is transmitted.	Maak een zendsignaal als bestand, met spectrum, waterval, metingen en een decodercontrole. Geen radio, er wordt niets verzonden.
+Browse, install and update plugins from the signed plugin registry. Nothing is fetched until you ask.	Blader door plug-ins uit het ondertekende register, installeer en werk ze bij. Er wordt niets opgehaald tot je erom vraagt.
+Where a transmitter can be received: predicted SNR on the map from power, frequency, time and the SNR you need. No terrain.	Waar een zender ontvangen kan worden: voorspelde SNR op de kaart op basis van vermogen, frequentie, tijd en de SNR die je nodig hebt. Geen terrein.
+Your own decryption keys for digital voice (P25, NXDN). Nothing is decrypted without a key you add.	Je eigen ontsleutelsleutels voor digitale spraak (P25, NXDN). Niets wordt ontsleuteld zonder een sleutel die je toevoegt.
+Measure this radio's frequency error (ppm) against an FM station, an ATSC pilot, a time-signal carrier, or by typing what you see	Meet de frequentiefout (ppm) van deze radio ten opzichte van een FM-zender, een ATSC-pilot, een tijdsignaaldrager, of door in te typen wat je ziet
+Screen arrangement	Schermindeling
+Try the new layout: the spectrum and waterfall stay on screen above the decoded views	Probeer de nieuwe indeling: het spectrum en de waterval blijven boven de gedecodeerde weergaven in beeld
+Fit panels to their content	Panelen passen bij hun inhoud
+The list on the right and the lower row take only the room they need: an empty row is hidden, a small plot moves beside the list, a list of a line or two becomes a strip over the spectrum. Off: the fixed sizes.	De lijst rechts en de onderste rij nemen alleen de ruimte die ze nodig hebben: een lege rij is verborgen, een klein plot schuift naast de lijst, een lijst van een of twee regels wordt een strook over het spectrum. Uit: de vaste formaten.
+Theme	Thema
+Colour scheme	Kleurenschema
+Dev A (graphite)	Dev A (grafiet)
+Dev B (terminal green)	Dev B (terminalgroen)
+Studio (slate, rounded)	Studio (leisteen, afgerond)
+Mono Pro (OLED, amber)	Mono Pro (OLED, amber)
+Daylight (light, blue)	Daglicht (licht, blauw)
+Controls (keys and mouse) ...	Bediening (toetsen en muis) ...
+What the mouse wheel, keys and extra mouse buttons do on the spectrum and waterfall: zoom, tune, pan, step size, shortcuts	Wat het muiswiel, de toetsen en extra muisknoppen doen op het spectrum en de waterval: zoomen, afstemmen, verschuiven, stapgrootte, sneltoetsen
+Power and system	Stroom en systeem
+Adds USB transfer counts, bytes per second, stall detections and restarts and frame times to the log. For bug reports: switch it on, reproduce the problem, then Save bug report (Diagnostics).	Voegt USB-overdrachttellingen, bytes per seconde, detecties en herstarts bij vastlopen en beeldtijden toe aan het logboek. Voor foutmeldingen: zet hem aan, herhaal het probleem en sla daarna het foutrapport op (Diagnose).
+Low power mode: off	Zuinige modus: uit
+Low power mode: automatic (on battery or hot)	Zuinige modus: automatisch (op batterij of warm)
+Low power mode: always	Zuinige modus: altijd
+While it applies: the spectrum and telemetry update less often, the window redraws at 30 fps when you type and at 10 fps behind other windows. A playing TV picture keeps its frame rate.	Zolang het geldt: het spectrum en de telemetrie worden minder vaak bijgewerkt, het venster tekent op 30 fps als je typt en op 10 fps achter andere vensters. Een afspelend tv-beeld behoudt zijn beeldsnelheid.
+Save power when hidden: off	Stroom sparen als verborgen: uit
+Save power when hidden: on battery	Stroom sparen als verborgen: op batterij
+Save power when hidden: always	Stroom sparen als verborgen: altijd
+While the window is minimised or hidden: the spectrum and telemetry update a few times a second and scans wait. Decoding and audio go on.	Terwijl het venster geminimaliseerd of verborgen is: het spectrum en de telemetrie worden een paar keer per seconde bijgewerkt en scans wachten. Decoderen en audio gaan door.
+Back to the default interface: the new interface with classic panels, the Sidebar arrangement, no docking, no touch mode	Terug naar de standaardinterface: de nieuwe interface met klassieke panelen, de zijbalkindeling, geen andocken, geen aanraakmodus
+Forgets the saved window positions of every mode and the sizes of the panels	Vergeet de opgeslagen vensterposities van elke modus en de formaten van de panelen
+Fill the display, hiding the taskbar (F11 or Alt+Enter). The same shortcut leaves it.	Vul het scherm en verberg de taakbalk (F11 of Alt+Enter). Dezelfde sneltoets verlaat het.
+Exit program	Programma afsluiten
+Browse all modes...	Alle modi bekijken...
+Modes shown...	Getoonde modi...
+Setup and lessons	Instellen en lessen
+Run setup again	Installatie opnieuw uitvoeren
+Continue the lessons	De lessen voortzetten
+Moved: use Signal check (was Checkup)	Verplaatst: gebruik Signaalcontrole (was Controle)
+Moved: use the (?) tips (was Concepts glossary)	Verplaatst: gebruik de (?)-tips (was Begrippenlijst)
+Guided tours	Rondleidingen
+This computer, the minimum requirements and which video and audio formats work here	Deze computer, de minimumeisen en welke video- en audioformaten hier werken
+Voice codecs	Spraakcodecs
+Voice monitor	Spraakmonitor
+Choose a mode...	Kies een modus...
+Record the radio signal (IQ)	Het radiosignaal opnemen (IQ)
+How far the listening frequency is from the radio's centre frequency	Hoe ver de luisterfrequentie van de middenfrequentie van de radio ligt
+The bandwidth of the mode's channel filter (Reset this mode puts the default back)	De bandbreedte van het kanaalfilter van de modus (Deze modus resetten zet de standaard terug)
+Ham voice	Amateurspraak
+Click: tune	Klik: afstemmen
+Amateur voice by the IARU band plan of your region: lower sideband below 10 MHz, upper sideband above (60 m upper), FM for the 10 m, 6 m, 2 m and 70 cm segments. A click tunes the segment's calling or middle frequency and sets the demodulator and filter. The segments are the IARU plans; your country's plan can be narrower. 30 m has no voice; 11 m is CB, not amateur. The region follows your locator (Ham setup, receiver position or setup location); choose it by hand under Advanced. See docs/ham-voice.md.	Amateurspraak volgens het IARU-bandplan van je regio: lower sideband onder 10 MHz, upper sideband erboven (60 m upper), FM voor de segmenten 10 m, 6 m, 2 m en 70 cm. Een klik stemt af op de roep- of middenfrequentie van het segment en zet de demodulator en het filter. De segmenten zijn de IARU-plannen; het plan van je land kan smaller zijn. 30 m heeft geen spraak; 11 m is CB, niet amateur. De regio volgt je locator (Ham-instelling, ontvangerpositie of instellingslocatie); kies hem zelf onder Geavanceerd. Zie docs/ham-voice.md.
+Advanced##hvadv	Geavanceerd##hvadv
+Region##hvreg	Regio##hvreg
+Advanced##gwfmadv	Geavanceerd##gwfmadv
+Mono##gwfmmono	Mono##gwfmmono
+Zero beat	Nulbeat
+Auto quality	Automatische kwaliteit
+Noise: auto	Ruis: automatisch
+Noise: off	Ruis: uit
+Noise: gentle	Ruis: zacht
+Noise: strong	Ruis: sterk
+Enhanced treble	Versterkte hoge tonen
+Detector: auto	Detector: automatisch
+Synchronous	Synchroon
+Sync upper only	Alleen synchroon boven
+Sync lower only	Alleen synchroon onder
+Use the 4.0 layout	Gebruik de indeling van 4.0
+Auto from the band plan##gautom	Automatisch uit het bandplan##gautom
+Auto from the band plan	Automatisch uit het bandplan
+shortcuts	sneltoetsen
+Broadcast bands (AM)	Omroepbanden (AM)
+The demodulator and the filter: click to change them (also in the sidebar, and a right click on the VFO band)	De demodulator en het filter: klik om ze te wijzigen (ook in de zijbalk, en met rechtsklik op de VFO-band)
+Band: a press tunes the last frequency you had there, with its demodulator (PageUp / PageDown)	Band: een druk stemt af op de laatste frequentie die je daar had, met zijn demodulator (PageUp / PageDown)
+Record: click for the audio, Shift+click for the radio signal (IQ). R also records the audio.	Opnemen: klik voor de audio, Shift+klik voor het radiosignaal (IQ). R neemt ook de audio op.
+step	stap
+Tune to the stored A frequency (empty until stored). Shift-click stores the VFO frequency in A.	Stem af op de opgeslagen A-frequentie (leeg tot er een is opgeslagen). Shift-klik slaat de VFO-frequentie op in A.
+Tune to the stored B frequency (empty until stored). Shift-click stores the VFO frequency in B.	Stem af op de opgeslagen B-frequentie (leeg tot er een is opgeslagen). Shift-klik slaat de VFO-frequentie op in B.
+Swap	Wisselen
+Exchange the A and B frequencies	Wissel de A- en B-frequenties
+AMSS	AMSS
+Add notch here	Notch hier toevoegen
+A narrow band-stop at the place you right-clicked, in front of the spectrum and the decoders. Edit its width or remove it in the Auto gain options (Notches).	Een smalle bandstop op de plek waar je rechtsklikte, voor het spectrum en de decoders. Pas de breedte aan of verwijder hem bij de opties Automatische versterking (Notches).
+The notch list is full (8). Delete one in the Auto gain options (Notches).	De notchlijst is vol (8). Verwijder er een bij de opties Automatische versterking (Notches).
+Meshtastic channel link	Meshtastic-kanaallink
+Paste the link the Meshtastic app shares (Channels, Share, or the text of its QR code). It holds the channel keys, so it is hidden here.	Plak de link die de Meshtastic-app deelt (Kanalen, Delen, of de tekst van de QR-code). Hij bevat de kanaalsleutels en is daarom hier verborgen.
+Import##mturl	Importeren##mturl
+Copy link##mturl	Link kopiëren##mturl
+Table size	Tabelgrootte
+How many rows the lists keep before the oldest leave: standard is 100 packets, 150 nodes, 100 messages, 150 APRS stations, 200 LoRaWAN devices. Larger sizes use more memory and a little more CPU; Save results exports what is kept.	Hoeveel rijen de lijsten bewaren voordat de oudste verdwijnen: standaard is 100 pakketten, 150 knooppunten, 100 berichten, 150 APRS-stations, 200 LoRaWAN-apparaten. Grotere formaten gebruiken meer geheugen en iets meer CPU; Resultaten opslaan exporteert wat bewaard wordt.
+Export keys...##mkexp	Sleutels exporteren...##mkexp
+Saves every key to a text file: one line each, protocol, channel name and key. Keep it safe, the keys are not encrypted.	Slaat elke sleutel op in een tekstbestand: één regel per sleutel, protocol, kanaalnaam en sleutel. Bewaar hem goed, de sleutels zijn niet versleuteld.
+Import keys...##mkimp	Sleutels importeren...##mkimp
+1 receive-only radio hidden	1 alleen-ontvangst-radio verborgen
+%d receive-only radios hidden	%d alleen-ontvangst-radio's verborgen
+hide##rxonly	verbergen##rxonly
+show##rxonly	tonen##rxonly
+Key a rig's PTT while transmitting	PTT van een zender indrukken tijdens zenden
+For an amplifier, transverter or sequencer behind the SDR: the rig's PTT (CAT, RTS, DTR or VOX, as set up for the rig in the Ham view) is keyed just before the RF starts and released right after it stops. If the rig does not answer, the transmission goes on and a note says so.	Voor een versterker, transverter of sequencer achter de SDR: de PTT van de zender (CAT, RTS, DTR of VOX, zoals ingesteld voor de zender in de Ham-weergave) wordt ingedrukt net voordat het RF begint en losgelaten direct nadat het stopt. Antwoordt de zender niet, dan gaat de zending door en komt er een melding.
+No Hamlib rig in the radio list: add one with Add Hamlib rig.	Geen Hamlib-zender in de radiolijst: voeg er een toe met Hamlib-zender toevoegen.
+Rig	Zender
+PTT by %s (the rig's profile in the Ham view).	PTT door %s (het profiel van de zender in de Ham-weergave).
+Send to	Verzenden naar
+Dummy load (test, no RF)	Dummyload (test, geen RF)
+IQ file	IQ-bestand
+The signal goes to the transmit radio below. TRANSMIT needs ARM first.	Het signaal gaat naar de zendradio hieronder. ZENDEN vereist eerst ARM.
+Runs the signal generator at the radio's sample rate into nothing: no radio is opened and nothing is sent. The preview, meters and log show what would go out.	Draait de signaalgenerator op de samplefrequentie van de radio naar niets: er wordt geen radio geopend en niets verzonden. De voorbeeldweergave, meters en het logboek tonen wat er zou worden verzonden.
+Writes the same IQ to a file instead (SigMF, WAV, raw ...): no radio is needed.	Schrijft dezelfde IQ in plaats daarvan naar een bestand (SigMF, WAV, ruw ...): geen radio nodig.
+Test scene settings (shared with the receiver's test signal)	Instellingen testscène (gedeeld met het testsignaal van de ontvanger)
+Noise, SNR and frequency offsets here are for the receiver's test signal: the transmitter always sends the clean signal.	Ruis, SNR en frequentieverschuivingen hier gelden voor het testsignaal van de ontvanger: de zender verzendt altijd het schone signaal.
+Other programs	Andere programma's
+Calibration of this radio	Kalibratie van deze radio
+This radio's frequency correction, I/Q balance, carrier leak and measured output power. Saved per radio and applied to every transmission on it.	De frequentiecorrectie, I/Q-balans, draaggolflekkage en gemeten uitgangsvermogen van deze radio. Per radio opgeslagen en toegepast op elke zending ermee.
+Quit OnAir?##exitask	OnAir afsluiten?##exitask
+A recording is running: it ends when OnAir quits.	Er wordt opgenomen: de opname stopt wanneer OnAir afsluit.
+The receiver is running.	De ontvanger is actief.
+Quit OnAir?	OnAir afsluiten?
+Settings > General > Confirm before quitting	Instellingen > Algemeen > Bevestigen voor afsluiten
+Quit	Afsluiten
+IQ recording stopped: the disk is almost full	IQ-opname gestopt: de schijf is bijna vol
+button	knop
+checkbox	selectievakje
+edit	bewerken
+checked	aangevinkt
+not checked	niet aangevinkt
+expanded	uitgeklapt
+collapsed	ingeklapt
+unlabelled	zonder label
+General	Algemeen
+Appearance	Weergave
+Recording and files	Opname en bestanden
+Network and updates	Netwerk en updates
+Privacy	Privacy
+Streamer	Streamer
+Plug-ins and scripts	Plug-ins en scripts
+Keyboard and mouse	Toetsenbord en muis
+Notifications	Meldingen
+Profiles	Profielen
+The interface language. Same as the system follows the computer.	De interfacetaal. Hetzelfde als de taal van de computer.
+Choose which modes the mode lists, picker and keys 1-9 show.	Kies welke modi de moduslijsten, de kiezer en de toetsen 1-9 tonen.
+Start-up mode	Startmodus
+The mode OnAir opens with: the one you had last (default) or always the same one.	De modus waarmee OnAir opent: die van de vorige keer (standaard) of altijd dezelfde.
+Open in	Openen in
+The screen OnAir opens with: the mode of the last run (default), Listen (General), or the decoder (the mode of the last run, never General). A new profile opens in Listen (General) on the FM band.	Het scherm waarmee OnAir opent: de modus van de vorige run (standaard), Luisteren (Algemeen), of de decoder (de modus van de vorige run, nooit Algemeen). Een nieuw profiel opent in Luisteren (Algemeen) op de FM-band.
+The mode of the last run|Listen (General)|The decoder	De modus van de vorige run|Luisteren (Algemeen)|De decoder
+Start-up frequency	Startfrequentie
+The frequency OnAir starts on: the last one (default) or a fixed frequency below.	De frequentie waarop OnAir start: de laatste (standaard) of een vaste frequentie hieronder.
+The last frequency|A fixed frequency	De laatste frequentie|Een vaste frequentie
+Fixed start-up frequency (MHz)	Vaste startfrequentie (MHz)
+Used when Start-up frequency is A fixed frequency.	Wordt gebruikt wanneer Startfrequentie op Een vaste frequentie staat.
+Start the receiver when OnAir starts	De ontvanger starten wanneer OnAir start
+Opens the radio you used last and starts receiving at once. Off (default): press Start.	Opent de zender die je het laatst gebruikte en begint meteen met ontvangen. Uit (standaard): druk op Start.
+After a crash, restore the last session	Na een crash de laatste sessie herstellen
+When OnAir did not end normally: ask (default), restore it at once, or never offer it.	Wanneer OnAir niet normaal is afgesloten: vragen (standaard), meteen herstellen, of nooit aanbieden.
+Ask|Always restore|Never offer	Vragen|Altijd herstellen|Nooit aanbieden
+Keep the frequency when changing mode	De frequentie behouden bij modewisseling
+Changing mode keeps the frequency the radio is on instead of jumping to the new mode's default (the Mode Browser has the same checkbox; Shift-click does it once).	Bij modewisseling blijft de frequentie van de zender behouden in plaats van te springen naar de standaardfrequentie van de nieuwe modus (de Modusbrowser heeft hetzelfde vinkje; Shift-klik doet het eenmalig).
+Confirm before quitting	Bevestigen voor afsluiten
+Ask before the window closes: never (default), only while the radio receives or records, or always.	Vraag voordat het venster sluit: nooit (standaard), alleen terwijl de zender ontvangt of opneemt, of altijd.
+Never|While receiving or recording|Always	Nooit|Terwijl ontvangen of opnemen|Altijd
+Rich Presence: tell Discord which mode you listen to. Off until you turn it on.	Rich Presence: laat Discord zien welke modus je luistert. Uit tot je het aanzet.
+Show the frequency in Discord	Frequentie tonen in Discord
+Include the tuned frequency in the Discord status.	Neem de afgestelde frequentie op in de Discord-status.
+Colour palette	Kleurenpalet
+Terminal, Instrument, Mono, Dev A (graphite) or Dev B (terminal green).	Terminal, Instrument, Mono, Dev A (grafiet) of Dev B (terminalgroen).
+Simple layout	Eenvoudige lay-out
+Fewer menus: Listen, Decode, Record, Settings and Help, larger buttons, everything else under More. Off by default; nothing else changes.	Minder menu's: Luisteren, Decoderen, Opnemen, Instellingen en Help, grotere knoppen, al het andere onder Meer. Standaard uit; verder verandert er niets.
+Speak the interface (screen reader)	Interface voorlezen (schermlezer)
+OnAir says the item you reach with the Tab and arrow keys, the mode and the frequency out loud through the system voice (Windows speech, VoiceOver voice on macOS, speech-dispatcher on Linux). Works together with the keyboard: Tab, the arrow keys, Space and Enter. Off by default.	OnAir leest het item dat je bereikt met de Tab- en pijltjestoetsen, de modus en de frequentie hardop voor via de systeemstem (Windows-spraak, VoiceOver-stem op macOS, speech-dispatcher op Linux). Werkt samen met het toetsenbord: Tab, de pijltjestoetsen, Spatie en Enter. Standaard uit.
+Reduce motion	Beweging verminderen
+Indicators that pulse (the transmit lamp, the direction finder, the guided tour) stay steady instead.	Knipperende indicatoren (het zendlampje, de richtingzoeker, de rondleiding) blijven in plaats daarvan stil.
+Light or high contrast	Licht of hoog contrast
+Dark (default), light, or black/white/yellow high contrast.	Donker (standaard), licht, of zwart/wit/geel hoog contrast.
+Replace the accent colour of the interface.	Vervang de accentkleur van de interface.
+Layout of the interface	Indeling van de interface
+Sidebar (default), Scope, Tiles, Faceplate and the Scope variants, Panel.	Zijbalk (standaard), Scope, Tegels, Frontpaneel en de Scope-varianten, Paneel.
+Level, gain and S-meter bars: Bars (default) or Analogue dials, small moving-coil meters with a needle, a peak marker and coloured zones.	Niveau-, versterkings- en S-meterbalken: Balken (standaard) of Analoge wijzers, kleine draaispoelmeters met een naald, een piekmarkering en gekleurde zones.
+Bars|Analogue dials	Balken|Analoge wijzers
+Unified layout	Gecombineerde indeling
+Spectrum and waterfall stay above the decoded views instead of separate tabs.	Spectrum en waterval blijven boven de gedecodeerde weergaven staan in plaats van op aparte tabbladen.
+RX / TX / Ham / Scan buttons size	Grootte van de RX-, TX-, Ham- en Scan-knoppen
+Size of the big RX, TX, Ham and Scan buttons at the top. 1 is the default; smaller leaves more room.	Grootte van de grote RX-, TX-, Ham- en Scan-knoppen bovenaan. 1 is de standaard; kleiner geeft meer ruimte.
+Scale of all text and controls (also Ctrl+ and Ctrl-).	Schaal van alle tekst en bedieningselementen (ook Ctrl+ en Ctrl-).
+Font look	Lettertypelook
+Clean (default), Current or Compact.	Schoon (standaard), Huidig of Compact.
+Back to the new interface, Sidebar layout, no touch mode, no docking. Also Ctrl+Shift+M and View > Restore the default view.	Terug naar de nieuwe interface, zijbalklay-out, geen touchmodus, geen docking. Ook Ctrl+Shift+M en Weergave > Standaardweergave herstellen.
+Big buttons, an on-screen keypad and a full-screen mode picker for tablets.	Grote knoppen, een schermtoetsenbord en een schermvullende modiskiezer voor tablets.
+Touch control size	Grootte van bedieningselementen (touch)
+Height and padding of the touch interface's buttons, top bar and dock. Smaller leaves more room for the panels on small screens.	Hoogte en opvulling van de knoppen, de bovenbalk en het dock van de touch-interface. Kleiner geeft meer ruimte voor de panelen op kleine schermen.
+Small|Compact|Default|Large|Extra large	Klein|Compact|Standaard|Groot|Extra groot
+Touch text size	Tekstgrootte (touch)
+Extra text scale of the touch interface.	Extra tekstschaal van de touch-interface.
+Time display	Tijdweergave
+Show times in UTC or in this computer's local time, with or without the zone label.	Toon tijden in UTC of in de lokale tijd van deze computer, met of zonder tijdzonelabel.
+Aircraft units	Vliegtuigeenheden
+ADS-B, Mode A/C and HFDL: aviation units (knots, feet, nautical miles) or metric (km/h or m/s, metres, km). Only what is shown and exported changes; the feeds stay in aviation units.	ADS-B, Mode A/C en HFDL: luchtvaarteenheden (knopen, voet, zeemijl) of metrisch (km/u of m/s, meter, km). Alleen wat getoond en geëxporteerd wordt verandert; de feeds blijven in luchtvaarteenheden.
+Aviation (kt, ft, nm)|Metric	Luchtvaart (kt, ft, nm)|Metrisch
+Metric speed	Metrische snelheid
+km/h or m/s, when the aircraft units are metric.	km/u of m/s, wanneer de vliegtuigeenheden metrisch zijn.
+Previews of the looks	Voorbeelden van de looks
+Hover a colour palette, layout, font look, text size or waterfall colour map (in Settings and the View menu) to see a small picture of the interface with it. Nothing changes until you pick one.	Ga met de muis over een kleurenpalet, lay-out, lettertypelook, tekstgrootte of watervalkleurenkaart (in Instellingen en het menu Weergave) om een klein beeld van de interface ermee te zien. Er verandert niets totdat je kiest.
+Mouse wheel action	Actie van het muiswiel
+Without modifiers, choose whether the wheel tunes by the step on the VFO band and zooms elsewhere, always tunes, or always zooms. Ctrl and Shift retain their usual zoom actions.	Zonder modifiers kies je of het wiel per stap afstemt op de VFO-band en elders zoomt, altijd afstemt, of altijd zoomt. Ctrl en Shift behouden hun gebruikelijke zoomacties.
+tune on VFO band else zoom|tune only|zoom only	afstemmen op VFO-band anders zoomen|alleen afstemmen|alleen zoomen
+Waterfall colours	Watervalkleuren
+The colour map of the waterfall.	De kleurenkaart van de waterval.
+Waterfall range follows the noise floor	Watervalbereik volgt de ruisvloer
+The intensity range tracks the noise so weak signals show.	Het intensiteitsbereik volgt de ruis zodat zwakke signalen zichtbaar worden.
+Waterfall contrast curve	Contrastcurve van de waterval
+Below 1 lifts weak signals.	Onder 1 maakt zwakke signalen zichtbaarder.
+Waterfall colour intensity	Kleurintensiteit van de waterval
+How vivid the waterfall colours are, apart from the level range: 0 is grey, 1 the map as it is, 2 twice as saturated.	Hoe levendig de watervalkleuren zijn, los van het niveaubereik: 0 is grijs, 1 de kaart zoals hij is, 2 twee keer zo verzadigd.
+Waterfall brightness	Helderheid van de waterval
+Shifts every level.	Verschuift elk niveau.
+Waterfall contrast	Contrast van de waterval
+Stretches the levels.	Rekt de niveaus uit.
+Clock time on the waterfall	Kloktijd op de waterval
+Label rows with the clock time instead of seconds ago.	Label de rijen met de kloktijd in plaats van seconden geleden.
+Average slow rows	Langzame rijen middelen
+A slow waterfall shows the average of the frames in between, not the highest level.	Een langzame waterval toont het gemiddelde van de tussenliggende frames, niet het hoogste niveau.
+Waterfall time smoothing (seconds)	Tijdsmoothing van de waterval (seconden)
+Averages each waterfall row with the rows before it. 0 (default) shows every spectrum frame as it is, with no smoothing in time; higher values smooth the noise but smear short bursts over several rows.	Middelt elke rij van de waterval met de rijen ervoor. 0 (standaard) toont elk spectrumframe zoals het is, zonder smoothing in de tijd; hogere waarden maken de ruis gladder maar smeren korte pulsen over meerdere rijen uit.
+Waterfall noise reduction	Ruisonderdrukking van de waterval
+A 2D smoothing of the waterfall.	Een 2D-smoothing van de waterval.
+Spectrum range follows the noise floor	Spectrumbereik volgt de ruisvloer
+The dB range of the spectrum follows the view.	Het dB-bereik van het spectrum volgt de weergave.
+Levels in dB per Hz	Niveaus in dB per Hz
+The noise floor stays put when the FFT size changes. Off: dB per bin.	De ruisvloer blijft staan wanneer de FFT-grootte verandert. Uit: dB per bin.
+Show dBm instead of dBFS	dBm tonen in plaats van dBFS
+Levels as dBm where the radio is calibrated.	Niveaus als dBm waar de zender is gekalibreerd.
+Fill under the spectrum line	Vul onder de spectrumlijn
+Colour the area under the spectrum line.	Kleur het gebied onder de spectrumlijn.
+Show the grid lines behind the spectrum.	Toon de rasterlijnen achter het spectrum.
+Mark the strongest peaks on the spectrum.	Markeer de sterkste pieken in het spectrum.
+Level readout at the cursor	Niveauweergave bij de cursor
+Show the level and frequency under the mouse pointer.	Toon het niveau en de frequentie onder de muisaanwijzer.
+Spectrum line thickness	Dikte van de spectrumlijn
+How thick the spectrum line is drawn.	Hoe dik de spectrumlijn wordt getekend.
+Spectrum averaging (seconds)	Spectrummiddeling (seconden)
+Time constant of the averaged trace. 0 shows the raw frames.	Tijdconstante van het gemiddelde spoor. 0 toont de ruwe frames.
+Max-hold fall (dB per second)	Max-hold-daling (dB per seconde)
+How fast the max-hold line falls. 0 keeps it until reset.	Hoe snel de max-hold-lijn daalt. 0 houdt hem vast tot hij wordt gereset.
+Bins of the spectrum. Automatic picks 8192 to 32768 from the sample rate; more bins show finer detail and cost more CPU.	Bins van het spectrum. Automatisch kiest 8192 tot 32768 op basis van de samplefrequentie; meer bins geven fijnere details maar kosten meer CPU.
+Automatic|4096|8192|16384|32768|65536|131072|262144	Automatisch|4096|8192|16384|32768|65536|131072|262144
+Waterfall speed	Watervalsnelheid
+Rows per second. Every frame (default) is about 30; slower rows each keep the highest level of the frames in between.	Rijen per seconde. Elk frame (standaard) is ongeveer 30; langzamere rijen houden elk het hoogste niveau van de tussenliggende frames.
+Every frame|60 rows/s|10 rows/s|5 rows/s|2 rows/s|1 row/s|1 row per 10 s|1 row per minute	Elk frame|60 rijen/s|10 rijen/s|5 rijen/s|2 rijen/s|1 rij/s|1 rij per 10 s|1 rij per minuut
+Max-hold line	Max-hold-lijn
+A second line that keeps the highest level, falling at the rate above.	Een tweede lijn die het hoogste niveau vasthoudt en daalt met de bovenstaande snelheid.
+Min-hold line	Min-hold-lijn
+A line under the signals at the lowest level (the noise floor).	Een lijn onder de signalen op het laagste niveau (de ruisvloer).
+A line at the noise floor with its level.	Een lijn op de ruisvloer met het niveau erbij.
+Station names on the spectrum	Zendernamen op het spectrum
+Names from the band plan, the frequency database, FM, DAB, DVB and the memories on the spectrum and the waterfall.	Namen uit het bandplan, de frequentiedatabase, FM, DAB, DVB en de geheugens, op het spectrum en de waterval.
+Spectrum line colour	Kleur van de spectrumlijn
+The colour of the spectrum line. The colour-blind safe ones read for everybody.	De kleur van de spectrumlijn. De kleurenblindveilige kleuren zijn voor iedereen goed leesbaar.
+Soft white|Amber|Green|Cyan|Yellow|Orange (CB safe)|Sky blue (CB safe)|Pink|Light blue|Pale cyan|Pale steel	Zacht wit|Amber|Groen|Cyaan|Geel|Oranje (CB-veilig)|Hemelsblauw (CB-veilig)|Roze|Lichtblauw|Bleekcyaan|Bleekstaalblauw
+Max-hold line colour	Kleur van de max-hold-lijn
+The usual grey, or one of the line colours.	Het gebruikelijke grijs, of een van de lijnkleuren.
+Grey (default)|Soft white|Amber|Green|Cyan|Yellow|Orange (CB safe)|Sky blue (CB safe)|Pink|Light blue|Pale cyan|Pale steel	Grijs (standaard)|Zacht wit|Amber|Groen|Cyaan|Geel|Oranje (CB-veilig)|Hemelsblauw (CB-veilig)|Roze|Lichtblauw|Bleekcyaan|Bleekstaalblauw
+Smooth the spectrum line	Spectrumlijn gladstrijken
+Mild smoothing passes over the line; As the look keeps the look's own choice.	Milde smoothing over de lijn; Zoals de look houdt de eigen keuze van de look aan.
+As the look|Off|1|2|3|4	Zoals de look|Uit|1|2|3|4
+Frequency scale	Frequentieschaal
+Frequencies, or offsets from the tuned frequency.	Frequenties, of verschuivingen ten opzichte van de afgestemde frequentie.
+As the look|Frequencies|Offsets from the tuned frequency	Zoals de look|Frequenties|Verschuivingen ten opzichte van de afgestemde frequentie
+Scale text size	Tekstgrootte van de schaal
+Size of the scale numbers, times the look's own.	Grootte van de schaalgetallen, vermenigvuldigd met die van de look.
+The wheel zoom eases in over a few frames. Off: it jumps.	De wielzoom loopt in over enkele frames. Uit: hij springt.
+Waterfall floor below the noise (dB)	Watervalvloer onder de ruis (dB)
+With the range following the noise floor: how far under the noise the darkest colour sits.	Met het bereik dat de ruisvloer volgt: hoe ver onder de ruis de donkerste kleur ligt.
+Waterfall range (dB)	Watervalbereik (dB)
+With the range following the noise floor: from the darkest to the brightest colour.	Met het bereik dat de ruisvloer volgt: van de donkerste tot de helderste kleur.
+Default range: bottom (dB)	Standaardbereik: onder (dB)
+Where the spectrum's scale starts after Reset and the range key (Ctrl+Home by default).	Waar de schaal van het spectrum begint na Reset en de bereiktoets (standaard Ctrl+Home).
+Default range: top (dB)	Standaardbereik: boven (dB)
+Where the spectrum's scale ends after Reset and the range key.	Waar de schaal van het spectrum eindigt na Reset en de bereiktoets.
+Range keys step (dB)	Stap van bereiktoetsen (dB)
+How far the range keys (Ctrl+Up and Ctrl+Down by default) move the scale.	Hoe ver de bereiktoetsen (standaard Ctrl+Omhoog en Ctrl+Omlaag) de schaal verschuiven.
+Spectrum click	Klik op spectrum
+Retune the radio or only move the decode offset (sticky LO).	Zender opnieuw afstemmen of alleen de decodeerverschuiving verplaatsen (vaste LO).
+Click centres the radio	Klik centreert de zender
+A click on the spectrum puts the radio centre there.	Een klik op het spectrum zet het midden van de zender daarheen.
+Tune: press on the spectrum or waterfall to tune there and drag to keep tuning, Shift or Ctrl for fine steps; drag the frequency scale, right- or middle-drag, or the wheel over the scale to pan. Pan: a drag moves the view and a click tunes (the old OnAir).	Afstemmen: klik op het spectrum of de waterval om daar af te stemmen en sleep om door te blijven afstemmen; Shift of Ctrl voor fijne stappen. Sleep de frequentieschaal, rechts- of middenslepen, of het wiel over de schaal om te schuiven. Verschuiven: slepen verplaatst de weergave en klikken stemt af (het oude OnAir).
+Dragging the band moves the tuned frequency	Slepen over de band verplaatst de afgestemde frequentie
+When you drag the view past the edge of the band, the tuned frequency moves with the radio. Off: only the radio centre moves.	Wanneer je de weergave voorbij de rand van de band sleept, verschuift de afgestemde frequentie mee met de zender. Uit: alleen het midden van de zender verschuift.
+Click snaps to a multiple of (Hz)	Klik springt naar een veelvoud van (Hz)
+0 uses the mode's own step.	0 gebruikt de eigen stap van de modus.
+Measure the channel width by itself	Meet de kanaalbreedte zelf
+The engine measures the width and switches (DVB).	De engine meet de breedte en schakelt (DVB).
+Automatic gain	Automatische versterking
+The radio's gain is set by itself (Auto in the gain control); off: the gains you set.	De versterking van de zender wordt zelf ingesteld (Auto bij de versterkingsregeling); uit: de versterkingen die jij instelt.
+Remove the DC spike	Verwijder de DC-piek
+Takes the centre spike of the radio out of the samples.	Haalt de middenpiek van de zender uit de samples.
+Correct IQ imbalance	IQ-onbalans corrigeren
+Removes the mirror image a radio's IQ imbalance makes.	Verwijdert het spiegelbeeld dat de IQ-onbalans van een zender veroorzaakt.
+Tune off-centre by itself	Zelf buiten het midden afstemmen
+Keeps the wanted signal away from the radio's centre spike.	Houdt het gewenste signaal weg van de middenpiek van de zender.
+Notch fixed spurs	Vaste spurs wegfilteren
+Finds carriers that never move (the radio's own) and removes them.	Zoekt dragers die nooit verschuiven (van de zender zelf) en verwijdert ze.
+Cuts short pulses (ignition, power lines).	Knipt korte pulsen weg (ontsteking, hoogspanningsleidingen).
+Noise blanker threshold	Drempel van de ruisblanker
+Times the mean level that counts as a pulse. Lower cuts more.	Factor op het gemiddelde niveau dat als puls telt. Lager knipt meer.
+Noise blanker width (us)	Breedte van de ruisblanker (us)
+How long each cut is.	Hoe lang elke knip duurt.
+Video pop-out stays on top	Videovenster blijft bovenaan
+The pop-out video window stays above other windows.	Het losse videovenster blijft boven andere vensters.
+Show subtitles	Ondertiteling tonen
+Subtitles of the video modes, when the station sends them.	Ondertiteling van de videomodi, wanneer de zender die meestuurt.
+TV sound speakers	Luidsprekers voor tv-geluid
+Automatic plays 5.1 or 7.1 TV sound (Dolby Digital, Dolby Digital Plus, the bed of Dolby Atmos) on as many speakers as the output device has, and mixes it to stereo otherwise. Or always stereo, stereo with Dolby Surround (Lt/Rt) matrix for a surround decoder, 5.1 or 7.1.	Automatisch speelt 5.1 of 7.1 tv-geluid (Dolby Digital, Dolby Digital Plus, de basis van Dolby Atmos) op zoveel luidsprekers als het uitvoerapparaat heeft, en mengt anders naar stereo. Of altijd stereo, stereo met Dolby Surround (Lt/Rt)-matrix voor een surround-decoder, 5.1 of 7.1.
+Automatic (the device's speakers)|Stereo|Stereo, Dolby Surround (Lt/Rt)|5.1|7.1	Automatisch (de luidsprekers van het apparaat)|Stereo|Stereo, Dolby Surround (Lt/Rt)|5.1|7.1
+Pass Dolby audio through to my receiver (bitstream, experimental)	Dolby-audio doorgeven aan mijn ontvanger (bitstream, experimenteel)
+Sends Dolby Digital and Dolby Digital Plus (with its Dolby Atmos) untouched over HDMI or optical to an AV receiver or soundbar, which decodes it: OnAir decodes nothing. Works only with devices that accept a bitstream; a laptop's own speakers cannot take it. Not tested on real hardware yet. The volume is then set on the receiver.	Stuurt Dolby Digital en Dolby Digital Plus (met Dolby Atmos) ongewijzigd via HDMI of optisch naar een AV-ontvanger of soundbar, die decodeert: OnAir decodeert niets. Werkt alleen met apparaten die een bitstream accepteren; de luidsprekers van een laptop kunnen dat niet. Nog niet getest op echte hardware. Het volume wordt dan op de ontvanger ingesteld.
+Output device	Uitvoerapparaat
+The sound output for every mode that has not picked its own in its Audio pop-up. Default: the system's.	De geluidsuitvoer voor elke modus die er niet een koos in zijn Audio-venster. Standaard: die van het systeem.
+Audio AGC for new modes	AGC voor audio bij nieuwe modi
+The audio level control a mode starts with the first time you use it. Each mode keeps its own after that.	De audioniveauregeling waarmee een modus begint de eerste keer dat je hem gebruikt. Elke modus houdt daarna zijn eigen instelling.
+Off|Fast|Slow	Uit|Snel|Langzaam
+Squelch for new modes	Squelch voor nieuwe modi
+The squelch a mode starts with the first time you use it: off, by level, or by speech-to-noise.	De squelch waarmee een modus begint de eerste keer dat je hem gebruikt: uit, op niveau, of op spraak-ruisverhouding.
+Off|Level|Speech to noise	Uit|Niveau|Spraak-ruis
+Squelch opens at (dB)	Squelch opent bij (dB)
+Level squelch: dBFS. Speech to noise: dB.	Niveausquelch: dBFS. Spraak-ruis: dB.
+FM bass (dB)	FM-bas (dB)
+Tone control of FM broadcast.	Toonregeling van FM-radio.
+FM treble (dB)	FM-hoog (dB)
+FM warm sound	FM-warm geluid
+A gentle -3 dB above 6 kHz.	Een zachte -3 dB boven 6 kHz.
+FM audio bandwidth	FM-audiobandbreedte
+Full is 15 kHz; narrower is quieter on a weak station.	Volledig is 15 kHz; smaller is stiller bij een zwak station.
+Full (15 kHz)|12 kHz|8 kHz|5 kHz	Volledig (15 kHz)|12 kHz|8 kHz|5 kHz
+Hide short drop-outs	Korte onderbrekingen verbergen
+Fills short gaps in TV and DAB sound instead of a click.	Vult korte gaten in tv- en DAB-geluid in plaats van een klik.
+Loudness boost (dB)	Luidheidsversterking (dB)
+Extra gain after the volume slider, with a soft limiter against clipping. Raise it when the sound is too quiet even at full volume; 0 is the old level.	Extra versterking na de volumeschuif, met een zachte begrenzer tegen vervorming. Verhoog als het geluid zelfs op vol volume te zacht is; 0 is het oude niveau.
+Sound card rate (Hz)	Samplefrequentie geluidskaart (Hz)
+The sample rate of the sound card input and output.	De samplefrequentie van de in- en uitgang van de geluidskaart.
+Passthrough output	Doorgeefuitgang
+The output that goes to the receiver. Empty: the TV sound's output. Linux: an ALSA device such as hdmi:CARD=0,DEV=0 (the receiver's HDMI port).	De uitgang naar de ontvanger. Leeg: de uitgang van het tv-geluid. Linux: een ALSA-apparaat zoals hdmi:CARD=0,DEV=0 (de HDMI-poort van de ontvanger).
+IQ recording format	IQ-opnameformaat
+8-bit (small), float (exact) or X-Midas BLUE .tmp with float samples.	8-bit (klein), float (exact) of X-Midas BLUE .tmp met float-samples.
+Recordings folder	Map voor opnamen
+Where recordings (IQ, audio, images, logs) are saved. Choose your own folder; default is inside the data folder.	Waar opnamen (IQ, audio, afbeeldingen, logs) worden opgeslagen. Kies zelf een map; standaard is binnen de datamap.
+Data folder	Datamap
+Where recordings, layouts and settings live.	Waar opnamen, lay-outs en instellingen staan.
+IQ file name	IQ-bestandsnaam
+Tokens: {mode} {freq} (MHz) {khz} {rate} (Msps) {date} {time} {utcdate} {utctime}. Empty: onair_{mode}_{freq}MHz_{rate}Msps_{date}-{time}. Keep {freq}MHz and {rate}Msps so OnAir can read the file back.	Tokens: {mode} {freq} (MHz) {khz} {rate} (Msps) {date} {time} {utcdate} {utctime}. Leeg: onair_{mode}_{freq}MHz_{rate}Msps_{date}-{time}. Behoud {freq}MHz en {rate}Msps zodat OnAir het bestand weer kan inlezen.
+Split IQ recordings every (MB)	IQ-opnamen splitsen elke (MB)
+Starts a new file when one reaches this size. 0: one file.	Start een nieuw bestand wanneer er één dit formaat bereikt. 0: één bestand.
+Stop recording below free space (MB)	Opname stoppen onder vrije ruimte (MB)
+An IQ recording stops when the disk has less than this left. 0: only when it is full.	Een IQ-opname stopt wanneer de schijf minder dan dit vrij heeft. 0: alleen als hij vol is.
+SigMF metadata beside IQ files	SigMF-metadata naast IQ-bestanden
+A .sigmf-meta file with the frequency, rate and mode next to each recording.	Een .sigmf-meta-bestand met de frequentie, snelheid en modus naast elke opname.
+Audio recording format	Audio-opnameformaat
+WAV, FLAC or MP3 (MP3 needs the LAME library).	WAV, FLAC of MP3 (MP3 heeft de LAME-bibliotheek nodig).
+Record audio only while there is sound	Audio alleen opnemen als er geluid is
+Leaves the silence out.	Laat de stilte weg.
+One audio file per transmission	Eén audiobestand per uitzending
+A new file each time the sound starts again.	Een nieuw bestand telkens wanneer het geluid weer begint.
+Keep recording audio across retunes	Audio-opname behouden bij hertunen
+Off: a retune ends the file.	Uit: een hertune beëindigt het bestand.
+FM: force mono	FM: forceer mono
+A weak station is quieter in mono.	Een zwak station is in mono stiller.
