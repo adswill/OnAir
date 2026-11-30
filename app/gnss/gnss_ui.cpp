@@ -9,6 +9,7 @@
 #include "panels/clocksync_ui.h"
 #include "../adsb/adsb_map.h"
 #include "dect2/gnss/gnss_interf.h"
+#include "dect2/gnss/gnss_accuracy.h"
 #include "dect2/engine/rate_choice.h"
 #include <cctype>
 #include <cmath>
@@ -305,6 +306,7 @@ void fixCard(const App& a) {
     kv("longitude", v ? lonText(f.lonDeg) : "-");
     snprintf(b, sizeof b, "%.1f m", f.heightM); kv("height", v ? b : "-");
     snprintf(b, sizeof b, "%.1f m (1 sigma)", f.hErrM); kv("error", v ? b : "-");
+    kv("accuracy", v ? dect2::accuracyText(f.hErrM) : "-");
     snprintf(b, sizeof b, "H %.1f  V %.1f  P %.1f", f.hdop, f.vdop, f.pdop); kv("DOP", v ? b : "-");
     snprintf(b, sizeof b, "%d of %d tracked", f.nSats, t.nTracked); kv("satellites", v ? b : on ? std::to_string(t.nTracked) + " tracked" : "-");
     if (on && f.timeValid) snprintf(b, sizeof b, "%04d-%02d-%02d %02d:%02d:%04.1f", f.year, f.month, f.day, f.hour, f.minute, f.second); else snprintf(b, sizeof b, "-");
