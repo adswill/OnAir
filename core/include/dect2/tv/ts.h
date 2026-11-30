@@ -4,6 +4,7 @@
 // MPEG transport-stream analysis: PSI/SI parsing (PAT, PMT, SDT, NIT, EIT now/next, TDT), per-PID statistics.
 #pragma once
 #include "dect2/tv/psip.h"
+#include "dect2/tv/pmt_ca_ssu.h"
 #include "dect2/tv/ca_state.h"
 #include "dect2/tv/dsmcc.h"
 #include "dect2/tv/si_tables.h"
@@ -64,6 +65,8 @@ struct TsService {
     std::string now, next;   // EIT present / following event names
     int lcn = 0;
     int linkOnid = 0, linkTsid = 0, linkSid = 0;   // SDT linkage descriptor (type 0x05, service replacement): the service that replaces this one, e.g. its HD version
+    std::vector<PmtCaEntry> ca;   // PMT CA_descriptors: esPid -1 is the programme loop (the service's ECM PID), others a stream loop
+    std::vector<PmtSsu> ssu;      // PMT system software update selectors (data_broadcast_id 0x000A): OUI, update type, version
     const char* typeName() const;
 };
 

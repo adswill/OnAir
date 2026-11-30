@@ -289,6 +289,10 @@ void TsDemux::parsePmt(int pid, const uint8_t* s, int len) {
     sv.streams = streams;
     sv.havePmt = true;
     sv.caFlag = sv.caFlag || pmt.ca;
+    PmtSignalling sig;   // parsePmtSignalling clears sig when the section does not fit; the section's CRC was checked in section()
+    parsePmtSignalling(s, len, sig);
+    sv.ca = sig.ca;
+    sv.ssu = sig.ssu;
 }
 
 void TsDemux::parseSdt(const uint8_t* s, int len) {
