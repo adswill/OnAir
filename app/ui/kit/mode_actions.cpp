@@ -137,7 +137,7 @@ void modeActionBar(App& a) {
         nextStepLine(a, avail);
         if (undo || radio || level) { ImGui::Dummy(ImVec2(0, 0)); rest(x0, endX); }
     }
-    modeHintsLine(a, false);   // the other hints, each a row of its own when it has something to say
+    modeHintsLine(a);   // the other hints, each a row of its own when it has something to say
     ImGui::PopID();
     ImGui::Spacing();
 }
