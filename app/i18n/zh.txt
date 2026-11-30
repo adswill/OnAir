@@ -11212,3 +11212,503 @@ KAFT: KAAL file transfer, 200 kHz to 1 MHz wide	KAAL 系列文件传输，带宽
 KAFT: the file transfer mode of the KAAL family, 200 kHz, 500 kHz or 1 MHz wide (ten profiles from BPSK 1/4 to 1024-QAM 9/10, LDPC blocks with CRC-32, a hash check of the whole file). Receive follows the transfer and saves each verified file to a folder you choose; it only listens and sends no reply. Transmit sends a file one-way, repeated, to a radio or an IQ file	KAAL 系列文件传输模式：可选择 200 kHz、500 kHz 或 1 MHz 带宽，提供十种传输配置，范围从 BPSK 1/4 到 1024-QAM 9/10。采用 LDPC 编码块、CRC-32 校验以及整文件哈希校验。接收端跟踪文件传输过程，并将校验通过的文件保存到指定文件夹；接收端仅监听，不发送应答。发射端以单向重复发送的方式传输文件，可通过电台发射或输出为 IQ 文件。协议未指定固定工作频段，实际频段需满足所选带宽及当地频率规划。
 KAWS: HF weak-signal chat and beacons, 2.4 kHz	短波弱信号文本通信与信标，带宽 2.4 kHz
 KAWS: the HF weak-signal chat and beacon mode of the KAAL family, 2.4 kHz wide (eight profiles from chirp spread spectrum for the weakest signals to OFDM, LDPC blocks with CRC-16, a woven-lattice preamble, 15 s to 120 s UTC slots). Receive lists the chat messages and beacons that arrive, with the profile, SNR estimate and the preamble indicator, from upper-sideband audio; it only listens and sends no acknowledgement. Transmit sends a chat message or a beacon one-way, repeated, to a radio or an IQ file. The slots come from the computer clock, which must be UTC-accurate. KAWS is simulation-only: it has never been on the air, and the voice profiles need a speech codec that you install	KAAL 系列短波弱信号文本通信与信标模式，带宽约 2.4 kHz，提供八种配置，涵盖适用于极弱信号的啁啾扩频和 OFDM。采用 LDPC 编码块与 CRC-16 校验，并使用编织格状前导码；UTC 时隙长度为 15–120 秒。接收端通过上边带音频接收文本消息和信标，并显示传输配置、信噪比估算值及前导码检测状态；接收端仅监听，不发送确认应答。发射端可单向重复发送文本消息或信标，通过电台发射或输出为 IQ 文件。时隙由计算机时钟决定，因此系统时间必须准确同步至 UTC。注意：KAWS 目前仅用于仿真，尚未进行过真实空中通信；语音配置还需要用户自行安装语音编解码器。
+S	S
+A	A
+M	M
+B	B
+set	设置
+min	最小
+public	公开
+any	任意
+next	下一个
+error	错误
+change	更改
+ready	就绪
+stop	停止
+group	分组
+network	网络
+settings	设置
+every s	每秒
+works	可用
+checked	已选
+TO	到
+button	按钮
+edit	编辑
+Codec	编解码器
+left out	已省略
+Failed	失败
+Access	访问
+Hardware	硬件
+Open in	打开于
+This computer	本机
+FROM	从
+Backend	后端
+Block	块
+roll	滚动
+slot	时隙
+CC	CC
+Item	项目
+Msps	Msps
+callsign	呼号
+Span	跨度
+5 MHz	5 MHz
+First	首个
+reserved	保留
+in use	使用中
+Muted	已静音
+Names	名称
+heading	航向
+bearing	方位
+beacons	信标
+hits	命中
+on the air	在线
+Target	目标
+Desc	描述
+UDP	UDP
+ICAO	ICAO
+Engine	引擎
+Ready	就绪
+Files	文件
+pieces	片段
+Order	顺序
+s ago	秒前
+Mode S	Mode S
+20 MHz	20 MHz
+gateway	网关
+not measured	未测量
+Media	媒体
+no data	无数据
+FFmpeg	FFmpeg
+Items	项目
+10 MHz	10 MHz
+in all	共
+Product	产品
+Ranges	量程
+Analyse	分析
+No radio	无电台
+Look for	搜索
+not checked	未检查
+Asc	升序
+Fleet	船队
+Swap	交换
+continues	继续
+FAIL	失败
+reduce the gain	降低增益
+Cast	投屏
+barred	禁止
+slow data	慢速数据
+This radio	本电台
+maybe	可能
+Timed	定时
+Station name	电台名称
+checkbox	复选框
+Visible	可见
+ATSC 8-VSB receiver	ATSC 8-VSB 接收机
+collapsed	已折叠
+GNSS antennas	GNSS 天线
+Models	型号
+expanded	已展开
+integrity	完整性
+Streamer	直播模式
+UDP datagrams	UDP 数据报
+not in use	未使用
+Streamer mode	直播模式
+LE Audio broadcast	LE Audio 广播
+Turn off	关闭
+MIDI controller	MIDI 控制器
+Simple layout	简洁布局
+Voice scout	语音侦察
+Feeds and network	数据源和网络
+hop seed	跳频种子
+Map colours	地图颜色
+Payloads are encrypted: headers only.	载荷已加密，仅显示头部。
+Shared channel list	共享频道列表
+Triggered recordings	触发录制
+unlabelled	未命名
+Find devices	查找设备
+IQ stream without a header: taken as %.6g Msps, %d-bit; %.1f Mbit/s arrive	无文件头的 IQ 流：按 %.6g Msps、%d 位处理，到达速率 %.1f Mbit/s
+Keep frequency	保持频率
+Keep the frequency when changing mode	切换模式时保持频率
+MIDI port	MIDI 端口
+Record on decode...	解码时录制…
+Reduce motion	减少动效
+RX / TX / Ham / Scan buttons size	RX / TX / Ham / Scan 按钮大小
+Skip bytes	跳过字节
+%llu samples of the stream lost	流中丢失 %llu 个采样
+A MIDI knob moves the radio gain: the HackRF LNA and VGA, or the overall gain of a radio that has one. Set the controller numbers below. Buttons with a light (antenna power) get the light switched on and off from the app.	MIDI 旋钮调节电台增益：HackRF 的 LNA 和 VGA，或带有总增益的电台的总增益。在下方设置控制器编号。带指示灯的按钮（天线供电）会由应用开关指示灯。
+A name for this place (e.g. Home, Field day). Shown in exports; every screen uses the same one.	此地点的名称（例如 家里、野外活动）。导出中显示；所有界面使用同一名称。
+About adding a PlutoSDR	关于添加 PlutoSDR
+About CAT radios	关于 CAT 电台
+About KiwiSDR	关于 KiwiSDR
+About nRSP-ST	关于 nRSP-ST
+About OpenWebRX	关于 OpenWebRX
+About public receivers	关于公共接收机
+About raw streams	关于原始流
+About remote drivers	关于远程驱动
+About SDR++ server	关于 SDR++ 服务器
+About TCI	关于 TCI
+About the search	关于搜索
+About this stream	关于此流
+ANAN or OpenHPSDR Protocol 2 radio (ANAN-7000DLE, 8000DLE, G2) on the network. Receive only.	网络上的 ANAN 或 OpenHPSDR Protocol 2 电台（ANAN-7000DLE、8000DLE、G2）。仅接收。
+Averages each waterfall row with the rows before it. 0 (default) shows every spectrum frame as it is, with no smoothing in time; higher values smooth the noise but smear short bursts over several rows.	每一行瀑布图与之前的行求平均。0（默认）逐帧显示频谱，不做时间平滑；数值越大噪声越少，但短促脉冲会拖尾到多行。
+balloon packet, 9600 bd	气球数据包，9600 波特
+Bars|Analogue dials	条形|模拟表盘
+blank for the usual /ws/	留空则使用常用的 /ws/
+Bookmarked. Click to remove	已收藏。点击可移除
+Casting to a TV or speaker	正在投屏到电视或音箱
+Changing mode keeps the frequency the radio is on instead of jumping to the new mode's default (the Mode Browser has the same checkbox; Shift-click does it once).	切换模式时保持电台当前频率，而不跳到新模式的默认频率（模式浏览器中也有同样的复选框；按住 Shift 点击则只生效一次）。
+China, mobile TV	中国，移动电视
+Choose a mode...	选择模式…
+Click to bookmark this frequency, mode and filter	点击收藏此频率、模式和滤波器
+Ctrl+D opens Report a problem	Ctrl+D 打开问题报告
+Custom step in Hz (0: the mode's own step)	自定义步进，单位 Hz（0：使用模式自身的步进）
+Decoding threads (-1 = automatic)	解码线程数（-1 = 自动）
+Device string help	设备字符串帮助
+Extra gain after the volume slider, with a soft limiter against clipping. Raise it when the sound is too quiet even at full volume; 0 is the old level.	音量滑块之后的额外增益，带软限幅以防削波。音量已调到最大仍然太小时再提高；0 为旧的音量级别。
+Fewer menus: Listen, Decode, Record, Settings and Help, larger buttons, everything else under More. Off by default; nothing else changes.	菜单更少：收听、解码、录制、设置和帮助，按钮更大，其余都放在“更多”下。默认关闭；其他不变。
+Find and watch	查找并监视
+Height of the antenna above sea level in metres. Used by the pass planner's look angles and Doppler.	天线海拔高度（米）。用于过境规划器的仰角和多普勒计算。
+Hidden in Streamer mode	直播模式下隐藏
+Hide callsigns and serial numbers	隐藏呼号和序列号
+Hide file paths	隐藏文件路径
+Hide my location	隐藏我的位置
+Hide network addresses	隐藏网络地址
+Hide the modes that are used only in other countries than the one in the setup (for example DTMB or DVB-T2 when you are in North America). Show hidden lists them again.	隐藏仅在设置中所选国家以外地区使用的模式（例如在北美时的 DTMB 或 DVB-T2）。显示隐藏项会重新列出它们。
+How many worker threads the decoders use, 0 to 64. -1 lets OnAir choose from the number of CPU cores. A lower number leaves cores free for other programs; takes effect at the next start. The DECT2_THREADS environment variable still wins.	解码器使用的工作线程数，0 到 64。-1 表示由 OnAir 根据 CPU 核心数自动选择。数值较小可为其他程序留出核心；下次启动时生效。环境变量 DECT2_THREADS 仍然优先。
+Indicators that pulse (the transmit lamp, the direction finder, the guided tour) stay steady instead.	闪烁的指示（发射灯、测向仪、引导导览）改为常亮。
+IoT mesh, headers only	物联网网状网，仅头部
+IoT uplink, hopping	物联网上行，跳频
+IQ stream: %.6f MHz, %.6g Msps, %d-bit, %.1f Mbit/s	IQ 流：%.6f MHz，%.6g Msps，%d 位，%.1f Mbit/s
+IQ stream: the samples another program sends over the network. Receive only; the sender tunes its receiver.	IQ 流：另一程序通过网络发送的采样。仅接收；由发送方调谐其接收机。
+Is its SDR transceiver app running? The search only looks on this computer's networks.	它的 SDR 收发应用是否在运行？搜索只检查本机所在的网络。
+Is the radio on, and does it run Protocol 2 firmware? The search only looks on this computer's networks.	电台是否开机，并运行 Protocol 2 固件？搜索只检查本机所在的网络。
+Keeps private details off the screen while you stream or share it. The switches below say which. Also File > Streamer mode; a notice stays in the status line while it is on.	直播或共享屏幕时隐藏私人信息。下方开关决定隐藏哪些内容。也可用“文件 > 直播模式”；开启时状态栏会一直显示提示。
+KiwiSDR, Web-888 and UberSDR all speak the KiwiSDR protocol (UberSDR through its KiwiSDR-compatible endpoint), so they all connect here.	KiwiSDR、Web-888 和 UberSDR 都使用 KiwiSDR 协议（UberSDR 通过其兼容 KiwiSDR 的端点），因此都在这里连接。
+Level, gain and S-meter bars: Bars (default) or Analogue dials, small moving-coil meters with a needle, a peak marker and coloured zones.	电平、增益和 S 表条形：条形（默认）或模拟表盘，即带指针、峰值标记和彩色区域的小型动圈表。
+Light aircraft, 869.525 MHz	轻型飞机，869.525 MHz
+Lighter or darker picture on the screen. The decoding and saved pictures are not changed.	屏幕画面更亮或更暗。不影响解码和已保存的图片。
+Look for ANAN / OpenHPSDR radios on this computer's networks again	在本机网络中重新查找 ANAN / OpenHPSDR 电台
+Loudness boost (dB)	响度提升（dB）
+MIDI antenna power button is a note	MIDI 天线供电按钮为音符
+MIDI button: antenna power (number, -1 = none)	MIDI 按钮：天线供电（编号，-1 = 无）
+MIDI channel (0 = any)	MIDI 通道（0 = 任意）
+MIDI knob: LNA (controller number, -1 = none)	MIDI 旋钮：LNA（控制器编号，-1 = 无）
+MIDI knob: overall gain (controller number, -1 = none)	MIDI 旋钮：总增益（控制器编号，-1 = 无）
+MIDI knob: VGA (controller number, -1 = none)	MIDI 旋钮：VGA（控制器编号，-1 = 无）
+More or less difference between light and dark on the screen. 1 is as decoded.	屏幕明暗对比的强弱。1 为原始解码效果。
+More tools	更多工具
+Mouse wheel action	鼠标滚轮动作
+Mouse wheel changes sliders	鼠标滚轮调节滑块
+Moved: use Signal check	已移动：请使用信号检查
+Moved: use the Sweep scanner	已移动：请使用扫频扫描器
+MUSE, 16:9 picture	MUSE，16:9 画面
+Network radio: check	网络电台：检查
+Network radio: ok	网络电台：正常
+NFM, 12.5 kHz	NFM，12.5 kHz
+NFM, 2 m / 70 cm	NFM，2 m / 70 cm
+No ANAN / OpenHPSDR radio answered: type its address.	没有 ANAN / OpenHPSDR 电台响应：请输入其地址。
+No Hermes Lite 2 answered: type its address.	没有 Hermes Lite 2 响应：请输入其地址。
+No Red Pitaya answered: type its address.	没有 Red Pitaya 响应：请输入其地址。
+On (default): the wheel over a slider changes its value. Off: the wheel scrolls the panel instead, and sliders change only by dragging, clicking or the keyboard.	开（默认）：滑块上滚动滚轮会改变其数值。关：滚轮改为滚动面板，滑块只能通过拖动、点击或键盘调节。
+On: the number above is a note (a pad or key) and its light is a note too. Off: it is a controller number.	开：上方的编号为音符（打击垫或琴键），其指示灯也为音符。关：为控制器编号。
+OnAir looks for TVs, speakers and Chromecasts on your network only when you press Find devices in the Cast list: one search packet (SSDP or mDNS) goes to your local network, never to the Internet. Casting sends the playing service from this computer to that device on your own network, using an address with a secret key; nothing is uploaded.	只有在投屏列表中按下“查找设备”时，OnAir 才会在您的网络中查找电视、音箱和 Chromecast：仅向本地网络发送一个搜索数据包（SSDP 或 mDNS），从不发往互联网。投屏通过带密钥的地址，将正在播放的服务从本机发送到您本地网络上的设备；不上传任何内容。
+OnAir says the item you reach with the Tab and arrow keys, the mode and the frequency out loud through the system voice (Windows speech, VoiceOver voice on macOS, speech-dispatcher on Linux). Works together with the keyboard: Tab, the arrow keys, Space and Enter. Off by default.	OnAir 会通过系统语音（Windows 语音、macOS 的 VoiceOver、Linux 的 speech-dispatcher）朗读您用 Tab 键和方向键选中的项目、模式和频率。与键盘配合使用：Tab、方向键、空格和回车。默认关闭。
+Only my region	仅我所在地区
+OpenWebRX: a receiver shared on a web page by its owner, used through its address.	OpenWebRX：机主在网页上共享的接收机，通过其地址使用。
+Part of the port's name. Empty uses the first MIDI input.	端口名称的一部分。留空则使用第一个 MIDI 输入。
+Perseus: an HF receiver, 10 kHz to 40 MHz. Needs the libperseus-sdr library, see the ? in Radio settings.	Perseus：短波接收机，10 kHz 至 40 MHz。需要 libperseus-sdr 库，参见电台设置中的 ?。
+Picking a mode leaves the radio on the frequency it is on now (Shift-click does this for one pick)	选择模式时电台保持当前频率（按住 Shift 点击则只对本次选择生效）
+Receive (RX), transmit (TX), Ham (amateur operation with a rig: FT8 / FT4 / FT2 contacts, log) or Scan (find and follow channels). The transmitter has its own radio, so a receiver can keep receiving while you transmit.	接收（RX）、发射（TX）、业余无线电（Ham，用电台进行业余通联：FT8 / FT4 / FT2 通联、日志）或扫描（查找并跟踪频道）。发射机有自己的电台，因此发射时接收机仍可继续接收。
+Record and replay	录制与回放
+Record the radio signal (IQ)	录制电台信号（IQ）
+Satellite, IP	卫星，IP
+Scan and hunt	扫描与搜寻
+searching for ANAN / OpenHPSDR radios…	正在搜索 ANAN / OpenHPSDR 电台…
+Server setup	服务器设置
+Show the status line above the tabs	在标签页上方显示状态栏
+Size of the big RX, TX, Ham and Scan buttons at the top. 1 is the default; smaller leaves more room.	顶部大号 RX、TX、Ham 和 Scan 按钮的大小。1 为默认；更小则留出更多空间。
+Speak the interface (screen reader)	朗读界面（屏幕阅读器）
+Station checks	电台检查
+Station height (m)	电台高度（米）
+Station locator	电台网格定位
+Streamer mode: location and addresses hidden	直播模式：隐藏位置和地址
+Tektronix RSA306: a real-time spectrum analyser on USB 3, 9 kHz to 6.2 GHz. Needs Tektronix's RSA API library. Receive only.	Tektronix RSA306：USB 3 实时频谱分析仪，9 kHz 至 6.2 GHz。需要 Tektronix 的 RSA API 库。仅接收。
+Tektronix RSA306: a USB real-time spectrum analyser, 9 kHz to 6.2 GHz, with up to 40 MHz of live bandwidth.	Tektronix RSA306：USB 实时频谱分析仪，9 kHz 至 6.2 GHz，实时带宽最高 40 MHz。
+The background (sea) colour, grid, outline, text and tile tint of every map, with presets and a reset. The default look is unchanged until you pick a colour.	每张地图的背景（海洋）颜色、网格、轮廓、文字和图块色调，带预设和重置。选择颜色前，默认外观保持不变。
+The callsigns you entered for the ham uploads and services (PSKReporter, WSPRnet, SondeHub, Winlink, EchoLink, APRS, packet) and the rotator serial read as empty while Streamer mode is on, so nothing that needs them uploads or sends. Off by default. Typing in those fields while it is on does nothing; your saved values return when you turn it off.	直播模式开启时，您为业余无线电上传和服务（PSKReporter、WSPRnet、SondeHub、Winlink、EchoLink、APRS、数据包）输入的呼号，以及旋转器串口都显示为空，因此需要它们的上传或发送都不会进行。默认关闭。开启时在这些栏中输入不生效；关闭后会恢复您保存的值。
+The controller number that sets the HackRF LNA (0 to 40 dB in 8 dB steps).	设置 HackRF LNA 的控制器编号（0 至 40 dB，步进 8 dB）。
+The controller number that sets the HackRF VGA (0 to 62 dB in 2 dB steps).	设置 HackRF VGA 的控制器编号（0 至 62 dB，步进 2 dB）。
+The controller number that sets the overall gain of a radio that has one (SoapySDR and native drivers).	设置带总增益电台总增益的控制器编号（SoapySDR 和原生驱动）。
+The controller or note number that switches the bias-tee (antenna power) of a radio that has it. A controller number turns it on at 64 or more and off below; a note toggles it on each press. The button's light follows the setting.	切换带偏置器（天线供电）电台偏置器的控制器或音符编号。控制器编号达到 64 或以上为开，以下为关；音符则每按一次切换一次。按钮指示灯跟随此设置。
+The data folder path is not shown in Settings.	设置中不显示数据文件夹路径。
+The Maidenhead locator of the position above. Type a locator or coordinates here and the latitude and longitude follow. The FT8, WSPR, PSK Reporter and Winlink locators use it unless you choose another there.	上述位置的梅登黑德网格定位。在此输入网格或坐标，纬度和经度随之更新。FT8、WSPR、PSK Reporter 和 Winlink 的网格定位默认使用此值，除非您在那里另选。
+The mode of the last run|Listen (General)|The decoder	上次运行的模式|收听（通用）|解码器
+The one channel listened to, 1 to 16; 0 listens to all.	收听的单个频道，1 至 16；0 为收听全部。
+The screen OnAir opens with: the mode of the last run (default), Listen (General), or the decoder (the mode of the last run, never General). A new profile opens in Listen (General) on the FM band.	OnAir 启动时打开的界面：上次运行的模式（默认）、收听（通用）或解码器（上次运行的模式，绝不为通用）。新配置文件在 FM 波段的收听（通用）中打开。
+The search only looks on this computer's networks. Is the radio on?	搜索只检查本机所在的网络。电台是否开机？
+The station position, locator, name and height are not shown; maps, markers, range rings, distance and bearing from home and the region guess treat the position as not set. The stored position is not changed.	电台位置、网格定位、名称和高度均不显示；地图、标记、距离圈、距家的距离和方位以及地区推测都将位置视为未设置。已保存的位置不变。
+The UDP output host, the update mirror and the map tile server are not shown in Settings.	设置中不显示 UDP 输出主机、更新镜像和地图瓦片服务器。
+This computer, the minimum requirements and which video and audio formats work here	本机、最低要求以及本机可用的视频和音频格式
+tune on VFO band else zoom|tune only|zoom only	VFO 波段调谐，其他情况缩放|仅调谐|仅缩放
+Waterfall time smoothing (seconds)	瀑布图时间平滑（秒）
+WiNRADiO G33DDC: a direct-sampling receiver on USB 3 for long, medium and short wave up to 50 MHz, through the maker's library (Windows only). Receive only.	WiNRADiO G33DDC：USB 3 直采接收机，覆盖长波、中波和短波至 50 MHz，通过厂商库使用（仅 Windows）。仅接收。
+WiNRADiO G33DDC: a wideband USB receiver with a digital down-converter. Windows only; needs the G33DDCAPI library from the WiNRADiO application, see the ? in Radio settings.	WiNRADiO G33DDC：带数字下变频器的宽带 USB 接收机。仅 Windows；需要 WiNRADiO 应用中的 G33DDCAPI 库，参见电台设置中的 ?。
+Without modifiers, choose whether the wheel tunes by the step on the VFO band and zooms elsewhere, always tunes, or always zooms. Ctrl and Shift retain their usual zoom actions.	不加修饰键时，选择滚轮在 VFO 波段按步进调谐、在其他地方缩放，还是始终调谐或始终缩放。Ctrl 和 Shift 保留其常规缩放操作。
+%llu frames	%llu 帧
+listening on	正在监听
+humidity	湿度
+cannot be opened	无法打开
+Hours	小时
+Processor	处理器
+Minimum	最小值
+Opening	正在打开
+Share my radio	共享我的电台
+Sweeps	扫频
+APRS-IS	APRS-IS
+Stages	级
+Loading	加载中
+Unavailable	不可用
+IP packets	IP 数据包
+start now	立即开始
+Pages	页
+TAS	TAS
+Abort	中止
+always on	始终开启
+Catch	捕获
+Whisper	轻声
+Notches	陷波
+CLIP	削波
+FFmpeg name	FFmpeg 名称
+Instructions	说明
+Operating system	操作系统
+work on this computer	在本机上可用
+Add notch here	在此添加陷波
+Antenna height	天线高度
+Reset to overall gain	重置为总增益
+Copy to clipboard	复制到剪贴板
+files written to 	文件已写入到 
+GPU computing	GPU 计算
+Media support	媒体支持
+Memory (RAM)	内存（RAM）
+Own height (m)	自身高度（米）
+Recommended	推荐
+Serial / NMEA output	串口 / NMEA 输出
+SondeHub upload is switched off until SondeHub has validated OnAir's decoders (see issue #526)	在 SondeHub 验证 OnAir 解码器之前，SondeHub 上传已关闭（参见 issue #526）
+USB radio drivers	USB 电台驱动
+0 = default (128)	0 = 默认（128）
+A driver library is only needed for its own radio. A radio with a red cross is plugged in but cannot be opened: the line says why.	驱动库只在其对应的电台上需要。带红叉的电台已插入但无法打开：此行会说明原因。
+A frame repeats every N symbols with the sync word at the start; the receiver keeps sync across cycles	帧每 N 个符号重复一次，开头为同步字；接收机在各周期间保持同步
+A Maidenhead locator (JN55wi) or coordinates (54.68, 25.28). Press Enter.	梅登黑德网格定位（JN55wi）或坐标（54.68, 25.28）。按回车确认。
+A red cross on an optional line is not a problem: OnAir uses another encoder, or the add-on is only for some countries.	可选项上的红叉不是问题：OnAir 会使用其他编码器，或该插件仅适用于部分国家。
+Add a notch at the tuned frequency	在调谐频率处添加陷波
+ADS-B aggregators	ADS-B 聚合站
+AIS aggregators	AIS 聚合站
+Answer the three questions and press Save. Attach the zip to a new issue on GitHub (github.com/adswill/OnAir/issues). Nothing is uploaded by OnAir.	回答三个问题后按“保存”。将压缩包附加到 GitHub 上的新 issue（github.com/adswill/OnAir/issues）。OnAir 不会上传任何内容。
+ATSC 1.0 receivers only play MPEG-2 video	ATSC 1.0 接收机仅播放 MPEG-2 视频
+Audio bit rate (kbit/s)	音频码率（kbit/s）
+Auto (share of the channel)	自动（占信道的比例）
+By pressing "I agree, continue" you confirm that you were told this personal information is saved in the zip and is sent along when you share it.	按下“我同意，继续”即表示您已知晓此个人信息会保存在压缩包中，并在您共享时一并发送。
+CA: %04X (ECM PID %d)	CA：%04X（ECM PID %d）
+Carrier delay (symbols before each block)	载波延迟（每个块之前的符号数）
+Carrier-off lead-in before each OFDM block (the transmitter's key-up delay); 0 = none	每个 OFDM 块之前的载波关闭前导（发射机的开键延迟）；0 = 无
+Close SignalVu-PC if it is open.	如果 SignalVu-PC 已打开，请将其关闭。
+Closed captions (CC)	隐藏字幕（CC）
+Copies everything on this page as text, for a bug report or a forum post	将本页全部内容复制为文本，用于问题报告或论坛帖子
+Copies the USB radio drivers list as text	将 USB 电台驱动列表复制为文本
+Copies this callsign into PSK Reporter, WSPRnet (without the -SSID), SondeHub and the radiosonde APRS-IS targets. The APRS-IS passcodes stay as they are.	将此呼号复制到 PSK Reporter、WSPRnet（不含 -SSID）、SondeHub 和探空仪 APRS-IS 目标。APRS-IS 密码保持不变。
+Cuts the sub-audible tone (CTCSS 67 to 254 Hz, DCS) that two-way radios send under the voice, with a steep 300 Hz high-pass like the radios use. Leave it off for music.	使用与电台相同的 300 Hz 陡峭高通滤波器，去除对讲机在语音下方发送的亚音频音调（CTCSS 67 至 254 Hz，DCS）。音乐请关闭。
+Cycle length (symbols, 0 = off)	周期长度（符号数，0 = 关）
+Cycles it may miss	允许漏掉的周期数
+Cyclic prefix (samples)	循环前缀（采样数）
+Data services: the files of the data carousels are shown (name, size, save to disk, text, pictures, MHEG-5 object tree and scene drawing); interactive pages are not run, except by the limited Red Button subset below. EXPERIMENTAL: untested on a real broadcast stream, and the Hong Kong DTMB MHEG-5 profile (weather and stock pages) is not verified.	数据业务：显示数据轮播的文件（名称、大小、保存到磁盘、文本、图片、MHEG-5 对象树和场景绘制）；不运行交互页面，下方有限的红色按钮子集除外。实验性功能：未在真实广播流上测试，香港 DTMB MHEG-5 配置（天气和股票页面）未经验证。
+Debug dump: the stacks of all threads	调试转储：所有线程的调用栈
+Default (1200 kbit/s)	默认（1200 kbit/s）
+Delete all notches	删除所有陷波
+Download the RSA API for Linux from tek.com (Support > Software, search for "RSA API") and install it as its notes explain, with its udev rule.	从 tek.com 下载 Linux 版 RSA API（支持 > 软件，搜索“RSA API”），并按其说明安装，同时安装其 udev 规则。
+Driver or radio	驱动或电台
+Every stage follows the overall gain again.	每一级都再次跟随总增益。
+Everything that sends what you receive to a website or service. Each one is off until you tick it. Your callsign and location are in My station.	所有将接收内容发送到网站或服务的功能。每项在勾选前都是关闭的。您的呼号和位置在“我的电台”中设置。
+follows overall	跟随总增益
+Follows the tuning	跟随调谐
+For a map or navigation program that takes a GPS: the sonde chosen in the radiosonde list is sent as GPS sentences.	用于接收 GPS 的地图或导航程序：探空仪列表中选中的探空仪以 GPS 语句发送。
+Graphics API	图形 API
+Graphics card	显卡
+Green: OK. Amber: works, below the recommended. Red: below the minimum.	绿色：正常。琥珀色：可用，但低于推荐值。红色：低于最低要求。
+guide of other transport streams (EIT other)	其他传输流的节目指南（EIT other）
+Height is 0 m: set your antenna height above sea level.	高度为 0 米：请设置天线的海拔高度。
+How can you reproduce it?	如何能复现此问题？
+I agree, continue	我同意，继续
+In the zip	压缩包内容
+Information about this computer (processor, SIMD, graphics, memory)	本机信息（处理器、SIMD、图形、内存）
+Install the Tektronix RSA API	安装 Tektronix RSA API
+k bits become one of 2^k Walsh code words of 2^k chips; the receiver picks the strongest correlation	k 个比特映射为 2^k 个码片的 2^k 个沃尔什码字之一；接收机选取相关性最强的一个
+KISS (packet radio)	KISS（分组无线电）
+Listen on udp://@:1234	在 udp://@:1234 上收听
+Listening on %s: %llu packets in, %llu queued, %llu null packets inserted, %llu dropped, %llu re-syncs	正在监听 %s：收到 %llu 个数据包，排队 %llu 个，插入 %llu 个空包，丢弃 %llu 个，重新同步 %llu 次
+Live UDP stream:	实时 UDP 流：
+Loading driver settings...	正在加载驱动设置…
+Location settings...	位置设置…
+locator or latitude, longitude	网格定位或纬度、经度
+Log, newest part	日志，最新部分
+Looking for the radio drivers and the radios plugged in...	正在查找驱动和已插入的电台…
+Measure this radio's clock error	测量此电台的时钟误差
+Minimum requirements	最低要求
+missing (optional)	缺失（可选）
+Narrow band-stops in front of the spectrum, the waterfall and the decoders, for a birdie you point at: right-click a peak on the spectrum and choose Add notch here. 'Stays at this RF frequency' keeps cancelling the same carrier when you retune; 'Follows the tuning' keeps the same offset from the centre (an image or LO artefact of the radio). The spectrum shows the signal after the notch.	位于频谱、瀑布图和解码器之前的窄带阻滤波器，用于针对您指定的干扰信号：在频谱上右键点击峰值，选择“在此添加陷波”。“保持此射频频率”在重新调谐时始终抑制同一载波；“跟随调谐”则保持与中心的相同偏移（电台的镜像或本振干扰）。频谱显示陷波后的信号。
+No location set yet.	尚未设置位置。
+No radio OnAir knows is plugged in.	OnAir 未检测到已插入的电台。
+No stack dump	无调用栈转储
+None. Right-click a peak on the spectrum: Add notch here.	无。在频谱上右键点击峰值：在此添加陷波。
+Notch on	陷波开启
+off by default, see note	默认关闭，参见说明
+Offset from the centre of the capture. Type Hz, kHz or MHz (a bare number is kHz); a minus sign is below the centre.	相对采集中心的偏移。可输入 Hz、kHz 或 MHz（不带单位的数字按 kHz 计）；负号表示低于中心。
+OnAir crashed the last time it ran. Its state at the crash was saved.	OnAir 上次运行时崩溃了。崩溃时的状态已保存。
+OnAir did not respond for a while. Its state at that moment was saved.	OnAir 一段时间没有响应。当时的状态已保存。
+OnAir did not respond the last time it ran, and was closed. Its state at that moment was saved.	OnAir 上次运行时没有响应并被关闭。当时的状态已保存。
+OnAir drives the Tektronix RSA306, RSA500A and RSA600A through Tektronix's RSA API library, a free download from tek.com. OnAir cannot include it.	OnAir 通过 Tektronix 的 RSA API 库驱动 RSA306、RSA500A 和 RSA600A，该库可从 tek.com 免费下载。OnAir 无法附带此库。
+OnAir saved its current state.	OnAir 已保存当前状态。
+Open the RSA API download	打开 RSA API 下载页
+Open TS file...	打开 TS 文件…
+Payload data	载荷数据
+Payload offset (bytes)	载荷偏移（字节）
+Per subcarrier	每个子载波
+Personal information	个人信息
+Pilot every n subcarriers (0 = none)	每 n 个子载波一个导频（0 = 无）
+Plays a transport stream (.ts) from disk in the player, T2-MI recordings too.	在播放器中播放磁盘上的传输流（.ts），也包括 T2-MI 录音。
+Radio frequency of the carrier. Type Hz, kHz or MHz (a bare number is MHz).	载波的射频。可输入 Hz、kHz 或 MHz（不带单位的数字按 MHz 计）。
+Recording from the ATSC 3.0 guide is not supported yet: record the channel from the player while it plays.	暂不支持从 ATSC 3.0 节目指南录制：请在播放时从播放器录制该频道。
+Remove CTCSS/DCS tone	去除 CTCSS/DCS 音调
+Save the samples around any decode that matches a rule you set	保存与您设置的规则匹配的任何解码前后的采样
+Saved. Attach this file to a new GitHub issue.	已保存。请将此文件附加到新的 GitHub issue。
+Screenshot of the OnAir window	OnAir 窗口截图
+Selected sonde in Google Earth	Google Earth 中选中的探空仪
+Send an MPEG-TS stream here from OBS, ffmpeg or another program, for example ffmpeg ... -f mpegts udp://127.0.0.1:1234. Type the address in the video file field to change the port or to join a multicast group (udp://239.1.1.1:1234); RTP works too. When nothing arrives the transmitter sends null packets, when too much arrives the oldest packets are dropped.	从 OBS、ffmpeg 或其他程序向此处发送 MPEG-TS 流，例如 ffmpeg ... -f mpegts udp://127.0.0.1:1234。在视频文件栏中输入地址可更改端口或加入组播组（udp://239.1.1.1:1234）；RTP 也可用。没有数据到达时发送空包；数据过多时丢弃最旧的数据包。
+Send to programs	发送到程序
+Set by hand it replaces what the overall gain gives this stage. Touching it turns Auto gain off.	手动设置后将取代总增益给出的此级增益。触碰此项会关闭自动增益。
+Set location from the map	从地图设置位置
+Set your antenna height above sea level, in metres. It goes into the station position of the uploads and is used for the line-of-sight angle to a sonde. Press Enter.	以米为单位设置天线的海拔高度。它会用于上传的电台位置，并用于计算与探空仪的视线仰角。按回车确认。
+Sets the shortest cycle that holds the sync word and the longest frame	设置容纳同步字的最短周期和最长帧
+Show the information about this computer	显示本机信息
+Sound of the video generator	视频发生器的声音
+Stays at this RF frequency	保持此射频频率
+Steps (dB):	步进（dB）：
+Symbol rate below is the OFDM symbol rate; the block runs at symbol rate x (FFT size + cyclic prefix)	下方的符号率为 OFDM 符号率；该块以 符号率 ×（FFT 点数 + 循环前缀）运行
+Tektronix offers the RSA API for Windows and Linux. On a Mac, use the analyser from a Windows or Linux computer.	Tektronix 提供 Windows 和 Linux 版 RSA API。在 Mac 上，请使用 Windows 或 Linux 电脑上的分析仪。
+Tektronix RSA notes	Tektronix RSA 说明
+The crash report of the last run	上次运行的崩溃报告
+The debug dump and the screenshot contain personal information.	调试转储和截图包含个人信息。
+The debug dump contains personal information.	调试转储包含个人信息。
+The screenshot contains personal information.	截图包含个人信息。
+The sound is MP2; ATSC receivers may expect AC-3.	声音为 MP2；ATSC 接收机可能需要 AC-3。
+The sound the video generator encodes (its Sound setting), live.	视频发生器实时编码的声音（其“声音”设置）。
+The stack memory and the screenshot can hold personal data: keys, passwords, callsigns, positions, messages. Leave them out if that matters. Log lines that may hold a key, a token or a password are left out, and folder paths are shortened.	调用栈内存和截图可能包含个人数据：密钥、密码、呼号、位置、消息。如果在意，请将其去掉。可能包含密钥、令牌或密码的日志行会被去掉，文件夹路径会被缩写。
+They can hold what you entered in OnAir (keys, passwords, callsigns, positions, messages) and information about this computer. Anyone you send the zip to, or who can see the GitHub issue, can read it.	它们可能包含您在 OnAir 中输入的内容（密钥、密码、呼号、位置、消息）以及本机信息。您发送压缩包的任何人，或能看到 GitHub issue 的任何人，都可以阅读。
+This build has no encoder for it. Patented codecs are not shipped with OnAir; a system FFmpeg that has one is used.	此版本没有对应的编码器。OnAir 不附带受专利保护的编解码器；如有，将使用系统中的 FFmpeg。
+Troubleshooter (optional)	故障排除工具（可选）
+Trying the encoders of this computer...	正在尝试本机的编码器…
+Type the exact frequency in Hz (20 to 20000).	以 Hz 为单位输入准确频率（20 至 20000）。
+Update: OUI %06X, v%d	更新：OUI %06X，v%d
+Upload to websites	上传到网站
+Use it for all upload targets	用于所有上传目标
+Used subcarriers	已使用的子载波
+Video bit rate	视频码率
+Walsh coding k (0 = off, 2 to 6)	沃尔什编码 k（0 = 关，2 至 6）
+What is the core problem, or what do you want changed?	核心问题是什么，或您希望更改什么？
+What were you doing?	您当时在做什么？
+Width of the cut, 25 Hz to 5 kHz. A narrow notch removes a carrier; a wider one forgives a carrier that drifts.	陷波宽度，25 Hz 至 5 kHz。窄陷波会去除载波；宽陷波可容忍漂移的载波。
+You can leave them out: press Abort and untick them. The report is then much less useful to find the problem.	您可以不包含它们：按“中止”并取消勾选即可。这样报告对查找问题的帮助会小得多。
+Your callsign, location and antenna height in one place. The uploads, the maps and the sonde look angles use them.	在一处设置您的呼号、位置和天线高度。上传、地图和探空仪仰角都会使用这些信息。
+AMSS	AMSS
+use another	使用其他
+Lockouts	锁定
+Listening for a signal	正在等待信号
+The notch list is full (8). Delete one in the Auto gain options (Notches).	陷波列表已满（8 个）。请在自动增益选项（陷波）中删除一个。
+A narrow band-stop at the place you right-clicked, in front of the spectrum and the decoders. Edit its width or remove it in the Auto gain options (Notches).	在您右键点击的位置设置一个窄带阻滤波器，位于频谱和解码器之前。可在自动增益选项（陷波）中编辑其宽度或将其删除。
+Band: a press tunes the last frequency you had there, with its demodulator (PageUp / PageDown)	波段：按下时调谐到您在此最后使用的频率及其解调器（PageUp / PageDown）
+Exchange the A and B frequencies	交换 A 和 B 频率
+Make priority	设为优先
+Marks this memory as the priority channel (one at a time): it is looked at every few seconds while the scan runs.	将此存储设为优先频道（同一时间只有一个）：扫描运行时每隔几秒检查一次。
+Record: click for the audio, Shift+click for the radio signal (IQ). R also records the audio.	录制：单击录制音频，Shift+单击录制电台信号（IQ）。按 R 也会录制音频。
+Resume delay: how long after the squelch closes the scan stays before moving on.	恢复延迟：静噪关闭后，扫描停留多久再继续。
+Scan this band	扫描此波段
+Skips this frequency from now on (a memory keeps the lockout) and moves on.	从现在起跳过此频率（存储项会保留锁定）并继续。
+Squelch is off: the scan will not stop.	静噪已关闭：扫描不会停止。
+Steps through the band the VFO is in, from the band plan, at its channel spacing.	按波段规划中的信道间隔，逐步扫描 VFO 所在的波段。
+Steps through the memories marked 'Include in the memory scan' in this demodulator and stops while the squelch is open. A memory that needs another mode hands the scan to the Scanner window.	逐个扫描此解调器中标记为“包含在存储扫描中”的存储项，静噪打开时停止。需要其他模式的存储项会把扫描交给扫描器窗口。
+The VFO is not inside a band of the active band plan.	VFO 不在当前波段规划的任何波段内。
+Tune to the stored A frequency (empty until stored). Shift-click stores the VFO frequency in A.	调谐到已存储的 A 频率（存储前为空）。按住 Shift 点击可将 VFO 频率存入 A。
+Tune to the stored B frequency (empty until stored). Shift-click stores the VFO frequency in B.	调谐到已存储的 B 频率（存储前为空）。按住 Shift 点击可将 VFO 频率存入 B。
+Zero beat	零拍
+Nothing heard yet	尚未听到任何内容
+Remove the plotted aircraft, ground stations and lines from the map (the decoded lists are emptied too).	从地图上移除已标绘的飞机、地面站和线路（解码列表也会清空）。
+Perm	常驻
+Hunt	搜寻
+Usable	可用
+Talking	通话中
+Sweeping	扫频中
+Proof	验证
+Proven	已验证
+Frequency MHz	频率 MHz
+Cast to a TV or speaker	投屏到电视或音箱
+Locked out	已锁定
+Scan alert	扫描提醒
+Auto roles	自动角色
+Cast the playing service	投屏正在播放的服务
+Find radios	查找电台
+Nothing in this filter	此筛选下没有内容
+Record hits	录制命中
+Scan: on	扫描：开
+Shared channels	共享频道
+stop casting	停止投屏
+Sweep with	扫频使用
++ Channel	+ 频道
++ Range	+ 范围
+118-137 (MHz)	118-137（MHz）
+Adds the band-plan ranges of the chosen country to the list	将所选国家的波段规划范围添加到列表
+All memories	所有存储项
+Band ranges	波段范围
+casting to %s	正在投屏到 %s
+Channels open when the hunt hears voice and close after the hang. Solo plays only the soloed channels.	搜寻听到语音时打开频道，保持时间结束后关闭。独奏仅播放已独奏的频道。
+Cooldown (s)	冷却时间（秒）
+Copy frequency	复制频率
+Enter a frequency above 0	请输入大于 0 的频率
+First hit on this frequency only	仅此频率的首次命中
+Hour of day (local)	一天中的小时（本地时间）
+Hunt this list	搜寻此列表
+looking on your network...	正在您的网络中查找…
+Make a problem report (a debug dump, the log and a screenshot) to attach to a GitHub issue.	生成问题报告（调试转储、日志和截图），附加到 GitHub issue。
+Mode (any)	模式（任意）
+Mute all	全部静音
+No channels. Catches appear here.	没有频道。捕获结果会显示在这里。
+No hits yet	暂无命中
+No lockouts	无锁定
+No tags yet. Add tags to memories.	暂无标签。请为存储项添加标签。
+Not sure what is on air here? See the channels other people have shared.	不确定这里有什么在播？查看其他人共享的频道。
+Nothing found yet	尚未找到任何内容
+Nothing in this list	此列表为空
+Off: one frequency (within 4 kHz). On: a range of frequencies.	关：单一频率（4 kHz 以内）。开：一段频率范围。
+Open in RX	在 RX 中打开
+Parked on	停留于
+Pick a radio first.	请先选择电台。
+Pick at least one action	请至少选择一项操作
+Play a service first (click it in the list), then pick a device.	请先播放一个服务（在列表中点击），然后选择设备。
+Press Find devices. Nothing is sent on the network before that.	请按“查找设备”。在此之前不会在网络上发送任何内容。
+Press Start to hunt	按“开始”进行搜寻
+Priority MHz	优先 MHz
+Range MHz	范围 MHz
+Runs when the Hunt proves a hit that matches a rule. Nothing is sent unless a rule is here.	搜寻验证到符合规则的命中时运行。此处没有规则则不发送任何内容。
+Save the audio of each hit to a WAV file in the recordings folder. Applies from the next hit.	将每次命中的音频保存为录制文件夹中的 WAV 文件。从下一次命中开始生效。
+Search frequency, mode, tag	搜索频率、模式、标签
+Send the playing service to a TV or speaker on your network. Nothing is sent until you press Find devices.	将正在播放的服务发送到您网络中的电视或音箱。按下“查找设备”之前不会发送任何内容。
+Sends this list's frequencies to the hunt	将此列表的频率发送给搜寻
+Smart TVs and many speakers (DLNA / UPnP). No device in the list? They must be on the same Wi-Fi network as this computer, and the TV's media renderer must be on. Starting takes several seconds. The picture and sound go out as broadcast; your own sound plays on as usual.	智能电视和许多音箱（DLNA / UPnP）。列表中没有设备？它们必须与本机位于同一 Wi-Fi 网络，并且电视的媒体渲染器需已开启。启动需要几秒钟。画面和声音以广播方式发出；您本机的声音照常播放。
+Space start / stop   H hold   S skip   L lock out	空格 开始 / 停止   H 保持   S 跳过   L 锁定
+Spurs skipped	已跳过杂散
+Start the hunt	开始搜寻
+Stop cast	停止投屏
+Stop the hunt	停止搜寻
+Tag (any)	标签（任意）
+The fastest radio scans. The others listen or decode what it finds. Pick a role yourself to turn this off.	速度最快的电台进行扫描，其他电台收听或解码其找到的内容。自行选择角色即可关闭此功能。
+The hunt looks at this channel every N seconds, between two ranges. Empty: off.	搜寻每 N 秒检查一次此频道，位于两个范围之间。留空：关闭。
+The network tuner is not reachable from the network.	网络中无法访问网络调谐器。
+The radio hops over the ranges. A signal that proves its mode is caught: the radio parks on it and decodes, then the hunt goes on.	电台在各个范围间跳转。验证出模式的信号会被捕获：电台停留在其上并解码，然后搜寻继续。
