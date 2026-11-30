@@ -262,7 +262,7 @@ void GnssReceiver::Impl::resetState() {
     gloRoundSeen = 0; gloRoundHits = 0; gloEmptyRounds = 0; gloIdleUntil = 0;
     iono = GpsIono(); utc = GpsUtc(); almToa = -1; almWna = -1; almGot = false;
     fix = GnssFix(); clockSet = false; hasPrior = false; nextMeas = 1.0; fixCount = 0; firstFix = -1; lastFixSignal = -1;
-    okRetired = badRetired = 0; cfoEst = driftEst = 0; cfoValid = false; sbasTotal = 0;
+    okRetired = badRetired = 0; cfoEst = driftEst = 0; cfoValid = false; sbasTotal = 0; sbasNet.clear();
     stage = 0; stageRounds = 0; firstLock = -1; roundHits = lastRoundHits = 0; longRound = false; longLevel = 0;
     for (auto& s : sol) s = SolInfo();
     nextReport = 0.25; acqCredit = 0; havePredicted = false;

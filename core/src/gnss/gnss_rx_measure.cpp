@@ -54,6 +54,7 @@ void GnssReceiver::Impl::applyFix(double S, bool solved, GnssSolution& sl, std::
         fix.hdop = sl.hdop; fix.vdop = sl.vdop; fix.pdop = sl.pdop; fix.tdop = sl.tdop;
         fix.hErrM = sl.hErrM;
         fix.vErrM = sl.vErrM;
+        fix.hPlM = sl.hPlM; fix.vPlM = sl.vPlM;
         fix.residualRmsM = (float)sl.rmsResidual;
         std::string names;
         for (int s = 0; s < GnssSystems; s++) if (fix.nSatsPerSystem[s] > 0) names += std::string(names.empty() ? "" : " + ") + gnssSystemName(s);
@@ -310,6 +311,11 @@ void GnssReceiver::Impl::measure(double S) {
         idx.push_back(i);
     }
     smoothPseudoranges(obs, meas, idx);
+    // a satellite whose C/N0 dropped or whose residuals stayed large over the last epochs counts for less
+    for (auto& o : obs) {
+        auto it = satQuality.find(o.sys * 100 + o.prn);
+        if (it != satQuality.end()) o.weight *= it->second.factor();
+    }
     for (auto& s : sol) s = SolInfo();
     for (auto& s : gsol) s = SolInfo();
     for (auto& s : bsol) s = SolInfo();
@@ -322,6 +328,15 @@ void GnssReceiver::Impl::measure(double S) {
         opt.hasPrior = hasPrior;
         for (int k = 0; k < 3; k++) opt.prior[k] = prior[k];
         opt.maskDeg = elMask.load();
+        // SBAS fast corrections (sbas::correctPseudorange) for the GPS satellites the decoded messages cover
+        for (auto& o : obs) {
+            if (o.sys != GnssGps) continue;
+            for (const auto& kv : sbasNet.geos()) {
+                bool ok = false;
+                const double pr = sbas::correctPseudorange(o.pr, kv.second, o.prn, S, &ok);
+                if (ok) { o.pr = pr; break; }
+            }
+        }
         solved = gnssSolve(obs, opt, sl);
         if (!solved) DIAG_DEBUG_EVERY(674781, 10.0, "The position solver found no solution from %zu satellites with ephemerides, so no fix is updated this second.", obs.size());
         if (solved) {
@@ -339,6 +354,7 @@ void GnssReceiver::Impl::measure(double S) {
         SolInfo& si = solOf(meas[idx[k]].sys, obs[k].prn);
         si.used = sl.used[k] != 0; si.resid = (float)sl.residual[k]; si.az = (float)sl.azDeg[k]; si.el = (float)sl.elDeg[k]; si.has = true;
         meas[idx[k]].inFix = si.used; meas[idx[k]].residualM = sl.residual[k];
+        satQuality[obs[k].sys * 100 + obs[k].prn].add(meas[idx[k]].cn0, sl.residual[k]);
     }
     applyFix(S, solved, sl, obs, meas, idx, tr0);
     lastMeas = meas;

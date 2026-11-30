@@ -24,6 +24,7 @@ enum class Tool {
     PluginStore,   // new in 4.0: opens the plugin window on its Store tab
     RecordOnDecode,   // new in 4.8: opens the Record on decode window (rules and triggered recordings)
     SharedChannels,   // the crowd-sourced OnAir channel list (was a loose entry of the Tools menu)
+    SignalCheck,      // 4.9: the Check signal card (the same card as the action row button)
 };
 enum class Menu { Receive, Decode, Analyse, Server, Advanced };
 constexpr int kNumMenus = 5;
@@ -37,12 +38,12 @@ inline const char* menuTitle(Menu m) {
 }
 constexpr int kTopLevel = -1;   // shown directly in its menu, above the submenus
 struct SubMenu { Menu menu; const char* title; };
-constexpr int kNumSubMenus = 9;
+constexpr int kNumSubMenus = 8;
 inline const SubMenu& subMenu(int s) {
     static const SubMenu t[kNumSubMenus] = {
         {Menu::Receive, N_("Scan and hunt")}, {Menu::Receive, N_("Satellites")},
         {Menu::Decode, N_("Find and watch")}, {Menu::Decode, N_("Record and replay")},
-        {Menu::Analyse, N_("Station checks")}, {Menu::Analyse, N_("Plan")},
+        {Menu::Analyse, N_("Plan")},
         {Menu::Server, N_("Feeds and network")},
         {Menu::Advanced, N_("Transmit and generate")},
         {Menu::Analyse, N_("More tools")}};   // 4.9: the specialist tools; Insights, Signal Lab, Protocol lab, Passive radar, Interference hunter, nRF24/ESP32, video generator, LAN swarm
@@ -69,21 +70,22 @@ inline const ToolItem* toolItems(int& n) {
         {Tool::RecordOnDecode, N_("Record on decode..."), M::Decode, 3}, {Tool::Datasets, N_("Datasets..."), M::Decode, 3},
         {Tool::Packs, N_("Data packs..."), M::Decode, 3}, {Tool::Backup, N_("Backup and restore..."), M::Decode, 3},
         // Analyse
+        {Tool::SignalCheck, N_("Signal check"), M::Analyse, kTopLevel},
         {Tool::Df, N_("Direction finder"), M::Analyse, kTopLevel},
-        {Tool::Calibrate, N_("Calibrate frequency..."), M::Advanced, kTopLevel}, {Tool::MyStation, N_("My station"), M::Analyse, 4},
-        {Tool::Propagation, N_("Propagation..."), M::Analyse, 5}, {Tool::AntDesigner, N_("Antenna designer..."), M::Analyse, 5},
-        {Tool::Rotator, N_("Antenna rotator..."), M::Analyse, 5},
-        {Tool::Insights, N_("Insights"), M::Analyse, 8}, {Tool::SignalLab, N_("Signal Lab..."), M::Analyse, 8},
-        {Tool::ProtoLab, N_("Protocol lab..."), M::Analyse, 8}, {Tool::PassiveRadar, N_("Passive radar"), M::Analyse, 8},
-        {Tool::Rfi, N_("Interference hunter"), M::Analyse, 8}, {Tool::Esp32, N_("nRF24 / ESP32 radio..."), M::Analyse, 8},
-        {Tool::VideoGen, N_("Digital video generator..."), M::Analyse, 8}, {Tool::Swarm, N_("LAN swarm..."), M::Analyse, 8},
+        {Tool::Calibrate, N_("Calibrate frequency..."), M::Advanced, kTopLevel}, {Tool::MyStation, N_("My station"), M::Analyse, kTopLevel},
+        {Tool::Propagation, N_("Propagation..."), M::Analyse, 4}, {Tool::AntDesigner, N_("Antenna designer..."), M::Analyse, 4},
+        {Tool::Rotator, N_("Antenna rotator..."), M::Analyse, 4},
+        {Tool::Insights, N_("Insights"), M::Analyse, 7}, {Tool::SignalLab, N_("Signal Lab..."), M::Analyse, 7},
+        {Tool::ProtoLab, N_("Protocol lab..."), M::Analyse, 7}, {Tool::PassiveRadar, N_("Passive radar"), M::Analyse, 7},
+        {Tool::Rfi, N_("Interference hunter"), M::Analyse, 7}, {Tool::Esp32, N_("nRF24 / ESP32 radio..."), M::Analyse, 7},
+        {Tool::VideoGen, N_("Digital video generator..."), M::Analyse, 7}, {Tool::Swarm, N_("LAN swarm..."), M::Analyse, 7},
         // Server (appended to the existing Server menu, in one submenu)
-        {Tool::Feeds, N_("Data feeds..."), M::Server, 6}, {Tool::EchoLink, N_("EchoLink..."), M::Server, 6}, {Tool::Wireshark, N_("Wireshark..."), M::Server, 6},
-        {Tool::Integrations, N_("Integrations..."), M::Server, 6},
+        {Tool::Feeds, N_("Data feeds..."), M::Server, 5}, {Tool::EchoLink, N_("EchoLink..."), M::Server, 5}, {Tool::Wireshark, N_("Wireshark..."), M::Server, 5},
+        {Tool::Integrations, N_("Integrations..."), M::Server, 5},
         // Advanced
         {Tool::PluginStore, N_("Plugin store..."), M::Advanced, kTopLevel}, {Tool::Plugins, N_("Plugins..."), M::Advanced, kTopLevel},
         {Tool::Automations, N_("Automations..."), M::Advanced, kTopLevel}, {Tool::ModeBuilder, N_("Mode Builder..."), M::Advanced, kTopLevel},
-        {Tool::Transmit, N_("Transmit..."), M::Advanced, 7}, {Tool::TxStudio, N_("TX studio..."), M::Advanced, 7},
+        {Tool::Transmit, N_("Transmit..."), M::Advanced, 6}, {Tool::TxStudio, N_("TX studio..."), M::Advanced, 6},
     };
     n = (int)(sizeof items / sizeof items[0]);
     return items;
@@ -92,11 +94,11 @@ inline const ToolItem* toolItems(int& n) {
 struct MovedItem { const char* was; const char* label; Menu menu; int sub; };
 inline const MovedItem* movedItems(int& n) {
     static const MovedItem items[] = {
-        {"RF fingerprint", N_("Moved: use Signal check"), Menu::Analyse, 4},
-        {"Station health", N_("Moved: use Signal check"), Menu::Analyse, 4},
-        {"Reception doctor", N_("Moved: use Signal check"), Menu::Analyse, 4},
+        {"RF fingerprint", N_("Moved: use Signal check"), Menu::Analyse, kTopLevel},
+        {"Station health", N_("Moved: use Signal check"), Menu::Analyse, kTopLevel},
+        {"Reception doctor", N_("Moved: use Signal check"), Menu::Analyse, kTopLevel},
         {"Scanner (highly experimental)", N_("Moved: use the Sweep scanner"), Menu::Receive, 0},
-        {"Calibrate frequency...", N_("Moved: use Advanced > Calibrate frequency"), Menu::Analyse, 4},
+        {"Calibrate frequency...", N_("Moved: use Advanced > Calibrate frequency"), Menu::Analyse, kTopLevel},
     };
     n = (int)(sizeof items / sizeof items[0]);
     return items;

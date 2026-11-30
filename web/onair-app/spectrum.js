@@ -112,6 +112,47 @@
       return p;
     }
     setTune(hz) { this.tuneHz = hz; this.drawLine(); }
+    // the listener's passband: low/high are offsets (Hz) from the tuned frequency; drawn as two edges and a shaded band
+    setPassband(lowHz, highHz) { this.pass = isFinite(lowHz) && isFinite(highHz) ? { low: lowHz, high: highHz } : null; this.drawLine(); }
+    // the edges are dragged on their own (not a retune): onBandwidth(hz) when released, the width clamped to getMode()'s presets
+    bindPassband(band, getMode, onBandwidth) {
+      this.band = band; this.passDrag = null;
+      for (const side of ["L", "R"]) {
+        const h = band.querySelector(".pb-" + side.toLowerCase());
+        let id = null;
+        h.addEventListener("pointerdown", (ev) => {
+          if (ev.button !== undefined && ev.button !== 0) return;
+          ev.stopPropagation(); ev.preventDefault();
+          id = ev.pointerId;
+          try { h.setPointerCapture(id); } catch (e) {}
+        });
+        h.addEventListener("pointermove", (ev) => {
+          if (id === null || !this.pass || !this.frame) return;
+          const w = this.passWidthAt(ev, getMode());
+          if (w !== null) { const c = (this.pass.low + this.pass.high) / 2; this.passDrag = { low: c - w / 2, high: c + w / 2 }; }   // drawn while dragging, the centre kept
+          this.drawLine();
+        });
+        const end = (ev) => {
+          if (id === null) return;
+          const w = this.passWidthAt(ev, getMode());
+          id = null;
+          this.passDrag = null;
+          if (w !== null) onBandwidth(w);
+          this.drawLine();
+        };
+        h.addEventListener("pointerup", end);
+        h.addEventListener("pointercancel", () => { id = null; this.passDrag = null; this.drawLine(); });
+      }
+    }
+    // the passband width (Hz) for a pointer on an edge: the edge is where the pointer is, the centre stays
+    passWidthAt(ev, mode) {
+      if (!this.frame || !this.pass) return null;
+      const b = this.spec.parentElement.getBoundingClientRect();
+      const x = Math.max(0, Math.min(1, (ev.clientX - b.left) / b.width));
+      const edgeHz = L.xToHz(x, this.frame.centreHz, this.frame.rateHz);
+      const centreHz = this.tuneHz + (this.pass.low + this.pass.high) / 2;
+      return L.bandwidthFromEdge(mode, edgeHz, centreHz);
+    }
     setCapture(centreHz, rateHz) { this.capCentre = centreHz; this.capRate = rateHz; }
     // dir +1 in, -1 out, 0 back to the whole capture; pointerHz / x: keep that frequency under the pointer
     zoomBy(dir, pointerHz, x) {
@@ -154,6 +195,16 @@
       this.line.style.display = x >= 0 && x <= 1 ? "" : "none";
       this.line.style.left = (x * 100).toFixed(3) + "%";
       this.line.style.borderColor = isFinite(this.dragHz) ? "#ffd166" : "";
+      this.drawPassband();
+    }
+    drawPassband() {
+      if (!this.band) return;
+      const p = this.passDrag || this.pass;
+      if (!this.frame || !p || !isFinite(this.tuneHz)) { this.band.style.display = "none"; return; }
+      const e = L.passbandPx(this.tuneHz, p.low, p.high, this.frame.centreHz, this.frame.rateHz, 1);   // 0..1 across the box
+      this.band.style.display = e.right >= 0 && e.left <= 1 ? "" : "none";
+      this.band.style.left = (e.left * 100).toFixed(3) + "%";
+      this.band.style.width = ((e.right - e.left) * 100).toFixed(3) + "%";
     }
     push(frame) {
       const db = frame.db, n = db.length;

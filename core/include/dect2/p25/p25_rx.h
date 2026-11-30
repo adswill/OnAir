@@ -34,6 +34,7 @@ public:
 
     void configure(double inputRateHz);
     void setSignalOffset(double hz);
+    void setAdaptiveChannel(bool on);    // on (default): once a frame decodes, the measured carrier error is moved into the oscillator; off = AFC only
     bool ready() const;
     void reset();                                        // after a retune (the logs and the site stay: clearResults)
     void feed(const cf32* x, size_t n);

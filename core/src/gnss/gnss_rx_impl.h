@@ -12,10 +12,13 @@
 #include "dect2/gnss/gnss_front.h"
 #include "dect2/gnss/gnss_glo.h"
 #include "dect2/gnss/gnss_msg.h"
+#include "dect2/sbas/sbas_msg.h"
 #include "dect2/gnss/gnss_nav.h"
 #include "dect2/gnss/gnss_velocity.h"
 #include "gnss_kalman.h"
 #include "dect2/gnss/gnss_solve.h"
+#include "dect2/gnss/gnss_quality.h"
+#include <map>
 #include "dect2/gnss/gnss_track.h"
 #include "dect2/net/feeds.h"
 #include <algorithm>
@@ -103,6 +106,7 @@ struct GnssReceiver::Impl {
     std::atomic<double> elMask{5.0};
     std::atomic<int> smoothEpochs{100};
     std::atomic<bool> kalmanOn{true};
+    std::map<int, SatQualityHistory> satQuality;   // per satellite (sys * 100 + prn): the last epochs, for the weights
     GnssKalman kalman;                        // the position/velocity filter (gnss_kalman.cpp), fed by applyFix
     // Carrier smoothing (Hatch) of the pseudoranges, one state per satellite (key: system * 256 + keyOf)
     struct Hatch { int n = 0; double prS = 0, prRaw = 0, phaseM = 0; int clockOf = -1; };   // clockOf: the system whose clock unknown the range was taken against
@@ -117,6 +121,7 @@ struct GnssReceiver::Impl {
     std::function<void(const std::string&)> log;
     std::function<void(const std::vector<GnssMeasurement>&)> measCb;
     std::function<void(int, const uint8_t*, double)> sbasCb;     // SBAS messages with a good CRC (setSbasCallback)
+    sbas::Network sbasNet;                                       // their fast corrections, applied to the GPS pseudoranges in measure()
     uint64_t units = 0;
     double cpuFront = 0, cpuTrack = 0, cpuAcq = 0;
 

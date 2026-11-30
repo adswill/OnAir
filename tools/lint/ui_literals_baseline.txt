@@ -156,7 +156,6 @@
 3 app/panels/recmgr_ui.cpp
 12 app/panels/scheduler_ui.cpp
 20 app/panels/signallab_ui.cpp
-10 app/panels/station_health_ui.cpp
 2 app/panels/station_ui.cpp
 1 app/panels/subs_ui.cpp
 3 app/panels/timemachine_ui.cpp

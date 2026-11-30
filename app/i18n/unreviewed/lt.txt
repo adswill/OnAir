@@ -591,3 +591,2103 @@ Spectrum detail: normal
 Spectrum detail: fine
 Spectrum detail: finest
 How finely the narrowband spectrum and waterfall are resolved: fine has half the bin width of normal, finest a quarter, so CW and digital carriers stand out and close stations separate. Costs a little more CPU, and the lock restarts when you change it.
+ATSC 8-VSB receiver
+Hide this radio
+Hidden radios (click to show)
+Search the network for radios
+Group radios…
+Add Hamlib rig…
+Rig link lost, reconnecting:
+Advanced: hide
+Set the gain by hand. Touching a gain turns Auto off.
+The radio's overall gain
+The RF amplifier's gain (the radio sets it in 8 dB steps)
+The baseband gain after the mixer (2 dB steps)
+Corrections
+DC spike
+What to do about the radio's own spike in the middle of the spectrum
+Antenna power
+GNSS antennas
+The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir, and please report it if it happens again. 
+The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir (or run brew install soapyremote), and please report it if it happens again. 
+SoapySDR here has no SoapyRemote client module, so it cannot reach a remote radio. Install it (Debian/Ubuntu: sudo apt install soapysdr-module-remote; 
+Look for ANAN / OpenHPSDR radios on this computer's networks again
+searching for ANAN / OpenHPSDR radios…
+No ANAN / OpenHPSDR radio answered: type its address.
+No Red Pitaya answered: type its address.
+No Hermes Lite 2 answered: type its address.
+About the search
+Is the radio on, and does it run Protocol 2 firmware? The search only looks on this computer's networks.
+Is its SDR transceiver app running? The search only looks on this computer's networks.
+The search only looks on this computer's networks. Is the radio on?
+Device string
+Device string help
+The SoapySDR device arguments exactly as the driver wants them (key=value, comma separated), for radios that are not found by themselves: 
+About adding a PlutoSDR
+About SDR++ server
+SDR++ running as a server (sdrpp --server). It takes one client at a time: close SDR++'s own client first. 
+About nRSP-ST
+The nRSP-ST is reached through SDRconnect: run SDRconnect (or its headless build) on a computer with the WebSocket server on (port 5454) and its nRSP-ST selected, 
+About TCI
+TCI: the Transceiver Control Interface of ExpertSDR3 (and SunSDR or other programs with a TCI server), port 50001. Turn its TCI server on and type 
+blank for the usual /ws/
+About OpenWebRX
+An OpenWebRX web SDR on the internet or your network (port 8073). OnAir takes the server's demodulated 12 kHz audio for the channel you tune (USB, LSB, AM or narrow FM, set under Radio settings), 
+About this stream
+Skip bytes
+About raw streams
+A stream without a header is only I and Q, one after the other: say what they are and how fast they come. Nothing in it says the frequency, 
+About KiwiSDR
+KiwiSDR, Web-888 and UberSDR all speak the KiwiSDR protocol (UberSDR through its KiwiSDR-compatible endpoint), so they all connect here.
+About public receivers
+A KiwiSDR is a receiver on the internet that covers 0 to 30 MHz; OnAir takes its 12 kHz IQ stream. 
+About remote drivers
+Server setup
+On the radio's computer run SoapySDRServer --bind="0.0.0.0:55132" (port 55132, open it in the firewall). 
+Search: r8600, icom, 3079 …
+Click, then type part of the name (r8600, icom, ft-991) or the Hamlib number (3079) to filter the list.
+The Hamlib model number (rigctl -l), typed directly. IC-R8600 is 3079, IC-7300 is 3073, 2 is a rigctld on the network.
+This Hamlib has no model with that number.
+Driver status
+choose a port
+No serial ports found: plug the rig in and press Refresh.
+Network (rigctld) …
+Look for serial ports again (after plugging the rig in).
+Port or address
+Type it by hand if the list does not show your port. host:port is for a rigctld (model 2) on this or another computer.
+A host:port address needs model 2 (rigctld), not this serial rig.
+The speed in the rig's own menu must match (Icom: CI-V baud rate). Data bits 
+stop bits 
+ are set from the model.
+None (CAT only)
+Sound card
+The sound card the rig's audio or IQ comes in on (the rig's USB audio, a VAC or a line input). None: CAT control only, silence as IQ.
+Choose the rig's port or type its address.
+Added rigs (listed with the others)
+Rig connected:
+Hamlib rigs
+This build has no Hamlib. Rebuild with -DDECT2_HAVE_HAMLIB=ON after installing Hamlib.
+About CAT radios
+A radio controlled over CAT (an Icom IC-R8600, an IC-7300, a rigctld on the network): OnAir and the rig follow each other's frequency and mode. IQ or audio comes from a sound card. OnAir never transmits through this.
+Hamlib + audio
+Hamlib follows the rig's frequency and mode both ways; IQ or audio is captured at the sound card's rate.
+radio runs at %s
+The radio is running at %s; %s was asked for. The driver rounded the rate, or OnAir runs the radio faster on purpose (offset tuning away from the DC spike, Decimate in OnAir) and brings it back to the asked rate itself.
+The radio's sample rate for this mode, remembered for this radio. The standard rate is the mode's own; tick Custom to choose any rate: the ones the radio lists, or a typed one that goes to the driver as it is. A rate the radio does not list, or below what the decoder needs, only gets a warning.
+Custom##srcustom
+content
+built-in
+Built-in
+Picture file
+no file
+built-in sound
+your sound
+Audio file...
+Clear##saud
+the video's own
+File info
+The centre frequency and the rate of the recording. The spectrum stays on the centre; the tune box moves across the recorded band.
+Centre frequency (MHz)
+Auto-detect
+Reads the rate, format and centre from the SigMF / BLUE / WAV header, else from the file name (for example 100.5MHz_2Msps).
+Ignore DC spike
+A notch at the recording's centre in front of the demodulator: the SDR's own DC spike / LO leakage does not reach the signal. The spectrum still shows the spike.
+Hamlib CAT
+Frequency and mode go to the rig over the serial port. Set a sound card id when adding the rig for IQ or a speaker tap; leave it empty for CAT-only (silence IQ).
+Unified
+Unified: the spectrum and waterfall stay on screen above the decoded views (F6 folds them)
+Look
+Dev A
+Dev B
+Studio
+Mono Pro
+Daylight
+Talk to EchoLink stations, links, repeaters and conferences over the Internet
+Packets of a mode in Wireshark: capture interface, pcapng files and GSMTAP
+An ESP32 board (with an nRF24L01+ module) on USB: receive nRF24 packets, Bluetooth LE and WiFi networks; transmit behind the Arm switch
+Blind analysis of an unknown digital signal from the spectrum or a recording, stage by stage with confidences, a bit viewer and a Mode Builder export
+Build a decoder without code: describe the modulation, sync word, frame, FEC, CRC and fields, test it on a recording, add it to the mode list
+Make a transmit signal as a file: spectrum, waterfall, measurements and a decoder check. No radio, nothing is transmitted
+Encode a camera, a still picture or a video file with an overlay into an MPEG transport stream: a .ts file or a UDP / RTP stream (port 5000)
+Send decoded events (aircraft, ships, APRS, pagers, sondes ...) to an MQTT broker, Home Assistant, a webhook or a JSON-lines file. Off until you set it up
+Finds SSB voice on the span and organises it into conversations you can just listen to: auto-listen, record, timeline
+Reference data (frequency lists, airports, band plans): source, licence, your own files over the bundled ones, opt-in updates
+Design and model wire antennas: templates, impedance and SWR across a band, radiation pattern, optimiser, calculators
+One box for a call sign, ICAO address, MMSI or frequency, across the history of every mode
+What your decodes show: who hears you, antenna pattern, APRS health, talkgroup busy hours, trunk load, automatic pages, overdue broadcasts
+Your radios and antennas, entered once: modes pick the right ones and the mode list shows what can be received
+Verbose
+Adds USB transfer counts, bytes per second, stall restarts and frame times to the log.
+Save log...
+This mode is too slow for this computer: samples are being dropped. Try a lower sample rate or a narrower mode.
+load
+The receiver is running; the word follows the mode's lock
+A channel scan has the radio
+The receiver is stopped: press Start (Space)
+The listening frequency, to the hertz
+The time, as set in Settings > Time display
+Timed jobs and satellite passes: tune the radio, record audio, IQ or the log, then put everything back
+Every recording in one list: search, play, trim, convert, tag, delete with undo, and a size budget per folder
+Blind analysis of an unknown digital signal: select it on the spectrum (Identify or Shift+drag) or load a recording
+Make a transmit signal as a file, with spectrum, waterfall, measurements and a decoder check. No radio, nothing is transmitted.
+Browse, install and update plugins from the signed plugin registry. Nothing is fetched until you ask.
+Where a transmitter can be received: predicted SNR on the map from power, frequency, time and the SNR you need. No terrain.
+Your own decryption keys for digital voice (P25, NXDN). Nothing is decrypted without a key you add.
+Measure this radio's frequency error (ppm) against an FM station, an ATSC pilot, a time-signal carrier, or by typing what you see
+Screen arrangement
+Try the new layout: the spectrum and waterfall stay on screen above the decoded views
+Fit panels to their content
+The list on the right and the lower row take only the room they need: an empty row is hidden, a small plot moves beside the list, a list of a line or two becomes a strip over the spectrum. Off: the fixed sizes.
+Theme
+Colour scheme
+Dev A (graphite)
+Dev B (terminal green)
+Studio (slate, rounded)
+Mono Pro (OLED, amber)
+Daylight (light, blue)
+Controls (keys and mouse) ...
+What the mouse wheel, keys and extra mouse buttons do on the spectrum and waterfall: zoom, tune, pan, step size, shortcuts
+Power and system
+Adds USB transfer counts, bytes per second, stall detections and restarts and frame times to the log. For bug reports: switch it on, reproduce the problem, then Save bug report (Diagnostics).
+Low power mode: off
+Low power mode: automatic (on battery or hot)
+Low power mode: always
+While it applies: the spectrum and telemetry update less often, the window redraws at 30 fps when you type and at 10 fps behind other windows. A playing TV picture keeps its frame rate.
+Save power when hidden: off
+Save power when hidden: on battery
+Save power when hidden: always
+While the window is minimised or hidden: the spectrum and telemetry update a few times a second and scans wait. Decoding and audio go on.
+Back to the default interface: the new interface with classic panels, the Sidebar arrangement, no docking, no touch mode
+Forgets the saved window positions of every mode and the sizes of the panels
+Fill the display, hiding the taskbar (F11 or Alt+Enter). The same shortcut leaves it.
+Exit program
+Browse all modes...
+Modes shown...
+Setup and lessons
+Run setup again
+Continue the lessons
+Moved: use Signal check (was Checkup)
+Moved: use the (?) tips (was Concepts glossary)
+Guided tours
+This computer, the minimum requirements and which video and audio formats work here
+Voice codecs
+Voice monitor
+Choose a mode...
+Record the radio signal (IQ)
+How far the listening frequency is from the radio's centre frequency
+The bandwidth of the mode's channel filter (Reset this mode puts the default back)
+Ham voice
+Click: tune
+Amateur voice by the IARU band plan of your region: lower sideband below 10 MHz, upper sideband above (60 m upper), FM for the 10 m, 6 m, 2 m and 70 cm segments. A click tunes the segment's calling or middle frequency and sets the demodulator and filter. The segments are the IARU plans; your country's plan can be narrower. 30 m has no voice; 11 m is CB, not amateur. The region follows your locator (Ham setup, receiver position or setup location); choose it by hand under Advanced. See docs/ham-voice.md.
+Advanced##hvadv
+Region##hvreg
+Advanced##gwfmadv
+Mono##gwfmmono
+Zero beat
+Auto quality
+Noise: auto
+Noise: off
+Noise: gentle
+Noise: strong
+Enhanced treble
+Detector: auto
+Synchronous
+Sync upper only
+Sync lower only
+Use the 4.0 layout
+Auto from the band plan##gautom
+Auto from the band plan
+shortcuts
+Broadcast bands (AM)
+The demodulator and the filter: click to change them (also in the sidebar, and a right click on the VFO band)
+Band: a press tunes the last frequency you had there, with its demodulator (PageUp / PageDown)
+Record: click for the audio, Shift+click for the radio signal (IQ). R also records the audio.
+step
+Tune to the stored A frequency (empty until stored). Shift-click stores the VFO frequency in A.
+Tune to the stored B frequency (empty until stored). Shift-click stores the VFO frequency in B.
+Swap
+Exchange the A and B frequencies
+AMSS
+Add notch here
+A narrow band-stop at the place you right-clicked, in front of the spectrum and the decoders. Edit its width or remove it in the Auto gain options (Notches).
+The notch list is full (8). Delete one in the Auto gain options (Notches).
+Meshtastic channel link
+Paste the link the Meshtastic app shares (Channels, Share, or the text of its QR code). It holds the channel keys, so it is hidden here.
+Import##mturl
+Copy link##mturl
+Table size
+How many rows the lists keep before the oldest leave: standard is 100 packets, 150 nodes, 100 messages, 150 APRS stations, 200 LoRaWAN devices. Larger sizes use more memory and a little more CPU; Save results exports what is kept.
+Export keys...##mkexp
+Saves every key to a text file: one line each, protocol, channel name and key. Keep it safe, the keys are not encrypted.
+Import keys...##mkimp
+1 receive-only radio hidden
+%d receive-only radios hidden
+hide##rxonly
+show##rxonly
+Key a rig's PTT while transmitting
+For an amplifier, transverter or sequencer behind the SDR: the rig's PTT (CAT, RTS, DTR or VOX, as set up for the rig in the Ham view) is keyed just before the RF starts and released right after it stops. If the rig does not answer, the transmission goes on and a note says so.
+No Hamlib rig in the radio list: add one with Add Hamlib rig.
+Rig
+PTT by %s (the rig's profile in the Ham view).
+Send to
+Dummy load (test, no RF)
+IQ file
+The signal goes to the transmit radio below. TRANSMIT needs ARM first.
+Runs the signal generator at the radio's sample rate into nothing: no radio is opened and nothing is sent. The preview, meters and log show what would go out.
+Writes the same IQ to a file instead (SigMF, WAV, raw ...): no radio is needed.
+Test scene settings (shared with the receiver's test signal)
+Noise, SNR and frequency offsets here are for the receiver's test signal: the transmitter always sends the clean signal.
+Other programs
+Calibration of this radio
+This radio's frequency correction, I/Q balance, carrier leak and measured output power. Saved per radio and applied to every transmission on it.
+Quit OnAir?##exitask
+A recording is running: it ends when OnAir quits.
+The receiver is running.
+Quit OnAir?
+Settings > General > Confirm before quitting
+Quit
+IQ recording stopped: the disk is almost full
+button
+checkbox
+edit
+checked
+not checked
+expanded
+collapsed
+unlabelled
+General
+Appearance
+Recording and files
+Network and updates
+Privacy
+Streamer
+Keyboard and mouse
+Notifications
+Profiles
+The interface language. Same as the system follows the computer.
+Choose which modes the mode lists, picker and keys 1-9 show.
+Start-up mode
+The mode OnAir opens with: the one you had last (default) or always the same one.
+Open in
+The screen OnAir opens with: the mode of the last run (default), Listen (General), or the decoder (the mode of the last run, never General). A new profile opens in Listen (General) on the FM band.
+The mode of the last run|Listen (General)|The decoder
+Start-up frequency
+The frequency OnAir starts on: the last one (default) or a fixed frequency below.
+The last frequency|A fixed frequency
+Fixed start-up frequency (MHz)
+Used when Start-up frequency is A fixed frequency.
+Start the receiver when OnAir starts
+Opens the radio you used last and starts receiving at once. Off (default): press Start.
+After a crash, restore the last session
+When OnAir did not end normally: ask (default), restore it at once, or never offer it.
+Ask|Always restore|Never offer
+Keep the frequency when changing mode
+Changing mode keeps the frequency the radio is on instead of jumping to the new mode's default (the Mode Browser has the same checkbox; Shift-click does it once).
+Confirm before quitting
+Ask before the window closes: never (default), only while the radio receives or records, or always.
+Never|While receiving or recording|Always
+Rich Presence: tell Discord which mode you listen to. Off until you turn it on.
+Show the frequency in Discord
+Include the tuned frequency in the Discord status.
+Colour palette
+Terminal, Instrument, Mono, Dev A (graphite) or Dev B (terminal green).
+Simple layout
+Fewer menus: Listen, Decode, Record, Settings and Help, larger buttons, everything else under More. Off by default; nothing else changes.
+Speak the interface (screen reader)
+OnAir says the item you reach with the Tab and arrow keys, the mode and the frequency out loud through the system voice (Windows speech, VoiceOver voice on macOS, speech-dispatcher on Linux). Works together with the keyboard: Tab, the arrow keys, Space and Enter. Off by default.
+Reduce motion
+Indicators that pulse (the transmit lamp, the direction finder, the guided tour) stay steady instead.
+Light or high contrast
+Dark (default), light, or black/white/yellow high contrast.
+Replace the accent colour of the interface.
+Layout of the interface
+Sidebar (default), Scope, Tiles, Faceplate and the Scope variants, Panel.
+Level, gain and S-meter bars: Bars (default) or Analogue dials, small moving-coil meters with a needle, a peak marker and coloured zones.
+Bars|Analogue dials
+Unified layout
+Spectrum and waterfall stay above the decoded views instead of separate tabs.
+RX / TX / Ham / Scan buttons size
+Size of the big RX, TX, Ham and Scan buttons at the top. 1 is the default; smaller leaves more room.
+Scale of all text and controls (also Ctrl+ and Ctrl-).
+Font look
+Clean (default), Current or Compact.
+Back to the new interface, Sidebar layout, no touch mode, no docking. Also Ctrl+Shift+M and View > Restore the default view.
+Big buttons, an on-screen keypad and a full-screen mode picker for tablets.
+Touch text size
+Extra text scale of the touch interface.
+Time display
+Show times in UTC or in this computer's local time, with or without the zone label.
+Aircraft units
+ADS-B, Mode A/C and HFDL: aviation units (knots, feet, nautical miles) or metric (km/h or m/s, metres, km). Only what is shown and exported changes; the feeds stay in aviation units.
+Aviation (kt, ft, nm)|Metric
+Metric speed
+km/h or m/s, when the aircraft units are metric.
+Previews of the looks
+Hover a colour palette, layout, font look, text size or waterfall colour map (in Settings and the View menu) to see a small picture of the interface with it. Nothing changes until you pick one.
+Mouse wheel action
+Without modifiers, choose whether the wheel tunes by the step on the VFO band and zooms elsewhere, always tunes, or always zooms. Ctrl and Shift retain their usual zoom actions.
+tune on VFO band else zoom|tune only|zoom only
+Waterfall colours
+The colour map of the waterfall.
+Waterfall range follows the noise floor
+The intensity range tracks the noise so weak signals show.
+Waterfall contrast curve
+Below 1 lifts weak signals.
+Waterfall colour intensity
+How vivid the waterfall colours are, apart from the level range: 0 is grey, 1 the map as it is, 2 twice as saturated.
+Waterfall brightness
+Shifts every level.
+Waterfall contrast
+Stretches the levels.
+Clock time on the waterfall
+Label rows with the clock time instead of seconds ago.
+Average slow rows
+A slow waterfall shows the average of the frames in between, not the highest level.
+Waterfall time smoothing (seconds)
+Averages each waterfall row with the rows before it. 0 (default) shows every spectrum frame as it is, with no smoothing in time; higher values smooth the noise but smear short bursts over several rows.
+Waterfall noise reduction
+A 2D smoothing of the waterfall.
+Spectrum range follows the noise floor
+The dB range of the spectrum follows the view.
+Levels in dB per Hz
+The noise floor stays put when the FFT size changes. Off: dB per bin.
+Show dBm instead of dBFS
+Levels as dBm where the radio is calibrated.
+Fill under the spectrum line
+Colour the area under the spectrum line.
+Show the grid lines behind the spectrum.
+Mark the strongest peaks on the spectrum.
+Level readout at the cursor
+Show the level and frequency under the mouse pointer.
+Spectrum line thickness
+How thick the spectrum line is drawn.
+Spectrum averaging (seconds)
+Time constant of the averaged trace. 0 shows the raw frames.
+Max-hold fall (dB per second)
+How fast the max-hold line falls. 0 keeps it until reset.
+Bins of the spectrum. Automatic picks 8192 to 32768 from the sample rate; more bins show finer detail and cost more CPU.
+Automatic|4096|8192|16384|32768|65536|131072|262144
+Waterfall speed
+Rows per second. Every frame (default) is about 30; slower rows each keep the highest level of the frames in between.
+Every frame|60 rows/s|10 rows/s|5 rows/s|2 rows/s|1 row/s|1 row per 10 s|1 row per minute
+Max-hold line
+A second line that keeps the highest level, falling at the rate above.
+Min-hold line
+A line under the signals at the lowest level (the noise floor).
+A line at the noise floor with its level.
+Station names on the spectrum
+Names from the band plan, the frequency database, FM, DAB, DVB and the memories on the spectrum and the waterfall.
+Spectrum line colour
+The colour of the spectrum line. The colour-blind safe ones read for everybody.
+Soft white|Amber|Green|Cyan|Yellow|Orange (CB safe)|Sky blue (CB safe)|Pink|Light blue|Pale cyan|Pale steel
+Max-hold line colour
+The usual grey, or one of the line colours.
+Grey (default)|Soft white|Amber|Green|Cyan|Yellow|Orange (CB safe)|Sky blue (CB safe)|Pink|Light blue|Pale cyan|Pale steel
+Smooth the spectrum line
+Mild smoothing passes over the line; As the look keeps the look's own choice.
+As the look|Off|1|2|3|4
+Frequency scale
+Frequencies, or offsets from the tuned frequency.
+As the look|Frequencies|Offsets from the tuned frequency
+Scale text size
+Size of the scale numbers, times the look's own.
+The wheel zoom eases in over a few frames. Off: it jumps.
+Waterfall floor below the noise (dB)
+With the range following the noise floor: how far under the noise the darkest colour sits.
+Waterfall range (dB)
+With the range following the noise floor: from the darkest to the brightest colour.
+Default range: bottom (dB)
+Where the spectrum's scale starts after Reset and the range key (Ctrl+Home by default).
+Default range: top (dB)
+Where the spectrum's scale ends after Reset and the range key.
+Range keys step (dB)
+How far the range keys (Ctrl+Up and Ctrl+Down by default) move the scale.
+Spectrum click
+Retune the radio or only move the decode offset (sticky LO).
+Click centres the radio
+A click on the spectrum puts the radio centre there.
+Tune: press on the spectrum or waterfall to tune there and drag to keep tuning, Shift or Ctrl for fine steps; drag the frequency scale, right- or middle-drag, or the wheel over the scale to pan. Pan: a drag moves the view and a click tunes (the old OnAir).
+Dragging the band moves the tuned frequency
+When you drag the view past the edge of the band, the tuned frequency moves with the radio. Off: only the radio centre moves.
+Click snaps to a multiple of (Hz)
+0 uses the mode's own step.
+Measure the channel width by itself
+The engine measures the width and switches (DVB).
+Automatic gain
+The radio's gain is set by itself (Auto in the gain control); off: the gains you set.
+Remove the DC spike
+Takes the centre spike of the radio out of the samples.
+Correct IQ imbalance
+Removes the mirror image a radio's IQ imbalance makes.
+Tune off-centre by itself
+Keeps the wanted signal away from the radio's centre spike.
+Notch fixed spurs
+Finds carriers that never move (the radio's own) and removes them.
+Cuts short pulses (ignition, power lines).
+Noise blanker threshold
+Times the mean level that counts as a pulse. Lower cuts more.
+Noise blanker width (us)
+How long each cut is.
+Video pop-out stays on top
+The pop-out video window stays above other windows.
+Show subtitles
+Subtitles of the video modes, when the station sends them.
+TV sound speakers
+Automatic plays 5.1 or 7.1 TV sound (Dolby Digital, Dolby Digital Plus, the bed of Dolby Atmos) on as many speakers as the output device has, and mixes it to stereo otherwise. Or always stereo, stereo with Dolby Surround (Lt/Rt) matrix for a surround decoder, 5.1 or 7.1.
+Automatic (the device's speakers)|Stereo|Stereo, Dolby Surround (Lt/Rt)|5.1|7.1
+Pass Dolby audio through to my receiver (bitstream, experimental)
+Sends Dolby Digital and Dolby Digital Plus (with its Dolby Atmos) untouched over HDMI or optical to an AV receiver or soundbar, which decodes it: OnAir decodes nothing. Works only with devices that accept a bitstream; a laptop's own speakers cannot take it. Not tested on real hardware yet. The volume is then set on the receiver.
+Output device
+The sound output for every mode that has not picked its own in its Audio pop-up. Default: the system's.
+Audio AGC for new modes
+The audio level control a mode starts with the first time you use it. Each mode keeps its own after that.
+Off|Fast|Slow
+Squelch for new modes
+The squelch a mode starts with the first time you use it: off, by level, or by speech-to-noise.
+Off|Level|Speech to noise
+Squelch opens at (dB)
+Level squelch: dBFS. Speech to noise: dB.
+FM bass (dB)
+Tone control of FM broadcast.
+FM treble (dB)
+FM warm sound
+A gentle -3 dB above 6 kHz.
+FM audio bandwidth
+Full is 15 kHz; narrower is quieter on a weak station.
+Full (15 kHz)|12 kHz|8 kHz|5 kHz
+Hide short drop-outs
+Fills short gaps in TV and DAB sound instead of a click.
+Loudness boost (dB)
+Extra gain after the volume slider, with a soft limiter against clipping. Raise it when the sound is too quiet even at full volume; 0 is the old level.
+Sound card rate (Hz)
+The sample rate of the sound card input and output.
+Passthrough output
+The output that goes to the receiver. Empty: the TV sound's output. Linux: an ALSA device such as hdmi:CARD=0,DEV=0 (the receiver's HDMI port).
+IQ recording format
+8-bit (small), float (exact) or X-Midas BLUE .tmp with float samples.
+Recordings folder
+Where recordings (IQ, audio, images, logs) are saved. Choose your own folder; default is inside the data folder.
+Data folder
+Where recordings, layouts and settings live.
+IQ file name
+Tokens: {mode} {freq} (MHz) {khz} {rate} (Msps) {date} {time} {utcdate} {utctime}. Empty: onair_{mode}_{freq}MHz_{rate}Msps_{date}-{time}. Keep {freq}MHz and {rate}Msps so OnAir can read the file back.
+Split IQ recordings every (MB)
+Starts a new file when one reaches this size. 0: one file.
+Stop recording below free space (MB)
+An IQ recording stops when the disk has less than this left. 0: only when it is full.
+SigMF metadata beside IQ files
+A .sigmf-meta file with the frequency, rate and mode next to each recording.
+Audio recording format
+WAV, FLAC or MP3 (MP3 needs the LAME library).
+Record audio only while there is sound
+Leaves the silence out.
+One audio file per transmission
+A new file each time the sound starts again.
+Keep recording audio across retunes
+Off: a retune ends the file.
+FM: force mono
+A weak station is quieter in mono.
+FM stereo
+Auto, mono, or stereo whenever a pilot is there.
+FM de-emphasis
+50 us (Europe, most of the world) or 75 us (Americas); Off for a flat response.
+RDS meanings
+Auto picks RBDS for odd tenths of a MHz; or force RDS (Europe) or RBDS (US).
+FM squelch (dB SNR)
+0 is off.
+Default|1 min|5 min|30 min|1 h|6 h|24 h|Never|Custom
+Teletext start page
+The page the teletext view opens on.
+Preferred TV language
+Language code for audio and subtitle choice, e.g. eng.
+TV pause buffer (MB)
+How much of the TV service is kept so Pause can go on later.
+Station latitude
+Degrees, north positive. Used by the maps, passes, ADS-B and distances.
+Station longitude
+Degrees, east positive.
+Station locator
+The Maidenhead locator of the position above. Type a locator or coordinates here and the latitude and longitude follow. The FT8, WSPR, PSK Reporter and Winlink locators use it unless you choose another there.
+Station height (m)
+Height of the antenna above sea level in metres. Used by the pass planner's look angles and Doppler.
+Station name
+A name for this place (e.g. Home, Field day). Shown in exports; every screen uses the same one.
+Show my location on maps
+A marker at the station position on every map, and the distance and bearing from it to the pointer and to the selected object. Nothing is drawn until a position is set.
+Range rings around my location
+Circles around the marker at the distances below.
+Range ring distances
+Comma separated, in the distance unit of Settings > Units (nm or km), up to 8, e.g. 50,100,200.
+Keys, mouse buttons and wheel
+Every action with its keys: Set records a key, Clear removes it, Default puts it back. Conflicts are marked; import and export the whole set.
+Mouse wheel changes sliders
+On (default): the wheel over a slider changes its value. Off: the wheel scrolls the panel instead, and sliders change only by dragging, clicking or the keyboard.
+System notifications
+Alerts (watch lists, automations, pass reminders) also go to the system's notification centre.
+Banner in OnAir
+Alerts show a banner at the top of the OnAir window.
+Banner time (seconds)
+How long the banner stays.
+Alert sounds
+Alerts that play a sound play it. Off: silent.
+Quiet hours
+No system notifications and no alert sounds between the two times below (the banner still shows).
+Quiet from (minutes after midnight)
+e.g. 1320 is 22:00. Local time.
+Quiet until (minutes after midnight)
+e.g. 420 is 07:00. Local time.
+Look for a new official version when the app starts.
+Offer test versions too. Off: stable only.
+Download updates by itself
+Download and install when a new version is found.
+Automatic uses GitHub; or GitHub only; or a mirror only.
+If GitHub cannot be reached, try the mirror address below for the update check.
+Mirror address
+https://host/{url} or a base address. The mirror sees that you check for updates.
+UDP output host
+Where the transport stream output sends its packets.
+UDP output port
+The UDP port that the transport stream is sent to.
+UDP output as RTP
+Wrap the transport stream in RTP packets. Off: plain UDP.
+Map tile server
+Address of the map tiles with {z} {x} {y}. Empty: OpenStreetMap (https://tile.openstreetmap.org/{z}/{x}/{y}.png). Tiles of another server are cached apart. The server sees which map area you look at.
+Map colours
+The background (sea) colour, grid, outline, text and tile tint of every map, with presets and a reset. The default look is unchanged until you pick a colour.
+Map tile cache size (MB)
+When the tiles take more room, the ones used longest ago are deleted.
+Map badges
+Sign in with GitHub and earn badges for what you share to the live map (Server > Badges). Off until you sign in and turn on Earn badges; your profile and the leaderboard are on map.on-air.dev.
+Keep map tiles between runs
+Off: the tiles of a session are deleted when OnAir ends.
+Streamer mode
+Keeps private details off the screen while you stream or share it. The switches below say which. Also File > Streamer mode; a notice stays in the status line while it is on.
+Hide my location
+The station position, locator, name and height are not shown; maps, markers, range rings, distance and bearing from home and the region guess treat the position as not set. The stored position is not changed.
+Hide callsigns and serial numbers
+The callsigns you entered for the ham uploads and services (PSKReporter, WSPRnet, SondeHub, Winlink, EchoLink, APRS, packet) and the rotator serial read as empty while Streamer mode is on, so nothing that needs them uploads or sends. Off by default. Typing in those fields while it is on does nothing; your saved values return when you turn it off.
+Hide network addresses
+The UDP output host, the update mirror and the map tile server are not shown in Settings.
+Hide file paths
+The data folder path is not shown in Settings.
+What leaves this computer
+The update check (when on) sends one HTTPS request to api.github.com, or to your mirror, with the header User-Agent: OnAir/<version>. GitHub therefore sees your IP address and the app version, nothing else. The plug-in Store (View > Plugins > Store) contacts its registry only when you press Refresh, open a plug-in's page or install one: HTTPS requests to the registry address with the header User-Agent: OnAir-Store/<version>; that server sees your IP address and the app version, nothing else. Sending your station to the map server and the Discord status are opt-in and off until you turn them on. The HFDL live ground-station list (below) is off until you turn it on.
+Casting to a TV or speaker
+OnAir looks for TVs, speakers and Chromecasts on your network only when you press Find devices in the Cast list: one search packet (SSDP or mDNS) goes to your local network, never to the Internet. Casting sends the playing service from this computer to that device on your own network, using an address with a secret key; nothing is uploaded.
+Fetch online map tiles
+The map screens load OpenStreetMap tiles (or your tile server's). Only tile numbers are sent; the server sees your IP address and the area. Off: offline maps only.
+HFDL: live ground-station list (hfdl.observer)
+The HFDL Nearby view and the automatic band choice ask hfdl.observer which frequencies the ground stations use now: one HTTPS request to hfdl.observer/active.json at most every few minutes, only while the view is open or a band choice is automatic, with the header User-Agent: OnAir/<version>. The site sees your IP address and the app version; your position is never sent. Off: the squitters this receiver hears only. Never in Offline mode.
+HFDL live list: minutes between requests
+How often the live ground-station list is asked for while it is used (2 minutes at the least).
+Low power mode
+Slower redraws and background work to save battery.
+Save power when hidden
+Slower spectrum updates while the window is hidden or minimised.
+No drawing while the window is minimised or hidden. Decoding goes on.
+Use GPU where available
+Error correction (LDPC, Viterbi) runs on the graphics card for the modes that have a GPU stage. Off: the CPU does it all. The decoded result is the same.
+GPU per mode
+Override the tick above for one mode. Modes without a GPU stage show a disabled tick and the reason.
+DVB error correction on
+CPU, GPU or Automatic (default) for the DVB-T2 LDPC decoder.
+Performance overlay
+Frame rate, CPU per thread and wake-ups in a corner.
+Add your own decoders as plug-ins (a native library plus a manifest). Plug-ins are listed in the mode list under PLUGINS. They run native code with this program's rights: install only ones you trust. The Store tab installs signed plug-ins from a registry when you ask (nothing is fetched by itself).
+Run a program or script when something is decoded, with the decoded fields in its arguments. Off until you tick Allow running programs in Automations.
+Settings profiles
+Save every setting of this window and the keys under a name, switch between them (e.g. Home, Portable, Night), and export or import a profile as a file.
+Verbose logging
+USB transfer counts, data rates, stall restarts and frame times in the log. For bug reports.
+FFmpeg libraries
+Bundled (default): the FFmpeg inside OnAir. External folder: your own FFmpeg build (shared libavcodec, libavutil, e.g. an official build with software codecs) is used by the optional add-ons that load FFmpeg at run time (AC-4, AVS+). OnAir ships and downloads no extra codecs; the TV, DAB and DRM decoders keep using the bundled FFmpeg.
+Optional libraries and codecs
+Every library OnAir loads at run time and does not ship (MP3, AAC, voice codecs, radio drivers), with found or missing, the folder to put it in and the official source.
+Log SDRconnect websocket traffic
+Write every message OnAir sends to and receives from SDRconnect (nRSP-ST) with a time stamp to sdrconnect-ws.log in the data folder. For bug reports. IQ data is not logged.
+Receiver on its own thread
+At high sample rates the receiver runs on a second CPU core, behind the front end, so a fast computer keeps up with more. Automatic: from 4 Msps on a computer with 4 or more cores, not in Low power mode. The results are the same; takes effect at the next Start.
+Decoding threads (-1 = automatic)
+How many worker threads the decoders use, 0 to 64. -1 lets OnAir choose from the number of CPU cores. A lower number leaves cores free for other programs; takes effect at the next start. The DECT2_THREADS environment variable still wins.
+MIDI controller
+A MIDI knob moves the radio gain: the HackRF LNA and VGA, or the overall gain of a radio that has one. Set the controller numbers below. Buttons with a light (antenna power) get the light switched on and off from the app.
+MIDI port
+Part of the port's name. Empty uses the first MIDI input.
+MIDI channel (0 = any)
+The one channel listened to, 1 to 16; 0 listens to all.
+MIDI knob: LNA (controller number, -1 = none)
+The controller number that sets the HackRF LNA (0 to 40 dB in 8 dB steps).
+MIDI knob: VGA (controller number, -1 = none)
+The controller number that sets the HackRF VGA (0 to 62 dB in 2 dB steps).
+MIDI knob: overall gain (controller number, -1 = none)
+The controller number that sets the overall gain of a radio that has one (SoapySDR and native drivers).
+MIDI button: antenna power (number, -1 = none)
+The controller or note number that switches the bias-tee (antenna power) of a radio that has it. A controller number turns it on at 64 or more and off below; a note toggles it on each press. The button's light follows the setting.
+MIDI antenna power button is a note
+On: the number above is a note (a pad or key) and its light is a note too. Off: it is a controller number.
+Save the log
+Write the log lines of this run to a text file in the data folder.
+Export or import settings
+Write all these settings to a file, or read them back.
+Reset every setting
+Put every setting of this window back to its default.
+Automatic (the device's speakers)
+Stereo, Dolby Surround (Lt/Rt)
+The last frequency
+A fixed frequency
+Ask
+Always restore
+Never offer
+While receiving or recording
+Always
+Every frame
+60 rows/s
+10 rows/s
+5 rows/s
+2 rows/s
+1 row/s
+1 row per 10 s
+1 row per minute
+Soft white
+Amber
+Green
+Cyan
+Yellow
+Orange (CB safe)
+Sky blue (CB safe)
+Pink
+Light blue
+Pale cyan
+Pale steel
+Grey (default)
+As the look
+Speech to noise
+Full (15 kHz)
+Current profile:
+Pick a saved profile
+Switch to it
+Profile %s: %d settings
+Could not read that profile
+Yes, delete it
+Could not delete it
+Profile deleted
+Name, e.g. Night
+Save the current settings as this profile
+Import a profile file...
+That file is not a settings profile
+Imported as profile 
+ (Switch to it to use it)
+Could not store the profile
+The mode of the last run
+Search modes
+The system's default
+That device is not connected: the system's default is used.
+Open Badges...
+Open Modes shown...
+Open the key editor
+Bundled (default)
+External folder
+Folder with libavcodec and libavutil
+Takes effect the next time an add-on looks for its library (restart if unsure).
+Copy path
+Save log
+Imported %d settings
+Reset every setting...
+Every setting in this window, the keys included, goes back to its default. Continue?
+All settings reset
+Hidden in Streamer mode
+restart needed
+Settings##settingswin
+Search all settings
+matching settings
+%d keyboard actions match
+Show them
+Nothing matches. Try another word, e.g. colour, update, audio.
+Reset this page
+Advanced##adv
+* marks a setting that differs from its default. Changes apply at once and are saved.
+Zoom in
+Zoom out
+Weather
+Starting...
+Start the receiver to see aircraft.
+Airport weather (METAR, SPECI, TAF) found in the text of ACARS, VDL2 and HFDL messages: weather requests, D-ATIS and printer uplinks. Flight category from ceiling and visibility (FAA: LIFR, IFR, MVFR, VFR).
+no weather report in the messages yet
+Arrival ATIS
+Departure ATIS
+ATIS
+Registration
+needs the ICAO address
+Flight
+Altitude
+From me
+set my location (View > Map)
+nearest
+ICAO or IATA code, Enter. Empty: the nearest large or medium airport to the receiver.
+Landed: came down near the field and reported the ground, or was lost low on the approach. Took off: from the ground (or first heard low) climbing out. Within 8 km, below 2000 ft above the field.
+Reg
+Runway
+landed
+took off
+No movements yet.
+A sounding from the aircraft: wind and temperature per 1000 ft layer from the last 30 minutes (Comm-B 4,4 / 5,0 / 6,0, within 80 nm).
+No aircraft has sent wind or temperature yet (needs Comm-B replies: an interrogating radar nearby).
+tropopause
+freezing level
+jet core
+Layer (ft)
+Wind
+Temp C
+ISA dev
+Lapse
+Samples
+Altimetry cross-check (GNSS minus barometric height against the other aircraft at the same level)
+nothing found
+no elevation files (add them in Propagation, Terrain): worked out over sea level
+Theoretical range (terrain horizon)
+Show on the map##hz
+Import upintheair.json...##hz
+The file heywhatsthat.com makes for your panorama (the tar1090 range outline). Download it in your browser; OnAir only reads it.
+Work out from elevation files##hz
+From the SRTM / GeoTIFF files you added in the propagation tool, at the antenna position, for 10 000, 20 000 and 40 000 ft.
+Antenna above ground (m)##hz
+Remove##hz
+Overhead now:
+Within
+below
+0: any altitude
+Save CSV...##adsboh
+could not write the file
+%zu today; every day is kept in %s
+Set the receiver position first (Tuner, Locate): distances are measured from it.
+Closest
+ground
+Nothing has come this close today.
+Airframes ever heard: %zu   today: %u, of them new: %u   positions today: %llu   farthest today: %.0f km
+Farthest ever: %.0f km (%s). Kept in %s, also after a restart.
+30 days
+365 days
+Save CSV...##adsbseen
+No days yet: the store fills while the receiver runs.
+unique aircraft per day
+positions per day
+farthest per day, km
+Aviation (kt, ft, nm)
+How the map and the table show the aircraft: altitude colours, track width, and when to drop an aircraft that is no longer heard
+Aircraft and their tracks: low is warm, high is cool, on the ground is grey. Off: white, grey when the signal is old.
+Label text size (%)
+The size of the text in the boxes beside the aircraft on the map. 100 is the normal size.
+Show in the label
+Altitude and speed
+Squawk and category
+Registration and operator
+An aircraft that has not been heard for this long leaves the table and the map. Never keeps them until the list is cleared (the table holds at most 2000).
+Search callsign, hex, reg, type
+Every word must be found in the address, callsign, registration, type or operator (any case).
+Filter *##adsbflt
+Filter##adsbflt
+Altitude from
+Altitude to
+Squawk##adsbsq
+Category##adsbcat
+Emitter category: A light to heavy and rotorcraft, B gliders, balloons, drones, C surface vehicles. One letter takes every category of it.
+Ground and airborne
+Ground only
+Airborne only
+Military address blocks only
+US AE0000-AFFFFF and UK 43C000-43CFFF. Other countries' military aircraft are not in a known block.
+Mode S only
+Aircraft heard only as radar replies: no position, so they are not on the map.
+Clear all##adsbflt
+%zu of %zu shown
+Show all##adsbflt
+Mode S
+First heard ever today (ADS-B, History)
+Listen on airband
+No airport with airband frequencies near this aircraft.
+Switches this receiver to Airband, tuned to the nearest airport. The channel is a best guess from the aircraft's height and position.
+roll
+TAS
+track rate
+QNH
+humidity
+autopilot modes
+integrity
+ACAS
+UAT In
+RA active
+IDENT
+ATC services
+length/width code
+trust
+much louder than aircraft at that range
+much weaker than aircraft at that range
+claimed position is beyond the radio horizon
+position jumps
+claimed speed does not match the positions
+registration callsign does not match the address
+same callsign on another address far away
+Checks what this aircraft claims against what the receiver can measure. A low score is a hint, not proof: a shaded antenna, ducting or a faulty transponder look similar.
+advisory
+threat to 
+requested
+acknowledged
+refused
+cancelled
+All heights
+By height (overlaid)
+Position hidden in Streamer mode
+Radar
+Range stats
+Atmosphere
+Overhead
+Replay
+Records board (personal best distances)##recb
+Set the receiver position (Tuner, Locate): records are distances from it.
+No records yet: they fill as the modes hear positions.
+Who
+When
+Reset all records##recb
+Forget every record?
+Reset##recbyes
+Cancel##recbno
+receiver position
+Set
+position set
+position set from the locator
+not a position: try 54.687, 25.280 or a locator such as KO24
+Optional, for distance and bearing. ADS-L positions are complete without it (FLARM needs it, or takes the position of the first ADS-L aircraft).
+Climb
+An aircraft that was flying and now stands still on the ground more than 3 km from any airfield in the airport table: a possible out-landing (a retrieve, or a crew that may need help). Each landing is listed once.
+Receive only. Positions are what the aircraft broadcast. Packets from a random privacy address are shown here but never shared to the public map.
+Out-landings
+Alt
+no aircraft heard yet
+payloads
+reserved key
+FLARM beside it
+farthest
+simulated aircraft around the receiver position, four made-up devices on every channel
+Every aircraft with a position as a point, for Google Earth (KML) or a GPS app (GPX)
+Positions KML...
+Positions GPX...
+Log-ons
+Signal units
+Save each transmission
+Every squelch opening of every channel becomes a short WAV named with the channel, the frequency and the UTC time. How many are kept, and for how many days, is set in the list below.
+Auto##airauto
+Open every carrier that keys up on the airband raster by itself: no list and no airport needed. 121.500 (guard) is always open and has priority. What it hears is remembered.
+Blacklist
+Carriers listed here are never opened by Auto. Block one from the seen carriers below, or type its frequency.
+Add##airblack
+not a channel: 118.000 - 136.990 on the 25 or 8.33 kHz raster, or 225.000 - 399.975 (military UHF) on the 25 kHz raster
+Remove##airblack
+Hop across the band##airhop
+When the radio cannot take the whole band (or your whole channel list) at once: it moves between captures by itself, stays where something is said, and comes back to busy ones more often. Channels marked P are visited at least every fourth move. A list that fits in one capture never hops.
+Hold##airhold
+Military UHF##airmil
+Scanning: moves to busy channels by itself — turn off Hop across the band to stay on one frequency
+Now at %.3f MHz, moved there: %s
+busy
+next
+Window %d of %d, next %.3f MHz
+Auto, on air: %s
+Auto, watching: %s
+Auto: waiting for a carrier to key up.
+Scanning the band in %d captures, now %d.
+Stop##lis
+Listen##lis
+30 s##rpl
+last 30 s of 
+Saved: play it in Recordings.
+Replay: the last 30 s of transmissions on this channel (the gaps left out), saved as a clip in Recordings.
+Only active##airact
+Add all##seenall
+Listen##seen
+Hear it now without adding it to the list.
+Add##seen
+Block##seen
+Auto never opens this carrier by itself. Undo it in Blacklist.
+Recordings
+Loaded %s, the nearest airport (%.0f km): %zu channels.
+Listening to %s %s, %.3f MHz (best guess from the aircraft's height and position).
+Listening to %s: all its channels.
+Airports##airportsec
+Near me##aptnear
+Load channels##aptload
+Add to list##aptadd
+Save as memory set##aptmem
+Downloading ...##aptweb
+Refresh from the web##aptweb
+Import CSV ...##aptimp
+Back to built-in##aptback
+Filter (on)
+Show only some stations: Class A, Class B, base stations, aids to navigation, groups of ship types, and countries
+Station class
+Ship type (ships without a type heard yet are "Not received")
+Country (flag state of the MMSI); none ticked shows all
+no station heard yet
+Moving only (0.5 kn or more)
+Show everything
+Alerts go to Automations as ais.cpa and ais.geofence (notification, sound, webhook, recording ...). Both are off until you turn them on.
+Close-approach alerts (CPA)
+Set the receiver position first (Settings): the closest approach is measured to it.
+closer than (nm)
+within (minutes)
+Geofences
+One per line:  name;lat,lon,radius_nm   or   name;poly;lat,lon lat,lon lat,lon ...
+Alerts use the station filter (the Filter button above the table): only the stations it shows raise them.
+Spoof, clone and dark-ship checks
+Flags positions no ship could reach, one MMSI in two places, aids that moved, wrong station class, impossible speeds, renamed ships, and ships that went silent inside the sea this receiver covers. Automatic; alerts go to Automations as ais.anomaly.
+dark ship: silent for (minutes)
+jump: speed limit (kn)
+same ship again after (minutes)
+my own ship is moving
+speed (kn)
+course (deg)
+Anomalies
+ships tracked
+bearing sectors known
+farthest range
+Set the receiver position (Settings) to turn on the dark-ship check.
+Learning what this receiver hears in each direction (the dark-ship check starts by itself).
+UTC
+Ship
+Recent alerts
+UN/LOCODE: two letters for the country and three for the place, as many crews type it.
+other spellings, comma separated
+Port is here (receiver position)##aposr
+The port's position gives the distance and an ETA from each vessel's speed. Without it only the declared ETA is shown.
+Type a port to see the vessels that give it as their destination.
+%zu vessels heading for %s
+ETA (declared)
+ETA (speed)
+Draught
+Destination as sent
+Channels in the capture: %s%s%s%s
+AIS 1 + 2 (162.000)
+all four (159.400)
+One capture of %.1f Msps or more holds AIS 1, AIS 2 and the long-range channels 75 and 76 (message 27)
+Hop: AIS 1 + 2 for 1 min, 75 + 76 for 3 min 20 s
+For a radio that cannot hold all four channels: message 27 comes every 3 minutes, so a dwell a little longer than that hears every class A ship in range once
+Satellite mode (Doppler +-4.5 kHz, collisions)
+For IQ received by a satellite in low earth orbit: wider channel filters, Doppler tracking, and decoding of bursts that land on top of each other (more CPU)
+Vessels ever heard: %zu   today: %u, of them new: %u   farthest today: %.0f km
+Farthest ever: class A %.0f km (%s), class B %.0f km (%s), others %.0f km (%s)
+Set the receiver position for distances (Tuner, Locate).
+Days CSV...##aisseen
+No days yet: the log fills while the receiver runs.
+unique vessels per day (30 days)
+vessels per hour today (local, 0-23)
+Find MMSI, name or type
+%zu vessels
+First heard
+Days
+unknown country
+start the receiver
+no stations heard yet
+click a station
+MMSI type
+fix device
+fix accuracy
+high, 10 m or better
+low, over 10 m
+in use
+not in use
+on the map
+Content
+nothing interpreted yet
+click a row
+Name or MMSI boxes on the map. Zoomed in: from zoom 10 on. Off: only the selected vessel and the one under the pointer. All: every vessel. Click to change.
+Every vessel with a position as a point and every track as a line, for Google Earth (KML) or a GPS app (GPX)
+Tracks KML...
+Tracks GPX...
+Flag
+Send to chart app (UDP)
+Sends every AIS sentence as NMEA 0183 (!AIVDM) over UDP, for chart programs. Most use 127.0.0.1 and the port they listen on (for example 10110 or 2947).
+NMEA
+Arrivals
+start the receiver to see vessels
+%u stations
+signal, no good message
+%llu good, %llu failed the CRC
+%llu detected
+%.1f dB in 48 kHz, carrier error %+.0f Hz
+Doppler %+.0f Hz (%+.1f Hz/s); %llu recovered, %llu after cancelling
+%u ships sent message 27
+%u in the table
+ALE channels##alechans
+The scan visits the enabled channels from the top down. Frequencies are the upper sideband dial, in kHz.
+kHz
+Label
+Order
+Add##alech
+Not an ALE channel: 1500 to 30000 kHz.
+Reset to defaults##alech
+ALE channel
+Channels...##alechans
+Add, remove, reorder and enable the channels the scan visits. Reset to defaults restores the built-in list.
+Every call and sounding heard is a measurement of the path from that station on that frequency at that time of day. The best channel to reach each station now is worked out from those, from what was heard in the last half hour, and from the HF propagation monitor.
+Nothing measured yet: leave ALE running on a few channels (soundings come every half hour or so).
+Best now (MHz)
+All channels of
+Bars: mean level at each UTC hour (-5 to 25 dB); the outlined hour is now.
+Save TCX##anttcx
+no sensor data yet
+What Argos sends
+other (not A2)
+Platform ID
+as a 20 bit ID
+User data
+Length field
+(as received; its coding is not public)
+Sync bits
+(as received; the pattern is not public)
+A carrier, then a modulation that is not A2 Manchester (A3 QPSK, ZE, Argos-4?): not decoded, its specification is not public
+from the dial
+unmodulated
+Burst
+no burst heard yet; a PTT sends about once a minute, and only nearby ones are heard on the ground
+Offset
+no points yet
+no A2 platform decoded yet
+Last data
+Burst frequencies of
+a PTT on the ground drifts slowly; one on a moving vehicle or aircraft shows its Doppler
+The receiver is on the uplink. Tune to 465.9875 MHz (or pick Downlink above) during a MetOp pass; the pass planner (Tools > Satellite passes) lists MetOp-B / -C with the Argos downlink.
+followed
+line over noise
+Bits
+HDLC flags
+Coding
+not settled yet
+with a good FCS
+Doppler, last 10 minutes (green measured; no MetOp above the horizon, or no TLEs / receiver position for a prediction)
+Doppler, last 10 minutes: green measured, orange predicted for 
+The two curves differ by the radio's own frequency error. When the pass planner tracks the pass it retunes for the Doppler, and the measured curve is what is left.
+good
+Uplink 401.65 MHz
+Downlink 465.9875 MHz
+Automatic: the downlink above 430 MHz, the uplink below (and for a file)
+Downlink
+tune to 401.650 MHz (PTT uplink) or 465.9875 MHz (satellite downlink) and start the receiver
+decoded lately
+Link
+downlink (satellite)
+uplink (PTTs)
+start the receiver to see platforms
+a burst of another modulation
+drift
+step per burst
++-90 degrees instead of +-1.1 rad phase modulation
+pass Doppler
+Three made-up platforms in turn (24, 56 and 248 data bits) at their own frequencies. The 24 synchronisation bits are a stand-in: the real pattern is not public.
+A continuous 400 bit/s Manchester signal with made-up HDLC frames, following the Doppler curve of a pass.
+Tune an inland VHF channel (156.3 - 162.0 MHz). The ATIS follows each transmission.
+ATIS (ETSI EN 300 698-1 annex B) is sent by the radio of a ship on the European inland waterways when the operator lets go of the push-to-talk key: 1200 baud, 1300 / 2100 Hz tones in the DSC code. It is not AIS. The number is 9 + the country digits + the call sign (or 9 + the MMSI on radios programmed that way). The voice plays as narrow FM; the check symbol and the second copy of every symbol repair most errors.
+Play the channel as narrow FM; decoding is the same either way
+ATIS number
+Call sign
+ok, repaired
+no messages yet
+Name for the selected number
+Save name##atis
+Kept in your ship name table (shared with the DSC and AIS screens), under the nine digits after the 9
+Call sign to ATIS number (ETSI EN 300 698-1 annex C): 9, the country digits (MID), the second letter of the call sign as 01 to 26, the four digits.
+Call sign##atiscs
+MID (country digits)##atismid
+two letters and four digits, for example PC8075
+ATIS number to call sign
+ATIS number##atisnum
+ten digits
+as an MMSI:
+messages
+check failed
+other DSC calls
+carrier offset
+over the floor
+Tones
+Emergency alerts
+area
+issued by
+Double-click (or press F) for full screen, Esc to leave
+Enhance video
+Light: less noise, cheap. Full: also repairs combing, cleans colour edges, sharpens. Works live and on recordings.
+Picture size: square pixels at 720 or 1080 lines, in the shape the picture has (4:3 or 16:9).
+Extra sharpening that fades out as the noise rises and stops above a limit, so noise is not sharpened (Full). 0 = off.
+Adaptive deinterlace##vdeint
+Still parts keep the full picture; moving parts get their missing lines interpolated, so no combing.
+Motion denoise##vmc
+Less noise on weak signals: earlier pictures are blended in along the motion, so moving edges stay sharp. Off for strong signals.
+captions
+Teletext
+pages
+3-D comb (still pictures)
+Takes colour from the frame before where the picture is still, so it is cut cleanly. Moving parts keep the normal comb. Off by default.
+Sound noise gate
+Mutes the FM sound between words, where only noise is left. Off keeps all sound. At weak signals it can also mute speech.
+Weak FM sound
+Demodulates the FM sound with a phase-locked loop instead of the discriminator, which can keep the sound at weaker signals. Off keeps the classic demodulator.
+Click a broadcast to select it.
+Stream %d
+Broadcast Code (up to 16 characters)
+Access
+Codec
+Streams
+public
+no broadcast yet
+Broadcasts
+No TV signal on this frequency: still listening...
+No TV signal found here. Tune to a TV channel (or pick the standard by hand in the mode list).
+Unsure what this is (%s): looking again...
+Unsure: %s. Pick the standard by hand in the mode list.
+Found %s. The %s receiver is locking...
+Listening for a digital voice signal...
+Unsure: 
+. Still listening...
+Found %s (%.0f %% sure): %s
+Listening to the channel...
+TV (auto)
+Digital voice (auto)
+Try again
+heading
+%d vehicles
+Sweep peak
+time (s)
+peak (dB)
+nothing yet
+Could not reach the map server
+Sign in with GitHub first.
+The map server did not save it
+Saved.
+GitHub sign-in goes through the OnAir plugin marketplace, which is not set up in this build yet.
+Sign-in cancelled.
+The code expired. Press Sign in with GitHub again.
+Signed in as
+The sign-in was refused on GitHub.
+Signed in with GitHub as
+Sign out##badges
+Signs OnAir out of GitHub for the map badges and the plugin marketplace (one sign-in serves both).
+Asking GitHub for a code...
+Open GitHub, sign in there and enter this code:
+Open GitHub##badges
+Copy code##badges
+Cancel##badgesignin
+Sign in with GitHub to earn badges for what you share to the live map, and to show them on a public profile if you want. OnAir shows a code that you enter on github.com; OnAir never sees your password and keeps no GitHub token. The same sign-in is used by the plugin marketplace.
+Sign in with GitHub##badges
+Badge earned
+View##badgetoast
+Badges...##mapbadges
+Sign in with GitHub and earn badges for what you share to the live map; your profile and the leaderboard are on map.on-air.dev.
+Badges
+Earn badges
+Your map posts carry your OnAir sign-in, and the map counts what you share for stats and badges. Off: posts are anonymous as before.
+Public profile and leaderboard
+Shows your badges and stats at map.on-air.dev/u/<your GitHub login>, lists you on the leaderboard and puts your top badge next to your map name. Off: only you can see them.
+Use my area for range badges
+Sends the 6-character locator square of your receiver position (about 5 x 2.5 km) with each post, so the map can measure how far you hear. The map uses it for that post and does not store it. Off: no range badges.
+Set your receiver position first (ADS-B map > receiver location).
+Link my map name to this account
+Then only stations signed in with your GitHub account can use the name, and your badge can show next to it.
+Linked map name:
+Sharing to the map is off.
+Turn it on in the Server menu.
+Refresh##badges
+Open my profile
+Leaderboard##badges
+Badges:
+Hours:
+Days:
+Streak:
+Objects
+aircraft
+ships
+countries
+range
+Badge
+Progress
+earned
+Previous channel of the plan
+Automatic (from your location)
+type a channel
+Show reallocated channels
+Channel %s of %s: %.3f MHz, %g MHz wide.%s
+ Reallocated or analog-only today.
+Channels of %s. The frequency in the box is not on one of them. Change the region in the list.
+Next channel of the plan
+TV channel. A channel number belongs to a standard and a country: channel 2 is 57 MHz in the US, 47-54 MHz is E2 in Europe. 
+BGAN is the Inmarsat data service. This lists its forward carriers (the satellite to terminal side) and reads the system information each one broadcasts: which satellite, which spot beam, which network, how busy the return channels are. It does not decode voice or data, does not show who is connected, and has only been tested on signals made by the test generator, never on a real BGAN recording.
+Stop##bganscan
+Scan 1525 - 1559 MHz##bgan
+Automatic: steps the radio across the band, a few seconds at each step, and lists every BGAN carrier it can identify.
+Clear##bgan
+Save carriers CSV...
+The carriers found as a table
+Save signalling...
+The network, satellites, spot beams and log as plain text
+scanning step %d of %d
+No carriers yet. Press Scan to walk the band.
+Bearer
+Spot
+Beam
+GMR-2 class (IsatPhone type)
+not identified
+global
+regional
+narrow
+Frame structure only: this bearer type's tables are not published, or it is below the code's limit
+What the network broadcasts
+Primary bearers announced
+System information
+BGAN bearers
+GMR-2 class carriers
+FEC blocks good / bad
+Group of carriers
+BGAN
+Receive only: item trackers are recognised from their public advertisements. OnAir never connects to one, sends to one or reads its owner's data. 
+A tracker that stays near a fixed receiver, such as a neighbour's tag, is reported too, and the levels are the radio's own, not calibrated distances. 
+no receiver
+no source
+Pick a source
+Add a Radio source block first
+The radio source this block uses
+Block settings
+Take out of the tabs
+Tab with ...
+Put this block into tabs with another one (or drag it by its title onto the other block's title)
+Remove block
+No channel
+kHz offset
+From the source's tuned frequency; the channel must be inside its capture
+kHz wide
+squelch dB
+volume
+pan
+Start the source: the channel shares its capture.
+Hear this source
+Only one receiver plays its sound at a time
+Demodulator blocks mixed in
+local
+Local time
+No receiver for this block: OnAir runs four at most. Remove another Radio source block, or close a receiver.
+Resume
+Paused: the source's decoder stops (it runs the General receiver at the same frequency), the other blocks keep working
+Paused.
+Another decoder block uses this source: a receiver runs one mode. Add another Radio source block for a second mode at the same time.
+This block has no source (it was removed). Pick one above, or add a Radio source block.
+The source has no receiver yet.
+This tool window is on the canvas already
+Four receivers at most
+Add block
+New from a template
+The saved workspaces (they keep their blocks, places, links and settings); New from a template
+Save as...
+Save a copy
+Rename
+Could not write 
+Not a workspace file: 
+Imported 
+Delete the workspace "%s"?
+Delete it
+Snap
+A moved or resized block settles on the grid and against the edges of the others
+grid
+Links
+Lines from each radio source to the blocks that use it
+Let go to put them into tabs
+Workspace
+A blank canvas: add blocks (radio sources, spectrum, demodulators, audio, decoders, map, satellite tracker, rotator, transmitter ...) and arrange them as you like
+A blank workspace. Add block (or a right click here) puts a block on the canvas: start with a Radio source, then a Spectrum and waterfall, a Decoder, a Demodulator and an Audio output that use it. 
+CATS: 9600 bd 2-FSK, the frequency is set in the tuning bar
+no packet yet
+no position yet
+needs two packets with a position
+Upload to FELiNET (aprs.fi)
+Sends the CATS packets you receive to felinet.cats.radio, which feeds aprs.fi. This uploads what you receive to a public service. Uses your callsign from Settings > Station.
+This build has no TLS, so the upload is not available.
+Set your callsign in Settings > Station first.
+FELiNET
+connected
+not connected
+Base stations heard in this 1.25 MHz channel by their pilot, with the system identity and time from their Sync Channel.
+Start the receiver with this mode selected.
+Band class %d
+Carrier offset
+Paging channel
+System time
+Extended paging channel: ch %d
+Local time %s (offset %+.1f h%s), %d leap seconds
+, daylight saving
+base stations
+scans
+LTE-M: SIB1-BR sent (schedulingInfoSIB1-BR %d: %d repetitions, %d bit transport block)%s
+, system information unchanged
+Max power %s, CSG %s, IMS emergency %s
+TDD: uplink-downlink config %d, special subframe config %d
+Access barring: emergency calls %s
+barred
+Access barring, signalling: %s
+Access barring, data: %s
+UTRA FDD carriers: %d, T-Reselection %d s
+UTRA TDD carriers: %d
+GERAN reselection: %d s
+GERAN %s ARFCN %s (prio %s, Qrxlevmin %d dBm)
+MBMS areas: %d
+Area %d: MCCH every %d frames at offset %d, changes every %d frames, MCS %d, non-MBSFN %d symbols
+SIB14 EAB, all PLMNs: category %s, barred %s
+SIB14 EAB %s: category %s, barred %s
+SIB14 EAB %s: not set
+SIB14 EAB signal threshold index %d
+Black-listed PCIs: %s
+No public warning received. Cells broadcast these only while an alert or a test is active.
+unlisted identifier
+Plan
+Auto: 
+Auto: follow the location setting
+The channel plan of the service for your region. Automatic takes it from the country or position set in the setup; the channel numbers and frequencies differ between regions.
+Tune the radio yourself
+Tunes the radio to the middle of the band (or the bottom 8 MHz of a wide one). The VHF bands use 25 kHz channels; the UHF bands use 100 kHz cells. Move the radio with the frequency box to look at another part of a wide band.
+Automatic: the strongest open channel
+Pick a channel. With a wide radio every channel of the span is followed at once and this chooses the one you hear.
+Automatic decides from the signal on each transmission: a constant envelope is FM, a carrier with a changing envelope is AM, no carrier is single sideband (USB or LSB from the side the energy is on). Pick one to force it.
+0 opens at the weakest signal, higher wants a cleaner one. FM channels open on the drop of the noise, AM and single sideband channels on the carrier finder's threshold.
+De-emphasis##chvde
+FM radios send pre-emphasised audio (6 dB per octave, 750 us); this takes it out. Off gives flat audio.
+Scan##chvscan
+Steps the radio through the chosen frequencies and stays on one while it is on the air.
+Plays the first of the chosen channels that opens, stays on it until it has been quiet for the hang time, then goes on.
+Channels...##chvsl
+All
+None
+Record##chvrec
+One WAV file per transmission, for every channel of the span: time, channel and frequency in the name.
+MDC-1200 is the 1200 bit/s data burst of Motorola radios that sends the unit ID when the key is pressed or released. Any FM carrier in the span is followed; the ID appears in the list below. FleetSync (Kenwood) has its own mode.
+FleetSync is the 1200 bit/s data burst of Kenwood radios that sends the fleet and unit number at the start of a transmission (FleetSync and FleetSync II). Any FM carrier in the span is followed; each burst appears in the list below. Only the fleet and unit number are decoded: the message type, status text and position bits of the burst are shown as raw words because their layout is not published.
+Finds wireless microphone transmitters: wide FM carriers (about 40 to 200 kHz) in the UHF bands of your region, and narrow FM ones (25 kHz channels) in the VHF bands 169 - 171, 173.8 - 175.0 and 174 - 216 MHz. Pick a band to tune the radio to it. Click a candidate to listen. Many systems compress the audio (companding), which sounds harsh and breathing without the matching expander; digital systems show as wide carriers that are not FM.
+Automatic: the strongest open channel plays. Click a channel in the list to listen to it.
+Listen on
+On the air at minutes
+past the hour (5 minute slots, UTC)
+Only channels that are active or heard##chvoa
+carriers followed
+start the receiver: a wide radio follows every channel at once
+Tone
+Total
+off the plan
+not on the air now
+OPEN
+no call yet
+no MDC-1200 burst heard yet
+Unit ID
+Argument
+Meaning
+no FleetSync burst heard yet
+Fleet
+Raw words
+start the receiver with a wide radio (10 Msps or more)
+no candidate yet: tune the radio to the middle of a microphone band and switch the microphone on
+analog FM
+not FM (digital?)
+MDC-1200 IDs
+FleetSync IDs
+plan
+plays
+nothing
+recorded
+radio centre
+CIS-36-50 and CIS-50-50 (BEE, T-600): 2-FSK, 36 / 50 Bd idle and 50 / 100 Bd traffic, found automatically. The start word, the session key 
+CIS-14 (AMOR): 2-FSK at 96 Bd. The 14-bit frame is found from its period and its fields are shown raw (state bits, two 5-bit words, 
+CIS-12 (MS5, AT-3004D, FIRE): 12 carriers 700 - 2900 Hz at 120 Bd with a 3300 Hz pilot. Physical layer only: the pilot, the PSK order 
+CIS-36 (MFSK-36): identification only, from the tone count, the 40 Hz spacing and the 10 / 20 / 40 Bd tone rate.
+CIS OFDM HDR modem (CIS-45, CIS-60, CIS-93): identification only, from the OFDM symbol, the carriers and the PSK order.
+CIS-128: identification only: about 128 OFDM carriers at about 21 Bd in 3 kHz (the 6 kHz form is not covered).
+CIS-3000: identification only: a single 8-PSK carrier at 3000 Bd.
+Tune the dial frequency, upper sideband. Checked on simulated signals only.
+read
+failed a check
+Events
+Speed (Bd, 0 = automatic)
+Shift (Hz, 0 = automatic)
+The Dropbox link with the ready-built codec files is posted in the Discord: download the files for your system, put them in the codecs folder and press Look again.
+Look again##wizcodecs
+Copy build command##wizcodecs
+Libraries OnAir can use when you add them. Put the file in the codecs folder; it survives updates. Get each one only from its official page below: a DLL from an unofficial site can be malware.
+File names
+Put it in
+Official source
+Found
+Hover a line for the file names, the folder and the official source.
+Look again##optlibs
+Full list and where to get them
+Start the receiver.
+Listening for 16 equally spaced carriers. CP16 is read by eye on a waterfall: the picture appears here once the carriers and their rows are found (about 10 seconds of signal).
+Dot size
+Characters read
+None yet.
+Read by matching the dots against the font. The picture above is what was received; trust it over the characters when they differ.
+Lowest carrier
+spacing
+Row
+a character
+Lower sideband
+Upper sideband
+contrast
+Fixed parameters (instead of measuring them)
+Lowest carrier (Hz)
+Spacing (Hz)
+Seconds a character
+Read characters
+Font: CP16 stations send 16 x 16 dot characters, usually from an HZK16 font. The characters are read best with the sender's font: choose an HZK16 file or a .ttf / .otf here. Empty: the bundled Noto Sans CJK SC, drawn at 16 dots.
+Font file
+Browse…##cp16font
+Use this font##cp16
+Font loaded.
+About this mode
+Identification and measurements only: the Crossfire radio protocol is not published, so no packet is decoded and nothing is shown of what the link carries. A link is named only when its hop pattern matches the 150 Hz mode. Use a capture of at least 6 Msps so enough hop channels are heard.
+Packet rate
+Hop channels heard
+Spread
+no Crossfire link heard yet
+What was measured
+Signal level of the newest report (dB)
+links
+bursts
+Follow satellites from the table (passes and Doppler)##csm_pass
+Look for carriers the table does not explain##csm_blind
+Minimum SNR (dB)##csm_snr
+Carriers followed at once##csm_nch
+Lowest elevation (deg)##csm_el
+Search window around the predicted carrier (Hz)##csm_sw
+Modulation of unknown carriers##csm_mod
+Baud rate (0: automatic, any value)##csm_baud
+Channel width (Hz, 0: automatic, any value)##csm_cw
+Scan resolution (Hz, 0: automatic)##csm_sb
+Name##csm_nn
+NORAD number##csm_nd
+Frequency (MHz)##csm_nf
+Modulation##csm_nm
+Baud rate##csm_nb
+Add##csm_add
+Refresh orbits##csm_tle
+Export##csm_exp
+Clear##csm_clr
+Forward to SatNOGS DB##csm_sids
+Each new frame of a known satellite (NORAD number) is sent at once to db.satnogs.org under your callsign and the receiver position, as gr-satellites does. The satellite teams use these frames.
+your callsign
+%d sent, %d failed
+Needs your callsign and the receiver position (Tuner, Locate).
+Call and country
+Keying trend
+Speed, dit:dah ratio and character spacing of the focused signal, a point a second. Ideal keying: dashes 3 dots long (1:3) and gaps between characters 3 dots.
+waiting for a locked signal
+dash : dot
+gap, dots
+Channel load
+No messages in the last 30 minutes.
+Per minute
+Good
+Cumulative share
+Fewest channels for 90 percent of the traffic
+Replay: where every aircraft was a few minutes ago, from the positions received since this window started (up to one hour back, gaps of more than 2 minutes are not bridged).
+Flying circles or a holding pattern:
+turns
+How vivid the colours are, apart from the level range: 0 is grey, 100% the map as it is, 200% twice as saturated (double click: 100%)
+Macros:
+Sends the buffer as one transmission. Needs Arm; a missing licence or a frequency outside the amateur bands is a warning, not a lock.
+Log QSO
+Edit QSO
+Log a QSO
+Submode
+Power W
+Date (YYYYMMDD)
+On (HHMMSS)
+Off (HHMMSS)
+QTH
+QSL sent
+QSL rcvd
+Exch sent
+Exch rcvd
+DUPE in this contest
+Worked before on
+Log it
+Ctrl+Enter saves
+Built-in country table (about 200 entities)
+entities
+prefixes
+Search: call, grid, country, band:20m, mode:FT8, qsl:n ...
+Add QSO
+Undo
+Redo
+Import ADIF
+Writes the QSOs shown (all of them when the search is empty) as an ADIF file, e.g. to sign with TQSL for LoTW.
+Country file
+Mark QSL not received
+Mark QSL received
+Show on the map
+Show all QSOs with this call
+QSOs
+grids
+confirmed
+Longest distance
+QSOs in the last hour of operating
+Per band
+Per mode
+Per continent
+Per hour of the day
+worked
+W worked, C confirmed (QSL card or LoTW). Mark a QSL in the log with a right click on the QSO.
+Still needed
+total W / C
+Contest mode
+Every QSO logged gets the contest id and the exchange; the serial number counts up; dupes are marked in the decode list.
+My CQ zone
+My ITU zone
+My grid
+My exchange
+From my station
+Next serial
+Go on from the log
+Sent exchange
+Dupe sheet
+QSOs in
+Cabrillo export
+Operators
+Club
+Export Cabrillo...
+Grayline
+Long path
+CQ only
+sun at my station
+, in the grayline now
+Enter your grid locator for the paths, distances and bearings.
+New only
+This band
+call or country
+Stations heard in the last hour (from your own decodes). Double click: call the station.
+Your callsign and your grid locator go into every message and every log entry.
+From my position: 
+4 or 6 characters, e.g. KO24 or KO24pq. The Map view of OnAir shows the locator of any place.
+That does not look like a callsign.
+A grid is 2 letters, 2 digits and optionally 2 letters (KO24 / KO24pq).
+Callsign of
+OnAir transmits only after you press Arm. It warns you when no licence is set or the signal lies outside an amateur band or your country's plan, and then leaves the decision to you: you are responsible for being allowed to transmit. Your own licence class and band plan are yours to follow.
+You are also responsible for your hardware: overdriving the output or a long duty cycle can damage the radio. While you transmit, and for 10 minutes after, nothing is uploaded to the OnAir map server.
+Licence class
+choose or type
+Use the region of my grid
+The band bar warns when the dial is outside your region's band.
+I hold an amateur licence for this callsign and will follow its rules
+Without it OnAir warns you when you transmit: you are responsible for being allowed to.
+Written into the log (TX_PWR) and shown to you; OnAir does not set the rig's power.
+Callsign lookup (optional)
+PTT: a Hamlib rig keys the transmitter over CAT; none means VOX (the rig keys on the audio). Audio out is the sound card that feeds the rig. Receive audio comes from the radio source chosen in the toolbar (an SDR, or the rig's sound card as an audio source).
+Start with a low level and raise it until the rig shows a little power and no ALC.
+licence class
+power
+antenna
+Next: pick a band in the band bar, wait for the decodes, then double click a CQ (or press F7 to answer the best one). Arm TX before the first transmission. F1 opens the guide.
+Arm TX has no shortcut on purpose: it is always a click.
+Keyboard shortcuts
+The dial frequency (MHz). The band bar below goes to the frequency you last used on that band in this mode.
+Receive level. Right click to calibrate it to S units (enter what a known signal reads in dBm).
+dBm = dBFS +
+0 = not calibrated. S9 is -73 dBm below 30 MHz and -93 dBm above.
+Usual
+Back to the usual frequency of this mode on this band (forgets the remembered one).
+More modes
+Every other amateur mode OnAir decodes (JS8Call, SSTV, digital voice, packet, SSB / AM / FM): opens its own screen. Your log, callbook and spots stay in the Ham view.
+Spot sources (off by default)
+Privacy: a DX cluster and the Reverse Beacon Network are telnet servers that ask for your callsign; OnAir sends only that. POTA and SOTA spots are read from their public pages; nothing about you is sent. PSK Reporter is asked which stations heard your callsign (the callsign is in the request). Nothing runs while it is off.
+DX cluster
+cluster host
+RBN (CW, RTTY)
+RBN digital (FT8, FT4)
+PSK Reporter: who hears me
+Enter your callsign first: the cluster, RBN and PSK Reporter need it.
+Alert on needed stations
+new DXCC
+on a new band
+in a new mode
+new zone
+new state
+new grid
+new prefix
+watch list: calls or patterns, e.g. 3Y0J VP8* */MM
+Last alert:
+This band only
+Needed only
+works split
+transmit on
+Forget the split
+Needed
+Ref
+Spotter
+Parks on the Air, Summits on the Air, WWFF and IOTA. While an activation runs, every logged QSO carries your reference (MY_SIG, MY_POTA_REF ...). A station picked from a POTA or SOTA spot gets its reference in the log too.
+My reference
+does not look like a reference of this program
+Restart the activation now
+Start the activation
+activated
+QSOs still needed today
+Export the POTA file for 
+Upload the file at pota.app yourself; OnAir does not send it.
+Export the SOTA CSV
+Hunting
+Stations picked from POTA / SOTA spots; their reference goes into the log with the QSO.
+Clear the list
+Optional. With an account at QRZ.com (XML subscription) or HamQTH, OnAir looks up the name, QTH and grid of the station you work. Your user name and password stay in OnAir's settings on this computer and are sent only to that service, over HTTPS, in the request body. Off: only the cache and your own log are used.
+Online lookup
+User
+Calls in the cache:
+county
+uses LoTW
+uses eQSL
+looking up...
+lookup
+Country (ISO code)
+no built-in band plan for it: the region is used
+Use my position: 
+Antennas
+e.g. dipole 40 m, 3 el Yagi
+Band hopping
+While no QSO runs, the band follows the schedule (UTC). "auto" picks the band with the most decodes in the last hour and visits every band now and then.
+now:
+Logbook tools: Cabrillo, QSL confirmations, backups, LoTW
+Import Cabrillo
+QSL confirmations from a downloaded ADIF file:
+Back up the log now
+backups (one a day, the last 30 kept) in
+OnAir does not hold your LoTW certificate. With TQSL installed, OnAir writes the QSOs not yet sent to a file and asks TQSL to sign and upload it; TQSL uses your own certificate and station location.
+TQSL program
+Station location
+Sign and upload with TQSL
+TQSL is running...
+Logbook uploads (off by default)
+Privacy: when a service is switched on, each logged QSO is sent to it over HTTPS: the other station's callsign and grid, mode, band and frequency, the reports, the UTC time, and your own callsign and grid. Nothing else, and nothing at all while a service is off. Your keys and passwords stay on this computer and go only to that service. LoTW is not supported (it needs TQSL certificates): export the ADIF log and sign it with TQSL.
+Upload automatically after logging
+QRZ API key
+Club Log email
+Club Log app password
+Club Log API key
+eQSL user
+eQSL password
+Upload now
+Waiting
+Slots: blue heard, red sent, orange not sent; outlined: your next transmissions; E / O even / odd
+Sub-mode
+not an amateur band: you are responsible for being allowed to transmit here
+Setup
+Station setup: callsign, grid, licence, band plan, power, antenna, rig and audio (F2)
+Enter your callsign and a 4 or 6 character grid locator.
+No licence set: you are responsible for being allowed to transmit.
+PTT rig
+Audio out
+Audio level into the rig. Set it so the rig shows no ALC action and the power stays low.
+Split (fake it)
+Slot modes with a CAT rig: for each transmission the rig's dial moves in 500 Hz steps so your audio stays between 1500 and 2000 Hz (cleaner, no harmonics in the passband), and comes back after. The RF frequency is the same.
+Stops at once: the burst is cut, PTT released, the QSO and the beacon stopped, TX disarmed (Esc)
+Nothing is sent unless this is armed. Without a licence, outside the amateur bands or outside your country's plan OnAir warns you and still sends: you are responsible. Disarmed again when you halt or the watchdog fires.
+Hold TX frequency: calling a station does not move your TX frequency to theirs.
+Auto-seq
+Answers the replies to your CQ or call by itself: report, R-report, RR73, 73.
+TX slot
+Even
+Odd
+1 slot in
+Duty cycle: one 2 minute slot in N. 1 sends in every slot: a long duty cycle can damage the radio.
+Stop beacon
+Start beacon
+Call CQ in your TX slots (F6)
+Answer best CQ
+Calls the most wanted CQ of the last slot: a new DXCC first, then new on the band, a new grid, not worked before, the strongest (F7)
+Clear DX
+Ends the QSO without sending anything more (F4)
+What your CQ says: CQ DX asks for distant stations only, CQ POTA for park hunters ...
+Field Day: your class and ARRL / RAC section, e.g. 2B EMA
+RTTY Roundup: 579 and your state / province, or a serial number from DX, e.g. 579 MA or 579 0001
+Rig and audio
+Automation: band hopping
+Receive audio before the AGC. Keep it out of the red: about -30 to -10 dBFS is good.
+The audio level sent to the rig while transmitting (the Level slider). The rig's own ALC and power meters are what count.
+Logged
+Answer this CQ
+Call this station
+Set my TX frequency here
+QSOs with this call in the log
+Worked before:
+Split: they listen on
+Set the rig's split
+Split off
+Pick a station in the list, or call CQ
+Not armed: nothing will be sent
+free text or a macro
+Send next
+Cancel the chosen message
+Delete this macro
+Keep as a macro
+Contest
+Last logged:
+Open the log
+no text yet
+Change dB
+Sudden change
+out of span
+level, one value per minute (right = now)
+the history starts after the first minute
+sudden changes
+A step of more than the threshold within ten minutes on a station that is clearly present is marked. Sunrise and sunset along the path also change a signal (slowly); check a mark against the GOES X-ray flux before calling it a flare.
+noise power
+sidereal time
+absorption
+quiet-day curve
+interference rejected
+Absorption, one value per minute (right = now)
+Noise power, one value per minute
+Needs a receiver whose gain does not change (turn off automatic gain), an antenna that looks straight up, and a clean frequency near 30 MHz. A gain change looks like absorption.
+observed
+best S/N
+detected
+not detected: needs 7
+period, DM
+Folded profile (one pulse period)
+S/N against dispersion measure
+S/N against period
+What antenna this needs
+A pulsar is thousands of times weaker than the noise in a single sample. It shows only after minutes to hours of folding, and only if the antenna collects enough: roughly one square metre of effective area with a low-noise amplifier at the feed (a dish of 1.5 to 2 m, or an array of several long Yagis) for the brightest northern pulsar B0329+54 at 408 MHz. A whip, a discone or a wideband dipole (0.1 m2) will not show any pulsar. The numbers come from the radiometer equation below and from simulated data; this mode has not been tested on a real pulsar.
+flux (Jy)
+system temperature (K)
+hours
+effective area for S/N 5
+bottom
+top
+per column, newest on the right
+Published Hz
+Found Hz
+dB over baseline
+Five minute average spectrum, dB over the baseline
+events
+Notify on openings
+A system notification when the beacon is heard in two checks in a row (opening) and when it is gone for two checks (end).
+Events per UTC hour of the day
+Copy events (CSV)
+Copy trend (CSV)
+Save CSV files
+could not write to the data folder
+Event list
+Set the receiver position (Tuner, Locate): the Moon is found from it.
+Moon azimuth
+Moon elevation
+Next moonrise (local)
+Next moonset (local)
+Echo Doppler at tuned frequency
+Save one PNG per UTC day
+averaged message
+automatic settings
+off (manual)
+Automatic settings: the receiver finds the variant, the tone, the element length or the search range itself. Changing a manual value turns Auto off for this mode.
+ADVANCED
+Tone (Hz)
+Element length (s)
+Dash below the dot frequency
+Step threshold
+Longitude (deg E)
+Event threshold
+Periods are from memory and drift with the Earth's motion; the search covers 0.02 % around the period. Check the ATNF pulsar catalogue before a long run.
+Search now##psr
+Detection threshold (0 = automatic)
+Schumann transients, Jove and CALLISTO bursts: dB over the background. Whistlers: path score. Moon echo and beacon openings: sigma over the noise. Lower finds weaker events and more false ones.
+Solar flare at 17 minutes
+Pulse S/N over the band
+The lower sideband is much worse: probably a station on the channel below. The decoder relies on the cleaner side.
+The upper sideband is much worse: probably a station on the channel above. The decoder relies on the cleaner side.
+Traffic map
+My ionosphere
+Set your position (ADS-B antenna position) first: the paths start there.
+Decodes needed in a distance bin before a band counts as heard there (for the estimate).
+Forget all
+Heard, per band and UTC hour (colour: best SNR)
+Reception map (paths coloured by SNR red to green, shaded: night, orange line: terminator, yellow dot: sub-solar point)
+MUF estimate per distance = the highest band with decodes there (an observation, not a model), and the model's MUF now
+Predicted vs observed (green: agree, orange: heard but not predicted, blue: predicted open but not heard, grey: no data)
+Automatic listens for FreeDV 700D, 700E and 1600 at the same time.
+%s may be a busted copy: %s
+Auto##ftx
+Listens with every sub-mode and period at once and shows what decodes; a wrong one fails its check. Uses more CPU than one setting.
+manual settings (Advanced)
+Auto: listening on every setting
+Found: %g s
+Found: %s, %g s
+Found: %s
+Advanced##ftxopt
+Changing one of these turns Auto off.
+The same position as in every other mode (ADS-B antenna position, Passes, Map). It is marked on the map below.
+computer clock corrected by %+.1f s
+no band on this hour
+: no dial frequency for this mode
+now 
+Band hopping##hfhop
+Hop bands every 2 minutes
+For one narrow radio: at the start of each 2-minute slot the dial moves to the next band switched on for this UTC hour. The radio follows when it is under OnAir's control.
+Coordinated (the same band as other stations)
+The 20-minute cycle 160, 80, 60, 40, 30, 20, 17, 15, 12, 10 m, one band per 2-minute slot from the hour, as WSJT-X's coordinated hopping. A band you switched off gives its slot to the next one. Your own frequencies are not part of that cycle: with this on they are used only in an hour where no standard band is ticked; switch it off to hop to them in turn.
+copy down
+Your own frequencies
+The dial frequency in MHz (upper sideband), for example 14.0910 for a DXpedition. Any frequency from 100 kHz to 1.3 GHz is accepted; one outside the amateur bands or away from the usual dial only gets a warning.
+label (optional)
+Hop to this frequency (when its mode is the one shown here and the hour is ticked in the table).
+RSID heard
+Finds the tones and bandwidth, or the variant, from the signal and tries them on the decoder. Follows the signal when it changes.
+Auto: starts with the receiver
+Found: %d tones, %d Hz
+Auto: listening...
+Advanced##kbd
+The audio frequency of the middle of the signal, 300 .. 3500 Hz from the dial. Click the signal in the spectrum or waterfall to set it: the dial stays where it is.
+Finds the speed, shift and polarity from the signal and follows it when it changes. Needs about 6 s of signal.
+Found: %g baud, %g Hz shift, %s
+reversed
+normal
+Auto: no RTTY found yet
+Auto: listening for RTTY...
+Advanced##rtty
+Reverse
+The mark tone is the upper one (normal: the lower one).
+Weather reports (SYNOP land stations, SHIP ships) found in the text, newest first
+Copy reports
+SITOR-A / AMTOR (ARQ) links are monitored too: both stations, repeats dropped. Tested on simulated signals.
+SITOR-A
+selective call
+Save...
+no SITOR-A link heard yet
+Never
+Remove after
+Take an aircraft off the map and the list this long after its last transmission. Never keeps every aircraft.
+Only aircraft with a position
+Nearby
+Automatic (needs a start-of-message pattern)
+2400 bit/s coded, short
+1200 bit/s coded, short
+600 bit/s coded, short
+300 bit/s coded, short
+150 bit/s coded, short
+75 bit/s coded, short
+3600 bit/s uncoded
+2400 bit/s uncoded
+1200 bit/s uncoded
+Baud (0 = automatic)
+Shift Hz (0 = automatic)
+Encrypted traffic stays as bytes; nothing is decrypted.
+Plain-text channels are shown; encrypted streams only by speed and bit count. Nothing is decrypted.
+Frame structure only: the bit mapping and codes of Link 11 are not public.
+channels on
+Doppler tone offset
+frequency error
+3G-ALE PDUs
+STANAG 5066 D_PDUs
+tone centre
+shift
+good / bad
+follow
+no payload heard yet
+Alt m
+Climb m/s
+Batt V
+Sats
+waiting for samples
+no payload decoded yet
+frequency
+payload ID
+packet
+position
+altitude
+climb
+satellites
+temperature
+battery
+from you
+copy sentence
+copy position
+Sentence
+Payload IDs
+Custom fields (v2 bytes 21 to 29)
+Defaults
+start the receiver to see balloons
+%zu heard, %d active
+span search
+Tones Hz
+Packets / syncs
+ (dial)
+Horus Binary
+RTTY
+Altitude against time
+Dial channel: spectrum and the tones followed
+Payloads
+CHANNELS
+How many balloons are followed at once (1: the dial channel only).
+clear list
+SNR of each balloon in 3 kHz. Horus Binary decodes down to about -6 dB, RTTY 100 Bd to about 0 dB.
+mirrored (LSB)
+Threads
+The integrations file could not be read:
+Aircraft (ADS-B)
+ACARS
+VDL Mode 2
+HFDL
+Pagers
+Ships (AIS)
+DSC
+Radiosondes
+GNSS
+LoRa and mesh
+Bluetooth
+Drone Remote ID
+Signals (SARSAT, beacons, ...)
+Text messages (Inmarsat-C, Aero, NAVTEX ...)
+Digital voice calls (who called whom, never audio)
+Sub-GHz sensors (readings)
+HF digital and CW decodes
+FM and DAB text (now playing)
+Finished pictures
+Plug-in events
+Finished sessions
+Satellite passes
+Time signals
+Receiver status
+Publish to an MQTT broker
+OnAir connects only to the broker you type here, and only while this is ticked. There is no default server.
+Broker address
+e.g. 192.168.1.20 or broker.example.org
+Port##mqtt
+TLS (encrypted)
+Client id
+empty: made up at random
+Example:
+Placeholders: {family} {type} {sub} {mode} {ident} {freq_mhz} {field:NAME}
+Retain messages (the broker keeps the last one per topic)
+Delivery
+Home Assistant discovery
+Announces five sensors (last aircraft, vessel, APRS station, pager message, radiosonde) and an online / offline state. The announcements are retained, as Home Assistant expects.
+Discovery prefix
+State topic base
+Accept commands over MQTT
+Subscribes to <base>/cmd/<name> and runs the receiver controls: start, stop, frequency (145.5MHz), samplerate, gain, autogain, mode, volume, mute, record (iq, audio, stop). The answer goes to <base>/cmdresult. Receive only: there is no transmit command. Anyone who can publish to your broker can retune this receiver, so give the broker a login.
+Send a test message
+Post every event to a webhook
+One JSON object per event, posted to the address you give. Sent only while this is ticked.
+Append every event to a JSON-lines file
+a path in a folder you can write to
+Rotate at (MB, 0 = never)
+Send a test message##web
+Save decoded messages to files
+Every message OnAir decodes, in every mode, is appended to a file in the folder below: one file per day per mode (for example onair-Inmarsat-C-2026-10-31.jsonl). Each record has the UTC time, mode, sender / id, frequency, signal quality and the message text with all decoded fields.
+a folder you can write to
+Use the default
+This is separate from the message database and from the UDP output (Settings > Server), which sends over the network and writes no file.
+Choose what goes out. Voice entries are call records (who, which talkgroup), never audio. Encrypted traffic is not decoded, so nothing of it goes out.
+At most this many events per second (0 = no limit)
+Saved messages
+Dropped (queue full):
+over the rate limit:
+The password and tokens are stored in the integrations folder of your data folder (readable by you only). They are never put into a log, a message or this window. Nothing is sent to the OnAir map by this window.
+Integrations
+Send what OnAir decodes to other programs: MQTT (Home Assistant, Node-RED ...), a webhook or a file. Everything is off until you tick it and type the address.
+Save messages
+MQTT
+Webhook and file
+NOW
+%d min left
+NEXT
+no programme information for this channel in the guide
+OnAir plays television that is streamed over the internet. It comes with no channels: add a playlist (M3U / M3U8) from your provider or another source you are allowed to use, or paste the address of one stream. You are responsible for what you open.
+Internet TV
+Opens: playlists (M3U / M3U8, an address or a file); HLS streams (.m3u8, live or on demand, several bitrates, AES-128); MPEG-TS over http or https; udp:// and rtp:// (also multicast).
+Not yet: RTSP, DASH, fragmented MP4 (CMAF) HLS. Never: DRM protected streams (Widevine, PlayReady, FairPlay); OnAir tells you and stops.
+OnAir comes with no channels. You are responsible for what you open; use sources you may watch.
+Free public channels: the community project iptv-org (github.com/iptv-org/iptv) keeps playlists of publicly available streams. This is a text pointer, nothing is fetched from it.
+If a stream says 403 or refuses to play, Advanced has User-Agent, Referer and headers. Details: docs/IPTV.md.
+A playlist address is added to your lists and its channels shown on the right. A single stream (HLS .m3u8, MPEG-TS over http, udp:// or rtp://, also multicast) starts playing.
+Matched to the channels by their tvg-id. The playlist often names its own guide; it is filled in for you.
+One per line, Name: value. For example Authorization or Cookie, if your provider gives you one.
+By default OnAir refuses an https server whose certificate does not verify (self-signed, expired, wrong name) and shows the reason. Tick this to open it anyway.
+Pick a channel in the list on the right, or add a playlist or a stream address above.
+Press the ? button for what is supported and where to find free public channels.
+No channels yet. Add a playlist on the left.
+Set the receiver position (Settings) to see the satellites above you.
+No Iridium elements in the TLE files: download them in View > Passes (the Iridium group), or paste them there.
+Iridium satellites above the horizon (grey: not heard, green: identified)
+Receiver frequency error from the satellites:
+The common offset between the measured and the predicted Doppler of the identified satellites: a free frequency calibration at 1.6 GHz.
+Listening: a satellite is identified after a few ring alerts spread over 20 seconds or more.
+none identified yet
+Header #
+Fit
+probably
+below horizon
+Every ring alert with a position as a point, for Google Earth (KML) or a GPS app (GPX)
+Pager
+Show the ACARS messages carried in short burst data here instead of the pager messages
+ACARS in short burst data (%llu packets)
+The ACARS screen (Iridium tabs) has the filters, the aircraft list and copy / save.
+Ring alerts
+SBD
+Sky
+Emergency warning: the broadcaster has set the alert start flag (TMCC)
+Each station whose beacon was valid since the receiver started: last heard, beacon frames and best SNR.
+callsign
+last heard
+beacons
+best SNR
+s ago
+Auto-save pictures
+Saves each picture as a PNG once every layer of its burst is received, into the data folder under kait, named by the time it was saved.
+Before you use voice keys
+Not now
+Passphrase
+Your keys are locked with a passphrase. Type it to unlock them. Until then nothing is decrypted.
+Your keys are locked: the key file could not be opened with this computer's keychain.
+Unlock
+Name##k
+Protocol##k
+Algorithm##k
+Hytera privacy is not an ETSI standard: the method follows the open-source DSD-FME. Enter your own key. It is checked against DSD-FME's algorithm only, not yet against a live Hytera call, and the DMR receiver does not apply it to live audio yet.
+Key (hex)
+Reveal##keyform
+Use this key for calls with (optional)
+Leave blank to match any. A call that carries a key id uses only the keys with that id.
+Key id##k
+Algorithm id (e.g. 0x84)##k
+Talkgroup##k
+Unit / radio id##k
+NAC (P25)##k
+Colour code (DMR)##k
+Enabled##keyform
+Save key
+Delete the key
+This cannot be undone.
+Delete ALL voice keys?
+Every key is removed from this computer. Export them first if you want a copy.
+Delete all keys
+This is an OnAir export locked with a passphrase. Type it to see what is inside.
+to import
+already there
+problems
+Keys are shown masked. Nothing is imported until you press Import.
+No keys found in that file. Columns: name,protocol,algorithm,key,keyid,algid,talkgroup,unit,nac,cc,enabled
+Import
+Set a passphrase first.
+Locked with a passphrase (.oavk)
+Plain text CSV (not protected)
+Passphrase (8 or more characters)
+Algorithm
+Key id
+Talkgroup / ID / NAC / CC
+Key
+Hide
+Reveal
+Voice keys
+protected by a passphrase
+protected by the 
+If you reset or wiped the keychain, the old key file cannot be opened any more. You can move it aside (it is kept as keys.oavk.discarded) and start a new store.
+Move the old key file aside
+OnAir decrypts a call only with a key you add here. A call that names a key id uses only keys with that id; a call that does not is tried against your enabled keys for its protocol, in this order. OnAir never searches for a key.
+Choose a passphrase
+This system has no keychain OnAir can use, so your keys are locked with a passphrase you type each time OnAir starts. If you forget it the keys cannot be recovered.

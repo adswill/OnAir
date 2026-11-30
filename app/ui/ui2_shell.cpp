@@ -628,6 +628,7 @@ static void toolMenuItem(App& a, const menugroups::ToolItem& it) {
         case T::Sweep: ImGui::MenuItem(lab, nullptr, &a.sweepOpen); break;
         case T::Heard: ImGui::MenuItem(lab, nullptr, &a.heardOpen); break;
         case T::Insights: ImGui::MenuItem(lab, nullptr, &a.insightOpen); break;
+        case T::SignalCheck: if (ImGui::MenuItem(lab)) signalCheckStart(a); break;
         case T::MyStation: ImGui::MenuItem(lab, nullptr, &a.stationOpen); break;
         case T::WideAll: ImGui::MenuItem(lab, nullptr, &a.wideAllOpen); break;
         case T::Trunking: ImGui::MenuItem(lab, nullptr, &a.trunkPoolOpen); break;
@@ -652,6 +653,14 @@ static void toolsOfMenu(App& a, menugroups::Menu m, bool memorySubmenu) {
     for (int i = 0; i < n; i++) if (items[i].menu == m && items[i].sub == menugroups::kTopLevel) {
         if (items[i].id == menugroups::Tool::Memory && memorySubmenu) memoryMenu(a, false);   // the Memory submenu: panel, store, show as a tab, the quick list
         else toolMenuItem(a, items[i]);
+    }
+    {   // stubs of the removed items that sit directly in their menu (one release)
+        int nm = 0; const menugroups::MovedItem* mv = menugroups::movedItems(nm);
+        for (int i = 0; i < nm; i++) {
+            if (mv[i].menu != m || mv[i].sub != menugroups::kTopLevel) continue;
+            bool dup = false; for (int j = 0; j < i; j++) if (mv[j].menu == m && mv[j].sub == menugroups::kTopLevel && !strcmp(mv[j].label, mv[i].label)) dup = true;
+            if (!dup) ImGui::MenuItem(tr(mv[i].label), nullptr, false, false);
+        }
     }
     for (int s = 0; s < menugroups::kNumSubMenus; s++) {
         if (menugroups::subMenu(s).menu != m) continue;

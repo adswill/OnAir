@@ -7,7 +7,8 @@
 // almanac, the ionospheric grid and the long-term corrections, and keeps them per satellite so a viewer can show the picture of the service.
 //
 // Bit numbers in this file are offsets into the 250 message bits, counted from 0: the preamble is 0..7, the type 8..13, the data 14..225, the CRC 226..249.
-// Receive only. Nothing here applies a correction to a position: the corrections are shown, not used.
+// The fast corrections are also handed to the GNSS solution (fastCorrectionFor, correctPseudorange below). The rules for them (the 30 s age limit,
+// the system latency, the UDRE index, the IODP and IODF matching) follow RTKLIB's sbas.c (BSD 2-clause, Copyright (C) 2007-2011 T. Takasu).
 #pragma once
 #include <array>
 #include <cstdint>
@@ -188,6 +189,20 @@ private:
     uint64_t total_ = 0, bad_ = 0;
     uint64_t perType_[64] = {};
 };
+
+// ------------------------------------------------------------------ the fast corrections in the solution (RTKLIB sbas.c, sbsfastcorr)
+constexpr double kMaxFastAgeS = 30.0;   // a fast correction older than this is not used (RTKLIB MAXSBSAGEF)
+// The fast correction of a satellite at receiver time tRx, metres, to be added to its measured pseudorange. False unless the satellite is in the PRN
+// mask, its correction has the mask's IODP, its UDRE index is 0..13 (14 not monitored, 15 do not use), the type 6 IODF of its group (when one was
+// received) is the correction's IODF, and it is no older than kMaxFastAgeS with the type 7 system latency added.
+bool fastCorrectionFor(const GeoState& g, int prn, double tRx, double& prcM);
+// The pseudorange with the fast correction applied (pr itself when there is none); *applied tells which
+inline double correctPseudorange(double pr, const GeoState& g, int prn, double tRx, bool* applied = nullptr) {
+    double prc = 0;
+    const bool ok = fastCorrectionFor(g, prn, tRx, prc);
+    if (applied) *applied = ok;
+    return ok ? pr + prc : pr;
+}
 
 // ------------------------------------------------------------------ the test signal's content
 // The 212 data bits of a message of this type with plausible, self consistent content for a made up service (a PRN mask of 14 GPS satellites and the SBAS

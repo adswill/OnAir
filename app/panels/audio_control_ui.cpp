@@ -14,6 +14,7 @@
 #include "dect2/audio/audio_control.h"
 #include "dect2/audio/audio_rec.h"
 #include "dect2/audio/audioout.h"
+#include "dect2/audio/audio_mirror.h"
 #include "dect2/audio/audiolevel.h"
 #include "dect2/source/iq_record.h"
 #include "ui/icons.h"
@@ -247,10 +248,21 @@ void registerPresetProviders() {
     filt("audio.hpHz", &AudioControlSettings::hp, &AudioControlSettings::hpHz);
     filt("audio.lpHz", &AudioControlSettings::lp, &AudioControlSettings::lpHz);
 }
+// "Also send to": the preferences (Settings > Audio and the Output tab here) reach the copy of the sound; the device is reopened only on a change
+void audioMirrorSync() {
+    dect2::AudioMirrorConfig c;
+    c.on = plat::prefs().getB("audioMirrorOn", false);
+    c.device = plat::prefs().getS("audioMirrorDev", "");
+    c.volume = (float)(plat::prefs().getD("audioMirrorVol", 100.0) / 100.0);
+    c.muteSpeaker = plat::prefs().getB("audioMirrorMuteSpk", false);
+    if (!(c == dect2::AudioMirror::config())) dect2::AudioMirror::configure(c);
+}
+
 }  // namespace
 
 void audioControlTick(App& a) {
     dect2::setOutputBoostDb(a.audioBoostDb);
+    audioMirrorSync();
     static const bool registered = (registerPresetProviders(), true);
     (void)registered;
     if (&a != receiverHeard()) return;   // the heard receiver drives the chain
@@ -403,6 +415,30 @@ bool audioControlButton(App& a) {
                     ImGui::EndCombo();
                 }
                 ImGui::TextDisabled("%s", tr("Remembered for this mode; used the next time the mode's sound starts. A device that is gone falls back to the default."));
+                {   // Also send to: a copy of the sound to a second device (a virtual audio cable that another program reads)
+                    bool mir = plat::prefs().getB("audioMirrorOn", false);
+                    if (ImGui::Checkbox(tr("Also send to"), &mir)) { plat::prefs().setB("audioMirrorOn", mir); audioMirrorSync(); }
+                    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("For a virtual audio cable that another program (fldigi, WSJT-X, DSD) reads."));
+                    if (mir) {
+                        const std::string mdev = plat::prefs().getS("audioMirrorDev", "");
+                        ImGui::SameLine();
+                        ImGui::SetNextItemWidth(200 * gUi);
+                        if (ImGui::BeginCombo("##acmirdev", mdev.empty() ? tr("System default") : mdev.c_str())) {
+                            if (ImGui::Selectable(tr("System default"), mdev.empty())) { plat::prefs().setS("audioMirrorDev", ""); audioMirrorSync(); }
+                            for (const auto& d : S.devs) if (!d.empty() && ImGui::Selectable(d.c_str(), d == mdev)) { plat::prefs().setS("audioMirrorDev", d); audioMirrorSync(); }
+                            ImGui::EndCombo();
+                        }
+                        float mvol = (float)plat::prefs().getD("audioMirrorVol", 100.0);
+                        ImGui::SetNextItemWidth(160 * gUi);
+                        if (ImGui::SliderFloat("##acmirvol", &mvol, 0.f, 100.f, tr("volume %.0f%%"))) { plat::prefs().setD("audioMirrorVol", mvol); audioMirrorSync(); }
+                        bool mute = plat::prefs().getB("audioMirrorMuteSpk", false);
+                        ImGui::SameLine();
+                        if (ImGui::Checkbox(tr("mute the speaker"), &mute)) { plat::prefs().setB("audioMirrorMuteSpk", mute); audioMirrorSync(); }
+                        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Silences the speaker while the sound goes to the second device."));
+                        const std::string err = dect2::AudioMirror::error();
+                        if (!err.empty()) { ImGui::SameLine(); ImGui::TextDisabled("%s", tr("could not open the device")); }
+                    }
+                }
                 float lat = (float)s.latencyMs;
                 if (slider("##aclat", lat, 50, 1000, tr("latency %.0f ms"), 220)) { s.latencyMs = (int)lat; c = true; }
                 if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Sound queued before playback starts. Lower: less delay, but more risk of dropouts. Applies to modes that do not set their own."));

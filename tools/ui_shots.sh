@@ -76,7 +76,6 @@ SHOTS=(
   "w-heard|--open heard"
   "w-insight|--open insight"
   "w-doctor|--open doctor"
-  "w-stationhealth|--open stationHealth"
   "w-feeds|--open feeds"
   "w-echolink|--open echolink"
   "w-swarm|--open swarm"
