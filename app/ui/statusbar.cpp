@@ -192,7 +192,7 @@ static void statusNotes(App& a, bool run, AdcStatus adc) {
 void statusBar(App& a) {
     if (streamer::on()) {   // always visible while on, and one click ends it
         ImGui::TextColored(pal::badRed(), "\xE2\x97\x8F"); ImGui::SameLine(0, 4 * gUi);
-        ImGui::TextColored(pal::warnAmber(), "%s", tr("Streamer mode: location and addresses hidden"));
+        ImGui::TextDisabled("%s", tr("Streamer mode: location and addresses hidden"));   // a plain status, not a warning: dim text, like the transcript line
         ImGui::SameLine();
         if (ImGui::SmallButton(tr("Turn off"))) plat::prefs().setB("streamerMode", false);
     }
