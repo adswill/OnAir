@@ -4685,3 +4685,503 @@ unique vessels per day (30 days)	unieke schepen per dag (30 dagen)
 vessels per hour today (local, 0-23)	schepen per uur vandaag (lokaal, 0-23)
 Find MMSI, name or type	Zoek MMSI, naam of type
 %zu vessels	%zu schepen
+First heard	Voor het eerst gehoord
+Days	Dagen
+unknown country	onbekend land
+start the receiver	start de ontvanger
+no stations heard yet	nog geen stations gehoord
+click a station	klik op een station
+MMSI type	MMSI-type
+fix device	vast apparaat
+fix accuracy	nauwkeurigheid van de positie
+high, 10 m or better	hoog, 10 m of beter
+low, over 10 m	laag, meer dan 10 m
+in use	in gebruik
+not in use	niet in gebruik
+on the map	op de kaart
+Content	Inhoud
+nothing interpreted yet	nog niets geïnterpreteerd
+click a row	klik op een rij
+Name or MMSI boxes on the map. Zoomed in: from zoom 10 on. Off: only the selected vessel and the one under the pointer. All: every vessel. Click to change.	Naam- of MMSI-vakjes op de kaart. Ingezoomd: vanaf zoom 10. Uit: alleen het geselecteerde schip en het schip onder de aanwijzer. Alles: elk schip. Klik om te wijzigen.
+Every vessel with a position as a point and every track as a line, for Google Earth (KML) or a GPS app (GPX)	Elk schip met een positie als punt en elk spoor als lijn, voor Google Earth (KML) of een GPS-app (GPX)
+Tracks KML...	Sporen KML...
+Tracks GPX...	Sporen GPX...
+Flag	Vlag
+Send to chart app (UDP)	Naar kaartapp sturen (UDP)
+Sends every AIS sentence as NMEA 0183 (!AIVDM) over UDP, for chart programs. Most use 127.0.0.1 and the port they listen on (for example 10110 or 2947).	Stuurt elke AIS-zin als NMEA 0183 (!AIVDM) via UDP, voor kaartprogramma's. De meeste gebruiken 127.0.0.1 en de poort waarop ze luisteren (bijvoorbeeld 10110 of 2947).
+NMEA	NMEA
+Arrivals	Aankomsten
+start the receiver to see vessels	start de ontvanger om schepen te zien
+%u stations	%u stations
+signal, no good message	signaal, geen goed bericht
+%llu good, %llu failed the CRC	%llu goed, %llu CRC mislukt
+%llu detected	%llu gedetecteerd
+%.1f dB in 48 kHz, carrier error %+.0f Hz	%.1f dB in 48 kHz, draaggolffout %+.0f Hz
+Doppler %+.0f Hz (%+.1f Hz/s); %llu recovered, %llu after cancelling	Doppler %+.0f Hz (%+.1f Hz/s); %llu hersteld, %llu na annuleren
+%u ships sent message 27	%u schepen stuurden bericht 27
+%u in the table	%u in de tabel
+ALE channels##alechans	ALE-kanalen##alechans
+The scan visits the enabled channels from the top down. Frequencies are the upper sideband dial, in kHz.	De scan bezoekt de ingeschakelde kanalen van boven naar beneden. Frequenties zijn de bovenzijbandschaal, in kHz.
+kHz	kHz
+Label	Label
+Order	Volgorde
+Add##alech	Toevoegen##alech
+Not an ALE channel: 1500 to 30000 kHz.	Geen ALE-kanaal: 1500 tot 30000 kHz.
+Reset to defaults##alech	Terugzetten naar standaard##alech
+ALE channel	ALE-kanaal
+Channels...##alechans	Kanalen...##alechans
+Add, remove, reorder and enable the channels the scan visits. Reset to defaults restores the built-in list.	Voeg kanalen toe, verwijder ze, zet ze in een andere volgorde en schakel ze in die de scan bezoekt. Terugzetten naar standaard herstelt de ingebouwde lijst.
+Every call and sounding heard is a measurement of the path from that station on that frequency at that time of day. The best channel to reach each station now is worked out from those, from what was heard in the last half hour, and from the HF propagation monitor.	Elke gehoorde oproep en sondering is een meting van het pad vanaf dat station op die frequentie op dat tijdstip van de dag. Het beste kanaal om elk station nu te bereiken wordt daaruit berekend, uit wat in het laatste half uur gehoord is, en uit de HF-propagatiemonitor.
+Nothing measured yet: leave ALE running on a few channels (soundings come every half hour or so).	Nog niets gemeten: laat ALE op een paar kanalen draaien (sonderingen komen ongeveer elk half uur).
+Best now (MHz)	Nu het beste (MHz)
+All channels of	Alle kanalen van
+Bars: mean level at each UTC hour (-5 to 25 dB); the outlined hour is now.	Balken: gemiddeld niveau per UTC-uur (-5 tot 25 dB); het omlijnde uur is nu.
+Save TCX##anttcx	TCX opslaan##anttcx
+no sensor data yet	nog geen sensorgegevens
+Argos collects data from small transmitters (PTTs) on buoys, floats, animals and weather stations through low-orbit satellites. A PTT sends a burst every 	Argos verzamelt via satellieten in een lage baan gegevens van kleine zenders (PTT's) op boeien, drijvers, dieren en weerstations. Een PTT zendt elke 
+What Argos sends	Wat Argos verstuurt
+other (not A2)	overig (niet A2)
+Platform ID	Platform-ID
+as a 20 bit ID	als een 20-bit-ID
+User data	Gebruikersgegevens
+Length field	Lengteveld
+(as received; its coding is not public)	(zoals ontvangen; de codering is niet openbaar)
+Sync bits	Synchronisatiebits
+(as received; the pattern is not public)	(zoals ontvangen; het patroon is niet openbaar)
+A carrier, then a modulation that is not A2 Manchester (A3 QPSK, ZE, Argos-4?): not decoded, its specification is not public	Een draaggolf, dan een modulatie die geen A2 Manchester is (A3 QPSK, ZE, Argos-4?): niet gedecodeerd, de specificatie is niet openbaar
+from the dial	van de schaal
+unmodulated	ongemoduleerd
+Burst	Burst
+no burst heard yet; a PTT sends about once a minute, and only nearby ones are heard on the ground	nog geen burst gehoord; een PTT zendt ongeveer eens per minuut, en alleen die in de buurt worden op de grond gehoord
+Offset	Verschuiving
+no points yet	nog geen punten
+no A2 platform decoded yet	nog geen A2-platform gedecodeerd
+Last data	Laatste gegevens
+Burst frequencies of	Burst-frequenties van
+a PTT on the ground drifts slowly; one on a moving vehicle or aircraft shows its Doppler	een PTT op de grond drijft langzaam; een op een bewegend voertuig of vliegtuig toont zijn Doppler
+The receiver is on the uplink. Tune to 465.9875 MHz (or pick Downlink above) during a MetOp pass; the pass planner (Tools > Satellite passes) lists MetOp-B / -C with the Argos downlink.	De ontvanger staat op de uplink. Stem af op 465,9875 MHz (of kies hierboven Downlink) tijdens een MetOp-passage; de passageplanner (Gereedschap > Satellietpassages) toont MetOp-B / -C met de Argos-downlink.
+followed	gevolgd
+line over noise	lijn over ruis
+Bits	Bits
+HDLC flags	HDLC-vlaggen
+Coding	Codering
+not settled yet	nog niet vastgesteld
+with a good FCS	met een goede FCS
+Doppler, last 10 minutes (green measured; no MetOp above the horizon, or no TLEs / receiver position for a prediction)	Doppler, laatste 10 minuten (groen gemeten; geen MetOp boven de horizon, of geen TLE's / ontvangerpositie voor een voorspelling)
+Doppler, last 10 minutes: green measured, orange predicted for 	Doppler, laatste 10 minuten: groen gemeten, oranje voorspeld voor 
+The two curves differ by the radio's own frequency error. When the pass planner tracks the pass it retunes for the Doppler, and the measured curve is what is left.	De twee curves verschillen door de eigen frequentiefout van de radio. Wanneer de passageplanner de passage volgt, stemt hij opnieuw af voor de Doppler, en de gemeten curve is wat overblijft.
+good	goed
+Uplink 401.65 MHz	Uplink 401,65 MHz
+Downlink 465.9875 MHz	Downlink 465,9875 MHz
+Automatic: the downlink above 430 MHz, the uplink below (and for a file)	Automatisch: de downlink boven 430 MHz, de uplink eronder (en voor een bestand)
+Downlink	Downlink
+tune to 401.650 MHz (PTT uplink) or 465.9875 MHz (satellite downlink) and start the receiver	stem af op 401,650 MHz (PTT-uplink) of 465,9875 MHz (satelliet-downlink) en start de ontvanger
+decoded lately	onlangs gedecodeerd
+Link	Verbinding
+downlink (satellite)	downlink (satelliet)
+uplink (PTTs)	uplink (PTT's)
+start the receiver to see platforms	start de ontvanger om platforms te zien
+a burst of another modulation	een burst van een andere modulatie
+drift	drift
+step per burst	stap per burst
++-90 degrees instead of +-1.1 rad phase modulation	+-90 graden in plaats van +-1,1 rad fasemodulatie
+pass Doppler	passage-Doppler
+Three made-up platforms in turn (24, 56 and 248 data bits) at their own frequencies. The 24 synchronisation bits are a stand-in: the real pattern is not public.	Drie verzonnen platforms om beurten (24, 56 en 248 databits) op hun eigen frequenties. De 24 synchronisatiebits zijn een plaatsvervanger: het echte patroon is niet openbaar.
+A continuous 400 bit/s Manchester signal with made-up HDLC frames, following the Doppler curve of a pass.	Een continu Manchester-signaal van 400 bit/s met verzonnen HDLC-frames, dat de Doppler-curve van een passage volgt.
+Tune an inland VHF channel (156.3 - 162.0 MHz). The ATIS follows each transmission.	Stem af op een binnenlands VHF-kanaal (156,3 - 162,0 MHz). De ATIS volgt elke uitzending.
+ATIS (ETSI EN 300 698-1 annex B) is sent by the radio of a ship on the European inland waterways when the operator lets go of the push-to-talk key: 1200 baud, 1300 / 2100 Hz tones in the DSC code. It is not AIS. The number is 9 + the country digits + the call sign (or 9 + the MMSI on radios programmed that way). The voice plays as narrow FM; the check symbol and the second copy of every symbol repair most errors.	ATIS (ETSI EN 300 698-1 bijlage B) wordt verstuurd door de radio van een schip op de Europese binnenvaartwegen wanneer de operator de push-to-talk-toets loslaat: 1200 baud, tonen van 1300 / 2100 Hz in de DSC-code. Het is geen AIS. Het nummer is 9 + de landcijfers + de roepnaam (of 9 + de MMSI op radio's die zo zijn geprogrammeerd). De stem speelt als smalband-FM; het controlesymbool en de tweede kopie van elk symbool herstellen de meeste fouten.
+Play the channel as narrow FM; decoding is the same either way	Speel het kanaal af als smalband-FM; decoderen is in beide gevallen hetzelfde
+ATIS number	ATIS-nummer
+Call sign	Roepnaam
+ok, repaired	ok, hersteld
+no messages yet	nog geen berichten
+Name for the selected number	Naam voor het geselecteerde nummer
+Save name##atis	Naam opslaan##atis
+Kept in your ship name table (shared with the DSC and AIS screens), under the nine digits after the 9	Bewaard in je scheepsnaamtabel (gedeeld met de DSC- en AIS-schermen), onder de negen cijfers na de 9
+Call sign to ATIS number (ETSI EN 300 698-1 annex C): 9, the country digits (MID), the second letter of the call sign as 01 to 26, the four digits.	Roepnaam naar ATIS-nummer (ETSI EN 300 698-1 bijlage C): 9, de landcijfers (MID), de tweede letter van de roepnaam als 01 tot 26, de vier cijfers.
+Call sign##atiscs	Roepnaam##atiscs
+MID (country digits)##atismid	MID (landcijfers)##atismid
+two letters and four digits, for example PC8075	twee letters en vier cijfers, bijvoorbeeld PC8075
+ATIS number to call sign	ATIS-nummer naar roepnaam
+ATIS number##atisnum	ATIS-nummer##atisnum
+ten digits	tien cijfers
+as an MMSI:	als MMSI:
+messages	berichten
+check failed	controle mislukt
+other DSC calls	overige DSC-oproepen
+carrier offset	draaggolfverschuiving
+over the floor	boven de ruisvloer
+Tones	Tonen
+Emergency alerts	Noodmeldingen
+area	gebied
+issued by	uitgegeven door
+Double-click (or press F) for full screen, Esc to leave	Dubbelklik (of druk op F) voor volledig scherm, Esc om te verlaten
+Enhance video	Video verbeteren
+Light: less noise, cheap. Full: also repairs combing, cleans colour edges, sharpens. Works live and on recordings.	Licht: minder ruis, goedkoop. Volledig: herstelt ook kamvorming, maakt kleurranden schoon, scherpt. Werkt live en op opnames.
+Picture size: square pixels at 720 or 1080 lines, in the shape the picture has (4:3 or 16:9).	Beeldgrootte: vierkante pixels bij 720 of 1080 lijnen, in de vorm die het beeld heeft (4:3 of 16:9).
+Extra sharpening that fades out as the noise rises and stops above a limit, so noise is not sharpened (Full). 0 = off.	Extra verscherping die uitdooft naarmate de ruis toeneemt en boven een grens stopt, zodat ruis niet verscherpt wordt (Volledig). 0 = uit.
+Adaptive deinterlace##vdeint	Adaptieve deinterlace##vdeint
+Still parts keep the full picture; moving parts get their missing lines interpolated, so no combing.	Stilstaande delen houden het volledige beeld; bewegende delen krijgen hun ontbrekende lijnen geïnterpoleerd, zodat er geen kamvorming is.
+Motion denoise##vmc	Bewegingsruisonderdrukking##vmc
+Less noise on weak signals: earlier pictures are blended in along the motion, so moving edges stay sharp. Off for strong signals.	Minder ruis bij zwakke signalen: eerdere beelden worden langs de beweging ingemengd, zodat bewegende randen scherp blijven. Uit bij sterke signalen.
+captions	ondertitels
+Teletext	Teletekst
+pages	pagina's
+3-D comb (still pictures)	3D-kamfilter (stilstaande beelden)
+Takes colour from the frame before where the picture is still, so it is cut cleanly. Moving parts keep the normal comb. Off by default.	Neemt kleur over van het vorige beeld waar het beeld stilstaat, zodat het netjes wordt afgesneden. Bewegende delen houden het normale kamfilter. Standaard uit.
+Sound noise gate	Geluidsruispoort
+Mutes the FM sound between words, where only noise is left. Off keeps all sound. At weak signals it can also mute speech.	Dempt het FM-geluid tussen woorden, waar alleen ruis overblijft. Uit houdt al het geluid. Bij zwakke signalen kan het ook spraak dempen.
+Weak FM sound	Zwak FM-geluid
+Demodulates the FM sound with a phase-locked loop instead of the discriminator, which can keep the sound at weaker signals. Off keeps the classic demodulator.	Demoduleert het FM-geluid met een fasevergrendelde lus in plaats van de discriminator, wat het geluid bij zwakkere signalen kan houden. Uit houdt de klassieke demodulator.
+Click a broadcast to select it.	Klik op een uitzending om hem te selecteren.
+Stream %d	Stream %d
+Broadcast Code (up to 16 characters)	Uitzendcode (maximaal 16 tekens)
+Access	Toegang
+Codec	Codec
+Streams	Streams
+public	openbaar
+no broadcast yet	nog geen uitzending
+Broadcasts	Uitzendingen
+No TV signal on this frequency: still listening...	Geen tv-signaal op deze frequentie: nog aan het luisteren...
+No TV signal found here. Tune to a TV channel (or pick the standard by hand in the mode list).	Hier geen tv-signaal gevonden. Stem af op een tv-kanaal (of kies de standaard zelf in de moduslijst).
+Unsure what this is (%s): looking again...	Niet zeker wat dit is (%s): opnieuw zoeken...
+Unsure: %s. Pick the standard by hand in the mode list.	Niet zeker: %s. Kies de standaard zelf in de moduslijst.
+Found %s. The %s receiver is locking...	%s gevonden. De %s-ontvanger synchroniseert...
+Listening for a digital voice signal...	Luisteren naar een digitaal spraaksignaal...
+Unsure: 	Niet zeker: 
+. Still listening...	. Nog steeds aan het luisteren...
+Found %s (%.0f %% sure): %s	%s gevonden (%.0f %% zeker): %s
+Listening to the channel...	Luisteren naar het kanaal...
+TV (auto)	tv (auto)
+Digital voice (auto)	Digitale spraak (auto)
+Try again	Opnieuw proberen
+heading	koers
+%d vehicles	%d voertuigen
+Sweep peak	Sweep-piek
+time (s)	tijd (s)
+peak (dB)	piek (dB)
+nothing yet	nog niets
+Could not reach the map server	Kan de kaartserver niet bereiken
+Sign in with GitHub first.	Meld je eerst aan met GitHub.
+The map server did not save it	De kaartserver heeft het niet opgeslagen
+Saved.	Opgeslagen.
+GitHub sign-in goes through the OnAir plugin marketplace, which is not set up in this build yet.	Aanmelden bij GitHub gaat via de OnAir-pluginmarktplaats, die in deze build nog niet is ingesteld.
+Sign-in cancelled.	Aanmelden geannuleerd.
+The code expired. Press Sign in with GitHub again.	De code is verlopen. Druk opnieuw op Aanmelden met GitHub.
+Signed in as	Aangemeld als
+The sign-in was refused on GitHub.	De aanmelding is door GitHub geweigerd.
+Signed in with GitHub as	Aangemeld met GitHub als
+Sign out##badges	Afmelden##badges
+Signs OnAir out of GitHub for the map badges and the plugin marketplace (one sign-in serves both).	Meldt OnAir af bij GitHub voor de kaartbadges en de pluginmarktplaats (één aanmelding geldt voor beide).
+Asking GitHub for a code...	Code aanvragen bij GitHub...
+Open GitHub, sign in there and enter this code:	Open GitHub, meld je daar aan en voer deze code in:
+Open GitHub##badges	Open GitHub##badges
+Copy code##badges	Code kopiëren##badges
+Cancel##badgesignin	Annuleren##badgesignin
+Sign in with GitHub to earn badges for what you share to the live map, and to show them on a public profile if you want. OnAir shows a code that you enter on github.com; OnAir never sees your password and keeps no GitHub token. The same sign-in is used by the plugin marketplace.	Meld je aan met GitHub om badges te verdienen voor wat je op de live kaart deelt, en om ze op een openbaar profiel te tonen als je dat wilt. OnAir toont een code die je invoert op github.com; OnAir ziet nooit je wachtwoord en bewaart geen GitHub-token. Dezelfde aanmelding wordt gebruikt door de pluginmarktplaats.
+Sign in with GitHub##badges	Aanmelden met GitHub##badges
+Badge earned	Badge verdiend
+View##badgetoast	Bekijken##badgetoast
+Badges...##mapbadges	Badges...##mapbadges
+Sign in with GitHub and earn badges for what you share to the live map; your profile and the leaderboard are on map.on-air.dev.	Meld je aan met GitHub en verdien badges voor wat je op de live kaart deelt; je profiel en het klassement staan op map.on-air.dev.
+Badges	Badges
+Earn badges	Badges verdienen
+Your map posts carry your OnAir sign-in, and the map counts what you share for stats and badges. Off: posts are anonymous as before.	Je kaartberichten dragen je OnAir-aanmelding, en de kaart telt wat je deelt voor statistieken en badges. Uit: berichten zijn anoniem zoals voorheen.
+Public profile and leaderboard	Openbaar profiel en klassement
+Shows your badges and stats at map.on-air.dev/u/<your GitHub login>, lists you on the leaderboard and puts your top badge next to your map name. Off: only you can see them.	Toont je badges en statistieken op map.on-air.dev/u/<je GitHub-login>, zet je op het klassement en plaatst je topbadge naast je kaartnaam. Uit: alleen jij kunt ze zien.
+Use my area for range badges	Mijn gebied gebruiken voor bereikbadges
+Sends the 6-character locator square of your receiver position (about 5 x 2.5 km) with each post, so the map can measure how far you hear. The map uses it for that post and does not store it. Off: no range badges.	Stuurt het 6-tekens locatorvierkant van je ontvangerpositie (ongeveer 5 x 2,5 km) mee met elk bericht, zodat de kaart kan meten hoe ver je hoort. De kaart gebruikt het alleen voor dat bericht en slaat het niet op. Uit: geen bereikbadges.
+Set your receiver position first (ADS-B map > receiver location).	Stel eerst je ontvangerpositie in (ADS-B-kaart > ontvangerlocatie).
+Link my map name to this account	Koppel mijn kaartnaam aan dit account
+Then only stations signed in with your GitHub account can use the name, and your badge can show next to it.	Dan kunnen alleen stations die met je GitHub-account zijn aangemeld de naam gebruiken, en kan je badge ernaast worden getoond.
+Linked map name:	Gekoppelde kaartnaam:
+Sharing to the map is off.	Delen naar de kaart staat uit.
+Turn it on in the Server menu.	Zet het aan in het menu Server.
+Refresh##badges	Vernieuwen##badges
+Open my profile	Mijn profiel openen
+Leaderboard##badges	Klassement##badges
+Badges:	Badges:
+Hours:	Uren:
+Days:	Dagen:
+Streak:	Reeks:
+Objects	Objecten
+aircraft	vliegtuigen
+ships	schepen
+countries	landen
+range	bereik
+Badge	Badge
+Progress	Voortgang
+earned	verdiend
+Previous channel of the plan	Vorig kanaal van het plan
+Automatic (from your location)	Automatisch (op basis van je locatie)
+type a channel	typ een kanaal
+Show reallocated channels	Toon heruitgegeven kanalen
+Channel %s of %s: %.3f MHz, %g MHz wide.%s	Kanaal %s van %s: %.3f MHz, %g MHz breed.%s
+ Reallocated or analog-only today.	 Vandaag heruitgegeven of alleen analoog.
+Channels of %s. The frequency in the box is not on one of them. Change the region in the list.	Kanalen van %s. De frequentie in het vak staat niet op een van deze kanalen. Wijzig de regio in de lijst.
+Next channel of the plan	Volgend kanaal van het plan
+TV channel. A channel number belongs to a standard and a country: channel 2 is 57 MHz in the US, 47-54 MHz is E2 in Europe. 	Tv-kanaal. Een kanaalnummer hoort bij een standaard en een land: kanaal 2 is 57 MHz in de VS, 47-54 MHz is E2 in Europa. 
+BGAN is the Inmarsat data service. This lists its forward carriers (the satellite to terminal side) and reads the system information each one broadcasts: which satellite, which spot beam, which network, how busy the return channels are. It does not decode voice or data, does not show who is connected, and has only been tested on signals made by the test generator, never on a real BGAN recording.	BGAN is de Inmarsat-dataservice. Dit toont de voorwaartse dragers (van satelliet naar terminal) en leest de systeeminformatie die elke drager uitzendt: welke satelliet, welke spotbundel, welk netwerk, hoe druk de retourkanalen zijn. Het decodeert geen spraak of data, toont niet wie is verbonden, en is alleen getest op signalen van de testgenerator, nooit op een echte BGAN-opname.
+Stop##bganscan	Stoppen##bganscan
+Scan 1525 - 1559 MHz##bgan	Scan 1525 - 1559 MHz##bgan
+Automatic: steps the radio across the band, a few seconds at each step, and lists every BGAN carrier it can identify.	Automatisch: stapt de ontvanger door de band, enkele seconden per stap, en toont elke BGAN-drager die hij kan herkennen.
+Clear##bgan	Wissen##bgan
+Save carriers CSV...	Dragers-CSV opslaan...
+The carriers found as a table	De gevonden dragers als tabel
+Save signalling...	Signalering opslaan...
+The network, satellites, spot beams and log as plain text	Het netwerk, de satellieten, spotbundels en logboek als platte tekst
+scanning step %d of %d	scanstap %d van %d
+No carriers yet. Press Scan to walk the band.	Nog geen dragers. Druk op Scannen om de band af te lopen.
+Bearer	Bearer
+Spot	Spot
+Beam	Bundel
+GMR-2 class (IsatPhone type)	GMR-2-klasse (IsatPhone-type)
+not identified	niet geïdentificeerd
+global	wereldwijd
+regional	regionaal
+narrow	smal
+Frame structure only: this bearer type's tables are not published, or it is below the code's limit	Alleen framestructuur: de tabellen van dit bearer-type zijn niet gepubliceerd, of het ligt onder de limiet van de code
+What the network broadcasts	Wat het netwerk uitzendt
+Primary bearers announced	Aangekondigde primaire bearers
+System information	Systeeminformatie
+BGAN bearers	BGAN-bearers
+GMR-2 class carriers	GMR-2-klasse dragers
+FEC blocks good / bad	FEC-blokken goed / slecht
+Group of carriers	Groep dragers
+BGAN	BGAN
+Receive only: item trackers are recognised from their public advertisements. OnAir never connects to one, sends to one or reads its owner's data. 	Alleen ontvangen: itemtrackers worden herkend aan hun openbare advertenties. OnAir maakt nooit verbinding met er een, stuurt er nooit naar en leest nooit de gegevens van de eigenaar. 
+A tracker that stays near a fixed receiver, such as a neighbour's tag, is reported too, and the levels are the radio's own, not calibrated distances. 	Een tracker die bij een vaste ontvanger blijft, zoals de tag van een buurman, wordt ook gemeld, en de niveaus zijn die van de ontvanger zelf, geen gekalibreerde afstanden. 
+no receiver	geen ontvanger
+no source	geen bron
+Pick a source	Kies een bron
+Add a Radio source block first	Voeg eerst een blok Radiobron toe
+The radio source this block uses	De radiobron die dit blok gebruikt
+Block settings	Blokinstellingen
+Take out of the tabs	Uit de tabbladen halen
+Tab with ...	Tabblad met ...
+Put this block into tabs with another one (or drag it by its title onto the other block's title)	Zet dit blok in tabbladen met een ander (of sleep het op de titel van het andere blok)
+Remove block	Blok verwijderen
+No channel	Geen kanaal
+kHz offset	kHz-verschuiving
+From the source's tuned frequency; the channel must be inside its capture	Vanaf de afgestelde frequentie van de bron; het kanaal moet binnen de opname liggen
+kHz wide	kHz breed
+squelch dB	squelch dB
+volume	volume
+pan	panorama
+Start the source: the channel shares its capture.	Start de bron: het kanaal deelt de opname.
+Hear this source	Deze bron beluisteren
+Only one receiver plays its sound at a time	Er speelt maar één ontvanger tegelijk geluid af
+Demodulator blocks mixed in	Gemengde demodulatorblokken
+local	lokaal
+Local time	Lokale tijd
+No receiver for this block: OnAir runs four at most. Remove another Radio source block, or close a receiver.	Geen ontvanger voor dit blok: OnAir draait er maximaal vier. Verwijder een ander blok Radiobron, of sluit een ontvanger.
+Resume	Hervatten
+Paused: the source's decoder stops (it runs the General receiver at the same frequency), the other blocks keep working	Gepauzeerd: de decoder van de bron stopt (hij draait de algemene ontvanger op dezelfde frequentie), de andere blokken blijven werken
+Paused.	Gepauzeerd.
+Another decoder block uses this source: a receiver runs one mode. Add another Radio source block for a second mode at the same time.	Een ander decoderblok gebruikt deze bron: een ontvanger draait één modus. Voeg een ander blok Radiobron toe voor een tweede modus tegelijk.
+This block has no source (it was removed). Pick one above, or add a Radio source block.	Dit blok heeft geen bron (die is verwijderd). Kies er hierboven een, of voeg een blok Radiobron toe.
+The source has no receiver yet.	De bron heeft nog geen ontvanger.
+This tool window is on the canvas already	Dit gereedschapsvenster staat al op het canvas
+Four receivers at most	Maximaal vier ontvangers
+Add block	Blok toevoegen
+New from a template	Nieuw vanuit een sjabloon
+The saved workspaces (they keep their blocks, places, links and settings); New from a template	De opgeslagen werkruimten (ze bewaren hun blokken, plaatsen, koppelingen en instellingen); Nieuw vanuit een sjabloon
+Save as...	Opslaan als...
+Save a copy	Een kopie opslaan
+Rename	Hernoemen
+Could not write 	Kon niet schrijven 
+Not a workspace file: 	Geen werkruimtebestand: 
+Imported 	Geïmporteerd 
+Delete the workspace "%s"?	De werkruimte "%s" verwijderen?
+Delete it	Verwijderen
+Snap	Uitlijnen
+A moved or resized block settles on the grid and against the edges of the others	Een verplaatst of vergroot blok schuift op het raster en tegen de randen van de andere
+grid	raster
+Links	Koppelingen
+Lines from each radio source to the blocks that use it	Lijnen van elke radiobron naar de blokken die hem gebruiken
+Let go to put them into tabs	Loslaten om ze in tabbladen te zetten
+Workspace	Werkruimte
+A blank canvas: add blocks (radio sources, spectrum, demodulators, audio, decoders, map, satellite tracker, rotator, transmitter ...) and arrange them as you like	Een leeg canvas: voeg blokken toe (radiobronnen, spectrum, demodulatoren, audio, decoders, kaart, satelliettracker, rotator, zender ...) en rangschik ze zoals je wilt
+A blank workspace. Add block (or a right click here) puts a block on the canvas: start with a Radio source, then a Spectrum and waterfall, a Decoder, a Demodulator and an Audio output that use it. 	Een lege werkruimte. Blok toevoegen (of hier rechtsklikken) zet een blok op het canvas: begin met een Radiobron, dan een Spectrum en waterval, een Decoder, een Demodulator en een Audio-uitvoer die hem gebruiken. 
+CATS: 9600 bd 2-FSK, the frequency is set in the tuning bar	CATS: 9600 bd 2-FSK, de frequentie wordt ingesteld in de afstembalk
+no packet yet	nog geen pakket
+no position yet	nog geen positie
+needs two packets with a position	heeft twee pakketten met een positie nodig
+Upload to FELiNET (aprs.fi)	Uploaden naar FELiNET (aprs.fi)
+Sends the CATS packets you receive to felinet.cats.radio, which feeds aprs.fi. This uploads what you receive to a public service. Uses your callsign from Settings > Station.	Stuurt de CATS-pakketten die je ontvangt naar felinet.cats.radio, dat aprs.fi voedt. Dit uploadt wat je ontvangt naar een openbare dienst. Gebruikt je roepnaam uit Instellingen > Station.
+This build has no TLS, so the upload is not available.	Deze build heeft geen TLS, dus uploaden is niet beschikbaar.
+Set your callsign in Settings > Station first.	Stel eerst je roepnaam in via Instellingen > Station.
+FELiNET	FELiNET
+connected	verbonden
+not connected	niet verbonden
+Base stations heard in this 1.25 MHz channel by their pilot, with the system identity and time from their Sync Channel.	Basisstations gehoord in dit 1,25 MHz-kanaal via hun pilot, met de systeemidentiteit en tijd uit hun synchronisatiekanaal.
+Start the receiver with this mode selected.	Start de ontvanger met deze modus geselecteerd.
+Band class %d	Bandklasse %d
+Carrier offset	Drager-verschuiving
+Paging channel	Oproepkanaal
+System time	Systeemtijd
+Extended paging channel: ch %d	Uitgebreid oproepkanaal: kan %d
+Local time %s (offset %+.1f h%s), %d leap seconds	Lokale tijd %s (verschuiving %+.1f u%s), %d schrikkelseconden
+, daylight saving	, zomertijd
+base stations	basisstations
+scans	scans
+LTE-M: SIB1-BR sent (schedulingInfoSIB1-BR %d: %d repetitions, %d bit transport block)%s	LTE-M: SIB1-BR verzonden (schedulingInfoSIB1-BR %d: %d herhalingen, %d-bit transportblok)%s
+, system information unchanged	, systeeminformatie ongewijzigd
+Max power %s, CSG %s, IMS emergency %s	Max. vermogen %s, CSG %s, IMS-noodgeval %s
+TDD: uplink-downlink config %d, special subframe config %d	TDD: uplink-downlinkconfiguratie %d, speciale subframeconfiguratie %d
+Access barring: emergency calls %s	Toegangsblokkering: noodoproepen %s
+barred	geblokkeerd
+Access barring, signalling: %s	Toegangsblokkering, signalering: %s
+Access barring, data: %s	Toegangsblokkering, data: %s
+UTRA FDD carriers: %d, T-Reselection %d s	UTRA FDD-dragers: %d, T-herselectie %d s
+UTRA TDD carriers: %d	UTRA TDD-dragers: %d
+GERAN reselection: %d s	GERAN-herselectie: %d s
+GERAN %s ARFCN %s (prio %s, Qrxlevmin %d dBm)	GERAN %s ARFCN %s (prioriteit %s, Qrxlevmin %d dBm)
+MBMS areas: %d	MBMS-gebieden: %d
+Area %d: MCCH every %d frames at offset %d, changes every %d frames, MCS %d, non-MBSFN %d symbols	Gebied %d: MCCH elke %d frames op verschuiving %d, wijzigt elke %d frames, MCS %d, niet-MBSFN %d symbolen
+SIB14 EAB, all PLMNs: category %s, barred %s	SIB14 EAB, alle PLMN's: categorie %s, geblokkeerd %s
+SIB14 EAB %s: category %s, barred %s	SIB14 EAB %s: categorie %s, geblokkeerd %s
+SIB14 EAB %s: not set	SIB14 EAB %s: niet ingesteld
+SIB14 EAB signal threshold index %d	SIB14 EAB-signaaldrempelindex %d
+Black-listed PCIs: %s	Zwarte-lijst PCI's: %s
+No public warning received. Cells broadcast these only while an alert or a test is active.	Geen openbare waarschuwing ontvangen. Cellen zenden deze alleen uit terwijl een alarm of test actief is.
+unlisted identifier	niet vermelde identificatie
+Plan	Plan
+Auto: 	Auto: 
+Auto: follow the location setting	Auto: volgt de locatie-instelling
+The channel plan of the service for your region. Automatic takes it from the country or position set in the setup; the channel numbers and frequencies differ between regions.	Het kanaalplan van de dienst voor je regio. Automatisch neemt het over van het land of de positie die in de installatie is ingesteld; de kanaalnummers en frequenties verschillen per regio.
+Tune the radio yourself	Stel de ontvanger zelf af
+Tunes the radio to the middle of the band (or the bottom 8 MHz of a wide one). The VHF bands use 25 kHz channels; the UHF bands use 100 kHz cells. Move the radio with the frequency box to look at another part of a wide band.	Stemt de ontvanger af op het midden van de band (of de onderste 8 MHz van een brede). De VHF-banden gebruiken 25 kHz-kanalen; de UHF-banden 100 kHz-cellen. Verplaats de ontvanger met het frequentievak om een ander deel van een brede band te bekijken.
+Automatic: the strongest open channel	Automatisch: het sterkste open kanaal
+Pick a channel. With a wide radio every channel of the span is followed at once and this chooses the one you hear.	Kies een kanaal. Met een brede ontvanger wordt elk kanaal van het bereik tegelijk gevolgd en kiest dit het kanaal dat je hoort.
+Automatic decides from the signal on each transmission: a constant envelope is FM, a carrier with a changing envelope is AM, no carrier is single sideband (USB or LSB from the side the energy is on). Pick one to force it.	Automatisch beslist op basis van het signaal bij elke uitzending: een constante envelop is FM, een draaggolf met een wisselende envelop is AM, geen draaggolf is enkelzijband (USB of LSB, van de kant waar de energie zit). Kies er een om te forceren.
+0 opens at the weakest signal, higher wants a cleaner one. FM channels open on the drop of the noise, AM and single sideband channels on the carrier finder's threshold.	0 opent bij het zwakste signaal, hoger wil een schoner signaal. FM-kanalen openen bij het wegvallen van de ruis, AM- en enkelzijbandkanalen op de drempel van de draaggolfzoeker.
+De-emphasis##chvde	De-emphasis##chvde
+FM radios send pre-emphasised audio (6 dB per octave, 750 us); this takes it out. Off gives flat audio.	FM-ontvangers zenden audio met pre-emphasis uit (6 dB per octaaf, 750 us); dit haalt het eruit. Uit geeft vlakke audio.
+Scan##chvscan	Scannen##chvscan
+Steps the radio through the chosen frequencies and stays on one while it is on the air.	Stapt de ontvanger door de gekozen frequenties en blijft op één staan zolang die in de lucht is.
+Plays the first of the chosen channels that opens, stays on it until it has been quiet for the hang time, then goes on.	Speelt het eerste van de gekozen kanalen dat opent, blijft erop tot het de nahangtijd stil is geweest, en gaat dan verder.
+Channels...##chvsl	Kanalen...##chvsl
+All	Alles
+None	Geen
+Record##chvrec	Opnemen##chvrec
+One WAV file per transmission, for every channel of the span: time, channel and frequency in the name.	Eén WAV-bestand per uitzending, voor elk kanaal van het bereik: tijd, kanaal en frequentie in de naam.
+MDC-1200 is the 1200 bit/s data burst of Motorola radios that sends the unit ID when the key is pressed or released. Any FM carrier in the span is followed; the ID appears in the list below. FleetSync (Kenwood) has its own mode.	MDC-1200 is de 1200 bit/s-databurst van Motorola-radio's die het unit-ID stuurt bij het indrukken of loslaten van de zendtoets. Elke FM-drager in het bereik wordt gevolgd; het ID verschijnt in de lijst hieronder. FleetSync (Kenwood) heeft zijn eigen modus.
+FleetSync is the 1200 bit/s data burst of Kenwood radios that sends the fleet and unit number at the start of a transmission (FleetSync and FleetSync II). Any FM carrier in the span is followed; each burst appears in the list below. Only the fleet and unit number are decoded: the message type, status text and position bits of the burst are shown as raw words because their layout is not published.	FleetSync is de 1200 bit/s-databurst van Kenwood-radio's die het vloot- en unitnummer aan het begin van een uitzending stuurt (FleetSync en FleetSync II). Elke FM-drager in het bereik wordt gevolgd; elke burst verschijnt in de lijst hieronder. Alleen het vloot- en unitnummer worden gedecodeerd: het berichttype, de statustekst en de positiebits van de burst worden als ruwe woorden getoond, omdat hun indeling niet gepubliceerd is.
+Finds wireless microphone transmitters: wide FM carriers (about 40 to 200 kHz) in the UHF bands of your region, and narrow FM ones (25 kHz channels) in the VHF bands 169 - 171, 173.8 - 175.0 and 174 - 216 MHz. Pick a band to tune the radio to it. Click a candidate to listen. Many systems compress the audio (companding), which sounds harsh and breathing without the matching expander; digital systems show as wide carriers that are not FM.	Vindt draadloze microfoonzenders: brede FM-dragers (ongeveer 40 tot 200 kHz) in de UHF-banden van je regio, en smalle FM-dragers (25 kHz-kanalen) in de VHF-banden 169 - 171, 173,8 - 175,0 en 174 - 216 MHz. Kies een band om de ontvanger erop af te stemmen. Klik op een kandidaat om te luisteren. Veel systemen comprimeren de audio (companding), wat scherp en ademend klinkt zonder de bijbehorende expander; digitale systemen verschijnen als brede dragers die geen FM zijn.
+Automatic: the strongest open channel plays. Click a channel in the list to listen to it.	Automatisch: het sterkste open kanaal speelt. Klik op een kanaal in de lijst om het te beluisteren.
+Listen on	Beluisteren op
+On the air at minutes	In de lucht op minuten
+past the hour (5 minute slots, UTC)	na het hele uur (sloten van 5 minuten, UTC)
+Only channels that are active or heard##chvoa	Alleen kanalen die actief zijn of gehoord worden##chvoa
+carriers followed	gevolgde dragers
+start the receiver: a wide radio follows every channel at once	start de ontvanger: een brede ontvanger volgt elk kanaal tegelijk
+Tone	Toon
+Total	Totaal
+off the plan	buiten het plan
+not on the air now	nu niet in de lucht
+OPEN	OPEN
+no call yet	nog geen oproep
+no MDC-1200 burst heard yet	nog geen MDC-1200-burst gehoord
+Unit ID	Unit-ID
+Argument	Argument
+Meaning	Betekenis
+no FleetSync burst heard yet	nog geen FleetSync-burst gehoord
+Fleet	Vloot
+Raw words	Ruwe woorden
+start the receiver with a wide radio (10 Msps or more)	start de ontvanger met een brede ontvanger (10 Msps of meer)
+no candidate yet: tune the radio to the middle of a microphone band and switch the microphone on	nog geen kandidaat: stem de ontvanger af op het midden van een microfoonband en zet de microfoon aan
+analog FM	analoge FM
+not FM (digital?)	geen FM (digitaal?)
+MDC-1200 IDs	MDC-1200-ID's
+FleetSync IDs	FleetSync-ID's
+plan	plan
+plays	speelt
+nothing	niets
+recorded	opgenomen
+radio centre	midden van de ontvanger
+CIS-36-50 and CIS-50-50 (BEE, T-600): 2-FSK, 36 / 50 Bd idle and 50 / 100 Bd traffic, found automatically. The start word, the session key 	CIS-36-50 en CIS-50-50 (BEE, T-600): 2-FSK, 36 / 50 Bd in rust en 50 / 100 Bd verkeer, automatisch gevonden. Het startwoord, de sessiesleutel 
+CIS-14 (AMOR): 2-FSK at 96 Bd. The 14-bit frame is found from its period and its fields are shown raw (state bits, two 5-bit words, 	CIS-14 (AMOR): 2-FSK op 96 Bd. Het 14-bits frame wordt gevonden uit zijn periode en zijn velden worden ruw getoond (statusbits, twee 5-bit-woorden, 
+CIS-12 (MS5, AT-3004D, FIRE): 12 carriers 700 - 2900 Hz at 120 Bd with a 3300 Hz pilot. Physical layer only: the pilot, the PSK order 	CIS-12 (MS5, AT-3004D, FIRE): 12 dragers 700 - 2900 Hz op 120 Bd met een 3300 Hz-pilot. Alleen de fysieke laag: de pilot, de PSK-orde 
+CIS-36 (MFSK-36): identification only, from the tone count, the 40 Hz spacing and the 10 / 20 / 40 Bd tone rate.	CIS-36 (MFSK-36): alleen identificatie, op basis van het aantal tonen, de 40 Hz-tussenruimte en de toonsnelheid van 10 / 20 / 40 Bd.
+CIS OFDM HDR modem (CIS-45, CIS-60, CIS-93): identification only, from the OFDM symbol, the carriers and the PSK order.	CIS OFDM HDR-modem (CIS-45, CIS-60, CIS-93): alleen identificatie, op basis van het OFDM-symbool, de dragers en de PSK-orde.
+CIS-128: identification only: about 128 OFDM carriers at about 21 Bd in 3 kHz (the 6 kHz form is not covered).	CIS-128: alleen identificatie: ongeveer 128 OFDM-dragers op ongeveer 21 Bd in 3 kHz (de 6 kHz-vorm is niet gedekt).
+CIS-3000: identification only: a single 8-PSK carrier at 3000 Bd.	CIS-3000: alleen identificatie: één 8-PSK-drager op 3000 Bd.
+Tune the dial frequency, upper sideband. Checked on simulated signals only.	Stem af op de wijzerfrequentie, bovenzijband. Alleen gecontroleerd op gesimuleerde signalen.
+read	gelezen
+failed a check	een controle niet doorstaan
+Events	Gebeurtenissen
+Speed (Bd, 0 = automatic)	Snelheid (Bd, 0 = automatisch)
+Shift (Hz, 0 = automatic)	Verschuiving (Hz, 0 = automatisch)
+The Dropbox link with the ready-built codec files is posted in the Discord: download the files for your system, put them in the codecs folder and press Look again.	De Dropbox-link met de kant-en-klare codecbestanden staat op de Discord: download de bestanden voor je systeem, zet ze in de map codecs en druk op Opnieuw zoeken.
+Look again##wizcodecs	Opnieuw zoeken##wizcodecs
+Copy build command##wizcodecs	Buildcommando kopiëren##wizcodecs
+Libraries OnAir can use when you add them. Put the file in the codecs folder; it survives updates. Get each one only from its official page below: a DLL from an unofficial site can be malware.	Bibliotheken die OnAir kan gebruiken als je ze toevoegt. Zet het bestand in de map codecs; het blijft bewaard bij updates. Haal elk alleen van de officiële pagina hieronder: een DLL van een onofficiële site kan malware zijn.
+File names	Bestandsnamen
+Put it in	Zet het in
+Official source	Officiële bron
+Found	Gevonden
+Hover a line for the file names, the folder and the official source.	Ga met de muis over een regel voor de bestandsnamen, de map en de officiële bron.
+Look again##optlibs	Opnieuw zoeken##optlibs
+Full list and where to get them	Volledige lijst en waar je ze haalt
+Start the receiver.	Start de ontvanger.
+Listening for 16 equally spaced carriers. CP16 is read by eye on a waterfall: the picture appears here once the carriers and their rows are found (about 10 seconds of signal).	Luisteren naar 16 gelijk verdeelde dragers. CP16 wordt met het oog op een waterval gelezen: het beeld verschijnt hier zodra de dragers en hun rijen zijn gevonden (ongeveer 10 seconden signaal).
+Dot size	Puntgrootte
+Characters read	Gelezen tekens
+None yet.	Nog geen.
+Read by matching the dots against the font. The picture above is what was received; trust it over the characters when they differ.	Gelezen door de punten te vergelijken met het lettertype. Het beeld hierboven is wat is ontvangen; vertrouw dat boven de tekens als ze verschillen.
+Lowest carrier	Laagste drager
+spacing	tussenruimte
+Row	Rij
+a character	een teken
+Lower sideband	Ondersteband
+Upper sideband	Bovenzijband
+contrast	contrast
+Fixed parameters (instead of measuring them)	Vaste parameters (in plaats van ze te meten)
+Lowest carrier (Hz)	Laagste drager (Hz)
+Spacing (Hz)	Tussenruimte (Hz)
+Seconds a character	Seconden per teken
+Read characters	Gelezen tekens
+Font: CP16 stations send 16 x 16 dot characters, usually from an HZK16 font. The characters are read best with the sender's font: choose an HZK16 file or a .ttf / .otf here. Empty: the bundled Noto Sans CJK SC, drawn at 16 dots.	Lettertype: CP16-zenders sturen tekens van 16 x 16 punten, meestal uit een HZK16-lettertype. De tekens worden het best gelezen met het lettertype van de zender: kies hier een HZK16-bestand of een .ttf / .otf. Leeg: de meegeleverde Noto Sans CJK SC, getekend met 16 punten.
+Font file	Lettertypebestand
+Browse…##cp16font	Bladeren…##cp16font
+Use this font##cp16	Dit lettertype gebruiken##cp16
+Font loaded.	Lettertype geladen.
+About this mode	Over deze modus
+Identification and measurements only: the Crossfire radio protocol is not published, so no packet is decoded and nothing is shown of what the link carries. A link is named only when its hop pattern matches the 150 Hz mode. Use a capture of at least 6 Msps so enough hop channels are heard.	Alleen identificatie en metingen: het Crossfire-radioprotocol is niet gepubliceerd, dus er wordt geen pakket gedecodeerd en niets van wat de verbinding draagt wordt getoond. Een verbinding wordt alleen benoemd als haar hoppatroon bij de 150 Hz-modus past. Gebruik een opname van minstens 6 Msps zodat genoeg hopkanalen worden gehoord.
+Packet rate	Pakketsnelheid
+Hop channels heard	Gehoorde hopkanalen
+Spread	Spreiding
+no Crossfire link heard yet	nog geen Crossfire-verbinding gehoord
+What was measured	Wat is gemeten
+Signal level of the newest report (dB)	Signaalniveau van het nieuwste rapport (dB)
+links	verbindingen
+bursts	bursts
+Follow satellites from the table (passes and Doppler)##csm_pass	Satellieten uit de tabel volgen (passages en Doppler)##csm_pass
+Look for carriers the table does not explain##csm_blind	Zoeken naar dragers die de tabel niet verklaart##csm_blind
+Minimum SNR (dB)##csm_snr	Minimale SNR (dB)##csm_snr
+Carriers followed at once##csm_nch	Tegelijk gevolgde dragers##csm_nch
+Lowest elevation (deg)##csm_el	Laagste elevatie (graden)##csm_el
+Search window around the predicted carrier (Hz)##csm_sw	Zoekvenster rond de voorspelde drager (Hz)##csm_sw
+Modulation of unknown carriers##csm_mod	Modulatie van onbekende dragers##csm_mod
+Baud rate (0: automatic, any value)##csm_baud	Baudrate (0: automatisch, elke waarde)##csm_baud
+Channel width (Hz, 0: automatic, any value)##csm_cw	Kanaalbreedte (Hz, 0: automatisch, elke waarde)##csm_cw
+Scan resolution (Hz, 0: automatic)##csm_sb	Scanresolutie (Hz, 0: automatisch)##csm_sb
+Name##csm_nn	Naam##csm_nn
+NORAD number##csm_nd	NORAD-nummer##csm_nd
+Frequency (MHz)##csm_nf	Frequentie (MHz)##csm_nf
+Modulation##csm_nm	Modulatie##csm_nm
+Baud rate##csm_nb	Baudrate##csm_nb
+Add##csm_add	Toevoegen##csm_add
+Refresh orbits##csm_tle	Banen vernieuwen##csm_tle
+Export##csm_exp	Exporteren##csm_exp
+Clear##csm_clr	Wissen##csm_clr
+Forward to SatNOGS DB##csm_sids	Doorsturen naar SatNOGS DB##csm_sids
+Each new frame of a known satellite (NORAD number) is sent at once to db.satnogs.org under your callsign and the receiver position, as gr-satellites does. The satellite teams use these frames.	Elk nieuw frame van een bekende satelliet (NORAD-nummer) wordt meteen naar db.satnogs.org gestuurd onder je roepnaam en de ontvangerpositie, zoals gr-satellites doet. De satellietteams gebruiken deze frames.
+your callsign	je roepnaam
+%d sent, %d failed	%d verzonden, %d mislukt
+Needs your callsign and the receiver position (Tuner, Locate).	Heeft je roepnaam en de ontvangerpositie nodig (Tuner, Locate).
+Call and country	Roepnaam en land
+Keying trend	Seintrend
+Speed, dit:dah ratio and character spacing of the focused signal, a point a second. Ideal keying: dashes 3 dots long (1:3) and gaps between characters 3 dots.	Snelheid, dit:dah-verhouding en tekenafstand van het gefocuste signaal, één punt per seconde. Ideale seingeving: streepjes 3 puntjes lang (1:3) en pauzes tussen tekens 3 puntjes.
+waiting for a locked signal	wachten op een vergrendeld signaal

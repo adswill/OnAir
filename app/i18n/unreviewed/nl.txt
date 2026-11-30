@@ -1587,3 +1587,503 @@ unique vessels per day (30 days)
 vessels per hour today (local, 0-23)
 Find MMSI, name or type
 %zu vessels
+First heard
+Days
+unknown country
+start the receiver
+no stations heard yet
+click a station
+MMSI type
+fix device
+fix accuracy
+high, 10 m or better
+low, over 10 m
+in use
+not in use
+on the map
+Content
+nothing interpreted yet
+click a row
+Name or MMSI boxes on the map. Zoomed in: from zoom 10 on. Off: only the selected vessel and the one under the pointer. All: every vessel. Click to change.
+Every vessel with a position as a point and every track as a line, for Google Earth (KML) or a GPS app (GPX)
+Tracks KML...
+Tracks GPX...
+Flag
+Send to chart app (UDP)
+Sends every AIS sentence as NMEA 0183 (!AIVDM) over UDP, for chart programs. Most use 127.0.0.1 and the port they listen on (for example 10110 or 2947).
+NMEA
+Arrivals
+start the receiver to see vessels
+%u stations
+signal, no good message
+%llu good, %llu failed the CRC
+%llu detected
+%.1f dB in 48 kHz, carrier error %+.0f Hz
+Doppler %+.0f Hz (%+.1f Hz/s); %llu recovered, %llu after cancelling
+%u ships sent message 27
+%u in the table
+ALE channels##alechans
+The scan visits the enabled channels from the top down. Frequencies are the upper sideband dial, in kHz.
+kHz
+Label
+Order
+Add##alech
+Not an ALE channel: 1500 to 30000 kHz.
+Reset to defaults##alech
+ALE channel
+Channels...##alechans
+Add, remove, reorder and enable the channels the scan visits. Reset to defaults restores the built-in list.
+Every call and sounding heard is a measurement of the path from that station on that frequency at that time of day. The best channel to reach each station now is worked out from those, from what was heard in the last half hour, and from the HF propagation monitor.
+Nothing measured yet: leave ALE running on a few channels (soundings come every half hour or so).
+Best now (MHz)
+All channels of
+Bars: mean level at each UTC hour (-5 to 25 dB); the outlined hour is now.
+Save TCX##anttcx
+no sensor data yet
+Argos collects data from small transmitters (PTTs) on buoys, floats, animals and weather stations through low-orbit satellites. A PTT sends a burst every 
+What Argos sends
+other (not A2)
+Platform ID
+as a 20 bit ID
+User data
+Length field
+(as received; its coding is not public)
+Sync bits
+(as received; the pattern is not public)
+A carrier, then a modulation that is not A2 Manchester (A3 QPSK, ZE, Argos-4?): not decoded, its specification is not public
+from the dial
+unmodulated
+Burst
+no burst heard yet; a PTT sends about once a minute, and only nearby ones are heard on the ground
+Offset
+no points yet
+no A2 platform decoded yet
+Last data
+Burst frequencies of
+a PTT on the ground drifts slowly; one on a moving vehicle or aircraft shows its Doppler
+The receiver is on the uplink. Tune to 465.9875 MHz (or pick Downlink above) during a MetOp pass; the pass planner (Tools > Satellite passes) lists MetOp-B / -C with the Argos downlink.
+followed
+line over noise
+Bits
+HDLC flags
+Coding
+not settled yet
+with a good FCS
+Doppler, last 10 minutes (green measured; no MetOp above the horizon, or no TLEs / receiver position for a prediction)
+Doppler, last 10 minutes: green measured, orange predicted for 
+The two curves differ by the radio's own frequency error. When the pass planner tracks the pass it retunes for the Doppler, and the measured curve is what is left.
+good
+Uplink 401.65 MHz
+Downlink 465.9875 MHz
+Automatic: the downlink above 430 MHz, the uplink below (and for a file)
+Downlink
+tune to 401.650 MHz (PTT uplink) or 465.9875 MHz (satellite downlink) and start the receiver
+decoded lately
+Link
+downlink (satellite)
+uplink (PTTs)
+start the receiver to see platforms
+a burst of another modulation
+drift
+step per burst
++-90 degrees instead of +-1.1 rad phase modulation
+pass Doppler
+Three made-up platforms in turn (24, 56 and 248 data bits) at their own frequencies. The 24 synchronisation bits are a stand-in: the real pattern is not public.
+A continuous 400 bit/s Manchester signal with made-up HDLC frames, following the Doppler curve of a pass.
+Tune an inland VHF channel (156.3 - 162.0 MHz). The ATIS follows each transmission.
+ATIS (ETSI EN 300 698-1 annex B) is sent by the radio of a ship on the European inland waterways when the operator lets go of the push-to-talk key: 1200 baud, 1300 / 2100 Hz tones in the DSC code. It is not AIS. The number is 9 + the country digits + the call sign (or 9 + the MMSI on radios programmed that way). The voice plays as narrow FM; the check symbol and the second copy of every symbol repair most errors.
+Play the channel as narrow FM; decoding is the same either way
+ATIS number
+Call sign
+ok, repaired
+no messages yet
+Name for the selected number
+Save name##atis
+Kept in your ship name table (shared with the DSC and AIS screens), under the nine digits after the 9
+Call sign to ATIS number (ETSI EN 300 698-1 annex C): 9, the country digits (MID), the second letter of the call sign as 01 to 26, the four digits.
+Call sign##atiscs
+MID (country digits)##atismid
+two letters and four digits, for example PC8075
+ATIS number to call sign
+ATIS number##atisnum
+ten digits
+as an MMSI:
+messages
+check failed
+other DSC calls
+carrier offset
+over the floor
+Tones
+Emergency alerts
+area
+issued by
+Double-click (or press F) for full screen, Esc to leave
+Enhance video
+Light: less noise, cheap. Full: also repairs combing, cleans colour edges, sharpens. Works live and on recordings.
+Picture size: square pixels at 720 or 1080 lines, in the shape the picture has (4:3 or 16:9).
+Extra sharpening that fades out as the noise rises and stops above a limit, so noise is not sharpened (Full). 0 = off.
+Adaptive deinterlace##vdeint
+Still parts keep the full picture; moving parts get their missing lines interpolated, so no combing.
+Motion denoise##vmc
+Less noise on weak signals: earlier pictures are blended in along the motion, so moving edges stay sharp. Off for strong signals.
+captions
+Teletext
+pages
+3-D comb (still pictures)
+Takes colour from the frame before where the picture is still, so it is cut cleanly. Moving parts keep the normal comb. Off by default.
+Sound noise gate
+Mutes the FM sound between words, where only noise is left. Off keeps all sound. At weak signals it can also mute speech.
+Weak FM sound
+Demodulates the FM sound with a phase-locked loop instead of the discriminator, which can keep the sound at weaker signals. Off keeps the classic demodulator.
+Click a broadcast to select it.
+Stream %d
+Broadcast Code (up to 16 characters)
+Access
+Codec
+Streams
+public
+no broadcast yet
+Broadcasts
+No TV signal on this frequency: still listening...
+No TV signal found here. Tune to a TV channel (or pick the standard by hand in the mode list).
+Unsure what this is (%s): looking again...
+Unsure: %s. Pick the standard by hand in the mode list.
+Found %s. The %s receiver is locking...
+Listening for a digital voice signal...
+Unsure: 
+. Still listening...
+Found %s (%.0f %% sure): %s
+Listening to the channel...
+TV (auto)
+Digital voice (auto)
+Try again
+heading
+%d vehicles
+Sweep peak
+time (s)
+peak (dB)
+nothing yet
+Could not reach the map server
+Sign in with GitHub first.
+The map server did not save it
+Saved.
+GitHub sign-in goes through the OnAir plugin marketplace, which is not set up in this build yet.
+Sign-in cancelled.
+The code expired. Press Sign in with GitHub again.
+Signed in as
+The sign-in was refused on GitHub.
+Signed in with GitHub as
+Sign out##badges
+Signs OnAir out of GitHub for the map badges and the plugin marketplace (one sign-in serves both).
+Asking GitHub for a code...
+Open GitHub, sign in there and enter this code:
+Open GitHub##badges
+Copy code##badges
+Cancel##badgesignin
+Sign in with GitHub to earn badges for what you share to the live map, and to show them on a public profile if you want. OnAir shows a code that you enter on github.com; OnAir never sees your password and keeps no GitHub token. The same sign-in is used by the plugin marketplace.
+Sign in with GitHub##badges
+Badge earned
+View##badgetoast
+Badges...##mapbadges
+Sign in with GitHub and earn badges for what you share to the live map; your profile and the leaderboard are on map.on-air.dev.
+Badges
+Earn badges
+Your map posts carry your OnAir sign-in, and the map counts what you share for stats and badges. Off: posts are anonymous as before.
+Public profile and leaderboard
+Shows your badges and stats at map.on-air.dev/u/<your GitHub login>, lists you on the leaderboard and puts your top badge next to your map name. Off: only you can see them.
+Use my area for range badges
+Sends the 6-character locator square of your receiver position (about 5 x 2.5 km) with each post, so the map can measure how far you hear. The map uses it for that post and does not store it. Off: no range badges.
+Set your receiver position first (ADS-B map > receiver location).
+Link my map name to this account
+Then only stations signed in with your GitHub account can use the name, and your badge can show next to it.
+Linked map name:
+Sharing to the map is off.
+Turn it on in the Server menu.
+Refresh##badges
+Open my profile
+Leaderboard##badges
+Badges:
+Hours:
+Days:
+Streak:
+Objects
+aircraft
+ships
+countries
+range
+Badge
+Progress
+earned
+Previous channel of the plan
+Automatic (from your location)
+type a channel
+Show reallocated channels
+Channel %s of %s: %.3f MHz, %g MHz wide.%s
+ Reallocated or analog-only today.
+Channels of %s. The frequency in the box is not on one of them. Change the region in the list.
+Next channel of the plan
+TV channel. A channel number belongs to a standard and a country: channel 2 is 57 MHz in the US, 47-54 MHz is E2 in Europe. 
+BGAN is the Inmarsat data service. This lists its forward carriers (the satellite to terminal side) and reads the system information each one broadcasts: which satellite, which spot beam, which network, how busy the return channels are. It does not decode voice or data, does not show who is connected, and has only been tested on signals made by the test generator, never on a real BGAN recording.
+Stop##bganscan
+Scan 1525 - 1559 MHz##bgan
+Automatic: steps the radio across the band, a few seconds at each step, and lists every BGAN carrier it can identify.
+Clear##bgan
+Save carriers CSV...
+The carriers found as a table
+Save signalling...
+The network, satellites, spot beams and log as plain text
+scanning step %d of %d
+No carriers yet. Press Scan to walk the band.
+Bearer
+Spot
+Beam
+GMR-2 class (IsatPhone type)
+not identified
+global
+regional
+narrow
+Frame structure only: this bearer type's tables are not published, or it is below the code's limit
+What the network broadcasts
+Primary bearers announced
+System information
+BGAN bearers
+GMR-2 class carriers
+FEC blocks good / bad
+Group of carriers
+BGAN
+Receive only: item trackers are recognised from their public advertisements. OnAir never connects to one, sends to one or reads its owner's data. 
+A tracker that stays near a fixed receiver, such as a neighbour's tag, is reported too, and the levels are the radio's own, not calibrated distances. 
+no receiver
+no source
+Pick a source
+Add a Radio source block first
+The radio source this block uses
+Block settings
+Take out of the tabs
+Tab with ...
+Put this block into tabs with another one (or drag it by its title onto the other block's title)
+Remove block
+No channel
+kHz offset
+From the source's tuned frequency; the channel must be inside its capture
+kHz wide
+squelch dB
+volume
+pan
+Start the source: the channel shares its capture.
+Hear this source
+Only one receiver plays its sound at a time
+Demodulator blocks mixed in
+local
+Local time
+No receiver for this block: OnAir runs four at most. Remove another Radio source block, or close a receiver.
+Resume
+Paused: the source's decoder stops (it runs the General receiver at the same frequency), the other blocks keep working
+Paused.
+Another decoder block uses this source: a receiver runs one mode. Add another Radio source block for a second mode at the same time.
+This block has no source (it was removed). Pick one above, or add a Radio source block.
+The source has no receiver yet.
+This tool window is on the canvas already
+Four receivers at most
+Add block
+New from a template
+The saved workspaces (they keep their blocks, places, links and settings); New from a template
+Save as...
+Save a copy
+Rename
+Could not write 
+Not a workspace file: 
+Imported 
+Delete the workspace "%s"?
+Delete it
+Snap
+A moved or resized block settles on the grid and against the edges of the others
+grid
+Links
+Lines from each radio source to the blocks that use it
+Let go to put them into tabs
+Workspace
+A blank canvas: add blocks (radio sources, spectrum, demodulators, audio, decoders, map, satellite tracker, rotator, transmitter ...) and arrange them as you like
+A blank workspace. Add block (or a right click here) puts a block on the canvas: start with a Radio source, then a Spectrum and waterfall, a Decoder, a Demodulator and an Audio output that use it. 
+CATS: 9600 bd 2-FSK, the frequency is set in the tuning bar
+no packet yet
+no position yet
+needs two packets with a position
+Upload to FELiNET (aprs.fi)
+Sends the CATS packets you receive to felinet.cats.radio, which feeds aprs.fi. This uploads what you receive to a public service. Uses your callsign from Settings > Station.
+This build has no TLS, so the upload is not available.
+Set your callsign in Settings > Station first.
+FELiNET
+connected
+not connected
+Base stations heard in this 1.25 MHz channel by their pilot, with the system identity and time from their Sync Channel.
+Start the receiver with this mode selected.
+Band class %d
+Carrier offset
+Paging channel
+System time
+Extended paging channel: ch %d
+Local time %s (offset %+.1f h%s), %d leap seconds
+, daylight saving
+base stations
+scans
+LTE-M: SIB1-BR sent (schedulingInfoSIB1-BR %d: %d repetitions, %d bit transport block)%s
+, system information unchanged
+Max power %s, CSG %s, IMS emergency %s
+TDD: uplink-downlink config %d, special subframe config %d
+Access barring: emergency calls %s
+barred
+Access barring, signalling: %s
+Access barring, data: %s
+UTRA FDD carriers: %d, T-Reselection %d s
+UTRA TDD carriers: %d
+GERAN reselection: %d s
+GERAN %s ARFCN %s (prio %s, Qrxlevmin %d dBm)
+MBMS areas: %d
+Area %d: MCCH every %d frames at offset %d, changes every %d frames, MCS %d, non-MBSFN %d symbols
+SIB14 EAB, all PLMNs: category %s, barred %s
+SIB14 EAB %s: category %s, barred %s
+SIB14 EAB %s: not set
+SIB14 EAB signal threshold index %d
+Black-listed PCIs: %s
+No public warning received. Cells broadcast these only while an alert or a test is active.
+unlisted identifier
+Plan
+Auto: 
+Auto: follow the location setting
+The channel plan of the service for your region. Automatic takes it from the country or position set in the setup; the channel numbers and frequencies differ between regions.
+Tune the radio yourself
+Tunes the radio to the middle of the band (or the bottom 8 MHz of a wide one). The VHF bands use 25 kHz channels; the UHF bands use 100 kHz cells. Move the radio with the frequency box to look at another part of a wide band.
+Automatic: the strongest open channel
+Pick a channel. With a wide radio every channel of the span is followed at once and this chooses the one you hear.
+Automatic decides from the signal on each transmission: a constant envelope is FM, a carrier with a changing envelope is AM, no carrier is single sideband (USB or LSB from the side the energy is on). Pick one to force it.
+0 opens at the weakest signal, higher wants a cleaner one. FM channels open on the drop of the noise, AM and single sideband channels on the carrier finder's threshold.
+De-emphasis##chvde
+FM radios send pre-emphasised audio (6 dB per octave, 750 us); this takes it out. Off gives flat audio.
+Scan##chvscan
+Steps the radio through the chosen frequencies and stays on one while it is on the air.
+Plays the first of the chosen channels that opens, stays on it until it has been quiet for the hang time, then goes on.
+Channels...##chvsl
+All
+None
+Record##chvrec
+One WAV file per transmission, for every channel of the span: time, channel and frequency in the name.
+MDC-1200 is the 1200 bit/s data burst of Motorola radios that sends the unit ID when the key is pressed or released. Any FM carrier in the span is followed; the ID appears in the list below. FleetSync (Kenwood) has its own mode.
+FleetSync is the 1200 bit/s data burst of Kenwood radios that sends the fleet and unit number at the start of a transmission (FleetSync and FleetSync II). Any FM carrier in the span is followed; each burst appears in the list below. Only the fleet and unit number are decoded: the message type, status text and position bits of the burst are shown as raw words because their layout is not published.
+Finds wireless microphone transmitters: wide FM carriers (about 40 to 200 kHz) in the UHF bands of your region, and narrow FM ones (25 kHz channels) in the VHF bands 169 - 171, 173.8 - 175.0 and 174 - 216 MHz. Pick a band to tune the radio to it. Click a candidate to listen. Many systems compress the audio (companding), which sounds harsh and breathing without the matching expander; digital systems show as wide carriers that are not FM.
+Automatic: the strongest open channel plays. Click a channel in the list to listen to it.
+Listen on
+On the air at minutes
+past the hour (5 minute slots, UTC)
+Only channels that are active or heard##chvoa
+carriers followed
+start the receiver: a wide radio follows every channel at once
+Tone
+Total
+off the plan
+not on the air now
+OPEN
+no call yet
+no MDC-1200 burst heard yet
+Unit ID
+Argument
+Meaning
+no FleetSync burst heard yet
+Fleet
+Raw words
+start the receiver with a wide radio (10 Msps or more)
+no candidate yet: tune the radio to the middle of a microphone band and switch the microphone on
+analog FM
+not FM (digital?)
+MDC-1200 IDs
+FleetSync IDs
+plan
+plays
+nothing
+recorded
+radio centre
+CIS-36-50 and CIS-50-50 (BEE, T-600): 2-FSK, 36 / 50 Bd idle and 50 / 100 Bd traffic, found automatically. The start word, the session key 
+CIS-14 (AMOR): 2-FSK at 96 Bd. The 14-bit frame is found from its period and its fields are shown raw (state bits, two 5-bit words, 
+CIS-12 (MS5, AT-3004D, FIRE): 12 carriers 700 - 2900 Hz at 120 Bd with a 3300 Hz pilot. Physical layer only: the pilot, the PSK order 
+CIS-36 (MFSK-36): identification only, from the tone count, the 40 Hz spacing and the 10 / 20 / 40 Bd tone rate.
+CIS OFDM HDR modem (CIS-45, CIS-60, CIS-93): identification only, from the OFDM symbol, the carriers and the PSK order.
+CIS-128: identification only: about 128 OFDM carriers at about 21 Bd in 3 kHz (the 6 kHz form is not covered).
+CIS-3000: identification only: a single 8-PSK carrier at 3000 Bd.
+Tune the dial frequency, upper sideband. Checked on simulated signals only.
+read
+failed a check
+Events
+Speed (Bd, 0 = automatic)
+Shift (Hz, 0 = automatic)
+The Dropbox link with the ready-built codec files is posted in the Discord: download the files for your system, put them in the codecs folder and press Look again.
+Look again##wizcodecs
+Copy build command##wizcodecs
+Libraries OnAir can use when you add them. Put the file in the codecs folder; it survives updates. Get each one only from its official page below: a DLL from an unofficial site can be malware.
+File names
+Put it in
+Official source
+Found
+Hover a line for the file names, the folder and the official source.
+Look again##optlibs
+Full list and where to get them
+Start the receiver.
+Listening for 16 equally spaced carriers. CP16 is read by eye on a waterfall: the picture appears here once the carriers and their rows are found (about 10 seconds of signal).
+Dot size
+Characters read
+None yet.
+Read by matching the dots against the font. The picture above is what was received; trust it over the characters when they differ.
+Lowest carrier
+spacing
+Row
+a character
+Lower sideband
+Upper sideband
+contrast
+Fixed parameters (instead of measuring them)
+Lowest carrier (Hz)
+Spacing (Hz)
+Seconds a character
+Read characters
+Font: CP16 stations send 16 x 16 dot characters, usually from an HZK16 font. The characters are read best with the sender's font: choose an HZK16 file or a .ttf / .otf here. Empty: the bundled Noto Sans CJK SC, drawn at 16 dots.
+Font file
+Browse…##cp16font
+Use this font##cp16
+Font loaded.
+About this mode
+Identification and measurements only: the Crossfire radio protocol is not published, so no packet is decoded and nothing is shown of what the link carries. A link is named only when its hop pattern matches the 150 Hz mode. Use a capture of at least 6 Msps so enough hop channels are heard.
+Packet rate
+Hop channels heard
+Spread
+no Crossfire link heard yet
+What was measured
+Signal level of the newest report (dB)
+links
+bursts
+Follow satellites from the table (passes and Doppler)##csm_pass
+Look for carriers the table does not explain##csm_blind
+Minimum SNR (dB)##csm_snr
+Carriers followed at once##csm_nch
+Lowest elevation (deg)##csm_el
+Search window around the predicted carrier (Hz)##csm_sw
+Modulation of unknown carriers##csm_mod
+Baud rate (0: automatic, any value)##csm_baud
+Channel width (Hz, 0: automatic, any value)##csm_cw
+Scan resolution (Hz, 0: automatic)##csm_sb
+Name##csm_nn
+NORAD number##csm_nd
+Frequency (MHz)##csm_nf
+Modulation##csm_nm
+Baud rate##csm_nb
+Add##csm_add
+Refresh orbits##csm_tle
+Export##csm_exp
+Clear##csm_clr
+Forward to SatNOGS DB##csm_sids
+Each new frame of a known satellite (NORAD number) is sent at once to db.satnogs.org under your callsign and the receiver position, as gr-satellites does. The satellite teams use these frames.
+your callsign
+%d sent, %d failed
+Needs your callsign and the receiver position (Tuner, Locate).
+Call and country
+Keying trend
+Speed, dit:dah ratio and character spacing of the focused signal, a point a second. Ideal keying: dashes 3 dots long (1:3) and gaps between characters 3 dots.
+waiting for a locked signal
