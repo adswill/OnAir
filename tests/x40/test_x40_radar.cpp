@@ -38,7 +38,14 @@ int main() {
     // a scanning antenna: pulses are above the noise for about 40 ms of every 2.4 s turn; 24 s
     { RadarPlan p; p.priPattern = {0.8e-3}; p.durationSec = 24; p.scanSec = 2.4; p.snrDb = 28; auto t = runRadar(p, fs);
       CHECK(factS(t, "PRI type") == "constant PRI", "scan: type '%s'", factS(t, "PRI type").c_str());
-      const double sc = num(factS(t, "antenna scan")); CHECK(std::fabs(sc - 2.4) < 0.1, "scan period %s", factS(t, "antenna scan").c_str()); }
+      const double sc = num(factS(t, "antenna scan")); CHECK(std::fabs(sc - 2.4) < 0.1, "scan period %s", factS(t, "antenna scan").c_str());
+      // the gain is Gaussian in time (sigma lobeSec): its half-power (0.707 amplitude) width is 2 sqrt(ln 2) sigma, in degrees of a 2.4 s turn
+      const double want = 2 * std::sqrt(std::log(2.0)) * p.lobeSec * 360.0 / p.scanSec;
+      const double bw = num(factS(t, "antenna beamwidth")); CHECK(std::fabs(bw - want) < 0.2 * want, "beamwidth %s want %.2f", factS(t, "antenna beamwidth").c_str(), want); }
+    // a constant-level feed (no beam pattern) gives no beamwidth
+    { RadarPlan p; p.priPattern = {0.8e-3}; p.durationSec = 12; p.snrDb = 28; auto t = runRadar(p, fs);
+      CHECK(factS(t, "antenna scan") == "not seen", "constant: scan '%s'", factS(t, "antenna scan").c_str());
+      CHECK(factS(t, "antenna beamwidth").empty(), "constant: beamwidth '%s'", factS(t, "antenna beamwidth").c_str()); }
     // noise sweep: pulse peak over the noise sigma
     printf("level sweep (1 us pulses, PRI 1 ms, 6 s, peak amplitude over the noise sigma): type read\n");
     for (double snr : {20.0, 17.0, 14.0, 11.0, 9.0, 7.0}) {

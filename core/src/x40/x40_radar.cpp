@@ -25,7 +25,7 @@ public:
     }
     void reset() override {
         dec_.reset(); n_ = 0; mean_ = 0; var_ = 0; warm_ = 0; in_ = false; pul_.clear(); nextReport_ = kReportSec; have_ = false; cls_.clear(); cnt_ = 0; seen_ = 0;
-        pri_ = pw_ = scan_ = 0; staggerN_ = 0; prfHz_ = 0; spread_ = 0; ifHz_ = 0; levelDb_ = -120; lastEmit_.clear(); cand_.clear(); history_.clear(); nPulses_ = 0; lastPulseT_ = -1e9;
+        pri_ = pw_ = scan_ = beamDeg_ = 0; staggerN_ = 0; prfHz_ = 0; spread_ = 0; ifHz_ = 0; levelDb_ = -120; lastEmit_.clear(); cand_.clear(); history_.clear(); nPulses_ = 0; lastPulseT_ = -1e9;
     }
     void feed(const cf32* x, size_t n) override { dec_.process(x, n, [&](cf32 a) { step(a); }); }
     void fill(X40Telemetry& t) const override {
@@ -40,6 +40,7 @@ public:
             t.facts.push_back({"frequency inside the pulse", std::isnan(ifHz_) ? std::string("not measurable (pulses under 2.5 microseconds at this rate)") : fmt("%+.1f kHz from the tuned frequency", ifHz_ / 1000)});
             t.facts.push_back({"pulse level", fmt("%.1f dB (relative)", levelDb_)});
             t.facts.push_back({"antenna scan", scan_ > 0 ? fmt("%.2f s per turn (%.1f rpm)", scan_, 60.0 / scan_) : std::string("not seen")});
+            if (scan_ > 0 && beamDeg_ > 0) t.facts.push_back({"antenna beamwidth", fmt("%.2f deg", beamDeg_)});
         }
     }
 private:
@@ -125,6 +126,7 @@ private:
         pw_ = median(ws); ifHz_ = fs_.size() >= 5 ? median(fs_) : std::nan(""); levelDb_ = 20.f * std::log10((float)std::max(amp, 1e-12) / std::max(mean_, 1e-12f)) ;
         pri_ = pri; prfHz_ = 1.0 / pri; spread_ = spread; staggerN_ = stag;
         scan_ = scanPeriod();
+        beamDeg_ = scan_ > 0 ? beamwidthDeg() : 0;
         // a new class or a PRI change of more than 2 % must hold for two reports before it is logged
         const bool same = !cls_.empty() && cls == cls_ && std::fabs(pri - lastPri_) < 0.02 * lastPri_;
         if (same) { lastPri_ += 0.2 * (pri - lastPri_); cnt_ = 0; cand_.clear(); out->good(levelDb_, std::isnan(ifHz_) ? 0 : ifHz_); }
@@ -136,6 +138,26 @@ private:
                          scan_ > 0 ? fmt(", antenna turn %.2f s", scan_).c_str() : ""), levelDb_);
             }
         }
+    }
+    // beamwidth: the dwell (time the pulse level stays at or above half power, 0.707 of the peak amplitude, as in endPulse) in each turn, times 360 / turn period.
+    // Each run of pulses above that level is cut at the interpolated crossings; the median run is the dwell. A level that never falls below half power
+    // (no beam pattern) gives no beamwidth.
+    double beamwidthDeg() const {
+        if (pul_.size() < 3 || scan_ <= 0) return 0;
+        double peak = 0; for (auto& p : pul_) peak = std::max(peak, p.amp);
+        const double half = peak * 0.7071;
+        std::vector<double> runs; bool in = false; double tStart = 0; size_t cnt = 0;
+        auto cross = [&](size_t a, size_t b) { return pul_[a].t + (half - pul_[a].amp) / std::max(1e-12, pul_[b].amp - pul_[a].amp) * (pul_[b].t - pul_[a].t); };
+        for (size_t k = 0; k < pul_.size(); k++) {
+            const bool above = pul_[k].amp >= half;
+            if (above && !in) { in = true; cnt = 0; tStart = k ? cross(k - 1, k) : pul_[k].t; }
+            if (above) cnt++;
+            else if (in) { in = false; if (cnt >= 3) runs.push_back(cross(k - 1, k) - tStart); }
+        }
+        if (runs.empty()) return 0;
+        const double dwell = median(runs);
+        if (dwell > 0.5 * scan_) return 0;                    // a level that stays up for half a turn or more is not a beam
+        return dwell * 360.0 / scan_;
     }
     // the period of the pulse level (the beam passing): autocorrelation of the peak amplitudes resampled to 20 ms
     double scanPeriod() const {
@@ -165,7 +187,7 @@ private:
     }
     Decimator dec_; double rate_ = 1, pkT_ = 0, startT_ = 0, nextReport_ = kReportSec, lastPulseT_ = -1e9, lastPri_ = 0, candPri_ = 0; uint64_t n_ = 0, warm_ = 0, nPulses_ = 0;
     float mean_ = 0, var_ = 0, pk_ = 0, levelDb_ = -120; cf32 prevA_{0, 0}, acc_{0, 0}; bool in_ = false, have_ = false; int cnt_ = 0, seen_ = 0, staggerN_ = 0;
-    std::vector<float> seg_; std::vector<Pulse> pul_, history_; std::string cls_, cand_, lastEmit_; double pri_ = 0, pw_ = 0, scan_ = 0, prfHz_ = 0, spread_ = 0, ifHz_ = 0;
+    std::vector<float> seg_; std::vector<Pulse> pul_, history_; std::string cls_, cand_, lastEmit_; double pri_ = 0, pw_ = 0, scan_ = 0, beamDeg_ = 0, prfHz_ = 0, spread_ = 0, ifHz_ = 0;
 };
 }
 
