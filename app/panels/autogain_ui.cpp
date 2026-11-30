@@ -69,6 +69,14 @@ AgUi& forRx(int rxId) { return perReceiver<AgUi, kMaxReceivers>(rxId); }
 AgUi& S(const App& a) { return forRx(a.rxId); }
 
 const char* kModeNames[] = {"Off", "Auto", "Optimise once", "Safe start"};
+const char* kModeTips[] = {
+    "The gain stays where you set it. The meters keep running.",
+    "A slow continuous loop: keeps the ADC headroom the mode wants, cuts at once on an overload, raises the gain only while it buys sensitivity, "
+    "holds still while a decoder is locked, undoes a step that made the decoder worse. Touching a gain control turns it off.",
+    "Tries the gain range (and the stage splits) and keeps the gain with the best quality for this mode (MER / SNR while it locks, else the "
+    "SNR in the channel) that does not overload or create intermodulation. About 15-40 s; Undo puts the old gain back.",
+    "Starts at the lowest gain and ramps up until the noise floor rises (the antenna's noise is then above the radio's), stopping before "
+    "the ADC clips or intermodulation appears. The safest first setting for an unknown antenna."};
 
 std::string calKey(const DeviceInfo& d) { return d.serial.empty() ? d.name : d.serial; }
 bool radioOk(const App& a) { return a.devIdx >= 0 && a.devIdx < (int)a.devices.size() && a.devices[(size_t)a.devIdx].isRadio() && !a.devices[(size_t)a.devIdx].gainIsDigital(); }
@@ -258,7 +266,7 @@ void historyGraph(App& a, float w, float h) {
     }
 }
 
-void advancedPopup(App& a) {
+void advancedPopup(App& a, bool running) {
     AgUi& s = S(a);
     if (!ImGui::BeginPopup("##agadv")) return;
     bool changed = false;
@@ -270,6 +278,16 @@ void advancedPopup(App& a) {
     ImGui::TextDisabled("%s", s.c.target().why);
     ImGui::TextDisabled(tr("Now: %s, %s, %.1f dB"), ag::agModeName(s.run), ag::phaseName(s.c.phase()), s.c.current().totalDb);
     ImGui::PopTextWrapPos();
+    ImGui::Separator();
+    // the one-shot runs (they end by themselves; they need a running radio)
+    ImGui::TextDisabled("%s", tr("Advanced"));
+    for (int i = 2; i < 4; i++) {
+        const bool on = i == 2 ? s.oneShot == ag::AgMode::Once : s.oneShot == ag::AgMode::Safe;
+        ImGui::BeginDisabled(!running);
+        if (ImGui::Selectable(tr(kModeNames[i]), on)) { startMode(a, i == 2 ? ag::AgMode::Once : ag::AgMode::Safe); savePrefs(a); }
+        ImGui::EndDisabled();
+        if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) ImGui::SetTooltip("%s", tr(kModeTips[i]));
+    }
     ImGui::Separator();
     // targets and limits
     bool own = s.set.headroomDb >= 0;
@@ -623,35 +641,21 @@ void autogainControl(App& a, bool vertical, bool running) {
         ImGui::SetNextItemWidth(120 * gUi);
     }
     ImGui::BeginDisabled(!radioOk(a));
-    if (ImGui::BeginCombo("##agmode", tr(kModeNames[cur]))) {
-        for (int i = 0; i < 4; i++) {
-            const bool needRun = i >= 2;
-            ImGui::BeginDisabled(needRun && !running);
+    if (ImGui::BeginCombo("##agmode", tr(kModeNames[cur]))) {   // Off / Auto; Optimise once and Safe start are in the gear popup under Advanced
+        for (int i = 0; i < 2; i++) {
             if (ImGui::Selectable(tr(kModeNames[i]), i == cur)) {
                 if (i == 0) { if (s.oneShot != ag::AgMode::Off) startMode(a, ag::AgMode::Off); a.agcOn = false; agcReset(a); }
-                else if (i == 1) { if (s.oneShot != ag::AgMode::Off) startMode(a, ag::AgMode::Off); a.agcOn = true; agcReset(a); }
-                else startMode(a, i == 2 ? ag::AgMode::Once : ag::AgMode::Safe);
+                else { if (s.oneShot != ag::AgMode::Off) startMode(a, ag::AgMode::Off); a.agcOn = true; agcReset(a); }
                 savePrefs(a);
             }
-            ImGui::EndDisabled();
-            if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) {
-                static const char* tips[] = {
-                    "The gain stays where you set it. The meters keep running.",
-                    "A slow continuous loop: keeps the ADC headroom the mode wants, cuts at once on an overload, raises the gain only while it buys sensitivity, "
-                    "holds still while a decoder is locked, undoes a step that made the decoder worse. Touching a gain control turns it off.",
-                    "Tries the gain range (and the stage splits) and keeps the gain with the best quality for this mode (MER / SNR while it locks, else the "
-                    "SNR in the channel) that does not overload or create intermodulation. About 15-40 s; Undo puts the old gain back.",
-                    "Starts at the lowest gain and ramps up until the noise floor rises (the antenna's noise is then above the radio's), stopping before "
-                    "the ADC clips or intermodulation appears. The safest first setting for an unknown antenna."};
-                ImGui::SetTooltip("%s", tr(tips[i]));
-            }
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr(kModeTips[i]));
         }
         ImGui::EndCombo();
     }
     ImGui::EndDisabled();
     ImGui::SameLine(0, 4 * gUi);
     gear();
-    if (radioOk(a)) { syncContext(a); advancedPopup(a); }
+    if (radioOk(a)) { syncContext(a); advancedPopup(a, running); }
     if (s.oneShot != ag::AgMode::Off && s.c.active()) {
         ImGui::SameLine(0, 6 * gUi);
         char ov[48];
