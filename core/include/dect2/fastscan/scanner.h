@@ -31,6 +31,8 @@ struct FastScanConfig {
     double maxholdFallDbPerSec = 2;  // the max-hold trace falls at this rate (0: holds for ever)
     int threads = 0;                 // 0: the shared pool, 1: none (the result is the same)
     QualifyParams qualify;           // channel confirmation / spur / image rules
+    int revisitFactor = 4;           // after the first full pass hops with recent activity come this many times more often than quiet ones (< 2: off)
+    double revisitRecentSec = 10;    // a hit seen within this time counts as recent
     bool identifyNew = false;        // a new hit: stay on its hop for a moment and name the signal (sig_ident.h)
 };
 

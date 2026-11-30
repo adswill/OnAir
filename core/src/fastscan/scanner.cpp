@@ -251,6 +251,7 @@ bool FastScanner::run(sweep::SweepSource& src, const std::atomic<bool>* cancel, 
     int tuned = -1;
     size_t oi = 0;
     uint64_t pass = 0;
+    const std::vector<int> baseOrder = plan_.order;
     auto passStart = Clock::now();
     while (!(cancel && cancel->load())) {
         int hop = plan_.order[oi % plan_.order.size()];
@@ -297,6 +298,14 @@ bool FastScanner::run(sweep::SweepSource& src, const std::atomic<bool>* cancel, 
                 st_.passes = pass; st_.passSec = sec;
                 st_.mhzPerSec = sec > 0 ? plan_.coveredHz / 1e6 / sec : 0;
                 st_.hopsPerSec = sec > 0 ? (double)plan_.order.size() / sec : 0;
+            }
+            if (cfg_.revisitFactor > 1) {   // smart revisit: busy hops come round more often than quiet ones
+                std::lock_guard<std::mutex> g(m_);
+                const std::vector<int> w = hopWeights(plan_, tracker_.hits(), clock(), cfg_.revisitRecentSec, cfg_.revisitFactor);
+                bool busy = false;
+                for (int x : w) busy = busy || x > 1;
+                plan_.order = busy ? revisitOrder(w) : baseOrder;
+                oi = 0;
             }
             if (hk.onPass) hk.onPass(stats());
             if (hk.maxPasses > 0 && (int)pass >= hk.maxPasses) break;

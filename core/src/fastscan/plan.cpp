@@ -9,21 +9,18 @@
 namespace dect2 {
 namespace fastscan {
 
+RadioProfile profileFromCaps(const SweepCaps& c) {
+    RadioProfile r;
+    r.id = c.id; r.name = c.name; r.rateHz = c.maxRateHz; r.usableFrac = c.usableFrac; r.retuneSec = c.settleSec; r.minDwellSec = c.minDwellSec;
+    r.nativeSweep = c.hwSweep; r.nativeRetuneSec = c.hwHopLatencySec; r.dcFrac = c.dc == DcMode::None ? 0.0 : c.dcFrac;
+    r.edgeOverlapFrac = c.edgeOverlapFrac; r.discardSamples = discardSamplesFor(c, c.maxRateHz); r.dcMode = c.dc; r.minHz = c.minHz; r.maxHz = c.maxHz;
+    return r;
+}
+
 const std::vector<RadioProfile>& radioProfiles() {
     static const std::vector<RadioProfile> v = [] {
         std::vector<RadioProfile> p;
-        auto add = [&](const char* id, const char* name, double rate, double usable, double retune, double dwell, bool nat, double dc) {
-            RadioProfile r; r.id = id; r.name = name; r.rateHz = rate; r.usableFrac = usable; r.retuneSec = retune; r.minDwellSec = dwell; r.nativeSweep = nat; r.dcFrac = dc;
-            p.push_back(r);
-        };
-        //  id         name                        rate     usable retune  dwell   native dc
-        add("rtlsdr",  "RTL-SDR (R820T/E4000)",    2.56e6,  0.75,  0.015,  0.002,  false, 0.02);
-        add("airspy",  "Airspy R2 / Mini",         10e6,    0.80,  0.008,  0.001,  false, 0.0);
-        add("hackrf",  "HackRF One / Pro",         20e6,    0.75,  0.010,  0.0005, true,  0.02);
-        add("sdrplay", "SDRplay RSP",              8e6,     0.85,  0.010,  0.001,  false, 0.0);
-        add("wide",    "BladeRF / LimeSDR / USRP", 20e6,    0.80,  0.010,  0.0005, false, 0.02);
-        add("pluto",   "PlutoSDR (USB 2)",         4e6,     0.75,  0.006,  0.002,  false, 0.02);
-        add("generic", "Other radio",              2.4e6,   0.70,  0.020,  0.002,  false, 0.02);
+        for (const SweepCaps& c : allSweepCaps()) p.push_back(profileFromCaps(c));
         return p;
     }();
     return v;
@@ -34,21 +31,8 @@ const RadioProfile& radioProfile(const std::string& id) {
     return radioProfiles().front();
 }
 
-RadioProfile profileForBoard(const std::string& boardIn, double maxRate) {
-    std::string b;
-    for (char c : boardIn) b += (char)std::tolower((unsigned char)c);
-    auto has = [&](const char* s) { return b.find(s) != std::string::npos; };
-    std::string id = "generic";
-    if (has("hackrf")) id = "hackrf";
-    else if (has("rtl")) id = "rtlsdr";
-    else if (has("airspyhf") || has("airspy hf")) id = "generic";
-    else if (has("airspy")) id = "airspy";
-    else if (has("sdrplay") || has("rsp")) id = "sdrplay";
-    else if (has("pluto")) id = "pluto";
-    else if (has("blade") || has("lime") || has("usrp") || has("b2")) id = "wide";
-    RadioProfile r = radioProfile(id);
-    if (maxRate > 0 && r.rateHz > maxRate) r.rateHz = maxRate;
-    return r;
+RadioProfile profileForBoard(const std::string& board, double maxRate) {
+    return profileFromCaps(sweepCapsForBoard(board, maxRate));
 }
 
 long FastPlan::binOf(double hz) const {
@@ -72,6 +56,7 @@ FastPlan planFast(const FastPlanConfig& c, const RadioProfile& r) {
     p.binHz = r.rateHz / p.fftSize;
     const double usable = c.cropFrac >= 0 ? 1.0 - 2.0 * std::min(0.45, c.cropFrac) : r.usableFrac;
     p.binsPerHop = std::max<size_t>(2, (size_t)std::floor(p.fftSize * usable) & ~(size_t)1);
+    p.overlapBins = (size_t)std::floor(std::min(0.5, std::max(0.0, r.edgeOverlapFrac)) * (double)p.binsPerHop);
     p.settleSec = c.settleSec >= 0 ? c.settleSec : (r.nativeSweep ? r.nativeRetuneSec : r.retuneSec);
     p.dwellSec = std::max(c.dwellSec, r.minDwellSec);
     const double step = p.fftSize * 0.5;
@@ -92,16 +77,26 @@ FastPlan planFast(const FastPlanConfig& c, const RadioProfile& r) {
     for (const auto& b : bands) {
         const size_t b0 = (size_t)std::max(0.0, std::floor((b.loHz - lo) / p.binHz + 0.5));
         const size_t b1 = std::min(p.totalBins, (size_t)std::floor((b.hiHz - lo) / p.binHz) + 1);
-        for (size_t first = b0; first < b1; first += p.binsPerHop) {
+        auto emit = [&](size_t first, size_t nb) {
             Hop h;
-            h.firstBin = first; h.nBins = std::min(p.binsPerHop, b1 - first);
+            h.firstBin = first; h.nBins = nb;
             h.centerHz = lo + (first + p.binsPerHop / 2) * p.binHz;
             h.loHz = lo + first * p.binHz; h.hiHz = lo + (first + h.nBins - 1) * p.binHz;
+            h.dcBin = r.dcMode == DcMode::None ? -1 : (int)(p.binsPerHop / 2);
             bool whole = false;
             for (const auto& e : c.exclusions) if (h.loHz >= e.loHz && h.hiHz <= e.hiHz) whole = true;
-            if (whole) continue;
+            if (whole) return;
             for (const auto& q : c.priority) if (h.hiHz >= q.loHz && h.loHz <= q.hiHz) h.priority = true;
             p.hops.push_back(h);
+        };
+        const size_t adv = std::max<size_t>(1, p.binsPerHop - p.overlapBins);
+        if (p.overlapBins == 0 || b1 - b0 <= p.binsPerHop) {
+            for (size_t first = b0; first < b1; first += p.binsPerHop) emit(first, std::min(p.binsPerHop, b1 - first));
+        } else {   // overlapping hops; the last one is shifted back so it is a whole hop that ends at the end of the range
+            for (size_t first = b0;; first += adv) {
+                if (first + p.binsPerHop >= b1) { emit(b1 - p.binsPerHop, p.binsPerHop); break; }
+                emit(first, p.binsPerHop);
+            }
         }
     }
     std::sort(p.hops.begin(), p.hops.end(), [](const Hop& a, const Hop& b) { return a.firstBin < b.firstBin; });
@@ -158,6 +153,37 @@ std::string guessMode(double hz, double bwHz) {
     if (hz >= 118e6 && hz <= 137e6) return "am";
     if (hz >= 225e6 && hz <= 400e6) return "am";   // the military UHF air band (AM; the 328.6 - 335.4 MHz glide slopes are AM too)
     return "fm";
+}
+
+}  // namespace fastscan
+}  // namespace dect2
+
+namespace dect2 {
+namespace fastscan {
+
+std::vector<int> revisitOrder(const std::vector<int>& weight) {
+    struct K { double key; int hop; };
+    std::vector<K> ks;
+    for (size_t i = 0; i < weight.size(); i++) {
+        const int w = std::max(1, weight[i]);
+        for (int k = 0; k < w; k++) ks.push_back({((double)k + ((double)i + 0.5) / (double)weight.size()) / (double)w, (int)i});
+    }
+    std::stable_sort(ks.begin(), ks.end(), [](const K& a, const K& b) { return a.key < b.key; });
+    std::vector<int> o;
+    o.reserve(ks.size());
+    for (const K& k : ks) o.push_back(k.hop);
+    return o;
+}
+
+std::vector<int> hopWeights(const FastPlan& p, const std::vector<Hit>& hits, double nowSec, double recentSec, int factor) {
+    std::vector<int> w(p.hops.size(), 1);
+    if (factor < 2) return w;
+    for (const Hit& h : hits) {
+        if (!h.active && !(h.lastSeen > 0 && nowSec - h.lastSeen <= recentSec)) continue;
+        for (size_t i = 0; i < p.hops.size(); i++)
+            if (h.freqHz >= p.hops[i].loHz && h.freqHz <= p.hops[i].hiHz) w[i] = factor;
+    }
+    return w;
 }
 
 }  // namespace fastscan
