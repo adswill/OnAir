@@ -7832,7 +7832,6 @@ rotate	drehen
 Turn the picture 90 degrees clockwise (key ]). Applies to the picture on the screen and to the PNGs saved from now on; the setting is remembered.	Das Bild um 90 Grad im Uhrzeigersinn drehen (Taste ]). Gilt für das Bild auf dem Bildschirm und für die ab jetzt gespeicherten PNGs; die Einstellung wird gespeichert.
 Turn the picture 90 degrees counter-clockwise (key [).	Das Bild um 90 Grad gegen den Uhrzeigersinn drehen (Taste [).
 180##faxr2	180##faxr2
-Turn the picture upside down (key \). Many stations are received with the picture the wrong way up.	Das Bild auf den Kopf drehen (Taste \). Viele Stationen werden mit dem Bild verkehrt herum empfangen.
 phase	Phase
 Slides the whole picture sideways, wrapping round, like the phase control of other fax programs. Use it when the black bar of the left margin sits in the middle. Shown at once and applied to the PNGs you save.	Verschiebt das ganze Bild seitlich und umlaufend, wie die Phasenregelung anderer Fax-Programme. Verwenden Sie sie, wenn der schwarze Balken des linken Randes in der Mitte liegt. Wird sofort angezeigt und auf die gespeicherten PNGs angewandt.
 auto##faxpha	automatisch##faxpha
