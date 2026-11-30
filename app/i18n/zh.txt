@@ -11712,3 +11712,492 @@ The fastest radio scans. The others listen or decode what it finds. Pick a role 
 The hunt looks at this channel every N seconds, between two ranges. Empty: off.	搜寻每 N 秒检查一次此频道，位于两个范围之间。留空：关闭。
 The network tuner is not reachable from the network.	网络中无法访问网络调谐器。
 The radio hops over the ranges. A signal that proves its mode is caught: the radio parks on it and decodes, then the hunt goes on.	电台在各个范围间跳转。验证出模式的信号会被捕获：电台停留在其上并解码，然后搜寻继续。
+
+# 4.9 batch 2 (translations of the remaining UI texts)
+\#name or channel name	#名称或频道名
+%d vehicles	%d 辆车
+%llu saved, last: %s	已保存 %llu 条，最近：%s
+%s - %s  max %.0fÂ°  %d:%02d  %s > %s	%s - %s  最大 %.0f°  %d:%02d  %s > %s
+(not named yet)	（尚未命名）
+(silence, noise, repeats)	（静音、噪声、重复）
+(too slow)	（太慢）
+(unnamed network)	（未命名网络）
+-%.1f dB	-%.1f dB
+11 m / CB band	11 米 / CB 波段
+15 or 144:5.2, 433:5.4	15 或 144:5.2，433:5.4
+283.5 - 325 kHz, 0.5 kHz steps	283.5 - 325 kHz，步长 0.5 kHz
+3-D comb (still pictures)	三维梳状滤波（静态图像）
+A %s  %.1f dBFS	A %s  %.1f dBFS
+A 10 MHz overview made by scanning in steps. Decoding pauses while it scans; click a signal in it to tune there.	按步进扫描生成的 10 MHz 概览。扫描时解码暂停；点击其中的信号即可调谐到该处。
+A CSV with one station per line: ident, frequency in kHz, latitude, longitude, name. A heard beacon matches a station with the same ident and a frequency within 1 kHz.	每行一个电台的 CSV：标识、频率（kHz）、纬度、经度、名称。收到的信标与标识相同且频率相差在 1 kHz 以内的电台即匹配。
+A narrow band-stop at this frequency, in front of the spectrum and the decoders: a birdie is removed. The spectrum shows the signal after the notch, so it reads low there. Edit or remove it in the Auto gain options (Notches).	在频谱和解码器前面对该频率做窄带陷波：去除干扰音。频谱显示陷波后的信号，因此该处读数偏低。可在自动增益选项（陷波）中编辑或删除。
+A network needs both MCC and MNC (or neither).	网络需要同时填写 MCC 和 MNC（或都不填）。
+A row passes when its measured depth reaches the limit. Empty: no limit. Carrier leak and opposite sideband are under the tone; IMD under PEP.	测得深度达到限值的行即通过。留空：无限值。载波泄漏和反向边带低于音调；互调低于 PEP。
+A stream without a header is only I and Q, one after the other: say what they are and how fast they come. Nothing in it says the frequency, so it is the one set in OnAir: set there what the sender is tuned to. Skip bytes: left out in front of every datagram (UDP) or of the connection (TCP), for a sender that puts something of its own there.	没有文件头的数据流只有 I 和 Q 交替排列：请说明它们是什么以及速率多少。流中没有频率信息，因此使用 OnAir 中设置的频率：请在此设置发送端的调谐频率。跳过字节：在每个数据报（UDP）或连接（TCP）前去掉的字节，用于发送端自带额外内容的情况。
+A system notification when the beacon is heard in two checks in a row (opening) and when it is gone for two checks (end).	信标连续两次检测到时（开始）和连续两次消失时（结束）发出系统通知。
+ACARS in short burst data (%llu packets)	短突发数据中的 ACARS（%llu 个数据包）
+ALE channel	ALE 信道
+ALE channels	ALE 信道
+AMBE+2 plug-in. Encrypted calls are shown as ENC and not decoded.	AMBE+2 插件。加密通话显示为 ENC，不解码。
+AMBE+2 through the mbelib you installed. Encrypted calls are not decoded.	通过已安装的 mbelib 使用 AMBE+2。加密通话不解码。
+About 6 s on each channel, so a whole frame fits. Every station heard is listed once with its strongest frequency; Stop keeps the list.	每个信道约 6 秒，以便容纳完整一帧。每个收到的电台按其最强频率列出一次；按停止保留列表。
+About rules	关于规则
+About the Doppler fit	关于多普勒拟合
+About the sample rate	关于采样率
+About this mode	关于此模式
+Accept commands over MQTT	通过 MQTT 接收命令
+Access barring, data: %s	接入限制，数据：%s
+Access barring, signalling: %s	接入限制，信令：%s
+Access barring: emergency calls %s	接入限制：紧急呼叫 %s
+Access flags: ACS %s, NECI %s	接入标志：ACS %s，NECI %s
+Active: ENR %.2f dB at %.3f MHz	有效：ENR %.2f dB，位于 %.3f MHz
+Activity by hour	按小时统计的活动
+Adaptive deinterlace	自适应去隔行
+Add a rule	添加规则
+Add, remove, reorder and enable the channels the scan visits. Reset to defaults restores the built-in list.	添加、删除、重新排序并启用扫描访问的信道。恢复默认会还原内置列表。
+Adds the name, or replaces the name for the same number and network. Leave MCC and MNC empty for a name that applies on every network.	添加名称，或替换同一号码和网络的名称。若名称适用于所有网络，请将 MCC 和 MNC 留空。
+Adds this channel from your last scan to the public list. You see exactly what is sent first.	将上次扫描中的此信道添加到公共列表。发送前您可以看到具体内容。
+Advertised channels	已公布的信道
+Advertisements	广告
+After (s)	之后（秒）
+Aim point (the landing) only	仅瞄准点（落点）
+Aircraft heard only as radar replies: no position, so they are not on the map.	仅收到雷达应答的飞机：没有位置，因此不在地图上。
+Alerts once when an aircraft enters the distance and altitude band around the receiver position (the station). Off by default.	飞机进入接收机位置（电台）周围的距离和高度范围时提醒一次。默认关闭。
+Alerts once when an aircraft enters the distance and altitude band around the receiver position. Off by default.	飞机进入接收机位置周围的距离和高度范围时提醒一次。默认关闭。
+Altitude above home (m)	离家高度（米）
+An OpenWebRX web SDR on the internet or your network (port 8073). OnAir takes the server's demodulated 12 kHz audio for the channel you tune (USB, LSB, AM or narrow FM, set under Radio settings), so it suits narrow modes such as FT8, WSPR, RTTY or SSTV, not wide ones. No password is used. Leave when you are done: servers have few user slots.	互联网或您的网络上的 OpenWebRX 网络 SDR（端口 8073）。OnAir 取用服务器为您调谐的信道解调后的 12 kHz 音频（USB、LSB、AM 或窄带 FM，在无线电设置中设定），因此适合 FT8、WSPR、RTTY 或 SSTV 等窄带模式，不适合宽带模式。不使用密码。用完请退出：服务器的用户名额很少。
+Analysis bandwidth around the centre. A narrower one lowers the noise, a wider one finds the beacon further from the centre. Restarts the detector.	中心周围的分析带宽。较窄的带宽噪声更低，较宽的带宽可找到离中心更远的信标。会重启检测器。
+Announcement	播报
+Announcement channel	播报信道
+Announcement channel from	播报信道来自
+Append every decoded UAT frame, one line each (-hex; downlink, +hex; uplink, rs=N; for corrected bytes), to a file in the recordings folder, uat/uat-raw-<date>.txt.	将每个解码的 UAT 帧（每行一帧，-hex 表示下行，+hex 表示上行，rs=N 表示纠正字节数）追加到录音文件夹中的文件 uat/uat-raw-<日期>.txt。
+Area %d: MCCH every %d frames at offset %d, changes every %d frames, MCS %d, non-MBSFN %d symbols	区域 %d：MCCH 每 %d 帧，偏移 %d，每 %d 帧变化一次，MCS %d，非 MBSFN %d 个符号
+Arrival ATIS	到达 ATIS
+Asks the public SondeHub predictor (Tawhiri) once for the selected sonde and draws its landing point and path dotted, next to OnAir's own prediction. Nothing is asked until you press it, and nothing repeats unless the tick box above is on. Needs a network connection; if it fails, the reason is shown on the map.	向公共 SondeHub 预测器（Tawhiri）为所选探空仪查询一次，并在 OnAir 自身预测旁以虚线绘制其落点和路径。按下前不会查询，除非上方复选框已勾选，否则不会重复。需要网络连接；若失败，原因会显示在地图上。
+Audio (transcribe what I am listening to)	音频（转写我正在收听的内容）
+Auto measures the width of the carrier in the spectrum. Set it by hand for weak or narrow carriers.	自动在频谱中测量载波宽度。对于弱载波或窄载波请手动设置。
+Auto never opens this carrier by itself. Undo it in Blacklist.	自动模式绝不会自行打开此载波。可在黑名单中撤销。
+Auto tries every channel width. The 1523 kHz width needs a sample rate of 2 Msps or more.	自动尝试每种信道宽度。1523 kHz 宽度需要 2 Msps 或更高的采样率。
+Auto, on air: %s	自动，正在播出：%s
+Auto, watching: %s	自动，监视中：%s
+Auto-save pictures	自动保存图像
+Auto: waiting for a carrier to key up.	自动：等待载波键控开启。
+Average word confidence reported by the speech recognizer; not a guarantee of accuracy.	语音识别器报告的平均词置信度；并不保证准确。
+B %s  %.1f dBFS	B %s  %.1f dBFS
+Back to receiving	返回接收
+Battery voltage (V)	电池电压（V）
+Baud rate (10 - 9600)	波特率（10 - 9600）
+Beacon heard again	信标再次收到
+Beacon no longer heard	信标不再收到
+Beacons heard	收到的信标
+Before (s)	之前（秒）
+Before using transcripts	使用转写前
+Black-listed PCIs: %s	黑名单 PCI：%s
+Blacklist	黑名单
+Bookmark removed.	书签已删除。
+Bookmark stored.	书签已保存。
+Brake pipe pressure in kPa of this train, oldest reading on the left	本列车的制动管压力（kPa），最早的读数在左侧
+Brake pressure trend	制动压力趋势
+Broadcast Code (up to 16 characters)	广播码（最多 16 个字符）
+Broadcasts	广播
+CAT baud	CAT 波特率
+CAT on a serial port (Kenwood TS-2000, for OmniRig)	串口 CAT（Kenwood TS-2000，用于 OmniRig）
+CAT port	CAT 端口
+CAT port open	CAT 端口已打开
+CATS: 9600 bd 2-FSK, the frequency is set in the tuning bar	CATS：9600 bd 2-FSK，频率在调谐栏中设置
+COM8, /dev/ttyUSB0 or a pty. Pair it with a virtual COM port (com0com, VSPE) and set OmniRig's rig type to Kenwood TS-2000 on the other end.	COM8、/dev/ttyUSB0 或伪终端。请与虚拟串口（com0com、VSPE）配对，并在另一端将 OmniRig 的电台类型设为 Kenwood TS-2000。
+Caption appearance	字幕外观
+Caption generation	字幕生成
+Captions are generated locally with the offline speech model and shown on the receiver. They are kept in memory unless you save them. Music is skipped.	字幕使用离线语音模型在本机生成并显示在接收机上。除非您保存，否则仅保存在内存中。音乐会被跳过。
+Captions:	字幕：
+Carriers listed here are never opened by Auto. Block one from the seen carriers below, or type its frequency.	此处列出的载波绝不会被自动打开。可从下方已见载波中屏蔽一个，或输入其频率。
+Cell reselection: CBQ %s, reselect offset %d dB, temporary offset %d dB, penalty time code %d	小区重选：CBQ %s，重选偏移 %d dB，临时偏移 %d dB，惩罚时间代码 %d
+Check signal	检查信号
+Clear markers	清除标记
+Click a broadcast to select it.	点击广播以选中。
+Click to tune the radio to this frequency and listen.	点击将电台调谐到此频率并收听。
+Controls  â´	控件  ▴
+Controls  â¾	控件  ▾
+Copy reports	复制报告
+Core network	核心网
+Could not read that file	无法读取该文件
+Current receiver audio in other supported modes (FM, AM, amateur, CB, digital voice ...). Airband and Marine VHF use their own source switches.	其他受支持模式（FM、AM、业余、CB、数字语音等）中的当前接收机音频。航空波段和海事 VHF 使用各自的源开关。
+Custom baud and shift (advanced)	自定义波特率和频移（高级）
+DMR uses AMBE+2. Install the plug-in from the help. Calls are still found and logged.	DMR 使用 AMBE+2。请从帮助中安装插件。通话仍会被找到并记录。
+DVB-NIP: internet data sent over a DVB-S2 satellite carrier. Set the carrier in the tuning bar.	DVB-NIP：通过 DVB-S2 卫星载波发送的互联网数据。请在调谐栏中设置载波。
+Data feeds > My station	数据输出 > 我的电台
+Data feeds > Serial / NMEA output	数据输出 > 串口 / NMEA 输出
+Delta  %+.3f MHz  %+.1f dB	偏差  %+.3f MHz  %+.1f dB
+Demodulates the FM sound with a phase-locked loop instead of the discriminator, which can keep the sound at weaker signals. Off keeps the classic demodulator.	用锁相环而非鉴频器解调 FM 声音，在较弱信号下也能保持声音。关闭则使用经典解调器。
+Departure ATIS	出发 ATIS
+Detected from the signal only. The data cannot be decoded: PACTOR-II, -III and -IV are proprietary (SCS) and their coding is not public. The PACTOR-II / -III / -IV modes show the symbols.	仅从信号中检测。数据无法解码：PACTOR-II、-III 和 -IV 为专有协议（SCS），其编码未公开。PACTOR-II / -III / -IV 模式仅显示符号。
+Direct messages are readable only with your own node key (Voice keys window). Others show as encrypted for the recipient.	直接消息只能用您自己的节点密钥（语音密钥窗口）读取。其他消息对收件人显示为加密。
+Download the "RSA Application Programming Interface (API) for 64-bit Windows" from tek.com (Support > Software, search for "RSA API") and install it; it goes to C:\\Tektronix\\RSA_API and brings the USB driver.	从 tek.com 下载“适用于 64 位 Windows 的 RSA 应用程序编程接口（API）”（支持 > 软件，搜索“RSA API”）并安装；它会安装到 C:\\Tektronix\\RSA_API，并附带 USB 驱动程序。
+Dual AD9361 (RX1 + RX2, Pluto clone)	双 AD9361（RX1 + RX2，Pluto 克隆）
+Dual AD9361: 	双 AD9361：
+Each burst that looks like a beacon, decoded or not, is saved as a WAV file (I and Q, 32 kHz, the carrier at zero, 400 bit/s phase modulation) in %s	每个看起来像信标的突发（无论是否解码）都以 WAV 文件保存（I 和 Q，32 kHz，载波位于零，400 bit/s 相位调制）到 %s
+Each station whose beacon was valid since the receiver started: last heard, beacon frames and best SNR.	自接收机启动以来信标有效的每个电台：最近收到时间、信标帧数和最佳信噪比。
+Echo Doppler at tuned frequency	调谐频率处的回波多普勒
+Enable Translate to English under Transcription and select a multilingual model to get translated captions.	在转写下启用“翻译为英语”并选择多语言模型以获得翻译字幕。
+Enable speech recognition for the selected sources.	为所选来源启用语音识别。
+Ends the picture being drawn.	结束正在绘制的图像。
+Engine information	引擎信息
+English-only models	仅英语模型
+Enhance video	增强视频
+Every aircraft with a position as a point and every track as a line, for Google Earth (KML) or a GPS app (GPX)	每架有位置的飞机作为点、每条航迹作为线，用于 Google Earth（KML）或 GPS 应用（GPX）
+Every aircraft with a position as a point, for Google Earth (KML) or a GPS app (GPX)	每架有位置的飞机作为点，用于 Google Earth（KML）或 GPS 应用（GPX）
+Every good frame as received (PSDU with its FCS, never decrypted) goes to zigbee_frames.pcap (thread_frames.pcap in Thread) in the data folder: classic libpcap, link type 195, one record per frame. Open it in Wireshark. Switching it on again starts a new file.	每个接收正确的帧（带 FCS 的 PSDU，从不解密）都写入数据文件夹中的 zigbee_frames.pcap（Thread 为 thread_frames.pcap）：经典 libpcap 格式，链路类型 195，每帧一条记录。可用 Wireshark 打开。重新开启时会开始新文件。
+Every ring alert with a position as a point, for Google Earth (KML) or a GPS app (GPX)	每个带位置的环形告警作为点，用于 Google Earth（KML）或 GPS 应用（GPX）
+Every vessel with a position as a point and every track as a line, for Google Earth (KML) or a GPS app (GPX)	每艘有位置的船舶作为点、每条航迹作为线，用于 Google Earth（KML）或 GPS 应用（GPX）
+Export ...	导出...
+Export keys...	导出密钥...
+ExpressLRS valid packets per second	ExpressLRS 每秒有效数据包数
+Extended neighbours: ARFCN list:	扩展邻区：ARFCN 列表：
+Extra sharpening that fades out as the noise rises and stops above a limit, so noise is not sharpened (Full). 0 = off.	额外锐化：随噪声增加逐渐减弱，超过限值后停止，因此噪声不会被锐化（完整）。0 = 关闭。
+FELiNET	FELiNET
+FLARM proximity	FLARM 接近告警
+Field positions	现场位置
+Find AM signals	查找 AM 信号
+Find AM signals in this span	在此范围内查找 AM 信号
+First channel (MHz)	首个信道（MHz）
+FleetSync IDs	FleetSync 标识
+FleetSync is the 1200 bit/s data burst of Kenwood radios that sends the fleet and unit number at the start of a transmission (FleetSync and FleetSync II). Any FM carrier in the span is followed; each burst appears in the list below. Only the fleet and unit number are decoded: the message type, status text and position bits of the burst are shown as raw words because their layout is not published.	FleetSync 是 Kenwood 电台的 1200 bit/s 数据突发，在发射开始时发送车队和单位编号（FleetSync 和 FleetSync II）。范围内的任何 FM 载波都会被跟踪；每个突发显示在下方列表中。仅解码车队和单位编号：由于其格式未公开，突发中的消息类型、状态文本和位置位以原始字显示。
+For a map program that takes a GPS over a serial port. Sends $GPGGA and $GPRMC once a second for the sonde chosen in the list, and nothing while it has no position. Off by default.	用于通过串口接收 GPS 的地图程序。针对列表中所选探空仪每秒发送 $GPGGA 和 $GPRMC；没有位置时不发送。默认关闭。
+For topo-map software that takes several GPS streams: the predicted way from the sonde to its landing, as GPS positions one after the other, starting over after the landing. Off by default.	用于接收多路 GPS 数据流的地形图软件：探空仪到落点的预测路径，以依次排列的 GPS 位置发送，落地后重新开始。默认关闭。
+From > to	从 > 到
+From channel	起始信道
+GERAN %s ARFCN %s (prio %s, Qrxlevmin %d dBm)	GERAN %s ARFCN %s（优先级 %s，Qrxlevmin %d dBm）
+GERAN reselection: %d s	GERAN 重选：%d 秒
+GPRS cell options (octets 7 - 23): %s	GPRS 小区选项（第 7 - 23 字节）：%s
+GPS bytes after the fields	字段之后的 GPS 字节
+GSE frames	GSE 帧
+Give a number (1 to 16777215) and a name.	请输入编号（1 至 16777215）和名称。
+Hang time	保持时间
+Hear it now without adding it to the list.	无需加入列表即可立即收听。
+Heard on	收听于
+Height the online predictor assumes the balloon bursts at, while the sonde still climbs. Kilometres. Typical 25 to 35 (a 350 g balloon: about 30).	在线预测器假定探空气球爆裂的高度，探空仪此时仍在上升。单位为公里。典型值 25 至 35（350 克气球约 30）。
+Hop across the band	在整个频段内跳频
+Hop channels heard	收到的跳频信道
+Hop pattern	跳频图样
+Hours: one bar per hour of the day (local time) for each channel: how long it was active then, summed over the days kept. The tallest bar is the busiest hour.	小时：每个信道每天每小时一个条形，表示该时段活跃的时长，并对保留的各天求和。最高的条形为最繁忙的时段。
+How far below the sonde the wind it is drifting in now is still trusted before the wind measured on the way up takes over again. Metres. Typical 600 m.	在上升途中测得的风重新接管之前，探空仪下方多远仍采用其当前漂移所处的风。单位为米。典型值 600 米。
+How fast the parachute falls near the ground, assumed by the online predictor before the burst. Metres per second. Typical 5 (RS41 about 5, DFM about 6).	在线预测器在爆裂前假定的降落伞在地面附近的下落速度。单位为米每秒。典型值 5（RS41 约 5，DFM 约 6）。
+How much the wind you measured on the way up is assumed to have changed per hour. It does not move the landing point: it widens the uncertainty circles. m/s per hour, typical 1.	假定上升途中测得的风每小时的变化量。它不会移动落点，只会扩大不确定性圆圈。单位为米每秒每小时，典型值 1。
+How the prediction works	预测原理
+How to select	如何选择
+How wide the search is. Each 90 kHz channel costs CPU time: on a slow computer that lags, choose fewer channels (centred on the dial).	搜索范围有多宽。每个 90 kHz 信道都会占用 CPU 时间：在较慢的电脑上若出现卡顿，请选择较少的信道（以刻度为中心）。
+Identification and measurements only: the Crossfire radio protocol is not published, so no packet is decoded and nothing is shown of what the link carries. A link is named only when its hop pattern matches the 150 Hz mode. Use a capture of at least 6 Msps so enough hop channels are heard.	仅识别与测量：Crossfire 无线协议未公开，因此不解码任何数据包，也不显示链路承载的内容。仅当跳频图样与 150 Hz 模式匹配时才会命名链路。请使用至少 6 Msps 的采集，以便收到足够的跳频信道。
+Import ...	导入...
+Import keys...	导入密钥...
+Import stations...	导入电台...
+In window	在窗口内
+Include in the scan	包含在扫描中
+Inferred from the control blocks. The maker publishes no description.	由控制块推断。厂商未公布说明。
+Join control	加入控制
+Keep at most (clips)	最多保留（片段）
+Keeps only the DRM channel width and drops the AM stations beside it. 10 kHz: most DRM30 broadcasts. The box in the spectrum follows this choice (off: the occupancy found in the signal). The receiver still detects the occupancy itself. Changing it restarts the search.	仅保留 DRM 信道宽度，去掉旁边的 AM 电台。10 kHz：大多数 DRM30 广播。频谱中的方框跟随此选择（关闭：采用信号中发现的占用情况）。接收机仍会自行检测占用情况。更改后会重新开始搜索。
+Keeps the selected sonde in a KML file and rewrites it every 5 seconds, with the path drawn down to the ground, the burst, the position now and the predicted course. Google Earth reloads it by itself after you open the link file once.	将所选探空仪保存在 KML 文件中，每 5 秒重写一次，包括下落至地面的路径、爆裂点、当前位置和预测航向。打开一次链接文件后，Google Earth 会自动重新加载。
+Keying trend	键控趋势
+Last frame	最后一帧
+Less noise on weak signals: earlier pictures are blended in along the motion, so moving edges stay sharp. Off for strong signals.	弱信号下噪声更少：较早的图像沿运动方向混合，因此运动边缘保持清晰。强信号时关闭。
+Library version	库版本
+Light: less noise, cheap. Full: also repairs combing, cleans colour edges, sharpens. Works live and on recordings.	轻度：降噪，开销小。完整：还修复梳状痕迹、清理色边并锐化。可用于实时和录音。
+Lightning %.0f km %s	雷电 %.0f km %s
+Lightning alarm	雷电告警
+Limit (dBc)	限值（dBc）
+Limit check (dB under the reference)	限值检查（低于参考的 dB）
+Limit, 99 % bandwidth (0 = none)	限值，99% 带宽（0 = 无）
+Lines skipped	跳过的行
+Link state (0 none, 1 heard, 2 decoded)	链路状态（0 无，1 已收到，2 已解码）
+Listen to this too	也收听此信号
+Live Google Earth...	实时 Google Earth...
+Loaded %zu platform names (%zu rows skipped).	已加载 %zu 个平台名称（跳过 %zu 行）。
+Loads a CSV of platform names: address (8 hex digits), name, latitude, longitude, agency. The file is kept in the data folder, and the names replace the addresses.	加载平台名称 CSV：地址（8 位十六进制）、名称、纬度、经度、机构。文件保存在数据文件夹中，名称将替换地址。
+Lock out of the scan	排除在扫描之外
+Look %.0fÂ°, beamwidth %.0fÂ°, noise gain %.1f dB	朝向 %.0f°，波束宽度 %.0f°，噪声增益 %.1f dB
+Looking for the announcement channel. It can take a few seconds once the carrier is locked.	正在查找播报信道。载波锁定后可能需要几秒钟。
+Looks at every 25 kHz channel of the capture for a minute and a half and lists those that send POCSAG or FLEX with their speed and page count. Click a row to tune to it.	在采集中每个 25 kHz 信道上监听约一分半钟，列出发送 POCSAG 或 FLEX 的信道及其速率和页数。点击某行即可调谐到该信道。
+Looks for AM signals in everything the radio shows, whatever the width or the band: airband, shortwave, medium wave, CB.	在电台显示的所有内容中查找 AM 信号，不论宽度或频段：航空、短波、中波、CB。
+Lost (bad CRC)	丢失（CRC 错误）
+MBMS areas: %d	MBMS 区域：%d
+MDC-1200 is the 1200 bit/s data burst of Motorola radios that sends the unit ID when the key is pressed or released. Any FM carrier in the span is followed; the ID appears in the list below. FleetSync (Kenwood) has its own mode.	MDC-1200 是摩托罗拉电台的 1200 bit/s 数据突发，在按下或松开话筒键时发送单位标识。范围内的任何 FM 载波都会被跟踪；标识显示在下方列表中。FleetSync（Kenwood）有自己的模式。
+Max power %s, CSG %s, IMS emergency %s	最大功率 %s，CSG %s，IMS 紧急 %s
+Mode S only	仅 Mode S
+Model missing: download a speech model (Transcripts > Show settings > Speech model).	缺少模型：请下载语音模型（转写 > 显示设置 > 语音模型）。
+Model status	模型状态
+Moon azimuth	月球方位角
+Moon elevation	月球仰角
+Motion denoise	运动降噪
+Moved: use Advanced > Calibrate frequency	已移动：请使用 高级 > 校准频率
+Moved: use Signal check (was Checkup)	已移动：请使用信号检查（原为 检查）
+Moved: use the (?) tips (was Concepts glossary)	已移动：请使用 (?) 提示（原为 概念术语表）
+Multilingual models	多语言模型
+Mutes the FM sound between words, where only noise is left. Off keeps all sound. At weak signals it can also mute speech.	在词与词之间静音 FM 声音，此时只剩噪声。关闭则保留全部声音。弱信号时也可能使语音静音。
+NMEA GPS output of the selected sonde	所选探空仪的 NMEA GPS 输出
+Names of the channels other people shared for your country and city (Scan > Shared channels). Turning it on downloads that list from github.com/adswill/OnAir-channels.	他人为您所在国家和城市分享的信道名称（扫描 > 共享信道）。开启后会从 github.com/adswill/OnAir-channels 下载该列表。
+Network ID	网络 ID
+Network heard now:	当前收到的网络：
+Network information	网络信息
+Newest symbols: timing recovered and power normalised, no equaliser yet	最新符号：已恢复定时并归一化功率，尚无均衡器
+Next moonrise (local)	下一次月出（本地）
+Next moonset (local)	下一次月落（本地）
+Nickname	昵称
+No AM signal found yet.	尚未找到 AM 信号。
+No bookmarks yet. Press the star by the frequency to keep this one.	尚无书签。按频率旁的星标即可保存此频率。
+No platform rows found: use address, name, lat, lon, agency.	未找到平台数据行：请使用 地址、名称、纬度、经度、机构 列。
+No speech model installed or selected.	未安装或选择语音模型。
+Noise source (ENR)	噪声源（ENR）
+Not an ALE channel: 1500 to 30000 kHz.	不是 ALE 信道：1500 至 30000 kHz。
+Not first	非首位
+Not loaded	未加载
+Notch (follows the tuning). The spectrum shows the signal after the notch, so a carrier under it reads low here.	陷波（跟随调谐）。频谱显示陷波后的信号，因此其下方的载波在此处读数偏低。
+Notch (stays at this RF frequency). The spectrum shows the signal after the notch, so a carrier under it reads low here.	陷波（保持在此射频频率）。频谱显示陷波后的信号，因此其下方的载波在此处读数偏低。
+Notch this carrier	对此载波陷波
+Notify on openings	开始时通知
+Now at %.3f MHz, moved there: %s	现位于 %.3f MHz，已移至此处：%s
+OBS %05.1f deg	观测 %05.1f 度
+Only in column (empty = usual ones)	仅限此列（留空 = 常用列）
+Only in mode (empty = all)	仅限此模式（留空 = 全部）
+Open OnAir-sonde-network-link.kml in Google Earth once.	在 Google Earth 中打开一次 OnAir-sonde-network-link.kml。
+Open every carrier that keys up on the airband raster by itself: no list and no airport needed. 121.500 (guard) is always open and has priority. What it hears is remembered.	自动打开航空频段栅格上每个键控开启的载波：无需列表，也无需机场。121.500（守听）始终开启且优先。收听到的内容会被记住。
+Opening ended	开始结束
+Other 802.15.4 frames	其他 802.15.4 帧
+Other installed models	其他已安装的模型
+Own height (m) and the NMEA / serial output moved to Data feeds.	自身高度（米）以及 NMEA / 串口输出已移至数据输出。
+P3i proximity	P3i 接近告警
+PACTOR-II signal on the channel	信道上的 PACTOR-II 信号
+PACTOR-III signal on the channel	信道上的 PACTOR-III 信号
+PASS	通过
+Packet on the 11 m / CB band: 27.235 MHz, FM. CB rules differ by country; check yours.	11 米 / CB 波段的数据包：27.235 MHz，FM。CB 规则因国家而异，请查看您所在地的规定。
+Packet rate	数据包速率
+Packet types:	数据包类型：
+Panorama	全景
+Panorama: the radio is scanning, so nothing is decoded right now. Click a signal to tune it.	全景：电台正在扫描，因此目前不解码任何内容。点击信号即可调谐。
+Paste bits	粘贴比特
+Picture size: square pixels at 720 or 1080 lines, in the shape the picture has (4:3 or 16:9).	图像尺寸：720 或 1080 行的方形像素，保持图像原有比例（4:3 或 16:9）。
+Plays a sound and sends a notification when a located strike falls within the distance. Strikes without a position fix never count.	当定位到的雷击落在该距离内时播放声音并发出通知。没有位置定位的雷击不计入。
+Position hidden in Streamer mode	直播模式下隐藏位置
+Positions GPX...	位置 GPX...
+Positions KML...	位置 KML...
+Predict online now (one request)	立即在线预测（一次请求）
+Predicted course as a second NMEA output	预测航向作为第二路 NMEA 输出
+Privacy: what is said on public aviation radio is public, but the speech engine runs here on your computer and the text is kept in your data folder. Do not use it on private conversations. It is on for what you are listening to (FM, AM, marine, amateur, CB, digital voice ...) once a speech model is installed; untick the boxes in Transcription settings to stop it. A visible line shows what it is doing.	隐私：公共航空电台所播内容是公开的，但语音引擎在您的电脑上运行，文本保存在数据文件夹中。请勿用于私人对话。安装语音模型后，它会对您正在收听的内容（FM、AM、海事、业余、CB、数字语音等）开启；如需停止，请取消转写设置中的勾选。可见的一行文字显示其运行状态。
+Processing and storage	处理与存储
+Processor threads used by the speech recognizer for a transmission.	语音识别器处理一次发射所用的处理器线程数。
+Proximity alert	接近告警
+Put a whisper.cpp model file (ggml-*.bin) here to use it.	将 whisper.cpp 模型文件（ggml-*.bin）放在此处即可使用。
+QNH	QNH
+RDS2 text	RDS2 文本
+Ranges 2 and 3 are optional: leave the frequency at 0 to follow the range before. Channels below range 1's start are transmit channels.	范围 2 和 3 为可选：频率保持 0 则跟随前一个范围。低于范围 1 起始的信道为发射信道。
+Raw words	原始字
+Reads a CSV with a header, or plain lines (id;name, id,name, ISSI=name). Rows without a type are taken as the type chosen on the left. Names for the same number and network are replaced.	读取带标题行的 CSV，或纯文本行（id;name、id,name、ISSI=name）。没有类型的行按左侧所选类型处理。同一号码和网络的名称将被替换。
+Receive only. PilotAware P3i: 2-FSK 38.4 kbit/s on 869.525 MHz. Positions are what the aircraft broadcast openly. The aircraft type is shown as the raw code (its numbering is not public); no climb rate is sent.	仅接收。PilotAware P3i：869.525 MHz 上的 2-FSK 38.4 kbit/s。位置为飞机公开广播的内容。机型以原始代码显示（其编号未公开）；不发送爬升率。
+Record when a decode matches a rule	解码符合规则时录制
+Repeater downlink	中继下行
+Repeater uplink	中继上行
+Reset to defaults	恢复默认
+Rows are 25 kHz channels, columns the hours of the day. Brighter means busier.	行为 25 kHz 信道，列为一天中的小时。越亮表示越繁忙。
+Rule and match	规则与匹配
+SBD	SBD
+SI13: BCCH change mark %d, SI change field %d, RAC %d, SPGC CCCH support %s, priority access threshold %d, network control order %d	SI13：BCCH 变更标记 %d，SI 变更字段 %d，RAC %d，SPGC CCCH 支持 %s，优先接入门限 %d，网络控制命令 %d
+SI13: GPRS mobile allocation or PBCCH present, not decoded	SI13：存在 GPRS 移动分配或 PBCCH，未解码
+SIB14 EAB %s: category %s, barred %s	SIB14 EAB %s：类别 %s，禁止 %s
+SIB14 EAB %s: not set	SIB14 EAB %s：未设置
+SIB14 EAB signal threshold index %d	SIB14 EAB 信号门限索引 %d
+SIB14 EAB, all PLMNs: category %s, barred %s	SIB14 EAB，所有 PLMN：类别 %s，禁止 %s
+Save PCAP	保存 PCAP
+Save TCX	保存 TCX
+Save Wigle CSV...	保存 Wigle CSV...
+Save carriers CSV...	保存载波 CSV...
+Save every burst as a baseband file	将每个突发保存为基带文件
+Save one PNG per UTC day	每个 UTC 日保存一个 PNG
+Save raw messages	保存原始消息
+Save signalling...	保存信令...
+Saves each picture as a PNG once every layer of its burst is received, into the data folder under kait, named by the time it was saved.	当突发的每一层都接收完毕后，将每幅图像保存为 PNG，存入数据文件夹下的 kait，文件名为保存时间。
+Saves every key to a text file: one line each, protocol, channel name and key. Keep it safe, the keys are not encrypted.	将每个密钥保存为文本文件：每行一项，包括协议、信道名称和密钥。请妥善保管，密钥未加密。
+Saves the radio's samples (and the sound, when it plays) from a few seconds before to a few seconds after any decoded message that matches one of the rules below. Off until you switch it on.	在与下列任一规则匹配的解码消息前后数秒，保存电台的采样（播放时也保存声音）。开启前默认关闭。
+Scan again	重新扫描
+Scan finished (%.0f s of signal).	扫描完成（信号 %.0f 秒）。
+Scan the span for pagers	扫描范围内的寻呼机
+Scan â¾	扫描 ▾
+Scanning the band in %d captures, now %d.	正在分 %d 次采集扫描频段，当前第 %d 次。
+Scanning the span: %.0f s of signal. Pages come in bursts, so give it a minute.	正在扫描范围：信号 %.0f 秒。寻呼以突发形式出现，请等待一分钟。
+Scanning: moves to busy channels by itself — turn off Hop across the band to stay on one frequency	扫描：会自动移至繁忙信道——若要停留在单一频率，请关闭在整个频段内跳频
+Seconds of the newest GPS fixes that give the wind the sonde is drifting in now, used in the last 2 km above ground. Shorter follows changes faster but is noisier; longer is steadier. Typical 60 s.	用于计算探空仪当前漂移风的最新 GPS 定位秒数，用于地面以上最后 2 km。较短的响应更快但更嘈杂；较长的更稳定。典型值 60 秒。
+Select a multilingual model to enable translation.	请选择多语言模型以启用翻译。
+Send the predicted course of the selected sonde as NMEA	以 NMEA 格式发送所选探空仪的预测航向
+Send the selected sonde as NMEA (GPS sentences)	以 NMEA（GPS 语句）格式发送所选探空仪
+Send to chart app (UDP)	发送到海图应用（UDP）
+Sends every AIS sentence as NMEA 0183 (!AIVDM) over UDP, for chart programs. Most use 127.0.0.1 and the port they listen on (for example 10110 or 2947).	通过 UDP 将每条 AIS 语句以 NMEA 0183（!AIVDM）格式发送，供海图程序使用。大多数程序使用 127.0.0.1 及其监听的端口（例如 10110 或 2947）。
+Sends the CATS packets you receive to felinet.cats.radio, which feeds aprs.fi. This uploads what you receive to a public service. Uses your callsign from Settings > Station.	将您收到的 CATS 数据包发送到 felinet.cats.radio，它会提供给 aprs.fi。这会把您收到的内容上传到公共服务。使用设置 > 电台中的呼号。
+Sequence and length	序列和长度
+Serial port	串口
+Service information	服务信息
+Set the receiver position (Tuner, Locate): the Moon is found from it.	设置接收机位置（调谐器、定位）：月球由此计算。
+Set your callsign in Settings > Station first.	请先在设置 > 电台中设置您的呼号。
+Sets %+.2f ppm	设置为 %+.2f ppm
+Share this channel...	分享此信道...
+Show settings	显示设置
+Show the ACARS messages carried in short burst data here instead of the pager messages	在此显示短突发数据中携带的 ACARS 消息，而非寻呼消息
+Shows the name, frequency range and listener count in the public list. No location unless you add one under Advanced. Untick for a private link only.	在公共列表中显示名称、频率范围和收听人数。除非在高级中添加，否则不包含位置。取消勾选则仅为私人链接。
+Sidewalk: payloads are encrypted, headers only. 900 MHz band, 200 kHz channels, all heard at once	Sidewalk：有效载荷加密，仅可见头部。900 MHz 频段，200 kHz 信道，一次全部收听
+Signal check	信号检查
+Signal level of the newest report (dB)	最新报告的信号电平（dB）
+Some sessions use ROUTE. OnAir lists them but does not receive them yet.	部分会话使用 ROUTE。OnAir 会列出它们，但尚不接收。
+Sound noise gate	声音噪声门
+Speaking now	正在说话
+Speech engine and model	语音引擎和模型
+Speed, dit:dah ratio and character spacing of the focused signal, a point a second. Ideal keying: dashes 3 dots long (1:3) and gaps between characters 3 dots.	聚焦信号的速度、点划比和字符间距，每秒一个点。理想键控：划为 3 个点的长度（1:3），字符之间的间隔为 3 个点。
+Standards: automatic (Bell 103, V.21, V.23, Bell 202)	标准：自动（Bell 103、V.21、V.23、Bell 202）
+Start and end tones	起始和结束音
+Start the receiver first: the check looks at the live signal.	请先启动接收机：检查针对实时信号。
+Start the receiver to see aircraft.	启动接收机以查看飞机。
+Starts a picture at the current line, without phasing. Line it up with the phase control.	从当前行开始绘制图像，不做相位对齐。请用相位控制对齐。
+Still parts keep the full picture; moving parts get their missing lines interpolated, so no combing.	静止部分保持完整画面；运动部分的缺失行被插值，因此不出现梳状痕迹。
+Stop scanning	停止扫描
+Stream %d	数据流 %d
+Streams	数据流
+Strike alarm	雷击告警
+Subscribes to <base>/cmd/<name> and runs the receiver controls: start, stop, frequency (145.5MHz), samplerate, gain, autogain, mode, volume, mute, record (iq, audio, stop). The answer goes to <base>/cmdresult. Receive only: there is no transmit command. Anyone who can publish to your broker can retune this receiver, so give the broker a login.	订阅 <base>/cmd/<name> 并执行接收机控制：启动、停止、频率（145.5MHz）、采样率、增益、自动增益、模式、音量、静音、录制（iq、audio、stop）。应答发送到 <base>/cmdresult。仅接收：没有发射命令。任何能向您的代理发布消息的人都可以重新调谐此接收机，因此请为代理设置登录。
+Subtitles and captions	字幕与说明文字
+Sweep peak	扫描峰值
+Sweep scanner...	扫频扫描器...
+Sweeps a band and stops on activity	扫描频段并在有活动时停止
+TDD: uplink-downlink config %d, special subframe config %d	TDD：上下行配置 %d，特殊子帧配置 %d
+Table headings	表头
+Take an aircraft off the map and the list this long after its last transmission. Never keeps every aircraft.	飞机最后一次发射后经过此时长即从地图和列表中移除。永不移除则保留所有飞机。
+Takes colour from the frame before where the picture is still, so it is cut cleanly. Moving parts keep the normal comb. Off by default.	在画面静止处取前一帧的颜色，因此切割干净。运动部分保留正常梳状效果。默认关闭。
+The ACARS screen (Iridium tabs) has the filters, the aircraft list and copy / save.	ACARS 界面（铱星标签）包含筛选器、飞机列表以及复制 / 保存。
+The Rewind memory is off, so there are no seconds before the match to save. Switch it on in the Rewind window.	回放存储已关闭，因此匹配前没有可保存的秒数。请在回放窗口中开启。
+The carriers found as a table	以表格显示找到的载波
+The confirmed tracks as a table	以表格显示已确认的航迹
+The course you want to fly. Drag it, or drag past 0 / 360 to wrap.	您想飞的航向。拖动即可，或拖过 0 / 360 以循环。
+The decoded rows as a table	以表格显示解码的行
+The file is no longer held by the receiver	接收机不再持有该文件
+The last readings of this meter's volume or energy register, oldest on the left. The change starts again when the register steps back.	此电表体积或能量寄存器的最近读数，最早的在左侧。寄存器回退时变化重新开始。
+The network, satellites, spot beams and log as plain text	网络、卫星、点波束和日志的纯文本
+The oldest clips are deleted first. Folder:	最早的片段先被删除。文件夹：
+The same stream as UDP datagrams sent to this computer. Address: 0.0.0.0 listens on every network interface (or type one address of this computer, or a multicast group); Port: the port the sender sends to. Receive only: the frequency is tuned in the program that sends.	同一数据流以 UDP 数据报形式发送到本计算机。地址：0.0.0.0 监听所有网络接口（或输入本机的一个地址或组播组）；端口：发送端发送到的端口。仅接收：频率在发送端程序中调谐。
+The samples another program serves on a TCP port, each packet with a header that says the frequency and the sample rate. Type the address and the port of that program. Receive only: the frequency is tuned in the program that sends, and OnAir follows it.	另一程序在 TCP 端口上提供的采样，每个数据包带有标明频率和采样率的头部。请输入该程序的地址和端口。仅接收：频率在发送端程序中调谐，OnAir 会跟随它。
+The scan visits the enabled channels from the top down. Frequencies are the upper sideband dial, in kHz.	扫描从上到下访问已启用的信道。频率为上边带刻度，单位 kHz。
+The track points of this flight as a table: time, latitude, longitude and altitude	本次飞行的航迹点表格：时间、纬度、经度和高度
+This build has no TLS, so the upload is not available.	此版本不含 TLS，因此无法上传。
+This hunt	本次搜寻
+Time (local)	时间（本地）
+Time left	剩余时间
+Times the stream changed	数据流变化次数
+Tone shift (10 - 2000 Hz)	音调频移（10 - 2000 Hz）
+Tracks GPX...	航迹 GPX...
+Tracks KML...	航迹 KML...
+Transcript keyword	转写关键词
+Transcription	转写
+Translate foreign-language speech into English offline. Auto-detect is supported with a multilingual model.	离线将外语语音翻译为英语。多语言模型支持自动检测。
+Translation	翻译
+Translation requires a multilingual model and a language other than English. The preference is remembered.	翻译需要多语言模型以及英语以外的语言。该偏好会被记住。
+Trunked system	集群系统
+Tunes to the strongest AM signal that is on the air now and follows new ones, like a scanner.	像扫描仪一样调谐到当前正在播出的最强 AM 信号，并跟随新出现的信号。
+Two channels: the direction finder needs the antenna array's geometry for them (a pair: use the interferometer) and a calibration.	两个信道：测向需要天线阵列的几何参数（一对：使用干涉仪）以及校准。
+Two tones at the lowest and highest tone of the signal, one second at the start and at the end, so the other station can tune you in on the waterfall.	在信号的最低和最高音调上发送两个音，开始和结束各一秒，以便对方电台在瀑布图上调谐到您。
+Type a frequency in MHz, a mode or a tag. Pick a frequency in the list to see its history.	输入频率（MHz）、模式或标签。选择列表中的频率即可查看其历史。
+Type code	类型代码
+UTRA FDD carriers: %d, T-Reselection %d s	UTRA FDD 载波：%d，T 重选 %d 秒
+UTRA TDD carriers: %d	UTRA TDD 载波：%d
+UVB-76: buzz stopped	UVB-76：蜂鸣已停止
+UVB-76: voice message	UVB-76：语音消息
+Unmute all	全部取消静音
+Upload to FELiNET (aprs.fi)	上传到 FELiNET（aprs.fi）
+Use as ppm correction	用作 ppm 校正
+VLF transmitter changed bit rate	VLF 发射机更改了比特率
+VLF transmitter off air	VLF 发射机停止播出
+VLF transmitter on air	VLF 发射机开始播出
+Valid ExpressLRS packets	有效的 ExpressLRS 数据包
+Video generator source	视频发生器源
+Voice codec loaded	语音编解码器已加载
+Voice codec missing	缺少语音编解码器
+Waterfall and detector resolution. A larger FFT separates the echo from the beacon line more finely and shows fainter pings, a smaller one follows short pings in time more closely. Restarts the detector.	瀑布图与检测器分辨率。较大的 FFT 能更精细地将回波与信标线分开，并显示更弱的脉冲；较小的 FFT 能更紧密地跟随短脉冲的时间变化。会重启检测器。
+Weak FM sound	弱 FM 声音
+Weather reports (SYNOP land stations, SHIP ships) found in the text, newest first	文本中找到的天气报告（SYNOP 陆地站、SHIP 船舶），最新的在前
+Webhook URL	Webhook 网址
+Webhook URL must start with http:// or https://	Webhook 网址必须以 http:// 或 https:// 开头
+What was measured	测量内容
+When the radio cannot take the whole band (or your whole channel list) at once: it moves between captures by itself, stays where something is said, and comes back to busy ones more often. Channels marked P are visited at least every fourth move. A list that fits in one capture never hops.	当电台无法一次接收整个频段（或您的整个信道列表）时：它会在采集之间自行移动，停留在有通信的地方，并更频繁地返回繁忙的信道。标有 P 的信道至少每四次移动访问一次。能放入一次采集的列表从不跳频。
+Where your antenna is (decimal degrees, degrees minutes seconds, or a Maidenhead locator). It gives the distance and bearing of every aircraft. The same setting as the ADS-B screen's.	您的天线位置（十进制度、度分秒或梅登黑德网格定位）。用于计算每架飞机的距离和方位。与 ADS-B 界面的设置相同。
+Which characters	哪些字符
+Whisper (CPU)	Whisper（CPU）
+Whole course to the landing	至落地的完整航线
+WigleWifi-1.4 CSV for wardriving sites. Each row has the position the network was heard at with the strongest signal, when the receiver had a fix. The level is the radio's dBFS, not a calibrated dBm.	用于 wardriving 站点的 WigleWifi-1.4 CSV。每行为接收机有定位时以最强信号收到该网络的位置。电平为电台的 dBFS，而非校准后的 dBm。
+Window %d of %d, next %.3f MHz	窗口 %d / %d，下一个 %.3f MHz
+Windows COM3, macOS /dev/cu.usbserial-..., Linux /dev/ttyUSB0 or a pty from socat / com0com. Press Enter.	Windows 上为 COM3，macOS 上为 /dev/cu.usbserial-...，Linux 上为 /dev/ttyUSB0，或来自 socat / com0com 的伪终端。按回车。
+WirelessHART frames	WirelessHART 帧
+Writes the measured error, corrected for the setting in use, into this radio's frequency correction. Enabled once the reading has settled.	将测得的误差（按当前设置校正）写入此电台的频率校正。读数稳定后启用。
+Your own names for terminal numbers (ISSI) and talkgroup numbers (GSSI), shown beside the numbers on the TETRA screens. The list stays on this computer (tetra_names.csv in the data folder); OnAir ships no names. Import reads a CSV (type, id, name, notes, mcc, mnc, colour_code, site) or plain lines such as 1234;Name, 1234,Name or ISSI=Name.	您为终端号码（ISSI）和通话组号码（GSSI）设置的名称，显示在 TETRA 界面的号码旁。列表保存在本计算机上（数据文件夹中的 tetra_names.csv）；OnAir 不附带任何名称。导入可读取 CSV（类型、标识、名称、备注、mcc、mnc、colour_code、站点）或 1234;Name、1234,Name、ISSI=Name 等纯文本行。
+a voice message started (not decoded)	语音消息已开始（未解码）
+alarm distance	告警距离
+autopilot modes	自动驾驶模式
+best SNR	最佳信噪比
+channels in window	窗口内的信道
+channels with data, first 40 shown	有数据的信道，显示前 40 个
+choose...	选择...
+click: marker A, shift-click or right-click: marker B	单击：标记 A；Shift 单击或右键：标记 B
+complete, checksum wrong	完整，校验和错误
+contents not decoded, raw octets:	内容未解码，原始字节：
+copy MMSI	复制 MMSI
+could not write into 	无法写入
+could not write the live KML into the exports folder	无法将实时 KML 写入导出文件夹
+dash : dot	划 : 点
+data in this frame	此帧中的数据
+distance and +/- altitude band	距离与 +/- 高度范围
+drops	丢失
+energy on 869.525 MHz, no decodable packet yet	869.525 MHz 上有能量，尚无可解码的数据包
+finishes here	在此结束
+fix accuracy	定位精度
+fix device	定位设备
+gain dB	增益 dB
+gap, dots	间隔，点数
+high, 10 m or better	高，10 m 或更好
+hop number	跳频编号
+listening on 869.525 MHz (tune it, at least 400 ksps)	正在 869.525 MHz 上收听（请调谐，至少 400 ksps）
+low, over 10 m	低，超过 10 m
+music skipped	已跳过音乐
+names of this type	此类型的名称
+needs two packets with a position	需要两个带位置的数据包
+no Crossfire link heard yet	尚未收到 Crossfire 链路
+no FleetSync burst heard yet	尚未收到 FleetSync 突发
+no beacon yet	尚无信标
+no broadcast yet	尚无广播
+no data in this frame	此帧中无数据
+no device yet	尚无设备
+no direct message heard yet	尚未收到直接消息
+no file yet	尚无文件
+no network yet	尚无网络
+no packet yet	尚无数据包
+no pages yet	尚无寻呼
+no picture received yet (not every station sends one)	尚未收到图像（并非每个电台都会发送）
+no positions yet (GPS in the slow data)	尚无位置（GPS 在慢速数据中）
+no radar heard yet	尚未收到雷达
+no radial, so no course deviation	无径向，因此无航向偏差
+no sensor data yet	尚无传感器数据
+no services yet	尚无服务
+no session yet	尚无会话
+nobody heard in the last seconds (encrypted calls show no id)	最近几秒无人收听（加密通话不显示标识）
+none in this mode	此模式下无
+offset and bandwidth	偏移与带宽
+or (MB, 0 = no limit)	或（MB，0 = 无限制）
+or type a port, a virtual COM port or a pty	或输入端口、虚拟串口或伪终端
+other 802.15.4	其他 802.15.4
+peak (dB)	峰值（dB）
+pick a radio first (the test signal and files cannot scan)	请先选择电台（测试信号和文件无法扫描）
+rest channel	休息信道
+seconds between two sentences	两句之间的秒数
+seconds of flight between points	两点之间的飞行秒数
+signal lost: looking on other frequencies	信号丢失：正在其他频率查找
+simulated aircraft around the receiver position, four made-up devices	接收机位置周围的模拟飞机，四个虚拟设备
+skipped (too slow)	已跳过（太慢）
+stop live KML	停止实时 KML
+time (s)	时间（秒）
+track rate	航迹速率
+under -%.0f dB	低于 -%.0f dB
+use the global location	使用全局位置
+using the global location	正在使用全局位置
+waiting for a locked signal	等待锁定信号
+x real time	实时 x 倍
