@@ -77,7 +77,7 @@ void AtvVideo::Impl::extractPicture(double tL, int row, int field) {
             combPrevLine(rv.data(), kMask, (double)sa - P, len, combPrev.data());
             ntscCombChroma(rawv.data(), combPrev.data(), bp.data(), combC.data(), len);
             for (size_t k = 0; k < len; k++) lum[k] = rawv[k] - combC[k];
-        } else if (colourNow && colourKind == kAtvPal) {
+        } else if (kAtvPalCombOn && colourNow && colourKind == kAtvPal) {
             // PAL: the chroma from the line two back (atv_comb_pal.h); the band-pass where the two lines disagree
             palPrev.resize(len);
             for (size_t k = 0; k < len; k++) {
@@ -88,7 +88,7 @@ void AtvVideo::Impl::extractPicture(double tL, int row, int field) {
                 palPrev[k] = rvAt(i) * (1.f - f) + rvAt(i + 1) * f;
             }
             const double span = std::max(1e-9, Tr - Br);
-            const float thr2 = (float)(4.0 * noiseVar + (0.05 * span) * (0.05 * span));
+            const float thr2 = (float)(4.0 * noiseVar + (0.02 * span) * (0.02 * span));
             atvPalCombLuma(rawv.data(), palPrev.data(), bpf.data(), nb, bp.data(), len, thr2, lum.data(), palD, palBpD, palOut);
         } else {
             for (size_t k = 0; k < len; k++) lum[k] -= bp[k];

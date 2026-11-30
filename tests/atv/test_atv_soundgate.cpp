@@ -66,7 +66,7 @@ std::vector<float> run(const Sig& s, bool gate, bool muteGate = false) {
         dect2::AtvSoundGate g;
         g.configure(kFs);
         g.setGateOn(muteGate);
-        g.process(y.data(), s.disc.data(), kN, 1.0);
+        g.process(y.data(), kN);
         for (size_t j = 0; j + dect2::AtvSoundGate::kDelay < kN; j++) y[j] = y[j + dect2::AtvSoundGate::kDelay];
     }
     return y;
@@ -117,6 +117,12 @@ int main() {
         CHECK(cr > 20, "8 dB: only %d clicks in the raw audio\n", cr);
         CHECK(cg * 10 < cr, "8 dB: %d clicks with the gate, %d without\n", cg, cr);
         CHECK(pg < 0.2 * pr, "8 dB: pause noise %g with the gate, %g without\n", pg, pr);
+        // the speech is kept: the gated audio still follows the clean speech in the syllables (gain near 1, noise uncorrelated)
+        double num = 0, den = 0, numRaw = 0;
+        for (size_t j = 0; j < m; j++) if (!s.pause[j]) {
+            num += (double)gated[j] * s.clean[j]; numRaw += (double)raw[j] * s.clean[j]; den += (double)s.clean[j] * s.clean[j];
+        }
+        CHECK(num > 0.85 * den, "8 dB: speech kept only %.2f with the gate (%.2f without)\n", num / den, numRaw / den);
     }
 
     if (fails) { printf("atv_soundgate: %d failure(s)\n", fails); return 1; }
