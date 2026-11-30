@@ -7880,3 +7880,303 @@ Remove the mode	Retirer le mode
 Removed from the mode list (the entry goes at the next start); the definition file is kept.	Retiré de la liste des modes (l'entrée disparaît au prochain démarrage) ; le fichier de définition est conservé.
 The definition is valid.	La définition est valide.
 The definition is valid, with warnings:	La définition est valide, avec des avertissements :
+%d errors: the definition does not run until they are fixed	%d erreur(s) : la définition ne s'exécute pas tant qu'elles ne sont pas corrigées
+Decode a recording with this definition, or a test signal made from it (random frame contents, with the noise and errors you set).	Décoder un enregistrement avec cette définition, ou un signal de test créé à partir d'elle (contenu de trames aléatoire, avec le bruit et les erreurs que vous réglez).
+Added to the definition's own offset; read it off the waterfall of the recording	Ajouté au décalage propre à la définition ; à lire sur la cascade de l'enregistrement
+Test on recording	Tester sur un enregistrement
+Test signal	Signal de test
+SNR (dB)	RSB (dB)
+Frequency error (Hz)	Erreur de fréquence (Hz)
+Clock error (ppm)	Erreur d'horloge (ppm)
+Generate and decode	Générer et décoder
+Save the test signal...	Enregistrer le signal de test...
+Mode Builder	Créateur de modes
+Form	Formulaire
+The JSON has errors; the form shows the last valid definition and editing it replaces the JSON.	Le JSON contient des erreurs ; le formulaire affiche la dernière définition valide, et le modifier remplace le JSON.
+JSON	JSON
+Tidy	Ranger
+Rewrite the JSON in the standard layout (valid definitions only)	Réécrire le JSON dans la mise en forme standard (définitions valides uniquement)
+Paste	Coller
+Format: docs/MODE-BUILDER.md (the Signal Lab writes the same JSON)	Format : docs/MODE-BUILDER.md (le Laboratoire de signaux écrit le même JSON)
+The Mode Builder makes a decoder from a description of a digital protocol: modulation, sync word, frame length, error correction, check value and fields. Build one, test it on a recording or on a test signal made from it, then register it: it is listed here as a mode of its own.	Le Créateur de modes fabrique un décodeur à partir de la description d'un protocole numérique : modulation, mot de synchro, longueur de trame, correction d'erreurs, valeur de contrôle et champs. Créez-en un, testez-le sur un enregistrement ou sur un signal de test créé à partir de lui, puis enregistrez-le : il figure ici comme un mode à part entière.
+Open the Mode Builder	Ouvrir le Créateur de modes
+No custom modes yet.	Aucun mode personnalisé pour l'instant.
+Your custom modes	Vos modes personnalisés
+instantaneous frequency (Hz)	fréquence instantanée (Hz)
+envelope (1 = full scale)	enveloppe (1 = pleine échelle)
+Measured values saved to the definition.	Valeurs mesurées enregistrées dans la définition.
+Waiting for a signal: the view fills while the squelch is open.	En attente d'un signal : la vue se remplit tant que le silencieux est ouvert.
+orange: slicer thresholds, green: measured level centres	orange : seuils de décision, vert : centres de niveau mesurés
+crosses: ideal points, dots: symbols after carrier recovery	croix : points idéaux, points : symboles après récupération de porteuse
+%d of %d level clusters found    separation %.1f    %s %.1f dB	%d sur %d groupes de niveaux trouvés    séparation %.1f    %s %.1f dB
+eye SNR	RSB de l'œil
+EVM %.1f %%    Eb/N0 %.1f dB    carrier offset %+.0f Hz	EVM %.1f %%    Eb/N0 %.1f dB    décalage de porteuse %+.0f Hz
+threshold %zu: %.4g %s (measured %.4g)	seuil %zu : %.4g %s (mesuré %.4g)
+measured deviation %.0f Hz    offset %+.0f Hz	excursion mesurée %.0f Hz    décalage %+.0f Hz
+The clusters are not separate yet: weak signal, wrong symbol rate or deviation, or only noise.	Les groupes ne sont pas encore séparés : signal faible, débit de symboles ou excursion erronés, ou bruit seul.
+Use measured deviation / offset	Utiliser l'excursion / le décalage mesurés
+Writes the measured deviation and the carrier offset into the definition.	Écrit l'excursion mesurée et le décalage de porteuse dans la définition.
+Writes the measured carrier offset into the definition.	Écrit le décalage de porteuse mesuré dans la définition.
+The slicer thresholds follow the signal by themselves; nothing to write.	Les seuils de décision suivent le signal d'eux-mêmes ; rien à écrire.
+This custom mode is not registered any more.	Ce mode personnalisé n'est plus enregistré.
+Edit in Mode Builder	Modifier dans le Créateur de modes
+Custom modes run on receiver 1.	Les modes personnalisés fonctionnent sur le récepteur 1.
+%s %d, %.0f Bd    symbols %llu    sync words %llu    frames %llu    %s    last SNR %.0f dB	%s %d, %.0f Bd    symboles %llu    mots de synchro %llu    trames %llu    %s    dernier RSB %.0f dB
+Custom mode: signal	Mode personnalisé : signal
+Custom mode: listening	Mode personnalisé : écoute
+The definition does not load:	La définition ne se charge pas :
+From the Protocol lab: check the frame length, the fields and the check value, then test it on the recording.	Depuis le Laboratoire de protocoles : vérifiez la longueur de trame, les champs et la valeur de contrôle, puis testez-la sur l'enregistrement.
+Whole-span carrier detector	Détecteur de porteuses sur toute la plage
+Threshold dB	Seuil dB
+A carrier must be this far above the noise floor to be found	Une porteuse doit dépasser le plancher de bruit de cette valeur pour être trouvée
+Quiet below dB	Silencieux en dessous de dB
+Hysteresis: a found carrier counts as quiet only below this	Hystérésis : une porteuse trouvée n'est considérée comme silencieuse qu'en dessous de cette valeur
+Minimum SNR dB	RSB minimum dB
+Mode's own dwell and hold	Temporisations propres au mode
+A new carrier must stay on this long before it is decoded	Une nouvelle porteuse doit rester présente aussi longtemps avant d'être décodée
+Hold s	Maintien s
+A quiet carrier keeps its decoder this long	Une porteuse silencieuse garde son décodeur aussi longtemps
+Carriers at most	Porteuses au maximum
+When the decoders take longer than this share of real time, the weakest carrier is dropped (never the one you listen to)	Quand les décodeurs prennent plus que cette part du temps réel, la porteuse la plus faible est abandonnée (jamais celle que vous écoutez)
+Channel spacing of the search. Automatic uses the mode's own (12.5 kHz for DMR). The raster passes through the channel you are tuned to.	Espacement des canaux de la recherche. Automatique utilise celui du mode (12,5 kHz pour DMR). La grille passe par le canal sur lequel vous êtes calé.
+Snap found frequencies to the raster	Caler les fréquences trouvées sur la grille
+Show each carrier on its channel centre instead of the measured frequency, which wanders a few hundred Hz with the transmitter's drift.	Afficher chaque porteuse au centre de son canal au lieu de la fréquence mesurée, qui dérive de quelques centaines de Hz avec la dérive de l'émetteur.
+Known channels first	Canaux connus d'abord
+Channels of this mode in the frequency database are found at a 3 dB lower threshold	Les canaux de ce mode présents dans la base de fréquences sont trouvés avec un seuil inférieur de 3 dB
+only	seulement
+Carriers in the span (click: listen and show; double click or Tune: tune to it)	Porteuses dans la plage (clic : écouter et afficher ; double-clic ou Caler : se caler dessus)
+Settings##wide	Réglages##wide
+noise %.1f dB, %zu carriers, CPU %.0f %% of real time, at most %d	bruit %.1f dB, %zu porteuses, CPU %.0f %% du temps réel, au maximum %d
+too slow: the weakest carriers were dropped (%llu); raise the CPU limit or narrow the span	trop lent : les porteuses les plus faibles ont été abandonnées (%llu) ; augmentez la limite de CPU ou réduisez la plage
+filter	filtre
+locked only	verrouillées seulement
+on air only	en émission seulement
+Age	Âge
+a known channel of this mode (frequency database)	un canal connu de ce mode (base de fréquences)
+held %.0f s	maintenu %.0f s
+Rec	Enr.
+Stop the IQ recording of this carrier	Arrêter l'enregistrement IQ de cette porteuse
+Record this carrier's IQ (WAV, 4 samples per channel step) to the carriers folder	Enregistrer l'IQ de cette porteuse (WAV, 4 échantillons par pas de canal) dans le dossier des porteuses
+Last 7 days	7 derniers jours
+Last 30 days	30 derniers jours
+MHz (0 = open)	MHz (0 = ouvert)
+Source file	Fichier source
+Best match first	Meilleure correspondance d'abord
+Recording:	Enregistrement :
+Open mode screen	Ouvrir l'écran du mode
+Export TXT	Exporter en TXT
+Export GeoJSON	Exporter en GeoJSON
+Rebuild index	Reconstruire l'index
+Notches	Coupe-bandes
+Narrow band-stops in front of the spectrum, the waterfall and the decoders, for a birdie you point at: right-click a peak on the spectrum and choose Add notch here. 'Stays at this RF frequency' keeps cancelling the same carrier when you retune; 'Follows the tuning' keeps the same offset from the centre (an image or LO artefact of the radio). The spectrum shows the signal after the notch.	Coupes étroites placées devant le spectre, la cascade et les décodeurs, pour un parasite que vous désignez : faites un clic droit sur un pic du spectre et choisissez Ajouter un coupe-bande ici. « Reste à cette fréquence RF » continue d'annuler la même porteuse quand vous changez de fréquence ; « Suit le calage » garde le même décalage par rapport au centre (un artefact d'image ou d'oscillateur local de la radio). Le spectre affiche le signal après le coupe-bande.
+Notch on	Coupe-bande activé
+Offset from the centre of the capture. Type Hz, kHz or MHz (a bare number is kHz); a minus sign is below the centre.	Décalage par rapport au centre de la capture. Saisissez Hz, kHz ou MHz (un nombre seul est en kHz) ; un signe moins place sous le centre.
+Radio frequency of the carrier. Type Hz, kHz or MHz (a bare number is MHz).	Fréquence radio de la porteuse. Saisissez Hz, kHz ou MHz (un nombre seul est en MHz).
+Width of the cut, 25 Hz to 5 kHz. A narrow notch removes a carrier; a wider one forgives a carrier that drifts.	Largeur de la coupure, de 25 Hz à 5 kHz. Un coupe-bande étroit supprime une porteuse ; un plus large tolère une porteuse qui dérive.
+Stays at this RF frequency	Reste à cette fréquence RF
+Follows the tuning	Suit le calage
+None. Right-click a peak on the spectrum: Add notch here.	Aucun. Clic droit sur un pic du spectre : Ajouter un coupe-bande ici.
+Delete all notches	Supprimer tous les coupe-bandes
+Add a notch at the tuned frequency	Ajouter un coupe-bande à la fréquence calée
+CubeSat	CubeSat
+Picture (two channels)	Image (deux canaux)
+Instrument data	Données d'instruments
+High-resolution picture	Image haute résolution
+Picture (three channels)	Image (trois canaux)
+Space-weather telemetry	Télémesure de météo spatiale
+Microwave scans	Balayages micro-ondes
+Platform messages	Messages de plate-forme
+Pictures, during announced events	Images, pendant les événements annoncés
+APRS packets	Paquets APRS
+Activity monitor	Moniteur d'activité
+LoRa frames	Trames LoRa
+Telemetry frames	Trames de télémesure
+IQ recording only (framing not decoded)	Enregistrement IQ seulement (trames non décodées)
+IQ recording only	Enregistrement IQ seulement
+skipped: receiver in use	ignoré : récepteur occupé
+skipped: transmitting	ignoré : en émission
+Download TLEs from Keplerpass	Télécharger les TLE depuis Keplerpass
+From: Celestrak, Keplerpass, and any TLE servers you add	Source : Celestrak, Keplerpass et les serveurs TLE que vous ajoutez
+Hide TLE servers	Masquer les serveurs TLE
+Manage TLE servers	Gérer les serveurs TLE
+Built-in: Celestrak and Keplerpass (always available)	Intégrés : Celestrak et Keplerpass (toujours disponibles)
+Add server	Ajouter un serveur
+About the Doppler fit	À propos de l'ajustement Doppler
+now, %d min left	maintenant, %d min restantes
+Orbits: built-in set, %.0f days old	Orbites : jeu intégré, âgé de %.0f jours
+Orbits: updated %.0f h ago	Orbites : mises à jour il y a %.0f h
+Orbits: updated %.0f days ago	Orbites : mises à jour il y a %.0f jours
+Orbits: from files	Orbites : depuis des fichiers
+Satellite orbits age: older ones predict the times less well. They update by themselves once a day while this window is open or a pass is armed; without a network the saved and built-in ones are used.	Âge des orbites des satellites : plus elles sont anciennes, moins les heures prédites sont justes. Elles se mettent à jour d'elles-mêmes une fois par jour tant que cette fenêtre est ouverte ou qu'un passage est armé ; sans réseau, ce sont les orbites enregistrées et intégrées qui servent.
+poor	médiocre
+low	faible
+fair	correct
+excellent	excellent
+find a satellite (name)	chercher un satellite (nom)
+On the map with its last and next orbit and its footprint	Sur la carte, avec sa dernière et sa prochaine orbite et son empreinte
+az %.0f  el %.0f  range %.0f km	az %.0f  él %.0f  distance %.0f km
+%+.1f kHz at AOS, %+.1f kHz at LOS	%+.1f kHz à l'AOS, %+.1f kHz au LOS
+%s - %s  max %.0f°  %d:%02d  %s > %s	%s - %s  max %.0f°  %d:%02d  %s > %s
+Orbit %.1f days old at this pass	Orbite âgée de %.1f jours pour ce passage
+The times could be off by about %.0f s. Update the orbits.	Les heures pourraient être décalées d'environ %.0f s. Mettez les orbites à jour.
+Stop this pass	Arrêter ce passage
+Cancel this pass	Annuler ce passage
+At AOS the receiver tunes, sets the mode, follows the Doppler shift, records and decodes, then saves. A receiver in another mode is switched for the pass and put back afterwards.	À l'AOS, le récepteur se cale, règle le mode, suit le décalage Doppler, enregistre et décode, puis sauvegarde. Un récepteur sur un autre mode est commuté pour le passage, puis remis en place ensuite.
+The antenna mount follows the pass.	La monture d'antenne suit le passage.
+peak over %.0f deg	pic au-dessus de %.0f°
+Lists a pass when it climbs at least this high. A listed pass is still received from horizon to horizon.	Affiche un passage quand il monte au moins jusqu'à cette hauteur. Un passage affiché est tout de même reçu d'horizon à horizon.
+Only what my setup can hear	Seulement ce que mon installation peut entendre
+Hides passes whose frequency is outside the selected radio or antenna. Nothing is blocked: untick it to arm anything.	Masque les passages dont la fréquence est hors du récepteur ou de l'antenne choisis. Rien n'est bloqué : décochez pour armer n'importe quel passage.
+Any antenna	Toute antenne
+VHF (137-146 MHz)	VHF (137-146 MHz)
+UHF (400-470 MHz)	UHF (400-470 MHz)
+VHF + UHF	VHF + UHF
+L-band dish (1.4-1.8 GHz)	Parabole en bande L (1,4-1,8 GHz)
+and %d more	et %d de plus
+Starts	Débuts
+conflict with %s	conflit avec %s
+Track and record this pass: at AOS the receiver tunes, sets the mode, follows the Doppler shift and records	Suivre et enregistrer ce passage : à l'AOS le récepteur se cale, règle le mode, suit le décalage Doppler et enregistre
+Follow and schedule	Suivre et programmer
+following #%d	suit #%d
+Follow the satellite	Suivre le satellite
+Every pass of this satellite, as long as this is ticked. To receive one pass, arm it instead.	Chaque passage de ce satellite, tant que cette case est cochée. Pour recevoir un seul passage, armez-le plutôt.
+Point the antenna mount	Pointer la monture d'antenne
+Drives the rotator or telescope mount set up in View > Antenna rotator: waits at the rise point, follows the satellite, parks at LOS	Pilote le rotor ou la monture de télescope configuré dans Affichage > Rotor d'antenne : attend au point de lever, suit le satellite, se gare au LOS
+horizon %.0f deg	horizon %.0f°
+Raise it for hills or buildings: AOS and LOS are worked out for this elevation	Relevez-le pour les collines ou les bâtiments : l'AOS et le LOS sont calculés pour cette hauteur
+Show retired satellites	Afficher les satellites retirés
+Satellites that have stopped transmitting for good (NOAA 15, 18 and 19, decommissioned in 2025)	Satellites qui ont définitivement cessé d'émettre (NOAA 15, 18 et 19, mis hors service en 2025)
+Take every listed pass by itself	Prendre chaque passage listé automatiquement
+Takes the passes the filters list, highest priority first. Overlapping passes are trimmed or skipped; a pass you armed always wins over these.	Prend les passages listés par les filtres, par ordre de priorité. Les passages qui se chevauchent sont raccourcis ou ignorés ; un passage armé par vous l'emporte toujours.
+Also switch a running receiver	Commuter aussi un récepteur en marche
+Finished passes	Passages terminés
+Update orbits	Mettre à jour les orbites
+The world map with the chosen satellites' orbits, footprints and day and night	La carte du monde avec les orbites, les empreintes et le jour et la nuit des satellites choisis
+working out the passes: the next one will be armed	calcul des passages : le prochain sera armé
+Getting the satellite orbits from celestrak.org...	Récupération des orbites des satellites depuis celestrak.org...
+No orbits for this satellite yet: update them in View > Passes.	Pas encore d'orbites pour ce satellite : mettez-les à jour dans Affichage > Passages.
+Working out the next pass...	Calcul du prochain passage...
+No pass of this satellite in the next two days.	Aucun passage de ce satellite dans les deux prochains jours.
+(updating the orbits from celestrak.org)	(mise à jour des orbites depuis celestrak.org)
+Save pictures to	Enregistrer les images dans
+Pictures you save go to a folder per mode inside this one, named by date, time and mode.	Les images enregistrées vont dans un dossier par mode, à l'intérieur de celui-ci, nommé d'après la date, l'heure et le mode.
+Open folder##picsave	Ouvrir le dossier##picsave
+Open folder##picsaved	Ouvrir le dossier##picsaved
+OOK / ASK	OOK / ASK
+2FSK / GFSK	2FSK / GFSK
+4FSK	4FSK
+Open in Mode Builder	Ouvrir dans le Créateur de modes
+Turn this result into a decoder: the Mode Builder opens with a definition made from it	Transformer ce résultat en décodeur : le Créateur de modes s'ouvre avec une définition créée à partir de lui
+Measure this radio's clock error	Mesurer l'erreur d'horloge de ce récepteur
+Measures how far this radio's clock is off against a signal of known frequency and sets the ppm correction for this radio. Let the radio warm up for about 10 minutes first.	Mesure l'écart de l'horloge de ce récepteur par rapport à un signal de fréquence connue, et règle la correction en ppm pour ce récepteur. Laissez d'abord le récepteur chauffer environ 10 minutes.
+This radio has no frequency correction setting: the result cannot be applied.	Ce récepteur n'a pas de réglage de correction de fréquence : le résultat ne peut pas être appliqué.
+Method	Méthode
+The station the receiver is tuned to	La station sur laquelle le récepteur est calé
+Typed carrier	Porteuse saisie
+or an AM carrier of known frequency (MHz, 0 = list)	ou une porteuse AM de fréquence connue (MHz, 0 = liste)
+A station's pilot is not always exact: repeat on two or three stations. Strong, steady stations are best.	La pilote d'une station n'est pas toujours exacte : répétez sur deux ou trois stations. Les stations fortes et stables sont les meilleures.
+The ATSC pilot sits 309.44 kHz above the lower channel edge; the radio is tuned to it. A main carrier, accurate to a fraction of a ppm.	La pilote ATSC se trouve à 309,44 kHz au-dessus du bord bas du canal ; le récepteur est calé dessus. Une porteuse principale, précise à une fraction de ppm près.
+Time stations and long/medium-wave broadcast carriers are exact. The radio must reach the frequency (direct sampling or an upconverter below 24 MHz).	Les stations horaires et les porteuses de radiodiffusion en ondes longues et moyennes sont exactes. Le récepteur doit atteindre la fréquence (échantillonnage direct ou convertisseur élévateur sous 24 MHz).
+Expected frequency (MHz)	Fréquence attendue (MHz)
+Observed frequency (MHz)	Fréquence observée (MHz)
+Type the frequency a signal shows with the present setting, and the frequency it should have.	Saisissez la fréquence qu'un signal affiche avec le réglage actuel, et la fréquence qu'il devrait avoir.
+Done: %+.2f ppm (95%% interval +-%.2f ppm).	Terminé : %+.2f ppm (intervalle à 95 %% : +-%.2f ppm).
+Quick check	Vérification rapide
+A short measurement with the present correction: does it still hold? Nothing is stored.	Une courte mesure avec la correction actuelle : est-elle toujours valable ? Rien n'est enregistré.
+Track drift (10 min)	Suivre la dérive (10 min)
+Measure every minute or so for 10 minutes and draw the drift: shows when the radio has warmed up.	Mesurer environ toutes les minutes pendant 10 minutes et tracer la dérive : montre quand le récepteur a fini de chauffer.
+Drift track (ppm over time)	Courbe de dérive (ppm dans le temps)
+%d measurements this session: %+.2f ppm, 95%% interval +-%.2f ppm.	%d mesures dans cette session : %+.2f ppm, intervalle à 95 %% : +-%.2f ppm.
+Apply %+.2f ppm to this radio	Appliquer %+.2f ppm à ce récepteur
+Icom IC-R8600 firmware	Microprogramme Icom IC-R8600
+Firmware found.	Microprogramme trouvé.
+Needs Icom firmware, see ?	Nécessite le microprogramme Icom, voir ?
+Import Icom firmware...	Importer le microprogramme Icom...
+Choose IC-R8600_usb_iq.spt (or spt_seq.json). OnAir converts it, checks its SHA-256 and keeps a copy in your OnAir folder.	Choisissez IC-R8600_usb_iq.spt (ou spt_seq.json). OnAir le convertit, vérifie son SHA-256 et garde une copie dans votre dossier OnAir.
+Icom IC-R8600 (I/Q)	Icom IC-R8600 (I/Q)
+Where to get it	Où le trouver
+What OnAir does	Ce que fait OnAir
+Windows, Linux	Windows, Linux
+Driver written from the work of Topol (in collaboration with AI, MIT) and Pieter Ibelings (ic-r8600-usb-iq, MIT).	Pilote écrit à partir du travail de Topol (en collaboration avec AI, MIT) et de Pieter Ibelings (ic-r8600-usb-iq, MIT).
+Loading driver settings...	Chargement des réglages du pilote...
+Search name, tag or note (#tag = exact tag)	Rechercher un nom, une étiquette ou une note (#étiquette = étiquette exacte)
+Advanced##libadv	Avancé##libadv
+No tags yet: use Edit on a recording to add tags and a note.	Aucune étiquette pour l'instant : utilisez Modifier sur un enregistrement pour ajouter des étiquettes et une note.
+Clear filter	Effacer le filtre
+Edit##rectag	Modifier##rectag
+Tags and a note for this recording	Étiquettes et note pour cet enregistrement
+Tags, separated by commas	Étiquettes, séparées par des virgules
+Save##rectag	Enregistrer##rectag
+Cancel##rectag	Annuler##rectag
+Does the radio show in the Source list?	Le récepteur apparaît-il dans la liste des sources ?
+Unplug the radio and plug it into another USB port with a data cable. On Linux, check the radio's udev rules (Help > Troubleshooting). Then pick the radio again in the Source list.	Débranchez le récepteur et branchez-le sur un autre port USB avec un câble de données. Sous Linux, vérifiez les règles udev du récepteur (Aide > Dépannage). Puis choisissez à nouveau le récepteur dans la liste des sources.
+Is the antenna connected to the radio's receive port?	L'antenne est-elle branchée sur le port de réception du récepteur ?
+Connect the antenna to the port the radio labels for receive, and tighten the connector. Try another antenna cable if you have one.	Branchez l'antenne sur le port que le récepteur indique pour la réception, et serrez le connecteur. Essayez un autre câble d'antenne si vous en avez un.
+Does the spectrum show signal when you tune to a station you know is on the air?	Le spectre montre-t-il un signal quand vous vous calez sur une station dont vous savez qu'elle émet ?
+Check the frequency and the band for the mode, then raise the gain a little. Make sure the sample rate is Auto.	Vérifiez la fréquence et la bande du mode, puis montez un peu le gain. Assurez-vous que le débit d'échantillonnage est sur Auto.
+Does the radio accept the sample rate the mode needs?	Le récepteur accepte-t-il le débit d'échantillonnage dont le mode a besoin ?
+Set the sample rate to Auto. A radio cannot run at every rate, so OnAir then picks the nearest rate the radio offers.	Réglez le débit d'échantillonnage sur Auto. Un récepteur ne peut pas fonctionner à tous les débits : OnAir choisit alors le débit le plus proche que le récepteur propose.
+Do you hear sound when Listen is on?	Entendez-vous du son quand Écouter est activé ?
+Turn Listen on, raise the volume, and choose the output device in the audio output popup.	Activez Écouter, montez le volume et choisissez le périphérique de sortie dans le menu des sorties audio.
+Answer what you can. Each No shows one thing to try.	Répondez à ce que vous pouvez. Chaque Non indique une chose à essayer.
+Yes	Oui
+Antenna rotator	Rotor d'antenne
+Antenna rotator or telescope mount: GS-232 / Yaesu, Hamlib rotctld (works with almost any rotator) or ASCOM Alpaca. Corrected az/el include your offsets below.	Rotor d'antenne ou monture de télescope : GS-232 / Yaesu, Hamlib rotctld (fonctionne avec presque tous les rotors) ou ASCOM Alpaca. Les az/el corrigés incluent vos décalages ci-dessous.
+Serial	Série
+TCP	TCP
+Hamlib rotctld	Hamlib rotctld
+ASCOM Alpaca	ASCOM Alpaca
+Start rotctld (Hamlib) for your rotator, then connect here. Goto mounts.	Lancez rotctld (Hamlib) pour votre rotor, puis connectez-vous ici. Montures Goto.
+Alpaca runs over HTTP on every OS. On Windows, reach an ASCOM driver through the ASCOM Remote server. Takes Alt/Az positions, and axis speeds when the mount allows it.	Alpaca fonctionne en HTTP sur tous les systèmes. Sous Windows, atteignez un pilote ASCOM via le serveur ASCOM Remote. Accepte les positions Alt/Az, et les vitesses d'axe quand la monture le permet.
+Telescope number	Numéro de télescope
+Find Alpaca servers	Rechercher les serveurs Alpaca
+No Alpaca server answered on this network.	Aucun serveur Alpaca n'a répondu sur ce réseau.
+Test connection	Tester la connexion
+testing…	test en cours…
+Connect on start	Se connecter au démarrage
+Calibration and limits	Calibrage et limites
+Azimuth offset (°)	Décalage d'azimut (°)
+Elevation offset (°)	Décalage d'élévation (°)
+Corrected = mechanical + offset. Map bearings use corrected azimuth.	Corrigé = mécanique + décalage. Les relèvements sur la carte utilisent l'azimut corrigé.
+Shortest path azimuth	Azimut par le plus court chemin
+Limit azimuth travel	Limiter la course en azimut
+Az min	Az min
+Az max	Az max
+Limit elevation travel	Limiter la course en élévation
+El min	El min
+El max	El max
+Park azimuth	Azimut de repos
+Park elevation	Élévation de repos
+Calibrate with a geostationary satellite	Calibrer avec un satellite géostationnaire
+Peak the dish on a DVB-S signal from the satellite (signal meter or OnAir lock). Leave the rotator as it is — even if it reads 0° when you are not on north. OnAir compares the true sky direction to the mechanical reading and stores the offset.	Centrez la parabole sur un signal DVB-S du satellite (indicateur de signal ou verrouillage OnAir). Laissez le rotor tel quel, même s'il affiche 0° alors que vous n'êtes pas au nord. OnAir compare la direction réelle du ciel à la lecture mécanique et enregistre le décalage.
+Set the receiver position in ADS-B or View > Map first.	Réglez d'abord la position du récepteur dans ADS-B ou Affichage > Carte.
+No catalogued GEO slots above 5° elevation from here.	Aucune position GEO répertoriée au-dessus de 5° d'élévation depuis ici.
+Calibrate azimuth from peaked satellite	Calibrer l'azimut à partir du satellite centré
+Calibrate elevation from peaked satellite	Calibrer l'élévation à partir du satellite centré
+Calibrate az + el from peaked satellite	Calibrer az + él à partir du satellite centré
+Auto-find azimuth offset (signal peak)	Recherche auto du décalage d'azimut (pic de signal)
+Sweeps ±24° on the rotator and picks the strongest DVB-S/S2 lock (Ku or L-band) or spectrum carrier, then sets the offset to the selected satellite. Tune near the signal first.	Balaye ±24° avec le rotor et retient le verrouillage DVB-S/S2 le plus fort (bande Ku ou L) ou la porteuse du spectre, puis règle le décalage sur le satellite choisi. Calez-vous d'abord près du signal.
+Go to computed aim (rough)	Aller à la visée calculée (approximative)
+Uses current offsets. After calibration this should match the satellite; before calibration, peak on signal first, then calibrate.	Utilise les décalages actuels. Après calibrage, cela doit correspondre au satellite ; avant calibrage, centrez d'abord sur le signal, puis calibrez.
+Manual aim	Visée manuelle
+Or point at a landmark / north: enter the true bearing and apply.	Ou pointez vers un repère / le nord : saisissez le relèvement vrai et appliquez.
+True azimuth now (°)	Azimut vrai actuel (°)
+North = 0°	Nord = 0°
+True elevation now (°)	Élévation vraie actuelle (°)
+Set azimuth offset from aim	Régler le décalage d'azimut depuis la visée
+(connect and read position)	(connectez-vous et lisez la position)
+Set elevation offset from aim	Régler le décalage d'élévation depuis la visée
+Use a known tilt (e.g. 0° horizontal) with the antenna at that angle.	Utilisez une inclinaison connue (p. ex. 0° à l'horizontale) avec l'antenne à cet angle.
+Point the mount at the tracked satellite	Pointer la monture vers le satellite suivi
+Turn on Track in View > Satellite passes. The mount waits at the rise point before AOS, follows the satellite through the pass (with axis speeds on mounts that take them) and parks or stops at LOS.	Activez Suivre dans Affichage > Passages de satellites. La monture attend au point de lever avant l'AOS, suit le satellite pendant le passage (avec les vitesses d'axe sur les montures qui les acceptent) puis se gare ou s'arrête au LOS.
+Park after the pass (otherwise stop)	Se garer après le passage (sinon arrêter)
+Choose a connection above first.	Choisissez d'abord une connexion ci-dessus.
+This mount takes axis speeds: smooth tracking.	Cette monture accepte les vitesses d'axe : suivi fluide.
+Goto mount: a new position about once a second.	Monture Goto : une nouvelle position environ une fois par seconde.
+Rotator is off.	Le rotor est éteint.
+Connected	Connecté
+Show mechanical position	Afficher la position mécanique
+position unknown (not connected or no reply yet)	position inconnue (non connecté ou pas encore de réponse)
+Azimuth (corrected)	Azimut (corrigé)
+Elevation (corrected)	Élévation (corrigée)
+Park	Garer
