@@ -30,7 +30,6 @@ AdsbTracker::AdsbTracker() {}
 
 void AdsbTracker::reset() {
     rec_.clear();
-    cand_.clear();
     frames_.clear();
     good_ = bad_ = corrected_ = 0;
     std::memset(dfCount_, 0, sizeof dfCount_);
@@ -218,37 +217,6 @@ bool AdsbTracker::plausibleReply(const AdsbRaw& raw, int df, int len, uint32_t i
     return true;
 }
 
-// Candidate learner. The address of an address / parity reply is whatever the remainder says, so noise gives random addresses that never come
-// back; a real aircraft answers radar every few seconds with an altitude that moves slowly and a squawk that does not change.
-bool AdsbTracker::learnModeS(const AdsbRaw& raw, int df, int len, uint32_t icao, double now) {
-    if (icao < 0x000100 || icao == 0xFFFFFF) return false;                        // all zeros, the lowest block and all ones are not aircraft addresses
-    if (df == 16 || len < 56) return false;                                      // DF16 is what a damaged DF17 most often turns into
-    if ((df == 4 || df == 5 || df == 20 || df == 21) && (bitsAt(raw, 6, 3) > 5 || bitsAt(raw, 9, 5) != 0)) return false;   // flight status 6 / 7 and a downlink request are not in a plain reply
-    for (int pos = 0; pos < len; pos++) if (singleBitSyndrome(len, pos) == icao) return false;   // the remainder of a good message with one bad bit: damage, not an address
-    int alt = adsb::kNoAltitude, sq = -1;
-    if (df == 0 || df == 4 || df == 16 || df == 20) { if (!decodeAc13(bitsAt(raw, 20, 13), alt) || alt < -1200) return false; }
-    else sq = decodeId13(bitsAt(raw, 20, 13));
-    if (cand_.size() >= 256 && cand_.find(icao) == cand_.end()) {      // bounded: drop the candidate whose last reply is oldest
-        auto old = cand_.begin();
-        for (auto it = cand_.begin(); it != cand_.end(); ++it) if (it->second.hits.back().t < old->second.hits.back().t) old = it;
-        cand_.erase(old);
-    }
-    auto& h = cand_[icao].hits;
-    while (!h.empty() && now - h.front().t > 30.0) h.erase(h.begin());
-    if (!h.empty() && now - h.back().t < 1.0) return false;               // radar replies come seconds apart; a burst of near copies is one event (or damage), not three
-    for (const CandHit& p : h) {                                          // inconsistent with an earlier reply: start again from this one
-        const double dt = std::max(0.0, now - p.t);
-        bool bad = std::fabs(raw.levelDbfs - p.level) > kReplyLevelDb;
-        if (alt != adsb::kNoAltitude && p.alt != adsb::kNoAltitude && std::abs(alt - p.alt) > 400 + 100.0 * dt) bad = true;   // 6000 ft/min plus slack
-        if (sq >= 0 && p.squawk >= 0 && sq != p.squawk) bad = true;
-        if (bad) { h.clear(); break; }
-    }
-    h.push_back({now, alt, sq, raw.levelDbfs});
-    if (h.size() < 3) return false;
-    cand_.erase(icao);
-    return true;
-}
-
 bool AdsbTracker::accept(AdsbRaw& raw, AdsbFrame& out, bool countBad) {
     const double now = raw.timeSec;
     now_ = std::max(now_, now);
@@ -270,7 +238,6 @@ bool AdsbTracker::accept(AdsbRaw& raw, AdsbFrame& out, bool countBad) {
         } else {
             icao = rem;                                                    // address / parity: the parity carries the address
             ok = knownAddress(icao, now) && plausibleReply(raw, df, len, icao);
-            if (!ok && opt_.learnModeS && !knownAddress(icao, now)) ok = learnModeS(raw, df, len, icao, now);
         }
         raw.bits = len;
     }
@@ -671,10 +638,6 @@ void AdsbTracker::applyMsg(Rec& r, const AdsbFrame& f) {
 
 void AdsbTracker::tick(double now) {
     now_ = std::max(now_, now);
-    for (auto it = cand_.begin(); it != cand_.end();) {   // candidates age out after 30 s
-        if (it->second.hits.empty() || now - it->second.hits.back().t > 30.0) it = cand_.erase(it);
-        else ++it;
-    }
     while (now >= stats_.nextSample && stats_.rateSeries.size() < 2000) {   // a point every 10 s: message rate and aircraft in the table
         stats_.rateSeries.push_back((float)(windows_[0] + windows_[1] + windows_[2] + windows_[3]));
         stats_.countSeries.push_back((uint16_t)std::min<size_t>(rec_.size(), 65535));

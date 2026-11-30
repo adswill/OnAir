@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
-// Mode S only aircraft: the candidate learner for address / parity replies (DF4 / DF5 / DF20), built with the real encoders and tracker.
+// Mode S only aircraft: an address / parity reply (DF4 / DF5 / DF20) is accepted only for an address heard cleanly first (DF11 with no interrogator code, or DF17 / DF18), built with the real encoders and tracker.
 #include "dect2/adsb/adsb_encode.h"
 #include "dect2/adsb/adsb_filter.h"
 #include "dect2/adsb/adsb_msg.h"
@@ -21,20 +21,18 @@ static bool feed(AdsbTracker& tr, const adsb::Frame& f, double t, float level = 
 static const AdsbAircraft* find(const AdsbTelemetry& t, uint32_t icao) { for (const auto& a : t.aircraft) if (a.icao == icao) return &a; return nullptr; }
 
 int main() {
-    {   // three consistent replies accept the aircraft; the first two are only candidates
+    {   // replies alone never create an aircraft, however consistent; once the address is heard cleanly, its replies are accepted
         AdsbTracker tr; const uint32_t id = 0x43A123;
-        CHECK(!feed(tr, adsb::encodeAltitudeReply(id, 0, 2000, false), 1.0), "first reply is a candidate");
-        CHECK(tr.aircraftCount() == 0 && tr.modeSCandidates() == 1, "candidate stored");
-        CHECK(!feed(tr, adsb::encodeIdentityReply(id, 0, 7000), 3.0), "second reply is a candidate");
-        CHECK(feed(tr, adsb::encodeAltitudeReply(id, 0, 2100, false), 5.0), "third consistent reply accepts");
-        AdsbTelemetry t; tr.snapshot(t, 5.0);
+        CHECK(!feed(tr, adsb::encodeAltitudeReply(id, 0, 2000, false), 1.0), "first reply not accepted");
+        CHECK(!feed(tr, adsb::encodeIdentityReply(id, 0, 7000), 3.0), "second reply not accepted");
+        CHECK(!feed(tr, adsb::encodeAltitudeReply(id, 0, 2100, false), 5.0), "third consistent reply not accepted");
+        CHECK(tr.aircraftCount() == 0, "no aircraft from replies alone");
+        CHECK(feed(tr, adsb::encodeAllCall(id, 5), 6.0), "an ADS-B all-call creates the aircraft");
+        CHECK(feed(tr, adsb::encodeIdentityReply(id, 0, 7000), 7.0), "a reply from the now known address is accepted");
+        AdsbTelemetry t; tr.snapshot(t, 7.0);
         const AdsbAircraft* a = find(t, id);
-        CHECK(a && a->modeSOnly && a->hasAlt && a->altFt == 2100 && !a->hasPos, "table row: Mode S only, altitude, no position");
-        CHECK(feed(tr, adsb::encodeIdentityReply(id, 0, 7000), 7.0), "later replies pass as a known address");
-        tr.snapshot(t, 7.0);
-        a = find(t, id); CHECK(a && a->hasSquawk && a->squawk == 7000, "squawk from DF5");
-        CHECK(feed(tr, adsb::encodeAllCall(id, 5), 8.0), "an ADS-B all-call arrives");
-        tr.snapshot(t, 8.0); a = find(t, id); CHECK(a && !a->modeSOnly, "heard cleanly: no longer Mode S only");
+        CHECK(a && !a->modeSOnly && !a->hasPos, "table row: heard cleanly, no position");
+        CHECK(a && a->hasSquawk && a->squawk == 7000, "squawk from DF5");
     }
     {   // inconsistent altitudes never accept
         AdsbTracker tr; const uint32_t id = 0x43A124;
@@ -47,19 +45,7 @@ int main() {
         feed(tr, adsb::encodeIdentityReply(id, 0, 3300), 6.0);
         CHECK(tr.aircraftCount() == 0, "changing squawks rejected");
     }
-    {   // replies too far apart in time do not add up; candidates age out
-        AdsbTracker tr; const uint32_t id = 0x43A125;
-        feed(tr, adsb::encodeAltitudeReply(id, 0, 2000, false), 1.0);
-        feed(tr, adsb::encodeAltitudeReply(id, 0, 2000, false), 20.0);
-        feed(tr, adsb::encodeAltitudeReply(id, 0, 2000, false), 45.0);
-        CHECK(tr.aircraftCount() == 0, "3 replies spread over 44 s are not accepted");
-        tr.tick(200.0);
-        CHECK(tr.modeSCandidates() == 0, "candidates age out");
-    }
-    {   // the option off, and the filter
-        AdsbTracker tr; AdsbOptions o; o.learnModeS = false; tr.setOptions(o);
-        for (int i = 0; i < 4; i++) feed(tr, adsb::encodeAltitudeReply(0x43A126, 0, 2000, false), 1.0 + i);
-        CHECK(tr.aircraftCount() == 0, "off: nothing accepted");
+    {   // the filter
         AdsbAircraft ac; ac.modeSOnly = true; AdsbFilter f; AdsbFilterInfo in;
         CHECK(adsbFilterMatch(f, ac, in), "shown by default");
         f.hideModeS = true;
