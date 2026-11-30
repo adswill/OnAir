@@ -1324,3 +1324,246 @@ Spectrum detail: normal
 Spectrum detail: fine
 Spectrum detail: finest
 How finely the narrowband spectrum and waterfall are resolved: fine has half the bin width of normal, finest a quarter, so CW and digital carriers stand out and close stations separate. Costs a little more CPU, and the lock restarts when you change it.
+bw
+Fix
+Cyan
+Look
+Oman
+Peru
+Seam
+down
+east
+edit
+load
+pace
+role
+west
+Chile
+Clean
+Dev A
+Dev B
+Egypt
+India
+Italy
+Kenya
+Later
+Needs
+Qatar
+Spain
+armed
+nodes
+north
+south
+Africa
+Basics
+France
+Got it
+Greece
+Israel
+Kuwait
+Latvia
+Layout
+MW, SW
+Mexico
+Norway
+Russia
+Serbia
+Studio
+Sweden
+Turkey
+basics
+button
+Austria
+Back to
+Bahrain
+Belarus
+Belgium
+Croatia
+Current
+Czechia
+Denmark
+Docking
+Estonia
+Finland
+Gain dB
+General
+Hungary
+Iceland
+Ireland
+Lessons
+Morocco
+Nearest
+Nigeria
+Open in
+Privacy
+RC link
+Romania
+Ukraine
+Unified
+Use GPU
+Verbose
+Vietnam
+checked
+content
+cut off
+no file
+present
+relayed
+started
+Built-in
+Bulgaria
+Colombia
+Continue
+Controls
+Daylight
+Dropouts
+Fix more
+Malaysia
+Pakistan
+Playing 
+Portugal
+Save log
+Scanning
+Slovakia
+Slovenia
+Streamer
+Thailand
+Too slow
+Turn off
+Watch TV
+aligning
+built-in
+checkbox
+expanded
+mean SNR
+of slots
+(network)
+(skipped)
+0 is off.
+About TCI
+Argentina
+Cells, 3G
+Coherence
+Combining
+Copy path
+Delivered
+Drift ppm
+FM stereo
+File info
+Font look
+Ham radio
+Indonesia
+Keys held
+MIDI port
+New group
+Offset Hz
+Singapore
+Starts at
+Tuned MHz
+collapsed
+link gaps
+Appearance
+Bangladesh
+Centre MHz
+Edit group
+Everything
+FT8 basics
+Luxembourg
+Map badges
+More tools
+Save group
+Skip bytes
+Sound card
+Undock all
+Your radio
+delivering
+north-east
+north-west
+south-east
+south-west
+stop bits 
+unlabelled
+your sound
+A long wire
+Auto-detect
+Cable, OFDM
+Corrections
+Data folder
+Datasets...
+Direct Mode
+EchoLink...
+First steps
+HF ARQ, FSK
+HF FEC, FSK
+Load layout
+Map colours
+Mismatch dB
+Modes shown
+Mouse wheel
+Netherlands
+New Zealand
+No file at 
+Phase track
+Philippines
+Recalibrate
+Save log...
+Show hidden
+South Korea
+Switzerland
+Type a name
+Window tour
+frame build
+modes shown
+none ticked
+not checked
+process CPU
+%.1f deg/hop
+, on battery
+Add a radio…
+CUSTOM MODES
+Exit program
+GPU per mode
+Group radios
+Guided tours
+LAN swarm...
+More lessons
+Open the map
+Picture file
+RDS meanings
+Radar pulses
+Radio centre
+Saudi Arabia
+Save the log
+Saved groups
+Scheduler...
+Server setup
+Set the gain
+South Africa
+Station name
+TX studio...
+Time display
+UHF, wide FM
+Voice codecs
+Your station
+measuring...
+%d of %d done
+(some hidden)
+About KiwiSDR
+About nRSP-ST
+Antenna power
+Audio file...
+Choose a mode
+Delete layout
+Device string
+Driver status
+GNSS antennas
+Group radios…
+HF ALE, 8-PSK
+HF FSK, 96 Bd
+Interests: %s
+Measure again
+NFM, 12.5 kHz
+Recordings...
+Reduce motion
+Satellite, IP
+Scan and hunt

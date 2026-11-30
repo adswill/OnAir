@@ -4607,3 +4607,246 @@ Spectrum detail: fine	Spektrumdetail: fein
 Spectrum detail: finest	Spektrumdetail: feinst
 How finely the narrowband spectrum and waterfall are resolved: fine has half the bin width of normal, finest a quarter, so CW and digital carriers stand out and close stations separate. Costs a little more CPU, and the lock restarts when you change it.	Wie fein das Schmalband-Spektrum und der Wasserfall aufgelöst werden: fein hat die halbe Binbreite von normal, feinst ein Viertel, sodass CW- und Digitalträger deutlicher hervortreten und dicht beieinander liegende Stationen getrennt werden. Kostet etwas mehr CPU; beim Ändern startet die Verriegelung neu.
 Put back	Zurück andocken
+bw	BB
+Fix	Fix
+Cyan	Cyan
+Look	Suchen
+Oman	Oman
+Peru	Peru
+Seam	Naht
+down	runter
+east	Ost
+edit	Bearbeiten
+load	Laden
+pace	Tempo
+role	Rolle
+west	West
+Chile	Chile
+Clean	Sauber
+Dev A	Dev A
+Dev B	Dev B
+Egypt	Ägypten
+India	Indien
+Italy	Italien
+Kenya	Kenia
+Later	Später
+Needs	Benötigt
+Qatar	Katar
+Spain	Spanien
+armed	scharf
+nodes	Knoten
+north	Nord
+south	Süd
+Africa	Afrika
+Basics	Grundlagen
+France	Frankreich
+Got it	Verstanden
+Greece	Griechenland
+Israel	Israel
+Kuwait	Kuwait
+Latvia	Lettland
+Layout	Layout
+MW, SW	MW, KW
+Mexico	Mexiko
+Norway	Norwegen
+Russia	Russland
+Serbia	Serbien
+Studio	Studio
+Sweden	Schweden
+Turkey	Türkei
+basics	Grundlagen
+button	Schaltfläche
+Austria	Österreich
+Back to	Zurück zu
+Bahrain	Bahrain
+Belarus	Belarus
+Belgium	Belgien
+Croatia	Kroatien
+Current	Aktuell
+Czechia	Tschechien
+Denmark	Dänemark
+Docking	Andocken
+Estonia	Estland
+Finland	Finnland
+Gain dB	Verstärkung dB
+General	Allgemein
+Hungary	Ungarn
+Iceland	Island
+Ireland	Irland
+Lessons	Lektionen
+Morocco	Marokko
+Nearest	Nächste
+Nigeria	Nigeria
+Open in	Öffnen in
+Privacy	Datenschutz
+RC link	RC-Verbindung
+Romania	Rumänien
+Ukraine	Ukraine
+Unified	Vereinheitlicht
+Use GPU	GPU nutzen
+Verbose	Ausführlich
+Vietnam	Vietnam
+checked	angehakt
+content	Inhalt
+cut off	abgeschnitten
+no file	keine Datei
+present	vorhanden
+relayed	weitergeleitet
+started	gestartet
+Built-in	Integriert
+Bulgaria	Bulgarien
+Colombia	Kolumbien
+Continue	Weiter
+Controls	Bedienung
+Daylight	Tageslicht
+Dropouts	Aussetzer
+Fix more	Mehr korrigieren
+Malaysia	Malaysia
+Pakistan	Pakistan
+Playing 	Wiedergabe 
+Portugal	Portugal
+Save log	Log speichern
+Scanning	Suche läuft
+Slovakia	Slowakei
+Slovenia	Slowenien
+Streamer	Streamer
+Thailand	Thailand
+Too slow	Zu langsam
+Turn off	Ausschalten
+Watch TV	TV ansehen
+aligning	wird ausgerichtet
+built-in	integriert
+checkbox	Kontrollkästchen
+expanded	aufgeklappt
+mean SNR	mittleres SNR
+of slots	von Slots
+(network)	(Netzwerk)
+(skipped)	(übersprungen)
+0 is off.	0 heißt aus.
+About TCI	Über TCI
+Argentina	Argentinien
+Cells, 3G	Zellen, 3G
+Coherence	Kohärenz
+Combining	Kombinieren
+Copy path	Pfad kopieren
+Delivered	Zugestellt
+Drift ppm	Drift ppm
+FM stereo	FM-Stereo
+File info	Dateiinfo
+Font look	Schriftbild
+Ham radio	Amateurfunk
+Indonesia	Indonesien
+Keys held	Gehaltene Tasten
+MIDI port	MIDI-Port
+New group	Neue Gruppe
+Offset Hz	Versatz Hz
+Singapore	Singapur
+Starts at	Beginnt bei
+Tuned MHz	Abgestimmt MHz
+collapsed	eingeklappt
+link gaps	Verbindungslücken
+Appearance	Erscheinungsbild
+Bangladesh	Bangladesch
+Centre MHz	Mitte MHz
+Edit group	Gruppe bearbeiten
+Everything	Alles
+FT8 basics	FT8-Grundlagen
+Luxembourg	Luxemburg
+Map badges	Kartenmarken
+More tools	Mehr Werkzeuge
+Save group	Gruppe speichern
+Skip bytes	Bytes überspringen
+Sound card	Soundkarte
+Undock all	Alle abdocken
+Your radio	Dein Empfänger
+delivering	liefert
+north-east	Nordost
+north-west	Nordwest
+south-east	Südost
+south-west	Südwest
+stop bits 	Stopbits 
+unlabelled	ohne Bezeichnung
+your sound	dein Ton
+A long wire	Ein langer Draht
+Auto-detect	Automatisch erkennen
+Cable, OFDM	Kabel, OFDM
+Corrections	Korrekturen
+Data folder	Datenordner
+Datasets...	Datensätze...
+Direct Mode	Direktmodus
+EchoLink...	EchoLink...
+First steps	Erste Schritte
+HF ARQ, FSK	HF ARQ, FSK
+HF FEC, FSK	HF FEC, FSK
+Load layout	Layout laden
+Map colours	Kartenfarben
+Mismatch dB	Abweichung dB
+Modes shown	Angezeigte Modi
+Mouse wheel	Mausrad
+Netherlands	Niederlande
+New Zealand	Neuseeland
+No file at 	Keine Datei unter 
+Phase track	Phasennachführung
+Philippines	Philippinen
+Recalibrate	Neu kalibrieren
+Save log...	Log speichern...
+Show hidden	Versteckte anzeigen
+South Korea	Südkorea
+Switzerland	Schweiz
+Type a name	Namen eingeben
+Window tour	Fensterrundgang
+frame build	Rahmenaufbau
+modes shown	angezeigte Modi
+none ticked	nichts angehakt
+not checked	nicht angehakt
+process CPU	Prozess-CPU
+%.1f deg/hop	%.1f Grad/Sprung
+, on battery	, im Akkubetrieb
+Add a radio…	Empfänger hinzufügen…
+CUSTOM MODES	EIGENE MODI
+Exit program	Programm beenden
+GPU per mode	GPU je Modus
+Group radios	Empfänger gruppieren
+Guided tours	Geführte Touren
+LAN swarm...	LAN-Schwarm...
+More lessons	Weitere Lektionen
+Open the map	Karte öffnen
+Picture file	Bilddatei
+RDS meanings	RDS-Bedeutungen
+Radar pulses	Radarimpulse
+Radio centre	Empfängermitte
+Saudi Arabia	Saudi-Arabien
+Save the log	Log speichern
+Saved groups	Gespeicherte Gruppen
+Scheduler...	Zeitplaner...
+Server setup	Serverkonfiguration
+Set the gain	Verstärkung einstellen
+South Africa	Südafrika
+Station name	Sendername
+TX studio...	TX-Studio...
+Time display	Zeitanzeige
+UHF, wide FM	UHF, breites FM
+Voice codecs	Sprachcodecs
+Your station	Deine Station
+measuring...	Messung läuft...
+%d of %d done	%d von %d erledigt
+(some hidden)	(einige ausgeblendet)
+About KiwiSDR	Über KiwiSDR
+About nRSP-ST	Über nRSP-ST
+Antenna power	Antennenspeisung
+Audio file...	Audiodatei...
+Choose a mode	Modus wählen
+Delete layout	Layout löschen
+Device string	Gerätezeichenfolge
+Driver status	Treiberstatus
+GNSS antennas	GNSS-Antennen
+Group radios…	Empfänger gruppieren…
+HF ALE, 8-PSK	HF ALE, 8-PSK
+HF FSK, 96 Bd	HF FSK, 96 Bd
+Interests: %s	Interessen: %s
+Measure again	Erneut messen
+NFM, 12.5 kHz	NFM, 12,5 kHz
+Recordings...	Aufnahmen...
+Reduce motion	Bewegung reduzieren
+Satellite, IP	Satellit, IP
+Scan and hunt	Scannen und jagen
