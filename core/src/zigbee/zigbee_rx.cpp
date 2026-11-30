@@ -7,6 +7,7 @@
 #include "dect2/results/results_io.h"
 #include "dect2/zigbee/zigbee_tel.h"
 #include "dect2/zigbee/zigbee_proto.h"
+#include "dect2/zigbee/zigbee_pcap.h"
 #include "dect2/voicekeys/voice_keys.h"
 #include "zigbee_bpsk.h"
 #include "dect2/thread/thread_proto.h"
@@ -14,6 +15,7 @@
 #include "dect2/dsp/gen_util.h"
 #include <algorithm>
 #include <atomic>
+#include <chrono>
 #include <cmath>
 #include <complex>
 #include <cstdio>
@@ -64,6 +66,8 @@ const Tables& tables() { static const Tables t; return t; }
 
 struct ZigbeeReceiver::Impl {
     std::mutex mu;
+    std::mutex pcapMu;                 // the Save PCAP file (setPcapFile)
+    dect2::zigbee::PcapFrames pcap;
     std::function<void(const std::string&)> log;
     double rateSet = 0, offsetSet = 0, centerSet = 0;
     std::atomic<bool> resetReq{true}, clearReq{false};
@@ -504,6 +508,7 @@ struct ZigbeeReceiver::Impl {
         if (!f.ok && f.info.empty()) { tel.blocksBad++; return; }
         if (frameCb) { frameCb(psdu, rssi, sec); if (rawOnly) { tel.blocksOk++; lastGood = sigSec(); return; } }
         { const wire::Chan wc = thread ? wire::Thread : wire::Zigbee; if (wire::on(wc)) wire::Hub::get().publish(wc, psdu); }   // the PSDU with its FCS, as received (never decrypted)
+        { std::lock_guard<std::mutex> lk(pcapMu); if (pcap.isOpen()) pcap.add(std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::system_clock::now().time_since_epoch()).count(), psdu.data(), psdu.size()); }
         dect2::thread::Frame th;
         if (thread) {   // Thread: no Zigbee NWK / APS reading, the 6LoWPAN layer instead
             th = dect2::thread::analyse(f, psdu.data(), psdu.size());
@@ -706,6 +711,13 @@ bool ZigbeeReceiver::telemetry(ZigbeeTelemetry& out, uint64_t lastSeq) {
     out = p_->pub;
     return true;
 }
+void ZigbeeReceiver::setPcapFile(const std::string& path) {
+    std::lock_guard<std::mutex> lk(p_->pcapMu);
+    p_->pcap.close();
+    if (!path.empty()) p_->pcap.open(path);
+}
+std::string ZigbeeReceiver::pcapFile() const { std::lock_guard<std::mutex> lk(p_->pcapMu); return p_->pcap.isOpen() ? p_->pcap.path : std::string(); }
+uint64_t ZigbeeReceiver::pcapPackets() const { std::lock_guard<std::mutex> lk(p_->pcapMu); return p_->pcap.packets; }
 void ZigbeeReceiver::setLogCallback(std::function<void(const std::string&)> cb) { std::lock_guard<std::mutex> lk(p_->mu); p_->log = std::move(cb); }
 
 ModeTuning threadTuning() {

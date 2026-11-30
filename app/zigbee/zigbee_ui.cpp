@@ -106,6 +106,12 @@ void filters(App& a) {
     }
     if (ImGui::Button("Clear")) a.engine.zigbee().clearResults();
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("Forget every network, device and frame heard so far");
+    flowNext(10 * gUi);
+    bool savePcap = !a.engine.zigbee().pcapFile().empty();
+    if (ImGui::Checkbox(tr("Save PCAP"), &savePcap))
+        a.engine.zigbee().setPcapFile(savePcap ? plat::dataDir() + (isThread(a) ? "/thread_frames.pcap" : "/zigbee_frames.pcap") : std::string());
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Every good frame as received (PSDU with its FCS, never decrypted) goes to zigbee_frames.pcap (thread_frames.pcap in Thread) in the data folder: classic libpcap, link type 195, one record per frame. Open it in Wireshark. Switching it on again starts a new file."));
+    if (savePcap) { flowNext(6 * gUi); ImGui::TextDisabled(tr("%llu frames"),(unsigned long long)a.engine.zigbee().pcapPackets()); }
     flowBreak();
 }
 
