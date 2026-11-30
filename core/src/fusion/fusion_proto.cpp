@@ -195,7 +195,7 @@ std::vector<uint8_t> fichEncode(const Fich& f) {
     return interleaveDibits(convEncode(g), 5);
 }
 
-bool fichDecode(const uint8_t* bits200, const float* soft200, Fich& f, int& fixes) {
+bool fichDecodeSoft(const uint8_t* bits200, const float* soft200, Fich& f, int& fixes) {
     int err = 0;
     std::vector<uint8_t> g;
     if (soft200) g = convDecodeSoft(deinterleaveSoft(std::vector<float>(soft200, soft200 + 200), 5), err);
@@ -225,7 +225,7 @@ std::vector<uint8_t> dchEncode(const uint8_t* bytes, int nbytes) {
     return interleaveDibits(convEncode(b), nbytes == 20 ? 9 : 5);
 }
 
-bool dchDecode(const uint8_t* bits, int nbits, uint8_t* bytes, int& fixes, const float* soft = nullptr) {
+bool dchDecodeSoft(const uint8_t* bits, int nbits, uint8_t* bytes, int& fixes, const float* soft) {
     const int nbytes = nbits == 360 ? 20 : 10;
     const int rows = nbytes == 20 ? 9 : 5;
     std::vector<uint8_t> d;
@@ -310,10 +310,13 @@ bool buildFrameBits(const FrameContent& c, std::vector<uint8_t>& out) {
     return (int)out.size() == kFrameBits;
 }
 
+bool fichDecode(const uint8_t* bits200, Fich& f, int& fixes) { return fichDecodeSoft(bits200, nullptr, f, fixes); }
+bool dchDecode(const uint8_t* bits, int nbits, uint8_t* bytes, int& fixes) { return dchDecodeSoft(bits, nbits, bytes, fixes, nullptr); }
+
 bool parseFrameBits(const uint8_t* b, FrameContent& c, const float* sf) {
     c.units.clear(); c.unitOk.clear(); c.voice.clear();
     c.fichFixes = 0;
-    c.fichOk = fichDecode(b + 40, sf ? sf + 40 : nullptr, c.fich, c.fichFixes);
+    c.fichOk = fichDecodeSoft(b + 40, sf ? sf + 40 : nullptr, c.fich, c.fichFixes);
     if (!c.fichOk) return false;
     const uint8_t* p = b + 240;
     const float* sp = sf ? sf + 240 : nullptr;
@@ -327,7 +330,7 @@ bool parseFrameBits(const uint8_t* b, FrameContent& c, const float* sf) {
         }
         std::vector<uint8_t> by((size_t)nbytes);
         int fx = 0;
-        const bool ok = dchDecode(coded.data(), (int)coded.size(), by.data(), fx, sp ? soft.data() : nullptr);
+        const bool ok = dchDecodeSoft(coded.data(), (int)coded.size(), by.data(), fx, sp ? soft.data() : nullptr);
         c.units.push_back(by);
         c.unitOk.push_back(ok);
     };
