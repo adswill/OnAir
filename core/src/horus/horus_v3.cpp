@@ -68,18 +68,16 @@ double real(Bits& r) {
     std::string s(c.begin() + 1, c.end());
     return std::strtod(s.c_str(), nullptr);
 }
-// permitted-alphabet IA5String of size lo..hi. UPER: b = bits for the alphabet size; when every code fits in b bits the code itself is sent.
+// permitted-alphabet IA5String of size lo..hi. UPER as the reference tools do it: b = bits for the alphabet size, each character sent as its index in the sorted alphabet.
 std::string ia5(Bits& r, const char* alpha, int lo, int hi) {
     const int na = (int)std::strlen(alpha);
     std::string sorted(alpha); std::sort(sorted.begin(), sorted.end());
     const int b = bitsFor(na);
-    const bool direct = (unsigned char)sorted.back() < (1 << b);
     const int len = (int)cint(r, lo, hi);
     std::string s;
     for (int i = 0; i < len && !r.bad; i++) {
         const int v = (int)r.get(b);
-        if (direct) { if (sorted.find((char)v) == std::string::npos) r.bad = true; else s += (char)v; }
-        else { if (v >= na) r.bad = true; else s += sorted[(size_t)v]; }
+        if (v >= na) r.bad = true; else s += sorted[(size_t)v];
     }
     return s;
 }
@@ -211,9 +209,8 @@ struct Writer {
     void ia5(const std::string& s, const char* alpha, int lo, int hi) {
         std::string sorted(alpha); std::sort(sorted.begin(), sorted.end());
         const int b = bitsFor((int)sorted.size());
-        const bool direct = (unsigned char)sorted.back() < (1 << b);
         cint((int)s.size(), lo, hi);
-        for (char c : s) put(direct ? (uint32_t)(unsigned char)c : (uint32_t)sorted.find(c), b);
+        for (char c : s) put((uint32_t)sorted.find(c), b);
     }
 };
 } // namespace
