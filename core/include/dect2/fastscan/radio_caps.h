@@ -23,6 +23,8 @@ struct SweepCaps {
     double settleSec = 0.012;       // typical retune plus pipeline flush before clean samples
     uint32_t discardSamples = 0;    // samples dropped after a retune (0: derived from settleSec x rate)
     double minDwellSec = 0.002;     // shortest useful capture per hop
+    bool quickTune = false;         // the driver can retune in a fast path during a scan (SweepSource::retuneFast)
+    bool timedTune = false;         // the driver's retune takes a known, fixed time (no settle polling needed)
     double edgeOverlapFrac = 0.0;   // neighbouring hops share this fraction of the hop width at each seam
     bool hwSweep = false;           // the radio's firmware retunes by itself
     double hwHopLatencySec = 0.0004;

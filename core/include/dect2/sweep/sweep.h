@@ -31,6 +31,13 @@ struct SweepConfig {
     int threads = 0;              // 0 = the shared pool
 };
 
+// What a fast scan is about to do, for a driver that can retune faster when it knows (see SweepSource::scanBegin)
+struct ScanHints {
+    double stepHz = 0;              // nominal spacing of the hops (0 when there is one hop)
+    double dwellSec = 0;            // capture per hop after the settle
+    double lowHz = 0, highHz = 0;   // range swept: lowest and highest hop centre
+};
+
 // Where the samples come from. retune() returns when the radio is on the new frequency (the settle time is the caller's job).
 class SweepSource {
 public:
@@ -39,6 +46,11 @@ public:
     virtual size_t capture(cf32* out, size_t n) = 0;   // blocks until n samples are there; returns how many came (< n: the source ended)
     virtual double sampleRate() const = 0;
     virtual void discard(double /*seconds*/) {}         // throw away what the radio delivered meanwhile (settle time)
+    // Fast-scan hooks. The fast scanner calls scanBegin once, retuneFast per hop and scanEnd once. A driver that can retune faster during a
+    // scan overrides them; the defaults change nothing (scanBegin returns false, retuneFast is retune, scanEnd does nothing).
+    virtual bool scanBegin(const ScanHints&) { return false; }   // true: the driver takes its fast path for this scan
+    virtual bool retuneFast(double centerHz, std::string& err) { return retune(centerHz, err); }
+    virtual void scanEnd() {}
 };
 
 struct Detection {
