@@ -6,6 +6,7 @@
 // received time (and its history), the frame counters with the error counts, the phase plot of the carrier and the signal the bit slicer sees,
 // and the frame log. Long wave needs a radio that tunes to 225 kHz (an SDRplay, Airspy HF+, an RTL-SDR in direct sampling mode, or an upconverter
 // in front of an HF radio): a note says so when the radio chosen cannot.
+#include "state/results_export.h"
 #include "app.h"
 #include "dect2/eczas/eczas_live.h"
 #include "dect2/eczas/eczas_proto.h"
@@ -212,6 +213,13 @@ void framesView(App& a) {
     ImGui::TextDisabled("%llu syncs, %llu frames, %llu time packets, %llu CRC failures, %llu other slots, %llu false syncs",
                         (unsigned long long)t.syncs, (unsigned long long)t.frames, (unsigned long long)t.blocksOk, (unsigned long long)t.blocksBad,
                         (unsigned long long)t.otherType, (unsigned long long)t.falseSync);
+    {
+        static std::string xnote;
+        resexp::Table x; x.cols = {"time", "frame_hex", "result", "ok"};
+        for (const auto& l : t.log) x.add({dateText(l.wallTime, false), l.hex, l.text, l.ok ? "1" : "0"}, (double)l.wallTime);
+        resexp::saveButton(x, "eczas_frames", xnote, "eczx");
+        if (!xnote.empty()) ImGui::TextDisabled("%s", xnote.c_str());
+    }
     if (!ImGui::BeginTable("##eczlog", 3, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_ScrollX,
                            ImVec2(0, ImGui::GetContentRegionAvail().y)))
         return;

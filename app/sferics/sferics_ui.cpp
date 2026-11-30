@@ -5,6 +5,7 @@
 // their time, strength and width, and the noise floor. One receiver sees when and how strong, not where: no map. Simple view: the meters,
 // the histogram and the list side by side; Advanced: the same with the details. The threshold, the mains filter and the merge time are
 // the decoder options in the side panel; "Clear counts" zeroes the counters.
+#include "state/results_export.h"
 #include "app.h"
 #include "dect2/sferics/sferics_storm.h"
 #include "i18n/i18n.h"
@@ -80,6 +81,14 @@ void histogram(App& a) {
 
 void recent(App& a) {
     const dect2::SfericsTelemetry& t = a.rx.sferics;
+    {
+        static std::string xnote;
+        resexp::Table x; x.cols = {"time", "over_floor_db", "width_us", "flash", "signal_time_s"};
+        for (const dect2::SfericsStrike& s : t.recent)
+            x.add({dect2::timefmt::clock(s.utc), resexp::num(s.peakDb, 1), resexp::num(s.widthUs, 0), std::to_string(s.flash), resexp::num(s.timeSec, 4)}, (double)s.utc);
+        resexp::saveButton(x, "sferics_strikes", xnote, "sfx");
+        if (!xnote.empty()) ImGui::TextDisabled("%s", xnote.c_str());
+    }
     if (!ImGui::BeginTable("##sferr", 5, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_BordersInnerV, ImVec2(0, ImGui::GetContentRegionAvail().y))) return;
     ImGui::TableSetupScrollFreeze(0, 1);
     ImGui::TableSetupColumn("UTC"); ImGui::TableSetupColumn(tr("Over floor (dB)")); ImGui::TableSetupColumn(tr("Width (us)")); ImGui::TableSetupColumn(tr("Flash"));

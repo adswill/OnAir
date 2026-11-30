@@ -5,6 +5,7 @@
 // locations with the partial-county direction, purge and issue time, call sign, how many of the three repeats agreed), the 1050 Hz attention
 // tone, a map of the states and provinces named (an approximation: a marker at the centre of the state, nothing more precise) and the raw
 // messages. County names come only from a table the user loads (docs/same.md). Receive only: the text of an alert is a public broadcast.
+#include "state/results_export.h"
 #include "dect2/common/time_fmt.h"
 #include "app.h"
 #include "../adsb/adsb_map.h"
@@ -185,6 +186,18 @@ void alertsView(App& a) {
             ImGui::TableNextColumn(); ImGui::Text("%d / %d", al.agreeing, al.bursts);
         }
         ImGui::EndTable();
+    }
+    {
+        static std::string xnote;
+        resexp::Table x; x.cols = {"time", "valid", "event_code", "event", "originator", "areas", "purge_min", "issue_day", "issue_hour_utc", "issue_min_utc", "callsign", "repeats", "agreeing", "raw"};
+        for (const SameAlert& al : t.alerts) {
+            const bool ok = al.valid && !al.eom;
+            x.add({clockText(al.wall), al.valid ? "1" : "0", ok ? al.msg.event : "", eventTitle(al), ok ? al.msg.org : "", areasText(al, 999),
+                   ok ? std::to_string(al.msg.purgeMin) : "", ok ? std::to_string(al.msg.issueDay) : "", ok ? std::to_string(al.msg.issueHour) : "",
+                   ok ? std::to_string(al.msg.issueMin) : "", ok ? al.msg.callsign : "", std::to_string(al.bursts), std::to_string(al.agreeing), al.raw}, (double)al.wall);
+        }
+        resexp::saveButton(x, "same_alerts", xnote, "samex");
+        if (!xnote.empty()) ImGui::TextDisabled("%s", xnote.c_str());
     }
     if (t.alerts.empty()) { ImGui::PushTextWrapPos(0); ImGui::TextDisabled("no alert received yet: the weather radio sends one only when something is issued, and a test on Wednesdays (the required weekly test)"); ImGui::PopTextWrapPos(); }
     ImGui::BeginChild("##same_d", ImVec2(0, 0), ImGuiChildFlags_Borders);
