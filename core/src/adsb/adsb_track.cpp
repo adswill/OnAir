@@ -222,8 +222,9 @@ bool AdsbTracker::plausibleReply(const AdsbRaw& raw, int df, int len, uint32_t i
 // back; a real aircraft answers radar every few seconds with an altitude that moves slowly and a squawk that does not change.
 bool AdsbTracker::learnModeS(const AdsbRaw& raw, int df, int len, uint32_t icao, double now) {
     if (icao < 0x000100 || icao == 0xFFFFFF) return false;                        // all zeros, the lowest block and all ones are not aircraft addresses
-    if (len < 56) return false;
-    if ((df == 4 || df == 5 || df == 20 || df == 21) && bitsAt(raw, 6, 3) > 5) return false;
+    if (df == 16 || len < 56) return false;                                      // DF16 is what a damaged DF17 most often turns into
+    if ((df == 4 || df == 5 || df == 20 || df == 21) && (bitsAt(raw, 6, 3) > 5 || bitsAt(raw, 9, 5) != 0)) return false;   // flight status 6 / 7 and a downlink request are not in a plain reply
+    for (int pos = 0; pos < len; pos++) if (singleBitSyndrome(len, pos) == icao) return false;   // the remainder of a good message with one bad bit: damage, not an address
     int alt = adsb::kNoAltitude, sq = -1;
     if (df == 0 || df == 4 || df == 16 || df == 20) { if (!decodeAc13(bitsAt(raw, 20, 13), alt) || alt < -1200) return false; }
     else sq = decodeId13(bitsAt(raw, 20, 13));
