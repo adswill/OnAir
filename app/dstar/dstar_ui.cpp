@@ -4,6 +4,7 @@
 // D-STAR screens: the current call (callsigns, repeaters, flags, message, position, voice), the call log, the slow data messages, the
 // positions on a map (the ADS-B map underneath, as for APRS and M17), the calling-channel presets, and a "?" about the mbelib library the
 // voice needs (docs/CODECS.md).
+#include "dect2/dstar/dstar_slow.h"
 #include "app.h"
 #include "ease/ease_ui.h"
 #include "ui/kit/mode_panel.h"
@@ -85,6 +86,7 @@ void nowView(App& a) {
     else {
         kvRow(a, "RPT1 / RPT2", "%s / %s", n.rpt1.c_str(), n.rpt2.c_str());
         kvRow(a, "flags", "%s%s", n.flags.c_str(), n.headerFromSlow ? (n.lateEntry ? " (header from the slow data, joined late)" : " (header from the slow data)") : "");
+        kvRow(a, "flag bytes 2-3", "%s", dect2::dstar::flagBytesHex(n.flag).c_str());
         if (n.flag[0] & 0x08) { ImGui::TextDisabled("note"); kvColumn(130 * gUi); ImGui::TextColored(pal::warnAmber(), "emergency flag set"); }
     }
     kvRow(a, "duration", "%.1f s, %u voice frames", n.durSec, n.voiceFrames);
@@ -93,6 +95,7 @@ void nowView(App& a) {
     if (!n.text.empty()) kvRow(a, "message", "%s%s", n.text.c_str(), n.textBlocks == 15 ? "" : " (part)");
     if (n.hasPos) kvRow(a, "position", "%.5f, %.5f", n.lat, n.lon);
     if (!n.gps.empty()) kvRow(a, "GPS text", "%s", n.gps.c_str());
+    for (const auto& r : n.slowRaw) if (!r.empty()) kvRow(a, "slow data", "%s", r.c_str());
     if (n.squelch >= 0) kvRow(a, "code squelch", "%d", n.squelch);
     kvRow(a, "bit errors", "%.2f %% (header and data syncs)", n.berPct);
 }

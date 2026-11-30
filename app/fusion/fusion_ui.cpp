@@ -198,8 +198,13 @@ void tab(App& a) {
     ImGui::Spacing();
     ImGui::TextUnformatted("Position / slow data text");
     if (t.hasGps) ImGui::Text("%s: %s, %.5f %.5f", tr("GPS"), t.radioModel.empty() ? "-" : t.radioModel.c_str(), t.gpsLat, t.gpsLon);
-    if (t.slowText.empty()) ImGui::TextDisabled("none received (the GPS data format is not in the public specification, so only the text is shown)");
-    else ImGui::TextWrapped("%s", t.slowText.c_str());
+    if (!t.gpsExtraHex.empty()) ImGui::TextDisabled("%s: %s", tr("GPS bytes after the fields"), t.gpsExtraHex.c_str());
+    if (t.slowText.empty() && t.slowHex.empty()) ImGui::TextDisabled("none received (the GPS data format is not in the public specification, so only the text is shown)");
+    else {
+        std::string shown = t.slowText;
+        if (!t.slowHex.empty()) shown += (shown.empty() ? "" : "\n") + std::string(tr("Hex")) + ": " + t.slowHex;
+        ImGui::TextWrapped("%s", shown.c_str());
+    }
     codecBlock(a);
     ImGui::Spacing();
     ImGui::TextDisabled("Input %.0f Hz, centre %.4f MHz", t.inputRate, t.centerHz / 1e6);

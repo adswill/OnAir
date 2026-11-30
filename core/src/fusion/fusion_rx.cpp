@@ -4,6 +4,7 @@
 // Yaesu System Fusion receiver (see fusion_rx.h).
 #include "dect2/fusion/fusion_rx.h"
 #include "dect2/fusion/fusion_gps.h"
+#include "dect2/fusion/fusion_slow.h"
 #include <ctime>
 #include <cstring>
 #include "dect2/dsp/cic3.h"
@@ -146,6 +147,7 @@ struct FusionReceiver::Impl {
     // transmission state
     bool txOn = false, term = false;
     std::string chunk[13];
+    std::string chunkHex[13];
     bool chunkHave[13] = {};
 
     Impl() { fusion::syncLevels(sync); }
@@ -351,10 +353,10 @@ struct FusionReceiver::Impl {
         txOn = true;
         tel.dest.clear(); tel.src.clear(); tel.down.clear(); tel.up.clear();
         for (auto& r : tel.rem) r.clear();
-        tel.slowText.clear();
+        tel.slowText.clear(); tel.slowHex.clear(); tel.gpsExtraHex.clear();
         tel.hasGps = false; tel.radioModel.clear(); gpsLen = 0; std::memset(gpsBuf, 0, sizeof gpsBuf);
         for (bool& h : tel.haveCsd) h = false;
-        for (int i = 0; i < 13; i++) { chunk[i].clear(); chunkHave[i] = false; }
+        for (int i = 0; i < 13; i++) { chunk[i].clear(); chunkHex[i].clear(); chunkHave[i] = false; }
         tel.voiceSubFrames = 0; tel.voiceDecoded = 0;
         tel.dchOk = 0; tel.dchBad = 0;
         emit("Yaesu Fusion: transmission started");
@@ -383,11 +385,13 @@ struct FusionReceiver::Impl {
         for (size_t i = 0; i < n; i++) c += (p[i] >= 32 && p[i] < 127) ? (char)p[i] : ' ';
         chunk[idx] = c;
         chunkHave[idx] = true;
+        chunkHex[idx] = dect2::str::toHex(p, n, true, ' ');
+        tel.slowHex = fusion::slowHexJoin(chunkHex, chunkHave);
         if ((size_t)idx * n + n <= sizeof gpsBuf) {
             std::memcpy(gpsBuf + (size_t)idx * n, p, n);
             if ((int)(((size_t)idx + 1) * n) > gpsLen) gpsLen = (int)(((size_t)idx + 1) * n);
             const fusion::YsfGps g = fusion::ysfGpsParse(gpsBuf, gpsLen);
-            if (g.ok) { tel.hasGps = true; tel.gpsLat = g.lat; tel.gpsLon = g.lon; tel.radioModel = g.radio; }
+            if (g.ok) { tel.hasGps = true; tel.gpsLat = g.lat; tel.gpsLon = g.lon; tel.radioModel = g.radio; tel.gpsExtraHex = g.extraHex; }
         }
         std::string t;
         for (int i = 0; i < 13; i++) if (chunkHave[i]) t += chunk[i];

@@ -61,6 +61,8 @@ struct FusionTelemetry {
     std::string dest, src, down, up;            // the callsign fields (empty: not received yet)
     std::string rem[4];                         // supplementary fields (radio IDs), printable or hex
     std::string slowText;                       // the slow data bytes received, printable characters only
+    std::string slowHex;                        // the same bytes as hex, chunk by chunk ("--" for a chunk not received)
+    std::string gpsExtraHex;                    // GPS block bytes after its lat/lon/model fields, as hex (their layout is not confirmed)
     bool hasGps = false; double gpsLat = 0, gpsLon = 0; std::string radioModel;   // GPS block of the slow data
     bool haveCsd[3] = {false, false, false};    // CSD1 (dest, src), CSD2 (down, up), CSD3 (rem) seen
     // voice

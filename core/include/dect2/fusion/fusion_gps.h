@@ -9,6 +9,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <string>
+#include "dect2/common/str.h"
 
 namespace dect2::fusion {
 
@@ -28,7 +29,7 @@ inline std::string ysfRadioName(uint8_t b) {
     }
 }
 
-struct YsfGps { bool ok = false; double lat = 0, lon = 0; std::string radio; };
+struct YsfGps { bool ok = false; double lat = 0, lon = 0; std::string radio; std::string extraHex; };   // extraHex: bytes between the model field and the end mark, as hex
 
 // buf holds n assembled bytes (offsets as in YSFGateway). Finds the end marker 0x03 scanning backward, checks the 8-bit sum, then decodes.
 inline YsfGps ysfGpsParse(const uint8_t* b, int n) {
@@ -65,6 +66,7 @@ inline YsfGps ysfGpsParse(const uint8_t* b, int n) {
     g.lat = latSign * (laD + (laM + laF * 0.01) / 60.0);
     g.lon = lonSign * (loD + (loM + fr * 0.01) / 60.0);
     g.radio = ysfRadioName(b[4]);
+    g.extraHex = dect2::str::toHex(b + 14, (size_t)(end - 14), true, ' ');
     g.ok = true;
     return g;
 }
