@@ -342,7 +342,7 @@ struct Atsc3Remux::Impl {
                 c->q.push_back(cp);
                 pcv.notify_all();
                 // do not let one component run far ahead of the muxer
-                while (c->q.size() > 4000 && !stopping.load()) pcv.wait_for(lk, std::chrono::milliseconds(50));
+                while (c->q.size() > 4000 && !stopping.load() && !c->retired.load()) pcv.wait_for(lk, std::chrono::milliseconds(50));
             }
             lk.unlock();
             av_packet_unref(pkt);
