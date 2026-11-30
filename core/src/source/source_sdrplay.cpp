@@ -395,7 +395,8 @@ protected:
             int dec = 1;
             while (dec < 32 && want * dec < 2e6 - 1) dec *= 2;
             double fs = std::max(2e6, want * dec);
-            const std::string lowIf = radioOption(s, "lowif", "zero");
+            scan_ = s.scanMode;   // a scanner wants the widest hop: zero IF (the only mode with the 8 MHz filter); the user's low-IF choice returns when the radio is opened normally
+            const std::string lowIf = scan_ ? std::string("zero") : radioOption(s, "lowif", "zero");
             const sp::LowIfPlan plan = sp::lowIfPlan(lowIf == "450" ? 450 : lowIf == "1620" ? 1620 : lowIf == "2048" ? 2048 : 0, want, sp::BW_0_200);
             lowIfBw_ = sp::BW_Undefined;
             if (plan.ifType != sp::IF_Zero) {
@@ -435,6 +436,7 @@ protected:
             else if (lowIfBw_ == sp::BW_0_600 || (int)lowIfBw_ <= 600) bw = (int)bw > 600 ? sp::BW_0_600 : bw;
             else bw = (int)bw < 5000 ? sp::BW_5_000 : bw;
         }
+        if (scan_ && lowIfBw_ == sp::BW_Undefined) bw = sp::BW_8_000;   // scan mode: the widest analogue filter, the whole 8 MHz is one hop
         if (bw != ch.tunerParams.bwType) { ch.tunerParams.bwType = bw; why |= sp::Update_Tuner_BwType; }
         // the RSPs are specified for 1 kHz (RSP1: 10 kHz) to 2 GHz: asked as is outside that, with a note (the API says if it refuses)
         const double fMin = dev_.hwVer == sp::kRsp1 ? 10e3 : 1e3;
@@ -651,6 +653,7 @@ private:
         }
     }
 
+    bool scan_ = false;   // opened by a scanner (TuneSettings::scanMode)
     sp::Bw_MHzT lowIfBw_ = sp::BW_Undefined;   // the filter class a low IF mode forces (BW_Undefined: zero IF)
     std::string serial_;
     int port_ = 0;   // antenna input: RSPduo tuner 1/2/tuner 1 Hi-Z, RSP2 A/B/Hi-Z, RSPdx A/B/C
