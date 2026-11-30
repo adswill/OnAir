@@ -471,7 +471,11 @@ protected:
         }
         const double g = std::min(gmax, std::max(std::max(0.0, gmin), s.gainDb));
         if (gainMode_ != "manual" && !gainMode_.empty()) return true;   // the radio's AGC sets the gain (hardwaregain is for manual mode only)
-        if (dual_ && rxCh2_) iio().channel_attr_write_longlong(rxCh2_, "hardwaregain", (long long)std::llround(g));
+        if (dual_ && rxCh2_) {   // the second input has its own gain: "RX2 gain" (a negative value: the same as the first input, #398)
+            const double g2r = radioNumber(s, "gain2", -1);
+            const double g2 = g2r < 0 ? g : std::min(gmax, std::max(std::max(0.0, gmin), g2r));
+            iio().channel_attr_write_longlong(rxCh2_, "hardwaregain", (long long)std::llround(g2));
+        }
         if (const int r = iio().channel_attr_write_longlong(rxCh_, "hardwaregain", (long long)std::llround(g)); r != 0) {
              DIAG(587544, "The PlutoSDR refused a receive gain of %.0f dB with libiio code %d, so the old gain stays.", g, r);
              fprintf(stderr, "PlutoSDR: the gain %.0f dB was refused at %s MHz: %s\n", g, mhz(f).c_str(), iio().text(r).c_str());
@@ -785,6 +789,15 @@ namespace {
 // The entry of the Pluto at uri. probe: the entry comes from a scan (its name says so). userAdded: the user added this address (Add network
 // radio). A board on the network is asked which firmware it runs only when plutoProbeAllowed says so; otherwise its firmware is learnt
 // when it is opened (#215: a network board nobody added is not contacted during listing or scanning)
+// The gain of the second input (#398): the AD9361 has a gain per channel, so "Both receive inputs" can run the two inputs at different levels
+static RadioSetting gain2Setting() {
+    RadioSetting r;
+    r.type = RadioSetting::Number; r.key = "gain2"; r.label = "RX2 gain (-1: as RX1)";
+    r.help = "The gain of the second input when \"Both receive inputs\" is on. -1 keeps it equal to the gain slider.";
+    r.minV = -1; r.maxV = 73; r.step = 1; r.unit = "dB"; r.def = "-1";
+    return r;
+}
+
 DeviceInfo plutoEntry(const std::string& uri, const std::string& desc, bool probe, bool userAdded) {
     DeviceInfo d;
     d.kind = DeviceInfo::Native;
@@ -823,6 +836,7 @@ DeviceInfo plutoEntry(const std::string& uri, const std::string& desc, bool prob
                               "sample rate and one gain, because the AD9361 has a single receive oscillator. This entry (RX1) then reads both; start it first,\n"
                               "then start a second receiver on the entry named RX2 (it appears once this board has been opened). Off by default: one input.\n"
                               "Not tested on hardware.", false, true),
+                  gain2Setting(),
                   choiceSetting("txport", "TX port",
                                 "Which transmit SMA port to use. TX1 is the default. TX2 only exists on a Pluto+ or a Pluto with the second channel enabled;\n"
                                 "on a one-channel Pluto it is refused with a message. Not tested on hardware.",
