@@ -705,6 +705,22 @@ void WebHub::handle(int id, const ClientMsg& m) {
         if (useSnap) { s.freqHz = snapF; s.haveFreq = true; }
         s.rx = r;
         s.dirty = true;
+    } else if (m.type == ClientMsg::Bandwidth) {
+        // the listener's own passband width: centred on the current passband, kept inside the mode's limits and the host's ranges; never a retune
+        if (!s.haveFreq || !(rate > 0)) { fail(err::NotAllowed, "tune a station first"); return; }
+        RxSettings r = s.rx;
+        double lo = 0, hi = 0;
+        passbandLimits(r.demod, lo, hi);
+        const double c = (r.lowHz + r.highHz) / 2;
+        const double half = std::max(25.0, std::min(m.bwHz / 2, std::min(c - lo, hi - c)));
+        r.lowHz = c - half; r.highHz = c + half;
+        refreshView(s);
+        if (s.rv.active()) {
+            const RangeVerdict rvd = checkPassband(s.rv, r.demod, s.freqHz, r.lowHz, r.highHz, centre, rate);
+            if (rvd != RangeVerdict::Ok) { fail(err::ForbiddenRange, verdictText(rvd)); return; }
+        }
+        s.rx = r;
+        s.dirty = true;
     } else if (m.type == ClientMsg::Rx) {
         if (m.hasSquelch) s.rx.squelchDb = m.squelchDb;
         if (m.hasAgc) s.rx.agc = m.agc;

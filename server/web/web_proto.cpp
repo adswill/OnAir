@@ -153,6 +153,11 @@ bool parseClientMsg(const std::string& text, ClientMsg& m, std::string& code, st
         if (!v.num("gain_db", -20, 60, m.gainDb, m.hasGain)) return false;
         if (!v.num("deemph_us", 0, 75, m.deemphUs, m.hasDeemph)) return false;
         if (m.hasDeemph && m.deemphUs != 0 && m.deemphUs != 50 && m.deemphUs != 75) return v.bad(err::OutOfRange, "deemph_us is 0, 50 or 75");
+    } else if (type == "bandwidth") {
+        m.type = ClientMsg::Bandwidth;
+        bool hb = false;
+        if (!v.num("hz", 50, 400000, m.bwHz, hb)) return false;
+        if (!hb) return v.bad(err::BadMessage, "bandwidth needs hz");
     } else if (type == "audio") {
         m.type = ClientMsg::Audio;
         if (!v.boolean("on", m.on, true)) return false;
