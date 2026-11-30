@@ -10,8 +10,13 @@
 #include "dect2/selfcal/selfcal.h"
 #include "dect2/selfcal/ppmcal.h"
 #include "dect2/source/icom_r8600.h"
+#include "dect2/common/thread_name.h"
+#include <atomic>
 #include <cmath>
 #include <map>
+#include <mutex>
+#include <set>
+#include <thread>
 
 namespace {
 
@@ -510,8 +515,9 @@ static void icomFirmwareUi(App& a) {
 
 void radioSettingsUi(App& a, bool vertical) {
     if (a.devIdx < 0 || a.devIdx >= (int)a.devices.size()) return;
-    const DeviceInfo& d = a.devices[a.devIdx];
+    DeviceInfo& d = a.devices[a.devIdx];
     if (!d.isRadio()) return;
+    if (d.kind == DeviceInfo::Soapy) soapyLearnRanges(d);   // the driver's settings: known once the radio was opened (a start or the probe below)
     syncRadioSettings(a);
     int changedN = 0;
     for (const auto& r : d.settings) if (a.tune.radio.count(r.key)) changedN++;
@@ -528,7 +534,10 @@ void radioSettingsUi(App& a, bool vertical) {
         if (ImGui::IsItemHovered()) ImGui::SetTooltip(tr("%s: frequency correction and the other settings of this radio"), title);
         open = ImGui::BeginPopup("##radiosetpop");
     }
-    if (!open) return;
+    static std::mutex probeMu;
+    static std::set<std::string> probedOk;      // radios where a probe succeeded: do not probe again
+    static std::set<std::string> probedTried;   // radios already tried while the panel stayed open (cleared on close so a failed probe retries next open)
+    if (!open) { probedTried.clear(); return; }
     bool restart = false, retune = false;
     for (const auto& r : d.settings) {
         auto it = a.tune.radio.find(r.key);
@@ -577,7 +586,25 @@ void radioSettingsUi(App& a, bool vertical) {
         if (ImGui::InputFloat(tr("dBm offset (dB)"), &off, 0.5f, 5.f, "%+.1f")) setDbmOffset(a, std::max(-200.f, std::min(200.f, off)));
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Added to a level in dBFS to give dBm for this radio: feed a known signal into the antenna port and set the difference. Used when the spectrum shows dBm (Spectrum button on the plot)."));
     }
-    if (d.kind == DeviceInfo::Soapy && d.settings.size() <= 1) ImGui::TextDisabled("%s", tr("The driver's own settings show up here\nonce this radio has been started."));
+    if (d.kind == DeviceInfo::Soapy && d.settings.size() <= 1) {
+        // Probe this SoapySDR device in the background when Radio settings is opened while stopped, so connection and driver
+        // settings (a host, a port, a password) can be edited before Play. A failed probe is retried the next time the panel opens.
+        static std::atomic<bool> probing{false};
+        const std::string pkey = d.serial.empty() ? d.soapyArgs : d.serial;
+        bool alreadyOk = false;
+        { std::lock_guard<std::mutex> lk(probeMu); alreadyOk = probedOk.count(pkey) > 0; }
+        if (!a.engine.running() && !probing.load() && !alreadyOk && !probedTried.count(pkey)) {
+            probedTried.insert(pkey);
+            probing = true;
+            DeviceInfo copy = d;
+            dect2::namedThread("onair-probe", [copy, pkey] {
+                const bool ok = probeSoapyRanges(copy);
+                if (ok) { std::lock_guard<std::mutex> lk(probeMu); probedOk.insert(pkey); }
+                probing = false;
+            }).detach();
+        }
+        ImGui::TextDisabled("%s", probing.load() ? tr("Loading driver settings...") : tr("The driver's own settings show up here\nonce this radio has been started."));
+    }
     if (vertical) ImGui::TreePop(); else ImGui::EndPopup();
     if (!a.engine.running()) return;   // the next start takes them
     if (restart) { a.engine.log("radio setting changed: restarting the radio"); startReceiver(a); }
