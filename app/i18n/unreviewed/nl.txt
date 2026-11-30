@@ -604,9 +604,6 @@ DC spike
 What to do about the radio's own spike in the middle of the spectrum
 Antenna power
 GNSS antennas
-The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir, and please report it if it happens again. 
-The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir (or run brew install soapyremote), and please report it if it happens again. 
-SoapySDR here has no SoapyRemote client module, so it cannot reach a remote radio. Install it (Debian/Ubuntu: sudo apt install soapysdr-module-remote; 
 Look for ANAN / OpenHPSDR radios on this computer's networks again
 searching for ANAN / OpenHPSDR radios…
 No ANAN / OpenHPSDR radio answered: type its address.
@@ -618,28 +615,20 @@ Is its SDR transceiver app running? The search only looks on this computer's net
 The search only looks on this computer's networks. Is the radio on?
 Device string
 Device string help
-The SoapySDR device arguments exactly as the driver wants them (key=value, comma separated), for radios that are not found by themselves: 
 About adding a PlutoSDR
 About SDR++ server
-SDR++ running as a server (sdrpp --server). It takes one client at a time: close SDR++'s own client first. 
 About nRSP-ST
-The nRSP-ST is reached through SDRconnect: run SDRconnect (or its headless build) on a computer with the WebSocket server on (port 5454) and its nRSP-ST selected, 
 About TCI
-TCI: the Transceiver Control Interface of ExpertSDR3 (and SunSDR or other programs with a TCI server), port 50001. Turn its TCI server on and type 
 blank for the usual /ws/
 About OpenWebRX
-An OpenWebRX web SDR on the internet or your network (port 8073). OnAir takes the server's demodulated 12 kHz audio for the channel you tune (USB, LSB, AM or narrow FM, set under Radio settings), 
 About this stream
 Skip bytes
 About raw streams
-A stream without a header is only I and Q, one after the other: say what they are and how fast they come. Nothing in it says the frequency, 
 About KiwiSDR
 KiwiSDR, Web-888 and UberSDR all speak the KiwiSDR protocol (UberSDR through its KiwiSDR-compatible endpoint), so they all connect here.
 About public receivers
-A KiwiSDR is a receiver on the internet that covers 0 to 30 MHz; OnAir takes its 12 kHz IQ stream. 
 About remote drivers
 Server setup
-On the radio's computer run SoapySDRServer --bind="0.0.0.0:55132" (port 55132, open it in the firewall). 
 Search: r8600, icom, 3079 …
 Click, then type part of the name (r8600, icom, ft-991) or the Hamlib number (3079) to filter the list.
 The Hamlib model number (rigctl -l), typed directly. IC-R8600 is 3079, IC-7300 is 3073, 2 is a rigctld on the network.
@@ -1640,7 +1629,6 @@ All channels of
 Bars: mean level at each UTC hour (-5 to 25 dB); the outlined hour is now.
 Save TCX##anttcx
 no sensor data yet
-Argos collects data from small transmitters (PTTs) on buoys, floats, animals and weather stations through low-orbit satellites. A PTT sends a burst every 
 What Argos sends
 other (not A2)
 Platform ID
@@ -1822,7 +1810,6 @@ Channel %s of %s: %.3f MHz, %g MHz wide.%s
  Reallocated or analog-only today.
 Channels of %s. The frequency in the box is not on one of them. Change the region in the list.
 Next channel of the plan
-TV channel. A channel number belongs to a standard and a country: channel 2 is 57 MHz in the US, 47-54 MHz is E2 in Europe. 
 BGAN is the Inmarsat data service. This lists its forward carriers (the satellite to terminal side) and reads the system information each one broadcasts: which satellite, which spot beam, which network, how busy the return channels are. It does not decode voice or data, does not show who is connected, and has only been tested on signals made by the test generator, never on a real BGAN recording.
 Stop##bganscan
 Scan 1525 - 1559 MHz##bgan
@@ -1851,8 +1838,6 @@ GMR-2 class carriers
 FEC blocks good / bad
 Group of carriers
 BGAN
-Receive only: item trackers are recognised from their public advertisements. OnAir never connects to one, sends to one or reads its owner's data. 
-A tracker that stays near a fixed receiver, such as a neighbour's tag, is reported too, and the levels are the radio's own, not calibrated distances. 
 no receiver
 no source
 Pick a source
@@ -1904,7 +1889,6 @@ Lines from each radio source to the blocks that use it
 Let go to put them into tabs
 Workspace
 A blank canvas: add blocks (radio sources, spectrum, demodulators, audio, decoders, map, satellite tracker, rotator, transmitter ...) and arrange them as you like
-A blank workspace. Add block (or a right click here) puts a block on the canvas: start with a Radio source, then a Spectrum and waterfall, a Decoder, a Demodulator and an Audio output that use it. 
 CATS: 9600 bd 2-FSK, the frequency is set in the tuning bar
 no packet yet
 no position yet
@@ -2002,9 +1986,6 @@ plays
 nothing
 recorded
 radio centre
-CIS-36-50 and CIS-50-50 (BEE, T-600): 2-FSK, 36 / 50 Bd idle and 50 / 100 Bd traffic, found automatically. The start word, the session key 
-CIS-14 (AMOR): 2-FSK at 96 Bd. The 14-bit frame is found from its period and its fields are shown raw (state bits, two 5-bit words, 
-CIS-12 (MS5, AT-3004D, FIRE): 12 carriers 700 - 2900 Hz at 120 Bd with a 3300 Hz pilot. Physical layer only: the pilot, the PSK order 
 CIS-36 (MFSK-36): identification only, from the tone count, the 40 Hz spacing and the 10 / 20 / 40 Bd tone rate.
 CIS OFDM HDR modem (CIS-45, CIS-60, CIS-93): identification only, from the OFDM symbol, the carriers and the PSK order.
 CIS-128: identification only: about 128 OFDM carriers at about 21 Bd in 3 kHz (the 6 kHz form is not covered).
@@ -2278,7 +2259,6 @@ The lists know %d transmitter(s) of this ensemble (EId %04X), but not TII %d/%d.
 The ensemble sends transmitter positions (FIG 0/22), but none for this transmitter or its MainId.
 The ensemble does not send transmitter positions (FIG 0/22): few networks do, and later editions of the standard dropped it.
 Where transmitter positions come from
-A DAB transmitter sends only its own TII code (MainId / SubId), not where it stands. Some networks also send a table of positions (FIG 0/22), 
 position(s) from qt-dab's list left out (FMLIST data, not for sharing)
 near MainId %d's reference point
 position sent by the ensemble
@@ -2334,7 +2314,6 @@ Azimuth
 Elevation (3D arrays)
 Null toward
 Waiting for samples.
-Look %.0f\xC2\xB0, beamwidth %.0f\xC2\xB0, noise gain %.1f dB
 Response toward the null: %.0f dB
 KrakenSDR / KerberosSDR (USB)
 Dual AD9361 (RX1 + RX2, Pluto clone)
@@ -2444,13 +2423,11 @@ trying
 Try the rest again
 ISS HamTV preset
 ISS HamTV: 2395 MHz, DVB-S, 2.0 Msym/s, FEC 1/2. Needs an S-band antenna and pass tracking; check ARISS for whether it is on.
-DVB-SH (satellite and terrestrial mobile TV, S band 2170 - 2200 MHz, also UHF and L band): the OFDM form (SH-A) and the TDM satellite form (SH-B) 
 TPS decoded
 OFDM found
 Searching
 Codewords ok/bad
 SNR from the continual pilots (dB)
-DVB-SH OFDM (SH-A): 1K, 2K, 4K or 8K carriers, QPSK or 16-QAM (also hierarchical), the 3GPP2 turbo code at rates 1/5 to 2/3, a bit 
 Start the receiver with DVB-SH selected.
 channel width
 waveform
@@ -2580,7 +2557,6 @@ Not an IPv4 address, or already connected.
 Link to RF channel
 (off by default)
 Linking EchoLink to a radio
-A link sends what the radio receives to the EchoLink connection and transmits what EchoLink sends. Running a link or 
 I understand, turn the link on
 Radio audio in (its speaker)
 Radio audio out (its microphone)
@@ -2605,8 +2581,6 @@ Connection
 RF link
 Proxy:
 UDP ports 5198 and 5199 must reach this computer (forward them on the router) for stations to hear you, or use a proxy (Advanced).
-Long wave needs an SDRplay, an Airspy HF+, an RTL-SDR in direct sampling mode, or an upconverter in front of a radio that starts at a few MHz (set it under the radio's settings), 
-The computer clock when each time packet began, minus the stamp in the packet and the path delay, averaged over the last packets. It includes the 
 connecting...
 Payload (hex)
 Observation only: this radio never transmits WiFi, never deauthenticates and never captures passwords.

@@ -3702,9 +3702,6 @@ DC spike	DC-piek
 What to do about the radio's own spike in the middle of the spectrum	Wat te doen met de eigen piek van de radio in het midden van het spectrum
 Antenna power	Antennevoeding
 GNSS antennas	GNSS-antennes
-The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir, and please report it if it happens again. 	De SoapyRemote-module ontbreekt in deze installatie van OnAir, daardoor kan er geen externe radio worden bereikt. Installeer OnAir opnieuw en meld het als dit opnieuw gebeurt. 
-The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir (or run brew install soapyremote), and please report it if it happens again. 	De SoapyRemote-module ontbreekt in deze installatie van OnAir, daardoor kan er geen externe radio worden bereikt. Installeer OnAir opnieuw (of voer brew install soapyremote uit) en meld het als dit opnieuw gebeurt. 
-SoapySDR here has no SoapyRemote client module, so it cannot reach a remote radio. Install it (Debian/Ubuntu: sudo apt install soapysdr-module-remote; 	SoapySDR heeft hier geen SoapyRemote-clientmodule, daardoor kan er geen externe radio worden bereikt. Installeer die (Debian/Ubuntu: sudo apt install soapysdr-module-remote; 
 Look for ANAN / OpenHPSDR radios on this computer's networks again	Zoek opnieuw naar ANAN- / OpenHPSDR-radio's op de netwerken van deze computer
 searching for ANAN / OpenHPSDR radios…	zoeken naar ANAN- / OpenHPSDR-radio's…
 No ANAN / OpenHPSDR radio answered: type its address.	Geen ANAN- / OpenHPSDR-radio heeft gereageerd: typ het adres.
@@ -3716,28 +3713,20 @@ Is its SDR transceiver app running? The search only looks on this computer's net
 The search only looks on this computer's networks. Is the radio on?	Het zoeken kijkt alleen op de netwerken van deze computer. Staat de radio aan?
 Device string	Apparaatstring
 Device string help	Hulp bij apparaatstring
-The SoapySDR device arguments exactly as the driver wants them (key=value, comma separated), for radios that are not found by themselves: 	De SoapySDR-apparaatargumenten precies zoals het stuurprogramma ze wil (sleutel=waarde, komma-gescheiden), voor radio's die niet vanzelf gevonden worden: 
 About adding a PlutoSDR	Over het toevoegen van een PlutoSDR
 About SDR++ server	Over de SDR++-server
-SDR++ running as a server (sdrpp --server). It takes one client at a time: close SDR++'s own client first. 	SDR++ draait als server (sdrpp --server). Er kan één client tegelijk verbinden: sluit eerst de eigen client van SDR++. 
 About nRSP-ST	Over de nRSP-ST
-The nRSP-ST is reached through SDRconnect: run SDRconnect (or its headless build) on a computer with the WebSocket server on (port 5454) and its nRSP-ST selected, 	De nRSP-ST wordt bereikt via SDRconnect: start SDRconnect (of de headless-versie) op een computer met de WebSocket-server aan (poort 5454) en de nRSP-ST geselecteerd, 
 About TCI	Over TCI
-TCI: the Transceiver Control Interface of ExpertSDR3 (and SunSDR or other programs with a TCI server), port 50001. Turn its TCI server on and type 	TCI: de Transceiver Control Interface van ExpertSDR3 (en SunSDR of andere programma's met een TCI-server), poort 50001. Zet de TCI-server aan en typ 
 blank for the usual /ws/	leeg voor de gebruikelijke /ws/
 About OpenWebRX	Over OpenWebRX
-An OpenWebRX web SDR on the internet or your network (port 8073). OnAir takes the server's demodulated 12 kHz audio for the channel you tune (USB, LSB, AM or narrow FM, set under Radio settings), 	Een OpenWebRX-websdr op internet of in je netwerk (poort 8073). OnAir neemt het gedemoduleerde audiosignaal van 12 kHz van de server voor het kanaal waarop je afstemt (USB, LSB, AM of smalbandige FM, in te stellen bij Radio-instellingen), 
 About this stream	Over deze stream
 Skip bytes	Bytes overslaan
 About raw streams	Over ruwe streams
-A stream without a header is only I and Q, one after the other: say what they are and how fast they come. Nothing in it says the frequency, 	Een stream zonder header bestaat alleen uit I en Q, na elkaar: geef aan wat ze zijn en hoe snel ze binnenkomen. Er staat niets in over de frequentie, 
 About KiwiSDR	Over KiwiSDR
 KiwiSDR, Web-888 and UberSDR all speak the KiwiSDR protocol (UberSDR through its KiwiSDR-compatible endpoint), so they all connect here.	KiwiSDR, Web-888 en UberSDR spreken allemaal het KiwiSDR-protocol (UberSDR via het KiwiSDR-compatibele eindpunt), dus ze verbinden hier allemaal.
 About public receivers	Over openbare ontvangers
-A KiwiSDR is a receiver on the internet that covers 0 to 30 MHz; OnAir takes its 12 kHz IQ stream. 	Een KiwiSDR is een ontvanger op internet die 0 tot 30 MHz bestrijkt; OnAir neemt de IQ-stream van 12 kHz ervan over. 
 About remote drivers	Over externe stuurprogramma's
 Server setup	Serverinstelling
-On the radio's computer run SoapySDRServer --bind="0.0.0.0:55132" (port 55132, open it in the firewall). 	Start op de computer van de radio SoapySDRServer --bind="0.0.0.0:55132" (poort 55132, open hem in de firewall). 
 Search: r8600, icom, 3079 …	Zoeken: r8600, icom, 3079 …
 Click, then type part of the name (r8600, icom, ft-991) or the Hamlib number (3079) to filter the list.	Klik en typ een deel van de naam (r8600, icom, ft-991) of het Hamlib-nummer (3079) om de lijst te filteren.
 The Hamlib model number (rigctl -l), typed directly. IC-R8600 is 3079, IC-7300 is 3073, 2 is a rigctld on the network.	Het Hamlib-modelnummer (rigctl -l), direct ingetypt. IC-R8600 is 3079, IC-7300 is 3073, 2 is een rigctld op het netwerk.
@@ -4738,7 +4727,6 @@ All channels of	Alle kanalen van
 Bars: mean level at each UTC hour (-5 to 25 dB); the outlined hour is now.	Balken: gemiddeld niveau per UTC-uur (-5 tot 25 dB); het omlijnde uur is nu.
 Save TCX##anttcx	TCX opslaan##anttcx
 no sensor data yet	nog geen sensorgegevens
-Argos collects data from small transmitters (PTTs) on buoys, floats, animals and weather stations through low-orbit satellites. A PTT sends a burst every 	Argos verzamelt via satellieten in een lage baan gegevens van kleine zenders (PTT's) op boeien, drijvers, dieren en weerstations. Een PTT zendt elke 
 What Argos sends	Wat Argos verstuurt
 other (not A2)	overig (niet A2)
 Platform ID	Platform-ID
@@ -4920,7 +4908,6 @@ Channel %s of %s: %.3f MHz, %g MHz wide.%s	Kanaal %s van %s: %.3f MHz, %g MHz br
  Reallocated or analog-only today.	 Vandaag heruitgegeven of alleen analoog.
 Channels of %s. The frequency in the box is not on one of them. Change the region in the list.	Kanalen van %s. De frequentie in het vak staat niet op een van deze kanalen. Wijzig de regio in de lijst.
 Next channel of the plan	Volgend kanaal van het plan
-TV channel. A channel number belongs to a standard and a country: channel 2 is 57 MHz in the US, 47-54 MHz is E2 in Europe. 	Tv-kanaal. Een kanaalnummer hoort bij een standaard en een land: kanaal 2 is 57 MHz in de VS, 47-54 MHz is E2 in Europa. 
 BGAN is the Inmarsat data service. This lists its forward carriers (the satellite to terminal side) and reads the system information each one broadcasts: which satellite, which spot beam, which network, how busy the return channels are. It does not decode voice or data, does not show who is connected, and has only been tested on signals made by the test generator, never on a real BGAN recording.	BGAN is de Inmarsat-dataservice. Dit toont de voorwaartse dragers (van satelliet naar terminal) en leest de systeeminformatie die elke drager uitzendt: welke satelliet, welke spotbundel, welk netwerk, hoe druk de retourkanalen zijn. Het decodeert geen spraak of data, toont niet wie is verbonden, en is alleen getest op signalen van de testgenerator, nooit op een echte BGAN-opname.
 Stop##bganscan	Stoppen##bganscan
 Scan 1525 - 1559 MHz##bgan	Scan 1525 - 1559 MHz##bgan
@@ -4949,8 +4936,6 @@ GMR-2 class carriers	GMR-2-klasse dragers
 FEC blocks good / bad	FEC-blokken goed / slecht
 Group of carriers	Groep dragers
 BGAN	BGAN
-Receive only: item trackers are recognised from their public advertisements. OnAir never connects to one, sends to one or reads its owner's data. 	Alleen ontvangen: itemtrackers worden herkend aan hun openbare advertenties. OnAir maakt nooit verbinding met er een, stuurt er nooit naar en leest nooit de gegevens van de eigenaar. 
-A tracker that stays near a fixed receiver, such as a neighbour's tag, is reported too, and the levels are the radio's own, not calibrated distances. 	Een tracker die bij een vaste ontvanger blijft, zoals de tag van een buurman, wordt ook gemeld, en de niveaus zijn die van de ontvanger zelf, geen gekalibreerde afstanden. 
 no receiver	geen ontvanger
 no source	geen bron
 Pick a source	Kies een bron
@@ -5002,7 +4987,6 @@ Lines from each radio source to the blocks that use it	Lijnen van elke radiobron
 Let go to put them into tabs	Loslaten om ze in tabbladen te zetten
 Workspace	Werkruimte
 A blank canvas: add blocks (radio sources, spectrum, demodulators, audio, decoders, map, satellite tracker, rotator, transmitter ...) and arrange them as you like	Een leeg canvas: voeg blokken toe (radiobronnen, spectrum, demodulatoren, audio, decoders, kaart, satelliettracker, rotator, zender ...) en rangschik ze zoals je wilt
-A blank workspace. Add block (or a right click here) puts a block on the canvas: start with a Radio source, then a Spectrum and waterfall, a Decoder, a Demodulator and an Audio output that use it. 	Een lege werkruimte. Blok toevoegen (of hier rechtsklikken) zet een blok op het canvas: begin met een Radiobron, dan een Spectrum en waterval, een Decoder, een Demodulator en een Audio-uitvoer die hem gebruiken. 
 CATS: 9600 bd 2-FSK, the frequency is set in the tuning bar	CATS: 9600 bd 2-FSK, de frequentie wordt ingesteld in de afstembalk
 no packet yet	nog geen pakket
 no position yet	nog geen positie
@@ -5100,9 +5084,6 @@ plays	speelt
 nothing	niets
 recorded	opgenomen
 radio centre	midden van de ontvanger
-CIS-36-50 and CIS-50-50 (BEE, T-600): 2-FSK, 36 / 50 Bd idle and 50 / 100 Bd traffic, found automatically. The start word, the session key 	CIS-36-50 en CIS-50-50 (BEE, T-600): 2-FSK, 36 / 50 Bd in rust en 50 / 100 Bd verkeer, automatisch gevonden. Het startwoord, de sessiesleutel 
-CIS-14 (AMOR): 2-FSK at 96 Bd. The 14-bit frame is found from its period and its fields are shown raw (state bits, two 5-bit words, 	CIS-14 (AMOR): 2-FSK op 96 Bd. Het 14-bits frame wordt gevonden uit zijn periode en zijn velden worden ruw getoond (statusbits, twee 5-bit-woorden, 
-CIS-12 (MS5, AT-3004D, FIRE): 12 carriers 700 - 2900 Hz at 120 Bd with a 3300 Hz pilot. Physical layer only: the pilot, the PSK order 	CIS-12 (MS5, AT-3004D, FIRE): 12 dragers 700 - 2900 Hz op 120 Bd met een 3300 Hz-pilot. Alleen de fysieke laag: de pilot, de PSK-orde 
 CIS-36 (MFSK-36): identification only, from the tone count, the 40 Hz spacing and the 10 / 20 / 40 Bd tone rate.	CIS-36 (MFSK-36): alleen identificatie, op basis van het aantal tonen, de 40 Hz-tussenruimte en de toonsnelheid van 10 / 20 / 40 Bd.
 CIS OFDM HDR modem (CIS-45, CIS-60, CIS-93): identification only, from the OFDM symbol, the carriers and the PSK order.	CIS OFDM HDR-modem (CIS-45, CIS-60, CIS-93): alleen identificatie, op basis van het OFDM-symbool, de dragers en de PSK-orde.
 CIS-128: identification only: about 128 OFDM carriers at about 21 Bd in 3 kHz (the 6 kHz form is not covered).	CIS-128: alleen identificatie: ongeveer 128 OFDM-dragers op ongeveer 21 Bd in 3 kHz (de 6 kHz-vorm is niet gedekt).
@@ -5376,7 +5357,6 @@ The lists know %d transmitter(s) of this ensemble (EId %04X), but not TII %d/%d.
 The ensemble sends transmitter positions (FIG 0/22), but none for this transmitter or its MainId.	Het ensemble stuurt zenderposities (FIG 0/22), maar niet voor deze zender of zijn MainId.
 The ensemble does not send transmitter positions (FIG 0/22): few networks do, and later editions of the standard dropped it.	Het ensemble stuurt geen zenderposities (FIG 0/22): weinig netwerken doen dat, en latere edities van de standaard hebben het geschrapt.
 Where transmitter positions come from	Waar zenderposities vandaan komen
-A DAB transmitter sends only its own TII code (MainId / SubId), not where it stands. Some networks also send a table of positions (FIG 0/22), 	Een DAB-zender stuurt alleen zijn eigen TII-code (MainId / SubId), niet waar hij staat. Sommige netwerken sturen ook een tabel met posities (FIG 0/22), 
 position(s) from qt-dab's list left out (FMLIST data, not for sharing)	posities uit de lijst van qt-dab weggelaten (FMLIST-gegevens, niet voor delen)
 near MainId %d's reference point	nabij het referentiepunt van MainId %d
 position sent by the ensemble	positie verstuurd door het ensemble
@@ -5432,7 +5412,6 @@ Azimuth	Azimut
 Elevation (3D arrays)	Elevatie (3D-groepen)
 Null toward	Nul richting
 Waiting for samples.	Wacht op samples.
-Look %.0f\xC2\xB0, beamwidth %.0f\xC2\xB0, noise gain %.1f dB	Kijk %.0f\xC2\xB0, bundelbreedte %.0f\xC2\xB0, ruisversterking %.1f dB
 Response toward the null: %.0f dB	Respons richting de nul: %.0f dB
 KrakenSDR / KerberosSDR (USB)	KrakenSDR / KerberosSDR (USB)
 Dual AD9361 (RX1 + RX2, Pluto clone)	Dubele AD9361 (RX1 + RX2, Pluto-kloon)
@@ -5542,13 +5521,11 @@ trying	probeert
 Try the rest again	Probeer de rest opnieuw
 ISS HamTV preset	ISS HamTV-voorinstelling
 ISS HamTV: 2395 MHz, DVB-S, 2.0 Msym/s, FEC 1/2. Needs an S-band antenna and pass tracking; check ARISS for whether it is on.	ISS HamTV: 2395 MHz, DVB-S, 2.0 Msym/s, FEC 1/2. Heeft een S-bandantenne en passagevolging nodig; controleer bij ARISS of hij aan staat.
-DVB-SH (satellite and terrestrial mobile TV, S band 2170 - 2200 MHz, also UHF and L band): the OFDM form (SH-A) and the TDM satellite form (SH-B) 	DVB-SH (satelliet- en terrestrische mobiele tv, S-band 2170 - 2200 MHz, ook UHF en L-band): de OFDM-vorm (SH-A) en de TDM-satellietvorm (SH-B) 
 TPS decoded	TPS gedecodeerd
 OFDM found	OFDM gevonden
 Searching	Zoekt
 Codewords ok/bad	Codewoorden goed/fout
 SNR from the continual pilots (dB)	SNR uit de continue pilots (dB)
-DVB-SH OFDM (SH-A): 1K, 2K, 4K or 8K carriers, QPSK or 16-QAM (also hierarchical), the 3GPP2 turbo code at rates 1/5 to 2/3, a bit 	DVB-SH OFDM (SH-A): 1K, 2K, 4K of 8K draaggolven, QPSK of 16-QAM (ook hiërarchisch), de 3GPP2-turbocode met snelheden 1/5 tot 2/3, een bit 
 Start the receiver with DVB-SH selected.	Start de ontvanger met DVB-SH geselecteerd.
 channel width	kanaalbreedte
 waveform	golfvorm
@@ -5678,7 +5655,6 @@ Not an IPv4 address, or already connected.	Geen IPv4-adres, of al verbonden.
 Link to RF channel	Koppeling naar RF-kanaal
 (off by default)	(standaard uit)
 Linking EchoLink to a radio	EchoLink koppelen aan een zender
-A link sends what the radio receives to the EchoLink connection and transmits what EchoLink sends. Running a link or 	Een koppeling stuurt wat de zender ontvangt naar de EchoLink-verbinding en zendt uit wat EchoLink stuurt. Een koppeling draaien of 
 I understand, turn the link on	Ik begrijp het, zet de koppeling aan
 Radio audio in (its speaker)	Zender-audio in (zijn luidspreker)
 Radio audio out (its microphone)	Zender-audio uit (zijn microfoon)
@@ -5703,8 +5679,6 @@ Connection	Verbinding
 RF link	RF-koppeling
 Proxy:	Proxy:
 UDP ports 5198 and 5199 must reach this computer (forward them on the router) for stations to hear you, or use a proxy (Advanced).	UDP-poorten 5198 en 5199 moeten deze computer bereiken (stuur ze door op de router) zodat stations je horen, of gebruik een proxy (Geavanceerd).
-Long wave needs an SDRplay, an Airspy HF+, an RTL-SDR in direct sampling mode, or an upconverter in front of a radio that starts at a few MHz (set it under the radio's settings), 	Lange golf heeft een SDRplay, een Airspy HF+, een RTL-SDR in directe-samplingmodus of een upconverter nodig voor een zender die bij enkele MHz begint (stel die in onder de instellingen van de zender), 
-The computer clock when each time packet began, minus the stamp in the packet and the path delay, averaged over the last packets. It includes the 	De computerklok op het moment dat elk tijdpakket begon, min de tijdstempel in het pakket en de padvertraging, gemiddeld over de laatste pakketten. Hij bevat de 
 connecting...	verbinden...
 Payload (hex)	Payload (hex)
 Observation only: this radio never transmits WiFi, never deauthenticates and never captures passwords.	Alleen observatie: deze zender zendt nooit WiFi uit, deauthenticeert nooit en legt nooit wachtwoorden vast.
