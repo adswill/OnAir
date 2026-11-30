@@ -2692,6 +2692,9 @@ if(DECT2_BUILD_TESTS)
     add_test(NAME soapy_logic COMMAND test_soapy_logic)
     add_executable(test_perseus_logic tests/source/test_perseus_logic.cpp)   # Perseus sample conversion and attenuator steps, no hardware
     add_test(NAME perseus_logic COMMAND test_perseus_logic)
+    add_executable(test_atten_map tests/source/test_atten_map.cpp)   # the gain slider below 0 dB per radio, no hardware
+    target_include_directories(test_atten_map PRIVATE core/include)
+    add_test(NAME atten_map COMMAND test_atten_map)
     add_executable(test_tx tests/tx/test_tx.cpp)
     target_link_libraries(test_tx PRIVATE dect2core ${CMAKE_DL_LIBS})
     add_dependencies(test_tx SoapyOnAirTest native_fakes)
