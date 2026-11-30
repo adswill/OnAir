@@ -13,6 +13,7 @@
 //     the UDP port says (MLE 19788, CoAP 5683, Thread Management 61631, Joiner 1000), the MLE command and CoAP code where unencrypted.
 // Nothing is decrypted, no key is asked for or recovered.
 #pragma once
+#include "dect2/thread/matter_header.h"
 #include "dect2/zigbee/zigbee_proto.h"
 #include <cstddef>
 #include <cstdint>
@@ -40,7 +41,9 @@ struct Frame {
     bool mle = false, mleSecured = false;
     int mleCommand = -1;
     bool coap = false;
-    std::string info;                       // one line: what the frame is
+    bool matter = false;                    // UDP port 5540 with a readable Matter message header (matter_header.h); the payload is not decoded
+    MatterHeader matterHdr;
+    std::string info;                     // one line: what the frame is
 };
 
 // Reads an 802.15.4 frame the Zigbee parser already took apart (zigbee::parse) for what Thread puts in it
@@ -55,7 +58,7 @@ bool decryptMac(const zigbee::Frame& f, const uint8_t* psdu, size_t n, const uin
 const char* mleCommandName(int c);
 const char* serviceOfPort(int port);        // "" when the port is not one of Thread's
 
-constexpr uint16_t kMlePort = 19788, kCoapPort = 5683, kTmfPort = 61631, kJoinerPort = 1000;
+constexpr uint16_t kMlePort = 19788, kCoapPort = 5683, kTmfPort = 61631, kJoinerPort = 1000, kMatterPort = 5540;
 
 } // namespace thread
 } // namespace dect2
