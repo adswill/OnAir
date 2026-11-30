@@ -6,6 +6,7 @@
 #include "dect2/dmr/dmr_fec.h"
 #include "dect2/rs/dmr.h"
 #include <algorithm>
+#include <array>
 #include <cstring>
 
 namespace dect2 {
@@ -21,6 +22,33 @@ template <size_t N> void take(const Bits& b, uint8_t (&a)[N]) {
 
 unsigned golay2008Parity(unsigned info8) { return onair_dmr_golay2008_parity(info8); }
 int golay2008Decode(unsigned word20, unsigned& info8) { uint32_t i; const int e = onair_dmr_golay2008_decode(word20, &i); if (e >= 0) info8 = i; return e; }
+
+int golay2008SoftDecode(const uint8_t hard[20], const uint8_t rel[20], unsigned& info8) {
+    if (!rel) {
+        unsigned w = 0;
+        for (int i = 0; i < 20; i++) w = (w << 1) | (hard[i] & 1u);
+        return golay2008Decode(w, info8);
+    }
+    // the 256 code words, indexed by the info byte, built once from the parity function
+    static const std::array<unsigned, 256> code = [] {
+        std::array<unsigned, 256> c{};
+        for (unsigned i = 0; i < 256; i++) c[i] = (i << 12) | golay2008Parity(i);
+        return c;
+    }();
+    unsigned best = 0, bestMetric = ~0u;
+    int bestHard = 20;
+    for (unsigned i = 0; i < 256; i++) {
+        unsigned metric = 0;
+        int disagree = 0;
+        for (int b = 0; b < 20; b++) {
+            const unsigned cb = (code[i] >> (19 - b)) & 1u;
+            if (cb != (hard[b] & 1u)) { metric += rel[b]; disagree++; }
+        }
+        if (metric < bestMetric) { bestMetric = metric; best = i; bestHard = disagree; }
+    }
+    info8 = best;
+    return bestHard;
+}
 unsigned qr1676Parity(unsigned info7) { return onair_dmr_qr1676_parity(info7); }
 int qr1676Decode(unsigned word16, unsigned& info7) { uint32_t i; const int e = onair_dmr_qr1676_decode(word16, &i); if (e >= 0) info7 = i; return e; }
 unsigned hamming743Parity(unsigned info4) { return onair_dmr_hamming743_parity(info4); }

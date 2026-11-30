@@ -23,6 +23,9 @@ int popcount32(uint32_t v);
 // ---- short block codes (B.3.1 to B.3.5). `info` holds the information bits, the parity word the check bits (first one on top).
 unsigned golay2008Parity(unsigned info8);                    // slot type: 4 bit colour code and 4 bit data type -> 12 parity bits
 int golay2008Decode(unsigned word20, unsigned& info8);       // nearest codeword within 3 bit errors: number of errors, or -1
+// soft decision: the codeword with the least reliability-weighted disagreement with the 20 hard bits (hard[0] first on the air, rel[i] 0..255 per bit,
+// ties to the lower info). Returns the hard disagreements of that codeword. rel == nullptr: the hard decoder (golay2008Decode, -1 when it fails).
+int golay2008SoftDecode(const uint8_t hard[20], const uint8_t rel[20], unsigned& info8);
 unsigned qr1676Parity(unsigned info7);                       // EMB: 4 bit colour code, PI, 2 bit LCSS -> 9 parity bits
 int qr1676Decode(unsigned word16, unsigned& info7);          // within 2 bit errors
 unsigned hamming743Parity(unsigned info4);                   // TACT: access type, channel, 2 bit LCSS -> 3 parity bits
