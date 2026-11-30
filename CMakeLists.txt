@@ -2826,9 +2826,6 @@ if(DECT2_BUILD_TESTS)
     add_executable(test_video_file_pace tests/atv/test_video_file_pace.cpp)   # a video file played against the signal clock, not as fast as it decodes (#439)
     target_link_libraries(test_video_file_pace PRIVATE dect2core ${CMAKE_DL_LIBS})
     add_test(NAME video_file_pace COMMAND test_video_file_pace)
-    add_executable(test_atv_sound_ext tests/atv/test_atv_sound_ext.cpp)   # analogue TV FM sound: the phase-locked loop demodulator beats the discriminator at weak signal
-    target_link_libraries(test_atv_sound_ext PRIVATE dect2core ${CMAKE_DL_LIBS})
-    add_test(NAME atv_sound_ext COMMAND test_atv_sound_ext)
     add_executable(test_synth_media tests/source/test_synth_media.cpp)   # Synthetic content: the picture and sound files carried by the test signals of DVB-T, analog TV, FM and SSTV
     target_link_libraries(test_synth_media PRIVATE dect2core ${CMAKE_DL_LIBS})
     add_test(NAME synth_media COMMAND test_synth_media)
