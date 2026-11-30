@@ -5,7 +5,9 @@
 // through the shared slippy map of ADS-B (adsb_map.h). Receive only. Positions are what the aircraft broadcast openly; P3i sends no vertical speed.
 #include "app.h"
 #include "../adsb/adsb_map.h"
+#include "../panels/automation_internal.h"
 #include "dect2/geo/maidenhead.h"
+#include "dect2/p3i/p3i_prox.h"
 #include "dect2/p3i/p3i_rx.h"
 #include "dect2/p3i/p3i_tel.h"
 #include <algorithm>
@@ -26,6 +28,8 @@ struct State {
     adsbmap::View map;
     char posText[64] = "";
     std::string msg;
+    dect2::p3iprox::Spec prox;             // proximity alert (off by default; prefs p3iProxOn, p3iProxKm, p3iProxM)
+    dect2::p3iprox::Watch proxWatch;
 };
 State S;
 
@@ -37,6 +41,9 @@ void loadState() {
     plat::Prefs& d = plat::prefs();
     if (d.has("adsbLat") && d.has("adsbLon")) { S.lat = d.getD("adsbLat", S.lat); S.lon = d.getD("adsbLon", S.lon); S.haveRef = true; }
     S.map.zoom = (int)d.getI("p3iZoom", 10);
+    S.prox.on = d.getI("p3iProxOn", 0) != 0;
+    S.prox.radiusKm = d.getD("p3iProxKm", 2.0);
+    S.prox.bandM = d.getD("p3iProxM", 300.0);
     S.map.lat = S.lat; S.map.lon = S.lon;
     snprintf(S.posText, sizeof S.posText, "%.5f, %.5f", S.lat, S.lon);
 }
@@ -143,11 +150,44 @@ void mapView(const dect2::P3iTelemetry& t) {
     adsbmap::legend(size.x, "%u aircraft on the map", t.aircraftCount);
 }
 
+// proximity alert: the receiver position is the station. An aircraft that enters the distance and altitude band alerts once (banner and sound)
+void proxFeed(App& a, const dect2::P3iTelemetry& t) {
+    if (!S.prox.on || !S.haveRef) { S.proxWatch.clear(); return; }
+    std::vector<uint32_t> ids;
+    for (const auto& ac : t.aircraft) {
+        ids.push_back(ac.id);
+        const dect2::p3iprox::Geo g = dect2::p3iprox::geometry(S.lat, S.lon, 0, ac.lat, ac.lon, ac.altM);
+        if (!S.proxWatch.update(ac.id, S.prox, g)) continue;
+        char num[96];
+        snprintf(num, sizeof num, "%.1f km  %s %.0f  %+.0f m", g.distKm, tr("bearing"), g.bearingDeg, g.relAltM);
+        automationapp::alertNow(a, std::string(tr("P3i proximity")) + " " + idText(ac.id), num, true);
+    }
+    S.proxWatch.keepOnly(ids);
+}
+
+void proxControls() {
+    if (ImGui::Checkbox(tr("Proximity alert"), &S.prox.on)) { plat::prefs().setI("p3iProxOn", S.prox.on ? 1 : 0); plat::prefs().flush(); }
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Alerts once when an aircraft enters the distance and altitude band around the receiver position. Off by default."));
+    ImGui::SameLine(0, 8 * gUi);
+    ImGui::SetNextItemWidth(90 * gUi);
+    if (ImGui::InputDouble("km##p3pkm", &S.prox.radiusKm, 0.5, 1.0, "%.1f")) {
+        S.prox.radiusKm = std::clamp(S.prox.radiusKm, 0.5, 200.0); plat::prefs().setD("p3iProxKm", S.prox.radiusKm); plat::prefs().flush();
+    }
+    ImGui::SameLine(0, 8 * gUi);
+    ImGui::SetNextItemWidth(90 * gUi);
+    if (ImGui::InputDouble("m##p3pm", &S.prox.bandM, 50.0, 100.0, "%.0f")) {
+        S.prox.bandM = std::clamp(S.prox.bandM, 10.0, 5000.0); plat::prefs().setD("p3iProxM", S.prox.bandM); plat::prefs().flush();
+    }
+    ImGui::SameLine(0, 8 * gUi);
+    ImGui::TextDisabled("%s", tr("distance and +/- altitude band"));
+}
+
 void tab(App& a) {
     loadState();
     subNav("p3v", S.view, {"Map", "Table"});
     ImGui::SameLine(0, 12 * gUi);
     positionControls(a);
+    proxControls();
     if (S.view == 0) { ImGui::SameLine(0, 12 * gUi); adsbmap::tileControls("never the position itself"); }
     if (!live(a)) { ImGui::TextDisabled("%s", a.engine.running() ? tr("starting") : tr("stopped")); return; }
     const dect2::P3iTelemetry& t = a.rx.p3i;
@@ -225,6 +265,7 @@ void tick(App& a) {
         S.pushedLat = S.lat; S.pushedLon = S.lon;
         if (S.haveRef) a.engine.p3i().setReference(S.lat, S.lon); else a.engine.p3i().clearReference();
     }
+    if (live(a)) proxFeed(a, a.rx.p3i); else S.proxWatch.clear();
 }
 
 } // namespace
