@@ -343,7 +343,10 @@ int main() {
         HamSlotTx tx(io);
         bool ok = true;
         std::thread th([&] { std::string e; ok = tx.send(gate(), 0, "CQ LY1ABC KO24", 1500, 0.5, e); });
-        std::this_thread::sleep_for(std::chrono::milliseconds(300));
+        // wait until the burst really keys the radio (a slow runner may start the send late, and an abort before it starts is lost)
+        const auto keyDeadline = std::chrono::steady_clock::now() + std::chrono::seconds(5);
+        while (!io.keyed() && std::chrono::steady_clock::now() < keyDeadline) std::this_thread::sleep_for(std::chrono::milliseconds(5));
+        CHECK(io.keyed(), "Halt: the burst did not key the radio within 5 s");
         const auto t0 = std::chrono::steady_clock::now();
         tx.abort();
         const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
