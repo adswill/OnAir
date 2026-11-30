@@ -23,6 +23,9 @@ struct MuseTelemetry {
     bool levelsOk = false, pulseOk = false;
     int fieldMotion = -1;        // control signal of the last frame: motion information of field 0 (-1 unknown)
     double inputRate = 0;
+    int audioMode = 0;           // sound found: 0 none, 1 mode A (4 ch, 32 kHz), 2 mode B (2 ch, 48 kHz)
+    int audioChannels = 0, audioRate = 0;
+    uint64_t audioErrors = 0;    // sound rows the BCH could not repair, plus lost blocks
 };
 
 inline std::string museSummary(const MuseTelemetry& t) {

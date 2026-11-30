@@ -33,6 +33,8 @@ std::string num(unsigned long long n) { return std::to_string(n); }
 // ---------------------------------------------------------------- the picture
 void uploadFrame(App& a) {
     if (!live(a) || !gGfx) return;
+    a.engine.muse().setVolume(a.volume);
+    a.engine.muse().setMuted(a.muted);
     auto f = a.engine.muse().frame(S.frameSeq);
     if (!f || f->width <= 0 || f->height <= 0 || f->rgba.size() < (size_t)f->width * f->height * 4) return;
     if (!S.img || S.imgW != f->width || S.imgH != f->height) {
@@ -173,6 +175,7 @@ void receiver(App& a) {
         snprintf(b, sizeof b, "%llu ok, %llu bad", (unsigned long long)t.blocksOk, (unsigned long long)t.blocksBad); kv(a, "decoded", b);
         kv(a, "levels", t.levelsOk ? "ok" : "not found");
         kv(a, "frame pulse", t.pulseOk ? "ok" : "not found");
+        kv(a, "sound", t.audioMode == 0 ? "none" : fmt("%.0f kHz", t.audioRate / 1e3) + ", " + std::to_string(t.audioChannels) + " ch (mode " + (t.audioMode == 1 ? "A" : "B") + "), " + num(t.audioErrors) + " errors");
         kv(a, "field motion", t.fieldMotion < 0 ? "-" : std::to_string(t.fieldMotion));
         ImGui::EndTable();
     }
