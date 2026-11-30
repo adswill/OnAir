@@ -47,6 +47,9 @@ struct AtvVideo::Impl {
 
     // ---- rings
     std::vector<float> rv, ri, rq, vsr, m1r;
+    std::vector<float> fr;                       // the sample history of a colour frame (3-D comb): 45 ms, enough for PAL's 4 fields
+    uint64_t fMask = 0;
+    std::vector<float> comb2v, comb3v, backv;    // 3-D comb scratch
     std::vector<double> wcs, wsc, wtp;               // weak-signal sync matching: prefix sums of the video, matched-filter scores
     uint64_t nAbs = 0;
 
@@ -114,6 +117,7 @@ struct AtvVideo::Impl {
     void flipPolarity() {
         pol = -pol;
         for (size_t k = 0; k < kRing; k++) { rv[k] = -rv[k]; ri[k] = -ri[k]; rq[k] = -rq[k]; vsr[k] = -vsr[k]; m1r[k] = -m1r[k]; }
+        for (float& a : fr) a = -a;
         sum1 = -sum1; sum2 = -sum2; prevVs = -prevVs;
         for (float& a : acq) a = -a;
     }
@@ -199,6 +203,7 @@ struct AtvVideo::Impl {
     void configure(double rate, bool colourOk) {
         fv = rate; spu = rate / 1e6; colourCapable = colourOk;
         rv.assign(kRing, 0.f); ri = rv; rq = rv; vsr = rv; m1r = rv;
+        { size_t fRing = 1; while (fRing < (size_t)(0.045 * rate) + 4096) fRing <<= 1; fr.assign(fRing, 0.f); fMask = fRing - 1; }
         setSlicerWidth(1.0);
         acqNeed = (size_t)(0.05 * fv);
         secamReady = colourOk;

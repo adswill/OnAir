@@ -25,6 +25,7 @@ struct AtvVideoParams {
     int setupMode = -1;              // -1 by system (7.5 IRE for M), 0 none, 1 7.5 IRE
     double chromaDelayNs = -1;       // < 0: what the standard says (170 ns), otherwise this
     bool colourOn = true;
+    bool comb3d = false;             // 3-D comb (a colour frame back) where the picture is still; off by default until measured
     float saturation = 1.f;
     float hueDeg = 0.f;
 };

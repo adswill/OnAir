@@ -7,6 +7,7 @@
 #include "dect2/atv/atv_blend.h"
 #include "dect2/atv/atv_comb.h"
 #include "dect2/atv/atv_comb_pal.h"
+#include "dect2/atv/atv_comb3d.h"
 
 namespace dect2 {
 
@@ -91,6 +92,18 @@ void AtvVideo::Impl::extractPicture(double tL, int row, int field) {
             atvPalCombLuma(rawv.data(), palPrev.data(), bpf.data(), nb, bp.data(), len, thr2, lum.data(), palD, palBpD, palOut);
         } else {
             for (size_t k = 0; k < len; k++) lum[k] -= bp[k];
+        }
+    }
+    // 3-D comb (opt-in): where the frame back agrees with the 2-D comb the chroma is half the difference of the two frames, else the 2-D result stays
+    if (prm.comb3d && colourNow && (colourKind == kAtvNtsc || colourKind == kAtvPal) && P > 0) {
+        const double D = (double)fmt.lines * P * (colourKind == kAtvPal ? 2.0 : 1.0);   // one colour frame back (NTSC), or 4 fields (PAL)
+        if ((double)sa - D - 16 >= 0 && (double)sa - D - 16 > (double)nAbs - (double)fr.size()) {
+            comb2v.resize(len); comb3v.resize(len); backv.resize(len);
+            combPrevLine(fr.data(), fMask, (double)sa - D, len, backv.data());
+            for (size_t k = 0; k < len; k++) comb2v[k] = rawv[k] - lum[k];
+            const double span = std::max(1e-9, Tr - Br);
+            atvComb3DChroma(rawv.data(), backv.data(), comb2v.data(), len, (float)noiseVar, (float)((0.05 * span) * (0.05 * span)), comb3v.data());
+            for (size_t k = 0; k < len; k++) lum[k] = rawv[k] - comb3v[k];
         }
     }
     // the luminance low-pass follows the S/N measured on the blanking level: full width on a clean signal, narrower as it gets noisy

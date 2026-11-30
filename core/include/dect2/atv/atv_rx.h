@@ -47,6 +47,7 @@ public:
     void setBlackSetup(int mode);                        // -1 by system (7.5 IRE in M), 0 none, 1 7.5 IRE
     void setChromaDelayNs(double ns);                    // < 0: what the standard says (170 ns)
     void setColour(bool on);
+    void setComb3d(bool on);
     void setSaturation(float s);                         // 1 = as sent
     void setHue(float degrees);                          // NTSC tint
     void setChannelWidth(int mhz);                       // 6, 7 or 8 (default 8): the channel the user tuned; only matters for the carrier offset of 5.5 MHz sound (B/G)
