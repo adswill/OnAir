@@ -98,7 +98,8 @@ int main() {
     const uint32_t f0 = 0x1A234, f1 = 0x56789;
     const int d4a[5] = {0, 1, 2, 0, 1}, d4b[5] = {2, 1, 0, 2, 2};
     // the 18 ternary digits in the reference order: half 1 pairs (r2) and half 0 pairs (r1)
-    const int r1[9] = {0, 2, 2, 1, 0, 1, 2, 0, 1}, r2[9] = {0, 2, 2, 1, 2, 1, 0, 2, 2};
+    // the 18 digits as a base 3 number must stay below 2^28 (the 28 bit rolling code): r2[8] is 1, not 2 (2 gives 335971177)
+    const int r1[9] = {0, 2, 2, 1, 0, 1, 2, 0, 1}, r2[9] = {0, 2, 2, 1, 2, 1, 0, 2, 1};
     const int rd[18] = {r2[8], r1[8], r2[4], r2[5], r2[6], r2[7], r1[4], r1[5], r1[6], r1[7], r2[0], r2[1], r2[2], r2[3], r1[0], r1[1], r1[2], r1[3]};
     uint32_t v = 0;
     for (int i = 0; i < 18; i++) v = v * 3 + (uint32_t)rd[i];
