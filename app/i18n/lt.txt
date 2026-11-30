@@ -5751,3 +5751,403 @@ One row per frame, newest at the bottom, one column per channel (0 on the left);
 start the receiver to look for a Fleet Broadcast carrier	paleiskite imtuvą, kad ieškotų Fleet Broadcast nešlio
 Clear##fbr	Išvalyti##fbr
 Forget the log and the symbol count	Pamiršti įrašą ir simbolių skaičių
+no bits yet: waiting for a BPSK carrier with a 1200 Bd clock	bitų dar nėra: laukiama BPSK nešlio su 1200 Bd taktu
+Several columns of the 16-bit frame repeat, so the frame start cannot be told. The columns are shown as they come.	Kelios 16 bitų kadro kolonos kartojasi, todėl kadro pradžios nustatyti negalima. Kolonos rodomos tokios, kokios ateina.
+Bits are flowing but no column repeats yet (the sync pattern of channel 0 is not published: a repeat of 3 to 64 frames is looked for). The columns are shown as they come.	Bitai teka, bet kolonos dar nesikartoja (0 kanalo sinchronizacijos šablonas neskelbiamas: ieškoma 3–64 kadrų pasikartojimo). Kolonos rodomos tokios, kokios ateina.
+Col	Stulp.
+Changes	Pokyčiai
+Ones	Vienetai
+Last 64 bits (hex)	Paskutiniai 64 bitai (hex)
+Frames as 16 bit words (hex, channel 0 is the top bit, newest last)	Kadrai kaip 16 bitų žodžiai (hex, 0 kanalas – aukščiausias bitas, naujausias paskutinis)
+No plain text is expected here: the public description has never seen any on Fleet Broadcast. A random-looking channel is shown as hex and left alone.	Čia tikimasi ne gryno teksto: viešas aprašymas Fleet Broadcast kanale gryno teksto niekada nematė. Atsitiktinio atrodymo kanalas rodomas hex formatu ir paliekamas nepakeistas.
+no BPSK carrier heard yet	BPSK nešlio kol kas negirdėti
+listed carrier	paskelbtas nešlys
+acquisition	įsikabinimas
+symbol clock	simbolių taktas
+decision quality	sprendimų kokybė
+Last bits as received (the polarity is not published)	Paskutiniai gauti bitai (poliarumas neskelbiamas)
+What each part rests on:	Ko kiekviena dalis remiasi:
+Carriers 250.450, 250.550 and 250.650 MHz; 16 channel, 75 Bd multiplex; differential BPSK at 1200 Bd; channel 0 for synchronisation; the other channels usually random-looking, encrypted data, sometimes KG-84; no plain text ever seen: the description on r00t.cz (Fleet Broadcast Decoder v0.5, 2009).	Nešliai 250,450, 250,550 ir 250,650 MHz; 16 kanalų, 75 Bd multipleksas; diferencinis BPSK 1200 Bd; sinchronizacijai – 0 kanalas; kiti kanalai dažniausiai atrodo kaip atsitiktiniai šifruoti duomenys, kartais KG-84; gryno teksto niekada nematyta: aprašymas r00t.cz (Fleet Broadcast Decoder v0.5, 2009).
+16 channels of 75 Bd make 1200 Bd: a frame is 16 bits, one bit per channel. A US Navy FLTSATCOM shore-terminal description also gives 75 bit/s subchannels sent time-division multiplexed at 1200 bit/s.	16 kanalų po 75 Bd sudaro 1200 Bd: kadras – 16 bitų, po vieną bitą kiekvienam kanalui. US Navy FLTSATCOM krantinio terminalo aprašyme taip pat nurodomi 75 bit/s posrautai, siunčiami laiko multipleksu 1200 bit/s greičiu.
+The software on that page is personal-use, binary only: none of it is used. Everything here is written from the description.	Tame puslapyje esanti programinė įranga skirta tik asmeniniam naudojimui ir platinama tik dvejetainiu pavidalu: nieko iš jos nenaudojama. Viskas čia parašyta pagal aprašymą.
+Not published, so not claimed: the sync pattern of channel 0, the pulse shape, the bit polarity, any message framing inside a channel, which satellite uses which carrier. The frame start is found as the one column of the 16-bit frame that repeats (3 to 64 frames) and taken for channel 0: that is an assumption, not a check against the real sync word. Use the polarity switch if the idle channels look swapped.	Neskelbiama, todėl nieko neteigiama: 0 kanalo sinchronizacijos šablonas, impulso forma, bitų poliarumas, jokio pranešimų kadravimo kanale, kuris palydovas naudoja kurį nešlį. Kadro pradžia randama kaip vienintelė 16 bitų kadro kolona, kuri kartojasi (3–64 kadrai), ir laikoma 0 kanalu: tai prielaida, o ne patikrinimas pagal tikrąjį sinchronizacijos žodį. Jei tušti kanalai atrodo sukeisti, naudokite poliarumo perjungiklį.
+Checked only on simulated signals built from the description (the test sync pattern is our own 31-bit sequence). No real recording was available. Nothing is decrypted and nothing is transmitted. Know your local rules before receiving.	Patikrinta tik su modeliuotais signalais, sukurtais pagal aprašymą (bandymo sinchronizacijos šablonas – mūsų pačių 31 bito seka). Tikro įrašo nebuvo. Niekas nedešifruojama ir nieko neperduodama. Prieš priimdami sužinokite vietos taisykles.
+Carriers (click to tune)	Nešliai (spustelėkite, kad perderintumėte)
+The three Fleet Broadcast carriers listed on r00t.cz. The satellite's Doppler shift of a few kHz is searched around the tuned frequency.	Trys Fleet Broadcast nešliai, nurodyti r00t.cz. Palydovo Doplerio poslinkis kelių kHz ribose ieškomas aplink perderintą dažnį.
+Invert bits##fbr	Apversti bitus##fbr
+The bit polarity is not published. Switch it when the idle channels look swapped.	Bitų poliarumas neskelbiamas. Perjunkite, kai tušti kanalai atrodo sukeisti.
+bearing	kryptis
+FLARM proximity	FLARM artumas
+Proximity alert	Artumo įspėjimas
+Alerts once when an aircraft enters the distance and altitude band around the receiver position (the station). Off by default.	Įspėja vieną kartą, kai orlaivis patenka į atstumo ir aukščio juostą aplink imtuvo vietą (stotį). Pagal numatymą išjungta.
+distance and +/- altitude band	atstumas ir ± aukščio juosta
+other station	kita stotis
+outside the capture	už įrašo ribų
+Go to the strongest	Pereiti prie stipriausios
+Moves to the strongest alternative frequency and keeps it only if the programme code (PI) is the same.	Perjungia į stipriausią alternatyvų dažnį ir palieka jį tik tada, kai programos kodas (PI) sutampa.
+Follow automatically	Sekti automatiškai
+When this station gets weak, moves to a stronger frequency of the same programme, as a car radio does.	Kai ši stotis silpnėja, perjungia į stipresnį tos pačios programos dažnį, kaip automobilio radijas.
+Census: every station at once	Apskaita: visos stotys vienu metu
+Reads every station inside the capture at the same time, without tuning. A wider capture covers more of the band.	Nuskaito visas įrašo ribose esančias stotis vienu metu, nekeičiant dažnio. Platesnis įrašas apima daugiau juostos.
+Run census	Paleisti apskaitą
+needs a capture of at least 1 MHz	reikia bent 1 MHz įrašo
+Antenna direction	Antenos kryptis
+Turn the antenna to a heading, type it, press Add reading. After 4 or more headings that go around the compass the best direction is shown.	Pasukite anteną į kryptį, įveskite ją ir spauskite Pridėti matavimą. Įvedus 4 ar daugiau krypčių, apimančių visą kompasą, rodoma geriausia kryptis.
+heading (deg)	kryptis (laipsn.)
+Add reading	Pridėti matavimą
+Distant stations	Tolimos stotys
+Save DX log (CSV)	Įrašyti DX žurnalą (CSV)
+Could not copy the file into the settings folder	Nepavyko nukopijuoti failo į nustatymų aplanką
+%d files imported, %d skipped (not TMC lists or tables).	Importuota failų: %d, praleista: %d (ne TMC sąrašai ar lentelės).
+Table %d%s. Locations from your table (%zu).	Lentelė %d%s. Vietovės iš jūsų lentelės (%zu).
+, enhanced mode	, išplėstinis režimas
+Table %d%s. Locations are shown as codes: import your country's location table.	Lentelė %d%s. Vietovės rodomos kodais: importuokite savo šalies vietovių lentelę.
+Your location table is number %d, the station uses table %d: the names may be wrong.	Jūsų vietovių lentelės numeris %d, o stotis naudoja lentelę %d: pavadinimai gali būti neteisingi.
+No messages yet.	Pranešimų dar nėra.
+diversion advised	rekomenduojamas objazdas
+%s; received %d min ago, expires in %d min	%s; gauta prieš %d min., baigiasi po %d min.
+TMC tables and log	TMC lentelės ir žurnalas
+Your files: %zu events, %zu locations (in %s).	Jūsų failai: įvykių %zu, vietovių %zu (aplanke %s).
+Import file...	Importuoti failą...
+An event list or a location table (CSV with ; , or tab, or a TISA .DAT file); the columns are found on their own	Įvykių sąrašas ar vietovių lentelė (CSV su ;, kableliu ar tabuliavimu arba TISA .DAT failas); stulpeliai surandami patys
+Import folder...	Importuoti aplanką...
+Every list and table in a folder, such as the TISA exchange files (POINTS, ROADS, SEGMENTS, NAMES, OFFSETS ...)	Visi sąrašai ir lentelės aplanke, pvz., TISA mainų failai (POINTS, ROADS, SEGMENTS, NAMES, OFFSETS ...)
+Remove all	Pašalinti visus
+The TMC files were removed from the settings folder.	TMC failai pašalinti iš nustatymų aplanko.
+Event language	Įvykių kalba
+Write a log (CSV and text)	Rašyti žurnalą (CSV ir tekstu)
+Log file...	Žurnalo failas...
+No log file set: choose one and every new message is written to it.	Žurnalo failas nenustatytas: pasirinkite vieną, ir į jį bus rašomas kiekvienas naujas pranešimas.
+Logging to %s.csv and .txt	Rašoma į %s.csv ir .txt
+Now playing	Dabar groja
+Text (eRT)	Tekstas (eRT)
+Type and flags	Tipas ir žymos
+music	muzika
+speech	kalba
+On a weak station the stereo part carries most of the hiss: Auto mixes it down towards mono as the signal gets weaker. Pick Stereo below to keep full stereo.	Silpnoje stotyje stereo dalis neša daugiausia šnypštimo: Auto silpnėjant signalui sumažina ją link mono. Pasirinkite Stereo žemiau, kad išliktų pilnas stereo.
+Subcarriers	Posnešliai
+RDS2 text	RDS2 tekstas
+Listen to	Klausytis
+the programme	programos
+Multipath	Daugiakelis sklidimas
+echo found, equaliser on	aidas rastas, ekvalaizeris įjungtas
+RDS details	RDS duomenys
+Programme type name	Programos tipo pavadinimas
+Station clock	Stoties laikrodis
+Country code (ECC)	Šalies kodas (ECC)
+Programme item	Programos elementas
+Other network	Kitas tinklas
+Data applications	Duomenų programos
+Blocks	Blokai
+Played (RadioText+ songs)##fmpl	Groti (RadioText+ dainos)##fmpl
+Combines the two fields of an interlaced picture. Keeps more detail, but moving objects may show comb-like edges.	Sujungia dvi lauko dalis vaizde su eilutėmis. Išsaugo daugiau detalių, bet judantys objektai gali rodyti dantytus kraštus.
+Displays each field in turn and fills its missing lines from neighbouring lines. Motion looks smoother, but vertical detail is reduced.	Rodo kiekvieną lauką iš eilės ir užpildo trūkstamas eilutes iš kaimyninių eilučių. Judesys atrodo sklandesnis, bet vertikali detalė sumažėja.
+Aspect	Proporcijos
+The shape of the picture on screen. 16:9 stretches an anamorphic 16:9 picture back to its width. Auto follows the wide screen signalling when the video carries it, else 4:3.	Vaizdo forma ekrane. 16:9 ištempia anamorfinį 16:9 vaizdą iki jo pločio. Auto seka plačiaekrano signalizaciją, kai ji yra vaizde, kitu atveju 4:3.
+Repeater downlink	Retransliatoriaus žemyn nuoroda
+Repeater uplink	Retransliatoriaus aukštyn nuoroda
+no positions yet (GPS in the slow data)	pozicijų dar nėra (GPS lėtuosiuose duomenyse)
+GPS	GPS
+GPS bytes after the fields	GPS baitai po laukų
+Hex	Hex
+New picture	Naujas vaizdas
+Steps through the memories marked 'Include in the memory scan' in this demodulator and stops while the squelch is open. A memory that needs another mode hands the scan to the Scanner window.	Peržiūri atmintis, pažymėtas „Įtraukti į atminties skenavimą“, šiame demoduliatoriuje ir sustoja, kol atidarytas triukšmo slopintuvas. Atmintis, kuriai reikia kito režimo, perduoda skenavimą Skenerio langui.
+Scan this band	Skenuoti šią juostą
+Steps through the band the VFO is in, from the band plan, at its channel spacing.	Eina per VFO esančią juostą pagal juostų planą, pagal kanalų žingsnį.
+The VFO is not inside a band of the active band plan.	VFO nėra aktyvaus juostų plano juostoje.
+Lock out	Užblokuoti
+Skips this frequency from now on (a memory keeps the lockout) and moves on.	Nuo šiol praleidžia šį dažnį (atmintis išlaiko blokavimą) ir eina toliau.
+Make priority	Padaryti prioritetu
+Marks this memory as the priority channel (one at a time): it is looked at every few seconds while the scan runs.	Pažymi šią atmintį kaip prioritetinį kanalą (vienu metu vieną): skenavimo metu į ją žiūrima kas kelias sekundes.
+Resume delay: how long after the squelch closes the scan stays before moving on.	Atnaujinimo delsa: kiek laiko po triukšmo slopintuvo uždarymo skenavimas lieka, prieš judant toliau.
+Squelch is off: the scan will not stop.	Triukšmo slopintuvas išjungtas: skenavimas nesustos.
+FFT size: bins in the spectrum. More is finer but costs more CPU; Auto follows the sample rate.	FFT dydis: spektro juostelės. Daugiau – tiksliau, bet daugiau CPU; Auto seka imties dažnį.
+averaging off	vidurkinimas išjungtas
+averaging %.2f s	vidurkinimas %.2f s
+Time constant of the averaged spectrum line: longer is calmer	Vidurkinto spektro linijos laiko konstanta: ilgiau – ramiau
+waterfall: max speed	vandenkritis: didžiausias greitis
+waterfall: %g rows/s	vandenkritis: %g eil./s
+max (a row a frame)	maks. (viena eilutė kadrui)
+%g rows/s (CW, fast)	%g eil./s (CW, greitas)
+%g rows/s	%g eil./s
+Waterfall speed. Slower rows hold a longer time in the picture; the Waterfall corner button has every rate, the detail and the export.	Vandenkritio greitis. Lėtesnės eilutės paveiksle išlieka ilgiau; vandenkritio kampo mygtukas turi visus greičius, detales ir eksportą.
+4.0 General layout	4.0 bendras išdėstymas
+Off: the General receiver goes back to the layout of 3.9 (the Listen tab). The same switch is in its Listen tab.	Išjungta: bendrasis imtuvas grįžta prie 3.9 išdėstymo („Klausyti“ skirtukas). Tas pats jungiklis yra jo „Klausyti“ skirtuke.
+Output device and levels: the speaker settings button above	Išvesties įrenginys ir lygiai: aukščiau esantis garsiakalbių nustatymų mygtukas
+Bookmarks	Žymės
+Signals	Signalai
+MORE  receiver details, history, memories, second mode	DAUGIAU  imtuvo duomenys, istorija, atmintys, antras režimas
+Bandwidth lines use the free space beside each name and fade at neighbouring labels. Hover a name for its full bandwidth.	Juostos pločio linijos naudoja laisvą vietą šalia kiekvieno pavadinimo ir išblunka prie kaimyninių žymų. Užvedę pelę ant pavadinimo, pamatysite visą juostos plotį.
+Bandwidth: %s	Juostos plotis: %s
+Identify: on###idbtn	Atpažinti: įjungta###idbtn
+Identify###idbtn	Atpažinti###idbtn
+channel filter %d kHz	kanalo filtras %d kHz
+drag to change the channel filter (%s)	vilkite, kad pakeistumėte kanalo filtrą (%s)
+%.4f MHz  (step %s%s)	%.4f MHz  (žingsnis %s%s)
+, fine	, smulkus
+row from 	eilutė nuo 
+ ago	 prieš
+click to decode %.4f MHz (radio centre stays)	spustelėkite, kad dekoduotumėte %.4f MHz (radijo centras lieka)
+click to centre the radio on %.4f MHz	spustelėkite, kad radijas centruotųsi ties %.4f MHz
+drag to tune, Shift for fine steps; drag the scale or right-drag to pan	vilkite perderinimui, Shift – smulkiems žingsniams; vilkite skalę arba dešiniuoju klavišu vilkite, kad slinktumėte
+The width is measured from the spectrum of the channel (7.56 MHz of signal on an 8 MHz channel, 5.67 MHz on a 6 MHz one).	Plotis matuojamas pagal kanalo spektrą (7,56 MHz signalo 8 MHz kanale, 5,67 MHz 6 MHz kanale).
+Found: %.0f MHz	Rasta: %.0f MHz
+A receiver set to the wrong width finds nothing: leave it on Automatic unless the channel plan says otherwise.	Imtuvas, nustatytas neteisingam pločiui, nieko neranda: palikite Automatinį, nebent kanalų planas nurodo kitaip.
+Whole span: on###widebtn	Visas diapazonas: įjungta###widebtn
+Whole span###widebtn	Visas diapazonas###widebtn
+The limit of decoders is reached: the weakest carriers are not decoded. Each decoder uses CPU.	Pasiekta dekoderių riba: silpniausi nešliai nedekoduojami. Kiekvienas dekoderis naudoja CPU.
+Whole span: on###mtvbtn	Visas diapazonas: įjungta###mtvbtn
+Whole span###mtvbtn	Visas diapazonas###mtvbtn
+capture at least %g MHz for two %g MHz channels	įrašas bent %g MHz dviem %g MHz kanalams
+capture at least 3 MHz: DVB-S/S2 transponders are found in the spectrum	įrašas bent 3 MHz: DVB-S/S2 transponderiai randami spektre
+Each receiver uses CPU. The default is 3 on a computer with 8 cores or more, 2 on a smaller one. The strongest signals are decoded first.	Kiekvienas imtuvas naudoja CPU. Numatytoji reikšmė – 3 kompiuteryje su 8 ar daugiau branduolių, 2 mažesniame. Stipriausi signalai dekoduojami pirmi.
+Notch (follows the tuning). The spectrum shows the signal after the notch, so a carrier under it reads low here.	Režekcija (seka perderinimą). Spektras rodo signalą po režekcijos, todėl po ja esantis nešlys čia rodomas žemiau.
+Notch (stays at this RF frequency). The spectrum shows the signal after the notch, so a carrier under it reads low here.	Režekcija (lieka šiame RF dažnyje). Spektras rodo signalą po režekcijos, todėl po ja esantis nešlys čia rodomas žemiau.
+Zoom	Mastelis
+Frequency zoom (top = narrowest view, down to about 1 kHz)	Dažnio mastelis (viršuje – siauriausias vaizdas, iki maždaug 1 kHz)
+Max	Maks.
+Top of the dB range (higher = more vertical stretch)	Viršutinė dB intervalo dalis (aukščiau – didesnis vertikalus tempimas)
+Min	Min.
+Bottom of the dB range (raises or lowers the trace on screen)	Apatinė dB intervalo dalis (kelia arba leidžia kreivę ekrane)
+Keep the spectrum and waterfall ranges on the noise floor of the view (click again to stop following; moving Min or Max stops it too)	Laikyti spektro ir vandenkritio ribas ant vaizdo triukšmo ribos (spustelėkite dar kartą, kad nustotumėte sekti; keičiant Min arba Maks. sekimas taip pat sustoja)
+The waterfall's colours. Navy heat (the default) and Blue green keep the noise floor dark with its texture; the auto range puts the floor where each palette reads best.	Vandenkritio spalvos. Navy heat (numatytoji) ir Blue green palaiko tamsų triukšmo foną su tekstūra; automatinė riba nustato foną ten, kur kiekviena paletė atrodo geriausiai.
+Reads the same with the common colour blindnesses	Vienodai skaitoma su įprastais spalvų aklumo tipais
+Start from	Pradėti nuo
+Add a stop	Pridėti stotelę
+Reset spectrum	Atstatyti spektrą
+Restore the default spectrum and waterfall levels and the usual half-and-half split (does not change panel layout)	Atkurti numatytuosius spektro ir vandenkritio lygius bei įprastą pusė su puse padalijimą (nekeičia skydelių išdėstymo)
+Brightness	Ryškumas
+Moves every level up or down the colour scale (double click: 0)	Perkelia visus lygius aukštyn arba žemyn spalvų skalėje (dukart spustelėkite: 0)
+Spreads the levels apart (above 1) or together (below 1) around the middle (double click: 1)	Išskleidžia lygius (virš 1) arba suspaudžia (žemiau 1) apie vidurį (dukart spustelėkite: 1)
+Gamma	Gama
+Colour intensity	Spalvų intensyvumas
+How vivid the colours are, apart from the level range: 0 is grey, 100% the map as it is, 200% twice as saturated (double click: 100%)	Kaip ryškios spalvos, neskaitant lygių ribų: 0 – pilka, 100% tiksliai toks žemėlapis, koks yra, 200% tiek kartų sodresnis (dukart spustelėkite: 100%)
+Reset levels	Atstatyti lygius
+Smooth noise (2D low-pass)	Sušvelninti triukšmą (2D žemųjų dažnių filtras)
+Softens the speckle of the noise: each point is averaged with its neighbours across and in time. Off by default: it also softens the weakest narrow signals.	Sušvelnina triukšmo taškuotumą: kiekvienas taškas vidutinamas su kaimyniniais išilgai ir laike. Pagal numatymą išjungta: taip pat sušvelnina silpniausius siaurus signalus.
+Auto: under the floor	Auto: po triukšmo riba
+How far under the noise floor the colours start: more lifts the noise into brighter colours (the floor is followed over about 2 s; double click: the look's value)	Kiek žemiau triukšmo ribos prasideda spalvos: daugiau pakelia triukšmą į ryškesnes spalvas (riba sekama maždaug 2 s; dukart spustelėkite: vaizdo reikšmė)
+Auto: range	Auto: intervalas
+How many dB the colours span from their start: a signal this far over the start is at the hot end (double click: the look's value)	Kiek dB spalvos apima nuo pradžios: signalas, tiek viršijantis pradžią, yra karštajame gale (dukart spustelėkite: vaizdo reikšmė)
+Each mode keeps its own colours	Kiekvienas režimas išsaugo savo spalvas
+The colour map chosen in a mode comes back the next time that mode is chosen	Režime pasirinktas spalvų žemėlapis grįžta kitą kartą, kai tas režimas pasirenkamas
+Custom gradient	Savas gradientas
+Detail (columns across the band)	Detalumas (stulpeliai per juostą)
+Standard	Standartinis
+Finer columns keep narrow signals sharp when zoomed in (NFM, SSB, DMR, TETRA). Up to 64k columns (32 MB); never more than the FFT has bins.	Smulkesni stulpeliai išlaiko siaurus signalus aštrius priartinus (NFM, SSB, DMR, TETRA). Iki 64k stulpelių (32 MB); niekada daugiau nei FFT dažnių juostelių.
+Now %d columns: the FFT has %zu bins. A bigger FFT size (Spectrum menu) gives more.	Dabar %d stulpeliai: FFT turi %zu juosteles. Didesnis FFT dydis (Spektro meniu) duoda daugiau.
+Fast (Morse / CW)	Greitas (Morzė / CW)
+CW / fast	CW / greitas
+100 rows a second, each from a short transform (about 20 ms of signal), whatever the frame rate: dots and dashes of Morse get several rows each. The picture then holds about 5 seconds. Costs a little CPU for the extra transforms.	100 eilučių per sekundę, kiekviena iš trumpos transformacijos (apie 20 ms signalo), nepriklausomai nuo kadrų dažnio: Morzės taškai ir brūkšniai turi po kelias eilutes. Tada vaizde telpa apie 5 sekundės. Šiek tiek naudoja CPU papildomoms transformacijoms.
+%g rows a second: a row every %.1f ms.	%g eil. per sekundę: eilutė kas %.1f ms.
+Palette	Paletė
+Classic	Klasikinė
+Tuner style	Imtuvo stilius
+How the tuned band is drawn over the spectrum and the waterfall.	Kaip perderinta juosta piešiama virš spektro ir vandenkritio.
+As the look has them	Kaip nustatyta vaizde
+Offsets from the tuned frequency	Poslinkiai nuo perderinto dažnio
+Axis labels	Ašių žymos
+Label size	Žymų dydis
+look (%d)	vaizdas (%d)
+Smoothing	Sušvelninimas
+Mild smoothing of the trace across (after a peak-keeping reduction to one point a pixel). Far left: as the look has it.	Švelnus kreivės sušvelninimas skersai (po smailių išlaikymo sumažinimo iki vieno taško pikselyje). Kraštutinė kairė: kaip nustatyta vaizde.
+Noise floor line	Triukšmo ribos linija
+A line at the noise floor of the view (the 20th percentile of the trace) with its level	Linija ties vaizdo triukšmo riba (kreivės 20 procentilis) su jos lygiu
+Fit dB range	Pritaikyti dB intervalą
+Set the dB range once: 12 dB under the noise floor to 10 dB over the strongest signal (the sliders on the right set it by hand)	Nustatyti dB intervalą vienu kartu: nuo 12 dB žemiau triukšmo ribos iki 10 dB virš stipriausio signalo (dešinėje esantys slankikliai nustato rankiniu būdu)
+Smooth zoom	Sklandus mastelis
+The wheel zoom (around the mouse) eases in over a few frames	Ratuko mastelis (aplink pelės žymeklį) išsilygina per kelis kadrus
+Mode step	Režimo žingsnis
+Click snap	Spustelėjimo fiksavimas
+A click on the spectrum or the waterfall tunes to a multiple of this step (Mode step: 100 kHz for FM, 12.5 kHz for PMR, else 1 kHz)	Spustelėjus spektrą ar vandenkritį, perderinama į šio žingsnio kartotinį (Režimo žingsnis: 100 kHz FM, 12,5 kHz PMR, kitu atveju 1 kHz)
+Live line too	Ir tiesioginė linija
+The unaveraged spectrum, faint, under the averaged line	Nevidurkintas spektras, blankus, po vidurkinta linija
+Min hold	Mažiausia reikšmė
+The lowest level of each bin: the noise floor under the signals (it rises back at the max-hold fall rate)	Žemiausias kiekvienos juostelės lygis: triukšmo riba po signalais (kyla atgal su didžiausios reikšmės kritimo greičiu)
+Grey	Pilka
+Colour of the hold lines	Laikančiųjų linijų spalva
+Shared channels	Bendri kanalai
+Names of the channels other people shared for your country and city (Scan > Shared channels). Turning it on downloads that list from github.com/adswill/OnAir-channels.	Kanalų, kuriuos kiti žmonės pasidalijo jūsų šaliai ir miestui, pavadinimai (Skenavimas > Bendri kanalai). Įjungus šis sąrašas atsisiunčiamas iš github.com/adswill/OnAir-channels.
+Line thickness	Linijos storis
+Trace colour	Kreivės spalva
+Bins in the spectrum: more is finer but costs more CPU. Auto follows the sample rate. 128k and 256k are for zooming into narrow signals; they update slower and cost the most.	Spektro juostelės: daugiau – tiksliau, bet daugiau CPU. Auto seka imties dažnį. 128k ir 256k skirti siauriems signalams priartinti; jie atnaujinami lėčiau ir naudoja daugiausia.
+512k and 1M update a few times a second. With the zoom FFT on (Resolution below) a zoomed-in view gets a bin per pixel anyway, at far less CPU.	512k ir 1M atnaujinami kelis kartus per sekundę. Su įjungtu Zoom FFT (žemiau Skiriamoji geba) priartintame vaizde kiekvienas pikselis gauna juostelę, ir CPU sunaudojama daug mažiau.
+Resolution (advanced)	Skiriamoji geba (išplėstinė)
+Zoom FFT	Zoom FFT
+Zoomed in, the visible part of the band gets its own transform (mixed down and decimated), so the spectrum and the waterfall have at least one real bin per screen pixel. On by default; it runs only while the full-band bins are coarser than the pixels.	Priartinus matoma juostos dalis gauna savo transformaciją (perkeliama žemyn ir децimuojama), todėl spektras ir vandenkritis turi bent vieną tikrą juostelę ekrano pikselyje. Įjungta pagal numatymą; veikia tik tada, kai pilnos juostos juostelės per retos pikseliams.
+Zoom FFT bins at most	Zoom FFT juostelių daugiausia
+The zoom transform asks for about four bins per pixel of the view at most this many. Lower saves CPU on very wide windows.	Mastelio transformacija prašo apie keturių juostelių vaizdo pikseliui, bet ne daugiau nei šio skaičiaus. Mažiau taupo CPU labai platiems langams.
+Zoom FFT: decimated by %d to %.4g kHz, %zu bins of %.3g Hz	Zoom FFT: децимuota %d kartų iki %.4g kHz, %zu juostelių po %.3g Hz
+Zoom FFT: idle (the full-band bins are fine enough for this view)	Zoom FFT: neveikia (pilnos juostos juostelės šiam vaizdui pakankamai smulkios)
+Window	Langas
+The window of the display transforms. Hann: the usual. Blackman-Harris and Nuttall: less leakage beside strong signals, slightly wider bins. Flat top: true levels of tones, wide bins. Rectangular: the narrowest bins, the most leakage.	Ekrano transformacijų langas. Hann: įprastas. Blackman-Harris ir Nuttall: mažiau nutekėjimo šalia stiprių signalų, šiek tiek platesnės juostelės. Flat top: tikri tonų lygiai, platios juostelės. Rectangular: siauriausios juostelės, daugiausia nutekėjimo.
+Overlap	Persidengimas
+How much long transforms share with the one before. Auto keeps about 30 rows a second and limits 512k and 1M to 3/4. Less overlap: fewer rows a second and less CPU.	Kiek ilgos transformacijos dalijasi su ankstesne. Auto palaiko apie 30 eilučių per sekundę ir 512k bei 1M riboja iki 3/4. Mažesnis persidengimas: mažiau eilučių per sekundę ir mažiau CPU.
+Resolution readout	Skiriamosios gebos rodmuo
+Hz per bin of the lines drawn and Hz per pixel of the view, at the bottom right of the spectrum	Hz vienai juostelei nubrėžtose linijose ir Hz vienam pikseliui vaizde, apatiniame dešiniajame spektro kampe
+Soft zoom (the look before 4.0)	Švelnus mastelis (išvaizda iki 4.0)
+Zoomed in, the waterfall is stretched and its levels blended between bins, and the trace curves between bins. Off: sharp steps, a texel per pixel.	Priartinus vandenkritis ištempiamas, o jo lygiai sumaišomi tarp juostelių, kreivė lenkiasi tarp juostelių. Išjungta: aštrūs žingsniai, vienas tekselis pikseliui.
+Noise blanker	Triukšmo blokatorius
+Blank impulse noise	Blokuoti impulsinį triukšmą
+Removes short strong clicks (ignition, power lines, switching supplies) from the samples before the spectrum and the decoder. Off by default: it can hurt strong wideband signals.	Pašalina trumpus stiprius spragtelėjimus (uždegimas, elektros linijos, impulsiniai maitinimo šaltiniai) iš imčių prieš spektrą ir dekoderį. Pagal numatymą išjungta: gali pakenkti stipriems plačiajuosčiams signalams.
+%.2f%% blanked	%.2f%% užblokuota
+A sample this many times the mean level starts a blank: lower catches weaker clicks but may cut signal peaks	Imtis, kiek kartų viršijanti vidutinį lygį, pradeda blokavimą: mažesnė reikšmė sugauna silpnesnius spragtelėjimus, bet gali nukirpti signalo viršūnes
+How long each blank lasts after a click: as short as removes the click	Kiek ilgai kiekvienas blokavimas trunka po spragtelėjimo: tiek trumpai, kad spragtelėjimas dingtų
+Drag on spectrum	Vilkimas spektre
+Tune (like SDR++)	Perderinti (kaip SDR++)
+Press to tune there and drag to keep tuning (Shift or Ctrl: fine steps). Drag the frequency scale, right- or middle-drag, or turn the wheel over the scale to pan.	Paspauskite, kad perderintumėte, ir vilkite, kad tęstumėte (Shift arba Ctrl: smulkūs žingsniai). Vilkite dažnio skalę, vilkite dešiniuoju ar vidurio klavišu arba suksite ratuką virš skalės, kad slinktumėte.
+Pan (old OnAir)	Slinkimas (senasis OnAir)
+A drag moves the view, a click tunes	Vilkimas perkelia vaizdą, spustelėjimas perderina
+Spectrum click (a pan past the band retunes the radio)	Spektro spustelėjimas (slinkimas už juostos perderina radiją)
+Retune radio	Perderinti radiją
+Move the radio to the clicked frequency (the usual behaviour)	Perkelti radiją į spustelėtą dažnį (įprastas elgesys)
+Decode offset only	Tik dekoderio poslinkis
+Keep the radio centre fixed and shift the decoder to the clicked frequency (avoid moving the LO / DC spike)	Palikti radijo centrą vietoje ir perkelti dekoderį į spustelėtą dažnį (nejudinti LO / DC smailės)
+Dragging moves the tuned frequency instead	Vilkimas vietoj to perkelia perderintą dažnį
+Off: dragging past the band moves the radio and the view, the tuned frequency stays. On: the tuned frequency travels with the radio.	Išjungta: vilkimas už juostos perkelia radiją ir vaizdą, perderintas dažnis lieka. Įjungta: perderintas dažnis keliauja kartu su radiju.
+Decode shift %+.1f kHz	Dekoderio poslinkis %+.1f kHz
+Centre decode	Centruoti dekoderį
+Per Hz (the noise floor stays put when the FFT size changes)	Per Hz (triukšmo riba lieka vietoje keičiant FFT dydį)
+Levels as power per hertz: a bigger FFT splits the noise into narrower bins, which per bin reads lower; per Hz the floor stays where it is. Off: per FFT bin, as before.	Lygiai kaip galia vienam hercui: didesnis FFT triukšmą padalija į siauresnes juostas, kurios vienai juostelei rodo mažiau; per Hz riba lieka vietoje. Išjungta: pagal FFT juostelę, kaip anksčiau.
+The demodulator bandwidth is wider than the recording: no room to move the tune box.	Demoduliatoriaus juostos plotis didesnis nei įrašas: nėra vietos perkelti perderinimo langelio.
+The tune box stops at the edge of the recorded band (the passband must stay inside it).	Perderinimo langelis sustoja įrašytos juostos krašte (perduodamas dažnių juostas turi likti joje).
+The passband touches the edge of the recorded band.	Perduodama juosta liečia įrašytos juostos kraštą.
+the mode's own step	paties režimo žingsnis
+Waterfall paused: scroll back through the rows	Vandenkritis sustabdytas: slinkite atgal per eilutes
+power (dBm/Hz)	galia (dBm/Hz)
+power (dBm/bin)	galia (dBm/juostelė)
+power (dBFS/Hz)	galia (dBFS/Hz)
+RBW	RBW
+bin	juostelė
+  zoom FFT	  zoom FFT
+Spectrum###specbtn	Spektras###specbtn
+Share this channel...	Bendrinti šį kanalą...
+Adds this channel from your last scan to the public list. You see exactly what is sent first.	Prideda šį kanalą iš paskutinio skenavimo į viešą sąrašą. Pirmiausia matysite tiksliai, kas bus išsiųsta.
+Add a marker here	Pridėti žymeklį čia
+Remove this marker	Pašalinti šį žymeklį
+Clear all markers	Pašalinti visus žymeklius
+A narrow band-stop at this frequency, in front of the spectrum and the decoders: a birdie is removed. The spectrum shows the signal after the notch, so it reads low there. Edit or remove it in the Auto gain options (Notches).	Siaura juostos režekcija šiuo dažniu, prieš spektrą ir dekoderius: trukdis pašalinamas. Spektras rodo signalą po režekcijos, todėl ten rodomas žemiau. Redaguokite ar pašalinkite Auto stiprinimo nustatymuose (Režekcijos).
+Waterfall colour range (automatic, on the noise floor). Drag to move it, scroll to widen or narrow it.	Vandenkritio spalvų intervalas (automatinis, pagal triukšmo ribą). Vilkite, kad perkeltumėte, slinkite, kad išplėstumėte ar sutrauktumėte.
+Waterfall colour range. Drag to move it, scroll to widen or narrow it, double click for automatic.	Vandenkritio spalvų intervalas. Vilkite, kad perkeltumėte, slinkite, kad išplėstumėte ar sutrauktumėte; dukart spustelėkite automatiniam.
+Paused###wfbtn	Pristabdyta###wfbtn
+Waterfall###wfbtn	Vandenkritis###wfbtn
+Performance	Našumas
+OpenGL runs in software here (%s): the processor draws every frame, beside the receiver.	OpenGL čia veikia programiškai (%s): procesorius piešia kiekvieną kadrą šalia imtuvo.
+Use low-power drawing	Naudoti mažo energijos piešimą
+Keep full drawing	Palikti pilną piešimą
+View > Low-power drawing changes it later.	Vaizdas > Mažo energijos piešimas pakeičia tai vėliau.
+Low-power drawing	Mažo energijos piešimas
+Set by ONAIR_LOW_POWER_DRAW or --low-power-draw for this run.	Nustatyta per ONAIR_LOW_POWER_DRAW arba --low-power-draw šiam paleidimui.
+A lower frame rate cap and a simpler aircraft map (no trails). For computers without a graphics driver (software OpenGL).	Žemesnė kadrų dažnio riba ir paprastesnis lėktuvų žemėlapis (be pėdsakų). Skirta kompiuteriams be grafikos tvarkyklės (programinis OpenGL).
+Ghost: compare with an earlier spectrum	Šešėlis: palyginti su ankstesniu spektru
+Draws a stored earlier spectrum faintly behind the live line and shades the signals that are new since then	Silpnai rodo išsaugotą ankstesnį spektrą už tiesioginės linijos ir paryškina signalus, atsiradusius nuo tada
+Save snapshot now	Įrašyti momentinę nuotrauką dabar
+snapshot saved	momentinė nuotrauka įrašyta
+nothing to save: start the receiver first	nėra ką įrašyti: pirmiausia paleiskite imtuvą
+Advanced##ghostadv	Išplėstiniai##ghostadv
+Compare with	Palyginti su
+(choose)	(pasirinkti)
+Highlight new signals	Paryškinti naujus signalus
+New above (dB)	Nauji virš (dB)
+Auto snapshot every (h, 0 = off)	Automatinė nuotrauka kas (val., 0 = išjungta)
+Keep the newest	Palikti naujausias
+%d snapshots	%d nuotraukos
+No spectrum yet: start a receiver	Spektro dar nėra: paleiskite imtuvą
+Frozen (Space)	Įšaldyta (tarpas)
+%.4f MHz, %.1f s ago: click to tune	%.4f MHz, prieš %.1f s: spustelėkite, kad perderintumėte
+%.4f MHz, %.1f s ago	%.4f MHz, prieš %.1f s
+Waterfall: 3D view, colour map, intensity range, speed and pause	Vandenkritis: 3D vaizdas, spalvų žemėlapis, intensyvumo intervalas, greitis ir pauzė
+Reset view	Atstatyti vaizdą
+Back to the flat spectrum and waterfall (the waterfall history is kept)	Grįžti prie plokščio spektro ir vandenkričio (istorija išlieka)
+Camera back to the chosen angle and zoom (double click does the same)	Kamera grįžta į pasirinktą kampą ir mastelį (dukart spustelėjimas daro tą patį)
+3D view	3D vaizdas
+The history as a landscape: drag to orbit, Shift or right drag to pan, wheel to zoom, Ctrl+wheel for the height, click to tune	Istorija kaip kraštovaizdis: vilkite sukimui, Shift arba dešiniu klavišu vilkite slinkimui, ratuku priartinkite, Ctrl+ratukas – aukščiui, spustelėkite perderinimui
+Reset view##wf3dpop	Atstatyti vaizdą##wf3dpop
+Freeze	Įšaldyti
+Rows	Eilutės
+How many rows of the history stand in the landscape (beyond 512 they build up while the view is open)	Kiek istorijos eilučių stovi kraštovaizdyje (virš 512 jos kaupiasi, kol vaizdas atidarytas)
+Height	Aukštis
+Smooth	Sklandumas
+Peak ridge	Smailių keteros
+Shading	Šešėliavimas
+%d x %d grid, %d quads; last build %.1f ms%s	%d x %d tinklelis, %d keturkampiai; paskutinis kūrimas %.1f ms%s
+ (low power)	 (mažas energijos)
+areas	plotai
+polygon points	daugiakampio taškai
+GOES-N / O / P LRIT (BPSK 293.883 ksym/s): the older series, now retired or stored; recordings and spare satellites.	GOES-N / O / P LRIT (BPSK 293.883 ksym/s): senesnė serija, dabar atsisakyta arba saugoma; įrašai ir atsarginiai palydovai.
+GOES-16 / 18 / 19 HRIT and EMWIN (BPSK 927 ksym/s). Point a dish (about 1 m, or a grid antenna) at the satellite with an LNA and a 1.7 GHz filter at the feed; the signal is far below the noise of a plain antenna.	GOES-16 / 18 / 19 HRIT ir EMWIN (BPSK 927 ksym/s). Nukreipkite palydovo anteną (apie 1 m arba tinklelinę) su LNA ir 1,7 GHz filtru prie maitinimo; signalas daug žemiau paprastos antenos triukšmo.
+GOES-R HRIT, 927 ksym/s	GOES-R HRIT, 927 ksym/s
+GOES-N/O/P LRIT, 293.883 ksym/s	GOES-N/O/P LRIT, 293.883 ksym/s
+Both links carry the same CCSDS frames and LRIT files; only the symbol rate and the frequency differ.	Abi nuorodos neša tuos pačius CCSDS kadrus ir LRIT failus; skiriasi tik simbolių greitis ir dažnis.
+No platform rows found: use address, name, lat, lon, agency.	Platformų eilučių nerasta: naudokite adresą, pavadinimą, platumą, ilgumą, agentūrą.
+Loaded %zu platform names (%zu rows skipped).	Įkelta %zu platformų pavadinimų (praleista eilučių: %zu).
+Appends every message to hrdcp.csv in the data folder, also when nobody watches the screen.	Kiekvieną pranešimą įrašo į hrdcp.csv duomenų aplanke, net jei ekrano niekas nežiūri.
+No message yet. Tune 402.3 MHz (the HRDCP part of the Meteosat regional band, 402.2 to 402.435 MHz) with 0.25 Msps or more: platforms send in their assigned time slots, once every few minutes to once an hour.	Pranešimo dar nėra. Perderinkite 402,3 MHz (HRDCP dalis Meteosat regioninėje juostoje, 402,2–402,435 MHz) su 0,25 Msps ar daugiau: platformos siunčia savo paskirtais laiko tarpais, kas kelias minutes ar kartą per valandą.
+Meteosat and Himawari platforms: 402.0 to 402.435 MHz, centre 402.22 MHz.	Meteosat ir Himawari platformos: 402,0–402,435 MHz, centras 402,22 MHz.
+Sequence	Seka
+1200 bit/s, offset QPSK, convolutional and Reed-Solomon code	1200 bit/s, poslinkio QPSK, konvoliucinis ir Reed-Solomon kodas
+message	pranešimas
+sequence	seka
+alert	įspėjimas
+self-timed	savaiminis laikas
+gzip	gzip
+compressed	suspaustas
+not compressed	nesuspaustas
+health	būklė
+check	patikra
+CRC good	CRC geras
+CRC bad	CRC blogas
+code frames	kodo kadrai
+byte errors corrected	ištaisytos baitų klaidos
+binary	dvejetainis
+bytes (hex)	baitai (hex)
+Import names...##dcsnm	Importuoti pavadinimus...##dcsnm
+Loads a CSV of platform names: address (8 hex digits), name, latitude, longitude, agency. The file is kept in the data folder, and the names replace the addresses.	Įkelia platformų pavadinimų CSV: adresas (8 hex skaitmenys), pavadinimas, platuma, ilguma, agentūra. Failas laikomas duomenų aplanke, o pavadinimai pakeičia adresus.
+Meteosat HRDCP 402.3 MHz	Meteosat HRDCP 402,3 MHz
+The HRDCP assignments lie in 402.2005 - 402.4345 MHz: 0.25 Msps around 402.3 MHz holds them all.	HRDCP paskyrimai yra 402,2005–402,4345 MHz: 0,25 Msps aplink 402,3 MHz visus jus apima.
+Relay downlink 1679.85 MHz	Retransliatoriaus nuoroda 1679,85 MHz
+Meteosat / Himawari 402.22 MHz	Meteosat / Himawari 402,22 MHz
+Uplink 401.85 MHz	Aukštyn 401,85 MHz
+The satellite retransmits the uplink carriers around 1679.85 MHz: one dish hears a hemisphere of platforms. Tested on simulated signals only.	Palydovas retransliuoja aukštyn nukreiptus nešlius apie 1679,85 MHz: viena antena girdi pusrutulio platformas. Išbandyta tik su modeliuotais signalais.
+Auto (from the band)	Auto (pagal juostą)
+How the channel numbers are counted: NESDIS (GOES), EUMETSAT TD 16 table 11 (Meteosat), or none for Himawari (JMA publishes frequencies only). Auto uses GOES below 402.0 MHz and Meteosat from there up.	Kaip skaičiuojami kanalų numeriai: NESDIS (GOES), EUMETSAT TD 16 lentelė 11 (Meteosat) arba nieko Himawari (JMA skelbia tik dažnius). Auto naudoja GOES žemiau 402,0 MHz, o nuo jo aukštyn – Meteosat.
+Meteosat high rate data collection platforms: a 2 s carrier, then the message at 1200 bit/s offset QPSK with a convolutional and a Reed-Solomon code and a CRC, on a 3 kHz assignment of 402.2 to 402.435 MHz. The 8-digit hex address names the platform.	Meteosat didelės spartos duomenų rinkimo platformos: 2 s nešlys, po to pranešimas 1200 bit/s poslinkio QPSK su konvoliuciniu ir Reed-Solomon kodu bei CRC, 3 kHz paskyrimu 402,2–402,435 MHz diapazone. 8 skaitmenų hex adresas nurodo platformą.
+The test signal is HRDCP platforms at 402.2945 and 402.3245 MHz; the noise is set as Eb/N0.	Bandymo signalas – HRDCP platformos 402,2945 ir 402,3245 MHz; triukšmas nustatomas kaip Eb/N0.
+Access flags: ACS %s, NECI %s	Prieigos žymos: ACS %s, NECI %s
+set	nustatyta
+not set	nenustatyta
+Cell reselection: CBQ %s, reselect offset %d dB, temporary offset %d dB, penalty time code %d	Ląstelės perrinkimas: CBQ %s, perrinkimo poslinkis %d dB, laikinas poslinkis %d dB, baudos laiko kodas %d
+SI13: BCCH change mark %d, SI change field %d, RAC %d, SPGC CCCH support %s, priority access threshold %d, network control order %d	SI13: BCCH pakeitimo žymė %d, SI pakeitimo laukas %d, RAC %d, SPGC CCCH palaikymas %s, prioritetinės prieigos slenkstis %d, tinklo valdymo įsakymas %d
+GPRS cell options (octets 7 - 23): %s	GPRS ląstelės parinktys (oktetai 7–23): %s
+SI13: GPRS mobile allocation or PBCCH present, not decoded	SI13: GPRS mobiliojo ryšio paskirstymas ar PBCCH yra, neiškoduota
+contents not decoded, raw octets:	turinys neiškoduotas, neapdoroti oktetai:
+GPRS / EDGE: the cell sends SI13	GPRS / EDGE: ląstelė siunčia SI13
+3G / 4G neighbour information: the cell sends SI2quater	3G / 4G kaimynų informacija: ląstelė siunčia SI2quater
+Band: %s	Juosta: %s
+CCCH load: %llu blocks, %.0f%% paging, %.0f%% assignments, %.0f%% rejects, %.0f%% idle (message kinds only, no contents read)	CCCH apkrova: %llu blokų, %.0f%% puslapiavimo, %.0f%% priskyrimų, %.0f%% atmetimų, %.0f%% laisva (tik pranešimų tipai, turinys neskaitomas)
+downlink / uplink MHz (R = railway band)	žemyn / aukštyn MHz (R = geležinkelio juosta)
+Extended neighbours: ARFCN list:	Išplėstiniai kaimynai: ARFCN sąrašas:
+more BCCH neighbours (SI2bis):	daugiau BCCH kaimynų (SI2bis):
+When is the band open##bandopen	Kada juosta atidaryta##bandopen
+7 days##bo	7 dienos##bo
+30 days##bo	30 dienų##bo
+your own spots by band and UTC hour: the number is the days with spots in that hour; the tooltip has the spots and the farthest	jūsų paties pranešimai pagal juostą ir UTC valandą: skaičius – dienų su pranešimais toje valandoje; patarimas rodo pranešimus ir tolimiausią
+No spots yet.	Pranešimų dar nėra.
+My name	Mano vardas
+My QTH	Mano QTH
+Audio Hz	Garso Hz
+The middle of your signal in the audio passband. Choose a clear spot on the waterfall.	Signalo vidurys garso juostoje. Pasirinkite švarią vietą vandenkritio.
+Start and end tones	Pradžios ir pabaigos tonai
+Two tones at the lowest and highest tone of the signal, one second at the start and at the end, so the other station can tune you in on the waterfall.	Du tonai žemiausiu ir aukščiausiu signalo tonu, po vieną sekundę pradžioje ir pabaigoje, kad kita stotis galėtų jus surasti vandenkritio.
+Match speed	Atitikti greitį
+Your keyer follows the speed of the CW station in focus (the decoder's WPM), rounded, 5 to 45 WPM.	Jūsų klavišas seka dabartinės CW stoties greitį (dekoderio WPM), suapvalintą, nuo 5 iki 45 WPM.
+Focus RX here	Fokusuoti RX čia
+Set RX here	Nustatyti RX čia
+ARMED: click to disarm	PARUOŠTA: spustelėkite, kad išjungtumėte
+Arm TX	Paruošti TX
+Nothing is sent unless this is armed. Without a licence or outside the amateur bands OnAir warns you and still sends: you are responsible.	Nieko nesiunčiama, nebent tai paruošta. Be licencijos ar už mėgėjų juostų OnAir perspėja ir vis tiek siunčia: atsakote jūs.
+Halt TX	Sustabdyti TX
+Hellschreiber is a picture: see the Hellschreiber view of the receiver.	Hellschreiber yra vaizdas: žr. imtuvo Hellschreiber vaizdą.
+Callsigns heard (click to work):	Išgirstos šaukinių (spustelėkite, kad dirbtumėte):
+RST sent	Išsiųsta RST
+RST rcvd	Gauta RST
