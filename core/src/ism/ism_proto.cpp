@@ -163,6 +163,8 @@ const std::vector<Proto>& protos() {
         {{"Davis Vantage Pro2 / Vue ISS (868 / 915 MHz)", "DavisRFM69", "Weather", true}, FskPcm, {52.08f, 52.08f, 1000, 0, 0, 0}, decDavis},
         // 4.9 (ism_dec_keeloq.cpp)
         {{"KeeLoq code-hopping remotes (HCS200 / HCS300, 433 / 315 MHz)", "hcs200.c", "Remote", false}, OokPwm, {370, 772, 9000, 1500, 0, 152}, decKeeLoq},
+        // 4.9 (ism_dec_iohome.cpp)
+        {{"io-homecontrol blinds and remotes (868 MHz, 38.4 kbit/s)", "iown-homecontrol", "Remote", true}, FskPcm, {26.04f, 26.04f, 1000, 0, 0, 0}, decIohome},
     };
     return p;
 }
