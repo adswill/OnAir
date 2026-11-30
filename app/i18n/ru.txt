@@ -5645,31 +5645,6 @@ Data rate	Скорость данных
 Address width (3-5)	Ширина адреса (3-5)
 Address (hex, first byte first)	Адрес (hex, сначала первый байт)
 Auto acknowledge	Автоподтверждение
-The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir, and please report it if it happens again. 	В этой установке OnAir нет модуля SoapyRemote, поэтому удалённый приёмник недоступен. Переустановите OnAir и сообщите, если это повторится.
-The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir (or run brew install soapyremote), and please report it if it happens again. 	В этой установке OnAir нет модуля SoapyRemote, поэтому удалённый приёмник недоступен. Переустановите OnAir (или выполните brew install soapyremote) и сообщите, если это повторится.
-SoapySDR here has no SoapyRemote client module, so it cannot reach a remote radio. Install it (Debian/Ubuntu: sudo apt install soapysdr-module-remote; 	В SoapySDR здесь нет клиентского модуля SoapyRemote, поэтому удалённый приёмник недоступен. Установите его (Debian/Ubuntu: sudo apt install soapysdr-module-remote;
-The SoapySDR device arguments exactly as the driver wants them (key=value, comma separated), for radios that are not found by themselves: 	Аргументы устройства SoapySDR в том виде, в каком их ждёт драйвер (ключ=значение, через запятую), для приёмников, которые не находятся сами:
-SDR++ running as a server (sdrpp --server). It takes one client at a time: close SDR++'s own client first. 	SDR++ работает как сервер (sdrpp --server). Одновременно принимает только одного клиента: сначала закройте собственный клиент SDR++.
-The nRSP-ST is reached through SDRconnect: run SDRconnect (or its headless build) on a computer with the WebSocket server on (port 5454) and its nRSP-ST selected, 	К nRSP-ST подключаются через SDRconnect: запустите SDRconnect (или его версию без окна) на компьютере с включённым сервером WebSocket (порт 5454) и выбранным nRSP-ST,
-TCI: the Transceiver Control Interface of ExpertSDR3 (and SunSDR or other programs with a TCI server), port 50001. Turn its TCI server on and type 	TCI: интерфейс управления трансивером ExpertSDR3 (а также SunSDR или других программ с сервером TCI), порт 50001. Включите в нём сервер TCI и введите
-An OpenWebRX web SDR on the internet or your network (port 8073). OnAir takes the server's demodulated 12 kHz audio for the channel you tune (USB, LSB, AM or narrow FM, set under Radio settings), 	Веб-SDR OpenWebRX в интернете или в вашей сети (порт 8073). OnAir берёт демодулированный звук сервера на 12 кГц для настроенного канала (USB, LSB, AM или узкополосная FM, задаётся в настройках приёмника),
-A stream without a header is only I and Q, one after the other: say what they are and how fast they come. Nothing in it says the frequency, 	Поток без заголовка содержит только I и Q, одно за другим: укажите, что это такое и с какой скоростью они идут. В нём нет ни частоты,
-A KiwiSDR is a receiver on the internet that covers 0 to 30 MHz; OnAir takes its 12 kHz IQ stream. 	KiwiSDR — это приёмник в интернете, который покрывает диапазон от 0 до 30 МГц; OnAir принимает его поток IQ на 12 кГц.
-On the radio's computer run SoapySDRServer --bind="0.0.0.0:55132" (port 55132, open it in the firewall). 	На компьютере с приёмником запустите SoapySDRServer --bind="0.0.0.0:55132" (порт 55132, откройте его в брандмауэре).
-Argos collects data from small transmitters (PTTs) on buoys, floats, animals and weather stations through low-orbit satellites. A PTT sends a burst every 	Argos собирает данные с маломощных передатчиков (PTT) на буях, поплавках, животных и метеостанциях через спутники на низкой орбите. PTT передаёт пакет каждые
-TV channel. A channel number belongs to a standard and a country: channel 2 is 57 MHz in the US, 47-54 MHz is E2 in Europe. 	Телеканал. Номер канала относится к стандарту и стране: канал 2 в США — это 57 МГц, а 47–54 МГц в Европе — это E2.
-Receive only: item trackers are recognised from their public advertisements. OnAir never connects to one, sends to one or reads its owner's data. 	Только приём: трекеры предметов распознаются по их открытым рекламным пакетам. OnAir никогда не подключается к трекеру, не отправляет ему данные и не читает данные владельца.
-A tracker that stays near a fixed receiver, such as a neighbour's tag, is reported too, and the levels are the radio's own, not calibrated distances. 	Трекер, который долго находится рядом с неподвижным приёмником, например метка соседа, тоже отображается, а уровни — собственные уровни приёмника, а не откалиброванные расстояния.
-A blank workspace. Add block (or a right click here) puts a block on the canvas: start with a Radio source, then a Spectrum and waterfall, a Decoder, a Demodulator and an Audio output that use it. 	Пустое рабочее пространство. Добавьте блок (или щёлкните здесь правой кнопкой), чтобы поместить блок на холст: начните с источника «Радио», затем «Спектр и водопад», «Декодер», «Демодулятор» и «Аудиовыход», которые его используют.
-CIS-36-50 and CIS-50-50 (BEE, T-600): 2-FSK, 36 / 50 Bd idle and 50 / 100 Bd traffic, found automatically. The start word, the session key 	CIS-36-50 и CIS-50-50 (BEE, T-600): 2-FSK, в простое 36 / 50 Бод, при передаче 50 / 100 Бод, находятся автоматически. Стартовое слово, ключ сессии
-CIS-14 (AMOR): 2-FSK at 96 Bd. The 14-bit frame is found from its period and its fields are shown raw (state bits, two 5-bit words, 	CIS-14 (AMOR): 2-FSK, 96 Бод. 14-битный кадр находится по его периоду, а поля показываются как есть (биты состояния, два 5-битных слова,
-CIS-12 (MS5, AT-3004D, FIRE): 12 carriers 700 - 2900 Hz at 120 Bd with a 3300 Hz pilot. Physical layer only: the pilot, the PSK order 	CIS-12 (MS5, AT-3004D, FIRE): 12 несущих от 700 до 2900 Гц на 120 Бод с пилотом 3300 Гц. Только физический уровень: пилот, порядок PSK
-A DAB transmitter sends only its own TII code (MainId / SubId), not where it stands. Some networks also send a table of positions (FIG 0/22), 	Передатчик DAB отправляет только свой код TII (MainId / SubId), а не место, где стоит. Некоторые сети также передают таблицу позиций (FIG 0/22),
-DVB-SH (satellite and terrestrial mobile TV, S band 2170 - 2200 MHz, also UHF and L band): the OFDM form (SH-A) and the TDM satellite form (SH-B) 	DVB-SH (спутниковое и наземное мобильное ТВ, диапазон S 2170–2200 МГц, а также UHF и L): форма OFDM (SH-A) и спутниковая форма TDM (SH-B)
-DVB-SH OFDM (SH-A): 1K, 2K, 4K or 8K carriers, QPSK or 16-QAM (also hierarchical), the 3GPP2 turbo code at rates 1/5 to 2/3, a bit 	DVB-SH OFDM (SH-A): 1K, 2K, 4K или 8K несущих, QPSK или 16-QAM (также иерархическая), турбокод 3GPP2 со скоростями от 1/5 до 2/3, бит
-A link sends what the radio receives to the EchoLink connection and transmits what EchoLink sends. Running a link or 	Связь передаёт то, что принимает приёмник, в соединение EchoLink, и передаёт то, что отправляет EchoLink. Запуск связи или
-Long wave needs an SDRplay, an Airspy HF+, an RTL-SDR in direct sampling mode, or an upconverter in front of a radio that starts at a few MHz (set it under the radio's settings), 	Длинные волны требуют SDRplay, Airspy HF+, RTL-SDR в режиме прямой выборки или конвертера перед приёмником, который начинает работу с нескольких МГц (задаётся в настройках приёмника),
-The computer clock when each time packet began, minus the stamp in the packet and the path delay, averaged over the last packets. It includes the 	Часы компьютера в момент начала каждого временного пакета минус метка в пакете и задержка пути, усреднённые по последним пакетам. Сюда входит
 Retry delay (x250 us, 0-15)	Задержка повтора (x250 мкс, 0–15)
 Retries (0-15)	Повторы (0–15)
 Payload length (0 = dynamic, 1-32)	Длина полезной нагрузки (0 = динамическая, 1–32)
@@ -5695,7 +5670,6 @@ An ESP32 board on USB (with an nRF24L01+ module for 2.4 GHz packets) as a receiv
 Rescan	Найти снова
 No USB serial port found. Plug the ESP32 in (a USB-serial driver may be needed).	USB-порт не найден. Подключите ESP32 (возможно, понадобится драйвер USB-serial).
 No nRF24 module found on the SPI bus (check the wiring and the 3.3 V supply).	Модуль nRF24 на шине SPI не найден (проверьте проводку и питание 3,3 В).
-Receive only: OnAir never transmits. Needs a radio with 20 MHz of bandwidth on 2.4 GHz (HackRF, Pluto, LimeSDR, USRP, bladeRF). 	Только приём: OnAir никогда не передаёт. Нужен приёмник с полосой 20 МГц на 2,4 ГГц (HackRF, Pluto, LimeSDR, USRP, bladeRF).
 Auto, hopping	Авто, перескок
 An ESP32 that is not joined to an access point sends ESP-NOW on channel 1 unless its program sets another; one joined to a network uses the network's channel. Auto steps through the channels.	ESP32, не подключённая к точке доступа, передаёт ESP-NOW на канале 1, если её программа не задала другой; подключённая к сети использует канал сети. Авто перебирает каналы.
 Dwell	Задержка на канале
@@ -5706,7 +5680,6 @@ ESP-NOW frames whose checksum failed are listed in Messages, marked; they never 
 Forget every device and message heard so far	Забыть все устройства и сообщения, услышанные до сих пор
 start the receiver to see the ESP-NOW devices around you	запустите приёмник, чтобы увидеть устройства ESP-NOW вокруг вас
 no ESP-NOW devices yet	устройств ESP-NOW пока нет
-Transmitting needs a licence or permission where you are. You are responsible for what you emit and for not interfering with others 	Передача требует лицензии или разрешения там, где вы находитесь. Вы отвечаете за то, что излучаете, и за то, чтобы не мешать другим
 Put in front of every line you send ("Name: text"), as a Flipper puts its own name	Ставится перед каждой отправляемой строкой («Имя: текст»), как Flipper ставит собственное имя
 Encryption	Шифрование
 the Flippers' password	пароль Flipper
@@ -5737,7 +5710,6 @@ Forget the chat and the packets heard so far	Забыть чат и пакеты
 Octets	Октеты
 Payload	Полезная нагрузка
 no Flipper heard yet	Flipper пока не слышно
-The Flipper's Sub-GHz chat: CC1101 GFSK, 9.99 kbaud, 19 kHz deviation, sync word 0x464C, packets of up to 60 octets with a CRC-16. 	Чат Sub-GHz у Flipper: CC1101 GFSK, 9,99 кБод, девиация 19 кГц, слово синхронизации 0x464C, пакеты до 60 октетов с CRC-16.
 sending	отправка
 paused for sending	приостановлено для отправки
 Chat frequency	Частота чата
@@ -5800,7 +5772,6 @@ Distant stations	Дальние станции
 Save DX log (CSV)	Сохранить журнал DX (CSV)
 Could not copy the file into the settings folder	Не удалось скопировать файл в папку настроек
 %d files imported, %d skipped (not TMC lists or tables).	Импортировано файлов: %d, пропущено: %d (не списки и не таблицы TMC).
-The event text or the location is not in your TMC files. Location tables are national data and are not included: 	Текст события или место нет в ваших файлах TMC. Таблицы мест — национальные данные и не входят в комплект:
 Table %d%s. Locations from your table (%zu).	Таблица %d%s. Мест в вашей таблице: %zu.
 , enhanced mode	, расширенный режим
 Table %d%s. Locations are shown as codes: import your country's location table.	Таблица %d%s. Места показаны кодами: импортируйте таблицу мест вашей страны.
@@ -5892,7 +5863,6 @@ row from 	строка от
 click to decode %.4f MHz (radio centre stays)	нажмите, чтобы декодировать %.4f МГц (центр приёмника остаётся)
 click to centre the radio on %.4f MHz	нажмите, чтобы центрировать приёмник на %.4f МГц
 drag to tune, Shift for fine steps; drag the scale or right-drag to pan	перетащите для настройки, Shift — для точных шагов; тяните шкалу или правой кнопкой для панорамирования
-The receiver's channel filter. Narrower keeps a strong neighbour out (150 kHz copes with one 10 dB stronger 150 kHz away); 	Фильтр канала приёмника. Более узкий отсекает сильного соседа (150 кГц справляется с одним соседом на 10 дБ сильнее на расстоянии 150 кГц);
 The width is measured from the spectrum of the channel (7.56 MHz of signal on an 8 MHz channel, 5.67 MHz on a 6 MHz one).	Ширина измеряется по спектру канала (7,56 МГц сигнала в канале 8 МГц, 5,67 МГц в канале 6 МГц).
 Found: %.0f MHz	Найдено: %.0f МГц
 A receiver set to the wrong width finds nothing: leave it on Automatic unless the channel plan says otherwise.	Приёмник с неверной шириной ничего не находит: оставьте «Автоматически», если план каналов не говорит иное.
