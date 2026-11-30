@@ -1559,6 +1559,7 @@ void recmgrWindow(App& a);             // recmgr_ui.cpp: the Recordings manager 
 void recmgrTick(App& a);
 bool recordingOpenPath(App& a, const std::string& path, uint64_t firstSample, uint64_t endSample);   // recording_library_ui.cpp: a recording as the IQ file source, optionally only the sample range
 void recordingLibraryUi(App& a);    // recording_library_ui.cpp: the "Library" button in the diagnostics row and its window (the recordings folder)
+void recordingLibraryBody(App& a); // recording_library_ui.cpp: the library's contents, drawn into the current window (a drawer tab can use it)
 void timeMachineTick(App& a);       // every frame: the squelch trigger, the end of a save
 bool timeMachineSaveNow(App& a, double postSeconds, std::string& note);   // an automation rule's "Save the rewind"
 void tvRecTick(App& a);             // every frame: the recorder's clock, the schedule, the guide cache

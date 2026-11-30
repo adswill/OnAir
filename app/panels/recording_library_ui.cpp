@@ -135,6 +135,13 @@ void recordingLibraryUi(App& a) {
     if (!gLib.open) return;
     firstWindowSize(900 * gUi, 440 * gUi);
     if (!ImGui::Begin("Recording library###reclib", &gLib.open)) { ImGui::End(); return; }
+    recordingLibraryBody(a);
+    ImGui::End();
+}
+
+// The library's contents, drawn into the current window: the window above, or a drawer tab.
+void recordingLibraryBody(App& a) {
+    const std::string dir = recordingsDir();
     if (ImGui::Button("Refresh")) reload(dir);
     ImGui::SameLine();
     ImGui::TextDisabled("%s", dir.c_str());
@@ -246,5 +253,4 @@ void recordingLibraryUi(App& a) {
         if (ImGui::Button(tr("Cancel##rectag"))) ImGui::CloseCurrentPopup();
         ImGui::EndPopup();
     }
-    ImGui::End();
 }
