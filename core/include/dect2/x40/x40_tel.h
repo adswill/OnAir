@@ -37,6 +37,13 @@ inline double x40Adev(const std::vector<double>& y, size_t tau) {
     return std::sqrt(s2 / (2.0 * (double)(groups - 1)));
 }
 
+// The carrier frequency accuracy meter's reading (Hz from the tuned frequency, the scatter of the last ten, the readings so far), for the app's "Use as ppm correction".
+struct X40FreqAcc {
+    bool carrier = false;            // a carrier is in the window now
+    int readings = 0;                // readings taken so far (restarts with the meter)
+    double offsetHz = 0, scatterHz = 0, centreHz = 0;
+};
+
 struct X40Telemetry {
     // ---- the part every mode has: the engine copies it into RxTelemetry; keep these members and what they mean
     uint64_t seq = 0;
@@ -56,6 +63,7 @@ struct X40Telemetry {
     std::vector<std::vector<std::pair<float, float>>> ookBursts;
     std::vector<X40Plot> plots;      // the tool's curves (noise floor per band, Allan deviation, phase noise)
     double obwHz = -1;               // occupied bandwidth meter: the 99 % bandwidth in Hz, -1 when there is no measurement
+    X40FreqAcc freqAcc;              // the frequency accuracy meter's reading (families 754 only)
 };
 
 inline std::string x40Summary(const X40Telemetry& t) { return t.headline; }
