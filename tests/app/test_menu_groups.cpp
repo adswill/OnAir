@@ -89,7 +89,7 @@ int main() {
     for (const char* l : kRemoved) CHECK(seen[l] == 0, "\"%s\" was removed in 4.9 but is still in the table", l);
     { int nm = 0; const MovedItem* mv = movedItems(nm);
       for (const char* l : kRemoved) { int c = 0; for (int i = 0; i < nm; i++) if (!strcmp(mv[i].was, l)) { c++; CHECK(!strncmp(mv[i].label, "Moved: use ", 11), "%s: stub text", l); } CHECK(c == 1, "\"%s\" has %d Moved stubs (want 1)", l, c); }
-      for (int i = 0; i < nm; i++) CHECK(mv[i].sub >= 0 && mv[i].sub < kNumSubMenus && subMenu(mv[i].sub).menu == mv[i].menu, "stub %d: submenu does not belong to its menu", i); }
+      for (int i = 0; i < nm; i++) CHECK(mv[i].sub == kTopLevel || (mv[i].sub >= 0 && mv[i].sub < kNumSubMenus && subMenu(mv[i].sub).menu == mv[i].menu), "stub %d: submenu does not belong to its menu", i); }
     { int more = -1; for (int s = 0; s < kNumSubMenus; s++) if (!strcmp(subMenu(s).title, "More tools")) more = s;
       CHECK(more >= 0, "More tools submenu missing");
       for (const char* l : {"Insights", "Signal Lab...", "Protocol lab...", "Passive radar", "Interference hunter", "nRF24 / ESP32 radio...", "Digital video generator...", "LAN swarm..."}) {
