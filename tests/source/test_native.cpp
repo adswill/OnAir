@@ -874,6 +874,17 @@ static void radioSettingsChecks(const char* dir, const char* ext) {
     if (use("libsdrplay_api.so")) {
         const unsigned kPpm = 0x2, kNotch1a = 0x20, kDab1a = 0x40;
         DeviceInfo d = first("sdrplay");
+        {   // #681: a plugged-in RSP the API lists nothing for says why, instead of an empty list
+            CHECK(native::sdrplayApiProblem(true).empty(), "RSP listed: no hint (%s)", native::sdrplayApiProblem(true).c_str());
+            set("sdrplay.absent", 1);
+            std::string le;
+            listNativeDevices(le);
+            const std::string why = native::sdrplayApiProblem(true);
+            CHECK(why.find("lists none") != std::string::npos && native::sdrplayApiProblem(false).empty(), "RSP not listed: hint '%s'", why.c_str());
+            set("sdrplay.absent", 0);
+            listNativeDevices(le);
+            CHECK(native::sdrplayApiProblem(true).empty(), "RSP back: hint gone");
+        }
         CHECK(hasSetting(d, "ppm") && hasSetting(d, "rfnotch") && hasSetting(d, "dabnotch") && !hasSetting(d, "hdr"), "RSP1B settings");
         CHECK(d.minFreqHz == 1e3 && d.maxFreqHz == 2e9, "RSP1B range %.0f-%.0f", d.minFreqHz, d.maxFreqHz);
         TuneSettings t;

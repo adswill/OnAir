@@ -75,6 +75,12 @@ class DeviceFilterTest {
         assertNull(UsbCatalog.identify(0x046d, 0xc52b, "Logitech", "Receiver"))
     }
 
+    @Test fun miricsMatchedByIdNotByName() {   // #582: an RSP1 clone with null, blank or odd USB strings is still an RSP1
+        for (id in UsbCatalog.miricsIds) for ((m, p) in listOf(null to null, "" to "  ", "\u0000" to "???")) {
+            assertEquals(UsbCatalog.Family.MIRICS, UsbCatalog.identify(id.vid, id.pid, m, p)?.family)
+        }
+    }
+
     @Test fun powerWarnings() {
         val hackrf = UsbCatalog.identify(0x1d50, 0x6089, null, "HackRF One")!!
         assertTrue(hackrf.powerWarning.contains("powered USB hub"))

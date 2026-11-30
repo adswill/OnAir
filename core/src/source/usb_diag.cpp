@@ -161,7 +161,11 @@ std::vector<UsbRadio> usbRadiosPresent() {
 }
 
 std::vector<std::string> sdrplayApiHints() {
-    if (native::sdrplayApiInstalled() || !usbVendorPresent(0x1df7)) return {};
+    if (native::sdrplayApiInstalled()) {
+        const std::string why = native::sdrplayApiProblem(usbVendorPresent(0x1df7));
+        return why.empty() ? std::vector<std::string>{} : std::vector<std::string>{why};
+    }
+    if (!usbVendorPresent(0x1df7)) return {};
     return {"An SDRplay RSP is plugged in but the SDRplay API is not installed: install the free Hardware API from sdrplay.com/hardware-api (separately from SDRconnect), then restart OnAir"};
 }
 
