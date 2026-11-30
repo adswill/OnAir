@@ -470,6 +470,7 @@ struct AudioDecoder::Impl {
             if (!got) {
                 decFails++;
                 char eb[100]; snprintf(eb, sizeof eb, "%s returned no audio (%s returned 0x%x)", xaac ? "libxaac" : "libfdk-aac", xaac ? xaac->lastStep() : fdk->lastStep(), (unsigned)(xaac ? xaac->lastError() : fdk->lastError()));
+                if (!xaac) DIAG_DEBUG_EVERY(284646, 5, "The libfdk-aac decoder returned no audio for an xHE-AAC frame (%s returned 0x%x), so the frame is replaced by a gap.", fdk->lastStep(), (unsigned)fdk->lastError());
                 lastErr = eb; gap(out, auOut); return false;
             }
             const size_t n = pcm.size() / (size_t)ch;
