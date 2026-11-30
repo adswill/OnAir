@@ -6,8 +6,10 @@
 // for, by whom; callsigns from ADS-B when that mode ran earlier in the session), the ACAS / TCAS activity, and the message log.
 #include "app.h"
 #include "dect2/adsb/adsb_tel.h"
+#include "dect2/uplink/uplink_group.h"
 #include "dect2/uplink/uplink_rx.h"
 #include "dect2/uplink/uplink_tel.h"
+#include "i18n/i18n.h"
 #include <algorithm>
 #include <cstdio>
 #include <map>
@@ -62,14 +64,15 @@ constexpr ImGuiTableFlags kTf = ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY 
 void interrogatorsView(App& a) {
     const dect2::UplinkTelemetry& t = a.rx.uplink;
     if (t.interrogators.empty()) { ImGui::TextDisabled("no interrogations yet"); return; }
-    if (!ImGui::BeginTable("##upi", 8, kTf, ImVec2(0, ImGui::GetContentRegionAvail().y))) return;
+    if (!ImGui::BeginTable("##upi", 9, kTf, ImVec2(0, ImGui::GetContentRegionAvail().y))) return;
     ImGui::TableSetupScrollFreeze(0, 1);
-    for (const char* c : {"Code", "Heard", "Rate", "Rotation", "Level", "Last", "All-call / roll-call", "Mode A / C, sidelobe"}) ImGui::TableSetupColumn(c);
+    for (const char* c : {"Code", "Group", "Heard", "Rate", "Rotation", "Level", "Last", "All-call / roll-call", "Mode A / C, sidelobe"}) ImGui::TableSetupColumn(c);
     ImGui::TableHeadersRow();
     for (const auto& i : t.interrogators) {
         ImGui::TableNextRow();
         ImGui::PushFont(a.mono, 0);
         ImGui::TableNextColumn(); ImGui::TextUnformatted(code(i).c_str());
+        ImGui::TableNextColumn(); ImGui::TextUnformatted(tr(dect2::uplinkGroupName(dect2::uplinkGroup(i))));
         ImGui::TableNextColumn(); ImGui::Text("%llu", (unsigned long long)i.count);
         ImGui::TableNextColumn(); ImGui::Text("%.1f /s", i.ratePerSec);
         ImGui::TableNextColumn(); if (i.periodSec > 0) ImGui::Text("%.2f s", i.periodSec); else ImGui::TextDisabled("-");
