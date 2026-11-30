@@ -85,6 +85,9 @@ struct LteNeigh { int pci = 0, qOffsetDb = 0; };
 struct LteSib4 { std::vector<LteNeigh> neigh; std::vector<std::pair<int, int>> black; };   // black: start, count
 struct LteSib5Freq { int earfcn = 0, qRxLevMinDbm = 0, priority = -1, threshHigh = 0, threshLow = 0, bwRb = 0, qOffsetFreqDb = 0; std::vector<LteNeigh> neigh; };
 struct LteSib5 { std::vector<LteSib5Freq> freqs; };
+// SIB6 (36.331 SystemInformationBlockType6, spec clause 6.3.1): the UTRA FDD carrier list in full; TDD carriers are counted only
+struct LteUtraFdd { int carrierFreq = 0, cellReselPrio = -1, threshHigh = 0, threshLow = 0, qRxLevMinDbm = 0, pMaxUtra = 0, qQualMin = 0; };   // ARFCN-ValueUTRA; thresholds as indices
+struct LteSib6 { std::vector<LteUtraFdd> fdd; int tdd = 0; int tReselUtraSec = -1; int sfMedium = -1, sfHigh = -1; };   // sf: SpeedStateScaleFactors index 0..3 = 0.25, 0.5, 0.75, 1.0
 
 // SIB10 (ETWS primary), SIB11 (ETWS secondary, segmented) and SIB12 (CMAS, segmented), 36.331 sec 6.3.1. Public warnings, in the clear.
 struct LteWarnSeg {
@@ -102,8 +105,8 @@ struct LteSib16 { bool hasTime = false; uint64_t timeUtc = 0; int dst = -1, leap
 struct LteBcch {
     bool isSib1 = false;
     LteSib1 sib1;
-    bool has2 = false, has3 = false, has4 = false, has5 = false;
-    LteSib2 sib2; LteSib3 sib3; LteSib4 sib4; LteSib5 sib5;
+    bool has2 = false, has3 = false, has4 = false, has5 = false, has6 = false;
+    LteSib2 sib2; LteSib3 sib3; LteSib4 sib4; LteSib5 sib5; LteSib6 sib6;
     std::vector<int> sibsSeen;        // SIB numbers in an SI message (also those not read)
     std::vector<LteWarnSeg> warn;     // SIB10 / 11 / 12 in this message
     bool has9 = false, has16 = false;
