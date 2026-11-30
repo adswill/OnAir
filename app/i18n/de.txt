@@ -7306,3 +7306,153 @@ Country (ISO code)	Land (ISO-Code)
 no built-in band plan for it: the region is used	kein eingebauter Bandplan dafür: die Region wird genutzt
 Use my position: 	Meine Position verwenden:
 Antennas	Antennen
+e.g. dipole 40 m, 3 el Yagi	z. B. Dipol 40 m, 3-El-Yagi
+Band hopping	Bandwechsel
+While no QSO runs, the band follows the schedule (UTC). "auto" picks the band with the most decodes in the last hour and visits every band now and then.	Solange kein QSO läuft, folgt das Band dem Zeitplan (UTC). "auto" wählt das Band mit den meisten Decodes in der letzten Stunde und besucht ab und zu jedes Band.
+now:	jetzt:
+Logbook tools: Cabrillo, QSL confirmations, backups, LoTW	Logbuch-Werkzeuge: Cabrillo, QSL-Bestätigungen, Sicherungen, LoTW
+Import Cabrillo	Cabrillo importieren
+QSL confirmations from a downloaded ADIF file:	QSL-Bestätigungen aus einer heruntergeladenen ADIF-Datei:
+Back up the log now	Log jetzt sichern
+backups (one a day, the last 30 kept) in	Sicherungen (eine pro Tag, die letzten 30 bleiben) in
+OnAir does not hold your LoTW certificate. With TQSL installed, OnAir writes the QSOs not yet sent to a file and asks TQSL to sign and upload it; TQSL uses your own certificate and station location.	OnAir hat dein LoTW-Zertifikat nicht. Mit installiertem TQSL schreibt OnAir die noch nicht gesendeten QSOs in eine Datei und lässt TQSL sie signieren und hochladen; TQSL nutzt dein eigenes Zertifikat und deinen Stationsstandort.
+TQSL program	TQSL-Programm
+Station location	Stationsstandort
+Sign and upload with TQSL	Mit TQSL signieren und hochladen
+TQSL is running...	TQSL läuft ...
+Logbook uploads (off by default)	Log-Uploads (standardmäßig aus)
+Privacy: when a service is switched on, each logged QSO is sent to it over HTTPS: the other station's callsign and grid, mode, band and frequency, the reports, the UTC time, and your own callsign and grid. Nothing else, and nothing at all while a service is off. Your keys and passwords stay on this computer and go only to that service. LoTW is not supported (it needs TQSL certificates): export the ADIF log and sign it with TQSL.	Datenschutz: ist ein Dienst eingeschaltet, wird jedes eingetragene QSO per HTTPS an ihn gesendet: Rufzeichen und Feld der Gegenstation, Modus, Band und Frequenz, die Berichte, die UTC-Zeit sowie dein eigenes Rufzeichen und Feld. Sonst nichts, und bei ausgeschalteten Diensten gar nichts. Deine Schlüssel und Passwörter bleiben auf diesem Computer und gehen nur an den jeweiligen Dienst. LoTW wird nicht unterstützt (es braucht TQSL-Zertifikate): exportiere das ADIF-Log und signiere es mit TQSL.
+Upload automatically after logging	Nach dem Eintragen automatisch hochladen
+QRZ API key	QRZ-API-Schlüssel
+Club Log email	Club-Log-E-Mail
+Club Log app password	Club-Log-App-Passwort
+Club Log API key	Club-Log-API-Schlüssel
+eQSL user	eQSL-Benutzer
+eQSL password	eQSL-Passwort
+Upload now	Jetzt hochladen
+Waiting	Wartet
+Slots: blue heard, red sent, orange not sent; outlined: your next transmissions; E / O even / odd	Zeitschlitze: blau gehört, rot gesendet, orange nicht gesendet; umrandet: deine nächsten Aussendungen; E / O gerade / ungerade
+Sub-mode	Untermodus
+not an amateur band: you are responsible for being allowed to transmit here	kein Amateurfunkband: du bist dafür verantwortlich, hier senden zu dürfen
+Setup	Einrichtung
+Station setup: callsign, grid, licence, band plan, power, antenna, rig and audio (F2)	Stationseinrichtung: Rufzeichen, Feld, Lizenz, Bandplan, Leistung, Antenne, Gerät und Audio (F2)
+Enter your callsign and a 4 or 6 character grid locator.	Gib dein Rufzeichen und ein 4- oder 6-stelliges Feldkürzel ein.
+No licence set: you are responsible for being allowed to transmit.	Keine Lizenz eingestellt: du bist dafür verantwortlich, senden zu dürfen.
+PTT rig	PTT-Gerät
+Audio out	Audioausgang
+Audio level into the rig. Set it so the rig shows no ALC action and the power stays low.	Audiopegel zum Gerät. So einstellen, dass das Gerät keinen ALC-Ausschlag zeigt und die Leistung niedrig bleibt.
+Split (fake it)	Split (simuliert)
+Slot modes with a CAT rig: for each transmission the rig's dial moves in 500 Hz steps so your audio stays between 1500 and 2000 Hz (cleaner, no harmonics in the passband), and comes back after. The RF frequency is the same.	Slot-Modi mit einem CAT-Gerät: für jede Aussendung wandert die Skala des Geräts in 500-Hz-Schritten, sodass dein Audio zwischen 1500 und 2000 Hz bleibt (sauberer, keine Oberwellen im Durchlassbereich), und kehrt danach zurück. Die HF-Frequenz bleibt gleich.
+Stops at once: the burst is cut, PTT released, the QSO and the beacon stopped, TX disarmed (Esc)	Sofort stoppen: der Burst wird abgebrochen, PTT losgelassen, QSO und Bake beendet, Senden entschärft (Esc)
+Nothing is sent unless this is armed. Without a licence, outside the amateur bands or outside your country's plan OnAir warns you and still sends: you are responsible. Disarmed again when you halt or the watchdog fires.	Es wird nichts gesendet, solange dies nicht scharf geschaltet ist. Ohne Lizenz, außerhalb der Amateurfunkbänder oder außerhalb des Bandplans deines Landes warnt OnAir dich und sendet trotzdem: du bist verantwortlich. Beim Anhalten oder wenn der Watchdog auslöst, wird wieder entschärft.
+Hold TX frequency: calling a station does not move your TX frequency to theirs.	Sendefrequenz halten: eine Station zu rufen verschiebt deine Sendefrequenz nicht auf ihre.
+Auto-seq	Auto-Ablauf
+Answers the replies to your CQ or call by itself: report, R-report, RR73, 73.	Beantwortet von selbst die Antworten auf dein CQ oder deinen Ruf: Bericht, R-Bericht, RR73, 73.
+TX slot	Sendeschlitz
+Even	Gerade
+Odd	Ungerade
+1 slot in	1 Schlitz von
+Duty cycle: one 2 minute slot in N. 1 sends in every slot: a long duty cycle can damage the radio.	Tastverhältnis: ein 2-Minuten-Schlitz von N. 1 sendet in jedem Schlitz: ein langes Tastverhältnis kann das Gerät beschädigen.
+Stop beacon	Bake stoppen
+Start beacon	Bake starten
+Call CQ in your TX slots (F6)	CQ in deinen Sendeschlitzen rufen (F6)
+Answer best CQ	Besten CQ beantworten
+Calls the most wanted CQ of the last slot: a new DXCC first, then new on the band, a new grid, not worked before, the strongest (F7)	Ruft das gesuchteste CQ des letzten Schlitzes: zuerst ein neues DXCC, dann neu auf dem Band, ein neues Feld, bisher nicht gearbeitet, das stärkste (F7)
+Clear DX	DX löschen
+Ends the QSO without sending anything more (F4)	Beendet das QSO, ohne noch etwas zu senden (F4)
+What your CQ says: CQ DX asks for distant stations only, CQ POTA for park hunters ...	Was dein CQ sagt: CQ DX fragt nur nach fernen Stationen, CQ POTA nach Parkjägern ...
+Field Day: your class and ARRL / RAC section, e.g. 2B EMA	Field Day: deine Klasse und ARRL- / RAC-Sektion, z. B. 2B EMA
+RTTY Roundup: 579 and your state / province, or a serial number from DX, e.g. 579 MA or 579 0001	RTTY Roundup: 579 und dein Staat / deine Provinz oder eine Seriennummer von DX, z. B. 579 MA oder 579 0001
+Rig and audio	Gerät und Audio
+Automation: band hopping	Automatik: Bandwechsel
+Receive audio before the AGC. Keep it out of the red: about -30 to -10 dBFS is good.	Empfangsaudio vor der AGC. Nicht in den roten Bereich bringen: etwa -30 bis -10 dBFS sind gut.
+The audio level sent to the rig while transmitting (the Level slider). The rig's own ALC and power meters are what count.	Der Audiopegel zum Gerät beim Senden (der Regler Pegel). Maßgeblich sind die eigenen ALC- und Leistungsanzeigen des Geräts.
+Logged	Eingetragen
+Answer this CQ	Dieses CQ beantworten
+Call this station	Diese Station rufen
+Set my TX frequency here	Meine Sendefrequenz hier setzen
+QSOs with this call in the log	QSOs mit diesem Rufzeichen im Log
+Worked before:	Schon gearbeitet:
+Split: they listen on	Split: sie hören auf
+Set the rig's split	Split am Gerät setzen
+Split off	Split aus
+Pick a station in the list, or call CQ	Wähle eine Station aus der Liste oder rufe CQ
+Not armed: nothing will be sent	Nicht scharf: es wird nichts gesendet
+free text or a macro	Freitext oder Makro
+Send next	Als Nächstes senden
+Cancel the chosen message	Gewählte Nachricht abbrechen
+Delete this macro	Dieses Makro löschen
+Keep as a macro	Als Makro behalten
+Contest	Contest
+Last logged:	Zuletzt eingetragen:
+Open the log	Log öffnen
+no text yet	noch kein Text
+Change dB	Änderung dB
+Sudden change	Plötzliche Änderung
+out of span	außerhalb des Bereichs
+level, one value per minute (right = now)	Pegel, ein Wert pro Minute (rechts = jetzt)
+the history starts after the first minute	der Verlauf beginnt nach der ersten Minute
+sudden changes	plötzliche Änderungen
+A step of more than the threshold within ten minutes on a station that is clearly present is marked. Sunrise and sunset along the path also change a signal (slowly); check a mark against the GOES X-ray flux before calling it a flare.	Ein Sprung über der Schwelle innerhalb von zehn Minuten bei einer klar vorhandenen Station wird markiert. Sonnenauf- und -untergang entlang des Weges ändern ein Signal ebenfalls (langsam); prüfe eine Markierung am GOES-Röntgenfluss, bevor du von einem Flare sprichst.
+noise power	Rauschleistung
+sidereal time	Sternzeit
+absorption	Absorption
+quiet-day curve	Kurve für ruhige Tage
+interference rejected	Störung unterdrückt
+Noise power, one value per minute	Rauschleistung, ein Wert pro Minute
+Needs a receiver whose gain does not change (turn off automatic gain), an antenna that looks straight up, and a clean frequency near 30 MHz. A gain change looks like absorption.	Braucht einen Empfänger, dessen Verstärkung sich nicht ändert (automatische Verstärkung aus), eine senkrecht nach oben schauende Antenne und eine saubere Frequenz nahe 30 MHz. Eine Verstärkungsänderung sieht aus wie Absorption.
+observed	beobachtet
+best S/N	bestes S/N
+detected	erkannt
+not detected: needs 7	nicht erkannt: braucht 7
+period, DM	Periode, DM
+Folded profile (one pulse period)	Gefaltetes Profil (eine Pulsperiode)
+S/N against dispersion measure	S/N gegen Dispersionsmaß
+S/N against period	S/N gegen Periode
+What antenna this needs	Welche Antenne das braucht
+A pulsar is thousands of times weaker than the noise in a single sample. It shows only after minutes to hours of folding, and only if the antenna collects enough: roughly one square metre of effective area with a low-noise amplifier at the feed (a dish of 1.5 to 2 m, or an array of several long Yagis) for the brightest northern pulsar B0329+54 at 408 MHz. A whip, a discone or a wideband dipole (0.1 m2) will not show any pulsar. The numbers come from the radiometer equation below and from simulated data; this mode has not been tested on a real pulsar.	Ein Pulsar ist in einem einzelnen Sample tausendfach schwächer als das Rauschen. Er zeigt sich erst nach Minuten bis Stunden des Faltens, und nur wenn die Antenne genug einsammelt: etwa ein Quadratmeter effektive Fläche mit einem rauscharmen Verstärker am Speisepunkt (eine Schüssel von 1,5 bis 2 m oder eine Gruppe mehrerer langer Yagis) für den hellsten nördlichen Pulsar B0329+54 bei 408 MHz. Eine Peitschenantenne, eine Discone oder ein Breitbanddipol (0,1 m²) zeigen keinen Pulsar. Die Zahlen stammen aus der Radiometergleichung unten und aus simulierten Daten; dieser Modus wurde noch nicht an einem echten Pulsar getestet.
+flux (Jy)	Fluss (Jy)
+system temperature (K)	Systemtemperatur (K)
+hours	Stunden
+effective area for S/N 5	effektive Fläche für S/N 5
+Notify on openings	Bei Öffnungen benachrichtigen
+A system notification when the beacon is heard in two checks in a row (opening) and when it is gone for two checks (end).	Eine Systembenachrichtigung, wenn die Bake bei zwei Prüfungen hintereinander gehört wird (Öffnung) und wenn sie bei zwei Prüfungen fehlt (Ende).
+Set the receiver position (Tuner, Locate): the Moon is found from it.	Setze die Empfängerposition (Tuner, Orten): daraus wird der Mond bestimmt.
+Moon azimuth	Mond-Azimut
+Moon elevation	Mond-Elevation
+Next moonrise (local)	Nächster Mondaufgang (Ortszeit)
+Next moonset (local)	Nächster Monduntergang (Ortszeit)
+Echo Doppler at tuned frequency	Echo-Doppler auf der eingestellten Frequenz
+Save one PNG per UTC day	Ein PNG pro UTC-Tag speichern
+averaged message	gemittelte Nachricht
+automatic settings	automatische Einstellungen
+off (manual)	aus (manuell)
+Automatic settings: the receiver finds the variant, the tone, the element length or the search range itself. Changing a manual value turns Auto off for this mode.	Automatische Einstellungen: der Empfänger findet Variante, Ton, Elementlänge oder Suchbereich selbst. Eine manuell geänderte Einstellung schaltet Auto für diesen Modus aus.
+Tone (Hz)	Ton (Hz)
+Element length (s)	Elementlänge (s)
+Dash below the dot frequency	Strich unterhalb der Punktfrequenz
+Step threshold	Schrittschwelle
+Longitude (deg E)	Länge (Grad E)
+Event threshold	Ereignisschwelle
+Periods are from memory and drift with the Earth's motion; the search covers 0.02 % around the period. Check the ATNF pulsar catalogue before a long run.	Die Perioden stammen aus dem Speicher und driften mit der Erdbewegung; die Suche deckt 0,02 % an beiden Seiten der Periode ab. Prüfe den ATNF-Pulsarkatalog vor einem langen Lauf.
+Search now##psr	Jetzt suchen##psr
+Solar flare at 17 minutes	Sonneneruption nach 17 Minuten
+Pulse S/N over the band	Puls-S/N über das Band
+The lower sideband is much worse: probably a station on the channel below. The decoder relies on the cleaner side.	Das untere Seitenband ist viel schlechter: wahrscheinlich eine Station auf dem Kanal darunter. Der Decoder stützt sich auf die sauberere Seite.
+The upper sideband is much worse: probably a station on the channel above. The decoder relies on the cleaner side.	Das obere Seitenband ist viel schlechter: wahrscheinlich eine Station auf dem Kanal darüber. Der Decoder stützt sich auf die sauberere Seite.
+Traffic map	Verkehrskarte
+My ionosphere	Meine Ionosphäre
+Set your position (ADS-B antenna position) first: the paths start there.	Setze zuerst deine Position (Position der ADS-B-Antenne): die Wege beginnen dort.
+Decodes needed in a distance bin before a band counts as heard there (for the estimate).	Decodes, die in einer Entfernungsklasse nötig sind, bevor ein Band dort als gehört zählt (für die Schätzung).
+Forget all	Alles vergessen
+Heard, per band and UTC hour (colour: best SNR)	Gehört, pro Band und UTC-Stunde (Farbe: bestes SNR)
+Reception map (paths coloured by SNR red to green, shaded: night, orange line: terminator, yellow dot: sub-solar point)	Empfangskarte (Wege nach SNR von rot bis grün gefärbt, schattiert: Nacht, orange Linie: Terminator, gelber Punkt: subsolarer Punkt)
+MUF estimate per distance = the highest band with decodes there (an observation, not a model), and the model's MUF now	MUF-Schätzung pro Entfernung = das höchste Band mit Decodes dort (eine Beobachtung, kein Modell), und die MUF des Modells jetzt
+Predicted vs observed (green: agree, orange: heard but not predicted, blue: predicted open but not heard, grey: no data)	Vorhergesagt gegen beobachtet (grün: stimmt überein, orange: gehört, aber nicht vorhergesagt, blau: vorhergesagt offen, aber nicht gehört, grau: keine Daten)
+Automatic listens for FreeDV 700D, 700E and 1600 at the same time.	Automatik hört FreeDV 700D, 700E und 1600 gleichzeitig ab.
+Auto##ftx	Auto##ftx
+Listens with every sub-mode and period at once and shows what decodes; a wrong one fails its check. Uses more CPU than one setting.	Hört gleichzeitig mit jedem Untermodus und jeder Periode und zeigt, was dekodiert; eine falsche besteht die Prüfung nicht. Braucht mehr Prozessorleistung als eine Einstellung.
+manual settings (Advanced)	manuelle Einstellungen (Erweitert)
+Auto: listening on every setting	Auto: hört auf jeder Einstellung
+Found: %g s	Gefunden: %g s
+Found: %s, %g s	Gefunden: %s, %g s
