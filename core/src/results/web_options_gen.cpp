@@ -461,7 +461,7 @@ static bool set_55(Engine& e, const std::string& n, double v) {
     if (n == "setOfdmQpsk") { call(r, &Rx<decltype(r)>::setOfdmQpsk, v); return true; }
     return false;
 }
-static const char kOpt_56[] = R"JSON([{"n":"setChannelOffsetHz","k":"num","l":"Channel Offset Hz","h":"the channel relative to the dial frequency (click-to-tune)","u":"Hz","t":"s"},{"n":"setDemod","k":"int","l":"Demod","h":"GeneralDemod","t":"s"},{"n":"setWidthHz","k":"num","l":"Width Hz","h":"filter width (clamped to the demodulator's range)","u":"Hz","t":"s"},{"n":"setDeemphUs","k":"num","l":"Deemph Us","h":"NFM / WFM: 0 off, 50, 75, 750","u":"us","t":"s"},{"n":"setFmPll","k":"int","l":"Fm Pll","t":"a"},{"n":"setCwPitchHz","k":"num","l":"Cw Pitch Hz","u":"Hz","t":"a"},{"n":"setAmDetector","k":"int","l":"Am Detector","t":"a"},{"n":"setListenHz","k":"num","l":"Listen Hz","u":"Hz","t":"a"}])JSON";
+static const char kOpt_56[] = R"JSON([{"n":"setChannelOffsetHz","k":"num","l":"Channel Offset Hz","h":"the channel relative to the dial frequency (click-to-tune)","u":"Hz","t":"s"},{"n":"setDemod","k":"int","l":"Demod","h":"GeneralDemod","t":"s"},{"n":"setWidthHz","k":"num","l":"Width Hz","h":"filter width (clamped to the demodulator's range)","u":"Hz","t":"s"},{"n":"setDeemphUs","k":"num","l":"Deemph Us","h":"NFM / WFM: 0 off, 50, 75, 750","u":"us","t":"s"},{"n":"setFmPll","k":"int","l":"Fm Pll","t":"a"},{"n":"setCwPitchHz","k":"num","l":"Cw Pitch Hz","u":"Hz","t":"a"},{"n":"setAmDetector","k":"int","l":"Am Detector","t":"a"},{"n":"setWfmMono","k":"bool","l":"Wfm Mono","t":"a"},{"n":"setListenHz","k":"num","l":"Listen Hz","u":"Hz","t":"a"}])JSON";
 static bool set_56(Engine& e, const std::string& n, double v) {
     auto& r = e.general();
     if (n == "setChannelOffsetHz") { call(r, &Rx<decltype(r)>::setChannelOffsetHz, v); return true; }
@@ -471,6 +471,7 @@ static bool set_56(Engine& e, const std::string& n, double v) {
     if (n == "setFmPll") { call(r, &Rx<decltype(r)>::setFmPll, v); return true; }
     if (n == "setCwPitchHz") { call(r, &Rx<decltype(r)>::setCwPitchHz, v); return true; }
     if (n == "setAmDetector") { call(r, &Rx<decltype(r)>::setAmDetector, v); return true; }
+    if (n == "setWfmMono") { call(r, &Rx<decltype(r)>::setWfmMono, v); return true; }
     if (n == "setListenHz") { call(r, &Rx<decltype(r)>::setListenHz, v); return true; }
     return false;
 }

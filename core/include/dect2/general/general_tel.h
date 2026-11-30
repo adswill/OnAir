@@ -37,7 +37,11 @@ struct GeneralTelemetry {
     float amCarrierHz = 0;             // the carrier's offset from the channel frequency
     float amBandwidthHz = 0, amSnrDb = 0, amNrDb = 0;
     int amDetector = 0;                // 0 envelope, 1 synchronous, 2 upper sideband, 3 lower
-    std::string amStatus;              // plain words
+    std::string amStatus;
+    // WFM through the FmReceiver (stereo, RDS)
+    bool wfmFm = false, wfmPilot = false, wfmStereo = false, wfmRdsSync = false;
+    float wfmPilotPct = 0;
+    std::string wfmPs, wfmRt;              // plain words
 };
 
 } // namespace dect2

@@ -12,6 +12,8 @@
 #include "dect2/audio/audioout.h"
 #include "dect2/audio/neural_nr.h"
 #include "dect2/dsp/exact_resampler.h"
+#include "dect2/fm/fm_rx.h"
+#include "dect2/engine/channelizer.h"
 #include "dect2/dsp/fftutil.h"
 #include "dect2/qo100/qo100_dsp.h"
 #include "dect2/common/timecompat.h"
@@ -403,6 +405,63 @@ struct GeneralReceiver::Impl {
     std::vector<float> aud, dryAud, pcm;
     std::vector<cf32> iqBlk;             // channel samples of this feed, when a transmission file wants them
     std::unique_ptr<AudioOut> out;
+    // 4.9 WFM stereo and RDS: the channel also goes (500 ksps) through an FmReceiver, whose stereo decoder and RDS give the speaker L/R and the station name
+    std::unique_ptr<FmReceiver> fmx;
+    ChannelFilter fmCf;
+    std::vector<cf32> fmIn, fmBase;
+    std::vector<float> fmL, fmR, stL, stR;
+    double fmRate = 0, fmCfHz = 1e300, fmWidth = -1, fmDe = -1, fmListen = -1;
+    uint64_t fmSeq = 0;
+    FmTelemetry fmTel;
+    bool fmHave = false;
+    std::atomic<bool> wfmMono{false}, wfmStereoOff{false};   // wfmStereoOff: tests, the stereo path disabled
+    float stRamp = 0;
+    AudioFilt spkL, spkR;
+    std::function<void(const float*, const float*, size_t)> stTap, stTapSet;
+    std::atomic<bool> stTapReq{false};
+    bool stereoLive() const { return fmx && fmx->ready() && cfg.demod == GenWfm && !wfmMono.load() && !wfmStereoOff.load(); }
+    void fmSetup(double f) {
+        const bool want = cfg.demod == GenWfm && curRate >= 500e3 - 1 && !wfmStereoOff.load();
+        if (!want) { if (fmx) { fmx.reset(); fmHave = false; fmTel = FmTelemetry(); } return; }
+        if (!fmx || fmRate != curRate) {
+            fmx.reset(new FmReceiver());
+            fmx->setSilent(true);
+            fmx->setStationFinder(false);
+            fmx->configure(500e3);
+            fmx->setAudioTap([this](const float* l, const float* r, size_t k) { fmL.insert(fmL.end(), l, l + k); fmR.insert(fmR.end(), r, r + k); });
+            fmRate = curRate; fmCfHz = 1e300; fmWidth = -1; fmDe = -1; fmListen = -1; fmSeq = 0; fmHave = false;
+        }
+        if (f != fmCfHz) { fmCf.configure(curRate, f, 500e3); fmCfHz = f; fmx->reset(); }
+        if (cfg.width != fmWidth) { fmWidth = cfg.width; fmx->setChannelWidth(cfg.width); }
+        if (cfg.deemphUs != fmDe) { fmDe = cfg.deemphUs; fmx->setDeemphasis(cfg.deemphUs); }
+        const double lh = listenHz.load();
+        if (lh != fmListen) { fmListen = lh; fmx->setRdsRegion(0, lh / 1e6); }
+    }
+    void fmFeed(const cf32* x, size_t n) {
+        fmL.clear(); fmR.clear();
+        if (!fmx) return;
+        fmIn.resize(n);
+        for (size_t i = 0; i < n; i++) { float re = x[i].real(), im = x[i].imag(); if (!std::isfinite(re) || !std::isfinite(im)) re = im = 0; fmIn[i] = cf32(std::clamp(re, -2.f, 2.f), std::clamp(im, -2.f, 2.f)); }
+        fmBase.clear();
+        fmCf.process(fmIn.data(), n, fmBase);
+        if (!fmBase.empty()) fmx->feed(fmBase.data(), fmBase.size());
+        FmTelemetry t;
+        if (fmx->telemetry(t, fmSeq)) { fmSeq = t.seq; fmTel = std::move(t); fmHave = true; }
+    }
+    void stereoProcess() {   // the L/R of the FmReceiver after the squelch ramp and the audio filters
+        stL.clear(); stR.clear();
+        if (!stereoLive()) { fmL.clear(); fmR.clear(); return; }
+        const size_t k = std::min(fmL.size(), fmR.size());
+        for (size_t i = 0; i < k; i++) {
+            stRamp += std::clamp((open ? 1.f : 0.f) - stRamp, -1.f / 240, 1.f / 240);
+            stL.push_back(std::clamp(fmL[i] * (float)kOutLevel * stRamp, -1.f, 1.f));
+            stR.push_back(std::clamp(fmR[i] * (float)kOutLevel * stRamp, -1.f, 1.f));
+        }
+        fmL.clear(); fmR.clear();
+        spkL.apply(stL, afHp, afLp, afNotch); spkR.apply(stR, afHp, afLp, afNotch);
+        if (stTapReq.exchange(false)) { std::lock_guard<std::mutex> lk(mu); stTap = stTapSet; }
+        if (stTap && k) stTap(stL.data(), stR.data(), k);
+    }
     // WAV
     std::mutex wavMu;
     FILE* wav = nullptr;
@@ -497,6 +556,7 @@ struct GeneralReceiver::Impl {
         blkPow = 0; blkN = 0; lvl = -1; open = false; hang = 0; ramp = 0;
         fmSum = 0; fmN = 0; cfo = 0;
         preAud.clear(); preIq.clear();
+        if (fmx) { fmx->reset(); fmCf.reset(); } fmL.clear(); fmR.clear(); stRamp = 0; spkL.reset(); spkR.reset();
         if (out) out->flush();
     }
 
@@ -689,9 +749,12 @@ struct GeneralReceiver::Impl {
                 if ((txIq.load() || iqThis) && !iqBlk.empty()) preIq.push(iqBlk.data(), iqBlk.size());
             }
         }
-        if (!haveAud || silent.load()) return;
+        stereoProcess();
+        const bool stereoOut = !stL.empty();
+        if ((!haveAud && !stereoOut) || silent.load()) return;
         pcm.clear();
-        for (float v : aud) { pcm.push_back(v); pcm.push_back(v); }
+        if (stereoOut) for (size_t i = 0; i < stL.size(); i++) { pcm.push_back(stL[i]); pcm.push_back(stR[i]); }
+        else for (float v : aud) { pcm.push_back(v); pcm.push_back(v); }
         if (!out) { out = std::make_unique<AudioOut>(); out->start((int)kGeneralAudioRate); out->setStartThreshold((int)kGeneralAudioRate / 10); }
         out->setVolume(volume.load()); out->setMuted(muted.load());
         if (out->bufferedFrames() > (int)kGeneralAudioRate / 2) out->flush();   // the radio's clock runs ahead of the sound card: catch up
@@ -711,6 +774,10 @@ struct GeneralReceiver::Impl {
         t.dataValid = noisePow > 0 && lvl > 0;
         t.snrDb = t.dataValid ? t.levelDb - t.noiseDb : 0;
         t.squelchOpen = open;
+        if (fmx && fmHave) {
+            t.wfmFm = true; t.wfmPilot = fmTel.pilotPct > 0; t.wfmStereo = fmTel.stereo && stereoLive(); t.wfmPilotPct = fmTel.pilotPct; t.wfmRdsSync = fmTel.rdsSync;
+            t.wfmPs = fmTel.psName; t.wfmRt = fmTel.radioText;
+        }
         if (useAmp()) {
             const AmProcStatus s = amp.status();
             t.amActive = true; t.amLocked = s.locked; t.amCarrierHz = (float)s.carrierHz; t.amBandwidthHz = s.bandwidthHz; t.amSnrDb = s.snrDb;
@@ -890,6 +957,8 @@ void GeneralReceiver::feed(const cf32* x, size_t n) {
     if (!m.built || n == 0) return;
     const double f = m.sigOff.load() + m.cfg.chanOff;
     if (f != m.mixHz) { m.mixHz = f; m.nco.set(f, m.curRate); }
+    m.fmSetup(f);
+    m.fmFeed(x, n);
     m.clean.resize(n);
     for (size_t i = 0; i < n; i++) {
         float re = x[i].real(), im = x[i].imag();
@@ -978,6 +1047,9 @@ void GeneralReceiver::setNoiseRemover(bool on, float strength) { p_->nrSpk.setSt
 float GeneralReceiver::noiseRemoverVad() const { return p_->nrSpk.enabled() ? p_->nrSpk.vad() : 0.f; }
 void GeneralReceiver::setAudioFilters(double hpHz, double lpHz, double notchHz) { p_->afHp = (float)hpHz; p_->afLp = (float)lpHz; p_->afNotch = (float)notchHz; }
 void GeneralReceiver::setMuted(bool m) { p_->muted = m; }
+void GeneralReceiver::setWfmMono(bool on) { p_->wfmMono = on; }
+void GeneralReceiver::setWfmStereoPath(bool on) { p_->wfmStereoOff = !on; }
+void GeneralReceiver::setStereoTap(std::function<void(const float*, const float*, size_t)> cb) { std::lock_guard<std::mutex> lk(p_->mu); p_->stTapSet = std::move(cb); p_->stTapReq = true; }
 void GeneralReceiver::setSilent(bool s) { p_->silent = s; }
 void GeneralReceiver::setAudioTap(std::function<void(const float*, size_t)> cb) { std::lock_guard<std::mutex> lk(p_->mu); p_->tapSet = std::move(cb); p_->tapReq = true; }
 void GeneralReceiver::setWideTap(std::function<void(const float*, size_t, double)> cb) { std::lock_guard<std::mutex> lk(p_->mu); p_->wtapSet = std::move(cb); p_->wtapReq = true; }
