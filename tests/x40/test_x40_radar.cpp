@@ -34,6 +34,12 @@ int main() {
         auto t = runRadar(p, fs);
         CHECK(factS(t, "PRI type") == fmt_stag(N), "stagger %d: '%s'", N, factS(t, "PRI type").c_str());
     }
+    // a 3-position stagger (0.9, 1.0, 1.1 ms) lists its three spacings in microseconds, each near one of them
+    { RadarPlan p; p.durationSec = 8; p.pw = 1e-6; p.priPattern = {0.9e-3, 1.0e-3, 1.1e-3}; auto t = runRadar(p, fs);
+      const std::string s = factS(t, "stagger spacings"); std::vector<double> vals; const char* q = s.c_str();
+      while (*q) { char* e = nullptr; const double v = strtod(q, &e); if (e == q) break; vals.push_back(v); q = e; while (*q && *q != ',') q++; if (*q == ',') q++; }
+      CHECK(vals.size() == 3, "stagger spacings '%s': %zu values", s.c_str(), vals.size());
+      for (double v : vals) { bool near = false; for (double want : {900.0, 1000.0, 1100.0}) if (std::fabs(v - want) < 0.03 * want) near = true; CHECK(near, "stagger spacing %.2f us not near 900/1000/1100", v); } }
     { RadarPlan p; p.durationSec = 6; p.jitter = 0.10; auto t = runRadar(p, fs); CHECK(factS(t, "PRI type") == "jittered PRI", "jitter: '%s'", factS(t, "PRI type").c_str()); }
     // a scanning antenna: pulses are above the noise for about 40 ms of every 2.4 s turn; 24 s
     { RadarPlan p; p.priPattern = {0.8e-3}; p.durationSec = 24; p.scanSec = 2.4; p.snrDb = 28; auto t = runRadar(p, fs);

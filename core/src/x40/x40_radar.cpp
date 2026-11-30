@@ -26,7 +26,7 @@ public:
     void reset() override {
         dec_.reset(); n_ = 0; mean_ = 0; var_ = 0; warm_ = 0; in_ = false; pul_.clear(); nextReport_ = kReportSec; have_ = false; cls_.clear(); cnt_ = 0; seen_ = 0;
         pri_ = pw_ = scan_ = beamDeg_ = 0; staggerN_ = 0; prfHz_ = 0; spread_ = 0; ifHz_ = 0; levelDb_ = -120; lastEmit_.clear(); cand_.clear(); history_.clear(); nPulses_ = 0; lastPulseT_ = -1e9;
-        spacings_.clear();
+        spacings_.clear(); stagUs_.clear();
     }
     void feed(const cf32* x, size_t n) override { dec_.process(x, n, [&](cf32 a) { step(a); }); }
     void fill(X40Telemetry& t) const override {
@@ -37,6 +37,11 @@ public:
         if (!cls_.empty()) {
             t.facts.push_back({"PRI", fmt("%.2f us mean, PRF %.2f Hz, spread %.2f %%", pri_ * 1e6, prfHz_, spread_ * 100)});
             t.facts.push_back({"PRI type", cls_});
+            if (!stagUs_.empty()) {
+                // the N spacings of the stagger, in the order of the sequence
+                std::string s; for (size_t k = 0; k < stagUs_.size(); k++) s += (k ? ", " : "") + fmt("%.2f", stagUs_[k] * 1e6);
+                t.facts.push_back({"stagger spacings", s + " us"});
+            }
             t.facts.push_back({"pulse width (half power)", fmt("%.3f us", pw_ * 1e6)});
             t.facts.push_back({"frequency inside the pulse", std::isnan(ifHz_) ? std::string("not measurable (pulses under 2.5 microseconds at this rate)") : fmt("%+.1f kHz from the tuned frequency", ifHz_ / 1000)});
             t.facts.push_back({"pulse level", fmt("%.1f dB (relative)", levelDb_)});
@@ -90,6 +95,13 @@ private:
         pul_.push_back({toa, w, (double)pk_, f}); nPulses_++; lastPulseT_ = t; out->energy();
         (void)t;
     }
+    // the N spacings of a stagger: the mean of every N-th spacing, in the order of the sequence
+    static std::vector<double> staggerMeans(const std::vector<double>& d, int N) {
+        std::vector<double> m(N, 0.0); std::vector<int> c(N, 0);
+        for (size_t i = 0; i < d.size(); i++) { m[i % N] += d[i]; c[i % N]++; }
+        for (int k = 0; k < N; k++) m[k] = c[k] ? m[k] / c[k] : 0.0;
+        return m;
+    }
     static double median(std::vector<double> v) { if (v.empty()) return 0; std::sort(v.begin(), v.end()); return v[v.size() / 2]; }
     void report(double t) {
         have_ = true;
@@ -128,6 +140,7 @@ private:
             }
             if (!cls.empty() && cls == "constant PRI") spread = 0;
             if (!cls.empty()) spacings_ = d;   // the histogram in fill() shows the spacings this report classified
+            stagUs_ = stag ? staggerMeans(d, stag) : std::vector<double>();
         }
         if (cls.empty()) {
             cnt_ = 0; cand_.clear();
@@ -200,7 +213,7 @@ private:
     }
     Decimator dec_; double rate_ = 1, pkT_ = 0, startT_ = 0, nextReport_ = kReportSec, lastPulseT_ = -1e9, lastPri_ = 0, candPri_ = 0; uint64_t n_ = 0, warm_ = 0, nPulses_ = 0;
     float mean_ = 0, var_ = 0, pk_ = 0, levelDb_ = -120; cf32 prevA_{0, 0}, acc_{0, 0}; bool in_ = false, have_ = false; int cnt_ = 0, seen_ = 0, staggerN_ = 0;
-    std::vector<float> seg_; std::vector<Pulse> pul_, history_; std::vector<double> spacings_; std::string cls_, cand_, lastEmit_; double pri_ = 0, pw_ = 0, scan_ = 0, beamDeg_ = 0, prfHz_ = 0, spread_ = 0, ifHz_ = 0;
+    std::vector<float> seg_; std::vector<Pulse> pul_, history_; std::vector<double> spacings_, stagUs_; std::string cls_, cand_, lastEmit_; double pri_ = 0, pw_ = 0, scan_ = 0, beamDeg_ = 0, prfHz_ = 0, spread_ = 0, ifHz_ = 0;
 };
 }
 
