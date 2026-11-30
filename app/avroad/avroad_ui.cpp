@@ -5,6 +5,8 @@
 #include "app.h"
 #include "dect2/avroad/avroad_rx.h"
 #include "dect2/avroad/avroad_tel.h"
+#include "dect2/avroad/avroad_vehicles.h"
+#include "../adsb/adsb_map.h"
 #include <cstdio>
 #include <string>
 
@@ -15,10 +17,38 @@ using dect2::AvRoadTelemetry;
 
 template <int V> bool live(const App& a) { return a.rx.standard == 401 + V; }
 
+// 802.11p only: the vehicle map of the newest BSM / CAM position per station, faded out 30 s after the last one (avroad_vehicles.h).
+dect2::avroad::VehicleTable gVehicles;
+adsbmap::View gVehicleView;
+
+void vehicleMap(const AvRoadTelemetry& t) {
+    for (auto it = t.rows.rbegin(); it != t.rows.rend(); ++it) {   // oldest first, so the newest sighting of a station wins
+        if (!it->hasPos || (it->kind != "BSM" && it->kind != "CAM")) continue;
+        gVehicles.update({it->id, it->kind, it->lat, it->lon, it->timeSec});
+    }
+    gVehicles.prune(t.timeSec);
+    const ImVec2 size(ImGui::GetContentRegionAvail().x, 240 * gUi), p0 = ImGui::GetCursorScreenPos();
+    adsbmap::draw(gVehicleView, size);
+    ImDrawList* dl = ImGui::GetWindowDrawList();
+    dl->PushClipRect(p0, ImVec2(p0.x + size.x, p0.y + size.y), true);
+    const ImU32 base = ImGui::ColorConvertFloat4ToU32(pal::heading());
+    const bool labels = adsbmap::labelsAt(gVehicleView.zoom, false);
+    const auto shown = gVehicles.visible(t.timeSec);
+    for (const auto& s : shown) {
+        const ImVec2 p = adsbmap::project(s.obs->lat, s.obs->lon);
+        const ImU32 col = (base & 0x00FFFFFF) | ((ImU32)(255.0 * s.alpha) << 24);
+        dl->AddCircleFilled(p, 4 * gUi, col);
+        if (labels) dl->AddText(ImVec2(p.x + 6 * gUi, p.y - 6 * gUi), col, s.obs->id.c_str());
+    }
+    dl->PopClipRect();
+    adsbmap::legend(size.x, tr("%d vehicles"), (int)shown.size());
+}
+
 template <int V> void tab(App& a) {
     if (!live<V>(a)) { ImGui::TextDisabled("%s", tr(a.engine.running() ? "starting" : "stopped")); return; }
     const AvRoadTelemetry& t = a.rx.avroad;
     ImGui::PushFont(a.mono, 0); ImGui::TextUnformatted(t.headline.c_str()); ImGui::PopFont();
+    if constexpr (V == 7) vehicleMap(t);
     if (t.rows.empty()) { ImGui::TextDisabled("%s", tr("nothing decoded yet")); return; }
     if (ImGui::BeginTable("##avr", 5, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_Resizable, ImVec2(0, ImGui::GetContentRegionAvail().y))) {
         ImGui::TableSetupColumn(tr("Time")); ImGui::TableSetupColumn(tr("Kind")); ImGui::TableSetupColumn(tr("ID")); ImGui::TableSetupColumn(tr("Decoded"), ImGuiTableColumnFlags_WidthStretch); ImGui::TableSetupColumn(tr("Position"));
