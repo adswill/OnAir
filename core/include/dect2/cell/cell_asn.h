@@ -133,6 +133,17 @@ struct LteWarnSeg {
 // SIB16: GPS-related UTC. timeUtc counts 10 ms units since 00:00:00 on Gregorian 1900-01-01 (36.331 timeInfoUTC-r11)
 struct LteSib16 { bool hasTime = false; uint64_t timeUtc = 0; int dst = -1, leapSeconds = -128, localOffsetQh = -64; };
 
+// SIB14 (36.331 SystemInformationBlockType14-r11, spec line 18144): the extended access barring (EAB) parameters, for all PLMNs
+// (eab-Common) or one entry per PLMN of SIB1 (eab-PerPLMN-List). category: 0 a, 1 b, 2 c. barring: the 10-bit bitmap for AC 0..9,
+// AC 0 is the leftmost (most significant) bit. perRsrp: eab-PerRSRP-r15, 0 thresh0 .. 3 thresh3, -1 absent.
+struct LteEabConfig { int category = 0; int barring = 0; };
+struct LteEabPlmn { bool present = false; LteEabConfig cfg; };   // eab-Config is OPTIONAL in each PLMN entry
+struct LteSib14 {
+    bool hasCommon = false; LteEabConfig common;
+    bool hasPerPlmn = false; std::vector<LteEabPlmn> perPlmn;
+    int perRsrp = -1;
+};
+
 struct LteBcch {
     bool isSib1 = false;
     LteSib1 sib1;
@@ -140,6 +151,7 @@ struct LteBcch {
     LteSib2 sib2; LteSib3 sib3; LteSib4 sib4; LteSib5 sib5; LteSib6 sib6;
     LteSib7 sib7; bool has7 = false;
     bool has13 = false; LteSib13 sib13;
+    bool has14 = false; LteSib14 sib14;
     std::vector<int> sibsSeen;        // SIB numbers in an SI message (also those not read)
     std::vector<LteWarnSeg> warn;     // SIB10 / 11 / 12 in this message
     bool has9 = false, has16 = false;
