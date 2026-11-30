@@ -8240,7 +8240,6 @@ Recent voice clips	最近语音片段
 Reception doctor	接收诊断
 Reception map (paths coloured by SNR red to green, shaded: night, orange line: terminator, yellow dot: sub-solar point)	接收地图（路径按 SNR 从红到绿着色，阴影：夜晚，橙线：晨昏线，黄点：日下点）
 Recognise a transmitter by its RF fingerprint, even when it sends only a carrier (a repeater keying up). Tune to the station, press Watch, then Capture.	通过 RF 指纹识别发射机，即使它只发载波（中继台开机）。调到该台，按「监视」，再按「捕获」。
-Recognise an individual transmitter by its RF fingerprint (carrier offset, key-up transient, pilot, spurs), also when it sends only a carrier. Logs every transmission.	通过 RF 指纹（载波偏移、按键瞬态、导频、杂散）识别单个发射机，即使它只发载波也可以。记录每次发射。
 Recognises a regular 100 / 120 Hz impulse train (lamp dimmers, chargers, power lines) and leaves it out of the count.	识别规律的 100 / 120 Hz 脉冲串（灯具调光器、充电器、电力线）并将其排除在计数之外。
 Record IQ saves the raw signal to a file for later playback.	「录制 IQ」把原始信号存为文件供以后回放。
 Record audio (WAV)	录制音频（WAV）
@@ -9961,7 +9960,6 @@ Whole span of the radio	电台的整个频段
 Whole span of the radio (default)	电台的整个频段（默认）
 Whole span: one button sweeps everything this radio can tune, with an automatic step and dwell.	整个频段：一个按钮扫遍此电台能调谐的所有内容，自动步进和驻留。
 Whole-span carrier detector	全频段载波检测器
-Why is nothing decoding? Checks overload, level, offset, bandwidth, interferers, drops and the mode from the live signal, with one-click fixes	为什么没有解码？检查过载、电平、偏移、带宽、干扰、丢包和来自实时信号的模式，并一键修复
 Why this gain?	为什么是这个增益？
 WiFi is receive only: this radio never transmits WiFi.	WiFi 仅接收：此电台从不发送 WiFi。
 Wide spans (over 150 MHz) get wider bins and a short dwell that suit the radio; narrow bands keep the values under Advanced.	宽频段（超过 150 MHz）使用更宽的频率分辨单元和更短的驻留时间，以适应电台性能；窄频段则沿用「高级」中的设置。
