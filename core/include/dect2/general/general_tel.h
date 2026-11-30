@@ -42,6 +42,10 @@ struct GeneralTelemetry {
     bool wfmFm = false, wfmPilot = false, wfmStereo = false, wfmRdsSync = false;
     float wfmPilotPct = 0;
     std::string wfmPs, wfmRt;              // plain words
+    // AMSS, the AM signalling system (ETSI TS 102 386): the service identifier and the label, once received
+    bool amssLock = false;
+    int amssServiceId = 0;
+    std::string amssLabel;
 };
 
 } // namespace dect2

@@ -331,6 +331,15 @@
     sub();
   };
   $("vol").oninput = () => { if (S.audio) S.audio.setGain(Number($("vol").value) / 100); };
+  // buffering badge: an underrun in the last two seconds means the audio ran dry and is refilling
+  let bufUntil = 0, lastUnder = 0;
+  setInterval(() => {
+    if (!S.audio || !S.listening) { $("buf").hidden = true; return; }
+    const u = S.audio.poll().underruns;
+    if (u > lastUnder) bufUntil = Date.now() + 2000;
+    lastUnder = u;
+    $("buf").hidden = Date.now() >= bufUntil;
+  }, 500);
   $("audiorec").onclick = () => {
     if (!S.audio || !S.listening) { toast("Press Listen first", true); return; }
     if (!S.recAudio) { S.audio.recordStart(); S.recAudio = true; $("audiorec").textContent = "Stop and save audio"; $("audiorec").className = "on"; return; }

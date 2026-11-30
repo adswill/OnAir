@@ -6,7 +6,7 @@
 (function (root) {
   "use strict";
   class AudioOut {
-    constructor() { this.ctx = null; this.node = null; this.gain = 1; this.rate = 16000; this.rec = null; this.fallback = null; }
+    constructor() { this.ctx = null; this.node = null; this.gain = 1; this.rate = 16000; this.rec = null; this.fallback = null; this.stats = { queued: 0, underruns: 0, drops: 0 }; }
     async start() {
       if (this.ctx) { if (this.ctx.state === "suspended") await this.ctx.resume(); return; }
       const AC = root.AudioContext || root.webkitAudioContext;
@@ -16,6 +16,7 @@
         this.node = new AudioWorkletNode(this.ctx, "onair-player", { outputChannelCount: [1] });
         this.node.connect(this.ctx.destination);
         this.node.port.postMessage({ gain: this.gain });
+        this.node.port.onmessage = (ev) => { this.stats = ev.data; };
       } catch (e) {
         // no worklet (old browser, or http without a secure context): a ScriptProcessor with the same ring
         const Ring = root.OnAirWorklet.Ring;
@@ -34,6 +35,12 @@
       if (this.fallback) this.fallback.push(samples, rate);
       else this.node.port.postMessage({ samples, rate }, [samples.buffer]);
       if (this.rec) this.rec.push(samples);
+    }
+    // the jitter buffer's counters (queued seconds, underruns, drops); the worklet answers a request asynchronously, so this returns the last reply
+    poll() {
+      if (this.fallback) this.stats = { queued: this.fallback.seconds, underruns: this.fallback.underruns, drops: this.fallback.drops };
+      else if (this.node && this.node.port) this.node.port.postMessage({ stats: true });
+      return this.stats;
     }
     setGain(g) { this.gain = g; if (this.fallback) this.fallback.gain = g; else if (this.node && this.node.port) this.node.port.postMessage({ gain: g }); }
     flush() { if (this.fallback) this.fallback.flush(); else if (this.node && this.node.port) this.node.port.postMessage({ flush: true }); }

@@ -270,6 +270,7 @@ target_sources(dect2core PRIVATE core/src/station/station.cpp core/src/station/h
 target_sources(dect2core PRIVATE core/src/sweep/station_health.cpp core/src/source/agc.cpp)   # station and antenna health report (docs/STATION_HEALTH.md)
 target_sources(dect2core PRIVATE core/src/source/autogain.cpp core/src/source/autogain_radio.cpp core/src/source/autogain_measure.cpp core/src/source/autogain_v2.cpp core/src/source/gain_meter.cpp core/src/source/gain_cal.cpp core/src/dsp/spur_notch.cpp core/src/dsp/notch_bank.cpp)   # automatic gain for every radio and mode (docs/AUTOGAIN.md)
 target_sources(dect2core PRIVATE core/src/source/margin.cpp core/src/source/optimise.cpp)   # signal margin meter and one-click Optimise search logic
+target_sources(dect2core PRIVATE core/src/amss/amss.cpp)   # AMSS, the AM signalling system (ETSI TS 102 386): service ID and label of AM
 target_sources(dect2core PRIVATE core/src/wirecap/wire.cpp core/src/wirecap/wire_format.cpp)   # Wireshark output (docs/WIRESHARK-3.8.md)
 target_sources(dect2core PRIVATE core/src/backup/backup.cpp)   # Tools > Backup and restore (docs/BACKUP.md)
 # The modes added after FM (DVB-S/S2, DTMB, analog TV, DMR, DRM, ADS-B): every core/src/<mode>/*.cpp belongs to its mode, so a mode can add files without editing this list
@@ -2267,6 +2268,9 @@ if(DECT2_BUILD_TESTS)
     target_link_libraries(test_p3i_mode PRIVATE dect2core)
     target_compile_definitions(test_p3i_mode PRIVATE DECT2_SOURCE_DIR="${ONAIR_ROOT}")
     add_test(NAME p3i_mode COMMAND test_p3i_mode)
+    add_executable(test_amss tests/amss/test_amss.cpp)   # AMSS: block code, service ID and label from a phase-modulated AM carrier
+    target_link_libraries(test_amss PRIVATE dect2core)
+    add_test(NAME amss COMMAND test_amss)
     add_executable(test_cats_mode tests/app/test_cats_mode.cpp)   # CATS: tuning, mode row, engine / panel wiring
     target_link_libraries(test_cats_mode PRIVATE dect2core)
     target_compile_definitions(test_cats_mode PRIVATE DECT2_SOURCE_DIR="${ONAIR_ROOT}")
