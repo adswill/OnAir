@@ -3686,9 +3686,6 @@ DC spike	DC smailė
 What to do about the radio's own spike in the middle of the spectrum	Ką daryti su paties radijo smailę spektro viduryje
 Antenna power	Antenos maitinimas
 GNSS antennas	GNSS antenos
-The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir, and please report it if it happens again. 	Šioje OnAir instaliacijoje trūksta SoapyRemote modulio, todėl nepavyksta pasiekti nuotolinio radijo. Įdiekite OnAir iš naujo ir praneškite, jei tai pasikartos. 
-The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir (or run brew install soapyremote), and please report it if it happens again. 	Šioje OnAir instaliacijoje trūksta SoapyRemote modulio, todėl nepavyksta pasiekti nuotolinio radijo. Įdiekite OnAir iš naujo (arba paleiskite brew install soapyremote) ir praneškite, jei tai pasikartos. 
-SoapySDR here has no SoapyRemote client module, so it cannot reach a remote radio. Install it (Debian/Ubuntu: sudo apt install soapysdr-module-remote; 	Čia SoapySDR nėra SoapyRemote kliento modulio, todėl nuotolinio radijo nepavyksta pasiekti. Įdiekite jį (Debian/Ubuntu: sudo apt install soapysdr-module-remote; 
 Look for ANAN / OpenHPSDR radios on this computer's networks again	Ieškoti ANAN / OpenHPSDR radijų šio kompiuterio tinkluose dar kartą
 searching for ANAN / OpenHPSDR radios…	ieškoma ANAN / OpenHPSDR radijų…
 No ANAN / OpenHPSDR radio answered: type its address.	ANAN / OpenHPSDR radijas neatsiliepė: įveskite jo adresą.
@@ -3700,28 +3697,20 @@ Is its SDR transceiver app running? The search only looks on this computer's net
 The search only looks on this computer's networks. Is the radio on?	Paieška ieško tik šio kompiuterio tinkluose. Ar radijas įjungtas?
 Device string	Įrenginio eilutė
 Device string help	Įrenginio eilutės pagalba
-The SoapySDR device arguments exactly as the driver wants them (key=value, comma separated), for radios that are not found by themselves: 	SoapySDR įrenginio argumentai tiksliai taip, kaip jų reikalauja tvarkyklė (raktas=reikšmė, atskirti kableliais), radijams, kurių nerandama pačiam: 
 About adding a PlutoSDR	Apie PlutoSDR pridėjimą
 About SDR++ server	Apie SDR++ serverį
-SDR++ running as a server (sdrpp --server). It takes one client at a time: close SDR++'s own client first. 	SDR++ veikia kaip serveris (sdrpp --server). Vienu metu priima vieną klientą: pirma uždarykite pačios SDR++ klientą. 
 About nRSP-ST	Apie nRSP-ST
-The nRSP-ST is reached through SDRconnect: run SDRconnect (or its headless build) on a computer with the WebSocket server on (port 5454) and its nRSP-ST selected, 	Prie nRSP-ST prisijungiama per SDRconnect: paleiskite SDRconnect (arba jo versiją be grafinės sąsajos) kompiuteryje su įjungtu WebSocket serveriu (prievadas 5454) ir pasirinktu jo nRSP-ST, 
 About TCI	Apie TCI
-TCI: the Transceiver Control Interface of ExpertSDR3 (and SunSDR or other programs with a TCI server), port 50001. Turn its TCI server on and type 	TCI: ExpertSDR3 (ir SunSDR ar kitų programų su TCI serveriu) valdymo sąsaja, prievadas 50001. Įjunkite jos TCI serverį ir įveskite 
 blank for the usual /ws/	tuščią, įprastam /ws/
 About OpenWebRX	Apie OpenWebRX
-An OpenWebRX web SDR on the internet or your network (port 8073). OnAir takes the server's demodulated 12 kHz audio for the channel you tune (USB, LSB, AM or narrow FM, set under Radio settings), 	OpenWebRX tinklo SDR internete ar jūsų tinkle (prievadas 8073). OnAir paima serverio demoduliuotą 12 kHz garsą jūsų pasirinktam kanalui (USB, LSB, AM arba siaura FM, nustatoma radijo nustatymuose), 
 About this stream	Apie šį srautą
 Skip bytes	Praleisti baitus
 About raw streams	Apie neapdorotus srautus
-A stream without a header is only I and Q, one after the other: say what they are and how fast they come. Nothing in it says the frequency, 	Srautas be antraštės yra tik I ir Q, vienas po kito: nurodykite, kas tai yra ir kokiu greičiu jie ateina. Jame nieko nepasakoma apie dažnį, 
 About KiwiSDR	Apie KiwiSDR
 KiwiSDR, Web-888 and UberSDR all speak the KiwiSDR protocol (UberSDR through its KiwiSDR-compatible endpoint), so they all connect here.	KiwiSDR, Web-888 ir UberSDR kalba KiwiSDR protokolu (UberSDR per jo KiwiSDR suderinamą galinį tašką), todėl visi jungiasi čia.
 About public receivers	Apie viešuosius imtuvus
-A KiwiSDR is a receiver on the internet that covers 0 to 30 MHz; OnAir takes its 12 kHz IQ stream. 	KiwiSDR – internete veikiantis imtuvas, apimantis 0–30 MHz; OnAir paima jo 12 kHz IQ srautą. 
 About remote drivers	Apie nuotolines tvarkykles
 Server setup	Serverio nustatymas
-On the radio's computer run SoapySDRServer --bind="0.0.0.0:55132" (port 55132, open it in the firewall). 	Radijo kompiuteryje paleiskite SoapySDRServer --bind="0.0.0.0:55132" (prievadas 55132, atverkite jį ugniasienėje). 
 Search: r8600, icom, 3079 …	Paieška: r8600, icom, 3079 …
 Click, then type part of the name (r8600, icom, ft-991) or the Hamlib number (3079) to filter the list.	Spustelėkite, tada įveskite dalį pavadinimo (r8600, icom, ft-991) arba Hamlib numerį (3079), kad filtruotumėte sąrašą.
 The Hamlib model number (rigctl -l), typed directly. IC-R8600 is 3079, IC-7300 is 3073, 2 is a rigctld on the network.	Hamlib modelio numeris (rigctl -l), įvedamas tiesiogiai. IC-R8600 yra 3079, IC-7300 yra 3073, 2 yra tinkle esantis rigctld.
@@ -4893,7 +4882,6 @@ Channel %s of %s: %.3f MHz, %g MHz wide.%s	Kanalas %s iš %s: %.3f MHz, %g MHz p
  Reallocated or analog-only today.	 Šiandien perskirstytas arba tik analoginis.
 Channels of %s. The frequency in the box is not on one of them. Change the region in the list.	%s kanalai. Dažnis langelyje nė viename iš jų nėra. Pakeiskite regioną sąraše.
 Next channel of the plan	Kitas plano kanalas
-TV channel. A channel number belongs to a standard and a country: channel 2 is 57 MHz in the US, 47-54 MHz is E2 in Europe. 	TV kanalas. Kanalo numeris priklauso standartui ir šaliai: 2 kanalas JAV yra 57 MHz, 47–54 MHz Europoje yra E2. 
 BGAN is the Inmarsat data service. This lists its forward carriers (the satellite to terminal side) and reads the system information each one broadcasts: which satellite, which spot beam, which network, how busy the return channels are. It does not decode voice or data, does not show who is connected, and has only been tested on signals made by the test generator, never on a real BGAN recording.	BGAN – Inmarsat duomenų paslauga. Čia išvardijami jos tiesioginiai nešliai (palydovas į terminalą) ir nuskaitoma sistemos informacija, kurią transliuoja kiekvienas: kuris palydovas, kuris taškinis spindulys, koks tinklas, kiek užimti grįžtamieji kanalai. Balso ar duomenų nedekoduoja, nerodo, kas prisijungęs, ir išbandyta tik su bandymų generatoriaus signalais, niekada tikru BGAN įrašu.
 Stop##bganscan	Sustabdyti##bganscan
 Scan 1525 - 1559 MHz##bgan	Skenuoti 1525–1559 MHz##bgan
@@ -4922,8 +4910,6 @@ GMR-2 class carriers	GMR-2 klasės nešliai
 FEC blocks good / bad	FEC blokai geri / blogi
 Group of carriers	Nešlių grupė
 BGAN	BGAN
-Receive only: item trackers are recognised from their public advertisements. OnAir never connects to one, sends to one or reads its owner's data. 	Tik priėmimas: daiktų sekliai atpažįstami pagal jų viešus skelbimus. OnAir niekada neprisijungia prie jo, nesiunčia jam ir neskaito jo savininko duomenų. 
-A tracker that stays near a fixed receiver, such as a neighbour's tag, is reported too, and the levels are the radio's own, not calibrated distances. 	Sekliai, kurie lieka arti fiksuoto imtuvo, pvz., kaimyno žymė, taip pat pranešami, o lygiai yra radijo paties, o ne kalibruoti atstumai. 
 no receiver	nėra imtuvo
 no source	nėra šaltinio
 Pick a source	Pasirinkite šaltinį
@@ -4975,7 +4961,6 @@ Lines from each radio source to the blocks that use it	Linijos nuo kiekvieno rad
 Let go to put them into tabs	Paleiskite, kad įdėtumėte į skirtukus
 Workspace	Darbo erdvė
 A blank canvas: add blocks (radio sources, spectrum, demodulators, audio, decoders, map, satellite tracker, rotator, transmitter ...) and arrange them as you like	Tuščia drobė: pridėkite blokus (radijo šaltinius, spektrą, demoduliatorius, garsą, dekoderius, žemėlapį, palydovų sekiklį, rotatorių, siųstuvą ...) ir išdėstykite, kaip norite
-A blank workspace. Add block (or a right click here) puts a block on the canvas: start with a Radio source, then a Spectrum and waterfall, a Decoder, a Demodulator and an Audio output that use it. 	Tuščia darbo erdvė. Pridėti bloką (arba dešiniuoju spustelėjimu čia) padeda bloką ant drobės: pradėkite nuo Radijo šaltinio, tada Spektras ir vandenkritis, Dekoderis, Demoduliatorius ir Garso išvestis, kurie jį naudoja. 
 CATS: 9600 bd 2-FSK, the frequency is set in the tuning bar	CATS: 9600 bd 2-FSK, dažnis nustatomas derinimo juostoje
 no packet yet	paketo dar nėra
 no position yet	padėties dar nėra
@@ -5073,9 +5058,6 @@ plays	groja
 nothing	nieko
 recorded	įrašyta
 radio centre	radijo centras
-CIS-36-50 and CIS-50-50 (BEE, T-600): 2-FSK, 36 / 50 Bd idle and 50 / 100 Bd traffic, found automatically. The start word, the session key 	CIS-36-50 ir CIS-50-50 (BEE, T-600): 2-FSK, 36 / 50 Bd tuščiąja eiga ir 50 / 100 Bd srautu, aptinkama automatiškai. Pradžios žodis, sesijos raktas 
-CIS-14 (AMOR): 2-FSK at 96 Bd. The 14-bit frame is found from its period and its fields are shown raw (state bits, two 5-bit words, 	CIS-14 (AMOR): 2-FSK 96 Bd. 14 bitų kadras randamas pagal jo periodą, o jo laukai rodomi neapdoroti (būsenos bitai, du 5 bitų žodžiai, 
-CIS-12 (MS5, AT-3004D, FIRE): 12 carriers 700 - 2900 Hz at 120 Bd with a 3300 Hz pilot. Physical layer only: the pilot, the PSK order 	CIS-12 (MS5, AT-3004D, FIRE): 12 nešlių 700–2900 Hz 120 Bd su 3300 Hz pilotu. Tik fizinis sluoksnis: pilotas, PSK eilė 
 CIS-36 (MFSK-36): identification only, from the tone count, the 40 Hz spacing and the 10 / 20 / 40 Bd tone rate.	CIS-36 (MFSK-36): tik identifikavimas pagal tonų skaičių, 40 Hz tarpą ir 10 / 20 / 40 Bd tonų greitį.
 CIS OFDM HDR modem (CIS-45, CIS-60, CIS-93): identification only, from the OFDM symbol, the carriers and the PSK order.	CIS OFDM HDR modemas (CIS-45, CIS-60, CIS-93): tik identifikavimas pagal OFDM simbolį, nešlius ir PSK eilę.
 CIS-128: identification only: about 128 OFDM carriers at about 21 Bd in 3 kHz (the 6 kHz form is not covered).	CIS-128: tik identifikavimas: apie 128 OFDM nešliai apie 21 Bd 3 kHz juostoje (6 kHz forma nenagrinėjama).
