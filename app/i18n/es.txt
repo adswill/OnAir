@@ -5365,3 +5365,153 @@ Search artist, title, station	Buscar artista, título, emisora
 %zu songs (kept in %s)	%zu canciones (guardadas en %s)
 Artist	Artista
 Nothing yet: stations that tag their songs (RadioText+ on FM, DL Plus on DAB) fill this list.	Aún nada: las emisoras que etiquetan sus canciones (RadioText+ en FM, DL Plus en DAB) llenan esta lista.
+No KrakenSDR / KerberosSDR found (dongles with serials 1000 to 1004), or the RTL-SDR library is missing.	No se encontró KrakenSDR / KerberosSDR (dongles con números de serie 1000 a 1004), o falta la biblioteca RTL-SDR.
+: press Calibrate before measuring.	: pulse Calibrar antes de medir.
+Dual AD9361: 	AD9361 doble: 
+Two channels: the direction finder needs the antenna array's geometry for them (a pair: use the interferometer) and a calibration.	Dos canales: el buscador de dirección necesita la geometría del conjunto de antenas para ellos (un par: use el interferómetro) y una calibración.
+Calibration failed: the channels are not coherent, or the noise source did not switch.	La calibración falló: los canales no son coherentes o la fuente de ruido no cambió.
+Steer a receive beam of the array. The chosen beam can feed the receiver as a virtual input (Beam 1 to Beam 4).	Orienta un haz de recepción del conjunto. El haz elegido puede alimentar el receptor como entrada virtual (Haz 1 a Haz 4).
+Delay and sum	Retardo y suma
+MVDR (Capon)	MVDR (Capon)
+Null steering (LCMV)	Orientación de nulos (LCMV)
+Beamformer	Formador de haces
+Follow the strongest MUSIC peak	Seguir el pico MUSIC más fuerte
+Azimuth	Acimut
+Elevation (3D arrays)	Elevación (conjuntos 3D)
+Null toward	Nulo hacia
+Waiting for samples.	Esperando muestras.
+Response toward the null: %.0f dB	Respuesta hacia el nulo: %.0f dB
+KrakenSDR / KerberosSDR (USB)	KrakenSDR / KerberosSDR (USB)
+Dual AD9361 (RX1 + RX2, Pluto clone)	AD9361 doble (RX1 + RX2, clon de Pluto)
+address##dfpl	dirección##dfpl
+gain dB##dfpl	ganancia dB##dfpl
+Msps##dfpl	Msps##dfpl
+Scan band	Escanear banda
+283.5 - 325 kHz, 0.5 kHz steps	283,5 - 325 kHz, pasos de 0,5 kHz
+About 6 s on each channel, so a whole frame fits. Every station heard is listed once with its strongest frequency; Stop keeps the list.	Unos 6 s en cada canal, para que quepa un cuadro completo. Cada emisora oída aparece una vez con su frecuencia más fuerte; Detener conserva la lista.
+listening on	escuchando en
+Bit rate	Velocidad de bits
+Drones above 120 m, within 5 km of an airport, or near a manned aircraft heard on ADS-B at the same time (needs ADS-B running as the second mode). Each drone and reason once per 10 minutes.	Drones por encima de 120 m, a menos de 5 km de un aeropuerto, o cerca de una aeronave tripulada oída por ADS-B al mismo tiempo (requiere ADS-B activo como segundo modo). Cada dron y motivo una vez cada 10 minutos.
+No pulse pairs yet. Tune to the reply frequency of a DME beacon near an airport or on an airway; a beacon usually needs a line of sight, and the channel table in the Known frequencies list helps.	Aún no hay pares de pulsos. Sintonice la frecuencia de respuesta de un radiofaro DME cerca de un aeropuerto o en una aerovía; un radiofaro suele necesitar línea de vista, y la tabla de canales de la lista de frecuencias conocidas ayuda.
+TACAN radial	Radial TACAN
+Voice codec loaded	Códec de voz cargado
+AMBE+2 plug-in. Encrypted calls are shown as ENC and not decoded.	Complemento AMBE+2. Las llamadas cifradas se muestran como ENC y no se decodifican.
+AMBE+2 through the mbelib you installed. Encrypted calls are not decoded.	AMBE+2 mediante la mbelib instalada. Las llamadas cifradas no se decodifican.
+Voice codec missing	Falta el códec de voz
+DMR uses AMBE+2. Install the plug-in from the help. Calls are still found and logged.	DMR usa AMBE+2. Instale el complemento desde la ayuda. Las llamadas se siguen encontrando y registrando.
+Trunked system	Sistema troncalizado
+Adjacent site	Sitio adyacente
+rest channel	canal de reposo
+group	grupo
+Hytera XPT	Hytera XPT
+Field positions	Posiciones de campo
+Inferred from the control blocks. The maker publishes no description.	Deducido de los bloques de control. El fabricante no publica descripción.
+free LCN	LCN libre
+Talkgroup activity	Actividad de grupos de conversación
+Show on map##wlmap	Mostrar en el mapa##wlmap
+Call list	Lista de llamadas
+last	última
+continues	continúa
+no data in this frame	sin datos en este cuadro
+data in this frame	datos en este cuadro
+finishes here	termina aquí
+reserved	reservado
+none in this mode	ninguno en este modo
+slow data	datos lentos
+Find DRM	Buscar DRM
+Looks a few seconds at each short wave band for channels shaped like DRM and lists them. A radio that captures at least 500 kHz is needed. The shape is a guess until it decodes.	Mira unos segundos en cada banda de onda corta buscando canales con forma de DRM y los lista. Se necesita una radio que capture al menos 500 kHz. La forma es una suposición hasta que decodifique.
+Stop finding##drm	Detener búsqueda##drm
+Stopped.	Detenido.
+Stopped: you tuned by hand.	Detenido: sintonizó a mano.
+Stopped: the receiver was stopped.	Detenido: se detuvo el receptor.
+No DRM-shaped channel found right now.	No se encontró ningún canal con forma de DRM por ahora.
+Done.	Listo.
+Looking at %.3f MHz (%d of %d).	Mirando %.3f MHz (%d de %d).
+Decode	Decodificar
+scheduled now: %s	programado ahora: %s
+Schedule updated.	Programación actualizada.
+Broadcast schedule (drm.org)	Programación de emisiones (drm.org)
+Update from drm.org	Actualizar desde drm.org
+Get the schedule from drm.org	Obtener la programación de drm.org
+Downloads the current DRM broadcast schedule from the DRM Association's web site (one page, about 300 KB). A copy is kept for offline use. Nothing else is sent.	Descarga la programación actual de emisiones DRM desde el sitio web de DRM Association (una página, unos 300 KB). Se guarda una copia para uso sin conexión. No se envía nada más.
+No schedule yet: get it from drm.org (needs the internet once).	Aún no hay programación: obténgala de drm.org (necesita internet una vez).
+Season %s (%s to %s), updated %s; this copy fetched %s. All times UTC.	Temporada %s (%s a %s), actualizada %s; esta copia descargada %s. Todas las horas en UTC.
+On air now	En emisión ahora
+Only the broadcasts scheduled for this minute (and the ones whose days are not known). Off: the whole schedule, the next start first.	Solo las emisiones programadas para este minuto (y las que no tienen días conocidos). Desactivado: toda la programación, empezando por la siguiente.
+All regions	Todas las regiones
+Nothing scheduled on air right now in this region. Untick On air now for the whole list.	Nada programado en emisión ahora en esta región. Desmarque En emisión ahora para ver la lista completa.
+No entries.	Sin entradas.
+Language / target	Idioma / destino
+Tune to %.0f kHz and decode. %s	Sintonizar a %.0f kHz y decodificar. %s
+on air now	en emisión ahora
+maybe now (days not fixed)	quizá ahora (días no fijos)
+times not listed	horarios no indicados
+Other frequencies this station announces: the same multiplex, or the same programme on AM, FM or DAB. Click to tune. Greyed: not on the air now by its own schedule.	Otras frecuencias que anuncia esta emisora: el mismo multiplex, o el mismo programa en AM, FM o DAB. Pulse para sintonizar. En gris: no está en emisión ahora según su propia programación.
+same multiplex	mismo multiplex
+alternative programme	programa alternativo
+Stations heard	Emisoras escuchadas
+Programme	Programa
+Frequencies, kHz	Frecuencias, kHz
+Channel filter	Filtro de canal
+Keeps only the DRM channel width and drops the AM stations beside it. 10 kHz: most DRM30 broadcasts. The box in the spectrum follows this choice (off: the occupancy found in the signal). The receiver still detects the occupancy itself. Changing it restarts the search.	Conserva solo el ancho de canal DRM y descarta las emisoras AM junto a él. 10 kHz: la mayoría de emisiones DRM30. El recuadro del espectro sigue esta elección (desactivado: la ocupación encontrada en la señal). El receptor sigue detectando la ocupación por sí mismo. Cambiarlo reinicia la búsqueda.
+DOCSIS	DOCSIS
+upstream	subida
+downstream	bajada
+ITU-T J.83 annex B: North American cable, 64-QAM or 256-QAM with its own error correction.	ITU-T J.83 anexo B: cable norteamericano, 64-QAM o 256-QAM con su propia corrección de errores.
+Looking for the announcement channel. It can take a few seconds once the carrier is locked.	Buscando el canal de anuncios. Puede tardar unos segundos una vez enganchada la portadora.
+Announcement channel from	Canal de anuncios desde
+Times the stream changed	Veces que cambió el flujo
+Network information	Información de red
+(unnamed network)	(red sin nombre)
+Service information	Información de servicio
+(not named yet)	(sin nombre aún)
+complete, checksum wrong	completo, suma de control incorrecta
+complete	completo
+Could not write	No se pudo escribir
+The file is no longer held by the receiver	El receptor ya no retiene el archivo
+no file yet	aún sin archivo
+Files	Archivos
+Announcement channel	Canal de anuncios
+no session yet	aún sin sesión
+Some sessions use ROUTE. OnAir lists them but does not receive them yet.	Algunas sesiones usan ROUTE. OnAir las lista pero aún no las recibe.
+DVB-NIP: internet data sent over a DVB-S2 satellite carrier. Set the carrier in the tuning bar.	DVB-NIP: datos de internet enviados sobre una portadora de satélite DVB-S2. Ajuste la portadora en la barra de sintonía.
+no services yet	aún sin servicios
+symbol rate	tasa de símbolos
+GSE frames	tramas GSE
+IP packets	paquetes IP
+UDP datagrams	datagramas UDP
+Announcement	Anuncio
+Auto measures the width of the carrier in the spectrum. Set it by hand for weak or narrow carriers.	Automático mide el ancho de la portadora en el espectro. Ajústelo a mano para portadoras débiles o estrechas.
+Feed hunter: try every narrow carrier	Buscador de enlaces: probar cada portadora estrecha
+Contribution feeds: carriers up to 12 Msym/s, tried one by one for 20 seconds. Carriers that appear after the first 30 seconds are marked new. A carrier that never locks may be another standard or not TV at all.	Enlaces de contribución: portadoras de hasta 12 Msym/s, probadas una por una durante 20 segundos. Las portadoras que aparecen después de los primeros 30 segundos se marcan como nuevas. Una portadora que nunca se engancha puede ser otro estándar o no ser TV.
+No narrow carrier found yet.	Aún no se encontró ninguna portadora estrecha.
+trying	probando
+Try the rest again	Probar de nuevo el resto
+ISS HamTV preset	Preajuste ISS HamTV
+ISS HamTV: 2395 MHz, DVB-S, 2.0 Msym/s, FEC 1/2. Needs an S-band antenna and pass tracking; check ARISS for whether it is on.	ISS HamTV: 2395 MHz, DVB-S, 2,0 Msym/s, FEC 1/2. Necesita antena de banda S y seguimiento de paso; compruebe en ARISS si está activo.
+TPS decoded	TPS decodificado
+OFDM found	OFDM encontrado
+Searching	Buscando
+Codewords ok/bad	Palabras de código ok/malas
+SNR from the continual pilots (dB)	SNR a partir de los pilotos continuos (dB)
+Start the receiver with DVB-SH selected.	Inicie el receptor con DVB-SH seleccionado.
+channel width	ancho de canal
+waveform	forma de onda
+TDM (SH-B)	TDM (SH-B)
+TDM	TDM
+code rate	tasa de código
+time interleaver	entrelazado temporal
+low latency	baja latencia
+signalled; the low latency bursts (annex B) are not separated	señalizado; las ráfagas de baja latencia (anexo B) no se separan
+OFDM	OFDM
+cell id	ID de celda
+TPS frames	tramas TPS
+codewords	palabras de código
+input rate	tasa de entrada
+too low for DVB-SH	demasiado baja para DVB-SH
+Automatic tries 5, 8, 7, 6 and 1.7 MHz until OFDM symbols are found.	Automático prueba 5, 8, 7, 6 y 1,7 MHz hasta encontrar símbolos OFDM.
+OFDM and TDM	OFDM y TDM
+OFDM (SH-A)	OFDM (SH-A)
+Automatic tries each channel width as OFDM and then as TDM (the satellite form, whose symbol rate is found from the table of the standard).	Automático prueba cada ancho de canal como OFDM y luego como TDM (la forma satelital, cuya tasa de símbolos se obtiene de la tabla del estándar).
+TDM scrambling code	Código de aleatorización TDM
+The physical layer scrambling sequence number n of the TDM waveform; 0 is the default of a single-beam system.	El número de secuencia de aleatorización de la capa física n de la forma de onda TDM; 0 es el valor por defecto de un sistema de un solo haz.

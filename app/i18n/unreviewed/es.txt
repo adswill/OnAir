@@ -1715,3 +1715,153 @@ Search artist, title, station
 %zu songs (kept in %s)
 Artist
 Nothing yet: stations that tag their songs (RadioText+ on FM, DL Plus on DAB) fill this list.
+No KrakenSDR / KerberosSDR found (dongles with serials 1000 to 1004), or the RTL-SDR library is missing.
+: press Calibrate before measuring.
+Dual AD9361: 
+Two channels: the direction finder needs the antenna array's geometry for them (a pair: use the interferometer) and a calibration.
+Calibration failed: the channels are not coherent, or the noise source did not switch.
+Steer a receive beam of the array. The chosen beam can feed the receiver as a virtual input (Beam 1 to Beam 4).
+Delay and sum
+MVDR (Capon)
+Null steering (LCMV)
+Beamformer
+Follow the strongest MUSIC peak
+Azimuth
+Elevation (3D arrays)
+Null toward
+Waiting for samples.
+Response toward the null: %.0f dB
+KrakenSDR / KerberosSDR (USB)
+Dual AD9361 (RX1 + RX2, Pluto clone)
+address##dfpl
+gain dB##dfpl
+Msps##dfpl
+Scan band
+283.5 - 325 kHz, 0.5 kHz steps
+About 6 s on each channel, so a whole frame fits. Every station heard is listed once with its strongest frequency; Stop keeps the list.
+listening on
+Bit rate
+Drones above 120 m, within 5 km of an airport, or near a manned aircraft heard on ADS-B at the same time (needs ADS-B running as the second mode). Each drone and reason once per 10 minutes.
+No pulse pairs yet. Tune to the reply frequency of a DME beacon near an airport or on an airway; a beacon usually needs a line of sight, and the channel table in the Known frequencies list helps.
+TACAN radial
+Voice codec loaded
+AMBE+2 plug-in. Encrypted calls are shown as ENC and not decoded.
+AMBE+2 through the mbelib you installed. Encrypted calls are not decoded.
+Voice codec missing
+DMR uses AMBE+2. Install the plug-in from the help. Calls are still found and logged.
+Trunked system
+Adjacent site
+rest channel
+group
+Hytera XPT
+Field positions
+Inferred from the control blocks. The maker publishes no description.
+free LCN
+Talkgroup activity
+Show on map##wlmap
+Call list
+last
+continues
+no data in this frame
+data in this frame
+finishes here
+reserved
+none in this mode
+slow data
+Find DRM
+Looks a few seconds at each short wave band for channels shaped like DRM and lists them. A radio that captures at least 500 kHz is needed. The shape is a guess until it decodes.
+Stop finding##drm
+Stopped.
+Stopped: you tuned by hand.
+Stopped: the receiver was stopped.
+No DRM-shaped channel found right now.
+Done.
+Looking at %.3f MHz (%d of %d).
+Decode
+scheduled now: %s
+Schedule updated.
+Broadcast schedule (drm.org)
+Update from drm.org
+Get the schedule from drm.org
+Downloads the current DRM broadcast schedule from the DRM Association's web site (one page, about 300 KB). A copy is kept for offline use. Nothing else is sent.
+No schedule yet: get it from drm.org (needs the internet once).
+Season %s (%s to %s), updated %s; this copy fetched %s. All times UTC.
+On air now
+Only the broadcasts scheduled for this minute (and the ones whose days are not known). Off: the whole schedule, the next start first.
+All regions
+Nothing scheduled on air right now in this region. Untick On air now for the whole list.
+No entries.
+Language / target
+Tune to %.0f kHz and decode. %s
+on air now
+maybe now (days not fixed)
+times not listed
+Other frequencies this station announces: the same multiplex, or the same programme on AM, FM or DAB. Click to tune. Greyed: not on the air now by its own schedule.
+same multiplex
+alternative programme
+Stations heard
+Programme
+Frequencies, kHz
+Channel filter
+Keeps only the DRM channel width and drops the AM stations beside it. 10 kHz: most DRM30 broadcasts. The box in the spectrum follows this choice (off: the occupancy found in the signal). The receiver still detects the occupancy itself. Changing it restarts the search.
+DOCSIS
+upstream
+downstream
+ITU-T J.83 annex B: North American cable, 64-QAM or 256-QAM with its own error correction.
+Looking for the announcement channel. It can take a few seconds once the carrier is locked.
+Announcement channel from
+Times the stream changed
+Network information
+(unnamed network)
+Service information
+(not named yet)
+complete, checksum wrong
+complete
+Could not write
+The file is no longer held by the receiver
+no file yet
+Files
+Announcement channel
+no session yet
+Some sessions use ROUTE. OnAir lists them but does not receive them yet.
+DVB-NIP: internet data sent over a DVB-S2 satellite carrier. Set the carrier in the tuning bar.
+no services yet
+symbol rate
+GSE frames
+IP packets
+UDP datagrams
+Announcement
+Auto measures the width of the carrier in the spectrum. Set it by hand for weak or narrow carriers.
+Feed hunter: try every narrow carrier
+Contribution feeds: carriers up to 12 Msym/s, tried one by one for 20 seconds. Carriers that appear after the first 30 seconds are marked new. A carrier that never locks may be another standard or not TV at all.
+No narrow carrier found yet.
+trying
+Try the rest again
+ISS HamTV preset
+ISS HamTV: 2395 MHz, DVB-S, 2.0 Msym/s, FEC 1/2. Needs an S-band antenna and pass tracking; check ARISS for whether it is on.
+TPS decoded
+OFDM found
+Searching
+Codewords ok/bad
+SNR from the continual pilots (dB)
+Start the receiver with DVB-SH selected.
+channel width
+waveform
+TDM (SH-B)
+TDM
+code rate
+time interleaver
+low latency
+signalled; the low latency bursts (annex B) are not separated
+OFDM
+cell id
+TPS frames
+codewords
+input rate
+too low for DVB-SH
+Automatic tries 5, 8, 7, 6 and 1.7 MHz until OFDM symbols are found.
+OFDM and TDM
+OFDM (SH-A)
+Automatic tries each channel width as OFDM and then as TDM (the satellite form, whose symbol rate is found from the table of the standard).
+TDM scrambling code
+The physical layer scrambling sequence number n of the TDM waveform; 0 is the default of a single-beam system.
