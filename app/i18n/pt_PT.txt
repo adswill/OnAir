@@ -7531,7 +7531,6 @@ The SondeHub database and map. Not APRS-IS: OnAir sends the frames over HTTPS in
 last upload:	último envio:
 Uploader callsign	Indicativo do emissor do envio
 Antenna (optional)	Antena (opcional)
-Look %.0f°, beamwidth %.0f°, noise gain %.1f dB	Olhar %.0f°, abertura do feixe %.0f°, ganho de ruído %.1f dB
 Send my station position (shown on the SondeHub map)	Enviar a posição da minha estação (mostrada no mapa do SondeHub)
 Chase car: send my moving GPS position every 30 s	Carro de acompanhamento: enviar minha posição GPS em movimento a cada 30 s
 Needs a live GPS position (Radiosonde map > My position > GPS). Without one the chase position is not sent.	Precisa de uma posição GPS ao vivo (mapa de radiossonda > Minha posição > GPS). Sem ela, a posição do acompanhamento não é enviada.
