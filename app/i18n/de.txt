@@ -7756,3 +7756,153 @@ Share ham contacts	Amateurfunk-Verbindungen teilen
 When this is on, positions decoded from the signals you receive are sent to map.on-air.dev so they can appear on the public map. Catalogue satellite orbits, your receiver location, drone operator locations, privacy-flagged FLARM aircraft, and the built-in test signal are not sent. Your name is not sent unless you choose to type one under Server > Your name on the map; if you do, it is public, shown on the icons you were the last to hear, and searchable. You can turn this off at any time from Server.	Wenn dies eingeschaltet ist, werden aus den empfangenen Signalen dekodierte Positionen an map.on-air.dev gesendet, damit sie auf der öffentlichen Karte erscheinen. Katalog-Satellitenbahnen, Ihr Empfängerstandort, Standorte von Drohnenbetreibern, als privat markierte FLARM-Flugzeuge und das eingebaute Testsignal werden nicht gesendet. Ihr Name wird nur gesendet, wenn Sie ihn unter Server > Ihr Name auf der Karte eintippen; in diesem Fall ist er öffentlich, wird auf den Symbolen angezeigt, die Sie zuletzt gehört haben, und ist durchsuchbar. Sie können dies jederzeit unter Server ausschalten.
 Send positions	Positionen senden
 No, do not ask again	Nein, nicht erneut fragen
+Connecting to server…	Verbindung zum Server wird hergestellt…
+Retrying connecting with server	Verbindung zum Server wird erneut versucht
+Map sharing paused while transmitting	Kartenfreigabe pausiert während des Sendens
+Send data to map server	Daten an den Kartenserver senden
+The map is at map.on-air.dev	Die Karte befindet sich unter map.on-air.dev
+Send decoded positions to the public map	Dekodierte Positionen an die öffentliche Karte senden
+connecting	verbindet
+retrying	versucht erneut
+Point antenna rotator	Antennenrotor ausrichten
+From me:	Von mir:
+My location not set - click to set it	Mein Standort ist nicht festgelegt – zum Festlegen klicken
+Settings > Location: the position shown on every map, with the distance to what you receive.	Einstellungen > Standort: die Position, die auf jeder Karte angezeigt wird, mit der Entfernung zu dem, was Sie empfangen.
+Pointer:	Zeiger:
+Remove the plotted aircraft, ground stations and lines from the map (the decoded lists are emptied too).	Die eingezeichneten Flugzeuge, Bodenstationen und Linien von der Karte entfernen (die dekodierten Listen werden ebenfalls geleert).
+Weather picture	Wetterbild
+The Meteor-M or GOES picture being received, placed on the map from the satellite's orbit	Das gerade empfangene Meteor-M- oder GOES-Bild, aus der Satellitenbahn auf der Karte platziert
+opacity %.2f	Deckkraft %.2f
+Export GeoTIFF + KML	GeoTIFF + KML exportieren
+Writes the picture as a GeoTIFF (EPSG:4326), a KML ground overlay and the PNG into <data folder>/weather-overlay	Schreibt das Bild als GeoTIFF (EPSG:4326), als KML-Bodenüberlagerung und als PNG in <Datenordner>/weather-overlay
+swath km	Schwadbreite km
+clock shift s	Uhrenversatz s
+mirror left/right	links/rechts spiegeln
+longitude E	Länge E
+disk width %	Scheibenbreite %
+No sea distress incident. A DSC distress alert, an AIS-SART, MOB or EPIRB-AIS opens one; AIS positions, NAVTEX and ships nearby join it by themselves.	Kein Seenotfall. Ein DSC-Notruf, ein AIS-SART, MOB oder EPIRB-AIS eröffnet einen; AIS-Positionen, NAVTEX und Schiffe in der Nähe kommen von selbst hinzu.
+Closed incident	Geschlossener Vorfall
+INCIDENT	VORFALL
+From you	Von Ihnen
+Set the receiver position (Settings) to see distance and bearing.	Stellen Sie die Empfängerposition (Einstellungen) ein, um Entfernung und Peilung zu sehen.
+No position yet: neither the call nor AIS gave one.	Noch keine Position: weder der Ruf noch AIS haben eine geliefert.
+DSC and AIS positions differ by	DSC- und AIS-Positionen unterscheiden sich um
+Nature	Art
+DSC calls	DSC-Rufe
+relays	Weiterleitungen
+acknowledged by	bestätigt von
+Device	Gerät
+Vessels nearby (they can help)	Schiffe in der Nähe (sie können helfen)
+Vessel	Schiff
+Closest approach	Nächste Annäherung
+Timeline	Zeitleiste
+about to start	beginnt gleich
+in %d min	in %d Min.
+in %d h %d min	in %d h %d Min.
+Each station sends for ten minutes every four hours. Set your position (View > Map) to see the nearest ones and when they send.	Jede Station sendet zehn Minuten lang alle vier Stunden. Stellen Sie Ihre Position ein (Ansicht > Karte), um die nächsten und ihre Sendezeiten zu sehen.
+No station on this frequency in the list.	Keine Station auf dieser Frequenz in der Liste.
+Next from your nearest stations: %s (%c), %s.	Als Nächstes von Ihren nächsten Stationen: %s (%c), %s.
+Stations and times come from a community list and may be out of date. Range is usually about 400 nautical miles.	Stationen und Zeiten stammen aus einer Community-Liste und können veraltet sein. Die Reichweite beträgt meist etwa 400 Seemeilen.
+No NAVTEX message yet.	Noch keine NAVTEX-Nachricht.
+Nearest stations###navnear	Nächste Stationen###navnear
+A ship list or coast station list as CSV / TXT / TSV (for example from yaddnet.org, saved by you): MMSI, name, call sign, country, and for coast stations latitude and longitude, or a position in degrees and minutes. Delimiter and columns are found automatically; the list is merged into the local table.	Eine Schiffs- oder Küstenstationsliste als CSV / TXT / TSV (zum Beispiel von yaddnet.org, von Ihnen gespeichert): MMSI, Name, Rufzeichen, Land und bei Küstenstationen Breite und Länge oder eine Position in Grad und Minuten. Trennzeichen und Spalten werden automatisch erkannt; die Liste wird in die lokale Tabelle übernommen.
+known stations	bekannte Stationen
+No column of 9-digit MMSI numbers was found in this file.	In dieser Datei wurde keine Spalte mit 9-stelligen MMSI-Nummern gefunden.
+tab	Tab
+semicolon	Semikolon
+bar	Strich
+spaces	Leerzeichen
+comma	Komma
+separator	Trennzeichen
+header row found	Kopfzeile gefunden
+no header row	keine Kopfzeile
+new	neu
+updated	aktualisiert
+with position	mit Position
+copy MMSI	MMSI kopieren
+Listen on %.1f kHz USB##dschf%d	Auf %.1f kHz USB hören##dschf%d
+Opens the General receiver in USB on this frequency. The call may name one frequency for each direction.	Öffnet den allgemeinen Empfänger in USB auf dieser Frequenz. Der Ruf nennt eventuell eine Frequenz für jede Richtung.
+save PNG	PNG speichern
+clear picture##faxclr	Bild löschen##faxclr
+start now##faxnow	Jetzt starten##faxnow
+Starts a picture at the current line, without phasing. Line it up with the phase control.	Startet ein Bild an der aktuellen Zeile, ohne Phasing. Mit der Phasenregelung ausrichten.
+stop##faxstop	Stopp##faxstop
+Ends the picture being drawn.	Beendet das gerade gezeichnete Bild.
+rotate	drehen
+Turn the picture 90 degrees clockwise (key ]). Applies to the picture on the screen and to the PNGs saved from now on; the setting is remembered.	Das Bild um 90 Grad im Uhrzeigersinn drehen (Taste ]). Gilt für das Bild auf dem Bildschirm und für die ab jetzt gespeicherten PNGs; die Einstellung wird gespeichert.
+Turn the picture 90 degrees counter-clockwise (key [).	Das Bild um 90 Grad gegen den Uhrzeigersinn drehen (Taste [).
+180##faxr2	180##faxr2
+Turn the picture upside down (key \). Many stations are received with the picture the wrong way up.	Das Bild auf den Kopf drehen (Taste \). Viele Stationen werden mit dem Bild verkehrt herum empfangen.
+phase	Phase
+Slides the whole picture sideways, wrapping round, like the phase control of other fax programs. Use it when the black bar of the left margin sits in the middle. Shown at once and applied to the PNGs you save.	Verschiebt das ganze Bild seitlich und umlaufend, wie die Phasenregelung anderer Fax-Programme. Verwenden Sie sie, wenn der schwarze Balken des linken Randes in der Mitte liegt. Wird sofort angezeigt und auf die gespeicherten PNGs angewandt.
+auto##faxpha	automatisch##faxpha
+Finds the darkest vertical bar and moves it to the left edge.	Findet den dunkelsten senkrechten Balken und schiebt ihn an den linken Rand.
+reset##faxphr	Zurücksetzen##faxphr
+Stopped following: you tuned by hand.	Verfolgung beendet: Sie haben von Hand eingestellt.
+Stopped following: the receiver was stopped.	Verfolgung beendet: der Empfänger wurde gestoppt.
+No broadcast listed for this choice.	Für diese Auswahl ist keine Sendung aufgeführt.
+Next: %s %s at %02d:%02d UTC, in %lld min.	Als Nächstes: %s %s um %02d:%02d UTC, in %lld Min.
+Receiving: %s %s.	Empfang: %s %s.
+Follow the schedule	Dem Zeitplan folgen
+Tunes two minutes before each broadcast of the region or station and receives it. Charts are kept by the autosave. A chart under way is never interrupted. Tuning by hand or Stop ends it.	Stellt zwei Minuten vor jeder Sendung der Region oder Station ein und empfängt sie. Karten werden durch die automatische Speicherung behalten. Eine laufende Karte wird nie unterbrochen. Manuelles Einstellen oder Stopp beendet sie.
+Any station	Jede Station
+heard only	nur gehört
+trails	Spuren
+names	Namen
+search MMSI, name, country	MMSI, Name, Land suchen
+positions kept	Positionen gespeichert
+ago	her
+not heard yet	noch nicht gehört
+distress	Notfall
+No bookmarks yet. Press the star by the frequency to keep this one.	Noch keine Lesezeichen. Drücken Sie den Stern neben der Frequenz, um diese zu behalten.
+Skip the ones I have	Die vorhandenen auslassen
+Replace mine with the file's	Meine durch die der Datei ersetzen
+Fill in what mine is missing	Fehlendes in meinen ergänzen
+Could not read 	Konnte nicht gelesen werden 
+Reads OnAir memories (JSON or CSV), SDR++ Frequency Manager, SDR# frequency lists, CHIRP CSV, plain frequency CSV files or 'frequency,name' lines. You see what is new and what you have already before anything is added.	Liest OnAir-Speicher (JSON oder CSV), den SDR++-Frequenzmanager, SDR#-Frequenzlisten, CHIRP-CSV, einfache Frequenz-CSV-Dateien oder Zeilen 'frequency,name'. Sie sehen, was neu ist und was Sie schon haben, bevor etwas hinzugefügt wird.
+Export as...	Exportieren als...
+Writes the memories of the lists that are switched on. CHIRP and SDR# files keep repeater offsets, tones and the demodulator; OnAir files keep everything.	Schreibt die Speicher der eingeschalteten Listen. CHIRP- und SDR#-Dateien behalten Relais-Versätze, Töne und den Demodulator; OnAir-Dateien behalten alles.
+lines had no frequency and are left out	Zeilen ohne Frequenz wurden weggelassen
+Same frequency and mode	Gleiche Frequenz und gleicher Modus
+Tick all	Alle anhaken
+Untick the ones I have	Die vorhandenen abhaken
+have it	habe ich
+My lists	Meine Listen
+A list is a group of memories. Switched-off lists are hidden from the panel and the quick-tune bar.	Eine Liste ist eine Gruppe von Speichern. Ausgeschaltete Listen werden im Bedienfeld und in der Schnellabstimmungsleiste ausgeblendet.
+That name is taken or empty.	Dieser Name ist vergeben oder leer.
+No lists yet: give memories a group, or add a built-in list below.	Noch keine Listen: Geben Sie Speichern eine Gruppe oder fügen Sie unten eine eingebaute Liste hinzu.
+Nothing in the data for that list and region.	Nichts in den Daten für diese Liste und Region.
+Bookmark stored.	Lesezeichen gespeichert.
+Bookmark removed.	Lesezeichen entfernt.
+Listen to this too	Auch dies hören
+Coverage from direct receptions (1 km cells)	Abdeckung aus direkten Empfängen (1-km-Zellen)
+no direct reception with a position yet	noch kein direkter Empfang mit Position
+cells	Zellen
+SNR median / best	SNR Median / bester
+Margin	Reserve
+Direct messages are readable only with your own node key (Voice keys window). Others show as encrypted for the recipient.	Direkte Nachrichten sind nur mit Ihrem eigenen Knotenschlüssel lesbar (Fenster Sprachschlüssel). Andere werden für den Empfänger als verschlüsselt angezeigt.
+no direct message heard yet	noch keine direkte Nachricht gehört
+Watch this node	Diesen Knoten beobachten
+Sample jumps undone to get the CRC right: the radio dropped samples inside this frame. 0 = none.	Sprünge bei den Abtastwerten rückgängig gemacht, um die CRC richtig zu bekommen: Das Funkgerät hat Abtastwerte innerhalb dieses Rahmens verloren. 0 = keine.
+Topology	Topologie
+Node watch (right-click a node in the node table to watch it)	Knotenbeobachtung (Rechtsklick auf einen Knoten in der Knotentabelle, um ihn zu beobachten)
+silent after (h, 0 off)##mw	still nach (h, 0 = aus)##mw
+battery below (%, 0 off)##mw	Akku unter (%, 0 = aus)##mw
+new node within (km, 0 off)##mw	neuer Knoten innerhalb (km, 0 = aus)##mw
+%zu nodes watched. The alerts are the automations Mesh node silent, Mesh node battery low and New mesh node near me (off until you switch them on).	%zu Knoten werden beobachtet. Die Meldungen sind die Automatisierungen Mesh-Knoten still, Mesh-Knoten Akku schwach und Neuer Mesh-Knoten in meiner Nähe (aus, bis Sie sie einschalten).
+LoRaWAN packet forwarder (receive only)	LoRaWAN-Paketweiterleitung (nur Empfang)
+Forward LoRaWAN uplinks to my network server##lwf	LoRaWAN-Uplinks an meinen Netzwerkserver weiterleiten##lwf
+Semtech UDP packet forwarder: the uplinks OnAir hears go to your own gateway entry on ChirpStack or The Things Network (register a gateway with the EUI below). Downlinks are never transmitted.	Semtech-UDP-Paketweiterleitung: Die Uplinks, die OnAir hört, gehen an Ihren eigenen Gateway-Eintrag bei ChirpStack oder The Things Network (registrieren Sie ein Gateway mit der EUI unten). Downlinks werden nie gesendet.
+gateway EUI, 16 hex digits	Gateway-EUI, 16 Hex-Ziffern
+%llu sent, %llu acknowledged, keep-alive %llu / %llu%s%s	%llu gesendet, %llu bestätigt, Keep-alive %llu / %llu%s%s
+queued	eingereiht
+sent, waiting for the ACK	gesendet, wartet auf die ACK
+delivered	zugestellt
+no ACK	keine ACK
+Join MeshCore again	MeshCore erneut beitreten
+Join MeshCore	MeshCore beitreten
+The name in your adverts and in front of your channel messages	Der Name in Ihren Ankündigungen und vor Ihren Kanalnachrichten
+key	Schlüssel
+Your public key (the first byte is your path hash):	Ihr öffentlicher Schlüssel (das erste Byte ist Ihr Pfad-Hash):
+Arm transmit	Senden scharf schalten
+Nothing goes on the air until this is on. It is off at every start of OnAir.	Nichts wird gesendet, bis dies eingeschaltet ist. Es ist bei jedem Start von OnAir ausgeschaltet.
