@@ -86,6 +86,9 @@ void warnLine(int prio, const char* text, bool error = false);
 void warnFlush();
 // what an empty plot, table or pane says: the message centred in the room that is left, dim, wrapped; with `action` a primary button under it (true when clicked)
 bool emptyState(const char* message, const char* action = nullptr);
+// a collapsible section for advanced settings: an arrow and the label (tr'd), closed by default; `open` is the caller's state, flipped by a click
+// on the arrow or the label. Returns the state after the click.
+bool advancedSection(const char* label, bool& open);
 
 // ---- meters
 void meter(float frac, float width, float warnAt = 0.8f, float errorAt = 0.95f);   // a level bar: ok colour, then warn, then error (an analogue dial when Settings > Appearance > Meters says so)
