@@ -5,6 +5,7 @@
 // scrambling code number, the code group, level and Ec/Io, the frame timing and the frequency offset. The P-CCPCH is decoded for the operator (MIB) and cell identity (SIB 3) (umts_bch.h).
 #pragma once
 #include "dect2/common/ring.h"
+#include "dect2/umts/umts_bch.h"
 #include <cstdint>
 #include <memory>
 #include <string>
@@ -26,7 +27,8 @@ struct UmtsCell {
     int slotPeak = 0;              // the slot timing of the sync peak (chips)
     int mcc = -1, mnc = -1, mncDigits = 0;   // from the master information block, -1 not in this block
     int64_t cellIdentity = -1;     // from SIB 3
-    int bchBlocks = 0;             // transport blocks decoded (CRC right) in this block of samples
+    std::vector<umts::CnDomain> cnDomains;   // from SIB 1, empty when not read
+    int bchBlocks = 0;            // transport blocks decoded (CRC right) in this block of samples
 };
 
 // Finds the cells in a block of samples at kChipRate * 2 (7.68 Msps). maxCfoHz: the carrier offset range to search.

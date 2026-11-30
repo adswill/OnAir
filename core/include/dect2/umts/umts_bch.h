@@ -24,11 +24,22 @@ bool bchDecode(const float* soft540, uint8_t* tb246);
 std::vector<uint8_t> bchMakeMib(int mcc, int mnc, int mncDigits, int valueTag = 1, int sfnPrime = 0);       // 246 bits, a "complete SIB" block of the MIB
 std::vector<uint8_t> bchMakeSib3(uint32_t cellIdentity, int sfnPrime = 0);
 
+// one core network domain from SIB 1 (cn-DomainSysInfoList)
+struct CnDomain {
+    bool ps = false;              // CN-DomainIdentity: false = cs-domain, true = ps-domain
+    bool ansi41 = false;          // cn-Type is ansi-41; its bits are skipped
+    std::vector<uint8_t> nas;     // NAS-SystemInformationGSM-MAP octets (gsm-MAP); LAC and RAC are inside them (TS 24.008), not decoded here
+    int drxCoeff = -1;            // CN-DRX-CycleLengthCoefficient, 6 .. 9
+};
+// one line per domain, e.g. "CS DRX 6, NAS 0a1b2c; PS DRX 9, ANSI-41"
+std::string cnDomainsText(const std::vector<CnDomain>& v);
+
 struct BchInfo {
-    bool haveMib = false, haveSib3 = false;
+    bool haveMib = false, haveSib3 = false, haveSib1 = false;
     int mcc = -1, mnc = -1, mncDigits = 0;
     uint32_t cellIdentity = 0;
     int sfnPrime = -1;
+    std::vector<CnDomain> cnDomains;   // from SIB 1
 };
 class BchParser {
 public:

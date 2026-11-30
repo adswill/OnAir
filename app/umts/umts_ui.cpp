@@ -28,11 +28,11 @@ void tab(App& a) {
         resexp::saveButton(x, "umts", note, "svumts");
         if (!note.empty()) { ImGui::SameLine(); ImGui::TextDisabled("%s", note.c_str()); }
     }
-    if (ImGui::BeginTable("##umtscells", 8, ImGuiTableFlags_Borders | ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY)) {
-        ImGui::TableSetupColumn(tr("Code")); ImGui::TableSetupColumn(tr("Group")); ImGui::TableSetupColumn("Ec/Io"); ImGui::TableSetupColumn(tr("Level")); ImGui::TableSetupColumn(tr("Carrier offset")); ImGui::TableSetupColumn(tr("Blocks")); ImGui::TableSetupColumn("MCC-MNC"); ImGui::TableSetupColumn(tr("Cell identity"));
+    if (ImGui::BeginTable("##umtscells", 9, ImGuiTableFlags_Borders | ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY)) {
+        ImGui::TableSetupColumn(tr("Code")); ImGui::TableSetupColumn(tr("Group")); ImGui::TableSetupColumn("Ec/Io"); ImGui::TableSetupColumn(tr("Level")); ImGui::TableSetupColumn(tr("Carrier offset")); ImGui::TableSetupColumn(tr("Blocks")); ImGui::TableSetupColumn("MCC-MNC"); ImGui::TableSetupColumn(tr("Cell identity")); ImGui::TableSetupColumn(tr("Core network"));
         ImGui::TableHeadersRow();
         for (auto& c : t.cells) {
-            ImGui::TableNextRow(); ImGui::TableNextColumn(); ImGui::Text("%d", c.psc); ImGui::TableNextColumn(); ImGui::Text("%d", c.group); ImGui::TableNextColumn(); ImGui::Text("%.1f dB", c.ecIoDb); ImGui::TableNextColumn(); ImGui::Text("%.1f dB", c.rscpDbfs); ImGui::TableNextColumn(); ImGui::Text("%+.0f Hz", c.cfoHz); ImGui::TableNextColumn(); ImGui::Text("%llu", (unsigned long long)c.blocks); ImGui::TableNextColumn(); if (c.mcc >= 0) ImGui::Text("%03d-%0*d", c.mcc, c.mncDigits, c.mnc); ImGui::TableNextColumn(); if (c.cellIdentity >= 0) ImGui::Text("%lld (RNC %lld, cell %lld)", (long long)c.cellIdentity, (long long)(c.cellIdentity >> 16), (long long)(c.cellIdentity & 0xFFFF));
+            ImGui::TableNextRow(); ImGui::TableNextColumn(); ImGui::Text("%d", c.psc); ImGui::TableNextColumn(); ImGui::Text("%d", c.group); ImGui::TableNextColumn(); ImGui::Text("%.1f dB", c.ecIoDb); ImGui::TableNextColumn(); ImGui::Text("%.1f dB", c.rscpDbfs); ImGui::TableNextColumn(); ImGui::Text("%+.0f Hz", c.cfoHz); ImGui::TableNextColumn(); ImGui::Text("%llu", (unsigned long long)c.blocks); ImGui::TableNextColumn(); if (c.mcc >= 0) ImGui::Text("%03d-%0*d", c.mcc, c.mncDigits, c.mnc); ImGui::TableNextColumn(); if (c.cellIdentity >= 0) ImGui::Text("%lld (RNC %lld, cell %lld)", (long long)c.cellIdentity, (long long)(c.cellIdentity >> 16), (long long)(c.cellIdentity & 0xFFFF)); ImGui::TableNextColumn(); if (!c.coreNetwork.empty()) ImGui::TextUnformatted(c.coreNetwork.c_str());
         }
         ImGui::EndTable();
     }
