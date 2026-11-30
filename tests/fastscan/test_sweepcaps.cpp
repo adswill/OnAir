@@ -5,6 +5,7 @@
 #include "dect2/fastscan/fwsweep.h"
 #include "dect2/fastscan/plan.h"
 #include "dect2/fastscan/radio_caps.h"
+#include "dect2/source/lime_recal.h"
 #include <cmath>
 #include <cstdio>
 #include <map>
@@ -144,7 +145,25 @@ static void testSweepBlocks() {
     CHECK(!firmwareSweepApplies(narrow, radioProfile("hackrf")) && !firmwareSweepApplies(w, radioProfile("rtlsdr")));
 }
 
+// LimeSDR retune: a normal retune recalibrates after a big move; a scanner's hops (scan mode) only across the LNA crossover (1.5 GHz on the USB board)
+static void testLimeNoCalPerHop() {
+    const double x = 1.5e9;
+    // normal: a move of more than a tenth of the calibration frequency, or across the crossover
+    CHECK(limeRecalNeeded(200e6, 100e6, x, false));
+    CHECK(!limeRecalNeeded(105e6, 100e6, x, false));
+    CHECK(limeRecalNeeded(1.6e9, 1.4e9, x, false));
+    // scan mode: the same big move inside one input does not recalibrate per hop
+    CHECK(!limeRecalNeeded(200e6, 100e6, x, true));
+    CHECK(!limeRecalNeeded(900e6, 100e6, x, true));
+    // scan mode: crossing the crossover (the band edge) still recalibrates, both ways
+    CHECK(limeRecalNeeded(1.6e9, 1.4e9, x, true));
+    CHECK(limeRecalNeeded(1.4e9, 1.6e9, x, true));
+    // no calibration made yet: nothing to redo
+    CHECK(!limeRecalNeeded(200e6, 0, x, false) && !limeRecalNeeded(1.6e9, 0, x, true));
+}
+
 int main() {
+    testLimeNoCalPerHop();
     testCaps();
     testPlanOverlap();
     testRevisit();
