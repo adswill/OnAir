@@ -3,6 +3,7 @@
 
 // The screens of the 4.0 signal modes (families 881 - 885, docs/X40-4.0.md): one table of what was decoded, one Receiver page. One click: the mode tunes and needs no settings.
 #include "app.h"
+#include "../panels/automation_internal.h"
 #include "dect2/common/diag.h"
 #include "ui/kit/mode_export_ui.h"
 #include "dect2/export/mode_exports.h"
@@ -224,8 +225,21 @@ template <int V> void decoder(App& a, bool&) {
     if constexpr (V == dect2::x40::FskModem) fskControls();
 }
 
+// UVB-76: a desktop alert when the buzz train stops or a voice message starts. The decoder writes these as rows; each row alerts once.
+static void uvbAlerts(App& a, const X40Telemetry& t) {
+    static double seen = -1;                                              // rows up to this time have been handled
+    if (seen < 0 || t.timeSec < seen) { seen = t.timeSec; return; }       // first look, or a new run: start from the rows already there
+    for (const X40Row& r : t.rows) {                                      // newest first
+        if (r.timeSec <= seen) break;
+        if (r.kind == "Buzz stopped") automationapp::alertNow(a, tr("UVB-76: buzz stopped"), tr(r.text.c_str()), false);
+        else if (r.kind == "Voice started") automationapp::alertNow(a, tr("UVB-76: voice message"), tr("a voice message started (not decoded)"), true);
+    }
+    seen = t.timeSec;
+}
+
 template <int V> void status(App& a) {
     const bool run = a.engine.running(), on = live<V>(a);
+    if constexpr (V == dect2::x40::Uvb76) { if (on) uvbAlerts(a, a.rx.x40); }
     lamp("Decode", !on ? 0 : a.rx.x40.state >= 2 ? 1 : 0);
     flowNext(10 * gUi);
     ImGui::TextUnformatted(!on ? tr(run ? "starting" : "stopped") : a.rx.x40.headline.c_str());
