@@ -7,6 +7,7 @@
 #include "dect2/dmr/dmr_dsp.h"
 #include "dect2/dmr/dmr_lrrp.h"
 #include "dect2/dmr/dmr_nmea.h"
+#include "dect2/dmr/dmr_raw.h"
 #include "dect2/dmr/dmr_repair.h"
 #include <algorithm>
 #include <cmath>
@@ -766,7 +767,11 @@ Link::Outcome Link::decodeData(Track& t, const Bits& burst, const float* z, int 
         const int cor = bptcAssisted(burst, z, Validator{1, mask}, info, fixedByAssist);
         countBptc(cor);
         uint8_t d[10];
-        if (cor >= 0 && crcBlockCheck(info, mask, d)) { tel_.crcOk++; o.valid = true; }
+        if (cor >= 0 && crcBlockCheck(info, mask, d)) {
+            tel_.crcOk++; o.valid = true;
+            // field layout not decoded here: the 80 information bits as hex
+            t.lastBurst = std::string(dt == kDtPiHeader ? "PI header" : dt == kDtMbcHeader ? "MBC header" : "USBD") + " raw " + dmr::rawHex(d, 10);
+        }
         else { tel_.crcBad++; t.lastBurst += " (CRC)"; }
         break;
     }
@@ -926,6 +931,7 @@ void Link::finishMessage(Track& t) {
         bool printable = !data.empty();
         for (uint8_t c : data) if (c < 0x20 || c > 0x7E) printable = false;
         if (printable) msg.text = std::string((const char*)data.data(), data.size());
+        else if (!data.empty()) msg.text += ", hex " + dmr::rawHex(data.data(), data.size(), 32);   // no text in it: show the bytes
         break;
     }
     }
