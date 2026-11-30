@@ -20,6 +20,7 @@
 #include <cstring>
 #include <mutex>
 #include <vector>
+#include "dect2/dsp/adaptive_chan.h"
 
 namespace dect2 {
 
@@ -28,6 +29,7 @@ using namespace dmr;
 namespace {
 
 constexpr double kChanPass = 5400.0, kChanStop = 9500.0;   // channel filter after the carrier offset correction
+constexpr double kChanHalfWidthHz = 5100.0;                 // half width of the DMR signal: kChanPass less the margin, so an offset of 0 gives kChanPass
 constexpr int kSpecN = 1024;
 // Coarse carrier search while nothing decodes: the power spectrum before the oscillator, 8 frames (0.17 s) summed, a window of +-2.5 kHz slid over
 // +-18 kHz. A radio that is 50 ppm off at 446 MHz is 22 kHz away; the sync tracking alone follows about 6 kHz. An error beyond kCoarseHz is mixed out
@@ -89,6 +91,17 @@ struct StreamFir {
         pos = 0;
     }
     void reset() { std::fill(buf.begin(), buf.end(), T()); pos = 0; }
+    // New taps mid-stream: the newest samples are kept, so the output moves to the new filter without a transient (design() would clear them)
+    void redesign(std::vector<float> taps) {
+        const size_t oldN = h.size(), m = taps.size();
+        std::vector<T> win(m, T());                  // the newest min(m, oldN) samples, oldest first
+        for (size_t k = 0; k < m && k < oldN; k++) win[m - 1 - k] = buf[pos + oldN - 1 - k];
+        std::reverse(taps.begin(), taps.end());
+        h = std::move(taps);
+        buf.assign(2 * m, T());
+        for (size_t i = 0; i < m; i++) buf[i] = buf[i + m] = win[i];
+        pos = 0;
+    }
     T push(T x) {
         const size_t n = h.size();
         buf[pos] = x;
@@ -127,6 +140,8 @@ struct DmrReceiver::Impl {
     // the data sync, so the bursts are found but nothing decodes. While a carrier is there and no FEC block has decoded for 1 s, the discriminator
     // is turned over.
     bool invert = false, carrierSeen = false;
+    bool chanAdapted = false;                // the channel filter is the adaptive one (locked, see adaptChan)
+    double chanOffsetHz = 0;                 // the offset it was designed for
     int quietReports = 0;
     uint64_t lastOk = 0;
     double coarseHz = 0, coarsePhase = 0;   // mixed out at the input rate (see kCoarseHz)
@@ -316,6 +331,7 @@ struct DmrReceiver::Impl {
         ncoPhase = 0; ncoHz = 0; coarseHz = 0; coarsePhase = 0;
         histPos = 0; histN = 0; replayPending = false; replayMixHz = 0;
         invert = carrierSeen = false; quietReports = 0; lastOk = 0;
+        if (chanAdapted) { chan.design(lowpassTaps(kChanPass, kChanStop, kWorkRate, 55, 31)); chanAdapted = false; chanOffsetHz = 0; }   // before lock: the fixed filter
         chan.reset(); mf.reset();
         prevB = cf32(1, 0);
         link.reset();
@@ -472,7 +488,17 @@ struct DmrReceiver::Impl {
         if ((int)specBuf.size() == kSpecN) { spectrumFrame(); specBuf.clear(); }
         if (replayPending) replay();       // includes this sample
         else chainSample(x);
-        if (++samplesSincePublish >= kPublishSamples) publish();
+        if (++samplesSincePublish >= kPublishSamples) { publish(); adaptChan(); }
+    }
+
+    // Adaptive channel filter (see adaptive_chan.h): once locked, the pass band follows the measured offset, checked every publish (0.25 s).
+    void adaptChan() {
+        if (!link.locked()) return;
+        const double off = coarseHz + ncoHz;
+        if (chanAdapted && !adaptiveChanNeedsRedesign(chanOffsetHz, off)) return;
+        const ChanBand b = adaptiveChanBand(kChanPass, kChanStop, kChanHalfWidthHz, off, true);
+        chan.redesign(lowpassTaps(b.pass, b.stop, kWorkRate, 55, 31));   // keeps the delay line: no transient inside a burst
+        chanAdapted = true; chanOffsetHz = off;
     }
 
     void spectrumFrame() {
