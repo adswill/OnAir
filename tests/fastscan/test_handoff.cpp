@@ -45,6 +45,7 @@ int main() {
         CHECK(h.state() == Handoff::Idle);
     }
     CHECK(Handoff::decoderKey("pocsag") == "pocsag" && Handoff::decoderKey("am") == "am" && Handoff::decoderKey("xx").empty());
+    CHECK(Handoff::decoderKey("lora") == "loraraw" && Handoff::decoderKey("meshtastic") == "meshtastic");
     if (fails == 0) printf("handoff: all passed\n");
     return fails ? 1 : 0;
 }

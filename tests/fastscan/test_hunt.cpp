@@ -15,6 +15,7 @@
 #include "dect2/dpmr/dpmr_proto.h"
 #include "dect2/hfdl/hfdl_proto.h"
 #include "dect2/vdl2/vdl2_proto.h"
+#include "dect2/mesh/mesh_lora.h"
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -647,6 +648,52 @@ int main() {
         std::vector<cf32> nz(x.size());
         for (auto& v : nz) v = cf32(nd(rng), nd(rng));
         CHECK(!proveTarget(*huntTarget("hfdl"), nz.data(), nz.size(), RA, 0).ok);
+    }
+
+    // ---- LoRa (SF9 at 125 kHz) and Meshtastic (SF11 at 250 kHz, sync 0x2B after 16 preamble up-chirps): HuntLoraProof, HuntMeshtasticProof.
+    // Frames are built with the same chirp model as the proof (wrapped up-chirps, symbol m starts at -BW/2 + m BW / 2^SF); noise must not prove ----
+    {
+        const double R = 2e6;
+        auto chirpSymbols = [&](int sf, double bw, const std::vector<int>& syms) {
+            std::vector<cf32> x;
+            const double M = std::ldexp(1.0, sf), T = M / bw;
+            const size_t L = (size_t)std::lround(M * R / bw);
+            double ph = 0;
+            for (int m : syms)
+                for (size_t k = 0; k < L; k++) {
+                    double f = -bw / 2 + m * bw / M + (bw / T) * ((double)k / R);
+                    f = std::fmod(f + bw / 2, bw); if (f < 0) f += bw;
+                    x.push_back(cf32((float)std::cos(ph), (float)std::sin(ph)));
+                    ph += 2 * M_PI * (f - bw / 2) / R;
+                }
+            return x;
+        };
+        std::mt19937 rng(97);
+        std::normal_distribution<float> nd(0.f, 1.f);
+        auto noiseLike = [&](const std::vector<cf32>& ref) {
+            std::vector<cf32> nz(ref.size());
+            for (auto& v : nz) v = cf32(nd(rng), nd(rng));
+            return nz;
+        };
+        // SF9 at 125 kHz: eight up-chirps, then data symbols
+        std::vector<int> loraSyms(8, 0);
+        for (int i = 0; i < 12; i++) loraSyms.push_back((int)(mix(5 * 131 + i) % 512));
+        const auto lx = chirpSymbols(9, 125e3, loraSyms);
+        const Proof lp = proveTarget(*huntTarget("lora"), lx.data(), lx.size(), R, 0);
+        printf("lora: %s\n", lp.what.c_str());
+        CHECK(lp.ok);
+        CHECK(!proveTarget(*huntTarget("lora"), noiseLike(lx).data(), lx.size(), R, 0).ok);
+
+        // Meshtastic: sixteen up-chirps, the two sync symbols of 0x2B (lora::syncSymbol), then data
+        std::vector<int> mesh(16, 0);
+        mesh.push_back(lora::syncSymbol(0x2B, 0, 11));
+        mesh.push_back(lora::syncSymbol(0x2B, 1, 11));
+        for (int i = 0; i < 8; i++) mesh.push_back((int)(mix(7 * 211 + i) % 2048));
+        const auto mx = chirpSymbols(11, 250e3, mesh);
+        const Proof mp = proveTarget(*huntTarget("meshtastic"), mx.data(), mx.size(), R, 0);
+        printf("meshtastic: %s\n", mp.what.c_str());
+        CHECK(mp.ok);
+        CHECK(!proveTarget(*huntTarget("meshtastic"), noiseLike(mx).data(), mx.size(), R, 0).ok);
     }
     return gFail ? 1 : 0;
 }

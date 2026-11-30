@@ -58,6 +58,8 @@ public:
     static std::string decoderKey(const std::string& huntId) {
         if (huntId == "pocsag" || huntId == "dmr" || huntId == "p25" || huntId == "nxdn") return huntId;
         if (huntId == "am") return "am";
+        if (huntId == "lora") return "loraraw";           // the LoRa (raw) monitor (sig_known.cpp)
+        if (huntId == "meshtastic") return "meshtastic";
         return "";
     }
 private:
