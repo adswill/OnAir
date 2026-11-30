@@ -6258,3 +6258,301 @@ FEC blocks good / bad	FEC-Blöcke gut / schlecht
 Group of carriers	Trägergruppe
 BGAN	BGAN
 no receiver	kein Empfänger
+threat to 	Gefahr für 
+last 30 s of 	letzte 30 s von 
+Doppler, last 10 minutes: green measured, orange predicted for 	Doppler, letzte 10 Minuten: grün gemessen, orange vorhergesagt für 
+Unsure: 	Unsicher: 
+no source	keine Quelle
+Pick a source	Eine Quelle wählen
+The radio source this block uses	Die Funkquelle, die dieser Block nutzt
+Block settings	Blockeinstellungen
+Take out of the tabs	Aus den Tabs herausnehmen
+Tab with ...	Tab mit ...
+Put this block into tabs with another one (or drag it by its title onto the other block's title)	Diesen Block mit einem anderen in Tabs zusammenlegen (oder per Titel auf den Titel des anderen Blocks ziehen)
+Remove block	Block entfernen
+No channel	Kein Kanal
+kHz offset	kHz Versatz
+From the source's tuned frequency; the channel must be inside its capture	Von der eingestellten Frequenz der Quelle; der Kanal muss innerhalb ihrer Aufnahme liegen
+kHz wide	kHz breit
+squelch dB	Rauschsperre dB
+volume	Lautstärke
+pan	Panorama
+Start the source: the channel shares its capture.	Quelle starten: der Kanal teilt sich deren Aufnahme.
+Hear this source	Diese Quelle hören
+Only one receiver plays its sound at a time	Nur ein Empfänger spielt gleichzeitig Ton ab
+Demodulator blocks mixed in	Eingemischte Demodulator-Blöcke
+local	lokal
+Local time	Ortszeit
+No receiver for this block: OnAir runs four at most. Remove another Radio source block, or close a receiver.	Kein Empfänger für diesen Block: OnAir betreibt höchstens vier. Einen anderen Funkquellen-Block entfernen oder einen Empfänger schließen.
+Resume	Fortsetzen
+Paused: the source's decoder stops (it runs the General receiver at the same frequency), the other blocks keep working	Pausiert: der Decoder der Quelle stoppt (er läuft im Allgemeinen Empfänger auf derselben Frequenz), die anderen Blöcke laufen weiter
+Paused.	Pausiert.
+Another decoder block uses this source: a receiver runs one mode. Add another Radio source block for a second mode at the same time.	Ein anderer Decoder-Block nutzt diese Quelle: ein Empfänger läuft in einem Modus. Für einen zweiten Modus gleichzeitig einen weiteren Funkquellen-Block hinzufügen.
+This block has no source (it was removed). Pick one above, or add a Radio source block.	Dieser Block hat keine Quelle (sie wurde entfernt). Oben eine wählen oder einen Funkquellen-Block hinzufügen.
+The source has no receiver yet.	Die Quelle hat noch keinen Empfänger.
+This tool window is on the canvas already	Dieses Werkzeugfenster ist bereits auf der Fläche
+Four receivers at most	Höchstens vier Empfänger
+New from a template	Neu aus einer Vorlage
+The saved workspaces (they keep their blocks, places, links and settings); New from a template	Die gespeicherten Arbeitsbereiche (sie behalten ihre Blöcke, Positionen, Verbindungen und Einstellungen); Neu aus einer Vorlage
+Save as...	Speichern unter...
+Save a copy	Kopie speichern
+Rename	Umbenennen
+Could not write 	Konnte nicht schreiben 
+Not a workspace file: 	Keine Arbeitsbereichsdatei: 
+Imported 	Importiert 
+Delete the workspace "%s"?	Arbeitsbereich "%s" löschen?
+Delete it	Löschen
+Snap	Einrasten
+grid	Raster
+Links	Verbindungen
+Lines from each radio source to the blocks that use it	Linien von jeder Funkquelle zu den Blöcken, die sie nutzen
+Let go to put them into tabs	Loslassen, um sie in Tabs zu legen
+Workspace	Arbeitsbereich
+A blank canvas: add blocks (radio sources, spectrum, demodulators, audio, decoders, map, satellite tracker, rotator, transmitter ...) and arrange them as you like	Eine leere Fläche: Blöcke hinzufügen (Funkquellen, Spektrum, Demodulatoren, Audio, Decoder, Karte, Satellitenverfolgung, Rotator, Sender ...) und nach Belieben anordnen
+CATS: 9600 bd 2-FSK, the frequency is set in the tuning bar	CATS: 9600 Bd 2-FSK, die Frequenz wird in der Abstimmleiste eingestellt
+no packet yet	noch kein Paket
+no position yet	noch keine Position
+needs two packets with a position	braucht zwei Pakete mit einer Position
+Upload to FELiNET (aprs.fi)	Zu FELiNET (aprs.fi) hochladen
+Sends the CATS packets you receive to felinet.cats.radio, which feeds aprs.fi. This uploads what you receive to a public service. Uses your callsign from Settings > Station.	Sendet die empfangenen CATS-Pakete an felinet.cats.radio, das aprs.fi speist. Dabei werden Empfangenes an einen öffentlichen Dienst hochgeladen. Verwendet dein Rufzeichen aus Einstellungen > Station.
+This build has no TLS, so the upload is not available.	Dieser Build hat kein TLS, daher ist der Upload nicht verfügbar.
+Set your callsign in Settings > Station first.	Stelle zuerst dein Rufzeichen unter Einstellungen > Station ein.
+FELiNET	FELiNET
+connected	verbunden
+not connected	nicht verbunden
+Base stations heard in this 1.25 MHz channel by their pilot, with the system identity and time from their Sync Channel.	Basisstationen, die in diesem 1,25-MHz-Kanal über ihren Pilotton gehört werden, mit Systemkennung und Zeit aus ihrem Sync-Kanal.
+Start the receiver with this mode selected.	Den Empfänger mit diesem Modus gewählt starten.
+Band class %d	Bandklasse %d
+Carrier offset	Trägerversatz
+Paging channel	Funkrufkanal
+System time	Systemzeit
+Extended paging channel: ch %d	Erweiterter Funkrufkanal: Kanal %d
+Local time %s (offset %+.1f h%s), %d leap seconds	Ortszeit %s (Versatz %+.1f h%s), %d Schaltsekunden
+base stations	Basisstationen
+scans	Scans
+LTE-M: SIB1-BR sent (schedulingInfoSIB1-BR %d: %d repetitions, %d bit transport block)%s	LTE-M: SIB1-BR gesendet (schedulingInfoSIB1-BR %d: %d Wiederholungen, %d Bit Transportblock)%s
+Max power %s, CSG %s, IMS emergency %s	Max. Leistung %s, CSG %s, IMS-Notruf %s
+TDD: uplink-downlink config %d, special subframe config %d	TDD: Uplink-Downlink-Konfig %d, Sondersubframe-Konfig %d
+barred	gesperrt
+UTRA FDD carriers: %d, T-Reselection %d s	UTRA-FDD-Träger: %d, T-Reselection %d s
+UTRA TDD carriers: %d	UTRA-TDD-Träger: %d
+GERAN reselection: %d s	GERAN-Umbuchung: %d s
+GERAN %s ARFCN %s (prio %s, Qrxlevmin %d dBm)	GERAN %s ARFCN %s (Prio %s, Qrxlevmin %d dBm)
+MBMS areas: %d	MBMS-Bereiche: %d
+Area %d: MCCH every %d frames at offset %d, changes every %d frames, MCS %d, non-MBSFN %d symbols	Bereich %d: MCCH alle %d Frames bei Versatz %d, ändert sich alle %d Frames, MCS %d, Non-MBSFN %d Symbole
+SIB14 EAB, all PLMNs: category %s, barred %s	SIB14 EAB, alle PLMNs: Kategorie %s, gesperrt %s
+SIB14 EAB %s: category %s, barred %s	SIB14 EAB %s: Kategorie %s, gesperrt %s
+SIB14 EAB %s: not set	SIB14 EAB %s: nicht gesetzt
+SIB14 EAB signal threshold index %d	SIB14 EAB Signalschwellen-Index %d
+Black-listed PCIs: %s	Gesperrte PCIs: %s
+No public warning received. Cells broadcast these only while an alert or a test is active.	Keine öffentliche Warnung empfangen. Zellen senden diese nur, solange ein Alarm oder ein Test aktiv ist.
+unlisted identifier	nicht gelistete Kennung
+Plan	Plan
+Auto: 	Auto: 
+Auto: follow the location setting	Auto: der Standorteinstellung folgen
+The channel plan of the service for your region. Automatic takes it from the country or position set in the setup; the channel numbers and frequencies differ between regions.	Der Kanalplan des Dienstes für deine Region. Automatisch übernimmt ihn aus dem Land oder der Position der Einrichtung; Kanalnummern und Frequenzen unterscheiden sich je nach Region.
+Tune the radio yourself	Den Empfänger selbst abstimmen
+Tunes the radio to the middle of the band (or the bottom 8 MHz of a wide one). The VHF bands use 25 kHz channels; the UHF bands use 100 kHz cells. Move the radio with the frequency box to look at another part of a wide band.	Stimmt den Empfänger auf die Mitte des Bandes ab (oder auf die unteren 8 MHz eines breiten Bandes). Die VHF-Bänder nutzen 25-kHz-Kanäle, die UHF-Bänder 100-kHz-Zellen. Mit dem Frequenzfeld den Empfänger zu einem anderen Teil eines breiten Bandes bewegen.
+Automatic: the strongest open channel	Automatisch: der stärkste offene Kanal
+Pick a channel. With a wide radio every channel of the span is followed at once and this chooses the one you hear.	Einen Kanal wählen. Bei einem breiten Empfänger werden alle Kanäle des Bereichs gleichzeitig verfolgt, und hier wird der gewählt, den du hörst.
+Automatic decides from the signal on each transmission: a constant envelope is FM, a carrier with a changing envelope is AM, no carrier is single sideband (USB or LSB from the side the energy is on). Pick one to force it.	Automatisch entscheidet anhand des Signals jeder Sendung: eine konstante Hüllkurve ist FM, ein Träger mit wechselnder Hüllkurve ist AM, kein Träger ist Einseitenband (USB oder LSB, je nach Seite der Energie). Einen wählen, um ihn zu erzwingen.
+0 opens at the weakest signal, higher wants a cleaner one. FM channels open on the drop of the noise, AM and single sideband channels on the carrier finder's threshold.	0 öffnet beim schwächsten Signal, höher verlangt ein saubereres. FM-Kanäle öffnen beim Absinken des Rauschens, AM- und Einseitenband-Kanäle an der Schwelle des Trägerfinders.
+De-emphasis##chvde	Deemphasis##chvde
+FM radios send pre-emphasised audio (6 dB per octave, 750 us); this takes it out. Off gives flat audio.	FM-Funkgeräte senden voranhobenes Audio (6 dB pro Oktave, 750 µs); das nimmt es wieder heraus. Aus ergibt flaches Audio.
+Scan##chvscan	Scan##chvscan
+Steps the radio through the chosen frequencies and stays on one while it is on the air.	Schaltet den Empfänger durch die gewählten Frequenzen und bleibt auf einer, solange sie auf Sendung ist.
+Plays the first of the chosen channels that opens, stays on it until it has been quiet for the hang time, then goes on.	Spielt den ersten der gewählten Kanäle ab, der öffnet, bleibt darauf, bis er für die Haltezeit ruhig war, und geht dann weiter.
+Channels...##chvsl	Kanäle...##chvsl
+All	Alle
+None	Keine
+Record##chvrec	Aufnehmen##chvrec
+One WAV file per transmission, for every channel of the span: time, channel and frequency in the name.	Eine WAV-Datei pro Sendung, für jeden Kanal des Bereichs: Zeit, Kanal und Frequenz im Namen.
+MDC-1200 is the 1200 bit/s data burst of Motorola radios that sends the unit ID when the key is pressed or released. Any FM carrier in the span is followed; the ID appears in the list below. FleetSync (Kenwood) has its own mode.	MDC-1200 ist der 1200-Bit/s-Datenburst von Motorola-Funkgeräten, der beim Drücken und Loslassen der Sprechtaste die Gerätekennung sendet. Jeder FM-Träger im Bereich wird verfolgt; die Kennung erscheint in der Liste unten. FleetSync (Kenwood) hat einen eigenen Modus.
+FleetSync is the 1200 bit/s data burst of Kenwood radios that sends the fleet and unit number at the start of a transmission (FleetSync and FleetSync II). Any FM carrier in the span is followed; each burst appears in the list below. Only the fleet and unit number are decoded: the message type, status text and position bits of the burst are shown as raw words because their layout is not published.	FleetSync ist der 1200-Bit/s-Datenburst von Kenwood-Funkgeräten, der zu Beginn einer Sendung Flotten- und Gerätenummer sendet (FleetSync und FleetSync II). Jeder FM-Träger im Bereich wird verfolgt; jeder Burst erscheint in der Liste unten. Nur Flotten- und Gerätenummer werden dekodiert: Nachrichtentyp, Statustext und Positionsbits werden als Rohwörter angezeigt, weil ihr Aufbau nicht veröffentlicht ist.
+Finds wireless microphone transmitters: wide FM carriers (about 40 to 200 kHz) in the UHF bands of your region, and narrow FM ones (25 kHz channels) in the VHF bands 169 - 171, 173.8 - 175.0 and 174 - 216 MHz. Pick a band to tune the radio to it. Click a candidate to listen. Many systems compress the audio (companding), which sounds harsh and breathing without the matching expander; digital systems show as wide carriers that are not FM.	Findet drahtlose Mikrofonsender: breite FM-Träger (etwa 40 bis 200 kHz) in den UHF-Bändern deiner Region und schmale FM-Träger (25-kHz-Kanäle) in den VHF-Bändern 169–171, 173,8–175,0 und 174–216 MHz. Ein Band wählen, um den Empfänger darauf abzustimmen. Einen Kandidaten anklicken, um ihn zu hören. Viele Systeme komprimieren das Audio (Companding), was ohne passenden Expander scharf und pumpend klingt; digitale Systeme erscheinen als breite Träger, die kein FM sind.
+Automatic: the strongest open channel plays. Click a channel in the list to listen to it.	Automatisch: der stärkste offene Kanal wird abgespielt. Einen Kanal in der Liste anklicken, um ihn zu hören.
+Listen on	Hören auf
+On the air at minutes	Auf Sendung bei Minuten
+past the hour (5 minute slots, UTC)	nach der vollen Stunde (5-Minuten-Slots, UTC)
+Only channels that are active or heard##chvoa	Nur Kanäle, die aktiv sind oder gehört werden##chvoa
+carriers followed	verfolgte Träger
+start the receiver: a wide radio follows every channel at once	Empfänger starten: ein breiter Empfänger verfolgt jeden Kanal gleichzeitig
+Tone	Ton
+Total	Gesamt
+off the plan	außerhalb des Plans
+not on the air now	jetzt nicht auf Sendung
+OPEN	OFFEN
+no call yet	noch kein Ruf
+no MDC-1200 burst heard yet	noch kein MDC-1200-Burst gehört
+Unit ID	Gerätekennung
+Argument	Argument
+Meaning	Bedeutung
+no FleetSync burst heard yet	noch kein FleetSync-Burst gehört
+Fleet	Flotte
+Raw words	Rohwörter
+start the receiver with a wide radio (10 Msps or more)	Empfänger mit einem breiten Empfänger starten (10 Msps oder mehr)
+no candidate yet: tune the radio to the middle of a microphone band and switch the microphone on	noch kein Kandidat: Empfänger auf die Mitte eines Mikrofonbands abstimmen und das Mikrofon einschalten
+analog FM	analoges FM
+not FM (digital?)	kein FM (digital?)
+MDC-1200 IDs	MDC-1200-Kennungen
+FleetSync IDs	FleetSync-Kennungen
+plan	Plan
+plays	spielt
+nothing	nichts
+recorded	aufgenommen
+radio centre	Funkmitte
+CIS-36 (MFSK-36): identification only, from the tone count, the 40 Hz spacing and the 10 / 20 / 40 Bd tone rate.	CIS-36 (MFSK-36): nur Erkennung, anhand der Tonanzahl, des 40-Hz-Abstands und der Tonrate 10 / 20 / 40 Bd.
+CIS OFDM HDR modem (CIS-45, CIS-60, CIS-93): identification only, from the OFDM symbol, the carriers and the PSK order.	CIS-OFDM-HDR-Modem (CIS-45, CIS-60, CIS-93): nur Erkennung, anhand des OFDM-Symbols, der Träger und der PSK-Ordnung.
+CIS-128: identification only: about 128 OFDM carriers at about 21 Bd in 3 kHz (the 6 kHz form is not covered).	CIS-128: nur Erkennung: etwa 128 OFDM-Träger mit etwa 21 Bd in 3 kHz (die 6-kHz-Form ist nicht abgedeckt).
+CIS-3000: identification only: a single 8-PSK carrier at 3000 Bd.	CIS-3000: nur Erkennung: ein einzelner 8-PSK-Träger mit 3000 Bd.
+read	lesen
+failed a check	Prüfung fehlgeschlagen
+Speed (Bd, 0 = automatic)	Geschwindigkeit (Bd, 0 = automatisch)
+Shift (Hz, 0 = automatic)	Shift (Hz, 0 = automatisch)
+The Dropbox link with the ready-built codec files is posted in the Discord: download the files for your system, put them in the codecs folder and press Look again.	Der Dropbox-Link mit den fertigen Codec-Dateien steht auf Discord: Lade die Dateien für dein System herunter, lege sie in den Ordner codecs und drücke Erneut prüfen.
+Look again##wizcodecs	Erneut prüfen##wizcodecs
+Copy build command##wizcodecs	Build-Befehl kopieren##wizcodecs
+Libraries OnAir can use when you add them. Put the file in the codecs folder; it survives updates. Get each one only from its official page below: a DLL from an unofficial site can be malware.	Bibliotheken, die OnAir nutzen kann, wenn du sie hinzufügst. Lege die Datei in den Ordner codecs; sie bleibt bei Updates erhalten. Hol dir jede nur von ihrer offiziellen Seite unten: eine DLL von einer inoffiziellen Seite kann Malware sein.
+File names	Dateinamen
+Put it in	Ablegen in
+Official source	Offizielle Quelle
+Found	Gefunden
+Hover a line for the file names, the folder and the official source.	Eine Zeile überfahren für Dateinamen, Ordner und offizielle Quelle.
+Look again##optlibs	Erneut prüfen##optlibs
+Full list and where to get them	Vollständige Liste und Bezugsquellen
+Browse…##cp16font	Durchsuchen…##cp16font
+Use this font##cp16	Diese Schrift verwenden##cp16
+Identification and measurements only: the Crossfire radio protocol is not published, so no packet is decoded and nothing is shown of what the link carries. A link is named only when its hop pattern matches the 150 Hz mode. Use a capture of at least 6 Msps so enough hop channels are heard.	Nur Erkennung und Messungen: das Crossfire-Funkprotokoll ist nicht veröffentlicht, daher wird kein Paket dekodiert und nichts von dem angezeigt, was die Verbindung trägt. Eine Verbindung wird nur benannt, wenn ihr Sprungmuster zum 150-Hz-Modus passt. Nutze eine Aufnahme von mindestens 6 Msps, damit genug Sprungkanäle gehört werden.
+Packet rate	Paketrate
+Hop channels heard	gehörte Sprungkanäle
+no Crossfire link heard yet	noch keine Crossfire-Verbindung gehört
+What was measured	Was gemessen wurde
+Signal level of the newest report (dB)	Signalpegel des neuesten Berichts (dB)
+links	Verbindungen
+bursts	Bursts
+Follow satellites from the table (passes and Doppler)##csm_pass	Satelliten aus der Tabelle verfolgen (Überflüge und Doppler)##csm_pass
+Look for carriers the table does not explain##csm_blind	Nach Trägern suchen, die die Tabelle nicht erklärt##csm_blind
+Minimum SNR (dB)##csm_snr	Mindest-SNR (dB)##csm_snr
+Carriers followed at once##csm_nch	Gleichzeitig verfolgte Träger##csm_nch
+Lowest elevation (deg)##csm_el	Niedrigster Elevationswinkel (Grad)##csm_el
+Search window around the predicted carrier (Hz)##csm_sw	Suchfenster um den vorhergesagten Träger (Hz)##csm_sw
+Modulation of unknown carriers##csm_mod	Modulation unbekannter Träger##csm_mod
+Baud rate (0: automatic, any value)##csm_baud	Baudrate (0: automatisch, beliebiger Wert)##csm_baud
+Channel width (Hz, 0: automatic, any value)##csm_cw	Kanalbreite (Hz, 0: automatisch, beliebiger Wert)##csm_cw
+Scan resolution (Hz, 0: automatic)##csm_sb	Scan-Auflösung (Hz, 0: automatisch)##csm_sb
+Name##csm_nn	Name##csm_nn
+NORAD number##csm_nd	NORAD-Nummer##csm_nd
+Frequency (MHz)##csm_nf	Frequenz (MHz)##csm_nf
+Modulation##csm_nm	Modulation##csm_nm
+Baud rate##csm_nb	Baudrate##csm_nb
+Refresh orbits##csm_tle	Bahnen aktualisieren##csm_tle
+Export##csm_exp	Exportieren##csm_exp
+Clear##csm_clr	Leeren##csm_clr
+Forward to SatNOGS DB##csm_sids	An SatNOGS DB weiterleiten##csm_sids
+Each new frame of a known satellite (NORAD number) is sent at once to db.satnogs.org under your callsign and the receiver position, as gr-satellites does. The satellite teams use these frames.	Jeder neue Frame eines bekannten Satelliten (NORAD-Nummer) wird sofort unter deinem Rufzeichen und der Empfängerposition an db.satnogs.org gesendet, wie bei gr-satellites. Die Satellitenteams nutzen diese Frames.
+your callsign	dein Rufzeichen
+Needs your callsign and the receiver position (Tuner, Locate).	Braucht dein Rufzeichen und die Empfängerposition (Tuner, Orten).
+Call and country	Rufzeichen und Land
+Keying trend	Tastverlauf
+Speed, dit:dah ratio and character spacing of the focused signal, a point a second. Ideal keying: dashes 3 dots long (1:3) and gaps between characters 3 dots.	Geschwindigkeit, Punkt-Strich-Verhältnis und Zeichenabstand des fokussierten Signals, ein Punkt pro Sekunde. Ideal: Striche 3 Punkte lang (1:3) und Abstände zwischen Zeichen 3 Punkte.
+waiting for a locked signal	wartet auf ein eingerastetes Signal
+dash : dot	Strich : Punkt
+gap, dots	Pause, Punkte
+Rows are 25 kHz channels, columns the hours of the day. Brighter means busier.	Zeilen sind 25-kHz-Kanäle, Spalten die Stunden des Tages. Heller heißt belegter.
+channels with data, first 40 shown	Kanäle mit Daten, die ersten 40 werden angezeigt
+Transmitter delays	Senderlaufzeiten
+A path arrives beyond the guard interval: it interferes. A directional antenna away from it helps.	Ein Pfad kommt außerhalb des Schutzintervalls an: er stört. Eine gerichtete Antenne, die davon weg zeigt, hilft.
+Strongest path comes from bearing	Stärkster Pfad kommt aus Richtung
+no picture received yet (not every station sends one)	noch kein Bild empfangen (nicht jeder Sender sendet eines)
+WAV (decoded)	WAV (dekodiert)
+As broadcast (m4a / mp2)	Wie gesendet (m4a / mp2)
+signal lost: looking on other frequencies	Signal verloren: suche auf anderen Frequenzen
+Played (DL Plus songs)##dabpl	Gespielt (DL-Plus-Titel)##dabpl
+Every ensemble in the capture	Jedes Ensemble in der Aufnahme
+With a capture of several MHz: reads every Band III ensemble in it at once, no scanning. Click a channel to listen.	Bei einer Aufnahme von mehreren MHz: liest jedes Band-III-Ensemble darin gleichzeitig, ohne Suchlauf. Einen Kanal anklicken, um ihn zu hören.
+No ensemble in the capture yet (needs at least 3 MHz of Band III).	Noch kein Ensemble in der Aufnahme (braucht mindestens 3 MHz Band III).
+TII	TII
+All services	Alle Dienste
+also	auch
+Search artist, title, station	Interpret, Titel, Sender suchen
+Artist	Interpret
+Nothing yet: stations that tag their songs (RadioText+ on FM, DL Plus on DAB) fill this list.	Noch nichts: Sender, die ihre Titel kennzeichnen (RadioText+ bei UKW, DL Plus bei DAB), füllen diese Liste.
+No KrakenSDR / KerberosSDR found (dongles with serials 1000 to 1004), or the RTL-SDR library is missing.	Kein KrakenSDR / KerberosSDR gefunden (Dongles mit den Seriennummern 1000 bis 1004), oder die RTL-SDR-Bibliothek fehlt.
+Dual AD9361: 	Dual AD9361: 
+Two channels: the direction finder needs the antenna array's geometry for them (a pair: use the interferometer) and a calibration.	Zwei Kanäle: die Peilung braucht dafür die Geometrie des Antennen-Arrays (ein Paar: das Interferometer nutzen) und eine Kalibrierung.
+Calibration failed: the channels are not coherent, or the noise source did not switch.	Kalibrierung fehlgeschlagen: die Kanäle sind nicht kohärent, oder die Rauschquelle hat nicht umgeschaltet.
+Steer a receive beam of the array. The chosen beam can feed the receiver as a virtual input (Beam 1 to Beam 4).	Einen Empfangsstrahl des Arrays ausrichten. Der gewählte Strahl kann dem Empfänger als virtueller Eingang zugeführt werden (Strahl 1 bis Strahl 4).
+Delay and sum	Verzögerung und Summe
+MVDR (Capon)	MVDR (Capon)
+Null steering (LCMV)	Nullsteuerung (LCMV)
+Beamformer	Beamformer
+Follow the strongest MUSIC peak	Dem stärksten MUSIC-Peak folgen
+Azimuth	Azimut
+Elevation (3D arrays)	Elevation (3D-Arrays)
+Null toward	Null in Richtung
+Waiting for samples.	Warte auf Samples.
+Response toward the null: %.0f dB	Antwort in Richtung der Null: %.0f dB
+KrakenSDR / KerberosSDR (USB)	KrakenSDR / KerberosSDR (USB)
+Dual AD9361 (RX1 + RX2, Pluto clone)	Dual AD9361 (RX1 + RX2, Pluto-Klon)
+address##dfpl	Adresse##dfpl
+gain dB##dfpl	Verstärkung dB##dfpl
+Msps##dfpl	Msps##dfpl
+Scan band	Band absuchen
+283.5 - 325 kHz, 0.5 kHz steps	283,5–325 kHz, Schritte 0,5 kHz
+listening on	hört auf
+Bit rate	Bitrate
+Drones above 120 m, within 5 km of an airport, or near a manned aircraft heard on ADS-B at the same time (needs ADS-B running as the second mode). Each drone and reason once per 10 minutes.	Drohnen über 120 m, innerhalb von 5 km eines Flughafens oder in der Nähe eines bemannten Luftfahrzeugs, das gleichzeitig per ADS-B gehört wird (ADS-B muss als zweiter Modus laufen). Jede Drohne und jeder Grund einmal pro 10 Minuten.
+No pulse pairs yet. Tune to the reply frequency of a DME beacon near an airport or on an airway; a beacon usually needs a line of sight, and the channel table in the Known frequencies list helps.	Noch keine Impulspaare. Auf die Antwortfrequenz eines DME-Funkfeuers in der Nähe eines Flughafens oder auf einer Luftstraße abstimmen; ein Funkfeuer braucht meist Sichtverbindung, und die Kanaltabelle in der Liste Bekannte Frequenzen hilft.
+TACAN radial	TACAN-Radial
+Voice codec loaded	Sprachcodec geladen
+AMBE+2 plug-in. Encrypted calls are shown as ENC and not decoded.	AMBE+2-Plug-in. Verschlüsselte Gespräche werden als ENC angezeigt und nicht dekodiert.
+AMBE+2 through the mbelib you installed. Encrypted calls are not decoded.	AMBE+2 über die installierte mbelib. Verschlüsselte Gespräche werden nicht dekodiert.
+Voice codec missing	Sprachcodec fehlt
+DMR uses AMBE+2. Install the plug-in from the help. Calls are still found and logged.	DMR nutzt AMBE+2. Installiere das Plug-in aus der Hilfe. Gespräche werden trotzdem gefunden und protokolliert.
+Trunked system	Bündelfunksystem
+rest channel	Ruhekanal
+group	Gruppe
+Hytera XPT	Hytera XPT
+Field positions	Feldpositionen
+Inferred from the control blocks. The maker publishes no description.	Aus den Steuerblöcken abgeleitet. Der Hersteller veröffentlicht keine Beschreibung.
+free LCN	freie LCN
+Show on map##wlmap	Auf der Karte zeigen##wlmap
+Call list	Anrufliste
+last	letzte
+continues	setzt fort
+no data in this frame	keine Daten in diesem Frame
+data in this frame	Daten in diesem Frame
+finishes here	endet hier
+reserved	reserviert
+none in this mode	in diesem Modus keine
+slow data	langsame Daten
+Find DRM	DRM suchen
+Looks a few seconds at each short wave band for channels shaped like DRM and lists them. A radio that captures at least 500 kHz is needed. The shape is a guess until it decodes.	Schaut einige Sekunden in jedes Kurzwellenband nach Kanälen, die wie DRM aussehen, und listet sie auf. Ein Empfänger mit mindestens 500 kHz Aufnahmebreite wird benötigt. Die Form ist eine Vermutung, bis sie dekodiert.
+Stop finding##drm	Suche beenden##drm
+Stopped.	Beendet.
+Stopped: you tuned by hand.	Beendet: du hast manuell abgestimmt.
+Stopped: the receiver was stopped.	Beendet: der Empfänger wurde gestoppt.
+No DRM-shaped channel found right now.	Gerade kein DRM-ähnlicher Kanal gefunden.
+Done.	Fertig.
+Looking at %.3f MHz (%d of %d).	Schaue auf %.3f MHz (%d von %d).
+Decode	Dekodieren
+scheduled now: %s	jetzt geplant: %s
+Schedule updated.	Sendeplan aktualisiert.
+Broadcast schedule (drm.org)	Sendeplan (drm.org)
+Update from drm.org	Von drm.org aktualisieren
+Get the schedule from drm.org	Sendeplan von drm.org holen
+Downloads the current DRM broadcast schedule from the DRM Association's web site (one page, about 300 KB). A copy is kept for offline use. Nothing else is sent.	Lädt den aktuellen DRM-Sendeplan von der Website der DRM Association herunter (eine Seite, etwa 300 KB). Eine Kopie wird für den Offline-Gebrauch gespeichert. Sonst wird nichts gesendet.
+No schedule yet: get it from drm.org (needs the internet once).	Noch kein Sendeplan: von drm.org holen (einmal Internet nötig).
+Season %s (%s to %s), updated %s; this copy fetched %s. All times UTC.	Saison %s (%s bis %s), aktualisiert %s; diese Kopie geladen am %s. Alle Zeiten in UTC.
+On air now	Jetzt auf Sendung
+Only the broadcasts scheduled for this minute (and the ones whose days are not known). Off: the whole schedule, the next start first.	Nur Sendungen, die für diese Minute geplant sind (und jene, deren Tage nicht bekannt sind). Aus: der ganze Sendeplan, der nächste Beginn zuerst.
+All regions	Alle Regionen
+Nothing scheduled on air right now in this region. Untick On air now for the whole list.	In dieser Region läuft gerade nichts. Für die ganze Liste "Jetzt auf Sendung" abwählen.
+No entries.	Keine Einträge.
+Language / target	Sprache / Ziel
+Tune to %.0f kHz and decode. %s	Auf %.0f kHz abstimmen und dekodieren. %s
+on air now	jetzt auf Sendung
+maybe now (days not fixed)	vielleicht jetzt (Tage nicht festgelegt)
+times not listed	Zeiten nicht angegeben
+Other frequencies this station announces: the same multiplex, or the same programme on AM, FM or DAB. Click to tune. Greyed: not on the air now by its own schedule.	Weitere Frequenzen, die dieser Sender ankündigt: derselbe Multiplex oder dasselbe Programm auf AM, UKW oder DAB. Anklicken zum Abstimmen. Ausgegraut: laut eigenem Plan gerade nicht auf Sendung.
+same multiplex	gleicher Multiplex
