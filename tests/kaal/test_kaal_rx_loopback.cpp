@@ -54,10 +54,11 @@ int main() {
                    (unsigned long long)r.st.framesGood, (unsigned long long)r.st.framesBad, r.st.snrDb, r.st.sweepDb, r.st.bitrateKbps);
             CHECK(r.st.framesBad == 0, "%d: bad words %llu", kb, (unsigned long long)r.st.framesBad);
             CHECK(r.st.bitrateKbps == kb, "%d: bitrate read from the header: %d", kb, r.st.bitrateKbps);
-            CHECK(r.audio.size() >= expected.size() * 3 / 4, "%d: audio %zu of %zu", kb, r.audio.size(), expected.size());
-            size_t diff = 0, lead = 0;
-            for (size_t i = 0; i < r.audio.size() && i < expected.size(); i++) diff += r.audio[i] != expected[i];
-            (void)lead;
+            // after the lock only the last 120 ms of the replayed audio is played, so the output is the tail of the codec-only decode
+            CHECK(r.audio.size() >= 16000 * 120 / 1000 && r.audio.size() <= expected.size(), "%d: audio %zu of %zu", kb, r.audio.size(), expected.size());
+            const size_t off = expected.size() - std::min(expected.size(), r.audio.size());
+            size_t diff = 0;
+            for (size_t i = 0; i < r.audio.size() && off + i < expected.size(); i++) diff += r.audio[i] != expected[off + i];
             CHECK(diff == 0, "%d: %zu samples differ from the codec-only output", kb, diff);
         }
         {   // Eb/N0 10 dB
