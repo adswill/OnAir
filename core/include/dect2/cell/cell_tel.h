@@ -15,6 +15,7 @@ namespace dect2 {
 struct CellNeigh { int pci = 0, qOffsetDb = 0; };
 struct CellInterFreq { int earfcn = 0, bwRb = 0, priority = -1, qRxLevMinDbm = 0, threshHighDb = 0, threshLowDb = 0; std::vector<CellNeigh> cells; };
 struct CellSched { int periodRf = 0; std::vector<int> sibs; };
+struct CellPciRange { int start = 0, count = 1; };   // SIB4 black-listed PCIs: first PCI and how many
 
 // One LTE cell, keyed by its frequency and physical cell id
 struct CellTower {
@@ -42,12 +43,16 @@ struct CellTower {
     int sector = 0;               // cellId & 255
     bool barred = false, reservedOp = false;
     int qRxLevMinDbm = 0, pMaxDbm = -99;
+    bool csgIndication = false, imsEmergency = false;   // SIB1: closed subscriber group cell, IMS emergency calls supported
+    int sfAssign = -1, specialSf = -1;                  // SIB1 TDD: uplink-downlink and special subframe configuration (-1 absent)
     std::vector<CellSched> sched;
     int siWindowMs = 0, valueTag = -1;
     // SIB2
     bool hasSib2 = false;
     int refSignalPowerDbm = 0, pb = 0, ulEarfcn = -1, ulBwRb = 0, raPreambles = 0, modPeriodCoeff = 0, pagingCycleRf = 0;
     bool acBarring = false;
+    bool acEmergencyBarred = false, acSignallingBarred = false, acDataBarred = false;
+    int acSigFactor = -1, acSigTime = -1, acDataFactor = -1, acDataTime = -1;   // AC-BarringConfig enumeration indices (factor 0..15, time 0..7), -1 absent
     int t300 = 0, t310 = 0, n310 = 0, timeAlignMs = 0;
     // SIB3
     bool hasSib3 = false;
@@ -55,6 +60,7 @@ struct CellTower {
     // SIB4 / SIB5
     bool hasSib4 = false, hasSib5 = false;
     std::vector<CellNeigh> intra;           // SIB4 intra-frequency neighbours
+    std::vector<CellPciRange> black;        // SIB4 black-listed PCI ranges
     std::vector<CellInterFreq> inter;       // SIB5 other frequencies
     std::vector<int> sibsSeen;              // SIB numbers decoded (1 = SIB1)
     std::string hnbName;                    // SIB9

@@ -16,6 +16,7 @@
 #include "dect2/cell/cell_filter.h"
 #include "dect2/cell/cell_tel.h"
 #include "dect2/cell/cell_lte.h"
+#include "dect2/cell/cell_asn.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -357,6 +358,9 @@ void detail(App& a) {
             pl += c.plmns[k] + (nm && *nm ? std::string(" ") + nm : std::string()) + (k + 1 < c.plmns.size() ? ", " : " ");
         }
         ImGui::Text("SIB1: %s(%s) TAC %u, cell id %u (eNB %u, sector %d)%s", pl.c_str(), dect2::lteCountry(c.mcc), c.tac, c.cellId, c.enb, c.sector, c.barred ? ", barred" : "");
+        const std::string pmax = c.pMaxDbm > -99 ? std::to_string(c.pMaxDbm) + " dBm" : std::string("-");
+        ImGui::TextDisabled(tr("Max power %s, CSG %s, IMS emergency %s"), pmax.c_str(), c.csgIndication ? tr("yes") : tr("no"), c.imsEmergency ? tr("yes") : tr("no"));
+        if (c.tdd && c.sfAssign >= 0) ImGui::TextDisabled(tr("TDD: uplink-downlink config %d, special subframe config %d"), c.sfAssign, c.specialSf);
     }
     {   // SIB types 10, 11 and 12 in the scheduling list: the cell can broadcast warnings (ETWS / CMAS); the messages appear under Public warnings
         bool etws = false, cmas = false;
@@ -364,6 +368,11 @@ void detail(App& a) {
         if (etws || cmas) ImGui::TextDisabled("%s%s%s", etws ? "scheduled: SIB10/11 (ETWS earthquake and tsunami warning)" : "", etws && cmas ? "; " : "", cmas ? "SIB12 (CMAS / public warning)" : "");
     }
     if (c.hasSib2) ImGui::Text("SIB2: reference signal %d dBm, p-b %d, UL %s", c.refSignalPowerDbm, c.pb, c.ulEarfcn >= 0 ? std::to_string(c.ulEarfcn).c_str() : "default spacing");
+    if (c.hasSib2 && c.acBarring) {   // access barring (SIB2): raw indices of the barring factor and time, see lteBarringText
+        ImGui::TextDisabled(tr("Access barring: emergency calls %s"), c.acEmergencyBarred ? tr("barred") : tr("open"));
+        if (c.acSigFactor >= 0) ImGui::TextDisabled(tr("Access barring, signalling: %s"), dect2::cell::lteBarringText(c.acSigFactor, c.acSigTime).c_str());
+        if (c.acDataFactor >= 0) ImGui::TextDisabled(tr("Access barring, data: %s"), dect2::cell::lteBarringText(c.acDataFactor, c.acDataTime).c_str());
+    }
     if (!c.hnbName.empty()) ImGui::Text("SIB9: home eNB name %s", c.hnbName.c_str());
     if (c.hasTime) {
         char tb[40] = "";
@@ -401,6 +410,11 @@ void neighView(App& a) {
         char h[96]; snprintf(h, sizeof h, "PCI %d %s##n%d", c.pci, opText(c).c_str(), c.pci);
         if (!ImGui::TreeNode(h)) continue;
         if (c.hasSib4) { std::string s; for (const auto& n : c.intra) { s += std::to_string(n.pci) + " "; } ImGui::Text("same frequency: %s", s.c_str()); }
+        if (!c.black.empty()) {   // SIB4 black list: PCI ranges the phones are told to skip
+            std::string s;
+            for (const auto& r : c.black) s += (r.count > 1 ? std::to_string(r.start) + "-" + std::to_string(r.start + r.count - 1) : std::to_string(r.start)) + " ";
+            ImGui::TextDisabled(tr("Black-listed PCIs: %s"), s.c_str());
+        }
         for (const auto& q : c.inter) {
             std::string s; for (const auto& n : q.cells) s += std::to_string(n.pci) + " ";
             ImGui::Text("EARFCN %d (B%d, %.1f MHz), priority %d %s", q.earfcn, dect2::lteBandOfEarfcn(q.earfcn), dect2::lteEarfcnToHz(q.earfcn) / 1e6, q.priority, s.c_str());

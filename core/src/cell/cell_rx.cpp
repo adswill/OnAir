@@ -440,6 +440,7 @@ struct CellReceiver::Impl {
                 t->op = lteOperatorName(t->mcc, t->mnc);
                 t->tac = s.tac; t->cellId = s.cellId; t->enb = s.cellId >> 8; t->sector = (int)(s.cellId & 255);
                 t->barred = s.barred; t->qRxLevMinDbm = s.qRxLevMinDbm; t->pMaxDbm = s.pMax;
+                t->csgIndication = s.csgIndication; t->imsEmergency = s.imsEmergency; t->sfAssign = s.sfAssign; t->specialSf = s.specialSf;
                 if (s.band > 0) {
                     const LteBandChoice bc = lteBandFor(t->freqHz, s.band);   // 64: a band above 64 (66, 71...), from the frequency
                     if (bc.band > 0) { t->band = bc.band; t->bandConfirmed = bc.confirmed; t->bandsAlso = bc.also; t->mfbi = false; }
@@ -488,6 +489,8 @@ struct CellReceiver::Impl {
                 t->refSignalPowerDbm = s.refSignalPowerDbm; t->pb = s.pb; t->ulEarfcn = s.ulEarfcn; t->ulBwRb = s.ulBwRb; t->raPreambles = s.numRaPreambles;
                 t->modPeriodCoeff = s.modPeriodCoeff; t->pagingCycleRf = s.pagingCycleRf; t->acBarring = s.acBarring;
                 t->t300 = s.t300; t->t310 = s.t310; t->n310 = s.n310; t->timeAlignMs = s.timeAlignMs;
+                t->acEmergencyBarred = s.acEmergencyBarred; t->acSignallingBarred = s.acSignallingBarred; t->acDataBarred = s.acDataBarred;
+                t->acSigFactor = s.acSigFactor; t->acSigTime = s.acSigTime; t->acDataFactor = s.acDataFactor; t->acDataTime = s.acDataTime;
             }
             if (bc.has3) {
                 const cell::LteSib3& s = bc.sib3;
@@ -499,6 +502,8 @@ struct CellReceiver::Impl {
                 t->hasSib4 = true;
                 t->intra.clear();
                 for (const auto& nb : bc.sib4.neigh) t->intra.push_back({nb.pci, nb.qOffsetDb});
+                t->black.clear();
+                for (const auto& b : bc.sib4.black) t->black.push_back({b.first, b.second});
             }
             if (bc.has5) {
                 t->hasSib5 = true;
