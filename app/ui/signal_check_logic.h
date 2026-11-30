@@ -86,4 +86,22 @@ inline Verdict signalVerdict(const dect2::doctor::Report& rep, bool radioOrDrive
     return v;
 }
 
+// The card's state, and the numbers in its Details part (pure; the card draws them with tr()).
+struct CardState { bool open = false; bool have = false; };
+inline bool showsCard(const CardState& s) { return s.open && s.have; }   // a closed card draws nothing, and an open one waits for a result
+
+struct Details {
+    double levelDbfs = 0, peak = 0, clipPct = 0, floorDbfs = 0, overFloorDb = 0;
+    double offsetKhz = 0, bwKhz = 0, dcDb = 0, imageRejDb = 0;
+    bool drops = false;
+};
+inline Details details(const dect2::doctor::Report& rep, bool drops) {
+    const auto& m = rep.m;
+    Details d;
+    d.levelDbfs = m.rmsDbfs; d.peak = m.peak; d.clipPct = m.clipPct; d.floorDbfs = m.floorDbfs;
+    d.overFloorDb = m.strongestOverFloorDb; d.offsetKhz = m.strongestHz / 1e3; d.bwKhz = m.strongestBwHz / 1e3;
+    d.dcDb = m.dcOverDb; d.imageRejDb = m.imageRejDb; d.drops = drops;
+    return d;
+}
+
 } // namespace signalcheck

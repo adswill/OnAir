@@ -68,6 +68,18 @@ int main() {
     check(v.code == Code::Clipping, "chosen code carried");
     check(v.cause == "finding", "cause is the finding's line");
 
-    if (fails == 0) printf("signal_check: all passed\n");
+    {   // the card: closed draws nothing; the details carry the measurements and the drops flag
+        CardState cs;
+        check(!showsCard(cs), "closed card draws nothing");
+        cs.open = true;
+        check(!showsCard(cs), "open card without a result waits");
+        cs.have = true;
+        check(showsCard(cs), "open card with a result draws");
+        dect2::doctor::Report r; r.valid = true; r.m.rmsDbfs = -20; r.m.strongestHz = 1500; r.m.strongestBwHz = 200000;
+        const Details d = details(r, true);
+        check(d.levelDbfs == -20 && d.offsetKhz == 1.5 && d.bwKhz == 200 && d.drops, "details carry the measurements and drops");
+    }
+
+    if (fails == 0) printf("signal_check: all passed\\n");
     return fails ? 1 : 0;
 }
