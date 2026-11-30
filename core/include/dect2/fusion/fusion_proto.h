@@ -33,8 +33,12 @@ uint32_t golay24(uint16_t data12);                                // 24 bit code
 bool golay24Decode(uint32_t word, uint16_t& data12, int& errors); // nearest codeword within 3 errors
 std::vector<uint8_t> convEncode(const std::vector<uint8_t>& in);  // rate 1/2, K=5, G1=1+x3+x4, G2=1+x+x2+x4, output G1 G2 alternately
 std::vector<uint8_t> convDecode(const std::vector<uint8_t>& coded, int& errors);   // hard decision Viterbi, the tail is part of the result
+// Soft decision Viterbi, the same code: soft[2t] and soft[2t+1] are the received values of coded pair t (positive = a 1, the magnitude the
+// confidence). errors: the coded bits that disagree with the re-encoded path. The tail is part of the result.
+std::vector<uint8_t> convDecodeSoft(const std::vector<float>& soft, int& errors);
 std::vector<uint8_t> interleaveDibits(const std::vector<uint8_t>& bits, int rowDibits);     // written in rows of rowDibits, read by columns
 std::vector<uint8_t> deinterleaveDibits(const std::vector<uint8_t>& bits, int rowDibits);
+std::vector<float> deinterleaveSoft(const std::vector<float>& soft, int rowDibits);   // the same permutation for soft values
 void whiten(uint8_t* bits, int n);                                // PN(9,5), register 111001001, restarted per unit
 
 struct Fich {
@@ -77,8 +81,9 @@ struct FrameContent {
 };
 // Builds the 960 bits of a frame (sync included) from content.fich, the units and the voice for its data type; false when it does not fit
 bool buildFrameBits(const FrameContent& c, std::vector<uint8_t>& bits960);
-// Reads the 960 bits (the sync is not checked here). false when the FICH does not check.
-bool parseFrameBits(const uint8_t* bits960, FrameContent& c);
+// Reads the 960 bits (the sync is not checked here). false when the FICH does not check. soft960 (optional, same order, positive = a 1, the
+// magnitude the confidence) makes the FICH and DCH decoders soft; without it they decode the hard bits.
+bool parseFrameBits(const uint8_t* bits960, FrameContent& c, const float* soft960 = nullptr);
 
 // Callsign text helpers: 10 byte fields padded with spaces
 std::string trimField(const uint8_t* p, size_t n);   // printable ASCII, trailing spaces removed, others as '.'

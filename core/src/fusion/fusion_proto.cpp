@@ -11,11 +11,12 @@ namespace dect2::fusion {
 
 namespace {
 
-std::vector<uint8_t> ilv(const std::vector<uint8_t>& in, int rowLen, int unit, bool inverse) {
+template <typename T>
+std::vector<T> ilv(const std::vector<T>& in, int rowLen, int unit, bool inverse) {
     const int items = (int)in.size() / unit;
     if (rowLen <= 0 || items % rowLen != 0) return in;
     const int depth = items / rowLen;
-    std::vector<uint8_t> out(in.size());
+    std::vector<T> out(in.size());
     for (int k = 0; k < items; k++) {
         const int src = (k % depth) * rowLen + k / depth;   // output item k is input item src
         const int a = inverse ? k : src, b = inverse ? src : k;   // inverse: out[src] = in[k]
@@ -124,8 +125,42 @@ std::vector<uint8_t> convDecode(const std::vector<uint8_t>& coded, int& errors) 
     return out;
 }
 
+std::vector<uint8_t> convDecodeSoft(const std::vector<float>& soft, int& errors) {
+    const int N = (int)soft.size() / 2;
+    constexpr int S = 16;
+    constexpr float kInf = 1e30f;
+    std::vector<float> pm(S, kInf), npm(S);
+    pm[0] = 0;
+    std::vector<std::array<uint8_t, S>> from((size_t)N);
+    std::vector<std::array<uint8_t, S>> inp((size_t)N);
+    for (int t = 0; t < N; t++) {
+        std::fill(npm.begin(), npm.end(), kInf);
+        const float a = soft[(size_t)(2 * t)], b = soft[(size_t)(2 * t + 1)];
+        for (int s = 0; s < S; s++) {
+            if (pm[(size_t)s] >= kInf) continue;
+            for (int u = 0; u < 2; u++) {
+                const int h1 = s & 1, h2 = (s >> 1) & 1, h3 = (s >> 2) & 1, h4 = (s >> 3) & 1;
+                const int o1 = u ^ h3 ^ h4, o2 = u ^ h1 ^ h2 ^ h4;
+                // a bit o costs -x when x is positive (a 1 agrees with it) and +x when it is negative: the least cost path is the best correlation
+                const float m = pm[(size_t)s] + (o1 ? -a : a) + (o2 ? -b : b);
+                const int ns = ((s << 1) | u) & 15;
+                if (m < npm[(size_t)ns]) { npm[(size_t)ns] = m; from[(size_t)t][(size_t)ns] = (uint8_t)s; inp[(size_t)t][(size_t)ns] = (uint8_t)u; }
+            }
+        }
+        pm = npm;
+    }
+    std::vector<uint8_t> out((size_t)N);
+    int s = 0;
+    for (int t = N - 1; t >= 0; t--) { out[(size_t)t] = inp[(size_t)t][(size_t)s]; s = from[(size_t)t][(size_t)s]; }
+    const std::vector<uint8_t> re = convEncode(out);
+    errors = 0;
+    for (size_t i = 0; i < re.size() && i < soft.size(); i++) errors += (soft[i] > 0) != (re[i] != 0);
+    return out;
+}
+
 std::vector<uint8_t> interleaveDibits(const std::vector<uint8_t>& bits, int rowDibits) { return ilv(bits, rowDibits, 2, false); }
 std::vector<uint8_t> deinterleaveDibits(const std::vector<uint8_t>& bits, int rowDibits) { return ilv(bits, rowDibits, 2, true); }
+std::vector<float> deinterleaveSoft(const std::vector<float>& soft, int rowDibits) { return ilv(soft, rowDibits, 2, true); }
 
 void whiten(uint8_t* bits, int n) {
     int s[9] = {1, 0, 0, 1, 0, 0, 1, 1, 1};   // s[k] = S0k; S08..S00 = 1 1 1 0 0 1 0 0 1
@@ -160,10 +195,14 @@ std::vector<uint8_t> fichEncode(const Fich& f) {
     return interleaveDibits(convEncode(g), 5);
 }
 
-bool fichDecode(const uint8_t* bits200, Fich& f, int& fixes) {
-    std::vector<uint8_t> c(bits200, bits200 + 200);
+bool fichDecode(const uint8_t* bits200, const float* soft200, Fich& f, int& fixes) {
     int err = 0;
-    const std::vector<uint8_t> g = convDecode(deinterleaveDibits(c, 5), err);
+    std::vector<uint8_t> g;
+    if (soft200) g = convDecodeSoft(deinterleaveSoft(std::vector<float>(soft200, soft200 + 200), 5), err);
+    else {
+        std::vector<uint8_t> c(bits200, bits200 + 200);
+        g = convDecode(deinterleaveDibits(c, 5), err);
+    }
     fixes = err;
     std::vector<uint8_t> d;
     for (int i = 0; i < 4; i++) {
@@ -186,10 +225,15 @@ std::vector<uint8_t> dchEncode(const uint8_t* bytes, int nbytes) {
     return interleaveDibits(convEncode(b), nbytes == 20 ? 9 : 5);
 }
 
-bool dchDecode(const uint8_t* bits, int nbits, uint8_t* bytes, int& fixes) {
+bool dchDecode(const uint8_t* bits, int nbits, uint8_t* bytes, int& fixes, const float* soft = nullptr) {
     const int nbytes = nbits == 360 ? 20 : 10;
-    std::vector<uint8_t> c(bits, bits + nbits);
-    const std::vector<uint8_t> d = convDecode(deinterleaveDibits(c, nbytes == 20 ? 9 : 5), fixes);
+    const int rows = nbytes == 20 ? 9 : 5;
+    std::vector<uint8_t> d;
+    if (soft) d = convDecodeSoft(deinterleaveSoft(std::vector<float>(soft, soft + nbits), rows), fixes);
+    else {
+        std::vector<uint8_t> c(bits, bits + nbits);
+        d = convDecode(deinterleaveDibits(c, rows), fixes);
+    }
     const int n = nbytes * 8;
     if (crc16(d.data(), n) != getBits(&d[(size_t)n], 16)) return false;
     std::vector<uint8_t> w(d.begin(), d.begin() + n);
@@ -266,51 +310,59 @@ bool buildFrameBits(const FrameContent& c, std::vector<uint8_t>& out) {
     return (int)out.size() == kFrameBits;
 }
 
-bool parseFrameBits(const uint8_t* b, FrameContent& c) {
+bool parseFrameBits(const uint8_t* b, FrameContent& c, const float* sf) {
     c.units.clear(); c.unitOk.clear(); c.voice.clear();
     c.fichFixes = 0;
-    c.fichOk = fichDecode(b + 40, c.fich, c.fichFixes);
+    c.fichOk = fichDecode(b + 40, sf ? sf + 40 : nullptr, c.fich, c.fichFixes);
     if (!c.fichOk) return false;
     const uint8_t* p = b + 240;
-    auto addUnit = [&](const std::vector<uint8_t>& coded, int nbytes) {
+    const float* sp = sf ? sf + 240 : nullptr;
+    // at: the positions of the unit's coded bits in the payload (p / sp)
+    auto addUnit = [&](const std::vector<size_t>& at, int nbytes) {
+        std::vector<uint8_t> coded(at.size());
+        std::vector<float> soft(sp ? at.size() : 0);
+        for (size_t k = 0; k < at.size(); k++) {
+            coded[k] = p[at[k]];
+            if (sp) soft[k] = sp[at[k]];
+        }
         std::vector<uint8_t> by((size_t)nbytes);
         int fx = 0;
-        const bool ok = dchDecode(coded.data(), (int)coded.size(), by.data(), fx);
+        const bool ok = dchDecode(coded.data(), (int)coded.size(), by.data(), fx, sp ? soft.data() : nullptr);
         c.units.push_back(by);
         c.unitOk.push_back(ok);
     };
+    auto span = [](std::vector<size_t>& v, size_t from, size_t n) { for (size_t j = 0; j < n; j++) v.push_back(from + j); };
     const bool hdr = c.fich.fi == 0 || c.fich.fi == 2;
     if (hdr || c.fich.dt == 1) {
-        std::vector<uint8_t> u0, u1;
-        for (int i = 0; i < 5; i++) {
-            u0.insert(u0.end(), p + 144 * i, p + 144 * i + 72);
-            u1.insert(u1.end(), p + 144 * i + 72, p + 144 * i + 144);
-        }
-        addUnit(u0, 20); addUnit(u1, 20);
+        std::vector<size_t> a0, a1;
+        for (size_t i = 0; i < 5; i++) { span(a0, 144 * i, 72); span(a1, 144 * i + 72, 72); }
+        addUnit(a0, 20); addUnit(a1, 20);
     } else if (c.fich.dt == 0) {
-        std::vector<uint8_t> u;
-        for (int i = 0; i < 5; i++) {
-            u.insert(u.end(), p + 144 * i, p + 144 * i + 72);
+        std::vector<size_t> at;
+        for (size_t i = 0; i < 5; i++) {
+            span(at, 144 * i, 72);
             VoiceUnit v; v.kind = 1; v.bytes.assign(9, 0);
             bitsToBytes(p + 144 * i + 72, 72, v.bytes.data());
             c.voice.push_back(v);
         }
-        addUnit(u, 20);
+        addUnit(at, 20);
     } else if (c.fich.dt == 2) {
-        std::vector<uint8_t> u;
-        for (int i = 0; i < 5; i++) {
-            u.insert(u.end(), p + 144 * i, p + 144 * i + 40);
+        std::vector<size_t> at;
+        for (size_t i = 0; i < 5; i++) {
+            span(at, 144 * i, 40);
             uint8_t v49[49];
             vd2VoiceDecode(p + 144 * i + 40, v49);
             VoiceUnit v; v.kind = 2; v.bytes.assign(7, 0);
             bitsToBytes(v49, 49, v.bytes.data());
             c.voice.push_back(v);
         }
-        addUnit(u, 10);
+        addUnit(at, 10);
     } else {
         int first = 0;
         if (c.fich.fn == 0 && c.fich.ft == 1) {
-            addUnit(std::vector<uint8_t>(p, p + 360), 20);
+            std::vector<size_t> at;
+            span(at, 0, 360);
+            addUnit(at, 20);
             first = 432;   // 360 DCH + 72 reserved
             for (int i = 0; i < 2; i++) {
                 VoiceUnit v; v.kind = 3; v.bytes.assign(18, 0);
