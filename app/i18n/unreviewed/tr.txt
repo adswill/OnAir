@@ -4849,3 +4849,203 @@ The radio is plugged in, but the system does not let your account open it.
 If it still fails, close other SDR programs.
 The radio has the wrong driver
 The system gave the radio a driver OnAir cannot use.
+Close other SDR programs that may have taken the radio.
+Plug the radio in on USB 3 for an RX888 MkII.
+Install WinUSB with Zadig (zadig.akeo.ie) for 04B4:00F3 and 04B4:00F1, then unplug and replug.
+Picture deleted.
+Undo##picdel
+Delete this picture (Undo for a few seconds)
+Operating system
+Processor
+Instructions
+Memory (RAM)
+Graphics card
+Graphics API
+GPU computing
+FFmpeg
+Item
+Minimum
+Recommended
+This computer
+Green: OK. Amber: works, below the recommended. Red: below the minimum.
+Trying the encoders of this computer...
+work on this computer
+Media
+FFmpeg name
+works
+missing (optional)
+Looking for the radio drivers and the radios plugged in...
+Copy to clipboard##usb
+Copies the USB radio drivers list as text
+Driver or radio
+ready
+cannot be opened
+No radio OnAir knows is plugged in.
+Hardware
+Copy to clipboard
+Copies everything on this page as text, for a bug report or a forum post
+Minimum requirements
+Media support
+USB radio drivers
+ship
+call sign
+Rare catch
+Dossier
+Latest messages
+Search everything heard
+Call sign, ICAO address, MMSI, frequency (162.025) or a word
+The message history could not be opened.
+Not heard yet.
+First heard (UTC)
+Last heard (UTC)
+Rare catch alerts
+Nothing yet. Findings appear here as the decoders hear things.
+Area
+Finding
+Set your call sign and locator in the Ham radio mode to see who hears you.
+Who hears me (FT8, FT4, JS8)
+No station has called or answered you yet.
+Their report
+Your SNR
+Balance
+Their report of you minus your SNR of them: above 0 they hear you better than you hear them
+Antenna pattern from decodes
+APRS network health
+every
+Talkgroups: busiest hours (local time)
+No talkgroup calls yet (DMR, P25, NXDN, TETRA, trunked systems).
+Busiest
+Next busy
+Trunk load (Erlang B)
+Automatic and test pages
+None found yet: a capcode needs seven pages of the same text at a steady pace.
+Learned broadcast schedules (UTC)
+None yet: a slot is learned after decodes at the same time on three days.
+Thermals (FLARM, OGN): last 30 minutes
+None yet: a thermal is a glider circling and climbing. They also show on the FLARM map.
+Altitude band
+Gliders
+Where
+Last used (UTC)
+HFDL propagation: share of squitters heard per UTC hour
+No HFDL ground station heard yet. Learned over days; kept between runs.
+Best frequency this hour: %d kHz (%.1f stations' worth of squitters)
+Manoeuvre alerts (emergency squawks, steep descents and climbs, sharp turns, go-arounds) appear under Findings.
+AIS ducting
+Set the receiver position (Settings) to measure AIS ranges.
+Normal range %.0f km (%zu samples), ducting beyond %.0f km, farthest ever %.0f km
+Ducting now, since %s UTC
+No ducting now.
+NAVTEX warnings in force
+None: warnings are kept from the NAVTEX messages decoded, until cancelled or expired.
+until %s UTC
+Mesh census (Meshtastic, MeshCore, LoRa APRS, MeshCom)
+No mesh packet yet.
+Roles: %s
+Hops (packets): %s
+Busiest hours (UTC): %s
+Fewest hops
+Airtime
+LoRaWAN health
+No LoRaWAN frame yet (LoRaWAN mode, or the mesh mode's LoRaWAN channels).
+This hour: %u join requests, %u join accepts, %u uplinks, %u downlinks
+Spreading factors, last 24 h: %s
+My water meters (wireless M-Bus)
+Mark your own meter in the Wireless M-Bus mode (Meters, select it) to check it for leaks.
+Insights
+Findings
+Ham
+HF utility
+Aviation
+Marine
+IoT
+Broadcast and TV
+Satellites and science
+Analyse decodes
+Who hears me, antenna pattern, APRS health, talkgroup activity, trunk load, automatic pages, overdue broadcasts, aircraft manoeuvres, thermals, HFDL propagation, AIS ducting, NAVTEX warnings, mesh census, LoRaWAN health, my water meter. All of it stays on this computer.
+Clear findings
+Decoding ...
+Wrote
+Cannot write
+Test signal: %d frames sent, %d decoded correctly, %zu listed (SNR %.0f dB, offset %.0f Hz, clock %.0f ppm)
+Time (s)
+Sync err
+FEC fixed
+FEC
+bad
+Id (file name)
+Per subcarrier
+Cyclic prefix (samples)
+Carrier delay (symbols before each block)
+Carrier-off lead-in before each OFDM block (the transmitter's key-up delay); 0 = none
+Used subcarriers
+Pilot every n subcarriers (0 = none)
+Symbol rate below is the OFDM symbol rate; the block runs at symbol rate x (FFT size + cyclic prefix)
+Levels
+Symbol rate (Bd)
+Symbols on the air per second; with Manchester and the other line codes this counts the chips
+Deviation (Hz, 0 = symbol rate / 2)
+Gaussian BT
+Differential (DPSK)
+Gray-coded symbols
+Offset from the tuned frequency (Hz)
+Filter bandwidth (Hz, 0 = automatic)
+Pulse shape
+Line code
+Polarity
+Bit order
+Sync bit errors allowed
+Walsh coding k (0 = off, 2 to 6)
+k bits become one of 2^k Walsh code words of 2^k chips; the receiver picks the strongest correlation
+Cycle length (symbols, 0 = off)
+Sets the shortest cycle that holds the sync word and the longest frame
+Cycles it may miss
+Scrambler
+Taps (e.g. 9,5)
+Seed
+Field offset (bits)
+Field width (bits)
+Multiplier
+Adjust (bytes)
+Shortest (bytes)
+Longest (bytes)
+End flag
+HDLC bit stuffing
+Payload data
+Payload offset (bytes)
+Constraint length K
+Polynomials (octal, e.g. 0171,0133)
+Tail bits
+Symbol bits
+Field polynomial (hex)
+First root
+Root spacing
+Interleaver rows
+Interleaver columns
+Model
+Width (bits)
+Reflect in
+Reflect out
+First byte covered
+List frames with a wrong check value
+Scale
+Names (0=off, 1=on)
+Add a field
+Offsets count bits from the first bit after the sync word (after FEC and descrambling).
+when
+{name} is a field's value, {name.units} its units, {name.raw} the raw number; {_crc}, {_len}, {_hex}.
+Examples
+Nothing saved yet
+New
+Open file...
+Keep it in the data folder (modes/<id>.json)
+Save as file...
+Update the mode
+Register as mode
+In the mode list under CUSTOM MODES:
+Save it and list it as a mode of its own (group CUSTOM MODES): picking it tunes to its frequency and decodes the live signal on receiver 1
+Remove the mode
+Removed from the mode list (the entry goes at the next start); the definition file is kept.
+The definition is valid.
+The definition is valid, with warnings:
+Decode a recording with this definition, or a test signal made from it (random frame contents, with the noise and errors you set).

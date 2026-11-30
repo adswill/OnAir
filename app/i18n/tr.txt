@@ -7940,3 +7940,203 @@ The radio is plugged in, but the system does not let your account open it.	Telsi
 If it still fails, close other SDR programs.	Hâlâ başarısız olursa diğer SDR programlarını kapatın.
 The radio has the wrong driver	Telsizin sürücüsü yanlış
 The system gave the radio a driver OnAir cannot use.	Sistem telsize OnAir'ın kullanamayacağı bir sürücü verdi.
+Close other SDR programs that may have taken the radio.	Telsizi almış olabilecek diğer SDR programlarını kapatın.
+Plug the radio in on USB 3 for an RX888 MkII.	RX888 MkII için telsizi bir USB 3 bağlantı noktasına takın.
+Install WinUSB with Zadig (zadig.akeo.ie) for 04B4:00F3 and 04B4:00F1, then unplug and replug.	WinUSB'yi 04B4:00F3 ve 04B4:00F1 için Zadig (zadig.akeo.ie) ile kurun, sonra fişi çekip yeniden takın.
+Picture deleted.	Resim silindi.
+Undo##picdel	Geri al##picdel
+Delete this picture (Undo for a few seconds)	Bu resmi sil (birkaç saniye geri alınabilir)
+Operating system	İşletim sistemi
+Processor	İşlemci
+Instructions	Komut kümeleri
+Memory (RAM)	Bellek (RAM)
+Graphics card	Ekran kartı
+Graphics API	Grafik API'si
+GPU computing	GPU hesaplama
+FFmpeg	FFmpeg
+Item	Öğe
+Minimum	En az
+Recommended	Önerilen
+This computer	Bu bilgisayar
+Green: OK. Amber: works, below the recommended. Red: below the minimum.	Yeşil: uygun. Sarı: çalışır, önerilenin altında. Kırmızı: en azın altında.
+Trying the encoders of this computer...	Bu bilgisayarın kodlayıcıları deneniyor...
+work on this computer	bu bilgisayarda çalışır
+Media	Ortam
+FFmpeg name	FFmpeg adı
+works	çalışır
+missing (optional)	eksik (isteğe bağlı)
+Looking for the radio drivers and the radios plugged in...	Takılı telsizlerin ve telsiz sürücülerinin aranıyor...
+Copy to clipboard##usb	Panoya kopyala##usb
+Copies the USB radio drivers list as text	USB telsiz sürücüleri listesini metin olarak kopyalar
+Driver or radio	Sürücü veya telsiz
+ready	hazır
+cannot be opened	açılamıyor
+No radio OnAir knows is plugged in.	OnAir'ın bildiği hiçbir telsiz takılı değil.
+Hardware	Donanım
+Copy to clipboard	Panoya kopyala
+Copies everything on this page as text, for a bug report or a forum post	Bu sayfadaki her şeyi bir hata raporu veya forum gönderisi için metin olarak kopyalar
+Minimum requirements	Asgari gereksinimler
+Media support	Ortam desteği
+USB radio drivers	USB telsiz sürücüleri
+ship	gemi
+call sign	çağrı işareti
+Rare catch	Nadir yakalama
+Dossier	Dosya
+Latest messages	Son mesajlar
+Search everything heard	Duyulan her şeyde ara
+Call sign, ICAO address, MMSI, frequency (162.025) or a word	Çağrı işareti, ICAO adresi, MMSI, frekans (162.025) veya bir kelime
+The message history could not be opened.	Mesaj geçmişi açılamadı.
+Not heard yet.	Henüz duyulmadı.
+First heard (UTC)	İlk duyulma (UTC)
+Last heard (UTC)	Son duyulma (UTC)
+Rare catch alerts	Nadir yakalama uyarıları
+Nothing yet. Findings appear here as the decoders hear things.	Henüz bir şey yok. Kod çözücüler bir şey duydukça bulgular burada görünür.
+Area	Alan
+Finding	Bulgu
+Set your call sign and locator in the Ham radio mode to see who hears you.	Sizi kimin duyduğunu görmek için Amatör telsiz modunda çağrı işaretinizi ve lokatörünüzü ayarlayın.
+Who hears me (FT8, FT4, JS8)	Beni kim duyuyor (FT8, FT4, JS8)
+No station has called or answered you yet.	Henüz hiçbir istasyon sizi çağırmadı veya yanıtlamadı.
+Their report	Onların raporu
+Your SNR	Sizin SNR'niz
+Balance	Denge
+Their report of you minus your SNR of them: above 0 they hear you better than you hear them	Sizin hakkınızdaki raporları eksi onlar hakkındaki SNR'niz: 0'ın üzerinde ise sizi, sizin onları duyduğunuzdan daha iyi duyuyorlar
+Antenna pattern from decodes	Kod çözümlerinden anten deseni
+APRS network health	APRS ağ sağlığı
+every	her
+Talkgroups: busiest hours (local time)	Konuşma grupları: en yoğun saatler (yerel saat)
+No talkgroup calls yet (DMR, P25, NXDN, TETRA, trunked systems).	Henüz konuşma grubu çağrısı yok (DMR, P25, NXDN, TETRA, trunk sistemleri).
+Busiest	En yoğun
+Next busy	Sonraki yoğun
+Trunk load (Erlang B)	Trunk yükü (Erlang B)
+Automatic and test pages	Otomatik ve test sayfaları
+None found yet: a capcode needs seven pages of the same text at a steady pace.	Henüz bulunamadı: bir capcode'un düzenli aralıklarla aynı metinde yedi sayfası olmalı.
+Learned broadcast schedules (UTC)	Öğrenilen yayın programları (UTC)
+None yet: a slot is learned after decodes at the same time on three days.	Henüz yok: bir zaman dilimi, üç gün aynı saatte kod çözümlerinden sonra öğrenilir.
+Thermals (FLARM, OGN): last 30 minutes	Termikler (FLARM, OGN): son 30 dakika
+None yet: a thermal is a glider circling and climbing. They also show on the FLARM map.	Henüz yok: termik, bir planörün daire çizip yükselmesidir. FLARM haritasında da görünürler.
+Altitude band	İrtifa bandı
+Gliders	Planörler
+Where	Nerede
+Last used (UTC)	Son kullanım (UTC)
+HFDL propagation: share of squitters heard per UTC hour	HFDL yayılımı: UTC saatine göre duyulan squitter payı
+No HFDL ground station heard yet. Learned over days; kept between runs.	Henüz bir HFDL yer istasyonu duyulmadı. Günler içinde öğrenilir; çalıştırmalar arasında saklanır.
+Best frequency this hour: %d kHz (%.1f stations' worth of squitters)	Bu saatteki en iyi frekans: %d kHz (%.1f istasyonluk squitter)
+Manoeuvre alerts (emergency squawks, steep descents and climbs, sharp turns, go-arounds) appear under Findings.	Manevra uyarıları (acil squawk'lar, dik alçalma ve yükselmeler, keskin dönüşler, pas geçmeler) Bulgular altında görünür.
+AIS ducting	AIS kanallaşması
+Set the receiver position (Settings) to measure AIS ranges.	AIS menzillerini ölçmek için alıcı konumunu (Ayarlar) belirleyin.
+Normal range %.0f km (%zu samples), ducting beyond %.0f km, farthest ever %.0f km	Normal menzil %.0f km (%zu örnek), %.0f km ötesinde kanallaşma, şimdiye kadarki en uzak %.0f km
+Ducting now, since %s UTC	Şu an kanallaşma var, %s UTC'den beri
+No ducting now.	Şu an kanallaşma yok.
+NAVTEX warnings in force	Geçerli NAVTEX uyarıları
+None: warnings are kept from the NAVTEX messages decoded, until cancelled or expired.	Yok: uyarılar, çözülen NAVTEX mesajlarından iptal edilene veya süresi dolana kadar tutulur.
+until %s UTC	%s UTC'ye kadar
+Mesh census (Meshtastic, MeshCore, LoRa APRS, MeshCom)	Mesh sayımı (Meshtastic, MeshCore, LoRa APRS, MeshCom)
+No mesh packet yet.	Henüz mesh paketi yok.
+Roles: %s	Roller: %s
+Hops (packets): %s	Atlamalar (paketler): %s
+Busiest hours (UTC): %s	En yoğun saatler (UTC): %s
+Fewest hops	En az atlama
+Airtime	Yayın süresi
+LoRaWAN health	LoRaWAN sağlığı
+No LoRaWAN frame yet (LoRaWAN mode, or the mesh mode's LoRaWAN channels).	Henüz LoRaWAN çerçevesi yok (LoRaWAN modu veya mesh modunun LoRaWAN kanalları).
+This hour: %u join requests, %u join accepts, %u uplinks, %u downlinks	Bu saat: %u katılma isteği, %u katılma kabulü, %u yukarı bağlantı, %u aşağı bağlantı
+Spreading factors, last 24 h: %s	Yayılım faktörleri, son 24 sa: %s
+My water meters (wireless M-Bus)	Su sayaçlarım (kablosuz M-Bus)
+Mark your own meter in the Wireless M-Bus mode (Meters, select it) to check it for leaks.	Sızıntı kontrolü için Kablosuz M-Bus modunda (Sayaçlar, seçin) kendi sayacınızı işaretleyin.
+Insights	Analizler
+Findings	Bulgular
+Ham	Amatör
+HF utility	HF hizmet
+Aviation	Havacılık
+Marine	Denizcilik
+IoT	IoT
+Broadcast and TV	Yayın ve TV
+Satellites and science	Uydular ve bilim
+Analyse decodes	Kod çözümlerini analiz et
+Who hears me, antenna pattern, APRS health, talkgroup activity, trunk load, automatic pages, overdue broadcasts, aircraft manoeuvres, thermals, HFDL propagation, AIS ducting, NAVTEX warnings, mesh census, LoRaWAN health, my water meter. All of it stays on this computer.	Beni kim duyuyor, anten deseni, APRS sağlığı, konuşma grubu etkinliği, trunk yükü, otomatik sayfalar, gecikmiş yayınlar, uçak manevraları, termikler, HFDL yayılımı, AIS kanallaşması, NAVTEX uyarıları, mesh sayımı, LoRaWAN sağlığı, su sayacım. Hepsi bu bilgisayarda kalır.
+Clear findings	Bulguları temizle
+Decoding ...	Kod çözülüyor ...
+Wrote	Yazıldı
+Cannot write	Yazılamıyor
+Test signal: %d frames sent, %d decoded correctly, %zu listed (SNR %.0f dB, offset %.0f Hz, clock %.0f ppm)	Test sinyali: %d çerçeve gönderildi, %d doğru çözüldü, %zu listelendi (SNR %.0f dB, kayma %.0f Hz, saat %.0f ppm)
+Time (s)	Zaman (sn)
+Sync err	Senkron hatası
+FEC fixed	FEC ile düzeltildi
+FEC	FEC
+bad	bozuk
+Id (file name)	Kimlik (dosya adı)
+Per subcarrier	Alt taşıyıcı başına
+Cyclic prefix (samples)	Döngüsel önek (örnek)
+Carrier delay (symbols before each block)	Taşıyıcı gecikmesi (her bloktan önceki semboller)
+Carrier-off lead-in before each OFDM block (the transmitter's key-up delay); 0 = none	Her OFDM bloğundan önce taşıyıcı kapalı giriş (vericinin anahtar açma gecikmesi); 0 = yok
+Used subcarriers	Kullanılan alt taşıyıcılar
+Pilot every n subcarriers (0 = none)	Her n alt taşıyıcıda pilot (0 = yok)
+Symbol rate below is the OFDM symbol rate; the block runs at symbol rate x (FFT size + cyclic prefix)	Aşağıdaki sembol hızı OFDM sembol hızıdır; blok, sembol hızı x (FFT boyutu + döngüsel önek) hızında çalışır
+Levels	Düzeyler
+Symbol rate (Bd)	Sembol hızı (Bd)
+Symbols on the air per second; with Manchester and the other line codes this counts the chips	Havadaki saniye başına sembol; Manchester ve diğer hat kodlarında bu, çipleri sayar
+Deviation (Hz, 0 = symbol rate / 2)	Sapma (Hz, 0 = sembol hızı / 2)
+Gaussian BT	Gauss BT
+Differential (DPSK)	Farksal (DPSK)
+Gray-coded symbols	Gray kodlu semboller
+Offset from the tuned frequency (Hz)	Ayarlı frekanstan kayma (Hz)
+Filter bandwidth (Hz, 0 = automatic)	Filtre bant genişliği (Hz, 0 = otomatik)
+Pulse shape	Darbe biçimi
+Line code	Hat kodu
+Polarity	Kutupluluk
+Bit order	Bit sırası
+Sync bit errors allowed	İzin verilen senkron bit hataları
+Walsh coding k (0 = off, 2 to 6)	Walsh kodlaması k (0 = kapalı, 2 ila 6)
+k bits become one of 2^k Walsh code words of 2^k chips; the receiver picks the strongest correlation	k bit, 2^k çipli 2^k Walsh kod kelimesinden biri olur; alıcı en güçlü korelasyonu seçer
+Cycle length (symbols, 0 = off)	Döngü uzunluğu (sembol, 0 = kapalı)
+Sets the shortest cycle that holds the sync word and the longest frame	Senkron kelimesini ve en uzun çerçeveyi tutan en kısa döngüyü belirler
+Cycles it may miss	Kaçırabileceği döngüler
+Scrambler	Karıştırıcı
+Taps (e.g. 9,5)	Uçlar (ör. 9,5)
+Seed	Tohum
+Field offset (bits)	Alan kayması (bit)
+Field width (bits)	Alan genişliği (bit)
+Multiplier	Çarpan
+Adjust (bytes)	Düzeltme (bayt)
+Shortest (bytes)	En kısa (bayt)
+Longest (bytes)	En uzun (bayt)
+End flag	Bitiş işareti
+HDLC bit stuffing	HDLC bit dolgusu
+Payload data	Yük verisi
+Payload offset (bytes)	Yük kayması (bayt)
+Constraint length K	Kısıt uzunluğu K
+Polynomials (octal, e.g. 0171,0133)	Polinomlar (sekizli, ör. 0171,0133)
+Tail bits	Kuyruk bitleri
+Symbol bits	Sembol bitleri
+Field polynomial (hex)	Alan polinomu (onaltılı)
+First root	İlk kök
+Root spacing	Kök aralığı
+Interleaver rows	Karıştırıcı satırları
+Interleaver columns	Karıştırıcı sütunları
+Model	Model
+Width (bits)	Genişlik (bit)
+Reflect in	Girişi yansıt
+Reflect out	Çıkışı yansıt
+First byte covered	Kapsanan ilk bayt
+List frames with a wrong check value	Yanlış denetim değeri olan çerçeveleri listele
+Scale	Ölçek
+Names (0=off, 1=on)	Adlar (0 = kapalı, 1 = açık)
+Add a field	Alan ekle
+Offsets count bits from the first bit after the sync word (after FEC and descrambling).	Kaymalar, senkron kelimesinden sonraki ilk bitten (FEC ve karıştırma çözümünden sonra) bit sayar.
+when	koşul
+{name} is a field's value, {name.units} its units, {name.raw} the raw number; {_crc}, {_len}, {_hex}.	{name} bir alanın değeridir, {name.units} birimi, {name.raw} ham sayıdır; {_crc}, {_len}, {_hex}.
+Examples	Örnekler
+Nothing saved yet	Henüz hiçbir şey kaydedilmedi
+New	Yeni
+Open file...	Dosya aç...
+Keep it in the data folder (modes/<id>.json)	Veri klasöründe tut (modes/<id>.json)
+Save as file...	Dosya olarak kaydet...
+Update the mode	Kipi güncelle
+Register as mode	Kip olarak kaydet
+In the mode list under CUSTOM MODES:	Kip listesinde ÖZEL KİPLER altında:
+Save it and list it as a mode of its own (group CUSTOM MODES): picking it tunes to its frequency and decodes the live signal on receiver 1	Kaydedin ve kendi kipi olarak listeleyin (ÖZEL KİPLER grubu): seçildiğinde frekansına ayarlanır ve 1. alıcıda canlı sinyali çözer
+Remove the mode	Kipi kaldır
+Removed from the mode list (the entry goes at the next start); the definition file is kept.	Kip listesinden kaldırıldı (kayıt bir sonraki başlatmada gider); tanım dosyası saklanır.
+The definition is valid.	Tanım geçerli.
+The definition is valid, with warnings:	Tanım geçerli, ancak uyarılar var:
+Decode a recording with this definition, or a test signal made from it (random frame contents, with the noise and errors you set).	Bu tanımla bir kaydı çözün veya ondan yapılmış bir test sinyali (rastgele çerçeve içeriği, ayarladığınız gürültü ve hatalarla).
