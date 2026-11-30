@@ -412,6 +412,9 @@ if(DECT2_WITH_TLS)
 endif()
 target_sources(dect2core PRIVATE core/src/tx/tx.cpp core/src/tx/tx_payload.cpp core/src/tx/tx_voice.cpp core/src/tx/tx_dtmf.cpp core/src/tx/tx_iqfile.cpp core/src/tx/tx_iqstream.cpp core/src/tx/tx_measure.cpp core/src/tx/tx_control.cpp core/src/tx/tx_studio.cpp core/src/audio/audioin.cpp core/src/audio/videoin.cpp core/src/audio/neural_nr.cpp core/src/audio/audio_cleanup.cpp core/src/audio/audio_control.cpp core/src/audio/voice_inversion.cpp) # transmit: modes, payloads, live voice/video, the TX session (tx.h)
 target_sources(dect2core PRIVATE core/src/tx/tx_params.cpp)   # transmit: the per-mode parameter table (tx_params.h)
+# scan: spur database and comb detector (pure logic, no radio code)
+file(GLOB DECT2_SCAN_SRC CONFIGURE_DEPENDS core/src/scan/*.cpp)
+target_sources(dect2core PRIVATE ${DECT2_SCAN_SRC})
 foreach(m ${DECT2_MODES})
   file(GLOB DECT2_MODE_SRC CONFIGURE_DEPENDS core/src/${m}/*.cpp)
   target_sources(dect2core PRIVATE ${DECT2_MODE_SRC})
@@ -3534,6 +3537,9 @@ if(DECT2_BUILD_TESTS)
   add_executable(test_afsk_advice tests/packet/test_afsk_advice.cpp)   # APRS / Packet level hints: too low, clipping, tone balance thresholds
   target_link_libraries(test_afsk_advice PRIVATE dect2core)
   add_test(NAME afsk_advice COMMAND test_afsk_advice)
+  add_executable(test_scan_spur_comb tests/scan/test_spur_comb.cpp ${DECT2_SCAN_SRC})   # scan: spur database and comb detector
+  target_include_directories(test_scan_spur_comb PRIVATE core/include)
+  add_test(NAME scan_spur_comb COMMAND test_scan_spur_comb)
 
   # tests/<mode>/test_<mode>_*.cpp: one test program each; tools/<mode>tool.cpp: the mode's generator / receiver tool
   foreach(m ${DECT2_MODES})
