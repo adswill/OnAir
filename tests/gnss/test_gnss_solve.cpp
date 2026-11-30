@@ -6,6 +6,7 @@
 #include "dect2/gnss/gnss_sim.h"
 #include "dect2/common/stable_random.h"
 #include "dect2/gnss/gnss_solve.h"
+#include "dect2/gnss/gnss_quality.h"
 #include <cmath>
 #include <cstdio>
 #include <random>
@@ -244,6 +245,17 @@ int main() {
         CHECK(low > zen, "troposphere at 5 deg %.3f m not above the zenith %.3f m", low, zen);
         CHECK(std::fabs(low / zen - mapping) < 1e-9, "troposphere mapping %.6f, expected %.6f", low / zen, mapping);
         CHECK(troposphereDelay(25.2, 1500, 90) < zen, "a higher receiver must have less troposphere");
+    }
+    {
+        // a satellite at a steady 45 dB-Hz keeps its weight; one that drops to 32 dB-Hz (the weak case) has its weight lowered
+        dect2::SatQualityHistory steady, weak;
+        for (int i = 0; i < 10; i++) { steady.add(45.0, 1.0); weak.add(45.0, 1.0); }
+        for (int i = 0; i < 3; i++) weak.add(32.0, 1.0);
+        CHECK(steady.factor() == 1.0, "a steady satellite lost weight (%.2f)", steady.factor());
+        CHECK(weak.factor() < 1.0, "a satellite that dropped to 32 dB-Hz kept its weight (%.2f)", weak.factor());
+        dect2::SatQualityHistory noisy;
+        for (int i = 0; i < 10; i++) noisy.add(45.0, 30.0);
+        CHECK(noisy.factor() < 1.0, "large residuals did not lower the weight (%.2f)", noisy.factor());
     }
     if (fails) { printf("%d failure(s)\n", fails); return 1; }
     printf("OK\n");

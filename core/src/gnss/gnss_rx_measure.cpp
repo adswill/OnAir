@@ -291,6 +291,11 @@ void GnssReceiver::Impl::measure(double S) {
         idx.push_back(i);
     }
     smoothPseudoranges(obs, meas, idx);
+    // a satellite whose C/N0 dropped or whose residuals stayed large over the last epochs counts for less
+    for (auto& o : obs) {
+        auto it = satQuality.find(o.sys * 100 + o.prn);
+        if (it != satQuality.end()) o.weight *= it->second.factor();
+    }
     for (auto& s : sol) s = SolInfo();
     for (auto& s : gsol) s = SolInfo();
     for (auto& s : bsol) s = SolInfo();
@@ -320,6 +325,7 @@ void GnssReceiver::Impl::measure(double S) {
         SolInfo& si = solOf(meas[idx[k]].sys, obs[k].prn);
         si.used = sl.used[k] != 0; si.resid = (float)sl.residual[k]; si.az = (float)sl.azDeg[k]; si.el = (float)sl.elDeg[k]; si.has = true;
         meas[idx[k]].inFix = si.used; meas[idx[k]].residualM = sl.residual[k];
+        satQuality[obs[k].sys * 100 + obs[k].prn].add(meas[idx[k]].cn0, sl.residual[k]);
     }
     applyFix(S, solved, sl, obs, meas, idx, tr0);
     lastMeas = meas;
