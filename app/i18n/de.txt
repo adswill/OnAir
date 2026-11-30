@@ -8355,3 +8355,153 @@ Save all files	Alle Dateien speichern
  files saved to 	 Dateien gespeichert in 
 Refresh preview	Vorschau aktualisieren
 object carousel	Objekt-Carousel
+object carousel (gateway not yet received)	Objekt-Carousel (Gateway noch nicht empfangen)
+data carousel	Daten-Carousel
+Complete	Vollständig
+not yet	noch nicht
+Select a file to preview it.	Wählen Sie eine Datei zur Vorschau aus.
+This file is not complete yet (the carousel is still being received).	Diese Datei ist noch nicht vollständig (das Carousel wird noch empfangen).
+MHEG-5 file (ISO/IEC 13522-5). Interactive links not followed.	MHEG-5-Datei (ISO/IEC 13522-5). Interaktive Links werden nicht verfolgt.
+Scene %dx%d: %zu drawn items, %d links and %d programs (not run)	Szene %dx%d: %zu gezeichnete Elemente, %d Links und %d Programme (nicht ausgeführt)
+Show the object tree	Objektbaum anzeigen
+parse stopped:	Analyse abgebrochen:
+Open download page	Download-Seite öffnen
+Personal information	Persönliche Daten
+The debug dump and the screenshot contain personal information.	Der Debug-Dump und der Screenshot enthalten persönliche Daten.
+The debug dump contains personal information.	Der Debug-Dump enthält persönliche Daten.
+The screenshot contains personal information.	Der Screenshot enthält persönliche Daten.
+They can hold what you entered in OnAir (keys, passwords, callsigns, positions, messages) and information about this computer. Anyone you send the zip to, or who can see the GitHub issue, can read it.	Sie können enthalten, was Sie in OnAir eingegeben haben (Schlüssel, Passwörter, Rufzeichen, Positionen, Nachrichten), und Angaben zu diesem Computer. Wer die ZIP-Datei erhält oder das GitHub-Issue sehen kann, kann sie lesen.
+You can leave them out: press Abort and untick them. The report is then much less useful to find the problem.	Sie können sie weglassen: Abbrechen drücken und die Haken entfernen. Der Bericht ist dann allerdings viel weniger hilfreich, um das Problem zu finden.
+By pressing "I agree, continue" you confirm that you were told this personal information is saved in the zip and is sent along when you share it.	Mit „Ich stimme zu, weiter“ bestätigen Sie, dass Sie darüber informiert wurden, dass diese persönlichen Daten in der ZIP-Datei gespeichert werden und beim Teilen mitgeschickt werden.
+I agree, continue	Ich stimme zu, weiter
+Report a problem	Problem melden
+OnAir saved its current state.	OnAir hat seinen aktuellen Zustand gespeichert.
+OnAir crashed the last time it ran. Its state at the crash was saved.	OnAir ist beim letzten Start abgestürzt. Sein Zustand beim Absturz wurde gespeichert.
+OnAir did not respond for a while. Its state at that moment was saved.	OnAir hat eine Weile nicht reagiert. Sein Zustand in diesem Moment wurde gespeichert.
+OnAir did not respond the last time it ran, and was closed. Its state at that moment was saved.	OnAir hat beim letzten Start nicht reagiert und wurde geschlossen. Sein Zustand in diesem Moment wurde gespeichert.
+Answer the three questions and press Save. Attach the zip to a new issue on GitHub (github.com/adswill/OnAir/issues). Nothing is uploaded by OnAir.	Beantworten Sie die drei Fragen und drücken Sie Speichern. Hängen Sie die ZIP-Datei an ein neues Issue auf GitHub an (github.com/adswill/OnAir/issues). OnAir lädt nichts hoch.
+No stack dump	Kein Stack-Dump
+What were you doing?	Was haben Sie gerade gemacht?
+How can you reproduce it?	Wie lässt es sich reproduzieren?
+What is the core problem, or what do you want changed?	Was ist das eigentliche Problem, oder was soll geändert werden?
+Troubleshooter (optional)	Fehlerbehebung (optional)
+In the zip	In der ZIP-Datei
+Debug dump: the stacks of all threads	Debug-Dump: die Stacks aller Threads
+Screenshot of the OnAir window	Screenshot des OnAir-Fensters
+Information about this computer (processor, SIMD, graphics, memory)	Angaben zu diesem Computer (Prozessor, SIMD, Grafik, Speicher)
+Log, newest part	Protokoll, neuester Teil
+The crash report of the last run	Der Absturzbericht des letzten Laufs
+The stack memory and the screenshot can hold personal data: keys, passwords, callsigns, positions, messages. Leave them out if that matters. Log lines that may hold a key, a token or a password are left out, and folder paths are shortened.	Der Stack-Speicher und der Screenshot können persönliche Daten enthalten: Schlüssel, Passwörter, Rufzeichen, Positionen, Nachrichten. Lassen Sie sie weg, wenn das wichtig ist. Protokollzeilen, die einen Schlüssel, ein Token oder ein Passwort enthalten könnten, werden weggelassen, und Ordnerpfade werden gekürzt.
+Show the information about this computer	Angaben zu diesem Computer anzeigen
+Saved. Attach this file to a new GitHub issue.	Gespeichert. Hängen Sie diese Datei an ein neues GitHub-Issue an.
+Could not write the zip file.	Die ZIP-Datei konnte nicht geschrieben werden.
+Skip silence	Stille überspringen
+Audio recording writes to the file only while there is sound, like a squelch: the silent parts are left out, with a short lead-in and tail kept around each burst of sound.	Die Audioaufnahme schreibt nur, solange Ton anliegt, wie bei einer Rauschsperre: Die stillen Teile werden weggelassen, um jeden Tonausbruch bleibt ein kurzer Vorlauf und Nachlauf erhalten.
+Keep recording	Aufnahme fortsetzen
+Audio recording carries on when you change the mode or the frequency, or stop the receiver. Off: it stops by itself then. The Stop button always works.	Die Audioaufnahme läuft weiter, wenn Sie den Modus oder die Frequenz wechseln oder den Empfänger stoppen. Aus: Sie stoppt dann von selbst. Die Stopp-Schaltfläche funktioniert immer.
+Hear this channel	Diesen Kanal hören
+Play the tuned channel through the speakers in any mode, to recognise a signal: the radio's samples are demodulated as USB, LSB, narrow FM or AM. Stays silent while the mode plays its own sound.	Spielt den eingestellten Kanal in jedem Modus über die Lautsprecher ab, um ein Signal zu erkennen: Die Abtastwerte des Funkgeräts werden als USB, LSB, Schmalband-FM oder AM demoduliert. Bleibt stumm, während der Modus seinen eigenen Ton abspielt.
+Outputs...	Ausgaben...
+Where "Hear this channel" plays: the output device, a second output (for example a virtual audio cable for fldigi or WSJT-X) and a local network stream	Wo „Diesen Kanal hören“ abgespielt wird: das Ausgabegerät, eine zweite Ausgabe (zum Beispiel ein virtuelles Audiokabel für fldigi oder WSJT-X) und ein lokaler Netzwerkstream
+rec	Aufn.
+Recording the radio's raw samples: click to stop	Rohdaten des Funkgeräts werden aufgenommen: zum Beenden klicken
+Record the radio's raw samples (IQ) to a file, in the format chosen under Record IQ in the side panel	Die Rohabtastwerte des Funkgeräts (IQ) in eine Datei aufnehmen, im Format, das unter IQ aufnehmen im Seitenbereich gewählt ist
+Chart	Karte
+Photo	Foto
+Colour SSTV	Farb-SSTV
+Chooses for the picture: Chart for a black and white weather chart, Colour SSTV for a colour SSTV picture, Satellite for weather satellites, Photo for the rest	Wählt für das Bild: Karte für eine schwarzweiße Wetterkarte, Farb-SSTV für ein Farb-SSTV-Bild, Satellit für Wettersatelliten, Foto für den Rest
+Weather charts: slant and line start fixed, broken lines repaired, specks removed, black and white levels tuned around the ink threshold, text sharpened. Never blurs thin lines	Wetterkarten: Schräglage und Zeilenbeginn korrigiert, unterbrochene Linien repariert, Flecken entfernt, Schwarz- und Weißwerte um die Tintenschwelle abgestimmt, Text geschärft. Dünne Linien werden nie verwischt
+Photos and slides: specks removed, gentle edge-preserving denoise, auto levels, sharpening	Fotos und Dias: Flecken entfernt, sanfte kantenerhaltende Rauschreduzierung, Auto-Pegel, Schärfung
+Weather satellites: stripes evened out, broken lines repaired, specks removed, auto levels, local contrast (CLAHE), light sharpening	Wettersatelliten: Streifen ausgeglichen, unterbrochene Linien repariert, Flecken entfernt, Auto-Pegel, lokaler Kontrast (CLAHE), leichte Schärfung
+Colour SSTV: slant fixed, broken lines repaired, colour fringes (chroma offset) fixed, chroma noise smoothed, colour cast removed, auto levels	Farb-SSTV: Schräglage korrigiert, unterbrochene Linien repariert, Farbsäume (Chroma-Versatz) korrigiert, Farbrauschen geglättet, Farbstich entfernt, Auto-Pegel
+Your own settings (any slider in the settings switches to this)	Ihre eigenen Einstellungen (jeder Regler in den Einstellungen schaltet auf diese um)
+Sea, land, cloud	Meer, Land, Wolke
+Temperature (infrared)	Temperatur (Infrarot)
+Geometry	Geometrie
+Automatic slant	Automatische Schräglage
+Measures the clock error from how the line starts drift down the picture and straightens it	Misst den Takt-Fehler daran, wie die Zeilenanfänge im Bild abwandern, und richtet es gerade
+Slant (px per line)	Schräglage (px je Zeile)
+Automatic line start	Automatischer Zeilenbeginn
+Finds the sync bar or margin and turns the picture round so it is not split in two	Findet den Synchronbalken oder den Rand und dreht das Bild, damit es nicht in zwei Teile zerfällt
+Line start shift (px)	Verschiebung des Zeilenbeginns (px)
+Repair broken lines	Unterbrochene Linien reparieren
+Line jitter	Zeilenzittern
+Lines up each line with the ones around it (timing jitter)	Richtet jede Zeile an ihren Nachbarzeilen aus (Timing-Zittern)
+Width as received	Breite wie empfangen
+Fax width	Fax-Breite
+Noise	Rauschen
+Remove specks	Flecken entfernen
+Even out stripes	Streifen ausgleichen
+Even out bands	Bänder ausgleichen
+Denoise	Rauschreduzierung
+Non-local means	Nicht-lokale Mittelwerte
+Stronger and slower than the default bilateral filter (not used while a picture is still arriving)	Stärker und langsamer als der Standard-Bilateralfilter (wird nicht verwendet, solange ein Bild noch eintrifft)
+Deinterlace	Deinterlacing
+Chart levels	Kartenpegel
+Black ink and white paper found from the picture; the step between them made harder without making thin lines jagged	Schwarze Tinte und weißes Papier aus dem Bild erkannt; der Übergang dazwischen wird härter, ohne dünne Linien zackig zu machen
+Auto levels	Auto-Pegel
+Local contrast (CLAHE)	Lokaler Kontrast (CLAHE)
+Detail and colour	Details und Farbe
+Sharpen	Schärfen
+Sharpen radius	Schärfe-Radius
+Upscale x2	Auf x2 hochskalieren
+Lanczos, held to the range of the pixels around (no ringing); not used while a picture is still arriving	Lanczos, begrenzt auf den Bereich der umliegenden Pixel (keine Ringbildung); wird nicht verwendet, solange ein Bild noch eintrifft
+Colour fringes	Farbsäume
+Moves the colour back under the brightness (SSTV chroma offset) and smooths the colour noise more than the detail	Schiebt die Farbe zurück unter die Helligkeit (SSTV-Chroma-Versatz) und glättet das Farbrauschen stärker als die Details
+Colour cast	Farbstich
+Enhance	Verbessern
+Shows the picture enhanced. The picture as received is always kept and saved as it is	Zeigt das Bild verbessert. Das empfangene Bild wird immer behalten und unverändert gespeichert
+Enhancement settings	Einstellungen der Verbesserung
+after	danach
+before | after	vorher | nachher
+Before and after: the part left of the line is the picture as received	Vorher und nachher: Der Teil links von der Linie ist das empfangene Bild
+Hold to compare	Gedrückt halten zum Vergleichen
+Save enhanced PNG...	Verbessertes PNG speichern ...
+Apply to all new images	Auf alle neuen Bilder anwenden
+new pictures start enhanced, and the gallery keeps an enhanced copy next to each one	neue Bilder starten verbessert, und die Galerie behält neben jedem eine verbesserte Kopie
+enhancing...	verbessert ...
+error	Fehler
+%s, %llu sent, %llu dropped, %llu reconnects	%s, %llu gesendet, %llu verworfen, %llu Neuverbindungen
+Host	Host
+Key / id line (optional)	Schlüssel-/ID-Zeile (optional)
+more frames like it	weitere Rahmen dieser Art
+SondeHub (tracker.sondehub.org)	SondeHub (tracker.sondehub.org)
+off by default, see note	standardmäßig aus, siehe Hinweis
+SondeHub upload is switched off until SondeHub has validated OnAir's decoders (see issue #526)	Der SondeHub-Upload ist ausgeschaltet, bis SondeHub die Decoder von OnAir geprüft hat (siehe Issue #526)
+The SondeHub database and map. Not APRS-IS: OnAir sends the frames over HTTPS in SondeHub's own format, every 15 s.	Die Datenbank und Karte von SondeHub. Nicht APRS-IS: OnAir sendet die Rahmen über HTTPS im eigenen Format von SondeHub, alle 15 s.
+%s, %llu frames uploaded, %llu station uploads, %llu dropped, %llu retries	%s, %llu Rahmen hochgeladen, %llu Stationsuploads, %llu verworfen, %llu Wiederholungen
+%llu frames kept back (last: %s)	%llu Rahmen zurückgehalten (letzter: %s)
+last upload:	letzter Upload:
+Needs a live GPS position (Radiosonde map > My position > GPS). Without one the chase position is not sent.	Braucht eine aktuelle GPS-Position (Radiosondenkarte > Meine Position > GPS). Ohne sie wird die Verfolgerposition nicht gesendet.
+The uploader callsign needs 3 to 64 characters.	Das Rufzeichen des Uploaders braucht 3 bis 64 Zeichen.
+Station record (PUT /listeners):	Stationsdatensatz (PUT /listeners):
+Last telemetry upload (PUT /sondes/telemetry, gzip-compressed):	Letzter Telemetrie-Upload (PUT /sondes/telemetry, gzip-komprimiert):
+SondeHub's last answer:	Letzte Antwort von SondeHub:
+SondeHub's own uploader uses 15 s. While a DFM or Meisei sonde is heard the wait is 1.5 times longer (at most 30 s) so SondeHub's checks get enough points.	Der eigene Uploader von SondeHub nutzt 15 s. Solange eine DFM- oder Meisei-Sonde empfangen wird, ist die Wartezeit 1,5-mal länger (höchstens 30 s), damit SondeHubs Prüfungen genug Punkte erhalten.
+Contact e-mail (optional, only the SondeHub admins see it)	Kontakt-E-Mail (optional, nur die SondeHub-Admins sehen sie)
+Everything that sends what you receive to a website or service. Each one is off until you tick it. Your callsign and location are in My station.	Alles, was Empfangenes an eine Website oder einen Dienst sendet. Jeder ist aus, bis Sie ihn ankreuzen. Ihr Rufzeichen und Standort stehen unter Meine Station.
+APRS-IS	APRS-IS
+Receive-only: packets heard on the air go to APRS-IS, nothing from the Internet is ever sent out on the air. Your passcode stays in your settings only.	Nur Empfang: über Funk empfangene Pakete gehen an APRS-IS, nichts aus dem Internet wird je über Funk gesendet. Ihr Passcode bleibt nur in Ihren Einstellungen.
+Not a valid callsign (like LY1ABC or LY1ABC-10).	Kein gültiges Rufzeichen (z. B. LY1ABC oder LY1ABC-10).
+packets per minute, all	Pakete pro Minute, alle
+packets per minute, per station	Pakete pro Minute, je Station
+same packet again after (s)	gleiches Paket erneut nach (s)
+WSPRnet	WSPRnet
+Send WSPR spots to WSPRnet (wsprnet.org)	WSPR-Spots an WSPRnet senden (wsprnet.org)
+%s, %llu spots sent, %llu duplicates skipped, %llu failed	%s, %llu Spots gesendet, %llu Duplikate übersprungen, %llu fehlgeschlagen
+WSPR decodes only. Spots are public. A valid amateur radio callsign and locator are required.	Nur WSPR-Dekodierungen. Spots sind öffentlich. Ein gültiges Amateurfunk-Rufzeichen und Locator sind erforderlich.
+ADS-B aggregators	ADS-B-Aggregatoren
+Send to aggregators (each target is off until you tick it, with your own account details)	An Aggregatoren senden (jedes Ziel ist aus, bis Sie es ankreuzen, mit Ihren eigenen Kontodaten)
+AIS aggregators	AIS-Aggregatoren
+KISS (packet radio)	KISS (Paketfunk)
+Your callsign, location and antenna height in one place. The uploads, the maps and the sonde look angles use them.	Ihr Rufzeichen, Standort und Antennenhöhe an einer Stelle. Die Uploads, die Karten und die Sonden-Blickwinkel verwenden sie.
+Use it for all upload targets	Für alle Upload-Ziele verwenden
+Copies this callsign into PSK Reporter, WSPRnet (without the -SSID), SondeHub and the radiosonde APRS-IS targets. The APRS-IS passcodes stay as they are.	Kopiert dieses Rufzeichen in PSK Reporter, WSPRnet (ohne die -SSID), SondeHub und die APRS-IS-Ziele für Radiosonden. Die APRS-IS-Passcodes bleiben unverändert.
+No location set yet.	Noch kein Standort festgelegt.
+Set location from the map	Standort von der Karte übernehmen
+Location settings...	Standorteinstellungen ...
+Antenna height	Antennenhöhe
+Set your antenna height above sea level, in metres. It goes into the station position of the uploads and is used for the line-of-sight angle to a sonde. Press Enter.	Stellen Sie Ihre Antennenhöhe über dem Meeresspiegel in Metern ein. Sie fließt in die Stationsposition der Uploads ein und wird für den Sichtwinkel zu einer Sonde verwendet. Enter drücken.
+Height is 0 m: set your antenna height above sea level.	Höhe ist 0 m: Stellen Sie Ihre Antennenhöhe über dem Meeresspiegel ein.
+For a map or navigation program that takes a GPS: the sonde chosen in the radiosonde list is sent as GPS sentences.	Für ein Karten- oder Navigationsprogramm, das ein GPS verlangt: Die in der Radiosondenliste gewählte Sonde wird als GPS-Sätze gesendet.
+Selected sonde in Google Earth	Gewählte Sonde in Google Earth
