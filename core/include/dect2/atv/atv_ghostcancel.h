@@ -40,10 +40,10 @@ public:
         c_[kReach + 1] = g * f;            // ... and at lag K+1, weight f
     }
 
-    // one output sample, no adaptation
+    // one output sample with the taps as they are: no gradient work, so it costs the echo sum only
     float process(float x) { return step(x, false, 0.f); }
 
-    // runs the canceller over n samples and adapts on the ones with a known clean value (clean[i] NaN = unknown)
+    // runs the canceller over n samples and adapts on the ones with a known clean value (clean[i] NaN = unknown); the gradient is only computed for those
     void train(const float* x, const float* clean, size_t n) {
         for (size_t i = 0; i < n; i++) step(x[i], true, clean[i]);
     }
@@ -59,13 +59,15 @@ private:
             echo += c_[(size_t)i] * phi[(size_t)i];
         }
         const float y = x - (float)echo;
-        // dy[n]/dc_i through the feedback loop: p_i[n] = -y[n-L_i] - sum_j c_j p_i[n-L_j]
+        const bool learn = adapt && !std::isnan(ref);
+        // dy[n]/dc_i through the feedback loop: p_i[n] = -y[n-L_i] - sum_j c_j p_i[n-L_j]; only on the samples that adapt (else the history is zero)
         for (int i = 0; i < kTaps; i++) {
+            if (!learn) { dy[(size_t)i] = 0.f; continue; }
             double p = -(double)phi[(size_t)i];
             for (int j = 0; j < kTaps; j++) p -= c_[(size_t)j] * dp_[(size_t)i][(n_ - (size_t)lagOf(j)) & (kRing - 1)];
             dy[(size_t)i] = (float)p;
         }
-        if (adapt && !std::isnan(ref)) {
+        if (learn) {
             const double err = (double)ref - y;
             double pw = 1e-3;
             for (int i = 0; i < kTaps; i++) pw += (double)dy[(size_t)i] * dy[(size_t)i];

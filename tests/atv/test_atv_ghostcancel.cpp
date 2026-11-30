@@ -77,6 +77,26 @@ static double residualDb(const Stream& st, double delayRough, double gainRough, 
     return 10 * std::log10(e / p);
 }
 
+// as residualDb, but the training lines are only every 8th line; the others run the frozen taps
+static double residualEvery8(const Stream& st, double delayRough, double gainRough) {
+    AtvGhostCanceller gc;
+    gc.setInitial(delayRough, gainRough);
+    const size_t trainLines = st.trainN / kLine;
+    for (size_t l = 0; l < trainLines; l++) {
+        const float* x = &st.x[l * kLine];
+        const float* c = &st.clean[l * kLine];
+        if (l % 8 == 0) gc.train(x, c, kLine);
+        else for (int k = 0; k < kLine; k++) gc.process(x[k]);
+    }
+    double e = 0, p = 0;
+    for (size_t n = st.trainN; n < st.total; n++) {
+        const double y = gc.process(st.x[n]);
+        e += (y - st.s[n]) * (y - st.s[n]);
+        p += (double)st.s[n] * st.s[n];
+    }
+    return 10 * std::log10(e / p);
+}
+
 int main() {
     // with an echo: rough start (+-2 samples, +-20 % gain) must reach -30 dB residual after training
     const Stream echo = makeStream(200, 20, kEchoGain, kDelay);
@@ -85,10 +105,14 @@ int main() {
         printf("rough delay %+.0f samples, gain x%.1f: residual %.1f dB\n", dd, gg, r);
         CHECK(r < -30, "residual %.1f dB for delay %+.0f gain x%.1f", r, dd, gg);
     }
-    // the same start without training keeps the echo, to show the training is what removes it
+    // an exact seed (delay and gain of the echo) cancels it without any training: the seed alone is the canceller's job here
     const double untrained = residualDb(echo, kDelay, kEchoGain, false);
     printf("untrained, exact start: residual %.1f dB\n", untrained);
-    CHECK(untrained > -30, "untrained residual should show the echo (%.1f dB)", untrained);
+    CHECK(untrained < -30, "an exact seed should cancel without training (%.1f dB)", untrained);
+    // the picture path trains on every 8th line only and runs the frozen taps on the rest: the same residual must come out
+    const double sparse = residualEvery8(echo, kDelay + 2.0, kEchoGain * 1.2);
+    printf("training on every 8th line, rough start: residual %.1f dB\n", sparse);
+    CHECK(sparse < -30, "every-8th-line training residual %.1f dB", sparse);
 
     // without an echo: the start has no effect once trained, the output equals the input
     const Stream clean = makeStream(200, 20, 0.0, kDelay);
