@@ -34,11 +34,32 @@ int main() {
         auto t = runRadar(p, fs);
         CHECK(factS(t, "PRI type") == fmt_stag(N), "stagger %d: '%s'", N, factS(t, "PRI type").c_str());
     }
+    // a 3-position stagger (0.9, 1.0, 1.1 ms) lists its three spacings in microseconds, each near one of them
+    { RadarPlan p; p.durationSec = 8; p.pw = 1e-6; p.priPattern = {0.9e-3, 1.0e-3, 1.1e-3}; auto t = runRadar(p, fs);
+      const std::string s = factS(t, "stagger spacings"); std::vector<double> vals; const char* q = s.c_str();
+      while (*q) { char* e = nullptr; const double v = strtod(q, &e); if (e == q) break; vals.push_back(v); q = e; while (*q && *q != ',') q++; if (*q == ',') q++; }
+      CHECK(vals.size() == 3, "stagger spacings '%s': %zu values", s.c_str(), vals.size());
+      for (double v : vals) { bool near = false; for (double want : {900.0, 1000.0, 1100.0}) if (std::fabs(v - want) < 0.03 * want) near = true; CHECK(near, "stagger spacing %.2f us not near 900/1000/1100", v); } }
     { RadarPlan p; p.durationSec = 6; p.jitter = 0.10; auto t = runRadar(p, fs); CHECK(factS(t, "PRI type") == "jittered PRI", "jitter: '%s'", factS(t, "PRI type").c_str()); }
     // a scanning antenna: pulses are above the noise for about 40 ms of every 2.4 s turn; 24 s
     { RadarPlan p; p.priPattern = {0.8e-3}; p.durationSec = 24; p.scanSec = 2.4; p.snrDb = 28; auto t = runRadar(p, fs);
       CHECK(factS(t, "PRI type") == "constant PRI", "scan: type '%s'", factS(t, "PRI type").c_str());
-      const double sc = num(factS(t, "antenna scan")); CHECK(std::fabs(sc - 2.4) < 0.1, "scan period %s", factS(t, "antenna scan").c_str()); }
+      const double sc = num(factS(t, "antenna scan")); CHECK(std::fabs(sc - 2.4) < 0.1, "scan period %s", factS(t, "antenna scan").c_str());
+      // the gain is Gaussian in time (sigma lobeSec): its half-power (0.707 amplitude) width is 2 sqrt(ln 2) sigma, in degrees of a 2.4 s turn
+      const double want = 2 * std::sqrt(std::log(2.0)) * p.lobeSec * 360.0 / p.scanSec;
+      const double bw = num(factS(t, "antenna beamwidth")); CHECK(std::fabs(bw - want) < 0.2 * want, "beamwidth %s want %.2f", factS(t, "antenna beamwidth").c_str(), want); }
+    // a constant-level feed (no beam pattern) gives no beamwidth
+    { RadarPlan p; p.priPattern = {0.8e-3}; p.durationSec = 12; p.snrDb = 28; auto t = runRadar(p, fs);
+      CHECK(factS(t, "antenna scan") == "not seen", "constant: scan '%s'", factS(t, "antenna scan").c_str());
+      CHECK(factS(t, "antenna beamwidth").empty(), "constant: beamwidth '%s'", factS(t, "antenna beamwidth").c_str()); }
+    // PRI histogram: a constant-PRI feed gives one plot whose biggest bin is at the PRI (1 ms = 1000 us; a bin is 25 us wide)
+    { RadarPlan p; p.priPattern = {1.0e-3}; p.pw = 1e-6; p.durationSec = 6; auto t = runRadar(p, fs);
+      const X40Plot* ph = nullptr; for (auto& q : t.plots) if (q.title == "PRI histogram") ph = &q;
+      CHECK(ph != nullptr, "PRI histogram: no plot");
+      if (ph && !ph->series.empty()) {
+          double bestX = 0, bestY = -1; for (auto& pt : ph->series[0].pts) if (pt.second > bestY) { bestY = pt.second; bestX = pt.first; }
+          CHECK(bestY > 0 && std::fabs(bestX - 1000.0) <= 25.0, "PRI histogram: biggest bin at %.1f us, want 1000", bestX);
+      } }
     // noise sweep: pulse peak over the noise sigma
     printf("level sweep (1 us pulses, PRI 1 ms, 6 s, peak amplitude over the noise sigma): type read\n");
     for (double snr : {20.0, 17.0, 14.0, 11.0, 9.0, 7.0}) {
