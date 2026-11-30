@@ -24,7 +24,22 @@ struct WigleRow {
     bool hasFix = false;         // false: the position columns are written as 0
     double lat = 0, lon = 0;     // WGS-84 degrees
     double altM = 0;             // metres above the ellipsoid
+    double accM = 0;             // horizontal error estimate (1 sigma), metres; 0 when not known
 };
+
+// The position a network was heard at: the first fix taken while it was heard, replaced by a fix taken on a stronger signal later
+struct BestFix {
+    bool hasFix = false;
+    double lat = 0, lon = 0, altM = 0, accM = 0;
+    float rssi = -200;           // the level the fix was taken at (dBFS)
+};
+
+// Call at each sighting with the current fix. Without a fix nothing changes; a fix replaces the stored one only when the level is stronger.
+inline void noteBestFix(BestFix& b, float rssi, bool hasFix, double lat, double lon, double altM, double accM) {
+    if (!hasFix) return;
+    if (b.hasFix && rssi <= b.rssi) return;
+    b.hasFix = true; b.lat = lat; b.lon = lon; b.altM = altM; b.accM = accM; b.rssi = rssi;
+}
 
 // Wigle's AuthMode text. ESS: an infrastructure network. Unknown security: empty.
 inline std::string wigleAuthMode(int security, bool enterprise) {
@@ -41,8 +56,8 @@ inline std::string wigleAuthMode(int security, bool enterprise) {
     }
 }
 
-// One access point as a row. A fix, when there is one, tags the row; the fix is the current position, not the one at first sight.
-inline WigleRow wigleRowOf(const WifiAp& d, bool hasFix, double lat, double lon, double altM) {
+// One access point as a row, at the position it was heard at with the strongest signal (its best fix).
+inline WigleRow wigleRowOf(const WifiAp& d, const BestFix& best) {
     WigleRow r;
     r.bssid = d.bssid;
     r.ssid = d.ssid;
@@ -50,10 +65,11 @@ inline WigleRow wigleRowOf(const WifiAp& d, bool hasFix, double lat, double lon,
     r.firstSeen = d.firstWall;
     r.channel = d.channel ? d.channel : d.heardOn;
     r.rssi = (int)std::lround(d.rssi);
-    r.hasFix = hasFix;
-    r.lat = hasFix ? lat : 0;
-    r.lon = hasFix ? lon : 0;
-    r.altM = hasFix ? altM : 0;
+    r.hasFix = best.hasFix;
+    r.lat = best.hasFix ? best.lat : 0;
+    r.lon = best.hasFix ? best.lon : 0;
+    r.altM = best.hasFix ? best.altM : 0;
+    r.accM = best.hasFix ? best.accM : 0;
     return r;
 }
 
@@ -88,8 +104,8 @@ inline std::string toWigleCsv(const std::vector<WigleRow>& rows) {
     std::string o = "WigleWifi-1.4,appRelease=OnAir,model=OnAir,release=,device=OnAir,display=OnAir,board=,brand=OnAir\n";
     o += "MAC,SSID,AuthMode,FirstSeen,Channel,RSSI,CurrentLatitude,CurrentLongitude,AltitudeMeters,AccuracyMeters,Type\n";
     for (const auto& r : rows) {
-        char pos[96];
-        snprintf(pos, sizeof pos, "%.7f,%.7f,%.1f,0", r.lat, r.lon, r.altM);   // AccuracyMeters: not measured, 0
+        char pos[112];
+        snprintf(pos, sizeof pos, "%.7f,%.7f,%.1f,%.1f", r.lat, r.lon, r.altM, r.accM);
         o += r.bssid + "," + wigleField(r.ssid) + "," + wigleField(r.authMode) + "," + wigleTime(r.firstSeen) + ","
            + std::to_string(r.channel) + "," + std::to_string(r.rssi) + ",";
         o += r.hasFix ? std::string(pos) : std::string("0.0000000,0.0000000,0,0");
