@@ -5569,3 +5569,153 @@ Conferences	カンファレンス
 Search callsign, place or node	コールサイン、場所、ノードで検索
 Refresh list	リストを更新
 Description	説明
+Node	ノード
+Add to the conference	カンファレンスに追加
+Connect to	接続先
+That station is not in the list any more: refresh it.	その局はもうリストにありません: 更新してください。
+Disconnect everyone	全員を切断
+Disconnect	切断
+Hosting a conference: %s connected	カンファレンスを開催中: %s 接続
+Packets in / lost	受信パケット / 損失
+calling	呼び出し中
+RECEIVING	受信中
+quiet	無音
+not transmitting	送信していません
+Hold to talk	押している間送信
+Talk (latched)	送信 (固定)
+VOX	VOX
+Station info	局情報
+Type a message and press Enter	メッセージを入力して Enter を押してください
+Packets in %llu, out %llu, lost %llu	受信 %llu、送信 %llu、損失 %llu
+Directory servers	ディレクトリサーバー
+UDP port (audio; control is the next one)	UDP ポート (音声。制御は次のポート)
+Accept calls from other stations	他の局からの呼び出しを受け付ける
+Host a conference (everyone who connects hears everyone)	カンファレンスを開催 (接続した全員が全員の音声を聞けます)
+Stations at most	局数の上限
+Use the conference's own callsign (*NAME*), registered for it at echolink.org.	カンファレンス専用のコールサイン (*NAME*) を使用します。echolink.org で登録してください。
+Proxy (relay)	プロキシ (中継)
+For a computer whose UDP ports cannot be reached: everything goes through one TCP connection to an EchoLink proxy.	UDP ポートに到達できないコンピューター向け: すべてを 1 本の TCP 接続で EchoLink プロキシ経由にします。
+Proxy host	プロキシホスト
+empty = no proxy	空欄 = プロキシなし
+Proxy port	プロキシポート
+empty = public proxy	空欄 = 公開プロキシ
+Proxy password	プロキシのパスワード
+Takes effect at the next log-in (Log out, then Log in).	次回のログイン時に有効になります (ログアウトしてからログイン)。
+VOX threshold (dBFS)	VOX しきい値 (dBFS)
+VOX hold (ms)	VOX 保持時間 (ms)
+Find sound devices	音声デバイスを検索
+Speakers	スピーカー
+IP address	IP アドレス
+Connect to this address	このアドレスに接続
+Not an IPv4 address, or already connected.	IPv4 アドレスではないか、すでに接続されています。
+Link to RF channel	RF チャンネルにリンク
+(off by default)	(既定ではオフ)
+Linking EchoLink to a radio	EchoLink を無線機にリンク
+I understand, turn the link on	理解しました。リンクをオンにする
+Radio audio in (its speaker)	無線機の音声入力 (そのスピーカー)
+Radio audio out (its microphone)	無線機の音声出力 (そのマイク)
+Squelch (dBFS)	スケルチ (dBFS)
+The radio's own VOX	無線機自身の VOX
+Hamlib (CAT, RTS or DTR)	Hamlib (CAT、RTS、DTR)
+Keying	キーイング
+Hamlib model	Hamlib モデル
+Port or host:port	ポートまたは host:port
+CAT command	CAT コマンド
+RTS line	RTS ライン
+DTR line	DTR ライン
+PTT by	PTT の方式
+Tail (ms)	末尾 (ms)
+Transmit time-out (s, 0 = none)	送信タイムアウト (秒、0 = なし)
+EchoLink	EchoLink
+Log in and list stations	ログインして局を一覧表示
+Log out	ログアウト
+working...	処理中...
+Account	アカウント
+Connection	接続
+RF link	RF リンク
+Proxy:	プロキシ:
+UDP ports 5198 and 5199 must reach this computer (forward them on the router) for stations to hear you, or use a proxy (Advanced).	局があなたの声を聞けるよう、UDP ポート 5198 と 5199 がこのコンピューターに届く必要があります (ルーターで転送してください)。またはプロキシを使用してください (詳細設定)。
+connecting...	接続中...
+Payload (hex)	ペイロード (16 進)
+Observation only: this radio never transmits WiFi, never deauthenticates and never captures passwords.	観測専用: この無線機は WiFi を送信せず、認証解除もせず、パスワードも取得しません。
+networks	ネットワーク
+clients	クライアント
+Clients	クライアント
+Asked for	要求された
+no networks yet	まだネットワークはありません
+Show the strongest five	最も強い 5 件を表示
+Networks per channel (bar) and the strongest signal seen on it (dBm). Few networks on a channel = a good one to use; channels 1, 6 and 11 do not overlap.	チャンネルごとのネットワーク数 (バー) と、そのチャンネルで見えた最も強い信号 (dBm)。ネットワークが少ないチャンネルは使いやすいです。チャンネル 1、6、11 は重なりません。
+Data (hex)	データ (16 進)
+Frame (hex)	フレーム (16 進)
+Every parameter of the selected radio. Changes apply with Listen (or Apply while listening).	選択した無線機のすべてのパラメーター。変更は受信開始時に適用されます (受信中は適用ボタン)。
+Baud (serial)	ボーレート (シリアル)
+Channel (0-125)	チャンネル (0-125)
+Data rate	データレート
+Address width (3-5)	アドレス幅 (3-5)
+Address (hex, first byte first)	アドレス (16 進、先頭バイトから)
+Auto acknowledge	自動応答
+Retry delay (x250 us, 0-15)	再送間隔 (x250 us、0-15)
+Retries (0-15)	再送回数 (0-15)
+Payload length (0 = dynamic, 1-32)	ペイロード長 (0 = 可変、1-32)
+Power	出力
+Promiscuous (find unknown addresses)	プロミスキャス (未知のアドレスを探す)
+The chip is set to a 2-byte address with no CRC and the raw bytes are searched for frames by OnAir. Sees much less than the SDR mode: only frames the chip's matcher lets through.	チップは CRC なしの 2 バイトアドレスに設定され、OnAir が生のバイト列からフレームを探します。SDR モードよりはるかに少ししか見えません: チップの照合を通過したフレームのみです。
+Channel (0 = hop)	チャンネル (0 = ホップ)
+Hop time (ms)	ホップ時間 (ms)
+Channels (bit mask 37/38/39)	チャンネル (ビットマスク 37/38/39)
+Active scan	アクティブスキャン
+Power (0-7)	出力 (0-7)
+Channel (11-26)	チャンネル (11-26)
+WiFi is receive only: this radio never transmits WiFi.	WiFi は受信のみ: この無線機は WiFi を送信しません。
+The firmware does not transmit 802.15.4 yet.	ファームウェアはまだ 802.15.4 を送信しません。
+Arm	準備
+Text instead of hex	16 進の代わりにテキスト
+No acknowledge	応答なし
+Send	送信
+The payload is not valid hex.	ペイロードは有効な 16 進数ではありません。
+sent	送信済み
+nRF24 / ESP32 radio	nRF24 / ESP32 無線機
+An ESP32 board on USB (with an nRF24L01+ module for 2.4 GHz packets) as a receiver: nRF24 packets, Bluetooth LE advertising and WiFi networks. Firmware: firmware/esp32. Not yet tried on a real board.	受信機として USB 接続の ESP32 ボード (2.4 GHz パケット用の nRF24L01+ モジュール付き): nRF24 パケット、Bluetooth LE アドバタイジング、WiFi ネットワーク。ファームウェア: firmware/esp32。実機ではまだ試していません。
+Rescan	再スキャン
+No USB serial port found. Plug the ESP32 in (a USB-serial driver may be needed).	USB シリアルポートが見つかりません。ESP32 を接続してください (USB シリアルドライバーが必要な場合があります)。
+No nRF24 module found on the SPI bus (check the wiring and the 3.3 V supply).	SPI バスに nRF24 モジュールが見つかりません (配線と 3.3 V 電源を確認してください)。
+Auto, hopping	自動、ホップ
+An ESP32 that is not joined to an access point sends ESP-NOW on channel 1 unless its program sets another; one joined to a network uses the network's channel. Auto steps through the channels.	アクセスポイントに参加していない ESP32 は、プログラムで別の設定がない限りチャンネル 1 で ESP-NOW を送信します。ネットワークに参加しているものはそのネットワークのチャンネルを使います。自動はチャンネルを順に切り替えます。
+Dwell	滞在時間
+Channel 14	チャンネル 14
+Japan only, 2484 MHz	日本のみ、2484 MHz
+List frames with a bad FCS	FCS 不良のフレームも一覧に表示
+ESP-NOW frames whose checksum failed are listed in Messages, marked; they never count as a device	チェックサムが不一致だった ESP-NOW フレームはメッセージに印付きで一覧表示します。機器としては数えません
+Forget every device and message heard so far	これまでに受信したすべての機器とメッセージを削除
+start the receiver to see the ESP-NOW devices around you	受信機を開始すると、周囲の ESP-NOW 機器が表示されます
+no ESP-NOW devices yet	まだ ESP-NOW 機器はありません
+Put in front of every line you send ("Name: text"), as a Flipper puts its own name	送信するすべての行の前に付けます ("名前: テキスト")。Flipper が自分の名前を付けるのと同じです
+Encryption	暗号化
+the Flippers' password	Flipper のパスワード
+key set	キー設定済み
+needs 64 hex digits	64 桁の 16 進数が必要
+no key yet	まだキーはありません
+The key as a Flipper shows it under Key > Display:	Flipper の「Key > Display」に表示されるキー:
+Send with	送信に使用
+no radio that can transmit	送信できる無線機がありません
+TX gain	送信ゲイン
+The radio's own TX gain. A Flipper in the same room needs very little; the HackRF's +14 dB amplifier stays off	無線機自身の送信ゲイン。同じ部屋の Flipper にはごく少しで十分です。HackRF の +14 dB アンプはオフのままです
+half duplex: the receiver pauses while a line is sent	半二重: 行を送信している間は受信を一時停止します
+the receiver keeps listening while it sends	送信中も受信を続けます
+start the receiver to hear the Flippers (you can still send)	Flipper の音声を聞くには受信機を開始してください (送信は可能です)
+nothing heard yet: on the Flipper open Apps > Sub-GHz > ESubGhzChat, the same frequency, and the same encryption	まだ受信していません: Flipper で Apps > Sub-GHz > ESubGhzChat を開き、同じ周波数と同じ暗号化を設定してください
+(encrypted)	(暗号化)
+an encrypted line this key does not open (set the Flippers' password or key above)	このキーでは開けない暗号化された行 (上で Flipper のパスワードまたはキーを設定してください)
+a repeat of an encrypted line, dropped (as a Flipper drops it)	暗号化された行の再送、破棄しました (Flipper と同じく)
+type a line for the Flippers, Enter sends	Flipper 向けの行を入力、Enter で送信
+Connect a radio that can transmit (HackRF, PlutoSDR, LimeSDR, USRP, bladeRF)	送信できる無線機を接続してください (HackRF、PlutoSDR、LimeSDR、USRP、bladeRF)
+sending on	送信中の周波数
+ (receiver paused)	 (受信停止中)
+more waiting	待機中の行あり
+lines go out on	行の送信周波数
+, encrypted (AES-256-GCM)	、暗号化 (AES-256-GCM)
+, in the clear	、平文
+Forget the chat and the packets heard so far	チャットと、これまでに受信したパケットを削除
+Octets	オクテット
+Payload	ペイロード
+no Flipper heard yet	まだ Flipper は受信していません
