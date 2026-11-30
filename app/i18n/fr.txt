@@ -8239,7 +8239,7 @@ soft values of the slicer	valeurs souples du discriminateur
 constellation after the carrier loop	constellation après la boucle de porteuse
 Symbol rate %.3f Bd, confidence %.0f %%	Débit de symboles %.3f Bd, confiance %.0f %%
 Rate (Bd)	Débit (Bd)
-Estimates within 2 % vote together; spectral lines at twice or three times a rate support it. Set the rate under Options to override.	Les estimations à 2 % près se regroupent ; des raies spectrales à deux ou trois fois un débit l'appuient. Réglez le débit dans Options pour le forcer.
+Estimates within 2 % vote together; spectral lines at twice or three times a rate support it. Set the rate under Options to override.	Les estimations à 2 pour cent près se regroupent ; des raies spectrales à deux ou trois fois un débit l'appuient. Réglez le débit dans Options pour le forcer.
 The decodings tried, most structured first. Two-chip codes (Manchester, Miller) need valid chip pairs. Pick one to decode the frames again with it.	Les décodages essayés, du plus structuré au moins. Les codes à deux puces (Manchester, Miller) exigent des paires de puces valides. Choisissez-en un pour décoder de nouveau les trames avec lui.
 Descrambler	Désembrouilleur
 Chip violations	Violations de puces
