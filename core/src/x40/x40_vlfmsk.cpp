@@ -7,6 +7,7 @@
 // station starts, stops or changes rate. The traffic of these stations is encrypted: no message is decoded and none is shown. A table of public carrier frequencies names the likely
 // station when the measured carrier is within 60 Hz of one (a hint to check, not a proof). Receive only. Needs a radio that reaches the VLF band (direct sampling or an LF capable SDR).
 #include "x40_dsp.h"
+#include "dect2/x40/x40_msk_station.h"
 
 namespace dect2::x40 {
 
@@ -28,7 +29,7 @@ public:
         reset(); return true;
     }
     void reset() override {
-        dec_.reset(); buf_.clear(); acc_.assign(kFft, 0.0); accX_.assign(kFft, 0.0); segs_ = 0; n_ = 0; have_ = false; on_ = false; cnt_ = 0; rateBd_ = 0; fcHz_ = 0; snrDb_ = 0; levelDb_ = -120; station_.clear(); cls_.clear(); lastRate_ = 0;
+        dec_.reset(); buf_.clear(); acc_.assign(kFft, 0.0); accX_.assign(kFft, 0.0); segs_ = 0; n_ = 0; have_ = false; on_ = false; rateBd_ = 0; fcHz_ = 0; snrDb_ = 0; levelDb_ = -120; station_.clear(); cls_.clear(); trk_ = MskStationTracker(); lastKey_ = "carrier";
         floorLvl_ = -1e9; offSince_ = 0;
     }
     void feed(const cf32* x, size_t n) override {
@@ -84,10 +85,15 @@ private:
                 const double f2 = pos(p2); rate = std::fabs(f2 - f1); fc = (f1 + f2) / 4; cls = "MSK";
             } else fc = f1 / 2;
         }
-        // on / off with a two-report hold
-        const bool now = sig;
-        if (now != on_) { if (++cnt_ >= 2 || (!on_ && now && cnt_ >= 1 && false)) { on_ = now; cnt_ = 0; if (on_) { rateBd_ = rate; fcHz_ = fc; log("on", rate, fc, snr); } else out->row("Transmitter", "off", "the signal has gone", levelDb_); } }
-        else cnt_ = 0;
+        // on / off and bit rate changes: one station per carrier, the hysteresis is in x40_msk_station.h
+        const double absKhz = tunedKhz_ + fc / 1000;
+        std::string st;
+        if (sig && tunedKhz_ > 0) for (auto& k : kStations) if (std::fabs(absKhz - k.khz) < 0.06) st = k.name;
+        if (sig) lastKey_ = st.empty() ? std::string("carrier") : st;
+        const MskStationEvent ev = trk_.update(lastKey_, sig, sig ? rate : 0.0);
+        if (ev.kind == MskStationEvent::On) { on_ = true; rateBd_ = rate; fcHz_ = fc; log("on", rate, fc, snr); }
+        else if (ev.kind == MskStationEvent::Off) { on_ = false; out->row("Transmitter", "off", "the signal has gone", levelDb_); }
+        else if (ev.kind == MskStationEvent::RateChanged) log("changed", ev.rateBd, fc, snr);
         if (on_ && sig) {
             fcHz_ = fc; rateBd_ = rate; snrDb_ = (float)snr; levelDb_ = (float)(snr);
             std::string c;
@@ -95,11 +101,8 @@ private:
                 static const double std_[] = {50, 75, 100, 150, 200, 300}; double best = 0; for (double r : std_) if (std::fabs(rate - r) < 0.08 * r) best = r;
                 c = best > 0 ? fmt("MSK %.0f bit/s", best) : fmt("MSK about %.0f bit/s", rate);
             } else c = "carrier only";
-            if (c != cls_) { const bool had = !cls_.empty(); cls_ = c; if (had && lastRate_ > 0 && rate > 0 && std::fabs(rate - lastRate_) > 0.08 * lastRate_) log("changed", rate, fc, snr); }
-            if (rate > 0) lastRate_ = rate;
-            station_.clear();
-            const double absKhz = tunedKhz_ + fc / 1000;
-            if (tunedKhz_ > 0) for (auto& k : kStations) if (std::fabs(absKhz - k.khz) < 0.06) station_ = k.name;
+            cls_ = c;
+            station_ = st;
             out->good((float)snr, fc);
         }
         acc_.assign(kFft, 0.0); accX_.assign(kFft, 0.0); segs_ = 0;
@@ -113,8 +116,9 @@ private:
 public:
     void setCenterHz(double hz) override { tunedKhz_ = hz / 1000; }
 private:
-    Decimator dec_; std::vector<cf32> buf_; std::vector<float> win_; std::vector<double> acc_, accX_; int segs_ = 0; uint64_t n_ = 0; double rate_ = 1, tunedKhz_ = 0, lastRate_ = 0, floorLvl_ = 0, offSince_ = 0;
-    bool have_ = false, on_ = false; int cnt_ = 0; double rateBd_ = 0, fcHz_ = 0; float snrDb_ = 0, levelDb_ = -120; std::string station_, cls_;
+    Decimator dec_; std::vector<cf32> buf_; std::vector<float> win_; std::vector<double> acc_, accX_; int segs_ = 0; uint64_t n_ = 0; double rate_ = 1, tunedKhz_ = 0, floorLvl_ = 0, offSince_ = 0;
+    MskStationTracker trk_; std::string lastKey_ = "carrier";
+    bool have_ = false, on_ = false; double rateBd_ = 0, fcHz_ = 0; float snrDb_ = 0, levelDb_ = -120; std::string station_, cls_;
 };
 }
 
