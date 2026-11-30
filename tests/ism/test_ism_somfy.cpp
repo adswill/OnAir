@@ -106,7 +106,8 @@ int main() {
         const unsigned addr = 0xABC000u + (unsigned)k * 0x111u;
         const std::vector<uint8_t> plain = {0x11, 0x40, (uint8_t)(counter >> 8), (uint8_t)counter,
                                             (uint8_t)addr, (uint8_t)(addr >> 8), (uint8_t)(addr >> 16)};
-        const IsmReading* r = somfy(ismDecode(frame(plain)));
+        const auto rs = ismDecode(frame(plain));
+        const IsmReading* r = somfy(rs);
         char want[8]; std::snprintf(want, sizeof want, "%06X", addr);
         CHECK(r && std::fabs(num(r, "Counter") - counter) < 0.01 && r->id == want,
               "counter %d and address %s: %s", counter, want, r ? r->id.c_str() : "not decoded");
@@ -115,7 +116,8 @@ int main() {
     // ---- 5. the checksum gates the frame; the first-frame preamble decodes too
     CHECK(somfy(ismDecode(frame({0x3A, 0x20, 0x01, 0x23, 0x56, 0x34, 0x12}, true, false))) == nullptr, "a bad checksum must not decode");
     {
-        const IsmReading* r = somfy(ismDecode(frame({0x3A, 0x20, 0x01, 0x23, 0x56, 0x34, 0x12}, false)));
+        const auto rs = ismDecode(frame({0x3A, 0x20, 0x01, 0x23, 0x56, 0x34, 0x12}, false));
+        const IsmReading* r = somfy(rs);
         CHECK(r && std::fabs(num(r, "Retransmission")) < 0.01, "first-frame preamble: retransmission 0");
         CHECK(r && text(r, "Control") == "Up", "first-frame control");
     }
