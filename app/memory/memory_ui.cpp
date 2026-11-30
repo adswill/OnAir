@@ -152,6 +152,7 @@ void row(App& a, MemoryBank& b, size_t idx, bool allowDrag, int& dragFrom, int& 
         u.sel = m.id;
         if (ImGui::MenuItem(tr("Recall"))) recall(a, m.id, true);
         if (ImGui::MenuItem(tr("Recall frequency only"))) recall(a, m.id, false);
+        if (ImGui::MenuItem(tr("Listen to this too"))) vfoAddAt(a, m.freqHz / 1e6);
         if (ImGui::MenuItem(tr("Edit..."))) memui::openEdit(m, false);
         if (ImGui::MenuItem(tr("Include in the memory scan"), nullptr, m.scan)) { Memory c = m; c.scan = !m.scan; b.update(m.id, c); memoryChanged(); }
         if (ImGui::MenuItem(tr("Delete"))) u.pendingDel = m.id;
