@@ -261,7 +261,7 @@ bool passes(const dect2::HfdlMessage& m) {
     if (S.fKind == 1 && !m.acars) return false;
     if (S.fKind == 2 && !m.squitter) return false;
     if (S.fKind == 3 && !m.hasPos) return false;
-    if (S.fKind == 4 && (m.squitter || m.acars || !m.hfnpdu.empty())) return false;
+    if (S.fKind == 4 && (m.squitter || m.acars || (!m.hfnpdu.empty() && m.hfnpdu != "Delayed echo"))) return false;
     if (S.fAir[0] && !contains((m.icao ? hex6(m.icao) : "") + " " + m.reg + " " + m.flight + " " + gsLabel(m.gsId), S.fAir)) return false;
     if (S.fText[0] && !contains(m.summary, S.fText) && !contains(m.detail, S.fText)) return false;
     return true;
