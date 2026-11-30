@@ -7738,7 +7738,7 @@ Ham	Radijo mėgėjai
 HF utility	HF naudingieji
 Aviation	Aviacija
 Marine	Jūrų
-IoT	Daiktų internetas (IoT)
+IoT	IoT
 Broadcast and TV	Transliacija ir TV
 Satellites and science	Palydovai ir mokslas
 Analyse decodes	Analizuoti iššifravimus
