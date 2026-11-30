@@ -63,6 +63,7 @@ bool adsbFilterMatch(const AdsbFilter& f, const AdsbAircraft& ac, const AdsbFilt
         if (!any) return false;
     }
     if (f.militaryOnly && !adsbMilitaryAddress(ac.icao)) return false;
+    if (f.hideModeS && ac.modeSOnly) return false;
     if (!f.text.empty()) {
         char hex[8];
         std::snprintf(hex, sizeof hex, "%06x", ac.icao & 0xFFFFFF);
@@ -75,7 +76,7 @@ bool adsbFilterMatch(const AdsbFilter& f, const AdsbAircraft& ac, const AdsbFilt
 std::string adsbFilterToText(const AdsbFilter& f) {
     auto clean = [](std::string s) { for (char& c : s) if (c == ';' || c == '=' || c == '\n' || c == '\r') c = ' '; return s; };
     std::string o = "text=" + clean(f.text) + ";min=" + std::to_string(f.altMinFt) + ";max=" + std::to_string(f.altMaxFt) + ";sq=" + clean(f.squawks) + ";cat=" + clean(f.categories) +
-                    ";ground=" + std::to_string(f.ground) + ";mil=" + (f.militaryOnly ? "1" : "0");
+                    ";ground=" + std::to_string(f.ground) + ";mil=" + (f.militaryOnly ? "1" : "0") + ";nms=" + (f.hideModeS ? "1" : "0");
     return o;
 }
 
@@ -92,6 +93,7 @@ AdsbFilter adsbFilterFromText(const std::string& s) {
         else if (k == "cat") f.categories = v;
         else if (k == "ground") { const int g = std::atoi(v.c_str()); f.ground = g >= 0 && g <= 2 ? g : 0; }
         else if (k == "mil") f.militaryOnly = v == "1";
+        else if (k == "nms") f.hideModeS = v == "1";
     }
     return f;
 }
