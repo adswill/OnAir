@@ -7156,3 +7156,153 @@ Macros:	Makros:
 Sends the buffer as one transmission. Needs Arm; a missing licence or a frequency outside the amateur bands is a warning, not a lock.	Sendet den Puffer als eine Übertragung. Braucht Scharfschaltung; fehlende Lizenz oder eine Frequenz außerhalb der Amateurfunkbänder ist eine Warnung, keine Sperre.
 Log QSO	QSO eintragen
 Edit QSO	QSO bearbeiten
+Log a QSO	QSO eintragen
+Submode	Untermodus
+Power W	Leistung W
+Date (YYYYMMDD)	Datum (JJJJMMTT)
+On (HHMMSS)	Beginn (HHMMSS)
+Off (HHMMSS)	Ende (HHMMSS)
+QTH	QTH
+QSL sent	QSL gesendet
+QSL rcvd	QSL empfangen
+Exch sent	Austausch gesendet
+Exch rcvd	Austausch empfangen
+DUPE in this contest	DUPE in diesem Contest
+Worked before on	Schon gearbeitet auf
+Log it	Eintragen
+Ctrl+Enter saves	Strg+Eingabe speichert
+Built-in country table (about 200 entities)	Eingebaute Länderliste (etwa 200 Gebiete)
+entities	Gebiete
+prefixes	Präfixe
+Search: call, grid, country, band:20m, mode:FT8, qsl:n ...	Suche: Rufzeichen, Feld, Land, band:20m, mode:FT8, qsl:n ...
+Undo	Rückgängig
+Redo	Wiederholen
+Import ADIF	ADIF importieren
+Writes the QSOs shown (all of them when the search is empty) as an ADIF file, e.g. to sign with TQSL for LoTW.	Schreibt die angezeigten QSOs (bei leerer Suche alle) als ADIF-Datei, z. B. um sie mit TQSL für LoTW zu signieren.
+Country file	Länderdatei
+Mark QSL not received	Als QSL nicht erhalten markieren
+Mark QSL received	Als QSL erhalten markieren
+Show on the map	Auf der Karte zeigen
+Show all QSOs with this call	Alle QSOs mit diesem Rufzeichen zeigen
+QSOs	QSOs
+grids	Felder
+confirmed	bestätigt
+Longest distance	Größte Entfernung
+QSOs in the last hour of operating	QSOs in der letzten Betriebsstunde
+Per band	Pro Band
+Per mode	Pro Modus
+Per continent	Pro Kontinent
+Per hour of the day	Pro Tagesstunde
+worked	gearbeitet
+W worked, C confirmed (QSL card or LoTW). Mark a QSL in the log with a right click on the QSO.	W gearbeitet, C bestätigt (QSL-Karte oder LoTW). Eine QSL im Log markierst du mit einem Rechtsklick auf das QSO.
+Still needed	Noch benötigt
+total W / C	gesamt W / C
+Contest mode	Contest-Modus
+Every QSO logged gets the contest id and the exchange; the serial number counts up; dupes are marked in the decode list.	Jedes eingetragene QSO erhält die Contest-Kennung und den Austausch; die Seriennummer zählt hoch; Dupes werden in der Decode-Liste markiert.
+My CQ zone	Meine CQ-Zone
+My ITU zone	Meine ITU-Zone
+My grid	Mein Feld
+My exchange	Mein Austausch
+From my station	Von meiner Station
+Next serial	Nächste Seriennummer
+Go on from the log	Aus dem Log weitermachen
+Sent exchange	Gesendeter Austausch
+Dupe sheet	Dupe-Liste
+QSOs in	QSOs in
+Cabrillo export	Cabrillo-Export
+Operators	Operatoren
+Club	Club
+Export Cabrillo...	Cabrillo exportieren ...
+Grayline	Graulinie
+Long path	Langweg
+CQ only	Nur CQ
+sun at my station	Sonne an meiner Station
+, in the grayline now	, gerade auf der Graulinie
+Enter your grid locator for the paths, distances and bearings.	Gib dein Feldkürzel für Wege, Entfernungen und Peilungen ein.
+New only	Nur neue
+This band	Dieses Band
+call or country	Rufzeichen oder Land
+Stations heard in the last hour (from your own decodes). Double click: call the station.	Stationen, die in der letzten Stunde gehört wurden (aus deinen eigenen Decodes). Doppelklick: Station rufen.
+Your callsign and your grid locator go into every message and every log entry.	Dein Rufzeichen und dein Feldkürzel kommen in jede Nachricht und jeden Logeintrag.
+From my position: 	Von meiner Position:
+4 or 6 characters, e.g. KO24 or KO24pq. The Map view of OnAir shows the locator of any place.	4 oder 6 Zeichen, z. B. KO24 oder KO24pq. Die Kartenansicht von OnAir zeigt das Feldkürzel jedes Ortes.
+That does not look like a callsign.	Das sieht nicht wie ein Rufzeichen aus.
+Callsign of	Rufzeichen von
+OnAir transmits only after you press Arm. It warns you when no licence is set or the signal lies outside an amateur band or your country's plan, and then leaves the decision to you: you are responsible for being allowed to transmit. Your own licence class and band plan are yours to follow.	OnAir sendet erst, nachdem du Scharf schalten gedrückt hast. Es warnt dich, wenn keine Lizenz eingestellt ist oder das Signal außerhalb eines Amateurfunkbands oder des Bandplans deines Landes liegt, und überlässt dann dir die Entscheidung: du bist dafür verantwortlich, dass du senden darfst. Deine Lizenzklasse und den Bandplan befolgst du selbst.
+You are also responsible for your hardware: overdriving the output or a long duty cycle can damage the radio. While you transmit, and for 10 minutes after, nothing is uploaded to the OnAir map server.	Auch für deine Hardware bist du verantwortlich: übersteuerter Ausgang oder ein langes Tastverhältnis können das Funkgerät beschädigen. Während du sendest und noch 10 Minuten danach wird nichts auf den OnAir-Kartenserver hochgeladen.
+Licence class	Lizenzklasse
+choose or type	auswählen oder eingeben
+Use the region of my grid	Region meines Feldes verwenden
+The band bar warns when the dial is outside your region's band.	Die Bandleiste warnt, wenn die Skala außerhalb des Bands deiner Region liegt.
+I hold an amateur licence for this callsign and will follow its rules	Ich besitze eine Amateurfunklizenz für dieses Rufzeichen und halte mich an ihre Regeln
+Without it OnAir warns you when you transmit: you are responsible for being allowed to.	Ohne sie warnt OnAir dich beim Senden: du bist dafür verantwortlich, dass du senden darfst.
+Written into the log (TX_PWR) and shown to you; OnAir does not set the rig's power.	Wird ins Log (TX_PWR) geschrieben und dir angezeigt; OnAir stellt die Leistung des Geräts nicht ein.
+Callsign lookup (optional)	Rufzeichen-Suche (optional)
+PTT: a Hamlib rig keys the transmitter over CAT; none means VOX (the rig keys on the audio). Audio out is the sound card that feeds the rig. Receive audio comes from the radio source chosen in the toolbar (an SDR, or the rig's sound card as an audio source).	PTT: ein Hamlib-Gerät schaltet den Sender über CAT ein; keiner bedeutet VOX (das Gerät schaltet über das Audio). Audioausgang ist die Soundkarte, die das Gerät speist. Der Empfangston kommt von der in der Werkzeugleiste gewählten Radioquelle (ein SDR oder die Soundkarte des Geräts als Audioquelle).
+Start with a low level and raise it until the rig shows a little power and no ALC.	Mit niedrigem Pegel beginnen und ihn erhöhen, bis das Gerät etwas Leistung und keinen ALC-Ausschlag zeigt.
+licence class	Lizenzklasse
+power	Leistung
+antenna	Antenne
+Next: pick a band in the band bar, wait for the decodes, then double click a CQ (or press F7 to answer the best one). Arm TX before the first transmission. F1 opens the guide.	Als Nächstes: in der Bandleiste ein Band wählen, auf die Decodes warten, dann ein CQ doppelklicken (oder F7 drücken, um das beste zu beantworten). Vor der ersten Aussendung Senden scharf schalten. F1 öffnet die Anleitung.
+Arm TX has no shortcut on purpose: it is always a click.	Senden scharf schalten hat absichtlich keine Tastenkombination: es ist immer ein Klick.
+Keyboard shortcuts	Tastenkürzel
+The dial frequency (MHz). The band bar below goes to the frequency you last used on that band in this mode.	Die Skalenfrequenz (MHz). Die Bandleiste darunter springt zur Frequenz, die du zuletzt in diesem Modus auf diesem Band benutzt hast.
+Receive level. Right click to calibrate it to S units (enter what a known signal reads in dBm).	Empfangspegel. Rechtsklick zum Kalibrieren in S-Stufen (gib ein, was ein bekanntes Signal in dBm anzeigt).
+dBm = dBFS +	dBm = dBFS +
+0 = not calibrated. S9 is -73 dBm below 30 MHz and -93 dBm above.	0 = nicht kalibriert. S9 ist unter 30 MHz -73 dBm und darüber -93 dBm.
+Usual	Üblich
+Back to the usual frequency of this mode on this band (forgets the remembered one).	Zurück zur üblichen Frequenz dieses Modus auf diesem Band (vergisst die gespeicherte).
+More modes	Weitere Modi
+Every other amateur mode OnAir decodes (JS8Call, SSTV, digital voice, packet, SSB / AM / FM): opens its own screen. Your log, callbook and spots stay in the Ham view.	Jeder andere Amateurfunkmodus, den OnAir dekodiert (JS8Call, SSTV, digitale Sprache, Packet, SSB / AM / FM): öffnet seine eigene Ansicht. Dein Log, Rufzeichenbuch und deine Spots bleiben in der Funkamateur-Ansicht.
+Spot sources (off by default)	Spot-Quellen (standardmäßig aus)
+Privacy: a DX cluster and the Reverse Beacon Network are telnet servers that ask for your callsign; OnAir sends only that. POTA and SOTA spots are read from their public pages; nothing about you is sent. PSK Reporter is asked which stations heard your callsign (the callsign is in the request). Nothing runs while it is off.	Datenschutz: ein DX-Cluster und das Reverse Beacon Network sind Telnet-Server, die nach deinem Rufzeichen fragen; OnAir sendet nur dieses. POTA- und SOTA-Spots werden von deren öffentlichen Seiten gelesen; über dich wird nichts gesendet. PSK Reporter wird gefragt, welche Stationen dein Rufzeichen gehört haben (das Rufzeichen steht in der Anfrage). Solange es aus ist, läuft nichts.
+DX cluster	DX-Cluster
+cluster host	Cluster-Host
+RBN (CW, RTTY)	RBN (CW, RTTY)
+RBN digital (FT8, FT4)	RBN digital (FT8, FT4)
+PSK Reporter: who hears me	PSK Reporter: wer mich hört
+Enter your callsign first: the cluster, RBN and PSK Reporter need it.	Gib zuerst dein Rufzeichen ein: Cluster, RBN und PSK Reporter brauchen es.
+Alert on needed stations	Warnung bei benötigten Stationen
+new DXCC	neues DXCC
+on a new band	auf einem neuen Band
+in a new mode	in einem neuen Modus
+new zone	neue Zone
+new state	neuer Staat
+new grid	neues Feld
+new prefix	neuer Präfix
+watch list: calls or patterns, e.g. 3Y0J VP8* */MM	Beobachtungsliste: Rufzeichen oder Muster, z. B. 3Y0J VP8* */MM
+Last alert:	Letzte Warnung:
+This band only	Nur dieses Band
+Needed only	Nur benötigte
+works split	arbeitet Split
+transmit on	senden auf
+Forget the split	Split vergessen
+Needed	Benötigt
+Ref	Ref
+Spotter	Melder
+Parks on the Air, Summits on the Air, WWFF and IOTA. While an activation runs, every logged QSO carries your reference (MY_SIG, MY_POTA_REF ...). A station picked from a POTA or SOTA spot gets its reference in the log too.	Parks on the Air, Summits on the Air, WWFF und IOTA. Während eine Aktivierung läuft, trägt jedes eingetragene QSO deine Referenz (MY_SIG, MY_POTA_REF ...). Eine Station, die aus einem POTA- oder SOTA-Spot gewählt wurde, bekommt ihre Referenz ebenfalls ins Log.
+My reference	Meine Referenz
+does not look like a reference of this program	sieht nicht wie eine Referenz dieses Programms aus
+Restart the activation now	Aktivierung jetzt neu starten
+Start the activation	Aktivierung starten
+activated	aktiviert
+QSOs still needed today	heute noch benötigte QSOs
+Export the POTA file for 	POTA-Datei exportieren für
+Upload the file at pota.app yourself; OnAir does not send it.	Lade die Datei selbst auf pota.app hoch; OnAir sendet sie nicht.
+Export the SOTA CSV	SOTA-CSV exportieren
+Hunting	Jagd
+Stations picked from POTA / SOTA spots; their reference goes into the log with the QSO.	Aus POTA- / SOTA-Spots gewählte Stationen; ihre Referenz kommt mit dem QSO ins Log.
+Clear the list	Liste leeren
+Optional. With an account at QRZ.com (XML subscription) or HamQTH, OnAir looks up the name, QTH and grid of the station you work. Your user name and password stay in OnAir's settings on this computer and are sent only to that service, over HTTPS, in the request body. Off: only the cache and your own log are used.	Optional. Mit einem Konto bei QRZ.com (XML-Abonnement) oder HamQTH sucht OnAir Name, QTH und Feld der Station, mit der du arbeitest. Dein Benutzername und dein Passwort bleiben in den Einstellungen von OnAir auf diesem Computer und werden nur an diesen Dienst gesendet, über HTTPS, im Anfragetext. Aus: nur der Cache und dein eigenes Log werden genutzt.
+Online lookup	Online-Suche
+User	Benutzer
+Calls in the cache:	Rufzeichen im Cache:
+county	Landkreis
+uses LoTW	nutzt LoTW
+uses eQSL	nutzt eQSL
+looking up...	suche ...
+lookup	Suche
+Country (ISO code)	Land (ISO-Code)
+no built-in band plan for it: the region is used	kein eingebauter Bandplan dafür: die Region wird genutzt
+Use my position: 	Meine Position verwenden:
+Antennas	Antennen
