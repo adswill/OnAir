@@ -56,6 +56,7 @@ public:
     void setSoundSystem(int mode);                       // 0 automatic (NICAM-728 or A2 when there, else the FM sound), 1 the FM / AM sound carrier only
     void setDualSound(int channel);                      // two-language NICAM or A2: 0 the first channel (sound A), 1 the second (sound B)
     void setDetector(int mode);                          // 0 automatic (synchronous when the carrier is locked), 1 envelope detector only
+    uint64_t btscRuns() const;                           // blocks the BTSC decoder has run on (diagnostics: 0 on a system that cannot carry BTSC)
     // 0 broadcast TV (amplitude modulated vision carrier, found by a search), 1 FM video as analog FPV links send it (the channel is the centre of
     // the input; the polarity is found by trial). FM needs 16 Msps or more (a 17 MHz wide signal); the picture decoder is the same.
     // 2 NBTV / mechanical television on an AM carrier, 3 the same on narrow FM: the carrier at the centre of the input (within +-50 kHz), its

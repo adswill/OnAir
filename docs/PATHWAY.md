@@ -2591,3 +2591,6 @@ New network radio type "ANAN / OpenHPSDR (Protocol 2)" (ANAN-7000DLE/8000DLE, G2
 
 ## 2026-11-30 Menus reorganised (feat49-menus)
 The Tools menu (52 entries) is now Receive, Decode, Analyse and Advanced; the feeds sit in Server > Feeds and network; Memory moved into Receive; Images only in Decode; one Guided tour and one Credits entry in Help. Alt+N opens Advanced, Alt+E opens Receive. The Simple layout and the toolbar are untouched. Table and test: app/ui/menu_groups.h, tests/app/test_menu_groups.cpp; docs/MENUS-4.9.md.
+
+## 2026-11-30 Analogue TV sound detectors only on the systems that carry them (feat49-atv-c)
+BTSC now runs only on NTSC-M and NTSC-N, so a PAL signal no longer runs the BTSC decoder (reported as about a fifth of the ATV CPU on PAL). NICAM-728 runs only on B/G, I, D/K and L, A2 only on B/G and D/K. Test: atv_sound_gate (PAL counted at zero, NTSC-M still runs BTSC and locks).
