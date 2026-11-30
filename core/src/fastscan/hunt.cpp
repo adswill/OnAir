@@ -17,7 +17,7 @@ const std::vector<HuntTarget>& huntTargets() {
         {"dmr",    "DMR",               12500,  12500,  4800,  0.12},
         {"p25",    "P25 phase 1",       12500,  12500,  4800,  0.20},
         {"nxdn",   "NXDN",              12500,  12500,  4800,  0.20},
-        {"am",     "AM airband",        25000,  25000,  0,     0.10},
+        {"am",     "AM airband",        25000,  25000,  0,     0.10, true},
     };
     return v;
 }

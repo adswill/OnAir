@@ -35,6 +35,7 @@ struct St {
     RadioProfile radio;
     std::string note;
     double parkedAt = 0;
+    FoundList found;
 } S;
 
 void join() { if (S.th.joinable() && !S.working.load()) S.th.join(); }
@@ -114,6 +115,7 @@ void tick(App& a) {
             if (a.engine.running()) a.engine.retune(a.tune); else startReceiver(a);
             a.engine.primeIq(prerollForDecoder(S.ho.takePreroll(), lk.rateHz, lk.offHz, a.tune.sampleRate));
             S.parkedAt = now;
+            S.found.seen(lk.mode, lk.freqHz, now);
         }
         return;
     }
@@ -121,6 +123,7 @@ void tick(App& a) {
         bool sqOn = true, open = true, live = false; double step = 0;
         generalScanInfo(a, sqOn, open, live, step);
         const bool carrier = (!sqOn || !live || open) && now - S.parkedAt < 600;   // no squelch to read: stay until Stop (10 min at most)
+        if (carrier && S.ho.state() == Handoff::Parked) S.found.seen(S.ho.mode(), S.ho.freqHz(), now);
         if (S.ho.tick(now, carrier) == Handoff::Resume) {   // the hang is over: the radio goes back to the sweep, nothing to click
             a.engine.stop();
             S.tune = a.tune; S.tune.sampleRate = S.radio.rateHz; S.tune.centerHz = S.fr.loHz; S.tune.bandwidthMhz = S.tune.sampleRate / 1e6;
@@ -157,6 +160,7 @@ void dropdown(App& a, double viewLoHz, double viewHiHz) {
     ImGui::BeginDisabled(!ok && !run);
     if (ImGui::Button(run ? tr("Stop") : tr("Start"))) { if (run) stop(); else if (ok) start(a, r); }
     ImGui::EndDisabled();
+    for (const Found& f : S.found.all()) ImGui::Text("%s  %.4f MHz  %.0f s ago", f.mode.c_str(), f.freqHz / 1e6, glfwGetTime() - f.lastSeenSec);
     if (!S.note.empty()) { ImGui::SameLine(); ImGui::TextUnformatted(S.note.c_str()); }
     ImGui::EndPopup();
 }

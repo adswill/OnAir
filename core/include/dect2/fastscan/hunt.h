@@ -21,7 +21,13 @@ struct HuntTarget {
     double bwHz = 12500;     // channel width
     double symRate = 0;      // symbols per second of the first rate (POCSAG also tries 512 and 2400); 0 for AM
     double confirmSec = 0.15;// the proof deadline
+    // hold policy once proven: voice = until the carrier drops + the hang; data = until minFrames decoded, or idleSec without a frame
+    bool voice = false;
+    int minFrames = 3;
+    double idleSec = 5;
 };
+// To add a mode: one row in huntTargets() (hunt.cpp: id, raster, bw, symbol rate, confirm, hold policy) and one proof in proveTarget() (hunt.cpp),
+// plus the id -> decoder key in Handoff::decoderKey(); the Scan menu, the sweep and the hand-off need nothing else.
 const std::vector<HuntTarget>& huntTargets();
 const HuntTarget* huntTarget(const std::string& id);   // nullptr when unknown
 

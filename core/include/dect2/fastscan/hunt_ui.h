@@ -4,6 +4,7 @@
 // The Scan dropdown's logic: the target list, the typed range and the one disabled line that shows the computed step, dwell and confirm.
 #pragma once
 #include "dect2/fastscan/hunt.h"
+#include <cmath>
 #include <cstdio>
 #include <string>
 #include <vector>
@@ -32,6 +33,20 @@ inline bool huntRangeFromView(double viewLoHz, double viewHiHz, FreqRange& r) {
     if (!(viewHiHz > viewLoHz) || viewLoHz <= 0) return false;
     r.loHz = viewLoHz; r.hiHz = viewHiHz; return true;
 }
+
+// What the hunt found, shown in the Scan menu: one row per mode and frequency
+struct Found { std::string mode; double freqHz = 0, lastSeenSec = 0; int frames = 0; };
+class FoundList {
+public:
+    void seen(const std::string& mode, double freqHz, double now, int frames = 0) {
+        for (auto& f : v_) if (f.mode == mode && std::fabs(f.freqHz - freqHz) < 4000) { f.lastSeenSec = now; f.frames += frames; return; }
+        v_.push_back({mode, freqHz, now, frames});
+    }
+    const std::vector<Found>& all() const { return v_; }
+    void clear() { v_.clear(); }
+private:
+    std::vector<Found> v_;
+};
 
 }  // namespace fastscan
 }  // namespace dect2

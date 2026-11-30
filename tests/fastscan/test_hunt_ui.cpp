@@ -19,6 +19,10 @@ int main() {
     const std::string l = huntLine(huntSetup(fr, *t, 0, radioProfile("rtlsdr")));
     CHECK(l.find("step") == 0 && l.find("dwell") != std::string::npos && l.find("confirm") != std::string::npos);
     printf("%s\n", l.c_str());
+    FoundList fl;
+    fl.seen("am", 131.725e6, 1.0); fl.seen("am", 131.7251e6, 3.0, 2); fl.seen("dmr", 131.725e6, 4.0);
+    CHECK(fl.all().size() == 2 && fl.all()[0].lastSeenSec == 3.0 && fl.all()[0].frames == 2);
+    CHECK(huntTarget("am")->voice && !huntTarget("dmr")->voice);
     printf(gFail ? "hunt_ui: %d FAILED\n" : "hunt_ui: all passed\n", gFail);
     return gFail ? 1 : 0;
 }
