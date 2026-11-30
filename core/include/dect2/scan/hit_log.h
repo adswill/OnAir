@@ -63,6 +63,20 @@ private:
     std::multimap<double, size_t> byFreq_;
 };
 
+// A hit that is being held: opened when the radio parks on it, finished when the hold ends (resume or stop). The duration is the time
+// between the two. Pure logic: tests/scan/test_scan_hitlog.cpp.
+class OpenHit {
+public:
+    bool open() const { return open_; }
+    void start(const HitRecord& h) { rec_ = h; rec_.durationMs = 0; open_ = true; }
+    // Ends the held hit at atMs and gives it back with its duration (never negative). False when no hit is open.
+    bool finish(int64_t atMs, HitRecord& out);
+
+private:
+    HitRecord rec_;
+    bool open_ = false;
+};
+
 // The rotated name of a log file: "hits.jsonl" with n = 2 -> "hits.2.jsonl".
 std::string hitLogRotatedName(const std::string& path, int n);
 

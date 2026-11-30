@@ -411,6 +411,7 @@ bool Hunter::run(sweep::SweepSource& src, const std::atomic<bool>* cancel, HuntL
                     lock.preroll = ring.take();
                     lock.rateHz = rate;
                     lock.offHz = off;
+                    lock.snrDb = c.snrDb;
                     st_.elapsedSec = st_.lockLatencySec = clock;
                     locked = true;
                 }

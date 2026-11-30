@@ -342,6 +342,14 @@ std::vector<HitRecord> HitIndex::near(double freqHz, double tolHz) const {
     return out;
 }
 
+bool OpenHit::finish(int64_t atMs, HitRecord& out) {
+    if (!open_) return false;
+    rec_.durationMs = std::max<int64_t>(0, atMs - rec_.atMs);
+    out = rec_;
+    open_ = false;
+    return true;
+}
+
 std::string hitLogRotatedName(const std::string& path, int n) {
     const size_t slash = path.find_last_of("/\\");
     const size_t dot = path.find_last_of('.');

@@ -140,6 +140,30 @@ static void Index() {
     CHECK(ix.size() == 0 && ix.byMode("FM").empty());
 }
 
+// park, resume: one finished row with its duration; a stray resume adds nothing; a second park is a second row; a clock that went back
+// gives 0, never a negative duration
+static void ParkResume() {
+    OpenHit oh;
+    HitRecord out;
+    CHECK(!oh.finish(kT0, out));                       // nothing open: nothing finished
+    HitRecord h = sample(kT0);
+    h.recording = "hit_20261130-101500_93.900MHz_fm.wav";
+    oh.start(h);
+    CHECK(oh.open());
+    CHECK(oh.finish(kT0 + 4200, out));                 // resume after 4.2 s
+    CHECK(!oh.open());
+    CHECK(out.atMs == kT0);
+    CHECK(out.durationMs == 4200);
+    CHECK(out.recording == "hit_20261130-101500_93.900MHz_fm.wav");
+    CHECK(!oh.finish(kT0 + 9000, out));                // a second resume does nothing
+    oh.start(sample(kT0 + 10000));                     // park again
+    CHECK(oh.finish(kT0 + 10000, out));                // stop at once: zero length
+    CHECK(out.durationMs == 0);
+    oh.start(sample(kT0 + 20000));
+    CHECK(oh.finish(kT0 + 19000, out));                // clock went back
+    CHECK(out.durationMs == 0);
+}
+
 static void RotatedNames() {
     CHECK(hitLogRotatedName("/a/hits.jsonl", 2) == "/a/hits.2.jsonl");
     CHECK(hitLogRotatedName("hits", 1) == "hits.1");
@@ -203,6 +227,7 @@ int main() {
     CsvRoundTrip();
     Index();
     RotatedNames();
+    ParkResume();
     RotationAndReadBack();
     if (gFail) { printf("%d failures\n", gFail); return 1; }
     printf("scan_hitlog OK\n");
