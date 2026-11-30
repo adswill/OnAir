@@ -6517,3 +6517,602 @@ Automatic (needs a start-of-message pattern)	自動 (メッセージ開始パタ
 1200 bit/s uncoded	1200 bit/s 非符号化
 Baud (0 = automatic)	ボー (0 = 自動)
 Shift Hz (0 = automatic)	シフト Hz (0 = 自動)
+Look %.0f°, beamwidth %.0f°, noise gain %.1f dB	見通し %.0f°、ビーム幅 %.0f°、ノイズゲイン %.1f dB
+Encrypted traffic stays as bytes; nothing is decrypted.	暗号化された通信はバイト列のまま残ります。復号は行いません。
+Plain-text channels are shown; encrypted streams only by speed and bit count. Nothing is decrypted.	平文のチャンネルは表示します。暗号化されたストリームは速度とビット数のみ表示します。復号は行いません。
+Frame structure only: the bit mapping and codes of Link 11 are not public.	フレーム構造のみ。Link 11 のビット配置と符号は公開されていません。
+channels on	チャンネル数
+Doppler tone offset	ドップラートーンのずれ
+frequency error	周波数誤差
+3G-ALE PDUs	3G-ALE PDU
+STANAG 5066 D_PDUs	STANAG 5066 D_PDU
+tone centre	トーン中心
+shift	シフト
+good / bad	良好 / 不良
+follow	追跡
+no payload heard yet	まだペイロードを受信していません
+Alt m	高度 m
+Climb m/s	上昇率 m/s
+Batt V	バッテリー V
+Sats	衛星数
+waiting for samples	サンプルを待っています
+no payload decoded yet	まだペイロードを復号していません
+frequency	周波数
+payload ID	ペイロード ID
+packet	パケット
+position	位置
+altitude	高度
+climb	上昇率
+satellites	衛星
+temperature	温度
+battery	バッテリー
+from you	あなたから
+copy sentence	文をコピー
+copy position	位置をコピー
+Sentence	文
+Payload IDs	ペイロード ID
+Custom fields (v2 bytes 21 to 29)	カスタムフィールド（v2 のバイト 21〜29）
+Defaults	初期値
+start the receiver to see balloons	受信を開始すると気球が表示されます
+%zu heard, %d active	%zu 受信、%d 有効
+span search	帯域内サーチ
+Tones Hz	トーン Hz
+Packets / syncs	パケット / 同期
+ (dial)	 (ダイヤル)
+Horus Binary	Horus Binary
+RTTY	RTTY
+Altitude against time	時間に対する高度
+Dial channel: spectrum and the tones followed	ダイヤルチャンネル：スペクトラムと追跡中のトーン
+Payloads	ペイロード
+CHANNELS	チャンネル
+How many balloons are followed at once (1: the dial channel only).	同時に追跡する気球の数（1: ダイヤルチャンネルのみ）。
+clear list	リストをクリア
+SNR of each balloon in 3 kHz. Horus Binary decodes down to about -6 dB, RTTY 100 Bd to about 0 dB.	各気球の 3 kHz 帯域での SNR。Horus Binary は約 -6 dB まで、RTTY 100 Bd は約 0 dB まで復号します。
+mirrored (LSB)	反転 (LSB)
+Threads	スレッド
+The integrations file could not be read:	連携ファイルを読み込めませんでした:
+Aircraft (ADS-B)	航空機 (ADS-B)
+ACARS	ACARS
+VDL Mode 2	VDL Mode 2
+HFDL	HFDL
+Pagers	ポケベル
+Ships (AIS)	船舶 (AIS)
+DSC	DSC
+Radiosondes	ラジオゾンデ
+GNSS	GNSS
+LoRa and mesh	LoRa とメッシュ
+Bluetooth	Bluetooth
+Drone Remote ID	ドローン Remote ID
+Signals (SARSAT, beacons, ...)	信号 (SARSAT、ビーコンなど)
+Text messages (Inmarsat-C, Aero, NAVTEX ...)	テキストメッセージ (Inmarsat-C、Aero、NAVTEX など)
+Digital voice calls (who called whom, never audio)	デジタル音声通話（誰が誰に発信したか。音声は含まない）
+Sub-GHz sensors (readings)	サブ GHz センサー（測定値）
+HF digital and CW decodes	HF デジタルと CW の復号
+FM and DAB text (now playing)	FM と DAB のテキスト（再生中）
+Finished pictures	完成した画像
+Plug-in events	プラグインのイベント
+Finished sessions	完了したセッション
+Satellite passes	衛星の通過
+Time signals	時刻信号
+Receiver status	受信機の状態
+Publish to an MQTT broker	MQTT ブローカーへ送信
+OnAir connects only to the broker you type here, and only while this is ticked. There is no default server.	OnAir は、ここに入力したブローカーにのみ、チェックが入っている間だけ接続します。初期設定のサーバーはありません。
+Broker address	ブローカーのアドレス
+e.g. 192.168.1.20 or broker.example.org	例: 192.168.1.20 または broker.example.org
+Port##mqtt	ポート##mqtt
+TLS (encrypted)	TLS（暗号化）
+Client id	クライアント ID
+empty: made up at random	空欄: ランダムに生成
+Example:	例:
+Placeholders: {family} {type} {sub} {mode} {ident} {freq_mhz} {field:NAME}	プレースホルダー: {family} {type} {sub} {mode} {ident} {freq_mhz} {field:NAME}
+Retain messages (the broker keeps the last one per topic)	メッセージを保持（ブローカーはトピックごとに最後の 1 件を保持）
+Delivery	配信
+Home Assistant discovery	Home Assistant の自動検出
+Announces five sensors (last aircraft, vessel, APRS station, pager message, radiosonde) and an online / offline state. The announcements are retained, as Home Assistant expects.	5 つのセンサー（最後の航空機、船舶、APRS 局、ポケベルメッセージ、ラジオゾンデ）とオンライン / オフライン状態を通知します。通知は Home Assistant の想定どおり保持されます。
+Discovery prefix	検出プレフィックス
+State topic base	状態トピックの基点
+Accept commands over MQTT	MQTT 経由のコマンドを受け付ける
+Subscribes to <base>/cmd/<name> and runs the receiver controls: start, stop, frequency (145.5MHz), samplerate, gain, autogain, mode, volume, mute, record (iq, audio, stop). The answer goes to <base>/cmdresult. Receive only: there is no transmit command. Anyone who can publish to your broker can retune this receiver, so give the broker a login.	<base>/cmd/<name> を購読し、受信機の操作を実行します: 開始、停止、周波数 (145.5MHz)、サンプルレート、ゲイン、自動ゲイン、モード、音量、ミュート、録音 (iq, audio, stop)。応答は <base>/cmdresult に送られます。受信専用で、送信コマンドはありません。ブローカーに発行できる人は誰でもこの受信機を選局できるため、ブローカーにはログインを設定してください。
+Send a test message	テストメッセージを送信
+Post every event to a webhook	すべてのイベントを Webhook に送信
+One JSON object per event, posted to the address you give. Sent only while this is ticked.	イベントごとに 1 つの JSON オブジェクトを、指定したアドレスに送信します。チェックが入っている間のみ送信します。
+Append every event to a JSON-lines file	すべてのイベントを JSON Lines ファイルに追記
+a path in a folder you can write to	書き込み可能なフォルダー内のパス
+Rotate at (MB, 0 = never)	ローテーションサイズ (MB、0 = なし)
+Send a test message##web	テストメッセージを送信##web
+Save decoded messages to files	復号したメッセージをファイルに保存
+Every message OnAir decodes, in every mode, is appended to a file in the folder below: one file per day per mode (for example onair-Inmarsat-C-2026-10-31.jsonl). Each record has the UTC time, mode, sender / id, frequency, signal quality and the message text with all decoded fields.	OnAir がすべてのモードで復号したメッセージは、下のフォルダー内のファイルに追記されます。モードごと・日ごとに 1 ファイル（例: onair-Inmarsat-C-2026-10-31.jsonl）。各レコードには、UTC 時刻、モード、送信者 / ID、周波数、信号品質、復号された全フィールドを含むメッセージ本文が入ります。
+a folder you can write to	書き込み可能なフォルダー
+Use the default	初期値を使う
+This is separate from the message database and from the UDP output (Settings > Server), which sends over the network and writes no file.	これはメッセージデータベースおよび UDP 出力（設定 > サーバー）とは別です。UDP 出力はネットワーク経由で送信し、ファイルは書き込みません。
+Choose what goes out. Voice entries are call records (who, which talkgroup), never audio. Encrypted traffic is not decoded, so nothing of it goes out.	送信する内容を選択します。音声の項目は通話記録（誰が、どのトークグループか）のみで、音声は含みません。暗号化された通信は復号されないため、送信されることはありません。
+At most this many events per second (0 = no limit)	1 秒あたりの最大イベント数 (0 = 制限なし)
+Saved messages	保存されたメッセージ
+Dropped (queue full):	破棄 (キューが満杯):
+over the rate limit:	レート制限超過:
+The password and tokens are stored in the integrations folder of your data folder (readable by you only). They are never put into a log, a message or this window. Nothing is sent to the OnAir map by this window.	パスワードとトークンは、データフォルダー内の連携フォルダーに保存されます（ご自身のみ読み取り可能）。ログ、メッセージ、このウィンドウには一切出力されません。このウィンドウから OnAir マップへは何も送信されません。
+Integrations	連携
+Send what OnAir decodes to other programs: MQTT (Home Assistant, Node-RED ...), a webhook or a file. Everything is off until you tick it and type the address.	OnAir が復号した内容を他のプログラムへ送信します: MQTT（Home Assistant、Node-RED など）、Webhook、ファイル。チェックを入れてアドレスを入力するまで、すべてオフです。
+Save messages	メッセージを保存
+MQTT	MQTT
+Webhook and file	Webhook とファイル
+NOW	現在
+%d min left	残り %d 分
+NEXT	次
+no programme information for this channel in the guide	番組表にこのチャンネルの番組情報がありません
+OnAir plays television that is streamed over the internet. It comes with no channels: add a playlist (M3U / M3U8) from your provider or another source you are allowed to use, or paste the address of one stream. You are responsible for what you open.	OnAir はインターネットで配信されるテレビを再生します。チャンネルは含まれていません。提供元など、利用が許可されている情報源から再生リスト（M3U / M3U8）を追加するか、ストリームのアドレスを 1 つ貼り付けてください。開くものはご自身の責任で選んでください。
+Internet TV	インターネットテレビ
+Opens: playlists (M3U / M3U8, an address or a file); HLS streams (.m3u8, live or on demand, several bitrates, AES-128); MPEG-TS over http or https; udp:// and rtp:// (also multicast).	開けるもの: 再生リスト (M3U / M3U8、アドレスまたはファイル)、HLS ストリーム (.m3u8、ライブまたはオンデマンド、複数のビットレート、AES-128)、http または https の MPEG-TS、udp:// と rtp:// (マルチキャストを含む)。
+Not yet: RTSP, DASH, fragmented MP4 (CMAF) HLS. Never: DRM protected streams (Widevine, PlayReady, FairPlay); OnAir tells you and stops.	未対応: RTSP、DASH、フラグメント MP4 (CMAF) の HLS。非対応: DRM で保護されたストリーム (Widevine、PlayReady、FairPlay)。OnAir はその旨を通知して停止します。
+OnAir comes with no channels. You are responsible for what you open; use sources you may watch.	OnAir にはチャンネルが含まれていません。開くものはご自身の責任で選び、視聴が許可されている情報源をご利用ください。
+Free public channels: the community project iptv-org (github.com/iptv-org/iptv) keeps playlists of publicly available streams. This is a text pointer, nothing is fetched from it.	無料の公開チャンネル: コミュニティプロジェクト iptv-org (github.com/iptv-org/iptv) が、公開されているストリームの再生リストを管理しています。これは文字によるリンクで、ここから何かを取得することはありません。
+If a stream says 403 or refuses to play, Advanced has User-Agent, Referer and headers. Details: docs/IPTV.md.	ストリームが 403 を返す場合や再生を拒否する場合は、詳細設定に User-Agent、Referer、ヘッダーがあります。詳細: docs/IPTV.md。
+A playlist address is added to your lists and its channels shown on the right. A single stream (HLS .m3u8, MPEG-TS over http, udp:// or rtp://, also multicast) starts playing.	再生リストのアドレスは一覧に追加され、そのチャンネルが右側に表示されます。単一のストリーム（HLS .m3u8、http の MPEG-TS、udp:// または rtp://、マルチキャストを含む）は、ただちに再生されます。
+Matched to the channels by their tvg-id. The playlist often names its own guide; it is filled in for you.	チャンネルは tvg-id で照合されます。再生リストには独自の番組表が指定されていることが多く、自動的に入力されます。
+One per line, Name: value. For example Authorization or Cookie, if your provider gives you one.	1 行に 1 つ、名前: 値 の形式で入力します。例: 提供元から指定された場合の Authorization や Cookie。
+By default OnAir refuses an https server whose certificate does not verify (self-signed, expired, wrong name) and shows the reason. Tick this to open it anyway.	初期設定では、証明書を検証できない https サーバー（自己署名、期限切れ、名前の不一致）を OnAir は拒否し、理由を表示します。チェックを入れると、そのまま開きます。
+Pick a channel in the list on the right, or add a playlist or a stream address above.	右側の一覧からチャンネルを選ぶか、上で再生リストまたはストリームのアドレスを追加してください。
+Press the ? button for what is supported and where to find free public channels.	? ボタンを押すと、対応している形式と無料の公開チャンネルの探し方が表示されます。
+No channels yet. Add a playlist on the left.	まだチャンネルがありません。左側で再生リストを追加してください。
+Set the receiver position (Settings) to see the satellites above you.	上空の衛星を表示するには、受信位置（設定）を設定してください。
+No Iridium elements in the TLE files: download them in View > Passes (the Iridium group), or paste them there.	TLE ファイルに Iridium の要素がありません。表示 > 通過（Iridium グループ）でダウンロードするか、そこに貼り付けてください。
+Iridium satellites above the horizon (grey: not heard, green: identified)	地平線上の Iridium 衛星（灰色: 未受信、緑: 識別済み）
+Receiver frequency error from the satellites:	衛星から得た受信機の周波数誤差:
+The common offset between the measured and the predicted Doppler of the identified satellites: a free frequency calibration at 1.6 GHz.	識別された衛星の、測定されたドップラーと予測されたドップラーの共通のずれ。1.6 GHz での周波数校正に使用します。
+Listening: a satellite is identified after a few ring alerts spread over 20 seconds or more.	受信中: 衛星は、20 秒以上にわたる数回のリングアラートの後に識別されます。
+none identified yet	まだ識別されていません
+Header #	ヘッダー #
+Fit	フィット
+probably	おそらく
+below horizon	地平線の下
+Every ring alert with a position as a point, for Google Earth (KML) or a GPS app (GPX)	位置を含むすべてのリングアラートを点として、Google Earth (KML) または GPS アプリ (GPX) 用に出力します
+Pager	ポケベル
+Show the ACARS messages carried in short burst data here instead of the pager messages	ポケベルメッセージの代わりに、ショートバーストデータで送られる ACARS メッセージをここに表示します
+ACARS in short burst data (%llu packets)	ショートバーストデータの ACARS（%llu パケット）
+The ACARS screen (Iridium tabs) has the filters, the aircraft list and copy / save.	ACARS 画面（Iridium タブ）には、フィルター、航空機一覧、コピーと保存があります。
+Ring alerts	リングアラート
+SBD	SBD
+Sky	空
+Emergency warning: the broadcaster has set the alert start flag (TMCC)	緊急警報: 放送局が警報開始フラグ (TMCC) を設定しました
+Each station whose beacon was valid since the receiver started: last heard, beacon frames and best SNR.	受信開始以降に有効なビーコンを受信した各局: 最後の受信、ビーコンフレーム、最良の SNR。
+callsign	コールサイン
+last heard	最後の受信
+beacons	ビーコン
+best SNR	最良の SNR
+s ago	秒前
+Auto-save pictures	画像を自動保存
+Saves each picture as a PNG once every layer of its burst is received, into the data folder under kait, named by the time it was saved.	バーストのすべてのレイヤーを受信すると、各画像を PNG で保存します。保存先はデータフォルダー内の kait で、名前は保存時刻になります。
+Before you use voice keys	音声の鍵を使う前に
+Not now	今はしない
+Passphrase	パスフレーズ
+Your keys are locked with a passphrase. Type it to unlock them. Until then nothing is decrypted.	鍵はパスフレーズでロックされています。ロックを解除するには入力してください。それまで復号は行われません。
+Your keys are locked: the key file could not be opened with this computer's keychain.	鍵がロックされています: このコンピューターのキーチェーンで鍵ファイルを開けませんでした。
+Unlock	ロック解除
+Name##k	名前##k
+Protocol##k	プロトコル##k
+Algorithm##k	アルゴリズム##k
+Hytera privacy is not an ETSI standard: the method follows the open-source DSD-FME. Enter your own key. It is checked against DSD-FME's algorithm only, not yet against a live Hytera call, and the DMR receiver does not apply it to live audio yet.	Hytera privacy は ETSI 規格ではありません。この方式はオープンソースの DSD-FME に従います。ご自身の鍵を入力してください。確認は DSD-FME のアルゴリズムに対してのみ行っており、実際の Hytera 通話ではまだ確認していません。DMR 受信機もまだライブ音声には適用していません。
+Key (hex)	鍵 (16 進)
+Reveal##keyform	表示##keyform
+Use this key for calls with (optional)	この鍵を使う通話（任意）
+Leave blank to match any. A call that carries a key id uses only the keys with that id.	空欄にすると、すべての通話に一致します。鍵 ID を含む通話は、その ID の鍵のみを使います。
+Key id##k	鍵 ID##k
+Algorithm id (e.g. 0x84)##k	アルゴリズム ID (例: 0x84)##k
+Talkgroup##k	トークグループ##k
+Unit / radio id##k	ユニット / 無線機 ID##k
+NAC (P25)##k	NAC (P25)##k
+Colour code (DMR)##k	カラーコード (DMR)##k
+Enabled##keyform	有効##keyform
+Save key	鍵を保存
+Delete the key	鍵を削除
+This cannot be undone.	この操作は元に戻せません。
+Delete ALL voice keys?	すべての音声の鍵を削除しますか？
+Every key is removed from this computer. Export them first if you want a copy.	このコンピューターからすべての鍵が削除されます。コピーが必要な場合は、先に書き出してください。
+Delete all keys	すべての鍵を削除
+This is an OnAir export locked with a passphrase. Type it to see what is inside.	これはパスフレーズでロックされた OnAir の書き出しファイルです。中身を見るには入力してください。
+to import	インポート対象
+already there	既に存在
+problems	問題
+Keys are shown masked. Nothing is imported until you press Import.	鍵は伏せ字で表示されます。インポートを押すまで何も読み込まれません。
+No keys found in that file. Columns: name,protocol,algorithm,key,keyid,algid,talkgroup,unit,nac,cc,enabled	そのファイルに鍵が見つかりません。列: name,protocol,algorithm,key,keyid,algid,talkgroup,unit,nac,cc,enabled
+Import	インポート
+Set a passphrase first.	先にパスフレーズを設定してください。
+Locked with a passphrase (.oavk)	パスフレーズでロック (.oavk)
+Plain text CSV (not protected)	平文の CSV（保護なし）
+Passphrase (8 or more characters)	パスフレーズ（8 文字以上）
+Algorithm	アルゴリズム
+Key id	鍵 ID
+Talkgroup / ID / NAC / CC	トークグループ / ID / NAC / CC
+Key	鍵
+Hide	隠す
+Reveal	表示
+Voice keys	音声の鍵
+protected by a passphrase	パスフレーズで保護されています
+protected by the 	保護方式: 
+If you reset or wiped the keychain, the old key file cannot be opened any more. You can move it aside (it is kept as keys.oavk.discarded) and start a new store.	キーチェーンをリセットまたは消去した場合、古い鍵ファイルは開けなくなります。鍵ファイルを脇に移動し（keys.oavk.discarded として保存されます）、新しい保存先を作成できます。
+Move the old key file aside	古い鍵ファイルを脇に移動
+OnAir decrypts a call only with a key you add here. A call that names a key id uses only keys with that id; a call that does not is tried against your enabled keys for its protocol, in this order. OnAir never searches for a key.	OnAir は、ここに追加した鍵でのみ通話を復号します。鍵 ID を指定した通話は、その ID の鍵のみを使います。指定がない通話は、そのプロトコルで有効な鍵を次の順で試します。OnAir が鍵を探すことはありません。
+Choose a passphrase	パスフレーズを選ぶ
+This system has no keychain OnAir can use, so your keys are locked with a passphrase you type each time OnAir starts. If you forget it the keys cannot be recovered.	このシステムには OnAir が使えるキーチェーンがないため、OnAir の起動のたびに入力するパスフレーズで鍵をロックします。パスフレーズを忘れると、鍵は復元できません。
+Set passphrase	パスフレーズを設定
+Add key...	鍵を追加...
+Lock now	今すぐロック
+Remove the keys from memory. Nothing is decrypted until you unlock them again.	メモリーから鍵を削除します。再度ロックを解除するまで復号は行われません。
+Check keys...	鍵を確認...
+Voice keys...	音声の鍵...
+Encrypted calls are decrypted only with a key you add yourself.	暗号化された通話は、ご自身で追加した鍵でのみ復号されます。
+Network time: %s	ネットワーク時刻: %s
+Locomotive code: %s, serial: %s	機関車コード: %s、シリアル: %s
+Cab end (raw): %s	運転室側 (生データ): %s
+Auto tries every channel width. The 1523 kHz width needs a sample rate of 2 Msps or more.	自動はすべてのチャンネル幅を試します。1523 kHz 幅には 2 Msps 以上のサンプルレートが必要です。
+Hop pattern	ホッピングパターン
+Counter	カウンター
+Your name on the map (optional)	地図上の名前（任意）
+empty = anonymous	空欄 = 匿名
+This is what will be sent: name = %s	送信される内容: 名前 = %s
+(none, anonymous)	(なし、匿名)
+Use 2 to 24 characters.	2〜24 文字で入力してください。
+Use only letters, digits, spaces and _ - . in the name.	名前には文字、数字、空白、_ - . のみ使用できます。
+The name cannot be a web address or e-mail address.	名前にウェブアドレスやメールアドレスは使用できません。
+That name is not allowed. Please choose another.	その名前は使用できません。別の名前を選んでください。
+This name is public. It is shown on every icon you were the last to hear, and people can search for it on the map. Leave it empty to stay anonymous.	この名前は公開されます。あなたが最後に受信した各アイコンに表示され、地図で検索できます。匿名のままにする場合は空欄にしてください。
+Use this name	この名前を使う
+Stay anonymous	匿名のままにする
+Sending as: %s	送信者名: %s
+Your name on the map: anonymous	地図上の名前: 匿名
+Your name on the map:	地図上の名前:
+Optional and public: a name shown on the icons you were the last to hear. Empty = anonymous.	任意で、公開されます。あなたが最後に受信したアイコンに表示される名前です。空欄の場合は匿名です。
+Share ham contacts on the map	地図にアマチュア無線の交信を共有
+Decoded FT8, FT4 and WSPR contacts and the QSOs you log: the callsigns, the mode, the band and the time, drawn at the centre of each station's locator square. Off until you choose it.	復号した FT8、FT4、WSPR の交信と、記録した QSO: コールサイン、モード、バンド、時刻を、各局のロケーター区画の中心に表示します。選ぶまでオフです。
+Ham contacts: use 6-character locators (about 5 x 2.5 km)	交信: 6 文字のロケーターを使う（約 5 x 2.5 km）
+By default a contact is drawn at the centre of its 4-character square (about 110 x 55 km). This draws it at the centre of the 6-character square instead. Your own position is never sent more precisely than your locator.	初期設定では、交信は 4 文字の区画（約 110 x 55 km）の中心に表示されます。これを有効にすると、6 文字の区画の中心に表示します。ご自身の位置は、ロケーターより詳しく送信されることはありません。
+Share ham contacts	交信を共有
+When this is on, positions decoded from the signals you receive are sent to map.on-air.dev so they can appear on the public map. Catalogue satellite orbits, your receiver location, drone operator locations, privacy-flagged FLARM aircraft, and the built-in test signal are not sent. Your name is not sent unless you choose to type one under Server > Your name on the map; if you do, it is public, shown on the icons you were the last to hear, and searchable. You can turn this off at any time from Server.	オンにすると、受信した信号から復号した位置が map.on-air.dev に送信され、公開地図に表示されます。衛星軌道カタログ、受信機の位置、ドローン操作者の位置、プライバシー設定された FLARM 航空機、内蔵のテスト信号は送信されません。名前は、サーバー > 地図上の名前で入力を選んだ場合を除き送信されません。入力した場合は公開され、あなたが最後に受信したアイコンに表示され、検索可能になります。サーバーからいつでもオフにできます。
+Send positions	位置を送信
+No, do not ask again	いいえ、今後は確認しない
+Connecting to server…	サーバーに接続しています…
+Retrying connecting with server	サーバーへの接続を再試行しています
+Map sharing paused while transmitting	送信中は地図への共有を一時停止しています
+Send data to map server	地図サーバーにデータを送信
+The map is at map.on-air.dev	地図は map.on-air.dev にあります
+Send decoded positions to the public map	復号した位置を公開地図に送信
+connecting	接続中
+retrying	再試行中
+Point antenna rotator	アンテナローテーターを向ける
+From me:	自局から:
+My location not set - click to set it	自局の位置が未設定です。クリックして設定
+Settings > Location: the position shown on every map, with the distance to what you receive.	設定 > 位置: すべての地図に表示される位置。受信対象までの距離も表示されます。
+Pointer:	ポインター:
+Remove the plotted aircraft, ground stations and lines from the map (the decoded lists are emptied too).	地図上の機体、地上局、線をすべて削除します（復号済みの一覧も空になります）。
+Weather picture	気象画像
+The Meteor-M or GOES picture being received, placed on the map from the satellite's orbit	受信中の Meteor-M または GOES の画像を、衛星の軌道に基づいて地図上に配置します
+opacity %.2f	不透明度 %.2f
+Export GeoTIFF + KML	GeoTIFF + KML を書き出す
+Writes the picture as a GeoTIFF (EPSG:4326), a KML ground overlay and the PNG into <data folder>/weather-overlay	画像を GeoTIFF（EPSG:4326）、KML の地上オーバーレイ、PNG として <data folder>/weather-overlay に書き出します
+Advanced##wxadv	詳細設定##wxadv
+swath km	走査幅 km
+clock shift s	時計のずれ s
+mirror left/right	左右反転
+longitude E	経度 E
+disk width %	ディスク幅 %
+No sea distress incident. A DSC distress alert, an AIS-SART, MOB or EPIRB-AIS opens one; AIS positions, NAVTEX and ships nearby join it by themselves.	海上遭難インシデントはありません。DSC 遭難警報、AIS-SART、MOB、EPIRB-AIS により開始されます。AIS の位置、NAVTEX、近くの船舶は自動的に追加されます。
+Closed incident	終了したインシデント
+INCIDENT	インシデント
+From you	あなたから
+Set the receiver position (Settings) to see distance and bearing.	距離と方位を表示するには、受信位置（設定）を設定してください。
+No position yet: neither the call nor AIS gave one.	まだ位置がありません: 通話にも AIS にも位置情報がありませんでした。
+DSC and AIS positions differ by	DSC と AIS の位置の差
+AIS age	AIS の経過時間
+Nature	種類
+DSC calls	DSC 呼び出し
+relays	中継
+acknowledged by	応答した局
+Device	機器
+Vessels nearby (they can help)	近くの船舶（支援可能）
+Vessel	船舶
+Closest approach	最接近
+Timeline	タイムライン
+about to start	まもなく開始
+in %d min	%d 分後
+in %d h %d min	%d 時間 %d 分後
+Each station sends for ten minutes every four hours. Set your position (View > Map) to see the nearest ones and when they send.	各局は 4 時間ごとに 10 分間送信します。最寄りの局と送信時刻を見るには、位置（表示 > 地図）を設定してください。
+No station on this frequency in the list.	一覧にこの周波数の局はありません。
+Next from your nearest stations: %s (%c), %s.	最寄りの局からの次の放送: %s (%c)、%s。
+Stations and times come from a community list and may be out of date. Range is usually about 400 nautical miles.	局と時刻はコミュニティのリストによるもので、古い場合があります。到達距離は通常約 400 海里です。
+No NAVTEX message yet.	まだ NAVTEX メッセージはありません。
+Nearest stations###navnear	最寄りの局###navnear
+A ship list or coast station list as CSV / TXT / TSV (for example from yaddnet.org, saved by you): MMSI, name, call sign, country, and for coast stations latitude and longitude, or a position in degrees and minutes. Delimiter and columns are found automatically; the list is merged into the local table.	船舶リストまたは海岸局リストを CSV / TXT / TSV で指定してください（例: yaddnet.org からご自身で保存したもの）。項目は MMSI、名前、コールサイン、国、海岸局の場合は緯度と経度（または度と分での位置）です。区切り文字と列は自動で判別され、リストはローカルの表に統合されます。
+known stations	既知の局
+No column of 9-digit MMSI numbers was found in this file.	このファイルに 9 桁の MMSI 番号の列が見つかりませんでした。
+tab	タブ
+semicolon	セミコロン
+bar	縦線
+spaces	空白
+comma	カンマ
+separator	区切り文字
+header row found	見出し行あり
+no header row	見出し行なし
+stations	局
+new	新規
+updated	更新
+with position	位置あり
+copy MMSI	MMSI をコピー
+Listen on %.1f kHz USB##dschf%d	%.1f kHz USB で受信##dschf%d
+Opens the General receiver in USB on this frequency. The call may name one frequency for each direction.	この周波数で USB の汎用受信機を開きます。通話では方向ごとに 1 つの周波数が指定されることがあります。
+save PNG	PNG を保存
+clear picture##faxclr	画像をクリア##faxclr
+start now##faxnow	今すぐ開始##faxnow
+Starts a picture at the current line, without phasing. Line it up with the phase control.	位相合わせをせずに、現在の行から画像を開始します。位相の調整で揃えてください。
+stop##faxstop	停止##faxstop
+Ends the picture being drawn.	描画中の画像を終了します。
+rotate	回転
+90 right##faxrr	右に 90 度##faxrr
+Turn the picture 90 degrees clockwise (key ]). Applies to the picture on the screen and to the PNGs saved from now on; the setting is remembered.	画像を時計回りに 90 度回転します（キー ]）。画面の画像と、これ以降に保存する PNG に適用されます。設定は記憶されます。
+90 left##faxrl	左に 90 度##faxrl
+Turn the picture 90 degrees counter-clockwise (key [).	画像を反時計回りに 90 度回転します（キー [）。
+180##faxr2	180 度##faxr2
+phase	位相
+Slides the whole picture sideways, wrapping round, like the phase control of other fax programs. Use it when the black bar of the left margin sits in the middle. Shown at once and applied to the PNGs you save.	他の FAX ソフトの位相調整と同様に、画像全体を横方向に回り込ませてずらします。左余白の黒い帯が中央に来ているときに使います。すぐに表示され、保存する PNG にも適用されます。
+auto##faxpha	自動##faxpha
+Finds the darkest vertical bar and moves it to the left edge.	最も暗い縦の帯を見つけ、左端に移動します。
+reset##faxphr	リセット##faxphr
+Stopped following: you tuned by hand.	追跡を停止: 手動で同調しました。
+Stopped following: the receiver was stopped.	追跡を停止: 受信機が停止しました。
+No broadcast listed for this choice.	この選択に一覧の放送はありません。
+Next: %s %s at %02d:%02d UTC, in %lld min.	次: %s %s、%02d:%02d UTC、%lld 分後
+Receiving: %s %s.	受信中: %s %s。
+Follow the schedule	スケジュールに従う
+Tunes two minutes before each broadcast of the region or station and receives it. Charts are kept by the autosave. A chart under way is never interrupted. Tuning by hand or Stop ends it.	地域または局の各放送の 2 分前に同調して受信します。チャートは自動保存で残ります。受信中のチャートが途中で切れることはありません。手動で同調するか、停止すると終了します。
+Any station	任意の局
+heard only	受信のみ
+trails	軌跡
+names	名前
+search MMSI, name, country	MMSI、名前、国で検索
+positions kept	保持している位置
+ago	前
+not heard yet	まだ受信していません
+distress	遭難
+No bookmarks yet. Press the star by the frequency to keep this one.	ブックマークはまだありません。この周波数を保存するには、周波数横の星を押してください。
+Add all (keep both)	すべて追加（両方を残す）
+Skip the ones I have	既に持っているものを飛ばす
+Replace mine with the file's	自分のものをファイルのもので置き換える
+Fill in what mine is missing	自分のものに不足している分を補う
+Could not read 	読み込めませんでした 
+Reads OnAir memories (JSON or CSV), SDR++ Frequency Manager, SDR# frequency lists, CHIRP CSV, plain frequency CSV files or 'frequency,name' lines. You see what is new and what you have already before anything is added.	OnAir のメモリー（JSON または CSV）、SDR++ の周波数マネージャー、SDR# の周波数リスト、CHIRP の CSV、単純な周波数の CSV、または 'frequency,name' 形式の行を読み込みます。追加する前に、新しいものと既に持っているものが表示されます。
+Export as...	形式を選んで書き出す...
+Writes the memories of the lists that are switched on. CHIRP and SDR# files keep repeater offsets, tones and the demodulator; OnAir files keep everything.	オンになっているリストのメモリーを書き出します。CHIRP と SDR# のファイルではリピーターのオフセット、トーン、復調方式が保持されます。OnAir のファイルではすべて保持されます。
+lines had no frequency and are left out	周波数のない行があったため除外されました
+Same frequency and mode	同じ周波数とモード
+Tick all	すべてにチェック
+Untick the ones I have	既に持っているもののチェックを外す
+have it	所持済み
+Added %zu, merged %zu, left out %zu.	追加 %zu、統合 %zu、除外 %zu。
+My lists	マイリスト
+A list is a group of memories. Switched-off lists are hidden from the panel and the quick-tune bar.	リストはメモリーのグループです。オフにしたリストはパネルとクイック同調バーに表示されません。
+That name is taken or empty.	その名前は使用済みか空欄です。
+No lists yet: give memories a group, or add a built-in list below.	リストはまだありません。メモリーにグループを付けるか、下の内蔵リストを追加してください。
+Add built-in list...	内蔵リストを追加...
+Nothing in the data for that list and region.	そのリストと地域のデータはありません。
+Bookmark stored.	ブックマークを保存しました。
+Bookmark removed.	ブックマークを削除しました。
+Listen to this too	これも受信する
+Coverage from direct receptions (1 km cells)	直接受信によるカバレッジ（1 km のセル）
+no direct reception with a position yet	位置付きの直接受信はまだありません
+cells	セル
+SNR median / best	SNR 中央値 / 最良
+Margin	マージン
+Direct messages are readable only with your own node key (Voice keys window). Others show as encrypted for the recipient.	直接メッセージは、ご自身のノード鍵（音声の鍵ウィンドウ）でのみ読めます。それ以外は受信者向けに暗号化されたものとして表示されます。
+no direct message heard yet	直接メッセージはまだ受信していません
+Watch this node	このノードを監視
+Sample jumps undone to get the CRC right: the radio dropped samples inside this frame. 0 = none.	CRC を正しくするために取り消されたサンプルの飛び: 無線機がこのフレーム内でサンプルを欠落させました。0 = なし。
+Topology	トポロジー
+Share	共有
+Per min	毎分
+Node watch (right-click a node in the node table to watch it)	ノード監視（ノード一覧で右クリックして監視）
+silent after (h, 0 off)##mw	無音の時間 (時間、0 でオフ)##mw
+battery below (%, 0 off)##mw	バッテリー残量の下限 (%、0 でオフ)##mw
+new node within (km, 0 off)##mw	新規ノードの範囲 (km、0 でオフ)##mw
+%zu nodes watched. The alerts are the automations Mesh node silent, Mesh node battery low and New mesh node near me (off until you switch them on).	%zu 台のノードを監視中。通知は自動化「Mesh node silent」「Mesh node battery low」「New mesh node near me」で行われます（オンにするまでオフ）。
+LoRaWAN packet forwarder (receive only)	LoRaWAN パケット転送（受信のみ）
+Forward LoRaWAN uplinks to my network server##lwf	LoRaWAN のアップリンクを自分のネットワークサーバーへ転送##lwf
+Semtech UDP packet forwarder: the uplinks OnAir hears go to your own gateway entry on ChirpStack or The Things Network (register a gateway with the EUI below). Downlinks are never transmitted.	Semtech UDP パケットフォワーダー: OnAir が受信したアップリンクを、ChirpStack または The Things Network にあるご自身のゲートウェイ登録へ送ります（下の EUI でゲートウェイを登録してください）。ダウンリンクが送信されることはありません。
+gateway EUI, 16 hex digits	ゲートウェイ EUI、16 桁の 16 進数
+%llu sent, %llu acknowledged, keep-alive %llu / %llu%s%s	%llu 送信、%llu 確認応答、キープアライブ %llu / %llu%s%s
+queued	待機中
+sent, waiting for the ACK	送信済み、ACK 待ち
+delivered	配信済み
+no ACK	ACK なし
+Join MeshCore again	MeshCore に再参加
+Join MeshCore	MeshCore に参加
+The name in your adverts and in front of your channel messages	広告とチャンネルメッセージの先頭に表示される名前
+key	鍵
+Your public key (the first byte is your path hash):	公開鍵（先頭のバイトは経路ハッシュ）:
+Arm transmit	送信を有効化
+Nothing goes on the air until this is on. It is off at every start of OnAir.	これがオンになるまで電波は送信されません。OnAir の起動のたびにオフになります。
+with	使用
+half duplex: the receiver pauses while it sends	半二重: 送信中は受信を一時停止します
+the receiver keeps listening	受信機は受信を続けます
+Airtime, last hour	電波の使用時間（過去 1 時間）
+Counted by OnAir since it started; the limit is the band's, not OnAir's. Nothing is blocked.	OnAir の起動後から集計しています。上限はバンドごとの規定によるもので、OnAir のものではありません。送信を遮断することはありません。
+over the duty-cycle limit of this band: stop sending	このバンドのデューティサイクル上限を超えています: 送信を停止してください
+Airtime, last hour:	電波の使用時間（過去 1 時間）:
+ (no duty-cycle limit for this frequency in OnAir's table: check your local rules)	 (OnAir の表にはこの周波数のデューティサイクル上限がありません。お住まいの地域の規則を確認してください)
+, receiver paused	、受信は一時停止中
+frames waiting: arm transmit to send them	フレームが待機中: 送信するには送信を有効化してください
+Advanced##mcadv	詳細設定##mcadv
+Path hash	経路ハッシュ
+Bytes per repeater in the path of the floods you start. 1 is the default; some regions use 2 or 3 (their preset says so)	開始するフラッドの経路における中継器ごとのバイト数。初期値は 1。地域によっては 2 または 3 を使用します（その地域のプリセットに記載されています）
+Repeater mode	中継器モード
+repeated	中継済み
+Position in adverts	広告内の位置
+Show the private key	秘密鍵を表示
+Anyone with this key can read your messages and send as you. It never leaves this computer unless you copy it.	この鍵を持つ人は、あなたのメッセージを読み、あなたとして送信できます。コピーしない限り、このコンピューターの外に出ることはありません。
+none yet (Join MeshCore makes one)	まだありません（MeshCore に参加すると作成されます）
+import: the 64 byte private key in hex	インポート: 16 進数の 64 バイト秘密鍵
+imported	インポート済み
+Remove the channel	チャンネルを削除
+#name or channel name	#名前またはチャンネル名
+key (hex or base64; none for #name)	鍵 (16 進または base64; #名前の場合は不要)
+Add channel	チャンネルを追加
+a channel with that name is already there	その名前のチャンネルは既にあります
+Contacts	連絡先
+none heard yet: a node shows here when its advert is heard	まだ受信していません。ノードの広告を受信すると、ここに表示されます
+hops	ホップ
+no route yet: messages flood	経路はまだありません: メッセージはフラッドで送られます
+route: 	経路: 
+ hops	 ホップ
+no route: flood	経路なし: フラッド
+ hops, direct	 ホップ、直接
+Reset route	経路をリセット
+Remove contact	連絡先を削除
+attempt(s)	回
+no messages on this channel yet	このチャンネルにはまだメッセージがありません
+no messages with this contact yet	この連絡先とのメッセージはまだありません
+type a message, Enter sends	メッセージを入力、Enter で送信
+Join MeshCore first: it makes your identity	まず MeshCore に参加してください: ご自身の ID が作成されます
+Send advert	広告を送信
+Tell the mesh who you are (flood: repeaters pass it on). Others add you to their contacts from it	メッシュにご自身を知らせます（フラッド: 中継器が転送します）。他の人はこれをもとにあなたを連絡先に追加します
+Advert to neighbours	近隣への広告
+A zero-hop advert: only the nodes that hear you directly	ゼロホップの広告: あなたを直接受信したノードのみ
+Pass reports##metpass	パスのレポート##metpass
+No passes yet. A pass is written when frames stop for a minute.	まだパスはありません。フレームが 1 分間止まると、パスが書き込まれます。
+Gaps	欠落
+Against similar passes	類似のパスと比較
+As received	受信したまま
+Contrast stretch	コントラスト伸張
+Thermal colours	サーマルカラー
+Stretch + brighten	伸張 + 明るさ補正
+Calls followed from this capture	このキャプチャから追跡した通話
+Caller	発信者
+Slot	タイムスロット
+Input %.0f Hz, centre %.4f MHz. Traffic channels inside the capture are followed as FM; nothing encrypted is decoded.	入力 %.0f Hz、中心 %.4f MHz。キャプチャ内の通話チャンネルは FM として追跡します。暗号化された内容は復号しません。
+Waterfall and detector resolution. A larger FFT separates the echo from the beacon line more finely and shows fainter pings, a smaller one follows short pings in time more closely. Restarts the detector.	ウォーターフォールと検出器の分解能。FFT を大きくするとエコーをビーコンの線からより細かく分離し、より弱いピングを表示します。小さくすると短いピングを時間的により正確に追跡します。検出器を再起動します。
+Analysis bandwidth around the centre. A narrower one lowers the noise, a wider one finds the beacon further from the centre. Restarts the detector.	中心周辺の解析帯域幅。狭くすると雑音が下がり、広くすると中心から離れたビーコンも見つけます。検出器を再起動します。
+Satellites seen in the GRAVES radar's reflection: lines that last longer than a meteor and sweep in Doppler, named from the bistatic Doppler curve of every satellite with known elements (Dijon to your location).	GRAVES レーダーの反射で見える衛星: 流星より長く続き、ドップラーが変化する線。軌道要素が既知の各衛星のバイスタティックなドップラー曲線から名前を付けます（ディジョンからご自身の位置まで）。
+echoes	エコー
+named	名前付き
+No orbital elements yet: open View > Passes once to download them.	軌道要素はまだありません: 表示 > 通過 を一度開いてダウンロードしてください。
+or a neighbour	または近隣局
+NavIC L5, 1176.45 MHz. Needs an L5 antenna, and the satellites are receivable around India only. Checked on simulated signals only.	NavIC L5、1176.45 MHz。L5 用アンテナが必要で、衛星はインド周辺でのみ受信できます。確認はシミュレーション信号のみで行っています。
+Subframes	サブフレーム
+Time of week	週内時刻
+Week	週
+Import stations...	局をインポート...
+A CSV with one station per line: ident, frequency in kHz, latitude, longitude, name. A heard beacon matches a station with the same ident and a frequency within 1 kHz.	1 行に 1 局の CSV: 識別子、周波数 (kHz)、緯度、経度、名前。受信したビーコンは、同じ識別子で 1 kHz 以内の周波数の局と一致します。
+Could not read that file	そのファイルを読み込めませんでした
+Lines skipped	スキップした行
+Beacons in the band	帯域内のビーコン
+Ident	識別子
+Tune to 13.56 MHz and start the receiver. NFC only carries a few centimetres: hold a loop antenna within a few cm of the reader.	13.56 MHz に同調して受信機を開始してください。NFC の通信距離は数センチです。ループアンテナをリーダーから数 cm 以内に近づけてください。
+No frames yet. NFC only carries a few centimetres: hold a loop antenna within a few cm of the reader, with the card on the reader.	まだフレームはありません。NFC の通信距離は数センチです。カードをリーダーに置いた状態で、ループアンテナをリーダーから数 cm 以内に近づけてください。
+Needs a 2.4 GHz SDR	2.4 GHz 対応の SDR が必要
+Radios that reach 2.4 GHz and work here: HackRF One / Pro, PlutoSDR (with the extended frequency range), bladeRF, LimeSDR, USRP B200 / B210 / B205mini. Not possible: RTL-SDR (up to 1.7 GHz), Airspy R2 / Mini, SDRplay RSP1A / RSPduo / RSPdx and sound cards.	2.4 GHz に対応し、ここで動作する無線機: HackRF One / Pro、PlutoSDR（周波数範囲拡張版）、bladeRF、LimeSDR、USRP B200 / B210 / B205mini。対応しないもの: RTL-SDR（1.7 GHz まで）、Airspy R2 / Mini、SDRplay RSP1A / RSPduo / RSPdx、サウンドカード。
+Tune to a channel: 2400 + N MHz (N = 0..125). 250 kbit/s, 1 and 2 Mbit/s are tried together.	チャンネルに同調: 2400 + N MHz（N = 0〜125）。250 kbit/s、1 Mbit/s、2 Mbit/s をまとめて試します。
+Enhanced ShockBurst frames of nRF24L01(+) chips (wireless mice and keyboards, sensors, toys, RC links). The address is not on the air as such: it is found by trying 3 to 5 byte addresses and accepting a frame whose CRC is valid. A frame with a CRC-8 (less certain than a CRC-16 one) is shown once it is seen three times. Frames of other 2.4 GHz systems (Bluetooth LE, Wi-Fi, Zigbee) are not ESB and give no frame.	nRF24L01(+) チップの Enhanced ShockBurst フレーム（ワイヤレスマウスとキーボード、センサー、玩具、RC リンク）。アドレスは電波上にそのままあるわけではなく、3〜5 バイトのアドレスを試して、CRC が正しいフレームを採用することで見つけます。CRC-8 のフレーム（CRC-16 より確度が低い）は、3 回見つかった時点で表示します。他の 2.4 GHz 方式（Bluetooth LE、Wi-Fi、Zigbee）のフレームは ESB ではないため、フレームは出ません。
+ESP32 radio...	ESP32 無線機...
+Use an ESP32 board with an nRF24L01+ module on USB instead of an SDR: receive and send nRF24 packets, Bluetooth LE and WiFi networks	SDR の代わりに、USB 接続の nRF24L01+ モジュール付き ESP32 ボードを使用: nRF24 パケット、Bluetooth LE、Wi-Fi ネットワークを受信・送信します
+no addresses yet	アドレスはまだありません
+by rate	速度別
+without a frame	フレームなし
+no data	データなし
+OpenSky identifier: the channel is measured, nothing is decoded	OpenSky の識別子: チャンネルを測定するのみで、復号はしません
+OpenSky's air interface is not public and its traffic is encrypted.	OpenSky の無線インターフェースは公開されておらず、通信は暗号化されています。
+analysing (about 1.5 s of signal)	解析中（約 1.5 秒の信号）
+Frequency levels	周波数レベル
+Level spread	レベルの広がり
+Occupied width (90 %)	占有帯域幅 (90 %)
+Burst period	バースト周期
+carrier on	キャリア オン
+Continuous carrier	連続キャリア
+Patches	パッチ
+none heard	受信なし
+Supergroup	スーパーグループ
+Units on this site	この拠点のユニット
+Talkgroups	トークグループ
+Follow	追跡
+Where your antenna is (decimal degrees, degrees minutes seconds, or a Maidenhead locator). It gives the distance and bearing of every aircraft. The same setting as the ADS-B screen's.	アンテナの位置（十進度、度分秒、またはマイデンヘッドロケーター）。すべての航空機の距離と方位を求めるために使います。ADS-B 画面の設定と同じです。
+ICAO	ICAO
+Type code	機種コード
+P3i proximity	P3i 近接
+Alerts once when an aircraft enters the distance and altitude band around the receiver position. Off by default.	航空機が受信機の位置の周囲の距離と高度の範囲に入ると、1 回通知します。初期設定ではオフです。
+energy on 869.525 MHz, no decodable packet yet	869.525 MHz にエネルギーあり、復号可能なパケットはまだありません
+listening on 869.525 MHz (tune it, at least 400 ksps)	869.525 MHz で受信中（同調してください、400 ksps 以上）
+Receive only. PilotAware P3i: 2-FSK 38.4 kbit/s on 869.525 MHz. Positions are what the aircraft broadcast openly. The aircraft type is shown as the raw code (its numbering is not public); no climb rate is sent.	受信のみ。PilotAware P3i: 869.525 MHz の 2-FSK 38.4 kbit/s。位置は航空機が公開で送信している内容です。機種は生のコードで表示します（その番号体系は公開されていません）。上昇率は送信されません。
+simulated aircraft around the receiver position, four made-up devices	受信機の位置の周囲のシミュレートされた航空機、架空の機器 4 台
+reports, the last 24 h	レポート（過去 24 時間）
+This station has not sent that value.	この局はその値を送信していません。
+No weather station heard yet. APRS weather stations (the blue-green ones on the map) appear here with their temperature, wind, rain, humidity and pressure.	まだ気象局を受信していません。APRS の気象局（地図上の青緑色のもの）は、気温、風、雨量、湿度、気圧とともにここに表示されます。
+Wind km/h	風速 km/h
+Gust	突風
+Rain 1 h / 24 h / today mm	雨量 1 時間 / 24 時間 / 本日 mm
+Humidity %	湿度 %
+Pressure hPa	気圧 hPa
+My callsign	自局のコールサイン
+Bulletins	速報
+No bulletin heard yet. Bulletins (BLN0-9), announcements (BLNA-Z), group bulletins and weather service bulletins (NWS, SKY, CWA, BOM) are listed here.	まだ速報を受信していません。速報 (BLN0-9)、通知 (BLNA-Z)、グループ速報、気象サービスの速報 (NWS、SKY、CWA、BOM) がここに表示されます。
+copies	件
+Only mine	自分宛てのみ
+Only the conversations with your callsign.	自局のコールサインとの会話のみ表示します。
+No APRS message heard yet. Messages between stations appear here as conversations, with their acknowledgements.	まだ APRS メッセージを受信していません。局間のメッセージは、確認応答とともに会話として表示されます。
+new to you	あなたにとって新規
+rejected	拒否
+no ack heard	確認応答を受信していません
+No digipeater heard yet. Frames show them in their path once they repeat a packet.	まだデジピーターを受信していません。パケットを中継すると、フレームの経路に表示されます。
+Digipeater	デジピーター
+Repeats	中継数
+IGate	IGate
+looping	ループ
+silent	無音
+11 m / CB band	11 m / CB 帯
+Packet on the 11 m / CB band: 27.235 MHz, FM. CB rules differ by country; check yours.	11 m / CB 帯のパケット: 27.235 MHz、FM。CB の規則は国によって異なります。お住まいの国の規則を確認してください。
+How many frames (200) and stations (300) are kept before the oldest leave. Larger lists suit a full day of monitoring; they use more memory.	最も古いものが削除されるまでに保持するフレーム数（200）と局数（300）。一覧を大きくすると 1 日分の監視に向きますが、より多くのメモリーを使います。
+Emphasis	プリエンファシス
+1200 baud tone balance. Auto (best for most): the receiver tries several mark / space weights at once and covers +-6 dB. De-emphasis: for stations sending through a microphone input (pre-emphasised; the 2200 Hz tone louder). Pre-emphasis: for a sound card on a radio's speaker output (de-emphasised; the 1200 Hz tone louder).	1200 baud のトーンバランス。自動（ほとんどの場合に最適）: 受信機が複数のマーク / スペースの重みを同時に試し、±6 dB をカバーします。デエンファシス: マイクロフォン入力で送信する局向け（プリエンファシス済み。2200 Hz のトーンが大きい）。プリエンファシス: 無線機のスピーカー出力を使うサウンドカード向け（デエンファシス済み。1200 Hz のトーンが大きい）。
+Fix bits	ビット修正
+A frame that fails its check is tried again with one wrong bit (or two in a row) corrected. More frames from weak stations; a repaired frame is marked [1 bit fixed]. Off by default: a few repaired frames could be wrong.	チェックに失敗したフレームを、1 ビット（または連続する 2 ビット）を訂正して再試行します。弱い局のフレームが増えます。修復されたフレームは [1 bit fixed] と表示されます。修復したフレームの一部が誤っている可能性があるため、初期設定ではオフです。
+Vote	多数決
+Several demodulators run side by side. When none of them gets a frame right, their copies are voted bit by bit and the few bits they disagree on are tried until the check fits. More frames at the edge of reception; frames made this way are marked [repaired by vote]. On by default.	複数の復調器を並行して動かします。どの復調器も正しいフレームを得られない場合、それぞれのコピーをビットごとに多数決し、食い違いが少ないビットを、チェックが合うまで試します。受信の端でのフレームが増えます。この方法で作ったフレームは [repaired by vote] と表示されます。初期設定ではオンです。
+FM audio	FM 音声
+Radio IQ	無線機 IQ
+Radio IQ: an SDR (or a sound card carrying IQ). FM audio: a sound card on a radio's discriminator (9600 baud too) or speaker output (1200 baud), with the sound card chosen as the radio.	無線機 IQ: SDR（または IQ を扱えるサウンドカード）。FM 音声: 無線機の弁別器（9600 baud にも対応）またはスピーカー出力（1200 baud）に接続したサウンドカード。サウンドカードを無線機として選びます。
+Channel busy %.0f %% of the last 10 minutes by %d stations	チャンネル占有 直近 10 分の %.0f %%、%d 局による
+Median gap s	中央値の間隔 s
+Shortest s	最短 s
+Airtime %	電波使用率 %
+Same text	同じ文面
+beacons fast	ビーコンが速すぎる
+big share	大きな割合
+same text again and again	同じ文面の繰り返し
+Winlink	Winlink
+Channel use	チャンネル利用
+Digipeaters	デジピーター
+bundled	同梱
+user-installed	ユーザーがインストール
+outdated	古い
+download pack	パックをダウンロード
+Fetching 	取得中 
+Everything is up to date.	すべて最新です。
+Updates available.	更新があります。
+Installed update: 	インストール済みの更新: 
+No .tsv, .csv, .txt or .json file in that folder.	そのフォルダーに .tsv、.csv、.txt、.json のファイルがありません。
+Cannot read that file (or it is larger than 64 MB).	そのファイルを読み込めません（または 64 MB を超えています）。
+Import into: %s	インポート先: %s
+%zu record(s), %zu error(s), %zu warning(s)	%zu 件のレコード、%zu 件のエラー、%zu 件の警告
+... %zu more	... 他 %zu 件
+line 	行 
+Imported: 	インポート済み: 
+A file with errors is never imported. Fix the lines above and try again.	エラーのあるファイルは決してインポートされません。上の行を修正して、もう一度お試しください。
+Dataset	データセット
+Version	バージョン
+Status / updated	状態 / 更新日
+Actions	操作
+Credit	クレジット
+View > Data packs	表示 > データパック
+Folder...	フォルダー...
+Really reset	本当にリセットしますか
+Back to the bundled data: 	同梱データに戻す: 
+Reset to bundled	同梱データにリセット
+Updates (off by default)	更新（初期設定ではオフ）
+OnAir never fetches datasets by itself. With this switched on, the buttons below fetch a small manifest (manifest.json) from the sources you list, and only from them. Each file is checked against the sha256 and size in the manifest before it is installed. The data you imported yourself is never replaced without your click.	OnAir はデータセットを自動で取得することはありません。この設定をオンにすると、下のボタンが、一覧に登録された情報源からのみ小さなマニフェスト（manifest.json）を取得します。各ファイルは、インストール前にマニフェストの sha256 とサイズで検証されます。ご自身でインポートしたデータが、ご自身のクリックなしに置き換えられることはありません。
+Allow update checks (my click only)	更新の確認を許可（クリックした時のみ）
+Offline mode	オフラインモード
