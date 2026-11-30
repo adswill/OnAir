@@ -5665,3 +5665,152 @@ Channel (0-125)	Canal (0-125)
 Data rate	Velocidad de datos
 Address width (3-5)	Ancho de dirección (3-5)
 Address (hex, first byte first)	Dirección (hex, primer byte primero)
+Auto acknowledge	Acuse automático
+Retry delay (x250 us, 0-15)	Retardo de reintento (x250 us, 0-15)
+Retries (0-15)	Reintentos (0-15)
+Payload length (0 = dynamic, 1-32)	Longitud de carga útil (0 = dinámica, 1-32)
+Power	Potencia
+Promiscuous (find unknown addresses)	Promiscuo (buscar direcciones desconocidas)
+The chip is set to a 2-byte address with no CRC and the raw bytes are searched for frames by OnAir. Sees much less than the SDR mode: only frames the chip's matcher lets through.	El chip está configurado con una dirección de 2 bytes sin CRC y OnAir busca tramas en los bytes en bruto. Ve mucho menos que el modo SDR: solo las tramas que deja pasar el filtro del chip.
+Channel (0 = hop)	Canal (0 = saltar)
+Hop time (ms)	Tiempo de salto (ms)
+Channels (bit mask 37/38/39)	Canales (máscara de bits 37/38/39)
+Active scan	Escaneo activo
+Power (0-7)	Potencia (0-7)
+Channel (11-26)	Canal (11-26)
+WiFi is receive only: this radio never transmits WiFi.	WiFi es solo recepción: esta radio nunca transmite WiFi.
+The firmware does not transmit 802.15.4 yet.	El firmware aún no transmite 802.15.4.
+Arm	Armar
+Text instead of hex	Texto en lugar de hex
+No acknowledge	Sin acuse
+Send	Enviar
+The payload is not valid hex.	La carga útil no es hex válido.
+sent	enviado
+nRF24 / ESP32 radio	Radio nRF24 / ESP32
+An ESP32 board on USB (with an nRF24L01+ module for 2.4 GHz packets) as a receiver: nRF24 packets, Bluetooth LE advertising and WiFi networks. Firmware: firmware/esp32. Not yet tried on a real board.	Una placa ESP32 por USB (con un módulo nRF24L01+ para paquetes de 2,4 GHz) como receptor: paquetes nRF24, anuncios Bluetooth LE y redes WiFi. Firmware: firmware/esp32. Aún no probado en una placa real.
+Rescan	Volver a escanear
+No USB serial port found. Plug the ESP32 in (a USB-serial driver may be needed).	No se encontró ningún puerto serie USB. Conecte el ESP32 (puede hacer falta un controlador USB-serie).
+No nRF24 module found on the SPI bus (check the wiring and the 3.3 V supply).	No se encontró ningún módulo nRF24 en el bus SPI (compruebe el cableado y la alimentación de 3,3 V).
+Auto, hopping	Automático, con saltos
+An ESP32 that is not joined to an access point sends ESP-NOW on channel 1 unless its program sets another; one joined to a network uses the network's channel. Auto steps through the channels.	Un ESP32 que no está unido a un punto de acceso envía ESP-NOW por el canal 1 salvo que su programa indique otro; uno unido a una red usa el canal de la red. Automático recorre los canales.
+Dwell	Permanencia
+Channel 14	Canal 14
+Japan only, 2484 MHz	Solo Japón, 2484 MHz
+List frames with a bad FCS	Listar tramas con FCS incorrecto
+ESP-NOW frames whose checksum failed are listed in Messages, marked; they never count as a device	Las tramas ESP-NOW con suma de control fallida se listan en Mensajes, marcadas; nunca cuentan como dispositivo
+Forget every device and message heard so far	Olvidar todos los dispositivos y mensajes oídos hasta ahora
+start the receiver to see the ESP-NOW devices around you	inicie el receptor para ver los dispositivos ESP-NOW a su alrededor
+no ESP-NOW devices yet	aún sin dispositivos ESP-NOW
+Put in front of every line you send ("Name: text"), as a Flipper puts its own name	Se antepone a cada línea que envía ("Nombre: texto"), como hace un Flipper con su propio nombre
+Encryption	Cifrado
+the Flippers' password	la contraseña de los Flipper
+key set	clave establecida
+needs 64 hex digits	necesita 64 dígitos hex
+no key yet	aún sin clave
+The key as a Flipper shows it under Key > Display:	La clave tal como la muestra un Flipper en Clave > Mostrar:
+Send with	Enviar con
+no radio that can transmit	ninguna radio que pueda transmitir
+TX gain	Ganancia TX
+The radio's own TX gain. A Flipper in the same room needs very little; the HackRF's +14 dB amplifier stays off	La ganancia TX propia de la radio. Un Flipper en la misma habitación necesita muy poca; el amplificador de +14 dB del HackRF queda apagado
+half duplex: the receiver pauses while a line is sent	semidúplex: el receptor se pausa mientras se envía una línea
+the receiver keeps listening while it sends	el receptor sigue escuchando mientras envía
+start the receiver to hear the Flippers (you can still send)	inicie el receptor para oír a los Flipper (aún puede enviar)
+nothing heard yet: on the Flipper open Apps > Sub-GHz > ESubGhzChat, the same frequency, and the same encryption	aún no se oye nada: en el Flipper abra Apps > Sub-GHz > ESubGhzChat, la misma frecuencia y el mismo cifrado
+(encrypted)	(cifrado)
+an encrypted line this key does not open (set the Flippers' password or key above)	una línea cifrada que esta clave no abre (indique arriba la contraseña o clave de los Flipper)
+a repeat of an encrypted line, dropped (as a Flipper drops it)	una repetición de una línea cifrada, descartada (como la descarta un Flipper)
+type a line for the Flippers, Enter sends	escriba una línea para los Flipper; Intro envía
+Connect a radio that can transmit (HackRF, PlutoSDR, LimeSDR, USRP, bladeRF)	Conecte una radio que pueda transmitir (HackRF, PlutoSDR, LimeSDR, USRP, bladeRF)
+sending on	enviando en
+more waiting	más en espera
+lines go out on	las líneas salen por
+, encrypted (AES-256-GCM)	, cifrado (AES-256-GCM)
+, in the clear	, en claro
+Forget the chat and the packets heard so far	Olvidar el chat y los paquetes oídos hasta ahora
+Octets	Octetos
+Payload	Carga útil
+no Flipper heard yet	aún no se oye ningún Flipper
+sending	enviando
+paused for sending	en pausa para enviar
+Chat frequency	Frecuencia del chat
+433.92 MHz is the app's default; the Flippers must all use the same frequency	433.92 MHz es el valor por defecto de la app; todos los Flipper deben usar la misma frecuencia
+Receive only. Fleet Broadcast is a 16 channel, 75 Bd multiplex sent as 1200 Bd differential BPSK from UHF military SATCOM satellites. Channel 0 is for synchronisation; the other channels are usually random-looking, encrypted data. This screen finds the carrier, the clock and the frame and shows what each channel looks like. Nothing is decoded and nothing is decrypted.	Solo recepción. Fleet Broadcast es un multiplex de 16 canales a 75 Bd, enviado como BPSK diferencial a 1200 Bd desde satélites militares UHF de SATCOM. El canal 0 es para sincronización; los demás suelen ser datos de aspecto aleatorio y cifrados. Esta pantalla encuentra la portadora, el reloj y la trama, y muestra el aspecto de cada canal. No se decodifica nada ni se descifra nada.
+sync pattern (repeats)	patrón de sincronización (se repite)
+reversals 1010...	inversiones 1010...
+idle (constant)	inactivo (constante)
+random-looking, probably encrypted: not decoded	aspecto aleatorio, probablemente cifrado: no decodificado
+not enough data	datos insuficientes
+One row per frame, newest at the bottom, one column per channel (0 on the left); a filled cell is a 1 bit.	Una fila por trama, la más nueva abajo, una columna por canal (0 a la izquierda); una celda rellena es un bit 1.
+start the receiver to look for a Fleet Broadcast carrier	inicie el receptor para buscar una portadora de Fleet Broadcast
+Clear##fbr	Borrar##fbr
+Forget the log and the symbol count	Olvidar el registro y el recuento de símbolos
+no bits yet: waiting for a BPSK carrier with a 1200 Bd clock	aún no hay bits: esperando una portadora BPSK con reloj de 1200 Bd
+Several columns of the 16-bit frame repeat, so the frame start cannot be told. The columns are shown as they come.	Varias columnas de la trama de 16 bits se repiten, así que no se puede saber el inicio de trama. Las columnas se muestran tal como llegan.
+Bits are flowing but no column repeats yet (the sync pattern of channel 0 is not published: a repeat of 3 to 64 frames is looked for). The columns are shown as they come.	Llegan bits pero aún no se repite ninguna columna (el patrón de sincronización del canal 0 no está publicado: se busca una repetición de 3 a 64 tramas). Las columnas se muestran tal como llegan.
+Col	Col
+Changes	Cambios
+Ones	Unos
+Last 64 bits (hex)	Últimos 64 bits (hex)
+Frames as 16 bit words (hex, channel 0 is the top bit, newest last)	Tramas como palabras de 16 bits (hex, el canal 0 es el bit superior, la más nueva al final)
+No plain text is expected here: the public description has never seen any on Fleet Broadcast. A random-looking channel is shown as hex and left alone.	No se espera texto claro aquí: la descripción pública nunca vio ninguno en Fleet Broadcast. Un canal de aspecto aleatorio se muestra en hex y no se toca.
+no BPSK carrier heard yet	aún no se oye ninguna portadora BPSK
+listed carrier	portadora listada
+acquisition	adquisición
+symbol clock	reloj de símbolos
+decision quality	calidad de decisión
+Last bits as received (the polarity is not published)	Últimos bits tal como se reciben (la polaridad no está publicada)
+What each part rests on:	En qué se basa cada parte:
+Carriers 250.450, 250.550 and 250.650 MHz; 16 channel, 75 Bd multiplex; differential BPSK at 1200 Bd; channel 0 for synchronisation; the other channels usually random-looking, encrypted data, sometimes KG-84; no plain text ever seen: the description on r00t.cz (Fleet Broadcast Decoder v0.5, 2009).	Portadoras 250.450, 250.550 y 250.650 MHz; multiplex de 16 canales a 75 Bd; BPSK diferencial a 1200 Bd; canal 0 para sincronización; los demás canales suelen ser datos de aspecto aleatorio y cifrados, a veces KG-84; nunca se ha visto texto claro: la descripción en r00t.cz (Fleet Broadcast Decoder v0.5, 2009).
+16 channels of 75 Bd make 1200 Bd: a frame is 16 bits, one bit per channel. A US Navy FLTSATCOM shore-terminal description also gives 75 bit/s subchannels sent time-division multiplexed at 1200 bit/s.	16 canales de 75 Bd dan 1200 Bd: una trama son 16 bits, un bit por canal. Una descripción de la estación terrestre FLTSATCOM de la US Navy también indica subcanales de 75 bit/s enviados por multiplexación temporal a 1200 bit/s.
+The software on that page is personal-use, binary only: none of it is used. Everything here is written from the description.	El software de esa página es solo binario para uso personal: no se usa nada de él. Todo esto está escrito a partir de la descripción.
+Not published, so not claimed: the sync pattern of channel 0, the pulse shape, the bit polarity, any message framing inside a channel, which satellite uses which carrier. The frame start is found as the one column of the 16-bit frame that repeats (3 to 64 frames) and taken for channel 0: that is an assumption, not a check against the real sync word. Use the polarity switch if the idle channels look swapped.	No publicado, así que no se afirma: el patrón de sincronización del canal 0, la forma del pulso, la polaridad de los bits, cualquier trama de mensaje dentro de un canal, qué satélite usa qué portadora. El inicio de trama se encuentra como la columna de la trama de 16 bits que se repite (3 a 64 tramas) y se toma por el canal 0: eso es una suposición, no una comprobación contra la palabra de sincronización real. Use el interruptor de polaridad si los canales inactivos parecen intercambiados.
+Checked only on simulated signals built from the description (the test sync pattern is our own 31-bit sequence). No real recording was available. Nothing is decrypted and nothing is transmitted. Know your local rules before receiving.	Probado solo con señales simuladas construidas a partir de la descripción (el patrón de sincronización de prueba es nuestra propia secuencia de 31 bits). No había ninguna grabación real disponible. No se descifra nada y no se transmite nada. Conozca las normas locales antes de recibir.
+Carriers (click to tune)	Portadoras (pulse para sintonizar)
+The three Fleet Broadcast carriers listed on r00t.cz. The satellite's Doppler shift of a few kHz is searched around the tuned frequency.	Las tres portadoras de Fleet Broadcast listadas en r00t.cz. El desplazamiento Doppler del satélite, de unos pocos kHz, se busca alrededor de la frecuencia sintonizada.
+Invert bits##fbr	Invertir bits##fbr
+The bit polarity is not published. Switch it when the idle channels look swapped.	La polaridad de los bits no está publicada. Cámbiela cuando los canales inactivos parezcan intercambiados.
+bearing	rumbo
+FLARM proximity	Proximidad FLARM
+Proximity alert	Alerta de proximidad
+Alerts once when an aircraft enters the distance and altitude band around the receiver position (the station). Off by default.	Avisa una vez cuando una aeronave entra en la banda de distancia y altitud alrededor de la posición del receptor (la estación). Desactivado por defecto.
+distance and +/- altitude band	banda de distancia y altitud +/-
+other station	otra estación
+outside the capture	fuera de la captura
+Go to the strongest	Ir a la más fuerte
+Moves to the strongest alternative frequency and keeps it only if the programme code (PI) is the same.	Se mueve a la frecuencia alternativa más fuerte y se queda en ella solo si el código de programa (PI) es el mismo.
+Follow automatically	Seguir automáticamente
+When this station gets weak, moves to a stronger frequency of the same programme, as a car radio does.	Cuando esta emisora se debilita, pasa a una frecuencia más fuerte del mismo programa, como hace una radio de coche.
+Census: every station at once	Censo: todas las emisoras a la vez
+Reads every station inside the capture at the same time, without tuning. A wider capture covers more of the band.	Lee todas las emisoras dentro de la captura a la vez, sin sintonizar. Una captura más ancha cubre más de la banda.
+Run census	Ejecutar censo
+needs a capture of at least 1 MHz	necesita una captura de al menos 1 MHz
+Antenna direction	Dirección de la antena
+Turn the antenna to a heading, type it, press Add reading. After 4 or more headings that go around the compass the best direction is shown.	Gire la antena a un rumbo, escríbalo y pulse Añadir lectura. Tras 4 o más rumbos que recorran la brújula se muestra la mejor dirección.
+heading (deg)	rumbo (grados)
+Add reading	Añadir lectura
+Distant stations	Emisoras lejanas
+Save DX log (CSV)	Guardar registro DX (CSV)
+Could not copy the file into the settings folder	No se pudo copiar el archivo a la carpeta de ajustes
+%d files imported, %d skipped (not TMC lists or tables).	%d archivos importados, %d omitidos (no son listas ni tablas TMC).
+Table %d%s. Locations from your table (%zu).	Tabla %d%s. Ubicaciones de su tabla (%zu).
+, enhanced mode	, modo mejorado
+Table %d%s. Locations are shown as codes: import your country's location table.	Tabla %d%s. Las ubicaciones se muestran como códigos: importe la tabla de ubicaciones de su país.
+Your location table is number %d, the station uses table %d: the names may be wrong.	Su tabla de ubicaciones es la número %d, la emisora usa la tabla %d: los nombres pueden ser incorrectos.
+No messages yet.	Aún no hay mensajes.
+diversion advised	se recomienda desvío
+%s; received %d min ago, expires in %d min	%s; recibido hace %d min, caduca en %d min
+TMC tables and log	Tablas y registro TMC
+Your files: %zu events, %zu locations (in %s).	Sus archivos: %zu eventos, %zu ubicaciones (en %s).
+Import file...	Importar archivo...
+An event list or a location table (CSV with ; , or tab, or a TISA .DAT file); the columns are found on their own	Una lista de eventos o una tabla de ubicaciones (CSV con ; , o tabulador, o un archivo TISA .DAT); las columnas se detectan solas
+Import folder...	Importar carpeta...
+Every list and table in a folder, such as the TISA exchange files (POINTS, ROADS, SEGMENTS, NAMES, OFFSETS ...)	Todas las listas y tablas de una carpeta, como los archivos de intercambio TISA (POINTS, ROADS, SEGMENTS, NAMES, OFFSETS ...)
+Remove all	Eliminar todo
+The TMC files were removed from the settings folder.	Los archivos TMC se eliminaron de la carpeta de ajustes.
+Event language	Idioma de los eventos
+Write a log (CSV and text)	Escribir un registro (CSV y texto)
+Log file...	Archivo de registro...
+No log file set: choose one and every new message is written to it.	No hay archivo de registro: elija uno y cada mensaje nuevo se escribirá en él.
+Logging to %s.csv and .txt	Registrando en %s.csv y .txt
+Now playing	Reproduciendo ahora
+Text (eRT)	Texto (eRT)
