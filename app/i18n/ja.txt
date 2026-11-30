@@ -218,6 +218,7 @@ AMATEUR - VOICE & PACKET	アマチュア無線 - 音声・パケット
 GENERAL & TOOLS	一般・ツール
 AIRCRAFT DATALINKS	航空機データリンク
 NAVAIDS & RADAR	航法援助・レーダー
+RADAR	レーダー
 DRONES & LIGHT AVIATION	ドローン・軽航空機
 NAVIGATION	航法
 MOBILE & DATA SATELLITES	移動体・データ衛星
