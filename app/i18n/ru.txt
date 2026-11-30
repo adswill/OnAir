@@ -214,6 +214,7 @@ AMATEUR - VOICE & PACKET	РАДИОЛЮБИТЕЛЬСКАЯ - ГОЛОС И ПА
 GENERAL & TOOLS	ОБЩЕЕ И ИНСТРУМЕНТЫ
 AIRCRAFT DATALINKS	ДАННЫЕ ВОЗДУШНЫХ СУДОВ
 NAVAIDS & RADAR	РАДИОНАВИГАЦИЯ И РАДАРЫ
+RADAR	РАДАРЫ
 DRONES & LIGHT AVIATION	ДРОНЫ И ЛЁГКАЯ АВИАЦИЯ
 NAVIGATION	НАВИГАЦИЯ
 MOBILE & DATA SATELLITES	МОБИЛЬНЫЕ СПУТНИКИ И ДАННЫЕ

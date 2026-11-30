@@ -80,7 +80,7 @@ Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md
 ## Modes
 
 <!-- MODES:START -->
-406 modes in 35 groups. Open a group to see every mode in it.
+406 modes in 36 groups. Open a group to see every mode in it.
 
 <details><summary><b>TV</b> (20 modes)</summary>
 
@@ -122,10 +122,9 @@ Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md
 
 </details>
 
-<details><summary><b>Aircraft Datalinks</b> (14 modes)</summary>
+<details><summary><b>Aircraft Datalinks</b> (12 modes)</summary>
 
 - **ADS-B** - ADS-B aircraft position and identity reports
-- **Mode S uplink** - Mode S uplink: interrogators, rotation periods, aircraft asked for registers, TCAS coordination
 - **Mode A/C** - Mode A/C: squawks and altitudes of aircraft answering secondary radar
 - **ACARS** - ACARS: short messages between aircraft and the ground
 - **VDL2** - VDL Mode 2: ACARS and ATN messages between aircraft and ground stations, positions on a map
@@ -137,11 +136,10 @@ Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md
 - **AeroMACS (structure)** - AeroMACS: airport data link, structure only
 - **ADS-L** - ADS-L: light aircraft conspicuity on 868 and 869.5 MHz
 - **ASTERIX** - ASTERIX: radar and ADS-B surveillance data from UDP or a file
-- **SSR interrogations (1030 MHz)** - SSR interrogations: which modes the radars around you ask, and how often
 
 </details>
 
-<details><summary><b>Navaids & Radar</b> (10 modes)</summary>
+<details><summary><b>Navaids & Radar</b> (9 modes)</summary>
 
 - **Airband** - Airband: tower, ground and ATIS voice on several channels at once
 - **VOR** - VOR: your bearing from a navigation beacon, its Morse identification and voice
@@ -149,10 +147,21 @@ Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md
 - **NDB** - NDB: the Morse identification of a long-wave navigation beacon
 - **SELCAL (aircraft tone call)** - SELCAL: which aircraft is being called on the channel
 - **GBAS VDB** - GBAS VDB: burst structure of satellite landing data
-- **Radar pulse analyser** - Radar pulses: PRI, width, stagger, antenna turn
 - **DME** - DME: distance measuring equipment beacons, pulse pairs and ident
 - **eLoran / Loran-C** - eLoran / Loran-C: 100 kHz hyperbolic navigation pulses, GRI and station arrival times
 - **ILS marker beacons (75 MHz)** - ILS marker beacons: outer, middle and inner marker tones and keying
+
+</details>
+
+<details><summary><b>Radar</b> (7 modes)</summary>
+
+- **Mode S uplink** - Mode S uplink: interrogators, rotation periods, aircraft asked for registers, TCAS coordination
+- **Marine radar (detect)** - Marine radar: rotation and pulse pattern
+- **Weather radar (detect)** - Weather radar: scan pattern and pulse timing
+- **GRAVES meteor echoes** - GRAVES: meteor echo list
+- **Radar pulse analyser** - Radar pulses: PRI, width, stagger, antenna turn
+- **CODAR / HF ocean radar** - CODAR / HF ocean radar: the coastal radar chirps on the HF bands (receive only)
+- **SSR interrogations (1030 MHz)** - SSR interrogations: which modes the radars around you ask, and how often
 
 </details>
 
@@ -167,7 +176,7 @@ Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md
 
 </details>
 
-<details><summary><b>Maritime</b> (8 modes)</summary>
+<details><summary><b>Maritime</b> (7 modes)</summary>
 
 - **AIS** - AIS: ship positions and identities
 - **VDES** - VDES: ASM frames decoded, VDE-TER bursts logged and classified
@@ -176,7 +185,6 @@ Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md
 - **Weather fax** - Weather fax: HF radiofax charts for ships
 - **Marine VHF** - Marine VHF: channel picker, scan, 16 watch, whole-span activity list, recording; regional plans (ITU, Europe
 - **ATIS (inland waterways)** - ATIS: identity of the ship that just stopped talking (country, call sign, name), message list
-- **Marine radar (detect)** - Marine radar: rotation and pulse pattern
 
 </details>
 
@@ -316,10 +324,8 @@ Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md
 
 </details>
 
-<details><summary><b>Science & Sensing</b> (17 modes)</summary>
+<details><summary><b>Science & Sensing</b> (15 modes)</summary>
 
-- **Weather radar (detect)** - Weather radar: scan pattern and pulse timing
-- **GRAVES meteor echoes** - GRAVES: meteor echo list
 - **Radio Jove bursts** - Radio Jove: burst list
 - **Beacon propagation monitor** - Beacon monitor: path class, level, Doppler spread
 - **Fading analyser** - Fading: K-factor, fade rate and depth, Doppler spread
@@ -582,13 +588,12 @@ Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md
 
 </details>
 
-<details><summary><b>HF Monitoring</b> (9 modes)</summary>
+<details><summary><b>HF Monitoring</b> (8 modes)</summary>
 
 - **EFR teleswitch** - EFR: DCF49 / DCF39 radio teleswitch telegrams
 - **UVB-76 buzzer monitor** - UVB-76: buzz rate and breaks
 - **VLF MSK transmitter monitor** - VLF MSK: carrier, bit rate, on / off
 - **Datawell Buoy HF Link** - Datawell Buoy HF Link: wave heights, periods and spectra from wave buoys on HF (receive only)
-- **CODAR / HF ocean radar** - CODAR / HF ocean radar: the coastal radar chirps on the HF bands (receive only)
 - **Shortwave** - Shortwave listening with one-click decoders: retune and they follow
 - **HF waveform ID** - HF waveform ID: what kind of HF data signal this is (an estimate; identification only)
 - **HF beacons** - HF beacons: what is open from here, band by band

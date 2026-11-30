@@ -539,6 +539,7 @@ Star reminder
 Now and then a small card asks if you would star OnAir on GitHub. Off: it never shows. Nothing is sent anywhere.
 AIRCRAFT DATALINKS
 NAVAIDS & RADAR
+RADAR
 DRONES & LIGHT AVIATION
 NAVIGATION
 MOBILE & DATA SATELLITES
