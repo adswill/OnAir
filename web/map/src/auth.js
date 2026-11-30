@@ -175,7 +175,7 @@ export function authorizeUrl(clientId, redirectUri, state) {
 }
 
 /**
- * Code -> GitHub user { id, login }; the GitHub token is used for the one /user call and then dropped (also its refresh token, when the
+ * Code -> GitHub user { id, login, createdAt, activity }; the GitHub token is used for the one /user call and then dropped (also its refresh token, when the
  * app issues expiring tokens). `fetchFn` is fetch (the tests pass a fake). Throws Error(message) on any failure.
  */
 export async function githubUser(fetchFn, clientId, clientSecret, code, redirectUri) {
@@ -193,5 +193,10 @@ export async function githubUser(fetchFn, clientId, clientSecret, code, redirect
   if (!ur.ok) throw new Error("GitHub did not say who signed in (HTTP " + ur.status + ")");
   const u = await ur.json();
   if (typeof u.id !== "number" || typeof u.login !== "string" || !/^[A-Za-z0-9-]{1,39}$/.test(u.login)) throw new Error("GitHub sent an unexpected user");
-  return { id: u.id, login: u.login };
+  // Account age for the 30-day report hold: createdAt is ms since epoch, or null when GitHub sent no usable date.
+  const created = typeof u.created_at === "string" ? Date.parse(u.created_at) : NaN;
+  const createdAt = Number.isFinite(created) ? created : null;
+  const count = (v) => (typeof v === "number" && Number.isFinite(v) && v >= 0 ? v : 0);
+  const activity = count(u.public_repos) + count(u.followers);
+  return { id: u.id, login: u.login, createdAt, activity };
 }

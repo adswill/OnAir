@@ -9,6 +9,8 @@
 // bu_tokens  SHA-256 hashes of session tokens (website sessions, and app tokens seen once) with expiry and a revoked flag
 // No IP address, home position or GitHub token is stored anywhere.
 
+import { noteAccount } from "./reports-store.js";
+
 export class SqlBadgeBackend {
   constructor(sql) {
     this.sql = sql;
@@ -75,4 +77,5 @@ export class SqlBadgeBackend {
   tokenRevokeUser(uid, kind) { this.sql.exec("UPDATE bu_tokens SET revoked = 1 WHERE uid = ? AND kind = ?", uid, kind); }
   tokenCount(uid, kind, nowSec) { const r = this.sql.exec("SELECT COUNT(*) AS n FROM bu_tokens WHERE uid = ? AND kind = ? AND revoked = 0 AND exp >= ?", uid, kind, nowSec).toArray()[0]; return r ? r.n : 0; }
   tokenPrune(nowSec) { this.sql.exec("DELETE FROM bu_tokens WHERE exp < ?", nowSec - 86400); }
+  accountSeen(uid, login, createdMs, nowMs) { noteAccount(this.sql, uid, login, createdMs, nowMs); }
 }
