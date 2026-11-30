@@ -9,10 +9,6 @@
 #include <string>
 #include <vector>
 
-namespace dect2::dvbsi { // names are not under test: the stub returns the raw bytes
-std::string dvbText(const unsigned char* p, int n, const TextContext&) { return std::string((const char*)p, (size_t)n); }
-}
-
 static int fails = 0;
 #define CHECK(c) do { if (!(c)) { std::printf("FAIL %s:%d %s\n", __FILE__, __LINE__, #c); fails++; } } while (0)
 

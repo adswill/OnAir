@@ -78,8 +78,7 @@ int main() {
     fi = p.processHard(bad, out);
     CHECK(fi.concealed && fi.gain == 0.f);
 
-    printf("%s\n", fails ? "FAILED" : "voice_conceal OK");
-    std::mt19937 g(7);
+    g.seed(7);
     // a good frame passes untouched and becomes the last good frame
     {
         FrameConcealer c;

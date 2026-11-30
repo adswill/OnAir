@@ -133,9 +133,9 @@ static void Index() {
     CHECK(ix.byMode("FM")[1].atMs == kT0 + 2000);
     CHECK(ix.byMode("DMR").size() == 1);
     CHECK(ix.byMode("AM").empty());
-    CHECK(ix.near(93900000.0, 0).size() == 1);
-    CHECK(ix.near(93900000.0, 1000000.0).size() == 2);   // 93.9 and 93.9005 MHz, not 145.5
-    CHECK(ix.near(93900000.0, 1000000.0)[1].atMs == kT0 + 2000);
+    CHECK(ix.nearFreq(93900000.0, 0).size() == 1);
+    CHECK(ix.nearFreq(93900000.0, 1000000.0).size() == 2);   // 93.9 and 93.9005 MHz, not 145.5
+    CHECK(ix.nearFreq(93900000.0, 1000000.0)[1].atMs == kT0 + 2000);
     ix.clear();
     CHECK(ix.size() == 0 && ix.byMode("FM").empty());
 }

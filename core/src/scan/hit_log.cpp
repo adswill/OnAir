@@ -333,7 +333,7 @@ std::vector<HitRecord> HitIndex::byMode(const std::string& mode) const {
     return out;
 }
 
-std::vector<HitRecord> HitIndex::near(double freqHz, double tolHz) const {
+std::vector<HitRecord> HitIndex::nearFreq(double freqHz, double tolHz) const {
     std::vector<size_t> idx;
     for (auto it = byFreq_.lower_bound(freqHz - tolHz); it != byFreq_.end() && it->first <= freqHz + tolHz; ++it) idx.push_back(it->second);
     std::sort(idx.begin(), idx.end());

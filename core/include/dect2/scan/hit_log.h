@@ -55,7 +55,7 @@ public:
     const std::vector<HitRecord>& all() const { return rows_; }
     std::vector<HitRecord> byMode(const std::string& mode) const;
     // hits within tolHz of freqHz (tolHz 0: the same frequency only)
-    std::vector<HitRecord> near(double freqHz, double tolHz) const;
+    std::vector<HitRecord> nearFreq(double freqHz, double tolHz) const;
 
 private:
     std::vector<HitRecord> rows_;
