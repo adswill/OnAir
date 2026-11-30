@@ -150,7 +150,7 @@ double Learn::pNow(double f, double now) const {
     };
     double avgDays = 0;   // the same hour on every day of the week: a daily habit shows even when each weekday bucket holds little
     for (int d = 0; d < 7; d++) avgDays += smooth(d) / 7.0;
-    const double rate = fade * std::max(smooth(i / 24), 1.5 * avgDays);
+    const double rate = fade * std::max(smooth(i / 24), 3.0 * avgDays);
     double p = 1.0 - std::exp(-rate);
     const double rec = now >= c->lastSeen ? std::exp(-(now - c->lastSeen) / 900.0) : 1.0;
     p += (1.0 - p) * 0.5 * rec;
