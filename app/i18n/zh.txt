@@ -11326,7 +11326,7 @@ Talk s	通话秒
 Talkers	通话人
 %zu encrypted	%zu 条加密
 emergency	紧急
-Opens the recording in your sound player://n%s	在系统声音播放器中打开录音：//n%s
+Opens the recording in your sound player:\n%s	在系统声音播放器中打开录音：\n%s
 Numbers (talkgroups or radio IDs), ranges like 3100-3199, callsigns, or prefixes like LY*.\nSeparate them with commas or new lines. A call matches when its target or its source does.	号码（通话组或电台 ID）、范围（如 3100-3199）、呼号或前缀（如 LY*）。\n用逗号或换行分隔。呼叫的目标或来源匹配即算命中。
 Play only the allow list	只播放允许列表
 Off: every call is played (scan). On: only the calls on the allow list.	关：播放所有呼叫（扫描）。开：只播放允许列表中的呼叫。
