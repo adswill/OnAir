@@ -8,6 +8,7 @@
 #include "panels/journaline_view.h"
 #include "panels/enhance_ui.h"
 #include "state/results_export.h"
+#include "ui/kit/kit.h"
 #include "dect2/dab/dab_announce.h"
 #include "dect2/dab/dab_fig.h"
 #include "dect2/dab/slide_fit.h"
@@ -547,6 +548,11 @@ static std::string programmeText(const DabEnsemble& ens, const DabService& sv) {
 static void dabRecordUi(App& a, const DabEnsemble& ens) {
     const DabRecStats rs = a.engine.dabAudio().recording();
     const DabAudioStats au = a.rx.dab.audio;
+    {   // a recording that stopped by itself goes to the message log once, not onto the panel
+        static std::string loggedRecErr;
+        if (rs.error.empty()) loggedRecErr.clear();
+        else if (rs.error != loggedRecErr) { a.engine.log("DAB recording stopped: " + rs.error); loggedRecErr = rs.error; }
+    }
     sectionHeader(Ic::Record, "Recording");
     kit::recordingsButton("dab", "dab-recordings");
     if (!rs.active) {
@@ -574,8 +580,7 @@ static void dabRecordUi(App& a, const DabEnsemble& ens) {
             if (ImGui::Checkbox("Label log", &a.dabRecLog)) plat::prefs().setB("dabRecLog", a.dabRecLog);
             if (ImGui::IsItemHovered()) ImGui::SetTooltip("Also write the dynamic labels, with the time, to a text file beside the recording");
         }
-        if (!rs.error.empty()) { ImGui::PushTextWrapPos(0); ImGui::TextColored(pal::badRed(), "stopped: %s", rs.error.c_str()); ImGui::PopTextWrapPos(); }
-        if (!a.dabRecErr.empty()) { ImGui::PushTextWrapPos(0); ImGui::TextColored(pal::badRed(), "%s", a.dabRecErr.c_str()); ImGui::PopTextWrapPos(); }
+        if (!a.dabRecErr.empty()) kit::warnLine(3, a.dabRecErr.c_str());   // the user's Record press failed: needs action
         if (au.sub < 0) ImGui::TextDisabled("play a DAB or DAB+ station to record it");
     } else {
         if (ImGui::Button("Stop")) a.engine.dabAudio().stopRecording();
@@ -601,14 +606,12 @@ static void dabAnnouncementUi(App& a, const DabEnsemble& ens) {
     }
     if (ImGui::Checkbox("Follow to other frequencies", &a.dabFollow)) plat::prefs().setB("dabFollow", a.dabFollow);
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("When the signal is lost for a few seconds, look for the station on the other frequencies of its ensemble and on the other ensembles that carry it (frequency information of the broadcast)");
-    if (a.dabFollowing) { ImGui::PushTextWrapPos(0); ImGui::TextColored(pal::warnAmber(), "signal lost: looking on other frequencies"); ImGui::PopTextWrapPos(); }
+    if (a.dabFollowing) kit::warnLine(2, tr("signal lost: looking on other frequencies"));
     else if (a.dabFollow && !a.dabAlts.empty()) ImGui::TextDisabled("%zu alternative frequencies known", a.dabAlts.size());
     if (a.dabAnnActive) {
         std::string who = "sub-channel " + std::to_string(a.dabAnnSub);
         for (const auto& kv : ens.services) for (const auto& c : kv.second.comps) if (c.subId == a.dabAnnSub) who = kv.second.label;
-        ImGui::PushTextWrapPos(0);
-        ImGui::TextColored(pal::warnAmber(), "%s: %s", dabAnnouncementTypeName(a.dabAnnType), who.c_str());
-        ImGui::PopTextWrapPos();
+        kit::warnLine(1, (std::string(dabAnnouncementTypeName(a.dabAnnType)) + ": " + who).c_str());
         if (ImGui::SmallButton("Back to the station")) {
             a.dabAnnSuspended = true; a.dabAnnActive = false;
             dabPlaySub(a, a.dabUserSub);
@@ -724,6 +727,7 @@ void dabStations(App& a) {
     ImGui::Spacing();
     dabAnnouncementUi(a, ens);
     if (!video) dabRecordUi(a, ens);
+    kit::warnFlush();   // one warning line for the announcement, signal, and recording lines above
     ImGui::Spacing();
     {   // a "now playing" box where the video preview sits in the other modes
         const float vh = std::max(60.f, ImGui::GetContentRegionAvail().y - 30.f);
@@ -900,7 +904,7 @@ static void dabCensusSection(App& a) {
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("With a capture of several MHz: reads every Band III ensemble in it at once, no scanning. Click a channel to listen."));
     if (!on) return;
     const auto rows = a.engine.dabCensusRows();
-    if (rows.empty()) { ImGui::TextDisabled("%s", tr("No ensemble in the capture yet (needs at least 3 MHz of Band III).")); return; }
+    if (rows.empty()) { kit::warnLine(0, tr("No ensemble in the capture yet (needs at least 3 MHz of Band III).")); return; }
     if (ImGui::BeginTable("##dabcens", 6, ImGuiTableFlags_RowBg | ImGuiTableFlags_Borders | ImGuiTableFlags_SizingStretchProp)) {
         ImGui::TableSetupColumn(tr("Channel")); ImGui::TableSetupColumn(tr("Ensemble")); ImGui::TableSetupColumn(tr("Services")); ImGui::TableSetupColumn(tr("SNR")); ImGui::TableSetupColumn(tr("Level")); ImGui::TableSetupColumn(tr("TII")); ImGui::TableHeadersRow();
         int id = 0;
@@ -952,6 +956,7 @@ void dabAutoScan(App& a) { App::DabScan& s = a.dabScan; s.running = true; s.idx 
 void dabScanTab(App& a) {
     App::DabScan& s = a.dabScan;
     dabCensusSection(a);
+    kit::warnFlush();
     const bool run = a.engine.running();
     { ImGui::PushTextWrapPos(0); ImGui::TextDisabled("Tunes through the 38 Band III channels (5A to 13F) and lists the ensembles with their stations. Channels without DAB are left after 0.7 s, so it takes 30 s to a minute."); ImGui::PopTextWrapPos(); }
     ImGui::Spacing();
