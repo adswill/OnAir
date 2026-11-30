@@ -21,30 +21,33 @@ int main() {
     std::vector<int8_t> levels(N);
     for (auto& l : levels) l = (int8_t)p25::dibitToSym((int)(rng() & 3));
 
-    // (1) constant envelope at the instants, and phase steps decoded back to the dibits
+    // matched RRC on receive (the TX and RX RRC pair gives a raised cosine, zero ISI at the symbol instants)
     std::vector<cf32> y = p25CqpskModulate(levels, rate, 1.0, 0.2, span);
     CHECK(y.size() == (N + 2 * (size_t)span) * sps, "length %zu", y.size());
+    const std::vector<double> g = p25RrcTaps(sps, 0.2, span);
+    auto matched = [&](size_t symbolIdx) {   // matched-filter output at the instant of output symbol symbolIdx
+        const size_t m = (symbolIdx + (size_t)span) * sps;
+        cf32 acc(0.f, 0.f);
+        for (int j = -span * sps; j <= span * sps; j++) acc += y[m + j] * (float)g[(size_t)(j + span * sps)];
+        return acc;
+    };
+
+    // (1) constant envelope at the instants after the matched filter, and phase steps decoded back to the dibits
     float mn = 1e9f, mx = 0.f;
     for (size_t k = 2 * span; k + 2 * span < N; k++) {
-        const float m = std::abs(y[(k + span) * sps]);
+        const float m = std::abs(matched(k));
         mn = std::fmin(mn, m); mx = std::fmax(mx, m);
     }
-    printf("instant magnitude min %.3f max %.3f ratio %.3f\n", mn, mx, mx / mn);
-    CHECK(mn > 0.f && mx / mn < 1.5f, "magnitude ratio %.3f", mx / mn);
+    printf("matched instant magnitude min %.3f max %.3f ratio %.3f\n", mn, mx, mx / mn);
+    CHECK(mn > 0.f && mx / mn < 1.1f, "magnitude ratio %.3f", mx / mn);
 
-    // matched RRC on receive (the pair gives zero ISI at the instants), then the differential phase of consecutive instants
-    const std::vector<double> g = p25RrcTaps(sps, 0.2, span);
+    // differential phase of consecutive matched-filter instants
     const double unit = 3.14159265358979323846 / 4;
     int bad = 0, odd = 0, checked = 0;
     double worst = 0;
     for (size_t k = 2 * span + 1; k + 2 * span < N; k++) {
         cf32 z[2];
-        for (int q = 0; q < 2; q++) {
-            const size_t m = (k - 1 + (size_t)q + span) * sps;
-            cf32 acc(0.f, 0.f);
-            for (int j = -span * sps; j <= span * sps; j++) acc += y[m + j] * (float)g[(size_t)(j + span * sps)];
-            z[q] = acc;
-        }
+        for (int q = 0; q < 2; q++) z[q] = matched(k - 1 + (size_t)q);
         const double d = std::arg(z[1] * std::conj(z[0]));
         const double steps = d / unit;
         const int qs = ((int)std::lround(steps) % 8 + 8) % 8;
