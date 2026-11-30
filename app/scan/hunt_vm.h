@@ -16,7 +16,8 @@ namespace huntvm {
 struct Row {
     double freqHz = 0;
     std::string mode;     // empty: not proven yet
-    std::string proof;    // one line: why it counts
+    std::string guess;    // not proven: the best guess, shown grey as "maybe ..." (empty: none)
+    std::string proof;    // one line: why it counts, or the numbers behind an unknown row
     int hits = 0;
     double lastSec = 0;   // clock of the last time it was heard
     bool proven = false, locked = false, star = false;
@@ -76,6 +77,14 @@ public:
         Row r; r.freqHz = freqHz; r.mode = mode; r.proof = proof; r.proven = !mode.empty(); r.hits = 1; r.lastSec = now;
         rows_.push_back(r);
         return rows_.back();
+    }
+    // A candidate no proof confirmed: an unknown row with its guess and evidence (a proven row on the same frequency keeps its proof)
+    Row& unknown(double freqHz, const std::string& guess, const std::string& evidence, double now) {
+        Row* r = find(freqHz);
+        if (!r) { Row fresh; fresh.freqHz = freqHz; fresh.hits = 0; rows_.push_back(fresh); r = &rows_.back(); }
+        r->hits++; r->lastSec = now;
+        if (!r->proven) { r->guess = guess; r->proof = evidence; }
+        return *r;
     }
     const Row* find(double freqHz) const { for (const Row& r : rows_) if (std::fabs(r.freqHz - freqHz) < 4000) return &r; return nullptr; }
     Row* find(double freqHz) { for (Row& r : rows_) if (std::fabs(r.freqHz - freqHz) < 4000) return &r; return nullptr; }

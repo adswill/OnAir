@@ -44,6 +44,7 @@ struct St {
     bool held = false, skip = false;       // Hold keeps the parked channel; Skip goes back to the sweep now
     double hangEnd = 0, startedAt = 0, hopsPerSec = 0;
     std::atomic<int> passes{0}, learned{0};
+    std::vector<HuntUnknown> unknowns;     // failed candidates from the worker, drained into the book by tick() (under mu)
     Handoff::State prevSt = Handoff::Idle;
     dect2::scan::LockoutBook locks;        // frequencies the user locked out (perm)
     dect2::scan::SpurDb spurs;             // learned steady carriers, drawn as ticks on the spectrum
@@ -101,6 +102,7 @@ bool start(App& a, const std::vector<FreqRange>& rs, int target, double bwKhz) {
     S.cfg.bwHz = S.bwKhz * 1e3;
     S.cfg.maxSec = 1e9;
     S.cfg.calibrate = true;
+    S.cfg.onUnknown = [](const HuntUnknown& u) { std::lock_guard<std::mutex> l(S.mu); S.unknowns.push_back(u); };
     S.ranges = rs; S.cur = 0; S.held = S.skip = false; S.passes = 0; S.learned = 0; S.startedAt = glfwGetTime();
     S.hopsPerSec = huntSetup(r, *huntTarget(S.cfg.target), S.bwKhz * 1e3, S.radio).hopsPerSec;
     S.note.clear(); S.haveLock = false;
@@ -152,6 +154,9 @@ void stop() {
 void tick(App& a) {
     if (!S.active.load()) return;
     const double now = glfwGetTime();
+    std::vector<HuntUnknown> unk;
+    { std::lock_guard<std::mutex> l(S.mu); unk.swap(S.unknowns); }
+    for (const HuntUnknown& u : unk) S.book.unknown(u.freqHz, u.guess, u.evidence, now);
     bool got = false;
     HuntLock lk;
     { std::lock_guard<std::mutex> l(S.mu); if (S.haveLock) { lk = std::move(S.lock); S.haveLock = false; got = true; } }
@@ -216,7 +221,7 @@ void dropdown(App& a, double viewLoHz, double viewHiHz) {
     ImGui::BeginDisabled(!ok && !run);
     if (ImGui::Button(run ? tr("Stop") : tr("Start"))) { if (run) stop(); else if (ok) ::start(a, std::vector<FreqRange>{r}, S.target, S.bwKhz); }
     ImGui::EndDisabled();
-    for (const huntvm::Row& f : S.book.rows()) ImGui::Text("%s  %.4f MHz  %.0f s ago", f.mode.c_str(), f.freqHz / 1e6, glfwGetTime() - f.lastSec);
+    for (const huntvm::Row& f : S.book.rows()) ImGui::Text("%s  %.4f MHz  %.0f s ago", f.proven ? f.mode.c_str() : (f.guess.empty() ? "unknown" : f.guess.c_str()), f.freqHz / 1e6, glfwGetTime() - f.lastSec);
     if (!S.note.empty()) { ImGui::SameLine(); ImGui::TextUnformatted(S.note.c_str()); }
     ImGui::EndPopup();
 }

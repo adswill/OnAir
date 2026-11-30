@@ -8,6 +8,7 @@
 #pragma once
 #include "dect2/fastscan/plan.h"
 #include "dect2/sweep/sweep.h"
+#include <functional>
 #include <string>
 #include <vector>
 
@@ -28,6 +29,8 @@ struct HuntTarget {
 };
 // To add a mode: one row in huntTargets() (hunt.cpp: id, raster, bw, symbol rate, confirm, hold policy) and one proof in proveTarget() (hunt.cpp),
 // plus the id -> decoder key in Handoff::decoderKey(); the Scan menu, the sweep and the hand-off need nothing else.
+// kHuntAnyId is not a mode: it runs every other registered proof in registry order and holds on the first one that proves.
+inline constexpr const char* kHuntAnyId = "any";
 const std::vector<HuntTarget>& huntTargets();
 const HuntTarget* huntTarget(const std::string& id);   // nullptr when unknown
 
@@ -49,13 +52,19 @@ HuntSetup huntSetup(const FreqRange& range, const HuntTarget& t, double userBwHz
 double fastHopSec(const RadioProfile& r, double settleSec, double blockBytes, double lookSec);
 
 // ---- stage 2: proof ----
-struct Proof { bool ok = false; double score = 0; std::string what; };
+struct Proof { bool ok = false; double score = 0; std::string what; std::string mode; };   // mode: the proving target's id (empty unless ok)
 // iq: a capture at rateHz of the hop; offHz: the channel's offset from the centre. The deadline is the caller's (how much it captured).
 Proof proveTarget(const HuntTarget& t, const cf32* iq, size_t n, double rateHz, double offHz);
 
 // ---- stage 1 ----
 struct HuntCandidate { double offHz = 0, snrDb = 0, bwHz = 0; };
 std::vector<HuntCandidate> huntLook(const cf32* iq, size_t n, double rateHz, const HuntTarget& t, double bwHz, double thresholdDb);
+
+// ---- a candidate no proof confirmed: an unknown Found row ----
+// guess: the mode id whose partial proof scored at least kHuntGuessMin (empty: no guess); evidence: one line with that proof's numbers
+struct HuntUnknown { double freqHz = 0, snrDb = 0, bwHz = 0; std::string guess, evidence; };
+inline constexpr double kHuntGuessMin = 0.9;   // a partial proof this close to the full one; weaker evidence stays "unknown" with its numbers
+HuntUnknown describeUnknown(const cf32* iq, size_t n, double rateHz, double offHz, double freqHz, const HuntCandidate& c);
 
 struct HuntConfig {
     FreqRange range;
@@ -66,6 +75,8 @@ struct HuntConfig {
     double maxSec = 60;      // give up (simulated or real seconds counted from capture and settle)
     double settleSec = -1;
     bool calibrate = false;  // run sweep::calibrateSettle on the path before the first hop
+    // called on every candidate that failed its proof (the first one per frequency carries the guess; later ones repeat it)
+    std::function<void(const HuntUnknown&)> onUnknown;
 };
 struct HuntStats {
     double elapsedSec = 0, lockLatencySec = 0;
