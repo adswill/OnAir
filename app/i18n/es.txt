@@ -5964,3 +5964,152 @@ Zoomed in, the visible part of the band gets its own transform (mixed down and d
 Zoom FFT bins at most	Bins de la FFT de zoom como máximo
 The zoom transform asks for about four bins per pixel of the view at most this many. Lower saves CPU on very wide windows.	La transformada de zoom pide como máximo unos cuatro bins por píxel de la vista, hasta esta cantidad. Un valor menor ahorra CPU en ventanas muy anchas.
 How vivid the colours are, apart from the level range: 0 is grey, 100% the map as it is, 200% twice as saturated (double click: 100%)	Lo vivos que son los colores, aparte del rango de niveles: 0 es gris, 100% (el mapa tal cual), 200% (el doble de saturación) (doble clic: 100%)
+Look %.0f°, beamwidth %.0f°, noise gain %.1f dB	Mirar %.0f°, ancho de haz %.0f°, ganancia de ruido %.1f dB
+Played (RadioText+ songs)##fmpl	Canciones reproducidas (RadioText+)##fmpl
+Identify: on###idbtn	Identificar: activado###idbtn
+Identify###idbtn	Identificar###idbtn
+Whole span: on###widebtn	Espectro completo: activado###widebtn
+Whole span###widebtn	Espectro completo###widebtn
+Whole span: on###mtvbtn	Espectro completo: activado###mtvbtn
+Whole span###mtvbtn	Espectro completo###mtvbtn
+Zoom FFT: decimated by %d to %.4g kHz, %zu bins of %.3g Hz	FFT de zoom: diezmada por %d a %.4g kHz, %zu bins de %.3g Hz
+Zoom FFT: idle (the full-band bins are fine enough for this view)	FFT de zoom: inactiva (los bins de banda completa son suficientemente finos para esta vista)
+Window	Ventana
+The window of the display transforms. Hann: the usual. Blackman-Harris and Nuttall: less leakage beside strong signals, slightly wider bins. Flat top: true levels of tones, wide bins. Rectangular: the narrowest bins, the most leakage.	La ventana transforma la pantalla. Hann: la habitual. Blackman-Harris y Nuttall: menos fuga junto a señales fuertes, bins algo más anchos. Flat top: niveles reales de los tonos, bins anchos. Rectangular: los bins más estrechos, la mayor fuga.
+Overlap	Solapamiento
+How much long transforms share with the one before. Auto keeps about 30 rows a second and limits 512k and 1M to 3/4. Less overlap: fewer rows a second and less CPU.	Cuánto comparten las transformadas largas con la anterior. Automático mantiene unas 30 filas por segundo y limita 512k y 1M a 3/4. Menos solapamiento: menos filas por segundo y menos CPU.
+Resolution readout	Lectura de resolución
+Hz per bin of the lines drawn and Hz per pixel of the view, at the bottom right of the spectrum	Hz por bin de las líneas dibujadas y Hz por píxel de la vista, abajo a la derecha del espectro
+Soft zoom (the look before 4.0)	Zoom suave (el aspecto anterior a 4.0)
+Zoomed in, the waterfall is stretched and its levels blended between bins, and the trace curves between bins. Off: sharp steps, a texel per pixel.	Con zoom, la cascada se estira y sus niveles se mezclan entre bins, y la traza se curva entre bins. Desactivado: escalones nítidos, un texel por píxel.
+Noise blanker	Silenciador de ruido
+Blank impulse noise	Silenciar ruido impulsivo
+Removes short strong clicks (ignition, power lines, switching supplies) from the samples before the spectrum and the decoder. Off by default: it can hurt strong wideband signals.	Elimina chasquidos cortos y fuertes (encendido, líneas eléctricas, fuentes conmutadas) de las muestras antes del espectro y del decodificador. Desactivado por defecto: puede perjudicar a señales de banda ancha fuertes.
+%.2f%% blanked	%.2f%% silenciado
+A sample this many times the mean level starts a blank: lower catches weaker clicks but may cut signal peaks	Una muestra tantas veces por encima del nivel medio inicia un silenciado: un valor menor capta chasquidos más débiles, pero puede recortar picos de señal
+How long each blank lasts after a click: as short as removes the click	Cuánto dura cada silenciado tras un chasquido: lo más corto que elimine el chasquido
+Drag on spectrum	Arrastrar en el espectro
+Tune (like SDR++)	Sintonizar (como SDR++)
+Press to tune there and drag to keep tuning (Shift or Ctrl: fine steps). Drag the frequency scale, right- or middle-drag, or turn the wheel over the scale to pan.	Pulsa para sintonizar ahí y arrastra para seguir sintonizando (Mayús o Ctrl: pasos finos). Arrastra la escala de frecuencias, arrastra con el botón derecho o central, o gira la rueda sobre la escala para desplazarte.
+Pan (old OnAir)	Desplazar (OnAir antiguo)
+A drag moves the view, a click tunes	Arrastrar mueve la vista, un clic sintoniza
+Spectrum click (a pan past the band retunes the radio)	Clic en el espectro (desplazarse más allá de la banda resintoniza la radio)
+Retune radio	Resintonizar radio
+Move the radio to the clicked frequency (the usual behaviour)	Mueve la radio a la frecuencia pulsada (el comportamiento habitual)
+Decode offset only	Solo desplazamiento de decodificación
+Keep the radio centre fixed and shift the decoder to the clicked frequency (avoid moving the LO / DC spike)	Mantiene fijo el centro de la radio y desplaza el decodificador a la frecuencia pulsada (evita mover el OL / el pico de DC)
+Dragging moves the tuned frequency instead	Arrastrar mueve en cambio la frecuencia sintonizada
+Off: dragging past the band moves the radio and the view, the tuned frequency stays. On: the tuned frequency travels with the radio.	Desactivado: arrastrar más allá de la banda mueve la radio y la vista, la frecuencia sintonizada se mantiene. Activado: la frecuencia sintonizada viaja con la radio.
+Decode shift %+.1f kHz	Desplazamiento de decodificación %+.1f kHz
+Centre decode	Centrar decodificación
+Per Hz (the noise floor stays put when the FFT size changes)	Por Hz (el suelo de ruido no cambia al cambiar el tamaño de la FFT)
+Levels as power per hertz: a bigger FFT splits the noise into narrower bins, which per bin reads lower; per Hz the floor stays where it is. Off: per FFT bin, as before.	Niveles como potencia por hercio: una FFT mayor reparte el ruido en bins más estrechos, que por bin se leen más bajos; por Hz el suelo se mantiene donde está. Desactivado: por bin de FFT, como antes.
+The demodulator bandwidth is wider than the recording: no room to move the tune box.	El ancho de banda del demodulador es mayor que la grabación: no hay espacio para mover la caja de sintonía.
+The tune box stops at the edge of the recorded band (the passband must stay inside it).	La caja de sintonía se detiene en el borde de la banda grabada (la banda de paso debe quedar dentro).
+The passband touches the edge of the recorded band.	La banda de paso toca el borde de la banda grabada.
+the mode's own step	el paso propio del modo
+Waterfall paused: scroll back through the rows	Cascada en pausa: desplázate hacia atrás por las filas
+power (dBm/Hz)	potencia (dBm/Hz)
+power (dBm/bin)	potencia (dBm/bin)
+power (dBFS/Hz)	potencia (dBFS/Hz)
+RBW	RBW
+bin	bin
+  zoom FFT	  FFT de zoom
+Spectrum###specbtn	Espectro###specbtn
+Share this channel...	Compartir este canal...
+Adds this channel from your last scan to the public list. You see exactly what is sent first.	Añade este canal de tu último escaneo a la lista pública. Antes ves exactamente lo que se envía.
+Add a marker here	Añadir un marcador aquí
+Remove this marker	Quitar este marcador
+Clear all markers	Borrar todos los marcadores
+A narrow band-stop at this frequency, in front of the spectrum and the decoders: a birdie is removed. The spectrum shows the signal after the notch, so it reads low there. Edit or remove it in the Auto gain options (Notches).	Un rechazo de banda estrecho en esta frecuencia, delante del espectro y de los decodificadores: se elimina el birdie (una señal espuria fija). El espectro muestra la señal después del notch, así que ahí se lee baja. Edítalo o quítalo en las opciones de ganancia automática (Notches).
+Waterfall colour range (automatic, on the noise floor). Drag to move it, scroll to widen or narrow it.	Rango de color de la cascada (automático, según el suelo de ruido). Arrastra para moverlo, desplázate para ensancharlo o estrecharlo.
+Waterfall colour range. Drag to move it, scroll to widen or narrow it, double click for automatic.	Rango de color de la cascada. Arrastra para moverlo, desplázate para ensancharlo o estrecharlo, doble clic para automático.
+Paused###wfbtn	Pausado###wfbtn
+Waterfall###wfbtn	Cascada###wfbtn
+Performance	Rendimiento
+OpenGL runs in software here (%s): the processor draws every frame, beside the receiver.	OpenGL funciona por software aquí (%s): el procesador dibuja cada fotograma, junto al receptor.
+Use low-power drawing	Usar dibujo de bajo consumo
+Keep full drawing	Mantener dibujo completo
+View > Low-power drawing changes it later.	Ver > Dibujo de bajo consumo lo cambia más tarde.
+Low-power drawing	Dibujo de bajo consumo
+Set by ONAIR_LOW_POWER_DRAW or --low-power-draw for this run.	Definido por ONAIR_LOW_POWER_DRAW o --low-power-draw para esta ejecución.
+A lower frame rate cap and a simpler aircraft map (no trails). For computers without a graphics driver (software OpenGL).	Un límite de fotogramas por segundo más bajo y un mapa de aeronaves más simple (sin estelas). Para equipos sin controlador gráfico (OpenGL por software).
+Ghost: compare with an earlier spectrum	Fantasma: comparar con un espectro anterior
+Draws a stored earlier spectrum faintly behind the live line and shades the signals that are new since then	Dibuja tenuemente un espectro anterior guardado tras la línea en vivo y sombrea las señales nuevas desde entonces
+Save snapshot now	Guardar instantánea ahora
+snapshot saved	instantánea guardada
+nothing to save: start the receiver first	nada que guardar: inicia primero el receptor
+Advanced##ghostadv	Avanzado##ghostadv
+Compare with	Comparar con
+(choose)	(elegir)
+Highlight new signals	Resaltar señales nuevas
+New above (dB)	Nueva por encima de (dB)
+Auto snapshot every (h, 0 = off)	Instantánea automática cada (h, 0 = desactivada)
+Keep the newest	Conservar las más recientes
+%d snapshots	%d instantáneas
+No spectrum yet: start a receiver	Aún no hay espectro: inicia un receptor
+Frozen (Space)	Congelado (Espacio)
+%.4f MHz, %.1f s ago: click to tune	%.4f MHz, hace %.1f s: clic para sintonizar
+%.4f MHz, %.1f s ago	%.4f MHz, hace %.1f s
+Waterfall: 3D view, colour map, intensity range, speed and pause	Cascada: vista 3D, mapa de color, rango de intensidad, velocidad y pausa
+Reset view	Restablecer vista
+Back to the flat spectrum and waterfall (the waterfall history is kept)	Vuelve al espectro y a la cascada planos (se conserva el historial de la cascada)
+Camera back to the chosen angle and zoom (double click does the same)	La cámara vuelve al ángulo y al zoom elegidos (el doble clic hace lo mismo)
+3D view	Vista 3D
+The history as a landscape: drag to orbit, Shift or right drag to pan, wheel to zoom, Ctrl+wheel for the height, click to tune	El historial como paisaje: arrastra para orbitar, Mayús o arrastre derecho para desplazar, rueda para zoom, Ctrl+rueda para la altura, clic para sintonizar
+Reset view##wf3dpop	Restablecer vista##wf3dpop
+Freeze	Congelar
+Rows	Filas
+How many rows of the history stand in the landscape (beyond 512 they build up while the view is open)	Cuántas filas del historial forman el paisaje (más allá de 512 se acumulan mientras la vista está abierta)
+Height	Altura
+Smooth	Suavizar
+Peak ridge	Cresta de picos
+Shading	Sombreado
+%d x %d grid, %d quads; last build %.1f ms%s	Malla de %d x %d, %d cuadriláteros; última construcción %.1f ms%s
+ (low power)	 (bajo consumo)
+areas	áreas
+polygon points	puntos del polígono
+GOES-N / O / P LRIT (BPSK 293.883 ksym/s): the older series, now retired or stored; recordings and spare satellites.	GOES-N / O / P LRIT (BPSK 293.883 ksym/s): la serie anterior, ahora retirada o almacenada; grabaciones y satélites de reserva.
+GOES-16 / 18 / 19 HRIT and EMWIN (BPSK 927 ksym/s). Point a dish (about 1 m, or a grid antenna) at the satellite with an LNA and a 1.7 GHz filter at the feed; the signal is far below the noise of a plain antenna.	GOES-16 / 18 / 19 HRIT y EMWIN (BPSK 927 ksym/s). Apunta una parabólica (de unos 1 m, o una antena de rejilla) al satélite con un LNA y un filtro de 1.7 GHz en el alimentador; la señal está muy por debajo del ruido de una antena sencilla.
+GOES-R HRIT, 927 ksym/s	GOES-R HRIT, 927 ksym/s
+GOES-N/O/P LRIT, 293.883 ksym/s	GOES-N/O/P LRIT, 293.883 ksym/s
+Both links carry the same CCSDS frames and LRIT files; only the symbol rate and the frequency differ.	Ambos enlaces llevan las mismas tramas CCSDS y archivos LRIT; solo cambian la tasa de símbolos y la frecuencia.
+No platform rows found: use address, name, lat, lon, agency.	No se han encontrado filas de plataformas: usa las columnas address, name, lat, lon, agency.
+Loaded %zu platform names (%zu rows skipped).	Cargados %zu nombres de plataformas (%zu filas omitidas).
+Appends every message to hrdcp.csv in the data folder, also when nobody watches the screen.	Añade cada mensaje a hrdcp.csv en la carpeta de datos, también cuando nadie mira la pantalla.
+No message yet. Tune 402.3 MHz (the HRDCP part of the Meteosat regional band, 402.2 to 402.435 MHz) with 0.25 Msps or more: platforms send in their assigned time slots, once every few minutes to once an hour.	Aún no hay mensajes. Sintoniza 402.3 MHz (la parte HRDCP de la banda regional de Meteosat, 402.2 a 402.435 MHz) con 0.25 Msps o más: las plataformas envían en sus franjas asignadas, cada pocos minutos o una vez por hora.
+Meteosat and Himawari platforms: 402.0 to 402.435 MHz, centre 402.22 MHz.	Plataformas Meteosat y Himawari: 402.0 a 402.435 MHz, centro 402.22 MHz.
+Sequence	Secuencia
+1200 bit/s, offset QPSK, convolutional and Reed-Solomon code	1200 bit/s, QPSK desplazado, código convolucional y Reed-Solomon
+message	mensaje
+sequence	secuencia
+alert	alerta
+self-timed	autotemporizado
+gzip	gzip
+compressed	comprimido
+not compressed	sin comprimir
+health	estado
+check	comprobación
+CRC good	CRC correcto
+CRC bad	CRC incorrecto
+code frames	tramas de código
+byte errors corrected	errores de byte corregidos
+binary	binario
+bytes (hex)	bytes (hex)
+Import names...##dcsnm	Importar nombres...##dcsnm
+Loads a CSV of platform names: address (8 hex digits), name, latitude, longitude, agency. The file is kept in the data folder, and the names replace the addresses.	Carga un CSV de nombres de plataformas: address (8 dígitos hex), name, latitude, longitude, agency. El archivo se guarda en la carpeta de datos y los nombres sustituyen a las direcciones.
+Meteosat HRDCP 402.3 MHz	Meteosat HRDCP 402.3 MHz
+The HRDCP assignments lie in 402.2005 - 402.4345 MHz: 0.25 Msps around 402.3 MHz holds them all.	Las asignaciones HRDCP están entre 402.2005 y 402.4345 MHz: 0.25 Msps alrededor de 402.3 MHz las abarca todas.
+Relay downlink 1679.85 MHz	Enlace descendente de relé 1679.85 MHz
+Meteosat / Himawari 402.22 MHz	Meteosat / Himawari 402.22 MHz
+Uplink 401.85 MHz	Enlace ascendente 401.85 MHz
+The satellite retransmits the uplink carriers around 1679.85 MHz: one dish hears a hemisphere of platforms. Tested on simulated signals only.	El satélite retransmite las portadoras de subida alrededor de 1679.85 MHz: una parabólica escucha un hemisferio de plataformas. Probado solo con señales simuladas.
+Auto (from the band)	Automático (según la banda)
+How the channel numbers are counted: NESDIS (GOES), EUMETSAT TD 16 table 11 (Meteosat), or none for Himawari (JMA publishes frequencies only). Auto uses GOES below 402.0 MHz and Meteosat from there up.	Cómo se cuentan los números de canal: NESDIS (GOES), EUMETSAT TD 16 tabla 11 (Meteosat), o ninguno para Himawari (JMA solo publica frecuencias). Automático usa GOES por debajo de 402.0 MHz y Meteosat desde ahí hacia arriba.
+Meteosat high rate data collection platforms: a 2 s carrier, then the message at 1200 bit/s offset QPSK with a convolutional and a Reed-Solomon code and a CRC, on a 3 kHz assignment of 402.2 to 402.435 MHz. The 8-digit hex address names the platform.	Plataformas de recogida de datos de alta velocidad de Meteosat: una portadora de 2 s y luego el mensaje a 1200 bit/s QPSK desplazado con código convolucional, Reed-Solomon y CRC, en una asignación de 3 kHz entre 402.2 y 402.435 MHz. La dirección hex de 8 dígitos identifica la plataforma.
+The test signal is HRDCP platforms at 402.2945 and 402.3245 MHz; the noise is set as Eb/N0.	La señal de prueba son plataformas HRDCP en 402.2945 y 402.3245 MHz; el ruido se fija como Eb/N0.
+Access flags: ACS %s, NECI %s	Indicadores de acceso: ACS %s, NECI %s
+set	activado
+not set	desactivado
+Cell reselection: CBQ %s, reselect offset %d dB, temporary offset %d dB, penalty time code %d	Reselección de celda: CBQ %s, desplazamiento de reselección %d dB, desplazamiento temporal %d dB, código de tiempo de penalización %d
+SI13: BCCH change mark %d, SI change field %d, RAC %d, SPGC CCCH support %s, priority access threshold %d, network control order %d	SI13: marca de cambio BCCH %d, campo de cambio SI %d, RAC %d, soporte SPGC CCCH %s, umbral de acceso prioritario %d, orden de control de red %d
