@@ -421,8 +421,8 @@ void scannerWindow(App& a) {
 }
 
 void scannerButton(App& a) {
-    if (ImGui::SmallButton(tr("Scanner (highly experimental)..."))) a.scanViewOpen = true;
-    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("HIGHLY EXPERIMENTAL: step through a list of frequencies and modes, or a band, and stop on activity"));
+    if (ImGui::SmallButton(tr("Sweep scanner..."))) a.sweepOpen = true;
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Sweeps a band and stops on activity"));
 }
 
 // the hit log for the results file (results_ui.cpp): kept until its Clear

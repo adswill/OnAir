@@ -206,7 +206,6 @@ struct App {
     bool stationHealthOpen = false;     // the station health report window (View > Station health; app/panels/station_health_ui.cpp)
     bool voiceScoutOpen = false;
     bool sweepOpen = false;             // the sweep scanner window (View > Sweep scanner)
-    bool scanViewOpen = false;          // the merged Scanner view: memory table + scan list + tones (View > Scanner)
     bool scannerOpen = false;           // the scanner window (View > Scanner, highly experimental)
     bool schedulerOpen = false;         // Tools > Scheduler: timed and satellite-pass jobs that tune, record and restore (app/panels/scheduler_ui.cpp)
     bool recmgrOpen = false;            // Tools > Recordings: the recordings manager (app/panels/recmgr_ui.cpp)
@@ -1310,12 +1309,11 @@ std::string scanModeKey(const ModeDef& m);         // scanner_ui.cpp: the mode k
 int scanModeIndex(const std::string& key);         // its index in kModes, -1 when this build has no such mode
 struct ScanSeed { double mhz = 0; std::string mode, name; double dwellSec = 2; bool priority = false, lockout = false; };
 void scannerLoadList(App& a, const std::vector<ScanSeed>& list, bool openClassic = true);   // scanner_ui.cpp: replaces the scan list (the memory scan), opens the window and starts it
-// the merged Scanner view (scan_view_ui.cpp) drives the scanner's machine through these (scanner_ui.cpp)
+// the scanner machine (scanner_ui.cpp): the Scanner view was removed in 4.9, these stay for the Sweep and classic paths
 struct ScanLive { bool running = false; int state = 0 /* 0 idle 1 listening 2 active 3 hang */; double mhz = 0; std::string mode, name, what; bool priority = false; int entry = -1; float levelDb = 0; uint64_t hitSeq = 0; };
 ScanLive scannerLive();
 void scannerControl(App& a, int what);                                  // 0 stop, 1 skip, 2 lockout the current channel
 void scannerTuning(float squelchDb, double hangSec, double holdMaxSec, double prioritySec);
-void scanViewWindow(App& a);                                            // scan_view_ui.cpp: the merged Scanner view (a.scanViewOpen)
 void selectMode(App& a, int family, const char* subId = nullptr);
 // After setMode() on a running receiver: true when only a retune is needed (General <-> decoder, same radio, same rate: ui/mode_switch.h). oldFam/oldDev: before setMode.
 bool modeSwitchKeepsRadio(App& a, int oldFam, int oldDev);
