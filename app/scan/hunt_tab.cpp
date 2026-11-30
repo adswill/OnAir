@@ -188,7 +188,7 @@ void spectrum(App& a, const huntrun::HuntView& v, const huntvm::CatchCard& cc, I
         if (tr) {
             const dect2::scan::TraceSnapshot sn = tr->snapshot();
             const float yTop = topY + kit::px(40), yBot = axisY - kit::px(2);
-            const double dbSpan = std::max(1.0, sn.topDb - sn.floorDb);
+            const double dbSpan = std::max(1.0, sn.topAboveDb);   // each point is shown above its own floor
             std::vector<ImVec2> line;
             for (size_t j = 0; j <= sn.db.size(); j++) {
                 if (j == sn.db.size() || std::isnan(sn.db[j])) {
@@ -196,7 +196,7 @@ void spectrum(App& a, const huntrun::HuntView& v, const huntvm::CatchCard& cc, I
                     line.clear();
                     continue;
                 }
-                const float py = yBot - (yBot - yTop) * (float)std::min(1.0, std::max(0.0, (sn.db[j] - sn.floorDb) / dbSpan));
+                const float py = yBot - (yBot - yTop) * (float)std::min(1.0, std::max(0.0, sn.aboveDb[j] / dbSpan));
                 line.push_back(ImVec2(X(sn.pointHz(j)), py));
             }
             if (v.active && sn.headHz >= r.loHz && sn.headHz <= r.hiHz) dl->AddLine(ImVec2(X(sn.headHz), topY), ImVec2(X(sn.headHz), axisY), col(k.accent, 0.8f), kit::px(1.5f));

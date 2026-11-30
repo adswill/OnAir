@@ -19,6 +19,8 @@ struct TraceSnapshot {
     double hopsPerSec = 0;          // over the trailing window
     double floorDb = 0, topDb = 0;  // lowest and highest seen point (the vertical scale)
     std::vector<double> db;         // one per point; NaN where the range is not swept yet
+    std::vector<double> aboveDb;    // one per point: db minus that point's own slow floor (NaN where not swept)
+    double topAboveDb = 0;          // highest aboveDb: the vertical scale of the sweep
     double pointHz(size_t j) const { return loHz + ((double)j + 0.5) * (hiHz - loHz) / (double)db.size(); }
 };
 
@@ -35,6 +37,7 @@ private:
     static double rateOf(const std::deque<double>& t);
     double lo_, hi_, window_;
     std::vector<double> db_;
+    std::vector<double> floor_;     // per point: falls at once to a lower level, rises only slowly (see addHop)
     double head_ = 0;
     std::deque<double> times_;
     mutable std::mutex mu_;

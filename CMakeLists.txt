@@ -1709,6 +1709,9 @@ if(DECT2_BUILD_TESTS)
   add_executable(test_scan_trace tests/scan/test_scan_trace.cpp)   # the sweep trace of a range: hop placement, latest-wins stitching, sweep head, hop rate over the window, bad input
   target_link_libraries(test_scan_trace PRIVATE dect2core)
   add_test(NAME scan_trace COMMAND test_scan_trace)
+  add_executable(test_scan_floor_per_bin tests/scan/test_scan_floor_per_bin.cpp)   # the sweep trace's per-point floor: one notch does not lift the range, a signal reads above its own floor
+  target_link_libraries(test_scan_floor_per_bin PRIVATE dect2core)
+  add_test(NAME scan_floor_per_bin COMMAND test_scan_floor_per_bin)
   add_executable(test_scan_unknown tests/scan/test_scan_unknown.cpp)   # hunt: candidates that fail their proof (guess, evidence, Unknown rows) and the "any" target (first proof that proves)
   target_include_directories(test_scan_unknown PRIVATE core/include app)
   target_link_libraries(test_scan_unknown PRIVATE dect2core)

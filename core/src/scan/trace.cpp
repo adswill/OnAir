@@ -9,9 +9,14 @@
 namespace dect2 {
 namespace scan {
 
+namespace {
+constexpr double kFloorRiseDb = 0.05;   // how far a point's floor may climb per hop
+}
+
 SpectrumTrace::SpectrumTrace(double loHz, double hiHz, size_t points, double windowSec)
     : lo_(loHz), hi_(hiHz), window_(windowSec > 0 ? windowSec : 5),
-      db_(points ? points : 1, std::numeric_limits<double>::quiet_NaN()) {}
+      db_(points ? points : 1, std::numeric_limits<double>::quiet_NaN()),
+      floor_(db_.size(), std::numeric_limits<double>::quiet_NaN()) {}
 
 void SpectrumTrace::addHop(double centreHz, double rateHz, double usableHz, const double* power, size_t n, double tSec) {
     if (!power || n < 2 || !(rateHz > 0) || !(usableHz > 0) || !(hi_ > lo_)) return;
@@ -28,7 +33,11 @@ void SpectrumTrace::addHop(double centreHz, double rateHz, double usableHz, cons
         if (std::fabs(off) > usableHz / 2) continue;
         long bin = std::lround(off / binHz) + (long)(n / 2);
         bin = std::clamp(bin, 0L, (long)n - 1);
-        db_[j] = 10.0 * std::log10(std::max(power[bin], 1e-30));
+        const double level = 10.0 * std::log10(std::max(power[bin], 1e-30));
+        db_[j] = level;
+        // the local floor: a deep notch pulls it down at once, a signal only lifts it by kFloorRiseDb per hop
+        double& f = floor_[j];
+        f = std::isnan(f) ? level : std::min(f + kFloorRiseDb, level);
     }
 }
 
@@ -49,11 +58,15 @@ TraceSnapshot SpectrumTrace::snapshot() const {
     s.loHz = lo_; s.hiHz = hi_; s.headHz = head_;
     s.hopsPerSec = rateOf(times_);
     s.db = db_;
+    s.aboveDb.assign(db_.size(), std::numeric_limits<double>::quiet_NaN());
     bool any = false;
-    for (double v : db_) {
+    for (size_t j = 0; j < db_.size(); j++) {
+        const double v = db_[j];
         if (std::isnan(v)) continue;
         if (!any) { s.floorDb = s.topDb = v; any = true; }
         else { s.floorDb = std::min(s.floorDb, v); s.topDb = std::max(s.topDb, v); }
+        s.aboveDb[j] = v - floor_[j];
+        s.topAboveDb = std::max(s.topAboveDb, s.aboveDb[j]);
     }
     return s;
 }
