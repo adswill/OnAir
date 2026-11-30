@@ -56,7 +56,6 @@
 3 app/panels/antenna.cpp
 1 app/panels/audio_cleanup_ui.cpp
 1 app/panels/autogain_ui.cpp
-1 app/panels/automation_ui.cpp
 5 app/panels/backup_ui.cpp
 4 app/panels/credits_ui.cpp
 1 app/panels/diag_ui.cpp
@@ -66,15 +65,15 @@
 3 app/panels/insight_ui.cpp
 5 app/panels/modebuilder_ui.cpp
 5 app/panels/msgdb_ui.cpp
-2 app/panels/passes_ui.cpp
+1 app/panels/passes_ui.cpp
 7 app/panels/protolab_ui.cpp
 6 app/panels/radio_ui.cpp
-12 app/panels/signallab_ui.cpp
+8 app/panels/signallab_ui.cpp
 2 app/panels/station_health_ui.cpp
 1 app/panels/station_ui.cpp
 1 app/panels/tvrec_ui.cpp
 1 app/panels/tx_panel.cpp
-4 app/panels/tx_payload_ui.cpp
+2 app/panels/tx_payload_ui.cpp
 6 app/panels/tx_studio.cpp
 3 app/panels/update_ui.cpp
 1 app/panels/videogen_modes_ui.cpp
@@ -107,7 +106,7 @@
 2 app/ui/input_map.cpp
 2 app/ui/kit/record_rules_ui.cpp
 3 app/ui/kit/session_list.cpp
-3 app/ui/learn.cpp
+1 app/ui/learn.cpp
 1 app/ui/mode_visibility.cpp
 7 app/ui/settings_window.cpp
 3 app/ui/toolbar.cpp
