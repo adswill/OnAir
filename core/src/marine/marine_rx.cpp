@@ -449,6 +449,8 @@ void MarineReceiver::clearFax() {
     p_->fax.reset();                 // takes the decoder's own lock, so it is safe while the receiver thread pushes audio
     p_->faxClearReq = true;
 }
+void MarineReceiver::faxStartNow() { p_->fax.startNow(); }
+void MarineReceiver::faxStopNow() { p_->fax.stopNow(); }
 void MarineReceiver::clearResults() { clearMessages(); clearFax(); }
 std::string MarineReceiver::saveResults() const {
     std::lock_guard<std::mutex> lk(p_->telMu);

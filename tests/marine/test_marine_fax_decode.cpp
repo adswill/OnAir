@@ -154,6 +154,46 @@ int main() {
         printf("after a clear in mid-picture: %dx%d corr %.3f\n", fin.width, fin.height, q.meanCorr);
         FCHECK(fin.height == 61 && q.ok && q.meanCorr > 0.97, "after the clear the next picture is %d rows, corr %.3f", fin.height, q.meanCorr);
     }
+    // Start now: no start tone and no phasing in the audio. Nothing comes out until the operator starts a picture; from then on the
+    // picture is drawn from the current line (the 2.5 s point is a line start, 5 lines in), at 120 lpm and IOC 576. The generator always puts one
+    // phasing line and one white line before the chart, so the chart row met at the 2.5 s point is 5 - 2 = 3.
+    {
+        const int lines = 60;
+        FaxAudioSource src(12000, 576, 120, lines, 1);
+        src.setTiming(0, 0, 0, 1);
+        std::vector<float> a(static_cast<size_t>(12000 * 26));
+        src.generate(a.data(), a.size());
+        const size_t cut = 12000 * 5 / 2;
+        FaxDecoder d;
+        d.configure(12000);
+        feedAll(d, std::vector<float>(a.begin(), a.begin() + static_cast<std::ptrdiff_t>(cut)), 4096);
+        FaxImage none; uint64_t sn = 0;
+        d.latestImage(none, sn);
+        FCHECK(none.height == 0 && d.status().state != 2, "without Start now: %d rows, state %d", none.height, d.status().state);
+        d.startNow();
+        FCHECK(d.status().state == 2, "Start now: state %d, want receiving", d.status().state);
+        feedAll(d, std::vector<float>(a.begin() + static_cast<std::ptrdiff_t>(cut), a.end()), 4096);
+        FaxImage im; uint64_t sq = 0;
+        d.latestImage(im, sq);
+        const FaxImage ref = faxTestChart(faxImageWidth(576), lines, 1);
+        double best = -9;
+        int kBest = -1;
+        for (int k = 0; k <= 10; k++) {
+            double s = 0;
+            int n = 0;
+            for (int r = 5; r < im.height - 5 && r + k < ref.height; r += 3) {
+                double sh, c;
+                rowShift(&im.pix[static_cast<size_t>(r) * im.width], &ref.pix[static_cast<size_t>(r + k) * im.width], im.width, 40, sh, c);
+                if (c > -1.5) { s += c; n++; }
+            }
+            if (n && s / n > best) { best = s / n; kBest = k; }
+        }
+        printf("Start now at 2.5 s: %d rows, row corr %.3f at chart row offset %d\n", im.height, best, kBest);
+        FCHECK(im.width == ref.width && im.height >= 30, "Start now: %dx%d", im.width, im.height);
+        FCHECK(best > 0.9 && kBest >= 2 && kBest <= 4, "Start now: row correlation %.3f at offset %d", best, kBest);
+        d.stopNow();
+        FCHECK(d.status().state == 3, "Stop: state %d, want stopped", d.status().state);
+    }
     if (fails) { printf("%d failures\n", fails); return 1; }
     printf("OK\n");
     return 0;
