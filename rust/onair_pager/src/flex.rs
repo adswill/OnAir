@@ -165,6 +165,30 @@ impl Bits {
     }
 }
 
+/// Writes the words `t1..=t2` (clamped to the phase) after `n` in `out` as 6-digit hex, each preceded by a space; "------" for a word that
+/// could not be repaired. Stops before `out` is full. Returns the new length and whether a word was missing.
+fn hex_words(f: &[u32], fx: &[i32], t1: usize, t2: usize, out: &mut [u8], mut n: usize) -> (usize, bool) {
+    const HEX: &[u8; 16] = b"0123456789ABCDEF";
+    let mut damaged = false;
+    for w in t1..=t2.min(PHASE_WORDS - 1) {
+        if n + 7 > out.len() {
+            break;
+        }
+        out[n] = b' ';
+        n += 1;
+        if fx[w] < 0 {
+            damaged = true;
+            out[n..n + 6].copy_from_slice(b"------");
+        } else {
+            for k in 0..6 {
+                out[n + k] = HEX[((f[w] >> (20 - 4 * k)) & 0xF) as usize];
+            }
+        }
+        n += 6;
+    }
+    (n, damaged)
+}
+
 /// Decodes the 2816 transmitted bits of one phase (`bits`, one per byte; shorter input counts as zeros) into pages appended to `out`
 /// (at most `out.len()`); returns the number of pages. Words are de-interleaved 8 ways per block, repaired and bit-reversed; the block
 /// information word (first word) gives the address and vector offsets; every address word is paired with the vector word at the same index
@@ -362,11 +386,25 @@ pub fn decode_phase(bits: &[u8], out: &mut [Page], st: &mut PhaseStat) -> usize 
             m.mtype = T_NUMERIC;
             let l = numeric_from_bits(nb.slice(), NUM_FLEX, true, &mut tmp);
             m.set_text(&tmp[..l]);
-        } else if vtype == 6 {
-            m.mtype = T_BINARY;
-            m.set_text(b"binary data");
         } else {
-            continue; // short instruction (group messages): nothing to show
+            // vtype 6 (binary data) and vtype 1 (short instruction, group messages): the layout of these is not public, so the words of the
+            // message field are shown in hex (21 bits each), not read. The header word is included: its position is not confirmed.
+            let len = ((viw >> 14) & 0x7F) as usize;
+            if len < 1 || mw1 >= PHASE_WORDS || (long_addr && len < 2) {
+                continue;
+            }
+            let t2 = (if long_addr { mw1 + len - 2 } else { mw1 + len - 1 }).min(PHASE_WORDS - 1);
+            let pre: &[u8] = if vtype == 6 { b"binary, hex:" } else { b"short instruction, hex:" };
+            tmp[..pre.len()].copy_from_slice(pre);
+            let (n, dmg) = hex_words(&f, &fx, mw1, t2, &mut tmp, pre.len());
+            for w in mw1..=t2 {
+                if fx[w] > 0 {
+                    fixed_bits += fx[w];
+                }
+            }
+            m.mtype = T_BINARY;
+            m.damaged = dmg;
+            m.set_text(&tmp[..n]);
         }
         m.fixed = fixed_bits;
         if count < out.len() {

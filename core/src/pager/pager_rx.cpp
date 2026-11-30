@@ -777,6 +777,7 @@ struct PagerReceiver::Impl {
         }
     }
 
+    int frameCycle = -1, frameNo = -1;   // the FIW of the frame being received (set in stage 2, read when its phases are decoded)
     void flexSymbol(double x, double tCur) {
         switch (stage) {
         case 0:   // the complement of the sync code
@@ -799,6 +800,7 @@ struct PagerReceiver::Impl {
                 // A bad FIW is common on a real channel; dropping lock here threw away the 1600/4 and 3200/4 pages.
                 stage = 0; cnt = 0; acc = 0; return;
             }
+            frameCycle = cycle; frameNo = frame;
             // sync 2 follows at the data rate
             sps = kWork / fmode->baud; w = (int)std::lround(sps);
             delta = std::max(1, (int)std::lround(sps / 4));
@@ -884,6 +886,7 @@ struct PagerReceiver::Impl {
             const size_t g0 = got.size();
             const int recovered = combineOn.load() ? flexComb.process(fmode->speed * 4 + p, fb[p].data(), (int64_t)std::time(nullptr)) : 0;
             pager::flexDecodePhase(fb[p].data(), got, st[p]);
+            for (size_t k = g0; k < got.size(); k++) { got[k].flexCycle = frameCycle; got[k].flexFrame = frameNo; got[k].flexPhase = p; }
             if (recovered > 0) for (size_t k = g0; k < got.size(); k++) { got[k].combined = true; got[k].copies = 2; }
             any |= st[p].biwOk;
             ok += st[p].ok; fixed += st[p].fixed; failed += st[p].failed;

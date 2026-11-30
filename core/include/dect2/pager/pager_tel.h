@@ -66,8 +66,18 @@ struct PagerMessage {
     bool posApprox = false;      // the position is the capcode's usual area, not in this message
     std::string place;           // where the position comes from: "coordinates", "UTM", "MGRS", or the place name that matched
     uint32_t incident = 0;       // pages of different capcodes that belong together share a number (0 = none)
+    // FLEX: the frame information word of the frame the page came in (cycle 0-15, frame 0-127) and the phase inside it (0 = first); -1 = not kept
+    int flexCycle = -1, flexFrame = -1, flexPhase = -1;
     bool sensitive = false;      // looks like medical text: not analysed unless the privacy option is off
 };
+
+// Where a FLEX page came in, for the detail view: "cycle 9, frame 77, phase 1" (phase counted from 1); empty when the FIW was not kept
+inline std::string flexWhereText(const PagerMessage& m) {
+    if (!m.flex || m.flexCycle < 0) return std::string();
+    std::string s = "cycle " + std::to_string(m.flexCycle) + ", frame " + std::to_string(m.flexFrame);
+    if (m.flexPhase >= 0) s += ", phase " + std::to_string(m.flexPhase + 1);
+    return s;
+}
 
 // Pages of one or more capcodes that belong together (same job number, same position, or nearly the same words within minutes)
 struct PagerIncident {
