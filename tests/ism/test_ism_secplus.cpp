@@ -96,7 +96,7 @@ uint32_t reverse28(uint32_t n) {
 int main() {
     // fixed code 0x1A23456789: button 0x1A (bits 32 .. 39), remote id 0x23456789; half 0 holds the high 20 bits
     const uint32_t f0 = 0x1A234, f1 = 0x56789;
-    const int d4a[5] = {0, 1, 2, 0, 1}, d4b[5] = {2, 1, 0, 2, 2};
+    const int d4a[5] = {0, 1, 2, 0, 1}, d4b[5] = {2, 1, 0, 2, 1};
     // the 18 ternary digits in the reference order: half 1 pairs (r2) and half 0 pairs (r1)
     // the 18 digits as a base 3 number must stay below 2^28 (the 28 bit rolling code): r2[8] is 1, not 2 (2 gives 335971177)
     const int r1[9] = {0, 2, 2, 1, 0, 1, 2, 0, 1}, r2[9] = {0, 2, 2, 1, 2, 1, 0, 2, 1};
