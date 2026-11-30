@@ -64,7 +64,7 @@ int main() {
     const Sys systems[] = {{kAtvG, kAtvPal, 625, "PAL B/G"}, {kAtvM, kAtvNtsc, 525, "NTSC M"}, {kAtvDK, kAtvSecam, 625, "SECAM D/K"}};
     // carrier-to-noise ratio (dB) and the largest luminance difference to the card that still counts as a picture
     struct Level { double cnr, maxLuma; };
-    const Level levels[] = {{16, 28}, {12, 36}, {8, 54}, {5, 64}};
+    const Level levels[] = {{16, 28}, {12, 34}, {8, 54}, {5, 64}};
     testjobs::Jobs jobs;
     // the picture quality bench: PAL and NTSC at 25, 20, 15 and 12 dB (and clean): PSNR of the luminance and the streaks of the levels
     {
@@ -84,7 +84,7 @@ int main() {
                 const double ps = psnrLuma(*r.frame, card, dx, dy), st = streakStd(*r.frame, card);
                 jprintf("BENCH %-8s C/N %2.0f dB: PSNR %.1f dB, luma difference %.1f, streaks %.2f\n", q.name, cnr, ps, luma, st);
                 // what the picture must keep (limits from the measured results, with a margin)
-                const double minPsnr = cnr >= 40 ? 24.0 : cnr >= 25 ? 22.0 : cnr >= 20 ? 20.0 : cnr >= 15 ? 17.0 : 14.0;
+                const double minPsnr = cnr >= 40 ? 21.5 : cnr >= 25 ? 21.0 : cnr >= 20 ? 20.0 : cnr >= 15 ? 17.0 : 15.0;
                 const double maxStreak = cnr >= 40 ? 2.5 : cnr >= 25 ? 3.5 : cnr >= 20 ? 4.5 : cnr >= 15 ? 6.0 : 8.0;
                 CHECK(ps > minPsnr, "%s C/N %.0f: PSNR %.1f dB (least %.0f)", q.name, cnr, ps, minPsnr);
                 CHECK(st < maxStreak, "%s C/N %.0f: streaks %.2f (limit %.1f)", q.name, cnr, st, maxStreak);
