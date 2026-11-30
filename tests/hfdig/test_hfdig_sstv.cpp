@@ -261,6 +261,13 @@ int main() {
             CHECK(std::fabs(sp->info.syncMs - b.sync) < 1e-9, "%s: sync %.3f ms", b.name, sp->info.syncMs);
         }
     }
+    {   // the table index is the modeOpt / modes number documented in hfdig_sstv.h, and the pulse log takes the first entry with a matching line period
+        const auto& tab = sstv::table();
+        const char* want[] = {"Robot 36", "Robot 72", "Martin M1", "Martin M2", "Scottie S1", "Scottie S2", "Scottie DX", "PD50", "PD90", "PD120", "PD180", "Wraase SC2-180", "Robot 24 B&W", "Robot 36 B&W", "Robot 8 B&W", "Robot 12 B&W"};
+        CHECK(tab.size() >= 16, "table has %zu entries", tab.size());
+        for (size_t k = 0; k < 16 && k < tab.size(); k++) CHECK(std::string(tab[k].info.name) == want[k], "table[%zu] is %s, want %s", k, tab[k].info.name, want[k]);
+        for (const sstv::Spec& s : tab) if (std::fabs(s.info.lineMs - 100.0) < 1e-9) { CHECK(std::string(s.info.name) == "Robot 24 B&W", "first 100 ms mode is %s", s.info.name); break; }
+    }
     printf("%s\n", fails ? "FAILED" : "ok");
     return fails ? 1 : 0;
 }

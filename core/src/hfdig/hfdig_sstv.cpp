@@ -102,6 +102,7 @@ struct HfdigSstv::Impl {
         double adjSlant = 0, adjOff = 0;     // the user's slant (ppm) and horizontal shift (samples) on top of the measured line times
     } rx;
     bool active = false;
+    uint64_t pulseHoldUntil = 0;         // no pulse-log start before this sample: the trailing lines of a finished picture are not a new one
     // stored audio of the picture (phase steps), for the manual controls: the live picture, then the last one in arch
     std::vector<float> rec; uint64_t recStart = 0; int recMargin = 0; bool recording = false; int origMode = -1;
     struct Arch { Rx rx; std::vector<float> rec; uint64_t recStart = 0; int recMargin = 0; int origMode = -1; bool valid = false; } arch;
@@ -260,7 +261,7 @@ struct HfdigSstv::Impl {
         if (!inPulse) return;
         inPulse = false;
         const double len = (double)(i - runStart);
-        if (len < 6 || len > 40 * 8) return;
+        if (len < 6 || len > 40 * 8 || i < pulseHoldUntil) return;
         const double centre = ((double)runStart + (double)i) * 0.5 - kBox / 2;
         events.push_back(centre);
         if (events.size() > 8) events.erase(events.begin());
@@ -373,7 +374,14 @@ struct HfdigSstv::Impl {
         }
         rx.missed = 0;
         measureNoise(tb, W);
-        if (!rx.vis) rx.off = rx.nFit == 0 ? mv - 1200 - 12 : 0.9 * rx.off + 0.1 * (mv - 1200 - 12);   // no leader to measure: the sync pulse (its mean sits about 12 Hz high, the filter blurs its edges)
+        // no leader to measure: the sync pulse gives the tuning offset (its mean sits about 12 Hz high, the filter blurs its edges). A picture
+        // started by hand begins at offset 0 and only follows pulses that look like sync (within 150 Hz of 1200): the first pulse there is
+        // searched over a whole line and can land on a picture edge, which put the offset 110 Hz off and every colour wrong.
+        if (!rx.vis) {
+            const double o = mv - 1200 - 12;
+            if (rx.manual) { if (std::fabs(o - rx.off) < 150) rx.off = rx.nFit == 0 ? rx.off : 0.95 * rx.off + 0.05 * o; }
+            else rx.off = rx.nFit == 0 ? o : 0.9 * rx.off + 0.1 * o;
+        }
         const double cc = cm - rx.c0;
         rx.nFit++; rx.sk += k; rx.sc += cc; rx.skk += (double)k * k; rx.skc += k * cc;
         const double nn = rx.nFit;
@@ -562,6 +570,7 @@ struct HfdigSstv::Impl {
         filterRows(rx.rows, true);
         if (replaying) return;
         recording = false;
+        if (complete) pulseHoldUntil = n + (uint64_t)(rx.sp->info.height * rx.periodS);   // a picture that ran to its last line: its trailing lines must not start another
         if (rx.rows > 4 || complete) {
             auto im = snapshot(complete);
             image = im; imageSeq++;
