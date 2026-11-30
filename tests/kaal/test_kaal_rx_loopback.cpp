@@ -54,11 +54,20 @@ int main() {
                    (unsigned long long)r.st.framesGood, (unsigned long long)r.st.framesBad, r.st.snrDb, r.st.sweepDb, r.st.bitrateKbps);
             CHECK(r.st.framesBad == 0, "%d: bad words %llu", kb, (unsigned long long)r.st.framesBad);
             CHECK(r.st.bitrateKbps == kb, "%d: bitrate read from the header: %d", kb, r.st.bitrateKbps);
-            CHECK(r.audio.size() >= expected.size() * 3 / 4, "%d: audio %zu of %zu", kb, r.audio.size(), expected.size());
-            size_t diff = 0, lead = 0;
-            for (size_t i = 0; i < r.audio.size() && i < expected.size(); i++) diff += r.audio[i] != expected[i];
-            (void)lead;
-            CHECK(diff == 0, "%d: %zu samples differ from the codec-only output", kb, diff);
+            // after the lock only the last 120 ms of the replayed audio is played, so the output is a tail of the codec-only decode: find where it starts
+            CHECK(r.audio.size() >= 16000 * 120 / 1000 && r.audio.size() <= expected.size(), "%d: audio %zu of %zu", kb, r.audio.size(), expected.size());
+            const size_t span = expected.size() - std::min(expected.size(), r.audio.size());
+            const size_t probe = std::min<size_t>(2000, r.audio.size());
+            size_t off = span + 1;
+            for (size_t k = 0; k <= span && off > span; k++) {
+                bool same = true;
+                for (size_t i = 0; i < probe && same; i++) same = r.audio[i] == expected[k + i];
+                if (same) off = k;
+            }
+            size_t diff = 0;
+            if (off <= span) for (size_t i = 0; i < r.audio.size(); i++) diff += r.audio[i] != expected[off + i];
+            printf("clean: audio starts at codec sample %zu (span %zu), differ %zu\n", off, span, diff);
+            CHECK(off <= span && diff == 0, "%d: audio is not a tail of the codec-only output (%zu samples differ)", kb, diff);
         }
         {   // Eb/N0 10 dB
             const Run r = run(kaalrx::channel(tx, pw, 10.0, 0.0, 2, kb), 0);
