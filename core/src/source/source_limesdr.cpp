@@ -5,6 +5,7 @@
 #include "native_common.h"
 #include "dect2/common/diag.h"
 #include "lime_board.h"
+#include "dect2/source/lime_recal.h"
 #include <map>
 
 namespace dect2 {
@@ -162,6 +163,7 @@ protected:
     bool configure(const TuneSettings& s, std::string& err, bool live) override {
         if (!dev_) { DIAG_DEBUG(583977, "The LimeSDR was asked to configure itself while no device is open, so nothing is changed."); return false; }
         if (!live) {
+            scan_ = s.scanMode;   // takes effect when the radio is opened (a scanner hops often: no per-hop recalibration, see below)
             if (streaming_) { lime().stop_stream(&stream_); lime().destroy_stream(dev_, &stream_); streaming_ = false; }
             LimeApi::range_t range{0.1e6, 61.44e6, 0};
             lime().get_sample_rate_range(dev_, false, &range);
@@ -215,10 +217,10 @@ protected:
             if (lime().setup_stream(dev_, &stream_) != 0) { DIAG_ERROR(861349, "The LimeSDR sample stream could not be set up (LimeSuite: %s), so the radio is not started.", lime().text().c_str()); err = "LimeSDR: cannot set up the sample stream" + lime().text(); return false; }
             if (lime().start_stream(&stream_) != 0) { lime().destroy_stream(dev_, &stream_); DIAG_ERROR(844683, "The LimeSDR sample stream could not be started (LimeSuite: %s), so the radio is not started.", lime().text().c_str()); err = "LimeSDR: cannot start the sample stream" + lime().text(); return false; }
             streaming_ = true;
-        } else if (calLo_ > 0 && (std::fabs(f - calLo_) > 0.1 * calLo_ || (f >= highHz()) != (calLo_ >= highHz()))) {
+        } else if (limeRecalNeeded(f, calLo_, highHz(), scan_)) {
             // The DC offset and I/Q balance found at start hold near that frequency only (and differ between the low and the LNAH input):
             // after a big move the centre spike and the image come back. Calibrating blocks for a moment, so it runs here in the retune
-            // call with the sample thread stopped, not in that thread.
+            // call with the sample thread stopped, not in that thread. A scanner's hops skip this except across the crossover.
             fprintf(stderr, "LimeSDR: recalibrating after the retune from %s to %s MHz\n", mhz(calLo_).c_str(), mhz(f).c_str());
             fflush(stderr);
             stopStream();
@@ -280,6 +282,7 @@ private:
     double lo_ = 0, hi_ = 0;   // LO range the library reports (0 = not known)
     bool ncoOn_ = false;       // the NCO is shifting an HF tune
     double calLo_ = 0;         // LO frequency of the last calibration
+    bool scan_ = false;        // opened by a scanner (TuneSettings::scanMode): recalibrate only across the LNA crossover
 };
 
 namespace {
