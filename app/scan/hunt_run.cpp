@@ -5,7 +5,10 @@
 #include "dect2/fastscan/handoff.h"
 #include "dect2/fastscan/hunt_ui.h"
 #include "dect2/fastscan/preroll_feed.h"
+#include "dect2/scan/lockout.h"
+#include "dect2/scan/spur_db.h"
 #include "dect2/sweep/sweep.h"
+#include "hunt_vm.h"
 #include "../general/general_panels.h"
 #include "../ui/ui_common.h"
 #include "imgui.h"
@@ -35,7 +38,15 @@ struct St {
     RadioProfile radio;
     std::string note;
     double parkedAt = 0;
-    FoundList found;
+    huntvm::FoundBook book;                // what the hunt heard (the Scan dropdown and the Hunt tab both read it)
+    std::vector<FreqRange> ranges;         // more than one: the hunt takes them in turn, a pass each
+    int cur = 0;
+    bool held = false, skip = false;       // Hold keeps the parked channel; Skip goes back to the sweep now
+    double hangEnd = 0, startedAt = 0, hopsPerSec = 0;
+    std::atomic<int> passes{0}, learned{0};
+    Handoff::State prevSt = Handoff::Idle;
+    dect2::scan::LockoutBook locks;        // frequencies the user locked out (perm)
+    dect2::scan::SpurDb spurs;             // learned steady carriers, drawn as ticks on the spectrum
 } S;
 
 void join() { if (S.th.joinable() && !S.working.load()) S.th.join(); }
@@ -47,7 +58,9 @@ void worker() {
     HuntLock lk;
     if (src.open(err)) {
         Hunter h(S.cfg, S.radio);
-        if (h.run(src, &S.cancel, lk, err)) { std::lock_guard<std::mutex> l(S.mu); S.lock = std::move(lk); S.haveLock = true; }
+        const bool got = h.run(src, &S.cancel, lk, err);
+        S.passes += h.stats().passes; S.learned += h.stats().learned;
+        if (got) { std::lock_guard<std::mutex> l(S.mu); S.lock = std::move(lk); S.haveLock = true; }
         src.close();
     }
     std::lock_guard<std::mutex> l(S.mu);
@@ -58,12 +71,21 @@ void worker() {
 void begin(App& a) {   // sweep (again) from the start of the range
     join();
     if (S.th.joinable()) return;
+    if (!S.ranges.empty()) {   // the range of this pass
+        S.fr = S.ranges[S.cur % S.ranges.size()];
+        S.cfg.range = S.fr;
+        S.cfg.maxSec = S.ranges.size() > 1 ? 20 : 1e9;
+        S.tune.centerHz = S.fr.loHz;
+    }
     S.cancel = false; S.working = true;
     S.th = dect2::namedThread("onair-hunt", worker);
     (void)a;
 }
 
-bool start(App& a, const FreqRange& r) {
+bool start(App& a, const std::vector<FreqRange>& rs, int target, double bwKhz) {
+    if (rs.empty()) return false;
+    const FreqRange& r = rs[0];
+    S.target = target; S.bwKhz = (float)bwKhz;
     if (a.devIdx < 0 || a.devIdx >= (int)a.devices.size() || !a.devices[a.devIdx].isRadio()) { S.note = tr("Pick a radio first."); return false; }
     S.dev = a.devices[a.devIdx];
     S.radio = profileForBoard(S.dev.board + " " + S.dev.name, S.dev.maxRateHz);
@@ -79,6 +101,8 @@ bool start(App& a, const FreqRange& r) {
     S.cfg.bwHz = S.bwKhz * 1e3;
     S.cfg.maxSec = 1e9;
     S.cfg.calibrate = true;
+    S.ranges = rs; S.cur = 0; S.held = S.skip = false; S.passes = 0; S.learned = 0; S.startedAt = glfwGetTime();
+    S.hopsPerSec = huntSetup(r, *huntTarget(S.cfg.target), S.bwKhz * 1e3, S.radio).hopsPerSec;
     S.note.clear(); S.haveLock = false;
     S.ho = Handoff(); S.ho.start();
     S.active = true;
@@ -88,6 +112,34 @@ bool start(App& a, const FreqRange& r) {
 }  // namespace
 
 namespace huntrun {
+
+HuntView view(const App& a) {
+    HuntView v;
+    v.hasRadio = a.devIdx >= 0 && a.devIdx < (int)a.devices.size() && a.devices[a.devIdx].isRadio();
+    v.active = S.active.load();
+    v.state = v.active ? S.ho.state() : Handoff::Idle;
+    v.freqHz = S.ho.freqHz(); v.mode = S.ho.mode();
+    v.hangSec = S.ho.hangSec; v.hangEnd = S.hangEnd; v.held = S.held;
+    v.hopsPerSec = S.hopsPerSec; v.elapsedSec = v.active ? glfwGetTime() - S.startedAt : 0;
+    v.passes = S.passes.load(); v.spursSkipped = (int)S.spurs.spurs().size() + S.learned.load();
+    v.ranges = S.ranges; v.book = &S.book; v.spurs = &S.spurs; v.note = S.note;
+    return v;
+}
+bool start(App& a, const std::vector<FreqRange>& ranges, int target, double bwKhz) { return ::start(a, ranges, target, bwKhz); }
+void hold(bool on) { S.held = on; }
+void skip() { S.skip = true; S.held = false; }
+void lockOutCurrent() {
+    const double f = S.ho.freqHz();
+    if (f <= 0) return;
+    S.locks.lockPerm((int64_t)f);
+    if (huntvm::Row* r = S.book.find(f)) r->locked = true;
+    skip();
+}
+void togglePriority(double freqHz) { if (huntvm::Row* r = S.book.find(freqHz)) r->star = !r->star; }
+void lockOut(double freqHz) {
+    S.locks.lockPerm((int64_t)freqHz);
+    if (huntvm::Row* r = S.book.find(freqHz)) r->locked = !r->locked;
+}
 
 bool running() { return S.active.load(); }
 
@@ -114,24 +166,28 @@ void tick(App& a) {
             a.tune.centerHz = lk.freqHz;
             if (a.engine.running()) a.engine.retune(a.tune); else startReceiver(a);
             a.engine.primeIq(prerollForDecoder(S.ho.takePreroll(), lk.rateHz, lk.offHz, a.tune.sampleRate));
-            S.parkedAt = now;
-            S.found.seen(lk.mode, lk.freqHz, now);
+            S.parkedAt = now; S.held = S.skip = false;
+            S.book.seen(lk.freqHz, lk.mode, lk.proof, now);
         }
         return;
     }
     if (S.ho.state() == Handoff::Parked || S.ho.state() == Handoff::Hang) {
         bool sqOn = true, open = true, live = false; double step = 0;
         generalScanInfo(a, sqOn, open, live, step);
-        const bool carrier = (!sqOn || !live || open) && now - S.parkedAt < 600;   // no squelch to read: stay until Stop (10 min at most)
-        if (carrier && S.ho.state() == Handoff::Parked) S.found.seen(S.ho.mode(), S.ho.freqHz(), now);
-        if (S.ho.tick(now, carrier) == Handoff::Resume) {   // the hang is over: the radio goes back to the sweep, nothing to click
+        const bool carrier = S.held || ((!sqOn || !live || open) && now - S.parkedAt < 600);   // no squelch to read: stay until Stop (10 min at most)
+        if (carrier) if (huntvm::Row* r = S.book.find(S.ho.freqHz())) r->lastSec = now;
+        Handoff::Act act = S.ho.tick(now, carrier);
+        if (S.skip) { S.skip = false; S.ho.start(); act = Handoff::Resume; }
+        if (S.ho.state() == Handoff::Hang && S.prevSt != Handoff::Hang) S.hangEnd = now + S.ho.hangSec;
+        S.prevSt = S.ho.state();
+        if (act == Handoff::Resume) {   // the hang is over: the radio goes back to the sweep, nothing to click
             a.engine.stop();
             S.tune = a.tune; S.tune.sampleRate = S.radio.rateHz; S.tune.centerHz = S.fr.loHz; S.tune.bandwidthMhz = S.tune.sampleRate / 1e6;
             begin(a);
         }
     } else if (S.ho.state() == Handoff::Sweeping && !S.working.load() && !S.haveLock) {
         join();
-        if (!S.th.joinable() && S.note.empty()) begin(a);
+        if (!S.th.joinable() && S.note.empty()) { S.cur++; begin(a); }   // next range
     }
 }
 
@@ -158,9 +214,9 @@ void dropdown(App& a, double viewLoHz, double viewHiHz) {
         ImGui::EndDisabled();
     }
     ImGui::BeginDisabled(!ok && !run);
-    if (ImGui::Button(run ? tr("Stop") : tr("Start"))) { if (run) stop(); else if (ok) start(a, r); }
+    if (ImGui::Button(run ? tr("Stop") : tr("Start"))) { if (run) stop(); else if (ok) ::start(a, std::vector<FreqRange>{r}, S.target, S.bwKhz); }
     ImGui::EndDisabled();
-    for (const Found& f : S.found.all()) ImGui::Text("%s  %.4f MHz  %.0f s ago", f.mode.c_str(), f.freqHz / 1e6, glfwGetTime() - f.lastSeenSec);
+    for (const huntvm::Row& f : S.book.rows()) ImGui::Text("%s  %.4f MHz  %.0f s ago", f.mode.c_str(), f.freqHz / 1e6, glfwGetTime() - f.lastSec);
     if (!S.note.empty()) { ImGui::SameLine(); ImGui::TextUnformatted(S.note.c_str()); }
     ImGui::EndPopup();
 }
