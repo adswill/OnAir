@@ -4584,3 +4584,153 @@ Moving only (0.5 kn or more)	En mouvement seulement (0,5 nd ou plus)
 Show everything	Tout afficher
 Alerts go to Automations as ais.cpa and ais.geofence (notification, sound, webhook, recording ...). Both are off until you turn them on.	Les alertes vont dans Automatisations sous ais.cpa et ais.geofence (notification, son, webhook, enregistrement ...). Les deux sont désactivées tant que vous ne les activez pas.
 Close-approach alerts (CPA)	Alertes de rapprochement (CPA)
+Set the receiver position first (Settings): the closest approach is measured to it.	Définissez d'abord la position du récepteur (Réglages) : l'approche la plus proche y est mesurée.
+closer than (nm)	plus près que (nd)
+within (minutes)	dans un délai de (minutes)
+Geofences	Géoclôtures
+One per line:  name;lat,lon,radius_nm   or   name;poly;lat,lon lat,lon lat,lon ...	Une par ligne :  nom;lat,lon,rayon_nm   ou   nom;poly;lat,lon lat,lon lat,lon ...
+Alerts use the station filter (the Filter button above the table): only the stations it shows raise them.	Les alertes utilisent le filtre de stations (le bouton Filtre au-dessus du tableau) : seules les stations qu'il affiche les déclenchent.
+Spoof, clone and dark-ship checks	Contrôles d'usurpation, de clonage et de navire fantôme
+Flags positions no ship could reach, one MMSI in two places, aids that moved, wrong station class, impossible speeds, renamed ships, and ships that went silent inside the sea this receiver covers. Automatic; alerts go to Automations as ais.anomaly.	Signale les positions qu'aucun navire ne pourrait atteindre, un même MMSI à deux endroits, des balises déplacées, une mauvaise classe de station, des vitesses impossibles, des navires renommés et des navires devenus muets dans la mer couverte par ce récepteur. Automatique ; les alertes vont dans Automatisations sous ais.anomaly.
+dark ship: silent for (minutes)	navire fantôme : muet pendant (minutes)
+jump: speed limit (kn)	saut : limite de vitesse (nd)
+same ship again after (minutes)	même navire à nouveau après (minutes)
+my own ship is moving	mon propre navire bouge
+speed (kn)	vitesse (nd)
+course (deg)	route (deg)
+Anomalies	Anomalies
+ships tracked	navires suivis
+bearing sectors known	secteurs de relèvement connus
+farthest range	portée maximale
+Set the receiver position (Settings) to turn on the dark-ship check.	Définissez la position du récepteur (Réglages) pour activer le contrôle des navires fantômes.
+Learning what this receiver hears in each direction (the dark-ship check starts by itself).	Apprentissage de ce que ce récepteur entend dans chaque direction (le contrôle des navires fantômes démarre seul).
+UTC	UTC
+Ship	Navire
+Recent alerts	Alertes récentes
+UN/LOCODE: two letters for the country and three for the place, as many crews type it.	UN/LOCODE : deux lettres pour le pays et trois pour le lieu, comme le tapent souvent les équipages.
+other spellings, comma separated	autres orthographes, séparées par des virgules
+Port is here (receiver position)##aposr	Le port est ici (position du récepteur)##aposr
+The port's position gives the distance and an ETA from each vessel's speed. Without it only the declared ETA is shown.	La position du port donne la distance et une ETA d'après la vitesse de chaque navire. Sans elle, seule l'ETA déclarée est affichée.
+Type a port to see the vessels that give it as their destination.	Saisissez un port pour voir les navires qui l'indiquent comme destination.
+%zu vessels heading for %s	%zu navires en route pour %s
+ETA (declared)	ETA (déclarée)
+ETA (speed)	ETA (vitesse)
+Draught	Tirant d'eau
+Destination as sent	Destination telle qu'envoyée
+Channels in the capture: %s%s%s%s	Canaux dans la capture : %s%s%s%s
+AIS 1 + 2 (162.000)	AIS 1 + 2 (162,000)
+all four (159.400)	les quatre (159,400)
+One capture of %.1f Msps or more holds AIS 1, AIS 2 and the long-range channels 75 and 76 (message 27)	Une capture de %.1f Msps ou plus couvre AIS 1, AIS 2 et les canaux longue portée 75 et 76 (message 27)
+Hop: AIS 1 + 2 for 1 min, 75 + 76 for 3 min 20 s	Balayage : AIS 1 + 2 pendant 1 min, 75 + 76 pendant 3 min 20 s
+For a radio that cannot hold all four channels: message 27 comes every 3 minutes, so a dwell a little longer than that hears every class A ship in range once	Pour un radio qui ne peut pas prendre les quatre canaux : le message 27 revient toutes les 3 minutes ; un séjour un peu plus long que cela entend chaque navire de classe A à portée une fois.
+Satellite mode (Doppler +-4.5 kHz, collisions)	Mode satellite (Doppler ±4,5 kHz, collisions)
+For IQ received by a satellite in low earth orbit: wider channel filters, Doppler tracking, and decoding of bursts that land on top of each other (more CPU)	Pour de l'IQ reçu par un satellite en orbite basse : filtres de canal plus larges, suivi Doppler et décodage des rafales qui se superposent (plus de CPU)
+Vessels ever heard: %zu   today: %u, of them new: %u   farthest today: %.0f km	Navires entendus au total : %zu   aujourd'hui : %u, dont nouveaux : %u   le plus loin aujourd'hui : %.0f km
+Farthest ever: class A %.0f km (%s), class B %.0f km (%s), others %.0f km (%s)	Le plus loin jamais : classe A %.0f km (%s), classe B %.0f km (%s), autres %.0f km (%s)
+Set the receiver position for distances (Tuner, Locate).	Définissez la position du récepteur pour les distances (Syntonisation, Localiser).
+Days CSV...##aisseen	CSV des jours...##aisseen
+No days yet: the log fills while the receiver runs.	Pas encore de jours : le journal se remplit pendant que le récepteur tourne.
+unique vessels per day (30 days)	navires uniques par jour (30 jours)
+vessels per hour today (local, 0-23)	navires par heure aujourd'hui (locale, 0-23)
+Find MMSI, name or type	Rechercher MMSI, nom ou type
+%zu vessels	%zu navires
+First heard	Premier entendu
+Days	Jours
+unknown country	pays inconnu
+start the receiver	démarrer le récepteur
+no stations heard yet	aucune station entendue pour l'instant
+click a station	cliquez sur une station
+MMSI type	Type MMSI
+fix device	Appareil de positionnement
+fix accuracy	Précision du positionnement
+high, 10 m or better	bonne, 10 m ou mieux
+low, over 10 m	faible, plus de 10 m
+in use	utilisé
+not in use	non utilisé
+on the map	sur la carte
+Content	Contenu
+nothing interpreted yet	rien d'interprété pour l'instant
+click a row	cliquez sur une ligne
+Name or MMSI boxes on the map. Zoomed in: from zoom 10 on. Off: only the selected vessel and the one under the pointer. All: every vessel. Click to change.	Noms ou MMSI affichés sur la carte. Zoomé : à partir du zoom 10. Désactivé : seulement le navire sélectionné et celui sous le pointeur. Tous : chaque navire. Cliquez pour changer.
+Every vessel with a position as a point and every track as a line, for Google Earth (KML) or a GPS app (GPX)	Chaque navire avec une position en point et chaque trajectoire en ligne, pour Google Earth (KML) ou une appli GPS (GPX)
+Tracks KML...	Trajectoires KML...
+Tracks GPX...	Trajectoires GPX...
+Flag	Pavillon
+Send to chart app (UDP)	Envoyer à une appli de carte (UDP)
+Sends every AIS sentence as NMEA 0183 (!AIVDM) over UDP, for chart programs. Most use 127.0.0.1 and the port they listen on (for example 10110 or 2947).	Envoie chaque phrase AIS en NMEA 0183 (!AIVDM) par UDP, pour les logiciels de cartes. La plupart utilisent 127.0.0.1 et le port sur lequel ils écoutent (par exemple 10110 ou 2947).
+NMEA	NMEA
+Arrivals	Arrivées
+start the receiver to see vessels	démarrez le récepteur pour voir les navires
+%u stations	%u stations
+signal, no good message	signal, aucun bon message
+%llu good, %llu failed the CRC	%llu bons, %llu en échec de CRC
+%llu detected	%llu détectés
+%.1f dB in 48 kHz, carrier error %+.0f Hz	%.1f dB dans 48 kHz, erreur de porteuse %+.0f Hz
+Doppler %+.0f Hz (%+.1f Hz/s); %llu recovered, %llu after cancelling	Doppler %+.0f Hz (%+.1f Hz/s) ; %llu récupérés, %llu après annulation
+%u ships sent message 27	%u navires ont envoyé le message 27
+%u in the table	%u dans le tableau
+ALE channels##alechans	Canaux ALE##alechans
+The scan visits the enabled channels from the top down. Frequencies are the upper sideband dial, in kHz.	Le balayage visite les canaux activés du haut vers le bas. Les fréquences sont celles du cadran de la bande latérale supérieure, en kHz.
+kHz	kHz
+Label	Libellé
+Order	Ordre
+Add##alech	Ajouter##alech
+Not an ALE channel: 1500 to 30000 kHz.	Pas un canal ALE : 1500 à 30000 kHz.
+Reset to defaults##alech	Rétablir les valeurs par défaut##alech
+ALE channel	Canal ALE
+Channels...##alechans	Canaux...##alechans
+Add, remove, reorder and enable the channels the scan visits. Reset to defaults restores the built-in list.	Ajoutez, retirez, réordonnez et activez les canaux que le balayage visite. Rétablir les valeurs par défaut restaure la liste intégrée.
+Every call and sounding heard is a measurement of the path from that station on that frequency at that time of day. The best channel to reach each station now is worked out from those, from what was heard in the last half hour, and from the HF propagation monitor.	Chaque appel et chaque sondage entendu est une mesure du trajet depuis cette station, sur cette fréquence, à cette heure de la journée. Le meilleur canal pour joindre chaque station maintenant en est déduit, ainsi que de ce qui a été entendu la demi-heure précédente et du moniteur de propagation HF.
+Nothing measured yet: leave ALE running on a few channels (soundings come every half hour or so).	Rien de mesuré pour l'instant : laissez ALE tourner sur quelques canaux (les sondages arrivent environ toutes les demi-heures).
+Best now (MHz)	Meilleur maintenant (MHz)
+All channels of	Tous les canaux de
+Bars: mean level at each UTC hour (-5 to 25 dB); the outlined hour is now.	Barres : niveau moyen à chaque heure UTC (-5 à 25 dB) ; l'heure en contour est l'heure actuelle.
+Save TCX##anttcx	Enregistrer TCX##anttcx
+no sensor data yet	aucune donnée de capteur pour l'instant
+What Argos sends	Ce qu'envoie Argos
+other (not A2)	autre (pas A2)
+Platform ID	Identifiant de plate-forme
+as a 20 bit ID	en identifiant sur 20 bits
+User data	Données utilisateur
+Length field	Champ de longueur
+(as received; its coding is not public)	(tel que reçu ; son codage n'est pas public)
+Sync bits	Bits de synchro
+(as received; the pattern is not public)	(tel que reçu ; le motif n'est pas public)
+A carrier, then a modulation that is not A2 Manchester (A3 QPSK, ZE, Argos-4?): not decoded, its specification is not public	Une porteuse, puis une modulation qui n'est pas A2 Manchester (A3 QPSK, ZE, Argos-4 ?) : non décodée, sa spécification n'est pas publique
+from the dial	depuis le cadran
+unmodulated	non modulée
+Burst	Rafale
+no burst heard yet; a PTT sends about once a minute, and only nearby ones are heard on the ground	aucune rafale entendue pour l'instant ; une balise PTT émet environ une fois par minute, et seules les proches sont entendues au sol
+Offset	Décalage
+no points yet	aucun point pour l'instant
+no A2 platform decoded yet	aucune plate-forme A2 décodée pour l'instant
+Last data	Dernières données
+Burst frequencies of	Fréquences des rafales de
+a PTT on the ground drifts slowly; one on a moving vehicle or aircraft shows its Doppler	Une balise PTT au sol dérive lentement ; une balise sur un véhicule ou un avion en mouvement montre son effet Doppler
+The receiver is on the uplink. Tune to 465.9875 MHz (or pick Downlink above) during a MetOp pass; the pass planner (Tools > Satellite passes) lists MetOp-B / -C with the Argos downlink.	Le récepteur est sur la liaison montante. Réglez 465,9875 MHz (ou choisissez Descendante ci-dessus) pendant un passage MetOp ; le planificateur de passages (Outils > Passages satellites) liste MetOp-B / -C avec la descendante Argos.
+followed	suivi
+line over noise	ligne sur le bruit
+Bits	Bits
+HDLC flags	Fanions HDLC
+Coding	Codage
+not settled yet	pas encore établi
+with a good FCS	avec un FCS correct
+Doppler, last 10 minutes (green measured; no MetOp above the horizon, or no TLEs / receiver position for a prediction)	Doppler, 10 dernières minutes (vert mesuré ; pas de MetOp au-dessus de l'horizon, ou pas de TLE / position du récepteur pour une prédiction)
+Doppler, last 10 minutes: green measured, orange predicted for 	Doppler, 10 dernières minutes : vert mesuré, orange prédit pour 
+The two curves differ by the radio's own frequency error. When the pass planner tracks the pass it retunes for the Doppler, and the measured curve is what is left.	Les deux courbes diffèrent de l'erreur de fréquence propre au radio. Quand le planificateur de passages suit le passage, il recale la fréquence pour le Doppler, et la courbe mesurée est ce qui reste.
+good	bon
+Uplink 401.65 MHz	Montante 401,65 MHz
+Downlink 465.9875 MHz	Descendante 465,9875 MHz
+Automatic: the downlink above 430 MHz, the uplink below (and for a file)	Automatique : la descendante au-dessus de 430 MHz, la montante en dessous (et pour un fichier)
+Downlink	Descendante
+tune to 401.650 MHz (PTT uplink) or 465.9875 MHz (satellite downlink) and start the receiver	réglez 401,650 MHz (liaison montante PTT) ou 465,9875 MHz (descendante satellite) et démarrez le récepteur
+decoded lately	décodé récemment
+Link	Liaison
+downlink (satellite)	descendante (satellite)
+uplink (PTTs)	montante (PTT)
+start the receiver to see platforms	démarrez le récepteur pour voir les plates-formes
+a burst of another modulation	une rafale d'une autre modulation
+drift	dérive
+step per burst	pas par rafale
++-90 degrees instead of +-1.1 rad phase modulation	±90 degrés au lieu d'une modulation de phase de ±1,1 rad
+pass Doppler	Doppler de passage
