@@ -53,6 +53,10 @@ public:
     std::string saveResults() const;                     // for the results file (results_io.h)
     bool loadResults(const std::string& blob);           // false: not this build's format, nothing changes
     void setLogCallback(std::function<void(const std::string&)> cb);
+    // Save PCAP: every good frame as received (PSDU with its FCS, link type 195) goes to this file, one record per frame; "" stops. Any thread.
+    void setPcapFile(const std::string& path);
+    std::string pcapFile() const;        // the file being written ("" none)
+    uint64_t pcapPackets() const;        // records written to it so far
 
 private:
     struct Impl;
