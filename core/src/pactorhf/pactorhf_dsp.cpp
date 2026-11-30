@@ -9,6 +9,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include "dect2/common/mathconst.h"
+#include "dect2/pactorhf/pactorhf_tel.h"
 
 namespace dect2 { namespace pactorhf {
 
@@ -666,6 +667,7 @@ bool analyse1800(const float* x, size_t n, Analysis& out) {
     else if (cv >= 0.28) { con = 16; fOff = f4; }   // QAM (16 or 32 points): not told apart here
     Analysis a;
     a.found = true; a.variant = 4; a.baud = baud; a.nCarriers = 1;
+    for (size_t i = s.size() - std::min(s.size(), kPactorHfSymbolPts); i < s.size(); i++) a.points.emplace_back((float)s[i].real(), (float)s[i].imag());
     a.centreHz = bestF + fOff * baud;
     a.bwHz = 2400; a.lineDb = bestDb; a.snrDb = bestDb;
     a.constellation = con; a.symbols = s.size();

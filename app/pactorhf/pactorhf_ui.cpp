@@ -77,8 +77,14 @@ void signalView(App& a, int v) {
     }
 }
 
-void symbolsView(App& a, int) {
+void symbolsView(App& a, int v) {
     const dect2::PactorHfTelemetry& t = a.rx.pactorhf;
+    if (v == 4 && !t.symbols.empty()) {   // PACTOR-IV: the newest symbols as a constellation (the shared scatter plot)
+        ImGui::TextDisabled("%s", tr("Newest symbols: timing recovered and power normalised, no equaliser yet"));
+        const float sq = std::min(ImGui::GetContentRegionAvail().x, 320 * gUi);
+        scatter("##pahcon", t.symbols, ImVec2(sq, sq), 1.6, pal::accent(0.40f));
+        return;
+    }
     if (t.rows.empty()) { ImGui::TextDisabled("%s", tr(t.variant == 4 ? "PACTOR-IV symbols are not extracted (no equaliser)" : "no symbols yet")); return; }
     ImGui::TextDisabled("%s", tr("The newest phase steps of the first carriers (one digit per symbol, 0 to 3 = steps of 90 degrees in D-QPSK):"));
     ImGui::PushFont(a.mono, 0);

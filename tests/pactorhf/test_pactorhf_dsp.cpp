@@ -6,6 +6,8 @@
 // noise or a tone alone (nothing may be found). The generator's frames are not real PACTOR frames (the coding is proprietary).
 #include "dect2/pactorhf/pactorhf_dsp.h"
 #include "dect2/pactorhf/pactorhf_gen.h"
+#include "dect2/pactorhf/pactorhf_tel.h"
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <random>
@@ -109,6 +111,11 @@ int main() {
             CHECK(a.found && a.variant == 4 && std::fabs(a.baud - 1800) < 1, "PACTOR-IV order %d: found %d variant %d", l.order, a.found, a.variant);
             CHECK(std::fabs(a.centreHz - (1500 + l.cfo)) < 12, "PACTOR-IV order %d: centre %.1f (want %.1f)", l.order, a.centreHz, 1500 + l.cfo);
             CHECK(a.constellation == l.order, "PACTOR-IV order %d: estimated %d (%s)", l.order, a.constellation, a.note.c_str());
+            // the constellation ring: the newest kPactorHfSymbolPts symbols, finite, power normalised to about 1
+            double pw = 0; bool fin = true;
+            for (const auto& q : a.points) { pw += std::norm(q); fin = fin && std::isfinite(q.real()) && std::isfinite(q.imag()); }
+            pw /= (double)std::max<size_t>(1, a.points.size());
+            CHECK(a.points.size() == kPactorHfSymbolPts && fin && pw > 0.5 && pw < 1.5, "PACTOR-IV order %d: %zu symbol points, mean power %.2f", l.order, a.points.size(), pw);
         }
     }
     // 4. nothing there: noise, one tone, a tone pair of the wrong spacing, speech-like noise
