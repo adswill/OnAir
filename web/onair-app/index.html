@@ -41,6 +41,12 @@
         <span id="specinfo" class="muted"></span>
       </div>
     </div>
+    <div id="demodbar" class="demodbar" role="toolbar" aria-label="Listening">
+      <div class="modes"><button data-mode="am">AM</button><button data-mode="nfm">NFM</button><button data-mode="wfm">WFM</button><button data-mode="usb">USB</button><button data-mode="lsb">LSB</button><button data-mode="cw">CW</button></div>
+      <label>Bandwidth <select id="bwsel" aria-label="Bandwidth"></select></label>
+      <label>Squelch <input id="sq" type="range" min="-150" max="0" step="1" value="-150" aria-label="Squelch" title="Mutes weak signals; all the way left is off"></label>
+      <label><input type="checkbox" id="agc" checked> AGC</label>
+    </div>
     <div id="quick" class="quick"></div>
   </section>
 

@@ -43,3 +43,23 @@ test("a manual range overrides the automatic one, and a flat or empty input is s
   assert.equal(lib.autoRange([]), null);
   assert.equal(lib.autoRange([[NaN, undefined]]), null);
 });
+
+test("the bar's controls become the viewer socket's messages", () => {
+  assert.deepEqual(lib.barMessage("mode", "cw"), { type: "tune", mode: "cw" });
+  assert.equal(lib.barMessage("mode", "dsb"), null);            // not a mode the bar offers
+  assert.equal(lib.barMessage("mode", "toString"), null);
+  assert.deepEqual(lib.barMessage("bandwidth", 2700.4), { type: "bandwidth", hz: 2700 });
+  assert.equal(lib.barMessage("bandwidth", 10), null);          // below 50 Hz
+  assert.equal(lib.barMessage("bandwidth", 500000), null);      // above 400 kHz
+  assert.equal(lib.barMessage("bandwidth", NaN), null);
+  assert.deepEqual(lib.barMessage("squelch", -90), { type: "rx", squelch_db: -90 });
+  assert.deepEqual(lib.barMessage("squelch", -150), { type: "rx", squelch_db: -150 });   // the bar's off
+  assert.equal(lib.barMessage("squelch", 3), null);
+  assert.deepEqual(lib.barMessage("agc", true), { type: "rx", agc: "slow" });
+  assert.deepEqual(lib.barMessage("agc", false), { type: "rx", agc: "off" });
+  assert.equal(lib.barMessage("retune", 1), null);
+});
+
+test("the bar offers the six listening modes the server accepts", () => {
+  assert.deepEqual(lib.BAR_MODES, ["am", "nfm", "wfm", "usb", "lsb", "cw"]);
+});

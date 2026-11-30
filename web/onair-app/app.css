@@ -82,3 +82,11 @@ canvas.const,canvas.map,canvas.spark{width:100%;background:#000;border-radius:6p
 .options .opt-head{width:100%;font-weight:600;font-size:13px}
 .options label.opt{flex-direction:row;align-items:center;gap:6px;flex-wrap:wrap;color:var(--fg);font-size:13px}
 .options input[type=text]{width:7em;min-height:32px;padding:4px 8px}.options select{min-height:32px;padding:4px 8px}
+.demodbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:8px}
+.demodbar .modes{display:flex;gap:4px}
+.demodbar .modes button{min-height:32px;padding:3px 10px;font-size:13px}
+.demodbar .modes button.on{font-weight:600;outline:2px solid currentColor;outline-offset:1px}
+.demodbar label{font-size:13px;display:flex;gap:6px;align-items:center}
+@media (max-width:700px){
+  .demodbar{position:fixed;left:0;right:0;bottom:0;margin:0;padding:10px 16px;background:Canvas;box-shadow:0 -2px 8px rgba(0,0,0,.2);z-index:20}
+}

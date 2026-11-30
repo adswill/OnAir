@@ -343,6 +343,15 @@
     return { min: lo, max: hi };
   }
 
-  return { bandwidthPresets, passbandPx, autoRange, formatMhz, parseFreq, tuneStep, decodeSpectrum, decodeAudio, xToHz, hzToX, RowRing, rowToPixels, binLevels, colourTable, autoBins, modeSearch, buildPanel, tableColumns, humanize, formatValue, groupSettings, settingValue, permissions,
+  // the bar's controls -> the viewer socket's messages (null when the value is not one the server takes)
+  const BAR_MODES = ["am", "nfm", "wfm", "usb", "lsb", "cw"];
+  function barMessage(action, value) {
+    if (action === "mode") return BAR_MODES.indexOf(value) >= 0 ? { type: "tune", mode: value } : null;
+    if (action === "bandwidth") return isFinite(value) && value >= 50 && value <= 400000 ? { type: "bandwidth", hz: Math.round(value) } : null;
+    if (action === "squelch") return isFinite(value) && value >= -150 && value <= 0 ? { type: "rx", squelch_db: value } : null;   // -150 (the bar's "off"): open
+    if (action === "agc") return { type: "rx", agc: value ? "slow" : "off" };
+    return null;
+  }
+  return { barMessage, BAR_MODES, bandwidthPresets, passbandPx, autoRange, formatMhz, parseFreq, tuneStep, decodeSpectrum, decodeAudio, xToHz, hzToX, RowRing, rowToPixels, binLevels, colourTable, autoBins, modeSearch, buildPanel, tableColumns, humanize, formatValue, groupSettings, settingValue, permissions,
            zoomStep, zoomCentre, zoomAbout, zoomFollow, ZOOM_MAX, buildOptions, optionValue, maskToggle };
 });
