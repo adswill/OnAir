@@ -64,7 +64,7 @@ const HorusPayload* selected(const HorusTelemetry& t) {
     return t.payloads.empty() ? nullptr : &t.payloads.front();
 }
 
-const char* kindName(int k) { return k == 2 ? "Binary v2" : k == 1 ? "Binary v1" : "RTTY"; }
+const char* kindName(int k) { return k == 3 ? "Binary v3" : k == 2 ? "Binary v2" : k == 1 ? "Binary v1" : "RTTY"; }
 
 std::string heardText(double s) {
     char b[24];

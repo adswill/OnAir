@@ -126,7 +126,7 @@ public:
     uint64_t syncs() const { return syncs_; }
     uint64_t failures() const { return fails_; }
 private:
-    struct Pend { int variant; int64_t start; bool triedV1 = false; };
+    struct Pend { int variant; int64_t start; int stage = 0; };
     std::array<uint32_t, 4> reg_{};
     std::deque<uint8_t> syms_;
     std::deque<std::array<float, 2>> sig_;   // per symbol: max energy, mean of the other three
