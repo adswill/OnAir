@@ -42,6 +42,8 @@ struct State {
     int dualCh = 0;                             // two-language sound: 0 first, 1 second
     bool sndGate = false;                       // FM sound noise gate (off: it can mute speech at weak signals)
     int pushedSndGate = -1;
+    bool sndPll = false;                        // FM sound: phase-locked loop demodulator (off: the discriminator)
+    int pushedSndPll = -1;
     int denoise = -1;                           // temporal noise reduction: -1 automatic (slows the drawing of a still picture), 0 off, 1 light, 2 medium, 3 strong
     int pushedDenoise = -9;
     int pushedSnow = -1, pushedSoundSys = -1, pushedDualCh = -1;
@@ -87,6 +89,7 @@ void loadState() {
     S.aspect[3] = (int)std::clamp(plat::prefs().getI("atvAspect3", 0), 0L, 2L);
     S.dualCh = (int)plat::prefs().getI("atvDualCh", 0) == 1 ? 1 : 0;
     S.sndGate = plat::prefs().getI("atvSndGate", 0) != 0;
+    S.sndPll = plat::prefs().getI("atvSndPll", 0) != 0;
 }
 
 const ImVec4 kDim(0.62f, 0.65f, 0.68f, 1);
@@ -108,6 +111,7 @@ void pushControls(App& a) {
     if (S.pushedSnow != (int)S.snow) { rx.setShowSnow(S.snow); S.pushedSnow = (int)S.snow; }
     if (S.pushedSoundSys != S.soundSys) { rx.setSoundSystem(S.soundSys); S.pushedSoundSys = S.soundSys; }
     if (S.pushedSndGate != (int)S.sndGate) { rx.setSoundGate(S.sndGate); S.pushedSndGate = (int)S.sndGate; }
+    if (S.pushedSndPll != (int)S.sndPll) { rx.setSoundPll(S.sndPll); S.pushedSndPll = (int)S.sndPll; }
     if (S.pushedDualCh != S.dualCh) { rx.setDualSound(S.dualCh); S.pushedDualCh = S.dualCh; }
     if (S.pushedLines != a.atvNbtvLines || S.pushedFps != a.atvNbtvFps) { rx.setNbtv(a.atvNbtvLines, a.atvNbtvFps); S.pushedLines = a.atvNbtvLines; S.pushedFps = a.atvNbtvFps; }
     const int mod = a.atvNbtv ? 1 + a.atvNbtv : a.atvFm ? 1 : 0;
@@ -121,7 +125,7 @@ void tick(App& a) {
     if (run) {
         if (!S.wasRunning) {   // a new run: send everything again
             S.pushedDeint = -1; S.pushedSys = -2; S.pushedCol = -2; S.pushedDet = -1; S.pushedMod = -1; S.pushedSat = -1.f; S.pushedHue = -999.f; S.pushedVol = -1.f;
-            S.pushedLines = -1; S.pushedFps = -1.f; S.pushedSnow = S.pushedSoundSys = S.pushedDualCh = S.pushedSndGate = -1; S.pushedDenoise = -9;
+            S.pushedLines = -1; S.pushedFps = -1.f; S.pushedSnow = S.pushedSoundSys = S.pushedDualCh = S.pushedSndGate = S.pushedSndPll = -1; S.pushedDenoise = -9;
             S.pushedColourOn = !S.colourOn;
         }
         pushControls(a);
@@ -707,6 +711,10 @@ void decoder(App& a, bool&) {
         ImGui::SameLine(0, 5 * gUi);
         if (ImGui::Checkbox(tr("Sound noise gate"), &g)) { S.sndGate = g; plat::prefs().setI("atvSndGate", g ? 1 : 0); }
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Mutes the FM sound between words, where only noise is left. Off keeps all sound. At weak signals it can also mute speech."));
+        bool p = S.sndPll;
+        ImGui::SameLine(0, 5 * gUi);
+        if (ImGui::Checkbox(tr("Weak FM sound"), &p)) { S.sndPll = p; plat::prefs().setI("atvSndPll", p ? 1 : 0); }
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Demodulates the FM sound with a phase-locked loop instead of the discriminator, which can keep the sound at weaker signals. Off keeps the classic demodulator."));
     }
     nextIf(280);
     ImGui::TextDisabled("Two languages"); ImGui::SameLine(0, 5 * gUi); ImGui::SetNextItemWidth(fit(90));
