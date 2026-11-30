@@ -9,7 +9,7 @@
 // crosses half of that peak (interpolated), its width. Pulses of 0.5 - 1.3 us (P1, P2, P3, short P4), 1.3 - 2.1 us (long P4) and 12 - 33 us (P6) are collected into groups that start at a pulse and last 37 us;
 // a group is read as an interrogation when the spacings of the pulses to the first one fit one of the patterns above within 0.35 us (0.6 us for P6) and P1 and P3 are within 6 dB of each other.
 // The mode is named, P2 is noted (P2 not 9 dB under P1: the interrogation is in a side lobe of the radar and will not be answered), and over 2 s the counts per mode, the measured spacing of each mode (mean, in us) and the
-// interrogation rate are shown. A row per interrogation would be hundreds per second: a row per 2 s summarises. It cannot say which radar sent them; the rate and the level are what an antenna sweep (4 to 12 s) shows. Receive only.
+// interrogation rate are shown, and the share of them in a side lobe (P2 suppressed) is plotted, one point per 2 s. A row per interrogation would be hundreds per second: a row per 2 s summarises. It cannot say which radar sent them; the rate and the level are what an antenna sweep (4 to 12 s) shows. Receive only.
 #include "x40_dsp.h"
 #include <deque>
 #include <map>
@@ -28,7 +28,7 @@ public:
     bool configure(double fs) override { fs_ = fs; dt_ = 1.0 / fs; reset(); return fs >= 1.9e6; }
     void reset() override {
         nf_ = 0; t_ = 0; n_ = 0; inPulse_ = false; peak_ = 0; ring_.assign(kRing, 0.f); rp_ = 0; pulses_.clear(); counts_.clear(); lastRow_ = 0; have_ = false; skip_ = (size_t)(0.002 * fs_); total_ = 0; sm_ = 0;
-        winStart_ = 0; winCount_ = 0; res_ = Res(); spacingSum_.clear(); spacingN_.clear(); lvlSum_ = 0; lvlN_ = 0;
+        winStart_ = 0; winCount_ = 0; res_ = Res(); spacingSum_.clear(); spacingN_.clear(); lvlSum_ = 0; lvlN_ = 0; sideWin_ = 0; sidePts_.clear();
     }
     void feed(const cf32* x, size_t n) override {
         for (size_t i = 0; i < n; i++) {
@@ -50,6 +50,10 @@ public:
         }
     }
     void fill(X40Telemetry& t) const override {
+        if (!sidePts_.empty()) {                                                                                                          // share of interrogations in a side lobe, one point per 2 s
+            X40Plot p; p.title = "P2 side-lobe share"; p.xLabel = "time"; p.xUnit = "s"; p.yLabel = "interrogations with P2 suppressed"; p.yUnit = "%";
+            X40PlotSeries sr; sr.name = "P2 side lobe"; sr.pts = sidePts_; p.series.push_back(std::move(sr)); t.plots.push_back(std::move(p));
+        }
         if (!have_) { t.headline = "waiting for data"; return; }
         if (!res_.ok) { t.headline = total_ ? fmt("%llu interrogations so far", (unsigned long long)total_) : "no interrogation yet"; return; }
         t.headline = res_.text;
@@ -101,7 +105,7 @@ private:
         if (name.empty()) return;
         bool supp = false; if (p2 && !p6) supp = p2->peak >= p1.peak * 0.35;                                                          // P2 not 9 dB under P1
         if (p2 && !p6) name += supp ? " (P2: side lobe, suppressed)" : " (P2 low: main beam)";
-        total_++; winCount_++; counts_[name]++; spacingSum_[name] += sp; spacingN_[name]++; lvlSum_ += 20 * std::log10(std::max(p1.peak, 1.0)); lvlN_++;
+        total_++; winCount_++; if (supp) sideWin_++; counts_[name]++; spacingSum_[name] += sp; spacingN_[name]++; lvlSum_ += 20 * std::log10(std::max(p1.peak, 1.0)); lvlN_++;
         out->good((float)(20 * std::log10(std::max(p1.peak, 1.0))), 0);
     }
     void summarise(double now) {
@@ -117,10 +121,12 @@ private:
         r.facts.insert(r.facts.begin(), {"rate", fmt("%.0f interrogations per second", winCount_ / span)});
         res_ = r;
         out->row("Interrogations", fmt("%.0f /s", winCount_ / span), fmt("%s; P1 about %.0f dB over the floor", text.c_str(), lvl), (float)lvl);
-        counts_.clear(); spacingSum_.clear(); spacingN_.clear(); winStart_ = now; winCount_ = 0; lvlSum_ = 0; lvlN_ = 0;
+        sidePts_.push_back({now, 100.0 * sideWin_ / winCount_});
+        counts_.clear(); spacingSum_.clear(); spacingN_.clear(); winStart_ = now; winCount_ = 0; lvlSum_ = 0; lvlN_ = 0; sideWin_ = 0;
     }
-    double fs_ = 1, dt_ = 1, t_ = 0, lastRow_ = 0, winStart_ = 0, lvlSum_ = 0; float nf_ = 0, sm_ = 0, peak_ = 0; size_t n_ = 0, startIdx_ = 0, rp_ = 0, skip_ = 0; int winCount_ = 0, lvlN_ = 0, lowRun_ = 0; unsigned long long total_ = 0; bool inPulse_ = false, have_ = false;
+    double fs_ = 1, dt_ = 1, t_ = 0, lastRow_ = 0, winStart_ = 0, lvlSum_ = 0; float nf_ = 0, sm_ = 0, peak_ = 0; size_t n_ = 0, startIdx_ = 0, rp_ = 0, skip_ = 0; int winCount_ = 0, lvlN_ = 0, lowRun_ = 0, sideWin_ = 0; unsigned long long total_ = 0; bool inPulse_ = false, have_ = false;
     std::vector<float> ring_; std::vector<Pulse> pulses_; std::map<std::string, int> counts_; std::map<std::string, double> spacingSum_; std::map<std::string, int> spacingN_; Res res_;
+    std::vector<std::pair<double, double>> sidePts_;   // per 2 s window: time (s), percent of the interrogations whose P2 is suppressed (side lobe)
 };
 }
 

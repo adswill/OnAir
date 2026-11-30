@@ -72,6 +72,14 @@ int main() {
         CHECK(wrong == 0 || db < 12, "%.0f dB: %d wrong", db, wrong);
         if (db >= 20) CHECK(countPrefix(g, "Mode A") > 1080, "%.0f dB: %d found", db, countPrefix(g, "Mode A"));
     }
+    // side-lobe share plot: Mode A at 200 / s with a suppressed P2 and Mode C at 300 / s without P2 make 40 % in every 2 s window (5 windows in 11 s)
+    { SsrTrain a; a.kind = 2; a.prf = 200; a.p2 = 1.0; SsrTrain c; c.kind = 4; c.prf = 300; c.start = 0.0031;
+      auto x = ssrScene(2e6, 11.0, {a, c}, 1e-4, 0, 31); auto t = run(x40::SsrInt, x, 2e6);
+      const X40Plot* pl = nullptr; for (auto& p : t.plots) if (p.series.size() == 1 && p.series[0].name == "P2 side lobe") pl = &p;
+      CHECK(pl && pl->series[0].pts.size() >= 5, "side-lobe plot: %zu points", pl ? pl->series[0].pts.size() : 0);
+      if (pl && pl->series[0].pts.size() >= 5) { const auto& pts = pl->series[0].pts; for (int i = 0; i < 5; i++) CHECK(std::fabs(pts[i].second - 40.0) < 2.5, "window %d (%.1f s): %.1f %%", i + 1, pts[i].first, pts[i].second);
+        CHECK(std::fabs(pts[2].first - 6.0) < 0.1, "third window ends at %.2f s", pts[2].first); }
+    }
     // false reports: noise only, pairs 12 us apart (DME-like), pairs 10 us apart (no such mode), a plain carrier
     { std::vector<cf32> n((size_t)(4e6 * 20)); Rng r(5); for (auto& v : n) v = cg(r, 0.05f, 0.05f); Got g = parse(run(x40::SsrInt, n, 4e6)); CHECK(g.n.empty(), "noise: %zu names", g.n.size()); }
     { auto x = ssrScene(4e6, 4.0, {}, 1e-4, 0, 6);
