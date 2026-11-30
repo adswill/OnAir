@@ -4,6 +4,9 @@
 #include "dect2/fastscan/hunt.h"
 #include "dect2/scan/comb.h"
 #include "dect2/scan/learnwire.h"
+#include "dect2/m17/m17_proto.h"
+#include "dect2/fusion/fusion_proto.h"
+#include "dect2/dstar/dstar_proto.h"
 #include <mutex>
 #include <algorithm>
 #include <atomic>
@@ -26,6 +29,9 @@ const std::vector<HuntTarget>& huntTargets() {
         {kHuntAnyId, "Any signal",      12500,  12500,  0,     0.70},
         {"aprs",   "APRS packet",       12500,  12500,  1200,  0.70},
         {"ais",    "AIS",               25000,  25000,  9600,  0.25},
+        {"m17",    "M17",               12500,  12500,  4800,  0.12},
+        {"ysf",    "YSF (C4FM)",        12500,  12500,  4800,  0.12},
+        {"dstar",  "D-STAR",            12500,  12500,  4800,  0.45},   // its data sync comes every 420 ms
     };
     return v;
 }
@@ -129,6 +135,23 @@ SyncSpec syncSpec(const std::string& id) {
     } else if (id == "p25") {
         s.pats.push_back(levels(0x5575F5FF77FFULL, 24));
         s.minR = 0.93; s.period = 0; s.minHits = 1;
+    } else if (id == "m17") {   // the three 16-bit sync bursts (LSF, stream, packet), 4FSK: 8 symbols each, one per 40 ms frame
+        for (uint16_t w : {m17::kSyncLsf, m17::kSyncStream, m17::kSyncPacket}) {
+            int8_t p[8];
+            m17::syncSymbols(w, p);
+            s.pats.push_back(std::vector<double>(p, p + 8));
+        }
+        s.minR = 0.97; s.period = 192; s.minHits = 2;
+    } else if (id == "ysf") {   // C4FM frame sync: 20 symbols, one per 100 ms frame
+        int8_t p[fusion::kSyncDibits];
+        fusion::syncLevels(p);
+        s.pats.push_back(std::vector<double>(p, p + fusion::kSyncDibits));
+        s.minR = 0.9; s.period = 480; s.minHits = 2;
+    } else if (id == "dstar") {   // 24-bit data sync (0x55 0x2D 0x16), one per 21-frame superframe
+        std::vector<double> p;
+        for (int i = 0; i < 24; i++) p.push_back(dstar::kDataSync[i] ? 1 : -1);
+        s.pats.push_back(p);
+        s.minR = 0.9; s.period = 0; s.minHits = 1;
     } else {   // nxdn: the 20-bit frame sync word 0xCDF59
         s.pats.push_back(levels(0xCDF59ULL, 10));
         s.minR = 0.95; s.period = 192; s.minHits = 2;
