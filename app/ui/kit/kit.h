@@ -82,7 +82,7 @@ enum class Status { Ok, Warn, Error, Off };
 void statusText(Status st, const char* text);   // a status is never colour alone: a drawn glyph (check, warning, cross, dot) plus the word, in the status colour
 // a panel shows at most one warning line: warnLine queues it during the frame, warnFlush draws the highest-priority one and drops the rest
 // (until the next frame). Call warnFlush once at the end of the panel. The text is copied.
-void warnLine(int prio, const char* text);
+void warnLine(int prio, const char* text, bool error = false);
 void warnFlush();
 // what an empty plot, table or pane says: the message centred in the room that is left, dim, wrapped; with `action` a primary button under it (true when clicked)
 bool emptyState(const char* message, const char* action = nullptr);

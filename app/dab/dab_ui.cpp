@@ -580,7 +580,7 @@ static void dabRecordUi(App& a, const DabEnsemble& ens) {
             if (ImGui::Checkbox("Label log", &a.dabRecLog)) plat::prefs().setB("dabRecLog", a.dabRecLog);
             if (ImGui::IsItemHovered()) ImGui::SetTooltip("Also write the dynamic labels, with the time, to a text file beside the recording");
         }
-        if (!a.dabRecErr.empty()) kit::warnLine(3, a.dabRecErr.c_str());   // the user's Record press failed: needs action
+        if (!a.dabRecErr.empty()) kit::warnLine(3, a.dabRecErr.c_str(), true);   // the user's Record press failed: needs action
         if (au.sub < 0) ImGui::TextDisabled("play a DAB or DAB+ station to record it");
     } else {
         if (ImGui::Button("Stop")) a.engine.dabAudio().stopRecording();

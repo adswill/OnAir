@@ -283,10 +283,10 @@ void labelValue(const char* label, const char* fmt, ...) {
 namespace kit {
 
 static std::vector<warnq::Line>& warnQueue() { static std::vector<warnq::Line> q; return q; }
-void warnLine(int prio, const char* text) { warnQueue().push_back({prio, text ? text : ""}); }
+void warnLine(int prio, const char* text, bool error) { warnQueue().push_back({prio, text ? text : "", error}); }
 void warnFlush() {
     std::vector<warnq::Line>& q = warnQueue();
-    if (const warnq::Line* l = warnq::pick(q)) statusText(Status::Warn, l->text.c_str());
+    if (const warnq::Line* l = warnq::pick(q)) statusText(l->error ? Status::Error : Status::Warn, l->text.c_str());
     q.clear();
 }
 
