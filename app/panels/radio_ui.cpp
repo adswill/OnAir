@@ -12,6 +12,7 @@
 #include "dect2/selfcal/ppmcal.h"
 #include "dect2/source/icom_r8600.h"
 #include "dect2/common/thread_name.h"
+#include "dect2/sweep/station_health.h"
 #include <atomic>
 #include <cmath>
 #include <map>
@@ -273,6 +274,62 @@ void calRecord(App& a, const std::string& serial, const selfcal::Estimate& e) {
 }
 
 // the dialog; true when it changed the radio's ppm setting
+// From a known carrier (moved here from the Station health window): a sweep around the carrier gives the radio's clock error in ppm
+struct CarrierCal {
+    std::thread th;
+    std::atomic<bool> cancel{false}, running{false};
+    std::mutex mu;
+    dect2::sweep::PpmResult ppm;
+    bool have = false;
+    std::string msg;
+    float mhz = 0;
+};
+CarrierCal& carrierCal() { static CarrierCal c; return c; }
+
+void carrierWorker(DeviceInfo dev, TuneSettings t, double carrierHz) {
+    using namespace dect2::sweep;
+    CarrierCal& s = carrierCal();
+    std::string err;
+    PpmResult pp;
+    IqSweepSource src(dev, t);
+    if (src.open(err)) {
+        SweepConfig sc;
+        sc.startHz = carrierHz - 100e3; sc.stopHz = carrierHz + 100e3; sc.binHz = 1e3; sc.dwellSec = 0.3; sc.settleSec = HealthConfig().settleSec;
+        Sweep sw;
+        if (runSweep(src, sc, sw, err, &s.cancel)) pp = frequencyError(sw, carrierHz, 50e3);
+        src.close();
+    }
+    std::lock_guard<std::mutex> l(s.mu);
+    if (!err.empty() && err != "cancelled") s.msg = err;
+    s.ppm = pp; s.have = !s.cancel.load();
+    s.running = false;
+}
+
+void carrierStop() {
+    CarrierCal& s = carrierCal();
+    s.cancel = true;
+    if (s.th.joinable()) s.th.join();
+    s.running = false;
+}
+
+void carrierStart(App& a) {
+    CarrierCal& s = carrierCal();
+    if (s.running) return;
+    if (s.th.joinable()) s.th.join();
+    if (s.mhz <= 0) { s.msg = tr("Type the carrier's frequency first"); return; }
+    if (a.devIdx < 0 || a.devIdx >= (int)a.devices.size() || !a.devices[(size_t)a.devIdx].isRadio()) { s.msg = tr("Pick a radio first (the test signal and files cannot be measured)"); return; }
+    if (a.engine.running()) a.engine.stop();   // the receiver stops while it measures
+    DeviceInfo dev = a.devices[(size_t)a.devIdx];
+    TuneSettings t = a.tune;
+    t.sampleRate = 10e6;
+    if (dev.maxRateHz > 0) t.sampleRate = std::min(t.sampleRate, dev.maxRateHz);
+    t.bandwidthMhz = t.sampleRate / 1e6;
+    const double hz = (double)s.mhz * 1e6;
+    t.centerHz = hz;
+    s.cancel = false; s.running = true; s.msg.clear(); s.have = false;
+    s.th = dect2::namedThread("onair-carrier", carrierWorker, dev, t, hz);
+}
+
 bool calibrateDialog(App& a, const DeviceInfo& d) {
     CalState& c = cal();
     bool changed = false;
@@ -449,6 +506,28 @@ bool calibrateDialog(App& a, const DeviceInfo& d) {
         snprintf(b, sizeof b, tr("Current setting: %.2f ppm"), it != a.tune.radio.end() ? atof(it->second.c_str()) : 0.0);
         ImGui::TextDisabled("%s", b);
     }
+    {
+        CarrierCal& k = carrierCal();
+        const bool run = k.running.load();
+        if (k.th.joinable() && !run) k.th.join();
+        ImGui::Separator();
+        ImGui::TextColored(pal::heading(), "%s", tr("From a known carrier"));
+        ImGui::BeginDisabled(run);
+        ImGui::SetNextItemWidth(110 * gUi);
+        ImGui::InputFloat(tr("Carrier MHz"), &k.mhz, 0, 0, "%.4f");
+        if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+            ImGui::SetTooltip("%s", tr("A carrier whose frequency you trust (an ATSC pilot, a cell tower's beacon, a time signal). The report gives the radio's clock error in ppm from it. Leave at 0 to skip."));
+        ImGui::EndDisabled();
+        ImGui::SameLine();
+        if (ImGui::Button(tr(run ? "Stop" : "Measure"))) { if (run) carrierStop(); else carrierStart(a); }
+        if (run) ImGui::TextDisabled("%s", tr("Measuring..."));
+        std::lock_guard<std::mutex> l(k.mu);
+        if (!k.msg.empty()) ImGui::TextColored(pal::warnAmber(), "%s", k.msg.c_str());
+        if (k.have && !run) {
+            if (k.ppm.valid) ImGui::Text(tr("Clock error: %+.2f ppm (%+.0f Hz at %.4f MHz)"), k.ppm.ppm, k.ppm.errorHz, k.ppm.expectedHz / 1e6);
+            else ImGui::TextDisabled("%s", tr("No carrier found at the frequency given"));
+        }
+    }
     const auto h = c.store.history(serial);
     ImGui::Separator();
     if (h.empty()) ImGui::TextDisabled("%s", tr("No measurements of this radio yet."));
@@ -459,7 +538,7 @@ bool calibrateDialog(App& a, const DeviceInfo& d) {
         if (c.store.drift(serial, 3600, dr)) { snprintf(b, sizeof b, tr("Drift: %+.3f ppm per minute"), dr); ImGui::TextDisabled("%s", b); }
     }
     if (ImGui::Button(tr("Close"))) keep = false;
-    if (!keep) { calStop(a); c.tracking = false; ImGui::CloseCurrentPopup(); }
+    if (!keep) { calStop(a); c.tracking = false; carrierStop(); ImGui::CloseCurrentPopup(); }
     ImGui::EndPopup();
     return changed;
 }
