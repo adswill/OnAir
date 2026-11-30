@@ -104,7 +104,7 @@ int main() {
     // end to end: a radio whose gain steps between retunes. Unflattened, the seams show the steps; flattened, they do not
     {
         auto seamJump = [](const Sweep& sw) {
-            const size_t U = (size_t)sw.binsPerHop, K = 10;
+            const size_t U = (size_t)sw.binsPerHop, K = 40;   // 40 bins a side: the mean's noise is the limit at 10
             float worst = 0;
             for (size_t h = 1; h < (size_t)sw.hops; h++) {
                 const size_t seam = h * U;
@@ -124,8 +124,8 @@ int main() {
         CHECK(runSweep(gr, c, flat, err), "flat sweep: %s", err.c_str());
         const double jr = seamJump(raw), jf = seamJump(flat);
         {   // DIAG_PANO: per seam, the check's own step on the raw and flattened traces, the offsets applied, and the bin noise
-            const size_t U = (size_t)raw.binsPerHop, K = 10;
-            const std::vector<float> og = flattenHopGains(raw.db, U, std::max<size_t>(8, U / 8));
+            const size_t U = (size_t)raw.binsPerHop, K = 40;
+            const std::vector<float> og = flattenHopGains(raw.db, U, std::max<size_t>(8, U / 2));
             double m = 0, v = 0; size_t nn = 0;
             for (size_t j = U / 4; j < 3 * U / 4 && j < raw.bins(); j++) { m += raw.db[j]; nn++; }
             m /= nn;

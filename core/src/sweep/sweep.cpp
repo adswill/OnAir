@@ -117,12 +117,13 @@ static void hopPower(const cf32* x, const HopPlan& plan, const SweepConfig& c, c
 
 std::vector<float> flattenHopGains(const std::vector<float>& db, size_t hopBins, size_t edgeBins) {
     if (hopBins == 0) return {};
-    const size_t H = db.size() / hopBins;
+    const size_t H = (db.size() + hopBins - 1) / hopBins;   // a short last hop counts too
     std::vector<float> off(H, 0.f);
     if (H < 2 || edgeBins == 0) return off;
-    const size_t e = std::min(edgeBins, hopBins / 2);
     for (size_t h = 0; h + 1 < H; h++) {
         const size_t seam = (h + 1) * hopBins;   // first bin of hop h + 1; the bin before it is the last of hop h
+        const size_t e = std::min({edgeBins, hopBins / 2, seam, db.size() - seam});   // pairs either side of the seam that exist
+        if (e == 0) { off[h + 1] = off[h]; continue; }
         std::vector<float> d(e);
         for (size_t k = 0; k < e; k++) d[k] = db[seam + k] - db[seam - 1 - k];   // the bins k steps either side of the seam
         std::sort(d.begin(), d.end());
@@ -178,7 +179,7 @@ bool runSweep(SweepSource& src, const SweepConfig& c, Sweep& out, std::string& e
         for (size_t j = 0; j < n; j++) { s.db[g0 + j] = hopDb[j]; s.floorDb[g0 + j] = fl; }
     }
     if (c.flattenHops) {   // the hops move by the seam steps (the bins and their floors together)
-        const std::vector<float> g = flattenHopGains(s.db, (size_t)U, std::max<size_t>(8, (size_t)U / 8));
+        const std::vector<float> g = flattenHopGains(s.db, (size_t)U, std::max<size_t>(8, (size_t)U / 2));
         for (size_t h = 0; h < g.size() && h < hopFloors.size(); h++) {
             for (size_t j = h * (size_t)U; j < std::min(s.db.size(), (h + 1) * (size_t)U); j++) { s.db[j] += g[h]; s.floorDb[j] += g[h]; }
             hopFloors[h] += g[h];
