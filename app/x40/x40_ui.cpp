@@ -9,6 +9,7 @@
 #include "dect2/export/mode_exports.h"
 #include "dect2/x40/x40_rx.h"
 #include "dect2/x40/x40_tel.h"
+#include "dect2/x40/mer_const.h"
 #include "dect2/x40/ssb_limits.h"
 #include "dect2/common/diag.h"
 #include "dect2/x40/stl_cfg.h"
@@ -148,6 +149,32 @@ void vlfNotify(const X40Telemetry& t) {
 
 template <int V> bool live(const App& a) { return a.rx.standard == dect2::x40::activeOfVariant(V); }
 
+// The modulation quality meter: the last equalised symbols beside its numbers (the ideal points of the PSK order marked)
+void evmPanel(const X40Telemetry& t) {
+    if (t.evmM == 0 || t.evmSyms.empty()) return;
+    const float side = 180 * gUi;
+    ImGui::BeginGroup();
+    for (const auto& f : t.facts) ImGui::Text("%s  %s", tr(f.first.c_str()), f.second.c_str());
+    ImGui::EndGroup();
+    ImGui::SameLine();
+    const ImVec2 p0 = ImGui::GetCursorScreenPos(), p1(p0.x + side, p0.y + side);
+    ImGui::Dummy(ImVec2(side, side));
+    ImDrawList* dl = ImGui::GetWindowDrawList();
+    dl->AddRectFilled(p0, p1, ImGui::GetColorU32(ImGuiCol_FrameBg), 3.f);
+    const ImVec2 c((p0.x + p1.x) * 0.5f, (p0.y + p1.y) * 0.5f);
+    const float scale = side * 0.5f / 1.6f;   // the plot spans -1.6 .. +1.6 around the unit amplitude
+    const ImU32 grid = ImGui::GetColorU32(ImGuiCol_Separator), dot = ImGui::ColorConvertFloat4ToU32(pal::accent(0.6f)), ideal = ImGui::GetColorU32(ImGuiCol_Text);
+    dl->AddLine(ImVec2(p0.x, c.y), ImVec2(p1.x, c.y), grid);
+    dl->AddLine(ImVec2(c.x, p0.y), ImVec2(c.x, p1.y), grid);
+    dl->AddCircle(c, scale, grid, 48);
+    for (const auto& z : t.evmSyms) {
+        const float x = std::clamp(z.real(), -1.6f, 1.6f), y = std::clamp(z.imag(), -1.6f, 1.6f);
+        dl->AddRectFilled(ImVec2(c.x + x * scale - 1, c.y - y * scale - 1), ImVec2(c.x + x * scale + 1, c.y - y * scale + 1), dot);
+    }
+    for (const auto& q : dect2::x40::merIdealPsk(t.evmM)) dl->AddCircle(ImVec2(c.x + q.real() * scale, c.y - q.imag() * scale), 4 * gUi, ideal, 16);
+    dl->AddRect(p0, p1, grid, 3.f);
+}
+
 template <int V> void tab(App& a) {
     if constexpr (V == dect2::x40::Scada) { scadaTab(a); return; }   // its stored messages stay readable while stopped
     if constexpr (V == dect2::x40::SsbTest) { ssbLimitTable(a, live<V>(a)); ImGui::Separator(); }
@@ -155,6 +182,7 @@ template <int V> void tab(App& a) {
     if constexpr (V == dect2::x40::VlfMsk) vlfNotify(a.rx.x40);
     const X40Telemetry& t = a.rx.x40;
     ImGui::PushFont(a.mono, 0); ImGui::TextUnformatted(t.headline.c_str()); ImGui::PopFont();
+    if constexpr (V == dect2::x40::Evm) evmPanel(t);
     if constexpr (V == dect2::x40::OokPulse) {
         static OokScatterState scatter;
         std::vector<dect2::ookscatter::Burst> bs(t.ookBursts.begin(), t.ookBursts.end());
