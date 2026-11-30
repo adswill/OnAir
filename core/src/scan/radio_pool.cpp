@@ -34,6 +34,7 @@ void RadioPool::recomputeRoles() {
         if (!r.enabled) { r.role = RadioRole::Off; continue; }
         en.push_back(&r);
     }
+    if (!autoRoles_) return;   // the roles the user picked stay as they are
     Radio* scan = nullptr;
     for (auto* r : en) if (r->hasTask && r->role == RadioRole::Scan) scan = r;   // parked scanner stays
     if (!scan) {
@@ -129,9 +130,29 @@ void RadioPool::setEnabled(int id, bool enabled) {
     for (auto& r : radios_) {
         if (r.id != id) continue;
         r.enabled = enabled;
+        if (enabled && r.role == RadioRole::Off) r.role = RadioRole::Listen;
         if (!enabled && r.hasTask) { enqueue(r.task); r.busy = r.hasTask = false; r.task = Catch{}; }
     }
     recomputeRoles();
+    drainQueue();
+}
+
+void RadioPool::setAutoRoles(bool on) {
+    autoRoles_ = on;
+    recomputeRoles();
+    drainQueue();
+}
+
+void RadioPool::setRole(int id, RadioRole role) {
+    Radio* target = nullptr;
+    for (auto& r : radios_) if (r.id == id) target = &r;
+    if (!target) return;
+    autoRoles_ = false;
+    if (role == RadioRole::Off) { setEnabled(id, false); return; }
+    if (role == RadioRole::Scan)
+        for (auto& r : radios_) if (r.id != id && r.role == RadioRole::Scan) r.role = RadioRole::Listen;
+    target->enabled = true;
+    target->role = role;
     drainQueue();
 }
 
