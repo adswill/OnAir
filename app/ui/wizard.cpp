@@ -23,7 +23,7 @@
 #include "../codec/speech_codec_ui.h"
 #include "kit/mode_panel.h"
 
-// The first-run tour is in tour.cpp; the lessons, the glossary and the checkup in learn.cpp.
+// The first-run tour is in tour.cpp; the lessons in learn.cpp.
 
 namespace {
 

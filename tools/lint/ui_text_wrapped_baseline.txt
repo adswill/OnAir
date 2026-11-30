@@ -59,7 +59,6 @@
 5 app/panels/backup_ui.cpp
 4 app/panels/credits_ui.cpp
 1 app/panels/diag_ui.cpp
-5 app/panels/doctor_ui.cpp
 13 app/panels/hardware_ui.cpp
 3 app/panels/heard_ui.cpp
 3 app/panels/insight_ui.cpp

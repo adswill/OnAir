@@ -70,7 +70,7 @@ inline const ToolItem* toolItems(int& n) {
         {Tool::Packs, N_("Data packs..."), M::Decode, 3}, {Tool::Backup, N_("Backup and restore..."), M::Decode, 3},
         // Analyse
         {Tool::Df, N_("Direction finder"), M::Analyse, kTopLevel},
-        {Tool::Calibrate, N_("Calibrate frequency..."), M::Analyse, 4}, {Tool::MyStation, N_("My station"), M::Analyse, 4},
+        {Tool::Calibrate, N_("Calibrate frequency..."), M::Advanced, kTopLevel}, {Tool::MyStation, N_("My station"), M::Analyse, 4},
         {Tool::Propagation, N_("Propagation..."), M::Analyse, 5}, {Tool::AntDesigner, N_("Antenna designer..."), M::Analyse, 5},
         {Tool::Rotator, N_("Antenna rotator..."), M::Analyse, 5},
         {Tool::Insights, N_("Insights"), M::Analyse, 8}, {Tool::SignalLab, N_("Signal Lab..."), M::Analyse, 8},
@@ -96,6 +96,7 @@ inline const MovedItem* movedItems(int& n) {
         {"Station health", N_("Moved: use Signal check"), Menu::Analyse, 4},
         {"Reception doctor", N_("Moved: use Signal check"), Menu::Analyse, 4},
         {"Scanner (highly experimental)", N_("Moved: use the Sweep scanner"), Menu::Receive, 0},
+        {"Calibrate frequency...", N_("Moved: use Advanced > Calibrate frequency"), Menu::Analyse, 4},
     };
     n = (int)(sizeof items / sizeof items[0]);
     return items;

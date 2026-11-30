@@ -203,11 +203,9 @@ struct App {
     bool stationOpen = false;           // My station window (View > My station; app/panels/station_ui.cpp)
     bool heardOpen = false;             // Search everything heard (View > Search everything; app/panels/heard_ui.cpp)
     bool insightOpen = false;           // Insights (View > Insights; app/panels/insight_ui.cpp): who hears me, talkgroup activity, trunk load, automatic pages, overdue broadcasts
-    bool doctorOpen = false;            // the Reception Doctor window (View > Reception doctor; app/panels/doctor_ui.cpp)
     bool stationHealthOpen = false;     // the station health report window (View > Station health; app/panels/station_health_ui.cpp)
     bool voiceScoutOpen = false;
     bool sweepOpen = false;             // the sweep scanner window (View > Sweep scanner)
-    bool scanViewOpen = false;          // the merged Scanner view: memory table + scan list + tones (View > Scanner)
     bool scannerOpen = false;           // the scanner window (View > Scanner, highly experimental)
     bool schedulerOpen = false;         // Tools > Scheduler: timed and satellite-pass jobs that tune, record and restore (app/panels/scheduler_ui.cpp)
     bool recmgrOpen = false;            // Tools > Recordings: the recordings manager (app/panels/recmgr_ui.cpp)
@@ -891,7 +889,6 @@ struct ModeFit;
 struct ModeDef;
 bool stationFit(const App& a, const ModeDef& m, ModeFit& out);   // station_ui.cpp: the mode list's verdict from the whole station; false when no station was entered (the selected radio's check applies)
 std::string stationUseLine(const App& a, const ModeDef& m);      // station_ui.cpp: "HackRF + Discone" for the mode's card, "" when nothing was entered
-void receptionDoctorWindow(App& a);                // doctor_ui.cpp: Reception Doctor, why a mode is not decoding, with one-click fixes (a.doctorOpen; docs/RECEPTION-DOCTOR.md)
 void chooseSampleRate(App& a, double hz);          // ui/toolbar_source.cpp: set and apply a sample rate for this mode and radio (0 = Auto)
 void stationHealthWindow(App& a);                  // station_health_ui.cpp: the station and antenna health report (a.stationHealthOpen)
 void voiceScoutWindow(App& a);
@@ -1312,12 +1309,11 @@ std::string scanModeKey(const ModeDef& m);         // scanner_ui.cpp: the mode k
 int scanModeIndex(const std::string& key);         // its index in kModes, -1 when this build has no such mode
 struct ScanSeed { double mhz = 0; std::string mode, name; double dwellSec = 2; bool priority = false, lockout = false; };
 void scannerLoadList(App& a, const std::vector<ScanSeed>& list, bool openClassic = true);   // scanner_ui.cpp: replaces the scan list (the memory scan), opens the window and starts it
-// the merged Scanner view (scan_view_ui.cpp) drives the scanner's machine through these (scanner_ui.cpp)
+// the scanner machine (scanner_ui.cpp): the Scanner view was removed in 4.9, these stay for the Sweep and classic paths
 struct ScanLive { bool running = false; int state = 0 /* 0 idle 1 listening 2 active 3 hang */; double mhz = 0; std::string mode, name, what; bool priority = false; int entry = -1; float levelDb = 0; uint64_t hitSeq = 0; };
 ScanLive scannerLive();
 void scannerControl(App& a, int what);                                  // 0 stop, 1 skip, 2 lockout the current channel
 void scannerTuning(float squelchDb, double hangSec, double holdMaxSec, double prioritySec);
-void scanViewWindow(App& a);                                            // scan_view_ui.cpp: the merged Scanner view (a.scanViewOpen)
 void selectMode(App& a, int family, const char* subId = nullptr);
 // After setMode() on a running receiver: true when only a retune is needed (General <-> decoder, same radio, same rate: ui/mode_switch.h). oldFam/oldDev: before setMode.
 bool modeSwitchKeepsRadio(App& a, int oldFam, int oldDev);
@@ -1653,7 +1649,7 @@ bool regionPresetRow(const std::string& current, std::string& picked);   // wiza
 void setupApplyPreset(App& a, const std::string& presetId, int units);   // wizard.cpp: a regional preset (Settings > Region preset), no wizard
 void setupWizard(App& a, ImVec2 disp);               // wizard.cpp: the window, each frame
 void lessonsStart(App& a, int planPos = -1);         // learn.cpp: the hands-on lessons for the setup's goals (resumes where they were left when planPos < 0)
-void lessonsUi(App& a, ImVec2 disp);                 // learn.cpp: the running lesson (spotlight + card), the Lessons list, the glossary and the checkup windows, each frame
+void lessonsUi(App& a, ImVec2 disp);                 // learn.cpp: the running lesson (spotlight + card), the Lessons list, each frame
 void selectModeById(App& a, const std::string& id);  // learn.cpp: "fm", "tv" (the region's TV standard), a protocol entry or a mode id; restarts a running receiver
 bool tourAnchor(const char* id, ImVec2& lo, ImVec2& hi);   // tour.cpp: where a part of the window was reported this frame or the last; false when it is not on screen
 void listenWizardOpen(App& a);                       // listen_wizard.cpp: "Get me listening" (Help menu, or a start with no source configured)

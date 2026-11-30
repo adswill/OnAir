@@ -960,6 +960,8 @@ static void fullMenus(App& a) {
             if (ImGui::MenuItem(tr("Continue the lessons"))) lessonsStart(a);
             ImGui::EndMenu();
         }
+        ImGui::MenuItem(tr("Moved: use Signal check (was Checkup)"), nullptr, false, false);
+        ImGui::MenuItem(tr("Moved: use the (?) tips (was Concepts glossary)"), nullptr, false, false);
         if (ImGui::BeginMenu(tr("Guided tours"))) {
             if (ImGui::MenuItem(tr("Overview"))) tourStart(a);
             ImGui::Separator();
@@ -1031,6 +1033,8 @@ static void simpleMenuBar(App& a) {
     if (ImGui::MenuItem(tr("Settings"), inputmap::shortcut(inputmap::Action::OpenSettings).c_str())) settingsOpen() = !settingsOpen();
     if (ImGui::BeginMenu(tr("Help"))) {
         if (ImGui::MenuItem(tr("Guided tour"))) tourStart(a);
+        ImGui::MenuItem(tr("Moved: use Signal check (was Checkup)"), nullptr, false, false);
+        ImGui::MenuItem(tr("Moved: use the (?) tips (was Concepts glossary)"), nullptr, false, false);
         if (ImGui::MenuItem(tr("Run setup again"))) setupWizardOpen(a);
         if (ImGui::MenuItem(tr("Documentation"))) dect2::openUrl("https://on-air.dev/docs/");
         if (ImGui::MenuItem(tr("Troubleshooting"))) dect2::openUrl("https://on-air.dev/docs/troubleshooting/");
