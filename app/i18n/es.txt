@@ -5515,3 +5515,153 @@ OFDM (SH-A)	OFDM (SH-A)
 Automatic tries each channel width as OFDM and then as TDM (the satellite form, whose symbol rate is found from the table of the standard).	Automático prueba cada ancho de canal como OFDM y luego como TDM (la forma satelital, cuya tasa de símbolos se obtiene de la tabla del estándar).
 TDM scrambling code	Código de aleatorización TDM
 The physical layer scrambling sequence number n of the TDM waveform; 0 is the default of a single-beam system.	El número de secuencia de aleatorización de la capa física n de la forma de onda TDM; 0 es el valor por defecto de un sistema de un solo haz.
+Low-priority stream	Flujo de baja prioridad
+Hierarchical 16-QAM carries two streams: the robust high-priority one (default) and the low-priority one.	La 16-QAM jerárquica transporta dos flujos: el robusto de alta prioridad (por defecto) y el de baja prioridad.
+This satellite is below your horizon.	Este satélite está por debajo de su horizonte.
+Point the antenna %s (%.0f deg), %.1f deg up.	Oriente la antena hacia %s (%.0f grados), %.1f grados de elevación.
+Chosen from your position as the highest satellite.	Elegido desde su posición como el satélite más alto.
+Undo##easesat	Deshacer##easesat
+Auto band	Banda automática
+Listens 30 s on each band used in your region, settles where devices are heard and keeps sampling the others. One radio can still miss a device that sends rarely. Tuning by hand turns it off.	Escucha 30 s en cada banda usada en su región, se fija donde se oyen los dispositivos y sigue muestreando las demás. Una radio aún puede perder un dispositivo que transmite poco. Sintonizar a mano la desactiva.
+Starts when the receiver runs.	Empieza cuando se ejecuta el receptor.
+Auto band off: you tuned by hand.	Banda automática desactivada: sintonizó a mano.
+On %.2f MHz, where decodes arrive.	En %.2f MHz, donde llegan las decodificaciones.
+Looking for devices, now on %.2f MHz.	Buscando dispositivos, ahora en %.2f MHz.
+%d repeaters from Open Repeater, downloaded %s	%d repetidores de Open Repeater, descargados %s
+%d repeaters, %d rows skipped	%d repetidores, %d filas omitidas
+Repeaters near me	Repetidores cerca de mí
+Lists the repeaters closest to your position from a list you import. Clicking one tunes to it.	Lista los repetidores más cercanos a su posición de una lista que importa. Al pulsar uno, sintoniza con él.
+Import list...	Importar lista...
+Download from Open Repeater	Descargar de Open Repeater
+Downloads the repeaters within 300 km of your position from openrepeater.org (CC0 data) with your own API key (free account, 30 requests a day), and keeps a copy on this computer. Needs your position (View > Map) and the key below.	Descarga los repetidores a menos de 300 km de su posición desde openrepeater.org (datos CC0) con su propia clave de API (cuenta gratuita, 30 peticiones al día), y guarda una copia en este ordenador. Necesita su posición (Ver > Mapa) y la clave de abajo.
+Open Repeater API key	Clave de API de Open Repeater
+Repeater data: Open Repeater (openrepeater.org), CC0. Your key and the list stay on this computer; nothing is bundled.	Datos de repetidores: Open Repeater (openrepeater.org), CC0. Su clave y la lista se quedan en este ordenador; no se incluyen.
+OnAir ships no repeater list. Download one from Open Repeater with your own free API key, or export a CSV from a repeater directory you use (columns for the output frequency and the position) and import it here. It stays on this computer.	OnAir no incluye ninguna lista de repetidores. Descargue una de Open Repeater con su propia clave de API gratuita, o exporte un CSV de un directorio de repetidores que use (columnas de la frecuencia de salida y la posición) e impórtelo aquí. Se queda en este ordenador.
+Set your position (View > Map) to see the ones near you.	Indique su posición (Ver > Mapa) para ver los más cercanos.
+None within 300 km in this list.	Ninguno a menos de 300 km en esta lista.
+Call	Indicativo
+Transponders this network announces	Transpondedores que anuncia esta red
+Pol	Pol
+Mod	Mod
+this one	este
+Align	Alinear
+A large level bar with peak hold, for pointing a dish.	Una barra de nivel grande con retención de pico, para orientar una antena parabólica.
+Align the dish	Alinear la parabólica
+no signal yet	aún sin señal
+Peak %.1f dB	Pico %.1f dB
+Sound tone	Tono de sonido
+Rises with the level, so you can aim without looking at the screen. Off until ticked.	Sube con el nivel, así puede orientar sin mirar la pantalla. Desactivado hasta marcarlo.
+Move the dish in small steps and let the bar settle after each one.	Mueva la parabólica en pasos pequeños y deje que la barra se estabilice tras cada uno.
+The voice codec for this mode is not installed. Calls and data still decode, the sound stays off.	El códec de voz de este modo no está instalado. Las llamadas y los datos se siguen decodificando; el sonido queda apagado.
+Hide##codecnote	Ocultar##codecnote
+Needs a user test	Necesita una prueba del usuario
+Written from the public Eurobalise specification (UNISIG SUBSET-036) only; no real recording was available. EBICab 700 and 900 telegram formats are not public and are not decoded: such bursts are listed with their length.	Escrito solo a partir de la especificación pública de Eurobalise (UNISIG SUBSET-036); no había ninguna grabación real disponible. Los formatos de telegramas EBICab 700 y 900 no son públicos y no se decodifican: estas ráfagas se listan con su longitud.
+Radio: HackRF or another receiver that reaches 4.2 MHz at 4 Msps or more, antenna: a small loop near the track-side antenna.	Radio: HackRF u otro receptor que llegue a 4.2 MHz con 4 Msps o más; antena: un pequeño lazo junto a la antena de la vía.
+The up-link is a magnetic field around 4.234 MHz (FSK 3.951 / 4.516 MHz, 564.48 kbit/s). It exists only while a train's 27.095 MHz tele-powering field is over the balise. The radio is tuned 1 MHz higher so the signal stays clear of the DC spike.	El enlace de subida es un campo magnético alrededor de 4.234 MHz (FSK 3.951 / 4.516 MHz, 564.48 kbit/s). Solo existe mientras el campo de tele-alimentación de 27.095 MHz del tren está sobre la baliza. La radio se sintoniza 1 MHz más alto para que la señal quede lejos del pico de CC.
+Copies	Copias
+no telegrams yet	aún sin telegramas
+Balise in group	Baliza en grupo
+Group size	Tamaño del grupo
+no balises yet	aún sin balizas
+First bits (hex) and hint	Primeros bits (hex) y pista
+no other bursts	sin otras ráfagas
+Balise	Baliza
+telegrams	telegramas
+without a telegram	sin telegrama
+data rate	velocidad de datos
+Telegram	Telegrama
+The speakers could not be opened.	No se pudieron abrir los altavoces.
+The radio's sound output could not be opened.	No se pudo abrir la salida de sonido de la radio.
+Transmit time-out: the radio waits until the EchoLink station stops.	Límite de transmisión: la radio espera hasta que la estación EchoLink se detenga.
+password	contraseña
+saved (type to change)	guardada (escriba para cambiar)
+A callsign validated by EchoLink (echolink.org) is needed. The password is kept in the settings and never shown or logged.	Se necesita un indicativo validado por EchoLink (echolink.org). La contraseña se guarda en los ajustes y nunca se muestra ni se registra.
+Repeaters	Repetidores
+Conferences	Conferencias
+Search callsign, place or node	Buscar indicativo, lugar o nodo
+Refresh list	Actualizar lista
+Description	Descripción
+Node	Nodo
+Add to the conference	Añadir a la conferencia
+Connect to	Conectar con
+That station is not in the list any more: refresh it.	Esa estación ya no está en la lista: actualícela.
+Disconnect everyone	Desconectar a todos
+Disconnect	Desconectar
+Hosting a conference: %s connected	Alojando una conferencia: %s conectados
+Packets in / lost	Paquetes entrantes / perdidos
+calling	llamando
+RECEIVING	RECIBIENDO
+quiet	en silencio
+not transmitting	no transmite
+Hold to talk	Mantener para hablar
+Talk (latched)	Hablar (fijado)
+VOX	VOX
+Station info	Información de la estación
+Type a message and press Enter	Escriba un mensaje y pulse Intro
+Packets in %llu, out %llu, lost %llu	Paquetes entrantes %llu, salientes %llu, perdidos %llu
+Directory servers	Servidores de directorio
+UDP port (audio; control is the next one)	Puerto UDP (audio; el control es el siguiente)
+Accept calls from other stations	Aceptar llamadas de otras estaciones
+Host a conference (everyone who connects hears everyone)	Alojar una conferencia (todos los que se conectan se oyen entre sí)
+Stations at most	Estaciones como máximo
+Use the conference's own callsign (*NAME*), registered for it at echolink.org.	Use el indicativo propio de la conferencia (*NOMBRE*), registrado para ella en echolink.org.
+Proxy (relay)	Proxy (relé)
+For a computer whose UDP ports cannot be reached: everything goes through one TCP connection to an EchoLink proxy.	Para un ordenador al que no se puede llegar por sus puertos UDP: todo pasa por una única conexión TCP a un proxy de EchoLink.
+Proxy host	Servidor proxy
+empty = no proxy	vacío = sin proxy
+Proxy port	Puerto del proxy
+empty = public proxy	vacío = proxy público
+Proxy password	Contraseña del proxy
+Takes effect at the next log-in (Log out, then Log in).	Se aplica en el próximo inicio de sesión (cierre sesión y vuelva a entrar).
+VOX threshold (dBFS)	Umbral VOX (dBFS)
+VOX hold (ms)	Retención VOX (ms)
+Find sound devices	Buscar dispositivos de sonido
+Speakers	Altavoces
+IP address	Dirección IP
+Connect to this address	Conectar a esta dirección
+Not an IPv4 address, or already connected.	No es una dirección IPv4, o ya está conectado.
+Link to RF channel	Enlazar con el canal de RF
+(off by default)	(desactivado por defecto)
+Linking EchoLink to a radio	Enlazar EchoLink con una radio
+I understand, turn the link on	Lo entiendo, activar el enlace
+Radio audio in (its speaker)	Entrada de audio de la radio (su altavoz)
+Radio audio out (its microphone)	Salida de audio de la radio (su micrófono)
+Squelch (dBFS)	Silenciador (dBFS)
+The radio's own VOX	El VOX propio de la radio
+Hamlib (CAT, RTS or DTR)	Hamlib (CAT, RTS o DTR)
+Keying	Manipulación
+Hamlib model	Modelo de Hamlib
+Port or host:port	Puerto o host:puerto
+CAT command	Comando CAT
+RTS line	Línea RTS
+DTR line	Línea DTR
+PTT by	PTT mediante
+Tail (ms)	Cola (ms)
+Transmit time-out (s, 0 = none)	Límite de transmisión (s, 0 = ninguno)
+EchoLink	EchoLink
+Log in and list stations	Iniciar sesión y listar estaciones
+Log out	Cerrar sesión
+working...	trabajando...
+Account	Cuenta
+Connection	Conexión
+RF link	Enlace RF
+Proxy:	Proxy:
+UDP ports 5198 and 5199 must reach this computer (forward them on the router) for stations to hear you, or use a proxy (Advanced).	Los puertos UDP 5198 y 5199 deben llegar a este ordenador (redirígalos en el router) para que las estaciones le oigan, o use un proxy (Avanzado).
+connecting...	conectando...
+Payload (hex)	Carga útil (hex)
+Observation only: this radio never transmits WiFi, never deauthenticates and never captures passwords.	Solo observación: esta radio nunca transmite WiFi, nunca desautentica y nunca captura contraseñas.
+networks	redes
+clients	clientes
+Clients	Clientes
+Asked for	Solicitado
+no networks yet	aún sin redes
+Show the strongest five	Mostrar las cinco más fuertes
+Networks per channel (bar) and the strongest signal seen on it (dBm). Few networks on a channel = a good one to use; channels 1, 6 and 11 do not overlap.	Redes por canal (barra) y la señal más fuerte vista en él (dBm). Pocas redes en un canal = buen canal para usar; los canales 1, 6 y 11 no se solapan.
+Data (hex)	Datos (hex)
+Frame (hex)	Trama (hex)
+Every parameter of the selected radio. Changes apply with Listen (or Apply while listening).	Cada parámetro de la radio seleccionada. Los cambios se aplican con Escuchar (o Aplicar mientras escucha).
+Baud (serial)	Baudios (serie)
+Channel (0-125)	Canal (0-125)
+Data rate	Velocidad de datos
+Address width (3-5)	Ancho de dirección (3-5)
+Address (hex, first byte first)	Dirección (hex, primer byte primero)

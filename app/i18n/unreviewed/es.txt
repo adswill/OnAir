@@ -1865,3 +1865,153 @@ OFDM (SH-A)
 Automatic tries each channel width as OFDM and then as TDM (the satellite form, whose symbol rate is found from the table of the standard).
 TDM scrambling code
 The physical layer scrambling sequence number n of the TDM waveform; 0 is the default of a single-beam system.
+Low-priority stream
+Hierarchical 16-QAM carries two streams: the robust high-priority one (default) and the low-priority one.
+This satellite is below your horizon.
+Point the antenna %s (%.0f deg), %.1f deg up.
+Chosen from your position as the highest satellite.
+Undo##easesat
+Auto band
+Listens 30 s on each band used in your region, settles where devices are heard and keeps sampling the others. One radio can still miss a device that sends rarely. Tuning by hand turns it off.
+Starts when the receiver runs.
+Auto band off: you tuned by hand.
+On %.2f MHz, where decodes arrive.
+Looking for devices, now on %.2f MHz.
+%d repeaters from Open Repeater, downloaded %s
+%d repeaters, %d rows skipped
+Repeaters near me
+Lists the repeaters closest to your position from a list you import. Clicking one tunes to it.
+Import list...
+Download from Open Repeater
+Downloads the repeaters within 300 km of your position from openrepeater.org (CC0 data) with your own API key (free account, 30 requests a day), and keeps a copy on this computer. Needs your position (View > Map) and the key below.
+Open Repeater API key
+Repeater data: Open Repeater (openrepeater.org), CC0. Your key and the list stay on this computer; nothing is bundled.
+OnAir ships no repeater list. Download one from Open Repeater with your own free API key, or export a CSV from a repeater directory you use (columns for the output frequency and the position) and import it here. It stays on this computer.
+Set your position (View > Map) to see the ones near you.
+None within 300 km in this list.
+Call
+Transponders this network announces
+Pol
+Mod
+this one
+Align
+A large level bar with peak hold, for pointing a dish.
+Align the dish
+no signal yet
+Peak %.1f dB
+Sound tone
+Rises with the level, so you can aim without looking at the screen. Off until ticked.
+Move the dish in small steps and let the bar settle after each one.
+The voice codec for this mode is not installed. Calls and data still decode, the sound stays off.
+Hide##codecnote
+Needs a user test
+Written from the public Eurobalise specification (UNISIG SUBSET-036) only; no real recording was available. EBICab 700 and 900 telegram formats are not public and are not decoded: such bursts are listed with their length.
+Radio: HackRF or another receiver that reaches 4.2 MHz at 4 Msps or more, antenna: a small loop near the track-side antenna.
+The up-link is a magnetic field around 4.234 MHz (FSK 3.951 / 4.516 MHz, 564.48 kbit/s). It exists only while a train's 27.095 MHz tele-powering field is over the balise. The radio is tuned 1 MHz higher so the signal stays clear of the DC spike.
+Copies
+no telegrams yet
+Balise in group
+Group size
+no balises yet
+First bits (hex) and hint
+no other bursts
+Balise
+telegrams
+without a telegram
+data rate
+Telegram
+The speakers could not be opened.
+The radio's sound output could not be opened.
+Transmit time-out: the radio waits until the EchoLink station stops.
+password
+saved (type to change)
+A callsign validated by EchoLink (echolink.org) is needed. The password is kept in the settings and never shown or logged.
+Repeaters
+Conferences
+Search callsign, place or node
+Refresh list
+Description
+Node
+Add to the conference
+Connect to
+That station is not in the list any more: refresh it.
+Disconnect everyone
+Disconnect
+Hosting a conference: %s connected
+Packets in / lost
+calling
+RECEIVING
+quiet
+not transmitting
+Hold to talk
+Talk (latched)
+VOX
+Station info
+Type a message and press Enter
+Packets in %llu, out %llu, lost %llu
+Directory servers
+UDP port (audio; control is the next one)
+Accept calls from other stations
+Host a conference (everyone who connects hears everyone)
+Stations at most
+Use the conference's own callsign (*NAME*), registered for it at echolink.org.
+Proxy (relay)
+For a computer whose UDP ports cannot be reached: everything goes through one TCP connection to an EchoLink proxy.
+Proxy host
+empty = no proxy
+Proxy port
+empty = public proxy
+Proxy password
+Takes effect at the next log-in (Log out, then Log in).
+VOX threshold (dBFS)
+VOX hold (ms)
+Find sound devices
+Speakers
+IP address
+Connect to this address
+Not an IPv4 address, or already connected.
+Link to RF channel
+(off by default)
+Linking EchoLink to a radio
+I understand, turn the link on
+Radio audio in (its speaker)
+Radio audio out (its microphone)
+Squelch (dBFS)
+The radio's own VOX
+Hamlib (CAT, RTS or DTR)
+Keying
+Hamlib model
+Port or host:port
+CAT command
+RTS line
+DTR line
+PTT by
+Tail (ms)
+Transmit time-out (s, 0 = none)
+EchoLink
+Log in and list stations
+Log out
+working...
+Account
+Connection
+RF link
+Proxy:
+UDP ports 5198 and 5199 must reach this computer (forward them on the router) for stations to hear you, or use a proxy (Advanced).
+connecting...
+Payload (hex)
+Observation only: this radio never transmits WiFi, never deauthenticates and never captures passwords.
+networks
+clients
+Clients
+Asked for
+no networks yet
+Show the strongest five
+Networks per channel (bar) and the strongest signal seen on it (dBm). Few networks on a channel = a good one to use; channels 1, 6 and 11 do not overlap.
+Data (hex)
+Frame (hex)
+Every parameter of the selected radio. Changes apply with Listen (or Apply while listening).
+Baud (serial)
+Channel (0-125)
+Data rate
+Address width (3-5)
+Address (hex, first byte first)
