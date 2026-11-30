@@ -15,6 +15,19 @@ import { validateReport } from "./reports-validate.js";
 import { accountOldEnough } from "./reports-store.js";
 
 const READ_CACHE = "public, max-age=60";
+const HOUR_S = 3600;
+const DAY_S = 86400;
+const HOUR_MAX = 30;    // writes per account per hour
+const DAY_MAX = 200;    // writes per account per day
+
+/**
+ * May this account write now? counterFn(uid, sinceSec) gives how many writes the account made at or after sinceSec.
+ * False when it has already reached the hour or the day limit.
+ */
+export function checkWrite(counterFn, uid, nowSec) {
+  if (counterFn(uid, nowSec - HOUR_S) >= HOUR_MAX) return false;
+  return counterFn(uid, nowSec - DAY_S) < DAY_MAX;
+}
 
 function jres(obj, status = 200, cache = "no-store") {
   return new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": cache } });
@@ -33,6 +46,8 @@ export async function putReport(req, slug, { svc, store, nowMs }) {
   const v = validateReport(body);
   if (!v.ok) return jres({ error: v.error }, 400);
   if (!accountOldEnough(store.account(who.uid), nowMs)) return jres({ error: "account too new" }, 403);
+  const nowSec = Math.floor(nowMs / 1000);
+  if (!checkWrite((uid, since) => store.writesSince(uid, since), who.uid, nowSec)) return jres({ error: "too many reports" }, 429);
   const row = {
     verdict: v.value.verdict,
     radio: v.value.radio,
@@ -42,7 +57,8 @@ export async function putReport(req, slug, { svc, store, nowMs }) {
     note: v.value.note,
     showName: v.value.show_name,
   };
-  const { created } = store.upsert(slug, who.uid, row, Math.floor(nowMs / 1000));
+  const { created } = store.upsert(slug, who.uid, row, nowSec);
+  store.logWrite(who.uid, nowSec);
   return jres({ ok: true, created, counts: store.counts(slug, nowMs) }, 200);
 }
 
@@ -70,14 +86,38 @@ export function getMode(slug, url, { store, nowMs }) {
   return jres({ works, fails, notes }, 200, READ_CACHE);
 }
 
-/** Routes GET /api/reports/summary, GET /api/reports/mode/<slug> and PUT /api/reports/<slug>; returns null for any other request. */
+/** GET /api/reports/me: the caller's own reports (an export). Reporter names are not needed: these are the caller's rows. */
+export async function getMine(req, { svc, store }) {
+  const who = await svc.caller(req);
+  if (!who || who.error) return jres({ error: "Sign in with GitHub first." }, 401);
+  return jres({ reports: store.mine(who.uid) }, 200);
+}
+
+/** DELETE /api/reports/me (every report of the caller) or DELETE /api/reports/<slug> (the caller's report of one mode). */
+export async function deleteMine(req, slug, { svc, store }) {
+  const who = await svc.caller(req);
+  const refused = await svc.guardChange(req, who);
+  if (refused) return refused;
+  if (slug === "me") {
+    store.deleteAll(who.uid);
+    return jres({ ok: true, deleted: "all" }, 200);
+  }
+  if (!REPORT_SLUGS.has(slug)) return jres({ error: "unknown mode" }, 400);
+  return jres({ ok: true, deleted: store.deleteMode(who.uid, slug) }, 200);
+}
+
+/** Routes GET /api/reports/summary, GET /api/reports/mode/<slug>, GET /api/reports/me, PUT /api/reports/<slug>,
+ *  DELETE /api/reports/me and DELETE /api/reports/<slug>; returns null for any other request. */
 export async function handleReports(req, url, deps) {
   if (req.method === "GET") {
     if (url.pathname === "/api/reports/summary") return getSummary(url, deps);
+    if (url.pathname === "/api/reports/me") return getMine(req, deps);
     const mm = /^\/api\/reports\/mode\/([^/]+)$/.exec(url.pathname);
     return mm ? getMode(mm[1], url, deps) : null;
   }
   const m = /^\/api\/reports\/([^/]+)$/.exec(url.pathname);
-  if (!m || req.method !== "PUT") return null;
-  return putReport(req, m[1], deps);
+  if (!m) return null;
+  if (req.method === "PUT") return putReport(req, m[1], deps);
+  if (req.method === "DELETE") return deleteMine(req, m[1], deps);
+  return null;
 }
