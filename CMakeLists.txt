@@ -3549,6 +3549,9 @@ if(DECT2_BUILD_TESTS)
   add_executable(test_occheat tests/occheat/test_occheat.cpp)   # occupancy heat map: busy share per time-of-day cell (core/include/dect2/occheat)
   target_link_libraries(test_occheat PRIVATE dect2core)
   add_test(NAME occheat COMMAND test_occheat)
+  add_executable(test_w4_occwire tests/occheat/test_w4_occwire.cpp)   # heat map row listing, slices, text save / load
+  target_link_libraries(test_w4_occwire PRIVATE dect2core)
+  add_test(NAME occheat_store COMMAND test_w4_occwire)
 
   # tests/<mode>/test_<mode>_*.cpp: one test program each; tools/<mode>tool.cpp: the mode's generator / receiver tool
   foreach(m ${DECT2_MODES})

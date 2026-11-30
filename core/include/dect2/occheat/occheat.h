@@ -6,6 +6,8 @@
 #pragma once
 #include <cstddef>
 #include <cstdint>
+#include <sstream>
+#include <string>
 #include <vector>
 
 namespace dect2::occheat {
@@ -48,6 +50,48 @@ public:
 
     void clear() {
         for (size_t i = 0; i < total_.size(); i++) { busy_[i] = 0; total_[i] = 0; }
+    }
+
+    // the rows that hold at least one sample, ascending
+    std::vector<int> rowsWithData() const {
+        std::vector<int> r;
+        for (int row = 0; row < rows_; row++)
+            for (int c = 0; c < cols_; c++)
+                if (total_[index(row, c)]) { r.push_back(row); break; }
+        return r;
+    }
+
+    // a map of the given rows only, in the order given (rows out of range come out empty)
+    Heat slice(const std::vector<int>& rows) const {
+        Heat out(static_cast<int>(rows.size()), cols_);
+        for (size_t i = 0; i < rows.size(); i++)
+            for (int c = 0; c < cols_; c++) {
+                if (!inside(rows[i], c)) continue;
+                const size_t s = index(rows[i], c), d = out.index(static_cast<int>(i), c);
+                out.busy_[d] = busy_[s];
+                out.total_[d] = total_[s];
+            }
+        return out;
+    }
+
+    // text form: one line per cell with samples, "row col busy total"
+    std::string save() const {
+        std::string s;
+        for (int r = 0; r < rows_; r++)
+            for (int c = 0; c < cols_; c++) {
+                const size_t i = index(r, c);
+                if (total_[i]) s += std::to_string(r) + " " + std::to_string(c) + " " + std::to_string(busy_[i]) + " " + std::to_string(total_[i]) + "\n";
+            }
+        return s;
+    }
+
+    // adds the cells of save()'s text; lines that do not parse or are out of range are skipped
+    void load(const std::string& text) {
+        std::istringstream in(text);
+        int r = 0, c = 0;
+        uint32_t b = 0, t = 0;
+        while (in >> r >> c >> b >> t)
+            if (inside(r, c) && b <= t) { busy_[index(r, c)] += b; total_[index(r, c)] += t; }
     }
 
     // column of a unix time for a grid of `cols` equal parts of the local day (24 for hours, 96 for quarter-hours); -1 if cols < 1
