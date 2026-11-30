@@ -157,7 +157,7 @@ void modeList(App& a) {
         if (!members || (searching && !matches)) continue;
         if (shown++) ImGui::Dummy(ImVec2(0, 1 * gUi));   // the same small gap above every heading but the first: the untinted line between categories
         const ImVec4 catV = ImGui::ColorConvertU32ToFloat4(kGroupCols[g]);
-        const contrast::Rgb cat = rgb(catV);
+        const contrast::Rgb cat = rgb(T.bright), acc = rgb(T.accent);   // neutral rows; the category colour is only a thin accent on the heading
         // the group header: a fold arrow, the name, the member count, and the selected mode when folded, on the category's tint
         const float hh = ImGui::GetFrameHeight() - 4 * gUi, hw = ImGui::GetContentRegionAvail().x;
         ImGui::PushID(1000 + g);
@@ -166,8 +166,9 @@ void modeList(App& a) {
         const bool unfolded = searching || groupOpen(a, g);
         const ImVec2 g0 = ImGui::GetItemRectMin();
         const bool hovHead = ImGui::IsItemHovered();
-        const contrast::Rgb headFill = rowtint::rowFill(pane, cat, rowtint::kHeadAlpha + (hovHead ? 0.06f : 0.f), look);
+        const contrast::Rgb headFill = rowtint::rowFill(pane, cat, 0.07f + (hovHead ? 0.04f : 0.f), look);
         dl->AddRectFilled(g0, ImVec2(g0.x + hw, g0.y + hh + (unfolded ? sp : 0.f)), col(headFill));
+        dl->AddRectFilled(g0, ImVec2(g0.x + 2 * gUi, g0.y + hh), u32(ImVec4(catV.x, catV.y, catV.z, 1)));   // the category colour: a thin left accent
         if (ImGui::IsItemFocused() && ImGui::GetIO().NavVisible) dl->AddRect(ImVec2(g0.x + 1, g0.y + 1), ImVec2(g0.x + hw - 1, g0.y + hh - 1), u32(T.accent), 0, 0, 1.f * gUi);
         const float ty = g0.y + (hh - ImGui::GetTextLineHeight()) * 0.5f;
         ImGui::RenderArrow(dl, ImVec2(g0.x + 7 * gUi, ty), textOn(headFill, T.dim), unfolded ? ImGuiDir_Down : ImGuiDir_Right, 0.7f);
@@ -196,7 +197,7 @@ void modeList(App& a) {
             const bool focus = ImGui::IsItemFocused() && ImGui::GetIO().NavVisible;
             const ImVec2 p0 = ImGui::GetItemRectMin();
             const bool sel = modeSelected(a, m);
-            const contrast::Rgb fill = rowtint::rowFill(pane, cat, sel ? rowtint::kSelAlpha : hov ? rowtint::kHoverAlpha : rowtint::kModeAlpha, look);
+            const contrast::Rgb fill = sel ? rowtint::rowFill(pane, acc, 0.22f, look) : rowtint::rowFill(pane, cat, hov ? 0.10f : 0.f, look);
             dl->AddRectFilled(p0, ImVec2(p0.x + w, p0.y + h + (i == last ? 0.f : sp)), col(fill));
             if (sel) dl->AddRectFilled(p0, ImVec2(p0.x + 3 * gUi, p0.y + h), u32(T.accent));   // the selection bar
             if (focus) dl->AddRect(ImVec2(p0.x + 1, p0.y + 1), ImVec2(p0.x + w - 1, p0.y + h - 1), u32(T.accent), 0, 0, 1.f * gUi);   // keyboard focus: an outline, never a fill

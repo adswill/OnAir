@@ -660,14 +660,17 @@ bool nextStepLine(App& a, float maxW) {
     if (!o.text[0]) return false;
     std::string text = tr(o.text);
     // always one line, in the same place in every mode: grey while nothing needs doing, green when it works, amber when a step helps
-    const ImVec4 col = o.needsAttention() ? ImVec4(0.95f, 0.78f, 0.25f, 1) : o.state == nextstep::State::Good ? pal::okGreen() : ImVec4(0.62f, 0.66f, 0.72f, 1);
+    // the dot carries the state (amber only for a real problem, not for "stopped"); the line itself stays in the normal text colours
+    const bool warn = o.needsAttention() && o.state != nextstep::State::Stopped;
+    const ImVec4 dotCol = warn ? pal::warnAmber() : o.state == nextstep::State::Good ? pal::okGreen() : ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled);
+    const ImVec4 col = warn ? ImGui::GetStyleColorVec4(ImGuiCol_Text) : ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled);
     if (maxW > 0) {
         const float dot = 10 * gUi;
         const float fixW = o.fix != nextstep::Fix::None ? ImGui::CalcTextSize(tr(o.fixLabel)).x + 2 * ImGui::GetStyle().FramePadding.x + ImGui::GetStyle().ItemSpacing.x : 0.f;
         const std::string shown = ellipsize(text, std::max(40 * gUi, maxW - dot - fixW));
         const ImVec2 p = ImGui::GetCursorScreenPos();
         const float h = ImGui::GetFrameHeight();
-        ImGui::GetWindowDrawList()->AddCircleFilled(ImVec2(p.x + 3.5f * gUi, p.y + h * 0.5f), 3.5f * gUi, ImGui::GetColorU32(col));
+        ImGui::GetWindowDrawList()->AddCircleFilled(ImVec2(p.x + 3.5f * gUi, p.y + h * 0.5f), 3.5f * gUi, ImGui::GetColorU32(dotCol));
         ImGui::SetCursorScreenPos(ImVec2(p.x + dot, p.y));
         ImGui::AlignTextToFramePadding();
         ImGui::TextColored(col, "%s", shown.c_str());

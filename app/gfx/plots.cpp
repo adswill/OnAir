@@ -1036,7 +1036,13 @@ static void setLinkedDbRange(App& a, float lo, float hi) {
 static void dbRangeSliders(App& a, ImVec2 colMin, float colW, float h) {
     if (colW < 28 * gUi || h < 120 * gUi) return;
     gFreqZoomSliderActive = false;
-    const float sw = std::min(22.f * gUi, colW - 4 * gUi);
+    const float sw = std::min(26.f * gUi, colW - 4 * gUi);
+    // a thick grab (12 px at 1x) is easy to see and hit; the hover and drag states step up in brightness
+    ImGui::PushStyleVar(ImGuiStyleVar_GrabMinSize, 12.f * gUi);
+    ImGui::PushStyleColor(ImGuiCol_SliderGrab, ImGui::GetStyleColorVec4(ImGuiCol_Text));
+    ImGui::PushStyleColor(ImGuiCol_SliderGrabActive, pal::accent());
+    ImGui::PushStyleColor(ImGuiCol_FrameBgHovered, ImGui::GetStyleColorVec4(ImGuiCol_Header));
+    struct Pop { ~Pop() { ImGui::PopStyleColor(3); ImGui::PopStyleVar(); } } popStyle;
     const float labelH = ImGui::GetTextLineHeight();
     const float gap = 4 * gUi;
     const float trackH = std::max(32.f * gUi, (h - 3 * (labelH + gap) - 2 * gap) / 3.f);

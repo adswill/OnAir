@@ -199,7 +199,7 @@ void statusBar(App& a) {
     autodetStatus(a);   // "TV (auto)" / "Digital voice (auto)": what it found or is doing
     {   // live transcripts are on: always visible
         std::string t;
-        if (tx::indicator(t)) { ImGui::TextColored(pal::badRed(), "\xE2\x97\x8F"); ImGui::SameLine(0, 4 * gUi); ImGui::TextColored(pal::warnAmber(), "%s", t.c_str()); }
+        if (tx::indicator(t)) { ImGui::TextColored(pal::badRed(), "\xE2\x97\x8F"); ImGui::SameLine(0, 4 * gUi); ImGui::TextDisabled("%s", t.c_str()); }   // plain status, not a warning: normal dim text
     }
     // a radio on the network: the samples that did not arrive (the connection dropped and came back, or the receiver was too slow)
     if (a.engine.running() && a.devIdx >= 0 && a.devIdx < (int)a.devices.size() && a.devices[a.devIdx].kind == DeviceInfo::Native &&

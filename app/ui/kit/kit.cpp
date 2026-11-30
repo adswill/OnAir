@@ -140,8 +140,9 @@ void sectionHeader(const char* text) {
 bool collapsingSection(const char* title, bool openByDefault) {
     const Tokens& k = tokens();
     ImGui::PushStyleColor(ImGuiCol_Header, k.bg1); ImGui::PushStyleColor(ImGuiCol_HeaderHovered, k.hover);
+    ImGui::PushStyleColor(ImGuiCol_Border, ImVec4(0, 0, 0, 0)); ImGui::PushStyleVar(ImGuiStyleVar_FrameBorderSize, 0.f);   // no bright outline
     const bool open = ImGui::CollapsingHeader(title, openByDefault ? ImGuiTreeNodeFlags_DefaultOpen : 0);
-    ImGui::PopStyleColor(2);
+    ImGui::PopStyleVar(); ImGui::PopStyleColor(3);
     return open;
 }
 
