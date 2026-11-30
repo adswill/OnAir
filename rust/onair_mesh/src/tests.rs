@@ -179,3 +179,38 @@ fn more_ports() {
     p.extend_from_slice(&[0x18, 100, 0x60, 150, 1, 0x78, 7, 0x80, 1, 0xC0, 0x84, 0x3D]);
     assert_eq!(pay(3, &p), "54.67890, 25.27910, 100 m, 7 m/s, track 10.0, HDOP 1.50");
 }
+
+#[test]
+fn meshtastic_reaction_back_route_neighbours_and_licence() {
+    let c = meshtastic::Ctx { from: 1, to: 2, hop_start: 3, hop_limit: 3, packet_id: 1 };
+    // Text (portnum 1) with emoji (field 8, fixed32) = 1: a reaction
+    let react = [0x08u8, 0x01, 0x12, 0x02, b'o', b'k', 0x45, 1, 0, 0, 0];
+    let d = meshtastic::parse_data(&react).unwrap();
+    assert_eq!(d.emoji, 1);
+    assert_eq!(meshtastic::decode_port(&d, &c).detail.as_bytes(), b"reaction: ok");
+    // Traceroute reply (portnum 70, request_id 1): route_back 0x11223344, 0xAABBCCDD and snr_back 20 (5.0 dB)
+    let payload = [0x1Du8, 0x44, 0x33, 0x22, 0x11, 0x1D, 0xDD, 0xCC, 0xBB, 0xAA, 0x20, 20];
+    let mut tr = vec![0x08u8, 70, 0x35, 1, 0, 0, 0, 0x12, payload.len() as u8];
+    tr.extend_from_slice(&payload);
+    let d = meshtastic::parse_data(&tr).unwrap();
+    assert_eq!(
+        meshtastic::decode_port(&d, &c).detail.as_bytes(),
+        b"traceroute reply: !00000002 > !00000001, back !11223344 > !aabbccdd (SNR 5.0 dB)"
+    );
+    // Neighbour info: interval 300 s, five neighbours (none dropped after the fourth)
+    let mut nb = vec![0x18u8, 0xAC, 0x02];
+    for i in 1..=5u8 {
+        nb.extend_from_slice(&[0x22, 7, 0x08, i, 0x15, 0, 0, 0, 0]);
+    }
+    let mut nbi = vec![0x08u8, 71, 0x12, nb.len() as u8];
+    nbi.extend_from_slice(&nb);
+    let d = meshtastic::parse_data(&nbi).unwrap();
+    assert_eq!(
+        meshtastic::decode_port(&d, &c).detail.as_bytes(),
+        b"5 neighbors, every 300 s: !00000001 0.0 dB, !00000002 0.0 dB, !00000003 0.0 dB, !00000004 0.0 dB, !00000005 0.0 dB"
+    );
+    // NodeInfo with is_licensed (field 6) = 1
+    let info = [0x08u8, 4, 0x12, 12, 0x12, 1, b'A', 0x1A, 1, b'B', 0x28, 0, 0x38, 0, 0x30, 1];
+    let d = meshtastic::parse_data(&info).unwrap();
+    assert!(meshtastic::decode_port(&d, &c).detail.as_bytes().ends_with(b", licensed"));
+}
