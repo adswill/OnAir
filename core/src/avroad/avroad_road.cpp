@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
-// Road: 802.11p / ITS-G5 safety messages (J2735 BSM, ETSI CAM) with the Wi-Fi OFDM receiver at 10 MHz; EN 12253 / EN 12795 DSRC tolling (the HDLC framing only, never any content); and GBAS (see below).
+// Road: 802.11p / ITS-G5 safety messages (J2735 BSM, ETSI CAM; SPATEM, MAPEM, IVIM, CPM, VAM in avroad_its.cpp) with the Wi-Fi OFDM receiver at 10 MHz; EN 12253 / EN 12795 DSRC tolling (the HDLC framing only, never any content); and GBAS (see below).
 #include "avroad_int.h"
 #include "dect2/avroad/avroad_proto.h"
 #include "dect2/wifi/wifi_ofdm.h"
@@ -66,13 +66,18 @@ std::string itsFrameText(const uint8_t* m, size_t n, std::string& kind, std::str
         return fmt("%zu bytes, no BSM found", l);
     }
     if (eth == 0x8947) {
-        for (size_t i = 0; i + 34 <= l; i++) {
+        for (size_t i = 0; i + 14 <= l; i++) {
             Cam c;
-            if (q[i] == 0x07 && q[i + 1] == 0xD1 && camParse(q + i + 4, l - i - 4, c)) {
+            if (i + 34 <= l && q[i] == 0x07 && q[i + 1] == 0xD1 && camParse(q + i + 4, l - i - 4, c)) {
                 kind = "CAM"; id = fmt("%u", c.station);
                 ll[0] = c.lat * 1e-7; ll[1] = c.lon * 1e-7; hasPos = c.lat != 900000001;
                 static const char* kSt[16] = {"unknown", "pedestrian", "cyclist", "moped", "motorcycle", "car", "bus", "light truck", "heavy truck", "trailer", "special vehicle", "tram", "", "", "", "roadside unit"};
                 return fmt("station type %s", c.stationType < 16 ? kSt[c.stationType] : "?");
+            }
+            ItsMsg im;
+            if (q[i] == 0x07 && q[i + 1] >= 0xD3 && q[i + 1] <= 0xE4 && itsMessageParse(q + i + 4, l - i - 4, im)) {
+                kind = im.kind; id = fmt("%u", im.station); hasPos = im.hasPos; ll[0] = im.lat; ll[1] = im.lon;
+                return im.text;
             }
             if (q[i] == 0x07 && q[i + 1] == 0xD2) { kind = "DENM"; id = "-"; return "hazard warning (counted, not decoded)"; }
         }

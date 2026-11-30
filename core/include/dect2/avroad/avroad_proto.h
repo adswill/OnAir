@@ -52,6 +52,8 @@ struct Bsm { int msgCnt = 0; uint32_t id = 0; int lat = 0, lon = 0, elev = 0, sp
 bool bsmParse(const uint8_t* p, size_t n, Bsm& out);             // p at the start of the MessageFrame (messageId 20, UPER)
 struct Cam { uint32_t station = 0; int protocol = 0, stationType = 0, lat = 0, lon = 0; };
 bool camParse(const uint8_t* p, size_t n, Cam& out);             // p at the ItsPduHeader
+struct ItsMsg { std::string kind, text; uint32_t station = 0; bool hasPos = false, headerOnly = false; double lat = 0, lon = 0; };
+bool itsMessageParse(const uint8_t* p, size_t n, ItsMsg& out);   // p at the ItsPduHeader: SPATEM, MAPEM, IVIM, CPM or VAM; false for any other message id
 std::string itsFrameText(const uint8_t* mpdu, size_t n, std::string& kind, std::string& id, double* latLon, bool& hasPos);  // an 802.11 data frame; "" when no safety message was found
 
 // ---- DSRC tolling: HDLC framing only
