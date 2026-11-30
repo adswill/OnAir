@@ -653,7 +653,7 @@ void tab(App& a) {
     loadState();
     kit::modeHeader({35, "HFDL", live(a) ? 1 : a.engine.running() ? 2 : 0, -1000.f, a.freqMhz * 1e6});
     kit::modeNav("hfdlv", S.viewMode, {{tr("Live"), 0}, {tr("Tracks"), 6}, {tr("Map"), 1}, {tr("Aircraft"), 2, true}, {tr("Ground stations"), 3, true}, {tr("Nearby"), 7}, {tr("Channels"), 4, true}, {tr("Range"), 5, true}, {tr("Weather"), 9, true}});
-    if (S.viewMode == 9) { acarsWxView(); return; }
+    if (S.viewMode == 9) { acarsWxView(a); return; }
     if (S.viewMode == 6) { kit::sessionItems(35, 3, "hfdl"); return; }
     if (S.viewMode == 7) { hfdlst::panel(a); return; }
     if (S.viewMode == 0) messageView(a);
