@@ -122,6 +122,28 @@ static void parseTransportDescriptors(const uint8_t* d, int len, SiTransponder& 
             const bool tfs = (p[5] & 1) != 0;
             const int o = tfs ? 9 : 8;
             if (n >= o + 4) { const uint32_t f = (uint32_t)p[o] << 24 | (uint32_t)p[o + 1] << 16 | (uint32_t)p[o + 2] << 8 | p[o + 3]; t.freqMhz = f * 10.0 / 1e6; }
+            t.t2PlpId = p[1];
+            t.t2SystemId = p[2] << 8 | p[3];
+            // cell loop: cell_id 16; frequencies (one 32-bit value, or a loop of frequency_loop_length bytes when tfs); subcell_info_loop_length 8 + subcells
+            int k = 6;
+            while (k + 2 <= n) {
+                SiT2Cell c;
+                c.cellId = p[k] << 8 | p[k + 1];
+                k += 2;
+                int fl = 4;
+                if (tfs) { if (k >= n) break; fl = p[k++]; }
+                if (k + fl > n) break;
+                for (int j = 0; j + 4 <= fl; j += 4) {
+                    const uint32_t f = (uint32_t)p[k + j] << 24 | (uint32_t)p[k + j + 1] << 16 | (uint32_t)p[k + j + 2] << 8 | p[k + j + 3];
+                    c.freqMhz.push_back(f * 10.0 / 1e6);
+                }
+                k += fl;
+                t.t2Cells.push_back(c);
+                if (k >= n) break;
+                const int sl = p[k++];
+                if (k + sl > n) break;
+                k += sl;
+            }
         } else if (tag == 0x7F && n >= 2 && p[0] == 0x17) {   // extension: S2X satellite delivery system (named, not read in detail)
             t.kind = 5; t.s2 = true;
         } else if (tag == 0x6C && n > 0) {     // cell list: kept raw, read by smart5::parseCellList (the transmitter from the cell ID)
@@ -230,15 +252,20 @@ void SiCollector::eit(const uint8_t* s, int len) {
         const int64_t start = mjdUtc(s + i + 2);
         const int dl = ((s[i + 10] & 0x0F) << 8) | s[i + 11];
         const int running = s[i + 10] >> 5;
+        const bool firstEvent = i == 14;
         i += 12;
         if (i + dl > end) break;
         e.events++;
         if (start) { if (!e.first || start < e.first) e.first = start; if (start > e.last) e.last = start; }
-        if (running == 4) descriptors(s + i, dl, [&](int tag, const uint8_t* p, int n) {
+        // present/following (0x4F): section 0 holds the present event, section 1 the following one (EN 300 468 5.2.4)
+        const bool following = s[0] == 0x4F && s[6] == 1 && firstEvent;
+        if (running == 4 || following) descriptors(s + i, dl, [&](int tag, const uint8_t* p, int n) {
             if (tag != 0x4D || n < 5) return;
             const int nl = p[3];
             if (4 + nl > n) return;
-            e.nowTitle = dvbText(p + 4, nl, textContext().withLanguage(std::string((const char*)p, 3)));
+            const std::string title = dvbText(p + 4, nl, textContext().withLanguage(std::string((const char*)p, 3)));
+            if (running == 4) e.nowTitle = title;
+            else e.nextTitle = title;
         });
         i += dl;
     }
