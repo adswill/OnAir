@@ -267,4 +267,15 @@ std::vector<cf> generate(const Definition& d, const std::vector<std::vector<uint
     return out;
 }
 
+std::vector<cf> synthLoop(const Definition& d, double fs, int frames, uint32_t seed) {
+    uint32_t rng = seed | 1;
+    std::vector<std::vector<uint8_t>> fr;
+    for (int i = 0; i < std::max(1, frames); i++) fr.push_back(randomFrame(d, rng));
+    GenOptions g;
+    g.fs = fs;
+    g.snrDb = 200;
+    g.seed = seed;
+    return generate(d, fr, g);
+}
+
 }   // namespace dect2::modebuilder

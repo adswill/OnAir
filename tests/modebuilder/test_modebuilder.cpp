@@ -714,6 +714,21 @@ static void testStreaming() {
     }
 }
 
+// #666: the built-in test signal of a Mode Builder mode must carry samples (it used to send silence) and decode back
+static void testSynthLoop() {
+    for (const Example& e : examples()) {
+        const Definition d = defOf(e.text);
+        const std::vector<cf> iq = synthLoop(d, d.sampleRate, 6, 5);
+        double peak = 0;
+        for (const cf& x : iq) peak = std::max(peak, (double)std::max(std::fabs(x.real()), std::fabs(x.imag())));
+        CHECKM(iq.size() > 1000 && peak > 0.1, "%s: %zu samples, peak %.3f", e.file.c_str(), iq.size(), peak);
+        const std::vector<Frame> fr = decodeIq(d, iq, d.sampleRate);
+        int good = 0;
+        for (const Frame& f : fr) if (f.good()) good++;
+        CHECKM(good >= 5, "%s: %d of 6 frames decoded", e.file.c_str(), good);
+    }
+}
+
 int main(int argc, char** argv) {
     const std::string mode = argc >= 2 ? argv[1] : "quick";
     gSweep = mode == "sweep" || mode == "all";
@@ -733,6 +748,7 @@ int main(int argc, char** argv) {
     timed("FSK acquisition", testFskAcquisition);
     timed("framing", testFraming);
     timed("noise", testNoise);
+    timed("synth loop", testSynthLoop);
     if (gSweep) timed("streaming", testStreaming);
     printf("%d checks, %d failed\n", checks, fails);
     return fails ? 1 : 0;

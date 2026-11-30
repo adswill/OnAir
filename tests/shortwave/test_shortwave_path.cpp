@@ -69,11 +69,11 @@ SynthConfig cfg(int which, double snr = 30, double cfo = 0) {
     return sc;
 }
 // Weather RTTY as DDK9 sends it (#506): 50 baud, 450 Hz shift, upper sideband; the signal centre is at the marker plus awayHz
-std::unique_ptr<ModeSynth> rtty50x450(double snr, double awayHz) {
+std::unique_ptr<ModeSynth> rtty50x450(double snr, double awayHz, bool reverse = false) {
     SynthConfig rc = cfg(0, snr);
     rc.cfoHz = (kSwSynthRttyCentreHz - 1360.0) + awayHz;
     rc.modeOpt[0] = 0;
-    return makeHfdigSynthFromAudio(makeRttyTxAudio("", 1, 3, false, 1360.0 - 225.0), rc, kRate);
+    return makeHfdigSynthFromAudio(makeRttyTxAudio("", 1, 3, reverse, 1360.0 - 225.0), rc, kRate);
 }
 bool has(const std::string& s, const std::string& what) { return s.find(what) != std::string::npos; }
 
@@ -217,6 +217,18 @@ int main() {
         const SwDecoderStatus s = r.dec(Dec::Rtty);
         printf("  RTTY 50/450 %s, signal %.0f Hz from the marker: %s | %.50s\n", manual ? "fixed" : "Auto", away, s.status.c_str(), s.text.c_str());
         CHECK(has(s.text, "CQ CQ DE ONAIR"), "50 baud / 450 Hz %s, %.0f Hz off the marker: '%s' (%s)", manual ? "fixed" : "Auto", away, s.text.c_str(), s.status.c_str());
+    }
+
+    // ---- the same weather RTTY with the tones the other way round (#506): Auto finds the polarity, fixed settings need Reverse
+    for (int variant = 0; variant < 2; variant++) {
+        const bool manual = variant == 1;
+        Rig r(cfg(2, 30));
+        r.syn = rtty50x450(30, 0, true);
+        if (manual) { Opts o; o.rttyBaud = 1; o.rttyShift = 3; o.rttyReverse = true; r.rx.setDecoderOpts(Dec::Rtty, o); }
+        r.rx.startDecoder(Dec::Rtty);
+        r.run(manual ? 22 : 40);
+        const SwDecoderStatus s = r.dec(Dec::Rtty);
+        CHECK(has(s.text, "CQ CQ DE ONAIR"), "50 baud / 450 Hz reversed, %s: '%s' (%s)", manual ? "fixed + Reverse" : "Auto", s.text.c_str(), s.status.c_str());
     }
 
     // ---- 50 baud / 85 Hz RTTY (DWD on 147.3 kHz, #539): chosen by hand, the marker on the signal and 300 Hz off it
