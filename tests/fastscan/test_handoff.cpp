@@ -45,6 +45,20 @@ int main() {
         CHECK(h.state() == Handoff::Idle);
     }
     CHECK(Handoff::decoderKey("pocsag") == "pocsag" && Handoff::decoderKey("am") == "am" && Handoff::decoderKey("xx").empty());
+    // every hunt id maps to the engine mode key of its decoder (scanner_ui.cpp modeKey)
+    CHECK(Handoff::decoderKey("dmr") == "dmr");
+    CHECK(Handoff::decoderKey("p25") == "p25");
+    CHECK(Handoff::decoderKey("nxdn") == "nxdn");
+    CHECK(Handoff::decoderKey("aprs") == "packet");
+    CHECK(Handoff::decoderKey("ais") == "ais");
+    CHECK(Handoff::decoderKey("m17") == "m17");
+    CHECK(Handoff::decoderKey("ysf") == "fusion");
+    CHECK(Handoff::decoderKey("dstar") == "dstar");
+    CHECK(Handoff::decoderKey("flex") == "flex");
+    CHECK(Handoff::decoderKey("tetra") == "tetra");
+    CHECK(Handoff::decoderKey("dpmr") == "dpmr");
+    CHECK(Handoff::decoderKey("ble") == "ble");
+    CHECK(Handoff::decoderKey("adsb") == "adsb");
     if (fails == 0) printf("handoff: all passed\n");
     return fails ? 1 : 0;
 }
