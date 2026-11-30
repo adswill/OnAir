@@ -7,6 +7,8 @@
 #include <string>
 #include <vector>
 
+namespace dect2::sweep { class SweepSource; }
+
 namespace dect2::scan {
 
 enum class RadioRole { Scan, Listen, Decode, Off };
@@ -36,6 +38,8 @@ struct Radio {
     bool busy = false;
     bool hasTask = false;
     Catch task;
+    sweep::SweepSource* source = nullptr;  // the radio's real sweep source, not owned; null = model only
+    bool lastRetuneOk = false;             // result of the last retune to a catch
 };
 
 struct Dispatch {
@@ -51,6 +55,8 @@ public:
     // Returns true if the radio was known.
     bool removeRadio(int id);
     void setEnabled(int id, bool enabled);
+    // Attach the radio's real source (not owned, must outlive the pool). Each catch given to this radio retunes it.
+    void setSource(int id, sweep::SweepSource* src);
     // A new catch from the scanner. The scanner keeps sweeping unless nothing else can take it (Parked).
     Dispatch onCatch(const Catch& c);
     // The listener or decoder finished (or the parked scanner may sweep again); queued catches move on.
@@ -67,6 +73,7 @@ private:
     bool covers(const Radio& r, const Catch& c) const;
     Radio* pickFree(const Catch& c);
     void drainQueue();
+    void start(Radio& r, const Catch& c);
     void enqueue(const Catch& c);
     std::vector<Radio> radios_;
     std::vector<Catch> queue_;      // kept sorted: priority descending, then time ascending

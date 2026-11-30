@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
 #include "dect2/scan/radio_pool.h"
+#include "dect2/sweep/sweep.h"
 #include <algorithm>
 
 namespace dect2::scan {
@@ -71,21 +72,34 @@ void RadioPool::enqueue(const Catch& c) {
     queue_.insert(it, c);
 }
 
+// Hands a catch to a radio: the task is recorded and the radio's real source (if any) is retuned to the catch frequency.
+// Capture stays with the consumer (the listener or decoder), the pool only moves the tuner.
+void RadioPool::start(Radio& r, const Catch& c) {
+    r.busy = r.hasTask = true;
+    r.task = c;
+    r.lastRetuneOk = false;
+    if (!r.source) return;
+    std::string err;
+    r.lastRetuneOk = r.source->retune(c.freqHz, err);
+}
+
+void RadioPool::setSource(int id, sweep::SweepSource* src) {
+    for (auto& r : radios_) if (r.id == id) r.source = src;
+}
+
 Dispatch RadioPool::onCatch(const Catch& c) {
     bool anyCovers = false;
     for (const auto& r : radios_) anyCovers = anyCovers || covers(r, c);
     if (!anyCovers) return {Dispatch::Kind::Skipped, -1};
     if (queue_.empty()) {
         if (Radio* r = pickFree(c)) {
-            r->busy = r->hasTask = true;
-            r->task = c;
+            start(*r, c);
             return {Dispatch::Kind::Assigned, r->id};
         }
         // no free listener: the scanner itself stops on the catch (single-radio behaviour)
         for (auto& r : radios_)
             if (r.role == RadioRole::Scan && !r.busy && covers(r, c)) {
-                r.busy = r.hasTask = true;
-                r.task = c;
+                start(r, c);
                 return {Dispatch::Kind::Parked, r.id};
             }
     }
@@ -102,8 +116,7 @@ void RadioPool::drainQueue() {
                 if (s.role == RadioRole::Scan && !s.busy && covers(s, queue_[i])) { r = &s; break; }
         }
         if (!r) { ++i; continue; }
-        r->busy = r->hasTask = true;
-        r->task = queue_[i];
+        start(*r, queue_[i]);
         queue_.erase(queue_.begin() + i);
     }
 }
