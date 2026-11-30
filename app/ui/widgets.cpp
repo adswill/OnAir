@@ -531,7 +531,7 @@ void lossTooltip(const SampleLoss& l) {
         ImGui::TextDisabled("%s", l.rateLow
             ? (l.network ? tr("Below 97% of the rate the radio was set to: the network link or the radio's server is handing over less than asked. This is not the receiver's CPU load. Try a wired connection or a lower sample rate.")
                          : tr("Below 97% of the rate the radio was set to: the radio or its driver is handing over less than asked. This is not the receiver's CPU load. Try a USB port on the computer (no hub), a shorter cable, or a lower sample rate."))
-            : tr("The sample rate actually handed over by the radio, over the last seconds. A warning appears below 97% of the set rate."));
+            : tr("The sample rate actually handed over by the radio, over the last seconds. A warning appears below 97 percent of the set rate."));
         ImGui::Spacing();
         ImGui::Text(tr("Callback gaps: %.2f s in %llu gaps, last %s"), l.radioSec, (unsigned long long)l.radioEvents, ago(l.sinceRadioSec).c_str());
         ImGui::TextDisabled("%s", tr("Gaps between the library's callbacks: the radio or its driver delivered less than the set rate, so those samples never entered OnAir."));

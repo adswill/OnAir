@@ -96,7 +96,7 @@ PY
     build_and_run test_i18n tests/app/test_i18n.cpp app/i18n/i18n.cpp &
     wait
     echo "the three test programs: $((SECONDS - t0)) s"
-    report() { local n=$1 rc; rc=$(cat "$OUT/$n.rc" 2>/dev/null || echo 1); if [ "$rc" != 0 ]; then tail -400 "$OUT/$n.log"; return 1; fi; tail -2 "$OUT/$n.log"; }
+    report() { local n=$1 rc; rc=$(cat "$OUT/$n.rc" 2>/dev/null || echo 1); if [ "$rc" != 0 ]; then tail -40 "$OUT/$n.log"; return 1; fi; tail -2 "$OUT/$n.log"; }
     step "gui_rules" report test_gui_rules
     step "credits table" report test_credits
     step "i18n catalogs" report test_i18n

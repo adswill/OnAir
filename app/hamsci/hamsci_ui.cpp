@@ -485,7 +485,7 @@ void decoder(App& a, bool&, int K) {
             for (int i = 0; i < n; i++) if (ImGui::Selectable(tg[i].name, s.psrSel == i)) { s.psrSel = i; r.setPulsarTarget(tg[i].periodS, tg[i].dm, tg[i].fluxJy); s.psrFlux = (float)tg[i].fluxJy; }
             ImGui::EndCombo();
         }
-        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Periods are from memory and drift with the Earth's motion; the search covers 0.02 % around the period. Check the ATNF pulsar catalogue before a long run."));
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Periods are from memory and drift with the Earth's motion; the search covers 0.02 percent around the period. Check the ATNF pulsar catalogue before a long run."));
         if (ImGui::SmallButton(tr("Search now##psr"))) r.pulsarSearchNow();
         break;
     }
