@@ -6979,3 +6979,300 @@ Analysis bandwidth around the centre. A narrower one lowers the noise, a wider o
 Satellites seen in the GRAVES radar's reflection: lines that last longer than a meteor and sweep in Doppler, named from the bistatic Doppler curve of every satellite with known elements (Dijon to your location).	Satélites vistos na reflexão do radar GRAVES: linhas que duram mais que um meteoro e varrem em Doppler, nomeadas pela curva de Doppler biestática de cada satélite com elementos conhecidos (Dijon até a sua localização).
 echoes	ecos
 named	nomeados
+No orbital elements yet: open View > Passes once to download them.	Ainda não há elementos orbitais: abra Exibir > Passagens uma vez para baixá-los.
+or a neighbour	ou um vizinho
+NavIC L5, 1176.45 MHz. Needs an L5 antenna, and the satellites are receivable around India only. Checked on simulated signals only.	NavIC L5, 1176.45 MHz. Precisa de uma antena L5, e os satélites só podem ser recebidos na região da Índia. Verificado apenas com sinais simulados.
+Subframes	Subquadros
+Time of week	Tempo da semana
+Week	Semana
+Import stations...	Importar estações...
+A CSV with one station per line: ident, frequency in kHz, latitude, longitude, name. A heard beacon matches a station with the same ident and a frequency within 1 kHz.	Um CSV com uma estação por linha: identificação, frequência em kHz, latitude, longitude, nome. Um farol ouvido corresponde a uma estação com a mesma identificação e uma frequência dentro de 1 kHz.
+Could not read that file	Não foi possível ler esse arquivo
+Lines skipped	Linhas ignoradas
+Beacons in the band	Faróis na faixa
+Ident	Identificação
+Tune to 13.56 MHz and start the receiver. NFC only carries a few centimetres: hold a loop antenna within a few cm of the reader.	Sintonize 13.56 MHz e inicie o receptor. O NFC só alcança alguns centímetros: segure uma antena de laço a poucos cm do leitor.
+No frames yet. NFC only carries a few centimetres: hold a loop antenna within a few cm of the reader, with the card on the reader.	Ainda não há quadros. O NFC só alcança alguns centímetros: segure uma antena de laço a poucos cm do leitor, com o cartão sobre o leitor.
+Needs a 2.4 GHz SDR	Precisa de um SDR de 2.4 GHz
+Radios that reach 2.4 GHz and work here: HackRF One / Pro, PlutoSDR (with the extended frequency range), bladeRF, LimeSDR, USRP B200 / B210 / B205mini. Not possible: RTL-SDR (up to 1.7 GHz), Airspy R2 / Mini, SDRplay RSP1A / RSPduo / RSPdx and sound cards.	Rádios que chegam a 2.4 GHz e funcionam aqui: HackRF One / Pro, PlutoSDR (com a faixa de frequência estendida), bladeRF, LimeSDR, USRP B200 / B210 / B205mini. Não é possível: RTL-SDR (até 1.7 GHz), Airspy R2 / Mini, SDRplay RSP1A / RSPduo / RSPdx e placas de som.
+Tune to a channel: 2400 + N MHz (N = 0..125). 250 kbit/s, 1 and 2 Mbit/s are tried together.	Sintonize um canal: 2400 + N MHz (N = 0..125). 250 kbit/s, 1 e 2 Mbit/s são testados juntos.
+Enhanced ShockBurst frames of nRF24L01(+) chips (wireless mice and keyboards, sensors, toys, RC links). The address is not on the air as such: it is found by trying 3 to 5 byte addresses and accepting a frame whose CRC is valid. A frame with a CRC-8 (less certain than a CRC-16 one) is shown once it is seen three times. Frames of other 2.4 GHz systems (Bluetooth LE, Wi-Fi, Zigbee) are not ESB and give no frame.	Quadros Enhanced ShockBurst dos chips nRF24L01(+) (mouses e teclados sem fio, sensores, brinquedos, enlaces de controle remoto). O endereço não vai ao ar como tal: é encontrado testando endereços de 3 a 5 bytes e aceitando um quadro cujo CRC é válido. Um quadro com CRC-8 (menos certo que um com CRC-16) é mostrado depois de visto três vezes. Quadros de outros sistemas de 2.4 GHz (Bluetooth LE, Wi-Fi, Zigbee) não são ESB e não geram quadro.
+ESP32 radio...	Rádio ESP32...
+Use an ESP32 board with an nRF24L01+ module on USB instead of an SDR: receive and send nRF24 packets, Bluetooth LE and WiFi networks	Use uma placa ESP32 com módulo nRF24L01+ na USB, no lugar de um SDR: receba e envie pacotes nRF24, redes Bluetooth LE e Wi-Fi
+no addresses yet	ainda sem endereços
+by rate	por taxa
+without a frame	sem quadro
+no data	sem dados
+OpenSky identifier: the channel is measured, nothing is decoded	Identificador OpenSky: o canal é medido, nada é decodificado
+OpenSky's air interface is not public and its traffic is encrypted.	A interface aérea da OpenSky não é pública e o tráfego é criptografado.
+analysing (about 1.5 s of signal)	analisando (cerca de 1.5 s de sinal)
+Frequency levels	Níveis de frequência
+Level spread	Dispersão de nível
+Occupied width (90 %)	Largura ocupada (90 %)
+Burst period	Período de rajada
+carrier on	portadora ligada
+Continuous carrier	Portadora contínua
+Patches	Patches
+none heard	nada ouvido
+Supergroup	Supergrupo
+Units on this site	Unidades neste local
+Talkgroups	Talkgroups
+Follow	Seguir
+Where your antenna is (decimal degrees, degrees minutes seconds, or a Maidenhead locator). It gives the distance and bearing of every aircraft. The same setting as the ADS-B screen's.	Onde está a sua antena (graus decimais, graus, minutos e segundos, ou localizador Maidenhead). Dá a distância e o rumo de cada aeronave. A mesma configuração da tela ADS-B.
+ICAO	ICAO
+Type code	Código do tipo
+P3i proximity	Proximidade P3i
+Alerts once when an aircraft enters the distance and altitude band around the receiver position. Off by default.	Avisa uma vez quando uma aeronave entra na faixa de distância e altitude ao redor da posição do receptor. Desligado por padrão.
+energy on 869.525 MHz, no decodable packet yet	energia em 869.525 MHz, ainda sem pacote decodificável
+listening on 869.525 MHz (tune it, at least 400 ksps)	ouvindo em 869.525 MHz (sintonize, com pelo menos 400 ksps)
+Receive only. PilotAware P3i: 2-FSK 38.4 kbit/s on 869.525 MHz. Positions are what the aircraft broadcast openly. The aircraft type is shown as the raw code (its numbering is not public); no climb rate is sent.	Somente recepção. PilotAware P3i: 2-FSK 38.4 kbit/s em 869.525 MHz. As posições são o que as aeronaves transmitem abertamente. O tipo da aeronave aparece como código bruto (a numeração não é pública); nenhuma taxa de subida é enviada.
+simulated aircraft around the receiver position, four made-up devices	aeronaves simuladas ao redor da posição do receptor, quatro dispositivos fictícios
+reports, the last 24 h	relatórios das últimas 24 h
+This station has not sent that value.	Esta estação não enviou esse valor.
+No weather station heard yet. APRS weather stations (the blue-green ones on the map) appear here with their temperature, wind, rain, humidity and pressure.	Nenhuma estação meteorológica ouvida ainda. As estações meteorológicas APRS (as azul-esverdeadas no mapa) aparecem aqui com temperatura, vento, chuva, umidade e pressão.
+Wind km/h	Vento km/h
+Gust	Rajada
+Rain 1 h / 24 h / today mm	Chuva 1 h / 24 h / hoje mm
+Humidity %	Umidade %
+Pressure hPa	Pressão hPa
+My callsign	Meu indicativo
+Messages to this callsign are marked "to you". Without an SSID every SSID of it counts. Empty: the APRS-IS login callsign (Feeds). Switch on the "APRS message to me" automation for a notification.	Mensagens para este indicativo são marcadas como "para você". Sem SSID, todos os SSIDs dele contam. Vazio: o indicativo de login da APRS-IS (Feeds). Ative a automação "Mensagem APRS para mim" para receber uma notificação.
+Bulletins	Boletins
+No bulletin heard yet. Bulletins (BLN0-9), announcements (BLNA-Z), group bulletins and weather service bulletins (NWS, SKY, CWA, BOM) are listed here.	Nenhum boletim ouvido ainda. Boletins (BLN0-9), comunicados (BLNA-Z), boletins de grupo e boletins de serviços meteorológicos (NWS, SKY, CWA, BOM) aparecem aqui.
+copies	cópias
+Only mine	Só os meus
+Only the conversations with your callsign.	Somente as conversas com o seu indicativo.
+No APRS message heard yet. Messages between stations appear here as conversations, with their acknowledgements.	Nenhuma mensagem APRS ouvida ainda. As mensagens entre estações aparecem aqui como conversas, com as confirmações.
+new to you	novo para você
+rejected	rejeitado
+no ack heard	sem confirmação ouvida
+No digipeater heard yet. Frames show them in their path once they repeat a packet.	Nenhum digipeater ouvido ainda. Os quadros os mostram no caminho quando repetem um pacote.
+Digipeater	Digipeater
+Repeats	Repetições
+IGate	IGate
+looping	em loop
+silent	silencioso
+11 m / CB band	Faixa de 11 m / CB
+Packet on the 11 m / CB band: 27.235 MHz, FM. CB rules differ by country; check yours.	Pacote na faixa de 11 m / CB: 27.235 MHz, FM. As regras do CB variam de país; confira as do seu.
+How many frames (200) and stations (300) are kept before the oldest leave. Larger lists suit a full day of monitoring; they use more memory.	Quantos quadros (200) e estações (300) são mantidos antes que saiam os mais antigos. Listas maiores servem para um dia inteiro de monitoramento; usam mais memória.
+Emphasis	Ênfase
+1200 baud tone balance. Auto (best for most): the receiver tries several mark / space weights at once and covers +-6 dB. De-emphasis: for stations sending through a microphone input (pre-emphasised; the 2200 Hz tone louder). Pre-emphasis: for a sound card on a radio's speaker output (de-emphasised; the 1200 Hz tone louder).	Equilíbrio de tons de 1200 baud. Automático (melhor para a maioria): o receptor testa vários pesos de marca / espaço ao mesmo tempo e cobre +-6 dB. Desênfase: para estações que enviam por entrada de microfone (pré-enfatizado; o tom de 2200 Hz mais alto). Pré-ênfase: para placa de som na saída de alto-falante de um rádio (desenfatizado; o tom de 1200 Hz mais alto).
+Fix bits	Corrigir bits
+A frame that fails its check is tried again with one wrong bit (or two in a row) corrected. More frames from weak stations; a repaired frame is marked [1 bit fixed]. Off by default: a few repaired frames could be wrong.	Um quadro que falha na verificação é testado de novo com um bit errado (ou dois seguidos) corrigido. Mais quadros de estações fracas; um quadro reparado é marcado [1 bit corrigido]. Desligado por padrão: alguns quadros reparados podem estar errados.
+Vote	Votação
+Several demodulators run side by side. When none of them gets a frame right, their copies are voted bit by bit and the few bits they disagree on are tried until the check fits. More frames at the edge of reception; frames made this way are marked [repaired by vote]. On by default.	Vários demoduladores funcionam lado a lado. Quando nenhum deles acerta um quadro, as cópias deles são votadas bit a bit e os poucos bits em que discordam são testados até a verificação bater. Mais quadros na borda da recepção; quadros feitos assim são marcados [reparado por votação]. Ligado por padrão.
+FM audio	Áudio FM
+Radio IQ	IQ de rádio
+Radio IQ: an SDR (or a sound card carrying IQ). FM audio: a sound card on a radio's discriminator (9600 baud too) or speaker output (1200 baud), with the sound card chosen as the radio.	IQ de rádio: um SDR (ou uma placa de som com IQ). Áudio FM: uma placa de som no discriminador de um rádio (9600 baud também) ou na saída de alto-falante (1200 baud), com a placa de som escolhida como rádio.
+Channel busy %.0f %% of the last 10 minutes by %d stations	Canal ocupado %.0f %% dos últimos 10 minutos por %d estações
+Median gap s	Intervalo mediano s
+Shortest s	Mais curto s
+Airtime %	Tempo no ar %
+Same text	Mesmo texto
+beacons fast	faróis rápidos
+big share	grande parte
+same text again and again	mesmo texto repetido
+Winlink	Winlink
+Channel use	Uso do canal
+Digipeaters	Digipeaters
+bundled	incluído
+user-installed	instalado pelo usuário
+outdated	desatualizado
+download pack	baixar pacote
+Fetching 	Baixando
+Everything is up to date.	Tudo está atualizado.
+Updates available.	Atualizações disponíveis.
+Installed update: 	Atualização instalada:
+No .tsv, .csv, .txt or .json file in that folder.	Nenhum arquivo .tsv, .csv, .txt ou .json nessa pasta.
+Cannot read that file (or it is larger than 64 MB).	Não é possível ler esse arquivo (ou ele tem mais de 64 MB).
+Import into: %s	Importar para: %s
+%zu record(s), %zu error(s), %zu warning(s)	%zu registro(s), %zu erro(s), %zu aviso(s)
+... %zu more	... mais %zu
+line 	linha
+Imported: 	Importado:
+A file with errors is never imported. Fix the lines above and try again.	Um arquivo com erros nunca é importado. Corrija as linhas acima e tente de novo.
+Dataset	Conjunto de dados
+Version	Versão
+Status / updated	Situação / atualizado
+Actions	Ações
+Credit	Crédito
+View > Data packs	Exibir > Pacotes de dados
+Folder...	Pasta...
+Really reset	Realmente redefinir
+Back to the bundled data: 	Voltar aos dados incluídos:
+Reset to bundled	Redefinir para o incluído
+Updates (off by default)	Atualizações (desligadas por padrão)
+OnAir never fetches datasets by itself. With this switched on, the buttons below fetch a small manifest (manifest.json) from the sources you list, and only from them. Each file is checked against the sha256 and size in the manifest before it is installed. The data you imported yourself is never replaced without your click.	O OnAir nunca baixa conjuntos de dados sozinho. Com isto ligado, os botões abaixo baixam um pequeno manifesto (manifest.json) das fontes que você listar, e somente delas. Cada arquivo é verificado pelo sha256 e tamanho do manifesto antes de ser instalado. Os dados que você importou nunca são substituídos sem o seu clique.
+Allow update checks (my click only)	Permitir verificação de atualizações (somente com o seu clique)
+Offline mode	Modo offline
+No network access from this window while on	Sem acesso à rede desta janela quando ligado
+Sources (a manifest is read from <source>/manifest.json):	Fontes (um manifesto é lido de <fonte>/manifest.json):
+Add source	Adicionar fonte
+A source is https://host[/path], with no user name, query or spaces.	Uma fonte é https://servidor[/caminho], sem nome de usuário, consulta nem espaços.
+Check for updates	Verificar atualizações
+switch on 'Allow update checks' first	ligue antes 'Permitir verificação de atualizações'
+offline mode is on	modo offline está ligado
+Install	Instalar
+Ignored (address outside your sources):	Ignorado (endereço fora das suas fontes):
+Manifest format (JSON): {"format":"onair-datasets-1","entries":[{"id","version","url","sha256","licence","size"}]}	Formato do manifesto (JSON): {"format":"onair-datasets-1","entries":[{"id","version","url","sha256","licence","size"}]}
+The reference data OnAir uses. Your own file layered over a dataset wins over the bundled one (by key for lists), and Reset to bundled removes it again. Map tiles, satellite elements and station lists that you download are in View > Data packs.	Os dados de referência que o OnAir usa. Seu próprio arquivo sobreposto a um conjunto de dados tem prioridade sobre o incluído (por chave, nas listas), e Redefinir para o incluído o remove. Os blocos de mapa, elementos de satélite e listas de estações que você baixar ficam em Exibir > Pacotes de dados.
+Credits and licences of every dataset: Help > Credits (THIRD_PARTY.md). Data you import stays on your computer.	Créditos e licenças de cada conjunto de dados: Ajuda > Créditos (THIRD_PARTY.md). Os dados que você importar ficam no seu computador.
+Datasets	Conjuntos de dados
+Huffman table loaded	Tabela de Huffman carregada
+Experimental	Experimental
+PACTOR-I is decoded from its public description only; no real recording was available. PACTOR-II, -III and -IV have their own modes (physical layer only: their coding is proprietary and not decoded).	O PACTOR-I é decodificado apenas a partir da sua descrição pública; nenhuma gravação real estava disponível. PACTOR-II, -III e -IV têm modos próprios (somente camada física: a codificação deles é proprietária e não é decodificada).
+PACTOR has no calling frequency: these buttons only jump to the digital part of each band.	O PACTOR não tem frequência de chamada: estes botões apenas levam à parte digital de cada faixa.
+CRC failed (kept for memory ARQ)	CRC falhou (guardado para ARQ com memória)
+unproto / FEC repeat  	unproto / repetição FEC
+repeat  	repetição
+memory ARQ  	ARQ com memória
+break-in  	break-in
+QRT  	QRT
+Side	Lado
+no packets yet	ainda sem pacotes
+Huffman table incomplete: unknown codes show as ~. Put the table of the public ARRL PACTOR page (Annex, section 9) in a file and load it:	Tabela de Huffman incompleta: códigos desconhecidos aparecem como ~. Coloque a tabela da página pública do ARRL PACTOR (Anexo, seção 9) em um arquivo e carregue-o:
+Load table##pac	Carregar tabela##pac
+could not read the table	não foi possível ler a tabela
+Seen as	Visto como
+speed level	nível de velocidade
+Detected from the signal only. The data cannot be decoded: PACTOR-II, -III and -IV are proprietary (SCS) and their coding is not public. The PACTOR-II / -III / -IV modes show the symbols.	Detectado somente pelo sinal. Os dados não podem ser decodificados: PACTOR-II, -III e -IV são proprietários (SCS) e a codificação deles não é pública. Os modos PACTOR-II / -III / -IV mostram os símbolos.
+tone pair	par de tons
+control signals	sinais de controle
+repeats	repetições
+memory ARQ saves	ARQ com memória economiza
+changeovers	trocas de direção
+connect packets	pacotes de conexão
+Physical layer only	Somente camada física
+The channel coding of PACTOR-II, -III and -IV is proprietary (SCS) and not published. This mode finds the carriers, the symbol clock and the repeating frame structure and shows the symbols; it does not produce text.	A codificação de canal do PACTOR-II, -III e -IV é proprietária (SCS) e não é publicada. Este modo encontra as portadoras, o relógio de símbolos e a estrutura de quadros que se repete, e mostra os símbolos; não gera texto.
+The signal on the channel looks like	O sinal no canal se parece com
+occupies about	ocupa cerca de
+clock line	linha de relógio
+constellation	constelação
+estimate, no equaliser	estimativa, sem equalizador
+analysis	análise
+frame repeats	repetições de quadro
+constant part	parte constante
+none found yet	nada encontrado ainda
+Newest symbols: timing recovered and power normalised, no equaliser yet	Símbolos mais recentes: temporização recuperada e potência normalizada, ainda sem equalizador
+The newest phase steps of the first carriers (one digit per symbol, 0 to 3 = steps of 90 degrees in D-QPSK):	Os passos de fase mais recentes das primeiras portadoras (um dígito por símbolo, 0 a 3 = passos de 90 graus em D-QPSK):
+analyses	análises
+with a signal	com sinal
+Show only pages whose address, name or text contains this.	Mostra somente as mensagens cujo endereço, nome ou texto contém isto.
+POCSAG + FLEX (both)	POCSAG + FLEX (ambos)
+Decode POCSAG and FLEX at the same time on this channel, whichever mode entry is selected. They share one demodulator; only the channel you are tuned to is heard, so use it when a network or neighbouring channels carry both.	Decodifica POCSAG e FLEX ao mesmo tempo neste canal, qualquer que seja o modo selecionado. Eles compartilham um demodulador; somente o canal em que você está sintonizado é ouvido, então use quando uma rede ou canais vizinhos transmitirem os dois.
+POCSAG is the ITU-R M.584 / CCIR Radiopaging Code No. 1 (RPC1): the same signal, so CCIR paging on the pager bands is decoded here at 512, 1200 and 2400 baud. The CCIR 5-tone selective calls are in the Tones mode.	POCSAG é o ITU-R M.584 / CCIR Radiopaging Code No. 1 (RPC1): o mesmo sinal, então o radiochamada CCIR nas faixas de pager é decodificado aqui em 512, 1200 e 2400 baud. As chamadas seletivas de 5 tons CCIR estão no modo Tons.
+Selective call tones (CCIR / ZVEI / EEA / EIA / DZVEI...)	Tons de chamada seletiva (CCIR / ZVEI / EEA / EIA / DZVEI...)
+Also decode five-tone sequential calls (CCIR, ZVEI1/2, EEA, EIA, DZVEI) on the same channel audio, alongside POCSAG and FLEX. They appear in the table with the standard in the Protocol column and the digits as the message.	Também decodifica chamadas sequenciais de cinco tons (CCIR, ZVEI1/2, EEA, EIA, DZVEI) no mesmo áudio do canal, junto com POCSAG e FLEX. Elas aparecem na tabela com o padrão na coluna Protocolo e os dígitos como mensagem.
+Hide automatic pages	Ocultar mensagens automáticas
+Hides the capcodes that send the same text at a steady pace (test and keep-alive pages), as found in View > Insights > Pagers.	Oculta os capcodes que enviam o mesmo texto em ritmo constante (páginas de teste e de manutenção de conexão), como encontrado em Exibir > Insights > Pagers.
+Combine repeats	Combinar repetições
+Networks send a page more than once. When a copy has code words the error correction cannot repair, the same words from an earlier copy of the same page are used, so the message comes out complete. Pages made this way are marked.	As redes enviam uma mensagem mais de uma vez. Quando uma cópia tem palavras-código que a correção de erros não consegue reparar, são usadas as mesmas palavras de uma cópia anterior da mesma mensagem, para que ela saia completa. Mensagens feitas assim são marcadas.
+Repair text	Reparar texto
+When a code word is lost, the missing characters are filled in from words this address sent before, but only when one reading clearly beats the others. Guessed characters are shown in colour and listed in the tooltip; characters that cannot be guessed stay as ?.	Quando uma palavra-código se perde, os caracteres faltantes são preenchidos com palavras que este endereço enviou antes, mas somente quando uma leitura claramente supera as outras. Caracteres adivinhados aparecem em cor e são listados na dica; caracteres que não podem ser adivinhados ficam como ?.
+Read positions and fields	Ler posições e campos
+Finds coordinates (decimal, degrees and minutes, UTM, MGRS) and place names from pager_places.csv (name,lat,lon per line) in the data folder, names the parts each address always sends, and groups pages of several addresses about one event. All of it stays on this computer.	Encontra coordenadas (decimal, graus e minutos, UTM, MGRS) e nomes de lugares a partir de pager_places.csv (nome,lat,lon por linha) na pasta de dados, nomeia as partes que cada endereço sempre envia, e agrupa mensagens de vários endereços sobre um mesmo evento. Tudo isso fica neste computador.
+Include medical pages	Incluir mensagens médicas
+Off by default for privacy: pages that look medical are not analysed, grouped or learned from.	Desligado por padrão por privacidade: mensagens que parecem médicas não são analisadas, agrupadas nem usadas para aprendizado.
+Name this address	Nomear este endereço
+Ignore this address	Ignorar este endereço
+Right-click to ignore this address.	Clique com o botão direito para ignorar este endereço.
+Right-click to choose how pages to this address are read, or to ignore it.	Clique com o botão direito para escolher como as mensagens para este endereço são lidas, ou para ignorá-lo.
+Repaired from %d copies of this page: code words lost in this copy were taken from an earlier one.	Reparado a partir de %d cópias desta mensagem: palavras-código perdidas nesta cópia foram tiradas de uma anterior.
+%zu ignored pages hidden	%zu mensagens ignoradas ocultas
+Show ignored	Mostrar ignoradas
+Ignored pages are shown	As mensagens ignoradas são mostradas
+Hide ignored	Ocultar ignoradas
+Ignore list	Lista de ignorados
+Capcodes (RICs) whose pages are hidden from Messages, separated by spaces or commas; a range like 2000-2099. Works for POCSAG and FLEX. The pages are still received.	Capcodes (RICs) cujas mensagens ficam ocultas em Mensagens, separados por espaços ou vírgulas; um intervalo como 2000-2099. Funciona para POCSAG e FLEX. As mensagens continuam sendo recebidas.
+Import names...	Importar nomes...
+Could not read the file	Não foi possível ler o arquivo
+added	adicionado
+replaced	substituído
+Load capcode names from a CSV file: columns capcode (or a range like 1000-1099), name, category, protocol (POCSAG, FLEX or empty for both). Semicolon or tab separated files work too. Names with the same capcode and protocol are replaced, the rest stay.	Carrega nomes de capcodes de um arquivo CSV: colunas capcode (ou um intervalo como 1000-1099), nome, categoria, protocolo (POCSAG, FLEX, ou vazio para ambos). Arquivos separados por ponto e vírgula ou tabulação também funcionam. Nomes com o mesmo capcode e protocolo são substituídos; os demais permanecem.
+Export names...	Exportar nomes...
+Could not write the file	Não foi possível gravar o arquivo
+Save the capcode names as a CSV file (opens in a spreadsheet).	Salva os nomes de capcodes como arquivo CSV (abre em uma planilha).
+Clear names	Limpar nomes
+Find pagers	Procurar pagers
+No known pager frequencies for your region.	Nenhuma frequência de pager conhecida para a sua região.
+Listens 20 s on each known pager frequency of your region and stops where a page is decoded.	Escuta 20 s em cada frequência de pager conhecida da sua região e para onde uma mensagem é decodificada.
+Stop finding	Parar a busca
+Found pages here.	Mensagens encontradas aqui.
+No pages heard on the known frequencies.	Nenhuma mensagem ouvida nas frequências conhecidas.
+Listening on %.4f MHz (%d of %d).	Ouvindo em %.4f MHz (%d de %d).
+Nothing heard yet. Your radio is wide enough to decode every pager carrier in its band at once.	Nada ouvido ainda. O seu rádio tem largura suficiente para decodificar todas as portadoras de pager da sua faixa de uma vez.
+Turn on Whole span	Ativar Faixa inteira
+No thanks##pgwide	Não, obrigado##pgwide
+Scan the span for pagers	Varrer a faixa em busca de pagers
+Looks at every 25 kHz channel of the capture for a minute and a half and lists those that send POCSAG or FLEX with their speed and page count. Click a row to tune to it.	Analisa cada canal de 25 kHz da captura por um minuto e meio e lista os que enviam POCSAG ou FLEX, com a velocidade e a quantidade de mensagens. Clique em uma linha para sintonizá-la.
+Scan again##pgscan	Varrer de novo##pgscan
+Stop scanning##pgscan	Parar a varredura##pgscan
+Scan finished (%.0f s of signal).	Varredura concluída (%.0f s de sinal).
+Scanning the span: %.0f s of signal. Pages come in bursts, so give it a minute.	Varrendo a faixa: %.0f s de sinal. As mensagens chegam em rajadas, então espere um minuto.
+Frequency MHz	Frequência MHz
+Pages	Mensagens
+no pages yet	ainda sem mensagens
+least attenuation: this radio sets its own level	menor atenuação: este rádio define o próprio nível
+can be damaged by strong signals	pode ser danificado por sinais fortes
+The amp can fry itself on strong signals while it is on. Leave it off unless the antenna is weak and nothing strong is near.	O amplificador pode queimar com sinais fortes enquanto estiver ligado. Deixe-o desligado, a menos que a antena esteja fraca e nada forte esteja por perto.
+IP datagrams	Datagramas IP
+%llu IP packets received	%llu pacotes IP recebidos
+Write them to a pcap file	Gravar em um arquivo pcap
+Every IP packet (DVB-H MPE, DVB-C2 GSE) goes to broadcast_ip.pcap in the data folder (libpcap, link type RAW). Open it in Wireshark. Switching it on again starts a new file.	Cada pacote IP (DVB-H MPE, DVB-C2 GSE) vai para broadcast_ip.pcap na pasta de dados (libpcap, tipo de enlace RAW). Abra no Wireshark. Ligar de novo inicia um novo arquivo.
+Advanced: forward over UDP	Avançado: encaminhar por UDP
+port	porta
+whole IP packets (not just the UDP payload)	pacotes IP inteiros (não só o conteúdo UDP)
+Off: the payload of each UDP datagram goes to the address, so a player can open udp://@:port (port 0 keeps each datagram's own port). On: every IP packet is sent whole, for an analyser.	Desligado: o conteúdo de cada datagrama UDP vai para o endereço, então um player pode abrir udp://@:porta (porta 0 mantém a porta própria de cada datagrama). Ligado: cada pacote IP é enviado inteiro, para um analisador.
+forward	encaminhar
+pcap: %llu packets, %.1f MB in %s	pcap: %llu pacotes, %.1f MB em %s
+UDP: %llu datagrams to %s:%d, %llu not UDP, %llu send errors	UDP: %llu datagramas para %s:%d, %llu não UDP, %llu erros de envio
+the L1 signalling part 2 has not been decoded yet	a parte 2 da sinalização L1 ainda não foi decodificada
+data slice %d PLP %d: %s %s, payload %s	fatia de dados %d PLP %d: %s %s, carga %s
+density	densidade
+clusters	aglomerados
+no errors	sem erros
+Satellite by its own network table:	Satélite pela própria tabela de rede:
+transponders	transponders
+guide of other transport streams (EIT other)	guia de outros fluxos de transporte (EIT other)
+voice noise remover	removedor de ruído de voz
+Voice noise remover (neural)	Removedor de ruído de voz (neural)
+Removes steady background noise from speech with a small neural network (RNNoise). For voice only: it treats music and data tones as noise. Adds about 20 ms of delay.	Remove o ruído de fundo constante da fala com uma pequena rede neural (RNNoise). Somente para voz: trata música e tons de dados como ruído. Acrescenta cerca de 20 ms de atraso.
+Removes steady background noise from speech with a small neural network (RNNoise). For voice only: it treats music and data tones as noise, so leave it off for those. Adds about 20 ms of delay.	Remove o ruído de fundo constante da fala com uma pequena rede neural (RNNoise). Somente para voz: trata música e tons de dados como ruído, então deixe desligado para eles. Acrescenta cerca de 20 ms de atraso.
+Type the exact frequency in Hz (20 to 20000).	Digite a frequência exata em Hz (20 a 20000).
+Remove CTCSS/DCS tone	Remover tom CTCSS/DCS
+Cuts the sub-audible tone (CTCSS 67 to 254 Hz, DCS) that two-way radios send under the voice, with a steep 300 Hz high-pass like the radios use. Leave it off for music.	Corta o tom subaudível (CTCSS 67 a 254 Hz, DCS) que os rádios transmissores enviam por baixo da voz, com um passa-altas íngreme de 300 Hz como os rádios usam. Deixe desligado para música.
+%.0f Hz  (click: put the notch here)	%.0f Hz  (clique: coloca o notch aqui)
+Stop recording	Parar gravação
+Record audio (WAV)	Gravar áudio (WAV)
+only while the squelch is open	somente enquanto o squelch estiver aberto
+Nothing is written to the recording while the squelch holds the sound off.	Nada é gravado enquanto o squelch mantém o som desligado.
+Swap L/R	Trocar E/D
+Left only	Somente esquerdo
+Right only	Somente direito
+Fast	Rápido
+Slow	Lento
+SNR (noise)	SNR (ruído)
+DCS code	Código DCS
+Flat	Plano
+Voice	Voz
+Music	Música
+Audio: squelch, filters, EQ, notch, AGC, output ...  (Alt+Up / Alt+Down: volume, Alt+M: mute)	Áudio: squelch, filtros, EQ, notch, AGC, saída ...  (Alt+Seta para cima / Alt+Seta para baixo: volume, Alt+M: silenciar)
+settings are kept for this mode	as configurações são mantidas para este modo
+Audio control on	Controle de áudio ligado
+Switches the whole chain below. Off: the sound is exactly as the mode makes it.	Liga ou desliga toda a cadeia abaixo. Desligado: o som sai exatamente como o modo o produz.
+opens at %.0f dBFS	abre em %.0f dBFS
+opens at %.0f dB over the noise	abre em %.0f dB acima do ruído
+closes %.0f dB lower (hysteresis)	fecha %.0f dB abaixo (histerese)
+opens only while this sub-audible tone is present (about 0.2 s)	abre somente enquanto este tom subaudível estiver presente (cerca de 0.2 s)
+octal code, for example 023	código octal, por exemplo 023
+hang %.0f ms	sustentação %.0f ms
+tail elimination %.0f ms	eliminação de cauda %.0f ms
+Delays the sound a little so the burst of noise at the end of a transmission is cut off before it is heard.	Atrasa um pouco o som para que a rajada de ruído no fim de uma transmissão seja cortada antes de ser ouvida.
+open  (measure %.0f)	aberto  (medida %.0f)
+closed  (measure %.0f)	fechado  (medida %.0f)
+High-pass	Passa-altas
+Low-pass	Passa-baixas
+Audio bandwidth: AM 100-5000, NFM 300-3000, SSB 300-2700 Hz (already set for each kind of mode)	Largura de banda de áudio: AM 100-5000, NFM 300-3000, SSB 300-2700 Hz (já definida para cada tipo de modo)
+Equalizer	Equalizador
+Notch	Notch
+Finds a steady whistle and cuts it, following it as it drifts (an adaptive line enhancer).	Encontra um assobio constante e o corta, acompanhando-o enquanto ele deriva (um realçador de linha adaptativo).
