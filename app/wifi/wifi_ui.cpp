@@ -13,6 +13,9 @@
 #include "dect2/wifi/wifi_proto.h"
 #include "dect2/wifi/wifi_rx.h"
 #include "dect2/wifi/wifi_tel.h"
+#include "dect2/wifi/wigle_csv.h"
+#include "dect2/common/u8file.h"
+#include "state/results_export.h"
 #include <algorithm>
 #include <cctype>
 #include <cmath>
@@ -20,6 +23,7 @@
 #include <cstdio>
 #include <cstring>
 #include <ctime>
+#include <fstream>
 #include <string>
 #include <vector>
 
@@ -79,10 +83,31 @@ void filters(App& a) {
     flowBreak();
 }
 
+// "Save Wigle CSV": every network heard so far, in the wardriving column layout; tagged with the GNSS fix when there is one
+void saveWigle(App& a) {
+    static std::string note;
+    if (ImGui::SmallButton(tr("Save Wigle CSV...##wigle"))) {
+        const auto& fix = a.rx.gnss.fix;
+        std::vector<dect2::wifi::WigleRow> rows;
+        for (const auto& d : a.rx.wifi.aps) rows.push_back(dect2::wifi::wigleRowOf(d, fix.valid, fix.latDeg, fix.lonDeg, fix.heightM));
+        const std::string p = saveFileDialog(("wifi-" + resexp::stamp() + ".csv").c_str());
+        if (!p.empty()) {
+            std::ofstream o(dect2::u8file(p), std::ios::binary);
+            o << dect2::wifi::toWigleCsv(rows);
+            note = o ? tr("saved") : tr("could not write the file");
+        }
+    }
+    ImGui::SameLine(0, 4 * gUi);
+    ImGui::TextDisabled("(?)");
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("WigleWifi-1.4 CSV for wardriving sites. Each row has the current GNSS position when the receiver has a fix. The level is the radio's dBFS, not a calibrated dBm."));
+    if (!note.empty()) { ImGui::SameLine(0, 8 * gUi); ImGui::TextDisabled("%s", note.c_str()); }
+}
+
 void networksView(App& a) {
     passiveNote();
     if (!live(a)) { ImGui::TextDisabled("%s", a.engine.running() ? "starting" : "start the receiver to see the networks around you"); return; }
     filters(a);
+    saveWigle(a);
     const dect2::WifiTelemetry& t = a.rx.wifi;
     if (!ImGui::BeginTable("##wfnet", 14, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_ScrollX,
                            ImVec2(0, ImGui::GetContentRegionAvail().y)))
