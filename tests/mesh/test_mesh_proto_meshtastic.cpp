@@ -31,13 +31,13 @@ static MeshtasticNode node(uint32_t num, const char* l, const char* s, int hw, d
 int main() {
     MeshProto mp;
 
-    { // the packet from the firmware's PKC test: header fields and "encrypted (direct)"
+    { // the packet from the firmware's PKC test: header fields and the "encrypted for ... (sender public key not seen yet)" note
         const auto pkt = H("8c646d7a2909000062d6b2136b00000040df24abfcc30a17a3d9046726099e796a1c036a792b");
         auto r = mp.decodeMeshtastic(pkt.data(), pkt.size(), kRadio);
         CHECK(r.ok && !r.packet.decrypted, "pkc parsed, not decrypted");
         CHECK(r.packet.to == "!7a6d648c" && r.packet.from == "!00000929" && r.packet.packetId == 0x13b2d662, "pkc ids %s %s %08x", r.packet.to.c_str(), r.packet.from.c_str(), r.packet.packetId);
         CHECK(r.packet.hopLimit == 3 && r.packet.hopStart == 3 && r.packet.wantAck && !r.packet.viaMqtt && r.packet.channelHash == 0, "pkc flags 0x6b");
-        CHECK(r.packet.note == "encrypted (direct)", "pkc note '%s'", r.packet.note.c_str());
+        CHECK(r.packet.note == "encrypted for !7a6d648c (sender public key not seen yet)", "pkc note '%s'", r.packet.note.c_str());
         CHECK(r.packet.size == pkt.size() && r.messages.empty() && r.nodes.empty(), "pkc outputs");
     }
     { // the same header with the published plaintext Data, encrypted with the default key (OpenSSL vector)
