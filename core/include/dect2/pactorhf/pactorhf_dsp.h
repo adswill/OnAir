@@ -11,6 +11,7 @@
 //
 // All functions work on 8 kHz real audio (the upper sideband, as the other HF modes do).
 #pragma once
+#include <complex>
 #include <cstddef>
 #include <cstdint>
 #include <string>
@@ -52,6 +53,7 @@ struct Analysis {
     size_t symbols = 0;
     FrameInfo frame;
     int constellation = 0;       // PACTOR-IV: 2 (BPSK), 4, 8, 16 (estimate), 0 unknown
+    std::vector<std::complex<float>> points;   // PACTOR-IV: the newest symbols for the constellation view (timing recovered, power normalised)
     double lineDb = 0;           // PACTOR-IV: 1800 baud clock line
     std::string note;
 };

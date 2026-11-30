@@ -195,6 +195,7 @@ struct PactorHfReceiver::Impl {
             p.variant = L.variant; p.baud = L.baud; p.centreHz = L.centreHz; p.spacingHz = L.spacingHz; p.bwHz = L.bwHz;
             p.clockPpm = L.clockPpm; p.lineDb = L.lineDb ? L.lineDb : L.snrDb; p.snrDb = (float)L.snrDb;
             p.nCarriers = L.nCarriers; p.level = L.level; p.constellation = L.constellation; p.note = L.note;
+            p.symbols = L.points;
             p.carrierHz.clear(); p.carrierOrder.clear();
             for (const auto& c : L.car) { p.carrierHz.push_back(c.hz); p.carrierOrder.push_back(c.order); }
             p.framePeriod = L.frame.period; p.framePeriodSec = L.frame.periodSec; p.syncPos = L.frame.syncPos; p.syncLen = L.frame.syncLen;
@@ -216,7 +217,7 @@ struct PactorHfReceiver::Impl {
             }
         } else {
             p.variant = 0; p.state = 0; p.dataValid = false; p.nCarriers = 0; p.framePeriod = 0; p.carrierHz.clear(); p.carrierOrder.clear(); p.rows.clear();
-            p.syncHex.clear(); p.note.clear(); p.blocksOk = 0; p.snrDb = 0; p.cfoHz = 0;
+            p.syncHex.clear(); p.note.clear(); p.blocksOk = 0; p.snrDb = 0; p.cfoHz = 0; p.symbols.clear();
         }
         changed = false;
     }
