@@ -210,6 +210,23 @@ struct Atsc3Remux::Impl {
     std::atomic<int> nStreams{0};
     std::atomic<bool> hdr{false};
     std::thread muxThread;
+    // retired demuxer threads wait here for the reaper, which joins them, so a service change never waits for a demuxer to wind down
+    std::mutex rmu;
+    std::condition_variable rcv;
+    std::deque<std::thread> reapQ;
+    std::thread reaper;
+    void reapLoop() {
+        std::unique_lock<std::mutex> lk(rmu);
+        for (;;) {
+            rcv.wait(lk, [&] { return !reapQ.empty() || stopping.load(); });
+            if (reapQ.empty()) return;   // stopping, and nothing left to join
+            std::thread t = std::move(reapQ.front());
+            reapQ.pop_front();
+            lk.unlock();
+            t.join();
+            lk.lock();
+        }
+    }
     bool muxStarted = false;
 
     static constexpr int kLostSegments = 3;
@@ -832,9 +849,21 @@ void Atsc3Remux::retireBefore(int id) {
         }
     }
     p_->pcv.notify_all();
-    // the retired demuxers have been told to end (their input is ended): they are joined before the change returns, so a thread never outlives
-    // the service it served. A reaper joining them later fell behind under fast switching and the threads piled up.
-    for (auto& t : old) t.join();
+    if (old.empty()) return;
+    // the demuxer threads end by themselves (their input is ended); one reaper joins them, off the switching thread
+    std::lock_guard<std::mutex> rl(p_->rmu);
+    if (p_->stopping.load()) { for (auto& t : old) t.join(); return; }   // stop() is running: the threads have been told to end
+    if (!p_->reaper.joinable()) p_->reaper = dect2::namedThread("onair-a3reap", [this] { p_->reapLoop(); });
+    for (auto& t : old) p_->reapQ.push_back(std::move(t));
+    // a bound: under fast switching the demuxers wind down slower than services change, so the queue grew without end. Past a few waiting
+    // threads the switch joins the oldest itself (they were told to end a service or more ago, so the wait is short and only under fast switching).
+    constexpr size_t kMaxRetired = 2;
+    while (p_->reapQ.size() > kMaxRetired) {
+        std::thread t = std::move(p_->reapQ.front());
+        p_->reapQ.pop_front();
+        t.join();
+    }
+    p_->rcv.notify_one();
 }
 
 void Atsc3Remux::stop() {
@@ -845,6 +874,8 @@ void Atsc3Remux::stop() {
     }
     p_->pcv.notify_all();
     p_->ocv.notify_all();
+    { std::lock_guard<std::mutex> rl(p_->rmu); p_->rcv.notify_all(); }
+    if (p_->reaper.joinable()) p_->reaper.join();   // joins the retired demuxer threads still waiting
     for (auto& c : p_->comps) if (c.second->th.joinable()) c.second->th.join();
     if (p_->muxThread.joinable()) p_->muxThread.join();
     p_->finishOut();   // also when no data ever arrived
