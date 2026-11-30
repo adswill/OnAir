@@ -714,6 +714,11 @@ struct EvtMonitor::Impl {
             if (zn > 0) { bestW = wn; bestC = cn; bestEx = en; }
         }
         const double snr = bestEx > 0 ? db10(bestEx / nm) : -10.0;
+        {
+            st.checkCount++;
+            st.checks.push_back(bestZ >= thr(12.0) ? (float)snr : std::nanf(""));
+            if (st.checks.size() > 16) st.checks.erase(st.checks.begin());
+        }
         // spread: the rms width of the power more than 4x the noise within +-100 bins of the best window's centre (a Doppler-spread signal is a few
         // blobs, so the narrowest significant window would understate it), as a full width at half height of a Gaussian
         double widthHz = bestW * bh;

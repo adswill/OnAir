@@ -45,6 +45,10 @@ struct EvtState {
     // counts
     std::vector<int> hourly;         // events per UTC hour of the capture clock (24 values), newest day only
     int eventsTotal = 0;
+    // beacon monitor: the last checks (one per 0.5 s row), newest last, S/N in dB when heard and NaN when not heard;
+    // checkCount counts every check since the monitor was reset
+    std::vector<float> checks;
+    uint64_t checkCount = 0;
     // EME: own transmission found
     double txFreqHz = 0;
     int txPulses = 0;
