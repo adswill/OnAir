@@ -151,9 +151,12 @@ int main(int argc, char** argv) {
         {2e6, 2.4e6, 0, 0, 24},      {2e6, 2.4e6, 1500, 2, 24},   {2e6, 2.048e6, -1500, -1, 24}, {2e6, 2.4e6, 4000, 0, 24}, {2e6, 2.4e6, -4000, -2, 24}, {2e6, 2.048e6, 3000, 1, 24},
         {2e6, 2.4e6, 0, 0, 32},      {2e6, 2.048e6, 1500, 1, 32}, {2e6, 2.4e6, -4000, 0, 32},  {2e6, 2.4e6, 4000, 2, 32},
     };
+    double sumLock = 0, worstLock = 0;
+    int nLock = 0;
     for (const Case& c : cases) {
         gBitrate = c.kb;
         const Result r = run(c.tx, c.rx, c.cfo, c.ppm, c.kb >= 24 ? 14 : 36, true);   // the narrow formats take their time to show the bio (one full frame in five)
+        if (r.locked) { sumLock += r.lockAt; nLock++; worstLock = std::max(worstLock, r.lockAt); }
         printf("%2d kbit/s tx %.3f Msps rx %.3f Msps cfo %6.0f ppm %3.0f: lock %d at %.1f s, lost %d, frames ok %llu bad %llu, cfo read %.0f, %d ksym/s, beacon at %.1f s, bio at %.1f s\n", c.kb, c.tx / 1e6,
                c.rx / 1e6, c.cfo, c.ppm, (int)r.locked, r.lockAt, r.lost, (unsigned long long)r.ok, (unsigned long long)r.bad, r.cfo, r.symRate / 1000, r.beaconAt, r.bioAt);
         fflush(stdout);
@@ -163,5 +166,6 @@ int main(int argc, char** argv) {
         CHECK(r.beaconAt > 0 && r.beaconAt < 14, "%d kbit/s cfo %.0f: first beacon at %.1f s", c.kb, c.cfo, r.beaconAt);
         CHECK(!r.bio.empty(), "%d kbit/s cfo %.0f: no bio", c.kb, c.cfo);
     }
+    printf("KAAL v3 live lock time: mean %.3f s, worst %.3f s over %d cases\n", nLock ? sumLock / nLock : -1.0, worstLock, nLock);
     return testSummary("kaal_chain");
 }
