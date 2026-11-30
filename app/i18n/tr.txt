@@ -5290,3 +5290,453 @@ not identified	tanımlanmadı
 global	küresel
 regional	bölgesel
 narrow	dar
+Frame structure only: this bearer type's tables are not published, or it is below the code's limit	Yalnızca çerçeve yapısı: bu taşıyıcı türünün tabloları yayımlanmamış ya da kodun sınırının altında
+What the network broadcasts	Ağın yayınladıkları
+Primary bearers announced	Duyurulan birincil taşıyıcılar
+System information	Sistem bilgisi
+BGAN bearers	BGAN taşıyıcıları
+GMR-2 class carriers	GMR-2 sınıfı taşıyıcılar
+FEC blocks good / bad	FEC blokları iyi / kötü
+Group of carriers	Taşıyıcı grubu
+BGAN	BGAN
+no receiver	alıcı yok
+no source	kaynak yok
+Pick a source	Bir kaynak seçin
+Add a Radio source block first	Önce bir Radyo kaynağı bloğu ekleyin
+The radio source this block uses	Bu bloğun kullandığı radyo kaynağı
+Block settings	Blok ayarları
+Take out of the tabs	Sekmelerden çıkar
+Tab with ...	Şununla sekme ...
+Put this block into tabs with another one (or drag it by its title onto the other block's title)	Bu bloğu başka bir blokla sekmelere koy (ya da başlığından sürükleyerek diğer bloğun başlığının üzerine bırak)
+Remove block	Bloğu kaldır
+No channel	Kanal yok
+kHz offset	kHz kayma
+From the source's tuned frequency; the channel must be inside its capture	Kaynağın ayarlı frekansından; kanal yakalamasının içinde olmalı
+kHz wide	kHz genişlik
+squelch dB	susturma dB
+volume	ses
+pan	denge
+Start the source: the channel shares its capture.	Kaynağı başlatın: kanal yakalamayı paylaşır.
+Hear this source	Bu kaynağı dinle
+Only one receiver plays its sound at a time	Aynı anda yalnızca bir alıcı sesini çalar
+Demodulator blocks mixed in	Karıştırılmış demodülatör blokları
+local	yerel
+Local time	Yerel saat
+No receiver for this block: OnAir runs four at most. Remove another Radio source block, or close a receiver.	Bu blok için alıcı yok: OnAir en fazla dört çalıştırır. Başka bir Radyo kaynağı bloğunu kaldırın ya da bir alıcıyı kapatın.
+Resume	Devam et
+Paused: the source's decoder stops (it runs the General receiver at the same frequency), the other blocks keep working	Duraklatıldı: kaynağın kod çözücüsü durur (aynı frekansta Genel alıcıyı çalıştırır), diğer bloklar çalışmaya devam eder
+Paused.	Duraklatıldı.
+Another decoder block uses this source: a receiver runs one mode. Add another Radio source block for a second mode at the same time.	Başka bir kod çözücü bloğu bu kaynağı kullanıyor: bir alıcı tek kipte çalışır. Aynı anda ikinci bir kip için başka bir Radyo kaynağı bloğu ekleyin.
+This block has no source (it was removed). Pick one above, or add a Radio source block.	Bu bloğun kaynağı yok (kaldırıldı). Yukarıdan birini seçin ya da bir Radyo kaynağı bloğu ekleyin.
+The source has no receiver yet.	Kaynağın henüz alıcısı yok.
+This tool window is on the canvas already	Bu araç penceresi tuvalde zaten var
+Four receivers at most	En fazla dört alıcı
+Add block	Blok ekle
+New from a template	Şablondan yeni
+The saved workspaces (they keep their blocks, places, links and settings); New from a template	Kaydedilmiş çalışma alanları (blokları, yerleri, bağlantıları ve ayarları korur); Şablondan yeni
+Save as...	Farklı kaydet...
+Save a copy	Kopyasını kaydet
+Rename	Yeniden adlandır
+Could not write 	Yazılamadı 
+Not a workspace file: 	Çalışma alanı dosyası değil: 
+Imported 	İçe aktarıldı 
+Delete the workspace "%s"?	"%s" çalışma alanını silmek istiyor musunuz?
+Delete it	Sil
+Snap	Yakala
+grid	ızgara
+Links	Bağlantılar
+Lines from each radio source to the blocks that use it	Her radyo kaynağından onu kullanan bloklara çizgiler
+Let go to put them into tabs	Sekmelere koymak için bırakın
+Workspace	Çalışma alanı
+CATS: 9600 bd 2-FSK, the frequency is set in the tuning bar	CATS: 9600 bd 2-FSK, frekans ayar çubuğunda belirlenir
+no packet yet	henüz paket yok
+no position yet	henüz konum yok
+needs two packets with a position	konumlu iki paket gerekir
+Upload to FELiNET (aprs.fi)	FELiNET'e (aprs.fi) yükle
+Sends the CATS packets you receive to felinet.cats.radio, which feeds aprs.fi. This uploads what you receive to a public service. Uses your callsign from Settings > Station.	Aldığınız CATS paketlerini, aprs.fi'yi besleyen felinet.cats.radio adresine gönderir. Aldıklarınızı herkese açık bir hizmete yükler. Ayarlar > İstasyon bölümündeki çağrı işaretinizi kullanır.
+This build has no TLS, so the upload is not available.	Bu sürümde TLS yok, bu yüzden yükleme kullanılamıyor.
+Set your callsign in Settings > Station first.	Önce Ayarlar > İstasyon bölümünde çağrı işaretinizi girin.
+FELiNET	FELiNET
+connected	bağlı
+not connected	bağlı değil
+Base stations heard in this 1.25 MHz channel by their pilot, with the system identity and time from their Sync Channel.	Bu 1,25 MHz kanalda pilotlarıyla duyulan baz istasyonları; sistem kimliği ve zaman Sync Channel'dan alınır.
+Start the receiver with this mode selected.	Alıcıyı bu kip seçiliyken başlatın.
+Band class %d	Bant sınıfı %d
+Carrier offset	Taşıyıcı kayması
+Paging channel	Çağrı kanalı
+System time	Sistem saati
+Extended paging channel: ch %d	Genişletilmiş çağrı kanalı: kanal %d
+Local time %s (offset %+.1f h%s), %d leap seconds	Yerel saat %s (kayma %+.1f sa%s), %d artık saniye
+base stations	baz istasyonları
+scans	taramalar
+LTE-M: SIB1-BR sent (schedulingInfoSIB1-BR %d: %d repetitions, %d bit transport block)%s	LTE-M: SIB1-BR gönderildi (schedulingInfoSIB1-BR %d: %d tekrar, %d bit taşıma bloğu)%s
+Max power %s, CSG %s, IMS emergency %s	En yüksek güç %s, CSG %s, IMS acil durum %s
+TDD: uplink-downlink config %d, special subframe config %d	TDD: yukarı-aşağı bağlantı yapılandırması %d, özel alt çerçeve yapılandırması %d
+Access barring: emergency calls %s	Erişim engelleme: acil çağrılar %s
+barred	engelli
+Access barring, signalling: %s	Erişim engelleme, sinyalleşme: %s
+Access barring, data: %s	Erişim engelleme, veri: %s
+UTRA FDD carriers: %d, T-Reselection %d s	UTRA FDD taşıyıcıları: %d, T-Reselection %d sn
+UTRA TDD carriers: %d	UTRA TDD taşıyıcıları: %d
+GERAN reselection: %d s	GERAN yeniden seçimi: %d sn
+GERAN %s ARFCN %s (prio %s, Qrxlevmin %d dBm)	GERAN %s ARFCN %s (öncelik %s, Qrxlevmin %d dBm)
+MBMS areas: %d	MBMS bölgeleri: %d
+Area %d: MCCH every %d frames at offset %d, changes every %d frames, MCS %d, non-MBSFN %d symbols	Bölge %d: MCCH her %d çerçevede, %d kaymada, her %d çerçevede değişir, MCS %d, non-MBSFN %d sembol
+SIB14 EAB, all PLMNs: category %s, barred %s	SIB14 EAB, tüm PLMN'ler: kategori %s, engelli %s
+SIB14 EAB %s: category %s, barred %s	SIB14 EAB %s: kategori %s, engelli %s
+SIB14 EAB %s: not set	SIB14 EAB %s: ayarlı değil
+SIB14 EAB signal threshold index %d	SIB14 EAB sinyal eşik dizini %d
+Black-listed PCIs: %s	Kara listedeki PCI'ler: %s
+No public warning received. Cells broadcast these only while an alert or a test is active.	Herkese açık uyarı alınmadı. Hücreler bunları yalnızca bir alarm ya da test etkinken yayımlar.
+unlisted identifier	listede olmayan tanımlayıcı
+Plan	Plan
+Auto: 	Otomatik: 
+Auto: follow the location setting	Otomatik: konum ayarını izle
+The channel plan of the service for your region. Automatic takes it from the country or position set in the setup; the channel numbers and frequencies differ between regions.	Bölgeniz için hizmetin kanal planı. Otomatik, kurulumda ayarlanan ülke ya da konumdan alır; kanal numaraları ve frekanslar bölgelere göre değişir.
+Tune the radio yourself	Radyoyu kendiniz ayarlayın
+Tunes the radio to the middle of the band (or the bottom 8 MHz of a wide one). The VHF bands use 25 kHz channels; the UHF bands use 100 kHz cells. Move the radio with the frequency box to look at another part of a wide band.	Radyoyu bandın ortasına ayarlar (ya da geniş bir bandın alt 8 MHz'ine). VHF bantları 25 kHz kanal, UHF bantları 100 kHz hücre kullanır. Geniş bir bandın başka bir bölümüne bakmak için frekans kutusuyla radyoyu taşıyın.
+Automatic: the strongest open channel	Otomatik: en güçlü açık kanal
+Pick a channel. With a wide radio every channel of the span is followed at once and this chooses the one you hear.	Bir kanal seçin. Geniş bir radyoda aralığın her kanalı aynı anda izlenir ve bu, duyduğunuzu seçer.
+Automatic decides from the signal on each transmission: a constant envelope is FM, a carrier with a changing envelope is AM, no carrier is single sideband (USB or LSB from the side the energy is on). Pick one to force it.	Otomatik, her yayındaki sinyale göre karar verir: sabit zarf FM'dir, değişen zarfa sahip taşıyıcı AM'dir, taşıyıcı yoksa tek yan bant'tır (enerjinin olduğu taraftan USB ya da LSB). Zorlamak için birini seçin.
+De-emphasis##chvde	Vurgu giderme##chvde
+FM radios send pre-emphasised audio (6 dB per octave, 750 us); this takes it out. Off gives flat audio.	FM radyoları ön vurgulu ses gönderir (oktav başına 6 dB, 750 us); bu, vurguyu giderir. Kapalıysa düz ses verir.
+Scan##chvscan	Tara##chvscan
+Steps the radio through the chosen frequencies and stays on one while it is on the air.	Radyoyu seçilen frekanslarda adım adım gezdirir ve yayın olduğunda birinde kalır.
+Plays the first of the chosen channels that opens, stays on it until it has been quiet for the hang time, then goes on.	Açılan ilk seçilen kanalı çalar, bekleme süresi kadar sessiz kalana dek orada kalır, sonra devam eder.
+Channels...##chvsl	Kanallar...##chvsl
+All	Tümü
+None	Hiçbiri
+Record##chvrec	Kaydet##chvrec
+One WAV file per transmission, for every channel of the span: time, channel and frequency in the name.	Aralıktaki her kanal için yayın başına bir WAV dosyası: adında zaman, kanal ve frekans bulunur.
+MDC-1200 is the 1200 bit/s data burst of Motorola radios that sends the unit ID when the key is pressed or released. Any FM carrier in the span is followed; the ID appears in the list below. FleetSync (Kenwood) has its own mode.	MDC-1200, tuşa basıldığında ya da bırakıldığında birim kimliğini gönderen Motorola radyolarının 1200 bit/s veri patlamasıdır. Aralıktaki FM taşıyıcıların hepsi izlenir; kimlik aşağıdaki listede görünür. FleetSync (Kenwood) kendi kipine sahiptir.
+FleetSync is the 1200 bit/s data burst of Kenwood radios that sends the fleet and unit number at the start of a transmission (FleetSync and FleetSync II). Any FM carrier in the span is followed; each burst appears in the list below. Only the fleet and unit number are decoded: the message type, status text and position bits of the burst are shown as raw words because their layout is not published.	FleetSync, bir yayının başında filo ve birim numarasını gönderen Kenwood radyolarının 1200 bit/s veri patlamasıdır (FleetSync ve FleetSync II). Aralıktaki FM taşıyıcıların hepsi izlenir; her patlama aşağıdaki listede görünür. Yalnızca filo ve birim numarası çözülür: mesaj türü, durum metni ve patlamanın konum bitleri, düzenleri yayımlanmadığı için ham sözcük olarak gösterilir.
+Finds wireless microphone transmitters: wide FM carriers (about 40 to 200 kHz) in the UHF bands of your region, and narrow FM ones (25 kHz channels) in the VHF bands 169 - 171, 173.8 - 175.0 and 174 - 216 MHz. Pick a band to tune the radio to it. Click a candidate to listen. Many systems compress the audio (companding), which sounds harsh and breathing without the matching expander; digital systems show as wide carriers that are not FM.	Kablosuz mikrofon vericilerini bulur: bölgenizin UHF bantlarındaki geniş FM taşıyıcılar (yaklaşık 40 ila 200 kHz) ve 169 - 171, 173,8 - 175,0 ve 174 - 216 MHz VHF bantlarındaki dar FM taşıyıcılar (25 kHz kanallar). Radyoyu ayarlamak için bir bant seçin. Dinlemek için bir adaya tıklayın. Birçok sistem sesi sıkıştırır (companding); eşleşen genişleticisi olmadan sesi sert ve nefes alıyormuş gibi duyulur; dijital sistemler FM olmayan geniş taşıyıcılar olarak görünür.
+Automatic: the strongest open channel plays. Click a channel in the list to listen to it.	Otomatik: en güçlü açık kanal çalar. Dinlemek için listedeki bir kanala tıklayın.
+Listen on	Dinle
+On the air at minutes	Yayında olduğu dakikalar
+past the hour (5 minute slots, UTC)	saatin üzerinden (5 dakikalık dilimler, UTC)
+Only channels that are active or heard##chvoa	Yalnızca etkin ya da duyulan kanallar##chvoa
+carriers followed	izlenen taşıyıcılar
+start the receiver: a wide radio follows every channel at once	alıcıyı başlatın: geniş bir radyo her kanalı aynı anda izler
+Tone	Ton
+Total	Toplam
+off the plan	plan dışı
+not on the air now	şu an yayında değil
+OPEN	AÇIK
+no call yet	henüz çağrı yok
+no MDC-1200 burst heard yet	henüz MDC-1200 patlaması duyulmadı
+Unit ID	Birim kimliği
+Argument	Bağımsız değişken
+Meaning	Anlamı
+no FleetSync burst heard yet	henüz FleetSync patlaması duyulmadı
+Fleet	Filo
+Raw words	Ham sözcükler
+start the receiver with a wide radio (10 Msps or more)	alıcıyı geniş bir radyoyla başlatın (10 Msps ya da daha fazla)
+no candidate yet: tune the radio to the middle of a microphone band and switch the microphone on	henüz aday yok: radyoyu bir mikrofon bandının ortasına ayarlayın ve mikrofonu açın
+analog FM	analog FM
+not FM (digital?)	FM değil (dijital?)
+MDC-1200 IDs	MDC-1200 kimlikleri
+FleetSync IDs	FleetSync kimlikleri
+plan	plan
+plays	çalar
+nothing	hiçbir şey
+recorded	kaydedildi
+radio centre	radyo merkezi
+CIS-36 (MFSK-36): identification only, from the tone count, the 40 Hz spacing and the 10 / 20 / 40 Bd tone rate.	CIS-36 (MFSK-36): yalnızca tanımlama; ton sayısından, 40 Hz aralıktan ve 10 / 20 / 40 Bd ton hızından.
+CIS OFDM HDR modem (CIS-45, CIS-60, CIS-93): identification only, from the OFDM symbol, the carriers and the PSK order.	CIS OFDM HDR modem (CIS-45, CIS-60, CIS-93): yalnızca tanımlama; OFDM sembolünden, taşıyıcılardan ve PSK derecesinden.
+CIS-128: identification only: about 128 OFDM carriers at about 21 Bd in 3 kHz (the 6 kHz form is not covered).	CIS-128: yalnızca tanımlama: 3 kHz içinde yaklaşık 21 Bd'de yaklaşık 128 OFDM taşıyıcı (6 kHz biçimi kapsanmaz).
+CIS-3000: identification only: a single 8-PSK carrier at 3000 Bd.	CIS-3000: yalnızca tanımlama: 3000 Bd'de tek bir 8-PSK taşıyıcı.
+Tune the dial frequency, upper sideband. Checked on simulated signals only.	Kadran frekansına, üst yan banda ayarlayın. Yalnızca simüle edilmiş sinyallerde denendi.
+read	okundu
+failed a check	bir denetimden geçemedi
+Events	Olaylar
+Speed (Bd, 0 = automatic)	Hız (Bd, 0 = otomatik)
+Shift (Hz, 0 = automatic)	Kayma (Hz, 0 = otomatik)
+The Dropbox link with the ready-built codec files is posted in the Discord: download the files for your system, put them in the codecs folder and press Look again.	Hazır codec dosyalarının Dropbox bağlantısı Discord'da paylaşıldı: sisteminize uygun dosyaları indirin, codecs klasörüne koyun ve Yeniden bak'a basın.
+Look again##wizcodecs	Yeniden bak##wizcodecs
+Copy build command##wizcodecs	Derleme komutunu kopyala##wizcodecs
+Libraries OnAir can use when you add them. Put the file in the codecs folder; it survives updates. Get each one only from its official page below: a DLL from an unofficial site can be malware.	Eklediğinizde OnAir'in kullanabileceği kitaplıklar. Dosyayı codecs klasörüne koyun; güncellemelerde kalır. Her birini yalnızca aşağıdaki resmi sayfasından alın: resmi olmayan bir siteden gelen bir DLL kötü amaçlı yazılım olabilir.
+File names	Dosya adları
+Put it in	Şuraya koyun
+Official source	Resmi kaynak
+Found	Bulundu
+Hover a line for the file names, the folder and the official source.	Dosya adları, klasör ve resmi kaynak için bir satırın üzerine gelin.
+Look again##optlibs	Yeniden bak##optlibs
+Full list and where to get them	Tam liste ve nereden alınacakları
+Start the receiver.	Alıcıyı başlatın.
+Listening for 16 equally spaced carriers. CP16 is read by eye on a waterfall: the picture appears here once the carriers and their rows are found (about 10 seconds of signal).	16 eşit aralıklı taşıyıcı dinleniyor. CP16, şelale ekranında gözle okunur: taşıyıcılar ve satırları bulunduğunda görüntü burada belirir (yaklaşık 10 saniyelik sinyal).
+Dot size	Nokta boyutu
+Characters read	Okunan karakterler
+None yet.	Henüz yok.
+Read by matching the dots against the font. The picture above is what was received; trust it over the characters when they differ.	Noktalar yazı tipiyle eşleştirilerek okunur. Yukarıdaki görüntü alınandır; farklı olduklarında karakterlere göre görüntüye güvenin.
+Lowest carrier	En alt taşıyıcı
+spacing	aralık
+Row	Satır
+a character	bir karakter
+Lower sideband	Alt yan bant
+Upper sideband	Üst yan bant
+contrast	kontrast
+Fixed parameters (instead of measuring them)	Sabit parametreler (ölçmek yerine)
+Lowest carrier (Hz)	En alt taşıyıcı (Hz)
+Spacing (Hz)	Aralık (Hz)
+Seconds a character	Bir karakter için saniye
+Read characters	Okunan karakterler
+Font: CP16 stations send 16 x 16 dot characters, usually from an HZK16 font. The characters are read best with the sender's font: choose an HZK16 file or a .ttf / .otf here. Empty: the bundled Noto Sans CJK SC, drawn at 16 dots.	Yazı tipi: CP16 istasyonları genellikle bir HZK16 yazı tipinden 16 x 16 nokta karakterler gönderir. Karakterler en iyi gönderenin yazı tipiyle okunur: burada bir HZK16 dosyası ya da .ttf / .otf seçin. Boşsa, 16 noktayla çizilen birlikte gelen Noto Sans CJK SC kullanılır.
+Font file	Yazı tipi dosyası
+Browse…##cp16font	Gözat…##cp16font
+Use this font##cp16	Bu yazı tipini kullan##cp16
+Font loaded.	Yazı tipi yüklendi.
+About this mode	Bu kip hakkında
+Identification and measurements only: the Crossfire radio protocol is not published, so no packet is decoded and nothing is shown of what the link carries. A link is named only when its hop pattern matches the 150 Hz mode. Use a capture of at least 6 Msps so enough hop channels are heard.	Yalnızca tanımlama ve ölçümler: Crossfire radyo protokolü yayımlanmadığı için hiçbir paket çözülmez ve bağlantının taşıdığı hiçbir şey gösterilmez. Bir bağlantı yalnızca atlama deseni 150 Hz kipiyle eşleşirse adlandırılır. Yeterli atlama kanalının duyulması için en az 6 Msps bir yakalama kullanın.
+Packet rate	Paket hızı
+Hop channels heard	Duyulan atlama kanalları
+Spread	Yayılım
+no Crossfire link heard yet	henüz Crossfire bağlantısı duyulmadı
+What was measured	Ölçülenler
+Signal level of the newest report (dB)	En yeni raporun sinyal seviyesi (dB)
+links	bağlantılar
+bursts	patlamalar
+Follow satellites from the table (passes and Doppler)##csm_pass	Tablodaki uyduları izle (geçişler ve Doppler)##csm_pass
+Look for carriers the table does not explain##csm_blind	Tablonun açıklamadığı taşıyıcıları ara##csm_blind
+Minimum SNR (dB)##csm_snr	En düşük SNR (dB)##csm_snr
+Carriers followed at once##csm_nch	Aynı anda izlenen taşıyıcılar##csm_nch
+Lowest elevation (deg)##csm_el	En düşük yükseklik açısı (derece)##csm_el
+Search window around the predicted carrier (Hz)##csm_sw	Öngörülen taşıyıcının etrafındaki arama penceresi (Hz)##csm_sw
+Modulation of unknown carriers##csm_mod	Bilinmeyen taşıyıcıların modülasyonu##csm_mod
+Baud rate (0: automatic, any value)##csm_baud	Baud hızı (0: otomatik, herhangi bir değer)##csm_baud
+Channel width (Hz, 0: automatic, any value)##csm_cw	Kanal genişliği (Hz, 0: otomatik, herhangi bir değer)##csm_cw
+Scan resolution (Hz, 0: automatic)##csm_sb	Tarama çözünürlüğü (Hz, 0: otomatik)##csm_sb
+Name##csm_nn	Ad##csm_nn
+NORAD number##csm_nd	NORAD numarası##csm_nd
+Frequency (MHz)##csm_nf	Frekans (MHz)##csm_nf
+Modulation##csm_nm	Modülasyon##csm_nm
+Baud rate##csm_nb	Baud hızı##csm_nb
+Add##csm_add	Ekle##csm_add
+Refresh orbits##csm_tle	Yörüngeleri yenile##csm_tle
+Export##csm_exp	Dışa aktar##csm_exp
+Clear##csm_clr	Temizle##csm_clr
+Forward to SatNOGS DB##csm_sids	SatNOGS DB'ye ilet##csm_sids
+Each new frame of a known satellite (NORAD number) is sent at once to db.satnogs.org under your callsign and the receiver position, as gr-satellites does. The satellite teams use these frames.	Bilinen bir uydunun (NORAD numarası) her yeni çerçevesi, gr-satellites'in yaptığı gibi çağrı işaretinizle ve alıcı konumuyla birlikte hemen db.satnogs.org'a gönderilir. Uydu ekipleri bu çerçeveleri kullanır.
+your callsign	çağrı işaretiniz
+Needs your callsign and the receiver position (Tuner, Locate).	Çağrı işaretinizi ve alıcı konumunu gerektirir (Tuner, Locate).
+Call and country	Çağrı ve ülke
+Keying trend	Anahtarlama eğilimi
+Speed, dit:dah ratio and character spacing of the focused signal, a point a second. Ideal keying: dashes 3 dots long (1:3) and gaps between characters 3 dots.	Odaklanılan sinyalin hızı, nokta:çizgi oranı ve karakter aralığı, saniyede bir nokta. İdeal anahtarlama: çizgiler 3 nokta uzunluğunda (1:3) ve karakterler arası boşluklar 3 nokta.
+waiting for a locked signal	kilitli bir sinyal bekleniyor
+dash : dot	çizgi : nokta
+gap, dots	boşluk, nokta
+Channel load	Kanal yükü
+No messages in the last 30 minutes.	Son 30 dakikada mesaj yok.
+Per minute	Dakika başına
+Good	İyi
+Cumulative share	Birikimli pay
+Fewest channels for 90 percent of the traffic	Trafiğin yüzde 90'ı için en az kanal
+Replay: where every aircraft was a few minutes ago, from the positions received since this window started (up to one hour back, gaps of more than 2 minutes are not bridged).	Tekrar oynatma: her uçağın birkaç dakika önce nerede olduğu, bu pencere başladığından beri alınan konumlardan (en fazla bir saat geriye, 2 dakikadan uzun boşluklar köprülenmez).
+Flying circles or a holding pattern:	Daire çizen ya da bekleme deseninde uçanlar:
+turns	dönüş
+clockwise	saat yönünde
+anticlockwise	saat yönünün tersine
+No aircraft is flying circles (needs about one full turn in 15 minutes).	Daire çizen uçak yok (15 dakikada yaklaşık bir tam dönüş gerekir).
+aircraft at that time	o andaki uçaklar
+tracked	izlenen
+Nothing yet: keep the receiver running.	Henüz yok: alıcıyı çalışır tutun.
+Altitude ft	İrtifa ft
+Distance km	Mesafe km
+ATIS letter tracker and VOLMET	ATIS harf izleyicisi ve VOLMET
+Reads the live transcripts of the airband channels (Transcripts need the speech model). A channel whose label says ATIS or VOLMET, or that read an information letter twice, is an ATIS channel: the current letter, its age, and a notice when the letter changes. A VOLMET read-out lists the airports it named.	Havabandı kanallarının canlı dökümlerini okur (Dökümler konuşma modeli gerektirir). Etiketinde ATIS ya da VOLMET yazan ya da bir bilgi harfini iki kez okuyan kanal bir ATIS kanalıdır: geçerli harf, yaşı ve harf değiştiğinde bildirim. Bir VOLMET okumasında adı geçen havalimanları listelenir.
+No ATIS channel found yet.	Henüz ATIS kanalı bulunamadı.
+information	bilgi
+minutes ago	dakika önce
+letter not read yet	harf henüz okunmadı
+VOLMET airports	VOLMET havalimanları
+Coverage by bearing and ship types	Yöne göre kapsama ve gemi türleri
+Set your position (ADS-B antenna position) for the coverage.	Kapsama için konumunuzu (ADS-B anten konumu) ayarlayın.
+Typical nm	Tipik deniz mili
+Farthest nm	En uzak deniz mili
+Blind sectors (heard on both sides, nothing in between)	Kör sektörler (iki yanda duyulan, arada hiçbir şey olmayan)
+Kept for this session; 24 hours of reports.	Bu oturum için tutulur; 24 saatlik raporlar.
+Ships by type	Türe göre gemiler
+Carrier, sideband and station ID	Taşıyıcı, yan bant ve istasyon kimliği
+The listened channel is outside the capture.	Dinlenen kanal yakalamanın dışında.
+A steady offset of 50 to 200 Hz marks an off-raster or pirate transmitter; it is also what the synchronous detector has to pull in.	50 ila 200 Hz arasında sabit bir kayma, ızgara dışı ya da korsan bir vericiyi işaretler; senkron dedektörün yakalaması gereken de budur.
+No carrier line found in the channel.	Kanalda taşıyıcı çizgisi bulunamadı.
+Looks like	Benziyor
+Station ID: put a schedule file (khz,HHMM,HHMM,days,name,country; for example from an EiBi export) at am_schedule.csv in the data folder.	İstasyon kimliği: veri klasöründe am_schedule.csv dosyasına bir çizelge dosyası (khz,HHMM,HHMM,days,name,country; örneğin bir EiBi dışa aktarımından) koyun.
+Station ID: nothing in your schedule on this frequency now.	İstasyon kimliği: çizelgenizde şu an bu frekansta bir şey yok.
+Stations heard and CQ callers	Duyulan istasyonlar ve CQ çağıranlar
+Callsigns found in the decoded text of all signals in the window, newest first, with the number of times seen. CQ marks a station that was read calling CQ. Garbled text can give false calls: check by ear.	Penceredeki tüm sinyallerin çözülmüş metninde bulunan çağrı işaretleri, en yeniden eskiye, görülme sayısıyla. CQ, CQ çağrısı yaptığı okunan istasyonu işaretler. Bozuk metin yanlış çağrılar üretebilir: kulakla kontrol edin.
+CQ callers only##d40cwh	Yalnızca CQ çağıranlar##d40cwh
+stations heard	duyulan istasyonlar
+Service ranking and transmitters	Hizmet sıralaması ve vericiler
+Ranking needs 3 readings (15 s) of a locked ensemble.	Sıralama için kilitli bir topluluktan 3 okuma (15 sn) gerekir.
+Mean SNR	Ortalama SNR
+Best first: a high mean SNR that stays steady and is decoded in every reading. Readings are of the ensemble the service belongs to, so ranking compares services across the ensembles you visit.	En iyisi önce: sabit kalan ve her okumada çözülen yüksek ortalama SNR. Okumalar hizmetin ait olduğu topluluğa aittir; bu nedenle sıralama, ziyaret ettiğiniz topluluklar arasında hizmetleri karşılaştırır.
+Transmitter names: put a CSV (main,sub,name,lat,lon[,kW]) at dab_transmitters.csv in the data folder.	Verici adları: veri klasöründe dab_transmitters.csv dosyasına bir CSV (main,sub,name,lat,lon[,kW]) koyun.
+No transmitter identification heard yet.	Henüz verici tanımlaması duyulmadı.
+Set your position (ADS-B antenna position) for distance and bearing.	Mesafe ve yön için konumunuzu (ADS-B anten konumu) ayarlayın.
+not in your list	listenizde yok
+Station names and DX alarm	İstasyon adları ve DX alarmı
+No station above 6 dB yet.	Henüz 6 dB'nin üzerinde istasyon yok.
+Also on	Ayrıca
+The name is the one most reads agree on (8 clean characters). The same programme code on two frequencies within 300 kHz is one station.	Ad, çoğu okumanın üzerinde uzlaştığı addır (8 temiz karakter). 300 kHz içindeki iki frekanstaki aynı program kodu tek bir istasyondur.
+DX opening alarm	DX açılış alarmı
+Warns when several foreign stations appear that this site does not normally receive (tropo or sporadic-E). Learn this site's normal band first.	Bu sitenin normalde almadığı birkaç yabancı istasyon göründüğünde uyarır (troposfer ya da sporadik-E). Önce bu sitenin normal bandını öğrenin.
+Learn normal band	Normal bandı öğren
+learning: leave the census running for a few minutes, then untick	öğreniliyor: sayımı birkaç dakika çalışır bırakın, sonra işareti kaldırın
+No baseline yet: tick Learn normal band.	Henüz temel yok: Normal bandı öğren kutusunu işaretleyin.
+Heard stations, band summary and clear frequency	Duyulan istasyonlar, bant özeti ve boş frekans
+Built from the decodes of this session. Heard: callsigns in the messages, newest first. Band summary: spots in the last 30 minutes per band, with the farthest one and the directions it is open to (needs your position and the stations' locators). Clear frequency: the widest gap in 200 - 2900 Hz for the even and the odd slot, from the last decodes: call there to avoid sitting on somebody. Suggested band: the busiest of the last hour, every band still revisited every 30 minutes.	Bu oturumun çözümlerinden oluşturulur. Duyulanlar: mesajlardaki çağrı işaretleri, en yeniden eskiye. Bant özeti: bant başına son 30 dakikadaki noktalar, en uzak olanı ve açık olduğu yönlerle (konumunuz ve istasyonların lokatörleri gerekir). Boş frekans: son çözümlerden çift ve tek dilim için 200 - 2900 Hz arasındaki en geniş boşluk: birinin üzerine oturmamak için orada çağrın. Önerilen bant: son bir saatin en yoğunu; her bant yine de 30 dakikada bir yeniden ziyaret edilir.
+No decodes in the last 30 minutes.	Son 30 dakikada çözüm yok.
+Clear frequency	Boş frekans
+even slots	çift dilimler
+odd slots	tek dilimler
+quieter	daha sessiz
+odd	tek
+even	çift
+Suggested band	Önerilen bant
+CQ callers only##d40ftxh	Yalnızca CQ çağıranlar##d40ftxh
+Best beacon frequency for this hour	Bu saat için en iyi işaret frekansı
+Learned from what this receiver heard at this hour of the day on each beacon frequency (averaged over days, kept between runs in hf_bandclock.txt). It needs a few days of listening; a missing hour is filled from the hours next to it, and says so. No propagation model, nothing is downloaded.	Bu alıcının her işaret frekansında günün bu saatinde duyduklarından öğrenilir (günler boyunca ortalanır, çalıştırmalar arasında hf_bandclock.txt dosyasında tutulur). Birkaç günlük dinleme gerektirir; eksik bir saat, yanındaki saatlerden doldurulur ve bunu belirtir. Yayılım modeli yoktur, hiçbir şey indirilmez.
+Nothing learned yet for this hour: leave the beacon monitor running.	Bu saat için henüz öğrenilen bir şey yok: işaret izleyiciyi çalışır bırakın.
+Best now	Şu an en iyi
+typically	genellikle
+h (UTC)	sa (UTC)
+No change expected in the next 24 hours.	Önümüzdeki 24 saatte bir değişiklik beklenmiyor.
+Line code worked out from the pulse and gap lengths of this burst: how the bits are coded, the short and long length, the gap that separates repeated rows and the bits per row. The flex line can be pasted into rtl_433. Noise bursts are not claimed; the confidence tells how well the lengths fit.	Bu patlamanın darbe ve boşluk uzunluklarından çıkarılan hat kodu: bitlerin nasıl kodlandığı, kısa ve uzun uzunluk, tekrarlanan satırları ayıran boşluk ve satır başına bit. Flex satırı rtl_433'e yapıştırılabilir. Gürültü patlamaları iddia edilmez; güven, uzunlukların ne kadar uyduğunu gösterir.
+Classifier: no regular line code found.	Sınıflandırıcı: düzenli bir hat kodu bulunamadı.
+Classifier	Sınıflandırıcı
+bits per row	satır başına bit
+Capcode groups	Capcode grupları
+None yet: capcodes paged together at least 3 times within 20 seconds form a group.	Henüz yok: 20 saniye içinde en az 3 kez birlikte çağrılan capcode'lar bir grup oluşturur.
+capcodes	capcode'lar
+incidents	olaylar
+Incidents (one row per beacon)	Olaylar (işaret başına bir satır)
+Bursts of the same beacon ID grouped. A real beacon repeats about every 50 seconds and, if it carries a position, sends it again; a 5 second echo or a single burst is not flagged. Self-test bursts are counted separately. Receive only: do not rely on this for safety.	Aynı işaret kimliğinin patlamaları gruplanır. Gerçek bir işaret yaklaşık her 50 saniyede bir tekrarlanır ve konum taşıyorsa onu yeniden gönderir; 5 saniyelik yankı ya da tek bir patlama işaretlenmez. Kendi kendini sınama patlamaları ayrı sayılır. Yalnızca alım: güvenlik için buna güvenmeyin.
+No beacon yet.	Henüz işaret yok.
+Repeat	Tekrar
+Position drift	Konum kayması
+Rank	Sıra
+self-test	kendi kendini sınama
+Look at this	Buna bakın
+test	sınama
+watch	izle
+Blind scan and dish pointing	Kör tarama ve anten yönlendirme
+Scanning...	Taranıyor...
+Scan the capture for carriers	Yakalamada taşıyıcıları tara
+Averages 40 spectrum frames of the whole capture and lists every carrier: centre, width, symbol rate (snapped to a standard rate) and C/N. Widen the capture to cover the LNB band.	Tüm yakalamanın 40 spektrum çerçevesinin ortalamasını alır ve her taşıyıcıyı listeler: merkez, genişlik, sembol hızı (standart bir hıza oturtulmuş) ve C/N. LNB bandını kapsamak için yakalamayı genişletin.
+No scan yet.	Henüz tarama yok.
+Narrowest carrier (MHz)	En dar taşıyıcı (MHz)
+Dish pointing aid	Anten yönlendirme yardımcısı
+Reset peak	Tepe değerini sıfırla
+LNB drift watch	LNB kayma izleme
+Tune onto a steady beacon or carrier and leave the receiver locked: the offset of the carrier from the tuned frequency is the LNB's error. It shows the error in kHz and ppm of the LO, the drift per minute, and says when it has settled (an LNB drifts while it warms up: wait before fine pointing).	Sabit bir işarete ya da taşıyıcıya ayarlayın ve alıcıyı kilitli bırakın: taşıyıcının ayarlı frekanstan kayması LNB'nin hatasıdır. LO'nun hatasını kHz ve ppm olarak, dakika başına kaymayı gösterir ve ne zaman oturduğunu söyler (bir LNB ısınırken kayar: ince yönlendirmeden önce bekleyin).
+LNB LO (MHz)	LNB LO (MHz)
+Collecting: needs about a minute of a locked carrier.	Toplanıyor: kilitli bir taşıyıcıdan yaklaşık bir dakika gerekir.
+Error	Hata
+settled	oturdu
+still drifting	hâlâ kayıyor
+Activity map and signal names	Etkinlik haritası ve sinyal adları
+Keep an activity map	Etkinlik haritasını tut
+Counts, per 25 kHz cell and hour of the day, how often a signal was there. Saved between runs and merged over days. A signal in a cell that was almost always quiet at this hour raises an alert.	25 kHz hücre ve günün saati başına, bir sinyalin ne sıklıkla orada olduğunu sayar. Çalıştırmalar arasında kaydedilir ve günler boyunca birleştirilir. Bu saatte neredeyse her zaman sessiz olan bir hücredeki sinyal uyarı üretir.
+Forget the map	Haritayı unut
+sweeps added this session; alerts need 20 sweeps at the same hour	bu oturumda eklenen taramalar; uyarılar aynı saatte 20 tarama gerektirir
+Activity by hour	Saate göre etkinlik
+Rows are 25 kHz channels, columns the hours of the day. Brighter means busier.	Satırlar 25 kHz kanallardır, sütunlar günün saatleridir. Daha parlak, daha yoğun demektir.
+channels with data, first 40 shown	verisi olan kanallar, ilk 40 gösteriliyor
+Busy hours	Yoğun saatler
+No group calls yet	Henüz grup çağrısı yok
+Busiest now	Şu an en yoğun
+The talkgroup with the most airtime in the last 2 minutes. It only changes when another one is clearly busier for a while.	Son 2 dakikada en çok yayın süresi olan konuşma grubu. Yalnızca başka biri bir süre açıkça daha yoğun olduğunda değişir.
+Airtime s	Yayın süresi sn
+Radios	Telsizler
+Last 50 min	Son 50 dk
+talkgroup names loaded from talkgroups.csv	konuşma grubu adları talkgroups.csv dosyasından yüklendi
+Names: put talkgroups.csv (decimal id, name; or a RadioReference export) in the data folder.	Adlar: veri klasörüne talkgroups.csv (ondalık kimlik, ad; ya da bir RadioReference dışa aktarımı) koyun.
+Reload names	Adları yeniden yükle
+Tone system and dialled numbers	Ton sistemi ve çevrilen numaralar
+The tones heard in the last 20 seconds are matched against CTCSS, DTMF, the five-tone plans (ZVEI, CCIR, EEA, EIA, DZVEI) and SELCAL. It is a guess to pick the right decoder, not a lock. Dialled keys are joined into numbers and codes; a repeat within 2 minutes is counted, not listed.	Son 20 saniyede duyulan tonlar CTCSS, DTMF, beş tonlu planlar (ZVEI, CCIR, EEA, EIA, DZVEI) ve SELCAL ile eşleştirilir. Bu, doğru kod çözücüyü seçmek için bir tahmindir, kilit değildir. Çevrilen tuşlar numara ve kodlarda birleştirilir; 2 dakika içindeki tekrar sayılır, listelenmez.
+No tone system recognised yet.	Henüz bir ton sistemi tanınmadı.
+No keys dialled yet.	Henüz tuş çevrilmedi.
+Constellation check: no regular grid recognised.	Konstelasyon denetimi: düzenli bir ızgara tanınmadı.
+The symbol cloud looks like	Sembol bulutu şuna benziyor
+decoder uses	kod çözücünün kullandığı
+Digital sideband levels	Dijital yan bant seviyeleri
+Power of the lower and upper digital sideband against the host signal, from the capture spectrum. A first-adjacent station hurts one side: a clear imbalance tells which. Needs a capture at least 440 kHz wide around the station.	Yakalama spektrumundan, ana sinyale karşı alt ve üst dijital yan bantların gücü. Birinci komşu istasyon bir tarafa zarar verir: belirgin bir dengesizlik hangisi olduğunu söyler. İstasyonun etrafında en az 440 kHz genişliğinde bir yakalama gerekir.
+The capture is too narrow around the station (needs +-240 kHz, bins under 2 kHz).	Yakalama istasyonun etrafında çok dar (±240 kHz gerekir, 2 kHz altı bin).
+No HD Radio sidebands found in the spectrum.	Spektrumda HD Radyo yan bantları bulunamadı.
+lower	alt
+upper	üst
+imbalance	dengesizlik
+Free channels for	Şunlar için boş kanallar
+pilots	pilotlar
+Channels that nobody is using (from the last scan), spaced so the pilots do not clash: not within 20 MHz of a transmitter, at least 37 MHz apart. Channels never measured are not offered: scan first.	Kimsenin kullanmadığı kanallar (son taramadan), pilotların çakışmaması için aralıklı: bir vericinin 20 MHz yakınında değil, en az 37 MHz aralıklı. Hiç ölçülmemiş kanallar önerilmez: önce tarayın.
+Scan first.	Önce tarayın.
+No free channel found.	Boş kanal bulunamadı.
+Link budget, ramp and SWR	Bağlantı bütçesi, rampa ve SWR
+Notes only: they never block or change a transmission.	Yalnızca notlar: hiçbir zaman bir yayını engellemez ya da değiştirmez.
+The link budget needs this radio's power table (Advanced > Calibration).	Bağlantı bütçesi bu radyonun güç tablosunu gerektirir (Gelişmiş > Kalibrasyon).
+Cable loss TX dB	TX kablo kaybı dB
+TX antenna dBi	TX anteni dBi
+RX antenna dBi	RX anteni dBi
+RX loss dB	RX kaybı dB
+Fade margin dB	Sönümleme payı dB
+RX sensitivity dBm	RX hassasiyeti dBm
+EIRP %.1f dBm, path loss %.1f dB, received %.1f dBm, margin %+.1f dB, free-space range at zero margin %.1f km	EIRP %.1f dBm, yol kaybı %.1f dB, alınan %.1f dBm, pay %+.1f dB, sıfır payda serbest alan menzili %.1f km
+Free space plus the margin you enter: terrain and buildings are not modelled.	Girdiğiniz pay ile serbest alan: arazi ve binalar modellenmez.
+Ramp from dBm	Rampa başlangıcı dBm
+step dB	adım dB
+Steps to the target power	Hedef güce adımlar
+Set the level for each step with "Set the level for this power" and watch the SWR.	Her adım için seviyeyi "Bu güç için seviyeyi ayarla" ile ayarlayın ve SWR'yi izleyin.
+SWR you measured	Ölçtüğünüz SWR
+SWR %.2f: %.0f %% of the forward power is reflected. %s	SWR %.2f: ileri gücün %.0f %% kadarı yansıtılıyor. %s
+No change needed.	Değişiklik gerekmiyor.
+Advice: back off about %.1f dB%s	Öneri: yaklaşık %.1f dB geri çekin%s
+could not read	okunamadı
+not a qt-dab transmitter list	qt-dab verici listesi değil
+qt-dab's list: %d transmitters (FMLIST data, personal use, read in place)	qt-dab listesi: %d verici (FMLIST verisi, kişisel kullanım, yerinde okundu)
+using qt-dab's transmitter list in place:	qt-dab'ın verici listesi yerinde kullanılıyor:
+no transmitter list yet	henüz verici listesi yok
+Optional: only if you know where this transmitter stands. It puts it on the map for everyone who hears it.	İsteğe bağlı: yalnızca bu vericinin nerede olduğunu biliyorsanız. Onu duyan herkes için haritaya koyar.
+Only positions you know yourself or from a source that allows it: not from qt-dab's or FMLIST's list.	Yalnızca kendiniz bildiğiniz ya da buna izin veren bir kaynaktaki konumlar: qt-dab ya da FMLIST listesinden değil.
+The ensemble's country is not known yet (it comes with FIG 0/9) and none is set below, so no shared list is used.	Topluluğun ülkesi henüz bilinmiyor (FIG 0/9 ile gelir) ve aşağıda hiçbiri ayarlanmadığı için paylaşılan bir liste kullanılmaz.
+Nobody has shared a transmitter for %s yet: the OnAir-channels repository has no list for it.	%s için henüz kimse bir verici paylaşmadı: OnAir-channels deposunda bunun için bir liste yok.
+The shared list for %s could not be downloaded (no network?).	%s için paylaşılan liste indirilemedi (ağ yok mu?).
+The shared list for %s is being fetched.	%s için paylaşılan liste alınıyor.
+The shared list for %s has %d transmitter(s).	%s için paylaşılan listede %d verici var.
+No list in use knows any transmitter of this ensemble (EId %04X).	Kullanımdaki hiçbir liste bu topluluğun bir vericisini bilmiyor (EId %04X).
+The lists know %d transmitter(s) of this ensemble (EId %04X), but not TII %d/%d.	Listeler bu topluluğun %d vericisini biliyor (EId %04X), ancak TII %d/%d'yi bilmiyor.
+The ensemble sends transmitter positions (FIG 0/22), but none for this transmitter or its MainId.	Topluluk verici konumlarını gönderiyor (FIG 0/22), ancak bu verici ya da MainId'si için yok.
+The ensemble does not send transmitter positions (FIG 0/22): few networks do, and later editions of the standard dropped it.	Topluluk verici konumlarını göndermiyor (FIG 0/22): çok az ağ gönderir ve standardın sonraki sürümleri bunu kaldırdı.
+Where transmitter positions come from	Verici konumları nereden gelir
+position(s) from qt-dab's list left out (FMLIST data, not for sharing)	qt-dab listesinden alınan konumlar dışarıda bırakıldı (FMLIST verisi, paylaşım için değil)
+near MainId %d's reference point	MainId %d'nin referans noktasına yakın
+position sent by the ensemble	topluluğun gönderdiği konum
+no position known yet for the transmitters heard: the reasons are below the map	duyulan vericiler için henüz konum bilinmiyor: nedenleri haritanın altında
+What you can do:	Yapabilecekleriniz:
+qt-dab's transmitter list was found on this computer:	qt-dab'ın verici listesi bu bilgisayarda bulundu:
+use it	kullan
+FMLIST's data, for personal use: OnAir reads it where it is and never copies, exports or shares it.	FMLIST verisi, kişisel kullanım için: OnAir onu olduğu yerde okur, hiçbir zaman kopyalamaz, dışa aktarmaz ya da paylaşmaz.
+Have a transmitter list (qt-dab's .txdata.tii, or a CSV)? "import list..." below.	Bir verici listeniz var mı (qt-dab'ın .txdata.tii dosyası ya da bir CSV)? Aşağıdaki "listeyi içe aktar..."
+Know where a transmitter stands? Put it in your own list ("export heard", fill in, "import list..."), or share it with everyone: "share..." on its row (optional).	Bir vericinin nerede olduğunu biliyor musunuz? Kendi listenize ekleyin ("duyulanları dışa aktar", doldurun, "listeyi içe aktar..."), ya da satırındaki "paylaş..." ile herkesle paylaşın (isteğe bağlı).
+from your own file	kendi dosyanızdan
+from qt-dab's list (FMLIST data, personal use)	qt-dab listesinden (FMLIST verisi, kişisel kullanım)
+from the shared list (OnAir-channels, public domain)	paylaşılan listeden (OnAir-channels, kamu malı)
+sent by the ensemble itself (FIG 0/22), no site name	topluluğun kendisi gönderdi (FIG 0/22), site adı yok
+position unknown	konum bilinmiyor
+share...	paylaş...
+Transmitter delays	Verici gecikmeleri
+Strongest path comes from bearing	En güçlü yol şu yönden geliyor
+not reachable	ulaşılamıyor
+downloading	indiriliyor
+shared lists:	paylaşılan listeler:
+stop using it	kullanmayı bırak
+no picture received yet (not every station sends one)	henüz resim alınmadı (her istasyon göndermez)
+WAV (decoded)	WAV (çözülmüş)
+As broadcast (m4a / mp2)	Yayınlandığı gibi (m4a / mp2)
+signal lost: looking on other frequencies	sinyal kayboldu: diğer frekanslarda aranıyor
+Played (DL Plus songs)##dabpl	Çalınan (DL Plus şarkıları)##dabpl
+Every ensemble in the capture	Yakalamadaki her topluluk
+With a capture of several MHz: reads every Band III ensemble in it at once, no scanning. Click a channel to listen.	Birkaç MHz'lik bir yakalamayla: içindeki her Band III topluluğunu tarama yapmadan aynı anda okur. Dinlemek için bir kanala tıklayın.
+No ensemble in the capture yet (needs at least 3 MHz of Band III).	Yakalamada henüz topluluk yok (en az 3 MHz Band III gerekir).
+TII	TII
+Ensemble changes	Topluluk değişiklikleri

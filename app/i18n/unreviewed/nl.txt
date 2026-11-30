@@ -2611,3 +2611,121 @@ Hop time (ms)
 Channels (bit mask 37/38/39)
 Active scan
 Power (0-7)
+Listen (all channels)\0Scan (active)\0
+diversion advised
+%s; received %d min ago, expires in %d min
+TMC tables and log
+Your files: %zu events, %zu locations (in %s).
+Import file...
+An event list or a location table (CSV with ; , or tab, or a TISA .DAT file); the columns are found on their own
+Import folder...
+Every list and table in a folder, such as the TISA exchange files (POINTS, ROADS, SEGMENTS, NAMES, OFFSETS ...)
+Remove all
+The TMC files were removed from the settings folder.
+Event language
+Write a log (CSV and text)
+Log file...
+No log file set: choose one and every new message is written to it.
+Logging to %s.csv and .txt
+Now playing
+Text (eRT)
+Type and flags
+music
+speech
+On a weak station the stereo part carries most of the hiss: Auto mixes it down towards mono as the signal gets weaker. Pick Stereo below to keep full stereo.
+Subcarriers
+RDS2 text
+Listen to
+the programme
+Multipath
+echo found, equaliser on
+RDS details
+Programme type name
+Station clock
+Country code (ECC)
+Programme item
+Other network
+Data applications
+Blocks
+Played (RadioText+ songs)##fmpl
+Combines the two fields of an interlaced picture. Keeps more detail, but moving objects may show comb-like edges.
+Displays each field in turn and fills its missing lines from neighbouring lines. Motion looks smoother, but vertical detail is reduced.
+Aspect
+The shape of the picture on screen. 16:9 stretches an anamorphic 16:9 picture back to its width. Auto follows the wide screen signalling when the video carries it, else 4:3.
+Repeater downlink
+Repeater uplink
+no positions yet (GPS in the slow data)
+GPS
+GPS bytes after the fields
+Hex
+New picture
+Steps through the memories marked 'Include in the memory scan' in this demodulator and stops while the squelch is open. A memory that needs another mode hands the scan to the Scanner window.
+Scan this band
+Steps through the band the VFO is in, from the band plan, at its channel spacing.
+The VFO is not inside a band of the active band plan.
+Lock out
+Skips this frequency from now on (a memory keeps the lockout) and moves on.
+Make priority
+Marks this memory as the priority channel (one at a time): it is looked at every few seconds while the scan runs.
+Resume delay: how long after the squelch closes the scan stays before moving on.
+Squelch is off: the scan will not stop.
+FFT size: bins in the spectrum. More is finer but costs more CPU; Auto follows the sample rate.
+averaging off
+averaging %.2f s
+Time constant of the averaged spectrum line: longer is calmer
+waterfall: max speed
+waterfall: %g rows/s
+max (a row a frame)
+%g rows/s (CW, fast)
+%g rows/s
+Waterfall speed. Slower rows hold a longer time in the picture; the Waterfall corner button has every rate, the detail and the export.
+4.0 General layout
+Off: the General receiver goes back to the layout of 3.9 (the Listen tab). The same switch is in its Listen tab.
+Output device and levels: the speaker settings button above
+Bookmarks
+Signals
+MORE  receiver details, history, memories, second mode
+Bandwidth lines use the free space beside each name and fade at neighbouring labels. Hover a name for its full bandwidth.
+Bandwidth: %s
+Identify: on###idbtn
+Identify###idbtn
+channel filter %d kHz
+drag to change the channel filter (%s)
+%.4f MHz  (step %s%s)
+, fine
+row from 
+ ago
+click to decode %.4f MHz (radio centre stays)
+click to centre the radio on %.4f MHz
+drag to tune, Shift for fine steps; drag the scale or right-drag to pan
+The width is measured from the spectrum of the channel (7.56 MHz of signal on an 8 MHz channel, 5.67 MHz on a 6 MHz one).
+Found: %.0f MHz
+A receiver set to the wrong width finds nothing: leave it on Automatic unless the channel plan says otherwise.
+Whole span: on###widebtn
+Whole span###widebtn
+The limit of decoders is reached: the weakest carriers are not decoded. Each decoder uses CPU.
+Whole span: on###mtvbtn
+Whole span###mtvbtn
+capture at least %g MHz for two %g MHz channels
+capture at least 3 MHz: DVB-S/S2 transponders are found in the spectrum
+Each receiver uses CPU. The default is 3 on a computer with 8 cores or more, 2 on a smaller one. The strongest signals are decoded first.
+Notch (follows the tuning). The spectrum shows the signal after the notch, so a carrier under it reads low here.
+Notch (stays at this RF frequency). The spectrum shows the signal after the notch, so a carrier under it reads low here.
+Zoom
+Frequency zoom (top = narrowest view, down to about 1 kHz)
+Max
+Top of the dB range (higher = more vertical stretch)
+Min
+Bottom of the dB range (raises or lowers the trace on screen)
+Keep the spectrum and waterfall ranges on the noise floor of the view (click again to stop following; moving Min or Max stops it too)
+The waterfall's colours. Navy heat (the default) and Blue green keep the noise floor dark with its texture; the auto range puts the floor where each palette reads best.
+Reads the same with the common colour blindnesses
+Start from
+Add a stop
+Reset spectrum
+Restore the default spectrum and waterfall levels and the usual half-and-half split (does not change panel layout)
+Brightness
+Moves every level up or down the colour scale (double click: 0)
+Spreads the levels apart (above 1) or together (below 1) around the middle (double click: 1)
+Gamma
+Colour intensity

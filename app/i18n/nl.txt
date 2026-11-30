@@ -5791,3 +5791,121 @@ Table %d%s. Locations from your table (%zu).	Tabel %d%s. Locaties uit je tabel (
 Table %d%s. Locations are shown as codes: import your country's location table.	Tabel %d%s. Locaties worden als codes getoond: importeer de locatietabel van je land.
 Your location table is number %d, the station uses table %d: the names may be wrong.	Je locatietabel is nummer %d, het station gebruikt tabel %d: de namen kunnen fout zijn.
 No messages yet.	Nog geen berichten.
+Listen (all channels)\0Scan (active)\0	Luisteren (alle kanalen)\0Scannen (actief)\0
+diversion advised	omleiding aanbevolen
+%s; received %d min ago, expires in %d min	%s; ontvangen %d min geleden, verloopt over %d min
+TMC tables and log	TMC-tabellen en logboek
+Your files: %zu events, %zu locations (in %s).	Uw bestanden: %zu gebeurtenissen, %zu locaties (in %s).
+Import file...	Bestand importeren...
+An event list or a location table (CSV with ; , or tab, or a TISA .DAT file); the columns are found on their own	Een gebeurtenislijst of een locatietabel (CSV met ; , of tab, of een TISA .DAT-bestand); de kolommen worden zelf gevonden
+Import folder...	Map importeren...
+Every list and table in a folder, such as the TISA exchange files (POINTS, ROADS, SEGMENTS, NAMES, OFFSETS ...)	Elke lijst en tabel in een map, zoals de TISA-uitwisselingsbestanden (POINTS, ROADS, SEGMENTS, NAMES, OFFSETS ...)
+Remove all	Alles verwijderen
+The TMC files were removed from the settings folder.	De TMC-bestanden zijn verwijderd uit de instellingenmap.
+Event language	Taal van gebeurtenissen
+Write a log (CSV and text)	Logboek schrijven (CSV en tekst)
+Log file...	Logbestand...
+No log file set: choose one and every new message is written to it.	Geen logbestand ingesteld: kies er een en elk nieuw bericht wordt erin geschreven.
+Logging to %s.csv and .txt	Loggen naar %s.csv en .txt
+Now playing	Nu aan het spelen
+Text (eRT)	Tekst (eRT)
+Type and flags	Type en vlaggen
+music	muziek
+speech	spraak
+On a weak station the stereo part carries most of the hiss: Auto mixes it down towards mono as the signal gets weaker. Pick Stereo below to keep full stereo.	Bij een zwakke zender draagt het stereodeel het meeste geruis: Auto mengt het naar mono naarmate het signaal zwakker wordt. Kies hieronder Stereo om volledige stereo te behouden.
+Subcarriers	Subdragers
+RDS2 text	RDS2-tekst
+Listen to	Luister naar
+the programme	het programma
+Multipath	Meerweg
+echo found, equaliser on	echo gevonden, equalizer aan
+RDS details	RDS-details
+Programme type name	Naam programmatype
+Station clock	Zenderklok
+Country code (ECC)	Landcode (ECC)
+Programme item	Programma-item
+Other network	Ander netwerk
+Data applications	Dataapplicaties
+Blocks	Blokken
+Played (RadioText+ songs)##fmpl	Afgespeeld (RadioText+-nummers)##fmpl
+Combines the two fields of an interlaced picture. Keeps more detail, but moving objects may show comb-like edges.	Voegt de twee velden van een interlaced beeld samen. Behoudt meer detail, maar bewegende objecten kunnen kamachtige randen tonen.
+Displays each field in turn and fills its missing lines from neighbouring lines. Motion looks smoother, but vertical detail is reduced.	Toont elk veld om de beurt en vult de ontbrekende lijnen aan met naburige lijnen. Beweging ziet er vloeiender uit, maar verticaal detail neemt af.
+Aspect	Beeldverhouding
+The shape of the picture on screen. 16:9 stretches an anamorphic 16:9 picture back to its width. Auto follows the wide screen signalling when the video carries it, else 4:3.	De vorm van het beeld op het scherm. 16:9 rekt een anamorfisch 16:9-beeld terug naar zijn breedte. Auto volgt de breedbeeldsignalering als de video die bevat, anders 4:3.
+Repeater downlink	Repeater-downlink
+Repeater uplink	Repeater-uplink
+no positions yet (GPS in the slow data)	nog geen posities (GPS in de trage data)
+GPS	GPS
+GPS bytes after the fields	GPS-bytes na de velden
+Hex	Hex
+New picture	Nieuw beeld
+Steps through the memories marked 'Include in the memory scan' in this demodulator and stops while the squelch is open. A memory that needs another mode hands the scan to the Scanner window.	Loopt door de geheugens die in deze demodulator als 'Opnemen in geheugenscan' zijn gemarkeerd en stopt zolang de squelch open is. Een geheugen dat een andere modus nodig heeft, geeft de scan door aan het venster Scanner.
+Scan this band	Deze band scannen
+Steps through the band the VFO is in, from the band plan, at its channel spacing.	Loopt door de band waarin de VFO staat, volgens het bandplan, met de kanaalafstand.
+The VFO is not inside a band of the active band plan.	De VFO valt niet binnen een band van het actieve bandplan.
+Lock out	Uitsluiten
+Skips this frequency from now on (a memory keeps the lockout) and moves on.	Slaat deze frequentie voortaan over (een geheugen behoudt de uitsluiting) en gaat verder.
+Make priority	Prioriteit geven
+Marks this memory as the priority channel (one at a time): it is looked at every few seconds while the scan runs.	Markeert dit geheugen als prioriteitskanaal (één tegelijk): het wordt elke paar seconden bekeken terwijl de scan loopt.
+Resume delay: how long after the squelch closes the scan stays before moving on.	Hervatvertraging: hoe lang de scan na het sluiten van de squelch blijft staan voordat hij verdergaat.
+Squelch is off: the scan will not stop.	Squelch staat uit: de scan stopt niet.
+FFT size: bins in the spectrum. More is finer but costs more CPU; Auto follows the sample rate.	FFT-grootte: bins in het spectrum. Meer is fijner maar kost meer CPU; Auto volgt de samplefrequentie.
+averaging off	middeling uit
+averaging %.2f s	middeling %.2f s
+Time constant of the averaged spectrum line: longer is calmer	Tijdconstante van de gemiddelde spectrumlijn: langer is rustiger
+waterfall: max speed	waterval: maximale snelheid
+waterfall: %g rows/s	waterval: %g rijen/s
+max (a row a frame)	max (een rij per beeld)
+%g rows/s (CW, fast)	%g rijen/s (CW, snel)
+%g rows/s	%g rijen/s
+Waterfall speed. Slower rows hold a longer time in the picture; the Waterfall corner button has every rate, the detail and the export.	Snelheid van de waterval. Langzamere rijen blijven langer in beeld; de knop Waterval in de hoek bevat elke snelheid, het detail en de export.
+4.0 General layout	4.0 Algemene indeling
+Off: the General receiver goes back to the layout of 3.9 (the Listen tab). The same switch is in its Listen tab.	Uit: de algemene ontvanger keert terug naar de indeling van 3.9 (het tabblad Luisteren). Dezelfde schakelaar staat op zijn tabblad Luisteren.
+Output device and levels: the speaker settings button above	Uitvoerapparaat en niveaus: de knop met luidsprekerinstellingen hierboven
+Bookmarks	Bladwijzers
+Signals	Signalen
+MORE  receiver details, history, memories, second mode	MEER  ontvangerdetails, geschiedenis, geheugens, tweede modus
+Bandwidth lines use the free space beside each name and fade at neighbouring labels. Hover a name for its full bandwidth.	Bandbreedtelijnen gebruiken de vrije ruimte naast elke naam en vervagen bij naburige labels. Beweeg over een naam voor de volledige bandbreedte.
+Bandwidth: %s	Bandbreedte: %s
+Identify: on###idbtn	Identificeren: aan###idbtn
+Identify###idbtn	Identificeren###idbtn
+channel filter %d kHz	kanaalfilter %d kHz
+drag to change the channel filter (%s)	sleep om het kanaalfilter te wijzigen (%s)
+%.4f MHz  (step %s%s)	%.4f MHz  (stap %s%s)
+, fine	, fijn
+row from 	rij van 
+ ago	 geleden
+click to decode %.4f MHz (radio centre stays)	klik om %.4f MHz te decoderen (middelpunt van de radio blijft)
+click to centre the radio on %.4f MHz	klik om de radio op %.4f MHz te centreren
+drag to tune, Shift for fine steps; drag the scale or right-drag to pan	sleep om af te stemmen, Shift voor fijne stappen; sleep de schaal of rechtsklik-sleep om te verschuiven
+The width is measured from the spectrum of the channel (7.56 MHz of signal on an 8 MHz channel, 5.67 MHz on a 6 MHz one).	De breedte wordt gemeten aan het spectrum van het kanaal (7,56 MHz signaal op een kanaal van 8 MHz, 5,67 MHz op een van 6 MHz).
+Found: %.0f MHz	Gevonden: %.0f MHz
+A receiver set to the wrong width finds nothing: leave it on Automatic unless the channel plan says otherwise.	Een ontvanger met de verkeerde breedte vindt niets: laat hem op Automatisch tenzij het kanaalplan iets anders zegt.
+Whole span: on###widebtn	Volledig bereik: aan###widebtn
+Whole span###widebtn	Volledig bereik###widebtn
+The limit of decoders is reached: the weakest carriers are not decoded. Each decoder uses CPU.	De limiet van decoders is bereikt: de zwakste dragers worden niet gedecodeerd. Elke decoder gebruikt CPU.
+Whole span: on###mtvbtn	Volledig bereik: aan###mtvbtn
+Whole span###mtvbtn	Volledig bereik###mtvbtn
+capture at least %g MHz for two %g MHz channels	neem minstens %g MHz op voor twee kanalen van %g MHz
+capture at least 3 MHz: DVB-S/S2 transponders are found in the spectrum	neem minstens 3 MHz op: DVB-S/S2-transponders worden in het spectrum gevonden
+Each receiver uses CPU. The default is 3 on a computer with 8 cores or more, 2 on a smaller one. The strongest signals are decoded first.	Elke ontvanger gebruikt CPU. De standaard is 3 op een computer met 8 kernen of meer, 2 op een kleinere. De sterkste signalen worden eerst gedecodeerd.
+Notch (follows the tuning). The spectrum shows the signal after the notch, so a carrier under it reads low here.	Notch (volgt de afstemming). Het spectrum toont het signaal na de notch, dus een drager eronder leest hier laag.
+Notch (stays at this RF frequency). The spectrum shows the signal after the notch, so a carrier under it reads low here.	Notch (blijft op deze RF-frequentie). Het spectrum toont het signaal na de notch, dus een drager eronder leest hier laag.
+Zoom	Zoom
+Frequency zoom (top = narrowest view, down to about 1 kHz)	Frequentiezoom (boven = smalste beeld, tot ongeveer 1 kHz)
+Max	Max
+Top of the dB range (higher = more vertical stretch)	Bovenkant van het dB-bereik (hoger = meer verticale rek)
+Min	Min
+Bottom of the dB range (raises or lowers the trace on screen)	Onderkant van het dB-bereik (verhoogt of verlaagt het spoor op het scherm)
+Keep the spectrum and waterfall ranges on the noise floor of the view (click again to stop following; moving Min or Max stops it too)	Houd de bereiken van spectrum en waterval op de ruisvloer van het beeld (klik opnieuw om te stoppen met volgen; Min of Max verplaatsen stopt het ook)
+The waterfall's colours. Navy heat (the default) and Blue green keep the noise floor dark with its texture; the auto range puts the floor where each palette reads best.	De kleuren van de waterval. Marineheet (de standaard) en Blauwgroen houden de ruisvloer donker met zijn textuur; het automatische bereik zet de vloer waar elk palet het best leest.
+Reads the same with the common colour blindnesses	Leest hetzelfde bij de gangbare kleurenblindheid
+Start from	Beginnen bij
+Add a stop	Een stop toevoegen
+Reset spectrum	Spectrum resetten
+Restore the default spectrum and waterfall levels and the usual half-and-half split (does not change panel layout)	Herstel de standaardniveaus van spectrum en waterval en de gebruikelijke gelijke verdeling (verandert de paneelindeling niet)
+Brightness	Helderheid
+Moves every level up or down the colour scale (double click: 0)	Verschuift elk niveau omhoog of omlaag op de kleurenschaal (dubbelklik: 0)
+Spreads the levels apart (above 1) or together (below 1) around the middle (double click: 1)	Spreidt de niveaus uit elkaar (boven 1) of brengt ze dichter bij elkaar (onder 1) rond het midden (dubbelklik: 1)
+Gamma	Gamma
+Colour intensity	Kleurintensiteit
