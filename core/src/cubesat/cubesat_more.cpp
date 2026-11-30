@@ -9,6 +9,7 @@
 #include <cstring>
 #include <deque>
 #include "dect2/common/diag.h"
+#include "dect2/mobitex/mobitex_fec.h"
 
 namespace dect2 {
 namespace cubesat {
@@ -69,27 +70,11 @@ std::vector<uint8_t> genPoly(int nroots) {
     return g;
 }
 
-// ---- CRC
-uint16_t crcRefl(const uint8_t* d, size_t n, uint16_t init) {
-    uint16_t c = init;
-    for (size_t i = 0; i < n; i++) {
-        c ^= d[i];
-        for (int k = 0; k < 8; k++) c = (c & 1) ? (uint16_t)((c >> 1) ^ 0x8408) : (uint16_t)(c >> 1);
-    }
-    return c;
-}
-
 } // namespace
 
-uint16_t crc16X25(const uint8_t* d, size_t n) { return (uint16_t)(crcRefl(d, n, 0xFFFF) ^ 0xFFFF); }
-uint16_t crc16Xmodem(const uint8_t* d, size_t n) {
-    uint16_t c = 0;
-    for (size_t i = 0; i < n; i++) {
-        c ^= (uint16_t)(d[i] << 8);
-        for (int k = 0; k < 8; k++) c = (c & 0x8000) ? (uint16_t)((c << 1) ^ 0x1021) : (uint16_t)(c << 1);
-    }
-    return c;
-}
+// the CRC-16 implementations live in dect2/mobitex/mobitex_fec.cpp
+uint16_t crc16X25(const uint8_t* d, size_t n) { return mobitex::crc16X25(d, n); }
+uint16_t crc16Xmodem(const uint8_t* d, size_t n) { return mobitex::crc16Xmodem(d, n); }
 
 // ================================================================ convolutional code
 std::vector<uint8_t> convEncode(const std::vector<uint8_t>& bits, int kind, uint32_t* state) {
@@ -466,28 +451,6 @@ bool nghamDecode(const uint8_t* a, size_t n, std::vector<uint8_t>& payload, int&
 
 // ================================================================ Mobitex
 namespace {
-const uint8_t kMobFec8[4] = {0xEC, 0xD3, 0xBA, 0x75};
-const uint16_t kMobFec12[4] = {0xEC8, 0xD34, 0xBA2, 0x751};
-
-int mobEncode12(uint8_t m) {
-    int fec = 0;
-    for (int i = 0; i < 4; i++) fec |= par(m & kMobFec8[i]) << (3 - i);
-    return (m << 4) | fec;
-}
-// 0 no error, 1 corrected, 2 uncorrectable
-int mobDecode12(int cw, uint8_t& m) {
-    int syn = 0;
-    for (int i = 0; i < 4; i++) syn |= par((uint32_t)(cw & kMobFec12[i])) << (3 - i);
-    if (syn == 0) { m = (uint8_t)(cw >> 4); return 0; }
-    for (int pos = 0; pos < 12; pos++) {
-        int s = 0;
-        for (int i = 0; i < 4; i++) s |= par((uint32_t)((1 << pos) & kMobFec12[i])) << (3 - i);
-        if (s == syn) { m = (uint8_t)((cw ^ (1 << pos)) >> 4); return 1; }
-    }
-    m = (uint8_t)(cw >> 4);
-    return 2;
-}
-
 // the additive scrambler (GNU Radio lfsr: mask 0x22, seed 0x1FF, length 9)
 struct MobLfsr {
     uint32_t sr = 0x1FF;
@@ -498,8 +461,6 @@ struct MobLfsr {
         return out;
     }
 };
-
-int mobIdx(int i) { return (i % 12) * 20 + i / 12; }   // np.arange(240).reshape(12, 20).T.ravel()
 
 constexpr size_t kMobBlock = 30;
 size_t mobHeader(int variant) { return variant == MobitexBeesat1 ? 3 : 11; }
@@ -514,7 +475,7 @@ std::vector<uint8_t> mobitexEncode(const MobitexFrame& f, bool nx, int variant) 
     v.push_back((uint8_t)(sync >> 8)); v.push_back((uint8_t)sync);
     const uint8_t c0 = (uint8_t)((f.control[0] & 0xE0) | ((nb - 1) & 0x1F)), c1 = f.control[1];
     v.push_back(c0); v.push_back(c1);
-    v.push_back((uint8_t)(((mobEncode12(c0) & 0xF) << 4) | (mobEncode12(c1) & 0xF)));
+    v.push_back((uint8_t)(((mobitex::encode12(c0) & 0xF) << 4) | (mobitex::encode12(c1) & 0xF)));
     if (variant != MobitexBeesat1) {
         std::string cs = f.callsign;
         cs.resize(6, ' ');
@@ -530,12 +491,12 @@ std::vector<uint8_t> mobitexEncode(const MobitexFrame& f, bool nx, int variant) 
         d.push_back((uint8_t)(crc >> 8)); d.push_back((uint8_t)crc);
         std::vector<uint8_t> coded;
         for (size_t i = 0; i < 20; i += 2) {
-            const int w0 = mobEncode12(d[i]), w1 = mobEncode12(d[i + 1]);
+            const int w0 = mobitex::encode12(d[i]), w1 = mobitex::encode12(d[i + 1]);
             coded.push_back((uint8_t)(w0 >> 4)); coded.push_back((uint8_t)(((w0 & 0xF) << 4) | (w1 >> 8))); coded.push_back((uint8_t)w1);
         }
         const std::vector<uint8_t> y = bitsOf(coded.data(), coded.size());     // the interleaver's output
         std::vector<uint8_t> x(240);
-        for (int i = 0; i < 240; i++) x[(size_t)mobIdx(i)] = y[(size_t)i];
+        for (int i = 0; i < 240; i++) x[(size_t)mobitex::interleaveIndex(i)] = y[(size_t)i];
         for (uint8_t& bit : x) bit = (uint8_t)(bit ^ lf.next());
         const std::vector<uint8_t> by = packBits(x, 240);
         v.insert(v.end(), by.begin(), by.end());
@@ -548,7 +509,7 @@ bool mobitexDecode(const uint8_t* a, size_t n, int variant, MobitexFrame& f, int
     if (n < hl + kMobBlock) return false;
     f = MobitexFrame();
     uint8_t c0, c1;
-    const int s0 = mobDecode12((a[0] << 4) | (a[2] >> 4), c0), s1 = mobDecode12((a[1] << 4) | (a[2] & 0xF), c1);
+    const int s0 = mobitex::decode12((a[0] << 4) | (a[2] >> 4), c0), s1 = mobitex::decode12((a[1] << 4) | (a[2] & 0xF), c1);
     if (s0 == 2 || s1 == 2) return false;
     f.bitErrors = (s0 == 1) + (s1 == 1);
     f.control[0] = c0; f.control[1] = c1;
@@ -585,13 +546,13 @@ bool mobitexDecode(const uint8_t* a, size_t n, int variant, MobitexFrame& f, int
         std::vector<uint8_t> x = bitsOf(a + hl + b * kMobBlock, kMobBlock);
         for (uint8_t& bit : x) bit = (uint8_t)(bit ^ lf.next());
         std::vector<uint8_t> y(240);
-        for (int i = 0; i < 240; i++) y[(size_t)i] = x[(size_t)mobIdx(i)];
+        for (int i = 0; i < 240; i++) y[(size_t)i] = x[(size_t)mobitex::interleaveIndex(i)];
         const std::vector<uint8_t> by = packBits(y, 240);
         std::vector<uint8_t> d;
         for (size_t i = 0; i < kMobBlock; i += 3) {
             const int w0 = (by[i] << 4) | (by[i + 1] >> 4), w1 = ((by[i + 1] & 0xF) << 8) | by[i + 2];
             uint8_t m0, m1;
-            const int e0 = mobDecode12(w0, m0), e1 = mobDecode12(w1, m1);
+            const int e0 = mobitex::decode12(w0, m0), e1 = mobitex::decode12(w1, m1);
             f.bitErrors += (e0 == 1) + (e1 == 1);
             d.push_back(m0); d.push_back(m1);
         }
@@ -787,7 +748,7 @@ void MoreHunter::configure(const MoreConfig& c) {
         return [variant, checkCall](const std::vector<float>& v) -> size_t {
             std::vector<uint8_t> b = hardBytes(v);
             uint8_t c0, c1;
-            if (mobDecode12((b[0] << 4) | (b[2] >> 4), c0) == 2 || mobDecode12((b[1] << 4) | (b[2] & 0xF), c1) == 2) return 0;
+            if (mobitex::decode12((b[0] << 4) | (b[2] >> 4), c0) == 2 || mobitex::decode12((b[1] << 4) | (b[2] & 0xF), c1) == 2) return 0;
             if (checkCall) {
                 const uint8_t* cs = b.data() + 3;
                 bool ok = false;

@@ -272,6 +272,7 @@ void Engine::configureReceiver(int a, double r) {
     case 431: case 432: case 433: case 434: case 435: case 436: case 437: case 438: case 439: case 440: rxHfu_[a - 431].configure(r); break;
     case kHfuHdrFamily + 1: case kHfuAle3gFamily + 1: case kHfuLink11Family + 1: case kHfu4481Family + 1: rxHfm_[a - kHfuExtraActiveFirst].configure(r); break;
     case 901: rxCats_.configure(r); break;
+    case 911: rxMobitex_.configure(r); break;
     case 906: rxSidewalk_.configure(r); break;
     case 910: rxP3i_.configure(r); break;
     case 905: rxDvbNip_.configure(r); break;
@@ -528,6 +529,7 @@ void Engine::placeReceiver(int a, double o, double centreHz, double dialHz, doub
     case 431: case 432: case 433: case 434: case 435: case 436: case 437: case 438: case 439: case 440: rxHfu_[a - 431].setSignalOffset(o); break;
     case kHfuHdrFamily + 1: case kHfuAle3gFamily + 1: case kHfuLink11Family + 1: case kHfu4481Family + 1: rxHfm_[a - kHfuExtraActiveFirst].setSignalOffset(o); break;
     case 901: rxCats_.setSignalOffset(o); break;
+    case 911: rxMobitex_.setSignalOffset(o); break;
     case 906: rxSidewalk_.setSignalOffset(o); rxSidewalk_.setCentreHz(centreHz); break;
     case 910: rxP3i_.setSignalOffset(o); break;
     case 904: rxLrfhss_.setSignalOffset(o); break;

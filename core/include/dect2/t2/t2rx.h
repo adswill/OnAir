@@ -118,6 +118,7 @@
 #include "dect2/dvbnip/dvbnip_tel.h"
 #include "dect2/rpr/rpr_tel.h"
 #include "dect2/cats/cats_tel.h"
+#include "dect2/mobitex/mobitex_tel.h"
 #include "dect2/sidewalk/sidewalk_tel.h"
 #include "dect2/p3i/p3i_tel.h"
 #include "dect2/lrfhss/lrfhss_tel.h"
@@ -293,7 +294,8 @@ struct RxTelemetry {
     XbTelemetry xband;        // valid when standard is 531 .. 550 (families 530 .. 549, xband_tel.h)
     Fy3Telemetry fy3a;        // valid when standard == 236 (FY-3 AHRPT, family 235, engine standard 237)
     Fy3Telemetry fy3m;        // valid when standard == 237 (FY-3 MPT, family 236, engine standard 238)
-    CatsTelemetry cats;   // valid when standard == 901 (CATS, family 900, engine standard 902)
+    CatsTelemetry cats;
+    MobitexTelemetry mobitexTel;   // valid when standard == 911 (MOBITEX, family 910, engine standard 912)   // valid when standard == 901 (CATS, family 900, engine standard 902)
     SidewalkTelemetry sidewalk;   // valid when standard == 906 (Amazon Sidewalk, family 905, engine standard 907)
     P3iTelemetry p3i;   // valid when standard == 910 (PilotAware P3i, family 909, engine standard 911)
     DvbNipTelemetry dvbnip;   // valid when standard == 905 (DVB-NIP, family 904, engine standard 906)

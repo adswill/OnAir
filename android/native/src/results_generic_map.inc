@@ -3164,3 +3164,13 @@ case 910: {
     { Table tb({"Id", "Ac Type Raw", "Lat", "Lon", "Alt M", "Speed Kt", "Track Deg", "Dist Km"}); int n = 0; for (auto it = t.aircraft.rbegin(); it != t.aircraft.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.id), cell(e.acTypeRaw), cell(e.lat), cell(e.lon), cell(e.altM), cell(e.speedKt), cell(e.trackDeg), cell(e.distKm)}); } if (n) addTable(o, "Aircraft", tb); }
     break;
 }
+case 911: {
+    const auto& t = rx.mobitexTel; (void)t;
+    cardIf(o, "Level Db", t.levelDb);
+    cardIf(o, "Blocks Ok", t.blocksOk);
+    cardIf(o, "Blocks Bad", t.blocksBad);
+    cardIf(o, "Time Sec", t.timeSec);
+    cardIf(o, "Input Rate", t.inputRate);
+    { Table tb({"Utc", "Time Sec", "Sync", "Base", "Blocks", "Crc Ok", "Hex", "Ascii"}); int n = 0; for (auto it = t.frames.rbegin(); it != t.frames.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.utc), cell(e.timeSec), cell(e.sync), cell(e.base), cell(e.blocks), cell(e.crcOk), cell(e.hex), cell(e.ascii)}); } if (n) addTable(o, "Frames", tb); }
+    break;
+}

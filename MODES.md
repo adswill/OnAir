@@ -2,7 +2,7 @@
 
 Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/mode_table.cpp` by `tools/gen_modes_list.py`; don't edit by hand. The quick gate fails when this file is out of date.
 
-**406 modes.**
+**407 modes.**
 
 ## TV (20)
 
@@ -278,9 +278,10 @@ Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/m
 - **TD-SCDMA cells** - TD-SCDMA: cells by SYNC-DL code and cell parameter
 - **EBICab / Eurobalise (needs a user test)** - Balise up-link: Eurobalise telegrams (SUBSET-036); EBICab bursts listed only (needs a user test)
 
-## Pagers (5)
+## Pagers (6)
 
 - **ERMES paging** - ERMES: European paging on 169 MHz
+- **MOBITEX** - MOBITEX: packet data frames from base stations (receive only)
 - **POCSAG** - POCSAG pager messages
 - **FLEX** - FLEX pager messages
 - **Golay paging (GSC)** - GSC pager messages
