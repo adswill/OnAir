@@ -5,18 +5,32 @@
 // and the signal level. The Crossfire radio protocol is not published, so no packet is decoded.
 #include "app.h"
 #include "i18n/i18n.h"
+#include "../rclink/rc_chart.h"
 #include "dect2/common/time_fmt.h"
 #include "dect2/rclink/rc_proto.h"
 #include "dect2/rclink/rc_rx.h"
 #include "dect2/rclink/rc_tel.h"
+#include "dect2/rclink/rc_trend.h"
+#include <cfloat>
 #include <cstdio>
 #include <string>
 
 namespace {
 
-struct State { int view = 0; } S;
+using rcui::chart;
+
+struct State {
+    int view = 0;
+    dect2::ReportTrend level;   // the Trends view: the signal level of each Crossfire report (sampled while the tab is open)
+} S;
 
 bool live(const App& a) { return a.rx.standard == 907; }   // the engine reports its standard code minus one (engine standard 908)
+
+// the newest Crossfire report is the first one in the frame list (newest first); each report is sampled once
+void sample(const App& a) {
+    if (!live(a)) return;
+    for (const auto& fr : a.rx.rclink.frames) if (fr.proto == dect2::rclink::Crossfire) { S.level.add(fr.timeSec, fr.snrDb); break; }
+}
 
 // the measured figures of a link, read back from the sentence the receiver writes ("TBS Crossfire, 150 Hz packet rate (FSK mode), hopping on 38 channels over 9.9 MHz, ...")
 struct Facts { double rateHz = 0, spanMhz = 0; int channels = 0; bool ok = false; };
@@ -83,12 +97,17 @@ void identificationsView(App& a) {
     ImGui::EndTable();
 }
 
+void trendsView() {
+    chart(tr("Signal level of the newest report (dB)"), S.level.values(), FLT_MAX, FLT_MAX);
+}
+
 void tab(App& a) {
+    sample(a);
     banner(a);
     ImGui::Spacing();
-    subNav("xfv", S.view, {"Links", "Measurements"});
+    subNav("xfv", S.view, {"Links", "Measurements", "Trends"});
     if (!live(a)) { ImGui::TextDisabled("%s", a.engine.running() ? tr("starting") : tr("stopped")); return; }
-    if (S.view == 0) linksView(a); else identificationsView(a);
+    if (S.view == 0) linksView(a); else if (S.view == 1) identificationsView(a); else trendsView();
 }
 
 void list(App& a) {
