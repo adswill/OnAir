@@ -162,6 +162,16 @@ struct Job { int hop = -1; std::vector<cf32> buf; double t = 0; };
 bool FastScanner::run(sweep::SweepSource& src, const std::atomic<bool>* cancel, RunHooks& hk, std::string& err) {
     if (plan_.hops.empty()) { err = "not configured"; return false; }
     if (std::fabs(src.sampleRate() - plan_.rateHz) > 1.0) { err = "the radio runs at a different sample rate than the plan"; return false; }
+    sweep::ScanHints hints;
+    hints.dwellSec = plan_.dwellSec;
+    hints.lowHz = hints.highHz = plan_.hops[0].centerHz;
+    for (const Hop& h : plan_.hops) { hints.lowHz = std::min(hints.lowHz, h.centerHz); hints.highHz = std::max(hints.highHz, h.centerHz); }
+    if (plan_.hops.size() > 1) hints.stepHz = std::fabs(plan_.hops[1].centerHz - plan_.hops[0].centerHz);
+    struct ScanSession {   // scanBegin once here; scanEnd on every way out of run()
+        sweep::SweepSource& s;
+        ScanSession(sweep::SweepSource& src, const sweep::ScanHints& h) : s(src) { s.scanBegin(h); }
+        ~ScanSession() { s.scanEnd(); }
+    } session(src, hints);
     const auto clock = hk.clock ? hk.clock : std::function<double()>(wall);
     constexpr int kBufs = 3;
     std::vector<Job> pool(kBufs);
@@ -259,7 +269,7 @@ bool FastScanner::run(sweep::SweepSource& src, const std::atomic<bool>* cancel, 
         const bool parked = pk >= 0;
         if (parked) hop = pk;
         if (hop != tuned) {
-            if (!src.retune(plan_.hops[hop].centerHz, err)) { ok = false; break; }
+            if (!src.retuneFast(plan_.hops[hop].centerHz, err)) { ok = false; break; }
             if (plan_.settleSec > 0) src.discard(plan_.settleSec);
             tuned = hop;
             parkedCenterHop = hop;
