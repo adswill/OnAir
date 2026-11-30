@@ -12,6 +12,7 @@
 #include "dect2/gnss/gnss_front.h"
 #include "dect2/gnss/gnss_glo.h"
 #include "dect2/gnss/gnss_msg.h"
+#include "dect2/sbas/sbas_msg.h"
 #include "dect2/gnss/gnss_nav.h"
 #include "dect2/gnss/gnss_velocity.h"
 #include "gnss_kalman.h"
@@ -117,6 +118,7 @@ struct GnssReceiver::Impl {
     std::function<void(const std::string&)> log;
     std::function<void(const std::vector<GnssMeasurement>&)> measCb;
     std::function<void(int, const uint8_t*, double)> sbasCb;     // SBAS messages with a good CRC (setSbasCallback)
+    sbas::Network sbasNet;                                       // their fast corrections, applied to the GPS pseudoranges in measure()
     uint64_t units = 0;
     double cpuFront = 0, cpuTrack = 0, cpuAcq = 0;
 
