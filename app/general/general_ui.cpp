@@ -1174,6 +1174,8 @@ void generalSetListenHz(App& a, double hz) { load(); setListen(a, hz, a.centreTu
 void generalRecallHz(App& a, double hz) { load(); S.chanOff = 0; a.freqMhz = hz / 1e6; S.lastDial = a.freqMhz; save(); }   // the channel back on the dial, the dial on hz
 // ---- the remote API (app/platform/remote_api_app.cpp): the demodulator and the squelch of the General receiver
 int generalApiDemod() { load(); return S.demod; }
+// the Scan bar (general_scan_ui.cpp): the squelch and the tuning step of the receiver on screen
+void generalScanInfo(const App& a, bool& sqOn, bool& squelchOpen, bool& isLive, double& stepHzOut) { load(); sqOn = S.sqOn; squelchOpen = T(a).squelchOpen; isLive = live(a); stepHzOut = stepHz(); }
 // Shortwave (app/shortwave): the General screen's pieces
 void generalControlsPanel(App& a) { controls(a); }
 void generalTick(App& a) { tick(a); }
