@@ -74,6 +74,7 @@
 #include "dect2/ndb/ndb_rx.h"
 #include "dect2/nfc/nfc_engine.h"
 #include "dect2/orbcomm/orbcomm_rx.h"
+#include "dect2/p25/p25_rx.h"
 #include "dect2/p25p2/p25p2_rx.h"
 #include "dect2/p3i/p3i_rx.h"
 #include "dect2/packet/packet_rx.h"
@@ -432,6 +433,12 @@ static bool set_50(Engine& e, const std::string& n, double v) {
     auto& r = e.ale();
     if (n == "setDialHz") { call(r, &Rx<decltype(r)>::setDialHz, v); return true; }
     if (n == "setDemod") { call(r, &Rx<decltype(r)>::setDemod, v); return true; }
+    return false;
+}
+static const char kOpt_51[] = R"JSON([{"n":"setAdaptiveChannel","k":"bool","l":"Adaptive Channel","h":"on (default): once a frame decodes, the measured carrier error is moved into the oscillator; off = AFC only","t":"s"}])JSON";
+static bool set_51(Engine& e, const std::string& n, double v) {
+    auto& r = e.p25();
+    if (n == "setAdaptiveChannel") { call(r, &Rx<decltype(r)>::setAdaptiveChannel, v); return true; }
     return false;
 }
 static const char kOpt_53[] = R"JSON([{"n":"setTimeOrigin","k":"num","l":"Time Origin","h":"the time of the first sample: UTC seconds for a radio, 0 for a file or the test signal","t":"s"},{"n":"setLocked","k":"bool","l":"Locked","h":"sweeps start on whole seconds (GPS-timed sounders); off: delays relative to the first echo","t":"s"},{"n":"setSelected","k":"int","l":"Selected","h":"the sounder whose ionogram the telemetry carries (-1: the latest heard)","t":"s"}])JSON";
@@ -1480,6 +1487,7 @@ const OptEntry kOpt[] = {
     {47, kOpt_47, set_47},
     {49, kOpt_49, set_49},
     {50, kOpt_50, set_50},
+    {51, kOpt_51, set_51},
     {53, kOpt_53, set_53},
     {54, kOpt_54, set_54},
     {55, kOpt_55, set_55},

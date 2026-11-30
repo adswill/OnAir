@@ -148,6 +148,7 @@
 #include "dect2/meteor/meteor_tel.h"
 #include "dect2/milhf/milhf_engine.h"
 #include "dect2/milhf/milhf_rx.h"
+#include "dect2/mobitex/mobitex_tel.h"
 #include "dect2/modeac/modeac_tel.h"
 #include "dect2/mpt1327/mpt1327_engine.h"
 #include "dect2/mscatter/mscatter_tel.h"
@@ -962,6 +963,8 @@ static void ev_dect2__MuseTelemetry(std::string& s, const dect2::MuseTelemetry& 
 static void ev_dect2__P3iTrackPoint(std::string& s, const dect2::P3iTrackPoint& v);
 static void ev_dect2__P3iAircraft(std::string& s, const dect2::P3iAircraft& v);
 static void ev_dect2__P3iTelemetry(std::string& s, const dect2::P3iTelemetry& v);
+static void ev_dect2__MobitexFrameRow(std::string& s, const dect2::MobitexFrameRow& v);
+static void ev_dect2__MobitexTelemetry(std::string& s, const dect2::MobitexTelemetry& v);
 static void ev_dect2__DvbsIpFlow(std::string& s, const dect2::DvbsIpFlow& v) {
     detail::J o(s);
     o.key("src"); detail::vstr(s, v.src, 4096);
@@ -15665,6 +15668,35 @@ static void ev_dect2__P3iTelemetry(std::string& s, const dect2::P3iTelemetry& v)
     o.end();
 }
 
+static void ev_dect2__MobitexFrameRow(std::string& s, const dect2::MobitexFrameRow& v) {
+    detail::J o(s);
+    o.key("utc"); detail::vi64(s, (long long)(v.utc));
+    o.key("timeSec"); detail::vnum(s, (double)(v.timeSec));
+    o.key("sync"); detail::vnum(s, (double)(v.sync));
+    o.key("base"); detail::vnum(s, (double)(v.base));
+    o.key("blocks"); detail::vnum(s, (double)(v.blocks));
+    o.key("crcOk"); detail::vnum(s, (double)(v.crcOk));
+    o.key("hex"); detail::vstr(s, v.hex, 4096);
+    o.key("ascii"); detail::vstr(s, v.ascii, 4096);
+    o.end();
+}
+
+static void ev_dect2__MobitexTelemetry(std::string& s, const dect2::MobitexTelemetry& v) {
+    detail::J o(s);
+    o.key("seq"); detail::vu64(s, (unsigned long long)(v.seq));
+    o.key("state"); detail::vnum(s, (double)(v.state));
+    o.key("levelDb"); detail::vnum(s, (double)(v.levelDb));
+    o.key("dataValid"); detail::vbool(s, v.dataValid);
+    o.key("blocksOk"); detail::vu64(s, (unsigned long long)(v.blocksOk));
+    o.key("blocksBad"); detail::vu64(s, (unsigned long long)(v.blocksBad));
+    o.key("timeSec"); detail::vnum(s, (double)(v.timeSec));
+    o.key("inputRate"); detail::vnum(s, (double)(v.inputRate));
+    o.key("frames"); { detail::Arr a(s); const size_t n = (v.frames).size(); for (size_t i = 0; i < n && i < 200; i++) { a.next(); ev_dect2__MobitexFrameRow(s, (v.frames)[i]); } a.end(); }
+    o.key("learned"); { detail::Arr a(s); const size_t n = (v.learned).size(); for (size_t i = 0; i < n && i < 2048; i++) { a.next(); detail::vnum(s, (double)((v.learned)[i])); } a.end(); }
+    o.key("levelHist"); { detail::Arr a(s); const size_t n = (v.levelHist).size(); for (size_t i = 0; i < n && i < 2048; i++) { a.next(); detail::vnum(s, (double)((v.levelHist)[i])); } a.end(); }
+    o.end();
+}
+
 static const char kSchema_dect2__DvbsIpFlow[] = R"JSON([{"n":"src","l":"Src","k":"text"},{"n":"dst","l":"Dst","k":"text"},{"n":"protocol","l":"Protocol","k":"text"},{"n":"sport","l":"Sport","k":"num"},{"n":"dport","l":"Dport","k":"num"},{"n":"packets","l":"Packets","k":"num"},{"n":"bytes","l":"Bytes","k":"num"},{"n":"encrypted","l":"The headers are good but the UDP checksums fail: the payload was changed in transit","k":"bool"}])JSON";
 static const char kSchema_dect2__DvbsIpLabel[] = R"JSON([{"n":"label","l":"Label","k":"text"},{"n":"pdus","l":"Pdus","k":"num"},{"n":"bytes","l":"Bytes","k":"num"},{"n":"ip","l":"Ip","k":"num"},{"n":"addrs","l":"Addrs","k":"lines"},{"n":"modcods","l":"\"QPSK 5/6 41 %, 16APSK 3/4 59 %\": where the bytes went","k":"text"}])JSON";
 static const char kSchema_dect2__DvbsMediaFlow[] = R"JSON([{"n":"dst","l":"Dst","k":"text"},{"n":"src","l":"Src","k":"text"},{"n":"kind","l":"Kind","k":"text"},{"n":"codec","l":"Codec","k":"text"},{"n":"port","l":"Port","k":"num"},{"n":"packets","l":"Packets","k":"num"},{"n":"bytes","l":"Bytes","k":"num"},{"n":"lost","l":"Lost","k":"num"},{"n":"kbps","l":"Kbps","k":"num"},{"n":"services","l":"MPEG-TS flows: the programmes found in them","k":"lines"},{"n":"scrambled","l":"Transport packets of the flow are scrambled: only labelled","k":"bool"}])JSON";
@@ -16388,6 +16420,8 @@ static const char kSchema_dect2__MuseTelemetry[] = R"JSON([{"n":"seq","l":"Seq",
 static const char kSchema_dect2__P3iTrackPoint[] = R"JSON([{"n":"lat","l":"Lat","k":"num"},{"n":"lon","l":"Lon","k":"num"}])JSON";
 static const char kSchema_dect2__P3iAircraft[] = R"JSON([{"n":"id","l":"24 bit ICAO address","k":"num"},{"n":"acTypeRaw","l":"The type byte as sent","k":"num"},{"n":"lat","l":"Lat","k":"num"},{"n":"lon","l":"Lon","k":"num"},{"n":"altM","l":"GNSS altitude, metres","k":"num"},{"n":"speedKt","l":"Speed Kt","k":"num"},{"n":"trackDeg","l":"Track Deg","u":"deg","k":"num"},{"n":"hasRange","l":"From the receiver position","k":"bool"},{"n":"distKm","l":"From the receiver position","u":"km","k":"num"},{"n":"bearingDeg","l":"From the receiver position","u":"deg","k":"num"},{"n":"levelDb","l":"Level over the noise floor of the last packet","u":"dB","k":"num"},{"n":"packets","l":"Packets","k":"num"},{"n":"ageSec","l":"Age Sec","u":"s","k":"num"},{"n":"track","l":"Track","k":"table","s":"dect2::P3iTrackPoint","f":[{"n":"lat","l":"Lat","k":"num"},{"n":"lon","l":"Lon","k":"num"}],"map":{"lat":"lat","lon":"lon","label":"lat"}}])JSON";
 static const char kSchema_dect2__P3iTelemetry[] = R"JSON([{"n":"seq","l":"Seq","k":"num"},{"n":"state","l":"0 no signal, 1 syncs but no good packet lately, 2 receiving packets","k":"num"},{"n":"cfoHz","l":"CFO Hz","u":"Hz","k":"num"},{"n":"snrDb","l":"SNR dB","u":"dB","k":"num"},{"n":"dataValid","l":"Data Valid","k":"bool"},{"n":"blocksOk","l":"Good packets / syncs that failed the checks","k":"num"},{"n":"blocksBad","l":"Good packets / syncs that failed the checks","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"inputRate","l":"Input Rate","k":"num"},{"n":"noiseDb","l":"Noise dB","u":"dB","k":"num"},{"n":"levelDb","l":"Level dB","u":"dB","k":"num"},{"n":"syncs","l":"Syncs","k":"num"},{"n":"refValid","l":"Ref Valid","k":"bool"},{"n":"refLat","l":"Ref Lat","k":"num"},{"n":"refLon","l":"Ref Lon","k":"num"},{"n":"maxRangeKm","l":"Max Range Km","u":"km","k":"num"},{"n":"aircraftCount","l":"Aircraft Count","k":"num"},{"n":"aircraft","l":"Most recently heard first","k":"table","s":"dect2::P3iAircraft","f":[{"n":"id","l":"24 bit ICAO address","k":"num"},{"n":"acTypeRaw","l":"The type byte as sent","k":"num"},{"n":"lat","l":"Lat","k":"num"},{"n":"lon","l":"Lon","k":"num"},{"n":"altM","l":"GNSS altitude, metres","k":"num"},{"n":"speedKt","l":"Speed Kt","k":"num"},{"n":"trackDeg","l":"Track Deg","u":"deg","k":"num"},{"n":"hasRange","l":"From the receiver position","k":"bool"},{"n":"distKm","l":"From the receiver position","u":"km","k":"num"},{"n":"bearingDeg","l":"From the receiver position","u":"deg","k":"num"},{"n":"levelDb","l":"Level over the noise floor of the last packet","u":"dB","k":"num"},{"n":"packets","l":"Packets","k":"num"},{"n":"ageSec","l":"Age Sec","u":"s","k":"num"},{"n":"track","l":"Track","k":"table","s":"dect2::P3iTrackPoint","f":[{"n":"lat","l":"Lat","k":"num"},{"n":"lon","l":"Lon","k":"num"}],"map":{"lat":"lat","lon":"lon","label":"lat"}}],"map":{"lat":"lat","lon":"lon","label":"id"}}])JSON";
+static const char kSchema_dect2__MobitexFrameRow[] = R"JSON([{"n":"utc","l":"When it was received","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"sync","l":"The sync word the frame came with","k":"num"},{"n":"base","l":"Base","k":"num"},{"n":"blocks","l":"Blocks","k":"num"},{"n":"crcOk","l":"CRC OK","k":"num"},{"n":"hex","l":"The data of all blocks as decoded","k":"text"},{"n":"ascii","l":"The data of all blocks as decoded","k":"text"}])JSON";
+static const char kSchema_dect2__MobitexTelemetry[] = R"JSON([{"n":"seq","l":"Seq","k":"num"},{"n":"state","l":"0 nothing heard, 1 blocks decoded","k":"num"},{"n":"levelDb","l":"Level dB","u":"dB","k":"num"},{"n":"dataValid","l":"Data Valid","k":"bool"},{"n":"blocksOk","l":"Blocks whose CRC-16 checked out","k":"num"},{"n":"blocksBad","l":"Blocks Bad","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"inputRate","l":"Input Rate","k":"num"},{"n":"frames","l":"Newest first","k":"table","s":"dect2::MobitexFrameRow","f":[{"n":"utc","l":"When it was received","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"sync","l":"The sync word the frame came with","k":"num"},{"n":"base","l":"Base","k":"num"},{"n":"blocks","l":"Blocks","k":"num"},{"n":"crcOk","l":"CRC OK","k":"num"},{"n":"hex","l":"The data of all blocks as decoded","k":"text"},{"n":"ascii","l":"The data of all blocks as decoded","k":"text"}]},{"n":"learned","l":"Sync words seen in good frames","k":"list"},{"n":"levelHist","l":"Level Hist","k":"list"}])JSON";
 struct StdEntry { int standard; const char* member; const char* structName; const char* schema; bool (*put)(const RxTelemetry&, std::string&); };
 static bool put_7(const RxTelemetry& rx, std::string& s) { ev_dect2__DvbsTelemetry(s, rx.dvbs); return true; }
 static bool put_8(const RxTelemetry& rx, std::string& s) { ev_dect2__DtmbTelemetry(s, rx.dtmb); return true; }
@@ -16743,6 +16777,7 @@ static bool put_907(const RxTelemetry& rx, std::string& s) { ev_dect2__RcTelemet
 static bool put_908(const RxTelemetry& rx, std::string& s) { ev_dect2__WhartTelemetry(s, rx.whart); return true; }
 static bool put_909(const RxTelemetry& rx, std::string& s) { ev_dect2__MuseTelemetry(s, rx.muse); return true; }
 static bool put_910(const RxTelemetry& rx, std::string& s) { ev_dect2__P3iTelemetry(s, rx.p3i); return true; }
+static bool put_911(const RxTelemetry& rx, std::string& s) { ev_dect2__MobitexTelemetry(s, rx.mobitexTel); return true; }
 static const StdEntry kStd[] = {
     {7, "dvbs", "dect2::DvbsTelemetry", kSchema_dect2__DvbsTelemetry, put_7},
     {8, "dtmb", "dect2::DtmbTelemetry", kSchema_dect2__DtmbTelemetry, put_8},
@@ -17098,6 +17133,7 @@ static const StdEntry kStd[] = {
     {908, "whart", "dect2::WhartTelemetry", kSchema_dect2__WhartTelemetry, put_908},
     {909, "muse", "dect2::MuseTelemetry", kSchema_dect2__MuseTelemetry, put_909},
     {910, "p3i", "dect2::P3iTelemetry", kSchema_dect2__P3iTelemetry, put_910},
+    {911, "mobitexTel", "dect2::MobitexTelemetry", kSchema_dect2__MobitexTelemetry, put_911},
 };
 static const char* const kGroups[] = {"TV", "BROADCAST RADIO", "AIRCRAFT DATALINKS", "NAVAIDS & RADAR", "RADAR", "DRONES & LIGHT AVIATION", "MARITIME", "NAVIGATION", "MOBILE & DATA SATELLITES", "CUBESATS & SMALL SATS", "RESCUE & TRACKING", "WEATHER SATS - LOW RATE", "WEATHER SATS - HIGH RATE", "WEATHER & SONDES", "SCIENCE & SENSING", "TWO-WAY RADIO", "CELLULAR & RAIL", "PAGERS", "SMART DEVICES & RFID", "MESH & LORA", "RADIO CONTROL & DRONES", "WIRELESS NETWORKS", "VEHICLES & ROADS", "AMATEUR - WEAK SIGNAL", "AMATEUR - TEXT MODES", "AMATEUR - IMAGES & DATA", "AMATEUR - VOICE & PACKET", "HF DATA", "HF TELEGRAPH & FSK", "HF MONITORING", "RECEIVERS & ANALYSERS", "METERS", "INTERFERENCE HUNTING", "PLUGINS", "Kris custom modes", "CUSTOM MODES"};
 static const WebModeRow kRows[] = {
@@ -17287,6 +17323,7 @@ static const WebModeRow kRows[] = {
     {300, "ADS-L", 2, "ADS-L: light aircraft conspicuity on 868 and 869.5 MHz", "", 302, 301, "adsl"},
     {66, "FLARM", 5, "FLARM aircraft: gliders and light aircraft on 868 MHz", "", 68, 67, "flarm"},
     {909, "PilotAware P3i", 5, "PilotAware P3i aircraft on 869.525 MHz", "", 911, 910, "p3i"},
+    {910, "MOBITEX", 17, "MOBITEX: packet data frames from base stations (receive only)", "", 912, 911, "mobitexTel"},
     {68, "DJI drones", 5, "DJI drones: OcuSync / Lightbridge-like signals by shape, and DroneID packets decoded", "", 70, 69, "dji"},
     {61, "CubeSat telemetry", 9, "CubeSat telemetry: frames from amateur satellites, named and dumped", "", 63, 62, "cube"},
     {840, "AX100 Mode 5", 9, "AX100 Mode 5 (ASM + Golay): GOMspace satellite frames, CSP packets", "", 842, 841, "cube"},

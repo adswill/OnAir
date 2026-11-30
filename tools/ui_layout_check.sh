@@ -130,6 +130,7 @@ ebicab	--mode ebicab	Overview|Balise|Receiver|History
 cmmb	--mode cmmb	Overview|CMMB
 rpr	--mode rpr	Overview|Robust Packet|Receiver|History
 cats	--mode cats	Overview|CATS|Receiver|History
+mobitex	--mode mobitex	Overview|MOBITEX|Receiver|History
 sidewalk	--mode sidewalk	Overview|Sidewalk|Receiver|History
 dvbnip	--mode dvbnip	Overview|DVB-NIP|Receiver|History
 auracast	--mode auracast	Overview|Auracast|Receiver|History

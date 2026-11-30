@@ -1170,7 +1170,7 @@ private:
     cmmb::CmmbReceiver rxCmmb_;   // CMMB (family 901)
     RprReceiver rxRpr_;   // Robust Packet (family 899)
     CatsReceiver rxCats_;
-    MobitexReceiver rxMobitex_;   // MOBITEX (family 910)   // CATS (family 900)
+    MobitexReceiver rxMobitex_;   // MOBITEX (family 910)
     SidewalkReceiver rxSidewalk_;   // Amazon Sidewalk (family 905)
     P3iReceiver rxP3i_;   // PilotAware P3i (family 909)
     DvbNipReceiver rxDvbNip_;   // DVB-NIP (family 904)
