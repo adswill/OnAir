@@ -129,6 +129,13 @@ void cellTable(App& a) {
     ImGui::EndTable();
 }
 
+// the 23 octets of a frame as hex, 8 per group: for the system information whose contents are not decoded
+std::string frameHex(const dect2::gsmr::Frame23& f) {
+    std::string s; char b[4];
+    for (size_t i = 0; i < f.size(); i++) { snprintf(b, sizeof b, i ? " %02X" : "%02X", f[i]); s += b; if (i == 7 || i == 15) s += " "; }
+    return s;
+}
+
 void detail(App& a) {
     ImGui::PushTextWrapPos(0);
     struct Pop { ~Pop() { ImGui::PopTextWrapPos(); } } pop_;
@@ -143,6 +150,11 @@ void detail(App& a) {
                     c.cellId, c.attach ? "allowed" : "not allowed", c.ccchConf, c.agBlks, c.pagMfrms, c.t3212 * 6);
         ImGui::Text("radio link timeout %d SACCH blocks, DTX %d, reselect hysteresis %d dB, access level min %d dBm, max TX power level %d%s%s",
                     (c.rlTimeout + 1) * 4, c.dtx, c.reselHystDb, c.rxLevAccessMin - 110, c.msTxPwrMax, c.cellBar ? ", cell barred" : "", c.acBarred ? ", some access classes barred" : "");
+    }
+    if (c.hasLai) ImGui::Text(tr("Access flags: ACS %s, NECI %s"), c.acs ? tr("set") : tr("not set"), c.neci ? tr("set") : tr("not set"));
+    for (const auto& r : c.rawSi) {
+        ImGui::TextDisabled("%s, %s", dect2::gsmr::siName(r.type), tr("contents not decoded, raw octets:"));
+        ImGui::TextUnformatted(frameHex(r.frame).c_str());
     }
     std::string ty; for (int v : c.typesSeen) { ty += dect2::gsmr::siName(v); ty += " "; }
     ImGui::Text("messages read: %s", ty.empty() ? "-" : ty.c_str());

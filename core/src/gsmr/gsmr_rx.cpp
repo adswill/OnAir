@@ -371,6 +371,10 @@ struct GsmrReceiver::Impl {
             tel.blocksOk++;
             t->siMsgs++;
             if (std::find(t->typesSeen.begin(), t->typesSeen.end(), m.type) == t->typesSeen.end()) { t->typesSeen.push_back(m.type); std::sort(t->typesSeen.begin(), t->typesSeen.end()); }
+            if (m.type == gsmr::kSi13 || m.type == gsmr::kSi2ter || m.type == gsmr::kSi2quater) {
+                auto it = std::find_if(t->rawSi.begin(), t->rawSi.end(), [&](const GsmrCell::RawSi& r) { return r.type == m.type; });
+                if (it == t->rawSi.end()) t->rawSi.push_back(GsmrCell::RawSi{m.type, m.raw}); else it->frame = m.raw;
+            }
             if (m.hasLai) {
                 const bool first = !t->hasLai || t->lac != m.si3.lai.lac || t->mnc != m.si3.lai.mnc;
                 t->hasLai = true;

@@ -244,6 +244,7 @@ bool parseBcch(const uint8_t* m, Bcch& o) {
     o = Bcch();
     if ((m[0] & 3) != 1 || m[1] != 0x06) return false;
     o.type = m[2];
+    std::copy(m, m + 23, o.raw.begin());
     auto list = [&](int at) {
         o.hasList = true;
         if (!decodeFreqList(m + at, o.arfcns)) o.listUnparsed = true;
