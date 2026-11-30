@@ -1159,8 +1159,6 @@ Tuning step	Pas d'accord
 Stop the receiver to change the mode.	Arrêtez le récepteur pour changer de mode.
 Menu	Menu
 Desktop interface	Interface bureau
-Receive view	Vue réception
-Transmit view	Vue émission
 Volume	Volume
 More	Plus
 Status	État

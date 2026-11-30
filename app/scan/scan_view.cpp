@@ -1,0 +1,30 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
+
+#include "scan_view.h"
+#include "../app.h"
+#include <cstdlib>
+
+bool& scanViewFlag() {
+    static bool v = getenv("DECT2_SCANVIEW") != nullptr;
+    return v;
+}
+
+namespace {
+void tabHunt(App&) {}
+void tabChannels(App&) {}
+void tabRadios(App&) {}
+void tabLists(App&) {}
+void tabLog(App&) {}
+void tabLearn(App&) {}
+}  // namespace
+
+void scanPanel(App& a) {
+    if (!ImGui::BeginTabBar("##scantabs")) return;
+    struct Tab { const char* name; void (*fn)(App&); };
+    const Tab tabs[] = {{tr("Hunt"), tabHunt}, {tr("Channels"), tabChannels}, {tr("Radios"), tabRadios},
+                        {tr("Lists"), tabLists}, {tr("Log"), tabLog}, {tr("Learn"), tabLearn}};
+    for (const Tab& t : tabs)
+        if (ImGui::BeginTabItem(t.name)) { t.fn(a); ImGui::EndTabItem(); }
+    ImGui::EndTabBar();
+}

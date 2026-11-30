@@ -1142,8 +1142,6 @@ Tuning step	Passo de sintonia
 Stop the receiver to change the mode.	Pare o recetor para mudar de modo.
 Menu	Menu
 Desktop interface	Interface de secretária
-Receive view	Vista de receção
-Transmit view	Vista de transmissão
 Volume	Volume
 More	Mais
 Status	Estado

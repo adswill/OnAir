@@ -1134,8 +1134,6 @@ Tuning step	调谐步进
 Stop the receiver to change the mode.	请先停止接收机再切换模式。
 Menu	菜单
 Desktop interface	桌面界面
-Receive view	接收视图
-Transmit view	发射视图
 Volume	音量
 More	更多
 Status	状态
@@ -6557,7 +6555,6 @@ Ham	业余
 Ham contacts: use 6-character locators (about 5 x 2.5 km)	业余联络：使用 6 字符网格定位器（约 5 x 2.5 公里）
 Ham radio	业余无线电
 Ham radio, 2 m (SSB and FM, 144.200 MHz)	业余无线电，2 米（SSB 和 FM，144.200 MHz）
-Ham view	业余视图
 Ham voice	业余语音
 Hamlib (CAT, RTS or DTR)	Hamlib（CAT、RTS 或 DTR）
 Hamlib + audio	Hamlib + 音频
@@ -8176,7 +8173,6 @@ Rebuild index	重建索引
 Rec	录制
 Rec on	录制开
 Recalibrate	重新校准
-Receive (RX), transmit (TX) or Ham (amateur operation with a rig: FT8 / FT4 / FT2 contacts, log). The transmitter has its own radio, so a receiver can keep receiving while you transmit.	接收（RX）、发射（TX）或 Ham（用电台的业余操作：FT8 / FT4 / FT2 通联、日志）。发射机有自己的电台，因此发射时接收机可以继续接收。
 Receive a TV multiplex: off-air services, fault split and interferers are checked by themselves.	接收电视复用：停播业务、故障分离和干扰会自动检查。
 Receive audio before the AGC. Keep it out of the red: about -30 to -10 dBFS is good.	AGC 前的接收音频。别进入红色区：约 -30 至 -10 dBFS 为宜。
 Receive level. Right click to calibrate it to S units (enter what a known signal reads in dBm).	接收电平。右键校准到 S 单位（输入已知信号的 dBm 读数）。

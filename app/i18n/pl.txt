@@ -1159,8 +1159,6 @@ Tuning step	Krok strojenia
 Stop the receiver to change the mode.	Zatrzymaj odbiornik, aby zmienić tryb.
 Menu	Menu
 Desktop interface	Interfejs pulpitu
-Receive view	Widok odbioru
-Transmit view	Widok nadawania
 Volume	Głośność
 More	Więcej
 Status	Stan

@@ -1159,8 +1159,6 @@ Tuning step	Paso de sintonía
 Stop the receiver to change the mode.	Detén el receptor para cambiar de modo.
 Menu	Menú
 Desktop interface	Interfaz de escritorio
-Receive view	Vista de recepción
-Transmit view	Vista de transmisión
 Volume	Volumen
 More	Más
 Status	Estado

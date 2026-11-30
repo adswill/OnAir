@@ -1159,8 +1159,6 @@ Tuning step	Abstimmschritt
 Stop the receiver to change the mode.	Stoppe den Empfänger, um den Modus zu wechseln.
 Menu	Menü
 Desktop interface	Desktop-Oberfläche
-Receive view	Empfangsansicht
-Transmit view	Sendeansicht
 Volume	Lautstärke
 More	Mehr
 Status	Status

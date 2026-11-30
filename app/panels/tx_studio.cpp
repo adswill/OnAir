@@ -6,6 +6,7 @@
 // an optional noise / offset / fading impairment, and save it as an IQ file with a metadata file (or sweep a parameter into many files).
 // The signal comes from the same generators and output stage as the Transmit panel (makeTxGenerator), but nothing here opens a radio or transmits,
 // and none of the Arm / licence / band-plan code is touched. The engine is core/src/tx/tx_studio.cpp, the measurements core/src/tx/tx_measure.cpp.
+#include "../ui/view_switch.h"
 #include "tx_state.h"
 #include "../ui/typography.h"
 #include "../ui/icons.h"
@@ -652,7 +653,7 @@ void txStudioWindow(App& a) {
 
     ImGui::TextWrapped("%s", tr("A bench for signals: nothing here is transmitted and no radio is used. To send a signal on air, use the Transmit panel (it stays behind Arm, your licence and the band plan)."));
     ImGui::SameLine();
-    if (ImGui::SmallButton(tr("Open the Transmit panel"))) txViewFlag() = true;
+    if (ImGui::SmallButton(tr("Open the Transmit panel"))) setView(View::Tx);
 
     // what changed since the signal was made
     if (s.mode) {

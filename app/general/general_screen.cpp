@@ -144,7 +144,7 @@ void drawerTabs(App& a) {
 }  // namespace
 
 bool generalScreenActive(const App& a) {
-    return a.family == 55 && a.newUi && !a.touchUi && !txViewFlag() && !hamViewFlag() && !dockActive(a) && (a.uiVariant == 0 || a.uiVariant == 1) &&
+    return a.family == 55 && a.newUi && !a.touchUi && !txViewFlag() && !hamViewFlag() && !scanViewFlag() && !dockActive(a) && (a.uiVariant == 0 || a.uiVariant == 1) &&
            plat::prefs().getB("gen40Screen", true);
 }
 

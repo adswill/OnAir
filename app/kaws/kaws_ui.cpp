@@ -5,6 +5,7 @@
 // continues in the TX view, the beacon list) and the transmit options (callsign, grid, recipient, message, kind, profile, passes, slot timing) that the TX
 // panel draws for the KAWS signal. English texts only. KAWS is simulation-only: it has never been on the air.
 #include "app.h"
+#include "ui/view_switch.h"
 #include "dect2/common/diag.h"
 #include "ui/kit/mode_export_ui.h"
 #include "dect2/export/mode_exports.h"
@@ -173,7 +174,7 @@ void tab(App& a) {
         s.kawsKind = 0;
         s.kawsLoaded = true;
         txSelectMode(a, 133, nullptr);
-        txViewFlag() = true;
+        setView(View::Tx);
     }
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", "Opens the TX view with KAWS chat and this text. Nothing is sent until you start the transmission there, with a radio you choose or an IQ file.");
 

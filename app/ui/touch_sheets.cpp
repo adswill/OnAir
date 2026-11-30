@@ -5,6 +5,7 @@
 // (a grid of big tiles in the mode list's group colours, searchable) and the menu sheet that replaces the menu bar.
 #include "touch.h"
 #include "../app.h"
+#include "view_switch_ui.h"
 #include "ui2_internal.h"
 #include "../platform/platform.h"
 #include "theme.h"
@@ -223,9 +224,7 @@ void menuSheet(App& a, ImVec2 disp) {
     }
     ui2::themeChoice(a, false);
     const float hw = (w - sp) / 2;
-    if (bigButton(txViewFlag() ? tr("Receive view") : tr("Transmit view"), ImVec2(hw, 0))) { hamViewFlag() = false; txViewFlag() = !txViewFlag(); closeSheet(); }
-    if (bigButton(hamViewFlag() ? tr("Receive view") : tr("Ham view"), ImVec2(w, 0))) { txViewFlag() = false; hamViewFlag() = !hamViewFlag(); closeSheet(); }
-    ImGui::SameLine();
+    drawViewSwitch(false, w);
     if (bigButton(tr("Tour"), ImVec2(hw, 0))) { tourStart(a); closeSheet(); }
     if (bigButton(tr("Lessons"), ImVec2(hw, 0))) { a.lessonsOpen = true; closeSheet(); }
     languageButton(a);

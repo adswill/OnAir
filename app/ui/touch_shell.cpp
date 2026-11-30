@@ -201,6 +201,7 @@ void shell(App& a, ImVec2 disp) {
     ImGui::BeginChild("##tbody", ImVec2(0, bodyH), 0);
     const ImVec2 bodyMin = ImGui::GetWindowPos(), bodyMax = ImVec2(bodyMin.x + ImGui::GetWindowSize().x, bodyMin.y + ImGui::GetWindowSize().y);
     if (hamViewFlag()) hamPanel(a);
+    else if (scanViewFlag()) scanPanel(a);
     else if (txViewFlag()) txPanel(a);
     else {
         if (gL.statusOnTop && (!gL.statusFolded || plat::prefs().getB("touchStatusLine", false))) { statusBar(a); ImGui::Separator(); }   // portrait: the mode's status line on top; landscape keeps the height for the picture (More > Status)
