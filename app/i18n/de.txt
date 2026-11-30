@@ -4607,3 +4607,576 @@ Spectrum detail: fine	Spektrumdetail: fein
 Spectrum detail: finest	Spektrumdetail: feinst
 How finely the narrowband spectrum and waterfall are resolved: fine has half the bin width of normal, finest a quarter, so CW and digital carriers stand out and close stations separate. Costs a little more CPU, and the lock restarts when you change it.	Wie fein das Schmalband-Spektrum und der Wasserfall aufgelöst werden: fein hat die halbe Binbreite von normal, feinst ein Viertel, sodass CW- und Digitalträger deutlicher hervortreten und dicht beieinander liegende Stationen getrennt werden. Kostet etwas mehr CPU; beim Ändern startet die Verriegelung neu.
 Put back	Zurück andocken
+bw	BB
+Fix	Fix
+Cyan	Cyan
+Look	Suchen
+Oman	Oman
+Peru	Peru
+Seam	Naht
+down	runter
+east	Ost
+edit	Bearbeiten
+load	Laden
+pace	Tempo
+role	Rolle
+west	West
+Chile	Chile
+Clean	Sauber
+Dev A	Dev A
+Dev B	Dev B
+Egypt	Ägypten
+India	Indien
+Italy	Italien
+Kenya	Kenia
+Later	Später
+Needs	Benötigt
+Qatar	Katar
+Spain	Spanien
+armed	scharf
+nodes	Knoten
+north	Nord
+south	Süd
+Africa	Afrika
+Basics	Grundlagen
+France	Frankreich
+Got it	Verstanden
+Greece	Griechenland
+Israel	Israel
+Kuwait	Kuwait
+Latvia	Lettland
+Layout	Layout
+MW, SW	MW, KW
+Mexico	Mexiko
+Norway	Norwegen
+Russia	Russland
+Serbia	Serbien
+Studio	Studio
+Sweden	Schweden
+Turkey	Türkei
+basics	Grundlagen
+button	Schaltfläche
+Austria	Österreich
+Back to	Zurück zu
+Bahrain	Bahrain
+Belarus	Belarus
+Belgium	Belgien
+Croatia	Kroatien
+Current	Aktuell
+Czechia	Tschechien
+Denmark	Dänemark
+Docking	Andocken
+Estonia	Estland
+Finland	Finnland
+Gain dB	Verstärkung dB
+General	Allgemein
+Hungary	Ungarn
+Iceland	Island
+Ireland	Irland
+Lessons	Lektionen
+Morocco	Marokko
+Nearest	Nächste
+Nigeria	Nigeria
+Open in	Öffnen in
+Privacy	Datenschutz
+RC link	RC-Verbindung
+Romania	Rumänien
+Ukraine	Ukraine
+Unified	Vereinheitlicht
+Use GPU	GPU nutzen
+Verbose	Ausführlich
+Vietnam	Vietnam
+checked	angehakt
+content	Inhalt
+cut off	abgeschnitten
+no file	keine Datei
+present	vorhanden
+relayed	weitergeleitet
+started	gestartet
+Built-in	Integriert
+Bulgaria	Bulgarien
+Colombia	Kolumbien
+Continue	Weiter
+Controls	Bedienung
+Daylight	Tageslicht
+Dropouts	Aussetzer
+Fix more	Mehr korrigieren
+Malaysia	Malaysia
+Pakistan	Pakistan
+Playing 	Wiedergabe 
+Portugal	Portugal
+Save log	Log speichern
+Scanning	Suche läuft
+Slovakia	Slowakei
+Slovenia	Slowenien
+Streamer	Streamer
+Thailand	Thailand
+Too slow	Zu langsam
+Turn off	Ausschalten
+Watch TV	TV ansehen
+aligning	wird ausgerichtet
+built-in	integriert
+checkbox	Kontrollkästchen
+expanded	aufgeklappt
+mean SNR	mittleres SNR
+of slots	von Slots
+(network)	(Netzwerk)
+(skipped)	(übersprungen)
+0 is off.	0 heißt aus.
+About TCI	Über TCI
+Argentina	Argentinien
+Cells, 3G	Zellen, 3G
+Coherence	Kohärenz
+Combining	Kombinieren
+Copy path	Pfad kopieren
+Delivered	Zugestellt
+Drift ppm	Drift ppm
+FM stereo	FM-Stereo
+File info	Dateiinfo
+Font look	Schriftbild
+Ham radio	Amateurfunk
+Indonesia	Indonesien
+Keys held	Gehaltene Tasten
+MIDI port	MIDI-Port
+New group	Neue Gruppe
+Offset Hz	Versatz Hz
+Singapore	Singapur
+Starts at	Beginnt bei
+Tuned MHz	Abgestimmt MHz
+collapsed	eingeklappt
+link gaps	Verbindungslücken
+Appearance	Erscheinungsbild
+Bangladesh	Bangladesch
+Centre MHz	Mitte MHz
+Edit group	Gruppe bearbeiten
+Everything	Alles
+FT8 basics	FT8-Grundlagen
+Luxembourg	Luxemburg
+Map badges	Kartenmarken
+More tools	Mehr Werkzeuge
+Save group	Gruppe speichern
+Skip bytes	Bytes überspringen
+Sound card	Soundkarte
+Undock all	Alle abdocken
+Your radio	Dein Empfänger
+delivering	liefert
+north-east	Nordost
+north-west	Nordwest
+south-east	Südost
+south-west	Südwest
+stop bits 	Stopbits 
+unlabelled	ohne Bezeichnung
+your sound	dein Ton
+A long wire	Ein langer Draht
+Auto-detect	Automatisch erkennen
+Cable, OFDM	Kabel, OFDM
+Corrections	Korrekturen
+Data folder	Datenordner
+Datasets...	Datensätze...
+Direct Mode	Direktmodus
+EchoLink...	EchoLink...
+First steps	Erste Schritte
+HF ARQ, FSK	HF ARQ, FSK
+HF FEC, FSK	HF FEC, FSK
+Load layout	Layout laden
+Map colours	Kartenfarben
+Mismatch dB	Abweichung dB
+Modes shown	Angezeigte Modi
+Mouse wheel	Mausrad
+Netherlands	Niederlande
+New Zealand	Neuseeland
+No file at 	Keine Datei unter 
+Phase track	Phasennachführung
+Philippines	Philippinen
+Recalibrate	Neu kalibrieren
+Save log...	Log speichern...
+Show hidden	Versteckte anzeigen
+South Korea	Südkorea
+Switzerland	Schweiz
+Type a name	Namen eingeben
+Window tour	Fensterrundgang
+frame build	Rahmenaufbau
+modes shown	angezeigte Modi
+none ticked	nichts angehakt
+not checked	nicht angehakt
+process CPU	Prozess-CPU
+%.1f deg/hop	%.1f Grad/Sprung
+, on battery	, im Akkubetrieb
+Add a radio…	Empfänger hinzufügen…
+CUSTOM MODES	EIGENE MODI
+Exit program	Programm beenden
+GPU per mode	GPU je Modus
+Group radios	Empfänger gruppieren
+Guided tours	Geführte Touren
+LAN swarm...	LAN-Schwarm...
+More lessons	Weitere Lektionen
+Open the map	Karte öffnen
+Picture file	Bilddatei
+RDS meanings	RDS-Bedeutungen
+Radar pulses	Radarimpulse
+Radio centre	Empfängermitte
+Saudi Arabia	Saudi-Arabien
+Save the log	Log speichern
+Saved groups	Gespeicherte Gruppen
+Scheduler...	Zeitplaner...
+Server setup	Serverkonfiguration
+Set the gain	Verstärkung einstellen
+South Africa	Südafrika
+Station name	Sendername
+TX studio...	TX-Studio...
+Time display	Zeitanzeige
+UHF, wide FM	UHF, breites FM
+Voice codecs	Sprachcodecs
+Your station	Deine Station
+measuring...	Messung läuft...
+%d of %d done	%d von %d erledigt
+(some hidden)	(einige ausgeblendet)
+About KiwiSDR	Über KiwiSDR
+About nRSP-ST	Über nRSP-ST
+Antenna power	Antennenspeisung
+Audio file...	Audiodatei...
+Choose a mode	Modus wählen
+Delete layout	Layout löschen
+Device string	Gerätezeichenfolge
+Driver status	Treiberstatus
+GNSS antennas	GNSS-Antennen
+Group radios…	Empfänger gruppieren…
+HF ALE, 8-PSK	HF ALE, 8-PSK
+HF FSK, 96 Bd	HF FSK, 96 Bd
+Interests: %s	Interessen: %s
+Measure again	Erneut messen
+NFM, 12.5 kHz	NFM, 12,5 kHz
+Recordings...	Aufnahmen...
+Reduce motion	Bewegung reduzieren
+Satellite, IP	Satellit, IP
+Scan and hunt	Scannen und jagen
+Signal Lab...	Signallabor...
+Simple layout	Einfaches Layout
+Streamer mode	Streamer-Modus
+Undo##gnsspos	Rückgängig##gnsspos
+Voice monitor	Sprachüberwachung
+Weather radar	Wetterradar
+choose a port	Port wählen
+for your goal	für dein Ziel
+identify only	nur erkennen
+A loop antenna	Eine Rahmenantenne
+Advanced: hide	Erweitert: ausblenden
+Busiest relays	Stark genutzte Relais
+Colour palette	Farbpalette
+ESP32, 2.4 GHz	ESP32, 2,4 GHz
+FM de-emphasis	FM-Deemphasis
+FM: force mono	FM: Mono erzwingen
+Find and watch	Finden und ansehen
+For your goals	Für deine Ziele
+HF 12-tone PSK	HF 12-Ton-PSK
+Hamlib + audio	Hamlib + Audio
+Keep frequency	Frequenz behalten
+Low power mode	Stromsparmodus
+Mirror address	Spiegeladresse
+Modes shown...	Angezeigte Modi...
+Only my region	Nur meine Region
+Open Badges...	Abzeichen öffnen...
+Open a scanner	Scanner öffnen
+Place: skipped	Platz: übersprungen
+Propagation...	Ausbreitung...
+Rig connected:	Empfänger verbunden:
+Save layout as	Layout speichern als
+Show subtitles	Untertitel zeigen
+Skip this step	Diesen Schritt überspringen
+Spectrum click	Klick im Spektrum
+Station checks	Stationsprüfung
+Total span MHz	Gesamtbereich MHz
+Tune it for me	Für mich abstimmen
+Unified layout	Vereinheitlichtes Layout
+Yes, reset all	Ja, alles zurücksetzen
+built-in sound	integrierter Ton
+diversity pair	Diversity-Paar
+heard directly	direkt gehört
+not delivering	liefert nicht
+restart needed	Neustart nötig
+the computer's	des Computers
+%llu bytes lost	%llu Bytes verloren
+About OpenWebRX	Über OpenWebRX
+Add Hamlib rig…	Hamlib-Empfänger hinzufügen…
+Cells, CDMA2000	Zellen, CDMA2000
+Cells, TD-SCDMA	Zellen, TD-SCDMA
+Change my goals	Meine Ziele ändern
+Change the mode	Modus ändern
+Custom decoders	Eigene Decoder
+Drone telemetry	Drohnen-Telemetrie
+External folder	Externer Ordner
+Favourites only	Nur Favoriten
+HF packet, OFDM	HF-Paket, OFDM
+Hide file paths	Dateipfade ausblenden
+Hide this radio	Diesen Empfänger ausblenden
+Ignore DC spike	DC-Spitze ignorieren
+Integrations...	Integrationen...
+Lesson %d of %d	Lektion %d von %d
+MIDI controller	MIDI-Controller
+Mode Builder...	Modus-Baukasten...
+None (CAT only)	Keiner (nur CAT)
+Nothing matches	Nichts gefunden
+Pagers, 169 MHz	Pager, 169 MHz
+Port or address	Port oder Adresse
+Receiving well.	Guter Empfang.
+Run setup again	Einrichtung erneut starten
+Scan everything	Alles suchen
+Signal detected	Signal erkannt
+Start it for me	Für mich starten
+Start listening	Hören starten
+Station locator	Stationsfinder
+UDP output host	UDP-Ausgabe-Host
+UDP output port	UDP-Ausgabe-Port
+Use this folder	Diesen Ordner verwenden
+connected parts	verbundene Teile
+e.g. 5x RTL-SDR	z. B. 5x RTL-SDR
+the video's own	des Videos eigene
+, window covered	, Fenster verdeckt
+About CAT radios	Über CAT-Empfänger
+About the search	Über die Suche
+Chat, 433.92 MHz	Chat, 433,92 MHz
+China, mobile TV	China, mobiles TV
+Choose a mode...	Modus wählen...
+Conversations...	Unterhaltungen...
+Dev A (graphite)	Dev A (Graphit)
+EME, 144.120 MHz	EME, 144,120 MHz
+FFmpeg libraries	FFmpeg-Bibliotheken
+FM and DAB radio	UKW- und DAB-Radio
+Find TV channels	TV-Sender suchen
+From other modes	Aus anderen Modi
+Get me listening	Hören für mich starten
+Hide my location	Meinen Standort ausblenden
+Japan, satellite	Japan, Satellit
+NFM, 2 m / 70 cm	NFM, 2 m / 70 cm
+Pulsars, 408 MHz	Pulsare, 408 MHz
+Record the sound	Ton aufnehmen
+Station latitude	Stationsbreite
+Tune by clicking	Durch Klicken abstimmen
+Type a frequency	Frequenz eingeben
+Weather pictures	Wetterbilder
+needs two radios	braucht zwei Empfänger
+none found (yet)	bisher nichts gefunden
+radio runs at %s	Empfänger läuft mit %s
+About raw streams	Über Rohdatenströme
+About this stream	Über diesen Stream
+Aircraft, 978 MHz	Flugzeuge, 978 MHz
+Average slow rows	Langsame Zeilen mitteln
+Bundled (default)	Mitgeliefert (Standard)
+Feeds and network	Feeds und Netzwerk
+HF ARQ, 1800 baud	HF ARQ, 1800 Baud
+HF broadcast, FSK	HF-Rundfunk, FSK
+LF telegrams, FSK	LF-Telegramme, FSK
+Network radio: ok	Netzwerkradio: ok
+Over the spectrum	Über dem Spektrum
+Paragliders, LoRa	Gleitschirme, LoRa
+Record and replay	Aufnehmen und abspielen
+Recordings folder	Aufnahmeordner
+Satellite, L-band	Satellit, L-Band
+Setup and lessons	Einrichtung und Lektionen
+Start the lessons	Lektionen starten
+Station longitude	Stationslänge
+TDMA link, 25 kHz	TDMA-Verbindung, 25 kHz
+UDP output as RTP	UDP-Ausgabe als RTP
+Waterfall colours	Wasserfallfarben
+matching settings	passende Einstellungen
+%.1f%% of set rate	%.1f%% der eingestellten Rate
+Aircraft tone call	Flugzeug-Tonruf
+All settings reset	Alle Einstellungen zurückgesetzt
+Antenna rotator...	Antennenrotor...
+Device string help	Hilfe zur Gerätezeichenfolge
+End of train, FFSK	Zugende, FFSK
+Forget my progress	Meinen Fortschritt vergessen
+HF ARQ, 14.080 MHz	HF ARQ, 14,080 MHz
+HF FSK, 36 / 50 Bd	HF FSK, 36 / 50 Bd
+HF data modem, PSK	HF-Datenmodem, PSK
+HF data modem, QAM	HF-Datenmodem, QAM
+Hide all except...	Alle außer ... ausblenden
+Ident, 190-535 kHz	Kennung, 190–535 kHz
+IoT, 868 / 902 MHz	IoT, 868 / 902 MHz
+LE Audio broadcast	LE-Audio-Übertragung
+LPWAN, header only	LPWAN, nur Kopf
+Listen to FM radio	UKW-Radio hören
+MUSE, 16:9 picture	MUSE, 16:9-Bild
+Mouse wheel action	Mausrad-Aktion
+Open Passes for me	Überflüge für mich öffnen
+Over the waterfall	Über dem Wasserfall
+Read the waterfall	Wasserfall lesen
+Record the samples	Samples aufnehmen
+Road toll, 5.8 GHz	Maut, 5,8 GHz
+Satellite carriers	Satellitenträger
+Slow CW, 137.5 kHz	Langsames CW, 137,5 kHz
+Station height (m)	Stationshöhe (m)
+Trunking and voice	Trunking und Sprache
+Use the receiver's	Die des Empfängers verwenden
+Waterfall contrast	Wasserfallkontrast
+(star a mode below)	(unten einen Modus markieren)
+AM / SSB + decoders	AM / SSB + Decoder
+Aircraft on the map	Flugzeuge auf der Karte
+Antenna designer...	Antennenentwurf...
+Browse all modes...	Alle Modi durchsuchen...
+FM squelch (dB SNR)	FM-Rauschsperre (dB SNR)
+HF ARQ / FEC, D-PSK	HF ARQ / FEC, D-PSK
+HF data, pilot only	HF-Daten, nur Pilot
+IQ recording format	IQ-Aufnahmeformat
+IoT uplink, hopping	IoT-Uplink, Frequenzsprung
+Levels in dB per Hz	Pegel in dB pro Hz
+Loudness boost (dB)	Lautheitsanhebung (dB)
+Low power mode: off	Stromsparmodus: aus
+Network (rigctld) …	Netzwerk (rigctld) …
+Network and updates	Netzwerk und Updates
+No tour, just start	Keine Tour, einfach starten
+Open Modes shown...	Angezeigte Modi öffnen...
+Open the map for me	Karte für mich öffnen
+Performance overlay	Leistungsanzeige
+Rate per radio Msps	Rate je Empfänger Msps
+Recording and files	Aufnahme und Dateien
+Reset docked layout	Angedocktes Layout zurücksetzen
+Reset every setting	Alle Einstellungen zurücksetzen
+Search all settings	Alle Einstellungen durchsuchen
+Sensors, 433.92 MHz	Sensoren, 433,92 MHz
+Set the gain for me	Verstärkung für mich einstellen
+Shared channel list	Gemeinsame Kanalliste
+Shifts every level.	Verschiebt jeden Pegel.
+Slow CW, 10.140 MHz	Langsames CW, 10,140 MHz
+SmartNet, SmartZone	SmartNet, SmartZone
+Switch to FM for me	Für mich auf UKW umschalten
+Switch to TV for me	Für mich auf TV umschalten
+Teletext start page	Teletext-Startseite
+The mode's own step	Die Schrittweite des Modus
+What the setup does	Was die Einrichtung tut
+Window tour instead	Stattdessen Fensterrundgang
+a 1030 MHz vertical	eine 1030-MHz-Vertikale
+a loop or long wire	eine Schleife oder ein langer Draht
+for example Vilnius	zum Beispiel Vilnius
+About remote drivers	Über Remote-Treiber
+Continue the lessons	Lektionen fortsetzen
+Cosmic noise, 30 MHz	Kosmisches Rauschen, 30 MHz
+From the signal time	Aus der Signalzeit
+HF data modem, 8-PSK	HF-Datenmodem, 8-PSK
+Imported %d settings	%d Einstellungen importiert
+Imported as profile 	Importiert als Profil 
+India and South Asia	Indien und Südasien
+Network radio: check	Netzwerkradio: prüfen
+OnAir will start in:	OnAir startet in:
+Range ring distances	Abstände der Entfernungsringe
+Scatter, 144.140 MHz	Scatter, 144,140 MHz
+Switch to AIS for me	Für mich auf AIS umschalten
+Switch to FT8 for me	Für mich auf FT8 umschalten
+Train dispatch, FFSK	Zugdisposition, FFSK
+United Arab Emirates	Vereinigte Arabische Emirate
+Voice codec disabled	Sprachcodec deaktiviert
+Voice, channels 1-88	Sprache, Kanäle 1–88
+Waterfall brightness	Wasserfallhelligkeit
+27 MHz, AM / FM / SSB	27 MHz, AM / FM / SSB
+BPSK / QPSK, any rate	BPSK / QPSK, beliebige Rate
+Backup and restore...	Sichern und wiederherstellen...
+HF ARQ, multi-carrier	HF ARQ, Mehrträger
+L5 navigation message	L5-Navigationsnachricht
+Local (this computer)	Lokal (dieser Computer)
+Preferred TV language	Bevorzugte TV-Sprache
+STDMA link, 136.9 MHz	STDMA-Verbindung, 136,9 MHz
+Stretches the levels.	Dehnt die Pegel.
+The big readout shows	Die große Anzeige zeigt
+a long wire or a loop	ein langer Draht oder eine Schleife
+(click a window first)	(erst ein Fenster anklicken)
+(no other radio found)	(kein weiterer Empfänger gefunden)
+1200 bit/s burst on FM	1200-Bit/s-Burst auf FM
+2.4 GHz, channel 0-125	2,4 GHz, Kanal 0–125
+About public receivers	Über öffentliche Empfänger
+Add a network radio...	Netzwerkradio hinzufügen...
+Calibrate frequency...	Frequenz kalibrieren...
+Centre frequency (MHz)	Mittenfrequenz (MHz)
+Contactless, 13.56 MHz	Kontaktlos, 13,56 MHz
+Country not recognised	Land nicht erkannt
+Daylight (light, blue)	Tageslicht (hell, blau)
+Decode ham radio modes	Amateurfunk-Modi dekodieren
+Dev B (terminal green)	Dev B (Terminal-Grün)
+Diversity pair running	Diversity-Paar läuft
+Good. AIS is selected.	Gut. AIS ist ausgewählt.
+Good. The map is open.	Gut. Die Karte ist offen.
+Hide network addresses	Netzwerkadressen ausblenden
+IoT mesh, headers only	IoT-Mesh, nur Kopfdaten
+Light or high contrast	Hell oder hoher Kontrast
+Low power mode: always	Stromsparmodus: immer
+MIDI channel (0 = any)	MIDI-Kanal (0 = beliebig)
+Reset every setting...	Alle Einstellungen zurücksetzen...
+Save power when hidden	Strom sparen, wenn ausgeblendet
+Switch back to Classic	Zurück zu Classic
+Switch to ADS-B for me	Für mich auf ADS-B umschalten
+Waterfall and spectrum	Wasserfall und Spektrum
+Wheel notches per step	Rastungen des Rads pro Schritt
+You can still pick it.	Du kannst es trotzdem wählen.
+nRF24 / ESP32 radio...	nRF24- / ESP32-Empfänger...
+2 m / 70 cm, FM + CTCSS	2 m / 70 cm, FM + CTCSS
+6 m scatter, 50.230 MHz	6-m-Scatter, 50,230 MHz
+Click centres the radio	Klicken zentriert den Empfänger
+Degrees, east positive.	Grad, Ost positiv.
+From the computer clock	Aus der Computeruhr
+Hidden in Streamer mode	Im Streamer-Modus ausgeblendet
+Identification only, HF	Nur Kennung, HF
+Layout of the interface	Aufbau der Oberfläche
+Light aircraft, 868 MHz	Leichtflugzeuge, 868 MHz
+Lightning, below 30 MHz	Blitze, unter 30 MHz
+Mesh radio, header only	Mesh-Funk, nur Kopf
+Moved: use Signal check	Verschoben: Signalprüfung verwenden
+Packet radio, sync only	Paketfunk, nur Sync
+Pick at least 2 radios.	Wähle mindestens 2 Empfänger.
+S-band CCSDS satellites	S-Band-CCSDS-Satelliten
+Spectrum line thickness	Dicke der Spektrumlinie
+Studio (slate, rounded)	Studio (Schiefer, abgerundet)
+Use GPU where available	GPU verwenden, wo verfügbar
+Vehicle safety, 5.9 GHz	Fahrzeugsicherheit, 5,9 GHz
+balloon packet, 9600 bd	Ballon-Paket, 9600 Bd
+search modes and groups	Modi und Gruppen suchen
+Airband (aircraft voice)	Flugfunk (Sprache)
+Airport data link, 5 GHz	Flughafen-Datenlink, 5 GHz
+Compatible with my radio	Kompatibel mit meinem Empfänger
+Glider trackers, 868 MHz	Segelflug-Tracker, 868 MHz
+Landing system data, VHF	Landesystem-Daten, UKW
+None saved for this mode	Für diesen Modus nichts gespeichert
+Restore the default view	Standardansicht wiederherstellen
+Show dBm instead of dBFS	dBm statt dBFS anzeigen
+Show my location on maps	Meinen Standort auf Karten zeigen
+Single points of failure	Einzelne Ausfallpunkte
+Switch to Airband for me	Für mich auf Flugfunk umschalten
+The radio's overall gain	Gesamtverstärkung des Empfängers
+Track aircraft and ships	Flugzeuge und Schiffe verfolgen
+Waterfall contrast curve	Wasserfall-Kontrastkurve
+Weather images, 1679 MHz	Wetterbilder, 1679 MHz
+Weather images, 1691 MHz	Wetterbilder, 1691 MHz
+Weather images, 1697 MHz	Wetterbilder, 1697 MHz
+a 45 cm dish with an LNB	eine 45-cm-Schüssel mit LNB
+blank for the usual /ws/	leer lassen für den üblichen /ws/
+the computer's time zone	die Zeitzone des Computers
+ (Switch to it to use it)	 (zum Nutzen umschalten)
+Amateur balloons, 434 MHz	Amateurballone, 434 MHz
+Click to make a favourite	Klicken für Favorit
+Export or import settings	Einstellungen exportieren oder importieren
+Inland waterways, 1200 Bd	Binnenschifffahrt, 1200 Bd
+Keyboard chat, 14.075 MHz	Tastatur-Chat, 14,075 MHz
+LoRa mesh, structure only	LoRa-Mesh, nur Struktur
+Looking for the signal...	Suche nach dem Signal...
+Maximal-ratio (adds both)	Maximum-Ratio (addiert beide)
+Microwave beacons, 10 GHz	Mikrowellenbaken, 10 GHz
+Open the General receiver	Allgemeinen Empfänger öffnen
+Satellites, 436 / 868 MHz	Satelliten, 436 / 868 MHz
+South and Central America	Süd- und Mittelamerika
+USB, fixed HF frequencies	USB, feste KW-Frequenzen
+VLF stations, 15 - 30 kHz	VLF-Sender, 15–30 kHz
+Vehicle sidelink, 5.9 GHz	Fahrzeug-Sidelink, 5,9 GHz
+Waterfall noise reduction	Rauschunterdrückung im Wasserfall
+a 137 MHz V-dipole or QFH	ein 137-MHz-V-Dipol oder QFH
+a long wire or large loop	ein langer Draht oder große Schleife
+ is open now: tuned there.	 ist jetzt geöffnet: dort abgestimmt.
+446 MHz, NFM + CTCSS / DCS	446 MHz, NFM + CTCSS / DCS
+All your lessons are done.	Alle Lektionen sind erledigt.
+Any TV standard, automatic	Jeder TV-Standard, automatisch
+Casting to a TV or speaker	Übertragung auf TV oder Lautsprecher
+Digital video generator...	Digitaler Videogenerator...
+Download updates by itself	Updates automatisch herunterladen
+Favourite: click to remove	Favorit: klicken zum Entfernen
+GOES GRB pictures, 1.7 GHz	GOES-GRB-Bilder, 1,7 GHz
+Good. You set the squelch.	Gut. Du hast die Rauschsperre eingestellt.
+Receiver on its own thread	Empfänger im eigenen Thread
+Train telemetry, 457.9 MHz	Zugtelemetrie, 457,9 MHz
+Video link, structure only	Videolink, nur Struktur

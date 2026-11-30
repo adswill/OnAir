@@ -1324,3 +1324,576 @@ Spectrum detail: normal
 Spectrum detail: fine
 Spectrum detail: finest
 How finely the narrowband spectrum and waterfall are resolved: fine has half the bin width of normal, finest a quarter, so CW and digital carriers stand out and close stations separate. Costs a little more CPU, and the lock restarts when you change it.
+bw
+Fix
+Cyan
+Look
+Oman
+Peru
+Seam
+down
+east
+edit
+load
+pace
+role
+west
+Chile
+Clean
+Dev A
+Dev B
+Egypt
+India
+Italy
+Kenya
+Later
+Needs
+Qatar
+Spain
+armed
+nodes
+north
+south
+Africa
+Basics
+France
+Got it
+Greece
+Israel
+Kuwait
+Latvia
+Layout
+MW, SW
+Mexico
+Norway
+Russia
+Serbia
+Studio
+Sweden
+Turkey
+basics
+button
+Austria
+Back to
+Bahrain
+Belarus
+Belgium
+Croatia
+Current
+Czechia
+Denmark
+Docking
+Estonia
+Finland
+Gain dB
+General
+Hungary
+Iceland
+Ireland
+Lessons
+Morocco
+Nearest
+Nigeria
+Open in
+Privacy
+RC link
+Romania
+Ukraine
+Unified
+Use GPU
+Verbose
+Vietnam
+checked
+content
+cut off
+no file
+present
+relayed
+started
+Built-in
+Bulgaria
+Colombia
+Continue
+Controls
+Daylight
+Dropouts
+Fix more
+Malaysia
+Pakistan
+Playing 
+Portugal
+Save log
+Scanning
+Slovakia
+Slovenia
+Streamer
+Thailand
+Too slow
+Turn off
+Watch TV
+aligning
+built-in
+checkbox
+expanded
+mean SNR
+of slots
+(network)
+(skipped)
+0 is off.
+About TCI
+Argentina
+Cells, 3G
+Coherence
+Combining
+Copy path
+Delivered
+Drift ppm
+FM stereo
+File info
+Font look
+Ham radio
+Indonesia
+Keys held
+MIDI port
+New group
+Offset Hz
+Singapore
+Starts at
+Tuned MHz
+collapsed
+link gaps
+Appearance
+Bangladesh
+Centre MHz
+Edit group
+Everything
+FT8 basics
+Luxembourg
+Map badges
+More tools
+Save group
+Skip bytes
+Sound card
+Undock all
+Your radio
+delivering
+north-east
+north-west
+south-east
+south-west
+stop bits 
+unlabelled
+your sound
+A long wire
+Auto-detect
+Cable, OFDM
+Corrections
+Data folder
+Datasets...
+Direct Mode
+EchoLink...
+First steps
+HF ARQ, FSK
+HF FEC, FSK
+Load layout
+Map colours
+Mismatch dB
+Modes shown
+Mouse wheel
+Netherlands
+New Zealand
+No file at 
+Phase track
+Philippines
+Recalibrate
+Save log...
+Show hidden
+South Korea
+Switzerland
+Type a name
+Window tour
+frame build
+modes shown
+none ticked
+not checked
+process CPU
+%.1f deg/hop
+, on battery
+Add a radio…
+CUSTOM MODES
+Exit program
+GPU per mode
+Group radios
+Guided tours
+LAN swarm...
+More lessons
+Open the map
+Picture file
+RDS meanings
+Radar pulses
+Radio centre
+Saudi Arabia
+Save the log
+Saved groups
+Scheduler...
+Server setup
+Set the gain
+South Africa
+Station name
+TX studio...
+Time display
+UHF, wide FM
+Voice codecs
+Your station
+measuring...
+%d of %d done
+(some hidden)
+About KiwiSDR
+About nRSP-ST
+Antenna power
+Audio file...
+Choose a mode
+Delete layout
+Device string
+Driver status
+GNSS antennas
+Group radios…
+HF ALE, 8-PSK
+HF FSK, 96 Bd
+Interests: %s
+Measure again
+NFM, 12.5 kHz
+Recordings...
+Reduce motion
+Satellite, IP
+Scan and hunt
+Signal Lab...
+Simple layout
+Streamer mode
+Undo##gnsspos
+Voice monitor
+Weather radar
+choose a port
+for your goal
+identify only
+A loop antenna
+Advanced: hide
+Busiest relays
+Colour palette
+ESP32, 2.4 GHz
+FM de-emphasis
+FM: force mono
+Find and watch
+For your goals
+HF 12-tone PSK
+Hamlib + audio
+Keep frequency
+Low power mode
+Mirror address
+Modes shown...
+Only my region
+Open Badges...
+Open a scanner
+Place: skipped
+Propagation...
+Rig connected:
+Save layout as
+Show subtitles
+Skip this step
+Spectrum click
+Station checks
+Total span MHz
+Tune it for me
+Unified layout
+Yes, reset all
+built-in sound
+diversity pair
+heard directly
+not delivering
+restart needed
+the computer's
+%llu bytes lost
+About OpenWebRX
+Add Hamlib rig…
+Cells, CDMA2000
+Cells, TD-SCDMA
+Change my goals
+Change the mode
+Custom decoders
+Drone telemetry
+External folder
+Favourites only
+HF packet, OFDM
+Hide file paths
+Hide this radio
+Ignore DC spike
+Integrations...
+Lesson %d of %d
+MIDI controller
+Mode Builder...
+None (CAT only)
+Nothing matches
+Pagers, 169 MHz
+Port or address
+Receiving well.
+Run setup again
+Scan everything
+Signal detected
+Start it for me
+Start listening
+Station locator
+UDP output host
+UDP output port
+Use this folder
+connected parts
+e.g. 5x RTL-SDR
+the video's own
+, window covered
+About CAT radios
+About the search
+Chat, 433.92 MHz
+China, mobile TV
+Choose a mode...
+Conversations...
+Dev A (graphite)
+EME, 144.120 MHz
+FFmpeg libraries
+FM and DAB radio
+Find TV channels
+From other modes
+Get me listening
+Hide my location
+Japan, satellite
+NFM, 2 m / 70 cm
+Pulsars, 408 MHz
+Record the sound
+Station latitude
+Tune by clicking
+Type a frequency
+Weather pictures
+needs two radios
+none found (yet)
+radio runs at %s
+About raw streams
+About this stream
+Aircraft, 978 MHz
+Average slow rows
+Bundled (default)
+Feeds and network
+HF ARQ, 1800 baud
+HF broadcast, FSK
+LF telegrams, FSK
+Network radio: ok
+Over the spectrum
+Paragliders, LoRa
+Record and replay
+Recordings folder
+Satellite, L-band
+Setup and lessons
+Start the lessons
+Station longitude
+TDMA link, 25 kHz
+UDP output as RTP
+Waterfall colours
+matching settings
+%.1f%% of set rate
+Aircraft tone call
+All settings reset
+Antenna rotator...
+Device string help
+End of train, FFSK
+Forget my progress
+HF ARQ, 14.080 MHz
+HF FSK, 36 / 50 Bd
+HF data modem, PSK
+HF data modem, QAM
+Hide all except...
+Ident, 190-535 kHz
+IoT, 868 / 902 MHz
+LE Audio broadcast
+LPWAN, header only
+Listen to FM radio
+MUSE, 16:9 picture
+Mouse wheel action
+Open Passes for me
+Over the waterfall
+Read the waterfall
+Record the samples
+Road toll, 5.8 GHz
+Satellite carriers
+Slow CW, 137.5 kHz
+Station height (m)
+Trunking and voice
+Use the receiver's
+Waterfall contrast
+(star a mode below)
+AM / SSB + decoders
+Aircraft on the map
+Antenna designer...
+Browse all modes...
+FM squelch (dB SNR)
+HF ARQ / FEC, D-PSK
+HF data, pilot only
+IQ recording format
+IoT uplink, hopping
+Levels in dB per Hz
+Loudness boost (dB)
+Low power mode: off
+Network (rigctld) …
+Network and updates
+No tour, just start
+Open Modes shown...
+Open the map for me
+Performance overlay
+Rate per radio Msps
+Recording and files
+Reset docked layout
+Reset every setting
+Search all settings
+Sensors, 433.92 MHz
+Set the gain for me
+Shared channel list
+Shifts every level.
+Slow CW, 10.140 MHz
+SmartNet, SmartZone
+Switch to FM for me
+Switch to TV for me
+Teletext start page
+The mode's own step
+What the setup does
+Window tour instead
+a 1030 MHz vertical
+a loop or long wire
+for example Vilnius
+About remote drivers
+Continue the lessons
+Cosmic noise, 30 MHz
+From the signal time
+HF data modem, 8-PSK
+Imported %d settings
+Imported as profile 
+India and South Asia
+Network radio: check
+OnAir will start in:
+Range ring distances
+Scatter, 144.140 MHz
+Switch to AIS for me
+Switch to FT8 for me
+Train dispatch, FFSK
+United Arab Emirates
+Voice codec disabled
+Voice, channels 1-88
+Waterfall brightness
+27 MHz, AM / FM / SSB
+BPSK / QPSK, any rate
+Backup and restore...
+HF ARQ, multi-carrier
+L5 navigation message
+Local (this computer)
+Preferred TV language
+STDMA link, 136.9 MHz
+Stretches the levels.
+The big readout shows
+a long wire or a loop
+(click a window first)
+(no other radio found)
+1200 bit/s burst on FM
+2.4 GHz, channel 0-125
+About public receivers
+Add a network radio...
+Calibrate frequency...
+Centre frequency (MHz)
+Contactless, 13.56 MHz
+Country not recognised
+Daylight (light, blue)
+Decode ham radio modes
+Dev B (terminal green)
+Diversity pair running
+Good. AIS is selected.
+Good. The map is open.
+Hide network addresses
+IoT mesh, headers only
+Light or high contrast
+Low power mode: always
+MIDI channel (0 = any)
+Reset every setting...
+Save power when hidden
+Switch back to Classic
+Switch to ADS-B for me
+Waterfall and spectrum
+Wheel notches per step
+You can still pick it.
+nRF24 / ESP32 radio...
+2 m / 70 cm, FM + CTCSS
+6 m scatter, 50.230 MHz
+Click centres the radio
+Degrees, east positive.
+From the computer clock
+Hidden in Streamer mode
+Identification only, HF
+Layout of the interface
+Light aircraft, 868 MHz
+Lightning, below 30 MHz
+Mesh radio, header only
+Moved: use Signal check
+Packet radio, sync only
+Pick at least 2 radios.
+S-band CCSDS satellites
+Spectrum line thickness
+Studio (slate, rounded)
+Use GPU where available
+Vehicle safety, 5.9 GHz
+balloon packet, 9600 bd
+search modes and groups
+Airband (aircraft voice)
+Airport data link, 5 GHz
+Compatible with my radio
+Glider trackers, 868 MHz
+Landing system data, VHF
+None saved for this mode
+Restore the default view
+Show dBm instead of dBFS
+Show my location on maps
+Single points of failure
+Switch to Airband for me
+The radio's overall gain
+Track aircraft and ships
+Waterfall contrast curve
+Weather images, 1679 MHz
+Weather images, 1691 MHz
+Weather images, 1697 MHz
+a 45 cm dish with an LNB
+blank for the usual /ws/
+the computer's time zone
+ (Switch to it to use it)
+Amateur balloons, 434 MHz
+Click to make a favourite
+Export or import settings
+Inland waterways, 1200 Bd
+Keyboard chat, 14.075 MHz
+LoRa mesh, structure only
+Looking for the signal...
+Maximal-ratio (adds both)
+Microwave beacons, 10 GHz
+Open the General receiver
+Satellites, 436 / 868 MHz
+South and Central America
+USB, fixed HF frequencies
+VLF stations, 15 - 30 kHz
+Vehicle sidelink, 5.9 GHz
+Waterfall noise reduction
+a 137 MHz V-dipole or QFH
+a long wire or large loop
+ is open now: tuned there.
+446 MHz, NFM + CTCSS / DCS
+All your lessons are done.
+Any TV standard, automatic
+Casting to a TV or speaker
+Digital video generator...
+Download updates by itself
+Favourite: click to remove
+GOES GRB pictures, 1.7 GHz
+Good. You set the squelch.
+Receiver on its own thread
+Train telemetry, 457.9 MHz
+Video link, structure only
