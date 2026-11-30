@@ -6019,3 +6019,53 @@ Use low-power drawing	省電力描画を使用
 Keep full drawing	通常の描画を維持
 View > Low-power drawing changes it later.	後から 表示 > 省電力描画 で変更できます。
 Low-power drawing	省電力描画
+Set by ONAIR_LOW_POWER_DRAW or --low-power-draw for this run.	ONAIR_LOW_POWER_DRAW または --low-power-draw で、この実行に設定されています。
+A lower frame rate cap and a simpler aircraft map (no trails). For computers without a graphics driver (software OpenGL).	フレームレートの上限を下げ、航空機の地図を簡素化します (軌跡なし)。グラフィックスドライバーがないコンピューター向け (ソフトウェア OpenGL)。
+Ghost: compare with an earlier spectrum	ゴースト: 以前のスペクトラムと比較
+Draws a stored earlier spectrum faintly behind the live line and shades the signals that are new since then	保存した以前のスペクトラムを現在の線の後ろに薄く描き、それ以降に現れた信号に色を付けます
+Save snapshot now	今すぐスナップショットを保存
+snapshot saved	スナップショットを保存しました
+nothing to save: start the receiver first	保存するものがありません: 先に受信機を開始してください
+Advanced##ghostadv	詳細設定##ghostadv
+Compare with	比較対象
+(choose)	(選択)
+Highlight new signals	新しい信号を強調
+New above (dB)	新規とみなす閾値 (dB)
+Auto snapshot every (h, 0 = off)	自動スナップショットの間隔 (時間、0 = オフ)
+Keep the newest	新しいものを残す
+%d snapshots	スナップショット %d 件
+No spectrum yet: start a receiver	まだスペクトラムがありません: 受信機を開始してください
+Frozen (Space)	停止中 (スペース)
+%.4f MHz, %.1f s ago: click to tune	%.4f MHz、%.1f 秒前: クリックで合わせる
+%.4f MHz, %.1f s ago	%.4f MHz、%.1f 秒前
+Waterfall: 3D view, colour map, intensity range, speed and pause	ウォーターフォール: 3D 表示、カラーマップ、強度範囲、速度、一時停止
+Reset view	表示をリセット
+Back to the flat spectrum and waterfall (the waterfall history is kept)	平面のスペクトラムとウォーターフォールに戻します (ウォーターフォールの履歴は保持されます)
+Camera back to the chosen angle and zoom (double click does the same)	カメラを選んだ角度とズームに戻します (ダブルクリックでも同じ)
+3D view	3D 表示
+The history as a landscape: drag to orbit, Shift or right drag to pan, wheel to zoom, Ctrl+wheel for the height, click to tune	履歴を地形として表示: ドラッグで回転、Shift または右ドラッグでパン、ホイールでズーム、Ctrl+ホイールで高さ、クリックで合わせる
+Reset view##wf3dpop	表示をリセット##wf3dpop
+Freeze	固定
+Rows	行数
+How many rows of the history stand in the landscape (beyond 512 they build up while the view is open)	地形に表示する履歴の行数 (512 を超えると、表示中に徐々に増えます)
+Height	高さ
+Smooth	滑らかに
+Peak ridge	ピークの稜線
+Shading	陰影
+%d x %d grid, %d quads; last build %.1f ms%s	%d x %d のグリッド、%d 個の四角形; 前回の構築 %.1f ms%s
+ (low power)	 (省電力)
+areas	領域
+polygon points	多角形の頂点
+GOES-N / O / P LRIT (BPSK 293.883 ksym/s): the older series, now retired or stored; recordings and spare satellites.	GOES-N / O / P LRIT (BPSK 293.883 ksym/s): 旧シリーズで、現在は退役または保管中。録音と予備衛星。
+GOES-16 / 18 / 19 HRIT and EMWIN (BPSK 927 ksym/s). Point a dish (about 1 m, or a grid antenna) at the satellite with an LNA and a 1.7 GHz filter at the feed; the signal is far below the noise of a plain antenna.	GOES-16 / 18 / 19 HRIT および EMWIN (BPSK 927 ksym/s)。パラボラ (約 1 m、またはグリッドアンテナ) を衛星に向け、給電部に LNA と 1.7 GHz フィルターを付けてください。信号は通常のアンテナのノイズよりはるかに低いレベルです。
+GOES-R HRIT, 927 ksym/s	GOES-R HRIT、927 ksym/s
+GOES-N/O/P LRIT, 293.883 ksym/s	GOES-N/O/P LRIT、293.883 ksym/s
+Both links carry the same CCSDS frames and LRIT files; only the symbol rate and the frequency differ.	両方のリンクは同じ CCSDS フレームと LRIT ファイルを運びます。異なるのはシンボルレートと周波数だけです。
+No platform rows found: use address, name, lat, lon, agency.	プラットフォームの行が見つかりません: アドレス、名前、緯度、経度、機関の列を使用してください。
+Loaded %zu platform names (%zu rows skipped).	プラットフォーム名 %zu 件を読み込みました (%zu 行をスキップ)。
+Appends every message to hrdcp.csv in the data folder, also when nobody watches the screen.	データフォルダー内の hrdcp.csv に、画面を見ている人がいなくても、すべてのメッセージを追記します。
+No message yet. Tune 402.3 MHz (the HRDCP part of the Meteosat regional band, 402.2 to 402.435 MHz) with 0.25 Msps or more: platforms send in their assigned time slots, once every few minutes to once an hour.	まだメッセージはありません。0.25 Msps 以上で 402.3 MHz に合わせてください (Meteosat 地域バンド 402.2～402.435 MHz の HRDCP 部分)。プラットフォームは割り当てられた時間枠で、数分ごとから 1 時間に 1 回送信します。
+Meteosat and Himawari platforms: 402.0 to 402.435 MHz, centre 402.22 MHz.	Meteosat と Himawari のプラットフォーム: 402.0～402.435 MHz、中心 402.22 MHz。
+Sequence	シーケンス
+1200 bit/s, offset QPSK, convolutional and Reed-Solomon code	1200 bit/s、オフセット QPSK、畳み込み符号および Reed-Solomon 符号
+message	メッセージ
