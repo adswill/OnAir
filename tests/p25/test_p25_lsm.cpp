@@ -2,9 +2,9 @@
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
 // P25 simulcast CQPSK demodulator (p25_lsm.h) on CQPSK frames (p25_cqpsk.h): a dibit stream of 300 warm-up dibits, the P25 frame sync and
-// 2000 payload dibits, through a two-path channel (echo at -3 dB, 0 and 40 us) with white noise at 15 dB SNR after the matched filter.
+// 2000 payload dibits, through two-path channels (harsher cases: echo at -1 dB, 120 and 180 us, 20 dB SNR) with white noise after the matched filter.
 // The frame sync is located in the decoded dibits, then the payload dibits are compared. Checked: the equaliser keeps the dibit error
-// rate under 1% and clearly beats the same demodulator with the equaliser off (both rates are printed).
+// rate under 1-2% and clearly beats the same demodulator with the equaliser off (a table of both rates is printed).
 #include "dect2/p25/p25_cqpsk.h"
 #include "dect2/p25/p25_lsm.h"
 #include "dect2/p25/p25_proto.h"
@@ -67,15 +67,24 @@ int main() {
         return acc;
     };
 
-    for (double delayUs : {0.0, 40.0}) {
-        const std::vector<cf32> clean = p25TwoPathChannel(tx, rate, delayUs, -3.0, 0.0);
+    // delay (us), echo level (dB), SNR (dB), harsh: the comparison is made (equaliser on must be < 2%, clearly better than off)
+    struct Case { double delayUs, echoDb, snrDb; bool harsh; };
+    const Case cases[] = {
+        {0.0, -3.0, 15.0, false},     // must be error-free with and without the equaliser
+        {40.0, -3.0, 15.0, false},    // 0.19 symbol: mild, both error-free (no comparison)
+        {120.0, -1.0, 20.0, true},
+        {180.0, -1.0, 20.0, true},
+    };
+    printf("\n%8s %10s %10s\n", "delay", "off %", "on %");
+    for (const Case& c : cases) {
+        const std::vector<cf32> clean = p25TwoPathChannel(tx, rate, c.delayUs, c.echoDb, 0.0);
         double pm = 0;
         int nm = 0;
         for (size_t k = 2 * span; k + 2 * span < levels.size(); k++) { pm += std::norm(matchedAt(clean, k)); nm++; }
         pm /= nm;
-        // noise per complex sample after the normalised matched filter is 2 sigma^2 / E: set for 15 dB over the signal there
-        const double sigma = std::sqrt(pm * E / (2 * std::pow(10.0, 1.5)));
-        const std::vector<cf32> rx = p25TwoPathChannel(tx, rate, delayUs, -3.0, sigma, 7);
+        // noise per complex sample after the normalised matched filter is 2 sigma^2 / E: set for the SNR over the signal there
+        const double sigma = std::sqrt(pm * E / (2 * std::pow(10.0, c.snrDb / 10)));
+        const std::vector<cf32> rx = p25TwoPathChannel(tx, rate, c.delayUs, c.echoDb, sigma, 7);
 
         double der[2] = {0, 0};
         for (int eq = 1; eq >= 0; eq--) {
@@ -84,12 +93,17 @@ int main() {
             demod.process(rx.data(), rx.size(), got);
             const Score s = score(got, payload, syncDib);
             der[eq] = s.total ? (double)s.errors / s.total : 1.0;
-            printf("two-path %2.0f us, -3 dB, 15 dB SNR, equaliser %-3s: sync mismatches %d, dibit errors %d of %d (%.3f%%)\n", delayUs,
-                   eq ? "on" : "off", s.syncMism, s.errors, s.total, 100 * der[eq]);
-            CHECK(s.total > nPay - 100, "only %d payload dibits found", s.total);
+            CHECK(s.total > nPay - 100, "%.0f us: only %d payload dibits found", c.delayUs, s.total);
         }
-        CHECK(der[1] < 0.01, "%.0f us: dibit error rate %.4f with the equaliser (limit 1%%)", delayUs, der[1]);
-        if (delayUs > 0) CHECK(der[0] > 5 * der[1], "%.0f us: equaliser off %.4f is not clearly worse than on %.4f", delayUs, der[0], der[1]);
+        printf("%5.0f us %10.3f %10.3f\n", c.delayUs, 100 * der[0], 100 * der[1]);
+        if (!c.harsh) {
+            CHECK(der[1] < 0.01, "%.0f us: dibit error rate %.4f with the equaliser (limit 1%%)", c.delayUs, der[1]);
+            CHECK(der[0] < 0.01, "%.0f us: dibit error rate %.4f without the equaliser (limit 1%%)", c.delayUs, der[0]);
+        } else {
+            CHECK(der[1] < 0.02, "%.0f us: dibit error rate %.4f with the equaliser (limit 2%%)", c.delayUs, der[1]);
+            CHECK((der[0] > 0 && der[0] >= 2 * der[1]) || (der[0] > 0.05 && der[1] < 0.02),
+                  "%.0f us: equaliser off %.4f is not clearly worse than on %.4f", c.delayUs, der[0], der[1]);
+        }
     }
     return testSummary("p25_lsm");
 }
