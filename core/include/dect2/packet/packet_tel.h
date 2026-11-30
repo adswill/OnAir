@@ -54,6 +54,7 @@ struct PacketTelemetry {
     double cfoHz = 0;            // carrier error (average of the last frames)
     float snrDb = 0;             // carrier to noise in the channel
     float levelDb = -200;        // power of the whole input, dBFS (-200 = nothing measured yet)
+    float peakDbfs = -200;       // largest sample of the audio the 1200 baud demodulator gets, over the last second, dBFS (-200 = none yet)
     bool dataValid = false;      // a frame was decoded lately
     uint64_t blocksOk = 0;       // good and bad frames, both speeds together
     uint64_t blocksBad = 0;
