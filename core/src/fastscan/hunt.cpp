@@ -795,6 +795,7 @@ HuntUnknown describeUnknown(const cf32* iq, size_t n, double rate, double offHz,
     for (const auto& t : huntTargets()) {
         if (t.id == kHuntAnyId || t.id == kHuntSweepId) continue;
         const Proof p = proveTarget(t, iq, n, rate, offHz);
+        if (p.ok) continue;   // a confirmed proof is not a partial guess; a constant-envelope FM proof passes on any steady carrier, speech included
         if (bestId.empty() || p.score > best.score) { best = p; bestId = t.id; }
     }
     u.guess = best.score >= kHuntGuessMin ? bestId : std::string();

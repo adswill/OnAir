@@ -153,7 +153,7 @@ int main() {
         std::vector<AlertRule> rules;
         AlertRule a = freqRule(146.52e6);
         a.name = "Tab\tname\nline\\x";
-        a.mode = "FM"; a.keyword = "fire"; a.newFrequencyOnly = true;
+        a.mode = "FM"; a.keyword = "fire"; a.newFrequencyOnly = true; a.actNotify = false;   // freqRule turns notify on; this rule's assertion expects it off
         a.actSound = true; a.actWebhook = true; a.webhookUrl = "https://h.example/p"; a.cooldownSec = 120; a.enabled = false;
         AlertRule b; b.name = "range"; b.isRange = true; b.loHz = 118.0e6; b.hiHz = 137.0e6; b.tag = "air"; b.actNotify = true;
         rules.push_back(a); rules.push_back(b);
