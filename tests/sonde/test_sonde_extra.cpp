@@ -57,12 +57,34 @@ static void mrzTest() {
             const SondeFix& o = out.back();
             CHECK(o.crcOk && o.hasPos && near(o.lat, t.lat, 1e-4) && near(o.lon, t.lon, 1e-4) && near(o.altM, t.altM, ll ? 0.02 : 0.1));
             CHECK(o.serial == "MRZ-11223-4455");
-            if (!ll) CHECK(o.hasTemp && near(o.tempC, t.tempC, 0.01) && near(o.humidity, t.humidity, 0.01) && o.sats == 11);
+            CHECK(o.hasTemp && near(o.tempC, t.tempC, 0.01) && near(o.humidity, t.humidity, 0.01) && o.sats == 11);
         }
     }
 }
 
 // 4.0: the MRZ config sub-frames C and D (the serial) survive the reset after a pause, and expire after 5 minutes of stream time
+// 4.9 (#733): the lat/lon layout's T/RH words (bytes 26 and 28), fixed bytes as the reference reads them: T = -53.65 C (0xEB0B), RH = 41.13 % (0x1011)
+static uint16_t crc16(const uint8_t* d, size_t n) {
+    uint16_t c = 0xFFFF;
+    for (size_t i = 0; i < n; i++) { c ^= d[i]; for (int b = 0; b < 8; b++) c = (c & 1) ? (uint16_t)((c >> 1) ^ 0xA001) : (uint16_t)(c >> 1); }
+    return c;
+}
+static void mrzLatLonPtu() {
+    SondeTruth t = truth();
+    uint8_t f[51];
+    const auto fb = mrzFrameBytes(t, 0x1, true);
+    std::copy(fb.begin(), fb.end(), f);
+    f[26] = 0x0B; f[27] = 0xEB; f[28] = 0x11; f[29] = 0x10;
+    const uint16_t c = crc16(f + 3, 42); f[45] = (uint8_t)(c & 255); f[46] = (uint8_t)(c >> 8);
+    SondeFix o;
+    CHECK(mrzParseFrame(f, sizeof f, o) && o.hasTemp && near(o.tempC, -53.65, 1e-6) && o.hasHumidity && near(o.humidity, 41.13, 1e-6));
+    // 0x8000 (-327.68 C) is not a temperature: dropped
+    f[26] = 0x00; f[27] = 0x80;
+    const uint16_t c2 = crc16(f + 3, 42); f[45] = (uint8_t)(c2 & 255); f[46] = (uint8_t)(c2 >> 8);
+    SondeFix o2;
+    CHECK(mrzParseFrame(f, sizeof f, o2) && !o2.hasTemp);
+}
+
 static void mrzConfigKept() {
     SondeTruth t = truth();
     auto d = makeMrzDecoder();
@@ -214,6 +236,7 @@ static void meiseiSyncTolerance() {
 int main() {
     imetBitsTest();
     mrzTest();
+    mrzLatLonPtu();
     mrzSyncTolerance();
     mrzConfigKept();
     imet54Test();

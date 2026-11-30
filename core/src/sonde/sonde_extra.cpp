@@ -508,6 +508,11 @@ bool mrzParseFrame(const uint8_t* f, size_t n, SondeFix& o) {
         o.lat = (int32_t)rd32le(f + 7) * 1e-6; o.lon = (int32_t)rd32le(f + 11) * 1e-6; o.altM = (int32_t)rd32le(f + 15) * 0.01;
         o.hSpeed = (int16_t)rd16le(f + 19) / 100.0; o.headingDeg = rd16le(f + 21) / 100.0; o.hasVel = true;
         o.hasPos = true;
+        // 4.9 (#733): the lat/lon layout carries the same T and RH words, 3 bytes earlier than the ECEF layout (mp3h1mod.c in zilog80's RS, GPL-3.0,
+        // get_ptu(): T = int16 / 100 and RH = int16 / 100 at pos_T16 and pos_H16 plus the layout offset -3)
+        o.sats = f[23];
+        o.tempC = (int16_t)rd16le(f + 26) / 100.0; o.hasTemp = o.tempC > -120 && o.tempC < 80;
+        o.humidity = (int16_t)rd16le(f + 28) / 100.0; o.hasHumidity = o.humidity >= 0 && o.humidity <= 100;
     } else {
         double x = (int32_t)rd32le(f + 8) * 0.01, y = (int32_t)rd32le(f + 12) * 0.01, z = (int32_t)rd32le(f + 16) * 0.01;
         o.hasPos = std::hypot(x, y) > 1e5;
@@ -608,6 +613,8 @@ std::vector<uint8_t> mrzFrameBytes(const SondeTruth& t, int sub, bool latLon) {
     if (latLon) {
         wr32le(f + 7, (uint32_t)(int32_t)std::lround(t.lat * 1e6)); wr32le(f + 11, (uint32_t)(int32_t)std::lround(t.lon * 1e6)); wr32le(f + 15, (uint32_t)(int32_t)std::lround(t.altM * 100));
         wr16le(f + 19, (uint32_t)(uint16_t)std::lround(t.hSpeed * 100)); wr16le(f + 21, (uint32_t)std::lround(t.headingDeg * 100));
+        f[23] = (uint8_t)t.sats;
+        wr16le(f + 26, (uint32_t)(int16_t)std::lround(t.tempC * 100)); wr16le(f + 28, (uint32_t)(int16_t)std::lround(t.humidity * 100));
         f[30] = 0xFF; f[31] = 0xFF;
         const uint32_t cfg = sub == 0xC ? 11223u : sub == 0xD ? 4455u : 0u;
         wr32le(f + 41, cfg);
