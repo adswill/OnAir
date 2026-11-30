@@ -7442,3 +7442,802 @@ What is the core problem, or what do you want changed?	Mi a lényeges probléma,
 Troubleshooter (optional)	Hibaelhárító (nem kötelező)
 In the zip	A zip-ben
 Debug dump: the stacks of all threads	Hibakeresési kimenet: az összes szál veremei
+bw	sávsz.
+Fix	Rögzített
+Oman	Omán
+Peru	Peru
+Seam	Varrat
+down	le
+east	kelet
+pace	tempó
+role	szerep
+west	nyugat
+Chile	Chile
+Clean	Tiszta
+Egypt	Egyiptom
+India	India
+Italy	Olaszország
+Kenya	Kenya
+Later	Később
+Needs	Szükséges
+Qatar	Katar
+Spain	Spanyolország
+armed	élesítve
+nodes	csomópont
+north	észak
+south	dél
+Africa	Afrika
+Basics	Alapok
+France	Franciaország
+Got it	Értettem
+Greece	Görögország
+Israel	Izrael
+Kuwait	Kuvait
+Latvia	Lettország
+Layout	Elrendezés
+MW, SW	MW, SW
+Mexico	Mexikó
+Norway	Norvégia
+Russia	Oroszország
+Serbia	Szerbia
+Sweden	Svédország
+Turkey	Törökország
+basics	alapok
+Analyse	Elemzés
+Austria	Ausztria
+Back to	Vissza ide:
+Bahrain	Bahrein
+Belarus	Fehéroroszország
+Belgium	Belgium
+Croatia	Horvátország
+Current	Aktuális
+Czechia	Csehország
+Denmark	Dánia
+Docking	Dokkolás
+Estonia	Észtország
+Finland	Finnország
+GCOM-C1	GCOM-C1
+GCOM-W1	GCOM-W1
+Gain dB	Erősítés dB
+HF MFSK	HF MFSK
+Hungary	Magyarország
+Iceland	Izland
+Ireland	Írország
+Lessons	Leckék
+Morocco	Marokkó
+Nearest	Legközelebbi
+Nigeria	Nigéria
+RC link	RC-kapcsolat
+Romania	Románia
+Ukraine	Ukrajna
+Use GPU	GPU használata
+Vietnam	Vietnam
+cut off	levágva
+present	jelen
+relayed	továbbítva
+started	elindítva
+Bulgaria	Bulgária
+Colombia	Kolumbia
+Continue	Folytatás
+Controls	Vezérlők
+DMSP RTD	DMSP RTD
+Dropouts	Kiesések
+Fix more	Még rögzítés
+Malaysia	Malajzia
+Pakistan	Pakisztán
+Playing 	Lejátszás 
+Portugal	Portugália
+Scanning	Keresés
+Slovakia	Szlovákia
+Slovenia	Szlovénia
+Thailand	Thaiföld
+Too slow	Túl lassú
+Turn off	Kikapcsolás
+Watch TV	TV nézése
+aligning	igazítás
+mean SNR	átlagos SNR
+of slots	rés
+(network)	(hálózat)
+(skipped)	(kihagyva)
+Argentina	Argentína
+Cells, 3G	Cellák, 3G
+Coherence	Koherencia
+Combining	Összevonás
+Delivered	Kézbesítve
+Drift ppm	Eltolódás ppm
+Ham radio	Amatőr rádió
+Indonesia	Indonézia
+Kanopus-V	Kanopus-V
+Keys held	Lenyomott billentyűk
+New group	Új csoport
+Offset Hz	Eltolás Hz
+Singapore	Szingapúr
+Starts at	Kezdés
+Tuned MHz	Hangolt MHz
+link gaps	kapcsolati rések
+Bangladesh	Banglades
+Centre MHz	Középfrekvencia MHz
+Edit group	Csoport szerkesztése
+Everything	Minden
+FT8 basics	FT8 alapok
+Luxembourg	Luxemburg
+More tools	További eszközök
+Save group	Csoport mentése
+Undock all	Összes leválasztása
+Your radio	Az Ön rádiója
+delivering	kézbesítés
+north-east	északkelet
+north-west	északnyugat
+south-east	délkelet
+south-west	délnyugat
+A long wire	Hosszú drót
+Cable, OFDM	Kábel, OFDM
+Datasets...	Adatkészletek...
+Direct Mode	Közvetlen mód
+EchoLink...	EchoLink...
+First steps	Első lépések
+HF ARQ, FSK	HF ARQ, FSK
+HF FEC, FSK	HF FEC, FSK
+Load layout	Elrendezés betöltése
+Mismatch dB	Eltérés dB
+Modes shown	Megjelenített módok
+Mouse wheel	Egérgörgő
+Netherlands	Hollandia
+New Zealand	Új-Zéland
+No file at 	Nincs fájl itt: 
+Phase track	Fáziskövetés
+Philippines	Fülöp-szigetek
+Recalibrate	Újrakalibrálás
+Show hidden	Rejtettek megjelenítése
+South Korea	Dél-Korea
+Switzerland	Svájc
+Type a name	Adjon meg nevet
+Voice scout	Hangkereső
+Window tour	Ablakok bemutatása
+frame build	keretépítés
+modes shown	megjelenített módok
+none ticked	egy sincs bejelölve
+process CPU	folyamat CPU
+%.1f deg/hop	%.1f fok/ugrás
+, on battery	, akkumulátorról
+Add a radio…	Rádió hozzáadása…
+CUSTOM MODES	EGYÉNI MÓDOK
+Group radios	Rádiók csoportosítása
+LAN swarm...	LAN-raj...
+MetOp-SG DDB	MetOp-SG DDB
+More lessons	További leckék
+Open the map	Térkép megnyitása
+Radar pulses	Radarimpulzusok
+Radio centre	Rádióközpont
+Saral L-band	Saral L-sáv
+Saudi Arabia	Szaúd-Arábia
+Saved groups	Mentett csoportok
+Scheduler...	Ütemező...
+Set the gain	Erősítés beállítása
+South Africa	Dél-Afrika
+TX studio...	Adó stúdió...
+UHF, wide FM	UHF, széles FM
+Wireshark...	Wireshark...
+Your station	Az Ön állomása
+measuring...	mérés...
+%d of %d done	%d / %d kész
+(some hidden)	(néhány rejtett)
+Choose a mode	Válasszon módot
+Delete layout	Elrendezés törlése
+HF ALE, 8-PSK	HF ALE, 8-PSK
+HF FSK, 96 Bd	HF FSK, 96 Bd
+Interests: %s	Érdeklődési körök: %s
+Measure again	Újramérés
+NFM, 12.5 kHz	NFM, 12,5 kHz
+Oceansat-2 DB	Oceansat-2 DB
+Recordings...	Felvételek...
+Satellite, IP	Műhold, IP
+Scan and hunt	Keresés és vadászat
+Signal Lab...	Jellab...
+Spino cubesat	Spino kockaműhold
+Undo##gnsspos	Visszavonás##gnsspos
+Weather radar	Időjárási radar
+callback gaps	visszahívási rések
+for your goal	a céljához
+identify only	csak azonosítás
+ring overflow	gyűrűpuffer-túlcsordulás
+A loop antenna	Hurokantenna
+Busiest relays	Legforgalmasabb átjátszók
+EOS DB (Terra)	EOS DB (Terra)
+ESP32, 2.4 GHz	ESP32, 2,4 GHz
+Find and watch	Keresés és figyelés
+For your goals	Az Ön céljaihoz
+HF 12-tone PSK	HF 12 hangú PSK
+Keep frequency	Frekvencia megtartása
+Only my region	Csak a körzetem
+Open a scanner	Pásztázó megnyitása
+Place: skipped	Hely: kihagyva
+Propagation...	Terjedés...
+Save layout as	Elrendezés mentése másként
+Skip this step	Lépés kihagyása
+Total span MHz	Teljes sáv MHz
+Tune it for me	Hangolás helyettem
+Yes, reset all	Igen, mindent visszaállít
+diversity pair	diverzitáspár
+heard directly	közvetlenül hallva
+not delivering	nem kézbesít
+the computer's	a számítógép
+%llu bytes lost	%llu bájt elveszett
+Cells, CDMA2000	Cellák, CDMA2000
+Cells, TD-SCDMA	Cellák, TD-SCDMA
+Change my goals	Céljaim módosítása
+Change the mode	Mód módosítása
+Custom decoders	Egyéni dekóderek
+Drone telemetry	Drón-telemetria
+Erminaz cubesat	Erminaz kockaműhold
+Favourites only	Csak a kedvencek
+GOES MDL frames	GOES MDL keretek
+HF packet, OFDM	HF csomag, OFDM
+Integrations...	Integrációk...
+Lesson %d of %d	%d. lecke / %d
+Lucky-7 cubesat	Lucky-7 kockaműhold
+Mode Builder...	Módszerkesztő...
+Nothing matches	Nincs találat
+Pagers, 169 MHz	Személyhívók, 169 MHz
+Receiving well.	Jó a vétel.
+Scan everything	Mindent pásztáz
+Signal detected	Jel észlelve
+Start it for me	Indítás helyettem
+Start listening	Hallgatás indítása
+Use this folder	Ezt a mappát használja
+connected parts	csatlakoztatott részek
+e.g. 5x RTL-SDR	pl. 5 db RTL-SDR
+, window covered	, ablak takarásban
+AWS MWR, 1.7 GHz	AWS MWR, 1,7 GHz
+Chat, 433.92 MHz	Csevegés, 433,92 MHz
+China, mobile TV	Kína, mobil TV
+Conversations...	Beszélgetések...
+EME, 144.120 MHz	EME, 144,120 MHz
+FM and DAB radio	FM és DAB rádió
+FT8 / FT4 / WSPR	FT8 / FT4 / WSPR
+Find TV channels	TV-csatornák keresése
+From other modes	Más módokból
+Geoscan cubesats	Geoscan kockaműholdak
+Get me listening	Hallgatás elindítása
+Japan, satellite	Japán, műhold
+NFM, 2 m / 70 cm	NFM, 2 m / 70 cm
+Pulsars, 408 MHz	Pulzárok, 408 MHz
+Record the sound	Hang rögzítése
+STEREO high rate	STEREO nagy sebesség
+Tune by clicking	Hangolás kattintással
+Type a frequency	Adjon meg frekvenciát
+Weather pictures	Időjárási képek
+needs two radios	két rádiót igényel
+none found (yet)	(még) nincs találat
+Aircraft, 978 MHz	Repülőgép, 978 MHz
+Data link, L band	Adatkapcsolat, L-sáv
+Feeds and network	Csatornák és hálózat
+GK-2A CDAS frames	GK-2A CDAS keretek
+HF ARQ, 1800 baud	HF ARQ, 1800 baud
+HF broadcast, FSK	HF műsorszórás, FSK
+LF telegrams, FSK	LF táviratok, FSK
+MetOp X-band dump	MetOp X-sávú letöltés
+Mobile TV, S band	Mobil TV, S-sáv
+Network radio: ok	Hálózati rádió: rendben
+Oceansat-3 L-band	Oceansat-3 L-sáv
+Over the spectrum	A spektrum felett
+Paragliders, LoRa	Sikernyernyősök, LoRa
+Proba S-band dump	Proba S-sávú letöltés
+Record and replay	Rögzítés és visszajátszás
+Saral X-band dump	Saral X-sávú letöltés
+Satellite, L-band	Műhold, L-sáv
+Start the lessons	Leckék indítása
+TDMA link, 25 kHz	TDMA-kapcsolat, 25 kHz
+%.1f%% of set rate	a beállított sebesség %.1f%%-a
+Aircraft tone call	Repülőgépek hangjelzése
+Antenna rotator...	Antennaforgató...
+End of train, FFSK	Vonatvég, FFSK
+Forget my progress	Haladásom törlése
+GOES CDA telemetry	GOES CDA telemetria
+HF ARQ, 14.080 MHz	HF ARQ, 14,080 MHz
+HF FSK, 36 / 50 Bd	HF FSK, 36 / 50 Bd
+HF data modem, PSK	HF adatmodem, PSK
+HF data modem, QAM	HF adatmodem, QAM
+Hide all except...	Mindent elrejt, kivéve...
+Ident, 190-535 kHz	Azonosító, 190-535 kHz
+IoT, 868 / 902 MHz	IoT, 868 / 902 MHz
+JPSS HRD (NOAA-21)	JPSS HRD (NOAA-21)
+LE Audio broadcast	LE Audio műsorszórás
+LPWAN, header only	LPWAN, csak fejléc
+Landsat 8/9 S-band	Landsat 8/9 S-sáv
+Landsat 8/9 X-band	Landsat 8/9 X-sáv
+Listen to FM radio	FM rádió hallgatása
+MUSE, 16:9 picture	MUSE, 16:9 kép
+Open Passes for me	Átvonulások megnyitása helyettem
+Over the waterfall	A vízesés felett
+Read the waterfall	Vízesés értelmezése
+Record the samples	Minták rögzítése
+Road toll, 5.8 GHz	Útdíj, 5,8 GHz
+Satellite carriers	Műholdas vivőjelek
+Slow CW, 137.5 kHz	Lassú CW, 137,5 kHz
+Trunking and voice	Trunking és hang
+Use the receiver's	A vevő
+(star a mode below)	(jelöljön meg lent egy módot)
+AM / SSB + decoders	AM / SSB + dekóderek
+Aircraft on the map	Repülőgépek a térképen
+Antenna designer...	Antennatervező...
+EOS DB (Aqua, Aura)	EOS DB (Aqua, Aura)
+GK-2A UHRIT, X-band	GK-2A UHRIT, X-sáv
+HF ARQ / FEC, D-PSK	HF ARQ / FEC, D-PSK
+HF data, pilot only	HF adat, csak pilot
+IoT uplink, hopping	IoT feltöltés, ugrálás
+No tour, just start	Bemutató nélkül, indítás
+Open the map for me	Térkép megnyitása helyettem
+Proba-V X-band dump	Proba-V X-sávú letöltés
+Rate per radio Msps	Sebesség rádiónként Msps
+Reset docked layout	Dokkolt elrendezés visszaállítása
+Sensors, 433.92 MHz	Érzékelők, 433,92 MHz
+Set the gain for me	Erősítés beállítása helyettem
+Shared channel list	Megosztott csatornalista
+Slow CW, 10.140 MHz	Lassú CW, 10,140 MHz
+SmartNet, SmartZone	SmartNet, SmartZone
+Switch to FM for me	Váltás FM-re helyettem
+Switch to TV for me	Váltás TV-re helyettem
+The mode's own step	A mód saját lépése
+What the setup does	Mit csinál a beállítás
+Window tour instead	Ablakok bemutatása inkább
+a 1030 MHz vertical	egy 1030 MHz-es függőleges
+a loop or long wire	egy hurok vagy hosszú drót
+flood amplification	árvízszerű erősítés
+for example Vilnius	például Vilnius
+Cosmic noise, 30 MHz	Kozmikus zaj, 30 MHz
+From the signal time	A jel idejéből
+HF data modem, 8-PSK	HF adatmodem, 8-PSK
+India and South Asia	India és Dél-Ázsia
+Network radio: check	Hálózati rádió: ellenőrzés
+OnAir will start in:	Az OnAir ennyi idő múlva indul:
+Scatter, 144.140 MHz	Scatter, 144,140 MHz
+Switch to AIS for me	Váltás AIS-re helyettem
+Switch to FT8 for me	Váltás FT8-ra helyettem
+Train dispatch, FFSK	Vonatdiszpécser, FFSK
+United Arab Emirates	Egyesült Arab Emírségek
+Voice codec disabled	Hangkodek letiltva
+Voice, channels 1-88	Hang, 1–88. csatorna
+all carriers, L-band	összes vivő, L-sáv
+27 MHz, AM / FM / SSB	27 MHz, AM / FM / SSB
+BPSK / QPSK, any rate	BPSK / QPSK, bármely sebesség
+Backup and restore...	Mentés és visszaállítás...
+HF ARQ, multi-carrier	HF ARQ, többvivős
+L5 navigation message	L5 navigációs üzenet
+Local (this computer)	Helyi (ez a számítógép)
+STDMA link, 136.9 MHz	STDMA-kapcsolat, 136,9 MHz
+The big readout shows	A nagy kijelző mutatja
+a long wire or a loop	egy hosszú drót vagy hurok
+(click a window first)	(először kattintson egy ablakra)
+(no other radio found)	(nincs másik rádió)
+1200 bit/s burst on FM	1200 bit/s-os burst FM-en
+2.4 GHz, channel 0-125	2,4 GHz, 0–125. csatorna
+Add a network radio...	Hálózati rádió hozzáadása...
+Arktika-M RDAS, X-band	Arktika-M RDAS, X-sáv
+Calibrate frequency...	Frekvencia kalibrálása...
+Contactless, 13.56 MHz	Érintésmentes, 13,56 MHz
+Country not recognised	Az ország nem ismert
+Decode ham radio modes	Amatőr rádiós módok dekódolása
+Diversity pair running	Diverzitáspár fut
+Elektro-L RDAS, X-band	Elektro-L RDAS, X-sáv
+GOES GVAR (recordings)	GOES GVAR (felvételek)
+Good. AIS is selected.	Rendben. Az AIS ki van választva.
+Good. The map is open.	Rendben. A térkép meg van nyitva.
+IoT mesh, headers only	IoT-háló, csak fejlécek
+Oceansat-3 X-band dump	Oceansat-3 X-sávú letöltés
+Platform data, 401 MHz	Platform adatok, 401 MHz
+Switch back to Classic	Vissza a klasszikus nézetre
+Switch to ADS-B for me	Váltás ADS-B-re helyettem
+Waterfall and spectrum	Vízesés és spektrum
+Wheel notches per step	Görgő fokozatok lépésenként
+You can still pick it.	Még kiválaszthatja.
+nRF24 / ESP32 radio...	nRF24 / ESP32 rádió...
+2 m / 70 cm, FM + CTCSS	2 m / 70 cm, FM + CTCSS
+6 m scatter, 50.230 MHz	6 m scatter, 50,230 MHz
+Fengyun-3 MERSI, X-band	Fengyun-3 MERSI, X-sáv
+From the computer clock	A számítógép órájából
+Identification only, HF	Csak azonosítás, HF
+JPSS HRD (NPP, NOAA-20)	JPSS HRD (NPP, NOAA-20)
+Light aircraft, 868 MHz	Könnyű repülőgépek, 868 MHz
+Lightning, below 30 MHz	Villámlás, 30 MHz alatt
+Mesh radio, header only	Mesh rádió, csak fejléc
+Moved: use Signal check	Áthelyezve: használja a Jelellenőrzést
+Narrow-band ISDB, Japan	Keskenysávú ISDB, Japán
+Packet radio, sync only	Csomagrádió, csak szinkron
+Pick at least 2 radios.	Válasszon legalább 2 rádiót.
+RC link, structure only	RC-kapcsolat, csak szerkezet
+S-band CCSDS satellites	S-sávú CCSDS műholdak
+Vehicle safety, 5.9 GHz	Járműbiztonság, 5,9 GHz
+balloon packet, 9600 bd	léggömbcsomag, 9600 Bd
+search modes and groups	módok és csoportok keresése
+Airband (aircraft voice)	Légisáv (repülőgépes hang)
+Airport data link, 5 GHz	Repülőtéri adatkapcsolat, 5 GHz
+Arktika-M GGAK telemetry	Arktika-M GGAK telemetria
+Compatible with my radio	Kompatibilis a rádiómmal
+GeoNetCast files, C-band	GeoNetCast fájlok, C-sáv
+Glider trackers, 868 MHz	Vitorlázórepülő-követők, 868 MHz
+Landing system data, VHF	Leszállórendszer adatok, VHF
+None saved for this mode	Ehhez a módhoz nincs mentés
+Playlists, HLS, UDP, RTP	Lejátszási listák, HLS, UDP, RTP
+Restore the default view	Alapértelmezett nézet visszaállítása
+Single points of failure	Egyetlen meghibásodási pont
+Switch to Airband for me	Váltás légisávra helyettem
+Track aircraft and ships	Repülőgépek és hajók követése
+Weather images, 1679 MHz	Időjárási képek, 1679 MHz
+Weather images, 1691 MHz	Időjárási képek, 1691 MHz
+Weather images, 1697 MHz	Időjárási képek, 1697 MHz
+a 45 cm dish with an LNB	egy 45 cm-es parabola LNB-vel
+balise up-link 4.234 MHz	balise feltöltés 4,234 MHz
+the computer's time zone	a számítógép időzónája
+Amateur balloons, 434 MHz	Amatőr léggömbök, 434 MHz
+Click to make a favourite	Kattintson a kedvencként való megjelöléshez
+Inland waterways, 1200 Bd	Belvízi utak, 1200 Bd
+Keyboard chat, 14.075 MHz	Billentyűzetes csevegés, 14,075 MHz
+LoRa mesh, structure only	LoRa háló, csak szerkezet
+Looking for the signal...	Jel keresése...
+Maximal-ratio (adds both)	Maximális arány (mindkettőt összeadja)
+Microwave beacons, 10 GHz	Mikrohullámú jeladók, 10 GHz
+Open the General receiver	Általános vevő megnyitása
+Satellites, 436 / 868 MHz	Műholdak, 436 / 868 MHz
+South and Central America	Dél- és Közép-Amerika
+USB, fixed HF frequencies	USB, rögzített HF frekvenciák
+VLF stations, 15 - 30 kHz	VLF adók, 15–30 kHz
+Vehicle sidelink, 5.9 GHz	Jármű oldalirányú kapcsolat, 5,9 GHz
+a 137 MHz V-dipole or QFH	egy 137 MHz-es V-dipól vagy QFH
+a long wire or large loop	egy hosszú drót vagy nagy hurok
+ is open now: tuned there.	 most meg van nyitva: oda hangolva.
+446 MHz, NFM + CTCSS / DCS	446 MHz, NFM + CTCSS / DCS
+All your lessons are done.	Minden leckéjét befejezte.
+Any TV standard, automatic	Bármely TV-szabvány, automatikus
+Digital video generator...	Digitális videógenerátor...
+Favourite: click to remove	Kedvenc: kattintson az eltávolításhoz
+GOES GRB pictures, 1.7 GHz	GOES GRB képek, 1,7 GHz
+Good. You set the squelch.	Jó. Beállította a zajzárat.
+NOAA GAC dump (recordings)	NOAA GAC letöltés (felvételek)
+Train telemetry, 457.9 MHz	Vonattelemetria, 457,9 MHz
+Video link, structure only	Videokapcsolat, csak szerkezet
+Weather images, 1687.5 MHz	Időjárási képek, 1687,5 MHz
+Weather images, 1695.4 MHz	Időjárási képek, 1695,4 MHz
+Bookmarked. Click to remove	Könyvjelzőzve. Kattintson az eltávolításhoz
+Fengyun-3 pictures, 1.7 GHz	Fengyun-3 képek, 1,7 GHz
+Good. Automatic gain is on.	Jó. Az automatikus erősítés be van kapcsolva.
+Himawari full discs, C-band	Himawari teljes korongok, C-sáv
+Light aircraft, 869.525 MHz	Könnyű repülőgépek, 869,525 MHz
+Meteor scatter, 144.140 MHz	Meteor scatter, 144,140 MHz
+Modes you pick appear here.	A kiválasztott módok itt jelennek meg.
+NOAA DSB / TIP (recordings)	NOAA DSB / TIP (felvételek)
+Show guessed links (dashed)	Becsült kapcsolatok mutatása (szaggatott)
+Use the best pair for a fix	A legjobb páros használata a rögzítéshez
+Waiting for you to do it...	Várakozás, hogy Ön elvégezze...
+Weather images, 1692.14 MHz	Időjárási képek, 1692,14 MHz
+a dish with a universal LNB	egy parabola univerzális LNB-vel
+HF tactical data link, tones	HF taktikai adatkapcsolat, hangok
+Listen to aircraft (airband)	Repülőgépek hallgatása (légisáv)
+Meteosat SEVIRI raw, 1.7 GHz	Meteosat SEVIRI nyers, 1,7 GHz
+Moved: use the Sweep scanner	Áthelyezve: használja a Söprő pásztázót
+No antenna, or I do not know	Nincs antenna, vagy nem tudom
+OnAir keeps the mode it has.	Az OnAir megtartja a jelenlegi módját.
+Place: %s, ITU region %d, %s	Hely: %s, ITU-régió %d, %s
+Platform messages, 402.3 MHz	Platformüzenetek, 402,3 MHz
+Selection (the better radio)	Kijelölés (a jobb rádió)
+Use this position##gnssoffer	Ezen a helyzeten##gnssoffer
+a 466 MHz vertical, open sky	egy 466 MHz-es függőleges, szabad égbolt
+Automatic scan not possible: 	Automatikus keresés nem lehetséges: 
+Ctrl+D opens Report a problem	A Ctrl+D a Hiba jelentése ablakot nyitja meg
+Diversity pair (weak signals)	Diverzitáspár (gyenge jelek)
+Good. You changed the volume.	Jó. Megváltoztatta a hangerőt.
+Listening frequency (the VFO)	Hallgatási frekvencia (a VFO)
+Meteor HRPT pictures, 1.7 GHz	Meteor HRPT képek, 1,7 GHz
+Not with the touch interface.	Érintőfelülettel nem működik.
+Open the sweep scanner for me	Söprő pásztázó megnyitása helyettem
+Satellites and weather images	Műholdak és időjárási képek
+a group with this name exists	ilyen nevű csoport már létezik
+an L-band patch with open sky	egy L-sávú patch antenna szabad égbolttal
+its loss would cut off nodes:	ha kiesne, csomópontok maradnának le:
+NOAA APT pictures (recordings)	NOAA APT képek (felvételek)
+Timestamps in logs and exports	Időbélyegek a naplókban és exportokban
+What do you want to listen to?	Mit szeretne hallgatni?
+%llu samples of the stream lost	%llu minta veszett el a folyamból
+A discone is poor below 25 MHz.	A discone 25 MHz alatt gyenge.
+Browse all modes as buttons (M)	Összes mód böngészése gombokként (M)
+FM SINAD: SINAD, THD, deviation	FM SINAD: SINAD, THD, lökésszélesség
+Lightning map, several stations	Villámtérkép, több állomás
+Marine VHF (ships and harbours)	Tengeri VHF (hajók és kikötők)
+NOAA HRPT pictures (recordings)	NOAA HRPT képek (felvételek)
+No analysis plots in this mode.	Ebben a módban nincsenek elemzőgörbék.
+Show the spectrum and waterfall	Spektrum és vízesés megjelenítése
+Stopped. Press Start to listen.	Leállítva. Nyomja meg az Indítás gombot a hallgatáshoz.
+Target: %.3f MHz (now %.3f MHz)	Cél: %.3f MHz (most %.3f MHz)
+Tune the receiver to the centre	Hangolja a vevőt a középre
+0 = automatic (2.4 for RTL-SDRs)	0 = automatikus (2,4 az RTL-SDR-eknél)
+462 / 467 MHz, NFM + CTCSS / DCS	462 / 467 MHz, NFM + CTCSS / DCS
+A discone is poor above 1.3 GHz.	A discone 1,3 GHz felett gyenge.
+Analog trunking, control channel	Analóg trunking, vezérlőcsatorna
+Digital voice, 12.5 kHz, 2 slots	Digitális hang, 12,5 kHz, 2 időrés
+Fold the controls panel to icons	Vezérlőpanel összecsukása ikonokra
+Good. The sweep scanner is open.	Jó. A söprő pásztázó meg van nyitva.
+Good. You changed the bandwidth.	Jó. Megváltoztatta a sávszélességet.
+HF weak-signal chat, 4/8/16 baud	HF gyengejeles csevegés, 4/8/16 Bd
+Modes with no GPU stage##gpunone	Módok GPU-fokozat nélkül##gpunone
+Phase noise: L(f), spurs, jitter	Fáziszaj: L(f), spurious, jitter
+Show (UTC) / (local) after times	Időpontok után (UTC) / (helyi) mutatása
+Well done. You changed the mode.	Szép munka. Megváltoztatta a módot.
+Where does the signal come from?	Honnan jön a jel?
+search: FT8, LoRa, APRS, 1090...	keresés: FT8, LoRa, APRS, 1090...
+Good. The next passes are listed.	Jó. A következő átvonulások listázva vannak.
+No radio yet: use the test signal	Még nincs rádió: használja a tesztjelet
+Weather radio (NOAA, 162.550 MHz)	Időjárási rádió (NOAA, 162,550 MHz)
+Well done. You tuned to %.3f MHz.	Szép munka. %.3f MHz-re hangolt.
+a tracked dish with a 1.7 GHz LNA	egy követő parabola 1,7 GHz-es LNA-val
+IoT, EU868 / US915 / AS923 / EU433	IoT, EU868 / US915 / AS923 / EU433
+WAAS, EGNOS, MSAS, GAGAN, 1575 MHz	WAAS, EGNOS, MSAS, GAGAN, 1575 MHz
+A dipole is poor at this frequency.	A dipól ezen a frekvencián gyenge.
+DMR, P25, NXDN, D-STAR... automatic	DMR, P25, NXDN, D-STAR... automatikus
+Font look (applies after a restart)	Betűkészlet megjelenése (újraindítás után lép életbe)
+Music and news from local stations.	Zene és hírek a helyi adókról.
+Show the status line above the tabs	Állapotsor megjelenítése a fülek felett
+The small whip is poor above 1 GHz.	A kis ostor 1 GHz felett gyenge.
+Well done. The receiver is running.	Szép munka. A vevő fut.
+balloon / satellite pictures, 70 cm	léggömb / műholdas képek, 70 cm
+A dipole (two rods in a V or a line)	Dipól (két rúd V alakban vagy egy vonalban)
+Could not download the station list.	Az állomáslistát nem sikerült letölteni.
+Good. You know how to spot a signal.	Jó. Tudja, hogyan ismerje fel a jelet.
+KAPP: KAAL packet data, 100 kHz wide	KAPP: KAAL csomagadat, 100 kHz széles
+Radios, lowest slice first (2 to 5):	Rádiók, a legalacsonyabb szelet elöl (2–5):
+a 1090 MHz collinear or ground plane	egy 1090 MHz-es kollineáris vagy földsík
+a 60 cm dish or larger with a Ku LNB	egy legalább 60 cm-es parabola Ku LNB-vel
+a 978 MHz vertical, outside and high	egy 978 MHz-es függőleges, kint és magasan
+All set. This is what OnAir will use:	Minden készen áll. Ezt fogja használni az OnAir:
+Below your horizon from your location	A horizonton a helyéről nézve alul
+Make a diversity pair from two radios	Diverzitáspár készítése két rádióból
+No station within 500 km in the list.	A listában nincs 500 km-en belüli állomás.
+The small whip is poor on short wave.	A kis ostor rövidhullámon gyenge.
+USRP: a laboratory-grade transceiver.	USRP: laboratóriumi minőségű adóvevő.
+Well done. You are on FM at %.3f MHz.	Szép munka. FM-en van, %.3f MHz-en.
+Ships on a map (AIS) and marine radio.	Hajók a térképen (AIS) és tengeri rádió.
+an L-band patch aimed at the satellite	egy L-sávú patch antenna a műhold felé irányítva
+Link gaps: %.2f s in %llu gaps, last %s	Kapcsolati rések: %.2f s, %llu résben, utolsó %s
+Target: %.1f to %.1f MHz (now %.3f MHz)	Cél: %.1f–%.1f MHz (most %.3f MHz)
+rtl_tcp: %.1f Mbit/s, %.2f of %.2f Msps	rtl_tcp: %.1f Mbit/s, %.2f / %.2f Msps
+FSK analyser: baud, levels, shift, index	FSK elemző: baud, szintek, eltolás, index
+Ham radio, 2 m (SSB and FM, 144.200 MHz)	Amatőr rádió, 2 m (SSB és FM, 144,200 MHz)
+Arriving from the radio: not measured yet	A rádióból érkezik: még nincs mérve
+CAT 021, 048, 062 over UDP or from a file	CAT 021, 048, 062 UDP-n vagy fájlból
+Your radio works: the receiver ran on it.	A rádiója működik: a vevő futott rajta.
+a loop or long wire, far from electronics	egy hurok vagy hosszú drót, távol az elektronikától
+a vertical or dipole, quarter wave %.2f m	függőleges vagy dipól, negyedhullám %.2f m
+Custom step in Hz (0: the mode's own step)	Egyéni lépésköz Hz-ben (0: a mód saját lépésköze)
+Fold the spectrum and waterfall to a strip	Spektrum és vízesés összecsukása sávba
+The small antenna that came with the radio	A rádióhoz kapott kis antenna
+Your HF antenna is poor at this frequency.	A HF antennája ezen a frekvencián gyenge.
+a vertical or dipole, quarter wave %.0f cm	függőleges vagy dipól, negyedhullám %.0f cm
+A long wire is good for short wave and FT8.	A hosszú drót jó rövidhullámra és FT8-ra.
+Callback gaps: %.2f s in %llu gaps, last %s	Visszahívási rések: %.2f s, %llu résben, utolsó %s
+Kept for this mode; Load layout lists them.	Ehhez a módhoz megtartva; az Elrendezés betöltése listázza őket.
+Station position updated from the GNSS fix.	Az állomás helyzete frissítve a GNSS-rögzítésből.
+Without an antenna almost nothing is heard.	Antenna nélkül szinte semmi sem hallható.
+stop the receiver to change a running group	állítsa le a vevőt a futó csoport módosításához
+A discone (a cone of rods, usually outdoors)	Discone (rúdkúp, általában kint)
+Good. Now run the channel scan in the panel.	Jó. Most indítsa el a csatornakeresést a panelen.
+MER meter: modulation, symbol rate, MER, EVM	MER-mérő: moduláció, szimbólumsebesség, MER, EVM
+PAPR: crest factor and CCDF against Gaussian	PAPR: csúcstényező és CCDF Gauss-eloszláshoz képest
+Streamer mode: location and addresses hidden	Streamer mód: hely és címek elrejtve
+a dish of 1.2 m or larger with a 1.7 GHz LNA	legalább 1,2 m-es parabola 1,7 GHz-es LNA-val
+a dish of 80 cm or larger with a 1.7 GHz LNA	legalább 80 cm-es parabola 1,7 GHz-es LNA-val
+AFSK tuner: tones, twist, deviation per burst	AFSK hangoló: hangok, twist, lökésszélesség burstönként
+Driver and permission notes for this computer	Illesztőprogram- és jogosultsági megjegyzések ehhez a számítógéphez
+Free digital TV from the nearest transmitter.	Ingyenes digitális TV a legközelebbi adótól.
+Noise figure: Y-factor, NF for the source ENR	Zajszám: Y-faktor, NF a forrás ENR-jéhez
+Noise floor: sub-band floors, rises, baseline	Zajpadló: sávalsó zajszintek, emelkedések, alapvonal
+Well done. You tuned to %.3f MHz by clicking.	Szép munka. Kattintással %.3f MHz-re hangolt.
+a loop within a few centimetres of the reader	egy hurok néhány centiméteren belül az olvasótól
+Input health: level, clipping, DC, IQ mismatch	Bemenet állapota: szint, clipping, DC, IQ-eltérés
+KAWS: HF weak-signal chat and beacons, 2.4 kHz	KAWS: HF gyengejeles csevegés és jeladók, 2,4 kHz
+Noise locator: impulse rate, repetition, level	Zajkereső: impulzusgyakoriság, ismétlődés, szint
+PTT logger: transmissions, lengths, duty cycle	PTT-napló: adások, hosszak, kitöltési tényező
+Put everything the fix changed back as it was.	Állítson vissza mindent a rögzítés előtti állapotba.
+SSB test: carrier, opposite sideband, IMD3/5/7	SSB teszt: vivő, ellenkező oldalsáv, IMD3/5/7
+Well done. You are on the airband at %.3f MHz.	Szép munka. A légisávon van, %.3f MHz-en.
+a 137 MHz V-dipole or QFH, right-hand circular	egy 137 MHz-es V-dipól vagy QFH, jobbkörüleges
+A loop is good for long, medium and short wave.	A hurok jó hosszú-, közép- és rövidhullámra.
+Arriving from the radio: %.1f%% of the set rate	A rádióból érkezik: a beállított sebesség %.1f%%-a
+KAFT: KAAL file transfer, 200 kHz to 1 MHz wide	KAFT: KAAL fájlátvitel, 200 kHz–1 MHz széles
+Birdie finder: persistent carriers, level, drift	Madárkereső: állandó vivők, szint, eltolódás
+Click to bookmark this frequency, mode and filter	Kattintson a frekvencia, a mód és a szűrő könyvjelzőzéséhez
+Community data (OurAirports), not for navigation.	Közösségi adatok (OurAirports), navigációra nem alkalmas.
+Look around the spectrum and try modes as you go.	Nézzen körül a spektrumban, és közben próbáljon ki módokat.
+No mode matches. Clear the search or the filters.	Nincs találat. Törölje a keresést vagy a szűrőket.
+Not used in your region, for recordings or travel	Az Ön térségében nem használt, felvételekhez vagy utazáshoz
+Open the help page for this radio in your browser	Ennek a rádiónak a súgóoldalának megnyitása a böngészőben
+Satellite passes, amateur and weather satellites.	Műholdas átvonulások, amatőr és időjárási műholdak.
+bladeRF: a wideband transceiver for advanced use.	bladeRF: széles sávú adóvevő haladó használatra.
+Planes on a map, and pilots talking to the towers.	Repülőgépek a térképen, és a pilóták beszélgetése a toronyokkal.
+Spectrum above the decoded views, or on their left	A spektrum a dekódolt nézetek felett vagy bal oldalukon
+Tx stability: key-up step, settling, drift, offset	Adó stabilitása: kulcsolás utáni lépés, beállás, eltolódás, eltérés
+Well done. You are on the FT8 frequency, %.3f MHz.	Szép munka. Az FT8-frekvencián van, %.3f MHz-en.
+Hopper analyser: hop rate, channels, spacing, dwell	Ugrálás-elemző: ugrássebesség, csatornák, távolság, tartózkodási idő
+IQ stream: %.6f MHz, %.6g Msps, %d-bit, %.1f Mbit/s	IQ-folyam: %.6f MHz, %.6g Msps, %d bites, %.1f Mbit/s
+KAIT: pictures in 10 s bursts, receive and transmit	KAIT: képek 10 s-os burstökben, vétel és adás
+LimeSDR: a wideband transceiver, 10 MHz to 3.5 GHz.	LimeSDR: széles sávú adóvevő, 10 MHz–3,5 GHz.
+Occupancy: busy channels, duty cycle, transmissions	Foglaltság: foglalt csatornák, kitöltési tényező, adások
+Ring overflow: %.2f s discarded %llu times, last %s	Gyűrűpuffer-túlcsordulás: %.2f s, %llu alkalommal eldobva, utolsó %s
+Tuned to %.1f MHz %s, the strongest of %d stations.	%.1f MHz-re hangolva %s, a(z) %d állomás közül a legerősebb.
+Your GNSS fix is %.0f km from the station position.	A GNSS-rögzítés %.0f km-re van az állomás helyzetétől.
+CW keying: wpm, dah ratio, gaps, weight, rise, chirp	CW kulcsolás: wpm, dah-arány, rések, súly, felfutás, chirp
+Frequency meter: offset, ppm, drift, Allan deviation	Frekvenciamérő: eltérés, ppm, eltolódás, Allan-szórás
+NFM meter: voice deviation, CTCSS tone and deviation	NFM-mérő: hangos lökésszélesség, CTCSS-hang és lökésszélesség
+Station position set from this GNSS fix: %.4f, %.4f.	Az állomás helyzete ebből a GNSS-rögzítésből: %.4f, %.4f.
+an active patch antenna with antenna power, open sky	aktív patch antenna antennatápellátással, szabad égbolt
+No usable GPU found: everything runs on the CPU. Why:	Nem található használható GPU: minden a CPU-n fut. Oka:
+None of this mode's satellites is above your horizon.	Ennek a módnak egyik műholdja sincs a horizont fölött.
+Spur finder: DC spike, images, harmonics, fixed spurs	Spurious-kereső: DC-csúcs, tükörképek, felharmonikusok, rögzített spurious
+Burst finder: frequency, length, bandwidth, repetition	Burst-kereső: frekvencia, hossz, sávszélesség, ismétlődés
+First start: looking for DAB stations, up to a minute.	Első indítás: DAB-állomások keresése, legfeljebb egy percig.
+No match. Type a locator or coordinates below instead.	Nincs találat. Adjon meg lent helyette lokátort vagy koordinátákat.
+Occupied bandwidth: 99 %, x dB, centre, adjacent power	Foglalt sávszélesség: 99 %, x dB, középpont, szomszédos teljesítmény
+Sweep wide bands and find what is on the air near you.	Pásztázza a széles sávokat, és keresse meg, mi adás a közelében.
+a 1090 MHz collinear or ground plane, outside and high	egy 1090 MHz-es kollineáris vagy földsík, kint és magasan
+Hermes Lite 2: a short-wave transceiver on the network.	Hermes Lite 2: hálózati rövidhullámú adóvevő.
+Quiet on the long and short waves, good indoors for HF.	Csendes a hosszú- és rövidhullámon, beltérben jó HF-re.
+First start: looking for FM stations, about two minutes.	Első indítás: FM-állomások keresése, körülbelül két percig.
+Good. ADS-B is selected. Open the map to see the planes.	Jó. Az ADS-B ki van választva. Nyissa meg a térképet a repülőgépek megtekintéséhez.
+No station list. Import navaids.csv on the Stations tab.	Nincs állomáslista. Importálja a navaids.csv fájlt az Állomások fülön.
+TV: %s, %d MHz channels.  Band plan: %s.  Time zone: %s.	TV: %s, %d MHz-es csatornák.  Sávterv: %s.  Időzóna: %s.
+The stock whip is fine for FM and strong local stations.	A gyári ostor megfelel FM-hez és erős helyi állomásokhoz.
+FT8 and other amateur data modes on the short-wave bands.	FT8 és más amatőr adatmódok a rövidhullámú sávokon.
+No signal found yet. Check the antenna and the frequency.	Még nincs jel. Ellenőrizze az antennát és a frekvenciát.
+Spectral kurtosis: clean share, pulsed and steady regions	Spektrális kurtózis: tiszta arány, impulzusos és állandó tartományok
+Glitches: dropped samples, zero runs, repeats, level steps	Hibák: kiesett minták, nullasorozatok, ismétlések, szintugrások
+Pilots and control towers talking, between 118 and 137 MHz.	Pilóták és irányítótornyok beszélgetése, 118–137 MHz között.
+Cloud pictures from weather satellites and weather balloons.	Felhőképek időjárási műholdakról és időjárási léggömbökről.
+Record IQ saves the raw signal to a file for later playback.	Az IQ-rögzítés a nyers jelet fájlba menti későbbi lejátszáshoz.
+Set your location to list the nearest stations (View > Map).	Adja meg a helyét a legközelebbi állomások listázásához (Nézet > Térkép).
+Intermod finder: products of strong signals and their verdict	Intermodulációs kereső: erős jelek szorzatai és azok megítélése
+Leave this step as it is and go on. Nothing is changed for it.	Hagyja így ezt a lépést, és folytassa. Nem változik semmi.
+A software-defined radio. OnAir talks to it through its driver.	Szoftveresen definiált rádió. Az OnAir az illesztőprogramján keresztül kommunikál vele.
+FT8 and other amateur radio data modes on the short-wave bands.	FT8 és más amatőr rádiós adatmódok a rövidhullámú sávokon.
+KAAL: digital voice with a station beacon, receive and transmit	KAAL: digitális hang állomásjeladóval, vétel és adás
+SpyServer: a radio shared by another computer over the network.	SpyServer: egy másik számítógép által hálózaton megosztott rádió.
+Getting the station list from OurAirports (public domain), once.	Az állomáslista lekérése egyszer az OurAirports-tól (közkincs).
+Weather satellite pictures and satellite passes over your place.	Időjárási műholdképek és műholdas átvonulások az Ön helyén.
+A transceiver controlled over CAT, with its sound card for audio.	CAT-on vezérelt adóvevő, a hangkártyáján keresztül hangzással.
+The spectrum scanner and the general receiver. Nothing is hidden.	A spektrumpásztázó és az általános vevő. Semmi sincs elrejtve.
+Wideband, about 25 MHz to 1.3 GHz. Good for airband and scanning.	Széles sáv, kb. 25 MHz–1,3 GHz. Jó légisávra és pásztázásra.
+A discone is weak below 25 MHz: for FT8 add a long wire or a loop.	A discone 25 MHz alatt gyenge: FT8-hoz tegyen hozzá hosszú drótot vagy hurkot.
+List the modes you hid in Modes shown (a search finds them anyway)	Sorolja fel a Megjelenített módokban elrejtett módokat (a keresés így is megtalálja őket)
+Music and news from local FM stations. The easiest place to start.	Zene és hírek a helyi FM-állomásokról. A legkönnyebb kezdés.
+That part is not in this layout: View > Layout > Sidebar shows it.	Ez a rész nincs ebben az elrendezésben: a Nézet > Elrendezés > Oldalsáv megjeleníti.
+Airspy: a sensitive receiver with low noise, good for weak signals.	Airspy: érzékeny, kis zajú vevő, jó gyenge jelekhez.
+Data folder (applies after a restart; existing files are not moved)	Adatmappa (újraindítás után lép életbe; a meglévő fájlok nem mozognak)
+Good when its length matches the band. Turn the rods for each band.	Jó, ha a hossza illeszkedik a sávhoz. Sávonként fordítsa el a rudakat.
+Well done. A recording is running; press Stop when you have enough.	Szép munka. Felvétel fut; ha elég volt, nyomja meg a Leállítás gombot.
+KAVB: KAAL video link, 1-2 MHz wide (no video decoder in this build)	KAVB: KAAL videokapcsolat, 1–2 MHz széles (ebben a verzióban nincs videódekóder)
+No radio chosen. Pick a radio, or the demo signal, then press Start.	Nincs kiválasztott rádió. Válasszon rádiót vagy a demójelet, majd nyomja meg az Indítást.
+No signal / Weak / Locked / Good: the same four steps in every mode.	Nincs jel / Gyenge / Zárva / Jó: ugyanez a négy lépés minden módban.
+Your radio is found. Start the receiver once to check that it opens.	A rádió megtalálva. Indítsa el egyszer a vevőt, hogy ellenőrizze a megnyitást.
+A wire many metres long. Good for short wave, needs an unun or tuner.	Több méter hosszú drót. Jó rövidhullámra, unun vagy hangoló kell hozzá.
+Append each new message to %s (a new file each day: name-YYYY-MM-DD).	Minden új üzenet hozzáfűzése ide: %s (naponta új fájl: név-ÉÉÉÉ-HH-NN).
+Only a relay byte or hash was seen: the node itself is not known yet.	Csak egy átjátszóbájt vagy hash látszik: maga a csomópont még nem ismert.
+Listen plays the demodulated sound. Volume and mute are on this strip.	A Hallgatás a demodulált hangot játssza le. A hangerő és a némítás ezen a sávon van.
+Planes (ADS-B) and ships (AIS) on a map, from the positions they send.	Repülőgépek (ADS-B) és hajók (AIS) a térképen, az általuk küldött helyzetekből.
+No FM stations found. Check the antenna and press Scan on the Scan tab.	Nincs FM-állomás. Ellenőrizze az antennát, és nyomja meg a Keresés gombot a Keresés fülön.
+Nothing more to turn down. Try a narrower mode or close other programs.	Már nem lehet tovább csökkenteni. Próbáljon keskenyebb módot, vagy zárjon be más programokat.
+OnAir now uses the new Dev A look. You can switch back in View > Theme.	Az OnAir most az új Dev A megjelenést használja. Visszaválthat a Nézet > Téma menüben.
+Satellite positions are the published slots; operators move satellites.	A műholdhelyzetek a közzétett pályák; az üzemeltetők mozgatják a műholdakat.
+A short telescopic or magnet whip. Fine for FM and strong local signals.	Rövid teleszkópos vagy mágneses ostor. FM-hez és erős helyi jelekhez megfelel.
+HydraSDR RFOne: a sensitive receive-only radio with three antenna inputs.	HydraSDR RFOne: érzékeny, csak vételre képes rádió három antennabemenettel.
+No DAB ensembles found. Check the antenna and press Scan on the Scan tab.	Nincs DAB-együttes. Ellenőrizze az antennát, és nyomja meg a Keresés gombot a Keresés fülön.
+No TV channels found. Check the antenna, or set your country in Settings.	Nincs TV-csatorna. Ellenőrizze az antennát, vagy állítsa be az országát a Beállításokban.
+The mode decides what is decoded. Use the search box to find one by name.	A mód határozza meg, mit dekódol. A keresőmezővel névre szerint találhatja meg.
+IQ stream without a header: taken as %.6g Msps, %d-bit; %.1f Mbit/s arrive	IQ-folyam fejléc nélkül: %.6g Msps, %d bites; %.1f Mbit/s érkezik
+A discone covers FM, airband, AIS and ADS-B. It is a good all-round choice.	A discone lefedi az FM-et, a légisávot, az AIS-t és az ADS-B-t. Jó általános választás.
+Enter the frequency and sample rate here. Gain and AGC set the input level.	Itt adja meg a frekvenciát és a mintavételezési sebességet. Az erősítés és az AGC állítja a bemeneti szintet.
+First start: scanning your country's TV channels, this takes a few minutes.	Első indítás: az ország TV-csatornáinak keresése, ez néhány percet vesz igénybe.
+No signal found yet. Check the antenna and the frequency, or try Auto gain.	Még nincs jel. Ellenőrizze az antennát és a frekvenciát, vagy próbálja az Automatikus erősítést.
+Skip the whole setup. Nothing is changed; it will not come back on its own.	Hagyja ki a teljes beállítást. Nem változik semmi; nem tér vissza magától.
+%.3f Msps stitched, span %.3f MHz, overlap %.0f kHz, each radio at %.3f Msps	%.3f Msps összefűzve, sáv %.3f MHz, átfedés %.0f kHz, rádiónként %.3f Msps
+Click to show; drag out to float it. Ctrl+Alt+PageUp / PageDown: the next tab	Kattintson a megjelenítéshez; húzza ki a lebegtetéshez. Ctrl+Alt+PageUp / PageDown: a következő fül
+Locked, but the signal is weak. Move the antenna, raise it, or try Auto gain.	Zárva, de a jel gyenge. Mozgassa vagy emelje az antennát, vagy próbálja az Automatikus erősítést.
+KiwiSDR: a short-wave receiver somewhere on the internet, shared by its owner.	KiwiSDR: rövidhullámú vevő valahol az interneten, tulajdonosa megosztja.
+Listening. This mode does not report a lock: watch the list for decoded items.	Hallgatás. Ez a mód nem jelez zárást: figyelje a listát a dekódolt elemekért.
+More or less difference between light and dark on the screen. 1 is as decoded.	A világos és a sötét közötti különbség a képernyőn. 1 a dekódolt érték.
+Set your location to see if this satellite is above your horizon (View > Map).	Adja meg a helyét, hogy lássa, a műhold a horizont fölött van-e (Nézet > Térkép).
+The computer's clock, read when each result is decoded. Best for a live radio.	A számítógép órája, a dekódolás pillanatában olvasva. Élő rádióhoz a legjobb.
+Without an antenna almost nothing is heard. The demo signal works without one.	Antenna nélkül szinte semmi sem hallható. A demójel antenna nélkül is működik.
+You can go on without one: the demo signal and IQ files work with no hardware.	Nélküle is folytathatja: a demójel és az IQ-fájlok hardver nélkül is működnek.
+For VHF and UHF a long wire is a poor match: use a whip, a dipole or a discone.	VHF-en és UHF-en a hosszú drót rossz illesztés: használjon ostort, dipólt vagy discone-t.
+Or your position as a Maidenhead locator (KO24pq) or coordinates (54.68, 25.28)	Vagy a helyzete Maidenhead-lokátorral (KO24pq) vagy koordinátákkal (54.68, 25.28)
+PlutoSDR: receives and transmits, 70 MHz to 6 GHz (more after the usual tweak).	PlutoSDR: vesz és ad, 70 MHz–6 GHz (a szokásos módosítás után tovább).
+The signal is too strong for the radio. Lower the gain, or let Auto gain do it.	A jel túl erős a rádiónak. Csökkentse az erősítést, vagy hagyja az Automatikus erősítésre.
+The volume and mute are at the top right. Move the slider or press the speaker.	A hangerő és a némítás jobb felül van. Mozgassa a csúszkát, vagy nyomja meg a hangszórót.
+No favourites yet. Click the star on a mode (or press F on the highlighted one).	Még nincs kedvenc. Kattintson a csillagra egy módon (vagy nyomja meg az F-et a kiemelten).
+Free digital TV from the nearest transmitter. Needs a stronger signal than radio.	Ingyenes digitális TV a legközelebbi adótól. Erősebb jelet igényel, mint a rádió.
+OpenWebRX: a receiver shared on a web page by its owner, used through its address.	OpenWebRX: tulajdonosa weboldalon megosztott vevő, a címén keresztül használható.
+Close the lessons. Help > Setup and lessons > Continue the lessons comes back here.	Zárja be a leckéket. A Súgó > Beállítás és leckék > Leckék folytatása ide visszavezet.
+No relays or routes seen yet. The graph builds up as frames arrive; nothing is sent.	Még nincs látott átjátszó vagy útvonal. A gráf a keretek érkezésével épül fel; semmi sem küldődik.
+The radio is losing samples. Use a USB 3 port, a short cable, or a lower sample rate.	A rádió mintákat veszít. Használjon USB 3 portot, rövid kábelt vagy alacsonyabb mintavételezést.
+Off: this mode's error correction runs on the CPU only. The decoded result is the same.	Ki: ennek a módnak a hibajavítása csak a CPU-n fut. A dekódolt eredmény ugyanaz.
+Record audio saves the sound you hear to a file. Volume and mute are on the same strip.	A hangfelvétel a hallott hangot fájlba menti. A hangerő és a némítás ugyanezen a sávon van.
+SDRplay RSP: covers long wave to 2 GHz, very good on short wave. Needs the SDRplay API.	SDRplay RSP: hosszúhullámtól 2 GHz-ig, rövidhullámon nagyon jó. SDRplay API szükséges.
+The sample rate sets how wide the spectrum is. A wider view shows more signals at once.	A mintavételezési sebesség határozza meg, milyen széles a spektrum. A szélesebb nézet több jelet mutat egyszerre.
+A network radio is limited by its link: keep the sample rate low if the sound breaks up.	A hálózati rádiót a kapcsolata korlátozza: ha szakad a hang, tartsa alacsonyan a mintavételezést.
+Skipped: nothing is changed. OnAir keeps its automatic choices from the system language.	Kihagyva: semmi sem változik. Az OnAir megtartja a rendszernyelvből adódó automatikus beállításait.
+Digital voice and the control channels of radio systems (listening to open traffic only).	Digitális hang és rádiórendszerek vezérlőcsatornái (csak nyílt forgalom hallgatása).
+Lighter or darker picture on the screen. The decoding and saved pictures are not changed.	Világosabb vagy sötétebb kép a képernyőn. A dekódolás és a mentett képek nem változnak.
+Where are you? This picks the band plan: the TV channels, FM and airband of that country.	Hol van? Ez választja ki a sávtervet: az adott ország TV-csatornáit, FM-jét és légisávját.
+A short-wave loop is weak above 30 MHz: for VHF and UHF use a whip, a dipole or a discone.	A rövidhullámú hurok 30 MHz felett gyenge: VHF-hez és UHF-hez használjon ostort, dipólt vagy discone-t.
+Click = pick, Shift-click = keep open, arrows move, Enter picks, F = favourite, Esc closes	Kattintás = kiválasztás, Shift+kattintás = nyitva tartás, nyilak mozgatnak, Enter kiválaszt, F = kedvenc, Esc bezár
+RX888: a direct-sampling receiver, excellent for long, medium and short wave. Needs USB 3.	RX888: közvetlen mintavételezésű vevő, kiváló hosszú-, közép- és rövidhullámra. USB 3 szükséges.
+ANAN or OpenHPSDR Protocol 2 radio (ANAN-7000DLE, 8000DLE, G2) on the network. Receive only.	ANAN vagy OpenHPSDR Protocol 2 rádió (ANAN-7000DLE, 8000DLE, G2) a hálózaton. Csak vétel.
+For TV, a roof or loft TV antenna pointed at the transmitter works far better than the whip.	TV-hez a tetőre vagy padlásra szerelt, az adó felé irányított TV-antenna sokkal jobb, mint az ostor.
+Some lessons are still open: Help > Setup and lessons > Lessons continues where you stopped.	Néhány lecke még nyitva van: a Súgó > Beállítás és leckék > Leckék ott folytatódik, ahol abbahagyta.
+A radio on the network is not found by looking: add it under Setup wizard or the source list.	A hálózati rádiót nem lehet megkeresni: adja hozzá a Beállítóvarázslóban vagy a forráslistában.
+Signal-to-noise in the signal's band: radio 1 %.1f dB, radio 2 %.1f dB, combined about %.1f dB	Jel-zaj viszony a jel sávjában: 1. rádió %.1f dB, 2. rádió %.1f dB, együtt kb. %.1f dB
+Close the setup for now. It continues at this step next time, or from Help > Setup and lessons.	Most zárja be a beállítást. Legközelebb ezen a lépésen folytatódik, vagy a Súgó > Beállítás és leckék menüből.
+Very little reaches the radio. Raise the gain, or let Auto gain find it, and check the antenna.	Nagyon kevés jut el a rádióhoz. Növelje az erősítést, vagy hagyja az Automatikus erősítésre, és ellenőrizze az antennát.
+The map shows what the decoders found: planes, ships and other positions, around your own place.	A térkép azt mutatja, amit a dekóderek találtak: repülőgépeket, hajókat és egyéb helyzeteket az Ön környékén.
+HackRF: covers 1 MHz to 6 GHz with a wide view, and can transmit. Less sensitive than an RTL-SDR.	HackRF: 1 MHz–6 GHz, széles nézettel, és tud adni. Kevésbé érzékeny, mint egy RTL-SDR.
+ITU / IARU region %d.  FM %.1f to %.1f MHz, %d kHz step, %d us de-emphasis.  DAB in band III: %s.	ITU / IARU régió %d.  FM %.1f–%.1f MHz, %d kHz lépés, %d µs deemfázis.  DAB a III. sávban: %s.
+Privacy: the location stays on this computer unless you turn on sending to a public map yourself.	Adatvédelem: a helye ezen a számítógépen marad, hacsak Ön maga nem kapcsolja be a nyilvános térképre küldést.
+The ISS sends SSTV only during announced events; check the ARISS news before you wait for a pass.	Az ISS csak bejelentett eseményeken küld SSTV-t; átvonulásra várás előtt nézze meg az ARISS híreit.
+Picking a mode leaves the radio on the frequency it is on now (Shift-click does this for one pick)	Mód kiválasztásakor a rádió a jelenlegi frekvencián marad (egy kiválasztásnál ezt a Shift+kattintás teszi)
+The network radio is not delivering its full rate. Use a wired connection, or a lower sample rate.	A hálózati rádió nem adja a teljes sebességét. Használjon vezetékes kapcsolatot vagy alacsonyabb mintavételezést.
+For weather satellites, a V-dipole (two 53 cm rods at 120 degrees, lying flat) works well outdoors.	Időjárási műholdakhoz a V-dipól (két 53 cm-es rúd 120 fokos szögben, vízszintesen fektetve) jól működik kint.
+Memory stores frequencies with their mode and settings. Frequencies lists what is on air, per mode.	A memória a frekvenciákat módjukkal és beállításaikkal tárolja. A Frekvenciák módonként listázza, mi van adásban.
+Pick the radio or recording that supplies the samples. Nothing is received until a source is chosen.	Válassza ki a mintákat szolgáltató rádiót vagy felvételt. Addig nincs vétel, amíg forrást nem választ.
+Find the delay and frequency offset between the two radios again (after moving an antenna or a cable).	Keresse meg újra a két rádió közötti késleltetést és frekvenciaeltérést (antenna vagy kábel áthelyezése után).
+The top shows the spectrum, and the waterfall scrolls its history below. Click a signal to tune to it.	Felül a spektrum látszik, alatta a vízesés görgeti az előzményeket. Kattintson egy jelre a ráhangoláshoz.
+Frequency offset between the radios %.0f Hz, delay %d samples, level of radio 2 against radio 1 %.1f dB	Frekvenciaeltérés a rádiók között %.0f Hz, késleltetés %d minta, a 2. rádió szintje az 1. rádióhoz képest %.1f dB
+RTL-SDR: the cheap and popular USB stick, about 24 MHz to 1.7 GHz. Good for FM, airband, ADS-B and AIS.	RTL-SDR: olcsó és népszerű USB-stick, kb. 24 MHz–1,7 GHz. Jó FM-hez, légisávhoz, ADS-B-hez és AIS-hez.
+For ADS-B, a 1090 MHz antenna (6.9 cm vertical) high up and near a window sees planes much further away.	ADS-B-hez a magasan, ablak közelében elhelyezett 1090 MHz-es antenna (6,9 cm-es függőleges) sokkal távolabbi repülőgépeket lát.
+Peak hold keeps the strongest level seen on each frequency, so short bursts stay visible while scanning.	A csúcstartás frekvenciánként a legerősebb szintet tartja meg, így a rövid burstök pásztázás közben is láthatók maradnak.
+Span reached %.3f MHz (at most %.3f), overlap %.0f kHz, stitched rate %.3f Msps, each radio at %.3f Msps	Elért sáv %.3f MHz (legfeljebb %.3f), átfedés %.0f kHz, összefűzött sebesség %.3f Msps, rádiónként %.3f Msps
+The round button at the top left starts and stops the receiver. Nothing is received while it is stopped.	A bal felső kerek gomb indítja és leállítja a vevőt. Leállított állapotban semmi sem érkezik.
+Perseus: an HF receiver, 10 kHz to 40 MHz. Needs the libperseus-sdr library, see the ? in Radio settings.	Perseus: HF vevő, 10 kHz–40 MHz. A libperseus-sdr könyvtár szükséges, lásd a Rádióbeállítások ? gombját.
+View switches the layout and the text size. Each layout arranges the spectrum and the panels differently.	A Nézet kapcsolja az elrendezést és a szöveg méretét. Minden elrendezés másképp rendezi a spektrumot és a paneleket.
+Add your location in Setup: the map centres on it and satellite passes need it. It stays on this computer.	Adja meg a helyét a Beállításban: a térkép erre központosít, a műholdas átvonulásokhoz szükséges. Ez a számítógépen marad.
+A dipole works well when its rods match the band: about 75 cm each for FM, 53 cm for satellites at 137 MHz.	A dipól jól működik, ha a rúdjai illeszkednek a sávhoz: FM-hez kb. 75 cm-esek, 137 MHz-es műholdakhoz 53 cm.
+IQ stream: the samples another program sends over the network. Receive only; the sender tunes its receiver.	IQ-folyam: a minták, amiket egy másik program küld a hálózaton. Csak vétel; a küldő hangolja a vevőjét.
+OnAir did not read the input ring fast enough, so samples the radio had already delivered were thrown away.	Az OnAir nem olvasta elég gyorsan a bemeneti gyűrűt, így a rádió már leadott mintái eldobódtak.
+Tektronix RSA306: a USB real-time spectrum analyser, 9 kHz to 6.2 GHz, with up to 40 MHz of live bandwidth.	Tektronix RSA306: USB-s valós idejű spektrumanalizátor, 9 kHz–6,2 GHz, legfeljebb 40 MHz élő sávszélességgel.
+The signal is too strong for the radio. Try a smaller antenna or move the antenna away from the transmitter.	A jel túl erős a rádiónak. Próbáljon kisebb antennát, vagy vigye távolabb az antennát az adótól.
+For airband, put the whip near a window, pull it out to about 60 cm, or try a discone or a vertical outdoors.	Légisávhoz tegye az ostort ablak közelébe, húzza ki kb. 60 cm-re, vagy próbáljon discone-t vagy függőlegest kint.
+DMR voice is played when an AMBE+2 codec plug-in is installed (DMR panel, ? button); the volume applies to it.	A DMR-hang akkor szól, ha AMBE+2 kodek-bővítmény van telepítve (DMR panel, ? gomb); a hangerő erre vonatkozik.
+Click a bright stripe in the spectrum or the waterfall to tune to it. Scroll on the spectrum to zoom in and out.	Kattintson a spektrum vagy a vízesés egy fényes csíkjára a ráhangoláshoz. A spektrumon görgetéssel nagyíthat és kicsinyíthet.
+Without an antenna only very strong signals come through. Even a short piece of wire in the antenna socket helps.	Antenna nélkül csak nagyon erős jelek jutnak át. Már az antennacsatlakozóba dugott rövid drótdarab is segít.
+Automatic gain is off. If signals look weak or the spectrum is full of copies, turn it on (the AGC switch in Gain).	Az automatikus erősítés ki van kapcsolva. Ha a jelek gyengének látszanak, vagy a spektrum tele van másolatokkal, kapcsolja be (az Erősítésnél az AGC kapcsoló).
+Nothing is docked. Drag a window by its title onto a target here, or bring the panels back: View > Docking > Panels.	Nincs dokkolva semmi. Húzza az ablakot a címsorától fogva ide, vagy hozza vissza a paneleket: Nézet > Dokkolás > Panelek.
+The network radio's stream was down (a reconnect): those samples never reached OnAir. This is the link, not the CPU.	A hálózati rádió folyama megszakadt (újracsatlakozás): ezek a minták nem jutottak el az OnAir-hoz. Ez a kapcsolat hibája, nem a CPU-é.
+The last one: while the receiver was starting or retuning (it builds its tables on the first blocks). Once is normal.	Az utolsó: a vevő indulása vagy átrakása közben (az első blokkoknál építi a táblázatait). Egyszeri esetben ez normális.
+less than asked: the network or the server is the limit (8-bit IQ needs 16 Mbit/s per Msps; Wi-Fi often gives 100-300)	kevesebb a kértnél: a hálózat vagy a szerver a korlát (8 bites IQ-hoz Msps-enként 16 Mbit/s kell; a Wi-Fi gyakran 100–300-at ad)
+Samples received against the radio's rate. Below 100 %% the USB link (or the hub) loses samples. Thrown away by OnAir: %llu	A vett minták a rádió sebességéhez képest. 100 %% alatt az USB-kapcsolat (vagy a hub) mintákat veszít. Az OnAir által eldobva: %llu
+Tektronix RSA306: a real-time spectrum analyser on USB 3, 9 kHz to 6.2 GHz. Needs Tektronix's RSA API library. Receive only.	Tektronix RSA306: valós idejű spektrumanalizátor USB 3-on, 9 kHz–6,2 GHz. A Tektronix RSA API könyvtár szükséges. Csak vétel.
+The last one: the sample thread was held up for a moment while the receiver itself keeps up easily. The CPU is not the limit.	Az utolsó: a mintaszál egy pillanatra megakadt, miközben maga a vevő könnyedén követi. Nem a CPU a korlát.
+Ships send their position on 161.975 and 162.025 MHz. Near the sea or a big river you will see them on the map within minutes.	A hajók a 161,975 és 162,025 MHz-en küldik a helyzetüket. Tenger vagy nagy folyó közelében perceken belül látja őket a térképen.
+Eases the load one step at a time: the waterfall rate first, then the spectrum FFT size, then the sample rate. You can undo it.	Lépésenként csökkenti a terhelést: előbb a vízesés sebességét, majd a spektrum FFT-méretét, végül a mintavételezési sebességet. Visszavonható.
+The receiver cannot keep up at this sample rate: it needs more than one CPU core gives. Lower the sample rate or the bandwidth.	A vevő nem bírja ezzel a mintavételezési sebességgel: egy CPU-mag többet igényel. Csökkentse a mintavételezési sebességet vagy a sávszélességet.
+Times counted from the start of the signal: repeatable for recorded files, but they fall behind the clock when samples are lost.	A jel kezdetétől számolt idők: felvételi fájloknál megismételhetők, de mintavesztéskor lemaradnak az órától.
+No radio is selected. The demo signal and recordings work; plug in a radio and press Look again in Setup to receive the real air.	Nincs kiválasztott rádió. A demójel és a felvételek működnek; csatlakoztasson rádiót, és a Beállításban nyomja meg az Újra keresést a valódi adáshoz.
+Starts the receiver by itself at the rise, follows the Doppler and puts the receiver back at the set. Cancel it in View > Passes.	Felkeltekor magától indítja a vevőt, követi a Doppler-eltolódást, és visszaállítja a beállítottra. A Nézet > Átvonulások menüben törölheti.
+The whip hears almost nothing on short wave. FT8 needs a long wire or a loop, and an upconverter for radios that start at 24 MHz.	Az ostor szinte semmit sem hall rövidhullámon. Az FT8-hoz hosszú drót vagy hurok kell, és 24 MHz-en induló rádióknál konverter.
+The signal is too strong for the radio. Auto gain is working on it; a strong station nearby may need a filter or a smaller antenna.	A jel túl erős a rádiónak. Az automatikus erősítés dolgozik rajta; a közeli erős állomáshoz szűrő vagy kisebb antenna kellhet.
+Arrange the panels and tool windows into a docked layout: drag a window by its title onto a target. Off: everything floats as before.	Rendezze a paneleket és eszközablakokat dokkolt elrendezésbe: húzza az ablakot a címsorától egy célhoz. Ki: minden lebeg, mint korábban.
+Gaps between the library's callbacks: the radio or its driver delivered less than the set rate, so those samples never entered OnAir.	Rések a könyvtár visszahívásai között: a rádió vagy illesztőprogramja a beállítottnál kevesebbet adott le, így ezek a minták nem jutottak az OnAir-ba.
+A test signal made inside OnAir (a TV programme, FM and more). You can try everything with it; recordings (IQ files) open from Source.	Az OnAir-ban készült tesztjel (TV-műsor, FM és más). Mindent kipróbálhat vele; a felvételek (IQ-fájlok) a Forrásból nyithatók.
+Aaronia Spectran V6: a real-time spectrum analyser radio, up to 6 GHz or more with the wide models, with a very wide view. Receive only.	Aaronia Spectran V6: valós idejű spektrumanalizátor-rádió, 6 GHz-ig vagy a széles modelleknél tovább, nagyon széles nézettel. Csak vétel.
+Icom IC-R8600: the I/Q OUT port of the receiver, 10 kHz to 3 GHz. Needs Icom's firmware file, see the ? in Radio settings. Receive only.	Icom IC-R8600: a vevő I/Q OUT portja, 10 kHz–3 GHz. Az Icom firmware-fájl szükséges, lásd a Rádióbeállítások ? gombját. Csak vétel.
+Some samples were lost while the receiver was held up for a moment. The CPU is not the limit; close busy programs if it keeps happening.	Néhány minta elveszett, amíg a vevő egy pillanatra megakadt. A CPU nem a korlát; ha ismétlődik, zárja be a terhelt programokat.
+The sweep scanner steps the radio across a wide band and draws everything it finds in one picture. Strong peaks are worth a closer look.	A söprő pásztázó széles sávon lépteti a rádiót, és mindent egy képen mutat. Az erős csúcsok érdemesek a közelebbi vizsgálatra.
+View opens the Sweep scanner for a fast wideband sweep, and the Scanner, which is experimental, that steps through a list of frequencies.	A Nézet megnyitja a gyors széles sávú söprést végző Söprő pásztázót, és a kísérleti Pásztázót, amely frekvenciák listáján lépked.
+What interests you? Tick what you like, or nothing. This sets which modes are listed first, where OnAir starts and a few starter presets.	Mi érdekli? Jelölje be, amit szeret, vagy semmit. Ez határozza meg, mely módok szerepelnek elöl, hol indul az OnAir és néhány kezdő beállítás.
+Save the messages in the list to a text file (.txt or .log): time, mode, frequency, address and text. The time follows View > Time display.	A lista üzeneteit mentse szövegfájlba (.txt vagy .log): idő, mód, frekvencia, cím és szöveg. Az idő a Nézet > Időkijelzés szerint jelenik meg.
+Short hands-on lessons on the real controls. Each one lights up the part to use and notices when you have done it. Skip any you know already.	Rövid, gyakorlati leckék a valódi kezelőszerveken. Mindegyik megvilágítja a használandó részt, és észreveszi, ha elvégezte. Kihagyhatja, amit már tud.
+The last one: the receiver needed more than real time on the CPU (its thread fills one core). Pick a lower sample rate or a narrower channel.	Az utolsó: a vevőnek valós időnél többre volt szüksége a CPU-n (a szála egy magot tölt ki). Válasszon alacsonyabb mintavételezést vagy keskenyebb csatornát.
+Measure frequency, delay, drift, gain and phase of every radio again from nothing (after moving a radio or a cable, or when a seam stays poor).	Mérje újra minden rádió frekvenciáját, késleltetését, eltolódását, erősítését és fázisát a nulláról (rádió vagy kábel áthelyezése után, vagy ha a varrat gyenge marad).
+Your radio. OnAir looks for radios on USB and picks one for you; a radio on the network is added by its address. You can also go on without one.	Az Ön rádiója. Az OnAir USB-n keres rádiót, és választ egyet; a hálózati rádiót a címével adja hozzá. Rádió nélkül is folytathatja.
+A satellite is only heard while it passes overhead, a few minutes at a time. The Passes window lists when the next ones come, from your location.	Egy műhold csak a feje felett haladva hallható, egyszerre néhány percig. Az Átvonulások ablak listázza, mikor jönnek a következők az Ön helyéről.
+SDRplay RSP1 or a Mirics MSi2500 stick on OnAir's own driver, 10 kHz to 2 GHz, no SDRplay API needed. Untested on hardware: please report how it works.	SDRplay RSP1 vagy Mirics MSi2500 stick az OnAir saját illesztőprogramján, 10 kHz–2 GHz, SDRplay API nélkül. Hardveresen nincs tesztelve: kérjük, jelezze, hogyan működik.
+FM stations are between 87.5 and 108 MHz in most places. In FM mode, tune to a strong stripe; the station name and song appear when the station sends RDS.	Az FM-állomások a legtöbb helyen 87,5–108 MHz között vannak. FM módban hangoljon egy erős csíkra; az állomás neve és a dal akkor jelenik meg, ha az állomás RDS-t küld.
+Squelch keeps the sound muted until a signal is there, so you do not listen to hiss between transmissions. Switch it on or move its level in the mode panel.	A zajzár addig némítja a hangot, amíg nincs jel, így nem hallja a sziszegést az adások között. Kapcsolja be, vagy állítsa a szintjét a mód panelen.
+WiNRADiO G33DDC: a direct-sampling receiver on USB 3 for long, medium and short wave up to 50 MHz, through the maker's library (Windows only). Receive only.	WiNRADiO G33DDC: közvetlen mintavételezésű vevő USB 3-on, hosszú-, közép- és rövidhullámra 50 MHz-ig, a gyártó könyvtárán keresztül (csak Windows). Csak vétel.
+The mode decides what OnAir decodes: FM sound, TV pictures, aircraft positions and more. Pick another one in the Mode list, or type a name in its search box.	A mód dönti el, mit dekódol az OnAir: FM-hangot, TV-képeket, repülőgép-pozíciókat és mást. Válasszon másikat a Módok listában, vagy írjon nevet a keresőmezőbe.
