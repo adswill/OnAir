@@ -5921,7 +5921,6 @@ Moves every level up or down the colour scale (double click: 0)	Perkelia visus l
 Spreads the levels apart (above 1) or together (below 1) around the middle (double click: 1)	Išskleidžia lygius (virš 1) arba suspaudžia (žemiau 1) apie vidurį (dukart spustelėkite: 1)
 Gamma	Gama
 Colour intensity	Spalvų intensyvumas
-How vivid the colours are, apart from the level range: 0 is grey, 100% the map as it is, 200% twice as saturated (double click: 100%)	Kaip ryškios spalvos, neskaitant lygių ribų: 0 – pilka, 100% tiksliai toks žemėlapis, koks yra, 200% tiek kartų sodresnis (dukart spustelėkite: 100%)
 Reset levels	Atstatyti lygius
 Smooth noise (2D low-pass)	Sušvelninti triukšmą (2D žemųjų dažnių filtras)
 Softens the speckle of the noise: each point is averaged with its neighbours across and in time. Off by default: it also softens the weakest narrow signals.	Sušvelnina triukšmo taškuotumą: kiekvienas taškas vidutinamas su kaimyniniais išilgai ir laike. Pagal numatymą išjungta: taip pat sušvelnina silpniausius siaurus signalus.
