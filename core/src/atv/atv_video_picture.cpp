@@ -3,6 +3,7 @@
 
 // Analog TV picture decoder: turning a line into pixels (extractPicture), publishing fields and capturing lines.
 #include "atv_video_impl.h"
+#include "atv_luma_clean.h"
 #include "dect2/atv/atv_blend.h"
 
 namespace dect2 {
@@ -23,7 +24,38 @@ void AtvVideo::Impl::extractPicture(double tL, int row, int field) {
     std::vector<float>& rawv = yv;
     rawv.resize(len);
     for (size_t k = 0; k < len; k++) rawv[k] = rv[(uint64_t)(sa + (int64_t)k) & kMask];
-    const double clampB = Bline;
+    double clampB = Bline;
+    // The black level of this line from the porches of the last lines, each weighted by how flat its own porch is: on a noisy signal the level of
+    // one line wobbles by more than the picture can hide (streaks). The number of lines follows the noise (one when it is clean), and the
+    // average stops at the first line whose level differs by more than noise does (a channel change, the field sync), so a real change follows at once.
+    if (gainValid && !fmVideo && noiseVar > 0 && P > 0) {
+        double tA, tB, bpA, bpB, fpA, fpB;
+        porches(tA, tB, bpA, bpB, fpA, fpB);
+        const double nPor = std::max(1.0, ((bpB - bpA) + (fpB > fpA ? fpB - fpA : 0.0)) * spu);
+        const double sigL = std::sqrt(noiseVar / nPor), span = std::max(1e-9, Tr - Br);
+        const double ratio = sigL / (0.004 * span);
+        const int nl = (int)std::min(12.0, std::ceil(ratio * ratio));
+        if (nl >= 2) {
+            double sw = 0, sm = 0;
+            int used = 0;
+            for (int k = 0; k < nl; k++) {
+                const double t = tL - (double)k * P;
+                if (t + std::min(bpA, fpB > fpA ? fpA : bpA) * spu < 0) break;
+                double s1 = 0, s2 = 0; int c = 0;
+                auto acc = [&](double ua, double ub) {
+                    for (uint64_t n = (uint64_t)std::ceil(t + ua * spu), e = (uint64_t)std::floor(t + ub * spu); n <= e; n++) { const double v = rvAt(n); s1 += v; s2 += v * v; c++; }
+                };
+                acc(bpA, bpB);
+                if (fpB > fpA) acc(fpA, fpB);
+                if (c < 4) break;
+                const double m = s1 / c, var = std::max(0.0, s2 / c - m * m);
+                if (used >= 1 && std::fabs(m - sm / sw) > 4.5 * sigL + 0.03 * span) break;
+                const double w = 1.0 / std::max(var, 0.25 * noiseVar + 1e-18);
+                sw += w; sm += w * m; used++;
+            }
+            if (used >= 2) clampB = sm / sw;
+        }
+    }
     // luminance: the video without the colour subcarrier band (or all of it for a picture without colour)
     std::vector<float>& lum = lumBuf;
     lum.assign(rawv.begin(), rawv.end());
@@ -37,6 +69,12 @@ void AtvVideo::Impl::extractPicture(double tL, int row, int field) {
         std::fill(bp.begin(), bp.end(), 0.f);
         desamp(rawv.data(), 1, bpf.data(), bp.data() + mb, (int)(len - (size_t)nb + 1), nb);
         for (size_t k = 0; k < len; k++) lum[k] -= bp[k];
+    }
+    // the luminance low-pass follows the S/N measured on the blanking level: full width on a clean signal, narrower as it gets noisy
+    if (gainValid && noiseVar > 0) {
+        const double sig = std::sqrt(noiseVar) / g;
+        const double snrDb = 20 * std::log10(1.0 / std::max(sig, 1e-6));
+        if (snrDb < 25.0) atvLumaSmooth(lum.data(), lum.size(), atvLumaCutoffHz(snrDb), fv);
     }
     if (colourNow) {
         // chroma: mix the baseband down by the reference, low-pass at every Dz-th sample
