@@ -96,6 +96,8 @@ public:
     // 4.5 autonomous scanning: no list needed. Carriers that key up on the raster are opened at once (see airband_auto.h); guard (121.500,
     // 243.000) is always open and the priority. Default on. Auto channels come after the list's in telemetry().channels.
     void setAuto(bool on);
+    // 587: carriers the autonomous scanner never opens (airband_blacklist.h). Applies from the next scan report on.
+    void setBlacklist(const std::vector<double>& freqHz);
     // Hopping across the whole band when the radio cannot take it at once: only with auto on and an empty list. The receiver asks (telemetry
     // hopTargetHz / hopSeq); the app tunes. Default on.
     void setHop(bool on);
