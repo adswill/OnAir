@@ -6533,3 +6533,153 @@ frequency	frequenza
 payload ID	ID payload
 packet	pacchetto
 position	posizione
+altitude	altitudine
+climb	salita
+satellites	satelliti
+temperature	temperatura
+battery	batteria
+from you	da te
+copy sentence	copia frase
+copy position	copia posizione
+Sentence	Frase
+Payload IDs	ID del payload
+Custom fields (v2 bytes 21 to 29)	Campi personalizzati (v2 byte da 21 a 29)
+Defaults	Predefiniti
+start the receiver to see balloons	avvia il ricevitore per vedere i palloni
+%zu heard, %d active	%zu ricevuti, %d attivi
+span search	ricerca nello span
+Tones Hz	Toni Hz
+Packets / syncs	Pacchetti / sincronizzazioni
+ (dial)	 (sintonia)
+Horus Binary	Horus Binary
+RTTY	RTTY
+Altitude against time	Altitudine nel tempo
+Dial channel: spectrum and the tones followed	Canale di sintonia: spettro e toni seguiti
+Payloads	Payload
+CHANNELS	CANALI
+How many balloons are followed at once (1: the dial channel only).	Quanti palloni seguire contemporaneamente (1: solo il canale di sintonia).
+clear list	svuota elenco
+SNR of each balloon in 3 kHz. Horus Binary decodes down to about -6 dB, RTTY 100 Bd to about 0 dB.	SNR di ogni pallone in 3 kHz. Horus Binary decodifica fino a circa -6 dB, RTTY 100 Bd fino a circa 0 dB.
+mirrored (LSB)	invertito (LSB)
+Threads	Thread
+The integrations file could not be read:	Impossibile leggere il file delle integrazioni:
+Aircraft (ADS-B)	Aerei (ADS-B)
+ACARS	ACARS
+VDL Mode 2	VDL Mode 2
+HFDL	HFDL
+Pagers	Pager
+Ships (AIS)	Navi (AIS)
+DSC	DSC
+Radiosondes	Radiosonde
+GNSS	GNSS
+LoRa and mesh	LoRa e mesh
+Bluetooth	Bluetooth
+Drone Remote ID	Drone Remote ID
+Signals (SARSAT, beacons, ...)	Segnali (SARSAT, beacon, ...)
+Text messages (Inmarsat-C, Aero, NAVTEX ...)	Messaggi di testo (Inmarsat-C, Aero, NAVTEX ...)
+Digital voice calls (who called whom, never audio)	Chiamate vocali digitali (chi ha chiamato chi, mai audio)
+Sub-GHz sensors (readings)	Sensori sub-GHz (letture)
+HF digital and CW decodes	Decodifiche digitali HF e CW
+FM and DAB text (now playing)	Testo FM e DAB (in riproduzione)
+Finished pictures	Immagini completate
+Plug-in events	Eventi dei plug-in
+Finished sessions	Sessioni completate
+Satellite passes	Passaggi satellitari
+Time signals	Segnali orari
+Receiver status	Stato del ricevitore
+Publish to an MQTT broker	Pubblica su un broker MQTT
+OnAir connects only to the broker you type here, and only while this is ticked. There is no default server.	OnAir si connette solo al broker che digiti qui, e solo mentre questa casella è selezionata. Non esiste un server predefinito.
+Broker address	Indirizzo del broker
+e.g. 192.168.1.20 or broker.example.org	es. 192.168.1.20 o broker.example.org
+Port##mqtt	Porta##mqtt
+TLS (encrypted)	TLS (cifrato)
+Client id	ID client
+empty: made up at random	vuoto: generato a caso
+Example:	Esempio:
+Placeholders: {family} {type} {sub} {mode} {ident} {freq_mhz} {field:NAME}	Segnaposto: {family} {type} {sub} {mode} {ident} {freq_mhz} {field:NAME}
+Retain messages (the broker keeps the last one per topic)	Messaggi persistenti (il broker conserva l'ultimo per topic)
+Delivery	Consegna
+Home Assistant discovery	Rilevamento Home Assistant
+Announces five sensors (last aircraft, vessel, APRS station, pager message, radiosonde) and an online / offline state. The announcements are retained, as Home Assistant expects.	Annuncia cinque sensori (ultimo aereo, nave, stazione APRS, messaggio pager, radiosonda) e uno stato online / offline. Gli annunci sono persistenti, come richiesto da Home Assistant.
+Discovery prefix	Prefisso di rilevamento
+State topic base	Base del topic di stato
+Accept commands over MQTT	Accetta comandi via MQTT
+Subscribes to <base>/cmd/<name> and runs the receiver controls: start, stop, frequency (145.5MHz), samplerate, gain, autogain, mode, volume, mute, record (iq, audio, stop). The answer goes to <base>/cmdresult. Receive only: there is no transmit command. Anyone who can publish to your broker can retune this receiver, so give the broker a login.	Si iscrive a <base>/cmd/<name> ed esegue i comandi del ricevitore: start, stop, frequency (145.5MHz), samplerate, gain, autogain, mode, volume, mute, record (iq, audio, stop). La risposta va a <base>/cmdresult. Solo ricezione: non esiste un comando di trasmissione. Chiunque possa pubblicare sul tuo broker può cambiare la sintonia di questo ricevitore, quindi assegna al broker un login.
+Send a test message	Invia un messaggio di prova
+Post every event to a webhook	Invia ogni evento a un webhook
+One JSON object per event, posted to the address you give. Sent only while this is ticked.	Un oggetto JSON per evento, inviato all'indirizzo che indichi. Inviato solo mentre questa casella è selezionata.
+Append every event to a JSON-lines file	Aggiungi ogni evento a un file JSON-lines
+a path in a folder you can write to	un percorso in una cartella in cui puoi scrivere
+Rotate at (MB, 0 = never)	Ruota a (MB, 0 = mai)
+Send a test message##web	Invia un messaggio di prova##web
+Save decoded messages to files	Salva i messaggi decodificati su file
+Every message OnAir decodes, in every mode, is appended to a file in the folder below: one file per day per mode (for example onair-Inmarsat-C-2026-10-31.jsonl). Each record has the UTC time, mode, sender / id, frequency, signal quality and the message text with all decoded fields.	Ogni messaggio decodificato da OnAir, in ogni modalità, viene aggiunto a un file nella cartella sotto: un file per giorno per modalità (ad esempio onair-Inmarsat-C-2026-10-31.jsonl). Ogni record contiene l'ora UTC, la modalità, mittente / ID, frequenza, qualità del segnale e il testo del messaggio con tutti i campi decodificati.
+a folder you can write to	una cartella in cui puoi scrivere
+Use the default	Usa il predefinito
+This is separate from the message database and from the UDP output (Settings > Server), which sends over the network and writes no file.	È separato dal database dei messaggi e dall'output UDP (Impostazioni > Server), che invia via rete e non scrive alcun file.
+Choose what goes out. Voice entries are call records (who, which talkgroup), never audio. Encrypted traffic is not decoded, so nothing of it goes out.	Scegli cosa inviare. Le voci vocali sono registri di chiamata (chi, quale talkgroup), mai audio. Il traffico cifrato non viene decodificato, quindi non ne esce nulla.
+At most this many events per second (0 = no limit)	Al massimo questo numero di eventi al secondo (0 = nessun limite)
+Saved messages	Messaggi salvati
+Dropped (queue full):	Scartati (coda piena):
+over the rate limit:	oltre il limite di frequenza:
+The password and tokens are stored in the integrations folder of your data folder (readable by you only). They are never put into a log, a message or this window. Nothing is sent to the OnAir map by this window.	La password e i token sono memorizzati nella cartella delle integrazioni della cartella dati (leggibile solo da te). Non vengono mai inseriti in un log, in un messaggio o in questa finestra. Questa finestra non invia nulla alla mappa OnAir.
+Integrations	Integrazioni
+Send what OnAir decodes to other programs: MQTT (Home Assistant, Node-RED ...), a webhook or a file. Everything is off until you tick it and type the address.	Invia ciò che OnAir decodifica ad altri programmi: MQTT (Home Assistant, Node-RED ...), un webhook o un file. Tutto è disattivato finché non selezioni la casella e digiti l'indirizzo.
+Save messages	Salva messaggi
+MQTT	MQTT
+Webhook and file	Webhook e file
+NOW	ORA
+%d min left	%d min rimasti
+NEXT	DOPO
+no programme information for this channel in the guide	nessuna informazione sul programma per questo canale nella guida
+OnAir plays television that is streamed over the internet. It comes with no channels: add a playlist (M3U / M3U8) from your provider or another source you are allowed to use, or paste the address of one stream. You are responsible for what you open.	OnAir riproduce la televisione trasmessa via internet. Non include canali: aggiungi una playlist (M3U / M3U8) del tuo fornitore o di un'altra fonte che sei autorizzato a usare, oppure incolla l'indirizzo di un flusso. Sei responsabile di ciò che apri.
+Internet TV	TV via internet
+Opens: playlists (M3U / M3U8, an address or a file); HLS streams (.m3u8, live or on demand, several bitrates, AES-128); MPEG-TS over http or https; udp:// and rtp:// (also multicast).	Apre: playlist (M3U / M3U8, un indirizzo o un file); flussi HLS (.m3u8, in diretta o on demand, più bitrate, AES-128); MPEG-TS via http o https; udp:// e rtp:// (anche multicast).
+Not yet: RTSP, DASH, fragmented MP4 (CMAF) HLS. Never: DRM protected streams (Widevine, PlayReady, FairPlay); OnAir tells you and stops.	Non ancora: RTSP, DASH, HLS con MP4 frammentato (CMAF). Mai: flussi protetti da DRM (Widevine, PlayReady, FairPlay); OnAir te lo segnala e si ferma.
+OnAir comes with no channels. You are responsible for what you open; use sources you may watch.	OnAir non include canali. Sei responsabile di ciò che apri; usa fonti che sei autorizzato a guardare.
+Free public channels: the community project iptv-org (github.com/iptv-org/iptv) keeps playlists of publicly available streams. This is a text pointer, nothing is fetched from it.	Canali pubblici gratuiti: il progetto della comunità iptv-org (github.com/iptv-org/iptv) mantiene playlist di flussi pubblicamente disponibili. È solo un riferimento testuale: non viene scaricato nulla.
+If a stream says 403 or refuses to play, Advanced has User-Agent, Referer and headers. Details: docs/IPTV.md.	Se un flusso risponde 403 o rifiuta di riprodursi, in Avanzate ci sono User-Agent, Referer e intestazioni. Dettagli: docs/IPTV.md.
+A playlist address is added to your lists and its channels shown on the right. A single stream (HLS .m3u8, MPEG-TS over http, udp:// or rtp://, also multicast) starts playing.	Un indirizzo di playlist viene aggiunto alle tue liste e i suoi canali sono mostrati a destra. Un singolo flusso (HLS .m3u8, MPEG-TS via http, udp:// o rtp://, anche multicast) inizia a riprodursi.
+Matched to the channels by their tvg-id. The playlist often names its own guide; it is filled in for you.	Associato ai canali tramite il loro tvg-id. La playlist spesso indica una propria guida; viene compilata per te.
+One per line, Name: value. For example Authorization or Cookie, if your provider gives you one.	Una per riga, Nome: valore. Ad esempio Authorization o Cookie, se il tuo fornitore te ne dà una.
+By default OnAir refuses an https server whose certificate does not verify (self-signed, expired, wrong name) and shows the reason. Tick this to open it anyway.	Per impostazione predefinita OnAir rifiuta un server https il cui certificato non è verificabile (autofirmato, scaduto, nome errato) e mostra il motivo. Seleziona questa casella per aprirlo comunque.
+Pick a channel in the list on the right, or add a playlist or a stream address above.	Scegli un canale nell'elenco a destra, o aggiungi una playlist o un indirizzo di flusso qui sopra.
+Press the ? button for what is supported and where to find free public channels.	Premi il pulsante ? per sapere cosa è supportato e dove trovare canali pubblici gratuiti.
+No channels yet. Add a playlist on the left.	Nessun canale ancora. Aggiungi una playlist a sinistra.
+Set the receiver position (Settings) to see the satellites above you.	Imposta la posizione del ricevitore (Impostazioni) per vedere i satelliti sopra di te.
+No Iridium elements in the TLE files: download them in View > Passes (the Iridium group), or paste them there.	Nessun elemento Iridium nei file TLE: scaricali in Visualizza > Passaggi (gruppo Iridium), oppure incollali lì.
+Iridium satellites above the horizon (grey: not heard, green: identified)	Satelliti Iridium sopra l'orizzonte (grigio: non ricevuto, verde: identificato)
+Receiver frequency error from the satellites:	Errore di frequenza del ricevitore dai satelliti:
+The common offset between the measured and the predicted Doppler of the identified satellites: a free frequency calibration at 1.6 GHz.	Lo scostamento comune tra il Doppler misurato e quello previsto dei satelliti identificati: una calibrazione di frequenza gratuita a 1,6 GHz.
+Listening: a satellite is identified after a few ring alerts spread over 20 seconds or more.	In ascolto: un satellite viene identificato dopo alcuni avvisi di squillo distribuiti su 20 secondi o più.
+none identified yet	nessuno ancora identificato
+Header #	Intestazione #
+Fit	Adatta
+probably	probabilmente
+below horizon	sotto l'orizzonte
+Every ring alert with a position as a point, for Google Earth (KML) or a GPS app (GPX)	Ogni avviso di squillo con la posizione come punto, per Google Earth (KML) o un'app GPS (GPX)
+Pager	Pager
+Show the ACARS messages carried in short burst data here instead of the pager messages	Mostra qui i messaggi ACARS trasportati nei dati a burst brevi, invece dei messaggi pager
+ACARS in short burst data (%llu packets)	ACARS nei dati a burst brevi (%llu pacchetti)
+The ACARS screen (Iridium tabs) has the filters, the aircraft list and copy / save.	La schermata ACARS (schede Iridium) ha i filtri, l'elenco degli aerei e copia / salva.
+Ring alerts	Avvisi di squillo
+SBD	SBD
+Sky	Cielo
+Emergency warning: the broadcaster has set the alert start flag (TMCC)	Avviso di emergenza: il broadcaster ha impostato il flag di avvio allarme (TMCC)
+Each station whose beacon was valid since the receiver started: last heard, beacon frames and best SNR.	Ogni stazione il cui beacon era valido dall'avvio del ricevitore: ultima ricezione, frame beacon e miglior SNR.
+callsign	nominativo
+last heard	ultima ricezione
+beacons	beacon
+best SNR	miglior SNR
+s ago	s fa
+Auto-save pictures	Salvataggio automatico immagini
+Saves each picture as a PNG once every layer of its burst is received, into the data folder under kait, named by the time it was saved.	Salva ogni immagine come PNG quando tutti i livelli del suo burst sono ricevuti, nella cartella dati sotto kait, con nome basato sull'ora di salvataggio.
+Before you use voice keys	Prima di usare le chiavi vocali
+Not now	Non ora
+Passphrase	Frase d'accesso
+Your keys are locked with a passphrase. Type it to unlock them. Until then nothing is decrypted.	Le tue chiavi sono bloccate con una frase d'accesso. Digitala per sbloccarle. Fino ad allora non viene decifrato nulla.
+Your keys are locked: the key file could not be opened with this computer's keychain.	Le tue chiavi sono bloccate: il file delle chiavi non può essere aperto con il portachiavi di questo computer.
+Unlock	Sblocca
+Name##k	Nome##k
+Protocol##k	Protocollo##k
+Algorithm##k	Algoritmo##k
