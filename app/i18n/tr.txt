@@ -5290,3 +5290,153 @@ not identified	tanımlanmadı
 global	küresel
 regional	bölgesel
 narrow	dar
+Frame structure only: this bearer type's tables are not published, or it is below the code's limit	Yalnızca çerçeve yapısı: bu taşıyıcı türünün tabloları yayımlanmamış ya da kodun sınırının altında
+What the network broadcasts	Ağın yayınladıkları
+Primary bearers announced	Duyurulan birincil taşıyıcılar
+System information	Sistem bilgisi
+BGAN bearers	BGAN taşıyıcıları
+GMR-2 class carriers	GMR-2 sınıfı taşıyıcılar
+FEC blocks good / bad	FEC blokları iyi / kötü
+Group of carriers	Taşıyıcı grubu
+BGAN	BGAN
+no receiver	alıcı yok
+no source	kaynak yok
+Pick a source	Bir kaynak seçin
+Add a Radio source block first	Önce bir Radyo kaynağı bloğu ekleyin
+The radio source this block uses	Bu bloğun kullandığı radyo kaynağı
+Block settings	Blok ayarları
+Take out of the tabs	Sekmelerden çıkar
+Tab with ...	Şununla sekme ...
+Put this block into tabs with another one (or drag it by its title onto the other block's title)	Bu bloğu başka bir blokla sekmelere koy (ya da başlığından sürükleyerek diğer bloğun başlığının üzerine bırak)
+Remove block	Bloğu kaldır
+No channel	Kanal yok
+kHz offset	kHz kayma
+From the source's tuned frequency; the channel must be inside its capture	Kaynağın ayarlı frekansından; kanal yakalamasının içinde olmalı
+kHz wide	kHz genişlik
+squelch dB	susturma dB
+volume	ses
+pan	denge
+Start the source: the channel shares its capture.	Kaynağı başlatın: kanal yakalamayı paylaşır.
+Hear this source	Bu kaynağı dinle
+Only one receiver plays its sound at a time	Aynı anda yalnızca bir alıcı sesini çalar
+Demodulator blocks mixed in	Karıştırılmış demodülatör blokları
+local	yerel
+Local time	Yerel saat
+No receiver for this block: OnAir runs four at most. Remove another Radio source block, or close a receiver.	Bu blok için alıcı yok: OnAir en fazla dört çalıştırır. Başka bir Radyo kaynağı bloğunu kaldırın ya da bir alıcıyı kapatın.
+Resume	Devam et
+Paused: the source's decoder stops (it runs the General receiver at the same frequency), the other blocks keep working	Duraklatıldı: kaynağın kod çözücüsü durur (aynı frekansta Genel alıcıyı çalıştırır), diğer bloklar çalışmaya devam eder
+Paused.	Duraklatıldı.
+Another decoder block uses this source: a receiver runs one mode. Add another Radio source block for a second mode at the same time.	Başka bir kod çözücü bloğu bu kaynağı kullanıyor: bir alıcı tek kipte çalışır. Aynı anda ikinci bir kip için başka bir Radyo kaynağı bloğu ekleyin.
+This block has no source (it was removed). Pick one above, or add a Radio source block.	Bu bloğun kaynağı yok (kaldırıldı). Yukarıdan birini seçin ya da bir Radyo kaynağı bloğu ekleyin.
+The source has no receiver yet.	Kaynağın henüz alıcısı yok.
+This tool window is on the canvas already	Bu araç penceresi tuvalde zaten var
+Four receivers at most	En fazla dört alıcı
+Add block	Blok ekle
+New from a template	Şablondan yeni
+The saved workspaces (they keep their blocks, places, links and settings); New from a template	Kaydedilmiş çalışma alanları (blokları, yerleri, bağlantıları ve ayarları korur); Şablondan yeni
+Save as...	Farklı kaydet...
+Save a copy	Kopyasını kaydet
+Rename	Yeniden adlandır
+Could not write 	Yazılamadı 
+Not a workspace file: 	Çalışma alanı dosyası değil: 
+Imported 	İçe aktarıldı 
+Delete the workspace "%s"?	"%s" çalışma alanını silmek istiyor musunuz?
+Delete it	Sil
+Snap	Yakala
+grid	ızgara
+Links	Bağlantılar
+Lines from each radio source to the blocks that use it	Her radyo kaynağından onu kullanan bloklara çizgiler
+Let go to put them into tabs	Sekmelere koymak için bırakın
+Workspace	Çalışma alanı
+CATS: 9600 bd 2-FSK, the frequency is set in the tuning bar	CATS: 9600 bd 2-FSK, frekans ayar çubuğunda belirlenir
+no packet yet	henüz paket yok
+no position yet	henüz konum yok
+needs two packets with a position	konumlu iki paket gerekir
+Upload to FELiNET (aprs.fi)	FELiNET'e (aprs.fi) yükle
+Sends the CATS packets you receive to felinet.cats.radio, which feeds aprs.fi. This uploads what you receive to a public service. Uses your callsign from Settings > Station.	Aldığınız CATS paketlerini, aprs.fi'yi besleyen felinet.cats.radio adresine gönderir. Aldıklarınızı herkese açık bir hizmete yükler. Ayarlar > İstasyon bölümündeki çağrı işaretinizi kullanır.
+This build has no TLS, so the upload is not available.	Bu sürümde TLS yok, bu yüzden yükleme kullanılamıyor.
+Set your callsign in Settings > Station first.	Önce Ayarlar > İstasyon bölümünde çağrı işaretinizi girin.
+FELiNET	FELiNET
+connected	bağlı
+not connected	bağlı değil
+Base stations heard in this 1.25 MHz channel by their pilot, with the system identity and time from their Sync Channel.	Bu 1,25 MHz kanalda pilotlarıyla duyulan baz istasyonları; sistem kimliği ve zaman Sync Channel'dan alınır.
+Start the receiver with this mode selected.	Alıcıyı bu kip seçiliyken başlatın.
+Band class %d	Bant sınıfı %d
+Carrier offset	Taşıyıcı kayması
+Paging channel	Çağrı kanalı
+System time	Sistem saati
+Extended paging channel: ch %d	Genişletilmiş çağrı kanalı: kanal %d
+Local time %s (offset %+.1f h%s), %d leap seconds	Yerel saat %s (kayma %+.1f sa%s), %d artık saniye
+base stations	baz istasyonları
+scans	taramalar
+LTE-M: SIB1-BR sent (schedulingInfoSIB1-BR %d: %d repetitions, %d bit transport block)%s	LTE-M: SIB1-BR gönderildi (schedulingInfoSIB1-BR %d: %d tekrar, %d bit taşıma bloğu)%s
+Max power %s, CSG %s, IMS emergency %s	En yüksek güç %s, CSG %s, IMS acil durum %s
+TDD: uplink-downlink config %d, special subframe config %d	TDD: yukarı-aşağı bağlantı yapılandırması %d, özel alt çerçeve yapılandırması %d
+Access barring: emergency calls %s	Erişim engelleme: acil çağrılar %s
+barred	engelli
+Access barring, signalling: %s	Erişim engelleme, sinyalleşme: %s
+Access barring, data: %s	Erişim engelleme, veri: %s
+UTRA FDD carriers: %d, T-Reselection %d s	UTRA FDD taşıyıcıları: %d, T-Reselection %d sn
+UTRA TDD carriers: %d	UTRA TDD taşıyıcıları: %d
+GERAN reselection: %d s	GERAN yeniden seçimi: %d sn
+GERAN %s ARFCN %s (prio %s, Qrxlevmin %d dBm)	GERAN %s ARFCN %s (öncelik %s, Qrxlevmin %d dBm)
+MBMS areas: %d	MBMS bölgeleri: %d
+Area %d: MCCH every %d frames at offset %d, changes every %d frames, MCS %d, non-MBSFN %d symbols	Bölge %d: MCCH her %d çerçevede, %d kaymada, her %d çerçevede değişir, MCS %d, non-MBSFN %d sembol
+SIB14 EAB, all PLMNs: category %s, barred %s	SIB14 EAB, tüm PLMN'ler: kategori %s, engelli %s
+SIB14 EAB %s: category %s, barred %s	SIB14 EAB %s: kategori %s, engelli %s
+SIB14 EAB %s: not set	SIB14 EAB %s: ayarlı değil
+SIB14 EAB signal threshold index %d	SIB14 EAB sinyal eşik dizini %d
+Black-listed PCIs: %s	Kara listedeki PCI'ler: %s
+No public warning received. Cells broadcast these only while an alert or a test is active.	Herkese açık uyarı alınmadı. Hücreler bunları yalnızca bir alarm ya da test etkinken yayımlar.
+unlisted identifier	listede olmayan tanımlayıcı
+Plan	Plan
+Auto: 	Otomatik: 
+Auto: follow the location setting	Otomatik: konum ayarını izle
+The channel plan of the service for your region. Automatic takes it from the country or position set in the setup; the channel numbers and frequencies differ between regions.	Bölgeniz için hizmetin kanal planı. Otomatik, kurulumda ayarlanan ülke ya da konumdan alır; kanal numaraları ve frekanslar bölgelere göre değişir.
+Tune the radio yourself	Radyoyu kendiniz ayarlayın
+Tunes the radio to the middle of the band (or the bottom 8 MHz of a wide one). The VHF bands use 25 kHz channels; the UHF bands use 100 kHz cells. Move the radio with the frequency box to look at another part of a wide band.	Radyoyu bandın ortasına ayarlar (ya da geniş bir bandın alt 8 MHz'ine). VHF bantları 25 kHz kanal, UHF bantları 100 kHz hücre kullanır. Geniş bir bandın başka bir bölümüne bakmak için frekans kutusuyla radyoyu taşıyın.
+Automatic: the strongest open channel	Otomatik: en güçlü açık kanal
+Pick a channel. With a wide radio every channel of the span is followed at once and this chooses the one you hear.	Bir kanal seçin. Geniş bir radyoda aralığın her kanalı aynı anda izlenir ve bu, duyduğunuzu seçer.
+Automatic decides from the signal on each transmission: a constant envelope is FM, a carrier with a changing envelope is AM, no carrier is single sideband (USB or LSB from the side the energy is on). Pick one to force it.	Otomatik, her yayındaki sinyale göre karar verir: sabit zarf FM'dir, değişen zarfa sahip taşıyıcı AM'dir, taşıyıcı yoksa tek yan bant'tır (enerjinin olduğu taraftan USB ya da LSB). Zorlamak için birini seçin.
+De-emphasis##chvde	Vurgu giderme##chvde
+FM radios send pre-emphasised audio (6 dB per octave, 750 us); this takes it out. Off gives flat audio.	FM radyoları ön vurgulu ses gönderir (oktav başına 6 dB, 750 us); bu, vurguyu giderir. Kapalıysa düz ses verir.
+Scan##chvscan	Tara##chvscan
+Steps the radio through the chosen frequencies and stays on one while it is on the air.	Radyoyu seçilen frekanslarda adım adım gezdirir ve yayın olduğunda birinde kalır.
+Plays the first of the chosen channels that opens, stays on it until it has been quiet for the hang time, then goes on.	Açılan ilk seçilen kanalı çalar, bekleme süresi kadar sessiz kalana dek orada kalır, sonra devam eder.
+Channels...##chvsl	Kanallar...##chvsl
+All	Tümü
+None	Hiçbiri
+Record##chvrec	Kaydet##chvrec
+One WAV file per transmission, for every channel of the span: time, channel and frequency in the name.	Aralıktaki her kanal için yayın başına bir WAV dosyası: adında zaman, kanal ve frekans bulunur.
+MDC-1200 is the 1200 bit/s data burst of Motorola radios that sends the unit ID when the key is pressed or released. Any FM carrier in the span is followed; the ID appears in the list below. FleetSync (Kenwood) has its own mode.	MDC-1200, tuşa basıldığında ya da bırakıldığında birim kimliğini gönderen Motorola radyolarının 1200 bit/s veri patlamasıdır. Aralıktaki FM taşıyıcıların hepsi izlenir; kimlik aşağıdaki listede görünür. FleetSync (Kenwood) kendi kipine sahiptir.
+FleetSync is the 1200 bit/s data burst of Kenwood radios that sends the fleet and unit number at the start of a transmission (FleetSync and FleetSync II). Any FM carrier in the span is followed; each burst appears in the list below. Only the fleet and unit number are decoded: the message type, status text and position bits of the burst are shown as raw words because their layout is not published.	FleetSync, bir yayının başında filo ve birim numarasını gönderen Kenwood radyolarının 1200 bit/s veri patlamasıdır (FleetSync ve FleetSync II). Aralıktaki FM taşıyıcıların hepsi izlenir; her patlama aşağıdaki listede görünür. Yalnızca filo ve birim numarası çözülür: mesaj türü, durum metni ve patlamanın konum bitleri, düzenleri yayımlanmadığı için ham sözcük olarak gösterilir.
+Finds wireless microphone transmitters: wide FM carriers (about 40 to 200 kHz) in the UHF bands of your region, and narrow FM ones (25 kHz channels) in the VHF bands 169 - 171, 173.8 - 175.0 and 174 - 216 MHz. Pick a band to tune the radio to it. Click a candidate to listen. Many systems compress the audio (companding), which sounds harsh and breathing without the matching expander; digital systems show as wide carriers that are not FM.	Kablosuz mikrofon vericilerini bulur: bölgenizin UHF bantlarındaki geniş FM taşıyıcılar (yaklaşık 40 ila 200 kHz) ve 169 - 171, 173,8 - 175,0 ve 174 - 216 MHz VHF bantlarındaki dar FM taşıyıcılar (25 kHz kanallar). Radyoyu ayarlamak için bir bant seçin. Dinlemek için bir adaya tıklayın. Birçok sistem sesi sıkıştırır (companding); eşleşen genişleticisi olmadan sesi sert ve nefes alıyormuş gibi duyulur; dijital sistemler FM olmayan geniş taşıyıcılar olarak görünür.
+Automatic: the strongest open channel plays. Click a channel in the list to listen to it.	Otomatik: en güçlü açık kanal çalar. Dinlemek için listedeki bir kanala tıklayın.
+Listen on	Dinle
+On the air at minutes	Yayında olduğu dakikalar
+past the hour (5 minute slots, UTC)	saatin üzerinden (5 dakikalık dilimler, UTC)
+Only channels that are active or heard##chvoa	Yalnızca etkin ya da duyulan kanallar##chvoa
+carriers followed	izlenen taşıyıcılar
+start the receiver: a wide radio follows every channel at once	alıcıyı başlatın: geniş bir radyo her kanalı aynı anda izler
+Tone	Ton
+Total	Toplam
+off the plan	plan dışı
+not on the air now	şu an yayında değil
+OPEN	AÇIK
+no call yet	henüz çağrı yok
+no MDC-1200 burst heard yet	henüz MDC-1200 patlaması duyulmadı
+Unit ID	Birim kimliği
+Argument	Bağımsız değişken
+Meaning	Anlamı
+no FleetSync burst heard yet	henüz FleetSync patlaması duyulmadı
+Fleet	Filo
+Raw words	Ham sözcükler
+start the receiver with a wide radio (10 Msps or more)	alıcıyı geniş bir radyoyla başlatın (10 Msps ya da daha fazla)
+no candidate yet: tune the radio to the middle of a microphone band and switch the microphone on	henüz aday yok: radyoyu bir mikrofon bandının ortasına ayarlayın ve mikrofonu açın
+analog FM	analog FM
+not FM (digital?)	FM değil (dijital?)
+MDC-1200 IDs	MDC-1200 kimlikleri
+FleetSync IDs	FleetSync kimlikleri
+plan	plan
+plays	çalar
+nothing	hiçbir şey
