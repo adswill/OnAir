@@ -208,6 +208,14 @@ Proof proveSync(const HuntTarget& t, const cf32* iq, size_t n, double rate, doub
     const auto z = channel(iq, n, rate, offHz, d);
     const auto fm = discriminator(z);
     if (fm.size() < (size_t)(sps * 40)) { pr.what = "too few samples"; return pr; }
+    // a sync proof needs a signal first: these modes are FSK (constant envelope) or filtered PSK, noise is Rayleigh (spread / mean
+    // about 0.52), and noise through the discriminator correlates with short sync words far too often
+    double em = 0, es = 0;
+    for (const auto& v : z) em += std::abs(v);
+    em /= (double)z.size();
+    for (const auto& v : z) { const double e = std::abs(v) - em; es += e * e; }
+    const double envCv = em > 0 ? std::sqrt(es / (double)z.size()) / em : 1;
+    if (envCv > 0.42) { char b[96]; snprintf(b, sizeof b, "%s: no carrier (envelope spread %.2f)", t.name.c_str(), envCv); pr.what = b; return pr; }
     double best = 0;
     int bestHits = 0;
     for (int k = 0; k < 8; k++) {
@@ -339,7 +347,8 @@ Proof proveHdlc(const HuntTarget& t, const cf32* iq, size_t n, double rate, doub
     const bool afsk = t.id == "aprs";
     const int d = std::max(1, (int)(rate / std::max(t.symRate * 8.0, 24000.0)));
     const double rOut = rate / d, sps = rOut / t.symRate;
-    const auto fm = discriminator(channel(iq, n, rate, offHz, d));
+    const auto zc = channel(iq, n, rate, offHz, d);
+    const auto fm = discriminator(zc);
     if (fm.size() < (size_t)(sps * 64)) { pr.what = "too few samples"; return pr; }
     double mean = 0;
     for (double v : fm) mean += v;
@@ -746,7 +755,7 @@ Proof proveFm(const HuntTarget& t, const cf32* iq, size_t n, double rate, double
 static Proof proveAny(const cf32* iq, size_t n, double rate, double offHz) {
     Proof best;
     for (const auto& u : huntTargets()) {
-        if (u.id == kHuntAnyId || u.id == kHuntSweepId) continue;
+        if (u.id == kHuntAnyId || u.id == kHuntSweepId || u.id == "tetra" || u.id == "hfdl" || u.id == "ble" || u.id == "aprs" || u.id == "ais") continue;   // not proven reliable yet
         Proof p = proveTarget(u, iq, n, rate, offHz);
         if (p.ok) return p;
         if (best.what.empty() || p.score > best.score) best = p;
