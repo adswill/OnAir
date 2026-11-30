@@ -5943,3 +5943,303 @@ Bins in the spectrum: more is finer but costs more CPU. Auto follows the sample 
 512k and 1M update a few times a second. With the zoom FFT on (Resolution below) a zoomed-in view gets a bin per pixel anyway, at far less CPU.	Az 512k és 1M másodpercenként néhányszor frissül. Az alábbi Felbontás-nál bekapcsolt nagyítási FFT-vel a nagyított nézet úgyis képpontonként egy sávot kap, sokkal kevesebb CPU-val.
 Resolution (advanced)	Felbontás (haladó)
 Zoom FFT	Nagyítási FFT
+Zoomed in, the visible part of the band gets its own transform (mixed down and decimated), so the spectrum and the waterfall have at least one real bin per screen pixel. On by default; it runs only while the full-band bins are coarser than the pixels.	Nagyításkor a látható sáv saját transzformációt kap (lekeverve és decimálva), így a spektrum és a vízesés képpontonként legalább egy valódi bin jut. Alapértelmezésben be van kapcsolva; csak akkor fut, ha a teljes sáv binjei durvábbak a képpontoknál.
+Zoom FFT bins at most	Zoom FFT binek legfeljebb
+The zoom transform asks for about four bins per pixel of the view at most this many. Lower saves CPU on very wide windows.	A zoom-transzformáció a nézet képpontonként nagyjából négy bint kér, legfeljebb ennyit. Alacsonyabb érték kevesebb processzort használ nagyon széles ablakoknál.
+Zoom FFT: decimated by %d to %.4g kHz, %zu bins of %.3g Hz	Zoom FFT: %d-szeresre decimálva, %.4g kHz, %zu bin, egyenként %.3g Hz
+Zoom FFT: idle (the full-band bins are fine enough for this view)	Zoom FFT: tétlen (a teljes sáv binjei elég finomak ehhez a nézethez)
+Window	Ablak
+The window of the display transforms. Hann: the usual. Blackman-Harris and Nuttall: less leakage beside strong signals, slightly wider bins. Flat top: true levels of tones, wide bins. Rectangular: the narrowest bins, the most leakage.	A kijelző-transzformációk ablakfüggvénye. Hann: a szokásos. Blackman-Harris és Nuttall: kevesebb szivárgás az erős jelek mellett, kicsit szélesebb binek. Flat top: a hangok valós szintje, széles binek. Téglalap: a legkeskenyebb binek, a legtöbb szivárgás.
+Overlap	Átfedés
+How much long transforms share with the one before. Auto keeps about 30 rows a second and limits 512k and 1M to 3/4. Less overlap: fewer rows a second and less CPU.	Mennyit osztoznak a hosszú transzformációk az előzővel. Az automatikus mód nagyjából másodpercenként 30 sort tart, és az 512k és 1M értéket 3/4-re korlátozza. Kisebb átfedés: kevesebb sor másodpercenként és kevesebb processzor.
+Resolution readout	Felbontás-kijelző
+Hz per bin of the lines drawn and Hz per pixel of the view, at the bottom right of the spectrum	Hz/bin a rajzolt vonalaknál és Hz/képpont a nézetnél, a spektrum jobb alsó sarkában
+Soft zoom (the look before 4.0)	Lágy zoom (a 4.0 előtti megjelenés)
+Zoomed in, the waterfall is stretched and its levels blended between bins, and the trace curves between bins. Off: sharp steps, a texel per pixel.	Nagyításkor a vízesés nyújtva van, a szintek binek között keverednek, a görbe pedig binek között ível. Ki: éles lépcsők, képpontonként egy texel.
+Noise blanker	Impulzuszaj-tiltó
+Blank impulse noise	Impulzuszaj tiltása
+Removes short strong clicks (ignition, power lines, switching supplies) from the samples before the spectrum and the decoder. Off by default: it can hurt strong wideband signals.	Eltünteti a rövid, erős kattanásokat (gyújtás, villanyvezetékek, kapcsolóüzemű tápegységek) a mintákból, a spektrum és a dekóder előtt. Alapból ki van kapcsolva: erős szélessávú jeleket ronthat.
+%.2f%% blanked	%.2f%% kiszűrve
+A sample this many times the mean level starts a blank: lower catches weaker clicks but may cut signal peaks	Ha egy minta az átlagszint ennyiszeresét éri el, tiltás indul: alacsonyabb érték a gyengébb kattanásokat is elkapja, de elvághatja a jelcsúcsokat
+How long each blank lasts after a click: as short as removes the click	Minden tiltás ennyi ideig tart a kattanás után: a lehető legrövidebb, ami még eltünteti a kattanást
+Drag on spectrum	Húzás a spektrumon
+Tune (like SDR++)	Hangolás (mint az SDR++)
+Press to tune there and drag to keep tuning (Shift or Ctrl: fine steps). Drag the frequency scale, right- or middle-drag, or turn the wheel over the scale to pan.	Kattintson a hangoláshoz, és húzással tartsa a hangolást (Shift vagy Ctrl: finom lépések). A frekvenciaskálát húzva, jobb- vagy középső gombbal húzva, vagy a skála fölött görgetve pásztázhat.
+Pan (old OnAir)	Pásztázás (régi OnAir)
+A drag moves the view, a click tunes	Húzással mozog a nézet, kattintással hangol
+Spectrum click (a pan past the band retunes the radio)	Spektrum-kattintás (a sávon túli pásztázás átállítja a rádiót)
+Retune radio	Rádió újrahangolása
+Move the radio to the clicked frequency (the usual behaviour)	A rádió a kattintott frekvenciára áll (a szokásos viselkedés)
+Decode offset only	Csak a dekódolási eltolás
+Keep the radio centre fixed and shift the decoder to the clicked frequency (avoid moving the LO / DC spike)	A rádió középfrekvenciája marad, a dekóder a kattintott frekvenciára tolódik (így nem mozdul a LO / DC-csúcs)
+Dragging moves the tuned frequency instead	Húzáskor inkább a hangolt frekvencia mozog
+Off: dragging past the band moves the radio and the view, the tuned frequency stays. On: the tuned frequency travels with the radio.	Ki: a sávon túli húzás mozgatja a rádiót és a nézetet, a hangolt frekvencia marad. Be: a hangolt frekvencia a rádióval együtt halad.
+Decode shift %+.1f kHz	Dekódolási eltolás %+.1f kHz
+Centre decode	Dekódolás középre
+Per Hz (the noise floor stays put when the FFT size changes)	Hz-enként (a zajszint nem mozdul, ha változik az FFT-méret)
+Levels as power per hertz: a bigger FFT splits the noise into narrower bins, which per bin reads lower; per Hz the floor stays where it is. Off: per FFT bin, as before.	Szintek teljesítményként Hz-enként: nagyobb FFT a zajt keskenyebb binekre osztja, ami binenként alacsonyabbnak látszik; Hz-enként a zajszint helyben marad. Ki: FFT-binenként, mint korábban.
+The demodulator bandwidth is wider than the recording: no room to move the tune box.	A demodulátor sávszélessége szélesebb a felvételnél: nincs hely a hangolókeret mozgatására.
+The tune box stops at the edge of the recorded band (the passband must stay inside it).	A hangolókeret a rögzített sáv szélénél megáll (az áteresztő sávnak bent kell maradnia).
+The passband touches the edge of the recorded band.	Az áteresztő sáv a rögzített sáv szélét érinti.
+the mode's own step	a mód saját lépése
+Waterfall paused: scroll back through the rows	Vízesés szüneteltetve: görgessen vissza a sorokban
+power (dBm/Hz)	teljesítmény (dBm/Hz)
+power (dBm/bin)	teljesítmény (dBm/bin)
+power (dBFS/Hz)	teljesítmény (dBFS/Hz)
+RBW	RBW
+bin	bin
+  zoom FFT	  zoom FFT
+Spectrum###specbtn	Spektrum###specbtn
+Share this channel...	Ezen csatorna megosztása...
+Adds this channel from your last scan to the public list. You see exactly what is sent first.	Hozzáadja ezt a csatornát az utolsó keresésből a nyilvános listához. Előbb pontosan látja, mi kerül elküldésre.
+Add a marker here	Jelölő helyezése ide
+Remove this marker	Ezen jelölő eltávolítása
+Clear all markers	Összes jelölő törlése
+A narrow band-stop at this frequency, in front of the spectrum and the decoders: a birdie is removed. The spectrum shows the signal after the notch, so it reads low there. Edit or remove it in the Auto gain options (Notches).	Keskeny sávkizárás ezen a frekvencián, a spektrum és a dekóderek előtt: a zavaró jel kiszűrődik. A spektrum a szűrés utáni jelet mutatja, ezért ott alacsonyabbnak látszik. Szerkesztés vagy törlés az Automatikus erősítés beállításai között (Notches).
+Waterfall colour range (automatic, on the noise floor). Drag to move it, scroll to widen or narrow it.	Vízesés színtartománya (automatikus, a zajszinten). Húzással mozgatható, görgővel szélesíthető vagy szűkíthető.
+Waterfall colour range. Drag to move it, scroll to widen or narrow it, double click for automatic.	Vízesés színtartománya. Húzással mozgatható, görgővel szélesíthető vagy szűkíthető, dupla kattintás: automatikus.
+Paused###wfbtn	Szüneteltetve###wfbtn
+Waterfall###wfbtn	Vízesés###wfbtn
+Performance	Teljesítmény
+OpenGL runs in software here (%s): the processor draws every frame, beside the receiver.	Az OpenGL itt szoftveresen fut (%s): a processzor rajzolja minden képkockát, a vevő mellett.
+Use low-power drawing	Kis fogyasztású rajzolás használata
+Keep full drawing	Teljes rajzolás megtartása
+View > Low-power drawing changes it later.	Később a Nézet > Kis fogyasztású rajzolás menüpontban módosítható.
+Low-power drawing	Kis fogyasztású rajzolás
+Set by ONAIR_LOW_POWER_DRAW or --low-power-draw for this run.	Az ONAIR_LOW_POWER_DRAW változó vagy a --low-power-draw kapcsoló állítja be erre a futtatásra.
+A lower frame rate cap and a simpler aircraft map (no trails). For computers without a graphics driver (software OpenGL).	Alacsonyabb képkockaszám-korlát és egyszerűbb repülőgép-térkép (nyomvonalak nélkül). Grafikus illesztőprogram nélküli gépekhez (szoftveres OpenGL).
+Ghost: compare with an earlier spectrum	Szellem: összehasonlítás egy korábbi spektrummal
+Draws a stored earlier spectrum faintly behind the live line and shades the signals that are new since then	A tárolt korábbi spektrumot halványan rajzolja az élő vonal mögé, és árnyékolja az azóta megjelent új jeleket
+Save snapshot now	Pillanatkép mentése most
+snapshot saved	pillanatkép mentve
+nothing to save: start the receiver first	nincs mit menteni: előbb indítsa el a vevőt
+Advanced##ghostadv	Haladó##ghostadv
+Compare with	Összehasonlítás ezzel
+(choose)	(válasszon)
+Highlight new signals	Új jelek kiemelése
+New above (dB)	Új, ennél nagyobb (dB)
+Auto snapshot every (h, 0 = off)	Automatikus pillanatkép ennyi óránként (h, 0 = ki)
+Keep the newest	A legújabbak megtartása
+%d snapshots	%d pillanatkép
+No spectrum yet: start a receiver	Még nincs spektrum: indítson egy vevőt
+Frozen (Space)	Fagyasztva (Szóköz)
+%.4f MHz, %.1f s ago: click to tune	%.4f MHz, %.1f s-e: kattintson a hangoláshoz
+%.4f MHz, %.1f s ago	%.4f MHz, %.1f s-e
+Waterfall: 3D view, colour map, intensity range, speed and pause	Vízesés: 3D-nézet, színtábla, intenzitástartomány, sebesség és szünet
+Reset view	Nézet alaphelyzetbe
+Back to the flat spectrum and waterfall (the waterfall history is kept)	Vissza a sík spektrumhoz és vízeséshez (a vízesés előzménye megmarad)
+Camera back to the chosen angle and zoom (double click does the same)	A kamera visszaáll a kiválasztott szögre és nagyításra (dupla kattintás ugyanezt teszi)
+3D view	3D-nézet
+The history as a landscape: drag to orbit, Shift or right drag to pan, wheel to zoom, Ctrl+wheel for the height, click to tune	Az előzmények tájképként: húzással forgatás, Shift vagy jobb gombbal húzás a pásztázáshoz, görgő a nagyításhoz, Ctrl+görgő a magassághoz, kattintás a hangoláshoz
+Reset view##wf3dpop	Nézet alaphelyzet##wf3dpop
+Freeze	Fagyasztás
+Rows	Sorok
+How many rows of the history stand in the landscape (beyond 512 they build up while the view is open)	Hány sor látszik az előzményekből a tájképen (512 felett a nyitott nézet alatt fokozatosan épül)
+Height	Magasság
+Smooth	Simítás
+Peak ridge	Csúcsgerinc
+Shading	Árnyékolás
+%d x %d grid, %d quads; last build %.1f ms%s	%d x %d rács, %d négyszög; utolsó építés %.1f ms%s
+ (low power)	 (kis fogyasztás)
+areas	területek
+polygon points	sokszög pontjai
+GOES-N / O / P LRIT (BPSK 293.883 ksym/s): the older series, now retired or stored; recordings and spare satellites.	GOES-N / O / P LRIT (BPSK 293.883 ksym/s): a régebbi sorozat, ma már kivont vagy tárolt; felvételek és tartalék műholdak.
+GOES-16 / 18 / 19 HRIT and EMWIN (BPSK 927 ksym/s). Point a dish (about 1 m, or a grid antenna) at the satellite with an LNA and a 1.7 GHz filter at the feed; the signal is far below the noise of a plain antenna.	GOES-16 / 18 / 19 HRIT és EMWIN (BPSK 927 ksym/s). Egy kb. 1 m-es antennát (vagy rácsantennát) irányítson a műholdra, LNA-val és 1,7 GHz-es szűrővel a betáplálásnál; a jel jóval a sima antenna zaja alatt van.
+GOES-R HRIT, 927 ksym/s	GOES-R HRIT, 927 ksym/s
+GOES-N/O/P LRIT, 293.883 ksym/s	GOES-N/O/P LRIT, 293.883 ksym/s
+Both links carry the same CCSDS frames and LRIT files; only the symbol rate and the frequency differ.	Mindkét csatorna ugyanazokat a CCSDS-kereteket és LRIT-fájlokat viszi; csak a szimbólumsebesség és a frekvencia tér el.
+No platform rows found: use address, name, lat, lon, agency.	Nem találhatók platformsorok: használja a cím, név, szélesség, hosszúság, ügynökség oszlopokat.
+Loaded %zu platform names (%zu rows skipped).	%zu platformnév betöltve (%zu sor kihagyva).
+Appends every message to hrdcp.csv in the data folder, also when nobody watches the screen.	Minden üzenetet hozzáír a hrdcp.csv fájlba az adatmappában, akkor is, ha senki nem nézi a képernyőt.
+No message yet. Tune 402.3 MHz (the HRDCP part of the Meteosat regional band, 402.2 to 402.435 MHz) with 0.25 Msps or more: platforms send in their assigned time slots, once every few minutes to once an hour.	Még nincs üzenet. Hangoljon 402.3 MHz-re (a Meteosat regionális sáv HRDCP része, 402.2 - 402.435 MHz) legalább 0.25 Msps sebességgel: a platformok kiosztott időrésekben adnak, néhány percenként vagy óránként egyszer.
+Meteosat and Himawari platforms: 402.0 to 402.435 MHz, centre 402.22 MHz.	Meteosat és Himawari platformok: 402.0 - 402.435 MHz, középen 402.22 MHz.
+Sequence	Sorozat
+1200 bit/s, offset QPSK, convolutional and Reed-Solomon code	1200 bit/s, eltolt QPSK, konvolúciós és Reed-Solomon kód
+message	üzenet
+sequence	sorozat
+alert	riasztás
+self-timed	önidőzített
+gzip	gzip
+compressed	tömörített
+not compressed	nem tömörített
+health	állapot
+check	ellenőrzés
+CRC good	CRC jó
+CRC bad	CRC hibás
+code frames	kódkeretek
+byte errors corrected	javított bájthibák
+binary	bináris
+bytes (hex)	bájtok (hex)
+Import names...##dcsnm	Nevek importálása...##dcsnm
+Loads a CSV of platform names: address (8 hex digits), name, latitude, longitude, agency. The file is kept in the data folder, and the names replace the addresses.	Platformnevek CSV-fájljának betöltése: cím (8 hexadecimális számjegy), név, szélesség, hosszúság, ügynökség. A fájl az adatmappában marad, a nevek pedig a címek helyett jelennek meg.
+Meteosat HRDCP 402.3 MHz	Meteosat HRDCP 402.3 MHz
+The HRDCP assignments lie in 402.2005 - 402.4345 MHz: 0.25 Msps around 402.3 MHz holds them all.	A HRDCP-kiosztások a 402.2005 - 402.4345 MHz tartományban vannak: 0.25 Msps 402.3 MHz körül mindet lefedi.
+Relay downlink 1679.85 MHz	Relé-lefelé 1679.85 MHz
+Meteosat / Himawari 402.22 MHz	Meteosat / Himawari 402.22 MHz
+Uplink 401.85 MHz	Felmenő 401.85 MHz
+The satellite retransmits the uplink carriers around 1679.85 MHz: one dish hears a hemisphere of platforms. Tested on simulated signals only.	A műhold 1679.85 MHz körül továbbítja a felmenő vivőket: egy antenna egy féltekényi platformot hall. Csak szimulált jeleken tesztelve.
+Auto (from the band)	Automatikus (a sáv alapján)
+How the channel numbers are counted: NESDIS (GOES), EUMETSAT TD 16 table 11 (Meteosat), or none for Himawari (JMA publishes frequencies only). Auto uses GOES below 402.0 MHz and Meteosat from there up.	A csatornaszámok számítása: NESDIS (GOES), EUMETSAT TD 16 11. táblázat (Meteosat), vagy semmi a Himawarinál (a JMA csak frekvenciákat közöl). Az automatikus mód 402.0 MHz alatt a GOES, felette a Meteosat szerint számol.
+Meteosat high rate data collection platforms: a 2 s carrier, then the message at 1200 bit/s offset QPSK with a convolutional and a Reed-Solomon code and a CRC, on a 3 kHz assignment of 402.2 to 402.435 MHz. The 8-digit hex address names the platform.	Meteosat nagy sebességű adatgyűjtő platformok: 2 s-os vivő, utána az üzenet 1200 bit/s eltolt QPSK-val, konvolúciós és Reed-Solomon kóddal és CRC-vel, a 402.2 - 402.435 MHz sáv 3 kHz-es kiosztásán. A 8 jegyű hexadecimális cím nevezi meg a platformot.
+The test signal is HRDCP platforms at 402.2945 and 402.3245 MHz; the noise is set as Eb/N0.	A tesztjel HRDCP-platformok 402.2945 és 402.3245 MHz-en; a zaj Eb/N0-ként van beállítva.
+Access flags: ACS %s, NECI %s	Hozzáférési jelzők: ACS %s, NECI %s
+set	beállítva
+not set	nincs beállítva
+Cell reselection: CBQ %s, reselect offset %d dB, temporary offset %d dB, penalty time code %d	Cellaváltás: CBQ %s, újraválasztási eltolás %d dB, ideiglenes eltolás %d dB, büntetési idő kód %d
+SI13: BCCH change mark %d, SI change field %d, RAC %d, SPGC CCCH support %s, priority access threshold %d, network control order %d	SI13: BCCH változásjelző %d, SI változásmező %d, RAC %d, SPGC CCCH-támogatás %s, prioritási hozzáférési küszöb %d, hálózatvezérlési parancs %d
+GPRS cell options (octets 7 - 23): %s	GPRS cellabeállítások (7-23. oktett): %s
+SI13: GPRS mobile allocation or PBCCH present, not decoded	SI13: GPRS mobilkiosztás vagy PBCCH jelen van, nincs dekódolva
+contents not decoded, raw octets:	a tartalom nincs dekódolva, nyers oktettek:
+GPRS / EDGE: the cell sends SI13	GPRS / EDGE: a cella SI13-at küld
+3G / 4G neighbour information: the cell sends SI2quater	3G / 4G szomszédinformáció: a cella SI2quater-t küld
+Band: %s	Sáv: %s
+CCCH load: %llu blocks, %.0f%% paging, %.0f%% assignments, %.0f%% rejects, %.0f%% idle (message kinds only, no contents read)	CCCH terhelés: %llu blokk, %.0f%% hívás, %.0f%% kiosztás, %.0f%% elutasítás, %.0f%% tétlen (csak az üzenettípusok, tartalom nélkül)
+downlink / uplink MHz (R = railway band)	lefelé / felfelé MHz (R = vasúti sáv)
+Extended neighbours: ARFCN list:	Bővített szomszédok: ARFCN-lista:
+more BCCH neighbours (SI2bis):	további BCCH-szomszédok (SI2bis):
+When is the band open##bandopen	Mikor nyitott a sáv##bandopen
+7 days##bo	7 nap##bo
+30 days##bo	30 nap##bo
+your own spots by band and UTC hour: the number is the days with spots in that hour; the tooltip has the spots and the farthest	a saját észleléseid sávonként és UTC-óránként: a szám azoknak a napoknak a száma, amikor volt észlelés abban az órában; a buborék mutatja az észleléseket és a legtávolabbit
+No spots yet.	Még nincs észlelés.
+My name	A nevem
+My QTH	A QTH-m
+Audio Hz	Hang Hz
+The middle of your signal in the audio passband. Choose a clear spot on the waterfall.	A jeled közepe az áteresztő hangsávban. Válassz tiszta helyet a vízesésen.
+Start and end tones	Kezdő és záró hangok
+Two tones at the lowest and highest tone of the signal, one second at the start and at the end, so the other station can tune you in on the waterfall.	Két hang a jel legalacsonyabb és legmagasabb hangján, egy-egy másodpercig az elején és a végén, hogy a másik állomás be tudja hangolni a vízesésen.
+Match speed	Sebesség igazítása
+Your keyer follows the speed of the CW station in focus (the decoder's WPM), rounded, 5 to 45 WPM.	A billentyűd követi a fókuszban lévő CW-állomás sebességét (a dekóder WPM-je), kerekítve, 5 és 45 WPM között.
+Focus RX here	Vétel fókusza itt
+Set RX here	Vétel beállítása ide
+ARMED: click to disarm	ÉLES: kattintson a letiltáshoz
+Arm TX	Adás élesítése
+Nothing is sent unless this is armed. Without a licence or outside the amateur bands OnAir warns you and still sends: you are responsible.	Semmi sem megy ki, ha nincs élesítve. Engedély nélkül vagy az amatőr sávokon kívül az OnAir figyelmeztet, de még küld: a felelősség a tiéd.
+Halt TX	Adás leállítása
+Hellschreiber is a picture: see the Hellschreiber view of the receiver.	A Hellschreiber kép: lásd a vevő Hellschreiber nézetét.
+Callsigns heard (click to work):	Hallott hívójelek (kattintson a munkához):
+RST sent	Küldött RST
+RST rcvd	Vett RST
+Macros:	Makrók:
+Sends the buffer as one transmission. Needs Arm; a missing licence or a frequency outside the amateur bands is a warning, not a lock.	A puffert egy adásként küldi el. Élesítés kell; hiányzó engedély vagy az amatőr sávokon kívüli frekvencia figyelmeztetés, nem zár.
+Log QSO	QSO naplózása
+Edit QSO	QSO szerkesztése
+Log a QSO	QSO naplózása
+Submode	Almód
+Power W	Teljesítmény W
+Date (YYYYMMDD)	Dátum (ÉÉÉÉHHNN)
+On (HHMMSS)	Be (ÓÓPPMM)
+Off (HHMMSS)	Ki (ÓÓPPMM)
+QTH	QTH
+QSL sent	Küldött QSL
+QSL rcvd	Vett QSL
+Exch sent	Küldött csere
+Exch rcvd	Vett csere
+DUPE in this contest	DUPE ebben a versenyben
+Worked before on	Korábban dolgozva ezen:
+Log it	Naplózás
+Ctrl+Enter saves	A Ctrl+Enter menti
+Built-in country table (about 200 entities)	Beépített országtábla (kb. 200 entitás)
+entities	entitás
+prefixes	előtagok
+Search: call, grid, country, band:20m, mode:FT8, qsl:n ...	Keresés: hívójel, négyzet, ország, band:20m, mode:FT8, qsl:n ...
+Add QSO	QSO hozzáadása
+Undo	Visszavonás
+Redo	Újra
+Import ADIF	ADIF importálása
+Writes the QSOs shown (all of them when the search is empty) as an ADIF file, e.g. to sign with TQSL for LoTW.	A megjelenített QSO-kat (üres keresésnél mindet) ADIF-fájlba írja, például a LoTW-hez való TQSL-aláíráshoz.
+Country file	Országfájl
+Mark QSL not received	QSL megjelölése: nem érkezett meg
+Mark QSL received	QSL megjelölése: megérkezett
+Show on the map	Megjelenítés a térképen
+Show all QSOs with this call	Ezen hívójellel készült összes QSO megjelenítése
+QSOs	QSO-k
+grids	négyzetek
+confirmed	megerősítve
+Longest distance	Leghosszabb távolság
+QSOs in the last hour of operating	QSO-k az utolsó üzemóra alatt
+Per band	Sávonként
+Per mode	Módonként
+Per continent	Kontinensenként
+Per hour of the day	Napszakonként
+worked	dolgozva
+W worked, C confirmed (QSL card or LoTW). Mark a QSL in the log with a right click on the QSO.	W dolgozva, C megerősítve (QSL-kártya vagy LoTW). A QSL-t a naplóban a QSO-ra jobb kattintással jelölheti meg.
+Still needed	Még hiányzik
+total W / C	összes W / C
+Contest mode	Verseny mód
+Every QSO logged gets the contest id and the exchange; the serial number counts up; dupes are marked in the decode list.	Minden naplózott QSO megkapja a verseny-azonosítót és a cserét; a sorszám növekszik; a duplikátumok jelölve vannak a dekódolási listában.
+My CQ zone	CQ-zónám
+My ITU zone	ITU-zónám
+My grid	Négyzetem
+My exchange	Cserém
+From my station	Az állomásomtól
+Next serial	Következő sorszám
+Go on from the log	Folytatás a naplóból
+Sent exchange	Küldött csere
+Dupe sheet	Duplikátum-lap
+QSOs in	QSO-k ebben:
+Cabrillo export	Cabrillo-export
+Operators	Operátorok
+Club	Klub
+Export Cabrillo...	Cabrillo exportálása...
+Grayline	Szürkevonal
+Long path	Hosszú út
+CQ only	Csak CQ
+sun at my station	nap az állomásomnál
+, in the grayline now	, most épp a szürkevonalban
+Enter your grid locator for the paths, distances and bearings.	Adja meg a négyzetét az útvonalakhoz, távolságokhoz és irányokhoz.
+New only	Csak új
+This band	Ez a sáv
+call or country	hívójel vagy ország
+Stations heard in the last hour (from your own decodes). Double click: call the station.	Az utolsó órában hallott állomások (a saját dekódolásaidból). Dupla kattintás: hívja az állomást.
+Your callsign and your grid locator go into every message and every log entry.	A hívójeled és a négyzeted minden üzenetbe és naplóbejegyzésbe bekerül.
+From my position: 	A pozícióm szerint: 
+4 or 6 characters, e.g. KO24 or KO24pq. The Map view of OnAir shows the locator of any place.	4 vagy 6 karakter, pl. KO24 vagy KO24pq. Az OnAir térképnézete bármely hely négyzetét megmutatja.
+That does not look like a callsign.	Ez nem tűnik hívójelnek.
+A grid is 2 letters, 2 digits and optionally 2 letters (KO24 / KO24pq).	A négyzet 2 betű, 2 szám és opcionálisan 2 betű (KO24 / KO24pq).
+Callsign of	Hívójele:
+OnAir transmits only after you press Arm. It warns you when no licence is set or the signal lies outside an amateur band or your country's plan, and then leaves the decision to you: you are responsible for being allowed to transmit. Your own licence class and band plan are yours to follow.	Az OnAir csak az Élesítés gomb megnyomása után ad. Figyelmeztet, ha nincs engedély megadva, vagy a jel az amatőr sávon vagy az országa sávtervén kívül esik, a döntés utána is Önnél marad: Ön felel azért, hogy adhat. Az Ön engedélyosztályát és sávtervét Önnek kell követnie.
+You are also responsible for your hardware: overdriving the output or a long duty cycle can damage the radio. While you transmit, and for 10 minutes after, nothing is uploaded to the OnAir map server.	A hardverért is Ön felel: a kimenet túlvezérlése vagy a hosszú kitöltési tényező károsíthatja a rádiót. Adás közben, és utána 10 percig, semmi sem töltődik fel az OnAir térképszerverre.
+Licence class	Engedélyosztály
+choose or type	válasszon vagy írjon
+Use the region of my grid	A négyzetem régiójának használata
+The band bar warns when the dial is outside your region's band.	A sávsor figyelmeztet, ha a hangolás a régiója sávján kívülre esik.
+I hold an amateur licence for this callsign and will follow its rules	Ehhez a hívójelhez amatőr engedélyem van, és követem a szabályait
+Without it OnAir warns you when you transmit: you are responsible for being allowed to.	Nélküle az OnAir adáskor figyelmeztet: Ön felel azért, hogy adhat.
+Written into the log (TX_PWR) and shown to you; OnAir does not set the rig's power.	A naplóba (TX_PWR) íródik és megjelenik Önnek; az OnAir nem állítja be a berendezés teljesítményét.
+Callsign lookup (optional)	Hívójel-keresés (nem kötelező)
+PTT: a Hamlib rig keys the transmitter over CAT; none means VOX (the rig keys on the audio). Audio out is the sound card that feeds the rig. Receive audio comes from the radio source chosen in the toolbar (an SDR, or the rig's sound card as an audio source).	PTT: a Hamlib-berendezés CAT-on keresztül kapcsolja az adót; a „nincs” VOX-ot jelent (a berendezés a hangról kapcsol). A hangkimenet az a hangkártya, amely a berendezést táplálja. A vételi hang a eszköztáron kiválasztott rádióforrásból jön (SDR, vagy a berendezés hangkártyája hangforrásként).
+Start with a low level and raise it until the rig shows a little power and no ALC.	Alacsony szinttel kezdjen, és emelje, amíg a berendezés kevés teljesítményt és nulla ALC-t nem mutat.
+licence class	engedélyosztály
+power	teljesítmény
+antenna	antenna
+Next: pick a band in the band bar, wait for the decodes, then double click a CQ (or press F7 to answer the best one). Arm TX before the first transmission. F1 opens the guide.	Következő lépés: válasszon sávot a sávsorban, várja meg a dekódolásokat, majd dupla kattintással válaszoljon egy CQ-ra (vagy az F7 a legjobbra). Az első adás előtt élesítse az adást. Az F1 megnyitja az útmutatót.
+Arm TX has no shortcut on purpose: it is always a click.	Az Adás élesítésének szándékosan nincs billentyűparancsa: mindig kattintással történik.
+Keyboard shortcuts	Billentyűparancsok
+The dial frequency (MHz). The band bar below goes to the frequency you last used on that band in this mode.	A hangolási frekvencia (MHz). Az alatta lévő sávsor a módban az adott sávon utoljára használt frekvenciára ugrik.
+Receive level. Right click to calibrate it to S units (enter what a known signal reads in dBm).	Vételi szint. Jobb kattintással S-egységekre kalibrálható (írja be, mennyit mutat egy ismert jel dBm-ben).
+dBm = dBFS +	dBm = dBFS +
+0 = not calibrated. S9 is -73 dBm below 30 MHz and -93 dBm above.	0 = nincs kalibrálva. Az S9 30 MHz alatt -73 dBm, felette -93 dBm.
+Usual	Szokásos
+Back to the usual frequency of this mode on this band (forgets the remembered one).	Vissza a mód szokásos frekvenciájára ezen a sávon (elfelejti a megjegyzettet).
+More modes	További módok
+Every other amateur mode OnAir decodes (JS8Call, SSTV, digital voice, packet, SSB / AM / FM): opens its own screen. Your log, callbook and spots stay in the Ham view.	Minden más amatőr mód, amit az OnAir dekódol (JS8Call, SSTV, digitális hang, csomagrádió, SSB / AM / FM): a saját képernyőjén nyílik meg. A naplója, a hívójel-jegyzéke és az észlelései a Ham nézetben maradnak.
+Spot sources (off by default)	Észlelési források (alapból ki)
+Privacy: a DX cluster and the Reverse Beacon Network are telnet servers that ask for your callsign; OnAir sends only that. POTA and SOTA spots are read from their public pages; nothing about you is sent. PSK Reporter is asked which stations heard your callsign (the callsign is in the request). Nothing runs while it is off.	Adatvédelem: a DX-klaszter és a Reverse Beacon Network olyan telnet-szerverek, amelyek a hívójelét kérik; az OnAir csak azt küldi el. A POTA- és SOTA-észleléseket nyilvános oldalukról olvassa; rólad semmi nem megy ki. A PSK Reportertől azt kérdezzük meg, mely állomások hallották a hívójelét (a hívójel benne van a kérésben). Kikapcsolt állapotban semmi sem fut.
+DX cluster	DX-klaszter
+cluster host	klaszter-kiszolgáló
+RBN (CW, RTTY)	RBN (CW, RTTY)
+RBN digital (FT8, FT4)	RBN digitális (FT8, FT4)
+PSK Reporter: who hears me	PSK Reporter: ki hall engem
+Enter your callsign first: the cluster, RBN and PSK Reporter need it.	Először írja be a hívójelét: a klaszternek, az RBN-nek és a PSK Reporternek erre szükségük van.
+Alert on needed stations	Riasztás a hiányzó állomásokra
+new DXCC	új DXCC
+on a new band	új sávon
+in a new mode	új módban
+new zone	új zóna
+new state	új állam
+new grid	új négyzet
+new prefix	új előtag
+watch list: calls or patterns, e.g. 3Y0J VP8* */MM	figyelőlista: hívójelek vagy minták, pl. 3Y0J VP8* */MM
+Last alert:	Utolsó riasztás:
+This band only	Csak ez a sáv
