@@ -16,6 +16,7 @@ inline constexpr const char* kPrefLabels = "adsbLabels";         // bool, defaul
 
 inline constexpr const char* kPrefLabelScale = "adsbLabelScale";   // int %, 70 - 250, default 100: the size of the text in the label boxes (#368)
 inline constexpr const char* kPrefLabelFields = "adsbLabelFields"; // bit mask, default 7: 1 altitude and speed, 2 squawk and category, 4 registration and operator
+inline constexpr const char* kPrefRadarOnly = "adsbRadarOnly";     // bool, default false: show radar-only (Mode S) aircraft
 
 inline constexpr int kDefaultLabelScale = 100, kMinLabelScale = 70, kMaxLabelScale = 250, kAllLabelFields = 7;
 inline constexpr int kDefaultTrackWidth = 2, kMinTrackWidth = 1, kMaxTrackWidth = 6;
@@ -28,6 +29,7 @@ struct Options {
     bool labels = true;              // label boxes beside the aircraft on the map (the selected one always has its box)
     int labelScale = kDefaultLabelScale;
     int labelFields = kAllLabelFields;
+    bool radarOnly = false;          // show radar-only (Mode S) aircraft (the receiver's learnModeS)
 };
 
 inline int clampTrackWidth(int w) { return std::max(kMinTrackWidth, std::min(kMaxTrackWidth, w)); }

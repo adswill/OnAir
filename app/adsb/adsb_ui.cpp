@@ -72,6 +72,7 @@ void loadState() {
     S.disp.labelFields = (int)d.getI(dect2::adsbd::kPrefLabelFields, dect2::adsbd::kAllLabelFields) & dect2::adsbd::kAllLabelFields;
     S.disp.trackWidth = dect2::adsbd::clampTrackWidth((int)d.getI(dect2::adsbd::kPrefTrackWidth, dect2::adsbd::kDefaultTrackWidth));
     S.disp.dropSec = dect2::adsbd::clampDropSec((int)d.getI(dect2::adsbd::kPrefDropSec, dect2::adsbd::kDefaultDropSec));
+    S.disp.radarOnly = d.getB(dect2::adsbd::kPrefRadarOnly, false);
     S.map.lat = S.refLat; S.map.lon = S.refLon;
     S.srcText = d.getS("adsbSources", "");
     for (char& c : S.srcText) if (c == '|') c = '\n';
@@ -138,10 +139,12 @@ void tick(App& a) {
         if (!S.wasRunning) {
             a.engine.adsb().setCorrection(S.correction);
             S.pushedDrop = -1;
+            S.pushedRadarOnly = -1;
             S.pushedLat = S.pushedLon = 1e9;   // receiver may have been running in another tab: push antenna position again
         }
         syncAdsbReference(a);
         if (S.pushedDrop != S.disp.dropSec) { a.engine.adsb().setDropSec(dect2::adsbd::trackerDropSec(S.disp.dropSec)); S.pushedDrop = S.disp.dropSec; }
+        if (S.pushedRadarOnly != (int)S.disp.radarOnly) { a.engine.adsb().setLearnModeS(S.disp.radarOnly); S.pushedRadarOnly = S.disp.radarOnly; }
     }
     if (run && (!S.srcPushed || S.pushedSrc != S.srcText || S.pushedAny != S.srcAny)) {
         std::vector<std::string> v;

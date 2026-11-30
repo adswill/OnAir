@@ -70,6 +70,8 @@ void displayControls() {
     }
     ImGui::SetNextItemWidth(140 * gUi);
     if (ImGui::SliderInt(tr("Track width (px)"), &S.disp.trackWidth, ad::kMinTrackWidth, ad::kMaxTrackWidth)) { S.disp.trackWidth = ad::clampTrackWidth(S.disp.trackWidth); ch = true; }
+    if (ImGui::Checkbox(tr("Show radar-only (Mode S) aircraft"), &S.disp.radarOnly)) ch = true;
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Aircraft heard only in replies to radar. Their address comes from the parity, so a damaged reply can show an aircraft that is not there."));
     bool never = S.disp.dropSec == 0;
     if (ImGui::Checkbox(tr("Never drop silent aircraft"), &never)) { S.disp.dropSec = never ? 0 : ad::kDefaultDropSec; ch = true; }
     if (!never) {
@@ -81,7 +83,7 @@ void displayControls() {
     horizonControls();
     if (ch) {
         plat::Prefs& p = plat::prefs();
-        p.setB(ad::kPrefAltColour, S.disp.altColour); p.setB(ad::kPrefLabels, S.disp.labels); p.setI(ad::kPrefLabelScale, S.disp.labelScale); p.setI(ad::kPrefLabelFields, S.disp.labelFields); p.setI(ad::kPrefTrackWidth, S.disp.trackWidth); p.setI(ad::kPrefDropSec, S.disp.dropSec);
+        p.setB(ad::kPrefAltColour, S.disp.altColour); p.setB(ad::kPrefLabels, S.disp.labels); p.setI(ad::kPrefLabelScale, S.disp.labelScale); p.setI(ad::kPrefLabelFields, S.disp.labelFields); p.setI(ad::kPrefTrackWidth, S.disp.trackWidth); p.setI(ad::kPrefDropSec, S.disp.dropSec); p.setB(ad::kPrefRadarOnly, S.disp.radarOnly);
         p.flush();
     }
     ImGui::EndPopup();
