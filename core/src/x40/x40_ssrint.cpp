@@ -13,7 +13,6 @@
 #include "x40_dsp.h"
 #include <deque>
 #include <map>
-#include <cstdio>
 
 namespace dect2::x40 {
 
@@ -107,7 +106,6 @@ private:
         if (name.empty()) return;
         bool supp = false; if (p2 && !p6) supp = p2->peak >= p1.peak * 0.35;                                                          // P2 not 9 dB under P1
         if (p2 && !p6) name += supp ? " (P2: side lobe, suppressed)" : " (P2 low: main beam)";
-        if (fs_ == 2e6 && supp && p2 && !p6 && dbgN_++ < 6) { std::fprintf(stderr, "DBG %s p1 lead %.3f w %.3f pk %.1f\n", name.c_str(), p1.lead, p1.width, p1.peak); for (const Pulse& q : g) std::fprintf(stderr, "DBG   +%.3f w %.3f pk %.1f\n", q.lead - p1.lead, q.width, q.peak); }
         total_++; winCount_++; if (supp) sideWin_++; counts_[name]++; spacingSum_[name] += sp; spacingN_[name]++; lvlSum_ += 20 * std::log10(std::max(p1.peak, 1.0)); lvlN_++;
         out->good((float)(20 * std::log10(std::max(p1.peak, 1.0))), 0);
     }
@@ -129,7 +127,6 @@ private:
     }
     double fs_ = 1, dt_ = 1, t_ = 0, lastRow_ = 0, winStart_ = 0, lvlSum_ = 0; float nf_ = 0, sm_ = 0, peak_ = 0; size_t n_ = 0, startIdx_ = 0, rp_ = 0, skip_ = 0; int winCount_ = 0, lvlN_ = 0, lowRun_ = 0, sideWin_ = 0; unsigned long long total_ = 0; bool inPulse_ = false, have_ = false;
     std::vector<float> ring_; std::vector<Pulse> pulses_; std::map<std::string, int> counts_; std::map<std::string, double> spacingSum_; std::map<std::string, int> spacingN_; Res res_;
-    int dbgN_ = 0;
     std::vector<std::pair<double, double>> sidePts_;   // per 2 s window: time (s), percent of the interrogations whose P2 is suppressed (side lobe)
 };
 }
