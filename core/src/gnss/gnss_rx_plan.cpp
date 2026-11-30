@@ -50,14 +50,10 @@ void GnssReceiver::Impl::replanGps(double center, unsigned mask) {
             ac.prns.clear();
             if (!l1Only) {
                 if (mask & gnssSystemBit(GnssQzss)) for (int p = 193; p <= 202; p++) ac.prns.push_back(p);
+                if (mask & gnssSystemBit(GnssSbas)) for (int p = 120; p <= 158; p++) ac.prns.push_back(p);
             }
             auxAcq.init(ac);
             auxCredit = 0;
-            ac.prns.clear();
-            if (!l1Only && (mask & gnssSystemBit(GnssSbas))) for (int p = 120; p <= 158; p++) ac.prns.push_back(p);
-            ac.coherentPairs = false;
-            sbasAcq.init(ac);
-            sbasCredit = 0;
             stage = 0; stageRounds = 0;
             for (int p = 1; p < kCaPrns; p++) l1caChips(p, gpsChips[p]);
             gpsSpec.sys = GnssGps; gpsSpec.chipRate = kGpsCaChipRate; gpsSpec.codeLen = kGpsCaLen; gpsSpec.rfHz = kGpsL1Hz; gpsSpec.fsOut = kGpsFsOut; gpsSpec.halfSpacing = 2;
@@ -239,8 +235,6 @@ void GnssReceiver::Impl::resetState() {
     gpsBand.reset();
     gpsAcq.reset();
     auxAcq.reset();
-    sbasAcq.reset();
-    sbasRoundSeen = 0; sbasEmptyRounds = 0; sbasIdleUntil = 0; sbasRoundHits = 0;
     auxRoundSeen = 0; auxEmptyRounds = 0; auxIdleUntil = 0; auxRoundHits = 0;
     galAcq.reset();
     trackers.clear();

@@ -157,12 +157,6 @@ struct GnssReceiver::Impl {
     uint32_t auxRoundSeen = 0;
     int auxRoundHits = 0, auxEmptyRounds = 0;
     double auxIdleUntil = 0;
-    // SBAS has its own search: a message symbol every 2 ms turns half of the coherent 2 ms pairs of the GPS search over, so it adds the periods by power
-    GnssAcq sbasAcq;
-    double sbasCredit = 0;
-    uint32_t sbasRoundSeen = 0;
-    int sbasRoundHits = 0, sbasEmptyRounds = 0;
-    double sbasIdleUntil = 0;
     uint32_t galRoundSeen = 0;
     bool galLong = false, galXLong = false;
     double codeRateFrac = 0;
@@ -413,7 +407,6 @@ struct GnssReceiver::Impl {
     // QZSS and SBAS: their own search, once a GPS satellite is locked (in the window the GPS search uses), with half the GPS search's work.
     // A round that finds nothing while none of them is tracked puts it to sleep (10 s, 20 s, .. 80 s).
     void runAuxAcq(double seconds, double signalNow);
-    void runSbasAcq(double seconds, double signalNow);
 
     // The same plan for a band of its own (BeiDou or GLONASS tuned without L1): its own channels say where the radio's error lies, else the
     // window widens round by round. Frequencies scale with the carrier: the remembered error is at L1.
