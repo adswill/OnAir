@@ -570,6 +570,12 @@ static void testAirspace() {
             }
         }
         CHECK(matched == 12, "only %d of 12 aircraft matched by address", matched);
+        for (auto& a : r.tel.aircraft) {   // TMPDBG
+            bool known = false;
+            for (auto& truth : air.aircraft()) if ((a.icao & 0xFFFFFF) == truth.icao) known = true;
+            if (!known) jprintf("TMPDBG extra %06X hasAlt %d alt %d hasSq %d sq %d hasPos %d cs '%s' speed %d pos %d\n", a.icao, (int)a.hasAlt, a.altFt, (int)a.hasSquawk, a.squawk, (int)a.hasPos, a.callsign.c_str(), (int)a.hasSpeed, a.posKind);
+        }
+        for (auto& ph : r.phantoms) jprintf("TMPDBG phantom hex %s\n", ph.c_str());   // TMPDBG
     });
     jobs.run();
 }
