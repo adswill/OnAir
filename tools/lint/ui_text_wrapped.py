@@ -58,7 +58,7 @@ def main(argv):
                 print("refusing to raise the baseline for: " + ", ".join(worse) + " (--force-update to accept)")
                 return 1
         write_base(now)
-        print("baseline written: %d files, %d literals" % (len(now), sum(now.values())))
+        print("baseline written: %d files, %d calls" % (len(now), sum(now.values())))
         return 0
     over = [(k, n, base.get(k, 0)) for k, n in now.items() if n > base.get(k, 0)]
     for k, n, b in over:

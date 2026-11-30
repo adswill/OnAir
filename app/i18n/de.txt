@@ -2453,7 +2453,6 @@ No carrier found at the frequency given	Auf der angegebenen Frequenz wurde kein 
 What to do	Was zu tun ist
 ADS-B range by direction	ADS-B-Reichweite nach Richtung
 Check station	Station prüfen
-Noise floor, ADC level and reference stations per band, with plain advice on gain, filters and antenna placement	Rauschteppich, ADC-Pegel und Referenzsender pro Band, mit klaren Hinweisen zu Verstärkung, Filtern und Antennenstandort
 # interference hunter
 Unknown	Unbekannt
 Switching power supply	Schaltnetzteil

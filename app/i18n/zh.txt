@@ -2405,7 +2405,6 @@ No carrier found at the frequency given	在给定频率上没有找到载波
 What to do	怎么做
 ADS-B range by direction	按方向的 ADS-B 作用距离
 Check station	检查电台
-Noise floor, ADC level and reference stations per band, with plain advice on gain, filters and antenna placement	按频段显示底噪、ADC 电平和参考电台，并对增益、滤波器和天线位置给出清晰建议
 Unknown	未知
 Switching power supply	开关电源
 LED lamp or driver	LED灯或驱动器
