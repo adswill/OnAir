@@ -245,7 +245,6 @@ static void floatingWindows(App& a, ImVec2 disp) {
     scannerWindow(a);
     voiceScoutWindow(a);
     sweepWindow(a);
-    stationHealthWindow(a);
     stationWindow(a);
     heardWindow(a);
     insightWindow(a);
