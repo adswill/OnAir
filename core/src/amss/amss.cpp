@@ -171,7 +171,6 @@ void AmssDecoder::feed(const std::complex<float>* x, size_t n) {
         phAcc_ += (float)e;
         if (++phN_ < 4) continue;
         phi3_.push_back(phAcc_ / 4);
-        dbgPhi.push_back(phAcc_ / 4);
         phAcc_ = 0;
         phN_ = 0;
         bitStep();
@@ -195,8 +194,6 @@ void AmssDecoder::bitStep() {
         }
         if (r == timing_) {
             const int bit = yv > 0 ? 1 : 0;
-            dbgBits.push_back((uint8_t)bit);
-            dbgPhase.push_back((int)r);
             stepSync(0, bit);
             stepSync(1, 1 - bit);
         }

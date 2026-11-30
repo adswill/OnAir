@@ -58,10 +58,6 @@ public:
     void reset(double rate);
     void feed(const std::complex<float>* x, size_t n);
     AmssStatus status() const { return st_; }
-    // TEMP DEBUG (AMSS-3 diagnostics): removed before the final push
-    std::vector<float> dbgPhi;
-    std::vector<uint8_t> dbgBits;
-    std::vector<int> dbgPhase;
 
 private:
     struct Sync {

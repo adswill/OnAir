@@ -110,80 +110,6 @@ void check(bool ok, const char* what) {
     if (!ok) failures++;
 }
 
-// TEMP DIAGNOSTICS (AMSS-3): removed before the final push
-void diagnose(const std::vector<int>& bits, double snr) {
-    const auto x = carrier(bits, true, snr);
-    AmssDecoder dec;
-    dec.reset(kRate);
-    const size_t chunk = 1000;
-    for (size_t i = 0; i < x.size(); i += chunk) dec.feed(x.data() + i, std::min(chunk, x.size() - i));
-    const AmssStatus st = dec.status();
-    std::printf("DIAG snr=%.0f locked=%d sid=%06X label='%s' groups=%llu\n", snr, (int)st.locked, st.serviceId,
-                st.label.c_str(), (unsigned long long)st.groupsOk);
-    const auto ideal = carrier(bits, true, 200.0);
-    std::vector<double> th;
-    for (size_t m = 0; 4 * m + 2 < ideal.size(); m++) th.push_back(std::arg(std::complex<double>(ideal[4 * m + 2])));
-    const std::vector<float>& ph = dec.dbgPhi;
-    double bestC = 0, bestSxy = 0, bestSxx = 0, bestSyy = 0;
-    int bestL = 0;
-    for (int L = -300; L <= 300; L++) {
-        double sxy = 0, sxx = 0, syy = 0;
-        for (size_t m = 0; m < ph.size(); m++) {
-            const long j = (long)m - L;
-            if (j < 0 || j >= (long)th.size()) continue;
-            sxy += (double)ph[m] * th[(size_t)j];
-            sxx += (double)ph[m] * (double)ph[m];
-            syy += th[(size_t)j] * th[(size_t)j];
-        }
-        const double c = sxy / std::sqrt(sxx * syy + 1e-30);
-        if (std::fabs(c) > std::fabs(bestC)) { bestC = c; bestL = L; bestSxy = sxy; bestSxx = sxx; bestSyy = syy; }
-    }
-    std::printf("DIAG phase: n3k=%zu rmsPll=%.4f rmsIdeal=%.4f bestLag=%d corr=%.3f slope=%.3f\n", ph.size(),
-                std::sqrt(bestSxx / (double)ph.size()), std::sqrt(bestSyy / (double)th.size()), bestL, bestC,
-                bestSxy / (bestSyy + 1e-30));
-    const std::vector<uint8_t>& db = dec.dbgBits;
-    std::printf("DIAG decisions=%zu genBits=%zu\n", db.size(), bits.size());
-    std::string a, b;
-    for (size_t j = 0; j < 48 && j < db.size(); j++) a += db[j] ? '1' : '0';
-    for (size_t j = 100; j < 148 && j < bits.size(); j++) b += bits[j] ? '1' : '0';
-    std::printf("DIAG dec[0..47]=%s\nDIAG gen[100..147]=%s\n", a.c_str(), b.c_str());
-    double bestRate = 2.0;
-    int bestS = 0, bestInv = 0;
-    size_t bestHd = 0, bestCnt = 0;
-    for (int s = -60; s <= 200; s++) {
-        for (int inv = 0; inv < 2; inv++) {
-            size_t hd = 0, cnt = 0;
-            for (size_t j = 0; j < db.size() && j < 400; j++) {
-                const long g = (long)j + s;
-                if (g < 0 || g >= (long)bits.size()) continue;
-                cnt++;
-                hd += ((bits[(size_t)g] ^ inv) != (int)db[j]);
-            }
-            if (cnt > 100 && (double)hd / (double)cnt < bestRate) {
-                bestRate = (double)hd / (double)cnt;
-                bestS = s; bestInv = inv; bestHd = hd; bestCnt = cnt;
-            }
-        }
-    }
-    std::printf("DIAG best bit alignment: shift=%d inverted=%d hd=%zu of %zu\n", bestS, bestInv, bestHd, bestCnt);
-    int w1 = 0, w2 = 0, w1i = 0, w2i = 0;
-    for (size_t p = 46; p < db.size(); p++) {
-        uint64_t w = 0;
-        for (size_t k = p - 46; k <= p; k++) w = (w << 1) | db[k];
-        const uint64_t wi = (~w) & ((1ULL << 47) - 1);
-        w1 += blockValid(w, kOffsetBlock1) ? 1 : 0;
-        w2 += blockValid(w, kOffsetBlock2) ? 1 : 0;
-        w1i += blockValid(wi, kOffsetBlock1) ? 1 : 0;
-        w2i += blockValid(wi, kOffsetBlock2) ? 1 : 0;
-    }
-    std::printf("DIAG windows valid: block1=%d block2=%d inverted block1=%d block2=%d\n", w1, w2, w1i, w2i);
-    int hist[64] = {0};
-    for (int r : dec.dbgPhase) if (r >= 0 && r < 64) hist[r]++;
-    int mode = 0;
-    for (int r = 1; r < 64; r++) if (hist[r] > hist[mode]) mode = r;
-    std::printf("DIAG bit phase mode=%d count=%d of %zu\n", mode, hist[mode], dec.dbgPhase.size());
-}
-
 } // namespace
 
 int main() {
@@ -194,8 +120,6 @@ int main() {
     check(blockCorrect(e, kOffsetBlock1) && e == b, "block code: a single bit error is corrected");
 
     const std::vector<int> bits = dataBits();
-    diagnose(bits, 200.0);
-    diagnose(bits, 30.0);
     const AmssStatus on = decode(carrier(bits, true, 30.0));
     check(on.locked, "AMSS at 30 dB SNR: the block and group sync is found");
     check(on.serviceId == kService, "AMSS at 30 dB SNR: the service identifier is output");
