@@ -9140,3 +9140,152 @@ update(s) available. Select a plugin and press Update.	galima atnaujinimų. Pasi
 All installed plugins are up to date.	Visi įdiegti papildiniai atnaujinti.
 List from	Sąrašas iš
 No list yet. Press Refresh.	Sąrašo dar nėra. Paspauskite Atnaujinti.
+The community marketplace is not set up in this build yet (no signing key), so nothing is fetched.	Bendruomenės turgus šioje versijoje dar nesukonfigūruotas (nėra parašo rakto), todėl nieko neatsisiunčiama.
+listing(s) hidden: not for this computer, this plugin interface version or this OnAir version.	įrašas(-ai) paslėpti: neskirti šiam kompiuteriui, šiai papildinio sąsajos versijai ar šiai OnAir versijai.
+All categories	Visos kategorijos
+No plugins to show.	Papildinių rodyti nėra.
+update	atnaujinti
+Project page	Projekto puslapis
+Source code	Šaltinio kodas
+Install plugin?	Diegti papildinį?
+It asks for	Prašo
+It asks for no permissions.	Leidimų neprašo.
+This is native code. Once it runs it can do anything this program can do on your computer, whatever it asks for here; there is no sandbox yet. Install it only if you trust its author.	Tai vietinis kodas. Paleistas jis gali daryti viską, ką ši programa gali jūsų kompiuteryje, nepriklausomai nuo to, ko čia prašo; smėlio dėžės dar nėra. Diekite tik tada, jei pasitikite autoriumi.
+I understand that this plugin is native code	Suprantu, kad šis papildinys yra vietinis kodas
+Install now	Diegti dabar
+Advanced: registry address and key	Išplėstiniai: registro adresas ir raktas
+The registry is a folder of files on an https:// address (or a local folder). Its list is signed; OnAir only accepts a list signed with the key below (64 hex digits). Do not use a registry whose key you did not get from its owner.	Registras – tai failų aplankas https:// adresu (arba vietinis aplankas). Jo sąrašas pasirašytas; OnAir priima tik sąrašą, pasirašytą žemiau nurodytu raktu (64 šešioliktainiai skaitmenys). Nenaudokite registro, kurio rakto negavote iš jo savininko.
+Public key (hex); empty = the project's key for the project's registry	Viešasis raktas (šešioliktainis); tuščia = projekto registro projekto raktas
+Use the project's registry	Naudoti projekto registrą
+Community marketplace	Bendruomenės turgus
+Anyone with a GitHub account can publish here. Plugins are not reviewed.	Čia gali skelbti kiekvienas su GitHub paskyra. Papildiniai netikrinami.
+Reviewed registry	Peržiūrėtas registras
+A small signed list kept by the OnAir maintainers: listed, reviewed and verified plugins.	Mažas pasirašytas sąrašas, kurį tvarko OnAir prižiūrėtojai: įtraukti, peržiūrėti ir patikrinti papildiniai.
+The confirmed tracks as a table	Patvirtinti takeliai lentelėje
+no radar heard yet	radaro dar negirdėti
+first	pirmas
+Brake pressure trend	Stabdžių slėgio kitimas
+Brake pipe pressure in kPa of this train, oldest reading on the left	Šio traukinio stabdžių linijos slėgis kPa, seniausias rodmuo kairėje
+Start the receiver to listen	Paleiskite imtuvą klausymui
+%llu messages, %llu sync words, %llu failed checks	%llu pranešimai, %llu sinchronizacijos žodžiai, %llu nepavykę patikrinimai
+Tail ID	Uodegos ID
+Cars	Vagonai
+Pressure kPa	Slėgis kPa
+Test frame	Bandymo kadras
+Corrected bits: %d	Ištaisyti bitai: %d
+Station %u, track %u, actual track %u, driver %u	Stotis %u, takelis %u, faktinis takelis %u, mašinistas %u
+Weight %u t, length %.1f	Svoris %u t, ilgis %.1f
+Signal %d, semaphore %d, locomotive role %d	Signalas %d, semaforas %d, lokomotyvo vaidmuo %d
+Action code: 0x%02X, reserved: 0x%02X	Veiksmo kodas: 0x%02X, rezervuota: 0x%02X
+Parameter: %s	Parametras: %s
+Clock: %s	Laikrodis: %s
+binding phrase (optional)	susiejimo frazė (neprivaloma)
+Your own ExpressLRS binding phrase. Without it only the link structure is shown (SYNC frames, rate and hop index); with it the RC channels of that link are unpacked. It stays in memory and is not saved.	Jūsų ExpressLRS susiejimo frazė. Be jos rodoma tik ryšio struktūra (SYNC kadrai, greitis ir šuolio indeksas); su ja išskleidžiami to ryšio RC kanalai. Ji laikoma atmintyje ir neįrašoma.
+Air speed	Oro greitis
+structure only	tik struktūra
+no links heard yet	ryšių dar negirdėti
+Battery voltage (V)	Baterijos įtampa (V)
+Altitude above home (m)	Aukštis virš pradinės vietos (m)
+Link state (0 none, 1 heard, 2 decoded)	Ryšio būsena (0 nėra, 1 girdėta, 2 dekoduota)
+ExpressLRS valid packets per second	ExpressLRS teisingi paketai per sekundę
+Valid ExpressLRS packets	Teisingi ExpressLRS paketai
+Lost (bad CRC)	Prarasta (blogas CRC)
+LoRa preambles	LoRa preambulės
+Partial	Dalinis
+ROS is detected and its sub-mode named from the public description of its tones. Its text is not decoded: the framing, coding and FEC of ROS are not published.	ROS aptinkamas, o jo submodis įvardijamas pagal viešą jo tonų aprašymą. Tekstas nedekoduojamas: ROS kadravimas, kodavimas ir FEC nėra paskelbti.
+ROS has no calling frequency in this list: the buttons only jump to the digital part of each band (upper sideband dial).	ROS šiame sąraše neturi šaukimo dažnio: mygtukai tik peršoka į kiekvienos juostos skaitmeninę dalį (viršutinės šoninės juostos skalė).
+Sideband audio, 0 - 3500 Hz above the dial, newest at the top. The yellow band is the tone range of the signal found.	Šoninės juostos garsas, 0–3500 Hz virš skalės, naujausias viršuje. Geltona juosta – rasto signalo tonų ruožas.
+sub-mode	submodis
+tone grid	tonų tinklelis
+tone range	tonų ruožas
+score	įvertis
+Text decoding: partial, needs a public spec	Teksto dekodavimas: dalinis, reikia viešos specifikacijos
+The framing, coding and FEC of ROS are not published, so nothing can be read from it. OnAir identifies the signal and its sub-mode (baud and bandwidth) and marks it on the waterfall; use the ROS program itself to read the text.	ROS kadravimas, kodavimas ir FEC nėra paskelbti, todėl iš jo nieko nenuskaitoma. OnAir nustato signalą ir jo submodį (baud ir juostos plotį) bei pažymi jį vandenkritoje; tekstui skaityti naudokite pačią ROS programą.
+no detections yet	aptikimų dar nėra
+detections	aptikimai
+signals not ROS	signalai, ne ROS
+band over floor	juosta virš triukšmo
+Physical layer only, needs a recording	Tik fizinis sluoksnis, reikia įrašo
+Robust Packet: the carriers, the 50 baud clock, the speed level (D-BPSK or D-QPSK) and the demodulated symbols are shown. The convolutional code polynomials, the interleaver, the scrambler, the callsign compression and the packet types are not public, so no AX.25 frames or text are produced until a recording lets them be worked out.	Robust Packet: rodomi nešliai, 50 baud taktas, greičio lygis (D-BPSK ar D-QPSK) ir demoduliuoti simboliai. Konvoliucinio kodo polinomai, kaitaliotuvas, maišytuvas, kvietimo ženklo suspaudimas ir paketų tipai nėra vieši, todėl AX.25 kadrų ar teksto nekuriama, kol įrašas neleis jų išsiaiškinti.
+comb contrast	šukų kontrastas
+from the published description	pagal viešą aprašymą
+Symbols	Simboliai
+First bits (coded)	Pirmi bitai (koduoti)
+no burst yet	serijos dar nėra
+no symbols yet	simbolių dar nėra
+The phase steps of the newest burst on the first carriers (one digit per symbol; 0 / 1 in D-BPSK, 0 to 3 = steps of 90 degrees in D-QPSK):	Naujausios serijos fazės žingsniai pirmuose nešliuose (vienas skaitmuo vienam simboliui; 0 / 1 D-BPSK, 0–3 = 90 laipsnių žingsniai D-QPSK):
+BCH(250,202) good	BCH(250,202) gerai
+first good, second not present (short message)	pirmas geras, antro nėra (trumpa žinutė)
+about 3 m (15 bit fractions of a degree)	apie 3 m (15 bitų laipsnio dalys)
+Rotating field	Sukamasis laukas
+second generation, 250 bits	antra karta, 250 bitų
+Decoded from	Dekoduota iš
+bursts added together (none decoded alone)	serijų sudėta kartu (nė viena neatskirai nedekoduota)
+Frame as received	Kadras, kaip gautas
+Frame after repair	Kadras po taisymo
+Repaired bit numbers	Ištaisytų bitų numeriai
+Copy frame (hex)##sarcf	Kopijuoti kadrą (hex)##sarcf
+Bit 1 first, the sync bits included, zero-padded on the right to a whole hex digit. The repaired frame; the received one is shown above.	Pirmas bitas pirmas, sinchronizacijos bitai įskaičiuoti, dešinėje užpildyta nuliais iki pilno šešioliktainio skaitmens. Ištaisytas kadras; gautas rodomas aukščiau.
+Copy received frame (hex)##sarcr	Kopijuoti gautą kadrą (hex)##sarcr
+Copy report##sarcp	Kopijuoti ataskaitą##sarcp
+Beacons send on 406.0 - 406.1 MHz. The search and rescue satellites repeat that band on their downlink, each one somewhere in 1544 - 1545 MHz (an L-band antenna): tune near a satellite's carrier there.	Signaliniai siųstuvai siunčia 406,0–406,1 MHz. Paieškos ir gelbėjimo palydovai tą juostą retransliuoja savo nusileidimo ryšiu, kiekvienas kažkur 1544–1545 MHz (L juostos antena): ten derinkite prie palydovo nešlio.
+Search the whole capture	Ieškoti visame įraše
+Look for beacon bursts across the whole sample rate (up to 1.1 MHz) instead of 100 kHz around the dial. On by itself on the 1544 - 1545 MHz downlink. Set the radio to 2 Msps to cover the whole downlink band.	Ieškoti signalinių serijų visame imties dažnyje (iki 1,1 MHz), o ne 100 kHz aplink skalę. Savaime įjungiama 1544–1545 MHz nusileidimo ryšyje. Nustatykite radiją į 2 Msps, kad apimtų visą nusileidimo juostą.
+(on by itself for the downlink)	(nusileidimo ryšiui savaime įjungta)
+How wide the search is. Each 90 kHz channel costs CPU time: on a slow computer that lags, choose fewer channels (centred on the dial).	Kiek plati paieška. Kiekvienas 90 kHz kanalas kainuoja CPU laiko: lėtame kompiuteryje, kuris atsilieka, pasirinkite mažiau kanalų (centruotų skalėje).
+%.0f kHz searched	%.0f kHz ieškoma
+Save every burst as a baseband file##sarexp	Įrašyti kiekvieną seriją kaip bazinio dažnio failą##sarexp
+Each burst that looks like a beacon, decoded or not, is saved as a WAV file (I and Q, 32 kHz, the carrier at zero, 400 bit/s phase modulation) in %s	Kiekviena į signalinį panaši serija, dekoduota ar ne, įrašoma kaip WAV failas (I ir Q, 32 kHz, nešlys nulyje, 400 bit/s fazinė moduliacija) į %s
+%llu saved, last: %s	%llu įrašyta, paskutinis: %s
+No carrier yet.	Nešlio dar nėra.
+Drift Hz/s	Dreifas Hz/s
+Fit Hz	Tikslumas Hz
+No active channel yet.	Aktyvaus kanalo dar nėra.
+Duty %	Darbo ciklas %
+Hours	Valandos
+Hours: one bar per hour of the day (local time) for each channel: how long it was active then, summed over the days kept. The tallest bar is the busiest hour.	Valandos: kiekvienam kanalui po stulpelį kiekvienai paros valandai (vietinis laikas): kiek laiko jis tada buvo aktyvus, sudėta per išsaugotas dienas. Aukščiausias stulpelis – užimtiausia valanda.
+Detected	Aptikta
+Not detected	Neaptikta
+Repetition	Pakartojimas
+Change band by itself when nothing is heard	Savaime keisti juostą, kai nieko negirdėti
+Goes between the VHF downlinks (145.800 and 145.825 in one view) and the UHF repeater every 20 seconds until a carrier is found.	Kas 20 sekundžių keičia VHF nusileidimo ryšius (145,800 ir 145,825 viename rodinyje) ir UHF retransliatorių, kol rasime nešlį.
+Satellites with elements	Palydovai su elementais
+Noise only	Tik triukšmas
+Enter a frequency above 0	Įveskite dažnį, didesnį už 0
+Pick at least one action	Pasirinkite bent vieną veiksmą
+Webhook URL must start with http:// or https://	Webhook URL turi prasidėti http:// arba https://
+Frequency range	Dažnių ruožas
+Off: one frequency (within 4 kHz). On: a range of frequencies.	Išjungta: vienas dažnis (4 kHz ribose). Įjungta: dažnių ruožas.
+Mode (any)	Režimas (bet koks)
+Tag (any)	Žyma (bet kokia)
+Transcript keyword	Transkripcijos raktažodis
+First hit on this frequency only	Tik pirmas atitikimas šiame dažnyje
+Webhook URL	Webhook URL
+Cooldown (s)	Atvėsimas (s)
+Runs when the Hunt proves a hit that matches a rule. Nothing is sent unless a rule is here.	Veikia, kai Medžioklė patvirtina taisyklę atitinkantį atitikimą. Nieko nesiunčiama, jei čia nėra taisyklės.
+Add rule	Pridėti taisyklę
+Scan alert	Skenavimo įspėjimas
+Cast to a TV or speaker	Transliuoti į televizorių ar garsiakalbį
+Find devices	Ieškoti įrenginių
+looking on your network...	ieškoma jūsų tinkle...
+Press Find devices. Nothing is sent on the network before that.	Paspauskite Ieškoti įrenginių. Iki tol tinkle nieko nesiunčiama.
+Cast the playing service	Transliuoti leidžiamą paslaugą
+The network tuner is not reachable from the network.	Tinklo imtuvas tinklu nepasiekiamas.
+Play a service first (click it in the list), then pick a device.	Pirmiausia paleiskite paslaugą (spustelėkite ją sąraše), tada pasirinkite įrenginį.
+casting to %s	transliuojama į %s
+stop casting	sustabdyti transliaciją
+Smart TVs and many speakers (DLNA / UPnP). No device in the list? They must be on the same Wi-Fi network as this computer, and the TV's media renderer must be on. Starting takes several seconds. The picture and sound go out as broadcast; your own sound plays on as usual.	Išmanieji televizoriai ir daugelis garsiakalbių (DLNA / UPnP). Sąraše nieko nėra? Jie turi būti tame pačiame Wi-Fi tinkle kaip šis kompiuteris, o televizoriaus medijos atvaizdavimo įrenginys turi būti įjungtas. Paleidimas trunka kelias sekundes. Vaizdas ir garsas siunčiami kaip transliacija; jūsų garsas leidžiamas įprastai.
+Stop cast	Sustabdyti transliaciją
+Cast	Transliuoti
+Send the playing service to a TV or speaker on your network. Nothing is sent until you press Find devices.	Siųskite leidžiamą paslaugą į televizorių ar garsiakalbį savo tinkle. Nieko nesiunčiama, kol nepaspausite Ieškoti įrenginių.
+Nothing heard yet	Dar nieko negirdėta
++ Channel	+ Kanalas
+Talking	Kalba
+Muted	Nutildyta
+Channels open when the hunt hears voice and close after the hang. Solo plays only the soloed channels.	Kanalai atsidaro, kai medžioklė girdi balsą, ir užsidaro po pauzės. Solo leidžia tik solo kanalus.
+Mute all	Nutildyti visus
+Unmute all	Įjungti visus garsus
+No channels. Catches appear here.	Kanalų nėra. Čia rodomi užfiksuoti signalai.
+HackRF firmware sweep (receive only).	HackRF programinės įrangos skenavimas (tik priėmimas).
+Recording is not possible at this sample rate and channel width.	Įrašyti šiuo imties dažniu ir kanalo pločiu negalima.
+Pick a radio first (the test signal and files cannot scan).	Pirmiausia pasirinkite radiją (bandymo signalas ir failai neskenuojami).
