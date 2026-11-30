@@ -319,6 +319,30 @@
     return { control: !!h.control, owner: !!h.owner, role: h.role || "none" };
   }
 
-  return { formatMhz, parseFreq, tuneStep, decodeSpectrum, decodeAudio, xToHz, hzToX, RowRing, rowToPixels, binLevels, colourTable, autoBins, modeSearch, buildPanel, tableColumns, humanize, formatValue, groupSettings, settingValue, permissions,
+  // ---- the demodulator bar's pure parts: bandwidth presets per mode (kHz), the passband edges on the spectrum, the waterfall's automatic range
+  const DEMOD_BANDWIDTHS_KHZ = { am: [6, 8, 10], nfm: [8, 12.5, 16], wfm: [150, 200], usb: [2.4, 2.7, 3], lsb: [2.4, 2.7, 3], cw: [0.25, 0.5, 1] };
+  function bandwidthPresets(mode) { const p = Object.prototype.hasOwnProperty.call(DEMOD_BANDWIDTHS_KHZ, mode) ? DEMOD_BANDWIDTHS_KHZ[mode] : null; return p ? p.slice() : []; }
+  // the passband edges in pixels: the offsets low/high are from the tune frequency; the spectrum shows spanHz across widthPx, centred on centreHz
+  function passbandPx(tuneHz, lowHz, highHz, centreHz, spanHz, widthPx) {
+    const x0 = centreHz - spanHz / 2;
+    const px = (f) => (f - x0) / spanHz * widthPx;
+    const a = px(tuneHz + lowHz), b = px(tuneHz + highHz);
+    return { left: Math.min(a, b), right: Math.max(a, b) };
+  }
+  // the waterfall's colour range (dB) from the recent rows' percentiles; a manual {min, max} overrides it. Null when there is no data.
+  function autoRange(rows, manual, loPct = 2, hiPct = 98) {
+    if (manual && isFinite(manual.min) && isFinite(manual.max) && manual.max > manual.min) return { min: manual.min, max: manual.max };
+    const v = [];
+    for (const r of rows || []) for (const x of r || []) if (isFinite(x)) v.push(x);
+    if (!v.length) return null;
+    v.sort((a, b) => a - b);
+    const at = (p) => v[Math.min(v.length - 1, Math.max(0, Math.round(p / 100 * (v.length - 1))))];
+    const lo = at(loPct);
+    let hi = at(hiPct);
+    if (hi - lo < 1) hi = lo + 1;
+    return { min: lo, max: hi };
+  }
+
+  return { bandwidthPresets, passbandPx, autoRange, formatMhz, parseFreq, tuneStep, decodeSpectrum, decodeAudio, xToHz, hzToX, RowRing, rowToPixels, binLevels, colourTable, autoBins, modeSearch, buildPanel, tableColumns, humanize, formatValue, groupSettings, settingValue, permissions,
            zoomStep, zoomCentre, zoomAbout, zoomFollow, ZOOM_MAX, buildOptions, optionValue, maskToggle };
 });
