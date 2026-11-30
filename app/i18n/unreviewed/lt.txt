@@ -2691,3 +2691,1003 @@ Move the old key file aside
 OnAir decrypts a call only with a key you add here. A call that names a key id uses only keys with that id; a call that does not is tried against your enabled keys for its protocol, in this order. OnAir never searches for a key.
 Choose a passphrase
 This system has no keychain OnAir can use, so your keys are locked with a passphrase you type each time OnAir starts. If you forget it the keys cannot be recovered.
+Set passphrase
+Add key...
+Lock now
+Remove the keys from memory. Nothing is decrypted until you unlock them again.
+Check keys...
+Voice keys...
+Encrypted calls are decrypted only with a key you add yourself.
+Network time: %s
+Locomotive code: %s, serial: %s
+Cab end (raw): %s
+Auto tries every channel width. The 1523 kHz width needs a sample rate of 2 Msps or more.
+Hop pattern
+Counter
+Your name on the map (optional)
+empty = anonymous
+This is what will be sent: name = %s
+(none, anonymous)
+Use 2 to 24 characters.
+Use only letters, digits, spaces and _ - . in the name.
+The name cannot be a web address or e-mail address.
+That name is not allowed. Please choose another.
+This name is public. It is shown on every icon you were the last to hear, and people can search for it on the map. Leave it empty to stay anonymous.
+Use this name
+Stay anonymous
+Sending as: %s
+Your name on the map: anonymous
+Your name on the map:
+Optional and public: a name shown on the icons you were the last to hear. Empty = anonymous.
+Share ham contacts on the map
+Ham contacts: use 6-character locators (about 5 x 2.5 km)
+Share ham contacts
+Send positions
+No, do not ask again
+Connecting to server…
+Retrying connecting with server
+Map sharing paused while transmitting
+Send data to map server
+The map is at map.on-air.dev
+Send decoded positions to the public map
+connecting
+retrying
+Point antenna rotator
+From me:
+My location not set - click to set it
+Settings > Location: the position shown on every map, with the distance to what you receive.
+Pointer:
+Remove the plotted aircraft, ground stations and lines from the map (the decoded lists are emptied too).
+Weather picture
+The Meteor-M or GOES picture being received, placed on the map from the satellite's orbit
+opacity %.2f
+Export GeoTIFF + KML
+Writes the picture as a GeoTIFF (EPSG:4326), a KML ground overlay and the PNG into <data folder>/weather-overlay
+Advanced##wxadv
+swath km
+clock shift s
+mirror left/right
+longitude E
+disk width %
+No sea distress incident. A DSC distress alert, an AIS-SART, MOB or EPIRB-AIS opens one; AIS positions, NAVTEX and ships nearby join it by themselves.
+Closed incident
+INCIDENT
+From you
+Set the receiver position (Settings) to see distance and bearing.
+No position yet: neither the call nor AIS gave one.
+DSC and AIS positions differ by
+AIS age
+Nature
+DSC calls
+relays
+acknowledged by
+Device
+Vessels nearby (they can help)
+Vessel
+Closest approach
+Timeline
+about to start
+in %d min
+in %d h %d min
+Each station sends for ten minutes every four hours. Set your position (View > Map) to see the nearest ones and when they send.
+No station on this frequency in the list.
+Next from your nearest stations: %s (%c), %s.
+Stations and times come from a community list and may be out of date. Range is usually about 400 nautical miles.
+No NAVTEX message yet.
+Nearest stations###navnear
+known stations
+No column of 9-digit MMSI numbers was found in this file.
+tab
+semicolon
+bar
+spaces
+comma
+separator
+header row found
+no header row
+stations
+new
+updated
+with position
+copy MMSI
+Listen on %.1f kHz USB##dschf%d
+Opens the General receiver in USB on this frequency. The call may name one frequency for each direction.
+save PNG
+clear picture##faxclr
+start now##faxnow
+Starts a picture at the current line, without phasing. Line it up with the phase control.
+stop##faxstop
+Ends the picture being drawn.
+rotate
+90 right##faxrr
+Turn the picture 90 degrees clockwise (key ]). Applies to the picture on the screen and to the PNGs saved from now on; the setting is remembered.
+90 left##faxrl
+Turn the picture 90 degrees counter-clockwise (key [).
+180##faxr2
+phase
+auto##faxpha
+Finds the darkest vertical bar and moves it to the left edge.
+reset##faxphr
+Stopped following: you tuned by hand.
+Stopped following: the receiver was stopped.
+No broadcast listed for this choice.
+Next: %s %s at %02d:%02d UTC, in %lld min.
+Receiving: %s %s.
+Follow the schedule
+Any station
+heard only
+trails
+names
+search MMSI, name, country
+positions kept
+ago
+not heard yet
+distress
+No bookmarks yet. Press the star by the frequency to keep this one.
+Add all (keep both)
+Skip the ones I have
+Replace mine with the file's
+Fill in what mine is missing
+Could not read 
+Export as...
+Writes the memories of the lists that are switched on. CHIRP and SDR# files keep repeater offsets, tones and the demodulator; OnAir files keep everything.
+lines had no frequency and are left out
+Same frequency and mode
+Tick all
+Untick the ones I have
+have it
+Added %zu, merged %zu, left out %zu.
+My lists
+A list is a group of memories. Switched-off lists are hidden from the panel and the quick-tune bar.
+That name is taken or empty.
+No lists yet: give memories a group, or add a built-in list below.
+Add built-in list...
+Nothing in the data for that list and region.
+Bookmark stored.
+Bookmark removed.
+Listen to this too
+Coverage from direct receptions (1 km cells)
+no direct reception with a position yet
+cells
+SNR median / best
+Margin
+Direct messages are readable only with your own node key (Voice keys window). Others show as encrypted for the recipient.
+no direct message heard yet
+Watch this node
+Sample jumps undone to get the CRC right: the radio dropped samples inside this frame. 0 = none.
+Topology
+Share
+Per min
+Node watch (right-click a node in the node table to watch it)
+silent after (h, 0 off)##mw
+battery below (%, 0 off)##mw
+new node within (km, 0 off)##mw
+%zu nodes watched. The alerts are the automations Mesh node silent, Mesh node battery low and New mesh node near me (off until you switch them on).
+LoRaWAN packet forwarder (receive only)
+Forward LoRaWAN uplinks to my network server##lwf
+gateway EUI, 16 hex digits
+%llu sent, %llu acknowledged, keep-alive %llu / %llu%s%s
+queued
+sent, waiting for the ACK
+delivered
+no ACK
+Join MeshCore again
+Join MeshCore
+The name in your adverts and in front of your channel messages
+key
+Your public key (the first byte is your path hash):
+Arm transmit
+Nothing goes on the air until this is on. It is off at every start of OnAir.
+with
+half duplex: the receiver pauses while it sends
+the receiver keeps listening
+Airtime, last hour
+Counted by OnAir since it started; the limit is the band's, not OnAir's. Nothing is blocked.
+over the duty-cycle limit of this band: stop sending
+Airtime, last hour:
+ (no duty-cycle limit for this frequency in OnAir's table: check your local rules)
+, receiver paused
+frames waiting: arm transmit to send them
+Advanced##mcadv
+Path hash
+Bytes per repeater in the path of the floods you start. 1 is the default; some regions use 2 or 3 (their preset says so)
+Repeater mode
+repeated
+Position in adverts
+Show the private key
+Anyone with this key can read your messages and send as you. It never leaves this computer unless you copy it.
+none yet (Join MeshCore makes one)
+import: the 64 byte private key in hex
+imported
+Remove the channel
+#name or channel name
+key (hex or base64; none for #name)
+Add channel
+a channel with that name is already there
+Contacts
+none heard yet: a node shows here when its advert is heard
+hops
+no route yet: messages flood
+route: 
+ hops
+no route: flood
+ hops, direct
+Reset route
+Remove contact
+attempt(s)
+no messages on this channel yet
+no messages with this contact yet
+type a message, Enter sends
+Join MeshCore first: it makes your identity
+Send advert
+Tell the mesh who you are (flood: repeaters pass it on). Others add you to their contacts from it
+Advert to neighbours
+A zero-hop advert: only the nodes that hear you directly
+Pass reports##metpass
+No passes yet. A pass is written when frames stop for a minute.
+Gaps
+Against similar passes
+As received
+Contrast stretch
+Thermal colours
+Stretch + brighten
+Calls followed from this capture
+Caller
+Slot
+Input %.0f Hz, centre %.4f MHz. Traffic channels inside the capture are followed as FM; nothing encrypted is decoded.
+Analysis bandwidth around the centre. A narrower one lowers the noise, a wider one finds the beacon further from the centre. Restarts the detector.
+echoes
+named
+No orbital elements yet: open View > Passes once to download them.
+or a neighbour
+NavIC L5, 1176.45 MHz. Needs an L5 antenna, and the satellites are receivable around India only. Checked on simulated signals only.
+Subframes
+Time of week
+Week
+Import stations...
+Could not read that file
+Lines skipped
+Beacons in the band
+Ident
+Tune to 13.56 MHz and start the receiver. NFC only carries a few centimetres: hold a loop antenna within a few cm of the reader.
+No frames yet. NFC only carries a few centimetres: hold a loop antenna within a few cm of the reader, with the card on the reader.
+Needs a 2.4 GHz SDR
+Tune to a channel: 2400 + N MHz (N = 0..125). 250 kbit/s, 1 and 2 Mbit/s are tried together.
+ESP32 radio...
+Use an ESP32 board with an nRF24L01+ module on USB instead of an SDR: receive and send nRF24 packets, Bluetooth LE and WiFi networks
+no addresses yet
+by rate
+without a frame
+no data
+OpenSky identifier: the channel is measured, nothing is decoded
+OpenSky's air interface is not public and its traffic is encrypted.
+analysing (about 1.5 s of signal)
+Frequency levels
+Level spread
+Occupied width (90 %)
+Burst period
+carrier on
+Continuous carrier
+Patches
+none heard
+Supergroup
+Units on this site
+Talkgroups
+Follow
+ICAO
+Type code
+P3i proximity
+Alerts once when an aircraft enters the distance and altitude band around the receiver position. Off by default.
+energy on 869.525 MHz, no decodable packet yet
+listening on 869.525 MHz (tune it, at least 400 ksps)
+simulated aircraft around the receiver position, four made-up devices
+reports, the last 24 h
+This station has not sent that value.
+No weather station heard yet. APRS weather stations (the blue-green ones on the map) appear here with their temperature, wind, rain, humidity and pressure.
+Wind km/h
+Gust
+Rain 1 h / 24 h / today mm
+Humidity %
+Pressure hPa
+My callsign
+Bulletins
+No bulletin heard yet. Bulletins (BLN0-9), announcements (BLNA-Z), group bulletins and weather service bulletins (NWS, SKY, CWA, BOM) are listed here.
+copies
+Only mine
+Only the conversations with your callsign.
+No APRS message heard yet. Messages between stations appear here as conversations, with their acknowledgements.
+new to you
+rejected
+no ack heard
+No digipeater heard yet. Frames show them in their path once they repeat a packet.
+Digipeater
+Repeats
+IGate
+looping
+silent
+11 m / CB band
+Packet on the 11 m / CB band: 27.235 MHz, FM. CB rules differ by country; check yours.
+How many frames (200) and stations (300) are kept before the oldest leave. Larger lists suit a full day of monitoring; they use more memory.
+Emphasis
+Fix bits
+Vote
+FM audio
+Radio IQ
+Channel busy %.0f %% of the last 10 minutes by %d stations
+Median gap s
+Shortest s
+Airtime %
+Same text
+beacons fast
+big share
+same text again and again
+Winlink
+Channel use
+Digipeaters
+bundled
+user-installed
+outdated
+download pack
+Fetching 
+Everything is up to date.
+Updates available.
+Installed update: 
+No .tsv, .csv, .txt or .json file in that folder.
+Cannot read that file (or it is larger than 64 MB).
+Import into: %s
+%zu record(s), %zu error(s), %zu warning(s)
+... %zu more
+line 
+Imported: 
+A file with errors is never imported. Fix the lines above and try again.
+Dataset
+Version
+Status / updated
+Actions
+Credit
+View > Data packs
+Folder...
+Really reset
+Back to the bundled data: 
+Reset to bundled
+Updates (off by default)
+Allow update checks (my click only)
+Offline mode
+No network access from this window while on
+Sources (a manifest is read from <source>/manifest.json):
+Add source
+A source is https://host[/path], with no user name, query or spaces.
+Check for updates
+switch on 'Allow update checks' first
+offline mode is on
+Install
+Ignored (address outside your sources):
+Manifest format (JSON): {"format":"onair-datasets-1","entries":[{"id","version","url","sha256","licence","size"}]}
+Credits and licences of every dataset: Help > Credits (THIRD_PARTY.md). Data you import stays on your computer.
+Datasets
+Huffman table loaded
+Experimental
+PACTOR has no calling frequency: these buttons only jump to the digital part of each band.
+CRC failed (kept for memory ARQ)
+unproto / FEC repeat  
+repeat  
+memory ARQ  
+break-in  
+QRT  
+Side
+no packets yet
+Huffman table incomplete: unknown codes show as ~. Put the table of the public ARRL PACTOR page (Annex, section 9) in a file and load it:
+Load table##pac
+could not read the table
+Seen as
+speed level
+tone pair
+control signals
+repeats
+memory ARQ saves
+changeovers
+connect packets
+Physical layer only
+The signal on the channel looks like
+occupies about
+clock line
+constellation
+estimate, no equaliser
+analysis
+frame repeats
+constant part
+none found yet
+Newest symbols: timing recovered and power normalised, no equaliser yet
+The newest phase steps of the first carriers (one digit per symbol, 0 to 3 = steps of 90 degrees in D-QPSK):
+analyses
+with a signal
+Show only pages whose address, name or text contains this.
+POCSAG + FLEX (both)
+Selective call tones (CCIR / ZVEI / EEA / EIA / DZVEI...)
+Hide automatic pages
+Hides the capcodes that send the same text at a steady pace (test and keep-alive pages), as found in View > Insights > Pagers.
+Combine repeats
+Repair text
+Read positions and fields
+Include medical pages
+Off by default for privacy: pages that look medical are not analysed, grouped or learned from.
+Name this address
+Ignore this address
+Right-click to ignore this address.
+Right-click to choose how pages to this address are read, or to ignore it.
+Repaired from %d copies of this page: code words lost in this copy were taken from an earlier one.
+%zu ignored pages hidden
+Show ignored
+Ignored pages are shown
+Hide ignored
+Ignore list
+Import names...
+Could not read the file
+added
+replaced
+Export names...
+Could not write the file
+Save the capcode names as a CSV file (opens in a spreadsheet).
+Clear names
+Find pagers
+No known pager frequencies for your region.
+Listens 20 s on each known pager frequency of your region and stops where a page is decoded.
+Stop finding
+Found pages here.
+No pages heard on the known frequencies.
+Listening on %.4f MHz (%d of %d).
+Nothing heard yet. Your radio is wide enough to decode every pager carrier in its band at once.
+Turn on Whole span
+No thanks##pgwide
+Scan the span for pagers
+Scan again##pgscan
+Stop scanning##pgscan
+Scan finished (%.0f s of signal).
+Scanning the span: %.0f s of signal. Pages come in bursts, so give it a minute.
+Frequency MHz
+Pages
+no pages yet
+least attenuation: this radio sets its own level
+can be damaged by strong signals
+The amp can fry itself on strong signals while it is on. Leave it off unless the antenna is weak and nothing strong is near.
+IP datagrams
+%llu IP packets received
+Write them to a pcap file
+Advanced: forward over UDP
+port
+whole IP packets (not just the UDP payload)
+forward
+pcap: %llu packets, %.1f MB in %s
+UDP: %llu datagrams to %s:%d, %llu not UDP, %llu send errors
+the L1 signalling part 2 has not been decoded yet
+data slice %d PLP %d: %s %s, payload %s
+density
+clusters
+no errors
+Satellite by its own network table:
+transponders
+guide of other transport streams (EIT other)
+voice noise remover
+Voice noise remover (neural)
+Type the exact frequency in Hz (20 to 20000).
+Remove CTCSS/DCS tone
+%.0f Hz  (click: put the notch here)
+Stop recording
+Record audio (WAV)
+only while the squelch is open
+Nothing is written to the recording while the squelch holds the sound off.
+Swap L/R
+Left only
+Right only
+Fast
+Slow
+SNR (noise)
+DCS code
+Flat
+Voice
+Music
+Audio: squelch, filters, EQ, notch, AGC, output ...  (Alt+Up / Alt+Down: volume, Alt+M: mute)
+settings are kept for this mode
+Audio control on
+Switches the whole chain below. Off: the sound is exactly as the mode makes it.
+opens at %.0f dBFS
+opens at %.0f dB over the noise
+closes %.0f dB lower (hysteresis)
+opens only while this sub-audible tone is present (about 0.2 s)
+octal code, for example 023
+hang %.0f ms
+tail elimination %.0f ms
+Delays the sound a little so the burst of noise at the end of a transmission is cut off before it is heard.
+open  (measure %.0f)
+closed  (measure %.0f)
+High-pass
+Low-pass
+Audio bandwidth: AM 100-5000, NFM 300-3000, SSB 300-2700 Hz (already set for each kind of mode)
+Equalizer
+Notch
+Finds a steady whistle and cuts it, following it as it drifts (an adaptive line enhancer).
+cutting about %.0f Hz
+De-emphasis
+Leave off unless the mode does not de-emphasise by itself (FM broadcast: 50 us Europe, 75 us Americas).
+gain now %+.1f dB (no boost of the noise between transmissions)
+clarifier %+.0f Hz
+Shifts the whole sound up or down, for a single-sideband station that is a little off tune.
+CW tone %.0f Hz
+The pitch of the CW tone you hear. The receiver makes 700 Hz; this moves it.
+Noise reduction (spectral gating) is in Audio cleanup, the button next to this one.
+not found: using the default
+Remembered for this mode; used the next time the mode's sound starts. A device that is gone falls back to the default.
+latency %.0f ms
+Sound queued before playback starts. Lower: less delay, but more risk of dropouts. Applies to modes that do not set their own.
+Output rate: the mode's own (48 kHz); the system converts it.
+solo
+Solo: only this receiver's sound plays, the others are muted.
+mute
+Reset audio to defaults
+CLIP
+ADC headroom %.1f dB (target %.0f dB): the robust peak is that far below full scale
+Peak %.1f dBFS, rms %.1f dBFS, crest %.1f dB, clipped %.3f %%
+Noise floor %.1f dBFS per bin, %.1f dB over the ADC's own noise; channel SNR %.1f dB
+Overloads: %d
+Red lamp: the ADC clipped in the last 2 s
+(no history yet)
+Now: %s, %s, %.1f dB
+My own headroom target
+Off: the mode's own (%.0f dB). How far the signal's peaks stay below the ADC's full scale.
+Max gain
+Step size
+Optimise once: the spacing of the sweep (auto: about 10 steps over the range). Safe start: the ramp's step (auto: 3 dB).
+Loop speed
+How quickly Auto reacts (hold and settle times are divided by it). Overloads are always acted on at once.
+Settle time
+Wait after each change before measuring, on top of the radio's own %.2f s (a decoder needs time to re-lock).
+Measure time
+My own Safe start rise
+Safe start ramps up from the lowest gain until the noise floor has risen this much (the mode's: %.0f dB): the antenna's noise is then above the radio's.
+Quality metric
+What Optimise once maximises. The mode's: %s. A decoder number (MER / SNR / BER / lock) is used only while it locks; else the channel SNR from the spectrum.
+Auto v2: climb the measured SNR / decoder quality (off: the old headroom loop)
+Auto also checks for intermodulation (a short +3 dB step now and then)
+Stages it may adjust
+Let auto gain switch the amp (default off)
+%s: only you switch it
+%s (set by the driver)
+History (gain, quality)
+Gain steps of this unit
+Measure my gain steps
+Calibrated: %d steps, largest difference from the table %.1f dB
+Remembered gains
+mode %s, from %s MHz: %.1f dB (%s %.1f)
+Use the remembered gain
+Auto gain settings: targets, limits, stages, history, remembered gains
+reduce the gain
+Stages
+follows overall
+Steps (dB):
+Set by hand it replaces what the overall gain gives this stage. Touching it turns Auto gain off.
+Reset to overall gain
+Every stage follows the overall gain again.
+Back to the gain from before the last Optimise once / Safe start
+ADC
+%.0f dB headroom
+floor %+.0f dB over ADC
+Auto gain: searching ...
+Why this gain?
+Re-optimise
+Searches 4-6 gains again (about 3 s) and keeps the best one for this mode and band. Auto does this by itself at start, after a retune and in a new band.
+Auto gain: %s %.0f %% (%.1f dB) ...
+Auto gain: %s
+About rules
+That file could not be read (or it is too large).
+Not a usable backup: 
+Not an OnAir backup (no readable manifest).
+The backup does not match its manifest: 
+Secrets: 
+The secrets block is damaged.
+settings.txt in the backup is damaged.
+settings that need a tick were left out
+files would be written
+kept as they are
+settings would be set
+Could not make the safety backup, so nothing was restored: 
+files restored
+settings set
+Close OnAir and start it again now, without changing anything first: a running OnAir would write its old settings over the restored ones.
+Backup and restore
+Make a backup
+One .onairbackup file (a plain zip) with what you tick below. Recordings, models and the codec files are not included.
+Include secrets (voice keys, QRZ / Club Log / eQSL and other credentials)
+Passphrase again
+The two passphrases differ.
+The passphrase needs at least 8 characters.
+Save backup ...
+The file could not be written.
+Backup saved: 
+secrets encrypted
+no secrets
+files were too large or unreadable and were left out
+Automatic backup
+Back up once a week (without secrets)
+Folder:
+Restore from a backup
+Open backup ...
+Made by OnAir
+Tick what to restore:
+files
+This backup holds encrypted secrets (voice keys, credentials). Enter its passphrase to restore them; leave it empty to restore everything else.
+Backup passphrase
+Secrets unlocked.
+settings in this backup are never restored (credentials in the plain part, odd names).
+These settings can open the program to the network, change server addresses, uploads, transmit options or paths. They are NOT restored unless you tick them:
+Merge: keep what is here, add what is missing
+Replace: overwrite with the backup's copy
+Dry run (change nothing)
+Restore ... (overwrites)
+Restore now
+Click Restore now again to overwrite. A safety backup is made first.
+Red Button (MHEG-5 interactive TV)
+Runs the application from the carousel with a subset of MHEG-5. Tested with synthetic carousels only, not with a real UK broadcast.
+Start Red Button
+No start-up application in the carousel yet.
+no DSM-CC carousel found
+Save all files
+ files saved to 
+  (open index.html there for a gallery)
+Refresh preview
+object carousel
+object carousel (gateway not yet received)
+data carousel
+Complete
+not yet
+Select a file to preview it.
+This file is not complete yet (the carousel is still being received).
+MHEG-5 file (ISO/IEC 13522-5). Interactive links not followed.
+Scene %dx%d: %zu drawn items, %d links and %d programs (not run)
+Show the object tree
+parse stopped:
+Open download page
+Personal information
+The debug dump and the screenshot contain personal information.
+The debug dump contains personal information.
+The screenshot contains personal information.
+You can leave them out: press Abort and untick them. The report is then much less useful to find the problem.
+By pressing "I agree, continue" you confirm that you were told this personal information is saved in the zip and is sent along when you share it.
+I agree, continue
+Abort
+Report a problem
+OnAir saved its current state.
+OnAir crashed the last time it ran. Its state at the crash was saved.
+OnAir did not respond for a while. Its state at that moment was saved.
+OnAir did not respond the last time it ran, and was closed. Its state at that moment was saved.
+Answer the three questions and press Save. Attach the zip to a new issue on GitHub (github.com/adswill/OnAir/issues). Nothing is uploaded by OnAir.
+No stack dump
+What were you doing?
+How can you reproduce it?
+What is the core problem, or what do you want changed?
+Troubleshooter (optional)
+In the zip
+Debug dump: the stacks of all threads
+Screenshot of the OnAir window
+Information about this computer (processor, SIMD, graphics, memory)
+Log, newest part
+The crash report of the last run
+Show the information about this computer
+Saved. Attach this file to a new GitHub issue.
+Could not write the zip file.
+Show recording##iq
+Skip silence
+Keep recording
+Audio recording carries on when you change the mode or the frequency, or stop the receiver. Off: it stops by itself then. The Stop button always works.
+Show recording##aud
+Hear this channel
+Outputs...
+Where "Hear this channel" plays: the output device, a second output (for example a virtual audio cable for fldigi or WSJT-X) and a local network stream
+rec
+Recording the radio's raw samples: click to stop
+Record the radio's raw samples (IQ) to a file, in the format chosen under Record IQ in the side panel
+Chart
+Photo
+Colour SSTV
+Chooses for the picture: Chart for a black and white weather chart, Colour SSTV for a colour SSTV picture, Satellite for weather satellites, Photo for the rest
+Photos and slides: specks removed, gentle edge-preserving denoise, auto levels, sharpening
+Weather satellites: stripes evened out, broken lines repaired, specks removed, auto levels, local contrast (CLAHE), light sharpening
+Colour SSTV: slant fixed, broken lines repaired, colour fringes (chroma offset) fixed, chroma noise smoothed, colour cast removed, auto levels
+Your own settings (any slider in the settings switches to this)
+Sea, land, cloud
+Temperature (infrared)
+Geometry
+Automatic slant
+Measures the clock error from how the line starts drift down the picture and straightens it
+Slant (px per line)
+Automatic line start
+Finds the sync bar or margin and turns the picture round so it is not split in two
+Line start shift (px)
+Repair broken lines
+Line jitter
+Lines up each line with the ones around it (timing jitter)
+Width as received
+Fax width
+Noise
+Remove specks
+Even out stripes
+Even out bands
+Denoise
+Non-local means
+Stronger and slower than the default bilateral filter (not used while a picture is still arriving)
+Deinterlace
+Chart levels
+Black ink and white paper found from the picture; the step between them made harder without making thin lines jagged
+Auto levels
+Local contrast (CLAHE)
+Detail and colour
+Sharpen
+Sharpen radius
+Upscale x2
+Lanczos, held to the range of the pixels around (no ringing); not used while a picture is still arriving
+Colour fringes
+Moves the colour back under the brightness (SSTV chroma offset) and smooths the colour noise more than the detail
+Colour cast
+Enhance
+Shows the picture enhanced. The picture as received is always kept and saved as it is
+Enhancement settings
+after
+before | after
+Before and after: the part left of the line is the picture as received
+Hold to compare
+Save enhanced PNG...
+Apply to all new images
+new pictures start enhanced, and the gallery keeps an enhanced copy next to each one
+enhancing...
+error
+settings##x
+%s, %llu sent, %llu dropped, %llu reconnects
+Host
+Key / id line (optional)
+Add a target...
+more frames like it
+SondeHub (tracker.sondehub.org)
+off by default, see note
+SondeHub upload is switched off until SondeHub has validated OnAir's decoders (see issue #526)
+The SondeHub database and map. Not APRS-IS: OnAir sends the frames over HTTPS in SondeHub's own format, every 15 s.
+%s, %llu frames uploaded, %llu station uploads, %llu dropped, %llu retries
+%llu frames kept back (last: %s)
+last upload:
+Uploader callsign
+Antenna (optional)
+Send my station position (shown on the SondeHub map)
+Chase car: send my moving GPS position every 30 s
+Needs a live GPS position (Radiosonde map > My position > GPS). Without one the chase position is not sent.
+The uploader callsign needs 3 to 64 characters.
+What is sent##sondehubjson
+Station record (PUT /listeners):
+(not sent yet)
+Last telemetry upload (PUT /sondes/telemetry, gzip-compressed):
+SondeHub's last answer:
+(none yet)
+Advanced##sondehubadv
+upload every (s)##sondehub
+SondeHub's own uploader uses 15 s. While a DFM or Meisei sonde is heard the wait is 1.5 times longer (at most 30 s) so SondeHub's checks get enough points.
+Contact e-mail (optional, only the SondeHub admins see it)
+Server##sondehubsrv
+%s, %llu packets forwarded, %llu beacons, %llu dropped, %llu reconnects
+last line:
+Callsign-SSID
+beacon every (min)
+Not a valid callsign (like DG9BFC-10).
+Everything that sends what you receive to a website or service. Each one is off until you tick it. Your callsign and location are in My station.
+APRS-IS
+Receive-only: packets heard on the air go to APRS-IS, nothing from the Internet is ever sent out on the air. Your passcode stays in your settings only.
+Not a valid callsign (like LY1ABC or LY1ABC-10).
+Advanced##aprsgate
+packets per minute, all
+packets per minute, per station
+same packet again after (s)
+WSPRnet
+Send WSPR spots to WSPRnet (wsprnet.org)
+%s, %llu spots sent, %llu duplicates skipped, %llu failed
+WSPR decodes only. Spots are public. A valid amateur radio callsign and locator are required.
+Radiosonde upload (SondeHub, APRS-IS)
+ADS-B aggregators
+Send to aggregators (each target is off until you tick it, with your own account details)
+AIS aggregators
+KISS (packet radio)
+Your callsign, location and antenna height in one place. The uploads, the maps and the sonde look angles use them.
+Use it for all upload targets
+Copies this callsign into PSK Reporter, WSPRnet (without the -SSID), SondeHub and the radiosonde APRS-IS targets. The APRS-IS passcodes stay as they are.
+No location set yet.
+locator or latitude, longitude##stnloc
+A Maidenhead locator (JN55wi) or coordinates (54.68, 25.28). Press Enter.
+Set location from the map
+Location settings...
+Antenna height
+Own height (m)##sondeown
+Height is 0 m: set your antenna height above sea level.
+For a map or navigation program that takes a GPS: the sonde chosen in the radiosonde list is sent as GPS sentences.
+Selected sonde in Google Earth
+Upload to websites
+Send to programs
+Share my radio
+My station
+Serial / NMEA output
+Install the Aaronia RTSA-Suite PRO
+OnAir drives the SPECTRAN V6 and V6 ECO through Aaronia's RTSA API library, which comes with the RTSA-Suite PRO. OnAir cannot include it.
+Aaronia offers the RTSA-Suite PRO for Windows and Linux. On a Mac, use the SPECTRAN from a Windows or Linux computer.
+Download the RTSA-Suite PRO for Windows from aaronia.com/downloads and install it (with its SPECTRAN V6 driver).
+Download the RTSA-Suite PRO for Linux from aaronia.com/downloads and install it (to /opt/aaronia-rtsa-suite).
+Add Aaronia's udev rule as its installer explains, then unplug and replug the SPECTRAN.
+Restart OnAir and press the refresh button next to the radio list.
+Open Aaronia downloads
+SPECTRAN notes
+Install the Tektronix RSA API
+OnAir drives the Tektronix RSA306, RSA500A and RSA600A through Tektronix's RSA API library, a free download from tek.com. OnAir cannot include it.
+Tektronix offers the RSA API for Windows and Linux. On a Mac, use the analyser from a Windows or Linux computer.
+Close SignalVu-PC if it is open.
+Download the RSA API for Linux from tek.com (Support > Software, search for "RSA API") and install it as its notes explain, with its udev rule.
+Open the RSA API download
+Tektronix RSA notes
+Set up the RX888 MkII on Windows
+On macOS and Linux this Windows driver step does not apply; use udev rules on Linux if the radio is not listed.
+Install WinUSB with Zadig (zadig.akeo.ie): Options → List All Devices.
+Install WinUSB for 04B4:00F3, then again for 04B4:00F1 (RX888mk2).
+Unplug the USB cable, plug into a USB 3 port on the computer, then press refresh in the radio list.
+Install OnAir's udev rules (install-udev-rules.sh), then unplug and replug the radio.
+Open Zadig
+RX888 notes
+The IC-R8600 needs Icom's firmware file
+Copy that file to this computer.
+Open Radio settings for the radio and choose Import Icom firmware.
+Set up the IC-R8600 I/Q port on Windows
+Close HDSDR and any other program that uses the radio.
+In Zadig (zadig.akeo.ie), List All Devices and install WinUSB for 0C26:0022, then again for 0C26:0023 once it has appeared.
+Unplug and replug the I/Q USB cable, then press the refresh button.
+The RX888 came back on the Cypress driver
+This is a Windows driver. On this system, unplug the radio, plug it into a USB 3 port and try again.
+Do the same for 04B4:00F3 if OnAir can no longer see the radio before it starts.
+Unplug the radio, plug it into a USB 3 port and press the refresh button.
+The RX888 did not come back after its firmware loaded
+Unplug the radio, plug it into a USB 3 port on the computer and press the refresh button.
+Try once more.
+Press the refresh button.
+The radio is busy
+Another program, or another receiver in OnAir, is using this radio. Only one can use it at a time.
+Close the other program (another SDR program, a second OnAir, a command line tool).
+Unplug the radio, plug it in again and press the refresh button next to the radio list.
+This account may not use the radio
+The radio is plugged in, but the system does not let your account open it.
+If it still fails, close other SDR programs.
+The radio has the wrong driver
+The system gave the radio a driver OnAir cannot use.
+Close other SDR programs that may have taken the radio.
+Plug the radio in on USB 3 for an RX888 MkII.
+Install WinUSB with Zadig (zadig.akeo.ie) for 04B4:00F3 and 04B4:00F1, then unplug and replug.
+A HackRF, Airspy or RTL-SDR needs WinUSB the same way.
+Picture deleted.
+Undo##picdel
+Delete this picture (Undo for a few seconds)
+Operating system
+Processor
+Instructions
+Memory (RAM)
+Graphics card
+Graphics API
+GPU computing
+FFmpeg
+Item
+Minimum
+Recommended
+This computer
+Green: OK. Amber: works, below the recommended. Red: below the minimum.
+Trying the encoders of this computer...
+work on this computer
+A red cross on an optional line is not a problem: OnAir uses another encoder, or the add-on is only for some countries.
+Media
+FFmpeg name
+works
+missing (optional)
+Looking for the radio drivers and the radios plugged in...
+Copy to clipboard##usb
+Copies the USB radio drivers list as text
+A driver library is only needed for its own radio. A radio with a red cross is plugged in but cannot be opened: the line says why.
+Driver or radio
+ready
+cannot be opened
+No radio OnAir knows is plugged in.
+Hardware
+Copy to clipboard
+Copies everything on this page as text, for a bug report or a forum post
+Minimum requirements
+Media support
+USB radio drivers
+ship
+call sign
+Rare catch
+Dossier
+Latest messages
+Search everything heard
+Call sign, ICAO address, MMSI, frequency (162.025) or a word
+The message history could not be opened.
+Not heard yet.
+First heard (UTC)
+Last heard (UTC)
+(no identity)
+Rare catch alerts
+Nothing yet. Findings appear here as the decoders hear things.
+Area
+Finding
+Set your call sign and locator in the Ham radio mode to see who hears you.
+Who hears me (FT8, FT4, JS8)
+No station has called or answered you yet.
+Their report
+Your SNR
+Balance
+Their report of you minus your SNR of them: above 0 they hear you better than you hear them
+Antenna pattern from decodes
+%zu located decodes; the distance is taken out, what is left per direction:
+APRS network health
+%d stations beacon too often, %d use an obsolete or long path
+every
+Talkgroups: busiest hours (local time)
+No talkgroup calls yet (DMR, P25, NXDN, TETRA, trunked systems).
+Busiest
+Next busy
+Trunk load (Erlang B)
+%s: %d channels seen, the first hour is not over yet
+%s, hour from %s UTC: %d calls, %.2f Erlang carried, %.2f offered, %d channels, blocking %.1f %%, peak %d at once
+Automatic and test pages
+None found yet: a capcode needs seven pages of the same text at a steady pace.
+%s every %s
+Learned broadcast schedules (UTC)
+None yet: a slot is learned after decodes at the same time on three days.
+Thermals (FLARM, OGN): last 30 minutes
+None yet: a thermal is a glider circling and climbing. They also show on the FLARM map.
+Altitude band
+Gliders
+Where
+Last used (UTC)
+HFDL propagation: share of squitters heard per UTC hour
+No HFDL ground station heard yet. Learned over days; kept between runs.
+Best frequency this hour: %d kHz (%.1f stations' worth of squitters)
+00 - 23 UTC
+Manoeuvre alerts (emergency squawks, steep descents and climbs, sharp turns, go-arounds) appear under Findings.
+AIS ducting
+Set the receiver position (Settings) to measure AIS ranges.
+Normal range %.0f km (%zu samples), ducting beyond %.0f km, farthest ever %.0f km
+Ducting now, since %s UTC
+No ducting now.
+NAVTEX warnings in force
+None: warnings are kept from the NAVTEX messages decoded, until cancelled or expired.
+until %s UTC
+Mesh census (Meshtastic, MeshCore, LoRa APRS, MeshCom)
+No mesh packet yet.
+%zu nodes (%zu in the last hour), %llu packets, channel use %.1f %% in the last hour
+Roles: %s
+Hops (packets): %s
+Busiest hours (UTC): %s
+Fewest hops
+Airtime
+LoRaWAN health
+No LoRaWAN frame yet (LoRaWAN mode, or the mesh mode's LoRaWAN channels).
+This hour: %u join requests, %u join accepts, %u uplinks, %u downlinks
+Spreading factors, last 24 h: %s
+%s: %.0f %% lost (%u of %u), %u repeats, %u restarts
+My water meters (wireless M-Bus)
+Mark your own meter in the Wireless M-Bus mode (Meters, select it) to check it for leaks.
+%s: %.0f L on the register; last night %s, usual %s; %.0f h since the water last stood still
+Insights
+Findings
+Ham
+HF utility
+Aviation
+Marine
+IoT
+Broadcast and TV
+Satellites and science
+Analyse decodes
+Clear findings
+Decoding ...
+%zu frames from %.1f s of recording (%llu sync words, %llu symbols)
+Wrote
+Cannot write
+Test signal: %d frames sent, %d decoded correctly, %zu listed (SNR %.0f dB, offset %.0f Hz, clock %.0f ppm)
+Time (s)
+Sync err
