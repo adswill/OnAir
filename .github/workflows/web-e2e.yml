@@ -1,0 +1,73 @@
+# OnAir Web end to end through real Cloudflare (tests/web/web_staging_e2e.mjs): onair-server with the test signal shares through a deployed relay,
+# lists itself on a deployed directory, and headless Chromium opens the directory, clicks Listen and checks the waterfall and the audio.
+# By hand only (Actions tab > Web e2e > Run workflow), against Workers that are already deployed. No secret: the test only reads and signs with a throw-away key.
+name: Web e2e
+
+on:
+  workflow_dispatch:
+    inputs:
+      relay:
+        description: "the relay's host link (wss://.../relay/v1/host)"
+        default: "wss://onair-relay-staging.kristijonasvr.workers.dev/relay/v1/host"
+      directory:
+        description: "the directory's address"
+        default: "https://onair-directory-staging.kristijonasvr.workers.dev"
+
+concurrency:
+  group: web-e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CCACHE_DIR: ${{ github.workspace }}/.ccache
+  CCACHE_BASEDIR: ${{ github.workspace }}
+  CCACHE_MAXSIZE: 1G
+  CCACHE_COMPRESS: "true"
+
+jobs:
+  staging:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/linux-deps
+      - name: Restore ccache
+        uses: actions/cache/restore@v6
+        with:
+          path: .ccache
+          key: ccache-web-e2e-${{ github.run_id }}
+          restore-keys: |
+            ccache-web-e2e-
+            ccache-soak-
+      - name: Build onair-server
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DDECT2_BUILD_APP=ON -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+          cmake --build build -j 4 --target onair-server
+      - name: Save ccache
+        if: always()
+        uses: actions/cache/save@v6
+        with:
+          path: .ccache
+          key: ccache-web-e2e-${{ github.run_id }}
+      - name: Worker unit tests
+        run: |
+          (cd web/relay-worker && npm install --no-audit --no-fund && npm test)
+          (cd web/onair-directory && npm install --no-audit --no-fund && npm test)
+      - name: Playwright and Chromium
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"
+          npm init -y > /dev/null
+          npm install --no-audit --no-fund playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - name: Staging end to end
+        env:
+          ONAIR_E2E_RELAY: ${{ inputs.relay }}
+          ONAIR_E2E_DIRECTORY: ${{ inputs.directory }}
+          ONAIR_E2E_SHOT: ${{ runner.temp }}/directory.png
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" ONAIR_E2E_PLAYWRIGHT="$RUNNER_TEMP/pw/node_modules/playwright" node tests/web/web_staging_e2e.mjs build/onair-server
+      - name: Screenshot
+        if: always()
+        uses: actions/upload-artifact@v7
+        with: { name: "web-e2e-directory", path: "${{ runner.temp }}/directory.png", if-no-files-found: ignore }
