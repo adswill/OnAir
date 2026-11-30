@@ -206,7 +206,7 @@ std::string settingsToText(const ShareSettings& s) {
       << "rig=" << s.rig << "\nwhole_span=" << b(s.wholeSpan) << "\ncentre_mhz=" << num(s.centreMHz) << "\nspan_mhz=" << num(s.spanMHz) << "\nrate_auto=" << b(s.rateAuto)
       << "\nrate_msps=" << num(s.rateMsps) << "\ngain_manual=" << b(s.gainManual) << "\ngain_db=" << num(s.gainDb) << "\ndata_off=" << joinSet(s.dataOff)
       << "\nrestricted_on=" << joinSet(s.restrictedOn) << "\nlegal_ack=" << b(s.legalAck) << "\ndemods=" << s.demods << "\nmax_users=" << s.maxUsers << "\nuser_kbps=" << s.userKbps
-      << "\naudio_only=" << b(s.audioOnly) << "\nlimit_to_range=" << b(s.limitToRange) << "\npassword_hash=" << s.passwordHash << "\naccess_password=" << b(s.accessPassword) << "\nlink=" << s.link << "\nown_url=" << s.ownUrl << "\nlist_web=" << b(s.listPublic)
+      << "\naudio_only=" << b(s.audioOnly) << "\nlimit_to_range=" << b(s.limitToRange) << "\npassword_hash=" << s.passwordHash << "\naccess_password=" << b(s.accessPassword) << "\nlink=" << s.link << "\nown_url=" << s.ownUrl << "\nlist_web=" << b(s.listPublic) << "\npublic_tune=" << b(s.publicTune)
       << "\nname=" << s.name << "\ndesc=" << s.desc << "\nloc=" << s.loc << "\ncontact=" << s.contact << "\nradio_label=" << s.radioLabel << "\ndir_url=" << s.dirUrl
       << "\nloc_decimals=" << s.locDecimals << "\nreach=" << b(s.reach) << "\nrelay_url=" << s.relayUrl << "\ninvite_only=" << b(s.inviteOnly) << "\nmax_per_ip=" << s.maxPerIp
       << "\ncpu_cap_pct=" << s.cpuCapPct << "\nmax_kbps_total=" << s.maxKbpsTotal << "\nidle_min=" << s.idleMin << "\nsession_min=" << s.sessionMin << "\nport=" << s.port
@@ -273,7 +273,8 @@ ShareSettings settingsFromText(const std::string& text) {
         else if (k == "auto_apply") s.autoApply = flag(v, true);
         else if (k == "antenna") s.antenna = v;
         else if (k == "own_url") s.ownUrl = v;
-        else if (k == "list_web") s.listPublic = flag(v, true);   // list_public (before 4.9) was written as 0 for everyone who never chose: not read
+        else if (k == "list_web") s.listPublic = flag(v, true);
+        else if (k == "public_tune") s.publicTune = flag(v, true);   // list_public (before 4.9) was written as 0 for everyone who never chose: not read
         else if (k == "name") s.name = v;
         else if (k == "desc") s.desc = v;
         else if (k == "loc") s.loc = v;
@@ -364,6 +365,16 @@ void setGroup(ShareSettings& s, const std::string& group, bool on) {
 // ---------------------------------------------------------------- server settings
 bool listsOnShare(const ShareSettings& s) { return s.listPublic && s.link != "lan"; }
 
+std::string relayStatusUrl(const std::string& relayUrl) {
+    std::string u = relayUrl;
+    if (u.compare(0, 6, "wss://") == 0) u = "https://" + u.substr(6);
+    else if (u.compare(0, 5, "ws://") == 0) u = "http://" + u.substr(5);
+    else return "";
+    const size_t path = u.find('/', u.find("://") + 3);
+    const std::string origin = path == std::string::npos ? u : u.substr(0, path);
+    return origin + "/relay/v1/status";
+}
+
 std::string buildServerConf(const ShareSettings& s, const Plan& plan, int port, int apiPort, const std::string& publicUrl, const std::string& adminToken) {
     std::ostringstream c;
     c << "# written by OnAir (Server > Share on web); changes made here are overwritten\n"
@@ -373,7 +384,7 @@ std::string buildServerConf(const ShareSettings& s, const Plan& plan, int port, 
     if (s.link != "lan") {
         // listeners from the internet: "/" is the listener page (each tunes their own channel inside the capture; the radio's centre, gain and mode stay
         // the owner's), and the browser app at /app/ only watches, with no password wall
-        c << "app_home=0\napp_public=1\napp_public_tune=0\napp_public_max=" << std::clamp(s.maxUsers, 1, 200) << "\n";
+        c << "app_home=0\napp_public=1\napp_public_tune=" << (s.publicTune ? 1 : 0) << "\napp_public_max=" << std::clamp(s.maxUsers, 1, 200) << "\n";
     }
     if (!s.antenna.empty()) c << "web_antenna=" << s.antenna << "\n";
     if (!s.tlsCert.empty()) c << "web_tls_cert=" << s.tlsCert << "\nweb_tls_key=" << s.tlsKey << "\n";

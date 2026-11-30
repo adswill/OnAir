@@ -2594,3 +2594,6 @@ The Tools menu (52 entries) is now Receive, Decode, Analyse and Advanced; the fe
 
 ## 2026-11-30 Analogue TV sound detectors only on the systems that carry them (feat49-atv-c)
 BTSC now runs only on NTSC-M and NTSC-N, so a PAL signal no longer runs the BTSC decoder (reported as about a fifth of the ATV CPU on PAL). NICAM-728 runs only on B/G, I, D/K and L, A2 only on B/G and D/K. Test: atv_sound_gate (PAL counted at zero, NTSC-M still runs BTSC and locks).
+
+## 2026-11-30 Web share step 1: opt-in listing, relay check, visitor tuning flag (feat49-h-web-share-p1)
+Listing on web.on-air.dev is off by default (opt-in). The access setting app_public_tune is written from a new publicTune field (on by default, saved as public_tune). Before the 25 s relay wait the window does one status check, so an unreachable relay goes to the fallback at once. The relay no longer lists radios itself (the web directory uses the signed heartbeats). Not done yet: the Advanced tick box for visitor tuning, the one-line privacy note and the auto preview on tick (they need new UI strings in the catalogues).

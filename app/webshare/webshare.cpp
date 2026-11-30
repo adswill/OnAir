@@ -349,7 +349,12 @@ void shareWorker(ShareSettings S, RigCaps rig, Plan plan) {
     if (mode == "relay" || autoLink) {
         setStage(tr("Connecting to the relay ..."));
         RelayView rv;
-        for (int i = 0; i < 250 && !g.cancel; i++) {   // 25 s: the relay answers in a second or two when it is reachable
+        // a status check first: a relay that does not answer at all goes to the fallback at once, not after the 25 s wait below
+        int hs = 0;
+        const std::string hb = curlGet(relayStatusUrl(S.relayUrl), 5, &hs);
+        const bool relayDown = !(hs == 200 && hb.find("\"ok\":true") != std::string::npos);
+        if (relayDown) rv.message = "the relay status check failed (HTTP " + std::to_string(hs) + ")";
+        for (int i = 0; i < 250 && !g.cancel && !relayDown; i++) {   // 25 s: the relay answers in a second or two when it is reachable
             if (parseRelayStatus(slurp(dir() / "web_relay_status.json", 4096), rv)) {
                 if (rv.state == "online" && !rv.url.empty()) { url = rv.url; break; }
                 if (rv.state == "failed") break;
