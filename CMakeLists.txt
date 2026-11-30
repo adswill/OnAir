@@ -586,9 +586,6 @@ target_link_libraries(dect2_msgdb PUBLIC dect2_sqlite dect2_automation)
 target_link_libraries(dect2core PUBLIC dect2_msgdb)
 # the session framework (docs/MODE-EXPERIENCE.md): the Session model, the SQLite session database, the store with its writer thread, privacy and retention.
 # Built into the core, and (for the standalone tests, which need no radio code) into a small library of its own with the one file of hashes it uses.
-# scan radio pool and scan session (pure logic, no radio code)
-file(GLOB DECT2_SCAN_SRC CONFIGURE_DEPENDS core/src/scan/*.cpp)
-target_sources(dect2core PRIVATE ${DECT2_SCAN_SRC})
 file(GLOB DECT2_SESSION_SRC CONFIGURE_DEPENDS core/src/session/*.cpp)
 target_sources(dect2core PRIVATE ${DECT2_SESSION_SRC})
 # the mode adapters (ADS-B, AIS, APRS, pagers -> sessions) need the receivers' telemetry types, so they live in the core only
@@ -1668,6 +1665,9 @@ if(DECT2_BUILD_TESTS)
   add_executable(test_hunt tests/fastscan/test_hunt.cpp)   # hunt: setup from the mode, hop-rate bench, two-stage confirm (sync proof), confusers (TETRA next to DMR, spurs, noise bursts, FM voice)
   target_link_libraries(test_hunt PRIVATE dect2core)
   add_test(NAME hunt COMMAND test_hunt)
+  add_executable(test_scan_lockout tests/scan/test_lockout.cpp)   # scan lockouts (ageing recheck schedule, proven hit, Perm/Timed) and the per-band noise guard
+  target_link_libraries(test_scan_lockout PRIVATE dect2core)
+  add_test(NAME scan_lockout COMMAND test_scan_lockout)
   add_executable(test_survey tests/sweep/test_survey.cpp)
   target_link_libraries(test_survey PRIVATE dect2core)
   add_test(NAME survey COMMAND test_survey)
