@@ -38,6 +38,7 @@ typedef struct {   // call set-up facts of one clear CMCE PDU: kind 1 D-SETUP, 2
                    // slots = "timeslot assigned" bit map (MSB = timeslot 1) and carrier = carrier number of the channel allocation of the same PDU, -1 when none
     int32_t kind, call_id, enc, slots, carrier;
     int32_t gssi, issi;   // group / subscriber address, -1 unknown; set only for a call whose encryption flag is clear
+    int32_t cause;   // D-RELEASE disconnect cause (table 14.55, 0..31); -1 when the PDU carries none
 } OnairTetraCallInfo;
 
 typedef struct {   // what one signalling block held
@@ -67,6 +68,7 @@ int32_t onair_tetra_parse_sync(const uint8_t* bits, size_t len, OnairTetraSync* 
 int32_t onair_tetra_parse_sysinfo(const uint8_t* bits, size_t len, OnairTetraSysinfo* out);
 // Comma separated BS service names of a 12-bit details word, or "none"; writes at most cap bytes (no NUL), returns the count (needs about 200).
 size_t onair_tetra_service_text(int32_t v, uint8_t* out, size_t cap);
+size_t onair_tetra_disconnect_cause_text(int32_t v, uint8_t* out, size_t cap);
 // Extended services security: 0 not present, else bit 0 valid, 1 authentication required, 2 class 1, 3 class 2, 4 class 3.
 int32_t onair_tetra_security(const OnairTetraSysinfo* si);
 // Carrier frequencies in Hz; the duplex spacing is negative when reserved, the uplink 0 when unknown.

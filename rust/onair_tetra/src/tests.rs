@@ -341,3 +341,30 @@ fn floor_holder_status_sds_and_fragments() {
     parse_block(&b, &mut o);
     assert_eq!(o.blk.frag_kind, 0);
 }
+
+/// D-RELEASE carries the call id and the disconnect cause (table 14.12, cause table 14.55), kind 3; D-ALERT and D-CALL-PROCEEDING carry the call id
+/// only (kinds 5 and 6, the set-up phase); the cause names follow table 14.55.
+#[test]
+fn call_release_cause_and_setup_phase() {
+    for (ty, want) in [(6u64, (3, 777, 11)), (0, (5, 777, -1)), (1, (6, 777, -1))] {
+        let mut b = setup_block(0, 0b0100, 1234);
+        // the CMCE PDU type sits at bits 75..80; the call id (14 bits) follows, then the 5-bit disconnect cause at 94..99
+        for k in 0..5 {
+            b[75 + k] = ((ty >> (4 - k)) & 1) as u8;
+        }
+        for k in 0..5 {
+            b[94 + k] = ((11u64 >> (4 - k)) & 1) as u8;
+        }
+        let mut nw = [Nwrk::default(); 4];
+        let mut nb = [Neighbour::default(); 8];
+        let mut o = Out { blk: MacBlock::default(), nwrk: &mut nw, nbr: &mut nb };
+        parse_block(&b, &mut o);
+        assert_eq!(o.blk.n_call, 1, "type {ty}");
+        let c = o.blk.call[0];
+        assert_eq!((c.kind, c.call_id, c.cause), want, "type {ty}");
+    }
+    assert_eq!(crate::mac::disconnect_cause_name(0), "Cause not defined or unknown");
+    assert_eq!(crate::mac::disconnect_cause_name(11), "Call rejected by the called party");
+    assert_eq!(crate::mac::disconnect_cause_name(23), "Non-call owner requested disconnection");
+    assert_eq!(crate::mac::disconnect_cause_name(24), "Reserved");
+}

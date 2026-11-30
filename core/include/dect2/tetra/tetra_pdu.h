@@ -49,6 +49,7 @@ enum : int { kSvcRegistration = 1 << 11, kSvcDeregistration = 1 << 10, kSvcPrior
              kSvcMigration = 1 << 7, kSvcSystemWide = 1 << 6, kSvcVoice = 1 << 5, kSvcCircuitData = 1 << 4, kSvcSndcp = 1 << 2,
              kSvcAirEncryption = 1 << 1, kSvcAdvancedLink = 1 << 0 };
 std::string serviceText(int bsService);
+std::string disconnectCauseText(int cause);   // name of a disconnect cause (table 14.55); "Not stated" for -1
 
 // Extended services broadcast (the SYSINFO optional field 3): security information
 struct Security { bool valid = false, authRequired = false, class1 = false, class2 = false, class3 = false; };
@@ -73,11 +74,11 @@ struct NwrkBroadcast {
 std::string networkTimeText(uint64_t time48);
 
 // The call set-up facts of one clear CMCE PDU (EN 300 392-2 clause 14.7): only the call identifier and the end-to-end encryption flag of the
-// basic service information are read, nothing else of the call. kind: 1 D-SETUP, 2 D-CONNECT, 3 D-DISCONNECT or D-RELEASE.
+// basic service information are read, nothing else of the call. kind: 1 D-SETUP, 2 D-CONNECT, 3 D-DISCONNECT or D-RELEASE (cause: the disconnect cause of a D-RELEASE, -1 none), 4 D-TX GRANTED / CONTINUE / CEASED, 5 D-ALERT, 6 D-CALL-PROCEEDING.
 // enc: 0 the PDU says clear, 1 it says encrypted, -1 not stated. slots: the "timeslot assigned" bit map (bit 3 = timeslot 1) and carrier: the
 // carrier number of the channel allocation in the same MAC-RESOURCE, both -1 when it holds no channel allocation.
 // gssi / issi: group address and (calling) subscriber, -1 unknown; only ever set for a call whose encryption flag is clear. Kept local: shown and used to pick a slot, never logged or exported.
-struct CallEvent { int kind = 0, callId = 0, enc = -1, slots = -1, carrier = -1, gssi = -1, issi = -1; };
+struct CallEvent { int kind = 0, callId = 0, enc = -1, slots = -1, carrier = -1, gssi = -1, issi = -1, cause = -1; };
 
 // Everything one decoded signalling block (SCH/HD, SCH/F) of the downlink holds
 struct MacBlock {
