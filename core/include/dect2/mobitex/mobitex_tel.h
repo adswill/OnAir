@@ -29,6 +29,8 @@ struct MobitexTelemetry {
     uint64_t blocksOk = 0;     // blocks whose CRC-16 checked out
     uint64_t blocksBad = 0;
     double timeSec = 0, inputRate = 0;
+    double cfoHz = 0;          // not measured yet (stays 0), kept so the generic telemetry copy compiles
+    float snrDb = 0;           // not measured yet (stays 0)
     std::vector<MobitexFrameRow> frames;   // newest first
     std::vector<uint16_t> learned;         // sync words seen in good frames
     std::vector<float> levelHist;
