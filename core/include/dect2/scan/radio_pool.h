@@ -51,6 +51,11 @@ public:
     // Returns true if the radio was known.
     bool removeRadio(int id);
     void setEnabled(int id, bool enabled);
+    // Auto roles (default on): the fastest sweeper scans, the rest listen or decode. Off: the roles are the ones setRole() gave.
+    void setAutoRoles(bool on);
+    bool autoRoles() const { return autoRoles_; }
+    // The user picks a role for one radio (Off disables it). Turns auto roles off. Scan demotes the other scanner to Listen.
+    void setRole(int id, RadioRole role);
     // A new catch from the scanner. The scanner keeps sweeping unless nothing else can take it (Parked).
     Dispatch onCatch(const Catch& c);
     // The listener or decoder finished (or the parked scanner may sweep again); queued catches move on.
@@ -69,6 +74,7 @@ private:
     void drainQueue();
     void enqueue(const Catch& c);
     std::vector<Radio> radios_;
+    bool autoRoles_ = true;
     std::vector<Catch> queue_;      // kept sorted: priority descending, then time ascending
 };
 
