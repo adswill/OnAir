@@ -894,7 +894,7 @@ static void tsTablesView(App& a, int view) {
         }
         if (si && !si->eitOther.empty()) {
             ImGui::Spacing();
-            ImGui::TextColored(pal::accent(), "guide of other transport streams (EIT other)");
+            ImGui::TextColored(pal::accent(), "%s", tr("guide of other transport streams (EIT other)"));
             for (const auto& e : si->eitOther) ImGui::Text("0x%04X/%d: %u events, %s to %s%s%s%s%s", e.tsid, e.sid, e.events, fmtUtc(e.first).c_str(), fmtUtc(e.last).c_str(), e.nowTitle.empty() ? "" : ", now: ", e.nowTitle.c_str(), e.nextTitle.empty() ? "" : ", next: ", e.nextTitle.c_str());
         }
     } else if (view == 3) {   // bouquets
