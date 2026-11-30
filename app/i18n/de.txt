@@ -7456,3 +7456,303 @@ manual settings (Advanced)	manuelle Einstellungen (Erweitert)
 Auto: listening on every setting	Auto: hört auf jeder Einstellung
 Found: %g s	Gefunden: %g s
 Found: %s, %g s	Gefunden: %s, %g s
+Found: %s	Gefunden: %s
+Changing one of these turns Auto off.	Wenn Sie eines davon ändern, wird Auto ausgeschaltet.
+The same position as in every other mode (ADS-B antenna position, Passes, Map). It is marked on the map below.	Dieselbe Position wie in allen anderen Modi (ADS-B-Antennenposition, Überflüge, Karte). Sie ist auf der Karte unten markiert.
+computer clock corrected by %+.1f s	Computeruhr um %+.1f s korrigiert
+no band on this hour	in dieser Stunde kein Band
+now 	jetzt 
+Band hopping##hfhop	Bandwechsel##hfhop
+Hop bands every 2 minutes	Bänder alle 2 Minuten wechseln
+For one narrow radio: at the start of each 2-minute slot the dial moves to the next band switched on for this UTC hour. The radio follows when it is under OnAir's control.	Für ein Funkgerät mit schmalem Bereich: Zu Beginn jedes 2-Minuten-Abschnitts springt die Skala auf das nächste Band, das für diese UTC-Stunde eingeschaltet ist. Das Funkgerät folgt, wenn es unter der Kontrolle von OnAir steht.
+Coordinated (the same band as other stations)	Koordiniert (dasselbe Band wie andere Stationen)
+The 20-minute cycle 160, 80, 60, 40, 30, 20, 17, 15, 12, 10 m, one band per 2-minute slot from the hour, as WSJT-X's coordinated hopping. A band you switched off gives its slot to the next one. Your own frequencies are not part of that cycle: with this on they are used only in an hour where no standard band is ticked; switch it off to hop to them in turn.	Der 20-Minuten-Zyklus 160, 80, 60, 40, 30, 20, 17, 15, 12, 10 m, ein Band pro 2-Minuten-Abschnitt ab der vollen Stunde, wie das koordinierte Springen von WSJT-X. Ein ausgeschaltetes Band gibt seinen Abschnitt an das nächste weiter. Ihre eigenen Frequenzen gehören nicht zu diesem Zyklus: Mit eingeschalteter Option werden sie nur in einer Stunde genutzt, in der kein Standardband angehakt ist; ausschalten, um sie nacheinander anzuspringen.
+copy down	mitschreiben
+Your own frequencies	Eigene Frequenzen
+The dial frequency in MHz (upper sideband), for example 14.0910 for a DXpedition. Any frequency from 100 kHz to 1.3 GHz is accepted; one outside the amateur bands or away from the usual dial only gets a warning.	Die Frequenz in MHz (oberes Seitenband), zum Beispiel 14.0910 für eine DXpedition. Jede Frequenz von 100 kHz bis 1.3 GHz wird akzeptiert; eine außerhalb der Amateurfunkbänder oder abseits der üblichen Skala erhält nur eine Warnung.
+label (optional)	Bezeichnung (optional)
+Hop to this frequency (when its mode is the one shown here and the hour is ticked in the table).	Auf diese Frequenz springen (wenn ihr Modus der hier gezeigte ist und die Stunde in der Tabelle angehakt ist).
+RSID heard	RSID gehört
+Finds the tones and bandwidth, or the variant, from the signal and tries them on the decoder. Follows the signal when it changes.	Ermittelt aus dem Signal die Töne und die Bandbreite beziehungsweise die Variante und probiert sie im Decoder aus. Folgt dem Signal, wenn es sich ändert.
+Auto: starts with the receiver	Auto: startet mit dem Empfänger
+Found: %d tones, %d Hz	Gefunden: %d Töne, %d Hz
+Auto: listening...	Auto: hört zu...
+The audio frequency of the middle of the signal, 300 .. 3500 Hz from the dial. Click the signal in the spectrum or waterfall to set it: the dial stays where it is.	Die Tonfrequenz der Signalmitte, 300 .. 3500 Hz von der Skala. Zum Einstellen auf das Signal im Spektrum oder Wasserfall klicken: die Skala bleibt, wo sie ist.
+Finds the speed, shift and polarity from the signal and follows it when it changes. Needs about 6 s of signal.	Ermittelt aus dem Signal Geschwindigkeit, Verschiebung und Polarität und folgt ihnen, wenn sie sich ändern. Braucht etwa 6 s Signal.
+Found: %g baud, %g Hz shift, %s	Gefunden: %g Baud, %g Hz Verschiebung, %s
+reversed	umgekehrt
+normal	normal
+Auto: no RTTY found yet	Auto: noch kein RTTY gefunden
+Auto: listening for RTTY...	Auto: hört auf RTTY...
+Reverse	Umkehren
+The mark tone is the upper one (normal: the lower one).	Der Markierungston ist der obere (normal: der untere).
+Weather reports (SYNOP land stations, SHIP ships) found in the text, newest first	Wetterberichte (SYNOP-Landstationen, SHIP-Schiffe) im Text gefunden, neueste zuerst
+Copy reports	Berichte kopieren
+SITOR-A / AMTOR (ARQ) links are monitored too: both stations, repeats dropped. Tested on simulated signals.	SITOR-A / AMTOR (ARQ)-Verbindungen werden ebenfalls überwacht: beide Stationen, Wiederholungen weggelassen. Mit simulierten Signalen getestet.
+SITOR-A	SITOR-A
+selective call	selektiver Ruf
+Save...	Speichern...
+no SITOR-A link heard yet	noch keine SITOR-A-Verbindung gehört
+Remove after	Entfernen nach
+Take an aircraft off the map and the list this long after its last transmission. Never keeps every aircraft.	Ein Flugzeug verschwindet so lange nach seiner letzten Aussendung von Karte und Liste. Behält nicht jedes Flugzeug.
+Only aircraft with a position	Nur Flugzeuge mit Position
+Nearby	In der Nähe
+Band and channels	Band und Kanäle
+Automatic (needs a start-of-message pattern)	Automatisch (braucht ein Nachrichtenstart-Muster)
+2400 bit/s coded, short	2400 bit/s codiert, kurz
+1200 bit/s coded, short	1200 bit/s codiert, kurz
+600 bit/s coded, short	600 bit/s codiert, kurz
+300 bit/s coded, short	300 bit/s codiert, kurz
+150 bit/s coded, short	150 bit/s codiert, kurz
+75 bit/s coded, short	75 bit/s codiert, kurz
+3600 bit/s uncoded	3600 bit/s unkodiert
+2400 bit/s uncoded	2400 bit/s unkodiert
+1200 bit/s uncoded	1200 bit/s unkodiert
+Baud (0 = automatic)	Baud (0 = automatisch)
+Shift Hz (0 = automatic)	Verschiebung Hz (0 = automatisch)
+Encrypted traffic stays as bytes; nothing is decrypted.	Verschlüsselter Verkehr bleibt als Bytes erhalten; nichts wird entschlüsselt.
+Plain-text channels are shown; encrypted streams only by speed and bit count. Nothing is decrypted.	Klartextkanäle werden angezeigt; verschlüsselte Ströme nur nach Geschwindigkeit und Bitanzahl. Nichts wird entschlüsselt.
+Frame structure only: the bit mapping and codes of Link 11 are not public.	Nur Rahmenstruktur: die Bitzuordnung und Codes von Link 11 sind nicht öffentlich.
+channels on	Kanäle an
+Doppler tone offset	Doppler-Tonversatz
+frequency error	Frequenzfehler
+3G-ALE PDUs	3G-ALE-PDUs
+STANAG 5066 D_PDUs	STANAG 5066 D_PDUs
+tone centre	Tonmitte
+shift	Verschiebung
+good / bad	gut / schlecht
+follow	folgen
+no payload heard yet	noch keine Nutzlast gehört
+Alt m	Höhe m
+Climb m/s	Steigen m/s
+Batt V	Akku V
+Sats	Sats
+waiting for samples	warte auf Samples
+no payload decoded yet	noch keine Nutzlast dekodiert
+frequency	Frequenz
+payload ID	Nutzlast-ID
+packet	Paket
+position	Position
+altitude	Höhe
+climb	Steigen
+satellites	Satelliten
+temperature	Temperatur
+battery	Akku
+from you	von Ihnen
+copy sentence	Satz kopieren
+copy position	Position kopieren
+Sentence	Satz
+Payload IDs	Nutzlast-IDs
+Custom fields (v2 bytes 21 to 29)	Eigene Felder (v2 Bytes 21 bis 29)
+Defaults	Standard
+start the receiver to see balloons	Empfänger starten, um Ballons zu sehen
+span search	Bereichssuche
+Tones Hz	Töne Hz
+Packets / syncs	Pakete / Synchronisationen
+Horus Binary	Horus Binary
+RTTY	RTTY
+Altitude against time	Höhe über Zeit
+Dial channel: spectrum and the tones followed	Skalenkanal: Spektrum und die verfolgten Töne
+Payloads	Nutzlasten
+CHANNELS	KANÄLE
+How many balloons are followed at once (1: the dial channel only).	Wie viele Ballons gleichzeitig verfolgt werden (1: nur der Skalenkanal).
+clear list	Liste leeren
+SNR of each balloon in 3 kHz. Horus Binary decodes down to about -6 dB, RTTY 100 Bd to about 0 dB.	SNR jedes Ballons in 3 kHz. Horus Binary dekodiert bis etwa -6 dB, RTTY mit 100 Bd bis etwa 0 dB.
+mirrored (LSB)	gespiegelt (LSB)
+Threads	Threads
+The integrations file could not be read:	Die Integrationsdatei konnte nicht gelesen werden:
+Aircraft (ADS-B)	Flugzeuge (ADS-B)
+ACARS	ACARS
+VDL Mode 2	VDL Mode 2
+HFDL	HFDL
+Pagers	Pager
+Ships (AIS)	Schiffe (AIS)
+DSC	DSC
+Radiosondes	Radiosonden
+GNSS	GNSS
+LoRa and mesh	LoRa und Mesh
+Bluetooth	Bluetooth
+Drone Remote ID	Drohnen-Remote-ID
+Signals (SARSAT, beacons, ...)	Signale (SARSAT, Baken, ...)
+Text messages (Inmarsat-C, Aero, NAVTEX ...)	Textnachrichten (Inmarsat-C, Aero, NAVTEX ...)
+Digital voice calls (who called whom, never audio)	Digitale Sprachrufe (wer wen angerufen hat, nie Audio)
+Sub-GHz sensors (readings)	Sub-GHz-Sensoren (Messwerte)
+HF digital and CW decodes	HF-Digital und CW-Dekodierungen
+FM and DAB text (now playing)	FM- und DAB-Text (läuft gerade)
+Finished pictures	Fertige Bilder
+Plug-in events	Plug-in-Ereignisse
+Finished sessions	Abgeschlossene Sitzungen
+Satellite passes	Satellitenüberflüge
+Time signals	Zeitsignale
+Receiver status	Empfängerstatus
+Publish to an MQTT broker	An einen MQTT-Broker senden
+OnAir connects only to the broker you type here, and only while this is ticked. There is no default server.	OnAir verbindet sich nur mit dem Broker, den Sie hier eintragen, und nur, solange dies angehakt ist. Es gibt keinen Standardserver.
+Broker address	Broker-Adresse
+e.g. 192.168.1.20 or broker.example.org	z. B. 192.168.1.20 oder broker.example.org
+Port##mqtt	Port##mqtt
+TLS (encrypted)	TLS (verschlüsselt)
+Client id	Client-ID
+empty: made up at random	leer: wird zufällig erzeugt
+Example:	Beispiel:
+Placeholders: {family} {type} {sub} {mode} {ident} {freq_mhz} {field:NAME}	Platzhalter: {family} {type} {sub} {mode} {ident} {freq_mhz} {field:NAME}
+Retain messages (the broker keeps the last one per topic)	Nachrichten behalten (der Broker speichert die letzte je Thema)
+Delivery	Zustellung
+Home Assistant discovery	Home-Assistant-Erkennung
+Announces five sensors (last aircraft, vessel, APRS station, pager message, radiosonde) and an online / offline state. The announcements are retained, as Home Assistant expects.	Meldet fünf Sensoren (letztes Flugzeug, Schiff, APRS-Station, Pager-Nachricht, Radiosonde) und einen Online-/Offline-Status. Die Meldungen werden behalten, wie Home Assistant es erwartet.
+Discovery prefix	Erkennungspräfix
+State topic base	Basis des Status-Themas
+Subscribes to <base>/cmd/<name> and runs the receiver controls: start, stop, frequency (145.5MHz), samplerate, gain, autogain, mode, volume, mute, record (iq, audio, stop). The answer goes to <base>/cmdresult. Receive only: there is no transmit command. Anyone who can publish to your broker can retune this receiver, so give the broker a login.	Abonniert <base>/cmd/<name> und steuert den Empfänger: start, stop, frequency (145.5MHz), samplerate, gain, autogain, mode, volume, mute, record (iq, audio, stop). Die Antwort geht an <base>/cmdresult. Nur Empfang: Es gibt keinen Sendebefehl. Wer auf Ihren Broker veröffentlichen kann, kann diesen Empfänger umstellen, also geben Sie dem Broker eine Anmeldung.
+Send a test message	Testnachricht senden
+Post every event to a webhook	Jedes Ereignis an einen Webhook senden
+One JSON object per event, posted to the address you give. Sent only while this is ticked.	Ein JSON-Objekt pro Ereignis, an die von Ihnen angegebene Adresse gesendet. Nur gesendet, solange dies angehakt ist.
+Append every event to a JSON-lines file	Jedes Ereignis an eine JSON-Lines-Datei anhängen
+a path in a folder you can write to	ein Pfad in einem Ordner, in den Sie schreiben können
+Rotate at (MB, 0 = never)	Umbruch bei (MB, 0 = nie)
+Send a test message##web	Testnachricht senden##web
+Save decoded messages to files	Dekodierte Nachrichten in Dateien speichern
+Every message OnAir decodes, in every mode, is appended to a file in the folder below: one file per day per mode (for example onair-Inmarsat-C-2026-10-31.jsonl). Each record has the UTC time, mode, sender / id, frequency, signal quality and the message text with all decoded fields.	Jede Nachricht, die OnAir in jedem Modus dekodiert, wird an eine Datei im Ordner unten angehängt: eine Datei pro Tag und Modus (zum Beispiel onair-Inmarsat-C-2026-10-31.jsonl). Jeder Datensatz enthält die UTC-Zeit, den Modus, Absender / ID, Frequenz, Signalqualität und den Nachrichtentext mit allen dekodierten Feldern.
+a folder you can write to	ein Ordner, in den Sie schreiben können
+Use the default	Standard verwenden
+This is separate from the message database and from the UDP output (Settings > Server), which sends over the network and writes no file.	Dies ist getrennt von der Nachrichtendatenbank und von der UDP-Ausgabe (Einstellungen > Server), die über das Netzwerk sendet und keine Datei schreibt.
+Choose what goes out. Voice entries are call records (who, which talkgroup), never audio. Encrypted traffic is not decoded, so nothing of it goes out.	Wählen Sie, was ausgegeben wird. Sprach-Einträge sind Anrufprotokolle (wer, welche Talkgroup), nie Audio. Verschlüsselter Verkehr wird nicht dekodiert, daher wird davon nichts ausgegeben.
+At most this many events per second (0 = no limit)	Höchstens so viele Ereignisse pro Sekunde (0 = keine Grenze)
+Saved messages	Gespeicherte Nachrichten
+Dropped (queue full):	Verworfen (Warteschlange voll):
+over the rate limit:	über der Ratengrenze:
+The password and tokens are stored in the integrations folder of your data folder (readable by you only). They are never put into a log, a message or this window. Nothing is sent to the OnAir map by this window.	Passwort und Token werden im Ordner Integrationen Ihres Datenordners gespeichert (nur für Sie lesbar). Sie werden nie in ein Protokoll, eine Nachricht oder dieses Fenster geschrieben. Dieses Fenster sendet nichts an die OnAir-Karte.
+Integrations	Integrationen
+Send what OnAir decodes to other programs: MQTT (Home Assistant, Node-RED ...), a webhook or a file. Everything is off until you tick it and type the address.	Senden Sie, was OnAir dekodiert, an andere Programme: MQTT (Home Assistant, Node-RED ...), einen Webhook oder eine Datei. Alles ist aus, bis Sie es anhaken und die Adresse eintragen.
+Save messages	Nachrichten speichern
+MQTT	MQTT
+Webhook and file	Webhook und Datei
+NOW	JETZT
+NEXT	DANACH
+no programme information for this channel in the guide	keine Programminformationen für diesen Kanal im Programmführer
+OnAir plays television that is streamed over the internet. It comes with no channels: add a playlist (M3U / M3U8) from your provider or another source you are allowed to use, or paste the address of one stream. You are responsible for what you open.	OnAir spielt Fernsehen ab, das über das Internet gestreamt wird. Es werden keine Kanäle mitgeliefert: Fügen Sie eine Playlist (M3U / M3U8) von Ihrem Anbieter oder einer anderen Quelle hinzu, die Sie nutzen dürfen, oder fügen Sie die Adresse eines Streams ein. Sie sind verantwortlich für das, was Sie öffnen.
+Internet TV	Internet-TV
+Opens: playlists (M3U / M3U8, an address or a file); HLS streams (.m3u8, live or on demand, several bitrates, AES-128); MPEG-TS over http or https; udp:// and rtp:// (also multicast).	Öffnet: Playlists (M3U / M3U8, eine Adresse oder eine Datei); HLS-Streams (.m3u8, live oder auf Abruf, mehrere Bitraten, AES-128); MPEG-TS über http oder https; udp:// und rtp:// (auch Multicast).
+Not yet: RTSP, DASH, fragmented MP4 (CMAF) HLS. Never: DRM protected streams (Widevine, PlayReady, FairPlay); OnAir tells you and stops.	Noch nicht: RTSP, DASH, fragmentiertes MP4 (CMAF)-HLS. Nie: DRM-geschützte Streams (Widevine, PlayReady, FairPlay); OnAir meldet das und hört auf.
+OnAir comes with no channels. You are responsible for what you open; use sources you may watch.	OnAir enthält keine Kanäle. Sie sind für das verantwortlich, was Sie öffnen; nutzen Sie Quellen, die Sie ansehen dürfen.
+Free public channels: the community project iptv-org (github.com/iptv-org/iptv) keeps playlists of publicly available streams. This is a text pointer, nothing is fetched from it.	Freie öffentliche Kanäle: Das Community-Projekt iptv-org (github.com/iptv-org/iptv) pflegt Playlists öffentlich verfügbarer Streams. Dies ist nur ein Textverweis, es wird nichts von dort geladen.
+If a stream says 403 or refuses to play, Advanced has User-Agent, Referer and headers. Details: docs/IPTV.md.	Wenn ein Stream 403 meldet oder sich nicht abspielen lässt, hat Erweitert User-Agent, Referer und Header. Details: docs/IPTV.md.
+A playlist address is added to your lists and its channels shown on the right. A single stream (HLS .m3u8, MPEG-TS over http, udp:// or rtp://, also multicast) starts playing.	Eine Playlist-Adresse wird zu Ihren Listen hinzugefügt und ihre Kanäle rechts angezeigt. Ein einzelner Stream (HLS .m3u8, MPEG-TS über http, udp:// oder rtp://, auch Multicast) wird abgespielt.
+Matched to the channels by their tvg-id. The playlist often names its own guide; it is filled in for you.	Zu den Kanälen über ihre tvg-id zugeordnet. Die Playlist nennt oft ihren eigenen Programmführer; er wird für Sie eingetragen.
+One per line, Name: value. For example Authorization or Cookie, if your provider gives you one.	Einer pro Zeile, Name: Wert. Zum Beispiel Authorization oder Cookie, falls Ihr Anbieter einen gibt.
+By default OnAir refuses an https server whose certificate does not verify (self-signed, expired, wrong name) and shows the reason. Tick this to open it anyway.	Standardmäßig lehnt OnAir einen https-Server ab, dessen Zertifikat nicht geprüft werden kann (selbstsigniert, abgelaufen, falscher Name), und zeigt den Grund. Anhaken, um ihn trotzdem zu öffnen.
+Pick a channel in the list on the right, or add a playlist or a stream address above.	Wählen Sie rechts einen Kanal aus der Liste oder fügen Sie oben eine Playlist oder die Adresse eines Streams hinzu.
+Press the ? button for what is supported and where to find free public channels.	Drücken Sie die Schaltfläche ?, um zu sehen, was unterstützt wird und wo freie öffentliche Kanäle zu finden sind.
+No channels yet. Add a playlist on the left.	Noch keine Kanäle. Fügen Sie links eine Playlist hinzu.
+Set the receiver position (Settings) to see the satellites above you.	Stellen Sie die Empfängerposition (Einstellungen) ein, um die Satelliten über Ihnen zu sehen.
+No Iridium elements in the TLE files: download them in View > Passes (the Iridium group), or paste them there.	Keine Iridium-Elemente in den TLE-Dateien: Laden Sie sie unter Ansicht > Überflüge (die Iridium-Gruppe) herunter oder fügen Sie sie dort ein.
+Iridium satellites above the horizon (grey: not heard, green: identified)	Iridium-Satelliten über dem Horizont (grau: nicht gehört, grün: erkannt)
+Receiver frequency error from the satellites:	Frequenzfehler des Empfängers anhand der Satelliten:
+The common offset between the measured and the predicted Doppler of the identified satellites: a free frequency calibration at 1.6 GHz.	Der gemeinsame Versatz zwischen dem gemessenen und dem vorhergesagten Doppler der erkannten Satelliten: eine freie Frequenzkalibrierung bei 1.6 GHz.
+Listening: a satellite is identified after a few ring alerts spread over 20 seconds or more.	Hören: Ein Satellit wird nach einigen Ring-Alarmen erkannt, verteilt über 20 Sekunden oder mehr.
+none identified yet	noch keiner erkannt
+Header #	Kopfzeile #
+Fit	Passend
+probably	wahrscheinlich
+below horizon	unter dem Horizont
+Every ring alert with a position as a point, for Google Earth (KML) or a GPS app (GPX)	Jeder Ring-Alarm mit Position als Punkt, für Google Earth (KML) oder eine GPS-App (GPX)
+Pager	Pager
+Show the ACARS messages carried in short burst data here instead of the pager messages	Hier die ACARS-Nachrichten zeigen, die in kurzen Burst-Daten übertragen werden, statt der Pager-Nachrichten
+ACARS in short burst data (%llu packets)	ACARS in kurzen Burst-Daten (%llu Pakete)
+The ACARS screen (Iridium tabs) has the filters, the aircraft list and copy / save.	Die ACARS-Ansicht (Iridium-Reiter) hat die Filter, die Flugzeugliste und Kopieren / Speichern.
+Ring alerts	Ring-Alarme
+SBD	SBD
+Sky	Himmel
+Emergency warning: the broadcaster has set the alert start flag (TMCC)	Notfallwarnung: Der Sender hat das Alarmstart-Flag gesetzt (TMCC)
+Each station whose beacon was valid since the receiver started: last heard, beacon frames and best SNR.	Jede Station, deren Bake seit dem Start des Empfängers gültig war: zuletzt gehört, Bakenrahmen und bester SNR.
+callsign	Rufzeichen
+last heard	zuletzt gehört
+beacons	Baken
+best SNR	bester SNR
+s ago	s her
+Auto-save pictures	Bilder automatisch speichern
+Saves each picture as a PNG once every layer of its burst is received, into the data folder under kait, named by the time it was saved.	Speichert jedes Bild als PNG, sobald jede Schicht seines Bursts empfangen wurde, im Datenordner unter kait, benannt nach der Speicherzeit.
+Before you use voice keys	Bevor Sie Sprachschlüssel verwenden
+Not now	Jetzt nicht
+Passphrase	Passphrase
+Your keys are locked with a passphrase. Type it to unlock them. Until then nothing is decrypted.	Ihre Schlüssel sind mit einer Passphrase gesperrt. Geben Sie sie ein, um sie zu entsperren. Bis dahin wird nichts entschlüsselt.
+Your keys are locked: the key file could not be opened with this computer's keychain.	Ihre Schlüssel sind gesperrt: Die Schlüsseldatei konnte mit dem Schlüsselbund dieses Computers nicht geöffnet werden.
+Unlock	Entsperren
+Name##k	Name##k
+Protocol##k	Protokoll##k
+Algorithm##k	Algorithmus##k
+Hytera privacy is not an ETSI standard: the method follows the open-source DSD-FME. Enter your own key. It is checked against DSD-FME's algorithm only, not yet against a live Hytera call, and the DMR receiver does not apply it to live audio yet.	Hytera-Privacy ist kein ETSI-Standard: Das Verfahren folgt dem Open-Source-Projekt DSD-FME. Geben Sie Ihren eigenen Schlüssel ein. Er wird nur gegen den Algorithmus von DSD-FME geprüft, noch nicht gegen einen echten Hytera-Anruf, und der DMR-Empfänger wendet ihn auf Live-Audio noch nicht an.
+Key (hex)	Schlüssel (hex)
+Reveal##keyform	Anzeigen##keyform
+Use this key for calls with (optional)	Diesen Schlüssel für Anrufe verwenden mit (optional)
+Leave blank to match any. A call that carries a key id uses only the keys with that id.	Leer lassen für alle. Ein Anruf mit Schlüssel-ID nutzt nur die Schlüssel mit dieser ID.
+Key id##k	Schlüssel-ID##k
+Algorithm id (e.g. 0x84)##k	Algorithmus-ID (z. B. 0x84)##k
+Talkgroup##k	Talkgroup##k
+Unit / radio id##k	Einheit / Funkgerät-ID##k
+NAC (P25)##k	NAC (P25)##k
+Colour code (DMR)##k	Farbcode (DMR)##k
+Enabled##keyform	Aktiv##keyform
+Save key	Schlüssel speichern
+Delete the key	Schlüssel löschen
+This cannot be undone.	Dies kann nicht rückgängig gemacht werden.
+Delete ALL voice keys?	ALLE Sprachschlüssel löschen?
+Every key is removed from this computer. Export them first if you want a copy.	Jeder Schlüssel wird von diesem Computer entfernt. Exportieren Sie sie vorher, wenn Sie eine Kopie möchten.
+Delete all keys	Alle Schlüssel löschen
+This is an OnAir export locked with a passphrase. Type it to see what is inside.	Dies ist ein mit einer Passphrase gesperrter OnAir-Export. Geben Sie sie ein, um den Inhalt zu sehen.
+to import	zum Importieren
+already there	schon vorhanden
+problems	Probleme
+Keys are shown masked. Nothing is imported until you press Import.	Schlüssel werden verdeckt angezeigt. Es wird nichts importiert, bis Sie Importieren drücken.
+No keys found in that file. Columns: name,protocol,algorithm,key,keyid,algid,talkgroup,unit,nac,cc,enabled	Keine Schlüssel in dieser Datei gefunden. Spalten: name,protocol,algorithm,key,keyid,algid,talkgroup,unit,nac,cc,enabled
+Import	Importieren
+Set a passphrase first.	Legen Sie zuerst eine Passphrase fest.
+Locked with a passphrase (.oavk)	Mit einer Passphrase gesperrt (.oavk)
+Plain text CSV (not protected)	Klartext-CSV (nicht geschützt)
+Passphrase (8 or more characters)	Passphrase (8 oder mehr Zeichen)
+Algorithm	Algorithmus
+Key id	Schlüssel-ID
+Talkgroup / ID / NAC / CC	Talkgroup / ID / NAC / CC
+Hide	Verbergen
+Reveal	Anzeigen
+Voice keys	Sprachschlüssel
+protected by a passphrase	durch eine Passphrase geschützt
+protected by the 	geschützt durch den
+If you reset or wiped the keychain, the old key file cannot be opened any more. You can move it aside (it is kept as keys.oavk.discarded) and start a new store.	Wenn Sie den Schlüsselbund zurückgesetzt oder gelöscht haben, kann die alte Schlüsseldatei nicht mehr geöffnet werden. Sie können sie beiseite legen (sie wird als keys.oavk.discarded aufbewahrt) und einen neuen Speicher beginnen.
+Move the old key file aside	Alte Schlüsseldatei beiseite legen
+OnAir decrypts a call only with a key you add here. A call that names a key id uses only keys with that id; a call that does not is tried against your enabled keys for its protocol, in this order. OnAir never searches for a key.	OnAir entschlüsselt einen Anruf nur mit einem Schlüssel, den Sie hier hinzufügen. Ein Anruf, der eine Schlüssel-ID nennt, nutzt nur Schlüssel mit dieser ID; ein Anruf ohne ID wird mit Ihren aktiven Schlüsseln für sein Protokoll probiert, in dieser Reihenfolge. OnAir sucht nie nach einem Schlüssel.
+Choose a passphrase	Passphrase wählen
+This system has no keychain OnAir can use, so your keys are locked with a passphrase you type each time OnAir starts. If you forget it the keys cannot be recovered.	Dieses System hat keinen Schlüsselbund, den OnAir nutzen kann; Ihre Schlüssel werden daher mit einer Passphrase gesperrt, die Sie bei jedem Start von OnAir eingeben. Wenn Sie sie vergessen, lassen sich die Schlüssel nicht wiederherstellen.
+Set passphrase	Passphrase festlegen
+Lock now	Jetzt sperren
+Remove the keys from memory. Nothing is decrypted until you unlock them again.	Die Schlüssel aus dem Speicher entfernen. Nichts wird entschlüsselt, bis Sie sie wieder entsperren.
+Check keys...	Schlüssel prüfen...
+Voice keys...	Sprachschlüssel...
+Encrypted calls are decrypted only with a key you add yourself.	Verschlüsselte Anrufe werden nur mit einem Schlüssel entschlüsselt, den Sie selbst hinzufügen.
+Network time: %s	Netzwerkzeit: %s
+Locomotive code: %s, serial: %s	Lokomotivcode: %s, Seriennummer: %s
+Cab end (raw): %s	Führerstandsende (roh): %s
+Auto tries every channel width. The 1523 kHz width needs a sample rate of 2 Msps or more.	Auto probiert jede Kanalbreite aus. Die Breite 1523 kHz braucht eine Abtastrate von 2 Msps oder mehr.
+Hop pattern	Sprungmuster
+Counter	Zähler
+Your name on the map (optional)	Ihr Name auf der Karte (optional)
+empty = anonymous	leer = anonym
+This is what will be sent: name = %s	Das wird gesendet: Name = %s
+Use 2 to 24 characters.	Verwenden Sie 2 bis 24 Zeichen.
+Use only letters, digits, spaces and _ - . in the name.	Verwenden Sie im Namen nur Buchstaben, Ziffern, Leerzeichen sowie _ - .
+The name cannot be a web address or e-mail address.	Der Name darf keine Webadresse oder E-Mail-Adresse sein.
+That name is not allowed. Please choose another.	Dieser Name ist nicht erlaubt. Bitte wählen Sie einen anderen.
+This name is public. It is shown on every icon you were the last to hear, and people can search for it on the map. Leave it empty to stay anonymous.	Dieser Name ist öffentlich. Er wird auf jedem Symbol angezeigt, das Sie zuletzt gehört haben, und Personen können auf der Karte danach suchen. Lassen Sie ihn leer, um anonym zu bleiben.
+Use this name	Diesen Namen verwenden
+Stay anonymous	Anonym bleiben
+Sending as: %s	Senden als: %s
+Your name on the map: anonymous	Ihr Name auf der Karte: anonym
+Your name on the map:	Ihr Name auf der Karte:
+Optional and public: a name shown on the icons you were the last to hear. Empty = anonymous.	Optional und öffentlich: ein Name auf den Symbolen, die Sie zuletzt gehört haben. Leer = anonym.
+Share ham contacts on the map	Amateurfunk-Verbindungen auf der Karte teilen
+Decoded FT8, FT4 and WSPR contacts and the QSOs you log: the callsigns, the mode, the band and the time, drawn at the centre of each station's locator square. Off until you choose it.	Dekodierte FT8-, FT4- und WSPR-Verbindungen sowie Ihre QSOs aus dem Logbuch: Rufzeichen, Modus, Band und Zeit, gezeichnet in der Mitte des Locator-Quadrats jeder Station. Aus, bis Sie es auswählen.
+Ham contacts: use 6-character locators (about 5 x 2.5 km)	Amateurfunk-Verbindungen: 6-stellige Locator verwenden (etwa 5 x 2,5 km)
+By default a contact is drawn at the centre of its 4-character square (about 110 x 55 km). This draws it at the centre of the 6-character square instead. Your own position is never sent more precisely than your locator.	Standardmäßig wird eine Verbindung in der Mitte ihres 4-stelligen Quadrats gezeichnet (etwa 110 x 55 km). Dies zeichnet sie stattdessen in der Mitte des 6-stelligen Quadrats. Ihre eigene Position wird nie genauer gesendet als Ihr Locator.
+When this is on, the amateur radio contacts you decode (FT8, FT4, WSPR) and the QSOs you log are sent to map.on-air.dev for the public map: the callsigns of both stations, the mode, the band and frequency, the time, and where each station is as the centre of its locator square (4 characters, about 110 x 55 km, unless you choose 6). Your own station is drawn at your locator square, never at an exact location. Logbook notes, signal reports, your QRZ or other account details and your receiver location are not sent. Callsigns are public information, but this is your choice: it needs "Send data to map server" to be on as well, repeats are sent once, and you can turn it off at any time in the Server menu.	Wenn dies eingeschaltet ist, werden die von Ihnen dekodierten Amateurfunk-Verbindungen (FT8, FT4, WSPR) und die von Ihnen geloggten QSOs an map.on-air.dev für die öffentliche Karte gesendet: die Rufzeichen beider Stationen, Modus, Band und Frequenz, die Zeit und wo sich jede Station befindet, als Mitte ihres Locator-Quadrats (4 Zeichen, etwa 110 x 55 km, sofern Sie nicht 6 wählen). Ihre eigene Station wird am Locator-Quadrat gezeichnet, nie an einer genauen Stelle. Logbuchnotizen, Signalberichte, Ihre QRZ- oder andere Kontodaten und Ihr Empfängerstandort werden nicht gesendet. Rufzeichen sind öffentliche Informationen, aber dies ist Ihre Entscheidung: Es braucht außerdem "Positionsdaten an den Kartenserver senden" eingeschaltet, Wiederholungen werden einmal gesendet, und Sie können es jederzeit im Server-Menü ausschalten.
+Share ham contacts	Amateurfunk-Verbindungen teilen
+When this is on, positions decoded from the signals you receive are sent to map.on-air.dev so they can appear on the public map. Catalogue satellite orbits, your receiver location, drone operator locations, privacy-flagged FLARM aircraft, and the built-in test signal are not sent. Your name is not sent unless you choose to type one under Server > Your name on the map; if you do, it is public, shown on the icons you were the last to hear, and searchable. You can turn this off at any time from Server.	Wenn dies eingeschaltet ist, werden aus den empfangenen Signalen dekodierte Positionen an map.on-air.dev gesendet, damit sie auf der öffentlichen Karte erscheinen. Katalog-Satellitenbahnen, Ihr Empfängerstandort, Standorte von Drohnenbetreibern, als privat markierte FLARM-Flugzeuge und das eingebaute Testsignal werden nicht gesendet. Ihr Name wird nur gesendet, wenn Sie ihn unter Server > Ihr Name auf der Karte eintippen; in diesem Fall ist er öffentlich, wird auf den Symbolen angezeigt, die Sie zuletzt gehört haben, und ist durchsuchbar. Sie können dies jederzeit unter Server ausschalten.
+Send positions	Positionen senden
+No, do not ask again	Nein, nicht erneut fragen
