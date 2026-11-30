@@ -163,6 +163,18 @@ struct FmSubcarriers::Impl {
     int refDec = 1, refCnt = 0;
     int listen = -1;
     mutable std::mutex mu;
+    Rds2Stream rds2Snap[3];                // copy of the RDS2 state for status(), written only under mu by publishRds2()
+    // Copies the decoder's RDS2 state into the snapshot status() reads. Called by the decoder thread once per block (and from configure/reset), so the
+    // per-sample loops never take the lock. The live Rds2Chan fields are touched by the decoder thread only.
+    void publishRds2() {
+        std::lock_guard<std::mutex> lk(mu);
+        for (int i = 0; i < 3; i++) {
+            const Rds2Chan& c = r[i];
+            Rds2Stream& d = rds2Snap[i];
+            d.carrierHz = c.f; d.synced = c.rds.synced; d.okPct = c.rds.okPct; d.groups = c.rds.groups;
+            d.lastGroups = c.last; d.ps = c.rds.ps; d.rt = c.rds.rt;
+        }
+    }
 };
 
 FmSubcarriers::FmSubcarriers() : p_(new Impl) {}
@@ -171,11 +183,12 @@ void FmSubcarriers::configure(double fm) {
     Impl& I = *p_; I.fm = fm;
     static const double rf[3] = {66500, 71250, 76000}; static const double sf[2] = {67000, 92000};
     for (int i = 0; i < 3; i++) I.r[i].configure(fm, rf[i]);
+    I.publishRds2();
     for (int i = 0; i < 2; i++) I.s[i].configure(fm, sf[i]);
     // the noise reference: the band above everything a station sends (the discriminator noise rises with f^2, so it gives a floor to compare with)
     I.refDec = I.s[0].dec; I.ref.design(9000.0 / fm, I.refDec * 16 + 1); I.refOsc.set(-2 * kPi * 108000.0 / fm); I.refOsc.reset();
 }
-void FmSubcarriers::reset() { Impl& I = *p_; for (auto& c : I.r) c.reset(); for (auto& c : I.s) c.reset(); I.ref.reset(); I.refOsc.reset(); I.refCnt = 0; I.refPow = 1e-9; }
+void FmSubcarriers::reset() { Impl& I = *p_; for (auto& c : I.r) c.reset(); I.publishRds2(); for (auto& c : I.s) c.reset(); I.ref.reset(); I.refOsc.reset(); I.refCnt = 0; I.refPow = 1e-9; }
 void FmSubcarriers::feed(const float* x, size_t n) {
     Impl& I = *p_;
     if (I.fm <= 0) return;
@@ -185,14 +198,15 @@ void FmSubcarriers::feed(const float* x, size_t n) {
         if (++I.refCnt >= I.refDec) { I.refCnt = 0; I.refPow += 0.003 * (std::norm(I.ref.out()) - I.refPow); }
     }
     for (auto& c : I.r) c.feed(x, n);
+    I.publishRds2();
     std::lock_guard<std::mutex> lk(I.mu);
     for (int i = 0; i < 2; i++) I.s[i].feed(x, n, I.refPow, I.listen == i);
 }
 FmSubcarrierStatus FmSubcarriers::status() const {
     const Impl& I = *p_;
     FmSubcarrierStatus st;
-    for (int i = 0; i < 3; i++) { const Rds2Chan& c = I.r[i]; st.rds2[i].carrierHz = c.f; st.rds2[i].synced = c.rds.synced; st.rds2[i].okPct = c.rds.okPct; st.rds2[i].groups = c.rds.groups; st.rds2[i].lastGroups = c.last; st.rds2[i].ps = c.rds.ps; st.rds2[i].rt = c.rds.rt; }
     std::lock_guard<std::mutex> lk(I.mu);
+    for (int i = 0; i < 3; i++) st.rds2[i] = I.rds2Snap[i];
     for (int i = 0; i < 2; i++) { const ScaChan& c = I.s[i]; st.sca[i].carrierHz = c.f; st.sca[i].present = c.present; st.sca[i].snrDb = c.snr; }
     return st;
 }

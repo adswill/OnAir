@@ -3496,6 +3496,9 @@ if(DECT2_BUILD_TESTS)
   add_executable(test_fm_subcarrier tests/fm/test_fm_subcarrier.cpp)   # RDS2 and SCA subcarriers
   target_link_libraries(test_fm_subcarrier PRIVATE dect2core)
   add_test(NAME fm_subcarrier COMMAND test_fm_subcarrier)
+  add_executable(test_fm_rds2_lock tests/fm/test_fm_rds2_lock.cpp)   # status() read while the decoder feeds
+  target_link_libraries(test_fm_rds2_lock PRIVATE dect2core)
+  add_test(NAME fm_rds2_lock COMMAND test_fm_rds2_lock)
   add_executable(test_fm_tone tests/fm/test_fm_tone.cpp)
   target_link_libraries(test_fm_tone PRIVATE dect2core)
   add_test(NAME fm_tone COMMAND test_fm_tone)
