@@ -231,6 +231,8 @@ void HfdigReceiver::reset() {
     p_->pub.seq = s;
 }
 
+void HfdigReceiver::setSstvNoiseFilter(bool on) { p_->sstv->setNoiseFilter(on); }
+
 void HfdigReceiver::clearResults(int mask) {
     std::lock_guard<std::mutex> lk(p_->mu);
     Impl& m = *p_;

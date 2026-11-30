@@ -26,9 +26,10 @@ struct Noise {
 };
 
 // feeds the test audio of one mode to a decoder until a picture is done (or the time is up); returns the telemetry
-static HfdigSstvTelemetry run(const SynthConfig& cfg, double snrDb, double maxSec) {
+static HfdigSstvTelemetry run(const SynthConfig& cfg, double snrDb, double maxSec, bool noiseFilter = true) {
     auto gen = makeSstvTestAudio(cfg);
     auto dec = makeSstvDecoder();
+    dec->setNoiseFilter(noiseFilter);
     Noise nz;
     const double sigma = std::sqrt(0.125 / std::pow(10.0, snrDb / 10.0) * 4000.0 / 3000.0);
     std::vector<float> buf(800);
@@ -61,6 +62,8 @@ int main() {
         const HfdigSstvTelemetry t = run(cfg, 20, sec + 2);
         std::vector<uint8_t> ref;
         sstvTestPicture(mi.width, mi.height, ref);
+        const bool mono = std::string(mi.name).find("B&W") != std::string::npos;   // luminance only: the reference is the grey of the picture
+        if (mono) for (size_t i = 0; i + 2 < ref.size(); i += 3) { const uint8_t y = (uint8_t)(0.299 * ref[i] + 0.587 * ref[i + 1] + 0.114 * ref[i + 2] + 0.5); ref[i] = ref[i + 1] = ref[i + 2] = y; }
         const bool ok = t.picturesDone >= 1 && t.image && t.image->complete;
         const double e = ok ? mae(t.image->rgb, ref) : 255;
         printf("%-15s VIS %3d (sent %3d) lines %3d/%3d slant %+6.0f ppm offset %+5.1f Hz  mean error %.2f\n", mi.name, t.visCode, mi.vis, t.lines, mi.height,
@@ -219,6 +222,27 @@ int main() {
             CHECK(e < 12, "new VIS: second picture mean error %.2f", e);
         }
     }
+    {   // the picture filter switched off (the pixels as measured): the black and white Robot modes still come out with VIS and a picture
+        for (int m = 0; m < sstvModeCount(); m++) {
+            const SstvModeInfo& mi = sstvModeInfo(m);
+            if (std::string(mi.name).find("B&W") == std::string::npos) continue;
+            SynthConfig cfg;
+            cfg.modeOpt[1] = m;
+            cfg.modeVal[0] = 100;
+            cfg.sroPpm = 100;
+            const double sec = 0.4 + 0.91 + mi.lineMs * mi.height / 1000.0 + 3;
+            const HfdigSstvTelemetry t = run(cfg, 20, sec + 2, false);
+            std::vector<uint8_t> ref;
+            sstvTestPicture(mi.width, mi.height, ref);
+            for (size_t i = 0; i + 2 < ref.size(); i += 3) { const uint8_t y = (uint8_t)(0.299 * ref[i] + 0.587 * ref[i + 1] + 0.114 * ref[i + 2] + 0.5); ref[i] = ref[i + 1] = ref[i + 2] = y; }
+            const bool ok = t.picturesDone >= 1 && t.image && t.image->complete;
+            const double e = ok ? mae(t.image->rgb, ref) : 255;
+            printf("%-15s noise filter off: VIS %3d lines %3d mean error %.2f\n", mi.name, t.visCode, t.lines, e);
+            CHECK(ok && t.visCode == mi.vis && t.mode == mi.name, "%s noise filter off: VIS %d mode '%s'", mi.name, t.visCode, t.mode.c_str());
+            CHECK(e < 12, "%s noise filter off: mean error %.2f", mi.name, e);
+        }
+    }
+
     printf("%s\n", fails ? "FAILED" : "ok");
     return fails ? 1 : 0;
 }

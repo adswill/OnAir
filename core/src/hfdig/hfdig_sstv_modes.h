@@ -9,7 +9,7 @@
 namespace dect2 {
 namespace sstv {
 
-enum class Kind { Seq, Robot36, Robot72, PD };
+enum class Kind { Seq, Robot36, Robot72, PD, RobotBW };   // RobotBW: luminance only, one Y scan per line
 enum Comp { kR = 0, kG, kB, kY, kRY, kBY, kY2 };   // what a scan carries (kY2: the second luma of a PD line)
 
 struct Scan { double startMs, lenMs; int px; Comp comp; };
@@ -62,6 +62,11 @@ inline std::vector<Spec> buildTable() {
     // Wraase SC2-180: sync 5.5225, porch 0.5 (1500), red, green, blue 235 ms each
     t.push_back({{55, "Wraase SC2-180", 320, 256, 5.5225 + 0.5 + 3 * 235.0, 5.5225}, Kind::Seq, 0, 256,
                  {{6.0225, 235, 320, kR}, {241.0225, 235, 320, kG}, {476.0225, 235, 320, kB}}, {}});
+    // Robot 24 B&W (VIS 10, the green code of the handbook's 9, 10, 11): 240 lines of 100 ms, sync 9, porch 3, Y 88 ms.
+    // Robot 36 B&W (VIS 14, the green code of 13, 14, 15): 240 lines of 150 ms, sync 9, porch 3, Y 138 ms. Both: SSTV Handbook ch. 5
+    // (sstv-handbook.com, Nov 2025): duration / 240 rows gives the line time, the sync and porch are the Robot colour ones.
+    t.push_back({{10, "Robot 24 B&W", 320, 240, 100.0, 9.0}, Kind::RobotBW, 0, 240, {{12, 88, 320, kY}}, {}});
+    t.push_back({{14, "Robot 36 B&W", 320, 240, 150.0, 9.0}, Kind::RobotBW, 0, 240, {{12, 138, 320, kY}}, {}});
     return t;
 }
 

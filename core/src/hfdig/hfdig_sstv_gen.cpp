@@ -170,6 +170,7 @@ private:
                 const int y0 = line & ~1;
                 return 0.25 * (at(pl, 2 * px, y0) + at(pl, 2 * px + 1, y0) + at(pl, 2 * px, y0 + 1) + at(pl, 2 * px + 1, y0 + 1));
             }
+        case Kind::RobotBW: return at(y_, px, line);
         case Kind::Robot72:
             if (s.comp == kY) return at(y_, px, line);
             else {

@@ -34,6 +34,7 @@ struct Item {
 
 struct State {
     bool loaded = false;
+    bool noise = true;                 // "Reduce noise": the picture filter (saved in prefs)
     bool autoSave = false;
     std::vector<Item> items;             // finished pictures, newest first
     int sel = -1;                        // -1: the live picture, else an index into items
@@ -111,7 +112,7 @@ void dropItem(Item& it) { delete it.tex; it.tex = nullptr; }
 
 // takes the pictures that finished since the last frame into the list, updates the live texture
 void update(const dect2::HfdigSstvTelemetry& t) {
-    if (!S.loaded) { S.loaded = true; S.autoSave = plat::prefs().getB("hfdigSstvAutoSave", false); S.enh.e.setSource("SSTV"); }
+    if (!S.loaded) { S.loaded = true; S.autoSave = plat::prefs().getB("hfdigSstvAutoSave", false); S.noise = plat::prefs().getB("hfdigSstvNoiseFilter", true); S.enh.e.setSource("SSTV"); }
     for (size_t k = t.history.size(); k-- > 0;) {
         const auto& h = t.history[k];
         if (!h || h->id <= S.lastId) continue;
@@ -216,6 +217,10 @@ void side(App& a, float width, bool wrap) {
     }
     if (wrap) flowNext(12 * gUi);
     if (ImGui::Checkbox("Save every picture", &S.autoSave)) plat::prefs().setB("hfdigSstvAutoSave", S.autoSave);
+    if (wrap) flowNext(12 * gUi); else ImGui::SameLine();
+    if (ImGui::Checkbox("Reduce noise", &S.noise)) plat::prefs().setB("hfdigSstvNoiseFilter", S.noise);
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("Smooths the grain of a weak or noisy signal and keeps the edges.\nOff: the picture exactly as the decoder measured it.");
+    a.engine.hfdig().setSstvNoiseFilter(S.noise);   // every frame: a cheap flag, so the saved choice is in force from the first picture
     if (wrap) flowEnd();
     if (!S.msg.empty()) { ImGui::PushTextWrapPos(0); ImGui::TextDisabled("%s", S.msg.c_str()); ImGui::PopTextWrapPos(); }
     ImGui::Spacing();
