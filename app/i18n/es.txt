@@ -5814,3 +5814,153 @@ No log file set: choose one and every new message is written to it.	No hay archi
 Logging to %s.csv and .txt	Registrando en %s.csv y .txt
 Now playing	Reproduciendo ahora
 Text (eRT)	Texto (eRT)
+ (receiver paused)	 (receptor en pausa)
+Type and flags	Tipo e indicadores
+music	música
+speech	voz
+On a weak station the stereo part carries most of the hiss: Auto mixes it down towards mono as the signal gets weaker. Pick Stereo below to keep full stereo.	En una emisora débil, la parte estéreo aporta la mayor parte del siseo: Auto la mezcla hacia mono a medida que la señal se debilita. Elija Estéreo abajo para mantener el estéreo completo.
+Subcarriers	Subportadoras
+RDS2 text	Texto RDS2
+Listen to	Escuchar
+the programme	el programa
+Multipath	Multitrayecto
+echo found, equaliser on	eco detectado, ecualizador activado
+RDS details	Detalles RDS
+Programme type name	Nombre del tipo de programa
+Station clock	Reloj de la emisora
+Country code (ECC)	Código de país (ECC)
+Programme item	Elemento de programa
+Other network	Otra red
+Data applications	Aplicaciones de datos
+Blocks	Bloques
+Combines the two fields of an interlaced picture. Keeps more detail, but moving objects may show comb-like edges.	Combina los dos campos de una imagen entrelazada. Conserva más detalle, pero los objetos en movimiento pueden mostrar bordes en forma de peine.
+Displays each field in turn and fills its missing lines from neighbouring lines. Motion looks smoother, but vertical detail is reduced.	Muestra cada campo por turnos y rellena sus líneas que faltan con las líneas vecinas. El movimiento se ve más suave, pero se reduce el detalle vertical.
+Aspect	Relación de aspecto
+The shape of the picture on screen. 16:9 stretches an anamorphic 16:9 picture back to its width. Auto follows the wide screen signalling when the video carries it, else 4:3.	La forma de la imagen en pantalla. 16:9 estira una imagen 16:9 anamórfica hasta su ancho. Auto sigue la señalización de pantalla ancha cuando el vídeo la incluye; si no, 4:3.
+Repeater downlink	Enlace descendente del repetidor
+Repeater uplink	Enlace ascendente del repetidor
+no positions yet (GPS in the slow data)	aún no hay posiciones (GPS en los datos lentos)
+GPS	GPS
+GPS bytes after the fields	bytes GPS tras los campos
+Hex	Hex
+New picture	Nueva imagen
+Steps through the memories marked 'Include in the memory scan' in this demodulator and stops while the squelch is open. A memory that needs another mode hands the scan to the Scanner window.	Recorre las memorias marcadas como 'Incluir en el barrido de memorias' en este demodulador y se detiene mientras el silenciador está abierto. Una memoria que necesita otro modo pasa el barrido a la ventana del Escáner.
+Scan this band	Barrer esta banda
+Steps through the band the VFO is in, from the band plan, at its channel spacing.	Recorre la banda en la que está el VFO, según el plan de bandas, con su separación de canales.
+The VFO is not inside a band of the active band plan.	El VFO no está dentro de una banda del plan de bandas activo.
+Lock out	Bloquear
+Skips this frequency from now on (a memory keeps the lockout) and moves on.	Omite esta frecuencia a partir de ahora (una memoria mantiene el bloqueo) y sigue.
+Make priority	Marcar como prioritaria
+Marks this memory as the priority channel (one at a time): it is looked at every few seconds while the scan runs.	Marca esta memoria como canal prioritario (uno a la vez): se mira cada pocos segundos mientras dura el barrido.
+Resume delay: how long after the squelch closes the scan stays before moving on.	Retardo de reanudación: cuánto tiempo permanece el barrido tras cerrarse el silenciador antes de seguir.
+Squelch is off: the scan will not stop.	El silenciador está desactivado: el barrido no se detendrá.
+FFT size: bins in the spectrum. More is finer but costs more CPU; Auto follows the sample rate.	Tamaño FFT: bins del espectro. Más es más fino pero cuesta más CPU; Auto sigue la tasa de muestreo.
+averaging off	promediado desactivado
+averaging %.2f s	promediado %.2f s
+Time constant of the averaged spectrum line: longer is calmer	Constante de tiempo de la línea de espectro promediada: más larga es más estable
+waterfall: max speed	cascada: velocidad máxima
+waterfall: %g rows/s	cascada: %g filas/s
+max (a row a frame)	máx (una fila por cuadro)
+%g rows/s (CW, fast)	%g filas/s (CW, rápido)
+%g rows/s	%g filas/s
+Waterfall speed. Slower rows hold a longer time in the picture; the Waterfall corner button has every rate, the detail and the export.	Velocidad de la cascada. Las filas más lentas permanecen más tiempo en la imagen; el botón de la esquina de la cascada tiene todas las velocidades, el detalle y la exportación.
+4.0 General layout	Disposición General 4.0
+Off: the General receiver goes back to the layout of 3.9 (the Listen tab). The same switch is in its Listen tab.	Desactivado: el receptor General vuelve a la disposición de 3.9 (la pestaña Escuchar). El mismo interruptor está en su pestaña Escuchar.
+Output device and levels: the speaker settings button above	Dispositivo de salida y niveles: el botón de ajustes de altavoz de arriba
+Bookmarks	Marcadores
+Signals	Señales
+MORE  receiver details, history, memories, second mode	MÁS  detalles del receptor, historial, memorias, segundo modo
+Bandwidth lines use the free space beside each name and fade at neighbouring labels. Hover a name for its full bandwidth.	Las líneas de ancho de banda usan el espacio libre junto a cada nombre y se desvanecen en las etiquetas vecinas. Pase el cursor sobre un nombre para ver su ancho de banda completo.
+Bandwidth: %s	Ancho de banda: %s
+channel filter %d kHz	filtro de canal %d kHz
+drag to change the channel filter (%s)	arrastre para cambiar el filtro de canal (%s)
+%.4f MHz  (step %s%s)	%.4f MHz  (paso %s%s)
+, fine	, fino
+row from 	fila desde 
+ ago	 atrás
+click to decode %.4f MHz (radio centre stays)	clic para decodificar %.4f MHz (el centro de la radio se mantiene)
+click to centre the radio on %.4f MHz	clic para centrar la radio en %.4f MHz
+drag to tune, Shift for fine steps; drag the scale or right-drag to pan	arrastre para sintonizar, Mayús para pasos finos; arrastre la escala o use el botón derecho para desplazar
+The width is measured from the spectrum of the channel (7.56 MHz of signal on an 8 MHz channel, 5.67 MHz on a 6 MHz one).	El ancho se mide a partir del espectro del canal (7.56 MHz de señal en un canal de 8 MHz, 5.67 MHz en uno de 6 MHz).
+Found: %.0f MHz	Encontrado: %.0f MHz
+A receiver set to the wrong width finds nothing: leave it on Automatic unless the channel plan says otherwise.	Un receptor con un ancho incorrecto no encuentra nada: déjelo en Automático salvo que el plan de canales indique lo contrario.
+The limit of decoders is reached: the weakest carriers are not decoded. Each decoder uses CPU.	Se ha alcanzado el límite de decodificadores: las portadoras más débiles no se decodifican. Cada decodificador usa CPU.
+capture at least %g MHz for two %g MHz channels	capture al menos %g MHz para dos canales de %g MHz
+capture at least 3 MHz: DVB-S/S2 transponders are found in the spectrum	capture al menos 3 MHz: los transpondedores DVB-S/S2 se encuentran en el espectro
+Each receiver uses CPU. The default is 3 on a computer with 8 cores or more, 2 on a smaller one. The strongest signals are decoded first.	Cada receptor usa CPU. El valor predeterminado es 3 en un ordenador con 8 núcleos o más, y 2 en uno más pequeño. Las señales más fuertes se decodifican primero.
+Notch (follows the tuning). The spectrum shows the signal after the notch, so a carrier under it reads low here.	Muesca (sigue la sintonía). El espectro muestra la señal tras la muesca, así que una portadora bajo ella se lee más baja aquí.
+Notch (stays at this RF frequency). The spectrum shows the signal after the notch, so a carrier under it reads low here.	Muesca (se mantiene en esta frecuencia de RF). El espectro muestra la señal tras la muesca, así que una portadora bajo ella se lee más baja aquí.
+Zoom	Zoom
+Frequency zoom (top = narrowest view, down to about 1 kHz)	Zoom de frecuencia (arriba = vista más estrecha, hasta unos 1 kHz)
+Max	Máx
+Top of the dB range (higher = more vertical stretch)	Parte superior del rango de dB (más alto = más estiramiento vertical)
+Min	Mín
+Bottom of the dB range (raises or lowers the trace on screen)	Parte inferior del rango de dB (sube o baja la traza en pantalla)
+Keep the spectrum and waterfall ranges on the noise floor of the view (click again to stop following; moving Min or Max stops it too)	Mantiene los rangos del espectro y la cascada sobre el suelo de ruido de la vista (haga clic de nuevo para dejar de seguir; mover Mín o Máx también lo detiene)
+The waterfall's colours. Navy heat (the default) and Blue green keep the noise floor dark with its texture; the auto range puts the floor where each palette reads best.	Los colores de la cascada. Calor azul marino (el predeterminado) y Azul verdoso mantienen el suelo de ruido oscuro con su textura; el rango automático sitúa el suelo donde cada paleta se lee mejor.
+Reads the same with the common colour blindnesses	Se lee igual con las deficiencias de color más comunes
+Start from	Empezar desde
+Add a stop	Añadir una parada
+Reset spectrum	Restablecer espectro
+Restore the default spectrum and waterfall levels and the usual half-and-half split (does not change panel layout)	Restaura los niveles predeterminados del espectro y la cascada y la división habitual en mitades (no cambia la disposición de los paneles)
+Brightness	Brillo
+Moves every level up or down the colour scale (double click: 0)	Mueve todos los niveles arriba o abajo en la escala de color (doble clic: 0)
+Spreads the levels apart (above 1) or together (below 1) around the middle (double click: 1)	Separa los niveles (por encima de 1) o los junta (por debajo de 1) alrededor del centro (doble clic: 1)
+Gamma	Gamma
+Colour intensity	Intensidad del color
+Reset levels	Restablecer niveles
+Smooth noise (2D low-pass)	Suavizar ruido (paso bajo 2D)
+Softens the speckle of the noise: each point is averaged with its neighbours across and in time. Off by default: it also softens the weakest narrow signals.	Suaviza el moteado del ruido: cada punto se promedia con sus vecinos en el espacio y en el tiempo. Desactivado por defecto: también suaviza las señales estrechas más débiles.
+Auto: under the floor	Auto: bajo el suelo
+How far under the noise floor the colours start: more lifts the noise into brighter colours (the floor is followed over about 2 s; double click: the look's value)	Cuánto por debajo del suelo de ruido empiezan los colores: más eleva el ruido a colores más brillantes (el suelo se sigue durante unos 2 s; doble clic: el valor del aspecto)
+Auto: range	Auto: rango
+How many dB the colours span from their start: a signal this far over the start is at the hot end (double click: the look's value)	Cuántos dB abarcan los colores desde su inicio: una señal tan por encima del inicio está en el extremo caliente (doble clic: el valor del aspecto)
+Each mode keeps its own colours	Cada modo conserva sus propios colores
+The colour map chosen in a mode comes back the next time that mode is chosen	El mapa de color elegido en un modo vuelve la próxima vez que se elija ese modo
+Custom gradient	Degradado personalizado
+Detail (columns across the band)	Detalle (columnas a lo ancho de la banda)
+Standard	Estándar
+Finer columns keep narrow signals sharp when zoomed in (NFM, SSB, DMR, TETRA). Up to 64k columns (32 MB); never more than the FFT has bins.	Las columnas más finas mantienen nítidas las señales estrechas al ampliar (NFM, SSB, DMR, TETRA). Hasta 64k columnas (32 MB); nunca más que los bins de la FFT.
+Now %d columns: the FFT has %zu bins. A bigger FFT size (Spectrum menu) gives more.	Ahora %d columnas: la FFT tiene %zu bins. Un tamaño de FFT mayor (menú Espectro) da más.
+Fast (Morse / CW)	Rápido (Morse / CW)
+CW / fast	CW / rápido
+100 rows a second, each from a short transform (about 20 ms of signal), whatever the frame rate: dots and dashes of Morse get several rows each. The picture then holds about 5 seconds. Costs a little CPU for the extra transforms.	100 filas por segundo, cada una de una transformada corta (unos 20 ms de señal), sea cual sea la tasa de cuadros: los puntos y rayas del Morse ocupan varias filas. La imagen guarda entonces unos 5 segundos. Cuesta un poco de CPU por las transformadas extra.
+%g rows a second: a row every %.1f ms.	%g filas por segundo: una fila cada %.1f ms.
+Palette	Paleta
+Classic	Clásica
+Tuner style	Estilo de sintonizador
+How the tuned band is drawn over the spectrum and the waterfall.	Cómo se dibuja la banda sintonizada sobre el espectro y la cascada.
+As the look has them	Como las tiene el aspecto
+Offsets from the tuned frequency	Desplazamientos desde la frecuencia sintonizada
+Axis labels	Etiquetas de los ejes
+Label size	Tamaño de la etiqueta
+look (%d)	aspecto (%d)
+Smoothing	Suavizado
+Mild smoothing of the trace across (after a peak-keeping reduction to one point a pixel). Far left: as the look has it.	Suavizado suave de la traza a lo ancho (tras una reducción que conserva picos a un punto por píxel). Extremo izquierdo: como lo tiene el aspecto.
+Noise floor line	Línea del suelo de ruido
+A line at the noise floor of the view (the 20th percentile of the trace) with its level	Una línea en el suelo de ruido de la vista (el percentil 20 de la traza) con su nivel
+Fit dB range	Ajustar rango de dB
+Set the dB range once: 12 dB under the noise floor to 10 dB over the strongest signal (the sliders on the right set it by hand)	Fija el rango de dB una vez: 12 dB bajo el suelo de ruido hasta 10 dB sobre la señal más fuerte (los deslizadores de la derecha lo fijan a mano)
+Smooth zoom	Zoom suave
+The wheel zoom (around the mouse) eases in over a few frames	El zoom con la rueda (alrededor del ratón) se suaviza en unos cuantos cuadros
+Mode step	Paso del modo
+Click snap	Ajuste al clic
+A click on the spectrum or the waterfall tunes to a multiple of this step (Mode step: 100 kHz for FM, 12.5 kHz for PMR, else 1 kHz)	Un clic en el espectro o la cascada sintoniza a un múltiplo de este paso (Paso del modo: 100 kHz para FM, 12.5 kHz para PMR, si no 1 kHz)
+Live line too	También la línea en vivo
+The unaveraged spectrum, faint, under the averaged line	El espectro sin promediar, tenue, bajo la línea promediada
+Min hold	Mantener mínimo
+The lowest level of each bin: the noise floor under the signals (it rises back at the max-hold fall rate)	El nivel más bajo de cada bin: el suelo de ruido bajo las señales (vuelve a subir a la velocidad de caída de máximo mantenido)
+Grey	Gris
+Colour of the hold lines	Color de las líneas de mantenimiento
+Shared channels	Canales compartidos
+Names of the channels other people shared for your country and city (Scan > Shared channels). Turning it on downloads that list from github.com/adswill/OnAir-channels.	Nombres de los canales que otras personas compartieron para su país y ciudad (Barrido > Canales compartidos). Al activarlo se descarga esa lista de github.com/adswill/OnAir-channels.
+Line thickness	Grosor de línea
+Trace colour	Color de la traza
+Bins in the spectrum: more is finer but costs more CPU. Auto follows the sample rate. 128k and 256k are for zooming into narrow signals; they update slower and cost the most.	Bins del espectro: más es más fino pero cuesta más CPU. Auto sigue la tasa de muestreo. 128k y 256k son para ampliar señales estrechas; se actualizan más lento y cuestan lo más.
+512k and 1M update a few times a second. With the zoom FFT on (Resolution below) a zoomed-in view gets a bin per pixel anyway, at far less CPU.	512k y 1M se actualizan unas pocas veces por segundo. Con la FFT de zoom activada (Resolución abajo), una vista ampliada obtiene de todos modos un bin por píxel, con mucha menos CPU.
+Resolution (advanced)	Resolución (avanzado)
+Zoom FFT	FFT de zoom
+Zoomed in, the visible part of the band gets its own transform (mixed down and decimated), so the spectrum and the waterfall have at least one real bin per screen pixel. On by default; it runs only while the full-band bins are coarser than the pixels.	Con zoom, la parte visible de la banda obtiene su propia transformada (desplazada y diezmada), así que el espectro y la cascada tienen al menos un bin real por píxel de pantalla. Activada por defecto; solo se ejecuta cuando los bins de la banda completa son más gruesos que los píxeles.
+Zoom FFT bins at most	Bins de la FFT de zoom como máximo
+The zoom transform asks for about four bins per pixel of the view at most this many. Lower saves CPU on very wide windows.	La transformada de zoom pide como máximo unos cuatro bins por píxel de la vista, hasta esta cantidad. Un valor menor ahorra CPU en ventanas muy anchas.
+How vivid the colours are, apart from the level range: 0 is grey, 100% the map as it is, 200% twice as saturated (double click: 100%)	Lo vivos que son los colores, aparte del rango de niveles: 0 es gris, 100% (el mapa tal cual), 200% (el doble de saturación) (doble clic: 100%)
