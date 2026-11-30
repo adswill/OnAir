@@ -261,7 +261,9 @@ void foundList(App& a, const huntrun::HuntView& v, float h) {
                 ImGui::EndPopup();
             }
             ImGui::TableSetColumnIndex(2);
-            if (r.proven) kit::statusText(kit::Status::Ok, modeName(r.mode).c_str()); else ImGui::TextDisabled("%s", tr("unknown"));
+            if (r.proven) kit::statusText(kit::Status::Ok, modeName(r.mode).c_str());
+            else if (!r.guess.empty()) ImGui::TextDisabled("%s %s", tr("maybe"), modeName(r.guess).c_str());
+            else ImGui::TextDisabled("%s", tr("unknown"));
             ImGui::TableSetColumnIndex(3);
             { typo::Scoped m(a.mono); ImGui::TextDisabled("%s", r.proof.c_str()); }
             ImGui::TableSetColumnIndex(4); ImGui::Text("%d", r.hits);

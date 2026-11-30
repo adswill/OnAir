@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <atomic>
 #include <cmath>
+#include <cstdio>
 #include <map>
 
 namespace dect2 {
@@ -18,6 +19,8 @@ const std::vector<HuntTarget>& huntTargets() {
         {"p25",    "P25 phase 1",       12500,  12500,  4800,  0.20},
         {"nxdn",   "NXDN",              12500,  12500,  4800,  0.20},
         {"am",     "AM airband",        25000,  25000,  0,     0.10, true},
+        // every proof in turn: the confirm is the longest one (POCSAG's)
+        {kHuntAnyId, "Any signal",      12500,  12500,  0,     0.70},
     };
     return v;
 }
@@ -261,10 +264,43 @@ Proof proveAm(const HuntTarget& t, const cf32* iq, size_t n, double rate, double
 }
 }  // namespace
 
+// "any": every registered proof in registry order (the learned order is not wired yet); the first that proves holds, else the best score
+static Proof proveAny(const cf32* iq, size_t n, double rate, double offHz) {
+    Proof best;
+    for (const auto& u : huntTargets()) {
+        if (u.id == kHuntAnyId) continue;
+        Proof p = proveTarget(u, iq, n, rate, offHz);
+        if (p.ok) return p;
+        if (best.what.empty() || p.score > best.score) best = p;
+    }
+    return best;
+}
+
 Proof proveTarget(const HuntTarget& t, const cf32* iq, size_t n, double rate, double offHz) {
-    if (t.id == "pocsag") return provePocsag(t, iq, n, rate, offHz);
-    if (t.id == "am") return proveAm(t, iq, n, rate, offHz);
-    return proveSync(t, iq, n, rate, offHz);
+    if (t.id == kHuntAnyId) return proveAny(iq, n, rate, offHz);
+    Proof pr;
+    if (t.id == "pocsag") pr = provePocsag(t, iq, n, rate, offHz);
+    else if (t.id == "am") pr = proveAm(t, iq, n, rate, offHz);
+    else pr = proveSync(t, iq, n, rate, offHz);
+    if (pr.ok) pr.mode = t.id;
+    return pr;
+}
+
+HuntUnknown describeUnknown(const cf32* iq, size_t n, double rate, double offHz, double freqHz, const HuntCandidate& c) {
+    HuntUnknown u;
+    u.freqHz = freqHz; u.snrDb = c.snrDb; u.bwHz = c.bwHz;
+    Proof best;
+    std::string bestId;
+    for (const auto& t : huntTargets()) {
+        if (t.id == kHuntAnyId) continue;
+        const Proof p = proveTarget(t, iq, n, rate, offHz);
+        if (bestId.empty() || p.score > best.score) { best = p; bestId = t.id; }
+    }
+    u.guess = best.score >= kHuntGuessMin ? bestId : std::string();
+    char b[160];
+    std::snprintf(b, sizeof b, "%s, snr %.1f dB, width %.1f kHz", best.what.c_str(), c.snrDb, c.bwHz / 1e3);
+    u.evidence = b;
+    return u;
 }
 
 // ---------------- stage 1 ----------------
@@ -364,6 +400,7 @@ bool Hunter::run(sweep::SweepSource& src, const std::atomic<bool>* cancel, HuntL
     const size_t nLook = (size_t)std::max(3072.0, su_.dwellSec * rate);
     const size_t nProof = (size_t)(su_.confirmSec * rate);
     std::map<long, int> fails;
+    std::map<long, HuntUnknown> unknown;   // the guess is worked out once per frequency
     double clock = 0;
     for (;;) {
         st_.passes++;
@@ -420,7 +457,7 @@ bool Hunter::run(sweep::SweepSource& src, const std::atomic<bool>* cancel, HuntL
                     st_.candidates++;
                     lock.locked = true;
                     lock.freqHz = centre + off;
-                    lock.mode = t->id;
+                    lock.mode = pr.mode;
                     lock.proof = pr.what;
                     lock.preroll = ring.take();
                     lock.rateHz = rate;
@@ -435,6 +472,10 @@ bool Hunter::run(sweep::SweepSource& src, const std::atomic<bool>* cancel, HuntL
                 st_.falseCandidates++;
                 const long key = (long)std::lround((centre + c.offHz) / su_.channelHz);
                 if (++fails[key] == cfg_.learnAfter) st_.learned++;
+                if (!cfg_.onUnknown) continue;
+                auto it = unknown.find(key);
+                if (it == unknown.end()) it = unknown.emplace(key, describeUnknown(proof.data(), proof.size(), rate, c.offHz, centre + c.offHz, c)).first;
+                cfg_.onUnknown(it->second);
             }
         }
     }
