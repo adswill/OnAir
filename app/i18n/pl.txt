@@ -5304,7 +5304,7 @@ could not read	nie udało się odczytać
 not a qt-dab transmitter list	to nie jest lista nadajników qt-dab
 qt-dab's list: %d transmitters (FMLIST data, personal use, read in place)	lista qt-dab: %d nadajników (dane FMLIST, użytek osobisty, odczyt w miejscu)
 using qt-dab's transmitter list in place:	używana lista nadajników qt-dab w miejscu:
-%d transmitter position(s) known: %d from %d shared list(s), %d from your own file, %d from qt-dab's list%s	%d znanych położeń nadajników: z %d wspólnych list, %d z własnego pliku, %d z listy qt-dab%s
+%d transmitter position(s) known: %d from %d shared list(s), %d from your own file, %d from qt-dab's list%s	%d znanych położeń nadajników: %d z %d wspólnych list, %d z własnego pliku, %d z listy qt-dab%s
 no transmitter list yet	nie ma jeszcze listy nadajników
 Optional: only if you know where this transmitter stands. It puts it on the map for everyone who hears it.	Opcjonalne: tylko jeśli wiesz, gdzie stoi ten nadajnik. Trafia wtedy na mapę dla każdego, kto go odbiera.
 Only positions you know yourself or from a source that allows it: not from qt-dab's or FMLIST's list.	Tylko położenia, które znasz sam albo ze źródła, które na to zezwala: nie z listy qt-dab ani FMLIST.
