@@ -6833,3 +6833,153 @@ copy MMSI	copia MMSI
 Listen on %.1f kHz USB##dschf%d	Ascolta su %.1f kHz USB##dschf%d
 Opens the General receiver in USB on this frequency. The call may name one frequency for each direction.	Apre il ricevitore Generale in USB su questa frequenza. La chiamata può indicare una frequenza per ciascuna direzione.
 save PNG	salva PNG
+clear picture##faxclr	cancella immagine
+start now##faxnow	avvia ora
+Starts a picture at the current line, without phasing. Line it up with the phase control.	Avvia un'immagine dalla riga corrente, senza fasatura. Allineala con il controllo di fase.
+stop##faxstop	stop
+Ends the picture being drawn.	Termina l'immagine in disegno.
+rotate	ruota
+90 right##faxrr	90 a destra
+Turn the picture 90 degrees clockwise (key ]). Applies to the picture on the screen and to the PNGs saved from now on; the setting is remembered.	Ruota l'immagine di 90 gradi in senso orario (tasto ]). Vale per l'immagine a schermo e per i PNG salvati da ora in poi; l'impostazione viene ricordata.
+90 left##faxrl	90 a sinistra
+Turn the picture 90 degrees counter-clockwise (key [).	Ruota l'immagine di 90 gradi in senso antiorario (tasto [).
+180##faxr2	180
+phase	fase
+Slides the whole picture sideways, wrapping round, like the phase control of other fax programs. Use it when the black bar of the left margin sits in the middle. Shown at once and applied to the PNGs you save.	Fa scorrere tutta l'immagine di lato, con avvolgimento, come il controllo di fase di altri programmi fax. Usalo quando la barra nera del margine sinistro si trova al centro. Mostrato subito e applicato ai PNG che salvi.
+auto##faxpha	auto
+Finds the darkest vertical bar and moves it to the left edge.	Trova la barra verticale più scura e la sposta sul bordo sinistro.
+reset##faxphr	reimposta
+Stopped following: you tuned by hand.	Seguito interrotto: hai sintonizzato a mano.
+Stopped following: the receiver was stopped.	Seguito interrotto: il ricevitore è stato fermato.
+No broadcast listed for this choice.	Nessuna trasmissione in elenco per questa scelta.
+Next: %s %s at %02d:%02d UTC, in %lld min.	Prossima: %s %s alle %02d:%02d UTC, tra %lld min.
+Receiving: %s %s.	In ricezione: %s %s.
+Follow the schedule	Segui il programma
+Tunes two minutes before each broadcast of the region or station and receives it. Charts are kept by the autosave. A chart under way is never interrupted. Tuning by hand or Stop ends it.	Si sintonizza due minuti prima di ogni trasmissione della regione o della stazione e la riceve. Le carte vengono conservate dal salvataggio automatico. Una carta in corso non viene mai interrotta. La sintonia manuale o Stop la termina.
+Any station	Qualsiasi stazione
+heard only	solo ricevute
+trails	scie
+names	nomi
+search MMSI, name, country	cerca MMSI, nome, paese
+positions kept	posizioni conservate
+ago	fa
+not heard yet	non ancora ricevuta
+distress	soccorso
+No bookmarks yet. Press the star by the frequency to keep this one.	Nessun segnalibro ancora. Premi la stella accanto alla frequenza per salvare questa.
+Add all (keep both)	Aggiungi tutto (tieni entrambi)
+Skip the ones I have	Salta quelli che ho
+Replace mine with the file's	Sostituisci i miei con quelli del file
+Fill in what mine is missing	Completa ciò che manca nei miei
+Could not read 	Impossibile leggere 
+Reads OnAir memories (JSON or CSV), SDR++ Frequency Manager, SDR# frequency lists, CHIRP CSV, plain frequency CSV files or 'frequency,name' lines. You see what is new and what you have already before anything is added.	Legge le memorie di OnAir (JSON o CSV), SDR++ Frequency Manager, elenchi di frequenze SDR#, CSV CHIRP, file CSV di sole frequenze o righe 'frequenza,nome'. Vedi cosa è nuovo e cosa hai già prima che venga aggiunto qualsiasi elemento.
+Export as...	Esporta come...
+Writes the memories of the lists that are switched on. CHIRP and SDR# files keep repeater offsets, tones and the demodulator; OnAir files keep everything.	Scrive le memorie degli elenchi attivi. I file CHIRP e SDR# mantengono scostamenti dei ripetitori, toni e demodulatore; i file OnAir mantengono tutto.
+lines had no frequency and are left out	righe senza frequenza, escluse
+Same frequency and mode	Stessa frequenza e modalità
+Tick all	Seleziona tutto
+Untick the ones I have	Deseleziona quelli che ho
+have it	già presente
+Added %zu, merged %zu, left out %zu.	Aggiunte %zu, unite %zu, escluse %zu.
+My lists	I miei elenchi
+A list is a group of memories. Switched-off lists are hidden from the panel and the quick-tune bar.	Un elenco è un gruppo di memorie. Gli elenchi disattivati sono nascosti dal pannello e dalla barra di sintonia rapida.
+That name is taken or empty.	Questo nome è già in uso o è vuoto.
+No lists yet: give memories a group, or add a built-in list below.	Nessun elenco ancora: assegna alle memorie un gruppo, oppure aggiungi un elenco integrato qui sotto.
+Add built-in list...	Aggiungi elenco integrato...
+Nothing in the data for that list and region.	Nessun dato per quell'elenco e quella regione.
+Bookmark stored.	Segnalibro salvato.
+Bookmark removed.	Segnalibro rimosso.
+Listen to this too	Ascolta anche questo
+Coverage from direct receptions (1 km cells)	Copertura da ricezioni dirette (celle da 1 km)
+no direct reception with a position yet	nessuna ricezione diretta con posizione ancora
+cells	celle
+SNR median / best	SNR mediana / migliore
+Margin	Margine
+Direct messages are readable only with your own node key (Voice keys window). Others show as encrypted for the recipient.	I messaggi diretti sono leggibili solo con la chiave del tuo nodo (finestra Chiavi vocali). Per gli altri risultano cifrati per il destinatario.
+no direct message heard yet	nessun messaggio diretto ancora ricevuto
+Watch this node	Monitora questo nodo
+Sample jumps undone to get the CRC right: the radio dropped samples inside this frame. 0 = none.	Salti di campioni annullati per ottenere il CRC corretto: la radio ha perso campioni dentro questo frame. 0 = nessuno.
+Topology	Topologia
+Share	Condividi
+Per min	Al minuto
+Node watch (right-click a node in the node table to watch it)	Monitoraggio nodi (clic destro su un nodo nella tabella per monitorarlo)
+silent after (h, 0 off)##mw	silenzioso dopo (h, 0 = off)##mw
+battery below (%, 0 off)##mw	batteria sotto (%, 0 = off)##mw
+new node within (km, 0 off)##mw	nuovo nodo entro (km, 0 = off)##mw
+%zu nodes watched. The alerts are the automations Mesh node silent, Mesh node battery low and New mesh node near me (off until you switch them on).	%zu nodi monitorati. Gli avvisi sono le automazioni Nodo mesh silenzioso, Nodo mesh con batteria bassa e Nuovo nodo mesh vicino a me (disattivate finché non le attivi).
+LoRaWAN packet forwarder (receive only)	Inoltro pacchetti LoRaWAN (solo ricezione)
+Forward LoRaWAN uplinks to my network server##lwf	Inoltra gli uplink LoRaWAN al mio server di rete##lwf
+Semtech UDP packet forwarder: the uplinks OnAir hears go to your own gateway entry on ChirpStack or The Things Network (register a gateway with the EUI below). Downlinks are never transmitted.	Inoltro pacchetti UDP Semtech: gli uplink ricevuti da OnAir vanno alla tua voce di gateway su ChirpStack o The Things Network (registra un gateway con l'EUI sotto). I downlink non vengono mai trasmessi.
+gateway EUI, 16 hex digits	EUI del gateway, 16 cifre esadecimali
+%llu sent, %llu acknowledged, keep-alive %llu / %llu%s%s	%llu inviati, %llu confermati, keep-alive %llu / %llu%s%s
+queued	in coda
+sent, waiting for the ACK	inviato, in attesa dell'ACK
+delivered	consegnato
+no ACK	nessun ACK
+Join MeshCore again	Entra di nuovo in MeshCore
+Join MeshCore	Entra in MeshCore
+The name in your adverts and in front of your channel messages	Il nome nei tuoi annunci e davanti ai messaggi dei canali
+key	chiave
+Your public key (the first byte is your path hash):	La tua chiave pubblica (il primo byte è l'hash del percorso):
+Arm transmit	Abilita trasmissione
+Nothing goes on the air until this is on. It is off at every start of OnAir.	Non viene trasmesso nulla finché non è attivo. È disattivato a ogni avvio di OnAir.
+with	con
+half duplex: the receiver pauses while it sends	half duplex: il ricevitore si ferma mentre trasmette
+the receiver keeps listening	il ricevitore continua ad ascoltare
+Airtime, last hour	Tempo di trasmissione, ultima ora
+Counted by OnAir since it started; the limit is the band's, not OnAir's. Nothing is blocked.	Conteggiato da OnAir dall'avvio; il limite è quello della banda, non di OnAir. Non viene bloccato nulla.
+over the duty-cycle limit of this band: stop sending	oltre il limite di duty cycle di questa banda: smetti di inviare
+Airtime, last hour:	Tempo di trasmissione, ultima ora:
+ (no duty-cycle limit for this frequency in OnAir's table: check your local rules)	 (nessun limite di duty cycle per questa frequenza nella tabella di OnAir: verifica le regole locali)
+, receiver paused	, ricevitore in pausa
+frames waiting: arm transmit to send them	frame in attesa: abilita la trasmissione per inviarli
+Advanced##mcadv	Avanzate##mcadv
+Path hash	Hash del percorso
+Bytes per repeater in the path of the floods you start. 1 is the default; some regions use 2 or 3 (their preset says so)	Byte per ripetitore nel percorso dei flood che avvii. 1 è il predefinito; alcune regioni usano 2 o 3 (lo indica il loro preset)
+Repeater mode	Modalità ripetitore
+repeated	ripetuto
+Position in adverts	Posizione negli annunci
+Show the private key	Mostra la chiave privata
+Anyone with this key can read your messages and send as you. It never leaves this computer unless you copy it.	Chiunque abbia questa chiave può leggere i tuoi messaggi e inviare come te. Non lascia mai questo computer, a meno che tu non la copi.
+none yet (Join MeshCore makes one)	nessuna ancora (Entra in MeshCore ne crea una)
+import: the 64 byte private key in hex	importa: la chiave privata di 64 byte in esadecimale
+imported	importata
+Remove the channel	Rimuovi il canale
+#name or channel name	#nome o nome del canale
+key (hex or base64; none for #name)	chiave (esadecimale o base64; nessuna per #nome)
+Add channel	Aggiungi canale
+a channel with that name is already there	un canale con quel nome è già presente
+Contacts	Contatti
+none heard yet: a node shows here when its advert is heard	nessuno ancora ricevuto: un nodo appare qui quando si riceve il suo annuncio
+hops	salti
+no route yet: messages flood	nessun percorso ancora: i messaggi vanno in flood
+route: 	percorso: 
+ hops	 salti
+no route: flood	nessun percorso: flood
+ hops, direct	 salti, diretto
+Reset route	Reimposta percorso
+Remove contact	Rimuovi contatto
+attempt(s)	tentativo/i
+no messages on this channel yet	nessun messaggio su questo canale ancora
+no messages with this contact yet	nessun messaggio con questo contatto ancora
+type a message, Enter sends	scrivi un messaggio, Invio lo invia
+Join MeshCore first: it makes your identity	Entra prima in MeshCore: crea la tua identità
+Send advert	Invia annuncio
+Tell the mesh who you are (flood: repeaters pass it on). Others add you to their contacts from it	Comunica alla mesh chi sei (flood: i ripetitori lo inoltrano). Gli altri ti aggiungono ai contatti da questo
+Advert to neighbours	Annuncio ai vicini
+A zero-hop advert: only the nodes that hear you directly	Annuncio a zero salti: solo i nodi che ti ricevono direttamente
+Pass reports##metpass	Rapporti dei passaggi##metpass
+No passes yet. A pass is written when frames stop for a minute.	Nessun passaggio ancora. Un passaggio viene scritto quando i frame si fermano per un minuto.
+Gaps	Lacune
+Against similar passes	Confronto con passaggi simili
+As received	Come ricevuta
+Contrast stretch	Espansione del contrasto
+Thermal colours	Colori termici
+Stretch + brighten	Espansione + schiarisci
+Calls followed from this capture	Chiamate seguite da questa acquisizione
+Caller	Chiamante
+Slot	Slot
+Input %.0f Hz, centre %.4f MHz. Traffic channels inside the capture are followed as FM; nothing encrypted is decoded.	Ingresso %.0f Hz, centro %.4f MHz. I canali di traffico nell'acquisizione vengono seguiti come FM; nulla di cifrato viene decodificato.
+Waterfall and detector resolution. A larger FFT separates the echo from the beacon line more finely and shows fainter pings, a smaller one follows short pings in time more closely. Restarts the detector.	Risoluzione della cascata e del rilevatore. Una FFT più grande separa l'eco dalla linea del beacon in modo più fine e mostra segnali più deboli; una più piccola segue i ping brevi più da vicino nel tempo. Riavvia il rilevatore.
+Analysis bandwidth around the centre. A narrower one lowers the noise, a wider one finds the beacon further from the centre. Restarts the detector.	Banda di analisi attorno al centro. Una più stretta riduce il rumore, una più larga trova il beacon più lontano dal centro. Riavvia il rilevatore.
+Satellites seen in the GRAVES radar's reflection: lines that last longer than a meteor and sweep in Doppler, named from the bistatic Doppler curve of every satellite with known elements (Dijon to your location).	Satelliti visti nella riflessione del radar GRAVES: linee più lunghe di una meteora che scorrono in Doppler, denominate dalla curva Doppler bistatica di ogni satellite con elementi noti (da Digione alla tua posizione).
+echoes	echi
