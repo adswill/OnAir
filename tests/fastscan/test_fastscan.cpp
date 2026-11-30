@@ -827,14 +827,14 @@ static void testFirmwareSweep() {
     const size_t n = parseSweepBuffer(buf.data(), buf.size(), 7.5e6, [&](double c, const cf32* s, size_t m) { centres.push_back(c); if (centres.size() == 1) first = s[0].real(); CHECK(m == (kSweepBlockBytes - 16) / 2); });
     CHECK(n == 2 && centres.size() == 2 && nearTo(centres[0], 2407.5e6, 1) && nearTo(centres[1], 2437.5e6, 1) && nearTo(first, 0.5, 1e-6));
     CHECK(parseSweepBuffer(buf.data(), kSweepBlockBytes - 1, 0, [&](double, const cf32*, size_t) {}) == 0);   // a short buffer holds no block
-    // the plan: whole MHz start, 15 MHz hops, one range
+    // the plan: whole MHz start, 20 MHz hops (the linear sweep steps the whole 20 Msps capture since 4.9), one range
     const RadioProfile& hr = radioProfile("hackrf");
     FastPlanConfig w; w.bands = {{1e6, 6000e6}};
     const FwSweepPlan fp = planFirmwareSweep(w, hr);
-    CHECK(fp.loMhz == 1 && fp.hiMhz == 6001 && nearTo(fp.stepHz, 15e6, 1) && nearTo(fp.offsetHz, 7.5e6, 1));
+    CHECK(fp.loMhz == 1 && fp.hiMhz == 6001 && nearTo(fp.stepHz, 20e6, 1) && nearTo(fp.offsetHz, 10e6, 1));
     FastPlanConfig w2; w2.bands = {{88.3e6, 107.9e6}};
     const FwSweepPlan f2 = planFirmwareSweep(w2, hr);
-    CHECK(f2.loMhz == 88 && f2.hiMhz == 118);
+    CHECK(f2.loMhz == 88 && f2.hiMhz == 108);
     // the block loop: a tone is found in the right hop and passes are counted from the wraps
     FastScanConfig c;
     c.plan = f2.plan; c.plan.binHz = 40000; c.plan.dwellSec = 0.0004;

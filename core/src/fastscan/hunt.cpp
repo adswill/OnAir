@@ -208,14 +208,16 @@ Proof proveSync(const HuntTarget& t, const cf32* iq, size_t n, double rate, doub
     const auto z = channel(iq, n, rate, offHz, d);
     const auto fm = discriminator(z);
     if (fm.size() < (size_t)(sps * 40)) { pr.what = "too few samples"; return pr; }
-    // a sync proof needs a signal first: these modes are FSK (constant envelope) or filtered PSK, noise is Rayleigh (spread / mean
-    // about 0.52), and noise through the discriminator correlates with short sync words far too often
+    // the shortest sync pattern decides how much a proof needs: noise through the discriminator correlates with short sync words far too
+    // often, so they need a carrier (envelope spread) first; a 32-symbol pattern (the BLE access address) cannot be matched by noise
+    size_t minLen = sp.pats.empty() ? 0 : sp.pats[0].size();
+    for (const auto& p : sp.pats) minLen = std::min(minLen, p.size());
     double em = 0, es = 0;
     for (const auto& v : z) em += std::abs(v);
     em /= (double)z.size();
     for (const auto& v : z) { const double e = std::abs(v) - em; es += e * e; }
     const double envCv = em > 0 ? std::sqrt(es / (double)z.size()) / em : 1;
-    if (envCv > 0.42) { char b[96]; snprintf(b, sizeof b, "%s: no carrier (envelope spread %.2f)", t.name.c_str(), envCv); pr.what = b; return pr; }
+    if (minLen < 32 && envCv > 0.42) { char b[96]; snprintf(b, sizeof b, "%s: no carrier (envelope spread %.2f)", t.name.c_str(), envCv); pr.what = b; return pr; }
     double best = 0;
     int bestHits = 0;
     for (int k = 0; k < 8; k++) {
@@ -250,7 +252,9 @@ Proof proveSync(const HuntTarget& t, const cf32* iq, size_t n, double rate, doub
                     if (dist > 2 && (dist + 1) % sp.period <= 2) { h = std::max(h, 2); }
                     else if (dist > 2 && dist % sp.period <= 1) { h = std::max(h, 2); }
                 }
-            if (!hits.empty() && best >= 0.95) h = std::max(h, sp.minHits);   // one very clean sync
+            // one very clean sync proves the mode, but only for a long pattern: a 10- or 11-symbol pattern (NXDN, TETRA) matches random
+            // data at 0.95 in about one position per capture, so it needs its hits one frame apart as well
+            if (minLen >= 16 && !hits.empty() && best >= 0.95) h = std::max(h, sp.minHits);
         }
         bestHits = std::max(bestHits, h);
     }
@@ -387,7 +391,9 @@ Proof proveHdlc(const HuntTarget& t, const cf32* iq, size_t n, double rate, doub
             }
         }
     }
-    pr.ok = bestRun >= 3;
+    // four flags in a row: noise and other modes give three in a row about once in 16 captures (a flag is 1 in 256 random bytes),
+    // four in a row is far rarer, and a real APRS or AIS frame starts with many flags
+    pr.ok = bestRun >= 4;
     pr.score = std::min(bestRun, 8) / 8.0;
     char b[96];
     snprintf(b, sizeof b, "%s flags in a row=%d", t.name.c_str(), bestRun);

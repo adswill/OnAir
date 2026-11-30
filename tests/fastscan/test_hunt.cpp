@@ -632,7 +632,8 @@ int main() {
     {
         const double RA = 2e6, carrier = dect2::kHfdlCarrierHz, baud = dect2::kHfdlBaud;
         const auto& ref = dect2::hfdlPreambleRef(0);
-        const size_t n = (size_t)(127 / baud * RA);
+        // the proof needs 8 symbols of capture after the 127-symbol A sequence (proveHfdl), so the capture carries 16 symbols of silence
+        const size_t n = (size_t)((127 + 16) / baud * RA);
         std::vector<cf32> x(n);
         for (size_t i = 0; i < n; i++) {
             const double t = (double)i / RA;
