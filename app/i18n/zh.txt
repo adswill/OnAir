@@ -5924,7 +5924,6 @@ Deviation (Hz, 0 = symbol rate / 2)	频偏（Hz，0 = 符号速率 / 2）
 Deviation at 100 % (kHz)	100% 频偏（kHz）
 Device	设备
 Device string	设备字符串
-Diagnose	诊断
 Dial channel: spectrum and the tones followed	拨号信道：频谱与跟随的音调
 Diff two frames	比对两帧
 Differential	差分
