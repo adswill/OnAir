@@ -6,6 +6,7 @@
 #include "app.h"
 #include "dect2/satmisc/sat_elements.h"
 #include "dect2/satmisc/satdetect_live.h"
+#include "dect2/satmisc/sat_hours.h"
 #include "dect2/satmisc/satdetect_tel.h"
 #include "state/results_export.h"
 #include <algorithm>
@@ -13,8 +14,12 @@
 #include <chrono>
 #include <cmath>
 #include <cstdio>
+#include <ctime>
+#include <filesystem>
+#include <fstream>
 #include <future>
 #include <mutex>
+#include <sstream>
 #include <string>
 #include <vector>
 
@@ -55,6 +60,9 @@ struct State {
     uint64_t seen = 0, pushed = 0;
     double lastHop = 0, lastActive = 0;
     bool hop = true;
+    dect2::satmisc::HourProfile hours;   // hour-of-day activity of each channel, kept in satcom-hours.txt
+    bool hoursLoaded = false;
+    double hourTick = 0, hourSave = 0;
 };
 State S;
 
@@ -133,10 +141,67 @@ void linesView(App& a, const dect2::SatDetectTelemetry& t) {
     }
 }
 
-void channelsView(App&, const dect2::SatDetectTelemetry& t) {
+std::filesystem::path hoursFile() { return std::filesystem::path(reinterpret_cast<const char8_t*>((plat::dataDir() + "/satcom-hours.txt").c_str())); }
+
+void loadHours() {
+    S.hoursLoaded = true;
+    std::ifstream f(hoursFile(), std::ios::binary);
+    if (!f) return;
+    std::stringstream ss; ss << f.rdbuf();
+    S.hours.parse(ss.str());
+}
+
+void saveHours() {
+    std::error_code ec;
+    std::filesystem::create_directories(hoursFile().parent_path(), ec);
+    const std::filesystem::path tmp = hoursFile().string() + ".tmp";
+    { std::ofstream o(tmp, std::ios::binary | std::ios::trunc); o << S.hours.serialize(); if (!o) return; }
+    std::filesystem::rename(tmp, hoursFile(), ec);
+    S.hours.clearDirty();
+}
+
+// the channel's name in the profile: the system and the channel, so two systems' channels stay apart; "" when it has neither a name nor a frequency
+std::string hourKey(const App& a, const dect2::SdChan& c) {
+    if (c.channel.empty() && c.mhz <= 0) return "";
+    const auto* s = sys(a);
+    char b[32]; snprintf(b, sizeof b, "%.3f MHz", c.mhz);
+    return std::string(s ? s->name : "") + " | " + (c.channel.empty() ? std::string(b) : c.channel);
+}
+
+// Every frame on this screen: each active channel gets the time since the last frame, in the local hour now. A gap of more than 2 s (window hidden) counts 2 s.
+void recordHours(App& a) {
+    if (!S.hoursLoaded) loadHours();
+    const double now = ImGui::GetTime();
+    const double dt = S.hourTick > 0 ? std::min(now - S.hourTick, 2.0) : 0;
+    S.hourTick = now;
+    if (dt > 0 && live(a) && a.engine.running()) {
+        const std::time_t t = std::time(nullptr);
+        const int hour = std::localtime(&t)->tm_hour;
+        for (const auto& c : a.rx.satdetect.channels) if (c.active) S.hours.add(hourKey(a, c), hour, dt);
+    }
+    if (S.hours.dirty() && now - S.hourSave > 60) { S.hourSave = now; saveHours(); }
+}
+
+// a 24-bar strip, one bar per local hour, the channel's busiest hour at full height
+void hourStrip(const dect2::satmisc::HourProfile::Bins& b) {
+    const auto h = dect2::satmisc::HourProfile::bars(b);
+    const float step = 3 * gUi, bw = 2 * gUi, hgt = ImGui::GetTextLineHeight();
+    const ImVec2 p = ImGui::GetCursorScreenPos();
+    ImGui::Dummy(ImVec2(step * 24, hgt));
+    ImDrawList* dl = ImGui::GetWindowDrawList();
+    const ImU32 col = ImGui::GetColorU32(pal::accent());
+    for (int i = 0; i < 24; i++) {
+        const float bh = (float)h[(size_t)i] * hgt;
+        if (bh <= 0) continue;
+        dl->AddRectFilled(ImVec2(p.x + i * step, p.y + hgt - bh), ImVec2(p.x + i * step + bw, p.y + hgt), col);
+    }
+}
+
+void channelsView(App& a, const dect2::SatDetectTelemetry& t) {
     if (t.channels.empty()) { ImGui::TextDisabled("%s", tr("No active channel yet.")); return; }
-    if (!ImGui::BeginTable("##sdchan", 6, ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersInnerH | ImGuiTableFlags_ScrollY)) return;
+    if (!ImGui::BeginTable("##sdchan", 7, ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersInnerH | ImGuiTableFlags_ScrollY)) return;
     ImGui::TableSetupColumn(tr("MHz")); ImGui::TableSetupColumn(tr("Width kHz")); ImGui::TableSetupColumn(tr("SNR")); ImGui::TableSetupColumn(tr("Duty %")); ImGui::TableSetupColumn(tr("Bursts")); ImGui::TableSetupColumn(tr("Channel"));
+    ImGui::TableSetupColumn(tr("Hours"));
     ImGui::TableHeadersRow();
     for (const auto& c : t.channels) {
         ImGui::TableNextRow();
@@ -148,8 +213,12 @@ void channelsView(App&, const dect2::SatDetectTelemetry& t) {
         ImGui::TableNextColumn(); ImGui::Text("%.0f", c.duty * 100);
         ImGui::TableNextColumn(); ImGui::Text("%u", c.bursts);
         ImGui::TableNextColumn(); ImGui::TextUnformatted(c.channel.c_str());
+        ImGui::TableNextColumn();
+        if (const auto* hb = S.hours.get(hourKey(a, c))) hourStrip(*hb);
     }
     ImGui::EndTable();
+    ImGui::TextDisabled("(?)");
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Hours: one bar per hour of the day (local time) for each channel: how long it was active then, summed over the days kept. The tallest bar is the busiest hour."));
     {
         static std::string note;
         resexp::Table x; x.cols = {"mhz", "width_khz", "snr_db", "duty_pct", "bursts", "channel", "active"};
@@ -189,6 +258,7 @@ void tab(App& a) {
 
 void tick(App& a) {
     pushElements(a);
+    recordHours(a);
     if (a.family != kIssFamily || !S.hop || !live(a) || !a.engine.running()) return;
     const double now = ImGui::GetTime();
     if (a.rx.satdetect.dataValid) S.lastActive = now;
