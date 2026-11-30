@@ -55,6 +55,7 @@ bool parse(const std::string& dest, const std::string& info, Info& o) {
     o.wx.windDirDeg = r.wx[0]; o.wx.windMph = r.wx[1]; o.wx.gustMph = r.wx[2]; o.wx.tempF = r.wx[3];
     o.wx.rain1hIn = r.wx[4]; o.wx.rain24hIn = r.wx[5]; o.wx.rainMidnightIn = r.wx[6];
     o.wx.humidityPct = r.wx[7]; o.wx.pressureMbar = r.wx[8];
+    o.wx.luminosityWm2 = r.wx[9]; o.wx.snow24hIn = r.wx[10]; o.wx.rawRain = r.wx[11];
     o.hasWx = r.has_wx != 0;
     o.summary = str(r.summary);
     return rc == 1;

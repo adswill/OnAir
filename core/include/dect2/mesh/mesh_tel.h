@@ -101,6 +101,7 @@ struct MeshAprsStation {
     std::string lastType;        // APRS type of its last packet ("Position", "Message", ...; MeshCom "TEXT", "POSITION")
     float lastSnrDb = 0;
     int batteryPct = -1;         // MeshCom "/B="
+    std::string micEStatus;      // Mic-E status of its last Mic-E position ("En Route", "Emergency", ...); empty = none yet
 };
 
 struct MeshNode {

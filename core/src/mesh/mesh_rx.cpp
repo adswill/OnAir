@@ -493,6 +493,7 @@ struct MeshReceiver::Impl {
                 s.st.isObject = isObj;
                 s.st.via = isObj ? r.aprsSource : std::string();
                 if (r.batteryPct >= 0) s.batteryPct = r.batteryPct;
+                if (!a.micEStatus.empty()) s.micEStatus = a.micEStatus;
                 if (a.hasPos) {
                     s.st.hasPos = true; s.st.lat = a.lat; s.st.lon = a.lon;
                     s.st.hasAlt = a.hasAlt; s.st.altM = a.altM;

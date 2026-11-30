@@ -180,7 +180,14 @@ fn mac_commands(p: &[u8], uplink: bool, lw: &mut Lorawan) {
                 w.idec(margin as i64);
                 w.str(" dB");
             });
-        } else if uplink && matches!(cid, 0x03 | 0x05 | 0x07 | 0x0A) {
+        } else if uplink && cid == 0x03 && len == 1 {
+            // LinkADRAns status bits (layout as in core/src/lorawan/lorawan_plan.cpp)
+            v.write(|w| {
+                w.str(if a[0] & 4 != 0 { "power ok " } else { "power rejected " });
+                w.str(if a[0] & 2 != 0 { "rate ok " } else { "rate rejected " });
+                w.str(if a[0] & 1 != 0 { "mask ok" } else { "mask rejected" });
+            });
+        } else if uplink && matches!(cid, 0x05 | 0x07 | 0x0A) {
             v.write(|w| {
                 w.str(name);
                 w.str(" 0x");
@@ -213,6 +220,38 @@ fn mac_commands(p: &[u8], uplink: bool, lw: &mut Lorawan) {
                 w.str("GPS time ");
                 w.udec(le32(a) as u64);
                 w.str(" s");
+            });
+        } else if !uplink && cid == 0x07 && len == 5 {
+            // NewChannelReq: channel index, frequency (units of 100 Hz, 3 bytes), data rate range (low nibble min, high nibble max)
+            v.write(|w| {
+                w.str("channel ");
+                w.idec(a[0] as i64);
+                w.str(", ");
+                let hz = (a[1] as u64 | (a[2] as u64) << 8 | (a[3] as u64) << 16) * 100;
+                w.fixed(format_f, 4, hz as f64 / 1e6);
+                w.str(" MHz, DR");
+                w.idec((a[4] & 15) as i64);
+                w.str(" - DR");
+                w.idec((a[4] >> 4) as i64);
+            });
+        } else if !uplink && cid == 0x08 && len == 1 {
+            v.write(|w| {
+                w.str("RX1 delay ");
+                w.idec(if a[0] & 15 == 0 { 1 } else { (a[0] & 15) as i64 });
+                w.str(" s");
+            });
+        } else if !uplink && cid == 0x04 && len == 1 {
+            v.write(|w| {
+                w.str("max duty cycle 1/");
+                w.udec(1u64 << (a[0] & 15));
+            });
+        } else if len > 0 {
+            // no layout decoded here (RXParamSetupReq, DlChannelReq, TxParamSetupReq, answers): the argument bytes as hex, not guessed
+            v.write(|w| {
+                w.str("0x");
+                for b in &a[..len as usize] {
+                    w.hex(*b as u64, 2, true);
+                }
             });
         }
         if v.len != 0 {
