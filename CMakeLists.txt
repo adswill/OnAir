@@ -227,7 +227,7 @@ target_sources(dect2core PRIVATE core/src/dsp/zoom_spectrum.cpp)   # 4.0: the zo
 target_sources(dect2core PRIVATE core/src/t2/t2ldpc.cpp)
 target_sources(dect2core PRIVATE core/src/tv/avsplus_dec.cpp)
 target_sources(dect2core PRIVATE core/src/tv/ip_out.cpp)   # IP output of DVB-H MPE and DVB-C2 GSE: pcap file and UDP forward
-target_sources(dect2core PRIVATE core/src/sweep/survey.cpp core/src/sweep/panorama.cpp core/src/scan/lockout.cpp core/src/fastscan/floor.cpp core/src/fastscan/hits.cpp core/src/fastscan/plan.cpp core/src/fastscan/record.cpp core/src/fastscan/scanner.cpp core/src/fastscan/profile.cpp core/src/fastscan/qualify.cpp core/src/fastscan/fwsweep.cpp)
+target_sources(dect2core PRIVATE core/src/sweep/survey.cpp core/src/sweep/panorama.cpp core/src/fastscan/floor.cpp core/src/fastscan/hits.cpp core/src/fastscan/plan.cpp core/src/fastscan/record.cpp core/src/fastscan/scanner.cpp core/src/fastscan/profile.cpp core/src/fastscan/qualify.cpp core/src/fastscan/fwsweep.cpp)
 target_sources(dect2core PRIVATE core/src/source/usb_fd.cpp core/src/source/usb_fd_io.cpp core/src/source/audio_push.cpp)   # radios opened by the platform and handed over as USB descriptors (Android): rtl_fd_shim.h
 target_sources(dect2core PRIVATE core/src/source/mirics_regs.cpp core/src/source/mirics_usb.cpp)   # SDRplay RSP1 / Mirics MSi2500 + MSi001: OnAir's own libusb driver (#503)
 # the built-in band plans: data/bandplans/builtin.json compiled in as text (bandplan.cpp parses it); a changed file configures again
@@ -412,7 +412,7 @@ if(DECT2_WITH_TLS)
 endif()
 target_sources(dect2core PRIVATE core/src/tx/tx.cpp core/src/tx/tx_payload.cpp core/src/tx/tx_voice.cpp core/src/tx/tx_dtmf.cpp core/src/tx/tx_iqfile.cpp core/src/tx/tx_iqstream.cpp core/src/tx/tx_measure.cpp core/src/tx/tx_control.cpp core/src/tx/tx_studio.cpp core/src/audio/audioin.cpp core/src/audio/videoin.cpp core/src/audio/neural_nr.cpp core/src/audio/audio_cleanup.cpp core/src/audio/audio_control.cpp core/src/audio/voice_inversion.cpp) # transmit: modes, payloads, live voice/video, the TX session (tx.h)
 target_sources(dect2core PRIVATE core/src/tx/tx_params.cpp)   # transmit: the per-mode parameter table (tx_params.h)
-# scan: spur database and comb detector (pure logic, no radio code)
+# scan: session, radio pool, spur database, comb detector, lockout (pure logic, no radio code)
 file(GLOB DECT2_SCAN_SRC CONFIGURE_DEPENDS core/src/scan/*.cpp)
 target_sources(dect2core PRIVATE ${DECT2_SCAN_SRC})
 foreach(m ${DECT2_MODES})
@@ -586,9 +586,6 @@ target_link_libraries(dect2_msgdb PUBLIC dect2_sqlite dect2_automation)
 target_link_libraries(dect2core PUBLIC dect2_msgdb)
 # the session framework (docs/MODE-EXPERIENCE.md): the Session model, the SQLite session database, the store with its writer thread, privacy and retention.
 # Built into the core, and (for the standalone tests, which need no radio code) into a small library of its own with the one file of hashes it uses.
-# scan radio pool and scan session (pure logic, no radio code)
-file(GLOB DECT2_SCAN_SRC CONFIGURE_DEPENDS core/src/scan/*.cpp)
-target_sources(dect2core PRIVATE ${DECT2_SCAN_SRC})
 file(GLOB DECT2_SESSION_SRC CONFIGURE_DEPENDS core/src/session/*.cpp)
 target_sources(dect2core PRIVATE ${DECT2_SESSION_SRC})
 # the mode adapters (ADS-B, AIS, APRS, pagers -> sessions) need the receivers' telemetry types, so they live in the core only
