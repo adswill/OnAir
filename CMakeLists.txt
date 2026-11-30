@@ -1288,6 +1288,9 @@ if(DECT2_BUILD_TESTS)
   add_executable(test_nequickg_part2 tests/gnss/test_nequickg_part2.cpp)   # NeQuick-G part 2: solar, MODIP grid
   target_link_libraries(test_nequickg_part2 PRIVATE dect2core)
   add_test(NAME nequickg_part2 COMMAND test_nequickg_part2)
+  add_executable(test_nequickg_layers tests/gnss/test_nequickg_layers.cpp)   # NeQuick-G layers: foF2, foE, hmF2, NmF2 sanity
+  target_link_libraries(test_nequickg_layers PRIVATE dect2core)
+  add_test(NAME nequickg_layers COMMAND test_nequickg_layers)
   target_include_directories(test_scan_radio_pool PRIVATE core/include)
   add_test(NAME scan_radio_pool COMMAND test_scan_radio_pool)
   add_executable(test_family_mask tests/session/test_family_mask.cpp)
