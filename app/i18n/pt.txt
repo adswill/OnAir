@@ -3684,9 +3684,6 @@ DC spike	Pico DC
 What to do about the radio's own spike in the middle of the spectrum	O que fazer com o pico do próprio rádio no meio do espectro
 Antenna power	Alimentação da antena
 GNSS antennas	Antenas GNSS
-The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir, and please report it if it happens again. 	O módulo SoapyRemote não está nesta instalação do OnAir, por isso não consegue alcançar um rádio remoto. Reinstale o OnAir e avise se voltar a acontecer.
-The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir (or run brew install soapyremote), and please report it if it happens again. 	O módulo SoapyRemote não está nesta instalação do OnAir, por isso não consegue alcançar um rádio remoto. Reinstale o OnAir (ou execute brew install soapyremote) e avise se voltar a acontecer.
-SoapySDR here has no SoapyRemote client module, so it cannot reach a remote radio. Install it (Debian/Ubuntu: sudo apt install soapysdr-module-remote; 	Este SoapySDR não tem o módulo cliente SoapyRemote, por isso não consegue alcançar um rádio remoto. Instale-o (Debian/Ubuntu: sudo apt install soapysdr-module-remote;
 Look for ANAN / OpenHPSDR radios on this computer's networks again	Procurar outra vez rádios ANAN / OpenHPSDR nas redes deste computador
 searching for ANAN / OpenHPSDR radios…	a procurar rádios ANAN / OpenHPSDR…
 No ANAN / OpenHPSDR radio answered: type its address.	Nenhum rádio ANAN / OpenHPSDR respondeu: escreva o endereço dele.
@@ -3698,28 +3695,20 @@ Is its SDR transceiver app running? The search only looks on this computer's net
 The search only looks on this computer's networks. Is the radio on?	A procura só olha para as redes deste computador. O rádio está ligado?
 Device string	String do dispositivo
 Device string help	Ajuda da string do dispositivo
-The SoapySDR device arguments exactly as the driver wants them (key=value, comma separated), for radios that are not found by themselves: 	Os argumentos do dispositivo SoapySDR exatamente como o driver os quer (chave=valor, separados por vírgula), para rádios que não são encontrados sozinhos:
 About adding a PlutoSDR	Sobre a adição de um PlutoSDR
 About SDR++ server	Sobre o servidor SDR++
-SDR++ running as a server (sdrpp --server). It takes one client at a time: close SDR++'s own client first. 	SDR++ a correr como servidor (sdrpp --server). Aceita um cliente de cada vez: feche primeiro o cliente do próprio SDR++.
 About nRSP-ST	Sobre o nRSP-ST
-The nRSP-ST is reached through SDRconnect: run SDRconnect (or its headless build) on a computer with the WebSocket server on (port 5454) and its nRSP-ST selected, 	O nRSP-ST é alcançado através do SDRconnect: execute o SDRconnect (ou a sua versão sem interface) num computador com o servidor WebSocket ligado (porta 5454) e o nRSP-ST selecionado,
 About TCI	Sobre o TCI
-TCI: the Transceiver Control Interface of ExpertSDR3 (and SunSDR or other programs with a TCI server), port 50001. Turn its TCI server on and type 	TCI: a Transceiver Control Interface do ExpertSDR3 (e do SunSDR ou de outros programas com servidor TCI), porta 50001. Ligue lá o servidor TCI e escreva
 blank for the usual /ws/	vazio para o habitual /ws/
 About OpenWebRX	Sobre o OpenWebRX
-An OpenWebRX web SDR on the internet or your network (port 8073). OnAir takes the server's demodulated 12 kHz audio for the channel you tune (USB, LSB, AM or narrow FM, set under Radio settings), 	Um SDR web OpenWebRX na Internet ou na sua rede (porta 8073). O OnAir recebe o áudio de 12 kHz já demodulado pelo servidor para o canal sintonizado (USB, LSB, AM ou FM estreita, definido em Definições do rádio),
 About this stream	Sobre esta transmissão
 Skip bytes	Bytes a saltar
 About raw streams	Sobre transmissões em bruto
-A stream without a header is only I and Q, one after the other: say what they are and how fast they come. Nothing in it says the frequency, 	Uma transmissão sem cabeçalho é só I e Q, um a seguir ao outro: diga o que são e a que velocidade chegam. Nada nela indica a frequência,
 About KiwiSDR	Sobre o KiwiSDR
 KiwiSDR, Web-888 and UberSDR all speak the KiwiSDR protocol (UberSDR through its KiwiSDR-compatible endpoint), so they all connect here.	KiwiSDR, Web-888 e UberSDR falam todos o protocolo KiwiSDR (o UberSDR através do seu ponto de ligação compatível com KiwiSDR), por isso ligam-se todos aqui.
 About public receivers	Sobre os recetores públicos
-A KiwiSDR is a receiver on the internet that covers 0 to 30 MHz; OnAir takes its 12 kHz IQ stream. 	Um KiwiSDR é um recetor na Internet que cobre de 0 a 30 MHz; o OnAir recebe a sua transmissão IQ de 12 kHz.
 About remote drivers	Sobre os drivers remotos
 Server setup	Configuração do servidor
-On the radio's computer run SoapySDRServer --bind="0.0.0.0:55132" (port 55132, open it in the firewall). 	No computador do rádio execute SoapySDRServer --bind="0.0.0.0:55132" (porta 55132, abra-a na firewall).
 Search: r8600, icom, 3079 …	Pesquisar: r8600, icom, 3079 …
 Click, then type part of the name (r8600, icom, ft-991) or the Hamlib number (3079) to filter the list.	Clique e escreva parte do nome (r8600, icom, ft-991) ou o número Hamlib (3079) para filtrar a lista.
 The Hamlib model number (rigctl -l), typed directly. IC-R8600 is 3079, IC-7300 is 3073, 2 is a rigctld on the network.	O número de modelo Hamlib (rigctl -l), escrito diretamente. IC-R8600 é 3079, IC-7300 é 3073, 2 é um rigctld na rede.
@@ -4610,7 +4599,6 @@ Back to built-in##aptback	Voltar ao integrado##aptback
 Filter (on)	Filtro (ativo)
 Show only some stations: Class A, Class B, base stations, aids to navigation, groups of ship types, and countries	Mostrar só algumas estações: Classe A, Classe B, estações base, auxílios à navegação, grupos de tipos de navio e países
 Station class	Classe da estação
-Ship type (ships without a type heard yet are "Not received")	Tipo de navio (navios sem tipo ouvido ainda são "Não recebido")
 Country (flag state of the MMSI); none ticked shows all	País (Estado de bandeira do MMSI); sem nada marcado mostra tudo
 no station heard yet	nenhuma estação ouvida ainda
 Moving only (0.5 kn or more)	Só em movimento (0,5 nós ou mais)
@@ -4720,7 +4708,6 @@ All channels of	Todos os canais de
 Bars: mean level at each UTC hour (-5 to 25 dB); the outlined hour is now.	Barras: nível médio em cada hora UTC (-5 a 25 dB); a hora com contorno é a atual.
 Save TCX##anttcx	Guardar TCX##anttcx
 no sensor data yet	ainda sem dados de sensores
-Argos collects data from small transmitters (PTTs) on buoys, floats, animals and weather stations through low-orbit satellites. A PTT sends a burst every 	O Argos recolhe dados de pequenos transmissores (PTT) em bóias, flutuadores, animais e estações meteorológicas através de satélites em órbita baixa. Um PTT envia uma rajada a cada
 What Argos sends	O que o Argos envia
 other (not A2)	outro (não A2)
 Platform ID	ID da plataforma
@@ -4902,7 +4889,6 @@ Channel %s of %s: %.3f MHz, %g MHz wide.%s	Canal %s de %s: %.3f MHz, %g MHz de l
  Reallocated or analog-only today.	 Realocado ou só analógico hoje.
 Channels of %s. The frequency in the box is not on one of them. Change the region in the list.	Canais de %s. A frequência na caixa não está em nenhum deles. Mude a região na lista.
 Next channel of the plan	Próximo canal do plano
-TV channel. A channel number belongs to a standard and a country: channel 2 is 57 MHz in the US, 47-54 MHz is E2 in Europe. 	Canal de TV. Um número de canal pertence a uma norma e a um país: o canal 2 é 57 MHz nos EUA, 47-54 MHz é E2 na Europa.
 BGAN is the Inmarsat data service. This lists its forward carriers (the satellite to terminal side) and reads the system information each one broadcasts: which satellite, which spot beam, which network, how busy the return channels are. It does not decode voice or data, does not show who is connected, and has only been tested on signals made by the test generator, never on a real BGAN recording.	O BGAN é o serviço de dados da Inmarsat. Lista as suas portadoras de descida (do satélite para o terminal) e lê a informação de sistema que cada uma transmite: qual o satélite, qual o feixe localizado, qual a rede, quão ocupados estão os canais de retorno. Não descodifica voz nem dados, não mostra quem está ligado, e só foi testado com sinais feitos pelo gerador de testes, nunca numa gravação real de BGAN.
 Stop##bganscan	Parar##bganscan
 Scan 1525 - 1559 MHz##bgan	Pesquisar 1525 - 1559 MHz##bgan
@@ -4931,8 +4917,6 @@ GMR-2 class carriers	Portadoras da classe GMR-2
 FEC blocks good / bad	Blocos FEC bons / maus
 Group of carriers	Grupo de portadoras
 BGAN	BGAN
-Receive only: item trackers are recognised from their public advertisements. OnAir never connects to one, sends to one or reads its owner's data. 	Só receção: os localizadores de itens são reconhecidos pelos seus anúncios públicos. O OnAir nunca se liga a um, nunca envia para um nem lê os dados do seu dono.
-A tracker that stays near a fixed receiver, such as a neighbour's tag, is reported too, and the levels are the radio's own, not calibrated distances. 	Um localizador que fica perto de um recetor fixo, como a etiqueta de um vizinho, também é reportado, e os níveis são os do próprio rádio, não distâncias calibradas.
 no receiver	nenhum recetor
 no source	nenhuma fonte
 Pick a source	Escolha uma fonte
@@ -4974,7 +4958,6 @@ Rename	Mudar o nome
 Could not write 	Não foi possível escrever
 Not a workspace file: 	Não é um ficheiro de espaço de trabalho:
 Imported 	Importado
-Delete the workspace "%s"?	Apagar o espaço de trabalho "%s"?
 Delete it	Apagar
 Snap	Encaixar
 A moved or resized block settles on the grid and against the edges of the others	Um bloco movido ou redimensionado assenta na grelha e nas bordas dos outros
@@ -4984,7 +4967,6 @@ Lines from each radio source to the blocks that use it	Linhas de cada fonte de r
 Let go to put them into tabs	Largue para os pôr em separadores
 Workspace	Espaço de trabalho
 A blank canvas: add blocks (radio sources, spectrum, demodulators, audio, decoders, map, satellite tracker, rotator, transmitter ...) and arrange them as you like	Uma área em branco: adicione blocos (fontes de rádio, espetro, desmoduladores, áudio, descodificadores, mapa, seguidor de satélites, rotor, transmissor ...) e disponha-os como quiser
-A blank workspace. Add block (or a right click here) puts a block on the canvas: start with a Radio source, then a Spectrum and waterfall, a Decoder, a Demodulator and an Audio output that use it. 	Um espaço de trabalho em branco. Adicionar bloco (ou clique direito aqui) põe um bloco na área: comece com uma Fonte de rádio, depois um Espetro e cascata, um Descodificador, um Desmodulador e uma Saída de áudio que a usem.
 CATS: 9600 bd 2-FSK, the frequency is set in the tuning bar	CATS: 9600 bd 2-FSK, a frequência define-se na barra de sintonia
 no packet yet	ainda sem pacotes
 no position yet	ainda sem posição
@@ -5082,9 +5064,6 @@ plays	toca
 nothing	nada
 recorded	gravado
 radio centre	centro do rádio
-CIS-36-50 and CIS-50-50 (BEE, T-600): 2-FSK, 36 / 50 Bd idle and 50 / 100 Bd traffic, found automatically. The start word, the session key 	CIS-36-50 e CIS-50-50 (BEE, T-600): 2-FSK, 36 / 50 Bd em repouso e 50 / 100 Bd em tráfego, encontrados automaticamente. A palavra de início, a chave de sessão
-CIS-14 (AMOR): 2-FSK at 96 Bd. The 14-bit frame is found from its period and its fields are shown raw (state bits, two 5-bit words, 	CIS-14 (AMOR): 2-FSK a 96 Bd. A trama de 14 bits é encontrada pelo seu período e os seus campos são mostrados em bruto (bits de estado, duas palavras de 5 bits,
-CIS-12 (MS5, AT-3004D, FIRE): 12 carriers 700 - 2900 Hz at 120 Bd with a 3300 Hz pilot. Physical layer only: the pilot, the PSK order 	CIS-12 (MS5, AT-3004D, FIRE): 12 portadoras de 700 a 2900 Hz a 120 Bd com um piloto de 3300 Hz. Só camada física: o piloto, a ordem PSK
 CIS-36 (MFSK-36): identification only, from the tone count, the 40 Hz spacing and the 10 / 20 / 40 Bd tone rate.	CIS-36 (MFSK-36): só identificação, pelo número de tons, o espaçamento de 40 Hz e a taxa de tons de 10 / 20 / 40 Bd.
 CIS OFDM HDR modem (CIS-45, CIS-60, CIS-93): identification only, from the OFDM symbol, the carriers and the PSK order.	Modem CIS OFDM HDR (CIS-45, CIS-60, CIS-93): só identificação, pelo símbolo OFDM, as portadoras e a ordem PSK.
 CIS-128: identification only: about 128 OFDM carriers at about 21 Bd in 3 kHz (the 6 kHz form is not covered).	CIS-128: só identificação: cerca de 128 portadoras OFDM a cerca de 21 Bd em 3 kHz (a forma de 6 kHz não é coberta).
@@ -5334,7 +5313,6 @@ Free space plus the margin you enter: terrain and buildings are not modelled.	Es
 Ramp from dBm	Rampa a partir de dBm
 step dB	passo dB
 Steps to the target power	Passos até à potência alvo
-Set the level for each step with "Set the level for this power" and watch the SWR.	Defina o nível de cada passo com "Definir o nível desta potência" e observe a ROE.
 SWR you measured	ROE que mediu
 SWR %.2f: %.0f %% of the forward power is reflected. %s	ROE %.2f: %.0f %% da potência direta é refletida. %s
 No change needed.	Não é preciso mudar nada.
@@ -5358,7 +5336,6 @@ The lists know %d transmitter(s) of this ensemble (EId %04X), but not TII %d/%d.
 The ensemble sends transmitter positions (FIG 0/22), but none for this transmitter or its MainId.	O conjunto envia posições de transmissores (FIG 0/22), mas nenhuma para este transmissor ou o seu MainId.
 The ensemble does not send transmitter positions (FIG 0/22): few networks do, and later editions of the standard dropped it.	O conjunto não envia posições de transmissores (FIG 0/22): poucas redes o fazem, e edições posteriores da norma deixaram de o fazer.
 Where transmitter positions come from	De onde vêm as posições dos transmissores
-A DAB transmitter sends only its own TII code (MainId / SubId), not where it stands. Some networks also send a table of positions (FIG 0/22), 	Um transmissor DAB envia só o seu próprio código TII (MainId / SubId), não onde está. Algumas redes também enviam uma tabela de posições (FIG 0/22),
 position(s) from qt-dab's list left out (FMLIST data, not for sharing)	posição(ões) da lista do qt-dab deixada(s) de fora (dados FMLIST, não para partilhar)
 near MainId %d's reference point	perto do ponto de referência do MainId %d
 position sent by the ensemble	posição enviada pelo conjunto
@@ -5368,8 +5345,6 @@ What you can do:	O que pode fazer:
 qt-dab's transmitter list was found on this computer:	A lista de transmissores do qt-dab foi encontrada neste computador:
 use it	usar
 FMLIST's data, for personal use: OnAir reads it where it is and never copies, exports or shares it.	Dados da FMLIST, para uso pessoal: o OnAir lê-os no local e nunca os copia, exporta nem partilha.
-Have a transmitter list (qt-dab's .txdata.tii, or a CSV)? "import list..." below.	Tem uma lista de transmissores (qt-dab .txdata.tii, ou um CSV)? "importar lista..." abaixo.
-Know where a transmitter stands? Put it in your own list ("export heard", fill in, "import list..."), or share it with everyone: "share..." on its row (optional).	Sabe onde um transmissor está? Coloque-o na sua própria lista ("exportar ouvidos", preencha, "importar lista..."), ou partilhe-o com todos: "partilhar..." na sua linha (opcional).
 from your own file	do seu próprio ficheiro
 from qt-dab's list (FMLIST data, personal use)	da lista do qt-dab (dados FMLIST, uso pessoal)
 from the shared list (OnAir-channels, public domain)	da lista partilhada (OnAir-channels, domínio público)
@@ -5414,7 +5389,6 @@ Azimuth	Azimute
 Elevation (3D arrays)	Elevação (matrizes 3D)
 Null toward	Nulo para
 Waiting for samples.	A aguardar amostras.
-Look %.0f\xC2\xB0, beamwidth %.0f\xC2\xB0, noise gain %.1f dB	Olhar %.0f\xC2\xB0, largura do feixe %.0f\xC2\xB0, ganho de ruído %.1f dB
 Response toward the null: %.0f dB	Resposta para o nulo: %.0f dB
 KrakenSDR / KerberosSDR (USB)	KrakenSDR / KerberosSDR (USB)
 Dual AD9361 (RX1 + RX2, Pluto clone)	Dual AD9361 (RX1 + RX2, clone do Pluto)
@@ -5524,13 +5498,11 @@ trying	a tentar
 Try the rest again	Tentar o resto outra vez
 ISS HamTV preset	Predefinição ISS HamTV
 ISS HamTV: 2395 MHz, DVB-S, 2.0 Msym/s, FEC 1/2. Needs an S-band antenna and pass tracking; check ARISS for whether it is on.	ISS HamTV: 2395 MHz, DVB-S, 2,0 Msym/s, FEC 1/2. Precisa de uma antena de banda S e de seguimento de passagens; confirme na ARISS se está ativo.
-DVB-SH (satellite and terrestrial mobile TV, S band 2170 - 2200 MHz, also UHF and L band): the OFDM form (SH-A) and the TDM satellite form (SH-B) 	DVB-SH (TV móvel por satélite e terrestre, banda S 2170 - 2200 MHz, também UHF e banda L): a forma OFDM (SH-A) e a forma TDM por satélite (SH-B)
 TPS decoded	TPS descodificado
 OFDM found	OFDM encontrado
 Searching	A procurar
 Codewords ok/bad	Palavras-código ok/más
 SNR from the continual pilots (dB)	SNR a partir dos pilotos contínuos (dB)
-DVB-SH OFDM (SH-A): 1K, 2K, 4K or 8K carriers, QPSK or 16-QAM (also hierarchical), the 3GPP2 turbo code at rates 1/5 to 2/3, a bit 	DVB-SH OFDM (SH-A): portadoras de 1K, 2K, 4K ou 8K, QPSK ou 16-QAM (também hierárquico), o código turbo 3GPP2 com taxas de 1/5 a 2/3, um bit
 Start the receiver with DVB-SH selected.	Inicie o recetor com DVB-SH selecionado.
 channel width	largura do canal
 waveform	forma de onda
@@ -5660,10 +5632,39 @@ Not an IPv4 address, or already connected.	Não é um endereço IPv4, ou já est
 Link to RF channel	Ligar a EchoLink a um canal de rádio
 (off by default)	(desligado por padrão)
 Linking EchoLink to a radio	Ligar a EchoLink a um rádio
-A link sends what the radio receives to the EchoLink connection and transmits what EchoLink sends. Running a link or 	Uma ligação envia o que o rádio recebe para a ligação EchoLink e transmite o que a EchoLink envia. Executar uma ligação ou
 I understand, turn the link on	Compreendo, ligar a ligação
 Radio audio in (its speaker)	Entrada de áudio do rádio (o seu altifalante)
 Radio audio out (its microphone)	Saída de áudio do rádio (o seu microfone)
 Squelch (dBFS)	Squelch (dBFS)
 The radio's own VOX	O VOX do próprio rádio
 Hamlib (CAT, RTS or DTR)	Hamlib (CAT, RTS ou DTR)
+Keying	Codificação
+Hamlib model	Modelo Hamlib
+Port or host:port	Porta ou host:porta
+CAT command	Comando CAT
+RTS line	Linha RTS
+DTR line	Linha DTR
+PTT by	PTT por
+Tail (ms)	Cauda (ms)
+Transmit time-out (s, 0 = none)	Limite de transmissão (s, 0 = nenhum)
+EchoLink	EchoLink
+Log in and list stations	Iniciar sessão e listar estações
+Log out	Terminar sessão
+working...	a trabalhar...
+Account	Conta
+Connection	Ligação
+RF link	Ligação RF
+Proxy:	Proxy:
+UDP ports 5198 and 5199 must reach this computer (forward them on the router) for stations to hear you, or use a proxy (Advanced).	As portas UDP 5198 e 5199 têm de chegar a este computador (encaminhe-as no router) para as estações o ouvirem, ou use um proxy (Avançado).
+connecting...	a ligar...
+Payload (hex)	Carga útil (hex)
+Observation only: this radio never transmits WiFi, never deauthenticates and never captures passwords.	Só observação: este rádio nunca transmite WiFi, nunca desautentica e nunca captura palavras-passe.
+networks	redes
+clients	clientes
+Clients	Clientes
+Asked for	Pedido por
+no networks yet	ainda sem redes
+Show the strongest five	Mostrar as cinco mais fortes
+Networks per channel (bar) and the strongest signal seen on it (dBm). Few networks on a channel = a good one to use; channels 1, 6 and 11 do not overlap.	Redes por canal (barra) e o sinal mais forte visto nele (dBm). Poucas redes num canal = um bom para usar; os canais 1, 6 e 11 não se sobrepõem.
+Data (hex)	Dados (hex)
+Frame (hex)	Trama (hex)
