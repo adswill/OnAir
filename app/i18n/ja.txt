@@ -3697,9 +3697,6 @@ DC spike	DC スパイク
 What to do about the radio's own spike in the middle of the spectrum	スペクトラム中央にあるラジオ自身のスパイクへの対処
 Antenna power	アンテナ電源
 GNSS antennas	GNSS アンテナ
-The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir, and please report it if it happens again. 	この OnAir には SoapyRemote モジュールがないため、リモートのラジオに接続できません。OnAir を再インストールしてください。再発する場合は報告してください。 
-The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir (or run brew install soapyremote), and please report it if it happens again. 	この OnAir には SoapyRemote モジュールがないため、リモートのラジオに接続できません。OnAir を再インストールするか (または brew install soapyremote を実行)、再発する場合は報告してください。 
-SoapySDR here has no SoapyRemote client module, so it cannot reach a remote radio. Install it (Debian/Ubuntu: sudo apt install soapysdr-module-remote; 	この SoapySDR には SoapyRemote クライアントモジュールがないため、リモートのラジオに接続できません。インストールしてください (Debian/Ubuntu: sudo apt install soapysdr-module-remote; 
 Look for ANAN / OpenHPSDR radios on this computer's networks again	このコンピューターのネットワークで ANAN / OpenHPSDR ラジオを再度探す
 searching for ANAN / OpenHPSDR radios…	ANAN / OpenHPSDR ラジオを検索中…
 No ANAN / OpenHPSDR radio answered: type its address.	ANAN / OpenHPSDR ラジオが応答しません。アドレスを入力してください。
@@ -3711,28 +3708,20 @@ Is its SDR transceiver app running? The search only looks on this computer's net
 The search only looks on this computer's networks. Is the radio on?	検索はこのコンピューターのネットワークだけを対象にします。ラジオの電源は入っていますか？
 Device string	デバイス文字列
 Device string help	デバイス文字列のヘルプ
-The SoapySDR device arguments exactly as the driver wants them (key=value, comma separated), for radios that are not found by themselves: 	ドライバーが求める SoapySDR デバイス引数 (key=value、カンマ区切り) をそのまま入力します。自動で見つからないラジオ用です: 
 About adding a PlutoSDR	PlutoSDR の追加について
 About SDR++ server	SDR++ サーバーについて
-SDR++ running as a server (sdrpp --server). It takes one client at a time: close SDR++'s own client first. 	SDR++ をサーバーとして実行 (sdrpp --server)。同時に接続できるのは 1 台だけなので、先に SDR++ 自身のクライアントを閉じてください。 
 About nRSP-ST	nRSP-ST について
-The nRSP-ST is reached through SDRconnect: run SDRconnect (or its headless build) on a computer with the WebSocket server on (port 5454) and its nRSP-ST selected, 	nRSP-ST は SDRconnect 経由で接続します。WebSocket サーバー (ポート 5454) をオンにし、nRSP-ST を選んだ状態で SDRconnect (またはそのヘッドレス版) をコンピューターで実行してください。 
 About TCI	TCI について
-TCI: the Transceiver Control Interface of ExpertSDR3 (and SunSDR or other programs with a TCI server), port 50001. Turn its TCI server on and type 	TCI: ExpertSDR3 (または SunSDR など TCI サーバーを持つプログラム) の Transceiver Control Interface、ポート 50001。そのプログラムの TCI サーバーをオンにして入力してください。 
 blank for the usual /ws/	通常の /ws/ を使う場合は空欄
 About OpenWebRX	OpenWebRX について
-An OpenWebRX web SDR on the internet or your network (port 8073). OnAir takes the server's demodulated 12 kHz audio for the channel you tune (USB, LSB, AM or narrow FM, set under Radio settings), 	OpenWebRX のウェブ SDR (インターネットまたはネットワーク上、ポート 8073)。OnAir は同調したチャンネルについてサーバーの復調済み 12 kHz 音声を受け取ります (USB、LSB、AM、狭帯域 FM から、ラジオ設定で選択)。 
 About this stream	このストリームについて
 Skip bytes	読み飛ばすバイト数
 About raw streams	RAW ストリームについて
-A stream without a header is only I and Q, one after the other: say what they are and how fast they come. Nothing in it says the frequency, 	ヘッダーのないストリームは I と Q が交互に並んでいるだけです。何であるか、どれくらいの速さで届くかを指定してください。周波数はどこにも書かれていません。 
 About KiwiSDR	KiwiSDR について
 KiwiSDR, Web-888 and UberSDR all speak the KiwiSDR protocol (UberSDR through its KiwiSDR-compatible endpoint), so they all connect here.	KiwiSDR、Web-888、UberSDR はいずれも KiwiSDR プロトコルで通信するため、ここで接続できます (UberSDR は KiwiSDR 互換のエンドポイント経由)。
 About public receivers	公開受信機について
-A KiwiSDR is a receiver on the internet that covers 0 to 30 MHz; OnAir takes its 12 kHz IQ stream. 	KiwiSDR はインターネット上の受信機で、0 〜 30 MHz をカバーします。OnAir はその 12 kHz IQ ストリームを受け取ります。 
 About remote drivers	リモートドライバーについて
 Server setup	サーバーの設定
-On the radio's computer run SoapySDRServer --bind="0.0.0.0:55132" (port 55132, open it in the firewall). 	ラジオのコンピューターで SoapySDRServer --bind="0.0.0.0:55132" を実行します (ポート 55132。ファイアウォールで開放してください)。 
 Search: r8600, icom, 3079 …	検索: r8600、icom、3079 …
 Click, then type part of the name (r8600, icom, ft-991) or the Hamlib number (3079) to filter the list.	名前の一部 (r8600、icom、ft-991) またはハムリブ番号 (3079) を入力して一覧を絞り込みます。
 The Hamlib model number (rigctl -l), typed directly. IC-R8600 is 3079, IC-7300 is 3073, 2 is a rigctld on the network.	Hamlib のモデル番号 (rigctl -l) を直接入力します。IC-R8600 は 3079、IC-7300 は 3073、2 はネットワーク上の rigctld です。
