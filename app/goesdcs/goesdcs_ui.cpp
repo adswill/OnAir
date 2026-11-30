@@ -12,7 +12,11 @@
 #include "dect2/goesdcs/hrdcp_proto.h"
 #include "dect2/goesdcs/goesdcs_proto.h"
 #include "dect2/goesdcs/goesdcs_tel.h"
+#include "dect2/goesdcs/dcs_names.h"
 #include <algorithm>
+#include <filesystem>
+#include <fstream>
+#include <sstream>
 #include <cmath>
 #include <cstdarg>
 #include <cstdio>
@@ -80,6 +84,42 @@ std::string oneLine(const std::string& s, size_t n) {
 }
 
 std::string logFile() { return plat::dataDir() + (gHr ? "/hrdcp.csv" : "/goes_dcs.csv"); }
+
+// Platform names (dcs_names.h): the CSV kept in the data folder, read once and replaced by Import.
+dect2::dcs::StationNames gNames;
+bool gNamesLoaded = false;
+bool gNamesErr = false;
+std::string gNamesMsg;
+std::string namesFile() { return plat::dataDir() + "/dcs_names.csv"; }
+std::filesystem::path fsPath(const std::string& s) { return std::filesystem::path(reinterpret_cast<const char8_t*>(s.c_str())); }
+dect2::dcs::StationNames& names() {
+    if (!gNamesLoaded) {
+        gNamesLoaded = true;
+        std::ifstream in(fsPath(namesFile()), std::ios::binary);
+        if (in) { std::stringstream ss; ss << in.rdbuf(); gNames.loadText(ss.str()); }
+    }
+    return gNames;
+}
+std::string platLabel(uint32_t address) { return names().label(dect2::dcs::addressHex(address)); }
+
+void importNames() {
+    const std::string path = openFileDialog();
+    if (path.empty()) return;
+    std::ifstream in(fsPath(path), std::ios::binary);
+    std::stringstream ss;
+    if (in) ss << in.rdbuf();
+    dect2::dcs::StationNames t;
+    if (!in || !t.loadText(ss.str())) { gNamesErr = true; gNamesMsg = tr("No platform rows found: use address, name, lat, lon, agency."); return; }
+    std::ofstream out(fsPath(namesFile()), std::ios::binary);
+    out << ss.str();
+    gNames = std::move(t);
+    gNamesLoaded = true;
+    gNamesErr = false;
+    char b[160];
+    const char* fmt = tr("Loaded %zu platform names (%zu rows skipped).");
+    std::snprintf(b, sizeof b, fmt, gNames.size(), gNames.skipped());
+    gNamesMsg = b;
+}
 
 void pushSettings(App& a) {
     if (S.thr != S.pushedThr) { if (gHr) a.engine.hrdcp().setThresholdDb(S.thr); else a.engine.goesdcs().setThresholdDb(S.thr); S.pushedThr = S.thr; }
@@ -150,7 +190,7 @@ void reportsView(App& a) {
             ImGui::TableNextRow();
             ImGui::TableNextColumn();
             if (ImGui::Selectable((stamp(m.wallTime) + "##" + std::to_string(m.id)).c_str(), S.sel == m.id, ImGuiSelectableFlags_SpanAllColumns)) S.sel = m.id;
-            ImGui::TableNextColumn(); ImGui::PushFont(a.mono, 0); ImGui::TextUnformatted(dect2::dcs::addressHex(m.address).c_str()); ImGui::PopFont();
+            ImGui::TableNextColumn(); ImGui::PushFont(a.mono, 0); ImGui::TextUnformatted(platLabel(m.address).c_str()); ImGui::PopFont();
             ImGui::TableNextColumn(); if (m.channel) ImGui::Text("%d", m.channel); else ImGui::TextDisabled("-");
             ImGui::TableNextColumn(); if (m.sequence >= 0) ImGui::Text("#%d", m.sequence); else ImGui::Text("%d bps", m.bps);
             ImGui::TableNextColumn(); ImGui::Text("%.0f dB", (double)m.snrDb);
@@ -161,7 +201,7 @@ void reportsView(App& a) {
     for (const auto& m : t.messages) {
         if (m.id != S.sel) continue;
         ImGui::Spacing();
-        ImGui::Text("%s UTC  %s", stamp(m.wallTime).c_str(), dect2::dcs::addressHex(m.address).c_str());
+        ImGui::Text("%s UTC  %s", stamp(m.wallTime).c_str(), platLabel(m.address).c_str());
         if (m.channel) kvRow(a, tr("channel"), "%s %d, %.4f MHz", dect2::dcs::planName((dect2::dcs::Plan)m.plan), m.channel, m.freqHz / 1e6);
         else if (m.freqAbsolute) kvRow(a, tr("channel"), "%.4f MHz", m.freqHz / 1e6);
         else kvRow(a, tr("channel"), "%+.0f Hz from the centre", m.freqHz);
@@ -191,6 +231,11 @@ void reportsView(App& a) {
 }
 
 void platformsView(App& a) {
+    if (ImGui::Button(tr("Import names...##dcsnm"))) importNames();
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Loads a CSV of platform names: address (8 hex digits), name, latitude, longitude, agency. The file is kept in the data folder, and the names replace the addresses."));
+    ImGui::SameLine();
+    ImGui::TextDisabled("%zu", names().size());
+    if (!gNamesMsg.empty()) { if (gNamesErr) ImGui::TextColored(pal::warnAmber(), "%s", gNamesMsg.c_str()); else ImGui::TextDisabled("%s", gNamesMsg.c_str()); }
     if (!live(a)) { ImGui::TextDisabled("%s", a.engine.running() ? tr("starting") : tr("start the receiver to see the platforms")); return; }
     const dect2::DcsTelemetry& t = T(a);
     ImGui::TextDisabled("%s", tr("platforms heard, the most recent first"));
@@ -201,7 +246,7 @@ void platformsView(App& a) {
         ImGui::TableHeadersRow();
         for (const auto& p : t.platforms) {
             ImGui::TableNextRow();
-            ImGui::TableNextColumn(); ImGui::PushFont(a.mono, 0); ImGui::TextUnformatted(dect2::dcs::addressHex(p.address).c_str()); ImGui::PopFont();
+            ImGui::TableNextColumn(); ImGui::PushFont(a.mono, 0); ImGui::TextUnformatted(platLabel(p.address).c_str()); ImGui::PopFont();
             ImGui::TableNextColumn(); ImGui::Text("%u", p.count);
             ImGui::TableNextColumn(); ImGui::TextUnformatted(stamp(p.lastTime).c_str());
             ImGui::TableNextColumn(); if (p.channel) ImGui::Text("%d", p.channel); else ImGui::TextDisabled("-");
@@ -290,7 +335,7 @@ void list(App& a) {
     ImGui::Text("%llu %s", (unsigned long long)t.blocksOk, tr("reports"));
     ImGui::PushFont(a.mono, 0);
     int n = 0;
-    for (const auto& m : t.messages) { if (n++ >= 10) break; ImGui::Text("%s %s", clock(m.wallTime).c_str(), dect2::dcs::addressHex(m.address).c_str()); }
+    for (const auto& m : t.messages) { if (n++ >= 10) break; ImGui::Text("%s %s", clock(m.wallTime).c_str(), platLabel(m.address).c_str()); }
     ImGui::PopFont();
 }
 
