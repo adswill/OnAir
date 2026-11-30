@@ -4944,3 +4944,153 @@ Could not write 	No se pudo escribir
 Not a workspace file: 	No es un archivo de espacio de trabajo:
 Imported 	Importado
 Delete the workspace "%s"?	¿Eliminar el espacio de trabajo "%s"?
+Unsure: 	Sin confirmar:
+. Still listening...	. Sigue escuchando...
+Delete it	Eliminarlo
+Snap	Ajustar
+A moved or resized block settles on the grid and against the edges of the others	Un bloque movido o redimensionado se ajusta a la cuadrícula y a los bordes de los demás
+grid	cuadrícula
+Links	Enlaces
+Lines from each radio source to the blocks that use it	Líneas desde cada fuente de radio hasta los bloques que la usan
+Let go to put them into tabs	Suelte para colocarlos en pestañas
+Workspace	Espacio de trabajo
+A blank canvas: add blocks (radio sources, spectrum, demodulators, audio, decoders, map, satellite tracker, rotator, transmitter ...) and arrange them as you like	Un lienzo en blanco: añada bloques (fuentes de radio, espectro, demoduladores, audio, decodificadores, mapa, seguidor de satélites, rotador, transmisor ...) y organícelos como quiera
+CATS: 9600 bd 2-FSK, the frequency is set in the tuning bar	CATS: 2-FSK a 9600 bd, la frecuencia se fija en la barra de sintonía
+no packet yet	aún no hay paquetes
+no position yet	aún no hay posición
+needs two packets with a position	necesita dos paquetes con posición
+Upload to FELiNET (aprs.fi)	Subir a FELiNET (aprs.fi)
+Sends the CATS packets you receive to felinet.cats.radio, which feeds aprs.fi. This uploads what you receive to a public service. Uses your callsign from Settings > Station.	Envía los paquetes CATS que recibe a felinet.cats.radio, que alimenta aprs.fi. Esto sube lo que recibe a un servicio público. Usa su indicativo de Ajustes > Estación.
+This build has no TLS, so the upload is not available.	Esta versión no tiene TLS, así que la subida no está disponible.
+Set your callsign in Settings > Station first.	Primero indique su indicativo en Ajustes > Estación.
+FELiNET	FELiNET
+connected	conectado
+not connected	no conectado
+Base stations heard in this 1.25 MHz channel by their pilot, with the system identity and time from their Sync Channel.	Estaciones base escuchadas en este canal de 1,25 MHz por su piloto, con la identidad del sistema y la hora de su canal de sincronización.
+Start the receiver with this mode selected.	Inicie el receptor con este modo seleccionado.
+Band class %d	Clase de banda %d
+Carrier offset	Desfase de portadora
+Paging channel	Canal de llamada
+System time	Hora del sistema
+Extended paging channel: ch %d	Canal de llamada extendido: canal %d
+Local time %s (offset %+.1f h%s), %d leap seconds	Hora local %s (desfase %+.1f h%s), %d segundos intercalares
+, daylight saving	, horario de verano
+base stations	estaciones base
+scans	búsquedas
+LTE-M: SIB1-BR sent (schedulingInfoSIB1-BR %d: %d repetitions, %d bit transport block)%s	LTE-M: SIB1-BR enviado (schedulingInfoSIB1-BR %d: %d repeticiones, bloque de transporte de %d bits)%s
+, system information unchanged	, información del sistema sin cambios
+Max power %s, CSG %s, IMS emergency %s	Potencia máxima %s, CSG %s, emergencia IMS %s
+TDD: uplink-downlink config %d, special subframe config %d	TDD: configuración uplink-downlink %d, configuración de subtrama especial %d
+Access barring: emergency calls %s	Restricción de acceso: llamadas de emergencia %s
+barred	restringido
+Access barring, signalling: %s	Restricción de acceso, señalización: %s
+Access barring, data: %s	Restricción de acceso, datos: %s
+UTRA FDD carriers: %d, T-Reselection %d s	Portadoras UTRA FDD: %d, T-Reselección %d s
+UTRA TDD carriers: %d	Portadoras UTRA TDD: %d
+GERAN reselection: %d s	Reselección GERAN: %d s
+GERAN %s ARFCN %s (prio %s, Qrxlevmin %d dBm)	GERAN %s ARFCN %s (prioridad %s, Qrxlevmin %d dBm)
+MBMS areas: %d	Áreas MBMS: %d
+Area %d: MCCH every %d frames at offset %d, changes every %d frames, MCS %d, non-MBSFN %d symbols	Área %d: MCCH cada %d tramas con desfase %d, cambia cada %d tramas, MCS %d, símbolos no MBSFN %d
+SIB14 EAB, all PLMNs: category %s, barred %s	SIB14 EAB, todos los PLMN: categoría %s, restringido %s
+SIB14 EAB %s: category %s, barred %s	SIB14 EAB %s: categoría %s, restringido %s
+SIB14 EAB %s: not set	SIB14 EAB %s: sin definir
+SIB14 EAB signal threshold index %d	Índice de umbral de señal SIB14 EAB %d
+Black-listed PCIs: %s	PCI en lista negra: %s
+No public warning received. Cells broadcast these only while an alert or a test is active.	No se ha recibido ningún aviso público. Las celdas solo emiten estos avisos mientras hay una alerta o una prueba activa.
+unlisted identifier	identificador no listado
+Plan	Plan
+Auto: 	Automático:
+Auto: follow the location setting	Automático: seguir el ajuste de ubicación
+The channel plan of the service for your region. Automatic takes it from the country or position set in the setup; the channel numbers and frequencies differ between regions.	El plan de canales del servicio para su región. Automático lo toma del país o de la posición definidos en la configuración; los números y frecuencias de canal varían según la región.
+Tune the radio yourself	Sintonice la radio usted mismo
+Tunes the radio to the middle of the band (or the bottom 8 MHz of a wide one). The VHF bands use 25 kHz channels; the UHF bands use 100 kHz cells. Move the radio with the frequency box to look at another part of a wide band.	Sintoniza la radio en el centro de la banda (o en los 8 MHz inferiores de una banda ancha). Las bandas VHF usan canales de 25 kHz; las UHF usan celdas de 100 kHz. Mueva la radio con el cuadro de frecuencia para ver otra parte de una banda ancha.
+Automatic: the strongest open channel	Automático: el canal abierto más fuerte
+Pick a channel. With a wide radio every channel of the span is followed at once and this chooses the one you hear.	Elija un canal. Con una radio de banda ancha se siguen a la vez todos los canales del espectro y esto elige el que usted oye.
+Automatic decides from the signal on each transmission: a constant envelope is FM, a carrier with a changing envelope is AM, no carrier is single sideband (USB or LSB from the side the energy is on). Pick one to force it.	Automático decide según la señal de cada transmisión: una envolvente constante es FM, una portadora con envolvente variable es AM y sin portadora es banda lateral única (USB o LSB, según el lado donde esté la energía). Elija uno para forzarlo.
+0 opens at the weakest signal, higher wants a cleaner one. FM channels open on the drop of the noise, AM and single sideband channels on the carrier finder's threshold.	0 abre con la señal más débil; un valor más alto exige una más limpia. Los canales FM se abren con la caída del ruido; los de AM y banda lateral única, con el umbral del buscador de portadora.
+De-emphasis##chvde	Desénfasis##chvde
+FM radios send pre-emphasised audio (6 dB per octave, 750 us); this takes it out. Off gives flat audio.	Las radios FM envían audio preenfatizado (6 dB por octava, 750 us); esto lo quita. Desactivado da audio plano.
+Scan##chvscan	Búsqueda##chvscan
+Steps the radio through the chosen frequencies and stays on one while it is on the air.	Recorre con la radio las frecuencias elegidas y se queda en una mientras esté en el aire.
+Plays the first of the chosen channels that opens, stays on it until it has been quiet for the hang time, then goes on.	Reproduce el primero de los canales elegidos que se abra, se queda en él hasta que lleve en silencio el tiempo de retención y luego sigue.
+Channels...##chvsl	Canales...##chvsl
+All	Todos
+None	Ninguno
+Record##chvrec	Grabar##chvrec
+One WAV file per transmission, for every channel of the span: time, channel and frequency in the name.	Un archivo WAV por transmisión, para cada canal del espectro: hora, canal y frecuencia en el nombre.
+MDC-1200 is the 1200 bit/s data burst of Motorola radios that sends the unit ID when the key is pressed or released. Any FM carrier in the span is followed; the ID appears in the list below. FleetSync (Kenwood) has its own mode.	MDC-1200 es la ráfaga de datos de 1200 bit/s de las radios Motorola que envía el ID de unidad al pulsar o soltar la tecla. Se sigue cualquier portadora FM del espectro; el ID aparece en la lista de abajo. FleetSync (Kenwood) tiene su propio modo.
+FleetSync is the 1200 bit/s data burst of Kenwood radios that sends the fleet and unit number at the start of a transmission (FleetSync and FleetSync II). Any FM carrier in the span is followed; each burst appears in the list below. Only the fleet and unit number are decoded: the message type, status text and position bits of the burst are shown as raw words because their layout is not published.	FleetSync es la ráfaga de datos de 1200 bit/s de las radios Kenwood que envía el número de flota y de unidad al inicio de una transmisión (FleetSync y FleetSync II). Se sigue cualquier portadora FM del espectro; cada ráfaga aparece en la lista de abajo. Solo se decodifican el número de flota y de unidad: el tipo de mensaje, el texto de estado y los bits de posición se muestran como palabras en bruto porque su formato no está publicado.
+Finds wireless microphone transmitters: wide FM carriers (about 40 to 200 kHz) in the UHF bands of your region, and narrow FM ones (25 kHz channels) in the VHF bands 169 - 171, 173.8 - 175.0 and 174 - 216 MHz. Pick a band to tune the radio to it. Click a candidate to listen. Many systems compress the audio (companding), which sounds harsh and breathing without the matching expander; digital systems show as wide carriers that are not FM.	Busca transmisores de micrófonos inalámbricos: portadoras FM anchas (unos 40 a 200 kHz) en las bandas UHF de su región, y portadoras FM estrechas (canales de 25 kHz) en las bandas VHF 169 - 171, 173,8 - 175,0 y 174 - 216 MHz. Elija una banda para sintonizar la radio. Haga clic en un candidato para escucharlo. Muchos sistemas comprimen el audio (compansión), que suena áspero y con fluctuaciones sin el expansor correspondiente; los sistemas digitales aparecen como portadoras anchas que no son FM.
+Automatic: the strongest open channel plays. Click a channel in the list to listen to it.	Automático: suena el canal abierto más fuerte. Haga clic en un canal de la lista para escucharlo.
+Listen on	Escuchar en
+On the air at minutes	En el aire a los minutos
+past the hour (5 minute slots, UTC)	pasada la hora (franjas de 5 minutos, UTC)
+Only channels that are active or heard##chvoa	Solo canales activos o escuchados##chvoa
+carriers followed	portadoras seguidas
+start the receiver: a wide radio follows every channel at once	inicie el receptor: una radio de banda ancha sigue todos los canales a la vez
+Tone	Tono
+Total	Total
+off the plan	fuera del plan
+not on the air now	no está en el aire ahora
+OPEN	ABIERTO
+no call yet	aún no hay llamada
+no MDC-1200 burst heard yet	aún no se ha escuchado ninguna ráfaga MDC-1200
+Unit ID	ID de unidad
+Argument	Argumento
+Meaning	Significado
+no FleetSync burst heard yet	aún no se ha escuchado ninguna ráfaga FleetSync
+Fleet	Flota
+Raw words	Palabras en bruto
+start the receiver with a wide radio (10 Msps or more)	inicie el receptor con una radio de banda ancha (10 Msps o más)
+no candidate yet: tune the radio to the middle of a microphone band and switch the microphone on	aún no hay candidatos: sintonice la radio en el centro de una banda de micrófonos y encienda el micrófono
+analog FM	FM analógica
+not FM (digital?)	no es FM (¿digital?)
+MDC-1200 IDs	IDs MDC-1200
+FleetSync IDs	IDs FleetSync
+plan	plan
+plays	reproduce
+nothing	nada
+recorded	grabado
+radio centre	centro de la radio
+CIS-36 (MFSK-36): identification only, from the tone count, the 40 Hz spacing and the 10 / 20 / 40 Bd tone rate.	CIS-36 (MFSK-36): solo identificación, a partir del número de tonos, la separación de 40 Hz y la velocidad de tono de 10 / 20 / 40 Bd.
+CIS OFDM HDR modem (CIS-45, CIS-60, CIS-93): identification only, from the OFDM symbol, the carriers and the PSK order.	Módem OFDM HDR CIS (CIS-45, CIS-60, CIS-93): solo identificación, a partir del símbolo OFDM, las portadoras y el orden PSK.
+CIS-128: identification only: about 128 OFDM carriers at about 21 Bd in 3 kHz (the 6 kHz form is not covered).	CIS-128: solo identificación: unas 128 portadoras OFDM a unos 21 Bd en 3 kHz (la forma de 6 kHz no está cubierta).
+CIS-3000: identification only: a single 8-PSK carrier at 3000 Bd.	CIS-3000: solo identificación: una única portadora 8-PSK a 3000 Bd.
+Tune the dial frequency, upper sideband. Checked on simulated signals only.	Sintonice la frecuencia de dial, banda lateral superior. Probado solo con señales simuladas.
+read	leído
+failed a check	no superó una comprobación
+Events	Eventos
+Speed (Bd, 0 = automatic)	Velocidad (Bd, 0 = automático)
+Shift (Hz, 0 = automatic)	Desplazamiento (Hz, 0 = automático)
+The Dropbox link with the ready-built codec files is posted in the Discord: download the files for your system, put them in the codecs folder and press Look again.	El enlace de Dropbox con los archivos de códec ya compilados se publica en Discord: descargue los archivos para su sistema, colóquelos en la carpeta de códecs y pulse Buscar de nuevo.
+Look again##wizcodecs	Buscar de nuevo##wizcodecs
+Copy build command##wizcodecs	Copiar comando de compilación##wizcodecs
+Libraries OnAir can use when you add them. Put the file in the codecs folder; it survives updates. Get each one only from its official page below: a DLL from an unofficial site can be malware.	Bibliotecas que OnAir puede usar cuando las añada. Coloque el archivo en la carpeta de códecs; se conserva tras las actualizaciones. Obtenga cada una solo desde su página oficial de abajo: una DLL de un sitio no oficial puede ser malware.
+File names	Nombres de archivo
+Put it in	Colóquelo en
+Official source	Fuente oficial
+Found	Encontrado
+Hover a line for the file names, the folder and the official source.	Pase el cursor sobre una línea para ver los nombres de archivo, la carpeta y la fuente oficial.
+Look again##optlibs	Buscar de nuevo##optlibs
+Full list and where to get them	Lista completa y dónde obtenerlas
+Start the receiver.	Inicie el receptor.
+Listening for 16 equally spaced carriers. CP16 is read by eye on a waterfall: the picture appears here once the carriers and their rows are found (about 10 seconds of signal).	Escuchando 16 portadoras equiespaciadas. CP16 se lee a simple vista en una cascada: la imagen aparece aquí cuando se encuentran las portadoras y sus filas (unos 10 segundos de señal).
+Dot size	Tamaño del punto
+Characters read	Caracteres leídos
+None yet.	Ninguno todavía.
+Read by matching the dots against the font. The picture above is what was received; trust it over the characters when they differ.	Se lee comparando los puntos con la fuente. La imagen de arriba es lo recibido; confíe en ella antes que en los caracteres si difieren.
+Lowest carrier	Portadora más baja
+spacing	separación
+Row	Fila
+a character	un carácter
+Lower sideband	Banda lateral inferior
+Upper sideband	Banda lateral superior
+contrast	contraste
+Fixed parameters (instead of measuring them)	Parámetros fijos (en lugar de medirlos)
+Lowest carrier (Hz)	Portadora más baja (Hz)
+Spacing (Hz)	Separación (Hz)
+Seconds a character	Segundos por carácter
+Read characters	Caracteres leídos
+Font: CP16 stations send 16 x 16 dot characters, usually from an HZK16 font. The characters are read best with the sender's font: choose an HZK16 file or a .ttf / .otf here. Empty: the bundled Noto Sans CJK SC, drawn at 16 dots.	Fuente: las estaciones CP16 envían caracteres de 16 x 16 puntos, normalmente de una fuente HZK16. Los caracteres se leen mejor con la fuente del emisor: elija aquí un archivo HZK16 o un .ttf / .otf. Vacío: la Noto Sans CJK SC incluida, dibujada a 16 puntos.
+Font file	Archivo de fuente
+Browse…##cp16font	Examinar…##cp16font

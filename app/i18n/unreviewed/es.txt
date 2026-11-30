@@ -1294,3 +1294,153 @@ Could not write
 Not a workspace file: 
 Imported 
 Delete the workspace "%s"?
+Unsure: 
+. Still listening...
+Delete it
+Snap
+A moved or resized block settles on the grid and against the edges of the others
+grid
+Links
+Lines from each radio source to the blocks that use it
+Let go to put them into tabs
+Workspace
+A blank canvas: add blocks (radio sources, spectrum, demodulators, audio, decoders, map, satellite tracker, rotator, transmitter ...) and arrange them as you like
+CATS: 9600 bd 2-FSK, the frequency is set in the tuning bar
+no packet yet
+no position yet
+needs two packets with a position
+Upload to FELiNET (aprs.fi)
+Sends the CATS packets you receive to felinet.cats.radio, which feeds aprs.fi. This uploads what you receive to a public service. Uses your callsign from Settings > Station.
+This build has no TLS, so the upload is not available.
+Set your callsign in Settings > Station first.
+FELiNET
+connected
+not connected
+Base stations heard in this 1.25 MHz channel by their pilot, with the system identity and time from their Sync Channel.
+Start the receiver with this mode selected.
+Band class %d
+Carrier offset
+Paging channel
+System time
+Extended paging channel: ch %d
+Local time %s (offset %+.1f h%s), %d leap seconds
+, daylight saving
+base stations
+scans
+LTE-M: SIB1-BR sent (schedulingInfoSIB1-BR %d: %d repetitions, %d bit transport block)%s
+, system information unchanged
+Max power %s, CSG %s, IMS emergency %s
+TDD: uplink-downlink config %d, special subframe config %d
+Access barring: emergency calls %s
+barred
+Access barring, signalling: %s
+Access barring, data: %s
+UTRA FDD carriers: %d, T-Reselection %d s
+UTRA TDD carriers: %d
+GERAN reselection: %d s
+GERAN %s ARFCN %s (prio %s, Qrxlevmin %d dBm)
+MBMS areas: %d
+Area %d: MCCH every %d frames at offset %d, changes every %d frames, MCS %d, non-MBSFN %d symbols
+SIB14 EAB, all PLMNs: category %s, barred %s
+SIB14 EAB %s: category %s, barred %s
+SIB14 EAB %s: not set
+SIB14 EAB signal threshold index %d
+Black-listed PCIs: %s
+No public warning received. Cells broadcast these only while an alert or a test is active.
+unlisted identifier
+Plan
+Auto: 
+Auto: follow the location setting
+The channel plan of the service for your region. Automatic takes it from the country or position set in the setup; the channel numbers and frequencies differ between regions.
+Tune the radio yourself
+Tunes the radio to the middle of the band (or the bottom 8 MHz of a wide one). The VHF bands use 25 kHz channels; the UHF bands use 100 kHz cells. Move the radio with the frequency box to look at another part of a wide band.
+Automatic: the strongest open channel
+Pick a channel. With a wide radio every channel of the span is followed at once and this chooses the one you hear.
+Automatic decides from the signal on each transmission: a constant envelope is FM, a carrier with a changing envelope is AM, no carrier is single sideband (USB or LSB from the side the energy is on). Pick one to force it.
+0 opens at the weakest signal, higher wants a cleaner one. FM channels open on the drop of the noise, AM and single sideband channels on the carrier finder's threshold.
+De-emphasis##chvde
+FM radios send pre-emphasised audio (6 dB per octave, 750 us); this takes it out. Off gives flat audio.
+Scan##chvscan
+Steps the radio through the chosen frequencies and stays on one while it is on the air.
+Plays the first of the chosen channels that opens, stays on it until it has been quiet for the hang time, then goes on.
+Channels...##chvsl
+All
+None
+Record##chvrec
+One WAV file per transmission, for every channel of the span: time, channel and frequency in the name.
+MDC-1200 is the 1200 bit/s data burst of Motorola radios that sends the unit ID when the key is pressed or released. Any FM carrier in the span is followed; the ID appears in the list below. FleetSync (Kenwood) has its own mode.
+FleetSync is the 1200 bit/s data burst of Kenwood radios that sends the fleet and unit number at the start of a transmission (FleetSync and FleetSync II). Any FM carrier in the span is followed; each burst appears in the list below. Only the fleet and unit number are decoded: the message type, status text and position bits of the burst are shown as raw words because their layout is not published.
+Finds wireless microphone transmitters: wide FM carriers (about 40 to 200 kHz) in the UHF bands of your region, and narrow FM ones (25 kHz channels) in the VHF bands 169 - 171, 173.8 - 175.0 and 174 - 216 MHz. Pick a band to tune the radio to it. Click a candidate to listen. Many systems compress the audio (companding), which sounds harsh and breathing without the matching expander; digital systems show as wide carriers that are not FM.
+Automatic: the strongest open channel plays. Click a channel in the list to listen to it.
+Listen on
+On the air at minutes
+past the hour (5 minute slots, UTC)
+Only channels that are active or heard##chvoa
+carriers followed
+start the receiver: a wide radio follows every channel at once
+Tone
+Total
+off the plan
+not on the air now
+OPEN
+no call yet
+no MDC-1200 burst heard yet
+Unit ID
+Argument
+Meaning
+no FleetSync burst heard yet
+Fleet
+Raw words
+start the receiver with a wide radio (10 Msps or more)
+no candidate yet: tune the radio to the middle of a microphone band and switch the microphone on
+analog FM
+not FM (digital?)
+MDC-1200 IDs
+FleetSync IDs
+plan
+plays
+nothing
+recorded
+radio centre
+CIS-36 (MFSK-36): identification only, from the tone count, the 40 Hz spacing and the 10 / 20 / 40 Bd tone rate.
+CIS OFDM HDR modem (CIS-45, CIS-60, CIS-93): identification only, from the OFDM symbol, the carriers and the PSK order.
+CIS-128: identification only: about 128 OFDM carriers at about 21 Bd in 3 kHz (the 6 kHz form is not covered).
+CIS-3000: identification only: a single 8-PSK carrier at 3000 Bd.
+Tune the dial frequency, upper sideband. Checked on simulated signals only.
+read
+failed a check
+Events
+Speed (Bd, 0 = automatic)
+Shift (Hz, 0 = automatic)
+The Dropbox link with the ready-built codec files is posted in the Discord: download the files for your system, put them in the codecs folder and press Look again.
+Look again##wizcodecs
+Copy build command##wizcodecs
+Libraries OnAir can use when you add them. Put the file in the codecs folder; it survives updates. Get each one only from its official page below: a DLL from an unofficial site can be malware.
+File names
+Put it in
+Official source
+Found
+Hover a line for the file names, the folder and the official source.
+Look again##optlibs
+Full list and where to get them
+Start the receiver.
+Listening for 16 equally spaced carriers. CP16 is read by eye on a waterfall: the picture appears here once the carriers and their rows are found (about 10 seconds of signal).
+Dot size
+Characters read
+None yet.
+Read by matching the dots against the font. The picture above is what was received; trust it over the characters when they differ.
+Lowest carrier
+spacing
+Row
+a character
+Lower sideband
+Upper sideband
+contrast
+Fixed parameters (instead of measuring them)
+Lowest carrier (Hz)
+Spacing (Hz)
+Seconds a character
+Read characters
+Font: CP16 stations send 16 x 16 dot characters, usually from an HZK16 font. The characters are read best with the sender's font: choose an HZK16 file or a .ttf / .otf here. Empty: the bundled Noto Sans CJK SC, drawn at 16 dots.
+Font file
+Browse…##cp16font
