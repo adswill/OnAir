@@ -87,7 +87,7 @@ int main() {
         makeSignal(cn, ii, qq);
         discriminator(ii, qq, fd);
         dect2::AtvFmPll pll;
-        pll.configure(kFs, 30e3);
+        pll.configure(kFs);                  // the header's default loop (10 kHz)
         pll.process(ii.data(), qq.data(), kN, fp.data());
         const Meas md = measure(fd), mp = measure(fp);
         printf("BENCH C/N %g dB: audio SNR discriminator %.1f dB, PLL %.1f dB (tone %.4f / %.4f)\n", cn, md.snrDb, mp.snrDb, md.amp, mp.amp);

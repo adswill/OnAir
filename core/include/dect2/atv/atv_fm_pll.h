@@ -4,7 +4,7 @@
 // Analogue TV FM sound, weak signals: a second-order phase-locked loop as the FM demodulator, an alternative to the discriminator
 // (atv_front.cpp, AtvSound::setPll; off by default). The loop locks the carrier phase and its control is the instantaneous frequency,
 // in Hz like the discriminator, so the rest of the sound chain (de-emphasis, gate, low-pass) is the same.
-// Loop: proportional-integral with damping 0.707 and natural frequency loopHz (about the deviation plus the audio band). Discrete form:
+// Loop: proportional-integral with damping 0.707 and natural frequency loopHz (about the audio band, 10 kHz: a wider loop follows the noise). Discrete form:
 // the phase error e = arg(z e^-j phi), the frequency w = kp e + ki sum(e) in radians a sample, and phi advances by w.
 #pragma once
 #include <cmath>
@@ -15,12 +15,15 @@ namespace dect2 {
 class AtvFmPll {
 public:
     // fs: the sample rate of the input (the FM discriminator rate); loopHz: natural frequency of the loop
-    void configure(double fs, double loopHz = 30e3) {
+    void configure(double fs, double loopHz = 10e3) {
         const double pi = 3.14159265358979323846;
         fs_ = fs;
-        const double wn = 2 * pi * loopHz / fs;   // radians a sample
-        kp_ = 2 * 0.707 * wn;
-        ki_ = wn * wn;
+        // poles of the sampled loop z^2 + (kp-2) z + (1-kp+ki) at r e^{+-j th}: r = exp(-zeta wn), th = wn sqrt(1-zeta^2), wn in radians a sample
+        const double zeta = 0.707;
+        const double wn = 2 * pi * loopHz / fs;
+        const double r = std::exp(-zeta * wn), th = wn * std::sqrt(1 - zeta * zeta);
+        kp_ = 2 - 2 * r * std::cos(th);
+        ki_ = r * r - 1 + kp_;
         reset();
     }
     void reset() { phi_ = 0; integ_ = 0; }
