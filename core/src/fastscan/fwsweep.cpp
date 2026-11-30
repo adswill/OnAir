@@ -27,14 +27,22 @@ size_t parseSweepBuffer(const uint8_t* buf, size_t len, double offsetHz, const s
     return good;
 }
 
-FwSweepPlan planFirmwareSweep(const FastPlanConfig& wanted, const RadioProfile& r) {
+bool firmwareSweepApplies(const FastPlanConfig& wanted, const RadioProfile& r) {
+    if (!r.nativeSweep) return false;
+    double lo = 1e18, hi = 0;
+    for (const FreqRange& b : wanted.bands) if (b.hiHz > b.loHz) { lo = std::min(lo, b.loHz); hi = std::max(hi, b.hiHz); }
+    return hi > lo && hi - lo > r.rateHz * r.usableFrac;
+}
+
+FwSweepPlan planFirmwareSweep(const FastPlanConfig& wanted, const RadioProfile& r, bool interleaved) {
     FwSweepPlan p;
     p.plan = wanted;
     double lo = 1e18, hi = 0;
     for (const FreqRange& b : wanted.bands) if (b.hiHz > b.loHz) { lo = std::min(lo, b.loHz); hi = std::max(hi, b.hiHz); }
     if (hi <= lo) return p;
-    const double hop = r.rateHz * r.usableFrac;                  // 15 MHz at 20 Msps
-    p.stepHz = hop; p.offsetHz = hop / 2;
+    const double hop = interleaved ? 20e6 : r.rateHz * r.usableFrac;   // linear: 15 MHz at 20 Msps; interleaved: the 20 MHz step
+    p.stepHz = hop; p.offsetHz = interleaved ? 7.5e6 : hop / 2;
+    p.interleaved = interleaved;
     const double lo0 = std::max(1.0, std::floor(lo / 1e6));
     const double n = std::max(1.0, std::ceil((hi - lo0 * 1e6) / hop));
     p.loMhz = (uint16_t)lo0;
@@ -57,7 +65,7 @@ bool HackrfFwSweep::open(const FwSweepPlan& p, double lnaDb, double vgaDb, bool 
     if ((r = hackrf_set_vga_gain(d, (uint32_t)vgaDb)) != HACKRF_SUCCESS) return fail("set_vga_gain", r);
     if ((r = hackrf_set_amp_enable(d, amp ? 1 : 0)) != HACKRF_SUCCESS) return fail("set_amp_enable", r);
     uint16_t range[2] = {p.loMhz, p.hiMhz};
-    r = hackrf_init_sweep(d, range, 1, kSweepBlockBytes, (uint32_t)p.stepHz, (uint32_t)p.offsetHz, LINEAR);
+    r = hackrf_init_sweep(d, range, 1, kSweepBlockBytes, (uint32_t)p.stepHz, (uint32_t)p.offsetHz, p.interleaved ? INTERLEAVED : LINEAR);
     if (r != HACKRF_SUCCESS) return fail("init_sweep (firmware without sweep support)", r);
     offsetHz_ = p.offsetHz;
     dev_ = d;

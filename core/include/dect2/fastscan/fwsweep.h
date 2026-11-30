@@ -29,8 +29,12 @@ struct FwSweepPlan {
     FastPlanConfig plan;             // bands rounded out to the hop grid, 20 Msps profile
     uint16_t loMhz = 0, hiMhz = 0;   // the range handed to hackrf_init_sweep
     double stepHz = 15e6, offsetHz = 7.5e6;
+    bool interleaved = false;        // libhackrf INTERLEAVED mode: 20 MHz steps, the offset 7.5 MHz; false: LINEAR with the hop width from the radio's caps
 };
-FwSweepPlan planFirmwareSweep(const FastPlanConfig& wanted, const RadioProfile& r);
+// interleaved = true: 20 MHz steps with the 7.5 MHz offset (the library's interleaved mode); the hop grid then is the 20 MHz step.
+FwSweepPlan planFirmwareSweep(const FastPlanConfig& wanted, const RadioProfile& r, bool interleaved = false);
+// The firmware sweep pays off when the radio can sweep by itself and the range is wider than one hop.
+bool firmwareSweepApplies(const FastPlanConfig& wanted, const RadioProfile& r);
 
 class HackrfFwSweep : public BlockSource {
 public:

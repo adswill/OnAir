@@ -106,10 +106,46 @@ static void testRevisit() {
     CHECK(mx == 4 && n2.size() == p.hops.size());
 }
 
+static void testSweepBlocks() {
+    // synthetic sweep buffer: a 20 MHz step walk, a block with a bad marker, a truncated tail
+    std::vector<uint8_t> buf(5 * kSweepBlockBytes + 100, 0);
+    const uint64_t f0 = 2400000000ull;
+    for (int blk : {0, 1, 2, 4}) {
+        uint8_t* b = &buf[(size_t)blk * kSweepBlockBytes];
+        b[0] = 0x7F; b[1] = 0x7F;
+        const uint64_t f = f0 + (uint64_t)blk * 20000000ull;
+        for (int i = 0; i < 8; i++) b[2 + i] = (uint8_t)(f >> (8 * i));
+        reinterpret_cast<int8_t*>(b + 16)[0] = (int8_t)(blk * 10); reinterpret_cast<int8_t*>(b + 16)[1] = -64;
+    }
+    buf[2 * kSweepBlockBytes] = 0;   // block 2 loses its marker
+    std::vector<double> centres; std::vector<float> firsts;
+    const size_t n = parseSweepBuffer(buf.data(), buf.size(), 7.5e6, [&](double c, const dect2::cf32* s, size_t m) { centres.push_back(c); firsts.push_back(s[0].real()); CHECK(m == (kSweepBlockBytes - 16) / 2); });
+    CHECK(n == 3 && centres.size() == 3);
+    CHECK(std::fabs(centres[0] - 2407.5e6) < 1 && std::fabs(centres[1] - 2427.5e6) < 1 && std::fabs(centres[2] - 2487.5e6) < 1);
+    CHECK(std::fabs(firsts[1] - 10.0f / 128) < 1e-6 && std::fabs(firsts[2] - 40.0f / 128) < 1e-6);
+    // the 64-bit header frequency above 4 GHz survives
+    std::vector<uint8_t> hi(kSweepBlockBytes, 0);
+    hi[0] = hi[1] = 0x7F;
+    const uint64_t f6 = 5925000000ull;
+    for (int i = 0; i < 8; i++) hi[2 + i] = (uint8_t)(f6 >> (8 * i));
+    double got = 0;
+    parseSweepBuffer(hi.data(), hi.size(), 0, [&](double c, const dect2::cf32*, size_t) { got = c; });
+    CHECK(got == 5925e6);
+    // the plan: linear from the caps, interleaved on the 20 MHz step, fallback when the range fits one hop or the radio has no sweep
+    FastPlanConfig w; w.bands = {{100e6, 1100e6}};
+    const FwSweepPlan lin = planFirmwareSweep(w, radioProfile("hackrf")), il = planFirmwareSweep(w, radioProfile("hackrf"), true);
+    CHECK(!lin.interleaved && std::fabs(lin.stepHz - 15e6) < 1 && il.interleaved && std::fabs(il.stepHz - 20e6) < 1 && std::fabs(il.offsetHz - 7.5e6) < 1);
+    CHECK(lin.loMhz == 100 && lin.hiMhz >= 1100 && il.hiMhz >= 1100 && il.hiMhz <= 1120);
+    CHECK(firmwareSweepApplies(w, radioProfile("hackrf")));
+    FastPlanConfig narrow; narrow.bands = {{145e6, 152e6}};
+    CHECK(!firmwareSweepApplies(narrow, radioProfile("hackrf")) && !firmwareSweepApplies(w, radioProfile("rtlsdr")));
+}
+
 int main() {
     testCaps();
     testPlanOverlap();
     testRevisit();
+    testSweepBlocks();
     if (gFail == 0) printf("sweepcaps: all passed\n");
     return gFail ? 1 : 0;
 }
