@@ -6058,3 +6058,152 @@ Height	Hoogte
 Smooth	Glad
 Peak ridge	Piekrug
 Shading	Schaduwen
+%d x %d grid, %d quads; last build %.1f ms%s	%d x %d raster, %d quads; laatste opbouw %.1f ms%s
+areas	gebieden
+polygon points	polygoonpunten
+GOES-N / O / P LRIT (BPSK 293.883 ksym/s): the older series, now retired or stored; recordings and spare satellites.	GOES-N / O / P LRIT (BPSK 293,883 ksym/s): de oudere serie, nu buiten dienst of opgeslagen; opnamen en reservesatellieten.
+GOES-16 / 18 / 19 HRIT and EMWIN (BPSK 927 ksym/s). Point a dish (about 1 m, or a grid antenna) at the satellite with an LNA and a 1.7 GHz filter at the feed; the signal is far below the noise of a plain antenna.	GOES-16 / 18 / 19 HRIT en EMWIN (BPSK 927 ksym/s). Richt een schotel (ongeveer 1 m, of een rasterantenne) op de satelliet met een LNA en een 1,7 GHz-filter bij de voeding; het signaal ligt ver onder de ruis van een gewone antenne.
+GOES-R HRIT, 927 ksym/s	GOES-R HRIT, 927 ksym/s
+GOES-N/O/P LRIT, 293.883 ksym/s	GOES-N/O/P LRIT, 293,883 ksym/s
+Both links carry the same CCSDS frames and LRIT files; only the symbol rate and the frequency differ.	Beide verbindingen dragen dezelfde CCSDS-frames en LRIT-bestanden; alleen de symboolsnelheid en de frequentie verschillen.
+No platform rows found: use address, name, lat, lon, agency.	Geen platformrijen gevonden: gebruik adres, naam, breedtegraad, lengtegraad, agentschap.
+Loaded %zu platform names (%zu rows skipped).	%zu platformnamen geladen (%zu rijen overgeslagen).
+Appends every message to hrdcp.csv in the data folder, also when nobody watches the screen.	Voegt elk bericht toe aan hrdcp.csv in de datamap, ook als niemand het scherm bekijkt.
+No message yet. Tune 402.3 MHz (the HRDCP part of the Meteosat regional band, 402.2 to 402.435 MHz) with 0.25 Msps or more: platforms send in their assigned time slots, once every few minutes to once an hour.	Nog geen bericht. Stem af op 402,3 MHz (het HRDCP-deel van de regionale Meteosat-band, 402,2 tot 402,435 MHz) met 0,25 Msps of meer: platforms zenden in hun toegewezen tijdslots, eens in de paar minuten tot eens per uur.
+Meteosat and Himawari platforms: 402.0 to 402.435 MHz, centre 402.22 MHz.	Meteosat- en Himawari-platforms: 402,0 tot 402,435 MHz, midden 402,22 MHz.
+Sequence	Reeks
+1200 bit/s, offset QPSK, convolutional and Reed-Solomon code	1200 bit/s, offset-QPSK, convolutionele en Reed-Solomon-code
+message	bericht
+sequence	reeks
+alert	alarm
+self-timed	zelftimend
+gzip	gzip
+compressed	gecomprimeerd
+not compressed	niet gecomprimeerd
+health	status
+check	controle
+CRC good	CRC goed
+CRC bad	CRC fout
+code frames	codeframes
+byte errors corrected	byte-fouten gecorrigeerd
+binary	binair
+bytes (hex)	bytes (hex)
+Import names...##dcsnm	Namen importeren...##dcsnm
+Loads a CSV of platform names: address (8 hex digits), name, latitude, longitude, agency. The file is kept in the data folder, and the names replace the addresses.	Laadt een CSV met platformnamen: adres (8 hex-cijfers), naam, breedtegraad, lengtegraad, agentschap. Het bestand wordt bewaard in de datamap, en de namen vervangen de adressen.
+Meteosat HRDCP 402.3 MHz	Meteosat HRDCP 402,3 MHz
+The HRDCP assignments lie in 402.2005 - 402.4345 MHz: 0.25 Msps around 402.3 MHz holds them all.	De HRDCP-toewijzingen liggen tussen 402,2005 en 402,4345 MHz: 0,25 Msps rond 402,3 MHz vangt ze allemaal.
+Relay downlink 1679.85 MHz	Relais-downlink 1679,85 MHz
+Meteosat / Himawari 402.22 MHz	Meteosat / Himawari 402,22 MHz
+Uplink 401.85 MHz	Uplink 401,85 MHz
+The satellite retransmits the uplink carriers around 1679.85 MHz: one dish hears a hemisphere of platforms. Tested on simulated signals only.	De satelliet zendt de uplinkdragers rond 1679,85 MHz opnieuw uit: één schotel hoort een halfrond aan platforms. Alleen getest met gesimuleerde signalen.
+Auto (from the band)	Auto (uit de band)
+How the channel numbers are counted: NESDIS (GOES), EUMETSAT TD 16 table 11 (Meteosat), or none for Himawari (JMA publishes frequencies only). Auto uses GOES below 402.0 MHz and Meteosat from there up.	Hoe de kanaalnummers worden geteld: NESDIS (GOES), EUMETSAT TD 16 tabel 11 (Meteosat), of geen voor Himawari (JMA publiceert alleen frequenties). Auto gebruikt GOES onder 402,0 MHz en Meteosat vanaf daar omhoog.
+Meteosat high rate data collection platforms: a 2 s carrier, then the message at 1200 bit/s offset QPSK with a convolutional and a Reed-Solomon code and a CRC, on a 3 kHz assignment of 402.2 to 402.435 MHz. The 8-digit hex address names the platform.	Meteosat-platforms voor gegevensverzameling met hoge snelheid: een draaggolf van 2 s, dan het bericht bij 1200 bit/s offset-QPSK met een convolutionele en een Reed-Solomon-code en een CRC, op een toewijzing van 3 kHz binnen 402,2 tot 402,435 MHz. Het 8-cijferige hex-adres noemt het platform.
+The test signal is HRDCP platforms at 402.2945 and 402.3245 MHz; the noise is set as Eb/N0.	Het testsignaal bestaat uit HRDCP-platforms op 402,2945 en 402,3245 MHz; de ruis wordt ingesteld als Eb/N0.
+Access flags: ACS %s, NECI %s	Toegangsvlaggen: ACS %s, NECI %s
+set	ingesteld
+not set	niet ingesteld
+Cell reselection: CBQ %s, reselect offset %d dB, temporary offset %d dB, penalty time code %d	Celherselectie: CBQ %s, herselectieoffset %d dB, tijdelijke offset %d dB, straftijdcode %d
+SI13: BCCH change mark %d, SI change field %d, RAC %d, SPGC CCCH support %s, priority access threshold %d, network control order %d	SI13: BCCH-wijzigingsmerk %d, SI-wijzigingsveld %d, RAC %d, SPGC CCCH-ondersteuning %s, drempel prioriteitstoegang %d, netwerkbesturingsopdracht %d
+GPRS cell options (octets 7 - 23): %s	GPRS-celopties (octetten 7 - 23): %s
+SI13: GPRS mobile allocation or PBCCH present, not decoded	SI13: GPRS-mobiele toewijzing of PBCCH aanwezig, niet gedecodeerd
+contents not decoded, raw octets:	inhoud niet gedecodeerd, ruwe octetten:
+GPRS / EDGE: the cell sends SI13	GPRS / EDGE: de cel zendt SI13 uit
+3G / 4G neighbour information: the cell sends SI2quater	3G / 4G-buurinformatie: de cel zendt SI2quater uit
+Band: %s	Band: %s
+CCCH load: %llu blocks, %.0f%% paging, %.0f%% assignments, %.0f%% rejects, %.0f%% idle (message kinds only, no contents read)	CCCH-belasting: %llu blokken, %.0f%% paging, %.0f%% toewijzingen, %.0f%% afwijzingen, %.0f%% inactief (alleen soorten berichten, geen inhoud gelezen)
+downlink / uplink MHz (R = railway band)	downlink / uplink MHz (R = spoorwegband)
+Extended neighbours: ARFCN list:	Uitgebreide buren: ARFCN-lijst:
+more BCCH neighbours (SI2bis):	meer BCCH-buren (SI2bis):
+When is the band open##bandopen	Wanneer is de band open##bandopen
+7 days##bo	7 dagen##bo
+30 days##bo	30 dagen##bo
+your own spots by band and UTC hour: the number is the days with spots in that hour; the tooltip has the spots and the farthest	uw eigen spots per band en UTC-uur: het getal is het aantal dagen met spots in dat uur; de tooltip toont de spots en de verste
+No spots yet.	Nog geen spots.
+My name	Mijn naam
+My QTH	Mijn QTH
+Audio Hz	Audio Hz
+The middle of your signal in the audio passband. Choose a clear spot on the waterfall.	Het midden van uw signaal in de audiodoorlaatband. Kies een duidelijke plek op de waterval.
+Start and end tones	Begin- en eindtonen
+Two tones at the lowest and highest tone of the signal, one second at the start and at the end, so the other station can tune you in on the waterfall.	Twee tonen op de laagste en hoogste toon van het signaal, elk één seconde aan het begin en aan het eind, zodat het andere station u op de waterval kan vinden.
+Match speed	Snelheid overnemen
+Your keyer follows the speed of the CW station in focus (the decoder's WPM), rounded, 5 to 45 WPM.	Uw keyer volgt de snelheid van het CW-station in focus (de WPM van de decoder), afgerond, 5 tot 45 WPM.
+Focus RX here	Focus RX hier
+Set RX here	RX hier instellen
+ARMED: click to disarm	GEREED: klik om uit te schakelen
+Arm TX	TX inschakelen
+Nothing is sent unless this is armed. Without a licence or outside the amateur bands OnAir warns you and still sends: you are responsible.	Er wordt niets verzonden tenzij dit is ingeschakeld. Zonder vergunning of buiten de amateurbanden waarschuwt OnAir u en verzendt toch: u bent zelf verantwoordelijk.
+Halt TX	TX stoppen
+Hellschreiber is a picture: see the Hellschreiber view of the receiver.	Hellschreiber is een beeld: zie de Hellschreiber-weergave van de ontvanger.
+Callsigns heard (click to work):	Gehoorde roepletters (klik om te werken):
+RST sent	RST verzonden
+RST rcvd	RST ontvangen
+Macros:	Macro's
+Sends the buffer as one transmission. Needs Arm; a missing licence or a frequency outside the amateur bands is a warning, not a lock.	Verzendt de buffer als één zending. Vereist TX inschakelen; een ontbrekende vergunning of een frequentie buiten de amateurbanden is een waarschuwing, geen blokkade.
+Log QSO	QSO loggen
+Edit QSO	QSO bewerken
+Log a QSO	Een QSO loggen
+Submode	Submodus
+Power W	Vermogen W
+Date (YYYYMMDD)	Datum (JJJJMMDD)
+On (HHMMSS)	Aan (UUMMSS)
+Off (HHMMSS)	Uit (UUMMSS)
+QTH	QTH
+QSL sent	QSL verzonden
+QSL rcvd	QSL ontvangen
+Exch sent	Uitwisseling verzonden
+Exch rcvd	Uitwisseling ontvangen
+DUPE in this contest	DUBBEL in deze wedstrijd
+Worked before on	Eerder gewerkt op
+Log it	Loggen
+Ctrl+Enter saves	Ctrl+Enter bewaart
+Built-in country table (about 200 entities)	Ingebouwde landentabel (ongeveer 200 entiteiten)
+entities	entiteiten
+prefixes	prefixen
+Search: call, grid, country, band:20m, mode:FT8, qsl:n ...	Zoeken: roepletter, vak, land, band:20m, mode:FT8, qsl:n ...
+Add QSO	QSO toevoegen
+Undo	Ongedaan maken
+Redo	Opnieuw
+Import ADIF	ADIF importeren
+Writes the QSOs shown (all of them when the search is empty) as an ADIF file, e.g. to sign with TQSL for LoTW.	Schrijft de getoonde QSO's (allemaal als het zoekveld leeg is) naar een ADIF-bestand, bijvoorbeeld om met TQSL te ondertekenen voor LoTW.
+Country file	Landenbestand
+Mark QSL not received	QSL markeren als niet ontvangen
+Mark QSL received	QSL markeren als ontvangen
+Show on the map	Op de kaart tonen
+Show all QSOs with this call	Alle QSO's met deze roepletter tonen
+QSOs	QSO's
+grids	vakken
+confirmed	bevestigd
+Longest distance	Grootste afstand
+QSOs in the last hour of operating	QSO's in het laatste uur van de werking
+Per band	Per band
+Per mode	Per modus
+Per continent	Per continent
+Per hour of the day	Per uur van de dag
+worked	gewerkt
+W worked, C confirmed (QSL card or LoTW). Mark a QSL in the log with a right click on the QSO.	W gewerkt, C bevestigd (QSL-kaart of LoTW). Markeer een QSL in het logboek met een rechtermuisklik op de QSO.
+Still needed	Nog nodig
+total W / C	totaal W / C
+Contest mode	Wedstrijdmodus
+Every QSO logged gets the contest id and the exchange; the serial number counts up; dupes are marked in the decode list.	Elke gelogde QSO krijgt het wedstrijd-id en de uitwisseling; het serienummer telt op; dubbelen worden in de decodeerlijst gemarkeerd.
+My CQ zone	Mijn CQ-zone
+My ITU zone	Mijn ITU-zone
+My grid	Mijn vak
+My exchange	Mijn uitwisseling
+From my station	Van mijn station
+Next serial	Volgend serienummer
+Go on from the log	Verdergaan vanuit het logboek
+Sent exchange	Verzonden uitwisseling
+Dupe sheet	Dubbelenlijst
+QSOs in	QSO's in
+Cabrillo export	Cabrillo-export
+Operators	Operators
+Club	Club
+Export Cabrillo...	Cabrillo exporteren...
+Grayline	Grayline
+Long path	Lange weg
+CQ only	Alleen CQ
+sun at my station	zon bij mijn station
+, in the grayline now	, nu in de grayline
+Enter your grid locator for the paths, distances and bearings.	Voer uw vaklocator in voor de paden, afstanden en peilingen.
+New only	Alleen nieuwe
