@@ -5645,3 +5645,301 @@ Data rate	Скорость данных
 Address width (3-5)	Ширина адреса (3-5)
 Address (hex, first byte first)	Адрес (hex, сначала первый байт)
 Auto acknowledge	Автоподтверждение
+The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir, and please report it if it happens again. 	В этой установке OnAir нет модуля SoapyRemote, поэтому удалённый приёмник недоступен. Переустановите OnAir и сообщите, если это повторится.
+The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir (or run brew install soapyremote), and please report it if it happens again. 	В этой установке OnAir нет модуля SoapyRemote, поэтому удалённый приёмник недоступен. Переустановите OnAir (или выполните brew install soapyremote) и сообщите, если это повторится.
+SoapySDR here has no SoapyRemote client module, so it cannot reach a remote radio. Install it (Debian/Ubuntu: sudo apt install soapysdr-module-remote; 	В SoapySDR здесь нет клиентского модуля SoapyRemote, поэтому удалённый приёмник недоступен. Установите его (Debian/Ubuntu: sudo apt install soapysdr-module-remote;
+The SoapySDR device arguments exactly as the driver wants them (key=value, comma separated), for radios that are not found by themselves: 	Аргументы устройства SoapySDR в том виде, в каком их ждёт драйвер (ключ=значение, через запятую), для приёмников, которые не находятся сами:
+SDR++ running as a server (sdrpp --server). It takes one client at a time: close SDR++'s own client first. 	SDR++ работает как сервер (sdrpp --server). Одновременно принимает только одного клиента: сначала закройте собственный клиент SDR++.
+The nRSP-ST is reached through SDRconnect: run SDRconnect (or its headless build) on a computer with the WebSocket server on (port 5454) and its nRSP-ST selected, 	К nRSP-ST подключаются через SDRconnect: запустите SDRconnect (или его версию без окна) на компьютере с включённым сервером WebSocket (порт 5454) и выбранным nRSP-ST,
+TCI: the Transceiver Control Interface of ExpertSDR3 (and SunSDR or other programs with a TCI server), port 50001. Turn its TCI server on and type 	TCI: интерфейс управления трансивером ExpertSDR3 (а также SunSDR или других программ с сервером TCI), порт 50001. Включите в нём сервер TCI и введите
+An OpenWebRX web SDR on the internet or your network (port 8073). OnAir takes the server's demodulated 12 kHz audio for the channel you tune (USB, LSB, AM or narrow FM, set under Radio settings), 	Веб-SDR OpenWebRX в интернете или в вашей сети (порт 8073). OnAir берёт демодулированный звук сервера на 12 кГц для настроенного канала (USB, LSB, AM или узкополосная FM, задаётся в настройках приёмника),
+A stream without a header is only I and Q, one after the other: say what they are and how fast they come. Nothing in it says the frequency, 	Поток без заголовка содержит только I и Q, одно за другим: укажите, что это такое и с какой скоростью они идут. В нём нет ни частоты,
+A KiwiSDR is a receiver on the internet that covers 0 to 30 MHz; OnAir takes its 12 kHz IQ stream. 	KiwiSDR — это приёмник в интернете, который покрывает диапазон от 0 до 30 МГц; OnAir принимает его поток IQ на 12 кГц.
+On the radio's computer run SoapySDRServer --bind="0.0.0.0:55132" (port 55132, open it in the firewall). 	На компьютере с приёмником запустите SoapySDRServer --bind="0.0.0.0:55132" (порт 55132, откройте его в брандмауэре).
+Argos collects data from small transmitters (PTTs) on buoys, floats, animals and weather stations through low-orbit satellites. A PTT sends a burst every 	Argos собирает данные с маломощных передатчиков (PTT) на буях, поплавках, животных и метеостанциях через спутники на низкой орбите. PTT передаёт пакет каждые
+TV channel. A channel number belongs to a standard and a country: channel 2 is 57 MHz in the US, 47-54 MHz is E2 in Europe. 	Телеканал. Номер канала относится к стандарту и стране: канал 2 в США — это 57 МГц, а 47–54 МГц в Европе — это E2.
+Receive only: item trackers are recognised from their public advertisements. OnAir never connects to one, sends to one or reads its owner's data. 	Только приём: трекеры предметов распознаются по их открытым рекламным пакетам. OnAir никогда не подключается к трекеру, не отправляет ему данные и не читает данные владельца.
+A tracker that stays near a fixed receiver, such as a neighbour's tag, is reported too, and the levels are the radio's own, not calibrated distances. 	Трекер, который долго находится рядом с неподвижным приёмником, например метка соседа, тоже отображается, а уровни — собственные уровни приёмника, а не откалиброванные расстояния.
+A blank workspace. Add block (or a right click here) puts a block on the canvas: start with a Radio source, then a Spectrum and waterfall, a Decoder, a Demodulator and an Audio output that use it. 	Пустое рабочее пространство. Добавьте блок (или щёлкните здесь правой кнопкой), чтобы поместить блок на холст: начните с источника «Радио», затем «Спектр и водопад», «Декодер», «Демодулятор» и «Аудиовыход», которые его используют.
+CIS-36-50 and CIS-50-50 (BEE, T-600): 2-FSK, 36 / 50 Bd idle and 50 / 100 Bd traffic, found automatically. The start word, the session key 	CIS-36-50 и CIS-50-50 (BEE, T-600): 2-FSK, в простое 36 / 50 Бод, при передаче 50 / 100 Бод, находятся автоматически. Стартовое слово, ключ сессии
+CIS-14 (AMOR): 2-FSK at 96 Bd. The 14-bit frame is found from its period and its fields are shown raw (state bits, two 5-bit words, 	CIS-14 (AMOR): 2-FSK, 96 Бод. 14-битный кадр находится по его периоду, а поля показываются как есть (биты состояния, два 5-битных слова,
+CIS-12 (MS5, AT-3004D, FIRE): 12 carriers 700 - 2900 Hz at 120 Bd with a 3300 Hz pilot. Physical layer only: the pilot, the PSK order 	CIS-12 (MS5, AT-3004D, FIRE): 12 несущих от 700 до 2900 Гц на 120 Бод с пилотом 3300 Гц. Только физический уровень: пилот, порядок PSK
+A DAB transmitter sends only its own TII code (MainId / SubId), not where it stands. Some networks also send a table of positions (FIG 0/22), 	Передатчик DAB отправляет только свой код TII (MainId / SubId), а не место, где стоит. Некоторые сети также передают таблицу позиций (FIG 0/22),
+DVB-SH (satellite and terrestrial mobile TV, S band 2170 - 2200 MHz, also UHF and L band): the OFDM form (SH-A) and the TDM satellite form (SH-B) 	DVB-SH (спутниковое и наземное мобильное ТВ, диапазон S 2170–2200 МГц, а также UHF и L): форма OFDM (SH-A) и спутниковая форма TDM (SH-B)
+DVB-SH OFDM (SH-A): 1K, 2K, 4K or 8K carriers, QPSK or 16-QAM (also hierarchical), the 3GPP2 turbo code at rates 1/5 to 2/3, a bit 	DVB-SH OFDM (SH-A): 1K, 2K, 4K или 8K несущих, QPSK или 16-QAM (также иерархическая), турбокод 3GPP2 со скоростями от 1/5 до 2/3, бит
+A link sends what the radio receives to the EchoLink connection and transmits what EchoLink sends. Running a link or 	Связь передаёт то, что принимает приёмник, в соединение EchoLink, и передаёт то, что отправляет EchoLink. Запуск связи или
+Long wave needs an SDRplay, an Airspy HF+, an RTL-SDR in direct sampling mode, or an upconverter in front of a radio that starts at a few MHz (set it under the radio's settings), 	Длинные волны требуют SDRplay, Airspy HF+, RTL-SDR в режиме прямой выборки или конвертера перед приёмником, который начинает работу с нескольких МГц (задаётся в настройках приёмника),
+The computer clock when each time packet began, minus the stamp in the packet and the path delay, averaged over the last packets. It includes the 	Часы компьютера в момент начала каждого временного пакета минус метка в пакете и задержка пути, усреднённые по последним пакетам. Сюда входит
+Retry delay (x250 us, 0-15)	Задержка повтора (x250 мкс, 0–15)
+Retries (0-15)	Повторы (0–15)
+Payload length (0 = dynamic, 1-32)	Длина полезной нагрузки (0 = динамическая, 1–32)
+Power	Мощность
+Promiscuous (find unknown addresses)	Неизбирательный режим (поиск неизвестных адресов)
+The chip is set to a 2-byte address with no CRC and the raw bytes are searched for frames by OnAir. Sees much less than the SDR mode: only frames the chip's matcher lets through.	Чип настроен на 2-байтовый адрес без CRC, и OnAir ищет кадры в необработанных байтах. Видит гораздо меньше, чем режим SDR: только кадры, которые пропускает сопоставитель чипа.
+Channel (0 = hop)	Канал (0 = перескок)
+Hop time (ms)	Время на канале (мс)
+Channels (bit mask 37/38/39)	Каналы (битовая маска 37/38/39)
+Active scan	Активный поиск
+Power (0-7)	Мощность (0–7)
+Channel (11-26)	Канал (11–26)
+WiFi is receive only: this radio never transmits WiFi.	WiFi только на приём: этот приёмник никогда не передаёт WiFi.
+The firmware does not transmit 802.15.4 yet.	Прошивка пока не передаёт 802.15.4.
+Arm	Взвести
+Text instead of hex	Текст вместо hex
+No acknowledge	Без подтверждения
+Send	Отправить
+The payload is not valid hex.	Полезная нагрузка не является корректным hex.
+sent	отправлено
+nRF24 / ESP32 radio	Приёмник nRF24 / ESP32
+An ESP32 board on USB (with an nRF24L01+ module for 2.4 GHz packets) as a receiver: nRF24 packets, Bluetooth LE advertising and WiFi networks. Firmware: firmware/esp32. Not yet tried on a real board.	Плата ESP32 по USB (с модулем nRF24L01+ для пакетов на 2,4 ГГц) как приёмник: пакеты nRF24, рекламные пакеты Bluetooth LE и сети WiFi. Прошивка: firmware/esp32. Пока не проверено на реальной плате.
+Rescan	Найти снова
+No USB serial port found. Plug the ESP32 in (a USB-serial driver may be needed).	USB-порт не найден. Подключите ESP32 (возможно, понадобится драйвер USB-serial).
+No nRF24 module found on the SPI bus (check the wiring and the 3.3 V supply).	Модуль nRF24 на шине SPI не найден (проверьте проводку и питание 3,3 В).
+Receive only: OnAir never transmits. Needs a radio with 20 MHz of bandwidth on 2.4 GHz (HackRF, Pluto, LimeSDR, USRP, bladeRF). 	Только приём: OnAir никогда не передаёт. Нужен приёмник с полосой 20 МГц на 2,4 ГГц (HackRF, Pluto, LimeSDR, USRP, bladeRF).
+Auto, hopping	Авто, перескок
+An ESP32 that is not joined to an access point sends ESP-NOW on channel 1 unless its program sets another; one joined to a network uses the network's channel. Auto steps through the channels.	ESP32, не подключённая к точке доступа, передаёт ESP-NOW на канале 1, если её программа не задала другой; подключённая к сети использует канал сети. Авто перебирает каналы.
+Dwell	Задержка на канале
+Channel 14	Канал 14
+Japan only, 2484 MHz	Только Япония, 2484 МГц
+List frames with a bad FCS	Показывать кадры с ошибкой FCS
+ESP-NOW frames whose checksum failed are listed in Messages, marked; they never count as a device	Кадры ESP-NOW с ошибкой контрольной суммы выводятся в «Сообщениях» с отметкой; они никогда не считаются устройством
+Forget every device and message heard so far	Забыть все устройства и сообщения, услышанные до сих пор
+start the receiver to see the ESP-NOW devices around you	запустите приёмник, чтобы увидеть устройства ESP-NOW вокруг вас
+no ESP-NOW devices yet	устройств ESP-NOW пока нет
+Transmitting needs a licence or permission where you are. You are responsible for what you emit and for not interfering with others 	Передача требует лицензии или разрешения там, где вы находитесь. Вы отвечаете за то, что излучаете, и за то, чтобы не мешать другим
+Put in front of every line you send ("Name: text"), as a Flipper puts its own name	Ставится перед каждой отправляемой строкой («Имя: текст»), как Flipper ставит собственное имя
+Encryption	Шифрование
+the Flippers' password	пароль Flipper
+key set	ключ задан
+needs 64 hex digits	нужно 64 hex-символа
+no key yet	ключа пока нет
+The key as a Flipper shows it under Key > Display:	Ключ так, как его показывает Flipper в разделе Key > Display:
+Send with	Отправлять с
+no radio that can transmit	нет приёмника, который может передавать
+TX gain	Усиление передачи
+The radio's own TX gain. A Flipper in the same room needs very little; the HackRF's +14 dB amplifier stays off	Собственное усиление передачи приёмника. Flipper в той же комнате требует очень мало; усилитель HackRF +14 дБ остаётся выключенным
+half duplex: the receiver pauses while a line is sent	полудуплекс: приёмник приостанавливается, пока отправляется строка
+the receiver keeps listening while it sends	приёмник продолжает слушать во время отправки
+start the receiver to hear the Flippers (you can still send)	запустите приёмник, чтобы слышать Flipper (отправлять можно и так)
+nothing heard yet: on the Flipper open Apps > Sub-GHz > ESubGhzChat, the same frequency, and the same encryption	пока ничего не слышно: на Flipper откройте Apps > Sub-GHz > ESubGhzChat, ту же частоту и то же шифрование
+(encrypted)	(зашифровано)
+an encrypted line this key does not open (set the Flippers' password or key above)	зашифрованная строка, которую этот ключ не открывает (задайте пароль или ключ Flipper выше)
+a repeat of an encrypted line, dropped (as a Flipper drops it)	повтор зашифрованной строки, отброшен (как это делает Flipper)
+type a line for the Flippers, Enter sends	введите строку для Flipper, Enter отправляет
+Connect a radio that can transmit (HackRF, PlutoSDR, LimeSDR, USRP, bladeRF)	Подключите приёмник, который может передавать (HackRF, PlutoSDR, LimeSDR, USRP, bladeRF)
+sending on	отправка на
+ (receiver paused)	 (приёмник приостановлен)
+more waiting	ещё в очереди
+lines go out on	строки уходят на
+, encrypted (AES-256-GCM)	, зашифровано (AES-256-GCM)
+, in the clear	, открытым текстом
+Forget the chat and the packets heard so far	Забыть чат и пакеты, принятые до сих пор
+Octets	Октеты
+Payload	Полезная нагрузка
+no Flipper heard yet	Flipper пока не слышно
+The Flipper's Sub-GHz chat: CC1101 GFSK, 9.99 kbaud, 19 kHz deviation, sync word 0x464C, packets of up to 60 octets with a CRC-16. 	Чат Sub-GHz у Flipper: CC1101 GFSK, 9,99 кБод, девиация 19 кГц, слово синхронизации 0x464C, пакеты до 60 октетов с CRC-16.
+sending	отправка
+paused for sending	приостановлено для отправки
+Chat frequency	Частота чата
+433.92 MHz is the app's default; the Flippers must all use the same frequency	433,92 МГц — значение приложения по умолчанию; все Flipper должны использовать одну и ту же частоту
+Receive only. Fleet Broadcast is a 16 channel, 75 Bd multiplex sent as 1200 Bd differential BPSK from UHF military SATCOM satellites. Channel 0 is for synchronisation; the other channels are usually random-looking, encrypted data. This screen finds the carrier, the clock and the frame and shows what each channel looks like. Nothing is decoded and nothing is decrypted.	Только приём. Fleet Broadcast — это мультиплекс из 16 каналов по 75 Бод, передаваемый как дифференциальный BPSK на 1200 Бод со спутников военной спутниковой связи UHF. Канал 0 служит для синхронизации; остальные каналы обычно выглядят случайными и зашифрованными. Этот экран находит несущую, тактовую частоту и кадр и показывает, как выглядит каждый канал. Ничего не декодируется и не расшифровывается.
+sync pattern (repeats)	шаблон синхронизации (повторяется)
+reversals 1010...	переключения 1010...
+idle (constant)	простой (постоянный)
+random-looking, probably encrypted: not decoded	выглядит случайным, вероятно зашифровано: не декодируется
+not enough data	недостаточно данных
+One row per frame, newest at the bottom, one column per channel (0 on the left); a filled cell is a 1 bit.	Одна строка на кадр, самые новые внизу, один столбец на канал (0 слева); закрашенная ячейка — бит 1.
+start the receiver to look for a Fleet Broadcast carrier	запустите приёмник, чтобы искать несущую Fleet Broadcast
+Clear##fbr	Очистить##fbr
+Forget the log and the symbol count	Забыть журнал и счётчик символов
+no bits yet: waiting for a BPSK carrier with a 1200 Bd clock	битов пока нет: ожидание несущей BPSK с тактовой частотой 1200 Бод
+Several columns of the 16-bit frame repeat, so the frame start cannot be told. The columns are shown as they come.	Несколько столбцов 16-битного кадра повторяются, поэтому начало кадра определить нельзя. Столбцы показываются в том порядке, в котором приходят.
+Bits are flowing but no column repeats yet (the sync pattern of channel 0 is not published: a repeat of 3 to 64 frames is looked for). The columns are shown as they come.	Биты идут, но повторяющихся столбцов пока нет (шаблон синхронизации канала 0 не опубликован: ищется повтор от 3 до 64 кадров). Столбцы показываются в том порядке, в котором приходят.
+Col	Стол.
+Changes	Изменения
+Ones	Единицы
+Last 64 bits (hex)	Последние 64 бита (hex)
+Frames as 16 bit words (hex, channel 0 is the top bit, newest last)	Кадры как 16-битные слова (hex, канал 0 — старший бит, самые новые последними)
+No plain text is expected here: the public description has never seen any on Fleet Broadcast. A random-looking channel is shown as hex and left alone.	Открытый текст здесь не ожидается: в открытом описании его для Fleet Broadcast никогда не было. Канал, похожий на случайный, показывается в hex и не трогается.
+no BPSK carrier heard yet	несущая BPSK пока не слышна
+listed carrier	указанная несущая
+acquisition	захват
+symbol clock	тактовая частота символов
+decision quality	качество решения
+Last bits as received (the polarity is not published)	Последние биты в принятом виде (полярность не опубликована)
+What each part rests on:	На чём основана каждая часть:
+Carriers 250.450, 250.550 and 250.650 MHz; 16 channel, 75 Bd multiplex; differential BPSK at 1200 Bd; channel 0 for synchronisation; the other channels usually random-looking, encrypted data, sometimes KG-84; no plain text ever seen: the description on r00t.cz (Fleet Broadcast Decoder v0.5, 2009).	Несущие 250,450, 250,550 и 250,650 МГц; мультиплекс 16 каналов по 75 Бод; дифференциальный BPSK на 1200 Бод; канал 0 для синхронизации; остальные каналы обычно выглядят случайными, зашифрованные данные, иногда KG-84; открытый текст не встречался: описание на r00t.cz (Fleet Broadcast Decoder v0.5, 2009).
+16 channels of 75 Bd make 1200 Bd: a frame is 16 bits, one bit per channel. A US Navy FLTSATCOM shore-terminal description also gives 75 bit/s subchannels sent time-division multiplexed at 1200 bit/s.	16 каналов по 75 Бод дают 1200 Бод: кадр — 16 бит, по одному биту на канал. В описании наземного терминала US Navy FLTSATCOM подканалы по 75 бит/с также передаются с временным мультиплексированием на 1200 бит/с.
+The software on that page is personal-use, binary only: none of it is used. Everything here is written from the description.	Программное обеспечение на той странице предназначено только для личного использования и поставляется только в двоичном виде: ничего из него не используется. Всё здесь написано по описанию.
+Not published, so not claimed: the sync pattern of channel 0, the pulse shape, the bit polarity, any message framing inside a channel, which satellite uses which carrier. The frame start is found as the one column of the 16-bit frame that repeats (3 to 64 frames) and taken for channel 0: that is an assumption, not a check against the real sync word. Use the polarity switch if the idle channels look swapped.	Не опубликовано, поэтому не утверждается: шаблон синхронизации канала 0, форма импульса, полярность битов, любая структура сообщения внутри канала, какой спутник использует какую несущую. Начало кадра определяется как тот столбец 16-битного кадра, который повторяется (от 3 до 64 кадров), и принимается за канал 0: это предположение, а не проверка по настоящему слову синхронизации. Используйте переключатель полярности, если простаивающие каналы выглядят перепутанными.
+Checked only on simulated signals built from the description (the test sync pattern is our own 31-bit sequence). No real recording was available. Nothing is decrypted and nothing is transmitted. Know your local rules before receiving.	Проверено только на смоделированных сигналах, построенных по описанию (тестовый шаблон синхронизации — наша собственная 31-битная последовательность). Настоящей записи не было. Ничего не расшифровывается и не передаётся. Перед приёмом знайте местные правила.
+Carriers (click to tune)	Несущие (нажмите, чтобы настроить)
+The three Fleet Broadcast carriers listed on r00t.cz. The satellite's Doppler shift of a few kHz is searched around the tuned frequency.	Три несущие Fleet Broadcast, указанные на r00t.cz. Доплеровский сдвиг спутника в несколько кГц ищется вокруг настроенной частоты.
+Invert bits##fbr	Инвертировать биты##fbr
+The bit polarity is not published. Switch it when the idle channels look swapped.	Полярность битов не опубликована. Переключите её, если простаивающие каналы выглядят перепутанными.
+bearing	пеленг
+FLARM proximity	Близость FLARM
+Proximity alert	Оповещение о близости
+Alerts once when an aircraft enters the distance and altitude band around the receiver position (the station). Off by default.	Оповещает один раз, когда самолёт входит в зону по расстоянию и высоте вокруг позиции приёмника (станции). По умолчанию выключено.
+distance and +/- altitude band	расстояние и диапазон высоты +/-
+other station	другая станция
+outside the capture	вне захвата
+Go to the strongest	Перейти на самую сильную
+Moves to the strongest alternative frequency and keeps it only if the programme code (PI) is the same.	Переходит на самую сильную альтернативную частоту и остаётся на ней, только если код программы (PI) тот же.
+Follow automatically	Следовать автоматически
+When this station gets weak, moves to a stronger frequency of the same programme, as a car radio does.	Когда эта станция слабеет, переходит на более сильную частоту той же программы, как это делает автомобильный приёмник.
+Census: every station at once	Перепись: все станции сразу
+Reads every station inside the capture at the same time, without tuning. A wider capture covers more of the band.	Читает все станции внутри захвата одновременно, без настройки. Более широкий захват покрывает больше диапазона.
+Run census	Запустить перепись
+needs a capture of at least 1 MHz	нужен захват не менее 1 МГц
+Antenna direction	Направление антенны
+Turn the antenna to a heading, type it, press Add reading. After 4 or more headings that go around the compass the best direction is shown.	Поверните антенну на курс, введите его и нажмите «Добавить измерение». После 4 и более курсов, охватывающих компас, показывается лучшее направление.
+heading (deg)	курс (град)
+Add reading	Добавить измерение
+Distant stations	Дальние станции
+Save DX log (CSV)	Сохранить журнал DX (CSV)
+Could not copy the file into the settings folder	Не удалось скопировать файл в папку настроек
+%d files imported, %d skipped (not TMC lists or tables).	Импортировано файлов: %d, пропущено: %d (не списки и не таблицы TMC).
+The event text or the location is not in your TMC files. Location tables are national data and are not included: 	Текст события или место нет в ваших файлах TMC. Таблицы мест — национальные данные и не входят в комплект:
+Table %d%s. Locations from your table (%zu).	Таблица %d%s. Мест в вашей таблице: %zu.
+, enhanced mode	, расширенный режим
+Table %d%s. Locations are shown as codes: import your country's location table.	Таблица %d%s. Места показаны кодами: импортируйте таблицу мест вашей страны.
+Your location table is number %d, the station uses table %d: the names may be wrong.	Ваша таблица мест имеет номер %d, а станция использует таблицу %d: названия могут быть неверными.
+No messages yet.	Сообщений пока нет.
+diversion advised	рекомендован объезд
+%s; received %d min ago, expires in %d min	%s; получено %d мин назад, истекает через %d мин
+TMC tables and log	Таблицы и журнал TMC
+Your files: %zu events, %zu locations (in %s).	Ваши файлы: событий %zu, мест %zu (в %s).
+Import file...	Импорт файла...
+An event list or a location table (CSV with ; , or tab, or a TISA .DAT file); the columns are found on their own	Список событий или таблица мест (CSV с ; , или табуляцией, либо файл TISA .DAT); столбцы определяются автоматически
+Import folder...	Импорт папки...
+Every list and table in a folder, such as the TISA exchange files (POINTS, ROADS, SEGMENTS, NAMES, OFFSETS ...)	Все списки и таблицы в папке, например файлы обмена TISA (POINTS, ROADS, SEGMENTS, NAMES, OFFSETS ...)
+Remove all	Удалить все
+The TMC files were removed from the settings folder.	Файлы TMC удалены из папки настроек.
+Event language	Язык событий
+Write a log (CSV and text)	Вести журнал (CSV и текст)
+Log file...	Файл журнала...
+No log file set: choose one and every new message is written to it.	Файл журнала не задан: выберите его, и каждое новое сообщение будет записываться в него.
+Logging to %s.csv and .txt	Запись в %s.csv и .txt
+Now playing	Сейчас играет
+Text (eRT)	Текст (eRT)
+Type and flags	Тип и флаги
+music	музыка
+speech	речь
+On a weak station the stereo part carries most of the hiss: Auto mixes it down towards mono as the signal gets weaker. Pick Stereo below to keep full stereo.	На слабой станции стереочасть несёт основную часть шипения: «Авто» сводит её к моно по мере ослабления сигнала. Выберите «Стерео» ниже, чтобы сохранить полное стерео.
+Subcarriers	Поднесущие
+RDS2 text	Текст RDS2
+Listen to	Слушать
+the programme	программу
+Multipath	Многолучевость
+echo found, equaliser on	эхо найдено, эквалайзер включён
+RDS details	Подробности RDS
+Programme type name	Название типа программы
+Station clock	Часы станции
+Country code (ECC)	Код страны (ECC)
+Programme item	Элемент программы
+Other network	Другая сеть
+Data applications	Приложения данных
+Blocks	Блоки
+Played (RadioText+ songs)##fmpl	Проигрывались (песни RadioText+)##fmpl
+Combines the two fields of an interlaced picture. Keeps more detail, but moving objects may show comb-like edges.	Объединяет два поля чересстрочного изображения. Сохраняет больше деталей, но движущиеся объекты могут показывать гребенчатые края.
+Displays each field in turn and fills its missing lines from neighbouring lines. Motion looks smoother, but vertical detail is reduced.	Показывает каждое поле по очереди и заполняет недостающие строки из соседних. Движение выглядит плавнее, но вертикальная детализация снижается.
+Aspect	Соотношение сторон
+The shape of the picture on screen. 16:9 stretches an anamorphic 16:9 picture back to its width. Auto follows the wide screen signalling when the video carries it, else 4:3.	Форма изображения на экране. 16:9 растягивает анаморфотное изображение 16:9 до ширины экрана. «Авто» следует сигналу широкого экрана, когда он есть в видео, иначе 4:3.
+Repeater downlink	Нисходящая линия ретранслятора
+Repeater uplink	Восходящая линия ретранслятора
+no positions yet (GPS in the slow data)	координат пока нет (GPS в медленных данных)
+GPS	GPS
+GPS bytes after the fields	Байты GPS после полей
+Hex	Hex
+New picture	Новое изображение
+Steps through the memories marked 'Include in the memory scan' in this demodulator and stops while the squelch is open. A memory that needs another mode hands the scan to the Scanner window.	Перебирает memory, отмеченные «Включить в поиск по памятям» в этом демодуляторе, и останавливается, пока шумоподавитель открыт. Память, которой нужен другой режим, передаёт поиск окну сканера.
+Scan this band	Сканировать этот диапазон
+Steps through the band the VFO is in, from the band plan, at its channel spacing.	Перебирает диапазон, в котором находится VFO, по плану диапазонов, с шагом каналов.
+The VFO is not inside a band of the active band plan.	VFO не находится внутри диапазона активного плана диапазонов.
+Lock out	Исключить
+Skips this frequency from now on (a memory keeps the lockout) and moves on.	Пропускает эту частоту с этого момента (memory сохраняет исключение) и переходит дальше.
+Make priority	Сделать приоритетной
+Marks this memory as the priority channel (one at a time): it is looked at every few seconds while the scan runs.	Отмечает эту memory как приоритетный канал (только один): во время поиска её проверяют каждые несколько секунд.
+Resume delay: how long after the squelch closes the scan stays before moving on.	Задержка возобновления: сколько времени после закрытия шумоподавителя поиск остаётся на месте, прежде чем двигаться дальше.
+Squelch is off: the scan will not stop.	Шумоподавитель выключен: поиск не остановится.
+FFT size: bins in the spectrum. More is finer but costs more CPU; Auto follows the sample rate.	Размер FFT: число бинов в спектре. Больше — точнее, но больше нагрузка на процессор; «Авто» следует частоте дискретизации.
+averaging off	усреднение выключено
+averaging %.2f s	усреднение %.2f с
+Time constant of the averaged spectrum line: longer is calmer	Постоянная времени линии усреднённого спектра: чем больше, тем спокойнее
+waterfall: max speed	водопад: максимальная скорость
+waterfall: %g rows/s	водопад: %g строк/с
+max (a row a frame)	максимум (строка на кадр)
+%g rows/s (CW, fast)	%g строк/с (CW, быстро)
+%g rows/s	%g строк/с
+Waterfall speed. Slower rows hold a longer time in the picture; the Waterfall corner button has every rate, the detail and the export.	Скорость водопада. Медленные строки дольше остаются на картинке; кнопка в углу водопада содержит все скорости, детализацию и экспорт.
+4.0 General layout	Вид «Общий» 4.0
+Off: the General receiver goes back to the layout of 3.9 (the Listen tab). The same switch is in its Listen tab.	Выключено: приёмник «Общий» возвращается к виду 3.9 (вкладка «Слушать»). Тот же переключатель есть на его вкладке «Слушать».
+Output device and levels: the speaker settings button above	Устройство вывода и уровни: кнопка настроек динамика выше
+Bookmarks	Закладки
+Signals	Сигналы
+MORE  receiver details, history, memories, second mode	ЕЩЁ  подробности приёмника, история, memory, второй режим
+Bandwidth lines use the free space beside each name and fade at neighbouring labels. Hover a name for its full bandwidth.	Линии полосы используют свободное место рядом с каждым именем и гаснут у соседних подписей. Наведите на имя, чтобы увидеть полную полосу.
+Bandwidth: %s	Полоса: %s
+Identify: on###idbtn	Определить: вкл.###idbtn
+Identify###idbtn	Определить###idbtn
+channel filter %d kHz	фильтр канала %d кГц
+drag to change the channel filter (%s)	перетащите, чтобы изменить фильтр канала (%s)
+%.4f MHz  (step %s%s)	%.4f МГц  (шаг %s%s)
+, fine	, точно
+row from 	строка от
+ ago	 назад
+click to decode %.4f MHz (radio centre stays)	нажмите, чтобы декодировать %.4f МГц (центр приёмника остаётся)
+click to centre the radio on %.4f MHz	нажмите, чтобы центрировать приёмник на %.4f МГц
+drag to tune, Shift for fine steps; drag the scale or right-drag to pan	перетащите для настройки, Shift — для точных шагов; тяните шкалу или правой кнопкой для панорамирования
+The receiver's channel filter. Narrower keeps a strong neighbour out (150 kHz copes with one 10 dB stronger 150 kHz away); 	Фильтр канала приёмника. Более узкий отсекает сильного соседа (150 кГц справляется с одним соседом на 10 дБ сильнее на расстоянии 150 кГц);
+The width is measured from the spectrum of the channel (7.56 MHz of signal on an 8 MHz channel, 5.67 MHz on a 6 MHz one).	Ширина измеряется по спектру канала (7,56 МГц сигнала в канале 8 МГц, 5,67 МГц в канале 6 МГц).
+Found: %.0f MHz	Найдено: %.0f МГц
+A receiver set to the wrong width finds nothing: leave it on Automatic unless the channel plan says otherwise.	Приёмник с неверной шириной ничего не находит: оставьте «Автоматически», если план каналов не говорит иное.
+Whole span: on###widebtn	Весь диапазон: вкл.###widebtn
+Whole span###widebtn	Весь диапазон###widebtn
+The limit of decoders is reached: the weakest carriers are not decoded. Each decoder uses CPU.	Достигнут предел декодеров: самые слабые несущие не декодируются. Каждый декодер нагружает процессор.
+Whole span: on###mtvbtn	Весь диапазон: вкл.###mtvbtn
+Whole span###mtvbtn	Весь диапазон###mtvbtn
+capture at least %g MHz for two %g MHz channels	захват не менее %g МГц для двух каналов по %g МГц
+capture at least 3 MHz: DVB-S/S2 transponders are found in the spectrum	захват не менее 3 МГц: транспондеры DVB-S/S2 находятся в спектре
+Each receiver uses CPU. The default is 3 on a computer with 8 cores or more, 2 on a smaller one. The strongest signals are decoded first.	Каждый приёмник нагружает процессор. По умолчанию 3 на компьютере с 8 и более ядрами, 2 на меньшем. Сначала декодируются самые сильные сигналы.
+Notch (follows the tuning). The spectrum shows the signal after the notch, so a carrier under it reads low here.	Режекторный фильтр (следует за настройкой). Спектр показывает сигнал после фильтра, поэтому несущая под ним здесь выглядит слабее.
+Notch (stays at this RF frequency). The spectrum shows the signal after the notch, so a carrier under it reads low here.	Режекторный фильтр (остаётся на этой ВЧ-частоте). Спектр показывает сигнал после фильтра, поэтому несущая под ним здесь выглядит слабее.
+Zoom	Масштаб
+Frequency zoom (top = narrowest view, down to about 1 kHz)	Масштаб по частоте (вверху — самый узкий вид, до примерно 1 кГц)
+Max	Макс.
+Top of the dB range (higher = more vertical stretch)	Верхняя граница диапазона дБ (выше — больше растяжение по вертикали)
+Min	Мин.
+Bottom of the dB range (raises or lowers the trace on screen)	Нижняя граница диапазона дБ (поднимает или опускает линию на экране)
+Keep the spectrum and waterfall ranges on the noise floor of the view (click again to stop following; moving Min or Max stops it too)	Держать диапазоны спектра и водопада на уровне шума вида (нажмите ещё раз, чтобы перестать следовать; сдвиг «Мин» или «Макс» тоже остановит)
+The waterfall's colours. Navy heat (the default) and Blue green keep the noise floor dark with its texture; the auto range puts the floor where each palette reads best.	Цвета водопада. «Navy heat» (по умолчанию) и «Blue green» держат уровень шума тёмным с его текстурой; автодиапазон ставит уровень там, где каждая палитра читается лучше всего.
+Reads the same with the common colour blindnesses	Читается одинаково при распространённых нарушениях цветовосприятия
+Start from	Начать с
+Add a stop	Добавить точку
+Reset spectrum	Сбросить спектр
+Restore the default spectrum and waterfall levels and the usual half-and-half split (does not change panel layout)	Вернуть стандартные уровни спектра и водопада и обычное деление пополам (не меняет расположение панелей)
+Brightness	Яркость
+Moves every level up or down the colour scale (double click: 0)	Сдвигает все уровни вверх или вниз по цветовой шкале (двойной щелчок: 0)
+Spreads the levels apart (above 1) or together (below 1) around the middle (double click: 1)	Раздвигает уровни (больше 1) или сдвигает их ближе (меньше 1) относительно середины (двойной щелчок: 1)
+Gamma	Гамма
+Colour intensity	Насыщенность цвета
+How vivid the colours are, apart from the level range: 0 is grey, 100% the map as it is, 200% twice as saturated (double click: 100%)	Яркость цветов, независимо от диапазона уровней: 0 — серый, 100% — карта как есть, 200% — вдвое насыщеннее (двойной щелчок: 100%)
+Reset levels	Сбросить уровни
+Smooth noise (2D low-pass)	Сгладить шум (2D низкочастотный фильтр)
+Softens the speckle of the noise: each point is averaged with its neighbours across and in time. Off by default: it also softens the weakest narrow signals.	Смягчает крапчатость шума: каждая точка усредняется с соседними по частоте и во времени. По умолчанию выключено: это также смягчает самые слабые узкие сигналы.
+Auto: under the floor	Авто: ниже уровня шума
+How far under the noise floor the colours start: more lifts the noise into brighter colours (the floor is followed over about 2 s; double click: the look's value)	С какого уровня ниже шума начинаются цвета: больше поднимает шум в более яркие цвета (уровень отслеживается около 2 с; двойной щелчок: значение вида)
+Auto: range	Авто: диапазон
+How many dB the colours span from their start: a signal this far over the start is at the hot end (double click: the look's value)	Сколько дБ охватывают цвета от их начала: сигнал, настолько превышающий начало, находится на горячем конце (двойной щелчок: значение вида)
+Each mode keeps its own colours	Каждый режим сохраняет свои цвета
+The colour map chosen in a mode comes back the next time that mode is chosen	Карта цветов, выбранная в режиме, возвращается при следующем выборе этого режима
+Custom gradient	Свой градиент
+Detail (columns across the band)	Детализация (столбцы по полосе)
+Standard	Стандартная
+Finer columns keep narrow signals sharp when zoomed in (NFM, SSB, DMR, TETRA). Up to 64k columns (32 MB); never more than the FFT has bins.	Более мелкие столбцы сохраняют узкие сигналы чёткими при увеличении (NFM, SSB, DMR, TETRA). До 64k столбцов (32 МБ); никогда не больше, чем бинов в FFT.
+Now %d columns: the FFT has %zu bins. A bigger FFT size (Spectrum menu) gives more.	Сейчас столбцов: %d; в FFT бинов: %zu. Больший размер FFT (меню спектра) даёт больше.
+Fast (Morse / CW)	Быстро (Морзе / CW)
+CW / fast	CW / быстро
+100 rows a second, each from a short transform (about 20 ms of signal), whatever the frame rate: dots and dashes of Morse get several rows each. The picture then holds about 5 seconds. Costs a little CPU for the extra transforms.	100 строк в секунду, каждая из короткого преобразования (около 20 мс сигнала), независимо от частоты кадров: точки и тире Морзе получают по нескольку строк. Изображение тогда хранит около 5 секунд. Немного нагружает процессор из-за дополнительных преобразований.
+%g rows a second: a row every %.1f ms.	%g строк в секунду: строка каждые %.1f мс.
