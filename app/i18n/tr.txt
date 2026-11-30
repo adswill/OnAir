@@ -6540,3 +6540,803 @@ Cabrillo export	Cabrillo dışa aktarma
 Operators	Operatörler
 Club	Kulüp
 Export Cabrillo...	Cabrillo dışa aktar...
+Grayline	Gün doğumu-batımı çizgisi
+Long path	Uzun yol
+CQ only	Yalnız CQ
+sun at my station	istasyonumda güneş
+Enter your grid locator for the paths, distances and bearings.	Yollar, mesafeler ve yönler için grid konumunuzu girin.
+New only	Yalnız yeniler
+This band	Bu bant
+call or country	çağrı veya ülke
+Stations heard in the last hour (from your own decodes). Double click: call the station.	Son bir saatte duyulan istasyonlar (kendi çözümlemelerinizden). Çift tıklayın: istasyonu çağırın.
+Your callsign and your grid locator go into every message and every log entry.	Çağrı işaretiniz ve grid konumunuz her mesaja ve her günlük kaydına yazılır.
+From my position: 	Konumumdan: 
+That does not look like a callsign.	Bu bir çağrı işaretine benzemiyor.
+Callsign of	Çağrı işareti sahibi
+OnAir transmits only after you press Arm. It warns you when no licence is set or the signal lies outside an amateur band or your country's plan, and then leaves the decision to you: you are responsible for being allowed to transmit. Your own licence class and band plan are yours to follow.	OnAir, Arm düğmesine bastıktan sonra yayın yapar. Lisans ayarlı değilse veya sinyal bir amatör bantta ya da ülkenizin planının dışındaysa uyarır, ama kararı size bırakır: yayın yapmaya izniniz olmasından siz sorumlusunuz. Kendi lisans sınıfınız ve bant planınıza uymak sizin sorumluluğunuzdadır.
+You are also responsible for your hardware: overdriving the output or a long duty cycle can damage the radio. While you transmit, and for 10 minutes after, nothing is uploaded to the OnAir map server.	Donanımınızdan da siz sorumlusunuz: çıkışı aşırı sürmek veya uzun görev döngüsü telsizi bozabilir. Yayın yaparken ve sonrasında 10 dakika boyunca OnAir harita sunucusuna hiçbir şey yüklenmez.
+Licence class	Lisans sınıfı
+choose or type	seçin veya yazın
+Use the region of my grid	Grid'imin bölgesini kullan
+The band bar warns when the dial is outside your region's band.	Kadran bölgenizin bandının dışındaysa bant çubuğu uyarır.
+I hold an amateur licence for this callsign and will follow its rules	Bu çağrı işareti için amatör lisansım var ve kurallarına uyacağım
+Without it OnAir warns you when you transmit: you are responsible for being allowed to.	Bu olmadan OnAir yayın yaptığınızda sizi uyarır: buna izniniz olduğundan siz sorumlusunuz.
+Written into the log (TX_PWR) and shown to you; OnAir does not set the rig's power.	Günlüğe (TX_PWR) yazılır ve size gösterilir; OnAir telsizin gücünü ayarlamaz.
+Callsign lookup (optional)	Çağrı işareti sorgusu (isteğe bağlı)
+PTT: a Hamlib rig keys the transmitter over CAT; none means VOX (the rig keys on the audio). Audio out is the sound card that feeds the rig. Receive audio comes from the radio source chosen in the toolbar (an SDR, or the rig's sound card as an audio source).	PTT: Hamlib telsizi verici anahtarını CAT üzerinden çalıştırır; yoksa VOX kullanılır (telsiz sesten açar). Ses çıkışı telsizi besleyen ses kartıdır. Alınan ses, araç çubuğunda seçilen radyo kaynağından gelir (bir SDR veya telsizin ses kartı).
+Start with a low level and raise it until the rig shows a little power and no ALC.	Düşük seviyeyle başlayın ve telsiz az güç ve ALC göstermeyene kadar yükseltin.
+licence class	lisans sınıfı
+power	güç
+antenna	anten
+Next: pick a band in the band bar, wait for the decodes, then double click a CQ (or press F7 to answer the best one). Arm TX before the first transmission. F1 opens the guide.	Sonraki adım: bant çubuğundan bir bant seçin, çözümlemeleri bekleyin, sonra bir CQ'ya çift tıklayın (ya da en iyisini yanıtlamak için F7'ye basın). İlk yayından önce TX'i Arm edin. F1 kılavuzu açar.
+Arm TX has no shortcut on purpose: it is always a click.	Arm TX'in kasıtlı olarak kısayolu yoktur: her zaman bir tıklamadır.
+Keyboard shortcuts	Klavye kısayolları
+The dial frequency (MHz). The band bar below goes to the frequency you last used on that band in this mode.	Kadran frekansı (MHz). Aşağıdaki bant çubuğu, bu modda o bantta en son kullandığınız frekansa gider.
+Receive level. Right click to calibrate it to S units (enter what a known signal reads in dBm).	Alma seviyesi. S birimlerine kalibre etmek için sağ tıklayın (bilinen bir sinyalin dBm değerini girin).
+dBm = dBFS +	dBm = dBFS +
+Usual	Olağan
+Back to the usual frequency of this mode on this band (forgets the remembered one).	Bu bantta bu modun olağan frekansına döner (hatırlanan frekansı unutur).
+More modes	Diğer modlar
+Every other amateur mode OnAir decodes (JS8Call, SSTV, digital voice, packet, SSB / AM / FM): opens its own screen. Your log, callbook and spots stay in the Ham view.	OnAir'in çözdüğü diğer tüm amatör modlar (JS8Call, SSTV, sayısal ses, paket, SSB / AM / FM) kendi ekranını açar. Günlüğünüz, callbook'unuz ve spotlarınız Ham görünümünde kalır.
+Spot sources (off by default)	Spot kaynakları (varsayılan olarak kapalı)
+Privacy: a DX cluster and the Reverse Beacon Network are telnet servers that ask for your callsign; OnAir sends only that. POTA and SOTA spots are read from their public pages; nothing about you is sent. PSK Reporter is asked which stations heard your callsign (the callsign is in the request). Nothing runs while it is off.	Gizlilik: bir DX kümesi ve Reverse Beacon Network çağrı işaretinizi isteyen telnet sunucularıdır; OnAir yalnızca bunu gönderir. POTA ve SOTA spotları genel sayfalarından okunur; sizinle ilgili hiçbir şey gönderilmez. PSK Reporter'a çağrı işaretinizi duyan istasyonlar sorulur (çağrı işareti istekte yer alır). Kapalıyken hiçbir şey çalışmaz.
+DX cluster	DX kümesi
+cluster host	küme sunucusu
+RBN (CW, RTTY)	RBN (CW, RTTY)
+RBN digital (FT8, FT4)	RBN dijital (FT8, FT4)
+PSK Reporter: who hears me	PSK Reporter: beni kim duyuyor
+Enter your callsign first: the cluster, RBN and PSK Reporter need it.	Önce çağrı işaretinizi girin: küme, RBN ve PSK Reporter bunu gerektirir.
+Alert on needed stations	Gerekli istasyonlarda uyar
+new DXCC	yeni DXCC
+on a new band	yeni bantta
+in a new mode	yeni modda
+new zone	yeni bölge
+new state	yeni eyalet
+new grid	yeni grid
+new prefix	yeni önek
+watch list: calls or patterns, e.g. 3Y0J VP8* */MM	izleme listesi: çağrılar veya kalıplar, ör. 3Y0J VP8* */MM
+Last alert:	Son uyarı:
+This band only	Yalnız bu bant
+Needed only	Yalnız gerekli olanlar
+works split	split ile çalışır
+transmit on	şuradan yayın yap
+Forget the split	Split'i unut
+Needed	Gerekli
+Ref	Ref
+Spotter	Spotlayan
+Parks on the Air, Summits on the Air, WWFF and IOTA. While an activation runs, every logged QSO carries your reference (MY_SIG, MY_POTA_REF ...). A station picked from a POTA or SOTA spot gets its reference in the log too.	Parks on the Air, Summits on the Air, WWFF ve IOTA. Bir aktivasyon çalışırken, günlüğe yazılan her QSO referansınızı taşır (MY_SIG, MY_POTA_REF ...). POTA veya SOTA spotundan seçilen bir istasyonun referansı da günlüğe yazılır.
+My reference	Referansım
+does not look like a reference of this program	bu programın bir referansına benzemiyor
+Restart the activation now	Aktivasyonu şimdi yeniden başlat
+Start the activation	Aktivasyonu başlat
+activated	aktive edildi
+QSOs still needed today	bugün hâlâ gereken QSO'lar
+Export the POTA file for 	POTA dosyasını dışa aktar: 
+Upload the file at pota.app yourself; OnAir does not send it.	Dosyayı pota.app'e kendiniz yükleyin; OnAir göndermez.
+Export the SOTA CSV	SOTA CSV'yi dışa aktar
+Hunting	Avlanma
+Stations picked from POTA / SOTA spots; their reference goes into the log with the QSO.	POTA / SOTA spotlarından seçilen istasyonlar; referansları QSO ile birlikte günlüğe yazılır.
+Clear the list	Listeyi temizle
+Optional. With an account at QRZ.com (XML subscription) or HamQTH, OnAir looks up the name, QTH and grid of the station you work. Your user name and password stay in OnAir's settings on this computer and are sent only to that service, over HTTPS, in the request body. Off: only the cache and your own log are used.	İsteğe bağlı. QRZ.com (XML aboneliği) veya HamQTH hesabıyla OnAir, çalıştığınız istasyonun adını, QTH'ını ve grid'ini sorgular. Kullanıcı adınız ve parolanız bu bilgisayardaki OnAir ayarlarında kalır ve yalnızca o hizmete, HTTPS üzerinden, istek gövdesinde gönderilir. Kapalıyken yalnızca önbellek ve kendi günlüğünüz kullanılır.
+Online lookup	Çevrimiçi sorgu
+User	Kullanıcı
+Calls in the cache:	Önbellekteki çağrılar:
+county	ilçe
+uses LoTW	LoTW kullanır
+uses eQSL	eQSL kullanır
+looking up...	sorgulanıyor...
+lookup	sorgula
+Country (ISO code)	Ülke (ISO kodu)
+no built-in band plan for it: the region is used	bunun için yerleşik bant planı yok: bölge kullanılır
+Use my position: 	Konumumu kullan: 
+Antennas	Antenler
+e.g. dipole 40 m, 3 el Yagi	ör. 40 m dipol, 3 elemanlı Yagi
+Band hopping	Bant atlama
+now:	şimdi:
+Logbook tools: Cabrillo, QSL confirmations, backups, LoTW	Günlük araçları: Cabrillo, QSL onayları, yedeklemeler, LoTW
+Import Cabrillo	Cabrillo içe aktar
+QSL confirmations from a downloaded ADIF file:	İndirilmiş ADIF dosyasından QSL onayları:
+Back up the log now	Günlüğü şimdi yedekle
+backups (one a day, the last 30 kept) in	yedekler (günde bir, son 30 tutulur) konumu:
+OnAir does not hold your LoTW certificate. With TQSL installed, OnAir writes the QSOs not yet sent to a file and asks TQSL to sign and upload it; TQSL uses your own certificate and station location.	OnAir LoTW sertifikanızı tutmaz. TQSL kuruluysa, OnAir henüz gönderilmemiş QSO'ları bir dosyaya yazar ve TQSL'den imzalayıp yüklemesini ister; TQSL kendi sertifikanızı ve istasyon konumunuzu kullanır.
+TQSL program	TQSL programı
+Station location	İstasyon konumu
+Sign and upload with TQSL	TQSL ile imzala ve yükle
+TQSL is running...	TQSL çalışıyor...
+Logbook uploads (off by default)	Günlük yüklemeleri (varsayılan olarak kapalı)
+Privacy: when a service is switched on, each logged QSO is sent to it over HTTPS: the other station's callsign and grid, mode, band and frequency, the reports, the UTC time, and your own callsign and grid. Nothing else, and nothing at all while a service is off. Your keys and passwords stay on this computer and go only to that service. LoTW is not supported (it needs TQSL certificates): export the ADIF log and sign it with TQSL.	Gizlilik: bir hizmet açıkken, günlüğe yazılan her QSO HTTPS üzerinden ona gönderilir: karşı istasyonun çağrı işareti ve grid'i, mod, bant ve frekans, raporlar, UTC saati ve kendi çağrı işaretiniz ve grid'iniz. Başka bir şey gönderilmez; hizmet kapalıyken hiçbir şey gönderilmez. Anahtarlarınız ve parolalarınız bu bilgisayarda kalır ve yalnızca o hizmete gider. LoTW desteklenmez (TQSL sertifikaları gerektirir): ADIF günlüğünü dışa aktarın ve TQSL ile imzalayın.
+Upload automatically after logging	Kayıttan sonra otomatik yükle
+QRZ API key	QRZ API anahtarı
+Club Log email	Club Log e-postası
+Club Log app password	Club Log uygulama parolası
+Club Log API key	Club Log API anahtarı
+eQSL user	eQSL kullanıcısı
+eQSL password	eQSL parolası
+Upload now	Şimdi yükle
+Waiting	Bekleniyor
+Slots: blue heard, red sent, orange not sent; outlined: your next transmissions; E / O even / odd	Slotlar: mavi duyulan, kırmızı gönderilen, turuncu gönderilmeyen; çerçeveli: sonraki yayınlarınız; E / O çift / tek
+Sub-mode	Alt mod
+not an amateur band: you are responsible for being allowed to transmit here	amatör bant değil: burada yayın yapmaya izniniz olduğundan siz sorumlusunuz
+Station setup: callsign, grid, licence, band plan, power, antenna, rig and audio (F2)	İstasyon kurulumu: çağrı işareti, grid, lisans, bant planı, güç, anten, telsiz ve ses (F2)
+Enter your callsign and a 4 or 6 character grid locator.	Çağrı işaretinizi ve 4 veya 6 karakterlik bir grid konumu girin.
+No licence set: you are responsible for being allowed to transmit.	Lisans ayarlı değil: yayın yapmaya izniniz olduğundan siz sorumlusunuz.
+PTT rig	PTT telsizi
+Audio out	Ses çıkışı
+Audio level into the rig. Set it so the rig shows no ALC action and the power stays low.	Telsize giden ses seviyesi. Telsiz ALC etkisi göstermeyecek ve güç düşük kalacak şekilde ayarlayın.
+Split (fake it)	Split (taklit)
+Slot modes with a CAT rig: for each transmission the rig's dial moves in 500 Hz steps so your audio stays between 1500 and 2000 Hz (cleaner, no harmonics in the passband), and comes back after. The RF frequency is the same.	CAT telsizli slot modları: her yayında telsizin kadranı 500 Hz adımlarla kayar, böylece sesiniz 1500 ile 2000 Hz arasında kalır (daha temiz, geçiş bandında harmonik yok) ve sonra geri döner. RF frekansı aynı kalır.
+Stops at once: the burst is cut, PTT released, the QSO and the beacon stopped, TX disarmed (Esc)	Hemen durdurur: yayın kesilir, PTT bırakılır, QSO ve işaret durdurulur, TX devre dışı kalır (Esc)
+Nothing is sent unless this is armed. Without a licence, outside the amateur bands or outside your country's plan OnAir warns you and still sends: you are responsible. Disarmed again when you halt or the watchdog fires.	Bu arm edilmediği sürece hiçbir şey gönderilmez. Lisans yoksa, amatör bantların dışında veya ülkenizin planının dışında OnAir uyarır ve yine de gönderir: sorumluluk sizindir. Durdurduğunuzda veya bekçi tetiklendiğinde yeniden devre dışı kalır.
+Hold TX frequency: calling a station does not move your TX frequency to theirs.	TX frekansını tut: bir istasyonu çağırmak TX frekansınızı onunkine taşımaz.
+Auto-seq	Otomatik sıra
+Answers the replies to your CQ or call by itself: report, R-report, RR73, 73.	CQ'nuza veya çağrınıza gelen yanıtları kendi başına yanıtlar: rapor, R-rapor, RR73, 73.
+TX slot	TX slotu
+Even	Çift
+Odd	Tek
+Duty cycle: one 2 minute slot in N. 1 sends in every slot: a long duty cycle can damage the radio.	Görev döngüsü: N slottan bir 2 dakikalık slot. 1 her slotta gönderir: uzun görev döngüsü telsizi bozabilir.
+Stop beacon	İşareti durdur
+Start beacon	İşareti başlat
+Call CQ in your TX slots (F6)	TX slotlarınızda CQ çağır (F6)
+Answer best CQ	En iyi CQ'yu yanıtla
+Calls the most wanted CQ of the last slot: a new DXCC first, then new on the band, a new grid, not worked before, the strongest (F7)	Son slottaki en çok istenen CQ'yu çağırır: önce yeni DXCC, sonra bantta yeni, yeni grid, daha önce çalışılmamış, en güçlü (F7)
+Clear DX	DX'i temizle
+Ends the QSO without sending anything more (F4)	QSO'yu başka bir şey göndermeden bitirir (F4)
+What your CQ says: CQ DX asks for distant stations only, CQ POTA for park hunters ...	CQ'nuzun ne dediği: CQ DX yalnız uzak istasyonları ister, CQ POTA park avcılarını ...
+Field Day: your class and ARRL / RAC section, e.g. 2B EMA	Field Day: sınıfınız ve ARRL / RAC bölümü, ör. 2B EMA
+RTTY Roundup: 579 and your state / province, or a serial number from DX, e.g. 579 MA or 579 0001	RTTY Roundup: 579 ve eyaletiniz / ilininiz veya DX'ten bir seri numarası, ör. 579 MA veya 579 0001
+Rig and audio	Telsiz ve ses
+Automation: band hopping	Otomasyon: bant atlama
+Receive audio before the AGC. Keep it out of the red: about -30 to -10 dBFS is good.	AGC öncesi alma sesi. Kırmızıya çıkmasın: yaklaşık -30 ile -10 dBFS iyidir.
+The audio level sent to the rig while transmitting (the Level slider). The rig's own ALC and power meters are what count.	Yayın sırasında telsize giden ses seviyesi (Seviye kaydırıcısı). Sayılan, telsizin kendi ALC ve güç göstergeleridir.
+Logged	Kaydedildi
+Answer this CQ	Bu CQ'yu yanıtla
+Call this station	Bu istasyonu çağır
+Set my TX frequency here	TX frekansımı burada ayarla
+QSOs with this call in the log	Günlükte bu çağrıyla QSO'lar
+Worked before:	Daha önce çalışıldı:
+Split: they listen on	Split: dinledikleri frekans
+Set the rig's split	Telsizin split'ini ayarla
+Split off	Split kapalı
+Pick a station in the list, or call CQ	Listeden bir istasyon seçin veya CQ çağırın
+Not armed: nothing will be sent	Arm edilmedi: hiçbir şey gönderilmeyecek
+free text or a macro	serbest metin veya makro
+Send next	Sonrakini gönder
+Cancel the chosen message	Seçilen mesajı iptal et
+Delete this macro	Bu makroyu sil
+Keep as a macro	Makro olarak sakla
+Contest	Yarışma
+Last logged:	Son kaydedilen:
+Open the log	Günlüğü aç
+no text yet	henüz metin yok
+Change dB	dB değişimi
+Sudden change	Ani değişim
+out of span	aralık dışında
+level, one value per minute (right = now)	seviye, dakikada bir değer (sağ = şimdi)
+the history starts after the first minute	geçmiş ilk dakikadan sonra başlar
+sudden changes	ani değişimler
+A step of more than the threshold within ten minutes on a station that is clearly present is marked. Sunrise and sunset along the path also change a signal (slowly); check a mark against the GOES X-ray flux before calling it a flare.	Açıkça mevcut bir istasyonda on dakika içinde eşikten büyük bir adım işaretlenir. Yol boyunca gün doğumu ve batımı da bir sinyali değiştirir (yavaşça); bir işareti parlama demeden önce GOES X-ışını akısıyla karşılaştırın.
+noise power	gürültü gücü
+sidereal time	yıldız zamanı
+absorption	soğurma
+quiet-day curve	sakin gün eğrisi
+interference rejected	girişim reddedildi
+Absorption, one value per minute (right = now)	Soğurma, dakikada bir değer (sağ = şimdi)
+Noise power, one value per minute	Gürültü gücü, dakikada bir değer
+Needs a receiver whose gain does not change (turn off automatic gain), an antenna that looks straight up, and a clean frequency near 30 MHz. A gain change looks like absorption.	Kazancı değişmeyen bir alıcı (otomatik kazancı kapatın), dik yukarı bakan bir anten ve 30 MHz yakınında temiz bir frekans gerekir. Kazanç değişikliği soğurma gibi görünür.
+observed	gözlenen
+best S/N	en iyi S/N
+detected	algılandı
+not detected: needs 7	algılanmadı: 7 gerekir
+period, DM	periyot, DM
+Folded profile (one pulse period)	Katlanmış profil (bir darbe periyodu)
+S/N against dispersion measure	Dağılma ölçüsüne karşı S/N
+S/N against period	Periyoda karşı S/N
+What antenna this needs	Bunun ihtiyaç duyduğu anten
+flux (Jy)	akı (Jy)
+system temperature (K)	sistem sıcaklığı (K)
+hours	saat
+effective area for S/N 5	S/N 5 için etkin alan
+bottom	alt
+top	üst
+per column, newest on the right	sütun başına, en yeni sağda
+Published Hz	Yayımlanan Hz
+Found Hz	Bulunan Hz
+dB over baseline	taban çizgisinin üzerinde dB
+Five minute average spectrum, dB over the baseline	Beş dakikalık ortalama spektrum, taban çizgisinin üzerinde dB
+events	olaylar
+Notify on openings	Açılışlarda bildir
+A system notification when the beacon is heard in two checks in a row (opening) and when it is gone for two checks (end).	İşaret art arda iki kontrolde duyulduğunda (açılış) ve iki kontrol boyunca kaybolduğunda (bitiş) sistem bildirimi.
+Events per UTC hour of the day	Günün UTC saatine göre olaylar
+Copy events (CSV)	Olayları kopyala (CSV)
+Copy trend (CSV)	Eğilimi kopyala (CSV)
+Save CSV files	CSV dosyalarını kaydet
+could not write to the data folder	veri klasörüne yazılamadı
+Event list	Olay listesi
+Set the receiver position (Tuner, Locate): the Moon is found from it.	Alıcı konumunu ayarlayın (Tuner, Locate): Ay bundan bulunur.
+Moon azimuth	Ay azimutu
+Moon elevation	Ay yüksekliği
+Next moonrise (local)	Sonraki ay doğuşu (yerel)
+Next moonset (local)	Sonraki ay batışı (yerel)
+Echo Doppler at tuned frequency	Ayarlanan frekansta yankı Doppler'i
+Save one PNG per UTC day	UTC günü başına bir PNG kaydet
+averaged message	ortalanmış mesaj
+automatic settings	otomatik ayarlar
+off (manual)	kapalı (elle)
+Automatic settings: the receiver finds the variant, the tone, the element length or the search range itself. Changing a manual value turns Auto off for this mode.	Otomatik ayarlar: alıcı varyantı, tonu, eleman uzunluğunu veya arama aralığını kendisi bulur. Elle bir değer değiştirmek bu mod için Otomatiği kapatır.
+ADVANCED	GELİŞMİŞ
+Tone (Hz)	Ton (Hz)
+Element length (s)	Eleman uzunluğu (s)
+Dash below the dot frequency	Çizgi, nokta frekansının altında
+Step threshold	Adım eşiği
+Longitude (deg E)	Boylam (derece D)
+Event threshold	Olay eşiği
+Periods are from memory and drift with the Earth's motion; the search covers 0.02 % around the period. Check the ATNF pulsar catalogue before a long run.	Periyotlar hafızadandır ve Dünya'nın hareketiyle kayar; arama periyodun çevresinde 0,02 % aralığını kapsar. Uzun bir çalışmadan önce ATNF pulsar kataloğunu kontrol edin.
+Search now##psr	Şimdi ara##psr
+Detection threshold (0 = automatic)	Algılama eşiği (0 = otomatik)
+Schumann transients, Jove and CALLISTO bursts: dB over the background. Whistlers: path score. Moon echo and beacon openings: sigma over the noise. Lower finds weaker events and more false ones.	Schumann geçici olayları, Jove ve CALLISTO patlamaları: arka planın üzerinde dB. Whistler'lar: yol puanı. Ay yankısı ve işaret açılışları: gürültünün üzerinde sigma. Daha düşük değer daha zayıf olayları ama daha fazla yanlış olayı bulur.
+Solar flare at 17 minutes	17 dakikada güneş parlaması
+Pulse S/N over the band	Bant boyunca darbe S/N
+The lower sideband is much worse: probably a station on the channel below. The decoder relies on the cleaner side.	Alt yan bant çok daha kötü: muhtemelen alttaki kanalda bir istasyon var. Çözücü daha temiz tarafa güvenir.
+The upper sideband is much worse: probably a station on the channel above. The decoder relies on the cleaner side.	Üst yan bant çok daha kötü: muhtemelen üstteki kanalda bir istasyon var. Çözücü daha temiz tarafa güvenir.
+Traffic map	Trafik haritası
+My ionosphere	Benim iyonosferim
+Set your position (ADS-B antenna position) first: the paths start there.	Önce konumunuzu (ADS-B anten konumu) ayarlayın: yollar oradan başlar.
+Decodes needed in a distance bin before a band counts as heard there (for the estimate).	Bir bant orada duyulmuş sayılmadan önce, bir mesafe aralığında gereken çözümleme sayısı (tahmin için).
+Forget all	Hepsini unut
+Heard, per band and UTC hour (colour: best SNR)	Bant ve UTC saatine göre duyulanlar (renk: en iyi SNR)
+Reception map (paths coloured by SNR red to green, shaded: night, orange line: terminator, yellow dot: sub-solar point)	Alım haritası (yollar SNR'ye göre kırmızıdan yeşile renklendirilmiş, gölgeli: gece, turuncu çizgi: gece-gündüz sınırı, sarı nokta: alt-güneş noktası)
+MUF estimate per distance = the highest band with decodes there (an observation, not a model), and the model's MUF now	Mesafeye göre MUF tahmini = orada çözümlemesi olan en yüksek bant (bir gözlem, bir model değil) ve modelin şimdiki MUF'si
+Predicted vs observed (green: agree, orange: heard but not predicted, blue: predicted open but not heard, grey: no data)	Tahmin edilen ile gözlenen (yeşil: uyumlu, turuncu: duyuldu ama tahmin edilmedi, mavi: tahmin edildi açık ama duyulmadı, gri: veri yok)
+Automatic listens for FreeDV 700D, 700E and 1600 at the same time.	FreeDV 700D, 700E ve 1600 için aynı anda otomatik dinleme.
+Auto##ftx	Otomatik##ftx
+Listens with every sub-mode and period at once and shows what decodes; a wrong one fails its check. Uses more CPU than one setting.	Her alt mod ve periyotta aynı anda dinler ve çözülenleri gösterir; yanlış olan kontrolünde başarısız olur. Tek bir ayardan daha fazla işlemci kullanır.
+manual settings (Advanced)	elle ayarlar (Gelişmiş)
+Auto: listening on every setting	Otomatik: her ayarda dinleniyor
+Found: %g s	Bulundu: %g s
+Found: %s, %g s	Bulundu: %s, %g s
+Found: %s	Bulundu: %s
+Advanced##ftxopt	Gelişmiş##ftxopt
+Changing one of these turns Auto off.	Bunlardan birini değiştirmek Otomatiği kapatır.
+The same position as in every other mode (ADS-B antenna position, Passes, Map). It is marked on the map below.	Diğer her modda olduğu gibi aynı konum (ADS-B anten konumu, Geçişler, Harita). Aşağıdaki haritada işaretlenir.
+computer clock corrected by %+.1f s	bilgisayar saati %+.1f s düzeltildi
+no band on this hour	bu saatte bant yok
+now 	şimdi 
+Band hopping##hfhop	Bant atlama##hfhop
+Hop bands every 2 minutes	Bantları 2 dakikada bir atla
+For one narrow radio: at the start of each 2-minute slot the dial moves to the next band switched on for this UTC hour. The radio follows when it is under OnAir's control.	Tek bir dar telsiz için: her 2 dakikalık slotun başında kadran, bu UTC saati için açık olan sonraki banda geçer. Telsiz OnAir'in kontrolündeyken takip eder.
+Coordinated (the same band as other stations)	Koordineli (diğer istasyonlarla aynı bant)
+The 20-minute cycle 160, 80, 60, 40, 30, 20, 17, 15, 12, 10 m, one band per 2-minute slot from the hour, as WSJT-X's coordinated hopping. A band you switched off gives its slot to the next one. Your own frequencies are not part of that cycle: with this on they are used only in an hour where no standard band is ticked; switch it off to hop to them in turn.	WSJT-X'in koordineli atlaması gibi, saatten itibaren her 2 dakikalık slota bir bant düşen 20 dakikalık döngü: 160, 80, 60, 40, 30, 20, 17, 15, 12, 10 m. Kapattığınız bir bant slotunu bir sonrakine verir. Kendi frekanslarınız bu döngünün parçası değildir: bu açıkken yalnızca standart bantların hiçbiri işaretli olmayan bir saatte kullanılır; sırayla oralara atlamak için kapatın.
+copy down	aşağı kopyala
+Your own frequencies	Kendi frekanslarınız
+The dial frequency in MHz (upper sideband), for example 14.0910 for a DXpedition. Any frequency from 100 kHz to 1.3 GHz is accepted; one outside the amateur bands or away from the usual dial only gets a warning.	MHz cinsinden kadran frekansı (üst yan bant), ör. bir DXpedition için 14.0910. 100 kHz ile 1,3 GHz arasındaki her frekans kabul edilir; amatör bantların dışındaki veya olağan kadrandan uzak bir frekans yalnızca uyarı alır.
+label (optional)	etiket (isteğe bağlı)
+Hop to this frequency (when its mode is the one shown here and the hour is ticked in the table).	Bu frekansa atla (modu burada gösterilen mod ise ve saat tabloda işaretliyse).
+RSID heard	RSID duyuldu
+Finds the tones and bandwidth, or the variant, from the signal and tries them on the decoder. Follows the signal when it changes.	Sinyalden tonları ve bant genişliğini veya varyantı bulur ve çözücüde dener. Sinyal değiştiğinde onu izler.
+Auto: starts with the receiver	Otomatik: alıcıyla birlikte başlar
+Found: %d tones, %d Hz	Bulundu: %d ton, %d Hz
+Auto: listening...	Otomatik: dinleniyor...
+Advanced##kbd	Gelişmiş##kbd
+The audio frequency of the middle of the signal, 300 .. 3500 Hz from the dial. Click the signal in the spectrum or waterfall to set it: the dial stays where it is.	Sinyalin ortasının ses frekansı, kadrandan 300 .. 3500 Hz. Ayarlamak için spektrumda veya şelalede sinyale tıklayın: kadran olduğu yerde kalır.
+Finds the speed, shift and polarity from the signal and follows it when it changes. Needs about 6 s of signal.	Sinyalden hızı, kaymayı ve polariteyi bulur ve değiştiğinde izler. Yaklaşık 6 s sinyal gerekir.
+Found: %g baud, %g Hz shift, %s	Bulundu: %g baud, %g Hz kayma, %s
+reversed	ters
+normal	normal
+Auto: no RTTY found yet	Otomatik: henüz RTTY bulunamadı
+Auto: listening for RTTY...	Otomatik: RTTY dinleniyor...
+Advanced##rtty	Gelişmiş##rtty
+Reverse	Ters çevir
+The mark tone is the upper one (normal: the lower one).	İşaret tonu üsttekidir (normal: alttaki).
+Weather reports (SYNOP land stations, SHIP ships) found in the text, newest first	Metinde bulunan hava raporları (SYNOP kara istasyonları, SHIP gemiler), en yeni önce
+Copy reports	Raporları kopyala
+SITOR-A / AMTOR (ARQ) links are monitored too: both stations, repeats dropped. Tested on simulated signals.	SITOR-A / AMTOR (ARQ) bağlantıları da izlenir: her iki istasyon, tekrarlar atılır. Simüle edilmiş sinyallerde test edildi.
+SITOR-A	SITOR-A
+selective call	seçici çağrı
+Save...	Kaydet...
+no SITOR-A link heard yet	henüz SITOR-A bağlantısı duyulmadı
+Never	Asla
+Remove after	Sonra kaldır
+Take an aircraft off the map and the list this long after its last transmission. Never keeps every aircraft.	Bir uçağı son yayınından bu kadar sonra haritadan ve listeden kaldırır. Asla, her uçağı tutar.
+Only aircraft with a position	Yalnızca konumu olan uçaklar
+Nearby	Yakında
+Automatic (needs a start-of-message pattern)	Otomatik (bir mesaj başlangıç kalıbı gerekir)
+Baud (0 = automatic)	Baud (0 = otomatik)
+Shift Hz (0 = automatic)	Kayma Hz (0 = otomatik)
+Encrypted traffic stays as bytes; nothing is decrypted.	Şifreli trafik bayt olarak kalır; hiçbir şey çözülmez.
+Plain-text channels are shown; encrypted streams only by speed and bit count. Nothing is decrypted.	Düz metin kanallar gösterilir; şifreli akışlar yalnızca hız ve bit sayısıyla gösterilir. Hiçbir şey çözülmez.
+Frame structure only: the bit mapping and codes of Link 11 are not public.	Yalnızca çerçeve yapısı: Link 11'in bit eşlemesi ve kodları herkese açık değildir.
+channels on	açık kanallar
+Doppler tone offset	Doppler ton kayması
+frequency error	frekans hatası
+STANAG 5066 D_PDUs	STANAG 5066 D_PDU'lar
+tone centre	ton merkezi
+shift	kayma
+good / bad	iyi / kötü
+follow	izle
+no payload heard yet	henüz faydalı yük duyulmadı
+Alt m	İrtifa m
+Climb m/s	Tırmanış m/s
+Batt V	Pil V
+Sats	Uydu
+waiting for samples	örnekler bekleniyor
+no payload decoded yet	henüz faydalı yük çözülmedi
+frequency	frekans
+payload ID	faydalı yük kimliği
+packet	paket
+position	konum
+altitude	irtifa
+climb	tırmanış
+satellites	uydular
+temperature	sıcaklık
+battery	pil
+from you	sizden
+copy sentence	cümleyi kopyala
+copy position	konumu kopyala
+Sentence	Cümle
+Payload IDs	Faydalı yük kimlikleri
+Custom fields (v2 bytes 21 to 29)	Özel alanlar (v2 baytları 21 ila 29)
+Defaults	Varsayılanlar
+start the receiver to see balloons	balonları görmek için alıcıyı başlatın
+span search	aralık araması
+Tones Hz	Tonlar Hz
+Packets / syncs	Paketler / senkronlar
+Horus Binary	Horus Binary
+RTTY	RTTY
+Altitude against time	Zamana karşı irtifa
+Dial channel: spectrum and the tones followed	Kadran kanalı: spektrum ve izlenen tonlar
+Payloads	Faydalı yükler
+CHANNELS	KANALLAR
+How many balloons are followed at once (1: the dial channel only).	Aynı anda kaç balon izlenir (1: yalnızca kadran kanalı).
+clear list	listeyi temizle
+SNR of each balloon in 3 kHz. Horus Binary decodes down to about -6 dB, RTTY 100 Bd to about 0 dB.	Her balonun 3 kHz'deki SNR'si. Horus Binary yaklaşık -6 dB'ye kadar çözülür, RTTY 100 Bd yaklaşık 0 dB'ye kadar.
+mirrored (LSB)	aynalı (LSB)
+Threads	İş parçacıkları
+The integrations file could not be read:	Entegrasyon dosyası okunamadı:
+Aircraft (ADS-B)	Uçaklar (ADS-B)
+ACARS	ACARS
+VDL Mode 2	VDL Mode 2
+HFDL	HFDL
+Pagers	Çağrı cihazları
+Ships (AIS)	Gemiler (AIS)
+DSC	DSC
+Radiosondes	Radyosondalar
+GNSS	GNSS
+LoRa and mesh	LoRa ve ağ
+Bluetooth	Bluetooth
+Drone Remote ID	Drone Remote ID
+Signals (SARSAT, beacons, ...)	Sinyaller (SARSAT, işaretler, ...)
+Text messages (Inmarsat-C, Aero, NAVTEX ...)	Metin mesajları (Inmarsat-C, Aero, NAVTEX ...)
+Digital voice calls (who called whom, never audio)	Sayısal ses çağrıları (kim kimi aradı, asla ses değil)
+Sub-GHz sensors (readings)	Sub-GHz sensörler (okumalar)
+HF digital and CW decodes	HF sayısal ve CW çözümlemeleri
+FM and DAB text (now playing)	FM ve DAB metni (şu an çalan)
+Finished pictures	Tamamlanmış resimler
+Plug-in events	Eklenti olayları
+Finished sessions	Tamamlanmış oturumlar
+Satellite passes	Uydu geçişleri
+Time signals	Zaman sinyalleri
+Receiver status	Alıcı durumu
+Publish to an MQTT broker	Bir MQTT sunucusuna yayımla
+OnAir connects only to the broker you type here, and only while this is ticked. There is no default server.	OnAir yalnızca burada yazdığınız sunucuya bağlanır ve yalnızca bu işaretliyken. Varsayılan sunucu yoktur.
+Broker address	Sunucu adresi
+e.g. 192.168.1.20 or broker.example.org	ör. 192.168.1.20 veya broker.example.org
+Port##mqtt	Port##mqtt
+TLS (encrypted)	TLS (şifreli)
+Client id	İstemci kimliği
+empty: made up at random	boş: rastgele üretilir
+Example:	Örnek:
+Placeholders: {family} {type} {sub} {mode} {ident} {freq_mhz} {field:NAME}	Yer tutucular: {family} {type} {sub} {mode} {ident} {freq_mhz} {field:NAME}
+Retain messages (the broker keeps the last one per topic)	Mesajları sakla (sunucu konu başına son mesajı tutar)
+Delivery	Teslimat
+Home Assistant discovery	Home Assistant keşfi
+Announces five sensors (last aircraft, vessel, APRS station, pager message, radiosonde) and an online / offline state. The announcements are retained, as Home Assistant expects.	Beş sensörü (son uçak, gemi, APRS istasyonu, çağrı cihazı mesajı, radyosonda) ve çevrimiçi / çevrimdışı durumunu duyurur. Duyurular, Home Assistant'ın beklediği gibi saklanır.
+Discovery prefix	Keşif öneki
+State topic base	Durum konu kökü
+Accept commands over MQTT	MQTT üzerinden komutları kabul et
+Subscribes to <base>/cmd/<name> and runs the receiver controls: start, stop, frequency (145.5MHz), samplerate, gain, autogain, mode, volume, mute, record (iq, audio, stop). The answer goes to <base>/cmdresult. Receive only: there is no transmit command. Anyone who can publish to your broker can retune this receiver, so give the broker a login.	<base>/cmd/<name> konusuna abone olur ve alıcı denetimlerini çalıştırır: start, stop, frequency (145.5MHz), samplerate, gain, autogain, mode, volume, mute, record (iq, audio, stop). Yanıt <base>/cmdresult konusuna gider. Yalnızca alım: yayın komutu yoktur. Sunucunuza yayın yapabilen herkes bu alıcının frekansını değiştirebilir, bu yüzden sunucuya bir giriş verin.
+Send a test message	Test mesajı gönder
+Post every event to a webhook	Her olayı bir webhook'a gönder
+One JSON object per event, posted to the address you give. Sent only while this is ticked.	Olay başına bir JSON nesnesi, verdiğiniz adrese gönderilir. Yalnızca bu işaretliyken gönderilir.
+Append every event to a JSON-lines file	Her olayı bir JSON-lines dosyasına ekle
+a path in a folder you can write to	yazabildiğiniz bir klasörde bir yol
+Rotate at (MB, 0 = never)	Şu boyutta döndür (MB, 0 = asla)
+Send a test message##web	Test mesajı gönder##web
+Save decoded messages to files	Çözümlenen mesajları dosyalara kaydet
+Every message OnAir decodes, in every mode, is appended to a file in the folder below: one file per day per mode (for example onair-Inmarsat-C-2026-10-31.jsonl). Each record has the UTC time, mode, sender / id, frequency, signal quality and the message text with all decoded fields.	OnAir'in her modda çözdüğü her mesaj, aşağıdaki klasördeki bir dosyaya eklenir: mod başına günde bir dosya (ör. onair-Inmarsat-C-2026-10-31.jsonl). Her kayıtta UTC saati, mod, gönderen / kimlik, frekans, sinyal kalitesi ve çözülen tüm alanlarla mesaj metni bulunur.
+a folder you can write to	yazabileceğiniz bir klasör
+Use the default	Varsayılanı kullan
+This is separate from the message database and from the UDP output (Settings > Server), which sends over the network and writes no file.	Bu, mesaj veritabanından ve ağ üzerinden gönderen, dosya yazmayan UDP çıkışından (Ayarlar > Sunucu) ayrıdır.
+Choose what goes out. Voice entries are call records (who, which talkgroup), never audio. Encrypted traffic is not decoded, so nothing of it goes out.	Neyin gideceğini seçin. Ses kayıtları çağrı kayıtlarıdır (kim, hangi konuşma grubu), asla ses değil. Şifreli trafik çözülmez, bu yüzden bunlardan hiçbir şey gönderilmez.
+At most this many events per second (0 = no limit)	Saniyede en fazla bu kadar olay (0 = sınır yok)
+Saved messages	Kaydedilen mesajlar
+Dropped (queue full):	Düşürülen (kuyruk dolu):
+over the rate limit:	hız sınırının üzerinde:
+The password and tokens are stored in the integrations folder of your data folder (readable by you only). They are never put into a log, a message or this window. Nothing is sent to the OnAir map by this window.	Parola ve belirteçler veri klasörünüzdeki entegrasyonlar klasöründe saklanır (yalnızca sizin okuyabileceğiniz). Asla bir günlüğe, bir mesaja veya bu pencereye konmaz. Bu pencereyle OnAir haritasına hiçbir şey gönderilmez.
+Integrations	Entegrasyonlar
+Send what OnAir decodes to other programs: MQTT (Home Assistant, Node-RED ...), a webhook or a file. Everything is off until you tick it and type the address.	OnAir'in çözdüklerini diğer programlara gönderin: MQTT (Home Assistant, Node-RED ...), bir webhook veya bir dosya. Siz işaretleyip adresi yazana kadar her şey kapalıdır.
+Save messages	Mesajları kaydet
+MQTT	MQTT
+Webhook and file	Webhook ve dosya
+NOW	ŞİMDİ
+NEXT	SONRAKİ
+no programme information for this channel in the guide	rehberde bu kanal için program bilgisi yok
+OnAir plays television that is streamed over the internet. It comes with no channels: add a playlist (M3U / M3U8) from your provider or another source you are allowed to use, or paste the address of one stream. You are responsible for what you open.	OnAir internet üzerinden yayınlanan televizyonu oynatır. Hiçbir kanalla gelmez: sağlayıcınızdan ya da kullanmanıza izin verilen başka bir kaynaktan bir oynatma listesi (M3U / M3U8) ekleyin veya bir akışın adresini yapıştırın. Açtığınız şeyden siz sorumlusunuz.
+Internet TV	İnternet TV
+Opens: playlists (M3U / M3U8, an address or a file); HLS streams (.m3u8, live or on demand, several bitrates, AES-128); MPEG-TS over http or https; udp:// and rtp:// (also multicast).	Açar: oynatma listeleri (M3U / M3U8, bir adres veya dosya); HLS akışları (.m3u8, canlı veya isteğe bağlı, birkaç bit hızı, AES-128); http veya https üzerinden MPEG-TS; udp:// ve rtp:// (çoklu yayın dahil).
+Not yet: RTSP, DASH, fragmented MP4 (CMAF) HLS. Never: DRM protected streams (Widevine, PlayReady, FairPlay); OnAir tells you and stops.	Henüz değil: RTSP, DASH, parçalı MP4 (CMAF) HLS. Asla: DRM korumalı akışlar (Widevine, PlayReady, FairPlay); OnAir bunu size söyler ve durur.
+OnAir comes with no channels. You are responsible for what you open; use sources you may watch.	OnAir hiçbir kanalla gelmez. Açtığınız şeyden siz sorumlusunuz; izleyebileceğiniz kaynakları kullanın.
+Free public channels: the community project iptv-org (github.com/iptv-org/iptv) keeps playlists of publicly available streams. This is a text pointer, nothing is fetched from it.	Ücretsiz genel kanallar: topluluk projesi iptv-org (github.com/iptv-org/iptv) herkese açık akışların oynatma listelerini tutar. Bu bir metin göstergesidir, oradan hiçbir şey indirilmez.
+If a stream says 403 or refuses to play, Advanced has User-Agent, Referer and headers. Details: docs/IPTV.md.	Bir akış 403 derse veya oynatmayı reddederse, Gelişmiş bölümünde User-Agent, Referer ve üstbilgiler vardır. Ayrıntılar: docs/IPTV.md.
+Matched to the channels by their tvg-id. The playlist often names its own guide; it is filled in for you.	Kanallarla tvg-id'lerine göre eşleştirilir. Oynatma listesi çoğu zaman kendi rehberini adlandırır; sizin için doldurulur.
+One per line, Name: value. For example Authorization or Cookie, if your provider gives you one.	Satır başına bir tane, Ad: değer. Örneğin sağlayıcınız verirse Authorization veya Cookie.
+By default OnAir refuses an https server whose certificate does not verify (self-signed, expired, wrong name) and shows the reason. Tick this to open it anyway.	Varsayılan olarak OnAir, sertifikası doğrulanamayan bir https sunucusunu reddeder (kendinden imzalı, süresi dolmuş, yanlış ad) ve nedenini gösterir. Yine de açmak için bunu işaretleyin.
+Pick a channel in the list on the right, or add a playlist or a stream address above.	Sağdaki listeden bir kanal seçin veya yukarıya bir oynatma listesi ya da akış adresi ekleyin.
+Press the ? button for what is supported and where to find free public channels.	Desteklenenleri ve ücretsiz genel kanalların nerede bulunduğunu görmek için ? düğmesine basın.
+No channels yet. Add a playlist on the left.	Henüz kanal yok. Soldan bir oynatma listesi ekleyin.
+Set the receiver position (Settings) to see the satellites above you.	Üstünüzdeki uyduları görmek için alıcı konumunu (Ayarlar) ayarlayın.
+No Iridium elements in the TLE files: download them in View > Passes (the Iridium group), or paste them there.	TLE dosyalarında Iridium öğesi yok: bunları Görünüm > Geçişler (Iridium grubu) bölümünden indirin veya oraya yapıştırın.
+Iridium satellites above the horizon (grey: not heard, green: identified)	Ufkun üstündeki Iridium uyduları (gri: duyulmadı, yeşil: tanımlandı)
+Receiver frequency error from the satellites:	Uydulardan alıcı frekans hatası:
+The common offset between the measured and the predicted Doppler of the identified satellites: a free frequency calibration at 1.6 GHz.	Tanımlanan uyduların ölçülen ve tahmin edilen Doppler'i arasındaki ortak kayma: 1,6 GHz'de ücretsiz bir frekans kalibrasyonu.
+Listening: a satellite is identified after a few ring alerts spread over 20 seconds or more.	Dinleniyor: bir uydu, 20 saniye veya daha uzun sürede yayılan birkaç çağrı uyarısından sonra tanımlanır.
+none identified yet	henüz tanımlanan yok
+Header #	Başlık #
+Fit	Uyum
+probably	büyük olasılıkla
+below horizon	ufkun altında
+Every ring alert with a position as a point, for Google Earth (KML) or a GPS app (GPX)	Konumu olan her çağrı uyarısı bir nokta olarak, Google Earth (KML) veya bir GPS uygulaması (GPX) için
+Pager	Çağrı cihazı
+Show the ACARS messages carried in short burst data here instead of the pager messages	Çağrı cihazı mesajları yerine burada kısa patlama verisinde taşınan ACARS mesajlarını göster
+ACARS in short burst data (%llu packets)	Kısa patlama verisinde ACARS (%llu paket)
+The ACARS screen (Iridium tabs) has the filters, the aircraft list and copy / save.	ACARS ekranında (Iridium sekmeleri) filtreler, uçak listesi ve kopyala / kaydet bulunur.
+Ring alerts	Çağrı uyarıları
+SBD	SBD
+Sky	Gökyüzü
+Emergency warning: the broadcaster has set the alert start flag (TMCC)	Acil durum uyarısı: yayıncı uyarı başlangıç bayrağını ayarladı (TMCC)
+Each station whose beacon was valid since the receiver started: last heard, beacon frames and best SNR.	Alıcı açıldığından beri işaretleri geçerli olan her istasyon: son duyulma, işaret çerçeveleri ve en iyi SNR.
+callsign	çağrı işareti
+last heard	son duyulma
+beacons	işaretler
+best SNR	en iyi SNR
+s ago	s önce
+Auto-save pictures	Resimleri otomatik kaydet
+Saves each picture as a PNG once every layer of its burst is received, into the data folder under kait, named by the time it was saved.	Her resmi, patlamasının her katmanı alındığında bir PNG olarak, veri klasöründe kait altına, kaydedildiği zamana göre adlandırarak kaydeder.
+Before you use voice keys	Ses anahtarlarını kullanmadan önce
+Not now	Şimdi değil
+Passphrase	Parola cümlesi
+Your keys are locked with a passphrase. Type it to unlock them. Until then nothing is decrypted.	Anahtarlarınız bir parola cümlesiyle kilitli. Kilidi açmak için yazın. O zamana kadar hiçbir şey çözülmez.
+Your keys are locked: the key file could not be opened with this computer's keychain.	Anahtarlarınız kilitli: anahtar dosyası bu bilgisayarın anahtarlığıyla açılamadı.
+Unlock	Kilidi aç
+Name##k	Ad##k
+Protocol##k	Protokol##k
+Algorithm##k	Algoritma##k
+Hytera privacy is not an ETSI standard: the method follows the open-source DSD-FME. Enter your own key. It is checked against DSD-FME's algorithm only, not yet against a live Hytera call, and the DMR receiver does not apply it to live audio yet.	Hytera gizliliği bir ETSI standardı değildir: yöntem açık kaynaklı DSD-FME'yi izler. Kendi anahtarınızı girin. Yalnızca DSD-FME'nin algoritmasına karşı kontrol edilir, henüz canlı bir Hytera çağrısına karşı değil; DMR alıcısı da henüz canlı sese uygulamaz.
+Key (hex)	Anahtar (onaltılık)
+Reveal##keyform	Göster##keyform
+Use this key for calls with (optional)	Bu anahtarı şu çağrılarda kullan (isteğe bağlı)
+Leave blank to match any. A call that carries a key id uses only the keys with that id.	Herhangi biriyle eşleşmesi için boş bırakın. Anahtar kimliği taşıyan bir çağrı yalnızca o kimliğe sahip anahtarları kullanır.
+Key id##k	Anahtar kimliği##k
+Algorithm id (e.g. 0x84)##k	Algoritma kimliği (ör. 0x84)##k
+Talkgroup##k	Konuşma grubu##k
+Unit / radio id##k	Birim / telsiz kimliği##k
+NAC (P25)##k	NAC (P25)##k
+Colour code (DMR)##k	Renk kodu (DMR)##k
+Enabled##keyform	Etkin##keyform
+Save key	Anahtarı kaydet
+Delete the key	Anahtarı sil
+This cannot be undone.	Bu geri alınamaz.
+Delete ALL voice keys?	TÜM ses anahtarları silinsin mi?
+Every key is removed from this computer. Export them first if you want a copy.	Her anahtar bu bilgisayardan kaldırılır. Bir kopya istiyorsanız önce dışa aktarın.
+Delete all keys	Tüm anahtarları sil
+This is an OnAir export locked with a passphrase. Type it to see what is inside.	Bu, bir parola cümlesiyle kilitlenmiş bir OnAir dışa aktarımıdır. İçindekileri görmek için yazın.
+to import	içe aktarılacak
+already there	zaten var
+problems	sorunlar
+Keys are shown masked. Nothing is imported until you press Import.	Anahtarlar maskelenmiş gösterilir. İçe Aktar'a basana kadar hiçbir şey içe aktarılmaz.
+No keys found in that file. Columns: name,protocol,algorithm,key,keyid,algid,talkgroup,unit,nac,cc,enabled	Bu dosyada anahtar bulunamadı. Sütunlar: name,protocol,algorithm,key,keyid,algid,talkgroup,unit,nac,cc,enabled
+Import	İçe aktar
+Set a passphrase first.	Önce bir parola cümlesi ayarlayın.
+Locked with a passphrase (.oavk)	Parola cümlesiyle kilitli (.oavk)
+Plain text CSV (not protected)	Düz metin CSV (korumasız)
+Passphrase (8 or more characters)	Parola cümlesi (8 veya daha fazla karakter)
+Algorithm	Algoritma
+Key id	Anahtar kimliği
+Talkgroup / ID / NAC / CC	Konuşma grubu / Kimlik / NAC / CC
+Key	Anahtar
+Hide	Gizle
+Reveal	Göster
+Voice keys	Ses anahtarları
+protected by a passphrase	bir parola cümlesiyle korunuyor
+protected by the 	anahtarlık tarafından korunuyor 
+If you reset or wiped the keychain, the old key file cannot be opened any more. You can move it aside (it is kept as keys.oavk.discarded) and start a new store.	Anahtarlığı sıfırlar veya silerseniz, eski anahtar dosyası artık açılamaz. Onu bir kenara taşıyabilirsiniz (keys.oavk.discarded olarak saklanır) ve yeni bir depo başlatabilirsiniz.
+Move the old key file aside	Eski anahtar dosyasını bir kenara taşı
+OnAir decrypts a call only with a key you add here. A call that names a key id uses only keys with that id; a call that does not is tried against your enabled keys for its protocol, in this order. OnAir never searches for a key.	OnAir bir çağrıyı yalnızca burada eklediğiniz bir anahtarla çözer. Bir anahtar kimliği belirten çağrı yalnızca o kimliğe sahip anahtarları kullanır; belirtmeyen bir çağrı, protokolü için etkin anahtarlarınıza bu sırayla denenir. OnAir asla anahtar aramaz.
+Choose a passphrase	Bir parola cümlesi seçin
+This system has no keychain OnAir can use, so your keys are locked with a passphrase you type each time OnAir starts. If you forget it the keys cannot be recovered.	Bu sistemde OnAir'in kullanabileceği bir anahtarlık yok, bu yüzden anahtarlarınız OnAir her başladığında yazacağınız bir parola cümlesiyle kilitlenir. Unutursanız anahtarlar kurtarılamaz.
+Set passphrase	Parola cümlesi ayarla
+Add key...	Anahtar ekle...
+Lock now	Şimdi kilitle
+Remove the keys from memory. Nothing is decrypted until you unlock them again.	Anahtarları bellekten kaldırır. Yeniden kilidini açana kadar hiçbir şey çözülmez.
+Check keys...	Anahtarları denetle...
+Voice keys...	Ses anahtarları...
+Encrypted calls are decrypted only with a key you add yourself.	Şifreli çağrılar yalnızca kendiniz eklediğiniz bir anahtarla çözülür.
+Auto tries every channel width. The 1523 kHz width needs a sample rate of 2 Msps or more.	Otomatik her kanal genişliğini dener. 1523 kHz genişliği 2 Msps veya daha yüksek bir örnekleme hızı gerektirir.
+Hop pattern	Atlama deseni
+Counter	Sayaç
+Your name on the map (optional)	Haritadaki adınız (isteğe bağlı)
+empty = anonymous	boş = anonim
+This is what will be sent: name = %s	Gönderilecek olan budur: ad = %s
+Use 2 to 24 characters.	2 ile 24 karakter kullanın.
+Use only letters, digits, spaces and _ - . in the name.	Adda yalnızca harfler, rakamlar, boşluklar ve _ - . kullanın.
+The name cannot be a web address or e-mail address.	Ad bir web adresi veya e-posta adresi olamaz.
+That name is not allowed. Please choose another.	Bu ada izin verilmiyor. Lütfen başka birini seçin.
+This name is public. It is shown on every icon you were the last to hear, and people can search for it on the map. Leave it empty to stay anonymous.	Bu ad herkese açıktır. Son duyduğunuz her simgede gösterilir ve insanlar haritada onu arayabilir. Anonim kalmak için boş bırakın.
+Use this name	Bu adı kullan
+Stay anonymous	Anonim kal
+Sending as: %s	Şu adla gönderiliyor: %s
+Your name on the map: anonymous	Haritadaki adınız: anonim
+Your name on the map:	Haritadaki adınız:
+Optional and public: a name shown on the icons you were the last to hear. Empty = anonymous.	İsteğe bağlı ve herkese açık: son duyduğunuz simgelerde gösterilen bir ad. Boş = anonim.
+Share ham contacts on the map	Haritada amatör temasları paylaş
+Decoded FT8, FT4 and WSPR contacts and the QSOs you log: the callsigns, the mode, the band and the time, drawn at the centre of each station's locator square. Off until you choose it.	Çözümlenen FT8, FT4 ve WSPR temasları ile kaydettiğiniz QSO'lar: çağrı işaretleri, mod, bant ve zaman, her istasyonun grid karesinin merkezinde çizilir. Siz seçene kadar kapalıdır.
+Ham contacts: use 6-character locators (about 5 x 2.5 km)	Amatör temasları: 6 karakterlik konumlar kullan (yaklaşık 5 x 2,5 km)
+By default a contact is drawn at the centre of its 4-character square (about 110 x 55 km). This draws it at the centre of the 6-character square instead. Your own position is never sent more precisely than your locator.	Varsayılan olarak bir temas, 4 karakterlik karesinin merkezinde (yaklaşık 110 x 55 km) çizilir. Bu seçenek bunu bunun yerine 6 karakterlik karenin merkezinde çizer. Kendi konumunuz asla grid konumunuzdan daha hassas gönderilmez.
+Share ham contacts	Amatör temasları paylaş
+When this is on, positions decoded from the signals you receive are sent to map.on-air.dev so they can appear on the public map. Catalogue satellite orbits, your receiver location, drone operator locations, privacy-flagged FLARM aircraft, and the built-in test signal are not sent. Your name is not sent unless you choose to type one under Server > Your name on the map; if you do, it is public, shown on the icons you were the last to hear, and searchable. You can turn this off at any time from Server.	Bu açıkken, aldığınız sinyallerden çözülen konumlar herkese açık haritada görünebilsin diye map.on-air.dev adresine gönderilir. Katalog uydu yörüngeleri, alıcı konumunuz, drone operatör konumları, gizlilik işaretli FLARM uçakları ve yerleşik test sinyali gönderilmez. Sunucu > Haritadaki adınız altında bir ad yazmayı seçmedikçe adınız gönderilmez; yazarsanız herkese açık olur, son duyduğunuz simgelerde gösterilir ve aranabilir. Bunu istediğiniz zaman Sunucu bölümünden kapatabilirsiniz.
+Send positions	Konumları gönder
+No, do not ask again	Hayır, bir daha sorma
+Connecting to server…	Sunucuya bağlanılıyor…
+Retrying connecting with server	Sunucuya bağlanma yeniden deneniyor
+Map sharing paused while transmitting	Yayın yaparken harita paylaşımı duraklatıldı
+Send data to map server	Veriyi harita sunucusuna gönder
+The map is at map.on-air.dev	Harita map.on-air.dev adresinde
+Send decoded positions to the public map	Çözümlenen konumları herkese açık haritaya gönder
+connecting	bağlanıyor
+retrying	yeniden deneniyor
+Point antenna rotator	Anten rotorunu yönlendir
+From me:	Benden:
+My location not set - click to set it	Konumum ayarlı değil - ayarlamak için tıklayın
+Settings > Location: the position shown on every map, with the distance to what you receive.	Ayarlar > Konum: her haritada gösterilen konum, aldıklarınıza olan mesafeyle birlikte.
+Pointer:	İşaretçi:
+Remove the plotted aircraft, ground stations and lines from the map (the decoded lists are emptied too).	Haritadaki çizilmiş uçakları, yer istasyonlarını ve çizgileri kaldırır (çözümlenen listeler de boşaltılır).
+Weather picture	Hava durumu resmi
+The Meteor-M or GOES picture being received, placed on the map from the satellite's orbit	Alınmakta olan Meteor-M veya GOES resmi, uydunun yörüngesinden haritaya yerleştirilir
+opacity %.2f	opaklık %.2f
+Export GeoTIFF + KML	GeoTIFF + KML dışa aktar
+Writes the picture as a GeoTIFF (EPSG:4326), a KML ground overlay and the PNG into <data folder>/weather-overlay	Resmi bir GeoTIFF (EPSG:4326), bir KML yer kaplaması ve PNG olarak <data folder>/weather-overlay içine yazar
+Advanced##wxadv	Gelişmiş##wxadv
+swath km	tarama km
+clock shift s	saat kayması s
+mirror left/right	sol/sağ aynala
+longitude E	boylam D
+disk width %	disk genişliği %
+No sea distress incident. A DSC distress alert, an AIS-SART, MOB or EPIRB-AIS opens one; AIS positions, NAVTEX and ships nearby join it by themselves.	Deniz tehlike olayı yok. Bir DSC tehlike uyarısı, AIS-SART, MOB veya EPIRB-AIS bir olay açar; AIS konumları, NAVTEX ve yakındaki gemiler kendiliğinden buna katılır.
+Closed incident	Kapatılmış olay
+INCIDENT	OLAY
+From you	Sizden
+Set the receiver position (Settings) to see distance and bearing.	Mesafe ve yönü görmek için alıcı konumunu (Ayarlar) ayarlayın.
+No position yet: neither the call nor AIS gave one.	Henüz konum yok: ne çağrı ne de AIS bir konum verdi.
+DSC and AIS positions differ by	DSC ve AIS konumları şu kadar farklı:
+AIS age	AIS yaşı
+Nature	Tür
+DSC calls	DSC çağrıları
+relays	aktarımlar
+acknowledged by	onaylayan
+Device	Cihaz
+Vessels nearby (they can help)	Yakındaki gemiler (yardım edebilirler)
+Vessel	Gemi
+Closest approach	En yakın yaklaşma
+Timeline	Zaman çizelgesi
+about to start	başlamak üzere
+in %d min	%d dk içinde
+in %d h %d min	%d sa %d dk içinde
+Each station sends for ten minutes every four hours. Set your position (View > Map) to see the nearest ones and when they send.	Her istasyon dört saatte bir on dakika yayın yapar. En yakınlarını ve ne zaman yayın yaptıklarını görmek için konumunuzu (Görünüm > Harita) ayarlayın.
+No station on this frequency in the list.	Listede bu frekansta istasyon yok.
+Next from your nearest stations: %s (%c), %s.	En yakın istasyonlarınızdan sonraki: %s (%c), %s.
+Stations and times come from a community list and may be out of date. Range is usually about 400 nautical miles.	İstasyonlar ve saatler topluluk listesinden gelir ve güncel olmayabilir. Menzil genellikle yaklaşık 400 deniz mili.
+No NAVTEX message yet.	Henüz NAVTEX mesajı yok.
+Nearest stations###navnear	En yakın istasyonlar###navnear
+known stations	bilinen istasyonlar
+No column of 9-digit MMSI numbers was found in this file.	Bu dosyada 9 haneli MMSI numaralarından oluşan bir sütun bulunamadı.
+tab	sekme
+semicolon	noktalı virgül
+bar	çubuk
+spaces	boşluklar
+comma	virgül
+separator	ayraç
+header row found	başlık satırı bulundu
+no header row	başlık satırı yok
+stations	istasyonlar
+new	yeni
+updated	güncellendi
+with position	konumu olan
+copy MMSI	MMSI kopyala
+Listen on %.1f kHz USB##dschf%d	%.1f kHz USB'de dinle##dschf%d
+Opens the General receiver in USB on this frequency. The call may name one frequency for each direction.	Bu frekansta USB üzerinden Genel alıcıyı açar. Çağrı her yön için bir frekans belirtebilir.
+save PNG	PNG kaydet
+clear picture##faxclr	resmi temizle##faxclr
+start now##faxnow	şimdi başlat##faxnow
+Starts a picture at the current line, without phasing. Line it up with the phase control.	Geçerli satırda fazlama yapmadan bir resim başlatır. Faz denetimiyle hizalayın.
+stop##faxstop	durdur##faxstop
+Ends the picture being drawn.	Çizilmekte olan resmi bitirir.
+rotate	döndür
+Turn the picture 90 degrees clockwise (key ]). Applies to the picture on the screen and to the PNGs saved from now on; the setting is remembered.	Resmi saat yönünde 90 derece döndürür (tuş ]). Ekrandaki resme ve bundan sonra kaydedilen PNG'lere uygulanır; ayar hatırlanır.
+Turn the picture 90 degrees counter-clockwise (key [).	Resmi saat yönünün tersine 90 derece döndürür (tuş [).
+phase	faz
+Slides the whole picture sideways, wrapping round, like the phase control of other fax programs. Use it when the black bar of the left margin sits in the middle. Shown at once and applied to the PNGs you save.	Tüm resmi yana kaydırır, diğer faks programlarının faz denetimi gibi sararak. Sol kenar boşluğunun siyah çubuğu ortada kaldığında kullanın. Hemen gösterilir ve kaydettiğiniz PNG'lere uygulanır.
+auto##faxpha	otomatik##faxpha
+Finds the darkest vertical bar and moves it to the left edge.	En koyu dikey çubuğu bulur ve sol kenara taşır.
+reset##faxphr	sıfırla##faxphr
+Stopped following: you tuned by hand.	İzleme durduruldu: elle ayar yaptınız.
+Stopped following: the receiver was stopped.	İzleme durduruldu: alıcı durduruldu.
+No broadcast listed for this choice.	Bu seçim için listelenmiş yayın yok.
+Next: %s %s at %02d:%02d UTC, in %lld min.	Sonraki: %s %s, %02d:%02d UTC'de, %lld dk içinde.
+Receiving: %s %s.	Alınıyor: %s %s.
+Follow the schedule	Programı izle
+Tunes two minutes before each broadcast of the region or station and receives it. Charts are kept by the autosave. A chart under way is never interrupted. Tuning by hand or Stop ends it.	Bölgenin ya da istasyonun her yayınından iki dakika önce ayarlanır ve alır. Haritalar otomatik kayıtla saklanır. Süren bir harita asla kesilmez. Elle ayar yapmak ya da Durdur onu bitirir.
+Any station	Herhangi bir istasyon
+heard only	yalnızca duyulanlar
+trails	izler
+names	adlar
+search MMSI, name, country	MMSI, ad, ülke ara
+positions kept	saklanan konumlar
+ago	önce
+not heard yet	henüz duyulmadı
+distress	tehlike
+No bookmarks yet. Press the star by the frequency to keep this one.	Henüz yer imi yok. Bunu saklamak için frekansın yanındaki yıldıza basın.
+Add all (keep both)	Hepsini ekle (ikisini de tut)
+Skip the ones I have	Sahip olduklarımı atla
+Replace mine with the file's	Benimkini dosyadakiyle değiştir
+Fill in what mine is missing	Benimkinde eksik olanları doldur
+Could not read 	Okunamadı 
+Reads OnAir memories (JSON or CSV), SDR++ Frequency Manager, SDR# frequency lists, CHIRP CSV, plain frequency CSV files or 'frequency,name' lines. You see what is new and what you have already before anything is added.	OnAir bellekleri (JSON veya CSV), SDR++ Frequency Manager, SDR# frekans listeleri, CHIRP CSV, düz frekans CSV dosyaları ya da 'frequency,name' satırlarını okur. Bir şey eklenmeden önce yeni olanı ve zaten sahip olduklarınızı görürsünüz.
+Export as...	Şu biçimde dışa aktar...
+Writes the memories of the lists that are switched on. CHIRP and SDR# files keep repeater offsets, tones and the demodulator; OnAir files keep everything.	Açık olan listelerin belleklerini yazar. CHIRP ve SDR# dosyaları tekrarlayıcı kaymalarını, tonları ve demodülatörü korur; OnAir dosyaları her şeyi korur.
+lines had no frequency and are left out	satırların frekansı yoktu ve dışarıda bırakıldı
+Same frequency and mode	Aynı frekans ve mod
+Tick all	Hepsini işaretle
+Untick the ones I have	Sahip olduklarımın işaretini kaldır
+have it	sahibim
+Added %zu, merged %zu, left out %zu.	%zu eklendi, %zu birleştirildi, %zu dışarıda bırakıldı.
+My lists	Listelerim
+That name is taken or empty.	Bu ad alınmış ya da boş.
+No lists yet: give memories a group, or add a built-in list below.	Henüz liste yok: belleklere bir grup verin veya aşağıdan yerleşik bir liste ekleyin.
+Add built-in list...	Yerleşik liste ekle...
+Nothing in the data for that list and region.	Bu liste ve bölge için veride bir şey yok.
+Bookmark stored.	Yer imi kaydedildi.
+Bookmark removed.	Yer imi kaldırıldı.
+Listen to this too	Bunu da dinle
+Coverage from direct receptions (1 km cells)	Doğrudan alımlardan kapsama (1 km hücreler)
+no direct reception with a position yet	konumlu doğrudan alım henüz yok
+cells	hücreler
+SNR median / best	SNR medyan / en iyi
+Margin	Pay
+Direct messages are readable only with your own node key (Voice keys window). Others show as encrypted for the recipient.	Doğrudan mesajlar yalnızca kendi düğüm anahtarınızla okunabilir (Ses anahtarları penceresi). Diğerleri alıcı için şifreli görünür.
+no direct message heard yet	henüz doğrudan mesaj duyulmadı
+Watch this node	Bu düğümü izle
+Sample jumps undone to get the CRC right: the radio dropped samples inside this frame. 0 = none.	CRC'yi doğru almak için örnek atlamaları geri alındı: telsiz bu çerçeve içindeki örnekleri düşürdü. 0 = yok.
+Topology	Topoloji
+Share	Paylaş
+Per min	Dakika başına
+Node watch (right-click a node in the node table to watch it)	Düğüm izleme (izlemek için düğüm tablosunda bir düğüme sağ tıklayın)
+silent after (h, 0 off)##mw	şu süre sessizlikten sonra (sa, 0 kapalı)##mw
+battery below (%, 0 off)##mw	pil şu seviyenin altında (%, 0 kapalı)##mw
+new node within (km, 0 off)##mw	şu mesafede yeni düğüm (km, 0 kapalı)##mw
+LoRaWAN packet forwarder (receive only)	LoRaWAN paket iletici (yalnızca alım)
+Forward LoRaWAN uplinks to my network server##lwf	LoRaWAN yukarı bağlantılarını ağ sunucuma ilet##lwf
+Semtech UDP packet forwarder: the uplinks OnAir hears go to your own gateway entry on ChirpStack or The Things Network (register a gateway with the EUI below). Downlinks are never transmitted.	Semtech UDP paket iletici: OnAir'in duyduğu yukarı bağlantılar, ChirpStack ya da The Things Network üzerindeki kendi ağ geçidi kaydınıza gider (aşağıdaki EUI ile bir ağ geçidi kaydedin). Aşağı bağlantılar asla gönderilmez.
+gateway EUI, 16 hex digits	ağ geçidi EUI, 16 onaltılık basamak
+queued	kuyrukta
+sent, waiting for the ACK	gönderildi, ACK bekleniyor
+delivered	iletildi
+no ACK	ACK yok
+Join MeshCore again	MeshCore'a yeniden katıl
+Join MeshCore	MeshCore'a katıl
+The name in your adverts and in front of your channel messages	Reklamlarınızda ve kanal mesajlarınızın önünde görünen ad
+key	anahtar
+Your public key (the first byte is your path hash):	Açık anahtarınız (ilk bayt yol karmanızdır):
+Arm transmit	Yayını arm et
+Nothing goes on the air until this is on. It is off at every start of OnAir.	Bu açılana kadar hiçbir şey yayına çıkmaz. OnAir her başladığında kapalıdır.
+with	ile
+half duplex: the receiver pauses while it sends	yarı dupleks: alıcı gönderirken duraklar
+the receiver keeps listening	alıcı dinlemeye devam eder
+Airtime, last hour	Son bir saatteki yayın süresi
+Counted by OnAir since it started; the limit is the band's, not OnAir's. Nothing is blocked.	OnAir başladığından beri sayılır; sınır OnAir'in değil bandın sınırıdır. Hiçbir şey engellenmez.
+over the duty-cycle limit of this band: stop sending	bu bandın görev döngüsü sınırının üzerinde: göndermeyi durdurun
+Airtime, last hour:	Son bir saatteki yayın süresi:
+frames waiting: arm transmit to send them	bekleyen çerçeveler: göndermek için yayını arm edin
+Advanced##mcadv	Gelişmiş##mcadv
+Path hash	Yol karması
+Bytes per repeater in the path of the floods you start. 1 is the default; some regions use 2 or 3 (their preset says so)	Başlattığınız taşkınların yolundaki tekrarlayıcı başına bayt. Varsayılan 1'dir; bazı bölgeler 2 veya 3 kullanır (ön ayarları bunu belirtir)
+Repeater mode	Tekrarlayıcı modu
+repeated	tekrarlandı
+Position in adverts	Reklamlardaki konum
+Show the private key	Özel anahtarı göster
+Anyone with this key can read your messages and send as you. It never leaves this computer unless you copy it.	Bu anahtara sahip herkes mesajlarınızı okuyabilir ve sizin adınıza gönderebilir. Kopyalamadığınız sürece asla bu bilgisayardan çıkmaz.
+none yet (Join MeshCore makes one)	henüz yok (MeshCore'a katılınca oluşturulur)
+import: the 64 byte private key in hex	içe aktar: 64 baytlık özel anahtar, onaltılık
+imported	içe aktarıldı
+Remove the channel	Kanalı kaldır
+#name or channel name	#ad veya kanal adı
+key (hex or base64; none for #name)	anahtar (onaltılık veya base64; #ad için yok)
+Add channel	Kanal ekle
+a channel with that name is already there	bu adla bir kanal zaten var
+Contacts	Kişiler
+none heard yet: a node shows here when its advert is heard	henüz duyulan yok: bir düğümün reklamı duyulduğunda burada görünür
+hops	atlama
+no route yet: messages flood	henüz rota yok: mesajlar taşkın olarak gider
+route: 	rota: 
+no route: flood	rota yok: taşkın
+Reset route	Rotayı sıfırla
+Remove contact	Kişiyi kaldır
+attempt(s)	deneme
+no messages on this channel yet	bu kanalda henüz mesaj yok
+no messages with this contact yet	bu kişiyle henüz mesaj yok
+type a message, Enter sends	bir mesaj yazın, Enter gönderir
+Join MeshCore first: it makes your identity	Önce MeshCore'a katılın: kimliğinizi oluşturur
+Send advert	Reklam gönder
+Tell the mesh who you are (flood: repeaters pass it on). Others add you to their contacts from it	Ağa kim olduğunuzu bildirin (taşkın: tekrarlayıcılar iletir). Diğerleri sizi bundan kişilerine ekler
+Advert to neighbours	Komşulara reklam
+A zero-hop advert: only the nodes that hear you directly	Sıfır atlamalı bir reklam: yalnızca sizi doğrudan duyan düğümler
+Pass reports##metpass	Geçiş raporları##metpass
+No passes yet. A pass is written when frames stop for a minute.	Henüz geçiş yok. Bir geçiş, çerçeveler bir dakika durduğunda yazılır.
+Gaps	Boşluklar
+Against similar passes	Benzer geçişlere karşı
+As received	Alındığı gibi
+Contrast stretch	Kontrast genişletme
+Thermal colours	Termal renkler
+Stretch + brighten	Genişlet + parlat
+Calls followed from this capture	Bu kayıttan izlenen çağrılar
+Caller	Arayan
+Slot	Slot
+Input %.0f Hz, centre %.4f MHz. Traffic channels inside the capture are followed as FM; nothing encrypted is decoded.	Giriş %.0f Hz, merkez %.4f MHz. Kayıt içindeki trafik kanalları FM olarak izlenir; şifreli hiçbir şey çözülmez.
+Waterfall and detector resolution. A larger FFT separates the echo from the beacon line more finely and shows fainter pings, a smaller one follows short pings in time more closely. Restarts the detector.	Şelale ve dedektör çözünürlüğü. Daha büyük bir FFT, yankıyı işaret çizgisinden daha ince ayırır ve daha zayıf vuruşları gösterir; daha küçük bir FFT kısa vuruşları zamanda daha yakından izler. Dedektörü yeniden başlatır.
+Analysis bandwidth around the centre. A narrower one lowers the noise, a wider one finds the beacon further from the centre. Restarts the detector.	Merkez çevresindeki analiz bant genişliği. Daha dar olan gürültüyü düşürür, daha geniş olan işareti merkezden daha uzakta bulur. Dedektörü yeniden başlatır.
+Satellites seen in the GRAVES radar's reflection: lines that last longer than a meteor and sweep in Doppler, named from the bistatic Doppler curve of every satellite with known elements (Dijon to your location).	GRAVES radarının yansımasında görülen uydular: bir meteordan daha uzun süren ve Doppler'de süpüren çizgiler; bilinen yörünge elemanlı her uydunun bistatik Doppler eğrisinden adlandırılır (Dijon'dan konumunuza).
+echoes	yankılar
+named	adlandırılmış
+No orbital elements yet: open View > Passes once to download them.	Henüz yörünge elemanı yok: bunları indirmek için bir kez Görünüm > Geçişler'i açın.
+or a neighbour	veya bir komşu
+NavIC L5, 1176.45 MHz. Needs an L5 antenna, and the satellites are receivable around India only. Checked on simulated signals only.	NavIC L5, 1176.45 MHz. L5 anten gerektirir ve uydular yalnızca Hindistan çevresinde alınabilir. Yalnızca simüle edilmiş sinyallerde kontrol edildi.
+Subframes	Alt çerçeveler
+Time of week	Haftanın saati
+Week	Hafta
+Import stations...	İstasyonları içe aktar...
+Could not read that file	Bu dosya okunamadı
+Lines skipped	Atlanan satırlar
+Beacons in the band	Banttaki işaretler
+Ident	Kimlik
+Tune to 13.56 MHz and start the receiver. NFC only carries a few centimetres: hold a loop antenna within a few cm of the reader.	13,56 MHz'e ayarlayın ve alıcıyı başlatın. NFC yalnızca birkaç santimetre menzile sahiptir: bir döngü anteni okuyucuya birkaç cm içinde tutun.
+No frames yet. NFC only carries a few centimetres: hold a loop antenna within a few cm of the reader, with the card on the reader.	Henüz çerçeve yok. NFC yalnızca birkaç santimetre menzile sahiptir: kartı okuyucuya koyarak bir döngü anteni okuyucuya birkaç cm içinde tutun.
+Needs a 2.4 GHz SDR	2,4 GHz SDR gerekir
+Radios that reach 2.4 GHz and work here: HackRF One / Pro, PlutoSDR (with the extended frequency range), bladeRF, LimeSDR, USRP B200 / B210 / B205mini. Not possible: RTL-SDR (up to 1.7 GHz), Airspy R2 / Mini, SDRplay RSP1A / RSPduo / RSPdx and sound cards.	Burada 2,4 GHz'e ulaşan ve çalışan telsizler: HackRF One / Pro, PlutoSDR (genişletilmiş frekans aralığıyla), bladeRF, LimeSDR, USRP B200 / B210 / B205mini. Mümkün değil: RTL-SDR (1,7 GHz'e kadar), Airspy R2 / Mini, SDRplay RSP1A / RSPduo / RSPdx ve ses kartları.
+Tune to a channel: 2400 + N MHz (N = 0..125). 250 kbit/s, 1 and 2 Mbit/s are tried together.	Bir kanala ayarlayın: 2400 + N MHz (N = 0..125). 250 kbit/s, 1 ve 2 Mbit/s birlikte denenir.
+Enhanced ShockBurst frames of nRF24L01(+) chips (wireless mice and keyboards, sensors, toys, RC links). The address is not on the air as such: it is found by trying 3 to 5 byte addresses and accepting a frame whose CRC is valid. A frame with a CRC-8 (less certain than a CRC-16 one) is shown once it is seen three times. Frames of other 2.4 GHz systems (Bluetooth LE, Wi-Fi, Zigbee) are not ESB and give no frame.	nRF24L01(+) çiplerinin Enhanced ShockBurst çerçeveleri (kablosuz fareler ve klavyeler, sensörler, oyuncaklar, RC bağlantıları). Adres havada öyle bir şekilde yer almaz: 3 ila 5 baytlık adresler denenerek ve CRC'si geçerli olan bir çerçeve kabul edilerek bulunur. CRC-8'li bir çerçeve (CRC-16'dan daha az kesin) üç kez görüldüğünde gösterilir. Diğer 2,4 GHz sistemlerinin çerçeveleri (Bluetooth LE, Wi-Fi, Zigbee) ESB değildir ve çerçeve vermez.
+ESP32 radio...	ESP32 radyosu...
+Use an ESP32 board with an nRF24L01+ module on USB instead of an SDR: receive and send nRF24 packets, Bluetooth LE and WiFi networks	SDR yerine USB üzerinde nRF24L01+ modüllü bir ESP32 kartı kullanın: nRF24 paketlerini, Bluetooth LE ve WiFi ağlarını alın ve gönderin
+no addresses yet	henüz adres yok
+by rate	hıza göre
+without a frame	çerçevesiz
+no data	veri yok
+OpenSky identifier: the channel is measured, nothing is decoded	OpenSky tanımlayıcı: kanal ölçülür, hiçbir şey çözülmez
+OpenSky's air interface is not public and its traffic is encrypted.	OpenSky'nin hava arayüzü herkese açık değildir ve trafiği şifrelidir.
+analysing (about 1.5 s of signal)	analiz ediliyor (yaklaşık 1,5 s sinyal)
+Frequency levels	Frekans seviyeleri
+Level spread	Seviye yayılımı
+Occupied width (90 %)	Kaplanan genişlik (90 %)
+Burst period	Patlama periyodu
+carrier on	taşıyıcı açık
+Continuous carrier	Sürekli taşıyıcı
+Patches	Yamalar
+none heard	hiçbiri duyulmadı
+Supergroup	Süper grup
+Units on this site	Bu sitedeki birimler
+Talkgroups	Konuşma grupları
+Follow	İzle
+Where your antenna is (decimal degrees, degrees minutes seconds, or a Maidenhead locator). It gives the distance and bearing of every aircraft. The same setting as the ADS-B screen's.	Anteninizin konumu (ondalık derece, derece dakika saniye veya Maidenhead konumu). Her uçağın mesafesini ve yönünü verir. ADS-B ekranındakiyle aynı ayar.
+ICAO	ICAO
+Type code	Tip kodu
+P3i proximity	P3i yakınlık
+Alerts once when an aircraft enters the distance and altitude band around the receiver position. Off by default.	Bir uçak alıcı konumunun çevresindeki mesafe ve irtifa bandına girdiğinde bir kez uyarır. Varsayılan olarak kapalı.
+energy on 869.525 MHz, no decodable packet yet	869,525 MHz'de enerji, henüz çözülebilir paket yok
+listening on 869.525 MHz (tune it, at least 400 ksps)	869,525 MHz'de dinleniyor (ayarlayın, en az 400 ksps)
