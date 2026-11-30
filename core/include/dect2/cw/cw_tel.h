@@ -16,6 +16,8 @@ struct CwSignal {
     int id = 0;                  // stable while the signal is followed
     double offsetHz = 0;         // from the dial frequency (the signal is heard at dial + offsetHz)
     float wpm = 0;               // 0 until the speed is known
+    float dashRatio = 0;         // dash length in dots (ideal 3), when the speed is known
+    float charGapDots = 0;       // gap between characters in dots (ideal 3), when the speed is known
     float snrDb = 0;             // mark level over the noise in the signal's 100 Hz filter
     bool key = false;            // key down now
     bool locked = false;         // the speed is known: text is coming

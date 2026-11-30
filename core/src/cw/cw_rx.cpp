@@ -435,7 +435,8 @@ struct CwReceiver::Impl {
             s.wpm = ad ? (float)c.fist->wpm() : c.tm.locked() ? (float)c.tm.wpm() : 0.f;
             s.snrDb = c.lo > 0 ? (float)(20 * std::log10(std::max(1e-6f, c.hi) / c.lo)) : 0.f;
             s.key = c.key; s.locked = ad ? c.fist->locked() : c.tm.locked();
-            if (ad) { cw::FistStats fs; c.fist->stats(fs); s.farnsworth = fs.locked && fs.charGapDots > 4.2f; } else s.farnsworth = c.tm.farnsworth();
+            if (ad) { cw::FistStats fs; c.fist->stats(fs); s.farnsworth = fs.locked && fs.charGapDots > 4.2f; s.dashRatio = fs.dashRatio; s.charGapDots = fs.charGapDots; }
+            else { s.farnsworth = c.tm.farnsworth(); s.dashRatio = (float)c.tm.dashRatio(); s.charGapDots = (float)c.tm.charGapDots(); }
             s.lastActiveSec = c.lastActive; s.firstSec = c.firstSec;
             s.chars = c.chars; s.text = c.text; s.calls = c.calls;
             ok += c.chars - c.bad; bad += c.bad;
