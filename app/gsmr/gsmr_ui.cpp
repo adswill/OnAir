@@ -152,6 +152,22 @@ void detail(App& a) {
                     (c.rlTimeout + 1) * 4, c.dtx, c.reselHystDb, c.rxLevAccessMin - 110, c.msTxPwrMax, c.cellBar ? ", cell barred" : "", c.acBarred ? ", some access classes barred" : "");
     }
     if (c.hasLai) ImGui::Text(tr("Access flags: ACS %s, NECI %s"), c.acs ? tr("set") : tr("not set"), c.neci ? tr("set") : tr("not set"));
+    if (c.cellRest.present)
+        ImGui::Text(tr("Cell reselection: CBQ %s, reselect offset %d dB, temporary offset %d dB, penalty time code %d"), c.cellRest.cbq ? tr("set") : tr("not set"),
+                    c.cellRest.reselOffset * 2, c.cellRest.tempOffset * 10, c.cellRest.penaltyTime);
+    const dect2::gsmr::Frame23* si13 = nullptr;
+    for (const auto& r : c.rawSi) if (r.type == dect2::gsmr::kSi13) si13 = &r.frame;
+    if (c.hasSi13 && si13) {
+        if (c.si13.decoded) {
+            ImGui::Text(tr("SI13: BCCH change mark %d, SI change field %d, RAC %d, SPGC CCCH support %s, priority access threshold %d, network control order %d"),
+                        c.si13.bcchChangeMark, c.si13.siChangeField, c.si13.rac, c.si13.spgcCcchSup ? tr("set") : tr("not set"), c.si13.priorityAccessThr, c.si13.networkControlOrder);
+            std::string h; char hb[4];
+            for (size_t i = 6; i < si13->size(); i++) { snprintf(hb, sizeof hb, i > 6 ? " %02X" : "%02X", (*si13)[i]); h += hb; }
+            ImGui::Text(tr("GPRS cell options (octets 7 - 23): %s"), h.c_str());
+        } else {
+            ImGui::TextDisabled("%s", tr("SI13: GPRS mobile allocation or PBCCH present, not decoded"));
+        }
+    }
     for (const auto& r : c.rawSi) {
         ImGui::TextDisabled("%s, %s", dect2::gsmr::siName(r.type), tr("contents not decoded, raw octets:"));
         ImGui::TextUnformatted(frameHex(r.frame).c_str());
