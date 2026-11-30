@@ -36,7 +36,7 @@ int main() {
     CHECK(pagerApplyCharset("mdy 12", kPagerCharHebrew) == hebrewToLogical("mdy 12"), "charset hook");
     CHECK(pagerApplyCharset("a[b", kPagerCharAscii) == "a[b" && pagerApplyCharset("[", kPagerCharGerman) == "\xC3\x84", "other charsets unchanged");
     // hint
-    CHECK(looksHebrewCode("mol ym"), "word-final forms only: hint");
+    CHECK(looksHebrewCode("mely ym"), "final forms only at word start (visual order): hint");
     CHECK(!looksHebrewCode("FIRE CALL"), "capitals: no hint");
     CHECK(!looksHebrewCode("some text"), "final form inside a word: no hint");
     CHECK(!looksHebrewCode("ab"), "too short: no hint");

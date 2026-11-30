@@ -91,7 +91,7 @@ inline std::string hebrewToLogical(const std::string& received) { return hebrewR
 inline std::string hebrewVisual(const std::string& logical) { return hebrewReorder(logical); }
 
 // A hint only (never switches by itself): the text is lowercase 0x60..0x7A letters, has at least 5 of them, no capitals, and the five final forms
-// (j m o s u) appear only at the end of a word, as Hebrew final letters do.
+// (j m o s u) appear only at the start of a word: pagers send Hebrew in visual order, so a word-final letter arrives first.
 inline bool looksHebrewCode(const std::string& t) {
     int letters = 0, finals = 0;
     for (size_t i = 0; i < t.size(); i++) {
@@ -100,8 +100,8 @@ inline bool looksHebrewCode(const std::string& t) {
         if (c >= 0x60 && c <= 0x7A) {
             letters++;
             const bool fin = c == 'j' || c == 'm' || c == 'o' || c == 's' || c == 'u';
-            const bool wordEnd = i + 1 >= t.size() || !((unsigned char)t[i + 1] >= 0x60 && (unsigned char)t[i + 1] <= 0x7A);
-            if (fin && !wordEnd) return false;
+            const bool wordStart = i == 0 || !((unsigned char)t[i - 1] >= 0x60 && (unsigned char)t[i - 1] <= 0x7A);
+            if (fin && !wordStart) return false;
             if (fin) finals++;
         }
     }
