@@ -7900,3 +7900,803 @@ Test on recording	Bandyti įraše
 Test signal	Bandomasis signalas
 SNR (dB)	SNR (dB)
 Frequency error (Hz)	Dažnio klaida (Hz)
+Clock error (ppm)	Laikrodžio paklaida (ppm)
+Generate and decode	Generuoti ir dekoduoti
+Save the test signal...	Įrašyti bandomąjį signalą...
+Mode Builder	Režimų kūrėjas
+Form	Forma
+The JSON has errors; the form shows the last valid definition and editing it replaces the JSON.	JSON turi klaidų; forma rodo paskutinį tinkamą aprašą, o redaguojant jis pakeičia JSON.
+JSON	JSON
+Tidy	Sutvarkyti
+Rewrite the JSON in the standard layout (valid definitions only)	Perrašyti JSON standartiniu išdėstymu (tik tinkamus aprašus)
+Paste	Įdėti
+Format: docs/MODE-BUILDER.md (the Signal Lab writes the same JSON)	Formatas: docs/MODE-BUILDER.md (signalų laboratorija rašo tą patį JSON)
+The Mode Builder makes a decoder from a description of a digital protocol: modulation, sync word, frame length, error correction, check value and fields. Build one, test it on a recording or on a test signal made from it, then register it: it is listed here as a mode of its own.	Režimų kūrėjas sukuria dekoderį pagal skaitmeninio protokolo aprašą: moduliaciją, sinchronizacijos žodį, kadro ilgį, klaidų taisymą, tikrinimo reikšmę ir laukus. Sukurkite, išbandykite įraše arba iš jo padarytame bandomajame signale, tada įregistruokite: jis čia bus rodomas kaip atskiras režimas.
+Open the Mode Builder	Atidaryti režimų kūrėją
+No custom modes yet.	Savų režimų dar nėra.
+Your custom modes	Jūsų savi režimai
+instantaneous frequency (Hz)	momentinis dažnis (Hz)
+envelope (1 = full scale)	obvednė (1 = pilna skalė)
+Measured values saved to the definition.	Išmatuotos reikšmės išsaugomos apraše.
+Waiting for a signal: the view fills while the squelch is open.	Laukiama signalo: vaizdas pildosi, kol atidarytas triukšmo slopintuvas.
+orange: slicer thresholds, green: measured level centres	oranžinė: pjovimo slenksčiai, žalia: išmatuotų lygių centrai
+crosses: ideal points, dots: symbols after carrier recovery	kryžiukai: idealūs taškai, taškeliai: simboliai po nešlio atkūrimo
+%d of %d level clusters found    separation %.1f    %s %.1f dB	rasta lygių grupių: %d iš %d    atskyrimas %.1f    %s %.1f dB
+eye SNR	akies SNR
+EVM %.1f %%    Eb/N0 %.1f dB    carrier offset %+.0f Hz	EVM %.1f %%    Eb/N0 %.1f dB    nešlio poslinkis %+.0f Hz
+threshold %zu: %.4g %s (measured %.4g)	slenkstis %zu: %.4g %s (išmatuota %.4g)
+measured deviation %.0f Hz    offset %+.0f Hz	išmatuotas nuokrypis %.0f Hz    poslinkis %+.0f Hz
+The clusters are not separate yet: weak signal, wrong symbol rate or deviation, or only noise.	Grupės dar nesiskiria: silpnas signalas, neteisingas simbolių greitis ar nuokrypis arba tik triukšmas.
+Use measured deviation / offset	Naudoti išmatuotą nuokrypį / poslinkį
+Writes the measured deviation and the carrier offset into the definition.	Į aprašą įrašomas išmatuotas nuokrypis ir nešlio poslinkis.
+Writes the measured carrier offset into the definition.	Į aprašą įrašomas išmatuotas nešlio poslinkis.
+The slicer thresholds follow the signal by themselves; nothing to write.	Pjovimo slenksčiai seka signalą patys; nėra ką įrašyti.
+This custom mode is not registered any more.	Šis savas režimas nebėra įregistruotas.
+Edit in Mode Builder	Redaguoti režimų kūrėjuje
+Custom modes run on receiver 1.	Savi režimai veikia imtuve 1.
+%s %d, %.0f Bd    symbols %llu    sync words %llu    frames %llu    %s    last SNR %.0f dB	%s %d, %.0f Bd    simboliai %llu    sinchronizacijos žodžiai %llu    kadrai %llu    %s    paskutinis SNR %.0f dB
+Custom mode: signal	Savas režimas: signalas
+Custom mode: listening	Savas režimas: klausoma
+The definition does not load:	Aprašas neįkeliamas:
+From the Protocol lab: check the frame length, the fields and the check value, then test it on the recording.	Iš protokolų laboratorijos: patikrinkite kadro ilgį, laukus ir tikrinimo reikšmę, tada išbandykite įraše.
+Whole-span carrier detector	Visos juostos nešlių detektorius
+Threshold dB	Slenkstis dB
+A carrier must be this far above the noise floor to be found	Nešlys turi būti tiek aukščiau triukšmo lygio, kad būtų rastas
+Quiet below dB	Tylu, kai žemiau dB
+Hysteresis: a found carrier counts as quiet only below this	Histerezė: rastas nešlys laikomas tyliu tik žemiau šios ribos
+Minimum SNR dB	Mažiausias SNR dB
+Mode's own dwell and hold	Paties režimo buvimo ir išlaikymo laikas
+A new carrier must stay on this long before it is decoded	Naujas nešlys turi išsilaikyti tiek ilgai, kol bus dekoduojamas
+Hold s	Išlaikyti s
+A quiet carrier keeps its decoder this long	Tylus nešlys tiek ilgai išlaiko savo dekoderį
+Carriers at most	Nešlių daugiausia
+When the decoders take longer than this share of real time, the weakest carrier is dropped (never the one you listen to)	Kai dekoderiams prireikia ilgiau nei tokia realaus laiko dalis, atmetamas silpniausias nešlys (niekada tas, kurį klausote)
+Channel spacing of the search. Automatic uses the mode's own (12.5 kHz for DMR). The raster passes through the channel you are tuned to.	Paieškos kanalų žingsnis. Automatinis naudoja paties režimo (DMR – 12,5 kHz). Tinklelis eina per kanalą, į kurį esate suderinę.
+Snap found frequencies to the raster	Rastus dažnius pritraukti prie tinklelio
+Show each carrier on its channel centre instead of the measured frequency, which wanders a few hundred Hz with the transmitter's drift.	Kiekvieną nešlį rodyti kanalo centre, o ne išmatuotu dažniu, kuris dėl siųstuvo dreifo svyruoja keliais šimtais Hz.
+Known channels first	Pirmiausia žinomi kanalai
+Channels of this mode in the frequency database are found at a 3 dB lower threshold	Šio režimo kanalai dažnių duomenų bazėje randami 3 dB žemesniu slenksčiu
+only	tik
+Carriers in the span (click: listen and show; double click or Tune: tune to it)	Juostos nešliai (spustelėkite: klausytis ir rodyti; dukart spustelėkite arba Derinti: suderinti į jį)
+Settings##wide	Nustatymai##wide
+noise %.1f dB, %zu carriers, CPU %.0f %% of real time, at most %d	triukšmas %.1f dB, nešlių %zu, CPU %.0f %% realaus laiko, daugiausia %d
+too slow: the weakest carriers were dropped (%llu); raise the CPU limit or narrow the span	per lėtai: silpniausi nešliai atmesti (%llu); padidinkite CPU ribą arba susiaurinkite juostą
+filter	filtras
+locked only	tik užrakinti
+on air only	tik eteryje
+Age	Amžius
+a known channel of this mode (frequency database)	žinomas šio režimo kanalas (dažnių duomenų bazė)
+held %.0f s	išlaikyta %.0f s
+Rec	Įraš.
+Stop the IQ recording of this carrier	Sustabdyti šio nešlio IQ įrašymą
+Record this carrier's IQ (WAV, 4 samples per channel step) to the carriers folder	Įrašyti šio nešlio IQ (WAV, 4 mėginiai kanalo žingsnyje) į nešlių aplanką
+Last 7 days	Paskutinės 7 dienos
+Last 30 days	Paskutinės 30 dienų
+MHz (0 = open)	MHz (0 = atviras)
+Source file	Šaltinio failas
+Best match first	Pirmiausia geriausias atitikmuo
+Recording:	Įrašas:
+Open mode screen	Atidaryti režimo langą
+Export TXT	Eksportuoti TXT
+Export GeoJSON	Eksportuoti GeoJSON
+Rebuild index	Atnaujinti indeksą
+Notches	Išpjovos
+Narrow band-stops in front of the spectrum, the waterfall and the decoders, for a birdie you point at: right-click a peak on the spectrum and choose Add notch here. 'Stays at this RF frequency' keeps cancelling the same carrier when you retune; 'Follows the tuning' keeps the same offset from the centre (an image or LO artefact of the radio). The spectrum shows the signal after the notch.	Siaurosios juostos išpjovos prieš spektrą, krioklį ir dekoderius trukdžiui, į kurį nukreipiate: dešiniuoju pelės klavišu spustelėkite spektro viršūnę ir pasirinkite Pridėti išpjovą čia. „Lieka šiame RF dažnyje“ toliau šalina tą patį nešlį, kai derinate iš naujo; „Seka derinimą“ išlaiko tą patį poslinkį nuo centro (radijo atvaizdas arba LO artefaktas). Spektras po išpjovos rodo jau filtruotą signalą.
+Notch on	Išpjova įjungta
+Offset from the centre of the capture. Type Hz, kHz or MHz (a bare number is kHz); a minus sign is below the centre.	Poslinkis nuo įrašo centro. Įveskite Hz, kHz arba MHz (be vieneto – kHz); minusas reiškia žemiau centro.
+Radio frequency of the carrier. Type Hz, kHz or MHz (a bare number is MHz).	Nešlio radijo dažnis. Įveskite Hz, kHz arba MHz (be vieneto – MHz).
+Width of the cut, 25 Hz to 5 kHz. A narrow notch removes a carrier; a wider one forgives a carrier that drifts.	Pjūvio plotis nuo 25 Hz iki 5 kHz. Siaura išpjova pašalina nešlį; platesnė toleruoja dreifuojantį nešlį.
+Stays at this RF frequency	Lieka šiame RF dažnyje
+Follows the tuning	Seka derinimą
+None. Right-click a peak on the spectrum: Add notch here.	Nėra. Dešiniuoju pelės klavišu spustelėkite spektro viršūnę: Pridėti išpjovą čia.
+Delete all notches	Ištrinti visas išpjovas
+Add a notch at the tuned frequency	Pridėti išpjovą suderintame dažnyje
+CubeSat	CubeSat
+Picture (two channels)	Vaizdas (du kanalai)
+Instrument data	Prietaisų duomenys
+High-resolution picture	Aukštos skiriamosios gebos vaizdas
+Picture (three channels)	Vaizdas (trys kanalai)
+Space-weather telemetry	Kosminių orų telemetrija
+Microwave scans	Mikrobangų skenavimai
+Platform messages	Platformos pranešimai
+Pictures, during announced events	Vaizdai paskelbtų įvykių metu
+APRS packets	APRS paketai
+Activity monitor	Veiklos stebėjimas
+LoRa frames	LoRa kadrai
+Telemetry frames	Telemetrijos kadrai
+IQ recording only (framing not decoded)	Tik IQ įrašas (kadravimas nedekoduojamas)
+IQ recording only	Tik IQ įrašas
+skipped: receiver in use	praleista: imtuvas užimtas
+skipped: transmitting	praleista: siunčiama
+Download TLEs from Keplerpass	Atsisiųsti TLE iš Keplerpass
+From: Celestrak, Keplerpass, and any TLE servers you add	Šaltiniai: Celestrak, Keplerpass ir visi jūsų pridėti TLE serveriai
+Hide TLE servers	Slėpti TLE serverius
+Manage TLE servers	Tvarkyti TLE serverius
+Built-in: Celestrak and Keplerpass (always available)	Įmontuoti: Celestrak ir Keplerpass (visada pasiekiami)
+Add server	Pridėti serverį
+About the Doppler fit	Apie Doplerio derinimą
+now, %d min left	dabar, liko %d min
+Orbits: built-in set, %.0f days old	Orbitos: įmontuotas rinkinys, %.0f d. senumo
+Orbits: updated %.0f h ago	Orbitos: atnaujintos prieš %.0f val.
+Orbits: updated %.0f days ago	Orbitos: atnaujintos prieš %.0f d.
+Orbits: from files	Orbitos: iš failų
+Satellite orbits age: older ones predict the times less well. They update by themselves once a day while this window is open or a pass is armed; without a network the saved and built-in ones are used.	Palydovų orbitos sensta: senesnės prognozuoja laikus prasčiau. Jos atnaujinamos automatiškai kartą per parą, kol šis langas atidarytas arba įjungtas praėjimas; be tinklo naudojamos išsaugotos ir įmontuotos.
+poor	prastas
+low	žemas
+fair	patenkinamas
+excellent	puikus
+find a satellite (name)	ieškoti palydovo (pavadinimo)
+On the map with its last and next orbit and its footprint	Žemėlapyje su paskutine ir kita orbita bei jos zona
+az %.0f  el %.0f  range %.0f km	az %.0f  el %.0f  atstumas %.0f km
+%+.1f kHz at AOS, %+.1f kHz at LOS	%+.1f kHz AOS metu, %+.1f kHz LOS metu
+%s - %s  max %.0f°  %d:%02d  %s > %s	%s – %s  maks. %.0f°  %d:%02d  %s > %s
+Orbit %.1f days old at this pass	Orbita šiam praėjimui %.1f d. senumo
+The times could be off by about %.0f s. Update the orbits.	Laikai gali skirtis apie %.0f s. Atnaujinkite orbitas.
+Stop this pass	Sustabdyti šį praėjimą
+Cancel this pass	Atšaukti šį praėjimą
+At AOS the receiver tunes, sets the mode, follows the Doppler shift, records and decodes, then saves. A receiver in another mode is switched for the pass and put back afterwards.	AOS metu imtuvas dere, nustato režimą, seka Doplerio poslinkį, įrašo ir dekoduoja, tada išsaugo. Imtuvas kitame režime šiam praėjimui perjungiamas, o vėliau grąžinamas.
+The antenna mount follows the pass.	Antenos laikiklis seka praėjimą.
+peak over %.0f deg	viršūnė virš %.0f laipsnių
+Lists a pass when it climbs at least this high. A listed pass is still received from horizon to horizon.	Praėjimas rodomas, kai pakyla bent tiek aukštai. Rodomas praėjimas vis tiek priimamas nuo horizonto iki horizonto.
+Only what my setup can hear	Tik tai, ką girdi mano įranga
+Hides passes whose frequency is outside the selected radio or antenna. Nothing is blocked: untick it to arm anything.	Slepia praėjimus, kurių dažnis yra už pasirinkto imtuvo ar antenos ribų. Nieko neblokuojama: nužymėkite, kad įjungtumėte bet ką.
+Any antenna	Bet kuri antena
+VHF (137-146 MHz)	VHF (137–146 MHz)
+UHF (400-470 MHz)	UHF (400–470 MHz)
+VHF + UHF	VHF + UHF
+L-band dish (1.4-1.8 GHz)	L juostos antena (1,4–1,8 GHz)
+and %d more	ir dar %d
+Starts	Pradžia
+conflict with %s	konfliktas su %s
+Track and record this pass: at AOS the receiver tunes, sets the mode, follows the Doppler shift and records	Sekti ir įrašyti šį praėjimą: AOS metu imtuvas dere, nustato režimą, seka Doplerio poslinkį ir įrašo
+Follow and schedule	Sekti ir suplanuoti
+following #%d	seka #%d
+Follow the satellite	Sekti palydovą
+Every pass of this satellite, as long as this is ticked. To receive one pass, arm it instead.	Kiekvienas šio palydovo praėjimas, kol ši parinktis pažymėta. Vienam praėjimui priimti jį geriau įjunkite atskirai.
+Point the antenna mount	Nukreipti antenos laikiklį
+Drives the rotator or telescope mount set up in View > Antenna rotator: waits at the rise point, follows the satellite, parks at LOS	Valdo rotatorių arba teleskopo laikiklį, nustatytą Rodinys > Antenos rotatorius: laukia pakilimo taško, seka palydovą ir LOS metu parkuojasi
+horizon %.0f deg	horizontas %.0f laipsnių
+Raise it for hills or buildings: AOS and LOS are worked out for this elevation	Pakelkite kalvoms ar pastatams: AOS ir LOS apskaičiuojami šiam kampui
+Show retired satellites	Rodyti išjungtus palydovus
+Satellites that have stopped transmitting for good (NOAA 15, 18 and 19, decommissioned in 2025)	Palydovai, kurie nebesiunčia (NOAA 15, 18 ir 19, išjungti 2025 m.)
+Take every listed pass by itself	Priimti kiekvieną rodomą praėjimą atskirai
+Takes the passes the filters list, highest priority first. Overlapping passes are trimmed or skipped; a pass you armed always wins over these.	Priimami filtrų rodomi praėjimai, pirmiausia aukščiausio prioriteto. Persidengiantys praėjimai sutrumpinami arba praleidžiami; praėjimas, kurį įjungėte, visada turi pirmenybę.
+Also switch a running receiver	Perjungti ir veikiantį imtuvą
+Finished passes	Baigti praėjimai
+Update orbits	Atnaujinti orbitas
+The world map with the chosen satellites' orbits, footprints and day and night	Pasaulio žemėlapis su pasirinktų palydovų orbitomis, zonomis ir diena bei naktimi
+working out the passes: the next one will be armed	skaičiuojami praėjimai: kitas bus įjungtas
+Getting the satellite orbits from celestrak.org...	Gaunamos palydovų orbitos iš celestrak.org...
+No orbits for this satellite yet: update them in View > Passes.	Šio palydovo orbitų dar nėra: atnaujinkite jas Rodinys > Praėjimai.
+Working out the next pass...	Skaičiuojamas kitas praėjimas...
+No pass of this satellite in the next two days.	Per artimiausias dvi dienas šio palydovo praėjimų nėra.
+(updating the orbits from celestrak.org)	(atnaujinamos orbitos iš celestrak.org)
+Save pictures to	Įrašyti vaizdus į
+Pictures you save go to a folder per mode inside this one, named by date, time and mode.	Įrašyti vaizdai keliauja į kiekvieno režimo aplanką, pavadintą pagal datą, laiką ir režimą, šio aplanko viduje.
+Open folder##picsave	Atidaryti aplanką##picsave
+Open folder##picsaved	Atidaryti aplanką##picsaved
+OOK / ASK	OOK / ASK
+2FSK / GFSK	2FSK / GFSK
+4FSK	4FSK
+Open in Mode Builder	Atidaryti režimų kūrėjuje
+Turn this result into a decoder: the Mode Builder opens with a definition made from it	Paverskite šį rezultatą dekoderiu: režimų kūrėjas atsidaro su aprašu, padarytu iš jo
+Measure this radio's clock error	Išmatuoti šio imtuvo laikrodžio paklaidą
+Measures how far this radio's clock is off against a signal of known frequency and sets the ppm correction for this radio. Let the radio warm up for about 10 minutes first.	Matuojama, kiek nukrypsta šio imtuvo laikrodis, palyginus su žinomo dažnio signalu, ir nustatoma šio imtuvo ppm korekcija. Pirmiausia leiskite imtuvui sušilti apie 10 minučių.
+This radio has no frequency correction setting: the result cannot be applied.	Šis imtuvas neturi dažnio korekcijos nustatymo: rezultatas negali būti pritaikytas.
+Method	Būdas
+The station the receiver is tuned to	Stotis, į kurią suderintas imtuvas
+Typed carrier	Įvestas nešlys
+or an AM carrier of known frequency (MHz, 0 = list)	arba AM nešlys žinomu dažniu (MHz, 0 = sąrašas)
+A station's pilot is not always exact: repeat on two or three stations. Strong, steady stations are best.	Stoties pilotinis signalas ne visada tikslus: kartokite dviejose ar trijose stotyse. Geriausios stiprios ir stabilios stotys.
+The ATSC pilot sits 309.44 kHz above the lower channel edge; the radio is tuned to it. A main carrier, accurate to a fraction of a ppm.	ATSC pilotinis nešlys yra 309,44 kHz virš apatinio kanalo krašto; imtuvas suderintas į jį. Pagrindinis nešlys, tikslus iki dalies ppm.
+Time stations and long/medium-wave broadcast carriers are exact. The radio must reach the frequency (direct sampling or an upconverter below 24 MHz).	Laiko stotys ir ilgųjų/vidutinių bangų transliacijos nešliai yra tikslūs. Imtuvas turi pasiekti dažnį (tiesioginis mėginiavimas arba keitiklis žemiau 24 MHz).
+Expected frequency (MHz)	Laukiamas dažnis (MHz)
+Observed frequency (MHz)	Stebimas dažnis (MHz)
+Type the frequency a signal shows with the present setting, and the frequency it should have.	Įveskite dažnį, kurį signalas rodo esamu nustatymu, ir dažnį, kurį jis turėtų turėti.
+Done: %+.2f ppm (95%% interval +-%.2f ppm).	Atlikta: %+.2f ppm (95%% intervalas ±%.2f ppm).
+Quick check	Greita patikra
+A short measurement with the present correction: does it still hold? Nothing is stored.	Trumpas matavimas su esama korekcija: ar ji dar tinka? Niekas neišsaugoma.
+Track drift (10 min)	Sekti dreifą (10 min)
+Measure every minute or so for 10 minutes and draw the drift: shows when the radio has warmed up.	Matuokite maždaug kas minutę 10 minučių ir nubraižykite dreifą: parodo, kada imtuvas sušilo.
+Drift track (ppm over time)	Dreifo kreivė (ppm laike)
+%d measurements this session: %+.2f ppm, 95%% interval +-%.2f ppm.	Šioje sesijoje matavimų: %d: %+.2f ppm, 95%% intervalas ±%.2f ppm.
+Apply %+.2f ppm to this radio	Taikyti %+.2f ppm šiam imtuvui
+Icom IC-R8600 firmware	Icom IC-R8600 programinė įranga
+Firmware found.	Programinė įranga rasta.
+Needs Icom firmware, see ?	Reikia Icom programinės įrangos, žr. ?
+Import Icom firmware...	Importuoti Icom programinę įrangą...
+Firmware stored in 	Programinė įranga įrašyta į 
+Choose IC-R8600_usb_iq.spt (or spt_seq.json). OnAir converts it, checks its SHA-256 and keeps a copy in your OnAir folder.	Pasirinkite IC-R8600_usb_iq.spt (arba spt_seq.json). OnAir jį konvertuoja, patikrina SHA-256 ir laiko kopiją jūsų OnAir aplanke.
+Icom IC-R8600 (I/Q)	Icom IC-R8600 (I/Q)
+Where to get it	Kur gauti
+What OnAir does	Ką daro OnAir
+Windows, Linux	Windows, Linux
+Driver written from the work of Topol (in collaboration with AI, MIT) and Pieter Ibelings (ic-r8600-usb-iq, MIT).	Tvarkyklė parašyta remiantis Topol (bendradarbiaujant su AI, MIT) ir Pieter Ibelings (ic-r8600-usb-iq, MIT) darbu.
+Loading driver settings...	Įkeliami tvarkyklės nustatymai...
+Search name, tag or note (#tag = exact tag)	Ieškoti pavadinimo, žymos ar pastabos (#žyma = tiksli žyma)
+Advanced##libadv	Išplėstinė##libadv
+No tags yet: use Edit on a recording to add tags and a note.	Žymų dar nėra: įrašo redagavime pridėkite žymų ir pastabą.
+Clear filter	Išvalyti filtrą
+Edit##rectag	Redaguoti##rectag
+Tags and a note for this recording	Šio įrašo žymos ir pastaba
+Tags, separated by commas	Žymos, atskirtos kableliais
+Save##rectag	Išsaugoti##rectag
+Cancel##rectag	Atšaukti##rectag
+Does the radio show in the Source list?	Ar imtuvas rodomas šaltinių sąraše?
+Unplug the radio and plug it into another USB port with a data cable. On Linux, check the radio's udev rules (Help > Troubleshooting). Then pick the radio again in the Source list.	Atjunkite imtuvą ir prijunkite prie kito USB prievado duomenų kabeliu. Linux sistemoje patikrinkite imtuvo udev taisykles (Žinynas > Trikčių šalinimas). Tada vėl pasirinkite imtuvą šaltinių sąraše.
+Is the antenna connected to the radio's receive port?	Ar antena prijungta prie imtuvo priėmimo prievado?
+Connect the antenna to the port the radio labels for receive, and tighten the connector. Try another antenna cable if you have one.	Prijunkite anteną prie imtuvo priėmimui pažymėto prievado ir priveržkite jungtį. Jei turite, pabandykite kitą antenos kabelį.
+Does the spectrum show signal when you tune to a station you know is on the air?	Ar spektras rodo signalą, kai derinate į stotį, kuri tikrai eteryje?
+Check the frequency and the band for the mode, then raise the gain a little. Make sure the sample rate is Auto.	Patikrinkite dažnį ir režimui skirtą juostą, tada šiek tiek padidinkite stiprinimą. Įsitikinkite, kad mėginių dažnis – Automatinis.
+Does the radio accept the sample rate the mode needs?	Ar imtuvas priima režimui reikalingą mėginių dažnį?
+Set the sample rate to Auto. A radio cannot run at every rate, so OnAir then picks the nearest rate the radio offers.	Nustatykite mėginių dažnį į Automatinis. Imtuvas negali veikti kiekvienu dažniu, todėl OnAir pasirenka artimiausią imtuvo siūlomą dažnį.
+Do you hear sound when Listen is on?	Ar girdite garsą, kai įjungtas klausymas?
+Turn Listen on, raise the volume, and choose the output device in the audio output popup.	Įjunkite klausymą, padidinkite garsumą ir garso išvesties iššokančiajame lange pasirinkite išvesties įrenginį.
+Answer what you can. Each No shows one thing to try.	Atsakykite, ką galite. Kiekvienas Ne parodo vieną dalyką, ką išbandyti.
+Yes	Taip
+Antenna rotator	Antenos rotatorius
+Antenna rotator or telescope mount: GS-232 / Yaesu, Hamlib rotctld (works with almost any rotator) or ASCOM Alpaca. Corrected az/el include your offsets below.	Antenos rotatorius arba teleskopo laikiklis: GS-232 / Yaesu, Hamlib rotctld (veikia beveik su bet kuriuo rotatoriumi) arba ASCOM Alpaca. Pataisytas az/el apima žemiau nurodytus poslinkius.
+Serial	Nuoseklusis
+TCP	TCP
+Hamlib rotctld	Hamlib rotctld
+ASCOM Alpaca	ASCOM Alpaca
+Start rotctld (Hamlib) for your rotator, then connect here. Goto mounts.	Paleiskite rotctld (Hamlib) savo rotatoriui, tada prisijunkite čia. Tinka Goto laikikliams.
+Alpaca runs over HTTP on every OS. On Windows, reach an ASCOM driver through the ASCOM Remote server. Takes Alt/Az positions, and axis speeds when the mount allows it.	Alpaca veikia per HTTP visose OS. Windows sistemoje ASCOM tvarkyklę pasiekite per ASCOM Remote serverį. Priima Alt/Az padėtis ir ašių greičius, kai laikiklis leidžia.
+Telescope number	Teleskopo numeris
+Find Alpaca servers	Ieškoti Alpaca serverių
+No Alpaca server answered on this network.	Šiame tinkle Alpaca serveris neatsakė.
+Test connection	Patikrinti ryšį
+testing…	tikrinama…
+Connect on start	Jungtis paleidžiant
+Calibration and limits	Kalibravimas ir ribos
+Azimuth offset (°)	Azimuto poslinkis (°)
+Elevation offset (°)	Aukščio poslinkis (°)
+Corrected = mechanical + offset. Map bearings use corrected azimuth.	Pataisyta = mechaninė + poslinkis. Žemėlapio kryptys naudoja pataisytą azimutą.
+Shortest path azimuth	Trumpiausias azimuto kelias
+Limit azimuth travel	Riboti azimuto eigą
+Az min	Az min
+Az max	Az maks.
+Limit elevation travel	Riboti aukščio eigą
+El min	El min
+El max	El maks.
+Park azimuth	Parkavimo azimutas
+Park elevation	Parkavimo aukštis
+Calibrate with a geostationary satellite	Kalibruoti pagal geostacionarų palydovą
+Peak the dish on a DVB-S signal from the satellite (signal meter or OnAir lock). Leave the rotator as it is — even if it reads 0° when you are not on north. OnAir compares the true sky direction to the mechanical reading and stores the offset.	Nukreipkite anteną į DVB-S signalą iš palydovo (signalo matuoklis arba OnAir užrakinimas). Rotatorių palikite kaip yra – net jei rodo 0°, kai nesate šiaurėje. OnAir palygina tikrąją dangaus kryptį su mechaniniu rodmeniu ir išsaugo poslinkį.
+Set the receiver position in ADS-B or View > Map first.	Pirmiausia nustatykite imtuvo vietą ADS-B arba Rodinys > Žemėlapis.
+No catalogued GEO slots above 5° elevation from here.	Iš čia nėra įrašytų GEO pozicijų aukščiau 5° kampo.
+Calibrate azimuth from peaked satellite	Kalibruoti azimutą pagal nukreiptą palydovą
+Calibrate elevation from peaked satellite	Kalibruoti aukštį pagal nukreiptą palydovą
+Calibrate az + el from peaked satellite	Kalibruoti az + el pagal nukreiptą palydovą
+Auto-find azimuth offset (signal peak)	Automatiškai rasti azimuto poslinkį (signalo viršūnė)
+Sweeps ±24° on the rotator and picks the strongest DVB-S/S2 lock (Ku or L-band) or spectrum carrier, then sets the offset to the selected satellite. Tune near the signal first.	Rotatorius pasukamas ±24° ir pasirenkamas stipriausias DVB-S/S2 užraktas (Ku arba L juosta) arba spektro nešlys, tada poslinkis nustatomas pagal pasirinktą palydovą. Pirmiausia suderinkite arti signalo.
+Go to computed aim (rough)	Eiti į apskaičiuotą kryptį (apytiksliai)
+Uses current offsets. After calibration this should match the satellite; before calibration, peak on signal first, then calibrate.	Naudojami dabartiniai poslinkiai. Po kalibravimo tai turėtų sutapti su palydovu; prieš kalibravimą pirmiausia nukreipkite į signalo viršūnę, tada kalibruokite.
+Manual aim	Rankinis nukreipimas
+Or point at a landmark / north: enter the true bearing and apply.	Arba nukreipkite į orientyrą / šiaurę: įveskite tikrąją kryptį ir pritaikykite.
+True azimuth now (°)	Tikrasis dabartinis azimutas (°)
+North = 0°	Šiaurė = 0°
+True elevation now (°)	Tikrasis dabartinis aukštis (°)
+Set azimuth offset from aim	Nustatyti azimuto poslinkį pagal kryptį
+(connect and read position)	(prisijunkite ir nuskaitykite padėtį)
+Set elevation offset from aim	Nustatyti aukščio poslinkį pagal kryptį
+Use a known tilt (e.g. 0° horizontal) with the antenna at that angle.	Naudokite žinomą pokrypį (pvz., 0° horizontaliai), kai antena tuo kampu.
+Point the mount at the tracked satellite	Nukreipti laikiklį į sekamą palydovą
+Turn on Track in View > Satellite passes. The mount waits at the rise point before AOS, follows the satellite through the pass (with axis speeds on mounts that take them) and parks or stops at LOS.	Įjunkite Sekti Rodinys > Palydovų praėjimai. Laikiklis prieš AOS laukia pakilimo taško, seka palydovą per praėjimą (ten, kur priima, su ašių greičiais) ir LOS metu parkuojasi arba sustoja.
+Park after the pass (otherwise stop)	Parkuoti po praėjimo (kitu atveju sustoti)
+Choose a connection above first.	Pirmiausia pasirinkite ryšį aukščiau.
+This mount takes axis speeds: smooth tracking.	Šis laikiklis priima ašių greičius: sklandus sekimas.
+Goto mount: a new position about once a second.	Goto laikiklis: nauja padėtis maždaug kas sekundę.
+Rotator is off.	Rotatorius išjungtas.
+Connected	Prisijungta
+Show mechanical position	Rodyti mechaninę padėtį
+position unknown (not connected or no reply yet)	padėtis nežinoma (neprisijungta arba atsakymo dar nėra)
+Azimuth (corrected)	Azimutas (pataisytas)
+Elevation (corrected)	Aukštis (pataisytas)
+Park	Parkuoti
+Read position	Nuskaityti padėtį
+Point at a bearing from the receiver (ADS-B / Map position):	Nukreipti į kryptį nuo imtuvo (ADS-B / Žemėlapio padėtis):
+Point rotator	Nukreipti rotatorių
+Set the receiver position in ADS-B or View > Map to use bearings.	Nustatykite imtuvo vietą ADS-B arba Rodinys > Žemėlapis, kad galėtumėte naudoti kryptis.
+Download failed	Atsisiųsti nepavyko
+SatNOGS transmitters	SatNOGS siųstuvai
+Downloads the public SatNOGS DB lists (db.satnogs.org, read only, nothing is sent). Cached for 24 hours.	Atsisiunčiami vieši SatNOGS DB sąrašai (db.satnogs.org, tik skaitymui, nieko nesiunčiama). Saugoma talpykloje 24 valandas.
+list age	sąrašo amžius
+no list yet: press Refresh	sąrašo dar nėra: spauskite Atnaujinti
+Alive only	Tik veikiantys
+receiver position not set: passes are for a placeholder	imtuvo vieta nenustatyta: praėjimai skaičiuojami pagal laikinąją vietą
+Next pass	Kitas praėjimas
+Sets the frequency and opens the OnAir mode that fits this mode	Nustato dažnį ir atidaro OnAir režimą, tinkantį šiam režimui
+Sets the frequency (OnAir has no decoder for this mode)	Nustato dažnį (OnAir šiam režimui dekodavimo neturi)
+Press Refresh to download the list	Spauskite Atnaujinti, kad atsisiųstumėte sąrašą
+analysing	analizuojama
+reading the recording	skaitomas įrašas
+selection at %.4f MHz, %.1f kHz wide, %.2f s	pasirinkimas %.4f MHz, %.1f kHz plotis, %.2f s
+Paste one frame or stream per line, as bits (0/1) or hex.	Įklijuokite po vieną kadrą ar srautą eilutėje: bitais (0/1) arba šešioliktainiu.
+analysing the bits	analizuojami bitai
+making and analysing a test signal	kuriamas ir analizuojamas bandomasis signalas
+Spectrum selection	Spektro pasirinkimas
+How to select	Kaip pasirinkti
+Select the unknown signal on the spectrum: the Identify tool (key I) or Shift+drag across it. While this window is open the samples of that selection are kept, and the lab analyses them.	Pasirinkite nežinomą signalą spektre: įrankis Atpažinti (klavišas I) arba Shift+vilkimas per jį. Kol langas atidarytas, to pasirinkimo mėginiai saugomi ir laboratorija juos analizuoja.
+Analyse each new selection	Analizuoti kiekvieną naują pasirinkimą
+Analyse the last selection	Analizuoti paskutinį pasirinkimą
+Start the radio (or a recording) first.	Pirmiausia paleiskite imtuvą (arba įrašą).
+No selection yet.	Pasirinkimo dar nėra.
+Paste bits	Įklijuoti bitus
+Bits you already have (from another tool): one frame or stream per line, as 0/1 or hex. Stages 4 to 6 run on them.	Turimi bitai (iš kito įrankio): po vieną kadrą ar srautą eilutėje, kaip 0/1 arba šešioliktainiu. Juos apdoroja 4–6 etapai.
+Analyse the bits	Analizuoti bitus
+A made-up signal with a known structure (the same generator as the evaluation): see what the lab finds, then compare with what was sent.	Sugalvotas signalas su žinoma struktūra (tas pats generatorius kaip vertinime): pažiūrėkite, ką laboratorija randa, tada palyginkite su tuo, kas buvo siųsta.
+Signal number	Signalo numeris
+Make and analyse	Sukurti ir analizuoti
+Saved analysis	Išsaugota analizė
+An analysis saved before (its frames, fields and notes).	Anksčiau išsaugota analizė (jos kadrai, laukai ir pastabos).
+Load...	Įkelti...
+loading	įkeliama
+Order (0 auto)	Eilė (0 – automatinė)
+Symbol rate (Bd, 0 = estimate)	Simbolių greitis (Bd, 0 = įvertinti)
+Shortest pause between bursts (ms)	Trumpiausia pauzė tarp serijų (ms)
+Sent:	Siųsta:
+Copy the log	Kopijuoti žurnalą
+Bandwidth %.0f Hz (99 %% of the power), %.0f Hz at -3 dB	Juostos plotis %.0f Hz (99 %% galios), %.0f Hz ties -3 dB
+Carrier offset %+.1f Hz, SNR %.1f dB	Nešlio poslinkis %+.1f Hz, SNR %.1f dB
+%zu burst(s), on %.0f %% of the time, mean burst %.2f ms%s	serijų: %zu, įjungta %.0f %% laiko, vidutinė serija %.2f ms%s
+ (continuous)	 (nepertraukiamai)
+The bursts repeat every %.3f ms	Serijos kartojasi kas %.3f ms
+Family	Šeima
+Used: %s-%d	Naudota: %s-%d
+Deviation %.0f Hz, tone spacing %.0f Hz, modulation index %.2f	Nuokrypis %.0f Hz, tonų atstumas %.0f Hz, moduliacijos indeksas %.2f
+Spread-spectrum hint: noise-like, or a repeating chip code.	Plačiajuosčio spektro užuomina: panašu į triukšmą arba kartojamą lusų kodą.
+envelope variation %.2f, kurtosis %.2f, near-zero %.0f %%, x^n lines %.0f / %.0f / %.0f / %.0f, frequency levels %d, cyclic prefix %.2f, flatness %.2f	obvednės kitimas %.2f, ekscesas %.2f, arti nulio %.0f %%, x^n linijos %.0f / %.0f / %.0f / %.0f, dažnių lygiai %d, ciklinis prefiksas %.2f, plokštumas %.2f
+%zu symbols	simbolių: %zu
+EVM %.0f %%	EVM %.0f %%
+timing jitter %.3f symbols	laiko drebėjimas %.3f simbolio
+soft values of the slicer	pjovimo įtaiso minkštosios reikšmės
+constellation after the carrier loop	konstelacija po nešlio kilpos
+Symbol rate %.3f Bd, confidence %.0f %%	Simbolių greitis %.3f Bd, patikimumas %.0f %%
+Rate (Bd)	Greitis (Bd)
+Estimates within 2 % vote together; spectral lines at twice or three times a rate support it. Set the rate under Options to override.	Įvertinimai per 2 % balsuoja kartu; spektro linijos dvigubu ar trigubu greičiu tai patvirtina. Greitį perrašykite parinktyse.
+The decodings tried, most structured first. Two-chip codes (Manchester, Miller) need valid chip pairs. Pick one to decode the frames again with it.	Išbandyti dekodavimai, pirmiausia labiausiai struktūruoti. Dviejų lusų kodams (Manchester, Miller) reikalingos tinkamos lusų poros. Pasirinkite vieną ir iš naujo dekoduokite kadrus.
+Descrambler	Dešifratorius
+Chip violations	Lusų pažeidimai
+Invert the bits	Apversti bitus
+Descramble with it	Dekoduoti su juo
+Preamble %zu bits; %zu frames of %zu bits%s	Preambulė %zu bitų; kadrų: %zu, po %zu bitų%s
+ (lengths vary)	 (ilgiai skirtingi)
+Bit-stream autocorrelation peaks at lags %s	Bitų srauto autokoreliacijos viršūnės vėlinimuose %s
+Sync word (bits)	Sinchronizacijos žodis (bitai)
+Re-frame	Perskirstyti kadrus
+Sync word candidate	Sinchronizacijos žodžio kandidatas
+No checksum from the catalogue fits the frames (CRC-8/16/32 variants, Fletcher-16, sums, XOR; every start, position, bit and byte order, both polarities). The bits may still hold errors, or the frames are whitened another way.	Nė viena katalogo kontrolinė suma netinka kadrams (CRC-8/16/32 variantai, Fletcher-16, sumos, XOR; visos pradžios, pozicijos, bitų ir baitų tvarkos, abi poliarumai). Bituose vis dar gali būti klaidų arba kadrai kitaip balinami.
+%s at the end of each frame, over bits %s%zu.., %s first, %s, %d of %d frames	%s kiekvieno kadro pabaigoje, per bitus %s%zu.., %s pirmiausia, %s, %d iš %d kadrų
+%s over bits %s%zu..%zu, at bit %zu, %s first, %s, %d of %d frames	%s per bitus %s%zu..%zu, bite %zu, %s pirmiausia, %s, %d iš %d kadrų
+Frame %d, bits %zu..%zu (%zu bits)	Kadras %d, bitai %zu..%zu (%zu bitų)
+LSB first	Pirmiausia mažiausiai reikšmingas
+This field in every frame	Šis laukas kiekviename kadre
+Make this a field	Padaryti tai lauku
+No frames yet.	Kadrų dar nėra.
+Heat: how often a bit changes	Šiluma: kaip dažnai bitas keičiasi
+Heat: entropy	Šiluma: entropija
+Diff two frames	Palyginti du kadrus
+bit %d: ones %.0f %%, entropy %.2f, changes %.0f %%	bitas %d: vienetai %.0f %%, entropija %.2f, pokyčiai %.0f %%
+Frames %d and %d differ in %zu bits: %s	Kadrai %d ir %d skiriasi %zu bitais: %s
+Click or drag across the bits of a frame to read them as hex, numbers or text.	Spustelėkite arba vilkite per kadro bitus, kad perskaitytumėte juos šešioliktainiu, skaičiais ar tekstu.
+Frame 0	Kadras 0
+Notes (saved with the analysis and in the Mode Builder description)	Pastabos (išsaugomos su analize ir režimų kūrėjo apraše)
+Mode Builder description...	Režimų kūrėjo aprašas...
+Symbol rate, modulation, line code, sync word, frame length, fields and checksum as JSON (docs/SIGNAL-LAB.md); Mode Builder turns it into a decoder.	Simbolių greitis, moduliacija, linijinis kodas, sinchronizacijos žodis, kadro ilgis, laukai ir kontrolinė suma JSON formatu (docs/SIGNAL-LAB.md); režimų kūrėjas iš jo daro dekoderį.
+Copy it	Kopijuoti
+Frames as CSV...	Kadrai kaip CSV...
+Hex dump...	Šešioliktainis išrašas...
+Copy the hex dump	Kopijuoti šešioliktainį išrašą
+Save the analysis...	Išsaugoti analizę...
+The description plus the frames, the decoded streams, the log and your notes; load it again under Saved analysis.	Aprašas, kadrai, dekoduoti srautai, žurnalas ir jūsų pastabos; įkelkite vėl skiltyje Išsaugota analizė.
+Runs the lab on many made-up signals (FSK, GMSK, OOK, PSK with line codes, scramblers, preambles, CRCs, noise and offsets) and counts how often each stage gets the truth back.	Laboratorija paleidžiama ant daugybės sugalvotų signalų (FSK, GMSK, OOK, PSK su linijiniais kodais, dešifratoriais, preambulėmis, CRC, triukšmu ir poslinkiais) ir suskaičiuoja, kaip dažnai kiekvienas etapas gauna tiesą.
+Run the evaluation	Paleisti vertinimą
+evaluating	vertinama
+Copy the report	Kopijuoti ataskaitą
+No selection yet: select the signal on the spectrum first.	Pasirinkimo dar nėra: pirmiausia spektre pasirinkite signalą.
+Demodulates LoRa (chirp spread spectrum) frames from the Recording or the last spectrum selection with the settings below, or finds the settings itself. Receive only: nothing is decrypted.	Demoduliuoja LoRa (chirp plačiajuosčio spektro) kadrus iš įrašo arba paskutinio spektro pasirinkimo pagal žemiau nurodytus nustatymus arba pats suranda nustatymus. Tik priėmimas: nieko neiššifruojama.
+Recording (the file of the Recording tab)	Įrašas (įrašų skirtuko failas)
+Last spectrum selection	Paskutinis spektro pasirinkimas
+(none, pick one in the Recording tab)	(nėra, pasirinkite įrašų skirtuke)
+Spreading factor	Plitimo koeficientas
+Coding rate	Kodavimo sparta
+Only used with the implicit header: an explicit header carries the coding rate.	Naudojama tik su implicitine antrašte: išreikštinė antraštė pati nurodo kodavimo spartą.
+Sync word (hex)	Sinchronizacijos žodis (šešioliktainis)
+Low data rate optimisation	Mažos duomenų spartos optimizavimas
+Implicit header	Implicitinė antraštė
+Payload bytes	Duomenų baitai
+CRC	CRC
+Inverted IQ	Apverstas IQ
+Preamble chirps	Preambulės čirpai
+Offset from the centre (Hz)	Poslinkis nuo centro (Hz)
+Auto-detect also measures the offset	Automatinis aptikimas taip pat išmatuoja poslinkį
+Demodulate	Demoduliuoti
+Auto-detect parameters	Automatiškai aptikti parametrus
+Survey all channels	Apžiūrėti visus kanalus
+Finds every LoRa signal in the whole capture at once, whatever its spreading factor, bandwidth or sync word, and says which network it looks like (Meshtastic preset, LoRaWAN plan, LoRa APRS, MeshCore, private). Nothing has to be set first.	Iš karto randa visus LoRa signalus visame įraše, nepriklausomai nuo plitimo koeficiento, juostos ar sinchronizacijos žodžio, ir nurodo, kuo primena tinklą (Meshtastic nustatymas, LoRaWAN planas, LoRa APRS, MeshCore, privatus). Nieko nereikia nustatyti iš anksto.
+Centre frequency of the capture (MHz, optional)	Įrašo centrinis dažnis (MHz, neprivaloma)
+surveying the LoRa signals	apžiūrimi LoRa signalai
+searching the LoRa parameters	ieškomi LoRa parametrai
+demodulating LoRa	demoduliuojamas LoRa
+Combinations that heard a preamble (best first):	Deriniai, kuriuose girdėta preambulė (geriausi pirmi):
+Duty	Darbo ciklas
+Copy the frames as hex	Kopijuoti kadrus šešioliktainiu
+Signal Lab	Signalų laboratorija
+Works out an unknown digital signal step by step: channel, modulation, symbol rate, symbols, line code, frames, checksum and fields. Every stage shows what it found and how sure it is.	Žingsnis po žingsnio išsiaiškina nežinomą skaitmeninį signalą: kanalą, moduliaciją, simbolių greitį, simbolius, linijinį kodą, kadrus, kontrolinę sumą ir laukus. Kiekvienas etapas rodo, ką rado ir kiek tuo tikras.
+Summary	Santrauka
+1 Channel	1 Kanalas
+2 Modulation	2 Moduliacija
+3 Symbol rate	3 Simbolių greitis
+4 Line code	4 Linijinis kodas
+5 Frames	5 Kadrai
+6 Bit viewer	6 Bitų žiūryklė
+LoRa demodulator	LoRa demoduliatorius
+Evaluation	Vertinimas
+no radio here reaches this frequency	čia nei vienas imtuvas nepasiekia šio dažnio
+needs a radio with a higher sample rate	reikia imtuvo su didesniu mėginių dažniu
+no free radio connected	nėra prijungto laisvo imtuvo
+no antenna for this band	šiai juostai antenos nėra
+needs an active antenna	reikia aktyvios antenos
+needs a dish	reikia antenos lėkštės
+needs a cable feed	reikia kabelinio maitinimo
+the active antenna needs power (this radio has no bias tee)	aktyvi antena reikalauja maitinimo (šis imtuvas neturi bias tee)
+%d receivers moved to a better radio.	%d imtuvai perkelti į geresnį imtuvą.
+Add antenna	Pridėti anteną
+Enter your antennas once. Modes then use the right radio and antenna by themselves, and the mode list shows what can be received here and what is missing.	Įveskite antenas vieną kartą. Tada režimai patys naudoja tinkamą imtuvą ir anteną, o režimų sąraše matyti, kas čia priimama ir ko trūksta.
+No radio found yet. Connect one and it appears here.	Imtuvo dar nerasta. Prijunkite jį, ir jis čia atsiras.
+Surprise me	Nustebink mane
+Tries a mode this station can receive, ones you have not heard yet more often.	Išbando režimą, kurį ši stotis gali priimti, dažniau tokius, kurių dar negirdėjote.
+Choose the radio automatically	Imtuvą pasirinkti automatiškai
+Selecting a mode moves to another free radio only when the selected one cannot do it. A radio that works is left alone.	Pasirinkus režimą, perjungiama į kitą laisvą imtuvą tik tada, kai pasirinktasis negali jo priimti. Veikiantis imtuvas paliekamas ramybėje.
+Give every stopped receiver its best free radio	Kiekvienam sustojusiam imtuvui suteikti geriausią laisvą imtuvą
+Active (has an amplifier)	Aktyvi (turi stiprintuvą)
+Dish	Antenos lėkštė
+Cable feed	Kabelinis maitinimas
+Any radio	Bet kuris imtuvas
+Connected to	Prijungta prie
+Closed captions (CC)	Uždaryti subtitrai (CC)
+LAN swarm	LAN rinkinys
+Finds other OnAir programs on this local network and lists what they are doing. Off until you switch it on. Stays on this network (nothing goes to the internet) and sends no IQ and no audio. Controlling another node needs a one-time pairing; transmit and the voice keys can never be reached.	Randa kitas OnAir programas šiame vietiniame tinkle ir rodo, ką jos daro. Išjungta, kol neįjungsite. Lieka šiame tinkle (niekas neiškeliauja į internetą) ir nesiunčia IQ nei garso. Valdyti kitą mazgą reikia vienkartinio susiejimo; siuntimo ir balso klavišų pasiekti niekada negalima.
+Join the swarm...	Prisijungti prie rinkinio...
+This is exactly what will be announced every 5 seconds:	Tai bus skelbiama kas 5 sekundes:
+Switch on	Įjungti
+Leave the swarm	Palikti rinkinį
+%d network(s), %llu seen, %llu ignored, control port %d, %llu requests served	tinklų: %d, matyta: %llu, ignoruota: %llu, valdymo prievadas %d, patenkinta užklausų: %llu
+No other nodes seen yet.	Kitų mazgų dar nematyta.
+Range (MHz)	Ruožas (MHz)
+Paired	Susietas
+Sync memories	Sinchronizuoti atmintis
+Pair...	Susieti...
+MHz for Tune	MHz derinimui
+Type the pairing code that node shows (32 letters and digits):	Įveskite tame mazge rodomą susiejimo kodą (32 raidės ir skaitmenys):
+Pair	Susieti
+Let another node control this one	Leisti kitam mazgui valdyti šį
+Show a pairing code (2 minutes)	Rodyti susiejimo kodą (2 min.)
+Type it on the other node (Pair...). Anyone who sees it can pair, so keep it private. It works once.	Įveskite kitame mazge (Susieti...). Kas jį pamatys, galės susieti, todėl laikykite jį privačiai. Veikia vieną kartą.
+Cancel pairing	Atšaukti susiejimą
+Revoke	Panaikinti
+Coordinated scan	Koordinuotas skenavimas
+Scan with the paired nodes	Skenuoti su susietais mazgais
+%zu part(s) of the range were not covered.	Ruožo dalys nepadengtos: %zu.
+Pooled results	Bendri rezultatai
+%zu messages, %zu tracks (from this node and the paired ones; the same message heard twice is one row)	pranešimų: %zu, trajektorijų: %zu (iš šio mazgo ir susietųjų; ta pati žinutė, girdėta du kartus, yra viena eilutė)
+Heard by	Girdėjo
+Record on decode...	Įrašyti dekoduojant...
+Save the samples around any decode that matches a rule you set	Išsaugoti mėginius aplink bet kurį dekodavimą, atitinkantį jūsų nustatytą taisyklę
+Freeze the picture; the service keeps filling the buffer. Play resumes from here (Space)	Sustabdyti vaizdą; paslauga toliau pildo buferį. Atkūrimas tęsiamas nuo čia (tarpas)
+How far behind live the picture is. Drag to go back (up to %s) or forward.	Kiek vaizdas atsilieka nuo tiesioginio. Vilkite atgal (iki %s) arba pirmyn.
+Jump to live##tvlive	Pereiti į tiesioginį##tvlive
+Memory for the live buffer (filled %.0f MB). When it is full the oldest part is dropped.	Tiesioginio buferio atmintis (užpildyta %.0f MB). Kai pilnas, seniausia dalis išmetama.
+Stops the recording (R)	Sustabdo įrašymą (R)
+dropped %llu	išmesta %llu
+The disk was too slow: some packets are missing from the recording.	Diskas buvo per lėtas: įraše trūksta kai kurių paketų.
+    Record##tvrec	    Įrašyti##tvrec
+Stop the recording after this many minutes (0 = no limit)	Sustabdyti įrašymą po tiek minučių (0 = be ribos)
+Stop the recording at this clock time (the next time it shows it)	Sustabdyti įrašymą šiuo laiku (kitą kartą, kai jis bus rodomas)
+Previous page	Ankstesnis puslapis
+Next page	Kitas puslapis
+Freeze the page (it keeps updating in the background)	Sustabdyti puslapį (jis fone toliau atnaujinamas)
+reveal	atskleisti
+Show concealed text (quiz answers)	Rodyti paslėptą tekstą (viktorinos atsakymus)
+type a page number	įveskite puslapio numerį
+%zu pages received, %llu packets	gauta puslapių: %zu, paketų: %llu
+page %d has not been received yet (pages repeat every few seconds)	puslapis %d dar negautas (puslapiai kartojasi kas kelias sekundes)
+Previous sub-page	Ankstesnis poslapis
+subpage %d/%d	poslapis %d/%d
+Next sub-page	Kitas poslapis
+newest	naujausias
+no channels yet - run a scan (Scan tab)	kanalų dar nėra – paleiskite skenavimą (skirtukas Skenavimas)
+Save the current frequency as a favourite channel	Išsaugoti dabartinį dažnį kaip mėgstamą kanalą
+name for %.3f MHz	%.3f MHz pavadinimas
+Forget this channel	Pamiršti šį kanalą
+PLP	PLP
+automatic (first data PLP)	automatinis (pirmasis duomenų PLP)
+This multiplex carries several physical layer pipes. The receiver decodes one at a time.	Šis multipleksas perduoda kelis fizinio sluoksnio kanalus. Imtuvas dekoduoja po vieną.
+T2 layer	T2 sluoksnis
+This signal carries T2-Base and T2-Lite frames. The receiver follows one of them.	Šis signalas perduoda T2-Base ir T2-Lite kadrus. Imtuvas seka vieną iš jų.
+this stream	šis srautas
+Pick a service in the list on the right to start playback.	Atkūrimui pradėti dešinėje sąraše pasirinkite paslaugą.
+Stop##tvplay	Stabdyti##tvplay
+Play##tvplay	Groti##tvplay
+Volume##tvvol	Garsumas##tvvol
+Mute##tvmute	Nutildyti##tvmute
+Pop out##tvpop	Atskirti##tvpop
+Show the video in a window of its own (double-click it for full screen, Esc to leave)	Rodyti vaizdą atskirame lange (dukart spustelėkite – visas ekranas, Esc – išeiti)
+On top##tvtop	Viršuje##tvtop
+Keep the pop-out video window above other windows	Laikyti atskirtą vaizdo langą virš kitų langų
+Full screen##tvfull	Visas ekranas##tvfull
+Video fills the screen (press F or Esc to leave)	Vaizdas užpildo ekraną (F arba Esc – išeiti)
+Deinterlace##tvdeint	Deinterliacija##tvdeint
+Removes the comb lines of an interlaced picture (576i, 1080i); a progressive picture is shown as it is	Pašalina šukų linijas įterptinio vaizdo (576i, 1080i); progresyvus vaizdas rodomas kaip yra
+Picture shape: Fit keeps the shape, Stretch widens a 4:3 picture to 16:9, Zoom fills the window and crops the edges, Fill stretches to the window	Vaizdo forma: Pritaikyti išlaiko formą, Ištempti 4:3 vaizdą padaro 16:9, Priartinti užpildo langą ir apkerpa kraštus, Užpildyti ištempia į langą
+Audio##tvaudio	Garsas##tvaudio
+no programme information is broadcast for this service	šiai paslaugai programos informacija neperduodama
+Msym/s	Msym/s
+stopped - showing saved results	sustabdyta – rodomi išsaugoti rezultatai
+Clear list	Išvalyti sąrašą
+Empties the service list. It fills again from the multiplex being received. The Scan tab's results are not touched.	Ištuština paslaugų sąrašą. Jis vėl pildosi iš priimamo multipleksą. Skirtuko Skenavimas rezultatai nekeičiami.
+Hide scrambled services	Slėpti užkoduotas paslaugas
+Set logo (PNG)...	Nustatyti logotipą (PNG)...
+Remove logo	Pašalinti logotipą
+CA: %04X (ECM PID %d)	CA: %04X (ECM PID %d)
+Update: OUI %06X, v%d	Atnaujinimas: OUI %06X, v%d
+click a service to play it	spustelėkite paslaugą, kad ją paleistumėte
+smooth picture gaps	sklandinti vaizdo tarpus
+hardware video decoding	aparatinis vaizdo dekodavimas
+This service's sound is AC-4 (Dolby). OnAir needs an optional FFmpeg with an AC-4 decoder to play it.	Šios paslaugos garsas – AC-4 (Dolby). Kad jį paleistų, OnAir reikia pasirinktinio FFmpeg su AC-4 dekoderiu.
+Stop saving	Sustabdyti įrašymą
+%.1f kB written	įrašyta %.1f kB
+Save stream	Įrašyti srautą
+Write the raw audio stream of this service (DRA, else MPEG audio) to a file you can play with FFmpeg (see the README).	Įrašyti šios paslaugos neapdorotą garso srautą (DRA, kitu atveju MPEG garsas) į failą, kurį galima paleisti su FFmpeg (žr. README).
+audio only	tik garsas
+This is a small preview. For the big picture, open the TV tab (the pop-out window and full screen are there too).	Tai maža peržiūra. Vaizdą didesnį atverkite TV skirtuke (ten yra ir atskirtas langas bei visas ekranas).
+udp	udp
+Dolby Atmos (E-AC-3 JOC)	Dolby Atmos (E-AC-3 JOC)
+Dolby Digital Plus (E-AC-3)	Dolby Digital Plus (E-AC-3)
+Dolby Digital (AC-3)	Dolby Digital (AC-3)
+bed	pagrindas
+bitstream to the receiver (experimental)	bitų srautas imtuvui (eksperimentinis)
+7.1 to the speakers	7.1 į garsiakalbius
+5.1 to the speakers	5.1 į garsiakalbius
+stereo, Dolby Surround matrix	stereo, Dolby Surround matrica
+stereo downmix	stereo sumažinimas
+Dolby Atmos: OnAir plays the channel bed; the objects need Dolby's renderer. A receiver or soundbar renders them: Settings > Audio > Pass Dolby audio through.	Dolby Atmos: OnAir atkuria kanalo pagrindą; objektams reikalingas Dolby atvaizdavimo įrankis. Juos atvaizduoja imtuvas ar garso juosta: Nustatymai > Garsas > Perduoti Dolby garsą.
+Recording from the ATSC 3.0 guide is not supported yet: record the channel from the player while it plays.	Įrašymas iš ATSC 3.0 gido dar nepalaikomas: įrašykite kanalą iš grotuvo jam grojant.
+Schedule	Tvarkaraštis
+min	min
+Open TS file...##tvopents	Atidaryti TS failą...##tvopents
+Plays a transport stream (.ts) from disk in the player, T2-MI recordings too.	Grotuve paleidžia diske esantį transporto srautą (.ts), taip pat T2-MI įrašus.
+Choose a signal first.	Pirmiausia pasirinkite signalą.
+Radio filter	Imtuvo filtras
+The radio's analogue filter in front of its transmit converter. Automatic follows the sample rate (about 95 percent of it; the HackRF picks its own nearest width). A width is sent to the driver as typed; the driver takes its nearest.	Analoginis imtuvo filtras prieš siuntimo keitiklį. Automatinis seka mėginių dažnį (apie 95 procentus jo; HackRF pats parenka artimiausią plotį). Plotis tvarkyklei siunčiamas kaip įvestas; tvarkyklė pasirenka artimiausią.
+Automatic##txbw	Automatinis##txbw
+Gain stages	Stiprinimo pakopos
+SoapySDR radios (LimeSDR, bladeRF, USRP, XTRX, ...): set a transmit gain stage by its driver name after the overall gain, for example PAD=40, IAMP=0. Each is clamped only to the range the driver reports for it; a name the driver does not list is sent anyway and the log says so. Empty: the overall gain only.	SoapySDR imtuvai (LimeSDR, bladeRF, USRP, XTRX, ...): nustatykite siuntimo stiprinimo pakopą pagal tvarkyklės pavadinimą po bendro stiprinimo, pavyzdžiui PAD=40, IAMP=0. Kiekviena ribojama tik tvarkyklės nurodytu intervalu; pavadinimas, kurio tvarkyklė nepateikia, vis tiek siunčiamas, ir žurnale tai parašoma. Tuščia: tik bendras stiprinimas.
+Write the stages as name=number, separated by commas. Until then the overall gain alone is used.	Įrašykite pakopas kaip pavadinimas=skaičius, atskirtus kableliais. Kol to nėra, naudojamas tik bendras stiprinimas.
+Start at (UTC)	Pradėti (UTC)
+HH:MM or HH:MM:SS in UTC: Start waits until then (the next such time). Empty: Start sends at once.	HH:MM arba HH:MM:SS UTC: Pradėti laukia iki tol (kito tokio laiko). Tuščia: Pradėti siunčia iš karto.
+Not a time: write HH:MM or HH:MM:SS (UTC). Until then Start sends at once.	Tai nėra laikas: įrašykite HH:MM arba HH:MM:SS (UTC). Kol to nėra, Pradėti siunčia iš karto.
+Repeat every	Kartoti kas
+After a transmission has ended by itself (one pass, the timeout timer, a finite message) it is sent again this many seconds after the last start. 0: once.	Kai siuntimas savaime baigiasi (vienas praėjimas, laiko ribos skaitiklis, baigtinis pranešimas), jis siunčiamas iš naujo tiek sekundžių po paskutinio paleidimo. 0: vieną kartą.
+Times in all	Iš viso kartų
+How many transmissions the schedule makes, the first included. 0: until Stop is pressed.	Kiek siuntimų padaro tvarkaraštis, įskaitant pirmąjį. 0: kol nebus paspaustas Stabdyti.
+A repeat needs an end: turn off Repeat until stopped, or set the timeout timer.	Kartojimui reikia pabaigos: išjunkite Kartoti iki sustabdymo arba nustatykite laiko ribos skaitiklį.
+Scheduled: next start %s (%d sent so far)	Suplanuota: kitas paleidimas %s (iki šiol išsiųsta: %d)
+Cancel the schedule	Atšaukti tvarkaraštį
+The scheduled transmission could not start: the radio is not free. The schedule is cancelled.	Suplanuoto siuntimo pradėti nepavyko: imtuvas nelaisvas. Tvarkaraštis atšauktas.
+The calibration belongs to a radio: choose the transmit radio first.	Kalibravimas priklauso imtuvui: pirmiausia pasirinkite siuntimo imtuvą.
+Saved for %s. Applied to every transmission on this radio.	Išsaugota %s. Taikoma kiekvienam šio imtuvo siuntimui.
+Frequency correction	Dažnio korekcija
+The transmitter's clock error in parts per million, positive when it runs fast (the signal then goes out above the frequency asked for). Measure it with a known receiver or a frequency counter.	Siųstuvo laikrodžio paklaida milijoninėmis dalimis; teigiama, kai veikia greitai (tada signalas išeina virš prašomo dažnio). Išmatuokite su žinomu imtuvu arba dažnio skaitikliu.
+Use the receiver's %.2f ppm	Naudoti imtuvo %.2f ppm
+The receiver's correction of this same radio (its crystal is shared by both directions). Only offered when the receiver uses this radio and has a correction.	Tam pačiam imtuvui taikoma imtuvo korekcija (kristalas bendras abiem kryptims). Siūloma tik tada, kai imtuvas naudoja šį imtuvą ir turi korekciją.
+A fixed number of hertz added to what the radio is told, for a radio or converter that radiates a set amount off.	Pastovus hercų skaičius, pridedamas prie to, ką gauna imtuvas, skirtas imtuvui ar keitikliui, kuris spinduliuoja nustatytą nuokrypį.
+I/Q gain balance	I/Q stiprinimo balansas
+Evens out the I and Q paths of the radio's mixer. Adjust for the smallest mirror image of a test tone (it shows on the other side of the centre).	Išlygina imtuvo maišytuvo I ir Q kelius. Reguliuokite pagal mažiausią bandomojo tono veidrodinį atvaizdą (jis rodomas kitoje centro pusėje).
+I/Q phase balance	I/Q fazės balansas
+Corrects the phase between I and Q. Adjust with the gain balance for the smallest mirror image.	Koreguoja fazę tarp I ir Q. Reguliuokite kartu su stiprinimo balansu pagal mažiausią veidrodinį atvaizdą.
+Carrier leak I	Nešlio nutekėjimas I
+A small DC added to I. With Q, cancels the carrier the radio leaks at its centre: adjust for the smallest spike at the centre frequency.	Nedidelė nuolatinė įtampa, pridedama prie I. Kartu su Q panaikina imtuvo centre nutekantį nešlį: reguliuokite pagal mažiausią smaigalį centriniame dažnyje.
+Carrier leak Q	Nešlio nutekėjimas Q
+A small DC added to Q (see Carrier leak I).	Nedidelė nuolatinė įtampa, pridedama prie Q (žr. Nešlio nutekėjimas I).
+Tip: use Carrier tune and a receiver (or the preview of a test) to watch the mirror image and the centre while you adjust.	Patarimas: naudokite Nešlio derinimą ir imtuvą (ar bandymo peržiūrą), kad reguliuodami stebėtumėte veidrodinį atvaizdą ir centrą.
+Output power at the gain settings (measured with Carrier tune)	Išėjimo galia esant stiprinimo nustatymams (matuota su Nešlio derinimu)
+Send Carrier tune (a full-scale carrier) into a power meter or a calibrated receiver and write down what it reads at a few gain settings. OnAir then shows the predicted output power of every signal (moved by its own level) and can set the level for a power you type. It never limits the power.	Siųskite Nešlio derinimą (pilnos skalės nešlį) į galios matuoklį arba kalibruotą imtuvą ir užrašykite, ką rodo prie kelių stiprinimo nustatymų. Tada OnAir rodo kiekvieno signalo numatomą išėjimo galią (keičiamą pagal jo lygį) ir gali nustatyti lygį įvestai galiai. Galios niekada neriboja.
+amp	stiprintuvas
+remove	pašalinti
+Add the current level	Pridėti dabartinį lygį
+Adds a row at the present output level; type what the meter reads next to it.	Pridedama eilutė esamu išėjimo lygiu; šalia įveskite, ką rodo matuoklis.
+Clear the calibration	Išvalyti kalibravimą
+Forgets this radio's correction and power table.	Pamirštama šio imtuvo korekcija ir galios lentelė.
+a full-scale carrier at this level: about %.1f dBm (%.2f W), from this radio's power table	pilnos skalės nešlys šiuo lygiu: apie %.1f dBm (%.2f W), pagal šio imtuvo galios lentelę
+a full-scale carrier at this level: about %.1f dBm (%.3g mW), from this radio's power table	pilnos skalės nešlys šiuo lygiu: apie %.1f dBm (%.3g mW), pagal šio imtuvo galios lentelę
+Set the level for this power	Nustatyti lygį šiai galiai
+%.1f dB is outside this radio's gain scale (%.1f to %.1f dB); the radio will hold it at its own limit.	%.1f dB yra už šio imtuvo stiprinimo skalės ribų (%.1f–%.1f dB); imtuvas jį laikys savo ribose.
+Works out the gain from the measured table. It is a prediction: check it with a meter.	Stiprinimas apskaičiuojamas pagal išmatuotą lentelę. Tai prognozė: patikrinkite matuokliu.
+Disarmed: nothing was sent within two minutes of arming.	Atjungta: per dvi minutes nuo įjungimo nieko neišsiųsta.
+until the message is sent	kol bus išsiųstas pranešimas
+until stopped	kol sustabdyta
+ends in 	baigiasi po 
+ARMED	ĮJUNGTA
+Writing IQ file	Rašomas IQ failas
+ON AIR: carrier	ETERYJE: nešlys
+ON AIR	ETERYJE
+disarms in %d s	atjungs po %d s
+ARM	ĮJUNGTI
+Choose a radio below, or send to a dummy load (test, no RF) or an IQ file.	Pasirinkite imtuvą žemiau arba siųskite į fiktyvią apkrovą (bandymas, be RF) ar IQ failą.
+Step 1: arming makes TRANSMIT live. Nothing is sent yet. It disarms itself after two minutes, and on Stop, Space or Esc.	1 žingsnis: įjungimas įjungia SIUNTIMĄ. Dar nieko neišsiunčiama. Po dviejų minučių, taip pat paspaudus Stabdyti, tarpą arba Esc, jis atsijungia pats.
+WRITE THE IQ FILE	ĮRAŠYTI IQ FAILĄ
+RUN THE TEST (no RF)	PALEISTI BANDYMĄ (be RF)
+TRANSMIT ON SCHEDULE	SIŲSTI PAGAL TVARKARAŠTĮ
+TRANSMIT	SIŲSTI
+Step 2: the signal goes out now (or at the scheduled time).	2 žingsnis: signalas išeina dabar (arba suplanuotu laiku).
+Makes the signal without a radio: the preview, the meters and the log show what would go out.	Sukuria signalą be imtuvo: peržiūra, matuokliai ir žurnalas rodo, kas būtų išsiųsta.
+Stops the transmission, a carrier, a pending start and the schedule, and disarms. Space and Esc do the same.	Sustabdo siuntimą, nešlį, laukiamą paleidimą ir tvarkaraštį bei atjungia. Tarpas ir Esc daro tą patį.
+Once armed, the signal goes out only while you hold the button down.	Įjungus signalas išeina tik tol, kol laikote mygtuką nuspaustą.
+Space or Esc = STOP	Tarpas arba Esc = STABDYTI
+Arm the transmitter (press again to transmit)	Įjungti siųstuvą (spauskite dar kartą siuntimui)
+Transmit##txpop	Siųsti##txpop
+empty: the mode's demo content	tuščia: režimo demonstracinis turinys
+Nothing to type: this generator sends its built-in test signal.	Įvesti nieko nereikia: šis generatorius siunčia savo įmontuotą bandomąjį signalą.
+One click: every setting below back to its default (the filter and the gain stages to automatic, no schedule). The radio's calibration is kept.	Vienu paspaudimu: visi žemiau esantys nustatymai grįžta į numatytuosius (filtras ir stiprinimo pakopos į automatinius, be tvarkaraščio). Imtuvo kalibravimas išsaugomas.
+radio is told %.6f MHz	imtuvui nurodoma %.6f MHz
+Your node	Jūsų mazgas
+Long name	Ilgas pavadinimas
+Short name (4)	Trumpas pavadinimas (4)
+Node ID	Mazgo ID
+Like !1a2b3c4d (8 hex digits). Empty: a stable number is made from your callsign, or the long name.	Pavyzdžiui !1a2b3c4d (8 šešioliktainiai skaitmenys). Tuščia: pastovus numeris sudaromas iš jūsų kvietimo ženklo arba ilgo pavadinimo.
+Callsign (ham)	Kvietimo ženklas (radijo mėgėjas)
+Callsign in the message	Kvietimo ženklas pranešime
+Puts "CALLSIGN: " in front of the text, so every message identifies you.	Prieš tekstą įrašo „KVIETIMO ŽENKLAS: “, todėl kiekviename pranešime nurodomas jūsų ženklas.
+Send my node info first	Pirmiausia siųsti mano mazgo informaciją
+Other nodes learn your names from the node info packet, which goes out just before the text.	Kiti mazgai sužino jūsų pavadinimus iš mazgo informacijos paketo, kuris siunčiamas prieš tekstą.
+Preset	Nustatymas
+The modem preset: LongFast, LongSlow, MediumFast, ShortFast, ... (the receiver must use the same).	Modemo nustatymas: LongFast, LongSlow, MediumFast, ShortFast ... (imtuvas turi naudoti tokį patį).
+Channel name	Kanalo pavadinimas
+PSK	PSK
+default (the public key), none, or the key as base64 / 32 or 64 hex digits.	numatytasis (viešasis raktas), nėra arba raktas base64 / 32 ar 64 šešioliktainiais skaitmenimis.
+Hop limit	Šuolių riba
+Sending as node	Siunčiama kaip mazgas
+DTMF keypad (EchoLink, IRLP, repeater commands)	DTMF klaviatūra (EchoLink, IRLP, retransliatoriaus komandos)
+Press START TRANSMITTING first: the keys go out while you transmit.	Pirmiausia paspauskite PRADĖTI SIŲSTI: klavišai išsiunčiami, kol siunčiate.
+Key sequence	Klavišų seka
+Send keys	Siųsti klavišus
+Waiting:	Laukiama:
+EchoLink: a node number connects, # disconnects, 08 reads the status (the node's own commands apply).	EchoLink: mazgo numeris prisijungia, # atjungia, 08 nuskaito būseną (galioja paties mazgo komandos).
+Advanced: DTMF timing and level	Išplėstinė: DTMF laikas ir lygis
+Tone length (ms)	Tono trukmė (ms)
+Gap between keys (ms)	Tarpas tarp klavišų (ms)
+Level of each tone (%)	Kiekvieno tono lygis (%)
+Twist: high tone above low (dB)	Twist: aukštas tonas virš žemo (dB)
+Sync to the repeater's time slots (listen first)	Sinchronizuoti su retransliatoriaus laiko intervalais (pirmiausia klausykite)
+Repeater timing heard %.1f s ago (%d bursts, %.2f ms): transmits in inbound slot %d%s	Retransliatoriaus laikas girdėtas prieš %.1f s (serijų: %d, %.2f ms): siunčia įeinamajame intervale %d%s
+, which the repeater reports busy	, apie ką retransliatorius praneša kaip užimtą
+Repeater not heard in the last 10 s: open the DMR receiver on the repeater's output first, or the call starts at once (wakes the repeater).	Per paskutines 10 s retransliatoriaus negirdėta: pirmiausia atidarykite DMR imtuvą retransliatoriaus išvestyje, kitaip skambutis prasideda iš karto (pažadina retransliatorių).
+Advanced: DMR slot timing	Išplėstinė: DMR intervalų laikas
+Aligned channel timing (the repeater pairs inbound slot 2 with outbound slot 1)	Suderintas kanalo laikas (retransliatorius porina įeinamąjį intervalą 2 su išeinamuoju 1)
+Radio latency to the air (ms)	Imtuvo vėlavimas iki eterio (ms)
+The receive and transmit buffering of the radio, from the moment OnAir hands over the samples to the air. Adjust until the repeater takes the call.	Imtuvo priėmimo ir siuntimo buferizavimas nuo tos akimirkos, kai OnAir perduoda mėginius į eterį. Reguliuokite, kol retransliatorius priims skambutį.
+Browse…##audio	Naršyti…##audio
+Advanced: font for other scripts	Išplėstinė: kitų raštų šriftas
+Which characters	Kuriuos simbolius
+Browse…##hellfont	Naršyti…##hellfont
+Use this font	Naudoti šį šriftą
+Built-in glyphs only	Tik įmontuoti glifai
+Font:	Šriftas:
+Video generator:	Vaizdo generatorius:
+Uses the stream of a generator of Tools > Digital video generator whose output is "Transmitter" (* = it is sending now). Start it there; click again to clear.	Naudoja generatoriaus, kurio išvestis yra „Siųstuvas“, srautą iš Įrankiai > Skaitmeninis vaizdo generatorius (* = dabar siunčia). Paleiskite jį ten; dar kartą spustelėkite, kad išvalytumėte.
+Live UDP stream:	Tiesioginis UDP srautas:
+Clear##tvudp	Išvalyti##tvudp
+Listen on udp://@:1234##tvudp	Klausyti udp://@:1234##tvudp
+Send an MPEG-TS stream here from OBS, ffmpeg or another program, for example ffmpeg ... -f mpegts udp://127.0.0.1:1234. Type the address in the video file field to change the port or to join a multicast group (udp://239.1.1.1:1234); RTP works too. When nothing arrives the transmitter sends null packets, when too much arrives the oldest packets are dropped.	Čia siųskite MPEG-TS srautą iš OBS, ffmpeg ar kitos programos, pavyzdžiui ffmpeg ... -f mpegts udp://127.0.0.1:1234. Vaizdo failo lauke įveskite adresą, kad pakeistumėte prievadą arba prisijungtumėte prie multicast grupės (udp://239.1.1.1:1234); veikia ir RTP. Kai nieko neateina, siuntėjas siunčia tuščius paketus; kai atkeliauja per daug, seniausi paketai išmetami.
+Listening on %s: %llu packets in, %llu queued, %llu null packets inserted, %llu dropped, %llu re-syncs	Klausoma %s: gauta paketų: %llu, eilėje: %llu, įterpta tuščių paketų: %llu, išmesta: %llu, pakartotinių sinchronizacijų: %llu
+Send the microphone or a file with the modulation above, instead of the test signal	Siųsti mikrofoną arba failą su aukščiau pasirinkta moduliacija, o ne bandomąjį signalą
+Multiplex	Multipleksas
+Network name	Tinklo pavadinimas
+Provider	Teikėjas
+First service ID	Pirmosios paslaugos ID
+Each service is its own programme (own video and audio PIDs in the PAT / PMT / SDT). The whole-mux MPEG-TS above, if set, replaces this.	Kiekviena paslauga – atskira programa (savi vaizdo ir garso PID PAT / PMT / SDT lentelėse). Aukščiau nustatytas visam multipleksui skirtas MPEG-TS, jei nustatytas, pakeičia tai.
+Video generator source	Vaizdo generatoriaus šaltinis
+Source "Video generator": the live stream of Tools > Digital video generator N (Output: Transmitter), e.g. the same picture in H.264 and in H.265. Then only the generator services are sent.	Šaltinis „Vaizdo generatorius“: tiesioginis Įrankiai > Skaitmeninis vaizdo generatorius N srautas (išvestis: Siųstuvas), pavyzdžiui tas pats vaizdas H.264 ir H.265. Tada siunčiamos tik generatoriaus paslaugos.
+Service name	Paslaugos pavadinimas
+Test card	Bandymo kortelė
+Video file	Vaizdo failas
+Camera / capture card	Kamera / vaizdo fiksavimo kortelė
+Video generator	Vaizdo generatorius
+Programme source	Programos šaltinis
+Generator	Generatorius
+* = it is sending to the transmitter now. Start it in Tools > Digital video generator with Output "Transmitter" and the same number. An empty service name takes the generator's own. Its mux rate is its share of the channel.	* = dabar siunčia į siųstuvą. Paleiskite jį Įrankiai > Skaitmeninis vaizdo generatorius su išvestimi „Siųstuvas“ ir tuo pačiu numeriu. Tuščias paslaugos pavadinimas paima generatoriaus. Jo multipleksavimo sparta – jo kanalo dalis.
+Resolution	Skiriamoji geba
+Video codec	Vaizdo kodekas
+This build has no encoder for it. Patented codecs are not shipped with OnAir; a system FFmpeg that has one is used.	Šioje versijoje jam nėra koduotuvo. OnAir patentuotų kodekų nepateikia; naudojamas sistemos FFmpeg, jei jį turi.
+ATSC 1.0 receivers only play MPEG-2 video	ATSC 1.0 imtuvai groja tik MPEG-2 vaizdą
+Video bit rate	Vaizdo bitų sparta
+Default (1200 kbit/s)	Numatytoji (1200 kbit/s)
+Auto (share of the channel)	Automatinė (kanalo dalis)
+Audio bit rate (kbit/s)	Garso bitų sparta (kbit/s)
+0 = default (128)	0 = numatytoji (128)
+The sound is MP2; ATSC receivers may expect AC-3.	Garsas yra MP2; ATSC imtuvai gali tikėtis AC-3.
+Camera	Kamera
+Default camera	Numatytoji kamera
+Test card / bars / ramp	Bandymo kortelė / juostos / rampa
+Picture source	Vaizdo šaltinis
+Browse…##atvvid	Naršyti…##atvvid
+The camera starts only when you press TRANSMIT.	Kamera paleidžiama tik paspaudus SIŲSTI.
+Sound of the video generator	Vaizdo generatoriaus garsas
+Sound carrier	Garso nešlys
+The sound the video generator encodes (its Sound setting), live.	Garsas, kurį vaizdo generatorius koduoja (jo garso nustatymas), tiesiogiai.
+On the air: changes to the name, text and PI are sent with the next RDS group.	Eteryje: pavadinimo, teksto ir PI pakeitimai siunčiami su kita RDS grupe.
+Live RDS control (programme type, flags, clock, network commands)	Tiesioginis RDS valdymas (programos tipas, žymos, laikrodis, tinklo komandos)
+Programme type (PTY)	Programos tipas (PTY)
+Traffic programme (TP)	Eismo programa (TP)
+Traffic announcement (TA)	Eismo pranešimas (TA)
+Send the clock time	Siųsti laiką
+Command port (UDP and TCP)	Komandų prievadas (UDP ir TCP)
+Token (optional on this computer)	Prieigos raktas (šiame kompiuteryje neprivalomas)
+Listen for RDS commands (PS=NAME, RT=text, PI=4A21 ...)	Klausyti RDS komandų (PS=PAVADINIMAS, RT=tekstas, PI=4A21 ...)
+This computer only. For other computers use the headless server or the remote API (it has the token).	Tik šis kompiuteris. Kitiems kompiuteriams naudokite serverį be grafinės sąsajos arba nuotolinę API (ji turi prieigos raktą).
+Radio text from a file (first line, for a now-playing script)	Radijo tekstas iš failo (pirma eilutė, grojamo skaidyti skriptui)
+Named services	Pavadintos paslaugos
+The audio is the built-in tones / melody: this encoder does not take a playlist.	Garsas – įmontuoti tonai / melodija: šis kodavimo įrenginys grojaraščio nepriima.
+Send the microphone or a file with the generator's modulation, instead of the test signal	Siųsti mikrofoną arba failą su generatoriaus moduliacija, o ne bandomąjį signalą
+Your DMR ID and callsign go on the air. Voice bits are a test pattern (OnAir cannot encode AMBE+2). Not tested on air against a real repeater.	Jūsų DMR ID ir kvietimo ženklas siunčiami eteryje. Balso bitai – bandomasis raštas (OnAir negali koduoti AMBE+2). Eteryje su tikru retransliatoriumi neišbandyta.
+The Winlink screen fills this transmission with its session's frames. From here: one test frame.	Winlink langas šį siuntimą užpildo savo sesijos kadrais. Čia: vienas bandomasis kadras.
+ATSC 3.0 sends its own ROUTE / fMP4 test programme: there is no file or name to set.	ATSC 3.0 siunčia savo ROUTE / fMP4 bandomąją programą: nėra failo ar pavadinimo, ko nustatyti.
+This generator sends its built-in demo programme: there is nothing to type.	Šis generatorius siunčia savo įmontuotą demonstracinę programą: nėra ką įvesti.
+TETRA sends the downlink test pattern: there is nothing to type.	TETRA siunčia žemyninio ryšio bandomąjį raštą: nėra ką įvesti.
+The weather fax sends its test chart (a custom image is not wired).	Orų faksas siunčia savo bandomąją diagramą (pasirinktas vaizdas nepajungtas).
+No callsign: the demo LoRa APRS stations are sent (EU settings).	Kvietimo ženklo nėra: siunčiamos demonstracinės LoRa APRS stotys (ES nustatymai).
+Sent	Išsiųsta
+preamble	preambulė
+sync word	sinchronizacijos žodis
+Tune to	Derinti į
+The frequency of the chosen LoRa APRS preset; the transmitter is on another one.	Pasirinkto LoRa APRS nustatymo dažnis; siųstuvas veikia kitame.
+Output power	Išėjimo galia
+Predicted from this radio's power table (Advanced > Calibration of this radio): average and peak envelope power of what is being sent. A prediction, not a measurement.	Prognozuojama pagal šio imtuvo galios lentelę (Išplėstinė > Šio imtuvo kalibravimas): siunčiamo signalo vidutinė ir smailės obvednės galia. Tai prognozė, ne matavimas.
+~%.1f dBm average, %.1f dBm peak	~%.1f dBm vidutinė, %.1f dBm smailė
+Unmodulated carrier at this frequency and level, for adjusting the transmission (drive, filter, SWR, dummy-load level), not a message. Hold the button. Stop still applies. On a radio, ARM first.	Nemoduliuotas nešlys šiuo dažniu ir lygiu, skirtas siuntimui reguliuoti (valdymas, filtras, SWR, fiktyvios apkrovos lygis), ne pranešimas. Laikykite mygtuką. Stabdymas galioja. Imtuve pirmiausia ĮJUNKITE.
+Nothing sent yet.	Dar nieko neišsiųsta.
+Templates	Šablonai
+CQ call	CQ kvietimas
+Test pattern	Bandymo raštas
+Text file...	Teksto failas...
+The first 200 characters of a text file become the text to send	Pirmieji 200 teksto failo simbolių tampa siunčiamu tekstu
+Choose a signal above.	Pasirinkite signalą aukščiau.
+Length (s)	Trukmė (s)
+Sample rate (kHz, 0 = the mode's own)	Mėginių dažnis (kHz, 0 = paties režimo)
+Centre frequency (MHz, file info only)	Centrinis dažnis (MHz, tik failo informacijai)
+This signal ends by itself (a message or file): it may be shorter than the length.	Šis signalas baigiasi savaime (pranešimas ar failas): jis gali būti trumpesnis nei trukmė.
+Advanced parameters	Išplėstiniai parametrai
+Time runs downwards over the whole signal; frequency across the span (left = lowest). Colour: level re the mean density in the band.	Laikas eina žemyn per visą signalą; dažnis per juostą (kairėje – žemiausias). Spalva: lygis, palyginti su vidutiniu juostos tankiu.
+Span (10^x samples)	Juosta (10^x mėginių)
+Samples/symbol	Mėginiai/simbolis
+No signal yet.	Signalo dar nėra.
+Occupied bandwidth, 99 %	Užimta juosta, 99 %
+Bandwidth at -26 dB	Juostos plotis ties -26 dB
+the span is too narrow to hold a neighbour channel	juosta per siaura, kad tilptų kaimyninis kanalas
+Out-of-band mask	Už juostos ribų kaukė
+No standard's own mask is built in for this mode: the generic shoulder above is a guide, not a compliance test.	Šiam režimui neįmontuota jokio standarto kaukės: aukščiau esantis bendras šlaitas yra orientyras, ne atitikties testas.
+the sample rate does not reach far enough past the band	mėginių dažnis nepasiekia pakankamai toli už juostos
+The peaks are at full scale: the limiter rounds them in a real transmission.	Smailės yra pilnos skalės: ribotuvas jas suapvalina tikrame siuntime.
+File size by format	Failo dydis pagal formatą
+Runs OnAir's own receiver on the signal above (with the impairments set here) and reports whether it decodes. The signal is played from a temporary file; no radio is used.	Paleidžia OnAir savo imtuvą su aukščiau esančiu signalu (su čia nustatytais trukdžiais) ir praneša, ar jis dekoduojamas. Signalas grojamas iš laikino failo; imtuvas nenaudojamas.
+Fading	Blukimas
+Doppler (Hz)	Doplerio (Hz)
+Echo delay (us)	Aidėjimo vėlavimas (us)
+Run decoder check	Paleisti dekoderio patikrą
+decoding...	dekoduojama...
+A lock means the receiver found and decoded the signal. A mode without a lock indicator in the engine shows no lock here; check its own panel (Open in decoder).	Užraktas reiškia, kad imtuvas rado ir dekodavo signalą. Režimas be užrakto rodiklio variklyje čia užrakto nerodo; patikrinkite jo skydelį (Atidaryti dekoderyje).
+Stop the receiver first, then press Open in decoder again.	Pirmiausia sustabdykite imtuvą, tada vėl spauskite Atidaryti dekoderyje.
+No IQ file source in this build.	Šioje versijoje IQ failo šaltinio nėra.
+A WAV audio file cannot be played as an IQ source.	WAV garso failo negalima paleisti kaip IQ šaltinio.
+Opened as the IQ file source and the mode is selected. Press Start in the receiver.	Atidaryta kaip IQ failo šaltinis, režimas pasirinktas. Imtuve spauskite Pradėti.
+Audio modes: the real part of the baseband (the audio of an upper-sideband signal whose tones sit above DC).	Garso režimai: bazinio dažnio tikroji dalis (viršutinės šoninės juostos signalo garsas, kurio tonai yra virš DC).
+Save with the impairments (noise, offset, fading) applied	Išsaugoti su pritaikytais trukdžiais (triukšmas, poslinkis, blukimas)
+Open in decoder	Atidaryti dekoderyje
+Writes a SigMF file into the recordings folder and makes it the receiver's IQ file source in this mode. Nothing is transmitted.	Įrašo SigMF failą į įrašų aplanką ir padaro jį imtuvo IQ failo šaltiniu šiame režime. Nieko neišsiunčiama.
+Saved: 	Išsaugota: 
+writing...	rašoma...
+Batch export	Paketinis eksportavimas
+Sweep one parameter over a list and write one file per value. Key: a parameter key (wpm, baudIdx, kind, toneHz, ... or an advanced key such as am.depth), or impair.snr / impair.cfo. Values: 10, 20, 30 or first:last:step.	Vieną parametrą perbėgama per sąrašą ir kiekvienai reikšmei įrašomas vienas failas. Raktas: parametro raktas (wpm, baudIdx, kind, toneHz, ... arba išplėstinis raktas, pavyzdžiui am.depth), arba impair.snr / impair.cfo. Reikšmės: 10, 20, 30 arba first:last:step.
+pick	pasirinkti
