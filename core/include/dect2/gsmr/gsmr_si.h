@@ -38,6 +38,8 @@ struct Bcch {
     bool listUnparsed = false;    // a frequency list in a format other than the bit map
     Si3 si3;                      // lai from SI3 / SI4, the rest from SI3
     std::vector<int> arfcns;      // SI1: the cell allocation, SI2 / SI2bis: the BCCH neighbours
+    bool hasExtList = false, extUnparsed = false;   // SI2ter: the extended neighbour list, and a format that is not decoded
+    std::vector<int> extArfcns;   // SI2ter: the extended BCCH neighbours
     int nccPermitted = 0;
     Frame23 raw{};                // the 23 octets as received (the hex view of the types whose layout is not decoded)
 };
@@ -48,6 +50,9 @@ bool parseBcch(const uint8_t* m23, Bcch& out);
 // 128 range formats (the tree of offsets W(1) ...), and the variable bit map. The ARFCNs come out sorted; false for a format that is not one
 // of these.
 bool decodeFreqList(const uint8_t* cd16, std::vector<int>& arfcns);
+// The extended neighbour list of SI2ter (44.018 10.5.2.22a): the 16 octets at message index 3 - 18, in the Cell Channel Description format.
+// The multiband reporting and BA-IND bits (0x70 of the first octet) are cleared, then the list is decoded as above.
+bool decodeSi2terList(const uint8_t* m23, std::vector<int>& arfcns);
 // The encoder of the test signal: the bit map when every ARFCN is 1 - 124, else the 1024 range format (up to 17 channels, within about
 // 500 channels of the first); false when the list does not fit
 bool encodeFreqList(const std::vector<int>& arfcns, uint8_t* cd16);
