@@ -7425,3 +7425,152 @@ Personal information	Informações pessoais
 The debug dump and the screenshot contain personal information.	O despejo de depuração e a captura de tela contêm informações pessoais.
 The debug dump contains personal information.	O despejo de depuração contém informações pessoais.
 The screenshot contains personal information.	A captura de tela contém informações pessoais.
+They can hold what you entered in OnAir (keys, passwords, callsigns, positions, messages) and information about this computer. Anyone you send the zip to, or who can see the GitHub issue, can read it.	Eles podem conter o que você digitou no OnAir (chaves, senhas, indicativos, posições, mensagens) e informações sobre este computador. Quem receber o zip, ou quem puder ver a issue no GitHub, pode lê-lo.
+You can leave them out: press Abort and untick them. The report is then much less useful to find the problem.	Você pode deixá-los de fora: clique em Cancelar e desmarque-os. Porém o relatório fica bem menos útil para achar o problema.
+By pressing "I agree, continue" you confirm that you were told this personal information is saved in the zip and is sent along when you share it.	Ao clicar em "Concordo, continuar", você confirma que foi avisado de que estas informações pessoais são salvas no zip e vão junto quando você o compartilhar.
+I agree, continue	Concordo, continuar
+Abort	Cancelar
+Report a problem	Relatar um problema
+OnAir saved its current state.	O OnAir salvou o seu estado atual.
+OnAir crashed the last time it ran. Its state at the crash was saved.	O OnAir travou na última vez em que rodou. O estado dele no momento da falha foi salvo.
+OnAir did not respond for a while. Its state at that moment was saved.	O OnAir não respondeu por um tempo. O estado dele naquele momento foi salvo.
+OnAir did not respond the last time it ran, and was closed. Its state at that moment was saved.	O OnAir não respondeu na última vez em que rodou e foi fechado. O estado dele naquele momento foi salvo.
+Answer the three questions and press Save. Attach the zip to a new issue on GitHub (github.com/adswill/OnAir/issues). Nothing is uploaded by OnAir.	Responda as três perguntas e clique em Salvar. Anexe o zip a uma nova issue no GitHub (github.com/adswill/OnAir/issues). Nada é enviado pelo OnAir.
+No stack dump	Sem despejo de pilha
+What were you doing?	O que você estava fazendo?
+How can you reproduce it?	Como você consegue reproduzi-lo?
+What is the core problem, or what do you want changed?	Qual é o problema central, ou o que você quer mudar?
+Troubleshooter (optional)	Solucionador de problemas (opcional)
+In the zip	No zip
+Debug dump: the stacks of all threads	Despejo de depuração: as pilhas de todas as threads
+Screenshot of the OnAir window	Captura de tela da janela do OnAir
+Information about this computer (processor, SIMD, graphics, memory)	Informações sobre este computador (processador, SIMD, gráficos, memória)
+Log, newest part	Log, parte mais recente
+The crash report of the last run	O relatório de falha da última execução
+The stack memory and the screenshot can hold personal data: keys, passwords, callsigns, positions, messages. Leave them out if that matters. Log lines that may hold a key, a token or a password are left out, and folder paths are shortened.	A memória da pilha e a captura de tela podem conter dados pessoais: chaves, senhas, indicativos, posições, mensagens. Deixe-os de fora se isso importar. Linhas de log que possam ter uma chave, um token ou uma senha são deixadas de fora, e os caminhos de pastas são encurtados.
+Show the information about this computer	Mostrar as informações sobre este computador
+Saved. Attach this file to a new GitHub issue.	Salvo. Anexe este arquivo a uma nova issue no GitHub.
+Could not write the zip file.	Não foi possível gravar o arquivo zip.
+Show recording##iq	Mostrar gravação##iq
+Skip silence	Pular silêncio
+Audio recording writes to the file only while there is sound, like a squelch: the silent parts are left out, with a short lead-in and tail kept around each burst of sound.	A gravação de áudio só grava no arquivo enquanto houver som, como um squelch: as partes silenciosas ficam de fora, com um pequeno início e fim mantidos em volta de cada rajada de som.
+Keep recording	Continuar gravando
+Audio recording carries on when you change the mode or the frequency, or stop the receiver. Off: it stops by itself then. The Stop button always works.	A gravação de áudio continua quando você troca o modo ou a frequência, ou para o receptor. Desligado: ela para sozinha nesses casos. O botão Parar sempre funciona.
+Show recording##aud	Mostrar gravação##aud
+Hear this channel	Ouvir este canal
+Play the tuned channel through the speakers in any mode, to recognise a signal: the radio's samples are demodulated as USB, LSB, narrow FM or AM. Stays silent while the mode plays its own sound.	Toca o canal sintonizado pelos alto-falantes em qualquer modo, para reconhecer um sinal: as amostras do rádio são demoduladas como USB, LSB, FM estreita ou AM. Fica em silêncio enquanto o modo toca o próprio som.
+Outputs...	Saídas...
+Where "Hear this channel" plays: the output device, a second output (for example a virtual audio cable for fldigi or WSJT-X) and a local network stream	Onde "Ouvir este canal" toca: o dispositivo de saída, uma segunda saída (por exemplo um cabo de áudio virtual para o fldigi ou o WSJT-X) e um fluxo de rede local
+rec	grav
+Recording the radio's raw samples: click to stop	Gravando as amostras brutas do rádio: clique para parar
+Record the radio's raw samples (IQ) to a file, in the format chosen under Record IQ in the side panel	Grava as amostras brutas do rádio (IQ) em um arquivo, no formato escolhido em Gravar IQ no painel lateral
+Chart	Gráfico
+Photo	Foto
+Colour SSTV	SSTV colorido
+Chooses for the picture: Chart for a black and white weather chart, Colour SSTV for a colour SSTV picture, Satellite for weather satellites, Photo for the rest	Escolhe para a imagem: Gráfico para um mapa meteorológico em preto e branco, SSTV colorido para uma imagem SSTV colorida, Satélite para satélites meteorológicos, Foto para o restante
+Weather charts: slant and line start fixed, broken lines repaired, specks removed, black and white levels tuned around the ink threshold, text sharpened. Never blurs thin lines	Mapas meteorológicos: inclinação e início de linha corrigidos, linhas quebradas reparadas, manchas removidas, níveis de preto e branco ajustados em torno do limiar de tinta, texto nítido. Nunca borra linhas finas
+Photos and slides: specks removed, gentle edge-preserving denoise, auto levels, sharpening	Fotos e slides: manchas removidas, redução de ruído suave preservando bordas, níveis automáticos, nitidez
+Weather satellites: stripes evened out, broken lines repaired, specks removed, auto levels, local contrast (CLAHE), light sharpening	Satélites meteorológicos: listras niveladas, linhas quebradas reparadas, manchas removidas, níveis automáticos, contraste local (CLAHE), nitidez leve
+Colour SSTV: slant fixed, broken lines repaired, colour fringes (chroma offset) fixed, chroma noise smoothed, colour cast removed, auto levels	SSTV colorido: inclinação corrigida, linhas quebradas reparadas, franjas de cor (deslocamento de croma) corrigidas, ruído de croma suavizado, dominante de cor removida, níveis automáticos
+Your own settings (any slider in the settings switches to this)	Suas próprias configurações (qualquer controle deslizante nas configurações muda para isto)
+Sea, land, cloud	Mar, terra, nuvem
+Temperature (infrared)	Temperatura (infravermelho)
+Geometry	Geometria
+Automatic slant	Inclinação automática
+Measures the clock error from how the line starts drift down the picture and straightens it	Mede o erro de relógio pela forma como o início das linhas deriva pela imagem e a endireita
+Slant (px per line)	Inclinação (px por linha)
+Automatic line start	Início de linha automático
+Finds the sync bar or margin and turns the picture round so it is not split in two	Encontra a barra de sincronismo ou a margem e gira a imagem para que ela não fique dividida em duas
+Line start shift (px)	Deslocamento do início da linha (px)
+Repair broken lines	Reparar linhas quebradas
+Line jitter	Tremor de linha
+Lines up each line with the ones around it (timing jitter)	Alinha cada linha com as vizinhas (tremor de temporização)
+Width as received	Largura como recebida
+Fax width	Largura do fax
+Noise	Ruído
+Remove specks	Remover manchas
+Even out stripes	Nivelar listras
+Even out bands	Nivelar faixas
+Denoise	Reduzir ruído
+Non-local means	Médias não locais
+Stronger and slower than the default bilateral filter (not used while a picture is still arriving)	Mais forte e mais lento que o filtro bilateral padrão (não usado enquanto uma imagem ainda está chegando)
+Deinterlace	Desentrelaçar
+Chart levels	Níveis do mapa
+Black ink and white paper found from the picture; the step between them made harder without making thin lines jagged	Tinta preta e papel branco encontrados na imagem; a transição entre eles fica mais firme sem deixar linhas finas serrilhadas
+Auto levels	Níveis automáticos
+Local contrast (CLAHE)	Contraste local (CLAHE)
+Detail and colour	Detalhe e cor
+Sharpen	Nitidez
+Sharpen radius	Raio de nitidez
+Upscale x2	Ampliar x2
+Lanczos, held to the range of the pixels around (no ringing); not used while a picture is still arriving	Lanczos, limitado à faixa dos pixels em volta (sem serrilhado); não usado enquanto uma imagem ainda está chegando
+Colour fringes	Franjas de cor
+Moves the colour back under the brightness (SSTV chroma offset) and smooths the colour noise more than the detail	Move a cor de volta sob o brilho (deslocamento de croma SSTV) e suaviza o ruído de cor mais do que o detalhe
+Colour cast	Dominante de cor
+Enhance	Melhorar
+Shows the picture enhanced. The picture as received is always kept and saved as it is	Mostra a imagem melhorada. A imagem como recebida é sempre mantida e salva como está
+Enhancement settings	Configurações de melhoria
+after	depois
+before | after	antes | depois
+Before and after: the part left of the line is the picture as received	Antes e depois: a parte à esquerda da linha é a imagem como recebida
+Hold to compare	Segure para comparar
+Save enhanced PNG...	Salvar PNG melhorado...
+Apply to all new images	Aplicar a todas as novas imagens
+new pictures start enhanced, and the gallery keeps an enhanced copy next to each one	novas imagens começam melhoradas, e a galeria guarda uma cópia melhorada ao lado de cada uma
+enhancing...	melhorando...
+error	erro
+settings##x	configurações##x
+%s, %llu sent, %llu dropped, %llu reconnects	%s, %llu enviados, %llu descartados, %llu reconexões
+Host	Host
+Key / id line (optional)	Linha de chave / id (opcional)
+Add a target...	Adicionar um destino...
+more frames like it	mais quadros como este
+SondeHub (tracker.sondehub.org)	SondeHub (tracker.sondehub.org)
+off by default, see note	desligado por padrão, veja a nota
+SondeHub upload is switched off until SondeHub has validated OnAir's decoders (see issue #526)	O envio ao SondeHub fica desligado até que o SondeHub valide os decodificadores do OnAir (veja a issue #526)
+The SondeHub database and map. Not APRS-IS: OnAir sends the frames over HTTPS in SondeHub's own format, every 15 s.	O banco de dados e o mapa do SondeHub. Não é APRS-IS: o OnAir envia os quadros por HTTPS no formato próprio do SondeHub, a cada 15 s.
+%s, %llu frames uploaded, %llu station uploads, %llu dropped, %llu retries	%s, %llu quadros enviados, %llu envios de estação, %llu descartados, %llu novas tentativas
+%llu frames kept back (last: %s)	%llu quadros retidos (último: %s)
+last upload:	último envio:
+Uploader callsign	Indicativo de envio
+Antenna (optional)	Antena (opcional)
+Send my station position (shown on the SondeHub map)	Enviar a posição da minha estação (mostrada no mapa do SondeHub)
+Chase car: send my moving GPS position every 30 s	Carro de acompanhamento: enviar minha posição GPS em movimento a cada 30 s
+Needs a live GPS position (Radiosonde map > My position > GPS). Without one the chase position is not sent.	Precisa de uma posição GPS ao vivo (mapa de radiossonda > Minha posição > GPS). Sem ela, a posição do acompanhamento não é enviada.
+The uploader callsign needs 3 to 64 characters.	O indicativo de envio precisa ter de 3 a 64 caracteres.
+What is sent##sondehubjson	O que é enviado##sondehubjson
+Station record (PUT /listeners):	Registro da estação (PUT /listeners):
+(not sent yet)	(ainda não enviado)
+Last telemetry upload (PUT /sondes/telemetry, gzip-compressed):	Último envio de telemetria (PUT /sondes/telemetry, compactado em gzip):
+SondeHub's last answer:	Última resposta do SondeHub:
+(none yet)	(nenhuma ainda)
+Advanced##sondehubadv	Avançado##sondehubadv
+upload every (s)##sondehub	enviar a cada (s)##sondehub
+SondeHub's own uploader uses 15 s. While a DFM or Meisei sonde is heard the wait is 1.5 times longer (at most 30 s) so SondeHub's checks get enough points.	O envio próprio do SondeHub usa 15 s. Enquanto uma sonda DFM ou Meisei estiver sendo ouvida, a espera é 1.5 vez maior (no máximo 30 s) para que as verificações do SondeHub tenham pontos suficientes.
+Contact e-mail (optional, only the SondeHub admins see it)	E-mail de contato (opcional, só os administradores do SondeHub veem)
+Server##sondehubsrv	Servidor##sondehubsrv
+%s, %llu packets forwarded, %llu beacons, %llu dropped, %llu reconnects	%s, %llu pacotes encaminhados, %llu faróis, %llu descartados, %llu reconexões
+last line:	última linha:
+Callsign-SSID	Indicativo-SSID
+beacon every (min)	farol a cada (min)
+Not a valid callsign (like DG9BFC-10).	Indicativo inválido (como DG9BFC-10).
+Everything that sends what you receive to a website or service. Each one is off until you tick it. Your callsign and location are in My station.	Tudo o que envia o que você recebe para um site ou serviço. Cada um fica desligado até você marcá-lo. Seu indicativo e localização ficam em Minha estação.
+APRS-IS	APRS-IS
+Receive-only: packets heard on the air go to APRS-IS, nothing from the Internet is ever sent out on the air. Your passcode stays in your settings only.	Somente recepção: pacotes ouvidos no ar vão para a APRS-IS; nada da Internet é jamais enviado ao ar. Seu passcode fica somente nas suas configurações.
+Not a valid callsign (like LY1ABC or LY1ABC-10).	Indicativo inválido (como LY1ABC ou LY1ABC-10).
+Advanced##aprsgate	Avançado##aprsgate
+packets per minute, all	pacotes por minuto, todos
+packets per minute, per station	pacotes por minuto, por estação
+same packet again after (s)	mesmo pacote de novo após (s)
+WSPRnet	WSPRnet
+Send WSPR spots to WSPRnet (wsprnet.org)	Enviar spots WSPR ao WSPRnet (wsprnet.org)
+%s, %llu spots sent, %llu duplicates skipped, %llu failed	%s, %llu spots enviados, %llu duplicados ignorados, %llu falhas
+WSPR decodes only. Spots are public. A valid amateur radio callsign and locator are required.	Somente decodificações WSPR. Os spots são públicos. É preciso um indicativo e localizador de radioamador válidos.
+Radiosonde upload (SondeHub, APRS-IS)	Envio de radiossonda (SondeHub, APRS-IS)
+ADS-B aggregators	Agregadores ADS-B
+Send to aggregators (each target is off until you tick it, with your own account details)	Enviar para agregadores (cada destino fica desligado até você marcá-lo, com os seus próprios dados de conta)
+AIS aggregators	Agregadores AIS
+KISS (packet radio)	KISS (rádio pacote)
+Your callsign, location and antenna height in one place. The uploads, the maps and the sonde look angles use them.	Seu indicativo, localização e altura da antena em um só lugar. Os envios, os mapas e os ângulos de visada das sondas os usam.
+Use it for all upload targets	Usar para todos os destinos de envio
+Copies this callsign into PSK Reporter, WSPRnet (without the -SSID), SondeHub and the radiosonde APRS-IS targets. The APRS-IS passcodes stay as they are.	Copia este indicativo para o PSK Reporter, WSPRnet (sem o -SSID), SondeHub e os destinos APRS-IS de radiossonda. Os passcodes da APRS-IS permanecem como estão.
