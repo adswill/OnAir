@@ -107,6 +107,7 @@ struct SdrplayApi {
         if (opened || !ok) return opened;
         const sp::ErrT e = Open();
         if (e != sp::Success) {
+            problem = "SDRplay API installed but its service is not running: start it, or reinstall the API";
             if (!warnedService) fprintf(stderr, "SDRplay API found but its service is not running (sdrplay_api_Open: %s): start the \"SDRplay API\" service, or reinstall the SDRplay API from sdrplay.com\n", err(e).c_str());
             warnedService = true;
             fflush(stderr);
@@ -115,6 +116,7 @@ struct SdrplayApi {
         float v = 0;
         const sp::ErrT ve = ApiVersion(&v);
         if (ve != sp::Success) {   // InvalidServiceVersion: the library and the running service come from different installs
+            problem = "SDRplay API library and service do not match: reinstall the API from sdrplay.com";
             DIAG(438831, "The SDRplay API library does not work with the running service (%s), so SDRplay radios cannot be used.", err(ve).c_str());
             fprintf(stderr, "SDRplay API: the library does not work with the running service (%s): reinstall the SDRplay API from sdrplay.com\n", err(ve).c_str());
             fflush(stderr);
@@ -123,6 +125,7 @@ struct SdrplayApi {
         }
         // 3.x keeps the layouts of what OnAir uses (sdrplay_api_min.h); 3.07 is the oldest the layouts were checked against
         if (v < 3.065f || v >= 4.0f) {
+            problem = "SDRplay API version not supported: install the current 3.x from sdrplay.com";
             DIAG(105794, "SDRplay API version %.2f is not supported (3.07 or a newer 3.x is needed), so SDRplay radios cannot be used.", v);
             fprintf(stderr, "SDRplay API %.2f is not supported: OnAir needs SDRplay API 3.07 or a newer 3.x (install the current one from sdrplay.com)\n", v);
             fflush(stderr);
@@ -134,8 +137,11 @@ struct SdrplayApi {
         fflush(stderr);
         version = v;
         opened = true;
+        problem.clear();
         return true;
     }
+    std::string problem;    // why the last ensureOpen() failed, as a one-line hint ("" when it worked)
+    int listed = -1;        // how many radios the last GetDevices() returned (-1: not asked yet)
     bool hasValidFlag() const { return version > 3.075f; }   // DeviceT.valid exists from 3.08 on
 
 private:
@@ -669,6 +675,17 @@ private:
 
 bool sdrplayApiInstalled() { return sdrplayApi().ok; }
 
+// The one-line reason an SDRplay radio on the USB bus is not in the list ("" when there is none to give): the API's service is down or
+// does not match, or it answers but lists no radio (#681)
+std::string sdrplayApiProblem(bool radioOnBus) {
+    SdrplayApi& api = sdrplayApi();
+    if (!api.ok || !radioOnBus) return "";
+    std::lock_guard<std::mutex> lk(api.mu);
+    if (!api.problem.empty()) return api.problem;
+    if (api.opened && api.listed == 0) return "SDRplay RSP plugged in but the API lists none: close SDRconnect or other SDRplay apps, then replug";
+    return "";
+}
+
 void listSdrplay(std::vector<DeviceInfo>& out) {
     SdrplayApi& api = sdrplayApi();
     if (!api.ok || !api.ensureOpen()) return;
@@ -679,6 +696,7 @@ void listSdrplay(std::vector<DeviceInfo>& out) {
     const sp::ErrT e = api.GetDevices(devs, &n, sp::kMaxDevices);
     api.UnlockDeviceApi();
     if (e != sp::Success) { DIAG(345999, "Listing the SDRplay radios failed (%s), so none are shown.", api.err(e).c_str()); fprintf(stderr, "SDRplay API: cannot list the radios: %s\n", api.err(e).c_str()); fflush(stderr); n = 0; }
+    { std::lock_guard<std::mutex> lk(api.mu); api.listed = (int)n; }
     std::vector<DeviceInfo> found;
     for (unsigned int i = 0; i < n && i < (unsigned)sp::kMaxDevices; i++) {
         const sp::DeviceT& dv = devs[i];
