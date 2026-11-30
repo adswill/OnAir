@@ -6,8 +6,12 @@
 #include "app.h"
 #include "dect2/ndb/ndb_rx.h"
 #include "dect2/ndb/ndb_tel.h"
+#include "dect2/ndb/ndb_stations.h"
+#include "../adsb/adsb_map.h"
 #include <algorithm>
 #include <cmath>
+#include <fstream>
+#include <iterator>
 #include <string>
 
 namespace {
@@ -16,8 +20,33 @@ struct State {
     bool loaded = false;
     bool listen = false;
     int tone = 0;          // 0 auto, 1 400 Hz, 2 1020 Hz, 3 keyed carrier
+    std::vector<dect2::NdbStation> stations;   // the imported station list (the same file is read again at the next start)
+    size_t stationsSkipped = 0;                // lines of that file that did not read
+    bool readFailed = false;                   // the chosen file could not be opened
+    adsbmap::View map;
 };
 State S;
+
+// Centre the map on the listed stations and pick a zoom that shows their spread
+void fitStations() {
+    if (S.stations.empty()) return;
+    double la0 = 90, la1 = -90, lo0 = 180, lo1 = -180;
+    for (const auto& s : S.stations) { la0 = std::min(la0, s.lat); la1 = std::max(la1, s.lat); lo0 = std::min(lo0, s.lon); lo1 = std::max(lo1, s.lon); }
+    S.map.lat = (la0 + la1) / 2;
+    S.map.lon = (lo0 + lo1) / 2;
+    const double span = std::max(lo1 - lo0, (la1 - la0) * 1.4);
+    S.map.zoom = span > 40 ? 3 : span > 12 ? 5 : span > 3 ? 7 : 9;
+}
+
+// Read a station file into the list; false when it cannot be opened
+bool readStations(const std::string& path) {
+    std::ifstream f(path, std::ios::binary);
+    if (!f) return false;
+    const std::string text((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
+    S.stations = dect2::parseNdbStations(text, &S.stationsSkipped);
+    fitStations();
+    return true;
+}
 
 void loadState() {
     if (S.loaded) return;
@@ -25,9 +54,71 @@ void loadState() {
     S.listen = plat::prefs().getB("ndbListen", false);
     S.tone = (int)plat::prefs().getI("ndbTone", 0);
     if (S.tone < 0 || S.tone > 3) S.tone = 0;
+    const std::string file = plat::prefs().getS("ndbStationsFile", "");
+    if (!file.empty()) S.readFailed = !readStations(file);
 }
 
 bool live(const App& a) { return a.rx.standard == 30; }   // the engine reports its standard code minus one
+
+// What this receiver has heard: every census beacon, and the ident being decoded on the tuned frequency
+std::vector<dect2::NdbHeard> heardNow(const App& a) {
+    std::vector<dect2::NdbHeard> h;
+    if (!live(a)) return h;
+    const dect2::NdbTelemetry& t = a.rx.ndb;
+    for (const auto& r : t.census) if (!r.ident.empty()) h.push_back({r.ident, a.freqMhz * 1000.0 + r.offsetHz / 1000.0});
+    if (!t.ident.empty()) h.push_back({t.ident, a.freqMhz * 1000.0});
+    return h;
+}
+
+void importStations() {
+    const std::string p = openFileDialog();
+    if (p.empty()) return;
+    S.readFailed = !readStations(p);
+    if (S.readFailed) { S.stations.clear(); return; }
+    plat::prefs().setS("ndbStationsFile", p);
+}
+
+// The heard stations on a map; the others stay off it
+void stationMap(const std::vector<bool>& hit) {
+    const ImVec2 size(std::max(200.f * gUi, ImGui::GetContentRegionAvail().x), 240.f * gUi);
+    const ImVec2 p0 = ImGui::GetCursorScreenPos();
+    adsbmap::draw(S.map, size);
+    ImDrawList* dl = ImGui::GetWindowDrawList();
+    dl->PushClipRect(p0, ImVec2(p0.x + size.x, p0.y + size.y), true);
+    const ImU32 col = ImGui::ColorConvertFloat4ToU32(pal::okGreen());
+    for (size_t i = 0; i < S.stations.size(); i++) {
+        if (!hit[i]) continue;
+        const dect2::NdbStation& s = S.stations[i];
+        const ImVec2 q = adsbmap::project(s.lat, s.lon);
+        dl->AddCircleFilled(q, 5 * gUi, col);
+        dl->AddCircle(q, 5 * gUi, ImGui::GetColorU32(ImGuiCol_Text), 16, 1.f);
+        if (adsbmap::labelsAt(S.map.zoom, false)) dl->AddText(ImVec2(q.x + 8 * gUi, q.y - 8 * gUi), ImGui::GetColorU32(ImGuiCol_Text), s.ident.c_str());
+    }
+    dl->PopClipRect();
+    const ImVec2 below = ImGui::GetCursorScreenPos();
+    ImGui::SetCursorScreenPos(ImVec2(p0.x + 8 * gUi, p0.y + 8 * gUi));
+    adsbmap::tileControls("never the position itself");
+    restoreCursor(below);
+}
+
+// The imported station list: the import button, the heard count and the map of heard stations
+void stations(App& a) {
+    ImGui::Spacing();
+    if (ImGui::Button(tr("Import stations..."))) importStations();
+    ImGui::SameLine(0, 6 * gUi);
+    ImGui::TextDisabled("(?)");
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("A CSV with one station per line: ident, frequency in kHz, latitude, longitude, name. A heard beacon matches a station with the same ident and a frequency within 1 kHz."));
+    if (S.readFailed) { ImGui::TextDisabled("%s", tr("Could not read that file")); return; }
+    if (S.stations.empty()) return;
+    const std::vector<bool> hit = dect2::matchNdbHeard(S.stations, heardNow(a));
+    size_t heard = 0;
+    for (bool b : hit) if (b) heard++;
+    char b[120];
+    snprintf(b, sizeof b, "%s: %zu / %zu", tr("Heard"), heard, S.stations.size());
+    ImGui::TextDisabled("%s", b);
+    if (S.stationsSkipped) { snprintf(b, sizeof b, "%s: %zu", tr("Lines skipped"), S.stationsSkipped); ImGui::TextDisabled("%s", b); }
+    stationMap(hit);
+}
 
 std::string rangeNote(const App& a) {
     if (a.devIdx < 0 || a.devIdx >= (int)a.devices.size()) return "";
@@ -129,6 +220,7 @@ void tab(App& a) {
                         "HF propagation beacons are the HF beacons mode, not this one.");
     ImGui::PopTextWrapPos();
     if (on) censusTable(a);
+    stations(a);
 }
 
 void list(App& a) {
