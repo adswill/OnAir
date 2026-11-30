@@ -738,7 +738,9 @@ struct P25p2Receiver::Impl {
         if (!ambe[ci] && tel.codec) ambe[ci] = std::make_unique<NxdnAmbe>();
         if (!ambe[ci] || !ambe[ci]->ok()) return;
         int16_t pcm[160];
-        ambe[ci]->decodeFr(fr, pcm);
+        uint8_t hardRel[4][24];   // hard bits: the FEC check and concealment of the AMBE frame still run (voice/vocoder_fec.h)
+        memset(hardRel, 128, sizeof hardRel);
+        ambe[ci]->decodeFrSoft(fr, hardRel, pcm);
         vocUsed[ci] = true;
         for (int16_t s : pcm) aud8.push_back(s / 32768.f);
         tel.voiceDecoded++;

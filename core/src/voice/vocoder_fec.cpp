@@ -140,6 +140,25 @@ FrameInfo AmbeProtector::processHard(const char fr[4][24], char out[4][24]) {
     return process(fr, rel, out);
 }
 
+FrameInfo FrameConcealer::step(const char* in, char* out, size_t n, bool bad, int errs) {
+    FrameInfo fi;
+    frames++;
+    if (!bad) {
+        memcpy(out, in, n);
+        last_.assign(in, in + n);
+        have_ = true; repeats_ = 0;
+        fi.c0Flips = errs; fi.repaired = errs > 0;
+        if (fi.repaired) repairedFrames++;
+        return fi;
+    }
+    fi.concealed = true;
+    concealedFrames++;
+    repeats_++;
+    fi.gain = repeats_ == 1 ? 0.7f : 0.f;
+    if (have_) memcpy(out, last_.data(), n); else { memcpy(out, in, n); fi.gain = 0.f; }
+    return fi;
+}
+
 void permuteReliability(const int perm[96], const uint8_t rel72[72], uint8_t rel[4][24]) {
     for (int i = 0; i < 96; i++) rel[i / 24][i % 24] = perm[i] >= 0 && perm[i] < 72 ? rel72[perm[i]] : 128;
 }
