@@ -2091,3 +2091,603 @@ Fewest channels for 90 percent of the traffic
 Replay: where every aircraft was a few minutes ago, from the positions received since this window started (up to one hour back, gaps of more than 2 minutes are not bridged).
 Flying circles or a holding pattern:
 turns
+How vivid the colours are, apart from the level range: 0 is grey, 100% the map as it is, 200% twice as saturated (double click: 100%)
+Macros:
+Sends the buffer as one transmission. Needs Arm; a missing licence or a frequency outside the amateur bands is a warning, not a lock.
+Log QSO
+Edit QSO
+Log a QSO
+Submode
+Power W
+Date (YYYYMMDD)
+On (HHMMSS)
+Off (HHMMSS)
+QTH
+QSL sent
+QSL rcvd
+Exch sent
+Exch rcvd
+DUPE in this contest
+Worked before on
+Log it
+Ctrl+Enter saves
+Built-in country table (about 200 entities)
+entities
+prefixes
+Search: call, grid, country, band:20m, mode:FT8, qsl:n ...
+Add QSO
+Undo
+Redo
+Import ADIF
+Writes the QSOs shown (all of them when the search is empty) as an ADIF file, e.g. to sign with TQSL for LoTW.
+Country file
+Mark QSL not received
+Mark QSL received
+Show on the map
+Show all QSOs with this call
+QSOs
+grids
+confirmed
+Longest distance
+QSOs in the last hour of operating
+Per band
+Per mode
+Per continent
+Per hour of the day
+worked
+W worked, C confirmed (QSL card or LoTW). Mark a QSL in the log with a right click on the QSO.
+Still needed
+total W / C
+Contest mode
+Every QSO logged gets the contest id and the exchange; the serial number counts up; dupes are marked in the decode list.
+My CQ zone
+My ITU zone
+My grid
+My exchange
+From my station
+Next serial
+Go on from the log
+Sent exchange
+Dupe sheet
+QSOs in
+Cabrillo export
+Operators
+Club
+Export Cabrillo...
+Grayline
+Long path
+CQ only
+sun at my station
+, in the grayline now
+Enter your grid locator for the paths, distances and bearings.
+New only
+This band
+call or country
+Stations heard in the last hour (from your own decodes). Double click: call the station.
+Your callsign and your grid locator go into every message and every log entry.
+From my position: 
+4 or 6 characters, e.g. KO24 or KO24pq. The Map view of OnAir shows the locator of any place.
+That does not look like a callsign.
+A grid is 2 letters, 2 digits and optionally 2 letters (KO24 / KO24pq).
+Callsign of
+OnAir transmits only after you press Arm. It warns you when no licence is set or the signal lies outside an amateur band or your country's plan, and then leaves the decision to you: you are responsible for being allowed to transmit. Your own licence class and band plan are yours to follow.
+You are also responsible for your hardware: overdriving the output or a long duty cycle can damage the radio. While you transmit, and for 10 minutes after, nothing is uploaded to the OnAir map server.
+Licence class
+choose or type
+Use the region of my grid
+The band bar warns when the dial is outside your region's band.
+I hold an amateur licence for this callsign and will follow its rules
+Without it OnAir warns you when you transmit: you are responsible for being allowed to.
+Written into the log (TX_PWR) and shown to you; OnAir does not set the rig's power.
+Callsign lookup (optional)
+PTT: a Hamlib rig keys the transmitter over CAT; none means VOX (the rig keys on the audio). Audio out is the sound card that feeds the rig. Receive audio comes from the radio source chosen in the toolbar (an SDR, or the rig's sound card as an audio source).
+Start with a low level and raise it until the rig shows a little power and no ALC.
+licence class
+power
+antenna
+Next: pick a band in the band bar, wait for the decodes, then double click a CQ (or press F7 to answer the best one). Arm TX before the first transmission. F1 opens the guide.
+Arm TX has no shortcut on purpose: it is always a click.
+Keyboard shortcuts
+The dial frequency (MHz). The band bar below goes to the frequency you last used on that band in this mode.
+Receive level. Right click to calibrate it to S units (enter what a known signal reads in dBm).
+dBm = dBFS +
+0 = not calibrated. S9 is -73 dBm below 30 MHz and -93 dBm above.
+Usual
+Back to the usual frequency of this mode on this band (forgets the remembered one).
+More modes
+Every other amateur mode OnAir decodes (JS8Call, SSTV, digital voice, packet, SSB / AM / FM): opens its own screen. Your log, callbook and spots stay in the Ham view.
+Spot sources (off by default)
+Privacy: a DX cluster and the Reverse Beacon Network are telnet servers that ask for your callsign; OnAir sends only that. POTA and SOTA spots are read from their public pages; nothing about you is sent. PSK Reporter is asked which stations heard your callsign (the callsign is in the request). Nothing runs while it is off.
+DX cluster
+cluster host
+RBN (CW, RTTY)
+RBN digital (FT8, FT4)
+PSK Reporter: who hears me
+Enter your callsign first: the cluster, RBN and PSK Reporter need it.
+Alert on needed stations
+new DXCC
+on a new band
+in a new mode
+new zone
+new state
+new grid
+new prefix
+watch list: calls or patterns, e.g. 3Y0J VP8* */MM
+Last alert:
+This band only
+Needed only
+works split
+transmit on
+Forget the split
+Needed
+Ref
+Spotter
+Parks on the Air, Summits on the Air, WWFF and IOTA. While an activation runs, every logged QSO carries your reference (MY_SIG, MY_POTA_REF ...). A station picked from a POTA or SOTA spot gets its reference in the log too.
+My reference
+does not look like a reference of this program
+Restart the activation now
+Start the activation
+activated
+QSOs still needed today
+Export the POTA file for 
+Upload the file at pota.app yourself; OnAir does not send it.
+Export the SOTA CSV
+Hunting
+Stations picked from POTA / SOTA spots; their reference goes into the log with the QSO.
+Clear the list
+Optional. With an account at QRZ.com (XML subscription) or HamQTH, OnAir looks up the name, QTH and grid of the station you work. Your user name and password stay in OnAir's settings on this computer and are sent only to that service, over HTTPS, in the request body. Off: only the cache and your own log are used.
+Online lookup
+User
+Calls in the cache:
+county
+uses LoTW
+uses eQSL
+looking up...
+lookup
+Country (ISO code)
+no built-in band plan for it: the region is used
+Use my position: 
+Antennas
+e.g. dipole 40 m, 3 el Yagi
+Band hopping
+While no QSO runs, the band follows the schedule (UTC). "auto" picks the band with the most decodes in the last hour and visits every band now and then.
+now:
+Logbook tools: Cabrillo, QSL confirmations, backups, LoTW
+Import Cabrillo
+QSL confirmations from a downloaded ADIF file:
+Back up the log now
+backups (one a day, the last 30 kept) in
+OnAir does not hold your LoTW certificate. With TQSL installed, OnAir writes the QSOs not yet sent to a file and asks TQSL to sign and upload it; TQSL uses your own certificate and station location.
+TQSL program
+Station location
+Sign and upload with TQSL
+TQSL is running...
+Logbook uploads (off by default)
+Privacy: when a service is switched on, each logged QSO is sent to it over HTTPS: the other station's callsign and grid, mode, band and frequency, the reports, the UTC time, and your own callsign and grid. Nothing else, and nothing at all while a service is off. Your keys and passwords stay on this computer and go only to that service. LoTW is not supported (it needs TQSL certificates): export the ADIF log and sign it with TQSL.
+Upload automatically after logging
+QRZ API key
+Club Log email
+Club Log app password
+Club Log API key
+eQSL user
+eQSL password
+Upload now
+Waiting
+Slots: blue heard, red sent, orange not sent; outlined: your next transmissions; E / O even / odd
+Sub-mode
+not an amateur band: you are responsible for being allowed to transmit here
+Setup
+Station setup: callsign, grid, licence, band plan, power, antenna, rig and audio (F2)
+Enter your callsign and a 4 or 6 character grid locator.
+No licence set: you are responsible for being allowed to transmit.
+PTT rig
+Audio out
+Audio level into the rig. Set it so the rig shows no ALC action and the power stays low.
+Split (fake it)
+Slot modes with a CAT rig: for each transmission the rig's dial moves in 500 Hz steps so your audio stays between 1500 and 2000 Hz (cleaner, no harmonics in the passband), and comes back after. The RF frequency is the same.
+Stops at once: the burst is cut, PTT released, the QSO and the beacon stopped, TX disarmed (Esc)
+Nothing is sent unless this is armed. Without a licence, outside the amateur bands or outside your country's plan OnAir warns you and still sends: you are responsible. Disarmed again when you halt or the watchdog fires.
+Hold TX frequency: calling a station does not move your TX frequency to theirs.
+Auto-seq
+Answers the replies to your CQ or call by itself: report, R-report, RR73, 73.
+TX slot
+Even
+Odd
+1 slot in
+Duty cycle: one 2 minute slot in N. 1 sends in every slot: a long duty cycle can damage the radio.
+Stop beacon
+Start beacon
+Call CQ in your TX slots (F6)
+Answer best CQ
+Calls the most wanted CQ of the last slot: a new DXCC first, then new on the band, a new grid, not worked before, the strongest (F7)
+Clear DX
+Ends the QSO without sending anything more (F4)
+What your CQ says: CQ DX asks for distant stations only, CQ POTA for park hunters ...
+Field Day: your class and ARRL / RAC section, e.g. 2B EMA
+RTTY Roundup: 579 and your state / province, or a serial number from DX, e.g. 579 MA or 579 0001
+Rig and audio
+Automation: band hopping
+Receive audio before the AGC. Keep it out of the red: about -30 to -10 dBFS is good.
+The audio level sent to the rig while transmitting (the Level slider). The rig's own ALC and power meters are what count.
+Logged
+Answer this CQ
+Call this station
+Set my TX frequency here
+QSOs with this call in the log
+Worked before:
+Split: they listen on
+Set the rig's split
+Split off
+Pick a station in the list, or call CQ
+Not armed: nothing will be sent
+free text or a macro
+Send next
+Cancel the chosen message
+Delete this macro
+Keep as a macro
+Contest
+Last logged:
+Open the log
+no text yet
+Change dB
+Sudden change
+out of span
+level, one value per minute (right = now)
+the history starts after the first minute
+sudden changes
+A step of more than the threshold within ten minutes on a station that is clearly present is marked. Sunrise and sunset along the path also change a signal (slowly); check a mark against the GOES X-ray flux before calling it a flare.
+noise power
+sidereal time
+absorption
+quiet-day curve
+interference rejected
+Absorption, one value per minute (right = now)
+Noise power, one value per minute
+Needs a receiver whose gain does not change (turn off automatic gain), an antenna that looks straight up, and a clean frequency near 30 MHz. A gain change looks like absorption.
+observed
+best S/N
+detected
+not detected: needs 7
+period, DM
+Folded profile (one pulse period)
+S/N against dispersion measure
+S/N against period
+What antenna this needs
+A pulsar is thousands of times weaker than the noise in a single sample. It shows only after minutes to hours of folding, and only if the antenna collects enough: roughly one square metre of effective area with a low-noise amplifier at the feed (a dish of 1.5 to 2 m, or an array of several long Yagis) for the brightest northern pulsar B0329+54 at 408 MHz. A whip, a discone or a wideband dipole (0.1 m2) will not show any pulsar. The numbers come from the radiometer equation below and from simulated data; this mode has not been tested on a real pulsar.
+flux (Jy)
+system temperature (K)
+hours
+effective area for S/N 5
+bottom
+top
+per column, newest on the right
+Published Hz
+Found Hz
+dB over baseline
+Five minute average spectrum, dB over the baseline
+events
+Notify on openings
+A system notification when the beacon is heard in two checks in a row (opening) and when it is gone for two checks (end).
+Events per UTC hour of the day
+Copy events (CSV)
+Copy trend (CSV)
+Save CSV files
+could not write to the data folder
+Event list
+Set the receiver position (Tuner, Locate): the Moon is found from it.
+Moon azimuth
+Moon elevation
+Next moonrise (local)
+Next moonset (local)
+Echo Doppler at tuned frequency
+Save one PNG per UTC day
+averaged message
+automatic settings
+off (manual)
+Automatic settings: the receiver finds the variant, the tone, the element length or the search range itself. Changing a manual value turns Auto off for this mode.
+ADVANCED
+Tone (Hz)
+Element length (s)
+Dash below the dot frequency
+Step threshold
+Longitude (deg E)
+Event threshold
+Periods are from memory and drift with the Earth's motion; the search covers 0.02 % around the period. Check the ATNF pulsar catalogue before a long run.
+Search now##psr
+Detection threshold (0 = automatic)
+Schumann transients, Jove and CALLISTO bursts: dB over the background. Whistlers: path score. Moon echo and beacon openings: sigma over the noise. Lower finds weaker events and more false ones.
+Solar flare at 17 minutes
+Pulse S/N over the band
+The lower sideband is much worse: probably a station on the channel below. The decoder relies on the cleaner side.
+The upper sideband is much worse: probably a station on the channel above. The decoder relies on the cleaner side.
+Traffic map
+My ionosphere
+Set your position (ADS-B antenna position) first: the paths start there.
+Decodes needed in a distance bin before a band counts as heard there (for the estimate).
+Forget all
+Heard, per band and UTC hour (colour: best SNR)
+Reception map (paths coloured by SNR red to green, shaded: night, orange line: terminator, yellow dot: sub-solar point)
+MUF estimate per distance = the highest band with decodes there (an observation, not a model), and the model's MUF now
+Predicted vs observed (green: agree, orange: heard but not predicted, blue: predicted open but not heard, grey: no data)
+Automatic listens for FreeDV 700D, 700E and 1600 at the same time.
+%s may be a busted copy: %s
+Auto##ftx
+Listens with every sub-mode and period at once and shows what decodes; a wrong one fails its check. Uses more CPU than one setting.
+manual settings (Advanced)
+Auto: listening on every setting
+Found: %g s
+Found: %s, %g s
+Found: %s
+Advanced##ftxopt
+Changing one of these turns Auto off.
+The same position as in every other mode (ADS-B antenna position, Passes, Map). It is marked on the map below.
+computer clock corrected by %+.1f s
+no band on this hour
+: no dial frequency for this mode
+now 
+Band hopping##hfhop
+Hop bands every 2 minutes
+For one narrow radio: at the start of each 2-minute slot the dial moves to the next band switched on for this UTC hour. The radio follows when it is under OnAir's control.
+Coordinated (the same band as other stations)
+The 20-minute cycle 160, 80, 60, 40, 30, 20, 17, 15, 12, 10 m, one band per 2-minute slot from the hour, as WSJT-X's coordinated hopping. A band you switched off gives its slot to the next one. Your own frequencies are not part of that cycle: with this on they are used only in an hour where no standard band is ticked; switch it off to hop to them in turn.
+copy down
+Your own frequencies
+The dial frequency in MHz (upper sideband), for example 14.0910 for a DXpedition. Any frequency from 100 kHz to 1.3 GHz is accepted; one outside the amateur bands or away from the usual dial only gets a warning.
+label (optional)
+Hop to this frequency (when its mode is the one shown here and the hour is ticked in the table).
+RSID heard
+Finds the tones and bandwidth, or the variant, from the signal and tries them on the decoder. Follows the signal when it changes.
+Auto: starts with the receiver
+Found: %d tones, %d Hz
+Auto: listening...
+Advanced##kbd
+The audio frequency of the middle of the signal, 300 .. 3500 Hz from the dial. Click the signal in the spectrum or waterfall to set it: the dial stays where it is.
+Finds the speed, shift and polarity from the signal and follows it when it changes. Needs about 6 s of signal.
+Found: %g baud, %g Hz shift, %s
+reversed
+normal
+Auto: no RTTY found yet
+Auto: listening for RTTY...
+Advanced##rtty
+Reverse
+The mark tone is the upper one (normal: the lower one).
+Weather reports (SYNOP land stations, SHIP ships) found in the text, newest first
+Copy reports
+SITOR-A / AMTOR (ARQ) links are monitored too: both stations, repeats dropped. Tested on simulated signals.
+SITOR-A
+selective call
+Save...
+no SITOR-A link heard yet
+Never
+Remove after
+Take an aircraft off the map and the list this long after its last transmission. Never keeps every aircraft.
+Only aircraft with a position
+Nearby
+Automatic (needs a start-of-message pattern)
+2400 bit/s coded, short
+1200 bit/s coded, short
+600 bit/s coded, short
+300 bit/s coded, short
+150 bit/s coded, short
+75 bit/s coded, short
+3600 bit/s uncoded
+2400 bit/s uncoded
+1200 bit/s uncoded
+Baud (0 = automatic)
+Shift Hz (0 = automatic)
+Encrypted traffic stays as bytes; nothing is decrypted.
+Plain-text channels are shown; encrypted streams only by speed and bit count. Nothing is decrypted.
+Frame structure only: the bit mapping and codes of Link 11 are not public.
+channels on
+Doppler tone offset
+frequency error
+3G-ALE PDUs
+STANAG 5066 D_PDUs
+tone centre
+shift
+good / bad
+follow
+no payload heard yet
+Alt m
+Climb m/s
+Batt V
+Sats
+waiting for samples
+no payload decoded yet
+frequency
+payload ID
+packet
+position
+altitude
+climb
+satellites
+temperature
+battery
+from you
+copy sentence
+copy position
+Sentence
+Payload IDs
+Custom fields (v2 bytes 21 to 29)
+Defaults
+start the receiver to see balloons
+%zu heard, %d active
+span search
+Tones Hz
+Packets / syncs
+ (dial)
+Horus Binary
+RTTY
+Altitude against time
+Dial channel: spectrum and the tones followed
+Payloads
+CHANNELS
+How many balloons are followed at once (1: the dial channel only).
+clear list
+SNR of each balloon in 3 kHz. Horus Binary decodes down to about -6 dB, RTTY 100 Bd to about 0 dB.
+mirrored (LSB)
+Threads
+The integrations file could not be read:
+Aircraft (ADS-B)
+ACARS
+VDL Mode 2
+HFDL
+Pagers
+Ships (AIS)
+DSC
+Radiosondes
+GNSS
+LoRa and mesh
+Bluetooth
+Drone Remote ID
+Signals (SARSAT, beacons, ...)
+Text messages (Inmarsat-C, Aero, NAVTEX ...)
+Digital voice calls (who called whom, never audio)
+Sub-GHz sensors (readings)
+HF digital and CW decodes
+FM and DAB text (now playing)
+Finished pictures
+Plug-in events
+Finished sessions
+Satellite passes
+Time signals
+Receiver status
+Publish to an MQTT broker
+OnAir connects only to the broker you type here, and only while this is ticked. There is no default server.
+Broker address
+e.g. 192.168.1.20 or broker.example.org
+Port##mqtt
+TLS (encrypted)
+Client id
+empty: made up at random
+Example:
+Placeholders: {family} {type} {sub} {mode} {ident} {freq_mhz} {field:NAME}
+Retain messages (the broker keeps the last one per topic)
+Delivery
+Home Assistant discovery
+Announces five sensors (last aircraft, vessel, APRS station, pager message, radiosonde) and an online / offline state. The announcements are retained, as Home Assistant expects.
+Discovery prefix
+State topic base
+Accept commands over MQTT
+Subscribes to <base>/cmd/<name> and runs the receiver controls: start, stop, frequency (145.5MHz), samplerate, gain, autogain, mode, volume, mute, record (iq, audio, stop). The answer goes to <base>/cmdresult. Receive only: there is no transmit command. Anyone who can publish to your broker can retune this receiver, so give the broker a login.
+Send a test message
+Post every event to a webhook
+One JSON object per event, posted to the address you give. Sent only while this is ticked.
+Append every event to a JSON-lines file
+a path in a folder you can write to
+Rotate at (MB, 0 = never)
+Send a test message##web
+Save decoded messages to files
+Every message OnAir decodes, in every mode, is appended to a file in the folder below: one file per day per mode (for example onair-Inmarsat-C-2026-10-31.jsonl). Each record has the UTC time, mode, sender / id, frequency, signal quality and the message text with all decoded fields.
+a folder you can write to
+Use the default
+This is separate from the message database and from the UDP output (Settings > Server), which sends over the network and writes no file.
+Choose what goes out. Voice entries are call records (who, which talkgroup), never audio. Encrypted traffic is not decoded, so nothing of it goes out.
+At most this many events per second (0 = no limit)
+Saved messages
+Dropped (queue full):
+over the rate limit:
+The password and tokens are stored in the integrations folder of your data folder (readable by you only). They are never put into a log, a message or this window. Nothing is sent to the OnAir map by this window.
+Integrations
+Send what OnAir decodes to other programs: MQTT (Home Assistant, Node-RED ...), a webhook or a file. Everything is off until you tick it and type the address.
+Save messages
+MQTT
+Webhook and file
+NOW
+%d min left
+NEXT
+no programme information for this channel in the guide
+OnAir plays television that is streamed over the internet. It comes with no channels: add a playlist (M3U / M3U8) from your provider or another source you are allowed to use, or paste the address of one stream. You are responsible for what you open.
+Internet TV
+Opens: playlists (M3U / M3U8, an address or a file); HLS streams (.m3u8, live or on demand, several bitrates, AES-128); MPEG-TS over http or https; udp:// and rtp:// (also multicast).
+Not yet: RTSP, DASH, fragmented MP4 (CMAF) HLS. Never: DRM protected streams (Widevine, PlayReady, FairPlay); OnAir tells you and stops.
+OnAir comes with no channels. You are responsible for what you open; use sources you may watch.
+Free public channels: the community project iptv-org (github.com/iptv-org/iptv) keeps playlists of publicly available streams. This is a text pointer, nothing is fetched from it.
+If a stream says 403 or refuses to play, Advanced has User-Agent, Referer and headers. Details: docs/IPTV.md.
+A playlist address is added to your lists and its channels shown on the right. A single stream (HLS .m3u8, MPEG-TS over http, udp:// or rtp://, also multicast) starts playing.
+Matched to the channels by their tvg-id. The playlist often names its own guide; it is filled in for you.
+One per line, Name: value. For example Authorization or Cookie, if your provider gives you one.
+By default OnAir refuses an https server whose certificate does not verify (self-signed, expired, wrong name) and shows the reason. Tick this to open it anyway.
+Pick a channel in the list on the right, or add a playlist or a stream address above.
+Press the ? button for what is supported and where to find free public channels.
+No channels yet. Add a playlist on the left.
+Set the receiver position (Settings) to see the satellites above you.
+No Iridium elements in the TLE files: download them in View > Passes (the Iridium group), or paste them there.
+Iridium satellites above the horizon (grey: not heard, green: identified)
+Receiver frequency error from the satellites:
+The common offset between the measured and the predicted Doppler of the identified satellites: a free frequency calibration at 1.6 GHz.
+Listening: a satellite is identified after a few ring alerts spread over 20 seconds or more.
+none identified yet
+Header #
+Fit
+probably
+below horizon
+Every ring alert with a position as a point, for Google Earth (KML) or a GPS app (GPX)
+Pager
+Show the ACARS messages carried in short burst data here instead of the pager messages
+ACARS in short burst data (%llu packets)
+The ACARS screen (Iridium tabs) has the filters, the aircraft list and copy / save.
+Ring alerts
+SBD
+Sky
+Emergency warning: the broadcaster has set the alert start flag (TMCC)
+Each station whose beacon was valid since the receiver started: last heard, beacon frames and best SNR.
+callsign
+last heard
+beacons
+best SNR
+s ago
+Auto-save pictures
+Saves each picture as a PNG once every layer of its burst is received, into the data folder under kait, named by the time it was saved.
+Before you use voice keys
+Not now
+Passphrase
+Your keys are locked with a passphrase. Type it to unlock them. Until then nothing is decrypted.
+Your keys are locked: the key file could not be opened with this computer's keychain.
+Unlock
+Name##k
+Protocol##k
+Algorithm##k
+Hytera privacy is not an ETSI standard: the method follows the open-source DSD-FME. Enter your own key. It is checked against DSD-FME's algorithm only, not yet against a live Hytera call, and the DMR receiver does not apply it to live audio yet.
+Key (hex)
+Reveal##keyform
+Use this key for calls with (optional)
+Leave blank to match any. A call that carries a key id uses only the keys with that id.
+Key id##k
+Algorithm id (e.g. 0x84)##k
+Talkgroup##k
+Unit / radio id##k
+NAC (P25)##k
+Colour code (DMR)##k
+Enabled##keyform
+Save key
+Delete the key
+This cannot be undone.
+Delete ALL voice keys?
+Every key is removed from this computer. Export them first if you want a copy.
+Delete all keys
+This is an OnAir export locked with a passphrase. Type it to see what is inside.
+to import
+already there
+problems
+Keys are shown masked. Nothing is imported until you press Import.
+No keys found in that file. Columns: name,protocol,algorithm,key,keyid,algid,talkgroup,unit,nac,cc,enabled
+Import
+Set a passphrase first.
+Locked with a passphrase (.oavk)
+Plain text CSV (not protected)
+Passphrase (8 or more characters)
+Algorithm
+Key id
+Talkgroup / ID / NAC / CC
+Key
+Hide
+Reveal
+Voice keys
+protected by a passphrase
+protected by the 
+If you reset or wiped the keychain, the old key file cannot be opened any more. You can move it aside (it is kept as keys.oavk.discarded) and start a new store.
+Move the old key file aside
+OnAir decrypts a call only with a key you add here. A call that names a key id uses only keys with that id; a call that does not is tried against your enabled keys for its protocol, in this order. OnAir never searches for a key.
+Choose a passphrase
+This system has no keychain OnAir can use, so your keys are locked with a passphrase you type each time OnAir starts. If you forget it the keys cannot be recovered.

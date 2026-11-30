@@ -6150,3 +6150,603 @@ Hellschreiber is a picture: see the Hellschreiber view of the receiver.	Hellschr
 Callsigns heard (click to work):	Išgirstos šaukinių (spustelėkite, kad dirbtumėte):
 RST sent	Išsiųsta RST
 RST rcvd	Gauta RST
+How vivid the colours are, apart from the level range: 0 is grey, 100% the map as it is, 200% twice as saturated (double click: 100%)	Spalvų ryškumas, nepriklausomai nuo lygio ribų: 0 – pilka, 100 % – žemėlapis kaip yra, 200 % – dvigubai sodresnė (dukart spustelėjus: 100 %)
+Macros:	Makrokomandos:
+Sends the buffer as one transmission. Needs Arm; a missing licence or a frequency outside the amateur bands is a warning, not a lock.	Siunčia buferį kaip vieną perdavimą. Reikia Arm; trūkstama licencija ar dažnis už mėgėjų juostų – tik įspėjimas, ne blokavimas.
+Log QSO	Įrašyti QSO
+Edit QSO	Redaguoti QSO
+Log a QSO	Įrašyti QSO
+Submode	Submodas
+Power W	Galia, W
+Date (YYYYMMDD)	Data (YYYYMMDD)
+On (HHMMSS)	Įjungimo laikas (HHMMSS)
+Off (HHMMSS)	Išjungimo laikas (HHMMSS)
+QTH	QTH
+QSL sent	QSL išsiųsta
+QSL rcvd	QSL gauta
+Exch sent	Apsikeitimas išsiųstas
+Exch rcvd	Apsikeitimas gautas
+DUPE in this contest	DUBLIKATAS šiame konkurse
+Worked before on	Dirbta anksčiau juostoje
+Log it	Įrašyti
+Ctrl+Enter saves	Ctrl+Enter įrašo
+Built-in country table (about 200 entities)	Įmontuota šalių lentelė (apie 200 subjektų)
+entities	subjektų
+prefixes	priešdėlių
+Search: call, grid, country, band:20m, mode:FT8, qsl:n ...	Paieška: šaukinys, lokatorius, šalis, band:20m, mode:FT8, qsl:n ...
+Add QSO	Pridėti QSO
+Undo	Atšaukti
+Redo	Grąžinti
+Import ADIF	Importuoti ADIF
+Writes the QSOs shown (all of them when the search is empty) as an ADIF file, e.g. to sign with TQSL for LoTW.	Įrašo rodomus QSO (visus, kai paieška tuščia) į ADIF failą, pvz., pasirašymui su TQSL LoTW.
+Country file	Šalių failas
+Mark QSL not received	Pažymėti QSL negautą
+Mark QSL received	Pažymėti QSL gautą
+Show on the map	Rodyti žemėlapyje
+Show all QSOs with this call	Rodyti visus QSO su šiuo šaukiniu
+QSOs	QSO
+grids	lokatoriai
+confirmed	patvirtinta
+Longest distance	Didžiausias atstumas
+QSOs in the last hour of operating	QSO per paskutinę darbo valandą
+Per band	Pagal juostą
+Per mode	Pagal režimą
+Per continent	Pagal žemyną
+Per hour of the day	Pagal valandą
+worked	dirbta
+W worked, C confirmed (QSL card or LoTW). Mark a QSL in the log with a right click on the QSO.	W – dirbta, C – patvirtinta (QSL kortele ar LoTW). Žurnale QSL pažymėkite dešiniuoju pelės klavišu ant QSO.
+Still needed	Dar reikia
+total W / C	iš viso W / C
+Contest mode	Konkurso režimas
+Every QSO logged gets the contest id and the exchange; the serial number counts up; dupes are marked in the decode list.	Kiekvienas įrašytas QSO gauna konkurso ID ir apsikeitimą; serijinis numeris didėja; dublikatai pažymimi dekodavimo sąraše.
+My CQ zone	Mano CQ zona
+My ITU zone	Mano ITU zona
+My grid	Mano lokatorius
+My exchange	Mano apsikeitimas
+From my station	Iš mano stoties
+Next serial	Kitas serijinis numeris
+Go on from the log	Tęsti nuo žurnalo
+Sent exchange	Išsiųstas apsikeitimas
+Dupe sheet	Dublikatų lentelė
+QSOs in	QSO per
+Cabrillo export	Cabrillo eksportas
+Operators	Operatoriai
+Club	Klubas
+Export Cabrillo...	Eksportuoti Cabrillo...
+Grayline	Pilkoji linija
+Long path	Ilgasis kelias
+CQ only	Tik CQ
+sun at my station	saulė mano stotyje
+, in the grayline now	, dabar pilkojoje linijoje
+Enter your grid locator for the paths, distances and bearings.	Įveskite savo lokatorių kelių, atstumų ir krypčių skaičiavimui.
+New only	Tik nauji
+This band	Ši juosta
+call or country	šaukinys ar šalis
+Stations heard in the last hour (from your own decodes). Double click: call the station.	Stotys, girdėtos per paskutinę valandą (iš jūsų dekodavimų). Dukart spustelėkite: šaukti stotį.
+Your callsign and your grid locator go into every message and every log entry.	Jūsų šaukinys ir lokatorius įtraukiami į kiekvieną žinutę ir kiekvieną žurnalo įrašą.
+From my position: 	Iš mano vietos: 
+4 or 6 characters, e.g. KO24 or KO24pq. The Map view of OnAir shows the locator of any place.	4 arba 6 simboliai, pvz., KO24 arba KO24pq. OnAir žemėlapio rodinys parodo bet kurios vietos lokatorių.
+That does not look like a callsign.	Tai neatrodo kaip šaukinys.
+A grid is 2 letters, 2 digits and optionally 2 letters (KO24 / KO24pq).	Lokatorius – 2 raidės, 2 skaitmenys ir neprivaloma 2 raidės (KO24 / KO24pq).
+Callsign of	Šaukinys, kurio
+OnAir transmits only after you press Arm. It warns you when no licence is set or the signal lies outside an amateur band or your country's plan, and then leaves the decision to you: you are responsible for being allowed to transmit. Your own licence class and band plan are yours to follow.	OnAir siunčia tik paspaudus Arm. Jei nenustatyta licencija arba signalas yra už mėgėjų juostos ar jūsų šalies plano ribų, įspėja ir palieka sprendimą jums: atsakote už tai, ar turite teisę siųsti. Savo licencijos klasę ir juostų planą laikotės patys.
+You are also responsible for your hardware: overdriving the output or a long duty cycle can damage the radio. While you transmit, and for 10 minutes after, nothing is uploaded to the OnAir map server.	Taip pat atsakote už savo įrangą: per didelė išvestis ar ilgas darbo ciklas gali sugadinti siųstuvą. Kol siunčiate ir 10 minučių po to, į OnAir žemėlapio serverį nieko neįkeliama.
+Licence class	Licencijos klasė
+choose or type	pasirinkite arba įveskite
+Use the region of my grid	Naudoti mano lokatoriaus regioną
+The band bar warns when the dial is outside your region's band.	Juostų juosta įspėja, kai dažnis nepatenka į jūsų regiono juostą.
+I hold an amateur licence for this callsign and will follow its rules	Turiu mėgėjo licenciją šiam šaukiniui ir laikysiuosi jos taisyklių
+Without it OnAir warns you when you transmit: you are responsible for being allowed to.	Be jos OnAir įspės, kai siųsite: atsakote už tai, ar turite teisę.
+Written into the log (TX_PWR) and shown to you; OnAir does not set the rig's power.	Įrašoma į žurnalą (TX_PWR) ir rodoma jums; OnAir nenustato įrenginio galios.
+Callsign lookup (optional)	Šaukinio paieška (neprivaloma)
+PTT: a Hamlib rig keys the transmitter over CAT; none means VOX (the rig keys on the audio). Audio out is the sound card that feeds the rig. Receive audio comes from the radio source chosen in the toolbar (an SDR, or the rig's sound card as an audio source).	PTT: Hamlib įrenginys valdo siųstuvą per CAT; jei nėra – VOX (įrenginys įsijungia pagal garsą). Garso išvestis – garso plokštė, maitinanti įrenginį. Priimamas garsas ateina iš radijo šaltinio, pasirinkto įrankių juostoje (SDR arba įrenginio garso plokštė kaip garso šaltinis).
+Start with a low level and raise it until the rig shows a little power and no ALC.	Pradėkite nuo žemo lygio ir didinkite, kol įrenginys rodys nedidelę galią ir be ALC.
+licence class	licencijos klasė
+power	galia
+antenna	antena
+Next: pick a band in the band bar, wait for the decodes, then double click a CQ (or press F7 to answer the best one). Arm TX before the first transmission. F1 opens the guide.	Toliau: pasirinkite juostą juostų juostoje, palaukite dekodavimų, tada dukart spustelėkite CQ (arba spauskite F7, kad atsakytumėte geriausiam). Prieš pirmą siuntimą paspauskite Arm TX. F1 atveria vadovą.
+Arm TX has no shortcut on purpose: it is always a click.	Arm TX tyčia neturi sparčiojo klavišo: tai visada paspaudimas.
+Keyboard shortcuts	Spartieji klavišai
+The dial frequency (MHz). The band bar below goes to the frequency you last used on that band in this mode.	Dažnis (MHz). Žemiau esanti juostų juosta perjungia į paskutinį šios juostos dažnį šiame režime.
+Receive level. Right click to calibrate it to S units (enter what a known signal reads in dBm).	Priimamo signalo lygis. Dešiniuoju pelės klavišu kalibruokite S vienetais (įveskite, kiek dBm rodo žinomas signalas).
+dBm = dBFS +	dBm = dBFS +
+0 = not calibrated. S9 is -73 dBm below 30 MHz and -93 dBm above.	0 = nekalibruota. S9 yra −73 dBm žemiau 30 MHz ir −93 dBm virš jo.
+Usual	Įprastas
+Back to the usual frequency of this mode on this band (forgets the remembered one).	Grįžti į įprastą šio režimo dažnį šioje juostoje (pamiršta įsimintą).
+More modes	Daugiau režimų
+Every other amateur mode OnAir decodes (JS8Call, SSTV, digital voice, packet, SSB / AM / FM): opens its own screen. Your log, callbook and spots stay in the Ham view.	Visi kiti mėgėjų režimai, kuriuos OnAir dekoduoja (JS8Call, SSTV, skaitmeninė kalba, paketai, SSB / AM / FM): atveria savo ekraną. Žurnalas, šaukinių knyga ir pranešimai lieka Ham rodinyje.
+Spot sources (off by default)	Pranešimų šaltiniai (pagal numatytuosius išjungti)
+Privacy: a DX cluster and the Reverse Beacon Network are telnet servers that ask for your callsign; OnAir sends only that. POTA and SOTA spots are read from their public pages; nothing about you is sent. PSK Reporter is asked which stations heard your callsign (the callsign is in the request). Nothing runs while it is off.	Privatumas: DX klasteris ir Reverse Beacon Network yra telnet serveriai, kurie prašo jūsų šaukinio; OnAir siunčia tik jį. POTA ir SOTA pranešimai skaitomi iš jų viešų puslapių; apie jus nieko nesiunčiama. PSK Reporter klausiama, kurios stotys girdėjo jūsų šaukinį (šaukinys yra užklausoje). Nieko nevyksta, kol išjungta.
+DX cluster	DX klasteris
+cluster host	klasterio serveris
+RBN (CW, RTTY)	RBN (CW, RTTY)
+RBN digital (FT8, FT4)	RBN skaitmeninis (FT8, FT4)
+PSK Reporter: who hears me	PSK Reporter: kas mane girdi
+Enter your callsign first: the cluster, RBN and PSK Reporter need it.	Pirmiausia įveskite šaukinį: klasteriui, RBN ir PSK Reporter jo reikia.
+Alert on needed stations	Įspėjimas apie reikalingas stotis
+new DXCC	naujas DXCC
+on a new band	naujoje juostoje
+in a new mode	naujame režime
+new zone	nauja zona
+new state	nauja valstija
+new grid	naujas lokatorius
+new prefix	naujas priešdėlis
+watch list: calls or patterns, e.g. 3Y0J VP8* */MM	stebimasis sąrašas: šaukiniai ar šablonai, pvz., 3Y0J VP8* */MM
+Last alert:	Paskutinis įspėjimas:
+This band only	Tik ši juosta
+Needed only	Tik reikalingos
+works split	dirba split
+transmit on	siųsti
+Forget the split	Pamiršti split
+Needed	Reikalinga
+Ref	Nuoroda
+Spotter	Pranešėjas
+Parks on the Air, Summits on the Air, WWFF and IOTA. While an activation runs, every logged QSO carries your reference (MY_SIG, MY_POTA_REF ...). A station picked from a POTA or SOTA spot gets its reference in the log too.	Parks on the Air, Summits on the Air, WWFF ir IOTA. Kol vyksta aktyvacija, kiekvienas įrašytas QSO turi jūsų nuorodą (MY_SIG, MY_POTA_REF ...). Stotis, pasirinkta iš POTA ar SOTA pranešimo, įraše taip pat gauna savo nuorodą.
+My reference	Mano nuoroda
+does not look like a reference of this program	neatrodo kaip šios programos nuoroda
+Restart the activation now	Paleisti aktyvaciją iš naujo dabar
+Start the activation	Pradėti aktyvaciją
+activated	aktyvuota
+QSOs still needed today	Šiandien dar reikia QSO
+Export the POTA file for 	Eksportuoti POTA failą, skirtą 
+Upload the file at pota.app yourself; OnAir does not send it.	Failą įkelkite į pota.app patys; OnAir jo neišsiunčia.
+Export the SOTA CSV	Eksportuoti SOTA CSV
+Hunting	Medžioklė
+Stations picked from POTA / SOTA spots; their reference goes into the log with the QSO.	Stotys, pasirinktos iš POTA / SOTA pranešimų; jų nuoroda įrašoma į žurnalą kartu su QSO.
+Clear the list	Išvalyti sąrašą
+Optional. With an account at QRZ.com (XML subscription) or HamQTH, OnAir looks up the name, QTH and grid of the station you work. Your user name and password stay in OnAir's settings on this computer and are sent only to that service, over HTTPS, in the request body. Off: only the cache and your own log are used.	Neprivaloma. Su paskyra QRZ.com (XML prenumerata) arba HamQTH OnAir suranda stoties, su kuria dirbate, vardą, QTH ir lokatorių. Vartotojo vardas ir slaptažodis lieka OnAir nustatymuose šiame kompiuteryje ir siunčiami tik tai paslaugai, per HTTPS. Išjungta: naudojami tik talpykla ir jūsų žurnalas.
+Online lookup	Paieška internete
+User	Vartotojas
+Calls in the cache:	Šaukiniai talpykloje:
+county	apskritis
+uses LoTW	naudoja LoTW
+uses eQSL	naudoja eQSL
+looking up...	ieškoma...
+lookup	ieškoti
+Country (ISO code)	Šalis (ISO kodas)
+no built-in band plan for it: the region is used	nėra įmontuoto juostų plano: naudojamas regionas
+Use my position: 	Naudoti mano padėtį: 
+Antennas	Antenos
+e.g. dipole 40 m, 3 el Yagi	pvz., dipolis 40 m, 3 el. Yagi
+Band hopping	Juostų keitimas
+While no QSO runs, the band follows the schedule (UTC). "auto" picks the band with the most decodes in the last hour and visits every band now and then.	Kol nevyksta QSO, juosta seka tvarkaraštį (UTC). „auto“ pasirenka juostą su daugiausia dekodavimų per paskutinę valandą ir kartais aplanko visas juostas.
+now:	dabar:
+Logbook tools: Cabrillo, QSL confirmations, backups, LoTW	Žurnalo įrankiai: Cabrillo, QSL patvirtinimai, atsarginės kopijos, LoTW
+Import Cabrillo	Importuoti Cabrillo
+QSL confirmations from a downloaded ADIF file:	QSL patvirtinimai iš atsisiųsto ADIF failo:
+Back up the log now	Sukurti žurnalo atsarginę kopiją dabar
+backups (one a day, the last 30 kept) in	atsarginės kopijos (po vieną per dieną, paliekama paskutinės 30) aplanke
+OnAir does not hold your LoTW certificate. With TQSL installed, OnAir writes the QSOs not yet sent to a file and asks TQSL to sign and upload it; TQSL uses your own certificate and station location.	OnAir nesaugo jūsų LoTW sertifikato. Įdiegus TQSL, OnAir įrašo dar neišsiųstus QSO į failą ir paprašo TQSL jį pasirašyti ir įkelti; TQSL naudoja jūsų sertifikatą ir stoties vietą.
+TQSL program	TQSL programa
+Station location	Stoties vieta
+Sign and upload with TQSL	Pasirašyti ir įkelti su TQSL
+TQSL is running...	TQSL veikia...
+Logbook uploads (off by default)	Žurnalo įkėlimai (pagal numatytuosius išjungti)
+Privacy: when a service is switched on, each logged QSO is sent to it over HTTPS: the other station's callsign and grid, mode, band and frequency, the reports, the UTC time, and your own callsign and grid. Nothing else, and nothing at all while a service is off. Your keys and passwords stay on this computer and go only to that service. LoTW is not supported (it needs TQSL certificates): export the ADIF log and sign it with TQSL.	Privatumas: įjungus paslaugą, kiekvienas įrašytas QSO siunčiamas į ją per HTTPS: kitos stoties šaukinys ir lokatorius, režimas, juosta ir dažnis, ataskaitos, UTC laikas bei jūsų šaukinys ir lokatorius. Nieko daugiau; išjungus paslaugas – nieko. Jūsų raktai ir slaptažodžiai lieka šiame kompiuteryje ir siunčiami tik tai paslaugai. LoTW nepalaikoma (reikia TQSL sertifikatų): eksportuokite ADIF žurnalą ir pasirašykite jį su TQSL.
+Upload automatically after logging	Įkelti automatiškai po įrašymo
+QRZ API key	QRZ API raktas
+Club Log email	Club Log el. paštas
+Club Log app password	Club Log programos slaptažodis
+Club Log API key	Club Log API raktas
+eQSL user	eQSL vartotojas
+eQSL password	eQSL slaptažodis
+Upload now	Įkelti dabar
+Waiting	Laukiama
+Slots: blue heard, red sent, orange not sent; outlined: your next transmissions; E / O even / odd	Laiko tarpsniai: mėlyna – girdėta, raudona – išsiųsta, oranžinė – neišsiųsta; kontūras – jūsų kiti siuntimai; E / O – lyginiai / nelyginiai
+Sub-mode	Submodas
+not an amateur band: you are responsible for being allowed to transmit here	ne mėgėjų juosta: atsakote už tai, ar turite teisę siųsti čia
+Setup	Nustatymai
+Station setup: callsign, grid, licence, band plan, power, antenna, rig and audio (F2)	Stoties nustatymai: šaukinys, lokatorius, licencija, juostų planas, galia, antena, įrenginys ir garsas (F2)
+Enter your callsign and a 4 or 6 character grid locator.	Įveskite šaukinį ir 4 arba 6 simbolių lokatorių.
+No licence set: you are responsible for being allowed to transmit.	Licencija nenustatyta: atsakote už tai, ar turite teisę siųsti.
+PTT rig	PTT įrenginys
+Audio out	Garso išvestis
+Audio level into the rig. Set it so the rig shows no ALC action and the power stays low.	Garso lygis į įrenginį. Nustatykite taip, kad įrenginys nerodytų ALC veiksmo, o galia išliktų maža.
+Split (fake it)	Split (imituoti)
+Slot modes with a CAT rig: for each transmission the rig's dial moves in 500 Hz steps so your audio stays between 1500 and 2000 Hz (cleaner, no harmonics in the passband), and comes back after. The RF frequency is the same.	Laiko tarpsnių režimai su CAT įrenginiu: kiekvienam siuntimui įrenginio dažnis pasislenka 500 Hz žingsniais, kad jūsų garsas liktų tarp 1500 ir 2000 Hz (švaresnis, be harmonikų perduodamame juostoje), o vėliau grįžta. RF dažnis tas pats.
+Stops at once: the burst is cut, PTT released, the QSO and the beacon stopped, TX disarmed (Esc)	Sustoja iš karto: siuntimas nutraukiamas, PTT atleidžiamas, QSO ir signalas sustabdomi, TX išjungiamas (Esc)
+Nothing is sent unless this is armed. Without a licence, outside the amateur bands or outside your country's plan OnAir warns you and still sends: you are responsible. Disarmed again when you halt or the watchdog fires.	Nieko neišsiunčiama, jei neįjungta. Be licencijos, už mėgėjų juostų ar jūsų šalies plano ribų OnAir įspėja, bet vis tiek siunčia: atsakote jūs. Išjungiama vėl, kai sustabdote arba suveikia sargiklis.
+Hold TX frequency: calling a station does not move your TX frequency to theirs.	Laikyti TX dažnį: kvietimas stotį nepakeičia jūsų TX dažnio į jos.
+Auto-seq	Automatinė seka
+Answers the replies to your CQ or call by itself: report, R-report, RR73, 73.	Atsako į atsakymus į jūsų CQ ar kvietimą pats: ataskaita, R-ataskaita, RR73, 73.
+TX slot	TX laiko tarpsnis
+Even	Lyginis
+Odd	Nelyginis
+1 slot in	1 tarpsnis iš
+Duty cycle: one 2 minute slot in N. 1 sends in every slot: a long duty cycle can damage the radio.	Darbo ciklas: vienas 2 minučių tarpsnis iš N. 1 siunčia kiekviename tarpsnyje: ilgas darbo ciklas gali sugadinti įrenginį.
+Stop beacon	Sustabdyti signalą
+Start beacon	Paleisti signalą
+Call CQ in your TX slots (F6)	Kviesti CQ jūsų TX tarpsniuose (F6)
+Answer best CQ	Atsakyti geriausiam CQ
+Calls the most wanted CQ of the last slot: a new DXCC first, then new on the band, a new grid, not worked before, the strongest (F7)	Kviečia labiausiai reikalingą CQ iš paskutinio tarpsnio: pirmiausia naują DXCC, paskui naują juostoje, naują lokatorių, nedirbtą anksčiau, stipriausią (F7)
+Clear DX	Išvalyti DX
+Ends the QSO without sending anything more (F4)	Baigia QSO, daugiau nieko neišsiunčiant (F4)
+What your CQ says: CQ DX asks for distant stations only, CQ POTA for park hunters ...	Ką sako jūsų CQ: CQ DX kviečia tik tolimas stotis, CQ POTA – parkų medžiotojus ...
+Field Day: your class and ARRL / RAC section, e.g. 2B EMA	Field Day: jūsų klasė ir ARRL / RAC sekcija, pvz., 2B EMA
+RTTY Roundup: 579 and your state / province, or a serial number from DX, e.g. 579 MA or 579 0001	RTTY Roundup: 579 ir jūsų valstija / provincija arba serijinis numeris iš DX, pvz., 579 MA arba 579 0001
+Rig and audio	Įrenginys ir garsas
+Automation: band hopping	Automatika: juostų keitimas
+Receive audio before the AGC. Keep it out of the red: about -30 to -10 dBFS is good.	Priimamas garsas prieš AGC. Neleiskite į raudoną: apie −30 iki −10 dBFS yra gerai.
+The audio level sent to the rig while transmitting (the Level slider). The rig's own ALC and power meters are what count.	Garso lygis, siunčiamas į įrenginį siuntimo metu (lygio slankiklis). Svarbūs įrenginio paties ALC ir galios rodmenys.
+Logged	Įrašyta
+Answer this CQ	Atsakyti į šį CQ
+Call this station	Kviesti šią stotį
+Set my TX frequency here	Nustatyti mano TX dažnį čia
+QSOs with this call in the log	QSO su šiuo šaukiniu žurnale
+Worked before:	Dirbta anksčiau:
+Split: they listen on	Split: jie klausosi dažnio
+Set the rig's split	Nustatyti įrenginio split
+Split off	Split išjungtas
+Pick a station in the list, or call CQ	Pasirinkite stotį sąraše arba kvieskite CQ
+Not armed: nothing will be sent	Neįjungta: nieko nebus išsiųsta
+free text or a macro	laisvas tekstas ar makrokomanda
+Send next	Siųsti kitą
+Cancel the chosen message	Atšaukti pasirinktą žinutę
+Delete this macro	Ištrinti šią makrokomandą
+Keep as a macro	Išsaugoti kaip makrokomandą
+Contest	Konkursas
+Last logged:	Paskutinis įrašytas:
+Open the log	Atverti žurnalą
+no text yet	teksto dar nėra
+Change dB	Pokytis, dB
+Sudden change	Staigus pokytis
+out of span	už ribų
+level, one value per minute (right = now)	lygis, viena reikšmė per minutę (dešinėje – dabar)
+the history starts after the first minute	istorija prasideda po pirmos minutės
+sudden changes	staigūs pokyčiai
+A step of more than the threshold within ten minutes on a station that is clearly present is marked. Sunrise and sunset along the path also change a signal (slowly); check a mark against the GOES X-ray flux before calling it a flare.	Pažymimas šuolis, didesnis už ribą per dešimt minučių stotyje, kuri aiškiai girdima. Saulėtekis ir saulėlydis kelyje taip pat keičia signalą (lėtai); prieš vadindami tai švitimu, patikrinkite žymę pagal GOES rentgeno srautą.
+noise power	triukšmo galia
+sidereal time	žvaigždinis laikas
+absorption	sugertis
+quiet-day curve	ramios dienos kreivė
+interference rejected	trukdžiai atmesti
+Absorption, one value per minute (right = now)	Sugertis, viena reikšmė per minutę (dešinėje – dabar)
+Noise power, one value per minute	Triukšmo galia, viena reikšmė per minutę
+Needs a receiver whose gain does not change (turn off automatic gain), an antenna that looks straight up, and a clean frequency near 30 MHz. A gain change looks like absorption.	Reikia imtuvo, kurio stiprinimas nekinta (išjunkite automatinį stiprinimą), antenos, nukreiptos tiesiai į viršų, ir švaraus dažnio netoli 30 MHz. Stiprinimo pokytis atrodo kaip sugertis.
+observed	stebėta
+best S/N	geriausias S/N
+detected	aptikta
+not detected: needs 7	neaptikta: reikia 7
+period, DM	periodas, DM
+Folded profile (one pulse period)	Sulankstytas profilis (vienas impulso periodas)
+S/N against dispersion measure	S/N pagal dispersijos matą
+S/N against period	S/N pagal periodą
+What antenna this needs	Kokia antena tam reikalinga
+A pulsar is thousands of times weaker than the noise in a single sample. It shows only after minutes to hours of folding, and only if the antenna collects enough: roughly one square metre of effective area with a low-noise amplifier at the feed (a dish of 1.5 to 2 m, or an array of several long Yagis) for the brightest northern pulsar B0329+54 at 408 MHz. A whip, a discone or a wideband dipole (0.1 m2) will not show any pulsar. The numbers come from the radiometer equation below and from simulated data; this mode has not been tested on a real pulsar.	Pulsaras tūkstančius kartų silpnesnis už triukšmą viename matavime. Jis matomas tik po minučių iki valandų sulankstymo ir tik tada, jei antena surenka pakankamai: maždaug 1 kvadratinis metras efektyvaus ploto su mažo triukšmo stiprintuvu prie maitinimo (1,5–2 m antena arba kelių ilgųjų Yagi masyvas) ryškiausiam šiaurės pulsarui B0329+54 408 MHz dažnyje. Vertikali antena, discone ar plačiajuostis dipolis (0,1 m²) nieko neparodys. Skaičiai gauti iš žemiau pateiktos radiometro lygties ir modeliuotų duomenų; šis režimas dar nebuvo išbandytas su tikru pulsaru.
+flux (Jy)	srautas (Jy)
+system temperature (K)	sistemos temperatūra (K)
+hours	valandos
+effective area for S/N 5	efektyvus plotas S/N 5
+bottom	apačia
+top	viršus
+per column, newest on the right	kiekviename stulpelyje, naujausias dešinėje
+Published Hz	Paskelbtas Hz
+Found Hz	Rastas Hz
+dB over baseline	dB virš bazinės linijos
+Five minute average spectrum, dB over the baseline	Penkių minučių vidutinis spektras, dB virš bazinės linijos
+events	įvykiai
+Notify on openings	Pranešti apie atsivėrimus
+A system notification when the beacon is heard in two checks in a row (opening) and when it is gone for two checks (end).	Sistemos pranešimas, kai signalas girdimas du patikrinimus iš eilės (atsivėrimas) ir kai dingsta dviem patikrinimams (pabaiga).
+Events per UTC hour of the day	Įvykiai pagal UTC valandą
+Copy events (CSV)	Kopijuoti įvykius (CSV)
+Copy trend (CSV)	Kopijuoti tendenciją (CSV)
+Save CSV files	Išsaugoti CSV failus
+could not write to the data folder	nepavyko įrašyti į duomenų aplanką
+Event list	Įvykių sąrašas
+Set the receiver position (Tuner, Locate): the Moon is found from it.	Nustatykite imtuvo padėtį (Tuner, Locate): pagal ją randamas Mėnulis.
+Moon azimuth	Mėnulio azimutas
+Moon elevation	Mėnulio aukštis
+Next moonrise (local)	Kitas Mėnulio patekėjimas (vietinis)
+Next moonset (local)	Kitas Mėnulio nusileidimas (vietinis)
+Echo Doppler at tuned frequency	Aido Doplerio poslinkis nustatytame dažnyje
+Save one PNG per UTC day	Išsaugoti po vieną PNG kiekvienai UTC dienai
+averaged message	vidutinė žinutė
+automatic settings	automatiniai nustatymai
+off (manual)	išjungta (rankiniu būdu)
+Automatic settings: the receiver finds the variant, the tone, the element length or the search range itself. Changing a manual value turns Auto off for this mode.	Automatiniai nustatymai: imtuvas pats randa variantą, toną, elemento ilgį ar paieškos ribas. Pakeitus rankinę reikšmę, šiam režimui Auto išjungiamas.
+ADVANCED	IŠPLĖSTINIAI
+Tone (Hz)	Tonas (Hz)
+Element length (s)	Elemento ilgis (s)
+Dash below the dot frequency	Brūkšnys žemiau taško dažnio
+Step threshold	Žingsnio riba
+Longitude (deg E)	Ilguma (° R)
+Event threshold	Įvykio riba
+Periods are from memory and drift with the Earth's motion; the search covers 0.02 % around the period. Check the ATNF pulsar catalogue before a long run.	Periodai paimti iš atminties ir dreifuoja dėl Žemės judėjimo; paieška apima 0,02 % aplink periodą. Prieš ilgą matavimą patikrinkite ATNF pulsarų katalogą.
+Search now##psr	Ieškoti dabar##psr
+Detection threshold (0 = automatic)	Aptikimo riba (0 = automatiškai)
+Schumann transients, Jove and CALLISTO bursts: dB over the background. Whistlers: path score. Moon echo and beacon openings: sigma over the noise. Lower finds weaker events and more false ones.	Šiumano pereinamieji procesai, Jove ir CALLISTO sprogimai: dB virš fono. Vistleriai: kelio įvertis. Mėnulio aidas ir signalo atsivėrimai: sigma virš triukšmo. Mažesnė riba randa silpnesnius įvykius ir daugiau klaidingų.
+Solar flare at 17 minutes	Saulės švitimas 17 minučių
+Pulse S/N over the band	Impulso S/N per juostą
+The lower sideband is much worse: probably a station on the channel below. The decoder relies on the cleaner side.	Žemutinė šoninė juosta daug blogesnė: greičiausiai stotis kanale žemiau. Dekoderis remiasi švaresne puse.
+The upper sideband is much worse: probably a station on the channel above. The decoder relies on the cleaner side.	Viršutinė šoninė juosta daug blogesnė: greičiausiai stotis kanale aukščiau. Dekoderis remiasi švaresne puse.
+Traffic map	Srauto žemėlapis
+My ionosphere	Mano jonosfera
+Set your position (ADS-B antenna position) first: the paths start there.	Pirmiausia nustatykite savo padėtį (ADS-B antenos padėtį): keliai prasideda ten.
+Decodes needed in a distance bin before a band counts as heard there (for the estimate).	Dekodavimų reikia atstumo intervale, kad juosta būtų laikoma girdima (įvertinimui).
+Forget all	Pamiršti visus
+Heard, per band and UTC hour (colour: best SNR)	Girdėta pagal juostą ir UTC valandą (spalva: geriausias SNR)
+Reception map (paths coloured by SNR red to green, shaded: night, orange line: terminator, yellow dot: sub-solar point)	Priėmimo žemėlapis (keliai spalvinti pagal SNR nuo raudonos iki žalios, šešėlis: naktis, oranžinė linija: terminatorius, geltonas taškas: subsaulinis taškas)
+MUF estimate per distance = the highest band with decodes there (an observation, not a model), and the model's MUF now	MUF įvertis pagal atstumą = aukščiausia juosta su dekodavimais (stebėjimas, ne modelis) ir dabartinis modelio MUF
+Predicted vs observed (green: agree, orange: heard but not predicted, blue: predicted open but not heard, grey: no data)	Prognozė ir stebėjimas (žalia: sutampa, oranžinė: girdėta, bet neprognozuota, mėlyna: prognozuota atvira, bet negirdėta, pilka: duomenų nėra)
+Automatic listens for FreeDV 700D, 700E and 1600 at the same time.	Automatinis klausymas FreeDV 700D, 700E ir 1600 vienu metu.
+%s may be a busted copy: %s	%s gali būti sugadinta kopija: %s
+Auto##ftx	Auto##ftx
+Listens with every sub-mode and period at once and shows what decodes; a wrong one fails its check. Uses more CPU than one setting.	Klauso visų submodų ir periodų vienu metu ir rodo, ką dekoduoja; klaidingas neatitinka patikrinimo. Naudoja daugiau CPU nei vienas nustatymas.
+manual settings (Advanced)	rankiniai nustatymai (išplėstiniai)
+Auto: listening on every setting	Auto: klausoma visų nustatymų
+Found: %g s	Rasta: %g s
+Found: %s, %g s	Rasta: %s, %g s
+Found: %s	Rasta: %s
+Advanced##ftxopt	Išplėstiniai##ftxopt
+Changing one of these turns Auto off.	Pakeitus vieną iš šių, Auto išjungiamas.
+The same position as in every other mode (ADS-B antenna position, Passes, Map). It is marked on the map below.	Ta pati padėtis kaip kituose režimuose (ADS-B antenos padėtis, Passes, Map). Žemėlapyje žemiau pažymėta.
+computer clock corrected by %+.1f s	kompiuterio laikrodis pataisytas %+.1f s
+no band on this hour	šią valandą juostos nėra
+: no dial frequency for this mode	: šiam režimui nėra skalės dažnio
+now 	dabar 
+Band hopping##hfhop	Juostų keitimas##hfhop
+Hop bands every 2 minutes	Keisti juostas kas 2 minutes
+For one narrow radio: at the start of each 2-minute slot the dial moves to the next band switched on for this UTC hour. The radio follows when it is under OnAir's control.	Vienam siauram imtuvui: kiekvieno 2 minučių tarpsnio pradžioje skalė perjungiama į kitą šiai UTC valandai įjungtą juostą. Imtuvas seka, kai jis valdomas OnAir.
+Coordinated (the same band as other stations)	Koordinuotas (ta pati juosta kaip kitoms stotims)
+The 20-minute cycle 160, 80, 60, 40, 30, 20, 17, 15, 12, 10 m, one band per 2-minute slot from the hour, as WSJT-X's coordinated hopping. A band you switched off gives its slot to the next one. Your own frequencies are not part of that cycle: with this on they are used only in an hour where no standard band is ticked; switch it off to hop to them in turn.	20 minučių ciklas 160, 80, 60, 40, 30, 20, 17, 15, 12, 10 m, po vieną juostą kiekvienam 2 minučių tarpsniui nuo valandos, kaip WSJT-X koordinuotas keitimas. Išjungta juosta perduoda savo tarpsnį kitai. Jūsų dažniai nėra šio ciklo dalis: įjungus, jie naudojami tik valandą, kai nepažymėta jokia standartinė juosta; išjunkite, kad keistumėte į juos iš eilės.
+copy down	nukopijuoti žemyn
+Your own frequencies	Jūsų dažniai
+The dial frequency in MHz (upper sideband), for example 14.0910 for a DXpedition. Any frequency from 100 kHz to 1.3 GHz is accepted; one outside the amateur bands or away from the usual dial only gets a warning.	Skalės dažnis MHz (viršutinė šoninė juosta), pvz., 14.0910 DXpedition. Priimamas bet koks dažnis nuo 100 kHz iki 1,3 GHz; už mėgėjų juostų ribų ar toli nuo įprastos skalės tik įspėjama.
+label (optional)	žymė (neprivaloma)
+Hop to this frequency (when its mode is the one shown here and the hour is ticked in the table).	Perjungti į šį dažnį (kai jo režimas yra čia rodomas ir valanda pažymėta lentelėje).
+RSID heard	Girdėtas RSID
+Finds the tones and bandwidth, or the variant, from the signal and tries them on the decoder. Follows the signal when it changes.	Iš signalo randa tonus ir juostos plotį arba variantą ir bando juos dekoderyje. Seka signalą, kai jis pasikeičia.
+Auto: starts with the receiver	Auto: pradedama kartu su imtuvu
+Found: %d tones, %d Hz	Rasta: %d tonai, %d Hz
+Auto: listening...	Auto: klausoma...
+Advanced##kbd	Išplėstiniai##kbd
+The audio frequency of the middle of the signal, 300 .. 3500 Hz from the dial. Click the signal in the spectrum or waterfall to set it: the dial stays where it is.	Garso dažnis signalo viduryje, 300–3500 Hz nuo skalės. Spustelėkite signalą spektre ar vandenkritoje, kad nustatytumėte: skalė lieka vietoje.
+Finds the speed, shift and polarity from the signal and follows it when it changes. Needs about 6 s of signal.	Iš signalo randa greitį, poslinkį ir poliarizaciją ir seka, kai jie pasikeičia. Reikia apie 6 s signalo.
+Found: %g baud, %g Hz shift, %s	Rasta: %g bodų, %g Hz poslinkis, %s
+reversed	apversta
+normal	įprasta
+Auto: no RTTY found yet	Auto: RTTY dar nerasta
+Auto: listening for RTTY...	Auto: klausoma RTTY...
+Advanced##rtty	Išplėstiniai##rtty
+Reverse	Apversti
+The mark tone is the upper one (normal: the lower one).	Žymos tonas yra viršutinis (įprasta: apatinis).
+Weather reports (SYNOP land stations, SHIP ships) found in the text, newest first	Orų pranešimai (SYNOP sausumos stotys, SHIP laivai), rasti tekste, naujausi pirmi
+Copy reports	Kopijuoti pranešimus
+SITOR-A / AMTOR (ARQ) links are monitored too: both stations, repeats dropped. Tested on simulated signals.	Stebimi ir SITOR-A / AMTOR (ARQ) ryšiai: abi stotys, pasikartojimai išmetami. Išbandyta su modeliuotais signalais.
+SITOR-A	SITOR-A
+selective call	selektyvus šaukimas
+Save...	Išsaugoti...
+no SITOR-A link heard yet	SITOR-A ryšys dar negirdėtas
+Never	Niekada
+Remove after	Pašalinti po
+Take an aircraft off the map and the list this long after its last transmission. Never keeps every aircraft.	Lėktuvą nuimti nuo žemėlapio ir sąrašo tiek po paskutinio perdavimo. „Niekada“ palieka visus lėktuvus.
+Only aircraft with a position	Tik lėktuvai su padėtimi
+Nearby	Arti
+Automatic (needs a start-of-message pattern)	Automatinis (reikia žinutės pradžios šablono)
+2400 bit/s coded, short	2400 bit/s koduota, trumpa
+1200 bit/s coded, short	1200 bit/s koduota, trumpa
+600 bit/s coded, short	600 bit/s koduota, trumpa
+300 bit/s coded, short	300 bit/s koduota, trumpa
+150 bit/s coded, short	150 bit/s koduota, trumpa
+75 bit/s coded, short	75 bit/s koduota, trumpa
+3600 bit/s uncoded	3600 bit/s nekoduota
+2400 bit/s uncoded	2400 bit/s nekoduota
+1200 bit/s uncoded	1200 bit/s nekoduota
+Baud (0 = automatic)	Bodai (0 = automatiškai)
+Shift Hz (0 = automatic)	Poslinkis, Hz (0 = automatiškai)
+Encrypted traffic stays as bytes; nothing is decrypted.	Šifruotas srautas lieka baitais; niekas neiššifruojama.
+Plain-text channels are shown; encrypted streams only by speed and bit count. Nothing is decrypted.	Rodomi tekstiniai kanalai; šifruoti srautai – tik pagal greitį ir bitų skaičių. Niekas neiššifruojama.
+Frame structure only: the bit mapping and codes of Link 11 are not public.	Tik kadrų struktūra: Link 11 bitų atvaizdavimas ir kodai nėra vieši.
+channels on	kanalai įjungti
+Doppler tone offset	Doplerio tono poslinkis
+frequency error	dažnio paklaida
+3G-ALE PDUs	3G-ALE PDU
+STANAG 5066 D_PDUs	STANAG 5066 D_PDU
+tone centre	tono centras
+shift	poslinkis
+good / bad	geras / blogas
+follow	sekti
+no payload heard yet	naudingo turinio dar negirdėta
+Alt m	Aukštis, m
+Climb m/s	Kilimas, m/s
+Batt V	Baterija, V
+Sats	Palydovai
+waiting for samples	laukiama mėginių
+no payload decoded yet	naudingo turinio dar nedekoduota
+frequency	dažnis
+payload ID	naudingos apkrovos ID
+packet	paketas
+position	padėtis
+altitude	aukštis
+climb	kilimas
+satellites	palydovai
+temperature	temperatūra
+battery	baterija
+from you	nuo jūsų
+copy sentence	kopijuoti sakinį
+copy position	kopijuoti padėtį
+Sentence	Sakinys
+Payload IDs	Naudingųjų apkrovų ID
+Custom fields (v2 bytes 21 to 29)	Papildomi laukai (v2 baitai nuo 21 iki 29)
+Defaults	Numatytieji
+start the receiver to see balloons	paleiskite imtuvą, kad matytumėte balionus
+%zu heard, %d active	girdėta: %zu, aktyvūs: %d
+span search	paieška juostoje
+Tones Hz	Tonai, Hz
+Packets / syncs	Paketai / sinchronizacijos
+ (dial)	 (skalė)
+Horus Binary	Horus Binary
+RTTY	RTTY
+Altitude against time	Aukštis laiko atžvilgiu
+Dial channel: spectrum and the tones followed	Skalės kanalas: spektras ir sekami tonai
+Payloads	Naudingosios apkrovos
+CHANNELS	KANALAI
+How many balloons are followed at once (1: the dial channel only).	Kiek balionų sekama vienu metu (1: tik skalės kanalas).
+clear list	išvalyti sąrašą
+SNR of each balloon in 3 kHz. Horus Binary decodes down to about -6 dB, RTTY 100 Bd to about 0 dB.	Kiekvieno baliono SNR 3 kHz juostoje. Horus Binary dekoduojamas iki maždaug −6 dB, RTTY 100 Bd – iki maždaug 0 dB.
+mirrored (LSB)	veidrodinis (LSB)
+Threads	Gijos
+The integrations file could not be read:	Integracijų failo nepavyko perskaityti:
+Aircraft (ADS-B)	Lėktuvai (ADS-B)
+ACARS	ACARS
+VDL Mode 2	VDL Mode 2
+HFDL	HFDL
+Pagers	Pejdžeriai
+Ships (AIS)	Laivai (AIS)
+DSC	DSC
+Radiosondes	Radiozondai
+GNSS	GNSS
+LoRa and mesh	LoRa ir tinklai (mesh)
+Bluetooth	Bluetooth
+Drone Remote ID	Dronų Remote ID
+Signals (SARSAT, beacons, ...)	Signalai (SARSAT, radijo maiakai, ...)
+Text messages (Inmarsat-C, Aero, NAVTEX ...)	Tekstinės žinutės (Inmarsat-C, Aero, NAVTEX ...)
+Digital voice calls (who called whom, never audio)	Skaitmeninių balso skambučių įrašai (kas kam skambino, garso niekada)
+Sub-GHz sensors (readings)	Sub-GHz jutikliai (rodmenys)
+HF digital and CW decodes	HF skaitmeniniai ir CW dekodavimai
+FM and DAB text (now playing)	FM ir DAB tekstas (dabar groja)
+Finished pictures	Baigti vaizdai
+Plug-in events	Papildinių įvykiai
+Finished sessions	Baigtos sesijos
+Satellite passes	Palydovų perėjimai
+Time signals	Laiko signalai
+Receiver status	Imtuvo būsena
+Publish to an MQTT broker	Siųsti į MQTT brokerį
+OnAir connects only to the broker you type here, and only while this is ticked. There is no default server.	OnAir jungiasi tik prie čia įvesto brokerio ir tik tol, kol ši parinktis pažymėta. Numatytojo serverio nėra.
+Broker address	Brokerio adresas
+e.g. 192.168.1.20 or broker.example.org	pvz., 192.168.1.20 arba broker.example.org
+Port##mqtt	Prievadas##mqtt
+TLS (encrypted)	TLS (šifruotas)
+Client id	Kliento ID
+empty: made up at random	tuščias: sugalvojamas atsitiktinai
+Example:	Pavyzdys:
+Placeholders: {family} {type} {sub} {mode} {ident} {freq_mhz} {field:NAME}	Vietos žymės: {family} {type} {sub} {mode} {ident} {freq_mhz} {field:NAME}
+Retain messages (the broker keeps the last one per topic)	Saugoti žinutes (brokeris išlaiko paskutinę kiekvienai temai)
+Delivery	Pristatymas
+Home Assistant discovery	Home Assistant aptikimas
+Announces five sensors (last aircraft, vessel, APRS station, pager message, radiosonde) and an online / offline state. The announcements are retained, as Home Assistant expects.	Skelbia penkis jutiklius (paskutinis lėktuvas, laivas, APRS stotis, pejdžerio žinutė, radiozondas) ir prisijungimo / atsijungimo būseną. Skelbimai saugomi, kaip tikisi Home Assistant.
+Discovery prefix	Aptikimo priešdėlis
+State topic base	Būsenos temos pagrindas
+Accept commands over MQTT	Priimti komandas per MQTT
+Subscribes to <base>/cmd/<name> and runs the receiver controls: start, stop, frequency (145.5MHz), samplerate, gain, autogain, mode, volume, mute, record (iq, audio, stop). The answer goes to <base>/cmdresult. Receive only: there is no transmit command. Anyone who can publish to your broker can retune this receiver, so give the broker a login.	Prenumeruoja <base>/cmd/<name> ir valdo imtuvą: start, stop, frequency (145.5MHz), samplerate, gain, autogain, mode, volume, mute, record (iq, audio, stop). Atsakymas siunčiamas į <base>/cmdresult. Tik priėmimas: siuntimo komandos nėra. Kas gali skelbti jūsų brokeryje, gali perderinti šį imtuvą, todėl brokeriui nustatykite prisijungimą.
+Send a test message	Siųsti bandomąją žinutę
+Post every event to a webhook	Siųsti kiekvieną įvykį į webhook
+One JSON object per event, posted to the address you give. Sent only while this is ticked.	Vienas JSON objektas kiekvienam įvykiui, siunčiamas į jūsų nurodytą adresą. Siunčiama tik tol, kol pažymėta.
+Append every event to a JSON-lines file	Rašyti kiekvieną įvykį į JSON-lines failą
+a path in a folder you can write to	kelias aplanke, kuriame galite rašyti
+Rotate at (MB, 0 = never)	Keisti failą, kai (MB, 0 = niekada)
+Send a test message##web	Siųsti bandomąją žinutę##web
+Save decoded messages to files	Įrašyti dekoduotas žinutes į failus
+Every message OnAir decodes, in every mode, is appended to a file in the folder below: one file per day per mode (for example onair-Inmarsat-C-2026-10-31.jsonl). Each record has the UTC time, mode, sender / id, frequency, signal quality and the message text with all decoded fields.	Kiekviena OnAir dekoduota žinutė, visuose režimuose, pridedama prie failo žemiau nurodytame aplanke: vienas failas per dieną kiekvienam režimui (pvz., onair-Inmarsat-C-2026-10-31.jsonl). Kiekvienas įrašas turi UTC laiką, režimą, siuntėją / ID, dažnį, signalo kokybę ir žinutės tekstą su visais dekoduotais laukais.
+a folder you can write to	aplankas, kuriame galite rašyti
+Use the default	Naudoti numatytąjį
+This is separate from the message database and from the UDP output (Settings > Server), which sends over the network and writes no file.	Tai atskira nuo žinučių duomenų bazės ir nuo UDP išvesties (Nustatymai > Serveris), kuri siunčia per tinklą ir failo nerašo.
+Choose what goes out. Voice entries are call records (who, which talkgroup), never audio. Encrypted traffic is not decoded, so nothing of it goes out.	Pasirinkite, ką siųsti. Balso įrašai yra skambučių įrašai (kas, kuri pokalbių grupė), niekada ne garsas. Šifruotas srautas nedekoduojamas, todėl jo niekas neišsiunčiama.
+At most this many events per second (0 = no limit)	Daugiausia tiek įvykių per sekundę (0 = be ribos)
+Saved messages	Įrašytos žinutės
+Dropped (queue full):	Atmesta (eilė pilna):
+over the rate limit:	viršijus ribą:
+The password and tokens are stored in the integrations folder of your data folder (readable by you only). They are never put into a log, a message or this window. Nothing is sent to the OnAir map by this window.	Slaptažodis ir raktai saugomi integracijų aplanke jūsų duomenų aplanke (skaitomi tik jums). Jie niekada nededami į žurnalą, žinutę ar šį langą. Šis langas nieko nesiunčia į OnAir žemėlapį.
+Integrations	Integracijos
+Send what OnAir decodes to other programs: MQTT (Home Assistant, Node-RED ...), a webhook or a file. Everything is off until you tick it and type the address.	Siųskite tai, ką OnAir dekoduoja, kitoms programoms: MQTT (Home Assistant, Node-RED ...), webhook ar failui. Viskas išjungta, kol nepažymėsite ir neįrašysite adreso.
+Save messages	Įrašyti žinutes
+MQTT	MQTT
+Webhook and file	Webhook ir failas
+NOW	DABAR
+%d min left	liko %d min
+NEXT	KITA
+no programme information for this channel in the guide	vadove nėra šio kanalo programos informacijos
+OnAir plays television that is streamed over the internet. It comes with no channels: add a playlist (M3U / M3U8) from your provider or another source you are allowed to use, or paste the address of one stream. You are responsible for what you open.	OnAir rodo per internetą transliuojamą televiziją. Kanalų su programa nėra: pridėkite grojaraštį (M3U / M3U8) iš savo tiekėjo ar kito šaltinio, kurį galite naudoti, arba įklijuokite vieno srauto adresą. Atsakote už tai, ką atidarote.
+Internet TV	Interneto TV
+Opens: playlists (M3U / M3U8, an address or a file); HLS streams (.m3u8, live or on demand, several bitrates, AES-128); MPEG-TS over http or https; udp:// and rtp:// (also multicast).	Atidaro: grojaraščius (M3U / M3U8, adresą ar failą); HLS srautus (.m3u8, tiesioginius ar pagal poreikį, kelis bitų srautus, AES-128); MPEG-TS per http ar https; udp:// ir rtp:// (taip pat multicast).
+Not yet: RTSP, DASH, fragmented MP4 (CMAF) HLS. Never: DRM protected streams (Widevine, PlayReady, FairPlay); OnAir tells you and stops.	Kol kas ne: RTSP, DASH, fragmentuotas MP4 (CMAF) HLS. Niekada: DRM apsaugoti srautai (Widevine, PlayReady, FairPlay); OnAir tai praneša ir sustoja.
+OnAir comes with no channels. You are responsible for what you open; use sources you may watch.	OnAir kanalų neturi. Atsakote už tai, ką atidarote; naudokite šaltinius, kuriuos galite žiūrėti.
+Free public channels: the community project iptv-org (github.com/iptv-org/iptv) keeps playlists of publicly available streams. This is a text pointer, nothing is fetched from it.	Nemokami viešieji kanalai: bendruomenės projektas iptv-org (github.com/iptv-org/iptv) saugo viešai prieinamų srautų grojaraščius. Tai tik tekstinė nuoroda; iš ten nieko neatsisiunčiama.
+If a stream says 403 or refuses to play, Advanced has User-Agent, Referer and headers. Details: docs/IPTV.md.	Jei srautas rodo 403 arba neleidžia groti, Išplėstiniuose yra User-Agent, Referer ir antraštės. Išsamiau: docs/IPTV.md.
+A playlist address is added to your lists and its channels shown on the right. A single stream (HLS .m3u8, MPEG-TS over http, udp:// or rtp://, also multicast) starts playing.	Grojaraščio adresas pridedamas prie jūsų sąrašų, o jo kanalai rodomi dešinėje. Vienas srautas (HLS .m3u8, MPEG-TS per http, udp:// ar rtp://, taip pat multicast) pradeda groti.
+Matched to the channels by their tvg-id. The playlist often names its own guide; it is filled in for you.	Sulyginama su kanalais pagal tvg-id. Grojaraštis dažnai nurodo savo vadovą; jis užpildomas jums.
+One per line, Name: value. For example Authorization or Cookie, if your provider gives you one.	Po vieną eilutėje: Pavadinimas: reikšmė. Pavyzdžiui, Authorization ar Cookie, jei tiekėjas jums duoda.
+By default OnAir refuses an https server whose certificate does not verify (self-signed, expired, wrong name) and shows the reason. Tick this to open it anyway.	Pagal numatytuosius OnAir atsisako https serverio, kurio sertifikatas nepatvirtinamas (savas, pasibaigęs, neteisingas vardas), ir parodo priežastį. Pažymėkite, kad vis tiek atidarytumėte.
+Pick a channel in the list on the right, or add a playlist or a stream address above.	Pasirinkite kanalą sąraše dešinėje arba pridėkite grojaraštį ar srauto adresą aukščiau.
+Press the ? button for what is supported and where to find free public channels.	Spauskite mygtuką ?, kad sužinotumėte, kas palaikoma ir kur rasti nemokamų viešųjų kanalų.
+No channels yet. Add a playlist on the left.	Kanalų dar nėra. Kairėje pridėkite grojaraštį.
+Set the receiver position (Settings) to see the satellites above you.	Nustatykite imtuvo padėtį (Nustatymai), kad matytumėte virš jūsų esančius palydovus.
+No Iridium elements in the TLE files: download them in View > Passes (the Iridium group), or paste them there.	TLE failuose nėra Iridium elementų: atsisiųskite juos Rodinys > Perėjimai (Iridium grupė) arba įklijuokite čia.
+Iridium satellites above the horizon (grey: not heard, green: identified)	Iridium palydovai virš horizonto (pilka: negirdėta, žalia: atpažinta)
+Receiver frequency error from the satellites:	Imtuvo dažnio paklaida pagal palydovus:
+The common offset between the measured and the predicted Doppler of the identified satellites: a free frequency calibration at 1.6 GHz.	Bendras nuokrypis tarp išmatuoto ir prognozuoto Doplerio atpažintiems palydovams: laisva dažnio kalibracija 1,6 GHz.
+Listening: a satellite is identified after a few ring alerts spread over 20 seconds or more.	Klausoma: palydovas atpažįstamas po kelių skambėjimo signalų, išsidėsčiusių per 20 sekundžių ar ilgiau.
+none identified yet	dar nieko neatpažinta
+Header #	Antraštė #
+Fit	Tinka
+probably	tikriausiai
+below horizon	žemiau horizonto
+Every ring alert with a position as a point, for Google Earth (KML) or a GPS app (GPX)	Kiekvienas skambėjimo signalas su padėtimi kaip taškas, Google Earth (KML) ar GPS programai (GPX)
+Pager	Pejdžeris
+Show the ACARS messages carried in short burst data here instead of the pager messages	Rodyti ACARS žinutes, perduodamas trumpais duomenų paketais, čia vietoj pejdžerio žinučių
+ACARS in short burst data (%llu packets)	ACARS trumpuose duomenų paketuose (%llu paketų)
+The ACARS screen (Iridium tabs) has the filters, the aircraft list and copy / save.	ACARS ekrane (Iridium kortelės) yra filtrai, lėktuvų sąrašas ir kopijavimas / įrašymas.
+Ring alerts	Skambėjimo signalai
+SBD	SBD
+Sky	Dangus
+Emergency warning: the broadcaster has set the alert start flag (TMCC)	Avarinis įspėjimas: transliuotojas nustatė įspėjimo pradžios žymę (TMCC)
+Each station whose beacon was valid since the receiver started: last heard, beacon frames and best SNR.	Kiekviena stotis, kurios signalas buvo galiojantis nuo imtuvo paleidimo: paskutinį kartą girdėta, signalo kadrai ir geriausias SNR.
+callsign	šaukinys
+last heard	paskutinį kartą girdėta
+beacons	signalai
+best SNR	geriausias SNR
+s ago	s prieš
+Auto-save pictures	Automatiškai įrašyti vaizdus
+Saves each picture as a PNG once every layer of its burst is received, into the data folder under kait, named by the time it was saved.	Kiekvienas vaizdas įrašomas kaip PNG, kai gaunamas visas jo sluoksnių rinkinys, į duomenų aplanką kait, pavadintas pagal įrašymo laiką.
+Before you use voice keys	Prieš naudodami balso raktus
+Not now	Ne dabar
+Passphrase	Slaptafrazė
+Your keys are locked with a passphrase. Type it to unlock them. Until then nothing is decrypted.	Jūsų raktai užrakinti slaptafraze. Įveskite ją, kad atrakintumėte. Kol tai nepadaryta, nieko neiššifruojama.
+Your keys are locked: the key file could not be opened with this computer's keychain.	Jūsų raktai užrakinti: raktų failo nepavyko atidaryti su šio kompiuterio raktų saugykla.
+Unlock	Atrakinti
+Name##k	Pavadinimas##k
+Protocol##k	Protokolas##k
+Algorithm##k	Algoritmas##k
+Hytera privacy is not an ETSI standard: the method follows the open-source DSD-FME. Enter your own key. It is checked against DSD-FME's algorithm only, not yet against a live Hytera call, and the DMR receiver does not apply it to live audio yet.	Hytera privatumas nėra ETSI standartas: metodas seka atvirojo kodo DSD-FME. Įveskite savo raktą. Jis tikrinamas tik pagal DSD-FME algoritmą, dar ne su tiesiogiu Hytera skambučiu, o DMR imtuvas jo dar netaiko tiesioginiam garsui.
+Key (hex)	Raktas (hex)
+Reveal##keyform	Rodyti##keyform
+Use this key for calls with (optional)	Naudoti šį raktą skambučiams su (neprivaloma)
+Leave blank to match any. A call that carries a key id uses only the keys with that id.	Palikite tuščią, kad tiktų bet kuris. Skambutis su raktų ID naudoja tik raktus su tuo ID.
+Key id##k	Raktų ID##k
+Algorithm id (e.g. 0x84)##k	Algoritmo ID (pvz., 0x84)##k
+Talkgroup##k	Pokalbių grupė##k
+Unit / radio id##k	Įrenginys / radijo ID##k
+NAC (P25)##k	NAC (P25)##k
+Colour code (DMR)##k	Spalvos kodas (DMR)##k
+Enabled##keyform	Įjungta##keyform
+Save key	Įrašyti raktą
+Delete the key	Ištrinti raktą
+This cannot be undone.	Tai neatšaukiama.
+Delete ALL voice keys?	Ištrinti VISUS balso raktus?
+Every key is removed from this computer. Export them first if you want a copy.	Visi raktai pašalinami iš šio kompiuterio. Jei norite kopijos, pirmiausia eksportuokite.
+Delete all keys	Ištrinti visus raktus
+This is an OnAir export locked with a passphrase. Type it to see what is inside.	Tai OnAir eksportas, užrakintas slaptafraze. Įveskite ją, kad pamatytumėte, kas viduje.
+to import	importuoti
+already there	jau yra
+problems	problemos
+Keys are shown masked. Nothing is imported until you press Import.	Raktai rodomi paslėpti. Nieko neimportuojama, kol nepaspausite Importuoti.
+No keys found in that file. Columns: name,protocol,algorithm,key,keyid,algid,talkgroup,unit,nac,cc,enabled	Tame faile raktų nerasta. Stulpeliai: name,protocol,algorithm,key,keyid,algid,talkgroup,unit,nac,cc,enabled
+Import	Importuoti
+Set a passphrase first.	Pirmiausia nustatykite slaptafrazę.
+Locked with a passphrase (.oavk)	Užrakinta slaptafraze (.oavk)
+Plain text CSV (not protected)	Paprastas tekstas CSV (neapsaugotas)
+Passphrase (8 or more characters)	Slaptafrazė (8 ar daugiau simbolių)
+Algorithm	Algoritmas
+Key id	Raktų ID
+Talkgroup / ID / NAC / CC	Pokalbių grupė / ID / NAC / CC
+Key	Raktas
+Hide	Slėpti
+Reveal	Rodyti
+Voice keys	Balso raktai
+protected by a passphrase	apsaugota slaptafraze
+protected by the 	apsaugota su 
+If you reset or wiped the keychain, the old key file cannot be opened any more. You can move it aside (it is kept as keys.oavk.discarded) and start a new store.	Jei iš naujo nustatėte ar išvalėte raktų saugyklą, senas raktų failas nebeatidaromas. Galite jį atidėti šalin (išsaugomas kaip keys.oavk.discarded) ir pradėti naują saugyklą.
+Move the old key file aside	Atidėti senąjį raktų failą šalin
+OnAir decrypts a call only with a key you add here. A call that names a key id uses only keys with that id; a call that does not is tried against your enabled keys for its protocol, in this order. OnAir never searches for a key.	OnAir iššifruoja skambutį tik su čia pridėtu raktu. Skambutis, nurodantis raktų ID, naudoja tik raktus su tuo ID; be jo bandomi jūsų įjungti tam protokolui skirti raktai šia tvarka. OnAir raktų niekada neieško.
+Choose a passphrase	Pasirinkite slaptafrazę
+This system has no keychain OnAir can use, so your keys are locked with a passphrase you type each time OnAir starts. If you forget it the keys cannot be recovered.	Šioje sistemoje nėra raktų saugyklos, kurią OnAir galėtų naudoti, todėl jūsų raktai užrakinami slaptafraze, kurią įvedate kiekvieną kartą paleidus OnAir. Jei ją pamiršite, raktų nebebus galima atkurti.
