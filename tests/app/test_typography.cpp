@@ -97,7 +97,7 @@ int main() {
             if (variant == typo::Classic) font = typo::loadEmbeddedMono(io, 13.f, nullptr);
             else { CHECK(typo::loadFonts(io, nullptr)); font = typo::fonts().regular; }
             for (ImFont* role : io.Fonts->Fonts) {
-                CHECK(role->Sources.Size == (chinese ? 2 : 1));
+                CHECK(role->Sources.Size == (chinese ? 3 : 2));
                 CHECK((role->Sources[0]->GlyphExcludeRanges != nullptr) == chinese);
                 CHECK(role->IsGlyphInFont(0x4e2d) == chinese);
             }

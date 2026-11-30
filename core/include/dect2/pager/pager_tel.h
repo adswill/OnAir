@@ -4,6 +4,7 @@
 // Pagers receiver telemetry, shared by the receiver and the UI.
 // The first members are copied into RxTelemetry (history plot, top bar): keep them and their meaning.
 #pragma once
+#include "dect2/pager/pager_hebrew.h"
 #include <cstdint>
 #include <cstdio>
 #include <memory>
@@ -105,9 +106,10 @@ inline const char* pocsagReadHowName(int h) {
     return h >= 0 && h <= kPocsagHowAddress ? n[h] : "?";
 }
 // National character sets for the 7-bit alphanumeric text. German (DIN 66003, used by German POCSAG networks): [ \\ ] { | } ~ are Ä Ö Ü ä ö ü ß.
-enum PagerCharset { kPagerCharAscii = 0, kPagerCharGerman = 1, kPagerCharsets = 2 };
-inline const char* pagerCharsetName(int c) { return c == kPagerCharGerman ? "German (ä ö ü ß)" : "ASCII"; }
+enum PagerCharset { kPagerCharAscii = 0, kPagerCharGerman = 1, kPagerCharHebrew = 2, kPagerCharsets = 3 };
+inline const char* pagerCharsetName(int c) { return c == kPagerCharGerman ? "German (ä ö ü ß)" : c == kPagerCharHebrew ? "Hebrew (Israel)" : "Latin"; }
 inline std::string pagerApplyCharset(const std::string& in, int cs) {
+    if (cs == kPagerCharHebrew) return hebrewToLogical(in);
     if (cs != kPagerCharGerman) return in;
     std::string o;
     o.reserve(in.size() + 4);
