@@ -13,8 +13,13 @@
 
 namespace dect2 {
 
+// One cell of a T2 delivery system descriptor (EN 300 468, layout as in the TSDuck parser): every centre frequency of the cell, MHz.
+struct SiT2Cell { int cellId = 0; std::vector<double> freqMhz; };
+
 struct SiTransponder {
     int onid = 0, tsid = 0;
+    int t2PlpId = -1, t2SystemId = -1;   // DVB-T2 only (descriptor 0x7F/0x04)
+    std::vector<SiT2Cell> t2Cells;       // every cell of the T2 descriptor, not only the first frequency
     int kind = 0;                 // 1 satellite (descriptor 0x43), 2 cable (0x44), 3 terrestrial (0x5A), 4 DVB-T2 (0x7F/0x04), 5 satellite S2X (0x7F/0x17)
     double freqMhz = 0;
     int pol = -1;                 // satellite: 0 linear horizontal, 1 linear vertical, 2 circular left, 3 circular right
@@ -51,7 +56,7 @@ struct SiBouquet {
 
 struct SiOtherService { int onid = 0, tsid = 0, sid = 0, type = 0; std::string name, provider; bool freeCa = false; int running = 0; };
 
-struct SiEitOther { int onid = 0, tsid = 0, sid = 0; uint32_t events = 0; int64_t first = 0, last = 0; std::string nowTitle; };
+struct SiEitOther { int onid = 0, tsid = 0, sid = 0; uint32_t events = 0; int64_t first = 0, last = 0; std::string nowTitle, nextTitle; };
 
 struct SiTimeOffset { std::string country; int region = 0; int offsetMin = 0; int64_t changeAt = 0; int nextOffsetMin = 0; };
 

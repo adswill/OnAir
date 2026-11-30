@@ -1194,6 +1194,9 @@ if(DECT2_BUILD_TESTS)
   add_executable(test_nit_rows tests/ease/test_nit_rows.cpp core/src/ease/nit.cpp core/src/tv/si_tables.cpp)   # the NIT consumer of DVB-S and DVB-C
   target_include_directories(test_nit_rows PRIVATE core/include)
   add_test(NAME nit_rows COMMAND test_nit_rows)
+  add_executable(test_gap_dvbt tests/tv/test_gap_dvbt.cpp core/src/tv/si_tables.cpp)   # data gap: T2 delivery cells and the following-event title of other-transport EIT
+  target_include_directories(test_gap_dvbt PRIVATE core/include)
+  add_test(NAME gap_dvbt COMMAND test_gap_dvbt)
   add_executable(test_mpt1327 tests/mpt1327/test_mpt1327.cpp)   # MPT1327 control channel: check code, address codewords, FFSK decoder, engine receiver
   target_link_libraries(test_mpt1327 PRIVATE dect2core)
   add_test(NAME mpt1327 COMMAND test_mpt1327)
