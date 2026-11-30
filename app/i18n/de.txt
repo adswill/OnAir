@@ -8055,3 +8055,153 @@ Cannot read that file (or it is larger than 64 MB).	Diese Datei kann nicht geles
 Import into: %s	Importieren in: %s
 line 	Zeile 
 Imported: 	Importiert: 
+Turn the picture upside down (key \\). Many stations are received with the picture the wrong way up.	Bild um 180 Grad drehen (Taste \\). Viele Sender kommen mit verkehrt herum stehendem Bild herein.
+#name or channel name	#Name oder Kanalname
+Dataset	Datensatz
+Version	Version
+Status / updated	Status / aktualisiert
+Credit	Quellenangabe
+View > Data packs	Ansicht > Datenpakete
+Folder...	Ordner...
+Really reset	Wirklich zurücksetzen
+Back to the bundled data: 	Zurück zu den mitgelieferten Daten: 
+Reset to bundled	Auf Mitgelieferte zurücksetzen
+Updates (off by default)	Aktualisierungen (standardmäßig aus)
+OnAir never fetches datasets by itself. With this switched on, the buttons below fetch a small manifest (manifest.json) from the sources you list, and only from them. Each file is checked against the sha256 and size in the manifest before it is installed. The data you imported yourself is never replaced without your click.	OnAir lädt Datensätze nie von selbst herunter. Ist dies eingeschaltet, holen die Schaltflächen unten ein kleines Manifest (manifest.json) nur von den Quellen, die Sie angeben. Jede Datei wird vor der Installation anhand von sha256 und Größe im Manifest geprüft. Selbst importierte Daten werden nie ohne Ihren Klick ersetzt.
+Allow update checks (my click only)	Aktualisierungsprüfung erlauben (nur auf meinen Klick)
+Offline mode	Offline-Modus
+No network access from this window while on	Kein Netzwerkzugriff aus diesem Fenster, solange eingeschaltet
+Sources (a manifest is read from <source>/manifest.json):	Quellen (ein Manifest wird aus <Quelle>/manifest.json gelesen):
+A source is https://host[/path], with no user name, query or spaces.	Eine Quelle ist https://Host[/Pfad], ohne Benutzername, Abfrage oder Leerzeichen.
+switch on 'Allow update checks' first	Zuerst „Aktualisierungsprüfung erlauben“ einschalten
+offline mode is on	Offline-Modus ist eingeschaltet
+Ignored (address outside your sources):	Ignoriert (Adresse außerhalb Ihrer Quellen):
+Manifest format (JSON): {"format":"onair-datasets-1","entries":[{"id","version","url","sha256","licence","size"}]}	Manifest-Format (JSON): {"format":"onair-datasets-1","entries":[{"id","version","url","sha256","licence","size"}]}
+The reference data OnAir uses. Your own file layered over a dataset wins over the bundled one (by key for lists), and Reset to bundled removes it again. Map tiles, satellite elements and station lists that you download are in View > Data packs.	Die Referenzdaten, die OnAir verwendet. Ihre eigene Datei über einem Datensatz hat Vorrang vor der mitgelieferten (bei Listen nach Schlüssel), und „Auf Mitgelieferte zurücksetzen“ entfernt sie wieder. Heruntergeladene Kartenkacheln, Satellitenelemente und Senderlisten finden Sie unter Ansicht > Datenpakete.
+Credits and licences of every dataset: Help > Credits (THIRD_PARTY.md). Data you import stays on your computer.	Quellenangaben und Lizenzen aller Datensätze: Hilfe > Quellenangaben (THIRD_PARTY.md). Importierte Daten bleiben auf Ihrem Computer.
+Datasets	Datensätze
+Huffman table loaded	Huffman-Tabelle geladen
+Experimental	Experimentell
+PACTOR-I is decoded from its public description only; no real recording was available. PACTOR-II, -III and -IV have their own modes (physical layer only: their coding is proprietary and not decoded).	PACTOR-I wird nur anhand der öffentlichen Beschreibung dekodiert; es stand keine echte Aufnahme zur Verfügung. PACTOR-II, -III und -IV haben eigene Modi (nur Physical Layer: ihre Codierung ist proprietär und wird nicht dekodiert).
+PACTOR has no calling frequency: these buttons only jump to the digital part of each band.	PACTOR hat keine Ruffrequenz: Diese Schaltflächen springen nur zum digitalen Teil jedes Bandes.
+CRC failed (kept for memory ARQ)	CRC fehlgeschlagen (für Memory-ARQ behalten)
+unproto / FEC repeat  	unproto / FEC-Wiederholung  
+repeat  	Wiederholung  
+memory ARQ  	Memory-ARQ  
+break-in  	Break-in  
+QRT  	QRT  
+Side	Seite
+no packets yet	noch keine Pakete
+Huffman table incomplete: unknown codes show as ~. Put the table of the public ARRL PACTOR page (Annex, section 9) in a file and load it:	Huffman-Tabelle unvollständig: unbekannte Codes erscheinen als ~. Legen Sie die Tabelle der öffentlichen ARRL-PACTOR-Seite (Anhang, Abschnitt 9) in eine Datei und laden Sie sie:
+could not read the table	Tabelle konnte nicht gelesen werden
+Seen as	Erkannt als
+speed level	Geschwindigkeitsstufe
+Detected from the signal only. The data cannot be decoded: PACTOR-II, -III and -IV are proprietary (SCS) and their coding is not public. The PACTOR-II / -III / -IV modes show the symbols.	Nur aus dem Signal erkannt. Die Daten können nicht dekodiert werden: PACTOR-II, -III und -IV sind proprietär (SCS) und ihre Codierung ist nicht öffentlich. Die Modi PACTOR-II / -III / -IV zeigen die Symbole.
+tone pair	Tonpaar
+control signals	Steuersignale
+repeats	Wiederholungen
+memory ARQ saves	Memory-ARQ-Rettungen
+changeovers	Umschaltungen
+connect packets	Verbindungspakete
+Physical layer only	Nur Physical Layer
+The channel coding of PACTOR-II, -III and -IV is proprietary (SCS) and not published. This mode finds the carriers, the symbol clock and the repeating frame structure and shows the symbols; it does not produce text.	Die Kanalcodierung von PACTOR-II, -III und -IV ist proprietär (SCS) und nicht veröffentlicht. Dieser Modus findet die Träger, den Symboltakt und die sich wiederholende Rahmenstruktur und zeigt die Symbole; er erzeugt keinen Text.
+The signal on the channel looks like	Das Signal auf dem Kanal sieht aus wie
+occupies about	belegt etwa
+clock line	Taktlinie
+constellation	Konstellation
+estimate, no equaliser	Schätzung, ohne Entzerrer
+analysis	Analyse
+frame repeats	Rahmenwiederholungen
+constant part	konstanter Teil
+none found yet	noch keiner gefunden
+Newest symbols: timing recovered and power normalised, no equaliser yet	Neueste Symbole: Timing wiederhergestellt und Leistung normiert, noch kein Entzerrer
+The newest phase steps of the first carriers (one digit per symbol, 0 to 3 = steps of 90 degrees in D-QPSK):	Die neuesten Phasenschritte der ersten Träger (eine Ziffer pro Symbol, 0 bis 3 = Schritte von 90 Grad in D-QPSK):
+analyses	Analysen
+with a signal	mit einem Signal
+Show only pages whose address, name or text contains this.	Nur Seiten anzeigen, deren Adresse, Name oder Text dies enthält.
+POCSAG + FLEX (both)	POCSAG + FLEX (beide)
+Decode POCSAG and FLEX at the same time on this channel, whichever mode entry is selected. They share one demodulator; only the channel you are tuned to is heard, so use it when a network or neighbouring channels carry both.	POCSAG und FLEX gleichzeitig auf diesem Kanal dekodieren, unabhängig vom gewählten Moduseintrag. Sie teilen sich einen Demodulator; gehört wird nur der eingestellte Kanal. Nutzen Sie dies, wenn ein Netz oder Nachbarkanäle beide senden.
+POCSAG is the ITU-R M.584 / CCIR Radiopaging Code No. 1 (RPC1): the same signal, so CCIR paging on the pager bands is decoded here at 512, 1200 and 2400 baud. The CCIR 5-tone selective calls are in the Tones mode.	POCSAG ist der ITU-R M.584 / CCIR Radiopaging Code No. 1 (RPC1): dasselbe Signal, daher wird CCIR-Funkruf auf den Pager-Bändern hier mit 512, 1200 und 2400 Baud dekodiert. Die CCIR-5-Ton-Selektivrufe finden sich im Modus Töne.
+Selective call tones (CCIR / ZVEI / EEA / EIA / DZVEI...)	Selektivrufe (CCIR / ZVEI / EEA / EIA / DZVEI...)
+Also decode five-tone sequential calls (CCIR, ZVEI1/2, EEA, EIA, DZVEI) on the same channel audio, alongside POCSAG and FLEX. They appear in the table with the standard in the Protocol column and the digits as the message.	Zusätzlich Fünf-Ton-Folgerufe (CCIR, ZVEI1/2, EEA, EIA, DZVEI) im selben Kanal-Audio dekodieren, neben POCSAG und FLEX. Sie erscheinen in der Tabelle mit dem Standard in der Spalte Protokoll und den Ziffern als Nachricht.
+Hide automatic pages	Automatische Seiten ausblenden
+Hides the capcodes that send the same text at a steady pace (test and keep-alive pages), as found in View > Insights > Pagers.	Blendet die Capcodes aus, die in gleichbleibendem Takt denselben Text senden (Test- und Keep-Alive-Seiten), wie sie unter Ansicht > Einblicke > Pager zu finden sind.
+Combine repeats	Wiederholungen zusammenführen
+Networks send a page more than once. When a copy has code words the error correction cannot repair, the same words from an earlier copy of the same page are used, so the message comes out complete. Pages made this way are marked.	Netze senden eine Seite mehrfach. Hat eine Kopie Codewörter, die die Fehlerkorrektur nicht reparieren kann, werden dieselben Wörter aus einer früheren Kopie derselben Seite verwendet, sodass die Nachricht vollständig wird. So entstandene Seiten sind markiert.
+Repair text	Text reparieren
+When a code word is lost, the missing characters are filled in from words this address sent before, but only when one reading clearly beats the others. Guessed characters are shown in colour and listed in the tooltip; characters that cannot be guessed stay as ?.	Geht ein Codewort verloren, werden die fehlenden Zeichen aus Wörtern ergänzt, die diese Adresse zuvor gesendet hat, aber nur, wenn eine Lesart die anderen deutlich schlägt. Erratene Zeichen werden farbig angezeigt und im Tooltipp aufgeführt; nicht erratbare Zeichen bleiben als ?.
+Read positions and fields	Positionen und Felder lesen
+Finds coordinates (decimal, degrees and minutes, UTM, MGRS) and place names from pager_places.csv (name,lat,lon per line) in the data folder, names the parts each address always sends, and groups pages of several addresses about one event. All of it stays on this computer.	Findet Koordinaten (Dezimal, Grad und Minuten, UTM, MGRS) und Ortsnamen aus pager_places.csv (Name,Breite,Länge je Zeile) im Datenordner, benennt die Teile, die jede Adresse immer sendet, und gruppiert Seiten mehrerer Adressen zu einem Ereignis. Alles bleibt auf diesem Computer.
+Include medical pages	Medizinische Seiten einbeziehen
+Off by default for privacy: pages that look medical are not analysed, grouped or learned from.	Standardmäßig aus Datenschutzgründen: Seiten, die medizinisch wirken, werden nicht analysiert, gruppiert oder gelernt.
+Name this address	Diese Adresse benennen
+Ignore this address	Diese Adresse ignorieren
+Right-click to ignore this address.	Rechtsklick, um diese Adresse zu ignorieren.
+Right-click to choose how pages to this address are read, or to ignore it.	Rechtsklick, um festzulegen, wie Seiten an diese Adresse gelesen werden, oder um sie zu ignorieren.
+Repaired from %d copies of this page: code words lost in this copy were taken from an earlier one.	Aus %d Kopien dieser Seite repariert: In dieser Kopie verlorene Codewörter wurden aus einer früheren übernommen.
+Show ignored	Ignorierte anzeigen
+Ignored pages are shown	Ignorierte Seiten werden angezeigt
+Hide ignored	Ignorierte ausblenden
+Ignore list	Ignorierliste
+Capcodes (RICs) whose pages are hidden from Messages, separated by spaces or commas; a range like 2000-2099. Works for POCSAG and FLEX. The pages are still received.	Capcodes (RICs), deren Seiten aus Nachrichten ausgeblendet werden, durch Leerzeichen oder Kommas getrennt; ein Bereich wie 2000-2099. Gilt für POCSAG und FLEX. Die Seiten werden weiterhin empfangen.
+Import names...	Namen importieren...
+Could not read the file	Datei konnte nicht gelesen werden
+added	hinzugefügt
+replaced	ersetzt
+Load capcode names from a CSV file: columns capcode (or a range like 1000-1099), name, category, protocol (POCSAG, FLEX or empty for both). Semicolon or tab separated files work too. Names with the same capcode and protocol are replaced, the rest stay.	Capcode-Namen aus einer CSV-Datei laden: Spalten capcode (oder ein Bereich wie 1000-1099), name, category, protocol (POCSAG, FLEX oder leer für beide). Dateien mit Semikolon oder Tabulator funktionieren ebenfalls. Namen mit gleichem Capcode und Protokoll werden ersetzt, der Rest bleibt.
+Export names...	Namen exportieren...
+Could not write the file	Datei konnte nicht geschrieben werden
+Save the capcode names as a CSV file (opens in a spreadsheet).	Die Capcode-Namen als CSV-Datei speichern (öffnet sich in einer Tabellenkalkulation).
+Clear names	Namen löschen
+Find pagers	Pager finden
+No known pager frequencies for your region.	Keine bekannten Pager-Frequenzen für Ihre Region.
+Listens 20 s on each known pager frequency of your region and stops where a page is decoded.	Hört 20 s auf jeder bekannten Pager-Frequenz Ihrer Region und hält an, wo eine Seite dekodiert wird.
+Stop finding	Suche beenden
+Found pages here.	Hier wurden Seiten gefunden.
+No pages heard on the known frequencies.	Auf den bekannten Frequenzen wurden keine Seiten empfangen.
+Listening on %.4f MHz (%d of %d).	Hört auf %.4f MHz (%d von %d).
+Nothing heard yet. Your radio is wide enough to decode every pager carrier in its band at once.	Noch nichts empfangen. Ihr Empfänger ist breit genug, um jeden Pager-Träger seines Bandes gleichzeitig zu dekodieren.
+Turn on Whole span	Ganzes Band einschalten
+Scan the span for pagers	Band nach Pagern absuchen
+Looks at every 25 kHz channel of the capture for a minute and a half and lists those that send POCSAG or FLEX with their speed and page count. Click a row to tune to it.	Sieht eineinhalb Minuten lang jeden 25-kHz-Kanal der Aufnahme an und listet die auf, die POCSAG oder FLEX senden, mit Geschwindigkeit und Seitenzahl. Klicken Sie auf eine Zeile, um darauf abzustimmen.
+Scan finished (%.0f s of signal).	Suche beendet (%.0f s Signal).
+Scanning the span: %.0f s of signal. Pages come in bursts, so give it a minute.	Band wird abgesucht: %.0f s Signal. Seiten kommen in Schüben, also etwas Geduld.
+Frequency MHz	Frequenz MHz
+Pages	Seiten
+no pages yet	noch keine Seiten
+least attenuation: this radio sets its own level	geringste Dämpfung: dieser Empfänger setzt seinen Pegel selbst
+can be damaged by strong signals	kann durch starke Signale beschädigt werden
+The amp can fry itself on strong signals while it is on. Leave it off unless the antenna is weak and nothing strong is near.	Der Verstärker kann sich bei starken Signalen selbst zerstören, solange er eingeschaltet ist. Lassen Sie ihn aus, außer die Antenne ist schwach und es gibt keine starken Signale in der Nähe.
+IP datagrams	IP-Datagramme
+Write them to a pcap file	In eine pcap-Datei schreiben
+Every IP packet (DVB-H MPE, DVB-C2 GSE) goes to broadcast_ip.pcap in the data folder (libpcap, link type RAW). Open it in Wireshark. Switching it on again starts a new file.	Jedes IP-Paket (DVB-H MPE, DVB-C2 GSE) geht in broadcast_ip.pcap im Datenordner (libpcap, Link-Typ RAW). Öffnen Sie es in Wireshark. Erneutes Einschalten startet eine neue Datei.
+port	Port
+whole IP packets (not just the UDP payload)	ganze IP-Pakete (nicht nur die UDP-Nutzlast)
+Off: the payload of each UDP datagram goes to the address, so a player can open udp://@:port (port 0 keeps each datagram's own port). On: every IP packet is sent whole, for an analyser.	Aus: Die Nutzlast jedes UDP-Datagramms geht an die Adresse, sodass ein Player udp://@:Port öffnen kann (Port 0 behält den eigenen Port jedes Datagramms). Ein: Jedes IP-Paket wird ganz gesendet, für einen Analysator.
+forward	weiterleiten
+pcap: %llu packets, %.1f MB in %s	pcap: %llu Pakete, %.1f MB in %s
+UDP: %llu datagrams to %s:%d, %llu not UDP, %llu send errors	UDP: %llu Datagramme an %s:%d, %llu kein UDP, %llu Sendefehler
+the L1 signalling part 2 has not been decoded yet	der L1-Signalisierungsteil 2 wurde noch nicht dekodiert
+data slice %d PLP %d: %s %s, payload %s	Datenslice %d PLP %d: %s %s, Nutzlast %s
+density	Dichte
+clusters	Cluster
+no errors	keine Fehler
+Satellite by its own network table:	Satellit über seine eigene Netztabelle:
+transponders	Transponder
+guide of other transport streams (EIT other)	Programmführer anderer Transportströme (EIT other)
+voice noise remover	Sprach-Rauschunterdrückung
+Voice noise remover (neural)	Sprach-Rauschunterdrückung (neuronal)
+Removes steady background noise from speech with a small neural network (RNNoise). For voice only: it treats music and data tones as noise. Adds about 20 ms of delay.	Entfernt gleichmäßiges Hintergrundrauschen aus Sprache mit einem kleinen neuronalen Netz (RNNoise). Nur für Sprache: Musik und Datentöne werden als Rauschen behandelt. Fügt etwa 20 ms Verzögerung hinzu.
+Removes steady background noise from speech with a small neural network (RNNoise). For voice only: it treats music and data tones as noise, so leave it off for those. Adds about 20 ms of delay.	Entfernt gleichmäßiges Hintergrundrauschen aus Sprache mit einem kleinen neuronalen Netz (RNNoise). Nur für Sprache: Musik und Datentöne werden als Rauschen behandelt, schalten Sie es dafür aus. Fügt etwa 20 ms Verzögerung hinzu.
+Type the exact frequency in Hz (20 to 20000).	Genaue Frequenz in Hz eingeben (20 bis 20000).
+Remove CTCSS/DCS tone	CTCSS/DCS-Ton entfernen
+Cuts the sub-audible tone (CTCSS 67 to 254 Hz, DCS) that two-way radios send under the voice, with a steep 300 Hz high-pass like the radios use. Leave it off for music.	Schneidet den unhörbaren Ton (CTCSS 67 bis 254 Hz, DCS) ab, den Funkgeräte unter der Sprache senden, mit einem steilen 300-Hz-Hochpass wie in den Geräten. Für Musik ausschalten.
+Record audio (WAV)	Audio aufnehmen (WAV)
+only while the squelch is open	nur bei geöffneter Rauschsperre
+Nothing is written to the recording while the squelch holds the sound off.	Nichts wird aufgenommen, solange die Rauschsperre den Ton stummschaltet.
+Swap L/R	L/R tauschen
+Left only	Nur links
+Right only	Nur rechts
+SNR (noise)	SNR (Rauschen)
+DCS code	DCS-Code
+Flat	Flach
