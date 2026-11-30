@@ -104,8 +104,8 @@ struct HopPlan {
 HopPlan planHops(const SweepConfig& c, double sourceRateHz);
 
 // Gain flattening for contiguous hops (SweepConfig::flattenHops): hop h is hopBins wide. Returns the dB offset of each hop, averaging to zero, so that
-// its lower edge meets the upper edge of the hop before it. The step is the median over edgeBins bins each side of the seam, so one strong signal
-// on a seam does not move it. Fewer than two hops give zeros.
+// its lower edge meets the upper edge of the hop before it. The step is a trimmed mean over edgeBins bins each side of the seam, so one strong signal
+// on a seam does not move it and the noise of a single bin does not either. Fewer than two hops give zeros.
 std::vector<float> flattenHopGains(const std::vector<float>& db, size_t hopBins, size_t edgeBins);
 
 // One complete sweep. false: cancelled or the source failed (err)

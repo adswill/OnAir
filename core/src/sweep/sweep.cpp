@@ -125,8 +125,11 @@ std::vector<float> flattenHopGains(const std::vector<float>& db, size_t hopBins,
         const size_t seam = (h + 1) * hopBins;   // first bin of hop h + 1; the bin before it is the last of hop h
         std::vector<float> d(e);
         for (size_t k = 0; k < e; k++) d[k] = db[seam + k] - db[seam - 1 - k];   // the bins k steps either side of the seam
-        std::nth_element(d.begin(), d.begin() + e / 2, d.end());
-        off[h + 1] = off[h] - d[e / 2];   // hop h + 1 moves so that its side of the seam meets hop h
+        std::sort(d.begin(), d.end());
+        const size_t t = e / 4;   // trimmed mean: the t lowest and t highest steps are dropped (a signal on the seam), the rest averaged
+        float sum = 0;
+        for (size_t k = t; k < e - t; k++) sum += d[k];
+        off[h + 1] = off[h] - sum / (float)(e - 2 * t);   // hop h + 1 moves so that its side of the seam meets hop h
     }
     float mean = 0;
     for (float v : off) mean += v;
