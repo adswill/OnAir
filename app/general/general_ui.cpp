@@ -1220,9 +1220,9 @@ float generalDemodChip(App& a) {
     return end;
 }
 
-void (*generalScanHook)(App&) = nullptr;       // set by the scan (feat49-genscan); until then the key does nothing
+void (*generalScanHook)(App&) = nullptr;       // set by the scan bar (general_scan_ui.cpp); null does nothing
 void (*generalLockoutHook)(App&) = nullptr;
-void (*generalBookmarkHook)(App&) = nullptr;   // set by the bookmarks (feat49-bookmarks: memoryStoreQuick)
+void (*generalBookmarkHook)(App&) = nullptr;   // set by the scan bar to memoryStoreQuick
 
 void generalShortcuts(App& a) { load(); shortcuts(); bandKeys(a); }
 

@@ -19,6 +19,9 @@ namespace {
 genscan::Scan gScan;
 genscan::Settings gSet;
 std::string gKey, gNote;      // the mode key the scan runs in; a plain note under the bar (nothing to scan, fell back ...)
+bool gKeyToggle = false, gKeyLock = false;   // the / and L keys (generalShortcuts), handled on the next frame of the bar
+void keyToggle(App&) { gKeyToggle = true; }
+void keyLock(App&) { gKeyLock = true; }
 
 std::string keyOf(const App& a) {
     for (int i = 0; i < kNumModes; i++) if (modeSelected(a, kModes[i])) return scanModeKey(kModes[i]);
@@ -73,6 +76,9 @@ void generalScanBar(App& a) {
     ImGui::TextDisabled("%s", tr("Scan"));
     ImGui::SameLine(0, 6 * gUi);
     const bool running = gScan.running();
+    generalScanHook = keyToggle; generalLockoutHook = keyLock; generalBookmarkHook = memoryStoreQuick;
+    const bool keyStart = gKeyToggle && !running, keyStop = gKeyToggle && running, keyLockNow = gKeyLock && running;
+    gKeyToggle = gKeyLock = false;
     const std::vector<genscan::Mem> all = scanMemories();
     ImGui::BeginDisabled(running || all.empty());
     char l[64];
@@ -96,7 +102,7 @@ void generalScanBar(App& a) {
     double lo = 0, hi = 0, bstep = 0; std::string bname;
     const bool haveBand = bandPlanBoundsAt(a, generalListenHz(a), lo, hi, bstep, bname);
     ImGui::BeginDisabled(running || !haveBand);
-    if (ImGui::SmallButton(tr("Scan this band"))) {
+    if (ImGui::SmallButton(tr("Scan this band")) || (keyStart && haveBand)) {
         gNote.clear(); gKey = key;
         const genscan::BandRange b = genscan::bandRange(lo, hi, (bstep > 0 ? bstep : stepHz) / 1e3);
         if (!gScan.startBand(b, key, gSet, now)) gNote = "This band cannot be scanned.";
@@ -106,9 +112,9 @@ void generalScanBar(App& a) {
     if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) wrapTooltip(380 * gUi, haveBand ? tr("Steps through the band the VFO is in, from the band plan, at its channel spacing.") : tr("The VFO is not inside a band of the active band plan."));
     ImGui::SameLine(0, 4 * gUi);
     ImGui::BeginDisabled(!running);
-    if (ImGui::SmallButton(tr("Stop"))) { gScan.stop(); gNote.clear(); }
+    if (ImGui::SmallButton(tr("Stop")) || keyStop) { gScan.stop(); gNote.clear(); }
     ImGui::SameLine(0, 4 * gUi);
-    if (ImGui::SmallButton(tr("Lock out"))) {
+    if (ImGui::SmallButton(tr("Lock out")) || keyLockNow) {
         const double f = gScan.target().mhz;
         const bool mem = gScan.what == genscan::What::Memories;
         if (gScan.lockout(now)) tuneTo(a, gScan.target().mhz); else gNote = "Nothing left to scan.";
