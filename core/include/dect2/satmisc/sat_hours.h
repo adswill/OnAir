@@ -55,7 +55,7 @@ struct HourProfile {
         for (const auto& [name, bins] : chans_) {
             for (char c : name) s += (c == '\t' || c == '\n' || c == '\r') ? ' ' : c;
             s += '\t';
-            for (int h = 0; h < kHours; h++) { snprintf(b, sizeof b, h ? " %.1f" : "%.1f", bins[(size_t)h]); s += b; }
+            for (int h = 0; h < kHours; h++) { snprintf(b, sizeof b, h ? " %.3f" : "%.3f", bins[(size_t)h]); s += b; }
             s += '\n';
         }
         return s;
