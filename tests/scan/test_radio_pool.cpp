@@ -4,7 +4,10 @@
 // Scan radio pool: roles, catch dispatch, parking, loss, queue order (core/include/dect2/scan/radio_pool.h).
 #include "dect2/scan/radio_pool.h"
 #include "dect2/scan/session.h"
+#include "dect2/sweep/sweep.h"
 #include <cstdio>
+#include <string>
+#include <vector>
 using namespace dect2::scan;
 static int fails = 0;
 static void check(bool ok, const char* w) { if (!ok) { printf("FAIL: %s\n", w); fails++; } }
@@ -99,6 +102,36 @@ static void queueByPriority() {
     p.release(2);
     check(p.find(2)->task.freqHz == 102e6, "then the rest");
 }
+// records every retune the pool asks of a radio; capture is not used by the pool
+struct FakeSource : dect2::sweep::SweepSource {
+    std::vector<double> tunes;
+    bool ok = true;
+    bool retune(double centerHz, std::string&) override { tunes.push_back(centerHz); return ok; }
+    size_t capture(dect2::cf32*, size_t) override { return 0; }
+    double sampleRate() const override { return 2e6; }
+};
+static void PoolRetunesListener() {
+    RadioPool p;
+    FakeSource scanSrc, listenSrc;
+    p.addRadio(1, caps(20e6, 1)); p.addRadio(2, caps(2e6, 5));
+    p.setSource(1, &scanSrc); p.setSource(2, &listenSrc);
+    p.onCatch(mk(118e6));                                   // listener takes it
+    check(listenSrc.tunes.size() == 1 && listenSrc.tunes[0] == 118e6, "listener retuned to the catch");
+    check(scanSrc.tunes.empty() && p.find(2)->lastRetuneOk, "scanner not retuned, retune result kept");
+    p.onCatch(mk(119e6));                                   // listener busy: scanner parks on it
+    check(scanSrc.tunes.size() == 1 && scanSrc.tunes[0] == 119e6, "parked scanner retuned");
+    p.onCatch(mk(120e6));                                   // nothing free: queued
+    p.release(2);                                           // queue drains onto the listener
+    check(listenSrc.tunes.size() == 2 && listenSrc.tunes[1] == 120e6, "queued catch retunes on drain");
+    listenSrc.ok = false;
+    p.release(2);
+    p.onCatch(mk(122e6));
+    check(listenSrc.tunes.back() == 122e6 && !p.find(2)->lastRetuneOk, "failed retune is reported");
+    RadioPool q;                                            // no source attached: model only, no retune
+    q.addRadio(1, caps(20e6, 1));
+    q.onCatch(mk(118e6));
+    check(q.find(1)->busy && !q.find(1)->lastRetuneOk, "radio without source is model only");
+}
 static void sessionBasics() {
     ScanSession s;
     s.addRadio(1); s.addRadio(1); s.addBand({118e6, 137e6, 25e3, "am"});
@@ -109,7 +142,7 @@ static void sessionBasics() {
 }
 int main() {
     rolesAutoAssign(); catchGoesToFreeListener(); dataModeGoesToDecoder(); noFreeListenerParksScanner();
-    outOfRangeSkipped(); releaseOnLoss(); queueByPriority(); sessionBasics();
+    outOfRangeSkipped(); releaseOnLoss(); queueByPriority(); PoolRetunesListener(); sessionBasics();
     if (!fails) printf("OK\n");
     return fails ? 1 : 0;
 }
