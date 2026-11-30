@@ -21,6 +21,9 @@ struct CellMbmsArea { int areaId = 0, nonMbsfnSymbols = 1, notificationIndicator
 // One LTE cell, keyed by its frequency and physical cell id
 struct CellGeranGroup { int band = 0, startArfcn = 0, cellReselPrio = -1, qRxLevMinDbm = 0; std::vector<int> arfcns; };   // SIB7 carrier group
 
+// SIB14 extended access barring for one PLMN (or the common one): category 0 a, 1 b, 2 c; barring = 10-bit AC bitmap (AC 0 is the MSB)
+struct CellEab { bool present = false; int category = 0, barring = 0; };
+
 struct CellTower {
     // found by the synchronisation signals and the MIB
     double freqHz = 0;            // the carrier (the raster frequency when the radio's frequency is known, else the offset from the dial)
@@ -76,6 +79,11 @@ struct CellTower {
     // SIB13
     bool hasSib13 = false;
     std::vector<CellMbmsArea> mbms;         // SIB13 MBSFN (MBMS) areas and their MCCH schedule
+    // SIB14: extended access barring (EAB), the common set or one entry per SIB1 PLMN
+    bool hasSib14 = false, eabCommon = false;
+    CellEab eabCommonCfg;
+    std::vector<CellEab> eabPlmns;          // same order as plmns; present false: this PLMN has no eab-Config
+    int eabPerRsrp = -1;                    // eab-PerRSRP: 0 thresh0 .. 3 thresh3, -1 absent
     std::vector<int> sibsSeen;              // SIB numbers decoded (1 = SIB1)
     std::string hnbName;                    // SIB9
     bool hasTime = false; int64_t utcSec = 0; int dst = -1, leapSeconds = -128, localOffsetQh = -64;   // SIB16
@@ -90,6 +98,16 @@ struct CellTower {
 // A 5G Broadcast (FeMBMS) carrier: its PBCH holds a MIB-MBMS, so nRb is the dl-Bandwidth-MBMS in resource blocks and there are no antenna ports (ports 0).
 inline bool cellMbms(const CellTower& c) { return c.hasMib && c.ports == 0 && c.nRb > 0; }
 inline double cellBwMhz(const CellTower& c) { switch (c.nRb) { case 6: return 1.4; case 15: return 3; case 25: return 5; case 50: return 10; case 75: return 15; case 100: return 20; default: return c.nRb * 0.2; } }
+// EAB barring bitmap as text: the barred access classes, "AC 0, 7, 9" (AC 0 is the most significant of the 10 bits), "none" when no bit is set
+inline std::string cellEabAcText(int bitmap) {
+    std::string t;
+    for (int ac = 0; ac < 10; ac++) if ((bitmap >> (9 - ac)) & 1) t += (t.empty() ? "AC " : ", ") + std::to_string(ac);
+    return t.empty() ? std::string("none") : t;
+}
+// EAB category as the letter of 36.331 (a, b, c); anything else is shown as the raw number
+inline std::string cellEabCategoryName(int category) {
+    return category == 0 ? "a" : category == 1 ? "b" : category == 2 ? "c" : std::to_string(category);
+}
 
 // A public warning read from SIB10/11/12: the same message from several cells is one entry
 struct CellWarning { int64_t wallTime = 0; double sec = 0; int pci = -1, cells = 1, sib = 12; std::string plmn, category, text, lang; uint32_t messageId = 0, serial = 0; bool etws = false; };
