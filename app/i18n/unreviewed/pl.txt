@@ -602,3 +602,324 @@ Spectrum detail: normal
 Spectrum detail: fine
 Spectrum detail: finest
 How finely the narrowband spectrum and waterfall are resolved: fine has half the bin width of normal, finest a quarter, so CW and digital carriers stand out and close stations separate. Costs a little more CPU, and the lock restarts when you change it.
+ATSC 8-VSB receiver
+Hide this radio
+Hidden radios (click to show)
+Search the network for radios
+Group radios…
+Add Hamlib rig…
+Rig link lost, reconnecting:
+Advanced: hide
+Set the gain by hand. Touching a gain turns Auto off.
+The radio's overall gain
+The RF amplifier's gain (the radio sets it in 8 dB steps)
+The baseband gain after the mixer (2 dB steps)
+Corrections
+DC spike
+What to do about the radio's own spike in the middle of the spectrum
+Antenna power
+GNSS antennas
+Look for ANAN / OpenHPSDR radios on this computer's networks again
+searching for ANAN / OpenHPSDR radios…
+No ANAN / OpenHPSDR radio answered: type its address.
+No Red Pitaya answered: type its address.
+No Hermes Lite 2 answered: type its address.
+About the search
+Is the radio on, and does it run Protocol 2 firmware? The search only looks on this computer's networks.
+Is its SDR transceiver app running? The search only looks on this computer's networks.
+The search only looks on this computer's networks. Is the radio on?
+Device string
+Device string help
+About adding a PlutoSDR
+About SDR++ server
+About nRSP-ST
+About TCI
+blank for the usual /ws/
+About OpenWebRX
+About this stream
+Skip bytes
+About raw streams
+About KiwiSDR
+KiwiSDR, Web-888 and UberSDR all speak the KiwiSDR protocol (UberSDR through its KiwiSDR-compatible endpoint), so they all connect here.
+About public receivers
+About remote drivers
+Server setup
+Search: r8600, icom, 3079 …
+Click, then type part of the name (r8600, icom, ft-991) or the Hamlib number (3079) to filter the list.
+The Hamlib model number (rigctl -l), typed directly. IC-R8600 is 3079, IC-7300 is 3073, 2 is a rigctld on the network.
+This Hamlib has no model with that number.
+Driver status
+choose a port
+No serial ports found: plug the rig in and press Refresh.
+Network (rigctld) …
+Look for serial ports again (after plugging the rig in).
+Port or address
+Type it by hand if the list does not show your port. host:port is for a rigctld (model 2) on this or another computer.
+A host:port address needs model 2 (rigctld), not this serial rig.
+The speed in the rig's own menu must match (Icom: CI-V baud rate). Data bits 
+stop bits 
+ are set from the model.
+None (CAT only)
+Sound card
+The sound card the rig's audio or IQ comes in on (the rig's USB audio, a VAC or a line input). None: CAT control only, silence as IQ.
+Choose the rig's port or type its address.
+Added rigs (listed with the others)
+Rig connected:
+Hamlib rigs
+This build has no Hamlib. Rebuild with -DDECT2_HAVE_HAMLIB=ON after installing Hamlib.
+About CAT radios
+A radio controlled over CAT (an Icom IC-R8600, an IC-7300, a rigctld on the network): OnAir and the rig follow each other's frequency and mode. IQ or audio comes from a sound card. OnAir never transmits through this.
+Hamlib + audio
+Hamlib follows the rig's frequency and mode both ways; IQ or audio is captured at the sound card's rate.
+radio runs at %s
+The radio is running at %s; %s was asked for. The driver rounded the rate, or OnAir runs the radio faster on purpose (offset tuning away from the DC spike, Decimate in OnAir) and brings it back to the asked rate itself.
+The radio's sample rate for this mode, remembered for this radio. The standard rate is the mode's own; tick Custom to choose any rate: the ones the radio lists, or a typed one that goes to the driver as it is. A rate the radio does not list, or below what the decoder needs, only gets a warning.
+Custom##srcustom
+content
+built-in
+Built-in
+Picture file
+no file
+built-in sound
+your sound
+Audio file...
+Clear##saud
+the video's own
+File info
+The centre frequency and the rate of the recording. The spectrum stays on the centre; the tune box moves across the recorded band.
+Centre frequency (MHz)
+Auto-detect
+Reads the rate, format and centre from the SigMF / BLUE / WAV header, else from the file name (for example 100.5MHz_2Msps).
+Ignore DC spike
+A notch at the recording's centre in front of the demodulator: the SDR's own DC spike / LO leakage does not reach the signal. The spectrum still shows the spike.
+Hamlib CAT
+Frequency and mode go to the rig over the serial port. Set a sound card id when adding the rig for IQ or a speaker tap; leave it empty for CAT-only (silence IQ).
+Unified
+Unified: the spectrum and waterfall stay on screen above the decoded views (F6 folds them)
+Look
+Dev A
+Dev B
+Studio
+Mono Pro
+Daylight
+Talk to EchoLink stations, links, repeaters and conferences over the Internet
+Packets of a mode in Wireshark: capture interface, pcapng files and GSMTAP
+An ESP32 board (with an nRF24L01+ module) on USB: receive nRF24 packets, Bluetooth LE and WiFi networks; transmit behind the Arm switch
+Blind analysis of an unknown digital signal from the spectrum or a recording, stage by stage with confidences, a bit viewer and a Mode Builder export
+Build a decoder without code: describe the modulation, sync word, frame, FEC, CRC and fields, test it on a recording, add it to the mode list
+Make a transmit signal as a file: spectrum, waterfall, measurements and a decoder check. No radio, nothing is transmitted
+Encode a camera, a still picture or a video file with an overlay into an MPEG transport stream: a .ts file or a UDP / RTP stream (port 5000)
+Send decoded events (aircraft, ships, APRS, pagers, sondes ...) to an MQTT broker, Home Assistant, a webhook or a JSON-lines file. Off until you set it up
+Finds SSB voice on the span and organises it into conversations you can just listen to: auto-listen, record, timeline
+Reference data (frequency lists, airports, band plans): source, licence, your own files over the bundled ones, opt-in updates
+Design and model wire antennas: templates, impedance and SWR across a band, radiation pattern, optimiser, calculators
+One box for a call sign, ICAO address, MMSI or frequency, across the history of every mode
+What your decodes show: who hears you, antenna pattern, APRS health, talkgroup busy hours, trunk load, automatic pages, overdue broadcasts
+Your radios and antennas, entered once: modes pick the right ones and the mode list shows what can be received
+Verbose
+Adds USB transfer counts, bytes per second, stall restarts and frame times to the log.
+Save log...
+This mode is too slow for this computer: samples are being dropped. Try a lower sample rate or a narrower mode.
+load
+The receiver is running; the word follows the mode's lock
+A channel scan has the radio
+The receiver is stopped: press Start (Space)
+The listening frequency, to the hertz
+The time, as set in Settings > Time display
+Timed jobs and satellite passes: tune the radio, record audio, IQ or the log, then put everything back
+Every recording in one list: search, play, trim, convert, tag, delete with undo, and a size budget per folder
+Blind analysis of an unknown digital signal: select it on the spectrum (Identify or Shift+drag) or load a recording
+Make a transmit signal as a file, with spectrum, waterfall, measurements and a decoder check. No radio, nothing is transmitted.
+Browse, install and update plugins from the signed plugin registry. Nothing is fetched until you ask.
+Where a transmitter can be received: predicted SNR on the map from power, frequency, time and the SNR you need. No terrain.
+Your own decryption keys for digital voice (P25, NXDN). Nothing is decrypted without a key you add.
+Measure this radio's frequency error (ppm) against an FM station, an ATSC pilot, a time-signal carrier, or by typing what you see
+Screen arrangement
+Try the new layout: the spectrum and waterfall stay on screen above the decoded views
+Fit panels to their content
+The list on the right and the lower row take only the room they need: an empty row is hidden, a small plot moves beside the list, a list of a line or two becomes a strip over the spectrum. Off: the fixed sizes.
+Theme
+Colour scheme
+Dev A (graphite)
+Dev B (terminal green)
+Studio (slate, rounded)
+Mono Pro (OLED, amber)
+Daylight (light, blue)
+Controls (keys and mouse) ...
+What the mouse wheel, keys and extra mouse buttons do on the spectrum and waterfall: zoom, tune, pan, step size, shortcuts
+Power and system
+Adds USB transfer counts, bytes per second, stall detections and restarts and frame times to the log. For bug reports: switch it on, reproduce the problem, then Save bug report (Diagnostics).
+Low power mode: off
+Low power mode: automatic (on battery or hot)
+Low power mode: always
+While it applies: the spectrum and telemetry update less often, the window redraws at 30 fps when you type and at 10 fps behind other windows. A playing TV picture keeps its frame rate.
+Save power when hidden: off
+Save power when hidden: on battery
+Save power when hidden: always
+While the window is minimised or hidden: the spectrum and telemetry update a few times a second and scans wait. Decoding and audio go on.
+Back to the default interface: the new interface with classic panels, the Sidebar arrangement, no docking, no touch mode
+Forgets the saved window positions of every mode and the sizes of the panels
+Fill the display, hiding the taskbar (F11 or Alt+Enter). The same shortcut leaves it.
+Exit program
+Browse all modes...
+Modes shown...
+Setup and lessons
+Run setup again
+Continue the lessons
+Moved: use Signal check (was Checkup)
+Moved: use the (?) tips (was Concepts glossary)
+Guided tours
+This computer, the minimum requirements and which video and audio formats work here
+Voice codecs
+Voice monitor
+Choose a mode...
+Record the radio signal (IQ)
+How far the listening frequency is from the radio's centre frequency
+The bandwidth of the mode's channel filter (Reset this mode puts the default back)
+Ham voice
+Click: tune
+Amateur voice by the IARU band plan of your region: lower sideband below 10 MHz, upper sideband above (60 m upper), FM for the 10 m, 6 m, 2 m and 70 cm segments. A click tunes the segment's calling or middle frequency and sets the demodulator and filter. The segments are the IARU plans; your country's plan can be narrower. 30 m has no voice; 11 m is CB, not amateur. The region follows your locator (Ham setup, receiver position or setup location); choose it by hand under Advanced. See docs/ham-voice.md.
+Advanced##hvadv
+Region##hvreg
+Advanced##gwfmadv
+Mono##gwfmmono
+Zero beat
+Auto quality
+Noise: auto
+Noise: off
+Noise: gentle
+Noise: strong
+Enhanced treble
+Detector: auto
+Synchronous
+Sync upper only
+Sync lower only
+Use the 4.0 layout
+Auto from the band plan##gautom
+Auto from the band plan
+shortcuts
+Broadcast bands (AM)
+The demodulator and the filter: click to change them (also in the sidebar, and a right click on the VFO band)
+Band: a press tunes the last frequency you had there, with its demodulator (PageUp / PageDown)
+Record: click for the audio, Shift+click for the radio signal (IQ). R also records the audio.
+step
+Tune to the stored A frequency (empty until stored). Shift-click stores the VFO frequency in A.
+Tune to the stored B frequency (empty until stored). Shift-click stores the VFO frequency in B.
+Swap
+Exchange the A and B frequencies
+AMSS
+Add notch here
+A narrow band-stop at the place you right-clicked, in front of the spectrum and the decoders. Edit its width or remove it in the Auto gain options (Notches).
+The notch list is full (8). Delete one in the Auto gain options (Notches).
+Meshtastic channel link
+Paste the link the Meshtastic app shares (Channels, Share, or the text of its QR code). It holds the channel keys, so it is hidden here.
+Import##mturl
+Copy link##mturl
+Table size
+How many rows the lists keep before the oldest leave: standard is 100 packets, 150 nodes, 100 messages, 150 APRS stations, 200 LoRaWAN devices. Larger sizes use more memory and a little more CPU; Save results exports what is kept.
+Export keys...##mkexp
+Saves every key to a text file: one line each, protocol, channel name and key. Keep it safe, the keys are not encrypted.
+Import keys...##mkimp
+1 receive-only radio hidden
+%d receive-only radios hidden
+hide##rxonly
+show##rxonly
+Key a rig's PTT while transmitting
+For an amplifier, transverter or sequencer behind the SDR: the rig's PTT (CAT, RTS, DTR or VOX, as set up for the rig in the Ham view) is keyed just before the RF starts and released right after it stops. If the rig does not answer, the transmission goes on and a note says so.
+No Hamlib rig in the radio list: add one with Add Hamlib rig.
+Rig
+PTT by %s (the rig's profile in the Ham view).
+Send to
+Dummy load (test, no RF)
+IQ file
+The signal goes to the transmit radio below. TRANSMIT needs ARM first.
+Runs the signal generator at the radio's sample rate into nothing: no radio is opened and nothing is sent. The preview, meters and log show what would go out.
+Writes the same IQ to a file instead (SigMF, WAV, raw ...): no radio is needed.
+Test scene settings (shared with the receiver's test signal)
+Noise, SNR and frequency offsets here are for the receiver's test signal: the transmitter always sends the clean signal.
+Other programs
+Calibration of this radio
+This radio's frequency correction, I/Q balance, carrier leak and measured output power. Saved per radio and applied to every transmission on it.
+Quit OnAir?##exitask
+A recording is running: it ends when OnAir quits.
+The receiver is running.
+Quit OnAir?
+Settings > General > Confirm before quitting
+Quit
+IQ recording stopped: the disk is almost full
+button
+checkbox
+edit
+checked
+not checked
+expanded
+collapsed
+unlabelled
+General
+Appearance
+Recording and files
+Network and updates
+Privacy
+Streamer
+Plug-ins and scripts
+Keyboard and mouse
+Notifications
+Profiles
+The interface language. Same as the system follows the computer.
+Choose which modes the mode lists, picker and keys 1-9 show.
+Start-up mode
+The mode OnAir opens with: the one you had last (default) or always the same one.
+Open in
+The screen OnAir opens with: the mode of the last run (default), Listen (General), or the decoder (the mode of the last run, never General). A new profile opens in Listen (General) on the FM band.
+The mode of the last run|Listen (General)|The decoder
+Start-up frequency
+The frequency OnAir starts on: the last one (default) or a fixed frequency below.
+The last frequency|A fixed frequency
+Fixed start-up frequency (MHz)
+Used when Start-up frequency is A fixed frequency.
+Start the receiver when OnAir starts
+Opens the radio you used last and starts receiving at once. Off (default): press Start.
+After a crash, restore the last session
+When OnAir did not end normally: ask (default), restore it at once, or never offer it.
+Ask|Always restore|Never offer
+Keep the frequency when changing mode
+Changing mode keeps the frequency the radio is on instead of jumping to the new mode's default (the Mode Browser has the same checkbox; Shift-click does it once).
+Confirm before quitting
+Ask before the window closes: never (default), only while the radio receives or records, or always.
+Never|While receiving or recording|Always
+Rich Presence: tell Discord which mode you listen to. Off until you turn it on.
+Show the frequency in Discord
+Include the tuned frequency in the Discord status.
+Colour palette
+Terminal, Instrument, Mono, Dev A (graphite) or Dev B (terminal green).
+Simple layout
+Fewer menus: Listen, Decode, Record, Settings and Help, larger buttons, everything else under More. Off by default; nothing else changes.
+Speak the interface (screen reader)
+OnAir says the item you reach with the Tab and arrow keys, the mode and the frequency out loud through the system voice (Windows speech, VoiceOver voice on macOS, speech-dispatcher on Linux). Works together with the keyboard: Tab, the arrow keys, Space and Enter. Off by default.
+Reduce motion
+Indicators that pulse (the transmit lamp, the direction finder, the guided tour) stay steady instead.
+Light or high contrast
+Dark (default), light, or black/white/yellow high contrast.
+Replace the accent colour of the interface.
+Layout of the interface
+Sidebar (default), Scope, Tiles, Faceplate and the Scope variants, Panel.
+Level, gain and S-meter bars: Bars (default) or Analogue dials, small moving-coil meters with a needle, a peak marker and coloured zones.
+Bars|Analogue dials
+Unified layout
+Spectrum and waterfall stay above the decoded views instead of separate tabs.
+RX / TX / Ham / Scan buttons size
+Size of the big RX, TX, Ham and Scan buttons at the top. 1 is the default; smaller leaves more room.
+Scale of all text and controls (also Ctrl+ and Ctrl-).
+Font look
+Clean (default), Current or Compact.
+Back to the new interface, Sidebar layout, no touch mode, no docking. Also Ctrl+Shift+M and View > Restore the default view.
+Big buttons, an on-screen keypad and a full-screen mode picker for tablets.
+Touch control size
+Height and padding of the touch interface's buttons, top bar and dock. Smaller leaves more room for the panels on small screens.
+Small|Compact|Default|Large|Extra large
+Touch text size
+Extra text scale of the touch interface.
+Time display
+Show times in UTC or in this computer's local time, with or without the zone label.
+Aircraft units
+ADS-B, Mode A/C and HFDL: aviation units (knots, feet, nautical miles) or metric (km/h or m/s, metres, km). Only what is shown and exported changes; the feeds stay in aviation units.
