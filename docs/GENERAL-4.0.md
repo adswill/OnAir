@@ -97,6 +97,11 @@ The faceplate, tiles, docking, classic and touch interfaces keep their own layou
    Ctrl+B (Cmd+B) shows or hides the sidebar. These keys were not used before. Alt+M (mute) and Alt+Up / Alt+Down (volume) are left
    as they were, and so are 1-9, Space, M, F, I and C. The list is also in the tooltip of the demodulator button and in the "(?) shortcuts"
    line of the Radio section.
+   Tuning keys (not while a text field has the keyboard): PageUp / PageDown the previous / next band, `[` `]` the previous / next memory,
+   `/` start or stop the scan, `L` lock out, `B` bookmark, `R` record the audio. Left / Right step the frequency as before.
+   The band buttons (LW, MW, the shortwave bands, FM, Air, Marine, CB, PMR, 2 m, 70 cm) sit above the plots: a press tunes the last
+   frequency you had in that band, with its demodulator. The round record button in the top bar, right of the volume, records the audio on a
+   click and the radio's IQ on Shift+click; it is red with the elapsed time while it records.
 5. **Auto from the band plan** is off by default. When it is on and the frequency moves into another band, the demodulator and the filter
    are set for that band. The band comes from the active band plan, or from built-in ranges when the plan has nothing there:
    - FM broadcast: WFM 180 kHz.

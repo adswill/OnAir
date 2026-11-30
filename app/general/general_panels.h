@@ -22,6 +22,11 @@ void generalSideChannels(App& a);    // more channels from the same capture
 void generalBar(App& a);             // the thin bar over the spectrum: bandwidth, step, snap, centre, the channel level with its SNR, squelch
 float generalDemodChip(App& a);      // the demodulator as a small button (the top bar, next to the frequency): a click opens the same choices; its right edge
 void generalShortcuts(App& a);       // Alt + a letter picks a demodulator (docs/GENERAL-4.0.md); called once a frame by the screen
+void generalBandRow(App& a);         // the band buttons above the plots (general_bands.h)
+void generalRecordButton(App& a);    // the round record button of the top bar: audio on a click, IQ on Shift+click
+extern void (*generalScanHook)(App&);       // the / key: set by the scan; null does nothing
+extern void (*generalLockoutHook)(App&);    // the L key
+extern void (*generalBookmarkHook)(App&);   // the B key: set by the bookmarks (memoryStoreQuick)
 const char* generalShortcutHelp();   // the list, for the "?" tooltips
 
 // the shared spectrum (plots.cpp)

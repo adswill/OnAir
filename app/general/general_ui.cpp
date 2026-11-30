@@ -18,6 +18,7 @@
 #include "state/freq_model.h"
 #include "gfx/drag_tune.h"
 #include "gfx/vfo_marker.h"
+#include "general/general_bands.h"
 #include "general/general_layout.h"
 #include "general/general_panels.h"
 #include "ui/touch.h"
@@ -999,6 +1000,7 @@ void autoDemodTick(App& a) {
 
 const char* shortcutHelp() {
     return "Alt+N NFM, Alt+W WFM, Alt+A AM, Alt+S SAM, Alt+D DSB, Alt+U USB, Alt+L LSB, Alt+C CW, Alt+X CW-L, Alt+R RAW (Option on a Mac).\n"
+           "PageUp / PageDown: band. [ ]: previous / next memory. /: scan. L: lock out. B: bookmark. R: record.\n"
            "Ctrl+B (Cmd+B): show or hide the sidebar. The wheel over the VFO band steps it; elsewhere it zooms around the mouse.";
 }
 
@@ -1006,6 +1008,93 @@ void shortcuts() {
     ImGuiIO& io = ImGui::GetIO();
     if (io.WantTextInput || !io.KeyAlt || io.KeyCtrl || io.KeySuper || io.KeyShift) return;
     for (const DemodBtn& b : kDemodBtns) if (ImGui::IsKeyPressed(b.key, false)) { if (!demodBtnOn(b)) pickDemod(b); return; }
+}
+
+// ---- 4.9: the band buttons and the tuning keys (general_bands.h)
+genbands::BandMemory gBandMem;
+
+int bandIndexAt(double hz) {
+    size_t n = 0;
+    const genbands::BandSpec* b = genbands::bandList(n);
+    for (size_t i = 0; i < n; i++) if (hz >= b[i].loHz && hz <= b[i].hiHz) return (int)i;
+    return -1;
+}
+
+void bandTune(App& a, const genbands::BandSpec& b) {
+    const int cur = bandIndexAt(listenHz(a));
+    size_t n = 0;
+    const genbands::BandSpec* all = genbands::bandList(n);
+    if (cur >= 0) plat::prefs().setD((std::string("genBand.") + all[cur].name).c_str(), gBandMem.get(all[cur].name, listenHz(a)));   // kept for the next run
+    double hz = gBandMem.get(b.name, plat::prefs().getD((std::string("genBand.") + b.name).c_str(), 0));
+    if (hz < b.loHz || hz > b.hiHz) hz = b.loHz;
+    const genlayout::AutoPick pk = genlayout::autoPick(b.service, hz, 0);
+    if (pk.ok) { setDemod(pk.demod); S.width[pk.demod] = dect2::generalClampWidth(pk.demod, pk.widthHz); }
+    S.chanOff = 0;
+    tuneFreq(a, hz / 1e6);
+    S.lastDial = a.freqMhz;
+    save();
+}
+
+void bandStep(App& a, int dir) {
+    size_t n = 0;
+    const genbands::BandSpec* b = genbands::bandList(n);
+    const double hz = listenHz(a);
+    int i = bandIndexAt(hz);
+    if (i >= 0) i = (i + dir + (int)n) % (int)n;
+    else {   // between bands: the nearest one above (Page Up) or below (Page Down)
+        i = -1;
+        for (size_t k = 0; k < n; k++) {
+            const bool ok = dir > 0 ? b[k].loHz > hz : b[k].hiHz < hz;
+            if (ok && (i < 0 || (dir > 0 ? b[k].loHz < b[i].loHz : b[k].hiHz > b[i].hiHz))) i = (int)k;
+        }
+        if (i < 0) i = dir > 0 ? 0 : (int)n - 1;
+    }
+    bandTune(a, b[i]);
+}
+
+void memoryStep(App& a, int dir) {
+    const auto& all = memoryBank().all();
+    if (all.empty()) return;
+    const double hz = listenHz(a);
+    const dect2::Memory* best = nullptr;
+    const dect2::Memory* wrap = nullptr;   // the far end, when nothing lies in that direction
+    for (const dect2::Memory& m : all) {
+        const double d = (double)m.freqHz - hz;
+        if (dir > 0 ? d > 0.5 : d < -0.5) { if (!best || (dir > 0 ? m.freqHz < best->freqHz : m.freqHz > best->freqHz)) best = &m; }
+        if (!wrap || (dir > 0 ? m.freqHz < wrap->freqHz : m.freqHz > wrap->freqHz)) wrap = &m;
+    }
+    if (!best) best = wrap;
+    std::string note;
+    if (best) memoryRecallApp(a, *best, true, note);
+}
+
+void audioRecordToggle(App& a) {
+    if (grx(a).recording()) grx(a).stopRecording();
+    else if (a.engine.running()) startRecording(a);
+}
+
+// the keys that tune: not while a text field has the keyboard, and never with a modifier (Alt+letter is the demodulators)
+void bandKeys(App& a) {
+    ImGuiIO& io = ImGui::GetIO();
+    if (io.WantTextInput || io.KeyAlt || io.KeyCtrl || io.KeySuper) return;
+    struct K { ImGuiKey key; int code; };
+    static const K kKeys[] = {{ImGuiKey_PageUp, genbands::kPageUp}, {ImGuiKey_PageDown, genbands::kPageDown}, {ImGuiKey_LeftBracket, '['},
+                              {ImGuiKey_RightBracket, ']'}, {ImGuiKey_Slash, '/'}, {ImGuiKey_L, 'L'}, {ImGuiKey_B, 'B'}, {ImGuiKey_R, 'R'}};
+    for (const K& k : kKeys) {
+        if (!ImGui::IsKeyPressed(k.key, false)) continue;
+        switch (genbands::keyAction(k.code)) {
+            case genbands::KeyAct::BandPrev: bandStep(a, -1); break;
+            case genbands::KeyAct::BandNext: bandStep(a, 1); break;
+            case genbands::KeyAct::MemPrev: memoryStep(a, -1); break;
+            case genbands::KeyAct::MemNext: memoryStep(a, 1); break;
+            case genbands::KeyAct::Scan: if (generalScanHook) generalScanHook(a); break;
+            case genbands::KeyAct::Lockout: if (generalLockoutHook) generalLockoutHook(a); break;
+            case genbands::KeyAct::Bookmark: if (generalBookmarkHook) generalBookmarkHook(a); break;
+            case genbands::KeyAct::Record: audioRecordToggle(a); break;
+            case genbands::KeyAct::None: break;
+        }
+        return;
+    }
 }
 
 // the S-meter, compact: a bar of w pixels, the SNR and the squelch state after it
@@ -1128,7 +1217,61 @@ float generalDemodChip(App& a) {
     return right;
 }
 
-void generalShortcuts(App& a) { (void)a; load(); shortcuts(); }
+void (*generalScanHook)(App&) = nullptr;       // set by the scan (feat49-genscan); until then the key does nothing
+void (*generalLockoutHook)(App&) = nullptr;
+void (*generalBookmarkHook)(App&) = nullptr;   // set by the bookmarks (feat49-bookmarks: memoryStoreQuick)
+
+void generalShortcuts(App& a) { load(); shortcuts(); bandKeys(a); }
+
+// the row of band buttons above the plots: one press tunes the band's last frequency with its demodulator; the band the dial is in is lit
+void generalBandRow(App& a) {
+    load();
+    size_t n = 0;
+    const genbands::BandSpec* b = genbands::bandList(n);
+    const double hz = listenHz(a);
+    const int in = bandIndexAt(hz);
+    if (in >= 0) gBandMem.note(b[in].name, hz);
+    ImGui::BeginChild("##gbands", ImVec2(0, ImGui::GetFrameHeight() + ImGui::GetStyle().ScrollbarSize * 0.5f), 0, ImGuiWindowFlags_HorizontalScrollbar);
+    for (size_t i = 0; i < n; i++) {
+        if (i) ImGui::SameLine(0, 2 * gUi);
+        const bool lit = (int)i == in;
+        if (lit) ImGui::PushStyleColor(ImGuiCol_Button, pal::accent(0.6f));
+        char id[40];
+        snprintf(id, sizeof id, "%s##gband%d", b[i].name, (int)i);
+        if (ImGui::SmallButton(id)) bandTune(a, b[i]);
+        if (lit) ImGui::PopStyleColor();
+    }
+    ImGui::EndChild();
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Band: a press tunes the last frequency you had there, with its demodulator (PageUp / PageDown)"));
+}
+
+// the round record button of the top bar: audio on a click, the radio's IQ on Shift+click; red with the elapsed time while it records
+void generalRecordButton(App& a) {
+    load();
+    const bool iq = a.engine.recordingStats().active;
+    const bool au = grx(a).recording();
+    const float d = ImGui::GetFrameHeight();
+    const ImVec2 p = ImGui::GetCursorScreenPos();
+    ImGui::InvisibleButton("##grec", ImVec2(d, d));
+    const bool hov = ImGui::IsItemHovered();
+    if (ImGui::IsItemClicked()) {
+        if (ImGui::GetIO().KeyShift) toggleIqRecording(a); else audioRecordToggle(a);
+    }
+    ImDrawList* dl = ImGui::GetWindowDrawList();
+    const ImVec2 c(p.x + d * 0.5f, p.y + d * 0.5f);
+    const bool on = iq || au;
+    dl->AddCircle(c, d * 0.36f, ImGui::GetColorU32(hov ? ImGuiCol_Text : ImGuiCol_TextDisabled), 0, 1.5f * gUi);
+    dl->AddCircleFilled(c, d * (on ? 0.24f : 0.16f), ImGui::ColorConvertFloat4ToU32(pal::badRed()));
+    if (hov) ImGui::SetTooltip("%s", tr("Record: click for the audio, Shift+click for the radio signal (IQ). R also records the audio."));
+    if (on) {
+        const double sec = iq ? a.engine.recordingStats().seconds : live(a) ? T(a).recordSec : 0.0;
+        char t[24];
+        snprintf(t, sizeof t, "%d:%02d", (int)sec / 60, (int)sec % 60);
+        ImGui::SameLine(0, 3 * gUi);
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextColored(pal::badRed(), "%s", t);
+    }
+}
 const char* generalShortcutHelp() { return shortcutHelp(); }
 
 void generalBar(App& a) {

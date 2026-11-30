@@ -186,6 +186,7 @@ void generalScreen(App& a, float bodyH, ImVec2 disp) {
         ImGui::SameLine(0, 8 * gUi);
         generalBar(a);
     }
+    generalBandRow(a);
     const float hdrH = std::floor(ImGui::GetFrameHeight() + 2 * gUi);
     const float restH = ImGui::GetContentRegionAvail().y;
     float drawerH = L.drawerOpen ? std::floor(std::min(L.drawerH * gUi, std::max(genlayout::kDrawerMin * gUi, restH - hdrH - 2 * gap - 200 * gUi))) : 0;
