@@ -3540,6 +3540,12 @@ if(DECT2_BUILD_TESTS)
   add_executable(test_afsk_advice tests/packet/test_afsk_advice.cpp)   # APRS / Packet level hints: too low, clipping, tone balance thresholds
   target_link_libraries(test_afsk_advice PRIVATE dect2core)
   add_test(NAME afsk_advice COMMAND test_afsk_advice)
+  add_executable(test_aprstrend tests/packet/test_aprstrend.cpp)   # APRS trend series: store order, window, cap, telemetry body parser
+  target_link_libraries(test_aprstrend PRIVATE dect2core)
+  add_test(NAME aprstrend COMMAND test_aprstrend)
+  add_executable(test_aprs_telemetry tests/packet/test_aprs_telemetry.cpp)   # APRS telemetry: PARM / UNIT / EQNS / BITS definitions, T# frames, scaling
+  target_link_libraries(test_aprs_telemetry PRIVATE dect2core)
+  add_test(NAME aprs_telemetry COMMAND test_aprs_telemetry)
   add_executable(test_scan_spur_comb tests/scan/test_spur_comb.cpp ${DECT2_SCAN_SRC})   # scan: spur database and comb detector
   target_include_directories(test_scan_spur_comb PRIVATE core/include)
   add_test(NAME scan_spur_comb COMMAND test_scan_spur_comb)
