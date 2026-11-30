@@ -4882,7 +4882,6 @@ Save layout as	Layout speichern als
 Show subtitles	Untertitel zeigen
 Skip this step	Diesen Schritt überspringen
 Spectrum click	Klick im Spektrum
-Station checks	Stationsprüfung
 Total span MHz	Gesamtbereich MHz
 Tune it for me	Für mich abstimmen
 Unified layout	Vereinheitlichtes Layout

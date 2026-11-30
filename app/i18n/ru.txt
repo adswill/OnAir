@@ -3687,9 +3687,6 @@ DC spike	Пик постоянной составляющей
 What to do about the radio's own spike in the middle of the spectrum	Что делать с собственным пиком радио в середине спектра
 Antenna power	Питание антенны
 GNSS antennas	Антенны GNSS
-The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir, and please report it if it happens again. 	В этой установке OnAir нет модуля SoapyRemote, поэтому удалённое радио недоступно. Переустановите OnAir и сообщите, если это повторится. 
-The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir (or run brew install soapyremote), and please report it if it happens again. 	В этой установке OnAir нет модуля SoapyRemote, поэтому удалённое радио недоступно. Переустановите OnAir (или выполните brew install soapyremote) и сообщите, если это повторится. 
-SoapySDR here has no SoapyRemote client module, so it cannot reach a remote radio. Install it (Debian/Ubuntu: sudo apt install soapysdr-module-remote; 	В SoapySDR здесь нет клиентского модуля SoapyRemote, поэтому удалённое радио недоступно. Установите его (Debian/Ubuntu: sudo apt install soapysdr-module-remote; 
 Look for ANAN / OpenHPSDR radios on this computer's networks again	Снова искать радио ANAN / OpenHPSDR в сетях этого компьютера
 searching for ANAN / OpenHPSDR radios…	ищем радио ANAN / OpenHPSDR…
 No ANAN / OpenHPSDR radio answered: type its address.	Радио ANAN / OpenHPSDR не отозвалось: введите его адрес.
@@ -3701,28 +3698,20 @@ Is its SDR transceiver app running? The search only looks on this computer's net
 The search only looks on this computer's networks. Is the radio on?	Поиск ведётся только в сетях этого компьютера. Радио включено?
 Device string	Строка устройства
 Device string help	Справка по строке устройства
-The SoapySDR device arguments exactly as the driver wants them (key=value, comma separated), for radios that are not found by themselves: 	Аргументы устройства SoapySDR ровно в том виде, как их требует драйвер (key=value, через запятую), для радио, которые не находятся сами: 
 About adding a PlutoSDR	О добавлении PlutoSDR
 About SDR++ server	О сервере SDR++
-SDR++ running as a server (sdrpp --server). It takes one client at a time: close SDR++'s own client first. 	SDR++ работает как сервер (sdrpp --server). Одновременно принимает одного клиента: сначала закройте собственный клиент SDR++. 
 About nRSP-ST	О nRSP-ST
-The nRSP-ST is reached through SDRconnect: run SDRconnect (or its headless build) on a computer with the WebSocket server on (port 5454) and its nRSP-ST selected, 	К nRSP-ST подключаются через SDRconnect: запустите SDRconnect (или его версию без окна) на компьютере с включённым сервером WebSocket (порт 5454) и выбранным nRSP-ST, 
 About TCI	О TCI
-TCI: the Transceiver Control Interface of ExpertSDR3 (and SunSDR or other programs with a TCI server), port 50001. Turn its TCI server on and type 	TCI: интерфейс управления трансивером ExpertSDR3 (и SunSDR или других программ с сервером TCI), порт 50001. Включите в нём сервер TCI и введите 
 blank for the usual /ws/	пусто для обычного /ws/
 About OpenWebRX	О OpenWebRX
-An OpenWebRX web SDR on the internet or your network (port 8073). OnAir takes the server's demodulated 12 kHz audio for the channel you tune (USB, LSB, AM or narrow FM, set under Radio settings), 	Веб-SDR OpenWebRX в интернете или вашей сети (порт 8073). OnAir берёт демодулированный звук 12 kHz сервера для настроенного канала (USB, LSB, AM или узкополосный FM, задаётся в настройках радио), 
 About this stream	О потоке
 Skip bytes	Пропустить байты
 About raw streams	Поток без заголовка содержит только I и Q, один за другим: укажите, что это, и с какой скоростью они идут. В нём ничего не сказано о частоте,
-A stream without a header is only I and Q, one after the other: say what they are and how fast they come. Nothing in it says the frequency, 	О сырых потоках 
 About KiwiSDR	О KiwiSDR
 KiwiSDR, Web-888 and UberSDR all speak the KiwiSDR protocol (UberSDR through its KiwiSDR-compatible endpoint), so they all connect here.	KiwiSDR, Web-888 и UberSDR работают по протоколу KiwiSDR (UberSDR через совместимую с KiwiSDR точку подключения), поэтому подключаются здесь все.
 About public receivers	О публичных приёмниках
-A KiwiSDR is a receiver on the internet that covers 0 to 30 MHz; OnAir takes its 12 kHz IQ stream. 	KiwiSDR — приёмник в интернете, охватывающий 0–30 МГц; OnAir берёт его поток IQ на 12 kHz. 
 About remote drivers	О удалённых драйверах
 Server setup	Настройка сервера
-On the radio's computer run SoapySDRServer --bind="0.0.0.0:55132" (port 55132, open it in the firewall). 	На компьютере с радио запустите SoapySDRServer --bind="0.0.0.0:55132" (порт 55132, откройте его в брандмауэре). 
 Search: r8600, icom, 3079 …	Поиск: r8600, icom, 3079 …
 Click, then type part of the name (r8600, icom, ft-991) or the Hamlib number (3079) to filter the list.	Нажмите и введите часть названия (r8600, icom, ft-991) или номер Hamlib (3079), чтобы отфильтровать список.
 The Hamlib model number (rigctl -l), typed directly. IC-R8600 is 3079, IC-7300 is 3073, 2 is a rigctld on the network.	Номер модели Hamlib (rigctl -l), вводится напрямую. IC-R8600 — 3079, IC-7300 — 3073, 2 — rigctld в сети.

@@ -11376,7 +11376,6 @@ Server setup	服务器设置
 Show the status line above the tabs	在标签页上方显示状态栏
 Size of the big RX, TX, Ham and Scan buttons at the top. 1 is the default; smaller leaves more room.	顶部大号 RX、TX、Ham 和 Scan 按钮的大小。1 为默认；更小则留出更多空间。
 Speak the interface (screen reader)	朗读界面（屏幕阅读器）
-Station checks	电台检查
 Station height (m)	电台高度（米）
 Station locator	电台网格定位
 Streamer mode: location and addresses hidden	直播模式：隐藏位置和地址
