@@ -157,9 +157,7 @@ Passes	Passages
 Data feeds...	Flux de données...
 Data feeds	Flux de données
 Scanner (highly experimental)	Scanner (très expérimental)
-Scanner (highly experimental)...	Scanner (très expérimental)...
 HIGHLY EXPERIMENTAL	TRÈS EXPÉRIMENTAL
-HIGHLY EXPERIMENTAL: step through a list of frequencies and modes, or a band, and stop on activity	TRÈS EXPÉRIMENTAL : parcourt une liste de fréquences et de modes, ou une bande, et s'arrête sur une activité
 Classic interface	Interface classique
 New interface	Nouvelle interface
 Try the new interface. You can switch back at any time.	Essayez la nouvelle interface. Vous pouvez revenir en arrière à tout moment.
@@ -3703,9 +3701,6 @@ DC spike	Pic DC
 What to do about the radio's own spike in the middle of the spectrum	Que faire contre le pic propre de la radio au milieu du spectre
 Antenna power	Alimentation de l'antenne
 GNSS antennas	Antennes GNSS
-The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir, and please report it if it happens again. 	Le module SoapyRemote manque dans cette installation d'OnAir, donc la radio distante est inaccessible. Réinstallez OnAir et signalez-le si cela se reproduit. 
-The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir (or run brew install soapyremote), and please report it if it happens again. 	Le module SoapyRemote manque dans cette installation d'OnAir, donc la radio distante est inaccessible. Réinstallez OnAir (ou lancez brew install soapyremote) et signalez-le si cela se reproduit. 
-SoapySDR here has no SoapyRemote client module, so it cannot reach a remote radio. Install it (Debian/Ubuntu: sudo apt install soapysdr-module-remote; 	SoapySDR n'a pas ici de module client SoapyRemote, donc la radio distante est inaccessible. Installez-le (Debian/Ubuntu : sudo apt install soapysdr-module-remote ; 
 Look for ANAN / OpenHPSDR radios on this computer's networks again	Rechercher à nouveau les radios ANAN / OpenHPSDR sur les réseaux de cet ordinateur
 searching for ANAN / OpenHPSDR radios…	recherche de radios ANAN / OpenHPSDR…
 No ANAN / OpenHPSDR radio answered: type its address.	Aucune radio ANAN / OpenHPSDR n'a répondu : saisissez son adresse.
@@ -3717,28 +3712,20 @@ Is its SDR transceiver app running? The search only looks on this computer's net
 The search only looks on this computer's networks. Is the radio on?	La recherche ne regarde que les réseaux de cet ordinateur. La radio est-elle allumée ?
 Device string	Chaîne de périphérique
 Device string help	Aide sur la chaîne de périphérique
-The SoapySDR device arguments exactly as the driver wants them (key=value, comma separated), for radios that are not found by themselves: 	Les arguments du périphérique SoapySDR exactement comme le pilote les veut (clé=valeur, séparées par des virgules), pour les radios que l'on ne trouve pas seules : 
 About adding a PlutoSDR	À propos de l'ajout d'un PlutoSDR
 About SDR++ server	À propos du serveur SDR++
-SDR++ running as a server (sdrpp --server). It takes one client at a time: close SDR++'s own client first. 	SDR++ en mode serveur (sdrpp --server). Il n'accepte qu'un client à la fois : fermez d'abord le client de SDR++. 
 About nRSP-ST	À propos du nRSP-ST
-The nRSP-ST is reached through SDRconnect: run SDRconnect (or its headless build) on a computer with the WebSocket server on (port 5454) and its nRSP-ST selected, 	Le nRSP-ST passe par SDRconnect : lancez SDRconnect (ou sa version sans interface) sur un ordinateur avec le serveur WebSocket activé (port 5454) et son nRSP-ST sélectionné, 
 About TCI	À propos de TCI
-TCI: the Transceiver Control Interface of ExpertSDR3 (and SunSDR or other programs with a TCI server), port 50001. Turn its TCI server on and type 	TCI : l'interface de contrôle d'émetteur d'ExpertSDR3 (et de SunSDR ou d'autres programmes avec un serveur TCI), port 50001. Activez son serveur TCI et saisissez 
 blank for the usual /ws/	vide pour le chemin habituel /ws/
 About OpenWebRX	À propos d'OpenWebRX
-An OpenWebRX web SDR on the internet or your network (port 8073). OnAir takes the server's demodulated 12 kHz audio for the channel you tune (USB, LSB, AM or narrow FM, set under Radio settings), 	Un récepteur SDR web OpenWebRX sur Internet ou sur votre réseau (port 8073). OnAir prend l'audio démodulé à 12 kHz du serveur pour le canal réglé (USB, LSB, AM ou FM étroite, à régler dans Paramètres radio), 
 About this stream	À propos de ce flux
 Skip bytes	Octets à sauter
 About raw streams	À propos des flux bruts
-A stream without a header is only I and Q, one after the other: say what they are and how fast they come. Nothing in it says the frequency, 	Un flux sans en-tête n'est que de l'I et du Q, l'un après l'autre : indiquez ce qu'ils sont et leur débit. Rien dans le flux n'indique la fréquence, 
 About KiwiSDR	À propos de KiwiSDR
 KiwiSDR, Web-888 and UberSDR all speak the KiwiSDR protocol (UberSDR through its KiwiSDR-compatible endpoint), so they all connect here.	KiwiSDR, Web-888 et UberSDR parlent tous le protocole KiwiSDR (UberSDR par son point d'accès compatible KiwiSDR), ils se connectent donc tous ici.
 About public receivers	À propos des récepteurs publics
-A KiwiSDR is a receiver on the internet that covers 0 to 30 MHz; OnAir takes its 12 kHz IQ stream. 	Un KiwiSDR est un récepteur sur Internet qui couvre 0 à 30 MHz ; OnAir prend son flux IQ à 12 kHz. 
 About remote drivers	À propos des pilotes distants
 Server setup	Configuration du serveur
-On the radio's computer run SoapySDRServer --bind="0.0.0.0:55132" (port 55132, open it in the firewall). 	Sur l'ordinateur de la radio, lancez SoapySDRServer --bind="0.0.0.0:55132" (port 55132, à ouvrir dans le pare-feu). 
 Search: r8600, icom, 3079 …	Recherche : r8600, icom, 3079 …
 Click, then type part of the name (r8600, icom, ft-991) or the Hamlib number (3079) to filter the list.	Cliquez, puis tapez une partie du nom (r8600, icom, ft-991) ou le numéro Hamlib (3079) pour filtrer la liste.
 The Hamlib model number (rigctl -l), typed directly. IC-R8600 is 3079, IC-7300 is 3073, 2 is a rigctld on the network.	Le numéro de modèle Hamlib (rigctl -l), saisi directement. IC-R8600 est 3079, IC-7300 est 3073, 2 est un rigctld sur le réseau.
