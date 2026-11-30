@@ -5297,3 +5297,153 @@ step dB	krok dB
 Steps to the target power	Kroki do docelowej mocy
 Set the level for each step with "Set the level for this power" and watch the SWR.	Ustaw poziom dla każdego kroku przyciskiem „Ustaw poziom dla tej mocy” i obserwuj SWR.
 SWR you measured	Zmierzony SWR
+SWR %.2f: %.0f %% of the forward power is reflected. %s	SWR %.2f: %.0f %% mocy w przód jest odbijane. %s
+No change needed.	Bez zmian.
+Advice: back off about %.1f dB%s	Zalecenie: zmniejsz o około %.1f dB%s
+could not read	nie udało się odczytać
+not a qt-dab transmitter list	to nie jest lista nadajników qt-dab
+qt-dab's list: %d transmitters (FMLIST data, personal use, read in place)	lista qt-dab: %d nadajników (dane FMLIST, użytek osobisty, odczyt w miejscu)
+using qt-dab's transmitter list in place:	używana lista nadajników qt-dab w miejscu:
+%d transmitter position(s) known: %d from %d shared list(s), %d from your own file, %d from qt-dab's list%s	%d znanych położeń nadajników: z %d wspólnych list, %d z własnego pliku, %d z listy qt-dab%s
+no transmitter list yet	nie ma jeszcze listy nadajników
+Optional: only if you know where this transmitter stands. It puts it on the map for everyone who hears it.	Opcjonalne: tylko jeśli wiesz, gdzie stoi ten nadajnik. Trafia wtedy na mapę dla każdego, kto go odbiera.
+Only positions you know yourself or from a source that allows it: not from qt-dab's or FMLIST's list.	Tylko położenia, które znasz sam albo ze źródła, które na to zezwala: nie z listy qt-dab ani FMLIST.
+The ensemble's country is not known yet (it comes with FIG 0/9) and none is set below, so no shared list is used.	Kraju multipleksu nie wiadomo jeszcze (przychodzi z FIG 0/9) i nic nie ustawiono poniżej, więc nie jest używana żadna wspólna lista.
+Nobody has shared a transmitter for %s yet: the OnAir-channels repository has no list for it.	Nikt jeszcze nie udostępnił nadajnika dla %s: repozytorium OnAir-channels nie ma dla niego listy.
+The shared list for %s could not be downloaded (no network?).	Nie udało się pobrać wspólnej listy dla %s (brak sieci?).
+The shared list for %s is being fetched.	Trwa pobieranie wspólnej listy dla %s.
+The shared list for %s has %d transmitter(s).	Wspólna lista dla %s ma nadajników: %d.
+(Country from the setting below: the ensemble has not sent its own yet.)	(Kraj z ustawienia poniżej: multipleks nie wysłał jeszcze własnego.)
+No list in use knows any transmitter of this ensemble (EId %04X).	Żadna używana lista nie zna nadajnika tego multipleksu (EId %04X).
+The lists know %d transmitter(s) of this ensemble (EId %04X), but not TII %d/%d.	Listy znają nadajników tego multipleksu: %d (EId %04X), ale nie TII %d/%d.
+The ensemble sends transmitter positions (FIG 0/22), but none for this transmitter or its MainId.	Multipleks wysyła położenia nadajników (FIG 0/22), ale żadnego dla tego nadajnika ani jego MainId.
+The ensemble does not send transmitter positions (FIG 0/22): few networks do, and later editions of the standard dropped it.	Multipleks nie wysyła położeń nadajników (FIG 0/22): robi to niewiele sieci, a późniejsze wydania normy to usunęły.
+Where transmitter positions come from	Skąd biorą się położenia nadajników
+position(s) from qt-dab's list left out (FMLIST data, not for sharing)	pominięte położenia z listy qt-dab (dane FMLIST, nie do udostępniania)
+near MainId %d's reference point	w pobliżu punktu odniesienia MainId %d
+position sent by the ensemble	położenie wysłane przez multipleks
+no position known yet for the transmitters heard: the reasons are below the map	nie znamy jeszcze położenia odebranych nadajników: powody są pod mapą
+%d of %d transmitter(s) heard have no known position yet.	Nie znamy jeszcze położenia %d z %d odebranych nadajników.
+What you can do:	Co możesz zrobić:
+qt-dab's transmitter list was found on this computer:	Na tym komputerze znaleziono listę nadajników qt-dab:
+use it	użyj jej
+FMLIST's data, for personal use: OnAir reads it where it is and never copies, exports or shares it.	Dane FMLIST do użytku osobistego: OnAir czyta je tam, gdzie leżą, i nigdy ich nie kopiuje, nie eksportuje ani nie udostępnia.
+Have a transmitter list (qt-dab's .txdata.tii, or a CSV)? "import list..." below.	Masz listę nadajników (.txdata.tii z qt-dab albo CSV)? Zobacz „importuj listę...” poniżej.
+Know where a transmitter stands? Put it in your own list ("export heard", fill in, "import list..."), or share it with everyone: "share..." on its row (optional).	Wiesz, gdzie stoi nadajnik? Dodaj go do własnej listy („eksportuj odebrane”, uzupełnij, „importuj listę...”) albo udostępnij wszystkim: „udostępnij...” w jego wierszu (opcjonalnie).
+from your own file	z własnego pliku
+from qt-dab's list (FMLIST data, personal use)	z listy qt-dab (dane FMLIST, użytek osobisty)
+from the shared list (OnAir-channels, public domain)	ze wspólnej listy (OnAir-channels, domena publiczna)
+sent by the ensemble itself (FIG 0/22), no site name	wysłane przez sam multipleks (FIG 0/22), bez nazwy miejsca
+position unknown	położenie nieznane
+share...	udostępnij...
+Transmitter delays	Opóźnienia nadajników
+A path arrives beyond the guard interval: it interferes. A directional antenna away from it helps.	Sygnał idący jedną drogą przychodzi po przedziale ochronnym i zakłóca. Antena kierunkowa odwrócona od niego pomaga.
+Strongest path comes from bearing	Najsilniejsza droga przychodzi z kierunku
+not reachable	nieosiągalny
+downloading	pobieranie
+shared lists:	wspólne listy:
+stop using it	przestań jej używać
+no picture received yet (not every station sends one)	obrazu jeszcze nie odebrano (nie każda stacja go wysyła)
+WAV (decoded)	WAV (zdekodowane)
+As broadcast (m4a / mp2)	Tak jak nadano (m4a / mp2)
+signal lost: looking on other frequencies	utracono sygnał: szukam na innych częstotliwościach
+Played (DL Plus songs)##dabpl	Odtworzone (utwory DL Plus)##dabpl
+Every ensemble in the capture	Każdy multipleks w nagraniu
+With a capture of several MHz: reads every Band III ensemble in it at once, no scanning. Click a channel to listen.	Przy nagraniu o szerokości kilku MHz odczytuje od razu każdy multipleks pasma III, bez skanowania. Kliknij kanał, aby go posłuchać.
+No ensemble in the capture yet (needs at least 3 MHz of Band III).	Na razie brak multipleksu w nagraniu (potrzeba co najmniej 3 MHz pasma III).
+TII	TII
+Ensemble changes	Zmiany multipleksu
+All services	Wszystkie usługi
+also	także
+Search artist, title, station	Szukaj wykonawcy, tytułu, stacji
+%zu songs (kept in %s)	utworów: %zu (zapisane w %s)
+Artist	Wykonawca
+Nothing yet: stations that tag their songs (RadioText+ on FM, DL Plus on DAB) fill this list.	Na razie pusto: tę listę zapełniają stacje oznaczające utwory (RadioText+ na FM, DL Plus na DAB).
+No KrakenSDR / KerberosSDR found (dongles with serials 1000 to 1004), or the RTL-SDR library is missing.	Nie znaleziono KrakenSDR / KerberosSDR (dongle o numerach seryjnych 1000–1004) albo brakuje biblioteki RTL-SDR.
+: press Calibrate before measuring.	: przed pomiarem naciśnij Kalibruj.
+Dual AD9361: 	Podwójny AD9361: 
+Two channels: the direction finder needs the antenna array's geometry for them (a pair: use the interferometer) and a calibration.	Dwa kanały: namierzacz potrzebuje dla nich geometrii układu anten (para: użyj interferometru) i kalibracji.
+Calibration failed: the channels are not coherent, or the noise source did not switch.	Kalibracja nie powiodła się: kanały nie są spójne albo źródło szumu się nie przełączyło.
+Steer a receive beam of the array. The chosen beam can feed the receiver as a virtual input (Beam 1 to Beam 4).	Ustaw wiązkę odbiorczą układu. Wybrana wiązka może zasilać odbiornik jako wejście wirtualne (Beam 1 do Beam 4).
+Delay and sum	Opóźnienie i sumowanie
+MVDR (Capon)	MVDR (Capon)
+Null steering (LCMV)	Sterowanie zerem (LCMV)
+Beamformer	Formowanie wiązki
+Follow the strongest MUSIC peak	Śledź najsilniejszy szczyt MUSIC
+Azimuth	Azymut
+Elevation (3D arrays)	Elewacja (układy 3D)
+Null toward	Zero w kierunku
+Waiting for samples.	Czekam na próbki.
+Look %.0f°, beamwidth %.0f°, noise gain %.1f dB	Kierunek %.0f°, szerokość wiązki %.0f°, wzmocnienie szumu %.1f dB
+Response toward the null: %.0f dB	Odpowiedź w kierunku zera: %.0f dB
+KrakenSDR / KerberosSDR (USB)	KrakenSDR / KerberosSDR (USB)
+Dual AD9361 (RX1 + RX2, Pluto clone)	Podwójny AD9361 (RX1 + RX2, klon Pluto)
+address##dfpl	adres##dfpl
+gain dB##dfpl	wzmocnienie dB##dfpl
+Msps##dfpl	Msps##dfpl
+Scan band	Skanuj pasmo
+283.5 - 325 kHz, 0.5 kHz steps	283.5 - 325 kHz, krok 0.5 kHz
+About 6 s on each channel, so a whole frame fits. Every station heard is listed once with its strongest frequency; Stop keeps the list.	Około 6 s na każdym kanale, więc mieści się cała ramka. Każda odebrana stacja jest wymieniona raz, z najsilniejszą częstotliwością; Stop zachowuje listę.
+listening on	słuchanie na
+Bit rate	Przepływność
+Drones above 120 m, within 5 km of an airport, or near a manned aircraft heard on ADS-B at the same time (needs ADS-B running as the second mode). Each drone and reason once per 10 minutes.	Drony powyżej 120 m, w promieniu 5 km od lotniska albo w pobliżu załogowego statku powietrznego odebranego jednocześnie na ADS-B (wymaga działającego ADS-B jako drugiego trybu). Każdy dron i powód raz na 10 minut.
+No pulse pairs yet. Tune to the reply frequency of a DME beacon near an airport or on an airway; a beacon usually needs a line of sight, and the channel table in the Known frequencies list helps.	Brak jeszcze par impulsów. Nastrój na częstotliwość odpowiedzi radiolatarni DME w pobliżu lotniska albo na trasie; radiolatarnia zwykle wymaga widoczności, a pomaga tabela kanałów z listy znanych częstotliwości.
+TACAN radial	Radial TACAN
+Voice codec loaded	Kodek mowy załadowany
+AMBE+2 plug-in. Encrypted calls are shown as ENC and not decoded.	Wtyczka AMBE+2. Zaszyfrowane rozmowy są pokazywane jako ENC i nie są dekodowane.
+AMBE+2 through the mbelib you installed. Encrypted calls are not decoded.	AMBE+2 przez zainstalowaną bibliotekę mbelib. Zaszyfrowane rozmowy nie są dekodowane.
+Voice codec missing	Brak kodeka mowy
+DMR uses AMBE+2. Install the plug-in from the help. Calls are still found and logged.	DMR używa AMBE+2. Zainstaluj wtyczkę z pomocy. Rozmowy są nadal wykrywane i zapisywane w dzienniku.
+Trunked system	System trunkingowy
+Adjacent site	Sąsiednia stacja bazowa
+rest channel	kanał spoczynkowy
+group	grupa
+Hytera XPT	Hytera XPT
+Field positions	Pozycje pól
+Inferred from the control blocks. The maker publishes no description.	Wywnioskowano z bloków sterujących. Producent nie publikuje opisu.
+free LCN	wolny LCN
+Talkgroup activity	Aktywność grup rozmownych
+Show on map##wlmap	Pokaż na mapie##wlmap
+Call list	Lista połączeń
+last	ostatnie
+continues	ciąg dalszy
+no data in this frame	brak danych w tej ramce
+data in this frame	dane w tej ramce
+finishes here	kończy się tutaj
+reserved	zarezerwowane
+none in this mode	brak w tym trybie
+slow data	wolne dane
+Find DRM	Szukaj DRM
+Looks a few seconds at each short wave band for channels shaped like DRM and lists them. A radio that captures at least 500 kHz is needed. The shape is a guess until it decodes.	Przez kilka sekund zagląda w każde pasmo fal krótkich, szukając kanałów o kształcie DRM, i je wymienia. Potrzebny jest odbiornik, który przechwytuje co najmniej 500 kHz. Kształt jest domysłem, dopóki nie zostanie zdekodowany.
+Stop finding##drm	Zatrzymaj szukanie##drm
+Stopped.	Zatrzymano.
+Stopped: you tuned by hand.	Zatrzymano: nastrojono ręcznie.
+Stopped: the receiver was stopped.	Zatrzymano: odbiornik został zatrzymany.
+No DRM-shaped channel found right now.	Teraz nie znaleziono kanału o kształcie DRM.
+Done.	Gotowe.
+Looking at %.3f MHz (%d of %d).	Sprawdzam %.3f MHz (%d z %d).
+Decode	Dekoduj
+scheduled now: %s	teraz według harmonogramu: %s
+Schedule updated.	Harmonogram zaktualizowany.
+Broadcast schedule (drm.org)	Harmonogram nadawania (drm.org)
+Update from drm.org	Aktualizuj z drm.org
+Get the schedule from drm.org	Pobierz harmonogram z drm.org
+Downloads the current DRM broadcast schedule from the DRM Association's web site (one page, about 300 KB). A copy is kept for offline use. Nothing else is sent.	Pobiera aktualny harmonogram nadawań DRM ze strony Stowarzyszenia DRM (jedna strona, około 300 KB). Kopia jest zachowywana do użytku offline. Nic innego nie jest wysyłane.
+No schedule yet: get it from drm.org (needs the internet once).	Brak harmonogramu: pobierz go z drm.org (raz potrzebny internet).
+Season %s (%s to %s), updated %s; this copy fetched %s. All times UTC.	Sezon %s (%s – %s), zaktualizowano %s; ta kopia pobrana %s. Wszystkie czasy w UTC.
+On air now	Teraz w eterze
+Only the broadcasts scheduled for this minute (and the ones whose days are not known). Off: the whole schedule, the next start first.	Tylko audycje zaplanowane na tę minutę (i te, których dni nie są znane). Wyłączone: cały harmonogram, najpierw najbliższy start.
+All regions	Wszystkie regiony
+Nothing scheduled on air right now in this region. Untick On air now for the whole list.	W tym regionie nic nie jest teraz zaplanowane w eterze. Odznacz „Teraz w eterze”, aby zobaczyć całą listę.
+No entries.	Brak wpisów.
+Language / target	Język / odbiorcy
+Tune to %.0f kHz and decode. %s	Nastrój na %.0f kHz i dekoduj. %s
+on air now	teraz w eterze
+maybe now (days not fixed)	być może teraz (dni nieustalone)
+times not listed	godziny nie podane
+Other frequencies this station announces: the same multiplex, or the same programme on AM, FM or DAB. Click to tune. Greyed: not on the air now by its own schedule.	Inne częstotliwości, które ta stacja podaje: ten sam multipleks albo ten sam program na AM, FM lub DAB. Kliknij, aby nastroić. Szare: według własnego harmonogramu nie są teraz w eterze.
+same multiplex	ten sam multipleks
+alternative programme	program alternatywny
+Stations heard	Odebrane stacje
+Programme	Program
+Frequencies, kHz	Częstotliwości, kHz
