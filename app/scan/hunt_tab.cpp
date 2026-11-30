@@ -155,6 +155,26 @@ void spectrum(App& a, const huntrun::HuntView& v, const huntvm::CatchCard& cc, I
             char t[16]; snprintf(t, sizeof t, "%g", f / 1e6);
             dl->AddText(ImVec2(X(f) - ImGui::CalcTextSize(t).x * 0.5f, axisY + kit::px(4)), col(k.textDim), t);
         }
+        // the sweep of this range: the latest power of every point, and the sweep head as a line
+        const dect2::scan::SpectrumTrace* tr = nullptr;
+        for (size_t j = 0; j < v.ranges.size() && j < v.traces.size(); j++)
+            if (v.ranges[j].loHz == r.loHz && v.ranges[j].hiHz == r.hiHz) { tr = v.traces[j]; break; }
+        if (tr) {
+            const dect2::scan::TraceSnapshot sn = tr->snapshot();
+            const float yTop = topY + kit::px(40), yBot = axisY - kit::px(2);
+            const double dbSpan = std::max(1.0, sn.topDb - sn.floorDb);
+            std::vector<ImVec2> line;
+            for (size_t j = 0; j <= sn.db.size(); j++) {
+                if (j == sn.db.size() || std::isnan(sn.db[j])) {
+                    if (line.size() > 1) dl->AddPolyline(line.data(), (int)line.size(), col(k.text, 0.85f), 0, kit::px(1.5f));
+                    line.clear();
+                    continue;
+                }
+                const float py = yBot - (yBot - yTop) * (float)std::min(1.0, std::max(0.0, (sn.db[j] - sn.floorDb) / dbSpan));
+                line.push_back(ImVec2(X(sn.pointHz(j)), py));
+            }
+            if (v.active && sn.headHz >= r.loHz && sn.headHz <= r.hiHz) dl->AddLine(ImVec2(X(sn.headHz), topY), ImVec2(X(sn.headHz), axisY), col(k.accent, 0.8f), kit::px(1.5f));
+        }
         // the catch column
         if (cc.showSignal && v.freqHz >= r.loHz && v.freqHz <= r.hiHz)
             dl->AddRectFilled(ImVec2(X(v.freqHz) - kit::px(3), topY), ImVec2(X(v.freqHz) + kit::px(3), axisY), col(k.accent, 0.18f));

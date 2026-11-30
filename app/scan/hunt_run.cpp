@@ -7,6 +7,7 @@
 #include "dect2/fastscan/preroll_feed.h"
 #include "dect2/scan/lockout.h"
 #include "dect2/scan/spur_db.h"
+#include "dect2/scan/trace.h"
 #include "dect2/sweep/sweep.h"
 #include "hunt_vm.h"
 #include "../general/general_panels.h"
@@ -14,6 +15,7 @@
 #include "imgui.h"
 #include <GLFW/glfw3.h>
 #include <atomic>
+#include <memory>
 #include <mutex>
 #include <thread>
 
@@ -47,6 +49,7 @@ struct St {
     Handoff::State prevSt = Handoff::Idle;
     dect2::scan::LockoutBook locks;        // frequencies the user locked out (perm)
     dect2::scan::SpurDb spurs;             // learned steady carriers, drawn as ticks on the spectrum
+    std::vector<std::unique_ptr<dect2::scan::SpectrumTrace>> traces;   // one per range, kept after the hunt; the Hunt tab draws them
 } S;
 
 void join() { if (S.th.joinable() && !S.working.load()) S.th.join(); }
@@ -58,6 +61,7 @@ void worker() {
     HuntLock lk;
     if (src.open(err)) {
         Hunter h(S.cfg, S.radio);
+        if (!S.traces.empty()) h.attachTrace(S.traces[(size_t)S.cur % S.traces.size()].get());
         const bool got = h.run(src, &S.cancel, lk, err);
         S.passes += h.stats().passes; S.learned += h.stats().learned;
         if (got) { std::lock_guard<std::mutex> l(S.mu); S.lock = std::move(lk); S.haveLock = true; }
@@ -101,6 +105,8 @@ bool start(App& a, const std::vector<FreqRange>& rs, int target, double bwKhz) {
     S.cfg.bwHz = S.bwKhz * 1e3;
     S.cfg.maxSec = 1e9;
     S.cfg.calibrate = true;
+    S.traces.clear();
+    for (const FreqRange& r : rs) S.traces.push_back(std::make_unique<dect2::scan::SpectrumTrace>(r.loHz, r.hiHz));
     S.ranges = rs; S.cur = 0; S.held = S.skip = false; S.passes = 0; S.learned = 0; S.startedAt = glfwGetTime();
     S.hopsPerSec = huntSetup(r, *huntTarget(S.cfg.target), S.bwKhz * 1e3, S.radio).hopsPerSec;
     S.note.clear(); S.haveLock = false;
@@ -123,6 +129,8 @@ HuntView view(const App& a) {
     v.hopsPerSec = S.hopsPerSec; v.elapsedSec = v.active ? glfwGetTime() - S.startedAt : 0;
     v.passes = S.passes.load(); v.spursSkipped = (int)S.spurs.spurs().size() + S.learned.load();
     v.ranges = S.ranges; v.book = &S.book; v.spurs = &S.spurs; v.note = S.note;
+    for (const auto& t : S.traces) v.traces.push_back(t.get());
+    if (v.active && !S.traces.empty()) { const double r = S.traces[(size_t)S.cur % S.traces.size()]->hopsPerSec(); if (r > 0) v.hopsPerSec = r; }
     return v;
 }
 bool start(App& a, const std::vector<FreqRange>& ranges, int target, double bwKhz) { return ::start(a, ranges, target, bwKhz); }

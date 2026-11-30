@@ -268,10 +268,11 @@ Proof proveTarget(const HuntTarget& t, const cf32* iq, size_t n, double rate, do
 }
 
 // ---------------- stage 1 ----------------
-std::vector<HuntCandidate> huntLook(const cf32* iq, size_t n, double rate, const HuntTarget& t, double bwHz, double thr) {
-    std::vector<HuntCandidate> out;
+// The averaged power spectrum of a hop: 2048 linear bins, DC in the middle; empty when the capture is shorter than one frame.
+std::vector<double> hopPower(const cf32* iq, size_t n) {
     const size_t N = 2048;
-    if (n < N) return out;
+    std::vector<double> sp;
+    if (n < N) return sp;
     std::vector<double> pw(N, 0.0);
     int avg = 0;
     for (size_t s = 0; s + N <= n; s += N / 2, avg++) {
@@ -280,10 +281,21 @@ std::vector<HuntCandidate> huntLook(const cf32* iq, size_t n, double rate, const
         fft(a);
         for (size_t i = 0; i < N; i++) pw[i] += std::norm(a[i]);
     }
-    if (avg == 0) return out;
-    // spectrum with DC in the middle, the usable middle 75 %
-    std::vector<double> sp(N);
+    if (avg == 0) return sp;
+    sp.assign(N, 0.0);
     for (size_t i = 0; i < N; i++) sp[(i + N / 2) % N] = pw[i] / avg;
+    return sp;
+}
+
+std::vector<HuntCandidate> huntLook(const cf32* iq, size_t n, double rate, const HuntTarget& t, double bwHz, double thr) {
+    return huntLookPower(hopPower(iq, n), rate, t, bwHz, thr);
+}
+
+std::vector<HuntCandidate> huntLookPower(const std::vector<double>& sp, double rate, const HuntTarget& t, double bwHz, double thr) {
+    std::vector<HuntCandidate> out;
+    const size_t N = sp.size();
+    if (N < 64) return out;
+    // the usable middle 75 %
     const size_t lo = N / 8, hi = N - N / 8;
     std::vector<double> sorted(sp.begin() + lo, sp.begin() + hi);
     std::nth_element(sorted.begin(), sorted.begin() + sorted.size() / 2, sorted.end());
@@ -366,7 +378,9 @@ bool Hunter::run(sweep::SweepSource& src, const std::atomic<bool>* cancel, HuntL
             if (src.capture(look.data(), nLook) < nLook) { err = "the source ended"; return false; }
             clock += (double)nLook / rate;
             st_.hops++;
-            auto cands = huntLook(look.data(), look.size(), rate, *t, cfg_.bwHz, cfg_.thresholdDb);
+            const std::vector<double> sp = hopPower(look.data(), look.size());
+            if (trace_) trace_->addHop(centre, rate, hopSpan, sp.data(), sp.size(), clock);
+            auto cands = huntLookPower(sp, rate, *t, cfg_.bwHz, cfg_.thresholdDb);
             // snap to the raster, drop learned spurs, keep the best few
             std::vector<HuntCandidate> keep;
             for (auto c : cands) {

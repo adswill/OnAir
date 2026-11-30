@@ -9,6 +9,7 @@
 #include "dect2/fastscan/handoff.h"
 #include "dect2/fastscan/plan.h"
 #include "dect2/scan/spur_db.h"
+#include "dect2/scan/trace.h"
 #include "hunt_vm.h"
 
 namespace huntrun {
@@ -24,6 +25,7 @@ struct HuntView {   // what the Hunt tab draws (one copy per frame; book and spu
     std::vector<dect2::fastscan::FreqRange> ranges;
     const huntvm::FoundBook* book = nullptr;
     const dect2::scan::SpurDb* spurs = nullptr;
+    std::vector<const dect2::scan::SpectrumTrace*> traces;   // one per range (parallel to ranges): the sweep the spectrum draws
 };
 HuntView view(const App& a);
 bool start(App& a, const std::vector<dect2::fastscan::FreqRange>& ranges, int target, double bwKhz);   // target: index in huntChoices()

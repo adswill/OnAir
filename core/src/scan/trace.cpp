@@ -1,0 +1,62 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
+
+#include "dect2/scan/trace.h"
+#include <algorithm>
+#include <cmath>
+#include <limits>
+
+namespace dect2 {
+namespace scan {
+
+SpectrumTrace::SpectrumTrace(double loHz, double hiHz, size_t points, double windowSec)
+    : lo_(loHz), hi_(hiHz), window_(windowSec > 0 ? windowSec : 5),
+      db_(points ? points : 1, std::numeric_limits<double>::quiet_NaN()) {}
+
+void SpectrumTrace::addHop(double centreHz, double rateHz, double usableHz, const double* power, size_t n, double tSec) {
+    if (!power || n < 2 || !(rateHz > 0) || !(usableHz > 0) || !(hi_ > lo_)) return;
+    std::lock_guard<std::mutex> g(mu_);
+    head_ = centreHz;
+    if (!times_.empty() && tSec < times_.back()) times_.clear();   // a new pass: the clock starts again
+    times_.push_back(tSec);
+    while (!times_.empty() && times_.front() < tSec - window_) times_.pop_front();
+    const double binHz = rateHz / (double)n;
+    const size_t P = db_.size();
+    const double step = (hi_ - lo_) / (double)P;
+    for (size_t j = 0; j < P; j++) {
+        const double off = lo_ + ((double)j + 0.5) * step - centreHz;
+        if (std::fabs(off) > usableHz / 2) continue;
+        long bin = std::lround(off / binHz) + (long)(n / 2);
+        bin = std::clamp(bin, 0L, (long)n - 1);
+        db_[j] = 10.0 * std::log10(std::max(power[bin], 1e-30));
+    }
+}
+
+double SpectrumTrace::rateOf(const std::deque<double>& t) {
+    if (t.size() < 2) return 0;
+    const double span = t.back() - t.front();
+    return span > 0 ? (double)(t.size() - 1) / span : 0;
+}
+
+double SpectrumTrace::hopsPerSec() const {
+    std::lock_guard<std::mutex> g(mu_);
+    return rateOf(times_);
+}
+
+TraceSnapshot SpectrumTrace::snapshot() const {
+    std::lock_guard<std::mutex> g(mu_);
+    TraceSnapshot s;
+    s.loHz = lo_; s.hiHz = hi_; s.headHz = head_;
+    s.hopsPerSec = rateOf(times_);
+    s.db = db_;
+    bool any = false;
+    for (double v : db_) {
+        if (std::isnan(v)) continue;
+        if (!any) { s.floorDb = s.topDb = v; any = true; }
+        else { s.floorDb = std::min(s.floorDb, v); s.topDb = std::max(s.topDb, v); }
+    }
+    return s;
+}
+
+}  // namespace scan
+}  // namespace dect2
