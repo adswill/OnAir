@@ -4,6 +4,7 @@
 // Telemetry of the 4.0 signal modes (family block 881 - 896, docs/X40-4.0.md) and their screens.
 #pragma once
 #include <array>
+#include <complex>
 #include <cmath>
 #include <cstdint>
 #include <string>
@@ -65,6 +66,8 @@ struct X40Telemetry {
     std::vector<std::vector<std::pair<float, float>>> ookBursts;
     std::vector<X40Plot> plots;      // the tool's curves (noise floor per band, Allan deviation, phase noise)
     double obwHz = -1;               // occupied bandwidth meter: the 99 % bandwidth in Hz, -1 when there is no measurement
+    std::vector<std::complex<float>> evmSyms;   // modulation quality meter: the last 2000 equalised symbols at unit amplitude (newest last)
+    int evmM = 0;                    // its PSK order (2, 4 or 8); 0 when there is no reading
     X40FreqAcc freqAcc;              // the frequency accuracy meter's reading (families 754 only)
     std::array<dect2::x40::SsbReading, dect2::x40::kSsbProducts> ssb{};   // SSB test: the numbers behind the limit check (product order)
 };
