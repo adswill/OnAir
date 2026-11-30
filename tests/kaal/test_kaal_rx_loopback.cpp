@@ -68,6 +68,8 @@ int main() {
             if (off <= span) for (size_t i = 0; i < r.audio.size(); i++) diff += r.audio[i] != expected[off + i];
             printf("clean: audio starts at codec sample %zu (span %zu), differ %zu\n", off, span, diff);
             CHECK(off <= span && diff == 0, "%d: audio is not a tail of the codec-only output (%zu samples differ)", kb, diff);
+            // and nothing after the lock is lost: the tail runs to the end of the codec-only output (within one 30 ms block)
+            CHECK(off <= span && off + r.audio.size() + 480 >= expected.size(), "%d: audio stops %zu samples before the end", kb, off <= span ? expected.size() - off - r.audio.size() : expected.size());
         }
         {   // Eb/N0 10 dB
             const Run r = run(kaalrx::channel(tx, pw, 10.0, 0.0, 2, kb), 0);
