@@ -101,8 +101,22 @@ void AtvVideo::Impl::extractPicture(double tL, int row, int field) {
             comb2v.resize(len); comb3v.resize(len); backv.resize(len);
             combPrevLine(fr.data(), fMask, (double)sa - D, len, backv.data());
             for (size_t k = 0; k < len; k++) comb2v[k] = rawv[k] - lum[k];
+            // luminance motion: the frame-back line's own luminance (NTSC: its line comb, one line period further back), so that a change of
+            // luminance is seen even where the chroma agrees
+            const int nbB = (int)bpf.size(), mbB = nbB / 2;
+            const bool backLuma = colourKind == kAtvNtsc && (double)sa - D - P - 8 >= 0 && (double)sa - D - P > (double)nAbs - (double)fr.size();
+            if (backLuma) {
+                backLumv.resize(len); combBackv.resize(len); bpBackv.resize(len); combPrevBackv.resize(len);
+                std::fill(bpBackv.begin(), bpBackv.end(), 0.f);
+                desamp(backv.data(), 1, bpf.data(), bpBackv.data() + mbB, (int)(len - (size_t)nbB + 1), nbB);
+                combPrevLine(fr.data(), fMask, (double)sa - D - P, len, combPrevBackv.data());
+                ntscCombChroma(backv.data(), combPrevBackv.data(), bpBackv.data(), combBackv.data(), len);
+                for (size_t k = 0; k < len; k++) backLumv[k] = backv[k] - combBackv[k];
+            }
             const double span = std::max(1e-9, Tr - Br);
-            atvComb3DChroma(rawv.data(), backv.data(), comb2v.data(), len, (float)noiseVar, (float)((0.05 * span) * (0.05 * span)), comb3v.data());
+            const float floorV = (float)((0.05 * span) * (0.05 * span));
+            if (backLuma) atvComb3DChromaMotion(rawv.data(), backv.data(), comb2v.data(), lum.data(), backLumv.data(), len, (float)noiseVar, floorV, comb3v.data());
+            else atvComb3DChroma(rawv.data(), backv.data(), comb2v.data(), len, (float)noiseVar, floorV, comb3v.data());
             for (size_t k = 0; k < len; k++) lum[k] = rawv[k] - comb3v[k];
         }
     }

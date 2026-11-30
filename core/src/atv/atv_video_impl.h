@@ -50,6 +50,7 @@ struct AtvVideo::Impl {
     std::vector<float> fr;                       // the sample history of a colour frame (3-D comb): 45 ms, enough for PAL's 4 fields
     uint64_t fMask = 0;
     std::vector<float> comb2v, comb3v, backv;    // 3-D comb scratch
+    std::vector<float> backLumv, combBackv, bpBackv, combPrevBackv;    // 3-D comb luma motion: the frame-back line's luminance and its comb
     std::vector<double> wcs, wsc, wtp;               // weak-signal sync matching: prefix sums of the video, matched-filter scores
     uint64_t nAbs = 0;
 

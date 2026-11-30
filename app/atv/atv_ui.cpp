@@ -672,6 +672,7 @@ void decoder(App& a, bool&) {
     loadState();
     ImGui::Checkbox("Colour", &S.colourOn);
     ImGui::Checkbox(tr("3-D comb (still pictures)"), &S.comb3d);
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Takes colour from the frame before where the picture is still, so it is cut cleanly. Moving parts keep the normal comb. Off by default."));
     nextIf(120);
     bool env = S.detector == 1;
     if (ImGui::Checkbox("Envelope detector", &env)) S.detector = env ? 1 : 0;
