@@ -29,6 +29,7 @@ void mapView(App& a, ImVec2 size) {
     const ImVec2 mouse = ImGui::GetIO().MousePos;
     ImVec2 click; const bool clicked = adsbmap::clickedAt(click);
     const dect2::MeshNode* tip = nullptr; float tipD = 14 * gUi;
+    dmLines(a, dl);
     int shown = 0;
     if (on) {
         for (const auto& n : t.nodes) {

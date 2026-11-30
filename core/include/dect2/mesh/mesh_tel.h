@@ -68,7 +68,11 @@ struct MeshPacket {
     std::string flags;           // "ADR, ACK", ...
     std::string mac;             // FOpts MAC command names, comma separated
     uint32_t mic = 0;
-    int jumpsFixed = 0;          // sample jumps undone to get the CRC right (0: none; the radio dropped samples inside the frame)
+    int jumpsFixed = 0;          // sample jumps undone to get the CRC right (0: none; the radio dropped samples inside the frame)    // direct messages (Meshtastic PKI, MeshCore): what the packet header says, for the DM view
+    bool dm = false, pki = false, wantAck = false;
+    int channelHash = -1, routeType = -1, pathLen = -1;
+    size_t payloadLen = 0;
+    std::string srcHash, dstHash, dmFor, dmKey;
 };
 
 // A LoRaWAN end device: by DevAddr (data frames) or, until it has one, by the DevEUI of its join requests

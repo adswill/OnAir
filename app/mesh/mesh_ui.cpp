@@ -214,25 +214,25 @@ void tab(App& a) {
     loadState();
     kit::modeHeader({20, "LoRa mesh", live(a) ? 1 : a.engine.running() ? 2 : 0, -1000.f, a.freqMhz * 1e6});
     if (const int m = subMask(a)) {   // a protocol entry: only its own views (LoRa APRS: stations instead of nodes and chat; MeshCom: stations and chat; LoRaWAN: devices and frames)
-        static const int aprsIds[] = {5, 1, 3, 4, 9}, comIds[] = {5, 1, 2, 3, 4, 9}, meshIds[] = {0, 1, 2, 3, 8, 10, 4, 9}, lwIds[] = {6, 7, 4, 9},
-                         mcIds[] = {11, 0, 1, 2, 3, 8, 10, 4, 9};   // MeshCore: the Device (send and receive) first
+        static const int aprsIds[] = {5, 1, 3, 4, 9}, comIds[] = {5, 1, 2, 3, 4, 9}, meshIds[] = {0, 1, 2, 12, 3, 8, 10, 4, 9}, lwIds[] = {6, 7, 4, 9},
+                         mcIds[] = {11, 0, 1, 2, 12, 3, 8, 10, 4, 9};   // MeshCore: the Device (send and receive) first
         const bool ap = m == 4, com = m == 8, lw = m == 16, mc = m == 2;
         const int* ids = ap ? aprsIds : com ? comIds : lw ? lwIds : mc ? mcIds : meshIds;
-        const int n = ap ? 5 : lw ? 4 : com ? 6 : mc ? 9 : 8;
+        const int n = ap ? 5 : lw ? 4 : com ? 6 : mc ? 10 : 9;
         int k = 0;
         for (int i = 0; i < n; i++) if (ids[i] == S.view) k = i;
         if (ap) subNav("meshva", k, {"Stations", "Map", "Packets", "Settings", tr("Tracks")});
         else if (com) subNav("meshvc", k, {"Stations", "Map", "Chat", "Packets", "Settings", tr("Tracks")});
         else if (lw) subNav("meshvl", k, {"Devices", "Frames", "Settings", tr("Tracks")});
-        else if (mc) subNav("meshvmc", k, {tr("Device"), "Nodes", "Map", "Chat", "Packets", "Telemetry", tr("Topology"), "Settings", tr("Tracks")});
-        else subNav("meshvm", k, {"Nodes", "Map", "Chat", "Packets", "Telemetry", tr("Topology"), "Settings", tr("Tracks")});
+        else if (mc) subNav("meshvmc", k, {tr("Device"), "Nodes", "Map", "Chat", "DMs", "Packets", "Telemetry", tr("Topology"), "Settings", tr("Tracks")});
+        else subNav("meshvm", k, {"Nodes", "Map", "Chat", "DMs", "Packets", "Telemetry", tr("Topology"), "Settings", tr("Tracks")});
         S.view = ids[k];
     } else {
         if (S.view == 7 || S.view == 11) S.view = 3;
-        static const int ids[] = {0, 1, 2, 3, 8, 10, 4, 5, 6, 9};   // the views in the order of the tabs (7, the LoRaWAN frames, has no tab here)
+        static const int ids[] = {0, 1, 2, 12, 3, 8, 10, 4, 5, 6, 9};   // the views in the order of the tabs (7, the LoRaWAN frames, has no tab here)
         int k = 0;
-        for (int i = 0; i < 10; i++) if (ids[i] == S.view) k = i;
-        subNav("meshv", k, {"Nodes", "Map", "Chat", "Packets", "Telemetry", tr("Topology"), "Settings", "APRS", "LoRaWAN", tr("Tracks")});
+        for (int i = 0; i < 11; i++) if (ids[i] == S.view) k = i;
+        subNav("meshv", k, {"Nodes", "Map", "Chat", "DMs", "Packets", "Telemetry", tr("Topology"), "Settings", "APRS", "LoRaWAN", tr("Tracks")});
         S.view = ids[k];
     }
     plat::prefs().setI("meshView", S.view);
@@ -241,6 +241,7 @@ void tab(App& a) {
     if (S.view == 11) { meshcoreView(a); return; }
     if (S.view == 0) { nodeTable(a, false); return; }
     if (S.view == 2) { chatView(a); return; }
+    if (S.view == 12) { dmView(a); return; }
     if (S.view == 3) { packetTable(a); return; }
     if (S.view == 8) { telemetryTable(a); return; }
     if (S.view == 10) { topoView(a, "mesh", a.rx.mesh.topo); return; }
