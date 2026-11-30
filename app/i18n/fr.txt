@@ -4134,3 +4134,453 @@ Keep recording audio across retunes	Continuer l'enregistrement audio lors des ch
 Off: a retune ends the file.	Désactivé : un changement de réglage termine le fichier.
 FM: force mono	FM : forcer le mono
 A weak station is quieter in mono.	Une station faible est plus silencieuse en mono.
+FM stereo	Stéréo FM
+Auto, mono, or stereo whenever a pilot is there.	Auto, mono ou stéréo dès qu'il y a un pilote.
+FM de-emphasis	Désaccentuation FM
+50 us (Europe, most of the world) or 75 us (Americas); Off for a flat response.	50 µs (Europe, la plupart des pays) ou 75 µs (Amériques) ; Désactivé pour une réponse plate.
+RDS meanings	Signification RDS
+Auto picks RBDS for odd tenths of a MHz; or force RDS (Europe) or RBDS (US).	Auto choisit RBDS pour les dixièmes impairs de MHz ; ou impose RDS (Europe) ou RBDS (US).
+FM squelch (dB SNR)	Squelch FM (SNR en dB)
+0 is off.	0 = désactivé.
+Default|1 min|5 min|30 min|1 h|6 h|24 h|Never|Custom	Par défaut|1 min|5 min|30 min|1 h|6 h|24 h|Jamais|Personnalisé
+Teletext start page	Page de départ du télétexte
+The page the teletext view opens on.	La page sur laquelle s'ouvre la vue télétexte.
+Preferred TV language	Langue TV préférée
+Language code for audio and subtitle choice, e.g. eng.	Code de langue pour le choix audio et sous-titres, par ex. eng.
+TV pause buffer (MB)	Tampon de pause TV (Mo)
+How much of the TV service is kept so Pause can go on later.	Quantité de service TV conservée pour pouvoir reprendre après une pause.
+Station latitude	Latitude de la station
+Degrees, north positive. Used by the maps, passes, ADS-B and distances.	Degrés, positif au nord. Utilisé par les cartes, les passages, l'ADS-B et les distances.
+Station longitude	Longitude de la station
+Degrees, east positive.	Degrés, positif à l'est.
+Station locator	Locator de la station
+The Maidenhead locator of the position above. Type a locator or coordinates here and the latitude and longitude follow. The FT8, WSPR, PSK Reporter and Winlink locators use it unless you choose another there.	Le locator Maidenhead de la position ci-dessus. Saisissez un locator ou des coordonnées ici et la latitude et la longitude suivent. Les locators FT8, WSPR, PSK Reporter et Winlink l'utilisent, sauf si vous en choisissez un autre.
+Station height (m)	Hauteur de la station (m)
+Height of the antenna above sea level in metres. Used by the pass planner's look angles and Doppler.	Hauteur de l'antenne au-dessus du niveau de la mer, en mètres. Utilisée pour les angles de visée et l'effet Doppler du planificateur de passages.
+Station name	Nom de la station
+A name for this place (e.g. Home, Field day). Shown in exports; every screen uses the same one.	Un nom pour ce lieu (par ex. Maison, Sortie terrain). Affiché dans les exports ; tous les écrans utilisent le même.
+Show my location on maps	Afficher ma position sur les cartes
+A marker at the station position on every map, and the distance and bearing from it to the pointer and to the selected object. Nothing is drawn until a position is set.	Un repère à la position de la station sur chaque carte, ainsi que la distance et le relèvement depuis celle-ci vers le pointeur et vers l'objet sélectionné. Rien n'est dessiné tant qu'aucune position n'est définie.
+Range rings around my location	Cercles de portée autour de ma position
+Circles around the marker at the distances below.	Cercles autour du repère, aux distances ci-dessous.
+Range ring distances	Distances des cercles de portée
+Comma separated, in the distance unit of Settings > Units (nm or km), up to 8, e.g. 50,100,200.	Séparées par des virgules, dans l'unité de distance de Paramètres > Unités (nm ou km), jusqu'à 8, par ex. 50,100,200.
+Keys, mouse buttons and wheel	Touches, boutons de souris et molette
+Every action with its keys: Set records a key, Clear removes it, Default puts it back. Conflicts are marked; import and export the whole set.	Chaque action avec ses touches : Définir enregistre une touche, Effacer la supprime, Par défaut la rétablit. Les conflits sont signalés ; importez et exportez l'ensemble.
+Mouse wheel changes sliders	La molette change les curseurs
+On (default): the wheel over a slider changes its value. Off: the wheel scrolls the panel instead, and sliders change only by dragging, clicking or the keyboard.	Activé (par défaut) : la molette sur un curseur change sa valeur. Désactivé : la molette fait défiler le panneau, et les curseurs ne changent qu'au glissement, au clic ou au clavier.
+System notifications	Notifications système
+Alerts (watch lists, automations, pass reminders) also go to the system's notification centre.	Les alertes (listes de surveillance, automatisations, rappels de passage) vont aussi au centre de notifications du système.
+Banner in OnAir	Bandeau dans OnAir
+Alerts show a banner at the top of the OnAir window.	Les alertes affichent un bandeau en haut de la fenêtre OnAir.
+Banner time (seconds)	Durée du bandeau (secondes)
+How long the banner stays.	Durée d'affichage du bandeau.
+Alert sounds	Sons d'alerte
+Alerts that play a sound play it. Off: silent.	Les alertes qui jouent un son le jouent. Désactivé : silence.
+Quiet hours	Heures calmes
+No system notifications and no alert sounds between the two times below (the banner still shows).	Aucune notification système et aucun son d'alerte entre les deux heures ci-dessous (le bandeau reste affiché).
+Quiet from (minutes after midnight)	Calme à partir de (minutes après minuit)
+e.g. 1320 is 22:00. Local time.	Par ex. 1320 = 22 h 00. Heure locale.
+Quiet until (minutes after midnight)	Calme jusqu'à (minutes après minuit)
+e.g. 420 is 07:00. Local time.	Par ex. 420 = 07 h 00. Heure locale.
+Look for a new official version when the app starts.	Rechercher une nouvelle version officielle au démarrage.
+Offer test versions too. Off: stable only.	Proposer aussi les versions de test. Désactivé : stable uniquement.
+Download updates by itself	Télécharger les mises à jour automatiquement
+Download and install when a new version is found.	Télécharger et installer dès qu'une nouvelle version est trouvée.
+Automatic uses GitHub; or GitHub only; or a mirror only.	Automatique utilise GitHub ; ou GitHub seul ; ou un miroir seul.
+If GitHub cannot be reached, try the mirror address below for the update check.	Si GitHub est injoignable, essayer l'adresse miroir ci-dessous pour la vérification des mises à jour.
+Mirror address	Adresse du miroir
+https://host/{url} or a base address. The mirror sees that you check for updates.	https://hôte/{url} ou une adresse de base. Le miroir voit que vous vérifiez les mises à jour.
+UDP output host	Hôte de sortie UDP
+Where the transport stream output sends its packets.	Destination des paquets du flux de transport.
+UDP output port	Port de sortie UDP
+The UDP port that the transport stream is sent to.	Port UDP vers lequel le flux de transport est envoyé.
+UDP output as RTP	Sortie UDP en RTP
+Wrap the transport stream in RTP packets. Off: plain UDP.	Encapsuler le flux de transport dans des paquets RTP. Désactivé : UDP simple.
+Map tile server	Serveur de tuiles de carte
+Address of the map tiles with {z} {x} {y}. Empty: OpenStreetMap (https://tile.openstreetmap.org/{z}/{x}/{y}.png). Tiles of another server are cached apart. The server sees which map area you look at.	Adresse des tuiles avec {z} {x} {y}. Vide : OpenStreetMap (https://tile.openstreetmap.org/{z}/{x}/{y}.png). Les tuiles d'un autre serveur sont mises en cache à part. Le serveur voit la zone de carte que vous regardez.
+Map colours	Couleurs des cartes
+The background (sea) colour, grid, outline, text and tile tint of every map, with presets and a reset. The default look is unchanged until you pick a colour.	Couleur de fond (mer), grille, contour, texte et teinte des tuiles de chaque carte, avec des préréglages et une réinitialisation. L'apparence par défaut ne change pas tant que vous ne choisissez pas une couleur.
+Map tile cache size (MB)	Taille du cache des tuiles (Mo)
+When the tiles take more room, the ones used longest ago are deleted.	Quand les tuiles occupent plus de place, les moins récemment utilisées sont supprimées.
+Map badges	Badges de carte
+Sign in with GitHub and earn badges for what you share to the live map (Server > Badges). Off until you sign in and turn on Earn badges; your profile and the leaderboard are on map.on-air.dev.	Connectez-vous avec GitHub pour gagner des badges pour ce que vous partagez sur la carte en direct (Serveur > Badges). Inactif tant que vous ne vous connectez pas et n'activez pas Gagner des badges ; votre profil et le classement sont sur map.on-air.dev.
+Keep map tiles between runs	Garder les tuiles de carte entre les sessions
+Off: the tiles of a session are deleted when OnAir ends.	Désactivé : les tuiles d'une session sont supprimées à la fermeture d'OnAir.
+Streamer mode	Mode streamer
+Keeps private details off the screen while you stream or share it. The switches below say which. Also File > Streamer mode; a notice stays in the status line while it is on.	Masque les détails privés à l'écran pendant une diffusion ou un partage. Les interrupteurs ci-dessous précisent lesquels. Aussi Fichier > Mode streamer ; un avis reste dans la barre d'état tant qu'il est actif.
+Hide my location	Masquer ma position
+The station position, locator, name and height are not shown; maps, markers, range rings, distance and bearing from home and the region guess treat the position as not set. The stored position is not changed.	La position, le locator, le nom et la hauteur de la station ne sont pas affichés ; les cartes, repères, cercles de portée, distance et relèvement depuis la maison et l'estimation de région traitent la position comme non définie. La position enregistrée n'est pas modifiée.
+Hide callsigns and serial numbers	Masquer les indicatifs et numéros de série
+The callsigns you entered for the ham uploads and services (PSKReporter, WSPRnet, SondeHub, Winlink, EchoLink, APRS, packet) and the rotator serial read as empty while Streamer mode is on, so nothing that needs them uploads or sends. Off by default. Typing in those fields while it is on does nothing; your saved values return when you turn it off.	Les indicatifs saisis pour les envois radioamateur et services (PSKReporter, WSPRnet, SondeHub, Winlink, EchoLink, APRS, paquet) et le numéro de série du rotor apparaissent vides tant que le mode streamer est actif, donc rien qui en a besoin n'est envoyé. Désactivé par défaut. Saisir dans ces champs pendant ce temps n'a aucun effet ; vos valeurs enregistrées reviennent à la désactivation.
+Hide network addresses	Masquer les adresses réseau
+The UDP output host, the update mirror and the map tile server are not shown in Settings.	L'hôte de sortie UDP, le miroir de mise à jour et le serveur de tuiles ne sont pas affichés dans les Paramètres.
+Hide file paths	Masquer les chemins de fichiers
+The data folder path is not shown in Settings.	Le chemin du dossier de données n'est pas affiché dans les Paramètres.
+What leaves this computer	Ce qui quitte cet ordinateur
+The update check (when on) sends one HTTPS request to api.github.com, or to your mirror, with the header User-Agent: OnAir/<version>. GitHub therefore sees your IP address and the app version, nothing else. The plug-in Store (View > Plugins > Store) contacts its registry only when you press Refresh, open a plug-in's page or install one: HTTPS requests to the registry address with the header User-Agent: OnAir-Store/<version>; that server sees your IP address and the app version, nothing else. Sending your station to the map server and the Discord status are opt-in and off until you turn them on. The HFDL live ground-station list (below) is off until you turn it on.	La vérification des mises à jour (si activée) envoie une requête HTTPS à api.github.com, ou à votre miroir, avec l'en-tête User-Agent: OnAir/<version>. GitHub voit donc votre adresse IP et la version de l'application, rien d'autre. La boutique de plug-ins (Affichage > Plug-ins > Boutique) ne contacte son registre que si vous appuyez sur Actualiser, ouvrez la page d'un plug-in ou en installez un : requêtes HTTPS vers l'adresse du registre avec l'en-tête User-Agent: OnAir-Store/<version> ; ce serveur voit votre adresse IP et la version de l'application, rien d'autre. L'envoi de votre station au serveur de carte et le statut Discord sont facultatifs et désactivés tant que vous ne les activez pas. La liste des stations sol HFDL en direct (ci-dessous) est désactivée tant que vous ne l'activez pas.
+Casting to a TV or speaker	Diffusion vers une TV ou un haut-parleur
+OnAir looks for TVs, speakers and Chromecasts on your network only when you press Find devices in the Cast list: one search packet (SSDP or mDNS) goes to your local network, never to the Internet. Casting sends the playing service from this computer to that device on your own network, using an address with a secret key; nothing is uploaded.	OnAir recherche TV, haut-parleurs et Chromecast sur votre réseau uniquement quand vous appuyez sur Rechercher des appareils dans la liste de diffusion : un paquet de recherche (SSDP ou mDNS) part sur votre réseau local, jamais sur Internet. La diffusion envoie le service en cours depuis cet ordinateur vers cet appareil sur votre propre réseau, avec une adresse contenant une clé secrète ; rien n'est envoyé en ligne.
+Fetch online map tiles	Charger les tuiles de carte en ligne
+The map screens load OpenStreetMap tiles (or your tile server's). Only tile numbers are sent; the server sees your IP address and the area. Off: offline maps only.	Les écrans de carte chargent les tuiles OpenStreetMap (ou celles de votre serveur). Seuls les numéros de tuiles sont envoyés ; le serveur voit votre adresse IP et la zone. Désactivé : cartes hors ligne uniquement.
+HFDL: live ground-station list (hfdl.observer)	HFDL : liste des stations sol en direct (hfdl.observer)
+The HFDL Nearby view and the automatic band choice ask hfdl.observer which frequencies the ground stations use now: one HTTPS request to hfdl.observer/active.json at most every few minutes, only while the view is open or a band choice is automatic, with the header User-Agent: OnAir/<version>. The site sees your IP address and the app version; your position is never sent. Off: the squitters this receiver hears only. Never in Offline mode.	La vue HFDL à proximité et le choix automatique de bande interrogent hfdl.observer pour savoir quelles fréquences les stations sol utilisent : au plus une requête HTTPS vers hfdl.observer/active.json toutes les quelques minutes, seulement pendant que la vue est ouverte ou qu'un choix de bande est automatique, avec l'en-tête User-Agent: OnAir/<version>. Le site voit votre adresse IP et la version ; votre position n'est jamais envoyée. Désactivé : seulement les squitters captés par ce récepteur. Jamais en mode hors ligne.
+HFDL live list: minutes between requests	Liste HFDL en direct : minutes entre les requêtes
+How often the live ground-station list is asked for while it is used (2 minutes at the least).	Fréquence de demande de la liste des stations sol en direct pendant son utilisation (2 minutes minimum).
+Low power mode	Mode économie d'énergie
+Slower redraws and background work to save battery.	Rafraîchissements et tâches de fond plus lents pour économiser la batterie.
+Save power when hidden	Économiser l'énergie quand masqué
+Slower spectrum updates while the window is hidden or minimised.	Mises à jour du spectre plus lentes quand la fenêtre est masquée ou réduite.
+No drawing while the window is minimised or hidden. Decoding goes on.	Aucun dessin quand la fenêtre est réduite ou masquée. Le décodage continue.
+Use GPU where available	Utiliser le GPU si disponible
+Error correction (LDPC, Viterbi) runs on the graphics card for the modes that have a GPU stage. Off: the CPU does it all. The decoded result is the same.	La correction d'erreurs (LDPC, Viterbi) s'exécute sur la carte graphique pour les modes qui ont une étape GPU. Désactivé : le CPU fait tout. Le résultat décodé est le même.
+GPU per mode	GPU par mode
+Override the tick above for one mode. Modes without a GPU stage show a disabled tick and the reason.	Remplace la case ci-dessus pour un mode. Les modes sans étape GPU affichent une case désactivée et la raison.
+DVB error correction on	Correction d'erreurs DVB activée
+CPU, GPU or Automatic (default) for the DVB-T2 LDPC decoder.	CPU, GPU ou Automatique (par défaut) pour le décodeur LDPC DVB-T2.
+Performance overlay	Superposition de performance
+Frame rate, CPU per thread and wake-ups in a corner.	Taux d'images, CPU par fil d'exécution et réveils dans un coin.
+Plug-ins	Plug-ins
+Add your own decoders as plug-ins (a native library plus a manifest). Plug-ins are listed in the mode list under PLUGINS. They run native code with this program's rights: install only ones you trust. The Store tab installs signed plug-ins from a registry when you ask (nothing is fetched by itself).	Ajoutez vos propres décodeurs comme plug-ins (une bibliothèque native et un manifeste). Les plug-ins sont listés dans la liste des modes sous PLUGINS. Ils exécutent du code natif avec les droits de ce programme : n'installez que ceux de confiance. L'onglet Boutique installe des plug-ins signés depuis un registre, sur demande uniquement (rien n'est téléchargé seul).
+Scripts and rules	Scripts et règles
+Run a program or script when something is decoded, with the decoded fields in its arguments. Off until you tick Allow running programs in Automations.	Lancer un programme ou un script quand quelque chose est décodé, avec les champs décodés en arguments. Désactivé tant que vous ne cochez pas Autoriser le lancement de programmes dans Automatisations.
+Settings profiles	Profils de paramètres
+Save every setting of this window and the keys under a name, switch between them (e.g. Home, Portable, Night), and export or import a profile as a file.	Enregistrez tous les réglages de cette fenêtre et les touches sous un nom, passez de l'un à l'autre (par ex. Maison, Portable, Nuit), et exportez ou importez un profil sous forme de fichier.
+Verbose logging	Journalisation détaillée
+USB transfer counts, data rates, stall restarts and frame times in the log. For bug reports.	Nombres de transferts USB, débits, redémarrages sur blocage et durées de trame dans le journal. Pour les rapports de bogue.
+FFmpeg libraries	Bibliothèques FFmpeg
+Bundled (default): the FFmpeg inside OnAir. External folder: your own FFmpeg build (shared libavcodec, libavutil, e.g. an official build with software codecs) is used by the optional add-ons that load FFmpeg at run time (AC-4, AVS+). OnAir ships and downloads no extra codecs; the TV, DAB and DRM decoders keep using the bundled FFmpeg.	Fournies (par défaut) : le FFmpeg intégré à OnAir. Dossier externe : votre propre build FFmpeg (libavcodec, libavutil partagées, par ex. une version officielle avec codecs logiciels) est utilisé par les modules optionnels qui chargent FFmpeg à l'exécution (AC-4, AVS+). OnAir n'embarque ni ne télécharge aucun codec supplémentaire ; les décodeurs TV, DAB et DRM continuent d'utiliser le FFmpeg intégré.
+Optional libraries and codecs	Bibliothèques et codecs optionnels
+Every library OnAir loads at run time and does not ship (MP3, AAC, voice codecs, radio drivers), with found or missing, the folder to put it in and the official source.	Chaque bibliothèque qu'OnAir charge à l'exécution sans l'embarquer (MP3, AAC, codecs vocaux, pilotes radio), avec trouvé ou manquant, le dossier où la placer et la source officielle.
+Log SDRconnect websocket traffic	Journaliser le trafic websocket SDRconnect
+Write every message OnAir sends to and receives from SDRconnect (nRSP-ST) with a time stamp to sdrconnect-ws.log in the data folder. For bug reports. IQ data is not logged.	Écrit chaque message échangé avec SDRconnect (nRSP-ST), horodaté, dans sdrconnect-ws.log du dossier de données. Pour les rapports de bogue. Les données IQ ne sont pas journalisées.
+Receiver on its own thread	Récepteur sur son propre fil d'exécution
+At high sample rates the receiver runs on a second CPU core, behind the front end, so a fast computer keeps up with more. Automatic: from 4 Msps on a computer with 4 or more cores, not in Low power mode. The results are the same; takes effect at the next Start.	À hautes fréquences d'échantillonnage, le récepteur tourne sur un second cœur de processeur, derrière l'étage d'entrée, pour qu'un ordinateur rapide suive davantage de débit. Automatique : à partir de 4 Msps sur un ordinateur à 4 cœurs ou plus, hors mode économie d'énergie. Les résultats sont identiques ; prend effet au prochain démarrage.
+Decoding threads (-1 = automatic)	Fils de décodage (-1 = automatique)
+How many worker threads the decoders use, 0 to 64. -1 lets OnAir choose from the number of CPU cores. A lower number leaves cores free for other programs; takes effect at the next start. The DECT2_THREADS environment variable still wins.	Nombre de fils de travail des décodeurs, de 0 à 64. -1 laisse OnAir choisir selon le nombre de cœurs. Un nombre plus bas laisse des cœurs libres pour d'autres programmes ; prend effet au prochain démarrage. La variable d'environnement DECT2_THREADS reste prioritaire.
+MIDI controller	Contrôleur MIDI
+A MIDI knob moves the radio gain: the HackRF LNA and VGA, or the overall gain of a radio that has one. Set the controller numbers below. Buttons with a light (antenna power) get the light switched on and off from the app.	Un bouton MIDI règle le gain du radio : le LNA et le VGA du HackRF, ou le gain global d'un radio qui en a un. Réglez les numéros de contrôleur ci-dessous. Les boutons avec un voyant (alimentation d'antenne) voient leur voyant allumé et éteint depuis l'application.
+MIDI port	Port MIDI
+Part of the port's name. Empty uses the first MIDI input.	Une partie du nom du port. Vide = la première entrée MIDI.
+MIDI channel (0 = any)	Canal MIDI (0 = tous)
+The one channel listened to, 1 to 16; 0 listens to all.	Le seul canal écouté, de 1 à 16 ; 0 écoute tous les canaux.
+MIDI knob: LNA (controller number, -1 = none)	Bouton MIDI : LNA (numéro de contrôleur, -1 = aucun)
+The controller number that sets the HackRF LNA (0 to 40 dB in 8 dB steps).	Le numéro de contrôleur qui règle le LNA du HackRF (0 à 40 dB par pas de 8 dB).
+MIDI knob: VGA (controller number, -1 = none)	Bouton MIDI : VGA (numéro de contrôleur, -1 = aucun)
+The controller number that sets the HackRF VGA (0 to 62 dB in 2 dB steps).	Le numéro de contrôleur qui règle le VGA du HackRF (0 à 62 dB par pas de 2 dB).
+MIDI knob: overall gain (controller number, -1 = none)	Bouton MIDI : gain global (numéro de contrôleur, -1 = aucun)
+The controller number that sets the overall gain of a radio that has one (SoapySDR and native drivers).	Le numéro de contrôleur qui règle le gain global d'un radio qui en a un (SoapySDR et pilotes natifs).
+MIDI button: antenna power (number, -1 = none)	Bouton MIDI : alimentation d'antenne (numéro, -1 = aucun)
+The controller or note number that switches the bias-tee (antenna power) of a radio that has it. A controller number turns it on at 64 or more and off below; a note toggles it on each press. The button's light follows the setting.	Le numéro de contrôleur ou de note qui active la polarisation (alimentation d'antenne) d'un radio qui en a une. Un numéro de contrôleur l'allume à 64 ou plus et l'éteint en dessous ; une note bascule à chaque appui. Le voyant du bouton suit le réglage.
+MIDI antenna power button is a note	Le bouton MIDI d'alimentation d'antenne est une note
+On: the number above is a note (a pad or key) and its light is a note too. Off: it is a controller number.	Activé : le numéro ci-dessus est une note (pad ou touche) et son voyant est aussi une note. Désactivé : c'est un numéro de contrôleur.
+Save the log	Enregistrer le journal
+Write the log lines of this run to a text file in the data folder.	Écrit les lignes de journal de cette session dans un fichier texte du dossier de données.
+Export or import settings	Exporter ou importer les paramètres
+Write all these settings to a file, or read them back.	Écrit tous ces réglages dans un fichier, ou les relit depuis ce fichier.
+Reset every setting	Réinitialiser tous les paramètres
+Put every setting of this window back to its default.	Remet chaque réglage de cette fenêtre à sa valeur par défaut.
+Automatic (the device's speakers)	Automatique (haut-parleurs de l'appareil)
+Stereo, Dolby Surround (Lt/Rt)	Stéréo, Dolby Surround (Lt/Rt)
+The last frequency	La dernière fréquence
+A fixed frequency	Une fréquence fixe
+Ask	Demander
+Always restore	Toujours restaurer
+Never offer	Ne jamais proposer
+While receiving or recording	Pendant la réception ou l'enregistrement
+Always	Toujours
+Every frame	Chaque trame
+60 rows/s	60 lignes/s
+10 rows/s	10 lignes/s
+5 rows/s	5 lignes/s
+2 rows/s	2 lignes/s
+1 row/s	1 ligne/s
+1 row per 10 s	1 ligne toutes les 10 s
+1 row per minute	1 ligne par minute
+Soft white	Blanc doux
+Amber	Ambre
+Green	Vert
+Cyan	Cyan
+Yellow	Jaune
+Orange (CB safe)	Orange (adapté aux daltoniens)
+Sky blue (CB safe)	Bleu ciel (adapté aux daltoniens)
+Pink	Rose
+Light blue	Bleu clair
+Pale cyan	Cyan pâle
+Pale steel	Acier pâle
+Grey (default)	Gris (par défaut)
+As the look	Comme l'apparence
+Speech to noise	Parole sur bruit
+Full (15 kHz)	Complet (15 kHz)
+Current profile:	Profil actuel :
+Pick a saved profile	Choisir un profil enregistré
+Switch to it	Passer à celui-ci
+Profile %s: %d settings	Profil %s : %d réglages
+Could not read that profile	Impossible de lire ce profil
+Yes, delete it	Oui, le supprimer
+Could not delete it	Impossible de le supprimer
+Profile deleted	Profil supprimé
+Name, e.g. Night	Nom, par ex. Nuit
+Save the current settings as this profile	Enregistrer les réglages actuels sous ce profil
+Import a profile file...	Importer un fichier de profil...
+That file is not a settings profile	Ce fichier n'est pas un profil de réglages
+Imported as profile 	Importé comme profil 
+ (Switch to it to use it)	 (Passez à celui-ci pour l'utiliser)
+Could not store the profile	Impossible d'enregistrer le profil
+The mode of the last run	Le mode de la dernière session
+Search modes	Rechercher des modes
+The system's default	Le périphérique par défaut du système
+That device is not connected: the system's default is used.	Cet appareil n'est pas connecté : le périphérique par défaut du système est utilisé.
+Open Plug-ins...	Ouvrir Plug-ins...
+Open Badges...	Ouvrir Badges...
+Open Automations...	Ouvrir Automatisations...
+Running programs is allowed.	Lancer des programmes est autorisé.
+Running programs is off.	Lancer des programmes est désactivé.
+Open Modes shown...	Ouvrir Modes affichés...
+Open the key editor	Ouvrir l'éditeur de touches
+Bundled (default)	Fourni (par défaut)
+External folder	Dossier externe
+Folder with libavcodec and libavutil	Dossier avec libavcodec et libavutil
+Takes effect the next time an add-on looks for its library (restart if unsure).	Prend effet la prochaine fois qu'un module complémentaire cherche sa bibliothèque (redémarrez si vous doutez).
+Copy path	Copier le chemin
+Save log	Enregistrer le journal
+Imported %d settings	%d réglages importés
+Reset every setting...	Réinitialiser tous les paramètres...
+Every setting in this window, the keys included, goes back to its default. Continue?	Chaque réglage de cette fenêtre, touches comprises, revient à sa valeur par défaut. Continuer ?
+All settings reset	Tous les réglages réinitialisés
+Hidden in Streamer mode	Masqué en mode streamer
+restart needed	redémarrage nécessaire
+Settings##settingswin	Paramètres##settingswin
+Search all settings	Rechercher dans tous les paramètres
+matching settings	réglages correspondants
+%d keyboard actions match	%d action(s) clavier correspondent
+Show them	Les afficher
+Nothing matches. Try another word, e.g. colour, update, audio.	Aucun résultat. Essayez un autre mot, par ex. couleur, mise à jour, audio.
+Reset this page	Réinitialiser cette page
+Advanced##adv	Avancé##adv
+* marks a setting that differs from its default. Changes apply at once and are saved.	* marque un réglage différent de sa valeur par défaut. Les changements sont appliqués immédiatement et enregistrés.
+Zoom in	Zoom avant
+Zoom out	Zoom arrière
+Weather	Météo
+Starting...	Démarrage...
+Start the receiver to see aircraft.	Démarrez le récepteur pour voir les avions.
+Airport weather (METAR, SPECI, TAF) found in the text of ACARS, VDL2 and HFDL messages: weather requests, D-ATIS and printer uplinks. Flight category from ceiling and visibility (FAA: LIFR, IFR, MVFR, VFR).	Météo des aéroports (METAR, SPECI, TAF) trouvée dans le texte des messages ACARS, VDL2 et HFDL : demandes météo, D-ATIS et impressions en liaison montante. Catégorie de vol d'après le plafond et la visibilité (FAA : LIFR, IFR, MVFR, VFR).
+no weather report in the messages yet	aucun bulletin météo dans les messages pour l'instant
+Arrival ATIS	ATIS d'arrivée
+Departure ATIS	ATIS de départ
+ATIS	ATIS
+Registration	Immatriculation
+needs the ICAO address	nécessite l'adresse OACI
+Flight	Vol
+Altitude	Altitude
+From me	Depuis moi
+set my location (View > Map)	définir ma position (Affichage > Carte)
+nearest	le plus proche
+ICAO or IATA code, Enter. Empty: the nearest large or medium airport to the receiver.	Code OACI ou IATA, Entrée. Vide : l'aéroport grand ou moyen le plus proche du récepteur.
+Landed: came down near the field and reported the ground, or was lost low on the approach. Took off: from the ground (or first heard low) climbing out. Within 8 km, below 2000 ft above the field.	Atterri : posé près du terrain et signalé au sol, ou perdu bas à l'approche. Décollé : depuis le sol (ou entendu bas pour la première fois) en montée. Dans un rayon de 8 km, sous 2000 ft au-dessus du terrain.
+Reg	Imm.
+Runway	Piste
+landed	atterri
+took off	décollé
+No movements yet.	Aucun mouvement pour l'instant.
+A sounding from the aircraft: wind and temperature per 1000 ft layer from the last 30 minutes (Comm-B 4,4 / 5,0 / 6,0, within 80 nm).	Un sondage de l'avion : vent et température par couche de 1000 ft sur les 30 dernières minutes (Comm-B 4,4 / 5,0 / 6,0, dans un rayon de 80 nm).
+No aircraft has sent wind or temperature yet (needs Comm-B replies: an interrogating radar nearby).	Aucun avion n'a encore envoyé de vent ni de température (nécessite des réponses Comm-B : un radar interrogateur à proximité).
+tropopause	tropopause
+freezing level	niveau de congélation
+jet core	cœur du jet
+Layer (ft)	Couche (ft)
+Wind	Vent
+Temp C	Temp. °C
+ISA dev	Écart ISA
+Lapse	Gradient
+Samples	Échantillons
+Altimetry cross-check (GNSS minus barometric height against the other aircraft at the same level)	Contrôle d'altitude (hauteur GNSS moins hauteur barométrique par rapport aux autres avions au même niveau)
+nothing found	rien trouvé
+no elevation files (add them in Propagation, Terrain): worked out over sea level	aucun fichier d'altitude (ajoutez-les dans Propagation, Terrain) : calcul au niveau de la mer
+Theoretical range (terrain horizon)	Portée théorique (horizon du terrain)
+Show on the map##hz	Afficher sur la carte##hz
+Import upintheair.json...##hz	Importer upintheair.json...##hz
+The file heywhatsthat.com makes for your panorama (the tar1090 range outline). Download it in your browser; OnAir only reads it.	Le fichier que heywhatsthat.com produit pour votre panorama (le contour de portée tar1090). Téléchargez-le dans votre navigateur ; OnAir le lit seulement.
+Work out from elevation files##hz	Calculer à partir des fichiers d'altitude##hz
+From the SRTM / GeoTIFF files you added in the propagation tool, at the antenna position, for 10 000, 20 000 and 40 000 ft.	À partir des fichiers SRTM / GeoTIFF que vous avez ajoutés dans l'outil de propagation, à la position de l'antenne, pour 10 000, 20 000 et 40 000 ft.
+Antenna above ground (m)##hz	Antenne au-dessus du sol (m)##hz
+Remove##hz	Retirer##hz
+Overhead now:	Au-dessus maintenant :
+Within	Dans
+below	sous
+0: any altitude	0 : toute altitude
+Save CSV...##adsboh	Enregistrer le CSV...##adsboh
+could not write the file	impossible d'écrire le fichier
+%zu today; every day is kept in %s	%zu aujourd'hui ; chaque jour est conservé dans %s
+Set the receiver position first (Tuner, Locate): distances are measured from it.	Définissez d'abord la position du récepteur (Accord, Localiser) : les distances sont mesurées depuis elle.
+Closest	Le plus proche
+ground	au sol
+Nothing has come this close today.	Rien n'est passé aussi près aujourd'hui.
+Airframes ever heard: %zu   today: %u, of them new: %u   positions today: %llu   farthest today: %.0f km	Avions entendus au total : %zu   aujourd'hui : %u, dont nouveaux : %u   positions aujourd'hui : %llu   le plus loin aujourd'hui : %.0f km
+Farthest ever: %.0f km (%s). Kept in %s, also after a restart.	Le plus loin jamais : %.0f km (%s). Conservé dans %s, y compris après un redémarrage.
+30 days	30 jours
+365 days	365 jours
+Save CSV...##adsbseen	Enregistrer le CSV...##adsbseen
+No days yet: the store fills while the receiver runs.	Pas encore de jours : le stockage se remplit pendant que le récepteur tourne.
+unique aircraft per day	avions uniques par jour
+positions per day	positions par jour
+farthest per day, km	le plus loin par jour, km
+Aviation (kt, ft, nm)	Aviation (nd, ft, nm)
+How the map and the table show the aircraft: altitude colours, track width, and when to drop an aircraft that is no longer heard	Comment la carte et le tableau affichent les avions : couleurs d'altitude, épaisseur des trajectoires, et quand retirer un avion qu'on n'entend plus
+Aircraft and their tracks: low is warm, high is cool, on the ground is grey. Off: white, grey when the signal is old.	Avions et leurs trajectoires : bas = chaud, haut = froid, au sol = gris. Désactivé : blanc, gris quand le signal est ancien.
+Label text size (%)	Taille du texte des étiquettes (%)
+The size of the text in the boxes beside the aircraft on the map. 100 is the normal size.	La taille du texte dans les cadres à côté des avions sur la carte. 100 est la taille normale.
+Show in the label	Afficher dans l'étiquette
+Altitude and speed	Altitude et vitesse
+Squawk and category	Squawk et catégorie
+Registration and operator	Immatriculation et exploitant
+An aircraft that has not been heard for this long leaves the table and the map. Never keeps them until the list is cleared (the table holds at most 2000).	Un avion non entendu pendant cette durée quitte le tableau et la carte. Jamais conservé tant que la liste n'est pas vidée (le tableau contient au plus 2000 avions).
+Search callsign, hex, reg, type	Rechercher indicatif, hex, immat., type
+Every word must be found in the address, callsign, registration, type or operator (any case).	Chaque mot doit être trouvé dans l'adresse, l'indicatif, l'immatriculation, le type ou l'exploitant (quelle que soit la casse).
+Filter *##adsbflt	Filtre *##adsbflt
+Filter##adsbflt	Filtre##adsbflt
+Altitude from	Altitude de
+Altitude to	Altitude à
+Squawk##adsbsq	Squawk##adsbsq
+Category##adsbcat	Catégorie##adsbcat
+Emitter category: A light to heavy and rotorcraft, B gliders, balloons, drones, C surface vehicles. One letter takes every category of it.	Catégorie d'émetteur : A léger à lourd et giravions, B planeurs, ballons, drones, C véhicules de surface. Une lettre prend toutes les catégories de cette famille.
+Ground and airborne	Au sol et en vol
+Ground only	Au sol seulement
+Airborne only	En vol seulement
+Military address blocks only	Blocs d'adresses militaires seulement
+US AE0000-AFFFFF and UK 43C000-43CFFF. Other countries' military aircraft are not in a known block.	US AE0000-AFFFFF et UK 43C000-43CFFF. Les avions militaires des autres pays ne sont pas dans un bloc connu.
+Mode S only	Mode S seulement
+Aircraft heard only as radar replies: no position, so they are not on the map.	Avions entendus seulement en réponses radar : pas de position, donc pas sur la carte.
+Clear all##adsbflt	Tout effacer##adsbflt
+%zu of %zu shown	%zu sur %zu affichés
+Show all##adsbflt	Tout afficher##adsbflt
+Mode S	Mode S
+First heard ever today (ADS-B, History)	Premier entendu aujourd'hui (ADS-B, Historique)
+Listen on airband	Écouter sur la bande aviation
+No airport with airband frequencies near this aircraft.	Aucun aéroport avec des fréquences aviation près de cet avion.
+Switches this receiver to Airband, tuned to the nearest airport. The channel is a best guess from the aircraft's height and position.	Règle ce récepteur sur la bande aviation, calé sur l'aéroport le plus proche. Le canal est une estimation d'après la hauteur et la position de l'avion.
+roll	Roulis
+TAS	TAS
+track rate	Vitesse de virage
+QNH	QNH
+humidity	Humidité
+autopilot modes	Modes du pilote automatique
+integrity	Intégrité
+ACAS	ACAS
+UAT In	UAT entrant
+RA active	RA active
+IDENT	IDENT
+ATC services	Services ATC
+length/width code	Code longueur/envergure
+trust	Confiance
+much louder than aircraft at that range	beaucoup plus fort que les avions à cette distance
+much weaker than aircraft at that range	beaucoup plus faible que les avions à cette distance
+claimed position is beyond the radio horizon	la position annoncée est au-delà de l'horizon radio
+position jumps	sauts de position
+claimed speed does not match the positions	vitesse annoncée ne correspondant pas aux positions
+registration callsign does not match the address	indicatif d'immatriculation ne correspondant pas à l'adresse
+same callsign on another address far away	même indicatif sur une autre adresse, très loin
+Checks what this aircraft claims against what the receiver can measure. A low score is a hint, not proof: a shaded antenna, ducting or a faulty transponder look similar.	Compare ce que cet avion annonce avec ce que le récepteur peut mesurer. Un score bas est un indice, pas une preuve : une antenne masquée, un conduit ou un transpondeur défectueux se ressemblent.
+advisory	Avis
+threat to 	menace pour 
+requested	demandé
+acknowledged	accusé de réception
+refused	refusé
+cancelled	annulé
+All heights	Toutes les hauteurs
+By height (overlaid)	Par hauteur (superposé)
+Position hidden in Streamer mode	Position masquée en mode streamer
+Radar	Radar
+Range stats	Statistiques de portée
+Atmosphere	Atmosphère
+Overhead	Au-dessus
+Replay	Rejeu
+Records board (personal best distances)##recb	Tableau des records (meilleures distances personnelles)##recb
+Set the receiver position (Tuner, Locate): records are distances from it.	Définissez la position du récepteur (Syntonisation, Localiser) : les records sont des distances depuis elle.
+No records yet: they fill as the modes hear positions.	Aucun record pour l'instant : ils se remplissent quand les modes captent des positions.
+Who	Qui
+When	Quand
+Reset all records##recb	Réinitialiser tous les records##recb
+Forget every record?	Oublier tous les records ?
+Reset##recbyes	Réinitialiser##recbyes
+Cancel##recbno	Annuler##recbno
+receiver position	position du récepteur
+Set	Définir
+position set	position définie
+position set from the locator	position définie depuis le locator
+not a position: try 54.687, 25.280 or a locator such as KO24	pas une position : essayez 54.687, 25.280 ou un locator comme KO24
+Optional, for distance and bearing. ADS-L positions are complete without it (FLARM needs it, or takes the position of the first ADS-L aircraft).	Facultatif, pour la distance et le relèvement. Les positions ADS-L sont complètes sans cela (FLARM en a besoin, ou prend la position du premier avion ADS-L).
+Climb	Montée
+An aircraft that was flying and now stands still on the ground more than 3 km from any airfield in the airport table: a possible out-landing (a retrieve, or a crew that may need help). Each landing is listed once.	Un avion qui volait et qui est maintenant immobile au sol à plus de 3 km de tout terrain du tableau des aéroports : un possible atterrissage forcé (une récupération, ou un équipage qui peut avoir besoin d'aide). Chaque atterrissage n'est listé qu'une fois.
+Receive only. Positions are what the aircraft broadcast. Packets from a random privacy address are shown here but never shared to the public map.	Réception seulement. Les positions sont celles que diffusent les avions. Les paquets d'une adresse de confidentialité aléatoire sont affichés ici mais ne sont jamais partagés sur la carte publique.
+Out-landings	Atterrissages forcés
+Alt	Alt
+no aircraft heard yet	aucun avion entendu pour l'instant
+payloads	charges utiles
+reserved key	clé réservée
+FLARM beside it	FLARM à côté
+farthest	le plus loin
+simulated aircraft around the receiver position, four made-up devices on every channel	avions simulés autour de la position du récepteur, quatre appareils fictifs sur chaque canal
+Every aircraft with a position as a point, for Google Earth (KML) or a GPS app (GPX)	Chaque avion avec une position en point, pour Google Earth (KML) ou une appli GPS (GPX)
+Positions KML...	Positions KML...
+Positions GPX...	Positions GPX...
+Log-ons	Connexions
+Signal units	Unités de signal
+Save each transmission	Enregistrer chaque transmission
+Every squelch opening of every channel becomes a short WAV named with the channel, the frequency and the UTC time. How many are kept, and for how many days, is set in the list below.	Chaque ouverture du squelch de chaque canal devient un court WAV nommé d'après le canal, la fréquence et l'heure UTC. Le nombre conservé, et sur combien de jours, se règle dans la liste ci-dessous.
+Auto##airauto	Auto##airauto
+Open every carrier that keys up on the airband raster by itself: no list and no airport needed. 121.500 (guard) is always open and has priority. What it hears is remembered.	Ouvre seul chaque porteuse qui se met en émission sur la trame de la bande aviation : sans liste ni aéroport. 121,500 (veille) est toujours ouverte et prioritaire. Ce qu'elle entend est mémorisé.
+Blacklist	Liste noire
+Carriers listed here are never opened by Auto. Block one from the seen carriers below, or type its frequency.	Les porteuses listées ici ne sont jamais ouvertes par Auto. Bloquez-en une parmi les porteuses vues ci-dessous, ou saisissez sa fréquence.
+Add##airblack	Ajouter##airblack
+not a channel: 118.000 - 136.990 on the 25 or 8.33 kHz raster, or 225.000 - 399.975 (military UHF) on the 25 kHz raster	Pas un canal : 118,000 - 136,990 sur la trame de 25 ou 8,33 kHz, ou 225,000 - 399,975 (UHF militaire) sur la trame de 25 kHz
+Remove##airblack	Retirer##airblack
+Hop across the band##airhop	Parcourir toute la bande##airhop
+When the radio cannot take the whole band (or your whole channel list) at once: it moves between captures by itself, stays where something is said, and comes back to busy ones more often. Channels marked P are visited at least every fourth move. A list that fits in one capture never hops.	Quand le radio ne peut pas prendre toute la bande (ou toute votre liste de canaux) d'un coup : il se déplace seul entre les captures, reste là où l'on parle et revient plus souvent aux canaux occupés. Les canaux marqués P sont visités au moins à chaque quatrième déplacement. Une liste qui tient dans une seule capture ne bouge jamais.
+Hold##airhold	Maintenir##airhold
+Military UHF##airmil	UHF militaire##airmil
+Scanning: moves to busy channels by itself — turn off Hop across the band to stay on one frequency	Balayage : se déplace seul vers les canaux occupés, désactivez Parcourir toute la bande pour rester sur une fréquence
+Now at %.3f MHz, moved there: %s	Maintenant sur %.3f MHz, déplacé là : %s
+busy	occupé
+next	suivant
+Window %d of %d, next %.3f MHz	Fenêtre %d sur %d, suivante %.3f MHz
+Auto, on air: %s	Auto, en ligne : %s
+Auto, watching: %s	Auto, surveillance : %s
+Auto: waiting for a carrier to key up.	Auto : attente qu'une porteuse se mette en émission.
+Scanning the band in %d captures, now %d.	Balayage de la bande en %d captures, maintenant la %d.
+Stop##lis	Arrêter##lis
+Listen##lis	Écouter##lis
+30 s##rpl	30 s##rpl
+last 30 s of 	les 30 dernières s de 
+Saved: play it in Recordings.	Enregistré : lisez-le dans Enregistrements.
+Replay: the last 30 s of transmissions on this channel (the gaps left out), saved as a clip in Recordings.	Rejeu : les 30 dernières secondes des transmissions de ce canal (sans les silences), enregistrées comme extrait dans Enregistrements.
+Only active##airact	Seulement actifs##airact
+Add all##seenall	Tout ajouter##seenall
+Listen##seen	Écouter##seen
+Hear it now without adding it to the list.	L'écouter maintenant sans l'ajouter à la liste.
+Add##seen	Ajouter##seen
+Block##seen	Bloquer##seen
+Auto never opens this carrier by itself. Undo it in Blacklist.	Auto n'ouvre jamais cette porteuse seul. Annulez-le dans la Liste noire.
+Recordings	Enregistrements
+Loaded %s, the nearest airport (%.0f km): %zu channels.	%s chargé, l'aéroport le plus proche (%.0f km) : %zu canaux.
+Listening to %s %s, %.3f MHz (best guess from the aircraft's height and position).	Écoute de %s %s, %.3f MHz (estimation d'après la hauteur et la position de l'avion).
+Listening to %s: all its channels.	Écoute de %s : tous ses canaux.
+Airports##airportsec	Aéroports##airportsec
+Near me##aptnear	Près de moi##aptnear
+Load channels##aptload	Charger les canaux##aptload
+Add to list##aptadd	Ajouter à la liste##aptadd
+Save as memory set##aptmem	Enregistrer comme jeu de mémoires##aptmem
+Downloading ...##aptweb	Téléchargement ...##aptweb
+Refresh from the web##aptweb	Actualiser depuis le web##aptweb
+Import CSV ...##aptimp	Importer un CSV ...##aptimp
+Back to built-in##aptback	Retour aux canaux intégrés##aptback
+Filter (on)	Filtre (activé)
+Show only some stations: Class A, Class B, base stations, aids to navigation, groups of ship types, and countries	N'afficher que certaines stations : classe A, classe B, stations de base, aides à la navigation, groupes de types de navires et pays
+Station class	Classe de station
+Ship type (ships without a type heard yet are "Not received")	Type de navire (les navires sans type entendu pour l'instant sont « Non reçu »)
+Country (flag state of the MMSI); none ticked shows all	Pays (pays du pavillon du MMSI) ; aucun coché affiche tout
+no station heard yet	aucune station entendue pour l'instant
+Moving only (0.5 kn or more)	En mouvement seulement (0,5 nd ou plus)
+Show everything	Tout afficher
+Alerts go to Automations as ais.cpa and ais.geofence (notification, sound, webhook, recording ...). Both are off until you turn them on.	Les alertes vont dans Automatisations sous ais.cpa et ais.geofence (notification, son, webhook, enregistrement ...). Les deux sont désactivées tant que vous ne les activez pas.
+Close-approach alerts (CPA)	Alertes de rapprochement (CPA)
