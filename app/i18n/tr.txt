@@ -4703,3 +4703,590 @@ How many worker threads the decoders use, 0 to 64. -1 lets OnAir choose from the
 MIDI controller	MIDI denetleyici
 MIDI port	MIDI bağlantı noktası
 Part of the port's name. Empty uses the first MIDI input.	Bağlantı noktası adının bir parçası. Boşsa ilk MIDI girişi kullanılır.
+MIDI channel (0 = any)	MIDI kanalı (0 = herhangi)
+The one channel listened to, 1 to 16; 0 listens to all.	Dinlenen tek kanal, 1 ile 16; 0 hepsini dinler.
+MIDI knob: LNA (controller number, -1 = none)	MIDI kadranı: LNA (denetleyici numarası, -1 = yok)
+The controller number that sets the HackRF LNA (0 to 40 dB in 8 dB steps).	HackRF LNA'yı ayarlayan denetleyici numarası (8 dB adımlarla 0 ile 40 dB).
+MIDI knob: VGA (controller number, -1 = none)	MIDI kadranı: VGA (denetleyici numarası, -1 = yok)
+The controller number that sets the HackRF VGA (0 to 62 dB in 2 dB steps).	HackRF VGA'yı ayarlayan denetleyici numarası (2 dB adımlarla 0 ile 62 dB).
+MIDI knob: overall gain (controller number, -1 = none)	MIDI kadranı: genel kazanç (denetleyici numarası, -1 = yok)
+The controller number that sets the overall gain of a radio that has one (SoapySDR and native drivers).	Genel kazancı olan bir alıcının genel kazancını ayarlayan denetleyici numarası (SoapySDR ve yerel sürücüler).
+MIDI button: antenna power (number, -1 = none)	MIDI düğmesi: anten gücü (numara, -1 = yok)
+The controller or note number that switches the bias-tee (antenna power) of a radio that has it. A controller number turns it on at 64 or more and off below; a note toggles it on each press. The button's light follows the setting.	Bias-tee'si (anten gücü) olan bir alıcının bias-tee'sini açıp kapatan denetleyici ya da nota numarası. Denetleyici numarası 64 ve üzerinde açar, altında kapatır; nota her basışta değiştirir. Düğmenin ışığı ayara uyar.
+MIDI antenna power button is a note	MIDI anten gücü düğmesi bir nota
+On: the number above is a note (a pad or key) and its light is a note too. Off: it is a controller number.	Açık: yukarıdaki numara bir nota (pad ya da tuş) ve ışığı da bir nota. Kapalı: denetleyici numarasıdır.
+Save the log	Günlüğü kaydet
+Write the log lines of this run to a text file in the data folder.	Bu çalıştırmanın günlük satırlarını veri klasöründeki bir metin dosyasına yazar.
+Export or import settings	Ayarları dışa ya da içe aktar
+Write all these settings to a file, or read them back.	Bu ayarların tümünü bir dosyaya yazar ya da dosyadan geri okur.
+Reset every setting	Her ayarı sıfırla
+Put every setting of this window back to its default.	Bu penceredeki her ayarı varsayılanına geri döndürür.
+Automatic (the device's speakers)	Otomatik (cihazın hoparlörleri)
+Stereo, Dolby Surround (Lt/Rt)	Stereo, Dolby Surround (Lt/Rt)
+The last frequency	Son frekans
+Ask	Sor
+Always restore	Her zaman geri yükle
+Never offer	Hiçbir zaman önerme
+While receiving or recording	Alırken ya da kaydederken
+Always	Her zaman
+Every frame	Her kare
+Soft white	Yumuşak beyaz
+Amber	Kehribar
+Green	Yeşil
+Cyan	Camgöbeği
+Yellow	Sarı
+Orange (CB safe)	Turuncu (CB güvenli)
+Sky blue (CB safe)	Gök mavisi (CB güvenli)
+Pink	Pembe
+Light blue	Açık mavi
+Pale cyan	Soluk camgöbeği
+Pale steel	Soluk çelik
+Grey (default)	Gri (varsayılan)
+As the look	Görünümle aynı
+Speech to noise	Konuşma / gürültü
+Full (15 kHz)	Tam (15 kHz)
+Current profile:	Geçerli profil:
+Pick a saved profile	Kayıtlı bir profil seçin
+Switch to it	Ona geç
+Profile %s: %d settings	Profil %s: %d ayar
+Could not read that profile	Bu profil okunamadı
+Yes, delete it	Evet, sil
+Could not delete it	Silinemedi
+Profile deleted	Profil silindi
+Name, e.g. Night	Ad, ör. Gece
+Save the current settings as this profile	Geçerli ayarları bu profil olarak kaydet
+Import a profile file...	Profil dosyası içe aktar...
+That file is not a settings profile	Bu dosya bir ayar profili değil
+Imported as profile 	Profil olarak içe aktarıldı 
+Could not store the profile	Profil kaydedilemedi
+The mode of the last run	Son çalıştırmanın modu
+Search modes	Modları ara
+The system's default	Sistemin varsayılanı
+That device is not connected: the system's default is used.	Bu cihaz bağlı değil: sistemin varsayılanı kullanılıyor.
+Open Badges...	Rozetleri aç...
+Open Modes shown...	Gösterilen modları aç...
+Open the key editor	Tuş düzenleyicisini aç
+Bundled (default)	Birlikte gelen (varsayılan)
+External folder	Harici klasör
+Folder with libavcodec and libavutil	libavcodec ve libavutil içeren klasör
+Takes effect the next time an add-on looks for its library (restart if unsure).	Bir eklenti kitaplığını bir sonraki aradığında geçerli olur (emin değilseniz yeniden başlatın).
+Copy path	Yolu kopyala
+Save log	Günlüğü kaydet
+Imported %d settings	%d ayar içe aktarıldı
+Reset every setting...	Her ayarı sıfırla...
+Every setting in this window, the keys included, goes back to its default. Continue?	Bu penceredeki her ayar, tuşlar dahil, varsayılanına döner. Devam edilsin mi?
+All settings reset	Tüm ayarlar sıfırlandı
+Hidden in Streamer mode	Yayıncı modunda gizli
+restart needed	yeniden başlatma gerekli
+Settings##settingswin	Ayarlar##settingswin
+Search all settings	Tüm ayarlarda ara
+matching settings	eşleşen ayarlar
+Show them	Göster
+Nothing matches. Try another word, e.g. colour, update, audio.	Hiçbir şey eşleşmedi. Başka bir kelime deneyin, ör. renk, güncelleme, ses.
+Reset this page	Bu sayfayı sıfırla
+Advanced##adv	Gelişmiş##adv
+Zoom in	Yakınlaştır
+Zoom out	Uzaklaştır
+Weather	Hava durumu
+Starting...	Başlatılıyor...
+Start the receiver to see aircraft.	Uçakları görmek için alıcıyı başlatın.
+Airport weather (METAR, SPECI, TAF) found in the text of ACARS, VDL2 and HFDL messages: weather requests, D-ATIS and printer uplinks. Flight category from ceiling and visibility (FAA: LIFR, IFR, MVFR, VFR).	ACARS, VDL2 ve HFDL mesajlarının metninde bulunan havalimanı hava durumu (METAR, SPECI, TAF): hava durumu istekleri, D-ATIS ve yazıcı yüklemeleri. Uçuş kategorisi tavan ve görüş mesafesinden (FAA: LIFR, IFR, MVFR, VFR).
+no weather report in the messages yet	Mesajlarda henüz hava durumu raporu yok
+Arrival ATIS	Varış ATIS
+Departure ATIS	Kalkış ATIS
+ATIS	ATIS
+Registration	Tescil
+needs the ICAO address	ICAO adresi gerekli
+Flight	Uçuş
+Altitude	Yükseklik
+From me	Benden
+set my location (View > Map)	konumumu ayarla (Görünüm > Harita)
+nearest	en yakın
+ICAO or IATA code, Enter. Empty: the nearest large or medium airport to the receiver.	ICAO ya da IATA kodu, Enter. Boşsa: alıcıya en yakın büyük ya da orta ölçekli havalimanı.
+Landed: came down near the field and reported the ground, or was lost low on the approach. Took off: from the ground (or first heard low) climbing out. Within 8 km, below 2000 ft above the field.	İndi: yere yakın indi ve zemini bildirdi ya da alçak yaklaşmada kayboldu. Kalktı: yerden (ya da ilk alçakta duyulduğunda) yükselerek. Pistten 8 km içinde, pist yüksekliğinin 2000 ft altında.
+Reg	Tescil
+Runway	Pist
+landed	indi
+took off	kalktı
+No movements yet.	Henüz hareket yok.
+A sounding from the aircraft: wind and temperature per 1000 ft layer from the last 30 minutes (Comm-B 4,4 / 5,0 / 6,0, within 80 nm).	Uçaktan bir sondaj: son 30 dakikadan, her 1000 ft katman için rüzgâr ve sıcaklık (Comm-B 4,4 / 5,0 / 6,0, 80 nm içinde).
+No aircraft has sent wind or temperature yet (needs Comm-B replies: an interrogating radar nearby).	Henüz hiçbir uçak rüzgâr ya da sıcaklık göndermedi (Comm-B yanıtları gerekir: yakında sorgulayan bir radar).
+tropopause	tropopoz
+freezing level	donma seviyesi
+jet core	jet çekirdeği
+Layer (ft)	Katman (ft)
+Wind	Rüzgâr
+Temp C	Sıcaklık C
+ISA dev	ISA sapması
+Lapse	Sıcaklık düşümü
+Samples	Örnekler
+Altimetry cross-check (GNSS minus barometric height against the other aircraft at the same level)	Yükseklik çapraz kontrolü (GNSS eksi barometrik yükseklik, aynı seviyedeki diğer uçaklara göre)
+nothing found	hiçbir şey bulunamadı
+no elevation files (add them in Propagation, Terrain): worked out over sea level	yükseklik dosyası yok (Yayılım, Arazi bölümünden ekleyin): deniz seviyesine göre hesaplandı
+Theoretical range (terrain horizon)	Kuramsal menzil (arazi ufku)
+Show on the map##hz	Haritada göster##hz
+Import upintheair.json...##hz	upintheair.json içe aktar...##hz
+The file heywhatsthat.com makes for your panorama (the tar1090 range outline). Download it in your browser; OnAir only reads it.	Panoramanız için heywhatsthat.com'un ürettiği dosya (tar1090 menzil çizgisi). Tarayıcınızdan indirin; OnAir yalnızca okur.
+Work out from elevation files##hz	Yükseklik dosyalarından hesapla##hz
+From the SRTM / GeoTIFF files you added in the propagation tool, at the antenna position, for 10 000, 20 000 and 40 000 ft.	Yayılım aracına eklediğiniz SRTM / GeoTIFF dosyalarından, anten konumunda, 10 000, 20 000 ve 40 000 ft için.
+Antenna above ground (m)##hz	Anten zeminin üzerinde (m)##hz
+Remove##hz	Kaldır##hz
+Overhead now:	Şimdi üstte:
+Within	İçinde
+below	altında
+Save CSV...##adsboh	CSV kaydet...##adsboh
+could not write the file	dosya yazılamadı
+Set the receiver position first (Tuner, Locate): distances are measured from it.	Önce alıcı konumunu ayarlayın (Tuner, Locate): mesafeler ondan ölçülür.
+Closest	En yakın
+ground	yer
+Nothing has come this close today.	Bugün bu kadar yaklaşan olmadı.
+Airframes ever heard: %zu   today: %u, of them new: %u   positions today: %llu   farthest today: %.0f km	Duyulan uçak gövdeleri: %zu   bugün: %u, bunların yeni olanı: %u   bugün konum: %llu   bugün en uzak: %.0f km
+Farthest ever: %.0f km (%s). Kept in %s, also after a restart.	Şimdiye kadarki en uzak: %.0f km (%s). %s içinde tutulur, yeniden başlatmadan sonra da.
+Save CSV...##adsbseen	CSV kaydet...##adsbseen
+No days yet: the store fills while the receiver runs.	Henüz gün yok: alıcı çalıştıkça depo dolar.
+unique aircraft per day	günlük benzersiz uçak
+positions per day	günlük konum
+farthest per day, km	günlük en uzak, km
+Aviation (kt, ft, nm)	Havacılık (kt, ft, nm)
+How the map and the table show the aircraft: altitude colours, track width, and when to drop an aircraft that is no longer heard	Harita ve tablonun uçakları nasıl gösterdiği: yükseklik renkleri, iz genişliği ve artık duyulmayan bir uçağın ne zaman kaldırılacağı
+Aircraft and their tracks: low is warm, high is cool, on the ground is grey. Off: white, grey when the signal is old.	Uçaklar ve izleri: alçak sıcak, yüksek soğuk, yerdekiler gri. Kapalıyken: beyaz, sinyal eskiyse gri.
+Label text size (%)	Etiket yazı boyutu (%)
+The size of the text in the boxes beside the aircraft on the map. 100 is the normal size.	Haritada uçakların yanındaki kutulardaki yazının boyutu. 100 normal boyuttur.
+Show in the label	Etikette göster
+Altitude and speed	Yükseklik ve hız
+Squawk and category	Squawk ve kategori
+Registration and operator	Tescil ve işletmeci
+An aircraft that has not been heard for this long leaves the table and the map. Never keeps them until the list is cleared (the table holds at most 2000).	Bu süre boyunca duyulmayan bir uçak tablodan ve haritadan çıkar. Hiçbir zaman: liste temizlenene kadar tutar (tablo en fazla 2000 tutar).
+Search callsign, hex, reg, type	Çağrı adı, hex, tescil, tip ara
+Every word must be found in the address, callsign, registration, type or operator (any case).	Her kelime adreste, çağrı adında, tescilde, tipte ya da işletmecide bulunmalı (büyük küçük harf fark etmez).
+Filter *##adsbflt	Filtre *##adsbflt
+Filter##adsbflt	Filtre##adsbflt
+Altitude from	Yükseklikten
+Altitude to	Yüksekliğe
+Squawk##adsbsq	Squawk##adsbsq
+Category##adsbcat	Kategori##adsbcat
+Emitter category: A light to heavy and rotorcraft, B gliders, balloons, drones, C surface vehicles. One letter takes every category of it.	Yayın kategorisi: A hafiften ağıra ve döner kanatlılar, B planörler, balonlar, dronlar, C yer araçları. Bir harf o grubun tüm kategorilerini kapsar.
+Ground and airborne	Yerde ve havada
+Ground only	Yalnızca yerde
+Airborne only	Yalnızca havada
+Military address blocks only	Yalnızca askeri adres blokları
+US AE0000-AFFFFF and UK 43C000-43CFFF. Other countries' military aircraft are not in a known block.	ABD AE0000-AFFFFF ve İngiltere 43C000-43CFFF. Diğer ülkelerin askeri uçakları bilinen bir blokta değil.
+Mode S only	Yalnızca Mode S
+Aircraft heard only as radar replies: no position, so they are not on the map.	Yalnızca radar yanıtı olarak duyulan uçaklar: konumları yok, bu yüzden haritada değiller.
+Clear all##adsbflt	Tümünü temizle##adsbflt
+Show all##adsbflt	Tümünü göster##adsbflt
+Mode S	Mode S
+First heard ever today (ADS-B, History)	Bugün ilk kez duyulan (ADS-B, Geçmiş)
+Listen on airband	Havacılık bandında dinle
+No airport with airband frequencies near this aircraft.	Bu uçağın yakınında havacılık bandı frekansları olan bir havalimanı yok.
+Switches this receiver to Airband, tuned to the nearest airport. The channel is a best guess from the aircraft's height and position.	Bu alıcıyı havacılık bandına alır, en yakın havalimanına ayarlar. Kanal, uçağın yüksekliği ve konumundan yapılan en iyi tahmindir.
+roll	yatış
+TAS	TAS
+track rate	iz oranı
+QNH	QNH
+humidity	nem
+autopilot modes	otopilot modları
+integrity	bütünlük
+ACAS	ACAS
+UAT In	UAT girişi
+RA active	RA etkin
+IDENT	IDENT
+ATC services	ATC hizmetleri
+length/width code	uzunluk/genişlik kodu
+trust	güven
+much louder than aircraft at that range	o mesafedeki uçaklardan çok daha yüksek
+much weaker than aircraft at that range	o mesafedeki uçaklardan çok daha zayıf
+claimed position is beyond the radio horizon	bildirilen konum radyo ufkunun ötesinde
+position jumps	konum sıçramaları
+claimed speed does not match the positions	bildirilen hız konumlarla uyuşmuyor
+registration callsign does not match the address	tescil çağrı adı adresle uyuşmuyor
+same callsign on another address far away	uzakta başka bir adreste aynı çağrı adı
+Checks what this aircraft claims against what the receiver can measure. A low score is a hint, not proof: a shaded antenna, ducting or a faulty transponder look similar.	Bu uçağın bildirdiklerini alıcının ölçebildikleriyle karşılaştırır. Düşük puan bir ipucudur, kanıt değil: gölgeli bir anten, kanal etkisi ya da arızalı bir transponder benzer görünür.
+advisory	tavsiye
+threat to 	tehdit: 
+requested	istendi
+acknowledged	onaylandı
+refused	reddedildi
+cancelled	iptal edildi
+All heights	Tüm yükseklikler
+By height (overlaid)	Yüksekliğe göre (üst üste)
+Position hidden in Streamer mode	Yayıncı modunda konum gizli
+Radar	Radar
+Range stats	Menzil istatistikleri
+Atmosphere	Atmosfer
+Overhead	Üstünden geçen
+Replay	Yeniden oynat
+Records board (personal best distances)##recb	Rekorlar tablosu (kişisel en iyi mesafeler)##recb
+Set the receiver position (Tuner, Locate): records are distances from it.	Alıcı konumunu ayarlayın (Tuner, Locate): rekorlar ondan olan mesafelerdir.
+No records yet: they fill as the modes hear positions.	Henüz rekor yok: modlar konumları duydukça dolar.
+Who	Kim
+When	Ne zaman
+Reset all records##recb	Tüm rekorları sıfırla##recb
+Forget every record?	Her rekor silinsin mi?
+Reset##recbyes	Sıfırla##recbyes
+Cancel##recbno	İptal##recbno
+receiver position	alıcı konumu
+Set	Ayarla
+position set	konum ayarlandı
+position set from the locator	konum lokatörden ayarlandı
+not a position: try 54.687, 25.280 or a locator such as KO24	konum değil: 54.687, 25.280 ya da KO24 gibi bir lokatör deneyin
+Optional, for distance and bearing. ADS-L positions are complete without it (FLARM needs it, or takes the position of the first ADS-L aircraft).	İsteğe bağlı, mesafe ve yön için. ADS-L konumları bunsuz tamamdır (FLARM bunu gerektirir ya da ilk ADS-L uçağının konumunu alır).
+Climb	Tırmanış
+An aircraft that was flying and now stands still on the ground more than 3 km from any airfield in the airport table: a possible out-landing (a retrieve, or a crew that may need help). Each landing is listed once.	Uçmakta olan ve şimdi havalimanı tablosundaki hiçbir pistten 3 km'den fazla uzakta yerde duran uçak: olası bir zorunlu iniş (bir kurtarma ya da yardıma ihtiyacı olabilecek bir mürettebat). Her iniş bir kez listelenir.
+Receive only. Positions are what the aircraft broadcast. Packets from a random privacy address are shown here but never shared to the public map.	Yalnızca alım. Konumlar uçağın yaydığı bilgilerdir. Rastgele bir gizlilik adresinden gelen paketler burada gösterilir ama halka açık haritaya hiçbir zaman paylaşılmaz.
+Out-landings	Zorunlu inişler
+Alt	Yük.
+no aircraft heard yet	henüz uçak duyulmadı
+payloads	yükler
+reserved key	ayrılmış anahtar
+FLARM beside it	yanında FLARM
+farthest	en uzak
+simulated aircraft around the receiver position, four made-up devices on every channel	alıcı konumunun etrafında simüle edilmiş uçaklar, her kanalda dört uydurma cihaz
+Every aircraft with a position as a point, for Google Earth (KML) or a GPS app (GPX)	Konumu olan her uçak bir nokta olarak, Google Earth (KML) ya da bir GPS uygulaması (GPX) için
+Positions KML...	Konumlar KML...
+Positions GPX...	Konumlar GPX...
+Log-ons	Oturum açmalar
+Signal units	Sinyal birimleri
+Save each transmission	Her iletimi kaydet
+Every squelch opening of every channel becomes a short WAV named with the channel, the frequency and the UTC time. How many are kept, and for how many days, is set in the list below.	Her kanalın her susturma açılışı, kanal, frekans ve UTC saatiyle adlandırılmış kısa bir WAV olur. Kaç tanesinin ve kaç gün tutulacağı aşağıdaki listede ayarlanır.
+Auto##airauto	Otomatik##airauto
+Open every carrier that keys up on the airband raster by itself: no list and no airport needed. 121.500 (guard) is always open and has priority. What it hears is remembered.	Havacılık bandı rasterinde kendiliğinden devreye giren her taşıyıcıyı açar: liste ya da havalimanı gerekmez. 121.500 (guard) her zaman açıktır ve önceliklidir. Duyduğu şey hatırlanır.
+Blacklist	Kara liste
+Carriers listed here are never opened by Auto. Block one from the seen carriers below, or type its frequency.	Burada listelenen taşıyıcılar Otomatik tarafından hiçbir zaman açılmaz. Aşağıdaki görülen taşıyıcılardan birini engelleyin ya da frekansını yazın.
+Add##airblack	Ekle##airblack
+not a channel: 118.000 - 136.990 on the 25 or 8.33 kHz raster, or 225.000 - 399.975 (military UHF) on the 25 kHz raster	kanal değil: 25 ya da 8,33 kHz rasterinde 118.000 - 136.990, ya da 25 kHz rasterinde 225.000 - 399.975 (askeri UHF)
+Remove##airblack	Kaldır##airblack
+Hop across the band##airhop	Bant boyunca atla##airhop
+When the radio cannot take the whole band (or your whole channel list) at once: it moves between captures by itself, stays where something is said, and comes back to busy ones more often. Channels marked P are visited at least every fourth move. A list that fits in one capture never hops.	Alıcı tüm bandı (ya da tüm kanal listenizi) bir seferde alamadığında: yakalamalar arasında kendiliğinden hareket eder, bir şey söylendiğinde orada kalır ve meşgul olanlara daha sık döner. P işaretli kanallar en az her dördüncü harekette ziyaret edilir. Tek yakalamaya sığan bir liste hiç atlamaz.
+Hold##airhold	Beklet##airhold
+Military UHF##airmil	Askeri UHF##airmil
+Scanning: moves to busy channels by itself — turn off Hop across the band to stay on one frequency	Taranıyor: meşgul kanallara kendiliğinden geçer — tek bir frekansta kalmak için Bant boyunca atla seçeneğini kapatın
+Now at %.3f MHz, moved there: %s	Şimdi %.3f MHz'de, oraya geçildi: %s
+busy	meşgul
+next	sonraki
+Window %d of %d, next %.3f MHz	Pencere %d / %d, sonraki %.3f MHz
+Auto, on air: %s	Otomatik, yayında: %s
+Auto, watching: %s	Otomatik, izleniyor: %s
+Auto: waiting for a carrier to key up.	Otomatik: bir taşıyıcının devreye girmesi bekleniyor.
+Scanning the band in %d captures, now %d.	Bant %d yakalamada taranıyor, şimdi %d.
+Stop##lis	Dur##lis
+Listen##lis	Dinle##lis
+last 30 s of 	son 30 sn: 
+Saved: play it in Recordings.	Kaydedildi: Kayıtlar bölümünde oynatın.
+Replay: the last 30 s of transmissions on this channel (the gaps left out), saved as a clip in Recordings.	Yeniden oynat: bu kanaldaki son 30 sn iletim (aralar çıkarılmış), Kayıtlar bölümüne klip olarak kaydedilir.
+Only active##airact	Yalnızca etkin##airact
+Add all##seenall	Hepsini ekle##seenall
+Listen##seen	Dinle##seen
+Hear it now without adding it to the list.	Listeye eklemeden şimdi dinleyin.
+Add##seen	Ekle##seen
+Block##seen	Engelle##seen
+Auto never opens this carrier by itself. Undo it in Blacklist.	Otomatik bu taşıyıcıyı hiçbir zaman kendiliğinden açmaz. Kara listede geri alın.
+Recordings	Kayıtlar
+Loaded %s, the nearest airport (%.0f km): %zu channels.	En yakın havalimanı %s yüklendi (%.0f km): %zu kanal.
+Listening to %s %s, %.3f MHz (best guess from the aircraft's height and position).	%s %s dinleniyor, %.3f MHz (uçağın yüksekliği ve konumundan en iyi tahmin).
+Listening to %s: all its channels.	%s dinleniyor: tüm kanalları.
+Airports##airportsec	Havalimanları##airportsec
+Near me##aptnear	Yakınımdakiler##aptnear
+Load channels##aptload	Kanalları yükle##aptload
+Add to list##aptadd	Listeye ekle##aptadd
+Save as memory set##aptmem	Bellek kümesi olarak kaydet##aptmem
+Downloading ...##aptweb	İndiriliyor ...##aptweb
+Refresh from the web##aptweb	Webden yenile##aptweb
+Import CSV ...##aptimp	CSV içe aktar ...##aptimp
+Back to built-in##aptback	Birlikte gelenlere dön##aptback
+Filter (on)	Filtre (açık)
+Show only some stations: Class A, Class B, base stations, aids to navigation, groups of ship types, and countries	Yalnızca bazı istasyonları göster: A Sınıfı, B Sınıfı, baz istasyonları, seyir yardımcıları, gemi tipi grupları ve ülkeler
+Station class	İstasyon sınıfı
+Ship type (ships without a type heard yet are "Not received")	Gemi tipi (tipi henüz duyulmamış gemiler "Alınmadı" olarak görünür)
+Country (flag state of the MMSI); none ticked shows all	Ülke (MMSI'nin bayrak devleti); hiçbiri işaretli değilse hepsini gösterir
+no station heard yet	henüz istasyon duyulmadı
+Moving only (0.5 kn or more)	Yalnızca hareket edenler (0,5 kn ve üzeri)
+Show everything	Her şeyi göster
+Alerts go to Automations as ais.cpa and ais.geofence (notification, sound, webhook, recording ...). Both are off until you turn them on.	Uyarılar Otomasyonlar'a ais.cpa ve ais.geofence olarak gider (bildirim, ses, webhook, kayıt ...). Açana kadar ikisi de kapalıdır.
+Close-approach alerts (CPA)	Yakın geçiş uyarıları (CPA)
+Set the receiver position first (Settings): the closest approach is measured to it.	Önce alıcı konumunu ayarlayın (Ayarlar): en yakın geçiş ona göre ölçülür.
+closer than (nm)	şundan yakın (nm)
+within (minutes)	şu süre içinde (dakika)
+Geofences	Coğrafi çitler
+One per line:  name;lat,lon,radius_nm   or   name;poly;lat,lon lat,lon lat,lon ...	Her satırda bir tane:  ad;enlem,boylam,yarıçap_nm   ya da   ad;poly;enlem,boylam enlem,boylam enlem,boylam ...
+Alerts use the station filter (the Filter button above the table): only the stations it shows raise them.	Uyarılar istasyon filtresini kullanır (tablonun üstündeki Filtre düğmesi): yalnızca gösterdiği istasyonlar uyarı verir.
+Spoof, clone and dark-ship checks	Sahte, kopya ve karanlık gemi denetimleri
+Flags positions no ship could reach, one MMSI in two places, aids that moved, wrong station class, impossible speeds, renamed ships, and ships that went silent inside the sea this receiver covers. Automatic; alerts go to Automations as ais.anomaly.	Hiçbir geminin ulaşamayacağı konumları, bir MMSI'nin iki yerde görünmesini, yer değiştiren seyir yardımcılarını, yanlış istasyon sınıfını, imkânsız hızları, adı değişen gemileri ve bu alıcının kapsadığı denizde sessizliğe geçen gemileri işaretler. Otomatiktir; uyarılar Otomasyonlar'a ais.anomaly olarak gider.
+dark ship: silent for (minutes)	karanlık gemi: şu süre sessiz (dakika)
+jump: speed limit (kn)	sıçrama: hız sınırı (kn)
+same ship again after (minutes)	aynı gemi şu süre sonra yeniden (dakika)
+my own ship is moving	kendi gemim hareket ediyor
+speed (kn)	hız (kn)
+course (deg)	rota (derece)
+Anomalies	Anormallikler
+ships tracked	izlenen gemi
+bearing sectors known	bilinen yön sektörleri
+farthest range	en uzak menzil
+Set the receiver position (Settings) to turn on the dark-ship check.	Karanlık gemi denetimini açmak için alıcı konumunu ayarlayın (Ayarlar).
+Learning what this receiver hears in each direction (the dark-ship check starts by itself).	Bu alıcının her yönde ne duyduğu öğreniliyor (karanlık gemi denetimi kendiliğinden başlar).
+UTC	UTC
+Ship	Gemi
+Recent alerts	Son uyarılar
+UN/LOCODE: two letters for the country and three for the place, as many crews type it.	UN/LOCODE: ülke için iki harf, yer için üç harf, mürettebatların yazdığı gibi.
+other spellings, comma separated	diğer yazımlar, virgülle ayrılmış
+Port is here (receiver position)##aposr	Liman burada (alıcı konumu)##aposr
+The port's position gives the distance and an ETA from each vessel's speed. Without it only the declared ETA is shown.	Limanın konumu, her geminin hızına göre mesafeyi ve tahmini varışı verir. Konum olmadan yalnızca bildirilen tahmini varış gösterilir.
+Type a port to see the vessels that give it as their destination.	Hedef olarak bunu veren gemileri görmek için bir liman yazın.
+ETA (declared)	Tahmini varış (bildirilen)
+ETA (speed)	Tahmini varış (hız)
+Draught	Su çekimi
+Destination as sent	Gönderilen hedef
+Channels in the capture: %s%s%s%s	Yakalamadaki kanallar: %s%s%s%s
+AIS 1 + 2 (162.000)	AIS 1 + 2 (162.000)
+all four (159.400)	dördü birden (159.400)
+One capture of %.1f Msps or more holds AIS 1, AIS 2 and the long-range channels 75 and 76 (message 27)	%.1f Msps ve üzeri tek bir yakalama AIS 1, AIS 2 ve 75 ile 76 uzun menzil kanallarını (mesaj 27) tutar
+Hop: AIS 1 + 2 for 1 min, 75 + 76 for 3 min 20 s	Atlama: AIS 1 + 2 1 dk, 75 + 76 3 dk 20 sn
+For a radio that cannot hold all four channels: message 27 comes every 3 minutes, so a dwell a little longer than that hears every class A ship in range once	Dört kanalın hepsini tutamayan bir alıcı için: mesaj 27 her 3 dakikada bir gelir, bu yüzden bundan biraz uzun bir bekleme menzildeki her A Sınıfı gemiyi bir kez duyar
+Satellite mode (Doppler +-4.5 kHz, collisions)	Uydu modu (Doppler +-4,5 kHz, çakışmalar)
+For IQ received by a satellite in low earth orbit: wider channel filters, Doppler tracking, and decoding of bursts that land on top of each other (more CPU)	Alçak yörüngedeki bir uydunun aldığı IQ için: daha geniş kanal filtreleri, Doppler izleme ve üst üste düşen patlamaların çözülmesi (daha fazla işlemci)
+Vessels ever heard: %zu   today: %u, of them new: %u   farthest today: %.0f km	Duyulan gemiler: %zu   bugün: %u, bunların yeni olanı: %u   bugün en uzak: %.0f km
+Farthest ever: class A %.0f km (%s), class B %.0f km (%s), others %.0f km (%s)	Şimdiye kadarki en uzak: A Sınıfı %.0f km (%s), B Sınıfı %.0f km (%s), diğerleri %.0f km (%s)
+Set the receiver position for distances (Tuner, Locate).	Mesafeler için alıcı konumunu ayarlayın (Tuner, Locate).
+Days CSV...##aisseen	Günler CSV...##aisseen
+No days yet: the log fills while the receiver runs.	Henüz gün yok: alıcı çalıştıkça günlük dolar.
+unique vessels per day (30 days)	günlük benzersiz gemi (30 gün)
+vessels per hour today (local, 0-23)	bugün saatlik gemi (yerel, 0-23)
+Find MMSI, name or type	MMSI, ad ya da tip ara
+First heard	İlk duyulma
+Days	Günler
+unknown country	bilinmeyen ülke
+start the receiver	alıcıyı başlatın
+no stations heard yet	henüz istasyon duyulmadı
+click a station	bir istasyona tıklayın
+MMSI type	MMSI tipi
+fix device	sabit cihaz
+fix accuracy	konum doğruluğu
+high, 10 m or better	yüksek, 10 m veya daha iyi
+low, over 10 m	düşük, 10 m üzeri
+in use	kullanımda
+not in use	kullanımda değil
+on the map	haritada
+Content	İçerik
+nothing interpreted yet	henüz yorumlanmadı
+click a row	bir satıra tıklayın
+Name or MMSI boxes on the map. Zoomed in: from zoom 10 on. Off: only the selected vessel and the one under the pointer. All: every vessel. Click to change.	Haritadaki ad ya da MMSI kutuları. Yakınlaştırılmış: 10. yakınlaştırmadan itibaren. Kapalı: yalnızca seçili gemi ve imlecin altındaki. Tümü: her gemi. Değiştirmek için tıklayın.
+Every vessel with a position as a point and every track as a line, for Google Earth (KML) or a GPS app (GPX)	Konumu olan her gemi bir nokta, her iz bir çizgi olarak, Google Earth (KML) ya da bir GPS uygulaması (GPX) için
+Tracks KML...	İzler KML...
+Tracks GPX...	İzler GPX...
+Flag	Bayrak
+Send to chart app (UDP)	Harita uygulamasına gönder (UDP)
+Sends every AIS sentence as NMEA 0183 (!AIVDM) over UDP, for chart programs. Most use 127.0.0.1 and the port they listen on (for example 10110 or 2947).	Her AIS cümlesini NMEA 0183 (!AIVDM) olarak UDP üzerinden harita programlarına gönderir. Çoğu 127.0.0.1 ve dinledikleri portu kullanır (ör. 10110 ya da 2947).
+NMEA	NMEA
+Arrivals	Varışlar
+start the receiver to see vessels	gemileri görmek için alıcıyı başlatın
+signal, no good message	sinyal var, iyi mesaj yok
+Doppler %+.0f Hz (%+.1f Hz/s); %llu recovered, %llu after cancelling	Doppler %+.0f Hz (%+.1f Hz/s); %llu kurtarıldı, %llu iptal sonrası
+ALE channels##alechans	ALE kanalları##alechans
+The scan visits the enabled channels from the top down. Frequencies are the upper sideband dial, in kHz.	Tarama, etkin kanalları yukarıdan aşağıya ziyaret eder. Frekanslar üst yan bant skalasıdır, kHz cinsinden.
+kHz	kHz
+Label	Etiket
+Order	Sıra
+Add##alech	Ekle##alech
+Not an ALE channel: 1500 to 30000 kHz.	ALE kanalı değil: 1500 ile 30000 kHz.
+Reset to defaults##alech	Varsayılanlara sıfırla##alech
+ALE channel	ALE kanalı
+Channels...##alechans	Kanallar...##alechans
+Add, remove, reorder and enable the channels the scan visits. Reset to defaults restores the built-in list.	Taramanın ziyaret ettiği kanalları ekleyin, kaldırın, sıralayın ve etkinleştirin. Varsayılanlara sıfırla, birlikte gelen listeyi geri yükler.
+Every call and sounding heard is a measurement of the path from that station on that frequency at that time of day. The best channel to reach each station now is worked out from those, from what was heard in the last half hour, and from the HF propagation monitor.	Duyulan her çağrı ve sondaj, o istasyondan o frekansta o gün o saatteki yolun bir ölçümüdür. Her istasyona şimdi ulaşmanın en iyi kanalı bunlardan, son yarım saatte duyulandan ve HF yayılım izleyicisinden hesaplanır.
+Nothing measured yet: leave ALE running on a few channels (soundings come every half hour or so).	Henüz ölçüm yok: ALE'yi birkaç kanalda çalışır bırakın (sondajlar yarım saatte bir gibi gelir).
+Best now (MHz)	Şimdi en iyi (MHz)
+All channels of	Şunun tüm kanalları:
+Bars: mean level at each UTC hour (-5 to 25 dB); the outlined hour is now.	Çubuklar: her UTC saatindeki ortalama seviye (-5 ile 25 dB); çerçeveli saat şimdidir.
+Save TCX##anttcx	TCX kaydet##anttcx
+no sensor data yet	henüz sensör verisi yok
+What Argos sends	Argos'un gönderdikleri
+other (not A2)	diğer (A2 değil)
+Platform ID	Platform kimliği
+as a 20 bit ID	20 bit kimlik olarak
+User data	Kullanıcı verisi
+Length field	Uzunluk alanı
+Sync bits	Senkron bitleri
+from the dial	skaladan
+unmodulated	modüleedilmemiş
+Burst	Patlama
+no burst heard yet; a PTT sends about once a minute, and only nearby ones are heard on the ground	henüz patlama duyulmadı; bir PTT dakikada bir kez gönderir ve yerde yalnızca yakındakiler duyulur
+Offset	Ofset
+no points yet	henüz nokta yok
+no A2 platform decoded yet	henüz A2 platformu çözülmedi
+Last data	Son veri
+Burst frequencies of	Patlama frekansları:
+a PTT on the ground drifts slowly; one on a moving vehicle or aircraft shows its Doppler	yerdeki bir PTT yavaş kayar; hareket eden bir araç ya da uçaktaki bir PTT Doppler'ini gösterir
+The receiver is on the uplink. Tune to 465.9875 MHz (or pick Downlink above) during a MetOp pass; the pass planner (Tools > Satellite passes) lists MetOp-B / -C with the Argos downlink.	Alıcı yukarı bağlantıda. Bir MetOp geçişi sırasında 465.9875 MHz'e ayarlayın (ya da yukarıdan Aşağı bağlantı seçin); geçiş planlayıcısı (Araçlar > Uydu geçişleri) Argos aşağı bağlantısıyla MetOp-B / -C'yi listeler.
+followed	izlendi
+line over noise	gürültü üzerinde çizgi
+Bits	Bitler
+HDLC flags	HDLC bayrakları
+Coding	Kodlama
+not settled yet	henüz yerleşmedi
+with a good FCS	iyi FCS ile
+Doppler, last 10 minutes (green measured; no MetOp above the horizon, or no TLEs / receiver position for a prediction)	Doppler, son 10 dakika (yeşil ölçülen; ufkun üstünde MetOp yok ya da bir tahmin için TLE / alıcı konumu yok)
+Doppler, last 10 minutes: green measured, orange predicted for 	Doppler, son 10 dakika: yeşil ölçülen, turuncu şunun için tahmin: 
+The two curves differ by the radio's own frequency error. When the pass planner tracks the pass it retunes for the Doppler, and the measured curve is what is left.	İki eğri, alıcının kendi frekans hatası kadar farklıdır. Geçiş planlayıcısı geçişi izlediğinde Doppler için yeniden ayarlar ve ölçülen eğri geriye kalandır.
+good	iyi
+Uplink 401.65 MHz	Yukarı bağlantı 401,65 MHz
+Downlink 465.9875 MHz	Aşağı bağlantı 465,9875 MHz
+Automatic: the downlink above 430 MHz, the uplink below (and for a file)	Otomatik: 430 MHz üzerinde aşağı bağlantı, altında yukarı bağlantı (ve bir dosya için)
+Downlink	Aşağı bağlantı
+tune to 401.650 MHz (PTT uplink) or 465.9875 MHz (satellite downlink) and start the receiver	401,650 MHz (PTT yukarı bağlantı) ya da 465,9875 MHz'e (uydu aşağı bağlantı) ayarlayın ve alıcıyı başlatın
+decoded lately	son zamanlarda çözülen
+Link	Bağlantı
+downlink (satellite)	aşağı bağlantı (uydu)
+uplink (PTTs)	yukarı bağlantı (PTT'ler)
+start the receiver to see platforms	platformları görmek için alıcıyı başlatın
+a burst of another modulation	başka bir modülasyonun patlaması
+drift	kayma
+step per burst	patlama başına adım
+pass Doppler	Doppler geçişi
+Three made-up platforms in turn (24, 56 and 248 data bits) at their own frequencies. The 24 synchronisation bits are a stand-in: the real pattern is not public.	Kendi frekanslarında sırayla üç uydurma platform (24, 56 ve 248 veri biti). 24 senkronizasyon biti bir yer tutucudur: gerçek örüntü herkese açık değil.
+Tune an inland VHF channel (156.3 - 162.0 MHz). The ATIS follows each transmission.	Bir iç su yolu VHF kanalına ayarlayın (156,3 - 162,0 MHz). ATIS her iletimi takip eder.
+ATIS (ETSI EN 300 698-1 annex B) is sent by the radio of a ship on the European inland waterways when the operator lets go of the push-to-talk key: 1200 baud, 1300 / 2100 Hz tones in the DSC code. It is not AIS. The number is 9 + the country digits + the call sign (or 9 + the MMSI on radios programmed that way). The voice plays as narrow FM; the check symbol and the second copy of every symbol repair most errors.	ATIS (ETSI EN 300 698-1 ek B), Avrupa iç su yollarındaki bir geminin telsizi tarafından, operatör konuşma tuşunu bıraktığında gönderilir: 1200 baud, DSC kodunda 1300 / 2100 Hz tonları. AIS değildir. Numara 9 + ülke rakamları + çağrı işaretidir (ya da o şekilde programlanmış telsizlerde 9 + MMSI). Ses dar FM olarak çalar; kontrol sembolü ve her sembolün ikinci kopyası hataların çoğunu onarır.
+Play the channel as narrow FM; decoding is the same either way	Kanalı dar FM olarak çal; çözme her iki durumda da aynıdır
+ATIS number	ATIS numarası
+Call sign	Çağrı işareti
+ok, repaired	tamam, onarıldı
+no messages yet	henüz mesaj yok
+Name for the selected number	Seçili numara için ad
+Save name##atis	Adı kaydet##atis
+Kept in your ship name table (shared with the DSC and AIS screens), under the nine digits after the 9	Gemi adı tablonuzda tutulur (DSC ve AIS ekranlarıyla paylaşılır), 9'dan sonraki dokuz rakam altında
+Call sign to ATIS number (ETSI EN 300 698-1 annex C): 9, the country digits (MID), the second letter of the call sign as 01 to 26, the four digits.	Çağrı işaretinden ATIS numarasına (ETSI EN 300 698-1 ek C): 9, ülke rakamları (MID), çağrı işaretinin ikinci harfi 01 ile 26 arası, dört rakam.
+Call sign##atiscs	Çağrı işareti##atiscs
+MID (country digits)##atismid	MID (ülke rakamları)##atismid
+two letters and four digits, for example PC8075	iki harf ve dört rakam, ör. PC8075
+ATIS number to call sign	ATIS numarasından çağrı işaretine
+ATIS number##atisnum	ATIS numarası##atisnum
+ten digits	on rakam
+as an MMSI:	MMSI olarak:
+messages	mesajlar
+check failed	kontrol başarısız
+other DSC calls	diğer DSC çağrıları
+carrier offset	taşıyıcı ofseti
+over the floor	taban üzerinde
+Tones	Tonlar
+Emergency alerts	Acil durum uyarıları
+area	alan
+issued by	yayımlayan
+Double-click (or press F) for full screen, Esc to leave	Tam ekran için çift tıklayın (ya da F'ye basın), çıkmak için Esc
+Enhance video	Görüntüyü iyileştir
+Light: less noise, cheap. Full: also repairs combing, cleans colour edges, sharpens. Works live and on recordings.	Hafif: daha az gürültü, ucuz. Tam: ayrıca tarak etkisini onarır, renk kenarlarını temizler, keskinleştirir. Canlı ve kayıtlarda çalışır.
+Picture size: square pixels at 720 or 1080 lines, in the shape the picture has (4:3 or 16:9).	Resim boyutu: 720 ya da 1080 satırda kare piksel, resmin sahip olduğu biçimde (4:3 ya da 16:9).
+Extra sharpening that fades out as the noise rises and stops above a limit, so noise is not sharpened (Full). 0 = off.	Gürültü arttıkça azalan ve bir sınırın üzerinde duran ek keskinleştirme; böylece gürültü keskinleştirilmez (Tam). 0 = kapalı.
+Adaptive deinterlace##vdeint	Uyarlanabilir ara satır giderme##vdeint
+Still parts keep the full picture; moving parts get their missing lines interpolated, so no combing.	Durağan kısımlar tam resmi korur; hareketli kısımların eksik satırları enterpole edilir, böylece tarak etkisi olmaz.
+Motion denoise##vmc	Hareket gürültü giderme##vmc
+Less noise on weak signals: earlier pictures are blended in along the motion, so moving edges stay sharp. Off for strong signals.	Zayıf sinyallerde daha az gürültü: önceki resimler harekete göre karıştırılır, böylece hareketli kenarlar keskin kalır. Güçlü sinyaller için kapalı.
+captions	altyazılar
+Teletext	Teletekst
+pages	sayfalar
+Takes colour from the frame before where the picture is still, so it is cut cleanly. Moving parts keep the normal comb. Off by default.	Resmin durağan olduğu yerde önceki kareden renk alır, böylece temiz kesilir. Hareketli kısımlar normal taramayı korur. Varsayılan olarak kapalı.
+Sound noise gate	Ses gürültü kapısı
+Mutes the FM sound between words, where only noise is left. Off keeps all sound. At weak signals it can also mute speech.	Yalnızca gürültünün kaldığı kelimeler arasında FM sesini kısar. Kapalıyken tüm ses kalır. Zayıf sinyallerde konuşmayı da kısabilir.
+Weak FM sound	Zayıf FM sesi
+Demodulates the FM sound with a phase-locked loop instead of the discriminator, which can keep the sound at weaker signals. Off keeps the classic demodulator.	FM sesini diskriminatör yerine faz kilitlemeli döngü ile demodüle eder; bu, sesi daha zayıf sinyallerde tutabilir. Kapalıyken klasik demodülatör kalır.
+Click a broadcast to select it.	Seçmek için bir yayına tıklayın.
+Stream %d	Akış %d
+Broadcast Code (up to 16 characters)	Yayın kodu (en fazla 16 karakter)
+Access	Erişim
+Codec	Codec
+Streams	Akışlar
+public	herkese açık
+no broadcast yet	henüz yayın yok
+Broadcasts	Yayınlar
+No TV signal on this frequency: still listening...	Bu frekansta TV sinyali yok: dinlemeye devam ediliyor...
+No TV signal found here. Tune to a TV channel (or pick the standard by hand in the mode list).	Burada TV sinyali bulunamadı. Bir TV kanalına ayarlayın (ya da mod listesinden standardı elle seçin).
+Unsure what this is (%s): looking again...	Bunun ne olduğu belirsiz (%s): yeniden bakılıyor...
+Unsure: %s. Pick the standard by hand in the mode list.	Belirsiz: %s. Mod listesinden standardı elle seçin.
+Found %s. The %s receiver is locking...	%s bulundu. %s alıcısı kilitleniyor...
+Listening for a digital voice signal...	Dijital ses sinyali dinleniyor...
+Unsure: 	Belirsiz: 
+Found %s (%.0f %% sure): %s	%s bulundu (%.0f %% emin): %s
+Listening to the channel...	Kanal dinleniyor...
+TV (auto)	TV (otomatik)
+Digital voice (auto)	Dijital ses (otomatik)
+Try again	Yeniden dene
+heading	yön
+Sweep peak	Tarama tepesi
+time (s)	süre (sn)
+peak (dB)	tepe (dB)
+nothing yet	henüz yok
+Could not reach the map server	Harita sunucusuna ulaşılamadı
+Sign in with GitHub first.	Önce GitHub ile oturum açın.
+The map server did not save it	Harita sunucusu kaydetmedi
+Saved.	Kaydedildi.
+GitHub sign-in goes through the OnAir plugin marketplace, which is not set up in this build yet.	GitHub oturumu OnAir eklenti pazarı üzerinden yapılır; bu derlemede henüz kurulu değil.
+Sign-in cancelled.	Oturum açma iptal edildi.
+The code expired. Press Sign in with GitHub again.	Kodun süresi doldu. GitHub ile oturum aç'a yeniden basın.
+Signed in as	Şu hesapla oturum açıldı:
+The sign-in was refused on GitHub.	Oturum açma GitHub'da reddedildi.
+Signed in with GitHub as	GitHub ile şu hesapla oturum açıldı:
+Sign out##badges	Oturumu kapat##badges
+Signs OnAir out of GitHub for the map badges and the plugin marketplace (one sign-in serves both).	Harita rozetleri ve eklenti pazarı için OnAir'in GitHub oturumunu kapatır (tek oturum ikisine de hizmet eder).
+Asking GitHub for a code...	GitHub'dan kod isteniyor...
+Open GitHub, sign in there and enter this code:	GitHub'ı açın, orada oturum açın ve bu kodu girin:
+Open GitHub##badges	GitHub'ı aç##badges
+Copy code##badges	Kodu kopyala##badges
+Cancel##badgesignin	İptal##badgesignin
+Sign in with GitHub to earn badges for what you share to the live map, and to show them on a public profile if you want. OnAir shows a code that you enter on github.com; OnAir never sees your password and keeps no GitHub token. The same sign-in is used by the plugin marketplace.	Canlı haritaya paylaştıklarınız için rozet kazanmak ve isterseniz bunları herkese açık profilde göstermek için GitHub ile oturum açın. OnAir, github.com'a girdiğiniz bir kod gösterir; OnAir parolanızı hiçbir zaman görmez ve bir GitHub belirteci tutmaz. Eklenti pazarı da aynı oturumu kullanır.
+Sign in with GitHub##badges	GitHub ile oturum aç##badges
+Badge earned	Rozet kazanıldı
+View##badgetoast	Görüntüle##badgetoast
+Badges...##mapbadges	Rozetler...##mapbadges
+Sign in with GitHub and earn badges for what you share to the live map; your profile and the leaderboard are on map.on-air.dev.	Canlı haritaya paylaştıklarınız için GitHub ile oturum açıp rozet kazanın; profiliniz ve sıralama tablosu map.on-air.dev üzerindedir.
+Badges	Rozetler
+Earn badges	Rozet kazan
+Your map posts carry your OnAir sign-in, and the map counts what you share for stats and badges. Off: posts are anonymous as before.	Harita gönderileriniz OnAir oturumunuzu taşır ve harita paylaştıklarınızı istatistik ve rozetler için sayar. Kapalı: gönderiler önceki gibi anonimdir.
+Public profile and leaderboard	Herkese açık profil ve sıralama tablosu
+Shows your badges and stats at map.on-air.dev/u/<your GitHub login>, lists you on the leaderboard and puts your top badge next to your map name. Off: only you can see them.	Rozetlerinizi ve istatistiklerinizi map.on-air.dev/u/<GitHub giriş adınız> adresinde gösterir, sıralama tablosunda sizi listeler ve en iyi rozetinizi harita adınızın yanına koyar. Kapalı: yalnızca siz görebilirsiniz.
+Use my area for range badges	Menzil rozetleri için bölgemi kullan
+Sends the 6-character locator square of your receiver position (about 5 x 2.5 km) with each post, so the map can measure how far you hear. The map uses it for that post and does not store it. Off: no range badges.	Alıcı konumunuzun 6 karakterlik lokatör karesini (yaklaşık 5 x 2,5 km) her gönderiyle gönderir, böylece harita ne kadar uzaktan duyduğunuzu ölçebilir. Harita bunu yalnızca o gönderi için kullanır ve saklamaz. Kapalı: menzil rozeti yok.
+Set your receiver position first (ADS-B map > receiver location).	Önce alıcı konumunuzu ayarlayın (ADS-B haritası > alıcı konumu).
+Link my map name to this account	Harita adımı bu hesaba bağla
+Then only stations signed in with your GitHub account can use the name, and your badge can show next to it.	Bundan sonra adı yalnızca GitHub hesabıyla oturum açmış istasyonlar kullanabilir ve rozetiniz yanında görünebilir.
+Linked map name:	Bağlı harita adı:
+Sharing to the map is off.	Haritaya paylaşım kapalı.
+Turn it on in the Server menu.	Sunucu menüsünden açın.
+Refresh##badges	Yenile##badges
+Open my profile	Profilimi aç
+Leaderboard##badges	Sıralama tablosu##badges
+Badges:	Rozetler:
+Hours:	Saatler:
+Days:	Günler:
+Streak:	Seri:
+Objects	Nesneler
+aircraft	uçaklar
+ships	gemiler
+countries	ülkeler
+range	menzil
+Badge	Rozet
+Progress	İlerleme
+earned	kazanıldı
+Previous channel of the plan	Planın önceki kanalı
+Automatic (from your location)	Otomatik (konumunuza göre)
+type a channel	bir kanal yazın
+Show reallocated channels	Yeniden tahsis edilen kanalları göster
+Channel %s of %s: %.3f MHz, %g MHz wide.%s	%s kanalı, %s: %.3f MHz, %g MHz genişlik.%s
+Channels of %s. The frequency in the box is not on one of them. Change the region in the list.	%s kanalları. Kutudaki frekans bunlardan hiçbirinde değil. Listeden bölgeyi değiştirin.
+Next channel of the plan	Planın sonraki kanalı
+BGAN is the Inmarsat data service. This lists its forward carriers (the satellite to terminal side) and reads the system information each one broadcasts: which satellite, which spot beam, which network, how busy the return channels are. It does not decode voice or data, does not show who is connected, and has only been tested on signals made by the test generator, never on a real BGAN recording.	BGAN, Inmarsat veri hizmetidir. Bu, ileri taşıyıcılarını (uydudan terminale yön) listeler ve her birinin yaydığı sistem bilgisini okur: hangi uydu, hangi spot ışını, hangi ağ, dönüş kanalları ne kadar meşgul. Ses ya da veriyi çözmez, kimin bağlı olduğunu göstermez ve yalnızca test üreteciyle yapılan sinyallerde denenmiştir, gerçek bir BGAN kaydında hiç denenmemiştir.
+Stop##bganscan	Dur##bganscan
+Scan 1525 - 1559 MHz##bgan	1525 - 1559 MHz tara##bgan
+Automatic: steps the radio across the band, a few seconds at each step, and lists every BGAN carrier it can identify.	Otomatik: alıcıyı bant boyunca birkaç saniyelik adımlarla ilerletir ve tanıyabildiği her BGAN taşıyıcısını listeler.
+Clear##bgan	Temizle##bgan
+Save carriers CSV...	Taşıyıcıları CSV olarak kaydet...
+The carriers found as a table	Bulunan taşıyıcılar tablo olarak
+Save signalling...	Sinyalleşmeyi kaydet...
+The network, satellites, spot beams and log as plain text	Ağ, uydular, spot ışınları ve günlük düz metin olarak
+scanning step %d of %d	tarama adımı %d / %d
+No carriers yet. Press Scan to walk the band.	Henüz taşıyıcı yok. Bandı gezmek için Tara'ya basın.
+Bearer	Taşıyıcı
+Spot	Spot
+Beam	Işın
+GMR-2 class (IsatPhone type)	GMR-2 sınıfı (IsatPhone tipi)
+not identified	tanımlanmadı
+global	küresel
+regional	bölgesel
+narrow	dar
