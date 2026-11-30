@@ -6,6 +6,7 @@
 // View > Data feeds: send what the decoders find to other programs (tar1090 / readsb / VRS, OpenCPN, APRS-IS, acarshub).
 // Every feed is off until the user turns it on; the network work is in core (feeds.cpp).
 #include "../app.h"
+#include "dect2/net/felinet.h"
 #include "../ui/typography.h"
 #include <cstdio>
 #include <cstdlib>
@@ -152,6 +153,14 @@ std::string firstObject(const std::string& arr) {   // the first object of the u
     if (e == std::string::npos) return arr.substr(1, arr.size() - 2);
     size_t n = 0; for (size_t p = e; (p = arr.find("},{\"software_name\"", p)) != std::string::npos; p++) n++;
     return arr.substr(1, e) + "   (+" + std::to_string(n) + " " + tr("more frames like it") + ")";
+}
+void felinetApply(const dect2::FeedConfig& c) {
+    dect2::felinet::Config f;
+    f.enabled = c.felinetOn;
+    const size_t dash = c.aprsCall.find('-');
+    f.call = dash == std::string::npos ? c.aprsCall : c.aprsCall.substr(0, dash);
+    f.ssid = c.felinetSsid; f.stationId = c.felinetId;
+    dect2::felinet::configure(f);
 }
 void sondeHubRow(dect2::FeedConfig& c, bool& changed) {
     dect2::SondeHubConfig& h = c.sondeHub;
@@ -501,6 +510,7 @@ void feedsOpenTab(App& a, int tab) {
     gTabForce = true;
 }
 
+void applyFelinet(const dect2::FeedConfig& c) { felinetApply(c); }
 void loadFeedPrefs(App& a) {
     plat::Prefs& d = plat::prefs();
     dect2::FeedConfig& c = a.feeds;
@@ -553,6 +563,9 @@ void loadFeedPrefs(App& a) {
         if (h.server.empty()) h.server = dect2::SondeHubConfig().server;
         if (!dect2::sondehub::allowed()) h.enabled = false;   // a saved "on" does not upload after the 4.2 update (issue #526)
     }
+    c.felinetOn = d.getB("felinetOn", false); c.felinetSsid = (int)d.getI("felinetSsid", 0); c.felinetId = d.getS("felinetId", "");
+    if (c.felinetId.size() != 32) c.felinetId = dect2::felinet::makeStationId();   // once; saved with the next preferences save
+    applyFelinet(c);
     bool any = c.sondeHub.enabled;
     for (bool o : c.on) any = any || o;
     for (const dect2::FeedTarget& t : c.targets) any = any || t.enabled;
@@ -618,6 +631,7 @@ void saveFeedPrefs(const App& a) {
         d.setB("sondeHubOn", h.enabled); d.setS("sondeHubCall", h.call); d.setS("sondeHubAnt", h.antenna); d.setS("sondeHubMail", h.email);
         d.setB("sondeHubPos", h.sharePos); d.setB("sondeHubMobile", h.mobile); d.setI("sondeHubEvery", h.uploadS); d.setS("sondeHubServer", h.server);
     }
+    d.setB("felinetOn", c.felinetOn); d.setI("felinetSsid", c.felinetSsid); d.setS("felinetId", c.felinetId);
     d.setB("shareOn", a.share.on); d.setI("sharePort", a.share.port); d.setI("shareLan", a.share.lan ? 1 : 0); d.setI("shareControl", a.share.allowControl ? 1 : 0);
     remoteApiSavePrefs(a);
     rotatorSavePrefs();

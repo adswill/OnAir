@@ -8,6 +8,7 @@
 #include "i18n/i18n.h"
 #include "dect2/cats/cats_rx.h"
 #include "dect2/cats/cats_tel.h"
+#include "dect2/net/felinet.h"
 #include "../adsb/adsb_map.h"
 #include "ui/kit/theme_tokens.h"
 #include "ui/ui_common.h"
@@ -170,6 +171,19 @@ void receiver(App& a) {
     kv(tr("state"), "%s", dect2::catsSummary(t).c_str());
     kv(tr("input"), "%.3f Msps, %.1f dBFS", t.inputRate / 1e6, t.levelDb);
     kv(tr("signal time"), "%.1f s", t.timeSec);
+    ImGui::Spacing();
+    dect2::FeedConfig& fc = a.feeds;
+    const bool tlsOk = dect2::felinet::available();
+    if (!tlsOk) ImGui::BeginDisabled();
+    bool on = fc.felinetOn && tlsOk;
+    if (ImGui::Checkbox(tr("Upload to FELiNET (aprs.fi)"), &on)) { fc.felinetOn = on; applyFelinet(fc); saveFeedPrefs(a); }
+    if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) ImGui::SetTooltip("%s", tr("Sends the CATS packets you receive to felinet.cats.radio, which feeds aprs.fi. This uploads what you receive to a public service. Uses your callsign from Settings > Station."));
+    if (!tlsOk) { ImGui::EndDisabled(); ImGui::TextDisabled("%s", tr("This build has no TLS, so the upload is not available.")); }
+    else if (fc.felinetOn) {
+        const dect2::felinet::Status st = dect2::felinet::status();
+        if (fc.aprsCall.empty()) ImGui::TextColored(pal::warnAmber(), "%s", tr("Set your callsign in Settings > Station first."));
+        kv(tr("FELiNET"), "%s, %llu sent%s%s", st.connected ? tr("connected") : tr("not connected"), (unsigned long long)st.sent, st.lastError.empty() ? "" : ", ", st.lastError.c_str());
+    }
 }
 
 void status(App& a) {

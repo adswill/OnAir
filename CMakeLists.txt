@@ -395,6 +395,7 @@ target_sources(dect2core PRIVATE core/src/ros/ros_detect.cpp)   # ROS identifier
 option(DECT2_WITH_TLS "Serve the remote-control API over HTTPS / wss (links OpenSSL)" OFF)
 target_sources(dect2core PRIVATE core/src/net/tls_conn.cpp core/src/net/remote_json.cpp)
 target_sources(dect2core PRIVATE core/src/net/sonde_upload.cpp)   # radiosonde upload to APRS-IS aggregators
+target_sources(dect2core PRIVATE core/src/net/h2_client.cpp core/src/net/felinet.cpp)   # minimal HTTP/2 client over tls_conn (gRPC upload to FELiNET)
 target_sources(dect2core PRIVATE core/src/net/sondehub.cpp)   # radiosonde upload to SondeHub (docs/SONDEHUB-4.0.md)
 target_sources(dect2core PRIVATE core/src/integrations/mqtt.cpp core/src/integrations/integrations.cpp core/src/integrations/msg_archive.cpp core/src/integrations/commands.cpp)   # Integrations: MQTT client, webhook and JSON-lines sinks (docs/INTEGRATIONS.md)
 target_sources(dect2core PRIVATE core/src/net/swarm.cpp core/src/net/swarm_net.cpp core/src/net/swarm_ctl.cpp core/src/net/cast.cpp core/src/net/chromecast.cpp)   # LAN swarm: announce packets, merged results, range splitting, pairing handshake, memory sync
@@ -2554,6 +2555,12 @@ if(DECT2_BUILD_TESTS)
   add_test(NAME agc_burst COMMAND test_agc_burst)   # bursty strong signals: clipping, pumping and recovery of the automatic gain
   add_test(NAME gain_opt_engine COMMAND test_gain_opt engine)   # the sweep against the generated DVB-T2 signal (about 40 s)
   set_tests_properties(gain_opt_engine PROPERTIES LABELS slow)
+  add_executable(test_h2_frames tests/net/test_h2_frames.cpp)   # HTTP/2 frames + HPACK literals on RFC byte vectors
+  target_link_libraries(test_h2_frames PRIVATE dect2core)
+  add_test(NAME h2_frames COMMAND test_h2_frames)
+  add_executable(test_felinet_frames tests/net/test_felinet_frames.cpp)   # FELiNET protobuf / gRPC framing and the I-Gate route rewrite
+  target_link_libraries(test_felinet_frames PRIVATE dect2core)
+  add_test(NAME felinet_frames COMMAND test_felinet_frames)
   add_executable(test_remote_api tests/net/test_remote_api.cpp)
   target_link_libraries(test_remote_api PRIVATE dect2core)
   if(DECT2_WITH_TLS)
