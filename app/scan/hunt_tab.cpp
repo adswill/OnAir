@@ -7,6 +7,7 @@
 #include "hunt_run.h"
 #include "hunt_vm.h"
 #include "../app.h"
+#include "../platform/platform.h"
 #include "../ui/kit/kit.h"
 #include "../ui/typography.h"
 #include "../ui/ui_common.h"
@@ -106,6 +107,13 @@ void setupBar(App& a, const huntrun::HuntView& v, const huntvm::CatchCard& cc) {
         ImGui::BeginDisabled(v.active);
         kit::combo("##hwidthc", &U.widthSel, items, 4, kit::px(100));
         ImGui::EndDisabled();
+    });
+    fa.item("##hrec", [&] {
+        bool rec = plat::prefs().getB("scanRecordHits", false);
+        if (ImGui::Checkbox(tr("Record hits"), &rec)) plat::prefs().setB("scanRecordHits", rec);
+        ImGui::SameLine(0, kit::px(k.s8));
+        ImGui::TextDisabled("(?)");
+        kit::tooltip(tr("Save the audio of each hit to a WAV file in the recordings folder. Applies from the next hit."));
     });
     // the state at the right: dot, word, rate
     char st[48];

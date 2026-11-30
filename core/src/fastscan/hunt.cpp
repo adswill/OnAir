@@ -528,6 +528,7 @@ bool Hunter::run(sweep::SweepSource& src, const std::atomic<bool>* cancel, HuntL
                     lock.preroll = ring.take();
                     lock.rateHz = rate;
                     lock.offHz = off;
+                    lock.snrDb = c.snrDb;
                     st_.elapsedSec = st_.lockLatencySec = clock;
                     locked = true;
                     if (L) {   // a proven hit: the lockout clears and the channel's activity is recorded

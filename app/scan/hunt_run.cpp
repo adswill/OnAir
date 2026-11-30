@@ -4,7 +4,9 @@
 #include "dect2/common/thread_name.h"
 #include "dect2/fastscan/handoff.h"
 #include "dect2/fastscan/hunt_ui.h"
+#include "dect2/audio/audio_rec.h"
 #include "dect2/fastscan/preroll_feed.h"
+#include "dect2/scan/hit_log.h"
 #include "dect2/scan/lockout.h"
 #include "dect2/scan/spur_db.h"
 #include "dect2/scan/trace.h"
@@ -14,11 +16,16 @@
 #include "dect2/sweep/sweep.h"
 #include "hunt_vm.h"
 #include "../general/general_panels.h"
+#include "../platform/platform.h"
+#include "../state/recdir.h"
 #include "../ui/ui_common.h"
+#include "log_tab.h"
 #include "imgui.h"
 #include <GLFW/glfw3.h>
 #include <atomic>
 #include <memory>
+#include <chrono>
+#include <cstdio>
 #include <mutex>
 #include <thread>
 
@@ -56,11 +63,40 @@ struct St {
     std::vector<std::unique_ptr<dect2::scan::SpectrumTrace>> traces;   // one per range, kept after the hunt; the Hunt tab draws them
     dect2::scan::ScanLearn learn;          // the hunt's learning: noise model, activity, steady carriers (ticks), lockouts; saved per location and radio
     std::mutex learnMu;                    // guards learn between the worker and the UI
+    dect2::scan::OpenHit hit;              // the hit the radio is parked on: its log row, open until the hold ends
+    bool hitRec = false;                   // this hit started the audio recording (stop it when the hit ends)
 } S;
 
 const char* const kLearnLocation = "site";   // the file key of the learned state (per location, see scan/learnwire.h)
 
 void join() { if (S.th.joinable() && !S.working.load()) S.th.join(); }
+
+int64_t unixMs() { return std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch()).count(); }
+
+// the radio is parked on a proven hit: its row opens, and with "Record hits" on its audio is recorded from here (the pre-roll is primed first).
+// A recording that is already running is kept; the row then has no file.
+void startHit(App& a, const HuntLock& lk) {
+    dect2::scan::HitRecord h;
+    h.atMs = unixMs(); h.freqHz = lk.freqHz; h.mode = lk.mode; h.proof = lk.proof;
+    h.radio = a.devIdx; h.levelDb = lk.snrDb;
+    if (plat::prefs().getB("scanRecordHits", false) && !dect2::AudioRecorder::instance().active()) {
+        const std::string name = dect2::scan::hitFileName(h.atMs, h.freqHz, h.mode);
+        dect2::AudioRecOptions o;
+        char tag[96]; std::snprintf(tag, sizeof tag, "OnAir scan %.3f MHz", h.freqHz / 1e6);
+        o.tag = tag;
+        std::string err;
+        if (dect2::AudioRecorder::instance().start(recordingsDir() + "/" + name, o, err)) { h.recording = name; S.hitRec = true; }
+        else a.engine.log("hit recording failed: " + err);
+    }
+    S.hit.start(h);
+}
+
+// the held hit ends (resume or stop): its recording stops and its row goes to the log
+void finishHit() {
+    if (S.hitRec) { dect2::AudioRecorder::instance().stop(); S.hitRec = false; }
+    dect2::scan::HitRecord h;
+    if (S.hit.finish(unixMs(), h)) scanLogHit(h);
+}
 
 void worker() {
     std::string err;
@@ -170,6 +206,7 @@ void stop() {
     S.working = false;
     std::lock_guard<std::mutex> g(S.learnMu);
     S.learn.save(plat::dataDir(), kLearnLocation, radioKeyOf(S.dev));
+    finishHit();
 }
 
 void tick(App& a) {
@@ -185,6 +222,7 @@ void tick(App& a) {
         join();
         S.ho.candidate(now, lk.freqHz, 1.0);
         if (S.ho.proof(now, lk.mode, std::move(lk.preroll)) == Handoff::Park) {
+            finishHit();                       // a hit still open is logged before the new one
             const std::string key = Handoff::decoderKey(lk.mode);
             const int mi = key.empty() ? -1 : scanModeIndex(key);
             if (mi >= 0 && !modeSelected(a, kModes[mi])) { if (a.engine.running()) a.engine.stop(); selectMode(a, kModes[mi].family, kModes[mi].subId); }
@@ -192,6 +230,7 @@ void tick(App& a) {
             a.tune.centerHz = lk.freqHz;
             if (a.engine.running()) a.engine.retune(a.tune); else startReceiver(a);
             a.engine.primeIq(prerollForDecoder(S.ho.takePreroll(), lk.rateHz, lk.offHz, a.tune.sampleRate));
+            startHit(a, lk);
             S.parkedAt = now; S.held = S.skip = false;
             S.book.seen(lk.freqHz, lk.mode, lk.proof, now);
         }
@@ -207,6 +246,7 @@ void tick(App& a) {
         if (S.ho.state() == Handoff::Hang && S.prevSt != Handoff::Hang) S.hangEnd = now + S.ho.hangSec;
         S.prevSt = S.ho.state();
         if (act == Handoff::Resume) {   // the hang is over: the radio goes back to the sweep, nothing to click
+            finishHit();
             a.engine.stop();
             S.tune = a.tune; S.tune.sampleRate = S.radio.rateHz; S.tune.centerHz = S.fr.loHz; S.tune.bandwidthMhz = S.tune.sampleRate / 1e6;
             begin(a);

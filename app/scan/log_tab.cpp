@@ -11,6 +11,7 @@
 #include "../ui/typography.h"
 #include "../ui/ui_common.h"
 #include "dect2/scan/log_view.h"
+#include "platform/platform.h"
 #include "imgui.h"
 #include <algorithm>
 #include <cmath>
@@ -20,9 +21,38 @@
 
 namespace lv = dect2::scan::logview;
 
+namespace {
+// the persistent hit log: JSON lines in the data folder, rotated by size
+dect2::scan::HitLogFile& hitFile() {
+    static dect2::scan::HitLogFile f{plat::dataDir() + "/scan/hits.jsonl"};
+    return f;
+}
+// the hit index: every hit of the log, in order (the Log tab's lookups by mode and frequency)
+dect2::scan::HitIndex& hitIndex() {
+    static dect2::scan::HitIndex x;
+    return x;
+}
+dect2::scan::Hit toSessionHit(const dect2::scan::HitRecord& h) {
+    dect2::scan::Hit t;
+    t.atMs = h.atMs; t.freqHz = h.freqHz; t.mode = h.mode; t.radioId = h.radio; t.proof = h.proof; t.durationMs = h.durationMs;
+    return t;
+}
+}  // namespace
+
 dect2::scan::ScanSession& scanLogSession() {
-    static dect2::scan::ScanSession s;
+    static dect2::scan::ScanSession s = [] {   // the hits saved by earlier runs come first
+        dect2::scan::ScanSession x;
+        for (const dect2::scan::HitRecord& h : hitFile().readAll()) { x.logHit(toSessionHit(h)); hitIndex().add(h); }
+        return x;
+    }();
     return s;
+}
+
+void scanLogHit(const dect2::scan::HitRecord& h) {
+    scanLogSession().logHit(toSessionHit(h));   // loads the saved hits on first use, before this one is added
+    hitIndex().add(h);
+    std::string err;
+    if (!hitFile().append(h, err)) std::fprintf(stderr, "scan hit log: %s\n", err.c_str());
 }
 
 namespace {

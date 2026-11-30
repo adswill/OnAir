@@ -118,6 +118,7 @@ struct HuntLock {
     std::string proof;           // one line: what the proof saw
     std::vector<cf32> preroll;   // the look and the proof capture: the first frame decodes from here
     double rateHz = 0, offHz = 0;
+    double snrDb = 0;            // the level of the candidate above the floor (the hit log's level)
 };
 
 // Pre-roll ring: keeps the last N samples so the decoder gets the signal from before the decision
