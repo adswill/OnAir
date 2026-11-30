@@ -6420,7 +6420,7 @@ Dash below the dot frequency	Traço abaixo da frequência do ponto
 Step threshold	Limite de passo
 Longitude (deg E)	Longitude (graus E)
 Event threshold	Limite de evento
-Periods are from memory and drift with the Earth's motion; the search covers 0.02 % around the period. Check the ATNF pulsar catalogue before a long run.	Os períodos vêm da memória e variam com o movimento da Terra; a busca cobre 0,02 % em torno do período. Confira o catálogo de pulsares da ATNF antes de uma execução longa.
+Periods are from memory and drift with the Earth's motion; the search covers 0.02 % around the period. Check the ATNF pulsar catalogue before a long run.	Os períodos vêm da memória e variam com o movimento da Terra; a busca cobre 0,02 % ao redor do período. Confira o catálogo de pulsares da ATNF antes de uma execução longa.
 Search now##psr	Buscar agora##psr
 Detection threshold (0 = automatic)	Limiar de detecção (0 = automático)
 Schumann transients, Jove and CALLISTO bursts: dB over the background. Whistlers: path score. Moon echo and beacon openings: sigma over the noise. Lower finds weaker events and more false ones.	Transientes de Schumann, explosões Jove e CALLISTO: dB acima do fundo. Assobios: escore do caminho. Eco da Lua e aberturas de beacon: sigma acima do ruído. Um valor menor encontra eventos mais fracos e mais falsos.
