@@ -22,11 +22,6 @@ struct State {
     bool capturing = false, have = false;
     std::vector<std::complex<float>> buf;
     std::vector<std::complex<float>> clip;   // the samples of the last diagnosis, kept for the "send this failed signal" clip until the next check
-    dr::AutoOpen autoOpen;
-    bool autoCheck = false;      // the window opened by itself: run the check without being asked
-    bool autoLoaded = false, autoOn = true;
-    std::string gainSig, radioSig; bool agcSeen = false, sigSeen = false;   // the gain-related settings last seen, to notice a change by hand
-    double lastManualGain = -1;  // ImGui time of the last one
     bool clipOpen = false, clipConsent = false;
     std::string clipNote;
     size_t want = 0;
@@ -218,30 +213,6 @@ void clipPanel(App& a) {
     if (!S.clipNote.empty()) ImGui::TextWrapped("%s", S.clipNote.c_str());
 }
 
-void autoTick(App& a) {
-    S.autoOn = plat::prefs().getB("doctorAutoOpen", true);   // Settings > Decoding can change it any time
-    // the user's gain changes by hand (slider, stages, Auto on/off, decimation): the automatic opening waits 60 s (dr::autoOpenAllowed)
-    {
-        const std::string gain = std::to_string(a.tune.gainDb) + "|" + std::to_string(a.tune.lnaDb) + "|" + std::to_string(a.tune.vgaDb) + "|" + std::to_string(a.tune.ampOn);
-        std::string radio;
-        for (const auto& kv : a.tune.radio) radio += kv.first + "=" + kv.second + "|";
-        if (!S.sigSeen) { S.sigSeen = true; S.gainSig = gain; S.radioSig = radio; S.agcSeen = a.agcOn; }
-        else {
-            // with Auto on the gain moves by itself: only a switch of Auto or a change of a radio setting counts then
-            const bool byHand = a.agcOn != S.agcSeen || radio != S.radioSig || (gain != S.gainSig && !a.agcOn);
-            if (byHand) S.lastManualGain = ImGui::GetTime();
-            S.gainSig = gain; S.radioSig = radio; S.agcSeen = a.agcOn;
-        }
-    }
-    if (a.doctorOpen) return;
-    if (!dr::autoOpenAllowed(ImGui::GetTime(), S.lastManualGain, S.autoOn)) return;
-    const bool radio = a.devIdx >= 0 && a.devIdx < (int)a.devices.size() && a.devices[(size_t)a.devIdx].isRadio();
-    const dr::StageInput in = stageInput(a);
-    const bool decoding = in.syncState >= 2 || in.blocksOk > 0;
-    const bool knowsState = in.syncState >= 0 || in.blocksOk >= 0;   // a mode that reports nothing cannot be said to have failed
-    if (S.autoOpen.update(ImGui::GetTime(), radio && a.engine.running() && knowsState, decoding, rateModeId(a))) { a.doctorOpen = true; S.autoCheck = true; }
-}
-
 const char* sevName(int s) { return s >= dr::SevBad ? N_("Problem") : s == dr::SevWarn ? N_("Check") : N_("OK"); }
 ImVec4 sevCol(int s) { return s >= dr::SevBad ? ImVec4(1, .35f, .3f, 1) : s == dr::SevWarn ? ImVec4(1, .75f, .3f, 1) : ImVec4(.4f, .85f, .45f, 1); }
 
@@ -277,7 +248,6 @@ bool fixButton(App& a, const dr::Finding& f) {
 } // namespace
 
 void receptionDoctorWindow(App& a) {
-    autoTick(a);
     if (!a.doctorOpen) { if (S.capturing) { a.engine.setIqTap(nullptr); S.capturing = false; } return; }
     firstWindowSize(620 * gUi, 420 * gUi);
     if (!ImGui::Begin(trw("Reception doctor"), &a.doctorOpen)) { ImGui::End(); return; }
@@ -291,7 +261,6 @@ void receptionDoctorWindow(App& a) {
     if (ImGui::Button(tr(S.have ? "Check again" : "Diagnose"))) startCapture(a);
     ImGui::EndDisabled();
     if (S.capturing) { ImGui::SameLine(); ImGui::TextDisabled("%s", tr("Listening...")); }
-    if (S.autoCheck && !S.capturing) { S.autoCheck = false; startCapture(a); }
     stageLadder(a);
     if (!S.note.empty()) ImGui::TextColored(ImVec4(1, .7f, .3f, 1), "%s", S.note.c_str());
     if (S.have) {
@@ -316,9 +285,6 @@ void receptionDoctorWindow(App& a) {
         coachPanel(a);
         ImGui::Spacing();
         clipPanel(a);
-    }
-    if (ImGui::CollapsingHeader(trw("Advanced"))) {
-        if (ImGui::Checkbox(tr("Open by itself when nothing decodes"), &S.autoOn)) plat::prefs().setB("doctorAutoOpen", S.autoOn);   // also in Settings > Decoding (doctorAutoOpen)
     }
     ImGui::End();
 }

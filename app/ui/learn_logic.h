@@ -2,8 +2,8 @@
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
 // The first-run setup and the lessons, pure part (no ImGui, no App): the goals, the antennas, the regions, a one-line note per radio,
-// the lesson table (data: add a row to add a lesson), the step checks, the saved progress, the checkup rules and the glossary.
-// Drawn by wizard.cpp (the setup) and learn.cpp (lessons, glossary, checkup); tested by tests/app/test_learn.cpp.
+// the lesson table (data: add a row to add a lesson), the step checks, the saved progress, and the checkup rules (the setup summary uses them).
+// Drawn by wizard.cpp (the setup) and learn.cpp (lessons); tested by tests/app/test_learn.cpp.
 // Texts are N_() and go through tr() when shown. House style: plain words, no exclamation marks.
 #pragma once
 #include <algorithm>
@@ -153,7 +153,7 @@ enum class Check {
     BandwidthChanged,   // the general receiver's filter width changed
     WindowOpen,     // a window opened (Observed::windows bit `window`)
 };
-enum Window { WinMap = 1, WinPasses = 2, WinSweep = 4, WinGlossary = 8 };
+enum Window { WinMap = 1, WinPasses = 2, WinSweep = 4 };
 // A button in the lesson that does the step for the person (they still see where it is).
 enum class Help { None, StartRadio, SetMode, TuneTarget, AutoGain, OpenMap, OpenPasses, OpenSweep };
 
@@ -301,7 +301,7 @@ inline int setupResumeStep(long saved, int steps) { return (int)std::max(0L, std
 
 // ---- checkup ----
 enum Level { Ok, Tip, Warn };
-struct CheckupIn {
+struct SetupSummaryIn {
     bool radio = false;          // a radio is selected (not the demo or a file)
     bool networkRadio = false;
     bool radioOpened = false;    // the receiver ran on it
@@ -314,7 +314,7 @@ struct CheckupIn {
     double fmMhz = 100;
 };
 struct CheckItem { Level level; const char* text; };   // text is N_()
-inline std::vector<CheckItem> checkup(const CheckupIn& c) {
+inline std::vector<CheckItem> checkup(const SetupSummaryIn& c) {
     std::vector<CheckItem> v;
     auto has = [&](Goal g) { return (c.goals >> g) & 1u; };
     if (!c.radio) v.push_back({Tip, N_("No radio is selected. The demo signal and recordings work; plug in a radio and press Look again in Setup to receive the real air.")});
@@ -357,38 +357,6 @@ inline std::vector<CheckItem> checkup(const CheckupIn& c) {
         else v.push_back({Tip, N_("Some lessons are still open: Help > Setup and lessons > Lessons continues where you stopped.")});
     }
     return v;
-}
-
-// ---- glossary ----
-enum class Pic { None, Snr, Gain, SampleRate, Bandwidth, Offset, Ppm, Squelch, Modulation, Decoder, Waterfall };
-struct Term { const char* word; const char* text; Pic pic; };   // N_()
-inline const Term* glossary(int* n) {
-    static const Term k[] = {
-        {N_("Signal and noise floor"), N_("The noise floor is the grainy hiss everywhere in the spectrum. A signal is anything that stands out above it."), Pic::Waterfall},
-        {N_("SNR (signal-to-noise ratio)"), N_("How far a signal stands above the noise floor, in decibels (dB). Around 10 dB is usable; 20 dB or more is clean."), Pic::Snr},
-        {N_("Gain"), N_("How much the radio amplifies before it measures. Too low: weak signals disappear. Too high: strong signals overload the radio and create false copies."), Pic::Gain},
-        {N_("Sample rate"), N_("How many measurements per second the radio sends. It sets how wide a piece of the spectrum you see at once: 2 million samples a second shows about 2 MHz."), Pic::SampleRate},
-        {N_("Bandwidth"), N_("How wide a slice around the frequency is used. A filter narrower than the signal loses it; much wider lets in noise and neighbours."), Pic::Bandwidth},
-        {N_("Offset"), N_("How far the wanted signal is from the radio's centre frequency. OnAir often tunes a little off centre to avoid the spike at the centre."), Pic::Offset},
-        {N_("ppm (frequency error)"), N_("Parts per million: how far the radio's clock is off. 1 ppm at 100 MHz is 100 Hz. Cheap radios can be off by 20 to 50 ppm; a TCXO radio by 1 or less."), Pic::Ppm},
-        {N_("Squelch"), N_("A gate that keeps the sound muted until a signal is stronger than its level, so you do not hear hiss between transmissions."), Pic::Squelch},
-        {N_("Modulation"), N_("How information rides on the radio wave: AM changes its strength, FM changes its frequency, digital modes switch between set states."), Pic::Modulation},
-        {N_("Decoder"), N_("The part of OnAir that turns a received signal back into sound, pictures, text or positions. Each mode has its own."), Pic::Decoder},
-        {N_("Spectrum and waterfall"), N_("The spectrum is a live graph of signal strength across frequency. The waterfall stacks those graphs over time, so steady and short signals look different."), Pic::Waterfall},
-        {N_("dB (decibel)"), N_("A ratio on a log scale: +3 dB is double the power, +10 dB is ten times, +20 dB a hundred times."), Pic::None},
-        {N_("IQ recording"), N_("A file of the raw radio samples. Played back, it behaves like the radio at that moment, so any mode can decode it again."), Pic::None},
-        {N_("Antenna"), N_("Catches the radio waves. It matters more than the radio: a good antenna in the right place beats an expensive receiver."), Pic::None},
-        {N_("Mode"), N_("In OnAir, a mode is one kind of signal with its decoder: FM, DVB-T, ADS-B, FT8 and so on."), Pic::None},
-        {N_("Driver"), N_("The software that lets the computer talk to the radio. On Windows it is usually WinUSB, installed with Zadig; on Linux, udev rules give your account access."), Pic::None},
-    };
-    if (n) *n = (int)(sizeof k / sizeof *k);
-    return k;
-}
-// case-insensitive search in the word and the explanation (given already translated); an empty query matches everything
-inline bool termMatches(const std::string& word, const std::string& text, const std::string& query) {
-    if (query.empty()) return true;
-    const std::string q = lower(query);
-    return lower(word).find(q) != std::string::npos || lower(text).find(q) != std::string::npos;
 }
 
 // preference keys

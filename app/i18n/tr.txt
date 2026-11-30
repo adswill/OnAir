@@ -936,17 +936,7 @@ New token	Yeni belirteç
 Copy token	Belirteci kopyala
 listening on %s port %d, %d HTTP and %d WebSocket client(s), %d requests, %d refused	%s portu %d üzerinde dinleniyor, %d HTTP ve %d WebSocket istemci, %d istek, %d reddedildi
 Programs on this computer need no token; any other address must send it as 'Authorization: Bearer <token>'. The API lists the radios, starts and stops the receiver, sets mode, frequency, sample rate and gain, and gives the telemetry and the spectrum as JSON, also as a WebSocket stream. Endpoints: see README.md.	Bu bilgisayardaki programlar belirteç gerektirmez; başka herhangi bir adres onu 'Authorization: Bearer <token>' olarak göndermelidir. API radyoları listeler, alıcıyı başlatıp durdurur, kip, frekans, örnekleme hızı ve kazanç ayarlar, telemetriyi ve spektrumu JSON olarak, ayrıca WebSocket akışı olarak verir. Uç noktalar: README.md dosyasına bakın.
-Stop optimising	İyileştirmeyi durdur
-Optimise gain	Kazancı iyileştir
-Optimise gain: steps through the radio's gain range and measures the reception quality at each step (the mode's SNR while it is locked, else the signal-to-noise ratio of the spectrum around the channel, else the ADC level), then sets the lowest gain that is within 0.5 dB of the best quality and does not overload the ADC. Takes about 40 s and needs a signal. The AGC is paused and stays off.	Kazancı iyileştir: radyonun kazanç aralığında adım adım ilerler ve her adımda alım kalitesini ölçer (kilitliyken kipin SNR'ı, yoksa kanal çevresindeki spektrumun işaret-gürültü oranı, yoksa ADC seviyesi), sonra en iyi kalitenin 0.5 dB içinde olan ve ADC'yi aşırı yüklemeyen en düşük kazancı ayarlar. Yaklaşık 40 s sürer ve bir sinyal gerektirir. AGC duraklatılır ve kapalı kalır.
 Undo gain	Kazancı geri al
-Go back to the gain (and the AGC setting) from before the last optimisation	Son iyileştirmeden önceki kazanca (ve AGC ayarına) dön
-Optimising gain %d/%d: %d dB ...	Kazanç iyileştiriliyor %d/%d: %d dB ...
-Every gain step overloaded the ADC: the lowest gain was kept	Her kazanç adımı ADC'yi aşırı yükledi: en düşük kazanç korundu
-Gain optimised: %d dB (was %d dB)	Kazanç iyileştirildi: %d dB (%d dB idi)
-judged by the mode's SNR	kipin SNR'ına göre değerlendirildi
-judged by the SNR in the spectrum	spektrumdaki SNR'a göre değerlendirildi
-judged by the ADC level	ADC seviyesine göre değerlendirildi
 #  transmit (View > Transmit)
 Transmit...	İletim...
 Send this mode's own signal through a radio that can transmit. Off until you start it; needs a licence or permission.	Bu kipin kendi sinyalini iletim yapabilen bir radyo üzerinden gönderin. Başlatana kadar kapalıdır; lisans veya izin gerektirir.

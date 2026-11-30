@@ -917,19 +917,9 @@ listening on %s port %d, %d HTTP and %d WebSocket client(s), %d requests, %d ref
 -	-
 8 MHz	8 MHz
 MHz	MHz
-Every gain step overloaded the ADC: the lowest gain was kept	Каждый шаг усиления перегружал АЦП: оставлено наименьшее усиление
-Gain optimised: %d dB (was %d dB)	Усиление оптимизировано: %d dB (было %d dB)
-Go back to the gain (and the AGC setting) from before the last optimisation	Вернуться к усилению (и настройке AGC), которые были до последней оптимизации
 OnAir still asks the radio for it, but the radio or its driver may not reach this frequency, or the signal may be weak or absent.	OnAir всё равно запрашивает её у радио, но радио или его драйвер могут не достичь этой частоты, либо сигнал может быть слабым или отсутствовать.
-Optimise gain	Оптимизировать усиление
-Optimise gain: steps through the radio's gain range and measures the reception quality at each step (the mode's SNR while it is locked, else the signal-to-noise ratio of the spectrum around the channel, else the ADC level), then sets the lowest gain that is within 0.5 dB of the best quality and does not overload the ADC. Takes about 40 s and needs a signal. The AGC is paused and stays off.	Оптимизировать усиление: проходит по диапазону усиления радио и измеряет качество приёма на каждом шаге (SNR режима, пока есть захват, иначе отношение сигнал/шум спектра вокруг канала, иначе уровень АЦП), затем устанавливает наименьшее усиление, которое не хуже лучшего качества более чем на 0.5 dB и не перегружает АЦП. Занимает около 40 с и требует сигнала. AGC приостанавливается и остаётся выключенным.
-Optimising gain %d/%d: %d dB ...	Оптимизация усиления %d/%d: %d dB ...
-Stop optimising	Остановить оптимизацию
 This frequency is outside what this radio is specified for	Эта частота вне диапазона, для которого указано это радио
 Undo gain	Отменить усиление
-judged by the ADC level	оценка по уровню АЦП
-judged by the SNR in the spectrum	оценка по SNR в спектре
-judged by the mode's SNR	оценка по SNR режима
 
 #  transmit (RX / TX switch, Transmit panel)
 Transmit...	Передача...

@@ -149,41 +149,6 @@ inline std::string hfBandSay(const HfBand& chosen, const HfBand& original) {
     return std::string(chosen.name) + ": " + original.name + " is closed now";
 }
 
-// E10: for the modes where a quiet screen is normal, what to expect. Null when the mode has no such note.
-struct Quiet { const char* mode; const char* text; };
-inline const char* quietNote(const char* modeName) {
-    static const Quiet k[] = {
-        {"DSC", N_("Normal: DSC calls can be many minutes apart.")},
-        {"NAVTEX", N_("Normal: NAVTEX is broadcast in scheduled slots, several hours apart per station.")},
-        {"Weather fax", N_("Normal: charts follow a broadcast schedule; nothing is sent between them.")},
-        {"COSPAS-SARSAT 406 MHz", N_("Normal: 406 MHz beacons are rare, mostly tests and exercises.")},
-        {"POCSAG", N_("Normal: pagers can be quiet for minutes between messages.")},
-        {"FLEX", N_("Normal: pagers can be quiet for minutes between messages.")},
-        {"ISM sensors", N_("Normal: sensors send every 30 s to a few minutes.")},
-        {"Sub-GHz sensors", N_("Normal: sensors send every 30 s to a few minutes.")},
-        {"ACARS", N_("Normal: aircraft send only when nearby; gaps of minutes are normal.")},
-        {"VDL2", N_("Normal: aircraft send only when nearby; gaps of minutes are normal.")},
-        {"HFDL", N_("Normal: traffic comes and goes with the band; low frequencies work best at night.")},
-        {"SELCAL (aircraft tone call)", N_("Normal: selective calls are sporadic.")},
-        {"AIS", N_("Normal: without ships in range there is nothing to hear.")},
-        {"Radiosonde", N_("Normal: most sites launch near 11:15 and 23:15 UTC.")},
-        {"FLARM", N_("Normal: gliders fly by day and in season.")},
-        {"LoRaWAN", N_("Normal: nodes send seconds to hours apart.")},
-        {"Meshtastic", N_("Normal: nodes send seconds to hours apart.")},
-        {"MeshCore", N_("Normal: nodes send seconds to hours apart.")},
-        {"LoRa (raw)", N_("Normal: nodes send seconds to hours apart.")},
-        {"Tone decoders (CTCSS, DCS, DTMF, selcall)", N_("Normal: tones are heard only when someone transmits.")},
-    };
-    if (!modeName) return nullptr;
-    for (const Quiet& q : k) if (!std::strcmp(q.mode, modeName)) return q.text;
-    return nullptr;
-}
-inline std::string quietLine(const char* note, double runSec) {
-    char b[48];
-    std::snprintf(b, sizeof b, " Listening for %ld min.", std::max(0L, std::lround(runSec / 60)));
-    return std::string(note) + b;
-}
-
 // E11: what antenna the mode needs: from the frequency and a short table of the special cases. Only facts and sums: quarter-wave length from the frequency.
 struct AntennaNeed { std::string text; double mhz = 0; };
 inline AntennaNeed antennaNeed(const char* modeName, double mhz) {

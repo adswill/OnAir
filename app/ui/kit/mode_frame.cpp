@@ -140,7 +140,14 @@ void modeHeader(const HeaderInfo& h) {
     ImGui::Dummy(ImVec2(2 * r + 6 * u, ImGui::GetTextLineHeight()));
     for (size_t i = 0; i < keep; i++) {
         ImGui::SameLine(0, i ? 14 * u : 0);
-        if (i == 0) ImGui::TextUnformatted(f[i].c_str());
+        if (i == 0) {
+            ImGui::TextUnformatted(f[i].c_str());
+            const std::string ant = gTabOwner ? modeAntennaHint(*gTabOwner) : std::string();
+            if (!ant.empty()) {   // the antenna the mode needs: behind a (?) beside the name
+                ImGui::SameLine(0, 4 * u); ImGui::TextDisabled("(?)");
+                if (ImGui::IsItemHovered()) { ImGui::BeginTooltip(); ImGui::PushTextWrapPos(ImGui::GetFontSize() * 30); ImGui::TextUnformatted(ant.c_str()); ImGui::PopTextWrapPos(); ImGui::EndTooltip(); }
+            }
+        }
         else if (mg.valid && f[i] == mgText) ImGui::TextColored(mg.level == dect2::MarginLevel::Green ? pal::okGreen() : mg.level == dect2::MarginLevel::Amber ? pal::warnAmber() : pal::badRed(), "%s", f[i].c_str());
         else ImGui::TextDisabled("%s", f[i].c_str());
     }
@@ -149,7 +156,6 @@ void modeHeader(const HeaderInfo& h) {
         for (size_t i = keep; i < f.size(); i++) tip += "\n" + f[i];
         ImGui::SetTooltip("%s", tip.c_str());
     }
-    if (gTabOwner && (mg.valid || avail >= 360 * u)) marginOptimiseButton(*gTabOwner);   // one-click Optimise beside the margin meter
 }
 
 }  // namespace kit

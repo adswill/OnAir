@@ -228,8 +228,6 @@ void menuSheet(App& a, ImVec2 disp) {
     ImGui::SameLine();
     if (bigButton(tr("Tour"), ImVec2(hw, 0))) { tourStart(a); closeSheet(); }
     if (bigButton(tr("Lessons"), ImVec2(hw, 0))) { a.lessonsOpen = true; closeSheet(); }
-    ImGui::SameLine();
-    if (bigButton(tr("Concepts (glossary)"), ImVec2(hw, 0))) { a.glossaryOpen = true; closeSheet(); }
     languageButton(a);
     endSheet();
 }

@@ -147,7 +147,6 @@
 10 app/panels/credits_ui.cpp
 6 app/panels/diag_ui.cpp
 8 app/panels/doctor_ui.cpp
-1 app/panels/gain_opt_ui.cpp
 2 app/panels/gallery_ui.cpp
 2 app/panels/heard_ui.cpp
 3 app/panels/insight_ui.cpp

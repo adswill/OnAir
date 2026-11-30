@@ -62,7 +62,7 @@ The amp is **off by default for everyone** (new installs, the scanner tool, new 
 allows it. Next to the AGC checkbox a small gear opens a popup with the switch **Let AGC turn the amp on/off by itself** (default off, saved per
 radio as `agcamp.<radio>` in the settings). Without it:
 
-* the AGC, "Optimise gain" and "Auto-tune" move only LNA and VGA; an amp the user switched on stays on (its 14 dB are part of every total);
+* the AGC, "Auto-tune" move only LNA and VGA; an amp the user switched on stays on (its 14 dB are part of every total);
 * the AirspyHF+ preamp is kept out of the AGC's reach (42 dB top).
 
 With it, the amp can come on when 70 dB or more is wanted and nothing strong is near, goes off again below 56 dB or when a neighbour

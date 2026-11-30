@@ -960,8 +960,6 @@ static void fullMenus(App& a) {
             if (ImGui::MenuItem(tr("Run setup again"))) setupWizardOpen(a);
             if (ImGui::MenuItem(tr("Lessons"))) a.lessonsOpen = true;
             if (ImGui::MenuItem(tr("Continue the lessons"))) lessonsStart(a);
-            if (ImGui::MenuItem(tr("Concepts (glossary)"))) a.glossaryOpen = true;
-            if (ImGui::MenuItem(tr("Checkup"))) a.checkupOpen = true;
             ImGui::EndMenu();
         }
         if (ImGui::BeginMenu(tr("Guided tours"))) {

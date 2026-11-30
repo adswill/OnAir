@@ -929,23 +929,13 @@ remind %.0f min before	przypomnij %.0f min wcześniej
 saved	zapisano
 searching for Red Pitaya boards…	wyszukiwanie płytek Red Pitaya…
 Copy token	Kopiuj token
-Every gain step overloaded the ADC: the lowest gain was kept	Każdy krok wzmocnienia przeciążał ADC: zachowano najniższe wzmocnienie
-Gain optimised: %d dB (was %d dB)	Wzmocnienie zoptymalizowane: %d dB (było %d dB)
-Go back to the gain (and the AGC setting) from before the last optimisation	Wróć do wzmocnienia (i ustawienia AGC) sprzed ostatniej optymalizacji
 Let other computers connect (LAN, needs the token)	Pozwól innym komputerom się łączyć (LAN, wymaga tokenu)
 Let scripts and other programs control this receiver	Pozwól skryptom i innym programom sterować tym odbiornikiem
 New token	Nowy token
-Optimise gain	Optymalizuj wzmocnienie
-Optimise gain: steps through the radio's gain range and measures the reception quality at each step (the mode's SNR while it is locked, else the signal-to-noise ratio of the spectrum around the channel, else the ADC level), then sets the lowest gain that is within 0.5 dB of the best quality and does not overload the ADC. Takes about 40 s and needs a signal. The AGC is paused and stays off.	Optymalizuj wzmocnienie: przechodzi przez zakres wzmocnienia radia i mierzy jakość odbioru w każdym kroku (SNR trybu, gdy jest zsynchronizowany, w przeciwnym razie stosunek sygnału do szumu widma wokół kanału, a w ostateczności poziom ADC), po czym ustawia najniższe wzmocnienie mieszczące się w 0.5 dB od najlepszej jakości i nieprzeciążające ADC. Trwa około 40 s i wymaga sygnału. AGC jest wstrzymane i pozostaje wyłączone.
-Optimising gain %d/%d: %d dB ...	Optymalizacja wzmocnienia %d/%d: %d dB ...
 Programs on this computer need no token; any other address must send it as 'Authorization: Bearer <token>'. The API lists the radios, starts and stops the receiver, sets mode, frequency, sample rate and gain, and gives the telemetry and the spectrum as JSON, also as a WebSocket stream. Endpoints: see README.md.	Programy na tym komputerze nie potrzebują tokenu; każdy inny adres musi go wysyłać jako 'Authorization: Bearer <token>'. API wymienia radia, uruchamia i zatrzymuje odbiornik, ustawia tryb, częstotliwość, częstotliwość próbkowania i wzmocnienie oraz podaje telemetrię i widmo w formacie JSON, także jako strumień WebSocket. Punkty końcowe: zobacz README.md.
 Remote control API (HTTP and WebSocket)	API zdalnego sterowania (HTTP i WebSocket)
-Stop optimising	Zatrzymaj optymalizację
 Token	Token
 Undo gain	Cofnij wzmocnienie
-judged by the ADC level	oceniane według poziomu ADC
-judged by the SNR in the spectrum	oceniane według SNR w widmie
-judged by the mode's SNR	oceniane według SNR trybu
 listening on %s port %d, %d HTTP and %d WebSocket client(s), %d requests, %d refused	nasłuch na %s port %d, klienci HTTP: %d, klienci WebSocket: %d, żądań: %d, odrzuconych: %d
 
 #  transmit (RX / TX switch, Transmit panel)

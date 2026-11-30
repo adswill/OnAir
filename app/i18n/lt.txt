@@ -936,17 +936,7 @@ New token	Naujas raktas
 Copy token	Kopijuoti raktą
 listening on %s port %d, %d HTTP and %d WebSocket client(s), %d requests, %d refused	klausoma %s, prievadas %d, %d HTTP ir %d WebSocket klientai, %d užklausų, %d atmesta
 Programs on this computer need no token; any other address must send it as 'Authorization: Bearer <token>'. The API lists the radios, starts and stops the receiver, sets mode, frequency, sample rate and gain, and gives the telemetry and the spectrum as JSON, also as a WebSocket stream. Endpoints: see README.md.	Šio kompiuterio programoms rakto nereikia; bet kuris kitas adresas jį turi siųsti kaip 'Authorization: Bearer <raktas>'. API išvardija radijus, paleidžia ir sustabdo imtuvą, nustato režimą, dažnį, atrankos dažnį ir stiprinimą bei pateikia telemetriją ir spektrą JSON formatu, taip pat WebSocket srautu. Galiniai taškai: žr. README.md.
-Stop optimising	Nutraukti optimizavimą
-Optimise gain	Optimizuoti stiprinimą
-Optimise gain: steps through the radio's gain range and measures the reception quality at each step (the mode's SNR while it is locked, else the signal-to-noise ratio of the spectrum around the channel, else the ADC level), then sets the lowest gain that is within 0.5 dB of the best quality and does not overload the ADC. Takes about 40 s and needs a signal. The AGC is paused and stays off.	Optimizuoti stiprinimą: pereina radijo stiprinimo ribas ir kiekviename žingsnyje matuoja priėmimo kokybę (režimo SNR, kol jis užfiksuotas, kitaip spektro signalo ir triukšmo santykį aplink kanalą, kitaip ADC lygį), tada nustato mažiausią stiprinimą, kuris nuo geriausios kokybės skiriasi ne daugiau kaip 0,5 dB ir neperkrauna ADC. Trunka apie 40 s ir reikalingas signalas. AGC sustabdomas ir lieka išjungtas.
 Undo gain	Atšaukti stiprinimą
-Go back to the gain (and the AGC setting) from before the last optimisation	Grįžti prie stiprinimo (ir AGC nustatymo) prieš paskutinį optimizavimą
-Optimising gain %d/%d: %d dB ...	Optimizuojamas stiprinimas %d/%d: %d dB ...
-Every gain step overloaded the ADC: the lowest gain was kept	Kiekvienas stiprinimo žingsnis perkrovė ADC: palikta mažiausia stiprinimo reikšmė
-Gain optimised: %d dB (was %d dB)	Stiprinimas optimizuotas: %d dB (buvo %d dB)
-judged by the mode's SNR	vertinta pagal režimo SNR
-judged by the SNR in the spectrum	vertinta pagal SNR spektre
-judged by the ADC level	vertinta pagal ADC lygį
 
 #  transmit (View > Transmit)
 Transmit...	Siųsti...

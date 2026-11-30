@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
-// The hands-on lessons (a spotlight on the real control and a card that checks the step), the Lessons list, the concepts glossary with
-// small pictures, and the checkup. The lesson table, the checks, the progress and the checkup rules are in learn_logic.h (tested).
+// The hands-on lessons (a spotlight on the real control and a card that checks the step), the Lessons list, and the Window tour. The lesson table, the checks and the progress are in learn_logic.h (tested).
 // Nothing here blocks the window: the dimming is drawn on top and takes no clicks, so the person uses the real controls.
 #include "../app.h"
 #include "learn_logic.h"
@@ -27,7 +26,6 @@ struct Run {
 Run R;
 learn::Progress gProg;
 bool gProgLoaded = false;
-char gQuery[64] = "";
 
 learn::Progress& progress() {
     if (!gProgLoaded) { gProg = learn::decode(plat::prefs().getS(learn::prefProgress(), "")); gProgLoaded = true; }
@@ -71,7 +69,7 @@ learn::Observed observe(const App& a) {
     char k[24];
     snprintf(k, sizeof k, "genWidth%ld", p.getI("genDemod", 0));
     o.bandwidthHz = p.getD(k, 0);
-    o.windows = (a.mapOpen ? learn::WinMap : 0) | (a.passesOpen ? learn::WinPasses : 0) | (a.sweepOpen ? learn::WinSweep : 0) | (a.glossaryOpen ? learn::WinGlossary : 0);
+    o.windows = (a.mapOpen ? learn::WinMap : 0) | (a.passesOpen ? learn::WinPasses : 0) | (a.sweepOpen ? learn::WinSweep : 0);
     return o;
 }
 
@@ -93,7 +91,6 @@ void enter(App& a, int pos) {
 void advance(App& a) {
     for (int k = R.pos + 1; k < (int)R.plan.size(); k++) { enter(a, k); return; }
     R.on = false;
-    a.checkupOpen = true;   // the end of the lessons: what works and what to improve
 }
 
 void doHelp(App& a, const learn::Lesson& l) {
@@ -252,177 +249,6 @@ void lessonCard(App& a, ImVec2 disp) {
     else if (goNext) advance(a);
 }
 
-// ---- glossary pictures: small sketches in a w x h box ----
-void picture(learn::Pic pic, ImVec2 o, float w, float h) {
-    ImDrawList* dl = ImGui::GetWindowDrawList();
-    const ImU32 frame = IM_COL32(255, 255, 255, 30), ink = ImGui::ColorConvertFloat4ToU32(pal::accent()), dimc = IM_COL32(170, 180, 190, 160),
-                warm = ImGui::ColorConvertFloat4ToU32(pal::warnAmber()), good = ImGui::ColorConvertFloat4ToU32(pal::okGreen());
-    dl->AddRectFilled(o, ImVec2(o.x + w, o.y + h), IM_COL32(0, 0, 0, 70), 3.f);
-    dl->AddRect(o, ImVec2(o.x + w, o.y + h), frame, 3.f);
-    const float floorY = o.y + h * 0.78f;
-    auto noise = [&](float x0, float x1, float y, float amp, ImU32 c) {   // a deterministic grainy line
-        ImVec2 prev(x0, y);
-        for (float x = x0 + 2; x <= x1; x += 2) {
-            const float v = std::sin(x * 1.7f) * std::sin(x * 0.37f + 1.f) * amp;
-            const ImVec2 q(x, y + v);
-            dl->AddLine(prev, q, c);
-            prev = q;
-        }
-    };
-    auto bump = [&](float cx, float half, float top, ImU32 c) {   // a signal: a smooth hill above the floor
-        ImVec2 prev(cx - half * 1.6f, floorY);
-        for (int i = 0; i <= 24; i++) {
-            const float t = -1.6f + 3.2f * i / 24.f;
-            const ImVec2 q(cx + t * half, floorY - (floorY - top) * std::exp(-t * t * 2.f));
-            dl->AddLine(prev, q, c, 1.5f);
-            prev = q;
-        }
-    };
-    const float u = gUi;
-    switch (pic) {
-    case learn::Pic::Snr:
-        noise(o.x + 4, o.x + w - 4, floorY, 2.f * u, dimc);
-        bump(o.x + w * 0.55f, w * 0.06f, o.y + h * 0.2f, ink);
-        dl->AddLine(ImVec2(o.x + w * 0.78f, o.y + h * 0.2f), ImVec2(o.x + w * 0.78f, floorY), warm, 1.5f);
-        dl->AddLine(ImVec2(o.x + w * 0.62f, o.y + h * 0.2f), ImVec2(o.x + w * 0.82f, o.y + h * 0.2f), warm);
-        dl->AddText(ImVec2(o.x + w * 0.80f, o.y + h * 0.4f), warm, "SNR");
-        break;
-    case learn::Pic::Gain: {
-        const float y = o.y + h * 0.5f, x0 = o.x + 6, x1 = o.x + w - 6;
-        dl->AddLine(ImVec2(x0, o.y + h * 0.15f), ImVec2(x1, o.y + h * 0.15f), IM_COL32(230, 90, 80, 200));   // the limit of the radio
-        dl->AddLine(ImVec2(x0, o.y + h * 0.85f), ImVec2(x1, o.y + h * 0.85f), IM_COL32(230, 90, 80, 200));
-        ImVec2 prev(x0, y);
-        for (float x = x0; x <= x1; x += 1.5f) {
-            const float k = (x - x0) / (x1 - x0);   // the gain grows to the right: small, good, clipped
-            float v = std::sin(x * 0.25f) * h * (0.08f + 0.6f * k);
-            v = std::max(-h * 0.35f, std::min(h * 0.35f, v));
-            const ImVec2 q(x, y - v);
-            dl->AddLine(prev, q, k < 0.25f ? dimc : k < 0.6f ? good : warm, 1.3f);
-            prev = q;
-        }
-        break;
-    }
-    case learn::Pic::SampleRate:
-        noise(o.x + 4, o.x + w - 4, floorY, 1.5f * u, dimc);
-        bump(o.x + w * 0.3f, w * 0.03f, o.y + h * 0.4f, ink);
-        bump(o.x + w * 0.65f, w * 0.05f, o.y + h * 0.3f, ink);
-        dl->AddLine(ImVec2(o.x + w * 0.15f, o.y + h * 0.12f), ImVec2(o.x + w * 0.85f, o.y + h * 0.12f), warm, 1.5f);
-        dl->AddLine(ImVec2(o.x + w * 0.15f, o.y + h * 0.06f), ImVec2(o.x + w * 0.15f, o.y + h * 0.9f), warm);
-        dl->AddLine(ImVec2(o.x + w * 0.85f, o.y + h * 0.06f), ImVec2(o.x + w * 0.85f, o.y + h * 0.9f), warm);
-        break;
-    case learn::Pic::Bandwidth:
-        noise(o.x + 4, o.x + w - 4, floorY, 1.5f * u, dimc);
-        bump(o.x + w * 0.5f, w * 0.07f, o.y + h * 0.25f, ink);
-        dl->AddRectFilled(ImVec2(o.x + w * 0.38f, o.y + h * 0.12f), ImVec2(o.x + w * 0.62f, o.y + h * 0.9f), IM_COL32(90, 200, 130, 40));
-        dl->AddRect(ImVec2(o.x + w * 0.38f, o.y + h * 0.12f), ImVec2(o.x + w * 0.62f, o.y + h * 0.9f), good);
-        break;
-    case learn::Pic::Offset:
-        noise(o.x + 4, o.x + w - 4, floorY, 1.5f * u, dimc);
-        for (float y = o.y + 4; y < o.y + h - 4; y += 6) dl->AddLine(ImVec2(o.x + w * 0.4f, y), ImVec2(o.x + w * 0.4f, y + 3), warm);
-        bump(o.x + w * 0.66f, w * 0.05f, o.y + h * 0.3f, ink);
-        dl->AddLine(ImVec2(o.x + w * 0.4f, o.y + h * 0.15f), ImVec2(o.x + w * 0.66f, o.y + h * 0.15f), warm, 1.5f);
-        dl->AddTriangleFilled(ImVec2(o.x + w * 0.66f, o.y + h * 0.15f), ImVec2(o.x + w * 0.63f, o.y + h * 0.10f), ImVec2(o.x + w * 0.63f, o.y + h * 0.20f), warm);
-        break;
-    case learn::Pic::Ppm:
-        noise(o.x + 4, o.x + w - 4, floorY, 1.5f * u, dimc);
-        for (float y = o.y + 4; y < o.y + h - 4; y += 6) dl->AddLine(ImVec2(o.x + w * 0.45f, y), ImVec2(o.x + w * 0.45f, y + 3), dimc);
-        bump(o.x + w * 0.56f, w * 0.05f, o.y + h * 0.3f, warm);
-        dl->AddText(ImVec2(o.x + w * 0.70f, o.y + h * 0.2f), warm, "+20 ppm");
-        break;
-    case learn::Pic::Squelch: {
-        const float thr = o.y + h * 0.5f;
-        noise(o.x + 4, o.x + w * 0.35f, floorY, 2.f * u, dimc);
-        for (int i = 0; i < 12; i++) dl->AddLine(ImVec2(o.x + w * 0.35f + i * w * 0.02f, floorY), ImVec2(o.x + w * 0.35f + i * w * 0.02f, o.y + h * 0.22f + (i % 3) * 3 * u), ink, 1.5f);
-        noise(o.x + w * 0.6f, o.x + w - 4, floorY, 2.f * u, dimc);
-        dl->AddLine(ImVec2(o.x + 4, thr), ImVec2(o.x + w - 4, thr), warm, 1.5f);
-        dl->AddText(ImVec2(o.x + w * 0.62f, thr - ImGui::GetTextLineHeight() - 2), warm, "squelch");
-        break;
-    }
-    case learn::Pic::Modulation: {
-        const float yA = o.y + h * 0.28f, yF = o.y + h * 0.72f, x0 = o.x + 26 * u, x1 = o.x + w - 6;
-        dl->AddText(ImVec2(o.x + 4, yA - ImGui::GetTextLineHeight() * 0.5f), dimc, "AM");
-        dl->AddText(ImVec2(o.x + 4, yF - ImGui::GetTextLineHeight() * 0.5f), dimc, "FM");
-        ImVec2 pa(x0, yA), pf(x0, yF);
-        float ph = 0;
-        for (float x = x0; x <= x1; x += 1.f) {
-            const float k = (x - x0) / (x1 - x0) * 6.28f;
-            const float env = 0.5f + 0.4f * std::sin(k);
-            const ImVec2 qa(x, yA - std::sin(x * 0.9f) * h * 0.18f * env);
-            ph += 0.5f + 0.4f * std::sin(k);
-            const ImVec2 qf(x, yF - std::sin(ph) * h * 0.12f);
-            dl->AddLine(pa, qa, ink); dl->AddLine(pf, qf, good);
-            pa = qa; pf = qf;
-        }
-        break;
-    }
-    case learn::Pic::Decoder: {
-        const float y = o.y + h * 0.5f;
-        ImVec2 prev(o.x + 6, y);
-        for (float x = o.x + 6; x < o.x + w * 0.32f; x += 1.f) { const ImVec2 q(x, y - std::sin(x * 0.7f) * h * 0.2f); dl->AddLine(prev, q, ink); prev = q; }
-        dl->AddRect(ImVec2(o.x + w * 0.38f, o.y + h * 0.25f), ImVec2(o.x + w * 0.62f, o.y + h * 0.75f), warm, 3.f, 0, 1.5f);
-        dl->AddLine(ImVec2(o.x + w * 0.32f, y), ImVec2(o.x + w * 0.38f, y), dimc);
-        dl->AddLine(ImVec2(o.x + w * 0.62f, y), ImVec2(o.x + w * 0.68f, y), dimc);
-        for (int i = 0; i < 3; i++) dl->AddLine(ImVec2(o.x + w * 0.72f, o.y + h * (0.32f + 0.16f * i)), ImVec2(o.x + w * (0.92f - 0.06f * i), o.y + h * (0.32f + 0.16f * i)), good, 2.f);
-        break;
-    }
-    case learn::Pic::Waterfall: {
-        const int rows = 10;
-        for (int r = 0; r < rows; r++) {
-            for (int c = 0; c < 24; c++) {
-                const float x0 = o.x + 4 + c * (w - 8) / 24.f, y0 = o.y + 4 + r * (h - 8) / rows;
-                const float n = 0.15f + 0.1f * std::fabs(std::sin(r * 3.1f + c * 1.7f));
-                float v = n;
-                if (c == 7) v = 0.95f;                         // a steady broadcast
-                if (c >= 15 && c <= 16 && r % 4 == 1) v = 0.8f;   // short bursts
-                const ImVec4 col(0.1f + 0.9f * v, 0.2f + 0.6f * v, 0.5f - 0.3f * v, 1.f);
-                dl->AddRectFilled(ImVec2(x0, y0), ImVec2(x0 + (w - 8) / 24.f, y0 + (h - 8) / rows), ImGui::ColorConvertFloat4ToU32(col));
-            }
-        }
-        break;
-    }
-    case learn::Pic::None: break;
-    }
-}
-
-void glossaryWindow(App& a) {
-    if (!a.glossaryOpen) return;
-    const float u = gUi;
-    firstWindowSize(560 * u, 520 * u);
-    if (!ImGui::Begin(trw("Concepts"), &a.glossaryOpen)) { ImGui::End(); return; }
-    ImGui::TextWrapped("%s", tr("The words you meet on a radio, in plain language. Type to search."));
-    ImGui::SetNextItemWidth(-FLT_MIN);
-    if (ImGui::IsWindowAppearing()) ImGui::SetKeyboardFocusHere();
-    ImGui::InputTextWithHint("##gq", tr("Search (for example gain)"), gQuery, sizeof gQuery);
-    ImGui::Separator();
-    ImGui::BeginChild("##gl");
-    int n = 0;
-    const learn::Term* t = learn::glossary(&n);
-    int shown = 0;
-    const float pw = 150 * u, ph = 64 * u;
-    for (int i = 0; i < n; i++) {
-        const char* word = tr(t[i].word);
-        const char* text = tr(t[i].text);
-        if (!learn::termMatches(word, text, gQuery) && !learn::termMatches(t[i].word, t[i].text, gQuery)) continue;
-        shown++;
-        ImGui::PushID(i);
-        const ImVec2 o = ImGui::GetCursorScreenPos();
-        const bool pic = t[i].pic != learn::Pic::None;
-        if (pic) { picture(t[i].pic, o, pw, ph); ImGui::Dummy(ImVec2(pw, ph)); ImGui::SameLine(0, 12 * u); }
-        ImGui::BeginGroup();
-        ImGui::TextColored(pal::accent(), "%s", word);
-        ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + ImGui::GetContentRegionAvail().x);
-        ImGui::TextUnformatted(text);
-        ImGui::PopTextWrapPos();
-        ImGui::EndGroup();
-        ImGui::Spacing();
-        ImGui::Separator();
-        ImGui::PopID();
-    }
-    if (!shown) ImGui::TextDisabled(tr("Nothing matches \"%s\""), gQuery);
-    ImGui::EndChild();
-    ImGui::End();
-}
-
 void lessonsWindow(App& a) {
     if (!a.lessonsOpen) return;
     const float u = gUi;
@@ -473,63 +299,17 @@ void lessonsWindow(App& a) {
     }
     ImGui::Spacing();
     ImGui::Separator();
-    if (ImGui::Button(tr("Concepts (glossary)"))) a.glossaryOpen = true;
-    ImGui::SameLine();
-    if (ImGui::Button(tr("Checkup"))) a.checkupOpen = true;
-    ImGui::SameLine();
     if (ImGui::Button(tr("Window tour"))) { a.lessonsOpen = false; tourStart(a); }
     ImGui::End();
 }
 
 bool gRadioWorked = false;
 
-void checkupWindow(App& a) {
+void trackRadioWorked(App& a) {   // remembers that a radio has run once (the setup summary reads it)
     if (a.engine.running() && a.devIdx >= 0 && a.devIdx < (int)a.devices.size() && a.devices[a.devIdx].isRadio() && !gRadioWorked) {
         gRadioWorked = true;
         plat::prefs().setB("radioWorked", true);
     }
-    if (!a.checkupOpen) return;
-    const float u = gUi;
-    ImGui::SetNextWindowSize(ImVec2(520 * u, 0), ImGuiCond_Appearing);
-    ImGui::SetNextWindowPos(ImVec2(ImGui::GetIO().DisplaySize.x * 0.5f, ImGui::GetIO().DisplaySize.y * 0.45f), ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
-    if (!ImGui::Begin(trw("Checkup"), &a.checkupOpen, ImGuiWindowFlags_AlwaysAutoResize)) { ImGui::End(); return; }
-    learn::CheckupIn in;
-    const bool okDev = a.devIdx >= 0 && a.devIdx < (int)a.devices.size();
-    in.radio = okDev && a.devices[a.devIdx].isRadio();
-    in.networkRadio = okDev && a.devices[a.devIdx].isNetwork();
-    in.radioOpened = gRadioWorked || plat::prefs().getB("radioWorked", false);
-    in.startError = a.startErr;
-    in.antenna = (int)plat::prefs().getI(learn::prefAntenna(), learn::AntWhip);
-    in.goals = (unsigned)plat::prefs().getI("setupGoals", 0);
-    in.location = !plat::prefs().getS("setupLoc", "").empty() || plat::prefs().getD("adsbLat", 0) != 0;
-    in.agcOn = a.agcOn;
-    const std::vector<int> plan = learn::lessonPlan(in.goals);
-    in.lessonsDone = learn::doneCount(plan, progress());
-    in.lessonsTotal = (int)plan.size();
-    in.fmMhz = region().fmMhz;
-    ImGui::TextWrapped("%s", tr("What works, and what would make reception better."));
-    ImGui::Separator();
-    ImGui::PushTextWrapPos(500 * u);
-    for (const learn::CheckItem& it : learn::checkup(in)) {
-        const ImVec4 col = it.level == learn::Ok ? pal::okGreen() : it.level == learn::Tip ? pal::accent() : pal::warnAmber();
-        const ImVec2 c = ImGui::GetCursorScreenPos();
-        const float lh = ImGui::GetTextLineHeight();
-        ImDrawList* dl = ImGui::GetWindowDrawList();
-        if (it.level == learn::Ok) checkMark(dl, ImVec2(c.x + 7 * u, c.y + lh * 0.5f), 4.5f * u, ImGui::ColorConvertFloat4ToU32(col));
-        else if (it.level == learn::Tip) dl->AddCircleFilled(ImVec2(c.x + 7 * u, c.y + lh * 0.5f), 3.5f * u, ImGui::ColorConvertFloat4ToU32(col));
-        else dl->AddTriangleFilled(ImVec2(c.x + 7 * u, c.y + 1), ImVec2(c.x + 1, c.y + lh - 1), ImVec2(c.x + 13 * u, c.y + lh - 1), ImGui::ColorConvertFloat4ToU32(col));
-        ImGui::Dummy(ImVec2(18 * u, lh));
-        ImGui::SameLine();
-        ImGui::TextUnformatted(tr(it.text));
-    }
-    ImGui::PopTextWrapPos();
-    ImGui::Separator();
-    if (ImGui::Button(tr("Run the setup again"))) { a.checkupOpen = false; setupWizardOpen(a); }
-    ImGui::SameLine();
-    if (ImGui::Button(tr("Lessons"))) a.lessonsOpen = true;
-    ImGui::SameLine();
-    if (ImGui::Button(tr("Close"))) a.checkupOpen = false;
-    ImGui::End();
 }
 
 }  // namespace
@@ -564,6 +344,5 @@ void lessonsStart(App& a, int planPos) {
 void lessonsUi(App& a, ImVec2 disp) {
     if (tour::guideInFront(a.setupOpen, a.wizOpen, listenWizardShown(), R.on) == tour::Guide::Lesson) lessonCard(a, disp);   // one guide at a time (#491)
     lessonsWindow(a);
-    glossaryWindow(a);
-    checkupWindow(a);
+    trackRadioWorked(a);
 }

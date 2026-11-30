@@ -936,17 +936,7 @@ New token	Nouveau jeton
 Copy token	Copier le jeton
 listening on %s port %d, %d HTTP and %d WebSocket client(s), %d requests, %d refused	à l'écoute sur %s, port %d, %d client(s) HTTP et %d WebSocket, %d requêtes, %d refusées
 Programs on this computer need no token; any other address must send it as 'Authorization: Bearer <token>'. The API lists the radios, starts and stops the receiver, sets mode, frequency, sample rate and gain, and gives the telemetry and the spectrum as JSON, also as a WebSocket stream. Endpoints: see README.md.	Les programmes de cet ordinateur n'ont pas besoin de jeton ; toute autre adresse doit l'envoyer sous la forme 'Authorization: Bearer <jeton>'. L'API liste les radios, démarre et arrête le récepteur, règle le mode, la fréquence, la fréquence d'échantillonnage et le gain, et fournit la télémétrie et le spectre en JSON, aussi en flux WebSocket. Points d'accès : voir README.md.
-Stop optimising	Arrêter l'optimisation
-Optimise gain	Optimiser le gain
-Optimise gain: steps through the radio's gain range and measures the reception quality at each step (the mode's SNR while it is locked, else the signal-to-noise ratio of the spectrum around the channel, else the ADC level), then sets the lowest gain that is within 0.5 dB of the best quality and does not overload the ADC. Takes about 40 s and needs a signal. The AGC is paused and stays off.	Optimiser le gain : parcourt la plage de gain de la radio et mesure la qualité de réception à chaque pas (le SNR du mode tant qu'il est accroché, sinon le rapport signal/bruit du spectre autour du canal, sinon le niveau de l'ADC), puis règle le gain le plus bas qui reste à moins de 0,5 dB de la meilleure qualité sans saturer l'ADC. Dure environ 40 s et demande un signal. Le CAG est mis en pause et reste désactivé.
 Undo gain	Annuler le gain
-Go back to the gain (and the AGC setting) from before the last optimisation	Revenir au gain (et au réglage du CAG) d'avant la dernière optimisation
-Optimising gain %d/%d: %d dB ...	Optimisation du gain %d/%d : %d dB ...
-Every gain step overloaded the ADC: the lowest gain was kept	Chaque pas de gain a saturé l'ADC : le gain le plus bas a été conservé
-Gain optimised: %d dB (was %d dB)	Gain optimisé : %d dB (était %d dB)
-judged by the mode's SNR	jugé d'après le SNR du mode
-judged by the SNR in the spectrum	jugé d'après le SNR du spectre
-judged by the ADC level	jugé d'après le niveau de l'ADC
 
 #  transmit (View > Transmit)
 Transmit...	Émettre...

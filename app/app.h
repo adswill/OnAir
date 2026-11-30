@@ -233,7 +233,7 @@ struct App {
     unsigned setupInterests = 0;        // bit per setup::Interest (app/ui/setup_logic.h): the interests ticked in the setup wizard
     char setupQuery[48] = "";           // the city or country typed in the wizard's location step
     char setupCountry[4] = "";          // the country chosen from the search ("" when the position decides)
-    bool lessonsOpen = false, glossaryOpen = false, checkupOpen = false;   // Help > Setup and lessons (learn.cpp)
+    bool lessonsOpen = false;   // Help > Setup and lessons (learn.cpp)
     double wizStepT = 0;
     float wizX = -1;
     ImVec2 tgMin[8], tgMax[8];   // screen rectangles of the parts of the window the tour points at
@@ -636,7 +636,6 @@ struct App {
     std::string agcAmpCtx;      // the prefs key agcAmpAllow was loaded for
     bool agcGearOpen = false;
     GainSweep sweep;
-    GainOptSession gopt;   // "Optimise gain" (gain_opt_ui.cpp): a sweep of the radio's gain range for the best quality that does not overload
     bool sweepRetune = false;
     Scanner scanner;
     ScanConfig scanCfg;
@@ -1034,8 +1033,8 @@ void firstStartSay(const std::string& text);    // a note in the hint strip for 
 void firstStartHint(App& a);                  // its line in the hint strip
 const char* curModeName(const App& a);        // ui/mode_hints.cpp: the name of the current mode-list entry (null: none)
 std::string modeAntennaNote(const ModeDef& m);
-void modeHintsLine(App& a, bool antenna = true);   // ui/mode_hints.cpp: next pass, satellite visibility and other per-mode hints under the next step line (antenna false: without the antenna line)
-std::string modeAntennaHint(const App& a);    // ui/mode_hints.cpp: the antenna line of the mode on screen ("Antenna: ..."), empty when there is none
+void modeHintsLine(App& a);   // ui/mode_hints.cpp: next pass, satellite visibility and other per-mode hints under the next step line (antenna false: without the antenna line)
+std::string modeAntennaHint(const App& a);    // ui/mode_hints.cpp: the antenna text of the mode on screen (the (?) beside the mode name), empty when there is none
 std::string modeGeoNote(const ModeDef& m);   // ui/mode_hints.cpp: non-blocking "below your horizon" note for the mode browser
 void modeActionBar(App& a);                  // ui/kit/mode_actions.cpp: next step line, "Auto setup" and "Reset this mode" with its undo note
 bool captureRowShown(const App& a);           // the Advanced row is drawn for a radio or the test signal (not a recording or a sound card)
@@ -1072,10 +1071,6 @@ void applyFfmpegDirFromPrefs();   // Settings > Advanced: external FFmpeg folder
 void applyFelinet(const dect2::FeedConfig& c);   // feeds_ui.cpp: start / stop the FELiNET upload from the settings
 void loadFeedPrefs(App& a);         // feeds_ui.cpp: the data feed settings, and starts the ones that are on
 void saveFeedPrefs(const App& a);
-void gainOptButtons(App& a, bool running);   // gain_opt_ui.cpp: "Optimise gain" / "Cancel" and "Undo gain" on the gain row
-void marginOptimiseButton(App& a);            // gain_opt_ui.cpp: "Optimise" / "Cancel" beside the margin meter (runs from gainOptTick)
-void marginOptimiseTick(App& a);
-void gainOptTick(App& a);                      // every frame (gainControl): runs the sweep
 // agc_ui.cpp: the auto-gain loop's glue to the app
 void agcReset(App& a);                         // the AGC starts afresh (switched on, or the gain was changed by something else)
 bool agcStep(App& a, GainSetting& g);          // one tick: true when `g` (HackRF stages, or a generic radio's gain in .vga) must be applied
@@ -1086,7 +1081,6 @@ bool agcAmpAllowed(App& a);                    // the user let the AGC switch it
 GainModel agcModel(const App& a);              // the selected radio's gain stages
 int agcMaxTotal(App& a);                       // the highest overall gain the AGC / the optimiser may use on this radio (without the amp unless allowed)
 GainSetting stagesFor(App& a, int totalDb);    // an overall gain as the radio's stages, the amp as the user set it (it joins only above its range when allowed)
-bool gainOptStatus(App& a);                    // the progress / result line; true when it drew something
 // autogain_ui.cpp: auto gain for every radio and mode (docs/AUTOGAIN.md). Auto is a.agcOn; Optimise once / Safe start run once with Undo.
 bool autogainStep(App& a);                     // every frame (gainControl): true when it changed a.tune (the caller retunes)
 void autogainSetTrace(const char* path);        // --autogain-trace file.csv: one line per second with the gain, the objective and the reason (bug reports)

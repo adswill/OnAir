@@ -922,17 +922,7 @@ New token	Új token
 Copy token	Token másolása
 listening on %s port %d, %d HTTP and %d WebSocket client(s), %d requests, %d refused	figyel: %s, %d. port, %d HTTP- és %d WebSocket-kliens, %d kérés, %d elutasítva
 Programs on this computer need no token; any other address must send it as 'Authorization: Bearer <token>'. The API lists the radios, starts and stops the receiver, sets mode, frequency, sample rate and gain, and gives the telemetry and the spectrum as JSON, also as a WebSocket stream. Endpoints: see README.md.	Az ezen a számítógépen futó programoknak nincs szükségük tokenre; minden más címnek 'Authorization: Bearer <token>' formában kell elküldenie. Az API felsorolja a rádiókat, elindítja és leállítja a vevőt, beállítja a módot, a frekvenciát, a mintavételi sebességet és az erősítést, valamint JSON-ban, WebSocket-folyamként is adja a telemetriát és a spektrumot. Végpontok: lásd a README.md-t.
-Stop optimising	Optimalizálás leállítása
-Optimise gain	Erősítés optimalizálása
-Optimise gain: steps through the radio's gain range and measures the reception quality at each step (the mode's SNR while it is locked, else the signal-to-noise ratio of the spectrum around the channel, else the ADC level), then sets the lowest gain that is within 0.5 dB of the best quality and does not overload the ADC. Takes about 40 s and needs a signal. The AGC is paused and stays off.	Erősítés optimalizálása: végigmegy a rádió erősítési tartományán, és minden lépésnél méri a vétel minőségét (a mód SNR-ét, amíg beakadt, különben a csatorna körüli spektrum jel-zaj viszonyát, különben az ADC-szintet), majd azt a legalacsonyabb erősítést állítja be, amely legfeljebb 0,5 dB-re van a legjobb minőségtől, és nem vezérli túl az ADC-t. Kb. 40 másodpercig tart, és jel kell hozzá. Az AGC szünetel, és kikapcsolva marad.
 Undo gain	Erősítés visszavonása
-Go back to the gain (and the AGC setting) from before the last optimisation	Vissza az utolsó optimalizálás előtti erősítéshez (és AGC-beállításhoz)
-Optimising gain %d/%d: %d dB ...	Erősítés optimalizálása %d/%d: %d dB ...
-Every gain step overloaded the ADC: the lowest gain was kept	Minden erősítési lépés túlvezérelte az ADC-t: a legalacsonyabb erősítés maradt
-Gain optimised: %d dB (was %d dB)	Erősítés optimalizálva: %d dB (volt: %d dB)
-judged by the mode's SNR	a mód SNR-je alapján értékelve
-judged by the SNR in the spectrum	a spektrum SNR-je alapján értékelve
-judged by the ADC level	az ADC-szint alapján értékelve
 
 #  transmit (View > Transmit)
 Transmit...	Adás...

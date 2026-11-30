@@ -561,15 +561,6 @@ void receiver(App& a) {
     kv("APRS packets", "%llu of %llu good frames", (unsigned long long)t.aprsFrames, (unsigned long long)t.blocksOk);
     kv("signal", "%.1f dB over the noise, carrier error %+.0f Hz", t.snrDb, t.cfoHz);
     kv("input", "%.3f Msps, %.1f dBFS", t.inputRate / 1e6, t.levelDb);
-    for (const dect2::AfskHint& h : dect2::afskAdvice(t.levelDb, t.peakDbfs, t.twistDb, S.audioIn)) {
-        if (h.kind == dect2::AfskHintKind::TooLow) kit::statusText(kit::Status::Warn, tr("audio too low: raise the volume or gain"));
-        else if (h.kind == dect2::AfskHintKind::Clipping) kit::statusText(kit::Status::Warn, tr("audio clipping: lower the volume or gain"));
-        else {
-            char b[200];
-            snprintf(b, sizeof b, tr("the 1200 and 2200 Hz tones differ by %.0f dB (check de-emphasis / audio filter)"), std::fabs(h.twistDb));
-            kit::statusText(kit::Status::Warn, b);
-        }
-    }
     kv("stations", "%zu in the table", t.stations.size());
     kv("signal time", "%.1f s", t.timeSec);
 }
@@ -581,6 +572,10 @@ void status(App& a) {
     const AdcStatus adc = classifyAdc(st.rmsDbfs, st.peak, st.clipFraction);
     StatusPanel panel;   // a tinted panel behind the status lines (they wrap in a narrow window)
     lamp("IQ", run ? (adc == AdcStatus::Overload ? 3 : (adc == AdcStatus::Good ? 1 : 2)) : 0, (int)Ic::Wave); flowNext(12 * gUi);
+    for (const dect2::AfskHint& h : dect2::afskAdvice(t.levelDb, t.peakDbfs, t.twistDb, S.audioIn)) {   // one lamp on the level row: CLIP or LOW (the 1200/2200 tone balance is no longer advised)
+        if (h.kind == dect2::AfskHintKind::Clipping) { lamp("CLIP", 3); flowNext(10 * gUi); break; }
+        if (h.kind == dect2::AfskHintKind::TooLow) { lamp("LOW", 2); flowNext(10 * gUi); break; }
+    }
     lamp("Signal", !on ? 0 : t.state == 2 ? 1 : t.state == 1 ? 2 : 0); flowNext(10 * gUi);
     lamp("1200", !on ? 0 : speedLamp(t, t.last1200Sec, t.ok1200, t.bad1200)); flowNext(10 * gUi);
     lamp("9600", !on ? 0 : speedLamp(t, t.last9600Sec, t.ok9600, t.bad9600)); flowNext(10 * gUi);

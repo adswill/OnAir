@@ -918,19 +918,9 @@ listening on %s port %d, %d HTTP and %d WebSocket client(s), %d requests, %d ref
 -	-
 8 MHz	8 MHz
 MHz	MHz
-Every gain step overloaded the ADC: the lowest gain was kept	Ogni passo di guadagno ha sovraccaricato l'ADC: è stato mantenuto il guadagno più basso
-Gain optimised: %d dB (was %d dB)	Guadagno ottimizzato: %d dB (era %d dB)
-Go back to the gain (and the AGC setting) from before the last optimisation	Torna al guadagno (e all'impostazione AGC) precedenti all'ultima ottimizzazione
 OnAir still asks the radio for it, but the radio or its driver may not reach this frequency, or the signal may be weak or absent.	OnAir la richiede comunque alla radio, ma la radio o il suo driver potrebbe non raggiungere questa frequenza, oppure il segnale potrebbe essere debole o assente.
-Optimise gain	Ottimizza guadagno
-Optimise gain: steps through the radio's gain range and measures the reception quality at each step (the mode's SNR while it is locked, else the signal-to-noise ratio of the spectrum around the channel, else the ADC level), then sets the lowest gain that is within 0.5 dB of the best quality and does not overload the ADC. Takes about 40 s and needs a signal. The AGC is paused and stays off.	Ottimizza guadagno: scorre l'intervallo di guadagno della radio e misura la qualità di ricezione a ogni passo (l'SNR del modo finché è agganciato, altrimenti il rapporto segnale/rumore dello spettro attorno al canale, altrimenti il livello ADC), poi imposta il guadagno più basso entro 0,5 dB dalla qualità migliore che non sovraccarichi l'ADC. Richiede circa 40 s e un segnale. L'AGC viene messo in pausa e resta spento.
-Optimising gain %d/%d: %d dB ...	Ottimizzazione del guadagno %d/%d: %d dB ...
-Stop optimising	Ferma ottimizzazione
 This frequency is outside what this radio is specified for	Questa frequenza è fuori da ciò per cui questa radio è specificata
 Undo gain	Annulla guadagno
-judged by the ADC level	valutato in base al livello ADC
-judged by the SNR in the spectrum	valutato in base all'SNR nello spettro
-judged by the mode's SNR	valutato in base all'SNR del modo
 
 #  transmit (RX / TX switch, Transmit panel)
 Transmit...	Trasmetti...

@@ -103,8 +103,6 @@ SHOTS=(
   "w-voicecodecs|--open voiceCodecs"
   "w-voicekeys|--open voiceKeys"
   "w-lessons|--open lessons"
-  "w-glossary|--open glossary"
-  "w-checkup|--open checkup"
   "w-modevis|--open modeVis"
   "w-setup|--open setup"
   "w-hamlibadd|--open hamlibAdd"
