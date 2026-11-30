@@ -11,6 +11,7 @@
 #include "dect2/common/diag.h"
 #include "dect2/x40/stl_cfg.h"
 #include "dect2/x40/fskmodem_cfg.h"
+#include "dect2/x40/obw_limit.h"
 #include "dect2/x40/scada_proto.h"
 #include "../ism/ook_scatter_ui.h"
 #include "ui/theme.h"
@@ -209,6 +210,25 @@ void fskControls() {
     ImGui::TreePop();
 }
 
+// Occupied bandwidth meter: a limit on the 99 % bandwidth (kHz, 0 = none), kept with the other x40 settings; PASS or FAIL next to the measured value
+static void obwLimitControls(App& a) {
+    plat::Prefs& p = plat::prefs();
+    static bool loaded = false;
+    static double limitKhz = 0;
+    if (!loaded) { loaded = true; limitKhz = p.getD("x40ObwLimitKhz", 0); }
+    float v = (float)limitKhz;
+    ImGui::TextDisabled("%s", tr("Limit, 99 % bandwidth (0 = none)")); ImGui::SetNextItemWidth(140 * gUi);
+    if (ImGui::DragFloat("##obwlimit", &v, 0.5f, 0.f, 10000.f, "%.2f kHz")) { limitKhz = (double)v; p.setD("x40ObwLimitKhz", limitKhz); }
+    const double obw = a.rx.x40.obwHz;
+    const dect2::x40::ObwVerdict vd = dect2::x40::obwLimitVerdict(obw, limitKhz * 1e3);
+    if (vd == dect2::x40::ObwVerdict::None) return;
+    ImGui::SameLine();
+    ImGui::Text("%.2f kHz", obw / 1e3);
+    ImGui::SameLine();
+    if (vd == dect2::x40::ObwVerdict::Pass) ImGui::TextColored(pal::okGreen(), "%s", tr("PASS"));
+    else ImGui::TextColored(pal::badRed(), "%s", tr("FAIL"));
+}
+
 template <int V> void decoder(App& a, bool&) {
     if (ImGui::SmallButton(trw("Clear"))) {
         a.engine.x40().clearResults(V);
@@ -222,6 +242,7 @@ template <int V> void decoder(App& a, bool&) {
     }
     if constexpr (V == dect2::x40::Stl) stlControls();
     if constexpr (V == dect2::x40::FskModem) fskControls();
+    if constexpr (V == dect2::x40::OccBw) obwLimitControls(a);
 }
 
 template <int V> void status(App& a) {

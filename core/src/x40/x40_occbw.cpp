@@ -26,6 +26,7 @@ public:
     void setCenterHz(double hz) override { centre_ = hz; }
     void feed(const cf32* x, size_t n) override { for (size_t i = 0; i < n; i++) { buf_.push_back(x[i]); if ((int)buf_.size() == kN) { frame(); buf_.clear(); } } }
     void fill(X40Telemetry& t) const override {
+        t.obwHz = res_.ok ? res_.obw : -1;
         if (!have_) { t.headline = "averaging"; return; }
         if (!res_.ok) { t.headline = "no signal 3 dB over the noise floor"; return; }
         t.headline = fmt("99 %% bandwidth %.2f kHz, -26 dB bandwidth %.2f kHz, centre %s, %.0f dB over the noise", res_.obw / 1000, res_.bw26 / 1000, f(res_.centre).c_str(), res_.snr);

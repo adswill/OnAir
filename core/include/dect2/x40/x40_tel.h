@@ -55,6 +55,7 @@ struct X40Telemetry {
     std::vector<X40Row> rows;        // newest first
     std::vector<std::vector<std::pair<float, float>>> ookBursts;
     std::vector<X40Plot> plots;      // the tool's curves (noise floor per band, Allan deviation, phase noise)
+    double obwHz = -1;               // occupied bandwidth meter: the 99 % bandwidth in Hz, -1 when there is no measurement
 };
 
 inline std::string x40Summary(const X40Telemetry& t) { return t.headline; }
