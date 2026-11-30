@@ -9,6 +9,7 @@
 #include "dect2/results/results_io.h"
 #include "dect2/p25/p25_tel.h"
 #include "dect2/p25/p25_proto.h"
+#include "dect2/p25/p25_lsm.h"
 #include "dect2/p25/p25_imbe.h"
 #include "dect2/voicekeys/voice_decrypt.h"
 #include "dect2/audio/audioout.h"
@@ -155,6 +156,54 @@ struct P25Receiver::Impl {
         }
         rp = M + 2;
         prevZ = cf32(0, 0);
+        lsm = std::make_unique<P25LsmDemod>(fd > 0 ? fd : kFs, true);
+        lsmIn.clear();
+    }
+
+    // ------------------------------------------------------------ demodulator choice: C4FM, or the simulcast CQPSK demodulator (p25_lsm.h)
+    // The simulcast path takes the decimated baseband, makes dibits, and writes each one into the symbol-rate stream the C4FM path fills:
+    // kSps samples at the level of its dibit. The frame sync, NID and frame code then run unchanged.
+    static constexpr int kPresentDb = -55, kAutoSecs = 2;   // "a signal present": input power above this (dB); the Auto switch time
+    std::atomic<int> demodSet{0};         // setDemodulator: 0 Auto, 1 C4FM, 2 simulcast (LSM)
+    int demodPref = 0;                    // the choice the feed thread has applied
+    bool useLsm = false;
+    double modeSince = 0;                 // sigSec when the current demodulator was chosen
+    std::unique_ptr<P25LsmDemod> lsm;
+    std::vector<cf32> lsmIn;
+    std::vector<uint8_t> lsmOut;
+
+    void runLsm() {
+        if (lsmIn.empty()) return;
+        if (useLsm) {
+            lsmOut.clear();
+            lsm->process(lsmIn.data(), lsmIn.size(), lsmOut);
+            for (uint8_t d : lsmOut) {
+                const float lv = (float)(p25::dibitToSym(d) * kUnit);
+                for (int j = 0; j < kSps; j++) { y[(size_t)(yN & kYMask)] = lv; yN++; step(); }
+            }
+        }
+        lsmIn.clear();
+    }
+    void setLsm(bool on) {
+        runLsm();   // the samples so far are decoded with the old choice
+        if (on == useLsm) return;
+        useLsm = on;
+        modeSince = sigSec();
+        if (lsm) lsm->reset();
+        pend.clear(); candN = -1; candR = 0;
+        event(on ? "Demodulator: simulcast (LSM)" : "Demodulator: C4FM");
+    }
+    // called every report (0.25 s of input): applies the setting, and in Auto switches while no frame sync is found for about 2 s
+    void updateDemod() {
+        const int pref = demodSet.load();
+        const double now = sigSec();
+        if (pref != demodPref) {
+            demodPref = pref;
+            setLsm(pref == 2);
+            modeSince = now;
+        }
+        if (demodPref != 0 || now - modeSince < kAutoSecs) return;
+        if (tel.levelDb > kPresentDb && now - lastGood > kAutoSecs) setLsm(!useLsm);
     }
 
     void input(std::complex<double> x) {
@@ -165,6 +214,7 @@ struct P25Receiver::Impl {
         if (++decCount >= D) {
             decCount = 0;
             const std::complex<double> c = cic.comb();
+            if (useLsm) { lsmIn.push_back(cf32((float)(c.real() * inv), (float)(c.imag() * inv))); return; }
             dbuf[(size_t)(dN & 8191)] = cf32((float)(c.real() * inv), (float)(c.imag() * inv));
             dN++;
             while (dN > (int64_t)std::floor(rp) + M) {
@@ -876,7 +926,7 @@ struct P25Receiver::Impl {
         std::fill(y.begin(), y.end(), 0.f); yN = 0;
         candN = -1; candR = 0; pend.clear(); busyUntil = -1;
         power = 0; nPower = 0; nIn = 0; nextReport = 0.25 * rate;
-        lastGood = lastTsbk = lastVoice = -10; berErr = berBits = 0; snrAvg = 0;
+        lastGood = lastTsbk = lastVoice = -10; berErr = berBits = 0; snrAvg = 0; modeSince = 0;
         grants.clear();
         const uint64_t seq = tel.seq;
         P25Telemetry keep;                          // the lists stay (clearResults): the clock starts again, they move back by the time it had reached
@@ -894,6 +944,7 @@ struct P25Receiver::Impl {
         tel.timeSec = sigSec();
         tel.levelDb = nPower ? (float)(10 * std::log10(power / (double)nPower + 1e-20)) : -200.f;
         power = 0; nPower = 0;
+        updateDemod();
         if (!tel.imbe && tel.seq % 40 == 0) tel.imbe = p25ImbeAvailable(&tel.imbePath);   // installed while running ("Look again")
         if (tel.now.active && sigSec() - lastVoice > 1.0) endCall(false);
         if (tel.now.active) tel.now.durSec = sigSec() - tel.now.startSec;
@@ -930,8 +981,11 @@ void P25Receiver::feed(const cf32* x, size_t n) {
         m.nIn++;
         if ((double)m.nIn >= m.nextReport) { m.nextReport += 0.25 * m.rate; m.report(); }
     }
+    m.runLsm();
     m.nPower += (int64_t)n;
 }
+
+void P25Receiver::setDemodulator(Demod d) { p_->demodSet = (int)d; }
 
 void P25Receiver::clearResults() {
     std::lock_guard<std::mutex> lk(p_->mu);

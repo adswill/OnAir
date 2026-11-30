@@ -49,10 +49,11 @@
 
 namespace {
 
-struct Pushed { bool was = false; float vol = -1; bool mute = false; };   // per receiver: the voice radio's tick shares this file's state with the control radio's
+struct Pushed { bool was = false; float vol = -1; bool mute = false; int demod = -1; };   // per receiver: the voice radio's tick shares this file's state with the control radio's
 struct State {
     int view = 0;                        // 0 now, 1 calls, 2 trunking, 3 talkgroups, 4 messages, 5 follow
     float hang = 2.0f;
+    int demod = 0;                       // the demodulator (P25Receiver::Demod): 0 Auto, 1 C4FM, 2 simulcast (LSM)
     std::map<int, Pushed> pushed;
 };
 State S;
@@ -505,6 +506,7 @@ void trunkTick(App& a) {
         fc.hangSec = S.hang;
         T.ctl.follower.setConfig(fc);
         T.voicePick = (int)pf.getI("p25follow.voicepick", 0);
+        S.demod = (int)pf.getI("p25.demod", 0);
     }
     if (T.on && !T.owner && live(a) && p25Family(a)) T.owner = a.rxId;   // on by default: the first running P25 receiver owns the follower
     if (T.owner && a.rxId != T.owner) return;   // the follower belongs to another receiver; this one (the voice radio) only decodes
@@ -764,15 +766,24 @@ void followView(App& a) {
     ImGui::SameLine(0, 10 * gUi);
     bool so = T.ctl.tgs.scanOnly();
     if (ImGui::Checkbox("scan list only", &so)) T.ctl.tgs.setScanOnly(so);
+    ImGui::SameLine(0, 10 * gUi); ImGui::TextDisabled("%s", tr("Demodulator"));
+    ImGui::SameLine(0, 4 * gUi); ImGui::SetNextItemWidth(150 * gUi);
+    const char* const demodNames[] = {tr("Auto"), tr("C4FM"), tr("Simulcast (LSM)")};
+    if (ImGui::BeginCombo("##p25demod", demodNames[S.demod])) {
+        for (int i = 0; i < 3; i++) if (ImGui::Selectable(demodNames[i], S.demod == i)) S.demod = i;
+        ImGui::EndCombo();
+    }
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Simulcast sites send the same signal from several towers; use this when C4FM decodes poorly"));
     if (ch) T.ctl.follower.setConfig(fc);
     voicePicker(a);
     {   // the settings are kept
         plat::Prefs& pf = plat::basePrefs();
-        const std::string cur = std::to_string(T.on) + "," + std::to_string(fc.allowRetune) + "," + std::to_string(fc.followPhase2) + "," + std::to_string(fc.maxSlices) + "," + std::to_string(S.hang) + "," + std::to_string(T.voicePick);
+        const std::string cur = std::to_string(T.on) + "," + std::to_string(fc.allowRetune) + "," + std::to_string(fc.followPhase2) + "," + std::to_string(fc.maxSlices) + "," + std::to_string(S.hang) + "," + std::to_string(T.voicePick) + "," + std::to_string(S.demod);
         if (cur != T.lastPrefs) {
             if (!T.lastPrefs.empty()) {
                 pf.setB("p25follow.on", T.on); pf.setB("p25follow.retune", fc.allowRetune); pf.setB("p25follow.p2", fc.followPhase2);
                 pf.setI("p25follow.slices", fc.maxSlices); pf.setD("p25follow.hang", S.hang); pf.setI("p25follow.voicepick", T.voicePick);
+                pf.setI("p25.demod", S.demod);
             }
             T.lastPrefs = cur;
         }
@@ -854,13 +865,14 @@ void tick(App& a) {
     if (live(a)) appcodec::voiceCodecTick("imbe");   // the user's codec plug-in (docs/CODECS.md), loaded whichever tab is shown
     trunkTick(a);
     Pushed& ps = S.pushed[a.rxId];
-    if (!a.engine.running()) { ps.was = false; return; }
+    if (!a.engine.running()) { ps.was = false; ps.demod = -1; return; }
     dect2::P25Receiver& r = a.engine.p25();
     if (!ps.was || a.volume != ps.vol || a.muted != ps.mute) {   // the sound controls are shared with the other modes
         r.setVolume(a.volume); r.setMuted(a.muted);
         a.engine.p25p2().setVolume(a.volume); a.engine.p25p2().setMuted(a.muted);   // the followed Phase 2 calls
         ps.vol = a.volume; ps.mute = a.muted;
     }
+    if (ps.demod != S.demod) { r.setDemodulator((dect2::P25Receiver::Demod)S.demod); ps.demod = S.demod; }
     ps.was = true;
 }
 
