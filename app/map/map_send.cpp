@@ -1050,6 +1050,8 @@ void mapSendServerMenu(App& a) {
     ImGui::TextDisabled("%s", tr("The map is at map.on-air.dev"));
     ImGui::Separator();
     webshare::drawItems(a, true);
+    ImGui::Separator();
+    serverToolItems(a);   // the Feeds and network submenu (4.9: moved here from the Tools menu)
     ImGui::EndMenu();
     mapPopups(a);
     webshare::drawPopups(a);

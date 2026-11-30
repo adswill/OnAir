@@ -4129,17 +4129,7 @@ pilots	导频
 Channels that nobody is using (from the last scan), spaced so the pilots do not clash: not within 20 MHz of a transmitter, at least 37 MHz apart. Channels never measured are not offered: scan first.	无人使用的信道（来自上次扫描），间隔设计为避免导频冲突：距发射台不小于 20 MHz，彼此至少相隔 37 MHz。从未测量过的信道不提供：请先扫描。
 Scan first.	请先扫描。
 No free channel found.	未找到空闲信道。
-Search the tools	搜索工具
-No tool matches	没有匹配的工具
-Analysis and measurement	分析与测量
-Scanning and hunting	扫描与查找
-Propagation and planning	传播与规划
-Satellites and scheduling	卫星与计划
-Voice, messages and archives	语音、消息与存档
-Data feeds and network	数据推送与网络
-Automation and extending	自动化与扩展
 Transmit and generate	发射与生成
-Calibration and hardware	校准与硬件
 Plugin store...	插件商店...
 Browse, install and update plugins from the signed plugin registry. Nothing is fetched until you ask.	浏览、安装和更新来自签名插件注册表的插件。在您操作之前不会获取任何内容。
 Screen arrangement	屏幕布局
