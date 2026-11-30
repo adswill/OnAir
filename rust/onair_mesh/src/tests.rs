@@ -214,3 +214,46 @@ fn meshtastic_reaction_back_route_neighbours_and_licence() {
     let d = meshtastic::parse_data(&info).unwrap();
     assert!(meshtastic::decode_port(&d, &c).detail.as_bytes().ends_with(b", licensed"));
 }
+
+#[test]
+fn meshcore_control_trace_anon_multipart_raw_advert_features() {
+    // direct CONTROL discover request: 0x80 | reply-prefix bit, filter 0x04 (repeaters), tag 0x44332211
+    let p = [(11 << 2) | 2, 0, 0x81, 0x04, 0x11, 0x22, 0x33, 0x44];
+    let h = meshcore::parse_header(&p).unwrap();
+    let o = meshcore::decode(&h, &[], &p[2..], false);
+    assert_eq!(o.detail.as_bytes(), b"discover request, Repeater, tag 44332211, reply key prefix");
+    // discover response: 0x90 | repeater, request SNR -12 (-3.00 dB), same tag, 8-byte key prefix
+    let p = [(11 << 2) | 2, 0, 0x92, 0xF4, 0x11, 0x22, 0x33, 0x44, 1, 2, 3, 4, 5, 6, 7, 8];
+    let h = meshcore::parse_header(&p).unwrap();
+    let o = meshcore::decode(&h, &[], &p[2..], false);
+    assert_eq!(o.detail.as_bytes(), b"discover response, Repeater, request SNR -3.00 dB, tag 44332211, key 0102030405060708");
+    // direct TRACE: tag 1, auth 0, flags 0 (1-byte hashes), hops 0a 1b 2c; path SNRs 5.00 and -2.00 dB
+    let p = [(9 << 2) | 2, 2, 20, 0xF8, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0x0a, 0x1b, 0x2c];
+    let h = meshcore::parse_header(&p).unwrap();
+    let o = meshcore::decode(&h, &p[2..4], &p[4..], false);
+    assert_eq!(o.detail.as_bytes(), b"trace 00000001, 3 nodes: 0a,1b,2c, SNR 5.00 -2.00 dB");
+    // direct ANON_REQ: dest hash 9c, sender key 10..2f (32 bytes), two MAC bytes
+    let mut p = vec![(7 << 2) | 2, 0, 0x9c];
+    p.extend(0x10u8..0x30);
+    p.extend_from_slice(&[0, 0]);
+    let h = meshcore::parse_header(&p).unwrap();
+    let o = meshcore::decode(&h, &[], &p[2..], false);
+    assert!(o.detail.as_bytes().starts_with(b"to 9c, sender key 101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f"));
+    // MULTIPART: 2 more packets, inner ACK with CRC 0x12345678
+    let p = [(10 << 2) | 2, 0, 0x23, 0x78, 0x56, 0x34, 0x12];
+    let h = meshcore::parse_header(&p).unwrap();
+    let o = meshcore::decode(&h, &[], &p[2..], false);
+    assert_eq!(o.detail.as_bytes(), b"multipart, 2 more, inner ACK 12345678");
+    // RAW_CUSTOM: four payload bytes shown as hex
+    let p = [(15 << 2) | 2, 0, 0xde, 0xad, 0xbe, 0xef];
+    let h = meshcore::parse_header(&p).unwrap();
+    let o = meshcore::decode(&h, &[], &p[2..], false);
+    assert_eq!(o.detail.as_bytes(), b"4 bytes: deadbeef");
+    // ADVERT (flood-free direct, no location): app flags 0x61 = chat + feature1 + feature2, feature1 0x1234, feature2 0x0001
+    let mut p = vec![(4 << 2) | 2, 0];
+    p.extend(std::iter::repeat(0x55u8).take(32 + 4 + 64));
+    p.extend_from_slice(&[0x61, 0x34, 0x12, 0x01, 0x00]);
+    let h = meshcore::parse_header(&p).unwrap();
+    let o = meshcore::decode(&h, &[], &p[2..], true);
+    assert!(o.detail.as_bytes().starts_with(b"(no name), Chat, feat1 0x1234, feat2 0x0001, signature ok"));
+}

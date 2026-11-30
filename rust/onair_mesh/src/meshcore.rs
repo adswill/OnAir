@@ -173,16 +173,90 @@ fn hex_into(w: &mut Buf, p: &[u8]) {
     }
 }
 
-/// The text of `to X from Y` plus the hop text, used for packets that cannot be read without the key.
-fn to_from(o: &mut Out, via: &[u8]) {
-    let (to, from) = (o.to, o.from);
-    o.detail.write(|w| {
-        w.str("to ");
-        w.bytes(to.as_bytes());
-        w.str(" from ");
-        w.bytes(from.as_bytes());
-        w.bytes(via);
-    });
+/// CONTROL, node discover (examples/simple_repeater MyMesh.cpp onControlDataRecv): request = 0x80 | reply-prefix bit, node type filter (bit per
+/// type), tag; response = 0x90 | node type, SNR of the request (quarter dB), tag, public key (8 bytes when a prefix was asked for).
+fn control(o: &mut Out, pay: &[u8]) {
+    o.decrypted = 1;
+    let m = pay.len();
+    if m >= 6 && (pay[0] & 0xF0) == 0x80 {
+        let filter = pay[1];
+        let tag = le32(&pay[2..]);
+        let prefix = pay[0] & 1 != 0;
+        o.detail.write(|w| {
+            w.str("discover request, ");
+            let mut any = false;
+            for t in 1..=4u8 {
+                if filter & (1 << t) != 0 {
+                    if any {
+                        w.byte(b'/');
+                    }
+                    w.str(adv_role(t));
+                    any = true;
+                }
+            }
+            if !any {
+                w.str("no node type");
+            }
+            w.str(", tag ");
+            w.hex(tag as u64, 8, false);
+            w.str(if prefix { ", reply key prefix" } else { ", reply full key" });
+        });
+    } else if m >= 6 && (pay[0] & 0xF0) == 0x90 {
+        let snr = (pay[1] as i8) as f64 / 4.0;
+        let tag = le32(&pay[2..]);
+        let end = m.min(38);
+        o.detail.write(|w| {
+            w.str("discover response, ");
+            w.str(adv_role(pay[0] & 15));
+            w.str(", request SNR ");
+            w.fixed(format_f, 2, snr);
+            w.str(" dB, tag ");
+            w.hex(tag as u64, 8, false);
+            w.str(", key ");
+            hex_into(w, &pay[6..end]);
+        });
+    } else if m == 0 {
+        o.note.set(b"incomplete control");
+    } else {
+        o.detail.write(|w| {
+            w.str("control, first byte 0x");
+            w.hex(pay[0] as u64, 2, false);
+        });
+    }
+}
+
+/// MULTIPART (Mesh.cpp): the high nibble counts the packets still to come, the low nibble is the type of the inner packet and the rest is its payload.
+/// Only an inner ACK is read (its CRC is in clear); any other inner payload shows as hex.
+fn multipart(o: &mut Out, pay: &[u8]) {
+    if pay.len() < 2 {
+        o.note.set(b"incomplete multipart");
+        return;
+    }
+    let left = pay[0] >> 4;
+    let inner = pay[0] & 15;
+    let rest = &pay[1..];
+    if inner == 3 && rest.len() >= 4 {
+        o.decrypted = 1;
+        let crc = le32(rest);
+        o.detail.write(|w| {
+            w.str("multipart, ");
+            w.udec(left as u64);
+            w.str(" more, inner ACK ");
+            w.hex(crc as u64, 8, false);
+        });
+    } else {
+        let name = type_name(inner).unwrap_or("TYPE");
+        o.detail.write(|w| {
+            w.str("multipart, ");
+            w.udec(left as u64);
+            w.str(" more, inner ");
+            w.str(name);
+            w.str(", ");
+            w.udec(rest.len() as u64);
+            w.str(" bytes: ");
+            hex_into(w, rest);
+        });
+    }
 }
 
 /// Decodes everything that needs no key: `pay` is the payload of the parsed packet, `path` its path bytes, `sig_ok` the result of the Ed25519 check of an
@@ -227,10 +301,13 @@ pub fn decode(h: &Parsed, path: &[u8], pay: &[u8], sig_ok: bool) -> Out {
                     }
                 }
             }
+            let mut feat1: Option<u16> = None;
+            let mut feat2: Option<u16> = None;
             if !bad && flags & 0x20 != 0 {
                 if k + 2 > al {
                     bad = true;
                 } else {
+                    feat1 = Some(u16::from_le_bytes([app[k], app[k + 1]]));
                     k += 2;
                 }
             }
@@ -238,6 +315,7 @@ pub fn decode(h: &Parsed, path: &[u8], pay: &[u8], sig_ok: bool) -> Out {
                 if k + 2 > al {
                     bad = true;
                 } else {
+                    feat2 = Some(u16::from_le_bytes([app[k], app[k + 1]]));
                     k += 2;
                 }
             }
@@ -263,6 +341,14 @@ pub fn decode(h: &Parsed, path: &[u8], pay: &[u8], sig_ok: bool) -> Out {
                     w.fixed(format_f, 5, u.lat);
                     w.str(", ");
                     w.fixed(format_f, 5, u.lon);
+                }
+                if let Some(f) = feat1 {
+                    w.str(", feat1 0x");
+                    w.hex(f as u64, 4, false);
+                }
+                if let Some(f) = feat2 {
+                    w.str(", feat2 0x");
+                    w.hex(f as u64, 4, false);
                 }
                 w.str(if sig_ok { ", signature ok" } else { ", signature NOT valid" });
                 w.bytes(via);
@@ -296,7 +382,14 @@ pub fn decode(h: &Parsed, path: &[u8], pay: &[u8], sig_ok: bool) -> Out {
                 o.to.write(|w| hex_into(w, &pay[..1]));
                 o.from.write(|w| hex_into(w, &pay[1..7]));
                 o.note.set(b"encrypted (direct)");
-                to_from(&mut o, via);
+                let to = o.to;
+                o.detail.write(|w| {
+                    w.str("to ");
+                    w.bytes(to.as_bytes());
+                    w.str(", sender key ");
+                    hex_into(w, &pay[1..33]);
+                    w.bytes(via);
+                });
             }
         }
         3 => {
@@ -324,6 +417,15 @@ pub fn decode(h: &Parsed, path: &[u8], pay: &[u8], sig_ok: bool) -> Out {
                     w.str(", ");
                     w.idec(hops as i64);
                     w.str(if hops == 1 { " node" } else { " nodes" });
+                    if hops > 0 {
+                        w.str(": ");
+                    }
+                    for k in 0..hops {
+                        if k > 0 {
+                            w.byte(b',');
+                        }
+                        hex_into(w, &pay[9 + k * sz..9 + (k + 1) * sz]);
+                    }
                     if h.hcnt != 0 {
                         // each entry of the path is an SNR in quarter dB
                         w.str(", SNR");
@@ -337,13 +439,13 @@ pub fn decode(h: &Parsed, path: &[u8], pay: &[u8], sig_ok: bool) -> Out {
                 o.clear_path = 1;
             }
         }
-        11 => {
-            o.decrypted = 1;
-            o.detail.write(|w| {
-                w.str("control, first byte 0x");
-                w.hex(pay[0] as u64, 2, false);
-            });
-        }
+        11 => control(&mut o, pay),
+        10 => multipart(&mut o, pay),
+        15 => o.detail.write(|w| {
+            w.udec(m as u64);
+            w.str(" bytes: ");
+            hex_into(w, pay);
+        }),
         _ => o.detail.write(|w| {
             w.udec(m as u64);
             w.str(" bytes");
