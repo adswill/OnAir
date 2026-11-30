@@ -5719,3 +5719,153 @@ Forget the chat and the packets heard so far	チャットと、これまでに�
 Octets	オクテット
 Payload	ペイロード
 no Flipper heard yet	まだ Flipper は受信していません
+sending	送信中
+paused for sending	送信のため一時停止
+Chat frequency	チャットの周波数
+433.92 MHz is the app's default; the Flippers must all use the same frequency	433.92 MHz がアプリの既定値です。Flipper はすべて同じ周波数を使う必要があります
+Receive only. Fleet Broadcast is a 16 channel, 75 Bd multiplex sent as 1200 Bd differential BPSK from UHF military SATCOM satellites. Channel 0 is for synchronisation; the other channels are usually random-looking, encrypted data. This screen finds the carrier, the clock and the frame and shows what each channel looks like. Nothing is decoded and nothing is decrypted.	受信のみ。Fleet Broadcast は UHF 軍用 SATCOM 衛星から 1200 Bd の差動 BPSK で送られる、16 チャンネル・75 Bd の多重信号です。チャンネル 0 は同期用です。他のチャンネルは通常、ランダムに見える暗号化データです。この画面は搬送波、クロック、フレームを探し、各チャンネルの見た目を表示します。デコードも復号も行いません。
+sync pattern (repeats)	同期パターン (繰り返し)
+reversals 1010...	反転 1010...
+idle (constant)	アイドル (一定)
+random-looking, probably encrypted: not decoded	ランダムに見え、暗号化の可能性が高い: デコードしません
+not enough data	データ不足
+One row per frame, newest at the bottom, one column per channel (0 on the left); a filled cell is a 1 bit.	1 行が 1 フレーム。新しいものを下に表示し、1 列が 1 チャンネル (左端が 0)。塗りつぶしたセルは 1 ビット。
+start the receiver to look for a Fleet Broadcast carrier	受信機を開始すると Fleet Broadcast の搬送波を探します
+Clear##fbr	クリア##fbr
+Forget the log and the symbol count	ログとシンボル数を削除
+no bits yet: waiting for a BPSK carrier with a 1200 Bd clock	まだビットはありません: 1200 Bd クロックの BPSK 搬送波を待っています
+Several columns of the 16-bit frame repeat, so the frame start cannot be told. The columns are shown as they come.	16 ビットフレームの複数の列が繰り返すため、フレームの先頭を特定できません。列は届いた順に表示します。
+Bits are flowing but no column repeats yet (the sync pattern of channel 0 is not published: a repeat of 3 to 64 frames is looked for). The columns are shown as they come.	ビットは流れていますが、まだ繰り返す列はありません (チャンネル 0 の同期パターンは公開されていません: 3 から 64 フレームの繰り返しを探します)。列は届いた順に表示します。
+Col	列
+Changes	変化
+Ones	1 の数
+Last 64 bits (hex)	直近 64 ビット (16 進)
+Frames as 16 bit words (hex, channel 0 is the top bit, newest last)	フレームを 16 ビット語として (16 進、チャンネル 0 が最上位ビット、新しいものを最後に)
+No plain text is expected here: the public description has never seen any on Fleet Broadcast. A random-looking channel is shown as hex and left alone.	ここで平文は期待できません: 公開されている説明では Fleet Broadcast の平文は確認されていません。ランダムに見えるチャンネルは 16 進で表示し、そのままにします。
+no BPSK carrier heard yet	まだ BPSK 搬送波を受信していません
+listed carrier	登録済みの搬送波
+acquisition	捕捉
+symbol clock	シンボルクロック
+decision quality	判定品質
+Last bits as received (the polarity is not published)	受信した直近のビット (極性は公開されていません)
+What each part rests on:	各部分の根拠:
+Carriers 250.450, 250.550 and 250.650 MHz; 16 channel, 75 Bd multiplex; differential BPSK at 1200 Bd; channel 0 for synchronisation; the other channels usually random-looking, encrypted data, sometimes KG-84; no plain text ever seen: the description on r00t.cz (Fleet Broadcast Decoder v0.5, 2009).	搬送波 250.450、250.550、250.650 MHz; 16 チャンネル、75 Bd の多重信号; 1200 Bd の差動 BPSK; チャンネル 0 は同期用; 他のチャンネルは通常ランダムに見える暗号化データで、時に KG-84; 平文はこれまで確認されていません: r00t.cz の説明 (Fleet Broadcast Decoder v0.5、2009 年)。
+16 channels of 75 Bd make 1200 Bd: a frame is 16 bits, one bit per channel. A US Navy FLTSATCOM shore-terminal description also gives 75 bit/s subchannels sent time-division multiplexed at 1200 bit/s.	16 チャンネルの 75 Bd で 1200 Bd になります: 1 フレームは 16 ビットで、チャンネルごとに 1 ビット。米海軍 FLTSATCOM の陸上端末の説明でも、1200 bit/s で時分割多重された 75 bit/s のサブチャンネルと記載されています。
+The software on that page is personal-use, binary only: none of it is used. Everything here is written from the description.	そのページのソフトウェアは個人利用向けのバイナリのみです: 一切使用していません。ここの内容はすべて説明文をもとに書いています。
+Not published, so not claimed: the sync pattern of channel 0, the pulse shape, the bit polarity, any message framing inside a channel, which satellite uses which carrier. The frame start is found as the one column of the 16-bit frame that repeats (3 to 64 frames) and taken for channel 0: that is an assumption, not a check against the real sync word. Use the polarity switch if the idle channels look swapped.	公開されていないため主張しません: チャンネル 0 の同期パターン、パルス形状、ビット極性、チャンネル内のメッセージフレーミング、どの衛星がどの搬送波を使うか。フレームの先頭は、繰り返す (3～64 フレーム) 16 ビットフレームの 1 列として見つけ、チャンネル 0 とみなします。これは仮定であり、実際の同期語との照合ではありません。アイドルチャンネルが入れ替わって見える場合は極性切り替えを使ってください。
+Checked only on simulated signals built from the description (the test sync pattern is our own 31-bit sequence). No real recording was available. Nothing is decrypted and nothing is transmitted. Know your local rules before receiving.	説明文をもとに作ったシミュレーション信号でのみ確認しました (テスト用の同期パターンは独自の 31 ビット系列です)。実際の録音は入手できませんでした。復号も送信も行いません。受信前に地域の規則を確認してください。
+Carriers (click to tune)	搬送波 (クリックで合わせる)
+The three Fleet Broadcast carriers listed on r00t.cz. The satellite's Doppler shift of a few kHz is searched around the tuned frequency.	r00t.cz に記載された 3 つの Fleet Broadcast 搬送波。衛星のドップラーシフト (数 kHz) を、合わせた周波数の周辺で探します。
+Invert bits##fbr	ビットを反転##fbr
+The bit polarity is not published. Switch it when the idle channels look swapped.	ビット極性は公開されていません。アイドルチャンネルが入れ替わって見える場合は切り替えてください。
+bearing	方位
+FLARM proximity	FLARM 近接
+Proximity alert	近接警報
+Alerts once when an aircraft enters the distance and altitude band around the receiver position (the station). Off by default.	航空機が受信局の位置を中心とした距離と高度の範囲に入ると 1 回警報します。既定ではオフ。
+distance and +/- altitude band	距離と高度 ± の範囲
+other station	他の局
+outside the capture	録音範囲の外
+Go to the strongest	最も強い局へ
+Moves to the strongest alternative frequency and keeps it only if the programme code (PI) is the same.	最も強い代替周波数に移り、番組コード (PI) が同じ場合のみそこに留まります。
+Follow automatically	自動で追従
+When this station gets weak, moves to a stronger frequency of the same programme, as a car radio does.	この局が弱くなると、カーラジオと同様に同じ番組の、より強い周波数に移ります。
+Census: every station at once	一括調査: すべての局を同時に
+Reads every station inside the capture at the same time, without tuning. A wider capture covers more of the band.	合わせずに、録音範囲内のすべての局を同時に読み取ります。録音範囲を広げるとバンドのより多くをカバーします。
+Run census	一括調査を実行
+needs a capture of at least 1 MHz	1 MHz 以上の録音が必要
+Antenna direction	アンテナの方向
+Turn the antenna to a heading, type it, press Add reading. After 4 or more headings that go around the compass the best direction is shown.	アンテナを方位に向け、入力して「測定値を追加」を押してください。コンパス全周にわたる 4 つ以上の方位を入力すると、最適な方向を表示します。
+heading (deg)	方位 (度)
+Add reading	測定値を追加
+Distant stations	遠距離の局
+Save DX log (CSV)	DX ログを保存 (CSV)
+Could not copy the file into the settings folder	設定フォルダーにファイルをコピーできませんでした
+%d files imported, %d skipped (not TMC lists or tables).	%d 件のファイルを読み込み、%d 件をスキップ (TMC のリストや表ではありません)。
+Table %d%s. Locations from your table (%zu).	表 %d%s。表からの位置 (%zu)。
+, enhanced mode	、拡張モード
+Table %d%s. Locations are shown as codes: import your country's location table.	表 %d%s。位置はコードで表示されます: お住まいの国の位置表を読み込んでください。
+Your location table is number %d, the station uses table %d: the names may be wrong.	お使いの位置表は番号 %d ですが、局は表 %d を使用しています: 名称が正しくない可能性があります。
+No messages yet.	まだメッセージはありません。
+diversion advised	迂回を推奨
+%s; received %d min ago, expires in %d min	%s; %d 分前に受信、%d 分後に期限切れ
+TMC tables and log	TMC 表とログ
+Your files: %zu events, %zu locations (in %s).	お使いのファイル: イベント %zu 件、位置 %zu 件 (%s 内)。
+Import file...	ファイルを読み込む...
+An event list or a location table (CSV with ; , or tab, or a TISA .DAT file); the columns are found on their own	イベントリストまたは位置表 (; 、, またはタブ区切りの CSV、あるいは TISA の .DAT ファイル)。列は自動で判別します
+Import folder...	フォルダーを読み込む...
+Every list and table in a folder, such as the TISA exchange files (POINTS, ROADS, SEGMENTS, NAMES, OFFSETS ...)	フォルダー内のすべてのリストと表 (TISA 交換ファイル (POINTS、ROADS、SEGMENTS、NAMES、OFFSETS ...) など)
+Remove all	すべて削除
+The TMC files were removed from the settings folder.	TMC ファイルを設定フォルダーから削除しました。
+Event language	イベントの言語
+Write a log (CSV and text)	ログを書き出す (CSV とテキスト)
+Log file...	ログファイル...
+No log file set: choose one and every new message is written to it.	ログファイルが未設定です: 1 つ選ぶと、新しいメッセージがすべて書き込まれます。
+Logging to %s.csv and .txt	%s.csv と .txt にログを記録中
+Now playing	再生中
+Text (eRT)	テキスト (eRT)
+Type and flags	種類とフラグ
+music	音楽
+speech	音声
+On a weak station the stereo part carries most of the hiss: Auto mixes it down towards mono as the signal gets weaker. Pick Stereo below to keep full stereo.	弱い局ではステレオ成分がノイズの大半を運びます。自動は信号が弱くなるにつれてモノラルに近づけます。完全なステレオを保つには下で「ステレオ」を選んでください。
+Subcarriers	サブキャリア
+RDS2 text	RDS2 テキスト
+Listen to	聴くもの
+the programme	番組
+Multipath	マルチパス
+echo found, equaliser on	エコーを検出、イコライザーオン
+RDS details	RDS の詳細
+Programme type name	番組種別名
+Station clock	局の時計
+Country code (ECC)	国コード (ECC)
+Programme item	番組項目
+Other network	他のネットワーク
+Data applications	データアプリケーション
+Blocks	ブロック
+Played (RadioText+ songs)##fmpl	再生済み (RadioText+ の曲)##fmpl
+Combines the two fields of an interlaced picture. Keeps more detail, but moving objects may show comb-like edges.	インターレース画像の 2 つのフィールドを合成します。細部はより保たれますが、動く物体にくし状のエッジが出ることがあります。
+Displays each field in turn and fills its missing lines from neighbouring lines. Motion looks smoother, but vertical detail is reduced.	各フィールドを順に表示し、欠けた走査線は隣接する線から補います。動きは滑らかになりますが、垂直方向の細部は減ります。
+Aspect	アスペクト比
+The shape of the picture on screen. 16:9 stretches an anamorphic 16:9 picture back to its width. Auto follows the wide screen signalling when the video carries it, else 4:3.	画面上の映像の形。16:9 はアナモルフィック 16:9 の映像を幅いっぱいに引き伸ばします。自動は映像に含まれる場合はワイド画面の信号に従い、それ以外は 4:3 です。
+Repeater downlink	中継局の下り
+Repeater uplink	中継局の上り
+no positions yet (GPS in the slow data)	まだ位置はありません (低速データ内の GPS)
+GPS	GPS
+GPS bytes after the fields	フィールドの後の GPS バイト
+Hex	16 進
+New picture	新しい画像
+Steps through the memories marked 'Include in the memory scan' in this demodulator and stops while the squelch is open. A memory that needs another mode hands the scan to the Scanner window.	この復調器で「メモリースキャンに含める」と設定されたメモリーを順に切り替え、スケルチが開いている間は停止します。別のモードが必要なメモリーは、スキャンをスキャナーウィンドウに引き渡します。
+Scan this band	このバンドをスキャン
+Steps through the band the VFO is in, from the band plan, at its channel spacing.	バンドプランに従い、VFO のあるバンドをチャンネル間隔で順に切り替えます。
+The VFO is not inside a band of the active band plan.	VFO は現在のバンドプランのバンド内にありません。
+Lock out	ロックアウト
+Skips this frequency from now on (a memory keeps the lockout) and moves on.	今後この周波数をスキップし、次へ進みます (メモリーはロックアウトを保持します)。
+Make priority	優先に設定
+Marks this memory as the priority channel (one at a time): it is looked at every few seconds while the scan runs.	このメモリーを優先チャンネルに設定します (一度に 1 つ): スキャン中は数秒ごとに確認します。
+Resume delay: how long after the squelch closes the scan stays before moving on.	再開遅延: スケルチが閉じてから、スキャンが次へ進むまで待つ時間。
+Squelch is off: the scan will not stop.	スケルチがオフ: スキャンは停止しません。
+FFT size: bins in the spectrum. More is finer but costs more CPU; Auto follows the sample rate.	FFT サイズ: スペクトラムのビン数。多いほど細かくなりますが CPU 負荷が増えます。自動はサンプルレートに従います。
+averaging off	平均化オフ
+averaging %.2f s	平均化 %.2f 秒
+Time constant of the averaged spectrum line: longer is calmer	平均化したスペクトラム線の時定数: 長いほど穏やかになります
+waterfall: max speed	ウォーターフォール: 最高速度
+waterfall: %g rows/s	ウォーターフォール: %g 行/秒
+max (a row a frame)	最大 (1 フレームに 1 行)
+%g rows/s (CW, fast)	%g 行/秒 (CW、高速)
+%g rows/s	%g 行/秒
+Waterfall speed. Slower rows hold a longer time in the picture; the Waterfall corner button has every rate, the detail and the export.	ウォーターフォールの速度。遅いほど行が画面に長く残ります。ウォーターフォールの隅のボタンで、すべての速度、詳細、書き出しを設定できます。
+4.0 General layout	4.0 全般レイアウト
+Off: the General receiver goes back to the layout of 3.9 (the Listen tab). The same switch is in its Listen tab.	オフ: 全般受信機は 3.9 のレイアウト (受信タブ) に戻ります。同じスイッチは受信タブにもあります。
+Output device and levels: the speaker settings button above	出力デバイスとレベル: 上のスピーカー設定ボタン
+Bookmarks	ブックマーク
+Signals	信号
+MORE  receiver details, history, memories, second mode	もっと見る  受信機の詳細、履歴、メモリー、2 つ目のモード
+Bandwidth lines use the free space beside each name and fade at neighbouring labels. Hover a name for its full bandwidth.	帯域線は各名称の横の空きスペースを使い、隣の表示と重なる部分は薄くなります。名称にカーソルを合わせると帯域全体を表示します。
+Bandwidth: %s	帯域: %s
+Identify: on###idbtn	識別: オン###idbtn
+Identify###idbtn	識別###idbtn
+channel filter %d kHz	チャンネルフィルター %d kHz
+drag to change the channel filter (%s)	ドラッグしてチャンネルフィルターを変更 (%s)
+%.4f MHz  (step %s%s)	%.4f MHz  (ステップ %s%s)
+, fine	、微調整
+row from 	行の起点
+ ago	 前
