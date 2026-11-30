@@ -5907,7 +5907,7 @@ Moves every level up or down the colour scale (double click: 0)	Déplace chaque 
 Spreads the levels apart (above 1) or together (below 1) around the middle (double click: 1)	Écarte les niveaux (au-dessus de 1) ou les rapproche (en dessous de 1) autour du milieu (double-clic : 1)
 Gamma	Gamma
 Colour intensity	Intensité des couleurs
-How vivid the colours are, apart from the level range: 0 is grey, 100% the map as it is, 200% twice as saturated (double click: 100%)	Le vif des couleurs, en dehors de la plage de niveaux : 0 est gris, 100 % la carte telle quelle, 200 pour cent : deux fois plus saturé (double-clic : 100 pour cent)
+How vivid the colours are, apart from the level range: 0 is grey, 100% the map as it is, 200% twice as saturated (double click: 100%)	Le vif des couleurs, en dehors de la plage de niveaux : 0 est gris, 100 pour cent la carte telle quelle, 200 pour cent : deux fois plus saturé (double-clic : 100 pour cent)
 Reset levels	Réinitialiser les niveaux
 Smooth noise (2D low-pass)	Lisser le bruit (passe-bas 2D)
 Softens the speckle of the noise: each point is averaged with its neighbours across and in time. Off by default: it also softens the weakest narrow signals.	Adoucit le moucheté du bruit : chaque point est moyenné avec ses voisins en largeur et dans le temps. Désactivé par défaut : cela adoucit aussi les signaux étroits les plus faibles.
@@ -5934,7 +5934,7 @@ As the look has them	Tel que l'aspect les prévoit
 Offsets from the tuned frequency	Décalages depuis la fréquence accordée
 Axis labels	Étiquettes d'axe
 Label size	Taille des étiquettes
-Look %.0f\xC2\xB0, beamwidth %.0f\xC2\xB0, noise gain %.1f dB	Vue %.0f\xC2\xB0, ouverture %.0f\xC2\xB0, gain de bruit %.1f dB
+Look %.0f°, beamwidth %.0f°, noise gain %.1f dB	Vue %.0f°, ouverture %.0f°, gain de bruit %.1f dB
 Listen (all channels)\0Scan (active)\0	Écouter (tous les canaux)\0Balayer (actif)\0
 look (%d)	vue (%d)
 Smoothing	Lissage
