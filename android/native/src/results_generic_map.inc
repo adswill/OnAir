@@ -3171,6 +3171,8 @@ case 911: {
     cardIf(o, "Blocks Bad", t.blocksBad);
     cardIf(o, "Time Sec", t.timeSec);
     cardIf(o, "Input Rate", t.inputRate);
+    cardIf(o, "Cfo Hz", t.cfoHz);
+    cardIf(o, "Snr Db", t.snrDb);
     { Table tb({"Utc", "Time Sec", "Sync", "Base", "Blocks", "Crc Ok", "Hex", "Ascii"}); int n = 0; for (auto it = t.frames.rbegin(); it != t.frames.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.utc), cell(e.timeSec), cell(e.sync), cell(e.base), cell(e.blocks), cell(e.crcOk), cell(e.hex), cell(e.ascii)}); } if (n) addTable(o, "Frames", tb); }
     break;
 }

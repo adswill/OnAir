@@ -45,6 +45,11 @@ def cstr(s):
     return bytes(m.group(1), 'utf-8').decode('unicode_escape').encode('latin-1', 'ignore').decode('utf-8', 'ignore') if '\\' in m.group(1) else m.group(1)
 
 def vec4(s):
+    s = s.strip()
+    if re.fullmatch(r'[A-Za-z_]\w*', s):   # a named colour defined in mode_table.cpp (static const ImVec4 kName = ImVec4(...);)
+        m = re.search(r'ImVec4\s+' + s + r'\s*=\s*(ImVec4\([^)]*\))', src)
+        assert m, 'colour constant not found: ' + s
+        s = m.group(1)
     nums = re.findall(r'-?\d+\.?\d*f?', s)
     r, g, b = [max(0, min(255, round(float(x.rstrip('f')) * 255))) for x in nums[:3]]
     return 0xFF000000 | (r << 16) | (g << 8) | b

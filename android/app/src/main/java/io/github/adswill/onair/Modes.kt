@@ -505,7 +505,7 @@ object Modes {
         ModeDef(487, 55, 26, 0xFFFF9EDB, "simplexfm", 263, 0),
         ModeDef(488, 909, 5, 0xFFFF73BF, null, 185, 0),
         ModeDef(489, 908, 0, 0xFFFF9EB8, null, 18, 0),
-        ModeDef(490, 910, 17, 0xFFFF9EB8, null, 186, 0),
+        ModeDef(490, 910, 17, 0xFFFF9EAD, null, 186, 0),
     )
     /** The modes that exist, in the order of the desktop table. */
     val shown: List<ModeDef> = all.filter { !it.removed }.sortedBy { it.order }
