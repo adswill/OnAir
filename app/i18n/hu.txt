@@ -6243,3 +6243,753 @@ new prefix	új előtag
 watch list: calls or patterns, e.g. 3Y0J VP8* */MM	figyelőlista: hívójelek vagy minták, pl. 3Y0J VP8* */MM
 Last alert:	Utolsó riasztás:
 This band only	Csak ez a sáv
+Needed only	Csak a szükséges
+works split	split módban működik
+transmit on	adás ezen
+Forget the split	Split törlése
+Needed	Szükséges
+Ref	Hiv.
+Spotter	Spotoló
+Parks on the Air, Summits on the Air, WWFF and IOTA. While an activation runs, every logged QSO carries your reference (MY_SIG, MY_POTA_REF ...). A station picked from a POTA or SOTA spot gets its reference in the log too.	Parks on the Air, Summits on the Air, WWFF és IOTA. Aktiváció közben minden rögzített QSO hordozza a hivatkozásodat (MY_SIG, MY_POTA_REF ...). A POTA- vagy SOTA-spotból kiválasztott állomás hivatkozása is bekerül a naplóba.
+My reference	Saját hivatkozás
+does not look like a reference of this program	nem tűnik a program hivatkozásának
+Restart the activation now	Aktiváció újraindítása most
+Start the activation	Aktiváció indítása
+activated	aktiválva
+QSOs still needed today	Ma még szükséges QSO-k
+Export the POTA file for 	POTA-fájl exportálása ehhez: 
+Upload the file at pota.app yourself; OnAir does not send it.	A fájlt a pota.app oldalon töltsd fel magad; az OnAir nem küldi el.
+Export the SOTA CSV	SOTA CSV exportálása
+Hunting	Vadászat
+Stations picked from POTA / SOTA spots; their reference goes into the log with the QSO.	A POTA / SOTA spotokból kiválasztott állomások; hivatkozásuk a QSO-val együtt kerül a naplóba.
+Clear the list	Lista törlése
+Optional. With an account at QRZ.com (XML subscription) or HamQTH, OnAir looks up the name, QTH and grid of the station you work. Your user name and password stay in OnAir's settings on this computer and are sent only to that service, over HTTPS, in the request body. Off: only the cache and your own log are used.	Opcionális. QRZ.com-fiókkal (XML-előfizetéssel) vagy HamQTH-val az OnAir megkeresi a munkatárs nevét, QTH-ját és lokátorát. A felhasználóneved és a jelszavad az OnAir beállításai között marad ezen a gépen, és csak ehhez a szolgáltatáshoz küldjük el, HTTPS-en, a kérés törzsében. Kikapcsolva: csak a gyorsítótár és a saját naplód használatos.
+Online lookup	Online keresés
+User	Felhasználó
+Calls in the cache:	Hívójelek a gyorsítótárban:
+county	megye
+uses LoTW	LoTW-t használ
+uses eQSL	eQSL-t használ
+looking up...	keresés...
+lookup	keresés
+Country (ISO code)	Ország (ISO-kód)
+no built-in band plan for it: the region is used	nincs hozzá beépített sávterv: a régió használatos
+Use my position: 	Saját pozíció használata: 
+Antennas	Antennák
+e.g. dipole 40 m, 3 el Yagi	pl. dipól 40 m, 3 elemes Yagi
+Band hopping	Sávugrás
+While no QSO runs, the band follows the schedule (UTC). "auto" picks the band with the most decodes in the last hour and visits every band now and then.	Amíg nem fut QSO, a sáv az ütemterv szerint vált (UTC). Az „auto” az elmúlt órában a legtöbb dekódolást adó sávot választja, és időnként végigjárja az összes sávot.
+now:	most:
+Logbook tools: Cabrillo, QSL confirmations, backups, LoTW	Naplóeszközök: Cabrillo, QSL-visszaigazolások, mentések, LoTW
+Import Cabrillo	Cabrillo importálása
+QSL confirmations from a downloaded ADIF file:	QSL-visszaigazolások letöltött ADIF-fájlból:
+Back up the log now	Napló mentése most
+backups (one a day, the last 30 kept) in	mentések (naponta egy, az utolsó 30 marad) ebben:
+OnAir does not hold your LoTW certificate. With TQSL installed, OnAir writes the QSOs not yet sent to a file and asks TQSL to sign and upload it; TQSL uses your own certificate and station location.	Az OnAir nem tárolja a LoTW-tanúsítványodat. Ha a TQSL telepítve van, az OnAir a még el nem küldött QSO-kat fájlba írja, és megkéri a TQSL-t, hogy írja alá és töltse fel; a TQSL a saját tanúsítványodat és állomáshelyedet használja.
+TQSL program	TQSL program
+Station location	Állomás helye
+Sign and upload with TQSL	Aláírás és feltöltés TQSL-lel
+TQSL is running...	A TQSL fut...
+Logbook uploads (off by default)	Naplófeltöltések (alapértelmezésben ki)
+Privacy: when a service is switched on, each logged QSO is sent to it over HTTPS: the other station's callsign and grid, mode, band and frequency, the reports, the UTC time, and your own callsign and grid. Nothing else, and nothing at all while a service is off. Your keys and passwords stay on this computer and go only to that service. LoTW is not supported (it needs TQSL certificates): export the ADIF log and sign it with TQSL.	Adatvédelem: ha egy szolgáltatás be van kapcsolva, minden rögzített QSO elküldésre kerül neki HTTPS-en: a másik állomás hívójele és lokátora, a mód, a sáv és a frekvencia, a jelentések, az UTC-idő, valamint a saját hívójeled és lokátorod. Mást nem, és ki van kapcsolt szolgáltatás mellett semmit. A kulcsaid és jelszavaid ezen a gépen maradnak, és csak az adott szolgáltatáshoz mennek. Az LoTW nem támogatott (TQSL-tanúsítványt igényel): exportáld az ADIF-naplót, és írd alá TQSL-lel.
+Upload automatically after logging	Automatikus feltöltés rögzítés után
+QRZ API key	QRZ API-kulcs
+Club Log email	Club Log e-mail
+Club Log app password	Club Log alkalmazásjelszó
+Club Log API key	Club Log API-kulcs
+eQSL user	eQSL felhasználó
+eQSL password	eQSL jelszó
+Upload now	Feltöltés most
+Waiting	Várakozás
+Slots: blue heard, red sent, orange not sent; outlined: your next transmissions; E / O even / odd	Időrések: kék hallott, piros elküldött, narancs nem küldött; körvonal: a következő adásaid; E / O páros / páratlan
+Sub-mode	Almód
+not an amateur band: you are responsible for being allowed to transmit here	nem amatőr sáv: te felelsz azért, hogy itt adhatsz
+Setup	Beállítás
+Station setup: callsign, grid, licence, band plan, power, antenna, rig and audio (F2)	Állomásbeállítás: hívójel, lokátor, engedély, sávterv, teljesítmény, antenna, berendezés és hang (F2)
+Enter your callsign and a 4 or 6 character grid locator.	Add meg a hívójeledet és a 4 vagy 6 karakteres lokátort.
+No licence set: you are responsible for being allowed to transmit.	Nincs engedély megadva: te felelsz azért, hogy adhatsz.
+PTT rig	PTT-berendezés
+Audio out	Hangkimenet
+Audio level into the rig. Set it so the rig shows no ALC action and the power stays low.	A berendezésbe menő hangszint. Úgy állítsd, hogy a berendezés ne mutasson ALC-működést, és a teljesítmény alacsony maradjon.
+Split (fake it)	Split (szimulált)
+Slot modes with a CAT rig: for each transmission the rig's dial moves in 500 Hz steps so your audio stays between 1500 and 2000 Hz (cleaner, no harmonics in the passband), and comes back after. The RF frequency is the same.	Időrés-módok CAT-berendezéssel: minden adáshoz a berendezés hangolója 500 Hz-es lépésekben mozog, hogy a hangod 1500 és 2000 Hz között maradjon (tisztább, nincsenek felharmonikusok a sávban), utána visszaáll. Az RF-frekvencia ugyanaz marad.
+Stops at once: the burst is cut, PTT released, the QSO and the beacon stopped, TX disarmed (Esc)	Azonnal leáll: a kiadás megszakad, a PTT felengedésre kerül, a QSO és a jeladó leáll, az adó lefegyverzésre kerül (Esc)
+Nothing is sent unless this is armed. Without a licence, outside the amateur bands or outside your country's plan OnAir warns you and still sends: you are responsible. Disarmed again when you halt or the watchdog fires.	Semmi sem kerül adásra, hacsak nincs élesítve. Engedély nélkül, az amatőrsávokon vagy az országod sávtervén kívül az OnAir figyelmeztet, de akkor is küld: te felelsz érte. Ha megállítod, vagy a figyelőkutya aktiválódik, újra lefegyverzésre kerül.
+Hold TX frequency: calling a station does not move your TX frequency to theirs.	Adási frekvencia tartása: egy állomás hívása nem viszi át az adási frekvenciádat az övékére.
+Auto-seq	Automata sorozat
+Answers the replies to your CQ or call by itself: report, R-report, RR73, 73.	Automatikusan válaszol a CQ-dra vagy hívásodra érkező válaszokra: jelentés, R-jelentés, RR73, 73.
+TX slot	Adási időrés
+Even	Páros
+Odd	Páratlan
+1 slot in	1 időrés N-ből
+Duty cycle: one 2 minute slot in N. 1 sends in every slot: a long duty cycle can damage the radio.	Kitöltési tényező: egy 2 perces időrés N-ből. Az 1 minden időrésben ad: a hosszú kitöltési tényező károsíthatja a berendezést.
+Stop beacon	Jeladó leállítása
+Start beacon	Jeladó indítása
+Call CQ in your TX slots (F6)	CQ hívás az adási időréseidben (F6)
+Answer best CQ	Legjobb CQ megválaszolása
+Calls the most wanted CQ of the last slot: a new DXCC first, then new on the band, a new grid, not worked before, the strongest (F7)	Az utolsó időrés legkeresettebb CQ-jára hív: először új DXCC, majd új a sávon, új lokátor, még nem dolgozott, a legerősebb (F7)
+Clear DX	DX törlése
+Ends the QSO without sending anything more (F4)	A QSO-t további küldés nélkül lezárja (F4)
+What your CQ says: CQ DX asks for distant stations only, CQ POTA for park hunters ...	Mit mond a CQ-d: a CQ DX csak távoli állomásokat hív, a CQ POTA parkvadászokat ...
+Field Day: your class and ARRL / RAC section, e.g. 2B EMA	Field Day: a kategóriád és az ARRL / RAC szakaszod, pl. 2B EMA
+RTTY Roundup: 579 and your state / province, or a serial number from DX, e.g. 579 MA or 579 0001	RTTY Roundup: 579 és az államod / tartományod, vagy DX-től kapott sorszám, pl. 579 MA vagy 579 0001
+Rig and audio	Berendezés és hang
+Automation: band hopping	Automatizálás: sávugrás
+Receive audio before the AGC. Keep it out of the red: about -30 to -10 dBFS is good.	Vételi hang az AGC előtt. Tartsd a piros tartomány alatt: kb. -30 és -10 dBFS között jó.
+The audio level sent to the rig while transmitting (the Level slider). The rig's own ALC and power meters are what count.	Adás közben a berendezésnek küldött hangszint (a Szint csúszka). A berendezés saját ALC- és teljesítménymérői számítanak.
+Logged	Rögzítve
+Answer this CQ	Erre a CQ-ra válaszolás
+Call this station	Hívás ennek az állomásnak
+Set my TX frequency here	Adási frekvencia beállítása ide
+QSOs with this call in the log	QSO-k ezzel a hívójellel a naplóban
+Worked before:	Korábban dolgozva:
+Split: they listen on	Split: ők itt hallgatnak
+Set the rig's split	A berendezés splitjének beállítása
+Split off	Split ki
+Pick a station in the list, or call CQ	Válassz állomást a listából, vagy hívj CQ-t
+Not armed: nothing will be sent	Nincs élesítve: semmi sem kerül adásra
+free text or a macro	szabad szöveg vagy makró
+Send next	Következő küldése
+Cancel the chosen message	A kiválasztott üzenet törlése
+Delete this macro	Ez a makró törlése
+Keep as a macro	Megtartás makróként
+Contest	Verseny
+Last logged:	Utoljára rögzítve:
+Open the log	Napló megnyitása
+no text yet	még nincs szöveg
+Change dB	dB-változás
+Sudden change	Hirtelen változás
+out of span	tartományon kívül
+level, one value per minute (right = now)	szint, percenkénti érték (jobbra = most)
+the history starts after the first minute	az előzmény az első perc után indul
+sudden changes	hirtelen változások
+A step of more than the threshold within ten minutes on a station that is clearly present is marked. Sunrise and sunset along the path also change a signal (slowly); check a mark against the GOES X-ray flux before calling it a flare.	Tíz percen belül a küszöbértéket meghaladó ugrás egy egyértelműen jelen lévő állomáson meg van jelölve. A terjedési útvonal mentén a napkelte és a napnyugta is változtat a jelen (lassan); a jelölést a GOES röntgenfluxushoz hasonlítsd, mielőtt napkitörésnek nevezed.
+noise power	zajteljesítmény
+sidereal time	csillagidő
+absorption	elnyelődés
+quiet-day curve	nyugodt nap görbéje
+interference rejected	elutasított interferencia
+Absorption, one value per minute (right = now)	Elnyelődés, percenkénti érték (jobbra = most)
+Noise power, one value per minute	Zajteljesítmény, percenkénti érték
+Needs a receiver whose gain does not change (turn off automatic gain), an antenna that looks straight up, and a clean frequency near 30 MHz. A gain change looks like absorption.	Olyan vevő kell, amelynek erősítése nem változik (kapcsold ki az automatikus erősítést), olyan antenna, amely egyenesen felfelé néz, és tiszta frekvencia 30 MHz közelében. Az erősítésváltozás elnyelődésnek látszik.
+observed	megfigyelt
+best S/N	legjobb S/N
+detected	észlelve
+not detected: needs 7	nem észlelve: 7 kell
+period, DM	periódus, DM
+Folded profile (one pulse period)	Összehajtott profil (egy impulzusperiódus)
+S/N against dispersion measure	S/N a diszperziómérték függvényében
+S/N against period	S/N a periódus függvényében
+What antenna this needs	Milyen antenna kell ehhez
+A pulsar is thousands of times weaker than the noise in a single sample. It shows only after minutes to hours of folding, and only if the antenna collects enough: roughly one square metre of effective area with a low-noise amplifier at the feed (a dish of 1.5 to 2 m, or an array of several long Yagis) for the brightest northern pulsar B0329+54 at 408 MHz. A whip, a discone or a wideband dipole (0.1 m2) will not show any pulsar. The numbers come from the radiometer equation below and from simulated data; this mode has not been tested on a real pulsar.	Egy pulzár egyetlen mintában a zajnál ezerszer gyengébb. Csak percek és órák összehajtása után látszik, és csak akkor, ha az antenna elég nagy effektív felületet gyűjt: nagyjából egy négyzetméter effektív felület kis zajú erősítővel a betáplálásnál (1,5–2 m-es parabola vagy több hosszú Yagi tömbje) a legfényesebb északi pulzárhoz, a B0329+54-hez 408 MHz-en. Egy whip, discone vagy szélessávú dipól (0,1 m2) egyetlen pulzárt sem mutat. A számok az alábbi radiométer-egyenletből és szimulált adatokból származnak; ez a mód valódi pulzáron még nem volt tesztelve.
+flux (Jy)	fluxus (Jy)
+system temperature (K)	rendszerhőmérséklet (K)
+hours	óra
+effective area for S/N 5	effektív felület S/N 5-höz
+bottom	alsó
+top	felső
+per column, newest on the right	oszloponként, a legújabb jobbra
+Published Hz	Közzétett Hz
+Found Hz	Talált Hz
+dB over baseline	dB az alapvonal felett
+Five minute average spectrum, dB over the baseline	Öt perces átlagspektrum, dB az alapvonal felett
+events	események
+Notify on openings	Értesítés nyitásakor
+A system notification when the beacon is heard in two checks in a row (opening) and when it is gone for two checks (end).	Rendszerértesítés, ha a jeladót két egymást követő ellenőrzésben hallani (nyitás), és ha két ellenőrzésben már nincs jelen (vége).
+Events per UTC hour of the day	Események a nap UTC-óránként
+Copy events (CSV)	Események másolása (CSV)
+Copy trend (CSV)	Tendencia másolása (CSV)
+Save CSV files	CSV-fájlok mentése
+could not write to the data folder	nem lehet írni az adatmappába
+Event list	Eseménylista
+Set the receiver position (Tuner, Locate): the Moon is found from it.	Állítsd be a vevő pozícióját (Hangoló, Helymeghatározás): a Holdat ebből számítjuk.
+Moon azimuth	Hold azimut
+Moon elevation	Hold magasság
+Next moonrise (local)	Következő holdkelte (helyi)
+Next moonset (local)	Következő holdnyugta (helyi)
+Echo Doppler at tuned frequency	Visszhang-Doppler a hangolt frekvencián
+Save one PNG per UTC day	Egy PNG mentése UTC-naponként
+averaged message	átlagolt üzenet
+automatic settings	automatikus beállítások
+off (manual)	ki (kézi)
+Automatic settings: the receiver finds the variant, the tone, the element length or the search range itself. Changing a manual value turns Auto off for this mode.	Automatikus beállítások: a vevő maga találja meg a változatot, a hangot, az elemhosszt vagy a keresési tartományt. Kézi érték módosítása ebben a módban kikapcsolja az Automatikát.
+ADVANCED	SPECIÁLIS
+Tone (Hz)	Hang (Hz)
+Element length (s)	Elemhossz (s)
+Dash below the dot frequency	A vonal a pont frekvenciája alatt
+Step threshold	Lépési küszöb
+Longitude (deg E)	Hosszúság (fok K)
+Event threshold	Eseményküszöb
+Periods are from memory and drift with the Earth's motion; the search covers 0.02 % around the period. Check the ATNF pulsar catalogue before a long run.	A periódusok emlékezetből származnak, és a Föld mozgásával sodródnak; a keresés a periódus körüli 0,02 % a tartományt fedi le. Hosszú futtatás előtt ellenőrizd az ATNF pulzárkatalógust.
+Search now##psr	Keresés most##psr
+Detection threshold (0 = automatic)	Észlelési küszöb (0 = automatikus)
+Schumann transients, Jove and CALLISTO bursts: dB over the background. Whistlers: path score. Moon echo and beacon openings: sigma over the noise. Lower finds weaker events and more false ones.	Schumann-tranziensek, Jove- és CALLISTO-kitörések: dB a háttér felett. Whistlerek: útvonalpontszám. Holdvisszhang és jeladónyitás: szigma a zaj felett. Alacsonyabb érték gyengébb eseményeket talál, és több hamisat.
+Solar flare at 17 minutes	Napkitörés 17 perces időtartamon
+Pulse S/N over the band	Impulzus S/N a sávon
+The lower sideband is much worse: probably a station on the channel below. The decoder relies on the cleaner side.	Az alsó oldalsáv sokkal rosszabb: valószínűleg az alatta lévő csatornán van állomás. A dekóder a tisztább oldalra támaszkodik.
+The upper sideband is much worse: probably a station on the channel above. The decoder relies on the cleaner side.	A felső oldalsáv sokkal rosszabb: valószínűleg a fölötte lévő csatornán van állomás. A dekóder a tisztább oldalra támaszkodik.
+Traffic map	Forgalmi térkép
+My ionosphere	Saját ionoszféra
+Set your position (ADS-B antenna position) first: the paths start there.	Először állítsd be a pozíciódat (az ADS-B antenna helyét): az útvonalak ott indulnak.
+Decodes needed in a distance bin before a band counts as heard there (for the estimate).	Dekódolások kellenek egy távolsági sávban, mielőtt a sáv ott hallottnak számít (a becsléshez).
+Forget all	Mindet elfelejt
+Heard, per band and UTC hour (colour: best SNR)	Hallott, sávonként és UTC-óránként (szín: legjobb S/N)
+Reception map (paths coloured by SNR red to green, shaded: night, orange line: terminator, yellow dot: sub-solar point)	Vételi térkép (az útvonalak S/N szerint színezve, pirostól zöldig; árnyékolás: éjszaka; narancs vonal: terminátor; sárga pont: a Nap alatti pont)
+MUF estimate per distance = the highest band with decodes there (an observation, not a model), and the model's MUF now	MUF-becslés távolságonként = a legmagasabb sáv, amelyen ott van dekódolás (megfigyelés, nem modell), és a modell MUF-je most
+Predicted vs observed (green: agree, orange: heard but not predicted, blue: predicted open but not heard, grey: no data)	Előrejelzett és megfigyelt (zöld: egyezik, narancs: hallott, de nem jósolt, kék: jósolt nyitott, de nem hallott, szürke: nincs adat)
+Automatic listens for FreeDV 700D, 700E and 1600 at the same time.	Az automatikus mód a FreeDV 700D, 700E és 1600 változatot egyszerre hallgatja.
+%s may be a busted copy: %s	a(z) %s hibás másolat lehet: %s
+Auto##ftx	Automatikus##ftx
+Listens with every sub-mode and period at once and shows what decodes; a wrong one fails its check. Uses more CPU than one setting.	Minden almódot és periódust egyszerre hallgat, és megmutatja, mi dekódolódik; a hibás beállítás nem megy át az ellenőrzésen. Több processzort használ, mint egy beállítás.
+manual settings (Advanced)	kézi beállítások (Speciális)
+Auto: listening on every setting	Automatikus: hallgatás minden beállításon
+Found: %g s	Talált: %g s
+Found: %s, %g s	Talált: %s, %g s
+Found: %s	Talált: %s
+Advanced##ftxopt	Speciális##ftxopt
+Changing one of these turns Auto off.	Ezek bármelyikének módosítása kikapcsolja az Automatikát.
+The same position as in every other mode (ADS-B antenna position, Passes, Map). It is marked on the map below.	Ugyanaz a pozíció, mint minden más módban (ADS-B antenna helye, Átvonulások, Térkép). Az alábbi térképen jelölve van.
+computer clock corrected by %+.1f s	a számítógép órája %+.1f s-mal korrigálva
+no band on this hour	ebben az órában nincs sáv
+: no dial frequency for this mode	: nincs hangolási frekvencia ehhez a módhoz
+now 	most 
+Band hopping##hfhop	Sávugrás##hfhop
+Hop bands every 2 minutes	Sávváltás 2 percenként
+For one narrow radio: at the start of each 2-minute slot the dial moves to the next band switched on for this UTC hour. The radio follows when it is under OnAir's control.	Egy szűk sávú berendezésnél minden 2 perces időrés elején a hangoló a következő sávra ugrik, amely ebben az UTC-órában be van kapcsolva. A berendezés követi, ha az OnAir irányítja.
+Coordinated (the same band as other stations)	Koordinált (ugyanaz a sáv, mint más állomásoknál)
+The 20-minute cycle 160, 80, 60, 40, 30, 20, 17, 15, 12, 10 m, one band per 2-minute slot from the hour, as WSJT-X's coordinated hopping. A band you switched off gives its slot to the next one. Your own frequencies are not part of that cycle: with this on they are used only in an hour where no standard band is ticked; switch it off to hop to them in turn.	A 20 perces ciklus: 160, 80, 60, 40, 30, 20, 17, 15, 12, 10 m, sávonként egy 2 perces időrés az óra kezdetétől, a WSJT-X koordinált sávugrásához hasonlóan. A kikapcsolt sáv időrését a következő sáv kapja. A saját frekvenciáid nem részei ennek a ciklusnak: ha ez be van kapcsolva, csak olyan órában használjuk őket, amelyben nincs bejelölt szabványos sáv; kikapcsolva felváltva ugranak rájuk.
+copy down	lemásolás
+Your own frequencies	Saját frekvenciák
+The dial frequency in MHz (upper sideband), for example 14.0910 for a DXpedition. Any frequency from 100 kHz to 1.3 GHz is accepted; one outside the amateur bands or away from the usual dial only gets a warning.	A hangolási frekvencia MHz-ben (felső oldalsáv), például 14,0910 egy DXpedícióhoz. Bármely 100 kHz és 1,3 GHz közötti frekvencia elfogadott; az amatőrsávon kívülit vagy a szokásos hangolástól távolit csak figyelmeztetés jelzi.
+label (optional)	címke (nem kötelező)
+Hop to this frequency (when its mode is the one shown here and the hour is ticked in the table).	Ugrás erre a frekvenciára (ha a mód az itt látható, és az óra be van jelölve a táblázatban).
+RSID heard	RSID hallva
+Finds the tones and bandwidth, or the variant, from the signal and tries them on the decoder. Follows the signal when it changes.	A jelből megtalálja a hangokat és a sávszélességet vagy a változatot, és kipróbálja őket a dekóderen. Követi a jelet, amikor az megváltozik.
+Auto: starts with the receiver	Automatikus: a vevővel együtt indul
+Found: %d tones, %d Hz	Talált: %d hang, %d Hz
+Auto: listening...	Automatikus: hallgatás...
+Advanced##kbd	Speciális##kbd
+The audio frequency of the middle of the signal, 300 .. 3500 Hz from the dial. Click the signal in the spectrum or waterfall to set it: the dial stays where it is.	A jel közepének hangfrekvenciája, 300–3500 Hz a hangolástól. A spektrumban vagy a vízesésben kattints a jelre a beállításhoz: a hangolás ugyanott marad.
+Finds the speed, shift and polarity from the signal and follows it when it changes. Needs about 6 s of signal.	A jelből megtalálja a sebességet, az eltolást és a polaritást, és követi, ha változnak. Kb. 6 s jel kell hozzá.
+Found: %g baud, %g Hz shift, %s	Talált: %g baud, %g Hz eltolás, %s
+reversed	fordított
+normal	normál
+Auto: no RTTY found yet	Automatikus: még nincs RTTY
+Auto: listening for RTTY...	Automatikus: RTTY hallgatása...
+Advanced##rtty	Speciális##rtty
+Reverse	Fordított
+The mark tone is the upper one (normal: the lower one).	A jelző hang a felső (normál: az alsó).
+Weather reports (SYNOP land stations, SHIP ships) found in the text, newest first	A szövegben talált időjárás-jelentések (SYNOP szárazföldi állomások, SHIP hajók), a legújabbak elöl
+Copy reports	Jelentések másolása
+SITOR-A / AMTOR (ARQ) links are monitored too: both stations, repeats dropped. Tested on simulated signals.	A SITOR-A / AMTOR (ARQ) összeköttetéseket is figyeljük: mindkét állomás, az ismétlések kihagyva. Szimulált jelen tesztelve.
+SITOR-A	SITOR-A
+selective call	szelektív hívás
+Save...	Mentés...
+no SITOR-A link heard yet	még nincs SITOR-A összeköttetés
+Never	Soha
+Remove after	Eltávolítás ennyi után
+Take an aircraft off the map and the list this long after its last transmission. Never keeps every aircraft.	Az a repülőgép, amely ennyi idő után sem ad le adást, lekerül a térképről és a listáról. A Soha minden repülőgépet megtart.
+Only aircraft with a position	Csak a pozícióval rendelkező repülőgépek
+Nearby	Közeli
+Band and channels	Sáv és csatornák
+Automatic (needs a start-of-message pattern)	Automatikus (üzenetkezdő minta szükséges)
+2400 bit/s coded, short	2400 bit/s kódolt, rövid
+1200 bit/s coded, short	1200 bit/s kódolt, rövid
+600 bit/s coded, short	600 bit/s kódolt, rövid
+300 bit/s coded, short	300 bit/s kódolt, rövid
+150 bit/s coded, short	150 bit/s kódolt, rövid
+75 bit/s coded, short	75 bit/s kódolt, rövid
+3600 bit/s uncoded	3600 bit/s kódolatlan
+2400 bit/s uncoded	2400 bit/s kódolatlan
+1200 bit/s uncoded	1200 bit/s kódolatlan
+Baud (0 = automatic)	Baud (0 = automatikus)
+Shift Hz (0 = automatic)	Eltolás Hz (0 = automatikus)
+Encrypted traffic stays as bytes; nothing is decrypted.	A titkosított forgalom bájtokként marad; semmi sem kerül visszafejtésre.
+Plain-text channels are shown; encrypted streams only by speed and bit count. Nothing is decrypted.	A nyílt szöveges csatornák látszanak; a titkosított adatfolyamok csak sebesség és bitszám alapján. Semmi sem kerül visszafejtésre.
+Frame structure only: the bit mapping and codes of Link 11 are not public.	Csak a keretszerkezet: a Link 11 bit-kiosztása és kódjai nem nyilvánosak.
+channels on	csatornák bekapcsolva
+Doppler tone offset	Doppler-hangeltolás
+frequency error	frekvenciahiba
+3G-ALE PDUs	3G-ALE PDU-k
+STANAG 5066 D_PDUs	STANAG 5066 D_PDU-k
+tone centre	hang középpontja
+shift	eltolás
+good / bad	jó / rossz
+follow	követés
+no payload heard yet	még nincs hasznos adat
+Alt m	Mag. m
+Climb m/s	Emelkedés m/s
+Batt V	Akk. V
+Sats	Műh.
+waiting for samples	mintákra várakozás
+no payload decoded yet	még nincs dekódolt adat
+frequency	frekvencia
+payload ID	hasznos adat azonosítója
+packet	csomag
+position	pozíció
+altitude	magasság
+climb	emelkedés
+satellites	műholdak
+temperature	hőmérséklet
+battery	akkumulátor
+from you	tőled
+copy sentence	mondat másolása
+copy position	pozíció másolása
+Sentence	Mondat
+Payload IDs	Hasznos adat azonosítók
+Custom fields (v2 bytes 21 to 29)	Egyéni mezők (v2 21–29. bájt)
+Defaults	Alapértékek
+start the receiver to see balloons	indítsd el a vevőt a léggömbök megtekintéséhez
+%zu heard, %d active	%zu hallva, %d aktív
+span search	tartománykeresés
+Tones Hz	Hangok Hz
+Packets / syncs	csomagok / szinkronok
+ (dial)	 (hangoló)
+Horus Binary	Horus Binary
+RTTY	RTTY
+Altitude against time	Magasság az idő függvényében
+Dial channel: spectrum and the tones followed	Hangolt csatorna: spektrum és követett hangok
+Payloads	Hasznos adatok
+CHANNELS	CSATORNÁK
+How many balloons are followed at once (1: the dial channel only).	Hány léggömb követhető egyszerre (1: csak a hangolt csatorna).
+clear list	lista törlése
+SNR of each balloon in 3 kHz. Horus Binary decodes down to about -6 dB, RTTY 100 Bd to about 0 dB.	Az egyes léggömbök S/N-je 3 kHz-ben. A Horus Binary kb. -6 dB-ig, az RTTY 100 Bd kb. 0 dB-ig dekódolódik.
+mirrored (LSB)	tükrözött (LSB)
+Threads	Szálak
+The integrations file could not be read:	Az integrációs fájl nem olvasható:
+Aircraft (ADS-B)	Repülőgépek (ADS-B)
+ACARS	ACARS
+VDL Mode 2	VDL Mode 2
+HFDL	HFDL
+Pagers	Pagerek
+Ships (AIS)	Hajók (AIS)
+DSC	DSC
+Radiosondes	Radioszondák
+GNSS	GNSS
+LoRa and mesh	LoRa és mesh
+Bluetooth	Bluetooth
+Drone Remote ID	Drón Remote ID
+Signals (SARSAT, beacons, ...)	Jelek (SARSAT, jeladók, ...)
+Text messages (Inmarsat-C, Aero, NAVTEX ...)	Szöveges üzenetek (Inmarsat-C, Aero, NAVTEX ...)
+Digital voice calls (who called whom, never audio)	Digitális hanghívások (ki hívott kit, soha nem hang)
+Sub-GHz sensors (readings)	Sub-GHz érzékelők (mérések)
+HF digital and CW decodes	HF digitális és CW dekódolások
+FM and DAB text (now playing)	FM és DAB szöveg (most szól)
+Finished pictures	Kész képek
+Plug-in events	Bővítmény-események
+Finished sessions	Befejezett munkamenetek
+Satellite passes	Műholdas átvonulások
+Time signals	Időjelek
+Receiver status	Vevő állapota
+Publish to an MQTT broker	Közzététel MQTT-szerverre
+OnAir connects only to the broker you type here, and only while this is ticked. There is no default server.	Az OnAir csak az itt megadott szerverhez kapcsolódik, és csak amíg ez be van jelölve. Nincs alapértelmezett szerver.
+Broker address	Szerver címe
+e.g. 192.168.1.20 or broker.example.org	pl. 192.168.1.20 vagy broker.example.org
+Port##mqtt	Port##mqtt
+TLS (encrypted)	TLS (titkosított)
+Client id	Kliensazonosító
+empty: made up at random	üresen: véletlenszerűen készül
+Example:	Példa:
+Placeholders: {family} {type} {sub} {mode} {ident} {freq_mhz} {field:NAME}	Helyőrzők: {family} {type} {sub} {mode} {ident} {freq_mhz} {field:NAME}
+Retain messages (the broker keeps the last one per topic)	Üzenetek megtartása (a szerver témánként az utolsót tárolja)
+Delivery	Kézbesítés
+Home Assistant discovery	Home Assistant felfedezés
+Announces five sensors (last aircraft, vessel, APRS station, pager message, radiosonde) and an online / offline state. The announcements are retained, as Home Assistant expects.	Öt érzékelőt hirdet (utolsó repülőgép, hajó, APRS-állomás, pager-üzenet, radioszonda) és egy online / offline állapotot. A közlemények megmaradnak, ahogy a Home Assistant várja.
+Discovery prefix	Felfedezési előtag
+State topic base	Állapottéma alapja
+Accept commands over MQTT	Parancsok fogadása MQTT-n
+Subscribes to <base>/cmd/<name> and runs the receiver controls: start, stop, frequency (145.5MHz), samplerate, gain, autogain, mode, volume, mute, record (iq, audio, stop). The answer goes to <base>/cmdresult. Receive only: there is no transmit command. Anyone who can publish to your broker can retune this receiver, so give the broker a login.	Feliratkozik a <base>/cmd/<name> témára, és futtatja a vevővezérlőket: start, stop, frequency (145.5MHz), samplerate, gain, autogain, mode, volume, mute, record (iq, audio, stop). A válasz a <base>/cmdresult témába megy. Csak vétel: nincs adási parancs. Bárki, aki a szerverüdre tud publikálni, átállíthatja ezt a vevőt, ezért adj a szervernek bejelentkezést.
+Send a test message	Tesztüzenet küldése
+Post every event to a webhook	Minden eseményt elküld webhookra
+One JSON object per event, posted to the address you give. Sent only while this is ticked.	Eseményenként egy JSON-objektum, a megadott címre küldve. Csak amíg ez be van jelölve.
+Append every event to a JSON-lines file	Minden esemény hozzáfűzése JSON-sorfájlhoz
+a path in a folder you can write to	olyan útvonal, amelyhez írhatsz
+Rotate at (MB, 0 = never)	Forgatás ennyinél (MB, 0 = soha)
+Send a test message##web	Tesztüzenet küldése##web
+Save decoded messages to files	Dekódolt üzenetek mentése fájlba
+Every message OnAir decodes, in every mode, is appended to a file in the folder below: one file per day per mode (for example onair-Inmarsat-C-2026-10-31.jsonl). Each record has the UTC time, mode, sender / id, frequency, signal quality and the message text with all decoded fields.	Minden üzenet, amelyet az OnAir bármely módban dekódol, hozzáfűződik az alábbi mappában lévő fájlhoz: naponta és módonként egy fájl (például onair-Inmarsat-C-2026-10-31.jsonl). Minden rekord tartalmazza az UTC-időt, a módot, a feladót / azonosítót, a frekvenciát, a jelminőséget és az üzenetszöveget minden dekódolt mezővel.
+a folder you can write to	olyan mappa, amelyhez írhatsz
+Use the default	Alapértelmezett használata
+This is separate from the message database and from the UDP output (Settings > Server), which sends over the network and writes no file.	Ez független az üzenetadatbázistól és az UDP-kimenettől (Beállítások > Szerver), amely hálózaton küld, és fájlt nem ír.
+Choose what goes out. Voice entries are call records (who, which talkgroup), never audio. Encrypted traffic is not decoded, so nothing of it goes out.	Válaszd ki, mi menjen ki. A hang-bejegyzések hívásnaplók (ki, melyik csoport), soha nem hang. A titkosított forgalom nincs dekódolva, így abból semmi sem megy ki.
+At most this many events per second (0 = no limit)	Legfeljebb ennyi esemény másodpercenként (0 = nincs korlát)
+Saved messages	Mentett üzenetek
+Dropped (queue full):	Eldobva (sor tele):
+over the rate limit:	a sebességkorlát fölött:
+The password and tokens are stored in the integrations folder of your data folder (readable by you only). They are never put into a log, a message or this window. Nothing is sent to the OnAir map by this window.	A jelszó és a tokenek az adatmappád integrációs mappájában tárolódnak (csak te olvashatod). Soha nem kerülnek naplóba, üzenetbe vagy ebbe az ablakba. Ez az ablak semmit sem küld az OnAir térképnek.
+Integrations	Integrációk
+Send what OnAir decodes to other programs: MQTT (Home Assistant, Node-RED ...), a webhook or a file. Everything is off until you tick it and type the address.	Küldd az OnAir dekódolt adatait más programoknak: MQTT (Home Assistant, Node-RED ...), webhook vagy fájl. Minden ki van kapcsolva, amíg be nem jelölöd és be nem gépeled a címet.
+Save messages	Üzenetek mentése
+MQTT	MQTT
+Webhook and file	Webhook és fájl
+NOW	MOST
+%d min left	%d perc van hátra
+NEXT	KÖVETKEZŐ
+no programme information for this channel in the guide	ehhez a csatornához nincs műsorinformáció az útmutatóban
+OnAir plays television that is streamed over the internet. It comes with no channels: add a playlist (M3U / M3U8) from your provider or another source you are allowed to use, or paste the address of one stream. You are responsible for what you open.	Az OnAir az interneten streamelt televíziót játssza le. Csatornák nélkül érkezik: adj hozzá lejátszólistát (M3U / M3U8) a szolgáltatódtól vagy más, használható forrásból, vagy illessz be egy stream címét. Te felelsz azért, amit megnyitsz.
+Internet TV	Internetes TV
+Opens: playlists (M3U / M3U8, an address or a file); HLS streams (.m3u8, live or on demand, several bitrates, AES-128); MPEG-TS over http or https; udp:// and rtp:// (also multicast).	Megnyitja: lejátszólistákat (M3U / M3U8, címet vagy fájlt); HLS-streamet (.m3u8, élő vagy igény szerinti, több bitráta, AES-128); MPEG-TS http vagy https felett; udp:// és rtp:// (multicast is).
+Not yet: RTSP, DASH, fragmented MP4 (CMAF) HLS. Never: DRM protected streams (Widevine, PlayReady, FairPlay); OnAir tells you and stops.	Még nem: RTSP, DASH, darabolt MP4 (CMAF) HLS. Soha: DRM-védett streamek (Widevine, PlayReady, FairPlay); az OnAir ezt jelzi, és megáll.
+OnAir comes with no channels. You are responsible for what you open; use sources you may watch.	Az OnAir csatornák nélkül érkezik. Te felelsz azért, amit megnyitsz; csak olyan forrásokat használj, amelyeket nézhetsz.
+Free public channels: the community project iptv-org (github.com/iptv-org/iptv) keeps playlists of publicly available streams. This is a text pointer, nothing is fetched from it.	Ingyenes nyilvános csatornák: az iptv-org közösségi projekt (github.com/iptv-org/iptv) nyilvánosan elérhető streamek lejátszólistáit tartja fenn. Ez csak szöveges hivatkozás, onnan semmi sem töltődik le.
+If a stream says 403 or refuses to play, Advanced has User-Agent, Referer and headers. Details: docs/IPTV.md.	Ha egy stream 403-at ad, vagy nem hajlandó lejátszani, a Speciális részben van User-Agent, Referer és fejlécek. Részletek: docs/IPTV.md.
+A playlist address is added to your lists and its channels shown on the right. A single stream (HLS .m3u8, MPEG-TS over http, udp:// or rtp://, also multicast) starts playing.	A lejátszólista címe a listáidhoz kerül, és csatornái jobb oldalt látszanak. Egyetlen stream (HLS .m3u8, MPEG-TS http felett, udp:// vagy rtp://, multicast is) lejátszása azonnal indul.
+Matched to the channels by their tvg-id. The playlist often names its own guide; it is filled in for you.	A csatornákhoz a tvg-id alapján párosítjuk. A lejátszólista gyakran megad saját útmutatót; ezt automatikusan kitöltjük.
+One per line, Name: value. For example Authorization or Cookie, if your provider gives you one.	Soronként egy, Név: érték formában. Például Authorization vagy Cookie, ha a szolgáltatód ad ilyet.
+By default OnAir refuses an https server whose certificate does not verify (self-signed, expired, wrong name) and shows the reason. Tick this to open it anyway.	Alapértelmezés szerint az OnAir elutasít egy https-szervert, amelynek tanúsítványa nem ellenőrizhető (öntanúsított, lejárt, rossz név), és megmutatja az okot. Jelöld be, ha mégis meg akarod nyitni.
+Pick a channel in the list on the right, or add a playlist or a stream address above.	Válassz csatornát a jobb oldali listából, vagy adj hozzá fent lejátszólistát vagy stream-címet.
+Press the ? button for what is supported and where to find free public channels.	A ? gombbal megtudhatod, mi támogatott, és hol találsz ingyenes nyilvános csatornákat.
+No channels yet. Add a playlist on the left.	Még nincsenek csatornák. Adj hozzá bal oldalon lejátszólistát.
+Set the receiver position (Settings) to see the satellites above you.	Állítsd be a vevő pozícióját (Beállítások), hogy lásd a feletted lévő műholdakat.
+No Iridium elements in the TLE files: download them in View > Passes (the Iridium group), or paste them there.	A TLE-fájlokban nincsenek Iridium-elemek: töltsd le őket a Nézet > Átvonulások részben (az Iridium csoport), vagy illeszd be ide.
+Iridium satellites above the horizon (grey: not heard, green: identified)	Iridium-műholdak a horizont felett (szürke: nem hallott, zöld: azonosítva)
+Receiver frequency error from the satellites:	Vevő frekvenciahibája a műholdakból:
+The common offset between the measured and the predicted Doppler of the identified satellites: a free frequency calibration at 1.6 GHz.	Az azonosított műholdak mért és előrejelzett Doppler-értéke közötti közös eltolás: ingyenes frekvenciakalibráció 1,6 GHz-en.
+Listening: a satellite is identified after a few ring alerts spread over 20 seconds or more.	Hallgatás: egy műhold néhány, legalább 20 másodpercen át szétosztott csengőjelzés után azonosítódik.
+none identified yet	még nincs azonosítva
+Header #	Fejléc #
+Fit	Illeszkedés
+probably	valószínűleg
+below horizon	horizont alatt
+Every ring alert with a position as a point, for Google Earth (KML) or a GPS app (GPX)	Minden csengőjelzés pozícióval, pontként, Google Earth (KML) vagy GPS-alkalmazás (GPX) számára
+Pager	Pager
+Show the ACARS messages carried in short burst data here instead of the pager messages	Itt a pager-üzenetek helyett a rövid burst-adatban szállított ACARS-üzenetek jelennek meg
+ACARS in short burst data (%llu packets)	ACARS rövid burst-adatban (%llu csomag)
+The ACARS screen (Iridium tabs) has the filters, the aircraft list and copy / save.	Az ACARS-képernyő (Iridium-fülek) tartalmazza a szűrőket, a repülőgéplistát és a másolást / mentést.
+Ring alerts	Csengőjelzések
+SBD	SBD
+Sky	Égbolt
+Emergency warning: the broadcaster has set the alert start flag (TMCC)	Vészjelzés: az adó beállította a riasztás kezdő jelzőt (TMCC)
+Each station whose beacon was valid since the receiver started: last heard, beacon frames and best SNR.	Minden olyan állomás, amelynek jeladója érvényes volt a vevő indítása óta: utoljára hallott, jeladókeretek és legjobb S/N.
+callsign	hívójel
+last heard	utoljára hallva
+beacons	jeladók
+best SNR	legjobb S/N
+s ago	másodperce
+Auto-save pictures	Képek automatikus mentése
+Saves each picture as a PNG once every layer of its burst is received, into the data folder under kait, named by the time it was saved.	Minden képet PNG-ként ment, amint a burst minden rétege megérkezett, az adatmappába a kait alá, a mentés idejéről elnevezve.
+Before you use voice keys	Mielőtt használod a hangkulcsokat
+Not now	Most nem
+Passphrase	Jelmondat
+Your keys are locked with a passphrase. Type it to unlock them. Until then nothing is decrypted.	A kulcsaid jelmondattal vannak zárolva. Gépeld be a feloldáshoz. Addig semmi sincs visszafejtve.
+Your keys are locked: the key file could not be opened with this computer's keychain.	A kulcsaid zárolva vannak: a kulcsfájl nem nyitható meg ennek a gépnek a kulcstárolójával.
+Unlock	Feloldás
+Name##k	Név##k
+Protocol##k	Protokoll##k
+Algorithm##k	Algoritmus##k
+Hytera privacy is not an ETSI standard: the method follows the open-source DSD-FME. Enter your own key. It is checked against DSD-FME's algorithm only, not yet against a live Hytera call, and the DMR receiver does not apply it to live audio yet.	A Hytera-titkosítás nem ETSI-szabvány: a módszer a nyílt forrású DSD-FME-t követi. Add meg a saját kulcsodat. Csak a DSD-FME algoritmusához ellenőrzött, élő Hytera-híváshoz még nem, és a DMR-vevő az élő hangra még nem alkalmazza.
+Key (hex)	Kulcs (hex)
+Reveal##keyform	Megjelenítés##keyform
+Use this key for calls with (optional)	Ezt a kulcsot használd ezekhez a hívásokhoz (nem kötelező)
+Leave blank to match any. A call that carries a key id uses only the keys with that id.	Üresen hagyva bármelyikre illik. A kulcsazonosítót hordozó hívás csak az azonos azonosítójú kulcsokat használja.
+Key id##k	Kulcsazonosító##k
+Algorithm id (e.g. 0x84)##k	Algoritmusazonosító (pl. 0x84)##k
+Talkgroup##k	Csoport##k
+Unit / radio id##k	Egység / rádióazonosító##k
+NAC (P25)##k	NAC (P25)##k
+Colour code (DMR)##k	Színkód (DMR)##k
+Enabled##keyform	Engedélyezve##keyform
+Save key	Kulcs mentése
+Delete the key	Kulcs törlése
+This cannot be undone.	Ez nem vonható vissza.
+Delete ALL voice keys?	Minden hangkulcs törlése?
+Every key is removed from this computer. Export them first if you want a copy.	Minden kulcs törlődik erről a gépről. Ha másolatot szeretnél, előbb exportáld őket.
+Delete all keys	Összes kulcs törlése
+This is an OnAir export locked with a passphrase. Type it to see what is inside.	Ez jelmondattal zárolt OnAir-export. Gépeld be, hogy lásd a tartalmát.
+to import	importálandó
+already there	már megvan
+problems	problémák
+Keys are shown masked. Nothing is imported until you press Import.	A kulcsok takarva jelennek meg. Semmi sem importálódik, amíg meg nem nyomod az Importálás gombot.
+No keys found in that file. Columns: name,protocol,algorithm,key,keyid,algid,talkgroup,unit,nac,cc,enabled	Nincs kulcs ebben a fájlban. Oszlopok: name,protocol,algorithm,key,keyid,algid,talkgroup,unit,nac,cc,enabled
+Import	Importálás
+Set a passphrase first.	Előbb adj meg jelmondatot.
+Locked with a passphrase (.oavk)	Jelmondattal zárolva (.oavk)
+Plain text CSV (not protected)	Sima szöveges CSV (nincs védve)
+Passphrase (8 or more characters)	Jelmondat (legalább 8 karakter)
+Algorithm	Algoritmus
+Key id	Kulcsazonosító
+Talkgroup / ID / NAC / CC	Csoport / azonosító / NAC / CC
+Key	Kulcs
+Hide	Elrejtés
+Reveal	Megjelenítés
+Voice keys	Hangkulcsok
+protected by a passphrase	jelmondattal védve
+protected by the 	a(z)  védi
+If you reset or wiped the keychain, the old key file cannot be opened any more. You can move it aside (it is kept as keys.oavk.discarded) and start a new store.	Ha visszaállítottad vagy törölted a kulcstárolót, a régi kulcsfájl többé nem nyitható meg. Félre helyezheted (megőrzi a keys.oavk.discarded néven), és új tárolót kezdhetsz.
+Move the old key file aside	A régi kulcsfájl félretétele
+OnAir decrypts a call only with a key you add here. A call that names a key id uses only keys with that id; a call that does not is tried against your enabled keys for its protocol, in this order. OnAir never searches for a key.	Az OnAir csak az itt hozzáadott kulccsal fejt vissza hívást. Ha a hívás kulcsazonosítót nevez meg, csak az azonos azonosítójú kulcsokat használja; ha nem, a protokollhoz engedélyezett kulcsokat próbálja ebben a sorrendben. Az OnAir soha nem keres kulcsot.
+Choose a passphrase	Válassz jelmondatot
+This system has no keychain OnAir can use, so your keys are locked with a passphrase you type each time OnAir starts. If you forget it the keys cannot be recovered.	Ez a rendszer nem rendelkezik olyan kulcstárolóval, amelyet az OnAir használhat, ezért a kulcsaid olyan jelmondattal vannak zárolva, amelyet minden indításkor be kell gépelned. Ha elfelejted, a kulcsok nem állíthatók helyre.
+Set passphrase	Jelmondat beállítása
+Add key...	Kulcs hozzáadása...
+Lock now	Zárolás most
+Remove the keys from memory. Nothing is decrypted until you unlock them again.	A kulcsok törlése a memóriából. Addig semmi sem fejtődik vissza, amíg újra fel nem oldod őket.
+Check keys...	Kulcsok ellenőrzése...
+Voice keys...	Hangkulcsok...
+Encrypted calls are decrypted only with a key you add yourself.	A titkosított hívásokat csak a saját magad által hozzáadott kulccsal fejtjük vissza.
+Network time: %s	Hálózati idő: %s
+Locomotive code: %s, serial: %s	Mozdonykód: %s, sorozatszám: %s
+Cab end (raw): %s	Vezetőfülke vége (nyers): %s
+Auto tries every channel width. The 1523 kHz width needs a sample rate of 2 Msps or more.	Az automatikus minden csatornaszélességet kipróbál. Az 1523 kHz szélességhez legalább 2 Msps mintavételi frekvencia kell.
+Hop pattern	Ugrási minta
+Counter	Számláló
+Your name on the map (optional)	A neved a térképen (nem kötelező)
+empty = anonymous	üresen = névtelen
+This is what will be sent: name = %s	Ez lesz elküldve: név = %s
+(none, anonymous)	(nincs, névtelen)
+Use 2 to 24 characters.	Használj 2–24 karaktert.
+Use only letters, digits, spaces and _ - . in the name.	A névben csak betűket, számjegyeket, szóközöket és _ - . karaktereket használj.
+The name cannot be a web address or e-mail address.	A név nem lehet webcím vagy e-mail-cím.
+That name is not allowed. Please choose another.	Ez a név nem engedélyezett. Válassz másikat.
+This name is public. It is shown on every icon you were the last to hear, and people can search for it on the map. Leave it empty to stay anonymous.	Ez a név nyilvános. Minden ikonon megjelenik, amelyet utoljára hallottál, és az emberek kereshetnek rá a térképen. Hagyd üresen, ha névtelen akarsz maradni.
+Use this name	Ezt a nevet használom
+Stay anonymous	Maradok névtelen
+Sending as: %s	Küldés ezen a néven: %s
+Your name on the map: anonymous	A neved a térképen: névtelen
+Your name on the map:	A neved a térképen:
+Optional and public: a name shown on the icons you were the last to hear. Empty = anonymous.	Nem kötelező és nyilvános: név, amely azokon az ikonokon látszik, amelyeket utoljára hallottál. Üresen = névtelen.
+Share ham contacts on the map	Amatőr kapcsolatok megosztása a térképen
+Decoded FT8, FT4 and WSPR contacts and the QSOs you log: the callsigns, the mode, the band and the time, drawn at the centre of each station's locator square. Off until you choose it.	A dekódolt FT8, FT4 és WSPR kapcsolatok, valamint a rögzített QSO-k: a hívójelek, a mód, a sáv és az idő, minden állomás lokátornégyzetének közepén. Addig ki van kapcsolva, amíg nem választod.
+Ham contacts: use 6-character locators (about 5 x 2.5 km)	Amatőr kapcsolatok: 6 karakteres lokátorok használata (kb. 5 x 2,5 km)
+By default a contact is drawn at the centre of its 4-character square (about 110 x 55 km). This draws it at the centre of the 6-character square instead. Your own position is never sent more precisely than your locator.	Alapértelmezés szerint a kapcsolat a 4 karakteres négyzet közepén jelenik meg (kb. 110 x 55 km). Ez a 6 karakteres négyzet közepére rajzolja. A saját pozíciód soha nem küldjük pontosabban, mint a lokátorod.
+When this is on, the amateur radio contacts you decode (FT8, FT4, WSPR) and the QSOs you log are sent to map.on-air.dev for the public map: the callsigns of both stations, the mode, the band and frequency, the time, and where each station is as the centre of its locator square (4 characters, about 110 x 55 km, unless you choose 6). Your own station is drawn at your locator square, never at an exact location. Logbook notes, signal reports, your QRZ or other account details and your receiver location are not sent. Callsigns are public information, but this is your choice: it needs "Send data to map server" to be on as well, repeats are sent once, and you can turn it off at any time in the Server menu.	Ha ez be van kapcsolva, a dekódolt amatőr kapcsolatok (FT8, FT4, WSPR) és a rögzített QSO-k elküldésre kerülnek a map.on-air.dev címre a nyilvános térképhez: mindkét állomás hívójele, a mód, a sáv és frekvencia, az idő, és az, hogy hol van minden állomás a lokátornégyzete közepén (4 karakter, kb. 110 x 55 km, hacsak nem a 6-ot választod). A saját állomásod a lokátornégyzetedben jelenik meg, soha nem pontos helyen. A naplójegyzetek, a jelentések, a QRZ- vagy más fiókadataid és a vevőd helye nem kerül elküldésre. A hívójelek nyilvános információk, de ez a te döntésed: a „Adatok küldése a térképszervernek” opciónak is be kell lennie kapcsolva, az ismétlések egyszer mennek el, és bármikor kikapcsolhatod a Szerver menüben.
+Share ham contacts	Amatőr kapcsolatok megosztása
+When this is on, positions decoded from the signals you receive are sent to map.on-air.dev so they can appear on the public map. Catalogue satellite orbits, your receiver location, drone operator locations, privacy-flagged FLARM aircraft, and the built-in test signal are not sent. Your name is not sent unless you choose to type one under Server > Your name on the map; if you do, it is public, shown on the icons you were the last to hear, and searchable. You can turn this off at any time from Server.	Ha ez be van kapcsolva, a vett jelekből dekódolt pozíciók elküldésre kerülnek a map.on-air.dev címre, hogy megjelenhessenek a nyilvános térképen. Nem kerülnek elküldésre a katalógusos műholdpályák, a vevőd helye, a drónkezelők helyei, az adatvédelmi jelzéssel ellátott FLARM-repülőgépek és a beépített tesztjel. A neved csak akkor kerül elküldésre, ha a Szerver > A neved a térképen alatt megadod; ha megadod, nyilvános lesz, az utoljára hallott ikonokon látszik, és kereshető. Bármikor kikapcsolhatod a Szerverből.
+Send positions	Pozíciók küldése
+No, do not ask again	Nem, ne kérdezd újra
+Connecting to server…	Kapcsolódás a szerverhez…
+Retrying connecting with server	Újrapróbálkozás a szerverhez való kapcsolódással
+Map sharing paused while transmitting	A térkép-megosztás szünetel adás közben
+Send data to map server	Adatok küldése a térképszervernek
+The map is at map.on-air.dev	A térkép a map.on-air.dev címen található
+Send decoded positions to the public map	Dekódolt pozíciók küldése a nyilvános térképre
+connecting	kapcsolódás
+retrying	újrapróbálkozás
+Point antenna rotator	Antennaforgató irányítása
+From me:	Tőlem:
+My location not set - click to set it	A helyzetem nincs beállítva – kattints a beállításhoz
+Settings > Location: the position shown on every map, with the distance to what you receive.	Beállítások > Hely: az összes térképen látszó pozíció, a vett állomásoktól mért távolsággal.
+Pointer:	Mutató:
+Remove the plotted aircraft, ground stations and lines from the map (the decoded lists are emptied too).	A térképről eltávolítja a berajzolt repülőgépeket, földi állomásokat és vonalakat (a dekódolt listák is kiürülnek).
+Weather picture	Időjárási kép
+The Meteor-M or GOES picture being received, placed on the map from the satellite's orbit	A vett Meteor-M vagy GOES kép, a műhold pályája alapján a térképre helyezve
+opacity %.2f	átlátszatlanság %.2f
+Export GeoTIFF + KML	GeoTIFF + KML exportálása
+Writes the picture as a GeoTIFF (EPSG:4326), a KML ground overlay and the PNG into <data folder>/weather-overlay	A képet GeoTIFF-ként (EPSG:4326), KML földi rávetítésként és PNG-ként írja a <data folder>/weather-overlay mappába
+Advanced##wxadv	Speciális##wxadv
+swath km	sáv km
+clock shift s	órakorrekció s
+mirror left/right	tükrözés balra/jobbra
+longitude E	hosszúság K
+disk width %	korong szélessége %
+No sea distress incident. A DSC distress alert, an AIS-SART, MOB or EPIRB-AIS opens one; AIS positions, NAVTEX and ships nearby join it by themselves.	Nincs tengeri vészeset. Egy DSC-vészjelzés, AIS-SART, MOB vagy EPIRB-AIS nyit ilyet; az AIS-pozíciók, a NAVTEX és a közeli hajók maguktól csatlakoznak hozzá.
+Closed incident	Lezárt eset
+INCIDENT	ESET
+From you	Tőled
+Set the receiver position (Settings) to see distance and bearing.	Állítsd be a vevő pozícióját (Beállítások), hogy lásd a távolságot és az irányt.
+No position yet: neither the call nor AIS gave one.	Még nincs pozíció: sem a hívás, sem az AIS nem adott meg egyet.
+DSC and AIS positions differ by	A DSC- és AIS-pozíciók eltérése
+AIS age	AIS kora
+Nature	Jelleg
+DSC calls	DSC-hívások
+relays	továbbítások
+acknowledged by	nyugtázta
+Device	Eszköz
+Vessels nearby (they can help)	Közeli hajók (segíthetnek)
+Vessel	Hajó
+Closest approach	Legközelebbi megközelítés
+Timeline	Idővonal
+about to start	hamarosan kezdődik
+in %d min	%d perc múlva
+in %d h %d min	%d óra %d perc múlva
+Each station sends for ten minutes every four hours. Set your position (View > Map) to see the nearest ones and when they send.	Minden állomás négyóránként tíz percen át ad. Állítsd be a pozíciódat (Nézet > Térkép), hogy lásd a legközelebbieket és azt, mikor adnak.
+No station on this frequency in the list.	Ezen a frekvencián nincs állomás a listában.
+Next from your nearest stations: %s (%c), %s.	Következő a legközelebbi állomásaidtól: %s (%c), %s.
+Stations and times come from a community list and may be out of date. Range is usually about 400 nautical miles.	Az állomások és az időpontok közösségi listából származnak, és elavulhatnak. A hatótávolság általában kb. 400 tengeri mérföld.
+No NAVTEX message yet.	Még nincs NAVTEX-üzenet.
+Nearest stations###navnear	Legközelebbi állomások###navnear
+A ship list or coast station list as CSV / TXT / TSV (for example from yaddnet.org, saved by you): MMSI, name, call sign, country, and for coast stations latitude and longitude, or a position in degrees and minutes. Delimiter and columns are found automatically; the list is merged into the local table.	Hajólista vagy parti állomáslista CSV / TXT / TSV formában (például a yaddnet.org oldalról, általad mentve): MMSI, név, hívójel, ország, parti állomásoknál szélesség és hosszúság, vagy pozíció fok és perc formában. Az elválasztót és az oszlopokat automatikusan felismerjük; a lista beolvad a helyi táblázatba.
+known stations	ismert állomások
+No column of 9-digit MMSI numbers was found in this file.	Ebben a fájlban nem találtunk 9 jegyű MMSI-számokat tartalmazó oszlopot.
+tab	tabulátor
+semicolon	pontosvessző
+bar	függőleges vonal
+spaces	szóközök
+comma	vessző
+separator	elválasztó
+header row found	fejlécsor megtalálva
+no header row	nincs fejlécsor
+stations	állomások
+new	új
+updated	frissítve
+with position	pozícióval
+copy MMSI	MMSI másolása
+Listen on %.1f kHz USB##dschf%d	Hallgatás %.1f kHz USB-n##dschf%d
+Opens the General receiver in USB on this frequency. The call may name one frequency for each direction.	Megnyitja az Általános vevőt USB módban ezen a frekvencián. A hívás minden irányhoz egy frekvenciát nevezhet meg.
+save PNG	PNG mentése
+clear picture##faxclr	kép törlése##faxclr
+start now##faxnow	indítás most##faxnow
+Starts a picture at the current line, without phasing. Line it up with the phase control.	Kezdi a képet az aktuális sortól, fázisbeállítás nélkül. Igazítsd a fázisvezérlővel.
+stop##faxstop	leállítás##faxstop
+Ends the picture being drawn.	Befejezi a rajzolt képet.
+rotate	forgatás
+90 right##faxrr	90 fok jobbra##faxrr
+Turn the picture 90 degrees clockwise (key ]). Applies to the picture on the screen and to the PNGs saved from now on; the setting is remembered.	A képet 90 fokkal forgatja óramutató járásával egyezően (billentyű: ]). A képernyőn lévő képre és a mostantól mentett PNG-kre vonatkozik; a beállítás megmarad.
+90 left##faxrl	90 fok balra##faxrl
+Turn the picture 90 degrees counter-clockwise (key [).	A képet 90 fokkal forgatja óramutató járásával ellentétesen (billentyű: [).
+180##faxr2	180 fok##faxr2
+phase	fázis
+Slides the whole picture sideways, wrapping round, like the phase control of other fax programs. Use it when the black bar of the left margin sits in the middle. Shown at once and applied to the PNGs you save.	Az egész képet oldalirányban tolja, körbefordulva, mint más faxprogramok fázisvezérlője. Akkor használd, ha a bal margó fekete sávja a közepén van. Azonnal megjelenik, és a mentett PNG-kre is alkalmazódik.
+auto##faxpha	automatikus##faxpha
+Finds the darkest vertical bar and moves it to the left edge.	Megkeresi a legsötétebb függőleges sávot, és a bal szélre helyezi.
+reset##faxphr	visszaállítás##faxphr
+Stopped following: you tuned by hand.	A követés leállt: kézzel hangoltál.
+Stopped following: the receiver was stopped.	A követés leállt: a vevő le lett állítva.
+No broadcast listed for this choice.	Ehhez a választáshoz nincs adás felsorolva.
+Next: %s %s at %02d:%02d UTC, in %lld min.	Következő: %s %s %02d:%02d UTC-kor, %lld perc múlva.
+Receiving: %s %s.	Vétel: %s %s.
+Follow the schedule	Követés az ütemterv szerint
+Tunes two minutes before each broadcast of the region or station and receives it. Charts are kept by the autosave. A chart under way is never interrupted. Tuning by hand or Stop ends it.	Két perccel minden, a régióhoz vagy állomáshoz tartozó adás előtt hangol, és fogadja azt. A térképeket az automatikus mentés őrzi. A folyamatban lévő térképet soha nem szakítja meg. A kézi hangolás vagy a Leállítás véget vet neki.
+Any station	Bármely állomás
+heard only	csak hallott
+trails	nyomok
+names	nevek
+search MMSI, name, country	keresés MMSI, név, ország alapján
+positions kept	megőrzött pozíciók
+ago	ezelőtt
+not heard yet	még nem hallott
+distress	vészhelyzet
+No bookmarks yet. Press the star by the frequency to keep this one.	Még nincsenek könyvjelzők. Nyomd meg a csillagot a frekvencia mellett, hogy eltedd ezt.
+Add all (keep both)	Mind hozzáadása (mindkettő megmarad)
+Skip the ones I have	Azok kihagyása, amelyek már megvannak
+Replace mine with the file's	Sajátjaim cseréje a fájlban lévőkre
+Fill in what mine is missing	Ami hiányzik a sajátjaimból, azt kitöltöm
+Could not read 	Nem sikerült olvasni 
+Reads OnAir memories (JSON or CSV), SDR++ Frequency Manager, SDR# frequency lists, CHIRP CSV, plain frequency CSV files or 'frequency,name' lines. You see what is new and what you have already before anything is added.	Beolvassa az OnAir-memóriákat (JSON vagy CSV), az SDR++ Frequency Managert, az SDR# frekvencialistákat, a CHIRP CSV-t, a sima frekvencia-CSV-fájlokat vagy a „frequency,name” sorokat. Mielőtt bármi hozzáadódik, látod, mi az új és mi van már meg.
+Export as...	Exportálás...
+Writes the memories of the lists that are switched on. CHIRP and SDR# files keep repeater offsets, tones and the demodulator; OnAir files keep everything.	A bekapcsolt listák memóriáit írja ki. A CHIRP- és SDR#-fájlok megőrzik az ismétlő-eltolásokat, a hangokat és a demodulátort; az OnAir-fájlok mindent megőrznek.
+lines had no frequency and are left out	sorban nem volt frekvencia, ezeket kihagyjuk
+Same frequency and mode	Azonos frekvencia és mód
+Tick all	Mind bejelölése
+Untick the ones I have	A meglévők jelölésének megszüntetése
+have it	már megvan
+Added %zu, merged %zu, left out %zu.	Hozzáadva %zu, egyesítve %zu, kihagyva %zu.
+My lists	Saját listáim
+A list is a group of memories. Switched-off lists are hidden from the panel and the quick-tune bar.	A lista memóriák csoportja. A kikapcsolt listák nem látszanak a panelen és a gyorshangoló sávban.
+That name is taken or empty.	Ez a név foglalt vagy üres.
+No lists yet: give memories a group, or add a built-in list below.	Még nincsenek listák: adj a memóriáknak csoportot, vagy adj hozzá lent egy beépített listát.
+Add built-in list...	Beépített lista hozzáadása...
+Nothing in the data for that list and region.	Nincs adat ehhez a listához és régióhoz.
+Bookmark stored.	Könyvjelző mentve.
+Bookmark removed.	Könyvjelző eltávolítva.
+Listen to this too	Ezt is hallgasd meg
+Coverage from direct receptions (1 km cells)	Lefedettség közvetlen vételekből (1 km-es cellák)
+no direct reception with a position yet	még nincs közvetlen vétel pozícióval
+cells	cellák
+SNR median / best	S/N medián / legjobb
+Margin	Tartalék
+Direct messages are readable only with your own node key (Voice keys window). Others show as encrypted for the recipient.	A közvetlen üzenetek csak a saját csomópont-kulcsoddal olvashatók (Hangkulcsok ablak). Másoknak titkosítottként látszanak a címzett számára.
+no direct message heard yet	még nincs közvetlen üzenet
+Watch this node	Csomópont figyelése
+Sample jumps undone to get the CRC right: the radio dropped samples inside this frame. 0 = none.	Mintaugrások visszavonva, hogy a CRC stimmeljen: a rádió mintákat ejtett ebben a keretben. 0 = nincs.
+Topology	Topológia
+Share	Megosztás
+Per min	Percenként
+Node watch (right-click a node in the node table to watch it)	Csomópont-figyelés (jobb klikk egy csomóponton a csomóponttáblázatban a figyeléshez)
+silent after (h, 0 off)##mw	néma ennyi után (ó, 0 ki)##mw
+battery below (%, 0 off)##mw	akkumulátor ennyi alatt (%, 0 ki)##mw
+new node within (km, 0 off)##mw	új csomópont ennyi km-en belül (km, 0 ki)##mw
+%zu nodes watched. The alerts are the automations Mesh node silent, Mesh node battery low and New mesh node near me (off until you switch them on).	%zu csomópont figyelve. A riasztásokat a következő automatizálások adják: Mesh node silent, Mesh node battery low és New mesh node near me (amíg be nem kapcsolod, ki vannak kapcsolva).
+LoRaWAN packet forwarder (receive only)	LoRaWAN csomagtovábbító (csak vétel)
+Forward LoRaWAN uplinks to my network server##lwf	LoRaWAN-feltöltések továbbítása a saját hálózati szerveremnek##lwf
+Semtech UDP packet forwarder: the uplinks OnAir hears go to your own gateway entry on ChirpStack or The Things Network (register a gateway with the EUI below). Downlinks are never transmitted.	Semtech UDP csomagtovábbító: az OnAir által hallott feltöltések a saját átjáró-bejegyzésedhez mennek a ChirpStacken vagy a The Things Networkön (regisztrálj egy átjárót az alábbi EUI-val). Letöltések soha nem kerülnek adásra.
+gateway EUI, 16 hex digits	átjáró EUI, 16 hexa számjegy
+%llu sent, %llu acknowledged, keep-alive %llu / %llu%s%s	%llu elküldve, %llu nyugtázva, életjel %llu / %llu%s%s
+queued	sorban
+sent, waiting for the ACK	elküldve, nyugtára várunk
+delivered	kézbesítve
+no ACK	nincs nyugta
+Join MeshCore again	Csatlakozás újra a MeshCore-hoz
+Join MeshCore	Csatlakozás a MeshCore-hoz
+The name in your adverts and in front of your channel messages	A neved a hirdetéseidben és a csatornaüzeneteid előtt
+key	kulcs
+Your public key (the first byte is your path hash):	A nyilvános kulcsod (az első bájt az útvonal-hashed):
+Arm transmit	Adás élesítése
+Nothing goes on the air until this is on. It is off at every start of OnAir.	Semmi sem kerül adásba, amíg ez be nincs kapcsolva. Az OnAir minden indításakor ki van kapcsolva.
+with	ezzel
+half duplex: the receiver pauses while it sends	félduplex: a vevő szünetel, amíg ad
+the receiver keeps listening	a vevő továbbra is hallgat
+Airtime, last hour	Adásidő, az elmúlt óra
+Counted by OnAir since it started; the limit is the band's, not OnAir's. Nothing is blocked.	Az OnAir az indítása óta számolja; a korlát a sávé, nem az OnAir-é. Semmi sem blokkolódik.
+over the duty-cycle limit of this band: stop sending	a sáv kitöltési tényező korlátján felül: hagyd abba az adást
+Airtime, last hour:	Adásidő, az elmúlt óra:
+ (no duty-cycle limit for this frequency in OnAir's table: check your local rules)	(ehhez a frekvenciához nincs kitöltési korlát az OnAir táblázatában: ellenőrizd a helyi szabályokat)
+, receiver paused	, a vevő szünetel
+frames waiting: arm transmit to send them	keretek várnak: élesítsd az adást a küldésükhöz
+Advanced##mcadv	Speciális##mcadv
+Path hash	Útvonal-hash
+Bytes per repeater in the path of the floods you start. 1 is the default; some regions use 2 or 3 (their preset says so)	Bájtok ismétlőnként az általad indított elárasztások útvonalában. Az 1 az alapértelmezés; egyes régiók 2 vagy 3 értéket használnak (az előbeállításuk ezt mondja)
+Repeater mode	Ismétlő mód
+repeated	ismételve
+Position in adverts	Pozíció a hirdetésekben
+Show the private key	A privát kulcs megjelenítése
+Anyone with this key can read your messages and send as you. It never leaves this computer unless you copy it.	Aki ismeri ezt a kulcsot, olvashatja az üzeneteidet és küldhet a neved alatt. Soha nem hagyja el ezt a gépet, hacsak nem másolod ki.
+none yet (Join MeshCore makes one)	még nincs (a Csatlakozás a MeshCore-hoz létrehoz egyet)
+import: the 64 byte private key in hex	importálás: a 64 bájtos privát kulcs hexában
+imported	importálva
+Remove the channel	Csatorna eltávolítása
+#name or channel name	#név vagy csatornanév
+key (hex or base64; none for #name)	kulcs (hex vagy base64; #névhez nincs)
+Add channel	Csatorna hozzáadása
+a channel with that name is already there	ilyen nevű csatorna már van
+Contacts	Kapcsolatok
+none heard yet: a node shows here when its advert is heard	még nem hallott: egy csomópont itt jelenik meg, amikor a hirdetését halljuk
+hops	ugrás
+no route yet: messages flood	még nincs útvonal: az üzenetek elárasztanak
+route: 	útvonal: 
+ hops	ugrás
+no route: flood	nincs útvonal: elárasztás
+ hops, direct	ugrás, közvetlen
+Reset route	Útvonal visszaállítása
+Remove contact	Kapcsolat eltávolítása
+attempt(s)	próbálkozás
+no messages on this channel yet	még nincs üzenet ebben a csatornán
+no messages with this contact yet	még nincs üzenet ezzel a kapcsolattal
+type a message, Enter sends	írj üzenetet, az Enter elküldi
+Join MeshCore first: it makes your identity	Előbb csatlakozz a MeshCore-hoz: ez hozza létre az azonosítódat
+Send advert	Hirdetés küldése
+Tell the mesh who you are (flood: repeaters pass it on). Others add you to their contacts from it	Közöld a hálózattal, ki vagy (elárasztás: az ismétlők továbbítják). Mások ebből adnak hozzá a kapcsolataikhoz
+Advert to neighbours	Hirdetés a szomszédoknak
+A zero-hop advert: only the nodes that hear you directly	Nulla ugrásos hirdetés: csak azok a csomópontok kapják, amelyek közvetlenül hallanak
+Pass reports##metpass	Átvonulási jelentések##metpass
+No passes yet. A pass is written when frames stop for a minute.	Még nincsenek átvonulások. Egy átvonulás akkor íródik, amikor a keretek egy percre megszakadnak.
+Gaps	Hiányok
+Against similar passes	Hasonló átvonulásokhoz viszonyítva
+As received	Ahogy érkezett
+Contrast stretch	Kontraszt-kiterjesztés
+Thermal colours	Hőkép-színek
+Stretch + brighten	Kiterjesztés + világosítás
+Calls followed from this capture	Ebből a felvételből követett hívások
+Caller	Hívó
+Slot	Időrés
+Input %.0f Hz, centre %.4f MHz. Traffic channels inside the capture are followed as FM; nothing encrypted is decoded.	Bemenet %.0f Hz, középfrekvencia %.4f MHz. A felvételen belüli forgalmi csatornákat FM-ként követjük; titkosítottat nem fejtünk vissza.
+Waterfall and detector resolution. A larger FFT separates the echo from the beacon line more finely and shows fainter pings, a smaller one follows short pings in time more closely. Restarts the detector.	Vízesés- és detektorfelbontás. Nagyobb FFT finomabban választja el a visszhangot a jeladóvonaltól, és halványabb jeleket mutat; a kisebb időben szorosabban követi a rövid jeleket. Újraindítja a detektort.
+Analysis bandwidth around the centre. A narrower one lowers the noise, a wider one finds the beacon further from the centre. Restarts the detector.	Elemzési sávszélesség a középfrekvencia körül. A keskenyebb csökkenti a zajt, a szélesebb a középponttól távolabbi jeladót is megtalálja. Újraindítja a detektort.
+Satellites seen in the GRAVES radar's reflection: lines that last longer than a meteor and sweep in Doppler, named from the bistatic Doppler curve of every satellite with known elements (Dijon to your location).	A GRAVES radar visszaverődésében látott műholdak: a meteornál hosszabban tartó, Dopplerben húzódó vonalak, minden ismert elemekkel rendelkező műhold kétstatikus Doppler-görbéjéből elnevezve (Dijon a te helyedig).
+echoes	visszhangok
+named	elnevezve
+No orbital elements yet: open View > Passes once to download them.	Még nincsenek pályaelemek: egyszer nyisd meg a Nézet > Átvonulások részt a letöltéshez.
+or a neighbour	vagy egy szomszéd
+NavIC L5, 1176.45 MHz. Needs an L5 antenna, and the satellites are receivable around India only. Checked on simulated signals only.	NavIC L5, 1176,45 MHz. L5-ös antennát igényel, és a műholdak csak India körül vehetők. Csak szimulált jeleken ellenőrizve.
+Subframes	Altkeretek
+Time of week	Heti idő
+Week	Hét
+Import stations...	Állomások importálása...
+A CSV with one station per line: ident, frequency in kHz, latitude, longitude, name. A heard beacon matches a station with the same ident and a frequency within 1 kHz.	CSV soronként egy állomással: azonosító, frekvencia kHz-ben, szélesség, hosszúság, név. A hallott jeladó az azonos azonosítójú és 1 kHz-en belüli frekvenciájú állomáshoz párosul.
+Could not read that file	Ezt a fájlt nem lehet olvasni
+Lines skipped	Kihagyott sorok
+Beacons in the band	Jeladók a sávban
+Ident	Azonosító
+Tune to 13.56 MHz and start the receiver. NFC only carries a few centimetres: hold a loop antenna within a few cm of the reader.	Hangolj 13,56 MHz-re, és indítsd el a vevőt. Az NFC csak néhány centiméteres hatótávolságú: tarts egy hurokantennát néhány cm-re az olvasótól.
+No frames yet. NFC only carries a few centimetres: hold a loop antenna within a few cm of the reader, with the card on the reader.	Még nincsenek keretek. Az NFC csak néhány centiméteres hatótávolságú: tarts egy hurokantennát néhány cm-re az olvasótól, a kártya az olvasón legyen.
+Needs a 2.4 GHz SDR	2,4 GHz-es SDR kell
