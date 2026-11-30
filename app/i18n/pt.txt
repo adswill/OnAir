@@ -8324,8 +8324,6 @@ Cable feed	Alimentação por cabo
 Any radio	Qualquer rádio
 Connected to	Conectado a
 Closed captions (CC)	Legendas ocultas (CC)
-Download the "RSA Application Programming Interface (API) for 64-bit Windows" from tek.com (Support > Software, search for "RSA API") and install it; it goes to C:\\Tektronix\RSA_API and brings the USB driver.	Baixe a "RSA Application Programming Interface (API) for 64-bit Windows" em tek.com (Suporte > Software, pesquise por "RSA API") e instale-a; ela vai para C:\\Tektronix\RSA_API e traz o driver USB.
-On a Windows PC, install Icom's free "USB I/Q Package for HDSDR"; it puts IC-R8600_usb_iq.spt in C:\\Windows\System32\IC-R8600\.	Num PC com Windows, instale o "USB I/Q Package for HDSDR" gratuito da Icom; ele coloca IC-R8600_usb_iq.spt em C:\\Windows\System32\IC-R8600\.
 LAN swarm	Enxame na LAN
 Finds other OnAir programs on this local network and lists what they are doing. Off until you switch it on. Stays on this network (nothing goes to the internet) and sends no IQ and no audio. Controlling another node needs a one-time pairing; transmit and the voice keys can never be reached.	Encontra outros programas OnAir nesta rede local e lista o que estão a fazer. Desligado até o ativar. Fica nesta rede (nada vai para a internet) e não envia IQ nem áudio. Controlar outro nó exige um emparelhamento único; a transmissão e as teclas de voz nunca podem ser acedidas.
 Join the swarm...	Entrar no enxame...
