@@ -20,6 +20,7 @@
 #include <cstdio>
 #include <cstring>
 #include <ctime>
+#include <map>
 #include <mutex>
 #include <vector>
 
@@ -470,6 +471,15 @@ struct P25p2Receiver::Impl {
     }
 
     // the TSBK-equivalent MAC messages: the 64 bits after the opcode have the layout of the Phase 1 TSBK arguments
+    std::map<int, std::string> macRawShown;   // per opcode, the last hex view logged: a repeated paging message is logged once
+    void macRawShow(int op, const uint8_t* payload, int n) {
+        std::string t = p25p2::macRawText(op, payload, n);
+        std::string& last = macRawShown[op];
+        if (t == last) return;
+        last = t;
+        event(t);
+    }
+
     void controlMsg(int op, uint64_t a) {
         char b[200];
         switch (op) {
@@ -572,7 +582,7 @@ struct P25p2Receiver::Impl {
             while (pos < len) {
                 const int op = m[pos], ml = p25p2::macMsgLenAt(m + pos, len - pos);   // the length rules of OP25 (null, avoid-zero-bias, variable lists, manufacturer)
                 if (op == p25p2::kMsgNull || ml == 0 || pos + ml > len) break;
-                if (op == 0x08 || op == 0x11 || op == 0x12) { pos += ml; continue; }   // length known, content not interpreted here (padding / paging)
+                if (op == 0x08 || op == 0x11 || op == 0x12) { macRawShow(op, m + pos + 1, ml - 1); pos += ml; continue; }   // length known; content shown as hex (padding / paging)
                 if (op == p25p2::kMsgGrpVUser) userMsg(ci, m[pos + 1], (int)p25p2::be16(m + pos + 2), (int)p25p2::be24(m + pos + 4), true);
                 else if (op == p25p2::kMsgUuVUser) userMsg(ci, m[pos + 1], (int)p25p2::be24(m + pos + 2), (int)p25p2::be24(m + pos + 5), false);
                 else if (op == p25p2::kMsgGrpVGrantExt && ml >= 11) {   // service options, channel (T), channel (R), group, source: follow the downlink, channel (T)

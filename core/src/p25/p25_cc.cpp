@@ -60,6 +60,13 @@ const char* serviceText(int s) {
     }
 }
 
+std::string lcRawText(int lco, int mfid, uint64_t raw) {
+    char b[160];
+    snprintf(b, sizeof b, "LDU1 link control 0x%02X%s, manufacturer 0x%02X, payload 0x%014llX (layout not decoded)",
+             lco, lco == 0x0F ? " (terminator)" : "", mfid, (unsigned long long)(raw & 0x00FFFFFFFFFFFFFFull));
+    return b;
+}
+
 static std::string line(const char* fmt, int a = 0, int b = 0, int c = 0, int d = 0, const char* s = "", const char* s2 = "") {
     char x[220];
     snprintf(x, sizeof x, fmt, a, b, c, d, s, s2);
@@ -141,6 +148,10 @@ bool tsbkDescribe(int mfid, int op, uint64_t a, CcItem& o) {
         const int mins = (raw & 0x7FF) * ((raw >> 11) & 1 ? -1 : 1);
         o.kind = kCcOther; o.text = line("time announcement, local offset %+d min", mins);
         return true; }
+    case 0x1A: case 0x1C: case 0x1F: {   // status query, message update, call alert: the arguments are shown as hex, the fields are not decoded
+        char b[160];
+        snprintf(b, sizeof b, "%s (opcode 0x%02X), arguments 0x%016llX (layout not decoded)", serviceText(op), op, (unsigned long long)a);
+        o.kind = kCcMessage; o.text = b; return true; }
     case 0x38: o.kind = kCcOther; { char b[100]; snprintf(b, sizeof b, "system services: available 0x%06X, supported 0x%06X", (unsigned)((a >> 32) & 0xFFFFFF), (unsigned)((a >> 8) & 0xFFFFFF)); o.text = b; } return true;
     default: return false;
     }
