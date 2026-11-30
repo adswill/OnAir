@@ -356,6 +356,7 @@ struct AisReceiver::Impl {
         }
         if (movement) {
             v.sog = m.sog; v.cog = m.cog;
+            if (m.posAccuracy >= 0) { v.posAccuracy = m.posAccuracy; v.raim = m.raim; }
             if (m.type != 27) v.heading = m.heading;   // message 27 has no heading: the last one stays
             if (m.type <= 3) { v.hasRot = m.hasRot; v.rotDegMin = m.rotDegMin; v.navStatus = m.navStatus; }
             if (m.type == 27) v.navStatus = m.navStatus;
@@ -375,6 +376,7 @@ struct AisReceiver::Impl {
             v.etaMonth = m.etaMonth; v.etaDay = m.etaDay; v.etaHour = m.etaHour; v.etaMin = m.etaMin;
             v.draughtM = m.draughtM;
         }
+        if (m.type == 4 || m.type == 5 || m.type == 11 || m.type == 19 || m.type == 21) v.epfd = m.epfd;
         if (m.type == 21) {
             v.aidType = m.aidType; v.virtualAid = m.virtualAid;
             if (m.second < 60) v.offPosition = m.offPosition;

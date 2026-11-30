@@ -42,6 +42,9 @@ struct AisVessel {
     uint32_t longRangeMsgs = 0;      // message 27 received from it
     bool lrPosition = false;         // the position shown came from a message 27 (1/10 minute resolution, about 185 m)
     int posLatency = -1;             // message 27's GNSS position latency flag: 0 = under 5 s, 1 = 5 s or more, -1 = not received
+    int epfd = -1;                   // type of electronic position fixing device (messages 4, 5, 11, 19, 21): aisEpfdText() gives the words, -1 = not received
+    int posAccuracy = -1;            // position accuracy flag of messages 1 - 3, 18 and 27: 1 = high (10 m or better), 0 = low, -1 = not received
+    int raim = -1;                   // RAIM flag of the same messages: 1 = in use, 0 = not in use, -1 = not received
     double lastUtc = 0;              // UNIX time of the last reception (the receiver's time base plus the signal time), 0 = not known
     uint32_t messages = 0;           // messages received from this station
     float ageSec = 0;                // since the last message (last heard)
@@ -170,6 +173,14 @@ inline const char* aisNavStatusText(int s) {
                                         "Reserved 9", "Reserved 10", "Towing astern", "Pushing or towing alongside",
                                         "Reserved 13", "AIS-SART or similar", "Not defined"};
     return s >= 0 && s < 16 ? txt[s] : "";
+}
+
+// ITU-R M.1371-6, message 5 field "Type of electronic position fixing device": 0 = not available, 1 - 15 as listed
+inline const char* aisEpfdText(int e) {
+    static const char* const txt[16] = {"not available", "GPS", "GLONASS", "combined GNSS", "Loran", "Chayka", "INS", "surveyed or charted",
+                                        "Galileo", "BDS", "reserved", "reserved", "integrated PNT", "inertial navigation", "terrestrial radio",
+                                        "internal GNSS"};
+    return e >= 0 && e < 16 ? txt[e] : "";
 }
 
 inline const char* aisClassText(int c) {

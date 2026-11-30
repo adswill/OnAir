@@ -213,6 +213,9 @@ void detail(App& a) {
     snprintf(b, sizeof b, "%d deg", v->heading); kv("heading", v->heading >= 0 && v->heading < 360 ? b : "-");
     if (v->hasRot) { snprintf(b, sizeof b, "%+.1f deg/min", v->rotDegMin); kv("turn", b); }
     if (v->altitudeM >= 0) { snprintf(b, sizeof b, "%d m", v->altitudeM); kv("altitude", b); }
+    if (v->epfd >= 0) kv(tr("fix device"), v->epfd > 0 ? tr(dect2::aisEpfdText(v->epfd)) : "-");
+    if (v->posAccuracy >= 0) kv(tr("fix accuracy"), v->posAccuracy ? tr("high, 10 m or better") : tr("low, over 10 m"));
+    if (v->raim >= 0) kv("RAIM", v->raim ? tr("in use") : tr("not in use"));
     if (v->cls == dect2::AIS_CLASS_A || v->cls == dect2::AIS_CLASS_B || v->cls == dect2::AIS_CLASS_OTHER) {
         ImGui::Spacing();
         if (!v->destination.empty()) kv("destination", v->destination.c_str());
