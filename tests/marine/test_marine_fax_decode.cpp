@@ -155,7 +155,8 @@ int main() {
         FCHECK(fin.height == 61 && q.ok && q.meanCorr > 0.97, "after the clear the next picture is %d rows, corr %.3f", fin.height, q.meanCorr);
     }
     // Start now: no start tone and no phasing in the audio. Nothing comes out until the operator starts a picture; from then on the
-    // picture is drawn from the current line (the 2.5 s point is a line start, 5 lines in), at 120 lpm and IOC 576.
+    // picture is drawn from the current line (the 2.5 s point is a line start, 5 lines in), at 120 lpm and IOC 576. The generator always puts one
+    // phasing line and one white line before the chart, so the chart row met at the 2.5 s point is 5 - 2 = 3.
     {
         const int lines = 60;
         FaxAudioSource src(12000, 576, 120, lines, 1);
@@ -189,7 +190,7 @@ int main() {
         }
         printf("Start now at 2.5 s: %d rows, row corr %.3f at chart row offset %d\n", im.height, best, kBest);
         FCHECK(im.width == ref.width && im.height >= 30, "Start now: %dx%d", im.width, im.height);
-        FCHECK(best > 0.9 && kBest >= 4 && kBest <= 6, "Start now: row correlation %.3f at offset %d", best, kBest);
+        FCHECK(best > 0.9 && kBest >= 2 && kBest <= 4, "Start now: row correlation %.3f at offset %d", best, kBest);
         d.stopNow();
         FCHECK(d.status().state == 3, "Stop: state %d, want stopped", d.status().state);
     }
