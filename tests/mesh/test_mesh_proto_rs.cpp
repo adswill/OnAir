@@ -198,5 +198,7 @@ int main() {
 
     // recorded again for 3.0: the APRS message number stops at a '}' (APRS 1.1 reply-ack, fix-packet-030, rust/onair_ax25/src/aprs.rs)
     // recorded again 2026-11-10: Meshtastic waypoints, air quality, power telemetry, alert, range test, paxcounter, store and forward and map report ports are now read (was 0x06855ab108a90207, 0xa47f503349624973)
-    return golden::checkDual("mesh_proto_rs", dig, 0x5ed7149fbc2ab3f6ull, 0xb650e749c52f82deull, !getenv("ONAIR_DIFF_ITERS"));
+    // re-recorded 2026-11-30 (4.9): Meshtastic direct messages with the own PKI key, NodeInfo public keys, sensors, MapReport and NodeInfo fields, reactions and return route are read
+    // (the portable digest was b650e749c52f82de, the macOS one 5ed7149fbc2ab3f6)
+    return golden::checkDual("mesh_proto_rs", dig, 0xc1c3a91c77672730ull, 0xcc74c3782e1765f2ull, !getenv("ONAIR_DIFF_ITERS"));
 }
