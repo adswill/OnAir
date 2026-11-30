@@ -923,3 +923,453 @@ Time display
 Show times in UTC or in this computer's local time, with or without the zone label.
 Aircraft units
 ADS-B, Mode A/C and HFDL: aviation units (knots, feet, nautical miles) or metric (km/h or m/s, metres, km). Only what is shown and exported changes; the feeds stay in aviation units.
+Refresh##badges	Odśwież##badges
+Open my profile	Otwórz mój profil
+Leaderboard##badges	Ranking##badges
+Badges:	Odznaki:
+Hours:	Godziny:
+Days:	Dni:
+Streak:	Seria:
+Objects	Obiekty
+aircraft	samoloty
+ships	statki
+countries	kraje
+range	zasięg
+Badge	Odznaka
+Progress	Postęp
+earned	zdobyte
+Previous channel of the plan	Poprzedni kanał planu
+Automatic (from your location)	Automatycznie (wg lokalizacji)
+type a channel	wpisz kanał
+Show reallocated channels	Pokaż przydzielone ponownie kanały
+Channel %s of %s: %.3f MHz, %g MHz wide.%s	Kanał %s z %s: %.3f MHz, szerokość %g MHz.%s
+ Reallocated or analog-only today.	  Dziś przydzielony ponownie albo tylko analogowy.
+Channels of %s. The frequency in the box is not on one of them. Change the region in the list.	Kanały %s. Częstotliwość z pola nie leży na żadnym z nich. Zmień region na liście.
+Next channel of the plan	Następny kanał planu
+BGAN is the Inmarsat data service. This lists its forward carriers (the satellite to terminal side) and reads the system information each one broadcasts: which satellite, which spot beam, which network, how busy the return channels are. It does not decode voice or data, does not show who is connected, and has only been tested on signals made by the test generator, never on a real BGAN recording.	Usługa danych Inmarsat BGAN. Lista pokazuje jej nośne w dół (od satelity do terminala) i odczytuje informacje systemowe, które każda z nich nadaje: który satelita, który punkt wiązki, która sieć, jak zajęte są kanały powrotne. Nie dekoduje głosu ani danych, nie pokazuje, kto jest podłączony, i była testowana tylko na sygnałach z generatora testowego, nigdy na prawdziwym nagraniu BGAN.
+Stop##bganscan	Zatrzymaj##bganscan
+Scan 1525 - 1559 MHz##bgan	Skanuj 1525 - 1559 MHz##bgan
+Automatic: steps the radio across the band, a few seconds at each step, and lists every BGAN carrier it can identify.	Automatycznie: przestraja radio po paśmie, kilka sekund na każdym kroku, i wypisuje każdą nośną BGAN, jaką uda się rozpoznać.
+Clear##bgan	Wyczyść##bgan
+Save carriers CSV...	Zapisz nośne (CSV)...
+The carriers found as a table	Znalezione nośne w tabeli
+Save signalling...	Zapisz sygnalizację...
+The network, satellites, spot beams and log as plain text	Sieć, satelity, punkty wiązek i dziennik jako zwykły tekst
+scanning step %d of %d	krok skanowania %d z %d
+No carriers yet. Press Scan to walk the band.	Brak nośnych. Naciśnij Skanuj, aby przejść przez pasmo.
+Bearer	Rodzaj kanału
+Spot	Punkt wiązki
+Beam	Wiązka
+GMR-2 class (IsatPhone type)	Klasa GMR-2 (typ IsatPhone)
+not identified	nie rozpoznano
+global	globalny
+regional	regionalny
+narrow	wąski
+Frame structure only: this bearer type's tables are not published, or it is below the code's limit	Tylko struktura ramki: tabele tego typu kanału nie są publikowane albo leży poniżej limitu kodu
+What the network broadcasts	Co nadaje sieć
+Primary bearers announced	Ogłoszone kanały główne
+System information	Informacje systemowe
+BGAN bearers	Kanały BGAN
+GMR-2 class carriers	Nośne klasy GMR-2
+FEC blocks good / bad	Bloki FEC dobre / złe
+Group of carriers	Grupa nośnych
+BGAN	BGAN
+no receiver	brak odbiornika
+no source	brak źródła
+Pick a source	Wybierz źródło
+Add a Radio source block first	Najpierw dodaj blok źródła radiowego
+The radio source this block uses	Źródło radiowe, którego używa ten blok
+Block settings	Ustawienia bloku
+Take out of the tabs	Wyjmij z kart
+Tab with ...	Karta z ...
+Put this block into tabs with another one (or drag it by its title onto the other block's title)	Umieść ten blok w kartach razem z innym (lub przeciągnij go za tytuł na tytuł drugiego bloku)
+Remove block	Usuń blok
+No channel	Brak kanału
+kHz offset	przesunięcie w kHz
+From the source's tuned frequency; the channel must be inside its capture	Od strojonej częstotliwości źródła; kanał musi mieścić się w jego nagraniu
+kHz wide	kHz szerokości
+squelch dB	szum. wyciszenia dB
+volume	głośność
+pan	panorama
+Start the source: the channel shares its capture.	Uruchom źródło: kanał dzieli z nim nagranie.
+Hear this source	Słuchaj tego źródła
+Only one receiver plays its sound at a time	Tylko jeden odbiornik odtwarza dźwięk naraz
+Demodulator blocks mixed in	Dołączone bloki demodulatorów
+local	lokalny
+Local time	Czas lokalny
+No receiver for this block: OnAir runs four at most. Remove another Radio source block, or close a receiver.	Brak odbiornika dla tego bloku: OnAir uruchamia najwyżej cztery. Usuń inny blok źródła radiowego albo zamknij odbiornik.
+Resume	Wznów
+Paused: the source's decoder stops (it runs the General receiver at the same frequency), the other blocks keep working	Wstrzymano: dekoder źródła się zatrzymuje (działa wtedy odbiornik Ogólny na tej samej częstotliwości), pozostałe bloki działają dalej
+Paused.	Wstrzymano.
+Another decoder block uses this source: a receiver runs one mode. Add another Radio source block for a second mode at the same time.	Inny blok dekodera używa tego źródła: odbiornik działa w jednym trybie. Dodaj kolejny blok źródła radiowego, aby mieć drugi tryb naraz.
+This block has no source (it was removed). Pick one above, or add a Radio source block.	Ten blok nie ma źródła (zostało usunięte). Wybierz jedno powyżej albo dodaj blok źródła radiowego.
+The source has no receiver yet.	Źródło nie ma jeszcze odbiornika.
+This tool window is on the canvas already	To okno narzędzia jest już na płótnie
+Four receivers at most	Najwyżej cztery odbiorniki
+Add block	Dodaj blok
+New from a template	Nowy z szablonu
+The saved workspaces (they keep their blocks, places, links and settings); New from a template	Zapisane obszary robocze (zachowują bloki, położenie, połączenia i ustawienia); Nowy z szablonu
+Save as...	Zapisz jako...
+Save a copy	Zapisz kopię
+Rename	Zmień nazwę
+Could not write 	Nie udało się zapisać 
+Not a workspace file: 	To nie jest plik obszaru roboczego: 
+Imported 	Zaimportowano 
+Delete the workspace "%s"?	Usunąć obszar roboczy „%s”?
+Delete it	Usuń go
+Snap	Przyciąganie
+A moved or resized block settles on the grid and against the edges of the others	Przesunięty lub zmieniony rozmiar bloku przyciąga się do siatki i do krawędzi innych
+grid	siatka
+Links	Połączenia
+Lines from each radio source to the blocks that use it	Linie od każdego źródła radiowego do bloków, które go używają
+Let go to put them into tabs	Puść, aby umieścić je w kartach
+Workspace	Obszar roboczy
+A blank canvas: add blocks (radio sources, spectrum, demodulators, audio, decoders, map, satellite tracker, rotator, transmitter ...) and arrange them as you like	Pusty obszar: dodaj bloki (źródła radiowe, widmo, demodulatory, dźwięk, dekodery, mapę, śledzenie satelitów, rotator, nadajnik ...) i ułóż je wedle uznania
+CATS: 9600 bd 2-FSK, the frequency is set in the tuning bar	CATS: 9600 bd 2-FSK, częstotliwość ustawia się na pasku strojenia
+no packet yet	brak pakietu
+no position yet	brak pozycji
+needs two packets with a position	potrzeba dwóch pakietów z pozycją
+Upload to FELiNET (aprs.fi)	Wyślij do FELiNET (aprs.fi)
+Sends the CATS packets you receive to felinet.cats.radio, which feeds aprs.fi. This uploads what you receive to a public service. Uses your callsign from Settings > Station.	Wysyła odebrane pakiety CATS do felinet.cats.radio, skąd trafiają do aprs.fi. Oznacza to wysyłanie tego, co odbierasz, do publicznej usługi. Używa twojego znaku wywoławczego z Ustawienia > Stacja.
+This build has no TLS, so the upload is not available.	Ta wersja nie ma TLS, więc wysyłanie jest niedostępne.
+Set your callsign in Settings > Station first.	Najpierw ustaw znak wywoławczy w Ustawienia > Stacja.
+FELiNET	FELiNET
+connected	połączono
+not connected	nie połączono
+Base stations heard in this 1.25 MHz channel by their pilot, with the system identity and time from their Sync Channel.	Stacje bazowe słyszane w tym kanale 1,25 MHz po ich pilocie, z tożsamością systemu i czasem z ich kanału synchronizacji.
+Start the receiver with this mode selected.	Uruchom odbiornik z wybranym tym trybem.
+Band class %d	Klasa pasma %d
+Carrier offset	Przesunięcie nośnej
+Paging channel	Kanał wywoławczy
+System time	Czas systemowy
+Extended paging channel: ch %d	Rozszerzony kanał wywoławczy: kan. %d
+Local time %s (offset %+.1f h%s), %d leap seconds	Czas lokalny %s (przesunięcie %+.1f h%s), %d sekund przestępnych
+, daylight saving	, czas letni
+base stations	stacje bazowe
+scans	skanowania
+LTE-M: SIB1-BR sent (schedulingInfoSIB1-BR %d: %d repetitions, %d bit transport block)%s	LTE-M: wysłano SIB1-BR (schedulingInfoSIB1-BR %d: %d powtórzeń, blok transportowy %d bitów)%s
+, system information unchanged	, informacje systemowe bez zmian
+Max power %s, CSG %s, IMS emergency %s	Maks. moc %s, CSG %s, awaryjne IMS %s
+TDD: uplink-downlink config %d, special subframe config %d	TDD: konfiguracja łącza w górę i w dół %d, konfiguracja podramki specjalnej %d
+Access barring: emergency calls %s	Blokada dostępu: połączenia alarmowe %s
+barred	zablokowane
+Access barring, signalling: %s	Blokada dostępu, sygnalizacja: %s
+Access barring, data: %s	Blokada dostępu, dane: %s
+UTRA FDD carriers: %d, T-Reselection %d s	Nośne UTRA FDD: %d, T-Reselection %d s
+UTRA TDD carriers: %d	Nośne UTRA TDD: %d
+GERAN reselection: %d s	Ponowny wybór GERAN: %d s
+GERAN %s ARFCN %s (prio %s, Qrxlevmin %d dBm)	GERAN %s ARFCN %s (priorytet %s, Qrxlevmin %d dBm)
+MBMS areas: %d	Obszary MBMS: %d
+Area %d: MCCH every %d frames at offset %d, changes every %d frames, MCS %d, non-MBSFN %d symbols	Obszar %d: MCCH co %d ramek z przesunięciem %d, zmiana co %d ramek, MCS %d, symbole non-MBSFN %d
+SIB14 EAB, all PLMNs: category %s, barred %s	SIB14 EAB, wszystkie PLMN: kategoria %s, zablokowane %s
+SIB14 EAB %s: category %s, barred %s	SIB14 EAB %s: kategoria %s, zablokowane %s
+SIB14 EAB %s: not set	SIB14 EAB %s: nieustawione
+SIB14 EAB signal threshold index %d	Indeks progu sygnału SIB14 EAB %d
+Black-listed PCIs: %s	PCI na czarnej liście: %s
+No public warning received. Cells broadcast these only while an alert or a test is active.	Nie odebrano publicznego ostrzeżenia. Komórki nadają je tylko podczas alertu lub testu.
+unlisted identifier	nieumieszczony identyfikator
+Plan	Plan
+Auto: 	Auto: 
+Auto: follow the location setting	Auto: wg ustawienia lokalizacji
+The channel plan of the service for your region. Automatic takes it from the country or position set in the setup; the channel numbers and frequencies differ between regions.	Plan kanałów usługi dla twojego regionu. Tryb automatyczny bierze go z kraju lub pozycji ustawionych w konfiguracji; numery kanałów i częstotliwości różnią się między regionami.
+Tune the radio yourself	Nastrój radio samodzielnie
+Tunes the radio to the middle of the band (or the bottom 8 MHz of a wide one). The VHF bands use 25 kHz channels; the UHF bands use 100 kHz cells. Move the radio with the frequency box to look at another part of a wide band.	Ustawia radio na środek pasma (albo na dolne 8 MHz szerokiego). Pasma VHF używają kanałów 25 kHz, pasma UHF komórek 100 kHz. Przesuń radio polem częstotliwości, aby zobaczyć inną część szerokiego pasma.
+Automatic: the strongest open channel	Automatycznie: najsilniejszy otwarty kanał
+Pick a channel. With a wide radio every channel of the span is followed at once and this chooses the one you hear.	Wybierz kanał. Przy szerokim radiu każdy kanał zakresu jest śledzony naraz, a to wybiera ten, który słyszysz.
+Automatic decides from the signal on each transmission: a constant envelope is FM, a carrier with a changing envelope is AM, no carrier is single sideband (USB or LSB from the side the energy is on). Pick one to force it.	Automatycznie rozstrzyga na podstawie sygnału każdej transmisji: stała obwiednia to FM, nośna ze zmienną obwiednią to AM, brak nośnej to wstęga boczna (USB lub LSB, wg strony, po której jest energia). Wybierz jeden, aby go wymusić.
+0 opens at the weakest signal, higher wants a cleaner one. FM channels open on the drop of the noise, AM and single sideband channels on the carrier finder's threshold.	0 otwiera przy najsłabszym sygnale, wyższa wartość wymaga czystszego. Kanały FM otwierają się przy spadku szumu, kanały AM i wstęgi bocznej przy progu wyszukiwania nośnej.
+De-emphasis##chvde	Deemfaza##chvde
+FM radios send pre-emphasised audio (6 dB per octave, 750 us); this takes it out. Off gives flat audio.	Radia FM nadają dźwięk z preemfazą (6 dB na oktawę, 750 us); to ją usuwa. Wyłączone daje płaski dźwięk.
+Scan##chvscan	Skanuj##chvscan
+Steps the radio through the chosen frequencies and stays on one while it is on the air.	Przestraja radio po wybranych częstotliwościach i zatrzymuje się na jednej, gdy na niej jest nadawanie.
+Plays the first of the chosen channels that opens, stays on it until it has been quiet for the hang time, then goes on.	Odtwarza pierwszy otwarty z wybranych kanałów, zostaje na nim, aż będzie cicho przez czas podtrzymania, potem idzie dalej.
+Channels...##chvsl	Kanały...##chvsl
+All	Wszystkie
+None	Żadne
+Record##chvrec	Nagrywaj##chvrec
+One WAV file per transmission, for every channel of the span: time, channel and frequency in the name.	Jeden plik WAV na transmisję, dla każdego kanału zakresu: czas, kanał i częstotliwość w nazwie.
+MDC-1200 is the 1200 bit/s data burst of Motorola radios that sends the unit ID when the key is pressed or released. Any FM carrier in the span is followed; the ID appears in the list below. FleetSync (Kenwood) has its own mode.	MDC-1200 to seria danych 1200 bit/s radiostacji Motorola, która wysyła identyfikator jednostki przy naciśnięciu lub zwolnieniu przycisku. Śledzona jest każda nośna FM w zakresie; identyfikator pojawia się na liście poniżej. FleetSync (Kenwood) ma osobny tryb.
+FleetSync is the 1200 bit/s data burst of Kenwood radios that sends the fleet and unit number at the start of a transmission (FleetSync and FleetSync II). Any FM carrier in the span is followed; each burst appears in the list below. Only the fleet and unit number are decoded: the message type, status text and position bits of the burst are shown as raw words because their layout is not published.	FleetSync to seria danych 1200 bit/s radiostacji Kenwood, która na początku transmisji wysyła numer floty i jednostki (FleetSync i FleetSync II). Śledzona jest każda nośna FM w zakresie; każda seria pojawia się na liście poniżej. Dekodowane są tylko numer floty i jednostki; typ wiadomości, tekst statusu i bity pozycji są pokazane jako surowe słowa, bo ich układ nie jest publikowany.
+Finds wireless microphone transmitters: wide FM carriers (about 40 to 200 kHz) in the UHF bands of your region, and narrow FM ones (25 kHz channels) in the VHF bands 169 - 171, 173.8 - 175.0 and 174 - 216 MHz. Pick a band to tune the radio to it. Click a candidate to listen. Many systems compress the audio (companding), which sounds harsh and breathing without the matching expander; digital systems show as wide carriers that are not FM.	Wyszukuje nadajniki mikrofonów bezprzewodowych: szerokie nośne FM (około 40 do 200 kHz) w pasmach UHF twojego regionu oraz wąskie nośne FM (kanały 25 kHz) w pasmach VHF 169 - 171, 173.8 - 175.0 i 174 - 216 MHz. Wybierz pasmo, aby nastroić na nie radio. Kliknij kandydata, aby go posłuchać. Wiele systemów kompresuje dźwięk (kompandowanie), co brzmi ostro i pulsująco bez pasującego ekspandera; systemy cyfrowe widać jako szerokie nośne, które nie są FM.
+Automatic: the strongest open channel plays. Click a channel in the list to listen to it.	Automatycznie: gra najsilniejszy otwarty kanał. Kliknij kanał na liście, aby go posłuchać.
+Listen on	Słuchaj na
+On the air at minutes	Na antenie w minutach
+past the hour (5 minute slots, UTC)	po pełnej godzinie (przedziały 5-minutowe, UTC)
+Only channels that are active or heard##chvoa	Tylko kanały aktywne lub słyszane##chvoa
+carriers followed	śledzonych nośnych
+start the receiver: a wide radio follows every channel at once	uruchom odbiornik: szerokie radio śledzi każdy kanał naraz
+Tone	Ton
+Total	Razem
+off the plan	poza planem
+not on the air now	teraz nie na antenie
+OPEN	OTWARTY
+no call yet	brak wywołania
+no MDC-1200 burst heard yet	nie słyszano jeszcze serii MDC-1200
+Unit ID	Identyfikator jednostki
+Argument	Argument
+Meaning	Znaczenie
+no FleetSync burst heard yet	nie słyszano jeszcze serii FleetSync
+Fleet	Flota
+Raw words	Surowe słowa
+start the receiver with a wide radio (10 Msps or more)	uruchom odbiornik z szerokim radiem (10 Msps lub więcej)
+no candidate yet: tune the radio to the middle of a microphone band and switch the microphone on	brak kandydata: nastrój radio na środek pasma mikrofonów i włącz mikrofon
+analog FM	analogowy FM
+not FM (digital?)	nie FM (cyfrowy?)
+MDC-1200 IDs	Identyfikatory MDC-1200
+FleetSync IDs	Identyfikatory FleetSync
+plan	plan
+plays	gra
+nothing	nic
+recorded	nagrane
+radio centre	środek radia
+CIS-36 (MFSK-36): identification only, from the tone count, the 40 Hz spacing and the 10 / 20 / 40 Bd tone rate.	CIS-36 (MFSK-36): tylko identyfikacja, na podstawie liczby tonów, odstępu 40 Hz i szybkości tonów 10 / 20 / 40 Bd.
+CIS OFDM HDR modem (CIS-45, CIS-60, CIS-93): identification only, from the OFDM symbol, the carriers and the PSK order.	Modem CIS OFDM HDR (CIS-45, CIS-60, CIS-93): tylko identyfikacja, na podstawie symbolu OFDM, nośnych i rzędu PSK.
+CIS-128: identification only: about 128 OFDM carriers at about 21 Bd in 3 kHz (the 6 kHz form is not covered).	CIS-128: tylko identyfikacja: około 128 nośnych OFDM po około 21 Bd w 3 kHz (wariant 6 kHz nie jest objęty).
+CIS-3000: identification only: a single 8-PSK carrier at 3000 Bd.	CIS-3000: tylko identyfikacja: pojedyncza nośna 8-PSK przy 3000 Bd.
+Tune the dial frequency, upper sideband. Checked on simulated signals only.	Nastrój częstotliwość na skali, górna wstęga boczna. Sprawdzono tylko na sygnałach symulowanych.
+read	odczytano
+failed a check	nie przeszło kontroli
+Events	Zdarzenia
+Speed (Bd, 0 = automatic)	Szybkość (Bd, 0 = automatycznie)
+Shift (Hz, 0 = automatic)	Przesunięcie (Hz, 0 = automatycznie)
+The Dropbox link with the ready-built codec files is posted in the Discord: download the files for your system, put them in the codecs folder and press Look again.	Link do Dropbox z gotowymi plikami kodeków jest zamieszczony na Discordzie: pobierz pliki dla swojego systemu, umieść je w folderze kodeków i naciśnij Sprawdź ponownie.
+Look again##wizcodecs	Sprawdź ponownie##wizcodecs
+Copy build command##wizcodecs	Kopiuj polecenie budowania##wizcodecs
+Libraries OnAir can use when you add them. Put the file in the codecs folder; it survives updates. Get each one only from its official page below: a DLL from an unofficial site can be malware.	Biblioteki, których OnAir może użyć po ich dodaniu. Umieść plik w folderze kodeków; przetrwa aktualizacje. Pobieraj każdą tylko z oficjalnej strony poniżej: DLL z nieoficjalnej strony może być złośliwym oprogramowaniem.
+File names	Nazwy plików
+Put it in	Umieść w
+Official source	Oficjalne źródło
+Found	Znaleziono
+Hover a line for the file names, the folder and the official source.	Najedź na wiersz, aby zobaczyć nazwy plików, folder i oficjalne źródło.
+Look again##optlibs	Sprawdź ponownie##optlibs
+Full list and where to get them	Pełna lista i skąd je pobrać
+Start the receiver.	Uruchom odbiornik.
+Listening for 16 equally spaced carriers. CP16 is read by eye on a waterfall: the picture appears here once the carriers and their rows are found (about 10 seconds of signal).	Nasłuch 16 równomiernie rozmieszczonych nośnych. CP16 odczytuje się wzrokiem z wodospadu: obraz pojawi się tutaj, gdy nośne i ich wiersze zostaną znalezione (około 10 sekund sygnału).
+Dot size	Rozmiar kropki
+Characters read	Odczytane znaki
+None yet.	Jeszcze brak.
+Read by matching the dots against the font. The picture above is what was received; trust it over the characters when they differ.	Odczytane przez dopasowanie kropek do czcionki. Ufaj obrazowi powyżej, a nie znakom, gdy się różnią.
+Lowest carrier	Najniższa nośna
+spacing	odstęp
+Row	Wiersz
+a character	znak
+Lower sideband	Dolna wstęga boczna
+Upper sideband	Górna wstęga boczna
+contrast	kontrast
+Fixed parameters (instead of measuring them)	Stałe parametry (zamiast pomiaru)
+Lowest carrier (Hz)	Najniższa nośna (Hz)
+Spacing (Hz)	Odstęp (Hz)
+Seconds a character	Sekund na znak
+Read characters	Odczytaj znaki
+Font: CP16 stations send 16 x 16 dot characters, usually from an HZK16 font. The characters are read best with the sender's font: choose an HZK16 file or a .ttf / .otf here. Empty: the bundled Noto Sans CJK SC, drawn at 16 dots.	Czcionka: stacje CP16 wysyłają znaki 16 x 16 kropek, zwykle z czcionki HZK16. Znaki najlepiej odczytuje się czcionką nadawcy: wybierz tutaj plik HZK16 lub .ttf / .otf. Puste: dołączona Noto Sans CJK SC, rysowana na 16 kropkach.
+Font file	Plik czcionki
+Browse…##cp16font	Przeglądaj…##cp16font
+Use this font##cp16	Użyj tej czcionki##cp16
+Font loaded.	Czcionka wczytana.
+About this mode	O tym trybie
+Identification and measurements only: the Crossfire radio protocol is not published, so no packet is decoded and nothing is shown of what the link carries. A link is named only when its hop pattern matches the 150 Hz mode. Use a capture of at least 6 Msps so enough hop channels are heard.	Tylko identyfikacja i pomiary: protokół radiowy Crossfire nie jest publikowany, więc żaden pakiet nie jest dekodowany i nic nie jest pokazane z tego, co niesie łącze. Łącze jest nazywane tylko wtedy, gdy jego wzór przeskoków pasuje do trybu 150 Hz. Użyj nagrania o przepustowości co najmniej 6 Msps, aby słyszeć dość kanałów przeskoku.
+Packet rate	Szybkość pakietów
+Hop channels heard	Słyszane kanały przeskoku
+Spread	Rozrzut
+no Crossfire link heard yet	nie słyszano jeszcze łącza Crossfire
+What was measured	Co zmierzono
+Signal level of the newest report (dB)	Poziom sygnału najnowszego raportu (dB)
+links	łączy
+bursts	serii
+Follow satellites from the table (passes and Doppler)##csm_pass	Śledź satelity z tabeli (przeloty i efekt Dopplera)##csm_pass
+Look for carriers the table does not explain##csm_blind	Szukaj nośnych, których tabela nie wyjaśnia##csm_blind
+Minimum SNR (dB)##csm_snr	Minimalny SNR (dB)##csm_snr
+Carriers followed at once##csm_nch	Śledzone nośne naraz##csm_nch
+Lowest elevation (deg)##csm_el	Najniższa elewacja (st.)##csm_el
+Search window around the predicted carrier (Hz)##csm_sw	Okno poszukiwań wokół przewidywanej nośnej (Hz)##csm_sw
+Modulation of unknown carriers##csm_mod	Modulacja nieznanych nośnych##csm_mod
+Baud rate (0: automatic, any value)##csm_baud	Szybkość symboli (0: automatycznie, dowolna wartość)##csm_baud
+Channel width (Hz, 0: automatic, any value)##csm_cw	Szerokość kanału (Hz, 0: automatycznie, dowolna wartość)##csm_cw
+Scan resolution (Hz, 0: automatic)##csm_sb	Rozdzielczość skanowania (Hz, 0: automatycznie)##csm_sb
+Name##csm_nn	Nazwa##csm_nn
+NORAD number##csm_nd	Numer NORAD##csm_nd
+Frequency (MHz)##csm_nf	Częstotliwość (MHz)##csm_nf
+Modulation##csm_nm	Modulacja##csm_nm
+Baud rate##csm_nb	Szybkość symboli##csm_nb
+Add##csm_add	Dodaj##csm_add
+Refresh orbits##csm_tle	Odśwież orbity##csm_tle
+Export##csm_exp	Eksportuj##csm_exp
+Clear##csm_clr	Wyczyść##csm_clr
+Forward to SatNOGS DB##csm_sids	Przekazuj do SatNOGS DB##csm_sids
+Each new frame of a known satellite (NORAD number) is sent at once to db.satnogs.org under your callsign and the receiver position, as gr-satellites does. The satellite teams use these frames.	Każda nowa ramka znanego satelity (numer NORAD) jest od razu wysyłana do db.satnogs.org pod twoim znakiem wywoławczym i pozycją odbiornika, tak jak robi to gr-satellites. Zespoły satelitarne korzystają z tych ramek.
+your callsign	twój znak wywoławczy
+%d sent, %d failed	wysłano: %d, błędy: %d
+Needs your callsign and the receiver position (Tuner, Locate).	Wymaga twojego znaku wywoławczego i pozycji odbiornika (Tuner, Locate).
+Call and country	Znak i kraj
+Keying trend	Trend kluczowania
+Speed, dit:dah ratio and character spacing of the focused signal, a point a second. Ideal keying: dashes 3 dots long (1:3) and gaps between characters 3 dots.	Szybkość, stosunek kropki do kreski i odstępy między znakami wybranego sygnału, jeden punkt na sekundę. Idealne kluczowanie: kreski po 3 kropki (1:3) i przerwy między znakami po 3 kropki.
+waiting for a locked signal	czekam na zablokowany sygnał
+dash : dot	kreska : kropka
+gap, dots	przerwa, kropki
+Channel load	Obciążenie kanału
+No messages in the last 30 minutes.	Brak wiadomości w ostatnich 30 minutach.
+Per minute	Na minutę
+Good	Dobre
+Cumulative share	Udział skumulowany
+Fewest channels for 90 percent of the traffic	Najmniej kanałów dla 90 procent ruchu
+Replay: where every aircraft was a few minutes ago, from the positions received since this window started (up to one hour back, gaps of more than 2 minutes are not bridged).	Odtwarzanie: gdzie każdy samolot był kilka minut temu, na podstawie pozycji odebranych od chwili uruchomienia tego okna (do godziny wstecz; przerwy dłuższe niż 2 minuty nie są łączone).
+Flying circles or a holding pattern:	Krążenie w kółko lub oczekiwanie:
+turns	zakrętów
+clockwise	zgodnie z ruchem wskazówek
+anticlockwise	przeciwnie do ruchu wskazówek
+No aircraft is flying circles (needs about one full turn in 15 minutes).	Żaden samolot nie krąży (potrzeba około pełnego obrotu w 15 minut).
+%.1f minutes ago	%.1f min temu
+aircraft at that time	samolotów w tym czasie
+tracked	śledzonych
+Nothing yet: keep the receiver running.	Na razie nic: zostaw odbiornik włączony.
+Altitude ft	Wysokość (ft)
+Distance km	Odległość km
+ATIS letter tracker and VOLMET	Śledzenie litery ATIS i VOLMET
+Reads the live transcripts of the airband channels (Transcripts need the speech model). A channel whose label says ATIS or VOLMET, or that read an information letter twice, is an ATIS channel: the current letter, its age, and a notice when the letter changes. A VOLMET read-out lists the airports it named.	Odczytuje na żywo transkrypcje kanałów lotniczych (transkrypcje wymagają modelu mowy). Kanał, którego etykieta mówi ATIS lub VOLMET albo który dwukrotnie odczytał literę informacyjną, jest kanałem ATIS: bieżąca litera, jej wiek i komunikat, gdy litera się zmienia. Odczyt VOLMET wypisuje wymienione przez niego lotniska.
+No ATIS channel found yet.	Jeszcze nie znaleziono kanału ATIS.
+information	informacja
+minutes ago	min temu
+letter not read yet	litera jeszcze nieodczytana
+VOLMET airports	Lotniska VOLMET
+Coverage by bearing and ship types	Zasięg wg kierunku i typów statków
+Set your position (ADS-B antenna position) for the coverage.	Ustaw swoją pozycję (położenie anteny ADS-B), aby określić zasięg.
+Typical nm	Typowo Mm
+Farthest nm	Najdalej Mm
+Blind sectors (heard on both sides, nothing in between)	Martwe sektory (słyszane z obu stron, nic pomiędzy)
+Kept for this session; 24 hours of reports.	Zachowywane na czas sesji; 24 godziny raportów.
+Ships by type	Statki wg typu
+Carrier, sideband and station ID	Nośna, wstęga boczna i identyfikacja stacji
+The listened channel is outside the capture.	Słuchany kanał leży poza nagraniem.
+A steady offset of 50 to 200 Hz marks an off-raster or pirate transmitter; it is also what the synchronous detector has to pull in.	Stałe przesunięcie 50-200 Hz oznacza nadajnik poza siatką albo piracki; to też jest to, co detektor synchroniczny musi złapać.
+No carrier line found in the channel.	Nie znaleziono linii nośnej w kanale.
+Looks like	Wygląda na
+Station ID: put a schedule file (khz,HHMM,HHMM,days,name,country; for example from an EiBi export) at am_schedule.csv in the data folder.	Identyfikacja stacji: umieść plik harmonogramu (khz,HHMM,HHMM,dni,nazwa,kraj; na przykład z eksportu EiBi) jako am_schedule.csv w folderze danych.
+Station ID: nothing in your schedule on this frequency now.	Identyfikacja stacji: w harmonogramie nic na tej częstotliwości teraz.
+Stations heard and CQ callers	Słyszane stacje i wywołujący CQ
+Callsigns found in the decoded text of all signals in the window, newest first, with the number of times seen. CQ marks a station that was read calling CQ. Garbled text can give false calls: check by ear.	Znaki wywoławcze znalezione w odkodowanym tekście wszystkich sygnałów w oknie, od najnowszego, z liczbą zaobserwowań. CQ oznacza stację, która odczytano jako wywołującą CQ. Zniekształcony tekst może dać fałszywe znaki: sprawdź na słuch.
+CQ callers only##d40cwh	Tylko wywołujący CQ##d40cwh
+stations heard	słyszane stacje
+Service ranking and transmitters	Ranking usług i nadajniki
+Ranking needs 3 readings (15 s) of a locked ensemble.	Ranking wymaga 3 odczytów (15 s) zablokowanego multipleksu.
+Mean SNR	Średni SNR
+Best first: a high mean SNR that stays steady and is decoded in every reading. Readings are of the ensemble the service belongs to, so ranking compares services across the ensembles you visit.	Najpierw najlepsze: wysoki średni SNR, który jest stabilny i dekodowany przy każdym odczycie. Odczyty dotyczą multipleksu, do którego należy usługa, więc ranking porównuje usługi między multipleksami, które odwiedzasz.
+Transmitter names: put a CSV (main,sub,name,lat,lon[,kW]) at dab_transmitters.csv in the data folder.	Nazwy nadajników: umieść CSV (main,sub,name,lat,lon[,kW]) jako dab_transmitters.csv w folderze danych.
+No transmitter identification heard yet.	Jeszcze nie słyszano identyfikacji nadajnika.
+Set your position (ADS-B antenna position) for distance and bearing.	Ustaw swoją pozycję (położenie anteny ADS-B), aby określić odległość i kierunek.
+not in your list	nie ma na twojej liście
+Station names and DX alarm	Nazwy stacji i alarm DX
+No station above 6 dB yet.	Jeszcze żadnej stacji powyżej 6 dB.
+Also on	Też na
+The name is the one most reads agree on (8 clean characters). The same programme code on two frequencies within 300 kHz is one station.	Nazwa to ta, z którą zgadza się większość odczytów (8 czystych znaków). Ten sam kod programu na dwóch częstotliwościach w odległości 300 kHz to jedna stacja.
+DX opening alarm	Alarm otwarcia DX
+Warns when several foreign stations appear that this site does not normally receive (tropo or sporadic-E). Learn this site's normal band first.	Ostrzega, gdy pojawia się kilka obcych stacji, których ta lokalizacja zwykle nie odbiera (troposfera lub Es sporadyczne). Najpierw poznaj zwykłe pasmo tej lokalizacji.
+Learn normal band	Naucz się zwykłego pasma
+learning: leave the census running for a few minutes, then untick	uczenie: zostaw spis działający przez kilka minut, potem odznacz
+No baseline yet: tick Learn normal band.	Brak punktu odniesienia: zaznacz Naucz się zwykłego pasma.
+Heard stations, band summary and clear frequency	Słyszane stacje, podsumowanie pasm i wolna częstotliwość
+Built from the decodes of this session. Heard: callsigns in the messages, newest first. Band summary: spots in the last 30 minutes per band, with the farthest one and the directions it is open to (needs your position and the stations' locators). Clear frequency: the widest gap in 200 - 2900 Hz for the even and the odd slot, from the last decodes: call there to avoid sitting on somebody. Suggested band: the busiest of the last hour, every band still revisited every 30 minutes.	Zbudowane z dekodowań tej sesji. Słyszane: znaki wywoławcze w wiadomościach, od najnowszego. Podsumowanie pasm: spoty w ostatnich 30 minutach na pasmo, z najdalszym i kierunkami, w których jest otwarte (potrzebna twoja pozycja i lokatory stacji). Wolna częstotliwość: największa przerwa w 200-2900 Hz dla slotów parzystych i nieparzystych, z ostatnich dekodowań: wywołaj tam, aby nie zajmować cudzej. Sugerowane pasmo: najbardziej zajęte z ostatniej godziny, każde pasmo odwiedzane co 30 minut.
+No decodes in the last 30 minutes.	Brak dekodowań w ostatnich 30 minutach.
+Clear frequency	Wolna częstotliwość
+even slots	sloty parzyste
+odd slots	sloty nieparzyste
+quieter	cichszy
+odd	nieparzyste
+even	parzyste
+Suggested band	Sugerowane pasmo
+CQ callers only##d40ftxh	Tylko wywołujący CQ##d40ftxh
+Best beacon frequency for this hour	Najlepsza częstotliwość beacona na tę godzinę
+Learned from what this receiver heard at this hour of the day on each beacon frequency (averaged over days, kept between runs in hf_bandclock.txt). It needs a few days of listening; a missing hour is filled from the hours next to it, and says so. No propagation model, nothing is downloaded.	Wyuczone z tego, co ten odbiornik słyszał o tej porze dnia na każdej częstotliwości beaconu (uśrednione z dni, zapisywane między uruchomieniami w hf_bandclock.txt). Potrzeba kilku dni nasłuchu; brakującą godzinę uzupełnia się z sąsiednich i jest to napisane. Bez modelu propagacji, nic nie jest pobierane.
+Nothing learned yet for this hour: leave the beacon monitor running.	Na tę godzinę jeszcze nic się nie nauczono: zostaw monitor beaconów włączony.
+Best now	Najlepsza teraz
+typically	zwykle
+ (from the neighbouring hours)	 (z sąsiednich godzin)
+A different frequency is best in	Inna częstotliwość jest najlepsza za
+h (UTC)	h (UTC)
+No change expected in the next 24 hours.	Nie oczekuje się zmiany w ciągu najbliższych 24 godzin.
+Line code worked out from the pulse and gap lengths of this burst: how the bits are coded, the short and long length, the gap that separates repeated rows and the bits per row. The flex line can be pasted into rtl_433. Noise bursts are not claimed; the confidence tells how well the lengths fit.	Kod linii wyliczony z długości impulsów i przerw tej serii: jak zakodowane są bity, krótka i długa długość, przerwa oddzielająca powtarzające się wiersze i liczba bitów w wierszu. Linię flex można wkleić do rtl_433. Serii szumu nie przypisuje się; pewność mówi, jak dobrze pasują długości.
+Classifier: no regular line code found.	Klasyfikator: nie znaleziono regularnego kodu linii.
+Classifier	Klasyfikator
+bits per row	bitów w wierszu
+Capcode groups	Grupy capcode
+None yet: capcodes paged together at least 3 times within 20 seconds form a group.	Jeszcze żadnych: capcody wywoływane razem co najmniej 3 razy w ciągu 20 sekund tworzą grupę.
+capcodes	capcody
+incidents	zdarzeń
+Incidents (one row per beacon)	Zdarzenia (jeden wiersz na beacon)
+Bursts of the same beacon ID grouped. A real beacon repeats about every 50 seconds and, if it carries a position, sends it again; a 5 second echo or a single burst is not flagged. Self-test bursts are counted separately. Receive only: do not rely on this for safety.	Serie tego samego identyfikatora beacona zgrupowane. Prawdziwy beacon powtarza się około co 50 sekund i jeśli ma pozycję, wysyła ją ponownie; echo 5-sekundowe ani pojedyncza seria nie są oznaczane. Serie autotestu liczone osobno. Tylko odbiór: nie polegaj na tym w sprawach bezpieczeństwa.
+No beacon yet.	Jeszcze żadnego beacona.
+Repeat	Powtórzenie
+Position drift	Dryf pozycji
+Rank	Ranga
+self-test	autotest
+Look at this	Sprawdź to
+test	test
+watch	obserwuj
+Blind scan and dish pointing	Skan na ślepo i ustawianie anteny
+Scanning...	Skanowanie...
+Scan the capture for carriers	Przeskanuj nagranie w poszukiwaniu nośnych
+Averages 40 spectrum frames of the whole capture and lists every carrier: centre, width, symbol rate (snapped to a standard rate) and C/N. Widen the capture to cover the LNB band.	Uśrednia 40 klatek widma całego nagrania i wypisuje każdą nośną: środek, szerokość, szybkość symboli (dopasowaną do standardowej) i C/N. Poszerz nagranie, aby objąć pasmo LNB.
+No scan yet.	Jeszcze bez skanu.
+Narrowest carrier (MHz)	Najwęższa nośna (MHz)
+Dish pointing aid	Pomoc przy ustawianiu anteny
+Reset peak	Zresetuj szczyt
+LNB drift watch	Obserwacja dryfu LNB
+Tune onto a steady beacon or carrier and leave the receiver locked: the offset of the carrier from the tuned frequency is the LNB's error. It shows the error in kHz and ppm of the LO, the drift per minute, and says when it has settled (an LNB drifts while it warms up: wait before fine pointing).	Nastrój się na stabilny beacon albo nośną i zostaw odbiornik zablokowany: przesunięcie nośnej względem strojonej częstotliwości to błąd LNB. Pokazuje błąd w kHz i ppm generatora LO, dryf na minutę i mówi, kiedy się ustabilizował (LNB dryfuje podczas nagrzewania: poczekaj przed dokładnym ustawianiem).
+LNB LO (MHz)	Generator LO LNB (MHz)
+Collecting: needs about a minute of a locked carrier.	Zbieranie: potrzeba około minuty zablokowanej nośnej.
+Error	Błąd
+settled	ustabilizowany
+still drifting	nadal dryfuje
+Activity map and signal names	Mapa aktywności i nazwy sygnałów
+Keep an activity map	Prowadź mapę aktywności
+Counts, per 25 kHz cell and hour of the day, how often a signal was there. Saved between runs and merged over days. A signal in a cell that was almost always quiet at this hour raises an alert.	Liczy, dla każdej komórki 25 kHz i godziny dnia, jak często był tam sygnał. Zapisywane między uruchomieniami i łączone z kolejnych dni. Sygnał w komórce, która o tej porze prawie zawsze była cicha, wywołuje alarm.
+Forget the map	Zapomnij mapę
+sweeps added this session; alerts need 20 sweeps at the same hour	przeskanowania dodane w tej sesji; alarmy wymagają 20 przeskanowań o tej samej godzinie
+Activity by hour	Aktywność wg godziny
+Rows are 25 kHz channels, columns the hours of the day. Brighter means busier.	Wiersze to kanały 25 kHz, kolumny to godziny doby. Jaśniej znaczy bardziej zajęte.
+channels with data, first 40 shown	kanałów z danymi, pokazano pierwsze 40
+Busy hours	Godziny szczytu
+No group calls yet	Jeszcze brak wywołań grupowych
+Busiest now	Najbardziej zajęte teraz
+The talkgroup with the most airtime in the last 2 minutes. It only changes when another one is clearly busier for a while.	Grupa rozmowna z największym czasem antenowym w ostatnich 2 minutach. Zmienia się tylko wtedy, gdy inna jest wyraźnie bardziej zajęta przez jakiś czas.
+Airtime s	Czas antenowy s
+Radios	Radia
+Last 50 min	Ostatnie 50 min
+talkgroup names loaded from talkgroups.csv	nazwy grup rozmownych wczytane z talkgroups.csv
+Names: put talkgroups.csv (decimal id, name; or a RadioReference export) in the data folder.	Nazwy: umieść talkgroups.csv (id dziesiętne, nazwa; albo eksport RadioReference) w folderze danych.
+Reload names	Wczytaj nazwy ponownie
+Tone system and dialled numbers	System tonowy i wybierane numery
+The tones heard in the last 20 seconds are matched against CTCSS, DTMF, the five-tone plans (ZVEI, CCIR, EEA, EIA, DZVEI) and SELCAL. It is a guess to pick the right decoder, not a lock. Dialled keys are joined into numbers and codes; a repeat within 2 minutes is counted, not listed.	Tony usłyszane w ostatnich 20 sekundach są dopasowywane do CTCSS, DTMF, planów pięciotonowych (ZVEI, CCIR, EEA, EIA, DZVEI) i SELCAL. To zgadywanie, który dekoder wybrać, a nie blokada. Wybierane klawisze są łączone w numery i kody; powtórzenie w ciągu 2 minut jest liczone, a nie wypisywane.
+No tone system recognised yet.	Jeszcze nie rozpoznano systemu tonowego.
+No keys dialled yet.	Jeszcze nie wybrano klawiszy.
+Constellation check: no regular grid recognised.	Sprawdzenie konstelacji: nie rozpoznano regularnej siatki.
+The symbol cloud looks like	Chmura symboli wygląda na
+A check of the received symbols against each QAM grid, judged against what a random cloud would score on the same grid (a finer grid always fits better). The decoder finds its order from the stream by itself; this is a second opinion.	Sprawdzenie odebranych symboli względem każdej siatki QAM, oceniane wobec tego, co losowa chmura uzyskałaby na tej samej siatce (drobniejsza siatka zawsze pasuje lepiej). Dekoder sam znajduje rząd z strumienia; to druga opinia.
+decoder uses	dekoder używa
+Digital sideband levels	Poziomy cyfrowych wstęg bocznych
+Power of the lower and upper digital sideband against the host signal, from the capture spectrum. A first-adjacent station hurts one side: a clear imbalance tells which. Needs a capture at least 440 kHz wide around the station.	Moc dolnej i górnej cyfrowej wstęgi bocznej względem sygnału macierzystego, z widma nagrania. Stacja w sąsiednim kanale psuje jedną stronę: wyraźna nierównowaga wskazuje którą. Potrzebne nagranie co najmniej 440 kHz szerokie wokół stacji.
+The capture is too narrow around the station (needs +-240 kHz, bins under 2 kHz).	Nagranie jest za wąskie wokół stacji (potrzeba ±240 kHz, kubełki poniżej 2 kHz).
+No HD Radio sidebands found in the spectrum.	Nie znaleziono wstęg HD Radio w widmie.
+lower	dolna
+upper	górna
+imbalance	nierównowaga
+Free channels for	Wolne kanały dla
+pilots	pilotów
+Channels that nobody is using (from the last scan), spaced so the pilots do not clash: not within 20 MHz of a transmitter, at least 37 MHz apart. Channels never measured are not offered: scan first.	Kanały, z których nikt nie korzysta (z ostatniego skanu), rozmieszczone tak, by piloty się nie zderzały: nie bliżej niż 20 MHz od nadajnika, co najmniej 37 MHz od siebie. Kanały niezmierzone nie są podawane: najpierw skan.
+Scan first.	Najpierw skan.
+No free channel found.	Nie znaleziono wolnego kanału.
+Link budget, ramp and SWR	Bilans łącza, rampa i SWR
+Notes only: they never block or change a transmission.	Tylko uwagi: nigdy nie blokują ani nie zmieniają transmisji.
+The link budget needs this radio's power table (Advanced > Calibration).	Bilans łącza wymaga tabeli mocy tego radia (Zaawansowane > Kalibracja).
+Cable loss TX dB	Tłumienie kabla TX dB
+TX antenna dBi	Antena TX dBi
+RX antenna dBi	Antena RX dBi
+RX loss dB	Tłumienie RX dB
+Fade margin dB	Margines zaniku dB
+RX sensitivity dBm	Czułość RX dBm
+EIRP %.1f dBm, path loss %.1f dB, received %.1f dBm, margin %+.1f dB, free-space range at zero margin %.1f km	EIRP %.1f dBm, tłumienie trasy %.1f dB, odbiór %.1f dBm, margines %+.1f dB, zasięg w wolnej przestrzeni przy zerowym marginesie %.1f km
+Free space plus the margin you enter: terrain and buildings are not modelled.	Wolna przestrzeń plus wpisany margines: teren i budynki nie są modelowane.
+Ramp from dBm	Rampa od dBm
+step dB	krok dB
+Steps to the target power	Kroki do docelowej mocy
+Set the level for each step with "Set the level for this power" and watch the SWR.	Ustaw poziom dla każdego kroku przyciskiem „Ustaw poziom dla tej mocy” i obserwuj SWR.
+SWR you measured	Zmierzony SWR
