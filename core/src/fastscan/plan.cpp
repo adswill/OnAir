@@ -14,6 +14,7 @@ RadioProfile profileFromCaps(const SweepCaps& c) {
     r.id = c.id; r.name = c.name; r.rateHz = c.maxRateHz; r.usableFrac = c.usableFrac; r.retuneSec = c.settleSec; r.minDwellSec = c.minDwellSec;
     r.nativeSweep = c.hwSweep; r.nativeRetuneSec = c.hwHopLatencySec; r.dcFrac = c.dc == DcMode::None ? 0.0 : c.dcFrac;
     r.edgeOverlapFrac = c.edgeOverlapFrac; r.discardSamples = discardSamplesFor(c, c.maxRateHz); r.dcMode = c.dc; r.minHz = c.minHz; r.maxHz = c.maxHz;
+    r.directMaxHz = c.directMaxHz; r.ifBwHz = c.maxIfBwHz;
     return r;
 }
 
@@ -67,6 +68,15 @@ FastPlan planFast(const FastPlanConfig& c, const RadioProfile& r) {
     if (bands.empty()) return p;
     double lo = bands[0].loHz, hi = bands[0].hiHz;
     for (const auto& b : bands) { lo = std::min(lo, b.loHz); hi = std::max(hi, b.hiHz); }
+    // HF direct sampling (RX-888): a band wholly below directMaxHz is one capture, so its hop is the whole band (no seams, no retune between
+    // parts). Anything above it runs on the VHF tuner, whose IF passes ifBwHz at most, so the hops are that wide.
+    if (r.directMaxHz > 0 && hi <= r.directMaxHz) {
+        p.binsPerHop = std::min<size_t>(p.fftSize, std::max(p.binsPerHop, (size_t)std::floor((hi - lo) / p.binHz) + 1));
+        p.overlapBins = 0;
+    } else if (r.directMaxHz > 0 && r.ifBwHz > 0 && r.ifBwHz / p.binHz < (double)p.binsPerHop) {
+        p.binsPerHop = std::max<size_t>(2, (size_t)(r.ifBwHz / p.binHz) & ~(size_t)1);
+        p.overlapBins = (size_t)std::floor(std::min(0.5, std::max(0.0, r.edgeOverlapFrac)) * (double)p.binsPerHop);
+    }
     p.startHz = lo;
     p.totalBins = std::min<size_t>((size_t)std::floor((hi - lo) / p.binHz) + 1, (size_t)8 << 20);
     p.mask.assign(p.totalBins, 0);

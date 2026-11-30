@@ -29,6 +29,8 @@ struct RadioProfile {
     uint32_t discardSamples = 0;    // samples dropped after a retune
     DcMode dcMode = DcMode::Interpolate;
     double minHz = 0, maxHz = 6e9;  // the radio's tuning range
+    double directMaxHz = 0;         // HF direct sampling limit (SweepCaps::directMaxHz): wholly below it, one capture
+    double ifBwHz = 0;              // the widest IF the radio passes; used above directMaxHz when that is set
 };
 RadioProfile profileFromCaps(const SweepCaps& c);
 

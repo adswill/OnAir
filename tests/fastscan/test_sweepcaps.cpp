@@ -184,6 +184,24 @@ static void testLimeNoCalPerHop() {
     CHECK(limeRecalNeeded(1.4e9, 1.6e9, x, true));
     // no calibration made yet: nothing to redo
     CHECK(!limeRecalNeeded(200e6, 0, x, false) && !limeRecalNeeded(1.6e9, 0, x, true));
+// HF direct sampling (RX-888): the HF input below half its clock is one capture, so the band is one hop with no retune between parts; the VHF
+// input above it passes an 8 MHz IF, so its hops are that wide; the other radios have no direct limit.
+static void testDirectSampling() {
+    const RadioProfile rx = profileForBoard("RX888mk2", 0);
+    CHECK(rx.id == "rx888" && std::fabs(rx.directMaxHz - 32e6) < 1 && std::fabs(rx.ifBwHz - 8e6) < 1);
+    FastPlanConfig hf;
+    hf.bands = {{0.5e6, 30e6}};
+    const FastPlan one = planFast(hf, rx);
+    CHECK(one.hops.size() == 1 && one.order.size() == 1 && one.overlapBins == 0);
+    CHECK(one.hops[0].loHz <= 0.5e6 + one.binHz && one.hops[0].hiHz >= 30e6 - one.binHz);
+    FastPlanConfig crop = hf;   // a narrow crop would split the band on the usable width; direct sampling keeps it whole
+    crop.cropFrac = 0.4;
+    CHECK(planFast(crop, rx).hops.size() == 1);
+    FastPlanConfig vhf;
+    vhf.bands = {{100e6, 987e6}};
+    const FastPlan v = planFast(vhf, rx);
+    CHECK(v.hops.size() > 100 && (double)v.binsPerHop * v.binHz <= 8e6 + v.binHz);
+    CHECK(radioProfile("hackrf").directMaxHz == 0 && std::fabs(radioProfile("rtlsdr").ifBwHz - 2.4e6) < 1);
 }
 
 int main() {
@@ -191,6 +209,7 @@ int main() {
     testCaps();
     SdrplayScanMode();
     testPlanOverlap();
+    testDirectSampling();
     testRevisit();
     testSweepBlocks();
     testRtlScanModeBlocks();

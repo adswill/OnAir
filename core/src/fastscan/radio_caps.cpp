@@ -28,6 +28,8 @@ const std::vector<SweepCaps>& allSweepCaps() {
         add("lime",    "LimeSDR",                    30e6,  20e6,   0.80,  0.0002, 0.0005, 0.0005, 0.05, false, DcMode::Interpolate, 0.02,  100e3,  3800e6);
         add("usrp",    "USRP (UHD)",                 40e6,  20e6,   0.80,  0.0015, 0.003,  0.0005, 0.05, false, DcMode::Interpolate, 0.02,  70e6,   6000e6);
         add("airspyhf", "Airspy HF+",                0.6e6, 0.768e6, 0.80, 0.001,  0.003,  0.002,  0.0,  false, DcMode::None,        0.0,   500,    260e6);
+        add("rx888",   "RX-888 MkII",                8e6,   64e6,   0.75,  0.001,  0.003,  0.001,  0.0,  false, DcMode::Interpolate, 0.02,  10e3,   1750e6);
+        t.back().directMaxHz = 32e6;   // half the 64 Msps ADC clock: the HF input covers 0 to this in one capture; above it the VHF tuner (8 MHz IF)
         add("generic", "Other radio",                2.4e6, 2.4e6,  0.70,  0.015,  0.020,  0.002,  0.0,  false, DcMode::Interpolate, 0.02,  1e6,    6000e6);
         return t;
     }();
@@ -46,6 +48,7 @@ SweepCaps sweepCapsForBoard(const std::string& boardIn, double maxRate) {
     std::string id = "generic";
     if (has("hackrf")) id = "hackrf";
     else if (has("rtl")) id = "rtlsdr";
+    else if (has("rx888")) id = "rx888";
     else if (has("airspyhf") || has("airspy hf")) id = "airspyhf";
     else if (has("airspy")) id = "airspy";
     else if (has("sdrplay") || has("rsp")) id = "sdrplay";

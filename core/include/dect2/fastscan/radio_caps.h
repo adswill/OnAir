@@ -29,6 +29,7 @@ struct SweepCaps {
     DcMode dc = DcMode::Interpolate;
     double dcFrac = 0.02;           // width of the DC region as a fraction of the rate
     double minHz = 0, maxHz = 6e9;  // tuning range
+    double directMaxHz = 0;         // HF direct sampling (RX-888): bands wholly below this are one capture, no retune, no seams; 0: none
 };
 
 const std::vector<SweepCaps>& allSweepCaps();
