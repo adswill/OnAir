@@ -92,6 +92,7 @@ private:
     int phN_ = 0;
     std::vector<float> phi3_;             // phase at 3 kHz (64 samples per bit), from absolute index p3Base_
     uint64_t p3Base_ = 0, nextM_ = 0;
+    size_t timing_ = 0;                   // bit phase (0..63), chosen once per bit
     std::vector<float> tmpl_;             // matched filter for one bit, j = -64 .. 127
     std::vector<double> energy_;          // per bit-phase energy (timing)
     Sync sync_[2];                        // polarity +1 and -1

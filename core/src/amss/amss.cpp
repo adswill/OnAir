@@ -132,6 +132,7 @@ void AmssDecoder::reset(double rate) {
         tmpl_[(size_t)(j - kTmplLo)] = (float)(impulseH(t) - impulseH(t - half));
     }
     energy_.assign(kBitSamples3, 0.0);
+    timing_ = 0;
     sync_[0] = Sync();
     sync_[1] = Sync();
     activePol_ = -1;
@@ -186,10 +187,13 @@ void AmssDecoder::bitStep() {
         for (int j = 0; j < kTmplHi - kTmplLo; j++) yv += (double)phi3_[base + (size_t)j] * tmpl_[(size_t)j];
         const size_t r = (size_t)(nextM_ % kBitSamples3);
         energy_[r] += yv * yv;
-        if (r == 0) for (auto& e : energy_) e *= 0.98;
-        size_t best = 0;
-        for (size_t k = 1; k < energy_.size(); k++) if (energy_[k] > energy_[best]) best = k;
-        if (r == best) {
+        if (r == 0) {
+            // once per bit: the bit phase with the most energy is kept for the whole bit
+            for (auto& e : energy_) e *= 0.98;
+            timing_ = 0;
+            for (size_t k = 1; k < energy_.size(); k++) if (energy_[k] > energy_[timing_]) timing_ = k;
+        }
+        if (r == timing_) {
             const int bit = yv > 0 ? 1 : 0;
             dbgBits.push_back((uint8_t)bit);
             dbgPhase.push_back((int)r);
