@@ -303,8 +303,8 @@ void pull() {
     }
 }
 
-void presetBar() {
-    ImGui::SetNextItemWidth(260 * gUi);
+void presetCombo() {
+    ImGui::SetNextItemWidth(220 * gUi);
     const char* cur = S.presetSel >= 0 ? (S.presetSel < (int)S.presets.size() ? S.presets[S.presetSel].name.c_str() : "") : tr("Profile preset...");
     if (ImGui::BeginCombo("##fspreset", cur)) {
         const std::vector<ScanProfile> bi = builtinProfiles();
@@ -313,7 +313,10 @@ void presetBar() {
         for (int i = 0; i < (int)S.presets.size(); i++) if (ImGui::Selectable((S.presets[i].name + "##u" + std::to_string(i)).c_str(), i == S.presetSel)) { S.prof = S.presets[i]; toBuffers(); S.presetSel = i; saveState(); }
         ImGui::EndCombo();
     }
-    ImGui::SameLine(); ImGui::SetNextItemWidth(150 * gUi); ImGui::InputText("##fsname", S.name, sizeof S.name);
+}
+
+void presetEdit() {
+    ImGui::SetNextItemWidth(150 * gUi); ImGui::InputText("##fsname", S.name, sizeof S.name);
     ImGui::SameLine();
     if (ImGui::SmallButton(tr("Save preset"))) {
         fromBuffers();
@@ -327,6 +330,7 @@ void presetBar() {
     if (ImGui::SmallButton(tr("Delete preset"))) { S.presets.erase(S.presets.begin() + S.presetSel); S.presetSel = -1; saveState(); }
     ImGui::EndDisabled();
 }
+
 
 }  // namespace
 
@@ -342,6 +346,7 @@ void stop() {
 
 void controls(App& a) {
     load();
+    bool ch = false;
     huntrun::tick(a);
     huntrun::dropdown(a, S.view.bins() ? S.view.startHz : 0.0, S.view.bins() ? S.view.freqOf(S.view.bins()) : 0.0);
     ImGui::SameLine();
@@ -373,12 +378,16 @@ void controls(App& a) {
         ImGui::EndPopup();
     }
     ImGui::SameLine();
-    presetBar();
-    bool ch = false;
     ImGui::BeginDisabled(run);
-    ImGui::SetNextItemWidth(260 * gUi); ch |= ImGui::InputText(tr("bands MHz"), S.bands, sizeof S.bands);
+    ImGui::SetNextItemWidth(200 * gUi); ch |= ImGui::InputText(tr("bands MHz"), S.bands, sizeof S.bands);
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Ranges in MHz, comma separated: 118-137, 156-162.025. A lone number is one channel."));
-    ImGui::SameLine(); ImGui::SetNextItemWidth(200 * gUi); ch |= ImGui::InputText(tr("exclude MHz"), S.excl, sizeof S.excl);
+    ImGui::EndDisabled();
+    ImGui::SameLine();
+    presetCombo();
+    const bool adv = ImGui::TreeNode(trw("Advanced"));
+    if (adv) {
+    ImGui::BeginDisabled(run);
+    ImGui::SetNextItemWidth(200 * gUi); ch |= ImGui::InputText(tr("exclude MHz"), S.excl, sizeof S.excl);
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Known interferers and FM broadcast: hops wholly inside are skipped, bins inside never report."));
     ImGui::SameLine(); ImGui::SetNextItemWidth(130 * gUi); ch |= ImGui::InputText(tr("priority MHz"), S.prio, sizeof S.prio);
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Ranges visited more often (one hop in four)."));
@@ -386,11 +395,9 @@ void controls(App& a) {
     ch |= ImGui::Checkbox(tr("automatic step and dwell"), &S.autoParams);
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Wide spans (over 150 MHz) get wider bins and a short dwell that suit the radio; narrow bands keep the values under Advanced."));
     ImGui::SameLine(); ch |= ImGui::Checkbox(tr("confirmed channels only"), &S.reliableOnly);
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Hides signals seen in one sweep only, steady spurs and images of strong signals. Untick to see every raw hit."));
     ImGui::SameLine(); ch |= ImGui::Checkbox(tr("name new signals"), &S.identifyNew);
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Stay on a new signal for about half a second and say what it probably is. The scan is slower while it does."));
-    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Hides signals seen in one sweep only, steady spurs and images of strong signals. Untick to see every raw hit."));
-    const bool adv = ImGui::TreeNode(trw("Advanced (step, dwell, threshold, floor, recording)"));
-    if (adv) {
     ImGui::BeginDisabled(run);
     ch |= ImGui::Checkbox(tr("HackRF firmware sweep"), &S.fwSweep);
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("On a HackRF the firmware retunes by itself for spans over 30 MHz (much faster, receive only, no hit recording). Falls back to the normal retune loop when the radio cannot do it."));
@@ -426,6 +433,12 @@ void controls(App& a) {
             ImGui::TextColored(rs.active ? pal::warnAmber() : pal::grey(), tr("recording %d channels (cap %d, CPU %.0f%%)%s"), rs.active, rs.cap, rs.load * 100.0, rs.throttled ? tr(", CPU guard on") : "");
         }
     }
+    presetEdit();
+    ImGui::Checkbox(tr("current"), &S.showCur); ImGui::SameLine();
+    ImGui::Checkbox(tr("average"), &S.showAvg); ImGui::SameLine();
+    ImGui::Checkbox(tr("max-hold"), &S.showMax); ImGui::SameLine();
+    ImGui::Checkbox(tr("floor"), &S.showFloor); ImGui::SameLine();
+    if (ImGui::SmallButton(tr("Reset traces")) && S.sc && S.ready) S.sc->resetTraces();
     ImGui::TreePop();
     }
     if (ch) { fromBuffers(); S.prof.stepKhz = std::max(0.5, S.prof.stepKhz); S.prof.dwellMs = std::max(0.5, S.prof.dwellMs); saveState(); if (run) pushFilters(); }
@@ -445,12 +458,6 @@ void body(App& a) {
     load();
     pull();
     const bool have = S.view.bins() > 0;
-    ImGui::Checkbox(tr("current"), &S.showCur); ImGui::SameLine();
-    ImGui::Checkbox(tr("average"), &S.showAvg); ImGui::SameLine();
-    ImGui::Checkbox(tr("max-hold"), &S.showMax); ImGui::SameLine();
-    ImGui::Checkbox(tr("floor"), &S.showFloor); ImGui::SameLine();
-    if (ImGui::SmallButton(tr("Reset traces")) && S.sc && S.ready) S.sc->resetTraces();
-    ImGui::SameLine();
     ImGui::TextDisabled("%s", tr("click: tune   wheel: zoom   drag: pan   Ctrl+drag: pick a range"));
     if (S.selActive) {
         ImGui::SameLine();
