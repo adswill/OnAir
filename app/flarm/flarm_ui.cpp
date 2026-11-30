@@ -6,6 +6,8 @@
 // Receive only, as the Open Glider Network does. Positions are what the aircraft broadcast openly; aircraft that set the no-track or stealth
 // flag are only counted ("privacy-flagged"), never listed, drawn, saved or sent anywhere.
 #include "dect2/flarm/flarm_outland.h"
+#include "dect2/flarm/flarm_zone.h"
+#include "../panels/automation_internal.h"
 #include "dect2/insight/live.h"
 #include <ctime>
 #include "dect2/airports/airports.h"
@@ -37,6 +39,8 @@ struct State {
     adsbmap::View map;
     char posText[64] = "";
     std::string msg;
+    dect2::ZoneSpec zone;                  // proximity alert (off by default; prefs flarmZoneOn, flarmZoneKm, flarmZoneM)
+    dect2::ZoneWatch zoneWatch;
 };
 State S;
 
@@ -81,6 +85,9 @@ void loadState() {
     plat::Prefs& d = plat::prefs();
     if (d.has("adsbLat") && d.has("adsbLon")) { S.lat = d.getD("adsbLat", S.lat); S.lon = d.getD("adsbLon", S.lon); S.haveRef = true; }
     S.map.zoom = (int)d.getI("flarmZoom", 10);
+    S.zone.on = d.getI("flarmZoneOn", 0) != 0;
+    S.zone.radiusKm = d.getD("flarmZoneKm", 5.0);
+    S.zone.bandM = d.getD("flarmZoneM", 300.0);
     S.map.lat = S.lat; S.map.lon = S.lon;
     snprintf(S.posText, sizeof S.posText, "%.5f, %.5f", S.lat, S.lon);
 }
@@ -140,6 +147,39 @@ void privacyNote() {
     ImGui::PopTextWrapPos();
 }
 
+// Proximity alert: the receiver position is the station. An aircraft that enters the distance and altitude band alerts once (banner, notification, beeps)
+void zoneFeed(App& a, const dect2::FlarmTelemetry& t) {
+    if (!S.zone.on || !S.haveRef) { S.zoneWatch.clear(); return; }
+    std::vector<uint32_t> ids;
+    for (const auto& ac : t.aircraft) {
+        if (!ac.hasPos) continue;
+        ids.push_back(ac.id);
+        const dect2::ZoneGeo g = dect2::zoneGeometry(S.lat, S.lon, 0, ac.lat, ac.lon, ac.altM);
+        if (!S.zoneWatch.update(ac.id, S.zone, g)) continue;
+        char num[96];
+        snprintf(num, sizeof num, "%.1f km  %s %.0f  %+.0f m", g.distKm, tr("bearing"), g.bearingDeg, g.relAltM);
+        automationapp::alertNow(a, std::string(tr("FLARM proximity")) + " " + idText(ac.id), num, true);
+    }
+    S.zoneWatch.keepOnly(ids);
+}
+
+void zoneControls() {
+    if (ImGui::Checkbox(tr("Proximity alert"), &S.zone.on)) { plat::prefs().setI("flarmZoneOn", S.zone.on ? 1 : 0); plat::prefs().flush(); }
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Alerts once when an aircraft enters the distance and altitude band around the receiver position (the station). Off by default."));
+    ImGui::SameLine(0, 8 * gUi);
+    ImGui::SetNextItemWidth(90 * gUi);
+    if (ImGui::InputDouble("km##flzkm", &S.zone.radiusKm, 0.5, 1.0, "%.1f")) {
+        S.zone.radiusKm = std::clamp(S.zone.radiusKm, 0.5, 200.0); plat::prefs().setD("flarmZoneKm", S.zone.radiusKm); plat::prefs().flush();
+    }
+    ImGui::SameLine(0, 8 * gUi);
+    ImGui::SetNextItemWidth(90 * gUi);
+    if (ImGui::InputDouble("m##flzm", &S.zone.bandM, 50.0, 100.0, "%.0f")) {
+        S.zone.bandM = std::clamp(S.zone.bandM, 10.0, 5000.0); plat::prefs().setD("flarmZoneM", S.zone.bandM); plat::prefs().flush();
+    }
+    ImGui::SameLine(0, 8 * gUi);
+    ImGui::TextDisabled("%s", tr("distance and +/- altitude band"));
+}
+
 void tableView(App& a, const dect2::FlarmTelemetry& t) {
     if (ImGui::BeginTable("##flt", 10, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_BordersInnerV,
                           ImVec2(0, ImGui::GetContentRegionAvail().y))) {
@@ -150,6 +190,7 @@ void tableView(App& a, const dect2::FlarmTelemetry& t) {
         ImGui::TableHeadersRow();
         for (const auto& ac : t.aircraft) {
             ImGui::TableNextRow();
+            if (S.zoneWatch.isInside(ac.id)) { ImVec4 c = pal::warnAmber(); c.w = 0.28f; ImGui::TableSetBgColor(ImGuiTableBgTarget_RowBg0, ImGui::GetColorU32(c)); }
             ImGui::TableNextColumn();
             if (ImGui::Selectable(idText(ac.id).c_str(), S.sel == ac.id, ImGuiSelectableFlags_SpanAllColumns)) S.sel = S.sel == ac.id ? 0xFFFFFFFFu : ac.id;
             ImGui::TableNextColumn(); ImGui::TextUnformatted(dect2::flarm::aircraftTypeName(ac.acType));
@@ -228,6 +269,7 @@ void tab(App& a) {
     ImGui::SameLine(0, 12 * gUi);
     positionControls(a);
     if (S.view == 0) { ImGui::SameLine(0, 12 * gUi); adsbmap::tileControls("never the position itself"); }
+    zoneControls();
     if (!live(a)) { ImGui::TextDisabled("%s", a.engine.running() ? "starting" : "stopped"); privacyNote(); return; }
     const dect2::FlarmTelemetry& t = a.rx.flarm;
     if (!S.haveRef) ImGui::TextColored(ImVec4(0.95f, 0.6f, 0.25f, 1), "Set the receiver position: without it the packets give no positions.");
@@ -309,7 +351,7 @@ void tick(App& a) {
         S.pushedLat = S.lat; S.pushedLon = S.lon;
         if (S.haveRef) a.engine.flarm().setReference(S.lat, S.lon); else a.engine.flarm().clearReference();
     }
-    if (live(a)) outlandFeed(a.rx.flarm);
+    if (live(a)) { outlandFeed(a.rx.flarm); zoneFeed(a, a.rx.flarm); } else S.zoneWatch.clear();
 }
 
 } // namespace
