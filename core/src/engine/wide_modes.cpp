@@ -4,6 +4,7 @@
 // Whole-span decoding for the narrowband channel modes: see wide_modes.h.
 #include "dect2/engine/wide_modes.h"
 #include "dect2/channels/freq_db.h"
+#include "dect2/ale/ale_channels.h"
 #include "dect2/dmr/dmr_rx.h"
 #include "dect2/dpmr/dpmr_rx.h"
 #include "dect2/dstar/dstar_rx.h"
@@ -211,8 +212,7 @@ struct WideModes::Impl {
                 continue;
             }
             if (m == 50 && bk->rate > 0) {   // ALE: the common channels and the database; only known channels are decoded
-                int cnt = 0; const AlePreset* pr = alePresets(cnt);
-                for (int i = 0; i < cnt; i++) if (std::fabs(pr[i].mhz * 1e6 - centerHz) < bk->rate / 2) v.push_back(pr[i].mhz * 1e6);
+                for (double f : aleActiveHz()) if (std::fabs(f - centerHz) < bk->rate / 2) v.push_back(f);   // the user's list, enabled channels in order
                 for (const FreqEntry& e : db) if (e.mode == "ale" && std::fabs((double)e.hz - centerHz) < bk->rate / 2) v.push_back((double)e.hz);
                 for (double f : extraPriors) if (std::fabs(f - centerHz) < bk->rate / 2) v.push_back(f);
                 bk->setPriorsAbs(std::move(v), true);
