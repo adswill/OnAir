@@ -51,6 +51,9 @@ public:
     void setNoiseFilter(bool on);       // weak signals: the noise-adaptive row filter (default on); off: the rows as measured (3.9)
     void setMaxLines(int n);            // image height limit, default 8000 (JMH charts run to 4500 lines, #390); the image stops growing there
     void reset();
+    void startNow();                    // the operator's Start now: a picture from the current sample on, with no phasing and no start tone;
+                                        // the line rate set (default 120 lpm), IOC 576 unless set. The lines are lined up by the slant and the caller's phase.
+    void stopNow();                     // ends the picture as a stop tone does
     void push(const float* audio, size_t n);
     FaxStatus status() const;
     bool latestImage(FaxImage& out, uint64_t& seq) const;   // true and a copy when the image changed since seq

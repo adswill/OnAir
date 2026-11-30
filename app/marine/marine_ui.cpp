@@ -710,6 +710,12 @@ void faxView(App& a) {
     ImGui::SameLine();
     if (ImGui::SmallButton(tr("clear picture##faxclr"))) { a.engine.marine().clearFax(); marineFaxClearUi(); }
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Clears the picture and the lines the decoder has collected, and starts a new picture at the next start tone or phasing. Pictures already in the list on the right stay."));
+    ImGui::SameLine();
+    if (ImGui::SmallButton(tr("start now##faxnow"))) a.engine.marine().faxStartNow();
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Starts a picture at the current line, without phasing. Line it up with the phase control."));
+    ImGui::SameLine();
+    if (ImGui::SmallButton(tr("stop##faxstop"))) a.engine.marine().faxStopNow();
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Ends the picture being drawn."));
     flowNext(14 * gUi);
     ImGui::TextDisabled("%s", tr("rotate"));
     ImGui::SameLine();

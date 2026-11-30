@@ -46,6 +46,8 @@ public:
     void setMuted(bool m);
     void setSilent(bool s);                              // decode but never open the sound device
     void clearFax();                                     // clears the weather fax picture and the decoder's lines; phasing and the line count restart (any thread)
+    void faxStartNow();                                  // a picture starts at the current line without phasing (any thread)
+    void faxStopNow();                                   // ends the fax picture being drawn (any thread)
     void clearMessages();                                // empties the NAVTEX and DSC lists
     // The NAVTEX and DSC lists stay through reset(), configure() and retunes: only clearResults() (clearMessages()) empties them
     void clearResults();                                 // the NAVTEX and DSC lists and the fax picture

@@ -557,6 +557,17 @@ struct FaxDecoder::State {
         freeFrom = nAud;                         // the picture before the stop tone is not the next one
     }
 
+    // Start now: the picture starts at the current sample, one line of the rate set (120 lpm unless set), no phasing needed.
+    void startNow() {
+        if (!ready) return;
+        const int lpm = lpmSet.load() > 0 ? lpmSet.load() : 120;
+        locked = false;
+        chain.clear();
+        pulses.clear();
+        startFree(lpm, fs * 60.0 / lpm, nAud);
+        publishStatus();
+    }
+
     // A tone (300, 450 or 675 Hz) lies far below the black level, so the discriminator sits at its lower limit for the
     // whole tone. Rows of the last few that spend a good part of their length there are the tone, not the picture.
     void truncateRows(int64_t) {
@@ -982,6 +993,18 @@ void FaxDecoder::setMaxLines(int n) { s_->maxLines = std::max(1, n); }
 void FaxDecoder::reset() {
     std::lock_guard<std::mutex> lk(s_->procMtx);
     s_->resetAll();
+}
+
+void FaxDecoder::startNow() {
+    std::lock_guard<std::mutex> lk(s_->procMtx);
+    s_->startNow();
+}
+
+void FaxDecoder::stopNow() {
+    std::lock_guard<std::mutex> lk(s_->procMtx);
+    if (!s_->ready) return;
+    s_->onStopTone(s_->nAud);
+    s_->publishStatus();
 }
 
 void FaxDecoder::push(const float* audio, size_t n) {
