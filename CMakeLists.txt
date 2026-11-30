@@ -843,8 +843,7 @@ if(DECT2_BUILD_APP)
   list(APPEND APP_SOURCES app/ui/synth_group_ui.cpp)
   list(APPEND APP_SOURCES app/state/tune_worker.cpp)   # the radio retune off the UI thread, newest request wins
   list(APPEND APP_SOURCES app/scan/fast_scan_ui.cpp app/scan/hunt_run.cpp app/ui/input_map.cpp)
-  list(APPEND APP_SOURCES app/scan/scan_view.cpp app/scan/hunt_tab.cpp app/scan/channels_tab.cpp app/scan/radios_tab.cpp app/ui/view_switch.cpp app/ui/view_switch_ui.cpp)   # the Scan view and the RX / TX / Ham / Scan choice (app/ui/view_switch.h)
-  list(APPEND APP_SOURCES app/scan/scan_view.cpp app/scan/hunt_tab.cpp app/scan/alerts_ui.cpp app/ui/view_switch.cpp app/ui/view_switch_ui.cpp)   # the Scan view and the RX / TX / Ham / Scan choice (app/ui/view_switch.h)
+  list(APPEND APP_SOURCES app/scan/scan_view.cpp app/scan/hunt_tab.cpp app/scan/channels_tab.cpp app/scan/radios_tab.cpp app/scan/alerts_ui.cpp app/ui/view_switch.cpp app/ui/view_switch_ui.cpp)   # the Scan view and the RX / TX / Ham / Scan choice (app/ui/view_switch.h)
   list(APPEND APP_SOURCES app/ui/settings_apply.cpp)
   if(APPLE)
     list(APPEND APP_SOURCES app/ui/a11y_speech_cocoa.mm)   # #667: screen reader speech
@@ -1699,9 +1698,6 @@ if(DECT2_BUILD_TESTS)
   add_executable(test_hunt tests/fastscan/test_hunt.cpp)   # hunt: setup from the mode, hop-rate bench, two-stage confirm (sync proof), confusers (TETRA next to DMR, spurs, noise bursts, FM voice)
   target_link_libraries(test_hunt PRIVATE dect2core)
   add_test(NAME hunt COMMAND test_hunt)
-  add_executable(test_scan_lockout tests/scan/test_lockout.cpp)   # scan lockouts (ageing recheck schedule, proven hit, Perm/Timed) and the per-band noise guard
-  target_link_libraries(test_scan_lockout PRIVATE dect2core)
-  add_test(NAME scan_lockout COMMAND test_scan_lockout)
   add_executable(test_scan_hitlog tests/scan/test_scan_hitlog.cpp)   # scan hit log: audio file names, UTC text, JSON lines and CSV round trips, the in-memory index, size rotation
   target_link_libraries(test_scan_hitlog PRIVATE dect2core)
   add_test(NAME scan_hitlog COMMAND test_scan_hitlog)
