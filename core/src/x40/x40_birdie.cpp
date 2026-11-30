@@ -57,12 +57,12 @@ private:
         std::sort(items.begin(), items.end(), [](const Item& a, const Item& b) { return a.level > b.level; });
         const double tol = 3 * tr_.binHz();
         for (auto& x : items) {
-            bool known = false; for (auto& r : reps_) if (std::fabs(r.hz - x.hz) < tol) { known = true; r.hz = x.hz; r.missing = 0; if (!r.active) { r.active = true; out->row("Carrier", f(x.hz), "returned", (float)x.level); } }
-            if (!known) { reps_.push_back({x.hz, true, 0}); out->row("Carrier", f(x.hz), fmt("%.0f dB over the noise, %s, drift %+.1f Hz/min, scatter %.1f Hz", x.level, x.narrow >= 0.75 ? "bare carrier" : "modulated or wide", x.driftMin, x.jitter), (float)x.level); }
+            bool known = false; for (auto& r : reps_) if (std::fabs(r.hz - x.hz) < tol) { known = true; r.hz = x.hz; r.missing = 0; if (!r.active) { r.active = true; out->row("Carrier", f(x.hz), "returned", (float)x.level, x.hz); } }
+            if (!known) { reps_.push_back({x.hz, true, 0}); out->row("Carrier", f(x.hz), fmt("%.0f dB over the noise, %s, drift %+.1f Hz/min, scatter %.1f Hz", x.level, x.narrow >= 0.75 ? "bare carrier" : "modulated or wide", x.driftMin, x.jitter), (float)x.level, x.hz); }
         }
         for (auto& r : reps_) {
             bool there = false; for (auto& x : items) if (std::fabs(r.hz - x.hz) < tol) there = true;
-            if (!there && r.active && ++r.missing >= 3) { r.active = false; out->row("Gone", f(r.hz), "no longer there", -120.f); }
+            if (!there && r.active && ++r.missing >= 3) { r.active = false; out->row("Gone", f(r.hz), "no longer there", -120.f, r.hz); }
         }
         items_ = items;
         if (!items_.empty()) out->good((float)items_[0].level, 0); else out->energy();

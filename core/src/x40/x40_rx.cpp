@@ -38,9 +38,9 @@ struct X40Receiver::Impl : Sink {
     std::function<void(const std::string&)> log;
 
     double now() const override { return fs > 0 ? (double)nIn / fs : 0; }
-    void row(const char* kind, const std::string& id, const std::string& text, float levelDb) override {
+    void row(const char* kind, const std::string& id, const std::string& text, float levelDb, double offsetHz) override {
         if (v < 0) return;
-        X40Row r; r.timeSec = now(); r.kind = kind; r.id = id; r.text = text; r.levelDb = levelDb;
+        X40Row r; r.timeSec = now(); r.kind = kind; r.id = id; r.text = text; r.levelDb = levelDb; r.hasHz = !std::isnan(offsetHz); r.hz = r.hasHz ? offsetHz : 0;
         rows[v].push_front(std::move(r));
         if (rows[v].size() > kMaxRows) rows[v].pop_back();
     }

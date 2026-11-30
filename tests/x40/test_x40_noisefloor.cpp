@@ -40,6 +40,7 @@ int main() {
         CHECK(countKind(t, "Whole band") == 0, "whole band rows %d", countKind(t, "Whole band"));
         CHECK(std::fabs(atof(where.c_str()) - 145.3) < 0.15, "the largest rise is at %s want near 145.3 MHz", where.c_str());
         CHECK(rd > 8, "rise %.1f dB", rd);
+        CHECK(t.plots.size() == 1 && t.plots[0].series.size() >= 12 && t.plots[0].series[0].pts.size() >= 20 && t.plots[0].series[0].pts.back().first == 0, "noise-floor plot: %zu plots", t.plots.size());
         for (auto& r : t.rows) if (r.kind == "Noise rise") CHECK(std::fabs(atof(r.id.c_str()) - 144.6) > 0.15, "a rise at the narrow signal's sub-band %s", r.id.c_str());
     }
     // 2. a gain step of +6 dB at 120 s: one "Whole band" row, no per-band rises
