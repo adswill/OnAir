@@ -125,7 +125,7 @@ const char* ismTxName(IsmTx p) {
     static const char* const n[] = {"Nexus", "LaCrosse TX141TH-Bv2", "Acurite tower", "Fine Offset WH1080", "Ambient F007TH", "Oregon THGR810 (v3)",
                                     "Oregon THGR228N (v2.1)", "Schrader TPMS", "EV1527 remote", "Toyota TPMS", "Renault TPMS", "Ford TPMS", "Efergy e2",
                                     "CurrentCost TX", "Bresser 6-in-1", "Bresser 5-in-1", "LaCrosse TX29-IT", "Fine Offset WH24", "Wireless M-Bus T", "Z-Wave R1", "Z-Wave R2", "Z-Wave R3", "KNX RF", "HomeMatic BidCoS", "EnOcean ERP1", "DASH7 (55.555 kbit/s)",
-                                    "X10 RF", "Insteon", "inFactory TH", "Ambient WH31E", "Nissan TPMS", "GM aftermarket TPMS", "Efergy Optical", "ESIC EMT7110", "ERT SCM+"};
+                                    "X10 RF", "Insteon", "inFactory TH", "Ambient WH31E", "Nissan TPMS", "GM aftermarket TPMS", "Efergy Optical", "ESIC EMT7110", "ERT SCM+", "Davis Vantage Pro2"};
     return (int)p >= 0 && (int)p < (int)IsmTx::Count ? n[(int)p] : "?";
 }
 
@@ -538,6 +538,17 @@ IsmTrain ismEncode(IsmTx p, int k) {
         put(raw, b, 128);
         return mcZero(raw, 30);
     }
+    case IsmTx::Davis: {   // DavisRFM69: aa x 4, cb 89, then 10 bytes LSB first: type 8 (temperature, tenths of F), transmitter 3, CRC-16 0x1021
+        const int traw = 721 + (k % 2);
+        uint8_t b[10] = {0x82, 12, 128, (uint8_t)((traw * 16) >> 8), (uint8_t)(traw * 16), 0, 0, 0, 0xFF, 0xFF};
+        const uint16_t c = ismCrc16(b, 6, 0x1021, 0x0000);
+        b[6] = (uint8_t)(c >> 8); b[7] = (uint8_t)c;
+        Bitv v;
+        putBytes(v, {0xAA, 0xAA, 0xAA, 0xAA, 0xCB, 0x89});
+        for (int i = 0; i < 10; i++) { uint8_t r = 0; for (int j = 0; j < 8; j++) if (b[i] >> j & 1) r |= (uint8_t)(0x80 >> j); put(v, &r, 8); }
+        putStr(v, "0");
+        return nrz(v, 52.083f, true, 300);
+    }
     default: return IsmTrain();
     }
 }
@@ -579,6 +590,7 @@ IsmTruth ismTruth(IsmTx p, int k) {
     case IsmTx::EfergyOptical: return {"Efergy-Optical", "6699", "Pulse count", 12.0 + (k % 2), 0.01};
     case IsmTx::Emt7110: return {"ESIC-EMT7110", "12345678", "Power", 230.5 + 0.5 * (k % 2), 0.01};
     case IsmTx::ScmPlus: return {"SCMplus", "68211547", "Consumption", 6883.0 + (k % 2), 0.01};
+    case IsmTx::Davis: return {"Davis-VantagePro2", "3", "Temperature", ((721 + (k % 2)) / 10.0 - 32.0) / 1.8, 0.05};
     default: return {"", "", "", 0, 0};
     }
 }
@@ -600,6 +612,7 @@ bool ismTruthMatches(const IsmReading& r, IsmTx* which, int* kk) {
 namespace {
 double defaultDev(IsmTx p) {
     switch (p) {
+    case IsmTx::Davis: return 5e3;   // the real deviation is about 4.8 kHz
     case IsmTx::MbusT: return 50e3;
     case IsmTx::ZwaveR1: case IsmTx::ZwaveR2: return 20e3;
     case IsmTx::ZwaveR3: return 29e3;
@@ -711,6 +724,10 @@ std::vector<IsmGenDevice> ismTestScene(int scene) {
         add(IsmTx::HomeMatic, 30e3, 2.2, 5);
         add(IsmTx::EnOcean, 70e3, 3.6, 5);
         add(IsmTx::Dash7, -80e3, 1.3, 5);
+        return v;
+    }
+    if (scene == 5) {   // dial 868.3 MHz: a Davis ISS on the first EU hop channel, 868.0667 MHz
+        add(IsmTx::Davis, -233.3e3, 0.3, 2.5625);
         return v;
     }
     if (scene == 4) {   // the 3.9 devices side by side (their real bands differ; here only the decoders matter)

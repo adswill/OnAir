@@ -159,6 +159,8 @@ const std::vector<Proto>& protos() {
         {{"Nissan TPMS", "tpms_nissan.c", "TPMS", true}, FskPcm, {120, 120, 250, 0, 0, 0}, decNissan},
         {{"Efergy Optical", "efergy_optical.c", "Energy", true}, FskPwm, {64, 136, 400, 0, 500, 0}, decEfergyOptical},
         {{"ESIC EMT7110 power meter", "esic_emt7110.c", "Energy", true}, FskPcm, {104, 104, 10000, 0, 0, 0}, decEmt7110},
+        // 4.9 (ism_dec_davis.cpp)
+        {{"Davis Vantage Pro2 / Vue ISS (868 / 915 MHz)", "DavisRFM69", "Weather", true}, FskPcm, {52.08f, 52.08f, 1000, 0, 0, 0}, decDavis},
     };
     return p;
 }
