@@ -1360,6 +1360,15 @@ void generalBar(App& a) {
         if (!ps.empty()) { ImGui::SameLine(0, 8 * gUi); ImGui::TextUnformatted(ps.c_str()); tip("The station name (RDS)"); }
         if (!rt.empty()) { ImGui::SameLine(0, 8 * gUi); ImGui::TextDisabled("%s", rt.c_str()); tip("The radio text (RDS)"); }
     }
+    if (S.demod == dect2::GenAm && live(a) && T(a).amssLock) {   // AMSS: the service identifier, and the label when it has come
+        const auto& t = T(a);
+        ImGui::SameLine(0, 10 * gUi);
+        ImGui::TextDisabled("%s", tr("AMSS"));
+        tip("The AM signalling system: the service identifier, and the label once it is received");
+        ImGui::SameLine(0, 8 * gUi);
+        ImGui::Text("%06X", (unsigned)t.amssServiceId);
+        if (!t.amssLabel.empty()) { ImGui::SameLine(0, 8 * gUi); ImGui::TextUnformatted(t.amssLabel.c_str()); }
+    }
     const float meterW = std::min(170 * gUi, std::max(0.f, ImGui::GetContentRegionAvail().x - 190 * gUi));
     if (meterW > 50 * gUi) {
         ImGui::SameLine(0, 14 * gUi);
