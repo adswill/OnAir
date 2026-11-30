@@ -88,14 +88,16 @@ int main() {
     }
 
     // 3. two-way frame with no data (the shortest frame: size 8)
-    const auto r2 = iohome(ismDecode(iohFrame({0x08, 0x00, 0x01, 0x00, 0x00, 0x02, 0x00, 0x00, 0x21})));
+    const auto rs_r2 = ismDecode(iohFrame({0x08, 0x00, 0x01, 0x00, 0x00, 0x02, 0x00, 0x00, 0x21}));
+    const auto r2 = iohome(rs_r2);
     CHECK(r2 && field(*r2, "Protocol mode") == "two-way", "two-way frame decodes");
     CHECK(r2 && field(*r2, "Data (encrypted or authenticated, not decrypted)") == "none", "no data shows none");
 
     // 4. the longest frame: 21 data bytes, size 29, 32 bytes in all
     std::vector<uint8_t> longest = {0x1D, 0x00, 0x01, 0x00, 0x00, 0x02, 0x00, 0x00, 0x30};
     for (int k = 0; k < 21; k++) longest.push_back((uint8_t)(0xA0 + k));
-    const auto r3 = iohome(ismDecode(iohFrame(longest)));
+    const auto rs_r3 = ismDecode(iohFrame(longest));
+    const auto r3 = iohome(rs_r3);
     CHECK(r3 && field(*r3, "Data (encrypted or authenticated, not decrypted)").size() == 42, "21 data bytes shown as 42 hex digits");
 
     // 5. rejected: bad CRC, bad stop bit, no FF 33 marker, a frame shorter than the header and CRC (size 5 gives 8 bytes)

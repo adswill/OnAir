@@ -50,7 +50,8 @@ static const IsmField* fieldOf(const IsmReading* r, const char* name) {
 int main() {
     // ---- 1. a hand-made frame
     {
-        const IsmReading* r = keeloq(ismDecode(frame(bits66(0xDEADBEEF, 0x1234567, 5, 1, 0))));
+        const auto rs_r = ismDecode(frame(bits66(0xDEADBEEF, 0x1234567, 5, 1, 0)));
+        const IsmReading* r = keeloq(rs_r);
         CHECK(r != nullptr, "the frame decodes");
         if (r) {
             CHECK(r->id == "1234567", "serial %s", r->id.c_str());
@@ -65,23 +66,27 @@ int main() {
     // ---- 2. every button value
     int okBtn = 0;
     for (int btn = 0; btn < 16; btn++) {
-        const IsmReading* r = keeloq(ismDecode(frame(bits66(0x0F0F0F0F, 0x0ABCDEF, btn, 0, 0))));
+        const auto rs_r = ismDecode(frame(bits66(0x0F0F0F0F, 0x0ABCDEF, btn, 0, 0)));
+        const IsmReading* r = keeloq(rs_r);
         const IsmField* b = fieldOf(r, "Button");
         if (b && b->value == btn) okBtn++;
     }
     CHECK(okBtn == 16, "button values back: %d of 16", okBtn);
 
     // ---- 3. battery and repeat flags
-    const IsmReading* ok = keeloq(ismDecode(frame(bits66(1, 2, 1, 0, 0))));
+    const auto rs_ok = ismDecode(frame(bits66(1, 2, 1, 0, 0)));
+    const IsmReading* ok = keeloq(rs_ok);
     CHECK(ok && ok->battery == 1, "battery ok when bit 64 is 0");
-    const IsmReading* rep = keeloq(ismDecode(frame(bits66(1, 2, 1, 0, 1))));
+    const auto rs_rep = ismDecode(frame(bits66(1, 2, 1, 0, 1)));
+    const IsmReading* rep = keeloq(rs_rep);
     const IsmField* rf = fieldOf(rep, "Repeat");
     CHECK(rf && rf->value == 1, "repeat flag set");
     const IsmField* nrf = fieldOf(ok, "Repeat");
     CHECK(nrf && nrf->value == 0, "repeat flag clear");
 
     // ---- 4. the widest serial and an all-zero hopping code
-    const IsmReading* edge = keeloq(ismDecode(frame(bits66(0, 0x0FFFFFFF, 0, 0, 0))));
+    const auto rs_edge = ismDecode(frame(bits66(0, 0x0FFFFFFF, 0, 0, 0)));
+    const IsmReading* edge = keeloq(rs_edge);
     CHECK(edge && edge->id == "FFFFFFF", "28-bit serial: %s", edge ? edge->id.c_str() : "-");
     const IsmField* zh = fieldOf(edge, "Hopping code");
     CHECK(zh && zh->text == "00000000", "zero hopping code");
