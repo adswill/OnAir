@@ -49,8 +49,8 @@ int main() {
     CHECK(back.size() == 2, "round trip has %zu channels, want 2", back.size());
     if (back.size() == 2) {
         CHECK(std::fabs(back[0].freqMhz - 474.0) < 1e-9 && back[0].symbolRateKbd == 6900 && back[0].qam == 64, "channel 1 fields round trip");
-        CHECK(back[0].programmes.size() == 3 && back[0].programmes[0] == "News 24" && back[0].programmes[1] == "Sport" && back[0].programmes[2] == "HD one",
-              "programme names split on | and sanitised");
+        CHECK(back[0].programmes.size() == 2 && back[0].programmes[0] == "News 24" && back[0].programmes[1] == "Sport HD one",
+              "programme names: | and tab inside a name become spaces (the format in dvbc_scan.h), the name stays one");
         CHECK(std::fabs(back[1].freqMhz - 762.0) < 1e-9 && back[1].symbolRateKbd == 6875 && back[1].qam == 256 && back[1].programmes.empty(),
               "channel 2 fields round trip with no names");
     }
@@ -80,7 +80,7 @@ int main() {
     CHECK(dvbcScanListSave(path, list), "save to %s", path.c_str());
     std::vector<CableChannel> loaded;
     CHECK(dvbcScanListLoad(path, loaded), "load from %s", path.c_str());
-    CHECK(loaded.size() == 2 && loaded[0].programmes.size() == 3 && loaded[1].qam == 256, "loaded list matches the saved one");
+    CHECK(loaded.size() == 2 && loaded[0].programmes.size() == 2 && loaded[1].qam == 256, "loaded list matches the saved one");
     CHECK(!std::filesystem::exists(path + ".tmp"), "no temporary file left behind");
     std::vector<CableChannel> keep = list;
     CHECK(!dvbcScanListLoad((dir / "missing.txt").string(), keep), "missing file reports failure");
