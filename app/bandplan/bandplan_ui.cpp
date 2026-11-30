@@ -55,6 +55,16 @@ bool bandPlanServiceAt(const App& a, double hz, std::string& service, double& wi
     return true;
 }
 
+bool bandPlanBoundsAt(const App& a, double hz, double& loHz, double& hiHz, double& stepHz, std::string& bandName) {
+    const bp::Plan* p = activePlan(a);
+    if (!p) return false;
+    const bp::Band* best = nullptr;
+    for (const bp::Band& b : p->bands) if (b.contains(hz) && (!best || b.endHz - b.startHz < best->endHz - best->startHz)) best = &b;
+    if (!best) return false;
+    loHz = best->startHz; hiHz = best->endHz; stepHz = best->stepHz > 0 ? best->stepHz : best->bandwidthHz; bandName = best->name;
+    return true;
+}
+
 namespace {
 // the names the plans use for the standard the TV mode decodes
 std::vector<std::string> tvModes(const App& a) {
