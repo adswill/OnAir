@@ -13,6 +13,8 @@
 #include "dect2/pager/pager_proto.h"
 #include "dect2/tetra/tetra_phy.h"
 #include "dect2/dpmr/dpmr_proto.h"
+#include "dect2/hfdl/hfdl_proto.h"
+#include "dect2/vdl2/vdl2_proto.h"
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -581,5 +583,70 @@ int main() {
         CHECK(wrong == 0);
     }
     printf(gFail ? "hunt: %d FAILED\n" : "hunt: all passed\n", gFail);
+    // ---- ACARS (VHF AM with 2400 bit/s MSK audio: SYN SYN SOH), VDL2 (D8PSK training sequences), HFDL (the 127-symbol A sequence at
+    // 1440 Hz above the dial): HuntAcarsProof, HuntVdl2Proof, HuntHfdlProof, each with a noise-only capture that must not prove ----
+    {
+        const double RA = 2e6, bps = 2400.0;
+        std::vector<int> bits;
+        for (unsigned byte : {0x16u, 0x16u, 0x01u}) for (int b = 0; b < 8; b++) bits.push_back((byte >> b) & 1);
+        for (int i = 0; i < 40; i++) bits.push_back((int)(mix(71 * 977 + i) & 1));
+        const size_t spb = (size_t)std::lround(RA / bps);
+        std::vector<cf32> x(bits.size() * spb);
+        double ph = 0;
+        int prev = 0;
+        for (size_t bi = 0; bi < bits.size(); bi++) {
+            const double f = bits[bi] == prev ? 2400.0 : 1200.0;   // MSK: 2400 Hz when the bit repeats, 1200 Hz when it changes
+            prev = bits[bi];
+            for (size_t j = 0; j < spb; j++) { ph += 2 * M_PI * f / RA; x[bi * spb + j] = cf32((float)(1.0 + 0.5 * std::sin(ph)), 0.f); }
+        }
+        const Proof p = proveTarget(*huntTarget("acars"), x.data(), x.size(), RA, 0);
+        printf("acars: %s\n", p.what.c_str());
+        CHECK(p.ok);
+        std::mt19937 rng(71);
+        std::normal_distribution<float> nd(0.f, 1.f);
+        std::vector<cf32> nz(x.size());
+        for (auto& v : nz) v = cf32(nd(rng), nd(rng));
+        CHECK(!proveTarget(*huntTarget("acars"), nz.data(), nz.size(), RA, 0).ok);
+    }
+    {
+        const double RA = 2e6, symR = 10500.0;
+        const int nSym = 400;
+        std::vector<double> phs(nSym);
+        for (int i = 0; i < nSym; i++) phs[(size_t)i] = (double)(mix(83 * 997 + i) & 7) * M_PI / 4;
+        for (int st : {20, 220}) for (int q = 0; q < 16; q++) phs[(size_t)(st + q)] = dect2::kVdl2PreamblePhase[q] * M_PI / 4;
+        std::vector<cf32> x((size_t)(nSym / symR * RA));
+        for (size_t i = 0; i < x.size(); i++) {
+            const size_t s = (size_t)(i * symR / RA);
+            x[i] = s < (size_t)nSym ? cf32((float)std::cos(phs[s]), (float)std::sin(phs[s])) : cf32(0.f, 0.f);
+        }
+        const Proof p = proveTarget(*huntTarget("vdl2"), x.data(), x.size(), RA, 0);
+        printf("vdl2: %s\n", p.what.c_str());
+        CHECK(p.ok);
+        std::mt19937 rng(83);
+        std::normal_distribution<float> nd(0.f, 1.f);
+        std::vector<cf32> nz(x.size());
+        for (auto& v : nz) v = cf32(nd(rng), nd(rng));
+        CHECK(!proveTarget(*huntTarget("vdl2"), nz.data(), nz.size(), RA, 0).ok);
+    }
+    {
+        const double RA = 2e6, carrier = dect2::kHfdlCarrierHz, baud = dect2::kHfdlBaud;
+        const auto& ref = dect2::hfdlPreambleRef(0);
+        const size_t n = (size_t)(127 / baud * RA);
+        std::vector<cf32> x(n);
+        for (size_t i = 0; i < n; i++) {
+            const double t = (double)i / RA;
+            const size_t q = (size_t)(t * baud);
+            const double v = q < 127 ? ref[q] : 0.0;
+            x[i] = cf32((float)(v * std::cos(2 * M_PI * carrier * t)), (float)(v * std::sin(2 * M_PI * carrier * t)));
+        }
+        const Proof p = proveTarget(*huntTarget("hfdl"), x.data(), x.size(), RA, 0);
+        printf("hfdl: %s\n", p.what.c_str());
+        CHECK(p.ok);
+        std::mt19937 rng(91);
+        std::normal_distribution<float> nd(0.f, 1.f);
+        std::vector<cf32> nz(x.size());
+        for (auto& v : nz) v = cf32(nd(rng), nd(rng));
+        CHECK(!proveTarget(*huntTarget("hfdl"), nz.data(), nz.size(), RA, 0).ok);
+    }
     return gFail ? 1 : 0;
 }
