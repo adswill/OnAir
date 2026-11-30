@@ -9,6 +9,7 @@
 #include "dect2/dmr/dmr_nmea.h"
 #include "dect2/dmr/dmr_raw.h"
 #include "dect2/dmr/dmr_repair.h"
+#include "dect2/dmr/dmr_response.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -819,6 +820,14 @@ Link::Outcome Link::decodeData(Track& t, const Bits& burst, const float* z, int 
                                                    hd.dpf == kDpfResponse || hd.dpf == kDpfUdt);
             m.confirmed = hd.dpf == kDpfConfirmed;
             if (blocks) { m.active = true; }
+            else if (hd.dpf == kDpfResponse && hd.blocks == 0) {
+                // a response with no blocks to follow: the ACK / NACK / SACK is the whole message
+                DmrMessage msg;
+                msg.sec = now; msg.slot = slotOf(t); msg.src = hd.src; msg.dst = hd.dst; msg.group = hd.group; msg.crcOk = true;
+                msg.format = "response";
+                msg.text = dmr::responseText(dmr::responseHead((uint8_t)hd.status));
+                addMessage(msg);
+            }
             else if (hd.dpf == kDpfShortRaw && hd.blocks == 0) {
                 // status / precoded short data: no blocks follow
                 DmrMessage msg;
@@ -918,6 +927,10 @@ void Link::finishMessage(Track& t) {
         snprintf(fb, sizeof fb, "short data, %s", ddName(m.hdr.dd));
         msg.format = fb;
         msg.text = textFromBytes(data.data(), data.size(), m.hdr.dd, false);
+        break;
+    case kDpfResponse:
+        msg.format = "response";
+        msg.text = dmr::responseText(dmr::responseHead((uint8_t)m.hdr.status));   // the status octet of the header; the blocks after it are selective-retry flags
         break;
     case kDpfShortRaw:
         msg.format = "short data, raw";
