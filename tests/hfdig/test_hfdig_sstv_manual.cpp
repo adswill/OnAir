@@ -62,6 +62,31 @@ int main() {
                     }
                     printf("sstv diag row offset %d: %.1f\n", dy, s2 / n2);
                 }
+                {   // channel means, channel-swap and inversion errors, best horizontal shift
+                    double mr[3] = {0, 0, 0}, mq[3] = {0, 0, 0}, sw = 0, inv = 0;
+                    int nn = 0;
+                    const size_t n = std::min(ref.size(), t.image->rgb.size());
+                    for (size_t p = 0; p + 2 < n; p += 3) for (int c = 0; c < 3; c++) {
+                        mr[c] += ref[p + c]; mq[c] += t.image->rgb[p + c];
+                        sw += std::abs((int)ref[p + 2 - c] - (int)t.image->rgb[p + c]);
+                        inv += std::abs(255 - (int)t.image->rgb[p + c] - (int)ref[p + c]);
+                        nn++;
+                    }
+                    const double npx = (double)(n / 3);
+                    printf("sstv diag mean ref R %.1f G %.1f B %.1f | decoded R %.1f G %.1f B %.1f\n",
+                           mr[0] / npx, mr[1] / npx, mr[2] / npx, mq[0] / npx, mq[1] / npx, mq[2] / npx);
+                    printf("sstv diag swapped R/B error %.1f, inverted error %.1f\n", sw / nn, inv / nn);
+                    int bestDx = 0; double bestE = 1e9;
+                    for (int dx = -40; dx <= 40; dx += 2) {
+                        double s3 = 0; int n3 = 0;
+                        for (int y = 3; y < H - 3 && y < RH; y++) for (int x = 40; x < W - 40; x++) for (int c = 0; c < 3; c++) {
+                            s3 += std::abs((int)ref[((size_t)y * W + x + dx) * 3 + c] - (int)t.image->rgb[((size_t)y * W + x) * 3 + c]);
+                            n3++;
+                        }
+                        if (s3 / n3 < bestE) { bestE = s3 / n3; bestDx = dx; }
+                    }
+                    printf("sstv diag best horizontal shift %d error %.1f\n", bestDx, bestE);
+                }
             }
         }
         // 2. slant and shift: a +12 px shift moves the content right by 12 px; a slant moves lower rows more
