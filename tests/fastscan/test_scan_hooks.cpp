@@ -5,8 +5,11 @@
 // scanEnd once, also when the source fails mid-scan.
 #include "dect2/fastscan/plan.h"
 #include "dect2/fastscan/scanner.h"
+#include "dect2/source/source.h"
+#include "dect2/sweep/sweep.h"
 #include <algorithm>
 #include <cstdio>
+#include <memory>
 
 using namespace dect2;
 using namespace dect2::fastscan;
@@ -89,8 +92,42 @@ static void testScanFailure() {
     CHECK(src.ends == 1);
 }
 
+// A driver (IqSource) that counts the three fast-scan calls it gets from IqSweepSource
+class FakeIq : public IqSource {
+public:
+    bool start(const TuneSettings&, IqRing&, std::string&) override { return true; }
+    void stop() override {}
+    bool retune(const TuneSettings&, std::string&) override { retunes++; return true; }
+    double sampleRate() const override { return 2.4e6; }
+    bool scanBegin(const TuneSettings&, double lo, double hi, double step) override { begins++; lowHz = lo; highHz = hi; stepHz = step; return true; }
+    bool retuneFast(const TuneSettings& s, std::string&) override { fast++; lastHop = s.centerHz; return true; }
+    void scanEnd() override { ends++; }
+    int begins = 0, fast = 0, ends = 0, retunes = 0;
+    double lowHz = 0, highHz = 0, stepHz = 0, lastHop = 0;
+};
+
+static void testIqForwarding() {
+    DeviceInfo dev;
+    TuneSettings base;
+    base.centerHz = 100e6;
+    sweep::IqSweepSource src(dev, base);
+    auto fake = std::make_unique<FakeIq>();
+    FakeIq* f = fake.get();
+    src.useSourceForTest(std::move(fake));
+    sweep::ScanHints h;
+    h.lowHz = 102e6; h.highHz = 104e6; h.stepHz = 1e6;
+    std::string err;
+    CHECK(src.scanBegin(h) == true);
+    CHECK(f->begins == 1 && f->lowHz == 102e6 && f->highHz == 104e6 && f->stepHz == 1e6);
+    CHECK(src.retuneFast(103e6, err) && f->fast == 1 && f->lastHop == 103e6);
+    CHECK(f->retunes == 0);                   // the fast call did not fall back to the plain retune
+    src.scanEnd();
+    CHECK(f->ends == 1);
+}
+
 int main() {
     testDefaults();
+    testIqForwarding();
     testScanCalls();
     testScanFailure();
     if (gFail) { printf("%d failure(s)\n", gFail); return 1; }

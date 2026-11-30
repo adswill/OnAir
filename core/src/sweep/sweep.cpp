@@ -300,6 +300,19 @@ bool IqSweepSource::retune(double hz, std::string& err) {
     retuneAt_ = std::chrono::duration<double>(Clock::now().time_since_epoch()).count();
     return src_->retune(s, err);
 }
+bool IqSweepSource::scanBegin(const ScanHints& h) {
+    return src_ && src_->scanBegin(base_, h.lowHz, h.highHz, h.stepHz);
+}
+bool IqSweepSource::retuneFast(double hz, std::string& err) {
+    if (!src_) { err = "not open"; return false; }
+    TuneSettings s = base_;
+    s.centerHz = hz;
+    retuneAt_ = std::chrono::duration<double>(Clock::now().time_since_epoch()).count();
+    return src_->retuneFast(s, err);
+}
+void IqSweepSource::scanEnd() {
+    if (src_) src_->scanEnd();
+}
 size_t IqSweepSource::capture(cf32* out, size_t n) {
     size_t got = 0;
     int idle = 0;

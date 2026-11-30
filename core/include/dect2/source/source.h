@@ -218,6 +218,11 @@ public:
     // The radio's own spectrum over [centre - rate/2, centre + rate/2) in `bins` bins, when it has one that shows more than its IQ does (false: use the IQ's)
     virtual bool wideSpectrum(size_t bins, WideLine& out) { (void)bins; (void)out; return false; }
     virtual std::string statusNote() const { return {}; }   // stream trouble for the status line (overflow counts ...); empty while clean
+    // Fast-scan hooks (sweep::SweepSource forwards them): scanBegin once with the settings and the range of hop centres the scan visits,
+    // retuneFast per hop (s.centerHz is the hop), scanEnd once. The defaults change nothing.
+    virtual bool scanBegin(const TuneSettings&, double /*lowHz*/, double /*highHz*/, double /*stepHz*/) { return false; }   // true: the fast path is taken
+    virtual bool retuneFast(const TuneSettings& s, std::string& err) { return retune(s, err); }
+    virtual void scanEnd() {}
 };
 
 // ---- transmit ---------------------------------------------------------------------------------------------------------------------------

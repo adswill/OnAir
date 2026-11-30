@@ -31,6 +31,7 @@ const std::vector<SweepCaps>& allSweepCaps() {
         add("rx888",   "RX-888 MkII",                8e6,   64e6,   0.75,  0.001,  0.003,  0.001,  0.0,  false, DcMode::Interpolate, 0.02,  10e3,   1750e6);
         t.back().directMaxHz = 32e6;   // half the 64 Msps ADC clock: the HF input covers 0 to this in one capture; above it the VHF tuner (8 MHz IF)
         add("generic", "Other radio",                2.4e6, 2.4e6,  0.70,  0.015,  0.020,  0.002,  0.0,  false, DcMode::Interpolate, 0.02,  1e6,    6000e6);
+        for (auto& c : t) if (c.id == "bladerf") c.quickTune = true;   // the driver's scanBegin / retuneFast use libbladeRF's quick retune
         return t;
     }();
     return v;

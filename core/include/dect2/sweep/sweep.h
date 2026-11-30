@@ -145,7 +145,11 @@ public:
     size_t capture(cf32* out, size_t n) override;
     double sampleRate() const override;
     void discard(double seconds) override;
+    bool scanBegin(const ScanHints& h) override;          // forwards to the driver's IqSource (see IqSource::scanBegin)
+    bool retuneFast(double centerHz, std::string& err) override;
+    void scanEnd() override;
     void setFastReads(bool on) { base_.scanMode = on; fast_ = on; }   // before open(): small USB blocks (scan mode); off = normal streaming
+    void useSourceForTest(std::unique_ptr<IqSource> s) { src_ = std::move(s); open_ = true; }   // tests: a fake driver instead of a radio
 private:
     bool fast_ = false;
     double retuneAt_ = 0;   // steady-clock seconds when the last retune started
