@@ -2,6 +2,8 @@ name: nix
 # Disabled by default: runs only when started by hand (Actions tab, "Run workflow"; gh workflow run nix.yml --ref <branch>).
 # Part of the release checklist (docs/RELEASE-3.0-CHECKLIST.md): green on the release commit before publishing.
 on:
+  release:
+    types: [published]        # every published release fills the binary cache, so Nix users download instead of building
   workflow_dispatch:
     inputs:
       arm64:
@@ -15,6 +17,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v31
+      # Binary cache: set the repository variable CACHIX_CACHE (the cache name on cachix.org) and the secret CACHIX_AUTH_TOKEN; without them this step is skipped
+      - uses: cachix/cachix-action@v16
+        if: ${{ vars.CACHIX_CACHE != '' }}
+        with:
+          name: ${{ vars.CACHIX_CACHE }}
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
       - run: nix flake check --print-build-logs
       - run: nix build .#onair .#onair-server --print-build-logs --no-link --print-out-paths
       - name: What the packages contain
@@ -29,11 +37,17 @@ jobs:
           nix develop --command sh -c 'cargo --version && cmake --version'
 
   aarch64-linux:
-    if: ${{ inputs.arm64 }}
+    if: ${{ inputs.arm64 || github.event_name == 'release' }}
     runs-on: ubuntu-24.04-arm
     steps:
       - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v31
+      # Binary cache: set the repository variable CACHIX_CACHE (the cache name on cachix.org) and the secret CACHIX_AUTH_TOKEN; without them this step is skipped
+      - uses: cachix/cachix-action@v16
+        if: ${{ vars.CACHIX_CACHE != '' }}
+        with:
+          name: ${{ vars.CACHIX_CACHE }}
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
       - run: nix flake check --print-build-logs
       - run: nix build .#onair .#onair-server --print-build-logs --no-link --print-out-paths
       - run: $(nix build .#onair-server --no-link --print-out-paths)/bin/onair-server --version
