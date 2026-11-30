@@ -437,6 +437,8 @@ bool formView(mb::Definition& d) {
             if (ImGui::Combo(tr("Per subcarrier"), &oi, "BPSK\0QPSK\0")) { d.order = oi ? 4 : 2; ch = true; }
             inum(tr("FFT size"), d.ofdmFft);
             inum(tr("Cyclic prefix (samples)"), d.ofdmCp);
+            inum(tr("Carrier delay (symbols before each block)"), d.ofdmCarrierDelay);
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Carrier-off lead-in before each OFDM block (the transmitter's key-up delay); 0 = none"));
             inum(tr("Used subcarriers"), d.ofdmUsed);
             inum(tr("Pilot every n subcarriers (0 = none)"), d.ofdmPilotEvery);
             if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Symbol rate below is the OFDM symbol rate; the block runs at symbol rate x (FFT size + cyclic prefix)"));
@@ -480,6 +482,9 @@ bool formView(mb::Definition& d) {
             int cy = d.cycleSymbols;
             ImGui::SetNextItemWidth(w);
             if (ImGui::InputInt(tr("Cycle length (symbols, 0 = off)"), &cy)) { d.cycleSymbols = std::max(0, cy); ch = true; }
+            ImGui::SameLine();
+            if (ImGui::SmallButton(tr("Minimum"))) { const int mn = mb::minCycleSymbols(d); if (mn > 0) { d.cycleSymbols = mn; ch = true; } }
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Sets the shortest cycle that holds the sync word and the longest frame"));
             if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("A frame repeats every N symbols with the sync word at the start; the receiver keeps sync across cycles"));
             if (d.cycleSymbols > 0) inum(tr("Cycles it may miss"), d.flywheelMisses);
         }

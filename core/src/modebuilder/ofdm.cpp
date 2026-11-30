@@ -137,7 +137,7 @@ std::vector<cf> ofdmFrame(const Definition& d, const std::vector<uint8_t>& frame
     std::vector<uint8_t> bits = stage::frameBody(d, frame);
     const int nData = dataSymbols(d), bpc = d.order >= 4 ? 2 : 1;
     bits.resize((size_t)nData * (size_t)d.ofdmBitsPerSymbol(), 0);
-    std::vector<cf> out;
+    std::vector<cf> out((size_t)std::max(0, d.ofdmCarrierDelay) * (size_t)(d.ofdmFft + d.ofdmCp), cf(0, 0));   // carrier-off lead-in
     const std::vector<cf> t = makeSymbol(d, fft, trainingValues(d));
     out.insert(out.end(), t.begin(), t.end());
     out.insert(out.end(), t.begin(), t.end());

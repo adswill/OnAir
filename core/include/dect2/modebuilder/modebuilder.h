@@ -135,6 +135,7 @@ struct Definition {
     int payloadOffset = 0;
     // OFDM (mod == OFDM): symbolRate is the OFDM symbol rate, the sample rate of the block is symbolRate * (fft + cp); order 2 = BPSK, 4 = QPSK per subcarrier
     int ofdmFft = 64, ofdmCp = 16, ofdmUsed = 48, ofdmPilotEvery = 6;
+    int ofdmCarrierDelay = 0;      // symbols of carrier-off lead-in (TX key-up delay) before each OFDM block; 0 = none
     // fields and display
     std::vector<Field> fields;
     std::vector<DisplayRule> display;
@@ -165,7 +166,9 @@ struct ParseResult {
     std::vector<Issue> issues;
 };
 ParseResult parseDefinition(const std::string& json);
-std::vector<Issue> validate(const Definition& d);   // the checks of meaning (parseDefinition runs them too)
+std::vector<Issue> validate(const Definition& d);
+int minCycleSymbols(const Definition& d);           // shortest cycle length the framing accepts (0: cyclic framing does not apply)
+double rrcTap(double t, double beta, bool root);    // raised / root raised cosine impulse response at t symbol periods (the generator's taps)   // the checks of meaning (parseDefinition runs them too)
 std::string toJson(const Definition& d);            // pretty, keys in the order of the documentation
 std::string makeId(const std::string& name);        // "OOK 433 sensor" -> "ook-433-sensor"
 bool parsePattern(const std::string& text, int bits, BitPattern& out, std::string& err);   // "0x2DD4", "0b1011", "1011"; bits 0: from the text
