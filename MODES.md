@@ -40,10 +40,9 @@ Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/m
 - **STL link (studio-to-transmitter)** - STL link: composite or mono analogue studio-to-transmitter audio
 - **AM modulation monitor** - AM monitor: depth, peaks, hum, bandwidth
 
-## Aircraft Datalinks (14)
+## Aircraft Datalinks (12)
 
 - **ADS-B** - ADS-B aircraft position and identity reports
-- **Mode S uplink** - Mode S uplink: interrogators, rotation periods, aircraft asked for registers, TCAS coordination
 - **Mode A/C** - Mode A/C: squawks and altitudes of aircraft answering secondary radar
 - **ACARS** - ACARS: short messages between aircraft and the ground
 - **VDL2** - VDL Mode 2: ACARS and ATN messages between aircraft and ground stations, positions on a map
@@ -55,9 +54,8 @@ Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/m
 - **AeroMACS (structure)** - AeroMACS: airport data link, structure only
 - **ADS-L** - ADS-L: light aircraft conspicuity on 868 and 869.5 MHz
 - **ASTERIX** - ASTERIX: radar and ADS-B surveillance data from UDP or a file
-- **SSR interrogations (1030 MHz)** - SSR interrogations: which modes the radars around you ask, and how often
 
-## Navaids & Radar (10)
+## Navaids & Radar (9)
 
 - **Airband** - Airband: tower, ground and ATIS voice on several channels at once
 - **VOR** - VOR: your bearing from a navigation beacon, its Morse identification and voice
@@ -65,10 +63,19 @@ Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/m
 - **NDB** - NDB: the Morse identification of a long-wave navigation beacon
 - **SELCAL (aircraft tone call)** - SELCAL: which aircraft is being called on the channel
 - **GBAS VDB** - GBAS VDB: burst structure of satellite landing data
-- **Radar pulse analyser** - Radar pulses: PRI, width, stagger, antenna turn
 - **DME** - DME: distance measuring equipment beacons, pulse pairs and ident
 - **eLoran / Loran-C** - eLoran / Loran-C: 100 kHz hyperbolic navigation pulses, GRI and station arrival times
 - **ILS marker beacons (75 MHz)** - ILS marker beacons: outer, middle and inner marker tones and keying
+
+## Radar (7)
+
+- **Mode S uplink** - Mode S uplink: interrogators, rotation periods, aircraft asked for registers, TCAS coordination
+- **Marine radar (detect)** - Marine radar: rotation and pulse pattern
+- **Weather radar (detect)** - Weather radar: scan pattern and pulse timing
+- **GRAVES meteor echoes** - GRAVES: meteor echo list
+- **Radar pulse analyser** - Radar pulses: PRI, width, stagger, antenna turn
+- **CODAR / HF ocean radar** - CODAR / HF ocean radar: the coastal radar chirps on the HF bands (receive only)
+- **SSR interrogations (1030 MHz)** - SSR interrogations: which modes the radars around you ask, and how often
 
 ## Drones & Light Aviation (6)
 
@@ -79,7 +86,7 @@ Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/m
 - **PilotAware P3i** - PilotAware P3i aircraft on 869.525 MHz
 - **DJI drones** - DJI drones: OcuSync / Lightbridge-like signals by shape, and DroneID packets decoded
 
-## Maritime (8)
+## Maritime (7)
 
 - **AIS** - AIS: ship positions and identities
 - **VDES** - VDES: ASM frames decoded, VDE-TER bursts logged and classified
@@ -88,7 +95,6 @@ Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/m
 - **Weather fax** - Weather fax: HF radiofax charts for ships
 - **Marine VHF** - Marine VHF: channel picker, scan, 16 watch, whole-span activity list, recording; regional plans (ITU, Europe, Baltic, USA, Canada)
 - **ATIS (inland waterways)** - ATIS: identity of the ship that just stopped talking (country, call sign, name), message list, stations heard, narrow FM audio of the channel
-- **Marine radar (detect)** - Marine radar: rotation and pulse pattern
 
 ## Navigation (5)
 
@@ -212,10 +218,8 @@ Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/m
 - **e-Czas (225 kHz, Poland)** - e-Czas: Polish official time on 225 kHz long wave, decoded; needs a long-wave capable radio or an upconverter
 - **SSDV pictures** - SSDV: balloon and satellite pictures, built up packet by packet
 
-## Science & Sensing (17)
+## Science & Sensing (15)
 
-- **Weather radar (detect)** - Weather radar: scan pattern and pulse timing
-- **GRAVES meteor echoes** - GRAVES: meteor echo list
 - **Radio Jove bursts** - Radio Jove: burst list
 - **Beacon propagation monitor** - Beacon monitor: path class, level, Doppler spread
 - **Fading analyser** - Fading: K-factor, fade rate and depth, Doppler spread
@@ -448,13 +452,12 @@ Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/m
 - **FSK200/1000 (F06, F06a)** - FSK200/1000 (F06, F06a): blocks, figure groups and files
 - **GW FSK (100 Bd)** - GW FSK: Globe Wireless channel markers, ship packets and positions
 
-## HF Monitoring (9)
+## HF Monitoring (8)
 
 - **EFR teleswitch** - EFR: DCF49 / DCF39 radio teleswitch telegrams
 - **UVB-76 buzzer monitor** - UVB-76: buzz rate and breaks
 - **VLF MSK transmitter monitor** - VLF MSK: carrier, bit rate, on / off
 - **Datawell Buoy HF Link** - Datawell Buoy HF Link: wave heights, periods and spectra from wave buoys on HF (receive only)
-- **CODAR / HF ocean radar** - CODAR / HF ocean radar: the coastal radar chirps on the HF bands (receive only)
 - **Shortwave** - Shortwave listening with one-click decoders: retune and they follow
 - **HF waveform ID** - HF waveform ID: what kind of HF data signal this is (an estimate; identification only)
 - **HF beacons** - HF beacons: what is open from here, band by band

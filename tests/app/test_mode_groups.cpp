@@ -72,8 +72,7 @@ static void coverEveryModeOnce() {
         CHECK(!seen[r.first]++, "mode \"%s\" is listed twice", r.first.c_str());   // one row, one group: the search and the lists see it once
     }
     for (int g = 0; g < modegroups::kCount; g++)
-        if (g != modegroups::Radar) CHECK(count[g] > 0,   // RADAR is empty until its modes move in (radar-move-rows)
-            "group %d (%s) has no mode", g, g < (int)t.groups.size() ? t.groups[g].c_str() : "?");
+        CHECK(count[g] > 0, "group %d (%s) has no mode", g, g < (int)t.groups.size() ? t.groups[g].c_str() : "?");
 }
 
 static void oldNamesMigrate() {
