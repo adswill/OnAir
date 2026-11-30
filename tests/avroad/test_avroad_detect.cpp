@@ -6,6 +6,7 @@
 #include "dect2/avroad/avroad_proto.h"
 #include "dect2/avroad/avroad_rx.h"
 #include "dect2/avroad/avroad_tel.h"
+#include "dect2/avroad/radar_sweeps.h"
 #include <cstdio>
 #include <functional>
 
@@ -79,7 +80,28 @@ static void testRadars() {
         CHECK(std::fabs(got - rot) < 0.1, "weather period %f", got);
         CHECK(fact(t, "PRF").find("dual") == 0, "dual PRF: %s", fact(t, "PRF").c_str());
         CHECK(fact(t, "scan pattern").find("1 volumes") != std::string::npos || fact(t, "scan pattern").find("2 volumes") != std::string::npos, "volume restart seen: %s", fact(t, "scan pattern").c_str());
+        // Sweep-peak series: one entry per sweep, oldest first; a volume flag only where the peak stepped up
+        CHECK(t.sweeps.size() >= 4, "sweep series %zu", t.sweeps.size());
+        for (size_t i = 1; i < t.sweeps.size(); i++) {
+            CHECK(t.sweeps[i].timeSec > t.sweeps[i - 1].timeSec, "sweep order at %zu", i);
+            CHECK(!t.sweeps[i].newVolume || t.sweeps[i].peakDb - t.sweeps[i - 1].peakDb > 2.5f, "volume flag without a step at %zu", i);
+        }
     }
+}
+
+// The per-sweep series of the weather radar: order, the volume flag from a step, the cap, and a clear.
+static void testSweepSeries() {
+    SweepSeries s;
+    const float pk[6] = {38, 34, 30, 26, 38, 34};
+    bool flag[6];
+    for (int i = 0; i < 6; i++) flag[i] = s.push(6.0 * i, pk[i]);
+    CHECK(!flag[0] && !flag[1] && !flag[2] && !flag[3] && flag[4] && !flag[5], "sweep volume flags");
+    CHECK(s.sweeps().size() == 6 && s.sweeps().front().timeSec == 0 && s.sweeps().back().peakDb == 34, "sweep series order");
+    for (int i = 0; i < 500; i++) s.push(100.0 + i, 30);
+    CHECK(s.sweeps().size() == SweepSeries::kKeep, "sweep cap %zu", s.sweeps().size());
+    CHECK(s.sweeps().back().timeSec == 599 && s.sweeps().front().timeSec == 599 - (SweepSeries::kKeep - 1), "sweep cap keeps the newest");
+    s.clear();
+    CHECK(s.sweeps().empty() && !s.push(0, 50), "sweep clear: first sweep after a clear starts no volume");
 }
 
 // CP-OFDM random QPSK at the mode's rate; bursts optional
@@ -121,7 +143,7 @@ static void testOfdm() {
 }
 
 int main() {
-    testRadars(); testOfdm();
+    testRadars(); testOfdm(); testSweepSeries();
     printf(fails ? "FAILED %d\n" : "all ok\n", fails);
     return fails != 0;
 }
