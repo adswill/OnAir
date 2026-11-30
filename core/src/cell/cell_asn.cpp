@@ -49,6 +49,13 @@ std::string plmnText(const Plmn& p) {
     return b;
 }
 
+std::string lteBarringText(int factor, int time) {
+    if (factor < 0) return "";
+    char b[64];
+    snprintf(b, sizeof b, "factor index %d of 15, time index %d of 7", factor, time < 0 ? 0 : time);
+    return b;
+}
+
 static const int kQOff[31] = {-24, -22, -20, -18, -16, -14, -12, -10, -8, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24};
 int qOffsetDb(int i) { return (i >= 0 && i < 31) ? kQOff[i] : 0; }
 int qOffsetIdx(int db) { for (int i = 0; i < 31; i++) if (kQOff[i] == db) return i; return 15; }
@@ -240,10 +247,12 @@ void sib1(Coder& c, LteSib1& s) {
     if (hasNce) sib1Ext(c, s);
 }
 
-void acConfig(Coder& c, bool& barred) {
-    int factor = barred ? 0 : 15; c.i(factor, 0, 15);
+void acConfig(Coder& c, bool& barred, int& factor, int& time) {   // AC-BarringConfig: factor (4 bits), time (3 bits), special AC (5 bits)
+    if (!c.rd()) { if (factor < 0) factor = barred ? 0 : 15; if (time < 0) time = 0; }
+    c.i(factor, 0, 15);
+    c.i(time, 0, 7);
     if (c.rd()) barred = factor < 15;
-    c.skipI(0, 7); uint32_t sp = 0; c.u(sp, 5);
+    uint32_t sp = 0; c.u(sp, 5);
 }
 
 void sib2(Coder& c, LteSib2& s) {
@@ -254,8 +263,8 @@ void sib2(Coder& c, LteSib2& s) {
         bool hs = s.acSignallingBarred, hd = s.acDataBarred;
         c.b(hs); c.b(hd);   // the preamble comes before the first component
         c.b(s.acEmergencyBarred);
-        if (hs) acConfig(c, s.acSignallingBarred);
-        if (hd) acConfig(c, s.acDataBarred);
+        if (hs) acConfig(c, s.acSignallingBarred, s.acSigFactor, s.acSigTime);
+        if (hd) acConfig(c, s.acDataBarred, s.acDataFactor, s.acDataTime);
         if (c.rd()) s.acBarring = true;
     }
     // radioResourceConfigCommon
