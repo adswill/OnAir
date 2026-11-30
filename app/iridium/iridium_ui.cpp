@@ -456,6 +456,38 @@ void messages(App& a, float W, float H) {
     const IridiumTelemetry& t = a.rx.iridium;
     const float lw = std::min(460.f * gUi, W * 0.5f);
     ImGui::BeginChild("##iri_ml", ImVec2(lw, H));
+    // what this list shows: pager messages (with ACARS below once it is heard), or ACARS only
+    static int show = -1;
+    if (show < 0) show = plat::prefs().getI("iriMainShow", 0);
+    if (ImGui::RadioButton(tr("Pager"), show == 0)) { show = 0; plat::prefs().setI("iriMainShow", 0); }
+    ImGui::SameLine();
+    if (ImGui::RadioButton(tr("ACARS"), show == 1)) { show = 1; plat::prefs().setI("iriMainShow", 1); }
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Show the ACARS messages carried in short burst data here instead of the pager messages"));
+    if (show == 1) {
+        { ImGui::PushTextWrapPos(0); ImGui::TextDisabled(tr("ACARS in short burst data (%llu packets)"), (unsigned long long)t.sbdPackets); ImGui::PopTextWrapPos(); }
+        if (ImGui::BeginTable("##iri_ac_main", 5, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingFixedFit, ImVec2(0, ImGui::GetContentRegionAvail().y))) {
+            ImGui::TableSetupScrollFreeze(0, 1);
+            ImGui::TableSetupColumn(tr("Time")); ImGui::TableSetupColumn(tr("Flight")); ImGui::TableSetupColumn(tr("Reg")); ImGui::TableSetupColumn(tr("Label"));
+            ImGui::TableSetupColumn(tr("Text"), ImGuiTableColumnFlags_WidthStretch);
+            ImGui::TableHeadersRow();
+            for (auto it = t.acars.rbegin(); it != t.acars.rend(); ++it) {
+                ImGui::TableNextRow();
+                ImGui::TableNextColumn(); ImGui::TextUnformatted(it->wall ? utcText((double)it->wall, false).c_str() : "");
+                ImGui::TableNextColumn(); ImGui::TextUnformatted(it->flight.c_str());
+                ImGui::TableNextColumn(); ImGui::TextUnformatted(it->reg.c_str());
+                ImGui::TableNextColumn(); ImGui::TextUnformatted(it->label.c_str());
+                ImGui::TableNextColumn(); ImGui::TextUnformatted(it->text.c_str());
+            }
+            if (t.acars.empty()) { ImGui::TableNextRow(); ImGui::TableNextColumn(); ImGui::TextDisabled("%s", tr("none yet")); }
+            ImGui::EndTable();
+        }
+        ImGui::EndChild();
+        ImGui::SameLine();
+        ImGui::BeginChild("##iri_mt", ImVec2(0, H), ImGuiChildFlags_Borders);
+        { ImGui::PushTextWrapPos(0); ImGui::TextDisabled("%s", tr("The ACARS screen (Iridium tabs) has the filters, the aircraft list and copy / save.")); ImGui::PopTextWrapPos(); }
+        ImGui::EndChild();
+        return;
+    }
     { ImGui::PushTextWrapPos(0); ImGui::TextDisabled("Pager messages (MSG)"); ImGui::PopTextWrapPos(); }
     const float tableH = t.acars.empty() ? ImGui::GetContentRegionAvail().y : ImGui::GetContentRegionAvail().y * 0.6f;
     if (ImGui::BeginTable("##iri_msg", 4, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingFixedFit, ImVec2(0, tableH))) {

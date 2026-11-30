@@ -14,6 +14,7 @@
 #include "dect2/export/mode_exports.h"
 #include "app.h"
 #include "dect2/common/diag.h"
+#include "dect2/net/feeds.h"
 #include "ais/ais_seen_ui.h"
 #include "state/results_export.h"
 #include "../adsb/adsb_map.h"
@@ -627,6 +628,20 @@ void nmeaView(App& a) {
     ImGui::Checkbox("follow", &S.nmeaScroll);
     ImGui::SameLine();
     ImGui::TextDisabled("the last %zu good messages", t.nmea.size());
+    {   // the NMEA 0183 UDP feed (Settings > Data feeds) right here: chart programs (OpenCPN, OpenSeaMap ...) read it
+        bool on = a.feeds.on[dect2::kFeedAis];
+        bool ch = ImGui::Checkbox(tr("Send to chart app (UDP)"), &on);
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Sends every AIS sentence as NMEA 0183 (!AIVDM) over UDP, for chart programs. Most use 127.0.0.1 and the port they listen on (for example 10110 or 2947)."));
+        ImGui::SameLine();
+        char host[64]; std::snprintf(host, sizeof host, "%s", a.feeds.aisHost.c_str());
+        ImGui::SetNextItemWidth(110 * gUi);
+        if (ImGui::InputText("##aisudphost", host, sizeof host, ImGuiInputTextFlags_CharsNoBlank)) { a.feeds.aisHost = host; ch = true; }
+        ImGui::SameLine();
+        int port = a.feeds.aisPort;
+        ImGui::SetNextItemWidth(80 * gUi);
+        if (ImGui::InputInt("##aisudpport", &port, 0, 0) && port > 0 && port < 65536) { a.feeds.aisPort = port; ch = true; }
+        if (ch) { a.feeds.on[dect2::kFeedAis] = on; dect2::Feeds::get().configure(a.feeds); savePrefs(a); }
+    }
     ImGui::BeginChild("##ais_nmea", ImVec2(0, 0), ImGuiChildFlags_Borders);
     ImGui::PushFont(a.mono, 0);
     for (const auto& s : t.nmea) ImGui::TextUnformatted(s.c_str());
