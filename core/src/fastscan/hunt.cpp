@@ -18,6 +18,8 @@ const std::vector<HuntTarget>& huntTargets() {
         {"p25",    "P25 phase 1",       12500,  12500,  4800,  0.20},
         {"nxdn",   "NXDN",              12500,  12500,  4800,  0.20},
         {"am",     "AM airband",        25000,  25000,  0,     0.10, true},
+        {"aprs",   "APRS packet",       12500,  12500,  1200,  0.70},
+        {"ais",    "AIS",               25000,  25000,  9600,  0.25},
     };
     return v;
 }
@@ -259,11 +261,66 @@ Proof proveAm(const HuntTarget& t, const cf32* iq, size_t n, double rate, double
     pr.what = b;
     return pr;
 }
+// Stage 2 for the two HDLC packet modes: APRS (1200 Bd AFSK, the tone decides each symbol) and AIS (9600 Bd GMSK, the sign of the FM
+// discriminator). Both are NRZI coded HDLC: a 0 bit is a level change, and the flag 0x7E reads the same in either bit order. The symbol
+// clock phase is searched in eight steps. A proof is three flags back to back (one flag length apart): the flags a packet or an AIS slot starts with.
+Proof proveHdlc(const HuntTarget& t, const cf32* iq, size_t n, double rate, double offHz) {
+    Proof pr;
+    const bool afsk = t.id == "aprs";
+    const int d = std::max(1, (int)(rate / std::max(t.symRate * 8.0, 24000.0)));
+    const double rOut = rate / d, sps = rOut / t.symRate;
+    const auto fm = discriminator(channel(iq, n, rate, offHz, d));
+    if (fm.size() < (size_t)(sps * 64)) { pr.what = "too few samples"; return pr; }
+    double mean = 0;
+    for (double v : fm) mean += v;
+    mean /= (double)fm.size();
+    const double wMark = 2 * M_PI * 1200.0 / rOut, wSpace = 2 * M_PI * 2200.0 / rOut;
+    int bestRun = 0;
+    for (int k = 0; k < 8; k++) {
+        std::vector<int> lev;   // one level per symbol: AFSK 1 = mark tone, GMSK 1 = positive deviation
+        for (double s0 = sps * k / 8.0; s0 + sps <= (double)fm.size(); s0 += sps) {
+            const size_t a = (size_t)std::ceil(s0), b = std::min(fm.size(), (size_t)(s0 + sps));
+            if (afsk) {
+                std::complex<double> cm(0, 0), cs(0, 0);
+                for (size_t j = a; j < b; j++) {
+                    const double v = fm[j] - mean;
+                    cm += v * std::polar(1.0, -wMark * (double)j);
+                    cs += v * std::polar(1.0, -wSpace * (double)j);
+                }
+                lev.push_back(std::norm(cm) > std::norm(cs) ? 1 : 0);
+            } else {
+                double acc = 0;
+                for (size_t j = a; j < b; j++) acc += fm[j] - mean;
+                lev.push_back(acc > 0 ? 1 : 0);
+            }
+        }
+        uint32_t w = 0;
+        size_t nb = 0;
+        long lastEnd = -100;
+        int run = 0;
+        for (size_t i = 1; i < lev.size(); i++) {
+            w = (w << 1) | (uint32_t)(lev[i] == lev[i - 1] ? 1 : 0);   // NRZI: no change is a 1 bit
+            nb++;
+            if (nb >= 8 && (w & 0xFF) == 0x7E) {
+                run = ((long)nb - lastEnd == 8) ? run + 1 : 1;
+                lastEnd = (long)nb;
+                bestRun = std::max(bestRun, run);
+            }
+        }
+    }
+    pr.ok = bestRun >= 3;
+    pr.score = std::min(bestRun, 8) / 8.0;
+    char b[96];
+    snprintf(b, sizeof b, "%s flags in a row=%d", t.name.c_str(), bestRun);
+    pr.what = b;
+    return pr;
+}
 }  // namespace
 
 Proof proveTarget(const HuntTarget& t, const cf32* iq, size_t n, double rate, double offHz) {
     if (t.id == "pocsag") return provePocsag(t, iq, n, rate, offHz);
     if (t.id == "am") return proveAm(t, iq, n, rate, offHz);
+    if (t.id == "aprs" || t.id == "ais") return proveHdlc(t, iq, n, rate, offHz);
     return proveSync(t, iq, n, rate, offHz);
 }
 

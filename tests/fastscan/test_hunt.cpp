@@ -22,10 +22,12 @@ static int gFail = 0;
 static uint64_t mix(uint64_t x) { x += 0x9E3779B97F4A7C15ULL; x = (x ^ (x >> 30)) * 0xBF58476D1CE4E5B9ULL; x = (x ^ (x >> 27)) * 0x94D049BB133111EBULL; return x ^ (x >> 31); }
 
 struct Sig {
-    enum Kind { Dmr, Tetra, Pocsag, Am, Spur, FmVoice, NoiseBurst } kind = Spur;
+    enum Kind { Dmr, Tetra, Pocsag, Am, Spur, FmVoice, NoiseBurst, Aprs, Ais } kind = Spur;
     double freqHz = 0, amp = 1.2, tStart = 0, tEnd = 1e9, baud = 1200;
     uint64_t seed = 1;
     double phase = 0;   // FM integrator
+    double aph = 0;     // AFSK audio phase
+    std::vector<uint8_t> line;   // NRZI line level per symbol (Aprs, Ais)
     // the symbol / bit value k
     int sym(uint64_t k) const { return (int)(mix(seed * 7919 + k) & 3); }
     static double lvl(int d) { return d == 1 ? 3 : d == 0 ? 1 : d == 2 ? -1 : -3; }
@@ -69,6 +71,18 @@ struct Sig {
                 break;
             }
             case Am: z = amp * (1.0 + 0.7 * (0.5 * std::sin(2 * M_PI * 700 * tt) + 0.5 * std::sin(2 * M_PI * 1700 * tt + 1))); break;
+            case Aprs: case Ais: {
+                const size_t k = (size_t)(tt * baud);
+                if (k >= line.size()) break;
+                if (kind == Aprs) {   // AFSK 1200 / 2200 Hz audio into a 3 kHz deviation FM
+                    aph += 2 * M_PI * (line[k] ? 1200.0 : 2200.0) / rate;
+                    phase += 2 * M_PI * 3000.0 * std::sin(aph) / rate;
+                } else {              // GMSK-like: +-2400 Hz deviation
+                    phase += 2 * M_PI * (line[k] ? 2400.0 : -2400.0) / rate;
+                }
+                z = std::polar(amp, phase);
+                break;
+            }
             case Spur: z = amp; break;
             case FmVoice:
                 phase += 2 * M_PI * 3000 * (0.5 * std::sin(2 * M_PI * 400 * tt) + 0.5 * std::sin(2 * M_PI * 1100 * tt)) / rate;
@@ -114,6 +128,17 @@ private:
 };
 
 static Sig mk(Sig::Kind k, double f, uint64_t seed, double baud = 1200) { Sig s; s.kind = k; s.freqHz = f; s.seed = seed; s.baud = baud; return s; }
+
+// A packet signal: 'frames' HDLC flags, then 120 payload bits, NRZI coded into the line levels (a 0 bit toggles the level)
+static Sig mkHdlc(Sig::Kind k, double f, uint64_t seed, double baud, int frames) {
+    Sig s = mk(k, f, seed, baud);
+    std::vector<int> data;
+    for (int i = 0; i < frames; i++) for (int b = 0; b < 8; b++) data.push_back((0x7E >> b) & 1);
+    for (int i = 0; i < 120; i++) data.push_back((int)(mix(seed * 97 + i) & 1));
+    int level = 1;
+    for (int bit : data) { if (bit == 0) level ^= 1; s.line.push_back((uint8_t)level); }
+    return s;
+}
 
 int main() {
     const RadioProfile rtl = radioProfile("rtlsdr");
@@ -170,6 +195,39 @@ int main() {
         std::string e; s.retune(0, e); s.capture(x.data(), x.size());
         CHECK(!proveTarget(*huntTarget("pocsag"), x.data(), x.size(), R, 0).ok);
         CHECK(proveTarget(*huntTarget("dmr"), x.data(), (size_t)(0.12 * R), R, 0).ok);
+    }
+
+    // ---- APRS (AFSK) and AIS (GMSK): HuntAprsProof, HuntAisProof, HuntNoiseNoProof ----
+    {
+        std::vector<Sig> v = {mkHdlc(Sig::Aprs, 2000, 7, 1200, 24)};
+        SimSource s(v, R, 31);
+        std::vector<cf32> x((size_t)(0.6 * R));
+        std::string e; s.retune(0, e); s.capture(x.data(), x.size());
+        const Proof p = proveTarget(*huntTarget("aprs"), x.data(), x.size(), R, 2000);
+        printf("aprs: %s\n", p.what.c_str());
+        CHECK(p.ok);
+    }
+    {
+        std::vector<Sig> v = {mkHdlc(Sig::Ais, 2000, 8, 9600, 24)};
+        SimSource s(v, R, 32);
+        std::vector<cf32> x((size_t)(0.6 * R));
+        std::string e; s.retune(0, e); s.capture(x.data(), x.size());
+        const Proof p = proveTarget(*huntTarget("ais"), x.data(), x.size(), R, 2000);
+        printf("ais: %s\n", p.what.c_str());
+        CHECK(p.ok);
+    }
+    {
+        int falseProof = 0, trials = 8;
+        for (int i = 0; i < trials; i++) {
+            std::vector<Sig> v = i % 2 ? std::vector<Sig>{mk(Sig::Dmr, 0, 50 + i)} : std::vector<Sig>{};   // noise, or DMR alone
+            SimSource s(v, R, 60 + i);
+            std::vector<cf32> x((size_t)(0.4 * R));
+            std::string e; s.retune(0, e); s.capture(x.data(), x.size());
+            if (proveTarget(*huntTarget("aprs"), x.data(), x.size(), R, 0).ok) falseProof++;
+            if (proveTarget(*huntTarget("ais"), x.data(), x.size(), R, 0).ok) falseProof++;
+        }
+        printf("noise and DMR taken for APRS/AIS: false proofs %d of %d\n", falseProof, trials * 2);
+        CHECK(falseProof == 0);
     }
 
     // ---- TETRA taken for DMR: the proof must not pass ----
