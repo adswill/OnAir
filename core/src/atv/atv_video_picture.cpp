@@ -155,10 +155,14 @@ void AtvVideo::Impl::extractPicture(double tL, int row, int field) {
             if (x + 1 < W + 2) { cuRow[(size_t)x + 1] = 0; cvRow[(size_t)x + 1] = 0; }
         }
         for (int x = 1; x < W; x += 2) { cuRow[(size_t)x] = 0.5f * (cuRow[(size_t)x - 1] + cuRow[(size_t)x + 1]); cvRow[(size_t)x] = 0.5f * (cvRow[(size_t)x - 1] + cvRow[(size_t)x + 1]); }
+        chromaAvg.apply(curNo, row, W, yRowP.data(), (float)clampB, invGY * scl, setup * scl, cuRow.data(), cvRow.data());
         for (int x = 0; x < W; x++) { uRow[(size_t)x] = cuRow[(size_t)x]; vRow[(size_t)x] = cvRow[(size_t)x]; }
     } else if (secamNow) {
         cuRow.resize((size_t)W); cvRow.resize((size_t)W);
         for (int x = 0; x < W; x++) { cuRow[(size_t)x] = secU[(size_t)x]; cvRow[(size_t)x] = secV[(size_t)x]; }
+        chromaAvg.apply(curNo, row, W, yRowP.data(), (float)clampB, invGY * scl, setup * scl, cuRow.data(), cvRow.data());
+    } else {
+        chromaAvg.reset();
     }
     const float* __restrict yp = yRowP.data();
     if (colourNow || secamNow) {

@@ -8,6 +8,7 @@
 #include "dect2/atv/atv_vbi.h"
 #include "atv_video.h"
 #include "atv_dsp.h"
+#include "atv_chroma_avg.h"
 #include "atv_secam.h"
 #include "dect2/dsp/dsp_compat.h"
 #include <algorithm>
@@ -243,6 +244,7 @@ struct AtvVideo::Impl {
         gainValid = false; Bline = 0; noiseVar = 0;
         fmtKnown = false;
         colourKind = startColour();
+        chromaAvg.reset();
         mainLock = Lock(); cands.clear(); candLines = 0; burstEma = 0; killCount = 0; killer = false; colourLocked = false; compEma = compK = 1; shiftEma = 0;
         prevValid = false; curField = -1; fieldLines = 0;
         phErr2 = 1; phGood = 0; phaseLockedFlag = false;
@@ -466,6 +468,8 @@ struct AtvVideo::Impl {
         int lines = 0;
         std::complex<double> last;               // the burst of the last line (against the reference, normalised video domain)
         double vacc[2] = {0, 0};                 // PAL: real part of the burst on even and odd lines, smoothed: its sign is the V switch
+        std::complex<double> fe[2];              // burst of one field: quality-weighted average of the bursts of the lines, per line parity (PAL), against the loop
+        double fz = 0, famp = 0;                 // how far the field average stands out from the noise (power ratio), and its size (share of nominal)
         double fsc0 = 0;
         void reset(double f) { *this = Lock(); fsc = fsc0 = f; }
     };
@@ -568,6 +572,7 @@ struct AtvVideo::Impl {
     std::vector<float> bpf, lumBuf, bp, ti, tq, yiL, yqL, yRowP, cuRow, cvRow, cvtY, cvtU, cvtV, cvtR, czP, czW;
     std::vector<int> czIdx;
     int zdec = 2;
+    AtvChromaAvg chromaAvg;
     double zoff = 0;
 
     void finishField() {
