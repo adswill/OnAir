@@ -6621,7 +6621,6 @@ Accept commands over MQTT	Opdrachten via MQTT accepteren
 Subscribes to <base>/cmd/<name> and runs the receiver controls: start, stop, frequency (145.5MHz), samplerate, gain, autogain, mode, volume, mute, record (iq, audio, stop). The answer goes to <base>/cmdresult. Receive only: there is no transmit command. Anyone who can publish to your broker can retune this receiver, so give the broker a login.	Abonneert op <base>/cmd/<name> en bedient de ontvangerregelaars: start, stop, frequency (145.5MHz), samplerate, gain, autogain, mode, volume, mute, record (iq, audio, stop). Het antwoord gaat naar <base>/cmdresult. Alleen ontvangen: er is geen zendopdracht. Wie naar je broker kan publiceren, kan deze ontvanger omafstemmen, geef de broker dus een login.
 Send a test message	Stuur een testbericht
 Post every event to a webhook	Stuur elke gebeurtenis naar een webhook
-Look %.0f\xC2\xB0, beamwidth %.0f\xC2\xB0, noise gain %.1f dB	Richting %.0f\xC2\xB0, bundelbreedte %.0f\xC2\xB0, ruisversterking %.1f dB
 One JSON object per event, posted to the address you give. Sent only while this is ticked.	Eén JSON-object per gebeurtenis, verzonden naar het adres dat u opgeeft. Wordt alleen verstuurd zolang dit is aangevinkt.
 Append every event to a JSON-lines file	Elke gebeurtenis toevoegen aan een JSON-lines-bestand
 a path in a folder you can write to	een pad in een map waarin u kunt schrijven
