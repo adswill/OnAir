@@ -558,11 +558,15 @@ struct AtvReceiver::Impl {
         }
     }
 
-    // NICAM-728 and A2 next to the FM sound (atv_sound2.h): when one of them is there and valid its sound replaces the mono FM sound
+    // NICAM-728 and A2 next to the FM sound (atv_sound2.h): when one of them is there and valid its sound replaces the mono FM sound.
+    // Each one runs only on the systems that carry it (atv_std.h): BTSC on NTSC-M and on NTSC-N (a 4.5 MHz PAL signal is PAL-N, never BTSC),
+    // NICAM-728 on B/G, I, D/K and L, A2 on B/G and D/K. Other systems are not looked at for it.
     void secondSound(size_t m) {
         soundSys = "FM";
         const double sp = carrier.spacingMhz;
         if (sp == 4.5 && sndMode.load() == 0 && !sound.am() && video.lineLocked()) {
+            const AtvFormat bf = video.format();
+            if (bf.sys != kAtvM && !(bf.sys == kAtvN && bf.colour == kAtvNtsc)) return;
             btl.clear(); btr.clear();
             const bool wantSap = dualChoice.load() != 0;
             btsc.process(xd.data(), m, front.carrierHz() + sp * 1e6 + sound.trimHz(), wantSap, btl, btr);
@@ -575,6 +579,8 @@ struct AtvReceiver::Impl {
         }
         const bool sysI = sp > 5.9 && sp < 6.1;
         if (sndMode.load() != 0 || !video.lineLocked() || !(sp == 5.5 || sp == 6.5 || sysI)) return;
+        const int sys = video.format().sys;
+        if (sys != kAtvG && sys != kAtvB && sys != kAtvI && sys != kAtvDK && sys != kAtvL) return;
         const double vis = front.carrierHz();
         // NICAM: its carrier is 5.85 MHz (system I: 6.552 MHz) above the vision carrier
         nl.clear(); nr.clear();
@@ -582,7 +588,7 @@ struct AtvReceiver::Impl {
         // A2: a second FM carrier 242 kHz above the first, with a pilot. Looked for for a second now and then (the two extra filter chains cost
         // as much as the sound channel itself), and followed for as long as the pilot is there.
         bool a2Active = false;
-        if ((sp == 5.5 || sp == 6.5) && !sound.am()) {
+        if ((sp == 5.5 || sp == 6.5) && !sound.am() && (sys == kAtvG || sys == kAtvB || sys == kAtvDK)) {
             if (nIn >= a2Next) { a2Until = nIn + (uint64_t)(1.2 * fs); a2Next = nIn + (uint64_t)(6 * fs); }
             a2Active = nIn < a2Until || a2rx.status().carrier2;
             if (a2Active) {
@@ -746,6 +752,7 @@ void AtvReceiver::setShowSnow(bool on) { p_->snowOn = on; }
 void AtvReceiver::setSoundSystem(int mode) { p_->sndMode = mode == 1 ? 1 : 0; }
 void AtvReceiver::setDualSound(int channel) { p_->dualChoice = channel == 1 ? 1 : 0; }
 void AtvReceiver::setDetector(int mode) { p_->detMode = mode; }
+uint64_t AtvReceiver::btscRuns() const { return p_->btsc.runs(); }
 void AtvReceiver::setModulation(int mode) { p_->modulation = mode >= 0 && mode <= 3 ? mode : 0; }
 void AtvReceiver::setNbtv(int lines, double frameHz, double devKhz, bool vertical) {
     NbtvFormat f = lines == 32 && frameHz == 12.5 ? nbtvStandard() : nbtvMechanical(lines, frameHz);

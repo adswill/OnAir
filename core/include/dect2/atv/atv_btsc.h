@@ -49,6 +49,7 @@ public:
     // program on both channels, while it is there.
     void process(const cf32* x, size_t n, double carrierHz, bool wantSap, std::vector<float>& l, std::vector<float>& r);
     BtscStatus status() const;
+    uint64_t runs() const;      // blocks decoded since construction (diagnostics: the receiver's gates are tested by counting these)
 private:
     struct Impl;
     std::unique_ptr<Impl> p_;

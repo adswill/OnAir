@@ -158,6 +158,7 @@ float BtscCompander::expand(float y) {
 // ------------------------------------------------------------------------------------------------ receiver
 
 struct BtscRx::Impl {
+    uint64_t runs = 0;                               // process() calls on a configured decoder
     double fs = 0; int dec = 1; double outRate = 384000;
     Fir ifI, ifQ; size_t ifPhase = 0;
     double mixPh = 0;
@@ -257,8 +258,9 @@ BtscRx::BtscRx() : p_(new Impl) {}
 BtscRx::~BtscRx() = default;
 void BtscRx::configure(double fs) { p_->configure(fs); }
 void BtscRx::reset() { p_->reset(); }
-void BtscRx::process(const cf32* x, size_t n, double f, bool s, std::vector<float>& l, std::vector<float>& r) { if (p_->fs > 0) p_->process(x, n, f, s, l, r); }
+void BtscRx::process(const cf32* x, size_t n, double f, bool s, std::vector<float>& l, std::vector<float>& r) { if (p_->fs > 0) { p_->runs++; p_->process(x, n, f, s, l, r); } }
 BtscStatus BtscRx::status() const { return p_->st; }
+uint64_t BtscRx::runs() const { return p_->runs; }
 
 // ------------------------------------------------------------------------------------------------ transmitter
 
