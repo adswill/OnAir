@@ -5419,3 +5419,153 @@ Decode	デコード
 scheduled now: %s	現在の放送予定: %s
 Schedule updated.	放送予定を更新しました。
 Broadcast schedule (drm.org)	放送予定 (drm.org)
+Update from drm.org	drm.org から更新
+Get the schedule from drm.org	drm.org から放送予定を取得
+Downloads the current DRM broadcast schedule from the DRM Association's web site (one page, about 300 KB). A copy is kept for offline use. Nothing else is sent.	DRM 協会の Web サイトから現在の DRM 放送予定 (1 ページ、約 300 KB) をダウンロードします。オフライン用にコピーを保存します。他のデータは送信しません。
+No schedule yet: get it from drm.org (needs the internet once).	放送予定がまだありません: drm.org から取得してください (初回のみインターネット接続が必要です)。
+Season %s (%s to %s), updated %s; this copy fetched %s. All times UTC.	シーズン %s (%s～%s)、更新 %s、このコピーの取得 %s。時刻はすべて UTC です。
+On air now	放送中
+Only the broadcasts scheduled for this minute (and the ones whose days are not known). Off: the whole schedule, the next start first.	この 1 分間に放送予定のある番組 (曜日が不明な番組を含む) のみ。オフ: 全予定を開始時刻の早い順に表示。
+All regions	すべての地域
+Nothing scheduled on air right now in this region. Untick On air now for the whole list.	この地域で今放送中の予定はありません。「放送中」のチェックを外すと、リスト全体を表示します。
+No entries.	項目はありません。
+Language / target	言語 / 対象
+Tune to %.0f kHz and decode. %s	%.0f kHz に合わせてデコードします。%s
+on air now	放送中
+maybe now (days not fixed)	今かもしれない (曜日未確定)
+times not listed	時刻の記載なし
+Other frequencies this station announces: the same multiplex, or the same programme on AM, FM or DAB. Click to tune. Greyed: not on the air now by its own schedule.	この局が告知している他の周波数: 同じマルチプレックス、または AM、FM、DAB の同じ番組。クリックで合わせます。灰色: 自身の予定では今は放送していません。
+same multiplex	同じマルチプレックス
+alternative programme	代替番組
+Stations heard	受信した局
+Programme	番組
+Frequencies, kHz	周波数 (kHz)
+Channel filter	チャンネルフィルター
+Keeps only the DRM channel width and drops the AM stations beside it. 10 kHz: most DRM30 broadcasts. The box in the spectrum follows this choice (off: the occupancy found in the signal). The receiver still detects the occupancy itself. Changing it restarts the search.	DRM のチャンネル幅だけを残し、横にある AM 局を除外します。10 kHz: ほとんどの DRM30 放送。スペクトラムの枠はこの選択に従います (オフ: 信号から検出した占有幅)。受信機は占有幅を自分で検出し続けます。変更すると検索を再開します。
+DOCSIS	DOCSIS
+upstream	アップストリーム
+downstream	ダウンストリーム
+ITU-T J.83 annex B: North American cable, 64-QAM or 256-QAM with its own error correction.	ITU-T J.83 附属書 B: 北米のケーブル、64-QAM または 256-QAM (独自の誤り訂正付き)。
+Looking for the announcement channel. It can take a few seconds once the carrier is locked.	アナウンス用チャンネルを探しています。搬送波がロックしてから数秒かかることがあります。
+Announcement channel from	アナウンスチャンネルの送信元
+Times the stream changed	ストリームが変わった回数
+Network information	ネットワーク情報
+(unnamed network)	(名称なしのネットワーク)
+Service information	サービス情報
+(not named yet)	(まだ名称なし)
+complete, checksum wrong	完了、チェックサム不一致
+complete	完了
+Could not write	書き込めませんでした
+The file is no longer held by the receiver	このファイルはもう受信機が保持していません
+no file yet	まだファイルはありません
+Files	ファイル
+Announcement channel	アナウンスチャンネル
+no session yet	まだセッションはありません
+Some sessions use ROUTE. OnAir lists them but does not receive them yet.	一部のセッションは ROUTE を使用します。OnAir は一覧表示しますが、まだ受信はしません。
+DVB-NIP: internet data sent over a DVB-S2 satellite carrier. Set the carrier in the tuning bar.	DVB-NIP: DVB-S2 衛星の搬送波で送られるインターネットデータ。チューニングバーで搬送波を設定してください。
+no services yet	まだサービスはありません
+symbol rate	シンボルレート
+GSE frames	GSE フレーム
+IP packets	IP パケット
+UDP datagrams	UDP データグラム
+Announcement	アナウンス
+Auto measures the width of the carrier in the spectrum. Set it by hand for weak or narrow carriers.	自動: スペクトラムで搬送波の幅を測定します。弱い搬送波や狭い搬送波では手動で設定してください。
+Feed hunter: try every narrow carrier	フィード探索: 狭帯域の搬送波をすべて試す
+Contribution feeds: carriers up to 12 Msym/s, tried one by one for 20 seconds. Carriers that appear after the first 30 seconds are marked new. A carrier that never locks may be another standard or not TV at all.	コントリビューションフィード: 最大 12 Msym/s の搬送波を、1 つずつ 20 秒ずつ試します。最初の 30 秒後に現れた搬送波は「新規」と表示します。ロックしない搬送波は別の規格か、テレビではない可能性があります。
+No narrow carrier found yet.	まだ狭帯域の搬送波は見つかりません。
+trying	試行中
+Try the rest again	残りを再度試す
+ISS HamTV preset	ISS HamTV プリセット
+ISS HamTV: 2395 MHz, DVB-S, 2.0 Msym/s, FEC 1/2. Needs an S-band antenna and pass tracking; check ARISS for whether it is on.	ISS HamTV: 2395 MHz、DVB-S、2.0 Msym/s、FEC 1/2。S バンドアンテナとパス追尾が必要です。放送中かどうかは ARISS で確認してください。
+TPS decoded	TPS デコード済み
+OFDM found	OFDM 検出
+Searching	検索中
+Codewords ok/bad	コードワード 正常/不良
+SNR from the continual pilots (dB)	連続パイロットからの SNR (dB)
+Start the receiver with DVB-SH selected.	DVB-SH を選択して受信機を開始してください。
+channel width	チャンネル幅
+waveform	波形
+TDM (SH-B)	TDM (SH-B)
+TDM	TDM
+code rate	符号化率
+time interleaver	時間インターリーバー
+low latency	低遅延
+signalled; the low latency bursts (annex B) are not separated	通知あり。低遅延バースト (附属書 B) は分離していません
+OFDM	OFDM
+cell id	セル ID
+TPS frames	TPS フレーム
+codewords	コードワード
+input rate	入力レート
+too low for DVB-SH	DVB-SH には低すぎます
+Automatic tries 5, 8, 7, 6 and 1.7 MHz until OFDM symbols are found.	自動: OFDM シンボルが見つかるまで 5、8、7、6、1.7 MHz を順に試します。
+OFDM and TDM	OFDM と TDM
+OFDM (SH-A)	OFDM (SH-A)
+Automatic tries each channel width as OFDM and then as TDM (the satellite form, whose symbol rate is found from the table of the standard).	自動: 各チャンネル幅を OFDM として、次に TDM として試します (衛星形式。そのシンボルレートは規格の表から求めます)。
+TDM scrambling code	TDM スクランブルコード
+The physical layer scrambling sequence number n of the TDM waveform; 0 is the default of a single-beam system.	TDM 波形の物理層スクランブル系列番号 n。0 は単一ビームシステムの既定値です。
+Low-priority stream	低優先度ストリーム
+Hierarchical 16-QAM carries two streams: the robust high-priority one (default) and the low-priority one.	階層型 16-QAM は 2 つのストリームを運びます: 強靭な高優先度ストリーム (既定) と低優先度ストリーム。
+This satellite is below your horizon.	この衛星は地平線の下にあります。
+Point the antenna %s (%.0f deg), %.1f deg up.	アンテナを %s (%.0f 度) に向け、%.1f 度上げてください。
+Chosen from your position as the highest satellite.	現在地から見て最も高い衛星として選びました。
+Undo##easesat	元に戻す##easesat
+Auto band	自動バンド
+Listens 30 s on each band used in your region, settles where devices are heard and keeps sampling the others. One radio can still miss a device that sends rarely. Tuning by hand turns it off.	お住まいの地域で使われる各バンドを 30 秒ずつ聴取し、機器が受信できたバンドに落ち着いて、他のバンドも引き続き調べます。まれにしか送信しない機器は、1 台の無線機では見逃すことがあります。手動で合わせるとオフになります。
+Starts when the receiver runs.	受信機の動作中に開始します。
+Auto band off: you tuned by hand.	自動バンドはオフ: 手動で合わせました。
+On %.2f MHz, where decodes arrive.	%.2f MHz で受信中 (デコードが届いている周波数)。
+Looking for devices, now on %.2f MHz.	機器を探しています。現在 %.2f MHz。
+%d repeaters from Open Repeater, downloaded %s	Open Repeater から中継局 %d 件、ダウンロード %s
+%d repeaters, %d rows skipped	中継局 %d 件、%d 行をスキップ
+Repeaters near me	近くの中継局
+Lists the repeaters closest to your position from a list you import. Clicking one tunes to it.	読み込んだリストから現在地に最も近い中継局を一覧表示します。クリックするとその局に合わせます。
+Import list...	リストを読み込む...
+Download from Open Repeater	Open Repeater からダウンロード
+Downloads the repeaters within 300 km of your position from openrepeater.org (CC0 data) with your own API key (free account, 30 requests a day), and keeps a copy on this computer. Needs your position (View > Map) and the key below.	openrepeater.org (CC0 データ) から、現在地から 300 km 以内の中継局を、ご自身の API キー (無料アカウント、1 日 30 回) でダウンロードし、このコンピューターにコピーを保存します。現在地 (表示 > 地図) と下のキーが必要です。
+Open Repeater API key	Open Repeater API キー
+Repeater data: Open Repeater (openrepeater.org), CC0. Your key and the list stay on this computer; nothing is bundled.	中継局データ: Open Repeater (openrepeater.org)、CC0。キーとリストはこのコンピューターに残ります。OnAir には同梱していません。
+OnAir ships no repeater list. Download one from Open Repeater with your own free API key, or export a CSV from a repeater directory you use (columns for the output frequency and the position) and import it here. It stays on this computer.	OnAir には中継局リストを同梱していません。ご自身の無料 API キーで Open Repeater からダウンロードするか、お使いの中継局ディレクトリから CSV を書き出して (出力周波数と位置の列を含む) ここで読み込んでください。データはこのコンピューターに残ります。
+Set your position (View > Map) to see the ones near you.	近くの中継局を見るには現在地を設定してください (表示 > 地図)。
+None within 300 km in this list.	このリストには 300 km 以内の中継局はありません。
+Call	コールサイン
+Transponders this network announces	このネットワークが告知するトランスポンダー
+Pol	偏波
+Mod	変調
+this one	この局
+Align	調整
+A large level bar with peak hold, for pointing a dish.	ピークホールド付きの大きなレベルバー。パラボラの方向合わせ用。
+Align the dish	パラボラを調整
+no signal yet	まだ信号がありません
+Peak %.1f dB	ピーク %.1f dB
+Sound tone	音のトーン
+Rises with the level, so you can aim without looking at the screen. Off until ticked.	レベルに応じて音程が上がるので、画面を見なくても方向を合わせられます。チェックするまでオフです。
+Move the dish in small steps and let the bar settle after each one.	パラボラを少しずつ動かし、そのたびにバーが落ち着くまで待ってください。
+The voice codec for this mode is not installed. Calls and data still decode, the sound stays off.	このモードの音声コーデックはインストールされていません。通話とデータはデコードされますが、音声はオフのままです。
+Hide##codecnote	隠す##codecnote
+Needs a user test	ユーザーテストが必要
+Written from the public Eurobalise specification (UNISIG SUBSET-036) only; no real recording was available. EBICab 700 and 900 telegram formats are not public and are not decoded: such bursts are listed with their length.	公開の Eurobalise 仕様 (UNISIG SUBSET-036) のみに基づいて作成。実際の録音は入手できませんでした。EBICab 700 および 900 の電文形式は公開されておらずデコードしません: そのようなバーストは長さとともに一覧表示します。
+Radio: HackRF or another receiver that reaches 4.2 MHz at 4 Msps or more, antenna: a small loop near the track-side antenna.	無線機: HackRF または 4 Msps 以上で 4.2 MHz に届く他の受信機、アンテナ: 線路脇のアンテナ近くの小型ループ。
+The up-link is a magnetic field around 4.234 MHz (FSK 3.951 / 4.516 MHz, 564.48 kbit/s). It exists only while a train's 27.095 MHz tele-powering field is over the balise. The radio is tuned 1 MHz higher so the signal stays clear of the DC spike.	上り回線は約 4.234 MHz の磁界です (FSK 3.951 / 4.516 MHz、564.48 kbit/s)。列車の 27.095 MHz 電力供給磁界がバリスに重なっている間だけ存在します。信号が DC スパイクに重ならないよう、無線機は 1 MHz 高く合わせています。
+Copies	コピー数
+no telegrams yet	まだ電文はありません
+Balise in group	グループ内のバリス
+Group size	グループサイズ
+no balises yet	まだバリスはありません
+First bits (hex) and hint	先頭ビット (16 進) とヒント
+no other bursts	他のバーストはありません
+Balise	バリス
+telegrams	電文
+without a telegram	電文なし
+data rate	データレート
+Telegram	電文
+The speakers could not be opened.	スピーカーを開けませんでした。
+The radio's sound output could not be opened.	無線機の音声出力を開けませんでした。
+Transmit time-out: the radio waits until the EchoLink station stops.	送信タイムアウト: EchoLink 局が停止するまで無線機は待機します。
+password	パスワード
+saved (type to change)	保存済み (変更するには入力)
+A callsign validated by EchoLink (echolink.org) is needed. The password is kept in the settings and never shown or logged.	EchoLink (echolink.org) で認証されたコールサインが必要です。パスワードは設定に保存され、表示やログ記録は行いません。
+Repeaters	中継局
+Conferences	カンファレンス
+Search callsign, place or node	コールサイン、場所、ノードで検索
+Refresh list	リストを更新
+Description	説明
