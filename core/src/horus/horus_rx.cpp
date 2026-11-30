@@ -4,6 +4,7 @@
 // Project Horus receiver (horus_rx.h): the channels, the wide-span search, the payload table and the results file.
 #include "dect2/horus/horus_rx.h"
 #include "horus_modem.h"
+#include "dect2/horus/horus_v3.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -301,10 +302,10 @@ bool HorusReceiver::loadResults(const std::string& blob) {
         horus::Packet k;
         if (kind == 0) { if (!horus::parseSentence(body, tables, k)) return false; }
         else {
-            if (body.size() != 44 && body.size() != 64) return false;
+            if (body.size() != 44 && body.size() % 2) return false;
             std::vector<uint8_t> raw;
             for (size_t i = 0; i < body.size(); i += 2) raw.push_back((uint8_t)std::strtoul(body.substr(i, 2).c_str(), nullptr, 16));
-            if (!horus::parseBinary(raw.data(), (int)raw.size(), tables, k)) return false;
+            if (!horus::parseFrame(raw.data(), (int)raw.size(), tables, k)) return false;
         }
         k.wallTime = wall;
         list.push_back(std::move(k));

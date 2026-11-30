@@ -4,6 +4,7 @@
 // Project Horus receiver internals (horus_modem.h): channel filter, tone estimator, 4FSK and RTTY demodulators, deframer, wide detector.
 // Written for OnAir; the demodulator design is our own (non-coherent correlators, energy-peak symbol clock), not the codec2 modem.
 #include "horus_modem.h"
+#include "dect2/horus/horus_v3.h"
 #include "dect2/dsp/fftutil.h"
 #include <algorithm>
 #include <cctype>
@@ -273,16 +274,17 @@ int Deframer::bitOf(int v, int64_t bit) const {
 }
 
 bool Deframer::tryDecode(const Pend& p, int bytes, const Tables& t, double baud, Packet& out) {
-    const int payload = bytes == frameBytes(kV1Bytes) - 2 ? kV1Bytes : kV2Bytes;
+    int payload = kV1Bytes;
+    for (int n : {kV1Bytes, kV2Bytes, 48, 64, 96, 128}) if (bytes == frameBytes(n) - 2) payload = n;
     std::vector<uint8_t> body((size_t)bytes);
     for (int lsb = 0; lsb < 2; lsb++) {
         std::fill(body.begin(), body.end(), 0);
         for (int i = 0; i < bytes * 8; i++) if (bitOf(p.variant, p.start + i)) body[(size_t)(i >> 3)] |= uint8_t(lsb ? (1 << (i & 7)) : (0x80 >> (i & 7)));
-        uint8_t pl[kV2Bytes];
+        uint8_t pl[kV3MaxBytes];
         int fx = 0;
         decodeFrame(body.data(), payload, pl, &fx);
         Packet k;
-        if (parseBinary(pl, payload, t, k)) {
+        if (parseFrame(pl, payload, t, k)) {
             k.corrected = fx;
             k.baud = (int)std::lround(baud);
             // SNR in 3 kHz from the tone energies over the frame: (max - others) / others is the SNR in the symbol bandwidth
@@ -302,7 +304,7 @@ void Deframer::push(int sym, const float* e, const Tables& t, double baud, std::
     float mx = e[sym], others = 0;
     for (int k = 0; k < 4; k++) if (k != sym) others += e[k];
     sig_.push_back({mx, others / 3.f});
-    const int64_t need = (int64_t)(frameBytes(kV2Bytes) - 2) * 8;
+    const int64_t need = (int64_t)(frameBytes(kV3MaxBytes) - 2) * 8;
     const uint32_t sync = 0x1B2424;   // the last preamble byte and the unique word
     for (int b = 0; b < 2; b++) {
         const int64_t bit = (base_ + (int64_t)syms_.size() - 1) * 2 + b;
@@ -323,26 +325,24 @@ void Deframer::push(int sym, const float* e, const Tables& t, double baud, std::
         const int64_t have = nbits_ - p.start;
         Packet k;
         bool done = false, decoded = false;
-        if (!p.triedV1 && have >= (int64_t)(frameBytes(kV1Bytes) - 2) * 8) {
-            p.triedV1 = true;
-            if (tryDecode(p, frameBytes(kV1Bytes) - 2, t, baud, k)) { out.push_back(std::move(k)); done = decoded = true; }
+        static const int kTry[6] = {kV1Bytes, kV2Bytes, 48, 64, 96, 128};
+        int doneLen = 0;
+        while (!done && p.stage < 6 && have >= (int64_t)(frameBytes(kTry[p.stage]) - 2) * 8) {
+            const int n = kTry[p.stage++];
+            if (tryDecode(p, frameBytes(n) - 2, t, baud, k)) { out.push_back(std::move(k)); done = decoded = true; doneLen = n; }
         }
-        if (!done && have >= need) {
-            if (tryDecode(p, frameBytes(kV2Bytes) - 2, t, baud, k)) { out.push_back(std::move(k)); decoded = true; }
-            else fails_++;
-            done = true;
-        }
+        if (!done && p.stage >= 6) { fails_++; done = true; }
         if (done) {
             const int64_t start = p.start;
             pend_.erase(pend_.begin() + (ptrdiff_t)i);
             if (decoded) {   // the other syncs inside a decoded frame were its own bits
-                pend_.erase(std::remove_if(pend_.begin(), pend_.end(), [&](const Pend& q) { return q.start > start - 24 && q.start < start + need; }), pend_.end());
+                pend_.erase(std::remove_if(pend_.begin(), pend_.end(), [&](const Pend& q) { return q.start > start - 24 && q.start < start + (int64_t)(frameBytes(doneLen) - 2) * 8; }), pend_.end());
                 i = 0;
             }
         } else i++;
     }
     // keep about two frames of symbols
-    while (syms_.size() > 1200) { syms_.pop_front(); sig_.pop_front(); base_++; }
+    while (syms_.size() > 2200) { syms_.pop_front(); sig_.pop_front(); base_++; }
     if (pend_.size() > 64) pend_.erase(pend_.begin(), pend_.begin() + 32);
 }
 
