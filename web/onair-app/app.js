@@ -118,6 +118,7 @@
     }
   }
   function syncBar(s) {
+    if (S.spec) S.spec.setPassband(+s.low_hz, +s.high_hz);
     for (const b of document.querySelectorAll("#demodbar [data-mode]")) b.classList.toggle("on", b.dataset.mode === s.mode);
     if (s.mode !== S.barMode) {
       S.barMode = s.mode; fillBw(s.mode);
@@ -503,6 +504,7 @@
   async function main() {
     S.spec = new window.SpectrumView($("spec"), $("wf"), $("tuneline"), (hz, live) => tune(hz, live));
     S.spec.onResize = resizeBins;
+    S.spec.bindPassband($("passband"), () => S.barMode, (hz) => barSend("bandwidth", hz));
     S.spec.resize();
     S.bins = wantBins();
     S.spec.onZoom = (z) => { $("zoomtxt").textContent = z + "\u00d7"; sub(); };

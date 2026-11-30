@@ -63,3 +63,23 @@ test("the bar's controls become the viewer socket's messages", () => {
 test("the bar offers the six listening modes the server accepts", () => {
   assert.deepEqual(lib.BAR_MODES, ["am", "nfm", "wfm", "usb", "lsb", "cw"]);
 });
+
+test("dragging a passband edge gives the width, centred on the passband, clamped to the mode's presets", () => {
+  // AM presets 6, 8, 10 kHz: an edge 3 kHz off the centre is a 6 kHz passband
+  assert.equal(lib.bandwidthFromEdge("am", 100e6 + 3000, 100e6), 6000);
+  // an edge 500 Hz off is 1 kHz wide: clamped up to the smallest preset
+  assert.equal(lib.bandwidthFromEdge("am", 100e6 + 500, 100e6), 6000);
+  // an edge 20 kHz off is 40 kHz wide: clamped down to the largest preset
+  assert.equal(lib.bandwidthFromEdge("am", 100e6 - 20000, 100e6), 10000);
+  // the centre is what the edge is measured from, either side gives the same width (USB presets 2.4, 2.7, 3 kHz)
+  assert.equal(lib.bandwidthFromEdge("usb", 7.1e6 + 1500 + 1000, 7.1e6 + 1500), 2400);
+  assert.equal(lib.bandwidthFromEdge("usb", 7.1e6 + 1500 - 1000, 7.1e6 + 1500), 2400);
+  assert.equal(lib.bandwidthFromEdge("usb", 7.1e6 + 1500 + 9000, 7.1e6 + 1500), 3000);
+  assert.equal(lib.bandwidthFromEdge("cw", 7.0e6 - 300, 7.0e6), 600);
+  assert.equal(lib.bandwidthFromEdge("cw", 7.0e6 - 10, 7.0e6), 250);
+});
+
+test("no width for a mode without presets or a non-finite edge", () => {
+  assert.equal(lib.bandwidthFromEdge("toString", 1, 0), null);
+  assert.equal(lib.bandwidthFromEdge("am", NaN, 0), null);
+});

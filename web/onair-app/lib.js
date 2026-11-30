@@ -322,6 +322,14 @@
   // ---- the demodulator bar's pure parts: bandwidth presets per mode (kHz), the passband edges on the spectrum, the waterfall's automatic range
   const DEMOD_BANDWIDTHS_KHZ = { am: [6, 8, 10], nfm: [8, 12.5, 16], wfm: [150, 200], usb: [2.4, 2.7, 3], lsb: [2.4, 2.7, 3], cw: [0.25, 0.5, 1] };
   function bandwidthPresets(mode) { const p = Object.prototype.hasOwnProperty.call(DEMOD_BANDWIDTHS_KHZ, mode) ? DEMOD_BANDWIDTHS_KHZ[mode] : null; return p ? p.slice() : []; }
+  // a passband edge dragged to edgeHz, the passband centred on centreHz (both absolute Hz): the new width in Hz, kept inside the mode's
+  // preset range (smallest to largest preset, kHz -> Hz). Null for a mode without presets.
+  function bandwidthFromEdge(mode, edgeHz, centreHz) {
+    const p = bandwidthPresets(mode);
+    if (!p.length || !isFinite(edgeHz) || !isFinite(centreHz)) return null;
+    const lo = Math.min(...p) * 1000, hi = Math.max(...p) * 1000;
+    return Math.round(Math.min(hi, Math.max(lo, 2 * Math.abs(edgeHz - centreHz))));
+  }
   // the passband edges in pixels: the offsets low/high are from the tune frequency; the spectrum shows spanHz across widthPx, centred on centreHz
   function passbandPx(tuneHz, lowHz, highHz, centreHz, spanHz, widthPx) {
     const x0 = centreHz - spanHz / 2;
@@ -352,6 +360,6 @@
     if (action === "agc") return { type: "rx", agc: value ? "slow" : "off" };
     return null;
   }
-  return { barMessage, BAR_MODES, bandwidthPresets, passbandPx, autoRange, formatMhz, parseFreq, tuneStep, decodeSpectrum, decodeAudio, xToHz, hzToX, RowRing, rowToPixels, binLevels, colourTable, autoBins, modeSearch, buildPanel, tableColumns, humanize, formatValue, groupSettings, settingValue, permissions,
+  return { barMessage, BAR_MODES, bandwidthPresets, bandwidthFromEdge, passbandPx, autoRange, formatMhz, parseFreq, tuneStep, decodeSpectrum, decodeAudio, xToHz, hzToX, RowRing, rowToPixels, binLevels, colourTable, autoBins, modeSearch, buildPanel, tableColumns, humanize, formatValue, groupSettings, settingValue, permissions,
            zoomStep, zoomCentre, zoomAbout, zoomFollow, ZOOM_MAX, buildOptions, optionValue, maskToggle };
 });
