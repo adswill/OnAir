@@ -103,7 +103,97 @@ static std::vector<cf32> itsScene(double fs, const std::vector<std::vector<uint8
     return x;
 }
 
+
+// ---- C-ITS messages beyond CAM: vectors from a small UPER encoder that follows the ASN.1
+struct BitW {
+    std::vector<uint8_t> bits;
+    BitW& put(uint64_t x, int n) { for (int i = n - 1; i >= 0; i--) bits.push_back((uint8_t)(x >> i & 1)); return *this; }
+    std::vector<uint8_t> bytes() const { std::vector<uint8_t> v; for (size_t i = 0; i < bits.size(); i += 8) { uint8_t b = 0; for (size_t k = 0; k < 8; k++) b = (uint8_t)(b << 1 | (i + k < bits.size() ? bits[i + k] : 0)); v.push_back(b); } return v; }
+};
+static BitW itsHead(int msgId, uint32_t station) { BitW w; w.put(2, 8).put((uint64_t)msgId, 8).put(station, 32); return w; }
+static std::vector<uint8_t> spatem(uint32_t station, unsigned inter, bool withTiming) {
+    BitW w = itsHead(4, station);
+    w.put(0, 1).put(0, 3);                     // SPAT: extension, timeStamp / name / regional absent
+    w.put(0, 5);                               // one intersection
+    w.put(0, 1).put(0, 6);                     // IntersectionState: extension, no optionals
+    w.put(0, 1).put(inter, 16).put(5, 7).put(0, 16);   // id (no region), revision, status
+    w.put(1, 8);                               // two signal groups
+    for (int g = 1; g <= 2; g++) {
+        w.put(0, 1).put(0, 3).put((uint64_t)g, 8).put(0, 4);            // MovementState: signal group, one event
+        w.put(0, 1).put(withTiming ? 1 : 0, 1).put(0, 2);               // MovementEvent: timing present
+        w.put(g == 1 ? 6 : 3, 4);                                      // protected / stop
+        if (withTiming) w.put(0, 5).put(g == 1 ? 123 : 456, 16).put(0, 0);   // TimeChangeDetails without options, minEndTime
+    }
+    return w.bytes();
+}
+static std::vector<uint8_t> mapem(uint32_t station, unsigned inter, double lat, double lon, int lanes) {
+    BitW m = itsHead(5, station);
+    m.put(0, 1).put(0, 1).put(0, 1).put(0, 1).put(1, 1).put(0, 4);       // ext, timeStamp, layerType, layerID, intersections, 4 absent
+    m.put(3, 7);                               // msgIssueRevision
+    m.put(0, 5);                               // one intersection
+    m.put(0, 1).put(0, 5);                     // IntersectionGeometry: extension, no optionals
+    m.put(0, 1).put(inter, 16).put(1, 7);      // id, revision
+    m.put(0, 1).put(0, 2);                     // Position3D: extension, no elevation, no regional
+    m.put((uint64_t)std::llround(lat * 1e7 + 900000000), 31).put((uint64_t)std::llround(lon * 1e7 + 1799999999), 32);
+    m.put((uint64_t)(lanes - 1), 8);           // lane set length
+    return m.bytes();
+}
+static std::vector<uint8_t> ivim(uint32_t station, unsigned num, int status, int containers) {
+    BitW w = itsHead(6, station);
+    w.put(0, 1).put(containers ? 1 : 0, 1);    // IviStructure
+    w.put(0, 1).put(0, 4);                     // IviManagementContainer: no optionals
+    w.put(0x2A, 10).put(7, 8).put(num, 15).put((uint64_t)status, 2);
+    if (containers) { w.put((uint64_t)(containers - 1), 3); w.put(0, 1).put(3, 3); w.put(0, 40); }   // first container: tc
+    return w.bytes();
+}
+static std::vector<uint8_t> cpmvam(int msgId, uint32_t station, int stype, double lat, double lon) {
+    BitW w = itsHead(msgId, station);
+    w.put(1234, 16);
+    if (msgId == 14) w.put(0, 1).put(1, 1).put(0, 1).put(1, 1).put(0, 1).put(0, 1).put(0, 2);   // ext, stationData, sensorInfo (absent), objects, freeSpace absent; management ext, two absent
+    else w.put(0, 1).put(0, 4).put(0, 1);      // VamParameters, no optional containers, BasicContainer ext
+    w.put((uint64_t)stype, 8).put((uint64_t)std::llround(lat * 1e7 + 900000000), 31).put((uint64_t)std::llround(lon * 1e7 + 1800000000), 32).put(0, 64);
+    return w.bytes();
+}
+static std::string itsOver(uint16_t port, const std::vector<uint8_t>& msg, std::string& kind, std::string& id, double* ll, bool& pos) {
+    std::vector<uint8_t> body(10, 0x11); body.push_back((uint8_t)(port >> 8)); body.push_back((uint8_t)port); body.push_back(0); body.push_back(0);
+    body.insert(body.end(), msg.begin(), msg.end());
+    const auto f = dataFrame(0x8947, body);
+    return itsFrameText(f.data(), f.size(), kind, id, ll, pos);
+}
+
+static void testItsSpatMap() {
+    std::string k, id; double ll[2] = {}; bool pos = false;
+    ItsMsg m;
+    { auto v = spatem(0xAB01, 4321, true); CHECK(itsMessageParse(v.data(), v.size(), m) && m.kind == "SPATEM" && m.station == 0xAB01 && !m.headerOnly, "SPATEM header");
+      CHECK(m.text.find("intersection 4321") != std::string::npos && m.text.find("2 groups") != std::string::npos && m.text.find("sg1 protected min 12.3s") != std::string::npos && m.text.find("sg2 stop min 45.6s") != std::string::npos, "SPATEM text: %s", m.text.c_str()); }
+    { auto v = spatem(9, 5, false); CHECK(itsMessageParse(v.data(), v.size(), m) && m.text.find("sg1 protected") != std::string::npos && m.text.find("sg2 stop") != std::string::npos, "SPATEM no timing: %s", m.text.c_str()); }
+    { auto v = mapem(0xCC02, 777, 25.2048, 55.2708, 6); CHECK(itsMessageParse(v.data(), v.size(), m) && m.kind == "MAPEM" && m.hasPos && std::fabs(m.lat - 25.2048) < 1e-6 && std::fabs(m.lon - 55.2708) < 1e-6, "MAPEM pos %f %f", m.lat, m.lon);
+      CHECK(m.text == "intersection 777, 6 lanes", "MAPEM text: %s", m.text.c_str()); }
+    { auto v = mapem(1, 2, -33.9, 151.2, 1); CHECK(itsMessageParse(v.data(), v.size(), m) && std::fabs(m.lon - 151.2) < 1e-6 && m.text.find("1 lanes") != std::string::npos, "MAPEM south/east"); }
+    { auto v = spatem(3, 4, true); v.resize(14); CHECK(itsMessageParse(v.data(), v.size(), m) && m.headerOnly && m.station == 3, "truncated SPATEM shows its header only"); }
+    { auto v = mapem(0xCC02, 777, 25.2048, 55.2708, 6); CHECK(itsOver(2003, v, k, id, ll, pos) .find("6 lanes") != std::string::npos && k == "MAPEM" && id == std::to_string(0xCC02) && pos && std::fabs(ll[0] - 25.2048) < 1e-6, "MAPEM through the frame: %s %s", k.c_str(), id.c_str()); }
+    { auto v = spatem(0xAB01, 4321, true); CHECK(itsOver(2004, v, k, id, ll, pos).find("sg1") != std::string::npos && k == "SPATEM" && !pos, "SPATEM through the frame"); }
+    { auto v = spatem(5, 5, true); v[1] = 99; CHECK(!itsMessageParse(v.data(), v.size(), m), "an unknown message id is not taken"); }
+}
+static void testItsIvi() {
+    std::string k, id; double ll[2] = {}; bool pos = false; ItsMsg m;
+    { auto v = ivim(0x55, 1234, 1, 2); CHECK(itsMessageParse(v.data(), v.size(), m) && m.kind == "IVIM" && m.station == 0x55 && !m.headerOnly, "IVIM header");
+      CHECK(m.text == "IVI 1234 update, provider 7, 2 containers, first traffic sign", "IVIM text: %s", m.text.c_str()); }
+    { auto v = ivim(0x55, 9, 2, 0); CHECK(itsMessageParse(v.data(), v.size(), m) && m.text == "IVI 9 cancel, provider 7", "IVIM cancel: %s", m.text.c_str()); }
+    { auto v = ivim(0x55, 9, 0, 1); CHECK(itsOver(2006, v, k, id, ll, pos).find("IVI 9 new") != std::string::npos && k == "IVIM" && id == "85", "IVIM through the frame: %s", k.c_str()); }
+}
+static void testItsCpmVam() {
+    std::string k, id; double ll[2] = {}; bool pos = false; ItsMsg m;
+    { auto v = cpmvam(14, 0x77, 15, 54.68, 25.28); CHECK(itsMessageParse(v.data(), v.size(), m) && m.kind == "CPM" && m.hasPos && std::fabs(m.lat - 54.68) < 1e-6 && std::fabs(m.lon - 25.28) < 1e-6, "CPM pos");
+      CHECK(m.text == "station type roadside unit; has station objects", "CPM text: %s", m.text.c_str()); }
+    { auto v = cpmvam(16, 0x78, 1, -12.3, 45.6); CHECK(itsMessageParse(v.data(), v.size(), m) && m.kind == "VAM" && m.hasPos && std::fabs(m.lat + 12.3) < 1e-6 && m.text == "station type pedestrian", "VAM: %s", m.text.c_str()); }
+    { auto v = cpmvam(16, 0x78, 2, 10, 20); CHECK(itsOver(2018, v, k, id, ll, pos) == "station type cyclist" && k == "VAM" && pos, "VAM through the frame"); }
+    { auto v = cpmvam(14, 0x77, 15, 54.68, 25.28); v.resize(9); CHECK(itsMessageParse(v.data(), v.size(), m) && m.headerOnly && !m.hasPos, "truncated CPM shows its header only"); }
+}
+
 static void testIts() {
+    testItsSpatMap(); testItsIvi(); testItsCpmVam();
+
     const std::vector<uint8_t> real = unhex("0014251200000A252F24E6D03FEF9CCC88740D5F7FFFFFFFF098D5F0FDFA1FA1007FFF00004B1090");
     Bsm b; CHECK(bsmParse(real.data(), real.size(), b), "the published BSM example parses");
     CHECK(b.msgCnt == 72 && b.id == 0x2894 && b.lat == 402364127 && b.lon == -833667351 && b.elev == 2750, "published BSM: count %d id %X lat %d lon %d elev %d", b.msgCnt, b.id, b.lat, b.lon, b.elev);
