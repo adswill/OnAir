@@ -247,6 +247,9 @@ void status(App& a) {
     ImGui::AlignTextToFramePadding();
     ImGui::TextDisabled("State"); ImGui::SameLine(0, 5 * gUi);
     ImGui::PushFont(a.mono, 0); ImGui::TextUnformatted(!on ? (run ? "starting" : "stopped") : dect2::nxdnSummary(a.rx.nxdn).c_str()); ImGui::PopFont();
+    ImGui::TextDisabled("|"); flowNext(10 * gUi);
+    ImGui::TextDisabled("RAN"); ImGui::SameLine(0, 5 * gUi);   // the RAN the channel is locked to (voice/access_learn.h): "any" until one is learned
+    ImGui::PushFont(a.mono, 0); ImGui::TextUnformatted(!on ? "-" : a.rx.nxdn.ranLocked < 0 ? "any" : std::to_string(a.rx.nxdn.ranLocked).c_str()); ImGui::PopFont();
 }
 
 void summary(const App& a, std::string& l1, std::string& l2) {
