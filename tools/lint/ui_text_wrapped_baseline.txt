@@ -69,7 +69,6 @@
 2 app/panels/passes_ui.cpp
 7 app/panels/protolab_ui.cpp
 6 app/panels/radio_ui.cpp
-2 app/panels/rffp_ui.cpp
 12 app/panels/signallab_ui.cpp
 2 app/panels/station_health_ui.cpp
 1 app/panels/station_ui.cpp

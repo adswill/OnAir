@@ -98,7 +98,6 @@ SHOTS=(
   "w-passiveradar|--open passiveRadar"
   "w-trunkpool|--open trunkPool"
   "w-wideall|--open wideAll"
-  "w-rffp|--open rfFp"
   "w-hardware|--open hardware"
   "w-voicecodecs|--open voiceCodecs"
   "w-voicekeys|--open voiceKeys"

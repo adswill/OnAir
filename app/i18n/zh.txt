@@ -4494,7 +4494,6 @@ type a page number	输入页码
 udp	udp
 \nMeasured on the last frames: 1200 Hz %+.1f dB against 2200 Hz.	\n按最后几帧测量：1200 Hz 比 2200 Hz 高 %+.1f dB
     Record	    录制
-  (few features)	  （功能较少）
   (open index.html there for a gallery)	  （在那里打开 index.html 可查看图库）
   zoom FFT	  缩放 FFT
  (DC)	 （直流）
@@ -5418,7 +5417,6 @@ C/N dB	C/N dB
 C/N margin	C/N 余量
 C/N needed	所需 C/N
 C/N0	C/N0
-CARRIER	载波
 CAT 021, 048, 062 over UDP or from a file	CAT 021、048、062，经 UDP 或文件
 CAT command	CAT 命令
 CBR	恒定码率（CBR）
@@ -5506,16 +5504,13 @@ Capacity	容量
 Capacity in the bandwidth	带宽内的容量
 Capcodes	Capcode
 Capcodes (RICs) whose pages are hidden from Messages, separated by spaces or commas; a range like 2000-2099. Works for POCSAG and FLEX. The pages are still received.	要从「消息」中隐藏的 Capcode（RIC），用空格或逗号分隔；支持 2000-2099 这样的范围。适用于 POCSAG 和 FLEX。这些页面仍会被接收。
-Capture now	立即采集
 Capture per hop after the radio has settled: longer averages more (weak signals show) but scans slower.	电台稳定后按跳采集：越长平均越多（弱信号可见）但扫描更慢。
-Carrier detect (dB over noise)	载波检测（高出噪声的 dB）
 Carrier leak I	载波泄漏 I
 Carrier leak Q	载波泄漏 Q
 Carrier line	载波线
 Carrier log: waiting for carriers	载波日志：等待载波
 Carrier offset	载波偏移
 Carrier offset %+.1f Hz, SNR %.1f dB	载波偏移 %+.1f Hz，SNR %.1f dB
-Carrier-only below (Hz deviation, 0 = automatic)	仅载波在下方（Hz 频偏，0 = 自动）
 Carriers at most	载波上限
 Carriers followed at once##csm_nch	同时跟踪的载波数##csm_nch
 Carriers in the span (click: listen and show; double click or Tune: tune to it)	跨度内的载波（点击：收听并显示；双击或「调谐」：调谐过去）
@@ -5776,12 +5771,10 @@ Could not reach the map server	无法连接地图服务器
 Could not read 	无法读取 
 Could not read the file	无法读取文件
 Could not save the file.	无法保存文件。
-Could not save the fingerprint library.	无法保存指纹库。
 Could not save: 	无法保存：
 Could not write	无法写入
 Could not write 	无法写入 
 Could not write the file	无法写入文件
-Could not write the log.	无法写入日志。
 Could not write the zip file.	无法写入 zip 文件。
 Counted by OnAir since it started; the limit is the band's, not OnAir's. Nothing is blocked.	由 OnAir 自启动以来计数；限制是频段的限制，不是 OnAir 的。没有任何内容被屏蔽。
 Counter	计数器
@@ -5921,7 +5914,6 @@ Demodulation##tndemod	解调##tndemod
 Demodulator blocks mixed in	混入的解调器模块
 Denmark	丹麦
 Denoise	降噪
-Depth (percent)	深度（百分比）
 Descramble with it	用它解扰
 Descrambler	解扰器
 Description	描述
@@ -6674,7 +6666,6 @@ I/P	I/P
 I/P/B	I/P/B
 I/P/B: the best compression (B-frames predict from both sides). I/P: no B-frames, a little lower delay. I-only: every picture stands alone; possible, but it needs much more bitrate for the same quality.	I/P/B：压缩率最佳（B 帧双向预测）。I/P：无 B 帧，延迟略低。仅 I 帧：每帧独立；可行，但同等质量需要高得多的码率。
 I/Q gain balance	I/Q 增益平衡
-I/Q image	I/Q 镜像
 I/Q phase balance	I/Q 相位平衡
 ICAO or IATA code, Enter. Empty: the nearest large or medium airport to the receiver.	ICAO 或 IATA 代码，回车。留空：距接收机最近的大型或中型机场。
 IDENT	识别
@@ -6835,7 +6826,6 @@ Key a rig's PTT while transmitting	发射时键控电台的 PTT
 Key id	密钥 ID
 Key id##k	密钥 ID##k
 Key sequence	按键序列
-Key-up	松开按键
 Keyboard chat, 14.075 MHz	键盘文本通信，14.075 MHz
 Keyboard shortcuts	键盘快捷键
 Keying	键控
@@ -6875,7 +6865,6 @@ Large	大
 Last 30 days	最近 30 天
 Last 7 days	最近 7 天
 Last alert:	最近一次提醒：
-Last capture	上次采集
 Last check:	上次检查：
 Last data	最近数据
 Last heard (UTC)	最近听到（UTC）
@@ -6932,7 +6921,6 @@ Levels as dBm where the radio is calibrated.	按电台校准位置以 dBm 显示
 Levels as power per hertz: a bigger FFT splits the noise into narrower bins, which per bin reads lower; per Hz the floor stays where it is. Off: per FFT bin, as before.	按每赫兹功率显示电平：更大的 FFT 把噪声分成更窄的频点，每个频点读数更低；按 Hz 看底噪不变。关闭：按 FFT 频点显示，同以前。
 Levels in dB per Hz	按 dB/Hz 显示电平
 Libraries OnAir can use when you add them. Put the file in the codecs folder; it survives updates. Get each one only from its official page below: a DLL from an unofficial site can be malware.	OnAir 添加后可以使用的库。把文件放进 codecs 文件夹；可经受更新。请只从下方官方页面获取：非官方站点的 DLL 可能是恶意软件。
-Library	库
 Licence class	执照等级
 Licence problem	许可问题
 Light aircraft, 868 MHz	轻型飞机，868 MHz
@@ -7052,7 +7040,6 @@ Log a QSO	记录 QSO
 Log in and list stations	登录并列出电台
 Log it	记录它
 Log out	登出
-Log written to 	日志已写入 
 Log-ons	登录记录
 Logbook tools: Cabrillo, QSL confirmations, backups, LoTW	日志簿工具：Cabrillo、QSL 确认、备份、LoTW
 Logbook uploads (off by default)	日志簿上传（默认关闭）
@@ -7130,7 +7117,6 @@ Made by OnAir	由 OnAir 生成
 Magnetic	磁性
 Mailbox folder:	邮箱文件夹：
 Main	主
-Mains hum	市电哼声
 Make a backup	制作备份
 Make a diversity pair from two radios	用两台电台组一个分集对
 Make a transmit signal as a file, with spectrum, waterfall, measurements and a decoder check. No radio, nothing is transmitted.	将发射信号生成为文件，含频谱、瀑布图、测量和译码校验。无需电台，不会发射任何东西。
@@ -7163,7 +7149,6 @@ Master > outstation	主站 > 分站
 Match	匹配
 Match speed	匹配速度
 Matched to the channels by their tvg-id. The playlist often names its own guide; it is filled in for you.	按 tvg-id 匹配到频道。播放列表通常注明自己的节目指南；已为你填好。
-Matches in your library:	你的库中的匹配：
 Max	最大
 Max Mbit/s	最大 Mbit/s
 Max gain	最大增益
@@ -7321,7 +7306,6 @@ Name this sensor	命名此传感器
 Name this workspace. It keeps the source, mode, frequency,\nsample rate, gains and open windows.	命名此工作区。它会保留信号源、模式、频率、\n采样率、增益和打开的窗口。
 Name##csm_nn	名称##csm_nn
 Name##k	名称##k
-Name, e.g. Repeater Hill A	名称，例如 Repeater Hill A
 Name...	名称……
 Named services	已命名业务
 Names (0=off, 1=on)	名称（0=关，1=开）
@@ -7443,7 +7427,6 @@ No frames yet. NFC only carries a few centimetres: hold a loop antenna within a 
 No free port on this computer.	此计算机没有空闲端口。
 No history yet: every reading is added per day and kept between sessions.	尚无历史：每条读数按天添加，在会话之间保留。
 No ionospheric scintillation seen	未观测到电离层闪烁
-No key-up transient (the carrier was already on).	无按键瞬态（载波本来就开着）。
 No keys found in that file. Columns: name,protocol,algorithm,key,keyid,algid,talkgroup,unit,nac,cc,enabled	该文件中没有找到密钥。列：name,protocol,algorithm,key,keyid,algid,talkgroup,unit,nac,cc,enabled
 No known pager frequencies for your region.	你所在地区没有已知寻呼频率。
 No launch seen yet.	尚未看到施放。
@@ -7519,7 +7502,6 @@ No thanks	不了，谢谢
 No thanks##pgwide	不了，谢谢##pgwide
 No tour, just start	不用导览，直接开始
 No usable GPU found: everything runs on the CPU. Why:	未找到可用 GPU：全部在 CPU 上运行。原因：
-No usable signal in the last second: is the carrier on and strong enough?	上一秒没有可用信号：载波开了吗？够强吗？
 No weather radar blocks received yet (FIS-B products 63 and 64, US ground stations).	尚未收到气象雷达块（FIS-B 产品 63 和 64，美国地面站）。
 No weather station heard yet. APRS weather stations (the blue-green ones on the map) appear here with their temperature, wind, rain, humidity and pressure.	尚未听到气象站。APRS 气象站（地图上蓝绿色的）会带着温度、风、雨、湿度和气压出现在这里。
 No, and do not ask again	不，且不再询问
@@ -7595,7 +7577,6 @@ Nothing matches. Try another word, e.g. colour, update, audio.	无匹配。换�
 Nothing measured yet: leave ALE running on a few channels (soundings come every half hour or so).	尚无测量：让 ALE 在几个信道上运行（探测约每半小时一次）。
 Nothing more to turn down. Try a narrower mode or close other programs.	没有可再降低的了。试试更窄的模式或关闭其他程序。
 Nothing saved yet	尚未保存任何内容
-Nothing saved yet.	尚无保存内容。
 Nothing scheduled on air right now in this region. Untick On air now for the whole list.	此地区当前没有预定在播的节目。取消勾选「正在播出」查看完整列表。
 Nothing sent yet.	尚未发送任何内容。
 Nothing to import	无可导入
@@ -7654,7 +7635,6 @@ Offline mode	离线模式
 Offline mode is on: nothing is downloaded.	离线模式已开启：不会下载任何内容。
 Offset	偏移
 Offset Hz	偏移 Hz
-Offset allowance (Hz)	偏移容限（Hz）
 Offset from the centre (Hz)	相对中心的偏移（Hz）
 Offset from the tuned frequency (Hz)	相对已调频率的偏移（Hz）
 Offsets count bits from the first bit after the sync word (after FEC and descrambling).	偏移从同步字之后的第一位开始计位（FEC 和解扰之后）。
@@ -7984,7 +7964,6 @@ Power	功率
 Power (0-7)	功率（0-7）
 Power W	功率 W
 Power lines	电力线
-Pre-emphasis tilt	预加重斜率
 Preamble %zu bits; %zu frames of %zu bits%s	前导 %zu 位；%zu 帧，每帧 %zu 位%s
 Preamble chirps	前导啁啾
 Predicted from this radio's power table (Advanced > Calibration of this radio): average and peak envelope power of what is being sent. A prediction, not a measurement.	按此电台功率表预测（高级 > 此电台校准）：正在发送内容的平均功率和峰值包络功率。是预测，不是测量。
@@ -8099,7 +8078,6 @@ RDS meanings	RDS 含义
 REC	录制
 RECEIVING	接收中
 REFERENCE	参考
-RF fingerprint	RF 指纹
 RF link	RF 链路
 ROLE	角色
 ROS has no calling frequency in this list: the buttons only jump to the digital part of each band (upper sideband dial).	ROS 在此列表中没有呼叫频率：这些按钮只跳到各频段的数字部分（上边带刻度）。
@@ -8181,7 +8159,6 @@ Receive only. Positions are what the aircraft broadcast. Packets from a random p
 Receive only: OnAir never transmits. Needs a radio with 20 MHz of bandwidth on 2.4 GHz (HackRF, Pluto, LimeSDR, USRP, bladeRF). Encrypted packets are shown as encrypted; a key you enter under Tools > Keys (protocol ESP-NOW) opens your own.	仅接收：OnAir 从不发射。需要 2.4 GHz 上有 20 MHz 带宽的电台（HackRF、Pluto、LimeSDR、USRP、bladeRF）。加密数据包显示为加密；在「工具 > 密钥」（协议 ESP-NOW）中输入密钥可解开你自己的。
 Receive-only: packets heard on the air go to APRS-IS, nothing from the Internet is ever sent out on the air. Your passcode stays in your settings only.	仅接收：空中听到的数据包发往 APRS-IS，互联网上的任何内容都不会发到空中。你的通行码只留在设置中。
 Received	已接收
-Receiver clock error (ppm, 0 = unknown)	接收机时钟误差（ppm，0 = 未知）
 Receiver frequency error from the satellites:	来自卫星的接收机频率误差：
 Receiver off	接收机关
 Receiver on its own thread	接收机独立线程
@@ -8192,7 +8169,6 @@ Recent alerts	最近警报
 Recent voice clips	最近语音片段
 Reception doctor	接收诊断
 Reception map (paths coloured by SNR red to green, shaded: night, orange line: terminator, yellow dot: sub-solar point)	接收地图（路径按 SNR 从红到绿着色，阴影：夜晚，橙线：晨昏线，黄点：日下点）
-Recognise a transmitter by its RF fingerprint, even when it sends only a carrier (a repeater keying up). Tune to the station, press Watch, then Capture.	通过 RF 指纹识别发射机，即使它只发载波（中继台开机）。调到该台，按「监视」，再按「捕获」。
 Recognises a regular 100 / 120 Hz impulse train (lamp dimmers, chargers, power lines) and leaves it out of the count.	识别规律的 100 / 120 Hz 脉冲串（灯具调光器、充电器、电力线）并将其排除在计数之外。
 Record IQ saves the raw signal to a file for later playback.	「录制 IQ」把原始信号存为文件供以后回放。
 Record audio (WAV)	录制音频（WAV）
@@ -8454,7 +8430,6 @@ Save decoder##sens	保存译码器##sens
 Save each transmission	保存每次发射
 Save enhanced PNG...	保存增强 PNG……
 Save files	保存文件
-Save fingerprint	保存指纹
 Save group	保存组
 Save it and list it as a mode of its own (group CUSTOM MODES): picking it tunes to its frequency and decodes the live signal on receiver 1	保存并作为独立模式列出（CUSTOM MODES 组）：选择它会调谐到其频率并在接收机 1 上解码实时信号
 Save key	保存密钥
@@ -8861,7 +8836,6 @@ Spread-spectrum hint: noise-like, or a repeating chip code.	扩频提示：噪�
 Spreading factor	扩频因子
 Spreading factors, last 24 h: %s	扩频因子，最近 24 小时：%s
 Spreads the levels apart (above 1) or together (below 1) around the middle (double click: 1)	围绕中间把各档拉开（大于 1）或收拢（小于 1）（双击：1）
-Spur	杂散
 SpyServer: a radio shared by another computer over the network.	SpyServer：由另一台计算机通过网络共享的电台。
 Square: relays or routes. Ringed red: if it fails, nodes lose their way to the root (white ring). Line colour: link SNR. Thin: only named by a route. ? : the relay byte fitted several nodes.	方块：中继或路由。红圈：若它失效，节点将失去到根（白圈）的路。线色：链路 SNR。细线：仅被某条路由提到。? ：中继字节匹配到多个节点。
 Squawk	应答机编码
@@ -8895,7 +8869,6 @@ Start the radio (or a recording) first.	先启动电台（或录音）。
 Start the radio first.	先启动电台。
 Start the radio: the channels share its capture.	启动电台：各信道共享它的捕获。
 Start the receiver first: the doctor looks at the live signal.	先启动接收机：接收诊断工具会检查实时信号。
-Start the receiver first: the fingerprint is taken from the live signal.	先启动接收机：指纹取自实时信号。
 Start the receiver to see TETRA terminals on the map.	启动接收机以在地图上看到 TETRA 终端。
 Start the receiver with DVB-SH selected.	以选中 DVB-SH 启动接收机。
 Start the receiver with this mode selected.	以选中此模式启动接收机。
@@ -8939,7 +8912,6 @@ Step size	步进大小
 Step threshold	步进阈值
 Step through the range in the receiver's current mode, instead of scanning the table rows inside it.	按接收机当前模式步进该范围，而不是扫描其中表格行。
 Steps the radio through the chosen frequencies and stays on one while it is on the air.	让电台遍历所选频率，并在有信号的频率上停留。
-Stereo pilot	立体声导频
 Still needed	仍需要
 Still picture	静止图像
 Stop beacon	停止信标
@@ -9241,7 +9213,6 @@ The last one: the sample thread was held up for a moment while the receiver itse
 The last one: while the receiver was starting or retuning (it builds its tables on the first blocks). Once is normal.	最近一条：发生在接收机启动或重调谐期间（它在首批数据块上建表）。出现一次是正常的。
 The length below follows the file when you choose it. Picture and sound are decoded in step, so a file is encoded faster than real time when the output is a .ts file.	选择文件后下方时长跟随文件。图像和声音同步解码，因此输出为 .ts 文件时编码速度快于实时。
 The length was cut at the sample limit (24 M samples).	长度在采样上限处被截断（2400 万采样）。
-The library has no fingerprint of this type yet.	库中还没有此类型的指纹。
 The limit of decoders is reached: the weakest carriers are not decoded. Each decoder uses CPU.	译码器数量已达上限：最弱的载波不被解码。每个译码器都占用 CPU。
 The link is not answering yet from the internet. A new link can take a minute to start working; open it to check, or press Test connection.	链接在互联网上还无法访问。新链接可能需要一分钟才能生效；打开它检查，或按「测试连接」。
 The link is too long for a QR code.	链接太长，无法生成二维码。
@@ -9279,7 +9250,6 @@ The newest clips are kept; older ones are deleted automatically. A starred clip 
 The newest phase steps of the first carriers (one digit per symbol, 0 to 3 = steps of 90 degrees in D-QPSK):	前几个载波最新的相位步进（每个符号一个数字，0 至 3 = D-QPSK 中 90 度步进）：
 The noise floor is %.1f dB above the ADC's own noise (%.1f dBFS per bin). Below about %.0f dB more gain buys sensitivity; far above it, gain only costs headroom.	噪声底比 ADC 自身噪声高 %.1f dB（每 bin %.1f dBFS）。低于约 %.0f dB 时加增益可换灵敏度；远高于它时增益只损失余量。
 The noise floor stays put when the FFT size changes. Off: dB per bin.	FFT 大小改变时噪声底保持不变。关：按每 bin 计 dB。
-The offset includes your receiver's own clock error. A GPS-locked or calibrated radio gives the tightest match; with an uncalibrated radio keep the allowance wide or rely on the key-up transient, pilot and spurs.	偏移包含你接收机自身的时钟误差。GPS 锁定或校准过的电台匹配最紧；未校准时保持容限放宽，或依靠按键瞬态、导频和杂散。
 The packet ID of the first audio track; further tracks follow it.	第一条音轨的包 ID；后续音轨紧随其后。
 The packet ID of the video stream.	视频流的包 ID。
 The packet IDs of the PMT, the video and the audio. Automatic gives one programme with the usual PIDs (PMT 0x1000, video 0x100, audio 0x101). Set them yourself to test a receiver's handling of specific PIDs.	PMT、视频和音频的包 ID。自动给出一个节目，使用常用 PID（PMT 0x1000，视频 0x100，音频 0x101）。自行设置可测试接收机对特定 PID 的处理。
@@ -9537,7 +9507,6 @@ Traffic map	交通地图
 Traffic programme (TP)	交通节目（TP）
 Train telemetry, 457.9 MHz	列车遥测，457.9 MHz
 Transcribing speech ...	正在转录语音……
-Transmission log	发射日志
 Transmit from the web	从网页发射
 Transmit gain (dB)	发射增益（dB）
 Transmit time-out (s, 0 = none)	发射超时（s，0 = 无）
@@ -9794,11 +9763,9 @@ Waiting for you to do it...	等待你来操作……
 Waiting until the public address answers ...	等待公网地址响应……
 Waiting:	等待：
 Want a guided tour? The lessons show the real controls one at a time (tuning, gain, the waterfall, modes, sound, recording). Each takes under a minute and can be skipped.	想要导览吗？课程一次展示一个真实控件（调谐、增益、瀑布图、模式、声音、录音）。每个不到一分钟，可跳过。
-Warm-up drift	预热漂移
 Warning: anyone who can reach this page could key your transmitter. Use a password or invite links and stay within your licence and the law; you are responsible for what is sent.	警告：任何能访问此页面的人都可能触发你的发射机。请使用密码或邀请链接，并在你的执照和法律范围内操作；你要为所发送的内容负责。
 Warning: secrets are encrypted with your passphrase (PBKDF2, AES-256, HMAC). Without the passphrase they cannot be recovered, and OnAir cannot reset it. Keep the file private. Voice keys that are protected by this computer's keychain will not open on another computer.	警告：密钥使用你的口令加密（PBKDF2、AES-256、HMAC）。没有口令无法恢复，OnAir 也无法重置。请妥善保管该文件。受此计算机钥匙串保护的语音密钥在其他计算机上将无法打开。
 Watch TV	看电视
-Watch this channel	关注此频道
 Watch this node	关注此节点
 Watch##wladd	关注##wladd
 Waterfall and spectrum	瀑布图和频谱
@@ -10169,7 +10136,6 @@ capture at least %g MHz for two %g MHz channels	至少捕获 %g MHz 才能容纳
 capture at least 3 MHz: DVB-S/S2 transponders are found in the spectrum	至少捕获 3 MHz：DVB-S/S2 转发器会在频谱中找到
 carrier offset	载波偏移
 carrier on	载波开启
-carrier only, no modulation	仅载波，无调制
 carriers followed	跟踪的载波
 cell id	小区 ID
 cells	小区
@@ -10531,7 +10497,6 @@ mirror left/right	左右镜像
 mirrored (LSB)	镜像（LSB）
 mode %s, from %s MHz: %.1f dB (%s %.1f)	模式 %s，自 %s MHz：%.1f dB（%s %.1f）
 modes shown	显示的模式
-modulated	已调制
 modulation healthy	调制正常
 more BCCH neighbours (SI2bis):	更多 BCCH 邻区（SI2bis）：
 more frames like it	更多类似的帧
@@ -11023,7 +10988,6 @@ too coarse to locate	太粗，无法定位
 too long (over 5 ms), ignored	过长（超过 5 ms），已忽略
 too low for DVB-SH	对 DVB-SH 来说太低
 too slow: the weakest carriers were dropped (%llu); raise the CPU limit or narrow the span	太慢：最弱的载波已被丢弃（%llu）；提高 CPU 上限或收窄跨度
-too weak	太弱
 took off	已起飞
 total W / C	总计 W / C
 tracks	航迹
