@@ -7,12 +7,16 @@
 #include "app.h"
 #include "dect2/ant/ant_proto.h"
 #include "dect2/ant/ant_rx.h"
+#include "dect2/ant/ant_tcx.h"
 #include "dect2/ant/ant_tel.h"
+#include "dect2/common/u8file.h"
+#include "state/results_export.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <cstring>
 #include <ctime>
+#include <fstream>
 #include <string>
 #include <vector>
 
@@ -179,11 +183,32 @@ void framesView(App& a) {
     ImGui::EndTable();
 }
 
+// "Save TCX": every sensor's history as one Garmin TCX activity (the writer is dect2/ant/ant_tcx.h)
+void saveTcxButton(const App& a) {
+    static std::string note;
+    if (ImGui::SmallButton(tr("Save TCX##anttcx"))) {
+        const std::vector<dect2::tcx::Point> pts = dect2::tcx::pointsOf(a.rx.ant.devices);
+        note.clear();
+        if (pts.empty()) note = tr("no sensor data yet");
+        else {
+            const std::string p = saveFileDialog(("ant-" + resexp::stamp() + ".tcx").c_str());
+            if (!p.empty()) {
+                std::ofstream o(dect2::u8file(p), std::ios::binary);
+                o << dect2::tcx::build(pts);
+                o.flush();
+                note = o ? tr("saved") : tr("could not write the file");
+            }
+        }
+    }
+    if (!note.empty()) { ImGui::SameLine(); ImGui::TextDisabled("%s", note.c_str()); }
+}
+
 void tab(App& a) {
     load();
     if (!live(a)) { ImGui::PushTextWrapPos(0); ImGui::TextDisabled(a.engine.running() ? "starting" : "start the receiver on 2457 MHz to hear ANT+ sensors"); ImGui::PopTextWrapPos(); return; }
     ImGui::RadioButton("Sensor##antv", &S.view, 0); ImGui::SameLine();
-    ImGui::RadioButton("Frames##antv", &S.view, 1);
+    ImGui::RadioButton("Frames##antv", &S.view, 1); ImGui::SameLine(0, 24 * gUi);
+    saveTcxButton(a);
     ImGui::Separator();
     if (S.view == 1) framesView(a); else sensorView(a);
     ImGui::PushTextWrapPos(0);
