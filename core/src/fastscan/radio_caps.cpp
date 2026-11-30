@@ -22,7 +22,7 @@ const std::vector<SweepCaps>& allSweepCaps() {
         add("rtlsdr",  "RTL-SDR (R820T/E4000)",      2.4e6, 2.56e6, 0.75,  0.006,  0.015,  0.002,  0.0,  false, DcMode::Interpolate, 0.02,  24e6,   1766e6);
         add("airspy",  "Airspy R2 / Mini",           8e6,   10e6,   0.80,  0.006,  0.008,  0.001,  0.0,  false, DcMode::None,        0.0,   24e6,   1800e6);
         add("hackrf",  "HackRF One / Pro",           20e6,  20e6,   0.75,  0.0003, 0.010,  0.0005, 0.0,  true,  DcMode::Interpolate, 0.02,  1e6,    6000e6);
-        add("sdrplay", "SDRplay RSP (8 MHz zero-IF)", 8e6,  8e6,    0.85,  0.005,  0.010,  0.001,  0.0,  false, DcMode::None,        0.0,   1e3,    2000e6);
+        add("sdrplay", "SDRplay RSP (8 MHz zero-IF)", 8e6,  8e6,    0.85,  0.004,  0.006,  0.001,  0.0,  false, DcMode::None,        0.0,   1e3,    2000e6);
         add("pluto",   "PlutoSDR (USB 2)",           4e6,   4e6,    0.75,  0.002,  0.006,  0.002,  0.0,  false, DcMode::Interpolate, 0.02,  70e6,   6000e6);
         add("bladerf", "bladeRF",                    28e6,  20e6,   0.80,  0.0005, 0.002,  0.0005, 0.05, false, DcMode::Interpolate, 0.02,  47e6,   6000e6);
         add("lime",    "LimeSDR",                    30e6,  20e6,   0.80,  0.0002, 0.0005, 0.0005, 0.05, false, DcMode::Interpolate, 0.02,  100e3,  3800e6);

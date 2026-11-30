@@ -166,7 +166,7 @@ std::vector<int> revisitOrder(const std::vector<int>& weight) {
     std::vector<K> ks;
     for (size_t i = 0; i < weight.size(); i++) {
         const int w = std::max(1, weight[i]);
-        for (int k = 0; k < w; k++) ks.push_back({((double)k + 0.5) / (double)w, (int)i});
+        for (int k = 0; k < w; k++) ks.push_back({((double)k + ((double)i + 0.5) / (double)weight.size()) / (double)w, (int)i});
     }
     std::stable_sort(ks.begin(), ks.end(), [](const K& a, const K& b) { return a.key < b.key; });
     std::vector<int> o;
