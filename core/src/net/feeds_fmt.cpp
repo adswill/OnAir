@@ -300,6 +300,45 @@ std::string gnssGga(const GnssFix& f) {
     return nmeaLine(body);
 }
 
+// GSA: 3D fix, the satellites in the solution and the DOPs. With more than one system in the fix there is one sentence per NMEA 4.10
+// system, with its system ID (1 GPS and SBAS, 2 GLONASS, 3 Galileo, 4 BeiDou, 5 QZSS) and its own numbers; with one system it is one
+// sentence without the system ID. At most 12 numbers a sentence. Returns the sentences joined, empty without a fix.
+std::string gnssGsa(const GnssFix& f) {
+    if (!f.valid) return "";
+    auto systemId = [](int n) {
+        if (n <= 64) return 1;
+        if (n <= 96) return 2;
+        if (n >= 401) return 4;
+        if (n >= 301) return 3;
+        return 5;
+    };
+    auto inSystem = [](int n) { return n >= 401 ? n - 400 : n >= 301 ? n - 300 : n; };
+    std::vector<int> ids[6];
+    for (int n : f.usedPrns) if (n > 0) ids[systemId(n)].push_back(inSystem(n));
+    int groups = 0;
+    for (int s = 1; s <= 5; s++) if (!ids[s].empty()) groups++;
+    char dops[48];
+    snprintf(dops, sizeof dops, ",%.1f,%.1f,%.1f", f.pdop > 0 ? f.pdop : 99.9, f.hdop > 0 ? f.hdop : 99.9, f.vdop > 0 ? f.vdop : 99.9);
+    auto line = [&](const char* talker, std::vector<int> v, int sysId) {
+        std::sort(v.begin(), v.end());
+        std::string b = std::string(talker) + "GSA,A,3";
+        for (size_t i = 0; i < 12; i++) {
+            b += ',';
+            if (i < v.size()) { char t[8]; snprintf(t, sizeof t, "%02d", v[i]); b += t; }
+        }
+        b += dops;
+        if (sysId > 0) b += "," + std::to_string(sysId);
+        return nmeaLine(b);
+    };
+    if (groups == 0) return line("GP", {}, 0);
+    std::string out;
+    for (int s = 1; s <= 5; s++) {
+        if (ids[s].empty()) continue;
+        out += line(groups == 1 && s == 1 ? "GP" : "GN", ids[s], groups > 1 ? s : 0);
+    }
+    return out;
+}
+
 std::string bleJson(const std::string& mac, const std::string& name, float rssi) {
     char r[32];
     snprintf(r, sizeof r, "%.1f", rssi);

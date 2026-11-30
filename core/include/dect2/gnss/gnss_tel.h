@@ -25,6 +25,19 @@ inline char gnssSystemLetter(int s) {      // RINEX style satellite names: G05, 
 }
 // the RINEX number of a satellite: QZSS PRN 193 is J01, SBAS PRN 127 is S27; the others are their PRN
 inline int gnssRinexNumber(int sys, int prn) { return sys == GnssQzss ? prn - 192 : sys == GnssSbas ? prn - 100 : prn; }
+// The NMEA satellite number of a satellite in the fix (GSA field), 0 when it has none: GPS 1..32, SBAS 33..64 (PRN 120..151), GLONASS 65..96
+// (slot + 64), Galileo 301..336 and BeiDou 401..463 (PRN + 300 / + 400, so that they do not collide with GPS), QZSS 193..199
+inline int gnssNmeaSatNumber(int sys, int prn) {
+    switch (sys) {
+    case GnssGps: return prn >= 1 && prn <= 32 ? prn : 0;
+    case GnssSbas: return prn >= 120 && prn <= 151 ? prn - 87 : 0;
+    case GnssGlonass: return prn >= 1 && prn <= 32 ? prn + 64 : 0;
+    case GnssGalileo: return prn >= 1 && prn <= 36 ? prn + 300 : 0;
+    case GnssBeidou: return prn >= 1 && prn <= 63 ? prn + 400 : 0;
+    case GnssQzss: return prn >= 193 && prn <= 199 ? prn : 0;
+    default: return 0;
+    }
+}
 inline std::string gnssSatName(int sys, int prn) {
     char b[16];
     snprintf(b, sizeof b, "%c%02d", gnssSystemLetter(sys), gnssRinexNumber(sys, prn));
@@ -153,6 +166,7 @@ struct GnssFix {
     double signalS = 0;                              // the signal time of the measurement that gave this fix
     int nSats = 0;                                   // satellites in the solution
     int nSatsPerSystem[GnssSystems] = {};
+    std::vector<int> usedPrns;                       // the satellites in the solution as NMEA numbers (gnssNmeaSatNumber); the GSA sentence names them
     float hdop = 0, vdop = 0, pdop = 0, tdop = 0;
     float hErrM = 0;                                 // estimated horizontal error (1 sigma), metres: DOP times the measured pseudorange scatter
     float vErrM = 0;
