@@ -4469,3 +4469,803 @@ IDENT	IDENT
 ATC services	ATC サービス
 length/width code	全長/全幅コード
 trust	信頼度
+much louder than aircraft at that range	その距離の航空機よりずっと強い
+much weaker than aircraft at that range	その距離の航空機よりずっと弱い
+claimed position is beyond the radio horizon	申告位置が電波の見通し距離の外にあります
+position jumps	位置が飛びます
+claimed speed does not match the positions	申告速度が位置と合いません
+registration callsign does not match the address	登録コールサインがアドレスと一致しません
+same callsign on another address far away	遠く離れた別のアドレスで同じコールサイン
+Checks what this aircraft claims against what the receiver can measure. A low score is a hint, not proof: a shaded antenna, ducting or a faulty transponder look similar.	この機体の申告内容を、受信機で測れる値と照合します。スコアが低いのは目安で、証拠ではありません。日陰のアンテナ、ダクト伝搬、故障したトランスポンダーも似た値になります。
+advisory	勧告
+threat to 	脅威の対象: 
+requested	要求中
+acknowledged	確認済み
+refused	拒否
+cancelled	取り消し
+All heights	すべての高度
+By height (overlaid)	高度別 (重ねて表示)
+Position hidden in Streamer mode	ストリーマーモードのため位置を非表示
+Radar	レーダー
+Range stats	距離の統計
+Atmosphere	大気
+Overhead	上空
+Replay	再生
+Records board (personal best distances)##recb	記録ボード (個人最長距離)##recb
+Set the receiver position (Tuner, Locate): records are distances from it.	受信機の位置を設定してください (チューナー、位置特定)。記録はこの位置からの距離です。
+No records yet: they fill as the modes hear positions.	まだ記録はありません。モードが位置を受信すると溜まります。
+Who	誰
+When	いつ
+Reset all records##recb	すべての記録をリセット##recb
+Forget every record?	すべての記録を消去しますか？
+Reset##recbyes	リセット##recbyes
+Cancel##recbno	キャンセル##recbno
+receiver position	受信機の位置
+Set	設定
+position set	位置を設定しました
+position set from the locator	ロケーターから位置を設定しました
+not a position: try 54.687, 25.280 or a locator such as KO24	位置ではありません。54.687, 25.280 や KO24 のようなロケーターを入力してください
+Optional, for distance and bearing. ADS-L positions are complete without it (FLARM needs it, or takes the position of the first ADS-L aircraft).	任意です。距離と方位に使います。ADS-L の位置はこれがなくても完全です (FLARM には必要で、ない場合は最初の ADS-L 機の位置を使います)。
+Climb	上昇
+An aircraft that was flying and now stands still on the ground more than 3 km from any airfield in the airport table: a possible out-landing (a retrieve, or a crew that may need help). Each landing is listed once.	飛行していた機体が、空港表のどの飛行場からも 3 km 以上離れた地上で止まった場合の一覧です。不時着の可能性 (回収が必要、または乗員が助けを必要とする場合があります)。各着陸は 1 回ずつ表示されます。
+Receive only. Positions are what the aircraft broadcast. Packets from a random privacy address are shown here but never shared to the public map.	受信のみ。位置は機体が発信した内容です。ランダムなプライバシーアドレスのパケットはここに表示されますが、公開地図には共有されません。
+Out-landings	不時着
+Alt	高度
+no aircraft heard yet	まだ航空機を受信していません
+payloads	ペイロード
+reserved key	予約済みキー
+FLARM beside it	隣の FLARM
+farthest	最遠
+simulated aircraft around the receiver position, four made-up devices on every channel	受信機の位置の周りの模擬航空機。各チャンネルに架空の機器 4 台
+Every aircraft with a position as a point, for Google Earth (KML) or a GPS app (GPX)	位置のある航空機をすべて地点として出力します。Google Earth (KML) や GPS アプリ (GPX) 用です
+Positions KML...	位置 KML...
+Positions GPX...	位置 GPX...
+Log-ons	ログオン
+Signal units	信号単位
+Save each transmission	各送信を保存
+Every squelch opening of every channel becomes a short WAV named with the channel, the frequency and the UTC time. How many are kept, and for how many days, is set in the list below.	各チャンネルのスケルチが開くたびに、チャンネル名、周波数、UTC 時刻を付けた短い WAV を保存します。保存数と保存日数は下の一覧で設定します。
+Auto##airauto	自動##airauto
+Open every carrier that keys up on the airband raster by itself: no list and no airport needed. 121.500 (guard) is always open and has priority. What it hears is remembered.	エアバンドの格子上で送信が始まったキャリアを自動で開きます。一覧も空港も不要です。121.500 (ガード) は常に開いており、優先されます。受信した内容は記憶されます。
+Blacklist	ブラックリスト
+Carriers listed here are never opened by Auto. Block one from the seen carriers below, or type its frequency.	ここに載せたキャリアは自動では開きません。下の検出済みキャリアから追加するか、周波数を入力してください。
+Add##airblack	追加##airblack
+not a channel: 118.000 - 136.990 on the 25 or 8.33 kHz raster, or 225.000 - 399.975 (military UHF) on the 25 kHz raster	チャンネルではありません: 25 または 8.33 kHz 格子の 118.000 - 136.990、または 25 kHz 格子の 225.000 - 399.975 (軍用 UHF) を入力してください
+Remove##airblack	削除##airblack
+Hop across the band##airhop	帯域内を移動##airhop
+When the radio cannot take the whole band (or your whole channel list) at once: it moves between captures by itself, stays where something is said, and comes back to busy ones more often. Channels marked P are visited at least every fourth move. A list that fits in one capture never hops.	無線機が帯域全体 (またはチャンネル一覧全体) を一度に取り込めない場合、取り込みを自動で切り替えます。通話のある場所にとどまり、混雑しているものほど頻繁に戻ります。P の付いたチャンネルは 4 回に 1 回以上訪れます。1 回の取り込みに収まる一覧では移動しません。
+Hold##airhold	保持##airhold
+Military UHF##airmil	軍用 UHF##airmil
+Scanning: moves to busy channels by itself — turn off Hop across the band to stay on one frequency	スキャン中: 混雑したチャンネルへ自動で移動します。1 つの周波数に留めるには「帯域内を移動」をオフにしてください
+Now at %.3f MHz, moved there: %s	現在 %.3f MHz、移動先: %s
+busy	混雑
+next	次
+Window %d of %d, next %.3f MHz	窓 %d / %d、次は %.3f MHz
+Auto, on air: %s	自動、送信中: %s
+Auto, watching: %s	自動、監視中: %s
+Auto: waiting for a carrier to key up.	自動: キャリアの送信を待っています。
+Scanning the band in %d captures, now %d.	%d 回の取り込みで帯域をスキャン中、現在 %d 回目。
+Stop##lis	停止##lis
+Listen##lis	聴く##lis
+30 s##rpl	30 秒##rpl
+last 30 s of 	直前 30 秒: 
+Saved: play it in Recordings.	保存しました: 録音で再生できます。
+Replay: the last 30 s of transmissions on this channel (the gaps left out), saved as a clip in Recordings.	再生: このチャンネルの直前 30 秒の送信 (間の無音は除く) を、録音にクリップとして保存します。
+Only active##airact	アクティブのみ##airact
+Add all##seenall	すべて追加##seenall
+Listen##seen	聴く##seen
+Hear it now without adding it to the list.	一覧に追加せず、今すぐ聴きます。
+Add##seen	追加##seen
+Block##seen	ブロック##seen
+Auto never opens this carrier by itself. Undo it in Blacklist.	自動ではこのキャリアを開きません。ブラックリストで取り消せます。
+Recordings	録音
+Loaded %s, the nearest airport (%.0f km): %zu channels.	%s を読み込みました。最寄りの空港 (%.0f km): %zu チャンネル。
+Listening to %s %s, %.3f MHz (best guess from the aircraft's height and position).	%s %s を聴いています、%.3f MHz (機体の高度と位置からの推定)。
+Listening to %s: all its channels.	%s を聴いています: すべてのチャンネル。
+Airports##airportsec	空港##airportsec
+Near me##aptnear	近くの空港##aptnear
+Load channels##aptload	チャンネルを読み込む##aptload
+Add to list##aptadd	一覧に追加##aptadd
+Save as memory set##aptmem	メモリーセットとして保存##aptmem
+Downloading ...##aptweb	ダウンロード中 ...##aptweb
+Refresh from the web##aptweb	Web から更新##aptweb
+Import CSV ...##aptimp	CSV を読み込む ...##aptimp
+Back to built-in##aptback	内蔵データに戻す##aptback
+Filter (on)	フィルター (オン)
+Show only some stations: Class A, Class B, base stations, aids to navigation, groups of ship types, and countries	一部の局だけ表示: クラス A、クラス B、基地局、航路標識、船種のグループ、国
+Station class	局のクラス
+Ship type (ships without a type heard yet are "Not received")	船種 (船種をまだ受信していない船は「未受信」)
+Country (flag state of the MMSI); none ticked shows all	国 (MMSI の旗国)。チェックなしはすべて表示
+no station heard yet	まだ局を受信していません
+Moving only (0.5 kn or more)	移動中のみ (0.5 kn 以上)
+Show everything	すべて表示
+Alerts go to Automations as ais.cpa and ais.geofence (notification, sound, webhook, recording ...). Both are off until you turn them on.	警報は ais.cpa と ais.geofence として自動化に送られます (通知、音、Webhook、録音など)。どちらも有効にするまでオフです。
+Close-approach alerts (CPA)	接近警報 (CPA)
+Set the receiver position first (Settings): the closest approach is measured to it.	先に受信機の位置を設定してください (設定)。最接近距離はこの位置から測ります。
+closer than (nm)	より近い場合 (nm)
+within (minutes)	以内 (分)
+Geofences	ジオフェンス
+One per line:  name;lat,lon,radius_nm   or   name;poly;lat,lon lat,lon lat,lon ...	1 行に 1 つ: 名前;緯度,経度,半径_nm  または  名前;poly;緯度,経度 緯度,経度 ...
+Alerts use the station filter (the Filter button above the table): only the stations it shows raise them.	警報は局フィルター (表の上のフィルターボタン) を使います。表示されている局だけが警報を出します。
+Spoof, clone and dark-ship checks	なりすまし、複製、ダークシップの確認
+Flags positions no ship could reach, one MMSI in two places, aids that moved, wrong station class, impossible speeds, renamed ships, and ships that went silent inside the sea this receiver covers. Automatic; alerts go to Automations as ais.anomaly.	どの船も届かない位置、1 つの MMSI が 2 か所にある、移動した航路標識、誤った局クラス、ありえない速度、名前が変わった船、この受信機の海域内で沈黙した船に印を付けます。自動で、警報は ais.anomaly として自動化に送られます。
+dark ship: silent for (minutes)	ダークシップ: 沈黙時間 (分)
+jump: speed limit (kn)	ジャンプ: 速度上限 (kn)
+same ship again after (minutes)	同じ船の再出現まで (分)
+my own ship is moving	自船が移動中
+speed (kn)	速度 (kn)
+course (deg)	針路 (度)
+Anomalies	異常
+ships tracked	追跡中の船
+bearing sectors known	判明した方位セクター
+farthest range	最遠距離
+Set the receiver position (Settings) to turn on the dark-ship check.	ダークシップの確認を有効にするには、受信機の位置を設定してください (設定)。
+Learning what this receiver hears in each direction (the dark-ship check starts by itself).	この受信機が各方向で何を受信しているかを学習中です (ダークシップの確認は自動で始まります)。
+UTC	UTC
+Ship	船
+Recent alerts	最近の警報
+UN/LOCODE: two letters for the country and three for the place, as many crews type it.	UN/LOCODE: 国を 2 文字、場所を 3 文字で表します。多くの乗組員が入力する形式です。
+other spellings, comma separated	別の綴り (カンマ区切り)
+Port is here (receiver position)##aposr	ここが港 (受信機の位置)##aposr
+The port's position gives the distance and an ETA from each vessel's speed. Without it only the declared ETA is shown.	港の位置から距離と、各船の速度に基づく到着予定を求めます。ない場合は申告された到着予定のみ表示します。
+Type a port to see the vessels that give it as their destination.	港名を入力すると、その港を目的地としている船を表示します。
+%zu vessels heading for %s	%zu 隻の船が %s へ向かっています
+ETA (declared)	到着予定 (申告)
+ETA (speed)	到着予定 (速度)
+Draught	喫水
+Destination as sent	送信された目的地
+Channels in the capture: %s%s%s%s	取り込み内のチャンネル: %s%s%s%s
+AIS 1 + 2 (162.000)	AIS 1 + 2 (162.000)
+all four (159.400)	4 つすべて (159.400)
+One capture of %.1f Msps or more holds AIS 1, AIS 2 and the long-range channels 75 and 76 (message 27)	%.1f Msps 以上の取り込みには、AIS 1、AIS 2 と長距離チャンネル 75、76 (メッセージ 27) が入ります
+Hop: AIS 1 + 2 for 1 min, 75 + 76 for 3 min 20 s	移動: AIS 1 + 2 を 1 分、75 + 76 を 3 分 20 秒
+For a radio that cannot hold all four channels: message 27 comes every 3 minutes, so a dwell a little longer than that hears every class A ship in range once	4 チャンネルを保持できない無線機の場合: メッセージ 27 は 3 分ごとに届くため、それより少し長く滞在すれば範囲内のクラス A 船をすべて 1 回ずつ受信できます
+Satellite mode (Doppler +-4.5 kHz, collisions)	衛星モード (ドップラー ±4.5 kHz、衝突)
+For IQ received by a satellite in low earth orbit: wider channel filters, Doppler tracking, and decoding of bursts that land on top of each other (more CPU)	低軌道衛星で受信した IQ 向け: チャンネルフィルターを広げ、ドップラーを追跡し、重なったバーストも復号します (CPU 負荷は増えます)
+Vessels ever heard: %zu   today: %u, of them new: %u   farthest today: %.0f km	これまでに受信した船: %zu 隻　今日: %u 隻、うち新規: %u 隻　今日の最遠: %.0f km
+Farthest ever: class A %.0f km (%s), class B %.0f km (%s), others %.0f km (%s)	これまでの最遠: クラス A %.0f km (%s)、クラス B %.0f km (%s)、その他 %.0f km (%s)
+Set the receiver position for distances (Tuner, Locate).	距離を求めるため、受信機の位置を設定してください (チューナー、位置特定)。
+Days CSV...##aisseen	日別 CSV...##aisseen
+No days yet: the log fills while the receiver runs.	まだ日別のデータはありません。受信機が動いている間に記録されます。
+unique vessels per day (30 days)	1 日あたりの船舶数 (過去 30 日)
+vessels per hour today (local, 0-23)	今日の時間帯別の船舶数 (現地時間、0～23 時)
+Find MMSI, name or type	MMSI、名前、種類で検索
+%zu vessels	%zu 隻
+First heard	初回受信
+Days	日数
+unknown country	不明な国
+start the receiver	受信機を開始してください
+no stations heard yet	まだ局を受信していません
+click a station	局をクリック
+MMSI type	MMSI の種類
+fix device	測位装置
+fix accuracy	測位精度
+high, 10 m or better	高精度 (10 m 以内)
+low, over 10 m	低精度 (10 m 超)
+in use	使用中
+not in use	未使用
+on the map	地図上
+Content	内容
+nothing interpreted yet	まだ解釈されていません
+click a row	行をクリック
+Name or MMSI boxes on the map. Zoomed in: from zoom 10 on. Off: only the selected vessel and the one under the pointer. All: every vessel. Click to change.	地図上に船名または MMSI を表示します。拡大時: ズーム 10 以上で表示。オフ: 選択した船とポインター下の船のみ。すべて: すべての船。クリックで切り替えます。
+Every vessel with a position as a point and every track as a line, for Google Earth (KML) or a GPS app (GPX)	位置のあるすべての船を点、航跡をすべて線として出力します。Google Earth (KML) や GPS アプリ (GPX) 用です
+Tracks KML...	航跡 KML...
+Tracks GPX...	航跡 GPX...
+Flag	旗国
+Send to chart app (UDP)	海図アプリへ送信 (UDP)
+Sends every AIS sentence as NMEA 0183 (!AIVDM) over UDP, for chart programs. Most use 127.0.0.1 and the port they listen on (for example 10110 or 2947).	すべての AIS 文を NMEA 0183 (!AIVDM) として UDP で送信します。海図ソフト用です。多くは 127.0.0.1 と、そのソフトが待ち受けるポート (例: 10110 や 2947) を使います。
+NMEA	NMEA
+Arrivals	到着
+start the receiver to see vessels	船を表示するには受信機を開始してください
+%u stations	%u 局
+signal, no good message	信号あり、正しいメッセージなし
+%llu good, %llu failed the CRC	正常 %llu、CRC 失敗 %llu
+%llu detected	検出 %llu
+%.1f dB in 48 kHz, carrier error %+.0f Hz	48 kHz 内 %.1f dB、キャリア誤差 %+.0f Hz
+Doppler %+.0f Hz (%+.1f Hz/s); %llu recovered, %llu after cancelling	ドップラー %+.0f Hz (%+.1f Hz/s)、復元 %llu、キャンセル後に復元 %llu
+%u ships sent message 27	%u 隻がメッセージ 27 を送信
+%u in the table	表内 %u 件
+ALE channels##alechans	ALE チャンネル##alechans
+The scan visits the enabled channels from the top down. Frequencies are the upper sideband dial, in kHz.	スキャンは有効なチャンネルを上から順に訪れます。周波数は上側波帯のダイヤル値 (kHz) です。
+kHz	kHz
+Label	ラベル
+Order	順序
+Add##alech	追加##alech
+Not an ALE channel: 1500 to 30000 kHz.	ALE チャンネルではありません: 1500 ～ 30000 kHz を入力してください。
+Reset to defaults##alech	初期値に戻す##alech
+ALE channel	ALE チャンネル
+Channels...##alechans	チャンネル...##alechans
+Add, remove, reorder and enable the channels the scan visits. Reset to defaults restores the built-in list.	スキャンが訪れるチャンネルを追加、削除、並べ替え、有効化できます。初期値に戻すと内蔵の一覧に戻ります。
+Every call and sounding heard is a measurement of the path from that station on that frequency at that time of day. The best channel to reach each station now is worked out from those, from what was heard in the last half hour, and from the HF propagation monitor.	受信したすべての呼び出しとサウンディングは、その時間帯にその周波数で局から届いた経路の測定値です。各局に今つながる最良のチャンネルは、これらと直近 30 分の受信内容、HF 伝搬モニターから求めます。
+Nothing measured yet: leave ALE running on a few channels (soundings come every half hour or so).	まだ測定値はありません。ALE をいくつかのチャンネルで動かしたままにしてください (サウンディングは約 30 分ごとに届きます)。
+Best now (MHz)	現在の最良 (MHz)
+All channels of	すべてのチャンネル:
+Bars: mean level at each UTC hour (-5 to 25 dB); the outlined hour is now.	棒: UTC 時間ごとの平均レベル (-5 ～ 25 dB)。枠線の時間が現在です。
+Save TCX##anttcx	TCX を保存##anttcx
+no sensor data yet	センサーデータはまだありません
+What Argos sends	Argos の送信内容
+other (not A2)	その他 (A2 以外)
+Platform ID	プラットフォーム ID
+as a 20 bit ID	20 ビットの ID として
+User data	ユーザーデータ
+Length field	長さフィールド
+(as received; its coding is not public)	(受信したまま。符号化方式は公開されていません)
+Sync bits	同期ビット
+(as received; the pattern is not public)	(受信したまま。パターンは公開されていません)
+A carrier, then a modulation that is not A2 Manchester (A3 QPSK, ZE, Argos-4?): not decoded, its specification is not public	キャリアの後に A2 マンチェスター以外の変調 (A3 QPSK、ZE、Argos-4 など) があります: 復号していません。仕様は公開されていません
+from the dial	ダイヤル値から
+unmodulated	無変調
+Burst	バースト
+no burst heard yet; a PTT sends about once a minute, and only nearby ones are heard on the ground	まだバーストを受信していません。PTT は約 1 分ごとに送信し、地上で受信できるのは近くのものだけです
+Offset	オフセット
+no points yet	まだ点がありません
+no A2 platform decoded yet	まだ A2 のプラットフォームを復号していません
+Last data	最終データ
+Burst frequencies of	バースト周波数:
+a PTT on the ground drifts slowly; one on a moving vehicle or aircraft shows its Doppler	地上の PTT はゆっくり漂います。移動する車両や航空機の PTT にはドップラーが現れます
+The receiver is on the uplink. Tune to 465.9875 MHz (or pick Downlink above) during a MetOp pass; the pass planner (Tools > Satellite passes) lists MetOp-B / -C with the Argos downlink.	受信機はアップリンクに合わせています。MetOp の通過中は 465.9875 MHz に合わせるか (または上の「ダウンリンク」を選択)、パス計画 (ツール > 衛星の通過) で MetOp-B / -C の Argos ダウンリンクを確認してください。
+followed	追跡中
+line over noise	雑音の上の線
+Bits	ビット
+HDLC flags	HDLC フラグ
+Coding	符号化
+not settled yet	まだ確定していません
+with a good FCS	FCS 正常
+Doppler, last 10 minutes (green measured; no MetOp above the horizon, or no TLEs / receiver position for a prediction)	ドップラー、直近 10 分 (緑は測定値。地平線上に MetOp がないか、予測用の TLE / 受信機の位置がありません)
+Doppler, last 10 minutes: green measured, orange predicted for 	ドップラー、直近 10 分: 緑は測定値、橙は次の予測: 
+The two curves differ by the radio's own frequency error. When the pass planner tracks the pass it retunes for the Doppler, and the measured curve is what is left.	2 本の曲線の差は無線機自身の周波数誤差です。パス計画が通過を追跡するとドップラーに合わせて再調整され、残るのが測定値の曲線です。
+good	良好
+Uplink 401.65 MHz	アップリンク 401.65 MHz
+Downlink 465.9875 MHz	ダウンリンク 465.9875 MHz
+Automatic: the downlink above 430 MHz, the uplink below (and for a file)	自動: 430 MHz より上はダウンリンク、下はアップリンク (ファイルの場合も)
+Downlink	ダウンリンク
+tune to 401.650 MHz (PTT uplink) or 465.9875 MHz (satellite downlink) and start the receiver	401.650 MHz (PTT アップリンク) または 465.9875 MHz (衛星ダウンリンク) に合わせて受信機を開始してください
+decoded lately	最近復号
+Link	リンク
+downlink (satellite)	ダウンリンク (衛星)
+uplink (PTTs)	アップリンク (PTT)
+start the receiver to see platforms	プラットフォームを表示するには受信機を開始してください
+a burst of another modulation	別の変調のバースト
+drift	ドリフト
+step per burst	バーストごとのステップ
++-90 degrees instead of +-1.1 rad phase modulation	位相変調 ±1.1 rad の代わりに ±90 度
+pass Doppler	通過ドップラー
+Three made-up platforms in turn (24, 56 and 248 data bits) at their own frequencies. The 24 synchronisation bits are a stand-in: the real pattern is not public.	架空のプラットフォーム 3 つ (24、56、248 データビット) を、それぞれの周波数で順に送信します。24 の同期ビットは代用で、実際のパターンは公開されていません。
+A continuous 400 bit/s Manchester signal with made-up HDLC frames, following the Doppler curve of a pass.	架空の HDLC フレームを載せた連続 400 bit/s のマンチェスター信号。通過のドップラー曲線に従います。
+Tune an inland VHF channel (156.3 - 162.0 MHz). The ATIS follows each transmission.	内水路の VHF チャンネル (156.3 - 162.0 MHz) に合わせてください。ATIS は各送信に追従します。
+ATIS (ETSI EN 300 698-1 annex B) is sent by the radio of a ship on the European inland waterways when the operator lets go of the push-to-talk key: 1200 baud, 1300 / 2100 Hz tones in the DSC code. It is not AIS. The number is 9 + the country digits + the call sign (or 9 + the MMSI on radios programmed that way). The voice plays as narrow FM; the check symbol and the second copy of every symbol repair most errors.	ATIS (ETSI EN 300 698-1 附属書 B) は、欧州内水路の船の無線機が通話ボタンを離したときに送信されます: 1200 ボー、DSC 符号の 1300 / 2100 Hz トーン。AIS ではありません。番号は 9 + 国番号 + コールサインです (そう設定された無線機では 9 + MMSI)。音声は狭帯域 FM で流れます。検査記号と各記号の 2 回目のコピーが、ほとんどの誤りを修復します。
+Play the channel as narrow FM; decoding is the same either way	チャンネルを狭帯域 FM で再生します。復号はどちらでも同じです
+ATIS number	ATIS 番号
+Call sign	コールサイン
+ok, repaired	正常、修復済み
+no messages yet	まだメッセージはありません
+Name for the selected number	選択した番号の名前
+Save name##atis	名前を保存##atis
+Kept in your ship name table (shared with the DSC and AIS screens), under the nine digits after the 9	船名表に保存されます (DSC と AIS の画面と共有)。9 の後の 9 桁で管理されます
+Call sign to ATIS number (ETSI EN 300 698-1 annex C): 9, the country digits (MID), the second letter of the call sign as 01 to 26, the four digits.	コールサインから ATIS 番号へ (ETSI EN 300 698-1 附属書 C): 9、国番号 (MID)、コールサインの 2 文字目を 01 から 26 にしたもの、4 桁。
+Call sign##atiscs	コールサイン##atiscs
+MID (country digits)##atismid	MID (国番号)##atismid
+two letters and four digits, for example PC8075	2 文字と 4 桁、例: PC8075
+ATIS number to call sign	ATIS 番号からコールサインへ
+ATIS number##atisnum	ATIS 番号##atisnum
+ten digits	10 桁
+as an MMSI:	MMSI として:
+messages	メッセージ
+check failed	検査失敗
+other DSC calls	その他の DSC 呼び出し
+carrier offset	キャリアオフセット
+over the floor	ノイズフロア超え
+Tones	トーン
+Emergency alerts	緊急警報
+area	区域
+issued by	発行元
+Double-click (or press F) for full screen, Esc to leave	ダブルクリック (または F キー) で全画面、Esc で終了
+Enhance video	映像を強調
+Light: less noise, cheap. Full: also repairs combing, cleans colour edges, sharpens. Works live and on recordings.	軽度: ノイズを減らします、軽い処理。全体: 櫛状ノイズの修復、色の縁の補正、鮮明化も行います。ライブ映像と録画の両方で働きます。
+Picture size: square pixels at 720 or 1080 lines, in the shape the picture has (4:3 or 16:9).	画像サイズ: 720 または 1080 本の正方ピクセル。元の画像の形 (4:3 または 16:9) のまま。
+Extra sharpening that fades out as the noise rises and stops above a limit, so noise is not sharpened (Full). 0 = off.	ノイズが増えると弱まり、上限を超えると止まる追加の鮮明化で、ノイズは鮮明化されません (全体)。0 = オフ。
+Adaptive deinterlace##vdeint	適応型インターレース解除##vdeint
+Still parts keep the full picture; moving parts get their missing lines interpolated, so no combing.	静止部分は全体の画像を保ちます。動く部分は欠けた走査線を補間するため、櫛状ノイズは出ません。
+Motion denoise##vmc	動き補正ノイズ除去##vmc
+Less noise on weak signals: earlier pictures are blended in along the motion, so moving edges stay sharp. Off for strong signals.	弱い信号のノイズを減らします: 過去の画像を動きに沿って混ぜるため、動く輪郭は鮮明なままです。強い信号では使いません。
+captions	字幕
+Teletext	テレテキスト
+pages	ページ
+3-D comb (still pictures)	3D 櫛状ノイズ除去 (静止画)
+Takes colour from the frame before where the picture is still, so it is cut cleanly. Moving parts keep the normal comb. Off by default.	画像が静止している部分は前のフレームから色を取り、きれいに切り抜きます。動く部分は通常の櫛状ノイズ除去のままです。既定ではオフです。
+Sound noise gate	音声のノイズゲート
+Mutes the FM sound between words, where only noise is left. Off keeps all sound. At weak signals it can also mute speech.	ことばの間などノイズだけになる箇所で FM 音声を消音します。オフならすべての音を残します。弱い信号では話し声も消えることがあります。
+Weak FM sound	弱い FM 音声
+Demodulates the FM sound with a phase-locked loop instead of the discriminator, which can keep the sound at weaker signals. Off keeps the classic demodulator.	判別器の代わりに位相同期ループで FM 音声を復調します。弱い信号でも音声を保てることがあります。オフなら従来の復調器を使います。
+Click a broadcast to select it.	番組をクリックして選択してください。
+Stream %d	ストリーム %d
+Broadcast Code (up to 16 characters)	放送コード (最大 16 文字)
+Access	アクセス
+Codec	コーデック
+Streams	ストリーム
+public	公開
+no broadcast yet	まだ放送がありません
+Broadcasts	放送
+No TV signal on this frequency: still listening...	この周波数にテレビ信号はありません: 受信を続けています...
+No TV signal found here. Tune to a TV channel (or pick the standard by hand in the mode list).	ここにテレビ信号が見つかりません。テレビのチャンネルに合わせてください (またはモード一覧で方式を手動で選んでください)。
+Unsure what this is (%s): looking again...	これが何か判断できません (%s): 再度調べています...
+Unsure: %s. Pick the standard by hand in the mode list.	判断できません: %s。モード一覧で方式を手動で選んでください。
+Found %s. The %s receiver is locking...	%s を検出しました。%s 受信機が同期中です...
+Listening for a digital voice signal...	デジタル音声信号を待っています...
+Unsure: 	判断できません: 
+. Still listening...	。受信を続けています...
+Found %s (%.0f %% sure): %s	%s を検出 (確度 %.0f %%): %s
+Listening to the channel...	チャンネルを受信しています...
+TV (auto)	テレビ (自動)
+Digital voice (auto)	デジタル音声 (自動)
+Try again	やり直す
+heading	方位
+%d vehicles	車両 %d 台
+Sweep peak	掃引のピーク
+time (s)	時間 (秒)
+peak (dB)	ピーク (dB)
+nothing yet	まだありません
+Could not reach the map server	マップサーバーに接続できませんでした
+Sign in with GitHub first.	先に GitHub にサインインしてください。
+The map server did not save it	マップサーバーが保存しませんでした
+Saved.	保存しました。
+GitHub sign-in goes through the OnAir plugin marketplace, which is not set up in this build yet.	GitHub へのサインインは OnAir プラグインマーケットプレイスを経由します。このビルドではまだ設定されていません。
+Sign-in cancelled.	サインインをキャンセルしました。
+The code expired. Press Sign in with GitHub again.	コードの有効期限が切れました。もう一度「GitHub でサインイン」を押してください。
+Signed in as	次のアカウントでサインインしました:
+The sign-in was refused on GitHub.	GitHub でサインインが拒否されました。
+Signed in with GitHub as	GitHub でサインインしました:
+Sign out##badges	サインアウト##badges
+Signs OnAir out of GitHub for the map badges and the plugin marketplace (one sign-in serves both).	マップのバッジとプラグインマーケットプレイス用に、OnAir の GitHub からサインアウトします (1 回のサインインで両方使えます)。
+Asking GitHub for a code...	GitHub にコードを要求しています...
+Open GitHub, sign in there and enter this code:	GitHub を開いてサインインし、このコードを入力してください:
+Open GitHub##badges	GitHub を開く##badges
+Copy code##badges	コードをコピー##badges
+Cancel##badgesignin	キャンセル##badgesignin
+Sign in with GitHub to earn badges for what you share to the live map, and to show them on a public profile if you want. OnAir shows a code that you enter on github.com; OnAir never sees your password and keeps no GitHub token. The same sign-in is used by the plugin marketplace.	ライブマップで共有した内容に対するバッジを得るため、GitHub でサインインします。希望すれば公開プロフィールにも表示できます。OnAir は github.com で入力するコードを表示します。OnAir があなたのパスワードを見ることはなく、GitHub トークンも保存しません。同じサインインがプラグインマーケットプレイスでも使われます。
+Sign in with GitHub##badges	GitHub でサインイン##badges
+Badge earned	バッジを獲得
+View##badgetoast	表示##badgetoast
+Badges...##mapbadges	バッジ...##mapbadges
+Sign in with GitHub and earn badges for what you share to the live map; your profile and the leaderboard are on map.on-air.dev.	GitHub でサインインして、ライブマップで共有した内容に対するバッジを獲得します。プロフィールとランキングは map.on-air.dev にあります。
+Badges	バッジ
+Earn badges	バッジを獲得
+Your map posts carry your OnAir sign-in, and the map counts what you share for stats and badges. Off: posts are anonymous as before.	マップへの投稿には OnAir のサインイン情報が付きます。マップは共有内容を統計とバッジに数えます。オフ: 投稿は従来どおり匿名です。
+Public profile and leaderboard	公開プロフィールとランキング
+Shows your badges and stats at map.on-air.dev/u/<your GitHub login>, lists you on the leaderboard and puts your top badge next to your map name. Off: only you can see them.	バッジと統計を map.on-air.dev/u/<GitHub のログイン名> に表示し、ランキングに載せ、マップ上の名前の横に最上位のバッジを付けます。オフ: 自分だけが見られます。
+Use my area for range badges	距離バッジに自分の地域を使う
+Sends the 6-character locator square of your receiver position (about 5 x 2.5 km) with each post, so the map can measure how far you hear. The map uses it for that post and does not store it. Off: no range badges.	投稿ごとに受信機の位置の 6 文字のロケーター区画 (約 5 x 2.5 km) を送り、マップが受信できた距離を測れるようにします。マップはその投稿にのみ使い、保存しません。オフ: 距離バッジは付きません。
+Set your receiver position first (ADS-B map > receiver location).	先に受信機の位置を設定してください (ADS-B マップ > 受信機の位置)。
+Link my map name to this account	マップの名前をこのアカウントに紐付ける
+Then only stations signed in with your GitHub account can use the name, and your badge can show next to it.	こうすると、この名前を使えるのは GitHub アカウントでサインインした局だけになり、名前の横にバッジを表示できます。
+Linked map name:	紐付けたマップ名:
+Sharing to the map is off.	マップへの共有はオフです。
+Turn it on in the Server menu.	サーバーメニューでオンにしてください。
+Refresh##badges	更新##badges
+Open my profile	プロフィールを開く
+Leaderboard##badges	ランキング##badges
+Badges:	バッジ:
+Hours:	時間:
+Days:	日数:
+Streak:	連続:
+Objects	オブジェクト
+aircraft	航空機
+ships	船
+countries	国
+range	距離
+Badge	バッジ
+Progress	進捗
+earned	獲得済み
+Previous channel of the plan	計画の前のチャンネル
+Automatic (from your location)	自動 (位置から)
+type a channel	チャンネルを入力
+Show reallocated channels	再割り当てされたチャンネルを表示
+Channel %s of %s: %.3f MHz, %g MHz wide.%s	%s のチャンネル %s: %.3f MHz、帯域幅 %g MHz.%s
+ Reallocated or analog-only today.	 現在は再割り当て済み、またはアナログのみです。
+Channels of %s. The frequency in the box is not on one of them. Change the region in the list.	%s のチャンネル。欄の周波数はどのチャンネルにも一致しません。一覧で地域を変更してください。
+Next channel of the plan	計画の次のチャンネル
+BGAN is the Inmarsat data service. This lists its forward carriers (the satellite to terminal side) and reads the system information each one broadcasts: which satellite, which spot beam, which network, how busy the return channels are. It does not decode voice or data, does not show who is connected, and has only been tested on signals made by the test generator, never on a real BGAN recording.	BGAN は Inmarsat のデータサービスです。衛星から端末へ向かう順方向キャリアを一覧にし、各キャリアが送る system information を読み取ります: 衛星、スポットビーム、ネットワーク、戻り回線の混雑具合。音声やデータは復号せず、接続中の相手も表示しません。テスト用信号生成器の信号でのみ試験しており、実際の BGAN の録音では試験していません。
+Stop##bganscan	停止##bganscan
+Scan 1525 - 1559 MHz##bgan	1525 - 1559 MHz をスキャン##bgan
+Automatic: steps the radio across the band, a few seconds at each step, and lists every BGAN carrier it can identify.	自動: 無線機を帯域内で段階的に動かし、各段階で数秒ずつ受信して、識別できるすべての BGAN キャリアを一覧にします。
+Clear##bgan	クリア##bgan
+Save carriers CSV...	キャリアを CSV で保存...
+The carriers found as a table	見つかったキャリアの表
+Save signalling...	シグナリングを保存...
+The network, satellites, spot beams and log as plain text	ネットワーク、衛星、スポットビーム、ログをテキストで保存
+scanning step %d of %d	スキャン段階 %d / %d
+No carriers yet. Press Scan to walk the band.	まだキャリアはありません。スキャンを押して帯域を巡回してください。
+Bearer	ベアラー
+Spot	スポット
+Beam	ビーム
+GMR-2 class (IsatPhone type)	GMR-2 クラス (IsatPhone 種別)
+not identified	未識別
+global	グローバル
+regional	リージョナル
+narrow	ナロー
+Frame structure only: this bearer type's tables are not published, or it is below the code's limit	フレーム構造のみ: このベアラー種別の表は公開されていないか、コードの限界を下回っています
+What the network broadcasts	ネットワークが送信する内容
+Primary bearers announced	通知された一次ベアラー
+System information	システム情報
+BGAN bearers	BGAN ベアラー
+GMR-2 class carriers	GMR-2 クラスのキャリア
+FEC blocks good / bad	FEC ブロック 正常 / 不良
+Group of carriers	キャリアのグループ
+BGAN	BGAN
+no receiver	受信機なし
+no source	ソースなし
+Pick a source	ソースを選択
+Add a Radio source block first	先に無線機ソースのブロックを追加してください
+The radio source this block uses	このブロックが使う無線機ソース
+Block settings	ブロックの設定
+Take out of the tabs	タブから取り出す
+Tab with ...	次とタブにする: ...
+Put this block into tabs with another one (or drag it by its title onto the other block's title)	このブロックを別のブロックとタブにまとめます (またはタイトルを別ブロックのタイトルへドラッグ)
+Remove block	ブロックを削除
+No channel	チャンネルなし
+kHz offset	kHz オフセット
+From the source's tuned frequency; the channel must be inside its capture	ソースの同調周波数からの差。チャンネルは取り込み範囲内にある必要があります
+kHz wide	kHz 幅
+squelch dB	スケルチ dB
+volume	音量
+pan	パン
+Start the source: the channel shares its capture.	ソースを開始: チャンネルはソースの取り込みを共有します。
+Hear this source	このソースを聴く
+Only one receiver plays its sound at a time	一度に音を再生できる受信機は 1 つだけです
+Demodulator blocks mixed in	混ぜ込まれた復調器ブロック
+local	ローカル
+Local time	現地時間
+No receiver for this block: OnAir runs four at most. Remove another Radio source block, or close a receiver.	このブロックの受信機がありません: OnAir は最大 4 つまでです。別の無線機ソースブロックを削除するか、受信機を閉じてください。
+Resume	再開
+Paused: the source's decoder stops (it runs the General receiver at the same frequency), the other blocks keep working	一時停止: ソースの復号器は停止します (同じ周波数で一般受信機が動きます)。他のブロックは動き続けます
+Paused.	一時停止中。
+Another decoder block uses this source: a receiver runs one mode. Add another Radio source block for a second mode at the same time.	別のデコーダーブロックがこのソースを使用中です。受信機は 1 つのモードしか動かせません。同時に 2 つ目のモードを使うには、別の無線機ソースブロックを追加してください。
+This block has no source (it was removed). Pick one above, or add a Radio source block.	このブロックにはソースがありません (削除されました)。上で選ぶか、無線機ソースのブロックを追加してください。
+The source has no receiver yet.	このソースには、まだ受信機がありません。
+This tool window is on the canvas already	このツールウィンドウはすでにキャンバスにあります
+Four receivers at most	受信機は最大 4 つまでです
+Add block	ブロックを追加
+New from a template	テンプレートから新規作成
+The saved workspaces (they keep their blocks, places, links and settings); New from a template	保存済みのワークスペース (ブロック、配置、リンク、設定を保持します)。テンプレートから新規作成
+Save as...	名前を付けて保存...
+Save a copy	コピーを保存
+Rename	名前を変更
+Could not write 	書き込めませんでした: 
+Not a workspace file: 	ワークスペースファイルではありません: 
+Imported 	読み込みました: 
+Delete the workspace "%s"?	ワークスペース「%s」を削除しますか？
+Delete it	削除する
+Snap	スナップ
+A moved or resized block settles on the grid and against the edges of the others	移動またはサイズ変更したブロックは、グリッドや他のブロックの端に揃います
+grid	グリッド
+Links	リンク
+Lines from each radio source to the blocks that use it	各無線機ソースから、それを使うブロックへの線
+Let go to put them into tabs	離すとタブにまとめます
+Workspace	ワークスペース
+A blank canvas: add blocks (radio sources, spectrum, demodulators, audio, decoders, map, satellite tracker, rotator, transmitter ...) and arrange them as you like	空のキャンバスです。ブロック (無線機ソース、スペクトラム、復調器、音声、デコーダー、マップ、衛星追跡、回転器、送信機 ...) を追加して、好きに配置できます
+CATS: 9600 bd 2-FSK, the frequency is set in the tuning bar	CATS: 9600 bd 2-FSK。周波数はチューニングバーで設定します
+no packet yet	まだパケットがありません
+no position yet	まだ位置がありません
+needs two packets with a position	位置付きのパケットが 2 つ必要です
+Upload to FELiNET (aprs.fi)	FELiNET (aprs.fi) へアップロード
+Sends the CATS packets you receive to felinet.cats.radio, which feeds aprs.fi. This uploads what you receive to a public service. Uses your callsign from Settings > Station.	受信した CATS パケットを felinet.cats.radio に送信し、aprs.fi に転送されます。受信内容を公開サービスにアップロードします。設定 > 局 のコールサインを使います。
+This build has no TLS, so the upload is not available.	このビルドには TLS がないため、アップロードは利用できません。
+Set your callsign in Settings > Station first.	先に 設定 > 局 でコールサインを設定してください。
+FELiNET	FELiNET
+connected	接続済み
+not connected	未接続
+Base stations heard in this 1.25 MHz channel by their pilot, with the system identity and time from their Sync Channel.	この 1.25 MHz チャンネルで受信したベースステーションを、パイロット信号で表示します。システム識別子と時刻は同期チャンネルから得ています。
+Start the receiver with this mode selected.	このモードを選択して受信機を開始してください。
+Band class %d	バンドクラス %d
+Carrier offset	キャリアオフセット
+Paging channel	ページングチャンネル
+System time	システム時刻
+Extended paging channel: ch %d	拡張ページングチャンネル: ch %d
+Local time %s (offset %+.1f h%s), %d leap seconds	現地時刻 %s (オフセット %+.1f 時間%s)、うるう秒 %d 秒
+, daylight saving	、夏時間
+base stations	ベースステーション
+scans	スキャン
+LTE-M: SIB1-BR sent (schedulingInfoSIB1-BR %d: %d repetitions, %d bit transport block)%s	LTE-M: SIB1-BR 送信 (schedulingInfoSIB1-BR %d: %d 回の繰り返し、%d ビットの転送ブロック)%s
+, system information unchanged	、システム情報は変更なし
+Max power %s, CSG %s, IMS emergency %s	最大電力 %s、CSG %s、IMS 緊急通報 %s
+TDD: uplink-downlink config %d, special subframe config %d	TDD: 上り下り構成 %d、特殊サブフレーム構成 %d
+Access barring: emergency calls %s	アクセス制限: 緊急通報 %s
+barred	制限中
+Access barring, signalling: %s	アクセス制限、シグナリング: %s
+Access barring, data: %s	アクセス制限、データ: %s
+UTRA FDD carriers: %d, T-Reselection %d s	UTRA FDD キャリア: %d、T-Reselection %d 秒
+UTRA TDD carriers: %d	UTRA TDD キャリア: %d
+GERAN reselection: %d s	GERAN 再選択: %d 秒
+GERAN %s ARFCN %s (prio %s, Qrxlevmin %d dBm)	GERAN %s ARFCN %s (優先度 %s、Qrxlevmin %d dBm)
+MBMS areas: %d	MBMS エリア: %d
+Area %d: MCCH every %d frames at offset %d, changes every %d frames, MCS %d, non-MBSFN %d symbols	エリア %d: MCCH は %d フレームごと、オフセット %d、%d フレームごとに変化、MCS %d、非 MBSFN %d シンボル
+SIB14 EAB, all PLMNs: category %s, barred %s	SIB14 EAB、すべての PLMN: カテゴリー %s、制限 %s
+SIB14 EAB %s: category %s, barred %s	SIB14 EAB %s: カテゴリー %s、制限 %s
+SIB14 EAB %s: not set	SIB14 EAB %s: 未設定
+SIB14 EAB signal threshold index %d	SIB14 EAB 信号しきい値インデックス %d
+Black-listed PCIs: %s	ブラックリストの PCI: %s
+No public warning received. Cells broadcast these only while an alert or a test is active.	公共の警報は受信していません。セルはこれらを、警報またはテストの実施中にのみ送信します。
+unlisted identifier	一覧にない識別子
+Plan	計画
+Auto: 	自動: 
+Auto: follow the location setting	自動: 位置設定に従う
+The channel plan of the service for your region. Automatic takes it from the country or position set in the setup; the channel numbers and frequencies differ between regions.	お住まいの地域のサービスのチャンネル計画です。自動では、セットアップで設定した国または位置から求めます。チャンネル番号と周波数は地域によって異なります。
+Tune the radio yourself	無線機を手動で合わせる
+Tunes the radio to the middle of the band (or the bottom 8 MHz of a wide one). The VHF bands use 25 kHz channels; the UHF bands use 100 kHz cells. Move the radio with the frequency box to look at another part of a wide band.	無線機を帯域の中央に合わせます (広帯域の場合は下端の 8 MHz)。VHF 帯は 25 kHz チャンネル、UHF 帯は 100 kHz セルを使います。周波数欄で無線機を動かすと、広い帯域の別の部分を見られます。
+Automatic: the strongest open channel	自動: 最も強く開いているチャンネル
+Pick a channel. With a wide radio every channel of the span is followed at once and this chooses the one you hear.	チャンネルを選んでください。広帯域の無線機では範囲内のすべてのチャンネルを同時に追い、ここで聴くものを選びます。
+Automatic decides from the signal on each transmission: a constant envelope is FM, a carrier with a changing envelope is AM, no carrier is single sideband (USB or LSB from the side the energy is on). Pick one to force it.	自動では各送信の信号から判定します: 包絡線が一定なら FM、包絡線が変化するキャリアなら AM、キャリアがなければ単側波帯 (エネルギーのある側に応じて USB または LSB) です。指定すると強制できます。
+0 opens at the weakest signal, higher wants a cleaner one. FM channels open on the drop of the noise, AM and single sideband channels on the carrier finder's threshold.	0 は最も弱い信号で開き、高いほどきれいな信号を求めます。FM チャンネルはノイズの低下で開き、AM と単側波帯チャンネルはキャリア検出のしきい値で開きます。
+De-emphasis##chvde	デエンファシス##chvde
+FM radios send pre-emphasised audio (6 dB per octave, 750 us); this takes it out. Off gives flat audio.	FM 無線機はプリエンファシスされた音声を送ります (1 オクターブあたり 6 dB、750 us)。これで元に戻します。オフでは平坦な音声になります。
+Scan##chvscan	スキャン##chvscan
+Steps the radio through the chosen frequencies and stays on one while it is on the air.	選んだ周波数を順に巡回し、送信中の周波数で留まります。
+Plays the first of the chosen channels that opens, stays on it until it has been quiet for the hang time, then goes on.	選んだチャンネルのうち最初に開いたものを再生し、ホールド時間の間無音が続くまでそこに留まってから、次へ進みます。
+Channels...##chvsl	チャンネル...##chvsl
+All	すべて
+None	なし
+Record##chvrec	録音##chvrec
+One WAV file per transmission, for every channel of the span: time, channel and frequency in the name.	範囲内のすべてのチャンネルについて、送信ごとに 1 つの WAV ファイル。名前には時刻、チャンネル、周波数を含みます。
+MDC-1200 is the 1200 bit/s data burst of Motorola radios that sends the unit ID when the key is pressed or released. Any FM carrier in the span is followed; the ID appears in the list below. FleetSync (Kenwood) has its own mode.	MDC-1200 は Motorola 無線機の 1200 bit/s のデータバーストで、通話ボタンを押したときや離したときに機器 ID を送ります。範囲内の FM キャリアはすべて追跡されます。ID は下の一覧に表示されます。FleetSync (Kenwood) は別のモードです。
+FleetSync is the 1200 bit/s data burst of Kenwood radios that sends the fleet and unit number at the start of a transmission (FleetSync and FleetSync II). Any FM carrier in the span is followed; each burst appears in the list below. Only the fleet and unit number are decoded: the message type, status text and position bits of the burst are shown as raw words because their layout is not published.	FleetSync は Kenwood 無線機の 1200 bit/s のデータバーストで、送信の開始時にフリートと機器番号を送ります (FleetSync と FleetSync II)。範囲内の FM キャリアはすべて追跡され、各バーストは下の一覧に表示されます。復号するのはフリートと機器番号のみです。メッセージ種別、状態テキスト、位置ビットは配置が公開されていないため、生のワードとして表示します。
+Finds wireless microphone transmitters: wide FM carriers (about 40 to 200 kHz) in the UHF bands of your region, and narrow FM ones (25 kHz channels) in the VHF bands 169 - 171, 173.8 - 175.0 and 174 - 216 MHz. Pick a band to tune the radio to it. Click a candidate to listen. Many systems compress the audio (companding), which sounds harsh and breathing without the matching expander; digital systems show as wide carriers that are not FM.	ワイヤレスマイクの送信機を探します。お住まいの地域の UHF 帯では広帯域 FM キャリア (約 40 ～ 200 kHz)、VHF 帯の 169 - 171、173.8 - 175.0、174 - 216 MHz では狭帯域 FM (25 kHz チャンネル) を探します。帯域を選ぶと無線機をそこに合わせます。候補をクリックすると聴けます。多くのシステムは音声を圧縮 (コンパンド) しており、対応する伸張器がないと、きつく息づくような音に聞こえます。デジタル方式は FM ではない広帯域キャリアとして表示されます。
+Automatic: the strongest open channel plays. Click a channel in the list to listen to it.	自動: 最も強く開いているチャンネルを再生します。一覧のチャンネルをクリックすると聴けます。
+Listen on	聴取先
+On the air at minutes	送信される分
+past the hour (5 minute slots, UTC)	毎時の分 (5 分単位、UTC)
+Only channels that are active or heard##chvoa	動作中または受信したチャンネルのみ##chvoa
+carriers followed	追跡中のキャリア
+start the receiver: a wide radio follows every channel at once	受信機を開始してください: 広帯域の無線機はすべてのチャンネルを同時に追跡します
+Tone	トーン
+Total	合計
+off the plan	計画外
+not on the air now	現在は送信なし
+OPEN	開放
+no call yet	まだ呼び出しはありません
+no MDC-1200 burst heard yet	まだ MDC-1200 のバーストを受信していません
+Unit ID	機器 ID
+Argument	引数
+Meaning	意味
+no FleetSync burst heard yet	まだ FleetSync のバーストを受信していません
+Fleet	フリート
+Raw words	生のワード
+start the receiver with a wide radio (10 Msps or more)	広帯域の無線機 (10 Msps 以上) で受信機を開始してください
+no candidate yet: tune the radio to the middle of a microphone band and switch the microphone on	まだ候補がありません: 無線機をマイク帯域の中央に合わせ、マイクの電源を入れてください
+analog FM	アナログ FM
+not FM (digital?)	FM ではない (デジタル?)
+MDC-1200 IDs	MDC-1200 ID
+FleetSync IDs	FleetSync ID
+plan	計画
+plays	再生
+nothing	なし
+recorded	録音済み
+radio centre	無線機の中心
+CIS-36 (MFSK-36): identification only, from the tone count, the 40 Hz spacing and the 10 / 20 / 40 Bd tone rate.	CIS-36 (MFSK-36): 識別のみ。トーン数、40 Hz 間隔、10 / 20 / 40 Bd のトーン速度から判定します。
+CIS OFDM HDR modem (CIS-45, CIS-60, CIS-93): identification only, from the OFDM symbol, the carriers and the PSK order.	CIS OFDM HDR モデム (CIS-45、CIS-60、CIS-93): 識別のみ。OFDM シンボル、キャリア、PSK の次数から判定します。
+CIS-128: identification only: about 128 OFDM carriers at about 21 Bd in 3 kHz (the 6 kHz form is not covered).	CIS-128: 識別のみ。3 kHz 内の約 21 Bd の約 128 本の OFDM キャリア (6 kHz 形式は対象外)。
+CIS-3000: identification only: a single 8-PSK carrier at 3000 Bd.	CIS-3000: 識別のみ。3000 Bd の単一の 8PSK キャリア。
+Tune the dial frequency, upper sideband. Checked on simulated signals only.	ダイヤル周波数に合わせ、上側波帯で受信します。模擬信号でのみ確認しています。
+read	読み取り済み
+failed a check	検査に失敗
+Events	イベント
+Speed (Bd, 0 = automatic)	速度 (Bd、0 = 自動)
+Shift (Hz, 0 = automatic)	シフト (Hz、0 = 自動)
+The Dropbox link with the ready-built codec files is posted in the Discord: download the files for your system, put them in the codecs folder and press Look again.	ビルド済みのコーデックファイルの Dropbox リンクは Discord に掲載されています。お使いのシステム用のファイルをダウンロードし、codecs フォルダーに入れて「再確認」を押してください。
+Look again##wizcodecs	再確認##wizcodecs
+Copy build command##wizcodecs	ビルドコマンドをコピー##wizcodecs
+Libraries OnAir can use when you add them. Put the file in the codecs folder; it survives updates. Get each one only from its official page below: a DLL from an unofficial site can be malware.	追加すると OnAir が使えるライブラリです。ファイルは codecs フォルダーに入れてください。アップデート後も残ります。各ライブラリは下の公式ページからのみ入手してください。非公式サイトの DLL はマルウェアの可能性があります。
+File names	ファイル名
+Put it in	配置先
+Official source	公式の入手先
+Found	見つかりました
+Hover a line for the file names, the folder and the official source.	行にカーソルを合わせると、ファイル名、フォルダー、公式の入手先が表示されます。
+Look again##optlibs	再確認##optlibs
+Full list and where to get them	全一覧と入手先
+Start the receiver.	受信機を開始してください。
+Listening for 16 equally spaced carriers. CP16 is read by eye on a waterfall: the picture appears here once the carriers and their rows are found (about 10 seconds of signal).	等間隔の 16 本のキャリアを受信中です。CP16 はウォーターフォールで目視で読み取ります: キャリアと行が見つかると、ここに画像が表示されます (信号約 10 秒分)。
+Dot size	ドットサイズ
+Characters read	読み取った文字
+None yet.	まだありません。
+Read by matching the dots against the font. The picture above is what was received; trust it over the characters when they differ.	ドットをフォントと照合して読み取ります。上の画像が受信した内容です。文字と食い違う場合は画像を優先してください。
+Lowest carrier	最低キャリア
+spacing	間隔
+Row	行
+a character	1 文字
+Lower sideband	下側波帯
+Upper sideband	上側波帯
+contrast	コントラスト
+Fixed parameters (instead of measuring them)	固定パラメーター (測定の代わりに使用)
+Lowest carrier (Hz)	最低キャリア (Hz)
+Spacing (Hz)	間隔 (Hz)
+Seconds a character	1 文字あたりの秒数
+Read characters	読み取った文字
+Font: CP16 stations send 16 x 16 dot characters, usually from an HZK16 font. The characters are read best with the sender's font: choose an HZK16 file or a .ttf / .otf here. Empty: the bundled Noto Sans CJK SC, drawn at 16 dots.	フォント: CP16 局は通常 HZK16 フォントの 16 x 16 ドットの文字を送ります。送信側のフォントで読むのが最も正確です。ここで HZK16 ファイル、または .ttf / .otf を選んでください。空欄の場合は同梱の Noto Sans CJK SC を 16 ドットで描きます。
+Font file	フォントファイル
+Browse…##cp16font	参照…##cp16font
+Use this font##cp16	このフォントを使う##cp16
+Font loaded.	フォントを読み込みました。
+About this mode	このモードについて
+Identification and measurements only: the Crossfire radio protocol is not published, so no packet is decoded and nothing is shown of what the link carries. A link is named only when its hop pattern matches the 150 Hz mode. Use a capture of at least 6 Msps so enough hop channels are heard.	識別と測定のみです。Crossfire の無線プロトコルは公開されていないため、パケットは復号せず、リンクが運ぶ内容も表示しません。ホップのパターンが 150 Hz モードに一致した場合にのみリンクとして示します。十分なホップチャンネルを受信できるよう、6 Msps 以上の取り込みを使ってください。
+Packet rate	パケットレート
+Hop channels heard	受信したホップチャンネル
+Spread	拡散
+no Crossfire link heard yet	まだ Crossfire リンクを受信していません
+What was measured	測定内容
+Signal level of the newest report (dB)	最新のレポートの信号レベル (dB)
+links	リンク
+bursts	バースト
+Follow satellites from the table (passes and Doppler)##csm_pass	表から衛星を追跡 (通過とドップラー)##csm_pass
+Look for carriers the table does not explain##csm_blind	表で説明できないキャリアを探す##csm_blind
+Minimum SNR (dB)##csm_snr	最小 SNR (dB)##csm_snr
+Carriers followed at once##csm_nch	同時に追跡するキャリア数##csm_nch
+Lowest elevation (deg)##csm_el	最低仰角 (度)##csm_el
+Search window around the predicted carrier (Hz)##csm_sw	予測キャリア周辺の探索幅 (Hz)##csm_sw
+Modulation of unknown carriers##csm_mod	未知のキャリアの変調方式##csm_mod
+Baud rate (0: automatic, any value)##csm_baud	ボーレート (0: 自動、任意の値)##csm_baud
+Channel width (Hz, 0: automatic, any value)##csm_cw	チャンネル幅 (Hz、0: 自動、任意の値)##csm_cw
+Scan resolution (Hz, 0: automatic)##csm_sb	スキャン分解能 (Hz、0: 自動)##csm_sb
+Name##csm_nn	名前##csm_nn
+NORAD number##csm_nd	NORAD 番号##csm_nd
+Frequency (MHz)##csm_nf	周波数 (MHz)##csm_nf
+Modulation##csm_nm	変調方式##csm_nm
+Baud rate##csm_nb	ボーレート##csm_nb
+Add##csm_add	追加##csm_add
+Refresh orbits##csm_tle	軌道を更新##csm_tle
+Export##csm_exp	書き出し##csm_exp
+Clear##csm_clr	クリア##csm_clr
+Forward to SatNOGS DB##csm_sids	SatNOGS DB へ転送##csm_sids
+Each new frame of a known satellite (NORAD number) is sent at once to db.satnogs.org under your callsign and the receiver position, as gr-satellites does. The satellite teams use these frames.	既知の衛星 (NORAD 番号) の新しいフレームは、gr-satellites と同様に、あなたのコールサインと受信機の位置を付けて db.satnogs.org へすぐに送信されます。衛星チームはこのフレームを利用します。
+your callsign	あなたのコールサイン
+%d sent, %d failed	送信 %d、失敗 %d
+Needs your callsign and the receiver position (Tuner, Locate).	コールサインと受信機の位置 (チューナー、位置特定) が必要です。
+Call and country	コールサインと国
+Keying trend	キーイングの傾向
+Speed, dit:dah ratio and character spacing of the focused signal, a point a second. Ideal keying: dashes 3 dots long (1:3) and gaps between characters 3 dots.	注目している信号の速度、ドット:ダッシュ比、文字間隔を毎秒 1 点で表示します。理想的なキーイングはダッシュが 3 ドット分 (1:3)、文字間の間隔が 3 ドット分です。
+waiting for a locked signal	同期した信号を待っています
+dash : dot	ダッシュ : ドット
+gap, dots	間隔 (ドット)
+Channel load	チャンネル負荷
+No messages in the last 30 minutes.	直近 30 分間のメッセージはありません。
+Per minute	毎分
+Good	良好
+Cumulative share	累積の割合
+Fewest channels for 90 percent of the traffic	通信量の 90 パーセントを占める最少チャンネル数
+Replay: where every aircraft was a few minutes ago, from the positions received since this window started (up to one hour back, gaps of more than 2 minutes are not bridged).	再生: このウィンドウを開いてから受信した位置をもとに、各航空機が数分前にどこにいたかを示します (最大 1 時間前まで。2 分を超える空白は補間しません)。
+Flying circles or a holding pattern:	旋回または待機パターン:
+turns	旋回
+clockwise	時計回り
+anticlockwise	反時計回り
+No aircraft is flying circles (needs about one full turn in 15 minutes).	旋回している航空機はありません (15 分間で約 1 周の旋回が必要です)。
+%.1f minutes ago	%.1f 分前
+aircraft at that time	その時点の航空機
+tracked	追跡中
+Nothing yet: keep the receiver running.	まだありません。受信機を動かし続けてください。
+Altitude ft	高度 ft
+Distance km	距離 km
+ATIS letter tracker and VOLMET	ATIS 文字追跡と VOLMET
+Reads the live transcripts of the airband channels (Transcripts need the speech model). A channel whose label says ATIS or VOLMET, or that read an information letter twice, is an ATIS channel: the current letter, its age, and a notice when the letter changes. A VOLMET read-out lists the airports it named.	エアバンドチャンネルのライブ書き起こしを読み取ります (書き起こしには音声モデルが必要です)。ラベルに ATIS または VOLMET と書かれたチャンネル、または情報文字を 2 回読んだチャンネルを ATIS チャンネルとして扱います。現在の文字、その経過時間、文字が変わったときの通知を表示します。VOLMET の読み上げでは、挙げられた空港を一覧にします。
+No ATIS channel found yet.	ATIS チャンネルはまだ見つかっていません。
+information	情報
+minutes ago	分前
+letter not read yet	文字はまだ読み取られていません
+VOLMET airports	VOLMET の空港
+Coverage by bearing and ship types	方位と船種別のカバレッジ
+Set your position (ADS-B antenna position) for the coverage.	カバレッジを求めるため、位置 (ADS-B アンテナの位置) を設定してください。
+Typical nm	通常の距離 (nm)
+Farthest nm	最遠距離 (nm)
+Blind sectors (heard on both sides, nothing in between)	死角のセクター (両側では受信し、間では受信なし)
+Kept for this session; 24 hours of reports.	このセッション中に保存されます。レポートは 24 時間分です。
+Ships by type	船種別の隻数
+Carrier, sideband and station ID	キャリア、側波帯、局識別
+The listened channel is outside the capture.	受信中のチャンネルは取り込み範囲の外です。
+A steady offset of 50 to 200 Hz marks an off-raster or pirate transmitter; it is also what the synchronous detector has to pull in.	50 ～ 200 Hz の一定のずれは、格子外または海賊送信機を示します。同期検波器が引き込む必要がある量でもあります。
+No carrier line found in the channel.	チャンネルにキャリアの線が見つかりません。
+Looks like	見た目の判定
+Station ID: put a schedule file (khz,HHMM,HHMM,days,name,country; for example from an EiBi export) at am_schedule.csv in the data folder.	局の識別: スケジュールファイル (khz,HHMM,HHMM,曜日,名前,国。例: EiBi の書き出し) を、データフォルダーの am_schedule.csv に置いてください。
+Station ID: nothing in your schedule on this frequency now.	局の識別: 現在この周波数にスケジュールはありません。
+Stations heard and CQ callers	受信した局と CQ 呼び出し局
+Callsigns found in the decoded text of all signals in the window, newest first, with the number of times seen. CQ marks a station that was read calling CQ. Garbled text can give false calls: check by ear.	ウィンドウ内のすべての信号の復号テキストから見つかったコールサインを、新しい順に受信回数付きで表示します。CQ は CQ を呼んでいると読み取られた局を示します。文字化けは誤ったコールを生むことがあるため、耳で確認してください。
+CQ callers only##d40cwh	CQ 呼び出し局のみ##d40cwh
+stations heard	受信した局
+Service ranking and transmitters	サービスのランキングと送信所
+Ranking needs 3 readings (15 s) of a locked ensemble.	ランキングには、同期したアンサンブルの 3 回の読み取り (15 秒) が必要です。
+Mean SNR	平均 SNR
+Best first: a high mean SNR that stays steady and is decoded in every reading. Readings are of the ensemble the service belongs to, so ranking compares services across the ensembles you visit.	最良順: 平均 SNR が高く安定し、すべての読み取りで復号できるもの。読み取りはサービスが属するアンサンブルごとに行うため、ランキングは訪れたアンサンブルをまたいでサービスを比較します。
+Transmitter names: put a CSV (main,sub,name,lat,lon[,kW]) at dab_transmitters.csv in the data folder.	送信所の名前: CSV (main,sub,name,lat,lon[,kW]) を、データフォルダーの dab_transmitters.csv に置いてください。
+No transmitter identification heard yet.	まだ送信所の識別を受信していません。
+Set your position (ADS-B antenna position) for distance and bearing.	距離と方位を求めるため、位置 (ADS-B アンテナの位置) を設定してください。
+not in your list	一覧にありません
+Station names and DX alarm	局名と DX 警報
+No station above 6 dB yet.	6 dB を超える局はまだありません。
+Also on	同じ放送
+The name is the one most reads agree on (8 clean characters). The same programme code on two frequencies within 300 kHz is one station.	名前は多くの読み取りが一致したものです (きれいな 8 文字)。300 kHz 以内の 2 つの周波数で同じ番組コードは 1 局として扱います。
+DX opening alarm	DX 開放警報
+Warns when several foreign stations appear that this site does not normally receive (tropo or sporadic-E). Learn this site's normal band first.	このサイトが通常は受信しない外国の局が複数現れたときに警告します (対流圏伝搬または Es)。先にこのサイトの通常の帯域を学習してください。
+Learn normal band	通常の帯域を学習
+learning: leave the census running for a few minutes, then untick	学習中: 集計を数分間動かしたままにしてから、チェックを外してください
+No baseline yet: tick Learn normal band.	基準値はまだありません: 「通常の帯域を学習」にチェックを入れてください。
+Heard stations, band summary and clear frequency	受信局、帯域の概要、空いている周波数
+Built from the decodes of this session. Heard: callsigns in the messages, newest first. Band summary: spots in the last 30 minutes per band, with the farthest one and the directions it is open to (needs your position and the stations' locators). Clear frequency: the widest gap in 200 - 2900 Hz for the even and the odd slot, from the last decodes: call there to avoid sitting on somebody. Suggested band: the busiest of the last hour, every band still revisited every 30 minutes.	このセッションのデコード結果から作成します。受信局: メッセージ内のコールサイン、新しい順。帯域の概要: 帯域ごとに直近 30 分のスポットと、最遠のスポット、開いている方向 (位置と局のロケーターが必要)。空いている周波数: 直近のデコードから、偶数スロットと奇数スロットの 200 - 2900 Hz の最も広い空き。誰かの周波数を避けるため、そこで呼び出してください。おすすめの帯域: 直近 1 時間で最も混雑した帯域。すべての帯域は 30 分ごとに再訪します。
+No decodes in the last 30 minutes.	直近 30 分のデコードはありません。
+Clear frequency	空いている周波数
+even slots	偶数スロット
+odd slots	奇数スロット
+quieter	より空いている
+odd	奇数
+even	偶数
+Suggested band	おすすめの帯域
+CQ callers only##d40ftxh	CQ 呼び出し局のみ##d40ftxh
+Best beacon frequency for this hour	この時間帯の最適なビーコン周波数
+Learned from what this receiver heard at this hour of the day on each beacon frequency (averaged over days, kept between runs in hf_bandclock.txt). It needs a few days of listening; a missing hour is filled from the hours next to it, and says so. No propagation model, nothing is downloaded.	各ビーコン周波数で、この受信機がその時刻に受信した内容から学習します (日ごとに平均し、実行の間は hf_bandclock.txt に保存します)。数日間の受信が必要です。欠けている時間は隣接する時間から補い、その旨を表示します。伝搬モデルは使わず、何もダウンロードしません。
+Nothing learned yet for this hour: leave the beacon monitor running.	この時間帯の学習データはまだありません。ビーコンモニターを動かしたままにしてください。
+Best now	現在の最良
+typically	通常
+ (from the neighbouring hours)	 (隣接する時間から)
+A different frequency is best in	別の周波数が最良になるのは
+h (UTC)	時 (UTC)
+No change expected in the next 24 hours.	今後 24 時間は変化が予想されません。
+Line code worked out from the pulse and gap lengths of this burst: how the bits are coded, the short and long length, the gap that separates repeated rows and the bits per row. The flex line can be pasted into rtl_433. Noise bursts are not claimed; the confidence tells how well the lengths fit.	このバーストのパルスと間隔の長さから求めた回線符号です: ビットの符号化方式、短い長さと長い長さ、繰り返す行を区切る間隔、1 行あたりのビット数。flex の行は rtl_433 に貼り付けられます。ノイズのバーストは判定しません。信頼度は長さがどれだけ合うかを示します。
+Classifier: no regular line code found.	分類器: 規則的な回線符号は見つかりません。
+Classifier	分類器
+bits per row	1 行あたりのビット数
+Capcode groups	キャップコードグループ
+None yet: capcodes paged together at least 3 times within 20 seconds form a group.	まだありません: 20 秒以内に少なくとも 3 回一緒にページングされたキャップコードがグループになります。
+capcodes	キャップコード
+incidents	インシデント
+Incidents (one row per beacon)	インシデント (ビーコンごとに 1 行)
+Bursts of the same beacon ID grouped. A real beacon repeats about every 50 seconds and, if it carries a position, sends it again; a 5 second echo or a single burst is not flagged. Self-test bursts are counted separately. Receive only: do not rely on this for safety.	同じビーコン ID のバーストをまとめます。本物のビーコンは約 50 秒ごとに繰り返し、位置を含む場合は再送します。5 秒のエコーや単発のバーストは警告しません。自己診断のバーストは別に数えます。受信のみです: 安全のためには頼らないでください。
+No beacon yet.	まだビーコンはありません。
+Repeat	繰り返し
+Position drift	位置のずれ
+Rank	順位
+self-test	自己診断
+Look at this	これを見る
+test	テスト
+watch	監視
+Blind scan and dish pointing	ブラインドスキャンとパラボラの向き合わせ
+Scanning...	スキャン中...
+Scan the capture for carriers	取り込みからキャリアをスキャン
+Averages 40 spectrum frames of the whole capture and lists every carrier: centre, width, symbol rate (snapped to a standard rate) and C/N. Widen the capture to cover the LNB band.	取り込み全体のスペクトラム 40 フレームを平均し、すべてのキャリアを一覧にします: 中心、幅、シンボルレート (標準レートに合わせます)、C/N。LNB の帯域を覆うように取り込みを広げてください。
+No scan yet.	まだスキャンしていません。
+Narrowest carrier (MHz)	最も狭いキャリア (MHz)
+Dish pointing aid	パラボラの向き合わせ補助
+Reset peak	ピークをリセット
+LNB drift watch	LNB ドリフトの監視
+Tune onto a steady beacon or carrier and leave the receiver locked: the offset of the carrier from the tuned frequency is the LNB's error. It shows the error in kHz and ppm of the LO, the drift per minute, and says when it has settled (an LNB drifts while it warms up: wait before fine pointing).	安定したビーコンまたはキャリアに合わせ、受信機を同期したままにしてください。合わせた周波数からのキャリアのずれが LNB の誤差です。LO の誤差を kHz と ppm で、毎分のドリフトを表示し、安定したタイミングを知らせます (LNB は暖まる間ドリフトします。細かく向けるまで待ってください)。
+LNB LO (MHz)	LNB LO (MHz)
+Collecting: needs about a minute of a locked carrier.	収集中: 同期したキャリアで約 1 分必要です。
+Error	誤差
+settled	安定
+still drifting	まだドリフト中
+Activity map and signal names	活動マップと信号名
+Keep an activity map	活動マップを保存
+Counts, per 25 kHz cell and hour of the day, how often a signal was there. Saved between runs and merged over days. A signal in a cell that was almost always quiet at this hour raises an alert.	25 kHz のセルと時刻ごとに、信号がどれだけ現れたかを数えます。実行の間で保存し、日をまたいで統合します。この時間帯にほとんどいつも静かだったセルに信号が現れると警報を出します。
+Forget the map	マップを消去
+sweeps added this session; alerts need 20 sweeps at the same hour	このセッションで追加されたスイープ数。警報には同じ時刻で 20 回のスイープが必要です
+Activity by hour	時間帯別の活動
+Rows are 25 kHz channels, columns the hours of the day. Brighter means busier.	行は 25 kHz のチャンネル、列は時刻です。明るいほど混雑しています。
+channels with data, first 40 shown	データのあるチャンネル (先頭 40 件を表示)
+Busy hours	混雑する時間帯
+No group calls yet	まだグループ呼び出しはありません
+Busiest now	現在最も混雑
+The talkgroup with the most airtime in the last 2 minutes. It only changes when another one is clearly busier for a while.	直近 2 分間で最も通話時間の長いトークグループ。別のグループが一定時間はっきり混雑しているときにだけ変わります。
+Airtime s	通話時間 (秒)
+Radios	無線機
+Last 50 min	直近 50 分
+talkgroup names loaded from talkgroups.csv	talkgroups.csv から読み込んだトークグループ名
+Names: put talkgroups.csv (decimal id, name; or a RadioReference export) in the data folder.	名前: talkgroups.csv (10 進数の ID、名前。または RadioReference の書き出し) を、データフォルダーに置いてください。
+Reload names	名前を再読み込み
+Tone system and dialled numbers	トーン方式と発信番号
+The tones heard in the last 20 seconds are matched against CTCSS, DTMF, the five-tone plans (ZVEI, CCIR, EEA, EIA, DZVEI) and SELCAL. It is a guess to pick the right decoder, not a lock. Dialled keys are joined into numbers and codes; a repeat within 2 minutes is counted, not listed.	直近 20 秒に受信したトーンを、CTCSS、DTMF、5 トーン方式 (ZVEI、CCIR、EEA、EIA、DZVEI)、SELCAL と照合します。これは適切なデコーダーを選ぶための推定で、確定ではありません。押されたキーは番号とコードにまとめます。2 分以内の繰り返しは一覧ではなく数だけ数えます。
+No tone system recognised yet.	まだトーン方式を認識していません。
+No keys dialled yet.	まだキーは押されていません。
+Constellation check: no regular grid recognised.	コンステレーションの確認: 規則的な格子を認識できません。
+The symbol cloud looks like	シンボルの雲の見た目
+A check of the received symbols against each QAM grid, judged against what a random cloud would score on the same grid (a finer grid always fits better). The decoder finds its order from the stream by itself; this is a second opinion.	受信したシンボルを各 QAM 格子と照合し、同じ格子でランダムな雲が得るスコアと比べて判定します (細かい格子ほど必ず良く合います)。デコーダーは次数を信号から自動で求めます。これはその第二の判定です。
+decoder uses	デコーダーの使用
+Digital sideband levels	デジタル側波帯のレベル
+Power of the lower and upper digital sideband against the host signal, from the capture spectrum. A first-adjacent station hurts one side: a clear imbalance tells which. Needs a capture at least 440 kHz wide around the station.	取り込みのスペクトラムから、ホスト信号に対する下側と上側のデジタル側波帯の電力を示します。隣接 1 局は片側に影響します。明らかな偏りがあれば、どちらかが分かります。局の周囲で少なくとも 440 kHz 幅の取り込みが必要です。
+The capture is too narrow around the station (needs +-240 kHz, bins under 2 kHz).	局の周囲の取り込みが狭すぎます (±240 kHz が必要。ビンは 2 kHz 未満)。
+No HD Radio sidebands found in the spectrum.	スペクトラムに HD Radio の側波帯は見つかりません。
+lower	下側
+upper	上側
