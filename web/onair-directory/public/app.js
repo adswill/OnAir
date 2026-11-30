@@ -14,6 +14,8 @@ function route() {
 }
 addEventListener("hashchange", route);
 route();
+// the search form never submits (the page filters as you type): a listener, since the CSP blocks inline handlers
+document.getElementById("tools").addEventListener("submit", (e) => e.preventDefault());
 const $ = (id) => document.getElementById(id);
 const M = 1e6;
 // Bands in Hz, as the API's band filter defines them (approximate for the chips).
