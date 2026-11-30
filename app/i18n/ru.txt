@@ -2426,7 +2426,6 @@ No carrier found at the frequency given	На указанной частоте �
 What to do	Что делать
 ADS-B range by direction	Дальность ADS-B по направлениям
 Check station	Проверить станцию
-Noise floor, ADC level and reference stations per band, with plain advice on gain, filters and antenna placement	Уровень шума, уровень АЦП и эталонные станции по диапазонам, с понятными советами по усилению, фильтрам и размещению антенны
 # interference hunter
 Unknown	Неизвестно
 Switching power supply	Импульсный блок питания

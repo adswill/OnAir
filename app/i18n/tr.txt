@@ -2442,7 +2442,6 @@ No carrier found at the frequency given	Verilen frekansta taşıyıcı bulunamad
 What to do	Ne yapmalı
 ADS-B range by direction	Yöne göre ADS-B menzili
 Check station	İstasyonu denetle
-Noise floor, ADC level and reference stations per band, with plain advice on gain, filters and antenna placement	Bant başına gürültü tabanı, ADC seviyesi ve referans istasyonlar, kazanç, filtreler ve anten yerleşimi hakkında sade önerilerle
 # interference hunter
 Unknown	Bilinmiyor
 Switching power supply	Anahtarlamalı güç kaynağı

@@ -2443,7 +2443,6 @@ No carrier found at the frequency given	Nie znaleziono nośnej na podanej częst
 What to do	Co zrobić
 ADS-B range by direction	Zasięg ADS-B według kierunku
 Check station	Sprawdź stację
-Noise floor, ADC level and reference stations per band, with plain advice on gain, filters and antenna placement	Poziom szumu, poziom ADC i stacje wzorcowe w każdym paśmie, z prostymi radami o wzmocnieniu, filtrach i miejscu anteny
 # interference hunter
 Unknown	Nieznane
 Switching power supply	Zasilacz impulsowy

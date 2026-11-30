@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
+#include <algorithm>
 #include "mode_frame.h"
 #include "app.h"
 #include "mode_panel.h"
@@ -111,11 +112,11 @@ void modeHeader(const HeaderInfo& h) {
     // fields in priority order: [text, tooltip-only when it does not fit]
     std::vector<std::string> f;
     f.push_back(h.name);
-    f.push_back(rr.enabled() ? std::string(tr("Record: ON")) : std::string(tr("Record: off")));
     f.push_back(std::string(tr("heard")) + " " + ago(c.last));
-    { char b[64]; snprintf(b, sizeof b, "%d %s, %d %s", c.active, tr("active"), c.today, tr("today")); f.push_back(b); }
     if (h.snrDb > -900.f) { char b[32]; snprintf(b, sizeof b, "SNR %.0f dB", h.snrDb); f.push_back(b); }
     if (h.freqHz > 0) { char b[32]; snprintf(b, sizeof b, "%.4f MHz", h.freqHz / 1e6); f.push_back(b); }
+    f.push_back(rr.enabled() ? std::string(tr("Record: ON")) : std::string(tr("Record: off")));
+    { char b[64]; snprintf(b, sizeof b, "%d %s, %d %s", c.active, tr("active"), c.today, tr("today")); f.push_back(b); }
     // signal margin (only when the mode publishes a locked SNR): "6 dB to spare" / "1 dB: about to lose it" / "below threshold", with the trend
     dect2::Margin mg;
     if (gTabOwner) mg = dect2::marginFor(gTabOwner->rx);
@@ -127,10 +128,11 @@ void modeHeader(const HeaderInfo& h) {
         if (mg.estimated) mgText += std::string(" (") + tr("estimated") + ")";
         const char* w = trend.word();
         if (std::string(w) != "steady") mgText += std::string(", ") + tr(w);
-        f.insert(f.begin() + 2, mgText);
+        f.insert(f.begin() + 1, mgText);
     } else trend.clear();
-    // below 360 px only the first three remain; otherwise drop from the end until the line fits
-    size_t keep = avail < 360 * u ? 3 : f.size();
+    // below 360 px only the first three remain; otherwise cap at 4 and drop from the end until the line fits
+    // header shows at most 4 fields; the rest (record state, active/today, ...) show on hover
+    size_t keep = avail < 360 * u ? 3 : std::min<size_t>(f.size(), 4);
     auto width = [&](size_t n) { float w = 16 * u; for (size_t i = 0; i < n; i++) w += ImGui::CalcTextSize(f[i].c_str()).x + 14 * u; return w; };
     while (keep > 1 && width(keep) > avail) keep--;
     ImDrawList* dl = ImGui::GetWindowDrawList();

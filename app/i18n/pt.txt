@@ -2425,7 +2425,6 @@ No carrier found at the frequency given	Não foi encontrada nenhuma portadora na
 What to do	O que fazer
 ADS-B range by direction	Alcance ADS-B por direção
 Check station	Verificar estação
-Noise floor, ADC level and reference stations per band, with plain advice on gain, filters and antenna placement	Piso de ruído, nível do ADC e estações de referência por banda, com conselhos claros sobre ganho, filtros e colocação da antena
 # interference hunter
 Unknown	Desconhecido
 Switching power supply	Fonte chaveada

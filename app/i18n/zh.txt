@@ -2395,7 +2395,6 @@ No carrier found at the frequency given	在给定频率上没有找到载波
 What to do	怎么做
 ADS-B range by direction	按方向的 ADS-B 作用距离
 Check station	检查电台
-Noise floor, ADC level and reference stations per band, with plain advice on gain, filters and antenna placement	按频段显示底噪、ADC 电平和参考电台，并对增益、滤波器和天线位置给出清晰建议
 Unknown	未知
 Switching power supply	开关电源
 LED lamp or driver	LED灯或驱动器
@@ -4119,17 +4118,7 @@ pilots	导频
 Channels that nobody is using (from the last scan), spaced so the pilots do not clash: not within 20 MHz of a transmitter, at least 37 MHz apart. Channels never measured are not offered: scan first.	无人使用的信道（来自上次扫描），间隔设计为避免导频冲突：距发射台不小于 20 MHz，彼此至少相隔 37 MHz。从未测量过的信道不提供：请先扫描。
 Scan first.	请先扫描。
 No free channel found.	未找到空闲信道。
-Search the tools	搜索工具
-No tool matches	没有匹配的工具
-Analysis and measurement	分析与测量
-Scanning and hunting	扫描与查找
-Propagation and planning	传播与规划
-Satellites and scheduling	卫星与计划
-Voice, messages and archives	语音、消息与存档
-Data feeds and network	数据推送与网络
-Automation and extending	自动化与扩展
 Transmit and generate	发射与生成
-Calibration and hardware	校准与硬件
 Plugin store...	插件商店...
 Browse, install and update plugins from the signed plugin registry. Nothing is fetched until you ask.	浏览、安装和更新来自签名插件注册表的插件。在您操作之前不会获取任何内容。
 Screen arrangement	屏幕布局
@@ -8208,7 +8197,6 @@ Recent voice clips	最近语音片段
 Reception doctor	接收诊断
 Reception map (paths coloured by SNR red to green, shaded: night, orange line: terminator, yellow dot: sub-solar point)	接收地图（路径按 SNR 从红到绿着色，阴影：夜晚，橙线：晨昏线，黄点：日下点）
 Recognise a transmitter by its RF fingerprint, even when it sends only a carrier (a repeater keying up). Tune to the station, press Watch, then Capture.	通过 RF 指纹识别发射机，即使它只发载波（中继台开机）。调到该台，按「监视」，再按「捕获」。
-Recognise an individual transmitter by its RF fingerprint (carrier offset, key-up transient, pilot, spurs), also when it sends only a carrier. Logs every transmission.	通过 RF 指纹（载波偏移、按键瞬态、导频、杂散）识别单个发射机，即使它只发载波也可以。记录每次发射。
 Recognises a regular 100 / 120 Hz impulse train (lamp dimmers, chargers, power lines) and leaves it out of the count.	识别规律的 100 / 120 Hz 脉冲串（灯具调光器、充电器、电力线）并将其排除在计数之外。
 Record IQ saves the raw signal to a file for later playback.	「录制 IQ」把原始信号存为文件供以后回放。
 Record audio (WAV)	录制音频（WAV）
@@ -9919,7 +9907,6 @@ Whole span of the radio	电台的整个频段
 Whole span of the radio (default)	电台的整个频段（默认）
 Whole span: one button sweeps everything this radio can tune, with an automatic step and dwell.	整个频段：一个按钮扫遍此电台能调谐的所有内容，自动步进和驻留。
 Whole-span carrier detector	全频段载波检测器
-Why is nothing decoding? Checks overload, level, offset, bandwidth, interferers, drops and the mode from the live signal, with one-click fixes	为什么没有解码？检查过载、电平、偏移、带宽、干扰、丢包和来自实时信号的模式，并一键修复
 Why this gain?	为什么是这个增益？
 WiFi is receive only: this radio never transmits WiFi.	WiFi 仅接收：此电台从不发送 WiFi。
 Wide spans (over 150 MHz) get wider bins and a short dwell that suit the radio; narrow bands keep the values under Advanced.	宽频段（超过 150 MHz）使用更宽的频率分辨单元和更短的驻留时间，以适应电台性能；窄频段则沿用「高级」中的设置。

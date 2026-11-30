@@ -64,6 +64,13 @@ void mapCornerButtons(adsbmap::View& map, bool& follow, const char* tileNote) {
     adsbmap::tileControls(tileNote);
 }
 
+void helpHint(const char* label, const char* longText) {
+    ImGui::TextDisabled("%s", label);
+    ImGui::SameLine(0, 4 * gUi);
+    ImGui::TextDisabled("(?)");
+    if (ImGui::IsItemHovered()) wrapTooltip(380 * gUi, longText);
+}
+
 void wrapTooltip(float width, const char* text) {
     ImGui::BeginTooltip();
     ImGui::PushTextWrapPos(width);

@@ -2429,7 +2429,6 @@ No carrier found at the frequency given	A megadott frekvencián nem található 
 What to do	Mit tegyél
 ADS-B range by direction	ADS-B hatótáv irányonként
 Check station	Állomás ellenőrzése
-Noise floor, ADC level and reference stations per band, with plain advice on gain, filters and antenna placement	Zajszint, ADC-szint és referenciaadók sávonként, egyszerű tanácsokkal az erősítésről, szűrőkről és az antenna helyéről
 # interference hunter
 Unknown	Ismeretlen
 Switching power supply	Kapcsolóüzemű tápegység

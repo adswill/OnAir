@@ -846,7 +846,8 @@ int memorySelfTest(App& a);                        // memory_selftest.cpp: --mem
 void memoryDev(int what);                          // memory_ui.cpp: --memdev (screenshots)
 void memoryQuickBar(App& a);                       // memory_lists_ui.cpp: the starred memories of the switched-on lists as one row of buttons (every mode)
 void memoryToolbarButton(App& a);                  // memory_ui.cpp: the same quick list as a small "M" button with a pop-up (the classic toolbar)
-void memoryMenu(App& a);                           // memory_ui.cpp: the "M" menu of the menu bar: open, store, the favourites and the ten most recent
+void serverToolItems(App& a);                       // ui2_shell.cpp: the Feeds and network submenu of the Server menu (data feeds, EchoLink, Wireshark, LAN swarm, Integrations)
+void memoryMenu(App& a, bool altE = true);                           // memory_ui.cpp: the "M" menu of the menu bar: open, store, the favourites and the ten most recent
 double generalListenHz(const App& a);
 void generalSetListenHz(App& a, double hz);       // general_ui.cpp: move the listening frequency (SDR++: the VFO inside the captured band, else the radio)
 void amFindPanel(App& a);                    // am_find_ui.cpp: find the AM signals of the span, listen, Auto

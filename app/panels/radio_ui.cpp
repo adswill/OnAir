@@ -6,6 +6,7 @@
 // saved per radio (app_state.cpp: syncRadioSettings / saveRadioSettings) and reach a running radio at once (a retune); one that takes
 // effect when the radio is opened restarts a running receiver. A value set back to its default is dropped, so the driver does what it always did.
 #include "../app.h"
+#include "../ui/ui_common.h"
 #include "dect2/source/converter.h"
 #include "dect2/selfcal/selfcal.h"
 #include "dect2/selfcal/ppmcal.h"
@@ -281,9 +282,7 @@ bool calibrateDialog(App& a, const DeviceInfo& d) {
     ImGui::SetNextWindowSize(ImVec2(470 * gUi, 0), ImGuiCond_Appearing);
     bool keep = true;
     if (!ImGui::BeginPopupModal(trw("Frequency calibration"), &keep, ImGuiWindowFlags_AlwaysAutoResize)) return false;
-    ImGui::PushTextWrapPos(450 * gUi);
-    ImGui::TextDisabled("%s", tr("Measures how far this radio's clock is off against a signal of known frequency and sets the ppm correction for this radio. Let the radio warm up for about 10 minutes first."));
-    ImGui::PopTextWrapPos();
+    helpHint(tr("Measure this radio's clock error"), tr("Measures how far this radio's clock is off against a signal of known frequency and sets the ppm correction for this radio. Let the radio warm up for about 10 minutes first."));
     const bool conv = converterFromRadio(a.tune.radio).active;
     bool hasPpm = false;
     for (const auto& r : d.settings) if (r.key == "ppm") hasPpm = true;

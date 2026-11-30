@@ -204,20 +204,32 @@ void statusBar(App& a) {
     // a radio on the network: the samples that did not arrive (the connection dropped and came back, or the receiver was too slow)
     if (a.engine.running() && a.devIdx >= 0 && a.devIdx < (int)a.devices.size() && a.devices[a.devIdx].kind == DeviceInfo::Native &&
         (a.devices[a.devIdx].board == "rtltcp" || a.devices[a.devIdx].board == "spyserver" || a.devices[a.devIdx].board == "sdrpp" || a.devices[a.devIdx].board == "iqstream")) {
+        // one chip; the details (rate, header, underruns) are in its tooltip
+        std::vector<std::string> det;
+        bool warn = false;
+        char b[256];
         const uint64_t lost = a.engine.droppedSamples();
-        if (lost) ImGui::TextColored(pal::warnAmber(), tr("Network radio: %llu samples lost (underruns)"), (unsigned long long)lost);
+        if (lost) { warn = true; snprintf(b, sizeof b, tr("Network radio: %llu samples lost (underruns)"), (unsigned long long)lost); det.push_back(b); }
         IqStreamState iq;
         if (a.devices[a.devIdx].board == "iqstream" && iqStreamState(a.devices[a.devIdx].nativeArgs, iq)) {
-            if (iq.header) ImGui::TextColored(pal::okGreen(), tr("IQ stream: %.6f MHz, %.6g Msps, %d-bit, %.1f Mbit/s"), iq.centreHz / 1e6, iq.rateHz / 1e6, iq.bits, iq.mbitPerSec);
-            else ImGui::TextColored(iq.mbitPerSec > 0 ? pal::okGreen() : pal::warnAmber(), tr("IQ stream without a header: taken as %.6g Msps, %d-bit; %.1f Mbit/s arrive"), iq.rateHz / 1e6, iq.bits, iq.mbitPerSec);
-            if (iq.lostSamples) { ImGui::SameLine(); ImGui::TextColored(pal::warnAmber(), tr("%llu samples of the stream lost"), (unsigned long long)iq.lostSamples); }
+            if (iq.header) snprintf(b, sizeof b, tr("IQ stream: %.6f MHz, %.6g Msps, %d-bit, %.1f Mbit/s"), iq.centreHz / 1e6, iq.rateHz / 1e6, iq.bits, iq.mbitPerSec);
+            else { if (!(iq.mbitPerSec > 0)) warn = true; snprintf(b, sizeof b, tr("IQ stream without a header: taken as %.6g Msps, %d-bit; %.1f Mbit/s arrive"), iq.rateHz / 1e6, iq.bits, iq.mbitPerSec); }
+            det.push_back(b);
+            if (iq.lostSamples) { warn = true; snprintf(b, sizeof b, tr("%llu samples of the stream lost"), (unsigned long long)iq.lostSamples); det.push_back(b); }
         }
         RtlTcpThroughput tp;
         if (a.devices[a.devIdx].board == "rtltcp" && rtlTcpThroughput(a.devices[a.devIdx].nativeArgs, tp)) {
             const bool slow = tp.askedHz > 0 && tp.achievedHz < tp.askedHz * 0.95;
-            ImGui::TextColored(slow ? pal::warnAmber() : pal::okGreen(), tr("rtl_tcp: %.1f Mbit/s, %.2f of %.2f Msps"), tp.mbitPerSec, tp.achievedHz / 1e6, tp.askedHz / 1e6);
-            if (tp.lostBytes) { ImGui::SameLine(); ImGui::TextColored(pal::warnAmber(), tr("%llu bytes lost"), (unsigned long long)tp.lostBytes); }
-            if (slow) { ImGui::SameLine(); ImGui::TextColored(pal::warnAmber(), "%s", tr("less than asked: the network or the server is the limit (8-bit IQ needs 16 Mbit/s per Msps; Wi-Fi often gives 100-300)")); }
+            if (slow) warn = true;
+            snprintf(b, sizeof b, tr("rtl_tcp: %.1f Mbit/s, %.2f of %.2f Msps"), tp.mbitPerSec, tp.achievedHz / 1e6, tp.askedHz / 1e6); det.push_back(b);
+            if (tp.lostBytes) { warn = true; snprintf(b, sizeof b, tr("%llu bytes lost"), (unsigned long long)tp.lostBytes); det.push_back(b); }
+            if (slow) det.push_back(tr("less than asked: the network or the server is the limit (8-bit IQ needs 16 Mbit/s per Msps; Wi-Fi often gives 100-300)"));
+        }
+        ImGui::TextColored(warn ? pal::warnAmber() : pal::okGreen(), "%s", warn ? tr("Network radio: check") : tr("Network radio: ok"));
+        if (ImGui::IsItemHovered() && !det.empty()) {
+            std::string tip;
+            for (const std::string& d : det) tip += (tip.empty() ? "" : "\n") + d;
+            ImGui::SetTooltip("%s", tip.c_str());
         }
     }
     // flowEnd(): the last group of the status line wraps too

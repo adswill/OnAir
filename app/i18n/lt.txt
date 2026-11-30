@@ -2443,7 +2443,6 @@ No carrier found at the frequency given	Nurodytu dažniu nešlio nerasta
 What to do	Ką daryti
 ADS-B range by direction	ADS-B nuotolis pagal kryptį
 Check station	Tikrinti stotį
-Noise floor, ADC level and reference stations per band, with plain advice on gain, filters and antenna placement	Triukšmo lygis, ADC lygis ir etaloninės stotys pagal juostas su aiškiais patarimais dėl stiprinimo, filtrų ir antenos vietos
 # interference hunter
 Unknown	Nežinoma
 Switching power supply	Impulsinis maitinimo šaltinis

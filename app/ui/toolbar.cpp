@@ -5,6 +5,7 @@
 // classic bar and the side panels, and the tuning helpers (tuneFreq, spectrumTune, the second-mode control) live here.
 // The source, rig windows, status bar and mode selection are in toolbar_source.cpp, toolbar_rig.cpp, statusbar.cpp and mode_select.cpp.
 #include "../app.h"
+#include "ui_common.h"
 #include "dect2/dsp/gpu_policy.h"
 #include "touch.h"
 #include "panel_layout.h"
@@ -328,7 +329,7 @@ static void toolbarGain(App& a, bool vertical, bool running, bool& retune) {
         else panel::subHeading(tr("Antenna power"));
         if (ImGui::Checkbox(tr("Bias-tee (antenna power)"), &a.tune.biasTee)) { retune = true; saveBiasTee(a); }
         if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) ImGui::SetTooltip("%s", tr("Sends DC power up the antenna cable for an active antenna or LNA (e.g. a GNSS patch antenna). Leave it off with a passive antenna, and never with a DC short in the antenna path (some antennas, splitters or filters): it can damage the radio."));
-        if ((a.family == 12 || a.family == 150) && !a.tune.biasTee) { ImGui::PushTextWrapPos(0); ImGui::TextDisabled("%s", tr("Most GNSS antennas are active and need this on.")); ImGui::PopTextWrapPos(); }
+        if ((a.family == 12 || a.family == 150) && !a.tune.biasTee) helpHint(tr("GNSS antennas"), tr("Most GNSS antennas are active and need this on."));
     }
     if (vertical) radioSettingsUi(a, true);   // radio_ui.cpp: the selected radio's own settings (frequency correction, notch filters, ...); a one-line bar has its button elsewhere
 }

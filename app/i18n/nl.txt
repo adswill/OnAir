@@ -2443,7 +2443,6 @@ No carrier found at the frequency given	Geen draaggolf gevonden op de opgegeven 
 What to do	Wat te doen
 ADS-B range by direction	ADS-B-bereik per richting
 Check station	Station controleren
-Noise floor, ADC level and reference stations per band, with plain advice on gain, filters and antenna placement	Ruisvloer, ADC-niveau en referentiezenders per band, met duidelijk advies over versterking, filters en antenneplaatsing
 # interference hunter
 Unknown	Onbekend
 Switching power supply	Schakelende voeding

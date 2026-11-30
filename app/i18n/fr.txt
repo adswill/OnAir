@@ -2443,7 +2443,6 @@ No carrier found at the frequency given	Aucune porteuse trouvée à la fréquenc
 What to do	Que faire
 ADS-B range by direction	Portée ADS-B par direction
 Check station	Vérifier la station
-Noise floor, ADC level and reference stations per band, with plain advice on gain, filters and antenna placement	Plancher de bruit, niveau du CAN et stations de référence par bande, avec des conseils clairs sur le gain, les filtres et l'emplacement de l'antenne
 # interference hunter
 Unknown	Inconnu
 Switching power supply	Alimentation à découpage

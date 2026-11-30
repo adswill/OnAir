@@ -325,10 +325,6 @@ void sideToolsBody(App& a) {
     tool("Search everything heard", a.heardOpen, N_("One box for a call sign, ICAO address, MMSI or frequency, across the history of every mode"));
     tool("Insights", a.insightOpen, N_("What your decodes show: who hears you, antenna pattern, APRS health, talkgroup busy hours, trunk load, automatic pages, overdue broadcasts"));
     tool("My station", a.stationOpen, N_("Your radios and antennas, entered once: modes pick the right ones and the mode list shows what can be received"));
-    tool("Reception doctor", a.doctorOpen, N_("Why is nothing decoding? Checks overload, level, offset, bandwidth, interferers, drops and the mode from the live signal, with one-click fixes"));
-    tool("RF fingerprint", a.rfFpOpen, N_("Recognise an individual transmitter by its RF fingerprint (carrier offset, key-up transient, pilot, spurs), also when it sends only a carrier. Logs every transmission."));
-    tool("Station health", a.stationHealthOpen, N_("Noise floor, ADC level and reference stations per band, with plain advice on gain, filters and antenna placement"));
-    tool("Scanner (highly experimental)", a.scanViewOpen, "HIGHLY EXPERIMENTAL: memories, scan list and tones in one view; steps through them and stops on activity");
     ImGui::Separator();
     themeChoice(a, false);
     accentMenu();
@@ -628,16 +624,11 @@ static void toolMenuItem(App& a, const menugroups::ToolItem& it) {
             tip(tr("A world map: find a position by coordinates or Maidenhead locator, distance and bearing from your location")); break;
         case T::VoiceScout: ImGui::MenuItem(lab, nullptr, &a.voiceScoutOpen); break;
         case T::Sweep: ImGui::MenuItem(lab, nullptr, &a.sweepOpen); break;
-        case T::StationHealth: ImGui::MenuItem(lab, nullptr, &a.stationHealthOpen); break;
         case T::Heard: ImGui::MenuItem(lab, nullptr, &a.heardOpen); break;
         case T::Insights: ImGui::MenuItem(lab, nullptr, &a.insightOpen); break;
         case T::MyStation: ImGui::MenuItem(lab, nullptr, &a.stationOpen); break;
-        case T::Doctor: ImGui::MenuItem(lab, nullptr, &a.doctorOpen); break;
-        case T::RfFp: ImGui::MenuItem(lab, nullptr, &a.rfFpOpen); break;
         case T::WideAll: ImGui::MenuItem(lab, nullptr, &a.wideAllOpen); break;
         case T::Trunking: ImGui::MenuItem(lab, nullptr, &a.trunkPoolOpen); break;
-        case T::Scanner: ImGui::MenuItem(lab, nullptr, &a.scanViewOpen);
-            tip(tr("HIGHLY EXPERIMENTAL: step through a list of frequencies and modes, or a band, and stop on activity")); break;
         case T::Propagation: ImGui::MenuItem(lab, nullptr, &a.propOpen);
             tip(tr("Where a transmitter can be received: predicted SNR on the map from power, frequency, time and the SNR you need. No terrain.")); break;
         case T::AntDesigner: ImGui::MenuItem(lab, nullptr, &a.antdOpen);
@@ -645,9 +636,39 @@ static void toolMenuItem(App& a, const menugroups::ToolItem& it) {
         case T::Rotator: ImGui::MenuItem(lab, nullptr, &a.rotatorOpen); break;
         case T::VoiceKeys: ImGui::MenuItem(lab, nullptr, &a.voiceKeysOpen);
             tip(tr("Your own decryption keys for digital voice (P25, NXDN). Nothing is decrypted without a key you add.")); break;
+        case T::SharedChannels: if (ImGui::MenuItem(lab, nullptr, false, sharedChannelsAvailable(a))) openSharedChannels(a); break;   // the crowd-sourced OnAir-channels data
         case T::Calibrate: if (ImGui::MenuItem(lab)) calibrateFrequencyOpen(a);
             tip(tr("Measure this radio's frequency error (ppm) against an FM station, an ATSC pilot, a time-signal carrier, or by typing what you see")); break;
     }
+}
+
+// The Receive, Decode, Analyse and Advanced menus (app/ui/menu_groups.h holds the table; docs/MENUS-4.9.md). The Server menu's feed items are
+// drawn by mapSendServerMenu() through toolsOfMenu() (map_send.cpp).
+static void toolsOfMenu(App& a, menugroups::Menu m, bool memorySubmenu) {
+    int n = 0;
+    const menugroups::ToolItem* items = menugroups::toolItems(n);
+    for (int i = 0; i < n; i++) if (items[i].menu == m && items[i].sub == menugroups::kTopLevel) {
+        if (items[i].id == menugroups::Tool::Memory && memorySubmenu) memoryMenu(a, false);   // the Memory submenu: panel, store, show as a tab, the quick list
+        else toolMenuItem(a, items[i]);
+    }
+    for (int s = 0; s < menugroups::kNumSubMenus; s++) {
+        if (menugroups::subMenu(s).menu != m) continue;
+        if (!ImGui::BeginMenu(tr(menugroups::subMenu(s).title))) continue;
+        for (int i = 0; i < n; i++) if (items[i].menu == m && items[i].sub == s) toolMenuItem(a, items[i]);
+        {   // stubs of the removed items (one release): one line per distinct text
+            int nm = 0; const menugroups::MovedItem* mv = menugroups::movedItems(nm);
+            for (int i = 0; i < nm; i++) {
+                if (mv[i].menu != m || mv[i].sub != s) continue;
+                bool dup = false; for (int j = 0; j < i; j++) if (mv[j].menu == m && mv[j].sub == s && !strcmp(mv[j].label, mv[i].label)) dup = true;
+                if (!dup) ImGui::MenuItem(tr(mv[i].label), nullptr, false, false);
+            }
+        }
+        ImGui::EndMenu();
+    }
+}
+static void toolMenu(App& a, menugroups::Menu m, menugroups::TopMenu accel) {
+    menuAccelOpen((int)accel, tr(menugroups::menuTitle(m)));
+    if (ImGui::BeginMenu(tr(menugroups::menuTitle(m)))) { toolsOfMenu(a, m, true); ImGui::EndMenu(); }
 }
 
 // the View menu: interface variants, text size, light / high contrast, language, accent, the classic interface
@@ -724,7 +745,6 @@ static void viewMenu(App& a) {
         }
         if (ImGui::BeginMenu(tr("Time"))) { timeDisplayChoice(true); ImGui::EndMenu(); }
         if (ImGui::BeginMenu(tr("Language"))) { languageMenuItems(a); ImGui::EndMenu(); }
-        if (ImGui::MenuItem(tr("Images..."), nullptr, &a.galleryOpen)) savePrefs(a);   // the picture gallery (panels/gallery_ui.cpp); also Tools > Images
         if (ImGui::MenuItem(tr("Controls (keys and mouse) ..."), inputmap::shortcut(inputmap::Action::ControlsWin).c_str(), &inputmap::windowOpen())) {}
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("What the mouse wheel, keys and extra mouse buttons do on the spectrum and waterfall: zoom, tune, pan, step size, shortcuts"));
         ImGui::Separator();
@@ -777,32 +797,6 @@ static void viewMenu(App& a) {
         }
         if (ImGui::MenuItem(tr("Full screen"), inputmap::shortcut(inputmap::Action::Fullscreen).c_str(), gWindow && glfwGetWindowMonitor(gWindow))) toggleFullscreen();
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", inputmap::tip(tr("Fill the display, hiding the taskbar (F11 or Alt+Enter). The same shortcut leaves it."), inputmap::Action::Fullscreen).c_str());
-        ImGui::EndMenu();
-    }
-    menuAccelOpen((int)menugroups::TopMenu::Tools, tr("Tools"));
-    if (ImGui::BeginMenu(tr("Tools"))) {
-        // grouped: the table is app/ui/menu_groups.h; a search entry filters across all groups (docs/MENUS-4.0.md)
-        static char q[64] = "";
-        ImGui::SetNextItemWidth(220 * gUi);
-        ImGui::InputTextWithHint("##toolsearch", tr("Search the tools"), q, sizeof q);
-        ImGui::Separator();
-        if (ImGui::MenuItem(tr("Shared channel list"), nullptr, false, sharedChannelsAvailable(a))) openSharedChannels(a);   // the crowd-sourced OnAir-channels data
-        ImGui::Separator();
-        int n = 0;
-        const menugroups::ToolItem* items = menugroups::toolItems(n);
-        if (*q) {
-            bool any = false;
-            for (int i = 0; i < n; i++) if (menugroups::matchesQuery(tr(items[i].label), q)) { toolMenuItem(a, items[i]); any = true; }
-            if (!any) ImGui::TextDisabled("%s", tr("No tool matches"));
-        } else {
-            for (int i = 0; i < n; i++) if (items[i].group == menugroups::kTopLevel) toolMenuItem(a, items[i]);
-            ImGui::Separator();
-            for (int g = 0; g < menugroups::kNumToolGroups; g++) {
-                if (!ImGui::BeginMenu(tr(menugroups::toolGroupTitle(g)))) continue;   // hover the title: the next list opens beside it
-                for (int i = 0; i < n; i++) if (items[i].group == g) toolMenuItem(a, items[i]);
-                ImGui::EndMenu();
-            }
-        }
         ImGui::EndMenu();
     }
 }
@@ -942,11 +936,15 @@ static void fullMenus(App& a) {
         ImGui::EndMenu();
     }
     viewMenu(a);
+    if (gAltMenu == menugroups::TopMenu::Memory) gAltMenu = menugroups::TopMenu::Receive;   // Alt+E: Memory is inside Receive in this menu bar
     const float mx0 = ImGui::GetCursorScreenPos().x, my0 = ImGui::GetWindowPos().y, my1 = my0 + ImGui::GetWindowHeight();
-    memoryMenu(a);
+    toolMenu(a, menugroups::Menu::Receive, menugroups::TopMenu::Receive);
     const float mx1 = ImGui::GetCursorScreenPos().x;
-    tourMark("memory", ImVec2(mx0, my0), ImVec2(mx1, my1));
+    tourMark("memory", ImVec2(mx0, my0), ImVec2(mx1, my1));   // the tour's Memory step points at the Receive menu, which holds Memory
+    toolMenu(a, menugroups::Menu::Decode, menugroups::TopMenu::Decode);
+    toolMenu(a, menugroups::Menu::Analyse, menugroups::TopMenu::Analyse);
     mapSendServerMenu(a);
+    toolMenu(a, menugroups::Menu::Advanced, menugroups::TopMenu::Advanced);
     if (gAltMenu == menugroups::TopMenu::Settings) { settingsOpen() = !settingsOpen(); gAltMenu = menugroups::TopMenu::None; }   // Alt+S
     if (ImGui::MenuItem(tr("Settings"), inputmap::shortcut(inputmap::Action::OpenSettings).c_str())) settingsOpen() = !settingsOpen();   // a window of its own, not a submenu (Ctrl+, by default; the menu shows the user's key)
     const float sx1 = ImGui::GetCursorScreenPos().x;
@@ -954,8 +952,6 @@ static void fullMenus(App& a) {
     const float hx0 = ImGui::GetCursorScreenPos().x;
     menuAccelOpen((int)menugroups::TopMenu::Help, tr("Help"));
     if (ImGui::BeginMenu(tr("Help"))) {
-        if (ImGui::MenuItem(tr("Credits"))) { a.creditsOpen = true; a.creditsTab = 0; }
-        ImGui::Separator();
         if (ImGui::BeginMenu(tr("Setup and lessons"))) {
             if (ImGui::MenuItem(tr("Run setup again"))) setupWizardOpen(a);
             if (ImGui::MenuItem(tr("Lessons"))) a.lessonsOpen = true;
@@ -971,7 +967,6 @@ static void fullMenus(App& a) {
             ImGui::EndMenu();
         }
         if (ImGui::MenuItem(tr("Get me listening"))) listenWizardOpen(a);
-        if (ImGui::MenuItem(tr("Guided tour"))) tourStart(a);
         ImGui::Separator();
         if (ImGui::MenuItem(tr("Documentation"))) dect2::openUrl("https://on-air.dev/docs/");
         if (ImGui::MenuItem(tr("Troubleshooting"))) dect2::openUrl("https://on-air.dev/docs/troubleshooting/");
@@ -1246,6 +1241,8 @@ void displayControls(App& a, bool wide) {
 }
 
 }  // namespace ui2
+
+void serverToolItems(App& a) { ui2::toolsOfMenu(a, menugroups::Menu::Server, false); }   // the feeds submenu of the Server menu (map_send.cpp)
 
 void menuAccelOpen(int menu, const char* popupId) {   // #596: the popup id is the same string BeginMenu gets, in the same ID stack
     if (menu <= 0 || (int)ui2::gAltMenu != menu) return;
