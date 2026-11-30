@@ -610,7 +610,7 @@ void tab(App& a) {
     kit::modeHeader({16, "ACARS", live(a) ? 1 : a.engine.running() ? 2 : 0, -1000.f, a.freqMhz * 1e6});
     kit::modeNav("acarsv", S.viewMode, {{tr("Live"), 0}, {tr("Tracks"), 4}, {tr("Map"), 1}, {tr("Aircraft"), 2, true}, {tr("Channels"), 3, true}, {tr("Weather"), 7, true}});
     if (S.viewMode == 4) { kit::sessionItems(16, 3, "acars"); return; }
-    if (S.viewMode == 7) { acarsWxView(); return; }
+    if (S.viewMode == 7) { acarsWxView(a); return; }
     if (S.viewMode == 0) messageView(a);
     else if (S.viewMode == 1) mapView(a);
     else if (S.viewMode == 2) aircraftView(a);

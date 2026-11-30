@@ -668,7 +668,7 @@ void tab(App& a) {
     loadState();
     kit::modeHeader({27, "VDL2", live(a) ? 1 : a.engine.running() ? 2 : 0, -1000.f, a.freqMhz * 1e6});
     kit::modeNav("vdl2v", S.viewMode, {{tr("Live"), 0}, {tr("Tracks"), 5}, {tr("Map"), 1}, {tr("Aircraft"), 2, true}, {tr("Ground stations"), 3, true}, {tr("Channels"), 4, true}, {tr("Weather"), 9, true}});
-    if (S.viewMode == 9) { acarsWxView(); return; }
+    if (S.viewMode == 9) { acarsWxView(a); return; }
     if (S.viewMode == 5) { kit::sessionItems(27, 3, "vdl2"); return; }
     if (S.viewMode == 0) messageView(a);
     else if (S.viewMode == 1) mapView(a);
