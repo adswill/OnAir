@@ -102,14 +102,27 @@ test("GitHub code exchange: the token is used once for /user and not returned", 
   const gh = async (url, init) => {
     calls.push({ url, init });
     if (url.endsWith("/access_token")) return Response.json({ access_token: "ghu_secret", expires_in: 28800, refresh_token: "ghr_secret", token_type: "bearer" });
-    if (url.endsWith("/user")) return Response.json({ id: 99, login: "alice" });
+    if (url.endsWith("/user")) return Response.json({ id: 99, login: "alice", created_at: "2020-01-02T03:04:05Z", public_repos: 3, followers: 4 });
     return new Response("no", { status: 404 });
   };
   const u = await githubUser(gh, "cid", "csecret", "code123", "https://map.on-air.dev/auth/callback");
-  assert.deepEqual(u, { id: 99, login: "alice" });
+  assert.deepEqual(u, { id: 99, login: "alice", createdAt: Date.parse("2020-01-02T03:04:05Z"), activity: 7 });
   assert.equal(calls.length, 2);
   assert.equal(JSON.parse(calls[0].init.body).redirect_uri, "https://map.on-air.dev/auth/callback");
   assert.ok(!JSON.stringify(u).includes("ghu_") && !JSON.stringify(u).includes("ghr_"));
   await assert.rejects(githubUser(gh, "cid", "cs", "bad code!", "x"));
   await assert.rejects(githubUser(async () => Response.json({ error: "bad_verification_code" }), "cid", "cs", "code123", "x"), /bad_verification_code/);
+});
+
+test("GitHub account age and activity: a missing or bad created_at gives null, not a guess", async () => {
+  const fake = (user) => async (url) => {
+    if (url.endsWith("/access_token")) return Response.json({ access_token: "ghu_x" });
+    return Response.json({ id: 5, login: "bob", ...user });
+  };
+  const none = await githubUser(fake({}), "cid", "cs", "code123", "x");
+  assert.equal(none.createdAt, null);
+  assert.equal(none.activity, 0);
+  const junk = await githubUser(fake({ created_at: "not a date", public_repos: "x", followers: -2 }), "cid", "cs", "code123", "x");
+  assert.equal(junk.createdAt, null);
+  assert.equal(junk.activity, 0);
 });
