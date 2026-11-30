@@ -3543,6 +3543,9 @@ if(DECT2_BUILD_TESTS)
   add_executable(test_scan_spur_comb tests/scan/test_spur_comb.cpp ${DECT2_SCAN_SRC})   # scan: spur database and comb detector
   target_include_directories(test_scan_spur_comb PRIVATE core/include)
   add_test(NAME scan_spur_comb COMMAND test_scan_spur_comb)
+  add_executable(test_scan_learn tests/scan/test_scan_learn.cpp ${DECT2_SCAN_SRC})   # scan: self-learning engine (noise model, activity, mode prior, pairs, persistence)
+  target_include_directories(test_scan_learn PRIVATE core/include)
+  add_test(NAME scan_learn COMMAND test_scan_learn)
   add_executable(test_propnotify tests/propopen/test_propnotify.cpp)   # propagation beacon openings: start / end with hysteresis
   target_link_libraries(test_propnotify PRIVATE dect2core)
   add_test(NAME propnotify COMMAND test_propnotify)
