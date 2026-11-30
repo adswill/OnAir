@@ -7,6 +7,7 @@
 #include "dect2/dsp/fftutil.h"
 #include "dect2/dsp/dsp_compat.h"
 #include "dect2/dsp/exact_resampler.h"
+#include "dect2/atv/atv_soundgate.h"
 #include <algorithm>
 #include <cmath>
 #include <cstring>
@@ -260,6 +261,7 @@ struct AtvSound::Impl {
     double envSum = 0, envSq = 0, devMax = 0, audSq = 0, meanSum = 0, fSq = 0; size_t statN = 0, audN = 0, meanN = 0;
     double envEma = 0;                       // AM: the carrier level the envelope is divided by
     float gain = 0;                          // fade in and out with the carrier
+    AtvSoundGate gate;                       // FM: noise gate and click suppressor on the audio (atv_soundgate.h)
     std::vector<float> t1i, t1q, t2i, t2q, t3i, t3q, aud, disc, zero, mi, mq;
     double deemX1 = 0;
     std::vector<cf32> rin, rout;
@@ -279,6 +281,8 @@ void AtvSound::configure(double fs) {
     s.d3 = std::max(1, (int)std::lround(s.fs2 / 50e3));
     s.s3.design(lowpass(15e3, 22e3, s.fs2, 50, 301), s.d3);
     s.rsOk = s.rs.configure(s.fs2 / s.d3, 48000.0);                 // exact ratio, whatever the radio's rate
+    s.gate.configure(s.fs2);
+    s.gate.setGateOn(gate_);
     reset();
 }
 
@@ -286,6 +290,11 @@ void AtvSound::setAm(bool on, double depth) {
     if (on == am_ && depth == amDepth_) return;
     am_ = on; amDepth_ = depth > 0.05 ? depth : 0.8;
     if (p_) p_->envEma = 0;
+}
+
+void AtvSound::setGate(bool on) {
+    gate_ = on;
+    if (p_) p_->gate.setGateOn(on);
 }
 
 void AtvSound::setSystem(double devKhz, double preEmphUs) {
@@ -304,6 +313,7 @@ void AtvSound::reset() {
     s.envSum = s.envSq = s.devMax = s.audSq = s.meanSum = s.fSq = 0; s.statN = s.audN = s.meanN = 0;
     s.envEma = 0;
     s.gain = 0;
+    s.gate.reset();
     present_ = false; devKhz_ = 0; levelDb_ = -120; trim_ = 0;
     setSystem(s.devHz / 1e3, s.tauUs);
 }
@@ -395,6 +405,8 @@ void AtvSound::process(const cf32* x, size_t n, std::vector<float>& out) {
         s.deemX1 = xin;
         s.aud[j] = (float)s.deemY;
     }
+    // FM only: the noise gate and click suppressor run on the audio, with the raw discriminator (full deviation = 1) as the noise estimate
+    if (!am_) s.gate.process(s.aud.data(), disc.data(), n2, 1.0 / s.devHz);
     std::vector<float>& zero = s.zero;
     zero.assign(n2, 0.f);
     s.t3i.resize(n2 / (size_t)s.d3 + 4); s.t3q.resize(s.t3i.size());
