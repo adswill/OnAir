@@ -97,6 +97,26 @@ void GnssReceiver::Impl::applyFix(double S, bool solved, GnssSolution& sl, std::
         solveVelocity(sl, obs, meas, idx);
         runKalman(S, sl, obs);
         fix.fixCount = (uint32_t)(++fixCount);
+        // the tracked sky for the GSV sentences: every channel, its azimuth and elevation when the ephemeris or almanac and the position give them
+        fix.trackedSky.clear();
+        for (auto& tr : trackers) {
+            if (fix.trackedSky.size() >= 64) break;
+            GnssSkySat k;
+            k.sys = tr->sys; k.prn = tr->prn;
+            const int key = keyOf(tr->sys, tr->prn, tr->fcn);
+            const SatNav& s = navOf(tr->sys, key);
+            const SolInfo& si = solOf(tr->sys, key);
+            if (fix.valid && s.hasEph) {
+                double pos[3], az, el;
+                if (tr->sys == GnssGlonass) gloEphemerisState(gloEph[key], gpsToGloTod(fix.gpsTow), pos, nullptr, nullptr);
+                else gpsEphemerisState(s.eph, fix.gpsTow - (tr->sys == GnssBeidou ? kBdtGpsSeconds : 0.0), pos, nullptr);
+                azElFromEcef(fix.ecef, pos, &az, &el);
+                k.hasAzEl = true; k.azDeg = (float)az; k.elDeg = (float)el;
+            } else if (si.has) { k.hasAzEl = true; k.azDeg = si.az; k.elDeg = si.el; }
+            k.cn0 = tr->cn0();
+            k.used = si.used && fix.valid;
+            fix.trackedSky.push_back(k);
+        }
         if (Feeds::get().wantGnss()) Feeds::get().gnss(fix);
         if (automation::wants(automation::FGnss) && fix.valid && (fix.fixCount % 10) == 1) {   // the automations: about every tenth fix
             automation::Event ev("gnss.fix");

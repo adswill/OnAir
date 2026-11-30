@@ -94,6 +94,7 @@ std::string gnssVtg(const GnssFix& f);
 std::string gnssGga(const GnssFix& f);
 // GSA sentences (the satellites in the fix, DOPs), one per system when several are used; the sentences joined, empty without a fix
 std::string gnssGsa(const GnssFix& f);
+std::string gnssGsv(const GnssFix& f);
 std::string bleJson(const std::string& mac, const std::string& name, float rssi);
 // kind: "lora", "meshtastic", "meshcore", "lorawan", ... extra: more JSON object fields without braces (may be empty)
 std::string loraJson(const char* kind, const std::string& hex, float snrDb, double freqHz, int sf, const std::string& extra);
