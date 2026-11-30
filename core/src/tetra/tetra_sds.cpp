@@ -12,6 +12,19 @@ namespace dect2::tetra {
 namespace {
 uint64_t take(const Bits& b, size_t& p, int n) { uint64_t v = 0; for (int i = 0; i < n; i++) v = v << 1 | (b[p++] & 1); return v; }
 void put(Bits& b, uint64_t v, int n) { for (int i = n - 1; i >= 0; i--) b.push_back((uint8_t)((v >> i) & 1)); }
+// a payload whose layout is not decoded: the PID, the bit count and the n bits from `at` as hex bytes (the last byte padded with zero bits)
+std::string pidHex(const Bits& b, size_t at, size_t n, int pid) {
+    char head[48]; snprintf(head, sizeof head, "PID 0x%02X, %zu bits: ", (unsigned)pid, n);
+    std::string s = head;
+    size_t q = at;
+    for (size_t i = 0; i < n; i += 8) {
+        const size_t k = std::min<size_t>(8, n - i);
+        const unsigned v = (unsigned)take(b, q, (int)k) << (8 - k);
+        char h[8]; snprintf(h, sizeof h, i ? " %02X" : "%02X", v);
+        s += h;
+    }
+    return s;
+}
 int64_t signedOf(uint64_t v, int n) { return (v & (1ull << (n - 1))) ? (int64_t)v - (int64_t)(1ull << n) : (int64_t)v; }
 const int kErrM[8] = {2, 20, 200, 2000, 20000, 200000, 1000000, -1};   // position error upper bounds (code 7 unknown)
 double speedOf(int k) { return k <= 28 ? (double)k : k == 127 ? -1.0 : 16.0 * std::pow(1.038, k - 13); }
@@ -201,9 +214,12 @@ bool parseSdsData(const Bits& b, SdsMsg& o) {
     if (o.dataType == 3 && len >= 8) {
         o.pid = (int)take(b, p, 8);
         const size_t rest = len - 8;
+        const size_t payloadAt = p;
+        bool decoded = false;
         if (o.pid == 0x0A && rest >= 2) {
             SdsMsg lip;
             if (parseLip(b, p, p + rest, lip) && (lip.hasPos || lip.lipPdu == 1)) {
+                decoded = true;
                 o.kind = lip.hasPos ? "location" : "status / data";
                 o.lipPdu = lip.lipPdu; o.shape = lip.shape; o.hasPos = lip.hasPos; o.lat = lip.lat; o.lon = lip.lon; o.posErrorM = lip.posErrorM; o.speedKmh = lip.speedKmh;
                 o.headingDeg = lip.headingDeg; o.timeElapsed = lip.timeElapsed; o.reason = lip.reason;
@@ -219,7 +235,10 @@ bool parseSdsData(const Bits& b, SdsMsg& o) {
             std::string t;
             for (size_t i = 0; i + 8 <= rest - 8; i += 8) { const char c = (char)take(b, p, 8); t += c >= 32 || c == '\n' ? c : '.'; }
             o.kind = "text"; o.text = t;
+            decoded = true;
         }
+        // any other protocol identifier, or a payload that did not decode: the raw bits as hex, not dots
+        if (!decoded && rest > 0) o.text = pidHex(b, payloadAt, rest, o.pid);
     }
     return true;
 }
