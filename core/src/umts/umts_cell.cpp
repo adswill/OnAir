@@ -219,6 +219,7 @@ std::vector<UmtsCell> searchBlock(const cf32* x2, size_t n, double maxCfoHz, int
             const umts::BchInfo& bi = parser.info();
             if (bi.haveMib) { cell.mcc = bi.mcc; cell.mnc = bi.mnc; cell.mncDigits = bi.mncDigits; }
             if (bi.haveSib3) cell.cellIdentity = bi.cellIdentity;
+            if (bi.haveSib1) cell.cnDomains = bi.cnDomains;
         }
         bool dup = false;
         for (auto& f : found) if (f.scramblingCode == cell.scramblingCode) dup = true;

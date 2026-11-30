@@ -4,7 +4,9 @@
 #include "dect2/umts/umts_bch.h"
 #include <algorithm>
 #include <cmath>
+#include <cstdio>
 #include <cstring>
+#include <string>
 
 namespace dect2 {
 namespace umts {
@@ -83,7 +85,7 @@ bool bchDecode(const float* soft, uint8_t* tb) {
 
 namespace {
 struct PutB { std::vector<uint8_t>& v; void put(uint32_t x, int n) { for (int i = n - 1; i >= 0; i--) v.push_back((x >> i) & 1); } };
-struct GetB { const uint8_t* p; int pos, n; int get(int k) { int v = 0; for (int i = 0; i < k && pos < n; i++) v = v << 1 | p[pos++]; return v; } };
+struct GetB { const uint8_t* p; int pos, n; bool shortRead = false; int get(int k) { if (pos + k > n) shortRead = true; int v = 0; for (int i = 0; i < k && pos < n; i++) v = v << 1 | p[pos++]; return v; } };
 std::vector<uint8_t> completeBlock(int type, const std::vector<uint8_t>& sibBits, int sfnPrime) {
     std::vector<uint8_t> v; v.reserve(246); PutB b{v};
     b.put((uint32_t)(sfnPrime & 2047), 11); b.put(9, 4);   // the payload CHOICE: completeSIB is alternative 9
@@ -107,9 +109,8 @@ std::vector<uint8_t> bchMakeMib(int mcc, int mnc, int mncDigits, int valueTag, i
 }
 std::vector<uint8_t> bchMakeSib3(uint32_t cell, int sfnPrime) {
     std::vector<uint8_t> v; PutB b{v};
-    b.put(0, 1);                                 // no extension
-    b.put(0, 1);                                 // sib4indicator
-    b.put(cell >> 16, 12); b.put(cell & 0xFFFF, 16);
+    b.put(0, 1);                                 // sib4indicator: SysInfoType3 has no extension marker, this is its first bit
+    b.put(cell >> 16, 12); b.put(cell & 0xFFFF, 16);   // cellIdentity BIT STRING (SIZE(28)), most significant bit first
     return completeBlock(3, v, sfnPrime);
 }
 
@@ -125,10 +126,44 @@ void BchParser::sib(int type, const std::vector<uint8_t>& bits) {
             info_.mcc = mcc; info_.mnc = mnc; info_.mncDigits = digits; info_.haveMib = true;
         }
     } else if (type == 3) {
-        g.get(1); g.get(1);                                // extension flag, sib4indicator
+        // SysInfoType3 (3GPP TS 25.331, SysInfoType3 ASN.1): no extension marker, so the first bit is sib4indicator, then cellIdentity BIT STRING (SIZE(28))
+        g.get(1);                                          // sib4indicator
         const uint32_t hi = (uint32_t)g.get(12), lo = (uint32_t)g.get(16);
         info_.cellIdentity = hi << 16 | lo; info_.haveSib3 = true;
+    } else if (type == 1) {
+        // SysInfoType1 (3GPP TS 25.331, SysInfoType1 ASN.1), unaligned PER: no extension marker, so the first three bits are the presence flags of its three OPTIONAL fields
+        g.get(3);
+        auto octets = [&](std::vector<uint8_t>* out) { const int n = g.get(3) + 1; for (int i = 0; i < n; i++) { const int b = g.get(8); if (out) out->push_back((uint8_t)b); } };   // OCTET STRING (SIZE(1..8)): 3-bit length, then the octets
+        octets(nullptr);                                   // cn-CommonGSM-MAP-NAS-SysInfo, not kept
+        const int nd = g.get(2) + 1;                       // cn-DomainSysInfoList, SIZE(1..maxCNdomains), maxCNdomains = 4 (TS 25.331 constant list)
+        std::vector<CnDomain> doms;
+        for (int i = 0; i < nd && !g.shortRead; i++) {
+            CnDomain d;
+            d.ps = g.get(1) == 1;                          // CN-DomainIdentity ENUMERATED { cs-domain, ps-domain }
+            if (g.get(1) == 0) octets(&d.nas);             // cn-Type CHOICE, index 0 = gsm-MAP: NAS-SystemInformationGSM-MAP
+            else {                                         // index 1 = ansi-41: ANSI-41-NAS-Parameter BIT STRING (SIZE(1..2048)); bits skipped
+                d.ansi41 = true;
+                const int nb = g.get(11) + 1;              // 11-bit length of a range of 2048 values
+                for (int k = 0; k < nb && !g.shortRead; k++) g.get(1);
+            }
+            d.drxCoeff = g.get(2) + 6;                     // CN-DRX-CycleLengthCoefficient INTEGER (6..9)
+            doms.push_back(d);
+        }
+        if (!g.shortRead && !doms.empty()) { info_.cnDomains = doms; info_.haveSib1 = true; }
     }
+}
+
+std::string cnDomainsText(const std::vector<CnDomain>& v) {
+    std::string s;
+    for (const auto& d : v) {
+        if (!s.empty()) s += "; ";
+        s += d.ps ? "PS" : "CS";
+        s += " DRX " + std::to_string(d.drxCoeff);
+        if (d.ansi41) { s += ", ANSI-41"; continue; }
+        s += ", NAS ";
+        for (uint8_t b : d.nas) { char h[3]; snprintf(h, sizeof h, "%02x", b); s += h; }
+    }
+    return s;
 }
 
 void BchParser::feed(const uint8_t* tb) {

@@ -13,7 +13,7 @@
 
 namespace dect2 {
 
-struct UmtsCellRow { int mcc = -1, mnc = -1, mncDigits = 0; int64_t cellIdentity = -1; uint64_t bchBlocks = 0; int psc = -1; int group = -1; double cfoHz = 0, ecIoDb = 0, rscpDbfs = 0; int frameOffset = 0; uint64_t blocks = 0; double lastSeen = 0; };
+struct UmtsCellRow { int mcc = -1, mnc = -1, mncDigits = 0; int64_t cellIdentity = -1; std::string coreNetwork; uint64_t bchBlocks = 0; int psc = -1; int group = -1; double cfoHz = 0, ecIoDb = 0, rscpDbfs = 0; int frameOffset = 0; uint64_t blocks = 0; double lastSeen = 0; };
 struct UmtsTelemetry {
     uint64_t seq = 0;
     int state = 0;                   // 0 waiting for samples, 1 scanning
