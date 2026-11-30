@@ -86,6 +86,25 @@ struct LteSib4 { std::vector<LteNeigh> neigh; std::vector<std::pair<int, int>> b
 struct LteSib5Freq { int earfcn = 0, qRxLevMinDbm = 0, priority = -1, threshHigh = 0, threshLow = 0, bwRb = 0, qOffsetFreqDb = 0; std::vector<LteNeigh> neigh; };
 struct LteSib5 { std::vector<LteSib5Freq> freqs; };
 
+// SIB13 (36.331 SystemInformationBlockType13-r9, spec line 18117; MBSFN-AreaInfo-r9, spec line 37344): the MBSFN (MBMS) areas of the
+// cell and the MCCH change notification. Enumerations are stored as their values: lengths in subframes or symbols, periods in frames.
+struct LteMbsfnArea {
+    int areaId = 0;                   // mbsfn-AreaId-r9, 0..255
+    int nonMbsfnSymbols = 1;          // non-MBSFNregionLength: s1 = 1, s2 = 2
+    int notificationIndicator = 0;    // 0..7
+    int mcchRepetitionRf = 32;        // mcch-RepetitionPeriod-r9: rf32, rf64, rf128, rf256
+    int mcchOffset = 0;               // 0..10
+    int mcchModificationRf = 512;     // mcch-ModificationPeriod-r9: rf512, rf1024
+    int sfAllocInfo = 0;              // sf-AllocInfo-r9, the 6-bit BIT STRING as its value
+    int signallingMcs = 2;            // signallingMCS-r9: n2, n7, n13, n19
+};
+struct LteSib13 {
+    std::vector<LteMbsfnArea> areas;  // mbsfn-AreaInfoList-r9, 1..8 entries
+    int notificationRepetition = 2;   // MBMS-NotificationConfig: notificationRepetitionCoeff n2 or n4
+    int notificationOffset = 0;       // 0..10
+    int notificationSfIndex = 1;      // 1..6
+};
+
 // SIB10 (ETWS primary), SIB11 (ETWS secondary, segmented) and SIB12 (CMAS, segmented), 36.331 sec 6.3.1. Public warnings, in the clear.
 struct LteWarnSeg {
     int sib = 12;                     // 10, 11 or 12
@@ -104,6 +123,7 @@ struct LteBcch {
     LteSib1 sib1;
     bool has2 = false, has3 = false, has4 = false, has5 = false;
     LteSib2 sib2; LteSib3 sib3; LteSib4 sib4; LteSib5 sib5;
+    bool has13 = false; LteSib13 sib13;
     std::vector<int> sibsSeen;        // SIB numbers in an SI message (also those not read)
     std::vector<LteWarnSeg> warn;     // SIB10 / 11 / 12 in this message
     bool has9 = false, has16 = false;

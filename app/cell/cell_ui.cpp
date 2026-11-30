@@ -373,6 +373,12 @@ void detail(App& a) {
         if (c.acSigFactor >= 0) ImGui::TextDisabled(tr("Access barring, signalling: %s"), dect2::cell::lteBarringText(c.acSigFactor, c.acSigTime).c_str());
         if (c.acDataFactor >= 0) ImGui::TextDisabled(tr("Access barring, data: %s"), dect2::cell::lteBarringText(c.acDataFactor, c.acDataTime).c_str());
     }
+    if (c.hasSib13 && !c.mbms.empty()) {   // SIB13: MBSFN (MBMS) areas, raw schedule values as in 36.331 (periods in radio frames)
+        ImGui::Text(tr("MBMS areas: %d"), (int)c.mbms.size());
+        for (const auto& a : c.mbms)
+            ImGui::TextDisabled(tr("Area %d: MCCH every %d frames at offset %d, changes every %d frames, MCS %d, non-MBSFN %d symbols"),
+                                a.areaId, a.mcchRepetitionRf, a.mcchOffset, a.mcchModificationRf, a.signallingMcs, a.nonMbsfnSymbols);
+    }
     if (!c.hnbName.empty()) ImGui::Text("SIB9: home eNB name %s", c.hnbName.c_str());
     if (c.hasTime) {
         char tb[40] = "";

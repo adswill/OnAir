@@ -498,6 +498,12 @@ struct CellReceiver::Impl {
                 t->qHystDb = s.qHystDb; t->prio = s.priority; t->sIntraDb = s.sIntraSearch; t->sNonIntraDb = s.sNonIntraSearch;
                 t->threshServingLowDb = s.threshServingLow; t->tReselSec = s.tReselSec;
             }
+            if (bc.has13) {
+                t->hasSib13 = true;
+                t->mbms.clear();
+                for (const auto& a : bc.sib13.areas)
+                    t->mbms.push_back({a.areaId, a.nonMbsfnSymbols, a.notificationIndicator, a.mcchRepetitionRf, a.mcchOffset, a.mcchModificationRf, a.signallingMcs});
+            }
             if (bc.has4) {
                 t->hasSib4 = true;
                 t->intra.clear();
