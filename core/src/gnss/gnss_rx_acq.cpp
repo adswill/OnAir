@@ -19,7 +19,7 @@ void GnssReceiver::Impl::startFromHit(const GnssAcqHit& found) {
     // the hit is old: look again in the newest samples
     GnssAcqHit h;
     units += (uint64_t)(6 * std::max(8, found.blocks));
-    if (!(found.prn > 32 && !l1Standalone ? auxAcq : gpsAcq).confirm(gpsBand, found.prn, found.dopplerHz, found.blocks, &h)) {
+    if (!(found.prn > 32 && !l1Standalone ? (l1caSystem(found.prn) == GnssSbas ? sbasAcq : auxAcq) : gpsAcq).confirm(gpsBand, found.prn, found.dopplerHz, found.blocks, &h)) {
         DIAG_DEBUG_EVERY(595975, 10.0, "A GPS acquisition hit on PRN %d at %+.0f Hz was not confirmed by a second look, so it is dropped as a false alarm.", found.prn, found.dopplerHz);
         return;
     }
@@ -199,10 +199,11 @@ void GnssReceiver::Impl::runGalAcq(double seconds, double signalNow) {
 // QZSS and SBAS: their own search, once a GPS satellite is locked (in the window the GPS search uses), with half the GPS search's work.
 // A round that finds nothing while none of them is tracked puts it to sleep (10 s, 20 s, .. 80 s).
 void GnssReceiver::Impl::runAuxAcq(double seconds, double signalNow) {
-    if (!gpsLocked() || !(gpsMaskNow & (gnssSystemBit(GnssQzss) | gnssSystemBit(GnssSbas)))) return;
+    runSbasAcq(seconds, signalNow);
+    if (!gpsLocked() || !(gpsMaskNow & gnssSystemBit(GnssQzss))) return;
     const uint32_t r = auxAcq.rounds();
     int nAux = 0;
-    for (auto& t : trackers) nAux += t->sys == GnssQzss || t->sys == GnssSbas;
+    for (auto& t : trackers) nAux += t->sys == GnssQzss;
     if (r != auxRoundSeen) {
         auxRoundSeen = r;
         if (auxRoundHits == 0 && nAux == 0) { auxIdleUntil = signalNow + 10.0 * (1 << std::min(auxEmptyRounds, 3)); auxEmptyRounds++; }
@@ -219,6 +220,31 @@ void GnssReceiver::Impl::runAuxAcq(double seconds, double signalNow) {
     auxCredit -= used;
     units += (uint64_t)used;
     auxRoundHits += (int)hits.size();
+    for (auto& h : hits) startFromHit(h);
+}
+
+// SBAS: as the QZSS search, but the periods are added by power (a message symbol lasts 2 ms, so a coherent 2 ms pair is cancelled by a symbol edge
+// half of the time), over 16, 32 and 64 ms in turn (the weak ones in the long rounds), which also keeps a noise peak out: a hit has to stand out of the whole grid of a long sum.
+void GnssReceiver::Impl::runSbasAcq(double seconds, double signalNow) {
+    if (!gpsLocked() || !(gpsMaskNow & gnssSystemBit(GnssSbas))) return;
+    const uint32_t r = sbasAcq.rounds();
+    int nSbas = 0;
+    for (auto& t : trackers) nSbas += t->sys == GnssSbas;
+    if (r != sbasRoundSeen) {
+        sbasRoundSeen = r;
+        if (sbasRoundHits == 0 && nSbas == 0) { sbasIdleUntil = signalNow + 10.0 * (1 << std::min(sbasEmptyRounds, 3)); sbasEmptyRounds++; }
+        else sbasEmptyRounds = 0;
+        sbasRoundHits = 0;
+    }
+    if (signalNow < sbasIdleUntil) return;
+    sbasAcq.setPlan(gpsAcq.windowCenterHz(), gpsAcq.windowHalfHz(), r % 3 == 2 ? kLongMs : r % 3 == 1 ? 2 * kShortMs : kShortMs);
+    sbasCredit = std::min(sbasCredit + seconds * 1000.0 * (double)acqRate.load(), 600.0);
+    if (sbasCredit < 8) return;
+    std::vector<GnssAcqHit> hits;
+    const int used = sbasAcq.work(gpsBand, (int)sbasCredit, [this](int p) { return tracked(p); }, hits);
+    sbasCredit -= used;
+    units += (uint64_t)used;
+    sbasRoundHits += (int)hits.size();
     for (auto& h : hits) startFromHit(h);
 }
 
