@@ -447,7 +447,7 @@ struct DpmrReceiver::Impl {
         dpmr::Cch c;
         const int fixed = blockAt(s + 12 * kSps, 36, 6, info);
         const bool ok = fixed >= 0 && dpmr::cchParse(info, c);
-        if (ok) { tel.cchOk++; addBer(fixed, 72); fn = c.frame; tel.slowData = c.slowData; tel.cchVersion = c.version; good(snr); }
+        if (ok) { tel.cchOk++; addBer(fixed, 72); fn = c.frame; tel.slowData = c.slowData; tel.cchVersion = c.version; tel.cchMode = c.commMode; good(snr); }
         else tel.cchBad++;
         if (fromSearch && !ok) { counts(); return false; }
         if (fromSearch) frameIdx = c.frame;   // late entry: the frame number places it in the superframe
