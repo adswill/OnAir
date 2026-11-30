@@ -161,6 +161,8 @@ const std::vector<Proto>& protos() {
         {{"ESIC EMT7110 power meter", "esic_emt7110.c", "Energy", true}, FskPcm, {104, 104, 10000, 0, 0, 0}, decEmt7110},
         // 4.9 (ism_dec_davis.cpp)
         {{"Davis Vantage Pro2 / Vue ISS (868 / 915 MHz)", "DavisRFM69", "Weather", true}, FskPcm, {52.08f, 52.08f, 1000, 0, 0, 0}, decDavis},
+        // 4.9 (ism_dec_iohome.cpp)
+        {{"io-homecontrol blinds and remotes (868 MHz, 38.4 kbit/s)", "iown-homecontrol", "Remote", true}, FskPcm, {26.04f, 26.04f, 1000, 0, 0, 0}, decIohome},
     };
     return p;
 }
