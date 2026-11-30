@@ -149,6 +149,28 @@ struct SoapyRanges { std::vector<std::pair<double, double>> rates; double minRat
 std::mutex gRangesMu;
 std::map<std::string, SoapyRanges> gRanges;
 
+// Serialize background probes (probeSoapyRanges) against live opens (SoapySource::start / SoapyTx::open) on the same radio:
+// if Play is pressed while a probe has the radio open, Play waits until the probe closes it instead of opening the USB device twice.
+std::mutex gProbeMu;
+std::condition_variable gProbeCv;
+std::set<std::string> gProbing;
+std::map<std::string, int> gOpenCount;
+
+void beginOpen(const std::string& key, bool& held) {
+    if (held) return;
+    std::unique_lock<std::mutex> lk(gProbeMu);
+    gProbeCv.wait(lk, [&] { return !gProbing.count(key); });
+    ++gOpenCount[key];
+    held = true;
+}
+void endOpen(const std::string& key, bool& held) {
+    if (!held) return;
+    std::lock_guard<std::mutex> lk(gProbeMu);
+    auto it = gOpenCount.find(key);
+    if (it != gOpenCount.end() && --it->second <= 0) gOpenCount.erase(it);
+    held = false;
+}
+
 // The driver's own settings (getSettingInfo) become radio settings under "soapy.<key>": direct sampling and offset tuning of SoapyRTLSDR,
 // the notch filters of SoapySDRPlay3, ... Their default is the value the radio had when it was opened (readSetting), not the ArgInfo's
 // value, which some drivers fill with something else (SoapySDRPlay3 says "true" for notches that are off): OnAir writes a setting only
@@ -388,10 +410,11 @@ public:
 
     bool start(const TuneSettings& s, IqRing& ring, std::string& err) override {
         ring_ = &ring;
+        beginOpen(key_, openHeld_);
         try {
             dev_ = makeDevice(soapylogic::withTezukaFormat(args_, radioOption(s, kCs8Key, "0") == "1"), err);   // #692: the Tezuka module reads the 8-bit choice when the device is made
-            if (!dev_ && !err.empty()) return false;
-            if (!dev_) { DIAG_ERROR(815658, "SoapySDR could not open the radio %s, so the receiver stays closed.", args_.c_str()); err = "cannot open " + args_; const std::string h = soapyRemoteFailureHelp(args_); if (!h.empty()) err = h; return false; }
+            if (!dev_ && !err.empty()) { close(); return false; }
+            if (!dev_) { DIAG_ERROR(815658, "SoapySDR could not open the radio %s, so the receiver stays closed.", args_.c_str()); err = "cannot open " + args_; const std::string h = soapyRemoteFailureHelp(args_); if (!h.empty()) err = h; close(); return false; }
             rememberRanges(key_, dev_);   // for the next listing
             biasKey_ = biasSetting(dev_);
             bias_ = false;
@@ -479,8 +502,10 @@ private:
         stream_ = nullptr;
         try { if (dev_) SoapySDR::Device::unmake(dev_); } catch (...) {}
         dev_ = nullptr;
+        endOpen(key_, openHeld_);
     }
 
+    bool openHeld_ = false;
     double lastTuneHz_ = -1;
     bool apply(const TuneSettings& s, std::string& err, bool live) {
         const int ch = 0;
@@ -660,10 +685,11 @@ public:
 
     bool open(const TxTune& t, std::string& err) override {
         close();
+        beginOpen(key_, openHeld_);
         try {
             dev_ = makeDevice(args_, err);
-            if (!dev_ && !err.empty()) return false;
-            if (!dev_) { DIAG_ERROR(631501, "SoapySDR could not open the radio %s for transmit, so the transmitter stays closed.", args_.c_str()); err = "cannot open " + args_; const std::string h = soapyRemoteFailureHelp(args_); if (!h.empty()) err = h; return false; }
+            if (!dev_ && !err.empty()) { shut(); return false; }
+            if (!dev_) { DIAG_ERROR(631501, "SoapySDR could not open the radio %s for transmit, so the transmitter stays closed.", args_.c_str()); err = "cannot open " + args_; const std::string h = soapyRemoteFailureHelp(args_); if (!h.empty()) err = h; shut(); return false; }
             rememberRanges(key_, dev_);
             const int nTx = (int)dev_->getNumChannels(SOAPY_SDR_TX);
             if (nTx <= 0) { DIAG_ERROR(738647, "The SoapySDR radio has no transmit channel, so the transmitter does not start."); err = "this radio has no transmit channel"; shut(); return false; }
@@ -767,8 +793,10 @@ private:
         stream_ = nullptr;
         try { if (dev_) SoapySDR::Device::unmake(dev_); } catch (...) {}
         dev_ = nullptr;
+        endOpen(key_, openHeld_);
     }
     std::string args_, key_;
+    bool openHeld_ = false;
     int ch_ = 0;
     SoapySDR::Device* dev_ = nullptr;
     SoapySDR::Stream* stream_ = nullptr;
@@ -964,6 +992,18 @@ bool probeSoapyRanges(const DeviceInfo& d) {
         std::lock_guard<std::mutex> lk(gRangesMu);
         if (gRanges.count(key)) return true;   // learned already: a start, or an earlier probe
     }
+    {
+        std::lock_guard<std::mutex> lk(gProbeMu);
+        if (gOpenCount.count(key) || gProbing.count(key)) return false;   // already open or being probed
+        gProbing.insert(key);
+    }
+    struct ProbeGuard {
+        const std::string& k;
+        ~ProbeGuard() {
+            { std::lock_guard<std::mutex> lk(gProbeMu); gProbing.erase(k); }
+            gProbeCv.notify_all();
+        }
+    } guard{key};
     std::string err;
     SoapySDR::Device* dev = nullptr;
     try { dev = makeDevice(args, err); } catch (...) { return false; }   // a radio that cannot be opened is left as it is
