@@ -63,6 +63,7 @@ public:
         if (huntId == "ysf") return "fusion";      // Yaesu Fusion row, engine standard 130
         if (huntId == "ais" || huntId == "m17" || huntId == "dstar" || huntId == "tetra" || huntId == "dpmr") return huntId;
         if (huntId == "ble" || huntId == "adsb") return huntId;
+        if (huntId == "acars" || huntId == "vdl2" || huntId == "hfdl") return huntId;
         return "";
     }
 private:

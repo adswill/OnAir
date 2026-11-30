@@ -45,6 +45,7 @@ int main() {
         CHECK(h.state() == Handoff::Idle);
     }
     CHECK(Handoff::decoderKey("pocsag") == "pocsag" && Handoff::decoderKey("am") == "am" && Handoff::decoderKey("xx").empty());
+    CHECK(Handoff::decoderKey("acars") == "acars" && Handoff::decoderKey("vdl2") == "vdl2" && Handoff::decoderKey("hfdl") == "hfdl");
     // every hunt id maps to the engine mode key of its decoder (scanner_ui.cpp modeKey)
     CHECK(Handoff::decoderKey("dmr") == "dmr");
     CHECK(Handoff::decoderKey("p25") == "p25");
