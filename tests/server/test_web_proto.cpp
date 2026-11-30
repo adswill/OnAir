@@ -77,6 +77,27 @@ static void testMessages() {
     CHECK(codeOf("{\"type\":1}") == err::BadMessage, "type must be text");
 }
 
+// The listening bar's messages (web/onair-app/lib.js barMessage): a mode-only tune for each bar mode, with no frequency, and the bandwidth
+// presets (kHz) the bar offers, which must parse as bandwidth messages inside the accepted range.
+static void testBarModes() {
+    const struct { const char* name; Demod d; } modes[] = {{"am", Demod::Am}, {"nfm", Demod::Nfm}, {"wfm", Demod::Wfm},
+                                                             {"usb", Demod::Usb}, {"lsb", Demod::Lsb}, {"cw", Demod::Cw}};
+    for (const auto& md : modes) {
+        ClientMsg m; std::string c, w;
+        const std::string t = std::string("{\"type\":\"tune\",\"mode\":\"") + md.name + "\"}";
+        CHECK(parseClientMsg(t, m, c, w) && m.type == ClientMsg::Tune && !m.hasFreq && m.hasDemod && m.demod == md.d && !m.hasPass,
+              "bar mode-only tune %s: %s", md.name, w.c_str());
+    }
+    const double presetsHz[] = {250, 500, 1000, 2400, 2700, 3000, 6000, 8000, 10000, 150000, 200000, 12500, 16000};
+    for (double hz : presetsHz) {
+        ClientMsg m; std::string c, w;
+        const std::string t = "{\"type\":\"bandwidth\",\"hz\":" + std::to_string((long long)hz) + "}";
+        CHECK(parseClientMsg(t, m, c, w) && m.type == ClientMsg::Bandwidth && m.bwHz == hz, "bandwidth %.0f: %s", hz, w.c_str());
+    }
+    CHECK(!ok("{\"type\":\"bandwidth\",\"hz\":49}"), "bandwidth below 50 Hz refused");
+    CHECK(!ok("{\"type\":\"bandwidth\",\"hz\":400001}"), "bandwidth above 400 kHz refused");
+}
+
 static void testForbidden() {
     for (const char* t : {"tx", "transmit", "ptt", "arm", "tx_arm", "key", "keys", "import_key", "key_import", "voicekeys", "decrypt", "record", "recording", "upload", "exec", "admin"}) {
         CHECK(codeOf(std::string("{\"type\":\"") + t + "\",\"on\":true}") == err::Forbidden, "%s must be forbidden", t);
@@ -208,6 +229,7 @@ int main() {
     }
     testJson();
     testMessages();
+    testBarModes();
     testForbidden();
     testWs();
     testAudio();
