@@ -4,8 +4,9 @@
 // Chinese radiosondes of the GTH family (Huayuntianyi HT03G-1U / GTH3 and the GTH6 of the Changwang "Feng" series): 2400 baud GFSK, 109 byte frames
 // of a 5 byte preamble (AA), the sync 2D D4 63 and 101 data bytes, bits sent least significant first, a CRC-16 (reflected 0x1021, start value 0) over
 // the 97 bytes after the sync, little endian GPS position as 32 bit floats in radians. Frame layout from zilog80's RS demodulators
-// (cf06ht03mod.c, github.com/rs1729/RS, GPL-3.0); this is our own code written from that format. The CF-06-AH frame (Reed-Solomon, GPS week) of the
-// same file is not decoded. Validated on simulated frames only: no recording of a GTH sonde was available. Like the reference decoder this sends the
+// (cf06ht03mod.c, radiosonde_auto_rx demod/mod, GPL-3.0); this is our own code written from that format. The CF-06-AH (CF6) frame of the same file
+// is decoded from its first CRC-16 (the Reed-Solomon parity is not used): int32 position at 1e-7 degree and 1e-3 m, GPS time of week, velocities.
+// Validated on simulated frames only: no recording of a GTH sonde was available. Like the reference decoder this sends the
 // position and speed, and temperature, humidity and pressure when the fields hold plausible values (what each field means for the 2026 GTH6 batch is
 // not confirmed).
 #include "dect2/sonde/sonde_bits.h"
@@ -28,6 +29,45 @@ uint16_t gthCrc(const uint8_t* d, int n) {
         for (int j = 0; j < 8; j++) rem = (rem & 1) ? (rem >> 1) ^ 0x8408 : (rem >> 1);
     }
     return (uint16_t)(rem & 0xFFFF);
+}
+
+// CF-06-AH (CF6): the same 109 bytes, marked by AA AA at bytes 10 and 11. The first CRC-16 (poly 0x1021, start 0, most significant bit first) covers
+// bytes 12..51 and is stored big endian at 52..53. Fields (byte indices from the frame start): serial 12..15 (base 100 digits), GPS time of week in
+// ms 16..19, longitude 20..23 and latitude 24..27 (int32 LE, 1e-7 degree), altitude 28..31 (int32 LE, 1e-3 m), velocities 32..37 (int16 LE, 0.01 m/s:
+// east, north, then up with the sign reversed), frame counter 50.
+int32_t i32le(const uint8_t* p);
+int16_t i16le(const uint8_t* p);
+double utcOfDay(int h, int m, double sec, int64_t nowUnix);
+
+uint16_t cf06Crc(const uint8_t* d, int n) {
+    uint32_t rem = 0;
+    for (int i = 0; i < n; i++) {
+        rem ^= (uint32_t)d[i] << 8;
+        for (int j = 0; j < 8; j++) rem = (rem & 0x8000) ? ((rem << 1) ^ 0x1021) & 0xFFFF : (rem << 1) & 0xFFFF;
+    }
+    return (uint16_t)rem;
+}
+
+bool cf06ParseFrame(const uint8_t* p, SondeFix& o) {   // p: the frame from byte 5 on, as in gthParseFrame
+    const uint16_t crcDat = (uint16_t)((p[47] << 8) | p[48]);
+    if (crcDat != cf06Crc(p + 7, 40)) return false;
+    uint32_t sn = 0;
+    for (int j = 0; j < 4; j++) sn = sn * 100 + (p[7 + j] % 100);
+    const uint32_t towMs = (uint32_t)p[11] | ((uint32_t)p[12] << 8) | ((uint32_t)p[13] << 16) | ((uint32_t)p[14] << 24);
+    if (sn == 0 || towMs >= 604800000u) return false;
+    const double lon = i32le(p + 15) / 1e7, lat = i32le(p + 19) / 1e7, alt = i32le(p + 23) / 1e3;
+    if (!(std::fabs(lat) <= 90) || !(std::fabs(lon) <= 180)) return false;
+    const double vE = i16le(p + 27) / 100.0, vN = i16le(p + 29) / 100.0, vU = -i16le(p + 31) / 100.0;
+    // GPS time of week to the UTC time of day: GPS runs 18 s ahead of UTC (no leap second since 2017), and the GPS day is the UTC day
+    const double sod = std::fmod(towMs / 1000.0 - 18.0 + 86400.0 * 2, 86400.0);
+    char id[24]; snprintf(id, sizeof id, "CF06-%08u", sn);
+    o = SondeFix();
+    o.type = "GTH"; o.subtype = "CF-06AH"; o.serial = id; o.frame = p[45]; o.crcOk = true;
+    o.hasPos = true; o.lat = lat; o.lon = lon; o.altM = alt;
+    o.hasVel = true; o.hSpeed = std::sqrt(vN * vN + vE * vE); o.vSpeed = vU;
+    o.headingDeg = std::atan2(vE, vN) * 180.0 / M_PI; if (o.headingDeg < 0) o.headingDeg += 360;
+    o.hasTime = true; o.unixTime = utcOfDay((int)(sod / 3600), (int)std::fmod(sod / 60, 60), std::fmod(sod, 60), (int64_t)time(nullptr));
+    return true;
 }
 
 uint64_t headerWord() {   // the first 64 bits on air: AA AA AA AA AA 2D D4 63, each byte least significant bit first (oldest bit in the top)
@@ -84,7 +124,7 @@ private:
 bool gthParseFrame(const uint8_t* f, size_t n, SondeFix& o) {
     if (n < (size_t)kFrameLen) return false;
     const uint8_t* p = f + kOfs;
-    if (p[5] == 0xAA && p[6] == 0xAA) return false;   // the CF-06-AH frame: not decoded here
+    if (p[5] == 0xAA && p[6] == 0xAA) return cf06ParseFrame(p, o);   // the CF-06-AH (CF6) frame
     const uint16_t crcDat = (uint16_t)(p[100] | (p[101] << 8));
     if (crcDat != gthCrc(p + 3, 97)) return false;
     const uint32_t sn = ((uint32_t)p[7] << 24) | ((uint32_t)p[8] << 16) | ((uint32_t)p[9] << 8) | p[10];
