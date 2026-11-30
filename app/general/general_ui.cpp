@@ -52,6 +52,8 @@ struct State {
     bool agc = true;
     float gainDb = 20;
     int deNfm = 0, deWfm = 1;
+    bool wfmMono = false;                    // WFM: force mono (Advanced); stereo and RDS otherwise
+
     float pitch = 700;
     int amDet = 0;               // AM detector: 0 envelope, 1 synchronous, 2 sync upper sideband, 3 sync lower
     bool amAuto = true;          // AM Auto quality (on by default)
@@ -144,7 +146,7 @@ void load() {
     S.sqOn = S.sqOnD[S.demod]; S.sqAuto = S.sqAutoD[S.demod]; S.sqDb = S.sqDbD[S.demod]; S.agc = S.agcD[S.demod]; S.gainDb = S.gainD[S.demod];
     S.snapOn = p.getB("genSnap", true);
     S.autoDemod = p.getB("genAutoDemod", false);
-    S.deNfm = (int)std::clamp(p.getI("genDeNfm", 0), 0L, 3L); S.deWfm = (int)std::clamp(p.getI("genDeWfm", 1), 0L, 3L);
+    S.deNfm = (int)std::clamp(p.getI("genDeNfm", 0), 0L, 3L); S.deWfm = (int)std::clamp(p.getI("genDeWfm", 1), 0L, 3L); S.wfmMono = p.getB("genWfmMono", false);
     S.pitch = (float)std::clamp(p.getD("genPitch", 700), 200.0, 1500.0);
     S.amDet = (int)std::clamp(p.getI("genAmDet", 0), 0L, 3L);
     S.amAuto = p.getB("genAmAuto", true); S.amNr = (int)std::clamp(p.getI("genAmNr", -1), -1L, 100L); S.amEnh = p.getB("genAmEnh", false);
@@ -173,7 +175,7 @@ void save() {
         snprintf(k, sizeof k, "genGain%d", d); p.setD(k, S.gainD[d]);
     }
     p.setB("genSnap", S.snapOn); p.setB("genAutoDemod", S.autoDemod);
-    p.setI("genDeNfm", S.deNfm); p.setI("genDeWfm", S.deWfm); p.setD("genPitch", S.pitch); p.setD("genOffset", S.chanOff);
+    p.setI("genDeNfm", S.deNfm); p.setI("genDeWfm", S.deWfm); p.setB("genWfmMono", S.wfmMono); p.setD("genPitch", S.pitch); p.setD("genOffset", S.chanOff);
     p.setI("genAmDet", S.amDet); p.setB("genNb", S.nb); p.setD("genNbDb", S.nbDb);
     p.setB("genAmAuto", S.amAuto); p.setI("genAmNr", S.amNr); p.setB("genAmEnh", S.amEnh);
 }
@@ -476,6 +478,10 @@ void demodOptionsUi(App& a) {
         wid(85);
         if (ImGui::Combo("##gde", &de, kDeemphNames, 4)) save();
         tip("FM de-emphasis: 50 us in Europe, 75 us in the Americas for broadcast FM; 750 us for pre-emphasised narrow FM");
+        if (S.demod == dect2::GenWfm && ImGui::TreeNodeEx(trw("Advanced##gwfmadv"), ImGuiTreeNodeFlags_NoTreePushOnOpen)) {
+            if (ImGui::Checkbox(tr("Mono##gwfmmono"), &S.wfmMono)) save();
+            tip("Force mono: the 19 kHz pilot is ignored (less noise on a weak station). The pilot lamp and the station name keep working. Stereo and RDS need a capture of 500 kHz or more.");
+        }
     } else {
         if (ImGui::Checkbox("AGC", &S.agc)) save();
         tip("Automatic gain: AM follows the carrier, SSB and CW the envelope (fast attack, slow release)");
@@ -784,6 +790,7 @@ void tick(App& a) {
     r.setSquelch(S.sqOn, S.sqAuto, S.sqDb);
     r.setAgc(S.agc, S.gainDb);
     r.setDeemphUs(S.demod == dect2::GenNfm ? kDeemph[S.deNfm] : S.demod == dect2::GenWfm ? kDeemph[S.deWfm] : 0);
+    r.setWfmMono(S.wfmMono);
     r.setCwPitchHz(S.pitch);
     r.setAmDetector(S.amDet);
     r.setAmAuto(S.amAuto, S.amNr, 0, S.amEnh);
@@ -887,7 +894,7 @@ void synth(App& a, bool& changed) {
 struct DemodBtn { const char* label; int demod; int amDet; ImGuiKey key; const char* keyName; const char* tip; };
 const DemodBtn kDemodBtns[] = {
     {"NFM", dect2::GenNfm, -1, ImGuiKey_N, "Alt+N", "Narrow FM: two-way radio, PMR, ham repeaters, marine VHF"},
-    {"WFM", dect2::GenWfm, -1, ImGuiKey_W, "Alt+W", "Wide FM: broadcast FM, mono (the FM broadcast mode has stereo and RDS)"},
+    {"WFM", dect2::GenWfm, -1, ImGuiKey_W, "Alt+W", "Wide FM: broadcast FM with stereo and RDS (the FM broadcast mode has more tools)"},
     {"AM", dect2::GenAm, 0, ImGuiKey_A, "Alt+A", "AM: broadcast and airband"},
     {"SAM", dect2::GenAm, 1, ImGuiKey_S, "Alt+S", "Synchronous AM: locks onto the carrier, no distortion when it fades on shortwave"},
     {"DSB", dect2::GenDsb, -1, ImGuiKey_D, "Alt+D", "Both sidebands, no carrier: tune exactly onto the missing carrier (snap off, a fine step)"},
@@ -1297,6 +1304,16 @@ void generalBar(App& a) {
     ImGui::SameLine(0, 8 * gUi);
     if (ImGui::SmallButton(tr("Centre"))) { S.chanOff = 0; tuneFreq(a, snap(listenHz(a)) / 1e6); S.lastDial = a.freqMhz; save(); }
     tip("Tune the radio so the VFO sits in the middle of the captured band");
+    if (S.demod == dect2::GenWfm && live(a) && T(a).wfmFm) {   // 4.9: the pilot lamp, the station name and the radio text of broadcast FM
+        const auto& t = T(a);
+        ImGui::SameLine(0, 10 * gUi);
+        ImGui::TextColored(t.wfmStereo ? pal::okGreen() : pal::grey(), "%s", t.wfmStereo ? tr("STEREO") : t.wfmPilot ? tr("pilot") : tr("mono"));
+        tip("The 19 kHz stereo pilot: green STEREO when it is locked and the stereo decoder is on");
+        std::string ps = t.wfmPs, rt = t.wfmRt;
+        for (std::string* q : {&ps, &rt}) { while (!q->empty() && (q->back() == ' ' || q->back() == '\r')) q->pop_back(); size_t b = 0; while (b < q->size() && (*q)[b] == ' ') b++; q->erase(0, b); }
+        if (!ps.empty()) { ImGui::SameLine(0, 8 * gUi); ImGui::TextUnformatted(ps.c_str()); tip("The station name (RDS)"); }
+        if (!rt.empty()) { ImGui::SameLine(0, 8 * gUi); ImGui::TextDisabled("%s", rt.c_str()); tip("The radio text (RDS)"); }
+    }
     const float meterW = std::min(170 * gUi, std::max(0.f, ImGui::GetContentRegionAvail().x - 190 * gUi));
     if (meterW > 50 * gUi) {
         ImGui::SameLine(0, 14 * gUi);

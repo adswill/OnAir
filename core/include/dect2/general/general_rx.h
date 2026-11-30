@@ -101,6 +101,11 @@ public:
     // by about 20 ms while on. For NFM, WFM and AM voice; it damages SSB data, CW and music.
     void setNoiseRemover(bool on, float strength);
     float noiseRemoverVad() const;                   // speech probability of the last 10 ms (0 while off)
+    // 4.9 WFM stereo and RDS (needs an input of 500 ksps or more; below that WFM stays mono): mono forces the old mono sound (the pilot lamp and
+    // the station name keep working); the stereo path off (tests) turns the FmReceiver route off altogether. The tap gets the speaker's L/R at 48 kHz.
+    void setWfmMono(bool on);
+    void setWfmStereoPath(bool on);
+    void setStereoTap(std::function<void(const float* left, const float* right, size_t n)> cb);
     void setSilent(bool s);                          // demodulate but never open the sound device (tests, command line)
     void setAudioTap(std::function<void(const float* x, size_t n)> cb);   // tests: the 48 kHz audio after the squelch
     // The demodulated passband at the channel rate (the 48 kHz audio itself while the channel runs at 48 kHz), after the squelch, before the
