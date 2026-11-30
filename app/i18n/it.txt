@@ -5382,7 +5382,6 @@ Azimuth	Azimut
 Elevation (3D arrays)	Elevazione (array 3D)
 Null toward	Nullo verso
 Waiting for samples.	In attesa di campioni.
-Look %.0f\xC2\xB0, beamwidth %.0f\xC2\xB0, noise gain %.1f dB	Guarda %.0f\xC2\xB0, larghezza del fascio %.0f\xC2\xB0, guadagno di rumore %.1f dB
 Response toward the null: %.0f dB	Risposta verso il nullo: %.0f dB
 KrakenSDR / KerberosSDR (USB)	KrakenSDR / KerberosSDR (USB)
 Dual AD9361 (RX1 + RX2, Pluto clone)	Doppio AD9361 (RX1 + RX2, clone Pluto)
