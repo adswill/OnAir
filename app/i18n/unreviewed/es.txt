@@ -846,3 +846,303 @@ Order
 The scan visits the enabled channels from the top down. Frequencies are the upper sideband dial, in kHz.
 could not write the file
 no sensor data yet
+Save every setting of this window and the keys under a name, switch between them (e.g. Home, Portable, Night), and export or import a profile as a file.
+Verbose logging
+USB transfer counts, data rates, stall restarts and frame times in the log. For bug reports.
+FFmpeg libraries
+Bundled (default): the FFmpeg inside OnAir. External folder: your own FFmpeg build (shared libavcodec, libavutil, e.g. an official build with software codecs) is used by the optional add-ons that load FFmpeg at run time (AC-4, AVS+). OnAir ships and downloads no extra codecs; the TV, DAB and DRM decoders keep using the bundled FFmpeg.
+Optional libraries and codecs
+Every library OnAir loads at run time and does not ship (MP3, AAC, voice codecs, radio drivers), with found or missing, the folder to put it in and the official source.
+Log SDRconnect websocket traffic
+Write every message OnAir sends to and receives from SDRconnect (nRSP-ST) with a time stamp to sdrconnect-ws.log in the data folder. For bug reports. IQ data is not logged.
+Receiver on its own thread
+At high sample rates the receiver runs on a second CPU core, behind the front end, so a fast computer keeps up with more. Automatic: from 4 Msps on a computer with 4 or more cores, not in Low power mode. The results are the same; takes effect at the next Start.
+Decoding threads (-1 = automatic)
+How many worker threads the decoders use, 0 to 64. -1 lets OnAir choose from the number of CPU cores. A lower number leaves cores free for other programs; takes effect at the next start. The DECT2_THREADS environment variable still wins.
+MIDI controller
+A MIDI knob moves the radio gain: the HackRF LNA and VGA, or the overall gain of a radio that has one. Set the controller numbers below. Buttons with a light (antenna power) get the light switched on and off from the app.
+MIDI port
+Part of the port's name. Empty uses the first MIDI input.
+MIDI channel (0 = any)
+The one channel listened to, 1 to 16; 0 listens to all.
+MIDI knob: LNA (controller number, -1 = none)
+The controller number that sets the HackRF LNA (0 to 40 dB in 8 dB steps).
+MIDI knob: VGA (controller number, -1 = none)
+The controller number that sets the HackRF VGA (0 to 62 dB in 2 dB steps).
+MIDI knob: overall gain (controller number, -1 = none)
+The controller number that sets the overall gain of a radio that has one (SoapySDR and native drivers).
+MIDI button: antenna power (number, -1 = none)
+The controller or note number that switches the bias-tee (antenna power) of a radio that has it. A controller number turns it on at 64 or more and off below; a note toggles it on each press. The button's light follows the setting.
+MIDI antenna power button is a note
+On: the number above is a note (a pad or key) and its light is a note too. Off: it is a controller number.
+Save the log
+Write the log lines of this run to a text file in the data folder.
+Export or import settings
+Write all these settings to a file, or read them back.
+Reset every setting
+Put every setting of this window back to its default.
+Automatic (the device's speakers)
+Stereo, Dolby Surround (Lt/Rt)
+The last frequency
+A fixed frequency
+Ask
+Always restore
+Never offer
+While receiving or recording
+Always
+Every frame
+60 rows/s
+10 rows/s
+5 rows/s
+2 rows/s
+1 row/s
+1 row per 10 s
+1 row per minute
+Soft white
+Amber
+Green
+Cyan
+Yellow
+Orange (CB safe)
+Sky blue (CB safe)
+Pink
+Light blue
+Pale cyan
+Pale steel
+Grey (default)
+As the look
+Speech to noise
+Full (15 kHz)
+Current profile:
+Pick a saved profile
+Switch to it
+Profile %s: %d settings
+Could not read that profile
+Yes, delete it
+Could not delete it
+Profile deleted
+Name, e.g. Night
+Save the current settings as this profile
+Import a profile file...
+That file is not a settings profile
+Imported as profile 
+ (Switch to it to use it)
+Could not store the profile
+The mode of the last run
+Search modes
+The system's default
+That device is not connected: the system's default is used.
+Open Plug-ins...
+Open Badges...
+Open Automations...
+Running programs is allowed.
+Running programs is off.
+Open Modes shown...
+Open the key editor
+Bundled (default)
+External folder
+Folder with libavcodec and libavutil
+Takes effect the next time an add-on looks for its library (restart if unsure).
+Copy path
+Save log
+Imported %d settings
+Reset every setting...
+Every setting in this window, the keys included, goes back to its default. Continue?
+All settings reset
+Hidden in Streamer mode
+restart needed
+Settings##settingswin
+Search all settings
+matching settings
+%d keyboard actions match
+Show them
+Nothing matches. Try another word, e.g. colour, update, audio.
+Reset this page
+Advanced##adv
+* marks a setting that differs from its default. Changes apply at once and are saved.
+Zoom in
+Zoom out
+Starting...
+ATIS
+Registration
+Flight
+Altitude
+Reg
+tropopause
+freezing level
+Wind
+Temp C
+Samples
+Show on the map##hz
+Import upintheair.json...##hz
+Work out from elevation files##hz
+Antenna above ground (m)##hz
+Remove##hz
+Overhead now:
+below
+Save CSV...##adsboh
+Save CSV...##adsbseen
+Aviation (kt, ft, nm)
+Filter *##adsbflt
+Filter##adsbflt
+Squawk##adsbsq
+Category##adsbcat
+Clear all##adsbflt
+Show all##adsbflt
+refused
+cancelled
+Radar
+Records board (personal best distances)##recb
+Who
+Reset all records##recb
+Reset##recbyes
+Cancel##recbno
+receiver position
+Set
+position set
+position set from the locator
+not a position: try 54.687, 25.280 or a locator such as KO24
+Climb
+Alt
+no aircraft heard yet
+farthest
+Auto##airauto
+Add##airblack
+Remove##airblack
+Hop across the band##airhop
+Hold##airhold
+Military UHF##airmil
+Stop##lis
+Listen##lis
+30 s##rpl
+Only active##airact
+Add all##seenall
+Listen##seen
+Add##seen
+Block##seen
+Airports##airportsec
+Near me##aptnear
+Load channels##aptload
+Add to list##aptadd
+Save as memory set##aptmem
+Downloading ...##aptweb
+Refresh from the web##aptweb
+Import CSV ...##aptimp
+Back to built-in##aptback
+UTC
+Port is here (receiver position)##aposr
+Days CSV...##aisseen
+First heard
+Days
+unknown country
+start the receiver
+no stations heard yet
+on the map
+ALE channels##alechans
+kHz
+Label
+Add##alech
+Reset to defaults##alech
+Channels...##alechans
+Save TCX##anttcx
+What Argos sends
+other (not A2)
+Platform ID
+as a 20 bit ID
+User data
+Length field
+(as received; its coding is not public)
+Sync bits
+(as received; the pattern is not public)
+A carrier, then a modulation that is not A2 Manchester (A3 QPSK, ZE, Argos-4?): not decoded, its specification is not public
+from the dial
+unmodulated
+Burst
+no burst heard yet; a PTT sends about once a minute, and only nearby ones are heard on the ground
+Offset
+no points yet
+no A2 platform decoded yet
+Last data
+Burst frequencies of
+a PTT on the ground drifts slowly; one on a moving vehicle or aircraft shows its Doppler
+The receiver is on the uplink. Tune to 465.9875 MHz (or pick Downlink above) during a MetOp pass; the pass planner (Tools > Satellite passes) lists MetOp-B / -C with the Argos downlink.
+followed
+line over noise
+Bits
+HDLC flags
+Coding
+not settled yet
+with a good FCS
+Doppler, last 10 minutes (green measured; no MetOp above the horizon, or no TLEs / receiver position for a prediction)
+Doppler, last 10 minutes: green measured, orange predicted for 
+The two curves differ by the radio's own frequency error. When the pass planner tracks the pass it retunes for the Doppler, and the measured curve is what is left.
+good
+Uplink 401.65 MHz
+Downlink 465.9875 MHz
+Automatic: the downlink above 430 MHz, the uplink below (and for a file)
+Downlink
+tune to 401.650 MHz (PTT uplink) or 465.9875 MHz (satellite downlink) and start the receiver
+decoded lately
+Link
+downlink (satellite)
+uplink (PTTs)
+start the receiver to see platforms
+a burst of another modulation
+drift
+step per burst
++-90 degrees instead of +-1.1 rad phase modulation
+pass Doppler
+Three made-up platforms in turn (24, 56 and 248 data bits) at their own frequencies. The 24 synchronisation bits are a stand-in: the real pattern is not public.
+A continuous 400 bit/s Manchester signal with made-up HDLC frames, following the Doppler curve of a pass.
+Tune an inland VHF channel (156.3 - 162.0 MHz). The ATIS follows each transmission.
+ATIS (ETSI EN 300 698-1 annex B) is sent by the radio of a ship on the European inland waterways when the operator lets go of the push-to-talk key: 1200 baud, 1300 / 2100 Hz tones in the DSC code. It is not AIS. The number is 9 + the country digits + the call sign (or 9 + the MMSI on radios programmed that way). The voice plays as narrow FM; the check symbol and the second copy of every symbol repair most errors.
+Play the channel as narrow FM; decoding is the same either way
+ATIS number
+Call sign
+ok, repaired
+no messages yet
+Name for the selected number
+Save name##atis
+Kept in your ship name table (shared with the DSC and AIS screens), under the nine digits after the 9
+Call sign to ATIS number (ETSI EN 300 698-1 annex C): 9, the country digits (MID), the second letter of the call sign as 01 to 26, the four digits.
+Call sign##atiscs
+MID (country digits)##atismid
+two letters and four digits, for example PC8075
+ATIS number to call sign
+ATIS number##atisnum
+ten digits
+as an MMSI:
+messages
+check failed
+other DSC calls
+carrier offset
+over the floor
+Tones
+Emergency alerts
+area
+issued by
+Double-click (or press F) for full screen, Esc to leave
+Enhance video
+Light: less noise, cheap. Full: also repairs combing, cleans colour edges, sharpens. Works live and on recordings.
+Picture size: square pixels at 720 or 1080 lines, in the shape the picture has (4:3 or 16:9).
+Extra sharpening that fades out as the noise rises and stops above a limit, so noise is not sharpened (Full). 0 = off.
+Adaptive deinterlace##vdeint
+Still parts keep the full picture; moving parts get their missing lines interpolated, so no combing.
+Motion denoise##vmc
+Less noise on weak signals: earlier pictures are blended in along the motion, so moving edges stay sharp. Off for strong signals.
+captions
+Teletext
+pages
+3-D comb (still pictures)
+Takes colour from the frame before where the picture is still, so it is cut cleanly. Moving parts keep the normal comb. Off by default.
+Sound noise gate
+Mutes the FM sound between words, where only noise is left. Off keeps all sound. At weak signals it can also mute speech.
+Weak FM sound
+Demodulates the FM sound with a phase-locked loop instead of the discriminator, which can keep the sound at weaker signals. Off keeps the classic demodulator.
+Click a broadcast to select it.
+Stream %d
+Broadcast Code (up to 16 characters)
+Access
+Codec
+Streams
+public

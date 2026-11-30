@@ -4496,3 +4496,303 @@ Settings profiles	Perfiles de ajustes
 The speed in the rig's own menu must match (Icom: CI-V baud rate). Data bits 	La velocidad del menú del equipo debe coincidir (Icom: velocidad CI-V). Bits de datos 
 stop bits 	bits de parada 
  are set from the model.	 los fija el modelo.
+Save every setting of this window and the keys under a name, switch between them (e.g. Home, Portable, Night), and export or import a profile as a file.	Guarda todos los ajustes de esta ventana y las teclas con un nombre, cambia entre ellos (p. ej. Casa, Portátil, Noche) y exporta o importa un perfil como archivo.
+Verbose logging	Registro detallado
+USB transfer counts, data rates, stall restarts and frame times in the log. For bug reports.	Recuentos de transferencias USB, velocidades de datos, reinicios por bloqueo y tiempos de trama en el registro. Para informes de errores.
+FFmpeg libraries	Bibliotecas de FFmpeg
+Bundled (default): the FFmpeg inside OnAir. External folder: your own FFmpeg build (shared libavcodec, libavutil, e.g. an official build with software codecs) is used by the optional add-ons that load FFmpeg at run time (AC-4, AVS+). OnAir ships and downloads no extra codecs; the TV, DAB and DRM decoders keep using the bundled FFmpeg.	Incluida (predeterminada): el FFmpeg dentro de OnAir. Carpeta externa: los complementos opcionales que cargan FFmpeg en ejecución (AC-4, AVS+) usan tu propia compilación de FFmpeg (libavcodec y libavutil compartidas, p. ej. una compilación oficial con códecs por software). OnAir no incluye ni descarga códecs adicionales; los decodificadores de TV, DAB y DRM siguen usando el FFmpeg incluido.
+Optional libraries and codecs	Bibliotecas y códecs opcionales
+Every library OnAir loads at run time and does not ship (MP3, AAC, voice codecs, radio drivers), with found or missing, the folder to put it in and the official source.	Cada biblioteca que OnAir carga en ejecución y no incluye (MP3, AAC, códecs de voz, controladores de radio), con indicación de si está encontrada o falta, la carpeta donde colocarla y la fuente oficial.
+Log SDRconnect websocket traffic	Registrar el tráfico websocket de SDRconnect
+Write every message OnAir sends to and receives from SDRconnect (nRSP-ST) with a time stamp to sdrconnect-ws.log in the data folder. For bug reports. IQ data is not logged.	Escribe con marca de tiempo cada mensaje que OnAir envía y recibe de SDRconnect (nRSP-ST) en sdrconnect-ws.log, en la carpeta de datos. Para informes de errores. Los datos IQ no se registran.
+Receiver on its own thread	Receptor en su propio hilo
+At high sample rates the receiver runs on a second CPU core, behind the front end, so a fast computer keeps up with more. Automatic: from 4 Msps on a computer with 4 or more cores, not in Low power mode. The results are the same; takes effect at the next Start.	A tasas de muestreo altas, el receptor se ejecuta en un segundo núcleo de CPU, detrás del front end, para que un equipo rápido pueda con más. Automático: desde 4 Msps en un equipo con 4 o más núcleos, salvo en modo de bajo consumo. Los resultados son los mismos; se aplica en el siguiente inicio.
+Decoding threads (-1 = automatic)	Hilos de decodificación (-1 = automático)
+How many worker threads the decoders use, 0 to 64. -1 lets OnAir choose from the number of CPU cores. A lower number leaves cores free for other programs; takes effect at the next start. The DECT2_THREADS environment variable still wins.	Cuántos hilos de trabajo usan los decodificadores, de 0 a 64. -1 deja que OnAir elija según el número de núcleos de CPU. Un número menor deja núcleos libres para otros programas; se aplica en el siguiente inicio. La variable de entorno DECT2_THREADS sigue teniendo prioridad.
+MIDI controller	Controlador MIDI
+A MIDI knob moves the radio gain: the HackRF LNA and VGA, or the overall gain of a radio that has one. Set the controller numbers below. Buttons with a light (antenna power) get the light switched on and off from the app.	Un mando MIDI mueve la ganancia de la radio: el LNA y el VGA de HackRF, o la ganancia general de una radio que la tenga. Ajusta los números de controlador de abajo. Los botones con luz (alimentación de antena) encienden y apagan su luz desde la aplicación.
+MIDI port	Puerto MIDI
+Part of the port's name. Empty uses the first MIDI input.	Parte del nombre del puerto. Vacío usa la primera entrada MIDI.
+MIDI channel (0 = any)	Canal MIDI (0 = cualquiera)
+The one channel listened to, 1 to 16; 0 listens to all.	El único canal escuchado, de 1 a 16; 0 escucha todos.
+MIDI knob: LNA (controller number, -1 = none)	Mando MIDI: LNA (número de controlador, -1 = ninguno)
+The controller number that sets the HackRF LNA (0 to 40 dB in 8 dB steps).	El número de controlador que ajusta el LNA de HackRF (0 a 40 dB en pasos de 8 dB).
+MIDI knob: VGA (controller number, -1 = none)	Mando MIDI: VGA (número de controlador, -1 = ninguno)
+The controller number that sets the HackRF VGA (0 to 62 dB in 2 dB steps).	El número de controlador que ajusta el VGA de HackRF (0 a 62 dB en pasos de 2 dB).
+MIDI knob: overall gain (controller number, -1 = none)	Mando MIDI: ganancia general (número de controlador, -1 = ninguno)
+The controller number that sets the overall gain of a radio that has one (SoapySDR and native drivers).	El número de controlador que ajusta la ganancia general de una radio que la tenga (SoapySDR y controladores nativos).
+MIDI button: antenna power (number, -1 = none)	Botón MIDI: alimentación de antena (número, -1 = ninguno)
+The controller or note number that switches the bias-tee (antenna power) of a radio that has it. A controller number turns it on at 64 or more and off below; a note toggles it on each press. The button's light follows the setting.	El número de controlador o de nota que activa el bias-tee (alimentación de antena) de una radio que lo tenga. Un número de controlador lo enciende con valor 64 o más y lo apaga por debajo; una nota alterna el estado en cada pulsación. La luz del botón sigue el ajuste.
+MIDI antenna power button is a note	El botón MIDI de alimentación de antena es una nota
+On: the number above is a note (a pad or key) and its light is a note too. Off: it is a controller number.	Activado: el número de arriba es una nota (un pad o una tecla) y su luz también es una nota. Desactivado: es un número de controlador.
+Save the log	Guardar el registro
+Write the log lines of this run to a text file in the data folder.	Escribe las líneas del registro de esta ejecución en un archivo de texto en la carpeta de datos.
+Export or import settings	Exportar o importar ajustes
+Write all these settings to a file, or read them back.	Escribe todos estos ajustes en un archivo o los vuelve a leer.
+Reset every setting	Restablecer todos los ajustes
+Put every setting of this window back to its default.	Devuelve todos los ajustes de esta ventana a su valor predeterminado.
+Automatic (the device's speakers)	Automático (los altavoces del dispositivo)
+Stereo, Dolby Surround (Lt/Rt)	Estéreo, Dolby Surround (Lt/Rt)
+The last frequency	La última frecuencia
+A fixed frequency	Una frecuencia fija
+Ask	Preguntar
+Always restore	Restaurar siempre
+Never offer	No ofrecer nunca
+While receiving or recording	Mientras se recibe o se graba
+Always	Siempre
+Every frame	Cada trama
+60 rows/s	60 filas/s
+10 rows/s	10 filas/s
+5 rows/s	5 filas/s
+2 rows/s	2 filas/s
+1 row/s	1 fila/s
+1 row per 10 s	1 fila cada 10 s
+1 row per minute	1 fila por minuto
+Soft white	Blanco suave
+Amber	Ámbar
+Green	Verde
+Cyan	Cian
+Yellow	Amarillo
+Orange (CB safe)	Naranja (apto para daltónicos)
+Sky blue (CB safe)	Azul cielo (apto para daltónicos)
+Pink	Rosa
+Light blue	Azul claro
+Pale cyan	Cian pálido
+Pale steel	Acero pálido
+Grey (default)	Gris (predeterminado)
+As the look	Como el aspecto
+Speech to noise	Voz frente a ruido
+Full (15 kHz)	Completa (15 kHz)
+Current profile:	Perfil actual:
+Pick a saved profile	Elige un perfil guardado
+Switch to it	Cambiar a él
+Profile %s: %d settings	Perfil %s: %d ajustes
+Could not read that profile	No se pudo leer ese perfil
+Yes, delete it	Sí, eliminarlo
+Could not delete it	No se pudo eliminar
+Profile deleted	Perfil eliminado
+Name, e.g. Night	Nombre, p. ej. Noche
+Save the current settings as this profile	Guardar los ajustes actuales como este perfil
+Import a profile file...	Importar un archivo de perfil...
+That file is not a settings profile	Ese archivo no es un perfil de ajustes
+Imported as profile 	Importado como perfil
+ (Switch to it to use it)	 (cambiar a él para usarlo)
+Could not store the profile	No se pudo guardar el perfil
+The mode of the last run	El modo de la última ejecución
+Search modes	Buscar modos
+The system's default	El predeterminado del sistema
+That device is not connected: the system's default is used.	Ese dispositivo no está conectado: se usa el predeterminado del sistema.
+Open Plug-ins...	Abrir complementos...
+Open Badges...	Abrir insignias...
+Open Automations...	Abrir automatizaciones...
+Running programs is allowed.	Ejecutar programas está permitido.
+Running programs is off.	Ejecutar programas está desactivado.
+Open Modes shown...	Abrir modos mostrados...
+Open the key editor	Abrir el editor de teclas
+Bundled (default)	Incluida (predeterminada)
+External folder	Carpeta externa
+Folder with libavcodec and libavutil	Carpeta con libavcodec y libavutil
+Takes effect the next time an add-on looks for its library (restart if unsure).	Se aplica la próxima vez que un complemento busque su biblioteca (reinicia si no estás seguro).
+Copy path	Copiar ruta
+Save log	Guardar registro
+Imported %d settings	Se importaron %d ajustes
+Reset every setting...	Restablecer todos los ajustes...
+Every setting in this window, the keys included, goes back to its default. Continue?	Todos los ajustes de esta ventana, incluidas las teclas, volverán a su valor predeterminado. ¿Continuar?
+All settings reset	Todos los ajustes restablecidos
+Hidden in Streamer mode	Oculto en modo Streamer
+restart needed	requiere reiniciar
+Settings##settingswin	Ajustes##settingswin
+Search all settings	Buscar en todos los ajustes
+matching settings	ajustes coincidentes
+%d keyboard actions match	%d acciones de teclado coinciden
+Show them	Mostrarlas
+Nothing matches. Try another word, e.g. colour, update, audio.	No hay coincidencias. Prueba otra palabra, p. ej. color, actualización, audio.
+Reset this page	Restablecer esta página
+Advanced##adv	Avanzado##adv
+* marks a setting that differs from its default. Changes apply at once and are saved.	* marca un ajuste distinto de su valor predeterminado. Los cambios se aplican al instante y se guardan.
+Zoom in	Acercar
+Zoom out	Alejar
+Starting...	Iniciando...
+ATIS	ATIS
+Registration	Matrícula
+Flight	Vuelo
+Altitude	Altitud
+Reg	Matr.
+tropopause	tropopausa
+freezing level	nivel de congelación
+Wind	Viento
+Temp C	Temp. C
+Samples	Muestras
+Show on the map##hz	Mostrar en el mapa##hz
+Import upintheair.json...##hz	Importar upintheair.json...##hz
+Work out from elevation files##hz	Calcular a partir de archivos de elevación##hz
+Antenna above ground (m)##hz	Antena sobre el suelo (m)##hz
+Remove##hz	Quitar##hz
+Overhead now:	Sobrevolando ahora:
+below	por debajo
+Save CSV...##adsboh	Guardar CSV...##adsboh
+Save CSV...##adsbseen	Guardar CSV...##adsbseen
+Aviation (kt, ft, nm)	Aviación (kt, ft, nm)
+Filter *##adsbflt	Filtro *##adsbflt
+Filter##adsbflt	Filtro##adsbflt
+Squawk##adsbsq	Squawk##adsbsq
+Category##adsbcat	Categoría##adsbcat
+Clear all##adsbflt	Borrar todo##adsbflt
+Show all##adsbflt	Mostrar todo##adsbflt
+refused	rechazado
+cancelled	cancelado
+Radar	Radar
+Records board (personal best distances)##recb	Tabla de récords (mejores distancias personales)##recb
+Who	Quién
+Reset all records##recb	Restablecer todos los récords##recb
+Reset##recbyes	Restablecer##recbyes
+Cancel##recbno	Cancelar##recbno
+receiver position	posición del receptor
+Set	Fijar
+position set	posición fijada
+position set from the locator	posición fijada desde el localizador
+not a position: try 54.687, 25.280 or a locator such as KO24	no es una posición: prueba 54.687, 25.280 o un localizador como KO24
+Climb	Ascenso
+Alt	Alt
+no aircraft heard yet	aún no se ha recibido ningún avión
+farthest	el más lejano
+Auto##airauto	Auto##airauto
+Add##airblack	Añadir##airblack
+Remove##airblack	Quitar##airblack
+Hop across the band##airhop	Saltar por la banda##airhop
+Hold##airhold	Mantener##airhold
+Military UHF##airmil	UHF militar##airmil
+Stop##lis	Detener##lis
+Listen##lis	Escuchar##lis
+30 s##rpl	30 s##rpl
+Only active##airact	Solo activos##airact
+Add all##seenall	Añadir todos##seenall
+Listen##seen	Escuchar##seen
+Add##seen	Añadir##seen
+Block##seen	Bloquear##seen
+Airports##airportsec	Aeropuertos##airportsec
+Near me##aptnear	Cerca de mí##aptnear
+Load channels##aptload	Cargar canales##aptload
+Add to list##aptadd	Añadir a la lista##aptadd
+Save as memory set##aptmem	Guardar como conjunto de memorias##aptmem
+Downloading ...##aptweb	Descargando ...##aptweb
+Refresh from the web##aptweb	Actualizar desde la web##aptweb
+Import CSV ...##aptimp	Importar CSV ...##aptimp
+Back to built-in##aptback	Volver a los integrados##aptback
+UTC	UTC
+Port is here (receiver position)##aposr	El puerto está aquí (posición del receptor)##aposr
+Days CSV...##aisseen	CSV de días...##aisseen
+First heard	Primera recepción
+Days	Días
+unknown country	país desconocido
+start the receiver	inicie el receptor
+no stations heard yet	aún no se ha recibido ninguna estación
+on the map	en el mapa
+ALE channels##alechans	Canales ALE##alechans
+kHz	kHz
+Label	Etiqueta
+Add##alech	Añadir##alech
+Reset to defaults##alech	Restablecer valores predeterminados##alech
+Channels...##alechans	Canales...##alechans
+Save TCX##anttcx	Guardar TCX##anttcx
+What Argos sends	Lo que envía Argos
+other (not A2)	otro (no A2)
+Platform ID	ID de plataforma
+as a 20 bit ID	como ID de 20 bits
+User data	Datos de usuario
+Length field	Campo de longitud
+(as received; its coding is not public)	(tal como se recibe; su codificación no es pública)
+Sync bits	Bits de sincronía
+(as received; the pattern is not public)	(tal como se recibe; el patrón no es público)
+A carrier, then a modulation that is not A2 Manchester (A3 QPSK, ZE, Argos-4?): not decoded, its specification is not public	Una portadora y después una modulación que no es A2 Manchester (A3 QPSK, ZE, ¿Argos-4?): no se decodifica, su especificación no es pública
+from the dial	desde la frecuencia del dial
+unmodulated	sin modular
+Burst	Ráfaga
+no burst heard yet; a PTT sends about once a minute, and only nearby ones are heard on the ground	aún no se ha recibido ninguna ráfaga; un PTT envía aproximadamente una vez por minuto, y en tierra solo se reciben los cercanos
+Offset	Desfase
+no points yet	aún no hay puntos
+no A2 platform decoded yet	aún no se ha decodificado ninguna plataforma A2
+Last data	Último dato
+Burst frequencies of	Frecuencias de ráfaga de
+a PTT on the ground drifts slowly; one on a moving vehicle or aircraft shows its Doppler	un PTT en tierra se desvía despacio; uno en un vehículo o avión en movimiento muestra su efecto Doppler
+The receiver is on the uplink. Tune to 465.9875 MHz (or pick Downlink above) during a MetOp pass; the pass planner (Tools > Satellite passes) lists MetOp-B / -C with the Argos downlink.	El receptor está en el enlace de subida. Sintoniza 465,9875 MHz (o elige Enlace de bajada arriba) durante una pasada de MetOp; el planificador de pasadas (Herramientas > Pasos de satélites) muestra MetOp-B / -C con el enlace de bajada de Argos.
+followed	seguido
+line over noise	línea sobre ruido
+Bits	Bits
+HDLC flags	Banderas HDLC
+Coding	Codificación
+not settled yet	aún sin determinar
+with a good FCS	con un FCS correcto
+Doppler, last 10 minutes (green measured; no MetOp above the horizon, or no TLEs / receiver position for a prediction)	Doppler, últimos 10 minutos (verde medido; ningún MetOp sobre el horizonte, o sin TLE / posición del receptor para una predicción)
+Doppler, last 10 minutes: green measured, orange predicted for 	Doppler, últimos 10 minutos: verde medido, naranja predicho para
+The two curves differ by the radio's own frequency error. When the pass planner tracks the pass it retunes for the Doppler, and the measured curve is what is left.	Las dos curvas difieren por el error de frecuencia de la propia radio. Cuando el planificador sigue la pasada, reajusta la sintonía para el Doppler, y la curva medida es lo que queda.
+good	buena
+Uplink 401.65 MHz	Subida 401,65 MHz
+Downlink 465.9875 MHz	Bajada 465,9875 MHz
+Automatic: the downlink above 430 MHz, the uplink below (and for a file)	Automático: la bajada por encima de 430 MHz, la subida por debajo (y para un archivo)
+Downlink	Bajada
+tune to 401.650 MHz (PTT uplink) or 465.9875 MHz (satellite downlink) and start the receiver	sintoniza 401,650 MHz (subida de PTT) o 465,9875 MHz (bajada de satélite) e inicia el receptor
+decoded lately	decodificado recientemente
+Link	Enlace
+downlink (satellite)	bajada (satélite)
+uplink (PTTs)	subida (PTT)
+start the receiver to see platforms	inicia el receptor para ver las plataformas
+a burst of another modulation	una ráfaga de otra modulación
+drift	deriva
+step per burst	salto por ráfaga
++-90 degrees instead of +-1.1 rad phase modulation	±90 grados en lugar de modulación de fase de ±1,1 rad
+pass Doppler	Doppler de la pasada
+Three made-up platforms in turn (24, 56 and 248 data bits) at their own frequencies. The 24 synchronisation bits are a stand-in: the real pattern is not public.	Tres plataformas inventadas por turno (24, 56 y 248 bits de datos) en sus propias frecuencias. Los 24 bits de sincronía son un sustituto: el patrón real no es público.
+A continuous 400 bit/s Manchester signal with made-up HDLC frames, following the Doppler curve of a pass.	Una señal Manchester continua de 400 bit/s con tramas HDLC inventadas, siguiendo la curva Doppler de una pasada.
+Tune an inland VHF channel (156.3 - 162.0 MHz). The ATIS follows each transmission.	Sintoniza un canal VHF fluvial (156,3 - 162,0 MHz). El ATIS sigue cada transmisión.
+ATIS (ETSI EN 300 698-1 annex B) is sent by the radio of a ship on the European inland waterways when the operator lets go of the push-to-talk key: 1200 baud, 1300 / 2100 Hz tones in the DSC code. It is not AIS. The number is 9 + the country digits + the call sign (or 9 + the MMSI on radios programmed that way). The voice plays as narrow FM; the check symbol and the second copy of every symbol repair most errors.	El ATIS (ETSI EN 300 698-1 anexo B) lo envía la radio de un barco en las vías navegables europeas cuando el operador suelta la tecla de hablar: 1200 baudios, tonos de 1300 / 2100 Hz en código DSC. No es AIS. El número es 9 + los dígitos del país + el indicativo (o 9 + el MMSI en radios programadas así). La voz suena como FM estrecha; el símbolo de control y la segunda copia de cada símbolo reparan la mayoría de los errores.
+Play the channel as narrow FM; decoding is the same either way	Reproducir el canal como FM estrecha; la decodificación es la misma en cualquier caso
+ATIS number	Número ATIS
+Call sign	Indicativo
+ok, repaired	correcto, reparado
+no messages yet	aún no hay mensajes
+Name for the selected number	Nombre del número seleccionado
+Save name##atis	Guardar nombre##atis
+Kept in your ship name table (shared with the DSC and AIS screens), under the nine digits after the 9	Se guarda en tu tabla de nombres de barcos (compartida con las pantallas DSC y AIS), bajo los nueve dígitos tras el 9
+Call sign to ATIS number (ETSI EN 300 698-1 annex C): 9, the country digits (MID), the second letter of the call sign as 01 to 26, the four digits.	Indicativo a número ATIS (ETSI EN 300 698-1 anexo C): 9, los dígitos del país (MID), la segunda letra del indicativo como 01 a 26, los cuatro dígitos.
+Call sign##atiscs	Indicativo##atiscs
+MID (country digits)##atismid	MID (dígitos del país)##atismid
+two letters and four digits, for example PC8075	dos letras y cuatro dígitos, por ejemplo PC8075
+ATIS number to call sign	Número ATIS a indicativo
+ATIS number##atisnum	Número ATIS##atisnum
+ten digits	diez dígitos
+as an MMSI:	como MMSI:
+messages	mensajes
+check failed	la comprobación falló
+other DSC calls	otras llamadas DSC
+carrier offset	desfase de portadora
+over the floor	sobre el suelo
+Tones	Tonos
+Emergency alerts	Alertas de emergencia
+area	zona
+issued by	emitido por
+Double-click (or press F) for full screen, Esc to leave	Doble clic (o pulsa F) para pantalla completa, Esc para salir
+Enhance video	Mejorar vídeo
+Light: less noise, cheap. Full: also repairs combing, cleans colour edges, sharpens. Works live and on recordings.	Ligera: menos ruido, poca carga. Completa: además repara el peinado, limpia los bordes de color y afila. Funciona en directo y en grabaciones.
+Picture size: square pixels at 720 or 1080 lines, in the shape the picture has (4:3 or 16:9).	Tamaño de imagen: píxeles cuadrados a 720 o 1080 líneas, con la forma que tiene la imagen (4:3 o 16:9).
+Extra sharpening that fades out as the noise rises and stops above a limit, so noise is not sharpened (Full). 0 = off.	Afilado adicional que se atenúa al subir el ruido y se detiene por encima de un límite, para que el ruido no se afile (Completa). 0 = desactivado.
+Adaptive deinterlace##vdeint	Desentrelazado adaptativo##vdeint
+Still parts keep the full picture; moving parts get their missing lines interpolated, so no combing.	Las partes fijas conservan la imagen completa; las partes en movimiento reciben interpoladas sus líneas que faltan, así no hay peinado.
+Motion denoise##vmc	Reducción de ruido por movimiento##vmc
+Less noise on weak signals: earlier pictures are blended in along the motion, so moving edges stay sharp. Off for strong signals.	Menos ruido en señales débiles: se mezclan imágenes anteriores siguiendo el movimiento, así los bordes en movimiento siguen nítidos. Desactivado para señales fuertes.
+captions	subtítulos
+Teletext	Teletexto
+pages	páginas
+3-D comb (still pictures)	Peine 3D (imágenes fijas)
+Takes colour from the frame before where the picture is still, so it is cut cleanly. Moving parts keep the normal comb. Off by default.	Toma el color del cuadro anterior donde la imagen está fija, para que el corte sea limpio. Las partes en movimiento mantienen el peine normal. Desactivado por defecto.
+Sound noise gate	Puerta de ruido del sonido
+Mutes the FM sound between words, where only noise is left. Off keeps all sound. At weak signals it can also mute speech.	Silencia el sonido FM entre palabras, donde solo queda ruido. Desactivado mantiene todo el sonido. Con señales débiles también puede silenciar la voz.
+Weak FM sound	Sonido FM débil
+Demodulates the FM sound with a phase-locked loop instead of the discriminator, which can keep the sound at weaker signals. Off keeps the classic demodulator.	Demodula el sonido FM con un bucle de enganche de fase en lugar del discriminador, lo que puede mantener el sonido con señales más débiles. Desactivado mantiene el demodulador clásico.
+Click a broadcast to select it.	Haz clic en una emisión para seleccionarla.
+Stream %d	Flujo %d
+Broadcast Code (up to 16 characters)	Código de emisión (hasta 16 caracteres)
+Access	Acceso
+Codec	Códec
+Streams	Flujos
+public	pública
