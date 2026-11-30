@@ -5358,7 +5358,7 @@ Azimuth	Азимут
 Elevation (3D arrays)	Угол места (объёмные решётки)
 Null toward	Ноль в направлении
 Waiting for samples.	Жду отсчётов.
-Look %.0f\xC2\xB0, beamwidth %.0f\xC2\xB0, noise gain %.1f dB	Направление %.0f\xC2\xB0, ширина луча %.0f\xC2\xB0, усиление шума %.1f dB
+Look %.0f°, beamwidth %.0f°, noise gain %.1f dB	Направление %.0f°, ширина луча %.0f°, усиление шума %.1f dB
 Response toward the null: %.0f dB	Отклик в направлении нуля: %.0f dB
 KrakenSDR / KerberosSDR (USB)	KrakenSDR / KerberosSDR (USB)
 Dual AD9361 (RX1 + RX2, Pluto clone)	Двойной AD9361 (RX1 + RX2, клон Pluto)

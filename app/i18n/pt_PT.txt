@@ -5622,7 +5622,7 @@ Show the strongest five	Mostrar as cinco mais fortes
 Networks per channel (bar) and the strongest signal seen on it (dBm). Few networks on a channel = a good one to use; channels 1, 6 and 11 do not overlap.	Redes por canal (barra) e o sinal mais forte visto nele (dBm). Poucas redes num canal = um bom para usar; os canais 1, 6 e 11 não se sobrepõem.
 Data (hex)	Dados (hex)
 Frame (hex)	Trama (hex)
-Look %.0f\xC2\xB0, beamwidth %.0f\xC2\xB0, noise gain %.1f dB	Direção %.0f\xC2\xB0, abertura do feixe %.0f\xC2\xB0, ganho de ruído %.1f dB
+Look %.0f°, beamwidth %.0f°, noise gain %.1f dB	Direção %.0f°, abertura do feixe %.0f°, ganho de ruído %.1f dB
 EchoLink	EchoLink
 Proxy:	Proxy:
 Every parameter of the selected radio. Changes apply with Listen (or Apply while listening).	Todos os parâmetros do rádio selecionado. As alterações são aplicadas com Ouvir (ou Aplicar durante a escuta).
