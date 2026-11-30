@@ -393,6 +393,17 @@ void detail(App& a) {
             ImGui::TextDisabled(tr("Area %d: MCCH every %d frames at offset %d, changes every %d frames, MCS %d, non-MBSFN %d symbols"),
                                 a.areaId, a.mcchRepetitionRf, a.mcchOffset, a.mcchModificationRf, a.signallingMcs, a.nonMbsfnSymbols);
     }
+    if (c.hasSib14) {   // SIB14: extended access barring (EAB), the raw category and the barred access classes as sent
+        if (c.eabCommon)
+            ImGui::TextDisabled(tr("SIB14 EAB, all PLMNs: category %s, barred %s"), dect2::cellEabCategoryName(c.eabCommonCfg.category).c_str(), dect2::cellEabAcText(c.eabCommonCfg.barring).c_str());
+        for (size_t k = 0; k < c.eabPlmns.size(); k++) {   // one entry per PLMN of SIB1, in the same order
+            const std::string who = k < c.plmns.size() ? c.plmns[k] : std::to_string(k + 1);
+            const CellEab& e = c.eabPlmns[k];
+            if (e.present) ImGui::TextDisabled(tr("SIB14 EAB %s: category %s, barred %s"), who.c_str(), dect2::cellEabCategoryName(e.category).c_str(), dect2::cellEabAcText(e.barring).c_str());
+            else ImGui::TextDisabled(tr("SIB14 EAB %s: not set"), who.c_str());
+        }
+        if (c.eabPerRsrp >= 0) ImGui::TextDisabled(tr("SIB14 EAB signal threshold index %d"), c.eabPerRsrp);
+    }
     if (!c.hnbName.empty()) ImGui::Text("SIB9: home eNB name %s", c.hnbName.c_str());
     if (c.hasTime) {
         char tb[40] = "";

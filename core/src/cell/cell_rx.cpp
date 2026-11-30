@@ -520,6 +520,14 @@ struct CellReceiver::Impl {
                 for (const auto& a : bc.sib13.areas)
                     t->mbms.push_back({a.areaId, a.nonMbsfnSymbols, a.notificationIndicator, a.mcchRepetitionRf, a.mcchOffset, a.mcchModificationRf, a.signallingMcs});
             }
+            if (bc.has14) {   // SIB14: extended access barring, the common set or one entry per PLMN of SIB1
+                t->hasSib14 = true;
+                t->eabCommon = bc.sib14.hasCommon;
+                t->eabCommonCfg = {bc.sib14.hasCommon, bc.sib14.common.category, bc.sib14.common.barring};
+                t->eabPlmns.clear();
+                for (const auto& p : bc.sib14.perPlmn) t->eabPlmns.push_back({p.present, p.cfg.category, p.cfg.barring});
+                t->eabPerRsrp = bc.sib14.perRsrp;
+            }
             if (bc.has4) {
                 t->hasSib4 = true;
                 t->intra.clear();
