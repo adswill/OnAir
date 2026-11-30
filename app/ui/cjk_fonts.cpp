@@ -8,8 +8,8 @@
 
 namespace cjk {
 namespace data {
-extern const unsigned char regular[], bold[];
-extern const size_t regularSize, boldSize;
+extern const unsigned char regular[], bold[], hebrew[];
+extern const size_t regularSize, boldSize, hebrewSize;
 }
 
 std::vector<uint8_t> regularFontData() {
@@ -24,7 +24,22 @@ void configureBase(ImFontConfig& config) {
     config.GlyphExcludeRanges = exclude;
 }
 
+// Noto Sans Hebrew for U+0590-U+05FF (pager Hebrew text), at the base size; the Latin fonts have no Hebrew glyphs
+static void mergeHebrew(ImGuiIO& io, ImFont* font) {
+    static std::vector<uint8_t> raw;
+    if (raw.empty() && (!dect2::inflateRaw(data::hebrew, data::hebrewSize, raw) || raw.empty())) return;
+    static const ImWchar range[] = {0x0590, 0x05FF, 0};
+    ImFontConfig config;
+    config.MergeMode = true;
+    config.DstFont = font;
+    config.FontDataOwnedByAtlas = false;
+    config.GlyphRanges = range;
+    std::snprintf(config.Name, sizeof config.Name, "Noto Sans Hebrew");
+    io.Fonts->AddFontFromMemoryTTF(raw.data(), (int)raw.size(), font->Sources[0]->SizePixels, &config);
+}
+
 void merge(ImGuiIO& io, ImFont* font, Weight weight) {
+    mergeHebrew(io, font);
     if (std::strcmp(i18n::current(), "zh") != 0) return;
     static std::vector<uint8_t> fonts[2];
     auto& raw = fonts[weight];

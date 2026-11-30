@@ -53,6 +53,7 @@ struct State {
     int pushedNarrow = -1;
     bool loaded = false;
     int readMode = dect2::kPocsagReadAuto;   // PocsagReadMode, saved as "pocsagRead"
+    bool hebHint = false;                    // the last pages look like Hebrew code: offer the switch (never done by itself)
     int charset = dect2::kPagerCharAscii;    // PagerCharset, saved as "pagerCharset"
     dect2::PagerAliases aliases;             // capcode names (#5), kept in pager_aliases.csv in the data folder
     std::string aliasNote;                   // the result of the last import / export
@@ -166,6 +167,9 @@ dect2::PagerMessage resolved(const dect2::PagerMessage& m) {
     if (v.type == dect2::kPagerAlpha) v.text = dect2::pagerApplyCharset(v.text, S.charset);
     return v;
 }
+
+// Hebrew text is stored in logical order; the list draws it left to right, so reorder it for the eye (display only)
+std::string dispText(const std::string& t) { return S.charset == dect2::kPagerCharHebrew ? dect2::hebrewVisual(t) : t; }
 
 std::string typeText(const dect2::PagerMessage& m) {
     std::string t = dect2::pagerTypeName(m.type);
@@ -333,7 +337,12 @@ void messageView(App& a) {
                 if (ImGui::Selectable(dect2::pagerCharsetName(i), S.charset == i)) { S.charset = i; saveRead(a); }
             ImGui::EndCombo();
         }
-        if (ImGui::IsItemHovered()) ImGui::SetTooltip("German networks send ä ö ü ß and Ä Ö Ü in the place of [ ] { | } ~ \\ (DIN 66003). Choose German to show them as letters.");
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("German networks send ä ö ü ß and Ä Ö Ü in the place of [ ] { | } ~ \\ (DIN 66003). Choose German to show them as letters.\nHebrew (Israel): the old 7-bit Hebrew code, letters on ` a to z; shown right to left.");
+        if (S.hebHint && S.charset != dect2::kPagerCharHebrew) {
+            ImGui::SameLine(0, 5 * gUi);
+            if (ImGui::SmallButton("Hebrew?")) { S.charset = dect2::kPagerCharHebrew; saveRead(a); }
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip("These pages look like Hebrew (old 7-bit code). Click to show them as Hebrew.");
+        }
         flowNext(12 * gUi);
     }
     const bool wide = wideActive(a);   // whole span: a Frequency column (the carrier each page came from)
@@ -378,7 +387,9 @@ void messageView(App& a) {
         size_t shown = 0, matching = 0, hiddenTones = 0;
         S.ignoredHidden = 0;
         if (on) {
+            bool hebSeen = false;
             for (const auto& raw : all) {
+                if (!raw.flex && dect2::looksHebrewCode(raw.alphaText)) hebSeen = true;
                 const dect2::PagerMessage m = resolved(raw);
                 if (!shows(m, &hiddenTones)) continue;
                 matching++;
@@ -454,7 +465,7 @@ void messageView(App& a) {
                         ImGui::SetTooltip(tr("Characters in [ ] were guessed from earlier pages of this address; ? could not be recovered.\n\n%s"), marked.c_str());
                     }
                 }
-                else ImGui::TextWrapped("%s%s%s", m.text.c_str(), m.damaged ? "  [incomplete]" : "", m.combined ? "  [combined]" : "");
+                else ImGui::TextWrapped("%s%s%s", dispText(m.text).c_str(), m.damaged ? "  [incomplete]" : "", m.combined ? "  [combined]" : "");
                 if (!m.fields.empty() || m.hasPos || m.incident) {
                     std::string info;
                     for (const dect2::PagerField& f : m.fields) info += f.key + ": " + f.value + "   ";
@@ -470,6 +481,7 @@ void messageView(App& a) {
                     ImGui::SetTooltip("Shown as %s, %s\n\nAlphanumeric: %s\nNumeric: %s", dect2::pagerTypeName(m.type), reason, oneLine(m.alphaText).c_str(), m.numText.c_str());
                 }
             }
+            S.hebHint = hebSeen;
         }
         ImGui::EndTable();
         if (on && S.ignoredHidden) {
@@ -748,7 +760,7 @@ void list(App& a) {
         ImGui::TableNextRow();
         if (wide) { ImGui::TableNextColumn(); wideCarrierCell(a, m.carrierId, m.carrierHz); }
         ImGui::TableNextColumn(); ImGui::Text("%u", (unsigned)m.address);
-        ImGui::TableNextColumn(); ImGui::TextUnformatted(ellipsize(m.type == dect2::kPagerTone ? std::string("(tone only)") : oneLine(m.text), ImGui::GetContentRegionAvail().x).c_str());
+        ImGui::TableNextColumn(); ImGui::TextUnformatted(ellipsize(m.type == dect2::kPagerTone ? std::string("(tone only)") : oneLine(dispText(m.text)), ImGui::GetContentRegionAvail().x).c_str());
     }
     ImGui::EndTable();
 }

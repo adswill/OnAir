@@ -1115,6 +1115,12 @@ if(DECT2_BUILD_APP)
       VERBATIM)
     list(APPEND _cjk_sources "${_source}")
   endforeach()
+  set(_heb_source "${CMAKE_CURRENT_BINARY_DIR}/generated/cjk_hebrew.cpp")   # Noto Sans Hebrew (OFL), merged for U+0590-05FF
+  add_custom_command(OUTPUT "${_heb_source}"
+    COMMAND "${Python3_EXECUTABLE}" "${ONAIR_ROOT}/tools/embed_cjk_font.py" "${ONAIR_ROOT}/third_party/fonts/noto-hebrew/NotoSansHebrew-Regular.ttf" "${_heb_source}" "hebrew"
+    DEPENDS "${ONAIR_ROOT}/third_party/fonts/noto-hebrew/NotoSansHebrew-Regular.ttf" "${ONAIR_ROOT}/tools/embed_cjk_font.py"
+    VERBATIM)
+  list(APPEND _cjk_sources "${_heb_source}")
   add_library(onair_cjk STATIC app/ui/cjk_fonts.cpp ${_cjk_sources})
   target_include_directories(onair_cjk PUBLIC app/ui PRIVATE app core/include)
   target_link_libraries(onair_cjk PUBLIC imgui)
