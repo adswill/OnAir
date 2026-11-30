@@ -3,11 +3,29 @@
 
 #include "app.h"
 #include "dect2/railway/railway_rx.h"
+#include "dect2/railway/railway_trend.h"
 #include <algorithm>
 namespace {
 bool tdcs(const App& a) { return a.family == dect2::railway::kTdcsFamily; }
 const dect2::RailwayTelemetry& telemetry(const App& a) { return tdcs(a) ? a.rx.tdcs : a.rx.klw; }
 bool live(const App& a) { return dect2::railway::matchesMode(a.family, a.rx.standard); }
+// Brake pipe pressure of the selected train over its last readings (KLW only: TDCS frames carry no pressure)
+void trendPlot(const dect2::RailwayTelemetry& t, const dect2::railway::Message& m) {
+    static dect2::PressureTrends trends;
+    static uint64_t seen = 0;
+    if (t.seq != seen) { trends.rebuild(t.messages); seen = t.seq; }
+    const auto* r = trends.find(m);
+    if (!r || r->size() < 2) return;
+    std::vector<float> v(r->size());
+    float lo = 1e9f, hi = -1e9f;
+    for (size_t i = 0; i < v.size(); i++) { v[i] = float(r->at(i).kpa); lo = std::min(lo, v[i]); hi = std::max(hi, v[i]); }
+    if (hi - lo < 1.f) { lo -= 0.5f; hi += 0.5f; }
+    ImGui::TextUnformatted(tr("Brake pressure trend")); ImGui::SameLine(0, 4 * gUi); ImGui::TextDisabled("(?)");
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Brake pipe pressure in kPa of this train, oldest reading on the left"));
+    ImGui::PushStyleColor(ImGuiCol_PlotLines, pal::accent());
+    ImGui::PlotLines("##klwtrend", v.data(), (int)v.size(), 0, nullptr, lo, hi, ImVec2(220 * gUi, 40 * gUi));
+    ImGui::PopStyleColor();
+}
 void tab(App& a) {
     const bool dispatch = tdcs(a);
     if (ImGui::SmallButton(tr("Clear"))) (dispatch ? a.engine.tdcs() : a.engine.klw()).clearMessages();
@@ -45,6 +63,7 @@ void tab(App& a) {
         ImGui::Text(tr("Action code: 0x%02X, reserved: 0x%02X"), m.actionCode, m.commandReserved);
         if (!m.parameter.empty()) ImGui::Text(tr("Parameter: %s"), m.parameter.c_str());
         if (!m.clockSync.empty()) ImGui::Text(tr("Clock: %s"), m.clockSync.c_str());
+        trendPlot(t, m);
     }
     std::string raw; const char* h = "0123456789ABCDEF"; for (auto b : m.raw) { raw += h[b >> 4]; raw += h[b & 15]; raw += ' '; }
     ImGui::TextWrapped("%s", raw.c_str());
