@@ -7122,3 +7122,153 @@ Experimental	Sperimentale
 PACTOR-I is decoded from its public description only; no real recording was available. PACTOR-II, -III and -IV have their own modes (physical layer only: their coding is proprietary and not decoded).	PACTOR-I è decodificato solo dalla sua descrizione pubblica; non era disponibile alcuna registrazione reale. PACTOR-II, -III e -IV hanno modalità proprie (solo livello fisico: la loro codifica è proprietaria e non viene decodificata).
 PACTOR has no calling frequency: these buttons only jump to the digital part of each band.	PACTOR non ha una frequenza di chiamata: questi pulsanti portano solo alla parte digitale di ogni banda.
 CRC failed (kept for memory ARQ)	CRC errato (conservato per ARQ con memoria)
+Manifest format (JSON): {"format":"onair-datasets-1","entries":[{"id","version","url","sha256","licence","size"}]}	Formato manifest (JSON): {"format":"onair-datasets-1","entries":[{"id","version","url","sha256","licence","size"}]}
+Side	Lato
+no packets yet	nessun pacchetto ancora
+Huffman table incomplete: unknown codes show as ~. Put the table of the public ARRL PACTOR page (Annex, section 9) in a file and load it:	Tabella di Huffman incompleta: i codici sconosciuti appaiono come ~. Metti la tabella della pagina pubblica ARRL PACTOR (Allegato, sezione 9) in un file e caricala:
+Load table##pac	Carica tabella##pac
+could not read the table	impossibile leggere la tabella
+Seen as	Visto come
+speed level	livello di velocità
+Detected from the signal only. The data cannot be decoded: PACTOR-II, -III and -IV are proprietary (SCS) and their coding is not public. The PACTOR-II / -III / -IV modes show the symbols.	Rilevato solo dal segnale. I dati non possono essere decodificati: PACTOR-II, -III e -IV sono proprietari (SCS) e la loro codifica non è pubblica. Le modalità PACTOR-II / -III / -IV mostrano i simboli.
+tone pair	coppia di toni
+control signals	segnali di controllo
+repeats	ripetizioni
+memory ARQ saves	salvataggi ARQ con memoria
+changeovers	cambi di direzione
+connect packets	pacchetti di connessione
+Physical layer only	Solo livello fisico
+The channel coding of PACTOR-II, -III and -IV is proprietary (SCS) and not published. This mode finds the carriers, the symbol clock and the repeating frame structure and shows the symbols; it does not produce text.	La codifica di canale di PACTOR-II, -III e -IV è proprietaria (SCS) e non pubblicata. Questa modalità trova le portanti, il clock dei simboli e la struttura di frame ripetitiva e mostra i simboli; non produce testo.
+The signal on the channel looks like	Il segnale sul canale sembra
+occupies about	occupa circa
+clock line	riga di clock
+constellation	costellazione
+estimate, no equaliser	stima, senza equalizzatore
+analysis	analisi
+frame repeats	ripetizioni del frame
+constant part	parte costante
+none found yet	nessuna trovata ancora
+Newest symbols: timing recovered and power normalised, no equaliser yet	Simboli più recenti: temporizzazione recuperata e potenza normalizzata, ancora senza equalizzatore
+The newest phase steps of the first carriers (one digit per symbol, 0 to 3 = steps of 90 degrees in D-QPSK):	I passi di fase più recenti delle prime portanti (una cifra per simbolo, da 0 a 3 = passi di 90 gradi in D-QPSK):
+analyses	analisi
+with a signal	con un segnale
+Show only pages whose address, name or text contains this.	Mostra solo i messaggi il cui indirizzo, nome o testo contiene questo.
+POCSAG + FLEX (both)	POCSAG + FLEX (entrambi)
+Decode POCSAG and FLEX at the same time on this channel, whichever mode entry is selected. They share one demodulator; only the channel you are tuned to is heard, so use it when a network or neighbouring channels carry both.	Decodifica POCSAG e FLEX insieme su questo canale, indipendentemente dalla voce selezionata. Condividono un solo demodulatore; si sente solo il canale su cui sei sintonizzato, quindi usalo quando una rete o canali vicini trasmettono entrambi.
+POCSAG is the ITU-R M.584 / CCIR Radiopaging Code No. 1 (RPC1): the same signal, so CCIR paging on the pager bands is decoded here at 512, 1200 and 2400 baud. The CCIR 5-tone selective calls are in the Tones mode.	POCSAG è il codice ITU-R M.584 / CCIR Radiopaging Code No. 1 (RPC1): lo stesso segnale, quindi il radiopaging CCIR sulle bande dei cercapersone viene decodificato qui a 512, 1200 e 2400 baud. Le chiamate selettive CCIR a 5 toni sono nella modalità Toni.
+Selective call tones (CCIR / ZVEI / EEA / EIA / DZVEI...)	Toni di chiamata selettiva (CCIR / ZVEI / EEA / EIA / DZVEI...)
+Also decode five-tone sequential calls (CCIR, ZVEI1/2, EEA, EIA, DZVEI) on the same channel audio, alongside POCSAG and FLEX. They appear in the table with the standard in the Protocol column and the digits as the message.	Decodifica anche le chiamate sequenziali a cinque toni (CCIR, ZVEI1/2, EEA, EIA, DZVEI) sullo stesso audio del canale, insieme a POCSAG e FLEX. Compaiono nella tabella con lo standard nella colonna Protocollo e le cifre come messaggio.
+Hide automatic pages	Nascondi messaggi automatici
+Hides the capcodes that send the same text at a steady pace (test and keep-alive pages), as found in View > Insights > Pagers.	Nasconde i capcode che inviano lo stesso testo a ritmo costante (pagine di test e keep-alive), come trovati in Visualizza > Approfondimenti > Cercapersone.
+Combine repeats	Unisci ripetizioni
+Networks send a page more than once. When a copy has code words the error correction cannot repair, the same words from an earlier copy of the same page are used, so the message comes out complete. Pages made this way are marked.	Le reti inviano un messaggio più di una volta. Quando una copia ha parole di codice che la correzione d'errore non può riparare, si usano le stesse parole da una copia precedente dello stesso messaggio, così il testo esce completo. I messaggi ottenuti così sono contrassegnati.
+Repair text	Ripara testo
+When a code word is lost, the missing characters are filled in from words this address sent before, but only when one reading clearly beats the others. Guessed characters are shown in colour and listed in the tooltip; characters that cannot be guessed stay as ?.	Quando una parola di codice va persa, i caratteri mancanti vengono riempiti con parole inviate prima da questo indirizzo, ma solo quando una lettura batte chiaramente le altre. I caratteri indovinati sono mostrati a colori ed elencati nel suggerimento; quelli che non si possono indovinare restano come ?.
+Read positions and fields	Leggi posizioni e campi
+Finds coordinates (decimal, degrees and minutes, UTM, MGRS) and place names from pager_places.csv (name,lat,lon per line) in the data folder, names the parts each address always sends, and groups pages of several addresses about one event. All of it stays on this computer.	Trova coordinate (decimali, gradi e minuti, UTM, MGRS) e nomi di luoghi dal file pager_places.csv (nome,lat,lon per riga) nella cartella dati, individua le parti che ogni indirizzo invia sempre e raggruppa i messaggi di più indirizzi relativi a un evento. Tutto resta su questo computer.
+Include medical pages	Includi messaggi medici
+Off by default for privacy: pages that look medical are not analysed, grouped or learned from.	Disattivato di default per privacy: i messaggi che sembrano medici non vengono analizzati, raggruppati o usati per l'apprendimento.
+Name this address	Dai un nome a questo indirizzo
+Ignore this address	Ignora questo indirizzo
+Right-click to ignore this address.	Clic destro per ignorare questo indirizzo.
+Right-click to choose how pages to this address are read, or to ignore it.	Clic destro per scegliere come leggere i messaggi di questo indirizzo, o per ignorarlo.
+Repaired from %d copies of this page: code words lost in this copy were taken from an earlier one.	Riparato da %d copie di questo messaggio: le parole di codice perse in questa copia sono state prese da una precedente.
+%zu ignored pages hidden	%zu messaggi ignorati nascosti
+Show ignored	Mostra ignorati
+Ignored pages are shown	I messaggi ignorati sono mostrati
+Hide ignored	Nascondi ignorati
+Ignore list	Elenco ignorati
+Capcodes (RICs) whose pages are hidden from Messages, separated by spaces or commas; a range like 2000-2099. Works for POCSAG and FLEX. The pages are still received.	Capcode (RIC) i cui messaggi vengono nascosti da Messaggi, separati da spazi o virgole; un intervallo come 2000-2099. Funziona per POCSAG e FLEX. I messaggi vengono comunque ricevuti.
+Import names...	Importa nomi...
+Could not read the file	Impossibile leggere il file
+added	aggiunti
+replaced	sostituiti
+Load capcode names from a CSV file: columns capcode (or a range like 1000-1099), name, category, protocol (POCSAG, FLEX or empty for both). Semicolon or tab separated files work too. Names with the same capcode and protocol are replaced, the rest stay.	Carica i nomi dei capcode da un file CSV: colonne capcode (o un intervallo come 1000-1099), nome, categoria, protocollo (POCSAG, FLEX o vuoto per entrambi). Vanno bene anche file separati da punto e virgola o tabulazione. I nomi con stesso capcode e protocollo vengono sostituiti, gli altri restano.
+Export names...	Esporta nomi...
+Could not write the file	Impossibile scrivere il file
+Save the capcode names as a CSV file (opens in a spreadsheet).	Salva i nomi dei capcode come file CSV (si apre in un foglio di calcolo).
+Clear names	Cancella nomi
+Find pagers	Cerca cercapersone
+No known pager frequencies for your region.	Nessuna frequenza nota di cercapersone per la tua regione.
+Listens 20 s on each known pager frequency of your region and stops where a page is decoded.	Ascolta 20 s su ogni frequenza nota di cercapersone della tua regione e si ferma dove viene decodificato un messaggio.
+Stop finding	Interrompi ricerca
+Found pages here.	Messaggi trovati qui.
+No pages heard on the known frequencies.	Nessun messaggio ricevuto sulle frequenze note.
+Listening on %.4f MHz (%d of %d).	In ascolto su %.4f MHz (%d di %d).
+Nothing heard yet. Your radio is wide enough to decode every pager carrier in its band at once.	Ancora nulla di ricevuto. La tua radio è abbastanza larga da decodificare in una volta ogni portante di cercapersone nella sua banda.
+Turn on Whole span	Attiva Intero intervallo
+No thanks##pgwide	No, grazie##pgwide
+Scan the span for pagers	Cerca cercapersone nell'intervallo
+Looks at every 25 kHz channel of the capture for a minute and a half and lists those that send POCSAG or FLEX with their speed and page count. Click a row to tune to it.	Esamina ogni canale da 25 kHz della cattura per un minuto e mezzo ed elenca quelli che inviano POCSAG o FLEX con velocità e numero di messaggi. Clicca una riga per sintonizzarti.
+Scan again##pgscan	Scansiona di nuovo##pgscan
+Stop scanning##pgscan	Interrompi scansione##pgscan
+Scan finished (%.0f s of signal).	Scansione terminata (%.0f s di segnale).
+Scanning the span: %.0f s of signal. Pages come in bursts, so give it a minute.	Scansione dell'intervallo: %.0f s di segnale. I messaggi arrivano a raffiche, quindi attendi un minuto.
+Frequency MHz	Frequenza MHz
+Pages	Messaggi
+no pages yet	nessun messaggio ancora
+least attenuation: this radio sets its own level	attenuazione minima: questa radio imposta il proprio livello
+can be damaged by strong signals	può essere danneggiato da segnali forti
+The amp can fry itself on strong signals while it is on. Leave it off unless the antenna is weak and nothing strong is near.	L'amplificatore può bruciarsi con segnali forti mentre è acceso. Lascialo spento a meno che l'antenna sia debole e non ci siano segnali forti vicini.
+IP datagrams	Datagrammi IP
+%llu IP packets received	%llu pacchetti IP ricevuti
+Write them to a pcap file	Scrivili in un file pcap
+Every IP packet (DVB-H MPE, DVB-C2 GSE) goes to broadcast_ip.pcap in the data folder (libpcap, link type RAW). Open it in Wireshark. Switching it on again starts a new file.	Ogni pacchetto IP (DVB-H MPE, DVB-C2 GSE) va in broadcast_ip.pcap nella cartella dati (libpcap, tipo di collegamento RAW). Aprilo con Wireshark. Riattivarlo avvia un nuovo file.
+Advanced: forward over UDP	Avanzato: inoltra via UDP
+port	porta
+whole IP packets (not just the UDP payload)	pacchetti IP interi (non solo il payload UDP)
+Off: the payload of each UDP datagram goes to the address, so a player can open udp://@:port (port 0 keeps each datagram's own port). On: every IP packet is sent whole, for an analyser.	Disattivato: il payload di ogni datagramma UDP va all'indirizzo, quindi un player può aprire udp://@:porta (porta 0 mantiene la porta di ogni datagramma). Attivo: ogni pacchetto IP viene inviato intero, per un analizzatore.
+forward	inoltra
+pcap: %llu packets, %.1f MB in %s	pcap: %llu pacchetti, %.1f MB in %s
+UDP: %llu datagrams to %s:%d, %llu not UDP, %llu send errors	UDP: %llu datagrammi a %s:%d, %llu non UDP, %llu errori di invio
+the L1 signalling part 2 has not been decoded yet	la parte 2 della segnalazione L1 non è ancora decodificata
+data slice %d PLP %d: %s %s, payload %s	slice dati %d PLP %d: %s %s, payload %s
+density	densità
+clusters	cluster
+no errors	nessun errore
+Satellite by its own network table:	Satellite tramite la propria tabella di rete:
+transponders	transponder
+guide of other transport streams (EIT other)	guida di altri flussi di trasporto (EIT other)
+voice noise remover	rimozione rumore vocale
+Voice noise remover (neural)	Rimozione rumore vocale (neurale)
+Removes steady background noise from speech with a small neural network (RNNoise). For voice only: it treats music and data tones as noise. Adds about 20 ms of delay.	Rimuove il rumore di fondo costante dal parlato con una piccola rete neurale (RNNoise). Solo per la voce: tratta musica e toni dati come rumore. Aggiunge circa 20 ms di ritardo.
+Removes steady background noise from speech with a small neural network (RNNoise). For voice only: it treats music and data tones as noise, so leave it off for those. Adds about 20 ms of delay.	Rimuove il rumore di fondo costante dal parlato con una piccola rete neurale (RNNoise). Solo per la voce: tratta musica e toni dati come rumore, quindi lascialo spento per quelli. Aggiunge circa 20 ms di ritardo.
+Type the exact frequency in Hz (20 to 20000).	Scrivi la frequenza esatta in Hz (da 20 a 20000).
+Remove CTCSS/DCS tone	Rimuovi tono CTCSS/DCS
+Cuts the sub-audible tone (CTCSS 67 to 254 Hz, DCS) that two-way radios send under the voice, with a steep 300 Hz high-pass like the radios use. Leave it off for music.	Taglia il tono subaudio (CTCSS da 67 a 254 Hz, DCS) che le radio ricetrasmittenti inviano sotto la voce, con un passa-alto ripido a 300 Hz come usano le radio. Lascialo spento per la musica.
+%.0f Hz  (click: put the notch here)	%.0f Hz  (clic: metti qui la tacca)
+Stop recording	Interrompi registrazione
+Record audio (WAV)	Registra audio (WAV)
+only while the squelch is open	solo mentre lo squelch è aperto
+Nothing is written to the recording while the squelch holds the sound off.	Nulla viene scritto nella registrazione mentre lo squelch tiene il suono spento.
+Swap L/R	Scambia L/R
+Left only	Solo sinistro
+Right only	Solo destro
+Fast	Veloce
+Slow	Lento
+SNR (noise)	SNR (rumore)
+DCS code	Codice DCS
+Flat	Piatto
+Voice	Voce
+Music	Musica
+Audio: squelch, filters, EQ, notch, AGC, output ...  (Alt+Up / Alt+Down: volume, Alt+M: mute)	Audio: squelch, filtri, EQ, notch, AGC, uscita ...  (Alt+Su / Alt+Giù: volume, Alt+M: muto)
+settings are kept for this mode	le impostazioni sono mantenute per questa modalità
+Audio control on	Controllo audio attivo
+Switches the whole chain below. Off: the sound is exactly as the mode makes it.	Attiva o disattiva tutta la catena sottostante. Spento: il suono è esattamente come lo produce la modalità.
+opens at %.0f dBFS	si apre a %.0f dBFS
+opens at %.0f dB over the noise	si apre a %.0f dB sopra il rumore
+closes %.0f dB lower (hysteresis)	si chiude %.0f dB più in basso (isteresi)
+opens only while this sub-audible tone is present (about 0.2 s)	si apre solo mentre è presente questo tono subaudio (circa 0,2 s)
+octal code, for example 023	codice ottale, per esempio 023
+hang %.0f ms	trattenuta %.0f ms
+tail elimination %.0f ms	eliminazione della coda %.0f ms
+Delays the sound a little so the burst of noise at the end of a transmission is cut off before it is heard.	Ritarda un poco il suono così che il rumore alla fine di una trasmissione venga tagliato prima di essere sentito.
+open  (measure %.0f)	aperto  (misura %.0f)
+closed  (measure %.0f)	chiuso  (misura %.0f)
+High-pass	Passa-alto
+Low-pass	Passa-basso
+Audio bandwidth: AM 100-5000, NFM 300-3000, SSB 300-2700 Hz (already set for each kind of mode)	Banda audio: AM 100-5000, NFM 300-3000, SSB 300-2700 Hz (già impostata per ogni tipo di modalità)
+Equalizer	Equalizzatore
+Notch	Notch
+Finds a steady whistle and cuts it, following it as it drifts (an adaptive line enhancer).	Trova un fischio costante e lo taglia, seguendolo mentre deriva (un enhancer di linea adattivo).
+cutting about %.0f Hz	taglio di circa %.0f Hz
