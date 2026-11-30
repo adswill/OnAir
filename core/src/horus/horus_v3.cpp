@@ -122,8 +122,9 @@ bool decodeV3Uper(const uint8_t* p, int n, Packet& out) {
     k.lon = (double)cint(r, -18000000, 18000000) / 1e5;
     const int alt = (int)cint(r, -1000, 50000);
     k.altM = alt;
-    if (r.bad || tod > 86399 || k.callsign.empty()) return false;
-    if (tod >= 0) { k.hour = tod / 3600; k.minute = tod / 60 % 60; k.second = tod % 60; }
+    if (r.bad || k.callsign.empty()) return false;
+    // the schema allows -1 (unknown) .. 86400; the reference record sends 86400
+    if (tod >= 0 && tod < 86400) { k.hour = tod / 3600; k.minute = tod / 60 % 60; k.second = tod % 60; }
     if (opt[0]) sensors(r, k);
     if (opt[1]) k.speedKmh = (int)cint(r, 0, 512);
     if (opt[2]) k.sats = (int)cint(r, 0, 31);

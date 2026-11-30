@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
-// Horus Binary v3: the reference record from horusdemodlib's horusbinaryv3/tests (every field of the schema, 171 bytes) decodes
+// Horus Binary v3: the reference record from horusdemodlib's horusbinaryv3/tests (every field of the schema, 162 bytes, from asn1tools on the upstream HorusBinaryV3.asn1) decodes
 // exactly; a frame built here equals the bytes the reference ASN.1 tool (asn1tools, UPER) makes from the same fields; CRC and
 // length handling; v1 and v2 frames still decode through parseFrame.
 #include "dect2/horus/horus_v3.h"
@@ -22,8 +22,8 @@ static std::string field(const Packet& p, const char* name) {
 }
 
 int main() {
-    const auto ref = hex("7ffe9a7a0f4110020c41669e803fffea30312a88000000031ce3e6918a9220c52462a488314918a9220ca0202020594d71708217ff41b20449142654b142a58b860e2040712adeae58d5a2c7ab98b61301903f2e48e8a71de61300020460cf0fbab73a1301903f2e48e8a71de61300020460cf0fbab73a7ffffff84f6f7011f9c047ec9e0007ffe0007fff804040590080fa0089c400c061a800c3d09000c3d09018436b2b7bbb6b2b7bb8");
-    CHECK(ref.size() == 171, "reference record length");
+    const auto ref = hex("7fee9a7a0f4110020c41669e803fffea30312a88000000031ce3e6918a9220c52462a488314918a9220ca0202020594d71708217ff41b20449142654b142a58b860e2040712adeae58d5a2c7ab98b61301903f2e48e8a71de61300020460cf0fbab73a1301903f2e48e8a71de61300020460cf0fbab73a7ffffff84f6f7011f9c047ec9e0007ffe0007fff804040590080fa0089c400c061a800c3d09000c3d09018");
+    CHECK(ref.size() == 162, "reference record length");
     Packet p;
     CHECK(decodeV3Uper(ref.data(), (int)ref.size(), p), "reference record decodes");
     CHECK(p.kind == 3 && p.callsign == "abcDEF-0123abc-" && p.seq == 65535, "callsign and sequence");
@@ -33,7 +33,8 @@ int main() {
     CHECK(field(p, "temp_external") == "12.7" && field(p, "temp_custom1") == "-12.7" && field(p, "temp_custom2") == "12.7", "temperatures");
     CHECK(field(p, "solar_mV") == "16383" && field(p, "custom1_mV") == "0" && field(p, "custom2_mV") == "16383", "voltages");
     CHECK(field(p, "counts") == "1 100 1000 10000 100000 1000000 1000000", "counts");
-    CHECK(field(p, "gnss_power_save") == "tracking" && field(p, "custom_data") == "6D656F776D656F77", "power save state and custom data");
+    CHECK(field(p, "gnss_power_save") == "tracking", "power save state");
+    CHECK(p.hour == 24 || p.hour == 0, "time of day 86400 is accepted");
     CHECK(field(p, "hbk8359hbk8359hbk835") == "1 2" && field(p, "crm114") == "11111111", "named sensors");
     CHECK(field(p, "extra3") == "ABCEDFGEFGH123324asdbkjbsdg", "string sensor: %s", field(p, "extra3").c_str());
     CHECK(field(p, "extra4") == "0.1234 1.232342345e+15 0.1234 1.232342345e+15", "real sensor: %s", field(p, "extra4").c_str());
@@ -56,6 +57,11 @@ int main() {
     }
     CHECK(buildV3(q, 20).empty(), "a record that does not fit is refused");
     CHECK(!parseV3(ref.data(), 128, p), "a record without a CRC is not a frame");
+
+    // customData, via and an unknown time of day (-1), asn1tools output for the upstream schema
+    const auto r2 = hex("8010980000000089544044aa200000021b595bdddb595bddc0404800");
+    Packet p2;
+    CHECK(decodeV3Uper(r2.data(), (int)r2.size(), p2) && p2.callsign == "a" && p2.altM == -1000 && p2.hour == 0 && field(p2, "custom_data") == "6D656F776D656F77" && field(p2, "via") == "1", "customData and via decode");
 
     // v1 and v2 still decode
     Tables t;
