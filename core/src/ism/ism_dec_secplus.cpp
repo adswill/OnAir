@@ -75,10 +75,11 @@ void decSecplusV2(Bits& B, Out& out) {
     int k = 0;
     auto chip = [&](int c) { if (c) pat[k >> 3] |= (uint8_t)(0x80 >> (k & 7)); k++; };
     for (int i = 0; i < 20; i++) { const int one = i >= 16; chip(one ? 0 : 1); chip(one ? 1 : 0); }
+    // the two packets of a burst are often in different rows (the gap between them starts a new row), so the halves are gathered over all rows
+    uint32_t fixed20[2] = {0, 0};
+    uint8_t digits[2][9] = {{0}};
+    bool got[2] = {false, false};
     for (int row = 0; row < B.rows(); row++) {
-        uint32_t fixed20[2] = {0, 0};
-        uint8_t digits[2][9] = {{0}};
-        bool got[2] = {false, false};
         unsigned from = 0;
         while (from < B.n[row]) {
             const unsigned s = B.search(row, from, pat, 40);
@@ -98,28 +99,28 @@ void decSecplusV2(Bits& B, Out& out) {
             uint32_t f = 0;
             if (secplusHalf(d + 2, f, digits[h])) { fixed20[h] = f; got[h] = true; }
         }
-        if (!got[0] || !got[1]) continue;
-        // ternary digits, in the order of the reference: half 1 pairs and half 0 pairs
-        const uint8_t* r1 = digits[0];
-        const uint8_t* r2 = digits[1];
-        const uint8_t rd[18] = {r2[8], r1[8], r2[4], r2[5], r2[6], r2[7], r1[4], r1[5], r1[6], r1[7], r2[0], r2[1], r2[2], r2[3], r1[0], r1[1], r1[2], r1[3]};
-        uint32_t v = 0;
-        for (int i = 0; i < 18; i++) v = v * 3 + rd[i];
-        if (v >= (1u << 28)) continue;                                          // out of the 28 bit range
-        const uint32_t rolling = reverse28(v);
-        const uint64_t fixed = (uint64_t)fixed20[0] << 20 | fixed20[1];
-        const uint32_t remote = (uint32_t)(fixed & 0xFFFFFFFFu);
-        const uint32_t button = (uint32_t)((fixed >> 32) & 0xFF);
-        IsmReading R = mk("Secplus-v2", "Remote", decs((long)remote), "");
-        R.add("Button", button, "", 0);
-        R.add("Remote ID", remote, "", 0);
-        R.fields.back().text = hexs("0x%08llX", remote);
-        R.add("Fixed code", 0, "", 0);
-        R.fields.back().text = hexs("0x%010llX", fixed);
-        R.add("Rolling code (as received)", 0, "", 0);
-        R.fields.back().text = hexs("0x%07llX", rolling);
-        out.push_back(R);
     }
+    if (!got[0] || !got[1]) return;
+    // ternary digits, in the order of the reference: half 1 pairs and half 0 pairs
+    const uint8_t* r1 = digits[0];
+    const uint8_t* r2 = digits[1];
+    const uint8_t rd[18] = {r2[8], r1[8], r2[4], r2[5], r2[6], r2[7], r1[4], r1[5], r1[6], r1[7], r2[0], r2[1], r2[2], r2[3], r1[0], r1[1], r1[2], r1[3]};
+    uint32_t v = 0;
+    for (int i = 0; i < 18; i++) v = v * 3 + rd[i];
+    if (v >= (1u << 28)) return;                                        // out of the 28 bit range
+    const uint32_t rolling = reverse28(v);
+    const uint64_t fixed = (uint64_t)fixed20[0] << 20 | fixed20[1];
+    const uint32_t remote = (uint32_t)(fixed & 0xFFFFFFFFu);
+    const uint32_t button = (uint32_t)((fixed >> 32) & 0xFF);
+    IsmReading R = mk("Secplus-v2", "Remote", decs((long)remote), "");
+    R.add("Button", button, "", 0);
+    R.add("Remote ID", remote, "", 0);
+    R.fields.back().text = hexs("0x%08llX", remote);
+    R.add("Fixed code", 0, "", 0);
+    R.fields.back().text = hexs("0x%010llX", fixed);
+    R.add("Rolling code (as received)", 0, "", 0);
+    R.fields.back().text = hexs("0x%07llX", rolling);
+    out.push_back(R);
 }
 
 } // namespace ism_detail
