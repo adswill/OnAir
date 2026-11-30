@@ -939,7 +939,6 @@ WSJT, 14.100 MHz
 %s, %llu spots sent in %llu packets, %llu duplicates skipped
 offset %+.3f %+.3f
 sigma %.3f per axis (%.0f%% of the half-distance to a neighbour)
-A second OnAir (Add network radio, rtl_tcp), SDR# or SDR++ connects to this computer's address and the port. Samples are sent as 8-bit IQ at the rate the radio runs at. Without 'allow remote control' the clients cannot change the frequency or gain.
 Sends the FT8, FT4, FT2, WSPR, JS8Call, PSK31 and CW stations you decode to pskreporter.info, so they show on its public map and statistics. A report is: the sender's callsign, frequency, SNR, mode, its locator when the message has one, and when it was heard; with your callsign, locator, antenna text and 'OnAir'. Reports are batched and sent every 5 minutes; the same station on the same band is sent once per 10 minutes. Nothing is sent until you tick the box. Spots are public: use your own valid amateur radio callsign. CW and PSK31 are only reported when the text says 'DE callsign'.
 BW
 CH
@@ -1749,7 +1748,6 @@ Password
 blank if the owner set none
 Find KiwiSDR…
 pick a public receiver from the list
-A KiwiSDR is a receiver on the internet that covers 0 to 30 MHz; OnAir takes its 12 kHz IQ stream. Public ones have few user slots and many end a session after about 30 minutes: use one connection per receiver and leave when you are done. The password is kept in OnAir's settings.
 S-meter %.0f dBm%s
 , ADC overload
 Find KiwiSDR
@@ -2982,7 +2980,6 @@ DCS polarity (N or I) follows the deviation sign of the receiver; the same wavef
 Tone decoders
 The test signal repeats every 40 s: CTCSS 123.0 Hz under speech-like noise, DCS D023N, DTMF 159#, a ZVEI1 call 12345, SELCAL AM-CP and a two-tone page.
 CTCSS, DCS, DTMF, selcall
-A 406 MHz distress beacon (EPIRB on a boat, ELT in an aircraft, PLB carried by a person) sends a burst of about half a second every 50 seconds: an unmodulated carrier, then 112 or 144 bits at 400 bit/s. The message holds a 15 digit hex ID that is unique to the beacon, the country, the kind of beacon, and often a position (rounded to 15 minutes in a short message, to 4 seconds in a long one). Two BCH checks protect the message; up to three damaged bits in the first field are repaired.\n\nOnAir only receives. Test beacons and self-test bursts are marked. If you think you heard a real one, tell the rescue coordination centre of your country; do not rely on this program for safety.
 EPIRB (boat)
 ELT (aircraft)
 PLB (person)
@@ -4153,23 +4150,18 @@ A .sigmf-meta file with the frequency, rate and mode next to each recording.
 A 1 changes the level (NRZ-M)
 A 10 MHz overview made by scanning in steps. Decoding pauses while it scans; click a signal in it to tune there.
 A 2D smoothing of the waterfall.
-A 406 MHz distress beacon (EPIRB on a boat, ELT in an aircraft, PLB carried by a person) sends a burst of about half a second every 50 seconds: an unmodulated 
 A 70 cm Yagi or a good vertical is enough during a pass; pick the satellite, then start the receiver. Doppler is handled by the demodulator.
 A CSV with a radio ID column and callsign / name columns (radioid.net user.csv, or your own list).
 A CSV with one station per line: ident, frequency in kHz, latitude, longitude, name. A heard beacon matches a station with the same ident and a frequency within 1 kHz.
-A DAB transmitter sends only its own TII code (MainId / SubId), not where it stands. Some networks also send a table of positions (FIG 0/22), 
 A HackRF, Airspy or RTL-SDR needs WinUSB the same way.
-A KiwiSDR is a receiver on the internet that covers 0 to 30 MHz; OnAir takes its 12 kHz IQ stream. 
 A MIDI knob moves the radio gain: the HackRF LNA and VGA, or the overall gain of a radio that has one. Set the controller numbers below. Buttons with a light (antenna power) get the light switched on and off from the app.
 A Maidenhead locator (JN55wi) or coordinates (54.68, 25.28). Press Enter.
 A Mercury call can last up to 300 s before it gives up: the connect timeout of the profile is 330 s unless you set one.
 A PNG, JPEG, BMP or other picture. It is scaled to the resolution below with the picture fit you choose.
-A Sigfox device sends each message as one frame or three (ranks 1, 2 and 3) on different frequencies inside a 200 kHz channel, each about 100 Hz wide 
 A WAV audio file cannot be played as an IQ source.
 A band with text running through it; direction and speed per block
 A bench for signals: nothing here is transmitted and no radio is used. To send a signal on air, use the Transmit panel (it stays behind Arm, your licence and the band plan).
 A blank canvas: add blocks (radio sources, spectrum, demodulators, audio, decoders, map, satellite tracker, rotator, transmitter ...) and arrange them as you like
-A blank workspace. Add block (or a right click here) puts a block on the canvas: start with a Radio source, then a Spectrum and waterfall, a Decoder, a Demodulator and an Audio output that use it. 
 A callsign validated by EchoLink (echolink.org) is needed. The password is kept in the settings and never shown or logged.
 A carrier must be this far above the noise floor to be found
 A carrier, then a modulation that is not A2 Manchester (A3 QPSK, ZE, Argos-4?): not decoded, its specification is not public
@@ -4204,7 +4196,6 @@ A large level bar with peak hold, for pointing a dish.
 A line at the noise floor of the view (the 20th percentile of the trace) with its level
 A line at the noise floor with its level.
 A line under the signals at the lowest level (the noise floor).
-A link sends what the radio receives to the EchoLink connection and transmits what EchoLink sends. Running a link or 
 A list is a group of memories. Switched-off lists are hidden from the panel and the quick-tune bar.
 A lock means the receiver found and decoded the signal. A mode without a lock indicator in the engine shows no lock here; check its own panel (Open in decoder).
 A logo from a PNG file (transparency kept), scaled into its box
@@ -4216,7 +4207,6 @@ A lower frame rate cap and a simpler aircraft map (no trails). For computers wit
 A made-up signal with a known structure (the same generator as the evaluation): see what the lab finds, then compare with what was sent.
 A marker at the station position on every map, and the distance and bearing from it to the pointer and to the selected object. Nothing is drawn until a position is set.
 A modifier alone cannot be a key
-A monitor, TV or its HDMI / DVI cable leaks its pixel clock and the picture data repeating every line: lines at the clock and its 
 A moved or resized block settles on the grid and against the edges of the others
 A name for this place (e.g. Home, Field day). Shown in exports; every screen uses the same one.
 A narrow band-stop at the place you right-clicked, in front of the spectrum and the decoders. Edit its width or remove it in the Auto gain options (Notches).
@@ -4246,7 +4236,6 @@ A repeat needs an end: turn off Repeat until stopped, or set the timeout timer.
 A row passes when its measured depth reaches the limit. Empty: no limit. Carrier leak and opposite sideband are under the tone; IMD under PEP.
 A sample this many times the mean level starts a blank: lower catches weaker clicks but may cut signal peaks
 A satellite is only heard while it passes overhead, a few minutes at a time. The Passes window lists when the next ones come, from your location.
-A second OnAir (Add network radio, rtl_tcp), SDR# or SDR++ connects to this computer's address and the port. Samples are sent as 8-bit IQ at the rate the radio runs at. 
 A second line that keeps the highest level, falling at the rate above.
 A second sensor fills what the first does not send (for example a rain gauge next to a thermometer).
 A sensor that has not been heard for this long leaves the list (a car passing with tyre sensors, a neighbour's thermometer). Sensors you pin keep their place. Most sensors send every 30 to 180 seconds.
