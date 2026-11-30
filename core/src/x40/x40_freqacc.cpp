@@ -36,6 +36,7 @@ public:
         });
     }
     void fill(X40Telemetry& t) const override {
+        t.freqAcc = X40FreqAcc{};
         if (!have_) { t.headline = "waiting for data"; return; }
         if (lost_) { t.headline = "no carrier in +-2.8 kHz of the tuned frequency"; return; }
         const int m = (int)rd_.size(), k = std::min(m, 10);
@@ -43,6 +44,7 @@ public:
         double var = 0; for (int i = m - k; i < m; i++) var += (rd_[i].hz - mean) * (rd_[i].hz - mean); const double sd = k > 1 ? std::sqrt(var / (k - 1)) : 0;
         t.headline = centre_ > 0 ? fmt("carrier %+.2f Hz = %+.3f ppm from the tuned frequency (C/N0 %.0f dB-Hz)", mean, mean / centre_ * 1e6, cn0_) : fmt("carrier %+.2f Hz from the tuned frequency (C/N0 %.0f dB-Hz)", mean, cn0_);
         t.facts.push_back({"offset", fmt("%+.2f Hz (mean of the last %d readings, scatter %.2f Hz)", mean, k, sd)});
+        t.freqAcc = X40FreqAcc{true, nRead_, mean, sd, centre_};
         if (centre_ > 0) t.facts.push_back({"error", fmt("%+.3f ppm of %.6f MHz", mean / centre_ * 1e6, centre_ / 1e6)});
         t.facts.push_back({"carrier to noise density", fmt("%.1f dB-Hz", cn0_)});
         if (m >= 8) {

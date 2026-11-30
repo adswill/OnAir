@@ -11,6 +11,8 @@
 #include "dect2/common/diag.h"
 #include "dect2/x40/stl_cfg.h"
 #include "dect2/x40/fskmodem_cfg.h"
+#include "dect2/x40/freqacc_ppm.h"
+#include "dect2/selfcal/selfcal.h"
 #include "dect2/x40/scada_proto.h"
 #include "../ism/ook_scatter_ui.h"
 #include "ui/theme.h"
@@ -209,6 +211,31 @@ void fskControls() {
     ImGui::TreePop();
 }
 
+// Frequency meter: writes the measured error into the active radio's frequency correction (its "ppm" setting) once the reading has settled.
+// After a write the next one waits for ppmapply::kMinReadings fresh readings, so a second click cannot apply the same error twice.
+void freqAccUse(App& a) {
+    static int atWrite = -1;   // the meter's reading count at the last write (-1 = none)
+    const dect2::X40FreqAcc& f = a.rx.x40.freqAcc;
+    if (atWrite > f.readings) atWrite = -1;   // the meter has restarted
+    bool hasPpm = false;
+    if (a.devIdx >= 0 && a.devIdx < (int)a.devices.size()) for (const auto& r : a.devices[(size_t)a.devIdx].settings) if (r.key == "ppm") hasPpm = true;
+    const auto it = a.tune.radio.find("ppm");
+    const double cur = it != a.tune.radio.end() ? atof(it->second.c_str()) : 0.0;
+    double np = 0;
+    const bool fresh = atWrite < 0 || f.readings - atWrite >= dect2::ppmapply::kMinReadings;
+    const bool ok = hasPpm && fresh && dect2::ppmapply::settled(f.carrier, f.readings, f.scatterHz, f.centreHz) && dect2::ppmapply::correctionPpm(cur, f.offsetHz, f.centreHz, np);
+    ImGui::BeginDisabled(!ok);
+    if (ImGui::SmallButton(trw("Use as ppm correction"))) {
+        selfcal::applyPpm(a.tune.radio, np);
+        saveRadioSettings(a);   // kept with this radio's settings
+        if (a.engine.running()) a.engine.retune(a.tune);
+        atWrite = f.readings;
+    }
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Writes the measured error, corrected for the setting in use, into this radio's frequency correction. Enabled once the reading has settled."));
+    ImGui::EndDisabled();
+    if (ok) { char b[64]; snprintf(b, sizeof b, tr("Sets %+.2f ppm"), np); ImGui::SameLine(); ImGui::TextDisabled("%s", b); }
+}
+
 template <int V> void decoder(App& a, bool&) {
     if (ImGui::SmallButton(trw("Clear"))) {
         a.engine.x40().clearResults(V);
@@ -222,6 +249,7 @@ template <int V> void decoder(App& a, bool&) {
     }
     if constexpr (V == dect2::x40::Stl) stlControls();
     if constexpr (V == dect2::x40::FskModem) fskControls();
+    if constexpr (V == dect2::x40::FreqAcc) freqAccUse(a);
 }
 
 template <int V> void status(App& a) {
