@@ -109,7 +109,34 @@
   function sub() { send({ type: "sub", panel: true, status: true, spectrum: $("specon").checked, bins: S.bins, fps: S.fps, panelMs: S.panelMs, audio: S.listening, rate: S.arate,
                           zoom: S.spec ? S.spec.zoom : 1, zoomHz: S.spec ? S.spec.zoomHz : 0 }); }
   function setState(cls, text) { $("dot").className = "dot " + cls; $("state").textContent = text; }
+  // the demodulator bar: the viewer's own mode, bandwidth, squelch and AGC (the server's state message gives the current values)
+  function fillBw(mode) {
+    const sel = $("bwsel");
+    sel.innerHTML = "";
+    for (const k of L.bandwidthPresets(mode)) {
+      const o = el("option"); o.value = k; o.textContent = k < 1 ? Math.round(k * 1000) + " Hz" : k + " kHz"; sel.appendChild(o);
+    }
+  }
+  function syncBar(s) {
+    for (const b of document.querySelectorAll("#demodbar [data-mode]")) b.classList.toggle("on", b.dataset.mode === s.mode);
+    if (s.mode !== S.barMode) {
+      S.barMode = s.mode; fillBw(s.mode);
+      if (isFinite(s.high_hz) && isFinite(s.low_hz)) {
+        const kHz = (s.high_hz - s.low_hz) / 1000, sel = $("bwsel");
+        let best = -1;
+        for (let i = 0; i < sel.options.length; i++) if (best < 0 || Math.abs(+sel.options[i].value - kHz) < Math.abs(+sel.options[best].value - kHz)) best = i;
+        if (best >= 0) sel.selectedIndex = best;
+      }
+    }
+    if (isFinite(s.squelch_db) && !S.focus("sq")) $("sq").value = s.squelch_db;
+    if (s.agc && !S.focus("agc")) $("agc").checked = s.agc !== "off";
+  }
+  function barSend(action, value) {
+    const msg = L.barMessage(action, value);
+    if (msg) send(msg);
+  }
   function onText(j) {
+    if (j.type === "state") { syncBar(j); return; }
     if (j.type === "hello") { S.perms = L.permissions(j); return; }
     if (j.type === "status") { onStatus(j.data); return; }
     if (j.type === "panel") { onPanel(j); return; }
@@ -295,6 +322,10 @@
   $("gain").onchange = () => api("gain", { db: Number($("gain").value) }).catch(e => toast(e.message, true));
   $("autogain").onchange = () => toast($("autogain").checked ? "Automatic gain is set in the desktop app; the server keeps a fixed gain" : "Fixed gain");
   $("demod").onchange = () => api("demod", { demod: $("demod").value }).catch(e => toast(e.message, true));
+  for (const b of document.querySelectorAll("#demodbar [data-mode]")) b.onclick = () => barSend("mode", b.dataset.mode);
+  $("bwsel").onchange = () => barSend("bandwidth", +$("bwsel").value * 1000);
+  $("sq").oninput = () => barSend("squelch", +$("sq").value);
+  $("agc").onchange = () => barSend("agc", $("agc").checked);
   $("autostart").onchange = () => api("autostart", { on: $("autostart").checked }).catch(e => toast(e.message, true));
   $("rate").onchange = () => api("samplerate", { hz: Number($("rate").value) * 1e6 }).catch(e => toast(e.message, true));
   $("bw").onchange = () => api("bandwidth", { hz: Number($("bw").value) * 1e6 }).catch(e => toast(e.message, true));

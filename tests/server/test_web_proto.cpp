@@ -53,6 +53,12 @@ static void testMessages() {
     CHECK(!ok("{\"type\":\"rx\",\"deemph_us\":60}"), "bad de-emphasis");
     CHECK(!ok("{\"type\":\"rx\",\"agc\":\"medium\"}"), "bad agc");
     CHECK(!ok("{\"type\":\"rx\",\"gain_db\":100}"), "gain out of range");
+    CHECK(ok("{\"type\":\"bandwidth\",\"hz\":6000}"), "bandwidth");
+    CHECK(!ok("{\"type\":\"bandwidth\"}"), "bandwidth needs hz");
+    CHECK(!ok("{\"type\":\"bandwidth\",\"hz\":10}"), "bandwidth below 50 Hz");
+    CHECK(!ok("{\"type\":\"bandwidth\",\"hz\":1000000}"), "bandwidth above 400 kHz");
+    CHECK(!ok("{\"type\":\"bandwidth\",\"hz\":\"6000\"}"), "bandwidth as text");
+    CHECK(!ok("{\"type\":\"bandwidth\",\"hz\":6000,\"freq_hz\":145800000}"), "bandwidth takes no frequency");
     CHECK(ok("{\"type\":\"audio\",\"on\":true,\"codec\":\"pcm16\",\"rate\":24000}"), "audio");
     CHECK(!ok("{\"type\":\"audio\",\"on\":true,\"rate\":11025}"), "odd audio rate");
     CHECK(!ok("{\"type\":\"audio\",\"on\":true,\"codec\":\"opus\"}"), "unknown codec");
