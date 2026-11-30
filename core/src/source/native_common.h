@@ -507,6 +507,10 @@ protected:
         run_ = true;
         th_ = dect2::namedThread("onair-sdr-rx", [this] { streamThread(); });
     }
+    // For a driver's fast-scan path, called with cfg_ held: the settings in use, and a change made outside retune() recorded the way retune() records it
+    const TuneSettings& lastSettings() const { return last_; }
+    void recordSettings(const TuneSettings& s) { last_ = s; lastGen_++; }
+    bool deviceOpen() const { return open_.load(); }
     void stopStream() {
         if (!th_.joinable()) return;
         run_ = false;

@@ -29,6 +29,7 @@ const std::vector<SweepCaps>& allSweepCaps() {
         add("usrp",    "USRP (UHD)",                 40e6,  20e6,   0.80,  0.0015, 0.003,  0.0005, 0.05, false, DcMode::Interpolate, 0.02,  70e6,   6000e6);
         add("airspyhf", "Airspy HF+",                0.6e6, 0.768e6, 0.80, 0.001,  0.003,  0.002,  0.0,  false, DcMode::None,        0.0,   500,    260e6);
         add("generic", "Other radio",                2.4e6, 2.4e6,  0.70,  0.015,  0.020,  0.002,  0.0,  false, DcMode::Interpolate, 0.02,  1e6,    6000e6);
+        for (auto& c : t) if (c.id == "bladerf") c.quickTune = true;   // the driver's scanBegin / retuneFast use libbladeRF's quick retune
         return t;
     }();
     return v;

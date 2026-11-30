@@ -26,8 +26,7 @@ public:
     // make(centreHz, entry&) returns false when the driver cannot prepare that hop; the hop then has no entry
     template <typename Make>
     void build(const std::vector<double>& centres, Make make) {
-        hz_.clear();
-        entries_.clear();
+        clear();
         for (double c : centres) {
             Entry e{};
             if (make(c, e)) { hz_.push_back(c); entries_.push_back(e); }
@@ -44,6 +43,7 @@ public:
         return best;
     }
     size_t size() const { return entries_.size(); }
+    void clear() { hz_.clear(); entries_.clear(); }
 
 private:
     std::vector<double> hz_;
