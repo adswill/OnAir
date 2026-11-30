@@ -60,6 +60,7 @@ int main() {
     CHECK(Handoff::decoderKey("dpmr") == "dpmr");
     CHECK(Handoff::decoderKey("ble") == "ble");
     CHECK(Handoff::decoderKey("adsb") == "adsb");
+    CHECK(Handoff::decoderKey("lora") == "loraraw" && Handoff::decoderKey("meshtastic") == "meshtastic");
     if (fails == 0) printf("handoff: all passed\n");
     return fails ? 1 : 0;
 }

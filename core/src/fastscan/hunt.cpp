@@ -12,6 +12,7 @@
 #include "dect2/dpmr/dpmr_proto.h"
 #include "dect2/hfdl/hfdl_proto.h"
 #include "dect2/vdl2/vdl2_proto.h"
+#include "dect2/mesh/mesh_lora.h"
 #include <mutex>
 #include <algorithm>
 #include <atomic>
@@ -45,6 +46,8 @@ const std::vector<HuntTarget>& huntTargets() {
         {"acars",  "ACARS",             25000,  25000,  2400,  0.20},   // VHF AM, 2400 bit/s MSK audio: SYN SYN SOH
         {"vdl2",   "VDL2",              25000,  25000,  10500, 0.20},   // D8PSK training sequence
         {"hfdl",   "HFDL",              6000,   6000,   1800,  0.20},   // HF PSK: the 127-symbol A sequence
+        {"lora",   "LoRa (chirp)",      250000, 250000, 0,     0.60},   // SF7 - SF12 at 125 or 250 kHz: the dechirped preamble symbol repeats
+        {"meshtastic", "Meshtastic",    250000, 250000, 0,     0.60},   // LongFast (SF11, 250 kHz) with sync word 0x2B after the preamble
     };
     return v;
 }
@@ -563,6 +566,109 @@ Proof proveHfdl(const HuntTarget& t, const cf32* iq, size_t n, double rate, doub
     pr.what = b;
     return pr;
 }
+// LoRa (chirp spread spectrum), dechirped: a symbol is an up-chirp that starts at -BW/2 + m BW / 2^SF and wraps inside the band. Multiplied by the
+// conjugate of the plain up-chirp, its dominant part is a tone at the signed value of m times BW / 2^SF, so the strongest bin of the FFT of one
+// dechirped symbol gives m. The channel is mixed to 0 Hz and decimated to at least 2 x BW. A proof needs the same value (+-1) in each of six
+// preamble windows, each holding at least a fifth of its window's power. Meshtastic (SF11, 250 kHz) also needs the two sync symbols of 0x2B
+// (lora::syncSymbol) right after its 16 preamble up-chirps, which are symbol 0.
+std::vector<cd> loraUpChirp(size_t L, int sf, double bw, double outRate) {
+    const double T = std::ldexp(1.0, sf) / bw;
+    std::vector<cd> u(L);
+    double ph = 0;
+    for (size_t k = 0; k < L; k++) {
+        double f = -bw / 2 + (bw / T) * ((double)k / outRate);
+        f = std::fmod(f + bw / 2, bw); if (f < 0) f += bw;
+        u[k] = cd(std::cos(ph), std::sin(ph));
+        ph += 2 * M_PI * (f - bw / 2) / outRate;
+    }
+    return u;
+}
+
+// The symbol value of the window at z[at ..] (one symbol long) and its share of the window's power (the peak bin and its neighbours)
+int loraSymbol(const std::vector<cd>& z, size_t at, const std::vector<cd>& u, int sf, double bw, double outRate, double& share) {
+    const size_t L = u.size();
+    size_t N = 1;
+    while (N < L) N <<= 1;
+    std::vector<cd> b(N, cd(0, 0));
+    for (size_t k = 0; k < L; k++) b[k] = z[at + k] * std::conj(u[k]);
+    fft(b);
+    double tot = 0;
+    for (const auto& v : b) tot += std::norm(v);
+    size_t best = 0;
+    for (size_t k = 1; k < N; k++) if (std::norm(b[k]) > std::norm(b[best])) best = k;
+    double pk = 0;
+    for (long d = -1; d <= 1; d++) pk += std::norm(b[(size_t)((long)best + d + (long)N) % N]);
+    share = tot > 0 ? pk / tot : 0;
+    const double signedBin = best < N / 2 ? (double)best : (double)best - (double)N;
+    const long M = 1L << sf;
+    long m = std::lround(signedBin * outRate / (double)N * M / bw);
+    return (int)(((m % M) + M) % M);
+}
+
+Proof proveLoraChirp(const HuntTarget& t, const cf32* iq, size_t n, double rate, double offHz, bool meshtastic) {
+    Proof pr;
+    constexpr int K = 6, kPhases = 16;
+    constexpr double kMinShare = 0.2;
+    constexpr uint8_t kMeshtasticSync = 0x2B;
+    struct Cfg { int sf; double bw; };
+    std::vector<Cfg> cfgs;
+    if (meshtastic) cfgs.push_back({11, 250e3});
+    else for (int sf = 7; sf <= 12; sf++) for (double bw : {125e3, 250e3}) cfgs.push_back({sf, bw});
+    const int need = meshtastic ? 18 : K;
+    std::map<int, std::vector<cd>> chans;   // decimation -> channel samples (shared by the spreading factors of one bandwidth)
+    bool fits = false;
+    double best = 0;
+    for (const auto& c : cfgs) {
+        const int d = std::max(1, (int)(rate / (2 * c.bw)));
+        const double outRate = rate / d;
+        if (outRate < 2 * c.bw) continue;
+        const size_t L = (size_t)std::lround(std::ldexp(1.0, c.sf) * outRate / c.bw);
+        if (!chans.count(d)) chans[d] = channel(iq, n, rate, offHz, d);
+        const auto& z = chans[d];
+        if (z.size() < L * (size_t)(need + 1)) continue;
+        fits = true;
+        const auto u = loraUpChirp(L, c.sf, c.bw, outRate);
+        for (int p = 0; p < kPhases; p++) {
+            const size_t s = L * (size_t)p / kPhases;
+            if (s + L * (size_t)need > z.size()) break;
+            double share = 0;
+            const int m0 = loraSymbol(z, s, u, c.sf, c.bw, outRate, share);
+            double worst = share;
+            bool ok = true;
+            const long M = 1L << c.sf;
+            auto near = [&](int got, long want) { long df = (long)got - want; if (df < 0) df = -df; df %= M; return std::min(df, M - df) <= 1; };
+            for (int w = 1; w < K && ok; w++) {
+                const int m = loraSymbol(z, s + L * (size_t)w, u, c.sf, c.bw, outRate, share);
+                ok = near(m, m0) && share >= kMinShare;
+                worst = std::min(worst, share);
+            }
+            if (ok && meshtastic) {
+                ok = near(m0, 0) && worst >= kMinShare;
+                for (int i = 0; i < 2 && ok; i++) {
+                    const int m = loraSymbol(z, s + L * (size_t)(16 + i), u, c.sf, c.bw, outRate, share);
+                    ok = near(m, lora::syncSymbol(kMeshtasticSync, i, c.sf)) && share >= kMinShare;
+                    worst = std::min(worst, share);
+                }
+            }
+            if (ok && worst > best) best = worst;
+            if (ok) {
+                pr.ok = true;
+                pr.score = std::min(worst, 1.0);
+                char b[128];
+                snprintf(b, sizeof b, "%s SF%d %.0f kHz preamble%s score=%.2f", t.name.c_str(), c.sf, c.bw / 1e3,
+                         meshtastic ? " and sync 0x2B" : "", worst);
+                pr.what = b;
+                return pr;
+            }
+        }
+    }
+    if (!fits) { pr.what = "too few samples"; return pr; }
+    pr.score = std::min(best, 1.0);
+    char b[96];
+    snprintf(b, sizeof b, "%s no chirp preamble, best share=%.2f", t.name.c_str(), best);
+    pr.what = b;
+    return pr;
+}
 }  // namespace
 
 // "any": every registered proof in registry order (the learned order is not wired yet); the first that proves holds, else the best score
@@ -587,6 +693,7 @@ Proof proveTarget(const HuntTarget& t, const cf32* iq, size_t n, double rate, do
     else if (t.id == "acars") pr = proveAcars(t, iq, n, rate, offHz);
     else if (t.id == "vdl2") pr = proveVdl2(t, iq, n, rate, offHz);
     else if (t.id == "hfdl") pr = proveHfdl(t, iq, n, rate, offHz);
+    else if (t.id == "lora" || t.id == "meshtastic") pr = proveLoraChirp(t, iq, n, rate, offHz, t.id == "meshtastic");
     else pr = proveSync(t, iq, n, rate, offHz);
     if (pr.ok) pr.mode = t.id;
     return pr;

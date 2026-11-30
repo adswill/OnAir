@@ -64,6 +64,9 @@ public:
         if (huntId == "ais" || huntId == "m17" || huntId == "dstar" || huntId == "tetra" || huntId == "dpmr") return huntId;
         if (huntId == "ble" || huntId == "adsb") return huntId;
         if (huntId == "acars" || huntId == "vdl2" || huntId == "hfdl") return huntId;
+        if (huntId == "am") return "am";
+        if (huntId == "lora") return "loraraw";           // the LoRa (raw) monitor (sig_known.cpp)
+        if (huntId == "meshtastic") return "meshtastic";
         return "";
     }
 private:
