@@ -5269,3 +5269,153 @@ The capture is too narrow around the station (needs +-240 kHz, bins under 2 kHz)
 No HD Radio sidebands found in the spectrum.	スペクトラムに HD Radio の側波帯は見つかりません。
 lower	下側
 upper	上側
+imbalance	不均衡
+Free channels for	空いているチャンネル:
+pilots	パイロット
+Channels that nobody is using (from the last scan), spaced so the pilots do not clash: not within 20 MHz of a transmitter, at least 37 MHz apart. Channels never measured are not offered: scan first.	使われていないチャンネル (前回のスキャン時点)。パイロット信号が衝突しないよう間隔を空けています: 送信所から 20 MHz 以内には置かず、互いに 37 MHz 以上離します。未測定のチャンネルは提示しません: 先にスキャンしてください。
+Scan first.	先にスキャンしてください。
+No free channel found.	空いているチャンネルが見つかりません。
+Link budget, ramp and SWR	リンクバジェット、ランプ、SWR
+Notes only: they never block or change a transmission.	参考情報のみです。送信を妨げたり変更したりすることはありません。
+The link budget needs this radio's power table (Advanced > Calibration).	リンクバジェットには、この無線機の出力特性表が必要です (詳細設定 > キャリブレーション)。
+Cable loss TX dB	送信ケーブル損失 dB
+TX antenna dBi	送信アンテナ dBi
+RX antenna dBi	受信アンテナ dBi
+RX loss dB	受信損失 dB
+Fade margin dB	フェージング余裕 dB
+RX sensitivity dBm	受信感度 dBm
+EIRP %.1f dBm, path loss %.1f dB, received %.1f dBm, margin %+.1f dB, free-space range at zero margin %.1f km	EIRP %.1f dBm、伝搬損失 %.1f dB、受信 %.1f dBm、余裕 %+.1f dB、余裕ゼロでの自由空間到達距離 %.1f km
+Free space plus the margin you enter: terrain and buildings are not modelled.	自由空間に入力した余裕を加えたもの。地形や建物はモデル化していません。
+Ramp from dBm	ランプ開始 dBm
+step dB	ステップ dB
+Steps to the target power	目標出力までのステップ
+Set the level for each step with "Set the level for this power" and watch the SWR.	各ステップのレベルを「この出力のレベルを設定」で設定し、SWR を確認してください。
+SWR you measured	測定した SWR
+SWR %.2f: %.0f %% of the forward power is reflected. %s	SWR %.2f: 進行波電力の %.0f %% が反射されています。%s
+No change needed.	変更は不要です。
+Advice: back off about %.1f dB%s	助言: 約 %.1f dB 下げてください%s
+could not read	読み取れませんでした
+not a qt-dab transmitter list	qt-dab の送信所リストではありません
+qt-dab's list: %d transmitters (FMLIST data, personal use, read in place)	qt-dab のリスト: 送信所 %d 件 (FMLIST のデータ、個人利用、その場で読み込み)
+using qt-dab's transmitter list in place:	qt-dab の送信所リストをその場で使用:
+%d transmitter position(s) known: %d from %d shared list(s), %d from your own file, %d from qt-dab's list%s	既知の送信所位置 %d 件: 共有リスト %d 件から %d 件、自分のファイルから %d 件、qt-dab のリストから %d 件%s
+no transmitter list yet	まだ送信所リストがありません
+Optional: only if you know where this transmitter stands. It puts it on the map for everyone who hears it.	任意: この送信所の場所を正確に知っている場合のみ。受信したすべての人の地図に表示されます。
+Only positions you know yourself or from a source that allows it: not from qt-dab's or FMLIST's list.	ご自身で把握している位置、または共有を許可している情報源の位置のみ。qt-dab や FMLIST のリストは不可。
+The ensemble's country is not known yet (it comes with FIG 0/9) and none is set below, so no shared list is used.	アンサンブルの国はまだ不明です (FIG 0/9 で届きます)。下で設定もされていないため、共有リストは使用しません。
+Nobody has shared a transmitter for %s yet: the OnAir-channels repository has no list for it.	%s の送信所はまだ誰も共有していません: OnAir-channels リポジトリにリストがありません。
+The shared list for %s could not be downloaded (no network?).	%s の共有リストをダウンロードできませんでした (ネットワークに接続されていますか?)。
+The shared list for %s is being fetched.	%s の共有リストを取得中です。
+The shared list for %s has %d transmitter(s).	%s の共有リストには送信所が %d 件あります。
+(Country from the setting below: the ensemble has not sent its own yet.)	(下の設定による国: アンサンブルはまだ自分の国を送信していません。)
+No list in use knows any transmitter of this ensemble (EId %04X).	使用中のリストには、このアンサンブル (EId %04X) の送信所がありません。
+The lists know %d transmitter(s) of this ensemble (EId %04X), but not TII %d/%d.	リストには、このアンサンブルの送信所が %d 件 (EId %04X) ありますが、TII %d/%d はありません。
+The ensemble sends transmitter positions (FIG 0/22), but none for this transmitter or its MainId.	アンサンブルは送信所の位置 (FIG 0/22) を送っていますが、この送信所とその MainId のものはありません。
+The ensemble does not send transmitter positions (FIG 0/22): few networks do, and later editions of the standard dropped it.	アンサンブルは送信所の位置 (FIG 0/22) を送信していません。送信している局は少なく、後の規格版では廃止されました。
+Where transmitter positions come from	送信所の位置の出どころ
+position(s) from qt-dab's list left out (FMLIST data, not for sharing)	qt-dab のリストの位置は除外 (FMLIST のデータ、共有不可)
+near MainId %d's reference point	MainId %d の基準点付近
+position sent by the ensemble	アンサンブルが送信した位置
+no position known yet for the transmitters heard: the reasons are below the map	受信した送信所の位置はまだわかっていません。理由は地図の下に表示しています
+%d of %d transmitter(s) heard have no known position yet.	位置がまだわからない送信所は %d 件 (受信分 %d 件中)。
+What you can do:	次の対応ができます:
+qt-dab's transmitter list was found on this computer:	このコンピューターで qt-dab の送信所リストが見つかりました:
+use it	使用する
+FMLIST's data, for personal use: OnAir reads it where it is and never copies, exports or shares it.	FMLIST のデータは個人利用です。OnAir はその場で読み込むだけで、コピー・書き出し・共有は一切しません。
+Have a transmitter list (qt-dab's .txdata.tii, or a CSV)? "import list..." below.	送信所リスト (qt-dab の .txdata.tii または CSV) をお持ちですか? 下の「リストを読み込む...」から読み込めます。
+Know where a transmitter stands? Put it in your own list ("export heard", fill in, "import list..."), or share it with everyone: "share..." on its row (optional).	送信所の場所がわかりますか? ご自身のリストに入れてください (「受信分を書き出す」で書き出し、記入して、「リストを読み込む...」で読み込み)。または全員と共有してください: その行の「共有...」から (任意)。
+from your own file	ご自身のファイルから
+from qt-dab's list (FMLIST data, personal use)	qt-dab のリストから (FMLIST のデータ、個人利用)
+from the shared list (OnAir-channels, public domain)	共有リストから (OnAir-channels、パブリックドメイン)
+sent by the ensemble itself (FIG 0/22), no site name	アンサンブル自身が送信 (FIG 0/22)、局名なし
+position unknown	位置不明
+share...	共有...
+Transmitter delays	送信所の遅延
+A path arrives beyond the guard interval: it interferes. A directional antenna away from it helps.	ガードインターバルを超えて到達する経路があり、干渉しています。そこから外れた向きの指向性アンテナが効果的です。
+Strongest path comes from bearing	最も強い経路の到来方位
+not reachable	到達できません
+downloading	ダウンロード中
+shared lists:	共有リスト:
+stop using it	使用をやめる
+no picture received yet (not every station sends one)	まだ画像を受信していません (すべての局が送信するわけではありません)
+WAV (decoded)	WAV (デコード済み)
+As broadcast (m4a / mp2)	放送のまま (m4a / mp2)
+signal lost: looking on other frequencies	信号が途絶えました: 他の周波数を探しています
+Played (DL Plus songs)##dabpl	再生済み (DL Plus の曲)##dabpl
+Every ensemble in the capture	録音内のすべてのアンサンブル
+With a capture of several MHz: reads every Band III ensemble in it at once, no scanning. Click a channel to listen.	数 MHz の録音では、中の Band III アンサンブルをすべて一度に読み取ります。スキャンは不要です。チャンネルをクリックして聴取します。
+No ensemble in the capture yet (needs at least 3 MHz of Band III).	録音内にアンサンブルはまだありません (Band III が 3 MHz 以上必要)。
+TII	TII
+Ensemble changes	アンサンブルの変化
+All services	すべてのサービス
+also	同様に
+Search artist, title, station	アーティスト、タイトル、局で検索
+%zu songs (kept in %s)	%zu 曲 (保存先: %s)
+Artist	アーティスト
+Nothing yet: stations that tag their songs (RadioText+ on FM, DL Plus on DAB) fill this list.	まだありません: 曲情報を付加する局 (FM の RadioText+、DAB の DL Plus) がこのリストを埋めます。
+No KrakenSDR / KerberosSDR found (dongles with serials 1000 to 1004), or the RTL-SDR library is missing.	KrakenSDR / KerberosSDR が見つかりません (シリアル 1000~1004 のドングル)。または RTL-SDR ライブラリがありません。
+: press Calibrate before measuring.	: 測定の前にキャリブレーションを押してください。
+Dual AD9361: 	デュアル AD9361:
+Two channels: the direction finder needs the antenna array's geometry for them (a pair: use the interferometer) and a calibration.	2 チャンネル: 方向探知には、そのためのアンテナ配列の形状 (ペアの場合は干渉計を使用) とキャリブレーションが必要です。
+Calibration failed: the channels are not coherent, or the noise source did not switch.	キャリブレーションに失敗しました: チャンネルがコヒーレントでないか、ノイズ源が切り替わりませんでした。
+Steer a receive beam of the array. The chosen beam can feed the receiver as a virtual input (Beam 1 to Beam 4).	アレイの受信ビームを向けます。選んだビームを仮想入力 (ビーム 1~ビーム 4) として受信機に供給できます。
+Delay and sum	遅延和
+MVDR (Capon)	MVDR (Capon)
+Null steering (LCMV)	ヌルステアリング (LCMV)
+Beamformer	ビームフォーマー
+Follow the strongest MUSIC peak	最も強い MUSIC ピークを追従
+Azimuth	方位角
+Elevation (3D arrays)	仰角 (3D アレイ)
+Null toward	ヌルを向ける方向
+Waiting for samples.	サンプルを待っています。
+Response toward the null: %.0f dB	ヌル方向への応答: %.0f dB
+KrakenSDR / KerberosSDR (USB)	KrakenSDR / KerberosSDR (USB)
+Dual AD9361 (RX1 + RX2, Pluto clone)	デュアル AD9361 (RX1 + RX2、Pluto クローン)
+address##dfpl	アドレス##dfpl
+gain dB##dfpl	ゲイン dB##dfpl
+Msps##dfpl	Msps##dfpl
+Scan band	スキャン帯域
+283.5 - 325 kHz, 0.5 kHz steps	283.5 - 325 kHz、0.5 kHz 刻み
+About 6 s on each channel, so a whole frame fits. Every station heard is listed once with its strongest frequency; Stop keeps the list.	各チャンネル約 6 秒で、フレーム全体が収まります。受信したすべての局を最も強い周波数とともに 1 回ずつ表示します。停止してもリストは残ります。
+listening on	受信中の周波数
+Bit rate	ビットレート
+Drones above 120 m, within 5 km of an airport, or near a manned aircraft heard on ADS-B at the same time (needs ADS-B running as the second mode). Each drone and reason once per 10 minutes.	120 m 以上の上空、空港から 5 km 以内、または同時に ADS-B で受信した有人機の近くにいるドローン (ADS-B を 2 つ目のモードとして動作させる必要があります)。各ドローンと理由は 10 分に 1 回表示します。
+No pulse pairs yet. Tune to the reply frequency of a DME beacon near an airport or on an airway; a beacon usually needs a line of sight, and the channel table in the Known frequencies list helps.	パルスペアはまだありません。空港近くまたは航空路上の DME ビーコンの応答周波数に合わせてください。ビーコンは通常見通しが必要です。既知の周波数リストのチャンネル表が役立ちます。
+TACAN radial	TACAN ラジアル
+Voice codec loaded	音声コーデック読み込み済み
+AMBE+2 plug-in. Encrypted calls are shown as ENC and not decoded.	AMBE+2 プラグイン。暗号化された通話は ENC と表示され、デコードしません。
+AMBE+2 through the mbelib you installed. Encrypted calls are not decoded.	インストールした mbelib による AMBE+2。暗号化された通話はデコードしません。
+Voice codec missing	音声コーデックがありません
+DMR uses AMBE+2. Install the plug-in from the help. Calls are still found and logged.	DMR は AMBE+2 を使用します。ヘルプからプラグインをインストールしてください。通話は引き続き検出され、記録されます。
+Trunked system	トランキングシステム
+Adjacent site	隣接サイト
+rest channel	待機チャンネル
+group	グループ
+Hytera XPT	Hytera XPT
+Field positions	フィールドの位置
+Inferred from the control blocks. The maker publishes no description.	制御ブロックから推定。メーカーは説明を公開していません。
+free LCN	空き LCN
+Talkgroup activity	トークグループの活動
+Show on map##wlmap	地図に表示##wlmap
+Call list	通話リスト
+last	最後
+continues	継続中
+no data in this frame	このフレームにデータなし
+data in this frame	このフレームにデータあり
+finishes here	ここで終了
+reserved	予約
+none in this mode	このモードにはありません
+slow data	低速データ
+Find DRM	DRM を探す
+Looks a few seconds at each short wave band for channels shaped like DRM and lists them. A radio that captures at least 500 kHz is needed. The shape is a guess until it decodes.	短波の各バンドを数秒ずつ調べ、DRM に似た形のチャンネルを一覧表示します。500 kHz 以上を受信できる無線機が必要です。デコードするまで形は推定です。
+Stop finding##drm	探索を停止##drm
+Stopped.	停止しました。
+Stopped: you tuned by hand.	停止しました: 手動で合わせました。
+Stopped: the receiver was stopped.	停止しました: 受信機が停止しました。
+No DRM-shaped channel found right now.	今のところ DRM らしいチャンネルは見つかりません。
+Done.	完了しました。
+Looking at %.3f MHz (%d of %d).	%.3f MHz を調べています (%d / %d)。
+Decode	デコード
+scheduled now: %s	現在の放送予定: %s
+Schedule updated.	放送予定を更新しました。
+Broadcast schedule (drm.org)	放送予定 (drm.org)
