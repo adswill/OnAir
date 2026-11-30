@@ -10,6 +10,8 @@
 #include "dect2/pager/pager_proto.h"
 #include "dect2/tetra/tetra_phy.h"
 #include "dect2/dpmr/dpmr_proto.h"
+#include "dect2/hfdl/hfdl_proto.h"
+#include "dect2/vdl2/vdl2_proto.h"
 #include <mutex>
 #include <algorithm>
 #include <atomic>
@@ -40,6 +42,9 @@ const std::vector<HuntTarget>& huntTargets() {
         {"dpmr",   "dPMR",              6250,   6250,   2400,  0.12},
         {"ble",    "Bluetooth LE",      2000000, 2000000, 1000000, 0.30},   // advertising: 1 Mbit/s GFSK, one access address per event
         {"adsb",   "ADS-B",             2000000, 2000000, 2000000, 0.20},   // 1090 MHz pulse position: one 0.5 us chip per sample at 2 Msps
+        {"acars",  "ACARS",             25000,  25000,  2400,  0.20},   // VHF AM, 2400 bit/s MSK audio: SYN SYN SOH
+        {"vdl2",   "VDL2",              25000,  25000,  10500, 0.20},   // D8PSK training sequence
+        {"hfdl",   "HFDL",              6000,   6000,   1800,  0.20},   // HF PSK: the 127-symbol A sequence
     };
     return v;
 }
@@ -419,6 +424,145 @@ Proof proveAdsb(const HuntTarget& t, const cf32* iq, size_t n, double rate, doub
     pr.what = b;
     return pr;
 }
+
+// ACARS (VHF AM, 2400 bit/s MSK audio): the envelope carries 1200 Hz where a bit differs from the one before it and 2400 Hz where it repeats.
+// The tones decide each bit (NRZI, bit 0 at the start is arbitrary), and the SYN SYN SOH header (0x16 0x16 0x01, least significant bit first,
+// either polarity) must match all 24 bits at one sample phase. Noise matches 24 bits with probability 2^-24, so a full header proves the mode.
+Proof proveAcars(const HuntTarget& t, const cf32* iq, size_t n, double rate, double offHz) {
+    Proof pr;
+    const int d = std::max(1, (int)(rate / std::max(t.symRate * 8.0, 24000.0)));
+    const double rOut = rate / d, sps = rOut / t.symRate;
+    const auto z = channel(iq, n, rate, offHz, d);
+    if (z.size() < (size_t)(sps * 64)) { pr.what = "too few samples"; return pr; }
+    std::vector<double> a(z.size());
+    double mean = 0;
+    for (size_t i = 0; i < z.size(); i++) { a[i] = std::abs(z[i]); mean += a[i]; }
+    mean /= (double)a.size();
+    for (double& v : a) v -= mean;
+    const double w1 = 2 * M_PI * 1200.0 / rOut, w2 = 2 * M_PI * 2400.0 / rOut;
+    std::vector<int> hdr;
+    for (unsigned byte : {0x16u, 0x16u, 0x01u}) for (int b = 0; b < 8; b++) hdr.push_back((byte >> b) & 1);
+    bool ok = false;
+    double best = 0;
+    for (int k = 0; k < 8; k++) {
+        std::vector<int> bits;
+        int cur = 0;
+        for (double s0 = sps * k / 8.0; s0 + sps <= (double)a.size(); s0 += sps) {
+            const size_t lo = (size_t)std::ceil(s0), hi = std::min(a.size(), (size_t)(s0 + sps));
+            std::complex<double> cm(0, 0), cs(0, 0);
+            for (size_t j = lo; j < hi; j++) { cm += a[j] * std::polar(1.0, -w1 * (double)j); cs += a[j] * std::polar(1.0, -w2 * (double)j); }
+            cur ^= std::norm(cm) > std::norm(cs) ? 1 : 0;   // 1200 Hz: the bit differs from the one before
+            bits.push_back(cur);
+        }
+        for (size_t i = 0; i + 24 <= bits.size(); i++)
+            for (int inv = 0; inv < 2; inv++) {
+                int m = 0;
+                for (int q = 0; q < 24; q++) m += ((bits[i + q] ^ inv) == hdr[(size_t)q]);
+                best = std::max(best, m / 24.0);
+                if (m == 24) ok = true;
+            }
+    }
+    pr.ok = ok;
+    pr.score = best;
+    char b[96];
+    snprintf(b, sizeof b, "%s SYN SYN SOH match=%.2f", t.name.c_str(), best);
+    pr.what = b;
+    return pr;
+}
+
+// VDL2 (D8PSK, 10.5 ksym/s): the 16 training symbols that open each burst, with the decoder's phase pattern. The differential phases of
+// the training are correlated with the reference's: a constant carrier offset leaves the magnitude unchanged. A hit scores 0.8 or more;
+// two hits at one sample phase prove the mode, and a single hit at 0.95 (a clean preamble) proves it alone. Noise scores about 0.26.
+Proof proveVdl2(const HuntTarget& t, const cf32* iq, size_t n, double rate, double offHz) {
+    Proof pr;
+    const int d = std::max(1, (int)(rate / std::max(t.symRate * 8.0, 24000.0)));
+    const double rOut = rate / d, sps = rOut / t.symRate;
+    const auto z = channel(iq, n, rate, offHz, d);
+    if (z.size() < (size_t)(sps * 64)) { pr.what = "too few samples"; return pr; }
+    const int L = kVdl2PreambleSyms;
+    int bestHits = 0;
+    bool strong = false;
+    double best = 0;
+    for (int k = 0; k < 8; k++) {
+        std::vector<cd> y;   // one averaged symbol per window at this sample phase
+        for (double s0 = sps * k / 8.0; s0 + sps <= (double)z.size(); s0 += sps) {
+            const size_t a = (size_t)s0, b = std::max(a + 1, std::min(z.size(), (size_t)(s0 + sps)));
+            cd acc(0, 0);
+            for (size_t j = a; j < b; j++) acc += z[j];
+            y.push_back(acc / (double)(b - a));
+        }
+        int hits = 0;
+        for (size_t i = 0; i + (size_t)L <= y.size(); i++) {
+            double e = 0;
+            for (int q = 0; q < L; q++) e += std::norm(y[i + q]);
+            e /= L;
+            cd D(0, 0);
+            for (int q = 0; q + 1 < L; q++) {
+                const double dp = (kVdl2PreamblePhase[q + 1] - kVdl2PreamblePhase[q]) * M_PI / 4;
+                D += y[i + q + 1] * std::conj(y[i + q]) * std::polar(1.0, -dp);
+            }
+            const double sc = e > 0 ? std::abs(D) / (e * (L - 1)) : 0;
+            best = std::max(best, sc);
+            if (sc >= 0.8) {
+                hits++;
+                if (sc >= 0.95) strong = true;
+                i += (size_t)L - 1;   // the rest of this training sequence
+            }
+        }
+        bestHits = std::max(bestHits, hits);
+    }
+    pr.ok = bestHits >= 2 || strong;
+    pr.score = std::min(best, 1.0);
+    char b[96];
+    snprintf(b, sizeof b, "%s training hits=%d score=%.2f", t.name.c_str(), bestHits, best);
+    pr.what = b;
+    return pr;
+}
+
+// HFDL (HF, 1800 baud PSK, carrier 1440 Hz above the dial frequency): every burst opens with the 127-symbol A sequence (BPSK, bit 0 = +1),
+// which the reference holds as its first 127 entries. The carrier is not known to better than a few hundred hertz, so the symbols are correlated
+// in 8-symbol chunks (coherent within about 60 Hz) at nine trial offsets 100 Hz apart, the chunk magnitudes are summed and divided by the total
+// magnitude. Noise scores about 0.36; a proof needs 0.7.
+Proof proveHfdl(const HuntTarget& t, const cf32* iq, size_t n, double rate, double offHz) {
+    Proof pr;
+    const int d = std::max(1, (int)(rate / (kHfdlBaud * 4.0)));
+    const double rOut = rate / d, sps = rOut / kHfdlBaud;
+    const auto z = channel(iq, n, rate, offHz + kHfdlCarrierHz, d);
+    constexpr int kA = 127, kChunk = 8;
+    if (z.size() < (size_t)(sps * (kA + 8))) { pr.what = "too few samples"; return pr; }
+    const auto& ref = hfdlPreambleRef(0);
+    double best = 0;
+    for (int k = 0; k < 8; k++) {
+        std::vector<cd> y;
+        for (double s0 = sps * k / 8.0; s0 + sps <= (double)z.size(); s0 += sps) {
+            const size_t a = (size_t)s0, b = std::max(a + 1, std::min(z.size(), (size_t)(s0 + sps)));
+            cd acc(0, 0);
+            for (size_t j = a; j < b; j++) acc += z[j];
+            y.push_back(acc / (double)(b - a));
+        }
+        for (size_t i = 0; i + kA <= y.size(); i++) {
+            double tot = 0;
+            for (int q = 0; q < kA; q++) tot += std::abs(y[i + q]);
+            if (tot <= 0) continue;
+            for (int h = -4; h <= 4; h++) {
+                double sum = 0;
+                for (int c = 0; c < kA / kChunk; c++) {
+                    cd acc(0, 0);
+                    for (int q = c * kChunk; q < (c + 1) * kChunk; q++)
+                        acc += y[i + q] * (double)ref[(size_t)q] * std::polar(1.0, -2 * M_PI * h * 100.0 * q / kHfdlBaud);
+                    sum += std::abs(acc);
+                }
+                best = std::max(best, sum / tot);
+            }
+        }
+    }
+    pr.ok = best >= 0.7;
+    pr.score = std::min(best, 1.0);
+    char b[96];
+    snprintf(b, sizeof b, "%s A-sequence score=%.2f", t.name.c_str(), best);
+    pr.what = b;
+    return pr;
+}
 }  // namespace
 
 // "any": every registered proof in registry order (the learned order is not wired yet); the first that proves holds, else the best score
@@ -440,6 +584,9 @@ Proof proveTarget(const HuntTarget& t, const cf32* iq, size_t n, double rate, do
     else if (t.id == "am") pr = proveAm(t, iq, n, rate, offHz);
     else if (t.id == "aprs" || t.id == "ais") pr = proveHdlc(t, iq, n, rate, offHz);
     else if (t.id == "adsb") pr = proveAdsb(t, iq, n, rate, offHz);
+    else if (t.id == "acars") pr = proveAcars(t, iq, n, rate, offHz);
+    else if (t.id == "vdl2") pr = proveVdl2(t, iq, n, rate, offHz);
+    else if (t.id == "hfdl") pr = proveHfdl(t, iq, n, rate, offHz);
     else pr = proveSync(t, iq, n, rate, offHz);
     if (pr.ok) pr.mode = t.id;
     return pr;
