@@ -29,6 +29,7 @@
 #include <ctime>
 #include <filesystem>
 #include "dect2/general/swbc.h"
+#include "dect2/general/cw_zerobeat.h"
 #include <string>
 #include <vector>
 
@@ -181,9 +182,25 @@ void save() {
 }
 
 double listenHz(const App& a) { return a.freqMhz * 1e6 + S.chanOff; }
+
 bool channelIq(int demod) { return S.txIq < 0 ? (demod == dect2::GenUsb || demod == dect2::GenLsb || demod == dect2::GenRaw) : S.txIq > 0; }
 double stepHz() { return kSteps[S.step[S.demod]]; }
 void edges(double& lo, double& hi) { dect2::generalFilterEdges(S.demod, S.width[S.demod], lo, hi); }
+
+// CW zero beat (the button, key Z): the channel moves onto the strongest tone in the CW passband, so that tone sounds at the pitch
+bool zeroBeat(App& a) {
+    if (!dect2::generalIsCw(S.demod) || !a.engine.running() || a.spec.dbfs.empty()) return false;
+    double lo = 0, hi = 0;
+    edges(lo, hi);                                   // the passband, from the channel
+    const double centreHz = a.engine.captureCentreHz(), dialHz = a.freqMhz * 1e6;
+    const double listenFromCentre = listenHz(a) - centreHz;
+    const size_t n = a.spec.dbfs.size();
+    double peak = 0;
+    if (!dect2::cwPeakHz(a.spec.dbfs.data(), n, a.engine.sampleRate() / (double)n, listenFromCentre + lo, listenFromCentre + hi, peak)) return false;
+    S.chanOff = dect2::cwZeroBeatChannelHz(peak, centreHz - dialHz);
+    save();
+    return true;
+}
 
 // Put the channel on hz: inside the band the radio covers it only moves the marker; outside, the radio is retuned onto it
 void setListen(App& a, double hz, bool centre = false) {   // centre: the target button is on, so a click retunes the radio even inside the band (#301)
@@ -497,6 +514,8 @@ void demodOptionsUi(App& a) {
             ImGui::SliderFloat("##gpitch", &S.pitch, 200, 1500, "pitch %.0f Hz");
             if (ImGui::IsItemDeactivatedAfterEdit()) save();
             tip("BFO: the tone a carrier on the channel frequency gives");
+            if (ImGui::SmallButton(tr("Zero beat"))) zeroBeat(a);
+            tip("Moves the channel onto the strongest tone in the CW passband, so it sounds at the pitch (key Z)");
         }
         if (S.demod == dect2::GenAm) {
             flowNext(10 * gUi);
@@ -1084,6 +1103,7 @@ void audioRecordToggle(App& a) {
 void bandKeys(App& a) {
     ImGuiIO& io = ImGui::GetIO();
     if (io.WantTextInput || io.KeyAlt || io.KeyCtrl || io.KeySuper) return;
+    if (ImGui::IsKeyPressed(ImGuiKey_Z, false)) { zeroBeat(a); return; }   // CW zero beat (no-op outside CW)
     struct K { ImGuiKey key; int code; };
     static const K kKeys[] = {{ImGuiKey_PageUp, genbands::kPageUp}, {ImGuiKey_PageDown, genbands::kPageDown}, {ImGuiKey_LeftBracket, '['},
                               {ImGuiKey_RightBracket, ']'}, {ImGuiKey_Slash, '/'}, {ImGuiKey_L, 'L'}, {ImGuiKey_B, 'B'}, {ImGuiKey_R, 'R'}};
