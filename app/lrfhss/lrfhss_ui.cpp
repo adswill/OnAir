@@ -4,6 +4,7 @@
 // LR-FHSS screens (receive only): the decoded packets (time, hop pattern, DevAddr, frame counter, port) and the channel width choice.
 #include "dect2/common/time_fmt.h"
 #include "app.h"
+#include "state/results_export.h"
 #include "gfx/gfx.h"
 #include "i18n/i18n.h"
 #include "dect2/lrfhss/lrfhss_rx.h"
@@ -42,6 +43,19 @@ void presets(App& a) {
 
 void packetsView(App& a) {
     const auto& pk = a.rx.lrfhss.packets;
+    static std::string saveNote;
+    resexp::Table x;
+    x.cols = {"utc", "width_khz", "seq", "hop_count", "hop_pattern", "devaddr", "counter", "port", "frame"};
+    for (const auto& p : pk) {
+        char dev[16] = "";
+        if (p.lorawan) snprintf(dev, sizeof dev, "%08X", (unsigned)p.devAddr);
+        x.add({dect2::timefmt::format(p.utc, dect2::timefmt::Zone::Utc, dect2::timefmt::Style::DateClock, false), std::to_string(p.ocwKhz),
+               std::to_string(p.seqId), std::to_string(p.hopCount), p.hops, dev, p.lorawan ? std::to_string(p.fcnt) : "",
+               p.lorawan && p.fport >= 0 ? std::to_string(p.fport) : "", p.summary},
+              (double)p.utc);
+    }
+    resexp::saveButton(x, "lrfhss_packets", saveNote, "svlrfp");
+    if (!saveNote.empty()) { ImGui::SameLine(); ImGui::TextDisabled("%s", saveNote.c_str()); }
     if (!ImGui::BeginTable("##lrfp", 7, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_BordersInnerV, ImVec2(0, ImGui::GetContentRegionAvail().y))) return;
     ImGui::TableSetupScrollFreeze(0, 1);
     ImGui::TableSetupColumn("UTC"); ImGui::TableSetupColumn(tr("Width")); ImGui::TableSetupColumn(tr("Hop pattern"));

@@ -6,6 +6,7 @@
 #include "dect2/zwave/homenet_health.h"
 #include "dect2/common/time_fmt.h"
 #include "app.h"
+#include "state/results_export.h"
 #include "ui/topo_view.h"
 #include "dect2/zwave/zwave_proto.h"
 #include "dect2/zwave/zwave_rx.h"
@@ -124,6 +125,20 @@ void nodesView(App& a) {
     const dect2::ZwaveTelemetry& t = a.rx.zwave;
     filters(a);
     const std::string q = lower(S.filter);
+    auto keep = [&](const auto& n) {
+        if (!S.selHome.empty() && n.home != S.selHome) return false;
+        return q.empty() || lower(n.home + " " + std::to_string(n.id) + " " + n.lastCc + " " + n.role).find(q) != std::string::npos;
+    };
+    static std::string saveNote;
+    resexp::Table x;
+    x.cols = {"home_id", "node", "role", "sent", "addressed", "encrypted", "level_db", "last_seen_s_ago", "last_command_class"};
+    for (const auto& n : t.nodes) {
+        if (!keep(n)) continue;
+        x.add({n.home, std::to_string(n.id), n.role, std::to_string(n.sent), std::to_string(n.received), std::to_string(n.encrypted),
+               n.sent ? resexp::num(n.rssi, 0) : "", resexp::num(std::max(0.0, t.timeSec - n.lastSec), 0), n.lastCc});
+    }
+    resexp::saveButton(x, "zwave_nodes", saveNote, "svzwn");
+    if (!saveNote.empty()) { ImGui::SameLine(); ImGui::TextDisabled("%s", saveNote.c_str()); }
     if (!ImGui::BeginTable("##zwn", 9, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_BordersInnerV,
                            ImVec2(0, ImGui::GetContentRegionAvail().y)))
         return;
@@ -132,8 +147,7 @@ void nodesView(App& a) {
     ImGui::TableSetupColumn("Encrypted"); ImGui::TableSetupColumn("Level"); ImGui::TableSetupColumn("Last seen"); ImGui::TableSetupColumn("Last command class", ImGuiTableColumnFlags_WidthStretch);
     ImGui::TableHeadersRow();
     for (const auto& n : t.nodes) {
-        if (!S.selHome.empty() && n.home != S.selHome) continue;
-        if (!q.empty() && lower(n.home + " " + std::to_string(n.id) + " " + n.lastCc + " " + n.role).find(q) == std::string::npos) continue;
+        if (!keep(n)) continue;
         ImGui::TableNextRow();
         const double ago = std::max(0.0, t.timeSec - n.lastSec);
         ImGui::TableNextColumn(); ImGui::PushFont(a.mono, 0); ImGui::TextUnformatted(n.home.c_str()); ImGui::PopFont();

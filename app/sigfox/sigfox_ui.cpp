@@ -5,6 +5,8 @@
 // authentication code and CRC), the 192 kHz waterfall of the bursts, and the devices. Receive only: nothing is decrypted, and the
 // authentication code is never checked (it needs the device's secret key).
 #include "app.h"
+#include "dect2/common/time_fmt.h"
+#include "state/results_export.h"
 #include "dect2/sigfox/sigfox_proto.h"
 #include "dect2/sigfox/sigfox_rx.h"
 #include "dect2/sigfox/sigfox_tel.h"
@@ -112,6 +114,18 @@ void uplinksView(App& a) {
     const auto& ms = t.sf.messages;
     if (ms.empty()) { ImGui::TextDisabled("%s", tr("no uplink decoded yet; a device sends when it has something to say, often a few times an hour")); return; }
     S.sel = std::max(0, std::min((int)ms.size() - 1, S.sel));
+    static std::string saveNote;
+    resexp::Table x;
+    x.cols = {"seen_utc", "device_id", "counter", "payload", "ranks", "offset_khz", "level_db", "baud"};
+    for (const auto& m : ms) {
+        x.add({dect2::timefmt::format(m.wallTime, dect2::timefmt::Zone::Utc, dect2::timefmt::Style::DateClock, false), m.id, std::to_string(m.seq),
+               payloadText(m), ranksText(m.rankMask),
+               resexp::num(m.freqs.empty() ? 0.0 : (m.freqs[0] - (t.dialHz > 0 ? t.dialHz : 0)) / 1e3, 1), resexp::num(m.levelDb, 1),
+               std::to_string(m.baud)},
+              (double)m.wallTime);
+    }
+    resexp::saveButton(x, "sigfox_uplinks", saveNote, "svsfx");
+    if (!saveNote.empty()) { ImGui::SameLine(); ImGui::TextDisabled("%s", saveNote.c_str()); }
     const float tableH = std::max(110.f * gUi, ImGui::GetContentRegionAvail().y * 0.55f);
     if (ImGui::BeginTable("##sfxlog", 8, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_Resizable | ImGuiTableFlags_SizingFixedFit, ImVec2(0, tableH))) {
         ImGui::TableSetupScrollFreeze(0, 1);
