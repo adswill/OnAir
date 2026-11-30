@@ -149,6 +149,18 @@ inline double edgeWidthHz(int kind, double d, double ssbLowCut) {
 // The wheel over the VFO: n notches move it n steps from the nearest step (the same rule as the wheel tuning of #409)
 inline double wheelTuneHz(double hz, int n, double stepHz) { return stepHz > 0 ? snapHz(hz, stepHz) + n * stepHz : hz; }
 
+// The RIT readout: the channel offset from the dial, beside Centre ("" at 0; "+120 Hz", "-1.5 kHz" from 1 kHz up)
+inline std::string offsetText(double hz) {
+    const long r = std::lround(hz);
+    if (r == 0) return "";
+    const long a = r < 0 ? -r : r;
+    const char* sign = r < 0 ? "-" : "+";
+    char b[32];
+    if (a >= 1000) std::snprintf(b, sizeof b, "%s%.1f kHz", sign, a / 1000.0);
+    else std::snprintf(b, sizeof b, "%s%ld Hz", sign, a);
+    return b;
+}
+
 // ---- Auto demodulator (off by default): the demodulator and the filter for the tuned frequency, from the band plan's service of the band
 // there ("fm", "am", "air", "pmr", "marine", "ham", ...; docs/band-plans.md) or, with no plan band, from builtInService(). The demodulator
 // numbers are dect2::GeneralDemod's (core/include/dect2/general/general_rx.h): 0 NFM, 1 WFM, 2 AM, 3 USB, 4 LSB, 5 CW.
