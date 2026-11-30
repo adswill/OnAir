@@ -209,6 +209,7 @@ int main() {
                     CHECK(count(t, "SYNC") == 1, "ELRS SF%d inv %d: %d SYNC (%llu preambles, %llu bad)", sf, inv, count(t, "SYNC"), (unsigned long long)t.loraPreambles, (unsigned long long)t.blocksBad);
                     int rcSeen = count(t, "RC or link stats");
                     CHECK(rcSeen == 1, "ELRS SF%d inv %d phrase %d: %d RC frames", sf, inv, phrase, rcSeen);
+                    CHECK(t.elrsValid >= 2, "ELRS SF%d inv %d phrase %d: %llu valid packets counted", sf, inv, phrase, (unsigned long long)t.elrsValid);
                     for (const auto& f : t.frames) if (f.type == "RC or link stats") CHECK((f.detail.find("ch1") != std::string::npos) == phrase, "ELRS channels shown only with the phrase: %s", f.detail.c_str());
                 }
     }

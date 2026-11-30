@@ -98,6 +98,7 @@ struct RcLinkReceiver::Impl {
 
     RcTelemetry tel;
     uint64_t seq = 0;
+    RateRing elrsRate;                // valid ExpressLRS packets per second (stream time)
 
     void addFrame(const Decoded& d, double freqHz, float snr, const uint8_t* raw, size_t n) {
         std::lock_guard<std::mutex> g(m);
@@ -130,6 +131,8 @@ struct RcLinkReceiver::Impl {
         dev->lastType = d.type;
         dev->lastDetail = d.detail;
         if (d.hasPos) { dev->hasPos = true; dev->lat = d.lat; dev->lon = d.lon; dev->altM = d.altM; }
+        if (d.hasVolt) { tel.mavVoltN++; tel.mavVoltV = d.voltV; }
+        if (d.hasAlt) { tel.mavAltN++; tel.mavAltM = d.relAltM; }
         tel.blocksOk++;
         tel.state = 2;
         tel.snrDb = snr;
@@ -424,8 +427,9 @@ struct RcLinkReceiver::Impl {
                     else { std::lock_guard<std::mutex> g(m); tel.blocksBad++; }
                 } else {
                     const Decoded d = elrsParse(fr.payload.data(), fr.payload.size(), elrs);
-                    if (d.ok) addFrame(d, fq, (float)fr.snrDb, fr.payload.data(), fr.payload.size());
-                    else { std::lock_guard<std::mutex> g(m); tel.blocksBad++; }
+                    const double at = fs > 0 ? (double)nIn / fs : 0;
+                    if (d.ok) { addFrame(d, fq, (float)fr.snrDb, fr.payload.data(), fr.payload.size()); std::lock_guard<std::mutex> g(m); tel.elrsValid++; elrsRate.count(at); }
+                    else { std::lock_guard<std::mutex> g(m); tel.blocksBad++; tel.elrsInvalid++; }
                 }
             }
             o.frames.clear();
@@ -445,6 +449,7 @@ struct RcLinkReceiver::Impl {
         tel.inputRate = fs;
         tel.protocols = protocols;
         tel.phraseSet = !phrase.empty();
+        tel.elrsPerSec = elrsRate.series(tel.timeSec);
         seq++;
         tel.seq = seq;
     }
@@ -467,6 +472,9 @@ void RcLinkReceiver::clearResults() {
     std::lock_guard<std::mutex> g(p_->m);
     p_->tel.frames.clear(); p_->tel.devices.clear();
     p_->tel.blocksOk = p_->tel.blocksBad = p_->tel.bursts = 0;
+    p_->tel.elrsValid = p_->tel.elrsInvalid = p_->tel.mavVoltN = p_->tel.mavAltN = 0;
+    p_->tel.elrsPerSec.clear();
+    p_->elrsRate.clear();
     p_->tel.state = 0;
     p_->seq++;
 }
