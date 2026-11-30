@@ -4977,7 +4977,6 @@ Adds the talkgroup, or replaces the name when the number is already in the list	
 Adds this radio to the public list at web.on-air.dev. Never sent: listener addresses or what anyone listens to.	把此电台加入 web.on-air.dev 的公开列表。从不发送：听众地址或任何人收听的内容。
 Adjacent site	相邻台站
 Adjust (bytes)	调整（字节）
-Advanced (step, dwell, threshold, floor, recording)	高级（步进、驻留、阈值、底噪、录音）
 Advanced network output (address, port, TTL, RTP, HTTP server, multicast adapter)	高级网络输出（地址、端口、TTL、RTP、HTTP 服务器、组播适配器）
 Advanced parameters	高级参数
 Advanced##adv	高级##adv
