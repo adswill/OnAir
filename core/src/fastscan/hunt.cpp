@@ -38,6 +38,8 @@ const std::vector<HuntTarget>& huntTargets() {
         {"flex",   "FLEX",              12500,  12500,  1600,  0.12},
         {"tetra",  "TETRA",             25000,  25000,  18000, 0.12},
         {"dpmr",   "dPMR",              6250,   6250,   2400,  0.12},
+        {"ble",    "Bluetooth LE",      2000000, 2000000, 1000000, 0.30},   // advertising: 1 Mbit/s GFSK, one access address per event
+        {"adsb",   "ADS-B",             2000000, 2000000, 2000000, 0.20},   // 1090 MHz pulse position: one 0.5 us chip per sample at 2 Msps
     };
     return v;
 }
@@ -174,6 +176,12 @@ SyncSpec syncSpec(const std::string& id) {
         for (int i = 0; i < dpmr::kFsLong; i++) p.push_back(dpmr::kFs1[i]);
         s.pats.push_back(p);
         s.minR = 0.93; s.period = 192; s.minHits = 2;
+    } else if (id == "ble") {   // advertising access address 0x8E89BED6, sent least significant bit first, 1 Mbit/s
+        std::vector<double> p;
+        for (unsigned byte : {0xD6u, 0xBEu, 0x89u, 0x8Eu})
+            for (int b = 0; b < 8; b++) p.push_back(((byte >> b) & 1) ? 1 : -1);
+        s.pats.push_back(p);
+        s.minR = 0.9; s.period = 0; s.minHits = 1;
     } else {   // nxdn: the 20-bit frame sync word 0xCDF59
         s.pats.push_back(levels(0xCDF59ULL, 10));
         s.minR = 0.95; s.period = 192; s.minHits = 2;
@@ -366,6 +374,51 @@ Proof proveHdlc(const HuntTarget& t, const cf32* iq, size_t n, double rate, doub
     pr.what = b;
     return pr;
 }
+
+// ADS-B (1090 MHz, pulse position): the 8 us preamble 1010000101000000 in 0.5 us chips. The chip power is summed over each chip's samples
+// and each 16-chip window scores P / (P + Q): the power in the four pulse chips over the whole window. Noise alone gives about 0.25 (a
+// Beta(4,12)), so a hit needs 0.8. Two hits in one sample phase prove the mode; one hit at 0.95 (a strong preamble) proves it alone.
+Proof proveAdsb(const HuntTarget& t, const cf32* iq, size_t n, double rate, double offHz) {
+    Proof pr;
+    static const int kPre[16] = {1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0};
+    const int d = std::max(1, (int)(rate / t.symRate));
+    const double rOut = rate / d, sps = rOut / t.symRate;   // sps: samples per chip
+    const auto z = channel(iq, n, rate, offHz, d);
+    if (z.size() < (size_t)(sps * 64)) { pr.what = "too few samples"; return pr; }
+    std::vector<double> pw(z.size());
+    for (size_t i = 0; i < z.size(); i++) pw[i] = std::norm(z[i]);
+    int bestHits = 0;
+    bool strong = false;
+    double best = 0;
+    for (int k = 0; k < 8; k++) {
+        std::vector<double> ch;   // chip powers at this sample phase
+        for (double s0 = sps * k / 8.0; s0 + sps <= (double)pw.size(); s0 += sps) {
+            const size_t a = (size_t)s0, b = std::max(a + 1, std::min(pw.size(), (size_t)(s0 + sps)));
+            double acc = 0;
+            for (size_t j = a; j < b; j++) acc += pw[j];
+            ch.push_back(acc / (double)(b - a));
+        }
+        int hits = 0;
+        for (size_t i = 0; i + 16 <= ch.size(); i++) {
+            double P = 0, Q = 0;
+            for (int c = 0; c < 16; c++) (kPre[c] ? P : Q) += ch[i + c];
+            const double sc = P + Q > 0 ? P / (P + Q) : 0;
+            best = std::max(best, sc);
+            if (sc >= 0.8) {
+                hits++;
+                if (sc >= 0.95) strong = true;
+                i += 15;   // the rest of this preamble
+            }
+        }
+        bestHits = std::max(bestHits, hits);
+    }
+    pr.ok = bestHits >= 2 || strong;
+    pr.score = std::min(best, 1.0);
+    char b[96];
+    snprintf(b, sizeof b, "%s preamble hits=%d score=%.2f", t.name.c_str(), bestHits, best);
+    pr.what = b;
+    return pr;
+}
 }  // namespace
 
 // "any": every registered proof in registry order (the learned order is not wired yet); the first that proves holds, else the best score
@@ -386,6 +439,7 @@ Proof proveTarget(const HuntTarget& t, const cf32* iq, size_t n, double rate, do
     if (t.id == "pocsag") pr = provePocsag(t, iq, n, rate, offHz);
     else if (t.id == "am") pr = proveAm(t, iq, n, rate, offHz);
     else if (t.id == "aprs" || t.id == "ais") pr = proveHdlc(t, iq, n, rate, offHz);
+    else if (t.id == "adsb") pr = proveAdsb(t, iq, n, rate, offHz);
     else pr = proveSync(t, iq, n, rate, offHz);
     if (pr.ok) pr.mode = t.id;
     return pr;
