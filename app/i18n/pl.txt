@@ -3968,3 +3968,132 @@ Time display	Wyświetlanie czasu
 Show times in UTC or in this computer's local time, with or without the zone label.	Pokazuj czasy w UTC lub w czasie lokalnym tego komputera, z etykietą strefy lub bez.
 Aircraft units	Jednostki lotnicze
 ADS-B, Mode A/C and HFDL: aviation units (knots, feet, nautical miles) or metric (km/h or m/s, metres, km). Only what is shown and exported changes; the feeds stay in aviation units.	ADS-B, Mode A/C i HFDL: jednostki lotnicze (węzły, stopy, mile morskie) lub metryczne (km/h lub m/s, metry, km). Zmienia się tylko to, co pokazane i eksportowane; kanały zostają w jednostkach lotniczych.
+Aviation (kt, ft, nm)|Metric	Lotnicze (kt, ft, nm)|Metryczne
+Metric speed	Prędkość metryczna
+km/h or m/s, when the aircraft units are metric.	km/h lub m/s, gdy jednostki samolotów są metryczne.
+Previews of the looks	Podglądy wyglądu
+Hover a colour palette, layout, font look, text size or waterfall colour map (in Settings and the View menu) to see a small picture of the interface with it. Nothing changes until you pick one.	Najedź na schemat kolorów, układ, wygląd czcionki, rozmiar tekstu lub mapę kolorów wodospadu (w Ustawieniach i menu Widok), aby zobaczyć mały podgląd interfejsu. Nic się nie zmieni, dopóki nie wybierzesz.
+Mouse wheel action	Działanie kółka myszy
+Without modifiers, choose whether the wheel tunes by the step on the VFO band and zooms elsewhere, always tunes, or always zooms. Ctrl and Shift retain their usual zoom actions.	Bez klawiszy modyfikujących wybierz, czy kółko stroi o krok na pasku VFO, a poza nim przybliża, zawsze stroi albo zawsze przybliża. Ctrl i Shift zachowują zwykłe działania przybliżania.
+tune on VFO band else zoom|tune only|zoom only	strój na pasku VFO, inaczej zoom|tylko strój|tylko zoom
+Waterfall colours	Kolory wodospadu
+The colour map of the waterfall.	Mapa kolorów wodospadu.
+Waterfall range follows the noise floor	Zakres wodospadu podąża za szumem
+The intensity range tracks the noise so weak signals show.	Zakres natężenia podąża za szumem, aby było widać słabe sygnały.
+Waterfall contrast curve	Krzywa kontrastu wodospadu
+Below 1 lifts weak signals.	Poniżej 1 podbija słabe sygnały.
+Waterfall colour intensity	Nasycenie kolorów wodospadu
+How vivid the waterfall colours are, apart from the level range: 0 is grey, 1 the map as it is, 2 twice as saturated.	Jak żywe są kolory wodospadu, poza zakresem poziomów: 0 to szary, 1 mapa taka, jaka jest, 2 dwa razy bardziej nasycona.
+Waterfall brightness	Jasność wodospadu
+Shifts every level.	Przesuwa wszystkie poziomy.
+Waterfall contrast	Kontrast wodospadu
+Stretches the levels.	Rozciąga poziomy.
+Clock time on the waterfall	Czas zegarowy na wodospadzie
+Label rows with the clock time instead of seconds ago.	Opisuj wiersze godziną zegarową zamiast sekund temu.
+Average slow rows	Uśredniaj wolne wiersze
+A slow waterfall shows the average of the frames in between, not the highest level.	Wolny wodospad pokazuje średnią z ramek pomiędzy, a nie najwyższy poziom.
+Waterfall time smoothing (seconds)	Wygładzanie czasu wodospadu (sekundy)
+Averages each waterfall row with the rows before it. 0 (default) shows every spectrum frame as it is, with no smoothing in time; higher values smooth the noise but smear short bursts over several rows.	Uśrednia każdy wiersz wodospadu z poprzednimi. 0 (domyślnie) pokazuje każdą ramkę widma bez zmian, bez wygładzania w czasie; większe wartości wygładzają szum, ale rozmazują krótkie impulsy na kilka wierszy.
+Waterfall noise reduction	Redukcja szumu wodospadu
+A 2D smoothing of the waterfall.	Dwuwymiarowe wygładzanie wodospadu.
+Spectrum range follows the noise floor	Zakres widma podąża za szumem
+The dB range of the spectrum follows the view.	Zakres dB widma dopasowuje się do widoku.
+Levels in dB per Hz	Poziomy w dB na Hz
+The noise floor stays put when the FFT size changes. Off: dB per bin.	Poziom szumu zostaje w miejscu przy zmianie rozmiaru FFT. Wyłączone: dB na kanał.
+Show dBm instead of dBFS	Pokaż dBm zamiast dBFS
+Levels as dBm where the radio is calibrated.	Poziomy w dBm tam, gdzie radio jest skalibrowane.
+Fill under the spectrum line	Wypełnij pod linią widma
+Colour the area under the spectrum line.	Koloruj obszar pod linią widma.
+Show the grid lines behind the spectrum.	Pokaż linie siatki za widmem.
+Mark the strongest peaks on the spectrum.	Zaznacz najsilniejsze szczyty na widmie.
+Level readout at the cursor	Odczyt poziomu przy kursorze
+Show the level and frequency under the mouse pointer.	Pokaż poziom i częstotliwość pod kursorem myszy.
+Spectrum line thickness	Grubość linii widma
+How thick the spectrum line is drawn.	Jak gruba jest linia widma.
+Spectrum averaging (seconds)	Uśrednianie widma (sekundy)
+Time constant of the averaged trace. 0 shows the raw frames.	Stała czasowa uśrednionego śladu. 0 pokazuje surowe ramki.
+Max-hold fall (dB per second)	Spadek linii maksimum (dB na sekundę)
+How fast the max-hold line falls. 0 keeps it until reset.	Jak szybko spada linia maksimum. 0 trzyma ją do resetu.
+Bins of the spectrum. Automatic picks 8192 to 32768 from the sample rate; more bins show finer detail and cost more CPU.	Kanały widma. Automatycznie wybiera 8192 do 32768 z częstotliwości próbkowania; więcej kanałów pokazuje drobniejsze szczegóły i zużywa więcej procesora.
+Automatic|4096|8192|16384|32768|65536|131072|262144	Automatycznie|4096|8192|16384|32768|65536|131072|262144
+Waterfall speed	Szybkość wodospadu
+Rows per second. Every frame (default) is about 30; slower rows each keep the highest level of the frames in between.	Wiersze na sekundę. Każda ramka (domyślnie) to około 30; wolniejsze wiersze zachowują najwyższy poziom ramek pomiędzy.
+Every frame|60 rows/s|10 rows/s|5 rows/s|2 rows/s|1 row/s|1 row per 10 s|1 row per minute	Każda ramka|60 wierszy/s|10 wierszy/s|5 wierszy/s|2 wiersze/s|1 wiersz/s|1 wiersz na 10 s|1 wiersz na minutę
+Max-hold line	Linia maksimum
+A second line that keeps the highest level, falling at the rate above.	Druga linia, która trzyma najwyższy poziom, opadając z szybkością powyżej.
+Min-hold line	Linia minimum
+A line under the signals at the lowest level (the noise floor).	Linia pod sygnałami na najniższym poziomie (poziomie szumu).
+A line at the noise floor with its level.	Linia na poziomie szumu z jego wartością.
+Station names on the spectrum	Nazwy stacji na widmie
+Names from the band plan, the frequency database, FM, DAB, DVB and the memories on the spectrum and the waterfall.	Nazwy z planu pasm, bazy częstotliwości, FM, DAB, DVB i pamięci na widmie i wodospadzie.
+Spectrum line colour	Kolor linii widma
+The colour of the spectrum line. The colour-blind safe ones read for everybody.	Kolor linii widma. Kolory bezpieczne dla daltonistów czytelne są dla wszystkich.
+Soft white|Amber|Green|Cyan|Yellow|Orange (CB safe)|Sky blue (CB safe)|Pink|Light blue|Pale cyan|Pale steel	Miękka biel|Bursztynowy|Zielony|Cyjan|Żółty|Pomarańczowy (bezpieczny dla CB)|Błękit nieba (bezpieczny dla CB)|Różowy|Jasnoniebieski|Blady cyjan|Blada stal
+Max-hold line colour	Kolor linii maksimum
+The usual grey, or one of the line colours.	Zwykły szary albo jeden z kolorów linii.
+Grey (default)|Soft white|Amber|Green|Cyan|Yellow|Orange (CB safe)|Sky blue (CB safe)|Pink|Light blue|Pale cyan|Pale steel	Szary (domyślnie)|Miękka biel|Bursztynowy|Zielony|Cyjan|Żółty|Pomarańczowy (bezpieczny dla CB)|Błękit nieba (bezpieczny dla CB)|Różowy|Jasnoniebieski|Blady cyjan|Blada stal
+Smooth the spectrum line	Wygładź linię widma
+Mild smoothing passes over the line; As the look keeps the look's own choice.	Łagodne wygładzanie linii; Jak wygląd zachowuje wybór wyglądu.
+As the look|Off|1|2|3|4	Jak wygląd|Wyłączone|1|2|3|4
+Frequency scale	Skala częstotliwości
+Frequencies, or offsets from the tuned frequency.	Częstotliwości albo przesunięcia od strojonej częstotliwości.
+As the look|Frequencies|Offsets from the tuned frequency	Jak wygląd|Częstotliwości|Przesunięcia od strojonej częstotliwości
+Scale text size	Rozmiar tekstu skali
+Size of the scale numbers, times the look's own.	Rozmiar liczb skali, razy wartość wyglądu.
+The wheel zoom eases in over a few frames. Off: it jumps.	Zoom kółkiem wchodzi płynnie przez kilka klatek. Wyłączone: skacze.
+Waterfall floor below the noise (dB)	Dno wodospadu poniżej szumu (dB)
+With the range following the noise floor: how far under the noise the darkest colour sits.	Przy zakresie podążającym za szumem: jak daleko pod szumem leży najciemniejszy kolor.
+Waterfall range (dB)	Zakres wodospadu (dB)
+With the range following the noise floor: from the darkest to the brightest colour.	Przy zakresie podążającym za szumem: od najciemniejszego do najjaśniejszego koloru.
+Default range: bottom (dB)	Domyślny zakres: dół (dB)
+Where the spectrum's scale starts after Reset and the range key (Ctrl+Home by default).	Od czego zaczyna się skala widma po Resecie i klawiszu zakresu (domyślnie Ctrl+Home).
+Default range: top (dB)	Domyślny zakres: góra (dB)
+Where the spectrum's scale ends after Reset and the range key.	Gdzie kończy się skala widma po Resecie i klawiszu zakresu.
+Range keys step (dB)	Krok klawiszy zakresu (dB)
+How far the range keys (Ctrl+Up and Ctrl+Down by default) move the scale.	O ile klawisze zakresu (domyślnie Ctrl+Góra i Ctrl+Dół) przesuwają skalę.
+Spectrum click	Kliknięcie na widmie
+Retune the radio or only move the decode offset (sticky LO).	Przestrój radio albo tylko przesuń offset dekodowania (stały LO).
+Click centres the radio	Kliknięcie centruje radio
+A click on the spectrum puts the radio centre there.	Kliknięcie na widmie ustawia tam środek radia.
+Tune: press on the spectrum or waterfall to tune there and drag to keep tuning, Shift or Ctrl for fine steps; drag the frequency scale, right- or middle-drag, or the wheel over the scale to pan. Pan: a drag moves the view and a click tunes (the old OnAir).	Strój: naciśnij na widmie lub wodospadzie, aby stroić tam, i przeciągnij, aby stroić dalej; Shift lub Ctrl dla drobnych kroków; przeciągnij skalę częstotliwości, prawym lub środkowym przyciskiem, albo kółkiem nad skalą, aby przesuwać. Przesuwanie: przeciąganie przesuwa widok, a kliknięcie stroi (dawny OnAir).
+Dragging the band moves the tuned frequency	Przeciąganie pasma przesuwa strojoną częstotliwość
+When you drag the view past the edge of the band, the tuned frequency moves with the radio. Off: only the radio centre moves.	Gdy przeciągasz widok za krawędź pasma, strojona częstotliwość idzie za radiem. Wyłączone: rusza się tylko środek radia.
+Click snaps to a multiple of (Hz)	Kliknięcie przyciąga do wielokrotności (Hz)
+0 uses the mode's own step.	0 używa własnego kroku trybu.
+Measure the channel width by itself	Mierz szerokość kanału osobno
+The engine measures the width and switches (DVB).	Silnik mierzy szerokość i przełącza się (DVB).
+Automatic gain	Automatyczne wzmocnienie
+The radio's gain is set by itself (Auto in the gain control); off: the gains you set.	Wzmocnienie radia ustawia się samo (Auto w sterowaniu wzmocnieniem); wyłączone: wzmocnienia, które ustawisz.
+Remove the DC spike	Usuń szpilkę DC
+Takes the centre spike of the radio out of the samples.	Usuwa centralną szpilkę radia z próbek.
+Correct IQ imbalance	Koryguj niezrównoważenie IQ
+Removes the mirror image a radio's IQ imbalance makes.	Usuwa lustrzany obraz, który tworzy niezrównoważenie IQ radia.
+Tune off-centre by itself	Strój poza środkiem samodzielnie
+Keeps the wanted signal away from the radio's centre spike.	Trzyma pożądany sygnał z dala od centralnej szpilki radia.
+Notch fixed spurs	Wytnij stałe zakłócenia
+Finds carriers that never move (the radio's own) and removes them.	Znajduje nośne, które się nie ruszają (własne radia), i je usuwa.
+Cuts short pulses (ignition, power lines).	Tnie krótkie impulsy (zapłon, linie zasilające).
+Noise blanker threshold	Próg tłumika impulsów
+Times the mean level that counts as a pulse. Lower cuts more.	Mnożnik średniego poziomu uznawanego za impuls. Niższy tnie więcej.
+Noise blanker width (us)	Szerokość tłumika impulsów (us)
+How long each cut is.	Jak długie jest każde cięcie.
+Video pop-out stays on top	Wideo w osobnym oknie zawsze na wierzchu
+The pop-out video window stays above other windows.	Okno wideo w osobnym oknie zostaje nad innymi oknami.
+Show subtitles	Pokaż napisy
+Subtitles of the video modes, when the station sends them.	Napisy trybów wideo, gdy stacja je wysyła.
+TV sound speakers	Głośniki dźwięku TV
+Automatic plays 5.1 or 7.1 TV sound (Dolby Digital, Dolby Digital Plus, the bed of Dolby Atmos) on as many speakers as the output device has, and mixes it to stereo otherwise. Or always stereo, stereo with Dolby Surround (Lt/Rt) matrix for a surround decoder, 5.1 or 7.1.	Automatycznie odtwarza dźwięk TV 5.1 lub 7.1 (Dolby Digital, Dolby Digital Plus, podkład Dolby Atmos) na tylu głośnikach, ile ma urządzenie wyjściowe, a w innym razie miksuje do stereo. Albo zawsze stereo, stereo z matrycą Dolby Surround (Lt/Rt) dla dekodera przestrzennego, 5.1 lub 7.1.
+Automatic (the device's speakers)|Stereo|Stereo, Dolby Surround (Lt/Rt)|5.1|7.1	Automatycznie (głośniki urządzenia)|Stereo|Stereo, Dolby Surround (Lt/Rt)|5.1|7.1
+Pass Dolby audio through to my receiver (bitstream, experimental)	Przepuszczaj dźwięk Dolby do mojego odbiornika (strumień bitów, eksperymentalne)
+Sends Dolby Digital and Dolby Digital Plus (with its Dolby Atmos) untouched over HDMI or optical to an AV receiver or soundbar, which decodes it: OnAir decodes nothing. Works only with devices that accept a bitstream; a laptop's own speakers cannot take it. Not tested on real hardware yet. The volume is then set on the receiver.	Wysyła Dolby Digital i Dolby Digital Plus (z Dolby Atmos) nietknięte przez HDMI lub optykę do amplitunera lub soundbara, który je dekoduje: OnAir niczego nie dekoduje. Działa tylko z urządzeniami przyjmującymi strumień bitów; głośniki laptopa go nie przyjmą. Jeszcze nietestowane na prawdziwym sprzęcie. Głośność ustawia się wtedy na odbiorniku.
+Output device	Urządzenie wyjściowe
+The sound output for every mode that has not picked its own in its Audio pop-up. Default: the system's.	Wyjście dźwięku dla każdego trybu, który nie wybrał własnego w swoim oknie Audio. Domyślnie: systemowe.
+Audio AGC for new modes	Automatyczne AGC dla nowych trybów
+The audio level control a mode starts with the first time you use it. Each mode keeps its own after that.	Regulacja poziomu audio, z jaką tryb startuje za pierwszym użyciem. Potem każdy tryb ma własną.
+Off|Fast|Slow	Wyłączone|Szybkie|Wolne
+Squelch for new modes	Szelest dla nowych trybów
+The squelch a mode starts with the first time you use it: off, by level, or by speech-to-noise.	Tłumik startowy trybu przy pierwszym użyciu: wyłączony, według poziomu lub według stosunku mowy do szumu.
+Off|Level|Speech to noise	Wyłączony|Poziom|Mowa do szumu
+Squelch opens at (dB)	Szelest otwiera się przy (dB)
+Level squelch: dBFS. Speech to noise: dB.	Szelest poziomowy: dBFS. Mowa do szumu: dB.
+FM bass (dB)	Basy FM (dB)
