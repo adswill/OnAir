@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
 #include "dect2/tetra/tetra_sds.h"
+#include "dect2/tetra/tetra_sdstext.h"
 #include "dect2/common/diag.h"
 #include <algorithm>
 #include <cmath>
@@ -231,9 +232,12 @@ bool parseSdsData(const Bits& b, SdsMsg& o) {
                 else { o.text = lip.source; }
             }
         } else if ((o.pid == 0x02 || o.pid == 0x09) && rest >= 8) {
-            take(b, p, 8);   // text coding scheme: only 8 bit ISO 8859-1 is read as text here
+            const int tcs = (int)(take(b, p, 8) & 0x7F);   // reserved bit, then the text coding scheme (table 29.29)
             std::string t;
-            for (size_t i = 0; i + 8 <= rest - 8; i += 8) { const char c = (char)take(b, p, 8); t += c >= 32 || c == '\n' ? c : '.'; }
+            if (!decodeSdsText(b, p, rest - 8, tcs, t)) {  // a scheme not decoded here: the bytes as hex
+                t = "coding " + std::to_string(tcs) + ", hex";
+                for (size_t i = 0; i + 8 <= rest - 8; i += 8) { char h[4]; snprintf(h, sizeof h, " %02X", (unsigned)take(b, p, 8)); t += h; }
+            }
             o.kind = "text"; o.text = t;
             decoded = true;
         }
