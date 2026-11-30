@@ -626,6 +626,47 @@ void sib7Read(BitReader& r, LteSib7& s) {
     if (ext) r.skipExtensions();
 }
 
+// SIB14 (36.331 SystemInformationBlockType14-r11, spec line 18144). The eab-PerRSRP-r15 addition is read; any other addition is skipped.
+void eabConfigRead(BitReader& r, LteEabConfig& e) {
+    e.category = r.range(0, 2);       // ENUMERATED {a, b, c}
+    e.barring = (int)r.u(10);         // BIT STRING (SIZE (10)), AC 0 leftmost
+}
+
+void sib14Read(BitReader& r, LteSib14& s) {
+    const bool ext = r.bit();
+    const bool hasParam = r.bit(), hasLate = r.bit();
+    if (hasParam) {
+        if (!r.bit()) {                // CHOICE index 0: eab-Common
+            s.hasCommon = true;
+            eabConfigRead(r, s.common);
+        } else {                       // CHOICE index 1: eab-PerPLMN-List, SIZE (1..maxPLMN-r11), maxPLMN-r11 = 6
+            s.hasPerPlmn = true;
+            const int n = r.range(1, 6);
+            s.perPlmn.assign(r.ok() ? (size_t)n : 0, LteEabPlmn());
+            for (auto& p : s.perPlmn) {
+                if (!r.ok()) break;
+                p.present = r.bit();   // eab-Config OPTIONAL in EAB-ConfigPLMN-r11
+                if (p.present) eabConfigRead(r, p.cfg);
+            }
+        }
+    }
+    if (hasLate) { const size_t len = octetLen(r); r.skip(len * 8); }
+    if (ext) {                         // extension additions: normally small length, presence bitmap, one open type per present addition
+        if (r.bit()) r.fail();
+        const int n = (int)r.u(6) + 1;
+        std::vector<bool> pres((size_t)n);
+        for (int i = 0; i < n; i++) pres[(size_t)i] = r.bit();
+        for (int i = 0; i < n && r.ok(); i++) {
+            if (!pres[(size_t)i]) continue;
+            const size_t len = octetLen(r);
+            const size_t start = r.pos();
+            if (i == 0 && len > 0 && r.bit()) s.perRsrp = (int)r.u(2);   // eab-PerRSRP-r15: ENUMERATED {thresh0..thresh3}
+            const size_t used = r.pos() - start;
+            if (used < len * 8) r.skip(len * 8 - used);
+        }
+    }
+}
+
 } // namespace
 
 bool lteParseBcch(const Bits& msg, LteBcch& out) {
@@ -660,6 +701,10 @@ bool lteParseBcch(const Bits& msg, LteBcch& out) {
                 LteSib13 t;
                 sib13Read(in, t);
                 if (in.ok() && in.pos() <= start + len * 8) { out.sib13 = t; out.has13 = true; }
+            } else if (sib == 14) {
+                LteSib14 t;
+                sib14Read(in, t);
+                if (in.ok() && in.pos() <= start + len * 8) { out.sib14 = t; out.has14 = true; }
             } else if (sib == 16) {
                 LteSib16 t;
                 sib16Read(in, t);
