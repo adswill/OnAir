@@ -4641,3 +4641,146 @@ writing...
 Batch export
 Sweep one parameter over a list and write one file per value. Key: a parameter key (wpm, baudIdx, kind, toneHz, ... or an advanced key such as am.depth), or impair.snr / impair.cfo. Values: 10, 20, 30 or first:last:step.
 pick
+Values
+Not a valid list (at most 200 values).
+%zu files, about %s in all
+Export batch
+Stop##batch
+TX studio
+A bench for signals: nothing here is transmitted and no radio is used. To send a signal on air, use the Transmit panel (it stays behind Arm, your licence and the band plan).
+Open the Transmit panel
+updating...
+settings changed
+Update when a setting changes
+(a wide signal is slow to make: turn this off and use Generate)
+Generate
+The length was cut at the sample limit (24 M samples).
+Measurements
+Decoder check
+Save and batch
+External PTT: the chosen rig is not in the radio list any more; sending without it.
+You are also responsible for your hardware: overdriving the output, an amplifier left on or a long duty cycle can damage the radio.
+One rule: while you transmit, and for 10 minutes after, nothing is uploaded to the OnAir map server, and nothing you transmitted in the last 24 hours (callsign, MMSI, ICAO address) is uploaded. Decoding on your screen goes on.
+Thank you to our supporters:
+Nothing was changed. You can try again, or take the package from the release page.
+Release page##updfail
+Downloaded and checked against its SHA-256. OnAir does not install packages by itself: run this in a terminal.
+Copy command
+Release page##manual
+Then start OnAir again.
+Download and check
+Release page##avail
+GitHub is hard to reach from some networks in China: keep the update source on Automatic and turn on 'Use the mirror when GitHub cannot be reached', so update checks and downloads keep working.
+Clear all##clearall
+What the link offers. The bitrate is what has to be carried: the generator's TS mux rate unless you untick it. The bandwidth is the room you have on the spectrum (a channel, a band-plan segment). The C/N is the ratio of the carrier to the noise you see on the spectrum analyser, in the same bandwidth as the signal.
+The mode with the smallest bandwidth that carries the bitrate at this C/N, over all systems and with the parameters set in their blocks; between modes of the same bandwidth, the one with the most C/N margin. Set parameters in a block (or the bandwidth) to steer it, e.g. to a system your receiver has.
+Bitrate
+The generator's TS mux rate
+No mode has these parameters.
+The C/N is too low: these parameters need at least
+No mode with these parameters carries the bitrate within the bandwidth.
+Any
+All on Any
+Spectral efficiency
+Available modes
+Max Mbit/s
+Mbit/s
+Margin dB
+Most optimal mode
+No mode carries this bitrate within this bandwidth at this C/N. Allow more bandwidth, a lower bitrate or a better C/N, or leave more parameters on Any.
+Capacity in the bandwidth
+Capacity
+C/N needed
+C/N margin
+Modes per system
+Still picture
+Test generator
+RTMP server (OBS Studio)
+Colour bars
+Grey ramp
+Test tone (1 kHz)
+Sound of the video file / stream
+Your own sound file / folder
+MPEG-TS file (.ts)
+UDP stream
+RTP stream
+Transmitter (OnAir TX)
+Stretch
+Letterbox
+Crop
+Video only
+Video + audio
+Video + multiple audio tracks
+CBR
+Constrained VBR
+VBR / CRF
+I-only
+Baseline
+Main
+High
+Left to right
+Right to left
+Transport stream
+What is encoded. Camera: a webcam or an HDMI / SDI capture card, opened only when you press Start. Still picture: one image sent as a continuous stream (a test card, a slide). Video file: any file FFmpeg can read, played from the start and looped when the length is longer. Test generator: a copy of the transmitter's own moving test picture (the test transport stream the DVB-T2 T2Generator carries in its real PLP). RTMP server: OBS Studio, on this PC or another one on the network, streams its picture and sound to OnAir; nothing else needs to be installed. Put a callsign or other text on it with the Preview tab.
+The cameras and capture cards found when this window opened. Press Refresh after plugging one in.
+A PNG, JPEG, BMP or other picture. It is scaled to the resolution below with the picture fit you choose.
+The length below follows the file when you choose it. Picture and sound are decoded in step, so a file is encoded faster than real time when the output is a .ts file.
+RTMP address
+Pattern
+The test generator's picture. Test card: colour bars, a moving sweep and a chequerboard with a bouncing ball, so motion and lost packets are easy to see. Colour bars and Grey ramp: still pictures to check colours and levels. A white bar grows along the bottom once a second.
+Picture fit
+When the source has another shape than the output (a 4:3 camera in a 16:9 picture). Stretch: fill the picture, shapes look wider or narrower. Letterbox: keep the whole source, with black bars. Crop: fill the picture and cut the edges.
+What the audio tracks carry. The test tone (1 kHz at -20 dBFS) is handy to check a receiver's sound. The sound of the video file or of the RTMP stream is only there with a video file or the RTMP server as input. Silence still makes a valid audio track.
+The sound input to use. It is opened only when you press Start.
+FFmpeg arguments
+Extra options for the video encoder, written like on the ffmpeg command line: -preset slow -tune zerolatency -x264-params keyint=50. They are passed to the encoder as a list of options, never through a shell, and they win over the settings above. Options that would change the input, output, container, codec, filters or hardware set-up (-i, -f, -c, -vf, -map, -hwaccel ...) are refused. An option the encoder does not know is reported under the picture after starting. Audio options are not taken.
+Name for the transmitter
+The transmitter reads this generator's stream by this name. Several generators can run at once (the tabs at the top); each has its own name: generator:1, generator:2 ...
+Where the .ts file is written. An existing file is replaced.
+The PC that receives the stream (unicast, e.g. 192.168.1.20) or a multicast group (239.0.0.0 to 239.255.255.255) that any PC on the network can join. Port 5000 unless you change it. 127.0.0.1 is this PC.
+TTL
+Multicast only: how many routers the stream may cross. 1 keeps it on this network.
+How long the .ts file is. One minute for a still picture unless you change it; the file's own length for a video. A stream has no length: it runs until you press Stop.
+TS content
+Which streams go into the transport stream. Audio uses part of the capacity. Multiple audio tracks carry the same sound on their own PIDs, to test receivers that offer a language choice.
+Audio tracks
+How many audio tracks, each at the audio bitrate below.
+Rate control
+CBR: a constant rate, predictable, what a broadcast link needs. Constrained VBR: the rate varies with the scene up to 1.5 times the bitrate, so the mux rate needs headroom for the peaks. VBR / CRF: a constant quality instead of a rate (x264 and x265 only), capped at twice the bitrate.
+Video bitrate
+More bitrate generally gives a better picture but uses more of the channel. Auto follows a rule of thumb for this codec, resolution, frame rate and frame types; the estimate on the right shows what the whole stream then needs. Untick Auto to set your own. MPEG-2 has a lowest bitrate for each picture size (about 160 bit/s per 16x16 block, e.g. 150 kbit/s at 640x360): a picture must reach the receiver within about 0.7 s.
+CRF
+The quality level: lower is better and costs more bits. 18 is close to transparent, 23 is the x264 default, 28 is clearly softer.
+Frame rate
+Pictures per second. Lower rates need less data for motion but look less smooth. Some equipment takes only certain rates: 25 fps in 50 Hz countries, 30 fps in 60 Hz countries.
+The size of the encoded picture. Lower resolution needs less bitrate and less encoder time. Use a size your receiver supports: 720x576 is standard definition in Europe, 1280x720 and 1920x1080 are HD.
+Frame types
+I/P/B: the best compression (B-frames predict from both sides). I/P: no B-frames, a little lower delay. I-only: every picture stands alone; possible, but it needs much more bitrate for the same quality.
+GOP
+The time between two keyframes (I-frames). A receiver can start or recover only on a keyframe, so a short GOP helps after a dropout and when switching channel; a long GOP compresses better. 1 to 2 s is common for broadcast.
+H.264 only. Baseline: simple decoders, no B-frames. Main: the broadcast default, every receiver decodes it. High: better compression, for newer receivers.
+Pixel format
+4:2:0 colour at 8 bits per sample, the common choice that every receiver decodes. Other formats would need the whole chain to support them.
+Encoder preset
+x264 / x265 only. Slower presets compress better (a better picture at the same bitrate) but need more CPU. For a live camera or stream, choose the slowest preset that still keeps up; a warning shows frames that come late.
+Latency tuning
+x264 / x265 only. zerolatency removes the encoder's look-ahead and B-frames, so a live picture arrives sooner, at some cost in compression.
+Audio codec
+Choose one your receiver decodes. MPEG-1 Layer II is accepted by nearly every DVB receiver; AAC sounds better at the same bitrate; AC-3 is common on HD channels. Only the encoders of this FFmpeg are listed.
+Audio bitrate
+Per track. 64 to 96 kbit/s is fine for speech in mono, 128 to 192 kbit/s for music in stereo (MPEG-1 Layer II needs the higher end).
+48 kHz is the broadcast standard; use 32 or 44.1 kHz only if your receiver needs it.
+Mono saves some bitrate; stereo needs more.
+TS mux rate
+Service ID
+The programme number in the PAT and PMT, and the service ID in the SDT. Receivers use it to find the programme; 1 is fine unless you test something specific.
+The channel name a receiver shows in its list (from the SDT).
+The provider name in the SDT; some receivers show it with the channel.
+PIDs
+The packet IDs of the PMT, the video and the audio. Automatic gives one programme with the usual PIDs (PMT 0x1000, video 0x100, audio 0x101). Set them yourself to test a receiver's handling of specific PIDs.
+PMT PID
+Where the programme map table is sent (0x20 to 0x1FFE).
+Video PID
+The packet ID of the video stream.
+Audio PID
+The packet ID of the first audio track; further tracks follow it.

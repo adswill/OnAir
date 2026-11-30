@@ -8700,3 +8700,146 @@ writing...	rašoma...
 Batch export	Paketinis eksportavimas
 Sweep one parameter over a list and write one file per value. Key: a parameter key (wpm, baudIdx, kind, toneHz, ... or an advanced key such as am.depth), or impair.snr / impair.cfo. Values: 10, 20, 30 or first:last:step.	Vieną parametrą perbėgama per sąrašą ir kiekvienai reikšmei įrašomas vienas failas. Raktas: parametro raktas (wpm, baudIdx, kind, toneHz, ... arba išplėstinis raktas, pavyzdžiui am.depth), arba impair.snr / impair.cfo. Reikšmės: 10, 20, 30 arba first:last:step.
 pick	pasirinkti
+Values	Reikšmės
+Not a valid list (at most 200 values).	Netinkamas sąrašas (ne daugiau kaip 200 reikšmių).
+%zu files, about %s in all	%zu failai, iš viso apie %s
+Export batch	Eksportuoti paketą
+Stop##batch	Sustabdyti##batch
+TX studio	Siuntimo studija
+A bench for signals: nothing here is transmitted and no radio is used. To send a signal on air, use the Transmit panel (it stays behind Arm, your licence and the band plan).	Signalų stendas: čia niekas nesiunčiama ir radijas nenaudojamas. Signalui siųsti eteriu naudokite Siuntimo skydelį (jis lieka už Arm, jūsų licencijos ir dažnių plano).
+Open the Transmit panel	Atidaryti siuntimo skydelį
+updating...	atnaujinama...
+settings changed	nustatymai pakeisti
+Update when a setting changes	Atnaujinti keičiant nustatymą
+(a wide signal is slow to make: turn this off and use Generate)	(platus signalas generuojamas lėtai: išjunkite ir naudokite Generuoti)
+Generate	Generuoti
+The length was cut at the sample limit (24 M samples).	Trukmė apkirpta iki imčių ribos (24 M imčių).
+Measurements	Matavimai
+Decoder check	Dekoderio patikra
+Save and batch	Įrašyti ir paketu
+External PTT: the chosen rig is not in the radio list any more; sending without it.	Išorinis PTT: pasirinkto įrenginio nebėra radijo sąraše; siunčiama be jo.
+You are also responsible for your hardware: overdriving the output, an amplifier left on or a long duty cycle can damage the radio.	Taip pat atsakote už savo įrangą: išvesties pervaldymas, įjungtas stiprintuvas ar ilgas darbo ciklas gali sugadinti radijo įrenginį.
+One rule: while you transmit, and for 10 minutes after, nothing is uploaded to the OnAir map server, and nothing you transmitted in the last 24 hours (callsign, MMSI, ICAO address) is uploaded. Decoding on your screen goes on.	Viena taisyklė: kol siunčiate ir 10 minučių po to, į OnAir žemėlapio serverį nieko neįkeliama, taip pat neįkeliama nieko, ką siuntėte per paskutines 24 valandas (kvietimo ženklas, MMSI, ICAO adresas). Dekodavimas ekrane tęsiasi.
+Thank you to our supporters:	Ačiū mūsų rėmėjams:
+Nothing was changed. You can try again, or take the package from the release page.	Nieko nepakeista. Galite bandyti dar kartą arba parsisiųsti paketą iš leidimo puslapio.
+Release page##updfail	Leidimo puslapis##updfail
+Downloaded and checked against its SHA-256. OnAir does not install packages by itself: run this in a terminal.	Parsisiųsta ir patikrinta pagal SHA-256. OnAir paketų pats neįdiegia: paleiskite tai terminale.
+Copy command	Kopijuoti komandą
+Release page##manual	Leidimo puslapis##manual
+Then start OnAir again.	Tada vėl paleiskite OnAir.
+Download and check	Parsisiųsti ir patikrinti
+Release page##avail	Leidimo puslapis##avail
+GitHub is hard to reach from some networks in China: keep the update source on Automatic and turn on 'Use the mirror when GitHub cannot be reached', so update checks and downloads keep working.	GitHub kai kuriuose tinkluose Kinijoje sunkiai pasiekiamas: palikite atnaujinimo šaltinį Automatinis ir įjunkite „Naudoti veidrodį, kai GitHub nepasiekiamas“, kad atnaujinimų tikrinimas ir parsisiuntimai veiktų.
+Clear all##clearall	Išvalyti viską##clearall
+What the link offers. The bitrate is what has to be carried: the generator's TS mux rate unless you untick it. The bandwidth is the room you have on the spectrum (a channel, a band-plan segment). The C/N is the ratio of the carrier to the noise you see on the spectrum analyser, in the same bandwidth as the signal.	Ką siūlo ryšys. Bitų srautas – tai, ką reikia perduoti: generatoriaus TS mux greitis, nebent jo atžymėsite. Juostos plotis – laisva vieta spektre (kanalas, dažnių plano atkarpa). C/N – nešlio ir triukšmo santykis, matomas spektro analizatoriuje toje pačioje juostoje kaip signalas.
+The mode with the smallest bandwidth that carries the bitrate at this C/N, over all systems and with the parameters set in their blocks; between modes of the same bandwidth, the one with the most C/N margin. Set parameters in a block (or the bandwidth) to steer it, e.g. to a system your receiver has.	Režimas su mažiausiu juostos pločiu, kuris perduoda šį bitų srautą esant šiam C/N, iš visų sistemų ir su blokuose nustatytais parametrais; tarp to paties pločio režimų – tas, kurio C/N atsarga didžiausia. Keiskite parametrus bloke (ar juostos plotį), kad jį nukreiptumėte, pvz., į sistemą, kurią priima jūsų imtuvas.
+Bitrate	Bitų srautas
+The generator's TS mux rate	Generatoriaus TS mux greitis
+No mode has these parameters.	Nė vienas režimas neturi šių parametrų.
+The C/N is too low: these parameters need at least	C/N per mažas: šiems parametrams reikia bent
+No mode with these parameters carries the bitrate within the bandwidth.	Nė vienas režimas su šiais parametrais šioje juostoje neperduoda šio bitų srauto.
+Any	Bet kuris
+All on Any	Visi – bet kuris
+Spectral efficiency	Spektrinis efektyvumas
+Available modes	Galimi režimai
+Max Mbit/s	Maks. Mbit/s
+Mbit/s	Mbit/s
+Margin dB	Atsarga dB
+Most optimal mode	Optimaliausias režimas
+No mode carries this bitrate within this bandwidth at this C/N. Allow more bandwidth, a lower bitrate or a better C/N, or leave more parameters on Any.	Nė vienas režimas šioje juostoje neperduoda šio bitų srauto esant šiam C/N. Leiskite didesnę juostą, mažesnį bitų srautą ar geresnį C/N arba palikite daugiau parametrų Bet kuris.
+Capacity in the bandwidth	Talpa juostoje
+Capacity	Talpa
+C/N needed	Reikalingas C/N
+C/N margin	C/N atsarga
+Modes per system	Režimai pagal sistemą
+Still picture	Nejudantis vaizdas
+Test generator	Bandymo generatorius
+RTMP server (OBS Studio)	RTMP serveris (OBS Studio)
+Colour bars	Spalvų juostos
+Grey ramp	Pilkas gradientas
+Test tone (1 kHz)	Bandymo tonas (1 kHz)
+Sound of the video file / stream	Vaizdo failo / srauto garsas
+Your own sound file / folder	Jūsų garso failas / aplankas
+MPEG-TS file (.ts)	MPEG-TS failas (.ts)
+UDP stream	UDP srautas
+RTP stream	RTP srautas
+Transmitter (OnAir TX)	Siųstuvas (OnAir TX)
+Stretch	Ištempti
+Letterbox	Juodos juostos
+Crop	Apkirpti
+Video only	Tik vaizdas
+Video + audio	Vaizdas + garsas
+Video + multiple audio tracks	Vaizdas + keli garso takeliai
+CBR	CBR (pastovus)
+Constrained VBR	Ribotas VBR
+VBR / CRF	VBR / CRF
+I-only	Tik I
+Baseline	Baseline
+Main	Main
+High	High
+Left to right	Iš kairės į dešinę
+Right to left	Iš dešinės į kairę
+Transport stream	Transporto srautas
+What is encoded. Camera: a webcam or an HDMI / SDI capture card, opened only when you press Start. Still picture: one image sent as a continuous stream (a test card, a slide). Video file: any file FFmpeg can read, played from the start and looped when the length is longer. Test generator: a copy of the transmitter's own moving test picture (the test transport stream the DVB-T2 T2Generator carries in its real PLP). RTMP server: OBS Studio, on this PC or another one on the network, streams its picture and sound to OnAir; nothing else needs to be installed. Put a callsign or other text on it with the Preview tab.	Kas koduojama. Kamera: internetinė kamera arba HDMI / SDI užkodavimo kortelė, atidaroma tik paspaudus Pradėti. Nejudantis vaizdas: vienas vaizdas, siunčiamas kaip nuolatinis srautas (bandymo kortelė, skaidrė). Vaizdo failas: bet kuris FFmpeg skaitomas failas, leidžiamas nuo pradžios ir kartojamas, jei trukmė ilgesnė. Bandymo generatorius: siųstuvo paties judančio bandymo vaizdo kopija (bandymo TS srautas, kurį DVB-T2 T2Generator perduoda savo tikrame PLP). RTMP serveris: OBS Studio šiame kompiuteryje ar kitame tinklo kompiuteryje siunčia vaizdą ir garsą į OnAir; kitos programos įdiegti nereikia. Kvietimo ženklą ar kitą tekstą uždėkite skirtuke Peržiūra.
+The cameras and capture cards found when this window opened. Press Refresh after plugging one in.	Kameros ir užkodavimo kortelės, rastos atidarius šį langą. Prijungę vieną, paspauskite Atnaujinti.
+A PNG, JPEG, BMP or other picture. It is scaled to the resolution below with the picture fit you choose.	PNG, JPEG, BMP ar kitas paveikslėlis. Jis keičiamas iki žemiau nurodytos raiškos pagal jūsų pasirinktą vaizdo pritaikymą.
+The length below follows the file when you choose it. Picture and sound are decoded in step, so a file is encoded faster than real time when the output is a .ts file.	Žemiau nurodyta trukmė pasirinkus failą seka failo trukmę. Vaizdas ir garsas koduojami sinchroniškai, todėl, kai išvestis yra .ts failas, failas koduojamas greičiau nei realiu laiku.
+RTMP address	RTMP adresas
+Pattern	Raštas
+The test generator's picture. Test card: colour bars, a moving sweep and a chequerboard with a bouncing ball, so motion and lost packets are easy to see. Colour bars and Grey ramp: still pictures to check colours and levels. A white bar grows along the bottom once a second.	Bandymo generatoriaus vaizdas. Bandymo kortelė: spalvų juostos, judanti šviesos juosta ir šachmatinis laukas su šokinėjančiu kamuoliuku, todėl judesį ir prarastus paketus lengva pastebėti. Spalvų juostos ir Pilkas gradientas: nejudantys vaizdai spalvoms ir lygiams tikrinti. Balta juosta kas sekundę auga apačioje.
+Picture fit	Vaizdo pritaikymas
+When the source has another shape than the output (a 4:3 camera in a 16:9 picture). Stretch: fill the picture, shapes look wider or narrower. Letterbox: keep the whole source, with black bars. Crop: fill the picture and cut the edges.	Kai šaltinis turi kitokią formą nei išvestis (4:3 kamera 16:9 vaizde). Ištempti: užpildyti vaizdą, formos atrodo platesnės ar siauresnės. Juodos juostos: palikti visą šaltinį su juodomis juostomis. Apkirpti: užpildyti vaizdą ir nukirpti kraštus.
+What the audio tracks carry. The test tone (1 kHz at -20 dBFS) is handy to check a receiver's sound. The sound of the video file or of the RTMP stream is only there with a video file or the RTMP server as input. Silence still makes a valid audio track.	Ką neša garso takeliai. Bandymo tonas (1 kHz, −20 dBFS) patogus imtuvo garsui tikrinti. Vaizdo failo ar RTMP srauto garsas yra tik tada, kai įvestis – vaizdo failas ar RTMP serveris. Tyla vis tiek yra tinkamas garso takelis.
+The sound input to use. It is opened only when you press Start.	Garso įvestis. Ji atidaroma tik paspaudus Pradėti.
+FFmpeg arguments	FFmpeg argumentai
+Extra options for the video encoder, written like on the ffmpeg command line: -preset slow -tune zerolatency -x264-params keyint=50. They are passed to the encoder as a list of options, never through a shell, and they win over the settings above. Options that would change the input, output, container, codec, filters or hardware set-up (-i, -f, -c, -vf, -map, -hwaccel ...) are refused. An option the encoder does not know is reported under the picture after starting. Audio options are not taken.	Papildomos vaizdo koderio parinktys, rašomos kaip FFmpeg komandų eilutėje: -preset slow -tune zerolatency -x264-params keyint=50. Jos perduodamos koderiui kaip parinkčių sąrašas, ne per apvalkalą, ir laimi prieš aukščiau nurodytus nustatymus. Parinktys, kurios keistų įvestį, išvestį, konteinerį, kodeką, filtrus ar aparatinę dalį (-i, -f, -c, -vf, -map, -hwaccel ...), atmetamos. Koderio nežinoma parinktis pranešama po paleidimo, po paveikslėliu. Garso parinktys nepriimamos.
+Name for the transmitter	Siųstuvo pavadinimas
+The transmitter reads this generator's stream by this name. Several generators can run at once (the tabs at the top); each has its own name: generator:1, generator:2 ...	Siųstuvas skaito šio generatoriaus srautą pagal šį pavadinimą. Vienu metu gali veikti keli generatoriai (skirtukai viršuje); kiekvienas turi savo pavadinimą: generator:1, generator:2 ...
+Where the .ts file is written. An existing file is replaced.	Kur įrašomas .ts failas. Esamas failas pakeičiamas.
+The PC that receives the stream (unicast, e.g. 192.168.1.20) or a multicast group (239.0.0.0 to 239.255.255.255) that any PC on the network can join. Port 5000 unless you change it. 127.0.0.1 is this PC.	Kompiuteris, priimantis srautą (unicast, pvz., 192.168.1.20), arba multicast grupė (239.0.0.0 – 239.255.255.255), prie kurios gali prisijungti bet kuris tinklo kompiuteris. Prievadas 5000, nebent pakeisite. 127.0.0.1 yra šis kompiuteris.
+TTL	TTL
+Multicast only: how many routers the stream may cross. 1 keeps it on this network.	Tik multicast: kiek maršrutizatorių srautas gali pereiti. 1 laiko jį šiame tinkle.
+How long the .ts file is. One minute for a still picture unless you change it; the file's own length for a video. A stream has no length: it runs until you press Stop.	Kokia ilga .ts failo trukmė. Nejudančiam vaizdui – viena minutė, nebent pakeisite; vaizdo failui – paties failo trukmė. Srautas neturi trukmės: jis veikia, kol paspausite Sustabdyti.
+TS content	TS turinys
+Which streams go into the transport stream. Audio uses part of the capacity. Multiple audio tracks carry the same sound on their own PIDs, to test receivers that offer a language choice.	Kurie srautai patenka į transporto srautą. Garsas naudoja dalį talpos. Keli garso takeliai neša tą patį garsą savo PID, kad būtų galima išbandyti imtuvus su kalbos pasirinkimu.
+Audio tracks	Garso takeliai
+How many audio tracks, each at the audio bitrate below.	Kiek garso takelių, kiekvienas su žemiau nurodytu garso bitų srautu.
+Rate control	Greičio valdymas
+CBR: a constant rate, predictable, what a broadcast link needs. Constrained VBR: the rate varies with the scene up to 1.5 times the bitrate, so the mux rate needs headroom for the peaks. VBR / CRF: a constant quality instead of a rate (x264 and x265 only), capped at twice the bitrate.	CBR: pastovus greitis, nuspėjamas, ko reikia transliacijos ryšiui. Ribotas VBR: greitis kinta pagal sceną iki 1,5 karto didesnio nei bitų srautas, todėl mux greičiui reikia atsargos pikams. VBR / CRF: pastovi kokybė vietoj greičio (tik x264 ir x265), ribojama iki dvigubo bitų srauto.
+Video bitrate	Vaizdo bitų srautas
+More bitrate generally gives a better picture but uses more of the channel. Auto follows a rule of thumb for this codec, resolution, frame rate and frame types; the estimate on the right shows what the whole stream then needs. Untick Auto to set your own. MPEG-2 has a lowest bitrate for each picture size (about 160 bit/s per 16x16 block, e.g. 150 kbit/s at 640x360): a picture must reach the receiver within about 0.7 s.	Didesnis bitų srautas paprastai duoda geresnį vaizdą, bet naudoja daugiau kanalo. Automatinis seka praktinę taisyklę šiam kodekui, raiškai, kadrų dažniui ir kadrų tipams; dešinėje rodomas įvertis parodo, kiek viso srauto tada reikia. Atžymėkite Automatinis, kad nustatytumėte savo. MPEG-2 turi mažiausią bitų srautą kiekvienam vaizdo dydžiui (apie 160 bit/s vienam 16x16 blokui, pvz., 150 kbit/s esant 640x360): vaizdas turi pasiekti imtuvą per maždaug 0,7 s.
+CRF	CRF
+The quality level: lower is better and costs more bits. 18 is close to transparent, 23 is the x264 default, 28 is clearly softer.	Kokybės lygis: mažesnis yra geresnis, bet kainuoja daugiau bitų. 18 beveik nepastebimas skirtumas, 23 – x264 numatytasis, 28 aiškiai minkštesnis.
+Frame rate	Kadrų dažnis
+Pictures per second. Lower rates need less data for motion but look less smooth. Some equipment takes only certain rates: 25 fps in 50 Hz countries, 30 fps in 60 Hz countries.	Vaizdų per sekundę. Mažesniems dažniams reikia mažiau duomenų judesiui, bet atrodo mažiau glotniai. Kai kuri įranga priima tik tam tikrus dažnius: 25 kadrai/s šalyse su 50 Hz, 30 kadrų/s šalyse su 60 Hz.
+The size of the encoded picture. Lower resolution needs less bitrate and less encoder time. Use a size your receiver supports: 720x576 is standard definition in Europe, 1280x720 and 1920x1080 are HD.	Užkoduoto vaizdo dydis. Mažesnė raiška reikalauja mažesnio bitų srauto ir koderio laiko. Naudokite dydį, kurį palaiko jūsų imtuvas: 720x576 – standartinė raiška Europoje, 1280x720 ir 1920x1080 – HD.
+Frame types	Kadrų tipai
+I/P/B: the best compression (B-frames predict from both sides). I/P: no B-frames, a little lower delay. I-only: every picture stands alone; possible, but it needs much more bitrate for the same quality.	I/P/B: geriausias suspaudimas (B kadrai prognozuojami iš abiejų pusių). I/P: be B kadrų, šiek tiek mažesnis vėlinimas. Tik I: kiekvienas vaizdas stovi atskirai; galima, bet tai pačiai kokybei reikia gerokai didesnio bitų srauto.
+GOP	GOP
+The time between two keyframes (I-frames). A receiver can start or recover only on a keyframe, so a short GOP helps after a dropout and when switching channel; a long GOP compresses better. 1 to 2 s is common for broadcast.	Laikas tarp dviejų raktinių kadrų (I kadrų). Imtuvas gali pradėti ar atsigauti tik nuo raktinio kadro, todėl trumpas GOP padeda po pertraukos ir perjungiant kanalą; ilgas GOP geriau suspaudžia. Transliacijai įprasta 1–2 s.
+H.264 only. Baseline: simple decoders, no B-frames. Main: the broadcast default, every receiver decodes it. High: better compression, for newer receivers.	Tik H.264. Baseline: paprasti dekoderiai, be B kadrų. Main: transliacijos numatytasis, kiekvienas imtuvas jį dekoduoja. High: geresnis suspaudimas, naujesniems imtuvams.
+Pixel format	Pikselių formatas
+4:2:0 colour at 8 bits per sample, the common choice that every receiver decodes. Other formats would need the whole chain to support them.	4:2:0 spalva, 8 bitai vienam dydžiui – įprastas pasirinkimas, kurį dekoduoja kiekvienas imtuvas. Kiti formatai reikalautų, kad visa grandinė juos palaikytų.
+Encoder preset	Koderio profilis
+x264 / x265 only. Slower presets compress better (a better picture at the same bitrate) but need more CPU. For a live camera or stream, choose the slowest preset that still keeps up; a warning shows frames that come late.	Tik x264 / x265. Lėtesni profiliai geriau suspaudžia (geresnis vaizdas tam pačiam bitų srautui), bet reikia daugiau CPU. Gyvai kamerai ar srautui pasirinkite lėčiausią profilį, kuris dar spėja; įspėjimas rodo vėluojančius kadrus.
+Latency tuning	Vėlinimo derinimas
+x264 / x265 only. zerolatency removes the encoder's look-ahead and B-frames, so a live picture arrives sooner, at some cost in compression.	Tik x264 / x265. zerolatency pašalina koderio išankstinį žvilgsnį ir B kadrus, todėl gyvas vaizdas pasiekia greičiau, už tam tikrą suspaudimo kainą.
+Audio codec	Garso kodekas
+Choose one your receiver decodes. MPEG-1 Layer II is accepted by nearly every DVB receiver; AAC sounds better at the same bitrate; AC-3 is common on HD channels. Only the encoders of this FFmpeg are listed.	Pasirinkite tokį, kurį dekoduoja jūsų imtuvas. MPEG-1 Layer II priima beveik kiekvienas DVB imtuvas; AAC skamba geriau tam pačiam bitų srautui; AC-3 dažnas HD kanaluose. Sąraše rodomi tik šio FFmpeg koderiai.
+Audio bitrate	Garso bitų srautas
+Per track. 64 to 96 kbit/s is fine for speech in mono, 128 to 192 kbit/s for music in stereo (MPEG-1 Layer II needs the higher end).	Vienam takeliui. 64–96 kbit/s tinka kalbai monofoniškai, 128–192 kbit/s muzikai stereo (MPEG-1 Layer II reikia aukštesnės ribos).
+48 kHz is the broadcast standard; use 32 or 44.1 kHz only if your receiver needs it.	48 kHz yra transliacijos standartas; 32 ar 44,1 kHz naudokite tik tada, jei to reikia jūsų imtuvui.
+Mono saves some bitrate; stereo needs more.	Monofonija sutaupo dalį bitų srauto; stereo reikia daugiau.
+TS mux rate	TS mux greitis
+Service ID	Paslaugos ID
+The programme number in the PAT and PMT, and the service ID in the SDT. Receivers use it to find the programme; 1 is fine unless you test something specific.	Programos numeris PAT ir PMT bei paslaugos ID SDT. Imtuvai pagal jį randa programą; 1 tinka, nebent testuojate ką nors konkretaus.
+The channel name a receiver shows in its list (from the SDT).	Kanalo pavadinimas, kurį imtuvas rodo savo sąraše (iš SDT).
+The provider name in the SDT; some receivers show it with the channel.	Paslaugos teikėjo pavadinimas SDT; kai kurie imtuvai rodo jį kartu su kanalu.
+PIDs	PID
+The packet IDs of the PMT, the video and the audio. Automatic gives one programme with the usual PIDs (PMT 0x1000, video 0x100, audio 0x101). Set them yourself to test a receiver's handling of specific PIDs.	PMT, vaizdo ir garso paketų ID. Automatinis duoda vieną programą su įprastais PID (PMT 0x1000, vaizdas 0x100, garsas 0x101). Nustatykite patys, kad išbandytumėte imtuvo elgseną su konkrečiais PID.
+PMT PID	PMT PID
+Where the programme map table is sent (0x20 to 0x1FFE).	Kur siunčiama programos žemėlapio lentelė (0x20–0x1FFE).
+Video PID	Vaizdo PID
+The packet ID of the video stream.	Vaizdo srauto paketo ID.
+Audio PID	Garso PID
+The packet ID of the first audio track; further tracks follow it.	Pirmo garso takelio paketo ID; kiti takeliai seka po jo.
