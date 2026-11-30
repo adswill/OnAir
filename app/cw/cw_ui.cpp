@@ -12,6 +12,8 @@
 #include "dect2/cw/cw_morse.h"
 #include "dect2/cw/cw_rx.h"
 #include "dect2/cw/cw_tel.h"
+#include "dect2/cw/cw_keytrend.h"
+#include "ui/ui_common.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdarg>
@@ -245,6 +247,51 @@ void tick(App& a) {
     S.wasRunning = true;
 }
 
+// One plot of the keying trend: the focused signal's points, a grey reference line at the ideal value.
+void keyTrendPlot(const dect2::cw::KeyTrend& kt, dect2::cw::KeyMetric m, const char* id, const char* ylabel, double ymin, double ymax,
+                  double ideal, ImVec2 size) {
+    std::vector<double> xs, ys;
+    kt.series(m, xs, ys);
+    if (!plt::BeginPlot(id, size, plt::Flags_NoLegend | plt::Flags_NoTitle)) return;
+    const double x0 = xs.empty() ? 0 : xs.front(), x1 = xs.empty() ? 60 : std::max(xs.back(), x0 + 60);
+    plt::SetupAxes(tr("seconds"), ylabel, 0, 0);
+    plt::SetupAxisLimits(plt::X1, x0, x1, plt::Cond_Always);
+    plt::SetupAxisLimits(plt::Y1, ymin, ymax, plt::Cond_Always);
+    if (ideal > 0) {
+        const double rx[2] = {x0, x1}, ry[2] = {ideal, ideal};
+        plt::Spec r; r.LineColor = pal::grey(0.5f);
+        plt::PlotLine("ideal", rx, ry, 2, r);
+    }
+    if (!xs.empty()) {
+        plt::Spec sp; sp.LineColor = pal::accent(); sp.LineWeight = 1.6f;
+        plt::PlotLine("trend", xs.data(), ys.data(), (int)xs.size(), sp);
+    }
+    plt::EndPlot();
+}
+
+// The keying quality of the focused signal, a point a second since it was focused (a new focus or a new session starts over).
+void keyTrendCard(App& a) {
+    static dect2::cw::KeyTrend kt;
+    static int focusId = -1;
+    const dect2::CwTelemetry& t = a.rx.cw;
+    const dect2::CwSignal* f = dect2::cwFocus(t);
+    if ((f ? f->id : -1) != focusId) { kt.clear(); focusId = f ? f->id : -1; }
+    if (f && f->locked) kt.add(t.timeSec, f->wpm, f->dashRatio, f->charGapDots);
+    helpHint(tr("Keying trend"), tr("Speed, dit:dah ratio and character spacing of the focused signal, a point a second. Ideal keying: dashes 3 dots long (1:3) and gaps between characters 3 dots."));
+    ImGui::SameLine(0, 10 * gUi);
+    if (kt.size() == 0) { ImGui::TextDisabled("%s", tr("waiting for a locked signal")); }
+    else {
+        const dect2::cw::KeyMeans m = kt.means();
+        ImGui::Text("%.0f WPM, 1:%.1f, %.1f dots", m.wpm, m.dashRatio, m.gapDots);
+    }
+    const float gap = 8 * gUi, w = std::max(60.f, (ImGui::GetContentRegionAvail().x - 2 * gap) / 3.f), h = 110 * gUi;
+    keyTrendPlot(kt, dect2::cw::KeyMetric::Wpm, "##ktwpm", tr("WPM"), 0, 50, 0, ImVec2(w, h));
+    ImGui::SameLine(0, gap);
+    keyTrendPlot(kt, dect2::cw::KeyMetric::DashRatio, "##ktratio", tr("dash : dot"), 1, 5, dect2::cw::KeyTrend::kIdealDashRatio, ImVec2(w, h));
+    ImGui::SameLine(0, gap);
+    keyTrendPlot(kt, dect2::cw::KeyMetric::GapDots, "##ktgap", tr("gap, dots"), 1, 7, dect2::cw::KeyTrend::kIdealGapDots, ImVec2(w, h));
+}
+
 void tab(App& a) {
     load();
     presets(a);
@@ -254,6 +301,8 @@ void tab(App& a) {
     ImGui::Spacing();
     if (!live(a)) return;
     signalTable(a, std::max(80.f, ImGui::GetContentRegionAvail().y * 0.45f));
+    ImGui::Spacing();
+    keyTrendCard(a);
     ImGui::Spacing();
     d40CwCard(a, a.rx.cw);   // 4.0: stations heard, CQ callers (app/d40)
     focusView(a);
