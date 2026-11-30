@@ -7276,3 +7276,152 @@ Audio bandwidth: AM 100-5000, NFM 300-3000, SSB 300-2700 Hz (already set for eac
 Equalizer	Equalizador
 Notch	Notch
 Finds a steady whistle and cuts it, following it as it drifts (an adaptive line enhancer).	Encontra um assobio constante e o corta, acompanhando-o enquanto ele deriva (um realçador de linha adaptativo).
+cutting about %.0f Hz	cortando cerca de %.0f Hz
+De-emphasis	Desênfase
+Leave off unless the mode does not de-emphasise by itself (FM broadcast: 50 us Europe, 75 us Americas).	Deixe desligado, a menos que o modo não faça desênfase sozinho (FM broadcast: 50 us na Europa, 75 us nas Américas).
+gain now %+.1f dB (no boost of the noise between transmissions)	ganho agora %+.1f dB (sem reforço do ruído entre transmissões)
+clarifier %+.0f Hz	clarifier %+.0f Hz
+Shifts the whole sound up or down, for a single-sideband station that is a little off tune.	Desloca todo o som para cima ou para baixo, para uma estação de banda lateral única que está um pouco fora de sintonia.
+CW tone %.0f Hz	Tom CW %.0f Hz
+The pitch of the CW tone you hear. The receiver makes 700 Hz; this moves it.	A altura do tom CW que você ouve. O receptor usa 700 Hz; isto o desloca.
+Noise reduction (spectral gating) is in Audio cleanup, the button next to this one.	A redução de ruído (gate espectral) está em Limpeza de áudio, o botão ao lado deste.
+not found: using the default	não encontrado: usando o padrão
+Remembered for this mode; used the next time the mode's sound starts. A device that is gone falls back to the default.	Lembrado para este modo; usado na próxima vez que o som do modo iniciar. Um dispositivo que não está mais disponível volta ao padrão.
+latency %.0f ms	latência %.0f ms
+Sound queued before playback starts. Lower: less delay, but more risk of dropouts. Applies to modes that do not set their own.	Som em fila antes de a reprodução começar. Menor: menos atraso, mas mais risco de falhas. Vale para os modos que não definem o próprio.
+Output rate: the mode's own (48 kHz); the system converts it.	Taxa de saída: a do próprio modo (48 kHz); o sistema a converte.
+solo	solo
+Solo: only this receiver's sound plays, the others are muted.	Solo: somente o som deste receptor toca, os outros ficam silenciados.
+mute	silenciar
+Reset audio to defaults	Redefinir áudio para o padrão
+CLIP	CLIP
+ADC headroom %.1f dB (target %.0f dB): the robust peak is that far below full scale	margem do ADC %.1f dB (alvo %.0f dB): o pico robusto fica esse tanto abaixo da escala máxima
+Peak %.1f dBFS, rms %.1f dBFS, crest %.1f dB, clipped %.3f %%	Pico %.1f dBFS, rms %.1f dBFS, fator de crista %.1f dB, cortado %.3f %%
+Noise floor %.1f dBFS per bin, %.1f dB over the ADC's own noise; channel SNR %.1f dB	Piso de ruído %.1f dBFS por bin, %.1f dB acima do ruído do próprio ADC; SNR do canal %.1f dB
+Overloads: %d	Sobrecargas: %d
+Red lamp: the ADC clipped in the last 2 s	Luz vermelha: o ADC cortou nos últimos 2 s
+(no history yet)	(sem histórico ainda)
+Now: %s, %s, %.1f dB	Agora: %s, %s, %.1f dB
+My own headroom target	Meu próprio alvo de margem
+Off: the mode's own (%.0f dB). How far the signal's peaks stay below the ADC's full scale.	Desligado: o do próprio modo (%.0f dB). Quanto os picos do sinal ficam abaixo da escala máxima do ADC.
+Max gain	Ganho máximo
+Step size	Tamanho do passo
+Optimise once: the spacing of the sweep (auto: about 10 steps over the range). Safe start: the ramp's step (auto: 3 dB).	Otimizar uma vez: o espaçamento da varredura (automático: cerca de 10 passos na faixa). Início seguro: o passo da rampa (automático: 3 dB).
+Loop speed	Velocidade do laço
+How quickly Auto reacts (hold and settle times are divided by it). Overloads are always acted on at once.	Com que rapidez o Automático reage (os tempos de espera e de estabilização são divididos por ela). Sobrecargas são sempre tratadas de imediato.
+Settle time	Tempo de estabilização
+Wait after each change before measuring, on top of the radio's own %.2f s (a decoder needs time to re-lock).	Espera após cada mudança antes de medir, somada aos %.2f s do próprio rádio (um decodificador precisa de tempo para travar de novo).
+Measure time	Tempo de medição
+My own Safe start rise	Minha subida de início seguro
+Safe start ramps up from the lowest gain until the noise floor has risen this much (the mode's: %.0f dB): the antenna's noise is then above the radio's.	O início seguro sobe a partir do ganho mais baixo até o piso de ruído subir este tanto (o do modo: %.0f dB): o ruído da antena fica então acima do ruído do rádio.
+Quality metric	Métrica de qualidade
+What Optimise once maximises. The mode's: %s. A decoder number (MER / SNR / BER / lock) is used only while it locks; else the channel SNR from the spectrum.	O que Otimizar uma vez maximiza. Do modo: %s. Um número do decodificador (MER / SNR / BER / trava) é usado somente enquanto ele trava; caso contrário, a SNR do canal pelo espectro.
+Auto v2: climb the measured SNR / decoder quality (off: the old headroom loop)	Automático v2: sobe a SNR medida / qualidade do decodificador (desligado: o laço antigo de margem)
+Auto v2 tries a neighbouring gain now and then and keeps it when the decoder (or the SNR in the channel) gets better, with no clipping, headroom floor and no intermodulation. The old loop holds a fixed headroom.	O Automático v2 testa de vez em quando um ganho vizinho e o mantém quando o decodificador (ou a SNR do canal) melhora, sem corte, sem piso de margem e sem intermodulação. O laço antigo mantém uma margem fixa.
+Auto also checks for intermodulation (a short +3 dB step now and then)	O automático também verifica intermodulação (um pequeno passo de +3 dB de vez em quando)
+Stages it may adjust	Estágios que ele pode ajustar
+Let auto gain switch the amp (default off)	Deixar o ganho automático ligar o amplificador (padrão desligado)
+%s: only you switch it	%s: só você liga
+%s (set by the driver)	%s (definido pelo driver)
+History (gain, quality)	Histórico (ganho, qualidade)
+Gain steps of this unit	Passos de ganho desta unidade
+The tables hold typical gain steps; a real tuner differs by several dB from unit to unit. This steps through every gain once (about 30 s, antenna disconnected or any steady noise), measures the real steps and keeps them for this unit. It also tells you when the gain control does not work.	As tabelas têm passos de ganho típicos; um sintonizador real difere em vários dB de unidade para unidade. Isto percorre cada ganho uma vez (cerca de 30 s, com a antena desconectada ou qualquer ruído constante), mede os passos reais e os guarda para esta unidade. Também avisa quando o controle de ganho não funciona.
+Measure my gain steps	Medir meus passos de ganho
+Calibrated: %d steps, largest difference from the table %.1f dB	Calibrado: %d passos, maior diferença da tabela %.1f dB
+Remembered gains	Ganhos lembrados
+mode %s, from %s MHz: %.1f dB (%s %.1f)	modo %s, de %s MHz: %.1f dB (%s %.1f)
+Use the remembered gain	Usar o ganho lembrado
+Auto gain settings: targets, limits, stages, history, remembered gains	Configurações do ganho automático: alvos, limites, estágios, histórico, ganhos lembrados
+reduce the gain	reduzir o ganho
+Stages	Estágios
+follows overall	segue o geral
+Steps (dB):	Passos (dB):
+Set by hand it replaces what the overall gain gives this stage. Touching it turns Auto gain off.	Definido à mão, substitui o que o ganho geral dá a este estágio. Mexer nele desliga o ganho automático.
+Reset to overall gain	Voltar ao ganho geral
+Every stage follows the overall gain again.	Todo estágio volta a seguir o ganho geral.
+Back to the gain from before the last Optimise once / Safe start	Voltar ao ganho de antes do último Otimizar uma vez / Início seguro
+ADC	ADC
+%.0f dB headroom	%.0f dB de margem
+floor %+.0f dB over ADC	piso %+.0f dB sobre o ADC
+The noise floor is %.1f dB above the ADC's own noise (%.1f dBFS per bin). Below about %.0f dB more gain buys sensitivity; far above it, gain only costs headroom.	O piso de ruído está %.1f dB acima do ruído do próprio ADC (%.1f dBFS por bin). Abaixo de cerca de %.0f dB, mais ganho traz sensibilidade; bem acima disso, o ganho só custa margem.
+Auto gain: searching ...	Ganho automático: procurando ...
+Why this gain?	Por que este ganho?
+Re-optimise	Otimizar de novo
+Searches 4-6 gains again (about 3 s) and keeps the best one for this mode and band. Auto does this by itself at start, after a retune and in a new band.	Procura de novo de 4 a 6 ganhos (cerca de 3 s) e mantém o melhor para este modo e esta faixa. O automático faz isso sozinho ao iniciar, após sintonizar de novo e em uma nova faixa.
+Auto gain: %s %.0f %% (%.1f dB) ...	Ganho automático: %s %.0f %% (%.1f dB) ...
+Auto gain: %s	Ganho automático: %s
+About rules	Sobre as regras
+That file could not be read (or it is too large).	Não foi possível ler este arquivo (ou ele é grande demais).
+Not a usable backup: 	Não é um backup utilizável:
+Not an OnAir backup (no readable manifest).	Não é um backup do OnAir (sem manifesto legível).
+The backup does not match its manifest: 	O backup não corresponde ao seu manifesto:
+Secrets: 	Segredos:
+The secrets block is damaged.	O bloco de segredos está danificado.
+settings.txt in the backup is damaged.	O settings.txt do backup está danificado.
+settings that need a tick were left out	configurações que precisam de marcação foram deixadas de fora
+files would be written	arquivos seriam gravados
+kept as they are	mantidos como estão
+settings would be set	configurações seriam definidas
+Could not make the safety backup, so nothing was restored: 	Não foi possível fazer o backup de segurança, então nada foi restaurado:
+files restored	arquivos restaurados
+settings set	configurações definidas
+Close OnAir and start it again now, without changing anything first: a running OnAir would write its old settings over the restored ones.	Feche o OnAir e inicie-o de novo agora, sem mudar nada antes: um OnAir em execução gravaria as configurações antigas por cima das restauradas.
+Backup and restore	Backup e restauração
+Make a backup	Fazer um backup
+One .onairbackup file (a plain zip) with what you tick below. Recordings, models and the codec files are not included.	Um arquivo .onairbackup (um zip comum) com o que você marcar abaixo. Gravações, modelos e arquivos de codec não são incluídos.
+Include secrets (voice keys, QRZ / Club Log / eQSL and other credentials)	Incluir segredos (chaves de voz, QRZ / Club Log / eQSL e outras credenciais)
+Warning: secrets are encrypted with your passphrase (PBKDF2, AES-256, HMAC). Without the passphrase they cannot be recovered, and OnAir cannot reset it. Keep the file private. Voice keys that are protected by this computer's keychain will not open on another computer.	Aviso: os segredos são criptografados com a sua senha de acesso (PBKDF2, AES-256, HMAC). Sem a senha de acesso eles não podem ser recuperados, e o OnAir não consegue redefini-la. Mantenha o arquivo em sigilo. Chaves de voz protegidas pelo chaveiro deste computador não abrirão em outro computador.
+Passphrase again	Senha de acesso de novo
+The two passphrases differ.	As duas senhas de acesso são diferentes.
+The passphrase needs at least 8 characters.	A senha de acesso precisa de pelo menos 8 caracteres.
+Save backup ...	Salvar backup ...
+The file could not be written.	Não foi possível gravar o arquivo.
+Backup saved: 	Backup salvo:
+secrets encrypted	segredos criptografados
+no secrets	sem segredos
+files were too large or unreadable and were left out	arquivos eram grandes demais ou ilegíveis e foram deixados de fora
+Automatic backup	Backup automático
+Back up once a week (without secrets)	Fazer backup uma vez por semana (sem segredos)
+Folder:	Pasta:
+Restore from a backup	Restaurar a partir de um backup
+Open backup ...	Abrir backup ...
+Made by OnAir	Feito pelo OnAir
+Tick what to restore:	Marque o que restaurar:
+files	arquivos
+This backup holds encrypted secrets (voice keys, credentials). Enter its passphrase to restore them; leave it empty to restore everything else.	Este backup guarda segredos criptografados (chaves de voz, credenciais). Digite a senha de acesso dele para restaurá-los; deixe vazio para restaurar o resto.
+Backup passphrase	Senha de acesso do backup
+Secrets unlocked.	Segredos desbloqueados.
+settings in this backup are never restored (credentials in the plain part, odd names).	configurações deste backup nunca são restauradas (credenciais na parte não criptografada, nomes estranhos).
+These settings can open the program to the network, change server addresses, uploads, transmit options or paths. They are NOT restored unless you tick them:	Estas configurações podem abrir o programa para a rede, mudar endereços de servidor, envios, opções de transmissão ou caminhos. NÃO são restauradas a menos que você as marque:
+Merge: keep what is here, add what is missing	Mesclar: manter o que está aqui, acrescentar o que falta
+Replace: overwrite with the backup's copy	Substituir: sobrescrever com a cópia do backup
+Dry run (change nothing)	Simulação (não muda nada)
+Restore ... (overwrites)	Restaurar ... (sobrescreve)
+Restore now	Restaurar agora
+Click Restore now again to overwrite. A safety backup is made first.	Clique em Restaurar agora de novo para sobrescrever. Antes, é feito um backup de segurança.
+Red Button (MHEG-5 interactive TV)	Botão Vermelho (TV interativa MHEG-5)
+Runs the application from the carousel with a subset of MHEG-5. Tested with synthetic carousels only, not with a real UK broadcast.	Executa o aplicativo do carrossel com um subconjunto do MHEG-5. Testado somente com carrosséis sintéticos, não com uma transmissão real do Reino Unido.
+Start Red Button	Iniciar Botão Vermelho
+No start-up application in the carousel yet.	Ainda não há aplicativo de inicialização no carrossel.
+no DSM-CC carousel found	nenhum carrossel DSM-CC encontrado
+Data services: the files of the data carousels are shown (name, size, save to disk, text, pictures, MHEG-5 object tree and scene drawing); interactive pages are not run, except by the limited Red Button subset below. EXPERIMENTAL: untested on a real broadcast stream, and the Hong Kong DTMB MHEG-5 profile (weather and stock pages) is not verified.	Serviços de dados: são mostrados os arquivos dos carrosséis de dados (nome, tamanho, salvar no disco, texto, imagens, árvore de objetos MHEG-5 e desenho da cena); páginas interativas não são executadas, exceto pelo subconjunto limitado do Botão Vermelho abaixo. EXPERIMENTAL: não testado em um fluxo de transmissão real, e o perfil MHEG-5 do DTMB de Hong Kong (páginas de tempo e ações) não foi verificado.
+Save all files	Salvar todos os arquivos
+ files saved to 	 arquivos salvos em
+  (open index.html there for a gallery)	  (abra index.html lá para ver a galeria)
+Refresh preview	Atualizar prévia
+object carousel	carrossel de objetos
+object carousel (gateway not yet received)	carrossel de objetos (gateway ainda não recebido)
+data carousel	carrossel de dados
+Complete	Completo
+not yet	ainda não
+Select a file to preview it.	Selecione um arquivo para visualizá-lo.
+This file is not complete yet (the carousel is still being received).	Este arquivo ainda não está completo (o carrossel ainda está sendo recebido).
+MHEG-5 file (ISO/IEC 13522-5). Interactive links not followed.	Arquivo MHEG-5 (ISO/IEC 13522-5). Links interativos não seguidos.
+Scene %dx%d: %zu drawn items, %d links and %d programs (not run)	Cena %dx%d: %zu itens desenhados, %d links e %d programas (não executados)
+Show the object tree	Mostrar a árvore de objetos
+parse stopped:	análise interrompida:
+Open download page	Abrir página de download
+Personal information	Informações pessoais
+The debug dump and the screenshot contain personal information.	O despejo de depuração e a captura de tela contêm informações pessoais.
+The debug dump contains personal information.	O despejo de depuração contém informações pessoais.
+The screenshot contains personal information.	A captura de tela contém informações pessoais.
