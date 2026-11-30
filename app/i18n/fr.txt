@@ -8180,3 +8180,153 @@ position unknown (not connected or no reply yet)	position inconnue (non connect�
 Azimuth (corrected)	Azimut (corrigé)
 Elevation (corrected)	Élévation (corrigée)
 Park	Garer
+Read position	Lire la position
+Point at a bearing from the receiver (ADS-B / Map position):	Pointer vers un relèvement depuis le récepteur (position ADS-B / carte) :
+Point rotator	Pointer le rotor
+Set the receiver position in ADS-B or View > Map to use bearings.	Réglez la position du récepteur dans ADS-B ou Affichage > Carte pour utiliser les relèvements.
+Download failed	Échec du téléchargement
+SatNOGS transmitters	Émetteurs SatNOGS
+Downloads the public SatNOGS DB lists (db.satnogs.org, read only, nothing is sent). Cached for 24 hours.	Télécharge les listes publiques de la base SatNOGS (db.satnogs.org, en lecture seule, rien n'est envoyé). Gardé en cache pendant 24 heures.
+list age	âge de la liste
+no list yet: press Refresh	pas encore de liste : appuyez sur Actualiser
+Alive only	Actifs seulement
+receiver position not set: passes are for a placeholder	position du récepteur non définie : les passages sont calculés pour une position fictive
+Next pass	Prochain passage
+Sets the frequency and opens the OnAir mode that fits this mode	Règle la fréquence et ouvre le mode OnAir qui convient à ce mode
+Sets the frequency (OnAir has no decoder for this mode)	Règle la fréquence (OnAir n'a pas de décodeur pour ce mode)
+Press Refresh to download the list	Appuyez sur Actualiser pour télécharger la liste
+analysing	analyse en cours
+reading the recording	lecture de l'enregistrement
+selection at %.4f MHz, %.1f kHz wide, %.2f s	sélection à %.4f MHz, %.1f kHz de large, %.2f s
+Paste one frame or stream per line, as bits (0/1) or hex.	Collez une trame ou un flux par ligne, en bits (0/1) ou en hexadécimal.
+analysing the bits	analyse des bits
+making and analysing a test signal	création et analyse d'un signal de test
+Spectrum selection	Sélection sur le spectre
+How to select	Comment sélectionner
+Select the unknown signal on the spectrum: the Identify tool (key I) or Shift+drag across it. While this window is open the samples of that selection are kept, and the lab analyses them.	Sélectionnez le signal inconnu sur le spectre : l'outil Identifier (touche I) ou Maj+glisser par-dessus. Tant que cette fenêtre est ouverte, les échantillons de cette sélection sont conservés, et le laboratoire les analyse.
+Analyse each new selection	Analyser chaque nouvelle sélection
+Analyse the last selection	Analyser la dernière sélection
+Start the radio (or a recording) first.	Démarrez d'abord le récepteur (ou un enregistrement).
+No selection yet.	Aucune sélection pour l'instant.
+Paste bits	Coller des bits
+Bits you already have (from another tool): one frame or stream per line, as 0/1 or hex. Stages 4 to 6 run on them.	Bits que vous avez déjà (d'un autre outil) : une trame ou un flux par ligne, en 0/1 ou en hexadécimal. Les étapes 4 à 6 travaillent dessus.
+Analyse the bits	Analyser les bits
+A made-up signal with a known structure (the same generator as the evaluation): see what the lab finds, then compare with what was sent.	Un signal fictif à structure connue (le même générateur que l'évaluation) : regardez ce que le laboratoire trouve, puis comparez avec ce qui a été envoyé.
+Signal number	Numéro de signal
+Make and analyse	Créer et analyser
+Saved analysis	Analyse enregistrée
+An analysis saved before (its frames, fields and notes).	Une analyse enregistrée auparavant (ses trames, champs et notes).
+Load...	Charger...
+loading	chargement
+Order (0 auto)	Ordre (0 auto)
+Symbol rate (Bd, 0 = estimate)	Débit de symboles (Bd, 0 = estimer)
+Shortest pause between bursts (ms)	Pause la plus courte entre rafales (ms)
+Sent:	Envoyé :
+Copy the log	Copier le journal
+Bandwidth %.0f Hz (99 %% of the power), %.0f Hz at -3 dB	Largeur de bande %.0f Hz (99 %% de la puissance), %.0f Hz à -3 dB
+Carrier offset %+.1f Hz, SNR %.1f dB	Décalage de porteuse %+.1f Hz, RSB %.1f dB
+%zu burst(s), on %.0f %% of the time, mean burst %.2f ms%s	%zu rafale(s), active %.0f %% du temps, rafale moyenne %.2f ms%s
+The bursts repeat every %.3f ms	Les rafales se répètent toutes les %.3f ms
+Family	Famille
+Used: %s-%d	Utilisé : %s-%d
+Deviation %.0f Hz, tone spacing %.0f Hz, modulation index %.2f	Excursion %.0f Hz, espacement des tons %.0f Hz, indice de modulation %.2f
+Spread-spectrum hint: noise-like, or a repeating chip code.	Indice d'étalement de spectre : d'allure bruitée, ou code de puces répété.
+envelope variation %.2f, kurtosis %.2f, near-zero %.0f %%, x^n lines %.0f / %.0f / %.0f / %.0f, frequency levels %d, cyclic prefix %.2f, flatness %.2f	variation d'enveloppe %.2f, kurtosis %.2f, proche de zéro %.0f %%, raies x^n %.0f / %.0f / %.0f / %.0f, niveaux de fréquence %d, préfixe cyclique %.2f, platitude %.2f
+%zu symbols	%zu symboles
+EVM %.0f %%	EVM %.0f %%
+timing jitter %.3f symbols	gigue de synchronisation %.3f symboles
+soft values of the slicer	valeurs souples du discriminateur
+constellation after the carrier loop	constellation après la boucle de porteuse
+Symbol rate %.3f Bd, confidence %.0f %%	Débit de symboles %.3f Bd, confiance %.0f %%
+Rate (Bd)	Débit (Bd)
+Estimates within 2 % vote together; spectral lines at twice or three times a rate support it. Set the rate under Options to override.	Les estimations à 2 % près se regroupent ; des raies spectrales à deux ou trois fois un débit l'appuient. Réglez le débit dans Options pour le forcer.
+The decodings tried, most structured first. Two-chip codes (Manchester, Miller) need valid chip pairs. Pick one to decode the frames again with it.	Les décodages essayés, du plus structuré au moins. Les codes à deux puces (Manchester, Miller) exigent des paires de puces valides. Choisissez-en un pour décoder de nouveau les trames avec lui.
+Descrambler	Désembrouilleur
+Chip violations	Violations de puces
+Invert the bits	Inverser les bits
+Descramble with it	Désembrouiller avec ce décodage
+Preamble %zu bits; %zu frames of %zu bits%s	Préambule %zu bits ; %zu trames de %zu bits%s
+Bit-stream autocorrelation peaks at lags %s	Pics d'autocorrélation du flux de bits aux décalages %s
+Sync word (bits)	Mot de synchro (bits)
+Re-frame	Recadrer en trames
+Sync word candidate	Candidat de mot de synchro
+No checksum from the catalogue fits the frames (CRC-8/16/32 variants, Fletcher-16, sums, XOR; every start, position, bit and byte order, both polarities). The bits may still hold errors, or the frames are whitened another way.	Aucune somme de contrôle du catalogue ne correspond aux trames (variantes CRC-8/16/32, Fletcher-16, sommes, XOR ; tous les débuts, positions, ordres de bits et d'octets, les deux polarités). Les bits peuvent encore contenir des erreurs, ou les trames sont blanchies d'une autre façon.
+%s at the end of each frame, over bits %s%zu.., %s first, %s, %d of %d frames	%s à la fin de chaque trame, sur les bits %s%zu.., %s d'abord, %s, %d trames sur %d
+%s over bits %s%zu..%zu, at bit %zu, %s first, %s, %d of %d frames	%s sur les bits %s%zu..%zu, au bit %zu, %s d'abord, %s, %d trames sur %d
+Frame %d, bits %zu..%zu (%zu bits)	Trame %d, bits %zu..%zu (%zu bits)
+LSB first	Bit de poids faible d'abord
+This field in every frame	Ce champ dans chaque trame
+Make this a field	Faire de ceci un champ
+No frames yet.	Aucune trame pour l'instant.
+Heat: how often a bit changes	Carte thermique : fréquence de changement d'un bit
+Heat: entropy	Carte thermique : entropie
+Diff two frames	Comparer deux trames
+bit %d: ones %.0f %%, entropy %.2f, changes %.0f %%	bit %d : uns %.0f %%, entropie %.2f, changements %.0f %%
+Frames %d and %d differ in %zu bits: %s	Les trames %d et %d diffèrent sur %zu bits : %s
+Click or drag across the bits of a frame to read them as hex, numbers or text.	Cliquez ou glissez sur les bits d'une trame pour les lire en hexadécimal, en nombres ou en texte.
+Frame 0	Trame 0
+Notes (saved with the analysis and in the Mode Builder description)	Notes (enregistrées avec l'analyse et dans la description du Créateur de modes)
+Mode Builder description...	Description pour le Créateur de modes...
+Symbol rate, modulation, line code, sync word, frame length, fields and checksum as JSON (docs/SIGNAL-LAB.md); Mode Builder turns it into a decoder.	Débit de symboles, modulation, code de ligne, mot de synchro, longueur de trame, champs et somme de contrôle au format JSON (docs/SIGNAL-LAB.md) ; le Créateur de modes en fait un décodeur.
+Copy it	Copier
+Frames as CSV...	Trames en CSV...
+Hex dump...	Vidage hexadécimal...
+Copy the hex dump	Copier le vidage hexadécimal
+Save the analysis...	Enregistrer l'analyse...
+The description plus the frames, the decoded streams, the log and your notes; load it again under Saved analysis.	La description avec les trames, les flux décodés, le journal et vos notes ; rechargez-la sous Analyse enregistrée.
+Runs the lab on many made-up signals (FSK, GMSK, OOK, PSK with line codes, scramblers, preambles, CRCs, noise and offsets) and counts how often each stage gets the truth back.	Lance le laboratoire sur de nombreux signaux fictifs (FSK, GMSK, OOK, PSK avec codes de ligne, embrouilleurs, préambules, CRC, bruit et décalages) et compte la fréquence à laquelle chaque étape retrouve la vérité.
+Run the evaluation	Lancer l'évaluation
+evaluating	évaluation en cours
+Copy the report	Copier le rapport
+No selection yet: select the signal on the spectrum first.	Aucune sélection : sélectionnez d'abord le signal sur le spectre.
+Demodulates LoRa (chirp spread spectrum) frames from the Recording or the last spectrum selection with the settings below, or finds the settings itself. Receive only: nothing is decrypted.	Démodule les trames LoRa (étalement de spectre à modulation chirp) depuis l'enregistrement ou la dernière sélection du spectre avec les réglages ci-dessous, ou trouve seul les réglages. Réception seulement : rien n'est déchiffré.
+Recording (the file of the Recording tab)	Enregistrement (le fichier de l'onglet Enregistrement)
+Last spectrum selection	Dernière sélection du spectre
+(none, pick one in the Recording tab)	(aucun, en choisir un dans l'onglet Enregistrement)
+Spreading factor	Facteur d'étalement
+Coding rate	Taux de codage
+Only used with the implicit header: an explicit header carries the coding rate.	Utilisé seulement avec l'en-tête implicite : un en-tête explicite porte le taux de codage.
+Sync word (hex)	Mot de synchro (hex)
+Low data rate optimisation	Optimisation pour bas débit de données
+Implicit header	En-tête implicite
+Payload bytes	Octets de charge utile
+CRC	CRC
+Inverted IQ	IQ inversé
+Preamble chirps	Chirps de préambule
+Offset from the centre (Hz)	Décalage par rapport au centre (Hz)
+Auto-detect also measures the offset	La détection automatique mesure aussi le décalage
+Demodulate	Démoduler
+Auto-detect parameters	Détecter automatiquement les paramètres
+Survey all channels	Analyser tous les canaux
+Finds every LoRa signal in the whole capture at once, whatever its spreading factor, bandwidth or sync word, and says which network it looks like (Meshtastic preset, LoRaWAN plan, LoRa APRS, MeshCore, private). Nothing has to be set first.	Trouve d'un coup chaque signal LoRa dans toute la capture, quels que soient son facteur d'étalement, sa largeur de bande ou son mot de synchro, et indique à quel réseau il ressemble (préréglage Meshtastic, plan LoRaWAN, LoRa APRS, MeshCore, privé). Rien n'a besoin d'être réglé au préalable.
+Centre frequency of the capture (MHz, optional)	Fréquence centrale de la capture (MHz, facultatif)
+surveying the LoRa signals	analyse des signaux LoRa
+searching the LoRa parameters	recherche des paramètres LoRa
+demodulating LoRa	démodulation LoRa
+Combinations that heard a preamble (best first):	Combinaisons ayant détecté un préambule (meilleure d'abord) :
+Duty	Cycle
+Copy the frames as hex	Copier les trames en hexadécimal
+Signal Lab	Laboratoire de signaux
+Works out an unknown digital signal step by step: channel, modulation, symbol rate, symbols, line code, frames, checksum and fields. Every stage shows what it found and how sure it is.	Détermine pas à pas un signal numérique inconnu : canal, modulation, débit de symboles, symboles, code de ligne, trames, somme de contrôle et champs. Chaque étape montre ce qu'elle a trouvé et son degré de certitude.
+Summary	Résumé
+1 Channel	1 Canal
+2 Modulation	2 Modulation
+3 Symbol rate	3 Débit de symboles
+4 Line code	4 Code de ligne
+5 Frames	5 Trames
+6 Bit viewer	6 Visionneuse de bits
+LoRa demodulator	Démodulateur LoRa
+Evaluation	Évaluation
+no radio here reaches this frequency	aucun récepteur ici n'atteint cette fréquence
+needs a radio with a higher sample rate	nécessite un récepteur à débit d'échantillonnage plus élevé
+no free radio connected	aucun récepteur libre connecté
+no antenna for this band	aucune antenne pour cette bande
+needs an active antenna	nécessite une antenne active
+needs a dish	nécessite une parabole
+needs a cable feed	nécessite une alimentation par câble
+the active antenna needs power (this radio has no bias tee)	l'antenne active a besoin d'alimentation (ce récepteur n'a pas de té de polarisation)
+%d receivers moved to a better radio.	%d récepteurs déplacés vers un meilleur récepteur.
+Add antenna	Ajouter une antenne
+Enter your antennas once. Modes then use the right radio and antenna by themselves, and the mode list shows what can be received here and what is missing.	Saisissez vos antennes une seule fois. Les modes utilisent alors d'eux-mêmes le bon récepteur et la bonne antenne, et la liste des modes indique ce qui peut être reçu ici et ce qui manque.
+No radio found yet. Connect one and it appears here.	Aucun récepteur trouvé pour l'instant. Connectez-en un et il apparaîtra ici.
+Surprise me	Surprenez-moi
