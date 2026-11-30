@@ -40,6 +40,13 @@ struct MeshPacketInfo {
     int routeType = -1, payloadType = -1, payloadVersion = -1;   // MeshCore header fields
     int pathHashCount = -1, pathHashSize = 0;                    // MeshCore path of a flood or direct packet
     std::string path;                   // MeshCore path hashes in hex, comma separated
+    // direct messages (mesh_dm.h)
+    bool dm = false;                    // addressed to one node (Meshtastic: not broadcast; MeshCore: TXT_MSG / REQ / RESPONSE / PATH)
+    bool pki = false;                   // Meshtastic 2.5+ public-key packet (channel byte 0, X25519 + AES-CCM)
+    size_t payloadLen = 0;              // bytes after the header
+    std::string srcHash, dstHash;       // MeshCore one byte source / destination hashes in hex
+    std::string dmFor;                  // "encrypted for <node>" target when it could not be read
+    std::string dmKey;                  // name of the user's key that decrypted it
 };
 
 struct MeshNodeUpdate {
@@ -122,7 +129,11 @@ public:
     // added later
     void clearUserChannels();                                                              // drops the added channels, keeps the defaults
     std::vector<std::string> channelNames(MeshProtocol p) const;                           // known channels, defaults first
+    // public keys learnt from NodeInfo / adverts (also fed by the tests); used only to read DMs with the user's own imported key
+    void addMeshtasticNodeKey(uint32_t num, const uint8_t pub[32]) const;
+    void addMeshCoreNodeKey(const uint8_t pub[32]) const;
 private:
+    bool decodeCoreDm(int kind, const uint8_t* pay, size_t m, MeshPacketInfo& pi, MeshDecodeResult& r) const;
     struct State;
     std::unique_ptr<State> s_;
 };
