@@ -6406,3 +6406,153 @@ CIS OFDM HDR modem (CIS-45, CIS-60, CIS-93): identification only, from the OFDM 
 CIS-128: identification only: about 128 OFDM carriers at about 21 Bd in 3 kHz (the 6 kHz form is not covered).	CIS-128: nur Erkennung: etwa 128 OFDM-Träger mit etwa 21 Bd in 3 kHz (die 6-kHz-Form ist nicht abgedeckt).
 CIS-3000: identification only: a single 8-PSK carrier at 3000 Bd.	CIS-3000: nur Erkennung: ein einzelner 8-PSK-Träger mit 3000 Bd.
 read	lesen
+failed a check	Prüfung fehlgeschlagen
+Speed (Bd, 0 = automatic)	Geschwindigkeit (Bd, 0 = automatisch)
+Shift (Hz, 0 = automatic)	Shift (Hz, 0 = automatisch)
+The Dropbox link with the ready-built codec files is posted in the Discord: download the files for your system, put them in the codecs folder and press Look again.	Der Dropbox-Link mit den fertigen Codec-Dateien steht auf Discord: Lade die Dateien für dein System herunter, lege sie in den Ordner codecs und drücke Erneut prüfen.
+Look again##wizcodecs	Erneut prüfen##wizcodecs
+Copy build command##wizcodecs	Build-Befehl kopieren##wizcodecs
+Libraries OnAir can use when you add them. Put the file in the codecs folder; it survives updates. Get each one only from its official page below: a DLL from an unofficial site can be malware.	Bibliotheken, die OnAir nutzen kann, wenn du sie hinzufügst. Lege die Datei in den Ordner codecs; sie bleibt bei Updates erhalten. Hol dir jede nur von ihrer offiziellen Seite unten: eine DLL von einer inoffiziellen Seite kann Malware sein.
+File names	Dateinamen
+Put it in	Ablegen in
+Official source	Offizielle Quelle
+Found	Gefunden
+Hover a line for the file names, the folder and the official source.	Eine Zeile überfahren für Dateinamen, Ordner und offizielle Quelle.
+Look again##optlibs	Erneut prüfen##optlibs
+Full list and where to get them	Vollständige Liste und Bezugsquellen
+Browse…##cp16font	Durchsuchen…##cp16font
+Use this font##cp16	Diese Schrift verwenden##cp16
+Identification and measurements only: the Crossfire radio protocol is not published, so no packet is decoded and nothing is shown of what the link carries. A link is named only when its hop pattern matches the 150 Hz mode. Use a capture of at least 6 Msps so enough hop channels are heard.	Nur Erkennung und Messungen: das Crossfire-Funkprotokoll ist nicht veröffentlicht, daher wird kein Paket dekodiert und nichts von dem angezeigt, was die Verbindung trägt. Eine Verbindung wird nur benannt, wenn ihr Sprungmuster zum 150-Hz-Modus passt. Nutze eine Aufnahme von mindestens 6 Msps, damit genug Sprungkanäle gehört werden.
+Packet rate	Paketrate
+Hop channels heard	gehörte Sprungkanäle
+no Crossfire link heard yet	noch keine Crossfire-Verbindung gehört
+What was measured	Was gemessen wurde
+Signal level of the newest report (dB)	Signalpegel des neuesten Berichts (dB)
+links	Verbindungen
+bursts	Bursts
+Follow satellites from the table (passes and Doppler)##csm_pass	Satelliten aus der Tabelle verfolgen (Überflüge und Doppler)##csm_pass
+Look for carriers the table does not explain##csm_blind	Nach Trägern suchen, die die Tabelle nicht erklärt##csm_blind
+Minimum SNR (dB)##csm_snr	Mindest-SNR (dB)##csm_snr
+Carriers followed at once##csm_nch	Gleichzeitig verfolgte Träger##csm_nch
+Lowest elevation (deg)##csm_el	Niedrigster Elevationswinkel (Grad)##csm_el
+Search window around the predicted carrier (Hz)##csm_sw	Suchfenster um den vorhergesagten Träger (Hz)##csm_sw
+Modulation of unknown carriers##csm_mod	Modulation unbekannter Träger##csm_mod
+Baud rate (0: automatic, any value)##csm_baud	Baudrate (0: automatisch, beliebiger Wert)##csm_baud
+Channel width (Hz, 0: automatic, any value)##csm_cw	Kanalbreite (Hz, 0: automatisch, beliebiger Wert)##csm_cw
+Scan resolution (Hz, 0: automatic)##csm_sb	Scan-Auflösung (Hz, 0: automatisch)##csm_sb
+Name##csm_nn	Name##csm_nn
+NORAD number##csm_nd	NORAD-Nummer##csm_nd
+Frequency (MHz)##csm_nf	Frequenz (MHz)##csm_nf
+Modulation##csm_nm	Modulation##csm_nm
+Baud rate##csm_nb	Baudrate##csm_nb
+Refresh orbits##csm_tle	Bahnen aktualisieren##csm_tle
+Export##csm_exp	Exportieren##csm_exp
+Clear##csm_clr	Leeren##csm_clr
+Forward to SatNOGS DB##csm_sids	An SatNOGS DB weiterleiten##csm_sids
+Each new frame of a known satellite (NORAD number) is sent at once to db.satnogs.org under your callsign and the receiver position, as gr-satellites does. The satellite teams use these frames.	Jeder neue Frame eines bekannten Satelliten (NORAD-Nummer) wird sofort unter deinem Rufzeichen und der Empfängerposition an db.satnogs.org gesendet, wie bei gr-satellites. Die Satellitenteams nutzen diese Frames.
+your callsign	dein Rufzeichen
+Needs your callsign and the receiver position (Tuner, Locate).	Braucht dein Rufzeichen und die Empfängerposition (Tuner, Orten).
+Call and country	Rufzeichen und Land
+Keying trend	Tastverlauf
+Speed, dit:dah ratio and character spacing of the focused signal, a point a second. Ideal keying: dashes 3 dots long (1:3) and gaps between characters 3 dots.	Geschwindigkeit, Punkt-Strich-Verhältnis und Zeichenabstand des fokussierten Signals, ein Punkt pro Sekunde. Ideal: Striche 3 Punkte lang (1:3) und Abstände zwischen Zeichen 3 Punkte.
+waiting for a locked signal	wartet auf ein eingerastetes Signal
+dash : dot	Strich : Punkt
+gap, dots	Pause, Punkte
+Rows are 25 kHz channels, columns the hours of the day. Brighter means busier.	Zeilen sind 25-kHz-Kanäle, Spalten die Stunden des Tages. Heller heißt belegter.
+channels with data, first 40 shown	Kanäle mit Daten, die ersten 40 werden angezeigt
+Transmitter delays	Senderlaufzeiten
+A path arrives beyond the guard interval: it interferes. A directional antenna away from it helps.	Ein Pfad kommt außerhalb des Schutzintervalls an: er stört. Eine gerichtete Antenne, die davon weg zeigt, hilft.
+Strongest path comes from bearing	Stärkster Pfad kommt aus Richtung
+no picture received yet (not every station sends one)	noch kein Bild empfangen (nicht jeder Sender sendet eines)
+WAV (decoded)	WAV (dekodiert)
+As broadcast (m4a / mp2)	Wie gesendet (m4a / mp2)
+signal lost: looking on other frequencies	Signal verloren: suche auf anderen Frequenzen
+Played (DL Plus songs)##dabpl	Gespielt (DL-Plus-Titel)##dabpl
+Every ensemble in the capture	Jedes Ensemble in der Aufnahme
+With a capture of several MHz: reads every Band III ensemble in it at once, no scanning. Click a channel to listen.	Bei einer Aufnahme von mehreren MHz: liest jedes Band-III-Ensemble darin gleichzeitig, ohne Suchlauf. Einen Kanal anklicken, um ihn zu hören.
+No ensemble in the capture yet (needs at least 3 MHz of Band III).	Noch kein Ensemble in der Aufnahme (braucht mindestens 3 MHz Band III).
+TII	TII
+All services	Alle Dienste
+also	auch
+Search artist, title, station	Interpret, Titel, Sender suchen
+Artist	Interpret
+Nothing yet: stations that tag their songs (RadioText+ on FM, DL Plus on DAB) fill this list.	Noch nichts: Sender, die ihre Titel kennzeichnen (RadioText+ bei UKW, DL Plus bei DAB), füllen diese Liste.
+No KrakenSDR / KerberosSDR found (dongles with serials 1000 to 1004), or the RTL-SDR library is missing.	Kein KrakenSDR / KerberosSDR gefunden (Dongles mit den Seriennummern 1000 bis 1004), oder die RTL-SDR-Bibliothek fehlt.
+Dual AD9361: 	Dual AD9361: 
+Two channels: the direction finder needs the antenna array's geometry for them (a pair: use the interferometer) and a calibration.	Zwei Kanäle: die Peilung braucht dafür die Geometrie des Antennen-Arrays (ein Paar: das Interferometer nutzen) und eine Kalibrierung.
+Calibration failed: the channels are not coherent, or the noise source did not switch.	Kalibrierung fehlgeschlagen: die Kanäle sind nicht kohärent, oder die Rauschquelle hat nicht umgeschaltet.
+Steer a receive beam of the array. The chosen beam can feed the receiver as a virtual input (Beam 1 to Beam 4).	Einen Empfangsstrahl des Arrays ausrichten. Der gewählte Strahl kann dem Empfänger als virtueller Eingang zugeführt werden (Strahl 1 bis Strahl 4).
+Delay and sum	Verzögerung und Summe
+MVDR (Capon)	MVDR (Capon)
+Null steering (LCMV)	Nullsteuerung (LCMV)
+Beamformer	Beamformer
+Follow the strongest MUSIC peak	Dem stärksten MUSIC-Peak folgen
+Azimuth	Azimut
+Elevation (3D arrays)	Elevation (3D-Arrays)
+Null toward	Null in Richtung
+Waiting for samples.	Warte auf Samples.
+Response toward the null: %.0f dB	Antwort in Richtung der Null: %.0f dB
+KrakenSDR / KerberosSDR (USB)	KrakenSDR / KerberosSDR (USB)
+Dual AD9361 (RX1 + RX2, Pluto clone)	Dual AD9361 (RX1 + RX2, Pluto-Klon)
+address##dfpl	Adresse##dfpl
+gain dB##dfpl	Verstärkung dB##dfpl
+Msps##dfpl	Msps##dfpl
+Scan band	Band absuchen
+283.5 - 325 kHz, 0.5 kHz steps	283,5–325 kHz, Schritte 0,5 kHz
+listening on	hört auf
+Bit rate	Bitrate
+Drones above 120 m, within 5 km of an airport, or near a manned aircraft heard on ADS-B at the same time (needs ADS-B running as the second mode). Each drone and reason once per 10 minutes.	Drohnen über 120 m, innerhalb von 5 km eines Flughafens oder in der Nähe eines bemannten Luftfahrzeugs, das gleichzeitig per ADS-B gehört wird (ADS-B muss als zweiter Modus laufen). Jede Drohne und jeder Grund einmal pro 10 Minuten.
+No pulse pairs yet. Tune to the reply frequency of a DME beacon near an airport or on an airway; a beacon usually needs a line of sight, and the channel table in the Known frequencies list helps.	Noch keine Impulspaare. Auf die Antwortfrequenz eines DME-Funkfeuers in der Nähe eines Flughafens oder auf einer Luftstraße abstimmen; ein Funkfeuer braucht meist Sichtverbindung, und die Kanaltabelle in der Liste Bekannte Frequenzen hilft.
+TACAN radial	TACAN-Radial
+Voice codec loaded	Sprachcodec geladen
+AMBE+2 plug-in. Encrypted calls are shown as ENC and not decoded.	AMBE+2-Plug-in. Verschlüsselte Gespräche werden als ENC angezeigt und nicht dekodiert.
+AMBE+2 through the mbelib you installed. Encrypted calls are not decoded.	AMBE+2 über die installierte mbelib. Verschlüsselte Gespräche werden nicht dekodiert.
+Voice codec missing	Sprachcodec fehlt
+DMR uses AMBE+2. Install the plug-in from the help. Calls are still found and logged.	DMR nutzt AMBE+2. Installiere das Plug-in aus der Hilfe. Gespräche werden trotzdem gefunden und protokolliert.
+Trunked system	Bündelfunksystem
+rest channel	Ruhekanal
+group	Gruppe
+Hytera XPT	Hytera XPT
+Field positions	Feldpositionen
+Inferred from the control blocks. The maker publishes no description.	Aus den Steuerblöcken abgeleitet. Der Hersteller veröffentlicht keine Beschreibung.
+free LCN	freie LCN
+Show on map##wlmap	Auf der Karte zeigen##wlmap
+Call list	Anrufliste
+last	letzte
+continues	setzt fort
+no data in this frame	keine Daten in diesem Frame
+data in this frame	Daten in diesem Frame
+finishes here	endet hier
+reserved	reserviert
+none in this mode	in diesem Modus keine
+slow data	langsame Daten
+Find DRM	DRM suchen
+Looks a few seconds at each short wave band for channels shaped like DRM and lists them. A radio that captures at least 500 kHz is needed. The shape is a guess until it decodes.	Schaut einige Sekunden in jedes Kurzwellenband nach Kanälen, die wie DRM aussehen, und listet sie auf. Ein Empfänger mit mindestens 500 kHz Aufnahmebreite wird benötigt. Die Form ist eine Vermutung, bis sie dekodiert.
+Stop finding##drm	Suche beenden##drm
+Stopped.	Beendet.
+Stopped: you tuned by hand.	Beendet: du hast manuell abgestimmt.
+Stopped: the receiver was stopped.	Beendet: der Empfänger wurde gestoppt.
+No DRM-shaped channel found right now.	Gerade kein DRM-ähnlicher Kanal gefunden.
+Done.	Fertig.
+Looking at %.3f MHz (%d of %d).	Schaue auf %.3f MHz (%d von %d).
+Decode	Dekodieren
+scheduled now: %s	jetzt geplant: %s
+Schedule updated.	Sendeplan aktualisiert.
+Broadcast schedule (drm.org)	Sendeplan (drm.org)
+Update from drm.org	Von drm.org aktualisieren
+Get the schedule from drm.org	Sendeplan von drm.org holen
+Downloads the current DRM broadcast schedule from the DRM Association's web site (one page, about 300 KB). A copy is kept for offline use. Nothing else is sent.	Lädt den aktuellen DRM-Sendeplan von der Website der DRM Association herunter (eine Seite, etwa 300 KB). Eine Kopie wird für den Offline-Gebrauch gespeichert. Sonst wird nichts gesendet.
+No schedule yet: get it from drm.org (needs the internet once).	Noch kein Sendeplan: von drm.org holen (einmal Internet nötig).
+Season %s (%s to %s), updated %s; this copy fetched %s. All times UTC.	Saison %s (%s bis %s), aktualisiert %s; diese Kopie geladen am %s. Alle Zeiten in UTC.
+On air now	Jetzt auf Sendung
+Only the broadcasts scheduled for this minute (and the ones whose days are not known). Off: the whole schedule, the next start first.	Nur Sendungen, die für diese Minute geplant sind (und jene, deren Tage nicht bekannt sind). Aus: der ganze Sendeplan, der nächste Beginn zuerst.
+All regions	Alle Regionen
+Nothing scheduled on air right now in this region. Untick On air now for the whole list.	In dieser Region läuft gerade nichts. Für die ganze Liste "Jetzt auf Sendung" abwählen.
+No entries.	Keine Einträge.
+Language / target	Sprache / Ziel
+Tune to %.0f kHz and decode. %s	Auf %.0f kHz abstimmen und dekodieren. %s
+on air now	jetzt auf Sendung
+maybe now (days not fixed)	vielleicht jetzt (Tage nicht festgelegt)
+times not listed	Zeiten nicht angegeben
+Other frequencies this station announces: the same multiplex, or the same programme on AM, FM or DAB. Click to tune. Greyed: not on the air now by its own schedule.	Weitere Frequenzen, die dieser Sender ankündigt: derselbe Multiplex oder dasselbe Programm auf AM, UKW oder DAB. Anklicken zum Abstimmen. Ausgegraut: laut eigenem Plan gerade nicht auf Sendung.
+same multiplex	gleicher Multiplex
