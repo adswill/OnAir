@@ -116,7 +116,7 @@ void errorMeter(float er, float w) {
         dl->AddRectFilled(ImVec2(p.x, p.y + h * 0.4f), ImVec2(p.x + std::max(2.f, w * f), p.y + h * 1.4f), u32(c), 2);
     }
     ImGui::Dummy(ImVec2(w, h * 1.8f));
-    if (ImGui::IsItemHovered()) ImGui::SetTooltip(er >= 0 ? "Bit errors: %.2f %%. Speech gets rough above 3 %% and breaks up above 8 %%." : "Bit errors: not measured yet", er * 100.f);
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip(er >= 0 ? tr("Bit errors: %.2f %%. Speech gets rough above 3 %% and breaks up above 8 %%.") : tr("Bit errors: not measured yet"), er * 100.f);
 }
 
 void openFolder(const std::string& dir) {
@@ -586,7 +586,7 @@ void conversationsTab(vm::Monitor& m) {
                 ImGui::TableNextColumn();
                 if (c.errorRate >= 0) ImGui::Text("%s %.1f %%", vm::signalLabel(c.errorRate), c.errorRate * 100.f); else ImGui::TextDisabled("-");
                 ImGui::TableNextColumn();
-                if (!c.file.empty()) { if (ImGui::SmallButton(tr("Play"))) dect2::openUrl(c.file); if (ImGui::IsItemHovered()) ImGui::SetTooltip(tr("Opens the recording in your sound player:\n%s", c.file.c_str()); }
+                if (!c.file.empty()) { if (ImGui::SmallButton(tr("Play"))) dect2::openUrl(c.file); if (ImGui::IsItemHovered()) ImGui::SetTooltip(tr("Opens the recording in your sound player:\n%s"), c.file.c_str()); }
                 else ImGui::TextDisabled("-");
                 ImGui::PopID();
             }
