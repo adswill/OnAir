@@ -5,6 +5,7 @@
 // group, the search matches, and the Mode menu's chunks cover a category exactly with no chunk over the limit.
 #include "ui/menu_groups.h"
 #include <cstdio>
+#include <cstring>
 #include <map>
 #include <set>
 #include <string>
@@ -49,21 +50,20 @@ static const char* const kOld[] = {
     "Map",
     "Voice scout",
     "Sweep scanner",
-    "Station health",
     "Search everything heard",
     "Insights",
     "My station",
-    "Reception doctor",
-    "RF fingerprint",
     "Everything in view",
     "Multi-radio trunking",
-    "Scanner (highly experimental)",
     "Propagation...",
     "Antenna designer...",
     "Antenna rotator...",
     "Voice keys...",
     "Calibrate frequency..."
 };
+
+// 4.9: removed on purpose (the owner's declutter). Each is absent from the table and leaves a "Moved" stub for one release.
+static const char* const kRemoved[] = {"Station health", "Reception doctor", "RF fingerprint", "Scanner (highly experimental)"};
 
 int main() {
     int n = 0;
@@ -86,16 +86,25 @@ int main() {
     }
     // every item of the old flat Tools menu is present exactly once in the new menus
     for (const char* l : kOld) CHECK(seen[l] == 1, "\"%s\" appears %d times in the table (want 1)", l, seen[l]);
+    for (const char* l : kRemoved) CHECK(seen[l] == 0, "\"%s\" was removed in 4.9 but is still in the table", l);
+    { int nm = 0; const MovedItem* mv = movedItems(nm);
+      for (const char* l : kRemoved) { int c = 0; for (int i = 0; i < nm; i++) if (!strcmp(mv[i].was, l)) { c++; CHECK(!strncmp(mv[i].label, "Moved: use ", 11), "%s: stub text", l); } CHECK(c == 1, "\"%s\" has %d Moved stubs (want 1)", l, c); }
+      for (int i = 0; i < nm; i++) CHECK(mv[i].sub >= 0 && mv[i].sub < kNumSubMenus && subMenu(mv[i].sub).menu == mv[i].menu, "stub %d: submenu does not belong to its menu", i); }
+    { int more = -1; for (int s = 0; s < kNumSubMenus; s++) if (!strcmp(subMenu(s).title, "More tools")) more = s;
+      CHECK(more >= 0, "More tools submenu missing");
+      for (const char* l : {"Insights", "Signal Lab...", "Protocol lab...", "Passive radar", "Interference hunter", "nRF24 / ESP32 radio...", "Digital video generator...", "LAN swarm..."}) {
+          bool in = false; for (int i = 0; i < n; i++) if (!strcmp(it[i].label, l) && it[i].sub == more) in = true;
+          CHECK(in, "\"%s\" not under More tools", l); } }
     CHECK(seen["Plugin store..."] == 1, "Plugin store entry missing");
     CHECK(seen["Record on decode..."] == 1, "Record on decode entry missing");
     CHECK(seen["Shared channel list"] == 1, "Shared channel list entry missing");
-    CHECK(n == (int)(sizeof kOld / sizeof kOld[0]) + 3, "table has %d items, the old menu %d + Plugin store + Record on decode + Shared channel list", n, (int)(sizeof kOld / sizeof kOld[0]));
-    CHECK(n == 52, "52 entries moved out of Tools, got %d", n);
+    CHECK(n == (int)(sizeof kOld / sizeof kOld[0]) + 3, "table has %d items, the old menu %d (without the 4 removed) + Plugin store + Record on decode + Shared channel list", n, (int)(sizeof kOld / sizeof kOld[0]));
+    CHECK(n == 48, "48 entries (52 minus the 4 removed), got %d", n);
     // the Simple layout reaches items by id (toolById): the ones it uses must still exist
     for (Tool t : {Tool::Frequencies, Tool::Messages, Tool::Transcripts, Tool::Map, Tool::Heard, Tool::Recordings, Tool::Scheduler, Tool::Backup})
         CHECK(ids.count((int)t) == 1, "Simple layout tool id %d missing", (int)t);
     // entries per menu, and no menu over the limit
-    const int want[kNumMenus] = {10, 15, 14, 5, 8};   // Receive, Decode, Analyse, Server (the new feeds), Advanced
+    const int want[kNumMenus] = {9, 15, 14, 4, 6};   // Receive, Decode, Analyse, Server (the new feeds), Advanced
     for (int m = 0; m < kNumMenus; m++) {
         CHECK(perMenu[m] == want[m], "menu %s has %d entries, want %d", menuTitle((Menu)m), perMenu[m], want[m]);
         CHECK(perMenu[m] <= kMaxMenuEntries && kMaxMenuEntries == 16, "menu %s has %d entries: no menu over 16", menuTitle((Menu)m), perMenu[m]);
@@ -108,7 +117,7 @@ int main() {
         CHECK(*subMenu(s).title, "submenu %d has no title", s);
         CHECK(perSub[s] >= 2 && perSub[s] <= 9, "submenu %d (%s) has %d items", s, subMenu(s).title, perSub[s]);
     }
-    CHECK(perSub[0] == 4 && perSub[1] == 2 && perSub[2] == 3 && perSub[3] == 6 && perSub[4] == 3 && perSub[5] == 4 && perSub[6] == 5 && perSub[7] == 4, "submenu item counts");
+    CHECK(perSub[0] == 3 && perSub[1] == 2 && perSub[2] == 3 && perSub[3] == 6 && perSub[4] == 2 && perSub[5] == 3 && perSub[6] == 4 && perSub[7] == 2 && perSub[8] == 8, "submenu item counts");
     CHECK(matchesQuery("Interference hunter", "HUNT") && matchesQuery("Map", "") && !matchesQuery("Map", "zzz"), "search");
     // Alt accelerators: one letter per top-level menu, no two the same, anything else opens nothing
     CHECK(menuForAccelerator('f') == TopMenu::File && menuForAccelerator('F') == TopMenu::File, "Alt+F opens File");

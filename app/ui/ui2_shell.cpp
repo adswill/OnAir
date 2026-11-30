@@ -325,10 +325,6 @@ void sideToolsBody(App& a) {
     tool("Search everything heard", a.heardOpen, N_("One box for a call sign, ICAO address, MMSI or frequency, across the history of every mode"));
     tool("Insights", a.insightOpen, N_("What your decodes show: who hears you, antenna pattern, APRS health, talkgroup busy hours, trunk load, automatic pages, overdue broadcasts"));
     tool("My station", a.stationOpen, N_("Your radios and antennas, entered once: modes pick the right ones and the mode list shows what can be received"));
-    tool("Reception doctor", a.doctorOpen, N_("Why is nothing decoding? Checks overload, level, offset, bandwidth, interferers, drops and the mode from the live signal, with one-click fixes"));
-    tool("RF fingerprint", a.rfFpOpen, N_("Recognise an individual transmitter by its RF fingerprint (carrier offset, key-up transient, pilot, spurs), also when it sends only a carrier. Logs every transmission."));
-    tool("Station health", a.stationHealthOpen, N_("Noise floor, ADC level and reference stations per band, with plain advice on gain, filters and antenna placement"));
-    tool("Scanner (highly experimental)", a.scanViewOpen, "HIGHLY EXPERIMENTAL: memories, scan list and tones in one view; steps through them and stops on activity");
     ImGui::Separator();
     themeChoice(a, false);
     accentMenu();
@@ -628,16 +624,11 @@ static void toolMenuItem(App& a, const menugroups::ToolItem& it) {
             tip(tr("A world map: find a position by coordinates or Maidenhead locator, distance and bearing from your location")); break;
         case T::VoiceScout: ImGui::MenuItem(lab, nullptr, &a.voiceScoutOpen); break;
         case T::Sweep: ImGui::MenuItem(lab, nullptr, &a.sweepOpen); break;
-        case T::StationHealth: ImGui::MenuItem(lab, nullptr, &a.stationHealthOpen); break;
         case T::Heard: ImGui::MenuItem(lab, nullptr, &a.heardOpen); break;
         case T::Insights: ImGui::MenuItem(lab, nullptr, &a.insightOpen); break;
         case T::MyStation: ImGui::MenuItem(lab, nullptr, &a.stationOpen); break;
-        case T::Doctor: ImGui::MenuItem(lab, nullptr, &a.doctorOpen); break;
-        case T::RfFp: ImGui::MenuItem(lab, nullptr, &a.rfFpOpen); break;
         case T::WideAll: ImGui::MenuItem(lab, nullptr, &a.wideAllOpen); break;
         case T::Trunking: ImGui::MenuItem(lab, nullptr, &a.trunkPoolOpen); break;
-        case T::Scanner: ImGui::MenuItem(lab, nullptr, &a.scanViewOpen);
-            tip(tr("HIGHLY EXPERIMENTAL: step through a list of frequencies and modes, or a band, and stop on activity")); break;
         case T::Propagation: ImGui::MenuItem(lab, nullptr, &a.propOpen);
             tip(tr("Where a transmitter can be received: predicted SNR on the map from power, frequency, time and the SNR you need. No terrain.")); break;
         case T::AntDesigner: ImGui::MenuItem(lab, nullptr, &a.antdOpen);
@@ -664,6 +655,14 @@ static void toolsOfMenu(App& a, menugroups::Menu m, bool memorySubmenu) {
         if (menugroups::subMenu(s).menu != m) continue;
         if (!ImGui::BeginMenu(tr(menugroups::subMenu(s).title))) continue;
         for (int i = 0; i < n; i++) if (items[i].menu == m && items[i].sub == s) toolMenuItem(a, items[i]);
+        {   // stubs of the removed items (one release): one line per distinct text
+            int nm = 0; const menugroups::MovedItem* mv = menugroups::movedItems(nm);
+            for (int i = 0; i < nm; i++) {
+                if (mv[i].menu != m || mv[i].sub != s) continue;
+                bool dup = false; for (int j = 0; j < i; j++) if (mv[j].menu == m && mv[j].sub == s && !strcmp(mv[j].label, mv[i].label)) dup = true;
+                if (!dup) ImGui::MenuItem(tr(mv[i].label), nullptr, false, false);
+            }
+        }
         ImGui::EndMenu();
     }
 }
