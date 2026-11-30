@@ -1703,6 +1703,9 @@ if(DECT2_BUILD_TESTS)
   add_executable(test_scan_lockout tests/scan/test_lockout.cpp)   # scan lockouts (ageing recheck schedule, proven hit, Perm/Timed) and the per-band noise guard
   target_link_libraries(test_scan_lockout PRIVATE dect2core)
   add_test(NAME scan_lockout COMMAND test_scan_lockout)
+  add_executable(test_scan_hitlog tests/scan/test_scan_hitlog.cpp)   # scan hit log: audio file names, UTC text, JSON lines and CSV round trips, the in-memory index, size rotation
+  target_link_libraries(test_scan_hitlog PRIVATE dect2core)
+  add_test(NAME scan_hitlog COMMAND test_scan_hitlog)
   add_executable(test_scan_hunt_vm tests/scan/test_scan_hunt_vm.cpp)   # the Hunt tab's view model: found list filter / sort, Catch card states, hang countdown (app/scan/hunt_vm.h)
   target_include_directories(test_scan_hunt_vm PRIVATE core/include app)
   add_test(NAME scan_hunt_vm COMMAND test_scan_hunt_vm)
