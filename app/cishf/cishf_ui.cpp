@@ -4,6 +4,7 @@
 // CIS HF modes screens (families 620 - 626, core/src/cishf, docs/CIS-HF-3.9.md): what was found, the measured parameters, the decoded text
 // (characters, frames or phase steps) and the events. Receive only; nothing is decrypted. Advanced: forced speed and shift for the FSK modes.
 #include "app.h"
+#include "state/results_export.h"
 #include "dect2/cishf/cishf_rx.h"
 #include "dect2/cishf/cishf_tel.h"
 #include <string>
@@ -56,6 +57,13 @@ void tab(App& a) {
     }
     if (ImGui::Button(tr("Clear"))) a.engine.cisHf(kind).clearResults();
     ImGui::SeparatorText(tr("Events"));
+    {
+        static std::string saveNote;
+        resexp::Table x; x.cols = {"time_s", "text"};
+        for (const auto& e : t.events) x.add({resexp::num(e.timeSec, 1), e.text});
+        resexp::saveButton(x, "cishf_events", saveNote, "svcishf");
+        if (!saveNote.empty()) { ImGui::SameLine(); ImGui::TextDisabled("%s", saveNote.c_str()); }
+    }
     for (const auto& e : t.events) ImGui::Text("%7.1f s  %s", e.timeSec, e.text.c_str());
     if (kind <= 1 && ImGui::CollapsingHeader(trw("Advanced"))) {
         static float baud[2] = {0, 0}, shift[2] = {0, 0};

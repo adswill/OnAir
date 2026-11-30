@@ -6,6 +6,7 @@
 // voice needs (docs/CODECS.md).
 #include "dect2/common/time_fmt.h"
 #include "app.h"
+#include "state/results_export.h"
 #include "ui/kit/mode_panel.h"
 #include "ui/kit/mode_frame.h"
 #include "ui/kit/session_list.h"
@@ -99,6 +100,16 @@ void callsView(App& a) {
             txt += b;
         }
         ImGui::SetClipboardText(txt.c_str());
+    }
+    {
+        static std::string note;
+        resexp::Table x; x.cols = {"time", "kind", "from", "to", "type", "cc", "details", "duration_s"};
+        for (const auto& e : log)
+            x.add({clock(e.wallTime), kindOf(e), dect2::dpmrId(e.src), dect2::dpmrId(e.dst), dect2::dpmr::callTypeName(e.callType), ccText(e.cc),
+                   e.kind == 0 ? (e.voice ? "voice played" : "") : e.text, resexp::num(e.durSec, 1)}, (double)e.wallTime);
+        ImGui::SameLine();
+        resexp::saveButton(x, "dpmr", note, "svdpmr");
+        if (!note.empty()) { ImGui::SameLine(); ImGui::TextDisabled("%s", note.c_str()); }
     }
     if (!ImGui::BeginTable("##dpmrlog", 8 + (wideActive(a) ? 1 : 0), ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_ScrollX, ImVec2(0, ImGui::GetContentRegionAvail().y))) return;
     ImGui::TableSetupScrollFreeze(0, 1);

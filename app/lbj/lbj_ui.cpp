@@ -3,6 +3,8 @@
 
 // LBJ screens: train number, kilometre marker, locomotive ID and a log of recent warnings.
 #include "app.h"
+#include "state/results_export.h"
+#include "dect2/common/time_fmt.h"
 #include "dect2/lbj/lbj_rx.h"
 #include "dect2/lbj/lbj_tel.h"
 #include <algorithm>
@@ -60,6 +62,15 @@ void tab(App& a) {
         ImGui::Spacing();
         ImGui::TextDisabled(tr("listening (level %.0f dBFS, offset %+.0f Hz)"), t.levelDb, t.cfoHz);
         return;
+    }
+    {
+        static std::string saveNote;
+        resexp::Table x; x.cols = {"time", "train", "speed_kmh", "km_post", "direction", "locomotive", "route", "level_db", "crc_ok"};
+        for (const auto& m : t.messages)
+            x.add({dect2::timefmt::clock(m.wallTime), m.train, m.speedKmh, m.kmMarker, m.direction, m.loco, m.route,
+                   m.rssiDb > -199 ? resexp::num(m.rssiDb, 0) : std::string(), m.crcOk ? "1" : "0"}, (double)m.wallTime);
+        resexp::saveButton(x, "lbj", saveNote, "svlbj");
+        if (!saveNote.empty()) { ImGui::SameLine(); ImGui::TextDisabled("%s", saveNote.c_str()); }
     }
     if (ImGui::BeginTable("##lbjlog", 8, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_Resizable, ImVec2(0, ImGui::GetContentRegionAvail().y * 0.7f))) {
         ImGui::TableSetupColumn(tr("Seen"));
