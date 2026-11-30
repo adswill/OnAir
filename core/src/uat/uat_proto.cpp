@@ -4,6 +4,7 @@
 // UAT protocol layer: wraps dump978 uat_decode and maps into UatTelemetry types.
 #include "dect2/uat/uat_proto.h"
 #include "dect2/uat/uat_twgo.h"
+#include "dect2/uat/uat_fisb_view.h"
 #include "dect2/adsb/adsb_msg.h"
 #include "dect2/uat/uat_decode_c.h"
 #include "dect2/uat/uat_frame.h"
@@ -32,12 +33,6 @@ void fillAcFromMdb(const uat_adsb_mdb& m, UatAircraft& ac) {
     ac.tisb = m.address_qualifier == AQ_TISB_ICAO || m.address_qualifier == AQ_TISB_OTHER;
 }
 
-std::string fisbTextFromApdu(const fisb_apdu& ap) {
-    if (!ap.data || ap.length == 0) return {};
-    std::string t((const char*)ap.data, (const char*)ap.data + ap.length);
-    while (!t.empty() && (t.back() == '\r' || t.back() == '\n' || t.back() == ' ')) t.pop_back();
-    return t;
-}
 
 } // namespace
 
@@ -88,7 +83,7 @@ bool uatDecodeFrame(const UatRawFrame& raw, UatDecoded& out) {
             out.kind = UatDecoded::Kind::Fisb;
             out.fisb.productId = fr.fisb.product_id;
             out.fisb.title = uatFisbProductName(fr.fisb.product_id);
-            out.fisb.text = fisbTextFromApdu(fr.fisb);
+            out.fisb.text = uatFisbPayloadText(fr.fisb.product_id, fr.fisb.data, (size_t)fr.fisb.length);
             if (fr.fisb.product_id >= 8 && fr.fisb.product_id <= 16) {
                 std::string tw;
                 if (uatTwgoDecode((uint16_t)fr.fisb.product_id, fr.fisb.data, (size_t)fr.fisb.length, tw, out.overlays)) out.fisb.text = tw;
