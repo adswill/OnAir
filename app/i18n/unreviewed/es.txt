@@ -1444,3 +1444,153 @@ Read characters
 Font: CP16 stations send 16 x 16 dot characters, usually from an HZK16 font. The characters are read best with the sender's font: choose an HZK16 file or a .ttf / .otf here. Empty: the bundled Noto Sans CJK SC, drawn at 16 dots.
 Font file
 Browse…##cp16font
+Use this font##cp16
+Font loaded.
+About this mode
+Identification and measurements only: the Crossfire radio protocol is not published, so no packet is decoded and nothing is shown of what the link carries. A link is named only when its hop pattern matches the 150 Hz mode. Use a capture of at least 6 Msps so enough hop channels are heard.
+Packet rate
+Hop channels heard
+Spread
+no Crossfire link heard yet
+What was measured
+Signal level of the newest report (dB)
+links
+bursts
+Follow satellites from the table (passes and Doppler)##csm_pass
+Look for carriers the table does not explain##csm_blind
+Minimum SNR (dB)##csm_snr
+Carriers followed at once##csm_nch
+Lowest elevation (deg)##csm_el
+Search window around the predicted carrier (Hz)##csm_sw
+Modulation of unknown carriers##csm_mod
+Baud rate (0: automatic, any value)##csm_baud
+Channel width (Hz, 0: automatic, any value)##csm_cw
+Scan resolution (Hz, 0: automatic)##csm_sb
+Name##csm_nn
+NORAD number##csm_nd
+Frequency (MHz)##csm_nf
+Modulation##csm_nm
+Baud rate##csm_nb
+Add##csm_add
+Refresh orbits##csm_tle
+Export##csm_exp
+Clear##csm_clr
+Forward to SatNOGS DB##csm_sids
+Each new frame of a known satellite (NORAD number) is sent at once to db.satnogs.org under your callsign and the receiver position, as gr-satellites does. The satellite teams use these frames.
+your callsign
+%d sent, %d failed
+Needs your callsign and the receiver position (Tuner, Locate).
+Call and country
+Keying trend
+Speed, dit:dah ratio and character spacing of the focused signal, a point a second. Ideal keying: dashes 3 dots long (1:3) and gaps between characters 3 dots.
+waiting for a locked signal
+dash : dot
+gap, dots
+Channel load
+No messages in the last 30 minutes.
+Per minute
+Good
+Cumulative share
+Fewest channels for 90 percent of the traffic
+Replay: where every aircraft was a few minutes ago, from the positions received since this window started (up to one hour back, gaps of more than 2 minutes are not bridged).
+Flying circles or a holding pattern:
+turns
+clockwise
+anticlockwise
+No aircraft is flying circles (needs about one full turn in 15 minutes).
+%.1f minutes ago
+aircraft at that time
+tracked
+Nothing yet: keep the receiver running.
+Altitude ft
+Distance km
+ATIS letter tracker and VOLMET
+Reads the live transcripts of the airband channels (Transcripts need the speech model). A channel whose label says ATIS or VOLMET, or that read an information letter twice, is an ATIS channel: the current letter, its age, and a notice when the letter changes. A VOLMET read-out lists the airports it named.
+No ATIS channel found yet.
+information
+minutes ago
+letter not read yet
+VOLMET airports
+Coverage by bearing and ship types
+Set your position (ADS-B antenna position) for the coverage.
+Typical nm
+Farthest nm
+Blind sectors (heard on both sides, nothing in between)
+Kept for this session; 24 hours of reports.
+Ships by type
+Carrier, sideband and station ID
+The listened channel is outside the capture.
+A steady offset of 50 to 200 Hz marks an off-raster or pirate transmitter; it is also what the synchronous detector has to pull in.
+No carrier line found in the channel.
+Looks like
+Station ID: put a schedule file (khz,HHMM,HHMM,days,name,country; for example from an EiBi export) at am_schedule.csv in the data folder.
+Station ID: nothing in your schedule on this frequency now.
+Stations heard and CQ callers
+Callsigns found in the decoded text of all signals in the window, newest first, with the number of times seen. CQ marks a station that was read calling CQ. Garbled text can give false calls: check by ear.
+CQ callers only##d40cwh
+stations heard
+Service ranking and transmitters
+Ranking needs 3 readings (15 s) of a locked ensemble.
+Mean SNR
+Best first: a high mean SNR that stays steady and is decoded in every reading. Readings are of the ensemble the service belongs to, so ranking compares services across the ensembles you visit.
+Transmitter names: put a CSV (main,sub,name,lat,lon[,kW]) at dab_transmitters.csv in the data folder.
+No transmitter identification heard yet.
+Set your position (ADS-B antenna position) for distance and bearing.
+not in your list
+Station names and DX alarm
+No station above 6 dB yet.
+Also on
+The name is the one most reads agree on (8 clean characters). The same programme code on two frequencies within 300 kHz is one station.
+DX opening alarm
+Warns when several foreign stations appear that this site does not normally receive (tropo or sporadic-E). Learn this site's normal band first.
+Learn normal band
+learning: leave the census running for a few minutes, then untick
+No baseline yet: tick Learn normal band.
+Heard stations, band summary and clear frequency
+Built from the decodes of this session. Heard: callsigns in the messages, newest first. Band summary: spots in the last 30 minutes per band, with the farthest one and the directions it is open to (needs your position and the stations' locators). Clear frequency: the widest gap in 200 - 2900 Hz for the even and the odd slot, from the last decodes: call there to avoid sitting on somebody. Suggested band: the busiest of the last hour, every band still revisited every 30 minutes.
+No decodes in the last 30 minutes.
+Clear frequency
+even slots
+odd slots
+quieter
+odd
+even
+Suggested band
+CQ callers only##d40ftxh
+Best beacon frequency for this hour
+Learned from what this receiver heard at this hour of the day on each beacon frequency (averaged over days, kept between runs in hf_bandclock.txt). It needs a few days of listening; a missing hour is filled from the hours next to it, and says so. No propagation model, nothing is downloaded.
+Nothing learned yet for this hour: leave the beacon monitor running.
+Best now
+typically
+ (from the neighbouring hours)
+A different frequency is best in
+h (UTC)
+No change expected in the next 24 hours.
+Line code worked out from the pulse and gap lengths of this burst: how the bits are coded, the short and long length, the gap that separates repeated rows and the bits per row. The flex line can be pasted into rtl_433. Noise bursts are not claimed; the confidence tells how well the lengths fit.
+Classifier: no regular line code found.
+Classifier
+bits per row
+Capcode groups
+None yet: capcodes paged together at least 3 times within 20 seconds form a group.
+capcodes
+incidents
+Incidents (one row per beacon)
+Bursts of the same beacon ID grouped. A real beacon repeats about every 50 seconds and, if it carries a position, sends it again; a 5 second echo or a single burst is not flagged. Self-test bursts are counted separately. Receive only: do not rely on this for safety.
+No beacon yet.
+Repeat
+Position drift
+Rank
+self-test
+Look at this
+test
+watch
+Blind scan and dish pointing
+Scanning...
+Scan the capture for carriers
+Averages 40 spectrum frames of the whole capture and lists every carrier: centre, width, symbol rate (snapped to a standard rate) and C/N. Widen the capture to cover the LNB band.
+No scan yet.
+Narrowest carrier (MHz)
+Dish pointing aid
+Reset peak
+LNB drift watch
+Tune onto a steady beacon or carrier and leave the receiver locked: the offset of the carrier from the tuned frequency is the LNB's error. It shows the error in kHz and ppm of the LO, the drift per minute, and says when it has settled (an LNB drifts while it warms up: wait before fine pointing).

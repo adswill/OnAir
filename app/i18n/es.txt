@@ -5094,3 +5094,153 @@ Read characters	Caracteres leídos
 Font: CP16 stations send 16 x 16 dot characters, usually from an HZK16 font. The characters are read best with the sender's font: choose an HZK16 file or a .ttf / .otf here. Empty: the bundled Noto Sans CJK SC, drawn at 16 dots.	Fuente: las estaciones CP16 envían caracteres de 16 x 16 puntos, normalmente de una fuente HZK16. Los caracteres se leen mejor con la fuente del emisor: elija aquí un archivo HZK16 o un .ttf / .otf. Vacío: la Noto Sans CJK SC incluida, dibujada a 16 puntos.
 Font file	Archivo de fuente
 Browse…##cp16font	Examinar…##cp16font
+Use this font##cp16	Usar esta fuente##cp16
+Font loaded.	Fuente cargada.
+About this mode	Acerca de este modo
+Identification and measurements only: the Crossfire radio protocol is not published, so no packet is decoded and nothing is shown of what the link carries. A link is named only when its hop pattern matches the 150 Hz mode. Use a capture of at least 6 Msps so enough hop channels are heard.	Solo identificación y mediciones: el protocolo de radio Crossfire no está publicado, así que no se decodifica ningún paquete y no se muestra nada de lo que transporta el enlace. Un enlace solo se nombra cuando su patrón de saltos coincide con el modo de 150 Hz. Use una captura de al menos 6 Msps para oír suficientes canales de salto.
+Packet rate	Velocidad de paquetes
+Hop channels heard	Canales de salto escuchados
+Spread	Dispersión
+no Crossfire link heard yet	aún no se ha escuchado ningún enlace Crossfire
+What was measured	Qué se ha medido
+Signal level of the newest report (dB)	Nivel de señal del informe más reciente (dB)
+links	enlaces
+bursts	ráfagas
+Follow satellites from the table (passes and Doppler)##csm_pass	Seguir satélites de la tabla (pasos y Doppler)##csm_pass
+Look for carriers the table does not explain##csm_blind	Buscar portadoras que la tabla no explica##csm_blind
+Minimum SNR (dB)##csm_snr	SNR mínima (dB)##csm_snr
+Carriers followed at once##csm_nch	Portadoras seguidas a la vez##csm_nch
+Lowest elevation (deg)##csm_el	Elevación mínima (grados)##csm_el
+Search window around the predicted carrier (Hz)##csm_sw	Ventana de búsqueda alrededor de la portadora prevista (Hz)##csm_sw
+Modulation of unknown carriers##csm_mod	Modulación de portadoras desconocidas##csm_mod
+Baud rate (0: automatic, any value)##csm_baud	Velocidad de símbolo (0: automática, cualquier valor)##csm_baud
+Channel width (Hz, 0: automatic, any value)##csm_cw	Ancho de canal (Hz, 0: automático, cualquier valor)##csm_cw
+Scan resolution (Hz, 0: automatic)##csm_sb	Resolución de barrido (Hz, 0: automática)##csm_sb
+Name##csm_nn	Nombre##csm_nn
+NORAD number##csm_nd	Número NORAD##csm_nd
+Frequency (MHz)##csm_nf	Frecuencia (MHz)##csm_nf
+Modulation##csm_nm	Modulación##csm_nm
+Baud rate##csm_nb	Velocidad de símbolo##csm_nb
+Add##csm_add	Añadir##csm_add
+Refresh orbits##csm_tle	Actualizar órbitas##csm_tle
+Export##csm_exp	Exportar##csm_exp
+Clear##csm_clr	Borrar##csm_clr
+Forward to SatNOGS DB##csm_sids	Reenviar a SatNOGS DB##csm_sids
+Each new frame of a known satellite (NORAD number) is sent at once to db.satnogs.org under your callsign and the receiver position, as gr-satellites does. The satellite teams use these frames.	Cada trama nueva de un satélite conocido (número NORAD) se envía al instante a db.satnogs.org con su indicativo y la posición del receptor, como hace gr-satellites. Los equipos de los satélites usan estas tramas.
+your callsign	su indicativo
+%d sent, %d failed	%d enviadas, %d fallidas
+Needs your callsign and the receiver position (Tuner, Locate).	Necesita su indicativo y la posición del receptor (Sintonizador, Localizar).
+Call and country	Indicativo y país
+Keying trend	Tendencia de manipulación
+Speed, dit:dah ratio and character spacing of the focused signal, a point a second. Ideal keying: dashes 3 dots long (1:3) and gaps between characters 3 dots.	Velocidad, proporción punto:raya y separación entre caracteres de la señal enfocada, un punto por segundo. Manipulación ideal: rayas de 3 puntos (1:3) y separaciones entre caracteres de 3 puntos.
+waiting for a locked signal	esperando una señal enganchada
+dash : dot	raya : punto
+gap, dots	separación, puntos
+Channel load	Carga del canal
+No messages in the last 30 minutes.	No hay mensajes en los últimos 30 minutos.
+Per minute	Por minuto
+Good	Bueno
+Cumulative share	Proporción acumulada
+Fewest channels for 90 percent of the traffic	Menos canales para el 90 por ciento del tráfico
+Replay: where every aircraft was a few minutes ago, from the positions received since this window started (up to one hour back, gaps of more than 2 minutes are not bridged).	Reproducción: dónde estaba cada aeronave hace unos minutos, a partir de las posiciones recibidas desde que empezó esta ventana (hasta una hora atrás; no se salvan huecos de más de 2 minutos).
+Flying circles or a holding pattern:	Vuelo en círculos o en espera:
+turns	giros
+clockwise	en sentido horario
+anticlockwise	en sentido antihorario
+No aircraft is flying circles (needs about one full turn in 15 minutes).	Ninguna aeronave vuela en círculos (hace falta un giro completo en unos 15 minutos).
+%.1f minutes ago	hace %.1f minutos
+aircraft at that time	aeronaves en ese momento
+tracked	seguidas
+Nothing yet: keep the receiver running.	Aún nada: mantenga el receptor en marcha.
+Altitude ft	Altitud ft
+Distance km	Distancia km
+ATIS letter tracker and VOLMET	Seguimiento de la letra ATIS y VOLMET
+Reads the live transcripts of the airband channels (Transcripts need the speech model). A channel whose label says ATIS or VOLMET, or that read an information letter twice, is an ATIS channel: the current letter, its age, and a notice when the letter changes. A VOLMET read-out lists the airports it named.	Lee las transcripciones en vivo de los canales de aviación (las transcripciones necesitan el modelo de voz). Un canal cuya etiqueta diga ATIS o VOLMET, o que lea dos veces una letra de información, es un canal ATIS: la letra actual, su antigüedad y un aviso cuando la letra cambia. Una lectura VOLMET enumera los aeropuertos que nombra.
+No ATIS channel found yet.	Aún no se ha encontrado ningún canal ATIS.
+information	información
+minutes ago	hace minutos
+letter not read yet	letra aún no leída
+VOLMET airports	Aeropuertos VOLMET
+Coverage by bearing and ship types	Cobertura por rumbo y tipos de barco
+Set your position (ADS-B antenna position) for the coverage.	Indique su posición (posición de la antena ADS-B) para la cobertura.
+Typical nm	Típico nm
+Farthest nm	Más lejano nm
+Blind sectors (heard on both sides, nothing in between)	Sectores ciegos (se oye a ambos lados, nada en medio)
+Kept for this session; 24 hours of reports.	Se guarda en esta sesión; 24 horas de informes.
+Ships by type	Barcos por tipo
+Carrier, sideband and station ID	Portadora, banda lateral e ID de estación
+The listened channel is outside the capture.	El canal escuchado está fuera de la captura.
+A steady offset of 50 to 200 Hz marks an off-raster or pirate transmitter; it is also what the synchronous detector has to pull in.	Un desfase constante de 50 a 200 Hz indica un transmisor fuera de rejilla o pirata; es también lo que el detector síncrono debe enganchar.
+No carrier line found in the channel.	No se encontró ninguna línea de portadora en el canal.
+Looks like	Parece
+Station ID: put a schedule file (khz,HHMM,HHMM,days,name,country; for example from an EiBi export) at am_schedule.csv in the data folder.	ID de estación: coloque un archivo de horarios (khz,HHMM,HHMM,días,nombre,país; por ejemplo de una exportación de EiBi) en am_schedule.csv dentro de la carpeta de datos.
+Station ID: nothing in your schedule on this frequency now.	ID de estación: ahora mismo no hay nada en su horario en esta frecuencia.
+Stations heard and CQ callers	Estaciones escuchadas y llamadas CQ
+Callsigns found in the decoded text of all signals in the window, newest first, with the number of times seen. CQ marks a station that was read calling CQ. Garbled text can give false calls: check by ear.	Indicativos encontrados en el texto decodificado de todas las señales de la ventana, del más reciente al más antiguo, con el número de veces vistos. CQ marca una estación que se leyó llamando CQ. El texto con errores puede dar indicativos falsos: compruébelo al oído.
+CQ callers only##d40cwh	Solo llamadas CQ##d40cwh
+stations heard	estaciones escuchadas
+Service ranking and transmitters	Ranking de servicios y transmisores
+Ranking needs 3 readings (15 s) of a locked ensemble.	El ranking necesita 3 lecturas (15 s) de un conjunto enganchado.
+Mean SNR	SNR media
+Best first: a high mean SNR that stays steady and is decoded in every reading. Readings are of the ensemble the service belongs to, so ranking compares services across the ensembles you visit.	Primero el mejor: una SNR media alta que se mantiene estable y se decodifica en cada lectura. Las lecturas son del conjunto al que pertenece el servicio, así que el ranking compara servicios entre los conjuntos que visita.
+Transmitter names: put a CSV (main,sub,name,lat,lon[,kW]) at dab_transmitters.csv in the data folder.	Nombres de transmisores: coloque un CSV (main,sub,name,lat,lon[,kW]) en dab_transmitters.csv dentro de la carpeta de datos.
+No transmitter identification heard yet.	Aún no se ha escuchado ninguna identificación de transmisor.
+Set your position (ADS-B antenna position) for distance and bearing.	Indique su posición (posición de la antena ADS-B) para distancia y rumbo.
+not in your list	no está en su lista
+Station names and DX alarm	Nombres de estaciones y alarma DX
+No station above 6 dB yet.	Aún no hay ninguna estación por encima de 6 dB.
+Also on	También en
+The name is the one most reads agree on (8 clean characters). The same programme code on two frequencies within 300 kHz is one station.	El nombre es el que más lecturas coinciden (8 caracteres limpios). El mismo código de programa en dos frecuencias a menos de 300 kHz es una sola emisora.
+DX opening alarm	Alarma de apertura DX
+Warns when several foreign stations appear that this site does not normally receive (tropo or sporadic-E). Learn this site's normal band first.	Avisa cuando aparecen varias emisoras extranjeras que este lugar no recibe normalmente (troposfera o E esporádica). Aprenda antes la banda normal de este lugar.
+Learn normal band	Aprender banda normal
+learning: leave the census running for a few minutes, then untick	aprendiendo: deje el censo en marcha unos minutos y luego desmarque
+No baseline yet: tick Learn normal band.	Aún no hay referencia: marque Aprender banda normal.
+Heard stations, band summary and clear frequency	Estaciones escuchadas, resumen de bandas y frecuencia libre
+Built from the decodes of this session. Heard: callsigns in the messages, newest first. Band summary: spots in the last 30 minutes per band, with the farthest one and the directions it is open to (needs your position and the stations' locators). Clear frequency: the widest gap in 200 - 2900 Hz for the even and the odd slot, from the last decodes: call there to avoid sitting on somebody. Suggested band: the busiest of the last hour, every band still revisited every 30 minutes.	Se forma con las decodificaciones de esta sesión. Escuchadas: indicativos de los mensajes, del más reciente al más antiguo. Resumen de bandas: avisos de los últimos 30 minutos por banda, con el más lejano y las direcciones en las que está abierta (necesita su posición y los localizadores de las estaciones). Frecuencia libre: el hueco más ancho entre 200 y 2900 Hz para los slots par e impar, a partir de las últimas decodificaciones; llame allí para no ocupar la de otro. Banda sugerida: la más activa de la última hora, con cada banda revisada cada 30 minutos.
+No decodes in the last 30 minutes.	No hay decodificaciones en los últimos 30 minutos.
+Clear frequency	Frecuencia libre
+even slots	slots pares
+odd slots	slots impares
+quieter	más tranquilo
+odd	impar
+even	par
+Suggested band	Banda sugerida
+CQ callers only##d40ftxh	Solo llamadas CQ##d40ftxh
+Best beacon frequency for this hour	Mejor frecuencia de baliza para esta hora
+Learned from what this receiver heard at this hour of the day on each beacon frequency (averaged over days, kept between runs in hf_bandclock.txt). It needs a few days of listening; a missing hour is filled from the hours next to it, and says so. No propagation model, nothing is downloaded.	Aprendido de lo que escuchó este receptor a esta hora del día en cada frecuencia de baliza (promediado por días y guardado entre sesiones en hf_bandclock.txt). Necesita unos días de escucha; una hora sin datos se completa con las horas vecinas, y así se indica. No hay modelo de propagación ni se descarga nada.
+Nothing learned yet for this hour: leave the beacon monitor running.	Aún no hay nada aprendido para esta hora: deje el monitor de balizas en marcha.
+Best now	Mejor ahora
+typically	normalmente
+ (from the neighbouring hours)	 (de las horas vecinas)
+A different frequency is best in	Otra frecuencia es la mejor dentro de
+h (UTC)	h (UTC)
+No change expected in the next 24 hours.	No se espera ningún cambio en las próximas 24 horas.
+Line code worked out from the pulse and gap lengths of this burst: how the bits are coded, the short and long length, the gap that separates repeated rows and the bits per row. The flex line can be pasted into rtl_433. Noise bursts are not claimed; the confidence tells how well the lengths fit.	Código de línea deducido de la duración de los pulsos y de las pausas de esta ráfaga: cómo se codifican los bits, la duración corta y la larga, la pausa que separa las filas repetidas y los bits por fila. La línea flex puede pegarse en rtl_433. Las ráfagas de ruido no se atribuyen; la confianza indica cuánto encajan las duraciones.
+Classifier: no regular line code found.	Clasificador: no se encontró ningún código de línea regular.
+Classifier	Clasificador
+bits per row	bits por fila
+Capcode groups	Grupos de capcodes
+None yet: capcodes paged together at least 3 times within 20 seconds form a group.	Ninguno todavía: los capcodes llamados juntos al menos 3 veces en 20 segundos forman un grupo.
+capcodes	capcodes
+incidents	incidentes
+Incidents (one row per beacon)	Incidentes (una fila por baliza)
+Bursts of the same beacon ID grouped. A real beacon repeats about every 50 seconds and, if it carries a position, sends it again; a 5 second echo or a single burst is not flagged. Self-test bursts are counted separately. Receive only: do not rely on this for safety.	Ráfagas del mismo ID de baliza agrupadas. Una baliza real se repite cada 50 segundos aproximadamente y, si lleva posición, la envía de nuevo; un eco de 5 segundos o una sola ráfaga no se marca. Las ráfagas de autoprueba se cuentan aparte. Solo recepción: no confíe en esto para la seguridad.
+No beacon yet.	Aún no hay ninguna baliza.
+Repeat	Repetición
+Position drift	Deriva de posición
+Rank	Rango
+self-test	autoprueba
+Look at this	Mirar esto
+test	prueba
+watch	vigilar
+Blind scan and dish pointing	Búsqueda ciega y apuntado de antena
+Scanning...	Buscando...
+Scan the capture for carriers	Buscar portadoras en la captura
+Averages 40 spectrum frames of the whole capture and lists every carrier: centre, width, symbol rate (snapped to a standard rate) and C/N. Widen the capture to cover the LNB band.	Promedia 40 tramas de espectro de toda la captura y lista cada portadora: centro, ancho, velocidad de símbolo (ajustada a una velocidad estándar) y C/N. Amplíe la captura para cubrir la banda del LNB.
+No scan yet.	Aún no hay búsqueda.
+Narrowest carrier (MHz)	Portadora más estrecha (MHz)
+Dish pointing aid	Ayuda para apuntar la antena
+Reset peak	Restablecer pico
+LNB drift watch	Vigilancia de deriva del LNB
+Tune onto a steady beacon or carrier and leave the receiver locked: the offset of the carrier from the tuned frequency is the LNB's error. It shows the error in kHz and ppm of the LO, the drift per minute, and says when it has settled (an LNB drifts while it warms up: wait before fine pointing).	Sintonice una baliza o portadora estable y deje el receptor enganchado: el desfase de la portadora respecto a la frecuencia sintonizada es el error del LNB. Muestra el error en kHz y ppm del oscilador local, la deriva por minuto, y avisa cuando se ha estabilizado (un LNB deriva mientras se calienta: espere antes de apuntar con precisión).
