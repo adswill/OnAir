@@ -6,6 +6,7 @@
 #include "app.h"
 #include "i18n/i18n.h"
 #include "../adsb/adsb_map.h"
+#include "rc_chart.h"
 #include "dect2/common/time_fmt.h"
 #include "dect2/rclink/rc_rx.h"
 #include "dect2/rclink/rc_tel.h"
@@ -15,6 +16,8 @@
 #include <string>
 
 namespace {
+
+using rcui::chart;
 
 struct State {
     int view = 0;
@@ -131,16 +134,6 @@ void sample(const App& a) {
     if (t.mavVoltN != S.voltN) { S.voltN = t.mavVoltN; S.volt.add(t.timeSec, (float)t.mavVoltV); }
     if (t.mavAltN != S.altN) { S.altN = t.mavAltN; S.alt.add(t.timeSec, (float)t.mavAltM); }
     S.link.add(t.timeSec, (float)t.state);
-}
-
-void chart(const char* title, const std::vector<float>& v, float lo, float hi) {
-    ImGui::TextDisabled("%s", title);
-    if (v.size() < 2) { ImGui::TextDisabled("%s", tr("no data yet")); return; }
-    ImGui::PushID(title);
-    ImGui::PushStyleColor(ImGuiCol_PlotLines, pal::accent());
-    ImGui::PlotLines("##plot", v.data(), (int)v.size(), 0, nullptr, lo, hi, ImVec2(-1, 80 * gUi));
-    ImGui::PopStyleColor();
-    ImGui::PopID();
 }
 
 void trendsView(App& a) {

@@ -76,4 +76,24 @@ private:
     int64_t base_ = 0;
 };
 
+// The level of a link's newest report over time (a report is a Crossfire identification, a few per second at most). The UI offers the newest report
+// on every pass, so a report is added once: its own time is the key, and a key already seen (the list stands still) adds nothing.
+class ReportTrend {
+public:
+    explicit ReportTrend(double windowSec = kRcTrendSec) : series_(windowSec) {}
+    void add(double reportSec, float level) {
+        if (seen_ && reportSec == last_) return;
+        seen_ = true;
+        last_ = reportSec;
+        series_.add(reportSec, level);
+    }
+    void clear() { series_.clear(); seen_ = false; }
+    size_t size() const { return series_.size(); }
+    std::vector<float> values() const { return series_.values(); }
+private:
+    TrendSeries series_;
+    double last_ = 0;
+    bool seen_ = false;
+};
+
 } // namespace dect2
