@@ -1142,8 +1142,6 @@ Tuning step	Шаг настройки
 Stop the receiver to change the mode.	Остановите приёмник, чтобы сменить режим.
 Menu	Меню
 Desktop interface	Интерфейс для ПК
-Receive view	Вид приёма
-Transmit view	Вид передачи
 Volume	Громкость
 More	Ещё
 Status	Состояние

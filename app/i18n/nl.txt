@@ -1159,8 +1159,6 @@ Tuning step	Afstemstap
 Stop the receiver to change the mode.	Stop de ontvanger om de modus te wisselen.
 Menu	Menu
 Desktop interface	Desktopinterface
-Receive view	Ontvangstweergave
-Transmit view	Zendweergave
 Volume	Volume
 More	Meer
 Status	Status

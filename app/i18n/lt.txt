@@ -1159,8 +1159,6 @@ Tuning step	Derinimo žingsnis
 Stop the receiver to change the mode.	Sustabdykite imtuvą, kad pakeistumėte režimą.
 Menu	Meniu
 Desktop interface	Darbalaukio sąsaja
-Receive view	Priėmimo vaizdas
-Transmit view	Siuntimo vaizdas
 Volume	Garsumas
 More	Daugiau
 Status	Būsena

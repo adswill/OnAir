@@ -1158,8 +1158,6 @@ Tuning step	Ayarlama adımı
 Stop the receiver to change the mode.	Kipi değiştirmek için alıcıyı durdurun.
 Menu	Menü
 Desktop interface	Masaüstü arayüzü
-Receive view	Alım görünümü
-Transmit view	İletim görünümü
 Volume	Ses düzeyi
 More	Daha fazla
 Status	Durum

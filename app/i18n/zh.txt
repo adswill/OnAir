@@ -1134,8 +1134,6 @@ Tuning step	调谐步进
 Stop the receiver to change the mode.	请先停止接收机再切换模式。
 Menu	菜单
 Desktop interface	桌面界面
-Receive view	接收视图
-Transmit view	发射视图
 Volume	音量
 More	更多
 Status	状态

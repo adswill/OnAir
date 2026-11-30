@@ -1159,8 +1159,6 @@ Tuning step	チューニングステップ
 Stop the receiver to change the mode.	モードを変えるには受信を停止してください。
 Menu	メニュー
 Desktop interface	デスクトップ画面
-Receive view	受信表示
-Transmit view	送信表示
 Volume	音量
 More	その他
 Status	状態

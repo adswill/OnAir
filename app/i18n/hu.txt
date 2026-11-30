@@ -1145,8 +1145,6 @@ Tuning step	Hangolási lépés
 Stop the receiver to change the mode.	A mód váltásához állítsd le a vevőt.
 Menu	Menü
 Desktop interface	Asztali felület
-Receive view	Vételi nézet
-Transmit view	Adási nézet
 Volume	Hangerő
 More	Több
 Status	Állapot
