@@ -126,10 +126,9 @@ std::vector<float> flattenHopGains(const std::vector<float>& db, size_t hopBins,
         std::vector<float> d(e);
         for (size_t k = 0; k < e; k++) d[k] = db[seam + k] - db[seam - 1 - k];   // the bins k steps either side of the seam
         std::sort(d.begin(), d.end());
-        const size_t t = e / 4;   // trimmed mean: the t lowest and t highest steps are dropped (a signal on the seam), the rest averaged
-        float sum = 0;
-        for (size_t k = t; k < e - t; k++) sum += d[k];
-        off[h + 1] = off[h] - sum / (float)(e - 2 * t);   // hop h + 1 moves so that its side of the seam meets hop h
+        const float step = e % 2 ? d[e / 2] : 0.5f * (d[e / 2 - 1] + d[e / 2]);   // median of all the edge pairs: a signal on a few bins does not move it
+        // The seams form a chain (hop h meets h + 1 only), so the least-squares offsets fit every step exactly and are this running sum
+        off[h + 1] = off[h] - step;   // hop h + 1 moves so that its side of the seam meets hop h
     }
     float mean = 0;
     for (float v : off) mean += v;
@@ -179,7 +178,7 @@ bool runSweep(SweepSource& src, const SweepConfig& c, Sweep& out, std::string& e
         for (size_t j = 0; j < n; j++) { s.db[g0 + j] = hopDb[j]; s.floorDb[g0 + j] = fl; }
     }
     if (c.flattenHops) {   // the hops move by the seam steps (the bins and their floors together)
-        const std::vector<float> g = flattenHopGains(s.db, (size_t)U, std::max<size_t>(4, (size_t)U / 20));
+        const std::vector<float> g = flattenHopGains(s.db, (size_t)U, std::max<size_t>(8, (size_t)U / 8));
         for (size_t h = 0; h < g.size() && h < hopFloors.size(); h++) {
             for (size_t j = h * (size_t)U; j < std::min(s.db.size(), (h + 1) * (size_t)U); j++) { s.db[j] += g[h]; s.floorDb[j] += g[h]; }
             hopFloors[h] += g[h];

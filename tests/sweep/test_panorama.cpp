@@ -123,6 +123,22 @@ int main() {
         CHECK(runSweep(gr, cf, raw, err), "raw sweep: %s", err.c_str());
         CHECK(runSweep(gr, c, flat, err), "flat sweep: %s", err.c_str());
         const double jr = seamJump(raw), jf = seamJump(flat);
+        {   // DIAG_PANO: per seam, the check's own step on the raw and flattened traces, the offsets applied, and the bin noise
+            const size_t U = (size_t)raw.binsPerHop, K = 10;
+            const std::vector<float> og = flattenHopGains(raw.db, U, std::max<size_t>(8, U / 8));
+            double m = 0, v = 0; size_t nn = 0;
+            for (size_t j = U / 4; j < 3 * U / 4 && j < raw.bins(); j++) { m += raw.db[j]; nn++; }
+            m /= nn;
+            for (size_t j = U / 4; j < 3 * U / 4 && j < raw.bins(); j++) v += (raw.db[j] - m) * (raw.db[j] - m);
+            printf("DIAG_PANO U=%zu hops=%d raw_bins=%zu flat_bins=%zu bin_sd=%.3f dB expect_seam_sd=%.3f dB\n", U, raw.hops, raw.bins(), flat.bins(), std::sqrt(v / nn), std::sqrt(v / nn) * std::sqrt(2.0 / K));
+            for (size_t h = 1; h < (size_t)raw.hops; h++) {
+                const size_t seam = h * U;
+                if (seam < K || seam + K > raw.bins() || seam + K > flat.bins()) continue;
+                float rl = 0, rr = 0, fl = 0, fr = 0;
+                for (size_t k = 0; k < K; k++) { rl += raw.db[seam + k]; rr += raw.db[seam - 1 - k]; fl += flat.db[seam + k]; fr += flat.db[seam - 1 - k]; }
+                printf("DIAG_PANO seam %zu raw_step %.2f flat_step %.2f offset_left %.2f offset_right %.2f\n", h, (rl - rr) / K, (fl - fr) / K, og[h - 1], og[h]);
+            }
+        }
         CHECK(jr > 2.0, "unflattened seams should show the gain steps: %.2f dB", jr);
         CHECK(jf < 0.5, "flattened seams: %.2f dB", jf);
     }
