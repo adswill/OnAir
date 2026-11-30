@@ -266,7 +266,7 @@ void drawShell2(App& a, ImVec2 disp) {
                 int n = 0;
                 for (int g = 0; g < kNumGroups; g++) for (int i = 0; i < kNumModes; i++) if (kModes[i].group == g && modeListed(a, kModes[i]) && n++ == k) selectMode(a, kModes[i].family, kModes[i].subId);
             }
-            const bool spaceTaken = gSpaceClaimFrame >= ImGui::GetFrameCount() - 1 || txViewFlag();   // the TV picture or the transmitter has it
+            const bool spaceTaken = gSpaceClaimFrame >= ImGui::GetFrameCount() - 1 || txViewFlag() || scanViewFlag();   // the TV picture or the transmitter has it
             if (!spaceTaken && inputmap::pressed(inputmap::Action::StartStop)) { if (a.engine.running()) a.engine.stop(); else startReceiver(a); }
             if (inputmap::pressed(inputmap::Action::Mute)) { a.muted = !a.muted; a.engine.player().setMuted(a.muted); a.engine.dabAudio().setMuted(a.muted); }
             if (inputmap::pressed(inputmap::Action::ControlsWin)) inputmap::windowOpen() = !inputmap::windowOpen();
@@ -296,7 +296,7 @@ void drawShell2(App& a, ImVec2 disp) {
         wasRunning = run;
         if (run && !done && ImGui::GetTime() - t0 > 2.5) { autoRange(a); done = true; }
     }
-    if (canvas::active(a) && !hamViewFlag() && !txViewFlag()) { canvas::frame(a, disp, menuH); return; }   // View > Layout > Workspace: blocks on a canvas (app/canvas)
+    if (canvas::active(a) && !hamViewFlag() && !txViewFlag() && !scanViewFlag()) { canvas::frame(a, disp, menuH); return; }   // View > Layout > Workspace: blocks on a canvas (app/canvas)
     pal::panel() = a.uiVariant == 7;
     const bool face = a.uiVariant == 3 || a.uiVariant == 7;
     ImGui::SetNextWindowPos(ImVec2(0, menuH));
@@ -312,7 +312,7 @@ void drawShell2(App& a, ImVec2 disp) {
     ImGui::SetCursorPosX(0);
     // const float sbH = 2 * statusStripBlockHeight() + 8 * gUi; // give footer enough space
     const float sbH = statusStripBlockHeight() + 8 * gUi;
-    if (hamViewFlag()) {}   // the Ham view has no top bar of its own: the receiver keeps its
+    if (hamViewFlag() || scanViewFlag()) {}   // the Ham and Scan views have no top bar of their own: the receiver keeps its
     else if (txViewFlag()) txTopBar(a, disp);   // the transmit view has its own top bar (the same frequency digits) and no side list
     else if (!face) topBar(a, disp);
     const float bodyH = ImGui::GetContentRegionAvail().y - sbH;
@@ -321,6 +321,12 @@ void drawShell2(App& a, ImVec2 disp) {
         ImGui::BeginChild("##hambody", ImVec2(0, bodyH), ImGuiChildFlags_AlwaysUseWindowPadding);
         ImGui::PopStyleVar();
         hamPanel(a);
+        ImGui::EndChild();
+    } else if (scanViewFlag()) {
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(10 * gUi, 6 * gUi));
+        ImGui::BeginChild("##scanbody", ImVec2(0, bodyH), ImGuiChildFlags_AlwaysUseWindowPadding);
+        ImGui::PopStyleVar();
+        scanPanel(a);
         ImGui::EndChild();
     } else if (txViewFlag()) {
         ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(10 * gUi, 6 * gUi));
@@ -345,5 +351,5 @@ void drawShell2(App& a, ImVec2 disp) {
     }
     bottomBar(a, disp);
     ImGui::End();
-    if (dockActive(a) && !hamViewFlag() && !txViewFlag()) dockPanes(a);
+    if (dockActive(a) && !hamViewFlag() && !txViewFlag() && !scanViewFlag()) dockPanes(a);
 }

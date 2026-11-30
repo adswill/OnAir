@@ -4,6 +4,7 @@
 // The 4.0 station layer of the Ham view: see ham_station_ui.h.
 #include "ham_station_ui.h"
 #include "ham_ops_ui.h"
+#include "../ui/view_switch.h"
 #include "../platform/platform.h"
 #include "dect2/geo/maidenhead.h"
 #include "dect2/ham/ham.h"
@@ -264,7 +265,7 @@ void hamMoreModesCombo(App& a) {
             for (const auto& d : allModes())
                 if (d.name && !strcmp(d.name, m.screen)) {
                     selectMode(a, d.family, d.subId);
-                    hamViewFlag() = false;
+                    setView(View::Rx);
                     hamToast(std::string(m.name) + ": opened its own screen. The Ham view keeps your log and spots.");
                     break;
                 }
