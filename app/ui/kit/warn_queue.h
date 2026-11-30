@@ -12,6 +12,7 @@ namespace kit::warnq {
 struct Line {
     int prio = 0;          // higher wins
     std::string text;
+    bool error = false;    // drawn in the error colour (a failure that needs action), otherwise the warning colour
 };
 
 // The line to draw: the highest priority; on a tie the one queued first. nullptr when the queue is empty.
