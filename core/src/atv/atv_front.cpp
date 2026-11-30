@@ -8,6 +8,7 @@
 #include "dect2/dsp/dsp_compat.h"
 #include "dect2/dsp/exact_resampler.h"
 #include "dect2/atv/atv_soundgate.h"
+#include "dect2/atv/atv_fm_pll.h"
 #include <algorithm>
 #include <cmath>
 #include <cstring>
@@ -262,6 +263,8 @@ struct AtvSound::Impl {
     double envEma = 0;                       // AM: the carrier level the envelope is divided by
     float gain = 0;                          // fade in and out with the carrier
     AtvSoundGate gate;                       // FM: noise gate and click suppressor on the audio (atv_soundgate.h)
+    AtvFmPll pll;                            // FM: optional phase-locked loop in place of the discriminator (atv_fm_pll.h)
+    bool pllOn = false;
     std::vector<float> t1i, t1q, t2i, t2q, t3i, t3q, aud, disc, zero, mi, mq;
     double deemX1 = 0;
     std::vector<cf32> rin, rout;
@@ -283,6 +286,8 @@ void AtvSound::configure(double fs) {
     s.rsOk = s.rs.configure(s.fs2 / s.d3, 48000.0);                 // exact ratio, whatever the radio's rate
     s.gate.configure(s.fs2);
     s.gate.setGateOn(gate_);
+    s.pll.configure(s.fs2);
+    s.pllOn = pll_;
     reset();
 }
 
@@ -295,6 +300,11 @@ void AtvSound::setAm(bool on, double depth) {
 void AtvSound::setGate(bool on) {
     gate_ = on;
     if (p_) p_->gate.setGateOn(on);
+}
+
+void AtvSound::setPll(bool on) {
+    pll_ = on;
+    if (p_) p_->pllOn = on;
 }
 
 void AtvSound::setSystem(double devKhz, double preEmphUs) {
@@ -314,6 +324,7 @@ void AtvSound::reset() {
     s.envEma = 0;
     s.gain = 0;
     s.gate.reset();
+    s.pll.reset();
     present_ = false; devKhz_ = 0; levelDb_ = -120; trim_ = 0;
     setSystem(s.devHz / 1e3, s.tauUs);
 }
@@ -394,6 +405,8 @@ void AtvSound::process(const cf32* x, size_t n, std::vector<float>& out) {
         devKhz_ = am_ ? 0.f : (float)(s.devMax / 1e3);
         s.envSum = s.envSq = s.devMax = s.meanSum = s.fSq = 0; s.statN = s.meanN = 0;
     }
+    // optional (off by default): the phase-locked loop gives the frequency in place of the discriminator, for weak signals
+    if (!am_ && s.pllOn) s.pll.process(s.t2i.data(), s.t2q.data(), n2, disc.data());
     // de-emphasis (one pole, unity gain at DC), then the 15 kHz low-pass and the rate change to 48 kHz
     // bilinear transform of 1 / (1 + s tau) with k = 2 fs tau: y = (x + x1) / (1 + k) - a y1, a = (1 - k) / (1 + k), so 1 / (1 + k) = (1 + a) / 2
     const double kk = (1 + s.deemA) / 2;

@@ -47,6 +47,7 @@ struct AtvReceiver::Impl {
     NicamRx nicrx;
     std::atomic<int> sndMode{0};        // 0 automatic, 1 FM sound only
     std::atomic<bool> sndGate{false};   // FM sound: noise gate on (atv_soundgate.h)
+    std::atomic<bool> sndPll{false};    // FM sound: phase-locked loop demodulator on (atv_fm_pll.h)
     std::atomic<int> dualChoice{0};     // dual sound: 0 sound A / first channel, 1 sound B / second channel
     std::vector<float> audioR, a2l, a2r, nl, nr;
     uint64_t a2Next = 0, a2Until = 0;   // when A2 is looked for next, and until when this time
@@ -537,6 +538,7 @@ struct AtvReceiver::Impl {
         sound.setCarrier(front.carrierHz() + soundOff);
         audioBuf.clear(); audioR.clear();
         sound.setGate(sndGate.load());
+        sound.setPll(sndPll.load());
         sound.process(xd.data(), m, audioBuf);
         secondSound(m);
         emitAudio();
@@ -753,6 +755,7 @@ void AtvReceiver::setHue(float d) { auto p = p_->curPrm(); p.hueDeg = d; p_->set
 void AtvReceiver::setShowSnow(bool on) { p_->snowOn = on; }
 void AtvReceiver::setSoundSystem(int mode) { p_->sndMode = mode == 1 ? 1 : 0; }
 void AtvReceiver::setSoundGate(bool on) { p_->sndGate = on; }
+void AtvReceiver::setSoundPll(bool on) { p_->sndPll = on; }
 void AtvReceiver::setDualSound(int channel) { p_->dualChoice = channel == 1 ? 1 : 0; }
 void AtvReceiver::setDetector(int mode) { p_->detMode = mode; }
 uint64_t AtvReceiver::btscRuns() const { return p_->btsc.runs(); }
