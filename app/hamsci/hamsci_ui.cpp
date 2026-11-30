@@ -352,7 +352,7 @@ void evtTab(App& a, const HamsciTelemetry& t, State& s, int K) {
 // ---- QRSS / DFCW picture: Save PNG and the daily / on-stop file in the qrss folder
 std::string qrssPngSave(const App& a, int K, long long endUtc, bool withTime) {
     const HamsciTelemetry& t = a.rx.hamsci;
-    QrssPngInfo info;
+    hamsci::QrssPngInfo info;
     info.label = K == kHsDfcw ? "DFCW" : "QRSS";
     info.centreHz = t.qrss.centreHz; info.spanHz = t.qrss.spanHz; info.rowSec = t.qrss.rowSec;
     info.dialMhz = a.freqMhz; info.endUtc = endUtc;
