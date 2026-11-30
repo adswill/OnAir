@@ -8843,3 +8843,152 @@ Video PID	Vaizdo PID
 The packet ID of the video stream.	Vaizdo srauto paketo ID.
 Audio PID	Garso PID
 The packet ID of the first audio track; further tracks follow it.	Pirmo garso takelio paketo ID; kiti takeliai seka po jo.
+Default##vgrtmp	Numatytasis##vgrtmp
+Not available in this build	Šioje versijoje nepasiekiama
+this PC	šis kompiuteris
+Stream key	Srauto raktas
+(empty)	(tuščia)
+This PC	Šis kompiuteris
+Refresh##vgcam	Atnaujinti##vgcam
+No camera found. Connect one and press Refresh.	Kameros nerasta. Prijunkite kamerą ir paspauskite Atnaujinti.
+Picture or folder	Paveikslėlis ar aplankas
+Video file or folder	Vaizdo failas ar aplankas
+File...##vgpath	Failas...##vgpath
+Folder...##vgpath	Aplankas...##vgpath
+Nothing to play there: choose a file, or a folder with pictures / videos.	Ten nėra ko leisti: pasirinkite failą arba aplanką su paveikslėliais ar vaizdo įrašais.
+Slideshow of %d pictures, in name order	Skaidrių demonstracija: %d paveikslėliai, pagal pavadinimą
+%d videos, played in name order	%d vaizdo įrašai, leidžiami pagal pavadinimą
+Start again at the end##vgloop	Po pabaigos kartoti nuo pradžios##vgloop
+Seconds per picture	Sekundės vienam paveikslėliui
+Tip: drag a picture, video, sound file or folder onto this window.	Patarimas: vilkite paveikslėlį, vaizdo įrašą, garso failą ar aplanką į šį langą.
+When the source has another shape than the output (a 4:3 camera in 16:9): stretch it, keep it whole with black bars, or fill the picture and cut the edges	Kai šaltinis turi kitokią formą nei išvestis (4:3 kamera 16:9): ištempti, palikti visą su juodomis juostomis arba užpildyti vaizdą ir nukirpti kraštus
+Only with a video file or the RTMP server as input	Tik tada, kai įvestis – vaizdo failas ar RTMP serveris
+Sound file or folder	Garso failas ar aplankas
+File...##vgapath	Failas...##vgapath
+Folder...##vgapath	Aplankas...##vgapath
+No sound files there.	Ten garso failų nėra.
+%d sound files, played in name order	%d garso failai, leidžiami pagal pavadinimą
+The sound file replaces the camera's microphone.	Garso failas pakeičia kameros mikrofoną.
+Browse...##vgts	Naršyti...##vgts
+Copy##vgspec	Kopijuoti##vgspec
+The receiving PC (unicast) or a multicast group such as 239.1.1.1	Priimantis kompiuteris (unicast) arba multicast grupė, pvz., 239.1.1.1
+continuous while streaming	nuolat, kol siunčiama srautu
+needs an NVIDIA graphics card (GeForce GTX 600 or newer) with a current driver	reikia NVIDIA vaizdo plokštės (GeForce GTX 600 ar naujesnės) su naujausia tvarkykle
+needs an AMD Radeon graphics card with a current driver	reikia AMD Radeon vaizdo plokštės su naujausia tvarkykle
+needs Intel graphics (Quick Sync) with its driver, switched on in the BIOS	reikia Intel grafikos (Quick Sync) su tvarkykle, įjungtos BIOS nustatymuose
+not supported by the generator yet: it wants the pictures on the graphics card	generatoriuje dar nepalaikoma: jam reikia vaizdų vaizdo plokštėje
+needs a Mac with a hardware video encoder	reikia Mac su aparatiniu vaizdo koderiu
+Windows found no graphics card encoder for it; Windows' own software encoder is used instead when it works	Windows nerado jam vaizdo plokštės koderio; kai veikia, naudojamas Windows programinis koderis
+needs the HEVC Video Extensions from the Microsoft Store	reikia HEVC Video Extensions iš Microsoft Store
+needs Windows Media Foundation (the Media Feature Pack on Windows N editions)	reikia Windows Media Foundation (Media Feature Pack Windows N leidimuose)
+does not work on this computer	šiame kompiuteryje neveikia
+The list shows only the encoders that work on this computer. A hardware encoder needs the matching graphics card and driver.	Sąraše rodomi tik šiame kompiuteryje veikiantys koderiai. Aparatiniam koderiui reikia atitinkamos vaizdo plokštės ir tvarkyklės.
+Not available here:	Čia nepasiekiama:
+No %s encoder works here: the FFmpeg OnAir is built with has none for this computer. The bundled LGPL build has no H.264 or H.265 software encoder (x264 and x265 are GPL).	Čia neveikia nė vienas %s koderis: OnAir sukompiliuotas FFmpeg šiam kompiuteriui neturi nė vieno. Kartu pateikiama LGPL versija neturi H.264 ar H.265 programinio koderio (x264 ir x265 yra GPL).
+Hardware encoder: preset, tuning and CRF do not apply	Aparatinis koderis: profilis, derinimas ir CRF netaikomi
+CRF needs x264 or x265	CRF reikia x264 ar x265
+CBR gives a predictable rate; VBR varies with the scene and needs headroom for the peaks	CBR duoda nuspėjamą greitį; VBR kinta pagal sceną ir reikia atsargos pikams
+kbit/s	kbit/s
+Auto##vgvkbps	Automatinis##vgvkbps
+Follow the suggestion for this codec, resolution, frame rate and frame types	Sekti pasiūlymą šiam kodekui, raiškai, kadrų dažniui ir kadrų tipams
+The lowest video bitrate for MPEG-2 at	Mažiausias MPEG-2 vaizdo bitų srautas esant
+MPEG-2 tells the receiver with each picture how long to wait for it, at most about 0.7 s. Even at the lowest quality, a picture of this size needs about 160 bit/s per 16x16 block to arrive in time; below that the encoder cannot make a valid stream. For a lower bitrate, choose a smaller picture, or H.264 / H.265 if this FFmpeg has them.	MPEG-2 kiekviename vaizde nurodo imtuvui, kiek ilgai jo laukti, ne ilgiau kaip maždaug 0,7 s. Net esant mažiausiai kokybei, šio dydžio vaizdui reikia apie 160 bit/s vienam 16x16 blokui, kad laiku pasiektų; mažiau koderis negali sukurti tinkamo srauto. Mažesniam bitų srautui pasirinkite mažesnį vaizdą arba H.264 / H.265, jei šis FFmpeg jų turi.
+Lower is better quality and more bits. The rate is capped at twice the bitrate above.	Mažesnis yra geresnė kokybė ir daugiau bitų. Greitis ribojamas iki dvigubo aukščiau nurodyto bitų srauto.
+This encoder makes no B-frames	Šis koderis B kadrų nekuria
+I-only is possible but needs much more bitrate for the same quality	Tik I galima, bet tai pačiai kokybei reikia gerokai didesnio bitų srauto
+all-intra	visi vidiniai kadrai (all-intra)
+H.264 profiles only	Tik H.264 profiliai
+yuv420p, 8-bit (the common choice every receiver takes)	yuv420p, 8 bitai (įprastas pasirinkimas, kurį priima kiekvienas imtuvas)
+Slower presets compress better but need more time	Lėtesni profiliai geriau suspaudžia, bet reikia daugiau laiko
+x264 and x265 only	Tik x264 ir x265
+zerolatency	zerolatency
+Less encoder buffering for live use, at some cost in compression (no B-frames)	Mažiau koderio buferizavimo gyvam naudojimui, už tam tikrą suspaudimo kainą (be B kadrų)
+encoder option(s) will be passed	koderiui bus perduota parinktis (-os)
+none available	nėra
+Auto##vgmux	Automatinis##vgmux
+The total TS rate with signalling and null packets. Set it to what the DVB link carries, or let it follow the estimate.	Bendras TS greitis su signalizacija ir tuščiais paketais. Nustatykite pagal tai, ką perduoda DVB ryšys, arba leiskite sekti įvertį.
+Automatic##vgpid	Automatinis##vgpid
+Audio track n uses the audio PID + n, up to	Garso takelis n naudoja garso PID + n, iki
+Estimated bitrate	Įvertintas bitų srautas
+Indicative: a rule of thumb per codec, not a measurement	Orientacinis: praktinė taisyklė kiekvienam kodekui, o ne matavimas
+Video peak	Vaizdo pikas
+PES and TS headers, PCR	PES ir TS antraštės, PCR
+PAT, PMT, SDT	PAT, PMT, SDT
+Suggested mux rate	Siūlomas mux greitis
+Mux rate used	Naudojamas mux greitis
+video | audio | headers | signalling | null packets	vaizdas | garsas | antraštės | signalizacija | tušti paketai
+Off: only the input, the resolution and the frame rate; every other setting keeps its value. On: the output (file or stream), the sound and every encoder and transport stream setting.	Išjungta: keičiama tik įvestis, raiška ir kadrų dažnis; kiti nustatymai išlieka. Įjungta: keičiama išvestis (failas ar srautas), garsas ir visi koderio bei transporto srauto nustatymai.
+Your text	Jūsų tekstas
+Rolling text: news, call sign, frequency...	Judantis tekstas: naujienos, kvietimo ženklas, dažnis...
+Drag onto the picture	Vilkite ant paveikslėlio
+Drag a block from this list onto the picture, or double-click it to put it in the middle. Drag a block to move it, and the blue corner to resize a logo or the rolling band. Magnetic: blocks snap to each other's edges and to the picture's edges and centre; hold Alt to place freely. Click a block to change its text, font size, colour and box on the right; Delete removes it. Parameter blocks show the current value from the first tab and follow it. What you see is drawn by the same code as the encoded picture; while encoding, the picture here is the encoder's own and your changes go out on the next frame. More in docs/VIDEO-GENERATOR.md.	Vilkite bloką iš šio sąrašo ant paveikslėlio arba du kartus spustelėkite, kad jis atsidurtų viduryje. Vilkite bloką, kad perkeltumėte, o mėlynu kampu keiskite logotipo ar judančios juostos dydį. Magnetas: blokai prisitraukia prie kitų blokų kraštų ir paveikslėlio kraštų bei centro; laisvam išdėstymui laikykite Alt. Spustelėkite bloką, kad dešinėje pakeistumėte jo tekstą, šrifto dydį, spalvą ir dėžutę; Delete pašalina. Parametrų blokai rodo dabartinę pirmo skirtuko reikšmę ir ją seka. Tai, ką matote, nupiešia tas pats kodas kaip ir užkoduotas vaizdas; koduojant čia rodomas koderio vaizdas, o pakeitimai į srautą patenka su kitu kadru. Daugiau – docs/VIDEO-GENERATOR.md.
+Logo	Logotipas
+A logo from a PNG file (transparency kept), scaled into its box	Logotipas iš PNG failo (skaidrumas išsaugomas), pritaikytas dėžutei
+Your own text, more lines allowed	Jūsų tekstas, galima kelios eilutės
+Rolling text	Judantis tekstas
+A band with text running through it; direction and speed per block	Juosta su tekstu, slenkančiu per ją; kryptis ir greitis kiekvienam blokui
+Now:	Dabar:
+Magnetic	Magnetas
+Blocks snap to each other's edges and to the picture's edges and centre. Hold Alt while dragging to place freely.	Blokai prisitraukia prie kitų blokų kraštų ir paveikslėlio kraštų bei centro. Vilkdami laikykite Alt, kad dėtumėte laisvai.
+Click a block to change it	Spustelėkite bloką, kad jį pakeistumėte
+Parameter	Parametras
+Picture file (PNG)	Paveikslėlio failas (PNG)
+Browse...##vglogo	Naršyti...##vglogo
+height %.0f %%	aukštis %.0f %%
+%.1f characters/s	%.1f simb./s
+band width %.0f %%	juostos plotis %.0f %%
+Font size	Šrifto dydis
+Colour##vgcol	Spalva##vgcol
+Dark box behind	Tamsi dėžutė fone
+Logo: choose a PNG file	Logotipas: pasirinkite PNG failą
+Not encoding: this is only a preview. Press Start encoding to write the file.	Nekoduojama: tai tik peržiūra. Paspauskite Pradėti koduoti, kad įrašytumėte failą.
+Not streaming: this is only a preview. Press Start streaming to send it.	Srautas nesiunčiamas: tai tik peržiūra. Paspauskite Pradėti srautą, kad jį išsiųstumėte.
+No font for the overlay text was found: text blocks are not drawn.	Uždėjimo tekstui šrifto nerasta: tekstiniai blokai nepiešiami.
+Drag to move, the corner to resize (logo, rolling text), Delete removes the selected block.	Vilkite, kad perkeltumėte, kampu keiskite dydį (logotipas, judantis tekstas), Delete pašalina pasirinktą bloką.
+Start encoding	Pradėti koduoti
+Start streaming	Pradėti srautą
+Stop preview	Sustabdyti peržiūrą
+Start preview	Pradėti peržiūrą
+Shows the moving picture with its overlay on the Preview tab. Nothing is encoded, written or sent: the red cross stays until you start streaming or encoding.	Skirtuke Peržiūra rodomas judantis vaizdas su uždėjimu. Nieko neužkoduojama, neįrašoma ir nesiunčiama: raudonas kryžius lieka, kol pradėsite srautą ar koduojimą.
+Looking for encoders and cameras...	Ieškoma koderių ir kamerų...
+Encoding	Koduojama
+Streaming	Siunčiama srautu
+(simplified)	(supaprastinta)
+%d frames late: the encoder is too slow for real time	%d kadrai vėluoja: koderis per lėtas realiam laikui
+Preview: nothing is encoded or sent	Peržiūra: nieko neužkoduojama ir nesiunčiama
+Written	Įrašyta
+Queued for the transmitter as	Įtraukta į siųstuvo eilę kaip
+Will be queued for the transmitter as	Bus įtraukta į siųstuvo eilę kaip
+packets waiting	paketų laukia
+Streaming to	Siunčiama į
+Will stream to	Bus siunčiama į
+Copy##vgurl	Kopijuoti##vgurl
+In VLC on a receiving PC (multicast group)	VLC priimančiame kompiuteryje (multicast grupė)
+In VLC on the receiving PC	VLC priimančiame kompiuteryje
+Media > Open Network Stream	Media > Open Network Stream (Atidaryti tinklo srautą)
+Digital video generator	Skaitmeninis vaizdo generatorius
++ add generator##vgadd	+ pridėti generatorių##vgadd
+Another generator with its own source, settings and stream, running at the same time (for several programmes). * = sending.	Kitas generatorius su savo šaltiniu, nustatymais ir srautu, veikiantis tuo pačiu metu (keliems programoms). * = siunčiama.
+Sources and encoding	Šaltiniai ir koduojimas
+Digital Television Mode Selector	Skaitmeninės televizijos režimų parinkiklis
+None of them fits this radio's sample rate.	Nė vienas netelpa į šio radijo imties dažnį.
+All of them are now in the capture (%.1f Msps).	Visi dabar įtraukti į įrašą (%.1f Msps).
+%d do not fit in one capture on this radio and stay off until you tune to them.	%d netelpa viename šio radijo įraše ir lieka išjungti, kol į juos nepersijungsite.
+Several modes at once	Keli režimai vienu metu
+Place signals at fixed frequencies, each with its own mode: they are decoded together from this capture, and stop by themselves when you tune away.	Signalai dedami fiksuotais dažniais, kiekvienas su savo režimu: jie dekoduojami kartu iš šio įrašo ir patys sustoja, kai persijungiate.
+Place at the tuned frequency	Dėti į nustatytą dažnį
+Fit them all in one capture	Sutalpinti visus viename įraše
+Decode only these	Dekoduoti tik šiuos
+On: the other signals in the capture stay off. Off: everything found is decoded as well.	Įjungta: kiti įraše esantys signalai lieka išjungti. Išjungta: dekoduojama ir viskas, kas rasta.
+Mode##wideMid	Režimas##wideMid
+Width kHz##wideMid	Plotis kHz##wideMid
+Add decoder here	Pridėti dekoderį čia
+CPU limit %##wideall_cpu	CPU riba %##wideall_cpu
+Add as##wideall_addkind	Pridėti kaip##wideall_addkind
+Add selected region##wideall_addsel	Pridėti pasirinktą sritį##wideall_addsel
+Add tuned signal##wideall_addtun	Pridėti nustatytą signalą##wideall_addtun
+Listen##l	Klausyti##l
+Token##api	Raktas##api
+New token##api	Naujas raktas##api
+Copy token##api	Kopijuoti raktą##api
+rigctl server (Hamlib, for gpredict and logging programs)	rigctl serveris (Hamlib, gpredict ir žurnalo programoms)

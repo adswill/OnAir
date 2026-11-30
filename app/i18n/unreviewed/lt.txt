@@ -4784,3 +4784,152 @@ Video PID
 The packet ID of the video stream.
 Audio PID
 The packet ID of the first audio track; further tracks follow it.
+Default##vgrtmp
+Not available in this build
+this PC
+Stream key
+(empty)
+This PC
+Refresh##vgcam
+No camera found. Connect one and press Refresh.
+Picture or folder
+Video file or folder
+File...##vgpath
+Folder...##vgpath
+Nothing to play there: choose a file, or a folder with pictures / videos.
+Slideshow of %d pictures, in name order
+%d videos, played in name order
+Start again at the end##vgloop
+Seconds per picture
+Tip: drag a picture, video, sound file or folder onto this window.
+When the source has another shape than the output (a 4:3 camera in 16:9): stretch it, keep it whole with black bars, or fill the picture and cut the edges
+Only with a video file or the RTMP server as input
+Sound file or folder
+File...##vgapath
+Folder...##vgapath
+No sound files there.
+%d sound files, played in name order
+The sound file replaces the camera's microphone.
+Browse...##vgts
+Copy##vgspec
+The receiving PC (unicast) or a multicast group such as 239.1.1.1
+continuous while streaming
+needs an NVIDIA graphics card (GeForce GTX 600 or newer) with a current driver
+needs an AMD Radeon graphics card with a current driver
+needs Intel graphics (Quick Sync) with its driver, switched on in the BIOS
+not supported by the generator yet: it wants the pictures on the graphics card
+needs a Mac with a hardware video encoder
+Windows found no graphics card encoder for it; Windows' own software encoder is used instead when it works
+needs the HEVC Video Extensions from the Microsoft Store
+needs Windows Media Foundation (the Media Feature Pack on Windows N editions)
+does not work on this computer
+The list shows only the encoders that work on this computer. A hardware encoder needs the matching graphics card and driver.
+Not available here:
+No %s encoder works here: the FFmpeg OnAir is built with has none for this computer. The bundled LGPL build has no H.264 or H.265 software encoder (x264 and x265 are GPL).
+Hardware encoder: preset, tuning and CRF do not apply
+CRF needs x264 or x265
+CBR gives a predictable rate; VBR varies with the scene and needs headroom for the peaks
+kbit/s
+Auto##vgvkbps
+Follow the suggestion for this codec, resolution, frame rate and frame types
+The lowest video bitrate for MPEG-2 at
+MPEG-2 tells the receiver with each picture how long to wait for it, at most about 0.7 s. Even at the lowest quality, a picture of this size needs about 160 bit/s per 16x16 block to arrive in time; below that the encoder cannot make a valid stream. For a lower bitrate, choose a smaller picture, or H.264 / H.265 if this FFmpeg has them.
+Lower is better quality and more bits. The rate is capped at twice the bitrate above.
+This encoder makes no B-frames
+I-only is possible but needs much more bitrate for the same quality
+all-intra
+H.264 profiles only
+yuv420p, 8-bit (the common choice every receiver takes)
+Slower presets compress better but need more time
+x264 and x265 only
+zerolatency
+Less encoder buffering for live use, at some cost in compression (no B-frames)
+encoder option(s) will be passed
+none available
+Auto##vgmux
+The total TS rate with signalling and null packets. Set it to what the DVB link carries, or let it follow the estimate.
+Automatic##vgpid
+Audio track n uses the audio PID + n, up to
+Estimated bitrate
+Indicative: a rule of thumb per codec, not a measurement
+Video peak
+PES and TS headers, PCR
+PAT, PMT, SDT
+Suggested mux rate
+Mux rate used
+video | audio | headers | signalling | null packets
+Off: only the input, the resolution and the frame rate; every other setting keeps its value. On: the output (file or stream), the sound and every encoder and transport stream setting.
+Your text
+Rolling text: news, call sign, frequency...
+Drag onto the picture
+Drag a block from this list onto the picture, or double-click it to put it in the middle. Drag a block to move it, and the blue corner to resize a logo or the rolling band. Magnetic: blocks snap to each other's edges and to the picture's edges and centre; hold Alt to place freely. Click a block to change its text, font size, colour and box on the right; Delete removes it. Parameter blocks show the current value from the first tab and follow it. What you see is drawn by the same code as the encoded picture; while encoding, the picture here is the encoder's own and your changes go out on the next frame. More in docs/VIDEO-GENERATOR.md.
+Logo
+A logo from a PNG file (transparency kept), scaled into its box
+Your own text, more lines allowed
+Rolling text
+A band with text running through it; direction and speed per block
+Now:
+Magnetic
+Blocks snap to each other's edges and to the picture's edges and centre. Hold Alt while dragging to place freely.
+Click a block to change it
+Parameter
+Picture file (PNG)
+Browse...##vglogo
+height %.0f %%
+%.1f characters/s
+band width %.0f %%
+Font size
+Colour##vgcol
+Dark box behind
+Logo: choose a PNG file
+Not encoding: this is only a preview. Press Start encoding to write the file.
+Not streaming: this is only a preview. Press Start streaming to send it.
+No font for the overlay text was found: text blocks are not drawn.
+Drag to move, the corner to resize (logo, rolling text), Delete removes the selected block.
+Start encoding
+Start streaming
+Stop preview
+Start preview
+Shows the moving picture with its overlay on the Preview tab. Nothing is encoded, written or sent: the red cross stays until you start streaming or encoding.
+Looking for encoders and cameras...
+Encoding
+Streaming
+(simplified)
+%d frames late: the encoder is too slow for real time
+Preview: nothing is encoded or sent
+Written
+Queued for the transmitter as
+Will be queued for the transmitter as
+packets waiting
+Streaming to
+Will stream to
+Copy##vgurl
+In VLC on a receiving PC (multicast group)
+In VLC on the receiving PC
+Media > Open Network Stream
+Digital video generator
++ add generator##vgadd
+Another generator with its own source, settings and stream, running at the same time (for several programmes). * = sending.
+Sources and encoding
+Digital Television Mode Selector
+None of them fits this radio's sample rate.
+All of them are now in the capture (%.1f Msps).
+%d do not fit in one capture on this radio and stay off until you tune to them.
+Several modes at once
+Place signals at fixed frequencies, each with its own mode: they are decoded together from this capture, and stop by themselves when you tune away.
+Place at the tuned frequency
+Fit them all in one capture
+Decode only these
+On: the other signals in the capture stay off. Off: everything found is decoded as well.
+Mode##wideMid
+Width kHz##wideMid
+Add decoder here
+CPU limit %##wideall_cpu
+Add as##wideall_addkind
+Add selected region##wideall_addsel
+Add tuned signal##wideall_addtun
+Listen##l
+Token##api
+New token##api
+Copy token##api
+rigctl server (Hamlib, for gpredict and logging programs)
