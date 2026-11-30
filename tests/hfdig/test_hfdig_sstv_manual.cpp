@@ -10,7 +10,6 @@
 #include <cstdio>
 #include <vector>
 using namespace dect2;
-namespace dect2 { extern bool gSstvDiag; }   // TEMP
 #include "../common/test_util.h"
 
 static void feed(HfdigSstv& d, const SynthConfig& cfg, double sec) {
@@ -28,7 +27,6 @@ static double mae(const HfdigSstvImage& im, int x0, int x1, int y0, int y1, cons
 
 int main() {
     SynthConfig cfg;
-    gSstvDiag = true;   // TEMP: picture starts and finishes go to stderr
     cfg.modeOpt[1] = 0; cfg.modeOpt[2] = 1;   // Robot 36, no VIS header
     // 1. Start by hand before any audio: the picture is decoded and matches the test picture
     {

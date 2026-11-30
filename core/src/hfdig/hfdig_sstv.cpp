@@ -41,8 +41,6 @@ namespace dect2 {
 
 using namespace sstv;
 
-bool gSstvDiag = false;   // TEMP diagnostic: set by the hfdig_sstv_manual test only
-
 namespace {
 
 constexpr double kFs = 8000.0;
@@ -104,7 +102,7 @@ struct HfdigSstv::Impl {
         double adjSlant = 0, adjOff = 0;     // the user's slant (ppm) and horizontal shift (samples) on top of the measured line times
     } rx;
     bool active = false;
-    const char* diagWhy = "";   // TEMP: which path started the picture
+    uint64_t pulseHoldUntil = 0;         // no pulse-log start before this sample: the trailing lines of a finished picture are not a new one
     // stored audio of the picture (phase steps), for the manual controls: the live picture, then the last one in arch
     std::vector<float> rec; uint64_t recStart = 0; int recMargin = 0; bool recording = false; int origMode = -1;
     struct Arch { Rx rx; std::vector<float> rec; uint64_t recStart = 0; int recMargin = 0; int origMode = -1; bool valid = false; } arch;
@@ -251,7 +249,7 @@ struct HfdigSstv::Impl {
         const auto& tab = table();
         for (const Spec& s : tab) if (s.info.vis == code) {
             if (active) finish(false);                       // a new header: the picture in progress is saved as it stands
-            diagWhy = "vis"; startRx(s, true, edge3 + 300 * 8, off);
+            startRx(s, true, edge3 + 300 * 8, off);
             return true;
         }
         return false;
@@ -263,7 +261,7 @@ struct HfdigSstv::Impl {
         if (!inPulse) return;
         inPulse = false;
         const double len = (double)(i - runStart);
-        if (len < 6 || len > 40 * 8) return;
+        if (len < 6 || len > 40 * 8 || i < pulseHoldUntil) return;
         const double centre = ((double)runStart + (double)i) * 0.5 - kBox / 2;
         events.push_back(centre);
         if (events.size() > 8) events.erase(events.begin());
@@ -274,7 +272,7 @@ struct HfdigSstv::Impl {
         for (const Spec& s : table()) {
             if (std::fabs(d - s.info.lineMs * 8) < 0.01 * d) {
                 const double startOfPulse = events[m - 5] - s.info.syncMs * 4;
-                diagWhy = "pulse"; startRx(s, false, startOfPulse - s.syncOffMs * 8, 0);
+                startRx(s, false, startOfPulse - s.syncOffMs * 8, 0);
                 return;
             }
         }
@@ -294,7 +292,6 @@ struct HfdigSstv::Impl {
     }
     void startRx(const Spec& s, bool vis, double c0, double off) {
         setupRx(s, vis, c0, off);
-        if (gSstvDiag) std::fprintf(stderr, "sstv-diag start n=%llu why=%s mode=%s vis=%d\n", (unsigned long long)n, diagWhy, s.info.name, vis ? 1 : 0);
         origMode = modeIndex(&s);
         recMargin = (int)std::min<uint64_t>(n, 3000); recStart = n - (uint64_t)recMargin; rec.clear(); rec.reserve((size_t)(s.totalLines * rx.periodS * 1.05) + 8000);
         for (uint64_t i = recStart; i < n; i++) rec.push_back(i == 0 ? 0.f : (float)(ph[i & (kRing - 1)] - ph[(i - 1) & (kRing - 1)]));
@@ -562,11 +559,11 @@ struct HfdigSstv::Impl {
     }
 
     void finish(bool complete) {
-        if (gSstvDiag && !replaying) std::fprintf(stderr, "sstv-diag finish n=%llu complete=%d rows=%d\n", (unsigned long long)n, complete ? 1 : 0, (int)rx.rows);
         active = false;
         filterRows(rx.rows, true);
         if (replaying) return;
         recording = false;
+        if (complete) pulseHoldUntil = n + (uint64_t)(rx.sp->info.height * rx.periodS);   // a picture that ran to its last line: its trailing lines must not start another
         if (rx.rows > 4 || complete) {
             auto im = snapshot(complete);
             image = im; imageSeq++;
@@ -585,7 +582,7 @@ struct HfdigSstv::Impl {
     void doStart(int mi) {
         if (active || table().empty()) return;
         if (mi < 0 || mi >= (int)table().size()) mi = 0;
-        diagWhy = "manual"; startRx(table()[(size_t)mi], false, (double)n, 0);
+        startRx(table()[(size_t)mi], false, (double)n, 0);
         rx.manual = true;
     }
     void doStop() { if (active) finish(rx.rows >= rx.sp->info.height); }
