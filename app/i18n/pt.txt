@@ -6838,7 +6838,7 @@ Turn the picture 90 degrees clockwise (key ]). Applies to the picture on the scr
 90 left##faxrl	90 à esquerda##faxrl
 Turn the picture 90 degrees counter-clockwise (key [).	Gira a imagem 90 graus no sentido anti-horário (tecla [).
 180##faxr2	180##faxr2
-Turn the picture upside down (key \). Many stations are received with the picture the wrong way up.	Gira a imagem de cabeça para baixo (tecla \). Muitas estações são recebidas com a imagem invertida.
+Turn the picture upside down (key \\). Many stations are received with the picture the wrong way up.	Gira a imagem de cabeça para baixo (tecla \\). Muitas estações são recebidas com a imagem invertida.
 phase	fase
 Slides the whole picture sideways, wrapping round, like the phase control of other fax programs. Use it when the black bar of the left margin sits in the middle. Shown at once and applied to the PNGs you save.	Desloca a imagem inteira para o lado, dando a volta, como o controle de fase de outros programas de fax. Use-o quando a barra preta da margem esquerda estiver no meio. Mostrado imediatamente e aplicado aos PNG que você salvar.
 auto##faxpha	automático##faxpha
