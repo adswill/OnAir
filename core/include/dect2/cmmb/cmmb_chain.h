@@ -32,6 +32,7 @@ class Chain {
 public:
     struct Stats {
         uint64_t codewordsOk = 0, codewordsBad = 0, codewordsDropped = 0;
+        uint64_t slotsDropped = 0;   // whole slots the workers were too slow for (each loses a two-slot interleaver block)
         uint64_t rsBlocksOk = 0, rsBlocksBad = 0;
         uint64_t packets = 0;        // the transport stream packets delivered
         uint64_t bytes = 0;
@@ -46,6 +47,12 @@ public:
     void poll(const PacketCb& cb);
     void flush(const PacketCb& cb);
     Stats stats() const;
+    // An offline source (file, test, tool): pushSlot waits for queue space instead of dropping the oldest slot.
+    // Not for live input, where dropping on overload keeps the stream real time. Takes effect at once.
+    void setBlocking(bool on);
+    // Test hook: holds the workers before they take the next slot, so an overload is exact. The workers
+    // check one atomic flag per wait; nothing else changes when it is off.
+    void pauseWorkerForTest(bool on);
 
 private:
     // The configuration, the worker threads, their queues and the counters.

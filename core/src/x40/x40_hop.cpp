@@ -101,7 +101,7 @@ private:
         const bool changed = !reported_ || std::fabs(r.rate - lastRate_) > 0.05 * lastRate_ || r.channels != lastN_;
         if (changed) {
             reported_ = true; lastRate_ = r.rate; lastN_ = r.channels;
-            out->row("Hopper", fmt("%.0f hops/s", r.rate), fmt("%d channels %.1f kHz apart over %.0f kHz (%s to %s), dwell %.2f ms, guard %.2f ms", r.channels, r.spacing / 1000, r.span / 1000, f(r.lo).c_str(), f(r.hi).c_str(), r.dwell * 1000, r.guard * 1000), (float)r.db);
+            out->row("Hopper", fmt("%.0f hops/s", r.rate), fmt("%d channels %.1f kHz apart over %.0f kHz (%s to %s), dwell %.2f ms, guard %.2f ms", r.channels, r.spacing / 1000, r.span / 1000, f(r.lo).c_str(), f(r.hi).c_str(), r.dwell * 1000, r.guard * 1000), (float)r.db, 0.5 * (r.lo + r.hi));
         }
     }
     double fs_ = 1, binHz_ = 1, dt_ = 1, centre_ = 0, lastEval_ = -1e9, lastRate_ = 0; size_t pos_ = 0; int since_ = 0, curN_ = 0, miss_ = 0, nDwellAll_ = 0, lastN_ = 0; long fr_ = 0;

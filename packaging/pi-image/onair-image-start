@@ -1,0 +1,14 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
+# OnAir Raspberry Pi image: starts the headless server as the onair user with the web page on every private network address.
+STATE=/var/lib/onair
+ONAIR_PORT=8073
+[ -r "$STATE/image.env" ] && . "$STATE/image.env"
+set -- --config "$STATE/server.conf" --web --web-lan --web-port "$ONAIR_PORT" --autostart
+if [ -r "$STATE/app-password.pending" ]; then
+    pw=$(cat "$STATE/app-password.pending")
+    rm -f "$STATE/app-password.pending"
+    set -- "$@" --app-password "$pw"
+fi
+exec /usr/bin/onair-server "$@"

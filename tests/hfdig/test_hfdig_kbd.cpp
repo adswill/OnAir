@@ -219,6 +219,26 @@ int main() {
         r = run(olivia(KbdContestia, 32, 1000), false, 40, 60, key);
         CHECK(r.found, "Contestia 32/1000 clean: [%s]", r.text.c_str());
     }
+    {   // Olivia edge tones in makeKbdTx (the Transmit window path): the lowest and highest tone together, 1 s, from the end of the lead
+        auto power = [](const std::vector<float>& a, size_t from, size_t n, double f) {
+            double re = 0, im = 0;
+            for (size_t i = 0; i < n; i++) { const double ph = 2 * M_PI * f * (double)i / 8000.0; re += a[from + i] * std::cos(ph); im += a[from + i] * std::sin(ph); }
+            return re * re + im * im;
+        };
+        auto grab = [](bool edge) {
+            KbdTxConfig c = olivia(KbdOlivia, 16, 500);
+            c.cfg.centreHz = 1500; c.cfg.edgeTones = edge;
+            auto tx = makeKbdTx(c);
+            std::vector<float> a(8000 * 2);
+            tx->generate(a.data(), a.size());
+            return a;
+        };
+        const auto on = grab(true), off = grab(false);
+        const size_t from = (size_t)(0.5 * 8000), n = 4000;
+        const double lo = power(on, from, n, 1265.6), hi = power(on, from, n, 1734.4), mid = power(on, from, n, 1500);
+        CHECK(lo > 20 * mid && hi > 20 * mid, "makeKbdTx edge tones: lowest %.3g, highest %.3g, middle %.3g", lo, hi, mid);
+        CHECK(power(off, from, n, 1265.6) < 0.2 * lo, "no edge tones when off");
+    }
     {   // every common tone and bandwidth combination, clean, in a few blocks
         int n = 0, ok = 0;
         for (int fam : {KbdOlivia, KbdContestia})

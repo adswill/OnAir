@@ -13,6 +13,7 @@
 #include "dect2/specan/specan_rx.h"
 #include "dect2/specan/specan_tel.h"
 #include "dect2/specan/specan_res.h"
+#include "specan_markers.h"
 #include <algorithm>
 #include <cmath>
 #include <atomic>
@@ -459,13 +460,16 @@ void chart(App& a, float h) {
             dl->AddTriangleFilled(ImVec2(x - 5, y - 9), ImVec2(x + 5, y - 9), ImVec2(x, y), c);
             dl->AddText(ImVec2(x + 4, top + 2), c, nm);
         };
-        marker(S.m1, IM_COL32(255, 240, 100, 255), "M1");
-        marker(S.m2, IM_COL32(255, 120, 200, 255), "M2");
+        const ImU32 cA = ImGui::GetColorU32(pal::accent()), cB = ImGui::GetColorU32(pal::warnAmber());
+        marker(S.m1, cA, "A");
+        marker(S.m2, cB, "B");
         float yy = top + 2;
-        if (S.m1 > 0) { snprintf(b, sizeof b, "M1 %s  %.1f dBFS", mhzText(S.m1).c_str(), val(S.m1)); dl->AddText(ImVec2(r - 260 * gUi, yy), IM_COL32(255, 240, 100, 255), b); yy += lh; }
+        if (S.m1 > 0) { snprintf(b, sizeof b, tr("A %s  %.1f dBFS"), mhzText(S.m1).c_str(), val(S.m1)); dl->AddText(ImVec2(r - 260 * gUi, yy), cA, b); yy += lh; }
+        if (S.m2 > 0) { snprintf(b, sizeof b, tr("B %s  %.1f dBFS"), mhzText(S.m2).c_str(), val(S.m2)); dl->AddText(ImVec2(r - 260 * gUi, yy), cB, b); yy += lh; }
         if (S.m1 > 0 && S.m2 > 0) {
-            snprintf(b, sizeof b, "M2-M1 %+.3f MHz  %+.1f dB", (S.m2 - S.m1) / 1e6, val(S.m2) - val(S.m1));
-            dl->AddText(ImVec2(r - 260 * gUi, yy), IM_COL32(255, 120, 200, 255), b);
+            const specan_markers::Delta d = specan_markers::delta({S.m1, val(S.m1)}, {S.m2, val(S.m2)});
+            snprintf(b, sizeof b, tr("Delta  %+.3f MHz  %+.1f dB"), d.dHz / 1e6, d.dDb);
+            dl->AddText(ImVec2(r - 260 * gUi, yy), ImGui::GetColorU32(ImGuiCol_Text), b);
         }
     }
     ImGui::InvisibleButton("##sachart", ImVec2(w, h));
@@ -477,10 +481,14 @@ void chart(App& a, float h) {
             const float v = k >= 0 && k < (long)t.live.size() ? t.live[(size_t)k] : -200;
             const float pk = k >= 0 && k < (long)t.peak.size() ? t.peak[(size_t)k] : -200;
             const dect2::SaBand* bd = dect2::saAllocationAt(hz / 1e6);
-            ImGui::SetTooltip("%s\n%.1f dBFS (peak %.1f)%s%s%s\nclick: marker 1, shift-click: marker 2, right-click: clear", mhzText(hz).c_str(), v, pk,
-                              bd ? "\n" : "", bd ? bd->name : "", bd ? (std::string(" - ") + bd->use).c_str() : "");
-            if (ImGui::IsMouseClicked(0)) { if (ImGui::GetIO().KeyShift) S.m2 = hz; else S.m1 = hz; }
-            if (ImGui::IsMouseClicked(1)) S.m1 = S.m2 = 0;
+            ImGui::SetTooltip("%s\n%.1f dBFS (peak %.1f)%s%s%s\n%s", mhzText(hz).c_str(), v, pk,
+                              bd ? "\n" : "", bd ? bd->name : "", bd ? (std::string(" - ") + bd->use).c_str() : "",
+                              tr("click: marker A, shift-click or right-click: marker B"));
+            // a click sets the marker on the highest bin within reach (specan_markers.h); outside the trace it does nothing
+            const bool setA = ImGui::IsMouseClicked(0) && !ImGui::GetIO().KeyShift;
+            const bool setB = ImGui::IsMouseClicked(1) || (ImGui::IsMouseClicked(0) && ImGui::GetIO().KeyShift);
+            specan_markers::Point pt;
+            if ((setA || setB) && specan_markers::snapToPeak(t.live, t.loHz, t.binHz, hz, specan_markers::kSnapBins, pt)) (setB ? S.m2 : S.m1) = pt.hz;
         }
         if (ImGui::GetIO().MouseWheel != 0) S.refDb = std::clamp(S.refDb + ImGui::GetIO().MouseWheel * 5, -100.f, 30.f);
     }
@@ -635,6 +643,9 @@ void tab(App& a) {
     monitor(a);
     leoMonitor(a);
     dish(a);
+    ImGui::BeginDisabled(S.m1 <= 0 && S.m2 <= 0);
+    if (ImGui::SmallButton(tr("Clear markers"))) S.m1 = S.m2 = 0;
+    ImGui::EndDisabled();
     const float avail = ImGui::GetContentRegionAvail().y;
     chart(a, std::max(120 * gUi, avail * 0.62f));
     waterfall(a, std::max(40 * gUi, ImGui::GetContentRegionAvail().y - 2));

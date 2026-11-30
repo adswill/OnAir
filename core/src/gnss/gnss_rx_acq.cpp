@@ -2,10 +2,13 @@
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
 // GNSS receiver, starting channels from acquisition hits and running the per-system acquisitions.
+#include <cstdlib>
+#include <cstdio>
 #include "gnss_rx_impl.h"
 #include "dect2/common/diag.h"
 
 namespace dect2 {
+
 
 void GnssReceiver::Impl::startFromHit(const GnssAcqHit& found) {
     if (trackers.size() >= (size_t)kMaxChannels) {
@@ -42,7 +45,7 @@ void GnssReceiver::Impl::startGalFromHit(const GnssAcqHit& found) {
     if (trackedGal(found.prn)) return;
     GnssAcqHit h;
     units += (uint64_t)(4 * 6 * std::max(8, found.blocks));
-    if (!galAcq.confirm(gpsBand, found.prn, found.dopplerHz, found.blocks, &h)) {
+    if (!galAcq.confirm(gpsBand, found.prn, found.dopplerHz, found.blocks >= 12 ? 2 * found.blocks : found.blocks, &h)) {
         DIAG_DEBUG_EVERY(607479, 10.0, "A Galileo acquisition hit on PRN %d at %+.0f Hz was not confirmed by a second look, so it is dropped as a false alarm.", found.prn, found.dopplerHz);
         return;
     }
@@ -144,7 +147,12 @@ void GnssReceiver::Impl::startGloFromHit(int slot, const GnssAcqHit& found) {
 // Galileo: searched once GPS has a fix. The receiver's frequency error is then measured, so the window is the satellites' Doppler alone
 // (+-5 kHz), and a sky without Galileo costs little (the search sleeps after a round without a find).
 void GnssReceiver::Impl::runGalAcq(double seconds, double signalNow) {
-    if (!galActive || !fix.valid || !cfoValid) return;
+    if (!galActive) return;
+    // Without a GPS fix (a sky of Galileo alone, GPS too weak or masked off) the search follows the GPS search's window and does not sleep: the radio's
+    // error is not measured, so the window is the one the GPS rounds are widening (as BeiDou does), and the code rate is the nominal one.
+    const bool measured = fix.valid && cfoValid;
+    const bool lean = !measured && !gpsLocked();
+    if (!measured && !lean) return;     // GPS is being pulled in: wait for its fix, as before
     // A round that finds nothing while no Galileo satellite is tracked (a sky without Galileo, or a receiver under a roof) puts the search to sleep
     // for a while, longer each time (10 s, 20 s, .. 80 s). With Galileo satellites tracked, every third round integrates three times as long for the
     // weak ones.
@@ -153,12 +161,13 @@ void GnssReceiver::Impl::runGalAcq(double seconds, double signalNow) {
     for (auto& t : trackers) nGal += t->sys == GnssGalileo;
     if (r != galRoundSeen) {
         galRoundSeen = r;
-        if (galRoundHits == 0 && nGal == 0) {
+        if (galRoundHits == 0 && nGal == 0 && !lean) {
             galIdleUntil = signalNow + 10.0 * (1 << std::min(galEmptyRounds, 3));
             galEmptyRounds++;
         } else galEmptyRounds = 0;
         galRoundHits = 0;
-        galLong = nGal > 0 && r % 3 == 2;
+        galLong = (nGal > 0 && r % 3 == 2) || (lean && nGal == 0 && r >= 1);
+        galXLong = lean && nGal == 0 && r % 4 == 3;
     }
     if (signalNow < galIdleUntil) return;
     // the sample clock error against the code, from the GPS channels whose code loop has settled (median)
@@ -166,14 +175,18 @@ void GnssReceiver::Impl::runGalAcq(double seconds, double signalNow) {
         std::vector<double> e;
         for (auto& t : trackers) if (t->sys == GnssGps && t->carrierLocked() && t->lockSeconds() > 3.0) e.push_back(t->codeRateCorrection() / kGpsCaChipRate);
         // not before a GPS code loop has settled: a sample clock 20 ppm off smears the narrow BOC peak within one search
-        if (e.empty()) return;
-        std::sort(e.begin(), e.end());
-        codeRateFrac = e[e.size() / 2];
-        galAcq.setCodeRateError(codeRateFrac);
+        if (e.empty() && !lean) return;
+        if (!e.empty()) {
+            std::sort(e.begin(), e.end());
+            codeRateFrac = e[e.size() / 2];
+            galAcq.setCodeRateError(codeRateFrac);
+        }
     }
-    galAcq.setPlan(cfoEst, 5000.0, galLong ? 3 * kGalMs : kGalMs);
+    if (lean) galAcq.setPlan(gpsAcq.windowCenterHz(), std::min(gpsAcq.windowHalfHz(), 20000.0), galXLong ? 6 * kGalMs : galLong ? 3 * kGalMs : kGalMs);
+    else galAcq.setPlan(cfoEst, 5000.0, galLong ? 3 * kGalMs : kGalMs);
     // a unit is one FFT of 16384 points here, about five times the GPS one
-    galCredit = std::min(galCredit + seconds * 1000.0 * (double)acqRate.load() / 3.0, 300.0);
+    // with no Galileo satellite tracked and no GPS fix the search has the whole budget the GPS one gets, like the other systems do while nothing is tracked
+    galCredit = std::min(galCredit + seconds * 1000.0 * (double)acqRate.load() / (lean && nGal == 0 ? 1.0 : 3.0), 300.0);
     if (galCredit < 8) return;
     std::vector<GnssAcqHit> hits;
     const int used = galAcq.work(gpsBand, (int)galCredit, [this](int p) { return trackedGal(p); }, hits);
@@ -310,7 +323,7 @@ void GnssReceiver::Impl::runAcq(double seconds) {
     for (auto& t : trackers) nLocked += t->band == 0 && t->carrierLocked();
     // search less when the satellites expected in view are all tracked; harder while nothing is tracked (the channels cost nothing then)
     const double rateNow = (double)acqRate.load() * (nLocked == 0 ? 2.0 : 1.0);
-    acqCredit = std::min(acqCredit + seconds * 1000.0 * rateNow, 600.0);
+    acqCredit = std::min(acqCredit + seconds * 1000.0 * rateNow, 1300.0);
     if (acqCredit < 8) return;
     std::vector<GnssAcqHit> hits;
     const int used = gpsAcq.work(gpsBand, (int)acqCredit, [this](int p) { return skipPrn(p); }, hits);

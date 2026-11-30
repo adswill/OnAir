@@ -47,6 +47,7 @@
 
 
 namespace dect2 {
+struct IqStreamState;   // dect2/net/netradio.h
 namespace native {
 
 // ------------------------------------------------------------------ loading a library at run time
@@ -701,6 +702,25 @@ bool nrspStProbe(const std::string& host, int port, int timeoutMs, std::string& 
 void nrspStCaps(DeviceInfo& d);
 // A KiwiSDR (source_kiwisdr.cpp, docs/kiwisdr.md), WebSocket port 8073: kiwiProbe connects, authenticates and waits for sample_rate, then lets the slot go.
 // The source delivers the Kiwi's 12 kHz IQ interpolated to 21 x (252 kHz) or 84 x (1.008 MHz). kiwiSetBackoffForTest: the pauses before a new connection.
+// An IQ stream another program serves (source_iqstream.cpp), receive only. iqStreamDecodeHeader: the 36 bytes in front of every packet
+// (false: not such a header). iqStreamProbe: the TCP connection can be made.
+struct IqStreamHeader {
+    uint32_t size = 0, seq = 0, rateHz = 0, bandwidthHz = 0;   // the packet's bytes (header included), its number, the sample rate and the signal's width
+    double centreHz = 0;
+    uint64_t timeNs = 0;      // of the first sample, since 1970
+    int bits = 0;             // per I and per Q: 32 (float), 16 (half float) or 8 (signed, after a float32 scale)
+    size_t payloadAt = 0;     // where the samples start in the packet
+    uint32_t samples = 0;     // IQ pairs in the packet
+};
+bool iqStreamDecodeHeader(const unsigned char* h, IqStreamHeader& out);
+// udp: the packets come as datagrams to host:port of this computer (0.0.0.0: every network interface; a multicast group is joined);
+// the probe then says whether that port can be listened on.
+// raw: the text of an IqStreamRaw for a stream without a header ("": with one). It follows the address in nativeArgs after a '|'.
+DeviceInfo iqStreamDevice(const std::string& host, int port, bool udp = false, const std::string& raw = "");
+std::unique_ptr<IqSource> makeIqStream(const DeviceInfo& d);
+bool iqStreamProbe(const std::string& host, int port, int timeoutMs, std::string& err, bool udp = false, const std::string& raw = "");
+bool iqStreamStateOf(const std::string& addr, dect2::IqStreamState& out);
+void iqStreamSetFirstPacketMsForTest(int ms);   // how long a start waits for the first packet (5 s)
 DeviceInfo kiwiSdrDevice(const std::string& host, int port);
 std::unique_ptr<IqSource> makeKiwiSdr(const DeviceInfo& d);
 bool kiwiProbe(const std::string& host, int port, int timeoutMs, std::string& err);
@@ -750,6 +770,23 @@ DeviceInfo redPitayaDevice(const std::string& host, int port);
 std::vector<DeviceInfo> redPitayaDevices(const std::string& host, int port);
 std::unique_ptr<IqSource> makeRedPitaya(const DeviceInfo& d);
 bool redPitayaProbe(const std::string& host, int port, int timeoutMs, std::string& err);
+
+// An OpenHPSDR Protocol 2 radio (source_hpsdr2.cpp: ANAN-7000DLE/8000DLE, G2 / Saturn, ANAN-100/200 with Protocol 2 firmware), UDP base port 1024. Receive only.
+// The packet builders and parsers are plain functions so the tests can check the bytes.
+struct Hpsdr2Info { bool busy = false; unsigned char mac[6] = {}; int board = 0, protocolVersion = 0, firmware = 0, adcs = 1; };
+std::vector<unsigned char> hpsdr2DiscoveryPacket();
+bool hpsdr2ParseDiscovery(const unsigned char* b, size_t n, Hpsdr2Info& out);
+const char* hpsdr2BoardName(int board);
+std::string hpsdr2Detail(const Hpsdr2Info& i);
+std::vector<unsigned char> hpsdr2GeneralPacket(uint32_t seq, int basePort, int statusPort, int ddcPort);
+std::vector<unsigned char> hpsdr2DdcSpecificPacket(uint32_t seq, int adcs, unsigned ddcMask, int rateKhz);
+std::vector<unsigned char> hpsdr2HighPriorityPacket(uint32_t seq, bool run, double ddc0Hz, int attenuationDb);
+uint32_t hpsdr2PhaseWord(double hz);
+bool hpsdr2ParseIq(const unsigned char* b, size_t n, uint32_t& seq, std::vector<cf32>& out);
+bool hpsdr2ParseStatus(const unsigned char* b, size_t n, bool& ptt, int& adcOverload);
+DeviceInfo hpsdr2Device(const std::string& host, int port);
+std::unique_ptr<IqSource> makeHpsdr2(const DeviceInfo& d);
+bool hpsdr2Probe(const std::string& host, int port, int timeoutMs, std::string& err);
 
 } // namespace native
 } // namespace dect2

@@ -117,6 +117,7 @@ struct TextSrc {
 struct Modulator {
     virtual ~Modulator() = default;
     virtual void next(std::vector<float>& out, TextSrc& src) = 0;   // append audio (the amplitude about +-1)
+    virtual void finish(std::vector<float>&) {}                     // the burst ends here: append the tail (and the end tones of Olivia)
 };
 std::unique_ptr<Modulator> makeOliviaMod(const KbdConfig& c, double centreHz);
 std::unique_ptr<Modulator> makeMfskMod(const KbdConfig& c, double centreHz, std::shared_ptr<const KbdPicture> pic = nullptr, int picAfterChars = 40);

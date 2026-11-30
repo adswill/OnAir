@@ -2,13 +2,15 @@
 
 <h1 align="center">OnAir</h1>
 
-<p align="center"><b>Receive TV, radio, aircraft, ships, satellites, two-way radio, pagers, time signals and more: <!-- modecount -->396<!-- /modecount --> modes with one software-defined radio.</b><br>
+<p align="center"><b>Receive TV, radio, aircraft, ships, satellites, two-way radio, pagers, time signals and more: <!-- modecount -->406<!-- /modecount --> modes with one software-defined radio.</b><br>
 Free and open source, for macOS, Windows, Linux and Android.</p>
 
 <p align="center">
   <a href="https://github.com/adswill/OnAir/releases/latest"><img src="https://img.shields.io/github/v/release/adswill/OnAir?label=download&color=2ea44f" alt="Latest release"></a>
   <a href="https://github.com/adswill/OnAir/releases"><img src="https://img.shields.io/github/downloads/adswill/OnAir/total?color=blue" alt="Downloads"></a>
   <a href="https://github.com/adswill/OnAir/stargazers"><img src="https://img.shields.io/github/stars/adswill/OnAir?style=flat&color=yellow" alt="Stars"></a>
+  <a href="https://github.com/adswill/OnAir/issues?q=is%3Aissue+is%3Aclosed"><img src="https://img.shields.io/github/issues-closed/adswill/OnAir?color=success&label=issues%20closed" alt="Issues closed"></a>
+  <a href="https://github.com/adswill/OnAir/pulls?q=is%3Apr+is%3Aclosed"><img src="https://img.shields.io/github/issues-pr-closed/adswill/OnAir?color=success&label=pull%20requests%20closed" alt="Pull requests closed"></a>
   <a href="https://github.com/adswill/OnAir/actions/workflows/ci.yml"><img src="https://github.com/adswill/OnAir/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://app.codacy.com/gh/adswill/OnAir/dashboard?branch=0.2.7"><img src="https://img.shields.io/badge/code%20quality-A-brightgreen?logo=codacy" alt="Code quality: Codacy grade A"></a> <!-- swap for the dynamic badge: Codacy > Repository settings > General > Badges (Markdown) -->
   <img src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20Android-lightgrey" alt="Platforms">
@@ -34,7 +36,7 @@ Free and open source, for macOS, Windows, Linux and Android.</p>
 
 OnAir turns a low-cost software-defined radio (a HackRF, an RTL-SDR, an Airspy and many others) into a receiver for most of what is on the air. Plug in an antenna, pick a mode, and watch the spectrum, the sync, the error correction and the decoded data.
 
-- <!-- modecount -->396<!-- /modecount --> modes in 35 groups, from TV and DAB to aircraft, ships, satellites, two-way radio, pagers and sensors.
+- <!-- modecount -->406<!-- /modecount --> modes in 35 groups, from TV and DAB to aircraft, ships, satellites, two-way radio, pagers and sensors.
 - Works with HackRF, RTL-SDR, Airspy, SDRplay, BladeRF, LimeSDR, USRP, Pluto and more, plus network radios, sound cards and Hamlib rigs.
 - Runs on macOS, Windows, Linux and Android. Free and open source (GPL-3.0-or-later).
 - A receiver first. It can also send test signals through a transmit-capable radio into a dummy load (off by default, behind a licence notice; see [Transmit](docs/TRANSMIT.md)).
@@ -70,7 +72,7 @@ No radio? Open an IQ recording through the *IQ recording file* source (cs8, cu8,
 | Kind | Radios |
 |---|---|
 | **USB radios** | HackRF One / Pro (the reference radio), RTL-SDR, Airspy R2 / Mini / HF+, HydraSDR, SDRplay RSP, BladeRF, LimeSDR, USRP, PlutoSDR, Fobos, RX888, RFNM, DXpatrol, Icom IC-R8600 and more |
-| **Network radios** | rtl_tcp, SpyServer, SDR++ server, SoapyRemote, KiwiSDR, TCI, Hermes Lite 2, Red Pitaya |
+| **Network radios** | rtl_tcp, SpyServer, SDR++ server, SoapyRemote, KiwiSDR, TCI, IQ stream (TCP / UDP), Hermes Lite 2, Red Pitaya |
 | **Other** | Sound cards and Hamlib rigs |
 
 Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md](docs/RADIOS.md) and [DEVICES.md](DEVICES.md). Network radios: [docs/NETWORK_RADIOS.md](docs/NETWORK_RADIOS.md).
@@ -78,9 +80,9 @@ Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md
 ## Modes
 
 <!-- MODES:START -->
-396 modes in 35 groups. Open a group to see every mode in it.
+406 modes in 35 groups. Open a group to see every mode in it.
 
-<details><summary><b>TV</b> (18 modes)</summary>
+<details><summary><b>TV</b> (20 modes)</summary>
 
 - **DVB** - DVB-T2 and DVB-T, automatic (Europe, Middle East, Africa, Asia, Australia)
 - **TV (auto)** - TV, automatic: the standard and its parameters are measured from the signal
@@ -89,6 +91,7 @@ Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md
 - **ISDB-T** - ISDB-T (Japan, Brazil, South America)
 - **ISDB-TSB** - ISDB-TSB: Japanese narrow-band broadcasting of one or three ISDB-T segments (430 kHz or 1.3 MHz)
 - **DVB-S/S2** - DVB-S / S2 / S2X satellite television, needs a dish and an LNB
+- **DVB-NIP** - DVB-NIP: internet data over DVB-S2, service lists and files (receive only)
 - **Internet TV (IPTV)** - Internet TV: playlists and stream addresses (HLS, MPEG-TS, UDP, RTP), no radio needed
 - **TV sat beacon decoder** - TV sat beacon decoder: carrier level, offset and drift
 - **DTMB** - DTMB digital terrestrial television (China, Hong Kong, Macau, Cuba, Pakistan)
@@ -99,6 +102,7 @@ Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md
 - **Analog TV** - Analogue television (PAL, SECAM, NTSC)
 - **FPV video (analog)** - Analog FPV video (frequency modulated PAL / NTSC
 - **MAC** - MAC/packet satellite TV: picture, 4:3 / 16:9, channel name, digital sound, EuroCrypt detected
+- **MUSE** - MUSE Hi-Vision: the 1125-line 16:9 analogue HDTV of the Japanese BS satellites, FM
 - **CMMB** - CMMB, the Chinese mobile multimedia broadcasting channel (GY/T 220.1-2006): beacon, OFDM, RS and LDPC
 
 </details>
@@ -152,12 +156,13 @@ Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md
 
 </details>
 
-<details><summary><b>Drones & Light Aviation</b> (5 modes)</summary>
+<details><summary><b>Drones & Light Aviation</b> (6 modes)</summary>
 
 - **Drone Remote ID** - Drone Remote ID: drones and their operators, from the identification every drone must broadcast
 - **FANET** - FANET: paragliders and gliders over LoRa
 - **OGN tracker** - OGN tracker: gliders broadcasting on 868 MHz
 - **FLARM** - FLARM aircraft: gliders and light aircraft on 868 MHz
+- **PilotAware P3i** - PilotAware P3i aircraft on 869.525 MHz
 - **DJI drones** - DJI drones: OcuSync / Lightbridge-like signals by shape, and DroneID packets decoded
 
 </details>
@@ -333,7 +338,7 @@ Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md
 
 </details>
 
-<details><summary><b>Two-way Radio</b> (23 modes)</summary>
+<details><summary><b>Two-way Radio</b> (24 modes)</summary>
 
 - **DMR** - DMR (Digital Mobile Radio), two-slot TDMA
 - **Digital voice (auto)** - Digital voice, automatic: every system in the span found from the signal itself, with how sure
@@ -344,6 +349,7 @@ Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md
 - **CB radio** - CB radio: channel 9 and 19, AM / FM / USB / LSB per transmission, a busy-channel list
 - **FRS / GMRS** - FRS / GMRS: channels 1 to 22, the CTCSS / DCS tone heard on each, call log and recording (receive only)
 - **PMR446 analog** - PMR446 analog: channels 1 to 16, the CTCSS / DCS tone heard on each, call log and recording (receive only)
+- **FM (two-way radio)** - FM two-way radio: PMR446, FRS / GMRS, MURS and business channels, in the general receiver (narrow FM
 - **MDC-1200** - MDC-1200: unit ID, opcode and argument of each burst, with the carrier it came on
 - **Wireless mic finder** - Wireless mic finder: candidates in the microphone bands, analog FM or not, audio of the one you pick
 - **Kenwood FleetSync** - Kenwood FleetSync: fleet and unit number of each burst, with the carrier it came on (receive only)
@@ -405,14 +411,17 @@ Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md
 
 </details>
 
-<details><summary><b>Mesh & LoRa</b> (14 modes)</summary>
+<details><summary><b>Mesh & LoRa</b> (17 modes)</summary>
 
 - **LoRaWAN** - LoRaWAN: IoT devices around you, from the headers every gateway receives
+- **LR-FHSS** - LR-FHSS: long-range hopping LoRa uplinks, with hop pattern, DevAddr and frame counter
 - **Meshtastic** - Meshtastic: LoRa mesh network nodes and messages
 - **MeshCore** - MeshCore: LoRa mesh network nodes and messages
 - **Zigbee / 802.15.4** - Zigbee / 802.15.4: networks and devices from the headers every sniffer sees (receive only
+- **WirelessHART** - WirelessHART: networks, devices and packet types from the link and network headers (payloads encrypted)
 - **Thread** - Thread: networks and devices from beacons and 802.15.4 headers, 6LoWPAN where sent in the clear
 - **Wi-Fi HaLow (802.11ah)** - Wi-Fi HaLow / 802.11ah: the long-range sub-GHz networks around you from their beacons (receive only
+- **Amazon Sidewalk** - Amazon Sidewalk (Echo, Ring and Tile devices bridge it), sub-GHz 50 kbit/s FSK on 902.2 - 927.8 MHz
 - **Wi-SUN FAN** - Wi-SUN FAN: smart meter and street light mesh networks, nodes and links (receive only, no decryption)
 - **LoRa (raw)** - LoRa (raw): point-to-point LoRa frames as hex and text, SF / bandwidth set or searched (receive only
 - **Sigfox** - Sigfox: uplink device IDs, counters and payloads at 868 / 902 MHz (receive only, no keys)
@@ -424,7 +433,7 @@ Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md
 
 </details>
 
-<details><summary><b>Radio Control & Drones</b> (9 modes)</summary>
+<details><summary><b>Radio Control & Drones</b> (10 modes)</summary>
 
 - **RC model PPM (72 MHz)** - RC model PPM: channel count and stick values
 - **ExpressLRS** - ExpressLRS: open-source RC link
@@ -433,13 +442,15 @@ Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md
 - **FlySky RC (AFHDS / 2A)** - FlySky AFHDS / AFHDS 2A: 2.4 GHz RC link monitor, receive only
 - **Futaba RC (S-FHSS)** - Futaba S-FHSS: 2.4 GHz RC link monitor, receive only
 - **Spektrum RC (DSM2 / DSMX)** - Spektrum DSM2 / DSMX: 2.4 GHz RC link monitor, receive only
+- **TBS Crossfire** - TBS Crossfire 868 / 915 MHz long-range RC link
 - **wfb-ng / OpenHD** - wfb-ng / OpenHD: open digital video links for drones (Wi-Fi radios in monitor mode)
 - **nRF24L01 (needs a user test)** - nRF24L01: Enhanced ShockBurst frames of mice, sensors and remotes on one 2.4 GHz channel (needs a 2.4 GHz SDR)
 
 </details>
 
-<details><summary><b>Wireless Networks</b> (7 modes)</summary>
+<details><summary><b>Wireless Networks</b> (8 modes)</summary>
 
+- **Auracast** - Auracast: Bluetooth LE Audio broadcasts, with name, language and LC3 sound
 - **Bluetooth LE** - Bluetooth LE: the advertising packets devices broadcast openly
 - **BLE tracker detector** - BLE tracker detector: item trackers around you, and an alert for one that follows you
 - **ESP-NOW** - ESP-NOW: ESP8266 / ESP32 packets on a 2.4 GHz Wi-Fi channel, devices and payloads
@@ -512,8 +523,9 @@ Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md
 
 </details>
 
-<details><summary><b>Amateur - Voice & Packet</b> (10 modes)</summary>
+<details><summary><b>Amateur - Voice & Packet</b> (11 modes)</summary>
 
+- **Simplex FM** - Simplex FM: amateur voice on 2 m, 70 cm and 10 m, in the general receiver (narrow FM, squelch on)
 - **CATS** - CATS: balloon packet radio, 9600 bd 2-FSK, callsign, position, altitude, comment
 - **FreeDV** - FreeDV: open digital voice on HF
 - **M17** - M17: open digital voice, text messages and positions on VHF / UHF
@@ -595,36 +607,36 @@ Which radio suits which mode, tested limits and per-radio notes: [docs/RADIOS.md
 
 <details><summary><b>Meters</b> (17 modes)</summary>
 
-- **Modulation quality (MER) meter** - MER meter: modulation, symbol rate, MER, EVM
-- **Carrier frequency accuracy meter** - Frequency meter: offset, ppm, drift, Allan deviation
-- **PTT and duty-cycle logger** - PTT logger: transmissions, lengths, duty cycle
-- **SDR input health meter** - Input health: level, clipping, DC, IQ mismatch
-- **Phase noise meter** - Phase noise: L(f), spurs, jitter
-- **SSB transmitter test meter** - SSB test: carrier, opposite sideband, IMD3/5/7
-- **FM SINAD meter** - FM SINAD: SINAD, THD, deviation
-- **FSK parameter analyser** - FSK analyser: baud, levels, shift, index
-- **Noise figure (Y-factor) meter** - Noise figure: Y-factor, NF for the source ENR
-- **CW keying quality meter** - CW keying: wpm, dah ratio, gaps, weight, rise, chirp
-- **Noise floor logger** - Noise floor: sub-band floors, rises, baseline
-- **Narrowband FM deviation and CTCSS meter** - NFM meter: voice deviation, CTCSS tone and deviation
-- **AFSK (TNC) tone tuner** - AFSK tuner: tones, twist, deviation per burst
-- **Transmitter frequency stability meter** - Tx stability: key-up step, settling, drift, offset
-- **Crest factor (PAPR / CCDF) meter** - PAPR: crest factor and CCDF against Gaussian
-- **Occupied bandwidth meter** - Occupied bandwidth: 99 %, x dB, centre, adjacent power
-- **SDR stream glitch detector** - Glitches: dropped samples, zero runs, repeats, level steps
+- **Modulation quality (MER) meter** - Modulation quality meter: the MER and EVM of a BPSK, QPSK or 8-PSK carrier found blind (symbol rate, order
+- **Carrier frequency accuracy meter** - Carrier frequency accuracy meter: tune a carrier of a known frequency (a time-signal or broadcast station
+- **PTT and duty-cycle logger** - PTT and duty-cycle logger for one 12.5 kHz channel: every transmission with its start, length
+- **SDR input health meter** - SDR input health meter: the level of the samples that reach the program (RMS, peak, crest factor
+- **Phase noise meter** - Phase noise meter: the single-sideband phase noise of a carrier (a generator, an oscillator
+- **SSB transmitter test meter** - SSB transmitter test meter: tune the dial frequency while the transmitter sends one test tone or two: carrier
+- **FM SINAD meter** - FM SINAD meter: a carrier modulated with a test tone (1 kHz) read through the radio: SINAD in 300 - 3000 Hz
+- **FSK parameter analyser** - FSK parameter analyser for an unknown FSK or GFSK signal: the symbol rate, 2 or 4 levels, the shift
+- **Noise figure (Y-factor) meter** - Noise figure (Y-factor) meter: switch a noise source on and off in front of the receiver and read the step in
+- **CW keying quality meter** - CW keying quality meter for a keyed carrier within 1.5 kHz of the tuned frequency: speed in wpm (PARIS)
+- **Noise floor logger** - Noise floor logger for a wide capture: the noise floor in 16 sub-bands, once a second, over hours
+- **Narrowband FM deviation and CTCSS meter** - Narrowband FM deviation and CTCSS meter for two-way radio: the voice peak deviation (300 - 3000 Hz)
+- **AFSK (TNC) tone tuner** - AFSK tone tuner for 1200 baud packet (Bell 202, APRS, AX.25) on FM: for each burst the mark and space tones
+- **Transmitter frequency stability meter** - Transmitter frequency stability meter for one channel: for every transmission of a second or more the
+- **Crest factor (PAPR / CCDF) meter** - Crest factor meter: the distribution of the instantaneous power of the captured signal against its mean:
+- **Occupied bandwidth meter** - Occupied bandwidth meter (ITU-R SM.328): for the strongest signal of a wide capture
+- **SDR stream glitch detector** - SDR stream glitch detector, for debugging a radio link or a driver: dropped and repeated samples
 
 </details>
 
 <details><summary><b>Interference Hunting</b> (8 modes)</summary>
 
-- **Power-line noise locator** - Noise locator: impulse rate, repetition, level
-- **Spectrum occupancy monitor** - Occupancy: busy channels, duty cycle, transmissions
-- **Intermodulation finder** - Intermod finder: products of strong signals and their verdict
-- **Spur and image finder** - Spur finder: DC spike, images, harmonics, fixed spurs
-- **Frequency-hopper analyser** - Hopper analyser: hop rate, channels, spacing, dwell
-- **Persistent carrier (birdie) finder** - Birdie finder: persistent carriers, level, drift
-- **Burst finder** - Burst finder: frequency, length, bandwidth, repetition
-- **Spectral kurtosis RFI finder** - Spectral kurtosis: clean share, pulsed and steady regions
+- **Power-line noise locator** - Power-line and impulse noise analyser: finds the impulses in a band and measures their rate and level
+- **Spectrum occupancy monitor** - Spectrum occupancy monitor: the whole captured span in 25 kHz channels
+- **Intermodulation finder** - Intermodulation finder for a wide capture: finds the strong signals and the peaks at 2 f1 - f2
+- **Spur and image finder** - Spur and image finder for your own SDR: the DC spike, the mirror image of each strong signal at -f
+- **Frequency-hopper analyser** - Frequency-hopper analyser for a wide capture: the hop rate, dwell and guard time, the number of channels
+- **Persistent carrier (birdie) finder** - Persistent carrier finder for a wide capture: the narrow, steady carriers (birdies, spurs
+- **Burst finder** - Burst finder for a wide capture: every short transmission wherever it is in the span, with frequency, length
+- **Spectral kurtosis RFI finder** - Spectral kurtosis RFI finder (the estimator used in radio astronomy) for a wide capture: which frequencies
 
 </details>
 
@@ -675,7 +687,7 @@ The full list: [docs/FEATURES.md](docs/FEATURES.md) and [docs/TOOLS-AND-NOTES.md
 - [Codecs](docs/CODECS.md) (voice and audio codecs you install yourself) and [optional libraries](docs/OPTIONAL-LIBRARIES.md)
 - [Plugins](docs/plugins.md) and the [plugin SDK](docs/PLUGIN-SDK.md)
 - [Updates and Discord status](docs/UPDATES.md)
-- Changelogs: one file per release in [docs/](docs/) (for example [4.7](docs/CHANGELOG-4.7.md)), and the [releases page](https://github.com/adswill/OnAir/releases)
+- Changelogs: one file per release in [docs/](docs/) (for example [4.8](docs/CHANGELOG-4.8.md)), and the [releases page](https://github.com/adswill/OnAir/releases)
 - The wiki, a page per mode: [on-air.dev/docs](https://on-air.dev/docs/)
 
 > [!NOTE]
@@ -713,6 +725,14 @@ OnAir name and logo © 2026 Kristijonas Adomaitis. All rights reserved; the logo
 OnAir stands on the work of many people. Authors, licences and what each licence asks: **[THIRD_PARTY.md](THIRD_PARTY.md)** (also in the program: Help, Credits and licences). The main projects are listed in [docs/CREDITS.md](docs/CREDITS.md). If your work is used and not credited correctly, please open an issue.
 
 Thanks to everyone who sent fixes, reported bugs, shared recordings, translated or suggested ideas: **[CONTRIBUTORS.md](CONTRIBUTORS.md)**. Code contributors: [@0xVANISHED](https://github.com/0xVANISHED), [@A2ureIm4la](https://github.com/A2ureIm4la), [@andriux26](https://github.com/andriux26), [@bellx2](https://github.com/bellx2), [@BI8SYN](https://github.com/BI8SYN), [@DME-3](https://github.com/DME-3), [@drelectro](https://github.com/drelectro), [@drfruct](https://github.com/drfruct), [@F5OEO](https://github.com/F5OEO), [@ffishman](https://github.com/ffishman), [@frank-1225](https://github.com/frank-1225), [@modemuser](https://github.com/modemuser), [@MUSTARDTIGERFPV](https://github.com/MUSTARDTIGERFPV), [@peterdewitte](https://github.com/peterdewitte), [@PU2SWX](https://github.com/PU2SWX), [@sbuchweitz](https://github.com/sbuchweitz), [@WispAyr](https://github.com/WispAyr) and [@YZYMC](https://github.com/YZYMC). Want your name changed or removed? Tell us on Discord or open an issue.
+
+## Contributors
+
+Thank you to everyone who has contributed to OnAir!
+
+<a href="https://github.com/adswill/OnAir/graphs/contributors">
+  <img alt="OnAir contributors" src="https://contrib.rocks/image?repo=adswill/OnAir&max=100&columns=12" />
+</a>
 
 ## Star history
 

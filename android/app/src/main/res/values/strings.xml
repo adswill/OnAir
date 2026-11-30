@@ -205,6 +205,8 @@
 
     <!-- mode picker -->
     <string name="favourites">Favourites</string>
+    <!-- Android Auto: the folder with every radio the car can play -->
+    <string name="auto_all_radio">All radio</string>
     <string name="filter_hide_unused">Hide modes I do not use</string>
     <string name="filter_hide_unused_help">Modes you hide with Manage stay out of the list.</string>
     <string name="filter_only_capable">Only modes my radio can run</string>
@@ -338,4 +340,60 @@
     <string name="drm_no_slide">No picture received yet. Slide show pictures appear here when the station sends them.</string>
     <string name="drm_no_journaline">No Journaline page received yet. It can take a minute or two.</string>
     <string name="drm_back">Back</string>
+    <string name="fox_title">Fox hunt</string>
+    <string name="fox_why">Fox hunt finds a hidden transmitter. Walk or drive with the phone and the radio: the signal strength is shown big and a beep gets higher and faster as you get closer. To place the readings on a map it needs your phone location while this screen is open. The location stays on the phone and nothing is uploaded.</string>
+    <string name="fox_allow">Allow location</string>
+    <string name="fox_denied">Location is off for OnAir. Allow it in the phone settings to use Fox hunt.</string>
+    <string name="fox_start">Start</string>
+    <string name="fox_pause">Pause</string>
+    <string name="fox_resume">Resume</string>
+    <string name="fox_clear">Clear</string>
+    <string name="fox_mark">Mark strongest</string>
+    <string name="fox_marked">Marked this spot.</string>
+    <string name="fox_beep">Beep</string>
+    <string name="fox_no_signal">No signal level yet: tune the frequency and start the radio.</string>
+    <string name="fox_strength">Signal strength, dB</string>
+    <string name="fox_gps">GPS %1$s   heading %2$s</string>
+    <string name="fox_turn">Turn slowly in place</string>
+    <string name="fox_turn_help">Hold the antenna pointing along the top of the phone and turn slowly one full circle. The strongest direction is the bearing.</string>
+    <string name="fox_turn_start">Start turning</string>
+    <string name="fox_turn_end">End turn (%1$d readings)</string>
+    <string name="fox_bearing">Bearing %1$d degrees, beam about %2$d degrees.</string>
+    <string name="fox_bearing_fail">Turn through at least three quarters of a full circle.</string>
+    <string name="fox_sat_clip">The input is overloaded. Lower the gain or add an attenuator, or the strength reading will be wrong near the transmitter.</string>
+    <string name="fox_sat_near">The signal is getting very strong. Lower the gain soon.</string>
+    <string name="fox_save_csv">Save CSV</string>
+    <string name="fox_save_gpx">Save GPX</string>
+    <string name="fox_saved">Saved.</string>
+    <string name="fox_save_failed">Could not save the file.</string>
+    <string name="fox_privacy">Saved where you choose; nothing is uploaded.</string>
+    <!-- Smartwatch alerts (4.8) -->
+    <string name="channel_watch">Watch-list alerts</string>
+    <string name="channel_watch_desc">A short alert when something on your watch list is received. Your smartwatch shows it too.</string>
+    <string name="watch_title">Watch alerts</string>
+    <string name="watch_send">Send alerts to my watch</string>
+    <string name="watch_send_help">When something on your list is received, OnAir sends a notification. A smartwatch paired with this phone shows it and can open the app or mute alerts for an hour. Off until you turn it on.</string>
+    <string name="watch_kind_aircraft">Aircraft (ICAO or callsign)</string>
+    <string name="watch_kind_ship">Ships (MMSI or name)</string>
+    <string name="watch_kind_ham">Ham call signs</string>
+    <string name="watch_kind_pager">Pager keywords or capcodes</string>
+    <string name="watch_kind_freq">Signals on a frequency (MHz)</string>
+    <string name="watch_kind_aircraft_short">ICAO</string>
+    <string name="watch_kind_ship_short">Ship</string>
+    <string name="watch_kind_ham_short">Call</string>
+    <string name="watch_kind_pager_short">Pager</string>
+    <string name="watch_kind_freq_short">Signal</string>
+    <string name="watch_add_kind">What to watch for</string>
+    <string name="watch_add_text">ICAO, MMSI, call sign, keyword or MHz</string>
+    <string name="watch_add">Add</string>
+    <string name="watch_remove">Remove</string>
+    <string name="watch_quiet">Quiet hours</string>
+    <string name="watch_quiet_help">No alerts between these hours.</string>
+    <string name="watch_quiet_from">From</string>
+    <string name="watch_quiet_to">Until</string>
+    <string name="watch_overhead">overhead</string>
+    <string name="watch_open">Open</string>
+    <string name="watch_mute_hour">Mute 1 h</string>
+    <string name="watch_digest_title">%d more on your watch list</string>
+    <string name="watch_digest_text">Open OnAir to see them.</string>
 </resources>

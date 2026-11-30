@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
-// Talkgroup directory for DMR, TETRA and P25: names for talkgroup numbers, edited by the user and imported / exported as CSV, shown beside the
+// Talkgroup directory for DMR, TETRA, P25, NXDN, EDACS and SmartNet: names for talkgroup numbers, edited by the user and imported / exported as CSV, shown beside the
 // numbers in the voice and trunking panels. One kind has its own numbering, so a name belongs to (kind, id). The data is never shipped
 // (docs/TALKGROUPS.md says where to get lists).
 //
-// Own CSV (export format): Kind,Id,Name,Group,Note   with Kind = DMR / TETRA / P25 (also read: a Kind column "any" is the importing panel's kind).
+// Own CSV (export format): Kind,Id,Name,Group,Note   with Kind = DMR / TETRA / P25 / NXDN / EDACS / SmartNet (also read: a Kind column "any" is the importing panel's kind).
 // RadioReference-style CSV (a header with Decimal / DEC, Alpha Tag, Description, Tag, Category, Mode): Name = Alpha Tag (else Description),
 // Group = Tag (else Category), Note = Description. The kind is the panel's. Without a header: id, name [, group [, note]]. Comma, semicolon or tab;
 // quotes and CRLF allowed.
@@ -19,8 +19,8 @@
 
 namespace dect2 {
 
-enum class TgKind { Dmr = 0, Tetra = 1, P25 = 2 };
-const char* tgKindName(TgKind k);   // "DMR" "TETRA" "P25"
+enum class TgKind { Dmr = 0, Tetra = 1, P25 = 2, Nxdn = 3, Edacs = 4, SmartNet = 5 };   // append only: the values are stored in the CSV file's kind names
+const char* tgKindName(TgKind k);   // "DMR" "TETRA" "P25" "NXDN" "EDACS" "SmartNet"
 
 struct TgDirEntry { TgKind kind = TgKind::Dmr; uint32_t id = 0; std::string name, group, note; };
 

@@ -4,6 +4,7 @@
 // Telemetry of the radio-control and mesh link monitor, shared by the receiver and the UI.
 #pragma once
 #include "dect2/rclink/rc_proto.h"
+#include "dect2/rclink/rc_trend.h"
 #include <cstdint>
 #include <cstdio>
 #include <string>
@@ -46,6 +47,12 @@ struct RcTelemetry {
     bool phraseSet = false;
     std::vector<RcFrame> frames;      // newest first
     std::vector<RcDevice> devices;    // newest first
+    // ExpressLRS packets: valid (CRC passed) and invalid (CRC failed, counted as lost)
+    uint64_t elrsValid = 0, elrsInvalid = 0;
+    std::vector<float> elrsPerSec;    // valid ExpressLRS packets per whole second, oldest first, ending at the last complete second
+    // MAVLink: the count of battery and relative-altitude messages (the UI samples when it moves) and the latest values
+    uint64_t mavVoltN = 0, mavAltN = 0;
+    double mavVoltV = 0, mavAltM = 0;
 };
 
 inline std::string rcSummary(const RcTelemetry& t) {

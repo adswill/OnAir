@@ -6,6 +6,7 @@
 #include "dect2/cw/cw_morse.h"
 #include "dect2/psk/psk_varicode.h"
 #include "dect2/psk/psk_tel.h"
+#include <atomic>
 #include <complex>
 #include "dect2/hfdig/hfdig_kbd.h"
 #include "dect2/mt63/mt63_gen.h"
@@ -106,6 +107,10 @@ const KbdPreset* kbdPresetById(const std::string& id) {
     for (const auto& p : kbdPresets()) if (id == p.id) return &p;
     return nullptr;
 }
+
+static std::atomic<bool> gEdgeTones{true};
+void kbdSetEdgeTones(bool on) { gEdgeTones = on; }
+bool kbdEdgeTones() { return gEdgeTones; }
 
 static KbdConfig hfdigConfig(const KbdPreset& p, double centreHz) {
     KbdConfig k;
@@ -274,7 +279,8 @@ std::vector<float> renderCw(const std::string& text, double hz, double wpm) {
 
 // ---- the keyboard families of hfdig: their modulators make 8 kHz audio; interpolated to 48 kHz ----
 std::vector<float> renderHfdig(const KbdPreset& p, const std::string& text, double hz) {
-    const KbdConfig k = hfdigConfig(p, hz);
+    KbdConfig k = hfdigConfig(p, hz);
+    k.edgeTones = gEdgeTones;
     std::unique_ptr<kbd::Modulator> mod;
     switch (k.family) {
     case KbdOlivia: case KbdContestia: mod = kbd::makeOliviaMod(k, hz); break;
@@ -291,6 +297,7 @@ std::vector<float> renderHfdig(const KbdPreset& p, const std::string& text, doub
     src.text = text + std::string((size_t)(want - text.size()) + 64, ' ');   // the padding fills the last block; the text never wraps
     std::vector<float> raw((size_t)(0.1 * kbd::kFs), 0.f);
     while (src.sent < want && raw.size() < (size_t)(kKbdMaxBurstSec * 2 * kbd::kFs)) mod->next(raw, src);
+    mod->finish(raw);
     // 8 kHz -> 48 kHz: windowed sinc, 6 phases
     static std::vector<double> h;
     constexpr int N = 48;

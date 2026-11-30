@@ -384,7 +384,7 @@ int main() {
         for (const auto& b : bins) { if (!b.empty() && b[0] == 1) spec++; if (!b.empty() && b[0] == 2) audio++; }
         CHECK(spec >= 5 && spec <= 40, "about 10 spectrum rows a second for 2.5 s: %d", spec);
         CHECK(audio >= 5, "audio frames arrive (%d)", audio);
-        if (audio) { const std::string& a = bins[0][0] == 2 ? bins[0] : bins[1]; CHECK(a.size() > 5 && (unsigned char)a[1] == 0x80 && (unsigned char)a[2] == 0x3E, "audio frame header says 16000 Hz"); }
+        if (audio) { const std::string* ap = nullptr; for (const auto& b : bins) if (!b.empty() && b[0] == 2) { ap = &b; break; } const std::string& a = *ap; CHECK(a.size() > 5 && (unsigned char)a[1] == 0x80 && (unsigned char)a[2] == 0x3E, "audio frame header says 16000 Hz"); }
         ws.send("{\"type\":\"tune\",\"hz\":98700000}");
         ws.send("{\"type\":\"ping\",\"t\":7}");
         texts.clear(); bins.clear();

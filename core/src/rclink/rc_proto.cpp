@@ -17,6 +17,7 @@ const char* protoName(int p) {
     case Flysky: return "FlySky";
     case Sfhss: return "Futaba S-FHSS";
     case Dsm: return "Spektrum DSM";
+    case Crossfire: return "TBS Crossfire";
     }
     return "?";
 }
@@ -294,7 +295,7 @@ void mavDescribe(uint32_t id, const std::vector<uint8_t>& pl, Decoded& d) {
     if (n < need) { z.assign(p, p + n); z.resize(need, 0); p = z.data(); }
     switch (id) {
     case 0: std::snprintf(t, sizeof t, "type %d, autopilot %d, base mode 0x%02X, status %d, armed %d", p[4], p[5], p[6], p[7], (p[6] >> 7) & 1); break;
-    case 1: std::snprintf(t, sizeof t, "battery %.2f V, %d %%", (double)(uint16_t)le16(p + 14) / 1000.0, (int)(int8_t)p[30]); break;
+    case 1: std::snprintf(t, sizeof t, "battery %.2f V, %d %%", (double)(uint16_t)le16(p + 14) / 1000.0, (int)(int8_t)p[30]); d.hasVolt = true; d.voltV = (double)(uint16_t)le16(p + 14) / 1000.0; break;
     case 24: {
         const double lat = le32(p + 8) * 1e-7, lon = le32(p + 12) * 1e-7, alt = le32(p + 16) * 1e-3;
         std::snprintf(t, sizeof t, "fix %d, %d sats, %.6f %.6f, %.0f m", p[28], p[29], lat, lon, alt);
@@ -306,6 +307,7 @@ void mavDescribe(uint32_t id, const std::vector<uint8_t>& pl, Decoded& d) {
         const double lat = le32(p + 4) * 1e-7, lon = le32(p + 8) * 1e-7, alt = le32(p + 12) * 1e-3, rel = le32(p + 16) * 1e-3;
         std::snprintf(t, sizeof t, "%.6f %.6f, %.1f m (%.1f m above home)", lat, lon, alt, rel);
         if (lat != 0 || lon != 0) { d.hasPos = true; d.lat = lat; d.lon = lon; d.altM = alt; }
+        d.hasAlt = true; d.relAltM = rel;
         break;
     }
     case 74: std::snprintf(t, sizeof t, "airspeed %.1f, ground %.1f m/s, alt %.1f m, heading %d", lef(p), lef(p + 4), lef(p + 8), (int)le16(p + 16)); break;

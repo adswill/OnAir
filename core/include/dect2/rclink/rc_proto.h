@@ -21,7 +21,7 @@
 namespace dect2 {
 namespace rclink {
 
-enum Proto { Reticulum = 1, Elrs = 2, Sik = 4, Frsky = 8, Flysky = 16, Sfhss = 32, Dsm = 64 };
+enum Proto { Reticulum = 1, Elrs = 2, Sik = 4, Frsky = 8, Flysky = 16, Sfhss = 32, Dsm = 64, Crossfire = 128 };
 const char* protoName(int p);
 
 // one decoded frame, protocol independent, as the tables show it
@@ -34,6 +34,8 @@ struct Decoded {
     bool encrypted = false;    // the payload stays opaque (structure only)
     bool hasPos = false;
     double lat = 0, lon = 0, altM = 0;
+    bool hasVolt = false; double voltV = 0;    // MAVLink SYS_STATUS battery voltage
+    bool hasAlt = false; double relAltM = 0;   // MAVLink GLOBAL_POSITION_INT altitude above home
 };
 
 std::string hexOf(const uint8_t* p, size_t n);

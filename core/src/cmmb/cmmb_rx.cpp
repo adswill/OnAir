@@ -10,6 +10,7 @@
 // configuration it was built for (QPSK, rate 1/2, RS(240,224), the scrambler option 0) and says
 // so in the telemetry.
 #include "dect2/cmmb/cmmb_rx.h"
+#include "dect2/common/stage_prof.h"
 
 #include "dect2/cmmb/cmmb_chain.h"
 #include "dect2/cmmb/cmmb_defs.h"
@@ -151,6 +152,7 @@ struct ReceiverState {
     FrontEnd front;
     TxConfig cfg;                       // the configuration the chain runs in
     std::shared_ptr<Chain> chain;
+    std::atomic<bool> lossless{false};  // offline source: the chain waits instead of dropping slots
     int chainThreads = -1;              // the number of worker threads the chain was built with
     std::atomic<int> decThreads{std::max(1, std::min(4, (int)std::thread::hardware_concurrency() / 2))};
 
@@ -185,6 +187,7 @@ struct ReceiverState {
 void ReceiverState::rebuildChain() {
     const int n = std::max(0, std::min(16, decThreads.load()));
     chain = std::make_shared<Chain>(cfg, n);
+    chain->setBlocking(lossless.load());
     chainThreads = n;
 }
 
@@ -282,6 +285,7 @@ void CmmbReceiver::reset() {
 }
 
 void CmmbReceiver::feed(const cf32* x, size_t n) {
+    DECT2_STAGE("cmmb.front+ofdm+rx");
     ReceiverState& s = *state_;
     std::shared_ptr<Chain> chain;
     std::function<void(const uint8_t*, size_t, double)> pktCb;
@@ -377,6 +381,13 @@ void CmmbReceiver::flush() {
     });
     std::lock_guard<std::mutex> lk(s.mu);
     s.report(chain->stats());
+}
+
+void CmmbReceiver::setLossless(bool on) {
+    ReceiverState& s = *state_;
+    std::lock_guard<std::mutex> lk(s.mu);
+    s.lossless = on;
+    if (s.chain) s.chain->setBlocking(on);
 }
 
 void CmmbReceiver::setDecoderThreads(int n) {

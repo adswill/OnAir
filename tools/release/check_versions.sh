@@ -1,40 +1,41 @@
 #!/bin/bash
 # Release consistency checks, run from a clean checkout (needs no build):
-#   tools/release/check_versions.sh <x.y.z> [--final]
+#   tools/release/check_versions.sh <x.y> [--final]
 # - the version in CMakeLists.txt, the Windows resource, the macOS Info.plist, the Android version code
-# - docs/CHANGELOG-<major>.<minor>.md exists (--final: it must no longer say "draft")
+# - docs/CHANGELOG-<x.y>.md exists (--final: it must no longer say "draft")
 # - credits: tools/credits_data.tsv regenerates THIRD_PARTY.md, the in-app Credits table and the website block with no change
 # - every folder of third_party/ and every vendored library is named in THIRD_PARTY.md; the Rust workspace uses no outside crates
 # - the update checker points at the project's own releases
 # Prints "FAIL" lines and exits 1 when something is wrong; "warn" lines do not fail the check.
 set -u
-V=${1:?usage: check_versions.sh <x.y.z> [--final]}; FINAL=0; [ "${2:-}" = "--final" ] && FINAL=1
+V=${1:?usage: check_versions.sh <x.y> [--final]}; FINAL=0; [ "${2:-}" = "--final" ] && FINAL=1
 cd "$(dirname "$0")/../.."
 fail=0
 bad() { echo "FAIL: $*"; fail=1; }
 ok()  { echo "ok:   $*"; }
 warn(){ echo "warn: $*"; }
-case $V in [0-9]*.[0-9]*.[0-9]*) ;; *) echo "version must look like 3.0.0"; exit 2;; esac
-IFS=. read -r MA MI PA <<<"$V"
+# Owner rule: versions are two numbers only (4.8, 4.9, 5.0), never 4.8.0. Windows/macOS/Android/Debian get derived numeric forms internally.
+case $V in [0-9]*.[0-9]*.[0-9]*) echo "version must have two numbers like 4.8, never 4.8.0 (owner rule: two-number versions everywhere)"; exit 2;; esac
+case $V in [0-9]*.[0-9]*) ;; *) echo "version must look like 4.8"; exit 2;; esac
+IFS=. read -r MA MI <<<"$V"
 
 # --- version strings ---
-n=$(grep -cE "project\(OnAir VERSION $MA\.$MI\.$PA " CMakeLists.txt)
+n=$(grep -cE "project\(OnAir VERSION $MA\.$MI " CMakeLists.txt)
 [ "$n" -ge 1 ] && ok "CMakeLists.txt project(OnAir VERSION $V) ($n lines)" || bad "CMakeLists.txt does not say VERSION $V"
-grep -qE "^FILEVERSION $MA,$MI,$PA,0" packaging/windows/onair.rc && grep -qE "^PRODUCTVERSION $MA,$MI,$PA,0" packaging/windows/onair.rc \
+grep -qE "^FILEVERSION $MA,$MI,0,0" packaging/windows/onair.rc && grep -qE "^PRODUCTVERSION $MA,$MI,0,0" packaging/windows/onair.rc \
   && grep -q "\"ProductVersion\", \"$V\"" packaging/windows/onair.rc && ok "Windows resource packaging/windows/onair.rc" || bad "packaging/windows/onair.rc is not $V"
 grep -q "<key>CFBundleVersion</key><string>$V</string>" packaging/macos/Info.plist && ok "macOS Info.plist CFBundleVersion" || bad "packaging/macos/Info.plist CFBundleVersion is not $V"
-code=$(( (MA*10000 + MI*100 + PA) * 100 + 99 ))
-grep -q 'major\*10000 + minor\*100 + patch' android/app/build.gradle.kts && grep -q 'project\\(\\s\*OnAir\\s+VERSION' android/app/build.gradle.kts \
+code=$(( (MA*10000 + MI*100) * 100 + 99 ))   # same as the old X.Y.0 code (4.7.0 -> 4070099 < 4.8 -> 4080099)
+grep -q 'major\*10000 + minor\*100' android/app/build.gradle.kts && grep -q 'project\\(\\s\*OnAir\\s+VERSION' android/app/build.gradle.kts \
   && ok "Android versionName comes from CMakeLists.txt; stable versionCode will be $code" || bad "android/app/build.gradle.kts no longer derives the version from CMakeLists.txt"
-[ "$V" = "3.0.0" ] && [ "$code" != 3000099 ] && bad "versionCode for 3.0.0 should be 3000099, formula gives $code"
 grep -q 'api.github.com/repos/adswill/OnAir/releases' core/src/engine/updater.cpp && ok "update checker reads adswill/OnAir releases (drafts and prereleases are not offered as stable)" || bad "update checker feed URL changed"
 grep -q 'ONAIR_VERSION' CMakeLists.txt && ok "program reports ONAIR_VERSION (defaults to the project version)" || bad "ONAIR_VERSION missing"
-stale=$(grep -rlE "(^|[^0-9.])0\.2\.[0-9]+" packaging/windows packaging/macos packaging/linux 2>/dev/null | head)
-[ -z "$stale" ] && ok "no 0.2.x in packaging/{windows,macos,linux}" || warn "old version strings in: $stale"
+stale=$(grep -rlE "(^|[^0-9.])([0-9]+\.[0-9]+\.0|0\.[0-9]+\.[0-9]+)([^0-9]|$)" packaging/windows packaging/macos packaging/linux 2>/dev/null | head)
+[ -z "$stale" ] && ok "no x.y.z version strings in packaging/{windows,macos,linux}" || warn "old version strings in: $stale"
 grep -q "ARG ONAIR_VERSION=" packaging/docker/Dockerfile && warn "packaging/docker/Dockerfile default ONAIR_VERSION=$(sed -n 's/^ARG ONAIR_VERSION=//p' packaging/docker/Dockerfile) (release.yml passes the real one as a build argument)"
 
 # --- changelog ---
-CL=docs/CHANGELOG-$MA.$MI.md
+CL=docs/CHANGELOG-$V.md
 if [ -f "$CL" ]; then
   ok "$CL exists ($(wc -l < "$CL") lines)"
   if grep -qiE '^# .*(draft|not released)' "$CL"; then

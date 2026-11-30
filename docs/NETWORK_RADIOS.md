@@ -17,6 +17,7 @@ address, press **Connect**. It is then in the Radio list with the others and is 
 | **SDRconnect** WebSocket server | SDRplay nRSP-ST (SDRconnect) | 5454 | the network RSP |
 | PlutoSDR | PlutoSDR (by IP) | libiio | `192.168.2.1` over USB gadget, or its Ethernet address |
 | Hermes Lite 2 / Red Pitaya | Hermes Lite 2 / Red Pitaya | 1024 (UDP) | found by itself on the LAN (Search) |
+| a program that **sends its IQ samples** over TCP or UDP | IQ stream / IQ stream (UDP) | the sender's | a receiver another program runs, also on the same computer; receive only, see [IQ-STREAM.md](IQ-STREAM.md) |
 | anything else SoapySDR knows | SoapySDR (device string) | | a raw device string, e.g. `driver=uhd,addr=10.0.0.55` |
 
 OnAir can also be the server: **Share my radio** sends the samples of the radio it runs as an rtl_tcp stream, so a second OnAir (or SDR++,

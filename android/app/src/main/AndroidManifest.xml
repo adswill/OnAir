@@ -67,6 +67,14 @@
             android:exported="false"
             android:foregroundServiceType="mediaPlayback|connectedDevice|microphone" />
 
+        <!-- Android Auto / cars: station list, now playing and steering wheel keys (auto/AutoMediaService.kt). Only the app, the system and Google's car apps may bind (AutoLogic.callerAllowed). -->
+        <service android:name=".auto.AutoMediaService" android:exported="true">
+            <intent-filter>
+                <action android:name="android.media.browse.MediaBrowserService" />
+            </intent-filter>
+        </service>
+        <meta-data android:name="com.google.android.gms.car.application" android:resource="@xml/automotive_app_desc" />
+
         <!-- Sharing the log and crash log (diag/CrashLog.kt): only cache/share/ is exposed. -->
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -79,6 +87,7 @@
         </provider>
         <!-- The package installer's answer to an in-app update (update/UpdateManager.kt); only the system sends to it, through our own PendingIntent. -->
         <receiver android:name=".update.InstallResultReceiver" android:exported="false" />
+        <receiver android:name=".watch.WatchActionReceiver" android:exported="false" />
     </application>
 
 </manifest>

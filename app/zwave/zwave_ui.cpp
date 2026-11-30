@@ -335,7 +335,7 @@ void receiver(App& a) {
     ImGui::Spacing();
     ImGui::PushTextWrapPos(0);
     ImGui::TextDisabled("Receive only: nothing is sent, included or answered. Frames are read from the headers every sniffer sees (G.9959 R1, R2, R3 FSK); S0 and S2 "
-                        "payloads are encrypted with keys that are not obtainable and stay so. Z-Wave Long Range (O-QPSK) is not decoded.");
+                        "payloads are read only with a network key you import yourself (Tools > Voice keys, protocol Z-Wave); without one they stay bytes. Z-Wave Long Range (O-QPSK) is not decoded.");
     ImGui::PopTextWrapPos();
 }
 

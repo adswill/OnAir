@@ -5,6 +5,7 @@
 // The first members are copied into RxTelemetry (history plot, top bar): keep them and their meaning.
 #pragma once
 #include <cstdint>
+#include <complex>
 #include <cstdio>
 #include <string>
 #include <vector>
@@ -14,6 +15,7 @@ namespace dect2 {
 constexpr size_t kPactorHfEventsMax = 60;
 constexpr size_t kPactorHfHist = 120;
 constexpr size_t kPactorHfRowSyms = 200;
+constexpr size_t kPactorHfSymbolPts = 512;   // PACTOR-IV constellation: the newest symbols of an analysis
 
 struct PactorHfEvent {
     int64_t utc = 0;
@@ -45,6 +47,7 @@ struct PactorHfTelemetry {
     double timeSec = 0, inputRate = 0;
     std::vector<PactorHfEvent> events;   // newest first
     std::vector<float> levelHist;
+    std::vector<std::complex<float>> symbols;   // PACTOR-IV: the newest symbols (timing recovered, power normalised, no equaliser), copied on poll
 };
 
 inline const char* pactorHfName(int v) { return v == 3 ? "PACTOR-III" : v == 4 ? "PACTOR-IV" : "PACTOR-II"; }

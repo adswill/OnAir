@@ -5,6 +5,7 @@
 // presets, squelch (auto or level), AGC or a fixed gain, de-emphasis, CW pitch, the shared volume, an S-meter and recording to WAV,
 // over the spectrum and the waterfall. On those plots the channel is a marker: a click puts it there (inside the band the radio
 // covers, without retuning; outside it the radio is retuned), its filter edges can be dragged.
+#include "../ui/kit/kit.h"
 #include "app.h"
 #include "dect2/general/sig_guess.h"
 #include "gfx/plot.h"
@@ -235,6 +236,20 @@ void startRecording(App& a) {
 void sMeter(const App& a) {
     const auto& t = T(a);
     const bool on = live(a) && t.levelDb > -199;
+    if (kit::dialsOn()) {   // the large dial: -130 to 0 dBFS, the squelch threshold as the amber mark, the noise as the held marker
+        kit::DialSpec d; d.big = true; d.dim = !on; d.warnAt = 0.8f; d.errorAt = 0.95f; d.loLabel = "-130"; d.hiLabel = "0";
+        if (on && t.squelchDb > -199) d.mark = std::min(1.f, std::max(0.f, (t.squelchDb + 130.f) / 130.f));
+        kit::dial("##smeter", on ? std::min(1.f, std::max(0.f, (t.levelDb + 130.f) / 130.f)) : 0.f, ImVec2(std::min(360 * gUi, ImGui::GetContentRegionAvail().x), 0), d);
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("Channel level, -130 to 0 dBFS (after the channel filter).\nAmber mark: the squelch threshold.");
+        nxt(8);
+        if (on) {
+            if (t.dataValid) ImGui::Text("%.1f dBFS  SNR %.1f dB", t.levelDb, t.snrDb);
+            else ImGui::Text("%.1f dBFS", t.levelDb);
+            nxt(8);
+            ImGui::TextColored(t.squelchOpen ? pal::okGreen() : pal::grey(), "%s", t.squelchOpen ? "open" : "closed");
+        } else ImGui::TextDisabled("%s", a.engine.running() ? "no level yet" : "stopped");
+        return;
+    }
     const float w = std::min(360 * gUi, ImGui::GetContentRegionAvail().x), h = ImGui::GetFrameHeight() * 0.7f;
     const ImVec2 p = ImGui::GetCursorScreenPos();
     ImDrawList* dl = ImGui::GetWindowDrawList();
@@ -282,6 +297,8 @@ void squelchUi(App& a) {
 
 void extraChannelsUi(App& a);
 bool amBroadcast(const App& a);
+bool fmVoice(const App& a);
+void fmVoicePresetsUi(App& a);
 void autoDemodTick(App& a);
 void demodGrid(int cols);
 void audioFiltersUi(App& a);
@@ -382,6 +399,35 @@ void guessUi(App& a) {
         const int d = g.mode == "AM" ? dect2::GenAm : g.mode == "USB" ? dect2::GenUsb : g.mode == "LSB" ? dect2::GenLsb : g.mode == "CW" ? dect2::GenCw : g.mode == "FM" ? dect2::GenWfm : g.mode == "NFM" ? dect2::GenNfm : -1;
         if (d >= 0) { ImGui::SameLine(); if (ImGui::SmallButton("Use")) { setDemod(d); setListen(a, g.offsetHz, false); } }
         ImGui::PopID();
+    }
+}
+
+// Simplex FM (amateur calling frequencies of the IARU region) and FM (two-way radio) (PMR446, FRS / GMRS, MURS): narrow FM, 12.5 or 25 kHz filter
+void fmVoicePresetsUi(App& a) {
+    struct P { const char* name; double mhz; };
+    static const P kR1[] = {{"2 m 145.500", 145.500}, {"70 cm 433.500", 433.500}, {"10 m 29.600", 29.600}};
+    static const P kR2[] = {{"2 m 146.520", 146.520}, {"70 cm 446.000", 446.000}, {"6 m 52.525", 52.525}, {"10 m 29.600", 29.600}};
+    static const P kR3[] = {{"2 m 146.500", 146.500}, {"10 m 29.600", 29.600}};
+    static const P kTw[] = {{"PMR446 1", 446.00625}, {"PMR446 8", 446.09375}, {"PMR446 16", 446.19375}, {"FRS 1", 462.5625}, {"FRS 8", 467.5625},
+                            {"GMRS 15", 462.550}, {"GMRS 20", 462.675}, {"MURS 1", 151.820}, {"MURS 4", 154.570}};
+    const dect2::SubMode* sm = curSub(a);
+    const bool simplex = sm && !strcmp(sm->id, "simplexfm");
+    const int reg = voiceRegion();
+    const P* list = simplex ? (reg == 2 ? kR2 : reg == 3 ? kR3 : kR1) : kTw;
+    const size_t n = simplex ? (reg == 2 ? sizeof kR2 : reg == 3 ? sizeof kR3 : sizeof kR1) / sizeof(P) : sizeof kTw / sizeof(P);
+    ImGui::TextDisabled("%s", simplex ? "simplex calling" : "channels");
+    for (size_t i = 0; i < n; i++) {
+        nxt(4);
+        if (ImGui::SmallButton(list[i].name)) { setDemod(dect2::GenNfm); S.chanOff = 0; tuneFreq(a, list[i].mhz); S.lastDial = a.freqMhz; save(); }
+    }
+    tip(simplex ? "The simplex calling frequencies of the IARU region (the region comes from the Ham setup or the locator)" : "Licence-free and common two-way radio channels: PMR446 (Europe), FRS / GMRS (USA), MURS (USA)");
+    nxt(10); ImGui::TextDisabled("filter");
+    for (double w : {12500.0, 25000.0}) {
+        nxt(4);
+        const bool on = std::fabs(S.width[dect2::GenNfm] - w) < 1;
+        if (on) ImGui::PushStyleColor(ImGuiCol_Button, ImGui::GetStyleColorVec4(ImGuiCol_ButtonActive));
+        if (ImGui::SmallButton(w < 20000 ? "12.5 kHz" : "25 kHz")) { setDemod(dect2::GenNfm); S.width[dect2::GenNfm] = dect2::generalClampWidth(dect2::GenNfm, w); save(); }
+        if (on) ImGui::PopStyleColor();
     }
 }
 
@@ -570,6 +616,7 @@ void controls(App& a) {
     demodGrid(ImGui::GetContentRegionAvail().x >= 10 * 54 * gUi ? 10 : 0);
     guessUi(a);
     if (amBroadcast(a)) broadcastPresetsUi(a);
+    if (fmVoice(a)) fmVoicePresetsUi(a);
     // filter width presets
     ImGui::SameLine(0, 16 * gUi);
     ImGui::TextDisabled("filter");
@@ -607,6 +654,7 @@ void controls(App& a) {
     audioFiltersUi(a);
     noiseRemoverUi(a);
     extraChannelsUi(a);
+    if (S.demod == dect2::GenAm) amFindPanel(a);   // 4.8: find the AM signals of the span and tune to them
 }
 
 // ---- audio filters: high-pass, low-pass and a notch for a whistle (they apply to what is heard and recorded)
@@ -709,9 +757,16 @@ void extraChannelsUi(App& a) {
 }
 
 bool amBroadcast(const App& a) { const dect2::SubMode* sm = curSub(a); return sm && !strcmp(sm->id, "am"); }
+bool fmVoice(const App& a) { const dect2::SubMode* sm = curSub(a); return sm && (!strcmp(sm->id, "simplexfm") || !strcmp(sm->id, "twowayfm")); }
 
 void tick(App& a) {
     load();
+    {   // the Simplex FM and FM (two-way radio) entries open in narrow FM with the squelch on (once per visit)
+        static bool wasFm = false;
+        const bool fm = fmVoice(a);
+        if (fm && !wasFm) { if (S.demod != dect2::GenNfm) setDemod(dect2::GenNfm); S.sqOn = true; S.sqAuto = true; }
+        wasFm = fm;
+    }
     {   // the AM broadcast entry opens in AM (once per visit; the demodulator can be changed afterwards)
         static bool wasAm = false;
         const bool am = amBroadcast(a);

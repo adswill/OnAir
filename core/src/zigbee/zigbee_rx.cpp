@@ -81,6 +81,8 @@ struct ZigbeeReceiver::Impl {
     double step = 1;
     double outRate = kOut, cutoff = 1.3e6;   // demodulator rate and front-end cut-off: the O-QPSK values, or the BPSK ones
     bool thread = false;                    // Thread mode: frames are read as Thread / 6LoWPAN
+    std::function<void(const std::vector<uint8_t>&, float, double)> frameCb;   // every good frame (PSDU with FCS, level, signal time), set before feed()
+    bool rawOnly = false;                   // with frameCb: no tables, only the counters (the WirelessHART mode reads the frames itself)
     int phy = 0;                            // 0 2.4 GHz O-QPSK, 1 868 MHz BPSK (20 kbit/s), 2 915 MHz BPSK (40 kbit/s)
     Bpsk154Demod bp;
     int64_t outK = 0;
@@ -500,10 +502,25 @@ struct ZigbeeReceiver::Impl {
         using namespace zigbee;
         Frame f = parse(psdu.data(), psdu.size());
         if (!f.ok && f.info.empty()) { tel.blocksBad++; return; }
+        if (frameCb) { frameCb(psdu, rssi, sec); if (rawOnly) { tel.blocksOk++; lastGood = sigSec(); return; } }
         { const wire::Chan wc = thread ? wire::Thread : wire::Zigbee; if (wire::on(wc)) wire::Hub::get().publish(wc, psdu); }   // the PSDU with its FCS, as received (never decrypted)
         dect2::thread::Frame th;
         if (thread) {   // Thread: no Zigbee NWK / APS reading, the 6LoWPAN layer instead
             th = dect2::thread::analyse(f, psdu.data(), psdu.size());
+            if (f.encrypted && f.secLevel == 5) {   // Thread: link-layer AES-CCM, only with a network key the user imported
+                voicekeys::CallKeyInfo ki; ki.protocol = voicekeys::Protocol::Thread;
+                for (const auto& k : voicekeys::KeyStore::instance().candidates(ki)) {
+                    std::vector<uint8_t> plain;
+                    if (k.key.size() != 16 || !dect2::thread::decryptMac(f, psdu.data(), psdu.size(), k.key.data(), plain)) continue;
+                    std::vector<uint8_t> clear(psdu.begin(), psdu.begin() + (long)f.payloadAt);
+                    clear.insert(clear.end(), plain.begin(), plain.end());
+                    zigbee::Frame zc = f; zc.encrypted = false; zc.decrypted = true; zc.payloadLen = plain.size();
+                    th = dect2::thread::analyse(zc, clear.data(), clear.size());
+                    if (!th.info.empty()) th.info = "decrypted with your key: " + th.info;
+                    f.decrypted = true; f.encrypted = false;
+                    break;
+                }
+            }
             f.hasNwk = f.hasAps = f.zbBeacon = false;
             if (!th.info.empty()) f.info = th.info;
         }
@@ -621,6 +638,7 @@ ZigbeeReceiver::~ZigbeeReceiver() = default;
 void ZigbeeReceiver::configure(double r) { std::lock_guard<std::mutex> lk(p_->mu); p_->rateSet = r; p_->resetReq = true; }
 void ZigbeeReceiver::setSignalOffset(double hz) { std::lock_guard<std::mutex> lk(p_->mu); if (hz != p_->offsetSet) { p_->offsetSet = hz; p_->resetReq = true; } }
 void ZigbeeReceiver::setThreadMode(bool on) { p_->thread = on; }
+void ZigbeeReceiver::setFrameCallback(std::function<void(const std::vector<uint8_t>&, float, double)> cb, bool rawOnly) { p_->frameCb = std::move(cb); p_->rawOnly = rawOnly; }
 void ZigbeeReceiver::setSoftDecisions(bool on) { p_->softOn = on; }
 void ZigbeeReceiver::setCenterHz(double hz) {
     // a move between the 2.4 GHz band and the sub-GHz bands changes the PHY and the front end: start the demodulator again

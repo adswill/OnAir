@@ -85,7 +85,7 @@ private:
         for (auto& p : found) {
             for (auto& o : prods_) if (std::fabs(o.hz - p.hz) < 30.0) { p.stable = o.cls == p.cls ? o.stable + 1 : 0; p.reported = o.reported; }
             if (p.stable >= 1 && p.reported != p.cls) {
-                out->row("Product", f(p.hz), verdict(p), p.lvA);
+                out->row("Product", f(p.hz), verdict(p), p.lvA, p.hz);
                 p.reported = p.cls;
             }
         }

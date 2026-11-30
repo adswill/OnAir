@@ -17,6 +17,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <string>
+#include <vector>
 
 namespace dect2 {
 namespace thread {
@@ -44,6 +45,12 @@ struct Frame {
 
 // Reads an 802.15.4 frame the Zigbee parser already took apart (zigbee::parse) for what Thread puts in it
 Frame analyse(const zigbee::Frame& f, const uint8_t* psdu, size_t n);
+
+// Link-layer decryption with a key the user imported (never a built-in key). key is the Thread network key: the MAC key is bytes 16..31 of
+// HMAC-SHA-256(key, key sequence (4 bytes big endian) | "Thread"), the sequence taken from the frame's key index (index - 1; only the low
+// 7 bits of the sequence are on air). CCM* level 5, nonce = source extended address | frame counter | level. True on a MIC match; plain is
+// the MAC payload. Needs the source extended address in the frame.
+bool decryptMac(const zigbee::Frame& f, const uint8_t* psdu, size_t n, const uint8_t key[16], std::vector<uint8_t>& plain);
 
 const char* mleCommandName(int c);
 const char* serviceOfPort(int port);        // "" when the port is not one of Thread's

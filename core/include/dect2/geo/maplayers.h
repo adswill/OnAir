@@ -20,8 +20,21 @@ namespace dect2 {
 struct TetraTelemetry;
 enum MapLayer { LayerAdsb = 0, LayerAis, LayerAprs, LayerSonde, LayerSat, LayerCell, LayerDmr, LayerCount };
 
+// The APRS symbols the map draws with its own icons (own artwork, drawn with vector primitives; anything else is a dot or heading triangle)
+enum AprsIcon { AprsIconNone = 0, AprsIconCar, AprsIconTruck, AprsIconVan, AprsIconHouse, AprsIconDigipeater, AprsIconIgate, AprsIconWeather,
+                AprsIconBalloon, AprsIconAircraft, AprsIconHelicopter, AprsIconBoat, AprsIconShip, AprsIconPerson, AprsIconBicycle,
+                AprsIconMotorcycle, AprsIconAmbulance, AprsIconFire, AprsIconPolice, AprsIconRepeater, AprsIconSchool, AprsIconHospital,
+                AprsIconTent, AprsIconSatellite, AprsIconPhone, AprsIconTower, AprsIconJogger, AprsIconBus, AprsIconTrain, AprsIconRv,
+                AprsIconJeep, AprsIconCount };
+// Symbol table character ('/' primary, '\\' alternate, 0-9 A-Z alternate with an overlay) and code character -> icon (AprsIconNone: no icon)
+int aprsIconFor(char table, char code);
+// The overlay character of a symbol table character: '0'-'9' or 'A'-'Z', else 0
+char aprsOverlay(char table);
+
 struct MapMarker {
     int layer = LayerAdsb;
+    int icon = AprsIconNone;           // APRS only: AprsIcon of the station's symbol
+    char overlay = 0;                  // APRS only: the overlay character drawn on the icon, 0 none
     std::string id;                    // ICAO address, MMSI, callsign, serial, NORAD number
     std::string label;                 // what is drawn next to it: callsign, ship name, station, serial
     double lat = 0, lon = 0;

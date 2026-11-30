@@ -376,7 +376,7 @@ static void record() {
     rec("sdrplay.if", chA.tunerParams.ifType);
     rec("sdrplay.lna", chA.tunerParams.gain.LNAstate);
     rec("sdrplay.grdb", chA.tunerParams.gain.gRdB);
-    rec("sdrplay.agc", chA.ctrlParams.agc.enable);
+    rec("sdrplay.agc", chA.ctrlParams.agc.enable); rec("sdrplay.agcSet", chA.ctrlParams.agc.setPoint_dBfs);
     rec("sdrplay.dc", chA.ctrlParams.dcOffset.DCenable);
     rec("sdrplay.iq", chA.ctrlParams.dcOffset.IQenable);
     rec("sdrplay.bias", chA.rsp1aTunerParams.biasTEnable);   // ---- bias-tee

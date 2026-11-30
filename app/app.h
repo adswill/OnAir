@@ -161,11 +161,11 @@ using SavedChannel = plat::Channel;
 // parts of the window the tour points at
 enum WizTarget { TgNone = 0, TgSwitch, TgToolbar, TgMain, TgRight, TgConst, TgCount };
 
-constexpr int kNumFamilies = 902;   // App::family runs from 0 to kNumFamilies - 1
+constexpr int kNumFamilies = 910;   // App::family runs from 0 to kNumFamilies - 1
 constexpr int kShortwaveFamily = 212;   // Shortwave (engine standard 213): the general receiver with one-click HF decoders
 // The two modes that listen with the General receiver's screen (app/general): the General receiver and Shortwave
 inline bool isGeneralFamily(int f) { return f == 55 || f == kShortwaveFamily; }
-constexpr int kNumSubModes = 43;   // dect2::subModes(): the protocols of HF digital, mesh, pagers, marine and VOR / ILS listed as modes of their own
+constexpr int kNumSubModes = 47;   // dect2::subModes(): the protocols of HF digital, mesh, pagers, marine and VOR / ILS listed as modes of their own
 constexpr int kNumSlots = kNumFamilies + kNumSubModes;   // what keeps its own frequency and gains: each family, and each protocol entry
 
 struct App {
@@ -261,6 +261,7 @@ struct App {
     std::vector<RigModelInfo> hamlibModels;   // Hamlib's model list, loaded the first time the window opens
     std::vector<SerialPortInfo> hamlibPorts;  // serial ports found when the window opened or Refresh was pressed
     bool hamlibWasOpen = false;
+    uint64_t iqStreamChange = 0;          // IQ stream: the change of the sender's frequency that was last taken over into the frequency box
     uint64_t hamlibRigSeq = 0;            // the last rig-side change applied to the frequency and mode boxes
     bool hamlibLinkWas = true;            // the CAT link state last logged
     char hamlibAddPath[256] = "";
@@ -280,6 +281,9 @@ struct App {
     char netAddHost[128] = "";
     int netAddPort = 1234;
     char netAddRemote[256] = "";   // SoapyRemote: the server radio to ask for ("mirisdr", "driver=sdrplay,serial=1")
+    int netAddIqType = 0;          // IQ stream: 0 = packets with a header, else 1 + IqStreamRaw::Type of a stream without one
+    double netAddIqRateKhz = 2000; // ... its sample rate
+    int netAddIqSkip = 0;          // ... bytes to leave out in front
     char netAddPass[128] = "";     // KiwiSDR: the receiver's password (blank: none); wiped after the radio is added, never logged
     // "Find KiwiSDR": the public list, downloaded only when the user clicks (kiwiFindWindow, toolbar_rig.cpp)
     struct KiwiFetch { std::atomic<bool> done{false}; bool ok = false; std::string err; std::vector<KiwiServer> list; };
@@ -389,6 +393,7 @@ struct App {
     bool swarmOpen = false;   // View > LAN swarm: the window (swarm_ui.cpp)
     bool integrationsOpen = false;   // View > Integrations: MQTT, webhook and JSON-lines output of decoded events (app/integrations)
     bool ssbConvOpen = false;      // View > Conversations: SSB voice found on the span, organised into conversations (ssbconv_ui.cpp)
+    bool triggerOpen = false;      // Record on decode: the Triggered recordings window (app/trigger/trigger_ui.cpp; command palette, Rewind window)
     bool watchlistOpen = false;    // View > Watchlists: alerts when listed aircraft, ships, call signs, frequencies or words are heard (watchlist_ui.cpp)
     bool msgdbOpen = false;        // View > Messages: the decoded-message database (msgdb_ui.cpp)
     bool protolabOpen = false;     // View > Protocol lab: reverse-engineering workbench for unknown signals (protolab_ui.cpp)
@@ -845,6 +850,7 @@ void memoryToolbarButton(App& a);                  // memory_ui.cpp: the same qu
 void memoryMenu(App& a);                           // memory_ui.cpp: the "M" menu of the menu bar: open, store, the favourites and the ten most recent
 double generalListenHz(const App& a);
 void generalSetListenHz(App& a, double hz);       // general_ui.cpp: move the listening frequency (SDR++: the VFO inside the captured band, else the radio)
+void amFindPanel(App& a);                    // am_find_ui.cpp: find the AM signals of the span, listen, Auto
 void amSmartPanel(App& a);                   // am_smart_ui.cpp: AM census, station identification, diversity
 void generalControlsPanel(App& a);                  // general_ui.cpp: the General screen's controls (frequency, demodulator, filter, squelch, recording), for Shortwave
 void generalTick(App& a);                           // ... and its per-frame push to the receiver (Shortwave pushes the same settings to its own general receiver)
@@ -1063,9 +1069,12 @@ void wfExportPopup(App& a);             // gfx/wf_export.cpp: the Start / Stop b
 void loadPrefs(App& a);
 void applyStaleFromPrefs();   // the Settings > Decoding "remove after" times -> the trackers (dect2/limits.h)
 void applyFfmpegDirFromPrefs();   // Settings > Advanced: external FFmpeg folder + SDRconnect traffic log -> the core
+void applyFelinet(const dect2::FeedConfig& c);   // feeds_ui.cpp: start / stop the FELiNET upload from the settings
 void loadFeedPrefs(App& a);         // feeds_ui.cpp: the data feed settings, and starts the ones that are on
 void saveFeedPrefs(const App& a);
 void gainOptButtons(App& a, bool running);   // gain_opt_ui.cpp: "Optimise gain" / "Cancel" and "Undo gain" on the gain row
+void marginOptimiseButton(App& a);            // gain_opt_ui.cpp: "Optimise" / "Cancel" beside the margin meter (runs from gainOptTick)
+void marginOptimiseTick(App& a);
 void gainOptTick(App& a);                      // every frame (gainControl): runs the sweep
 // agc_ui.cpp: the auto-gain loop's glue to the app
 void agcReset(App& a);                         // the AGC starts afresh (switched on, or the gain was changed by something else)
@@ -1087,6 +1096,9 @@ void autogainControl(App& a, bool vertical, bool running);   // the "Auto gain" 
 // what each does, "Reset to overall gain". True when a stage changed (the caller retunes and turns Auto off). Draws nothing for a radio with a single gain.
 bool manualStageControls(App& a, bool vertical);
 void autogainMeters(App& a);                   // the meter strip: ADC headroom bar + clip lamp, noise floor, warnings with advice
+// What to say after "ADC OVERLOAD - ": auto gain is at work, or `byHand`; plain "reduce the gain" where the gain is only a factor on
+// samples that arrive finished (a stream) and auto gain is never at work. English, for tr().
+const char* adcOverloadAdvice(const App& a, const char* byHand);
 bool autogainStatus(App& a);                   // the progress / result line of a one-shot; true when it drew something
 // The integration API (first-run wizard, automations): how 1 = Auto, 2 = Optimise once, 3 = Safe start. False when no radio is running.
 bool autogainRun(App& a, int how);
@@ -1108,6 +1120,8 @@ void shareTick(App& a);             // feeds_ui.cpp: carries out the frequency /
 void integrationsWindow(App& a);   // app/integrations/integrations_ui.cpp: the Integrations window (View > Integrations); also starts the publisher
 void ssbConvWindow(App& a);   // app/ssbconv/ssbconv_ui.cpp: the Conversations window (View > Conversations); also feeds the finder while it is open and drives auto-listen
 void ssbConvDevOpen(App& a, bool demo);   // dev: open it (demo: with the synthetic signals)
+void triggerWindow(App& a);     // app/trigger/trigger_ui.cpp: Record on decode rules, settings and the list of triggered recordings
+void triggerTick(App& a);       // every frame: saves the clips of ended trigger windows from the Rewind memory
 void watchlistWindow(App& a);   // app/watchlist/watchlist_ui.cpp: the Watchlists window (View > Watchlists); also starts the alerts
 void msgdbSearchFor(App& a, const std::string& text);   // opens the Messages window filtered to the text (the palette's search results)
 std::vector<std::pair<std::string, std::string>> msgdbQuickSearch(const std::string& text, size_t n);   // best n matches: {label, text}
@@ -1333,6 +1347,7 @@ bool modeListed(const App& a, const ModeDef& m, const char* query = nullptr);   
 bool modeHiddenNow(const App& a, const ModeDef& m);                           // hidden by the user (a search still finds it: tag it "hidden")
 bool modeGroupListed(const App& a, int group, const char* query = nullptr);   // at least one mode of the group is listed
 void modeVisibilityWindow(App& a);
+void modeVisibilitySync(const App& a);                 // write the lists to modes-shown.txt after changing them outside the window
 void modeVisibilityLoad(App& a);                       // at start, after loadPrefs: modes-shown.txt (the data folder) wins over settings.conf
 std::string modeVisibilityText(const App& a);          // the rules as text, kept inside a workspace
 void modeVisibilityApplyText(App& a, const std::string& text);   // and put back (saved at once)

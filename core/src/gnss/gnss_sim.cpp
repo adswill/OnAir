@@ -172,6 +172,7 @@ struct GnssSim::Impl {
         double fc = kGpsL1Hz;                     // the carrier
         int64_t base = 0;                         // kBase in code elements
         float amp = 0;
+        double exDelayS = 0, exRateSps = 0, exCyc = 0;   // a multipath echo: extra delay, its drift per second, carrier phase offset (cycles); all 0 for the direct signal
         int64_t sfCached = -1;
         uint8_t bits[300];
         int64_t msgCached = -1;                   // SBAS message / Galileo page part held in `syms`
@@ -192,6 +193,44 @@ struct GnssSim::Impl {
     double jamPhase = 0;
     Impl(const GnssSimConfig& c, double rate) : cfg(c), fs(rate), noise(c.noiseSeed ? c.noiseSeed : c.seed) {}
 
+    // receiver motion at true time t: east/north offset and velocity from the start point (flat tangent plane): straight, a turn at a constant rate, straight
+    void enuMotion(double t, double* pe, double* pn, double* ve, double* vn) const {
+        const double dt = std::max(0.0, t - tStart);
+        const double h0 = cfg.headingDeg * kPiS / 180.0, w = cfg.turnDegPerS * kPiS / 180.0, v = cfg.speedMps;
+        const bool turns = w != 0 && cfg.turnEndS > cfg.turnStartS;
+        const double ts = turns ? cfg.turnStartS : 1e18, te = turns ? cfg.turnEndS : 1e18;
+        double e = 0, n = 0, h = h0;
+        const double d1 = std::min(dt, ts);
+        e += v * d1 * std::sin(h0); n += v * d1 * std::cos(h0);
+        if (turns && dt > ts) {
+            const double d2 = std::min(dt, te) - ts;
+            e += v / w * (std::cos(h0) - std::cos(h0 + w * d2));
+            n += v / w * (std::sin(h0 + w * d2) - std::sin(h0));
+            h = h0 + w * d2;
+            if (dt > te) { const double d3 = dt - te; e += v * d3 * std::sin(h); n += v * d3 * std::cos(h); }
+        }
+        *pe = e; *pn = n; *ve = v * std::sin(h); *vn = v * std::cos(h);
+    }
+    // east/north offset (or velocity) at the start point to ECEF
+    void enuToEcef(double e, double n, double out[3], bool vecOnly) const {
+        const double la = cfg.latDeg * kPiS / 180.0, lo = cfg.lonDeg * kPiS / 180.0;
+        const double sl = std::sin(la), cl = std::cos(la), so = std::sin(lo), co = std::cos(lo);
+        out[0] = (vecOnly ? 0 : rx[0]) - so * e - sl * co * n;
+        out[1] = (vecOnly ? 0 : rx[1]) + co * e - sl * so * n;
+        out[2] = (vecOnly ? 0 : rx[2]) + cl * n;
+    }
+    void rxAt(double t, double out[3]) const {
+        if (cfg.speedMps == 0) { out[0] = rx[0]; out[1] = rx[1]; out[2] = rx[2]; return; }
+        double pe, pn, ve, vn;
+        enuMotion(t, &pe, &pn, &ve, &vn);
+        enuToEcef(pe, pn, out, false);
+    }
+    void rxVelAt(double t, double out[3]) const {
+        if (cfg.speedMps == 0) { out[0] = out[1] = out[2] = 0; return; }
+        double pe, pn, ve, vn;
+        enuMotion(t, &pe, &pn, &ve, &vn);
+        enuToEcef(ve, vn, out, true);
+    }
     double timeAt(int64_t idx) const { return tStart + (double)idx / (fs * (1.0 + rateErr)); }
 
     struct Geo { double tauGeo, tauCode, tauCarr, dtsv, ionoS, tropoS, el, az; };
@@ -200,12 +239,14 @@ struct GnssSim::Impl {
         double tau = 0.075, p[3], sE = 0;
         const double tScale = sats[i].sys == GnssBeidou ? -kBdtGpsSeconds : 0.0;     // a BeiDou ephemeris counts in BDT
         const bool glo = sats[i].sys == GnssGlonass;
+        double rxp[3];
+        rxAt(tRx, rxp);
         for (int k = 0; k < 4; k++) {
             if (glo) gloTruth(i, gloTod(tRx - tau), p);
             else simPosition(e, tRx - tau + tScale, p, &sE);
             const double a = kEarthRate * tau, ca = std::cos(a), sa = std::sin(a);
             const double x = p[0] * ca + p[1] * sa, y = -p[0] * sa + p[1] * ca;
-            const double dx = x - rx[0], dy = y - rx[1], dz = p[2] - rx[2];
+            const double dx = x - rxp[0], dy = y - rxp[1], dz = p[2] - rxp[2];
             tau = std::sqrt(dx * dx + dy * dy + dz * dz) / kC;
         }
         Geo g{};
@@ -214,7 +255,7 @@ struct GnssSim::Impl {
         {
             const double a = kEarthRate * tau, ca = std::cos(a), sa = std::sin(a);
             const double s[3] = {p[0] * ca + p[1] * sa, -p[0] * sa + p[1] * ca, p[2]};
-            azElFromEcef(rx, s, &g.az, &g.el);
+            azElFromEcef(rxp, s, &g.az, &g.el);
         }
         if (cfg.realAtmosphere) {
             // ionosphere: a thin shell at 350 km, vertical delay with a daily cycle peaking at 14 h local time (not the Klobuchar form)
@@ -259,14 +300,19 @@ struct GnssSim::Impl {
     void addGlonass();
     void gloStringBits(size_t i, int64_t dayAbs, int64_t strInDay, uint8_t* r85) const;
     // chips (relative to kBase) of the satellite's code at the receiver time t, and the carrier phase in cycles
-    void phases(size_t i, double t, double* chips, double* cyc) const {
-        const Geo g = geometry(i, t);
+    void phases(size_t i, double t, double* chips, double* cyc, double exDelayS = 0, double exRateSps = 0, double exCyc = 0) const {
+        Geo g = geometry(i, t);
+        if (exDelayS != 0 || exRateSps != 0) {            // a multipath echo: the same signal on a longer path
+            const double ex = exDelayS + exRateSps * (t - tStart);
+            g.tauCode += ex; g.tauCarr += ex;
+        }
         const int sy = sats[i].sys;
         if (sy == GnssGlonass) *chips = kGloChipRate * (t - tStart - g.tauCode + g.dtsv);
         else *chips = kGpsCaChipRate * (sy == GnssGalileo || sy == GnssBeidou ? 2.0 : 1.0) * (t - tStart - g.tauCode + g.dtsv);
         // the carrier at its place in the band, and the radio's frequency error (the same for every signal: the oscillator is off by cfoHz at L1)
         const double fc = carrierOf(i);
-        *cyc = -fc * g.tauCarr + ((fc - cfg.centerHz) + cfg.cfoHz * (cfg.centerHz / kGpsL1Hz)) * (t - tStart);
+        *cyc = -fc * g.tauCarr + ((fc - cfg.centerHz) + cfg.cfoHz * (cfg.centerHz / kGpsL1Hz)) * (t - tStart) + exCyc
+               + 0.5 * cfg.tcxoDriftHzPerS * (cfg.centerHz / kGpsL1Hz) * (t - tStart) * (t - tStart);
     }
 
     // the subframe `s` (index since the start of the week) of satellite i
@@ -1166,12 +1212,27 @@ GnssSim::GnssSim(const GnssSimConfig& cfg, double sampleRate) : p_(std::make_uni
         const double N0 = 2.0 * cfg.noiseRms * cfg.noiseRms / sampleRate;
         c.amp = (float)std::sqrt(std::pow(10.0, p.sats[i].cn0 / 10.0) * N0);
         p.ch.push_back(c);
+        // multipath echoes (an own generator: the rest of the sky is not disturbed)
+        if (cfg.mpProbZenith > 0 || cfg.mpProbLow > 0) {
+            Rng mp((uint64_t)cfg.seed * 104729u + (uint64_t)i * 7919u + 17u);
+            const double pe = cfg.mpProbZenith + (cfg.mpProbLow - cfg.mpProbZenith) * (1.0 - std::min(90.0, std::max(0.0, p.sats[i].elDeg)) / 90.0);
+            for (int k = 0; k < 2; k++) {
+                if (mp.u() >= (k == 0 ? pe : cfg.mpSecondProb)) continue;
+                Impl::Chan e = c;
+                e.exDelayS = mp.r(cfg.mpMinM, cfg.mpMaxM) / kC;
+                const double db = mp.r(cfg.mpMinDb, cfg.mpMaxDb);
+                e.exCyc = mp.u();
+                e.exRateSps = (mp.u() < 0.5 ? -1.0 : 1.0) * cfg.mpPathRateMps / kC;
+                e.amp = c.amp * (float)std::pow(10.0, -db / 20.0);
+                p.ch.push_back(e);
+            }
+        }
     }
     p.lsegS = 0.002;
     // the first segment starts at sample 0: the centre of sample 0 is at time 0
     for (auto& c : p.ch) {
         double ch0, cy0;
-        p.phases(c.sat, p.timeAt(0), &ch0, &cy0);
+        p.phases(c.sat, p.timeAt(0), &ch0, &cy0, c.exDelayS, c.exRateSps, c.exCyc);
         c.pEnd = ch0; c.cEnd = cy0;
     }
 }
@@ -1180,6 +1241,8 @@ GnssSim::~GnssSim() = default;
 double GnssSim::sampleRate() const { return p_->fs; }
 const std::vector<GnssSimSat>& GnssSim::sats() const { return p_->sats; }
 const double* GnssSim::receiverEcef() const { return p_->rx; }
+void GnssSim::receiverEcefAt(double t, double out[3]) const { p_->rxAt(t, out); }
+void GnssSim::receiverVelEcefAt(double t, double out[3]) const { p_->rxVelAt(t, out); }
 int GnssSim::week() const { return kWeek; }
 double GnssSim::startTow() const { return p_->tStart; }
 GpsIono GnssSim::iono() const { return p_->iono; }
@@ -1209,7 +1272,7 @@ void GnssSim::generate(cf32* out, size_t count) {
             const double t1 = p.timeAt(n1);
             for (auto& c : p.ch) {
                 double ch1, cy1;
-                p.phases(c.sat, t1, &ch1, &cy1);
+                p.phases(c.sat, t1, &ch1, &cy1, c.exDelayS, c.exRateSps, c.exCyc);
                 c.p = c.pEnd; c.cyc = c.cEnd;
                 c.dp = (ch1 - c.pEnd) / (double)segLen;
                 c.dcyc = (cy1 - c.cEnd) / (double)segLen;

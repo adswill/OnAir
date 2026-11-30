@@ -37,6 +37,20 @@ int main() {
     CHECK(w.import("\xEF\xBB\xBF" "10;Alpha;grp\n20;Bravo\n", TgKind::Tetra) == 2 && w.label(TgKind::Tetra, 20) == "Bravo");
     CHECK(w.import("30\tCharlie\n", TgKind::Dmr) == 1 && w.label(TgKind::Dmr, 30) == "Charlie");
     CHECK(w.import("Kind,Id,Name\nany,40,Delta\nZZZ,41,Bad\n", TgKind::P25, &sk) == 1 && sk == 1 && w.label(TgKind::P25, 40) == "Delta");
+    // NXDN: its own kind in the own format, the panel's import, and the kind name
+    TgDir n; CHECK(n.import("Kind,Id,Name\nNXDN,1234,Fire Net\nDMR,1234,Other\n", TgKind::Dmr, &sk) == 2 && sk == 0);
+    CHECK(n.label(TgKind::Nxdn, 1234) == "Fire Net" && n.label(TgKind::Dmr, 1234) == "Other" && n.count(TgKind::Nxdn) == 1);
+    CHECK(n.import("1234,Panel Name\n", TgKind::Nxdn) == 1 && n.label(TgKind::Nxdn, 1234) == "Panel Name");
+    CHECK(std::string(tgKindName(TgKind::Nxdn)) == "NXDN" && n.exportCsv(false, TgKind::Nxdn).find("NXDN,1234,Panel Name") != std::string::npos);
+    TgDir n2; n2.set({TgKind::Nxdn, 77, "Net, \"A\"", "", ""}); TgDir n3;
+    CHECK(n3.import(n2.exportCsv(true), TgKind::P25, &sk) == 1 && sk == 0 && n3.label(TgKind::Nxdn, 77) == "Net, \"A\"");
+    // EDACS and SmartNet: own kinds in the own format, the panel's import, the kind names
+    TgDir ed; CHECK(ed.import("Kind,Id,Name\nEDACS,300,Water Dept\nSmartNet,4660,Fire Ops\n", TgKind::Dmr, &sk) == 2 && sk == 0);
+    CHECK(ed.label(TgKind::Edacs, 300) == "Water Dept" && ed.label(TgKind::SmartNet, 4660) == "Fire Ops" && ed.label(TgKind::Dmr, 300).empty());
+    CHECK(std::string(tgKindName(TgKind::Edacs)) == "EDACS" && std::string(tgKindName(TgKind::SmartNet)) == "SmartNet");
+    TgDir ed2; ed2.set({TgKind::SmartNet, 4660, "Fire, Ops", "", ""}); ed2.set({TgKind::Edacs, 300, "Water", "", ""}); TgDir ed3;
+    CHECK(ed3.import(ed2.exportCsv(true), TgKind::P25, &sk) == 2 && sk == 0 && ed3.label(TgKind::SmartNet, 4660) == "Fire, Ops" && ed3.count(TgKind::Edacs) == 1);
+    CHECK(ed3.import("4661,Panel SmartNet\n", TgKind::SmartNet) == 1 && ed3.label(TgKind::SmartNet, 4661) == "Panel SmartNet");
     // header without a name or id column: nothing, counted
     TgDir z; CHECK(z.import("foo,bar\n1,2\n", TgKind::Dmr, &sk) == 0 && sk == 1);
     // edit, erase, replace, empty name removes

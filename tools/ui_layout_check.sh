@@ -130,6 +130,12 @@ ebicab	--mode ebicab	Overview|Balise|Receiver|History
 cmmb	--mode cmmb	Overview|CMMB
 rpr	--mode rpr	Overview|Robust Packet|Receiver|History
 cats	--mode cats	Overview|CATS|Receiver|History
+sidewalk	--mode sidewalk	Overview|Sidewalk|Receiver|History
+dvbnip	--mode dvbnip	Overview|DVB-NIP|Receiver|History
+auracast	--mode auracast	Overview|Auracast|Receiver|History
+lrfhss	--mode lrfhss	Overview|LR-FHSS|Receiver|History
+crossfire	--mode crossfire	Overview|Crossfire|Receiver|History
+whart	--mode whart	Overview|WirelessHART|Receiver|History
 inmsat	--mode inmsat	Overview|Inmarsat|Receiver|History
 nrf24	--mode nrf24	Overview|nRF24|Receiver|History
 atis	--mode atis	Overview|ATIS|Receiver|History
@@ -208,6 +214,7 @@ cubesat	--mode cubesat	Overview|Frames|Receiver|History
 globalstar	--mode globalstar	Overview|Activity|Receiver|History
 vdes	--mode vdes	Overview|Messages|Receiver|History
 flarm	--mode flarm	Overview|Aircraft|Receiver|History
+p3i	--mode p3i	Overview|Aircraft|Receiver|History
 adsl	--mode adsl	Overview|Aircraft|Receiver|History
 hfbeacon	--mode hfbeacon	Overview|Beacons|Receiver|History
 dji	--mode dji	Overview|Signals|Receiver|History

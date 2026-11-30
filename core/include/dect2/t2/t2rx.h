@@ -115,8 +115,15 @@
 #include "dect2/hfutil/hfutil_tel.h"
 #include "dect2/pactorhf/pactorhf_tel.h"
 #include "dect2/cmmb/cmmb_tel.h"
+#include "dect2/dvbnip/dvbnip_tel.h"
 #include "dect2/rpr/rpr_tel.h"
 #include "dect2/cats/cats_tel.h"
+#include "dect2/sidewalk/sidewalk_tel.h"
+#include "dect2/p3i/p3i_tel.h"
+#include "dect2/lrfhss/lrfhss_tel.h"
+#include "dect2/auracast/auracast_tel.h"
+#include "dect2/muse/muse_tel.h"
+#include "dect2/whart/whart_tel.h"
 #include "dect2/esubghz/esubghz_tel.h"
 #include "dect2/roshf/roshf_tel.h"
 #include "dect2/ssdv/ssdv_tel.h"
@@ -287,6 +294,13 @@ struct RxTelemetry {
     Fy3Telemetry fy3a;        // valid when standard == 236 (FY-3 AHRPT, family 235, engine standard 237)
     Fy3Telemetry fy3m;        // valid when standard == 237 (FY-3 MPT, family 236, engine standard 238)
     CatsTelemetry cats;   // valid when standard == 901 (CATS, family 900, engine standard 902)
+    SidewalkTelemetry sidewalk;   // valid when standard == 906 (Amazon Sidewalk, family 905, engine standard 907)
+    P3iTelemetry p3i;   // valid when standard == 910 (PilotAware P3i, family 909, engine standard 911)
+    DvbNipTelemetry dvbnip;   // valid when standard == 905 (DVB-NIP, family 904, engine standard 906)
+    WhartTelemetry whart;   // valid when standard == 908 (WirelessHART, family 907, engine standard 909)
+    MuseTelemetry muse;   // valid when standard == 909 (MUSE, family 908, engine standard 910)
+    AuracastTelemetry auracast;   // valid when standard == 903 (Auracast, family 902, engine standard 904)
+    LrfhssTelemetry lrfhss;   // valid when standard == 904 (LR-FHSS, family 903, engine standard 905)
     cmmb::Telemetry cmmb;   // valid when standard == 902 (CMMB, family 901, engine standard 903)
     RprTelemetry rpr;   // valid when standard == 900 (Robust Packet, family 899, engine standard 901)
     PactorHfTelemetry pactorhf;   // valid when standard == 238, 239 or 240 (PACTOR-II / -III / -IV, families 237 .. 239, engine standards 239 .. 241)

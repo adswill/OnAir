@@ -5,6 +5,8 @@
 #include "gnss_rx_impl.h"
 #include "dect2/common/diag.h"
 #include "dect2/automation/engine.h"
+#include "dect2/gnss/gnss_velocity.h"
+#include "gnss_kalman.h"
 
 namespace dect2 {
 
@@ -87,6 +89,8 @@ void GnssReceiver::Impl::applyFix(double S, bool solved, GnssSolution& sl, std::
         }
         fix.timeValid = week > 0;
         if (fix.timeValid) gpsTimeToCalendar(week, tow, utc.valid ? utc.dtls : 18, &fix.year, &fix.month, &fix.day, &fix.hour, &fix.minute, &fix.second);
+        solveVelocity(sl, obs, meas, idx);
+        runKalman(S, sl, obs);
         fix.fixCount = (uint32_t)(++fixCount);
         if (Feeds::get().wantGnss()) Feeds::get().gnss(fix);
         if (automation::wants(automation::FGnss) && fix.valid && (fix.fixCount % 10) == 1) {   // the automations: about every tenth fix
@@ -314,6 +318,126 @@ void GnssReceiver::Impl::measure(double S) {
     applyFix(S, solved, sl, obs, meas, idx, tr0);
     lastMeas = meas;
     if (measCb) measCb(meas);
+}
+
+// Velocity from the Doppler: one range-rate row per used satellite (GLONASS left out: each channel has a carrier and an error of its own), then the
+// weighted solve of gnss_velocity.cpp. The satellite velocity is the earth-fixed finite difference of its position either side of the transmit time.
+void GnssReceiver::Impl::solveVelocity(const GnssSolution& sl, const std::vector<GnssObs>& obs, const std::vector<GnssMeasurement>& meas, const std::vector<size_t>& idx) {
+    rrRows.clear();
+    std::map<int, RrPrev> nowCyc;
+    double tEpoch = 0, tRx = 0;
+    int nMid = 0;
+    for (size_t k = 0; k < obs.size(); k++) {
+        if (!sl.used[k]) continue;
+        const GnssMeasurement& m = meas[idx[k]];
+        if (m.sys == GnssGlonass) continue;
+        // the carrier's change since the last epoch gives the Doppler averaged over the epoch (the tracker's own value is its loop's instant, noisy
+        // at a few tenths of m/s); it is a midpoint value, so the satellite state is taken at the midpoint too and the user's change is extrapolated below
+        double dop = m.dopplerHz, dtAvg = 0;
+        if (m.hasCarrier) {
+            const int key = m.sys * 1000 + obs[k].prn;
+            nowCyc[key] = {m.rxTime, m.carrierCycles};
+            auto it = rrPrev.find(key);
+            if (it != rrPrev.end()) {
+                const double dt = m.rxTime - it->second.t;
+                if (dt > 0.5 && dt < 1.6) {
+                    const double avg = (m.carrierCycles - it->second.cycles) / dt;
+                    if (std::fabs(avg - m.dopplerHz) < 30.0) { dop = avg; dtAvg = dt; }
+                }
+            }
+        }
+        tRx = m.rxTime;
+        if (dtAvg > 0) { tEpoch += dtAvg; nMid++; }
+        const SatNav& s = navOf(m.sys, obs[k].prn);
+        double p1[3], p2[3], p3[3], c1, c2, c3;
+        const double tm = m.txTow - dtAvg * 0.5;
+        gpsEphemerisState(s.eph, tm - 0.25, p1, &c1);
+        gpsEphemerisState(s.eph, tm + 0.25, p2, &c2);
+        gpsEphemerisState(s.eph, tm, p3, &c3);
+        GnssRangeRateRow r;
+        r.index = (int)k;
+        r.group = m.sys == GnssBeidou ? 1 : 0;
+        double d[3] = {p3[0] - sl.x[0], p3[1] - sl.x[1], p3[2] - sl.x[2]};
+        const double rg = std::sqrt(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]);
+        if (rg < 1e6) continue;
+        for (int a = 0; a < 3; a++) { r.u[a] = d[a] / rg; r.satVel[a] = (p2[a] - p1[a]) / 0.5; }
+        r.rangeRate = -dop * kC / carrierOf(m.sys, m.fcn);
+        r.elDeg = sl.elDeg[k]; r.cn0 = m.cn0;
+        const double se = std::sin(std::max(r.elDeg, 5.0) * 3.14159265358979 / 180.0);
+        r.weight = se * se * std::min(4.0, std::pow(10.0, (m.cn0 - 44.0) / 10.0));
+        rrRows.push_back(r);
+    }
+    rrPrev.swap(nowCyc);
+    GnssVelocity v = gnssVelocitySolve(rrRows, fix.latDeg, fix.lonDeg);
+    const GnssVelocity vm = v;
+    if (v.ok && v.used.size() == rrRows.size()) {      // the rows the solve rejected are not the filter's either
+        size_t w = 0;
+        for (size_t i = 0; i < rrRows.size(); i++) if (v.used[i]) rrRows[w++] = rrRows[i];
+        rrRows.resize(w);
+    }
+    // a carrier-averaged velocity belongs to the middle of the epoch: when moving, carry it forward by half an epoch with the change since the last one
+    if (v.ok && nMid * 2 >= (int)rrRows.size() && nMid > 0) {
+        const double dtE = tEpoch / nMid, tNow = tRx;
+        if (v.speedMps > 1.0 && tNow - velMidPrevT > 0.5 && tNow - velMidPrevT < 1.6) {
+            const double f = 0.5 * dtE / (tNow - velMidPrevT);
+            for (int a = 0; a < 3; a++) v.enu[a] += f * (v.enu[a] - velMidPrev[a]);
+            v.speedMps = std::sqrt(v.enu[0] * v.enu[0] + v.enu[1] * v.enu[1]);
+            v.courseDeg = std::fmod(std::atan2(v.enu[0], v.enu[1]) * 180.0 / 3.14159265358979 + 360.0, 360.0);
+            v.vertSpeedMps = v.enu[2];
+        }
+        velMidPrevT = tNow;
+        // keep the unextrapolated midpoint velocity for the next epoch
+        for (int a = 0; a < 3; a++) velMidPrev[a] = vm.enu[a];
+    }
+
+    fix.hasVelocity = v.ok;
+    if (!v.ok) { fix.speedMps = 0; fix.courseDeg = 0; fix.vertSpeedMps = 0; fix.velSats = 0; fix.velSigmaMps = 0; for (int a = 0; a < 3; a++) fix.velEnuMps[a] = 0; return; }
+    fix.speedMps = v.speedMps; fix.courseDeg = v.courseDeg; fix.vertSpeedMps = v.vertSpeedMps;
+    for (int a = 0; a < 3; a++) fix.velEnuMps[a] = v.enu[a];
+    fix.velSigmaMps = v.sigmaEnuMps; fix.velSats = v.nUsed;
+}
+
+// The Kalman filter (gnss_kalman.cpp) takes the least-squares fix, the pseudorange rows and the Doppler range-rate rows of the epoch. The fix keeps the
+// least-squares numbers in its plain* fields and carries the filtered ones; `prior` stays the least-squares position so the filter never feeds the solver.
+void GnssReceiver::Impl::runKalman(double S, const GnssSolution& sl, const std::vector<GnssObs>& obs) {
+    fix.plainLatDeg = fix.latDeg; fix.plainLonDeg = fix.lonDeg; fix.plainHeightM = fix.heightM;
+    fix.plainSpeedMps = fix.speedMps; fix.plainCourseDeg = fix.courseDeg; fix.plainVertSpeedMps = fix.vertSpeedMps;
+    fix.kalmanUsed = false;
+    if (!kalmanOn.load()) { kalman.reset(); return; }
+    GnssKfIn in;
+    in.t = S;
+    for (int a = 0; a < 3; a++) in.lsX[a] = sl.x[a];
+    for (int k = 0; k < 4; k++) in.lsBias[k] = sl.bias[k];
+    in.sigmaUere = sl.sigmaUere;
+    const double la = fix.latDeg * 3.14159265358979 / 180.0, lo = fix.lonDeg * 3.14159265358979 / 180.0;
+    const double sla = std::sin(la), cla = std::cos(la), slo = std::sin(lo), clo = std::cos(lo);
+    in.haveVel = fix.hasVelocity;
+    if (fix.hasVelocity) {
+        const double e = fix.velEnuMps[0], n = fix.velEnuMps[1], u = fix.velEnuMps[2];
+        in.lsVel[0] = -slo * e - sla * clo * n + cla * clo * u;
+        in.lsVel[1] = clo * e - sla * slo * n + cla * slo * u;
+        in.lsVel[2] = cla * n + sla * u;
+        in.plainSpeed = fix.speedMps; in.velSigma = fix.velSigmaMps;
+    }
+    for (size_t k = 0; k < obs.size() && k < sl.used.size(); k++) {
+        if (!sl.used[k] || obs[k].sys < 0 || obs[k].sys > 3) continue;
+        GnssKfPr p;
+        p.sys = obs[k].sys; p.pr = obs[k].pr - obs[k].iono - obs[k].tropo;
+        for (int a = 0; a < 3; a++) p.sat[a] = obs[k].sat[a];
+        const double se = std::sin(std::max(sl.elDeg[k], 3.0) * 3.14159265358979 / 180.0);
+        p.weight = se * se * obs[k].weight; p.lsResidual = sl.residual[k];
+        in.pr.push_back(p);
+    }
+    in.rr = rrRows;
+    GnssKfOut o;
+    if (!kalman.update(in, o)) { kalman.reset(); return; }
+    double lat, lon, h;
+    ecefToLla(o.x, &lat, &lon, &h);
+    if (!(h > -1000 && h < 30000)) { kalman.reset(); return; }
+    fix.kalmanUsed = true;
+    for (int a = 0; a < 3; a++) fix.ecef[a] = o.x[a];
+    fix.latDeg = lat; fix.lonDeg = lon; fix.heightM = h;
+    // the velocity stays the Doppler one: carrier-averaged, it is already better than the filter's (which only uses it to carry the position forward)
 }
 
 // The receiver's own frequency error from the Doppler of the satellites: measured minus what the geometry says, and the clock drift

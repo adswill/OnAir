@@ -15,7 +15,7 @@ The Airband mode listens to aircraft radio (118 - 137 MHz, and military UHF 225 
 
 1. Start your radio and pick the Airband mode. Leave **Auto** ticked.
 2. Use a sample rate that takes in as much of the band as possible (2 Msps or more; 118 - 137 MHz is 19 MHz wide). Click the dial to move it, or raise the sample rate in Tuner.
-3. If your radio cannot see the whole band at once, keep **Hop across the band** ticked: OnAir moves between parts of the band, stays while someone is talking, and comes back often to busy parts and rarely to dead ones. Hopping runs only while the channel list is empty.
+3. If your radio cannot see the whole band at once, keep **Hop across the band** ticked: OnAir moves between parts of the band, stays while someone is talking, and comes back often to busy parts and rarely to dead ones. With a channel list wider than your radio can see (for example an RTL-SDR at 2.4 Msps), it hops between windows that cover every listed channel, never cuts a transmission that is open, visits channels marked P at least every fourth move, and spends a smaller share of the time on the rest of the band to find new stations. A list that fits in one capture does not hop. The status line shows which window it is in and where it goes next.
 4. **Squelch** (default 6 dB) is the carrier-to-noise a channel needs to open. Lower it to hear weaker stations (more false openings), raise it if the noise opens channels.
 5. **Scan** plays one channel at a time instead of mixing every open channel. **Hold** stays on the channel it stopped on.
 6. A good antenna matters most. Airband is line of sight: you hear aircraft and towers within about 200 km when they are high, a few tens of km when they are low.

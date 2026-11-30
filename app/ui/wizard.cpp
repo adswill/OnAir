@@ -326,6 +326,7 @@ static void applyInterests(App& a, const setup::Derived& d) {
         if (!name.empty()) favs.insert(name);
     }
     a.modeFavs = modevis::joinList(favs);
+    modeVisibilitySync(a);
     auto& st = presetsapp::store();
     bool added = false;
     for (const setup::Starter& s : setup::starterPresets(a.setupInterests, d)) {

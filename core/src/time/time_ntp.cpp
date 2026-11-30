@@ -109,6 +109,8 @@ bool clockSyncRun(double offsetMs, std::string& message) {
     const std::string cmd = clockElevatedCommand(os, offsetMs) + " 2>&1";
 #ifdef _WIN32
     FILE* f = _popen(cmd.c_str(), "r");
+#elif defined(DECT2_IOS)
+    FILE* f = nullptr;   // no administrator prompt on an iPhone
 #else
     FILE* f = popen(cmd.c_str(), "r");
 #endif
@@ -118,6 +120,8 @@ bool clockSyncRun(double offsetMs, std::string& message) {
     while (fgets(buf, sizeof buf, f)) { if (out.size() < 400) out += buf; }
 #ifdef _WIN32
     const int rc = _pclose(f);
+#elif defined(DECT2_IOS)
+    const int rc = -1;
 #else
     const int rc = pclose(f);
 #endif

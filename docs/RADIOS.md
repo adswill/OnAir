@@ -36,6 +36,15 @@ OnAir supports the **HackRF One and HackRF Pro** natively, and drives these radi
 - **Hamlib rig** (source list: **Add Hamlib rig…**): a CAT-controlled radio such as an Icom IC-R8600 or IC-7300. Search the model by name or type its Hamlib number, pick the serial port OnAir finds (or `host:port` for a `rigctld` on the network), and choose a sound card for the audio or IQ. The frequency and mode follow in both directions. If the rig is unplugged or `rigctld` stops, OnAir says so and reconnects by itself. Receiving never keys the transmitter. **Rotators** are driven the same way.
 </details>
 
+### SDRplay RSPs: radio AGC and low-IF mode (4.8)
+
+Two radio settings of the SDRplay driver (Radio settings, shown for every RSP):
+
+* **Radio gain control (AGC)**: off (default), slow, medium or fast. This is the SDRplay API's own AGC (`sdrplay_api_AgcT`), with an **AGC set point** of -72 to -20 dBFS (the API default is -60). The API then moves the IF gain reduction itself; the gain slider still sets the LNA state. Keep OnAir's Auto gain off while it is on, so the two loops do not fight.
+* **Tuner IF mode**: zero IF (default) or low IF 450 kHz (2 MS/s ADC, filters up to 600 kHz), 1620 kHz (6 MS/s, 1.536 MHz filter) or 2048 kHz (8 MS/s, 5-8 MHz filters). Low IF has no DC spike at the centre. The output rate is the ADC rate divided by 1, 2, 4 ... 32, the closest not below the chosen rate; the filter is forced to the class the mode allows. The API delivers the stream centred, so OnAir does not mix. The RSPduo is used on one tuner (no dual-tuner mode).
+
+Tested with the fake SDRplay API only (settings reach the API, rate / filter / decimation plans); not tried on a real RSP.
+
 ### Network radios
 
 Add them from the source list: **Add network radio…**, choose the type, type its address and press **Connect**. OnAir tries for a few seconds and says why when it gets no answer; added radios are remembered.
@@ -53,7 +62,9 @@ Add them from the source list: **Add network radio…**, choose the type, type i
 | **KiwiSDR** (HF receiver on the network, 12 kHz IQ; experimental, see [docs/kiwisdr.md](kiwisdr.md)) | the receiver (or **Find KiwiSDR** for the public list) | 8073 |
 | **SDRplay nRSP-ST** (through SDRconnect's WebSocket API; experimental, see [docs/nrsp-st.md](nrsp-st.md)) | the computer running SDRconnect, with its WebSocket server on | 5454 |
 | **TCI (network)** (Expert Electronics' Transceiver Control Interface of ExpertSDR3, SunSDR and other programs with a TCI server; receive only, see [docs/NETWORK_RADIOS.md](NETWORK_RADIOS.md)) | the computer running the TCI server | 50001 |
+| **IQ stream** and **IQ stream (UDP)** (the IQ samples another program sends, with a header that says the frequency and the rate or as bare samples; receive only, see [docs/IQ-STREAM.md](IQ-STREAM.md)) | TCP: the computer that sends. UDP: `127.0.0.1` by default (`0.0.0.0` to listen on every network interface) | the sender's |
 | **Hermes Lite 2** | found by itself on your networks (or type its address) | 1024 |
+| **ANAN / OpenHPSDR (Protocol 2)** | found by itself on your networks (or type its address); ANAN-7000DLE, 8000DLE, G2 (Saturn), ANAN-100/200 with Protocol 2 firmware; receive only, untested on real hardware, see [OPENHPSDR-P2.md](OPENHPSDR-P2.md) | 1024 |
 | **Red Pitaya** (SDR transceiver app, HPSDR protocol 1) | found by itself on your networks (or type its address) | 1024 |
 
 - rtl_tcp carries 8-bit samples at up to about 2.5 Msps (more with the Auto server radio setting). SoapyRemote needs SoapySDR with the SoapyRemote module on both computers; if it picks the wrong radio or lists none, type the radio's driver (for example `mirisdr`) in "Remote driver". Do not confuse SpyServer's port 5555 with SoapyRemote's 55132.

@@ -50,3 +50,5 @@ sdk/rust/**/Cargo.lock
 
 # agents' CI watch logs
 .ci*.log
+ios/OnAir.xcodeproj/
+ios/build/

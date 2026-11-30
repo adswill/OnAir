@@ -9,21 +9,21 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-// ---- Version: from the repository's CMakeLists.txt, project(OnAir VERSION x.y.z) ----------------------------------------------
+// ---- Version: from the repository's CMakeLists.txt, project(OnAir VERSION x.y), two numbers only ----------------------------------------------
 // -PonairVersionName=0.3.0-beta.2 (or env ONAIR_VERSION, as the CI sets from a tag) overrides the name, e.g. for a beta.
-// versionCode = (major*10000 + minor*100 + patch) * 100 + (beta number, or 99 for a stable release): 0.2.9 -> 20999,
-// 0.3.0-beta.1 -> 30001 < 0.3.0 -> 30099. Always above the old hand-set codes (<= 4). -PonairVersionCode=N overrides it.
+// versionCode = (major*10000 + minor*100) * 100 + (beta number, or 99 for a stable release): 4.7 -> 4070099, 4.8 -> 4080099,
+// 4.8-beta.1 -> 4080001 < 4.8 -> 4080099 (a patch number, if ever given, still adds patch*10000). Always above the old hand-set codes (<= 4). -PonairVersionCode=N overrides it.
 val repoCmake = rootProject.file("../CMakeLists.txt")
 val cmakeVersion: String = repoCmake.takeIf { it.exists() }?.readText()
-    ?.let { Regex("""project\(\s*OnAir\s+VERSION\s+(\d+\.\d+\.\d+)""").find(it)?.groupValues?.get(1) }
+    ?.let { Regex("""project\(\s*OnAir\s+VERSION\s+(\d+\.\d+)""").find(it)?.groupValues?.get(1) }
     ?: "0.0.0"
 val onairVersionName: String = (findProperty("onairVersionName") as String?)
     ?: System.getenv("ONAIR_VERSION")?.removePrefix("v")?.takeIf { it.isNotBlank() }
     ?: cmakeVersion
 val onairVersionCode: Int = (findProperty("onairVersionCode") as String?)?.toInt() ?: run {
-    val m = Regex("""^(\d+)\.(\d+)\.(\d+)(?:-beta\.(\d+))?""").find(onairVersionName)
+    val m = Regex("""^(\d+)\.(\d+)(?:\.(\d+))?(?:-beta\.(\d+))?""").find(onairVersionName)
     if (m == null) 1 else {
-        val (a, b, c) = m.destructured
+        val a = m.groupValues[1]; val b = m.groupValues[2]; val c = m.groupValues[3].ifEmpty { "0" }   // two-number versions: patch is always 0
         val beta = m.groupValues[4].toIntOrNull()?.coerceIn(0, 98) ?: 99
         (a.toInt() * 10000 + b.toInt() * 100 + c.toInt()) * 100 + beta
     }
@@ -151,6 +151,8 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
     implementation("androidx.datastore:datastore-preferences:1.1.1")
+    // Android Auto / car media browsing (auto/AutoMediaService.kt): MediaBrowserServiceCompat + MediaSessionCompat only. Apache-2.0
+    implementation("androidx.media:media:1.7.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
 
     // JVM unit tests (src/test: UI logic, navigation, deep links, USB device filter, permission/hot-plug flow with fakes, network radio forms): ./gradlew testDebugUnitTest

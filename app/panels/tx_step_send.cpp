@@ -4,6 +4,7 @@
 // The preview block of the transmit panel. A live spectrum and waterfall of the IQ (the planned signal while idle, the IQ really going to the radio
 // while it runs), an IQ scatter, peak / RMS meters in dBFS with a clipping lamp, the occupied bandwidth and the sample rate, the Start / Stop and Carrier-tune
 // buttons, the emergency "STOP ALL" and the log.
+#include "../ui/kit/kit.h"
 #include "tx_state.h"
 #include "../ui/typography.h"
 #include "../ui/icons.h"
@@ -26,6 +27,11 @@ void meter(const char* label, float lin, bool hot) {
     const ImVec4 col = hot ? kRed : db > -6 ? pal::warnAmber() : pal::okGreen();
     char txt[32];
     snprintf(txt, sizeof txt, "%.1f dBFS", (double)std::max(-99.f, db));
+    if (kit::dialsOn()) {
+        kit::DialSpec d; d.warnAt = hot ? 0.f : 0.9f; d.errorAt = hot ? 0.f : 1.01f; d.text = txt;   // db > -6 is the top tenth of the -60..0 scale
+        kit::dial(label, frac, ImVec2(-1, 0), d);
+        return;
+    }
     ImGui::PushStyleColor(ImGuiCol_PlotHistogram, col);
     ImGui::ProgressBar(frac, ImVec2(-1, ImGui::GetFrameHeight() * 0.8f), txt);
     ImGui::PopStyleColor();

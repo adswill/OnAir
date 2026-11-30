@@ -33,7 +33,7 @@
        "other systems: github.com/pothosware/SoapyRemote), then restart OnAir. The radio's computer must run SoapySDRServer --bind."),
 };
 
-static bool netTypeSearches(int t) { return t == NetRadio::HermesLite2 || t == NetRadio::RedPitaya; }   // found by a discovery broadcast
+static bool netTypeSearches(int t) { return t == NetRadio::HermesLite2 || t == NetRadio::RedPitaya || t == NetRadio::Hpsdr2; }   // found by a discovery broadcast
 
 // looks for Hermes Lite 2 (or Red Pitaya) radios, by the type chosen, on a worker thread (the broadcast waits 1.5 s for answers); netRadioWindow() takes the result
 static void startNetDiscovery(App& a) {
@@ -42,8 +42,8 @@ static void startNetDiscovery(App& a) {
     a.netDiscovery = d;
     a.netFound.clear();
     a.netSearched = false;
-    const bool rp = a.netAddType == NetRadio::RedPitaya;
-    dect2::namedThread("onair-rigdisc", [d, rp] { d->found = rp ? discoverRedPitaya(1500) : discoverHermesLite2(1500); d->done = true; }).detach();
+    const int ty = a.netAddType;
+    dect2::namedThread("onair-rigdisc", [d, ty] { d->found = ty == NetRadio::Hpsdr2 ? discoverHpsdr2(1500) : ty == NetRadio::RedPitaya ? discoverRedPitaya(1500) : discoverHermesLite2(1500); d->done = true; }).detach();
 }
 
 // a finished connection test or discovery: add the radio and pick it, or say why not
@@ -81,14 +81,15 @@ static void netRadioPoll(App& a) {
 // the Search button and the radios a discovery broadcast found (Hermes Lite 2, Red Pitaya)
 static void netRadioSearchUi(App& a) {
     const bool rpType = a.netAddType == NetRadio::RedPitaya;
+    const bool p2Type = a.netAddType == NetRadio::Hpsdr2;
     ImGui::SameLine();
     ImGui::BeginDisabled(a.netDiscovery != nullptr);
     if (ImGui::Button(tr("Search"))) { a.netAddHost[0] = 0; startNetDiscovery(a); }
     ImGui::EndDisabled();
-    if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) ImGui::SetTooltip("%s", rpType ? tr("Look for Red Pitaya boards on this computer's networks again") : tr("Look for Hermes Lite 2 radios on this computer's networks again"));
-    if (a.netDiscovery) ImGui::TextDisabled("%s", rpType ? tr("searching for Red Pitaya boards…") : tr("searching for Hermes Lite 2 radios…"));
+    if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) ImGui::SetTooltip("%s", p2Type ? tr("Look for ANAN / OpenHPSDR radios on this computer's networks again") : rpType ? tr("Look for Red Pitaya boards on this computer's networks again") : tr("Look for Hermes Lite 2 radios on this computer's networks again"));
+    if (a.netDiscovery) ImGui::TextDisabled("%s", p2Type ? tr("searching for ANAN / OpenHPSDR radios…") : rpType ? tr("searching for Red Pitaya boards…") : tr("searching for Hermes Lite 2 radios…"));
     else if (a.netSearched && a.netFound.empty())
-        ImGui::TextColored(ImVec4(0.95f, 0.78f, 0.25f, 1), "%s", rpType ? tr("No Red Pitaya answered on this computer's networks (is its SDR transceiver app running?): type its address.") : tr("No Hermes Lite 2 answered on this computer's networks: type its address."));
+        ImGui::TextColored(ImVec4(0.95f, 0.78f, 0.25f, 1), "%s", p2Type ? tr("No ANAN / OpenHPSDR Protocol 2 radio answered on this computer's networks (is it on, and does it run Protocol 2 firmware?): type its address.") : rpType ? tr("No Red Pitaya answered on this computer's networks (is its SDR transceiver app running?): type its address.") : tr("No Hermes Lite 2 answered on this computer's networks: type its address."));
     else if (a.netFound.size() > 1 || (a.netFound.size() == 1 && a.netFound[0].host != a.netAddHost)) {
         ImGui::TextDisabled("%s", tr("Found:"));
         for (size_t i = 0; i < a.netFound.size(); i++) {
@@ -147,14 +148,14 @@ void netRadioWindow(App& a) {
     if (!ImGui::Begin(trw("Network radios"), &a.netAddOpen, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_AlwaysAutoResize)) { ImGui::End(); return; }
     const bool busy = a.netAddProbe != nullptr;
     ImGui::BeginDisabled(busy);
-    static const char* kTypes[] = {"PlutoSDR (by IP)", "rtl_tcp", "SoapyRemote", "SpyServer", "Hermes Lite 2", "Red Pitaya", "SDR++ server", "SDRplay nRSP-ST (SDRconnect)", "KiwiSDR / Web-888 / UberSDR", "SoapySDR (device string)", "TCI (network)", "Web SDR: OpenWebRX"};
+    static const char* kTypes[] = {"PlutoSDR (by IP)", "rtl_tcp", "SoapyRemote", "SpyServer", "Hermes Lite 2", "Red Pitaya", "SDR++ server", "SDRplay nRSP-ST (SDRconnect)", "KiwiSDR / Web-888 / UberSDR", "SoapySDR (device string)", "TCI (network)", "Web SDR: OpenWebRX", "IQ stream", "IQ stream (UDP)", "ANAN / OpenHPSDR (Protocol 2)"};
     ImGui::SetNextItemWidth(200 * gUi);
     if (ImGui::Combo("Type", &a.netAddType, kTypes, IM_ARRAYSIZE(kTypes))) {
         const auto t = (NetRadio::Type)a.netAddType;
         a.netAddPort = netRadioDefaultPort(t);
         const std::string h = a.netAddHost;
         const bool found = std::any_of(a.netFound.begin(), a.netFound.end(), [&](const FoundNetRadio& f) { return f.host == h; });
-        if (h.empty() || h == netRadioDefaultHost(NetRadio::Pluto) || found) snprintf(a.netAddHost, sizeof a.netAddHost, "%s", netRadioDefaultHost(t));
+        if (h.empty() || h == netRadioDefaultHost(NetRadio::Pluto) || h == netRadioDefaultHost(NetRadio::IqStreamUdp) || found) snprintf(a.netAddHost, sizeof a.netAddHost, "%s", netRadioDefaultHost(t));
         a.netAddErr.clear();
         if (netTypeSearches(t)) { a.netAddHost[0] = 0; startNetDiscovery(a); }   // its address comes from the answers
     }
@@ -167,7 +168,7 @@ void netRadioWindow(App& a) {
                                      "driver=uhd,addr=10.0.0.55 or driver=remote,remote=tcp://host:55132. Connect adds it to the Radio list."));
     } else {
     ImGui::SetNextItemWidth(200 * gUi);
-    ImGui::InputTextWithHint(tr("Address"), a.netAddType == NetRadio::Pluto ? "192.168.2.1" : netTypeSearches(a.netAddType) ? "192.168.1.20" : "192.168.1.20 or raspberrypi.local", a.netAddHost, sizeof a.netAddHost);
+    ImGui::InputTextWithHint(tr("Address"), a.netAddType == NetRadio::Pluto ? "192.168.2.1" : a.netAddType == NetRadio::IqStreamUdp ? "127.0.0.1" : netTypeSearches(a.netAddType) ? "192.168.1.20" : "192.168.1.20 or raspberrypi.local", a.netAddHost, sizeof a.netAddHost);
     if (netTypeSearches(a.netAddType)) netRadioSearchUi(a);
     ImGui::SetNextItemWidth(120 * gUi);
     ImGui::InputInt(tr("Port"), &a.netAddPort, 0, 0);
@@ -193,6 +194,31 @@ void netRadioWindow(App& a) {
         ImGui::TextDisabled("%s", tr("An OpenWebRX web SDR on the internet or your network (port 8073). OnAir takes the server's demodulated 12 kHz audio for the channel you tune (USB, LSB, AM or narrow FM, set under Radio settings), "
                                      "so it suits narrow modes such as FT8, WSPR, RTTY or SSTV, not wide ones. No password is used. Leave when you are done: servers have few user slots."));
         ImGui::PopTextWrapPos();
+    }
+    if (a.netAddType == NetRadio::IqStream || a.netAddType == NetRadio::IqStreamUdp) {
+        ImGui::PushTextWrapPos(400 * gUi);
+        ImGui::TextDisabled("%s", tr(a.netAddType == NetRadio::IqStream
+            ? "The samples another program serves on a TCP port, each packet with a header that says the frequency and the sample rate. Type the address and "
+              "the port of that program. Receive only: the frequency is tuned in the program that sends, and OnAir follows it."
+            : "The same stream as UDP datagrams sent to this computer. Address: 0.0.0.0 listens on every network interface (or type one address of this "
+              "computer, or a multicast group); Port: the port the sender sends to. Receive only: the frequency is tuned in the program that sends."));
+        ImGui::PopTextWrapPos();
+        static const char* kSamples[] = {"with a header (automatic)", "cu8: unsigned bytes", "cs8: signed bytes", "cs16: 16-bit", "cs16be: 16-bit, big endian", "cf32: 32-bit float", "cf32be: 32-bit float, big endian"};
+        ImGui::SetNextItemWidth(200 * gUi);
+        ImGui::Combo(tr("Samples"), &a.netAddIqType, kSamples, IM_ARRAYSIZE(kSamples));
+        if (a.netAddIqType > 0) {
+            ImGui::SetNextItemWidth(120 * gUi);
+            ImGui::InputDouble(tr("Sample rate (kHz)"), &a.netAddIqRateKhz, 0, 0, "%.3f");
+            a.netAddIqRateKhz = std::max(1.0, std::min(100000.0, a.netAddIqRateKhz));
+            ImGui::SetNextItemWidth(120 * gUi);
+            ImGui::InputInt(tr("Skip bytes"), &a.netAddIqSkip, 0, 0);
+            a.netAddIqSkip = std::max(0, std::min(65535, a.netAddIqSkip));
+            ImGui::PushTextWrapPos(400 * gUi);
+            ImGui::TextDisabled("%s", tr("A stream without a header is only I and Q, one after the other: say what they are and how fast they come. Nothing in it says the frequency, "
+                                         "so it is the one set in OnAir: set there what the sender is tuned to. Skip bytes: left out in front of every datagram (UDP) or of the connection (TCP), "
+                                         "for a sender that puts something of its own there."));
+            ImGui::PopTextWrapPos();
+        }
     }
     if (a.netAddType == NetRadio::KiwiSdr) {
         ImGui::TextDisabled("%s", tr("KiwiSDR, Web-888 and UberSDR all speak the KiwiSDR protocol (UberSDR through its KiwiSDR-compatible endpoint), so they all connect here."));
@@ -221,6 +247,13 @@ void netRadioWindow(App& a) {
         NetRadio r;
         if (a.netAddType == NetRadio::SoapyRemote || a.netAddType == NetRadio::SoapyArgs || a.netAddType == NetRadio::OpenWebRx) r.remote = a.netAddRemote;
         if (a.netAddType == NetRadio::KiwiSdr) r.remote = a.netAddPass;
+        if ((a.netAddType == NetRadio::IqStream || a.netAddType == NetRadio::IqStreamUdp) && a.netAddIqType > 0) {
+            IqStreamRaw raw;
+            raw.type = (IqStreamRaw::Type)(a.netAddIqType - 1);
+            raw.rateHz = std::round(a.netAddIqRateKhz * 1e3);
+            raw.skip = a.netAddIqSkip;
+            r.remote = iqStreamRawText(raw);
+        }
         r.type = (NetRadio::Type)a.netAddType;
         r.host = a.netAddHost;
         r.port = a.netAddPort;
@@ -478,6 +511,35 @@ void hamlibRigWindow(App& a) {
 
 
 // While a Hamlib receiver runs: what was turned on the rig (its dial, its mode) is taken over into the frequency box and the mode setting.
+// While an IQ stream runs its sender has the receiver, so the stream's frequency is the one that counts: the frequency box goes there
+// when the stream starts and whenever the sender retunes, and comes back to it when another frequency is typed (OnAir cannot tune the sender).
+void iqStreamFollow(App& a) {
+    IqStreamState st;
+    if (!iqStreamState(a.devices[a.devIdx].nativeArgs, st) || !st.header || st.centreHz <= 0) return;   // without a header: the frequency is OnAir's own
+    const bool moved = st.change != a.iqStreamChange;
+    a.iqStreamChange = st.change;
+    // the sender changed its sample rate: the stream was opened again at the new one, and the receivers start again for it (Engine::retune)
+    const bool newRate = std::fabs(st.rateHz * st.factor - a.engine.radioRate()) > 0.5;
+    if (newRate) {
+        char b[160];
+        snprintf(b, sizeof b, "IQ stream: the sender now sends %.6g Msps", st.rateHz / 1e6);
+        a.engine.log(b);
+    }
+    if (std::fabs(st.centreHz - a.tune.centerHz) <= 1.0 && std::fabs(st.centreHz - a.freqMhz * 1e6) <= 1.0) {
+        if (newRate) a.engine.retune(a.tune);
+        return;
+    }
+    a.freqMhz = st.centreHz / 1e6;
+    a.tune.centerHz = st.centreHz;
+    char b[160];
+    if (moved) snprintf(b, sizeof b, "IQ stream: the sender is on %.6f MHz", st.centreHz / 1e6);
+    else snprintf(b, sizeof b, "IQ stream: it stays on %.6f MHz, its sender has the receiver (tune it there)", st.centreHz / 1e6);
+    a.engine.log(b);
+    a.engine.retune(a.tune);
+    a.peak.clear();
+    savePrefs(a);
+}
+
 void hamlibFollowRig(App& a) {
     const HamlibRigState st = hamlibRigState();
     if (!st.active) { a.hamlibRigSeq = 0; a.hamlibLinkWas = true; return; }

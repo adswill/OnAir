@@ -6,6 +6,7 @@
 // presets, notch (manual and automatic), AGC, de-emphasis, stereo, clarifier / CW pitch, output device, latency, recorder, mute / solo of the
 // receivers, a level meter with a clip light and the audio spectrum + waterfall strip (click it to put the notch there).
 // The settings of a mode are saved in the preferences as one string, "acl.<family>"; the decoders always get the untouched sound.
+#include "../ui/kit/kit.h"
 #include "../app.h"
 #include "state/presets_app.h"
 #include "i18n/i18n.h"
@@ -152,6 +153,20 @@ void meter(float w) {
     const unsigned clips = cfg.statClips.load();
     const double now = ImGui::GetTime();
     if (clips != S.lastClips) { S.lastClips = clips; S.clipSeenAt = now; }
+    if (kit::dialsOn()) {   // the rms drives the needle, the peak is the hold marker, the CLIP lamp stays a lamp after it
+        const float lampW = 40 * gUi, h = 34 * gUi;
+        kit::DialSpec d; d.warnAt = 0.8f; d.errorAt = 0.95f;
+        d.peak = std::min(1.f, std::max(0.f, (pk + 60.f) / 60.f));
+        kit::dial("##acmeter", std::min(1.f, std::max(0.f, (rms + 60.f) / 60.f)), ImVec2(std::max(60.f * gUi, w - lampW - 4 * gUi), h), d);
+        ImGui::SameLine(0, 4 * gUi);
+        const ImVec2 q = ImGui::GetCursorScreenPos();
+        const bool clip = now - S.clipSeenAt < 2.0;
+        ImDrawList* l = ImGui::GetWindowDrawList();
+        l->AddRectFilled(ImVec2(q.x, q.y + 12 * gUi), ImVec2(q.x + lampW, q.y + 24 * gUi), clip ? ImGui::ColorConvertFloat4ToU32(pal::badRed()) : ImGui::GetColorU32(ImGuiCol_FrameBg), 2 * gUi);
+        l->AddText(ImVec2(q.x + 6 * gUi, q.y + 10 * gUi), ImGui::GetColorU32(ImGuiCol_Text), "CLIP");
+        ImGui::Dummy(ImVec2(lampW, h));
+        return;
+    }
     const ImVec2 p = ImGui::GetCursorScreenPos();
     const float h = 9 * gUi;
     ImGui::Dummy(ImVec2(w, h + 2 * gUi));

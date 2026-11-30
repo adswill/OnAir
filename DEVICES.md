@@ -418,6 +418,15 @@ A KiwiSDR (0 to 30 MHz, often a public receiver run by a volunteer) as a network
 ALE and the general receiver work on that window. One connection per receiver, a growing pause before reconnecting, a clear message for busy / time limit.
 **Not tested on a real KiwiSDR**: only against a fake one (`test_kiwisdr`). What is verified, assumed and the etiquette: [docs/kiwisdr.md](docs/kiwisdr.md).
 
+# IQ stream (network)
+
+The IQ samples another program sends, over TCP (OnAir connects) or UDP (OnAir listens), as a network radio: **Network radios > IQ stream** or
+**IQ stream (UDP)**. Receive only: the sender has the receiver. With the stream's 36-byte header the frequency, the rate and the sample type
+(8-bit, 16-bit half float, 32-bit float) come from the stream and OnAir follows them; without a header the sample type (cu8, cs8, cs16, cf32, also
+big endian) and the rate are typed. The gain is digital, auto gain is off. Run on a real sender with the header and 8-bit samples (FM through a
+VPN, DAB up to a 16 MHz span on the same computer); the other sample types and the stream without a header only against a fake sender
+(`test_iqstream`). Format, measurements and messages: [docs/IQ-STREAM.md](docs/IQ-STREAM.md).
+
 # SDRplay nRSP-ST (network)
 
 Through SDRconnect's WebSocket API (spec 1.0.3, port 5454), not straight to the radio: SDRconnect (GUI or headless) must run with its WebSocket

@@ -2,9 +2,9 @@
 
 Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/mode_table.cpp` by `tools/gen_modes_list.py`; don't edit by hand. The quick gate fails when this file is out of date.
 
-**396 modes.**
+**406 modes.**
 
-## TV (18)
+## TV (20)
 
 - **DVB** - DVB-T2 and DVB-T, automatic (Europe, Middle East, Africa, Asia, Australia)
 - **TV (auto)** - TV, automatic: the standard and its parameters are measured from the signal
@@ -13,6 +13,7 @@ Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/m
 - **ISDB-T** - ISDB-T (Japan, Brazil, South America)
 - **ISDB-TSB** - ISDB-TSB: Japanese narrow-band broadcasting of one or three ISDB-T segments (430 kHz or 1.3 MHz). Tune the centre of the band, 2 Msps
 - **DVB-S/S2** - DVB-S / S2 / S2X satellite television, needs a dish and an LNB
+- **DVB-NIP** - DVB-NIP: internet data over DVB-S2, service lists and files (receive only)
 - **Internet TV (IPTV)** - Internet TV: playlists and stream addresses (HLS, MPEG-TS, UDP, RTP), no radio needed
 - **TV sat beacon decoder** - TV sat beacon decoder: carrier level, offset and drift, with telemetry frames and a decoded view when the beacon carries data
 - **DTMB** - DTMB digital terrestrial television (China, Hong Kong, Macau, Cuba, Pakistan)
@@ -23,6 +24,7 @@ Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/m
 - **Analog TV** - Analogue television (PAL, SECAM, NTSC)
 - **FPV video (analog)** - Analog FPV video (frequency modulated PAL / NTSC, 5.8 GHz bands A / B / E / F / Raceband / Low race and 1.2 GHz): every channel with its level, a scan that tunes to the strongest transmitter, the live picture with its sound subcarrier (6.0 / 6.5 MHz), snapshots and a recording as numbered pictures. The on-screen display of the flight controller is part of the picture, not decoded. Needs a radio with 20 Msps (a HackRF)
 - **MAC** - MAC/packet satellite TV: picture, 4:3 / 16:9, channel name, digital sound, EuroCrypt detected
+- **MUSE** - MUSE Hi-Vision: the 1125-line 16:9 analogue HDTV of the Japanese BS satellites, FM, about 27 MHz wide; picture only, the sound is not decoded
 - **CMMB** - CMMB, the Chinese mobile multimedia broadcasting channel (GY/T 220.1-2006): beacon, OFDM, RS and LDPC, transport stream out
 
 ## Broadcast Radio (10)
@@ -68,12 +70,13 @@ Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/m
 - **eLoran / Loran-C** - eLoran / Loran-C: 100 kHz hyperbolic navigation pulses, GRI and station arrival times
 - **ILS marker beacons (75 MHz)** - ILS marker beacons: outer, middle and inner marker tones and keying
 
-## Drones & Light Aviation (5)
+## Drones & Light Aviation (6)
 
 - **Drone Remote ID** - Drone Remote ID: drones and their operators, from the identification every drone must broadcast
 - **FANET** - FANET: paragliders and gliders over LoRa
 - **OGN tracker** - OGN tracker: gliders broadcasting on 868 MHz
 - **FLARM** - FLARM aircraft: gliders and light aircraft on 868 MHz
+- **PilotAware P3i** - PilotAware P3i aircraft on 869.525 MHz
 - **DJI drones** - DJI drones: OcuSync / Lightbridge-like signals by shape, and DroneID packets decoded
 
 ## Maritime (8)
@@ -229,7 +232,7 @@ Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/m
 - **Ionospheric sounders** - Ionospheric sounders: chirp ionosondes and the ionogram they give
 - **Radio astronomy** - Radio astronomy: the hydrogen line of the Milky Way
 
-## Two-way Radio (23)
+## Two-way Radio (24)
 
 - **DMR** - DMR (Digital Mobile Radio), two-slot TDMA
 - **Digital voice (auto)** - Digital voice, automatic: every system in the span found from the signal itself, with how sure
@@ -240,6 +243,7 @@ Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/m
 - **CB radio** - CB radio: channel 9 and 19, AM / FM / USB / LSB per transmission, a busy-channel list, call log and recording (receive only)
 - **FRS / GMRS** - FRS / GMRS: channels 1 to 22, the CTCSS / DCS tone heard on each, call log and recording (receive only)
 - **PMR446 analog** - PMR446 analog: channels 1 to 16, the CTCSS / DCS tone heard on each, call log and recording (receive only)
+- **FM (two-way radio)** - FM two-way radio: PMR446, FRS / GMRS, MURS and business channels, in the general receiver (narrow FM, squelch on)
 - **MDC-1200** - MDC-1200: unit ID, opcode and argument of each burst, with the carrier it came on (receive only; Kenwood FleetSync is a separate mode)
 - **Wireless mic finder** - Wireless mic finder: candidates in the microphone bands, analog FM or not, audio of the one you pick (needs a wide radio)
 - **Kenwood FleetSync** - Kenwood FleetSync: fleet and unit number of each burst, with the carrier it came on (receive only)
@@ -293,14 +297,17 @@ Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/m
 - **Z-Wave** - Z-Wave: smart home networks, nodes and commands from the headers (receive only, encrypted payloads stay encrypted)
 - **SCADA radio telemetry (Modbus, DNP3)** - SCADA telemetry: Modbus RTU and DNP3 over utility data radios (receive only; check local law)
 
-## Mesh & LoRa (14)
+## Mesh & LoRa (17)
 
 - **LoRaWAN** - LoRaWAN: IoT devices around you, from the headers every gateway receives
+- **LR-FHSS** - LR-FHSS: long-range hopping LoRa uplinks, with hop pattern, DevAddr and frame counter
 - **Meshtastic** - Meshtastic: LoRa mesh network nodes and messages
 - **MeshCore** - MeshCore: LoRa mesh network nodes and messages
 - **Zigbee / 802.15.4** - Zigbee / 802.15.4: networks and devices from the headers every sniffer sees (receive only, no decryption; needs a fast 2.4 GHz radio)
+- **WirelessHART** - WirelessHART: networks, devices and packet types from the link and network headers (payloads encrypted)
 - **Thread** - Thread: networks and devices from beacons and 802.15.4 headers, 6LoWPAN where sent in the clear (receive only, encrypted traffic is shown as encrypted; needs a fast 2.4 GHz radio)
 - **Wi-Fi HaLow (802.11ah)** - Wi-Fi HaLow / 802.11ah: the long-range sub-GHz networks around you from their beacons (receive only, no decryption)
+- **Amazon Sidewalk** - Amazon Sidewalk (Echo, Ring and Tile devices bridge it), sub-GHz 50 kbit/s FSK on 902.2 - 927.8 MHz, receive only: every 200 kHz channel of the capture at once, the beacons (gateway and network IDs, hop seed) and the data frame headers (source, destination, sequence, length). The payloads are encrypted and are not decoded.
 - **Wi-SUN FAN** - Wi-SUN FAN: smart meter and street light mesh networks, nodes and links (receive only, no decryption)
 - **LoRa (raw)** - LoRa (raw): point-to-point LoRa frames as hex and text, SF / bandwidth set or searched (receive only, no decryption)
 - **Sigfox** - Sigfox: uplink device IDs, counters and payloads at 868 / 902 MHz (receive only, no keys)
@@ -310,7 +317,7 @@ Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/m
 - **DECT NR+** - DECT NR+ (ETSI TS 103 636): the license-exempt 1.9 GHz mesh standard. Tune the channel centre (1881.792 MHz and up in 0.864 MHz steps), 4 Msps. Control field only
 - **Flipper Zero Sub-GHz chat** - Flipper Zero Sub-GHz chat: talk to Flippers on 433.92 MHz, plain or AES-encrypted (receive and send)
 
-## Radio Control & Drones (9)
+## Radio Control & Drones (10)
 
 - **RC model PPM (72 MHz)** - RC model PPM: channel count and stick values
 - **ExpressLRS** - ExpressLRS: open-source RC link. Receive only. Tune the middle of the hop plan (EU868 866.4 MHz) with a wide sample rate
@@ -319,11 +326,13 @@ Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/m
 - **FlySky RC (AFHDS / 2A)** - FlySky AFHDS / AFHDS 2A: 2.4 GHz RC link monitor, receive only. Needs a 2.4 GHz SDR
 - **Futaba RC (S-FHSS)** - Futaba S-FHSS: 2.4 GHz RC link monitor, receive only. Needs a 2.4 GHz SDR
 - **Spektrum RC (DSM2 / DSMX)** - Spektrum DSM2 / DSMX: 2.4 GHz RC link monitor, receive only. 8 Msps or more around 2.44 GHz
+- **TBS Crossfire** - TBS Crossfire 868 / 915 MHz long-range RC link, identification and measurements only: the radio protocol is not published, so no packet is decoded. The 150 Hz FSK mode is recognised from its hop pattern (6.67 ms hops on a 260 kHz grid, uplink and downlink); you see the band, the hop channels heard, the packet rate and the signal level. The 50 Hz and 4 Hz LoRa modes are not identified.
 - **wfb-ng / OpenHD** - wfb-ng / OpenHD: open digital video links for drones (Wi-Fi radios in monitor mode). Receive only. 20 Msps. Video stays encrypted, structure only
 - **nRF24L01 (needs a user test)** - nRF24L01: Enhanced ShockBurst frames of mice, sensors and remotes on one 2.4 GHz channel (needs a 2.4 GHz SDR)
 
-## Wireless Networks (7)
+## Wireless Networks (8)
 
+- **Auracast** - Auracast: Bluetooth LE Audio broadcasts, with name, language and LC3 sound
 - **Bluetooth LE** - Bluetooth LE: the advertising packets devices broadcast openly
 - **BLE tracker detector** - BLE tracker detector: item trackers around you, and an alert for one that follows you
 - **ESP-NOW** - ESP-NOW: ESP8266 / ESP32 packets on a 2.4 GHz Wi-Fi channel, devices and payloads (receive only; needs 20 MHz of bandwidth)
@@ -386,8 +395,9 @@ Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/m
 - **SSTV** - SSTV: slow-scan television pictures
 - **HamDRM** - HamDRM: digital SSTV pictures (EasyPal, QSSTV DRM)
 
-## Amateur - Voice & Packet (10)
+## Amateur - Voice & Packet (11)
 
+- **Simplex FM** - Simplex FM: amateur voice on 2 m, 70 cm and 10 m, in the general receiver (narrow FM, squelch on)
 - **CATS** - CATS: balloon packet radio, 9600 bd 2-FSK, callsign, position, altitude, comment
 - **FreeDV** - FreeDV: open digital voice on HF
 - **M17** - M17: open digital voice, text messages and positions on VHF / UHF
@@ -459,34 +469,34 @@ Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/m
 
 ## Meters (17)
 
-- **Modulation quality (MER) meter** - MER meter: modulation, symbol rate, MER, EVM
-- **Carrier frequency accuracy meter** - Frequency meter: offset, ppm, drift, Allan deviation
-- **PTT and duty-cycle logger** - PTT logger: transmissions, lengths, duty cycle
-- **SDR input health meter** - Input health: level, clipping, DC, IQ mismatch
-- **Phase noise meter** - Phase noise: L(f), spurs, jitter
-- **SSB transmitter test meter** - SSB test: carrier, opposite sideband, IMD3/5/7
-- **FM SINAD meter** - FM SINAD: SINAD, THD, deviation
-- **FSK parameter analyser** - FSK analyser: baud, levels, shift, index
-- **Noise figure (Y-factor) meter** - Noise figure: Y-factor, NF for the source ENR
-- **CW keying quality meter** - CW keying: wpm, dah ratio, gaps, weight, rise, chirp
-- **Noise floor logger** - Noise floor: sub-band floors, rises, baseline
-- **Narrowband FM deviation and CTCSS meter** - NFM meter: voice deviation, CTCSS tone and deviation
-- **AFSK (TNC) tone tuner** - AFSK tuner: tones, twist, deviation per burst
-- **Transmitter frequency stability meter** - Tx stability: key-up step, settling, drift, offset
-- **Crest factor (PAPR / CCDF) meter** - PAPR: crest factor and CCDF against Gaussian
-- **Occupied bandwidth meter** - Occupied bandwidth: 99 %, x dB, centre, adjacent power
-- **SDR stream glitch detector** - Glitches: dropped samples, zero runs, repeats, level steps
+- **Modulation quality (MER) meter** - Modulation quality meter: the MER and EVM of a BPSK, QPSK or 8-PSK carrier found blind (symbol rate, order, carrier offset, roll-off), 300 baud to about 40 kBd in the default 250 ksps channel. Hard decisions: below about 8 dB MER the number reads too good. QAM, APSK, FSK and OFDM are not measured. Simulated signals only
+- **Carrier frequency accuracy meter** - Carrier frequency accuracy meter: tune a carrier of a known frequency (a time-signal or broadcast station, a GPS-locked beacon) and read the radio's error in Hz and parts per million, its drift in ppm per hour, the Allan deviation from 1 to 32 s, and steps or loss of the carrier. The reading is the radio's error plus the transmitter's. Simulated signals only
+- **PTT and duty-cycle logger** - PTT and duty-cycle logger for one 12.5 kHz channel: every transmission with its start, length, strength and the gap since the one before; kerchunks (key-ups under half a second), a stuck key after 3 minutes, the duty cycle over the run and the last ten minutes, and the rate per hour. Short fades inside one over do not split it. Simulated signals only
+- **SDR input health meter** - SDR input health meter: the level of the samples that reach the program (RMS, peak, crest factor, dB re full scale), clipping, the DC offset, and the IQ gain and phase mismatch read blind from the samples with the image rejection they cause, with a plain verdict (too low, good, high, overload). Reads this input, not the radio's specification. Simulated signals only
+- **Phase noise meter** - Phase noise meter: the single-sideband phase noise of a carrier (a generator, an oscillator, a beacon) in dBc/Hz at 10 Hz to 100 kHz offsets, the spurs next to it and the integrated jitter, from averaged high-resolution spectra. The radio's own oscillator and noise floor are part of the reading: tuning a good source on a poor SDR measures the SDR. Simulated signals only
+- **SSB transmitter test meter** - SSB transmitter test meter: tune the dial frequency while the transmitter sends one test tone or two: carrier leak, opposite sideband and audio harmonics (one tone), or IMD3, IMD5 and IMD7 under one tone and under PEP (two tones), with the sideband detected. Products under the noise are reported as such. It measures at this radio: use the attenuator to see that the numbers are the transmitter's. Simulated signals only
+- **FM SINAD meter** - FM SINAD meter: a carrier modulated with a test tone (1 kHz) read through the radio: SINAD in 300 - 3000 Hz (flat weighting), THD, peak deviation and carrier offset, with the 12 dB SINAD crossing logged. Measures the transmitter, the path and this SDR together; FM thresholding makes it fall faster than theory under about 10 dB carrier to noise. Simulated signals only
+- **FSK parameter analyser** - FSK parameter analyser for an unknown FSK or GFSK signal: the symbol rate, 2 or 4 levels, the shift, the modulation index (MSK is 0.5), the centre frequency and the eye quality, to know which decoder to try and with what settings. A plain FM discriminator in the whole channel: needs a clean signal (about 18 dB over the noise in 50 kHz for 9600 Bd). Does not decode. Simulated signals only
+- **Noise figure (Y-factor) meter** - Noise figure (Y-factor) meter: switch a noise source on and off in front of the receiver and read the step in the middle 200 kHz of the capture: Y in dB, and the receiver noise figure NF = ENR - 10 log(Y - 1) for the common source values (ENR 5, 6.5, 15, 25 dB; read the line for your source). Needs fixed gain (no AGC) and only noise in the band. Simulated signals only
+- **CW keying quality meter** - CW keying quality meter for a keyed carrier within 1.5 kHz of the tuned frequency: speed in wpm (PARIS), dit and dah lengths and their ratio (ideal 3), element, character and word gaps as multiples of the dit, weight, dit scatter (keyer or hand), rise and fall times of the edges (key clicks) and chirp. Rise times under about 1.5 ms read 1.5 ms. Does not copy the text. Simulated signals only
+- **Noise floor logger** - Noise floor logger for a wide capture: the noise floor in 16 sub-bands, once a second, over hours (the median bin power, so narrow signals do not count), with the 10th, 50th and 90th percentiles, a baseline from the last ten minutes, and rows when a sub-band rises 3 dB or more for 3 s (a switching supply, an inverter, an LED lamp, a neighbour) and when it falls back; a gain change that moves every sub-band is logged as one whole-band row. Relative dB, not calibrated. Simulated signals only
+- **Narrowband FM deviation and CTCSS meter** - Narrowband FM deviation and CTCSS meter for two-way radio: the voice peak deviation (300 - 3000 Hz), the CTCSS tone (frequency, nearest of the 50 standard tones, deviation in Hz and as a share of 2.5 and 5 kHz), the carrier offset, and over-deviation events over 2.5 and 5 kHz. DCS is not measured. Not a type-approval instrument. Simulated signals only
+- **AFSK (TNC) tone tuner** - AFSK tone tuner for 1200 baud packet (Bell 202, APRS, AX.25) on FM: for each burst the mark and space tones (error against 1200 and 2200 Hz), the twist (space over mark, dB), the peak deviation (3 kHz is the usual aim on 25 kHz), the length and the gap before it, for setting a TNC or a radio's data input level. Does not decode the packets. Simulated signals only
+- **Transmitter frequency stability meter** - Transmitter frequency stability meter for one channel: for every transmission of a second or more the frequency at the start and at the end, the key-up step, the settling time, the drift in Hz per second and the mean offset in Hz and ppm, to see a transmitter warm up and drift. Best with a carrier, a tone or a quiet transmission (speech skews single readings). Simulated signals only
+- **Crest factor (PAPR / CCDF) meter** - Crest factor meter: the distribution of the instantaneous power of the captured signal against its mean: crest factor, and the levels exceeded 10, 1, 0.1 and 0.01 percent of the time (CCDF), with Gaussian theory beside them (3.6, 6.6, 8.4, 9.6 dB) to tell OFDM or multi-carrier (Gaussian), single-carrier PSK, constant-envelope FM or FSK, clipped or impulsive signals. Includes the radio's own noise and limits. Simulated signals only
+- **Occupied bandwidth meter** - Occupied bandwidth meter (ITU-R SM.328): for the strongest signal of a wide capture, the 99 percent occupied bandwidth, the bandwidths at 3, 6, 20 and 26 dB below the peak, the centre against the tuned frequency, the signal to noise ratio and the adjacent and alternate power (dB under the signal, bands as wide as the signal at 1.25 and 2.5 bandwidths). What arrives at this radio, noise and neighbours included. Simulated signals only
+- **SDR stream glitch detector** - SDR stream glitch detector, for debugging a radio link or a driver: dropped and repeated samples (a phase step of the strongest steady tone, with the number of samples), runs of zero samples, a block sent twice, and level steps of 1 dB or more (an AGC or gain change), each with its time. A drop cannot be seen without a steady tone 20 dB over the noise. Simulated signals only
 
 ## Interference Hunting (8)
 
-- **Power-line noise locator** - Noise locator: impulse rate, repetition, level
-- **Spectrum occupancy monitor** - Occupancy: busy channels, duty cycle, transmissions
-- **Intermodulation finder** - Intermod finder: products of strong signals and their verdict
-- **Spur and image finder** - Spur finder: DC spike, images, harmonics, fixed spurs
-- **Frequency-hopper analyser** - Hopper analyser: hop rate, channels, spacing, dwell
-- **Persistent carrier (birdie) finder** - Birdie finder: persistent carriers, level, drift
-- **Burst finder** - Burst finder: frequency, length, bandwidth, repetition
-- **Spectral kurtosis RFI finder** - Spectral kurtosis: clean share, pulsed and steady regions
+- **Power-line noise locator** - Power-line and impulse noise analyser: finds the impulses in a band and measures their rate and level, and tells a repetition at twice the mains frequency (100 / 120 Hz, an arcing insulator or a faulty lamp) from a half-wave one (50 / 60 Hz), a steady switching supply and random static. For hunting the source of interference with an antenna in hand. Simulated signals only
+- **Spectrum occupancy monitor** - Spectrum occupancy monitor: the whole captured span in 25 kHz channels, judged busy or idle every 10 ms against a noise floor that follows the quietest channels. Per channel the share of the time it was busy, the number of transmissions and the longest one; the band occupancy; every finished transmission is listed with its length and strength. What this radio hears in this place. Simulated signals only
+- **Intermodulation finder** - Intermodulation finder for a wide capture: finds the strong signals and the peaks at 2 f1 - f2, 2 f2 - f1 and f2 - f1, and tests whether such a peak follows the law of a product as the signals fade (it moves 2 dB per dB of f1 and 1 dB per dB of f2 for a third-order product) or is a transmitter of its own. With steady signals it says it cannot tell. Simulated signals only
+- **Spur and image finder** - Spur and image finder for your own SDR: the DC spike, the mirror image of each strong signal at -f (image rejection in dB and the gain or phase mismatch it implies), second and third harmonics folded into the span, and steady spurs at multiples of fs / 16. A peak counts as an image only if it follows the signal; steady signals give "cannot tell". Simulated signals only
+- **Frequency-hopper analyser** - Frequency-hopper analyser for a wide capture: the hop rate, dwell and guard time, the number of channels, their spacing and the span of one hopper (the strongest narrow signal), from at least 40 dwells on 3 channels. Needs a clear signal (about 12 dB over the noise in 25 kHz); channels closer than about 1.5 bins (fs / 256) are not told apart. Does not follow the sequence. Simulated signals only
+- **Persistent carrier (birdie) finder** - Persistent carrier finder for a wide capture: the narrow, steady carriers (birdies, spurs, switching supplies, a neighbour's equipment) present most of the time, with frequency to a few Hz, level, drift in Hz per minute, scatter, and whether each is a bare carrier or something modulated. A new and a vanished carrier are logged. It lists; it does not name the source. Simulated signals only
+- **Burst finder** - Burst finder for a wide capture: every short transmission wherever it is in the span, with frequency, length, bandwidth (narrow or wide) and level, many at once; bursts at one frequency that repeat with a steady spacing (a telemetry sensor, a key fob, a beacon) are reported as repeating every T s. Needs about 14 dB over the noise in a bin of fs / 256. Lists and times; does not decode. Simulated signals only
+- **Spectral kurtosis RFI finder** - Spectral kurtosis RFI finder (the estimator used in radio astronomy) for a wide capture: which frequencies hold something that is not Gaussian noise, and whether it is a steady carrier (SK under 1) or pulsed (SK over 1: radar, TDMA bursts, arcing, switching supplies), with the share of the band that is clean and the share of frames at full power for pulsed ones. Lists and classifies; does not say what the source is. Simulated signals only
 
 ## Plugins (1)
 

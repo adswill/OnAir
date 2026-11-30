@@ -3,6 +3,7 @@
 
 // Packet layers of the RC and mesh links: known answers (values from the upstream sources), self-consistency, damage.
 #include "dect2/rclink/rc_proto.h"
+#include "dect2/rclink/rc_trend.h"
 #include <cmath>
 #include <cstring>
 #include <cstdio>
@@ -130,5 +131,37 @@ int main() {
     std::vector<uint8_t> a = {0x31, 1, 2, 3}, b = {0x31, 4, 5}, pkt;
     CHECK(!rnodeUnframe(a.data(), a.size(), st, pkt), "first half is not a packet");
     CHECK(rnodeUnframe(b.data(), b.size(), st, pkt) && pkt.size() == 5 && pkt[3] == 4, "split packet");
+    // ---- MAVLink battery and relative altitude (SYS_STATUS, GLOBAL_POSITION_INT)
+    {
+        std::vector<uint8_t> sys(31, 0);
+        sys[14] = 0x10; sys[15] = 0x2A;                       // voltage_battery 10768 mV
+        const auto fv = mavlinkFrame(1, 1, 7, 1, 1, sys);
+        auto vs = mavlinkScan(fv.data(), fv.size());
+        CHECK(!vs.empty() && vs[0].hasVolt && std::fabs(vs[0].voltV - 10.768) < 1e-6, "SYS_STATUS battery voltage");
+        std::vector<uint8_t> gp(28, 0);
+        gp[16] = 0x39; gp[17] = 0x30;                         // relative_alt 12345 mm
+        const auto fg = mavlinkFrame(1, 33, 8, 1, 1, gp);
+        auto gs = mavlinkScan(fg.data(), fg.size());
+        CHECK(!gs.empty() && gs[0].hasAlt && std::fabs(gs[0].relAltM - 12.345) < 1e-6, "GLOBAL_POSITION_INT relative altitude");
+    }
+    // ---- trends: the series keeps its window and its minimum gap; a rate counts events per whole second and forgets old seconds
+    {
+        TrendSeries ts(10, 0.5);
+        for (int i = 0; i < 120; i++) ts.add(i * 0.25, (float)i);   // a point every 0.5 s, the last one takes the value of the last sample
+        CHECK(ts.size() == 21, "trend window keeps 21 points, got %zu", ts.size());
+        CHECK(ts.values().back() == 119.f, "trend keeps the newest value of a gap");
+        ts.add(5.0, 1.f);                                     // time went back: a new capture
+        CHECK(ts.size() == 1, "trend restarts when time goes back");
+        RateRing r(5);
+        r.count(0.2); r.count(0.7); r.count(1.5); r.count(1.6); r.count(1.6, 3);
+        const auto s1 = r.series(2.3);                        // last complete second 1: 2 in second 0, 5 in second 1
+        CHECK(s1.size() == 5 && s1[3] == 2.f && s1[4] == 5.f && s1[0] == 0.f, "rate bins of the last complete seconds");
+        r.count(7.0);                                         // seconds 2..6 are empty, and the old bins are gone
+        const auto s2 = r.series(7.5);
+        CHECK(s2[0] == 0.f && s2[4] == 0.f && s2[3] == 0.f, "rate forgets seconds older than the window");
+        r.count(7.1);
+        const auto s3 = r.series(8.5);
+        CHECK(s3[4] == 2.f, "rate counts the newest second");
+    }
     return testSummary("rclink_proto");
 }

@@ -292,7 +292,7 @@ static bool interpolateGapSoftware(const VideoFrame& A, const VideoFrame& B, int
 
 
 
-#ifndef __APPLE__
+#if !defined(__APPLE__) || defined(DECT2_IOS)
 bool appleInterpolationAvailable() { return false; }
 bool interpolateGapApple(const VideoFrame&, const VideoFrame&, int, std::vector<std::shared_ptr<VideoFrame>>&) { return false; }
 #endif

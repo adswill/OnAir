@@ -3,6 +3,7 @@
 
 // CATS receiver and test signal (see cats_rx.h). The packet format is in cats.h.
 #include "dect2/cats/cats_rx.h"
+#include "dect2/net/felinet.h"
 #include "dect2/cats/cats.h"
 #include "dect2/cats/cats_tel.h"
 #include <algorithm>
@@ -107,6 +108,7 @@ struct CatsReceiver::Impl {
             packets.insert(packets.begin(), r);
             if (packets.size() > kCatsPacketsMax) packets.pop_back();
             okTotal++;
+            felinet::submit(p.raw);
             char b[256];
             if (p.hasGps) snprintf(b, sizeof b, "packet from %s-%d: %.5f, %.5f, %.0f m", p.callsign.c_str(), p.ssid, p.lat, p.lon, p.altM);
             else snprintf(b, sizeof b, "packet from %s-%d (%d whiskers)", p.callsign.c_str(), p.ssid, p.whiskers);

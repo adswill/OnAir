@@ -43,7 +43,10 @@ constexpr int kKbdRate = 48000;
 // The text as one burst of audio at kKbdRate, peak 1 (the caller sets the level). cwWpm: CW speed. An empty result and err say why not
 // (nothing to send, too long, a character no mode can send is simply left out).
 std::vector<float> kbdRender(const KbdPreset& p, const std::string& text, double centreHz, double cwWpm, std::string& err);
-double kbdSeconds(const std::vector<float>& audio);   // its length
+double kbdSeconds(const std::vector<float>& audio);
+// Olivia and Contestia bursts start and end with the two edge tones (lowest and highest tone, 1 s, as other Olivia software does); on by default
+void kbdSetEdgeTones(bool on);
+bool kbdEdgeTones();   // its length
 
 // Per-station limit on how much of the time the transmitter may be on: at most maxFraction of the last windowSec seconds.
 class TxDuty {

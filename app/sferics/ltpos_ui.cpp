@@ -6,6 +6,7 @@
 // with sensible settings; the propagation model, the clock figures and the reference are under Advanced in the decoder options.
 #include "app.h"
 #include "adsb/adsb_map.h"
+#include "panels/automation_internal.h"
 #include "dect2/common/time_fmt.h"
 #include "dect2/sferics/ltpos_core.h"
 #include "dect2/sferics/ltpos_rx.h"
@@ -31,6 +32,9 @@ struct State {
     char host[128] = "", key[128] = "", name[32] = "";
     float thrDb = 12.f, sysSigmaUs = 0.f, velocity = 0.9993f, hopKm = 80.f, keepMin = 60.f;
     bool useHw = true, hops = false, serverIsStation = true;
+    bool alarmOn = false;         // strike distance alarm (Settings in the receiver panel); off by default
+    float alarmKm = 30.f;
+    dect2::ltpos::StrikeAlarm alarm;
     std::string applied;
     adsbmap::View map;
 };
@@ -60,6 +64,8 @@ void load() {
     S.useHw = p.getB("ltposHw", true);
     S.hops = p.getB("ltposHops", false);
     S.serverIsStation = p.getB("ltposSrvSt", true);
+    S.alarmOn = p.getB("ltposAlarm", false);
+    S.alarmKm = (float)p.getD("ltposAlarmKm", 30.0);
 }
 
 void save() {
@@ -68,6 +74,7 @@ void save() {
     p.setS("ltposHost", S.host); p.setS("ltposKey", S.key); p.setS("ltposName", S.name);
     p.setD("ltposThr", S.thrDb); p.setD("ltposSysUs", S.sysSigmaUs); p.setD("ltposVf", S.velocity); p.setD("ltposHopKm", S.hopKm); p.setD("ltposKeep", S.keepMin);
     p.setB("ltposHw", S.useHw); p.setB("ltposHops", S.hops); p.setB("ltposSrvSt", S.serverIsStation);
+    p.setB("ltposAlarm", S.alarmOn); p.setD("ltposAlarmKm", S.alarmKm);
     p.flush();
 }
 
@@ -330,6 +337,9 @@ void decoder(App& a, bool&) {
     ImGui::TextDisabled("%s", tr("THRESHOLD")); ImGui::SameLine(0, 5 * gUi);
     ImGui::SetNextItemWidth(std::min(100 * gUi, ImGui::GetContentRegionAvail().x));
     ch |= ImGui::SliderFloat("##ltthr", &S.thrDb, 6.f, 30.f, "%.0f dB");
+    ch |= ImGui::Checkbox(tr("Strike alarm##lt"), &S.alarmOn);
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Plays a sound and sends a notification when a located strike falls within the distance. Strikes without a position fix never count."));
+    if (S.alarmOn) { ImGui::SetNextItemWidth(100 * gUi); ch |= ImGui::SliderFloat(tr("alarm distance##lt"), &S.alarmKm, 5.f, 300.f, "%.0f km"); }
     ImGui::Checkbox(tr("Advanced##lt"), &S.advanced);
     if (S.advanced) {
         ImGui::TextDisabled("%s", tr("REFERENCE"));
@@ -395,6 +405,16 @@ void tick(App& a) {
     if (run && !S.wasRunning) S.applied.clear();
     S.wasRunning = run;
     if (S.applied != sig) { S.applied = sig; a.engine.ltpos().apply(s); }
+    // every frame, on or off, so a strike is judged once; a fixed strike near the station raises the alarm
+    std::vector<dect2::ltpos::AlarmStrike> v;
+    for (const dect2::LtStrikeRow& r : a.rx.ltpos.strikes) v.push_back({r.utcNs, r.lat, r.lon, true});
+    const dect2::ltpos::AlarmHit h = S.alarm.feed(v, S.alarmOn, s.posSet, lat, lon, S.alarmKm, ImGui::GetTime());
+    if (h.fire) {
+        static const char* const kPoints[] = {"N", "NE", "E", "SE", "S", "SW", "W", "NW"};
+        char body[128];
+        snprintf(body, sizeof body, tr("Lightning %.0f km %s"), h.distKm, tr(kPoints[(int)std::floor((h.bearingDeg + 22.5) / 45.0) % 8]));
+        automationapp::alertNow(a, tr("Lightning alarm"), body, true);
+    }
 }
 
 void status(App& a) {

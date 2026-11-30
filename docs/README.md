@@ -85,6 +85,13 @@ The table below is the list of topic pages.
 | [ebicab.md](ebicab.md) | EBICab / Eurobalise | Balise up-link telegrams per SUBSET-036 (needs a user test); EBICab formats not public. |
 | [rpr.md](rpr.md) | Robust Packet (RPR) | HF OFDM packet: carriers, bursts and speed level (physical layer only; the coding is not public; needs a recording). |
 | [cats.md](cats.md) | CATS | Balloon packet radio, 9600 baud 2-FSK: callsign, time, position, altitude, comment (clean packets only; simulated signals). |
+| [crossfire.md](crossfire.md) | TBS Crossfire | 868 / 915 MHz RC link identified from its 150 Hz hop pattern: band, packet rate, hop channels, level (identification only; simulated signals). |
+| [sidewalk.md](sidewalk.md) | Amazon Sidewalk | Sub-GHz 50 kbit/s FSK: beacons and message headers on every 200 kHz channel at once, payloads encrypted (simulated signals). |
+| [p3i.md](p3i.md) | PilotAware P3i | 869.525 MHz 2-FSK traffic awareness: ICAO address, position, altitude, speed and track on a table and map (simulated signals). |
+| [dvbnip.md](dvbnip.md) | DVB-NIP | Native IP over DVB-S2 (ETSI TS 103 876): announcement channel, service lists, files you can save (ROUTE, IPv6 and DASH playback not covered; simulated signals). |
+| [whart.md](whart.md) | WirelessHART | Industrial 2.4 GHz mesh: networks, devices, packet types and advertisements from the headers (payloads encrypted; simulated signals). |
+| [auracast.md](auracast.md) | Auracast | Bluetooth LE Audio broadcasts: names, languages, codec settings, LC3 sound with a library you install (simulated signals). |
+| [lrfhss.md](lrfhss.md) | LR-FHSS | Long-range hopping LoRa uplinks: hop pattern, DevAddr, frame counter, port (payloads encrypted; simulated signals). |
 | [fleetsync.md](fleetsync.md) | Kenwood FleetSync | FleetSync and FleetSync II ID bursts on FM carriers: fleet and unit number (receive only). |
 
 ## Added in 3.0 (not in the table above yet)

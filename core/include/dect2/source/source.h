@@ -191,9 +191,19 @@ struct DeviceInfo {
     bool isAudio() const { return kind == Audio; }
     // a sound card, or a rig (Hamlib) whose own receiver gives the audio: the samples are at the dial, there is no DC spike to tune away from,
     // so a mode's tuneOffsetHz must not move the rig (#358: FT8 on an IC-7300 came out 20 kHz high)
-    bool tunesAtDial() const { return kind == Audio || kind == Hamlib; }
+    // An IQ stream (source_iqstream.cpp) too: its sender has the receiver, so OnAir cannot move it off the dial
+    bool tunesAtDial() const { return kind == Audio || kind == Hamlib || (kind == Native && board == "iqstream"); }
+    // An IQ stream's gain only scales samples that somebody else's receiver took: it changes no noise floor, no overload and no
+    // intermodulation, so nothing that looks for the best gain (auto gain, Optimise gain) has anything to find there
+    bool gainIsDigital() const { return kind == Native && board == "iqstream"; }
     bool network = false;                  // reached over a network link, not USB (set where the name does not say "(network)": a Pluto found by mDNS)
     bool isNetwork() const { return network || name.find(" (network") != std::string::npos; }   // rtl_tcp, SpyServer, KiwiSDR, a Pluto by IP, ...
+};
+
+// A spectrum line that a radio makes itself over the span the engine shows (a KiwiSDR's waterfall: 12 kHz of IQ, but the whole band to look at)
+struct WideLine {
+    std::vector<float> db;   // dB per bin, DC-centred over the radio's sample-rate window around the tuned centre, as many bins as asked
+    uint64_t seq = 0;        // changes with each new line from the radio
 };
 
 class IqSource {
@@ -204,6 +214,8 @@ public:
     virtual bool retune(const TuneSettings& s, std::string& err) = 0; // live changes
     virtual double sampleRate() const = 0;
     virtual bool realtimeHardware() const { return false; }
+    // The radio's own spectrum over [centre - rate/2, centre + rate/2) in `bins` bins, when it has one that shows more than its IQ does (false: use the IQ's)
+    virtual bool wideSpectrum(size_t bins, WideLine& out) { (void)bins; (void)out; return false; }
     virtual std::string statusNote() const { return {}; }   // stream trouble for the status line (overflow counts ...); empty while clean
 };
 
@@ -264,6 +276,9 @@ bool soapySupported();
 // A SoapySDR radio that is not enumerated (a SoapyRemote server the user added) is listed with its ranges unknown (gain 0..0) until it is
 // opened; after a start this fills them from what the radio reported (rate, gain, frequency, settings). True when something changed (#228).
 bool soapyLearnRanges(DeviceInfo& d);
+// Open a SoapySDR radio that is not running, briefly, to learn its ranges and driver settings (getSettingInfo) before the user starts it, so
+// the Radio settings show the driver's own settings (a host, a port, ...) before Play. Nothing is streamed. False when it cannot be opened.
+bool probeSoapyRanges(const DeviceInfo& d);
 // Radios driven by their own libraries when those are installed: RTL-SDR, Airspy, BladeRF, LimeSDR, PlutoSDR, USRP, SDRplay (experimental).
 std::vector<DeviceInfo> listNativeDevices(std::string& err);
 std::unique_ptr<IqSource> makeNativeSource(const DeviceInfo& d);

@@ -212,11 +212,12 @@ private fun Destination(vm: ReceiverViewModel, nav: Navigator, pickFile: () -> U
             Dest.MODES -> ModePickerScreen(vm, onPicked = { nav.navigate(Dest.RECEIVER) }, modifier = Modifier.fillMaxSize())
             Dest.RADIO -> RadioScreen(vm, pickFile, Modifier.fillMaxSize())
             Dest.SETTINGS -> SettingsScreen(
-                vm, onOpenLog = { nav.navigate(Dest.LOG) }, onOpenAbout = { nav.navigate(Dest.ABOUT) }, onOpenCodecs = { nav.navigate(Dest.CODECS) },
+                vm, onOpenLog = { nav.navigate(Dest.LOG) }, onOpenAbout = { nav.navigate(Dest.ABOUT) }, onOpenCodecs = { nav.navigate(Dest.CODECS) }, onOpenFoxHunt = { nav.navigate(Dest.FOXHUNT) },
                 onRunSetup = { vm.restartOnboarding() }, modifier = Modifier.fillMaxSize(),
             )
             Dest.LOG -> Secondary(stringResource(R.string.log_title), nav) { LogScreen(vm, it) }
             Dest.ABOUT -> Secondary(stringResource(R.string.about_title), nav) { AboutScreen(vm, it) }
+            Dest.FOXHUNT -> Secondary(stringResource(R.string.fox_title), nav) { io.github.adswill.onair.ui.panels.walkdf.FoxHuntScreen(vm, it) }
             Dest.CODECS -> Secondary(stringResource(R.string.codecs_title), nav) { io.github.adswill.onair.ui.settings.CodecsScreen(vm, it) }
         }
     }

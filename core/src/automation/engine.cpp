@@ -406,8 +406,19 @@ void Engine::setAnalyser(std::function<void(const Event&)> f, FamilyMask familyM
     analyseMask_.store(analyse_ ? familyMask : 0);
 }
 
+void Engine::setTrigger(std::function<void(const Event&)> f, FamilyMask familyMask) {
+    std::lock_guard<std::mutex> lk(triggerMu_);
+    trigger_ = std::move(f);
+    triggerMask_.store(trigger_ ? familyMask : 0);
+}
+
 void Engine::submit(Event&& ev) {
     const int fam = familyOf(ev.type);
+    if (fam >= 0 && (triggerMask_.load(std::memory_order_relaxed) >> fam & 1)) {
+        std::function<void(const Event&)> t;
+        { std::lock_guard<std::mutex> lk(triggerMu_); t = trigger_; }
+        if (t) t(ev);
+    }
     if (fam >= 0 && (analyseMask_.load(std::memory_order_relaxed) >> fam & 1)) {
         std::function<void(const Event&)> t;
         { std::lock_guard<std::mutex> lk(analyseMu_); t = analyse_; }

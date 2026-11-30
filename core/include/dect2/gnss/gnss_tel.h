@@ -162,6 +162,13 @@ struct GnssFix {
     uint32_t fixCount = 0;                           // fixes since the start
     double speedMps = 0, courseDeg = 0;              // from the Doppler of the tracked satellites when there are enough, else 0
     bool hasVelocity = false;
+    double vertSpeedMps = 0;                         // up positive, same source
+    double velEnuMps[3] = {0, 0, 0};                 // east, north, up
+    double velSigmaMps = 0;                          // 1-sigma of the horizontal velocity
+    int velSats = 0;                                 // satellites in the velocity solution
+    bool kalmanUsed = false;                         // latDeg/lonDeg/heightM/ecef and the velocity are the Kalman filter's; the plain* fields are the least-squares ones
+    double plainLatDeg = 0, plainLonDeg = 0, plainHeightM = 0;
+    double plainSpeedMps = 0, plainCourseDeg = 0, plainVertSpeedMps = 0;
 };
 
 // ---------------------------------------------------------------- interference and spoofing monitor (gnss_interf.h makes these)

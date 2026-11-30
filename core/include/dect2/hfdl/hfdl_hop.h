@@ -24,6 +24,13 @@ const std::vector<HfdlBand>& hfdlBands();               // the eight common HFDL
 int hfdlBandOfKhz(int khz);                             // index, -1 outside every band
 int hfdlBandOfMhz(double mhz);                          // the band whose range holds mhz (centre +- 0.1 MHz also counts), -1 none
 
+// Whether the automatic band choice (hop mode 1 or 2) runs. Whole span (decode every channel in the capture) does not stop it: a capture
+// narrower than the HF range (an RSP1B's 8 to 19 MHz) still has to be moved to the band that works. Whole span is on by default, so
+// stopping the hop there left "Find a working band" and "Busiest band" doing nothing (#685).
+inline bool hfdlHopRuns(int hopMode, bool liveHfdl, bool secondReceiverDrawing, bool /*wholeSpan*/) {
+    return hopMode != 0 && liveHfdl && !secondReceiverDrawing;
+}
+
 class HfdlBandHopper {
 public:
     struct Config {

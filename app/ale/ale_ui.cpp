@@ -6,8 +6,12 @@
 // every word decoded (type, characters, vote and Golay errors).
 #include "dect2/common/time_fmt.h"
 #include "app.h"
+#include "dect2/common/diag.h"
+#include "ui/kit/mode_export_ui.h"
+#include "dect2/export/mode_exports.h"
 #include "dect2/ale/ale_proto.h"
 #include "dect2/ale/ale_rx.h"
+#include "dect2/ale/ale_channels.h"
 #include "dect2/ale/ale_tel.h"
 #include "dect2/ale/ale_lqa.h"
 #include "../hfbeacon/hfprop_ui.h"
@@ -31,6 +35,10 @@ struct State {
     int demod = dect2::HfDemodAuto;      // the front end's demodulator (HfDemod)
     char nets[128] = "";
     std::string pushedNets = "\x01";
+    std::vector<dect2::AleChannel> chans;   // the user's channel list, in scan order
+    bool chansOn = false;                   // the channel editor window
+    char addKhz[16] = "", addLabel[40] = "";
+    std::string addErr;
 };
 State S;
 
@@ -43,6 +51,73 @@ void load() {
     S.demod = hfDemodLoad("aleDemod");
     const std::string n = plat::prefs().getS("aleNets", "");
     snprintf(S.nets, sizeof S.nets, "%s", n.c_str());
+    const std::string ch = plat::prefs().getS("aleChans", "");
+    S.chans = ch.empty() ? dect2::aleDefaultChannels() : dect2::aleChannelsDecode(ch);   // an empty saved list stays empty
+    dect2::aleSetChannels(S.chans);
+}
+
+// Saves the list and hands it to the receiver. Reset saves nothing, so the built-in list comes back on the next start.
+void saveChannels(bool asDefault) {
+    dect2::aleSetChannels(S.chans);
+    plat::Prefs& d = plat::prefs();
+    d.setS("aleChans", asDefault ? std::string() : dect2::aleChannelsEncode(S.chans));
+    d.flush();
+}
+
+// The channel editor: enable, edit frequency (kHz) and label, reorder (the scan order), remove, add, reset.
+void channelEditor() {
+    if (!S.chansOn) return;
+    firstWindowSize(520 * gUi, 380 * gUi);
+    if (!ImGui::Begin(trw("ALE channels##alechans"), &S.chansOn)) { ImGui::End(); return; }
+    ImGui::TextDisabled("%s", tr("The scan visits the enabled channels from the top down. Frequencies are the upper sideband dial, in kHz."));
+    bool changed = false;
+    int move = -1, dir = 0, del = -1;
+    if (ImGui::BeginTable("##alech", 5, ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit)) {
+        ImGui::TableSetupColumn(tr("On")); ImGui::TableSetupColumn(tr("kHz")); ImGui::TableSetupColumn(tr("Label"), ImGuiTableColumnFlags_WidthStretch);
+        ImGui::TableSetupColumn(tr("Order")); ImGui::TableSetupColumn(tr("Remove"));
+        ImGui::TableHeadersRow();
+        for (size_t i = 0; i < S.chans.size(); i++) {
+            dect2::AleChannel& c = S.chans[i];
+            ImGui::PushID((int)i);
+            ImGui::TableNextRow();
+            ImGui::TableNextColumn();
+            if (ImGui::Checkbox("##on", &c.on)) changed = true;
+            ImGui::TableNextColumn();
+            char kb[24]; snprintf(kb, sizeof kb, "%.3f", c.khz);
+            ImGui::SetNextItemWidth(90 * gUi);
+            ImGui::InputText("##khz", kb, sizeof kb, ImGuiInputTextFlags_CharsDecimal);
+            if (ImGui::IsItemDeactivatedAfterEdit()) { const double v = atof(kb); if (dect2::aleValidKhz(v)) { c.khz = v; changed = true; } }
+            ImGui::TableNextColumn();
+            char lb[40]; snprintf(lb, sizeof lb, "%s", c.label.c_str());
+            ImGui::SetNextItemWidth(-1);
+            if (ImGui::InputText("##lbl", lb, sizeof lb)) { c.label = lb; changed = true; }
+            ImGui::TableNextColumn();
+            if (ImGui::SmallButton(tr("Up"))) { move = (int)i; dir = -1; }
+            ImGui::SameLine();
+            if (ImGui::SmallButton(tr("Down"))) { move = (int)i; dir = 1; }
+            ImGui::TableNextColumn();
+            if (ImGui::SmallButton(tr("Remove"))) del = (int)i;
+            ImGui::PopID();
+        }
+        ImGui::EndTable();
+    }
+    if (move >= 0) { dect2::aleMoveChannel(S.chans, (size_t)move, dir); changed = true; }
+    if (del >= 0) { S.chans.erase(S.chans.begin() + del); changed = true; }
+    ImGui::Separator();
+    ImGui::SetNextItemWidth(90 * gUi);
+    ImGui::InputTextWithHint("##addkhz", tr("kHz"), S.addKhz, sizeof S.addKhz, ImGuiInputTextFlags_CharsDecimal);
+    ImGui::SameLine();
+    ImGui::SetNextItemWidth(170 * gUi);
+    ImGui::InputTextWithHint("##addlbl", tr("Label"), S.addLabel, sizeof S.addLabel);
+    ImGui::SameLine();
+    if (ImGui::Button(tr("Add##alech"))) {
+        if (dect2::aleAddChannel(S.chans, atof(S.addKhz), S.addLabel)) { S.addErr.clear(); S.addKhz[0] = 0; S.addLabel[0] = 0; changed = true; }
+        else S.addErr = tr("Not an ALE channel: 1500 to 30000 kHz.");
+    }
+    if (!S.addErr.empty()) ImGui::TextDisabled("%s", S.addErr.c_str());
+    if (ImGui::Button(tr("Reset to defaults##alech"))) { S.chans = dect2::aleDefaultChannels(); saveChannels(true); }
+    else if (changed) saveChannels(false);
+    ImGui::End();
 }
 
 void utcText(double t, char* out, size_t n) {
@@ -71,17 +146,22 @@ ImVec4 typeColour(const std::string& t) {
 void presets(App& a) {
     ImGui::AlignTextToFramePadding();
     ImGui::TextDisabled("Channel"); flowNext(6 * gUi);
-    int n = 0;
-    const dect2::AlePreset* p = dect2::alePresets(n);
-    for (int i = 0; i < n; i++) {
-        const bool here = std::fabs(a.freqMhz - p[i].mhz) < 0.002;
+    for (size_t i = 0; i < S.chans.size(); i++) {   // the enabled channels of the user's list, in scan order
+        const dect2::AleChannel& c = S.chans[i];
+        if (!c.on) continue;
+        const double mhz = c.khz / 1000.0;
+        const bool here = std::fabs(a.freqMhz - mhz) < 0.002;
         if (here) ImGui::PushStyleColor(ImGuiCol_Button, pal::accent(0.45f));
-        char b[40]; snprintf(b, sizeof b, "%.3f##alep%d", p[i].mhz, i);
-        if (ImGui::Button(b)) tuneFreq(a, p[i].mhz);
+        char b[40]; snprintf(b, sizeof b, "%.3f##alep%d", mhz, (int)i);
+        if (ImGui::Button(b)) tuneFreq(a, mhz);
         if (here) ImGui::PopStyleColor();
-        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s ALE channel, %.3f MHz dial (upper sideband)", p[i].name, p[i].mhz);
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s, %.3f MHz dial (upper sideband)", c.label.empty() ? tr("ALE channel") : c.label.c_str(), mhz);
         flowNext(4 * gUi);
     }
+    if (ImGui::SmallButton(tr("Channels...##alechans"))) S.chansOn = !S.chansOn;
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Add, remove, reorder and enable the channels the scan visits. Reset to defaults restores the built-in list."));
+    flowNext(8 * gUi);
+    channelEditor();
     ImGui::TextDisabled("|"); flowNext(8 * gUi);
     ImGui::AlignTextToFramePadding();
     ImGui::TextDisabled("Nets"); flowNext(4 * gUi);
@@ -92,6 +172,14 @@ void presets(App& a) {
     listenControls(a, S.listen, "aleListen", "ale", "Play the sideband (dial + 200 Hz to 3.8 kHz) on the sound card; decoding is the same either way");
     flowNext(8 * gUi);
     if (ImGui::Button("Clear##ale")) a.engine.ale().clearLog();
+    {
+        static std::string note;
+        flowNext(6 * gUi);
+        if (kit::exportButton("Save calls CSV...", "The call and sounding log as a table", "ale-calls", ".csv", [&] { return dect2::xport::toCsv(dect2::xport::aleEventsTable(a.rx.ale.events)); }, note) < 0) DIAG(481209, "The ALE call log could not be written (%s).", note.c_str());
+        flowNext(4 * gUi);
+        if (kit::exportButton("Stations CSV...", "The stations heard as a table", "ale-stations", ".csv", [&] { return dect2::xport::toCsv(dect2::xport::aleStationsTable(a.rx.ale.stations)); }, note) < 0) DIAG(481213, "The ALE station list could not be written (%s).", note.c_str());
+        if (!note.empty()) { flowNext(6 * gUi); ImGui::TextDisabled("%s", note.c_str()); }
+    }
     flowEnd();
 }
 

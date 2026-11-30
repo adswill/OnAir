@@ -42,6 +42,17 @@ public:
             auto q = [&](double f) { return v[std::min(v.size() - 1, (size_t)(f * (double)v.size()))]; };
             t.facts.push_back({fmt("sub-band %d, %s", b + 1, f(bandCentre(b)).c_str()), fmt("now %.1f dB, baseline %.1f, 10 / 50 / 90 %% over %.0f min: %.1f / %.1f / %.1f dB%s", x.h.back(), baseline(x), (double)v.size() / 60.0, q(0.1), q(0.5), q(0.9), x.rising ? ", RAISED" : "")});
         }
+        // noise floor over time x band: one line per sub-band, the last 10 minutes, at most 120 points each (time is seconds before now)
+        X40Plot np; np.title = "Noise floor per sub-band"; np.xLabel = "time before now"; np.xUnit = "s"; np.yLabel = "noise floor"; np.yUnit = "dB re full scale";
+        for (int b = 0; b < kBands; b++) {
+            const Band& x = bands_[b]; if (x.h.size() < 2) continue;
+            const size_t n = std::min<size_t>(x.h.size(), (size_t)kBaseSec), step = std::max<size_t>(1, n / 120);
+            X40PlotSeries sr; sr.name = f(bandCentre(b));
+            for (size_t k = 0; k < n; k += step) sr.pts.push_back({-(double)k, (double)x.h[x.h.size() - 1 - k]});   // newest first, so the last point is "now"
+            std::reverse(sr.pts.begin(), sr.pts.end());
+            np.series.push_back(std::move(sr));
+        }
+        if (!np.series.empty()) t.plots.push_back(std::move(np));
         t.facts.push_back({"note", "relative numbers (dB re full scale), not calibrated; a gain change moves all sub-bands"});
     }
 private:

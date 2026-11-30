@@ -3,6 +3,7 @@
 
 // The signal's own options in step 2 of the transmit panel: what to say (callsign, text, IDs), where the audio / video / file comes from, and the standard's
 // own choices, one block per kind of signal (TxPayloadKind). Empty fields fall back to the mode's demo signal; nothing here limits what is typed.
+#include "../ui/kit/kit.h"
 #include "tx_state.h"
 #include "dect2/mesh/mesh_tx.h"
 #include "dect2/fm/rds_live.h"
@@ -210,7 +211,8 @@ void audioSourceRow(TxUi& s, bool running) {
     }
     if (running) {
         const float pk = s.session.stats().audioPeak;
-        ImGui::ProgressBar(pk, ImVec2(220 * gUi, 0), tr("Mic level"));
+        if (kit::dialsOn()) { kit::DialSpec d; d.warnAt = 0.7f; d.errorAt = 0.95f; d.text = tr("Mic level"); kit::dial("##miclevel", pk, ImVec2(220 * gUi, 0), d); }
+        else ImGui::ProgressBar(pk, ImVec2(220 * gUi, 0), tr("Mic level"));
     }
     // the keypad where the audio goes out as analog voice (NFM / AM / SSB); broadcast FM and the vocoders do not carry it
     if (s.modeId != "fm" && (s.analogVoice || s.modeId == "airband" || s.modeId == "qo100")) dtmfKeypadRow(running);

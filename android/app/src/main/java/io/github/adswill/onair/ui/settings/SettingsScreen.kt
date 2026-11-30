@@ -60,17 +60,33 @@ class SettingItem(val group: Int, val title: String, val keywords: String, val c
     fun matches(q: String): Boolean = q.isBlank() || title.contains(q, true) || keywords.contains(q, true)
 }
 
+/** One lazy-list row of the Settings screen: a group header (item == null) or the setting at index `item` of the shown list. */
+class SettingsRow(val key: String, val group: Int, val item: Int?)
+
+object SettingsLayout {
+    /** Rows for settings with the given groups: stable-sorted by group so each group has one header; keys are unique by construction. */
+    fun rows(groups: List<Int>): List<SettingsRow> {
+        val out = ArrayList<SettingsRow>()
+        var last = Int.MIN_VALUE
+        for (i in groups.indices.sortedBy { groups[it] }) {
+            if (groups[i] != last) { last = groups[i]; out += SettingsRow("g$last", last, null) }
+            out += SettingsRow("s$i", groups[i], i)
+        }
+        return out
+    }
+}
+
 /**
  * Settings, grouped like the desktop's Settings window (Display, Tuning, Mode list, Sound, Accessibility, Privacy, Help) and
  * searchable: the search box keeps every setting whose title or keywords contain the text. Radio and tuner settings are on the
  * Radio screen, next to the source they belong to.
  */
 @Composable
-fun SettingsScreen(vm: ReceiverViewModel, onOpenLog: () -> Unit, onOpenAbout: () -> Unit, onRunSetup: () -> Unit, modifier: Modifier = Modifier, onOpenCodecs: () -> Unit = {}) {
+fun SettingsScreen(vm: ReceiverViewModel, onOpenLog: () -> Unit, onOpenAbout: () -> Unit, onRunSetup: () -> Unit, modifier: Modifier = Modifier, onOpenCodecs: () -> Unit = {}, onOpenFoxHunt: () -> Unit = {}) {
     val s by vm.settings.collectAsStateWithLifecycle()
     val ui by vm.ui.collectAsStateWithLifecycle()
     val actions = remember(vm) { vmSettingsActions(vm) }
-    SettingsContent(s, ui, actions, onOpenLog, onOpenAbout, onRunSetup, modifier, onOpenCodecs)
+    SettingsContent(s, ui, actions, onOpenLog, onOpenAbout, onRunSetup, modifier, onOpenCodecs, onOpenFoxHunt)
 }
 
 /** What the settings screen changes; the view model in the app, a no-op in previews. */
@@ -104,7 +120,7 @@ private fun vmSettingsActions(vm: ReceiverViewModel) = object : SettingsActions 
 @Composable
 fun SettingsContent(
     s: Settings, ui: UiPrefs, vm: SettingsActions, onOpenLog: () -> Unit, onOpenAbout: () -> Unit, onRunSetup: () -> Unit,
-    modifier: Modifier = Modifier, onOpenCodecs: () -> Unit = {},
+    modifier: Modifier = Modifier, onOpenCodecs: () -> Unit = {}, onOpenFoxHunt: () -> Unit = {},
 ) {
     val p = LocalPalette.current
     var query by rememberSaveable { mutableStateOf("") }
@@ -178,7 +194,9 @@ fun SettingsContent(
         SettingItem(5, stringResource(R.string.map_tiles), "map tiles online openstreetmap privacy") {
             Dropdown(consent, s.mapConsent.coerceIn(0, 2), { vm.setMapConsent(it) }, label = stringResource(R.string.map_tiles))
         },
+        SettingItem(2, stringResource(R.string.fox_title), "fox hunt find transmitter locate direction finding walk gps compass beep") { LinkRow(OnAirIcons.Target, stringResource(R.string.fox_title), onOpenFoxHunt) },
         SettingItem(6, stringResource(R.string.run_setup), "setup wizard first run lessons help") { LinkRow(OnAirIcons.Glyph, stringResource(R.string.run_setup), onRunSetup) },
+        SettingItem(3, stringResource(R.string.watch_title), "watch smartwatch wear alerts notification watch list aircraft ship pager call sign") { WatchSettings(s) },
         SettingItem(6, stringResource(R.string.update_title), "update upgrade version apk download install mirror github china check") { UpdateSettings(s) },
         SettingItem(6, stringResource(R.string.verbose_log), "verbose logging debug usb diagnostics advanced") {
             SwitchRow(stringResource(R.string.verbose_log), s.verboseLog, vm::setVerbose, help = stringResource(R.string.verbose_log_help))
@@ -194,14 +212,10 @@ fun SettingsContent(
         }
         if (shown.isEmpty()) Text(stringResource(R.string.no_settings_match), Modifier.padding(16.dp), color = p.muted, fontFamily = LocalTextFamily.current)
         LazyColumn(Modifier.fillMaxSize().padding(horizontal = 12.dp)) {
-            var last = -1
-            for (si in shown) {
-                if (si.group != last) {
-                    val g = si.group
-                    item(key = "g$g") { GroupHeader(groups[g], p.series.getOrElse(g) { p.accent }) }
-                    last = g
-                }
-                item(key = "s" + si.group + si.title) { si.content() }
+            for (row in SettingsLayout.rows(shown.map { it.group })) {
+                val si = row.item
+                if (si == null) item(key = row.key) { GroupHeader(groups[row.group], p.series.getOrElse(row.group) { p.accent }) }
+                else item(key = row.key) { shown[si].content() }
             }
             item { Spacer(Modifier.height(24.dp)) }
         }

@@ -3,22 +3,65 @@
 
 // The screens of the 4.0 signal modes (families 881 - 885, docs/X40-4.0.md): one table of what was decoded, one Receiver page. One click: the mode tunes and needs no settings.
 #include "app.h"
+#include "dect2/common/diag.h"
+#include "ui/kit/mode_export_ui.h"
+#include "dect2/export/mode_exports.h"
 #include "dect2/x40/x40_rx.h"
 #include "dect2/x40/x40_tel.h"
+#include "dect2/common/diag.h"
 #include "dect2/x40/stl_cfg.h"
+#include "dect2/x40/fskmodem_cfg.h"
 #include "dect2/x40/scada_proto.h"
 #include "../ism/ook_scatter_ui.h"
+#include "ui/theme.h"
 #include <algorithm>
 #include <cstdio>
 #include <string>
+
+bool notchAdd(App& a, double rfHz);
+
+// A row with a frequency: a click tunes the radio there and listens (the table is shown while the mode is live)
+static void x40TuneRow(App& a, const dect2::X40Row& r) {
+    const double mhz = (radioCenterMhz(a) * 1e6 + r.hz) / 1e6;
+    a.freqMhz = mhz;
+    if (a.engine.running()) { a.tune.centerHz = mhz * 1e6; a.engine.retune(a.tune); }
+    else startReceiver(a);
+}
 
 void scadaTab(App& a);    // scada_ui.cpp: SCADA radio telemetry, the Messages and Devices tabs
 void scadaList(App& a);
 
 namespace {
 
+using dect2::X40Plot;
 using dect2::X40Row;
 using dect2::X40Telemetry;
+
+// The one plot helper of the measurement tools: every X40Plot (noise floor per band, Allan deviation, phase noise) is drawn here from the same data,
+// with the axis labels and units it carries, log axes if it asks, and the accent colour (several series fade by their order).
+void x40PlotDraw(const X40Plot& p, int id) {
+    char lbl[96];
+    ImGui::PushID(id);
+    ImGui::TextDisabled("%s", tr(p.title.c_str()));
+    if (plt::BeginPlot("##x40plot", ImVec2(-1, 150 * gUi), plt::Flags_NoLegend)) {
+        auto lab = [&](const std::string& l, const std::string& u, char* o) { snprintf(o, 96, u.empty() ? "%s" : "%s (%s)", tr(l.c_str()), tr(u.c_str())); };
+        char xl[96]; lab(p.xLabel, p.xUnit, xl); lab(p.yLabel, p.yUnit, lbl);
+        plt::SetupAxes(xl, lbl, plt::AxisFlags_AutoFit, plt::AxisFlags_AutoFit);
+        if (p.logX) plt::SetupAxisScale(plt::X1, plt::Scale_Log10);
+        if (p.logY) plt::SetupAxisScale(plt::Y1, plt::Scale_Log10);
+        const int n = (int)p.series.size();
+        for (int i = 0; i < n; i++) {
+            const auto& pts = p.series[(size_t)i].pts;
+            std::vector<double> xs(pts.size()), ys(pts.size());
+            for (size_t k = 0; k < pts.size(); k++) { xs[k] = pts[k].first; ys[k] = pts[k].second; }
+            plt::Spec sp; sp.LineColor = pal::accent(n > 1 ? 0.35f + 0.65f * (float)(i + 1) / (float)n : 1.f); sp.LineWeight = 1.5f;
+            if (n == 1) sp.Marker = plt::Marker_Circle;
+            plt::PlotLine(p.series[(size_t)i].name.c_str(), xs.data(), ys.data(), (int)xs.size(), sp);
+        }
+        plt::EndPlot();
+    }
+    ImGui::PopID();
+}
 
 template <int V> bool live(const App& a) { return a.rx.standard == dect2::x40::activeOfVariant(V); }
 
@@ -33,16 +76,34 @@ template <int V> void tab(App& a) {
         ookScatterPanel(bs, (int)bs.size() - 1, scatter);
         ImGui::Separator();
     }
+    { int pi = 0; for (const dect2::X40Plot& p : t.plots) x40PlotDraw(p, pi++); }
     if (t.rows.empty()) { ImGui::TextDisabled("%s", tr("nothing decoded yet")); return; }
-    if (ImGui::BeginTable("##x40", 4, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_Resizable, ImVec2(0, ImGui::GetContentRegionAvail().y))) {
+    const bool notchCol = V == dect2::x40::Birdie;
+    if (ImGui::BeginTable("##x40", notchCol ? 5 : 4, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_Resizable, ImVec2(0, ImGui::GetContentRegionAvail().y))) {
         ImGui::TableSetupColumn(tr("Time")); ImGui::TableSetupColumn(tr("Kind")); ImGui::TableSetupColumn(tr("ID")); ImGui::TableSetupColumn(tr("Decoded"), ImGuiTableColumnFlags_WidthStretch);
+        if (notchCol) ImGui::TableSetupColumn(tr("Notch"), ImGuiTableColumnFlags_WidthFixed, 110 * gUi);
         ImGui::TableHeadersRow();
+        int ri = 0;
         for (const X40Row& r : t.rows) {
+            ImGui::PushID(ri++);
             ImGui::TableNextRow();
-            ImGui::TableNextColumn(); ImGui::Text("%.1f", r.timeSec);
+            ImGui::TableNextColumn();
+            if (r.hasHz) {
+                if (ImGui::Selectable("##tune", false, ImGuiSelectableFlags_SpanAllColumns | ImGuiSelectableFlags_AllowOverlap)) x40TuneRow(a, r);
+                if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Click to tune the radio to this frequency and listen."));
+                ImGui::SameLine(0, 0);
+            }
+            ImGui::Text("%.1f", r.timeSec);
             ImGui::TableNextColumn(); ImGui::TextUnformatted(tr(r.kind.c_str()));
             ImGui::TableNextColumn(); ImGui::TextUnformatted(r.id.c_str());
             ImGui::TableNextColumn(); ImGui::TextUnformatted(r.text.c_str());
+            if (notchCol) {
+                ImGui::TableNextColumn();
+                if (r.hasHz && r.kind != "Gone" && ImGui::SmallButton(tr("Notch this carrier"))) {
+                    if (!notchAdd(a, radioCenterMhz(a) * 1e6 + r.hz)) DIAG(740101, "The notch list is full; delete one first.");
+                }
+            }
+            ImGui::PopID();
         }
         ImGui::EndTable();
     }
@@ -126,12 +187,41 @@ void stlControls() {
     ImGui::TreePop();
 }
 
+// FSK modem: the standards tried (the four pairs automatically, or Custom alone at the baud rate and shift under Advanced); kept with the other x40 settings
+void fskControls() {
+    dect2::FskModemConfig& c = dect2::fskModemConfig();
+    static bool loaded = false;
+    plat::Prefs& p = plat::prefs();
+    if (!loaded) { loaded = true; c.choice = (int)std::max(0L, std::min(1L, p.getI("x40FskChoice", 0))); c.baudHz = p.getD("x40FskBaud", 600); c.shiftHz = p.getD("x40FskShift", 400); }
+    static const char* const names[2] = {N_("Standards: automatic (Bell 103, V.21, V.23, Bell 202)"), N_("Custom")};
+    int ch = c.choice.load() == 1 ? 1 : 0;
+    ImGui::SetNextItemWidth(320 * gUi);
+    if (ImGui::BeginCombo("##fskstd", tr(names[ch]))) {
+        for (int i = 0; i < 2; i++) if (ImGui::Selectable(tr(names[i]), ch == i)) { c.choice = i; p.setI("x40FskChoice", i); }
+        ImGui::EndCombo();
+    }
+    if (!ImGui::TreeNode(trw("Custom baud and shift (advanced)"))) return;
+    float baud = (float)c.baudHz.load(), shift = (float)c.shiftHz.load();
+    ImGui::TextDisabled("%s", tr("Baud rate (10 - 9600)")); ImGui::SetNextItemWidth(140 * gUi);
+    if (ImGui::DragFloat("##fskbaud", &baud, 5.f, 10.f, 9600.f, "%.0f Bd")) { c.baudHz = (double)baud; p.setD("x40FskBaud", baud); }
+    ImGui::TextDisabled("%s", tr("Tone shift (10 - 2000 Hz)")); ImGui::SetNextItemWidth(140 * gUi);
+    if (ImGui::DragFloat("##fskshift", &shift, 5.f, 10.f, 2000.f, "%.0f Hz")) { c.shiftHz = (double)shift; p.setD("x40FskShift", shift); }
+    ImGui::TreePop();
+}
+
 template <int V> void decoder(App& a, bool&) {
     if (ImGui::SmallButton(trw("Clear"))) {
         a.engine.x40().clearResults(V);
         if constexpr (V == dect2::x40::Scada) { dect2::scada::Store& st = dect2::scada::store(); std::lock_guard<std::mutex> lk(st.mu); st.tr.clear(); st.phy.clear(); st.version++; }
     }
+    {
+        static std::string note;
+        ImGui::SameLine();
+        if (kit::exportButton(trw("Save CSV..."), trw("The decoded rows as a table"), "meters", ".csv", [&] { return dect2::xport::toCsv(dect2::xport::x40Table(a.rx.x40.rows)); }, note) < 0) DIAG(481211, "The meter table could not be written (%s).", note.c_str());
+        kit::exportNote(note);
+    }
     if constexpr (V == dect2::x40::Stl) stlControls();
+    if constexpr (V == dect2::x40::FskModem) fskControls();
 }
 
 template <int V> void status(App& a) {

@@ -184,6 +184,27 @@ int main() {
             }
         }
         CHECK(badClean == 0, "%s: %d noise words were accepted", name, badClean);
+
+        // the fast decoder (NEON on arm64) against the scalar reference: the same bits, the same verdict, the same iteration count
+        {
+            std::normal_distribution<float> nd(0.f, 1.f);
+            int diff = 0, tried = 0;
+            std::vector<uint8_t> ref(cwBytes);
+            for (int t = 0; t < 24; t++) {
+                for (auto& x : info) x = (uint8_t)(rng() & 0xff);
+                code.encode(info.data(), cw.data());
+                const float sigma = 0.55f + 0.1f * (float)(t % 8);   // from easy to hopeless: both the converged and the failed paths
+                for (int i = 0; i < kLdpcLength; i++) llr[(size_t)i] = (bitAt(cw.data(), i) ? -2.f : 2.f) + sigma * 2.f * nd(rng);
+                std::fill(back.begin(), back.end(), 0); std::fill(ref.begin(), ref.end(), 0);
+                const bool a = dec.decode(llr.data(), back.data(), 30);
+                const int ia = dec.iterations();
+                const bool b = dec.decodeReference(llr.data(), ref.data(), 30);
+                const int ib = dec.iterations();
+                tried++;
+                if (a != b || ia != ib || back != ref) diff++;
+            }
+            CHECK(diff == 0, "%s: decode differs from decodeReference in %d of %d noisy codewords", name, diff, tried);
+        }
     }
 
     printf(failures ? "cmmb_ldpc: %d FAILED\n" : "cmmb_ldpc: all passed\n", failures);

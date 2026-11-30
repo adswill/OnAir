@@ -97,6 +97,7 @@ inline const char* radioBlurb(const std::string& board, const std::string& name)
     static const R k[] = {
         {"rtl_tcp", N_("rtl_tcp: an RTL-SDR shared by another computer over the network.")},
         {"rtltcp", N_("rtl_tcp: an RTL-SDR shared by another computer over the network.")},
+        {"iqstream", N_("IQ stream: the samples another program sends over the network. Receive only; the sender tunes its receiver.")},
         {"rsa", N_("Tektronix RSA306: a USB real-time spectrum analyser, 9 kHz to 6.2 GHz, with up to 40 MHz of live bandwidth.")},
         {"airspyhf", N_("Airspy HF+: a very sensitive receiver for long, medium and short wave and FM, up to 260 MHz.")},
         {"g33ddc", N_("WiNRADiO G33DDC: a wideband USB receiver with a digital down-converter. Windows only; needs the G33DDCAPI library from the WiNRADiO application, see the ? in Radio settings.")},
@@ -121,6 +122,7 @@ inline const char* radioBlurb(const std::string& board, const std::string& name)
         {"blade", N_("bladeRF: a wideband transceiver for advanced use.")},
         {"usrp", N_("USRP: a laboratory-grade transceiver.")},
         {"hermes", N_("Hermes Lite 2: a short-wave transceiver on the network.")},
+        {"hpsdr2", N_("ANAN or OpenHPSDR Protocol 2 radio (ANAN-7000DLE, 8000DLE, G2) on the network. Receive only.")},
         {"kiwi", N_("KiwiSDR: a short-wave receiver somewhere on the internet, shared by its owner.")},
         {"spyserver", N_("SpyServer: a radio shared by another computer over the network.")},
         {"openwebrx", N_("OpenWebRX: a receiver shared on a web page by its owner, used through its address.")},

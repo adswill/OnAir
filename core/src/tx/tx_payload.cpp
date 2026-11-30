@@ -29,6 +29,7 @@
 #include "dect2/hfdig/hfdig_gen.h"
 #include "dect2/hfdig/hfdig_hamdrm.h"
 #include "dect2/hfdig/hfdig_kbd.h"
+#include "dect2/ham/ham_kbd.h"
 #include "dect2/hfdig/hfdig_rtty.h"
 #include "dect2/hfdig/hfdig_sstv.h"
 #include "dect2/hfdl/hfdl_gen.h"
@@ -449,6 +450,7 @@ std::unique_ptr<ModeSynth> makeTxPayloadSynth(const TxModeSpec& m, const TxReque
                 k.cfg.variant = std::max(0, std::min(kbdVariantCount(k.cfg.family) - 1, (int)std::lround(r.o("kbd.variant", kbdDefaultVariant(k.cfg.family)))));
             }
             k.cfg.autoParams = false;
+            k.cfg.edgeTones = ham::kbdEdgeTones();   // the same switch as the ham keyboard (Settings, ham.oliviaEdgeTones)
             auto audio = makeKbdTx(k);
             // the sideband is the mode's own key kbd.lsb, not r.variant: that is another payload's field (the RTTY sideband, the PSK variant, the SSTV
             // mode), which put the signal on the lower sideband, below the dial, whenever it was 1 (#225)

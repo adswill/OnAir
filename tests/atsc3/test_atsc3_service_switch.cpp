@@ -10,12 +10,35 @@
 #include <chrono>
 #include <cstdio>
 #include <thread>
+#include <string>
+#if defined(__linux__)
+#include <dirent.h>
+#elif defined(__APPLE__)
+#include <mach/mach.h>
+#endif
 
 using namespace dect2;
 using namespace dect2::atsc3;
 
 static int fails = 0;
 #define CHECK(c, m) do { if (!(c)) { printf("FAIL: %s\n", m); fails++; } } while (0)
+
+// threads of this process (-1 where it cannot be counted)
+static int threadCount() {
+#if defined(__linux__)
+    int n = 0;
+    if (DIR* d = opendir("/proc/self/task")) { while (dirent* e = readdir(d)) if (e->d_name[0] != '.') n++; closedir(d); return n; }
+    return -1;
+#elif defined(__APPLE__)
+    thread_act_array_t th; mach_msg_type_number_t n = 0;
+    if (task_threads(mach_task_self(), &th, &n) != KERN_SUCCESS) return -1;
+    for (mach_msg_type_number_t i = 0; i < n; i++) mach_port_deallocate(mach_task_self(), th[i]);
+    vm_deallocate(mach_task_self(), (vm_address_t)th, n * sizeof(thread_t));
+    return (int)n;
+#else
+    return -1;
+#endif
+}
 
 static int ipId = 1;
 static void sendUdp(std::vector<std::vector<uint8_t>>& out, uint32_t dst, int port, const std::vector<uint8_t>& payload) {
@@ -76,6 +99,25 @@ int main(int argc, char** argv) {
     printf("  %zu + %zu IP packets for the two services\n", s1.size(), s2.size());
 
     Atsc3Receiver rx;
+    // "--threads": many service changes in a row on one thread; the threads of the old services must end with them (each change used to leave a
+    // demuxer thread per component behind, and macOS ran out of threads in the long run above)
+    if (argc > 3 && std::string(argv[3]) == "--threads") {
+        for (auto& p : lls) rx.pushIp(p.data(), p.size());
+        int base = -1, peak = 0;
+        for (int i = 0; i < 200; i++) {
+            rx.selectService(i % 2 ? 1002 : 1001);
+            for (auto& p : (i % 2 ? s2 : s1)) rx.pushIp(p.data(), p.size());
+            const int n = threadCount();
+            if (i == 3) base = n;
+            if (i > 3) peak = std::max(peak, n);
+        }
+        printf("  threads: %d after 4 switches, at most %d after 200\n", base, peak);
+        if (base < 0) { rx.stop(); printf("atsc3_service_switch_threads SKIPPED (threads cannot be counted here)\n"); return 0; }
+        CHECK(peak <= base + 8, "the thread count stays bounded over 200 service changes");
+        rx.stop();
+        printf(fails ? "FAILED\n" : "atsc3_service_switch_threads OK\n");
+        return fails ? 1 : 0;
+    }
     std::atomic<bool> run{true};
     std::atomic<long> pushed{0}, switches{0}, reads{0};
     // the receive thread: the service list, then both services over and over (a broadcast carries all its services at once)

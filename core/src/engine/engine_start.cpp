@@ -68,7 +68,7 @@ bool Engine::start(const DeviceInfo& dev, const TuneSettings& tune, const FileOp
         // a wide capture for multi-channel TV: the DC spike is inside the span whatever the offset (it would sit in a neighbouring channel), and
         // shifting 60 Msps back by the offset costs a double-precision mixer pass over every sample: the spike is removed instead
         offsetDc_ = true;
-    } else if (autoOffset_ && dev.isRadio() && dev.kind != DeviceInfo::Hamlib && dev.kind != DeviceInfo::Group && dev.board != "kiwisdr" && offsetAllowed()) {   // not a 12 kHz window
+    } else if (autoOffset_ && dev.isRadio() && !dev.tunesAtDial() && dev.kind != DeviceInfo::Group && dev.board != "kiwisdr" && offsetAllowed()) {   // not a 12 kHz window
         // a HackRF has no listed maximum (20 Msps); the HackRF Pro tunes exactly only at up to 10 Msps and at 20, so it gets 20 above 10
         double maxRate = dev.maxRateHz > 0 ? dev.maxRateHz : dev.kind == DeviceInfo::HackRF ? 20e6 : 0;
         // a link slower than the converter (a PlutoSDR on its USB cable): no faster than it carries, or than the mode already runs above it
@@ -265,6 +265,7 @@ void Engine::placeNarrowReceivers(const DeviceInfo& dev, const TuneSettings& tun
         rxNxdn_.setSignalOffset(o);
         rxDpmr_.setSignalOffset(o);
         rxMac_.setSignalOffset(o);
+        rxMuse_.setSignalOffset(o);
         rxP25_.setSignalOffset(o);
         rxGsmr_.setSignalOffset(o);
         rxGsmr_.setCenterHz(dev.kind != DeviceInfo::File ? radioTune(tune).centerHz : 0.0);   // the carriers' ARFCNs
@@ -330,6 +331,12 @@ void Engine::placeNarrowReceivers(const DeviceInfo& dev, const TuneSettings& tun
         for (auto& h : rxHfm_) h.setSignalOffset(o);
         rxRpr_.setSignalOffset(o);
         rxCats_.setSignalOffset(o);
+        rxSidewalk_.setSignalOffset(o);
+        rxP3i_.setSignalOffset(o);
+        rxLrfhss_.setSignalOffset(o);
+        rxAuracast_.setSignalOffset(o);
+        rxXf_.setSignalOffset(o);
+        rxXf_.setCenterHz(dev.kind != DeviceInfo::File ? radioTune(tune).centerHz : 0.0);
         rxPh2_.setSignalOffset(o);
         rxPh3_.setSignalOffset(o);
         rxPh4_.setSignalOffset(o);
@@ -751,6 +758,23 @@ void Engine::configureDataReceivers(const DeviceInfo& dev, const TuneSettings& t
     rxRpr_.setLogCallback([this](const std::string& s) { rxLog(s); });
     rxCats_.configure(rate_);
     rxCats_.setLogCallback([this](const std::string& s) { rxLog(s); });
+    rxSidewalk_.configure(rate_);
+    rxSidewalk_.setCentreHz(tune.centerHz);
+    rxSidewalk_.setLogCallback([this](const std::string& s) { rxLog(s); });
+    rxP3i_.configure(rate_);
+    rxP3i_.setLogCallback([this](const std::string& s) { rxLog(s); });
+    rxDvbNip_.configure(rate_);
+    rxDvbNip_.setLogCallback([this](const std::string& s) { rxLog(s); });
+    rxLrfhss_.configure(rate_);
+    rxAuracast_.configure(rate_, tune.centerHz);
+    rxAuracast_.setLogCallback([this](const std::string& s) { rxLog(s); });
+    rxWhart_.configure(rate_);
+    rxMuse_.configure(rate_);
+    rxMuse_.setLogCallback([this](const std::string& s) { rxLog(s); });
+    rxLrfhss_.setLogCallback([this](const std::string& s) { rxLog(s); });
+    rxXf_.configure(rate_);
+    rxXf_.setProtocols(rclink::Crossfire);
+    rxXf_.setLogCallback([this](const std::string& s) { rxLog(s); });
     rxPh2_.configure(rate_);
     rxPh2_.setLogCallback([this](const std::string& s) { rxLog(s); });
     rxPh3_.configure(rate_);

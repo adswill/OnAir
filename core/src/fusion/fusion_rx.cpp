@@ -4,6 +4,7 @@
 // Yaesu System Fusion receiver (see fusion_rx.h).
 #include "dect2/fusion/fusion_rx.h"
 #include "dect2/fusion/fusion_gps.h"
+#include <ctime>
 #include <cstring>
 #include "dect2/dsp/cic3.h"
 #include "dect2/dsp/spectral_afc.h"
@@ -360,6 +361,12 @@ struct FusionReceiver::Impl {
     }
     void endTx() {
         if (txOn) emit("Yaesu Fusion: transmission ended" + (tel.src.empty() ? std::string() : " (" + tel.src + ")"));
+        if (txOn && !tel.src.empty()) {
+            FusionCall c; c.utc = (int64_t)std::time(nullptr); c.src = tel.src; c.dest = tel.dest; c.down = tel.down; c.up = tel.up;
+            c.hasGps = tel.hasGps; c.lat = tel.gpsLat; c.lon = tel.gpsLon;
+            tel.calls.insert(tel.calls.begin(), std::move(c));
+            if (tel.calls.size() > kFusionCallsMax) tel.calls.pop_back();
+        }
         txOn = false;
         report();
     }

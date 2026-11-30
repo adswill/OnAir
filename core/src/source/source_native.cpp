@@ -122,6 +122,7 @@ std::unique_ptr<IqSource> makeNativeSource(const DeviceInfo& d) {
     if (d.board == "sdrplay") return native::makeSdrplay(d);
     if (d.board == "airspyhf") return native::makeAirspyHf(d);   // ---- airspyhf
     if (d.board == "rtltcp") return native::makeRtlTcp(d);
+    if (d.board == "iqstream") return native::makeIqStream(d);
     if (d.board == "spyserver") return native::makeSpyServer(d);
     if (d.board == "sdrpp") return native::makeSdrpp(d);
     if (d.board == "tci") return native::makeTci(d);
@@ -130,6 +131,7 @@ std::unique_ptr<IqSource> makeNativeSource(const DeviceInfo& d) {
     if (d.board == "openwebrx") return native::makeOpenWebRx(d);
     if (d.board == "hermeslite2") return native::makeHermesLite2(d);
     if (d.board == "redpitaya") return native::makeRedPitaya(d);
+    if (d.board == "hpsdr2") return native::makeHpsdr2(d);
     if (d.board == "fobos") return native::makeFobos(d);         // ---- fobos
     if (d.board == "perseus") return native::makePerseus(d);     // ---- perseus
     if (d.board == "g33ddc") return native::makeG33ddc(d);       // ---- g33ddc

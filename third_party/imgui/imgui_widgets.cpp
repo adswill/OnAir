@@ -43,6 +43,7 @@ Index of this file:
 #include "imgui.h"
 #ifndef IMGUI_DISABLE
 #include "imgui_internal.h"
+#include "onair_wheel.h"
 
 // System includes
 #include <stdint.h>     // intptr_t
@@ -2804,6 +2805,12 @@ static bool WheelAdjustScalar(ImGuiID id, bool hovered, ImGuiDataType dt, void* 
 {
     ImGuiContext& g = *GImGui;
     if (!hovered || !ImGuiSliderWheel || g.ActiveId != 0 || g.IO.MouseWheel == 0.0f) return false;
+    // inside a panel that scrolls, or right after a scroll notch, the wheel keeps scrolling: only a fixed panel lets it change the value
+    static double lastScroll = -1.0;
+    bool scrollable = false;
+    for (ImGuiWindow* w = g.CurrentWindow; w; w = (w->Flags & ImGuiWindowFlags_ChildWindow) ? w->ParentWindow : nullptr)
+        if (w->ScrollMax.y > 0.0f && !(w->Flags & ImGuiWindowFlags_NoScrollWithMouse)) { scrollable = true; break; }
+    if (!onair_wheel::changesValue(scrollable, g.Time, lastScroll)) { lastScroll = g.Time; return false; }
     ImGui::SetKeyOwner(ImGuiKey_MouseWheelY, id);
     const double dir = g.IO.MouseWheel > 0 ? 1.0 : -1.0;
     const double mul = g.IO.KeyShift ? 0.2 : (g.IO.KeyCtrl ? 5.0 : 1.0);

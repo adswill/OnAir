@@ -184,6 +184,7 @@ std::vector<uint8_t> encodeFrame(const std::vector<uint8_t>& semi) {
 
 bool parseWhiskers(const uint8_t* p, size_t n, Packet& o) {
     std::string comment;
+    o.raw.assign(p, p + n);
     for (size_t i = 0; i + 2 <= n;) {
         const uint8_t type = p[i], len = p[i + 1];
         if (i + 2 + len > n) return false;

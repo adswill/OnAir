@@ -32,6 +32,7 @@
 #include "dect2/fm/fm_census.h"
 #include "dect2/dab/dab_census.h"
 #include "dect2/general/am_census.h"
+#include "dect2/general/am_find.h"
 #include "dect2/pager/pager_find.h"
 #include "dect2/general/am_diversity.h"
 #include "dect2/dvbs/dvbs_rx.h"
@@ -153,6 +154,13 @@
 #include "dect2/cmmb/cmmb_rx.h"
 #include "dect2/rpr/rpr_rx.h"
 #include "dect2/cats/cats_rx.h"
+#include "dect2/sidewalk/sidewalk_rx.h"
+#include "dect2/p3i/p3i_rx.h"
+#include "dect2/dvbnip/dvbnip_rx.h"
+#include "dect2/lrfhss/lrfhss_rx.h"
+#include "dect2/auracast/auracast_rx.h"
+#include "dect2/muse/muse_rx.h"
+#include "dect2/whart/whart_rx.h"
 #include "dect2/shortwave/shortwave_rx.h"
 #include "dect2/pskdsp/pskdsp_rx.h"
 #include "dect2/wisun/wisun_rx.h"
@@ -326,7 +334,7 @@ public:
     // 8 = DVB-S/S2, 9 = DTMB, 10 = analog TV, 11 = DMR, 12 = DRM, 13 = ADS-B, 14 = GNSS,
     // 15 = radiosonde, 16 = AIS, 17 = marine, 18 = ACARS, 19 = Inmarsat-C, 20 = Inmarsat Aero, 21 = Iridium, 22 = mesh,
     // 23 = HD Radio, 24 = CDR, 25 = pagers, 26 = APRS / packet, 27 = HF digital, 28 = airband, 29 = VDL Mode 2, 30 = ISM sensors, 32 = VOR / ILS, 33 = M17, 34 = cell towers, 35 = D-STAR, 36 = CW, 37 = HFDL, 38 = PSK31, 39 = JS8Call, 42 = DVB-C, 46 = Orbcomm, 40 = NXDN, 41 = GSM-R, 45 = Mode S uplink, 47 = dPMR, 51 = HF ALE, 48 = TETRA, 49 = MAC, 50 = radio astronomy, 51 = HF ALE, 52 = P25, 53 = Bluetooth LE, 54 = ionospheric sounders
-    static constexpr int kPollSeqSlots = 902;   // pollMode() seqs[] indices; LBJ uses slot 76
+    static constexpr int kPollSeqSlots = 910;   // pollMode() seqs[] indices; LBJ uses slot 76
     void setStandard(int m) { stdMode_ = m; stdReq_ = true; refreshIdle(); }
     int standardMode() const { return stdMode_.load(); }
     int activeStandard() const { return activeStd_.load(); }  // 0 = DVB-T2, 1 = DVB-T, 2 = ATSC, 3 = DAB, 4 = ATSC 3.0, 5 = ISDB-T, 6 = FM, 7 = DVB-S/S2, 8 = DTMB, 9 = analog TV, 10 = DMR, 11 = DRM, 12 = ADS-B, 13 = GNSS, 14 to 27 = radiosonde, AIS, marine, ACARS, Inmarsat-C, Inmarsat Aero, Iridium, mesh, HD Radio, CDR, pagers, APRS / packet, HF digital, airband, VDL Mode 2, ISM sensors, VOR / ILS, M17, 34 = D-STAR, 35 = CW, 36 = HFDL, 37 = PSK31, 38 = JS8Call, 41 = DVB-C, 44 = Mode S uplink, 45 = Orbcomm, 46 = dPMR, 39 = NXDN, 47 = TETRA, 48 = MAC, 49 = radio astronomy, 50 = HF ALE, 51 = P25, 52 = Bluetooth LE, 53 = ionospheric sounders , 54 = QO-100, 55 = Wi-Fi networks, 56 = general receiver (always the standard code minus one)
@@ -380,7 +388,7 @@ public:
     // no spectrum fft when headless, autobw needs it
     void setSpectrumEnabled(bool on) { analyzer_.setTransform(on); }
     // display cost: FFT blocks averaged per spectrum frame (16 = every sample at 10 Msps; 4 = a quarter of the FFT work, a noisier trace)
-    void setSpectrumBlocksPerFrame(int n) { analyzer_.setBlocksPerFrame((size_t)(n < 1 ? 1 : n)); zoom_.setBlocksPerFrame((size_t)(n < 1 ? 1 : n)); }
+    void setSpectrumBlocksPerFrame(int n) { specBlocksUser_ = n < 1 ? 1 : n; analyzer_.setBlocksPerFrame((size_t)(n < 1 ? 1 : n)); zoom_.setBlocksPerFrame((size_t)(n < 1 ? 1 : n)); }
     // 4.0 display resolution (docs/WATERFALL-4.0.md): the window of the display transforms (specwin::Type), the overlap of long ones
     // (negative: automatic) and the zoom spectrum. setSpectrumZoom: the view the screen shows (its centre offsetHz from the capture's centre,
     // spanHz wide, px pixels; spanHz 0 = off). When the full-band FFT has fewer bins than pixels there, the visible part is mixed down,
@@ -400,7 +408,7 @@ public:
     void setSpectrumFastRows(double rowsPerSec) { fastRps_ = rowsPerSec; analyzer_.setFastRows(rowsPerSec, rate_.load()); }
     size_t takeFastRows(std::vector<float>& rows, size_t& bins, double& dt, uint64_t& dropped) { return analyzer_.takeFastRows(rows, bins, dt, dropped); }
     int spectrumFft() const { return specFft_.load(); }   // the choice (0: automatic)
-    void setSpectrumFft(int n) { specFft_ = n; analyzer_.setSampleRate(rate_.load()); if (n > 0) analyzer_.resize((size_t)n); else analyzer_.resize(SpectrumAnalyzer::autoSize(rate_.load())); }   // 0: automatic from the sample rate
+    void setSpectrumFft(int n) { specFft_ = n; analyzer_.setSampleRate(rate_.load()); if (n > 0) analyzer_.resize((size_t)n); else analyzer_.resize(autoSpecBins()); }   // 0: automatic from the sample rate
 
     bool latestRx(RxTelemetry& out, uint64_t lastSeq);
 
@@ -534,6 +542,11 @@ public:
     bool amCensusOn() const { return amCensusOn_.load(); }
     std::vector<AmCensusRow> amCensusRows() const { return amCensus_.rows(); }
     double amCensusStepHz() const { return amCensus_.stepHz(); }
+    // 4.8 AM signal finder: every AM carrier of the capture, any span and band; the raster (0 none) snaps the frequencies
+    void setAmFind(bool on, double rasterHz = 0) { amFindRaster_ = rasterHz; if (!on || rasterHz != amFindCfgRaster_) amFindReady_ = false; amFindOn_ = on; }
+    bool amFindOn() const { return amFindOn_.load(); }
+    std::vector<AmFound> amFindRows() const { return amFind_.found(); }
+    double amFindClockSec() const { return amFindClock_.load(); }
     // Pager scan (issue #269): while on (pager mode), the capture also goes to a PagerFinder that lists the pager carriers of the span with their speed
     // and page count. Stops feeding by itself after maxSec seconds of signal; turning it off and on starts a new scan.
     void setPagerFind(bool on) { if (on) pagerFindReady_ = false; pagerFindOn_ = on; }
@@ -624,7 +637,15 @@ public:
     Fy3Receiver& fy3Ahrpt() { return rxFy3a_; }   // FY-3 AHRPT: satellite preset, symbol rate, roll-off, new pictures (telemetry through latestRx)
     Fy3Receiver& fy3Mpt() { return rxFy3m_; }     // FY-3 MPT: the same
     HfUtilReceiver& hfUtil(int kind) { return kind >= kHfuKinds ? rxHfm_[kind - kHfuKinds] : rxHfu_[kind]; }   // HF utility modes (families 430 .. 439, 603, 604)
+    DvbNipReceiver& dvbnip() { return rxDvbNip_; }   // DVB-NIP (family 904): the physical layer controls and the received files (telemetry through latestRx)
     CatsReceiver& cats() { return rxCats_; }   // CATS (family 900): clear the results (telemetry through latestRx)
+    RcLinkReceiver& crossfire() { return rxXf_; }   // TBS Crossfire (family 906): identification only (telemetry through latestRx, the RC link layout)
+    SidewalkReceiver& sidewalk() { return rxSidewalk_; }   // Amazon Sidewalk (family 905): clear the results (telemetry through latestRx)
+    P3iReceiver& p3i() { return rxP3i_; }   // PilotAware P3i (family 909): receiver position, expiry, clear (telemetry through latestRx)
+    WhartReceiver& whart() { return rxWhart_; }   // WirelessHART (family 907): clear the tables, channel mask (telemetry through latestRx)
+    MuseReceiver& muse() { return rxMuse_; }   // MUSE Hi-Vision (family 908): pictures (telemetry through latestRx)
+    AuracastReceiver& auracast() { return rxAuracast_; }   // Auracast (family 902): broadcast codes, clear the results (telemetry through latestRx)
+    LrfhssReceiver& lrfhss() { return rxLrfhss_; }   // LR-FHSS (family 903): clear the results, channel width (telemetry through latestRx)
     cmmb::CmmbReceiver& cmmb() { return rxCmmb_; }   // CMMB: the broadcast channel receiver (the interface reads telemetry through latestRx)
     RprReceiver& rpr() { return rxRpr_; }   // Robust Packet (RPR): clear the results (telemetry through latestRx)
     PactorHfReceiver& pactorHf(int variant) { return variant == 3 ? rxPh3_ : variant == 4 ? rxPh4_ : rxPh2_; }   // PACTOR-II / -III / -IV: clear the results (telemetry through latestRx)
@@ -750,6 +771,7 @@ public:
     // ATSC 3.0: the service list and statistics, and which service to receive (-1 = the first video service)
     bool atsc3Telemetry(Atsc3Telemetry& t) const { std::lock_guard<std::mutex> lk(atsc3Mu_); t = atsc3Tel_; return atsc3Tel_.seq != 0; }
     void atsc3Select(int serviceId) { rxA3_.selectService(serviceId); }
+    void setAtsc3GuideOnly(bool on) { rxA3_.setGuideOnly(on); }   // before start(): the scan's receiver reads the service list and the guide, plays nothing
 
     // Decoded results: the lists every mode keeps (messages, aircraft, vessels, cells, pictures...) live through mode switches, retunes
     // and restarts of the receiver, and are saved to a folder (one file per receiver) so the next run starts with them. Only a mode's
@@ -924,10 +946,16 @@ private:
         rx_.setComputeMode(gpupol::effectiveMode(computeMode_, gpu_.allowed[gpupol::T2]));
         rxT_.setComputeMode(gpupol::effectiveMode(computeMode_, gpu_.allowed[gpupol::T]));
         rxDvbs_.setComputeMode(gpupol::effectiveMode(computeMode_, gpu_.allowed[gpupol::DvbS]));
+        rxDvbNip_.setComputeMode(gpupol::effectiveMode(computeMode_, gpu_.allowed[gpupol::DvbS]));
         rxDtmb_.setComputeMode(gpupol::effectiveMode(computeMode_, gpu_.allowed[gpupol::Dtmb]));
     }
     void applyReset();
     std::vector<uint8_t> frameBuf_;
+    // #734 light mode: the spectrum thread steps its automatic bins down when it uses more than 60% of real time (spec_light.h)
+    std::atomic<int> specBlocksUser_{0};   // 0 = the app never chose: wide rates use one block
+    std::atomic<int> specLightStep_{0};
+    size_t autoSpecBins() const;
+    void applySpecBlocks();
     double tSpec_ = 0, tRx_ = 0, tRxCpu_ = 0;   // analysis thread: wall and CPU seconds in the receiver
     double nSamp_ = 0;
     uint64_t logP1Count_ = 0;
@@ -973,6 +1001,11 @@ private:
     FmCensus fmCensus_;
     DabCensus dabCensus_; std::atomic<bool> dabCensusOn_{false}; bool dabCensusReady_ = false; double dabCensusC_ = 0, dabCensusR_ = 0;
     AmCensus amCensus_;
+    AmFinder amFind_;
+    std::atomic<bool> amFindOn_{false};
+    std::atomic<double> amFindClock_{0};
+    bool amFindReady_ = false;
+    double amFindC_ = 0, amFindR_ = 0, amFindRaster_ = 0, amFindCfgRaster_ = 0, amFindSamples_ = 0;
     PagerFinder pagerFind_; std::atomic<bool> pagerFindOn_{false}; bool pagerFindReady_ = false; double pagerFindC_ = 0, pagerFindR_ = 0;
     std::atomic<bool> fmCensusOn_{false}, amCensusOn_{false}, amDivOn_{false};
     bool fmCensusReady_ = false, amCensusReady_ = false;
@@ -1130,6 +1163,14 @@ private:
     cmmb::CmmbReceiver rxCmmb_;   // CMMB (family 901)
     RprReceiver rxRpr_;   // Robust Packet (family 899)
     CatsReceiver rxCats_;   // CATS (family 900)
+    SidewalkReceiver rxSidewalk_;   // Amazon Sidewalk (family 905)
+    P3iReceiver rxP3i_;   // PilotAware P3i (family 909)
+    DvbNipReceiver rxDvbNip_;   // DVB-NIP (family 904)
+    WhartReceiver rxWhart_;   // WirelessHART (family 907)
+    MuseReceiver rxMuse_;   // MUSE (family 908)
+    AuracastReceiver rxAuracast_;   // Auracast (family 902)
+    LrfhssReceiver rxLrfhss_;   // LR-FHSS (family 903)
+    RcLinkReceiver rxXf_;   // TBS Crossfire (family 906): the RC link receiver with only the Crossfire identifier on
     PactorHfReceiver rxPh2_{2}, rxPh3_{3}, rxPh4_{4};   // PACTOR-II (family 237), -III (238), -IV (239)
     ShortwaveReceiver rxSw_;
     PskdReceiver rxPskd_;

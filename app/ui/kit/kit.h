@@ -84,7 +84,21 @@ void statusText(Status st, const char* text);   // a status is never colour alon
 bool emptyState(const char* message, const char* action = nullptr);
 
 // ---- meters
-void meter(float frac, float width, float warnAt = 0.8f, float errorAt = 0.95f);   // a level bar: ok colour, then warn, then error
+void meter(float frac, float width, float warnAt = 0.8f, float errorAt = 0.95f);   // a level bar: ok colour, then warn, then error (an analogue dial when Settings > Appearance > Meters says so)
+// Meters: Bars (the default) or Analogue dials (Settings > Appearance > Meters, pref "meterStyle"; settingsFrame copies it here). Every level / gain / S-meter bar
+// asks dialsOn() first and, when it is true, draws dial() in the room the bar had, so one setting switches them all.
+bool& dialsOn();
+struct DialSpec {
+    float warnAt = 0.8f, errorAt = 0.95f;   // zone edges as fractions of the scale: ok colour up to warnAt, warn up to errorAt, error above
+    bool big = false;                       // the large version (S-meter): tick labels, bigger needle
+    bool dim = false;                       // not live: grey zones, needle at rest
+    float mark = -1;                        // a marker on the scale (squelch, target), fraction; < 0 none
+    float peak = -1;                        // an own peak-hold fraction; < 0 the dial keeps its own
+    const char* text = nullptr;             // the value as text, drawn next to the dial when there is room
+    const char* loLabel = nullptr; const char* hiLabel = nullptr;   // the scale's end labels (big only)
+};
+// frac 0..1 along the scale (dial_logic.h maps values; log scales are the caller's to apply with dial::fraction). size.x < 0: the width left; size.y <= 0: compact height
+void dial(const char* id, float frac, ImVec2 size, const DialSpec& spec = {});
 void labelValue(const char* label, const char* fmt, ...);        // a dim label and a value, same line
 
 }  // namespace kit

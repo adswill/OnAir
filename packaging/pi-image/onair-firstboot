@@ -1,0 +1,82 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
+# OnAir Raspberry Pi image: reads onair-config.txt from the boot drive at every start (before the network and the OnAir server)
+# and applies hostname, Wi-Fi, port and web password. Runs as root from onair-firstboot.service. Never fails the boot.
+CFG=/boot/firmware/onair-config.txt
+[ -r "$CFG" ] || CFG=/boot/onair-config.txt
+BOOTDIR=$(dirname "$CFG")
+STATE=/var/lib/onair
+get() { sed -n "s/^[[:space:]]*$1[[:space:]]*=[[:space:]]*//p" "$CFG" 2>/dev/null | tail -n1 | tr -d '\r' | sed 's/[[:space:]]*$//'; }
+log() { echo "onair-firstboot: $*"; }
+
+install -d -o onair -g plugdev -m 0750 "$STATE"
+
+# hostname -> onair.local through avahi
+h=$(get hostname)
+case "$h" in ''|*[!a-z0-9-]*|-*) h=onair ;; esac
+if [ "$(cat /etc/hostname 2>/dev/null)" != "$h" ]; then
+    echo "$h" > /etc/hostname
+    if grep -q '^127\.0\.1\.1' /etc/hosts 2>/dev/null; then sed -i "s/^127\.0\.1\.1.*/127.0.1.1\t$h/" /etc/hosts; else printf '127.0.1.1\t%s\n' "$h" >> /etc/hosts; fi
+fi
+hostname "$h" 2>/dev/null || true
+
+# port of the web page
+p=$(get port)
+case "$p" in ''|*[!0-9]*) p=8073 ;; esac
+{ [ "$p" -ge 1024 ] && [ "$p" -le 65535 ]; } 2>/dev/null || p=8073
+echo "ONAIR_PORT=$p" > "$STATE/image.env"
+if [ -d /etc/avahi/services ]; then
+    sed -i "s|<port>[0-9]*</port>|<port>$p</port>|" /etc/avahi/services/onair.service 2>/dev/null || true
+fi
+
+# Wi-Fi (NetworkManager reads the file when it starts, which is after this)
+ssid=$(get wifi_ssid); wpw=$(get wifi_password); cc=$(get wifi_country)
+if [ -n "$ssid" ]; then
+    f=/etc/NetworkManager/system-connections/onair-wifi.nmconnection
+    install -d -m 0755 /etc/NetworkManager/system-connections
+    {
+        echo "[connection]"; echo "id=onair-wifi"; echo "uuid=$(cat /proc/sys/kernel/random/uuid)"; echo "type=wifi"; echo "autoconnect=true"
+        echo "[wifi]"; echo "mode=infrastructure"; echo "ssid=$ssid"
+        if [ -n "$wpw" ]; then echo "[wifi-security]"; echo "key-mgmt=wpa-psk"; echo "psk=$wpw"; fi
+        echo "[ipv4]"; echo "method=auto"; echo "[ipv6]"; echo "method=auto"
+    } > "$f.new"
+    chmod 0600 "$f.new"; mv "$f.new" "$f"
+    log "Wi-Fi $ssid set"
+else
+    rm -f /etc/NetworkManager/system-connections/onair-wifi.nmconnection
+fi
+if [ -n "$cc" ]; then
+    command -v raspi-config >/dev/null 2>&1 && raspi-config nonint do_wifi_country "$cc" >/dev/null 2>&1 || true
+    command -v rfkill >/dev/null 2>&1 && rfkill unblock wifi >/dev/null 2>&1 || true
+fi
+
+# password of the web page: applied once per value (a change made inside the page is not undone at the next start)
+pw=$(get password)
+if [ -n "$pw" ] && [ "${#pw}" -lt 8 ]; then log "password in onair-config.txt is shorter than 8 characters: ignored"; pw=""; fi
+mark="$STATE/password.applied"
+if [ -n "$pw" ]; then
+    sum=$(printf '%s' "$pw" | sha256sum | cut -d' ' -f1)
+    if [ "$(cat "$mark" 2>/dev/null)" != "$sum" ]; then
+        printf '%s' "$pw" > "$STATE/app-password.pending"; echo "$sum" > "$mark"; log "web password from onair-config.txt will be applied"
+    fi
+elif [ ! -e "$mark" ]; then
+    pw=$(LC_ALL=C tr -dc 'abcdefghjkmnpqrstuvwxyz23456789' < /dev/urandom | head -c 12 | sed 's/\(....\)\(....\)\(....\)/\1-\2-\3/')
+    printf '%s' "$pw" > "$STATE/app-password.pending"; echo generated > "$mark"
+    cat > "$BOOTDIR/onair-password.txt" <<EOT
+The password of the OnAir web page (made at the first start):
+
+    $pw
+
+Open  http://$h.local:$p/  in a browser on a computer or phone of this network and sign in with it.
+To use your own password: put it in onair-config.txt (password=...), save, and start the Pi again.
+Delete this file when you have saved the password somewhere safe.
+EOT
+    log "web password made, written to $BOOTDIR/onair-password.txt"
+fi
+chown onair:plugdev "$STATE"/app-password.pending "$STATE"/image.env "$mark" 2>/dev/null || true
+chmod 0600 "$STATE"/app-password.pending 2>/dev/null || true
+
+# the console shows where to go
+printf 'OnAir is at  http://%s.local:%s/\n' "$h" "$p" > /etc/issue.d/onair.issue 2>/dev/null || true
+exit 0

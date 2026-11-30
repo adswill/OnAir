@@ -271,7 +271,7 @@ private fun WalkDfContent(vm: ReceiverViewModel, modifier: Modifier) {
     }
 }
 
-private fun writeTo(ctx: Context, uri: Uri?, text: String, report: (String) -> Unit) {
+internal fun writeTo(ctx: Context, uri: Uri?, text: String, report: (String) -> Unit) {
     if (uri == null) return
     try {
         ctx.contentResolver.openOutputStream(uri)?.use { it.write(text.toByteArray(Charsets.UTF_8)) }
@@ -281,7 +281,7 @@ private fun writeTo(ctx: Context, uri: Uri?, text: String, report: (String) -> U
 
 /** GPS (1 s) and compass (rotation vector) listeners; returns the function that stops them. */
 @SuppressLint("MissingPermission")
-private fun startSensors(ctx: Context, report: (String) -> Unit): () -> Unit {
+internal fun startSensors(ctx: Context, report: (String) -> Unit): () -> Unit {
     val s = WalkSession
     val lm = ctx.getSystemService(Context.LOCATION_SERVICE) as LocationManager
     val sm = ctx.getSystemService(Context.SENSOR_SERVICE) as SensorManager

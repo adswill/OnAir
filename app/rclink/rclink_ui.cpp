@@ -9,6 +9,7 @@
 #include "dect2/common/time_fmt.h"
 #include "dect2/rclink/rc_rx.h"
 #include "dect2/rclink/rc_tel.h"
+#include <cfloat>
 #include <cmath>
 #include <cstdio>
 #include <string>
@@ -22,6 +23,8 @@ struct State {
     int air = 0;
     adsbmap::View map;
     bool mapFit = true;
+    dect2::TrendSeries volt, alt, link;   // the Trends view: MAVLink battery and altitude, link state (sampled while the tab is open)
+    uint64_t voltN = 0, altN = 0;         // MAVLink messages already sampled
 };
 State S;
 
@@ -122,12 +125,40 @@ void mapTab(App& a) {
     dl->PopClipRect();
 }
 
+void sample(const App& a) {
+    if (!live(a)) return;
+    const dect2::RcTelemetry& t = a.rx.rclink;
+    if (t.mavVoltN != S.voltN) { S.voltN = t.mavVoltN; S.volt.add(t.timeSec, (float)t.mavVoltV); }
+    if (t.mavAltN != S.altN) { S.altN = t.mavAltN; S.alt.add(t.timeSec, (float)t.mavAltM); }
+    S.link.add(t.timeSec, (float)t.state);
+}
+
+void chart(const char* title, const std::vector<float>& v, float lo, float hi) {
+    ImGui::TextDisabled("%s", title);
+    if (v.size() < 2) { ImGui::TextDisabled("%s", tr("no data yet")); return; }
+    ImGui::PushID(title);
+    ImGui::PushStyleColor(ImGuiCol_PlotLines, pal::accent());
+    ImGui::PlotLines("##plot", v.data(), (int)v.size(), 0, nullptr, lo, hi, ImVec2(-1, 80 * gUi));
+    ImGui::PopStyleColor();
+    ImGui::PopID();
+}
+
+void trendsView(App& a) {
+    const dect2::RcTelemetry& t = a.rx.rclink;
+    chart(tr("Battery voltage (V)"), S.volt.values(), FLT_MAX, FLT_MAX);
+    chart(tr("Altitude above home (m)"), S.alt.values(), FLT_MAX, FLT_MAX);
+    chart(tr("Link state (0 none, 1 heard, 2 decoded)"), S.link.values(), 0.f, 2.f);
+    chart(tr("ExpressLRS valid packets per second"), t.elrsPerSec, 0.f, FLT_MAX);
+    ImGui::Text("%s: %llu   %s: %llu", tr("Valid ExpressLRS packets"), (unsigned long long)t.elrsValid, tr("Lost (bad CRC)"), (unsigned long long)t.elrsInvalid);
+}
+
 void tab(App& a) {
+    sample(a);
     banner(a);
     ImGui::Spacing();
-    subNav("rcv", S.view, {"Links", "Frames", "Map"});
+    subNav("rcv", S.view, {"Links", "Frames", "Map", "Trends"});
     if (!live(a)) { ImGui::TextDisabled("%s", a.engine.running() ? tr("starting") : tr("stopped")); return; }
-    if (S.view == 0) linksView(a); else if (S.view == 1) framesView(a); else mapTab(a);
+    if (S.view == 0) linksView(a); else if (S.view == 1) framesView(a); else if (S.view == 2) mapTab(a); else trendsView(a);
 }
 
 void list(App& a) {

@@ -291,4 +291,32 @@ LtStrikeRow strikeRow(const Strike& s) {
     return r;
 }
 
+void greatCircle(double lat1, double lon1, double lat2, double lon2, double& distKm, double& bearingDeg) {
+    const double d2r = 3.14159265358979323846 / 180.0;
+    const double p1 = lat1 * d2r, p2 = lat2 * d2r, dl = (lon2 - lon1) * d2r;
+    const double a = std::sin((p2 - p1) / 2) * std::sin((p2 - p1) / 2) + std::cos(p1) * std::cos(p2) * std::sin(dl / 2) * std::sin(dl / 2);
+    distKm = 2 * 6371.0 * std::asin(std::sqrt(std::min(1.0, a)));
+    const double y = std::sin(dl) * std::cos(p2), x = std::cos(p1) * std::sin(p2) - std::sin(p1) * std::cos(p2) * std::cos(dl);
+    bearingDeg = std::fmod(std::atan2(y, x) / d2r + 360.0, 360.0);
+}
+
+AlarmHit StrikeAlarm::feed(const std::vector<AlarmStrike>& strikes, bool on, bool stationSet, double stLat, double stLon, double maxKm,
+                           double nowS, double rateS) {
+    AlarmHit best;
+    int64_t newest = seenNs_;
+    for (const AlarmStrike& s : strikes) {
+        if (s.utcNs <= seenNs_) continue;
+        newest = std::max(newest, s.utcNs);
+        if (!on || !stationSet || !s.fixed) continue;
+        double d = 0, b = 0;
+        greatCircle(stLat, stLon, s.lat, s.lon, d, b);
+        if (d > maxKm) continue;
+        if (!best.fire || d < best.distKm) best = AlarmHit{true, d, b, s.utcNs};
+    }
+    seenNs_ = newest;
+    if (!best.fire || nowS - lastS_ < rateS) return AlarmHit{};
+    lastS_ = nowS;
+    return best;
+}
+
 } // namespace dect2::ltpos

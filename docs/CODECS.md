@@ -369,6 +369,26 @@ The check is `core/src/codec/codec_import.cpp` (test `codec_import`); the screen
 - **"Installed" means it loads.** After the copy OnAir loads the file once (`dlopen`, then closes it again). If Android refuses it, the file is deleted again and the reason Android gives is shown. The Codecs screen and the receiver use the same test, so a codec listed as **Installed** is one the receiver can use. A file that is in the folder but cannot be loaded is shown as "cannot be used" with the reason, with a **Remove** button.
 - **The receiver names the missing file.** A voice panel that says "Voice decoder: not installed (silent)" lists the file names it looks for (`libmbe.so`, `libmbe-neo.so`, or an `onair-codec-<id>.so` plug-in). Codecs are never bundled, and this page links to no ready-made binaries.
 
+### Android: building `libmbe` / `libmbe-neo` for the phone (DMR, P25, NXDN, dPMR, D-STAR voice)
+
+You need one of the two, built on a computer with the **Android NDK** (r27 or newer; r28 and newer already align libraries to 16 KB pages). Use **arm64-v8a** only. Never take a `libmbe*.so` from a Linux package, a Linux `aarch64` build or a Discord archive of unknown origin: it is built for glibc and OnAir refuses it at import ("built for desktop Linux, not Android"). A library built for 4.6 imports fine in 4.7 when it is a real Android build; a file that 4.6 showed as present but that never loaded is now refused, which is the intended check.
+
+```
+export ANDROID_NDK=~/Library/Android/sdk/ndk/27.2.12479018     # your NDK folder
+git clone https://github.com/arancormonk/mbelib-neo && cd mbelib-neo      # or https://github.com/lwvmobile/mbelib
+cmake -S . -B build-android -DCMAKE_BUILD_TYPE=Release \
+      -DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK/build/cmake/android.toolchain.cmake" \
+      -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-28 \
+      -DBUILD_SHARED_LIBS=ON -DMBELIB_BUILD_TESTS=OFF -DMBELIB_BUILD_EXAMPLES=OFF -DMBELIB_WARNINGS_AS_ERRORS=OFF \
+      -DCMAKE_SHARED_LINKER_FLAGS="-Wl,-z,max-page-size=16384"
+cmake --build build-android
+```
+(`-DMBELIB_*` options exist in mbelib-neo only; plain mbelib ignores them. On Windows add `-G Ninja` in a shell that has CMake and Ninja.)
+
+1. Take the shared library from `build-android`: `libmbe-neo.so` (or the numbered file next to it, `libmbe-neo.so.2`; they are the same library) for mbelib-neo, `libmbe.so` (or `libmbe.so.1`) for mbelib. Keep the name: OnAir accepts only `libmbe.so*` and `libmbe-neo.so*`. Use one of the two, not both.
+2. Check it before copying: `file libmbe-neo.so` must say `ELF 64-bit LSB shared object, ARM aarch64`, and `llvm-readelf -d libmbe-neo.so` (in the NDK, `toolchains/llvm/prebuilt/*/bin`) must list only `libc.so`, `libm.so` and `libdl.so` as NEEDED (no `libc.so.6`).
+3. Copy it to the phone and import it in **Settings > Codecs > Import .so or .zip**. It must show **Installed**; if it says "cannot be used", the reason Android gave is on the same line (send it with a bug report). A DMR call with voice then plays; if the file was added while the mode was running, close and open the mode once.
+
 Which part you need (the voice codecs are patented; you build or obtain them yourself):
 
 | Mode | Plug-in `onair-codec-<id>` | Decoder library | Desktop (Windows, macOS, Linux) | Android |
@@ -482,6 +502,18 @@ Alternatively, **Save for iridium-toolkit** writes a `.bits` file. Then:
 2. `iridium-parser.py output.bits > output.parsed`
 3. Install the `ir77_ambe_decode` program from osmo-ir77 (<http://git.osmocom.org/osmo-ir77>), as the toolkit's README explains, and
    use its `stats-voc.py` or `voc-cluster.py` to play the voice.
+
+## Auracast (LC3)
+
+Auracast (Bluetooth LE Audio broadcast) carries its sound as LC3. OnAir finds, follows and shows every broadcast without any codec; to hear one you install **liblc3** (the free LC3 library from Google, Apache-2.0). OnAir loads it when it is needed and never ships it. Install the library for your computer, then press **Rescan all** in Help > Voice codecs:
+
+| OS | Install | File OnAir looks for |
+|---|---|---|
+| Linux | `sudo apt install liblc3-1` (Debian and Ubuntu; other distributions call it `liblc3` or `lc3`) | `liblc3.so.1`, `liblc3.so` |
+| macOS | `brew install lc3` or build it from <https://github.com/google/liblc3> with `meson` | `liblc3.1.dylib`, `liblc3.dylib` |
+| Windows | build it from the same source (MSYS2: `meson setup build && ninja -C build`) and put the DLL in the OnAir codecs folder | `lc3.dll`, `liblc3.dll` |
+
+The codecs folders are searched first, then the system. Without the library the mode says "install liblc3 for sound" and keeps showing the broadcast list, metadata and stream statistics. Encrypted broadcasts play only after you type their Broadcast Code.
 
 ## AAC, xHE-AAC and the other FFmpeg codecs
 

@@ -39,6 +39,7 @@ void load(KbdUi& k) {
     snprintf(k.name, sizeof k.name, "%s", p.getS("ham.name", "").c_str());
     snprintf(k.qth, sizeof k.qth, "%s", p.getS("ham.qth", "").c_str());
     k.wpm = (float)p.getD("ham.cwWpm", 20);
+    ham::kbdSetEdgeTones(p.getD("ham.oliviaEdgeTones", 1) != 0);
 }
 
 std::string rxText(App& a, const ham::KbdPreset& p) {
@@ -113,6 +114,12 @@ void hamKbdPanel(HamKbdCtx& c, int preset) {
     ImGui::SetNextItemWidth(90 * gUi);
     ImGui::SliderFloat(tr("Audio Hz"), &k.hz, 300, 3000, "%.0f");
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("The middle of your signal in the audio passband. Choose a clear spot on the waterfall."));
+    if (p.kind == ham::KbdKind::Hfdig && (p.family == KbdOlivia || p.family == KbdContestia)) {
+        bool et = ham::kbdEdgeTones();
+        ImGui::SameLine();
+        if (ImGui::Checkbox(tr("Start and end tones"), &et)) { ham::kbdSetEdgeTones(et); plat::Prefs& pr = plat::basePrefs(); pr.setD("ham.oliviaEdgeTones", et ? 1 : 0); pr.flush(); }
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Two tones at the lowest and highest tone of the signal, one second at the start and at the end, so the other station can tune you in on the waterfall."));
+    }
     if (p.kind == ham::KbdKind::Cw) {
         ImGui::SameLine(); ImGui::SetNextItemWidth(90 * gUi); if (ImGui::SliderFloat(tr("WPM"), &k.wpm, 5, 40, "%.0f")) savePrefs();
         // 4.0: follow the speed of the station in focus (the CW decoder's reading), so you answer as fast as you are called

@@ -9,6 +9,7 @@
 // "Auto" is a.agcOn (so everything that turns the AGC off when the user touches a gain, the remote API's "agc", --agc, still works); Optimise
 // once and Safe start run once and leave the result (with Undo). The amp and the antenna power are never switched unless the user allowed the
 // amp in the popup ("Let auto gain switch the amp", saved per radio as before: agcamp.<radio>).
+#include "../ui/kit/kit.h"
 #include "../app.h"
 #include "../ui/panel_layout.h"
 #include "../ui/touch.h"
@@ -70,8 +71,7 @@ AgUi& S(const App& a) { return forRx(a.rxId); }
 const char* kModeNames[] = {"Off", "Auto", "Optimise once", "Safe start"};
 
 std::string calKey(const DeviceInfo& d) { return d.serial.empty() ? d.name : d.serial; }
-bool radioOk(const App& a) { return a.devIdx >= 0 && a.devIdx < (int)a.devices.size() && a.devices[(size_t)a.devIdx].isRadio(); }
-
+bool radioOk(const App& a) { return a.devIdx >= 0 && a.devIdx < (int)a.devices.size() && a.devices[(size_t)a.devIdx].isRadio() && !a.devices[(size_t)a.devIdx].gainIsDigital(); }
 void loadSettings() {
     AgShared& s = shared();
     if (s.loaded) return;
@@ -188,6 +188,21 @@ void applyCmd(App& a, const ag::AgCommand& cmd) {
 void drawHeadroomBar(App& a, float w) {
     AgUi& s = S(a);
     const ag::AgMeters& m = s.c.meters();
+    if (kit::dialsOn()) {   // the headroom dial: full scale at the right, the target as a mark; the clip lamp stays a lamp after it
+        const double tgt = s.set.v2 ? s.c.target().minHeadroomDb : s.c.headroomTarget();
+        const double head = m.valid ? std::max(0.0, std::min(48.0, m.headroomDb)) : 48;
+        kit::DialSpec d; d.dim = !m.valid; d.mark = (float)(1.0 - std::min(48.0, tgt) / 48.0);
+        d.warnAt = (float)(1.0 - (tgt - 3) / 48.0); d.errorAt = (float)(1.0 - 1.0 / 48.0);
+        char tx[32]; snprintf(tx, sizeof tx, "%.0f dB", m.headroomDb);
+        if (m.valid) d.text = tx;
+        kit::dial("##aghd", (float)(1.0 - head / 48.0), ImVec2(std::min(w, 150 * gUi), 0), d);
+        if (m.clipping) s.lastClipAt = ImGui::GetTime();
+        const bool lamp = ImGui::GetTime() - s.lastClipAt < 2.0;
+        ImGui::SameLine(0, 6 * gUi);
+        ImGui::TextColored(lamp ? pal::badRed() : pal::grey(0.5f), "%s", lamp ? tr("CLIP") : "  ");
+        ImGui::SameLine(0, 6 * gUi);
+        return;
+    }
     const float h = ImGui::GetFrameHeight() * 0.62f;
     const ImVec2 p = ImGui::GetCursorScreenPos();
     ImGui::InvisibleButton("##aghb", ImVec2(w, ImGui::GetFrameHeight()));
@@ -438,6 +453,13 @@ void gear() {
 
 } // namespace
 
+const char* adcOverloadAdvice(const App& a, const char* byHand) {
+    const bool dev = a.devIdx >= 0 && a.devIdx < (int)a.devices.size();
+    if (dev && a.devices[(size_t)a.devIdx].gainIsDigital()) return N_("reduce the gain");
+    return a.agcOn ? N_("AGC is lowering the gain") : byHand;
+}
+
+
 // ------------------------------------------------------------------------------------------------------------------------------ the API
 void autogainSetTrace(const char* path) {
     AgUi& s = forRx(1);   // the debug trace follows the first receiver
@@ -590,7 +612,7 @@ bool manualStageControls(App& a, bool vertical) {
 void autogainControl(App& a, bool vertical, bool running) {
     AgUi& s = S(a);
     loadSettings();
-    int cur = s.oneShot == ag::AgMode::Once ? 2 : s.oneShot == ag::AgMode::Safe ? 3 : a.agcOn ? 1 : 0;
+    int cur = !radioOk(a) ? 0 : s.oneShot == ag::AgMode::Once ? 2 : s.oneShot == ag::AgMode::Safe ? 3 : a.agcOn ? 1 : 0;
     ImGui::AlignTextToFramePadding();
     if (vertical) {   // the label column of the gain rows; the box fills the row up to the settings cog
         const float w = panel::rowLabel(tr("Auto gain"));

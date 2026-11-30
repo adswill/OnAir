@@ -5,6 +5,9 @@
 // continues in the TX view, the beacon list) and the transmit options (callsign, grid, recipient, message, kind, profile, passes, slot timing) that the TX
 // panel draws for the KAWS signal. English texts only. KAWS is simulation-only: it has never been on the air.
 #include "app.h"
+#include "dect2/common/diag.h"
+#include "ui/kit/mode_export_ui.h"
+#include "dect2/export/mode_exports.h"
 #include "../panels/tx_state.h"
 #include "dect2/kaws/kaws_tel.h"
 #include "dect2/kaws/kaws_txgen.h"
@@ -93,6 +96,12 @@ void tab(App& a) {
     ImGui::TextColored(t.state == 2 ? ImVec4(0.45f, 0.85f, 0.5f, 1) : t.state == 1 ? ImVec4(0.95f, 0.8f, 0.4f, 1) : ImVec4(0.6f, 0.6f, 0.6f, 1), "%s", stateName(t.state));
     ImGui::SameLine();
     if (ImGui::SmallButton("Clear##kaws")) a.engine.kaws().clearLists();
+    {
+        static std::string note;
+        ImGui::SameLine();
+        if (kit::exportButton("Save chat...", "The chat messages as a text file", "kaws-chat", ".txt", [&] { return dect2::xport::kawsChatText(a.rx.kaws.chats); }, note) < 0) DIAG(481212, "The chat file could not be written (%s).", note.c_str());
+        kit::exportNote(note);
+    }
     ImGui::Spacing();
     row("UTC (computer)", hms(t.utcNow));
     row("profile", profileLabel(t.profile));

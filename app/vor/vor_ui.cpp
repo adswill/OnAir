@@ -14,7 +14,9 @@
 #include "dect2/ils/ils.h"
 #include "dect2/vor/vor_db.h"
 #include "dect2/vor/vor_rx.h"
+#include "dect2/vor/vor_cdi.h"
 #include "dect2/vor/vor_tel.h"
+#include "ui/kit/theme_tokens.h"
 #include <algorithm>
 #include <cfloat>
 #include <cmath>
@@ -43,6 +45,7 @@ struct Slot {                    // one station of the fix, or one frequency of 
 
 struct State {
     bool loaded = false;
+    float obsDeg = 0;                // the selected OBS course, 0 .. 360 (the CDI below)
     std::vector<dect2::NavStation> db;
     std::string dbPath, dbMsg;
     int viewVor = 0, viewIls = 0;
@@ -92,6 +95,7 @@ void load() {
     plat::Prefs& d = plat::prefs();
     S.fix[0].freqMhz = d.getD("vorFixA", 113.0); S.fix[1].freqMhz = d.getD("vorFixB", 116.6);
     S.dwell = (float)d.getD("vorDwell", 8);
+    S.obsDeg = (float)dect2::navWrap360(d.getD("vorObs", 0));
     S.identFilter = d.getB("vorIdFilter", true);
     S.map.zoom = (int)d.getI("vorZoom", 7);
     const std::string st = d.getS("vorScan", "");
@@ -102,7 +106,7 @@ void load() {
 void save() {
     plat::Prefs& d = plat::prefs();
     d.setD("vorFixA", S.fix[0].freqMhz); d.setD("vorFixB", S.fix[1].freqMhz); d.setD("vorDwell", S.dwell);
-    d.setB("vorIdFilter", S.identFilter); d.setS("vorScan", S.scanText); d.setS("vorDb", S.dbPath);
+    d.setB("vorIdFilter", S.identFilter); d.setD("vorObs", S.obsDeg); d.setS("vorScan", S.scanText); d.setS("vorDb", S.dbPath);
 }
 
 const dect2::NavStation* stationOf(const std::string& ident, double mhz) { return ident.empty() ? nullptr : dect2::navMatch(S.db, ident, mhz); }
@@ -174,6 +178,38 @@ void identLine(const App& a, const dect2::VorTelemetry& t) {
     }
 }
 
+// OBS course and its course deviation needle (vor_cdi.h): full scale is 10 deg either side; the flag says TO or FROM the station
+void obsCdi(const App& a, const dect2::VorTelemetry& t) {
+    float obs = S.obsDeg;
+    ImGui::SetNextItemWidth(130 * gUi);
+    if (ImGui::DragFloat("##vorobs", &obs, 0.5f, 0.f, 0.f, tr("OBS %05.1f deg"))) S.obsDeg = (float)dect2::navWrap360(obs);
+    if (ImGui::IsItemDeactivatedAfterEdit()) save();
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("The course you want to fly. Drag it, or drag past 0 / 360 to wrap."));
+    const bool valid = live(a) && t.vorValid;
+    if (!valid) { ImGui::TextDisabled("%s", tr("no radial, so no course deviation")); return; }
+    const dect2::VorCdi c = dect2::vorCdi(t.radialDeg, S.obsDeg);
+    const ImVec2 p = ImGui::GetCursorScreenPos();
+    const float w = 240 * gUi, h = 26 * gUi, half = w / 2 - 10 * gUi;
+    ImGui::Dummy(ImVec2(w, h));
+    ImDrawList* dl = ImGui::GetWindowDrawList();
+    const ImVec2 q(p.x + w, p.y + h), ctr(p.x + w / 2, p.y + h / 2);
+    dl->AddRectFilled(p, q, ImGui::GetColorU32(kit::tokens().bg1), 4 * gUi);
+    dl->AddRect(p, q, ImGui::GetColorU32(kit::tokens().controlBorder), 4 * gUi, 0, 1.2f * gUi);
+    for (int k = -2; k <= 2; k++) {           // dots at -10, -5, 0, +5, +10 deg
+        if (k == 0) { dl->AddLine(ImVec2(ctr.x, p.y + 4 * gUi), ImVec2(ctr.x, q.y - 4 * gUi), ImGui::GetColorU32(kit::tokens().border), 1.2f * gUi); continue; }
+        dl->AddCircleFilled(ImVec2(ctr.x + k * half / 2, ctr.y), 2.5f * gUi, ImGui::GetColorU32(kit::tokens().textDim), 8);
+    }
+    const float nx = ctr.x + (float)c.needle * half;
+    dl->AddLine(ImVec2(nx, p.y + 3 * gUi), ImVec2(nx, q.y - 3 * gUi), ImGui::GetColorU32(kit::tokens().accent), 3 * gUi);
+    ImGui::SameLine();
+    ImGui::BeginGroup();
+    ImGui::PushFont(a.mono, 0);
+    ImGui::Text("%s", c.to ? tr("TO") : tr("FROM"));
+    ImGui::TextDisabled("%+.1f deg", c.deviationDeg);
+    ImGui::PopFont();
+    ImGui::EndGroup();
+}
+
 void radialView(App& a) {
     const bool on = live(a);
     const dect2::VorTelemetry& t = a.rx.vor;
@@ -202,6 +238,7 @@ void radialView(App& a) {
     }
     ImGui::EndGroup();
     if (on) identLine(a, t);
+    if (on) obsCdi(a, t);
     if (S.radHist.size() > 2) {
         std::vector<float> v(S.radHist.begin(), S.radHist.end());
         ImGui::PlotLines("##vorh", v.data(), (int)v.size(), 0, "radial, last 2 min", FLT_MAX, FLT_MAX, ImVec2(ImGui::GetContentRegionAvail().x, std::max(40 * gUi, ImGui::GetContentRegionAvail().y - 4 * gUi)));

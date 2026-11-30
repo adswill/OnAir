@@ -132,6 +132,10 @@ static void plutoUsrpSoapyChecks() {
         const TxHwPlan a = usrpTxPlan(tune(1.2e9, 0, 50), 0, {});
         CHECK(a.rateHz == 1e6 && a.antenna == "TX/RX" && a.gains.size() == 1 && a.gains[0].first.empty() && a.gains[0].second == 50, "usrp defaults");
         CHECK(usrpTxPlan(tune(1.2e9, 0.05e6, 0), 0, {}).rateHz == 0.2e6, "usrp lowest rate");
+        // #677: a B210 receiving at 8 Msps; the CP16 transmitter asked for its own 2 Msps and moved the shared clock under the receiver
+        CHECK(usrpSharedTxRate(2e6, 8e6, true) == 8e6, "usrp B2xx transmit follows the running receiver rate");
+        CHECK(usrpSharedTxRate(2e6, 0, true) == 2e6, "usrp B2xx without a receiver keeps the asked rate");
+        CHECK(usrpSharedTxRate(2e6, 8e6, false) == 2e6, "usrp with independent rates keeps the asked rate");
         CHECK(usrpTxPlan(tune(1.2e9, 1e6, 120), 1e6, {0, 76}).gains[0].second == 76, "usrp gain clamped to the reported range only");
         TxTune t = tune(1.2e9, 4e6, 10); t.offsetHz = -2e3; t.radio["ppm"] = "-1";
         CHECK(near(usrpTxPlan(t, 4e6, {}).loHz, (1.2e9 - 2e3) / (1 - 1e-6), 1e-3), "usrp offset and ppm");

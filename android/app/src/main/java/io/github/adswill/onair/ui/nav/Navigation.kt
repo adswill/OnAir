@@ -26,6 +26,7 @@ enum class Dest(val route: String, val topLevel: Boolean) {
     LOG("log", false),
     ABOUT("about", false),
     CODECS("codecs", false),
+    FOXHUNT("foxhunt", false),
     ONBOARDING("onboarding", false);
 
     companion object {

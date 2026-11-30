@@ -104,6 +104,7 @@ void devicesView(App& a) {
         ImGui::PushFont(a.mono, 0); ImGui::TextColored(c, "%s", d.lapText.c_str()); ImGui::PopFont();
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("first heard %s%s\nlast on %.0f MHz", clock(d.firstWall).c_str(), dect2::timefmt::sfx(), d.lastMhz);
         ImGui::TableNextColumn(); ImGui::PushFont(a.mono, 0); ImGui::TextUnformatted(d.addr.c_str()); ImGui::PopFont();
+        if (!d.vendor.empty()) { ImGui::SameLine(); ImGui::TextDisabled("%s", d.vendor.c_str()); }
         ImGui::TableNextColumn(); ImGui::TextUnformatted(d.kind.c_str());
         ImGui::TableNextColumn();
         ImGui::Text("%4.0f", d.rssi);

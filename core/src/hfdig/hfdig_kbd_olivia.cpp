@@ -58,11 +58,12 @@ inline int contestiaCode(int ch) {
 // ------------------------------------------------------------------ transmitter
 class OliviaMod : public Modulator {
 public:
-    OliviaMod(const KbdConfig& c, double centre) : p_(c, centre), cosT_(p_.symLen), tap_(p_.symLen, 0.f), blk_(p_.spb), fhtBuf_(p_.spb) {
+    OliviaMod(const KbdConfig& c, double centre) : p_(c, centre), edge_(c.edgeTones), cosT_(p_.symLen), tap_(p_.symLen, 0.f), blk_(p_.spb), fhtBuf_(p_.spb) {
         for (int i = 0; i < p_.symLen; i++) cosT_[i] = (float)std::cos(2 * kPi * i / p_.symLen);
         wrap_ = p_.symLen - 1;
     }
     void next(std::vector<float>& out, TextSrc& src) override {
+        if (edge_ && !started_) { started_ = true; edgeTones(out); }
         if (sym_ == 0) {
             uint8_t in[8] = {0};
             for (int i = 0; i < p_.bits; i++) in[i] = first_ && i == 0 ? 0 : (uint8_t)src.next();
@@ -73,7 +74,23 @@ public:
         if (++sym_ >= p_.spb) sym_ = 0;
         for (int i = 0; i < p_.sep; i++) { out.push_back(tap_[tp_] * 0.5f); tap_[tp_] = 0; tp_ = (tp_ + 1) & wrap_; }
     }
+    void finish(std::vector<float>& out) override {
+        if (!edge_) return;
+        for (int i = 0; i < p_.symLen; i++) { out.push_back(tap_[tp_] * 0.5f); tap_[tp_] = 0; tp_ = (tp_ + 1) & wrap_; }
+        edgeTones(out);
+    }
 private:
+    // The two edge tones of Olivia (fldigi's manual: "exactly at the lowest and uppermost tones for the selection of tones and bandwidth"), sent together
+    // for kEdgeSec with a short ramp; the audio frequency of tone t is (firstCarrier + 2 t) * 8000 / symLen
+    void edgeTones(std::vector<float>& out) {
+        const double lo = (p_.firstCarrier) * 8000.0 / p_.symLen, hi = (p_.firstCarrier + 2 * (p_.tones - 1)) * 8000.0 / p_.symLen;
+        const int n = (int)(kEdgeSec * 8000), ramp = 160;
+        for (int i = 0; i < n; i++) {
+            const double e = i < ramp ? 0.5 - 0.5 * std::cos(kPi * i / ramp) : i >= n - ramp ? 0.5 - 0.5 * std::cos(kPi * (n - 1 - i) / ramp) : 1.0;
+            out.push_back((float)(0.25 * e * (std::sin(2 * kPi * lo * i / 8000.0) + std::sin(2 * kPi * hi * i / 8000.0))));
+        }
+    }
+    static constexpr double kEdgeSec = 1.0;
     void encodeBlock(const uint8_t* in) {
         std::fill(blk_.begin(), blk_.end(), (uint8_t)0);
         const int nShift = p_.contestia ? 5 : 13;
@@ -118,6 +135,7 @@ private:
         }
     }
     Params p_;
+    bool edge_ = false, started_ = false;
     std::vector<float> cosT_, tap_;
     std::vector<uint8_t> blk_;
     std::vector<int8_t> fhtBuf_;
@@ -288,7 +306,7 @@ private:
     }
 
     static constexpr int kInteg = 4;
-    float thr_ = 4.0f;   // fldigi: 3.0; noise alone locked now and then at that level (checked over minutes of noise in the tests)
+    float thr_ = 3.5f;   // fldigi: 3.0; measured over 300 s of noise per mode (tests/hfdig/test_hfdig_olivia_meas.cpp): 3.0 locks on noise and prints characters, 3.5 prints none and decodes 1 to 2 dB lower than 4.0
     KbdConfig cfg_;
     double centre_ = 1500;
     std::unique_ptr<Params> p_;

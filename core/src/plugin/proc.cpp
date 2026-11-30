@@ -245,14 +245,20 @@ std::unique_ptr<Runner> startProcess(const StartOptions& o, std::string& err) {
     std::vector<char*> argv;
     for (auto& a : args) argv.push_back(const_cast<char*>(a.c_str()));
     argv.push_back(nullptr);
+#if defined(DECT2_IOS)
+    const pid_t pid = -1;   // an iPhone app starts no helper process
+#else
     const pid_t pid = fork();
+#endif
     if (pid < 0) { err = "cannot start the helper process"; return nullptr; }
     if (pid == 0) {
         dup2(inP[0], 0);
         dup2(outP[1], 3);
         if (devnull >= 0) { dup2(devnull, 1); dup2(devnull, 2); }
         for (int fd = 4; fd < 256; fd++) ::close(fd);
+#if !defined(DECT2_IOS)
         execv(argv[0], argv.data());
+#endif
         _exit(127);
     }
     ::close(inP[0]); ::close(outP[1]); if (devnull >= 0) ::close(devnull);

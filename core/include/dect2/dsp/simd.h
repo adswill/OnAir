@@ -12,6 +12,8 @@
 // The body is always inlined, into an AVX2 wrapper (compiled with target("avx2,fma")) and into the baseline path. Other targets compile the
 // plain function. ARM uses NEON intrinsics where they exist (guarded by __ARM_NEON) and the compiler's own vectoriser elsewhere.
 #if defined(__GNUC__) && defined(__x86_64__) && !defined(DECT2_NO_SIMD)
+#include <cstdlib>
+#include <cstring>
 #define DECT2_X86_DISPATCH 1
 #define DECT2_AVX2_TARGET __attribute__((target("avx2,fma")))
 #define DECT2_SIMD_BODY static inline __attribute__((always_inline))
@@ -22,7 +24,12 @@ inline bool cpuHasAvx2() {
 #if defined(DECT2_TEST_FORCE_AVX2)   // tests under an emulator that runs AVX2 but does not report it (Rosetta 2)
     static const bool v = true;
 #else
-    static const bool v = [] { __builtin_cpu_init(); return __builtin_cpu_supports("avx2") && __builtin_cpu_supports("fma"); }();
+    // ONAIR_SIMD=sse4 (or sse2) in the environment hides AVX2, to measure what a processor without it (Celeron N5105, issue #734) does
+    static const bool v = [] {
+        const char* o = getenv("ONAIR_SIMD");
+        if (o && (!strcmp(o, "sse4") || !strcmp(o, "sse2") || !strcmp(o, "off"))) return false;
+        __builtin_cpu_init(); return __builtin_cpu_supports("avx2") && __builtin_cpu_supports("fma");
+    }();
 #endif
     return v;
 }
