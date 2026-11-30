@@ -283,8 +283,11 @@ bool section(const char* title, bool openByDefault) {
         return o;
     }
     ImGui::PushStyleColor(ImGuiCol_Header, ImVec4(1, 1, 1, 0.045f));
+    ImGui::PushStyleColor(ImGuiCol_Border, ImVec4(0, 0, 0, 0));   // no bright outline round the header: the tint alone marks it
+    ImGui::PushStyleVar(ImGuiStyleVar_FrameBorderSize, 0.f);
     const bool open = typo::collapsingHeader(trw(title), openByDefault ? ImGuiTreeNodeFlags_DefaultOpen : 0);
-    ImGui::PopStyleColor();
+    ImGui::PopStyleVar();
+    ImGui::PopStyleColor(2);
     if (open) { panel::gSectionTopY = ImGui::GetCursorPosY(); panel::gSectionTopFrame = ImGui::GetFrameCount(); }
     return open;
 }

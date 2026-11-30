@@ -1176,7 +1176,7 @@ void windowPanel(App& a) {
     if (!ind.empty()) {
         ImGui::TextColored(pal::badRed(), "%s", "\xE2\x97\x8F");
         ImGui::SameLine();
-        ImGui::TextColored(pal::warnAmber(), "%s", ind.c_str());
+        ImGui::TextDisabled("%s", ind.c_str());   // plain status text; amber is for real warnings
     } else ImGui::TextDisabled("%s", status);
     ImGui::Separator();
 
