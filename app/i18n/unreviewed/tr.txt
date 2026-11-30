@@ -4699,3 +4699,153 @@ Lines up each line with the ones around it (timing jitter)
 Width as received
 Fax width
 Noise
+Remove specks
+Even out stripes
+Even out bands
+Denoise
+Non-local means
+Stronger and slower than the default bilateral filter (not used while a picture is still arriving)
+Deinterlace
+Chart levels
+Black ink and white paper found from the picture; the step between them made harder without making thin lines jagged
+Auto levels
+Local contrast (CLAHE)
+Detail and colour
+Sharpen
+Sharpen radius
+Upscale x2
+Lanczos, held to the range of the pixels around (no ringing); not used while a picture is still arriving
+Colour fringes
+Moves the colour back under the brightness (SSTV chroma offset) and smooths the colour noise more than the detail
+Colour cast
+Enhance
+Shows the picture enhanced. The picture as received is always kept and saved as it is
+Enhancement settings
+after
+before | after
+Before and after: the part left of the line is the picture as received
+Hold to compare
+Save enhanced PNG...
+Apply to all new images
+new pictures start enhanced, and the gallery keeps an enhanced copy next to each one
+enhancing...
+error
+settings##x
+Host
+Key / id line (optional)
+Add a target...
+more frames like it
+SondeHub (tracker.sondehub.org)
+off by default, see note
+SondeHub upload is switched off until SondeHub has validated OnAir's decoders (see issue #526)
+The SondeHub database and map. Not APRS-IS: OnAir sends the frames over HTTPS in SondeHub's own format, every 15 s.
+last upload:
+Uploader callsign
+Antenna (optional)
+Send my station position (shown on the SondeHub map)
+Chase car: send my moving GPS position every 30 s
+Needs a live GPS position (Radiosonde map > My position > GPS). Without one the chase position is not sent.
+The uploader callsign needs 3 to 64 characters.
+What is sent##sondehubjson
+Station record (PUT /listeners):
+Last telemetry upload (PUT /sondes/telemetry, gzip-compressed):
+SondeHub's last answer:
+Advanced##sondehubadv
+upload every (s)##sondehub
+SondeHub's own uploader uses 15 s. While a DFM or Meisei sonde is heard the wait is 1.5 times longer (at most 30 s) so SondeHub's checks get enough points.
+Contact e-mail (optional, only the SondeHub admins see it)
+Server##sondehubsrv
+last line:
+Callsign-SSID
+beacon every (min)
+Not a valid callsign (like DG9BFC-10).
+Everything that sends what you receive to a website or service. Each one is off until you tick it. Your callsign and location are in My station.
+APRS-IS
+Receive-only: packets heard on the air go to APRS-IS, nothing from the Internet is ever sent out on the air. Your passcode stays in your settings only.
+Not a valid callsign (like LY1ABC or LY1ABC-10).
+Advanced##aprsgate
+packets per minute, all
+packets per minute, per station
+same packet again after (s)
+WSPRnet
+Send WSPR spots to WSPRnet (wsprnet.org)
+WSPR decodes only. Spots are public. A valid amateur radio callsign and locator are required.
+Radiosonde upload (SondeHub, APRS-IS)
+ADS-B aggregators
+Send to aggregators (each target is off until you tick it, with your own account details)
+AIS aggregators
+KISS (packet radio)
+Your callsign, location and antenna height in one place. The uploads, the maps and the sonde look angles use them.
+Use it for all upload targets
+Copies this callsign into PSK Reporter, WSPRnet (without the -SSID), SondeHub and the radiosonde APRS-IS targets. The APRS-IS passcodes stay as they are.
+No location set yet.
+locator or latitude, longitude##stnloc
+Set location from the map
+Location settings...
+Antenna height
+Own height (m)##sondeown
+Set your antenna height above sea level, in metres. It goes into the station position of the uploads and is used for the line-of-sight angle to a sonde. Press Enter.
+Height is 0 m: set your antenna height above sea level.
+For a map or navigation program that takes a GPS: the sonde chosen in the radiosonde list is sent as GPS sentences.
+Selected sonde in Google Earth
+Upload to websites
+Send to programs
+Share my radio
+My station
+Serial / NMEA output
+Install the Aaronia RTSA-Suite PRO
+OnAir drives the SPECTRAN V6 and V6 ECO through Aaronia's RTSA API library, which comes with the RTSA-Suite PRO. OnAir cannot include it.
+Aaronia offers the RTSA-Suite PRO for Windows and Linux. On a Mac, use the SPECTRAN from a Windows or Linux computer.
+Download the RTSA-Suite PRO for Windows from aaronia.com/downloads and install it (with its SPECTRAN V6 driver).
+Download the RTSA-Suite PRO for Linux from aaronia.com/downloads and install it (to /opt/aaronia-rtsa-suite).
+Add Aaronia's udev rule as its installer explains, then unplug and replug the SPECTRAN.
+Restart OnAir and press the refresh button next to the radio list.
+Open Aaronia downloads
+SPECTRAN notes
+Install the Tektronix RSA API
+OnAir drives the Tektronix RSA306, RSA500A and RSA600A through Tektronix's RSA API library, a free download from tek.com. OnAir cannot include it.
+Tektronix offers the RSA API for Windows and Linux. On a Mac, use the analyser from a Windows or Linux computer.
+Close SignalVu-PC if it is open.
+Download the RSA API for Linux from tek.com (Support > Software, search for "RSA API") and install it as its notes explain, with its udev rule.
+Open the RSA API download
+Tektronix RSA notes
+Set up the RX888 MkII on Windows
+OnAir talks to the RX888 MkII over USB with libusb. On Windows the radio needs the WinUSB driver from Zadig for both USB IDs: 04B4:00F3 (boot loader) and 04B4:00F1 (running, "RX888mk2"). Use a USB 3 port; official packages include SDDC_FX3.img in the codecs folder.
+On macOS and Linux this Windows driver step does not apply; use udev rules on Linux if the radio is not listed.
+Install WinUSB with Zadig (zadig.akeo.ie): Options → List All Devices.
+Install WinUSB for 04B4:00F3, then again for 04B4:00F1 (RX888mk2).
+Unplug the USB cable, plug into a USB 3 port on the computer, then press refresh in the radio list.
+Install OnAir's udev rules (install-udev-rules.sh), then unplug and replug the radio.
+Open Zadig
+RX888 notes
+The IC-R8600 needs Icom's firmware file
+The I/Q OUT port of the IC-R8600 has no program of its own: OnAir loads Icom's firmware into its RAM each time (nothing is flashed to the radio). The file is Icom's, so OnAir cannot include it.
+Copy that file to this computer.
+Open Radio settings for the radio and choose Import Icom firmware.
+Set up the IC-R8600 I/Q port on Windows
+OnAir talks to the IC-R8600 I/Q port over USB with libusb. On Windows it needs the WinUSB driver for both USB IDs: 0C26:0022 (before the firmware) and 0C26:0023 (running). Icom's own driver, HDSDR and OnAir cannot share the port.
+This is a Windows driver problem. On this system, close any other program that uses the radio, unplug the I/Q USB cable, plug it in again and press the refresh button.
+Close HDSDR and any other program that uses the radio.
+In Zadig (zadig.akeo.ie), List All Devices and install WinUSB for 0C26:0022, then again for 0C26:0023 once it has appeared.
+Unplug and replug the I/Q USB cable, then press the refresh button.
+The RX888 came back on the Cypress driver
+OnAir loaded the RX888 firmware, and the radio then reconnects as USB ID 04B4:00F1. The Cypress driver from the official RX-888 setup (the one HDSDR and ExtIO use) has that device. OnAir talks to the radio with libusb instead, and it does not ship a driver.
+This is a Windows driver. On this system, unplug the radio, plug it into a USB 3 port and try again.
+Install the WinUSB driver once with Zadig (zadig.akeo.ie): Options, List All Devices, choose the device whose USB ID is 04B4:00F1, choose the driver WinUSB, then Install.
+Do the same for 04B4:00F3 if OnAir can no longer see the radio before it starts.
+Unplug the radio, plug it into a USB 3 port and press the refresh button.
+The RX888 did not come back after its firmware loaded
+Starting the RX888 loads a program into its USB chip. The radio disconnects (that is the USB sound) and connects again as a new device. OnAir looked for that new device and it did not show up in time.
+Unplug the radio, plug it into a USB 3 port on the computer and press the refresh button.
+Try once more.
+In Zadig (zadig.akeo.ie), List All Devices and install the WinUSB driver for USB ID 04B4:00F1. The USB package from the official RX-888 setup hides this device from OnAir, and OnAir does not ship a driver.
+Press the refresh button.
+The radio is busy
+Another program, or another receiver in OnAir, is using this radio. Only one can use it at a time.
+Close the other program (another SDR program, a second OnAir, a command line tool).
+Unplug the radio, plug it in again and press the refresh button next to the radio list.
+This account may not use the radio
+The radio is plugged in, but the system does not let your account open it.
+If it still fails, close other SDR programs.
+The radio has the wrong driver
+The system gave the radio a driver OnAir cannot use.

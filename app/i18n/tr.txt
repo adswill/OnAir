@@ -7790,3 +7790,153 @@ Lines up each line with the ones around it (timing jitter)	Her satırı çevresi
 Width as received	Alındığı gibi genişlik
 Fax width	Faks genişliği
 Noise	Gürültü
+Remove specks	Lekeleri kaldır
+Even out stripes	Şeritleri düzleştir
+Even out bands	Bantları düzleştir
+Denoise	Gürültü gider
+Non-local means	Yerel olmayan ortalama
+Stronger and slower than the default bilateral filter (not used while a picture is still arriving)	Varsayılan iki yönlü filtreden daha güçlü ve daha yavaş (resim hâlâ gelirken kullanılmaz)
+Deinterlace	Satır atlamayı gider
+Chart levels	Harita düzeyleri
+Black ink and white paper found from the picture; the step between them made harder without making thin lines jagged	Siyah mürekkep ve beyaz kâğıt resimden bulunur; aralarındaki geçiş, ince çizgileri testere dişli yapmadan keskinleştirilir
+Auto levels	Otomatik düzeyler
+Local contrast (CLAHE)	Yerel kontrast (CLAHE)
+Detail and colour	Ayrıntı ve renk
+Sharpen	Keskinleştir
+Sharpen radius	Keskinleştirme yarıçapı
+Upscale x2	2 kat büyüt
+Lanczos, held to the range of the pixels around (no ringing); not used while a picture is still arriving	Lanczos, çevredeki piksellerin aralığında tutulur (titreşim yok); resim hâlâ gelirken kullanılmaz
+Colour fringes	Renk kenarları
+Moves the colour back under the brightness (SSTV chroma offset) and smooths the colour noise more than the detail	Rengi parlaklığın altına geri kaydırır (SSTV kroma kayması) ve renk gürültüsünü ayrıntıdan daha çok yumuşatır
+Colour cast	Renk tonu
+Enhance	İyileştir
+Shows the picture enhanced. The picture as received is always kept and saved as it is	Resmi iyileştirilmiş gösterir. Alındığı gibi resim her zaman tutulur ve olduğu gibi kaydedilir
+Enhancement settings	İyileştirme ayarları
+after	sonra
+before | after	önce | sonra
+Before and after: the part left of the line is the picture as received	Önce ve sonra: çizginin solundaki kısım alındığı gibi resimdir
+Hold to compare	Karşılaştırmak için basılı tut
+Save enhanced PNG...	İyileştirilmiş PNG'yi kaydet...
+Apply to all new images	Tüm yeni resimlere uygula
+new pictures start enhanced, and the gallery keeps an enhanced copy next to each one	yeni resimler iyileştirilmiş başlar ve galeri her birinin yanında iyileştirilmiş bir kopya tutar
+enhancing...	iyileştiriliyor...
+error	hata
+settings##x	ayarlar##x
+Host	Sunucu
+Key / id line (optional)	Anahtar / kimlik satırı (isteğe bağlı)
+Add a target...	Hedef ekle...
+more frames like it	buna benzer daha fazla çerçeve
+SondeHub (tracker.sondehub.org)	SondeHub (tracker.sondehub.org)
+off by default, see note	varsayılan olarak kapalı, nota bakın
+SondeHub upload is switched off until SondeHub has validated OnAir's decoders (see issue #526)	SondeHub yüklemesi, SondeHub OnAir'ın kod çözücülerini doğrulayana kadar kapalıdır (#526 sorununa bakın)
+The SondeHub database and map. Not APRS-IS: OnAir sends the frames over HTTPS in SondeHub's own format, every 15 s.	SondeHub veritabanı ve haritası. APRS-IS değildir: OnAir çerçeveleri HTTPS üzerinden SondeHub'ın kendi biçiminde, her 15 sn'de bir gönderir.
+last upload:	son yükleme:
+Uploader callsign	Yükleyici çağrı işareti
+Antenna (optional)	Anten (isteğe bağlı)
+Send my station position (shown on the SondeHub map)	İstasyon konumumu gönder (SondeHub haritasında gösterilir)
+Chase car: send my moving GPS position every 30 s	Takip aracı: hareket eden GPS konumumu her 30 sn'de bir gönder
+Needs a live GPS position (Radiosonde map > My position > GPS). Without one the chase position is not sent.	Canlı bir GPS konumu gerekir (Radyosonde haritası > Konumum > GPS). Olmadan takip konumu gönderilmez.
+The uploader callsign needs 3 to 64 characters.	Yükleyici çağrı işareti 3 ila 64 karakter olmalı.
+What is sent##sondehubjson	Gönderilen veriler##sondehubjson
+Station record (PUT /listeners):	İstasyon kaydı (PUT /listeners):
+Last telemetry upload (PUT /sondes/telemetry, gzip-compressed):	Son telemetri yüklemesi (PUT /sondes/telemetry, gzip sıkıştırmalı):
+SondeHub's last answer:	SondeHub'ın son yanıtı:
+Advanced##sondehubadv	Gelişmiş##sondehubadv
+upload every (s)##sondehub	yükleme aralığı (sn)##sondehub
+SondeHub's own uploader uses 15 s. While a DFM or Meisei sonde is heard the wait is 1.5 times longer (at most 30 s) so SondeHub's checks get enough points.	SondeHub'ın kendi yükleyicisi 15 sn kullanır. DFM veya Meisei sonde duyulduğunda bekleme 1,5 kat daha uzundur (en çok 30 sn), böylece SondeHub'ın denetimleri yeterli nokta alır.
+Contact e-mail (optional, only the SondeHub admins see it)	İletişim e-postası (isteğe bağlı, yalnızca SondeHub yöneticileri görür)
+Server##sondehubsrv	Sunucu##sondehubsrv
+last line:	son satır:
+Callsign-SSID	Çağrı işareti-SSID
+beacon every (min)	işaret aralığı (dk)
+Not a valid callsign (like DG9BFC-10).	Geçerli bir çağrı işareti değil (DG9BFC-10 gibi).
+Everything that sends what you receive to a website or service. Each one is off until you tick it. Your callsign and location are in My station.	Aldığınız şeyi bir web sitesine veya hizmete gönderen her şey. Her biri işaretleyene kadar kapalıdır. Çağrı işaretiniz ve konumunuz İstasyonum bölümündedir.
+APRS-IS	APRS-IS
+Receive-only: packets heard on the air go to APRS-IS, nothing from the Internet is ever sent out on the air. Your passcode stays in your settings only.	Yalnızca alım: havadan duyulan paketler APRS-IS'e gider; internetten gelen hiçbir şey havaya gönderilmez. Parolanız yalnızca ayarlarınızda kalır.
+Not a valid callsign (like LY1ABC or LY1ABC-10).	Geçerli bir çağrı işareti değil (LY1ABC veya LY1ABC-10 gibi).
+Advanced##aprsgate	Gelişmiş##aprsgate
+packets per minute, all	dakikada paket, tümü
+packets per minute, per station	dakikada paket, istasyon başına
+same packet again after (s)	aynı paket şu süre sonra tekrar (sn)
+WSPRnet	WSPRnet
+Send WSPR spots to WSPRnet (wsprnet.org)	WSPR noktalarını WSPRnet'e (wsprnet.org) gönder
+WSPR decodes only. Spots are public. A valid amateur radio callsign and locator are required.	Yalnızca WSPR kodu çözümleri. Noktalar herkese açıktır. Geçerli bir amatör telsiz çağrı işareti ve lokatör gerekir.
+Radiosonde upload (SondeHub, APRS-IS)	Radyosonde yüklemesi (SondeHub, APRS-IS)
+ADS-B aggregators	ADS-B toplayıcıları
+Send to aggregators (each target is off until you tick it, with your own account details)	Toplayıcılara gönder (her hedef, sizin kendi hesap bilgilerinizle, işaretleyene kadar kapalıdır)
+AIS aggregators	AIS toplayıcıları
+KISS (packet radio)	KISS (paket telsiz)
+Your callsign, location and antenna height in one place. The uploads, the maps and the sonde look angles use them.	Çağrı işaretiniz, konumunuz ve anten yüksekliğiniz tek yerde. Yüklemeler, haritalar ve sonde bakış açıları bunları kullanır.
+Use it for all upload targets	Tüm yükleme hedefleri için kullan
+Copies this callsign into PSK Reporter, WSPRnet (without the -SSID), SondeHub and the radiosonde APRS-IS targets. The APRS-IS passcodes stay as they are.	Bu çağrı işaretini PSK Reporter, WSPRnet (-SSID olmadan), SondeHub ve radyosonde APRS-IS hedeflerine kopyalar. APRS-IS parolaları olduğu gibi kalır.
+No location set yet.	Henüz konum ayarlanmadı.
+locator or latitude, longitude##stnloc	lokatör veya enlem, boylam##stnloc
+Set location from the map	Konumu haritadan ayarla
+Location settings...	Konum ayarları...
+Antenna height	Anten yüksekliği
+Own height (m)##sondeown	Kendi yüksekliğim (m)##sondeown
+Set your antenna height above sea level, in metres. It goes into the station position of the uploads and is used for the line-of-sight angle to a sonde. Press Enter.	Anten yüksekliğinizi deniz seviyesinden metre cinsinden ayarlayın. Yüklemelerin istasyon konumuna girer ve bir sondeye görüş hattı açısı için kullanılır. Enter'a basın.
+Height is 0 m: set your antenna height above sea level.	Yükseklik 0 m: anten yüksekliğinizi deniz seviyesinden ayarlayın.
+For a map or navigation program that takes a GPS: the sonde chosen in the radiosonde list is sent as GPS sentences.	GPS alan bir harita veya navigasyon programı için: radyosonde listesinde seçilen sonde GPS cümleleri olarak gönderilir.
+Selected sonde in Google Earth	Google Earth'te seçilen sonde
+Upload to websites	Web sitelerine yükle
+Send to programs	Programlara gönder
+Share my radio	Telsizimi paylaş
+My station	İstasyonum
+Serial / NMEA output	Seri / NMEA çıkışı
+Install the Aaronia RTSA-Suite PRO	Aaronia RTSA-Suite PRO'yu kur
+OnAir drives the SPECTRAN V6 and V6 ECO through Aaronia's RTSA API library, which comes with the RTSA-Suite PRO. OnAir cannot include it.	OnAir, SPECTRAN V6 ve V6 ECO'yu RTSA-Suite PRO ile birlikte gelen Aaronia'nın RTSA API kitaplığı üzerinden sürer. OnAir bunu dahil edemez.
+Aaronia offers the RTSA-Suite PRO for Windows and Linux. On a Mac, use the SPECTRAN from a Windows or Linux computer.	Aaronia, RTSA-Suite PRO'yu Windows ve Linux için sunar. Mac'te SPECTRAN'ı bir Windows veya Linux bilgisayardan kullanın.
+Download the RTSA-Suite PRO for Windows from aaronia.com/downloads and install it (with its SPECTRAN V6 driver).	RTSA-Suite PRO'yu Windows için aaronia.com/downloads adresinden indirin ve kurun (SPECTRAN V6 sürücüsüyle birlikte).
+Download the RTSA-Suite PRO for Linux from aaronia.com/downloads and install it (to /opt/aaronia-rtsa-suite).	RTSA-Suite PRO'yu Linux için aaronia.com/downloads adresinden indirin ve kurun (/opt/aaronia-rtsa-suite konumuna).
+Add Aaronia's udev rule as its installer explains, then unplug and replug the SPECTRAN.	Aaronia'nın udev kuralını kurucusunun açıkladığı gibi ekleyin, sonra SPECTRAN'ın fişini çekip yeniden takın.
+Restart OnAir and press the refresh button next to the radio list.	OnAir'ı yeniden başlatın ve telsiz listesinin yanındaki yenileme düğmesine basın.
+Open Aaronia downloads	Aaronia indirmelerini aç
+SPECTRAN notes	SPECTRAN notları
+Install the Tektronix RSA API	Tektronix RSA API'yi kur
+OnAir drives the Tektronix RSA306, RSA500A and RSA600A through Tektronix's RSA API library, a free download from tek.com. OnAir cannot include it.	OnAir, Tektronix RSA306, RSA500A ve RSA600A'yı tek.com'dan ücretsiz indirilen Tektronix RSA API kitaplığı üzerinden sürer. OnAir bunu dahil edemez.
+Tektronix offers the RSA API for Windows and Linux. On a Mac, use the analyser from a Windows or Linux computer.	Tektronix, RSA API'yi Windows ve Linux için sunar. Mac'te analizörü bir Windows veya Linux bilgisayardan kullanın.
+Close SignalVu-PC if it is open.	Açıksa SignalVu-PC'yi kapatın.
+Download the RSA API for Linux from tek.com (Support > Software, search for "RSA API") and install it as its notes explain, with its udev rule.	RSA API'yi Linux için tek.com adresinden indirin (Destek > Yazılım, "RSA API" arayın) ve notlarında açıklandığı gibi udev kuralıyla birlikte kurun.
+Open the RSA API download	RSA API indirmesini aç
+Tektronix RSA notes	Tektronix RSA notları
+Set up the RX888 MkII on Windows	RX888 MkII'yi Windows'ta ayarla
+OnAir talks to the RX888 MkII over USB with libusb. On Windows the radio needs the WinUSB driver from Zadig for both USB IDs: 04B4:00F3 (boot loader) and 04B4:00F1 (running, "RX888mk2"). Use a USB 3 port; official packages include SDDC_FX3.img in the codecs folder.	OnAir, RX888 MkII ile libusb üzerinden USB ile konuşur. Windows'ta telsizin her iki USB kimliği için Zadig'den WinUSB sürücüsüne ihtiyacı vardır: 04B4:00F3 (önyükleyici) ve 04B4:00F1 (çalışırken, "RX888mk2"). Bir USB 3 bağlantı noktası kullanın; resmi paketler codecs klasöründe SDDC_FX3.img içerir.
+On macOS and Linux this Windows driver step does not apply; use udev rules on Linux if the radio is not listed.	macOS ve Linux'ta bu Windows sürücü adımı geçerli değildir; telsiz listelenmiyorsa Linux'ta udev kurallarını kullanın.
+Install WinUSB with Zadig (zadig.akeo.ie): Options → List All Devices.	WinUSB'yi Zadig (zadig.akeo.ie) ile kurun: Seçenekler → Tüm Aygıtları Listele.
+Install WinUSB for 04B4:00F3, then again for 04B4:00F1 (RX888mk2).	WinUSB'yi 04B4:00F3 için kurun, sonra 04B4:00F1 (RX888mk2) için tekrar kurun.
+Unplug the USB cable, plug into a USB 3 port on the computer, then press refresh in the radio list.	USB kablosunu çıkarın, bilgisayardaki bir USB 3 bağlantı noktasına takın, sonra telsiz listesinde yenile'ye basın.
+Install OnAir's udev rules (install-udev-rules.sh), then unplug and replug the radio.	OnAir'ın udev kurallarını (install-udev-rules.sh) kurun, sonra telsizin fişini çekip yeniden takın.
+Open Zadig	Zadig'i aç
+RX888 notes	RX888 notları
+The IC-R8600 needs Icom's firmware file	IC-R8600, Icom'un yazılım dosyasına ihtiyaç duyar
+The I/Q OUT port of the IC-R8600 has no program of its own: OnAir loads Icom's firmware into its RAM each time (nothing is flashed to the radio). The file is Icom's, so OnAir cannot include it.	IC-R8600'ün I/Q OUT bağlantı noktasının kendi programı yoktur: OnAir, Icom'un yazılımını her seferinde belleğine yükler (telsize hiçbir şey yazılmaz). Dosya Icom'a aittir, bu yüzden OnAir bunu dahil edemez.
+Copy that file to this computer.	Bu dosyayı bu bilgisayara kopyalayın.
+Open Radio settings for the radio and choose Import Icom firmware.	Telsiz için Telsiz ayarlarını açın ve Icom yazılımını içe aktar seçeneğini seçin.
+Set up the IC-R8600 I/Q port on Windows	IC-R8600 I/Q bağlantı noktasını Windows'ta ayarla
+OnAir talks to the IC-R8600 I/Q port over USB with libusb. On Windows it needs the WinUSB driver for both USB IDs: 0C26:0022 (before the firmware) and 0C26:0023 (running). Icom's own driver, HDSDR and OnAir cannot share the port.	OnAir, IC-R8600 I/Q bağlantı noktasıyla libusb üzerinden USB ile konuşur. Windows'ta her iki USB kimliği için WinUSB sürücüsü gerekir: 0C26:0022 (yazılımdan önce) ve 0C26:0023 (çalışırken). Icom'un kendi sürücüsü, HDSDR ve OnAir bağlantı noktasını paylaşamaz.
+This is a Windows driver problem. On this system, close any other program that uses the radio, unplug the I/Q USB cable, plug it in again and press the refresh button.	Bu bir Windows sürücü sorunudur. Bu sistemde telsizi kullanan diğer programları kapatın, I/Q USB kablosunu çıkarıp yeniden takın ve yenile düğmesine basın.
+Close HDSDR and any other program that uses the radio.	HDSDR'ı ve telsizi kullanan diğer programları kapatın.
+In Zadig (zadig.akeo.ie), List All Devices and install WinUSB for 0C26:0022, then again for 0C26:0023 once it has appeared.	Zadig'de (zadig.akeo.ie) Tüm Aygıtları Listele'yi seçin ve WinUSB'yi 0C26:0022 için kurun, sonra 0C26:0023 göründüğünde onun için tekrar kurun.
+Unplug and replug the I/Q USB cable, then press the refresh button.	I/Q USB kablosunu çıkarıp yeniden takın, sonra yenile düğmesine basın.
+The RX888 came back on the Cypress driver	RX888, Cypress sürücüsüyle geri döndü
+OnAir loaded the RX888 firmware, and the radio then reconnects as USB ID 04B4:00F1. The Cypress driver from the official RX-888 setup (the one HDSDR and ExtIO use) has that device. OnAir talks to the radio with libusb instead, and it does not ship a driver.	OnAir, RX888 yazılımını yükledi ve telsiz ardından 04B4:00F1 USB kimliğiyle yeniden bağlanır. Resmi RX-888 kurulumundaki Cypress sürücüsü (HDSDR ve ExtIO'nun kullandığı) bu aygıta sahiptir. OnAir telsizle bunun yerine libusb ile konuşur ve bir sürücü içermez.
+This is a Windows driver. On this system, unplug the radio, plug it into a USB 3 port and try again.	Bu bir Windows sürücüsüdür. Bu sistemde telsizin fişini çekin, bir USB 3 bağlantı noktasına takın ve yeniden deneyin.
+Install the WinUSB driver once with Zadig (zadig.akeo.ie): Options, List All Devices, choose the device whose USB ID is 04B4:00F1, choose the driver WinUSB, then Install.	WinUSB sürücüsünü Zadig (zadig.akeo.ie) ile bir kez kurun: Seçenekler, Tüm Aygıtları Listele, USB kimliği 04B4:00F1 olan aygıtı seçin, sürücü olarak WinUSB'yi seçin, sonra Kur.
+Do the same for 04B4:00F3 if OnAir can no longer see the radio before it starts.	OnAir telsizi başlamadan önce artık göremiyorsa aynısını 04B4:00F3 için yapın.
+Unplug the radio, plug it into a USB 3 port and press the refresh button.	Telsizin fişini çekin, bir USB 3 bağlantı noktasına takın ve yenile düğmesine basın.
+The RX888 did not come back after its firmware loaded	RX888 yazılımı yüklendikten sonra geri dönmedi
+Starting the RX888 loads a program into its USB chip. The radio disconnects (that is the USB sound) and connects again as a new device. OnAir looked for that new device and it did not show up in time.	RX888'i başlatmak USB çipine bir program yükler. Telsiz bağlantısını keser (USB sesi budur) ve yeni bir aygıt olarak yeniden bağlanır. OnAir o yeni aygıtı aradı ama zamanında görünmedi.
+Unplug the radio, plug it into a USB 3 port on the computer and press the refresh button.	Telsizin fişini çekin, bilgisayardaki bir USB 3 bağlantı noktasına takın ve yenile düğmesine basın.
+Try once more.	Bir kez daha deneyin.
+In Zadig (zadig.akeo.ie), List All Devices and install the WinUSB driver for USB ID 04B4:00F1. The USB package from the official RX-888 setup hides this device from OnAir, and OnAir does not ship a driver.	Zadig'de (zadig.akeo.ie) Tüm Aygıtları Listele'yi seçin ve USB kimliği 04B4:00F1 için WinUSB sürücüsünü kurun. Resmi RX-888 kurulumundaki USB paketi bu aygıtı OnAir'dan gizler ve OnAir bir sürücü içermez.
+Press the refresh button.	Yenile düğmesine basın.
+The radio is busy	Telsiz meşgul
+Another program, or another receiver in OnAir, is using this radio. Only one can use it at a time.	Başka bir program veya OnAir'daki başka bir alıcı bu telsizi kullanıyor. Aynı anda yalnızca biri kullanabilir.
+Close the other program (another SDR program, a second OnAir, a command line tool).	Diğer programı kapatın (başka bir SDR programı, ikinci bir OnAir veya bir komut satırı aracı).
+Unplug the radio, plug it in again and press the refresh button next to the radio list.	Telsizin fişini çekin, yeniden takın ve telsiz listesinin yanındaki yenile düğmesine basın.
+This account may not use the radio	Bu hesap telsizi kullanamayabilir
+The radio is plugged in, but the system does not let your account open it.	Telsiz takılı, ama sistem hesabınızın onu açmasına izin vermiyor.
+If it still fails, close other SDR programs.	Hâlâ başarısız olursa diğer SDR programlarını kapatın.
+The radio has the wrong driver	Telsizin sürücüsü yanlış
+The system gave the radio a driver OnAir cannot use.	Sistem telsize OnAir'ın kullanamayacağı bir sürücü verdi.
