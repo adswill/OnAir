@@ -7,6 +7,9 @@
 #include "dect2/fastscan/hunt.h"
 #include "dect2/fastscan/handoff.h"
 #include "dect2/fastscan/preroll_feed.h"
+#include "dect2/m17/m17_proto.h"
+#include "dect2/fusion/fusion_proto.h"
+#include "dect2/dstar/dstar_proto.h"
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -22,12 +25,14 @@ static int gFail = 0;
 static uint64_t mix(uint64_t x) { x += 0x9E3779B97F4A7C15ULL; x = (x ^ (x >> 30)) * 0xBF58476D1CE4E5B9ULL; x = (x ^ (x >> 27)) * 0x94D049BB133111EBULL; return x ^ (x >> 31); }
 
 struct Sig {
-    enum Kind { Dmr, Tetra, Pocsag, Am, Spur, FmVoice, NoiseBurst, Aprs, Ais } kind = Spur;
+    enum Kind { Dmr, Tetra, Pocsag, Am, Spur, FmVoice, NoiseBurst, Aprs, Ais, SyncSym } kind = Spur;
     double freqHz = 0, amp = 1.2, tStart = 0, tEnd = 1e9, baud = 1200;
     uint64_t seed = 1;
     double phase = 0;   // FM integrator
     double aph = 0;     // AFSK audio phase
     std::vector<uint8_t> line;   // NRZI line level per symbol (Aprs, Ais)
+    std::vector<double> symLevels;   // symbol levels (SyncSym: 4FSK +-1/+-3 or GMSK +-1)
+    double devHz = 600;          // FM deviation per unit of level (SyncSym)
     // the symbol / bit value k
     int sym(uint64_t k) const { return (int)(mix(seed * 7919 + k) & 3); }
     static double lvl(int d) { return d == 1 ? 3 : d == 0 ? 1 : d == 2 ? -1 : -3; }
@@ -71,6 +76,13 @@ struct Sig {
                 break;
             }
             case Am: z = amp * (1.0 + 0.7 * (0.5 * std::sin(2 * M_PI * 700 * tt) + 0.5 * std::sin(2 * M_PI * 1700 * tt + 1))); break;
+            case SyncSym: {
+                const size_t k = (size_t)(tt * baud);
+                if (k >= symLevels.size()) break;
+                phase += 2 * M_PI * symLevels[k] * devHz / rate;
+                z = std::polar(amp, phase);
+                break;
+            }
             case Aprs: case Ais: {
                 const size_t k = (size_t)(tt * baud);
                 if (k >= line.size()) break;
@@ -227,6 +239,66 @@ int main() {
             if (proveTarget(*huntTarget("ais"), x.data(), x.size(), R, 0).ok) falseProof++;
         }
         printf("noise and DMR taken for APRS/AIS: false proofs %d of %d\n", falseProof, trials * 2);
+        CHECK(falseProof == 0);
+    }
+    // ---- M17 (4FSK), YSF (C4FM) and D-STAR (GMSK): HuntM17Proof, HuntYsfProof, HuntDstarProof, HuntSyncNoiseNoProof ----
+    // a symbol stream with the mode's sync word at every frame period, random symbols between
+    auto framed = [](const std::vector<double>& pat, size_t period, size_t nSym, uint64_t seed, const std::vector<double>& alpha) {
+        std::vector<double> s(nSym);
+        for (size_t i = 0; i < nSym; i++) s[i] = alpha[mix(seed * 131 + i) % alpha.size()];
+        for (size_t f = 0; f + pat.size() <= nSym; f += period) for (size_t j = 0; j < pat.size(); j++) s[f + j] = pat[j];
+        return s;
+    };
+    int8_t m17p[8], ysfp[fusion::kSyncDibits];
+    m17::syncSymbols(m17::kSyncLsf, m17p);
+    fusion::syncLevels(ysfp);
+    std::vector<double> m17Pat(m17p, m17p + 8), ysfPat(ysfp, ysfp + fusion::kSyncDibits), dstarPat;
+    for (int i = 0; i < 24; i++) dstarPat.push_back(dstar::kDataSync[i] ? 1 : -1);
+    const std::vector<double> alpha4 = {-3, -1, 1, 3}, alpha2 = {-1, 1};
+    {
+        Sig g = mk(Sig::SyncSym, 2000, 41, 4800);
+        g.symLevels = framed(m17Pat, 192, (size_t)(0.6 * 4800), 41, alpha4);
+        g.devHz = 600;
+        SimSource s({g}, R, 41);
+        std::vector<cf32> x((size_t)(0.4 * R));
+        std::string e; s.retune(0, e); s.capture(x.data(), x.size());
+        const Proof p = proveTarget(*huntTarget("m17"), x.data(), x.size(), R, 2000);
+        printf("m17: %s\n", p.what.c_str());
+        CHECK(p.ok);
+    }
+    {
+        Sig g = mk(Sig::SyncSym, 2000, 42, 4800);
+        g.symLevels = framed(ysfPat, 480, (size_t)(0.6 * 4800), 42, alpha4);
+        g.devHz = 600;
+        SimSource s({g}, R, 42);
+        std::vector<cf32> x((size_t)(0.4 * R));
+        std::string e; s.retune(0, e); s.capture(x.data(), x.size());
+        const Proof p = proveTarget(*huntTarget("ysf"), x.data(), x.size(), R, 2000);
+        printf("ysf: %s\n", p.what.c_str());
+        CHECK(p.ok);
+    }
+    {
+        Sig g = mk(Sig::SyncSym, 2000, 43, 4800);
+        g.symLevels = framed(dstarPat, 2016, (size_t)(1.0 * 4800), 43, alpha2);   // one data sync every 420 ms
+        g.devHz = 1200;
+        SimSource s({g}, R, 43);
+        std::vector<cf32> x((size_t)(0.5 * R));
+        std::string e; s.retune(0, e); s.capture(x.data(), x.size());
+        const Proof p = proveTarget(*huntTarget("dstar"), x.data(), x.size(), R, 2000);
+        printf("dstar: %s\n", p.what.c_str());
+        CHECK(p.ok);
+    }
+    {
+        int falseProof = 0, trials = 6;
+        for (int i = 0; i < trials; i++) {
+            SimSource s({}, R, 70 + i);   // noise only
+            std::vector<cf32> x((size_t)(0.5 * R));
+            std::string e; s.retune(0, e); s.capture(x.data(), x.size());
+            if (proveTarget(*huntTarget("m17"), x.data(), x.size(), R, 0).ok) falseProof++;
+            if (proveTarget(*huntTarget("ysf"), x.data(), x.size(), R, 0).ok) falseProof++;
+            if (proveTarget(*huntTarget("dstar"), x.data(), x.size(), R, 0).ok) falseProof++;
+        }
+        printf("noise taken for M17/YSF/D-STAR: false proofs %d of %d\n", falseProof, trials * 3);
         CHECK(falseProof == 0);
     }
 
