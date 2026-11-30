@@ -3841,3 +3841,803 @@ Test on recording
 Test signal
 SNR (dB)
 Frequency error (Hz)
+Clock error (ppm)
+Generate and decode
+Save the test signal...
+Mode Builder
+Form
+The JSON has errors; the form shows the last valid definition and editing it replaces the JSON.
+JSON
+Tidy
+Rewrite the JSON in the standard layout (valid definitions only)
+Paste
+Format: docs/MODE-BUILDER.md (the Signal Lab writes the same JSON)
+The Mode Builder makes a decoder from a description of a digital protocol: modulation, sync word, frame length, error correction, check value and fields. Build one, test it on a recording or on a test signal made from it, then register it: it is listed here as a mode of its own.
+Open the Mode Builder
+No custom modes yet.
+Your custom modes
+instantaneous frequency (Hz)
+envelope (1 = full scale)
+Measured values saved to the definition.
+Waiting for a signal: the view fills while the squelch is open.
+orange: slicer thresholds, green: measured level centres
+crosses: ideal points, dots: symbols after carrier recovery
+%d of %d level clusters found    separation %.1f    %s %.1f dB
+eye SNR
+EVM %.1f %%    Eb/N0 %.1f dB    carrier offset %+.0f Hz
+threshold %zu: %.4g %s (measured %.4g)
+measured deviation %.0f Hz    offset %+.0f Hz
+The clusters are not separate yet: weak signal, wrong symbol rate or deviation, or only noise.
+Use measured deviation / offset
+Writes the measured deviation and the carrier offset into the definition.
+Writes the measured carrier offset into the definition.
+The slicer thresholds follow the signal by themselves; nothing to write.
+This custom mode is not registered any more.
+Edit in Mode Builder
+Custom modes run on receiver 1.
+%s %d, %.0f Bd    symbols %llu    sync words %llu    frames %llu    %s    last SNR %.0f dB
+Custom mode: signal
+Custom mode: listening
+The definition does not load:
+From the Protocol lab: check the frame length, the fields and the check value, then test it on the recording.
+Whole-span carrier detector
+Threshold dB
+A carrier must be this far above the noise floor to be found
+Quiet below dB
+Hysteresis: a found carrier counts as quiet only below this
+Minimum SNR dB
+Mode's own dwell and hold
+A new carrier must stay on this long before it is decoded
+Hold s
+A quiet carrier keeps its decoder this long
+Carriers at most
+When the decoders take longer than this share of real time, the weakest carrier is dropped (never the one you listen to)
+Channel spacing of the search. Automatic uses the mode's own (12.5 kHz for DMR). The raster passes through the channel you are tuned to.
+Snap found frequencies to the raster
+Show each carrier on its channel centre instead of the measured frequency, which wanders a few hundred Hz with the transmitter's drift.
+Known channels first
+Channels of this mode in the frequency database are found at a 3 dB lower threshold
+only
+Carriers in the span (click: listen and show; double click or Tune: tune to it)
+Settings##wide
+noise %.1f dB, %zu carriers, CPU %.0f %% of real time, at most %d
+too slow: the weakest carriers were dropped (%llu); raise the CPU limit or narrow the span
+filter
+locked only
+on air only
+Age
+a known channel of this mode (frequency database)
+held %.0f s
+Rec
+Stop the IQ recording of this carrier
+Record this carrier's IQ (WAV, 4 samples per channel step) to the carriers folder
+Last 7 days
+Last 30 days
+MHz (0 = open)
+Source file
+Best match first
+Recording:
+Open mode screen
+Export TXT
+Export GeoJSON
+Rebuild index
+Notches
+Narrow band-stops in front of the spectrum, the waterfall and the decoders, for a birdie you point at: right-click a peak on the spectrum and choose Add notch here. 'Stays at this RF frequency' keeps cancelling the same carrier when you retune; 'Follows the tuning' keeps the same offset from the centre (an image or LO artefact of the radio). The spectrum shows the signal after the notch.
+Notch on
+Offset from the centre of the capture. Type Hz, kHz or MHz (a bare number is kHz); a minus sign is below the centre.
+Radio frequency of the carrier. Type Hz, kHz or MHz (a bare number is MHz).
+Width of the cut, 25 Hz to 5 kHz. A narrow notch removes a carrier; a wider one forgives a carrier that drifts.
+Stays at this RF frequency
+Follows the tuning
+None. Right-click a peak on the spectrum: Add notch here.
+Delete all notches
+Add a notch at the tuned frequency
+CubeSat
+Picture (two channels)
+Instrument data
+High-resolution picture
+Picture (three channels)
+Space-weather telemetry
+Microwave scans
+Platform messages
+Pictures, during announced events
+APRS packets
+Activity monitor
+LoRa frames
+Telemetry frames
+IQ recording only (framing not decoded)
+IQ recording only
+skipped: receiver in use
+skipped: transmitting
+Download TLEs from Keplerpass
+From: Celestrak, Keplerpass, and any TLE servers you add
+Hide TLE servers
+Manage TLE servers
+Built-in: Celestrak and Keplerpass (always available)
+Add server
+About the Doppler fit
+now, %d min left
+Orbits: built-in set, %.0f days old
+Orbits: updated %.0f h ago
+Orbits: updated %.0f days ago
+Orbits: from files
+Satellite orbits age: older ones predict the times less well. They update by themselves once a day while this window is open or a pass is armed; without a network the saved and built-in ones are used.
+poor
+low
+fair
+excellent
+find a satellite (name)
+On the map with its last and next orbit and its footprint
+az %.0f  el %.0f  range %.0f km
+%+.1f kHz at AOS, %+.1f kHz at LOS
+%s - %s  max %.0f°  %d:%02d  %s > %s
+Orbit %.1f days old at this pass
+The times could be off by about %.0f s. Update the orbits.
+Stop this pass
+Cancel this pass
+At AOS the receiver tunes, sets the mode, follows the Doppler shift, records and decodes, then saves. A receiver in another mode is switched for the pass and put back afterwards.
+The antenna mount follows the pass.
+peak over %.0f deg
+Lists a pass when it climbs at least this high. A listed pass is still received from horizon to horizon.
+Only what my setup can hear
+Hides passes whose frequency is outside the selected radio or antenna. Nothing is blocked: untick it to arm anything.
+Any antenna
+VHF (137-146 MHz)
+UHF (400-470 MHz)
+VHF + UHF
+L-band dish (1.4-1.8 GHz)
+and %d more
+Starts
+conflict with %s
+Track and record this pass: at AOS the receiver tunes, sets the mode, follows the Doppler shift and records
+Follow and schedule
+following #%d
+Follow the satellite
+Every pass of this satellite, as long as this is ticked. To receive one pass, arm it instead.
+Point the antenna mount
+Drives the rotator or telescope mount set up in View > Antenna rotator: waits at the rise point, follows the satellite, parks at LOS
+horizon %.0f deg
+Raise it for hills or buildings: AOS and LOS are worked out for this elevation
+Show retired satellites
+Satellites that have stopped transmitting for good (NOAA 15, 18 and 19, decommissioned in 2025)
+Take every listed pass by itself
+Takes the passes the filters list, highest priority first. Overlapping passes are trimmed or skipped; a pass you armed always wins over these.
+Also switch a running receiver
+Finished passes
+Update orbits
+The world map with the chosen satellites' orbits, footprints and day and night
+working out the passes: the next one will be armed
+Getting the satellite orbits from celestrak.org...
+No orbits for this satellite yet: update them in View > Passes.
+Working out the next pass...
+No pass of this satellite in the next two days.
+(updating the orbits from celestrak.org)
+Save pictures to
+Pictures you save go to a folder per mode inside this one, named by date, time and mode.
+Open folder##picsave
+Open folder##picsaved
+OOK / ASK
+2FSK / GFSK
+4FSK
+Open in Mode Builder
+Turn this result into a decoder: the Mode Builder opens with a definition made from it
+Measure this radio's clock error
+Measures how far this radio's clock is off against a signal of known frequency and sets the ppm correction for this radio. Let the radio warm up for about 10 minutes first.
+This radio has no frequency correction setting: the result cannot be applied.
+Method
+The station the receiver is tuned to
+Typed carrier
+or an AM carrier of known frequency (MHz, 0 = list)
+A station's pilot is not always exact: repeat on two or three stations. Strong, steady stations are best.
+The ATSC pilot sits 309.44 kHz above the lower channel edge; the radio is tuned to it. A main carrier, accurate to a fraction of a ppm.
+Time stations and long/medium-wave broadcast carriers are exact. The radio must reach the frequency (direct sampling or an upconverter below 24 MHz).
+Expected frequency (MHz)
+Observed frequency (MHz)
+Type the frequency a signal shows with the present setting, and the frequency it should have.
+Done: %+.2f ppm (95%% interval +-%.2f ppm).
+Quick check
+A short measurement with the present correction: does it still hold? Nothing is stored.
+Track drift (10 min)
+Measure every minute or so for 10 minutes and draw the drift: shows when the radio has warmed up.
+Drift track (ppm over time)
+%d measurements this session: %+.2f ppm, 95%% interval +-%.2f ppm.
+Apply %+.2f ppm to this radio
+Icom IC-R8600 firmware
+Firmware found.
+Needs Icom firmware, see ?
+Import Icom firmware...
+Firmware stored in 
+Choose IC-R8600_usb_iq.spt (or spt_seq.json). OnAir converts it, checks its SHA-256 and keeps a copy in your OnAir folder.
+Icom IC-R8600 (I/Q)
+Where to get it
+What OnAir does
+Windows, Linux
+Driver written from the work of Topol (in collaboration with AI, MIT) and Pieter Ibelings (ic-r8600-usb-iq, MIT).
+Loading driver settings...
+Search name, tag or note (#tag = exact tag)
+Advanced##libadv
+No tags yet: use Edit on a recording to add tags and a note.
+Clear filter
+Edit##rectag
+Tags and a note for this recording
+Tags, separated by commas
+Save##rectag
+Cancel##rectag
+Does the radio show in the Source list?
+Unplug the radio and plug it into another USB port with a data cable. On Linux, check the radio's udev rules (Help > Troubleshooting). Then pick the radio again in the Source list.
+Is the antenna connected to the radio's receive port?
+Connect the antenna to the port the radio labels for receive, and tighten the connector. Try another antenna cable if you have one.
+Does the spectrum show signal when you tune to a station you know is on the air?
+Check the frequency and the band for the mode, then raise the gain a little. Make sure the sample rate is Auto.
+Does the radio accept the sample rate the mode needs?
+Set the sample rate to Auto. A radio cannot run at every rate, so OnAir then picks the nearest rate the radio offers.
+Do you hear sound when Listen is on?
+Turn Listen on, raise the volume, and choose the output device in the audio output popup.
+Answer what you can. Each No shows one thing to try.
+Yes
+Antenna rotator
+Antenna rotator or telescope mount: GS-232 / Yaesu, Hamlib rotctld (works with almost any rotator) or ASCOM Alpaca. Corrected az/el include your offsets below.
+Serial
+TCP
+Hamlib rotctld
+ASCOM Alpaca
+Start rotctld (Hamlib) for your rotator, then connect here. Goto mounts.
+Alpaca runs over HTTP on every OS. On Windows, reach an ASCOM driver through the ASCOM Remote server. Takes Alt/Az positions, and axis speeds when the mount allows it.
+Telescope number
+Find Alpaca servers
+No Alpaca server answered on this network.
+Test connection
+testing…
+Connect on start
+Calibration and limits
+Azimuth offset (°)
+Elevation offset (°)
+Corrected = mechanical + offset. Map bearings use corrected azimuth.
+Shortest path azimuth
+Limit azimuth travel
+Az min
+Az max
+Limit elevation travel
+El min
+El max
+Park azimuth
+Park elevation
+Calibrate with a geostationary satellite
+Peak the dish on a DVB-S signal from the satellite (signal meter or OnAir lock). Leave the rotator as it is — even if it reads 0° when you are not on north. OnAir compares the true sky direction to the mechanical reading and stores the offset.
+Set the receiver position in ADS-B or View > Map first.
+No catalogued GEO slots above 5° elevation from here.
+Calibrate azimuth from peaked satellite
+Calibrate elevation from peaked satellite
+Calibrate az + el from peaked satellite
+Auto-find azimuth offset (signal peak)
+Sweeps ±24° on the rotator and picks the strongest DVB-S/S2 lock (Ku or L-band) or spectrum carrier, then sets the offset to the selected satellite. Tune near the signal first.
+Go to computed aim (rough)
+Uses current offsets. After calibration this should match the satellite; before calibration, peak on signal first, then calibrate.
+Manual aim
+Or point at a landmark / north: enter the true bearing and apply.
+True azimuth now (°)
+North = 0°
+True elevation now (°)
+Set azimuth offset from aim
+(connect and read position)
+Set elevation offset from aim
+Use a known tilt (e.g. 0° horizontal) with the antenna at that angle.
+Point the mount at the tracked satellite
+Turn on Track in View > Satellite passes. The mount waits at the rise point before AOS, follows the satellite through the pass (with axis speeds on mounts that take them) and parks or stops at LOS.
+Park after the pass (otherwise stop)
+Choose a connection above first.
+This mount takes axis speeds: smooth tracking.
+Goto mount: a new position about once a second.
+Rotator is off.
+Connected
+Show mechanical position
+position unknown (not connected or no reply yet)
+Azimuth (corrected)
+Elevation (corrected)
+Park
+Read position
+Point at a bearing from the receiver (ADS-B / Map position):
+Point rotator
+Set the receiver position in ADS-B or View > Map to use bearings.
+Download failed
+SatNOGS transmitters
+Downloads the public SatNOGS DB lists (db.satnogs.org, read only, nothing is sent). Cached for 24 hours.
+list age
+no list yet: press Refresh
+Alive only
+receiver position not set: passes are for a placeholder
+Next pass
+Sets the frequency and opens the OnAir mode that fits this mode
+Sets the frequency (OnAir has no decoder for this mode)
+Press Refresh to download the list
+analysing
+reading the recording
+selection at %.4f MHz, %.1f kHz wide, %.2f s
+Paste one frame or stream per line, as bits (0/1) or hex.
+analysing the bits
+making and analysing a test signal
+Spectrum selection
+How to select
+Select the unknown signal on the spectrum: the Identify tool (key I) or Shift+drag across it. While this window is open the samples of that selection are kept, and the lab analyses them.
+Analyse each new selection
+Analyse the last selection
+Start the radio (or a recording) first.
+No selection yet.
+Paste bits
+Bits you already have (from another tool): one frame or stream per line, as 0/1 or hex. Stages 4 to 6 run on them.
+Analyse the bits
+A made-up signal with a known structure (the same generator as the evaluation): see what the lab finds, then compare with what was sent.
+Signal number
+Make and analyse
+Saved analysis
+An analysis saved before (its frames, fields and notes).
+Load...
+loading
+Order (0 auto)
+Symbol rate (Bd, 0 = estimate)
+Shortest pause between bursts (ms)
+Sent:
+Copy the log
+Bandwidth %.0f Hz (99 %% of the power), %.0f Hz at -3 dB
+Carrier offset %+.1f Hz, SNR %.1f dB
+%zu burst(s), on %.0f %% of the time, mean burst %.2f ms%s
+ (continuous)
+The bursts repeat every %.3f ms
+Family
+Used: %s-%d
+Deviation %.0f Hz, tone spacing %.0f Hz, modulation index %.2f
+Spread-spectrum hint: noise-like, or a repeating chip code.
+envelope variation %.2f, kurtosis %.2f, near-zero %.0f %%, x^n lines %.0f / %.0f / %.0f / %.0f, frequency levels %d, cyclic prefix %.2f, flatness %.2f
+%zu symbols
+EVM %.0f %%
+timing jitter %.3f symbols
+soft values of the slicer
+constellation after the carrier loop
+Symbol rate %.3f Bd, confidence %.0f %%
+Rate (Bd)
+Estimates within 2 % vote together; spectral lines at twice or three times a rate support it. Set the rate under Options to override.
+The decodings tried, most structured first. Two-chip codes (Manchester, Miller) need valid chip pairs. Pick one to decode the frames again with it.
+Descrambler
+Chip violations
+Invert the bits
+Descramble with it
+Preamble %zu bits; %zu frames of %zu bits%s
+ (lengths vary)
+Bit-stream autocorrelation peaks at lags %s
+Sync word (bits)
+Re-frame
+Sync word candidate
+No checksum from the catalogue fits the frames (CRC-8/16/32 variants, Fletcher-16, sums, XOR; every start, position, bit and byte order, both polarities). The bits may still hold errors, or the frames are whitened another way.
+%s at the end of each frame, over bits %s%zu.., %s first, %s, %d of %d frames
+%s over bits %s%zu..%zu, at bit %zu, %s first, %s, %d of %d frames
+Frame %d, bits %zu..%zu (%zu bits)
+LSB first
+This field in every frame
+Make this a field
+No frames yet.
+Heat: how often a bit changes
+Heat: entropy
+Diff two frames
+bit %d: ones %.0f %%, entropy %.2f, changes %.0f %%
+Frames %d and %d differ in %zu bits: %s
+Click or drag across the bits of a frame to read them as hex, numbers or text.
+Frame 0
+Notes (saved with the analysis and in the Mode Builder description)
+Mode Builder description...
+Symbol rate, modulation, line code, sync word, frame length, fields and checksum as JSON (docs/SIGNAL-LAB.md); Mode Builder turns it into a decoder.
+Copy it
+Frames as CSV...
+Hex dump...
+Copy the hex dump
+Save the analysis...
+The description plus the frames, the decoded streams, the log and your notes; load it again under Saved analysis.
+Runs the lab on many made-up signals (FSK, GMSK, OOK, PSK with line codes, scramblers, preambles, CRCs, noise and offsets) and counts how often each stage gets the truth back.
+Run the evaluation
+evaluating
+Copy the report
+No selection yet: select the signal on the spectrum first.
+Demodulates LoRa (chirp spread spectrum) frames from the Recording or the last spectrum selection with the settings below, or finds the settings itself. Receive only: nothing is decrypted.
+Recording (the file of the Recording tab)
+Last spectrum selection
+(none, pick one in the Recording tab)
+Spreading factor
+Coding rate
+Only used with the implicit header: an explicit header carries the coding rate.
+Sync word (hex)
+Low data rate optimisation
+Implicit header
+Payload bytes
+CRC
+Inverted IQ
+Preamble chirps
+Offset from the centre (Hz)
+Auto-detect also measures the offset
+Demodulate
+Auto-detect parameters
+Survey all channels
+Finds every LoRa signal in the whole capture at once, whatever its spreading factor, bandwidth or sync word, and says which network it looks like (Meshtastic preset, LoRaWAN plan, LoRa APRS, MeshCore, private). Nothing has to be set first.
+Centre frequency of the capture (MHz, optional)
+surveying the LoRa signals
+searching the LoRa parameters
+demodulating LoRa
+Combinations that heard a preamble (best first):
+Duty
+Copy the frames as hex
+Signal Lab
+Works out an unknown digital signal step by step: channel, modulation, symbol rate, symbols, line code, frames, checksum and fields. Every stage shows what it found and how sure it is.
+Summary
+1 Channel
+2 Modulation
+3 Symbol rate
+4 Line code
+5 Frames
+6 Bit viewer
+LoRa demodulator
+Evaluation
+no radio here reaches this frequency
+needs a radio with a higher sample rate
+no free radio connected
+no antenna for this band
+needs an active antenna
+needs a dish
+needs a cable feed
+the active antenna needs power (this radio has no bias tee)
+%d receivers moved to a better radio.
+Add antenna
+Enter your antennas once. Modes then use the right radio and antenna by themselves, and the mode list shows what can be received here and what is missing.
+No radio found yet. Connect one and it appears here.
+Surprise me
+Tries a mode this station can receive, ones you have not heard yet more often.
+Choose the radio automatically
+Selecting a mode moves to another free radio only when the selected one cannot do it. A radio that works is left alone.
+Give every stopped receiver its best free radio
+Active (has an amplifier)
+Dish
+Cable feed
+Any radio
+Connected to
+Closed captions (CC)
+LAN swarm
+Finds other OnAir programs on this local network and lists what they are doing. Off until you switch it on. Stays on this network (nothing goes to the internet) and sends no IQ and no audio. Controlling another node needs a one-time pairing; transmit and the voice keys can never be reached.
+Join the swarm...
+This is exactly what will be announced every 5 seconds:
+Switch on
+Leave the swarm
+%d network(s), %llu seen, %llu ignored, control port %d, %llu requests served
+No other nodes seen yet.
+Range (MHz)
+Paired
+Sync memories
+Pair...
+MHz for Tune
+Type the pairing code that node shows (32 letters and digits):
+Pair
+Let another node control this one
+Show a pairing code (2 minutes)
+Type it on the other node (Pair...). Anyone who sees it can pair, so keep it private. It works once.
+Cancel pairing
+Revoke
+Coordinated scan
+Scan with the paired nodes
+%zu part(s) of the range were not covered.
+Pooled results
+%zu messages, %zu tracks (from this node and the paired ones; the same message heard twice is one row)
+Heard by
+Record on decode...
+Save the samples around any decode that matches a rule you set
+Freeze the picture; the service keeps filling the buffer. Play resumes from here (Space)
+How far behind live the picture is. Drag to go back (up to %s) or forward.
+Jump to live##tvlive
+Memory for the live buffer (filled %.0f MB). When it is full the oldest part is dropped.
+Stops the recording (R)
+dropped %llu
+The disk was too slow: some packets are missing from the recording.
+    Record##tvrec
+Stop the recording after this many minutes (0 = no limit)
+Stop the recording at this clock time (the next time it shows it)
+Previous page
+Next page
+Freeze the page (it keeps updating in the background)
+reveal
+Show concealed text (quiz answers)
+type a page number
+%zu pages received, %llu packets
+page %d has not been received yet (pages repeat every few seconds)
+Previous sub-page
+subpage %d/%d
+Next sub-page
+newest
+no channels yet - run a scan (Scan tab)
+Save the current frequency as a favourite channel
+name for %.3f MHz
+Forget this channel
+PLP
+automatic (first data PLP)
+This multiplex carries several physical layer pipes. The receiver decodes one at a time.
+T2 layer
+This signal carries T2-Base and T2-Lite frames. The receiver follows one of them.
+this stream
+Pick a service in the list on the right to start playback.
+Stop##tvplay
+Play##tvplay
+Volume##tvvol
+Mute##tvmute
+Pop out##tvpop
+Show the video in a window of its own (double-click it for full screen, Esc to leave)
+On top##tvtop
+Keep the pop-out video window above other windows
+Full screen##tvfull
+Video fills the screen (press F or Esc to leave)
+Deinterlace##tvdeint
+Removes the comb lines of an interlaced picture (576i, 1080i); a progressive picture is shown as it is
+Picture shape: Fit keeps the shape, Stretch widens a 4:3 picture to 16:9, Zoom fills the window and crops the edges, Fill stretches to the window
+Audio##tvaudio
+no programme information is broadcast for this service
+Msym/s
+stopped - showing saved results
+Clear list
+Empties the service list. It fills again from the multiplex being received. The Scan tab's results are not touched.
+Hide scrambled services
+Set logo (PNG)...
+Remove logo
+CA: %04X (ECM PID %d)
+Update: OUI %06X, v%d
+click a service to play it
+smooth picture gaps
+hardware video decoding
+This service's sound is AC-4 (Dolby). OnAir needs an optional FFmpeg with an AC-4 decoder to play it.
+Stop saving
+%.1f kB written
+Save stream
+Write the raw audio stream of this service (DRA, else MPEG audio) to a file you can play with FFmpeg (see the README).
+audio only
+This is a small preview. For the big picture, open the TV tab (the pop-out window and full screen are there too).
+udp
+Dolby Atmos (E-AC-3 JOC)
+Dolby Digital Plus (E-AC-3)
+Dolby Digital (AC-3)
+bed
+bitstream to the receiver (experimental)
+7.1 to the speakers
+5.1 to the speakers
+stereo, Dolby Surround matrix
+stereo downmix
+Dolby Atmos: OnAir plays the channel bed; the objects need Dolby's renderer. A receiver or soundbar renders them: Settings > Audio > Pass Dolby audio through.
+Recording from the ATSC 3.0 guide is not supported yet: record the channel from the player while it plays.
+Schedule
+min
+Open TS file...##tvopents
+Plays a transport stream (.ts) from disk in the player, T2-MI recordings too.
+Choose a signal first.
+Radio filter
+The radio's analogue filter in front of its transmit converter. Automatic follows the sample rate (about 95 percent of it; the HackRF picks its own nearest width). A width is sent to the driver as typed; the driver takes its nearest.
+Automatic##txbw
+Gain stages
+SoapySDR radios (LimeSDR, bladeRF, USRP, XTRX, ...): set a transmit gain stage by its driver name after the overall gain, for example PAD=40, IAMP=0. Each is clamped only to the range the driver reports for it; a name the driver does not list is sent anyway and the log says so. Empty: the overall gain only.
+Write the stages as name=number, separated by commas. Until then the overall gain alone is used.
+Start at (UTC)
+HH:MM or HH:MM:SS in UTC: Start waits until then (the next such time). Empty: Start sends at once.
+Not a time: write HH:MM or HH:MM:SS (UTC). Until then Start sends at once.
+Repeat every
+After a transmission has ended by itself (one pass, the timeout timer, a finite message) it is sent again this many seconds after the last start. 0: once.
+Times in all
+How many transmissions the schedule makes, the first included. 0: until Stop is pressed.
+A repeat needs an end: turn off Repeat until stopped, or set the timeout timer.
+Scheduled: next start %s (%d sent so far)
+Cancel the schedule
+The scheduled transmission could not start: the radio is not free. The schedule is cancelled.
+The calibration belongs to a radio: choose the transmit radio first.
+Saved for %s. Applied to every transmission on this radio.
+Frequency correction
+The transmitter's clock error in parts per million, positive when it runs fast (the signal then goes out above the frequency asked for). Measure it with a known receiver or a frequency counter.
+Use the receiver's %.2f ppm
+The receiver's correction of this same radio (its crystal is shared by both directions). Only offered when the receiver uses this radio and has a correction.
+A fixed number of hertz added to what the radio is told, for a radio or converter that radiates a set amount off.
+I/Q gain balance
+Evens out the I and Q paths of the radio's mixer. Adjust for the smallest mirror image of a test tone (it shows on the other side of the centre).
+I/Q phase balance
+Corrects the phase between I and Q. Adjust with the gain balance for the smallest mirror image.
+Carrier leak I
+A small DC added to I. With Q, cancels the carrier the radio leaks at its centre: adjust for the smallest spike at the centre frequency.
+Carrier leak Q
+A small DC added to Q (see Carrier leak I).
+Tip: use Carrier tune and a receiver (or the preview of a test) to watch the mirror image and the centre while you adjust.
+Output power at the gain settings (measured with Carrier tune)
+Send Carrier tune (a full-scale carrier) into a power meter or a calibrated receiver and write down what it reads at a few gain settings. OnAir then shows the predicted output power of every signal (moved by its own level) and can set the level for a power you type. It never limits the power.
+amp
+remove
+Add the current level
+Adds a row at the present output level; type what the meter reads next to it.
+Clear the calibration
+Forgets this radio's correction and power table.
+a full-scale carrier at this level: about %.1f dBm (%.2f W), from this radio's power table
+a full-scale carrier at this level: about %.1f dBm (%.3g mW), from this radio's power table
+Set the level for this power
+%.1f dB is outside this radio's gain scale (%.1f to %.1f dB); the radio will hold it at its own limit.
+Works out the gain from the measured table. It is a prediction: check it with a meter.
+Disarmed: nothing was sent within two minutes of arming.
+until the message is sent
+until stopped
+ends in 
+ARMED
+Writing IQ file
+ON AIR: carrier
+ON AIR
+disarms in %d s
+ARM
+Choose a radio below, or send to a dummy load (test, no RF) or an IQ file.
+Step 1: arming makes TRANSMIT live. Nothing is sent yet. It disarms itself after two minutes, and on Stop, Space or Esc.
+WRITE THE IQ FILE
+RUN THE TEST (no RF)
+TRANSMIT ON SCHEDULE
+TRANSMIT
+Step 2: the signal goes out now (or at the scheduled time).
+Makes the signal without a radio: the preview, the meters and the log show what would go out.
+Stops the transmission, a carrier, a pending start and the schedule, and disarms. Space and Esc do the same.
+Once armed, the signal goes out only while you hold the button down.
+Space or Esc = STOP
+Arm the transmitter (press again to transmit)
+Transmit##txpop
+empty: the mode's demo content
+Nothing to type: this generator sends its built-in test signal.
+One click: every setting below back to its default (the filter and the gain stages to automatic, no schedule). The radio's calibration is kept.
+radio is told %.6f MHz
+Your node
+Long name
+Short name (4)
+Node ID
+Like !1a2b3c4d (8 hex digits). Empty: a stable number is made from your callsign, or the long name.
+Callsign (ham)
+Callsign in the message
+Puts "CALLSIGN: " in front of the text, so every message identifies you.
+Send my node info first
+Other nodes learn your names from the node info packet, which goes out just before the text.
+Preset
+The modem preset: LongFast, LongSlow, MediumFast, ShortFast, ... (the receiver must use the same).
+Channel name
+PSK
+default (the public key), none, or the key as base64 / 32 or 64 hex digits.
+Hop limit
+Sending as node
+DTMF keypad (EchoLink, IRLP, repeater commands)
+Press START TRANSMITTING first: the keys go out while you transmit.
+Key sequence
+Send keys
+Waiting:
+EchoLink: a node number connects, # disconnects, 08 reads the status (the node's own commands apply).
+Advanced: DTMF timing and level
+Tone length (ms)
+Gap between keys (ms)
+Level of each tone (%)
+Twist: high tone above low (dB)
+Sync to the repeater's time slots (listen first)
+Repeater timing heard %.1f s ago (%d bursts, %.2f ms): transmits in inbound slot %d%s
+, which the repeater reports busy
+Repeater not heard in the last 10 s: open the DMR receiver on the repeater's output first, or the call starts at once (wakes the repeater).
+Advanced: DMR slot timing
+Aligned channel timing (the repeater pairs inbound slot 2 with outbound slot 1)
+Radio latency to the air (ms)
+The receive and transmit buffering of the radio, from the moment OnAir hands over the samples to the air. Adjust until the repeater takes the call.
+Browse…##audio
+Advanced: font for other scripts
+Which characters
+Browse…##hellfont
+Use this font
+Built-in glyphs only
+Font:
+Video generator:
+Uses the stream of a generator of Tools > Digital video generator whose output is "Transmitter" (* = it is sending now). Start it there; click again to clear.
+Live UDP stream:
+Clear##tvudp
+Listen on udp://@:1234##tvudp
+Send an MPEG-TS stream here from OBS, ffmpeg or another program, for example ffmpeg ... -f mpegts udp://127.0.0.1:1234. Type the address in the video file field to change the port or to join a multicast group (udp://239.1.1.1:1234); RTP works too. When nothing arrives the transmitter sends null packets, when too much arrives the oldest packets are dropped.
+Listening on %s: %llu packets in, %llu queued, %llu null packets inserted, %llu dropped, %llu re-syncs
+Send the microphone or a file with the modulation above, instead of the test signal
+Multiplex
+Network name
+Provider
+First service ID
+Each service is its own programme (own video and audio PIDs in the PAT / PMT / SDT). The whole-mux MPEG-TS above, if set, replaces this.
+Video generator source
+Source "Video generator": the live stream of Tools > Digital video generator N (Output: Transmitter), e.g. the same picture in H.264 and in H.265. Then only the generator services are sent.
+Service name
+Test card
+Video file
+Camera / capture card
+Video generator
+Programme source
+Generator
+* = it is sending to the transmitter now. Start it in Tools > Digital video generator with Output "Transmitter" and the same number. An empty service name takes the generator's own. Its mux rate is its share of the channel.
+Resolution
+Video codec
+This build has no encoder for it. Patented codecs are not shipped with OnAir; a system FFmpeg that has one is used.
+ATSC 1.0 receivers only play MPEG-2 video
+Video bit rate
+Default (1200 kbit/s)
+Auto (share of the channel)
+Audio bit rate (kbit/s)
+0 = default (128)
+The sound is MP2; ATSC receivers may expect AC-3.
+Camera
+Default camera
+Test card / bars / ramp
+Picture source
+Browse…##atvvid
+The camera starts only when you press TRANSMIT.
+Sound of the video generator
+Sound carrier
+The sound the video generator encodes (its Sound setting), live.
+On the air: changes to the name, text and PI are sent with the next RDS group.
+Live RDS control (programme type, flags, clock, network commands)
+Programme type (PTY)
+Traffic programme (TP)
+Traffic announcement (TA)
+Send the clock time
+Command port (UDP and TCP)
+Token (optional on this computer)
+Listen for RDS commands (PS=NAME, RT=text, PI=4A21 ...)
+This computer only. For other computers use the headless server or the remote API (it has the token).
+Radio text from a file (first line, for a now-playing script)
+Named services
+The audio is the built-in tones / melody: this encoder does not take a playlist.
+Send the microphone or a file with the generator's modulation, instead of the test signal
+Your DMR ID and callsign go on the air. Voice bits are a test pattern (OnAir cannot encode AMBE+2). Not tested on air against a real repeater.
+The Winlink screen fills this transmission with its session's frames. From here: one test frame.
+ATSC 3.0 sends its own ROUTE / fMP4 test programme: there is no file or name to set.
+This generator sends its built-in demo programme: there is nothing to type.
+TETRA sends the downlink test pattern: there is nothing to type.
+The weather fax sends its test chart (a custom image is not wired).
+No callsign: the demo LoRa APRS stations are sent (EU settings).
+Sent
+preamble
+sync word
+Tune to
+The frequency of the chosen LoRa APRS preset; the transmitter is on another one.
+Output power
+Predicted from this radio's power table (Advanced > Calibration of this radio): average and peak envelope power of what is being sent. A prediction, not a measurement.
+~%.1f dBm average, %.1f dBm peak
+Unmodulated carrier at this frequency and level, for adjusting the transmission (drive, filter, SWR, dummy-load level), not a message. Hold the button. Stop still applies. On a radio, ARM first.
+Nothing sent yet.
+Templates
+CQ call
+Test pattern
+Text file...
+The first 200 characters of a text file become the text to send
+Choose a signal above.
+Length (s)
+Sample rate (kHz, 0 = the mode's own)
+Centre frequency (MHz, file info only)
+This signal ends by itself (a message or file): it may be shorter than the length.
+Advanced parameters
+Time runs downwards over the whole signal; frequency across the span (left = lowest). Colour: level re the mean density in the band.
+Span (10^x samples)
+Samples/symbol
+No signal yet.
+Occupied bandwidth, 99 %
+Bandwidth at -26 dB
+the span is too narrow to hold a neighbour channel
+Out-of-band mask
+No standard's own mask is built in for this mode: the generic shoulder above is a guide, not a compliance test.
+the sample rate does not reach far enough past the band
+The peaks are at full scale: the limiter rounds them in a real transmission.
+File size by format
+Runs OnAir's own receiver on the signal above (with the impairments set here) and reports whether it decodes. The signal is played from a temporary file; no radio is used.
+Fading
+Doppler (Hz)
+Echo delay (us)
+Run decoder check
+decoding...
+A lock means the receiver found and decoded the signal. A mode without a lock indicator in the engine shows no lock here; check its own panel (Open in decoder).
+Stop the receiver first, then press Open in decoder again.
+No IQ file source in this build.
+A WAV audio file cannot be played as an IQ source.
+Opened as the IQ file source and the mode is selected. Press Start in the receiver.
+Audio modes: the real part of the baseband (the audio of an upper-sideband signal whose tones sit above DC).
+Save with the impairments (noise, offset, fading) applied
+Open in decoder
+Writes a SigMF file into the recordings folder and makes it the receiver's IQ file source in this mode. Nothing is transmitted.
+Saved: 
+writing...
+Batch export
+Sweep one parameter over a list and write one file per value. Key: a parameter key (wpm, baudIdx, kind, toneHz, ... or an advanced key such as am.depth), or impair.snr / impair.cfo. Values: 10, 20, 30 or first:last:step.
+pick
