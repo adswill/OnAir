@@ -7,9 +7,15 @@
 // candidate with no proof costs one deadline, never stops the sweep, and is learned after repeats. Pure code; the radio is a sweep::SweepSource.
 #pragma once
 #include "dect2/fastscan/plan.h"
+#include "dect2/scan/spur_db.h"
 #include "dect2/sweep/sweep.h"
+#include <mutex>
 #include <string>
 #include <vector>
+
+namespace dect2 {
+namespace scan { struct ScanLearn; }
+}
 
 namespace dect2 {
 namespace fastscan {
@@ -55,7 +61,21 @@ Proof proveTarget(const HuntTarget& t, const cf32* iq, size_t n, double rateHz, 
 
 // ---- stage 1 ----
 struct HuntCandidate { double offHz = 0, snrDb = 0, bwHz = 0; };
-std::vector<HuntCandidate> huntLook(const cf32* iq, size_t n, double rateHz, const HuntTarget& t, double bwHz, double thresholdDb);
+constexpr size_t kLookBins = 2048;   // FFT bins of one look
+// Learned stage 1 (scan/learnwire.h). With a LookLearn the threshold of each bin is the learned one (once the model has a sweep), not thresholdDb.
+struct LookLearn {
+    const scan::ScanLearn* L = nullptr;
+    size_t binBase = 0;      // this look's first bin in the pass (hop index * kLookBins)
+    double centreHz = 0;     // the look's centre: peaks are reported at absolute frequencies
+    double raiseDb = 0;      // NoiseGuard rise of the look's band
+};
+struct LookOut {             // what the look saw, for the learning after the pass
+    std::vector<float> specDb;           // kLookBins per-bin power in dB, the look's own layout
+    std::vector<scan::SweepPeak> peaks;  // every peak that cleared the threshold, before any gate
+    double floorDb = 0;
+};
+std::vector<HuntCandidate> huntLook(const cf32* iq, size_t n, double rateHz, const HuntTarget& t, double bwHz, double thresholdDb,
+                                    const LookLearn* ll = nullptr, LookOut* out = nullptr);
 
 struct HuntConfig {
     FreqRange range;
@@ -66,6 +86,9 @@ struct HuntConfig {
     double maxSec = 60;      // give up (simulated or real seconds counted from capture and settle)
     double settleSec = -1;
     bool calibrate = false;  // run sweep::calibrateSettle on the path before the first hop
+    scan::ScanLearn* learn = nullptr;   // the hunt session's learning state (null: plain thresholds, no gates)
+    std::mutex* learnMu = nullptr;      // guards *learn against the UI thread
+    double epochS = 0;                  // Unix time at the start of the run (the learning clock is epochS + elapsed)
 };
 struct HuntStats {
     double elapsedSec = 0, lockLatencySec = 0;

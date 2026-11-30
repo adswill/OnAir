@@ -2,6 +2,9 @@
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
 #include "dect2/fastscan/hunt.h"
+#include "dect2/scan/comb.h"
+#include "dect2/scan/learnwire.h"
+#include <mutex>
 #include <algorithm>
 #include <atomic>
 #include <cmath>
@@ -268,9 +271,9 @@ Proof proveTarget(const HuntTarget& t, const cf32* iq, size_t n, double rate, do
 }
 
 // ---------------- stage 1 ----------------
-std::vector<HuntCandidate> huntLook(const cf32* iq, size_t n, double rate, const HuntTarget& t, double bwHz, double thr) {
+std::vector<HuntCandidate> huntLook(const cf32* iq, size_t n, double rate, const HuntTarget& t, double bwHz, double thr, const LookLearn* ll, LookOut* lookOut) {
     std::vector<HuntCandidate> out;
-    const size_t N = 2048;
+    const size_t N = kLookBins;
     if (n < N) return out;
     std::vector<double> pw(N, 0.0);
     int avg = 0;
@@ -288,6 +291,11 @@ std::vector<HuntCandidate> huntLook(const cf32* iq, size_t n, double rate, const
     std::vector<double> sorted(sp.begin() + lo, sp.begin() + hi);
     std::nth_element(sorted.begin(), sorted.begin() + sorted.size() / 2, sorted.end());
     const double floorBin = std::max(sorted[sorted.size() / 2], 1e-30);
+    if (lookOut) {
+        lookOut->floorDb = 10 * std::log10(floorBin);
+        lookOut->specDb.resize(N);
+        for (size_t i = 0; i < N; i++) lookOut->specDb[i] = (float)(10 * std::log10(std::max(sp[i], 1e-30)));
+    }
     const double binHz = rate / (double)N;
     const double chW = std::max(bwHz > 0 ? bwHz : t.bwHz, 1.0);
     const int half = std::max(1, (int)std::lround(chW / binHz / 2));
@@ -300,8 +308,15 @@ std::vector<HuntCandidate> huntLook(const cf32* iq, size_t n, double rate, const
         cp[i] = s;
     }
     const double need = std::pow(10.0, thr / 10.0) * floorBin * (2 * half + 1);
+    // the learned threshold of the bin (once the noise model has a sweep), else the global one
+    const bool learned = ll && ll->L && ll->L->learn.sweeps() > 0;
+    auto cleared = [&](size_t i, double cpi) {
+        if (!learned || ll->binBase + i >= ll->L->learn.bins()) return cpi >= need;
+        const double meanDb = 10 * std::log10(std::max(cpi, 1e-30) / (2 * half + 1));
+        return meanDb > ll->L->learn.thresholdDb(ll->binBase + i) + ll->raiseDb;
+    };
     for (size_t i = lo + half; i + half < hi; i++) {
-        if (cp[i] < need) continue;
+        if (!cleared(i, cp[i])) continue;
         bool pk = true;
         for (int k = -half; k <= half && pk; k++) if (k != 0 && cp[i + k] > cp[i]) pk = false;
         if (!pk) continue;
@@ -319,6 +334,8 @@ std::vector<HuntCandidate> huntLook(const cf32* iq, size_t n, double rate, const
         c.snrDb = 10 * std::log10(cp[i] / (floorBin * (2 * half + 1)));
         c.bwHz = bw;
         out.push_back(c);
+        if (lookOut) lookOut->peaks.push_back(scan::SweepPeak{(ll ? ll->centreHz : 0.0) + c.offHz,
+            (float)(10 * std::log10(std::max(cp[i], 1e-30) / (2 * half + 1))), (float)(b - a + 1)});
         i += (size_t)half;
     }
     std::sort(out.begin(), out.end(), [](const HuntCandidate& x, const HuntCandidate& y) { return x.snrDb > y.snrDb; });
@@ -351,11 +368,34 @@ bool Hunter::run(sweep::SweepSource& src, const std::atomic<bool>* cancel, HuntL
     const double hopSpan = rp.rateHz * rp.usableFrac;
     const size_t nLook = (size_t)std::max(3072.0, su_.dwellSec * rate);
     const size_t nProof = (size_t)(su_.confirmSec * rate);
+    scan::ScanLearn* L = cfg_.learn;
+    const double binHz = rate / (double)kLookBins;
+    auto lockLearn = [this]() { return cfg_.learnMu ? std::unique_lock<std::mutex>(*cfg_.learnMu) : std::unique_lock<std::mutex>(); };
     std::map<long, int> fails;
+    std::vector<int> order(su_.hops > 0 ? su_.hops : 0);
+    for (int h = 0; h < su_.hops; h++) order[h] = h;
     double clock = 0;
     for (;;) {
         st_.passes++;
-        for (int h = 0; h < su_.hops; h++) {
+        if (L) {   // revisit order: hops over channels this location was active on come first, the rest keep the sweep order
+            auto g = lockLearn();
+            std::vector<double> chF;
+            for (const auto& c : L->learn.channels()) chF.push_back(c.freqHz);
+            if (!chF.empty() && su_.hops > 0) {
+                const std::vector<double> w = L->learn.weights(chF, cfg_.epochS + clock);
+                std::vector<double> hopW(su_.hops, 0.0);
+                for (size_t i = 0; i < chF.size(); i++) {
+                    const long h = std::clamp(std::lround((chF[i] - cfg_.range.loHz - hopSpan / 2) / su_.stepHz), 0L, (long)su_.hops - 1);
+                    hopW[h] = std::max(hopW[h], w[i]);
+                }
+                std::stable_sort(order.begin(), order.end(), [&](int x, int y) { return hopW[x] > hopW[y]; });
+            }
+        }
+        std::vector<float> passDb;                  // the pass as one sweep for the noise model: kLookBins per hop, hop order by index
+        std::vector<scan::SweepPeak> passPeaks;     // the peaks of the pass for the spur database
+        if (L) passDb.assign((size_t)su_.hops * kLookBins, -200.0f);
+        for (int oi = 0; oi < su_.hops; oi++) {
+            const int h = order[oi];
             if (cancel && cancel->load()) { err.clear(); return false; }
             if (clock >= cfg_.maxSec) { st_.elapsedSec = clock; return false; }
             const double centre = std::min(cfg_.range.loHz + hopSpan / 2 + h * su_.stepHz, std::max(cfg_.range.loHz + hopSpan / 2, cfg_.range.hiHz - hopSpan / 2));
@@ -366,7 +406,28 @@ bool Hunter::run(sweep::SweepSource& src, const std::atomic<bool>* cancel, HuntL
             if (src.capture(look.data(), nLook) < nLook) { err = "the source ended"; return false; }
             clock += (double)nLook / rate;
             st_.hops++;
-            auto cands = huntLook(look.data(), look.size(), rate, *t, cfg_.bwHz, cfg_.thresholdDb);
+            std::vector<HuntCandidate> cands;
+            if (L) {   // stage 1 with the learned gate: per-bin thresholds, then comb lines, spurs and lockouts drop out
+                const int band = (int)std::floor(centre / 1e6);
+                const double now = cfg_.epochS + clock;
+                LookLearn ll;
+                ll.L = L; ll.binBase = (size_t)h * kLookBins; ll.centreHz = centre; ll.raiseDb = 0;
+                LookOut lo;
+                auto g = lockLearn();
+                ll.raiseDb = L->guard.raiseDb(band);
+                cands = huntLook(look.data(), look.size(), rate, *t, cfg_.bwHz, cfg_.thresholdDb, &ll, &lo);
+                L->guard.update(band, lo.floorDb, now);
+                if (lo.specDb.size() == kLookBins) std::copy(lo.specDb.begin(), lo.specDb.end(), passDb.begin() + (long)(h * kLookBins));
+                passPeaks.insert(passPeaks.end(), lo.peaks.begin(), lo.peaks.end());
+                const std::vector<double> comb = scan::findComb(lo.peaks);
+                cands.erase(std::remove_if(cands.begin(), cands.end(), [&](const HuntCandidate& c) {
+                    const double f = centre + c.offHz;
+                    for (double cf : comb) if (std::fabs(cf - f) <= binHz) return true;
+                    return L->spurs.isSpur(f) || L->locks.isLocked((int64_t)std::lround(f), now);
+                }), cands.end());
+            } else {
+                cands = huntLook(look.data(), look.size(), rate, *t, cfg_.bwHz, cfg_.thresholdDb);
+            }
             // snap to the raster, drop learned spurs, keep the best few
             std::vector<HuntCandidate> keep;
             for (auto c : cands) {
@@ -413,6 +474,11 @@ bool Hunter::run(sweep::SweepSource& src, const std::atomic<bool>* cancel, HuntL
                     lock.offHz = off;
                     st_.elapsedSec = st_.lockLatencySec = clock;
                     locked = true;
+                    if (L) {   // a proven hit: the lockout clears and the channel's activity is recorded
+                        auto g = lockLearn();
+                        L->locks.reportOpen((int64_t)std::lround(lock.freqHz), true, cfg_.epochS + clock);
+                        L->learn.recordHit(lock.freqHz, cfg_.epochS + clock, (double)proof.size() / rate, t->id, pr.what);
+                    }
                 }
             }
             if (locked) return true;
@@ -421,7 +487,17 @@ bool Hunter::run(sweep::SweepSource& src, const std::atomic<bool>* cancel, HuntL
                 st_.falseCandidates++;
                 const long key = (long)std::lround((centre + c.offHz) / su_.channelHz);
                 if (++fails[key] == cfg_.learnAfter) st_.learned++;
+                if (L) {   // an open with no proof: counts toward the frequency's lockout
+                    auto g = lockLearn();
+                    L->locks.reportOpen((int64_t)std::lround(centre + c.offHz), false, cfg_.epochS + clock);
+                }
             }
+        }
+        if (L) {   // one full pass is one sweep of the learning: the noise model and the steady carriers
+            auto g = lockLearn();
+            L->learn.observe(passDb, cfg_.epochS + clock);
+            L->spurs.observe(passPeaks, cfg_.epochS + clock);
+            L->spurs.age(cfg_.epochS + clock);
         }
     }
 }

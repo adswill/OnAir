@@ -5,8 +5,9 @@
 #include "dect2/fastscan/handoff.h"
 #include "dect2/fastscan/hunt_ui.h"
 #include "dect2/fastscan/preroll_feed.h"
-#include "dect2/scan/lockout.h"
-#include "dect2/scan/spur_db.h"
+#include "dect2/scan/learnwire.h"
+#include "../platform/platform.h"
+#include <ctime>
 #include "dect2/sweep/sweep.h"
 #include "hunt_vm.h"
 #include "../general/general_panels.h"
@@ -45,9 +46,11 @@ struct St {
     double hangEnd = 0, startedAt = 0, hopsPerSec = 0;
     std::atomic<int> passes{0}, learned{0};
     Handoff::State prevSt = Handoff::Idle;
-    dect2::scan::LockoutBook locks;        // frequencies the user locked out (perm)
-    dect2::scan::SpurDb spurs;             // learned steady carriers, drawn as ticks on the spectrum
+    dect2::scan::ScanLearn learn;          // the hunt's learning: noise model, activity, steady carriers (ticks), lockouts; saved per location and radio
+    std::mutex learnMu;                    // guards learn between the worker and the UI
 } S;
+
+const char* const kLearnLocation = "site";   // the file key of the learned state (per location, see scan/learnwire.h)
 
 void join() { if (S.th.joinable() && !S.working.load()) S.th.join(); }
 
@@ -101,6 +104,8 @@ bool start(App& a, const std::vector<FreqRange>& rs, int target, double bwKhz) {
     S.cfg.bwHz = S.bwKhz * 1e3;
     S.cfg.maxSec = 1e9;
     S.cfg.calibrate = true;
+    S.cfg.learn = &S.learn; S.cfg.learnMu = &S.learnMu; S.cfg.epochS = (double)std::time(nullptr);
+    { std::lock_guard<std::mutex> g(S.learnMu); S.learn.learn.clear(); S.learn.spurs.clear(); S.learn.load(plat::dataDir(), kLearnLocation, radioKeyOf(S.dev)); }
     S.ranges = rs; S.cur = 0; S.held = S.skip = false; S.passes = 0; S.learned = 0; S.startedAt = glfwGetTime();
     S.hopsPerSec = huntSetup(r, *huntTarget(S.cfg.target), S.bwKhz * 1e3, S.radio).hopsPerSec;
     S.note.clear(); S.haveLock = false;
@@ -121,8 +126,8 @@ HuntView view(const App& a) {
     v.freqHz = S.ho.freqHz(); v.mode = S.ho.mode();
     v.hangSec = S.ho.hangSec; v.hangEnd = S.hangEnd; v.held = S.held;
     v.hopsPerSec = S.hopsPerSec; v.elapsedSec = v.active ? glfwGetTime() - S.startedAt : 0;
-    v.passes = S.passes.load(); v.spursSkipped = (int)S.spurs.spurs().size() + S.learned.load();
-    v.ranges = S.ranges; v.book = &S.book; v.spurs = &S.spurs; v.note = S.note;
+    v.passes = S.passes.load(); v.spursSkipped = (int)S.learn.spurs.spurs().size() + S.learned.load();
+    v.ranges = S.ranges; v.book = &S.book; v.spurs = &S.learn.spurs; v.note = S.note;
     return v;
 }
 bool start(App& a, const std::vector<FreqRange>& ranges, int target, double bwKhz) { return ::start(a, ranges, target, bwKhz); }
@@ -131,13 +136,13 @@ void skip() { S.skip = true; S.held = false; }
 void lockOutCurrent() {
     const double f = S.ho.freqHz();
     if (f <= 0) return;
-    S.locks.lockPerm((int64_t)f);
+    { std::lock_guard<std::mutex> g(S.learnMu); S.learn.locks.lockPerm((int64_t)f); }
     if (huntvm::Row* r = S.book.find(f)) r->locked = true;
     skip();
 }
 void togglePriority(double freqHz) { if (huntvm::Row* r = S.book.find(freqHz)) r->star = !r->star; }
 void lockOut(double freqHz) {
-    S.locks.lockPerm((int64_t)freqHz);
+    { std::lock_guard<std::mutex> g(S.learnMu); S.learn.locks.lockPerm((int64_t)freqHz); }
     if (huntvm::Row* r = S.book.find(freqHz)) r->locked = !r->locked;
 }
 
@@ -147,6 +152,8 @@ void stop() {
     S.active = false; S.cancel = true; S.ho.stop();
     if (S.th.joinable()) S.th.join();
     S.working = false;
+    std::lock_guard<std::mutex> g(S.learnMu);
+    S.learn.save(plat::dataDir(), kLearnLocation, radioKeyOf(S.dev));
 }
 
 void tick(App& a) {
