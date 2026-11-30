@@ -213,6 +213,15 @@ int main() {
         GnssSolution s2;
         CHECK(gnssSolve(o2, opt, s2) && err3(sim, s2) < 8.0, "far prior: error %.1f m", err3(sim, s2));
     }
+    {
+        // troposphere: Saastamoinen zenith delay at the receiver height, mapped by 1 / sin(elevation); a low satellite is longer than a zenith one
+        const double zen = troposphereDelay(25.2, 0, 90);
+        const double low = troposphereDelay(25.2, 0, 5);
+        const double mapping = 1.0 / std::sin(5.0 * M_PI / 180.0);
+        CHECK(low > zen, "troposphere at 5 deg %.3f m not above the zenith %.3f m", low, zen);
+        CHECK(std::fabs(low / zen - mapping) < 1e-9, "troposphere mapping %.6f, expected %.6f", low / zen, mapping);
+        CHECK(troposphereDelay(25.2, 1500, 90) < zen, "a higher receiver must have less troposphere");
+    }
     if (fails) { printf("%d failure(s)\n", fails); return 1; }
     printf("OK\n");
     return 0;
