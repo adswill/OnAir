@@ -3561,6 +3561,9 @@ if(DECT2_BUILD_TESTS)
   add_executable(test_scan_spur_comb tests/scan/test_spur_comb.cpp ${DECT2_SCAN_SRC})   # scan: spur database and comb detector
   target_include_directories(test_scan_spur_comb PRIVATE core/include)
   add_test(NAME scan_spur_comb COMMAND test_scan_spur_comb)
+  add_executable(test_scan_learn tests/scan/test_scan_learn.cpp ${DECT2_SCAN_SRC})   # scan: self-learning engine (noise model, activity, mode prior, pairs, persistence)
+  target_include_directories(test_scan_learn PRIVATE core/include)
+  add_test(NAME scan_learn COMMAND test_scan_learn)
 
   # tests/<mode>/test_<mode>_*.cpp: one test program each; tools/<mode>tool.cpp: the mode's generator / receiver tool
   foreach(m ${DECT2_MODES})
