@@ -5964,3 +5964,452 @@ Zoomed in, the visible part of the band gets its own transform (mixed down and d
 Zoom FFT bins at most	Bins de la FFT de zoom como máximo
 The zoom transform asks for about four bins per pixel of the view at most this many. Lower saves CPU on very wide windows.	La transformada de zoom pide como máximo unos cuatro bins por píxel de la vista, hasta esta cantidad. Un valor menor ahorra CPU en ventanas muy anchas.
 How vivid the colours are, apart from the level range: 0 is grey, 100% the map as it is, 200% twice as saturated (double click: 100%)	Lo vivos que son los colores, aparte del rango de niveles: 0 es gris, 100% (el mapa tal cual), 200% (el doble de saturación) (doble clic: 100%)
+Look %.0f°, beamwidth %.0f°, noise gain %.1f dB	Mirar %.0f°, ancho de haz %.0f°, ganancia de ruido %.1f dB
+Played (RadioText+ songs)##fmpl	Canciones reproducidas (RadioText+)##fmpl
+Identify: on###idbtn	Identificar: activado###idbtn
+Identify###idbtn	Identificar###idbtn
+Whole span: on###widebtn	Espectro completo: activado###widebtn
+Whole span###widebtn	Espectro completo###widebtn
+Whole span: on###mtvbtn	Espectro completo: activado###mtvbtn
+Whole span###mtvbtn	Espectro completo###mtvbtn
+Zoom FFT: decimated by %d to %.4g kHz, %zu bins of %.3g Hz	FFT de zoom: diezmada por %d a %.4g kHz, %zu bins de %.3g Hz
+Zoom FFT: idle (the full-band bins are fine enough for this view)	FFT de zoom: inactiva (los bins de banda completa son suficientemente finos para esta vista)
+Window	Ventana
+The window of the display transforms. Hann: the usual. Blackman-Harris and Nuttall: less leakage beside strong signals, slightly wider bins. Flat top: true levels of tones, wide bins. Rectangular: the narrowest bins, the most leakage.	La ventana transforma la pantalla. Hann: la habitual. Blackman-Harris y Nuttall: menos fuga junto a señales fuertes, bins algo más anchos. Flat top: niveles reales de los tonos, bins anchos. Rectangular: los bins más estrechos, la mayor fuga.
+Overlap	Solapamiento
+How much long transforms share with the one before. Auto keeps about 30 rows a second and limits 512k and 1M to 3/4. Less overlap: fewer rows a second and less CPU.	Cuánto comparten las transformadas largas con la anterior. Automático mantiene unas 30 filas por segundo y limita 512k y 1M a 3/4. Menos solapamiento: menos filas por segundo y menos CPU.
+Resolution readout	Lectura de resolución
+Hz per bin of the lines drawn and Hz per pixel of the view, at the bottom right of the spectrum	Hz por bin de las líneas dibujadas y Hz por píxel de la vista, abajo a la derecha del espectro
+Soft zoom (the look before 4.0)	Zoom suave (el aspecto anterior a 4.0)
+Zoomed in, the waterfall is stretched and its levels blended between bins, and the trace curves between bins. Off: sharp steps, a texel per pixel.	Con zoom, la cascada se estira y sus niveles se mezclan entre bins, y la traza se curva entre bins. Desactivado: escalones nítidos, un texel por píxel.
+Noise blanker	Silenciador de ruido
+Blank impulse noise	Silenciar ruido impulsivo
+Removes short strong clicks (ignition, power lines, switching supplies) from the samples before the spectrum and the decoder. Off by default: it can hurt strong wideband signals.	Elimina chasquidos cortos y fuertes (encendido, líneas eléctricas, fuentes conmutadas) de las muestras antes del espectro y del decodificador. Desactivado por defecto: puede perjudicar a señales de banda ancha fuertes.
+%.2f%% blanked	%.2f%% silenciado
+A sample this many times the mean level starts a blank: lower catches weaker clicks but may cut signal peaks	Una muestra tantas veces por encima del nivel medio inicia un silenciado: un valor menor capta chasquidos más débiles, pero puede recortar picos de señal
+How long each blank lasts after a click: as short as removes the click	Cuánto dura cada silenciado tras un chasquido: lo más corto que elimine el chasquido
+Drag on spectrum	Arrastrar en el espectro
+Tune (like SDR++)	Sintonizar (como SDR++)
+Press to tune there and drag to keep tuning (Shift or Ctrl: fine steps). Drag the frequency scale, right- or middle-drag, or turn the wheel over the scale to pan.	Pulsa para sintonizar ahí y arrastra para seguir sintonizando (Mayús o Ctrl: pasos finos). Arrastra la escala de frecuencias, arrastra con el botón derecho o central, o gira la rueda sobre la escala para desplazarte.
+Pan (old OnAir)	Desplazar (OnAir antiguo)
+A drag moves the view, a click tunes	Arrastrar mueve la vista, un clic sintoniza
+Spectrum click (a pan past the band retunes the radio)	Clic en el espectro (desplazarse más allá de la banda resintoniza la radio)
+Retune radio	Resintonizar radio
+Move the radio to the clicked frequency (the usual behaviour)	Mueve la radio a la frecuencia pulsada (el comportamiento habitual)
+Decode offset only	Solo desplazamiento de decodificación
+Keep the radio centre fixed and shift the decoder to the clicked frequency (avoid moving the LO / DC spike)	Mantiene fijo el centro de la radio y desplaza el decodificador a la frecuencia pulsada (evita mover el OL / el pico de DC)
+Dragging moves the tuned frequency instead	Arrastrar mueve en cambio la frecuencia sintonizada
+Off: dragging past the band moves the radio and the view, the tuned frequency stays. On: the tuned frequency travels with the radio.	Desactivado: arrastrar más allá de la banda mueve la radio y la vista, la frecuencia sintonizada se mantiene. Activado: la frecuencia sintonizada viaja con la radio.
+Decode shift %+.1f kHz	Desplazamiento de decodificación %+.1f kHz
+Centre decode	Centrar decodificación
+Per Hz (the noise floor stays put when the FFT size changes)	Por Hz (el suelo de ruido no cambia al cambiar el tamaño de la FFT)
+Levels as power per hertz: a bigger FFT splits the noise into narrower bins, which per bin reads lower; per Hz the floor stays where it is. Off: per FFT bin, as before.	Niveles como potencia por hercio: una FFT mayor reparte el ruido en bins más estrechos, que por bin se leen más bajos; por Hz el suelo se mantiene donde está. Desactivado: por bin de FFT, como antes.
+The demodulator bandwidth is wider than the recording: no room to move the tune box.	El ancho de banda del demodulador es mayor que la grabación: no hay espacio para mover la caja de sintonía.
+The tune box stops at the edge of the recorded band (the passband must stay inside it).	La caja de sintonía se detiene en el borde de la banda grabada (la banda de paso debe quedar dentro).
+The passband touches the edge of the recorded band.	La banda de paso toca el borde de la banda grabada.
+the mode's own step	el paso propio del modo
+Waterfall paused: scroll back through the rows	Cascada en pausa: desplázate hacia atrás por las filas
+power (dBm/Hz)	potencia (dBm/Hz)
+power (dBm/bin)	potencia (dBm/bin)
+power (dBFS/Hz)	potencia (dBFS/Hz)
+RBW	RBW
+bin	bin
+  zoom FFT	  FFT de zoom
+Spectrum###specbtn	Espectro###specbtn
+Share this channel...	Compartir este canal...
+Adds this channel from your last scan to the public list. You see exactly what is sent first.	Añade este canal de tu último escaneo a la lista pública. Antes ves exactamente lo que se envía.
+Add a marker here	Añadir un marcador aquí
+Remove this marker	Quitar este marcador
+Clear all markers	Borrar todos los marcadores
+A narrow band-stop at this frequency, in front of the spectrum and the decoders: a birdie is removed. The spectrum shows the signal after the notch, so it reads low there. Edit or remove it in the Auto gain options (Notches).	Un rechazo de banda estrecho en esta frecuencia, delante del espectro y de los decodificadores: se elimina el birdie (una señal espuria fija). El espectro muestra la señal después del notch, así que ahí se lee baja. Edítalo o quítalo en las opciones de ganancia automática (Notches).
+Waterfall colour range (automatic, on the noise floor). Drag to move it, scroll to widen or narrow it.	Rango de color de la cascada (automático, según el suelo de ruido). Arrastra para moverlo, desplázate para ensancharlo o estrecharlo.
+Waterfall colour range. Drag to move it, scroll to widen or narrow it, double click for automatic.	Rango de color de la cascada. Arrastra para moverlo, desplázate para ensancharlo o estrecharlo, doble clic para automático.
+Paused###wfbtn	Pausado###wfbtn
+Waterfall###wfbtn	Cascada###wfbtn
+Performance	Rendimiento
+OpenGL runs in software here (%s): the processor draws every frame, beside the receiver.	OpenGL funciona por software aquí (%s): el procesador dibuja cada fotograma, junto al receptor.
+Use low-power drawing	Usar dibujo de bajo consumo
+Keep full drawing	Mantener dibujo completo
+View > Low-power drawing changes it later.	Ver > Dibujo de bajo consumo lo cambia más tarde.
+Low-power drawing	Dibujo de bajo consumo
+Set by ONAIR_LOW_POWER_DRAW or --low-power-draw for this run.	Definido por ONAIR_LOW_POWER_DRAW o --low-power-draw para esta ejecución.
+A lower frame rate cap and a simpler aircraft map (no trails). For computers without a graphics driver (software OpenGL).	Un límite de fotogramas por segundo más bajo y un mapa de aeronaves más simple (sin estelas). Para equipos sin controlador gráfico (OpenGL por software).
+Ghost: compare with an earlier spectrum	Fantasma: comparar con un espectro anterior
+Draws a stored earlier spectrum faintly behind the live line and shades the signals that are new since then	Dibuja tenuemente un espectro anterior guardado tras la línea en vivo y sombrea las señales nuevas desde entonces
+Save snapshot now	Guardar instantánea ahora
+snapshot saved	instantánea guardada
+nothing to save: start the receiver first	nada que guardar: inicia primero el receptor
+Advanced##ghostadv	Avanzado##ghostadv
+Compare with	Comparar con
+(choose)	(elegir)
+Highlight new signals	Resaltar señales nuevas
+New above (dB)	Nueva por encima de (dB)
+Auto snapshot every (h, 0 = off)	Instantánea automática cada (h, 0 = desactivada)
+Keep the newest	Conservar las más recientes
+%d snapshots	%d instantáneas
+No spectrum yet: start a receiver	Aún no hay espectro: inicia un receptor
+Frozen (Space)	Congelado (Espacio)
+%.4f MHz, %.1f s ago: click to tune	%.4f MHz, hace %.1f s: clic para sintonizar
+%.4f MHz, %.1f s ago	%.4f MHz, hace %.1f s
+Waterfall: 3D view, colour map, intensity range, speed and pause	Cascada: vista 3D, mapa de color, rango de intensidad, velocidad y pausa
+Reset view	Restablecer vista
+Back to the flat spectrum and waterfall (the waterfall history is kept)	Vuelve al espectro y a la cascada planos (se conserva el historial de la cascada)
+Camera back to the chosen angle and zoom (double click does the same)	La cámara vuelve al ángulo y al zoom elegidos (el doble clic hace lo mismo)
+3D view	Vista 3D
+The history as a landscape: drag to orbit, Shift or right drag to pan, wheel to zoom, Ctrl+wheel for the height, click to tune	El historial como paisaje: arrastra para orbitar, Mayús o arrastre derecho para desplazar, rueda para zoom, Ctrl+rueda para la altura, clic para sintonizar
+Reset view##wf3dpop	Restablecer vista##wf3dpop
+Freeze	Congelar
+Rows	Filas
+How many rows of the history stand in the landscape (beyond 512 they build up while the view is open)	Cuántas filas del historial forman el paisaje (más allá de 512 se acumulan mientras la vista está abierta)
+Height	Altura
+Smooth	Suavizar
+Peak ridge	Cresta de picos
+Shading	Sombreado
+%d x %d grid, %d quads; last build %.1f ms%s	Malla de %d x %d, %d cuadriláteros; última construcción %.1f ms%s
+ (low power)	 (bajo consumo)
+areas	áreas
+polygon points	puntos del polígono
+GOES-N / O / P LRIT (BPSK 293.883 ksym/s): the older series, now retired or stored; recordings and spare satellites.	GOES-N / O / P LRIT (BPSK 293.883 ksym/s): la serie anterior, ahora retirada o almacenada; grabaciones y satélites de reserva.
+GOES-16 / 18 / 19 HRIT and EMWIN (BPSK 927 ksym/s). Point a dish (about 1 m, or a grid antenna) at the satellite with an LNA and a 1.7 GHz filter at the feed; the signal is far below the noise of a plain antenna.	GOES-16 / 18 / 19 HRIT y EMWIN (BPSK 927 ksym/s). Apunta una parabólica (de unos 1 m, o una antena de rejilla) al satélite con un LNA y un filtro de 1.7 GHz en el alimentador; la señal está muy por debajo del ruido de una antena sencilla.
+GOES-R HRIT, 927 ksym/s	GOES-R HRIT, 927 ksym/s
+GOES-N/O/P LRIT, 293.883 ksym/s	GOES-N/O/P LRIT, 293.883 ksym/s
+Both links carry the same CCSDS frames and LRIT files; only the symbol rate and the frequency differ.	Ambos enlaces llevan las mismas tramas CCSDS y archivos LRIT; solo cambian la tasa de símbolos y la frecuencia.
+No platform rows found: use address, name, lat, lon, agency.	No se han encontrado filas de plataformas: usa las columnas address, name, lat, lon, agency.
+Loaded %zu platform names (%zu rows skipped).	Cargados %zu nombres de plataformas (%zu filas omitidas).
+Appends every message to hrdcp.csv in the data folder, also when nobody watches the screen.	Añade cada mensaje a hrdcp.csv en la carpeta de datos, también cuando nadie mira la pantalla.
+No message yet. Tune 402.3 MHz (the HRDCP part of the Meteosat regional band, 402.2 to 402.435 MHz) with 0.25 Msps or more: platforms send in their assigned time slots, once every few minutes to once an hour.	Aún no hay mensajes. Sintoniza 402.3 MHz (la parte HRDCP de la banda regional de Meteosat, 402.2 a 402.435 MHz) con 0.25 Msps o más: las plataformas envían en sus franjas asignadas, cada pocos minutos o una vez por hora.
+Meteosat and Himawari platforms: 402.0 to 402.435 MHz, centre 402.22 MHz.	Plataformas Meteosat y Himawari: 402.0 a 402.435 MHz, centro 402.22 MHz.
+Sequence	Secuencia
+1200 bit/s, offset QPSK, convolutional and Reed-Solomon code	1200 bit/s, QPSK desplazado, código convolucional y Reed-Solomon
+message	mensaje
+sequence	secuencia
+alert	alerta
+self-timed	autotemporizado
+gzip	gzip
+compressed	comprimido
+not compressed	sin comprimir
+health	estado
+check	comprobación
+CRC good	CRC correcto
+CRC bad	CRC incorrecto
+code frames	tramas de código
+byte errors corrected	errores de byte corregidos
+binary	binario
+bytes (hex)	bytes (hex)
+Import names...##dcsnm	Importar nombres...##dcsnm
+Loads a CSV of platform names: address (8 hex digits), name, latitude, longitude, agency. The file is kept in the data folder, and the names replace the addresses.	Carga un CSV de nombres de plataformas: address (8 dígitos hex), name, latitude, longitude, agency. El archivo se guarda en la carpeta de datos y los nombres sustituyen a las direcciones.
+Meteosat HRDCP 402.3 MHz	Meteosat HRDCP 402.3 MHz
+The HRDCP assignments lie in 402.2005 - 402.4345 MHz: 0.25 Msps around 402.3 MHz holds them all.	Las asignaciones HRDCP están entre 402.2005 y 402.4345 MHz: 0.25 Msps alrededor de 402.3 MHz las abarca todas.
+Relay downlink 1679.85 MHz	Enlace descendente de relé 1679.85 MHz
+Meteosat / Himawari 402.22 MHz	Meteosat / Himawari 402.22 MHz
+Uplink 401.85 MHz	Enlace ascendente 401.85 MHz
+The satellite retransmits the uplink carriers around 1679.85 MHz: one dish hears a hemisphere of platforms. Tested on simulated signals only.	El satélite retransmite las portadoras de subida alrededor de 1679.85 MHz: una parabólica escucha un hemisferio de plataformas. Probado solo con señales simuladas.
+Auto (from the band)	Automático (según la banda)
+How the channel numbers are counted: NESDIS (GOES), EUMETSAT TD 16 table 11 (Meteosat), or none for Himawari (JMA publishes frequencies only). Auto uses GOES below 402.0 MHz and Meteosat from there up.	Cómo se cuentan los números de canal: NESDIS (GOES), EUMETSAT TD 16 tabla 11 (Meteosat), o ninguno para Himawari (JMA solo publica frecuencias). Automático usa GOES por debajo de 402.0 MHz y Meteosat desde ahí hacia arriba.
+Meteosat high rate data collection platforms: a 2 s carrier, then the message at 1200 bit/s offset QPSK with a convolutional and a Reed-Solomon code and a CRC, on a 3 kHz assignment of 402.2 to 402.435 MHz. The 8-digit hex address names the platform.	Plataformas de recogida de datos de alta velocidad de Meteosat: una portadora de 2 s y luego el mensaje a 1200 bit/s QPSK desplazado con código convolucional, Reed-Solomon y CRC, en una asignación de 3 kHz entre 402.2 y 402.435 MHz. La dirección hex de 8 dígitos identifica la plataforma.
+The test signal is HRDCP platforms at 402.2945 and 402.3245 MHz; the noise is set as Eb/N0.	La señal de prueba son plataformas HRDCP en 402.2945 y 402.3245 MHz; el ruido se fija como Eb/N0.
+Access flags: ACS %s, NECI %s	Indicadores de acceso: ACS %s, NECI %s
+set	activado
+not set	desactivado
+Cell reselection: CBQ %s, reselect offset %d dB, temporary offset %d dB, penalty time code %d	Reselección de celda: CBQ %s, desplazamiento de reselección %d dB, desplazamiento temporal %d dB, código de tiempo de penalización %d
+SI13: BCCH change mark %d, SI change field %d, RAC %d, SPGC CCCH support %s, priority access threshold %d, network control order %d	SI13: marca de cambio BCCH %d, campo de cambio SI %d, RAC %d, soporte SPGC CCCH %s, umbral de acceso prioritario %d, orden de control de red %d
+GPRS cell options (octets 7 - 23): %s	Opciones de celda GPRS (octetos 7 - 23): %s
+SI13: GPRS mobile allocation or PBCCH present, not decoded	SI13: asignación móvil GPRS o PBCCH presente, no decodificada
+contents not decoded, raw octets:	contenido no decodificado, octetos sin procesar:
+GPRS / EDGE: the cell sends SI13	GPRS / EDGE: la celda envía SI13
+3G / 4G neighbour information: the cell sends SI2quater	Información de celdas vecinas 3G / 4G: la celda envía SI2quater
+Band: %s	Banda: %s
+CCCH load: %llu blocks, %.0f%% paging, %.0f%% assignments, %.0f%% rejects, %.0f%% idle (message kinds only, no contents read)	Carga CCCH: %llu bloques, %.0f%% búsquedas, %.0f%% asignaciones, %.0f%% rechazos, %.0f%% inactivo (solo tipos de mensaje, sin leer contenido)
+downlink / uplink MHz (R = railway band)	enlace descendente / ascendente MHz (R = banda ferroviaria)
+Extended neighbours: ARFCN list:	Vecinas ampliadas: lista de ARFCN:
+more BCCH neighbours (SI2bis):	más vecinas BCCH (SI2bis):
+When is the band open##bandopen	¿Cuándo está abierta la banda?##bandopen
+7 days##bo	7 días##bo
+30 days##bo	30 días##bo
+your own spots by band and UTC hour: the number is the days with spots in that hour; the tooltip has the spots and the farthest	tus propios spots por banda y hora UTC: el número son los días con spots en esa hora; la información emergente muestra los spots y el más lejano
+No spots yet.	Aún no hay spots.
+My name	Mi nombre
+My QTH	Mi QTH
+Audio Hz	Audio Hz
+The middle of your signal in the audio passband. Choose a clear spot on the waterfall.	El centro de tu señal en la banda de paso de audio. Elige un punto despejado en la cascada.
+Start and end tones	Tonos de inicio y fin
+Two tones at the lowest and highest tone of the signal, one second at the start and at the end, so the other station can tune you in on the waterfall.	Dos tonos en el tono más bajo y más alto de la señal, de un segundo al inicio y al final, para que la otra estación te sintonice en la cascada.
+Match speed	Igualar velocidad
+Your keyer follows the speed of the CW station in focus (the decoder's WPM), rounded, 5 to 45 WPM.	Tu manipulador sigue la velocidad de la estación CW en foco (las WPM del decodificador), redondeada, de 5 a 45 WPM.
+Focus RX here	Enfocar RX aquí
+Set RX here	Poner RX aquí
+ARMED: click to disarm	ARMADO: clic para desarmar
+Arm TX	Armar TX
+Nothing is sent unless this is armed. Without a licence or outside the amateur bands OnAir warns you and still sends: you are responsible.	No se envía nada si no está armado. Sin licencia o fuera de las bandas de radioaficionado, OnAir te avisa y aun así envía: tú eres responsable.
+Halt TX	Detener TX
+Hellschreiber is a picture: see the Hellschreiber view of the receiver.	Hellschreiber es una imagen: mira la vista Hellschreiber del receptor.
+Callsigns heard (click to work):	Indicativos escuchados (clic para trabajar):
+RST sent	RST enviado
+RST rcvd	RST recibido
+Macros:	Macros:
+Sends the buffer as one transmission. Needs Arm; a missing licence or a frequency outside the amateur bands is a warning, not a lock.	Envía el búfer como una sola transmisión. Necesita Armar; una licencia que falta o una frecuencia fuera de las bandas de radioaficionado es un aviso, no un bloqueo.
+Log QSO	Registrar QSO
+Edit QSO	Editar QSO
+Log a QSO	Registrar un QSO
+Submode	Submodo
+Power W	Potencia W
+Date (YYYYMMDD)	Fecha (AAAAMMDD)
+On (HHMMSS)	Inicio (HHMMSS)
+Off (HHMMSS)	Fin (HHMMSS)
+QTH	QTH
+QSL sent	QSL enviada
+QSL rcvd	QSL recibida
+Exch sent	Intercambio enviado
+Exch rcvd	Intercambio recibido
+DUPE in this contest	DUPE en este concurso
+Worked before on	Trabajado antes en
+Log it	Registrar
+Ctrl+Enter saves	Ctrl+Intro guarda
+Built-in country table (about 200 entities)	Tabla de países integrada (unas 200 entidades)
+entities	entidades
+prefixes	prefijos
+Search: call, grid, country, band:20m, mode:FT8, qsl:n ...	Buscar: indicativo, locator, país, band:20m, mode:FT8, qsl:n ...
+Add QSO	Añadir QSO
+Undo	Deshacer
+Redo	Rehacer
+Import ADIF	Importar ADIF
+Writes the QSOs shown (all of them when the search is empty) as an ADIF file, e.g. to sign with TQSL for LoTW.	Escribe los QSO mostrados (todos si la búsqueda está vacía) como archivo ADIF, por ejemplo para firmar con TQSL para LoTW.
+Country file	Archivo de países
+Mark QSL not received	Marcar QSL no recibida
+Mark QSL received	Marcar QSL recibida
+Show on the map	Mostrar en el mapa
+Show all QSOs with this call	Mostrar todos los QSO con este indicativo
+QSOs	QSO
+grids	locators
+confirmed	confirmados
+Longest distance	Distancia máxima
+QSOs in the last hour of operating	QSO en la última hora de operación
+Per band	Por banda
+Per mode	Por modo
+Per continent	Por continente
+Per hour of the day	Por hora del día
+worked	trabajados
+W worked, C confirmed (QSL card or LoTW). Mark a QSL in the log with a right click on the QSO.	W trabajados, C confirmados (tarjeta QSL o LoTW). Marca una QSL en el registro con clic derecho en el QSO.
+Still needed	Aún necesarios
+total W / C	total W / C
+Contest mode	Modo concurso
+Every QSO logged gets the contest id and the exchange; the serial number counts up; dupes are marked in the decode list.	Cada QSO registrado recibe el id del concurso y el intercambio; el número de serie sube; los duplicados se marcan en la lista de decodificaciones.
+My CQ zone	Mi zona CQ
+My ITU zone	Mi zona ITU
+My grid	Mi locator
+My exchange	Mi intercambio
+From my station	Desde mi estación
+Next serial	Siguiente serie
+Go on from the log	Continuar desde el registro
+Sent exchange	Intercambio enviado
+Dupe sheet	Hoja de duplicados
+QSOs in	QSO en
+Cabrillo export	Exportar Cabrillo
+Operators	Operadores
+Club	Club
+Export Cabrillo...	Exportar Cabrillo...
+Grayline	Línea gris
+Long path	Camino largo
+CQ only	Solo CQ
+sun at my station	sol en mi estación
+, in the grayline now	, en la línea gris ahora
+Enter your grid locator for the paths, distances and bearings.	Introduce tu locator para los caminos, distancias y rumbos.
+New only	Solo nuevos
+This band	Esta banda
+call or country	indicativo o país
+Stations heard in the last hour (from your own decodes). Double click: call the station.	Estaciones escuchadas en la última hora (de tus propias decodificaciones). Doble clic: llamar a la estación.
+Your callsign and your grid locator go into every message and every log entry.	Tu indicativo y tu locator van en cada mensaje y en cada registro.
+From my position: 	Desde mi posición:
+4 or 6 characters, e.g. KO24 or KO24pq. The Map view of OnAir shows the locator of any place.	4 o 6 caracteres, por ejemplo KO24 o KO24pq. La vista de mapa de OnAir muestra el locator de cualquier lugar.
+That does not look like a callsign.	Eso no parece un indicativo.
+A grid is 2 letters, 2 digits and optionally 2 letters (KO24 / KO24pq).	Un locator son 2 letras, 2 dígitos y opcionalmente 2 letras (KO24 / KO24pq).
+Callsign of	Indicativo de
+OnAir transmits only after you press Arm. It warns you when no licence is set or the signal lies outside an amateur band or your country's plan, and then leaves the decision to you: you are responsible for being allowed to transmit. Your own licence class and band plan are yours to follow.	OnAir transmite solo después de que pulses Armar. Te avisa cuando no hay licencia configurada o la señal está fuera de una banda de radioaficionado o del plan de tu país, y entonces te deja la decisión a ti: eres responsable de estar autorizado a transmitir. Tú debes seguir tu propia clase de licencia y plan de bandas.
+You are also responsible for your hardware: overdriving the output or a long duty cycle can damage the radio. While you transmit, and for 10 minutes after, nothing is uploaded to the OnAir map server.	También eres responsable de tu equipo: sobrecargar la salida o un ciclo de trabajo largo puede dañar la radio. Mientras transmites, y durante 10 minutos después, no se sube nada al servidor de mapas de OnAir.
+Licence class	Clase de licencia
+choose or type	elige o escribe
+Use the region of my grid	Usar la región de mi locator
+The band bar warns when the dial is outside your region's band.	La barra de bandas avisa cuando el dial está fuera de la banda de tu región.
+I hold an amateur licence for this callsign and will follow its rules	Tengo una licencia de radioaficionado para este indicativo y seguiré sus normas
+Without it OnAir warns you when you transmit: you are responsible for being allowed to.	Sin ella, OnAir te avisa al transmitir: tú eres responsable de estar autorizado.
+Written into the log (TX_PWR) and shown to you; OnAir does not set the rig's power.	Se escribe en el registro (TX_PWR) y se te muestra; OnAir no fija la potencia del equipo.
+Callsign lookup (optional)	Consulta de indicativo (opcional)
+PTT: a Hamlib rig keys the transmitter over CAT; none means VOX (the rig keys on the audio). Audio out is the sound card that feeds the rig. Receive audio comes from the radio source chosen in the toolbar (an SDR, or the rig's sound card as an audio source).	PTT: un equipo Hamlib activa el transmisor por CAT; ninguno significa VOX (el equipo se activa con el audio). La salida de audio es la tarjeta de sonido que alimenta el equipo. El audio de recepción viene de la fuente de radio elegida en la barra de herramientas (un SDR, o la tarjeta de sonido del equipo como fuente de audio).
+Start with a low level and raise it until the rig shows a little power and no ALC.	Empieza con un nivel bajo y súbelo hasta que el equipo muestre algo de potencia y nada de ALC.
+licence class	clase de licencia
+power	potencia
+antenna	antena
+Next: pick a band in the band bar, wait for the decodes, then double click a CQ (or press F7 to answer the best one). Arm TX before the first transmission. F1 opens the guide.	Siguiente: elige una banda en la barra de bandas, espera las decodificaciones y luego haz doble clic en un CQ (o pulsa F7 para responder al mejor). Arma TX antes de la primera transmisión. F1 abre la guía.
+Arm TX has no shortcut on purpose: it is always a click.	Armar TX no tiene atajo a propósito: siempre es un clic.
+Keyboard shortcuts	Atajos de teclado
+The dial frequency (MHz). The band bar below goes to the frequency you last used on that band in this mode.	La frecuencia del dial (MHz). La barra de bandas inferior va a la frecuencia que usaste por última vez en esa banda y en este modo.
+Receive level. Right click to calibrate it to S units (enter what a known signal reads in dBm).	Nivel de recepción. Clic derecho para calibrarlo en unidades S (introduce lo que marca una señal conocida en dBm).
+dBm = dBFS +	dBm = dBFS +
+0 = not calibrated. S9 is -73 dBm below 30 MHz and -93 dBm above.	0 = sin calibrar. S9 es -73 dBm por debajo de 30 MHz y -93 dBm por encima.
+Usual	Habitual
+Back to the usual frequency of this mode on this band (forgets the remembered one).	Vuelve a la frecuencia habitual de este modo en esta banda (olvida la recordada).
+More modes	Más modos
+Every other amateur mode OnAir decodes (JS8Call, SSTV, digital voice, packet, SSB / AM / FM): opens its own screen. Your log, callbook and spots stay in the Ham view.	Cada otro modo de radioaficionado que OnAir decodifica (JS8Call, SSTV, voz digital, paquetes, SSB / AM / FM): abre su propia pantalla. Tu registro, libro de indicativos y spots se quedan en la vista Ham.
+Spot sources (off by default)	Fuentes de spots (desactivadas por defecto)
+Privacy: a DX cluster and the Reverse Beacon Network are telnet servers that ask for your callsign; OnAir sends only that. POTA and SOTA spots are read from their public pages; nothing about you is sent. PSK Reporter is asked which stations heard your callsign (the callsign is in the request). Nothing runs while it is off.	Privacidad: un DX cluster y la Reverse Beacon Network son servidores telnet que piden tu indicativo; OnAir envía solo eso. Los spots de POTA y SOTA se leen de sus páginas públicas; no se envía nada sobre ti. A PSK Reporter se le pregunta qué estaciones escucharon tu indicativo (el indicativo va en la petición). Nada se ejecuta mientras esté desactivado.
+DX cluster	DX cluster
+cluster host	servidor del cluster
+RBN (CW, RTTY)	RBN (CW, RTTY)
+RBN digital (FT8, FT4)	RBN digital (FT8, FT4)
+PSK Reporter: who hears me	PSK Reporter: quién me escucha
+Enter your callsign first: the cluster, RBN and PSK Reporter need it.	Introduce primero tu indicativo: el cluster, RBN y PSK Reporter lo necesitan.
+Alert on needed stations	Avisar de estaciones necesarias
+new DXCC	nuevo DXCC
+on a new band	en una banda nueva
+in a new mode	en un modo nuevo
+new zone	zona nueva
+new state	nuevo estado
+new grid	nuevo locator
+new prefix	nuevo prefijo
+watch list: calls or patterns, e.g. 3Y0J VP8* */MM	lista de vigilancia: indicativos o patrones, por ejemplo 3Y0J VP8* */MM
+Last alert:	Última alerta:
+This band only	Solo esta banda
+Needed only	Solo necesarios
+works split	trabaja split
+transmit on	transmitir en
+Forget the split	Olvidar el split
+Needed	Necesario
+Ref	Ref
+Spotter	Spotter
+Parks on the Air, Summits on the Air, WWFF and IOTA. While an activation runs, every logged QSO carries your reference (MY_SIG, MY_POTA_REF ...). A station picked from a POTA or SOTA spot gets its reference in the log too.	Parks on the Air, Summits on the Air, WWFF e IOTA. Mientras dura una activación, cada QSO registrado lleva tu referencia (MY_SIG, MY_POTA_REF ...). Una estación elegida de un spot de POTA o SOTA también recibe su referencia en el registro.
+My reference	Mi referencia
+does not look like a reference of this program	no parece una referencia de este programa
+Restart the activation now	Reiniciar la activación ahora
+Start the activation	Iniciar la activación
+activated	activada
+QSOs still needed today	QSO que aún faltan hoy
+Export the POTA file for 	Exportar el archivo POTA para
+Upload the file at pota.app yourself; OnAir does not send it.	Sube el archivo tú mismo en pota.app; OnAir no lo envía.
+Export the SOTA CSV	Exportar el CSV de SOTA
+Hunting	Cazando
+Stations picked from POTA / SOTA spots; their reference goes into the log with the QSO.	Estaciones elegidas de spots de POTA / SOTA; su referencia va al registro con el QSO.
+Clear the list	Vaciar la lista
+Optional. With an account at QRZ.com (XML subscription) or HamQTH, OnAir looks up the name, QTH and grid of the station you work. Your user name and password stay in OnAir's settings on this computer and are sent only to that service, over HTTPS, in the request body. Off: only the cache and your own log are used.	Opcional. Con una cuenta en QRZ.com (suscripción XML) o en HamQTH, OnAir busca el nombre, el QTH y el locator de la estación con la que trabajas. Tu usuario y tu contraseña se quedan en los ajustes de OnAir de este equipo y solo se envían a ese servicio, por HTTPS, en el cuerpo de la petición. Desactivado: solo se usan la caché y tu propio registro.
+Online lookup	Consulta en línea
+User	Usuario
+Calls in the cache:	Indicativos en la caché:
+county	condado
+uses LoTW	usa LoTW
+uses eQSL	usa eQSL
+looking up...	consultando...
+lookup	consulta
+Country (ISO code)	País (código ISO)
+no built-in band plan for it: the region is used	no tiene plan de bandas integrado: se usa la región
+Use my position: 	Usar mi posición:
+Antennas	Antenas
+e.g. dipole 40 m, 3 el Yagi	p. ej. dipolo 40 m, Yagi de 3 elementos
+Band hopping	Cambio de banda
+While no QSO runs, the band follows the schedule (UTC). "auto" picks the band with the most decodes in the last hour and visits every band now and then.	Mientras no hay ningún QSO en curso, la banda sigue el horario (UTC). "auto" elige la banda con más decodificaciones en la última hora y visita cada banda de vez en cuando.
+now:	ahora:
+Logbook tools: Cabrillo, QSL confirmations, backups, LoTW	Herramientas del registro: Cabrillo, confirmaciones QSL, copias de seguridad, LoTW
+Import Cabrillo	Importar Cabrillo
+QSL confirmations from a downloaded ADIF file:	Confirmaciones QSL desde un archivo ADIF descargado:
+Back up the log now	Hacer copia de seguridad del registro ahora
+backups (one a day, the last 30 kept) in	copias de seguridad (una al día, se conservan las últimas 30) en
+OnAir does not hold your LoTW certificate. With TQSL installed, OnAir writes the QSOs not yet sent to a file and asks TQSL to sign and upload it; TQSL uses your own certificate and station location.	OnAir no guarda tu certificado de LoTW. Con TQSL instalado, OnAir escribe los QSO aún no enviados en un archivo y pide a TQSL que lo firme y lo suba; TQSL usa tu propio certificado y la ubicación de tu estación.
+TQSL program	Programa TQSL
+Station location	Ubicación de la estación
+Sign and upload with TQSL	Firmar y subir con TQSL
+TQSL is running...	TQSL se está ejecutando...
+Logbook uploads (off by default)	Subidas del registro (desactivadas por defecto)
+Privacy: when a service is switched on, each logged QSO is sent to it over HTTPS: the other station's callsign and grid, mode, band and frequency, the reports, the UTC time, and your own callsign and grid. Nothing else, and nothing at all while a service is off. Your keys and passwords stay on this computer and go only to that service. LoTW is not supported (it needs TQSL certificates): export the ADIF log and sign it with TQSL.	Privacidad: cuando un servicio está activado, cada QSO registrado se le envía por HTTPS: el indicativo y el locator de la otra estación, el modo, la banda y la frecuencia, los informes, la hora UTC y tu propio indicativo y locator. Nada más, y nada en absoluto mientras un servicio esté desactivado. Tus claves y contraseñas se quedan en este equipo y solo se envían a ese servicio. LoTW no es compatible (necesita certificados de TQSL): exporta el registro ADIF y fírmalo con TQSL.
+Upload automatically after logging	Subir automáticamente tras registrar
+QRZ API key	Clave API de QRZ
+Club Log email	Correo de Club Log
+Club Log app password	Contraseña de aplicación de Club Log
+Club Log API key	Clave API de Club Log
+eQSL user	Usuario de eQSL
+eQSL password	Contraseña de eQSL
+Upload now	Subir ahora
+Waiting	Esperando
+Slots: blue heard, red sent, orange not sent; outlined: your next transmissions; E / O even / odd	Franjas: azul escuchado, rojo enviado, naranja no enviado; con contorno: tus próximas transmisiones; E / O par / impar
+Sub-mode	Submodo
+not an amateur band: you are responsible for being allowed to transmit here	no es una banda de radioaficionado: eres responsable de estar autorizado a transmitir aquí
+Setup	Configuración
+Station setup: callsign, grid, licence, band plan, power, antenna, rig and audio (F2)	Configuración de la estación: indicativo, locator, licencia, plan de bandas, potencia, antena, equipo y audio (F2)
+Enter your callsign and a 4 or 6 character grid locator.	Introduce tu indicativo y un locator de 4 o 6 caracteres.
+No licence set: you are responsible for being allowed to transmit.	No hay licencia configurada: eres responsable de estar autorizado a transmitir.
+PTT rig	Equipo PTT
+Audio out	Salida de audio
+Audio level into the rig. Set it so the rig shows no ALC action and the power stays low.	Nivel de audio hacia el equipo. Ajústalo para que el equipo no muestre acción de ALC y la potencia se mantenga baja.
+Split (fake it)	Split (simulado)
+Slot modes with a CAT rig: for each transmission the rig's dial moves in 500 Hz steps so your audio stays between 1500 and 2000 Hz (cleaner, no harmonics in the passband), and comes back after. The RF frequency is the same.	Modos de franjas con un equipo CAT: en cada transmisión el dial del equipo se mueve en pasos de 500 Hz para que tu audio quede entre 1500 y 2000 Hz (más limpio, sin armónicos en la banda de paso), y vuelve después. La frecuencia de RF es la misma.
+Stops at once: the burst is cut, PTT released, the QSO and the beacon stopped, TX disarmed (Esc)	Parar al instante: se corta la ráfaga, se suelta el PTT, se detienen el QSO y la baliza, y TX se desarma (Esc)
+Nothing is sent unless this is armed. Without a licence, outside the amateur bands or outside your country's plan OnAir warns you and still sends: you are responsible. Disarmed again when you halt or the watchdog fires.	No se envía nada si no está armado. Sin licencia, fuera de las bandas de radioaficionado o fuera del plan de tu país, OnAir te avisa y aun así envía: tú eres responsable. Se desarma de nuevo cuando detienes o cuando salta el watchdog.
+Hold TX frequency: calling a station does not move your TX frequency to theirs.	Mantener frecuencia TX: llamar a una estación no mueve tu frecuencia TX a la suya.
+Auto-seq	Secuencia automática
+Answers the replies to your CQ or call by itself: report, R-report, RR73, 73.	Responde por sí sola a las respuestas a tu CQ o llamada: informe, R-informe, RR73, 73.
+TX slot	Franja TX
+Even	Par
+Odd	Impar
+1 slot in	1 franja de cada
+Duty cycle: one 2 minute slot in N. 1 sends in every slot: a long duty cycle can damage the radio.	Ciclo de trabajo: una franja de 2 minutos de cada N. 1 envía en todas las franjas: un ciclo de trabajo largo puede dañar la radio.
+Stop beacon	Detener baliza
+Start beacon	Iniciar baliza
+Call CQ in your TX slots (F6)	Llamar CQ en tus franjas TX (F6)
+Answer best CQ	Responder al mejor CQ
+Calls the most wanted CQ of the last slot: a new DXCC first, then new on the band, a new grid, not worked before, the strongest (F7)	Llama al CQ más deseado de la última franja: primero un DXCC nuevo, luego nuevo en la banda, un locator nuevo, no trabajado antes, el más fuerte (F7)
+Clear DX	Borrar DX
+Ends the QSO without sending anything more (F4)	Termina el QSO sin enviar nada más (F4)
+What your CQ says: CQ DX asks for distant stations only, CQ POTA for park hunters ...	Lo que dice tu CQ: CQ DX pide solo estaciones lejanas, CQ POTA para cazadores de parques ...
+Field Day: your class and ARRL / RAC section, e.g. 2B EMA	Field Day: tu clase y sección ARRL / RAC, p. ej. 2B EMA
+RTTY Roundup: 579 and your state / province, or a serial number from DX, e.g. 579 MA or 579 0001	RTTY Roundup: 579 y tu estado / provincia, o un número de serie de DX, p. ej. 579 MA o 579 0001
+Rig and audio	Equipo y audio
+Automation: band hopping	Automatización: cambio de banda
+Receive audio before the AGC. Keep it out of the red: about -30 to -10 dBFS is good.	Audio de recepción antes del AGC. Mantenlo fuera del rojo: unos -30 a -10 dBFS es lo adecuado.
+The audio level sent to the rig while transmitting (the Level slider). The rig's own ALC and power meters are what count.	El nivel de audio enviado al equipo mientras transmites (el control deslizante Nivel). Lo que cuentan son los medidores ALC y de potencia del propio equipo.
+Logged	Registrado
+Answer this CQ	Responder a este CQ
+Call this station	Llamar a esta estación
+Set my TX frequency here	Poner mi frecuencia TX aquí
+QSOs with this call in the log	QSO con este indicativo en el registro
+Worked before:	Trabajado antes:
+Split: they listen on	Split: ellos escuchan en
+Set the rig's split	Ajustar el split del equipo
+Split off	Split desactivado
+Pick a station in the list, or call CQ	Elige una estación de la lista, o llama CQ
+Not armed: nothing will be sent	No armado: no se enviará nada
+free text or a macro	texto libre o una macro
+Send next	Enviar después
+Cancel the chosen message	Cancelar el mensaje elegido
+Delete this macro	Borrar esta macro
+Keep as a macro	Guardar como macro
+Contest	Concurso
+Last logged:	Último registrado:
+Open the log	Abrir el registro
+no text yet	aún no hay texto
+Change dB	Cambio en dB
+Sudden change	Cambio brusco
+out of span	fuera de rango
+level, one value per minute (right = now)	nivel, un valor por minuto (derecha = ahora)
+the history starts after the first minute	el historial empieza tras el primer minuto
+sudden changes	cambios bruscos
+A step of more than the threshold within ten minutes on a station that is clearly present is marked. Sunrise and sunset along the path also change a signal (slowly); check a mark against the GOES X-ray flux before calling it a flare.	Se marca un salto mayor que el umbral en diez minutos en una estación claramente presente. El amanecer y el atardecer a lo largo del camino también cambian una señal (lentamente); compara una marca con el flujo de rayos X de GOES antes de llamarla llamarada.
+noise power	potencia de ruido
+sidereal time	tiempo sidéreo
+absorption	absorción
+quiet-day curve	curva de día tranquilo
+interference rejected	interferencia rechazada
+Absorption, one value per minute (right = now)	Absorción, un valor por minuto (derecha = ahora)
+Noise power, one value per minute	Potencia de ruido, un valor por minuto
+Needs a receiver whose gain does not change (turn off automatic gain), an antenna that looks straight up, and a clean frequency near 30 MHz. A gain change looks like absorption.	Necesita un receptor cuya ganancia no cambie (desactiva la ganancia automática), una antena que apunte hacia arriba y una frecuencia limpia cerca de 30 MHz. Un cambio de ganancia parece absorción.
+observed	observado
+best S/N	mejor S/N
+detected	detectado
+not detected: needs 7	no detectado: necesita 7
+period, DM	periodo, DM
+Folded profile (one pulse period)	Perfil plegado (un periodo de pulso)
+S/N against dispersion measure	S/N frente a la medida de dispersión
+S/N against period	S/N frente al periodo
+What antenna this needs	Qué antena necesita
+A pulsar is thousands of times weaker than the noise in a single sample. It shows only after minutes to hours of folding, and only if the antenna collects enough: roughly one square metre of effective area with a low-noise amplifier at the feed (a dish of 1.5 to 2 m, or an array of several long Yagis) for the brightest northern pulsar B0329+54 at 408 MHz. A whip, a discone or a wideband dipole (0.1 m2) will not show any pulsar. The numbers come from the radiometer equation below and from simulated data; this mode has not been tested on a real pulsar.	Un púlsar es miles de veces más débil que el ruido en una sola muestra. Solo aparece tras minutos u horas de plegado, y solo si la antena capta lo suficiente: aproximadamente un metro cuadrado de área efectiva con un amplificador de bajo ruido en el alimentador (una parabólica de 1.5 a 2 m, o un conjunto de varias Yagi largas) para el púlsar del norte más brillante, B0329+54 a 408 MHz. Un látigo, un discono o un dipolo de banda ancha (0.1 m2) no mostrarán ningún púlsar. Las cifras salen de la ecuación del radiómetro de abajo y de datos simulados; este modo no se ha probado con un púlsar real.
+flux (Jy)	flujo (Jy)
+system temperature (K)	temperatura del sistema (K)
+hours	horas
+effective area for S/N 5	área efectiva para S/N 5
+bottom	abajo
