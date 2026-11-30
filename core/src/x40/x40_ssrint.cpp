@@ -69,7 +69,8 @@ private:
         const double half = 0.5 * peak_;
         const size_t span = endIdx - startIdx_ + 1;
         if (span + 4 >= kRing) return;
-        const size_t s0 = startIdx_ > 6 ? startIdx_ - 6 : 0;
+        // the search starts 2 samples before the pulse: at 2 Msps P2 is only 4 samples after P1, so 6 would reach back into P1 and pair its leading edge with P2's trailing edge (P2 then read as 3 us wide and dropped)
+        const size_t s0 = startIdx_ > 2 ? startIdx_ - 2 : 0;
         double lead = -1, trail = -1;
         for (size_t k = s0 + 1; k <= endIdx; k++) { const double a = at(k - 1), b = at(k); if (a < half && b >= half) { lead = (double)(k - 1) + (half - a) / (b - a); break; } }
         for (size_t k = endIdx; k > s0; k--) { const double a = at(k - 1), b = at(k); if (a >= half && b < half) { trail = (double)(k - 1) + (a - half) / (a - b); break; } }
