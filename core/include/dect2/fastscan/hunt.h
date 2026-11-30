@@ -7,6 +7,7 @@
 // candidate with no proof costs one deadline, never stops the sweep, and is learned after repeats. Pure code; the radio is a sweep::SweepSource.
 #pragma once
 #include "dect2/fastscan/plan.h"
+#include "dect2/scan/trace.h"
 #include "dect2/sweep/sweep.h"
 #include <string>
 #include <vector>
@@ -56,6 +57,9 @@ Proof proveTarget(const HuntTarget& t, const cf32* iq, size_t n, double rateHz, 
 // ---- stage 1 ----
 struct HuntCandidate { double offHz = 0, snrDb = 0, bwHz = 0; };
 std::vector<HuntCandidate> huntLook(const cf32* iq, size_t n, double rateHz, const HuntTarget& t, double bwHz, double thresholdDb);
+// The averaged power spectrum of a hop (2048 linear bins, DC in the middle); empty when the capture is shorter than one frame.
+std::vector<double> hopPower(const cf32* iq, size_t n);
+std::vector<HuntCandidate> huntLookPower(const std::vector<double>& sp, double rateHz, const HuntTarget& t, double bwHz, double thresholdDb);
 
 struct HuntConfig {
     FreqRange range;
@@ -104,11 +108,14 @@ public:
     bool run(sweep::SweepSource& src, const std::atomic<bool>* cancel, HuntLock& lock, std::string& err);
     const HuntStats& stats() const { return st_; }
     const HuntSetup& setup() const { return su_; }
+    // Every hop's power spectrum goes into this trace (the Hunt tab). Not owned: it must outlive run().
+    void attachTrace(scan::SpectrumTrace* t) { trace_ = t; }
 private:
     HuntConfig cfg_;
     RadioProfile prof_;
     HuntSetup su_;
     HuntStats st_;
+    scan::SpectrumTrace* trace_ = nullptr;
 };
 
 }  // namespace fastscan
