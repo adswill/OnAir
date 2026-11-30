@@ -6190,3 +6190,153 @@ echo found, equaliser on	yankı bulundu, ekolayzır açık
 RDS details	RDS ayrıntıları
 Programme type name	Program türü adı
 Station clock	İstasyon saati
+Country code (ECC)	Ülke kodu (ECC)
+Programme item	Program öğesi
+Other network	Diğer ağ
+Data applications	Veri uygulamaları
+Blocks	Bloklar
+Played (RadioText+ songs)##fmpl	Çalındı (RadioText+ şarkıları)##fmpl
+Combines the two fields of an interlaced picture. Keeps more detail, but moving objects may show comb-like edges.	Serpme taramalı bir görüntünün iki alanını birleştirir. Daha fazla ayrıntı korur, ancak hareket eden nesneler tarak biçimli kenarlar gösterebilir.
+Displays each field in turn and fills its missing lines from neighbouring lines. Motion looks smoother, but vertical detail is reduced.	Her alanı sırayla gösterir ve eksik satırlarını komşu satırlardan doldurur. Hareket daha pürüzsüz görünür, ancak dikey ayrıntı azalır.
+Aspect	Oran
+The shape of the picture on screen. 16:9 stretches an anamorphic 16:9 picture back to its width. Auto follows the wide screen signalling when the video carries it, else 4:3.	Ekrandaki görüntünün biçimi. 16:9, anamorfik bir 16:9 görüntüyü genişliğine geri gerer. Otomatik, video taşıdığında geniş ekran sinyalini izler, aksi halde 4:3.
+Repeater downlink	Tekrarlayıcı aşağı bağlantı
+Repeater uplink	Tekrarlayıcı yukarı bağlantı
+no positions yet (GPS in the slow data)	henüz konum yok (GPS yavaş veride)
+GPS	GPS
+GPS bytes after the fields	Alanlardan sonra GPS baytları
+Hex	Hex
+New picture	Yeni görüntü
+Steps through the memories marked 'Include in the memory scan' in this demodulator and stops while the squelch is open. A memory that needs another mode hands the scan to the Scanner window.	Bu demodülatörde 'Bellek taramasına dahil et' olarak işaretlenmiş belleklerde adım adım ilerler ve susturma açıkken durur. Başka bir mod gerektiren bir bellek, taramayı Tarayıcı penceresine devreder.
+Scan this band	Bu bandı tara
+Steps through the band the VFO is in, from the band plan, at its channel spacing.	VFO'nun içinde olduğu bandı, bant planından, kanal aralığında adım adım tarar.
+The VFO is not inside a band of the active band plan.	VFO, etkin bant planının bir bandında değil.
+Lock out	Kilitle
+Skips this frequency from now on (a memory keeps the lockout) and moves on.	Bu frekansı bundan sonra atlar (bir bellek kilidi korur) ve ilerler.
+Make priority	Öncelikli yap
+Marks this memory as the priority channel (one at a time): it is looked at every few seconds while the scan runs.	Bu belleği öncelikli kanal olarak işaretler (aynı anda bir tane): tarama çalışırken her birkaç saniyede bir kontrol edilir.
+Resume delay: how long after the squelch closes the scan stays before moving on.	Devam gecikmesi: susturma kapandıktan sonra tarama ilerlemeden önce ne kadar bekler.
+Squelch is off: the scan will not stop.	Susturma kapalı: tarama durmaz.
+FFT size: bins in the spectrum. More is finer but costs more CPU; Auto follows the sample rate.	FFT boyutu: spektrumdaki kutular. Daha fazlası daha ince ama daha çok CPU harcar; Otomatik örnekleme hızını izler.
+averaging off	ortalama kapalı
+averaging %.2f s	ortalama %.2f sn
+Time constant of the averaged spectrum line: longer is calmer	Ortalanmış spektrum çizgisinin zaman sabiti: daha uzun daha sakin
+waterfall: max speed	şelale: en yüksek hız
+waterfall: %g rows/s	şelale: %g satır/sn
+max (a row a frame)	en yüksek (kare başına bir satır)
+Waterfall speed. Slower rows hold a longer time in the picture; the Waterfall corner button has every rate, the detail and the export.	Şelale hızı. Daha yavaş satırlar görüntüde daha uzun kalır; Şelale köşe düğmesinde her hız, ayrıntı ve dışa aktarma bulunur.
+Off: the General receiver goes back to the layout of 3.9 (the Listen tab). The same switch is in its Listen tab.	Kapalı: Genel alıcı 3.9 düzenine (Dinle sekmesi) döner. Aynı anahtar Dinle sekmesinde de bulunur.
+Output device and levels: the speaker settings button above	Çıkış aygıtı ve seviyeler: yukarıdaki hoparlör ayarları düğmesi
+Bookmarks	Yer imleri
+Signals	Sinyaller
+MORE  receiver details, history, memories, second mode	DAHA FAZLA  alıcı ayrıntıları, geçmiş, bellekler, ikinci mod
+Bandwidth lines use the free space beside each name and fade at neighbouring labels. Hover a name for its full bandwidth.	Bant genişliği çizgileri her adın yanındaki boş alanı kullanır ve komşu etiketlerde solar. Tam bant genişliği için bir adın üzerine gelin.
+Bandwidth: %s	Bant genişliği: %s
+Identify: on###idbtn	Tanımla: açık###idbtn
+Identify###idbtn	Tanımla###idbtn
+channel filter %d kHz	kanal filtresi %d kHz
+drag to change the channel filter (%s)	kanal filtresini değiştirmek için sürükleyin (%s)
+row from 	şuradan satır
+click to decode %.4f MHz (radio centre stays)	%.4f MHz'i çözmek için tıklayın (radyo merkezi kalır)
+click to centre the radio on %.4f MHz	radyoyu %.4f MHz'e ortalamak için tıklayın
+drag to tune, Shift for fine steps; drag the scale or right-drag to pan	ayarlamak için sürükleyin, ince adımlar için Shift; ölçeği sürükleyin ya da kaydırmak için sağ tuşla sürükleyin
+The width is measured from the spectrum of the channel (7.56 MHz of signal on an 8 MHz channel, 5.67 MHz on a 6 MHz one).	Genişlik, kanalın spektrumundan ölçülür (8 MHz kanalda 7,56 MHz sinyal, 6 MHz kanalda 5,67 MHz).
+Found: %.0f MHz	Bulundu: %.0f MHz
+Whole span: on###widebtn	Tüm aralık: açık###widebtn
+Whole span###widebtn	Tüm aralık###widebtn
+The limit of decoders is reached: the weakest carriers are not decoded. Each decoder uses CPU.	Çözücülerin sınırına ulaşıldı: en zayıf taşıyıcılar çözülmez. Her çözücü CPU kullanır.
+Whole span: on###mtvbtn	Tüm aralık: açık###mtvbtn
+Whole span###mtvbtn	Tüm aralık###mtvbtn
+capture at least %g MHz for two %g MHz channels	iki %g MHz kanal için en az %g MHz yakalama
+capture at least 3 MHz: DVB-S/S2 transponders are found in the spectrum	en az 3 MHz yakalama: DVB-S/S2 transponderleri spektrumda bulunur
+Each receiver uses CPU. The default is 3 on a computer with 8 cores or more, 2 on a smaller one. The strongest signals are decoded first.	Her alıcı CPU kullanır. Varsayılan, 8 çekirdek ve üzerindeki bir bilgisayarda 3, daha küçük bir bilgisayarda 2'dir. En güçlü sinyaller önce çözülür.
+Notch (follows the tuning). The spectrum shows the signal after the notch, so a carrier under it reads low here.	Çentik (ayarlamayı izler). Spektrum çentikten sonraki sinyali gösterir, bu yüzden altındaki bir taşıyıcı burada düşük okunur.
+Notch (stays at this RF frequency). The spectrum shows the signal after the notch, so a carrier under it reads low here.	Çentik (bu RF frekansında kalır). Spektrum çentikten sonraki sinyali gösterir, bu yüzden altındaki bir taşıyıcı burada düşük okunur.
+Zoom	Yakınlaştır
+Frequency zoom (top = narrowest view, down to about 1 kHz)	Frekans yakınlaştırma (üst = en dar görünüm, yaklaşık 1 kHz'e kadar)
+Max	En yüksek
+Top of the dB range (higher = more vertical stretch)	dB aralığının üstü (yüksek = daha fazla dikey gerilme)
+Min	En düşük
+Bottom of the dB range (raises or lowers the trace on screen)	dB aralığının altı (ekrandaki izi yükseltir ya da alçaltır)
+Keep the spectrum and waterfall ranges on the noise floor of the view (click again to stop following; moving Min or Max stops it too)	Spektrum ve şelale aralıklarını görünümün gürültü tabanında tutar (izlemeyi durdurmak için yeniden tıklayın; En düşük ya da En yüksek'i taşımak da onu durdurur)
+The waterfall's colours. Navy heat (the default) and Blue green keep the noise floor dark with its texture; the auto range puts the floor where each palette reads best.	Şelalenin renkleri. Lacivert ısı (varsayılan) ve Mavi yeşil, gürültü tabanını dokusuyla koyu tutar; otomatik aralık, tabanı her paletin en iyi okunduğu yere koyar.
+Reads the same with the common colour blindnesses	Yaygın renk körlüklerinde de aynı okunur
+Start from	Başlangıç
+Add a stop	Durak ekle
+Reset spectrum	Spektrumu sıfırla
+Restore the default spectrum and waterfall levels and the usual half-and-half split (does not change panel layout)	Varsayılan spektrum ve şelale seviyelerini ve olağan yarı yarıya bölmeyi geri yükler (panel düzenini değiştirmez)
+Brightness	Parlaklık
+Moves every level up or down the colour scale (double click: 0)	Her seviyeyi renk ölçeğinde yukarı ya da aşağı taşır (çift tıklama: 0)
+Spreads the levels apart (above 1) or together (below 1) around the middle (double click: 1)	Seviyeleri ortanın etrafında birbirinden uzaklaştırır (1'in üzerinde) ya da birbirine yaklaştırır (1'in altında) (çift tıklama: 1)
+Gamma	Gama
+Colour intensity	Renk yoğunluğu
+How vivid the colours are, apart from the level range: 0 is grey, 100% the map as it is, 200% twice as saturated (double click: 100%)	Seviye aralığından bağımsız olarak renklerin canlılığı: 0 gri, %100 harita olduğu gibi, %200 iki kat doygun (çift tıklama: %100)
+Reset levels	Seviyeleri sıfırla
+Smooth noise (2D low-pass)	Gürültüyü yumuşat (2B alçak geçiren)
+Softens the speckle of the noise: each point is averaged with its neighbours across and in time. Off by default: it also softens the weakest narrow signals.	Gürültünün benekliğini yumuşatır: her nokta, komşularıyla hem yatayda hem zamanda ortalanır. Varsayılan olarak kapalı: en zayıf dar sinyalleri de yumuşatır.
+Auto: under the floor	Otomatik: tabanın altında
+How far under the noise floor the colours start: more lifts the noise into brighter colours (the floor is followed over about 2 s; double click: the look's value)	Renklerin gürültü tabanının ne kadar altında başladığı: daha fazlası gürültüyü daha parlak renklere yükseltir (taban yaklaşık 2 sn boyunca izlenir; çift tıklama: görünümün değeri)
+Auto: range	Otomatik: aralık
+How many dB the colours span from their start: a signal this far over the start is at the hot end (double click: the look's value)	Renkler başlangıçtan itibaren kaç dB'yi kapsar: başlangıcın bu kadar üstündeki bir sinyal sıcak uçta olur (çift tıklama: görünümün değeri)
+Each mode keeps its own colours	Her mod kendi renklerini korur
+The colour map chosen in a mode comes back the next time that mode is chosen	Bir modda seçilen renk haritası, o mod bir sonraki seçildiğinde geri gelir
+Custom gradient	Özel gradyan
+Detail (columns across the band)	Ayrıntı (bant boyunca sütunlar)
+Standard	Standart
+Finer columns keep narrow signals sharp when zoomed in (NFM, SSB, DMR, TETRA). Up to 64k columns (32 MB); never more than the FFT has bins.	Daha ince sütunlar, yakınlaştırıldığında dar sinyalleri keskin tutar (NFM, SSB, DMR, TETRA). 64 bine kadar sütun (32 MB); hiçbir zaman FFT'nin kutu sayısından fazla değil.
+Now %d columns: the FFT has %zu bins. A bigger FFT size (Spectrum menu) gives more.	Şu an %d sütun: FFT'nin %zu kutusu var. Daha büyük bir FFT boyutu (Spektrum menüsü) daha fazlasını verir.
+Fast (Morse / CW)	Hızlı (Morse / CW)
+CW / fast	CW / hızlı
+Palette	Palet
+Classic	Klasik
+Tuner style	Ayarlayıcı stili
+How the tuned band is drawn over the spectrum and the waterfall.	Ayarlanmış bandın spektrum ve şelale üzerine nasıl çizileceği.
+As the look has them	Görünümün sahip olduğu gibi
+Offsets from the tuned frequency	Ayarlanan frekanstan sapmalar
+Axis labels	Eksen etiketleri
+Label size	Etiket boyutu
+look (%d)	görünüm (%d)
+Smoothing	Yumuşatma
+Mild smoothing of the trace across (after a peak-keeping reduction to one point a pixel). Far left: as the look has it.	İzin yatayda hafif yumuşatılması (piksel başına bir noktaya tepe koruyan indirgemeden sonra). En sol: görünümün sahip olduğu gibi.
+Noise floor line	Gürültü tabanı çizgisi
+Fit dB range	dB aralığını sığdır
+Set the dB range once: 12 dB under the noise floor to 10 dB over the strongest signal (the sliders on the right set it by hand)	dB aralığını bir kez ayarlar: gürültü tabanının 12 dB altından en güçlü sinyalin 10 dB üstüne kadar (sağdaki kaydırıcılar elle ayarlar)
+Smooth zoom	Yumuşak yakınlaştırma
+The wheel zoom (around the mouse) eases in over a few frames	Tekerlek yakınlaştırması (fare etrafında) birkaç kare boyunca yumuşakça girer
+Mode step	Mod adımı
+Click snap	Tıklama yakalama
+Live line too	Canlı çizgi de
+The unaveraged spectrum, faint, under the averaged line	Ortalanmamış spektrum, soluk, ortalanmış çizginin altında
+Min hold	En düşük tut
+The lowest level of each bin: the noise floor under the signals (it rises back at the max-hold fall rate)	Her kutunun en düşük seviyesi: sinyallerin altındaki gürültü tabanı (en yüksek tutma düşüş hızında geri yükselir)
+Grey	Gri
+Colour of the hold lines	Tutma çizgilerinin rengi
+Shared channels	Paylaşılan kanallar
+Names of the channels other people shared for your country and city (Scan > Shared channels). Turning it on downloads that list from github.com/adswill/OnAir-channels.	Ülkeniz ve şehriniz için başkalarının paylaştığı kanalların adları (Tara > Paylaşılan kanallar). Açmak bu listeyi github.com/adswill/OnAir-channels adresinden indirir.
+Line thickness	Çizgi kalınlığı
+Trace colour	İz rengi
+Bins in the spectrum: more is finer but costs more CPU. Auto follows the sample rate. 128k and 256k are for zooming into narrow signals; they update slower and cost the most.	Spektrumdaki kutular: daha fazlası daha ince ama daha çok CPU harcar. Otomatik örnekleme hızını izler. 128k ve 256k dar sinyallere yakınlaştırmak içindir; daha yavaş güncellenirler ve en çok maliyetlidirler.
+Resolution (advanced)	Çözünürlük (gelişmiş)
+Zoom FFT	Yakınlaştırma FFT
+Zoomed in, the visible part of the band gets its own transform (mixed down and decimated), so the spectrum and the waterfall have at least one real bin per screen pixel. On by default; it runs only while the full-band bins are coarser than the pixels.	Yakınlaştırıldığında bandın görünen kısmı kendi dönüşümünü alır (aşağı karıştırılmış ve seyreltilmiş), böylece spektrum ve şelalede ekran pikseli başına en az bir gerçek kutu olur. Varsayılan olarak açık; yalnızca tam bant kutuları piksellerden kabaysa çalışır.
+Zoom FFT bins at most	Yakınlaştırma FFT kutuları en çok
+The zoom transform asks for about four bins per pixel of the view at most this many. Lower saves CPU on very wide windows.	Yakınlaştırma dönüşümü, görünümün piksel başına en fazla yaklaşık dört kutu olmak üzere bu kadarını ister. Düşük değer çok geniş pencerelerde CPU tasarrufu sağlar.
+Zoom FFT: decimated by %d to %.4g kHz, %zu bins of %.3g Hz	Yakınlaştırma FFT: %d ile seyreltildi, %.4g kHz, %.3g Hz'lik %zu kutu
+Zoom FFT: idle (the full-band bins are fine enough for this view)	Yakınlaştırma FFT: boşta (tam bant kutuları bu görünüm için yeterince ince)
+Window	Pencere
+The window of the display transforms. Hann: the usual. Blackman-Harris and Nuttall: less leakage beside strong signals, slightly wider bins. Flat top: true levels of tones, wide bins. Rectangular: the narrowest bins, the most leakage.	Görüntü dönüşümlerinin penceresi. Hann: olağan. Blackman-Harris ve Nuttall: güçlü sinyallerin yanında daha az sızıntı, biraz daha geniş kutular. Düz tepe: tonların gerçek seviyeleri, geniş kutular. Dikdörtgen: en dar kutular, en çok sızıntı.
+Overlap	Bindirme
+How much long transforms share with the one before. Auto keeps about 30 rows a second and limits 512k and 1M to 3/4. Less overlap: fewer rows a second and less CPU.	Uzun dönüşümler öncekiyle ne kadar pay eder. Otomatik saniyede yaklaşık 30 satır tutar ve 512k ile 1M'i 3/4 ile sınırlar. Daha az bindirme: saniyede daha az satır ve daha az CPU.
+Resolution readout	Çözünürlük okuması
+Hz per bin of the lines drawn and Hz per pixel of the view, at the bottom right of the spectrum	Çizilen çizgilerin kutu başına Hz'i ve görünümün piksel başına Hz'i, spektrumun sağ altında
+Soft zoom (the look before 4.0)	Yumuşak yakınlaştırma (4.0 öncesi görünüm)
+Zoomed in, the waterfall is stretched and its levels blended between bins, and the trace curves between bins. Off: sharp steps, a texel per pixel.	Yakınlaştırıldığında şelale gerilir ve seviyeleri kutular arasında karıştırılır, iz de kutular arasında kıvrılır. Kapalı: keskin adımlar, piksel başına bir doku öğesi.
+Noise blanker	Gürültü susturucu
+Blank impulse noise	Darbe gürültüsünü sustur
+Removes short strong clicks (ignition, power lines, switching supplies) from the samples before the spectrum and the decoder. Off by default: it can hurt strong wideband signals.	Spektrumdan ve çözücüden önce örneklerden kısa güçlü tıkları (ateşleme, elektrik hatları, anahtarlamalı besleme) çıkarır. Varsayılan olarak kapalı: güçlü geniş bant sinyallere zarar verebilir.
+How long each blank lasts after a click: as short as removes the click	Her susturmanın bir tıktan sonra ne kadar sürdüğü: tıkı kaldıracak kadar kısa
+Drag on spectrum	Spektrumda sürükle
+Tune (like SDR++)	Ayarla (SDR++ gibi)
+Press to tune there and drag to keep tuning (Shift or Ctrl: fine steps). Drag the frequency scale, right- or middle-drag, or turn the wheel over the scale to pan.	Orada ayarlamak için basın ve ayarlamayı sürdürmek için sürükleyin (Shift ya da Ctrl: ince adımlar). Frekans ölçeğini sürükleyin, sağ ya da orta tuşla sürükleyin ya da kaydırmak için ölçeğin üzerinde tekerleği çevirin.
+Pan (old OnAir)	Kaydır (eski OnAir)
+Spectrum click (a pan past the band retunes the radio)	Spektrum tıklaması (banttan öteye kaydırma radyoyu yeniden ayarlar)
