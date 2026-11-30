@@ -188,7 +188,7 @@ bool WebApp::control(const std::string& what, const std::map<std::string, JsonVa
     status = 200;
     json = "{\"ok\":true}";
     // a visitor (public_tune) may switch the mode and the demodulator; anything that moves the radio's centre, rate, gain or bandwidth is the owner's
-    if (visitor && (what == "frequency" || what == "gain" || what == "samplerate" || what == "bandwidth" || what == "autostart")) {
+    if (visitor && (what == "frequency" || what == "gain" || what == "samplerate" || what == "bandwidth" || what == "autostart" || what == "start" || what == "stop")) {   // starting or stopping the radio is the owner's too
         status = 403; json = "{\"error\":\"watching only: visitors may change the mode and the demodulator, not the tuning\"}"; return true;
     }
     if (what == "start") {
