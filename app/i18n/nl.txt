@@ -5909,3 +5909,301 @@ Moves every level up or down the colour scale (double click: 0)	Verschuift elk n
 Spreads the levels apart (above 1) or together (below 1) around the middle (double click: 1)	Spreidt de niveaus uit elkaar (boven 1) of brengt ze dichter bij elkaar (onder 1) rond het midden (dubbelklik: 1)
 Gamma	Gamma
 Colour intensity	Kleurintensiteit
+Put in front of every line you send ("Name: text"), as a Flipper puts its own name	Zet voor elke regel die u verstuurt ("Naam: tekst"), zoals een Flipper dat met zijn eigen naam doet
+How vivid the colours are, apart from the level range: 0 is grey, 100% the map as it is, 200% twice as saturated (double click: 100%)	Hoe levendig de kleuren zijn, los van het niveaubereik: 0 is grijs, 100 procent de kaart zoals hij is, 200 procent twee keer zo verzadigd (dubbelklik: 100%)
+Reset levels	Niveaus resetten
+Smooth noise (2D low-pass)	Ruis gladstrijken (2D laagdoorlaat)
+Softens the speckle of the noise: each point is averaged with its neighbours across and in time. Off by default: it also softens the weakest narrow signals.	Maakt de korrel van de ruis zachter: elk punt wordt gemiddeld met zijn buren in de breedte en in de tijd. Standaard uit: het verzacht ook de zwakste smalle signalen.
+Auto: under the floor	Auto: onder de vloer
+How far under the noise floor the colours start: more lifts the noise into brighter colours (the floor is followed over about 2 s; double click: the look's value)	Hoe ver onder de ruisvloer de kleuren beginnen: meer tilt de ruis naar helderdere kleuren (de vloer wordt ongeveer 2 s gevolgd; dubbelklik: de waarde van de stijl)
+Auto: range	Auto: bereik
+How many dB the colours span from their start: a signal this far over the start is at the hot end (double click: the look's value)	Hoeveel dB de kleuren overspannen vanaf hun begin: een signaal zo ver boven het begin staat aan het hete uiteinde (dubbelklik: de waarde van de stijl)
+Each mode keeps its own colours	Elke modus houdt zijn eigen kleuren
+The colour map chosen in a mode comes back the next time that mode is chosen	De kleurenkaart die in een modus is gekozen, komt terug de volgende keer dat die modus gekozen wordt
+Custom gradient	Eigen verloop
+Detail (columns across the band)	Detail (kolommen over de band)
+Standard	Standaard
+Finer columns keep narrow signals sharp when zoomed in (NFM, SSB, DMR, TETRA). Up to 64k columns (32 MB); never more than the FFT has bins.	Fijnere kolommen houden smalle signalen scherp bij inzoomen (NFM, SSB, DMR, TETRA). Tot 64k kolommen (32 MB); nooit meer dan de FFT bins heeft.
+Now %d columns: the FFT has %zu bins. A bigger FFT size (Spectrum menu) gives more.	Nu %d kolommen: de FFT heeft %zu bins. Een grotere FFT-grootte (menu Spectrum) geeft er meer.
+Fast (Morse / CW)	Snel (Morse / CW)
+CW / fast	CW / snel
+100 rows a second, each from a short transform (about 20 ms of signal), whatever the frame rate: dots and dashes of Morse get several rows each. The picture then holds about 5 seconds. Costs a little CPU for the extra transforms.	100 rijen per seconde, elk uit een korte transformatie (ongeveer 20 ms signaal), ongeacht de beeldsnelheid: punten en strepen van Morse krijgen elk meerdere rijen. Het beeld bevat dan ongeveer 5 seconden. Kost wat CPU voor de extra transformaties.
+%g rows a second: a row every %.1f ms.	%g rijen per seconde: een rij elke %.1f ms.
+Palette	Palet
+Classic	Klassiek
+Tuner style	Tunerstijl
+How the tuned band is drawn over the spectrum and the waterfall.	Hoe de afgestemde band over het spectrum en de waterval wordt getekend.
+As the look has them	Zoals de stijl ze heeft
+Offsets from the tuned frequency	Afstanden tot de afgestemde frequentie
+Axis labels	Aslabels
+Label size	Labelgrootte
+look (%d)	stijl (%d)
+Smoothing	Afvlakking
+Mild smoothing of the trace across (after a peak-keeping reduction to one point a pixel). Far left: as the look has it.	Lichte afvlakking van het spoor in de breedte (na een reductie tot één punt per pixel die pieken bewaart). Helemaal links: zoals de stijl het heeft.
+Noise floor line	Ruisvloerlijn
+A line at the noise floor of the view (the 20th percentile of the trace) with its level	Een lijn op de ruisvloer van het beeld (het 20e percentiel van het spoor) met het niveau erbij
+Fit dB range	dB-bereik passend maken
+Set the dB range once: 12 dB under the noise floor to 10 dB over the strongest signal (the sliders on the right set it by hand)	Stel het dB-bereik één keer in: 12 dB onder de ruisvloer tot 10 dB boven het sterkste signaal (de schuifregelaars rechts stellen het met de hand in)
+Smooth zoom	Vloeiend zoomen
+The wheel zoom (around the mouse) eases in over a few frames	Zoomen met het wiel (rond de muis) loopt over enkele beelden geleidelijk op
+Mode step	Modusstap
+Click snap	Klik uitlijnen
+A click on the spectrum or the waterfall tunes to a multiple of this step (Mode step: 100 kHz for FM, 12.5 kHz for PMR, else 1 kHz)	Een klik op het spectrum of de waterval stemt af op een veelvoud van deze stap (Modusstap: 100 kHz voor FM, 12,5 kHz voor PMR, anders 1 kHz)
+Live line too	Ook de live lijn
+The unaveraged spectrum, faint, under the averaged line	Het niet-gemiddelde spectrum, zwak, onder de gemiddelde lijn
+Min hold	Min-hold
+The lowest level of each bin: the noise floor under the signals (it rises back at the max-hold fall rate)	Het laagste niveau van elke bin: de ruisvloer onder de signalen (die stijgt terug met de daalsnelheid van max-hold)
+Grey	Grijs
+Colour of the hold lines	Kleur van de hold-lijnen
+Shared channels	Gedeelde kanalen
+Names of the channels other people shared for your country and city (Scan > Shared channels). Turning it on downloads that list from github.com/adswill/OnAir-channels.	Namen van de kanalen die anderen voor uw land en stad hebben gedeeld (Scan > Gedeelde kanalen). Aanzetten haalt die lijst op van github.com/adswill/OnAir-channels.
+Line thickness	Lijndikte
+Trace colour	Kleur van het spoor
+Bins in the spectrum: more is finer but costs more CPU. Auto follows the sample rate. 128k and 256k are for zooming into narrow signals; they update slower and cost the most.	Bins in het spectrum: meer is fijner maar kost meer CPU. Auto volgt de samplefrequentie. 128k en 256k zijn voor inzoomen op smalle signalen; ze verversen trager en kosten het meest.
+512k and 1M update a few times a second. With the zoom FFT on (Resolution below) a zoomed-in view gets a bin per pixel anyway, at far less CPU.	512k en 1M verversen een paar keer per seconde. Met de zoom-FFT aan (Resolutie hieronder) krijgt een ingezoomd beeld toch een bin per pixel, met veel minder CPU.
+Resolution (advanced)	Resolutie (geavanceerd)
+Zoom FFT	Zoom-FFT
+Zoomed in, the visible part of the band gets its own transform (mixed down and decimated), so the spectrum and the waterfall have at least one real bin per screen pixel. On by default; it runs only while the full-band bins are coarser than the pixels.	Ingezoomd krijgt het zichtbare deel van de band een eigen transformatie (naar nul gemengd en gedecimeerd), zodat het spectrum en de waterval minstens één echte bin per schermpixel hebben. Standaard aan; hij draait alleen zolang de bins over de hele band grover zijn dan de pixels.
+Zoom FFT bins at most	Zoom-FFT-bins maximaal
+The zoom transform asks for about four bins per pixel of the view at most this many. Lower saves CPU on very wide windows.	De zoomtransformatie vraagt ongeveer vier bins per pixel van het beeld, maximaal dit aantal. Lager bespaart CPU bij zeer brede vensters.
+Zoom FFT: decimated by %d to %.4g kHz, %zu bins of %.3g Hz	Zoom-FFT: gedecimeerd met %d naar %.4g kHz, %zu bins van %.3g Hz
+Zoom FFT: idle (the full-band bins are fine enough for this view)	Zoom-FFT: inactief (de bins over de hele band zijn fijn genoeg voor dit beeld)
+Window	Vensterfunctie
+The window of the display transforms. Hann: the usual. Blackman-Harris and Nuttall: less leakage beside strong signals, slightly wider bins. Flat top: true levels of tones, wide bins. Rectangular: the narrowest bins, the most leakage.	De vensterfunctie van de weergavetransformaties. Hann: de gebruikelijke. Blackman-Harris en Nuttall: minder lekkage naast sterke signalen, iets bredere bins. Flat top: juiste niveaus van tonen, brede bins. Rechthoekig: de smalste bins, de meeste lekkage.
+Overlap	Overlap
+How much long transforms share with the one before. Auto keeps about 30 rows a second and limits 512k and 1M to 3/4. Less overlap: fewer rows a second and less CPU.	Hoeveel lange transformaties delen met de vorige. Auto houdt ongeveer 30 rijen per seconde en beperkt 512k en 1M tot 3/4. Minder overlap: minder rijen per seconde en minder CPU.
+Resolution readout	Resolutie-aanduiding
+Hz per bin of the lines drawn and Hz per pixel of the view, at the bottom right of the spectrum	Hz per bin van de getekende lijnen en Hz per pixel van het beeld, rechtsonder in het spectrum
+Soft zoom (the look before 4.0)	Zachte zoom (de stijl van voor 4.0)
+Zoomed in, the waterfall is stretched and its levels blended between bins, and the trace curves between bins. Off: sharp steps, a texel per pixel.	Ingezoomd wordt de waterval uitgerekt en worden de niveaus tussen bins gemengd, en het spoor buigt tussen bins. Uit: scherpe stappen, één texel per pixel.
+Noise blanker	Ruisblanker
+Blank impulse noise	Impulsruis blanken
+Removes short strong clicks (ignition, power lines, switching supplies) from the samples before the spectrum and the decoder. Off by default: it can hurt strong wideband signals.	Verwijdert korte sterke klikken (ontsteking, hoogspanningslijnen, schakelende voedingen) uit de samples vóór het spectrum en de decoder. Standaard uit: het kan sterke brede signalen schaden.
+%.2f%% blanked	%.2f%% geblankt
+A sample this many times the mean level starts a blank: lower catches weaker clicks but may cut signal peaks	Een sample zoveel keer het gemiddelde niveau start een blanking: lager vangt zwakkere klikken maar kan signaalpieken afsnijden
+How long each blank lasts after a click: as short as removes the click	Hoe lang elke blanking duurt na een klik: zo kort als nodig is om de klik te verwijderen
+Drag on spectrum	Slepen op spectrum
+Tune (like SDR++)	Afstemmen (zoals SDR++)
+Press to tune there and drag to keep tuning (Shift or Ctrl: fine steps). Drag the frequency scale, right- or middle-drag, or turn the wheel over the scale to pan.	Klik om daar af te stemmen en sleep om af te blijven stemmen (Shift of Ctrl: fijne stappen). Sleep de frequentieschaal, rechts- of middelknopslepen, of draai het wiel boven de schaal om te verschuiven.
+Pan (old OnAir)	Verschuiven (oud OnAir)
+A drag moves the view, a click tunes	Slepen verschuift het beeld, klikken stemt af
+Spectrum click (a pan past the band retunes the radio)	Klik op spectrum (verschuiven voorbij de band stemt de ontvanger opnieuw af)
+Retune radio	Ontvanger opnieuw afstemmen
+Move the radio to the clicked frequency (the usual behaviour)	Verplaats de ontvanger naar de aangeklikte frequentie (het gebruikelijke gedrag)
+Decode offset only	Alleen decode-verschuiving
+Keep the radio centre fixed and shift the decoder to the clicked frequency (avoid moving the LO / DC spike)	Houd het midden van de ontvanger vast en verschuif de decoder naar de aangeklikte frequentie (voorkomt dat de LO- / DC-piek verschuift)
+Dragging moves the tuned frequency instead	Slepen verplaatst in plaats daarvan de afgestemde frequentie
+Off: dragging past the band moves the radio and the view, the tuned frequency stays. On: the tuned frequency travels with the radio.	Uit: slepen voorbij de band verplaatst de ontvanger en het beeld, de afgestemde frequentie blijft. Aan: de afgestemde frequentie reist mee met de ontvanger.
+Decode shift %+.1f kHz	Decode-verschuiving %+.1f kHz
+Centre decode	Decode centreren
+Per Hz (the noise floor stays put when the FFT size changes)	Per Hz (de ruisvloer blijft staan als de FFT-grootte verandert)
+Levels as power per hertz: a bigger FFT splits the noise into narrower bins, which per bin reads lower; per Hz the floor stays where it is. Off: per FFT bin, as before.	Niveaus als vermogen per hertz: een grotere FFT splitst de ruis in smallere bins, die per bin lager aflezen; per Hz blijft de vloer waar hij is. Uit: per FFT-bin, zoals voorheen.
+The demodulator bandwidth is wider than the recording: no room to move the tune box.	De bandbreedte van de demodulator is breder dan de opname: geen ruimte om het afstemvak te verplaatsen.
+The tune box stops at the edge of the recorded band (the passband must stay inside it).	Het afstemvak stopt aan de rand van de opgenomen band (de doorlaatband moet erbinnen blijven).
+The passband touches the edge of the recorded band.	De doorlaatband raakt de rand van de opgenomen band.
+the mode's own step	de eigen stap van de modus
+Waterfall paused: scroll back through the rows	Waterval gepauzeerd: scroll terug door de rijen
+power (dBm/Hz)	vermogen (dBm/Hz)
+power (dBm/bin)	vermogen (dBm/bin)
+power (dBFS/Hz)	vermogen (dBFS/Hz)
+RBW	RBW
+bin	bin
+Spectrum###specbtn	Spectrum###specbtn
+Share this channel...	Dit kanaal delen...
+Adds this channel from your last scan to the public list. You see exactly what is sent first.	Voegt dit kanaal uit uw laatste scan toe aan de openbare lijst. U ziet eerst precies wat er wordt verstuurd.
+Add a marker here	Hier een markering toevoegen
+Remove this marker	Deze markering verwijderen
+Clear all markers	Alle markeringen wissen
+A narrow band-stop at this frequency, in front of the spectrum and the decoders: a birdie is removed. The spectrum shows the signal after the notch, so it reads low there. Edit or remove it in the Auto gain options (Notches).	Een smalle bandstop op deze frequentie, vóór het spectrum en de decoders: een birdie wordt verwijderd. Het spectrum toont het signaal na de notch, dus het leest daar lager. Bewerken of verwijderen kan in de opties van Automatische versterking (Notches).
+Waterfall colour range (automatic, on the noise floor). Drag to move it, scroll to widen or narrow it.	Kleurbereik van de waterval (automatisch, op de ruisvloer). Sleep om het te verplaatsen, scrol om het breder of smaller te maken.
+Waterfall colour range. Drag to move it, scroll to widen or narrow it, double click for automatic.	Kleurbereik van de waterval. Sleep om het te verplaatsen, scrol om het breder of smaller te maken, dubbelklik voor automatisch.
+Paused###wfbtn	Gepauzeerd###wfbtn
+Waterfall###wfbtn	Waterval###wfbtn
+Performance	Prestaties
+OpenGL runs in software here (%s): the processor draws every frame, beside the receiver.	OpenGL draait hier in software (%s): de processor tekent elk beeld, naast de ontvanger.
+Use low-power drawing	Tekenen met laag stroomverbruik gebruiken
+Keep full drawing	Volledig tekenen behouden
+View > Low-power drawing changes it later.	Weergave > Tekenen met laag stroomverbruik wijzigt dit later.
+Low-power drawing	Tekenen met laag stroomverbruik
+Set by ONAIR_LOW_POWER_DRAW or --low-power-draw for this run.	Ingesteld door ONAIR_LOW_POWER_DRAW of --low-power-draw voor deze keer.
+A lower frame rate cap and a simpler aircraft map (no trails). For computers without a graphics driver (software OpenGL).	Een lagere limiet op de beeldsnelheid en een eenvoudiger vliegtuigkaart (zonder sporen). Voor computers zonder grafisch stuurprogramma (OpenGL in software).
+Ghost: compare with an earlier spectrum	Ghost: vergelijk met een eerder spectrum
+Draws a stored earlier spectrum faintly behind the live line and shades the signals that are new since then	Tekent een opgeslagen eerder spectrum zwak achter de live lijn en arceert de signalen die sindsdien nieuw zijn
+Save snapshot now	Momentopname nu opslaan
+snapshot saved	momentopname opgeslagen
+nothing to save: start the receiver first	niets om op te slaan: start eerst de ontvanger
+Advanced##ghostadv	Geavanceerd##ghostadv
+Compare with	Vergelijken met
+(choose)	(kiezen)
+Highlight new signals	Nieuwe signalen markeren
+New above (dB)	Nieuw boven (dB)
+Auto snapshot every (h, 0 = off)	Automatische momentopname elke (u, 0 = uit)
+Keep the newest	De nieuwste bewaren
+%d snapshots	%d momentopnamen
+No spectrum yet: start a receiver	Nog geen spectrum: start een ontvanger
+Frozen (Space)	Bevroren (spatie)
+%.4f MHz, %.1f s ago: click to tune	%.4f MHz, %.1f s geleden: klik om af te stemmen
+%.4f MHz, %.1f s ago	%.4f MHz, %.1f s geleden
+Waterfall: 3D view, colour map, intensity range, speed and pause	Waterval: 3D-beeld, kleurenkaart, intensiteitsbereik, snelheid en pauze
+Reset view	Beeld resetten
+Back to the flat spectrum and waterfall (the waterfall history is kept)	Terug naar het vlakke spectrum en de waterval (de geschiedenis van de waterval blijft bewaard)
+Camera back to the chosen angle and zoom (double click does the same)	Camera terug naar de gekozen hoek en zoom (dubbelklik doet hetzelfde)
+3D view	3D-beeld
+The history as a landscape: drag to orbit, Shift or right drag to pan, wheel to zoom, Ctrl+wheel for the height, click to tune	De geschiedenis als landschap: slepen om te draaien, Shift of rechts slepen om te verschuiven, wiel om te zoomen, Ctrl+wiel voor de hoogte, klikken om af te stemmen
+Reset view##wf3dpop	Beeld resetten##wf3dpop
+Freeze	Bevriezen
+Rows	Rijen
+How many rows of the history stand in the landscape (beyond 512 they build up while the view is open)	Hoeveel rijen van de geschiedenis in het landschap staan (boven 512 bouwen ze zich op terwijl het beeld open is)
+Height	Hoogte
+Smooth	Glad
+Peak ridge	Piekrug
+Shading	Schaduwen
+%d x %d grid, %d quads; last build %.1f ms%s	%d x %d raster, %d quads; laatste opbouw %.1f ms%s
+areas	gebieden
+polygon points	polygoonpunten
+GOES-N / O / P LRIT (BPSK 293.883 ksym/s): the older series, now retired or stored; recordings and spare satellites.	GOES-N / O / P LRIT (BPSK 293,883 ksym/s): de oudere serie, nu buiten dienst of opgeslagen; opnamen en reservesatellieten.
+GOES-16 / 18 / 19 HRIT and EMWIN (BPSK 927 ksym/s). Point a dish (about 1 m, or a grid antenna) at the satellite with an LNA and a 1.7 GHz filter at the feed; the signal is far below the noise of a plain antenna.	GOES-16 / 18 / 19 HRIT en EMWIN (BPSK 927 ksym/s). Richt een schotel (ongeveer 1 m, of een rasterantenne) op de satelliet met een LNA en een 1,7 GHz-filter bij de voeding; het signaal ligt ver onder de ruis van een gewone antenne.
+GOES-R HRIT, 927 ksym/s	GOES-R HRIT, 927 ksym/s
+GOES-N/O/P LRIT, 293.883 ksym/s	GOES-N/O/P LRIT, 293,883 ksym/s
+Both links carry the same CCSDS frames and LRIT files; only the symbol rate and the frequency differ.	Beide verbindingen dragen dezelfde CCSDS-frames en LRIT-bestanden; alleen de symboolsnelheid en de frequentie verschillen.
+No platform rows found: use address, name, lat, lon, agency.	Geen platformrijen gevonden: gebruik adres, naam, breedtegraad, lengtegraad, agentschap.
+Loaded %zu platform names (%zu rows skipped).	%zu platformnamen geladen (%zu rijen overgeslagen).
+Appends every message to hrdcp.csv in the data folder, also when nobody watches the screen.	Voegt elk bericht toe aan hrdcp.csv in de datamap, ook als niemand het scherm bekijkt.
+No message yet. Tune 402.3 MHz (the HRDCP part of the Meteosat regional band, 402.2 to 402.435 MHz) with 0.25 Msps or more: platforms send in their assigned time slots, once every few minutes to once an hour.	Nog geen bericht. Stem af op 402,3 MHz (het HRDCP-deel van de regionale Meteosat-band, 402,2 tot 402,435 MHz) met 0,25 Msps of meer: platforms zenden in hun toegewezen tijdslots, eens in de paar minuten tot eens per uur.
+Meteosat and Himawari platforms: 402.0 to 402.435 MHz, centre 402.22 MHz.	Meteosat- en Himawari-platforms: 402,0 tot 402,435 MHz, midden 402,22 MHz.
+Sequence	Reeks
+1200 bit/s, offset QPSK, convolutional and Reed-Solomon code	1200 bit/s, offset-QPSK, convolutionele en Reed-Solomon-code
+message	bericht
+sequence	reeks
+alert	alarm
+self-timed	zelftimend
+gzip	gzip
+compressed	gecomprimeerd
+not compressed	niet gecomprimeerd
+health	status
+check	controle
+CRC good	CRC goed
+CRC bad	CRC fout
+code frames	codeframes
+byte errors corrected	byte-fouten gecorrigeerd
+binary	binair
+bytes (hex)	bytes (hex)
+Import names...##dcsnm	Namen importeren...##dcsnm
+Loads a CSV of platform names: address (8 hex digits), name, latitude, longitude, agency. The file is kept in the data folder, and the names replace the addresses.	Laadt een CSV met platformnamen: adres (8 hex-cijfers), naam, breedtegraad, lengtegraad, agentschap. Het bestand wordt bewaard in de datamap, en de namen vervangen de adressen.
+Meteosat HRDCP 402.3 MHz	Meteosat HRDCP 402,3 MHz
+The HRDCP assignments lie in 402.2005 - 402.4345 MHz: 0.25 Msps around 402.3 MHz holds them all.	De HRDCP-toewijzingen liggen tussen 402,2005 en 402,4345 MHz: 0,25 Msps rond 402,3 MHz vangt ze allemaal.
+Relay downlink 1679.85 MHz	Relais-downlink 1679,85 MHz
+Meteosat / Himawari 402.22 MHz	Meteosat / Himawari 402,22 MHz
+Uplink 401.85 MHz	Uplink 401,85 MHz
+The satellite retransmits the uplink carriers around 1679.85 MHz: one dish hears a hemisphere of platforms. Tested on simulated signals only.	De satelliet zendt de uplinkdragers rond 1679,85 MHz opnieuw uit: één schotel hoort een halfrond aan platforms. Alleen getest met gesimuleerde signalen.
+Auto (from the band)	Auto (uit de band)
+How the channel numbers are counted: NESDIS (GOES), EUMETSAT TD 16 table 11 (Meteosat), or none for Himawari (JMA publishes frequencies only). Auto uses GOES below 402.0 MHz and Meteosat from there up.	Hoe de kanaalnummers worden geteld: NESDIS (GOES), EUMETSAT TD 16 tabel 11 (Meteosat), of geen voor Himawari (JMA publiceert alleen frequenties). Auto gebruikt GOES onder 402,0 MHz en Meteosat vanaf daar omhoog.
+Meteosat high rate data collection platforms: a 2 s carrier, then the message at 1200 bit/s offset QPSK with a convolutional and a Reed-Solomon code and a CRC, on a 3 kHz assignment of 402.2 to 402.435 MHz. The 8-digit hex address names the platform.	Meteosat-platforms voor gegevensverzameling met hoge snelheid: een draaggolf van 2 s, dan het bericht bij 1200 bit/s offset-QPSK met een convolutionele en een Reed-Solomon-code en een CRC, op een toewijzing van 3 kHz binnen 402,2 tot 402,435 MHz. Het 8-cijferige hex-adres noemt het platform.
+The test signal is HRDCP platforms at 402.2945 and 402.3245 MHz; the noise is set as Eb/N0.	Het testsignaal bestaat uit HRDCP-platforms op 402,2945 en 402,3245 MHz; de ruis wordt ingesteld als Eb/N0.
+Access flags: ACS %s, NECI %s	Toegangsvlaggen: ACS %s, NECI %s
+set	ingesteld
+not set	niet ingesteld
+Cell reselection: CBQ %s, reselect offset %d dB, temporary offset %d dB, penalty time code %d	Celherselectie: CBQ %s, herselectieoffset %d dB, tijdelijke offset %d dB, straftijdcode %d
+SI13: BCCH change mark %d, SI change field %d, RAC %d, SPGC CCCH support %s, priority access threshold %d, network control order %d	SI13: BCCH-wijzigingsmerk %d, SI-wijzigingsveld %d, RAC %d, SPGC CCCH-ondersteuning %s, drempel prioriteitstoegang %d, netwerkbesturingsopdracht %d
+GPRS cell options (octets 7 - 23): %s	GPRS-celopties (octetten 7 - 23): %s
+SI13: GPRS mobile allocation or PBCCH present, not decoded	SI13: GPRS-mobiele toewijzing of PBCCH aanwezig, niet gedecodeerd
+contents not decoded, raw octets:	inhoud niet gedecodeerd, ruwe octetten:
+GPRS / EDGE: the cell sends SI13	GPRS / EDGE: de cel zendt SI13 uit
+3G / 4G neighbour information: the cell sends SI2quater	3G / 4G-buurinformatie: de cel zendt SI2quater uit
+Band: %s	Band: %s
+CCCH load: %llu blocks, %.0f%% paging, %.0f%% assignments, %.0f%% rejects, %.0f%% idle (message kinds only, no contents read)	CCCH-belasting: %llu blokken, %.0f%% paging, %.0f%% toewijzingen, %.0f%% afwijzingen, %.0f%% inactief (alleen soorten berichten, geen inhoud gelezen)
+downlink / uplink MHz (R = railway band)	downlink / uplink MHz (R = spoorwegband)
+Extended neighbours: ARFCN list:	Uitgebreide buren: ARFCN-lijst:
+more BCCH neighbours (SI2bis):	meer BCCH-buren (SI2bis):
+When is the band open##bandopen	Wanneer is de band open##bandopen
+7 days##bo	7 dagen##bo
+30 days##bo	30 dagen##bo
+your own spots by band and UTC hour: the number is the days with spots in that hour; the tooltip has the spots and the farthest	uw eigen spots per band en UTC-uur: het getal is het aantal dagen met spots in dat uur; de tooltip toont de spots en de verste
+No spots yet.	Nog geen spots.
+My name	Mijn naam
+My QTH	Mijn QTH
+Audio Hz	Audio Hz
+The middle of your signal in the audio passband. Choose a clear spot on the waterfall.	Het midden van uw signaal in de audiodoorlaatband. Kies een duidelijke plek op de waterval.
+Start and end tones	Begin- en eindtonen
+Two tones at the lowest and highest tone of the signal, one second at the start and at the end, so the other station can tune you in on the waterfall.	Twee tonen op de laagste en hoogste toon van het signaal, elk één seconde aan het begin en aan het eind, zodat het andere station u op de waterval kan vinden.
+Match speed	Snelheid overnemen
+Your keyer follows the speed of the CW station in focus (the decoder's WPM), rounded, 5 to 45 WPM.	Uw keyer volgt de snelheid van het CW-station in focus (de WPM van de decoder), afgerond, 5 tot 45 WPM.
+Focus RX here	Focus RX hier
+Set RX here	RX hier instellen
+ARMED: click to disarm	GEREED: klik om uit te schakelen
+Arm TX	TX inschakelen
+Nothing is sent unless this is armed. Without a licence or outside the amateur bands OnAir warns you and still sends: you are responsible.	Er wordt niets verzonden tenzij dit is ingeschakeld. Zonder vergunning of buiten de amateurbanden waarschuwt OnAir u en verzendt toch: u bent zelf verantwoordelijk.
+Halt TX	TX stoppen
+Hellschreiber is a picture: see the Hellschreiber view of the receiver.	Hellschreiber is een beeld: zie de Hellschreiber-weergave van de ontvanger.
+Callsigns heard (click to work):	Gehoorde roepletters (klik om te werken):
+RST sent	RST verzonden
+RST rcvd	RST ontvangen
+Macros:	Macro's
+Sends the buffer as one transmission. Needs Arm; a missing licence or a frequency outside the amateur bands is a warning, not a lock.	Verzendt de buffer als één zending. Vereist TX inschakelen; een ontbrekende vergunning of een frequentie buiten de amateurbanden is een waarschuwing, geen blokkade.
+Log QSO	QSO loggen
+Edit QSO	QSO bewerken
+Log a QSO	Een QSO loggen
+Submode	Submodus
+Power W	Vermogen W
+Date (YYYYMMDD)	Datum (JJJJMMDD)
+On (HHMMSS)	Aan (UUMMSS)
+Off (HHMMSS)	Uit (UUMMSS)
+QTH	QTH
+QSL sent	QSL verzonden
+QSL rcvd	QSL ontvangen
+Exch sent	Uitwisseling verzonden
+Exch rcvd	Uitwisseling ontvangen
+DUPE in this contest	DUBBEL in deze wedstrijd
+Worked before on	Eerder gewerkt op
+Log it	Loggen
+Ctrl+Enter saves	Ctrl+Enter bewaart
+Built-in country table (about 200 entities)	Ingebouwde landentabel (ongeveer 200 entiteiten)
+entities	entiteiten
+prefixes	prefixen
+Search: call, grid, country, band:20m, mode:FT8, qsl:n ...	Zoeken: roepletter, vak, land, band:20m, mode:FT8, qsl:n ...
+Add QSO	QSO toevoegen
+Undo	Ongedaan maken
+Redo	Opnieuw
+Import ADIF	ADIF importeren
+Writes the QSOs shown (all of them when the search is empty) as an ADIF file, e.g. to sign with TQSL for LoTW.	Schrijft de getoonde QSO's (allemaal als het zoekveld leeg is) naar een ADIF-bestand, bijvoorbeeld om met TQSL te ondertekenen voor LoTW.
+Country file	Landenbestand
+Mark QSL not received	QSL markeren als niet ontvangen
+Mark QSL received	QSL markeren als ontvangen
+Show on the map	Op de kaart tonen
+Show all QSOs with this call	Alle QSO's met deze roepletter tonen
+QSOs	QSO's
+grids	vakken
+confirmed	bevestigd
+Longest distance	Grootste afstand
+QSOs in the last hour of operating	QSO's in het laatste uur van de werking
+Per band	Per band
+Per mode	Per modus
+Per continent	Per continent
+Per hour of the day	Per uur van de dag
+worked	gewerkt
+W worked, C confirmed (QSL card or LoTW). Mark a QSL in the log with a right click on the QSO.	W gewerkt, C bevestigd (QSL-kaart of LoTW). Markeer een QSL in het logboek met een rechtermuisklik op de QSO.
+Still needed	Nog nodig
+total W / C	totaal W / C
+Contest mode	Wedstrijdmodus
+Every QSO logged gets the contest id and the exchange; the serial number counts up; dupes are marked in the decode list.	Elke gelogde QSO krijgt het wedstrijd-id en de uitwisseling; het serienummer telt op; dubbelen worden in de decodeerlijst gemarkeerd.
+My CQ zone	Mijn CQ-zone
+My ITU zone	Mijn ITU-zone
+My grid	Mijn vak
+My exchange	Mijn uitwisseling
+From my station	Van mijn station
+Next serial	Volgend serienummer
+Go on from the log	Verdergaan vanuit het logboek
+Sent exchange	Verzonden uitwisseling
+Dupe sheet	Dubbelenlijst
+QSOs in	QSO's in
+Cabrillo export	Cabrillo-export
+Operators	Operators
+Club	Club
+Export Cabrillo...	Cabrillo exporteren...
+Grayline	Grayline
+Long path	Lange weg
+CQ only	Alleen CQ
+sun at my station	zon bij mijn station
+, in the grayline now	, nu in de grayline
+Enter your grid locator for the paths, distances and bearings.	Voer uw vaklocator in voor de paden, afstanden en peilingen.
+New only	Alleen nieuwe
