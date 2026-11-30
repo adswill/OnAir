@@ -439,6 +439,7 @@ void Atsc3Receiver::onUdp(const UdpDatagram& d, int plpId) {
 }
 
 bool Atsc3Receiver::selectService(int id) {
+    int retire = 0;
     {
         std::lock_guard<std::mutex> lk(mu_);
         selected_ = id;
@@ -449,13 +450,16 @@ bool Atsc3Receiver::selectService(int id) {
         mmtp_.reset();
         remuxIds_.clear();
         lastInit_.clear();
+        retire = lastRemuxId_ + 1;
     }
+    remux_.retireBefore(retire);   // the old service's demuxer threads end with it (ids are not reused, #650)
     startRoute();
     std::lock_guard<std::mutex> lk(mu_);
     return routeStarted_;
 }
 
 bool Atsc3Receiver::selectServiceIfNone(int id) {
+    int retire = 0;
     {
         std::lock_guard<std::mutex> lk(mu_);
         if (selected_ >= 0) return routeStarted_;   // the receiver chose one itself from the signaling while the caller looked: do not restart its route
@@ -467,7 +471,9 @@ bool Atsc3Receiver::selectServiceIfNone(int id) {
         mmtp_.reset();
         remuxIds_.clear();
         lastInit_.clear();
+        retire = lastRemuxId_ + 1;
     }
+    remux_.retireBefore(retire);   // the old service's demuxer threads end with it (ids are not reused, #650)
     startRoute();
     std::lock_guard<std::mutex> lk(mu_);
     return routeStarted_;

@@ -25,6 +25,9 @@ public:
     // The same with a time limit: returns 0 when nothing came within timeoutMs, and -1 when the stream has ended.
     int readTimed(uint8_t* buf, int size, int timeoutMs);
     void stop();
+    // Ends the components with an id below `id`: their input is closed, their demuxer thread is joined, and later data for them is ignored.
+    // A service change calls it, as its components are never used again (ids are not reused); without it every change left two threads behind.
+    void retireBefore(int id);
 
     std::string error() const;
     int streamCount() const;           // streams in the output, 0 until the header is written
