@@ -4397,3 +4397,303 @@ ISA dev	Odch. ISA
 Lapse	Spadek
 Samples	Próbki
 Altimetry cross-check (GNSS minus barometric height against the other aircraft at the same level)	Kontrola wysokościomierza (wysokość GNSS minus barometryczna względem innych samolotów na tym samym poziomie)
+nothing found	nic nie znaleziono
+no elevation files (add them in Propagation, Terrain): worked out over sea level	brak plików wysokości (dodaj je w Propagacja, Teren): wyliczono nad poziomem morza
+Theoretical range (terrain horizon)	Zasięg teoretyczny (horyzont terenu)
+Show on the map##hz	Pokaż na mapie##hz
+Import upintheair.json...##hz	Importuj upintheair.json...##hz
+The file heywhatsthat.com makes for your panorama (the tar1090 range outline). Download it in your browser; OnAir only reads it.	Plik, który heywhatsthat.com tworzy dla Twojej panoramy (kontur zasięgu tar1090). Pobierz go w przeglądarce; OnAir tylko go odczytuje.
+Work out from elevation files##hz	Wylicz z plików wysokości##hz
+From the SRTM / GeoTIFF files you added in the propagation tool, at the antenna position, for 10 000, 20 000 and 40 000 ft.	Z plików SRTM / GeoTIFF dodanych w narzędziu propagacji, w położeniu anteny, dla 10 000, 20 000 i 40 000 ft.
+Antenna above ground (m)##hz	Wysokość anteny nad ziemią (m)##hz
+Remove##hz	Usuń##hz
+Overhead now:	Teraz nad głową:
+Within	W obrębie
+below	poniżej
+0: any altitude	0: dowolna wysokość
+Save CSV...##adsboh	Zapisz CSV...##adsboh
+could not write the file	nie udało się zapisać pliku
+%zu today; every day is kept in %s	%zu dziś; każdy dzień jest zachowany w %s
+Set the receiver position first (Tuner, Locate): distances are measured from it.	Najpierw ustaw położenie odbiornika (Tuner, Lokalizacja): odległości mierzone są od niego.
+Closest	Najbliższy
+ground	ziemia
+Nothing has come this close today.	Dziś nic nie zbliżyło się tak blisko.
+Airframes ever heard: %zu   today: %u, of them new: %u   positions today: %llu   farthest today: %.0f km	Usłyszane statki powietrzne łącznie: %zu   dziś: %u, z tego nowe: %u   pozycje dziś: %llu   najdalszy dziś: %.0f km
+Farthest ever: %.0f km (%s). Kept in %s, also after a restart.	Najdalszy w historii: %.0f km (%s). Zapisany w %s, także po ponownym uruchomieniu.
+30 days	30 dni
+365 days	365 dni
+Save CSV...##adsbseen	Zapisz CSV...##adsbseen
+No days yet: the store fills while the receiver runs.	Brak jeszcze dni: zbiór wypełnia się, gdy odbiornik działa.
+unique aircraft per day	unikalne statki powietrzne dziennie
+positions per day	pozycje dziennie
+farthest per day, km	najdalszy dziennie, km
+Aviation (kt, ft, nm)	Lotnictwo (kt, ft, nm)
+How the map and the table show the aircraft: altitude colours, track width, and when to drop an aircraft that is no longer heard	Jak mapa i tabela pokazują statki powietrzne: kolory wysokości, szerokość śladu i kiedy usunąć statek, którego już nie słychać
+Aircraft and their tracks: low is warm, high is cool, on the ground is grey. Off: white, grey when the signal is old.	Statki powietrzne i ich ślady: nisko to ciepły kolor, wysoko chłodny, na ziemi szary. Wyłączone: biały, szary, gdy sygnał jest stary.
+Label text size (%)	Rozmiar tekstu etykiet (%)
+The size of the text in the boxes beside the aircraft on the map. 100 is the normal size.	Rozmiar tekstu w ramkach obok statków powietrznych na mapie. 100 to rozmiar normalny.
+Show in the label	Pokaż w etykiecie
+Altitude and speed	Wysokość i prędkość
+Squawk and category	Squawk i kategoria
+Registration and operator	Znak rejestracyjny i operator
+An aircraft that has not been heard for this long leaves the table and the map. Never keeps them until the list is cleared (the table holds at most 2000).	Statek powietrzny, którego nie słyszano tak długo, znika z tabeli i mapy. Opcja Nigdy zachowuje je, aż lista zostanie wyczyszczona (tabela mieści najwyżej 2000).
+Search callsign, hex, reg, type	Szukaj znaku wywoławczego, hex, rejestracji, typu
+Every word must be found in the address, callsign, registration, type or operator (any case).	Każde słowo musi wystąpić w adresie, znaku wywoławczym, rejestracji, typie lub operatorze (bez względu na wielkość liter).
+Filter *##adsbflt	Filtr *##adsbflt
+Filter##adsbflt	Filtr##adsbflt
+Altitude from	Wysokość od
+Altitude to	Wysokość do
+Squawk##adsbsq	Squawk##adsbsq
+Category##adsbcat	Kategoria##adsbcat
+Emitter category: A light to heavy and rotorcraft, B gliders, balloons, drones, C surface vehicles. One letter takes every category of it.	Kategoria emitera: A lekkie do ciężkich i śmigłowce, B szybowce, balony, drony, C pojazdy naziemne. Jedna litera obejmuje wszystkie kategorie z tej grupy.
+Ground and airborne	Na ziemi i w powietrzu
+Ground only	Tylko na ziemi
+Airborne only	Tylko w powietrzu
+Military address blocks only	Tylko wojskowe bloki adresów
+US AE0000-AFFFFF and UK 43C000-43CFFF. Other countries' military aircraft are not in a known block.	US AE0000-AFFFFF i UK 43C000-43CFFF. Wojskowe statki powietrzne innych krajów nie leżą w znanym bloku.
+Mode S only	Tylko Mode S
+Aircraft heard only as radar replies: no position, so they are not on the map.	Statki powietrzne słyszane tylko jako odpowiedzi radarowe: brak pozycji, więc nie ma ich na mapie.
+Clear all##adsbflt	Wyczyść wszystko##adsbflt
+%zu of %zu shown	Pokazano %zu z %zu
+Show all##adsbflt	Pokaż wszystkie##adsbflt
+Mode S	Mode S
+First heard ever today (ADS-B, History)	Pierwszy raz usłyszany dziś (ADS-B, Historia)
+Listen on airband	Słuchaj na paśmie lotniczym
+No airport with airband frequencies near this aircraft.	Brak lotniska z częstotliwościami pasma lotniczego w pobliżu tego statku.
+Switches this receiver to Airband, tuned to the nearest airport. The channel is a best guess from the aircraft's height and position.	Przełącza odbiornik na pasmo lotnicze, nastrojony na najbliższe lotnisko. Kanał to najlepsze przypuszczenie na podstawie wysokości i położenia statku.
+roll	przechył
+TAS	TAS
+track rate	szybkość zmiany kursu
+QNH	QNH
+humidity	wilgotność
+autopilot modes	tryby autopilota
+integrity	integralność
+ACAS	ACAS
+UAT In	UAT In
+RA active	RA aktywne
+IDENT	IDENT
+ATC services	usługi ATC
+length/width code	kod długości/szerokości
+trust	zaufanie
+much louder than aircraft at that range	znacznie głośniej niż statki na tym zasięgu
+much weaker than aircraft at that range	znacznie słabiej niż statki na tym zasięgu
+claimed position is beyond the radio horizon	zadeklarowane położenie jest za horyzontem radiowym
+position jumps	skoki położenia
+claimed speed does not match the positions	zadeklarowana prędkość nie zgadza się z pozycjami
+registration callsign does not match the address	znak rejestracyjny nie zgadza się z adresem
+same callsign on another address far away	ten sam znak wywoławczy pod innym, odległym adresem
+Checks what this aircraft claims against what the receiver can measure. A low score is a hint, not proof: a shaded antenna, ducting or a faulty transponder look similar.	Sprawdza, co ten statek deklaruje, z tym, co odbiornik może zmierzyć. Niski wynik to wskazówka, nie dowód: zacieniona antena, kanałowanie lub wadliwy transponder wyglądają podobnie.
+advisory	doradztwo
+threat to 	zagrożenie dla 
+requested	zażądano
+acknowledged	potwierdzono
+refused	odmówiono
+cancelled	anulowano
+All heights	Wszystkie wysokości
+By height (overlaid)	Według wysokości (nałożone)
+Position hidden in Streamer mode	Położenie ukryte w trybie streamera
+Radar	Radar
+Range stats	Statystyki zasięgu
+Atmosphere	Atmosfera
+Overhead	Nad głową
+Replay	Odtwórz ponownie
+Records board (personal best distances)##recb	Tablica rekordów (najlepsze odległości osobiste)##recb
+Set the receiver position (Tuner, Locate): records are distances from it.	Ustaw położenie odbiornika (Tuner, Lokalizacja): rekordy to odległości od niego.
+No records yet: they fill as the modes hear positions.	Brak jeszcze rekordów: pojawiają się, gdy tryby odbierają pozycje.
+Who	Kto
+When	Kiedy
+Reset all records##recb	Zresetuj wszystkie rekordy##recb
+Forget every record?	Zapomnieć wszystkie rekordy?
+Reset##recbyes	Resetuj##recbyes
+Cancel##recbno	Anuluj##recbno
+receiver position	położenie odbiornika
+Set	Ustaw
+position set	położenie ustawione
+position set from the locator	położenie ustawione z lokalizatora
+not a position: try 54.687, 25.280 or a locator such as KO24	to nie jest położenie: spróbuj 54.687, 25.280 albo lokalizatora, np. KO24
+Optional, for distance and bearing. ADS-L positions are complete without it (FLARM needs it, or takes the position of the first ADS-L aircraft).	Opcjonalne, do odległości i kierunku. Pozycje ADS-L są pełne bez tego (FLARM tego potrzebuje albo bierze położenie pierwszego statku ADS-L).
+Climb	Wznoszenie
+An aircraft that was flying and now stands still on the ground more than 3 km from any airfield in the airport table: a possible out-landing (a retrieve, or a crew that may need help). Each landing is listed once.	Statek, który leciał, a teraz stoi na ziemi ponad 3 km od każdego lotniska z tabeli lotnisk: możliwe lądowanie awaryjne (zbiórka albo załoga, która może potrzebować pomocy). Każde lądowanie jest wymienione raz.
+Receive only. Positions are what the aircraft broadcast. Packets from a random privacy address are shown here but never shared to the public map.	Tylko odbiór. Pozycje to to, co statek nadaje. Pakiety z losowego adresu prywatności są tu pokazane, ale nigdy nie są udostępniane na publicznej mapie.
+Out-landings	Lądowania awaryjne
+Alt	Wys.
+no aircraft heard yet	jeszcze nie słyszano żadnego statku
+payloads	ładunki
+reserved key	zarezerwowany klucz
+FLARM beside it	FLARM obok
+farthest	najdalszy
+simulated aircraft around the receiver position, four made-up devices on every channel	symulowane statki wokół położenia odbiornika, cztery wymyślone urządzenia na każdym kanale
+Every aircraft with a position as a point, for Google Earth (KML) or a GPS app (GPX)	Każdy statek z pozycją jako punkt, dla Google Earth (KML) lub aplikacji GPS (GPX)
+Positions KML...	Pozycje KML...
+Positions GPX...	Pozycje GPX...
+Log-ons	Logowania
+Signal units	Jednostki sygnału
+Save each transmission	Zapisuj każdą transmisję
+Every squelch opening of every channel becomes a short WAV named with the channel, the frequency and the UTC time. How many are kept, and for how many days, is set in the list below.	Każde otwarcie squelcha na każdym kanale staje się krótkim plikiem WAV nazwanym kanałem, częstotliwością i czasem UTC. Ile plików zachować i przez ile dni, ustawia się na liście poniżej.
+Auto##airauto	Auto##airauto
+Open every carrier that keys up on the airband raster by itself: no list and no airport needed. 121.500 (guard) is always open and has priority. What it hears is remembered.	Otwieraj każdą nośną, która sama włącza się w rastrze pasma lotniczego: bez listy i bez lotniska. 121.500 (strażnik) jest zawsze otwarte i ma priorytet. To, co słyszy, jest zapamiętywane.
+Blacklist	Czarna lista
+Carriers listed here are never opened by Auto. Block one from the seen carriers below, or type its frequency.	Nośne wymienione tutaj nigdy nie są otwierane przez Auto. Zablokuj jedną z widzianych nośnych poniżej albo wpisz jej częstotliwość.
+Add##airblack	Dodaj##airblack
+not a channel: 118.000 - 136.990 on the 25 or 8.33 kHz raster, or 225.000 - 399.975 (military UHF) on the 25 kHz raster	to nie kanał: 118.000 - 136.990 w rastrze 25 lub 8.33 kHz, albo 225.000 - 399.975 (wojskowe UHF) w rastrze 25 kHz
+Remove##airblack	Usuń##airblack
+Hop across the band##airhop	Przeskakuj po paśmie##airhop
+When the radio cannot take the whole band (or your whole channel list) at once: it moves between captures by itself, stays where something is said, and comes back to busy ones more often. Channels marked P are visited at least every fourth move. A list that fits in one capture never hops.	Gdy radio nie może objąć naraz całego pasma (ani całej listy kanałów): przechodzi między przechwyceniami samo, zostaje tam, gdzie coś mówią, i częściej wraca do zajętych. Kanały oznaczone P są odwiedzane przynajmniej co czwarty przeskok. Lista mieszcząca się w jednym przechwyceniu nigdy nie przeskakuje.
+Hold##airhold	Wstrzymaj##airhold
+Military UHF##airmil	Wojskowe UHF##airmil
+Scanning: moves to busy channels by itself — turn off Hop across the band to stay on one frequency	Skanowanie: przechodzi samo do zajętych kanałów — wyłącz Przeskakuj po paśmie, aby zostać na jednej częstotliwości
+Now at %.3f MHz, moved there: %s	Teraz na %.3f MHz, przeszedł tam: %s
+busy	zajęty
+next	następny
+Window %d of %d, next %.3f MHz	Okno %d z %d, następne %.3f MHz
+Auto, on air: %s	Auto, w eterze: %s
+Auto, watching: %s	Auto, obserwuje: %s
+Auto: waiting for a carrier to key up.	Auto: czeka, aż nośna się włączy.
+Scanning the band in %d captures, now %d.	Skanowanie pasma w %d przechwyceniach, teraz %d.
+Stop##lis	Stop##lis
+Listen##lis	Słuchaj##lis
+30 s##rpl	30 s##rpl
+last 30 s of 	ostatnie 30 s 
+Saved: play it in Recordings.	Zapisano: odtwórz w Nagraniach.
+Replay: the last 30 s of transmissions on this channel (the gaps left out), saved as a clip in Recordings.	Odtwórz ponownie: ostatnie 30 s transmisji na tym kanale (bez przerw), zapisane jako klip w Nagraniach.
+Only active##airact	Tylko aktywne##airact
+Add all##seenall	Dodaj wszystkie##seenall
+Listen##seen	Słuchaj##seen
+Hear it now without adding it to the list.	Posłuchaj teraz, bez dodawania do listy.
+Add##seen	Dodaj##seen
+Block##seen	Zablokuj##seen
+Auto never opens this carrier by itself. Undo it in Blacklist.	Auto nigdy samo nie otwiera tej nośnej. Cofnij to na czarnej liście.
+Recordings	Nagrania
+Loaded %s, the nearest airport (%.0f km): %zu channels.	Wczytano %s, najbliższe lotnisko (%.0f km): %zu kanałów.
+Listening to %s %s, %.3f MHz (best guess from the aircraft's height and position).	Słucham %s %s, %.3f MHz (najlepsze przypuszczenie na podstawie wysokości i położenia statku).
+Listening to %s: all its channels.	Słucham %s: wszystkie jego kanały.
+Airports##airportsec	Lotniska##airportsec
+Near me##aptnear	W pobliżu##aptnear
+Load channels##aptload	Wczytaj kanały##aptload
+Add to list##aptadd	Dodaj do listy##aptadd
+Save as memory set##aptmem	Zapisz jako zestaw pamięci##aptmem
+Downloading ...##aptweb	Pobieranie ...##aptweb
+Refresh from the web##aptweb	Odśwież z sieci##aptweb
+Import CSV ...##aptimp	Importuj CSV ...##aptimp
+Back to built-in##aptback	Przywróć wbudowane##aptback
+Filter (on)	Filtr (włączony)
+Show only some stations: Class A, Class B, base stations, aids to navigation, groups of ship types, and countries	Pokazuj tylko niektóre stacje: klasa A, klasa B, stacje bazowe, pomoce nawigacyjne, grupy typów statków i kraje
+Station class	Klasa stacji
+Ship type (ships without a type heard yet are "Not received")	Typ statku (statki, których typu jeszcze nie odebrano, mają "Nie odebrano")
+Country (flag state of the MMSI); none ticked shows all	Kraj (bandera MMSI); bez zaznaczenia pokazuje wszystkie
+no station heard yet	jeszcze nie słyszano żadnej stacji
+Moving only (0.5 kn or more)	Tylko w ruchu (0,5 kn lub więcej)
+Show everything	Pokaż wszystko
+Alerts go to Automations as ais.cpa and ais.geofence (notification, sound, webhook, recording ...). Both are off until you turn them on.	Alerty trafiają do Automatyzacji jako ais.cpa i ais.geofence (powiadomienie, dźwięk, webhook, nagrywanie ...). Oba są wyłączone, dopóki ich nie włączysz.
+Close-approach alerts (CPA)	Alerty zbliżenia (CPA)
+Set the receiver position first (Settings): the closest approach is measured to it.	Najpierw ustaw położenie odbiornika (Ustawienia): najbliższe zbliżenie mierzone jest do niego.
+closer than (nm)	bliżej niż (nm)
+within (minutes)	w ciągu (minut)
+Geofences	Geogrodzenia
+One per line:  name;lat,lon,radius_nm   or   name;poly;lat,lon lat,lon lat,lon ...	Jeden w wierszu:  nazwa;lat,lon,promień_nm   albo   nazwa;poly;lat,lon lat,lon lat,lon ...
+Alerts use the station filter (the Filter button above the table): only the stations it shows raise them.	Alerty używają filtra stacji (przycisk Filtr nad tabelą): zgłaszają je tylko stacje, które ten filtr pokazuje.
+Spoof, clone and dark-ship checks	Sprawdzanie podszywania się, klonów i statków ciemnych
+Flags positions no ship could reach, one MMSI in two places, aids that moved, wrong station class, impossible speeds, renamed ships, and ships that went silent inside the sea this receiver covers. Automatic; alerts go to Automations as ais.anomaly.	Oznacza położenia, do których żaden statek nie mógł dotrzeć, jeden MMSI w dwóch miejscach, pomoce, które się przesunęły, złą klasę stacji, niemożliwe prędkości, zmienione nazwy statków i statki, które zamilkły na morzu objętym tym odbiornikiem. Działa automatycznie; alerty trafiają do Automatyzacji jako ais.anomaly.
+dark ship: silent for (minutes)	statek ciemny: cisza przez (minut)
+jump: speed limit (kn)	skok: limit prędkości (kn)
+same ship again after (minutes)	ten sam statek ponownie po (minutach)
+my own ship is moving	mój statek się porusza
+speed (kn)	prędkość (kn)
+course (deg)	kurs (st.)
+Anomalies	Anomalie
+ships tracked	śledzone statki
+bearing sectors known	znane sektory kierunków
+farthest range	najdalszy zasięg
+Set the receiver position (Settings) to turn on the dark-ship check.	Ustaw położenie odbiornika (Ustawienia), aby włączyć sprawdzanie statków ciemnych.
+Learning what this receiver hears in each direction (the dark-ship check starts by itself).	Uczenie się, co ten odbiornik słyszy w każdym kierunku (sprawdzanie statków ciemnych ruszy samo).
+UTC	UTC
+Ship	Statek
+Recent alerts	Ostatnie alerty
+UN/LOCODE: two letters for the country and three for the place, as many crews type it.	UN/LOCODE: dwie litery dla kraju i trzy dla miejsca, tak jak wpisuje wiele załóg.
+other spellings, comma separated	inne pisownie, oddzielone przecinkami
+Port is here (receiver position)##aposr	Port jest tutaj (położenie odbiornika)##aposr
+The port's position gives the distance and an ETA from each vessel's speed. Without it only the declared ETA is shown.	Położenie portu daje odległość i ETA z prędkości każdego statku. Bez niego pokazywane jest tylko zadeklarowane ETA.
+Type a port to see the vessels that give it as their destination.	Wpisz port, aby zobaczyć statki, które podają go jako cel.
+%zu vessels heading for %s	%zu statków płynących do %s
+ETA (declared)	ETA (zadeklarowane)
+ETA (speed)	ETA (z prędkości)
+Draught	Zanurzenie
+Destination as sent	Cel tak, jak wysłany
+Channels in the capture: %s%s%s%s	Kanały w przechwyceniu: %s%s%s%s
+AIS 1 + 2 (162.000)	AIS 1 + 2 (162.000)
+all four (159.400)	wszystkie cztery (159.400)
+One capture of %.1f Msps or more holds AIS 1, AIS 2 and the long-range channels 75 and 76 (message 27)	Przechwycenie o %.1f Msps lub więcej obejmuje AIS 1, AIS 2 oraz kanały dalekiego zasięgu 75 i 76 (wiadomość 27)
+Hop: AIS 1 + 2 for 1 min, 75 + 76 for 3 min 20 s	Przeskok: AIS 1 + 2 przez 1 min, 75 + 76 przez 3 min 20 s
+For a radio that cannot hold all four channels: message 27 comes every 3 minutes, so a dwell a little longer than that hears every class A ship in range once	Dla radia, które nie obejmuje wszystkich czterech kanałów: wiadomość 27 przychodzi co 3 minuty, więc postój nieco dłuższy od tego słyszy każdy statek klasy A w zasięgu raz
+Satellite mode (Doppler +-4.5 kHz, collisions)	Tryb satelitarny (Doppler ±4,5 kHz, kolizje)
+For IQ received by a satellite in low earth orbit: wider channel filters, Doppler tracking, and decoding of bursts that land on top of each other (more CPU)	Dla IQ odbieranego od satelity na niskiej orbicie: szersze filtry kanałów, śledzenie Dopplera i dekodowanie serii, które nakładają się na siebie (więcej CPU)
+Vessels ever heard: %zu   today: %u, of them new: %u   farthest today: %.0f km	Statki słyszane łącznie: %zu   dziś: %u, z tego nowe: %u   najdalszy dziś: %.0f km
+Farthest ever: class A %.0f km (%s), class B %.0f km (%s), others %.0f km (%s)	Najdalszy w historii: klasa A %.0f km (%s), klasa B %.0f km (%s), inne %.0f km (%s)
+Set the receiver position for distances (Tuner, Locate).	Ustaw położenie odbiornika dla odległości (Tuner, Lokalizacja).
+Days CSV...##aisseen	Dni CSV...##aisseen
+No days yet: the log fills while the receiver runs.	Brak jeszcze dni: dziennik wypełnia się, gdy odbiornik działa.
+unique vessels per day (30 days)	unikalne statki dziennie (30 dni)
+vessels per hour today (local, 0-23)	statki na godzinę dziś (czas lokalny, 0-23)
+Find MMSI, name or type	Szukaj MMSI, nazwy lub typu
+%zu vessels	%zu statków
+First heard	Pierwszy raz słyszany
+Days	Dni
+unknown country	nieznany kraj
+start the receiver	uruchom odbiornik
+no stations heard yet	jeszcze nie słyszano stacji
+click a station	kliknij stację
+MMSI type	typ MMSI
+fix device	urządzenie pozycjonujące
+fix accuracy	dokładność pozycji
+high, 10 m or better	wysoka, 10 m lub lepsza
+low, over 10 m	niska, powyżej 10 m
+in use	w użyciu
+not in use	nie w użyciu
+on the map	na mapie
+Content	Zawartość
+nothing interpreted yet	jeszcze nic nie zinterpretowano
+click a row	kliknij wiersz
+Name or MMSI boxes on the map. Zoomed in: from zoom 10 on. Off: only the selected vessel and the one under the pointer. All: every vessel. Click to change.	Ramki z nazwą lub MMSI na mapie. Po przybliżeniu: od poziomu 10. Wyłączone: tylko wybrany statek i ten pod wskaźnikiem. Wszystkie: każdy statek. Kliknij, aby zmienić.
+Every vessel with a position as a point and every track as a line, for Google Earth (KML) or a GPS app (GPX)	Każdy statek z pozycją jako punkt i każdy ślad jako linia, dla Google Earth (KML) lub aplikacji GPS (GPX)
+Tracks KML...	Ślady KML...
+Tracks GPX...	Ślady GPX...
+Flag	Bandera
+Send to chart app (UDP)	Wyślij do aplikacji map (UDP)
+Sends every AIS sentence as NMEA 0183 (!AIVDM) over UDP, for chart programs. Most use 127.0.0.1 and the port they listen on (for example 10110 or 2947).	Wysyła każde zdanie AIS jako NMEA 0183 (!AIVDM) przez UDP, do programów map. Większość używa 127.0.0.1 i portu, na którym nasłuchuje (na przykład 10110 albo 2947).
+NMEA	NMEA
+Arrivals	Przypłynięcia
+start the receiver to see vessels	uruchom odbiornik, aby zobaczyć statki
+%u stations	%u stacji
+signal, no good message	sygnał, bez poprawnej wiadomości
+%llu good, %llu failed the CRC	%llu poprawnych, %llu z błędem CRC
+%llu detected	%llu wykrytych
+%.1f dB in 48 kHz, carrier error %+.0f Hz	%.1f dB w 48 kHz, błąd nośnej %+.0f Hz
+Doppler %+.0f Hz (%+.1f Hz/s); %llu recovered, %llu after cancelling	Doppler %+.0f Hz (%+.1f Hz/s); %llu odzyskanych, %llu po anulowaniu
+%u ships sent message 27	%u statków wysłało wiadomość 27
+%u in the table	%u w tabeli
+ALE channels##alechans	Kanały ALE##alechans
+The scan visits the enabled channels from the top down. Frequencies are the upper sideband dial, in kHz.	Skanowanie odwiedza włączone kanały od góry. Częstotliwości to skala górnej wstęgi bocznej, w kHz.
+kHz	kHz
+Label	Etykieta
+Order	Kolejność
+Add##alech	Dodaj##alech
+Not an ALE channel: 1500 to 30000 kHz.	To nie kanał ALE: 1500 do 30000 kHz.
+Reset to defaults##alech	Przywróć domyślne##alech
+ALE channel	Kanał ALE
+Channels...##alechans	Kanały...##alechans
+Add, remove, reorder and enable the channels the scan visits. Reset to defaults restores the built-in list.	Dodawaj, usuwaj, zmieniaj kolejność i włączaj kanały, które skanowanie odwiedza. Przywróć domyślne przywraca wbudowaną listę.
+Every call and sounding heard is a measurement of the path from that station on that frequency at that time of day. The best channel to reach each station now is worked out from those, from what was heard in the last half hour, and from the HF propagation monitor.	Każde wywołanie i sondowanie, które słychać, jest pomiarem ścieżki od tej stacji na tej częstotliwości o tej porze dnia. Najlepszy kanał do dotarcia do każdej stacji wylicza się z nich, z tego, co słychać w ostatniej połowie godziny, oraz z monitora propagacji KF.
+Nothing measured yet: leave ALE running on a few channels (soundings come every half hour or so).	Nic jeszcze nie zmierzono: zostaw ALE działające na kilku kanałach (sondowania przychodzą co pół godziny albo mniej więcej tak).
+Best now (MHz)	Najlepszy teraz (MHz)
+All channels of	Wszystkie kanały
+Bars: mean level at each UTC hour (-5 to 25 dB); the outlined hour is now.	Słupki: średni poziom w każdej godzinie UTC (od -5 do 25 dB); zarysowana godzina to teraz.
+Save TCX##anttcx	Zapisz TCX##anttcx
+no sensor data yet	brak jeszcze danych z czujnika
+What Argos sends	Co wysyła Argos
+other (not A2)	inne (nie A2)
+Platform ID	ID platformy
+as a 20 bit ID	jako 20-bitowy ID
+User data	Dane użytkownika
+Length field	Pole długości
+(as received; its coding is not public)	(jak odebrane; kodowanie nie jest publiczne)
+Sync bits	Bity synchronizacji
