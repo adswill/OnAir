@@ -79,6 +79,10 @@ int main() {
         for (double bw : {6.0, 7.0, 8.0}) CHECK(std::fabs(linkRateFor(d, t, dvbNativeRate(bw), minSampleRateFor(0, bw)) - dvbNativeRate(bw)) < 1);
         CHECK(!linkNote(d, t, 64e6 / 7).empty() && linkNote(d, t, 4e6).empty());
         CHECK(linkNote(d, t, 64e6 / 7).find("install the Tezuka firmware") != std::string::npos);   // stock firmware: no CS8 to offer here
+        {   // a Hamlib rig (IC-7300) with a 48 ksps link limit: no Pluto note (#713)
+            DeviceInfo h; h.kind = DeviceInfo::Hamlib; h.board = "icom"; h.steadyRateHz = 48000;
+            CHECK(linkCapHz(h, t) > 0 && linkNote(h, t, 288e3).empty());
+        }
         CHECK(linkRateFor(d, t, 2.048e6, minSampleRateFor(4, 1.7)) == 2.048e6);   // DAB fits
         CHECK(linkRateFor(d, t, 4e6, minSampleRateFor(7, 0.25)) == 4e6);          // FM at 4 Msps fits exactly
         CHECK(linkRateFor(d, t, 10e6, 1.6e6) == 4e6);                              // a mode that fits is held to the cable
