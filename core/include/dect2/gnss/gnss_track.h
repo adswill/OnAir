@@ -24,10 +24,14 @@ struct GnssSignalSpec {
     double rfHz = 1575.42e6;      // carrier of this signal (for the code-carrier aiding ratio)
     double fsOut = 4.096e6;       // the band's rate
     int halfSpacing = 2;          // samples between prompt and early (and late)
+    double halfSpacingChips = 0;  // > 0: early and late this many chips either side of the prompt, replicas averaged over their window (any rate, e.g. 0.1); 0: halfSpacing samples
     int msg = 0;                  // the message layer: GnssMsgLnav, GnssMsgSbas or GnssMsgInav
     double epochS = 1e-3;         // one code period, seconds (codeLen / chipRate)
 };
 enum { GnssMsgLnav = 0, GnssMsgSbas = 1, GnssMsgInav = 2, GnssMsgBdsD1 = 3, GnssMsgBdsD2 = 4, GnssMsgGlo = 5 };
+// The code replica for the sample windows of one epoch: out[n] is the mean of the periodic chip sequence over the window of one sample (rc chips
+// wide, rc < 1) centred at phi + n * rc + shiftChips. Unlike a point sample, a fractional shift changes it at any sample rate.
+void gnssFractionalReplica(const float* chips, int L, double phi, double rc, int N, double shiftChips, float* out);
 
 struct GnssSubframeEvent {
     int kind = GnssMsgLnav;       // what this is: an LNAV subframe, an SBAS message or an I/NAV word
