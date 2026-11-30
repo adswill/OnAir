@@ -8320,3 +8320,53 @@ Add antenna	Aggiungi antenna
 Enter your antennas once. Modes then use the right radio and antenna by themselves, and the mode list shows what can be received here and what is missing.	Inserisci le tue antenne una volta sola. Le modalità poi usano da sole la radio e l'antenna giuste, e l'elenco delle modalità mostra cosa si può ricevere qui e cosa manca.
 No radio found yet. Connect one and it appears here.	Ancora nessuna radio trovata. Collegane una e comparirà qui.
 Surprise me	Sorpresa
+Tries a mode this station can receive, ones you have not heard yet more often.	Prova una modalità che questa stazione può ricevere, quelle che non hai ancora ascoltato più spesso.
+Choose the radio automatically	Scegli automaticamente la radio
+Selecting a mode moves to another free radio only when the selected one cannot do it. A radio that works is left alone.	Selezionando una modalità si passa a un'altra radio libera solo se quella scelta non può farla. Una radio che funziona viene lasciata com'è.
+Give every stopped receiver its best free radio	Assegna a ogni ricevitore fermo la sua migliore radio libera
+Active (has an amplifier)	Attiva (con amplificatore)
+Dish	Parabola
+Cable feed	Alimentazione via cavo
+Any radio	Qualsiasi radio
+Connected to	Collegata a
+Closed captions (CC)	Sottotitoli (CC)
+LAN swarm	Sciame LAN
+Finds other OnAir programs on this local network and lists what they are doing. Off until you switch it on. Stays on this network (nothing goes to the internet) and sends no IQ and no audio. Controlling another node needs a one-time pairing; transmit and the voice keys can never be reached.	Trova gli altri programmi OnAir su questa rete locale ed elenca cosa stanno facendo. Disattivato finché non lo accendi. Resta su questa rete (non va nulla su internet) e non invia IQ né audio. Controllare un altro nodo richiede un accoppiamento una tantum; trasmissione e tasti vocali non sono mai raggiungibili.
+Join the swarm...	Unisciti allo sciame...
+This is exactly what will be announced every 5 seconds:	Questo è esattamente ciò che verrà annunciato ogni 5 secondi:
+Switch on	Accendi
+Leave the swarm	Lascia lo sciame
+%d network(s), %llu seen, %llu ignored, control port %d, %llu requests served	%d rete/i, %llu viste, %llu ignorate, porta di controllo %d, %llu richieste servite
+No other nodes seen yet.	Nessun altro nodo visto ancora.
+Range (MHz)	Intervallo (MHz)
+Paired	Accoppiato
+Sync memories	Sincronizza le memorie
+Pair...	Accoppia...
+MHz for Tune	MHz per Sintonizza
+Type the pairing code that node shows (32 letters and digits):	Scrivi il codice di accoppiamento mostrato da quel nodo (32 lettere e cifre):
+Pair	Accoppia
+Let another node control this one	Consenti a un altro nodo di controllare questo
+Show a pairing code (2 minutes)	Mostra un codice di accoppiamento (2 minuti)
+Type it on the other node (Pair...). Anyone who sees it can pair, so keep it private. It works once.	Scrivilo sull'altro nodo (Accoppia...). Chiunque lo veda può accoppiarsi, quindi tienilo riservato. Funziona una sola volta.
+Cancel pairing	Annulla l'accoppiamento
+Revoke	Revoca
+Coordinated scan	Scansione coordinata
+Scan with the paired nodes	Scansiona con i nodi accoppiati
+%zu part(s) of the range were not covered.	%zu parte/i dell'intervallo non sono state coperte.
+Pooled results	Risultati combinati
+%zu messages, %zu tracks (from this node and the paired ones; the same message heard twice is one row)	%zu messaggi, %zu tracce (da questo nodo e da quelli accoppiati; lo stesso messaggio ricevuto due volte è una riga)
+Heard by	Ricevuto da
+Record on decode...	Registra alla decodifica...
+Save the samples around any decode that matches a rule you set	Salva i campioni attorno a ogni decodifica che corrisponde a una regola impostata
+Freeze the picture; the service keeps filling the buffer. Play resumes from here (Space)	Blocca l'immagine; il servizio continua a riempire il buffer. La riproduzione riprende da qui (Spazio)
+How far behind live the picture is. Drag to go back (up to %s) or forward.	Quanto l'immagine è indietro rispetto alla diretta. Trascina per tornare indietro (fino a %s) o avanti.
+Jump to live##tvlive	Vai alla diretta##tvlive
+Memory for the live buffer (filled %.0f MB). When it is full the oldest part is dropped.	Memoria per il buffer della diretta (riempito %.0f MB). Quando è pieno, si scarta la parte più vecchia.
+Stops the recording (R)	Ferma la registrazione (R)
+dropped %llu	scartati %llu
+The disk was too slow: some packets are missing from the recording.	Il disco era troppo lento: nella registrazione mancano alcuni pacchetti.
+    Record##tvrec	   Registra##tvrec
+Stop the recording after this many minutes (0 = no limit)	Ferma la registrazione dopo questo numero di minuti (0 = nessun limite)
+Stop the recording at this clock time (the next time it shows it)	Ferma la registrazione a quest'ora (la prossima volta che la mostra)
+Previous page	Pagina precedente
+Next page	Pagina successiva
