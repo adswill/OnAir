@@ -570,6 +570,7 @@ struct AtvVideo::Impl {
     static inline uint8_t to8(float v) { const int i = (int)(v * 255.f + 0.5f); return (uint8_t)(i < 0 ? 0 : i > 255 ? 255 : i); }
     bool lastColourNow = false;
     std::vector<float> bpf, lumBuf, bp, ti, tq, yiL, yqL, yRowP, cuRow, cvRow, cvtY, cvtU, cvtV, cvtR, czP, czW;
+    std::vector<float> palPrev, palD, palBpD, palOut;      // PAL two-line comb scratch (atv_comb_pal.h)
     std::vector<int> czIdx;
     int zdec = 2;
     AtvChromaAvg chromaAvg;
