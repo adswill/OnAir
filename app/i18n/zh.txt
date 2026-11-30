@@ -213,37 +213,18 @@ no picture	无画面
 Video	视频
 TV	电视
 BROADCAST RADIO	广播电台
+AVIATION	航空
 MARITIME	海事
+SATELLITE & NAVIGATION	卫星与导航
 TWO-WAY RADIO	双向无线电
 CELLULAR & RAIL	蜂窝与铁路
 PAGERS	寻呼机
+IoT & SENSORS	物联网与传感器
+WEATHER & SCIENCE	气象与科学
+AMATEUR - DIGITAL	业余无线电 - 数字
 AMATEUR - VOICE & PACKET	业余无线电 - 语音与分组
+HF UTILITY	短波业务
 GENERAL & TOOLS	通用与工具
-AIRCRAFT DATALINKS	航空数据链
-NAVAIDS & RADAR	助航与雷达
-DRONES & LIGHT AVIATION	无人机与轻型航空
-NAVIGATION	导航
-MOBILE & DATA SATELLITES	移动与数据卫星
-CUBESATS & SMALL SATS	立方星与小卫星
-RESCUE & TRACKING	搜救与追踪
-WEATHER SATS - LOW RATE	气象卫星 - 低速率
-WEATHER SATS - HIGH RATE	气象卫星 - 高速率
-WEATHER & SONDES	气象与探空
-SCIENCE & SENSING	科学与传感
-SMART DEVICES & RFID	智能设备与 RFID
-MESH & LORA	网状网与 LoRa
-RADIO CONTROL & DRONES	遥控与无人机
-WIRELESS NETWORKS	无线网络
-VEHICLES & ROADS	车辆与道路
-AMATEUR - WEAK SIGNAL	业余无线电 - 弱信号
-AMATEUR - TEXT MODES	业余无线电 - 文本模式
-AMATEUR - IMAGES & DATA	业余无线电 - 图像与数据
-HF DATA	短波数据
-HF TELEGRAPH & FSK	短波电报与 FSK
-HF MONITORING	短波监测
-RECEIVERS & ANALYSERS	接收机与分析仪
-METERS	仪表
-INTERFERENCE HUNTING	干扰查找
 T2 and T, automatic	DVB-T2 / DVB-T 自动识别
 8-VSB, North America	8-VSB，北美
 NextGen TV	下一代数字电视
@@ -1706,16 +1687,28 @@ Airband is off in the transcript settings	转录设置中已关闭航空频段
 Cannot write %s	无法写入：%s
 Saved %s	已保存：%s
 Transcribe speech	转录语音
+Master switch. While a transmission is going on the audio is cut out, sent to the speech engine and turned into text. Nothing runs while the channels are quiet.	总开关。发射期间，音频被截取、交给语音引擎并转成文字。信道安静时不会运行任何东西。
 Airband channels	航空频段信道
 Marine VHF	海事甚高频
 Speech model	语音模型
 none	无
+Open models folder	打开模型文件夹
+Put a whisper.cpp model file (ggml-*.bin) here to use it. The folder is made if it does not exist.	把 whisper.cpp 模型文件（ggml-*.bin）放在这里即可使用。文件夹不存在时会自动创建。
+No speech model yet. Download one below, or put a model file in the models folder.	还没有语音模型。请在下面下载一个，或把模型文件放入模型文件夹。
 Loading the speech model ...	正在加载语音模型 ...
 Speech model loaded.	语音模型已加载。
 This build has no speech engine.	此版本没有语音引擎。
 checking	校验中
+Download speech model:	下载语音模型：
+%s %d MB	%s %d MB
+Already downloaded	已下载
+English only. tiny is the fastest (real time on a laptop), small hears more words and needs a stronger computer.	仅英语。tiny 最快（笔记本上可实时），small 听到的词更多，但需要更强的电脑。
+Other languages (multilingual models)	其他语言（多语言模型）
+The loaded model is English only: other languages need a multilingual model (tiny, base or small without .en).	已加载的模型仅支持英语：其他语言需要多语言模型（不带 .en 的 tiny、base 或 small）。
 CPU threads	CPU 线程数
+How many processor threads the speech engine may use for one transmission. Fewer threads use less battery and take longer.	语音引擎处理一次发射可使用的处理器线程数。线程越少越省电，但耗时更长。
 Keep transcripts (days)	转录保留天数
+Heard %llu, kept %llu, left out %llu (silence, noise, repeats), skipped %llu (too slow), speed %.2f x real time	听到 %llu，保留 %llu，丢弃 %llu（静音、噪声、重复），跳过 %llu（太慢），速度 %.2f x 实时
 Download the speech model %s (%d MB)?	下载语音模型 %s（%d MB）？
 OnAir asks the model repository (huggingface.co) for this one file and sends nothing else. The file is checked against a fixed SHA-256 checksum and thrown away if it does not match. The model is MIT licensed.	OnAir 只向模型仓库（huggingface.co）请求这一个文件，不发送其他任何内容。文件会用固定的 SHA-256 校验和检查，不匹配则丢弃。该模型采用 MIT 许可证。
 Download	下载
@@ -1723,10 +1716,14 @@ Delete all saved transcripts? This cannot be undone.	删除所有已保存的转
 Delete all	全部删除
 Transcription is off.	转录已关闭。
 Hide settings	隐藏设置
+Settings and speech model	设置和语音模型
 Search the text ...	在文本中搜索 ...
 All frequencies	所有频率
+A callsign (DLH123), a registration (N123AB) or an ICAO address (3C6444)	呼号（DLH123）、注册号（N123AB）或 ICAO 地址（3C6444）
+An airport code or name found in the channel name or the text (EYVI, Tower)	信道名称或文本中出现的机场代码或名称（EYVI、Tower）
 %zu of %zu	%zu / %zu
 Copy all shown	复制所有显示的内容
+Export %s	导出 %s
 Delete all ...	全部删除 ...
 Time (UTC)	时间 (UTC)
 Sure	可信度
@@ -2282,6 +2279,8 @@ azimuth only; the picture is just a backdrop	仅方位角；图片只是背景
 column	列
 to (kHz)	频段终点 (kHz)
 Translate to English	翻译成英语
+Speech in another language is also translated to English, offline, next to the original. Needs a multilingual model and costs about 1.5 times more processor time; it is skipped when the engine cannot keep up. Nothing is sent anywhere. Translation into other languages is not available.	其他语言的语音会离线翻译成英语，显示在原文旁边。需要多语言模型，大约多消耗 1.5 倍处理器时间；引擎跟不上时会跳过。不会发送任何数据。不支持翻译成其他语言。
+The loaded model is English only: translation needs a multilingual model.	已加载的模型仅支持英语：翻译需要多语言模型。
 Live: stop the room	直播中：停止房间
 Copy room link	复制房间链接
 Host PIN (to moderate on the room page):	主持人 PIN（用于在房间页面上管理）：
@@ -3014,16 +3013,20 @@ Station's own subtitles	电台自带字幕
 Generated from speech	根据语音生成
 Both	两者
 Generated where the station has none	电台没有字幕时生成
+Auto subtitles (captions)	自动字幕（captions)
+Captions from the speech of the sound you hear: FM and AM broadcast, DAB, TV audio, amateur and digital voice. They are made here with the offline speech model, shown on the receiver, and kept only in memory (and in .srt / .vtt files if you save them). Music is skipped. Off until you turn it on.	根据所听声音中的语音生成字幕：FM 和 AM 广播、DAB、电视伴音、业余无线电和数字语音。它们由离线语音模型在本机生成，显示在接收机上，只保存在内存中（如果您保存，也会写入 .srt / .vtt 文件）。音乐会被跳过。在您打开之前保持关闭。
 Make captions	生成字幕
 TV subtitles	电视字幕
 As spoken	按原话
 English translation	英文翻译
 Caption text	字幕文字
+Tick Translate to English above (multilingual model) to get translated captions.	请勾选上方的“翻译为英语”(需要多语言模型）以获得翻译字幕。
 Caption size, percent	字幕大小（百分比)
 Background, percent	背景（百分比)
 Lines	行数
 At the top of the picture	画面顶部
 Save .srt and .vtt next to audio recordings	在音频录音旁保存 .srt 和 .vtt
+Captions: %llu pieces, %llu music skipped, %llu skipped (too slow), speed %.2f x real time	字幕：%llu 段，跳过音乐 %llu，跳过 %llu(太慢），速度：实时的 %.2f 倍
 The speech engine is slower than the audio: use a smaller model or fewer CPU threads. The oldest speech is skipped, never the newest.	语音引擎比音频慢：请使用更小的模型或更少的 CPU 线程。最早的语音会被跳过，绝不会跳过最新的。
 category	类别
 from	发送方
@@ -5348,6 +5351,7 @@ Bandwidth: %s	带宽：%s
 Bandwidth: a number in MHz, or with k for kHz (250k)	带宽：MHz 数值，或带 k 表示 kHz（250k）
 Bangladesh	孟加拉国
 Bars: mean level at each UTC hour (-5 to 25 dB); the outlined hour is now.	柱状图：每个 UTC 小时的平均电平（-5 至 25 dB）；带轮廓的柱子是当前小时。
+Base frequency (MHz)	基准频率（MHz）
 Base stations heard in this 1.25 MHz channel by their pilot, with the system identity and time from their Sync Channel.	在此 1.25 MHz 信道中按导频听到的基站，附系统标识和来自其同步信道的时间。
 Baseline	基线
 Basics	基础
@@ -5469,7 +5473,7 @@ CRC bad	CRC 错误
 CRC failed	CRC 失败
 CRC failed (kept for memory ARQ)	CRC 失败（为记忆 ARQ 保留）
 CRC good	CRC 正确
-CRF	恒定质量（CRF）
+CRF	恒定质量因子（CRF）
 CRF needs x264 or x265	CRF 需要 x264 或 x265
 CUSTOM MODES	自定义模式
 CW / fast	CW / 快速
@@ -5577,6 +5581,7 @@ Channel 14	信道 14
 Channel filter	信道滤波器
 Channel list	信道列表
 Channel name	信道名称
+Channel offset	信道偏移
 Channel spacing of the search. Automatic uses the mode's own (12.5 kHz for DMR). The raster passes through the channel you are tuned to.	搜索的信道间隔。自动使用模式自身的间隔（DMR 为 12.5 kHz）。栅格经过你当前调谐的信道。
 Channel width (Hz, 0: automatic, any value)##csm_cw	信道宽度（Hz，0：自动，任意值）##csm_cw
 Channel width (kHz)	信道宽度（kHz）
@@ -5833,7 +5838,7 @@ Ctrl+Enter saves	Ctrl+回车 保存
 Ctrl-click to type any value (no limit). Keep the signal and its sidebands inside it, and the neighbours outside.	Ctrl+点击可输入任意值（无限制）。让信号及其边带保持在带宽内，邻道信号留在外面。
 CubeSat	立方星
 Current	当前
-Clean (default), Current or Compact.	简洁（默认）、当前或紧凑。
+Current (default), Clean or Compact.	当前（默认）、简洁或紧凑。
 Custom (OBT, VHF / UHF)	自定义（OBT，VHF / UHF）
 Custom decoder (rtl_433 flex syntax)	自定义解码器（rtl_433 flex 语法）
 Custom decoders	自定义解码模式
@@ -6187,6 +6192,7 @@ Exch sent	交换发出
 Exit program	退出程序
 Expected frequency (MHz)	预期频率（MHz）
 Experimental	实验性
+Export %s##txe	导出 %s##txe
 Export CSV ...	导出 CSV…
 Export CSV ...##tg	导出 CSV…##tg
 Export CSV...##sens	导出 CSV…##sens
@@ -7269,6 +7275,7 @@ Mode##wideMid	模式##wideMid
 Mode's own dwell and hold	模式自身的驻留与保持
 Model	模型
 Model loading ...	模型加载中……
+Model missing: download a speech model (Transcripts > Settings and speech model).	缺少模型：请下载语音模型（转录 > 设置与语音模型）。
 Modes per system	每系统模式数
 Modes shown	显示的模式
 Modes shown...	显示的模式……
@@ -7938,15 +7945,10 @@ Per band	按频段
 Per continent	按大洲
 Per hour of the day	按一天中的小时
 Per mode	按模式
-Per system, set the parameters you want or leave them on Any. The list beside them shows the modes that carry the bitrate within the bandwidth at the C/N, the best first: the smallest bandwidth, then the most C/N margin. Satellite modes have a free symbol rate: their bandwidth is what the bitrate needs, their capacity what the whole bandwidth would carry. The thresholds are the ideal AWGN values of the standards (no implementation margin, phase noise or multipath): keep a few dB in hand. The DVB-T2 bitrate is the ideal cell capacity (P1/P2 symbols and signalling not deducted), so the real one is a few percent lower. DVB-T2 has a Profile: T2-Lite (EN 302 755 annex I, for simple mobile receivers) carries at most 4 Mbit/s a programme and adds the code rates 1/3 and 2/5, which have no C/N figure in the standards and are therefore never proposed.	按系统设置你要的参数，或保持「任意」。旁边的列表显示在此 C/N 下能在该带宽内承载此码率的模式，最优在前：先带宽最小，再 C/N 余量最大。卫星模式的符号率自由：其带宽是码率所需，容量是整个带宽能承载的量。阈值为各标准的理想 AWGN 值（无实现余量、相位噪声或多径）：请预留几 dB。DVB-T2 码率为理想单元容量（未扣除 P1/P2 符号和信令），实际值低几个百分点。DVB-T2 有配置文件（Profile）：T2-Lite（EN 302 755 附录 I，面向简单移动接收机）每个节目最多承载 4 Mbit/s，并增加编码率 1/3 和 2/5；这两种编码率在标准中没有 C/N 值，因此从不推荐。
-T2-Lite does not allow these parameters (EN 302 755 annex I): no 1K or 32K FFT, no PP8, 16 200-bit FEC frames only, no code rate 4/5 or 5/6, no 256-QAM with 2/3 or 3/4.	T2-Lite 不允许这些参数（EN 302 755 附录 I）：无 1K 或 32K FFT，无 PP8，仅 16 200 比特 FEC 帧，无编码率 4/5 或 5/6，无 2/3 或 3/4 的 256-QAM。
-The modes that would carry it have no C/N figure in the standards (T2-Lite code rates 1/3 and 2/5: TS 102 831 tables 44 and 45 start at 1/2), so they are not proposed.	能承载它的模式在标准中没有 C/N 值（T2-Lite 编码率 1/3 和 2/5：TS 102 831 表 44 和 45 从 1/2 开始），因此不推荐。
-T2-Lite carries at most 4 Mbit/s for a programme (EN 302 755 annex I.10): lower the bitrate, or choose T2-Base.	T2-Lite 每个节目最多承载 4 Mbit/s（EN 302 755 附录 I.10）：请降低码率，或选择 T2-Base。
-A code rate of T2-Lite only (EN 302 755 annex I, table I.1): set the profile to T2-Lite or Any.	仅 T2-Lite 才有的编码率（EN 302 755 附录 I，表 I.1）：请将配置文件设为 T2-Lite 或「任意」。
-T2-Lite carries at most	T2-Lite 最多承载
+Per system, set the parameters you want or leave them on Any. The list beside them shows the modes that carry the bitrate within the bandwidth at the C/N, the best first: the smallest bandwidth, then the most C/N margin. Satellite modes have a free symbol rate: their bandwidth is what the bitrate needs, their capacity what the whole bandwidth would carry. The thresholds are the ideal AWGN values of the standards (no implementation margin, phase noise or multipath): keep a few dB in hand. The DVB-T2 bitrate is the ideal cell capacity (P1/P2 symbols and signalling not deducted), so the real one is a few percent lower.	按系统设置你要的参数，或保持「任意」。旁边的列表显示在此 C/N 下能在该带宽内承载此码率的模式，最优在前：先带宽最小，再 C/N 余量最大。卫星模式的符号率自由：其带宽是码率所需，容量是整个带宽能承载的量。阈值为各标准的理想 AWGN 值（无实现余量、相位噪声或多径）：请预留几 dB。DVB-T2 码率为理想单元容量（未扣除 P1/P2 符号和信令），实际值低几个百分点。
 Per track. 64 to 96 kbit/s is fine for speech in mono, 128 to 192 kbit/s for music in stereo (MPEG-1 Layer II needs the higher end).	按音轨。单声道语音 64 至 96 kbit/s 即可，立体声音乐 128 至 192 kbit/s（MPEG-1 Layer II 需要接近上限）。
 Performance overlay	性能叠加显示
-Periods are from memory and drift with the Earth's motion; the search covers 0.02 % around the period. Check the ATNF pulsar catalogue before a long run.	周期值来自已有记录，并会随地球运动而漂移；搜索范围为该周期上下 0.02 % around（±）。长时间运行前请核对 ATNF 脉冲星目录。
+Periods are from memory and drift with the Earth's motion; the search covers 0.02 % around the period. Check the ATNF pulsar catalogue before a long run.	周期值来自已有记录，并会随地球运动而漂移；搜索范围覆盖该周期上下 0.02 %。长时间运行前请核对 ATNF 脉冲星目录。
 Permissions	权限
 Peru	秘鲁
 Phase track	相位跟踪
@@ -8074,6 +8076,7 @@ Privacy: SondeHub publishes your uploader callsign and, with the box ticked, you
 Privacy: a DX cluster and the Reverse Beacon Network are telnet servers that ask for your callsign; OnAir sends only that. POTA and SOTA spots are read from their public pages; nothing about you is sent. PSK Reporter is asked which stations heard your callsign (the callsign is in the request). Nothing runs while it is off.	隐私：DX 集群和反向信标网络是询问你呼号的 telnet 服务器；OnAir 只发送呼号。POTA 和 SOTA 通报从其公开页面读取；不会发送任何关于你的信息。PSK Reporter 只被询问哪些台站听到了你的呼号（呼号在请求中）。关闭时一切都不会运行。
 Privacy: aggregators publish what you send, and they know your station's position from your account there. Beast and NMEA data carry no key of yours; enter only the address and key your own account gave you. Nothing is sent until you tick a target.	隐私：聚合商会公开你发送的内容，并从你在那边的账号获知台站位置。Beast 和 NMEA 数据不携带你的密钥；只输入你自己账号给的地址和密钥。勾选目标前不会发送任何内容。
 Privacy: the location stays on this computer unless you turn on sending to a public map yourself.	隐私：位置只保留在本机，除非你自行开启发送到公共地图。
+Privacy: what is said on public aviation radio is public, but the speech engine runs here on your computer and the text is kept in your data folder. Do not use it on private conversations. It is on for what you are listening to (FM, AM, marine, amateur, CB, digital voice ...) once a speech model is installed; untick the boxes below to stop it. A visible line shows what it is doing.	隐私：公共航空电台上说的话是公开的，但语音引擎在你的计算机上本地运行，文本保存在你的数据文件夹中。请勿用于私人谈话。安装语音模型后，它对你收听的内容（FM、AM、海事、业余、CB、数字语音……）生效；取消勾选下方各框可停止。有一行可见状态显示它在做什么。
 Privacy: when a service is switched on, each logged QSO is sent to it over HTTPS: the other station's callsign and grid, mode, band and frequency, the reports, the UTC time, and your own callsign and grid. Nothing else, and nothing at all while a service is off. Your keys and passwords stay on this computer and go only to that service. LoTW is not supported (it needs TQSL certificates): export the ADIF log and sign it with TQSL.	隐私：开启某项服务后，每条记录的 QSO 都会通过 HTTPS 发送给它：对方呼号和网格、模式、频段和频率、报告、UTC 时间，以及你自己的呼号和网格。别无其他，服务关闭时完全不发送。你的密钥和密码留在本机，只发给该服务。不支持 LoTW（需要 TQSL 证书）：导出 ADIF 日志并用 TQSL 签名。
 Proba S-band dump	Proba S 频段下传
 Proba-V X-band dump	Proba-V X 频段下传
@@ -9153,6 +9156,7 @@ Take out of the tabs	从标签页中取出
 Takes effect at the next log-in (Log out, then Log in).	下次登录时生效（先注销，再登录）。
 Takes effect the next time an add-on looks for its library (restart if unsure).	在插件下次查找其库时生效（不确定就重启）。
 Takes the passes the filters list, highest priority first. Overlapping passes are trimmed or skipped; a pass you armed always wins over these.	选取筛选列出的过境，优先级最高者先排。重叠的过境被截短或跳过；你预备的过境总是优先。
+Takes the sound you hear in any mode (FM, AM, amateur, CB, digital voice ...) and turns the speech in it into text. Music is skipped.	把你在任何模式（FM、AM、业余、CB、数字语音……）中听到的声音里的语音转成文字。音乐跳过。
 Talk (latched)	通话（锁定）
 Talk to EchoLink stations, links, repeaters and conferences over the Internet	通过互联网与 EchoLink 台站、链路、中继和会议通话
 Talkgroup / ID / NAC / CC	通话组 / ID / NAC / CC
@@ -9401,7 +9405,7 @@ The reference data OnAir uses. Your own file layered over a dataset wins over th
 The round button at the top left starts and stops the receiver. Nothing is received while it is stopped.	左上角的圆形按钮启动和停止接收机。停止时收不到任何内容。
 The same key on every station: packets are signed with it and anything else is dropped. Nothing is sent anywhere but to the server you name.	每个台站使用同一密钥：数据包用它签名，其他一律丢弃。除你指定的服务器外不发送任何内容。
 The same position as in every other mode (ADS-B antenna position, Passes, Map). It is marked on the map below.	与其他所有模式相同的位置（ADS-B 天线位置、过境、地图）。它已标在下方地图上。
-The sample rate actually handed over by the radio, over the last seconds. A warning appears below 97% of the set rate.	电台最近几秒实际交付的采样率。低于 97% of 设定采样率时会显示警告。
+The sample rate actually handed over by the radio, over the last seconds. A warning appears below 97% of the set rate.	电台最近几秒实际交付的采样率。低于设定采样率的 97% 时会显示警告。
 The sample rate sets how wide the spectrum is. A wider view shows more signals at once.	采样率决定频谱有多宽。越宽一次显示的信号越多。
 The satellite or link. Picking one tunes to its frequency and sets its modulation and frame format.	卫星或链路。选择一个会调谐到其频率并设置调制和帧格式。
 The satellite retransmits the uplink carriers around 1679.85 MHz: one dish hears a hemisphere of platforms. Tested on simulated signals only.	卫星在 1679.85 MHz 附近转发上行载波：一口天线锅可听到半球内的所有平台。仅在模拟信号上测试。
@@ -9457,7 +9461,7 @@ The times could be off by about %.0f s. Update the orbits.	时间可能偏差约
 The top graph is the spectrum: left is lower frequency, right is higher, up is a stronger signal. Below it the waterfall shows the same over time, newest at the top.\nA signal is a bright bump or stripe that stands out from the grainy noise floor. A steady stripe is a broadcast; short dashes are bursts of data or speech.	上方图是频谱：左低右高，向上信号更强。下方瀑布图显示同样内容随时间的变化，最新在顶部。\n信号是从颗粒状噪声底上突出的亮块或亮条纹。稳定条纹是广播；短划是数据或语音突发。
 The top shows the spectrum, and the waterfall scrolls its history below. Click a signal to tune to it.	上方显示频谱，下方瀑布图滚动显示频谱历史。点击某个信号即可调谐到该信号。
 The total TS rate with signalling and null packets. Set it to what the DVB link carries, or let it follow the estimate.	含信令和空包的 TS 总码率。设为 DVB 链路承载量，或跟随估算值。
-The total rate of the transport stream: video, audio, tables and null packets that pad it to a constant rate. Keep it at or below the net bitrate of the DVB link, e.g. DVB-T 8 MHz, 64-QAM, code rate 2/3, guard interval 1/4 carries about 19.9 Mbit/s; QPSK 1/2 about 5 Mbit/s. For DVB-T2-Lite keep it at or below 4 Mbit/s, the most a T2-Lite programme may carry (the transmitter then says the exact rate). Auto uses the estimate on the right plus a small margin.	传输流总码率：视频、音频、表和填充为恒定速率的空包。保持不超过 DVB 链路净码率，例如 DVB-T 8 MHz、64-QAM、编码率 2/3、保护间隔 1/4 约承载 19.9 Mbit/s；QPSK 1/2 约 5 Mbit/s。对于 DVB-T2-Lite，保持不超过 4 Mbit/s，即一个 T2-Lite 节目最多可承载的码率（发射机随后会给出确切速率）。自动取右侧估算值加少量余量。
+The total rate of the transport stream: video, audio, tables and null packets that pad it to a constant rate. Keep it at or below the net bitrate of the DVB link, e.g. DVB-T 8 MHz, 64-QAM, code rate 2/3, guard interval 1/4 carries about 19.9 Mbit/s; QPSK 1/2 about 5 Mbit/s. Auto uses the estimate on the right plus a small margin.	传输流总码率：视频、音频、表和填充为恒定速率的空包。保持不超过 DVB 链路净码率，例如 DVB-T 8 MHz、64-QAM、码率 2/3、保护间隔 1/4 约承载 19.9 Mbit/s；QPSK 1/2 约 5 Mbit/s。自动取右侧估算值加少量余量。
 The transmitter reads this generator's stream by this name. Several generators can run at once (the tabs at the top); each has its own name: generator:1, generator:2 ...	发射机按此名字读取本发生器的流。可同时运行多个发生器（顶部标签页）；每个有自己的名字：generator:1、generator:2……
 The transmitter takes it as its "MPEG-TS / video file".	发射机把它当作「MPEG-TS / 视频文件」。
 The transmitter's clock error in parts per million, positive when it runs fast (the signal then goes out above the frequency asked for). Measure it with a known receiver or a frequency counter.	发射机时钟误差，百万分率，偏快时为正（信号实际发出频率高于请求值）。用已知接收机或频率计测量。
@@ -9604,6 +9608,7 @@ Traffic announcement (TA)	交通公告（TA）
 Traffic map	交通地图
 Traffic programme (TP)	交通节目（TP）
 Train telemetry, 457.9 MHz	列车遥测，457.9 MHz
+Transcribe what I am listening to	转录我正在收听的内容
 Transcribing speech ...	正在转录语音……
 Transmission log	发射日志
 Transmit from the web	从网页发射
@@ -9785,7 +9790,7 @@ Usual	常用
 Utility telemetry	工业与公用事业遥测
 VARA FM	VARA FM
 VARA HF	VARA HF
-VBR / CRF	可变码率（VBR）/ 恒定质量（CRF）
+VBR / CRF	可变码率（VBR）/ 恒定质量因子（CRF）
 VC	VC
 VDL Mode 2	VDL 模式 2
 VHF (137-146 MHz)	VHF（137-146 MHz）
@@ -10261,7 +10266,7 @@ claimed position is beyond the radio horizon	声称的位置超出无线电地�
 claimed speed does not match the positions	声称的速度与位置不符
 clarifier %+.0f Hz	清晰器 %+.0f Hz
 clear list	清空列表
-clear picture##faxclr	清除图像##faxclr
+clear picture##faxclr	清晰图像##faxclr
 click a row	点击一行
 click to centre the radio on %.4f MHz	点击将电台中心对准 %.4f MHz
 click to decode %.4f MHz (radio centre stays)	点击解码 %.4f MHz（电台中心不变）
@@ -11215,49 +11220,6 @@ Doppler %+.0f Hz (%+.1f Hz/s); %llu recovered, %llu after cancelling	多普勒 %
 %u ships sent message 27	%u 艘船发送了 27 号报文
 %u in the table	表中有 %u 个
 GitHub is hard to reach from some networks in China: keep the update source on Automatic and turn on 'Use the mirror when GitHub cannot be reached', so update checks and downloads keep working.	国内部分网络访问 GitHub 不稳定：建议将更新来源保持为「自动：GitHub」并勾选「GitHub 无法连接时使用镜像」，以保证更新检查和下载正常进行。
-Unknown language	Unknown language
-Teletext subtitles	Teletext subtitles
-DVB subtitles	DVB subtitles
-hearing impaired	hearing impaired
-Teletext subtitles (page 888)	Teletext subtitles (page 888)
-subtitles##subson	subtitles##subson
-Subtitles over the picture (S in the pop-out window)	Subtitles over the picture (S in the pop-out window)
-Subtitle language, or Off (L in the pop-out window)	Subtitle language, or Off (L in the pop-out window)
-Enjoying OnAir? A star on GitHub helps others find it. Thank you!	喜欢 OnAir 吗？在 GitHub 上点个星标可以帮助更多人发现它。谢谢！
-Star on GitHub	在 GitHub 上加星标
-Maybe later	以后再说
-Don't ask again	不再询问
-Star reminder	星标提醒
-Now and then a small card asks if you would star OnAir on GitHub. Off: it never shows. Nothing is sent anywhere.	偶尔会有一张小卡片询问你是否愿意在 GitHub 上为 OnAir 加星标。关闭：永不显示。不会发送任何内容。
-Export this session	导出本次会话
-Export this session...	导出本次会话…
-One zip with the decoded log (CSV, KML, GPX), a list of your recordings, settings, the radio and a text summary. Good for forum posts and bug reports. Credentials and folders are never included.	一个 zip，包含解码日志（CSV、KML、GPX）、录音列表、设置、电台信息和文字摘要。适合发到论坛或提交问题报告。不包含凭据和文件夹路径。
-Recordings list	录音列表
-Snapshot of the spectrum and waterfall	频谱和瀑布图快照
-Place (optional, shown in the caption)	地点（可选，显示在说明中）
-Save snapshot...	保存快照…
-A PNG of what the spectrum and waterfall show now, with frequency, mode, time and the OnAir version in a caption.	当前频谱和瀑布图的 PNG，说明中含频率、模式、时间和 OnAir 版本。
-Copy caption	复制说明
-Copied: paste it with the picture	已复制：与图片一起粘贴
-Nothing to save: no waterfall yet	没有可保存的内容：还没有瀑布图
-Sound cue: locked	提示音：已锁定
-A short rising tone when a decoder locks. Off by default. Follows Mute and quiet hours.	解码器锁定时播放一声短促的升调。默认关闭。遵循静音和安静时段。
-Sound cue: lost lock	提示音：失锁
-A short falling tone when a decoder that was locked loses lock. Off by default.	已锁定的解码器失锁时播放一声短促的降调。默认关闭。
-Sound cue: signal found	提示音：发现信号
-Two short high beeps when the scanner finds a signal. Off by default.	扫描器发现信号时发出两声短促的高音。默认关闭。
-Sound cue: pass ended	提示音：过境结束
-Three falling tones when a tracked satellite pass ends. Off by default.	跟踪的卫星过境结束时播放三声降调。默认关闭。
-Sound cue volume (%)	提示音音量（%）
-How loud the cue tones are, as a share of the program volume.	提示音的响度，占程序音量的比例。
-DAB picture	DAB 图片
-Double-click: the picture in a window of its own	双击：在独立窗口中显示图片
-Auto opens every carrier that transmits. Use Listen to hear a carrier you see. Guide: docs/AIRBAND-AUTO.md	Auto 会自动打开每个正在发射的载波。用 Listen 可以收听看到的载波。指南：docs/AIRBAND-AUTO.md
-Spectrum detail: normal	频谱细节：标准
-Spectrum detail: fine	频谱细节：精细
-Spectrum detail: finest	频谱细节：最精细
-How finely the narrowband spectrum and waterfall are resolved: fine has half the bin width of normal, finest a quarter, so CW and digital carriers stand out and close stations separate. Costs a little more CPU, and the lock restarts when you change it.	窄带频谱和瀑布图的分辨精细程度：精细的频点宽度是标准的一半，最精细为四分之一，因此 CW 和数字载波更突出，相近的电台也能分开。会多占一点 CPU，更改后锁定会重新开始。
-Put back	放回主窗口
 
 # X40 interference-hunting and measurement tools
 Noise locator: impulse rate, repetition, level	噪声定位：脉冲频率、重复特征与电平
@@ -11305,22 +11267,51 @@ AFSK tone tuner for 1200 baud packet (Bell 202, APRS, AX.25) on FM: for each bur
 Tx stability: key-up step, settling, drift, offset	发射机频率稳定度：按键频移、稳定时间、漂移与频偏
 Transmitter frequency stability meter for one channel: for every transmission of a second or more the frequency at the start and at the end, the key-up step, the settling time, the drift in Hz per second and the mean offset in Hz and ppm, to see a transmitter warm up and drift. Best with a carrier, a tone or a quiet transmission (speech skews single readings). Simulated signals only	发射机频率稳定度测量：监测一个信道内持续至少 1 秒的每次发射，比较发射开始和结束时的频率，记录按下 PTT 时的频率跳变、稳定所需时间、每秒频漂，以及平均频偏（Hz 和 ppm）。适合观察发射机预热过程、温漂和频率稳定性，可用于手持台、车载台、中继台及信号源测试。建议使用连续载波或测试音；语音会使单次测量产生偏差。当前仅支持模拟信号。
 PAPR: crest factor and CCDF against Gaussian	PAPR 测量：峰均比及与高斯分布的 CCDF 对比
-Crest factor meter: the distribution of the instantaneous power of the captured signal against its mean: crest factor, and the levels exceeded 10, 1, 0.1 and 0.01 percent of the time (CCDF), with Gaussian theory beside them (3.6, 6.6, 8.4, 9.6 dB) to tell OFDM or multi-carrier (Gaussian), single-carrier PSK, constant-envelope FM or FSK, clipped or impulsive signals. Includes the radio's own noise and limits. Simulated signals only	峰均功率比（PAPR/CCDF）测量：比较信号瞬时功率与平均功率，计算峰均比，并统计信号功率超过不同门限（10%、1%、0.1%、0.01% 时间）的概率分布（CCDF），同时与高斯噪声理论值对照。可用于观察 OFDM/多载波信号、单载波 PSK、恒包络 FM/FSK，以及削顶或脉冲信号的功率特征；结果也会包含接收机自身噪声和动态范围限制。常见于 Wi-Fi、LTE、5G 等多载波信号分析。当前仅支持模拟信号。
+Crest factor meter: the distribution of the instantaneous power of the captured signal against its mean: crest factor, and the levels exceeded 10, 1, 0.1 and 0.01 % of the time (CCDF), with Gaussian theory beside them (3.6, 6.6, 8.4, 9.6 dB) to tell OFDM or multi-carrier (Gaussian), single-carrier PSK, constant-envelope FM or FSK, clipped or impulsive signals. Includes the radio's own noise and limits. Simulated signals only	峰均功率比（PAPR/CCDF）测量：比较信号瞬时功率与平均功率，计算峰均比，并统计信号功率超过不同门限（10%、1%、0.1%、0.01% 时间）的概率分布（CCDF），同时与高斯噪声理论值对照。可用于观察 OFDM/多载波信号、单载波 PSK、恒包络 FM/FSK，以及削顶或脉冲信号的功率特征；结果也会包含接收机自身噪声和动态范围限制。常见于 Wi-Fi、LTE、5G 等多载波信号分析。当前仅支持模拟信号。
 Occupied bandwidth: 99 %, x dB, centre, adjacent power	占用带宽：99% 带宽、指定 dB 带宽、中心频率与邻道功率
-Occupied bandwidth meter (ITU-R SM.328): for the strongest signal of a wide capture, the 99 percent occupied bandwidth, the bandwidths at 3, 6, 20 and 26 dB below the peak, the centre against the tuned frequency, the signal to noise ratio and the adjacent and alternate power (dB under the signal, bands as wide as the signal at 1.25 and 2.5 bandwidths). What arrives at this radio, noise and neighbours included. Simulated signals only	占用带宽测量：针对宽带采集中的最强信号，测量 99% 占用带宽、峰值以下 3/6/20/26 dB 处的带宽、相对于调谐频率的中心偏移、信噪比，以及邻道和交替信道功率。测量结果反映当前接收机实际收到的信号，包含噪声和邻近信号的影响。适合检查发射机频谱占用、带外扩展和邻道干扰，适用于 FM、数字通信及其他无线发射信号。当前仅支持模拟信号。
+Occupied bandwidth meter (ITU-R SM.328): for the strongest signal of a wide capture, the 99 % occupied bandwidth, the bandwidths at 3, 6, 20 and 26 dB below the peak, the centre against the tuned frequency, the signal to noise ratio and the adjacent and alternate power (dB under the signal, bands as wide as the signal at 1.25 and 2.5 bandwidths). What arrives at this radio, noise and neighbours included. Simulated signals only	占用带宽测量：针对宽带采集中的最强信号，测量 99% 占用带宽、峰值以下 3/6/20/26 dB 处的带宽、相对于调谐频率的中心偏移、信噪比，以及邻道和交替信道功率。测量结果反映当前接收机实际收到的信号，包含噪声和邻近信号的影响。适合检查发射机频谱占用、带外扩展和邻道干扰，适用于 FM、数字通信及其他无线发射信号。当前仅支持模拟信号。
 Glitches: dropped samples, zero runs, repeats, level steps	数据流异常：丢样、连续零值、重复样本与电平突变
 SDR stream glitch detector, for debugging a radio link or a driver: dropped and repeated samples (a phase step of the strongest steady tone, with the number of samples), runs of zero samples, a block sent twice, and level steps of 1 dB or more (an AGC or gain change), each with its time. A drop cannot be seen without a steady tone 20 dB over the noise. Simulated signals only	SDR 数据流异常检测：用于排查无线电链路或驱动问题，检测丢失样本、重复样本、连续零值、重复发送的数据块，以及 1 dB 或以上的电平突变，并记录发生时间。丢样检测需要存在一个比噪声高约 20 dB 的稳定载波，否则难以从样本中识别相位跳变。适合排查 USB 带宽不足、缓存溢出、驱动异常或 AGC/增益突变等问题，适用于各类 SDR 接收频段。当前仅支持模拟信号。
-
-# KAAL protocols
-KAAL: digital voice with a station beacon, receive and transmit	数字语音与电台信标，支持收发
-KAAL: a 10 kHz wide digital voice and station-identity link (16 kbit/s voice codec, 16-QAM with LDPC, a sweep signature and a beacon side channel). Receive plays the speech and shows the last beacon (callsign, grid, position, power, text); transmit takes a microphone or a WAV file, to a radio or an IQ file	KAAL 数字语音与电台身份链路：带宽约 10 kHz，采用 16 kbit/s 语音编码、16-QAM 调制和 LDPC 前向纠错，并带有扫频特征及信标侧信道。接收时播放语音并显示最近收到的信标信息，包括呼号、网格定位、位置、功率和文本；发射时可使用麦克风或 WAV 文件，通过电台发射或输出为 IQ 文件。协议未规定固定工作频段，实际频段应根据链路带宽、设备能力及当地频率规划确定。
-KAVB: KAAL video link, 1-2 MHz wide (no video decoder in this build)	KAAL 系列数字视频链路，带宽 1–2 MHz（当前版本不支持视频解码）
-KAVB: the video mode of the KAAL family, 1 to 2 MHz wide (700 to 1400 ksym/s single carrier, 16-QAM and 64-QAM with LDPC, a sweep signature, video, audio and data packets in FEC groups). Receive finds the frames and lists the packets with the link numbers and a constellation, counts the payload bytes and can save them to a file; there is no AV1 or Opus decoder in this build, so no picture or sound is shown. Transmit sends a file of bytes or a synthetic test stream, to a radio or an IQ file	KAAL 系列的视频传输模式，带宽为 1–2 MHz，采用 700–1400 ksym/s 单载波、16-QAM 或 64-QAM 调制及 LDPC 前向纠错，并将视频、音频和数据包组织在 FEC 数据组中。接收端可识别帧结构，列出数据包、链路编号和星座图，统计有效载荷字节数并保存数据；当前版本没有集成 AV1 视频和 Opus 音频解码器，因此不会显示图像或播放声音。发射端可发送字节文件或合成测试数据流，通过电台发射或输出为 IQ 文件。协议未指定固定工作频段，需为 1–2 MHz 带宽预留足够频谱，并遵守当地频率使用规定。
-KAIT: pictures in 10 s bursts, receive and transmit	分层数字图像传输，10 秒突发收发
-KAIT: a 1080p picture in a 10 s burst, 190 kHz wide, coded in layers (a coarse picture first in the most robust coding, then more detail): the picture a receiver shows is what its link decodes, from an outline at -12 dB to the full picture above 8 dB. Receive shows the picture growing layer by layer with the callsign and the link numbers; transmit takes a PNG or PPM picture (or a demo picture), to a radio or an IQ file	KAIT 图像传输模式：在约 10 秒的突发传输中发送一张最高 1080p 的图像，带宽约 190 kHz。采用分层编码，先以更稳健的编码传输粗略轮廓，再逐层补充图像细节；接收端显示的清晰度取决于当前链路能够解出的层级，信号条件较弱时可能只能恢复轮廓，信号较好时才能还原完整图像。接收时会逐层显示图像，并附带呼号和链路编号；发射时可输入 PNG、PPM 图像或演示图片，通过电台发射或输出为 IQ 文件。协议未规定固定工作频段，实际频段需满足约 190 kHz 的带宽需求及当地频率规划。
-KAPP: KAAL packet data, 100 kHz wide	KAAL 系列分组数据通信，带宽 100 kHz
-KAPP: the packet mode of the KAAL family, 100 kHz wide (80 ksym/s, BPSK to 1024-QAM with LDPC, bursts with selective repeat). Receive lists the messages that arrive whole with the profile, SNR, counts and a constellation; it only listens and sends no acknowledgement. Transmit sends a text or a file one-way, repeated, to a radio or an IQ file	KAAL 系列分组数据模式：带宽约 100 kHz，符号率约 80 ksym/s，支持从 BPSK 到 1024-QAM 的调制方式，并采用 LDPC 前向纠错和选择性重复突发传输。接收端会列出完整收到的消息、所用配置、信噪比、统计信息和星座图；接收端仅监听，不发送确认应答。发射端可将文本或文件单向重复发送，通过电台发射或输出为 IQ 文件。协议未指定固定工作频段，实际频段应根据 100 kHz 带宽需求和当地频率规划确定。
-KAFT: KAAL file transfer, 200 kHz to 1 MHz wide	KAAL 系列文件传输，带宽 200 kHz–1 MHz
-KAFT: the file transfer mode of the KAAL family, 200 kHz, 500 kHz or 1 MHz wide (ten profiles from BPSK 1/4 to 1024-QAM 9/10, LDPC blocks with CRC-32, a hash check of the whole file). Receive follows the transfer and saves each verified file to a folder you choose; it only listens and sends no reply. Transmit sends a file one-way, repeated, to a radio or an IQ file	KAAL 系列文件传输模式：可选择 200 kHz、500 kHz 或 1 MHz 带宽，提供十种传输配置，范围从 BPSK 1/4 到 1024-QAM 9/10。采用 LDPC 编码块、CRC-32 校验以及整文件哈希校验。接收端跟踪文件传输过程，并将校验通过的文件保存到指定文件夹；接收端仅监听，不发送应答。发射端以单向重复发送的方式传输文件，可通过电台发射或输出为 IQ 文件。协议未指定固定工作频段，实际频段需满足所选带宽及当地频率规划。
-KAWS: HF weak-signal chat and beacons, 2.4 kHz	短波弱信号文本通信与信标，带宽 2.4 kHz
-KAWS: the HF weak-signal chat and beacon mode of the KAAL family, 2.4 kHz wide (eight profiles from chirp spread spectrum for the weakest signals to OFDM, LDPC blocks with CRC-16, a woven-lattice preamble, 15 s to 120 s UTC slots). Receive lists the chat messages and beacons that arrive, with the profile, SNR estimate and the preamble indicator, from upper-sideband audio; it only listens and sends no acknowledgement. Transmit sends a chat message or a beacon one-way, repeated, to a radio or an IQ file. The slots come from the computer clock, which must be UTC-accurate. KAWS is simulation-only: it has never been on the air, and the voice profiles need a speech codec that you install	KAAL 系列短波弱信号文本通信与信标模式，带宽约 2.4 kHz，提供八种配置，涵盖适用于极弱信号的啁啾扩频和 OFDM。采用 LDPC 编码块与 CRC-16 校验，并使用编织格状前导码；UTC 时隙长度为 15–120 秒。接收端通过上边带音频接收文本消息和信标，并显示传输配置、信噪比估算值及前导码检测状态；接收端仅监听，不发送确认应答。发射端可单向重复发送文本消息或信标，通过电台发射或输出为 IQ 文件。时隙由计算机时钟决定，因此系统时间必须准确同步至 UTC。注意：KAWS 目前仅用于仿真，尚未进行过真实空中通信；语音配置还需要用户自行安装语音编解码器。
+DVB-T2 / DVB-T, detected automatically	DVB-T2 / DVB-T 数字地面电视，自动识别
+DVB-T2 and DVB-T, automatic (Europe, Middle East, Africa, Asia, Australia)	DVB-T2 和 DVB-T 自动识别（欧洲、中东、非洲、亚洲及澳大利亚）
+Finds out which TV standard the channel carries (DVB-T, DVB-T2, DVB-C, DVB-S/S2, ISDB-T, ATSC 1.0 / 3.0, DTMB, analogue) and its parameters, then switches the receiver on	自动识别频道所使用的电视制式（DVB-T、DVB-T2、DVB-C、DVB-S/S2、ISDB-T、ATSC 1.0 / 3.0、DTMB 或模拟电视）及其参数，并切换到相应接收机
+TV, automatic: the standard and its parameters are measured from the signal	电视制式自动识别：根据接收信号测量制式及其参数
+ATSC 8-VSB, 6 MHz channel (the DVB-only settings are off)	ATSC 8-VSB，6 MHz 信道（仅适用于 DVB 的设置已关闭）
+ATSC 1.0, 8-VSB (US, Canada, Mexico, South Korea)	ATSC 1.0，8-VSB 调制（美国、加拿大、墨西哥及韩国）
+ATSC 3.0 (NextGen TV), 6 MHz channel, ROUTE services	ATSC 3.0（NextGen TV），6 MHz 信道，支持 ROUTE 服务
+ATSC 3.0, NextGen TV	ATSC 3.0 下一代数字电视（NextGen TV）
+ISDB-T (Japan, Brazil and most of South America; 8 MHz channels in the Maldives), 6, 7 or 8 MHz channel, 13 segments	ISDB-T（日本、巴西及南美大部分地区；马尔代夫使用 8 MHz 信道），支持 6、7 或 8 MHz 信道及 13 段传输
+ISDB-T (Japan, Brazil, South America)	ISDB-T（日本、巴西及南美地区）
+ISDB-TSB (ARIB STD-B29) narrow-band digital sound and data broadcasting: one or three segments, detected from the TMCC; the one-segment receiver also takes the one-seg service of an ISDB-T channel. Three-segment signals with DQPSK segments are unreliable (10-25 % of packets lost). Simulated signals only so far	ISDB-TSB（ARIB STD-B29）窄带数字声音与数据广播：支持 1 段或 3 段传输，并从 TMCC 检测配置；单段接收机也可接收 ISDB-T 信道中的 One-Seg 服务。采用 DQPSK 的三段信号目前可靠性较低，丢包率约为 10–25%。目前仅使用合成信号进行测试。
+ISDB-TSB: Japanese narrow-band broadcasting of one or three ISDB-T segments (430 kHz or 1.3 MHz). Tune the centre of the band, 2 Msps	ISDB-TSB：日本 ISDB-T 窄带广播，采用 1 段或 3 段传输（约 430 kHz 或 1.3 MHz）。请调谐至信道中心，采样率设为 2 Msps
+DVB-S, DVB-S2 and DVB-S2X satellite TV (L-band IF through an LNB)	DVB-S、DVB-S2 和 DVB-S2X 卫星电视（通过 LNB 接收 L 波段中频信号）
+DVB-S / S2 / S2X satellite television, needs a dish and an LNB	DVB-S / S2 / S2X 卫星电视，需要卫星天线和 LNB（低噪声降频器）
+DVB-NIP (ETSI TS 103 876): native IP over a DVB-S2 satellite carrier, GSE-Lite with IP multicast inside. Reads the announcement channel (network and service information, DVB-I service lists, the multicast gateway configuration) and receives the files of the sessions it names, which you can save. Receive only. Not covered: ROUTE sessions, IPv6 multicast, compressed headers, content protection, playing the DASH services. Simulated signals only	DVB-NIP（ETSI TS 103 876）：通过 DVB-S2 卫星载波传输原生 IP 数据，使用承载 IP 多播数据的 GSE-Lite。可读取公告信道中的网络信息、服务信息、DVB-I 服务列表及多播网关配置，并接收相关会话中的文件供用户保存。仅接收。目前不支持 ROUTE 会话、IPv6 多播、压缩头、内容保护及 DASH 服务播放；目前仅使用合成信号进行测试。
+DVB-NIP: internet data over DVB-S2, service lists and files (receive only; simulated only)	DVB-NIP：通过 DVB-S2 接收 IP 数据、服务列表和文件（仅接收；仅经合成信号测试）
+Satellite, IP	卫星 IP 数据接收
+Television streamed over the internet: add an M3U / M3U8 playlist (a web address or a file) or open one stream address (HLS, MPEG-TS over HTTP, UDP or RTP, also multicast); channel list with logos, groups, search and favourites, programme guide (XMLTV), and the same player as the antenna TV: volume, subtitles, audio track, full screen, recording. No radio is needed. OnAir comes with no channels and plays no DRM protected streams	通过互联网接收电视节目：可添加 M3U / M3U8 播放列表（网址或本地文件），也可直接打开单个流地址（支持 HLS、HTTP 上的 MPEG-TS、UDP、RTP 及多播）。提供带台标的频道列表、分组、搜索、收藏和 XMLTV 电子节目指南，并使用与天线电视相同的播放器，支持音量、字幕、音轨、全屏和录制。无需连接无线电设备。OnAir 不附带任何频道，也不播放受 DRM 保护的流。
+Internet TV: playlists and stream addresses (HLS, MPEG-TS, UDP, RTP), no radio needed	网络电视：支持播放列表及 HLS、MPEG-TS、UDP、RTP 网络流，无需连接 SDR
+TV satellite beacon decoder: the narrow carrier of a geostationary satellite (a Ku or Ka band beacon through an LNB), found anywhere in the capture and followed in frequency and level (C/N0, offset, drift per minute), the other narrow lines and a second reference carrier listed with their spacing. A phase-modulated beacon is demodulated too: the telemetry tones are found, the BPSK bits recovered at the detected bit rate, and the frame length, frame start and the bits that never change learned from the repetition; frames are listed in hex, their words classified (constants, counters, a clock, a checksum, commutated words, samples) and shown in a decoded view that can be exported as CSV or JSON; the satellite is estimated from the frequency against a table of published beacons. The frame layout of a given satellite is not decoded. Needs a radio that sees the beacon (an LNB and a dish, 2 Msps or more)	卫星电视信标接收与分析：在整个采集带宽内搜索地球同步卫星的窄带载波（通过 LNB 接收 Ku 或 Ka 波段信标），持续跟踪载波频率和电平，测量 C/N0、频偏及每分钟漂移量，并显示其他窄带谱线和参考载波之间的频率间隔。对于采用相位调制的信标，还可解调遥测音调、按检测到的比特率恢复 BPSK 数据，并通过重复帧学习帧长度、帧起始位置及固定比特。帧以十六进制显示，数据字可分类为常量、计数器、时钟、校验和、交织字及采样值，并可导出为 CSV 或 JSON。程序会根据已公布的信标频率表估算卫星，但不会解析特定卫星的帧结构。需要能够接收该信标的无线电设备、LNB 和卫星天线，采样率至少 2 Msps。
+TV sat beacon decoder: carrier level, offset and drift, with telemetry frames and a decoded view when the beacon carries data	卫星电视信标解码：监测载波电平、频偏和漂移；信标携带数据时可查看遥测帧及解码结果
+DTMB / DTMB-A digital TV (China, Hong Kong, Cuba), 8 or 6 MHz channel	DTMB / DTMB-A 数字电视（中国、香港及古巴），支持 8 MHz 或 6 MHz 信道
+DTMB digital terrestrial television (China, Hong Kong, Macau, Cuba, Pakistan)	DTMB 地面数字电视（中国、香港、澳门、古巴及巴基斯坦）
+ISDB-S, Japanese BS satellite television (12 GHz through an LNB): 28.86 Msym/s, BPSK / QPSK / TC8PSK slots, TMCC, Reed-Solomon; needs a radio that samples 39 Msps or more	ISDB-S 日本 BS 卫星电视（通过 LNB 接收 12 GHz 信号）：符号率 28.86 Msym/s，采用 BPSK / QPSK / TC8PSK 时隙、TMCC 信令及 Reed-Solomon 纠错；接收设备采样率需达到 39 Msps 或更高
+ISDB-S, BS satellite TV of Japan (ARIB STD-B20), clear streams only	ISDB-S 日本 BS 卫星电视（ARIB STD-B20），仅支持未加密节目流
+DVB-SH (ETSI EN 302 583) mobile TV in the OFDM form SH-A: 1K / 2K / 4K / 8K, QPSK or 16-QAM (also hierarchical), the 3GPP2 turbo code and the long time interleaver, parameters from the TPS, channel width found automatically (5, 8, 7, 6, 1.7 MHz); and the TDM satellite form SH-B (QPSK, 8PSK, 16APSK, symbol rate found from the standard's table). Simulated signals only so far	DVB-SH（ETSI EN 302 583）移动电视：支持 OFDM 形式 SH-A（1K / 2K / 4K / 8K 载波、QPSK 或 16-QAM，也支持分层调制），采用 3GPP2 Turbo 纠错码和长时间交织，并从 TPS 中读取参数、自动识别信道带宽（5、8、7、6 或 1.7 MHz）；还支持 TDM 卫星形式 SH-B（QPSK、8PSK、16APSK，符号率根据标准表确定）。目前仅使用合成信号进行测试。
+DVB-SH: satellite and terrestrial mobile TV (S band 2170 - 2200 MHz, also UHF and L band), OFDM and TDM forms	DVB-SH 卫星与地面移动电视（S 波段 2170–2200 MHz，亦涉及 UHF 和 L 波段），支持 OFDM / TDM 两种形式
+DVB-C2 cable TV (EN 302 769): 4K OFDM, guard interval 1/64 or 1/128, the L1 signalling, Data Slice Types 1 and 2, 16 to 4096-QAM with 16K and 64K LDPC, transport streams and GSE (IP); needs a cable feed. Simulated signals only so far	DVB-C2 有线电视（EN 302 769）：采用 4K OFDM，保护间隔为 1/64 或 1/128，支持 L1 信令、数据切片类型 1 和 2、16 至 4096-QAM、16K / 64K LDPC 纠错，以及传输流和 GSE（IP）输出；需要接入有线电视线路。目前仅使用合成信号进行测试。
+DVB-C2 second generation digital cable television (OFDM), needs the cable network as the input (not an antenna)	DVB-C2 第二代有线数字电视，采用 OFDM 调制，需要接入有线电视网络，不能使用普通天线
+DVB-C cable TV (EN 300 429 / J.83 annex A and C): 16 to 256-QAM, symbol rate measured or set; needs a cable feed	DVB-C 有线电视（EN 300 429 / J.83 附录 A 和 C）：支持 16 至 256-QAM，符号率可自动测量或手动设置；需要接入有线电视线路
+DVB-C digital cable television, needs the cable network as the input (not an antenna)	DVB-C 有线数字电视，需要接入有线电视网络，不能使用普通天线
+Analogue TV: PAL, SECAM and NTSC with FM, NICAM-728 or A2 stereo sound	模拟电视：支持 PAL、SECAM、NTSC 制式，以及 FM、NICAM-728 或 A2 立体声伴音
+Analogue television (PAL, SECAM, NTSC)	PAL / SECAM / NTSC 模拟电视制式
+Analog FPV video links (drones, 5.8 GHz bands A, B, E, F, R, L and 1.2 GHz): scan the channels, watch the picture live, record it	模拟 FPV 图传（无人机，5.8 GHz A、B、E、F、R、L 频段及 1.2 GHz）：支持频道扫描、实时画面显示和录制
+Analog FPV video (frequency modulated PAL / NTSC, 5.8 GHz bands A / B / E / F / Raceband / Low race and 1.2 GHz): every channel with its level, a scan that tunes to the strongest transmitter, the live picture with its sound subcarrier (6.0 / 6.5 MHz), snapshots and a recording as numbered pictures. The on-screen display of the flight controller is part of the picture, not decoded. Needs a radio with 20 Msps (a HackRF)	模拟 FPV 图传：接收采用 FM 调制的 PAL / NTSC 图像，覆盖 5.8 GHz A / B / E / F / Raceband / Low Race 及 1.2 GHz 频段。可显示各频道电平、扫描并自动调谐至最强发射源、实时查看图像及其伴音副载波（6.0 / 6.5 MHz），并支持截图和按编号保存图像。飞控 OSD 属于图像画面的一部分，不会被单独解码。需要采样率达到 20 Msps 的无线电设备（例如 HackRF）。
+MAC television (D2-MAC, D-MAC): the 1980s-90s European satellite TV, FM, about 27 MHz wide (20 Msps sees most of it)	MAC 电视（D2-MAC、D-MAC）：欧洲 20 世纪 80 至 90 年代使用的卫星电视制式，采用 FM 调制，带宽约 27 MHz（20 Msps 可覆盖其大部分信号）
+MAC/packet satellite TV: picture, 4:3 / 16:9, channel name, digital sound, EuroCrypt detected	MAC / 分组式卫星电视：支持图像显示、4:3 / 16:9 画面比例、频道名称和数字伴音，并可检测 EuroCrypt 加密标识
+Japanese Hi-Vision analogue HDTV (1990s satellite)	日本 Hi-Vision 模拟高清电视（20 世纪 90 年代卫星广播）
+MUSE Hi-Vision: the 1125-line 16:9 analogue HDTV of the Japanese BS satellites, FM, about 27 MHz wide; picture only, the sound is not decoded	MUSE Hi-Vision 日本 BS 卫星模拟高清电视：1125 行、16:9 画幅、FM 调制，带宽约 27 MHz；仅支持图像解码，不支持伴音解码
+MUSE, 16:9 picture	MUSE 模拟高清电视，16:9 画面
+CMMB mobile multimedia broadcasting (China, GY/T 220.1-2006): the broadcast channel of the Chinese mobile TV standard, 8 MHz channel; the transport stream comes out of the receiver	CMMB 中国移动多媒体广播（GY/T 220.1-2006）：中国移动电视标准的广播信道，带宽 8 MHz，接收机输出 MPEG 传输流
+CMMB, the Chinese mobile multimedia broadcasting channel (GY/T 220.1-2006): beacon, OFDM, RS and LDPC, transport stream out	CMMB 中国移动多媒体广播（GY/T 220.1-2006）：支持信标跟踪、OFDM 解调、RS / LDPC 纠错，并输出传输流
+China, mobile TV	中国移动多媒体广播（CMMB）
