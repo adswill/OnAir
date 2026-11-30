@@ -6340,3 +6340,153 @@ Tune (like SDR++)	Ayarla (SDR++ gibi)
 Press to tune there and drag to keep tuning (Shift or Ctrl: fine steps). Drag the frequency scale, right- or middle-drag, or turn the wheel over the scale to pan.	Orada ayarlamak için basın ve ayarlamayı sürdürmek için sürükleyin (Shift ya da Ctrl: ince adımlar). Frekans ölçeğini sürükleyin, sağ ya da orta tuşla sürükleyin ya da kaydırmak için ölçeğin üzerinde tekerleği çevirin.
 Pan (old OnAir)	Kaydır (eski OnAir)
 Spectrum click (a pan past the band retunes the radio)	Spektrum tıklaması (banttan öteye kaydırma radyoyu yeniden ayarlar)
+Retune radio	Radyoyu yeniden ayarla
+Move the radio to the clicked frequency (the usual behaviour)	Radyoyu tıklanan frekansa taşır (olağan davranış)
+Decode offset only	Yalnızca çözme kayması
+Keep the radio centre fixed and shift the decoder to the clicked frequency (avoid moving the LO / DC spike)	Radyo merkezini sabit tutar ve çözücüyü tıklanan frekansa kaydırır (LO / DC tepesini taşımaktan kaçınır)
+Dragging moves the tuned frequency instead	Sürüklemek bunun yerine ayarlanan frekansı taşır
+Off: dragging past the band moves the radio and the view, the tuned frequency stays. On: the tuned frequency travels with the radio.	Kapalı: bandın ötesine sürüklemek radyoyu ve görünümü taşır, ayarlanan frekans yerinde kalır. Açık: ayarlanan frekans radyoyla birlikte hareket eder.
+Decode shift %+.1f kHz	Çözme kayması %+.1f kHz
+Centre decode	Merkez çözme
+Per Hz (the noise floor stays put when the FFT size changes)	Hz başına (FFT boyutu değiştiğinde gürültü tabanı yerinde kalır)
+Levels as power per hertz: a bigger FFT splits the noise into narrower bins, which per bin reads lower; per Hz the floor stays where it is. Off: per FFT bin, as before.	Seviyeler hertz başına güç olarak: daha büyük bir FFT gürültüyü daha dar kutulara böler, bu da kutu başına daha düşük okunur; Hz başına taban olduğu yerde kalır. Kapalı: önceki gibi FFT kutusu başına.
+The demodulator bandwidth is wider than the recording: no room to move the tune box.	Demodülatör bant genişliği kayıttan geniş: ayar kutusunu taşımak için yer yok.
+The tune box stops at the edge of the recorded band (the passband must stay inside it).	Ayar kutusu kaydedilen bandın kenarında durur (geçiş bandı içinde kalmalı).
+The passband touches the edge of the recorded band.	Geçiş bandı kaydedilen bandın kenarına değiyor.
+the mode's own step	modun kendi adımı
+Waterfall paused: scroll back through the rows	Şelale duraklatıldı: satırlarda geriye kaydırın
+power (dBm/Hz)	güç (dBm/Hz)
+power (dBm/bin)	güç (dBm/kutu)
+power (dBFS/Hz)	güç (dBFS/Hz)
+RBW	RBW
+bin	kutu
+Spectrum###specbtn	Spektrum###specbtn
+Share this channel...	Bu kanalı paylaş...
+Adds this channel from your last scan to the public list. You see exactly what is sent first.	Son taramanızdaki bu kanalı herkese açık listeye ekler. Önce tam olarak neyin gönderileceğini görürsünüz.
+Add a marker here	Buraya bir işaretçi ekle
+Remove this marker	Bu işaretçiyi kaldır
+Clear all markers	Tüm işaretçileri temizle
+Waterfall colour range (automatic, on the noise floor). Drag to move it, scroll to widen or narrow it.	Şelale renk aralığı (otomatik, gürültü tabanında). Taşımak için sürükleyin, genişletmek ya da daraltmak için kaydırın.
+Waterfall colour range. Drag to move it, scroll to widen or narrow it, double click for automatic.	Şelale renk aralığı. Taşımak için sürükleyin, genişletmek ya da daraltmak için kaydırın, otomatik için çift tıklayın.
+Paused###wfbtn	Duraklatıldı###wfbtn
+Waterfall###wfbtn	Şelale###wfbtn
+Performance	Performans
+OpenGL runs in software here (%s): the processor draws every frame, beside the receiver.	OpenGL burada yazılım olarak çalışıyor (%s): işlemci, alıcının yanında her kareyi çizer.
+Use low-power drawing	Düşük güçlü çizimi kullan
+Keep full drawing	Tam çizimi koru
+View > Low-power drawing changes it later.	Sonradan Görünüm > Düşük güçlü çizim ile değiştirilir.
+Low-power drawing	Düşük güçlü çizim
+Set by ONAIR_LOW_POWER_DRAW or --low-power-draw for this run.	Bu çalıştırma için ONAIR_LOW_POWER_DRAW ya da --low-power-draw ile ayarlandı.
+Ghost: compare with an earlier spectrum	Hayalet: önceki bir spektrumla karşılaştır
+Draws a stored earlier spectrum faintly behind the live line and shades the signals that are new since then	Kaydedilmiş önceki bir spektrumu canlı çizginin arkasına soluk çizer ve o zamandan beri yeni olan sinyalleri gölgelendirir
+Save snapshot now	Şimdi anlık görüntü kaydet
+snapshot saved	anlık görüntü kaydedildi
+nothing to save: start the receiver first	kaydedilecek bir şey yok: önce alıcıyı başlatın
+Advanced##ghostadv	Gelişmiş##ghostadv
+Compare with	Karşılaştır
+Highlight new signals	Yeni sinyalleri vurgula
+New above (dB)	Üstündeki yeni (dB)
+Auto snapshot every (h, 0 = off)	Her seferinde otomatik anlık görüntü (sa, 0 = kapalı)
+Keep the newest	En yenisini tut
+No spectrum yet: start a receiver	Henüz spektrum yok: bir alıcı başlatın
+Frozen (Space)	Donduruldu (Boşluk)
+Waterfall: 3D view, colour map, intensity range, speed and pause	Şelale: 3B görünüm, renk haritası, yoğunluk aralığı, hız ve duraklatma
+Reset view	Görünümü sıfırla
+Back to the flat spectrum and waterfall (the waterfall history is kept)	Düz spektrum ve şelaleye döner (şelale geçmişi korunur)
+Camera back to the chosen angle and zoom (double click does the same)	Kamera seçilen açıya ve yakınlaştırmaya döner (çift tıklama aynısını yapar)
+The history as a landscape: drag to orbit, Shift or right drag to pan, wheel to zoom, Ctrl+wheel for the height, click to tune	Geçmiş bir manzara olarak: yörüngede dönmek için sürükleyin, kaydırmak için Shift ya da sağ tuşla sürükleyin, yakınlaştırmak için tekerlek, yükseklik için Ctrl+tekerlek, ayarlamak için tıklayın
+Reset view##wf3dpop	Görünümü sıfırla##wf3dpop
+Freeze	Dondur
+Rows	Satırlar
+How many rows of the history stand in the landscape (beyond 512 they build up while the view is open)	Manzarada geçmişin kaç satırı durur (512'nin üzerinde görünüm açıkken birikir)
+Height	Yükseklik
+Smooth	Yumuşak
+Peak ridge	Tepe sırtı
+Shading	Gölgelendirme
+areas	alanlar
+polygon points	çokgen noktaları
+GOES-N / O / P LRIT (BPSK 293.883 ksym/s): the older series, now retired or stored; recordings and spare satellites.	GOES-N / O / P LRIT (BPSK 293,883 ksym/s): eski seri, şimdi emekli ya da depolanmış; kayıtlar ve yedek uydular.
+GOES-16 / 18 / 19 HRIT and EMWIN (BPSK 927 ksym/s). Point a dish (about 1 m, or a grid antenna) at the satellite with an LNA and a 1.7 GHz filter at the feed; the signal is far below the noise of a plain antenna.	GOES-16 / 18 / 19 HRIT ve EMWIN (BPSK 927 ksym/s). Besleme noktasında bir LNA ve 1,7 GHz filtreyle bir anteni (yaklaşık 1 m ya da ızgara anten) uyduya çevirin; sinyal sade bir antenin gürültüsünün çok altındadır.
+GOES-R HRIT, 927 ksym/s	GOES-R HRIT, 927 ksym/s
+GOES-N/O/P LRIT, 293.883 ksym/s	GOES-N/O/P LRIT, 293,883 ksym/s
+Both links carry the same CCSDS frames and LRIT files; only the symbol rate and the frequency differ.	İki bağlantı da aynı CCSDS çerçevelerini ve LRIT dosyalarını taşır; yalnızca sembol hızı ve frekans farklıdır.
+No platform rows found: use address, name, lat, lon, agency.	Platform satırı bulunamadı: adres, ad, enlem, boylam, kurum kullanın.
+Loaded %zu platform names (%zu rows skipped).	%zu platform adı yüklendi (%zu satır atlandı).
+Appends every message to hrdcp.csv in the data folder, also when nobody watches the screen.	Her iletiyi veri klasöründeki hrdcp.csv dosyasına ekler; ekranı kimse izlemese de.
+No message yet. Tune 402.3 MHz (the HRDCP part of the Meteosat regional band, 402.2 to 402.435 MHz) with 0.25 Msps or more: platforms send in their assigned time slots, once every few minutes to once an hour.	Henüz ileti yok. 0,25 Msps veya daha fazlasıyla 402,3 MHz'e ayarlayın (Meteosat bölgesel bandının HRDCP kısmı, 402,2 ila 402,435 MHz): platformlar atanmış zaman dilimlerinde, birkaç dakikada bir ya da saatte bir gönderir.
+Meteosat and Himawari platforms: 402.0 to 402.435 MHz, centre 402.22 MHz.	Meteosat ve Himawari platformları: 402,0 ila 402,435 MHz, merkez 402,22 MHz.
+Sequence	Sıra
+message	ileti
+sequence	sıra
+alert	uyarı
+self-timed	kendi zamanlamalı
+gzip	gzip
+compressed	sıkıştırılmış
+not compressed	sıkıştırılmamış
+health	sağlık
+check	denetim
+CRC good	CRC doğru
+CRC bad	CRC hatalı
+code frames	kod çerçeveleri
+byte errors corrected	düzeltilen bayt hataları
+binary	ikili
+bytes (hex)	baytlar (hex)
+Import names...##dcsnm	Adları içe aktar...##dcsnm
+Loads a CSV of platform names: address (8 hex digits), name, latitude, longitude, agency. The file is kept in the data folder, and the names replace the addresses.	Platform adlarından oluşan bir CSV yükler: adres (8 hex basamak), ad, enlem, boylam, kurum. Dosya veri klasöründe tutulur ve adlar adresleri değiştirir.
+Meteosat HRDCP 402.3 MHz	Meteosat HRDCP 402,3 MHz
+The HRDCP assignments lie in 402.2005 - 402.4345 MHz: 0.25 Msps around 402.3 MHz holds them all.	HRDCP atamaları 402,2005 - 402,4345 MHz arasında yer alır: 402,3 MHz çevresinde 0,25 Msps hepsini kapsar.
+Relay downlink 1679.85 MHz	Aktarıcı aşağı bağlantı 1679,85 MHz
+Meteosat / Himawari 402.22 MHz	Meteosat / Himawari 402,22 MHz
+Uplink 401.85 MHz	Yukarı bağlantı 401,85 MHz
+The satellite retransmits the uplink carriers around 1679.85 MHz: one dish hears a hemisphere of platforms. Tested on simulated signals only.	Uydu, yukarı bağlantı taşıyıcılarını 1679,85 MHz çevresinde yeniden iletir: tek bir anten platformların bir yarım küresini duyar. Yalnızca simüle sinyallerde denendi.
+Auto (from the band)	Otomatik (banttan)
+How the channel numbers are counted: NESDIS (GOES), EUMETSAT TD 16 table 11 (Meteosat), or none for Himawari (JMA publishes frequencies only). Auto uses GOES below 402.0 MHz and Meteosat from there up.	Kanal numaraları nasıl sayılır: NESDIS (GOES), EUMETSAT TD 16 tablo 11 (Meteosat) ya da Himawari için yok (JMA yalnızca frekansları yayımlar). Otomatik, 402,0 MHz'in altında GOES'u, bundan yukarısında Meteosat'ı kullanır.
+Meteosat high rate data collection platforms: a 2 s carrier, then the message at 1200 bit/s offset QPSK with a convolutional and a Reed-Solomon code and a CRC, on a 3 kHz assignment of 402.2 to 402.435 MHz. The 8-digit hex address names the platform.	Meteosat yüksek hızlı veri toplama platformları: 2 sn taşıyıcı, ardından 1200 bit/s ofsetli QPSK ile ileti; evrişimli ve Reed-Solomon kodu ve CRC ile, 402,2 ila 402,435 MHz arasında 3 kHz atamada. 8 haneli hex adres platformu adlandırır.
+The test signal is HRDCP platforms at 402.2945 and 402.3245 MHz; the noise is set as Eb/N0.	Test sinyali 402,2945 ve 402,3245 MHz'de HRDCP platformlarıdır; gürültü Eb/N0 olarak ayarlanır.
+Access flags: ACS %s, NECI %s	Erişim bayrakları: ACS %s, NECI %s
+set	ayarlı
+not set	ayarlı değil
+Cell reselection: CBQ %s, reselect offset %d dB, temporary offset %d dB, penalty time code %d	Hücre yeniden seçimi: CBQ %s, yeniden seçim ofseti %d dB, geçici ofset %d dB, ceza süresi kodu %d
+SI13: BCCH change mark %d, SI change field %d, RAC %d, SPGC CCCH support %s, priority access threshold %d, network control order %d	SI13: BCCH değişim işareti %d, SI değişim alanı %d, RAC %d, SPGC CCCH desteği %s, öncelikli erişim eşiği %d, ağ denetim düzeni %d
+GPRS cell options (octets 7 - 23): %s	GPRS hücre seçenekleri (7 - 23 oktet): %s
+SI13: GPRS mobile allocation or PBCCH present, not decoded	SI13: GPRS mobil tahsisi ya da PBCCH var, çözülmedi
+contents not decoded, raw octets:	içerik çözülmedi, ham oktetler:
+GPRS / EDGE: the cell sends SI13	GPRS / EDGE: hücre SI13 gönderir
+Band: %s	Bant: %s
+CCCH load: %llu blocks, %.0f%% paging, %.0f%% assignments, %.0f%% rejects, %.0f%% idle (message kinds only, no contents read)	CCCH yükü: %llu blok, %.0f%% çağrı, %.0f%% atamalar, %.0f%% reddetmeler, %.0f%% boşta (yalnızca ileti türleri, içerik okunmaz)
+downlink / uplink MHz (R = railway band)	aşağı / yukarı bağlantı MHz (R = demiryolu bandı)
+Extended neighbours: ARFCN list:	Genişletilmiş komşular: ARFCN listesi:
+more BCCH neighbours (SI2bis):	daha fazla BCCH komşusu (SI2bis):
+When is the band open##bandopen	Bant ne zaman açık##bandopen
+your own spots by band and UTC hour: the number is the days with spots in that hour; the tooltip has the spots and the farthest	banda ve UTC saatine göre kendi noktalarınız: sayı, o saatte nokta olan gün sayısıdır; ipucunda noktalar ve en uzak olan bulunur
+No spots yet.	Henüz nokta yok.
+My name	Adım
+My QTH	QTH'm
+Audio Hz	Ses Hz
+The middle of your signal in the audio passband. Choose a clear spot on the waterfall.	Sinyalinizin ses geçiş bandındaki orta noktası. Şelalede açık bir nokta seçin.
+Start and end tones	Başlangıç ve bitiş tonları
+Two tones at the lowest and highest tone of the signal, one second at the start and at the end, so the other station can tune you in on the waterfall.	Sinyalin en düşük ve en yüksek tonunda iki ton, başta ve sonda birer saniye; böylece öteki istasyon sizi şelalede ayarlayabilir.
+Match speed	Hızı eşle
+Your keyer follows the speed of the CW station in focus (the decoder's WPM), rounded, 5 to 45 WPM.	Anahtarınız, odaktaki CW istasyonunun hızını (çözücünün WPM değeri) yuvarlanmış olarak izler, 5 ila 45 WPM.
+Focus RX here	Burada RX odağı
+Set RX here	RX'i buraya ayarla
+ARMED: click to disarm	HAZIR: devre dışı bırakmak için tıklayın
+Arm TX	TX'i hazırla
+Nothing is sent unless this is armed. Without a licence or outside the amateur bands OnAir warns you and still sends: you are responsible.	Bu hazır değilse hiçbir şey gönderilmez. Lisans yoksa ya da amatör bantların dışındaysa OnAir sizi uyarır ve yine de gönderir: sorumluluk sizindir.
+Halt TX	TX'i durdur
+Hellschreiber is a picture: see the Hellschreiber view of the receiver.	Hellschreiber bir resimdir: alıcının Hellschreiber görünümüne bakın.
+Callsigns heard (click to work):	Duyulan çağrı işaretleri (çalışmak için tıklayın):
+RST sent	Gönderilen RST
+RST rcvd	Alınan RST
+Macros:	Makrolar:
+Sends the buffer as one transmission. Needs Arm; a missing licence or a frequency outside the amateur bands is a warning, not a lock.	Arabelleği tek bir yayın olarak gönderir. Hazırlık gerekir; eksik lisans ya da amatör bantların dışında bir frekans bir uyarıdır, kilit değildir.
+Log QSO	QSO'yu günlüğe yaz
+Edit QSO	QSO'yu düzenle
+Log a QSO	Bir QSO günlüğe yaz
+Submode	Alt mod
+Power W	Güç W
+Date (YYYYMMDD)	Tarih (YYYYAAGG)
+On (HHMMSS)	Başlangıç (SSDDSS)
+Off (HHMMSS)	Bitiş (SSDDSS)
+QTH	QTH
+QSL sent	Gönderilen QSL
