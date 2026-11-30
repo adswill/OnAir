@@ -455,6 +455,7 @@ void messageView(App& a) {
                     }
                 }
                 else ImGui::TextWrapped("%s%s%s", m.text.c_str(), m.damaged ? "  [incomplete]" : "", m.combined ? "  [combined]" : "");
+                if (m.flex && ImGui::IsItemHovered() && !dect2::flexWhereText(m).empty()) ImGui::SetTooltip("%s", dect2::flexWhereText(m).c_str());
                 if (!m.fields.empty() || m.hasPos || m.incident) {
                     std::string info;
                     for (const dect2::PagerField& f : m.fields) info += f.key + ": " + f.value + "   ";
