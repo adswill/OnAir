@@ -176,7 +176,10 @@ void P25LsmDemod::pump(std::vector<uint8_t>& out) {
 
 void P25LsmDemod::trim() {
     // drop what no later sample needs (the buffers stay small over a long stream)
-    const int64_t keepMf = (int64_t)std::floor(pos_) - 4;
+    // pos_ can end the timing loop a few samples past mfEnd (the loop checks before each step), so clamp: erasing beyond the buffer
+    // is a heap overrun
+    const int64_t mfEnd = mfBase_ + (int64_t)mf_.size();
+    const int64_t keepMf = std::min<int64_t>((int64_t)std::floor(pos_) - 4, mfEnd);
     if (keepMf - mfBase_ > 4096) {
         const size_t k = (size_t)(keepMf - mfBase_);
         mf_.erase(mf_.begin(), mf_.begin() + (std::ptrdiff_t)k);
