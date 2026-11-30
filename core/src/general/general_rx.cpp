@@ -5,6 +5,7 @@
 // squelched and played; optionally recorded to WAV, one file per transmission.
 #include "dect2/general/general_rx.h"
 #include "dect2/general/am_proc.h"
+#include "dect2/amss/amss.h"
 #include "dect2/dsp/baseband_filter.h"
 #include "dect2/audio/flac_enc.h"
 #include "dect2/audio/mp3_enc.h"
@@ -380,6 +381,7 @@ struct GeneralReceiver::Impl {
     // AM through the processor (Auto quality, or a synchronous detector chosen by hand)
     AmProcessor amp;
     std::vector<float> ampOut;
+    amss::AmssDecoder amssDec;            // AMSS (AM signalling) on the AM channel baseband
     bool useAmp() const { return cfg.demod == GenAm && !wide && adec == 1 && (cfg.amAuto || cfg.amDet > 0); }
     void ampConfig() {
         AmProcConfig c;
@@ -512,6 +514,7 @@ struct GeneralReceiver::Impl {
         if (curRate <= 0) return;
         wide = cfg.demod == GenWfm;
         demodRate = generalChannelRate(cfg.demod, cfg.width, curRate);
+        amssDec.reset(demodRate);
         adec = wide ? 1 : (int)std::lround(demodRate / kGeneralAudioRate);
         const double pass = wide ? 115000.0 : adec > 1 ? 0.5417 * demodRate : 26000.0;
         dec.configure(curRate, pass, demodRate * (wide ? 1.0 : 2.0));
@@ -553,7 +556,7 @@ struct GeneralReceiver::Impl {
     }
 
     void clearState() {
-        nco.reset(); dec.reset(); rs.reset();
+        nco.reset(); dec.reset(); rs.reset(); amssDec.reset(demodRate);
         std::fill(hist.begin(), hist.end(), cf32(0, 0)); hpos = 0;
         acc.assign(kNoiseN, 0.0); accN = 0; fbuf.clear(); noisePsd = -1; noisePsdIn = -1;
         prev = cf32(0, 0); pllPh = 0; pllW = 0; pllWeak = false; car = 0; env = 0; carInit = false; bfoPh = 0; samReset(); nbMean = -1; nbHold = 0; nbG1 = nbG2 = nbFill = cf32(0, 0);
@@ -796,6 +799,7 @@ struct GeneralReceiver::Impl {
             t.amActive = true; t.amLocked = s.locked; t.amCarrierHz = (float)s.carrierHz; t.amBandwidthHz = s.bandwidthHz; t.amSnrDb = s.snrDb;
             t.amDetector = s.detector; t.amNrDb = s.nrDb; t.amStatus = s.text;
         }
+        if (cfg.demod == GenAm) { const amss::AmssStatus a = amssDec.status(); t.amssLock = a.locked; t.amssServiceId = (int)a.serviceId; t.amssLabel = a.label; }
         t.squelchDb = !cfg.sqOn ? -200 : cfg.sqAuto ? (noisePow > 0 ? t.noiseDb + 6 : -200) : cfg.sqDb;
         t.state = !built || lvl < 0 ? 0 : open ? 2 : 1;
         if (fmN) { cfo = fmSum / fmN; fmSum = 0; fmN = 0; }
@@ -988,6 +992,7 @@ void GeneralReceiver::feed(const cf32* x, size_t n) {
     m.aud.clear(); m.dryAud.clear(); m.iqBlk.clear(); m.wAud.clear(); m.wDry.clear();
     m.ampOut.clear();
     if (m.useAmp()) m.amp.process(m.base.data(), m.base.size(), m.ampOut);
+    if (m.cfg.demod == GenAm) m.amssDec.feed(m.base.data(), m.base.size());
     const int T = (int)m.taps.size();
     for (const cf32 v : m.base) {
         m.hist[(size_t)m.hpos] = v; m.hist[(size_t)(m.hpos + T)] = v;
