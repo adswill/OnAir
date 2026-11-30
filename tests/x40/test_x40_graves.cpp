@@ -3,6 +3,7 @@
 
 // GRAVES carrier and meteor echoes: carrier offset and drift, echo Doppler and strength, noise; noise alone and a carrier alone give no echo.
 #include "x40_gen.h"
+#include "dect2/x40/graves_hours.h"
 using namespace x40gen; using namespace dect2;
 static int fails = 0;
 #define CHECK(c, ...) do { if (!(c)) { printf("FAIL: "); printf(__VA_ARGS__); printf("\n"); fails++; } } while (0)
@@ -24,6 +25,19 @@ int main() {
         CHECK(std::fabs(t.cfoHz - carrier) < 4.0, "carrier %.1f measured %.1f", carrier, t.cfoHz);
         // the first echo's Doppler (rows are newest first)
         if (got == 2) { const double d = atof(t.rows.back().id.c_str()); CHECK(std::fabs(d - dop) < 12.0, "dop %.0f measured %.0f", dop, d); }
+        // the Doppler-against-time plot: one point per echo, in time order
+        if (got == 2) {
+            CHECK(t.plots.size() == 1 && t.plots[0].series.size() == 1, "plot count %zu", t.plots.size());
+            if (t.plots.size() == 1 && t.plots[0].series.size() == 1) {
+                const auto& pts = t.plots[0].series[0].pts;
+                CHECK(pts.size() == 2, "plot points %zu", pts.size());
+                if (pts.size() == 2) {
+                    CHECK(std::fabs(pts[0].second - dop) < 12.0, "plot dop %.0f measured %.0f", dop, pts[0].second);
+                    CHECK(std::fabs(pts[1].second - (dop * 0.5 + 30)) < 12.0, "plot dop2 %.0f measured %.0f", dop * 0.5 + 30, pts[1].second);
+                    CHECK(pts[0].first < pts[1].first, "plot times not in order");
+                }
+            }
+        }
     }
     // sensitivity: count echoes found against echo strength over the noise (per 2.3 Hz bin), 10 echoes each
     for (double snr : {24.0, 20.0, 17.0, 14.0, 10.0}) {
@@ -41,6 +55,15 @@ int main() {
     {
         std::vector<cf32> z((size_t)(fs * 120)); addNoise(z, 1.0, 4);
         auto t = run(x40::Graves, z, fs); CHECK(t.rows.empty(), "noise only: %zu rows", t.rows.size());
+    }
+    // echoes per hour: three echoes in hour 1 give that hour's count; the 24-hour window drops older hours
+    {
+        auto h = x40::echoesPerHour({3700, 3800, 5000}, 3900);   // now is 1 h 05 min: hours 0 and 1 are in the window
+        CHECK(h.size() == 2 && h[0].first == 0 && h[0].second == 0 && h[1].first == 1 && h[1].second == 3, "one hour: %zu slots", h.size());
+        auto old = x40::echoesPerHour({100, 90000}, 25 * 3600.0);   // hour 0 falls out of the last 24 h; 90000 s is hour 25 and counts
+        CHECK(old.size() == 24 && old.front().first == 2 && old.back().first == 25 && old.back().second == 1, "window: %zu slots", old.size());
+        double total = 0; for (auto& p : old) total += p.second;
+        CHECK(total == 1, "window total %.0f (only the echo at 90000 s is in the window)", total);
     }
     printf(fails ? "x40 graves: %d FAILED\n" : "x40 graves: ok\n", fails);
     return fails ? 1 : 0;

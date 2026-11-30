@@ -5,6 +5,7 @@
 // Doppler shift for a fraction of a second to a few seconds. The carrier is the strongest steady line of the averaged spectrum (it follows the radio's
 // frequency error); an echo is a second peak near it that stands well above the noise floor in at least two spectra in a row. Receive only.
 #include "x40_int.h"
+#include "dect2/x40/graves_hours.h"
 
 namespace dect2::x40 {
 
@@ -38,7 +39,7 @@ public:
         return true;
     }
     void reset() override {
-        dec_.reset(); buf_.assign(kN, cf32(0, 0)); fillN_ = 0; avg_.assign(kN, 0.f); avgN_ = 0; ev_ = Event(); t_ = 0; frames_ = 0;
+        dec_.reset(); buf_.assign(kN, cf32(0, 0)); fillN_ = 0; avg_.assign(kN, 0.f); avgN_ = 0; ev_ = Event(); t_ = 0; frames_ = 0; dopPts_.clear(); echoT_.clear();
     }
     void feed(const cf32* x, size_t n) override {
         dec_.process(x, n, [&](cf32 a) {
@@ -58,6 +59,16 @@ public:
             t.facts.push_back({"carrier above noise", fmt("%.1f dB", carrierDb_)});
             t.facts.push_back({"echoes", fmt("%d", echoes_)});
             t.facts.push_back({"frequency resolution", fmt("%.2f Hz", binHz_)});
+        }
+        if (!dopPts_.empty()) {
+            X40Plot p; p.title = "Echo Doppler against time"; p.xLabel = "time"; p.xUnit = "s"; p.yLabel = "Doppler"; p.yUnit = "Hz";
+            X40PlotSeries sr; sr.name = "echoes"; sr.pts = dopPts_;
+            p.series.push_back(std::move(sr)); t.plots.push_back(std::move(p));
+        }
+        if (!echoT_.empty()) {
+            X40Plot h; h.title = "Echoes per hour, last 24 h"; h.xLabel = "hour"; h.xUnit = "h"; h.yLabel = "echoes"; h.yUnit = "";
+            X40PlotSeries sr; sr.name = "echoes"; sr.pts = echoesPerHour(echoT_, t_);
+            h.series.push_back(std::move(sr)); t.plots.push_back(std::move(h));
         }
     }
 private:
@@ -108,6 +119,8 @@ private:
             const double dur = ev_.frames * (kN / 2) / rate_ + (kN / 2) / rate_;
             const double drift = (ev_.lastDop - ev_.firstDop) / std::max(0.2, dur);
             echoes_++;
+            dopPts_.push_back({ev_.first, ev_.dopSum / ev_.frames});
+            echoT_.push_back(ev_.first);
             out->good(ev_.maxDb, carrierHz_);
             out->row("Meteor echo", fmt("%+.0f Hz", ev_.dopSum / ev_.frames), fmt("%.1f dB above noise, %.1f s, drift %+.0f Hz/s", ev_.maxDb, dur, drift), ev_.maxDb);
         }
@@ -116,6 +129,8 @@ private:
     Decimator dec_;
     std::vector<cf32> buf_; std::vector<float> win_, avg_;
     int fillN_ = 0, avgN_ = 0, echoes_ = 0; uint64_t frames_ = 0;
+    std::vector<std::pair<double, double>> dopPts_;   // (time s, mean Doppler Hz) of each accepted echo
+    std::vector<double> echoT_;                       // start time s of each accepted echo
     double rate_ = 1, binHz_ = 1, t_ = 0, carrierHz_ = 0; float carrierDb_ = 0; bool carrierOk_ = false;
     Event ev_;
 };
