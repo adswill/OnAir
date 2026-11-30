@@ -12,6 +12,10 @@
 
 namespace dect2 {
 
+// Off by default: the two-line comb reached 20.3 dB PSNR at 40 dB C/N (the bench needs 22) after the agreement threshold was tightened.
+// The band-pass chroma decode is used instead; set to true to try the comb.
+inline constexpr bool kAtvPalCombOn = false;
+
 // d: L(n) - L(n-2); bpD: the chroma band-pass of d; bpC: the chroma band-pass of the line; thr2: the out-of-band power the comb tolerates
 // (noise level squared terms). out[k] is the chroma estimate, and the luminance of the line is line[k] - out[k].
 inline void atvPalCombChroma(const float* d, const float* bpD, const float* bpC, size_t n, float thr2, float* out) {
