@@ -105,7 +105,7 @@ int main() {
     for (Tool t : {Tool::Frequencies, Tool::Messages, Tool::Transcripts, Tool::Map, Tool::Heard, Tool::Recordings, Tool::Scheduler, Tool::Backup})
         CHECK(ids.count((int)t) == 1, "Simple layout tool id %d missing", (int)t);
     // entries per menu, and no menu over the limit
-    const int want[kNumMenus] = {9, 15, 15, 4, 6};   // Receive, Decode, Analyse (+ Signal check), Server (the new feeds), Advanced
+    const int want[kNumMenus] = {9, 15, 14, 4, 7};   // Receive, Decode, Analyse (+ Signal check), Server (the new feeds), Advanced (+ Calibrate frequency, moved from Analyse)
     for (int m = 0; m < kNumMenus; m++) {
         CHECK(perMenu[m] == want[m], "menu %s has %d entries, want %d", menuTitle((Menu)m), perMenu[m], want[m]);
         CHECK(perMenu[m] <= kMaxMenuEntries && kMaxMenuEntries == 16, "menu %s has %d entries: no menu over 16", menuTitle((Menu)m), perMenu[m]);
@@ -116,9 +116,9 @@ int main() {
     }
     for (int s = 0; s < kNumSubMenus; s++) {
         CHECK(*subMenu(s).title, "submenu %d has no title", s);
-        CHECK(perSub[s] >= 2 && perSub[s] <= 9, "submenu %d (%s) has %d items", s, subMenu(s).title, perSub[s]);
+        CHECK(perSub[s] >= 1 && perSub[s] <= 9, "submenu %d (%s) has %d items", s, subMenu(s).title, perSub[s]);   // Station checks is 1 since 4.9 (My station only; the rest moved out)
     }
-    CHECK(perSub[0] == 3 && perSub[1] == 2 && perSub[2] == 3 && perSub[3] == 6 && perSub[4] == 2 && perSub[5] == 3 && perSub[6] == 4 && perSub[7] == 2 && perSub[8] == 8, "submenu item counts");
+    CHECK(perSub[0] == 3 && perSub[1] == 2 && perSub[2] == 3 && perSub[3] == 6 && perSub[4] == 1 && perSub[5] == 3 && perSub[6] == 4 && perSub[7] == 2 && perSub[8] == 8, "submenu item counts");
     CHECK(matchesQuery("Interference hunter", "HUNT") && matchesQuery("Map", "") && !matchesQuery("Map", "zzz"), "search");
     // Alt accelerators: one letter per top-level menu, no two the same, anything else opens nothing
     CHECK(menuForAccelerator('f') == TopMenu::File && menuForAccelerator('F') == TopMenu::File, "Alt+F opens File");
