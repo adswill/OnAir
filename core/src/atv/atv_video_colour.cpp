@@ -73,6 +73,21 @@ bool AtvVideo::Impl::stepLock(Lock& L, double tL, bool pal, double nominal, doub
     const double ampC = std::sqrt(std::max(0.0, amp * amp - L.nz));      // the size without the noise that adds to it
     L.amp += (ampC / nominal - L.amp) * (L.lines < 8 ? 0.4 : 0.1);
     L.last = b;
+    // The share of this line's burst that is signal: lines in which the noise is as big as the burst steer the loop less
+    const double wq = std::min(1.0, std::max(0.02, ampC * ampC / std::max(1e-12, ampC * ampC + L.nz)));
+    // The burst of a whole field: a quality-weighted average over about 300 lines (the two line parities apart on PAL, where the bursts swing
+    // to either side of the U axis and are folded together by mirroring about it). It stands out of the noise far below the level at which one
+    // line's burst does: this is what decides whether there is colour.
+    {
+        const int pr = (int)(curNo & 1);
+        const double a = wq / 150.0;
+        L.fe[pr] += (b - L.fe[pr]) * a;
+        const std::complex<double> m = pal ? 0.5 * (L.fe[0] - std::conj(L.fe[1])) : 0.5 * (L.fe[0] + L.fe[1]);
+        const double var = std::max(1e-12, L.nz * 0.5 * (1.0 / 150.0) / 2.0 * (0.5 + 0.5 * wq));
+        const double p2 = std::norm(m);
+        L.fz = p2 / var;
+        L.famp = std::sqrt(std::max(0.0, p2 - var)) / nominal;
+    }
     if (amp < 0.3 * nominal) return true;               // no burst on this line (or too weak to steer by)
     if (pal) { const int pr = (int)(curNo & 1); L.vacc[pr] += (b.real() - L.vacc[pr]) * 0.2; }
     double err = 0;
@@ -90,8 +105,8 @@ bool AtvVideo::Impl::stepLock(Lock& L, double tL, bool pal, double nominal, doub
     if (have) {
         while (err > kPi) err -= 2 * kPi;
         while (err < -kPi) err += 2 * kPi;
-        L.ph += alpha * err;
-        L.fsc += beta * err * (fmt.lineHz / (2 * kPi));
+        L.ph += alpha * wq * err;
+        L.fsc += beta * wq * err * (fmt.lineHz / (2 * kPi));
         L.fsc = std::min(std::max(L.fsc, L.fsc0 - 3000), L.fsc0 + 3000);
         L.err2 += (err * err - L.err2) * (L.lines < 8 ? 0.4 : 0.06);
         L.lines++;
@@ -141,10 +156,13 @@ void AtvVideo::Impl::burstAndColour(double tL, bool picture) {
         const double est = compEma + 0.5 * kPi * std::max(0.0, shiftEma) / F.burstAmp;
         compK = est > 1.12 && syncSqueeze() > 0.12 ? est : 1.0;       // a burst that is off on its own (a ghost, a beat) is not a squeezed sync
     }
-    // The burst is judged by its phase scatter as well as its size: noise alone gives a burst of about the right size with a random phase.
-    // The scatter of one line's burst against the loop is about 0.3 rad at a carrier-to-noise ratio of 20 dB.
-    if (burstEma < 0.2 || mainLock.err2 > 1.0) { if (++killCount > 12) killer = true; }
-    else if (burstEma > 0.3 && mainLock.err2 < 0.5) { killCount = 0; killer = false; }
+    // Colour is on while the burst of the field stands out of the noise: it takes over at a power ratio of 25 and is lost below 9 (a hysteresis,
+    // so that a signal near the limit does not flicker), and after 24 lines below that. The burst of a single line is judged as before only when
+    // it is strong: a strong burst with a random phase is not a colour signal.
+    const double strong = mainLock.amp * mainLock.amp > 20.0 * mainLock.nz / (F.burstAmp * F.burstAmp) ? 1.0 : 0.0;
+    if (mainLock.fz < 9.0 || (strong > 0 && mainLock.err2 > 1.0)) { if (++killCount > 24) killer = true; }
+    else if (mainLock.fz > 25.0 && (strong == 0 || mainLock.err2 < 0.5)) { killCount = 0; killer = false; }
+    if (mainLock.fz >= 9.0 && mainLock.famp > burstEma) burstEma = mainLock.famp;
     if (F.pal) vsign = mainLock.vacc[curNo & 1] >= 0 ? 1 : -1;            // V as is on the lines whose burst is at 45 degrees; the sign alternates line by line
     chromaErr = std::sqrt(mainLock.err2);
     colourLocked = mainLock.lines > 30 && !killer;
@@ -156,14 +174,20 @@ void AtvVideo::Impl::decideColour() {
     double bestErr = 1e9;
     for (size_t k = 0; k < cands.size(); k++) {
         const Lock& c = cands[k];
-        if (c.amp < 0.5 || c.lines < 50 || c.err2 > 0.4) continue;      // 0.4 rad^2: about 36 degrees rms; a loop that follows noise has more than 3
+        // A burst that is too noisy for one line to show (weak signal) is judged on the average of the lines instead: it must stand out of the
+        // noise by a wide margin (power ratio 40) and be about the size of the standard's burst. For PAL that average is folded about the U axis,
+        // so an NTSC burst does not pass as PAL.
+        const bool weakOk = c.lines >= 50 && c.fz > 40.0 && c.famp > 0.5 && c.famp < 1.6
+                            && (candKind[k] == kAtvPal || std::abs(c.fe[0] - c.fe[1]) < 0.4 * std::abs(c.fe[0] + c.fe[1]));      // NTSC: both line parities alike
+        if (!weakOk && (c.amp < 0.5 || c.lines < 50 || c.err2 > 0.4)) continue;      // 0.4 rad^2: about 36 degrees rms; a loop that follows noise has more than 3
         // A PAL loop also locks to an NTSC burst (the sum of two bursts at the same phase points anywhere it is turned to): PAL needs the
         // burst to swing to either side of the U axis on alternate lines, by about 0.7 of its size.
-        if (candKind[k] == kAtvPal) {
+        if (candKind[k] == kAtvPal && !weakOk) {
             const double nom = lines == 525 ? 0.2 : 3.0 / 14;
             if (!(c.vacc[0] * c.vacc[1] < 0 && std::min(std::fabs(c.vacc[0]), std::fabs(c.vacc[1])) > 0.3 * nom * std::min(1.0, c.amp))) continue;
         }
-        if (c.err2 < bestErr) { bestErr = c.err2; best = (int)k; }
+        const double rank = weakOk ? 1.0 / (1.0 + c.fz) : c.err2;          // the loop with the clearest burst
+        if (rank < bestErr) { bestErr = rank; best = (int)k; }
     }
     int kind = kAtvMono;
     if (best >= 0) kind = candKind[(size_t)best];
@@ -298,7 +322,7 @@ void AtvVideo::Impl::secamLine(double tL, bool havePicture) {
 void AtvVideo::Impl::designChroma() {
     bpf.clear();
     if (fmt.fscHz <= 0 && !fmt.secam) return;
-    const double fsc = fmt.secam ? kSecamBellHz : fmt.fscHz, nyq = 0.5 * fv, wing = fmt.secam ? 0.65e6 : 1.25e6;     // SECAM: the FM subcarrier fills 3.9 to 4.76 MHz
+    const double fsc = fmt.secam ? kSecamBellHz : fmt.fscHz, nyq = 0.5 * fv, wing = fmt.secam ? 0.65e6 : 1.35e6;     // SECAM: the FM subcarrier fills 3.9 to 4.76 MHz
     auto resp = [&](double f) -> std::complex<double> {
         const double af = std::fabs(f);
         const double lo = fsc - wing, hi = fsc + wing, tr = fmt.secam ? 0.5e6 : 0.9e6;
@@ -313,7 +337,9 @@ void AtvVideo::Impl::designChroma() {
     for (size_t k = 0; k < t.size(); k++) bpf[k] = (float)t[k].real();
     if (fmt.secam) return;
     zdec = std::max(1, (int)std::floor(fv / 5e6));
-    lpC = lowpass(0.9e6, std::min(2.6e6, 0.9 * fv / 2 - 0.1e6), fv, 38, 31);
+    // U and V of PAL carry 1.3 MHz; NTSC is decoded here on the U and V axes with 1.0 MHz, between the 1.3 MHz of I and the 0.5 MHz of Q
+    const double bw = fmt.pal ? 1.3e6 : 1.0e6;
+    lpC = lowpass(bw, std::min(2.8e6, 0.9 * fv / 2 - 0.1e6), fv, 38, 31);
 }
 
 } // namespace dect2
