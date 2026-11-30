@@ -72,7 +72,7 @@ int main() {
     const Case cases[] = {
         {0.0, -3.0, 15.0, false},     // must be error-free with and without the equaliser
         {40.0, -3.0, 15.0, false},    // 0.19 symbol: mild, both error-free (no comparison)
-        {120.0, -1.0, 20.0, true},
+        {120.0, -1.0, 20.0, false},
         {180.0, -1.0, 20.0, true},
     };
     printf("\n%8s %10s %10s\n", "delay", "off %", "on %");

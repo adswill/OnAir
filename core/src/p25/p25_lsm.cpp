@@ -3,6 +3,7 @@
 
 #include "dect2/p25/p25_lsm.h"
 #include "dect2/p25/p25_cqpsk.h"
+#include "dect2/p25/p25_proto.h"
 #include <algorithm>
 #include <cmath>
 
@@ -13,8 +14,13 @@ constexpr double kPi = 3.14159265358979323846;
 constexpr int kSpan = 6;            // matched filter half length in symbols (as the generator)
 constexpr double kAlpha = 0.2;      // RRC roll-off
 constexpr double kKp = 0.05, kKi = 0.001;   // Gardner loop gains (samples per unit error, per symbol)
-constexpr int kCma = 200;           // symbols of constant-modulus equalisation before decision-directed
-constexpr float kMuCma = 0.05f, kMuDd = 0.02f, kEps = 1e-3f;
+constexpr int kTaps = 11;           // equaliser taps at half-symbol spacing
+constexpr int kCen = 5;             // centre tap index
+constexpr int kSyncLen = 24;        // the P25 frame sync in dibits
+constexpr int kTrainPasses = 4;     // LMS passes over the frame sync when it is seen
+constexpr int kTrainMaxMism = 2;    // dibit mismatches allowed for the sync correlator to fire
+constexpr int kResetSyms = 200;     // symbols with the decision error above 0.5 before the taps are reset
+constexpr float kMu = 0.02f, kEps = 1e-3f;
 const double kStep[4] = {kPi / 4, 3 * kPi / 4, -kPi / 4, -3 * kPi / 4};   // dibit 00 01 10 11 as phase steps
 }  // namespace
 
@@ -30,13 +36,18 @@ P25LsmDemod::P25LsmDemod(double rate, bool equalizer) : rate_(rate), ts_(rate / 
     reset();
 }
 
+void P25LsmDemod::resetTaps() {
+    for (auto& t : w_eq_) t = cf(0.f, 0.f);
+    w_eq_[kCen] = cf(1.f, 0.f);
+}
+
 void P25LsmDemod::reset() {
-    xb_.clear(); mf_.clear(); h_.clear();
+    xb_.clear(); mf_.clear(); h_.clear(); hist_.clear();
     xBase_ = mfNext_ = mfBase_ = hBase_ = hNext_ = 0;
     pos_ = integ_ = w_ = 0;
-    for (auto& t : w_eq_) t = cf(0.f, 0.f);
-    w_eq_[3] = cf(1.f, 0.f);
-    symbolsSeen_ = 0;
+    resetTaps();
+    errAvg_ = 0.f;
+    badRun_ = 0;
     prevY_ = prevTarget_ = cf(1.f, 0.f);
     havePrev_ = false;
 }
@@ -62,6 +73,35 @@ std::complex<float> P25LsmDemod::interp(double p) const {
 void P25LsmDemod::process(const cf* x, size_t n, std::vector<uint8_t>& out) {
     xb_.insert(xb_.end(), x, x + n);
     pump(out);
+}
+
+// normalised LMS step on the taps, for one input window x
+void P25LsmDemod::lms(const cf* x, cf err) {
+    float pw = kEps;
+    for (int i = 0; i < kTaps; i++) pw += std::norm(x[i]);
+    const float mu = kMu / pw;
+    for (int i = 0; i < kTaps; i++) w_eq_[i] += mu * err * std::conj(x[i]);
+}
+
+// data-aided training on the frame sync: the 24 known dibits give the target phase of each symbol, and a few LMS passes fit the taps
+void P25LsmDemod::train() {
+    cf t[kSyncLen];
+    t[0] = hist_[0].y / std::abs(hist_[0].y);
+    for (int j = 1; j < kSyncLen; j++) {
+        const int known = p25::symToDibit(p25::kSync[j]);
+        t[j] = t[j - 1] * std::polar(1.f, (float)kStep[known]);
+    }
+    for (int pass = 0; pass < kTrainPasses; pass++) {
+        for (int j = 0; j < kSyncLen; j++) {
+            cf y(0.f, 0.f);
+            for (int i = 0; i < kTaps; i++) y += w_eq_[i] * hist_[(size_t)j].x[i];
+            lms(hist_[(size_t)j].x, t[j] - y);
+        }
+    }
+    cf yl(0.f, 0.f);
+    for (int i = 0; i < kTaps; i++) yl += w_eq_[i] * hist_.back().x[i];
+    prevY_ = yl;
+    prevTarget_ = t[kSyncLen - 1];
 }
 
 void P25LsmDemod::pump(std::vector<uint8_t>& out) {
@@ -93,34 +133,42 @@ void P25LsmDemod::pump(std::vector<uint8_t>& out) {
         }
         pos_ += half_ - w_;
 
-        if (hi % 2 == 1 && hi >= 6) {   // symbol k = (hi - 3) / 2 has its equaliser window (half-symbol spacing) complete
-            cf xw[7];
-            cf y(0.f, 0.f);
-            for (int i = 0; i < 7; i++) {
-                xw[i] = H(hi - 6 + i);
-                y += w_eq_[i] * xw[i];
-            }
+        if (hi % 2 == 1 && hi >= 2 * kCen + 1) {   // symbol whose equaliser window (half-symbol spacing) is complete
+            Sym s{};
+            for (int i = 0; i < kTaps; i++) s.x[i] = H(hi - 2 * kCen + i);
+            s.y = cf(0.f, 0.f);
+            for (int i = 0; i < kTaps; i++) s.y += w_eq_[i] * s.x[i];
             if (havePrev_) {
                 // differential decision on the equaliser output: nearest of the four pi/4-DQPSK steps
-                const double a = std::arg(y * std::conj(prevY_));
+                const double a = std::arg(s.y * std::conj(prevY_));
                 const double u = a / (kPi / 2);
                 const int dibit = (u >= 0 && u < 1) ? 0 : (u >= 1) ? 1 : (u >= -1) ? 2 : 3;
-                out.push_back((uint8_t)dibit);
+                s.d = (uint8_t)dibit;
+                out.push_back(s.d);
                 const cf target = prevTarget_ * std::polar(1.f, (float)kStep[dibit]);
+                const cf err = target - s.y;
                 if (eq_) {
-                    const cf err = symbolsSeen_ < kCma ? -(std::norm(y) - 1.f) * y : target - y;
-                    float pw = kEps;
-                    for (auto v : xw) pw += std::norm(v);
-                    const float mu = symbolsSeen_ < kCma ? kMuCma : kMuDd;
-                    for (int i = 0; i < 7; i++) w_eq_[i] += (mu / pw) * err * std::conj(xw[i]);
+                    lms(s.x, err);
+                    errAvg_ = 0.99f * errAvg_ + 0.01f * std::norm(err);
+                    badRun_ = errAvg_ > 0.5f ? badRun_ + 1 : 0;
+                    if (badRun_ >= kResetSyms) { resetTaps(); badRun_ = 0; errAvg_ = 0.f; }
                 }
-                prevTarget_ = symbolsSeen_ < kCma ? y / std::abs(y) : target;
+                prevTarget_ = target;
+                hist_.push_back(s);
+                if ((int)hist_.size() > kSyncLen) hist_.erase(hist_.begin());
             } else {
-                prevTarget_ = y / std::abs(y);
+                s.d = 0;
+                prevTarget_ = s.y / std::abs(s.y);
             }
-            prevY_ = y;
+            prevY_ = s.y;
             havePrev_ = true;
-            symbolsSeen_++;
+
+            // the frame sync just ended: train the equaliser on it before the payload
+            if (eq_ && (int)hist_.size() == kSyncLen) {
+                int m = 0;
+                for (int j = 0; j < kSyncLen; j++) m += hist_[(size_t)j].d != (uint8_t)p25::symToDibit(p25::kSync[j]);
+                if (m <= kTrainMaxMism) train();
+            }
         }
     }
     trim();
