@@ -5597,3 +5597,332 @@ Packets in %llu, out %llu, lost %llu	Pakiety przychodzące %llu, wychodzące %ll
 Directory servers	Serwery katalogowe
 UDP port (audio; control is the next one)	Port UDP (audio; sterowanie jest następne)
 Accept calls from other stations	Przyjmuj połączenia od innych stacji
+Host a conference (everyone who connects hears everyone)	Prowadź konferencję (każdy, kto się połączy, słyszy wszystkich)
+Stations at most	Stacji najwyżej
+Use the conference's own callsign (*NAME*), registered for it at echolink.org.	Użyj własnego znaku konferencji (*NAZWA*), zarejestrowanego dla niej na echolink.org.
+Proxy (relay)	Serwer pośredniczący (przekaźnik)
+For a computer whose UDP ports cannot be reached: everything goes through one TCP connection to an EchoLink proxy.	Dla komputera, do którego nie da się dotrzeć przez porty UDP: wszystko idzie jednym połączeniem TCP przez serwer pośredniczący EchoLink.
+Proxy host	Adres serwera pośredniczącego
+empty = no proxy	puste = bez serwera pośredniczącego
+Proxy port	Port serwera pośredniczącego
+empty = public proxy	puste = publiczny serwer pośredniczący
+Proxy password	Hasło serwera pośredniczącego
+Takes effect at the next log-in (Log out, then Log in).	Zadziała przy następnym logowaniu (Wyloguj, potem Zaloguj).
+VOX threshold (dBFS)	Próg VOX (dBFS)
+VOX hold (ms)	Podtrzymanie VOX (ms)
+Find sound devices	Znajdź urządzenia dźwiękowe
+Speakers	Głośniki
+IP address	Adres IP
+Connect to this address	Połącz z tym adresem
+Not an IPv4 address, or already connected.	To nie jest adres IPv4 albo już jest połączenie.
+Link to RF channel	Połączenie z kanałem radiowym
+(off by default)	(domyślnie wyłączone)
+Linking EchoLink to a radio	Łączenie EchoLink z radiem
+I understand, turn the link on	Rozumiem, włącz połączenie
+Radio audio in (its speaker)	Wejście audio radia (jego głośnik)
+Radio audio out (its microphone)	Wyjście audio radia (jego mikrofon)
+Squelch (dBFS)	Szum (dBFS)
+The radio's own VOX	Własny VOX radia
+Hamlib (CAT, RTS or DTR)	Hamlib (CAT, RTS lub DTR)
+Keying	Kluczowanie
+Hamlib model	Model Hamlib
+Port or host:port	Port lub host:port
+CAT command	Polecenie CAT
+RTS line	Linia RTS
+DTR line	Linia DTR
+PTT by	PTT przez
+Tail (ms)	Ogon (ms)
+Transmit time-out (s, 0 = none)	Limit czasu nadawania (s, 0 = brak)
+EchoLink	EchoLink
+Log in and list stations	Zaloguj się i pokaż stacje
+Log out	Wyloguj
+working...	pracuję...
+Account	Konto
+Connection	Połączenie
+RF link	Łącze radiowe
+Proxy:	Serwer pośredniczący:
+UDP ports 5198 and 5199 must reach this computer (forward them on the router) for stations to hear you, or use a proxy (Advanced).	Porty UDP 5198 i 5199 muszą docierać do tego komputera (przekieruj je w routerze), żeby stacje cię słyszały, albo użyj serwera pośredniczącego (Zaawansowane).
+connecting...	łączenie...
+Payload (hex)	Ładunek (hex)
+Observation only: this radio never transmits WiFi, never deauthenticates and never captures passwords.	Tylko obserwacja: to radio nigdy nie nadaje WiFi, nie odłącza klientów i nie przechwytuje haseł.
+networks	sieci
+clients	klienci
+Clients	Klienci
+Asked for	Żądane
+no networks yet	na razie brak sieci
+Show the strongest five	Pokaż pięć najsilniejszych
+Networks per channel (bar) and the strongest signal seen on it (dBm). Few networks on a channel = a good one to use; channels 1, 6 and 11 do not overlap.	Sieci na kanał (słupek) i najsilniejszy sygnał na nim (dBm). Mało sieci na kanale = dobry do użycia; kanały 1, 6 i 11 się nie nakładają.
+Data (hex)	Dane (hex)
+Frame (hex)	Ramka (hex)
+Every parameter of the selected radio. Changes apply with Listen (or Apply while listening).	Wszystkie parametry wybranego radia. Zmiany działają po Słuchaj (albo Zastosuj podczas słuchania).
+Baud (serial)	Baud (port szeregowy)
+Channel (0-125)	Kanał (0-125)
+Data rate	Szybkość danych
+Address width (3-5)	Szerokość adresu (3-5)
+Address (hex, first byte first)	Adres (hex, najpierw pierwszy bajt)
+Auto acknowledge	Automatyczne potwierdzenie
+Retry delay (x250 us, 0-15)	Opóźnienie ponowienia (x250 µs, 0-15)
+Retries (0-15)	Ponowienia (0-15)
+Payload length (0 = dynamic, 1-32)	Długość ładunku (0 = dynamiczna, 1-32)
+Power	Moc
+Promiscuous (find unknown addresses)	Tryb nasłuchu wszystkiego (szukaj nieznanych adresów)
+The chip is set to a 2-byte address with no CRC and the raw bytes are searched for frames by OnAir. Sees much less than the SDR mode: only frames the chip's matcher lets through.	Układ ustawiony na 2-bajtowy adres bez CRC, a OnAir szuka ramek w surowych bajtach. Widzi dużo mniej niż tryb SDR: tylko ramki, które przepuszcza dopasowanie układu.
+Channel (0 = hop)	Kanał (0 = skakanie)
+Hop time (ms)	Czas na kanale (ms)
+Channels (bit mask 37/38/39)	Kanały (maska bitowa 37/38/39)
+Active scan	Aktywne skanowanie
+Power (0-7)	Moc (0-7)
+Channel (11-26)	Kanał (11-26)
+WiFi is receive only: this radio never transmits WiFi.	WiFi tylko do odbioru: to radio nigdy nie nadaje WiFi.
+The firmware does not transmit 802.15.4 yet.	Oprogramowanie jeszcze nie nadaje 802.15.4.
+Arm	Uzbrój
+Text instead of hex	Tekst zamiast hex
+No acknowledge	Bez potwierdzenia
+Send	Wyślij
+The payload is not valid hex.	Ładunek nie jest poprawnym hex.
+sent	wysłano
+nRF24 / ESP32 radio	Radio nRF24 / ESP32
+An ESP32 board on USB (with an nRF24L01+ module for 2.4 GHz packets) as a receiver: nRF24 packets, Bluetooth LE advertising and WiFi networks. Firmware: firmware/esp32. Not yet tried on a real board.	Płytka ESP32 przez USB (z modułem nRF24L01+ dla pakietów 2,4 GHz) jako odbiornik: pakiety nRF24, reklamy Bluetooth LE i sieci WiFi. Oprogramowanie: firmware/esp32. Jeszcze nie testowane na prawdziwej płytce.
+Rescan	Skanuj ponownie
+No USB serial port found. Plug the ESP32 in (a USB-serial driver may be needed).	Nie znaleziono portu szeregowego USB. Podłącz ESP32 (może być potrzebny sterownik USB-szeregowy).
+No nRF24 module found on the SPI bus (check the wiring and the 3.3 V supply).	Nie znaleziono modułu nRF24 na magistrali SPI (sprawdź okablowanie i zasilanie 3,3 V).
+Auto, hopping	Auto, skakanie
+An ESP32 that is not joined to an access point sends ESP-NOW on channel 1 unless its program sets another; one joined to a network uses the network's channel. Auto steps through the channels.	ESP32 niepołączony z punktem dostępu wysyła ESP-NOW na kanale 1, chyba że jego program ustawi inaczej; połączony z siecią używa kanału tej sieci. Auto przechodzi po kanałach.
+Dwell	Czas postoju
+Channel 14	Kanał 14
+Japan only, 2484 MHz	Tylko Japonia, 2484 MHz
+List frames with a bad FCS	Pokaż ramki z błędnym FCS
+ESP-NOW frames whose checksum failed are listed in Messages, marked; they never count as a device	Ramki ESP-NOW z błędną sumą kontrolną są w Wiadomościach, oznaczone; nigdy nie liczą się jako urządzenie
+Forget every device and message heard so far	Zapomnij wszystkie urządzenia i wiadomości usłyszane dotąd
+start the receiver to see the ESP-NOW devices around you	uruchom odbiornik, aby zobaczyć urządzenia ESP-NOW wokół
+no ESP-NOW devices yet	na razie brak urządzeń ESP-NOW
+Put in front of every line you send ("Name: text"), as a Flipper puts its own name	Dodawaj przed każdą wysyłaną linią („Nazwa: tekst”), tak jak Flipper dodaje własną nazwę
+Encryption	Szyfrowanie
+the Flippers' password	hasło Flipperów
+key set	klucz ustawiony
+needs 64 hex digits	potrzeba 64 cyfr hex
+no key yet	na razie brak klucza
+The key as a Flipper shows it under Key > Display:	Klucz tak, jak pokazuje go Flipper w Klucz > Wyświetl:
+Send with	Wysyłaj przez
+no radio that can transmit	brak radia, które może nadawać
+TX gain	Wzmocnienie TX
+The radio's own TX gain. A Flipper in the same room needs very little; the HackRF's +14 dB amplifier stays off	Własne wzmocnienie TX radia. Flipper w tym samym pokoju potrzebuje bardzo mało; wzmacniacz +14 dB HackRF pozostaje wyłączony
+half duplex: the receiver pauses while a line is sent	półdupleks: odbiornik wstrzymuje się podczas wysyłania linii
+the receiver keeps listening while it sends	odbiornik nadal słucha podczas wysyłania
+start the receiver to hear the Flippers (you can still send)	uruchom odbiornik, aby słyszeć Flippery (nadal możesz wysyłać)
+nothing heard yet: on the Flipper open Apps > Sub-GHz > ESubGhzChat, the same frequency, and the same encryption	na razie nic nie słychać: na Flipperze otwórz Aplikacje > Sub-GHz > ESubGhzChat, ta sama częstotliwość i to samo szyfrowanie
+(encrypted)	(zaszyfrowane)
+an encrypted line this key does not open (set the Flippers' password or key above)	zaszyfrowana linia, której ten klucz nie otwiera (ustaw hasło lub klucz Flipperów powyżej)
+a repeat of an encrypted line, dropped (as a Flipper drops it)	powtórzenie zaszyfrowanej linii, odrzucone (tak jak robi to Flipper)
+type a line for the Flippers, Enter sends	wpisz linię dla Flipperów, Enter wysyła
+Connect a radio that can transmit (HackRF, PlutoSDR, LimeSDR, USRP, bladeRF)	Podłącz radio, które może nadawać (HackRF, PlutoSDR, LimeSDR, USRP, bladeRF)
+sending on	nadaje na
+ (receiver paused)	 (odbiornik wstrzymany)
+more waiting	czeka więcej
+lines go out on	linie idą na
+, encrypted (AES-256-GCM)	, zaszyfrowane (AES-256-GCM)
+, in the clear	, jawnie
+Forget the chat and the packets heard so far	Zapomnij czat i pakiety usłyszane dotąd
+Octets	Oktety
+Payload	Ładunek
+no Flipper heard yet	na razie nie słychać Flippera
+sending	wysyłanie
+paused for sending	wstrzymano na czas wysyłania
+Chat frequency	Częstotliwość czatu
+433.92 MHz is the app's default; the Flippers must all use the same frequency	433,92 MHz to domyślna w aplikacji; Flippery muszą wszystkie używać tej samej częstotliwości
+Receive only. Fleet Broadcast is a 16 channel, 75 Bd multiplex sent as 1200 Bd differential BPSK from UHF military SATCOM satellites. Channel 0 is for synchronisation; the other channels are usually random-looking, encrypted data. This screen finds the carrier, the clock and the frame and shows what each channel looks like. Nothing is decoded and nothing is decrypted.	Tylko odbiór. Fleet Broadcast to multipleks 16 kanałów po 75 Bd, nadawany jako różnicowy BPSK 1200 Bd z wojskowych satelitów UHF SATCOM. Kanał 0 służy do synchronizacji; pozostałe zwykle wyglądają na losowe, zaszyfrowane dane. Ten ekran znajduje nośną, zegar i ramkę i pokazuje, jak wygląda każdy kanał. Nic nie jest dekodowane ani odszyfrowywane.
+sync pattern (repeats)	wzorzec synchronizacji (powtarza się)
+reversals 1010...	odwrócenia 1010...
+idle (constant)	bezczynny (stały)
+random-looking, probably encrypted: not decoded	wygląda losowo, prawdopodobnie zaszyfrowany: nie dekodowany
+not enough data	za mało danych
+One row per frame, newest at the bottom, one column per channel (0 on the left); a filled cell is a 1 bit.	Jeden wiersz na ramkę, najnowszy na dole, jedna kolumna na kanał (0 po lewej); wypełniona komórka to bit 1.
+start the receiver to look for a Fleet Broadcast carrier	uruchom odbiornik, aby szukać nośnej Fleet Broadcast
+Clear##fbr	Wyczyść##fbr
+Forget the log and the symbol count	Zapomnij dziennik i liczbę symboli
+no bits yet: waiting for a BPSK carrier with a 1200 Bd clock	na razie brak bitów: czekam na nośną BPSK z zegarem 1200 Bd
+Several columns of the 16-bit frame repeat, so the frame start cannot be told. The columns are shown as they come.	Kilka kolumn 16-bitowej ramki się powtarza, więc nie da się określić początku ramki. Kolumny są pokazywane w miarę napływania.
+Bits are flowing but no column repeats yet (the sync pattern of channel 0 is not published: a repeat of 3 to 64 frames is looked for). The columns are shown as they come.	Bity płyną, ale żadna kolumna się jeszcze nie powtarza (wzorzec synchronizacji kanału 0 nie jest publikowany: szukane jest powtórzenie co 3 do 64 ramek). Kolumny są pokazywane w miarę napływania.
+Col	Kol.
+Changes	Zmiany
+Ones	Jedynki
+Last 64 bits (hex)	Ostatnie 64 bity (hex)
+Frames as 16 bit words (hex, channel 0 is the top bit, newest last)	Ramki jako słowa 16-bitowe (hex, kanał 0 to najwyższy bit, najnowsze na końcu)
+No plain text is expected here: the public description has never seen any on Fleet Broadcast. A random-looking channel is shown as hex and left alone.	Zwykłego tekstu się tu nie spodziewamy: publiczny opis nigdy nie widział go w Fleet Broadcast. Kanał wyglądający losowo jest pokazywany jako hex i zostawiony w spokoju.
+no BPSK carrier heard yet	na razie nie słychać nośnej BPSK
+listed carrier	nośna z listy
+acquisition	synchronizacja
+symbol clock	zegar symboli
+decision quality	jakość decyzji
+Last bits as received (the polarity is not published)	Ostatnie bity tak, jak odebrane (polaryzacja nie jest publikowana)
+What each part rests on:	Na czym opiera się każda część:
+Carriers 250.450, 250.550 and 250.650 MHz; 16 channel, 75 Bd multiplex; differential BPSK at 1200 Bd; channel 0 for synchronisation; the other channels usually random-looking, encrypted data, sometimes KG-84; no plain text ever seen: the description on r00t.cz (Fleet Broadcast Decoder v0.5, 2009).	Nośne 250,450, 250,550 i 250,650 MHz; multipleks 16 kanałów, 75 Bd; różnicowy BPSK 1200 Bd; kanał 0 do synchronizacji; pozostałe zwykle wyglądają na losowe, zaszyfrowane dane, czasem KG-84; nigdy nie widziano zwykłego tekstu: opis na r00t.cz (Fleet Broadcast Decoder v0.5, 2009).
+16 channels of 75 Bd make 1200 Bd: a frame is 16 bits, one bit per channel. A US Navy FLTSATCOM shore-terminal description also gives 75 bit/s subchannels sent time-division multiplexed at 1200 bit/s.	16 kanałów po 75 Bd daje 1200 Bd: ramka to 16 bitów, po jednym na kanał. Opis brzegowego terminala US Navy FLTSATCOM podaje też podkanały 75 bit/s, nadawane multipleksowo z czasem 1200 bit/s.
+The software on that page is personal-use, binary only: none of it is used. Everything here is written from the description.	Oprogramowanie na tej stronie jest do użytku osobistego, tylko binarne: nic z niego nie jest użyte. Wszystko tutaj powstało na podstawie opisu.
+Not published, so not claimed: the sync pattern of channel 0, the pulse shape, the bit polarity, any message framing inside a channel, which satellite uses which carrier. The frame start is found as the one column of the 16-bit frame that repeats (3 to 64 frames) and taken for channel 0: that is an assumption, not a check against the real sync word. Use the polarity switch if the idle channels look swapped.	Nieopublikowane, więc nie twierdzimy: wzorzec synchronizacji kanału 0, kształt impulsu, polaryzacja bitów, ramkowanie wiadomości w kanale, który satelita używa której nośnej. Początek ramki to ta kolumna 16-bitowej ramki, która się powtarza (3 do 64 ramek), i jest traktowana jako kanał 0: to założenie, a nie sprawdzenie z prawdziwym słowem synchronizacji. Użyj przełącznika polaryzacji, jeśli kanały bezczynne wyglądają na zamienione.
+Checked only on simulated signals built from the description (the test sync pattern is our own 31-bit sequence). No real recording was available. Nothing is decrypted and nothing is transmitted. Know your local rules before receiving.	Sprawdzone tylko na sygnałach symulowanych według opisu (testowy wzorzec synchronizacji to nasza własna 31-bitowa sekwencja). Nie było dostępnego prawdziwego nagrania. Nic nie jest odszyfrowywane ani nadawane. Przed odbiorem poznaj lokalne przepisy.
+Carriers (click to tune)	Nośne (kliknij, aby nastroić)
+The three Fleet Broadcast carriers listed on r00t.cz. The satellite's Doppler shift of a few kHz is searched around the tuned frequency.	Trzy nośne Fleet Broadcast podane na r00t.cz. Przesunięcie Dopplera satelity o kilka kHz jest szukane wokół nastrojonej częstotliwości.
+Invert bits##fbr	Odwróć bity##fbr
+The bit polarity is not published. Switch it when the idle channels look swapped.	Polaryzacja bitów nie jest publikowana. Przełącz ją, gdy kanały bezczynne wyglądają na zamienione.
+bearing	kierunek
+FLARM proximity	Bliskość FLARM
+Proximity alert	Alarm bliskości
+Alerts once when an aircraft enters the distance and altitude band around the receiver position (the station). Off by default.	Ostrzega raz, gdy samolot wejdzie w pas odległości i wysokości wokół pozycji odbiornika (stacji). Domyślnie wyłączone.
+distance and +/- altitude band	odległość i pas wysokości +/-
+other station	inna stacja
+outside the capture	poza zakresem przechwytywania
+Go to the strongest	Przejdź do najsilniejszej
+Moves to the strongest alternative frequency and keeps it only if the programme code (PI) is the same.	Przechodzi na najsilniejszą alternatywną częstotliwość i zostaje na niej tylko wtedy, gdy kod programu (PI) jest ten sam.
+Follow automatically	Śledź automatycznie
+When this station gets weak, moves to a stronger frequency of the same programme, as a car radio does.	Gdy ta stacja słabnie, przechodzi na mocniejszą częstotliwość tego samego programu, tak jak radio samochodowe.
+Census: every station at once	Spis: wszystkie stacje naraz
+Reads every station inside the capture at the same time, without tuning. A wider capture covers more of the band.	Odczytuje wszystkie stacje w przechwyconym zakresie naraz, bez strojenia. Szersze przechwytywanie obejmuje więcej pasma.
+Run census	Uruchom spis
+needs a capture of at least 1 MHz	wymaga przechwytywania co najmniej 1 MHz
+Antenna direction	Kierunek anteny
+Turn the antenna to a heading, type it, press Add reading. After 4 or more headings that go around the compass the best direction is shown.	Obróć antenę na kierunek, wpisz go i naciśnij Dodaj odczyt. Po 4 lub więcej kierunkach obejmujących cały kompas pokazany zostanie najlepszy kierunek.
+heading (deg)	kurs (stopnie)
+Add reading	Dodaj odczyt
+Distant stations	Odległe stacje
+Save DX log (CSV)	Zapisz dziennik DX (CSV)
+Could not copy the file into the settings folder	Nie udało się skopiować pliku do folderu ustawień
+%d files imported, %d skipped (not TMC lists or tables).	%d plików zaimportowano, %d pominięto (nie listy ani tabele TMC).
+Table %d%s. Locations from your table (%zu).	Tabela %d%s. Lokalizacje z twojej tabeli (%zu).
+, enhanced mode	, tryb rozszerzony
+Table %d%s. Locations are shown as codes: import your country's location table.	Tabela %d%s. Lokalizacje pokazano jako kody: zaimportuj tabelę lokalizacji swojego kraju.
+Your location table is number %d, the station uses table %d: the names may be wrong.	Twoja tabela lokalizacji to numer %d, stacja używa tabeli %d: nazwy mogą być błędne.
+No messages yet.	Na razie brak wiadomości.
+diversion advised	zalecany objazd
+%s; received %d min ago, expires in %d min	%s; odebrano %d min temu, wygasa za %d min
+TMC tables and log	Tabele i dziennik TMC
+Your files: %zu events, %zu locations (in %s).	Twoje pliki: %zu zdarzeń, %zu lokalizacji (w %s).
+Import file...	Importuj plik...
+An event list or a location table (CSV with ; , or tab, or a TISA .DAT file); the columns are found on their own	Lista zdarzeń albo tabela lokalizacji (CSV z ; , lub tabulatorem albo plik TISA .DAT); kolumny są rozpoznawane same
+Import folder...	Importuj folder...
+Every list and table in a folder, such as the TISA exchange files (POINTS, ROADS, SEGMENTS, NAMES, OFFSETS ...)	Każda lista i tabela w folderze, np. pliki wymiany TISA (POINTS, ROADS, SEGMENTS, NAMES, OFFSETS ...)
+Remove all	Usuń wszystkie
+The TMC files were removed from the settings folder.	Pliki TMC usunięto z folderu ustawień.
+Event language	Język zdarzeń
+Write a log (CSV and text)	Zapisuj dziennik (CSV i tekst)
+Log file...	Plik dziennika...
+No log file set: choose one and every new message is written to it.	Nie ustawiono pliku dziennika: wybierz go, a każda nowa wiadomość będzie do niego zapisywana.
+Logging to %s.csv and .txt	Zapis do %s.csv i .txt
+Now playing	Teraz gra
+Text (eRT)	Tekst (eRT)
+Type and flags	Typ i flagi
+music	muzyka
+speech	mowa
+On a weak station the stereo part carries most of the hiss: Auto mixes it down towards mono as the signal gets weaker. Pick Stereo below to keep full stereo.	Na słabej stacji część stereo niesie większość szumu: Auto zmniejsza ją w stronę mono w miarę słabnięcia sygnału. Wybierz Stereo poniżej, aby zachować pełne stereo.
+Subcarriers	Podnośne
+RDS2 text	Tekst RDS2
+Listen to	Słuchaj
+the programme	programu
+Multipath	Wielościeżkowość
+echo found, equaliser on	wykryto echo, equalizer włączony
+RDS details	Szczegóły RDS
+Programme type name	Nazwa typu programu
+Station clock	Zegar stacji
+Country code (ECC)	Kod kraju (ECC)
+Programme item	Element programu
+Other network	Inna sieć
+Data applications	Aplikacje danych
+Blocks	Bloki
+Played (RadioText+ songs)##fmpl	Odtwarzane (utwory RadioText+)##fmpl
+Combines the two fields of an interlaced picture. Keeps more detail, but moving objects may show comb-like edges.	Łączy dwa pola obrazu przeplatanego. Zachowuje więcej szczegółów, ale poruszające się obiekty mogą mieć krawędzie w grzebień.
+Displays each field in turn and fills its missing lines from neighbouring lines. Motion looks smoother, but vertical detail is reduced.	Wyświetla kolejno każde pole i uzupełnia brakujące linie z sąsiednich. Ruch wygląda płynniej, ale szczegóły pionowe są mniejsze.
+Aspect	Proporcje
+The shape of the picture on screen. 16:9 stretches an anamorphic 16:9 picture back to its width. Auto follows the wide screen signalling when the video carries it, else 4:3.	Kształt obrazu na ekranie. 16:9 rozciąga obraz anamorficzny 16:9 do pełnej szerokości. Auto podąża za sygnalizacją szerokiego ekranu, gdy wideo ją zawiera, w przeciwnym razie 4:3.
+Repeater downlink	Łącze w dół przekaźnika
+Repeater uplink	Łącze w górę przekaźnika
+no positions yet (GPS in the slow data)	na razie brak pozycji (GPS w wolnych danych)
+GPS	GPS
+GPS bytes after the fields	Bajty GPS po polach
+Hex	Hex
+New picture	Nowy obraz
+Steps through the memories marked 'Include in the memory scan' in this demodulator and stops while the squelch is open. A memory that needs another mode hands the scan to the Scanner window.	Przechodzi po pamięciach oznaczonych „Uwzględnij w skanowaniu pamięci” w tym demodulatorze i zatrzymuje się, gdy squelch jest otwarty. Pamięć wymagająca innego trybu przekazuje skanowanie do okna Skanera.
+Scan this band	Skanuj to pasmo
+Steps through the band the VFO is in, from the band plan, at its channel spacing.	Przechodzi po paśmie, w którym jest VFO, według planu pasm, z jego odstępem kanałów.
+The VFO is not inside a band of the active band plan.	VFO nie leży w paśmie aktywnego planu pasm.
+Lock out	Zablokuj
+Skips this frequency from now on (a memory keeps the lockout) and moves on.	Od teraz pomija tę częstotliwość (pamięć zachowuje blokadę) i przechodzi dalej.
+Make priority	Ustaw priorytet
+Marks this memory as the priority channel (one at a time): it is looked at every few seconds while the scan runs.	Oznacza tę pamięć jako kanał priorytetowy (tylko jeden naraz): jest sprawdzany co kilka sekund podczas skanowania.
+Resume delay: how long after the squelch closes the scan stays before moving on.	Opóźnienie wznowienia: jak długo po zamknięciu squelcha skanowanie zostaje, zanim przejdzie dalej.
+Squelch is off: the scan will not stop.	Squelch jest wyłączony: skanowanie się nie zatrzyma.
+FFT size: bins in the spectrum. More is finer but costs more CPU; Auto follows the sample rate.	Rozmiar FFT: liczba binów widma. Więcej to dokładniej, ale więcej obciąża procesor; Auto dopasowuje się do szybkości próbkowania.
+averaging off	uśrednianie wyłączone
+averaging %.2f s	uśrednianie %.2f s
+Time constant of the averaged spectrum line: longer is calmer	Stała czasowa uśrednionej linii widma: dłuższa oznacza spokojniej
+waterfall: max speed	wodospad: maks. szybkość
+waterfall: %g rows/s	wodospad: %g wierszy/s
+max (a row a frame)	maks. (wiersz na klatkę)
+%g rows/s (CW, fast)	%g wierszy/s (CW, szybko)
+%g rows/s	%g wierszy/s
+Waterfall speed. Slower rows hold a longer time in the picture; the Waterfall corner button has every rate, the detail and the export.	Szybkość wodospadu. Wolniejsze wiersze dłużej zostają na obrazie; przycisk w rogu Wodospadu ma wszystkie szybkości, szczegóły i eksport.
+4.0 General layout	Układ 4.0
+Off: the General receiver goes back to the layout of 3.9 (the Listen tab). The same switch is in its Listen tab.	Wyłączone: odbiornik Ogólny wraca do układu 3.9 (karta Słuchaj). Ten sam przełącznik jest na jego karcie Słuchaj.
+Output device and levels: the speaker settings button above	Wyjście audio i poziomy: przycisk ustawień głośników powyżej
+Bookmarks	Zakładki
+Signals	Sygnały
+MORE  receiver details, history, memories, second mode	WIĘCEJ  szczegóły odbiornika, historia, pamięci, drugi tryb
+Bandwidth lines use the free space beside each name and fade at neighbouring labels. Hover a name for its full bandwidth.	Linie szerokości wykorzystują wolne miejsce obok każdej nazwy i zanikają przy sąsiednich etykietach. Najedź na nazwę, aby zobaczyć pełną szerokość.
+Bandwidth: %s	Szerokość: %s
+Identify: on###idbtn	Identyfikuj: wł.###idbtn
+Identify###idbtn	Identyfikuj###idbtn
+channel filter %d kHz	filtr kanału %d kHz
+drag to change the channel filter (%s)	przeciągnij, aby zmienić filtr kanału (%s)
+%.4f MHz  (step %s%s)	%.4f MHz  (krok %s%s)
+, fine	, dokładnie
+row from 	wiersz z 
+ ago	 temu
+click to decode %.4f MHz (radio centre stays)	kliknij, aby dekodować %.4f MHz (środek radia zostaje)
+click to centre the radio on %.4f MHz	kliknij, aby wycentrować radio na %.4f MHz
+drag to tune, Shift for fine steps; drag the scale or right-drag to pan	przeciągnij, aby nastroić; Shift dla kroków dokładnych; przeciągnij skalę lub prawym przyciskiem, aby przesuwać widok
+The width is measured from the spectrum of the channel (7.56 MHz of signal on an 8 MHz channel, 5.67 MHz on a 6 MHz one).	Szerokość mierzona jest z widma kanału (7,56 MHz sygnału na kanale 8 MHz, 5,67 MHz na 6 MHz).
+Found: %.0f MHz	Znaleziono: %.0f MHz
+A receiver set to the wrong width finds nothing: leave it on Automatic unless the channel plan says otherwise.	Odbiornik ustawiony na złą szerokość niczego nie znajdzie: zostaw Automatyczną, chyba że plan kanałów mówi inaczej.
+Whole span: on###widebtn	Cały zakres: wł.###widebtn
+Whole span###widebtn	Cały zakres###widebtn
+The limit of decoders is reached: the weakest carriers are not decoded. Each decoder uses CPU.	Osiągnięto limit dekoderów: najsłabsze nośne nie są dekodowane. Każdy dekoder obciąża procesor.
+Whole span: on###mtvbtn	Cały zakres: wł.###mtvbtn
+Whole span###mtvbtn	Cały zakres###mtvbtn
+capture at least %g MHz for two %g MHz channels	przechwytuj co najmniej %g MHz dla dwóch kanałów po %g MHz
+capture at least 3 MHz: DVB-S/S2 transponders are found in the spectrum	przechwytuj co najmniej 3 MHz: transpondery DVB-S/S2 są szukane w widmie
+Each receiver uses CPU. The default is 3 on a computer with 8 cores or more, 2 on a smaller one. The strongest signals are decoded first.	Każdy odbiornik obciąża procesor. Domyślnie 3 na komputerze z 8 rdzeniami lub więcej, 2 na mniejszym. Najsilniejsze sygnały są dekodowane pierwsze.
+Notch (follows the tuning). The spectrum shows the signal after the notch, so a carrier under it reads low here.	Notch (podąża za strojeniem). Widmo pokazuje sygnał po notchu, więc nośna pod nim wygląda tu na słabszą.
+Notch (stays at this RF frequency). The spectrum shows the signal after the notch, so a carrier under it reads low here.	Notch (zostaje na tej częstotliwości RF). Widmo pokazuje sygnał po notchu, więc nośna pod nim wygląda tu na słabszą.
+Zoom	Powiększ
+Frequency zoom (top = narrowest view, down to about 1 kHz)	Powiększenie częstotliwości (góra = najwęższy widok, w dół do około 1 kHz)
+Max	Maks.
+Top of the dB range (higher = more vertical stretch)	Górna granica zakresu dB (wyższa = większe rozciągnięcie w pionie)
+Min	Min.
+Bottom of the dB range (raises or lowers the trace on screen)	Dolna granica zakresu dB (podnosi lub obniża linię na ekranie)
+Keep the spectrum and waterfall ranges on the noise floor of the view (click again to stop following; moving Min or Max stops it too)	Ustaw zakresy widma i wodospadu na poziomie szumu widoku (kliknij ponownie, aby przestać podążać; przesunięcie Min lub Maks. też to zatrzymuje)
+The waterfall's colours. Navy heat (the default) and Blue green keep the noise floor dark with its texture; the auto range puts the floor where each palette reads best.	Kolory wodospadu. Granatowy (domyślny) i Niebiesko-zielony trzymają poziom szumu ciemno z jego fakturą; auto zakres ustawia poziom tam, gdzie każda paleta wygląda najlepiej.
+Reads the same with the common colour blindnesses	Czytelne przy najczęstszych daltonizmach
+Start from	Zacznij od
+Add a stop	Dodaj punkt
+Reset spectrum	Resetuj widmo
+Restore the default spectrum and waterfall levels and the usual half-and-half split (does not change panel layout)	Przywróć domyślne poziomy widma i wodospadu oraz zwykły podział po połowie (nie zmienia układu paneli)
+Brightness	Jasność
+Moves every level up or down the colour scale (double click: 0)	Przesuwa każdy poziom w górę lub w dół skali kolorów (podwójne kliknięcie: 0)
+Spreads the levels apart (above 1) or together (below 1) around the middle (double click: 1)	Rozsuwa poziomy (powyżej 1) lub zbliża je (poniżej 1) względem środka (podwójne kliknięcie: 1)
+Gamma	Gamma
+Colour intensity	Intensywność kolorów
+Reset levels	Resetuj poziomy
+Smooth noise (2D low-pass)	Wygładź szum (dolnoprzepustowy 2D)
+Softens the speckle of the noise: each point is averaged with its neighbours across and in time. Off by default: it also softens the weakest narrow signals.	Łagodzi ziarno szumu: każdy punkt jest uśredniany z sąsiadami w poziomie i w czasie. Domyślnie wyłączone: zmiękcza też najsłabsze wąskie sygnały.
+Auto: under the floor	Auto: pod poziomem
+How far under the noise floor the colours start: more lifts the noise into brighter colours (the floor is followed over about 2 s; double click: the look's value)	Jak daleko pod poziomem szumu zaczynają się kolory: więcej podnosi szum do jaśniejszych kolorów (poziom śledzony przez około 2 s; podwójne kliknięcie: wartość wyglądu)
+Auto: range	Auto: zakres
+How many dB the colours span from their start: a signal this far over the start is at the hot end (double click: the look's value)	Ile dB obejmują kolory od swojego początku: sygnał tyle ponad początkiem jest na gorącym końcu (podwójne kliknięcie: wartość wyglądu)
+Each mode keeps its own colours	Każdy tryb zachowuje własne kolory
+The colour map chosen in a mode comes back the next time that mode is chosen	Mapa kolorów wybrana w trybie wraca przy następnym wyborze tego trybu
+Custom gradient	Własny gradient
+Detail (columns across the band)	Szczegółowość (kolumny w paśmie)
+Standard	Standardowa
+Finer columns keep narrow signals sharp when zoomed in (NFM, SSB, DMR, TETRA). Up to 64k columns (32 MB); never more than the FFT has bins.	Drobniejsze kolumny zachowują ostre wąskie sygnały przy powiększeniu (NFM, SSB, DMR, TETRA). Do 64k kolumn (32 MB); nigdy więcej niż binów FFT.
+Now %d columns: the FFT has %zu bins. A bigger FFT size (Spectrum menu) gives more.	Teraz %d kolumn: FFT ma %zu binów. Większy rozmiar FFT (menu Widmo) daje więcej.
+Fast (Morse / CW)	Szybka (Morse / CW)
+CW / fast	CW / szybka
