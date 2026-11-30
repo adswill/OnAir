@@ -377,6 +377,7 @@ void detail(App& a) {
         ImGui::TextDisabled(tr("UTRA FDD carriers: %d, T-Reselection %d s"), (int)c.utraFdd.size(), c.tReselUtraSec);
         for (const std::string& l : c.utraFdd) ImGui::TextDisabled("%s", l.c_str());
         if (c.tddCarriers > 0) ImGui::TextDisabled(tr("UTRA TDD carriers: %d"), c.tddCarriers);
+    }
     if (c.hasSib7) {   // SIB7: GERAN reselection, the ARFCN list of each carrier group (ARFCN values per TS 45.005)
         ImGui::TextDisabled(tr("GERAN reselection: %d s"), c.tReselGeran);
         for (const auto& g : c.geran) {
@@ -385,6 +386,7 @@ void detail(App& a) {
             const std::string prio = g.cellReselPrio >= 0 ? std::to_string(g.cellReselPrio) : std::string("-");
             ImGui::TextDisabled(tr("GERAN %s ARFCN %s (prio %s, Qrxlevmin %d dBm)"), g.band ? "PCS1900" : "DCS1800", list.c_str(), prio.c_str(), g.qRxLevMinDbm);
         }
+    }
     if (c.hasSib13 && !c.mbms.empty()) {   // SIB13: MBSFN (MBMS) areas, raw schedule values as in 36.331 (periods in radio frames)
         ImGui::Text(tr("MBMS areas: %d"), (int)c.mbms.size());
         for (const auto& a : c.mbms)

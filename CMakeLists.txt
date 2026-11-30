@@ -332,7 +332,6 @@ list(APPEND DECT2_MODES pactor)   # PACTOR-I monitor (family 203): core/src/pact
   list(APPEND DECT2_MODES winlink)   # Winlink email (3.9, docs/WINLINK-3.9.md): B2F, LZHUF, AX.25 / ARDOP links, Telnet off by default: core/src/winlink, app/winlink, tests/winlink
   list(APPEND DECT2_MODES smart5)   # 3.9 smart features for broadcast, TV, satellites, GNSS and science (docs/SMART5-*-3.9.md): core/src/smart5, tests/smart5
 target_sources(dect2core PRIVATE core/src/tv/mheg_render.cpp core/src/tv/ts_proto_rs.cpp core/src/common/text_charset_rs.cpp core/src/tv/dvb_text.cpp core/src/tv/dvb_text_rs.cpp core/src/tv/teletext_rs.cpp core/src/tv/dvbsub_rs.cpp core/src/tv/epg.cpp core/src/tv/subtitle_export.cpp core/src/tv/recorder.cpp core/src/tv/timeshift.cpp core/src/tv/playback.cpp core/src/tv/dsmcc.cpp core/src/tv/mheg.cpp core/src/tv/mheg_engine.cpp core/src/tv/rcs.cpp core/src/tv/si_tables.cpp core/src/tv/ts_data.cpp core/src/tv/hd_pair.cpp) # MPEG-TS parsing layer (C++ or the Rust crate onair_ts) and the TV recorder (guide, schedule, timeshift, playback) (C++ or the Rust crate onair_ts)
-target_sources(dect2core PRIVATE core/src/tv/mheg_render.cpp core/src/tv/ts_proto_rs.cpp core/src/common/text_charset_rs.cpp core/src/tv/dvb_text.cpp core/src/tv/dvb_text_rs.cpp core/src/tv/teletext_rs.cpp core/src/tv/dvbsub_rs.cpp core/src/tv/epg.cpp core/src/tv/subtitle_export.cpp core/src/tv/recorder.cpp core/src/tv/timeshift.cpp core/src/tv/playback.cpp core/src/tv/dsmcc.cpp core/src/tv/mheg.cpp core/src/tv/rcs.cpp core/src/tv/si_tables.cpp core/src/tv/ts_data.cpp core/src/tv/hd_pair.cpp) # MPEG-TS parsing layer (C++ or the Rust crate onair_ts) and the TV recorder (guide, schedule, timeshift, playback) (C++ or the Rust crate onair_ts)
 target_sources(dect2core PRIVATE core/src/tv/iptv_parse.cpp core/src/tv/iptv_http.cpp core/src/tv/iptv_stream.cpp core/src/tv/iptv_mode.cpp)   # Internet TV (IPTV): playlists, guide, HTTP(S)/HLS/UDP reader (docs/IPTV.md)
 target_sources(dect2core PRIVATE core/src/fec/fec_proto.cpp core/src/fec/fec_proto_rs.cpp)   # Reed-Solomon (DVB-T, ATSC, DAB), DVB-T2 BCH and the LDPC tables (the Rust crate onair_fec), the K = 7 Viterbi decoder (C++)
 target_sources(dect2core PRIVATE core/src/tv/ttx_font.cpp)   # the teletext dot-matrix font: a character cell as rectangles
@@ -1201,8 +1200,8 @@ if(DECT2_BUILD_TESTS)
   add_executable(test_nit_rows tests/ease/test_nit_rows.cpp core/src/ease/nit.cpp core/src/tv/si_tables.cpp)   # the NIT consumer of DVB-S and DVB-C
   target_include_directories(test_nit_rows PRIVATE core/include)
   add_test(NAME nit_rows COMMAND test_nit_rows)
-  add_executable(test_gap_dvbt tests/tv/test_gap_dvbt.cpp core/src/tv/si_tables.cpp)   # data gap: T2 delivery cells and the following-event title of other-transport EIT
-  target_include_directories(test_gap_dvbt PRIVATE core/include)
+  add_executable(test_gap_dvbt tests/tv/test_gap_dvbt.cpp)   # data gap: T2 delivery cells and the following-event title of other-transport EIT
+  target_link_libraries(test_gap_dvbt PRIVATE dect2core)
   add_test(NAME gap_dvbt COMMAND test_gap_dvbt)
   add_executable(test_w4_dvbssu tests/tv/test_w4_dvbssu.cpp)   # PMT CA descriptors, system software update selector and UNT header (pmt_ca_ssu.h)
   target_include_directories(test_w4_dvbssu PRIVATE core/include)

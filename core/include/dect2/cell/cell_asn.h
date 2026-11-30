@@ -138,8 +138,6 @@ struct LteBcch {
     LteSib1 sib1;
     bool has2 = false, has3 = false, has4 = false, has5 = false, has6 = false;
     LteSib2 sib2; LteSib3 sib3; LteSib4 sib4; LteSib5 sib5; LteSib6 sib6;
-    bool has2 = false, has3 = false, has4 = false, has5 = false;
-    LteSib2 sib2; LteSib3 sib3; LteSib4 sib4; LteSib5 sib5;
     LteSib7 sib7; bool has7 = false;
     bool has13 = false; LteSib13 sib13;
     std::vector<int> sibsSeen;        // SIB numbers in an SI message (also those not read)
