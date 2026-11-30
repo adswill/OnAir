@@ -214,3 +214,51 @@ fn meshtastic_reaction_back_route_neighbours_and_licence() {
     let d = meshtastic::parse_data(&info).unwrap();
     assert!(meshtastic::decode_port(&d, &c).detail.as_bytes().ends_with(b", licensed"));
 }
+
+#[test]
+fn environment_map_report_and_nodeinfo_fields() {
+    let c = meshtastic::Ctx { from: 1, to: 2, hop_start: 3, hop_limit: 3, packet_id: 1 };
+    let pay = |port: u8, p: &[u8]| {
+        let mut v = vec![0x08, port, 0x12, p.len() as u8];
+        v.extend_from_slice(p);
+        meshtastic::decode_port(&meshtastic::parse_data(&v).unwrap(), &c)
+    };
+    // Environment (telemetry.proto EnvironmentMetrics, field 3): temperature 21.5, humidity 40, pressure 1013, then IAQ 50 (7), lux 120 (9),
+    // wind direction 270 (13), wind speed 3.5 (14), gust 5.0 (16) and rain in the last hour 0.5 mm (19)
+    let mut e = vec![0x0D];
+    e.extend_from_slice(&21.5f32.to_le_bytes());
+    e.push(0x15);
+    e.extend_from_slice(&40.0f32.to_le_bytes());
+    e.push(0x1D);
+    e.extend_from_slice(&1013.0f32.to_le_bytes());
+    e.extend_from_slice(&[0x38, 50, 0x4D]);
+    e.extend_from_slice(&120.0f32.to_le_bytes());
+    e.extend_from_slice(&[0x68, 0x8E, 0x02, 0x75]);
+    e.extend_from_slice(&3.5f32.to_le_bytes());
+    e.extend_from_slice(&[0x85, 0x01]);
+    e.extend_from_slice(&5.0f32.to_le_bytes());
+    e.extend_from_slice(&[0x9D, 0x01]);
+    e.extend_from_slice(&0.5f32.to_le_bytes());
+    let mut tel = vec![0x1A, e.len() as u8];
+    tel.extend_from_slice(&e);
+    assert_eq!(
+        pay(67, &tel).detail.as_bytes(),
+        b"environment 21.5 C, 40 %, 1013 hPa, IAQ 50, lux 120.0, wind dir 270 deg, wind 3.5 m/s, gust 5.0 m/s, rain 1h 0.5 mm"
+    );
+    // MapReport (mqtt.proto): name "Nod", role 2, hardware 4, region 6 (EU_868), preset 0 (LONG_FAST), altitude 120 m
+    let m = [0x0A, 3, b'N', b'o', b'd', 0x18, 2, 0x20, 4, 0x30, 3, 0x38, 0, 0x58, 120];
+    assert_eq!(
+        pay(73, &m).detail.as_bytes(),
+        b"map report: Nod, region EU_868, preset LONG_FAST, role ROUTER, hw TBEAM, alt 120 m"
+    );
+    // region 99 and preset 40 are not in config.proto: numbers only
+    let m = [0x0A, 3, b'N', b'o', b'd', 0x30, 99, 0x38, 40];
+    assert_eq!(pay(73, &m).detail.as_bytes(), b"map report: Nod, region REGION_99, preset PRESET_40");
+    // NodeInfo: names, MAC address (field 4) and a 32 byte public key (field 8) 00..1f
+    let mut info = vec![0x12, 1, b'A', 0x1A, 1, b'B', 0x22, 6, 1, 2, 3, 4, 5, 0xAB, 0x42, 32];
+    info.extend(0u8..32);
+    let key: &[u8] = b"000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f";
+    let o = pay(4, &info);
+    assert!(o.detail.as_bytes().ends_with(b", public key 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f, MAC 01:02:03:04:05:ab"));
+    assert_eq!(o.node.unwrap().public_key.as_bytes(), key);
+}
