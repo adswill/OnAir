@@ -6993,3 +6993,452 @@ Ident	Azonosító
 Tune to 13.56 MHz and start the receiver. NFC only carries a few centimetres: hold a loop antenna within a few cm of the reader.	Hangolj 13,56 MHz-re, és indítsd el a vevőt. Az NFC csak néhány centiméteres hatótávolságú: tarts egy hurokantennát néhány cm-re az olvasótól.
 No frames yet. NFC only carries a few centimetres: hold a loop antenna within a few cm of the reader, with the card on the reader.	Még nincsenek keretek. Az NFC csak néhány centiméteres hatótávolságú: tarts egy hurokantennát néhány cm-re az olvasótól, a kártya az olvasón legyen.
 Needs a 2.4 GHz SDR	2,4 GHz-es SDR kell
+Radios that reach 2.4 GHz and work here: HackRF One / Pro, PlutoSDR (with the extended frequency range), bladeRF, LimeSDR, USRP B200 / B210 / B205mini. Not possible: RTL-SDR (up to 1.7 GHz), Airspy R2 / Mini, SDRplay RSP1A / RSPduo / RSPdx and sound cards.	A 2,4 GHz-ig elérő, itt működő rádiók: HackRF One / Pro, PlutoSDR (a kiterjesztett frekvenciatartománnyal), bladeRF, LimeSDR, USRP B200 / B210 / B205mini. Nem lehetséges: RTL-SDR (1,7 GHz-ig), Airspy R2 / Mini, SDRplay RSP1A / RSPduo / RSPdx és hangkártyák.
+Tune to a channel: 2400 + N MHz (N = 0..125). 250 kbit/s, 1 and 2 Mbit/s are tried together.	Csatorna hangolása: 2400 + N MHz (N = 0..125). A 250 kbit/s, 1 és 2 Mbit/s együtt kerül kipróbálásra.
+Enhanced ShockBurst frames of nRF24L01(+) chips (wireless mice and keyboards, sensors, toys, RC links). The address is not on the air as such: it is found by trying 3 to 5 byte addresses and accepting a frame whose CRC is valid. A frame with a CRC-8 (less certain than a CRC-16 one) is shown once it is seen three times. Frames of other 2.4 GHz systems (Bluetooth LE, Wi-Fi, Zigbee) are not ESB and give no frame.	Az nRF24L01(+) chipek Enhanced ShockBurst keretei (vezeték nélküli egerek és billentyűzetek, érzékelők, játékok, RC-kapcsolatok). A cím nem úgy van a levegőben, hanem 3–5 bájtos címek kipróbálásával található meg, és az a keret fogadódik el, amelynek a CRC-je érvényes. A CRC-8-as keret (kevésbé biztos, mint a CRC-16-os) csak akkor jelenik meg, ha háromszor látták. Más 2,4 GHz-es rendszerek keretei (Bluetooth LE, Wi-Fi, Zigbee) nem ESB-k, és nem adnak keretet.
+ESP32 radio...	ESP32 rádió...
+Use an ESP32 board with an nRF24L01+ module on USB instead of an SDR: receive and send nRF24 packets, Bluetooth LE and WiFi networks	ESP32-es kártya használata USB-n, nRF24L01+ modullal SDR helyett: nRF24 csomagok fogadása és küldése, Bluetooth LE- és WiFi-hálózatok
+no addresses yet	még nincs cím
+by rate	sebesség szerint
+without a frame	keret nélkül
+no data	nincs adat
+OpenSky identifier: the channel is measured, nothing is decoded	OpenSky-azonosító: a csatorna mérése történik, dekódolás nincs
+OpenSky's air interface is not public and its traffic is encrypted.	Az OpenSky légi interfésze nem nyilvános, a forgalma titkosított.
+analysing (about 1.5 s of signal)	elemzés (kb. 1,5 s jel)
+Frequency levels	Frekvenciaszintek
+Level spread	Szintszórás
+Occupied width (90 %)	Foglalt sávszélesség (90 %)
+Burst period	Burst-periódus
+carrier on	vivő be
+Continuous carrier	Folyamatos vivő
+Patches	Összekötések
+none heard	nem hallottunk egyet sem
+Supergroup	Szupercsoport
+Units on this site	Egységek ezen a telephelyen
+Talkgroups	Beszélgetőcsoportok
+Follow	Követés
+Where your antenna is (decimal degrees, degrees minutes seconds, or a Maidenhead locator). It gives the distance and bearing of every aircraft. The same setting as the ADS-B screen's.	Az antenna helye (tizedes fok, fok perc másodperc vagy Maidenhead-lokátor). Ebből számítja ki minden repülőgép távolságát és irányát. Ugyanaz a beállítás, mint az ADS-B képernyőn.
+ICAO	ICAO
+Type code	Típuskód
+P3i proximity	P3i közelség
+Alerts once when an aircraft enters the distance and altitude band around the receiver position. Off by default.	Egyszer értesít, ha egy repülőgép belép a vevő helye körüli távolsági és magassági sávba. Alapértelmezésben ki.
+energy on 869.525 MHz, no decodable packet yet	energia 869,525 MHz-en, még nincs dekódolható csomag
+listening on 869.525 MHz (tune it, at least 400 ksps)	hallgatás 869,525 MHz-en (hangold rá, legalább 400 ksps)
+Receive only. PilotAware P3i: 2-FSK 38.4 kbit/s on 869.525 MHz. Positions are what the aircraft broadcast openly. The aircraft type is shown as the raw code (its numbering is not public); no climb rate is sent.	Csak vétel. PilotAware P3i: 2-FSK 38,4 kbit/s, 869,525 MHz-en. A pozíciók azok, amelyeket a repülőgépek nyíltan sugároznak. A típus nyers kódként jelenik meg (a számozása nem nyilvános); emelkedési sebesség nem érkezik.
+simulated aircraft around the receiver position, four made-up devices	szimulált repülőgépek a vevő helye körül, négy kitalált eszköz
+reports, the last 24 h	jelentések, az utolsó 24 óra
+This station has not sent that value.	Ez az állomás nem küldte ezt az értéket.
+No weather station heard yet. APRS weather stations (the blue-green ones on the map) appear here with their temperature, wind, rain, humidity and pressure.	Még nem hallottunk időjárás-állomást. Az APRS időjárás-állomások (a térképen kékeszöldek) itt jelennek meg a hőmérsékletükkel, szelükkel, csapadékukkal, páratartalmukkal és légnyomásukkal.
+Wind km/h	Szél km/h
+Gust	Széllökés
+Rain 1 h / 24 h / today mm	Csapadék 1 óra / 24 óra / ma mm
+Humidity %	Páratartalom %
+Pressure hPa	Légnyomás hPa
+My callsign	Saját hívójel
+Messages to this callsign are marked "to you". Without an SSID every SSID of it counts. Empty: the APRS-IS login callsign (Feeds). Switch on the "APRS message to me" automation for a notification.	Az ennek a hívójelnek szóló üzenetek „neked” jelölést kapnak. SSID nélkül a hívójel minden SSID-je számít. Üresen: az APRS-IS bejelentkezési hívójel (Feedek). Értesítéshez kapcsold be az „APRS üzenet nekem” automatizálást.
+Bulletins	Körlevelek
+No bulletin heard yet. Bulletins (BLN0-9), announcements (BLNA-Z), group bulletins and weather service bulletins (NWS, SKY, CWA, BOM) are listed here.	Még nem hallottunk körlevelet. Itt jelennek meg a körlevelek (BLN0–9), a közlemények (BLNA–Z), a csoportos körlevelek és az időjárási szolgálatok közleményei (NWS, SKY, CWA, BOM).
+copies	példány
+Only mine	Csak az enyémek
+Only the conversations with your callsign.	Csak a saját hívójeleddel folytatott beszélgetések.
+No APRS message heard yet. Messages between stations appear here as conversations, with their acknowledgements.	Még nem hallottunk APRS-üzenetet. Az állomások közötti üzenetek beszélgetésként jelennek meg itt, a nyugtáikkal együtt.
+new to you	új neked
+rejected	elutasítva
+no ack heard	nyugta nem hallható
+No digipeater heard yet. Frames show them in their path once they repeat a packet.	Még nem hallottunk digipeatert. A keretekben útvonalként jelennek meg, amint továbbítanak egy csomagot.
+Digipeater	Digipeater
+Repeats	Ismétlések
+IGate	IGate
+looping	hurkolódik
+silent	néma
+11 m / CB band	11 m / CB-sáv
+Packet on the 11 m / CB band: 27.235 MHz, FM. CB rules differ by country; check yours.	Csomagadás a 11 m-es / CB-sávon: 27,235 MHz, FM. A CB-szabályok országonként eltérnek; ellenőrizd a sajátodat.
+How many frames (200) and stations (300) are kept before the oldest leave. Larger lists suit a full day of monitoring; they use more memory.	Hány keret (200) és állomás (300) marad meg, mielőtt a legrégebbiek kikerülnek. A nagyobb listák egy teljes napi figyeléshez jók, de több memóriát használnak.
+Emphasis	Hangsúlyozás
+1200 baud tone balance. Auto (best for most): the receiver tries several mark / space weights at once and covers +-6 dB. De-emphasis: for stations sending through a microphone input (pre-emphasised; the 2200 Hz tone louder). Pre-emphasis: for a sound card on a radio's speaker output (de-emphasised; the 1200 Hz tone louder).	1200 baud tónusegyensúly. Automatikus (a legtöbbnek ez a legjobb): a vevő egyszerre több mark/space súlyt próbál, ±6 dB-ig. De-emphasis: mikrofonbemenetet használó adóknál (előhangsúlyozott; a 2200 Hz-es tónus hangosabb). Pre-emphasis: rádió hangszóró-kimenetére kötött hangkártyánál (de-emphasised; az 1200 Hz-es tónus hangosabb).
+Fix bits	Bithibák javítása
+A frame that fails its check is tried again with one wrong bit (or two in a row) corrected. More frames from weak stations; a repaired frame is marked [1 bit fixed]. Off by default: a few repaired frames could be wrong.	Az ellenőrzésen elbukó keretet egy hibás bit (vagy két egymás melletti bit) javításával újra megpróbálja. Több keret jön gyenge állomásoktól; a javított keret [1 bit javítva] jelölést kap. Alapértelmezésben ki: néhány javított keret hibás lehet.
+Vote	Szavazás
+Several demodulators run side by side. When none of them gets a frame right, their copies are voted bit by bit and the few bits they disagree on are tried until the check fits. More frames at the edge of reception; frames made this way are marked [repaired by vote]. On by default.	Több demodulátor fut egymás mellett. Ha egyik sem kap helyes keretet, a másolataikat bitenként megszavazza, és a néhány eltérő bitet addig próbálja, amíg az ellenőrzés illeszkedik. Több keret a vétel szélén; az így készült keretek [szavazással javítva] jelölést kapnak. Alapértelmezésben be.
+FM audio	FM hang
+Radio IQ	Rádió IQ
+Radio IQ: an SDR (or a sound card carrying IQ). FM audio: a sound card on a radio's discriminator (9600 baud too) or speaker output (1200 baud), with the sound card chosen as the radio.	Rádió IQ: SDR (vagy IQ-t hordozó hangkártya). FM hang: hangkártya a rádió diszkriminátorán (9600 baud is) vagy hangszóró-kimenetén (1200 baud), a hangkártyát választva rádióként.
+Channel busy %.0f %% of the last 10 minutes by %d stations	Csatorna foglalt az utolsó 10 percben %.0f %%-ban, %d állomás miatt
+Median gap s	Medián rés s
+Shortest s	Legrövidebb s
+Airtime %	Adásidő %
+Same text	Ugyanaz a szöveg
+beacons fast	jelzők gyorsan
+big share	nagy arány
+same text again and again	ugyanaz a szöveg újra és újra
+Winlink	Winlink
+Channel use	Csatornahasználat
+Digipeaters	Digipeaterek
+bundled	beépített
+user-installed	felhasználó telepítette
+outdated	elavult
+download pack	csomag letöltése
+Fetching 	Lekérés 
+Everything is up to date.	Minden naprakész.
+Updates available.	Elérhető frissítések.
+Installed update: 	Telepített frissítés: 
+No .tsv, .csv, .txt or .json file in that folder.	Nincs .tsv, .csv, .txt vagy .json fájl abban a mappában.
+Cannot read that file (or it is larger than 64 MB).	Ez a fájl nem olvasható (vagy nagyobb 64 MB-nál).
+Import into: %s	Importálás ide: %s
+%zu record(s), %zu error(s), %zu warning(s)	%zu rekord, %zu hiba, %zu figyelmeztetés
+... %zu more	... további %zu
+line 	sor 
+Imported: 	Importálva: 
+A file with errors is never imported. Fix the lines above and try again.	Hibás fájl sosem kerül importálásra. Javítsd a fenti sorokat, és próbáld újra.
+Dataset	Adatkészlet
+Version	Verzió
+Status / updated	Állapot / frissítve
+Actions	Műveletek
+Credit	Forrásmegjelölés
+View > Data packs	Nézet > Adatcsomagok
+Folder...	Mappa...
+Really reset	Valóban visszaállítod
+Back to the bundled data: 	Visszaállítás a beépített adatokra: 
+Reset to bundled	Visszaállítás a beépítettre
+Updates (off by default)	Frissítések (alapértelmezésben ki)
+OnAir never fetches datasets by itself. With this switched on, the buttons below fetch a small manifest (manifest.json) from the sources you list, and only from them. Each file is checked against the sha256 and size in the manifest before it is installed. The data you imported yourself is never replaced without your click.	Az OnAir sosem tölt le adatkészleteket magától. Bekapcsolva az alábbi gombok egy kis manifestet (manifest.json) kérnek le a megadott forrásokból, és csak onnan. Minden fájl telepítés előtt a manifestben lévő sha256-tal és mérettel ellenőrződik. A saját importált adatot a kattintásod nélkül nem cseréli le.
+Allow update checks (my click only)	Frissítésellenőrzés engedélyezése (csak kattintásra)
+Offline mode	Offline mód
+No network access from this window while on	Bekapcsolt állapotban ez az ablak nem fér hozzá a hálózathoz
+Sources (a manifest is read from <source>/manifest.json):	Források (a manifest a <forrás>/manifest.json címről olvasódik):
+Add source	Forrás hozzáadása
+A source is https://host[/path], with no user name, query or spaces.	A forrás https://gépnév[/útvonal] alakú, felhasználónév, lekérdezés és szóköz nélkül.
+Check for updates	Frissítések keresése
+switch on 'Allow update checks' first	előbb kapcsold be a „Frissítésellenőrzés engedélyezése” opciót
+offline mode is on	offline mód be van kapcsolva
+Install	Telepítés
+Ignored (address outside your sources):	Figyelmen kívül hagyva (a cím nincs a forrásaid között):
+Manifest format (JSON): {"format":"onair-datasets-1","entries":[{"id","version","url","sha256","licence","size"}]}	Manifest formátum (JSON): {"format":"onair-datasets-1","entries":[{"id","version","url","sha256","licence","size"}]}
+The reference data OnAir uses. Your own file layered over a dataset wins over the bundled one (by key for lists), and Reset to bundled removes it again. Map tiles, satellite elements and station lists that you download are in View > Data packs.	Az OnAir által használt referenciaadatok. A saját fájlod egy adatkészleten felülírja a beépítettet (listáknál kulcs szerint), a Visszaállítás a beépítettre pedig eltávolítja. A letöltött térképcsempék, műholdpályák és állomáslisták a Nézet > Adatcsomagok alatt vannak.
+Credits and licences of every dataset: Help > Credits (THIRD_PARTY.md). Data you import stays on your computer.	Minden adatkészlet forrásmegjelölése és licence: Súgó > Forrásmegjelölés (THIRD_PARTY.md). Az importált adatok a számítógépeden maradnak.
+Datasets	Adatkészletek
+Huffman table loaded	Huffman-tábla betöltve
+Experimental	Kísérleti
+PACTOR-I is decoded from its public description only; no real recording was available. PACTOR-II, -III and -IV have their own modes (physical layer only: their coding is proprietary and not decoded).	A PACTOR-I csak a nyilvános leírásából dekódolva; valódi felvétel nem állt rendelkezésre. A PACTOR-II, -III és -IV saját módokkal rendelkezik (csak fizikai réteg: kódolásuk szabadalmazott, nem dekódolt).
+PACTOR has no calling frequency: these buttons only jump to the digital part of each band.	A PACTOR-nak nincs hívófrekvenciája: ezek a gombok csak az egyes sávok digitális részére ugranak.
+CRC failed (kept for memory ARQ)	CRC hibás (memória-ARQ-hoz megtartva)
+unproto / FEC repeat  	nyugtázatlan / FEC-ismétlés  
+repeat  	ismétlés  
+memory ARQ  	memória-ARQ  
+break-in  	megszakítás  
+QRT  	QRT  
+Side	Oldal
+no packets yet	még nincs csomag
+Huffman table incomplete: unknown codes show as ~. Put the table of the public ARRL PACTOR page (Annex, section 9) in a file and load it:	A Huffman-tábla hiányos: az ismeretlen kódok ~-ként jelennek meg. Tedd az ARRL nyilvános PACTOR-oldalának táblázatát (Melléklet, 9. szakasz) fájlba, és töltsd be:
+Load table##pac	Tábla betöltése##pac
+could not read the table	a táblát nem sikerült beolvasni
+Seen as	Így látszik
+speed level	sebességszint
+Detected from the signal only. The data cannot be decoded: PACTOR-II, -III and -IV are proprietary (SCS) and their coding is not public. The PACTOR-II / -III / -IV modes show the symbols.	Csak a jelből érzékelve. Az adat nem dekódolható: a PACTOR-II, -III és -IV szabadalmazott (SCS), kódolásuk nem nyilvános. A PACTOR-II / -III / -IV módok a szimbólumokat mutatják.
+tone pair	hangpár
+control signals	vezérlőjelek
+repeats	ismétlések
+memory ARQ saves	memória-ARQ mentések
+changeovers	átkapcsolások
+connect packets	kapcsolódási csomagok
+Physical layer only	Csak fizikai réteg
+The channel coding of PACTOR-II, -III and -IV is proprietary (SCS) and not published. This mode finds the carriers, the symbol clock and the repeating frame structure and shows the symbols; it does not produce text.	A PACTOR-II, -III és -IV csatornakódolása szabadalmazott (SCS), és nincs közzétéve. Ez a mód megtalálja a vivőket, a szimbólumórajelet és az ismétlődő keretszerkezetet, és megjeleníti a szimbólumokat; szöveget nem állít elő.
+The signal on the channel looks like	A csatornán lévő jel ehhez hasonlít
+occupies about	körülbelül foglal
+clock line	órajel-vonal
+constellation	konstelláció
+estimate, no equaliser	becslés, kiegyenlítő nélkül
+analysis	elemzés
+frame repeats	keretismétlések
+constant part	állandó rész
+none found yet	még nincs találat
+Newest symbols: timing recovered and power normalised, no equaliser yet	Legújabb szimbólumok: az időzítés helyreállítva, a teljesítmény normalizálva, kiegyenlítő még nincs
+The newest phase steps of the first carriers (one digit per symbol, 0 to 3 = steps of 90 degrees in D-QPSK):	Az első vivők legújabb fázislépései (szimbólumonként egy számjegy, 0–3 = 90 fokos lépések D-QPSK-ban):
+analyses	elemzések
+with a signal	jellel
+Show only pages whose address, name or text contains this.	Csak azokat az üzeneteket mutatja, amelyek címében, nevében vagy szövegében ez szerepel.
+POCSAG + FLEX (both)	POCSAG + FLEX (mindkettő)
+Decode POCSAG and FLEX at the same time on this channel, whichever mode entry is selected. They share one demodulator; only the channel you are tuned to is heard, so use it when a network or neighbouring channels carry both.	POCSAG és FLEX egyidejű dekódolása ezen a csatornán, a kiválasztott módtól függetlenül. Egy demodulátort használnak; csak a ráhangolt csatorna hallható, ezért akkor használd, ha egy hálózat vagy a szomszédos csatornák mindkettőt sugározzák.
+POCSAG is the ITU-R M.584 / CCIR Radiopaging Code No. 1 (RPC1): the same signal, so CCIR paging on the pager bands is decoded here at 512, 1200 and 2400 baud. The CCIR 5-tone selective calls are in the Tones mode.	A POCSAG az ITU-R M.584 / CCIR Radiopaging Code No. 1 (RPC1) jele: ugyanaz a jel, ezért a pager-sávok CCIR-üzenetei itt 512, 1200 és 2400 baudon dekódolódnak. A CCIR ötfrekvenciás szelektív hívások a Hangok módban vannak.
+Selective call tones (CCIR / ZVEI / EEA / EIA / DZVEI...)	Szelektív hívóhangok (CCIR / ZVEI / EEA / EIA / DZVEI...)
+Also decode five-tone sequential calls (CCIR, ZVEI1/2, EEA, EIA, DZVEI) on the same channel audio, alongside POCSAG and FLEX. They appear in the table with the standard in the Protocol column and the digits as the message.	Az ötfrekvenciás sorozatos hívások (CCIR, ZVEI1/2, EEA, EIA, DZVEI) dekódolása is ugyanazon a csatornahangon, a POCSAG és FLEX mellett. A táblában a Protokoll oszlopban a szabvány, üzenetként pedig a számjegyek jelennek meg.
+Hide automatic pages	Automatikus üzenetek elrejtése
+Hides the capcodes that send the same text at a steady pace (test and keep-alive pages), as found in View > Insights > Pagers.	Elrejti azokat a capcode-okat, amelyek állandó ütemben ugyanazt a szöveget küldik (teszt- és életjel-üzenetek), ahogy a Nézet > Információk > Pagerek alatt látszanak.
+Combine repeats	Ismétlések összevonása
+Networks send a page more than once. When a copy has code words the error correction cannot repair, the same words from an earlier copy of the same page are used, so the message comes out complete. Pages made this way are marked.	A hálózatok egy üzenetet többször is elküldenek. Ha egy másolat olyan kódszavakat tartalmaz, amelyeket a hibajavítás nem tud helyreállítani, az ugyanannak az üzenetnek egy korábbi másolatából vett azonos szavak kerülnek felhasználásra, így az üzenet teljes lesz. Az így készült üzenetek jelölést kapnak.
+Repair text	Szöveg javítása
+When a code word is lost, the missing characters are filled in from words this address sent before, but only when one reading clearly beats the others. Guessed characters are shown in colour and listed in the tooltip; characters that cannot be guessed stay as ?.	Ha egy kódszó elvész, a hiányzó karaktereket abból a szóból pótolja, amelyet ez a cím korábban küldött, de csak akkor, ha az egyik olvasat egyértelműen jobb a többinél. A pótolt karakterek színessel jelennek meg, és a súgóban szerepelnek; a nem pótolható karakterek ? jelek maradnak.
+Read positions and fields	Pozíciók és mezők olvasása
+Finds coordinates (decimal, degrees and minutes, UTM, MGRS) and place names from pager_places.csv (name,lat,lon per line) in the data folder, names the parts each address always sends, and groups pages of several addresses about one event. All of it stays on this computer.	Koordinátákat (tizedes, fok és perc, UTM, MGRS) és helységneveket keres az adatmappában lévő pager_places.csv fájlból (soronként: név,szél,hossz), megnevezi azokat a részeket, amelyeket minden cím mindig elküld, és egy eseményről szóló, több címre küldött üzeneteket csoportosít. Mindez csak ezen a számítógépen marad.
+Include medical pages	Orvosi üzenetek is
+Off by default for privacy: pages that look medical are not analysed, grouped or learned from.	Alapértelmezésben ki az adatvédelem miatt: az orvosinak látszó üzenetek nem kerülnek elemzésre, csoportosításra és tanulásra.
+Name this address	Cím nevének megadása
+Ignore this address	Ennek a címnek a figyelmen kívül hagyása
+Right-click to ignore this address.	Jobb kattintás: cím figyelmen kívül hagyása.
+Right-click to choose how pages to this address are read, or to ignore it.	Jobb kattintás: válaszd ki, hogyan olvassuk az ide küldött üzeneteket, vagy hagyd figyelmen kívül.
+Repaired from %d copies of this page: code words lost in this copy were taken from an earlier one.	Javítva %d példány alapján: az ebben a másolatban elveszett kódszavakat egy korábbi másolatból vettük.
+%zu ignored pages hidden	%zu figyelmen kívül hagyott üzenet elrejtve
+Show ignored	Figyelmen kívül hagyottak mutatása
+Ignored pages are shown	A figyelmen kívül hagyott üzenetek láthatók
+Hide ignored	Figyelmen kívül hagyottak elrejtése
+Ignore list	Figyelmen kívül hagyási lista
+Capcodes (RICs) whose pages are hidden from Messages, separated by spaces or commas; a range like 2000-2099. Works for POCSAG and FLEX. The pages are still received.	Azok a capcode-ok (RIC-ek), amelyek üzeneteit elrejti az Üzenetek közül, szóközzel vagy vesszővel elválasztva; tartomány is megadható, például 2000-2099. POCSAG és FLEX esetén működik. Az üzenetek ettől még vételre kerülnek.
+Import names...	Nevek importálása...
+Could not read the file	A fájlt nem sikerült beolvasni
+added	hozzáadva
+replaced	lecserélve
+Load capcode names from a CSV file: columns capcode (or a range like 1000-1099), name, category, protocol (POCSAG, FLEX or empty for both). Semicolon or tab separated files work too. Names with the same capcode and protocol are replaced, the rest stay.	Capcode-nevek betöltése CSV-fájlból: oszlopok: capcode (vagy tartomány, például 1000-1099), név, kategória, protokoll (POCSAG, FLEX, vagy üresen mindkettőre). Pontosvesszővel vagy tabulátorral elválasztott fájl is működik. Az azonos capcode-ú és protokollú nevek lecserélődnek, a többi megmarad.
+Export names...	Nevek exportálása...
+Could not write the file	A fájlt nem sikerült írni
+Save the capcode names as a CSV file (opens in a spreadsheet).	A capcode-nevek mentése CSV-fájlba (táblázatkezelőben nyílik meg).
+Clear names	Nevek törlése
+Find pagers	Pagerek keresése
+No known pager frequencies for your region.	A régiódban nincsenek ismert pager-frekvenciák.
+Listens 20 s on each known pager frequency of your region and stops where a page is decoded.	20 másodpercig hallgat a régiódban minden ismert pager-frekvencián, és ott áll meg, ahol üzenetet dekódol.
+Stop finding	Keresés leállítása
+Found pages here.	Itt üzenetek találhatók.
+No pages heard on the known frequencies.	Az ismert frekvenciákon nem hallottunk üzenetet.
+Listening on %.4f MHz (%d of %d).	Hallgatás %.4f MHz-en (%d / %d).
+Nothing heard yet. Your radio is wide enough to decode every pager carrier in its band at once.	Még nincs hallható jel. A rádiód elég széles ahhoz, hogy a sávjában lévő összes pager-vivőt egyszerre dekódolja.
+Turn on Whole span	Teljes sáv bekapcsolása
+No thanks##pgwide	Nem, köszönöm##pgwide
+Scan the span for pagers	Pagerek keresése a sávban
+Looks at every 25 kHz channel of the capture for a minute and a half and lists those that send POCSAG or FLEX with their speed and page count. Click a row to tune to it.	Másfél percig figyeli a felvétel minden 25 kHz-es csatornáját, és felsorolja azokat, amelyek POCSAG vagy FLEX jelet adnak, a sebességükkel és az üzenetszámukkal. Kattints egy sorra a ráhangoláshoz.
+Scan again##pgscan	Újra keresés##pgscan
+Stop scanning##pgscan	Keresés leállítása##pgscan
+Scan finished (%.0f s of signal).	A keresés befejeződött (%.0f s jel).
+Scanning the span: %.0f s of signal. Pages come in bursts, so give it a minute.	Sáv keresése: %.0f s jel. Az üzenetek csomagokban érkeznek, ezért adj neki egy percet.
+Frequency MHz	Frekvencia MHz
+Pages	Üzenetek
+no pages yet	még nincs üzenet
+least attenuation: this radio sets its own level	legkisebb csillapítás: ez a rádió maga állítja be a szintet
+can be damaged by strong signals	erős jelek károsíthatják
+The amp can fry itself on strong signals while it is on. Leave it off unless the antenna is weak and nothing strong is near.	Az erősítő bekapcsolt állapotban erős jeleknél tönkremehet. Hagyd kikapcsolva, hacsak az antenna gyenge, és nincs közelben erős adó.
+IP datagrams	IP-datagramok
+%llu IP packets received	%llu IP-csomag érkezett
+Write them to a pcap file	Írás pcap-fájlba
+Every IP packet (DVB-H MPE, DVB-C2 GSE) goes to broadcast_ip.pcap in the data folder (libpcap, link type RAW). Open it in Wireshark. Switching it on again starts a new file.	Minden IP-csomag (DVB-H MPE, DVB-C2 GSE) az adatmappában lévő broadcast_ip.pcap fájlba kerül (libpcap, RAW linktípus). Wiresharkkal nyisd meg. Újrakapcsolásakor új fájl indul.
+Advanced: forward over UDP	Haladó: továbbítás UDP-n
+port	port
+whole IP packets (not just the UDP payload)	teljes IP-csomagok (nem csak az UDP-adatrész)
+Off: the payload of each UDP datagram goes to the address, so a player can open udp://@:port (port 0 keeps each datagram's own port). On: every IP packet is sent whole, for an analyser.	Ki: minden UDP-datagram adatrésze a címre megy, így a lejátszó megnyithatja az udp://@:port címet (a 0-s port minden datagramot a saját portján hagy). Be: minden IP-csomag egészben megy elemzőnek.
+forward	továbbítás
+pcap: %llu packets, %.1f MB in %s	pcap: %llu csomag, %.1f MB, itt: %s
+UDP: %llu datagrams to %s:%d, %llu not UDP, %llu send errors	UDP: %llu datagram ide: %s:%d, %llu nem UDP, %llu küldési hiba
+the L1 signalling part 2 has not been decoded yet	az L1 jelzés 2. része még nincs dekódolva
+data slice %d PLP %d: %s %s, payload %s	adatszelet %d, PLP %d: %s %s, hasznos adat: %s
+density	sűrűség
+clusters	klaszterek
+no errors	nincs hiba
+Satellite by its own network table:	Műhold a saját hálózati táblája szerint:
+transponders	transzponderek
+guide of other transport streams (EIT other)	más transzportfolyamok műsorfüzete (EIT other)
+voice noise remover	beszédzaj-szűrő
+Voice noise remover (neural)	Beszédzaj-szűrő (neurális)
+Removes steady background noise from speech with a small neural network (RNNoise). For voice only: it treats music and data tones as noise. Adds about 20 ms of delay.	Egy kis neurális hálózattal (RNNoise) eltávolítja a folyamatos háttérzajt a beszédből. Csak beszédhez való: a zenét és az adathangokat zajnak veszi. Kb. 20 ms késleltetést ad.
+Removes steady background noise from speech with a small neural network (RNNoise). For voice only: it treats music and data tones as noise, so leave it off for those. Adds about 20 ms of delay.	Egy kis neurális hálózattal (RNNoise) eltávolítja a folyamatos háttérzajt a beszédből. Csak beszédhez való: a zenét és az adathangokat zajnak veszi, ezért ezekhez hagyd kikapcsolva. Kb. 20 ms késleltetést ad.
+Type the exact frequency in Hz (20 to 20000).	Add meg a pontos frekvenciát Hz-ben (20 és 20000 között).
+Remove CTCSS/DCS tone	CTCSS/DCS-hang eltávolítása
+Cuts the sub-audible tone (CTCSS 67 to 254 Hz, DCS) that two-way radios send under the voice, with a steep 300 Hz high-pass like the radios use. Leave it off for music.	Levágja a hallhatatlan alatti tónust (CTCSS 67–254 Hz, DCS), amelyet a kétirányú rádiók a hang alá küldenek, a rádiók által is használt meredek, 300 Hz-es felüláteresztővel. Zenéhez hagyd kikapcsolva.
+%.0f Hz  (click: put the notch here)	%.0f Hz  (kattintás: a kiszűrés ide kerül)
+Stop recording	Felvétel leállítása
+Record audio (WAV)	Hang rögzítése (WAV)
+only while the squelch is open	csak amíg a zajzár nyitva van
+Nothing is written to the recording while the squelch holds the sound off.	Amíg a zajzár elnémítja a hangot, a felvételbe semmi nem íródik.
+Swap L/R	L/R csere
+Left only	Csak bal
+Right only	Csak jobb
+Fast	Gyors
+Slow	Lassú
+SNR (noise)	SNR (zaj)
+DCS code	DCS-kód
+Flat	Lapos
+Voice	Beszéd
+Music	Zene
+Audio: squelch, filters, EQ, notch, AGC, output ...  (Alt+Up / Alt+Down: volume, Alt+M: mute)	Hang: zajzár, szűrők, EQ, kiszűrés, AGC, kimenet ...  (Alt+Fel / Alt+Le: hangerő, Alt+M: némítás)
+settings are kept for this mode	a beállítások ehhez a módhoz mentődnek
+Audio control on	Hangvezérlés be
+Switches the whole chain below. Off: the sound is exactly as the mode makes it.	Ez a lenti teljes láncot kapcsolja. Ki: a hang pontosan olyan, amilyet a mód előállít.
+opens at %.0f dBFS	%.0f dBFS-nél nyit
+opens at %.0f dB over the noise	%.0f dB-lel a zaj felett nyit
+closes %.0f dB lower (hysteresis)	%.0f dB-lel lejjebb zár (hiszterézis)
+opens only while this sub-audible tone is present (about 0.2 s)	csak akkor nyit, ha ez a hallhatatlan alatti tónus jelen van (kb. 0,2 s)
+octal code, for example 023	oktális kód, például 023
+hang %.0f ms	tartás %.0f ms
+tail elimination %.0f ms	farokkiszűrés %.0f ms
+Delays the sound a little so the burst of noise at the end of a transmission is cut off before it is heard.	Kissé késlelteti a hangot, hogy az adás végén lévő zajlökés még azelőtt levágódjon, mielőtt meghallanánk.
+open  (measure %.0f)	nyitva  (mérés %.0f)
+closed  (measure %.0f)	zárva  (mérés %.0f)
+High-pass	Felüláteresztő
+Low-pass	Aluláteresztő
+Audio bandwidth: AM 100-5000, NFM 300-3000, SSB 300-2700 Hz (already set for each kind of mode)	Hangsávszélesség: AM 100–5000, NFM 300–3000, SSB 300–2700 Hz (módonként már be van állítva)
+Equalizer	Kiegyenlítő
+Notch	Kiszűrő
+Finds a steady whistle and cuts it, following it as it drifts (an adaptive line enhancer).	Megtalálja a folyamatos sípolást és levágja, követve annak elcsúszását (adaptív vonalerősítő).
+cutting about %.0f Hz	kb. %.0f Hz levágása
+De-emphasis	De-emphasis
+Leave off unless the mode does not de-emphasise by itself (FM broadcast: 50 us Europe, 75 us Americas).	Hagyd kikapcsolva, hacsak a mód maga nem végez de-emphasist (FM-rádió: 50 µs Európa, 75 µs Amerika).
+gain now %+.1f dB (no boost of the noise between transmissions)	erősítés most %+.1f dB (az adások közti zaj nem erősödik)
+clarifier %+.0f Hz	finomhangolás %+.0f Hz
+Shifts the whole sound up or down, for a single-sideband station that is a little off tune.	A teljes hangot fel vagy le tolja, egy kissé elhangolt egyoldalsávos állomáshoz.
+CW tone %.0f Hz	CW-hang %.0f Hz
+The pitch of the CW tone you hear. The receiver makes 700 Hz; this moves it.	A hallott CW-hang magassága. A vevő 700 Hz-et állít elő; ez mozgatja.
+Noise reduction (spectral gating) is in Audio cleanup, the button next to this one.	A zajcsökkentés (spektrális kapuzás) a Hangtisztítás alatt van, a mellette lévő gombnál.
+not found: using the default	nem található: az alapértelmezett használata
+Remembered for this mode; used the next time the mode's sound starts. A device that is gone falls back to the default.	Ehhez a módhoz megjegyezve; a mód hangjának következő indításakor használjuk. A már nem létező eszköz az alapértelmezettre vált.
+latency %.0f ms	késleltetés %.0f ms
+Sound queued before playback starts. Lower: less delay, but more risk of dropouts. Applies to modes that do not set their own.	A lejátszás indulása előtt sorba állított hang. Kisebb: kevesebb késleltetés, de nagyobb a kiesés kockázata. Azokra a módokra vonatkozik, amelyek nem állítanak be sajátot.
+Output rate: the mode's own (48 kHz); the system converts it.	Kimeneti sebesség: a mód saját (48 kHz); a rendszer átalakítja.
+solo	szóló
+Solo: only this receiver's sound plays, the others are muted.	Szóló: csak ennek a vevőnek a hangja szól, a többi el van némítva.
+mute	némítás
+Reset audio to defaults	Hang visszaállítása alapértelmezésre
+CLIP	KLIP
+ADC headroom %.1f dB (target %.0f dB): the robust peak is that far below full scale	ADC-tartalék %.1f dB (cél %.0f dB): a robusztus csúcs ennyivel van a teljes skála alatt
+Peak %.1f dBFS, rms %.1f dBFS, crest %.1f dB, clipped %.3f %%	Csúcs %.1f dBFS, rms %.1f dBFS, csúcstényező %.1f dB, levágva %.3f %%
+Noise floor %.1f dBFS per bin, %.1f dB over the ADC's own noise; channel SNR %.1f dB	Zajszint %.1f dBFS sávonként, %.1f dB-lel az ADC saját zaja felett; csatorna-SNR %.1f dB
+Overloads: %d	Túlvezérlések: %d
+Red lamp: the ADC clipped in the last 2 s	Piros lámpa: az ADC az utolsó 2 másodpercben levágott
+(no history yet)	(még nincs előzmény)
+Now: %s, %s, %.1f dB	Most: %s, %s, %.1f dB
+My own headroom target	Saját ADC-tartalék cél
+Off: the mode's own (%.0f dB). How far the signal's peaks stay below the ADC's full scale.	Ki: a mód saját értéke (%.0f dB). Mennyivel maradnak a jel csúcsai az ADC teljes skálája alatt.
+Max gain	Maximális erősítés
+Step size	Lépésköz
+Optimise once: the spacing of the sweep (auto: about 10 steps over the range). Safe start: the ramp's step (auto: 3 dB).	Egyszeri optimalizálás: a végigpásztázás lépésköze (auto: kb. 10 lépés a tartományban). Biztonságos indulás: a rámpa lépése (auto: 3 dB).
+Loop speed	Hurok sebessége
+How quickly Auto reacts (hold and settle times are divided by it). Overloads are always acted on at once.	Milyen gyorsan reagál az automatika (a tartás- és beállási idők ennek megfelelően osztódnak). A túlvezérléseket mindig azonnal kezeli.
+Settle time	Beállási idő
+Wait after each change before measuring, on top of the radio's own %.2f s (a decoder needs time to re-lock).	Várakozás minden változtatás után, mérés előtt, a rádió saját %.2f s-án felül (a dekódernek időre van szüksége az újrazáráshoz).
+Measure time	Mérési idő
+My own Safe start rise	Saját biztonságos indulási emelkedés
+Safe start ramps up from the lowest gain until the noise floor has risen this much (the mode's: %.0f dB): the antenna's noise is then above the radio's.	A biztonságos indulás a legkisebb erősítéstől felfelé emel, amíg a zajszint ennyivel nem emelkedik (a módé: %.0f dB): ekkor az antenna zaja a rádióé fölé kerül.
+Quality metric	Minőségi mérőszám
+What Optimise once maximises. The mode's: %s. A decoder number (MER / SNR / BER / lock) is used only while it locks; else the channel SNR from the spectrum.	Amit az egyszeri optimalizálás maximalizál. A módé: %s. A dekóder számát (MER / SNR / BER / zár) csak zárás közben használja; egyébként a spektrum csatorna-SNR-jét.
+Auto v2: climb the measured SNR / decoder quality (off: the old headroom loop)	Auto v2: a mért SNR / dekóderminőség javítása (ki: a régi tartalékhurok)
+Auto v2 tries a neighbouring gain now and then and keeps it when the decoder (or the SNR in the channel) gets better, with no clipping, headroom floor and no intermodulation. The old loop holds a fixed headroom.	Az Auto v2 időnként kipróbál egy szomszédos erősítést, és megtartja, ha a dekóder (vagy a csatorna SNR-je) javul, levágás, tartalékküszöb és intermoduláció nélkül. A régi hurok rögzített tartalékot tart.
+Auto also checks for intermodulation (a short +3 dB step now and then)	Az Auto intermodulációt is ellenőriz (időnként rövid, +3 dB-es lépéssel)
+Stages it may adjust	Módosítható fokozatok
+Let auto gain switch the amp (default off)	Az automatikus erősítés kapcsolja az erősítőt (alapértelmezésben ki)
+%s: only you switch it	%s: csak te kapcsolod
+%s (set by the driver)	%s (a driver állítja be)
+History (gain, quality)	Előzmények (erősítés, minőség)
+Gain steps of this unit	Ennek az egységnek az erősítési lépései
+The tables hold typical gain steps; a real tuner differs by several dB from unit to unit. This steps through every gain once (about 30 s, antenna disconnected or any steady noise), measures the real steps and keeps them for this unit. It also tells you when the gain control does not work.	A táblázatok tipikus erősítési lépéseket tartalmaznak; egy valódi hangoló egységenként több dB-lel eltérhet. Ez egyszer végigmegy minden erősítésen (kb. 30 s, antenna leválasztva vagy bármilyen folyamatos zaj mellett), megméri a valódi lépéseket, és ehhez az egységhez megtartja őket. Azt is jelzi, ha az erősítésszabályozás nem működik.
+Measure my gain steps	Erősítési lépéseim mérése
+Calibrated: %d steps, largest difference from the table %.1f dB	Kalibrálva: %d lépés, a táblázattól való legnagyobb eltérés %.1f dB
+Remembered gains	Megjegyzett erősítések
+mode %s, from %s MHz: %.1f dB (%s %.1f)	mód %s, %s MHz-től: %.1f dB (%s %.1f)
+Use the remembered gain	A megjegyzett erősítés használata
+Auto gain settings: targets, limits, stages, history, remembered gains	Automatikus erősítés beállításai: célok, korlátok, fokozatok, előzmények, megjegyzett erősítések
+reduce the gain	az erősítés csökkentése
+Stages	Fokozatok
+follows overall	a teljes erősítést követi
+Steps (dB):	Lépések (dB):
+Set by hand it replaces what the overall gain gives this stage. Touching it turns Auto gain off.	Kézzel beállítva ez felülírja, amit a teljes erősítés ad erre a fokozatra. Érintésére az automatikus erősítés kikapcsol.
+Reset to overall gain	Visszaállítás a teljes erősítésre
+Every stage follows the overall gain again.	Minden fokozat ismét a teljes erősítést követi.
+Back to the gain from before the last Optimise once / Safe start	Vissza az utolsó egyszeri optimalizálás / biztonságos indulás előtti erősítésre
+ADC	ADC
+%.0f dB headroom	%.0f dB tartalék
+floor %+.0f dB over ADC	zajszint %+.0f dB az ADC-hez képest
+The noise floor is %.1f dB above the ADC's own noise (%.1f dBFS per bin). Below about %.0f dB more gain buys sensitivity; far above it, gain only costs headroom.	A zajszint %.1f dB-lel az ADC saját zaja felett van (%.1f dBFS sávonként). Kb. %.0f dB alatt a több erősítés érzékenységet ad; ez felett az erősítés csak tartalékot visz el.
+Auto gain: searching ...	Automatikus erősítés: keresés ...
+Why this gain?	Miért ez az erősítés?
+Re-optimise	Újraoptimalizálás
+Searches 4-6 gains again (about 3 s) and keeps the best one for this mode and band. Auto does this by itself at start, after a retune and in a new band.	Újra megkeresi a 4–6 erősítést (kb. 3 s), és a legjobbat megtartja ehhez a módhoz és sávhoz. Az Auto ezt magától elvégzi indításkor, hangolás után és új sávban.
+Auto gain: %s %.0f %% (%.1f dB) ...	Automatikus erősítés: %s %.0f %% (%.1f dB) ...
+Auto gain: %s	Automatikus erősítés: %s
+About rules	Szabályokról
+That file could not be read (or it is too large).	Ezt a fájlt nem sikerült beolvasni (vagy túl nagy).
+Not a usable backup: 	Nem használható mentés: 
+Not an OnAir backup (no readable manifest).	Nem OnAir-mentés (nincs olvasható manifest).
+The backup does not match its manifest: 	A mentés nem egyezik a manifestjével: 
+Secrets: 	Titkok: 
+The secrets block is damaged.	A titkok blokkja sérült.
+settings.txt in the backup is damaged.	A mentésben lévő settings.txt sérült.
+settings that need a tick were left out	a jelölést igénylő beállítások kimaradtak
+files would be written	fájl íródna
+kept as they are	változatlanul marad
+settings would be set	beállítás lenne beállítva
+Could not make the safety backup, so nothing was restored: 	A biztonsági mentést nem sikerült elkészíteni, ezért semmi nem lett visszaállítva: 
+files restored	fájl visszaállítva
+settings set	beállítás beállítva
+Close OnAir and start it again now, without changing anything first: a running OnAir would write its old settings over the restored ones.	Zárd be az OnAirt, és indítsd újra most, anélkül hogy előtte bármit módosítanál: a futó OnAir a régi beállításait írná a visszaállítottak fölé.
+Backup and restore	Mentés és visszaállítás
+Make a backup	Mentés készítése
+One .onairbackup file (a plain zip) with what you tick below. Recordings, models and the codec files are not included.	Egy .onairbackup fájl (sima zip) az alábbi jelöléseiddel. A felvételeket, modelleket és a kodekfájlokat nem tartalmazza.
+Include secrets (voice keys, QRZ / Club Log / eQSL and other credentials)	Titkok mellékelése (hangkulcsok, QRZ / Club Log / eQSL és más hitelesítő adatok)
+Warning: secrets are encrypted with your passphrase (PBKDF2, AES-256, HMAC). Without the passphrase they cannot be recovered, and OnAir cannot reset it. Keep the file private. Voice keys that are protected by this computer's keychain will not open on another computer.	Figyelem: a titkok a jelmondatoddal vannak titkosítva (PBKDF2, AES-256, HMAC). A jelmondat nélkül nem állíthatók vissza, és az OnAir sem tudja visszaállítani. Tartsd privátban a fájlt. Az ezen számítógép kulcstartójával védett hangkulcsok másik számítógépen nem nyílnak meg.
+Passphrase again	Jelmondat újra
+The two passphrases differ.	A két jelmondat nem egyezik.
+The passphrase needs at least 8 characters.	A jelmondathoz legalább 8 karakter kell.
+Save backup ...	Mentés mentése...
+The file could not be written.	A fájlt nem sikerült írni.
+Backup saved: 	Mentés elmentve: 
+secrets encrypted	titkok titkosítva
+no secrets	nincsenek titkok
+files were too large or unreadable and were left out	a fájlok túl nagyok vagy olvashatatlanok voltak, kimaradtak
+Automatic backup	Automatikus mentés
+Back up once a week (without secrets)	Mentés hetente egyszer (titkok nélkül)
+Folder:	Mappa:
+Restore from a backup	Visszaállítás mentésből
+Open backup ...	Mentés megnyitása...
+Made by OnAir	OnAir készítette
+Tick what to restore:	Jelöld meg, mit állíts vissza:
+files	fájlok
+This backup holds encrypted secrets (voice keys, credentials). Enter its passphrase to restore them; leave it empty to restore everything else.	Ez a mentés titkosított titkokat (hangkulcsok, hitelesítő adatok) tartalmaz. Add meg a jelmondatát a visszaállításhoz; üresen hagyva mindent mást visszaállít.
+Backup passphrase	Mentés jelmondata
+Secrets unlocked.	Titkok feloldva.
+settings in this backup are never restored (credentials in the plain part, odd names).	Ebben a mentésben lévő beállításokat soha nem állítja vissza (hitelesítő adatok a nyílt részben, furcsa nevek).
+These settings can open the program to the network, change server addresses, uploads, transmit options or paths. They are NOT restored unless you tick them:	Ezek a beállítások hálózatra nyithatják a programot, megváltoztathatják a szervercímeket, a feltöltéseket, az adási beállításokat vagy az útvonalakat. Nem állítódnak vissza, hacsak nem jelölöd be őket:
+Merge: keep what is here, add what is missing	Összevonás: megtartja, ami itt van, és hozzáadja, ami hiányzik
+Replace: overwrite with the backup's copy	Csere: felülírja a mentés példányával
+Dry run (change nothing)	Próbafuttatás (nem változtat semmin)
+Restore ... (overwrites)	Visszaállítás... (felülír)
+Restore now	Visszaállítás most
+Click Restore now again to overwrite. A safety backup is made first.	A felülíráshoz kattints ismét a Visszaállítás most gombra. Előbb biztonsági mentés készül.
+Red Button (MHEG-5 interactive TV)	Piros gomb (MHEG-5 interaktív TV)
+Runs the application from the carousel with a subset of MHEG-5. Tested with synthetic carousels only, not with a real UK broadcast.	A körhintából futtatja az alkalmazást az MHEG-5 egy részhalmazával. Csak szintetikus körhintákkal tesztelve, valódi brit adással nem.
+Start Red Button	Piros gomb indítása
+No start-up application in the carousel yet.	A körhintában még nincs indító alkalmazás.
+no DSM-CC carousel found	nem található DSM-CC körhinta
+Data services: the files of the data carousels are shown (name, size, save to disk, text, pictures, MHEG-5 object tree and scene drawing); interactive pages are not run, except by the limited Red Button subset below. EXPERIMENTAL: untested on a real broadcast stream, and the Hong Kong DTMB MHEG-5 profile (weather and stock pages) is not verified.	Adatszolgáltatások: az adatkörhinták fájljai látszanak (név, méret, mentés lemezre, szöveg, képek, MHEG-5 objektumfa és jelenetrajz); az interaktív oldalak nem futnak, kivéve az alábbi korlátozott Piros gomb részhalmazt. KÍSÉRLETI: valódi adatfolyamon nincs tesztelve, a hongkongi DTMB MHEG-5 profil (időjárási és tőzsdei oldalak) nincs ellenőrizve.
+Save all files	Összes fájl mentése
+ files saved to 	 fájl mentve ide: 
+  (open index.html there for a gallery)	  (galériához nyisd meg ott az index.html fájlt)
+Refresh preview	Előnézet frissítése
+object carousel	objektum-körhinta
+object carousel (gateway not yet received)	objektum-körhinta (átjáró még nem érkezett meg)
+data carousel	adat-körhinta
+Complete	Kész
+not yet	még nem
+Select a file to preview it.	Jelölj ki egy fájlt az előnézethez.
+This file is not complete yet (the carousel is still being received).	Ez a fájl még nem teljes (a körhinta még érkezik).
+MHEG-5 file (ISO/IEC 13522-5). Interactive links not followed.	MHEG-5 fájl (ISO/IEC 13522-5). Az interaktív hivatkozásokat nem követi.
+Scene %dx%d: %zu drawn items, %d links and %d programs (not run)	Jelenet %dx%d: %zu rajzolt elem, %d hivatkozás és %d program (nem fut)
+Show the object tree	Objektumfa megjelenítése
+parse stopped:	az elemzés leállt:
+Open download page	Letöltési oldal megnyitása
+Personal information	Személyes adatok
+The debug dump and the screenshot contain personal information.	A hibakeresési kimenet és a képernyőkép személyes adatokat tartalmaz.
+The debug dump contains personal information.	A hibakeresési kimenet személyes adatokat tartalmaz.
+The screenshot contains personal information.	A képernyőkép személyes adatokat tartalmaz.
+They can hold what you entered in OnAir (keys, passwords, callsigns, positions, messages) and information about this computer. Anyone you send the zip to, or who can see the GitHub issue, can read it.	Tartalmazhatják azt, amit az OnAirban megadtál (kulcsok, jelszavak, hívójelek, pozíciók, üzenetek), és információt erről a számítógépről. Akinek elküldöd a zip-et, vagy aki láthatja a GitHub-hibajegyet, az elolvashatja.
+You can leave them out: press Abort and untick them. The report is then much less useful to find the problem.	Kihagyhatod őket: nyomd meg a Megszakítás gombot és vedd ki a jelölést. Ekkor a jelentés sokkal kevésbé segít a hiba megtalálásában.
+By pressing "I agree, continue" you confirm that you were told this personal information is saved in the zip and is sent along when you share it.	Az „Egyetértek, folytatom” gombra kattintva megerősíted, hogy tudomásul vetted: ez a személyes adat a zip-ben van, és megosztáskor együtt küldődik.
+I agree, continue	Egyetértek, folytatom
+Abort	Megszakítás
+Report a problem	Hiba jelentése
+OnAir saved its current state.	Az OnAir elmentette a jelenlegi állapotát.
+OnAir crashed the last time it ran. Its state at the crash was saved.	Az OnAir legutóbb összeomlott. Az összeomláskor lévő állapota elmentésre került.
+OnAir did not respond for a while. Its state at that moment was saved.	Az OnAir egy ideig nem válaszolt. Az akkori állapota elmentésre került.
+OnAir did not respond the last time it ran, and was closed. Its state at that moment was saved.	Az OnAir legutóbb nem válaszolt, és bezárult. Az akkori állapota elmentésre került.
+Answer the three questions and press Save. Attach the zip to a new issue on GitHub (github.com/adswill/OnAir/issues). Nothing is uploaded by OnAir.	Válaszolj a három kérdésre, és nyomd meg a Mentés gombot. Csatold a zip-et egy új GitHub-hibajegyhez (github.com/adswill/OnAir/issues). Az OnAir semmit nem tölt fel.
+No stack dump	Nincs veremkiírás
+What were you doing?	Mit csináltál?
+How can you reproduce it?	Hogyan reprodukálható?
+What is the core problem, or what do you want changed?	Mi a lényeges probléma, vagy mit szeretnél megváltoztatni?
+Troubleshooter (optional)	Hibaelhárító (nem kötelező)
+In the zip	A zip-ben
+Debug dump: the stacks of all threads	Hibakeresési kimenet: az összes szál veremei
