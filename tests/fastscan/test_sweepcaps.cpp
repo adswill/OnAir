@@ -5,6 +5,7 @@
 #include "dect2/fastscan/fwsweep.h"
 #include "dect2/fastscan/plan.h"
 #include "dect2/fastscan/radio_caps.h"
+#include "dect2/sweep/settle_gate.h"
 #include <cmath>
 #include <cstdio>
 #include <map>
@@ -144,11 +145,31 @@ static void testSweepBlocks() {
     CHECK(!firmwareSweepApplies(narrow, radioProfile("hackrf")) && !firmwareSweepApplies(w, radioProfile("rtlsdr")));
 }
 
+// RTL-SDR scan mode: 16 KiB USB transfers, and the samples after a retune are dropped by the retune timestamp, so the discard is a few
+// scan blocks instead of one 256 KiB block (about 51 ms at 2.56 Msps).
+static void testRtlScanModeBlocks() {
+    using namespace dect2::sweep;
+    const SweepCaps& rtl = sweepCapsById("rtlsdr");
+    const double r = rtl.maxRateHz, settle = rtl.settleSec;
+    CHECK(kScanBlockBytes == 16384 && kStreamBlockBytes == 262144);
+    CHECK(std::fabs(blockSeconds(kStreamBlockBytes, r) - 16 * blockSeconds(kScanBlockBytes, r)) < 1e-12);   // 16 scan transfers per stream transfer
+    CHECK(blockSeconds(kScanBlockBytes, r) <= settle && blockSeconds(kStreamBlockBytes, r) > settle);     // a scan block is a fraction of the settle, a stream block is more than it
+    // retune at t = 0: block i (arriving at (i+1) block times) is clean from its start on; the leading blocks are the ones to discard
+    const double blockSec = blockSeconds(kScanBlockBytes, r);
+    double arrivals[40];
+    for (int i = 0; i < 40; i++) arrivals[i] = (i + 1) * blockSec;
+    const size_t k = blocksToDiscard(arrivals, 40, blockSec, 0.0, settle);
+    CHECK(k >= 1 && k < 40);
+    CHECK(k * blockSec >= settle - 1e-9 && (k - 1) * blockSec < settle);
+    CHECK(discardSamplesFor(rtl, r) > 0);
+}
+
 int main() {
     testCaps();
     testPlanOverlap();
     testRevisit();
     testSweepBlocks();
+    testRtlScanModeBlocks();
     if (gFail == 0) printf("sweepcaps: all passed\n");
     return gFail ? 1 : 0;
 }
