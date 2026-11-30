@@ -68,4 +68,10 @@ bool speak(const std::string& text, bool interrupt) {
     return true;
 }
 #endif
+
+#ifdef _WIN32
+bool systemScreenReaderRunning() { BOOL on = FALSE; return SystemParametersInfoW(SPI_GETSCREENREADER, 0, &on, 0) && on; }
+#else
+bool systemScreenReaderRunning() { return false; }   // no query on Linux: the Settings switch decides
+#endif
 }  // namespace a11y

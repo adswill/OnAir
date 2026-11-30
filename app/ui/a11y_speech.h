@@ -77,6 +77,9 @@ struct MessageQueue {
 };
 inline MessageQueue& messageQueue() { static MessageQueue q; return q; }
 
+// A screen reader is running (macOS: VoiceOver; Windows: the screen reader flag; Linux: always false). Platform code in a11y_speech.cpp / a11y_speech_cocoa.mm.
+bool systemScreenReaderRunning();
+
 // Platform speech (a11y_speech.cpp / a11y_speech_cocoa.mm). interrupt: cut off what is being said. Returns false when no speech is available.
 bool speak(const std::string& text, bool interrupt = true);
 
