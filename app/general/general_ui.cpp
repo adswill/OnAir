@@ -1349,6 +1349,7 @@ void generalBar(App& a) {
         ImGui::SameLine(0, 4 * gUi);
         ImGui::TextDisabled("%s", genlayout::offsetText(S.chanOff).c_str());
         tip("The channel is moved this far off the dial. Centre puts it back.");
+    }
     if (S.demod == dect2::GenWfm && live(a) && T(a).wfmFm) {   // 4.9: the pilot lamp, the station name and the radio text of broadcast FM
         const auto& t = T(a);
         ImGui::SameLine(0, 10 * gUi);

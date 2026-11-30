@@ -340,6 +340,7 @@ Proof proveTarget(const HuntTarget& t, const cf32* iq, size_t n, double rate, do
     Proof pr;
     if (t.id == "pocsag") pr = provePocsag(t, iq, n, rate, offHz);
     else if (t.id == "am") pr = proveAm(t, iq, n, rate, offHz);
+    else if (t.id == "aprs" || t.id == "ais") pr = proveHdlc(t, iq, n, rate, offHz);
     else pr = proveSync(t, iq, n, rate, offHz);
     if (pr.ok) pr.mode = t.id;
     return pr;
@@ -360,22 +361,14 @@ HuntUnknown describeUnknown(const cf32* iq, size_t n, double rate, double offHz,
     std::snprintf(b, sizeof b, "%s, snr %.1f dB, width %.1f kHz", best.what.c_str(), c.snrDb, c.bwHz / 1e3);
     u.evidence = b;
     return u;
-    if (t.id == "pocsag") return provePocsag(t, iq, n, rate, offHz);
-    if (t.id == "am") return proveAm(t, iq, n, rate, offHz);
-    if (t.id == "aprs" || t.id == "ais") return proveHdlc(t, iq, n, rate, offHz);
-    return proveSync(t, iq, n, rate, offHz);
 }
 
 // ---------------- stage 1 ----------------
-// The averaged power spectrum of a hop: 2048 linear bins, DC in the middle; empty when the capture is shorter than one frame.
+// The averaged power spectrum of a hop: kLookBins linear bins, DC in the middle; empty when the capture is shorter than one frame.
 std::vector<double> hopPower(const cf32* iq, size_t n) {
-    const size_t N = 2048;
+    const size_t N = kLookBins;
     std::vector<double> sp;
     if (n < N) return sp;
-std::vector<HuntCandidate> huntLook(const cf32* iq, size_t n, double rate, const HuntTarget& t, double bwHz, double thr, const LookLearn* ll, LookOut* lookOut) {
-    std::vector<HuntCandidate> out;
-    const size_t N = kLookBins;
-    if (n < N) return out;
     std::vector<double> pw(N, 0.0);
     int avg = 0;
     for (size_t s = 0; s + N <= n; s += N / 2, avg++) {
@@ -390,11 +383,11 @@ std::vector<HuntCandidate> huntLook(const cf32* iq, size_t n, double rate, const
     return sp;
 }
 
-std::vector<HuntCandidate> huntLook(const cf32* iq, size_t n, double rate, const HuntTarget& t, double bwHz, double thr) {
-    return huntLookPower(hopPower(iq, n), rate, t, bwHz, thr);
+std::vector<HuntCandidate> huntLook(const cf32* iq, size_t n, double rate, const HuntTarget& t, double bwHz, double thr, const LookLearn* ll, LookOut* lookOut) {
+    return huntLookPower(hopPower(iq, n), rate, t, bwHz, thr, ll, lookOut);
 }
 
-std::vector<HuntCandidate> huntLookPower(const std::vector<double>& sp, double rate, const HuntTarget& t, double bwHz, double thr) {
+std::vector<HuntCandidate> huntLookPower(const std::vector<double>& sp, double rate, const HuntTarget& t, double bwHz, double thr, const LookLearn* ll, LookOut* lookOut) {
     std::vector<HuntCandidate> out;
     const size_t N = sp.size();
     if (N < 64) return out;
@@ -521,7 +514,6 @@ bool Hunter::run(sweep::SweepSource& src, const std::atomic<bool>* cancel, HuntL
             st_.hops++;
             const std::vector<double> sp = hopPower(look.data(), look.size());
             if (trace_) trace_->addHop(centre, rate, hopSpan, sp.data(), sp.size(), clock);
-            auto cands = huntLookPower(sp, rate, *t, cfg_.bwHz, cfg_.thresholdDb);
             std::vector<HuntCandidate> cands;
             if (L) {   // stage 1 with the learned gate: per-bin thresholds, then comb lines, spurs and lockouts drop out
                 const int band = (int)std::floor(centre / 1e6);
@@ -531,7 +523,7 @@ bool Hunter::run(sweep::SweepSource& src, const std::atomic<bool>* cancel, HuntL
                 LookOut lo;
                 auto g = lockLearn();
                 ll.raiseDb = L->guard.raiseDb(band);
-                cands = huntLook(look.data(), look.size(), rate, *t, cfg_.bwHz, cfg_.thresholdDb, &ll, &lo);
+                cands = huntLookPower(sp, rate, *t, cfg_.bwHz, cfg_.thresholdDb, &ll, &lo);
                 L->guard.update(band, lo.floorDb, now);
                 if (lo.specDb.size() == kLookBins) std::copy(lo.specDb.begin(), lo.specDb.end(), passDb.begin() + (long)(h * kLookBins));
                 passPeaks.insert(passPeaks.end(), lo.peaks.begin(), lo.peaks.end());
@@ -542,7 +534,7 @@ bool Hunter::run(sweep::SweepSource& src, const std::atomic<bool>* cancel, HuntL
                     return L->spurs.isSpur(f) || L->locks.isLocked((int64_t)std::lround(f), now);
                 }), cands.end());
             } else {
-                cands = huntLook(look.data(), look.size(), rate, *t, cfg_.bwHz, cfg_.thresholdDb);
+                cands = huntLookPower(sp, rate, *t, cfg_.bwHz, cfg_.thresholdDb);
             }
             // snap to the raster, drop learned spurs, keep the best few
             std::vector<HuntCandidate> keep;

@@ -65,10 +65,6 @@ Proof proveTarget(const HuntTarget& t, const cf32* iq, size_t n, double rateHz, 
 
 // ---- stage 1 ----
 struct HuntCandidate { double offHz = 0, snrDb = 0, bwHz = 0; };
-std::vector<HuntCandidate> huntLook(const cf32* iq, size_t n, double rateHz, const HuntTarget& t, double bwHz, double thresholdDb);
-// The averaged power spectrum of a hop (2048 linear bins, DC in the middle); empty when the capture is shorter than one frame.
-std::vector<double> hopPower(const cf32* iq, size_t n);
-std::vector<HuntCandidate> huntLookPower(const std::vector<double>& sp, double rateHz, const HuntTarget& t, double bwHz, double thresholdDb);
 
 // ---- a candidate no proof confirmed: an unknown Found row ----
 // guess: the mode id whose partial proof scored at least kHuntGuessMin (empty: no guess); evidence: one line with that proof's numbers
@@ -88,6 +84,11 @@ struct LookOut {             // what the look saw, for the learning after the pa
     std::vector<scan::SweepPeak> peaks;  // every peak that cleared the threshold, before any gate
     double floorDb = 0;
 };
+// The averaged power spectrum of a hop (kLookBins linear bins, DC in the middle); empty when the capture is shorter than one frame.
+std::vector<double> hopPower(const cf32* iq, size_t n);
+// Stage 1 on a hop's power spectrum (the hunt computes it once and also feeds the sweep trace); huntLook is hopPower + this.
+std::vector<HuntCandidate> huntLookPower(const std::vector<double>& sp, double rateHz, const HuntTarget& t, double bwHz, double thresholdDb,
+                                         const LookLearn* ll = nullptr, LookOut* out = nullptr);
 std::vector<HuntCandidate> huntLook(const cf32* iq, size_t n, double rateHz, const HuntTarget& t, double bwHz, double thresholdDb,
                                     const LookLearn* ll = nullptr, LookOut* out = nullptr);
 

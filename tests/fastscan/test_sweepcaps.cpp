@@ -170,6 +170,8 @@ static void testRtlScanModeBlocks() {
     CHECK(k >= 1 && k < 40);
     CHECK(k * blockSec >= settle - 1e-9 && (k - 1) * blockSec < settle);
     CHECK(discardSamplesFor(rtl, r) > 0);
+}
+
 // LimeSDR retune: a normal retune recalibrates after a big move; a scanner's hops (scan mode) only across the LNA crossover (1.5 GHz on the USB board)
 static void testLimeNoCalPerHop() {
     const double x = 1.5e9;
@@ -185,6 +187,8 @@ static void testLimeNoCalPerHop() {
     CHECK(limeRecalNeeded(1.4e9, 1.6e9, x, true));
     // no calibration made yet: nothing to redo
     CHECK(!limeRecalNeeded(200e6, 0, x, false) && !limeRecalNeeded(1.6e9, 0, x, true));
+}
+
 // HF direct sampling (RX-888): the HF input below half its clock is one capture, so the band is one hop with no retune between parts; the VHF
 // input above it passes an 8 MHz IF, so its hops are that wide; the other radios have no direct limit.
 static void testDirectSampling() {
@@ -203,6 +207,8 @@ static void testDirectSampling() {
     const FastPlan v = planFast(vhf, rx);
     CHECK(v.hops.size() > 100 && (double)v.binsPerHop * v.binHz <= 8e6 + v.binHz);
     CHECK(radioProfile("hackrf").directMaxHz == 0 && std::fabs(radioProfile("rtlsdr").ifBwHz - 2.4e6) < 1);
+}
+
 static void testBladeQuickTuneTable() {
     // one entry per hop centre of the scan; a lookup by frequency finds the hop, a frequency between hops finds none
     const std::vector<double> cs = quickTuneCentres(2400e6, 2480e6, 20e6);   // 2400, 2420, 2440, 2460, 2480 MHz

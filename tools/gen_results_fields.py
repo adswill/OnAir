@@ -6,7 +6,7 @@
 # Run it again (python3 tools/gen_results_fields.py) when a saved struct grows past kMaxFields fields.
 import os
 
-N = 100
+N = 128
 here = os.path.dirname(os.path.abspath(__file__))
 out = os.path.join(here, '..', 'core', 'include', 'dect2', 'results', 'results_fields.h')
 lines = [

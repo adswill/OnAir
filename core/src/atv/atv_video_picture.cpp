@@ -70,13 +70,13 @@ void AtvVideo::Impl::extractPicture(double tL, int row, int field) {
         bp.resize(len);
         std::fill(bp.begin(), bp.end(), 0.f);
         desamp(rawv.data(), 1, bpf.data(), bp.data() + mb, (int)(len - (size_t)nb + 1), nb);
-        // NTSC: the line comb takes the chrominance out, using the line one period back (read from the sample ring); PAL keeps the band-pass
+        // NTSC: the line comb takes the chrominance out, using the line one period back (read from the sample ring)
         if (colourKind == kAtvNtsc && colourNow && P > 0 && (double)sa - P - 8 >= 0) {
             combPrev.resize(len); combC.resize(len);
             combPrevLine(rv.data(), kMask, (double)sa - P, len, combPrev.data());
             ntscCombChroma(rawv.data(), combPrev.data(), bp.data(), combC.data(), len);
             for (size_t k = 0; k < len; k++) lum[k] = rawv[k] - combC[k];
-        if (colourNow && colourKind == kAtvPal) {
+        } else if (colourNow && colourKind == kAtvPal) {
             // PAL: the chroma from the line two back (atv_comb_pal.h); the band-pass where the two lines disagree
             palPrev.resize(len);
             for (size_t k = 0; k < len; k++) {
