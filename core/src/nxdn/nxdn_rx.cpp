@@ -13,6 +13,7 @@
 #include "dect2/voicekeys/voice_decrypt.h"
 #include "dect2/audio/audioout.h"
 #include "dect2/voice/voice_monitor.h"
+#include "dect2/voice/access_learn.h"
 #include <algorithm>
 #include <atomic>
 #include <cmath>
@@ -167,6 +168,7 @@ struct NxdnReceiver::Impl {
     // ------------------------------------------------------------ one chain per symbol rate
     struct Chain {
         int baud = 2400, sps = 20;
+        voice::AccessLearner ranLearn;   // the RAN of this channel: frames of another RAN are dropped once one is learned (voice/access_learn.h)
         std::vector<float> y = std::vector<float>(kYMask + 1, 0.f);
         int64_t yN = 0;
         enum { Search, Track } mode = Search;
@@ -363,8 +365,9 @@ struct NxdnReceiver::Impl {
                 tel.cacOk++; addBer(e, 300); any = true;
                 int ran = 0; for (int i = 2; i < 8; i++) ran = (ran << 1) | info[i];
                 tel.ran = ran;
+                const bool ranOk = c.ranLearn.observe(ran); tel.ranLocked = c.ranLearn.locked();
                 nxdn::Msg m;
-                if (nxdn::parseMsg(info + 8, 147, m)) onMsg(m, c, ran, false);
+                if (ranOk && nxdn::parseMsg(info + 8, 147, m)) onMsg(m, c, ran, false);
             } else tel.cacBad++;
         } else {
             uint8_t info[26]; int e = 0;
@@ -373,6 +376,7 @@ struct NxdnReceiver::Impl {
                 const int st = (info[0] << 1) | info[1];
                 int ran = 0; for (int i = 2; i < 8; i++) ran = (ran << 1) | info[i];
                 tel.ran = ran;
+                const bool ranOk = c.ranLearn.observe(ran); tel.ranLocked = c.ranLearn.locked();
                 if (l.fct == nxdn::kFctSacchSf) {
                     const int part = 3 - st;
                     if (part == 0) for (bool& o : sfOk) o = false;
@@ -381,7 +385,7 @@ struct NxdnReceiver::Impl {
                         uint8_t mb[72];
                         for (int p = 0; p < 4; p++) memcpy(mb + 18 * p, sf[p], 18);
                         nxdn::Msg m;
-                        if (nxdn::parseMsg(mb, 72, m)) onMsg(m, c, ran, true);
+                        if (ranOk && nxdn::parseMsg(mb, 72, m)) onMsg(m, c, ran, true);
                         for (bool& o : sfOk) o = false;
                     }
                 }
@@ -394,7 +398,7 @@ struct NxdnReceiver::Impl {
                     if (nxdn::decode(nxdn::Ch::Facch1, hb, fi, &fe)) {
                         tel.facchOk++; addBer(fe, 144); any = true;
                         nxdn::Msg m;
-                        if (nxdn::parseMsg(fi, 80, m)) onMsg(m, c, tel.ran, false);
+                        if (c.ranLearn.accept(tel.ran) && nxdn::parseMsg(fi, 80, m)) onMsg(m, c, tel.ran, false);
                     } else tel.facchBad++;
                 } else {
                     for (int vf = 0; vf < 2; vf++) {

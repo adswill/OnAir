@@ -59,6 +59,7 @@ struct NxdnTelemetry {
     bool inverted = false;       // the frequency comes upside down
     float berPct = 0;
     int ran = -1;
+    int ranLocked = -1;          // the RAN the receiver locked on (-1: any RAN is accepted until one is learned)
     uint64_t frames = 0, lichBad = 0, sacchOk = 0, sacchBad = 0, facchOk = 0, facchBad = 0, cacOk = 0, cacBad = 0;
     uint64_t voiceFrames = 0, voiceDecoded = 0, lateEntries = 0;
     bool ambe = false;           // mbelib found
