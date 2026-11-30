@@ -468,7 +468,8 @@ struct BleReceiver::Impl {
             seen(d, a, ch, rssi, wall);
             if (!a.name.empty() && (a.nameComplete || d.name.empty() || d.name.size() <= a.name.size())) d.name = a.name;
             if (!a.vendor.empty()) d.vendor = a.vendor;
-            if (!a.beacon.empty()) d.beacon = a.beacon;
+            // a packet with only undecoded bytes does not replace the decoded beacon the device already has
+            if (!a.beacon.empty() && (a.beaconDecoded || !d.beaconDecoded)) { d.beacon = a.beacon; d.beaconDecoded = a.beaconDecoded; }
             if (a.company >= 0) {
                 d.company = a.company;
                 std::string h; char b[4];
