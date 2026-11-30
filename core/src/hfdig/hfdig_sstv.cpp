@@ -99,7 +99,7 @@ struct HfdigSstv::Impl {
         int64_t t0 = 0;
     } rx;
     bool active = false;
-    bool noiseFilter = true;
+    std::atomic<bool> noiseFilter{true};   // the receiver thread reads it; the setter may come from the UI thread
 
     // ------------------------------------------------------------ report
     HfdigSstvTelemetry tel;
@@ -475,6 +475,11 @@ struct HfdigSstv::Impl {
         case Kind::Robot72:
             for (const Scan& s : sp.scans) scan(c, r, s, comp[s.comp]);
             for (int x = 0; x < w; x++) yuvToRgb(comp[kY][(size_t)x], comp[kRY][(size_t)x / 2], comp[kBY][(size_t)x / 2], row(k) + x * 3);
+            rx.rows = k + 1;
+            break;
+        case Kind::RobotBW:   // luminance only: the grey row of the line's Y
+            for (const Scan& s : sp.scans) scan(c, r, s, comp[s.comp]);
+            for (int x = 0; x < w; x++) { const uint8_t g = clamp8(comp[kY][(size_t)x]); uint8_t* o = row(k) + x * 3; o[0] = o[1] = o[2] = g; }
             rx.rows = k + 1;
             break;
         case Kind::Robot36: {

@@ -3,7 +3,7 @@
 
 // SSTV decoder of the HF digital receiver (hfdig_rx.h): gets the 8 kHz upper sideband audio, finds the VIS header (or, when it was missed,
 // the line sync pulses at a known line period), and builds the picture line by line. Modes: Robot 36 and 72, Martin M1 and M2, Scottie
-// S1, S2 and DX, PD50, PD90, PD120 and PD180, Wraase SC2-180. This header, hfdig_sstv.cpp (+ hfdig_sstv_*.cpp) and app/hfdig/hfdig_sstv_ui.cpp
+// S1, S2 and DX, PD50, PD90, PD120 and PD180, Wraase SC2-180, and the black and white Robot 24 and Robot 36 (luminance only). This header, hfdig_sstv.cpp (+ hfdig_sstv_*.cpp) and app/hfdig/hfdig_sstv_ui.cpp
 // belong to SSTV alone.
 //
 // The decoder reports one picture at a time (the one being received, or the last one) and the last kSstvHistory finished ones. Pictures
@@ -11,7 +11,7 @@
 //
 // Test audio (hfdig_gen.h; modeOpt[0] = 1 picks SSTV):
 //   modeOpt[1]  mode, index into the table (sstvModeInfo(): 0 Robot 36, 1 Robot 72, 2 Martin M1, 3 Martin M2, 4 Scottie S1, 5 Scottie S2,
-//               6 Scottie DX, 7 PD50, 8 PD90, 9 PD120, 10 PD180, 11 Wraase SC2-180)
+//               6 Scottie DX, 7 PD50, 8 PD90, 9 PD120, 10 PD180, 11 Wraase SC2-180, 12 Robot 24 B&W, 13 Robot 36 B&W)
 //   modeOpt[2]  1: leave out the VIS header (the decoder then picks the mode from the line period)
 //   modeVal[0]  tuning error of the audio in Hz (all tones move up by it); cfg.sroPpm: error of the sample clock in ppm
 // The picture is sstvTestPicture(): colour bars, a grey gradient and "OnAir" in blocks; it is sent once with a pause before and after, over
@@ -80,6 +80,7 @@ public:
     // the receiver thread: the finished pictures from a results file, or none (the user's Clear)
     void setHistory(std::vector<std::shared_ptr<const HfdigSstvImage>> h);
     // the noise-adaptive picture filter (on by default; a clean picture passes unchanged). Off: the pixels as measured, as in 3.9
+    // (thread safe: an atomic flag, read by the receiver thread)
     void setNoiseFilter(bool on);
 
 private:

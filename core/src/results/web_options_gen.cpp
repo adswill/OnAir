@@ -284,9 +284,10 @@ static bool set_25(Engine& e, const std::string& n, double v) {
     if (n == "setEmphasis") { call(r, &Rx<decltype(r)>::setEmphasis, v); return true; }
     return false;
 }
-static const char kOpt_26[] = R"JSON([{"n":"setDecoders","k":"int","l":"Decoders","h":"which decoders run: 1 RTTY, 2 SSTV, 4 FreeDV, 8 FT8 / FT4 / FT2 / WSPR, 16 HamDRM, 32 the keyboard modes (default 31: all but the keyboard modes)","t":"s"},{"n":"setDemod","k":"int","l":"Demod","h":"the front end's demodulator (HfDemod, hf_demod.h): USB (default), LSB, NFM, AM; Auto counts as USB","t":"s"},{"n":"setDialHz","k":"num","l":"Dial Hz","u":"Hz","t":"s"}])JSON";
+static const char kOpt_26[] = R"JSON([{"n":"setSstvNoiseFilter","k":"bool","l":"Sstv Noise Filter","h":"SSTV picture filter (on by default); takes effect at once, from any thread","t":"s"},{"n":"setDecoders","k":"int","l":"Decoders","h":"which decoders run: 1 RTTY, 2 SSTV, 4 FreeDV, 8 FT8 / FT4 / FT2 / WSPR, 16 HamDRM, 32 the keyboard modes (default 31: all but the keyboard modes)","t":"s"},{"n":"setDemod","k":"int","l":"Demod","h":"the front end's demodulator (HfDemod, hf_demod.h): USB (default), LSB, NFM, AM; Auto counts as USB","t":"s"},{"n":"setDialHz","k":"num","l":"Dial Hz","u":"Hz","t":"s"}])JSON";
 static bool set_26(Engine& e, const std::string& n, double v) {
     auto& r = e.hfdig();
+    if (n == "setSstvNoiseFilter") { call(r, &Rx<decltype(r)>::setSstvNoiseFilter, v); return true; }
     if (n == "setDecoders") { call(r, &Rx<decltype(r)>::setDecoders, v); return true; }
     if (n == "setDemod") { call(r, &Rx<decltype(r)>::setDemod, v); return true; }
     if (n == "setDialHz") { call(r, &Rx<decltype(r)>::setDialHz, v); return true; }
