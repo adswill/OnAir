@@ -5,6 +5,8 @@
 // modulation) and a synthetic band with the target plus confusers (TETRA next to DMR, spurs, noise bursts, FM voice): the scanner must lock
 // only on the target. The false-lock rate and the lock latency are printed.
 #include "dect2/fastscan/hunt.h"
+#include "dect2/fastscan/handoff.h"
+#include "dect2/fastscan/preroll_feed.h"
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -247,6 +249,49 @@ int main() {
         CHECK(missed == 0);
         CHECK(locked == withTarget);
     }
+    // ---- end to end, airband 118-137: sweep -> proof -> park (pre-roll first) -> listen -> carrier drops -> hang -> back to the sweep ----
+    {
+        std::vector<Sig> v;
+        v.push_back(mk(Sig::Spur, 119.3e6, 1)); v.back().amp = 0.8;
+        v.push_back(mk(Sig::FmVoice, 127.5e6, 4)); v.back().amp = 1.0;
+        v.push_back(mk(Sig::Am, 131.725e6, 77));
+        SimSource src(v, R, 4242);
+        HuntConfig cfg;
+        cfg.range = {118e6, 137e6};
+        cfg.target = "am";
+        cfg.settleSec = 0.006;
+        cfg.maxSec = 4.0;
+        Hunter h(cfg, rtl);
+        HuntLock lk;
+        std::string err;
+        const bool got = h.run(src, nullptr, lk, err);
+        CHECK(got);
+        CHECK(got && std::fabs(lk.freqHz - 131.725e6) < 7000);
+        CHECK(got && !lk.preroll.empty());
+        printf("airband e2e: locked %.4f MHz after %.0f ms, pre-roll %.0f ms\n", lk.freqHz / 1e6, h.stats().lockLatencySec * 1e3, 1e3 * (double)lk.preroll.size() / R);
+        if (got) {
+            const auto pre = prerollForDecoder(lk.preroll, lk.rateHz, lk.offHz, 240e3);
+            CHECK(!pre.empty());
+            Handoff ho;   // default hang 1.5 s
+            CHECK(ho.hangSec == 1.5);
+            ho.start();
+            double t = 0;
+            ho.candidate(t, lk.freqHz, 0.1);
+            CHECK(ho.proof(t, "am", pre) == Handoff::Park);
+            CHECK(ho.state() == Handoff::Parked && ho.takePreroll().size() == pre.size());
+            for (; t < 2.0; t += 0.05) CHECK(ho.tick(t, true) == Handoff::None);          // listening while the carrier is there
+            const double drop = t;
+            for (; t < drop + 1.0; t += 0.05) CHECK(ho.tick(t, false) == Handoff::None);  // hang: nothing happens, no retune
+            CHECK(ho.state() == Handoff::Hang);
+            CHECK(ho.tick(t, true) == Handoff::None && ho.state() == Handoff::Parked);   // the reply on the same frequency is still heard
+            const double drop2 = t;
+            Handoff::Act act = Handoff::None;
+            for (; t < drop2 + 3.0 && act == Handoff::None; t += 0.05) act = ho.tick(t, false);
+            CHECK(act == Handoff::Resume && ho.state() == Handoff::Sweeping);
+            CHECK(t - drop2 >= 1.5 && t - drop2 < 1.65);   // back to the sweep right after the hang
+        }
+    }
+
     // the headline line for the gate
     {
         const int trials = 12;

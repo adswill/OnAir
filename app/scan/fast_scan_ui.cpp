@@ -12,6 +12,7 @@
 #include "../memory/memory_ui.h"
 #include "../ui/ui_common.h"
 #include "fast_scan_ui.h"
+#include "hunt_run.h"
 #include "scan_plan.h"
 #include <algorithm>
 #include <atomic>
@@ -341,6 +342,9 @@ void stop() {
 
 void controls(App& a) {
     load();
+    huntrun::tick(a);
+    huntrun::dropdown(a, S.view.bins() ? S.view.startHz : 0.0, S.view.bins() ? S.view.freqOf(S.view.bins()) : 0.0);
+    ImGui::SameLine();
     const bool run = S.running.load();
     if (S.th.joinable() && !run) S.th.join();
     if (ImGui::Button(tr(run ? "Stop" : "Start fast scan"))) { if (run) stop(); else startScan(a); }

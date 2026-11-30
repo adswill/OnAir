@@ -16,7 +16,7 @@ class Handoff {
 public:
     enum State { Idle, Sweeping, Confirming, Parked, Hang };
     enum Act { None, Park, Resume };   // Park: retune live to freqHz() and feed takePreroll() then live IQ to the decoder of mode(); Resume: continue the sweep
-    double hangSec = 3;
+    double hangSec = 1.5;   // the reply on the same frequency is still heard
 
     State state() const { return st_; }
     double freqHz() const { return freq_; }
