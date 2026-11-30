@@ -478,7 +478,7 @@ bool autogainStep(App& a) {
     }
     // what should run: Auto follows a.agcOn (turned off by a manual gain change); a one-shot until it ends
     ag::AgMode want = s.oneShot != ag::AgMode::Off ? s.oneShot : a.agcOn ? ag::AgMode::Auto : ag::AgMode::Off;
-    if (a.dir.state() == DirectionFinder::State::Measuring || a.sweep.active() || a.gopt.opt.active() || s.calRun) want = ag::AgMode::Off;   // the gain must stay put
+    if (a.dir.state() == DirectionFinder::State::Measuring || a.sweep.active() || s.calRun) want = ag::AgMode::Off;   // the gain must stay put
     syncContext(a);
     if (want != s.run) {
         if (want == ag::AgMode::Off) { s.run = ag::AgMode::Off; s.c.stop(); }

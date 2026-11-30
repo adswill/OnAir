@@ -181,7 +181,6 @@ static void statusNotes(App& a, bool run, AdcStatus adc) {
         ImGui::AlignTextToFramePadding();
         if (a.sweep.active()) ImGui::TextColored(pal::heading(), tr("gain helper %d/%d ..."), std::max(0, a.sweep.current()) + 1, (int)a.sweep.entries().size());
         else if (autogainStatus(a)) {}
-        else if (gainOptStatus(a)) {}
         else if (adc == AdcStatus::Overload) ImGui::TextColored(ImVec4(0.95f, 0.35f, 0.25f, 1), tr("ADC OVERLOAD - %s"), tr(adcOverloadAdvice(a, N_("reduce the gain (or enable AGC)"))));
         else if (adc == AdcStatus::High) ImGui::TextColored(ImVec4(0.95f, 0.70f, 0.15f, 1), "%s", tr("ADC level high"));
         else if (adc == AdcStatus::Low) ImGui::TextColored(ImVec4(0.95f, 0.70f, 0.15f, 1), "%s", tr("ADC level low - raise the gain"));
@@ -253,7 +252,6 @@ void statusBar(App& a) {
 }
 
 void gainControl(App& a) {
-    gainOptTick(a);
     if (!a.engine.running() || a.devices[a.devIdx].kind == DeviceInfo::File) { a.sweep = GainSweep(); return; }
     const DeviceInfo& cd = a.devices[a.devIdx];
     const bool generic = cd.isGeneric();

@@ -149,7 +149,6 @@ void modeHeader(const HeaderInfo& h) {
         for (size_t i = keep; i < f.size(); i++) tip += "\n" + f[i];
         ImGui::SetTooltip("%s", tip.c_str());
     }
-    if (gTabOwner && (mg.valid || avail >= 360 * u)) marginOptimiseButton(*gTabOwner);   // one-click Optimise beside the margin meter
 }
 
 }  // namespace kit
