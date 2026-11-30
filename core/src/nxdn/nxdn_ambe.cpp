@@ -43,7 +43,9 @@ bool NxdnAmbe::ok() const { return p_->plug || p_->a != nullptr; }
 void NxdnAmbe::decode(const uint8_t bits[72], int16_t pcm[160]) {
     char fr[4][24];
     nxdn::ambeFrame(bits, fr);
-    decodeFr(fr, pcm);
+    uint8_t rel[4][24];   // no reliabilities: every bit as good as any other (the FEC check and concealment still run)
+    memset(rel, 128, sizeof rel);
+    decodeFrSoft(fr, rel, pcm);
 }
 
 void NxdnAmbe::decodeSoft(const uint8_t bits[72], const uint8_t rel[72], int16_t pcm[160]) {

@@ -14,7 +14,9 @@
 //     audio fades to silence after a few frames.
 // Only the bit path changes; no codec is bundled. Settings > Advanced can turn it off (voicefec::setEnabled).
 #pragma once
+#include <cstddef>
 #include <cstdint>
+#include <vector>
 
 namespace dect2::voicefec {
 
@@ -56,6 +58,20 @@ public:
     static constexpr int kMaxRepeats = 3;   // after this many concealed frames in a row the audio is muted
 private:
     char last_[4][24] = {};
+    bool have_ = false;
+    int repeats_ = 0;
+};
+
+// Concealment for any frame size, for a frame whose FEC is done by the caller (the P25 IMBE frame: its Golay word is checked here, the
+// codec still gets the frame). bad: the frame could not be corrected. A bad frame is replaced by the last good one with a gain of 0.7, the
+// next bad frame in a row is muted (gain 0); a good frame resets it.
+class FrameConcealer {
+public:
+    FrameInfo step(const char* in, char* out, size_t n, bool bad, int errs);
+    void reset() { have_ = false; repeats_ = 0; }
+    int repairedFrames = 0, concealedFrames = 0, frames = 0;
+private:
+    std::vector<char> last_;
     bool have_ = false;
     int repeats_ = 0;
 };
