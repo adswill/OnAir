@@ -8751,3 +8751,160 @@ High	High
 Left to right	Da esquerda para a direita
 Right to left	Da direita para a esquerda
 Transport stream	Fluxo de transporte
+What is encoded. Camera: a webcam or an HDMI / SDI capture card, opened only when you press Start. Still picture: one image sent as a continuous stream (a test card, a slide). Video file: any file FFmpeg can read, played from the start and looped when the length is longer. Test generator: a copy of the transmitter's own moving test picture (the test transport stream the DVB-T2 T2Generator carries in its real PLP). RTMP server: OBS Studio, on this PC or another one on the network, streams its picture and sound to OnAir; nothing else needs to be installed. Put a callsign or other text on it with the Preview tab.	O que é codificado. Câmara: uma webcam ou uma placa de captura HDMI / SDI, aberta só quando premir Iniciar. Imagem fixa: uma imagem enviada como fluxo contínuo (um cartão de teste, um slide). Ficheiro de vídeo: qualquer ficheiro que o FFmpeg leia, reproduzido desde o início e repetido quando a duração for maior. Gerador de teste: uma cópia da imagem de teste em movimento do próprio transmissor (o fluxo de transporte de teste que o T2Generator DVB-T2 leva no seu PLP real). Servidor RTMP: o OBS Studio, neste PC ou noutro da rede, envia a sua imagem e som para o OnAir; não é preciso instalar mais nada. Coloque um indicativo ou outro texto com o separador Pré-visualização.
+The cameras and capture cards found when this window opened. Press Refresh after plugging one in.	As câmaras e placas de captura encontradas quando esta janela abriu. Prima Atualizar depois de ligar uma.
+A PNG, JPEG, BMP or other picture. It is scaled to the resolution below with the picture fit you choose.	Uma imagem PNG, JPEG, BMP ou outra. É redimensionada para a resolução abaixo com o ajuste de imagem que escolher.
+The length below follows the file when you choose it. Picture and sound are decoded in step, so a file is encoded faster than real time when the output is a .ts file.	A duração abaixo segue o ficheiro quando o escolhe. Imagem e som são descodificados em sincronia, por isso um ficheiro é codificado mais depressa do que em tempo real quando a saída é um ficheiro .ts.
+RTMP address	Endereço RTMP
+Where OnAir listens for the RTMP stream, rtmp://address:port/application/stream key. 0.0.0.0 listens on every network card of this PC; port 1935 is the usual RTMP port. In OBS Studio: Settings > Stream, Service "Custom...", and copy the Server and Stream key shown below. One sender at a time; when it stops, OnAir waits for the next one and sends a black picture meanwhile. Windows asks once whether OnAir may accept connections from the network: allow it for private networks.	Onde o OnAir escuta o fluxo RTMP, rtmp://endereço:porta/aplicação/chave do fluxo. 0.0.0.0 escuta em todas as placas de rede deste PC; a porta 1935 é a porta RTMP habitual. No OBS Studio: Definições > Transmissão, Serviço "Personalizado...", e copie o Servidor e a Chave do fluxo mostrados abaixo. Um emissor de cada vez; quando parar, o OnAir aguarda o seguinte e entretanto envia uma imagem preta. O Windows pergunta uma vez se o OnAir pode aceitar ligações da rede: permita-o para redes privadas.
+Pattern	Padrão
+The test generator's picture. Test card: colour bars, a moving sweep and a chequerboard with a bouncing ball, so motion and lost packets are easy to see. Colour bars and Grey ramp: still pictures to check colours and levels. A white bar grows along the bottom once a second.	A imagem do gerador de teste. Cartão de teste: barras de cor, um varrimento em movimento e um xadrez com uma bola a saltar, para que o movimento e os pacotes perdidos sejam fáceis de ver. Barras de cor e Rampa de cinzentos: imagens fixas para verificar cores e níveis. Uma barra branca cresce na base uma vez por segundo.
+Picture fit	Ajuste de imagem
+When the source has another shape than the output (a 4:3 camera in a 16:9 picture). Stretch: fill the picture, shapes look wider or narrower. Letterbox: keep the whole source, with black bars. Crop: fill the picture and cut the edges.	Quando a fonte tem outra forma que a saída (uma câmara 4:3 numa imagem 16:9). Esticar: preenche a imagem, as formas parecem mais largas ou mais estreitas. Letterbox: mantém a fonte inteira, com barras pretas. Cortar: preenche a imagem e corta as bordas.
+What the audio tracks carry. The test tone (1 kHz at -20 dBFS) is handy to check a receiver's sound. The sound of the video file or of the RTMP stream is only there with a video file or the RTMP server as input. Silence still makes a valid audio track.	O que as faixas de áudio transportam. O tom de teste (1 kHz a -20 dBFS) serve para verificar o som de um receptor. O som do ficheiro de vídeo ou do fluxo RTMP só existe com um ficheiro de vídeo ou o servidor RTMP como entrada. O silêncio também faz uma faixa de áudio válida.
+The sound input to use. It is opened only when you press Start.	A entrada de som a usar. Só é aberta quando premir Iniciar.
+MPEG-TS file (.ts): a transport stream file; give it to the transmitter as its "MPEG-TS / video file", it is sent as it is. UDP or RTP stream: sent over the network in real time, to watch in VLC or feed another program. RTP adds a small header with a sequence number, so a player can see lost packets.	Ficheiro MPEG-TS (.ts): um ficheiro de fluxo de transporte; entregue-o ao transmissor como "Ficheiro MPEG-TS / de vídeo", é enviado tal como está. Fluxo UDP ou RTP: enviado pela rede em tempo real, para ver no VLC ou alimentar outro programa. O RTP acrescenta um pequeno cabeçalho com número de sequência, para que um reprodutor veja os pacotes perdidos.
+FFmpeg arguments	Argumentos do FFmpeg
+Extra options for the video encoder, written like on the ffmpeg command line: -preset slow -tune zerolatency -x264-params keyint=50. They are passed to the encoder as a list of options, never through a shell, and they win over the settings above. Options that would change the input, output, container, codec, filters or hardware set-up (-i, -f, -c, -vf, -map, -hwaccel ...) are refused. An option the encoder does not know is reported under the picture after starting. Audio options are not taken.	Opções extra para o codificador de vídeo, escritas como na linha de comandos do ffmpeg: -preset slow -tune zerolatency -x264-params keyint=50. São passadas ao codificador como lista de opções, nunca por uma shell, e prevalecem sobre as definições acima. As opções que alterariam a entrada, a saída, o contentor, o codec, os filtros ou a configuração de hardware (-i, -f, -c, -vf, -map, -hwaccel ...) são recusadas. Uma opção que o codificador não conheça é indicada sob a imagem depois de iniciar. Opções de áudio não são aceites.
+Name for the transmitter	Nome para o transmissor
+The transmitter reads this generator's stream by this name. Several generators can run at once (the tabs at the top); each has its own name: generator:1, generator:2 ...	O transmissor lê o fluxo deste gerador por este nome. Vários geradores podem correr ao mesmo tempo (os separadores no topo); cada um tem o seu nome: generator:1, generator:2 ...
+Where the .ts file is written. An existing file is replaced.	Onde o ficheiro .ts é escrito. Um ficheiro existente é substituído.
+The PC that receives the stream (unicast, e.g. 192.168.1.20) or a multicast group (239.0.0.0 to 239.255.255.255) that any PC on the network can join. Port 5000 unless you change it. 127.0.0.1 is this PC.	O PC que recebe o fluxo (unicast, por exemplo 192.168.1.20) ou um grupo multicast (239.0.0.0 a 239.255.255.255) a que qualquer PC da rede se pode juntar. Porta 5000, salvo se a mudar. 127.0.0.1 é este PC.
+TTL	TTL
+Multicast only: how many routers the stream may cross. 1 keeps it on this network.	Só multicast: quantos routers o fluxo pode atravessar. 1 mantém-no nesta rede.
+How long the .ts file is. One minute for a still picture unless you change it; the file's own length for a video. A stream has no length: it runs until you press Stop.	A duração do ficheiro .ts. Um minuto para uma imagem fixa, salvo se a mudar; a duração do próprio ficheiro para um vídeo. Um fluxo não tem duração: corre até premir Parar.
+TS content	Conteúdo TS
+Which streams go into the transport stream. Audio uses part of the capacity. Multiple audio tracks carry the same sound on their own PIDs, to test receivers that offer a language choice.	Que fluxos entram no fluxo de transporte. O áudio usa parte da capacidade. Várias faixas de áudio levam o mesmo som nos seus próprios PIDs, para testar receptores que oferecem escolha de idioma.
+Audio tracks	Faixas de áudio
+How many audio tracks, each at the audio bitrate below.	Quantas faixas de áudio, cada uma à taxa de bits de áudio abaixo.
+H.264 is widely supported and the safe choice for DVB-T. H.265 needs about 30 % less bitrate, but only newer receivers (DVB-T2 sets) decode it: check your whole chain. MPEG-2 works everywhere but needs about twice the bitrate of H.264. Only the encoders that work on this computer are listed. The FFmpeg in the Linux and macOS packages has MPEG-2 only; on Windows H.264 and H.265 come from Media Foundation (the graphics card when it has an encoder). An orange (!) next to the list tells which hardware encoders are missing here and why.	O H.264 é amplamente suportado e a escolha segura para DVB-T. O H.265 precisa de cerca de 30 % menos taxa de bits, mas só os receptores mais recentes (aparelhos DVB-T2) o descodificam: verifique toda a cadeia. O MPEG-2 funciona em todo o lado, mas precisa de cerca de o dobro da taxa de bits do H.264. Só são listados os codificadores que funcionam neste computador. O FFmpeg dos pacotes Linux e macOS tem só MPEG-2; no Windows, o H.264 e o H.265 vêm do Media Foundation (a placa gráfica, quando tem codificador). Um laranja (!) junto à lista indica quais codificadores de hardware faltam aqui e porquê.
+Rate control	Controlo de taxa
+CBR: a constant rate, predictable, what a broadcast link needs. Constrained VBR: the rate varies with the scene up to 1.5 times the bitrate, so the mux rate needs headroom for the peaks. VBR / CRF: a constant quality instead of a rate (x264 and x265 only), capped at twice the bitrate.	CBR: taxa constante, previsível, o que uma ligação de radiodifusão precisa. VBR restrito: a taxa varia com a cena até 1,5 vezes a taxa de bits, por isso a taxa de multiplex precisa de margem para os picos. VBR / CRF: qualidade constante em vez de taxa (só x264 e x265), limitada ao dobro da taxa de bits.
+Video bitrate	Taxa de bits do vídeo
+More bitrate generally gives a better picture but uses more of the channel. Auto follows a rule of thumb for this codec, resolution, frame rate and frame types; the estimate on the right shows what the whole stream then needs. Untick Auto to set your own. MPEG-2 has a lowest bitrate for each picture size (about 160 bit/s per 16x16 block, e.g. 150 kbit/s at 640x360): a picture must reach the receiver within about 0.7 s.	Mais taxa de bits geralmente dá melhor imagem, mas usa mais do canal. Automático segue uma regra prática para este codec, resolução, taxa de quadros e tipos de quadro; a estimativa à direita mostra o que todo o fluxo então precisa. Desmarque Automático para definir a sua. O MPEG-2 tem uma taxa de bits mínima para cada tamanho de imagem (cerca de 160 bit/s por bloco de 16x16, por exemplo 150 kbit/s a 640x360): uma imagem tem de chegar ao receptor em cerca de 0,7 s.
+CRF	CRF
+The quality level: lower is better and costs more bits. 18 is close to transparent, 23 is the x264 default, 28 is clearly softer.	O nível de qualidade: mais baixo é melhor e custa mais bits. 18 está quase transparente, 23 é o padrão do x264, 28 é claramente mais suave.
+Frame rate	Taxa de quadros
+Pictures per second. Lower rates need less data for motion but look less smooth. Some equipment takes only certain rates: 25 fps in 50 Hz countries, 30 fps in 60 Hz countries.	Imagens por segundo. Taxas mais baixas precisam de menos dados para o movimento, mas parecem menos suaves. Alguns equipamentos aceitam só certas taxas: 25 fps em países de 50 Hz, 30 fps em países de 60 Hz.
+The size of the encoded picture. Lower resolution needs less bitrate and less encoder time. Use a size your receiver supports: 720x576 is standard definition in Europe, 1280x720 and 1920x1080 are HD.	O tamanho da imagem codificada. Resolução mais baixa precisa de menos taxa de bits e menos tempo de codificação. Use um tamanho que o seu receptor suporte: 720x576 é definição padrão na Europa, 1280x720 e 1920x1080 são HD.
+Frame types	Tipos de quadro
+I/P/B: the best compression (B-frames predict from both sides). I/P: no B-frames, a little lower delay. I-only: every picture stands alone; possible, but it needs much more bitrate for the same quality.	I/P/B: a melhor compressão (os quadros B preveem a partir dos dois lados). I/P: sem quadros B, um pouco menos de atraso. Só I: cada imagem fica sozinha; possível, mas precisa de muito mais taxa de bits para a mesma qualidade.
+GOP	GOP
+The time between two keyframes (I-frames). A receiver can start or recover only on a keyframe, so a short GOP helps after a dropout and when switching channel; a long GOP compresses better. 1 to 2 s is common for broadcast.	O tempo entre dois quadros-chave (quadros I). Um receptor só arranca ou recupera num quadro-chave, por isso um GOP curto ajuda após uma falha e ao mudar de canal; um GOP longo comprime melhor. 1 a 2 s é comum na radiodifusão.
+H.264 only. Baseline: simple decoders, no B-frames. Main: the broadcast default, every receiver decodes it. High: better compression, for newer receivers.	Só H.264. Baseline: descodificadores simples, sem quadros B. Main: o padrão da radiodifusão, que todo o receptor descodifica. High: melhor compressão, para receptores mais recentes.
+Pixel format	Formato de píxeis
+4:2:0 colour at 8 bits per sample, the common choice that every receiver decodes. Other formats would need the whole chain to support them.	Cor 4:2:0 a 8 bits por amostra, a escolha comum que todo o receptor descodifica. Outros formatos precisariam de toda a cadeia para os suportar.
+Encoder preset	Predefinição do codificador
+x264 / x265 only. Slower presets compress better (a better picture at the same bitrate) but need more CPU. For a live camera or stream, choose the slowest preset that still keeps up; a warning shows frames that come late.	Só x264 / x265. Predefinições mais lentas comprimem melhor (melhor imagem à mesma taxa de bits), mas precisam de mais CPU. Para uma câmara ou fluxo em direto, escolha a predefinição mais lenta que ainda acompanhe; um aviso mostra os quadros atrasados.
+Latency tuning	Ajuste de latência
+x264 / x265 only. zerolatency removes the encoder's look-ahead and B-frames, so a live picture arrives sooner, at some cost in compression.	Só x264 / x265. zerolatency remove o look-ahead e os quadros B do codificador, para que a imagem em direto chegue mais cedo, com algum custo na compressão.
+Audio codec	Codec de áudio
+Choose one your receiver decodes. MPEG-1 Layer II is accepted by nearly every DVB receiver; AAC sounds better at the same bitrate; AC-3 is common on HD channels. Only the encoders of this FFmpeg are listed.	Escolha um que o seu receptor descodifique. O MPEG-1 Layer II é aceite por quase todo o receptor DVB; o AAC soa melhor à mesma taxa de bits; o AC-3 é comum nos canais HD. Só são listados os codificadores deste FFmpeg.
+Audio bitrate	Taxa de bits do áudio
+Per track. 64 to 96 kbit/s is fine for speech in mono, 128 to 192 kbit/s for music in stereo (MPEG-1 Layer II needs the higher end).	Por faixa. 64 a 96 kbit/s chega para fala em mono, 128 a 192 kbit/s para música em estéreo (o MPEG-1 Layer II precisa da parte alta).
+48 kHz is the broadcast standard; use 32 or 44.1 kHz only if your receiver needs it.	48 kHz é o padrão da radiodifusão; use 32 ou 44,1 kHz só se o seu receptor precisar.
+Mono saves some bitrate; stereo needs more.	O mono poupa alguma taxa de bits; o estéreo precisa de mais.
+TS mux rate	Taxa de multiplex TS
+Service ID	ID do serviço
+The programme number in the PAT and PMT, and the service ID in the SDT. Receivers use it to find the programme; 1 is fine unless you test something specific.	O número do programa no PAT e no PMT, e o ID do serviço no SDT. Os receptores usam-no para encontrar o programa; 1 serve, salvo se testar algo específico.
+The channel name a receiver shows in its list (from the SDT).	O nome do canal que um receptor mostra na sua lista (do SDT).
+The provider name in the SDT; some receivers show it with the channel.	O nome do fornecedor no SDT; alguns receptores mostram-no com o canal.
+PIDs	PIDs
+The packet IDs of the PMT, the video and the audio. Automatic gives one programme with the usual PIDs (PMT 0x1000, video 0x100, audio 0x101). Set them yourself to test a receiver's handling of specific PIDs.	Os IDs de pacote do PMT, do vídeo e do áudio. Automático dá um programa com os PIDs habituais (PMT 0x1000, vídeo 0x100, áudio 0x101). Defina-os você mesmo para testar como um receptor trata PIDs específicos.
+PMT PID	PID do PMT
+Where the programme map table is sent (0x20 to 0x1FFE).	Onde é enviada a tabela de mapa de programas (0x20 a 0x1FFE).
+Video PID	PID de vídeo
+The packet ID of the video stream.	O ID de pacote do fluxo de vídeo.
+Audio PID	PID de áudio
+The packet ID of the first audio track; further tracks follow it.	O ID de pacote da primeira faixa de áudio; as seguintes seguem-na.
+Encodes a camera, a still picture or a video file, with the overlay of the second tab, into an MPEG transport stream: a .ts file, or a UDP / RTP stream to watch in VLC. A .ts file can be given to the transmitter as its "MPEG-TS / video file". The estimate on the right of the first tab shows the bitrate the settings need, so you can fit the stream to your DVB link before encoding; the tab Digital Television Mode Selector shows which DVB modes carry it in your bandwidth at your C/N. Each setting has its own (?). The whole guide: docs/VIDEO-GENERATOR.md.	Codifica uma câmara, uma imagem fixa ou um ficheiro de vídeo, com a sobreposição do segundo separador, num fluxo de transporte MPEG: um ficheiro .ts, ou um fluxo UDP / RTP para ver no VLC. Um ficheiro .ts pode ser entregue ao transmissor como "Ficheiro MPEG-TS / de vídeo". A estimativa à direita do primeiro separador mostra a taxa de bits que as definições precisam, para ajustar o fluxo à sua ligação DVB antes de codificar; o separador Seletor de modo de televisão digital DVB mostra que modos DVB o levam na sua largura de banda com a sua C/N. Cada definição tem o seu próprio (?). O guia completo: docs/VIDEO-GENERATOR.md.
+Picture set: 	Imagem definida: 
+Video set: 	Vídeo definido: 
+Sound set: 	Som definido: 
+Not a picture, video or sound: 	Não é uma imagem, vídeo ou som: 
+Default##vgrtmp	Padrão##vgrtmp
+Not available in this build	Não disponível nesta versão
+this PC	este PC
+In OBS Studio: Settings > Stream, Service "Custom..."	No OBS Studio: Definições > Transmissão, Serviço "Personalizado..."
+Stream key	Chave do fluxo
+(empty)	(vazio)
+This PC	Este PC
+Refresh##vgcam	Atualizar##vgcam
+No camera found. Connect one and press Refresh.	Nenhuma câmara encontrada. Ligue uma e prima Atualizar.
+Picture or folder	Imagem ou pasta
+Video file or folder	Ficheiro de vídeo ou pasta
+File...##vgpath	Ficheiro...##vgpath
+Folder...##vgpath	Pasta...##vgpath
+Nothing to play there: choose a file, or a folder with pictures / videos.	Não há nada para reproduzir aí: escolha um ficheiro, ou uma pasta com imagens / vídeos.
+Slideshow of %d pictures, in name order	Diaporama de %d imagens, por ordem de nome
+%d videos, played in name order	%d vídeos, reproduzidos por ordem de nome
+Start again at the end##vgloop	Recomeçar no fim##vgloop
+Seconds per picture	Segundos por imagem
+Tip: drag a picture, video, sound file or folder onto this window.	Dica: arraste uma imagem, vídeo, ficheiro de som ou pasta para esta janela.
+When the source has another shape than the output (a 4:3 camera in 16:9): stretch it, keep it whole with black bars, or fill the picture and cut the edges	Quando a fonte tem outra forma que a saída (uma câmara 4:3 em 16:9): estique-a, mantenha-a inteira com barras pretas, ou preencha a imagem e corte as bordas
+Only with a video file or the RTMP server as input	Só com um ficheiro de vídeo ou o servidor RTMP como entrada
+Sound file or folder	Ficheiro ou pasta de som
+File...##vgapath	Ficheiro...##vgapath
+Folder...##vgapath	Pasta...##vgapath
+No sound files there.	Não há ficheiros de som aí.
+%d sound files, played in name order	%d ficheiros de som, reproduzidos por ordem de nome
+The sound file replaces the camera's microphone.	O ficheiro de som substitui o microfone da câmara.
+Browse...##vgts	Procurar...##vgts
+Copy##vgspec	Copiar##vgspec
+In Transmit, choose "Video generator" as the video source (or type this name as the video file). Start streaming here first: until then the transmitter sends null packets.	Em Transmitir, escolha "Gerador de vídeo" como fonte de vídeo (ou escreva este nome como ficheiro de vídeo). Inicie a transmissão aqui primeiro: até lá o transmissor envia pacotes nulos.
+The receiving PC (unicast) or a multicast group such as 239.1.1.1	O PC recetor (unicast) ou um grupo multicast como 239.1.1.1
+continuous while streaming	contínuo durante a transmissão
+needs an NVIDIA graphics card (GeForce GTX 600 or newer) with a current driver	precisa de uma placa gráfica NVIDIA (GeForce GTX 600 ou mais recente) com um driver atual
+needs an AMD Radeon graphics card with a current driver	precisa de uma placa gráfica AMD Radeon com um driver atual
+needs Intel graphics (Quick Sync) with its driver, switched on in the BIOS	precisa de gráficos Intel (Quick Sync) com o seu driver, ativados na BIOS
+not supported by the generator yet: it wants the pictures on the graphics card	ainda não suportado pelo gerador: quer as imagens na placa gráfica
+needs a Mac with a hardware video encoder	precisa de um Mac com codificador de vídeo por hardware
+Windows found no graphics card encoder for it; Windows' own software encoder is used instead when it works	O Windows não encontrou codificador na placa gráfica para isto; usa-se o codificador por software do próprio Windows quando funciona
+needs the HEVC Video Extensions from the Microsoft Store	precisa das Extensões de Vídeo HEVC da Microsoft Store
+needs Windows Media Foundation (the Media Feature Pack on Windows N editions)	precisa do Windows Media Foundation (o Media Feature Pack nas edições Windows N)
+does not work on this computer	não funciona neste computador
+The list shows only the encoders that work on this computer. A hardware encoder needs the matching graphics card and driver.	A lista mostra só os codificadores que funcionam neste computador. Um codificador de hardware precisa da placa gráfica e do driver correspondentes.
+Not available here:	Não disponível aqui:
+No %s encoder works here: the FFmpeg OnAir is built with has none for this computer. The bundled LGPL build has no H.264 or H.265 software encoder (x264 and x265 are GPL).	Nenhum codificador %s funciona aqui: o FFmpeg com que o OnAir é compilado não tem nenhum para este computador. A versão LGPL incluída não tem codificador de software H.264 ou H.265 (x264 e x265 são GPL).
+Hardware encoder: preset, tuning and CRF do not apply	Codificador de hardware: predefinição, ajuste e CRF não se aplicam
+CRF needs x264 or x265	CRF precisa de x264 ou x265
+CBR gives a predictable rate; VBR varies with the scene and needs headroom for the peaks	CBR dá uma taxa previsível; VBR varia com a cena e precisa de margem para os picos
+kbit/s	kbit/s
+Auto##vgvkbps	Automático##vgvkbps
+Follow the suggestion for this codec, resolution, frame rate and frame types	Seguir a sugestão para este codec, resolução, taxa de quadros e tipos de quadro
+The lowest video bitrate for MPEG-2 at	A taxa de bits de vídeo mais baixa para MPEG-2 a
+MPEG-2 tells the receiver with each picture how long to wait for it, at most about 0.7 s. Even at the lowest quality, a picture of this size needs about 160 bit/s per 16x16 block to arrive in time; below that the encoder cannot make a valid stream. For a lower bitrate, choose a smaller picture, or H.264 / H.265 if this FFmpeg has them.	O MPEG-2 diz ao receptor, com cada imagem, quanto tempo esperar por ela, no máximo cerca de 0,7 s. Mesmo na qualidade mais baixa, uma imagem deste tamanho precisa de cerca de 160 bit/s por bloco de 16x16 para chegar a tempo; abaixo disso o codificador não consegue fazer um fluxo válido. Para uma taxa de bits mais baixa, escolha uma imagem mais pequena, ou H.264 / H.265 se este FFmpeg os tiver.
+Lower is better quality and more bits. The rate is capped at twice the bitrate above.	Mais baixo é melhor qualidade e mais bits. A taxa é limitada ao dobro da taxa de bits acima.
+This encoder makes no B-frames	Este codificador não faz quadros B
+I-only is possible but needs much more bitrate for the same quality	Só I é possível, mas precisa de muito mais taxa de bits para a mesma qualidade
+all-intra	todo intra
+H.264 profiles only	só perfis H.264
+yuv420p, 8-bit (the common choice every receiver takes)	yuv420p, 8 bits (a escolha comum que todo o receptor aceita)
+Slower presets compress better but need more time	Predefinições mais lentas comprimem melhor mas precisam de mais tempo
+x264 and x265 only	só x264 e x265
+zerolatency	zerolatency
+Less encoder buffering for live use, at some cost in compression (no B-frames)	Menos memorização intermédia do codificador para uso em direto, com algum custo na compressão (sem quadros B)
+encoder option(s) will be passed	opção(ões) do codificador serão passadas
+none available	nenhuma disponível
+Auto##vgmux	Automático##vgmux
+The total TS rate with signalling and null packets. Set it to what the DVB link carries, or let it follow the estimate.	A taxa TS total com sinalização e pacotes nulos. Defina-a para o que a ligação DVB transporta, ou deixe-a seguir a estimativa.
+Automatic##vgpid	Automático##vgpid
+Audio track n uses the audio PID + n, up to	A faixa de áudio n usa o PID de áudio + n, até
+Estimated bitrate	Taxa de bits estimada
+Indicative: a rule of thumb per codec, not a measurement	Indicativa: uma regra prática por codec, não uma medição
+Video peak	Pico de vídeo
+PES and TS headers, PCR	Cabeçalhos PES e TS, PCR
+PAT, PMT, SDT	PAT, PMT, SDT
+Suggested mux rate	Taxa de multiplex sugerida
+Mux rate used	Taxa de multiplex usada
+video | audio | headers | signalling | null packets	vídeo | áudio | cabeçalhos | sinalização | pacotes nulos
+Off: only the input, the resolution and the frame rate; every other setting keeps its value. On: the output (file or stream), the sound and every encoder and transport stream setting.	Desligado: só a entrada, a resolução e a taxa de quadros; cada outra definição mantém o seu valor. Ligado: a saída (ficheiro ou fluxo), o som e todas as definições do codificador e do fluxo de transporte.
+Your text	O seu texto
+Rolling text: news, call sign, frequency...	Texto em movimento: notícias, indicativo, frequência...
+Drag onto the picture	Arraste para cima da imagem
+Drag a block from this list onto the picture, or double-click it to put it in the middle. Drag a block to move it, and the blue corner to resize a logo or the rolling band. Magnetic: blocks snap to each other's edges and to the picture's edges and centre; hold Alt to place freely. Click a block to change its text, font size, colour and box on the right; Delete removes it. Parameter blocks show the current value from the first tab and follow it. What you see is drawn by the same code as the encoded picture; while encoding, the picture here is the encoder's own and your changes go out on the next frame. More in docs/VIDEO-GENERATOR.md.	Arraste um bloco desta lista para cima da imagem, ou clique duas vezes nele para o pôr no meio. Arraste um bloco para o mover, e o canto azul para redimensionar um logótipo ou a faixa em movimento. Magnético: os blocos encaixam nas bordas uns dos outros e nas bordas e no centro da imagem; mantenha Alt para posicionar livremente. Clique num bloco para mudar o seu texto, tamanho de letra, cor e caixa à direita; Delete remove-o. Os blocos de parâmetros mostram o valor atual do primeiro separador e acompanham-no. O que vê é desenhado pelo mesmo código da imagem codificada; durante a codificação, a imagem aqui é a do próprio codificador e as suas alterações saem no quadro seguinte. Mais em docs/VIDEO-GENERATOR.md.
+Logo	Logótipo
+A logo from a PNG file (transparency kept), scaled into its box	Um logótipo de um ficheiro PNG (transparência mantida), redimensionado para a sua caixa
+Your own text, more lines allowed	O seu próprio texto, com mais linhas permitidas
+Rolling text	Texto em movimento
+A band with text running through it; direction and speed per block	Uma faixa com texto a correr por ela; direção e velocidade por bloco
