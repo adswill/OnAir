@@ -6556,3 +6556,153 @@ maybe now (days not fixed)	vielleicht jetzt (Tage nicht festgelegt)
 times not listed	Zeiten nicht angegeben
 Other frequencies this station announces: the same multiplex, or the same programme on AM, FM or DAB. Click to tune. Greyed: not on the air now by its own schedule.	Weitere Frequenzen, die dieser Sender ankündigt: derselbe Multiplex oder dasselbe Programm auf AM, UKW oder DAB. Anklicken zum Abstimmen. Ausgegraut: laut eigenem Plan gerade nicht auf Sendung.
 same multiplex	gleicher Multiplex
+The speed in the rig's own menu must match (Icom: CI-V baud rate). Data bits 	Die Geschwindigkeit im Menü des Funkgeräts muss übereinstimmen (Icom: CI-V-Baudrate). Datenbits 
+ are set from the model.	 werden vom Modell vorgegeben.
+alternative programme	alternatives Programm
+Stations heard	Gehörte Sender
+Programme	Programm
+Frequencies, kHz	Frequenzen, kHz
+Channel filter	Kanalfilter
+Keeps only the DRM channel width and drops the AM stations beside it. 10 kHz: most DRM30 broadcasts. The box in the spectrum follows this choice (off: the occupancy found in the signal). The receiver still detects the occupancy itself. Changing it restarts the search.	Lässt nur die DRM-Kanalbreite durch und verwirft die AM-Sender daneben. 10 kHz: die meisten DRM30-Übertragungen. Das Feld im Spektrum folgt dieser Wahl (aus: die im Signal gefundene Belegung). Der Empfänger erkennt die Belegung weiterhin selbst. Eine Änderung startet die Suche neu.
+DOCSIS	DOCSIS
+upstream	Upstream
+downstream	Downstream
+ITU-T J.83 annex B: North American cable, 64-QAM or 256-QAM with its own error correction.	ITU-T J.83 Anhang B: nordamerikanisches Kabel, 64-QAM oder 256-QAM mit eigener Fehlerkorrektur.
+Looking for the announcement channel. It can take a few seconds once the carrier is locked.	Suche nach dem Ankündigungskanal. Das kann einige Sekunden dauern, sobald der Träger eingerastet ist.
+Announcement channel from	Ankündigungskanal von
+Times the stream changed	Anzahl der Stream-Wechsel
+Network information	Netzinformationen
+Service information	Dienstinformationen
+complete, checksum wrong	vollständig, Prüfsumme falsch
+complete	vollständig
+Could not write	Konnte nicht schreiben
+The file is no longer held by the receiver	Die Datei wird vom Empfänger nicht mehr gehalten
+no file yet	noch keine Datei
+Files	Dateien
+Announcement channel	Ankündigungskanal
+no session yet	noch keine Sitzung
+Some sessions use ROUTE. OnAir lists them but does not receive them yet.	Einige Sitzungen nutzen ROUTE. OnAir listet sie auf, empfängt sie aber noch nicht.
+DVB-NIP: internet data sent over a DVB-S2 satellite carrier. Set the carrier in the tuning bar.	DVB-NIP: Internetdaten, gesendet über einen DVB-S2-Satellitenträger. Den Träger in der Abstimmleiste einstellen.
+no services yet	noch keine Dienste
+symbol rate	Symbolrate
+GSE frames	GSE-Rahmen
+IP packets	IP-Pakete
+UDP datagrams	UDP-Datagramme
+Announcement	Ankündigung
+Auto measures the width of the carrier in the spectrum. Set it by hand for weak or narrow carriers.	Auto misst die Breite des Trägers im Spektrum. Bei schwachen oder schmalen Trägern von Hand einstellen.
+Feed hunter: try every narrow carrier	Feed-Suche: jeden schmalen Träger testen
+Contribution feeds: carriers up to 12 Msym/s, tried one by one for 20 seconds. Carriers that appear after the first 30 seconds are marked new. A carrier that never locks may be another standard or not TV at all.	Contribution-Feeds: Träger bis 12 Msym/s, je 20 Sekunden einzeln getestet. Träger, die nach den ersten 30 Sekunden erscheinen, werden als neu markiert. Ein Träger, der nie einrastet, ist vielleicht ein anderer Standard oder gar kein Fernsehen.
+No narrow carrier found yet.	Noch kein schmaler Träger gefunden.
+trying	testet
+Try the rest again	Rest erneut testen
+ISS HamTV preset	ISS-HamTV-Voreinstellung
+ISS HamTV: 2395 MHz, DVB-S, 2.0 Msym/s, FEC 1/2. Needs an S-band antenna and pass tracking; check ARISS for whether it is on.	ISS HamTV: 2395 MHz, DVB-S, 2,0 Msym/s, FEC 1/2. Braucht eine S-Band-Antenne und Überflugverfolgung; ob er sendet, steht bei ARISS.
+TPS decoded	TPS dekodiert
+OFDM found	OFDM gefunden
+Searching	Suche
+Codewords ok/bad	Codewörter ok/fehlerhaft
+SNR from the continual pilots (dB)	SNR aus den kontinuierlichen Piloten (dB)
+Start the receiver with DVB-SH selected.	Empfänger mit ausgewähltem DVB-SH starten.
+channel width	Kanalbreite
+waveform	Wellenform
+TDM (SH-B)	TDM (SH-B)
+TDM	TDM
+code rate	Coderate
+time interleaver	Zeitinterleaver
+low latency	niedrige Latenz
+signalled; the low latency bursts (annex B) are not separated	signalisiert; die Bursts mit niedriger Latenz (Anhang B) werden nicht getrennt
+OFDM	OFDM
+cell id	Zell-ID
+TPS frames	TPS-Rahmen
+codewords	Codewörter
+input rate	Eingangsrate
+too low for DVB-SH	zu niedrig für DVB-SH
+Automatic tries 5, 8, 7, 6 and 1.7 MHz until OFDM symbols are found.	Automatik probiert 5, 8, 7, 6 und 1,7 MHz, bis OFDM-Symbole gefunden werden.
+OFDM and TDM	OFDM und TDM
+OFDM (SH-A)	OFDM (SH-A)
+Automatic tries each channel width as OFDM and then as TDM (the satellite form, whose symbol rate is found from the table of the standard).	Automatik probiert jede Kanalbreite als OFDM und danach als TDM (die Satellitenform, deren Symbolrate aus der Tabelle des Standards ermittelt wird).
+TDM scrambling code	TDM-Scrambling-Code
+The physical layer scrambling sequence number n of the TDM waveform; 0 is the default of a single-beam system.	Die Nummer n der Scrambling-Sequenz der physikalischen Schicht der TDM-Wellenform; 0 ist der Standard eines Einzelstrahl-Systems.
+Low-priority stream	Stream mit niedriger Priorität
+Hierarchical 16-QAM carries two streams: the robust high-priority one (default) and the low-priority one.	Hierarchisches 16-QAM trägt zwei Streams: den robusten mit hoher Priorität (Standard) und den mit niedriger Priorität.
+This satellite is below your horizon.	Dieser Satellit liegt unter deinem Horizont.
+Point the antenna %s (%.0f deg), %.1f deg up.	Antenne auf %s (%.0f Grad) ausrichten, %.1f Grad hoch.
+Chosen from your position as the highest satellite.	Aus deiner Position als höchster Satellit gewählt.
+Undo##easesat	Rückgängig##easesat
+Auto band	Automatisches Band
+Listens 30 s on each band used in your region, settles where devices are heard and keeps sampling the others. One radio can still miss a device that sends rarely. Tuning by hand turns it off.	Hört 30 s auf jedem in deiner Region genutzten Band, bleibt dort, wo Geräte zu hören sind, und tastet die anderen weiter ab. Ein Funkgerät kann ein selten sendendes Gerät trotzdem verpassen. Abstimmen von Hand schaltet es aus.
+Starts when the receiver runs.	Startet, sobald der Empfänger läuft.
+Auto band off: you tuned by hand.	Automatisches Band aus: du hast von Hand abgestimmt.
+On %.2f MHz, where decodes arrive.	Auf %.2f MHz, wo Dekodierungen eintreffen.
+Looking for devices, now on %.2f MHz.	Suche nach Geräten, jetzt auf %.2f MHz.
+%d repeaters from Open Repeater, downloaded %s	%d Relais von Open Repeater, heruntergeladen %s
+%d repeaters, %d rows skipped	%d Relais, %d Zeilen übersprungen
+Repeaters near me	Relais in meiner Nähe
+Lists the repeaters closest to your position from a list you import. Clicking one tunes to it.	Listet die Relais nahe deiner Position aus einer importierten Liste. Ein Klick stimmt darauf ab.
+Import list...	Liste importieren...
+Download from Open Repeater	Von Open Repeater herunterladen
+Downloads the repeaters within 300 km of your position from openrepeater.org (CC0 data) with your own API key (free account, 30 requests a day), and keeps a copy on this computer. Needs your position (View > Map) and the key below.	Lädt die Relais im Umkreis von 300 km um deine Position von openrepeater.org (CC0-Daten) mit deinem eigenen API-Schlüssel (kostenloses Konto, 30 Anfragen am Tag) und speichert eine Kopie auf diesem Computer. Braucht deine Position (Ansicht > Karte) und den Schlüssel unten.
+Open Repeater API key	API-Schlüssel für Open Repeater
+Repeater data: Open Repeater (openrepeater.org), CC0. Your key and the list stay on this computer; nothing is bundled.	Relais-Daten: Open Repeater (openrepeater.org), CC0. Dein Schlüssel und die Liste bleiben auf diesem Computer; nichts wird mitgeliefert.
+OnAir ships no repeater list. Download one from Open Repeater with your own free API key, or export a CSV from a repeater directory you use (columns for the output frequency and the position) and import it here. It stays on this computer.	OnAir liefert keine Relaisliste mit. Lade eine mit deinem eigenen kostenlosen API-Schlüssel von Open Repeater herunter oder exportiere eine CSV aus einem Relaisverzeichnis, das du nutzt (Spalten für Ausgabefrequenz und Position), und importiere sie hier. Sie bleibt auf diesem Computer.
+Set your position (View > Map) to see the ones near you.	Lege deine Position fest (Ansicht > Karte), um die nahen zu sehen.
+None within 300 km in this list.	Keine im Umkreis von 300 km in dieser Liste.
+Call	Rufzeichen
+Transponders this network announces	Transponder, die dieses Netz ankündigt
+Pol	Pol
+Mod	Mod
+this one	dieser hier
+Align	Ausrichten
+Align the dish	Schüssel ausrichten
+no signal yet	noch kein Signal
+Peak %.1f dB	Spitze %.1f dB
+Sound tone	Klangton
+Rises with the level, so you can aim without looking at the screen. Off until ticked.	Steigt mit dem Pegel, damit du ausrichten kannst, ohne auf den Bildschirm zu schauen. Aus, bis das Häkchen gesetzt ist.
+Move the dish in small steps and let the bar settle after each one.	Bewege die Schüssel in kleinen Schritten und lass den Balken nach jedem Schritt zur Ruhe kommen.
+The voice codec for this mode is not installed. Calls and data still decode, the sound stays off.	Der Sprach-Codec für diesen Modus ist nicht installiert. Rufe und Daten werden weiterhin dekodiert, der Ton bleibt aus.
+Hide##codecnote	Ausblenden##codecnote
+Needs a user test	Braucht einen Test durch Nutzer
+Written from the public Eurobalise specification (UNISIG SUBSET-036) only; no real recording was available. EBICab 700 and 900 telegram formats are not public and are not decoded: such bursts are listed with their length.	Nur nach der öffentlichen Eurobalise-Spezifikation (UNISIG SUBSET-036) geschrieben; keine echte Aufnahme verfügbar. Die Telegrammformate EBICab 700 und 900 sind nicht öffentlich und werden nicht dekodiert: solche Bursts werden mit ihrer Länge aufgelistet.
+Radio: HackRF or another receiver that reaches 4.2 MHz at 4 Msps or more, antenna: a small loop near the track-side antenna.	Funkgerät: HackRF oder ein anderer Empfänger, der 4,2 MHz bei 4 Msps oder mehr erreicht; Antenne: eine kleine Schleife nahe der gleisseitigen Antenne.
+The up-link is a magnetic field around 4.234 MHz (FSK 3.951 / 4.516 MHz, 564.48 kbit/s). It exists only while a train's 27.095 MHz tele-powering field is over the balise. The radio is tuned 1 MHz higher so the signal stays clear of the DC spike.	Der Uplink ist ein Magnetfeld um 4,234 MHz (FSK 3,951 / 4,516 MHz, 564,48 kbit/s). Es existiert nur, während das Speisefeld der Bahn mit 27,095 MHz über der Balise liegt. Das Funkgerät ist 1 MHz höher abgestimmt, damit das Signal vom DC-Spike frei bleibt.
+Copies	Kopien
+no telegrams yet	noch keine Telegramme
+Balise in group	Balise in Gruppe
+Group size	Gruppengröße
+no balises yet	noch keine Balisen
+First bits (hex) and hint	Erste Bits (hex) und Hinweis
+no other bursts	keine weiteren Bursts
+Balise	Balise
+telegrams	Telegramme
+without a telegram	ohne Telegramm
+data rate	Datenrate
+Telegram	Telegramm
+The speakers could not be opened.	Die Lautsprecher konnten nicht geöffnet werden.
+The radio's sound output could not be opened.	Der Audioausgang des Funkgeräts konnte nicht geöffnet werden.
+Transmit time-out: the radio waits until the EchoLink station stops.	Sende-Timeout: das Funkgerät wartet, bis die EchoLink-Station aufhört.
+password	Passwort
+saved (type to change)	gespeichert (zum Ändern eingeben)
+A callsign validated by EchoLink (echolink.org) is needed. The password is kept in the settings and never shown or logged.	Ein von EchoLink (echolink.org) bestätigtes Rufzeichen wird benötigt. Das Passwort wird in den Einstellungen gespeichert und nie angezeigt oder protokolliert.
+Repeaters	Relais
+Conferences	Konferenzen
+Search callsign, place or node	Rufzeichen, Ort oder Node suchen
+Refresh list	Liste aktualisieren
+Description	Beschreibung
+Node	Node
+Connect to	Verbinden mit
+That station is not in the list any more: refresh it.	Diese Station ist nicht mehr in der Liste: aktualisiere sie.
+Disconnect everyone	Alle trennen
+Disconnect	Trennen
+Hosting a conference: %s connected	Konferenz wird gehostet: %s verbunden
+Packets in / lost	Pakete ein / verloren
+calling	ruft
+RECEIVING	EMPFANG
+quiet	still
+not transmitting	sendet nicht
+Hold to talk	Zum Sprechen halten
+Talk (latched)	Sprechen (verriegelt)
+VOX	VOX
+Station info	Stationsinfo
+Type a message and press Enter	Nachricht tippen und Enter drücken
+Packets in %llu, out %llu, lost %llu	Pakete ein %llu, aus %llu, verloren %llu
+Directory servers	Verzeichnisserver
