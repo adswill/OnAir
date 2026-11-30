@@ -318,6 +318,8 @@ std::vector<cf> ofdmFrame(const Definition& d, const std::vector<uint8_t>& frame
 // on-air chips of one frame: preamble, sync word and the coded frame, line coded
 std::vector<uint8_t> frameChips(const Definition& d, const std::vector<uint8_t>& frameBytes);
 std::vector<cf> generate(const Definition& d, const std::vector<std::vector<uint8_t>>& frames, const GenOptions& o);
+// the test signal of the built-in test source (#666): a few random frames at fs, noise free, to play over and over
+std::vector<cf> synthLoop(const Definition& d, double fs, int frames = 8, uint32_t seed = 1);
 
 // ---------------------------------------------------------------- library
 struct Example { std::string file, text; };

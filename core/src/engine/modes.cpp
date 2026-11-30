@@ -691,7 +691,21 @@ double minSampleRateFor(int stdMode, double bandwidthMhz) {
     }
 }
 
+namespace {
+std::mutex gPluginSynthMu;
+std::map<int, PluginSynthMaker>& pluginSynths() { static std::map<int, PluginSynthMaker> m; return m; }
+}
+void registerPluginSynth(int stdMode, PluginSynthMaker maker) {
+    std::lock_guard<std::mutex> lk(gPluginSynthMu);
+    pluginSynths()[stdMode] = std::move(maker);
+}
+
 std::unique_ptr<ModeSynth> makeModeSynth(int stdMode, const SynthConfig& cfg, double sampleRate) {
+    if (isPluginStd(stdMode)) {
+        PluginSynthMaker mk;
+        { std::lock_guard<std::mutex> lk(gPluginSynthMu); auto it = pluginSynths().find(stdMode); if (it != pluginSynths().end()) mk = it->second; }
+        return mk ? mk(cfg, sampleRate) : nullptr;
+    }
     switch (stdMode) {
     case 4: return makeDabSynth(cfg, sampleRate);
     case 3: if (sampleRate < 6.5e6 || sampleRate > 2 * atsc::kSymbolRate) { DIAG_DEBUG(699551, "The ATSC test signal was asked for at %.0f Hz, outside the range it supports, so none is made.", sampleRate); return nullptr; } return std::make_unique<AtscSynth>(cfg, sampleRate);

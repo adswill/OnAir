@@ -9,6 +9,7 @@
 #include "../app.h"
 #include "../ui/theme.h"
 #include "dect2/common/u8file.h"
+#include "dect2/engine/mode_synth.h"
 #include "dect2/engine/mode_tuning.h"
 #include "dect2/modebuilder/modebuilder.h"
 #include "dect2/protolab/protolab.h"
@@ -96,6 +97,24 @@ struct Registry {
 };
 Registry R;
 
+// plays the Mode Builder test signal in a loop, at 0.5 peak (the source rounds to 8 bits)
+class LoopSynth : public dect2::ModeSynth {
+public:
+    LoopSynth(const mb::Definition& d, double fs) : fs_(fs > 0 ? fs : d.sampleRate), buf_(mb::synthLoop(d, fs_)) {
+        float pk = 0;
+        for (const auto& x : buf_) pk = std::max(pk, std::max(std::fabs(x.real()), std::fabs(x.imag())));
+        if (pk > 0) for (auto& x : buf_) x *= 0.5f / pk;
+    }
+    double sampleRate() const override { return fs_; }
+    void generate(dect2::cf32* out, size_t n) override {
+        for (size_t i = 0; i < n; i++) { out[i] = buf_.empty() ? dect2::cf32(0.f, 0.f) : buf_[pos_]; if (++pos_ >= buf_.size()) pos_ = 0; }
+    }
+private:
+    double fs_;
+    std::vector<mb::cf> buf_;
+    size_t pos_ = 0;
+};
+
 void addRow(const Registered& r, const mb::Definition& d) {
     std::string blurb = d.description.empty() ? r.name : d.description;
     if (blurb.size() > 200) blurb.resize(200);
@@ -104,6 +123,8 @@ void addRow(const Registered& r, const mb::Definition& d) {
     addCustomModeRow(r.family, r.name, blurb, sub);
     const double rate = std::max(d.sampleRate, std::max(4 * d.symbolRate, 2 * d.bandwidth()));
     dect2::registerPluginTuning(r.family + 2, "custom-" + r.id, r.name, 0.001, 300000, d.freqMhz, rate, std::max(0.001, d.bandwidth() / 1e6));
+    // the built-in test signal of this mode: random frames of the definition, played over and over (#666)
+    dect2::registerPluginSynth(r.family + 2, [d](const dect2::SynthConfig&, double fs) { return std::unique_ptr<dect2::ModeSynth>(new LoopSynth(d, fs)); });
 }
 
 bool loadRegistered(const Registered& r, mb::Definition& d, std::string& err) {
