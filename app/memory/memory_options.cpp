@@ -84,7 +84,7 @@ namespace {
 // and started again at the end, so the frequency, options and gains are all in place when it opens.
 struct AppHost : dect2::MemoryHost {
     App& a;
-    bool restart = false, wasRunning = false;
+    bool restart = false, wasRunning = false, live = false;
     explicit AppHost(App& app) : a(app) { wasRunning = a.engine.running(); }
     bool hasMode(const std::string& id) override { return memoryModeIndex(id) >= 0; }
     bool setMode(const dect2::Memory& m, std::string& note) override {
@@ -94,8 +94,13 @@ struct AppHost : dect2::MemoryHost {
         if (txViewFlag()) { note = "leave the transmit view first"; return false; }
         if (modeSelected(a, md)) return true;
         if (a.scanner.progress().running && wasRunning) { note = "a channel scan is using the radio: stop it first"; return false; }
-        if (wasRunning) { a.engine.stop(); restart = true; note = std::string("restarted in ") + md.name; }
+        const int oldFam = a.family, oldDev = a.devIdx;
+        if (wasRunning && !(isGeneralFamily(oldFam) || isGeneralFamily(md.family))) { a.engine.stop(); restart = true; note = std::string("restarted in ") + md.name; }
         ::setMode(a, md.family, subIndexOf(md.subId));
+        if (wasRunning && !restart) {   // General <-> decoder: retune only when the radio keeps its rate
+            if (modeSwitchKeepsRadio(a, oldFam, oldDev)) live = true;
+            else { a.engine.stop(); restart = true; note = std::string("restarted in ") + md.name; }
+        }
         return true;
     }
     void setOption(const std::string& k, const std::string& v) override {
@@ -129,6 +134,7 @@ bool memoryRecallApp(App& a, const dect2::Memory& m, bool withMode, std::string&
     note = r.note;
     if (!r.ok) return false;
     if (h.restart) startReceiver(a);
+    else if (h.live) modeSwitchRetune(a);
     else savePrefs(a);
     if (note.empty() && !h.wasRunning) note = r.modeChanged ? "set up for the next start" : "";
     return true;

@@ -42,3 +42,5 @@ signal and OnAir goes back to the General receiver (a plain spectrum, no decoder
 Identification is the classical-DSP identifier of docs/IDENTIFIER.md: calibrated on OnAir's own test signals, not on every
 real signal. DVB-T and DVB-T2 share one label (both open the same DVB mode, which finds out which it is).
 SSB sideband is a convention for the band, not measured.
+- **No stop when switching:** the Mode menu's General entry, "Decode this" and "Back to General" retune the running radio (no stop, no
+  reopen) when it can keep its current sample rate and filter and is the same radio; otherwise the radio is reopened as before (`app/ui/mode_switch.h`).

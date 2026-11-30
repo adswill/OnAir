@@ -1320,6 +1320,10 @@ void scannerControl(App& a, int what);                                  // 0 sto
 void scannerTuning(float squelchDb, double hangSec, double holdMaxSec, double prioritySec);
 void scanViewWindow(App& a);                                            // scan_view_ui.cpp: the merged Scanner view (a.scanViewOpen)
 void selectMode(App& a, int family, const char* subId = nullptr);
+// After setMode() on a running receiver: true when only a retune is needed (General <-> decoder, same radio, same rate: ui/mode_switch.h). oldFam/oldDev: before setMode.
+bool modeSwitchKeepsRadio(App& a, int oldFam, int oldDev);
+// The retune itself: the new standard and settings on the running radio, no stop
+void modeSwitchRetune(App& a);
 // The Mode Browser (mode_picker.cpp, docs/MODE-PICKER.md): a large window with every mode as a button, grouped by family
 void modePickerOpen(App& a);       // open it (the "Modes" button, Mode > Browse all modes, the M key)
 void modePicker(App& a);           // once a frame: the M key and the window
