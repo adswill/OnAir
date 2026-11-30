@@ -628,6 +628,7 @@ static void toolMenuItem(App& a, const menugroups::ToolItem& it) {
         case T::Sweep: ImGui::MenuItem(lab, nullptr, &a.sweepOpen); break;
         case T::Heard: ImGui::MenuItem(lab, nullptr, &a.heardOpen); break;
         case T::Insights: ImGui::MenuItem(lab, nullptr, &a.insightOpen); break;
+        case T::SignalCheck: if (ImGui::MenuItem(lab)) signalCheckStart(a); break;
         case T::MyStation: ImGui::MenuItem(lab, nullptr, &a.stationOpen); break;
         case T::WideAll: ImGui::MenuItem(lab, nullptr, &a.wideAllOpen); break;
         case T::Trunking: ImGui::MenuItem(lab, nullptr, &a.trunkPoolOpen); break;

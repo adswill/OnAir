@@ -150,7 +150,11 @@ void modeHeader(const HeaderInfo& h) {
                 if (ImGui::IsItemHovered()) { ImGui::BeginTooltip(); ImGui::PushTextWrapPos(ImGui::GetFontSize() * 30); ImGui::TextUnformatted(ant.c_str()); ImGui::PopTextWrapPos(); ImGui::EndTooltip(); }
             }
         }
-        else if (mg.valid && f[i] == mgText) ImGui::TextColored(mg.level == dect2::MarginLevel::Green ? pal::okGreen() : mg.level == dect2::MarginLevel::Amber ? pal::warnAmber() : pal::badRed(), "%s", f[i].c_str());
+        else if (mg.valid && f[i] == mgText) {   // a click opens the Check signal card under the action row
+            ImGui::TextColored(mg.level == dect2::MarginLevel::Green ? pal::okGreen() : mg.level == dect2::MarginLevel::Amber ? pal::warnAmber() : pal::badRed(), "%s", f[i].c_str());
+            if (ImGui::IsItemHovered()) ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);
+            if (ImGui::IsItemClicked() && gTabOwner) signalCheckStart(*gTabOwner);
+        }
         else ImGui::TextDisabled("%s", f[i].c_str());
     }
     if (ImGui::IsItemHovered() || ImGui::IsMouseHoveringRect(p, ImVec2(p.x + avail, p.y + ImGui::GetTextLineHeight()))) {

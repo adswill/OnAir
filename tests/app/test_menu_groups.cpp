@@ -98,13 +98,14 @@ int main() {
     CHECK(seen["Plugin store..."] == 1, "Plugin store entry missing");
     CHECK(seen["Record on decode..."] == 1, "Record on decode entry missing");
     CHECK(seen["Shared channel list"] == 1, "Shared channel list entry missing");
-    CHECK(n == (int)(sizeof kOld / sizeof kOld[0]) + 3, "table has %d items, the old menu %d (without the 4 removed) + Plugin store + Record on decode + Shared channel list", n, (int)(sizeof kOld / sizeof kOld[0]));
-    CHECK(n == 48, "48 entries (52 minus the 4 removed), got %d", n);
+    CHECK(seen["Signal check"] == 1, "Signal check entry missing (Analyse, top level)");
+    CHECK(n == (int)(sizeof kOld / sizeof kOld[0]) + 4, "table has %d items, the old menu %d (without the 4 removed) + Plugin store + Record on decode + Shared channel list + Signal check", n, (int)(sizeof kOld / sizeof kOld[0]));
+    CHECK(n == 49, "49 entries (52 minus the 4 removed, plus Signal check), got %d", n);
     // the Simple layout reaches items by id (toolById): the ones it uses must still exist
     for (Tool t : {Tool::Frequencies, Tool::Messages, Tool::Transcripts, Tool::Map, Tool::Heard, Tool::Recordings, Tool::Scheduler, Tool::Backup})
         CHECK(ids.count((int)t) == 1, "Simple layout tool id %d missing", (int)t);
     // entries per menu, and no menu over the limit
-    const int want[kNumMenus] = {9, 15, 14, 4, 6};   // Receive, Decode, Analyse, Server (the new feeds), Advanced
+    const int want[kNumMenus] = {9, 15, 15, 4, 6};   // Receive, Decode, Analyse (+ Signal check), Server (the new feeds), Advanced
     for (int m = 0; m < kNumMenus; m++) {
         CHECK(perMenu[m] == want[m], "menu %s has %d entries, want %d", menuTitle((Menu)m), perMenu[m], want[m]);
         CHECK(perMenu[m] <= kMaxMenuEntries && kMaxMenuEntries == 16, "menu %s has %d entries: no menu over 16", menuTitle((Menu)m), perMenu[m]);

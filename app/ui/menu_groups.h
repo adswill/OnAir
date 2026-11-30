@@ -24,6 +24,7 @@ enum class Tool {
     PluginStore,   // new in 4.0: opens the plugin window on its Store tab
     RecordOnDecode,   // new in 4.8: opens the Record on decode window (rules and triggered recordings)
     SharedChannels,   // the crowd-sourced OnAir channel list (was a loose entry of the Tools menu)
+    SignalCheck,      // 4.9: the Check signal card (the same card as the action row button)
 };
 enum class Menu { Receive, Decode, Analyse, Server, Advanced };
 constexpr int kNumMenus = 5;
@@ -69,6 +70,7 @@ inline const ToolItem* toolItems(int& n) {
         {Tool::RecordOnDecode, N_("Record on decode..."), M::Decode, 3}, {Tool::Datasets, N_("Datasets..."), M::Decode, 3},
         {Tool::Packs, N_("Data packs..."), M::Decode, 3}, {Tool::Backup, N_("Backup and restore..."), M::Decode, 3},
         // Analyse
+        {Tool::SignalCheck, N_("Signal check"), M::Analyse, kTopLevel},
         {Tool::Df, N_("Direction finder"), M::Analyse, kTopLevel},
         {Tool::Calibrate, N_("Calibrate frequency..."), M::Advanced, kTopLevel}, {Tool::MyStation, N_("My station"), M::Analyse, 4},
         {Tool::Propagation, N_("Propagation..."), M::Analyse, 5}, {Tool::AntDesigner, N_("Antenna designer..."), M::Analyse, 5},
