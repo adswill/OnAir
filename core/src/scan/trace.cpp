@@ -3,6 +3,7 @@
 
 #include "dect2/scan/trace.h"
 #include <algorithm>
+#include <vector>
 #include <cmath>
 #include <limits>
 
@@ -28,6 +29,16 @@ void SpectrumTrace::addHop(double centreHz, double rateHz, double usableHz, cons
     const double binHz = rateHz / (double)n;
     const size_t P = db_.size();
     const double step = (hi_ - lo_) / (double)P;
+    // a point seen for the first time starts at this hop's noise level, not at its own level (a station already on the air would
+    // otherwise read 0 dB until its floor crept up): the noise mean from the 20th percentile (exponential: 0.223 of the mean)
+    double hopFloorDb = std::numeric_limits<double>::quiet_NaN();
+    {
+        std::vector<double> v(power + n / 8, power + n - n / 8);
+        if (!v.empty()) {
+            std::nth_element(v.begin(), v.begin() + (long)(v.size() / 5), v.end());
+            hopFloorDb = 10.0 * std::log10(std::max(v[v.size() / 5] / 0.223, 1e-30));
+        }
+    }
     for (size_t j = 0; j < P; j++) {
         const double off = lo_ + ((double)j + 0.5) * step - centreHz;
         if (std::fabs(off) > usableHz / 2) continue;
@@ -37,7 +48,7 @@ void SpectrumTrace::addHop(double centreHz, double rateHz, double usableHz, cons
         db_[j] = level;
         // the local floor: a deep notch pulls it down at once, a signal only lifts it by kFloorRiseDb per hop
         double& f = floor_[j];
-        f = std::isnan(f) ? level : std::min(f + kFloorRiseDb, level);
+        f = std::isnan(f) ? (std::isnan(hopFloorDb) ? level : std::min(level, hopFloorDb)) : std::min(f + kFloorRiseDb, level);
     }
 }
 
