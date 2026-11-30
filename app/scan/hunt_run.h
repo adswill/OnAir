@@ -6,10 +6,31 @@
 // the sweep starts again by itself.
 #pragma once
 #include "../app.h"
+#include "dect2/fastscan/handoff.h"
+#include "dect2/fastscan/plan.h"
+#include "dect2/scan/spur_db.h"
+#include "hunt_vm.h"
 
 namespace huntrun {
 bool running();
 void stop();
 void dropdown(App& a, double viewLoHz, double viewHiHz);   // the "Scan" button + pop-up; viewLoHz / viewHiHz: the visible span (0: unknown)
+struct HuntView {   // what the Hunt tab draws (one copy per frame; book and spurs point at the hunt's own lists)
+    bool hasRadio = false, active = false, held = false;
+    dect2::fastscan::Handoff::State state = dect2::fastscan::Handoff::Idle;
+    double freqHz = 0, hangSec = 1.5, hangEnd = 0, hopsPerSec = 0, elapsedSec = 0;
+    std::string mode, note;
+    int passes = 0, spursSkipped = 0;
+    std::vector<dect2::fastscan::FreqRange> ranges;
+    const huntvm::FoundBook* book = nullptr;
+    const dect2::scan::SpurDb* spurs = nullptr;
+};
+HuntView view(const App& a);
+bool start(App& a, const std::vector<dect2::fastscan::FreqRange>& ranges, int target, double bwKhz);   // target: index in huntChoices()
+void hold(bool on);                // keep the parked channel until released
+void skip();                       // back to the sweep now
+void lockOutCurrent();             // lock out the parked frequency, then skip
+void lockOut(double freqHz);       // toggle a row's lockout
+void togglePriority(double freqHz);
 void tick(App& a);                                          // every frame: takes a lock, parks, follows the carrier, resumes
 }  // namespace huntrun

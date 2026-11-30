@@ -10,8 +10,10 @@ bool& scanViewFlag() {
     return v;
 }
 
+void huntTab(App& a);   // hunt_tab.cpp
+
 namespace {
-void tabHunt(App&) {}
+void tabHunt(App& a) { huntTab(a); }
 void tabChannels(App&) {}
 void tabRadios(App&) {}
 void tabLists(App&) {}

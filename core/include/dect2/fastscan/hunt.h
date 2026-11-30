@@ -76,6 +76,7 @@ struct HuntLock {
     bool locked = false;
     double freqHz = 0;
     std::string mode;
+    std::string proof;           // one line: what the proof saw
     std::vector<cf32> preroll;   // the look and the proof capture: the first frame decodes from here
     double rateHz = 0, offHz = 0;
 };
