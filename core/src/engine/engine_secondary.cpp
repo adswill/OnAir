@@ -248,7 +248,10 @@ void Engine::pushSecondary(const cf32* x, size_t n) {
 
 void Engine::secondaryLoop(int a) {
     setThreadName(a >= 0 && a < 10 ? ("onair-rx" + std::to_string(a + 1)).c_str() : "onair-rx");   // one analysis thread per secondary receiver
-    setThreadPriority(ThreadPriority::Background);   // below the first mode's sample path
+    // below the first mode's sample path on a live radio; a recording has no deadline, and a throttled (EcoQoS) thread on a busy Windows machine
+    // starved the second mode there, so it runs at the normal priority (live_ is known once start() has run, hence the check in the loop)
+    bool bg = true;
+    setThreadPriority(ThreadPriority::Background);
     cpu::bindThread(cpuSec_.load());
     CaptureShifter mix;
     ExactResampler rs;   // the capture's rate down to the second mode's own
@@ -258,6 +261,7 @@ void Engine::secondaryLoop(int a) {
     auto nextPoll = std::chrono::steady_clock::now();
     for (;;) {
         b.clear();
+        if (const bool wantBg = live_.load(); wantBg != bg) { bg = wantBg; setThreadPriority(bg ? ThreadPriority::Background : ThreadPriority::Decode); }
         {
             std::unique_lock<std::mutex> lk(secQMu_);
             secQCv_.wait_for(lk, std::chrono::milliseconds(30), [&] { return secStop_ || !secQ_.empty(); });
