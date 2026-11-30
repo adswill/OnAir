@@ -32,11 +32,15 @@ def main():
     tg = [t.strip() for t in open(a.targets) if t.strip()] + a.extra.split()
     if not tg:
         return
-    cmds = subprocess.run(["ninja", "-C", a.build_dir, "-t", "commands"] + tg, capture_output=True, text=True)
-    if cmds.returncode != 0:
-        sys.exit("ci_objs: ninja -t commands failed: " + cmds.stderr.strip()[:400])
+    # ask ninja in batches: one command line with every target is too long for Windows (WinError 206, ~32 k characters)
+    out = []
+    for i in range(0, len(tg), 150):
+        cmds = subprocess.run(["ninja", "-C", a.build_dir, "-t", "commands"] + tg[i:i + 150], capture_output=True, text=True)
+        if cmds.returncode != 0:
+            sys.exit("ci_objs: ninja -t commands failed: " + cmds.stderr.strip()[:400])
+        out.append(cmds.stdout)
     objs, cmdline = {}, {}
-    for line in cmds.stdout.splitlines():
+    for line in "".join(out).splitlines():
         if " -c " not in line:
             continue
         m = re.search(r"\s-o\s+(\S+\.(?:o|obj))(?:\s|$)", line)
