@@ -20,6 +20,7 @@ genscan::Scan gScan;
 genscan::Settings gSet;
 std::string gKey, gNote;      // the mode key the scan runs in; a plain note under the bar (nothing to scan, fell back ...)
 bool gKeyToggle = false, gKeyLock = false;   // the / and L keys (generalShortcuts), handled on the next frame of the bar
+double gDialSetMhz = 0;       // the dial after the scan's last tuneTo(); a move away from it by hand stops the scan
 void keyToggle(App&) { gKeyToggle = true; }
 void keyLock(App&) { gKeyLock = true; }
 
@@ -60,7 +61,7 @@ void writeBack(double mhz, bool lockout, bool priority) {
     if (changed) memoryChanged();
 }
 
-void tuneTo(App& a, double mhz) { generalSetListenHz(a, mhz * 1e6); }
+void tuneTo(App& a, double mhz) { generalSetListenHz(a, mhz * 1e6); gDialSetMhz = a.freqMhz; }
 
 }  // namespace
 
@@ -70,6 +71,7 @@ void generalScanBar(App& a) {
     generalScanInfo(a, sqOn, open, isLive, stepHz);
     const std::string key = keyOf(a);
     if (gScan.running() && key != gKey) { gScan.stop(); gNote = "Scan stopped: the mode changed."; }
+    if (gScan.running() && genscan::movedByHand(gDialSetMhz, a.freqMhz, stepHz / 1e3)) { gScan.stop(); gNote = "Scan stopped: the dial moved."; }
     if (gScan.running() && gScan.tick(now, isLive, sqOn && open)) tuneTo(a, gScan.target().mhz);
 
     ImGui::AlignTextToFramePadding();

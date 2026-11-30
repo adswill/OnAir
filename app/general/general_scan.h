@@ -47,6 +47,11 @@ inline bool needsOtherMode(const std::vector<Mem>& all, const std::string& modeK
     return false;
 }
 
+// True when the dial was turned by hand: it now sits more than half a step away from the value the scan last set (a scan's own retune never does).
+inline bool movedByHand(double lastSetMhz, double nowMhz, double stepKhz) {
+    return std::fabs(nowMhz - lastSetMhz) * 1000.0 > stepKhz * 0.5 + 1e-9;
+}
+
 // A band's bounds: clipped to what the engine can tune is the UI's business; here the range must be ordered and the step positive, and the number of
 // steps is capped (a huge band at a tiny step is cut, not allocated).
 struct BandRange { double loMhz = 0, hiMhz = 0, stepKhz = 25; bool ok = false; };
