@@ -8020,3 +8020,153 @@ UHF (400-470 MHz)	UHF (400-470 MHz)
 VHF + UHF	VHF + UHF
 L-band dish (1.4-1.8 GHz)	Parabola banda L (1,4-1,8 GHz)
 and %d more	e altre %d
+Starts	Avvii
+conflict with %s	in conflitto con %s
+Track and record this pass: at AOS the receiver tunes, sets the mode, follows the Doppler shift and records	Segui e registra questo passaggio: all'AOS il ricevitore si sintonizza, imposta la modalità, segue lo spostamento Doppler e registra
+Follow and schedule	Segui e pianifica
+following #%d	segue #%d
+Follow the satellite	Segui il satellite
+Every pass of this satellite, as long as this is ticked. To receive one pass, arm it instead.	Ogni passaggio di questo satellite, finché è selezionato. Per ricevere un solo passaggio, armalo invece.
+Point the antenna mount	Punta il supporto dell'antenna
+Drives the rotator or telescope mount set up in View > Antenna rotator: waits at the rise point, follows the satellite, parks at LOS	Pilota il rotore o il supporto del telescopio configurato in Visualizza > Rotore antenna: attende nel punto di sorgere, segue il satellite, si parcheggia al LOS
+horizon %.0f deg	orizzonte %.0f gradi
+Raise it for hills or buildings: AOS and LOS are worked out for this elevation	Alzalo per colline o edifici: AOS e LOS vengono calcolati per questa elevazione
+Show retired satellites	Mostra i satelliti ritirati
+Satellites that have stopped transmitting for good (NOAA 15, 18 and 19, decommissioned in 2025)	Satelliti che hanno smesso di trasmettere in modo definitivo (NOAA 15, 18 e 19, dismessi nel 2025)
+Take every listed pass by itself	Prendi da solo ogni passaggio elencato
+Takes the passes the filters list, highest priority first. Overlapping passes are trimmed or skipped; a pass you armed always wins over these.	Prende i passaggi indicati dai filtri, con la priorità più alta per primi. I passaggi sovrapposti vengono accorciati o saltati; un passaggio che hai armato ha sempre la precedenza.
+Also switch a running receiver	Commuta anche un ricevitore in funzione
+Finished passes	Passaggi conclusi
+Update orbits	Aggiorna le orbite
+The world map with the chosen satellites' orbits, footprints and day and night	La mappa del mondo con le orbite, le aree di copertura e il giorno e la notte dei satelliti scelti
+working out the passes: the next one will be armed	calcolo dei passaggi: il prossimo verrà armato
+Getting the satellite orbits from celestrak.org...	Recupero delle orbite dei satelliti da celestrak.org...
+No orbits for this satellite yet: update them in View > Passes.	Nessuna orbita per questo satellite ancora: aggiornale in Visualizza > Passaggi.
+Working out the next pass...	Calcolo del prossimo passaggio...
+No pass of this satellite in the next two days.	Nessun passaggio di questo satellite nei prossimi due giorni.
+(updating the orbits from celestrak.org)	(aggiornamento delle orbite da celestrak.org)
+Save pictures to	Salva le immagini in
+Pictures you save go to a folder per mode inside this one, named by date, time and mode.	Le immagini salvate vanno in una cartella per modalità dentro questa, con nome data, ora e modalità.
+Open folder##picsave	Apri cartella##picsave
+Open folder##picsaved	Apri cartella##picsaved
+OOK / ASK	OOK / ASK
+2FSK / GFSK	2FSK / GFSK
+4FSK	4FSK
+Open in Mode Builder	Apri nel Mode Builder
+Turn this result into a decoder: the Mode Builder opens with a definition made from it	Trasforma questo risultato in un decodificatore: il Mode Builder si apre con una definizione ricavata da esso
+Measure this radio's clock error	Misura l'errore di clock di questa radio
+Measures how far this radio's clock is off against a signal of known frequency and sets the ppm correction for this radio. Let the radio warm up for about 10 minutes first.	Misura quanto il clock di questa radio si discosta da un segnale di frequenza nota e imposta la correzione in ppm per questa radio. Lascia prima scaldare la radio per circa 10 minuti.
+This radio has no frequency correction setting: the result cannot be applied.	Questa radio non ha un'impostazione di correzione della frequenza: il risultato non può essere applicato.
+Method	Metodo
+The station the receiver is tuned to	La stazione su cui è sintonizzato il ricevitore
+Typed carrier	Portante inserita
+or an AM carrier of known frequency (MHz, 0 = list)	oppure una portante AM di frequenza nota (MHz, 0 = elenco)
+A station's pilot is not always exact: repeat on two or three stations. Strong, steady stations are best.	Il pilota di una stazione non è sempre preciso: ripeti su due o tre stazioni. Le stazioni forti e stabili sono le migliori.
+The ATSC pilot sits 309.44 kHz above the lower channel edge; the radio is tuned to it. A main carrier, accurate to a fraction of a ppm.	Il pilota ATSC si trova 309,44 kHz sopra il bordo inferiore del canale; la radio è sintonizzata su di esso. Una portante principale, precisa a frazioni di ppm.
+Time stations and long/medium-wave broadcast carriers are exact. The radio must reach the frequency (direct sampling or an upconverter below 24 MHz).	Le stazioni orarie e le portanti di broadcast in onde lunghe/medie sono precise. La radio deve raggiungere la frequenza (campionamento diretto o upconverter sotto 24 MHz).
+Expected frequency (MHz)	Frequenza attesa (MHz)
+Observed frequency (MHz)	Frequenza osservata (MHz)
+Type the frequency a signal shows with the present setting, and the frequency it should have.	Scrivi la frequenza che un segnale mostra con l'impostazione attuale, e quella che dovrebbe avere.
+Done: %+.2f ppm (95%% interval +-%.2f ppm).	Fatto: %+.2f ppm (intervallo al 95%% +-%.2f ppm).
+Quick check	Verifica rapida
+A short measurement with the present correction: does it still hold? Nothing is stored.	Una breve misura con la correzione attuale: regge ancora? Non viene salvato nulla.
+Track drift (10 min)	Traccia la deriva (10 min)
+Measure every minute or so for 10 minutes and draw the drift: shows when the radio has warmed up.	Misura circa ogni minuto per 10 minuti e disegna la deriva: mostra quando la radio si è scaldata.
+Drift track (ppm over time)	Traccia della deriva (ppm nel tempo)
+%d measurements this session: %+.2f ppm, 95%% interval +-%.2f ppm.	%d misure in questa sessione: %+.2f ppm, intervallo al 95%% +-%.2f ppm.
+Apply %+.2f ppm to this radio	Applica %+.2f ppm a questa radio
+Icom IC-R8600 firmware	Firmware Icom IC-R8600
+Firmware found.	Firmware trovato.
+Needs Icom firmware, see ?	Richiede il firmware Icom, vedi ?
+Import Icom firmware...	Importa firmware Icom...
+Firmware stored in 	Firmware salvato in
+Choose IC-R8600_usb_iq.spt (or spt_seq.json). OnAir converts it, checks its SHA-256 and keeps a copy in your OnAir folder.	Scegli IC-R8600_usb_iq.spt (o spt_seq.json). OnAir lo converte, ne verifica lo SHA-256 e conserva una copia nella tua cartella OnAir.
+Icom IC-R8600 (I/Q)	Icom IC-R8600 (I/Q)
+Where to get it	Dove trovarlo
+What OnAir does	Cosa fa OnAir
+Windows, Linux	Windows, Linux
+Driver written from the work of Topol (in collaboration with AI, MIT) and Pieter Ibelings (ic-r8600-usb-iq, MIT).	Driver scritto a partire dal lavoro di Topol (in collaborazione con AI, MIT) e Pieter Ibelings (ic-r8600-usb-iq, MIT).
+Loading driver settings...	Caricamento delle impostazioni del driver...
+Search name, tag or note (#tag = exact tag)	Cerca nome, tag o nota (#tag = tag esatto)
+Advanced##libadv	Avanzate##libadv
+No tags yet: use Edit on a recording to add tags and a note.	Nessun tag ancora: usa Modifica su una registrazione per aggiungere tag e una nota.
+Clear filter	Cancella filtro
+Edit##rectag	Modifica##rectag
+Tags and a note for this recording	Tag e nota per questa registrazione
+Tags, separated by commas	Tag, separati da virgole
+Save##rectag	Salva##rectag
+Cancel##rectag	Annulla##rectag
+Does the radio show in the Source list?	La radio compare nell'elenco delle sorgenti?
+Unplug the radio and plug it into another USB port with a data cable. On Linux, check the radio's udev rules (Help > Troubleshooting). Then pick the radio again in the Source list.	Scollega la radio e collegala a un'altra porta USB con un cavo dati. Su Linux controlla le regole udev della radio (Aiuto > Risoluzione problemi). Poi seleziona di nuovo la radio nell'elenco delle sorgenti.
+Is the antenna connected to the radio's receive port?	L'antenna è collegata alla porta di ricezione della radio?
+Connect the antenna to the port the radio labels for receive, and tighten the connector. Try another antenna cable if you have one.	Collega l'antenna alla porta che la radio indica per la ricezione e stringi il connettore. Prova un altro cavo d'antenna, se ne hai uno.
+Does the spectrum show signal when you tune to a station you know is on the air?	Lo spettro mostra un segnale quando sintonizzi una stazione che sai essere in onda?
+Check the frequency and the band for the mode, then raise the gain a little. Make sure the sample rate is Auto.	Controlla la frequenza e la banda per la modalità, poi alza un po' il guadagno. Assicurati che la frequenza di campionamento sia Automatica.
+Does the radio accept the sample rate the mode needs?	La radio accetta la frequenza di campionamento richiesta dalla modalità?
+Set the sample rate to Auto. A radio cannot run at every rate, so OnAir then picks the nearest rate the radio offers.	Imposta la frequenza di campionamento su Automatica. Una radio non può funzionare a ogni frequenza, quindi OnAir sceglie la più vicina offerta dalla radio.
+Do you hear sound when Listen is on?	Senti l'audio quando Ascolta è attivo?
+Turn Listen on, raise the volume, and choose the output device in the audio output popup.	Attiva Ascolta, alza il volume e scegli il dispositivo di uscita nel menu dell'uscita audio.
+Answer what you can. Each No shows one thing to try.	Rispondi a ciò che puoi. Ogni No indica una cosa da provare.
+Yes	Sì
+Antenna rotator	Rotore d'antenna
+Antenna rotator or telescope mount: GS-232 / Yaesu, Hamlib rotctld (works with almost any rotator) or ASCOM Alpaca. Corrected az/el include your offsets below.	Rotore d'antenna o supporto del telescopio: GS-232 / Yaesu, Hamlib rotctld (funziona con quasi ogni rotore) o ASCOM Alpaca. Gli az/el corretti includono gli scostamenti qui sotto.
+Serial	Seriale
+TCP	TCP
+Hamlib rotctld	Hamlib rotctld
+ASCOM Alpaca	ASCOM Alpaca
+Start rotctld (Hamlib) for your rotator, then connect here. Goto mounts.	Avvia rotctld (Hamlib) per il tuo rotore, poi connettiti qui. I supporti Goto.
+Alpaca runs over HTTP on every OS. On Windows, reach an ASCOM driver through the ASCOM Remote server. Takes Alt/Az positions, and axis speeds when the mount allows it.	Alpaca funziona via HTTP su ogni sistema. Su Windows raggiungi un driver ASCOM tramite il server ASCOM Remote. Accetta posizioni Alt/Az e velocità degli assi quando il supporto lo consente.
+Telescope number	Numero del telescopio
+Find Alpaca servers	Trova server Alpaca
+No Alpaca server answered on this network.	Nessun server Alpaca ha risposto su questa rete.
+Test connection	Prova connessione
+testing…	prova in corso…
+Connect on start	Connetti all'avvio
+Calibration and limits	Calibrazione e limiti
+Azimuth offset (°)	Scostamento azimut (°)
+Elevation offset (°)	Scostamento elevazione (°)
+Corrected = mechanical + offset. Map bearings use corrected azimuth.	Corretto = meccanico + scostamento. Le direzioni sulla mappa usano l'azimut corretto.
+Shortest path azimuth	Azimut a percorso più breve
+Limit azimuth travel	Limita la corsa dell'azimut
+Az min	Az min
+Az max	Az max
+Limit elevation travel	Limita la corsa dell'elevazione
+El min	El min
+El max	El max
+Park azimuth	Azimut di parcheggio
+Park elevation	Elevazione di parcheggio
+Calibrate with a geostationary satellite	Calibra con un satellite geostazionario
+Peak the dish on a DVB-S signal from the satellite (signal meter or OnAir lock). Leave the rotator as it is — even if it reads 0° when you are not on north. OnAir compares the true sky direction to the mechanical reading and stores the offset.	Punta la parabola sul segnale DVB-S del satellite (misuratore di segnale o aggancio di OnAir). Lascia il rotore com'è, anche se legge 0° quando non sei a nord. OnAir confronta la direzione reale del cielo con la lettura meccanica e salva lo scostamento.
+Set the receiver position in ADS-B or View > Map first.	Imposta prima la posizione del ricevitore in ADS-B o in Visualizza > Mappa.
+No catalogued GEO slots above 5° elevation from here.	Nessuna posizione GEO catalogata sopra 5° di elevazione da qui.
+Calibrate azimuth from peaked satellite	Calibra l'azimut dal satellite puntato
+Calibrate elevation from peaked satellite	Calibra l'elevazione dal satellite puntato
+Calibrate az + el from peaked satellite	Calibra az + el dal satellite puntato
+Auto-find azimuth offset (signal peak)	Trova automaticamente lo scostamento dell'azimut (picco del segnale)
+Sweeps ±24° on the rotator and picks the strongest DVB-S/S2 lock (Ku or L-band) or spectrum carrier, then sets the offset to the selected satellite. Tune near the signal first.	Esegue una scansione di ±24° con il rotore e sceglie l'aggancio DVB-S/S2 più forte (banda Ku o L) o la portante nello spettro, poi imposta lo scostamento sul satellite scelto. Sintonizza prima vicino al segnale.
+Go to computed aim (rough)	Vai alla puntata calcolata (approssimativa)
+Uses current offsets. After calibration this should match the satellite; before calibration, peak on signal first, then calibrate.	Usa gli scostamenti attuali. Dopo la calibrazione dovrebbe coincidere con il satellite; prima della calibrazione, cerca prima il picco del segnale, poi calibra.
+Manual aim	Puntamento manuale
+Or point at a landmark / north: enter the true bearing and apply.	Oppure punta un punto di riferimento / il nord: inserisci il rilevamento vero e applica.
+True azimuth now (°)	Azimut vero ora (°)
+North = 0°	Nord = 0°
+True elevation now (°)	Elevazione vera ora (°)
+Set azimuth offset from aim	Imposta lo scostamento dell'azimut dal puntamento
+(connect and read position)	(connetti e leggi la posizione)
+Set elevation offset from aim	Imposta lo scostamento dell'elevazione dal puntamento
+Use a known tilt (e.g. 0° horizontal) with the antenna at that angle.	Usa un'inclinazione nota (ad es. 0° orizzontale) con l'antenna a quell'angolo.
+Point the mount at the tracked satellite	Punta il supporto sul satellite tracciato
+Turn on Track in View > Satellite passes. The mount waits at the rise point before AOS, follows the satellite through the pass (with axis speeds on mounts that take them) and parks or stops at LOS.	Attiva Traccia in Visualizza > Passaggi satelliti. Il supporto attende nel punto di sorgere prima dell'AOS, segue il satellite per tutto il passaggio (con velocità degli assi sui supporti che le accettano) e si parcheggia o si ferma al LOS.
+Park after the pass (otherwise stop)	Parcheggia dopo il passaggio (altrimenti si ferma)
+Choose a connection above first.	Scegli prima una connessione sopra.
+This mount takes axis speeds: smooth tracking.	Questo supporto accetta velocità degli assi: tracciamento fluido.
+Goto mount: a new position about once a second.	Supporto Goto: una nuova posizione circa ogni secondo.
+Rotator is off.	Il rotore è spento.
+Connected	Connesso
+Show mechanical position	Mostra la posizione meccanica
+position unknown (not connected or no reply yet)	posizione sconosciuta (non connesso o nessuna risposta ancora)
+Azimuth (corrected)	Azimut (corretto)
+Elevation (corrected)	Elevazione (corretta)
+Park	Parcheggia
+Read position	Leggi posizione
+Point at a bearing from the receiver (ADS-B / Map position):	Punta su un rilevamento dal ricevitore (posizione ADS-B / Mappa):
