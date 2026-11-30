@@ -249,7 +249,11 @@ void environmental(R& r, size_t at) {
             const int lv = r.s(q + 1, 16);
             if (lv != -32768) { r.f(head, "water level %.2f m (%s) %s", lv / 100.0, r.u(q, 1) ? "absolute" : "relative to datum", when.c_str()); r.add("water %.2f m", lv / 100.0); }
             break; }
-        case 4: case 5: case 6: { r.f(head, "current report, type %u", ty); break; }
+        case 4: case 5: case 6: {   // current subframes: the layout is not in the text we hold (IMO SN.1/Circ.289), so the 112 bits are shown as hex
+            std::string hx;
+            for (size_t i = 0; i < 112; i += 4) hx += "0123456789ABCDEF"[r.u(p + i, 4)];
+            r.f(head, "current report, type %u, hex %s", ty, hx.c_str());
+            break; }
         case 7: {
             const uint32_t sh = r.u(q, 8), wh = r.u(q + 50, 8), wt = r.u(q + 30, 10);
             if (wh < 251) r.add("waves %.1f m", wh / 10.0);
