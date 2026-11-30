@@ -242,6 +242,13 @@ bool ruuvi5(const uint8_t* d, size_t n, std::string& out) {
 }
 } // namespace
 
+static std::string uuid16Label(int u) {
+    char b[16];
+    snprintf(b, sizeof b, "0x%04X", u);
+    const char* n = uuid16Name(u);
+    return std::string("service ") + (n ? std::string(n) + " " : std::string()) + "(" + b + ")";
+}
+
 static void serviceData(Adv& o, int u, const uint8_t* d, size_t n) {
     char b[200];
     std::string sens;
@@ -266,6 +273,8 @@ static void serviceData(Adv& o, int u, const uint8_t* d, size_t n) {
     } else if (u == 0xFD6F && n >= 16) {   // exposure notification: a rolling proximity identifier, changed every 10 to 20 minutes
         snprintf(b, sizeof b, "Exposure Notification, RPI %s", hex(d, 16).c_str());
         addBeacon(o, b);
+    } else if (n > 0) {   // no decoder: the payload is shown as hex under its service name
+        addBeacon(o, uuid16Label(u) + " data: " + hex(d, n));
     }
 }
 
@@ -276,14 +285,30 @@ static void manufacturer(Adv& o, const uint8_t* d, size_t n) {
     const char* c = companyName(o.company);
     char b[200];
     if (c) o.vendor = c; else { snprintf(b, sizeof b, "company 0x%04X", o.company); o.vendor = b; }
-    { std::string sens; if (o.company == 0x0499 && ruuvi5(d + 2, n - 2, sens)) addBeacon(o, sens); }
+    bool decoded = false;
+    { std::string sens; if (o.company == 0x0499 && ruuvi5(d + 2, n - 2, sens)) { addBeacon(o, sens); decoded = true; } }
     if (o.company == 0x004C && n >= 3) {
         if (d[2] == 0x02 && n >= 25 && d[3] == 0x15) {
             snprintf(b, sizeof b, "iBeacon %s major %d minor %d, %d dBm at 1 m", uuidBigEndian(d + 4).c_str(), d[20] << 8 | d[21], d[22] << 8 | d[23], (int8_t)d[24]);
             addBeacon(o, b);
             o.vendor = "Apple: iBeacon";
+            decoded = true;
         } else if (const char* t = appleTypeName(d[2])) o.vendor = std::string("Apple: ") + t;
     }
+    // no decoder for this payload: its layout is not confirmed from a published source, so the bytes are shown as hex under the vendor name
+    if (!decoded && !o.mfr.empty()) addBeacon(o, o.vendor + " data: " + hex(d + 2, n - 2));
+}
+
+static std::string adTypeLabel(int t) {
+    struct T { int t; const char* n; };
+    static const T ts[] = {{0x12, "Peripheral Connection Interval Range"}, {0x14, "Solicitation 16-bit UUIDs"}, {0x15, "Solicitation 128-bit UUIDs"},
+                           {0x17, "Public Target Address"}, {0x18, "Random Target Address"}, {0x1A, "Advertising Interval"},
+                           {0x1B, "LE Bluetooth Device Address"}, {0x1F, "Solicitation 32-bit UUIDs"}, {0x20, "Service Data 32-bit UUID"},
+                           {0x21, "Service Data 128-bit UUID"}, {0x24, "URI"}};
+    char b[16];
+    snprintf(b, sizeof b, " (0x%02X)", t);
+    for (const T& x : ts) if (x.t == t) return std::string(x.n) + b;
+    return std::string("AD type") + b;
 }
 
 void parseAd(const uint8_t* d, size_t n, Adv& o) {
@@ -312,6 +337,9 @@ void parseAd(const uint8_t* d, size_t n, Adv& o) {
         case 0x0A: if (m >= 1) o.txPower = (int8_t)v[0]; break;
         case 0x16: if (m >= 2) { const int u = v[0] | v[1] << 8; bool have = false; for (auto& s : o.services) if (s == svc16(u)) have = true; if (!have) o.services.push_back(svc16(u)); serviceData(o, u, v + 2, m - 2); } break;
         case 0x19: if (m >= 2) o.appearance = v[0] | v[1] << 8; break;
+        case 0x12: case 0x14: case 0x15: case 0x17: case 0x18: case 0x1A: case 0x1B: case 0x1F: case 0x20: case 0x21: case 0x24:
+            if (m >= 1) addBeacon(o, adTypeLabel(type) + ": " + hex(v, m));   // layouts not confirmed: raw bytes under the field name
+            break;
         case 0xFF: manufacturer(o, v, m); break;
         default: break;
         }
