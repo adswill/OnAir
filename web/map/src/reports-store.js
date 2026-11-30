@@ -62,6 +62,11 @@ export class ReportStore {
     sql.exec(USERS_DDL);
   }
 
+  // The account row for one uid (gh_created in ms, or null when the account never signed in), or null when unknown.
+  account(uid) {
+    return this.sql.exec("SELECT login, gh_created FROM rp_users WHERE uid = ?", uid).toArray()[0] || null;
+  }
+
   // Writes one account's report for one mode. Returns { created }: true only for the first write of that pair.
   upsert(modeId, uid, row, nowSec) {
     const existing = this.sql.exec("SELECT created_at FROM rp_reports WHERE mode_id = ? AND uid = ?", modeId, uid).toArray()[0];
@@ -77,9 +82,10 @@ export class ReportStore {
   }
 
   // Counts one mode's reports. Only accounts whose GitHub account is older than 30 days count; younger ones (and reports
-  // whose account row is unknown) are "pending". accounts = counted accounts (works + fails).
-  counts(modeId, nowSec) {
-    const cutoff = nowSec - 30 * 24 * 3600;
+  // whose account row is unknown) are "pending". accounts = counted accounts (works + fails). nowMs: ms since epoch,
+  // the same unit as rp_users.gh_created.
+  counts(modeId, nowMs) {
+    const cutoff = nowMs - HOLD_MS;
     const out = { works: 0, fails: 0, accounts: 0, pending: 0 };
     const rows = this.sql.exec(
       `SELECT r.verdict AS verdict, (u.gh_created IS NOT NULL AND u.gh_created <= ?) AS aged, COUNT(*) AS n

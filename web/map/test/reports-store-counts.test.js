@@ -7,7 +7,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { ReportStore } from "../src/reports-store.js";
 
-const DAY = 24 * 3600;
+const DAY = 24 * 3600 * 1000;
 const NOW = 200 * DAY;
 
 class MemSql {
