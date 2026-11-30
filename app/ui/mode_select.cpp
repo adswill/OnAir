@@ -8,6 +8,7 @@
 #include "../state/presets_app.h"
 #include "../state/tune_worker.h"
 #include "kit/mode_panel.h"
+#include "mode_switch.h"
 #include "dect2/engine/rate_choice.h"
 #include "dect2/source/antenna_ports.h"
 #include "dect2/hdr/hdr_rx.h"
@@ -20,6 +21,35 @@
 #include "toolbar_internal.h"
 
 float gSwitchWidth = 420;   // width of the mode selector as drawn (the guided tour points at it)
+
+bool modeSwitchKeepsRadio(App& a, int oldFam, int oldDev) {
+    if (!a.engine.running() || a.devIdx < 0 || a.devIdx >= (int)a.devices.size()) return false;
+    const double curRate = a.engine.radioRate(), curBb = a.tune.basebandFilterHz;
+    const DeviceInfo& d = a.devices[a.devIdx];
+    modeswitch::Input in;
+    in.running = true;
+    in.liveRetune = d.isRadio() && d.kind != DeviceInfo::Hamlib;
+    in.generalInvolved = isGeneralFamily(oldFam) || isGeneralFamily(a.family);
+    in.sameRadio = a.devIdx == oldDev;
+    a.tune.centerHz = a.freqMhz * 1e6;
+    applyBandwidth(a);   // the new mode's rate and filter in a.tune
+    in.curRateHz = curRate;
+    in.newRateHz = deliveredRate(rateLimitsOf(d), a.tune.sampleRate);
+    in.newMinRateHz = modeMinSampleRate(a);
+    in.curBasebandHz = curBb; in.newBasebandHz = a.tune.basebandFilterHz;
+    in.newCenterHz = a.tune.centerHz;
+    in.radioMinHz = d.minFreqHz; in.radioMaxHz = d.maxFreqHz;
+    return !modeswitch::restartNeeded(in);
+}
+void modeSwitchRetune(App& a) {
+    tunework::discard(a.engine);
+    a.tune.centerHz = a.freqMhz * 1e6;
+    applyBandwidth(a);
+    a.engine.setStandard(engineStd(a));
+    a.engine.retune(a.tune);
+    savePrefs(a);
+    a.smooth.clear(); a.peak.clear(); a.lastSeq = 0;
+}
 
 void selectMode(App& a, int fam, const char* subId) {
     if (txViewFlag()) { txSelectMode(a, fam, subId); return; }
@@ -36,15 +66,20 @@ void selectMode(App& a, int fam, const char* subId) {
     const bool keepFreq = ImGui::GetIO().KeyShift || plat::prefs().getB("modeKeepFreq", false);   // Settings > General: Keep the frequency when changing mode (same pref)
     const double keepMhz = a.freqMhz;
     const bool wasSimple = modepanel::simple(a), hadSimple = modepanel::available(a);   // the view the user is in stays
-    if (wasRunning) { tunework::discard(a.engine); a.engine.stop(); }
+    const int oldFam = a.family, oldDev = a.devIdx;
+    const bool maybeLive = wasRunning && (isGeneralFamily(oldFam) || isGeneralFamily(fam));   // General <-> decoder: the radio may keep running
+    if (wasRunning && !maybeLive) { tunework::discard(a.engine); a.engine.stop(); }
     setMode(a, fam, sub);
     if (hadSimple && modepanel::available(a)) modepanel::setSimple(a, wasSimple);   // simple stays simple, advanced stays advanced, unless the new mode has no simple view
     presetsapp::applyModeDefault(a);   // the mode's default preset, when the user set one
     firstBandPick(a);                 // E9: a shortwave mode's first opening goes to a band that is open now
     if (keepFreq && fam >= 6 && keepMhz > 0) a.freqMhz = keepMhz;   // before My station picks a radio: it judges the frequency kept
     stationAutoPick(a);                // My station: a better free radio when this one cannot do the mode
+    const bool live = maybeLive && modeSwitchKeepsRadio(a, oldFam, oldDev);
+    if (maybeLive && !live) { tunework::discard(a.engine); a.engine.stop(); }
     savePrefs(a);
-    if (wasRunning) {
+    if (live) { a.engine.log("switching receiver mode (radio keeps running)"); modeSwitchRetune(a); }
+    else if (wasRunning) {
         a.engine.log("switching receiver mode");
         startReceiver(a);
         // the skimmers (CW 34, PSK 36) read a whole window around the dial: with the frequency kept the signal on the dial is the one to
