@@ -19,7 +19,7 @@ pub type S2048 = Str<2048>;
 #[repr(C)]
 #[derive(Clone, Copy)]
 pub struct Node {
-    /// Long and short name, hardware model, role, MeshCore public key in hex (empty = not in this packet).
+    /// Long and short name, hardware model, role, public key in hex (MeshCore advert or Meshtastic NodeInfo; empty = not in this packet).
     pub long_name: S256,
     pub short_name: S256,
     pub hw_model: S64,
