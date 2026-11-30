@@ -7,6 +7,39 @@
 // rp_reports one row per (mode, GitHub account): the latest verdict wins, a second write updates the row and never adds one
 // rp_users   one row per GitHub account that reported: uid, login, the account's creation time and when it was last checked
 
+const DAY_MS = 24 * 3600 * 1000;
+const HOLD_MS = 30 * DAY_MS;
+
+// The account table on its own, so the sign-in path can create it too (the hub builds ReportStore only when it needs it).
+const USERS_DDL = `
+  CREATE TABLE IF NOT EXISTS rp_users (
+    uid INTEGER PRIMARY KEY,
+    login TEXT NOT NULL,
+    gh_created INTEGER,
+    gh_checked INTEGER,
+    last_write INTEGER
+  );
+`;
+
+/**
+ * Records one GitHub account at sign-in: login, and gh_created (ms since epoch, NULL when GitHub sent no usable date).
+ * A later sign-in that gets no date keeps the date already stored.
+ */
+export function noteAccount(sql, uid, login, createdMs, nowMs) {
+  sql.exec(USERS_DDL);
+  sql.exec(
+    `INSERT INTO rp_users (uid, login, gh_created, gh_checked) VALUES (?, ?, ?, ?)
+     ON CONFLICT(uid) DO UPDATE SET login = excluded.login,
+       gh_created = COALESCE(excluded.gh_created, rp_users.gh_created), gh_checked = excluded.gh_checked`,
+    uid, login, createdMs ?? null, nowMs,
+  );
+}
+
+/** True only when the account's creation time (row.gh_created, ms) is set and at least 30 days before now (ms). */
+export function accountOldEnough(row, now) {
+  return !!row && typeof row.gh_created === "number" && now - row.gh_created >= HOLD_MS;
+}
+
 export class ReportStore {
   constructor(sql) {
     this.sql = sql;
@@ -25,14 +58,8 @@ export class ReportStore {
         updated_at INTEGER NOT NULL,
         PRIMARY KEY (mode_id, uid)
       );
-      CREATE TABLE IF NOT EXISTS rp_users (
-        uid INTEGER PRIMARY KEY,
-        login TEXT NOT NULL,
-        gh_created INTEGER,
-        gh_checked INTEGER,
-        last_write INTEGER
-      );
     `);
+    sql.exec(USERS_DDL);
   }
 
   // Writes one account's report for one mode. Returns { created }: true only for the first write of that pair.
