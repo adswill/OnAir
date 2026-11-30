@@ -4933,3 +4933,151 @@ Token##api
 New token##api
 Copy token##api
 rigctl server (Hamlib, for gpredict and logging programs)
+rigctl port
+CAT on a serial port (Kenwood TS-2000, for OmniRig)
+CAT port
+COM8, /dev/ttyUSB0 or a pty. Pair it with a virtual COM port (com0com, VSPE) and set OmniRig's rig type to Kenwood TS-2000 on the other end.
+CAT baud
+CAT port open
+Send decoded messages as UDP JSON lines (network only, no file; use View > Integrations > Save messages for files)
+UDP address
+UDP port
+Port##mcp
+Let other computers connect (LAN, needs the token)##mcp
+Programs on this computer need the token too##mcp
+Token##mcp
+New token##mcp
+Copy token##mcp
+Copy##mcpcopy
+Clear log##mcp
+Store
+Auto finds BPSK31, PSK63, QPSK and the faster modes from the signals in the band. Pick one to fix it.
+Checked against generated signals only; no real satellite recording was available. Reports of what it does with real signals help.
+Analyse again
+Drop the lock and look at the signal nearest the dial again (after tuning to another signal, for example)
+Save bits
+Write the decoded bits, packed into bytes (first bit in the top bit), to a new file in the psk-bits folder of the OnAir data folder
+-3 dB width
+99 % width
+, a standard rate
+measured
+confidence
+EVM per order tried
+pulse shape
+quality
+Doppler rate
+lock
+, phase ambiguity resolved
+symbol-rate candidates
+strength
+spectrum of |x|^2: the symbol-rate line (marked)
+spectrum of x^%d: the carrier line at %d x the offset (marked)
+%llu bits, %llu sync words
+no bits yet
+Eye (I rail)
+|x|^2 line spectrum
+search span
+channel rate
+rotation
+, spectrum inverted
+, Q rail paired with the next I
+bits
+Lock
+Automatic unless set here
+Symbol rate (0 = auto)
+standard
+Custom##pskdbwcustom
+Ctrl-click to type any value (no limit). Keep the signal and its sidebands inside it, and the neighbours outside.
+Differential
+Bits (0101...) or hex (1ACFFC1D for CCSDS). Fixes the phase ambiguity and starts each line of the bit view; empty: none
+Invert bits
+Snap to standard rates
+Follow the Doppler
+Doppler ramp of the test signal
+Relevance
+Most liked
+Most downloaded
+Newest
+Harmful (malware, steals data)
+Does not work
+Licence problem
+Spam or fake
+Something else
+Files: read and write files
+unreviewed
+Nobody has checked this plugin. It runs with this program's full rights.
+Sign out
+Open GitHub
+Copy code
+Cancel##signin
+Waiting for GitHub at
+Uploading and reporting need a GitHub account. OnAir shows a code, you enter it on github.com; OnAir never sees your password and keeps no GitHub token. Only your GitHub login name is stored, as the author.
+Sign in with GitHub
+Cannot open the file.
+The file is larger than 25 MiB.
+Upload plugin
+1. Sign in
+2. Choose the plugin file (.onairplugin, up to 25 MiB)
+Choose file...
+checks out
+Systems
+Permissions
+You published this plugin before: this upload is its new version.
+3. Describe it
+Title (required)
+Description (required): what it does, which radios and modes, how to use it.
+Link to the source repository (optional, https://...)
+Tags (optional, up to 8): ft8, aprs, map
+4. Preview
+(no title)
+It is published at once and marked unreviewed. Your GitHub login name is shown as the author. The moderators can remove it at any time.
+The link must start with https://
+Publish new version
+Publish
+Published
+It is listed now (unreviewed).
+Community plugins: anyone with a GitHub account can publish here, and nobody reviews them first. A plugin runs with this program's full rights: install only what you trust.
+Opening this panel fetches the list from plugins.on-air.dev; searching, opening a plugin, liking and installing fetch more. That server sees your IP address; likes and download counts use a random id of this OnAir installation, stored there only as a salted hash.
+Search plugins
+Other systems too
+Loading...
+No plugins found.
+likes
+downloads
+Show more
+Unreviewed: nobody has checked this plugin. It runs with this program's full rights.
+It says it needs
+It says it needs no permissions.
+Source repository
+Cannot be installed here
+Installed version
+Removed
+Unlike
+Like
+Install an unreviewed plugin?
+This plugin is unreviewed: anyone with a GitHub account can publish in the community marketplace and nobody has checked this one. It is native code. Once it runs it can do anything this program can do on your computer (read, change or delete your files, use the network), whatever it says it needs; there is no sandbox. Install it only if you trust its author, ideally after reading its source.
+Read the source first
+I understand: this unreviewed plugin runs with this program's full rights
+Install anyway
+It is off until you turn it on in the Installed tab.
+Report this plugin
+The moderators read every report and can remove the plugin. Your GitHub login name is sent with the report.
+Send report
+Report sent. Thank you.
+Cancel##report
+verified
+reviewed
+listed
+Verified: a maintainer read the source, built it and compared it with the package. This is still not a guarantee.
+Reviewed: a person looked at it. This is not a guarantee.
+Listed: it only meets the listing rules (open licence, declared permissions). Nobody has looked at its code.
+Switched off by the registry
+Nothing is fetched until you press Refresh, open a plugin or install one. The registry is %s; that server sees your IP address and the OnAir version, nothing else. No account, no telemetry.
+the registry folder
+Plugins are native code and run with this program's rights. There is no sandbox for untrusted plugins yet: install only plugins you trust. Reviewed means a person looked at it, not a guarantee.
+No signing key is set for this registry, so its list cannot be trusted and nothing is fetched. The project's key is not published yet; for another registry, set its address and key under Advanced.
+The list is up to date.
+update(s) available. Select a plugin and press Update.
+All installed plugins are up to date.
+List from
+No list yet. Press Refresh.

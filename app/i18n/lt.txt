@@ -8992,3 +8992,151 @@ Token##api	Raktas##api
 New token##api	Naujas raktas##api
 Copy token##api	Kopijuoti raktą##api
 rigctl server (Hamlib, for gpredict and logging programs)	rigctl serveris (Hamlib, gpredict ir žurnalo programoms)
+rigctl port	rigctl prievadas
+CAT on a serial port (Kenwood TS-2000, for OmniRig)	CAT nuoseklusis prievadas (Kenwood TS-2000, OmniRig)
+CAT port	CAT prievadas
+COM8, /dev/ttyUSB0 or a pty. Pair it with a virtual COM port (com0com, VSPE) and set OmniRig's rig type to Kenwood TS-2000 on the other end.	COM8, /dev/ttyUSB0 arba pty. Susiekite su virtualiu COM prievadu (com0com, VSPE) ir kitame gale OmniRig įrenginio tipą nustatykite Kenwood TS-2000.
+CAT baud	CAT greitis (baud)
+CAT port open	CAT prievadas atidarytas
+Send decoded messages as UDP JSON lines (network only, no file; use View > Integrations > Save messages for files)	Siųsti dekoduotas žinutes kaip UDP JSON eilutes (tik tinklu, be failo; failams naudokite Rodyti > Integracijos > Įrašyti žinutes)
+UDP address	UDP adresas
+UDP port	UDP prievadas
+Port##mcp	Prievadas##mcp
+Let other computers connect (LAN, needs the token)##mcp	Leisti kitiems kompiuteriams prisijungti (LAN, reikia rakto)##mcp
+Programs on this computer need the token too##mcp	Programoms šiame kompiuteryje taip pat reikia rakto##mcp
+Token##mcp	Raktas##mcp
+New token##mcp	Naujas raktas##mcp
+Copy token##mcp	Kopijuoti raktą##mcp
+Copy##mcpcopy	Kopijuoti##mcpcopy
+Clear log##mcp	Išvalyti žurnalą##mcp
+Store	Saugoti
+Auto finds BPSK31, PSK63, QPSK and the faster modes from the signals in the band. Pick one to fix it.	Automatinis iš juostos signalų randa BPSK31, PSK63, QPSK ir greitesnius režimus. Pasirinkite vieną, kad jį fiksuotumėte.
+Checked against generated signals only; no real satellite recording was available. Reports of what it does with real signals help.	Patikrinta tik su sugeneruotais signalais; tikro palydovo įrašo nebuvo. Pranešimai apie darbą su tikrais signalais padeda.
+Analyse again	Analizuoti iš naujo
+Drop the lock and look at the signal nearest the dial again (after tuning to another signal, for example)	Atleisti užraktą ir vėl ieškoti artimiausio skalės signalo (pavyzdžiui, po persijungimo į kitą signalą)
+Save bits	Įrašyti bitus
+Write the decoded bits, packed into bytes (first bit in the top bit), to a new file in the psk-bits folder of the OnAir data folder	Įrašyti dekoduotus bitus, supakuotus į baitus (pirmasis bitas aukščiausias), į naują failą OnAir duomenų aplanko psk-bits aplanke
+-3 dB width	-3 dB plotis
+99 % width	99 % Plotis
+, a standard rate	, standartinis greitis
+measured	išmatuota
+confidence	patikimumas
+EVM per order tried	EVM pagal išbandytą eilę
+pulse shape	impulso forma
+quality	kokybė
+Doppler rate	Doplerio greitis
+lock	užraktas
+, phase ambiguity resolved	, fazės neaiškumas pašalintas
+symbol-rate candidates	simbolių greičio kandidatai
+strength	stiprumas
+spectrum of |x|^2: the symbol-rate line (marked)	|x|^2 spektras: simbolių greičio linija (pažymėta)
+spectrum of x^%d: the carrier line at %d x the offset (marked)	x^%d spektras: nešlio linija %d x nuokrypis (pažymėta)
+%llu bits, %llu sync words	%llu bitai, %llu sinchronizacijos žodžiai
+no bits yet	bitų dar nėra
+Eye (I rail)	Akis (I kanalas)
+|x|^2 line spectrum	|x|^2 linijinis spektras
+search span	paieškos intervalas
+channel rate	kanalo greitis
+rotation	pasukimas
+, spectrum inverted	, spektras apverstas
+, Q rail paired with the next I	, Q kanalas poruojamas su kitu I
+bits	bitai
+Lock	Užraktas
+Automatic unless set here	Automatinis, jei čia nenustatyta
+Symbol rate (0 = auto)	Simbolių greitis (0 = auto)
+standard	standartinis
+Custom##pskdbwcustom	Pasirinktinis##pskdbwcustom
+Ctrl-click to type any value (no limit). Keep the signal and its sidebands inside it, and the neighbours outside.	Ctrl-spustelėkite, kad įvestumėte bet kokią reikšmę (ribos nėra). Signalas ir jo šoninės juostos turi tilpti viduje, kaimynai – išorėje.
+Differential	Diferencialinis
+Bits (0101...) or hex (1ACFFC1D for CCSDS). Fixes the phase ambiguity and starts each line of the bit view; empty: none	Bitai (0101...) arba šešioliktainis (1ACFFC1D CCSDS). Pašalina fazės neaiškumą ir pradeda kiekvieną bitų rodinio eilutę; tuščia: nėra
+Invert bits	Apversti bitus
+Snap to standard rates	Prisitraukti prie standartinių greičių
+Follow the Doppler	Sekti Doplerį
+Doppler ramp of the test signal	Bandymo signalo Doplerio kilimas
+Relevance	Aktualumas
+Most liked	Labiausiai patinka
+Most downloaded	Dažniausiai parsisiųsti
+Newest	Naujausi
+Harmful (malware, steals data)	Kenksmingas (kenkėjiška programa, vagia duomenis)
+Does not work	Neveikia
+Licence problem	Licencijos problema
+Spam or fake	Šiukšlės ar netikras
+Something else	Kita
+Files: read and write files	Failai: skaityti ir rašyti failus
+unreviewed	nepatikrinta
+Nobody has checked this plugin. It runs with this program's full rights.	Šio papildinio niekas nepatikrino. Jis veikia su visomis šios programos teisėmis.
+Sign out	Atsijungti
+Open GitHub	Atidaryti GitHub
+Copy code	Kopijuoti kodą
+Cancel##signin	Atšaukti##signin
+Waiting for GitHub at	Laukiama GitHub adresu
+Uploading and reporting need a GitHub account. OnAir shows a code, you enter it on github.com; OnAir never sees your password and keeps no GitHub token. Only your GitHub login name is stored, as the author.	Įkėlimui ir pranešimams reikia GitHub paskyros. OnAir parodo kodą, kurį įvedate github.com; OnAir niekada nemato jūsų slaptažodžio ir nesaugo GitHub rakto. Kaip autorius saugomas tik jūsų GitHub prisijungimo vardas.
+Sign in with GitHub	Prisijungti per GitHub
+Cannot open the file.	Failo atidaryti nepavyksta.
+The file is larger than 25 MiB.	Failas didesnis nei 25 MiB.
+Upload plugin	Įkelti papildinį
+1. Sign in	1. Prisijunkite
+2. Choose the plugin file (.onairplugin, up to 25 MiB)	2. Pasirinkite papildinio failą (.onairplugin, iki 25 MiB)
+Choose file...	Pasirinkti failą...
+checks out	patikrinta
+Systems	Sistemos
+Permissions	Leidimai
+You published this plugin before: this upload is its new version.	Šį papildinį jau skelbėte: šis įkėlimas yra jo nauja versija.
+3. Describe it	3. Aprašykite
+Title (required)	Pavadinimas (privaloma)
+Description (required): what it does, which radios and modes, how to use it.	Aprašymas (privaloma): ką daro, kuriems radijams ir režimams, kaip naudoti.
+Link to the source repository (optional, https://...)	Nuoroda į šaltinio saugyklą (neprivaloma, https://...)
+Tags (optional, up to 8): ft8, aprs, map	Žymos (neprivaloma, iki 8): ft8, aprs, map
+4. Preview	4. Peržiūra
+(no title)	(be pavadinimo)
+It is published at once and marked unreviewed. Your GitHub login name is shown as the author. The moderators can remove it at any time.	Skelbiama iš karto ir pažymima kaip nepatikrinta. Kaip autorius rodomas jūsų GitHub prisijungimo vardas. Moderatoriai gali pašalinti bet kada.
+The link must start with https://	Nuoroda turi prasidėti https://
+Publish new version	Skelbti naują versiją
+Publish	Skelbti
+Published	Paskelbta
+It is listed now (unreviewed).	Dabar įtraukta į sąrašą (nepatikrinta).
+Community plugins: anyone with a GitHub account can publish here, and nobody reviews them first. A plugin runs with this program's full rights: install only what you trust.	Bendruomenės papildiniai: čia gali skelbti kiekvienas su GitHub paskyra, o niekas jų iš anksto netikrina. Papildinys veikia su visomis šios programos teisėmis: diekite tik tai, kuo pasitikite.
+Opening this panel fetches the list from plugins.on-air.dev; searching, opening a plugin, liking and installing fetch more. That server sees your IP address; likes and download counts use a random id of this OnAir installation, stored there only as a salted hash.	Atidarius šį skydelį sąrašas gaunamas iš plugins.on-air.dev; ieškant, atidarant papildinį, patinkant ir diegiant gaunama daugiau. Tas serveris mato jūsų IP adresą; patinka ir parsisiuntimų skaičiams naudojamas atsitiktinis šios OnAir diegimo ID, ten saugomas tik kaip maišytas hešas.
+Search plugins	Ieškoti papildinių
+Other systems too	Kitos sistemos taip pat
+Loading...	Kraunama...
+No plugins found.	Papildinių nerasta.
+likes	patinka
+downloads	parsisiuntimai
+Show more	Rodyti daugiau
+Unreviewed: nobody has checked this plugin. It runs with this program's full rights.	Nepatikrinta: šio papildinio niekas nepatikrino. Jis veikia su visomis šios programos teisėmis.
+It says it needs	Jis sako, kad reikia
+It says it needs no permissions.	Jis sako, kad leidimų nereikia.
+Source repository	Šaltinio saugykla
+Cannot be installed here	Čia negalima įdiegti
+Installed version	Įdiegta versija
+Removed	Pašalinta
+Unlike	Nebepatinka
+Like	Patinka
+Install an unreviewed plugin?	Diegti nepatikrintą papildinį?
+This plugin is unreviewed: anyone with a GitHub account can publish in the community marketplace and nobody has checked this one. It is native code. Once it runs it can do anything this program can do on your computer (read, change or delete your files, use the network), whatever it says it needs; there is no sandbox. Install it only if you trust its author, ideally after reading its source.	Šis papildinys nepatikrintas: bendruomenės turguje gali skelbti kiekvienas su GitHub paskyra, o šio niekas netikrino. Tai vietinis kodas. Paleistas jis gali daryti viską, ką šis programa gali jūsų kompiuteryje (skaityti, keisti ar trinti failus, naudoti tinklą), nepriklausomai nuo to, ko jis prašo; smėlio dėžės nėra. Diekite tik tuo atveju, jei pasitikite autoriumi, idealiai perskaitę jo šaltinį.
+Read the source first	Pirma perskaitykite šaltinį
+I understand: this unreviewed plugin runs with this program's full rights	Suprantu: šis nepatikrintas papildinys veikia su visomis šios programos teisėmis
+Install anyway	Diegti vis tiek
+It is off until you turn it on in the Installed tab.	Išjungta, kol neįjungsite skirtuke Įdiegta.
+Report this plugin	Pranešti apie šį papildinį
+The moderators read every report and can remove the plugin. Your GitHub login name is sent with the report.	Moderatoriai skaito kiekvieną pranešimą ir gali papildinį pašalinti. Su pranešimu siunčiamas jūsų GitHub prisijungimo vardas.
+Send report	Siųsti pranešimą
+Report sent. Thank you.	Pranešimas išsiųstas. Ačiū.
+Cancel##report	Atšaukti##report
+verified	patikrinta
+reviewed	peržiūrėta
+listed	įtraukta
+Verified: a maintainer read the source, built it and compared it with the package. This is still not a guarantee.	Patikrinta: prižiūrėtojas perskaitė šaltinį, sukompiliavo ir palygino su paketu. Tai vis tiek nėra garantija.
+Reviewed: a person looked at it. This is not a guarantee.	Peržiūrėta: žmogus jį apžiūrėjo. Tai nėra garantija.
+Listed: it only meets the listing rules (open licence, declared permissions). Nobody has looked at its code.	Įtraukta: tenkina tik sąrašo taisykles (atvira licencija, nurodyti leidimai). Jo kodo niekas nežiūrėjo.
+Switched off by the registry	Registras išjungė
+Nothing is fetched until you press Refresh, open a plugin or install one. The registry is %s; that server sees your IP address and the OnAir version, nothing else. No account, no telemetry.	Nieko neatsisiunčiama, kol nepaspausite Atnaujinti, neatidarysite papildinio ar jo neįdiegsite. Registras: %s; tas serveris mato tik jūsų IP adresą ir OnAir versiją, nieko daugiau. Jokios paskyros, jokios telemetrijos.
+the registry folder	registro aplankas
+Plugins are native code and run with this program's rights. There is no sandbox for untrusted plugins yet: install only plugins you trust. Reviewed means a person looked at it, not a guarantee.	Papildiniai yra vietinis kodas ir veikia su šios programos teisėmis. Nepatikimiems papildiniams smėlio dėžės dar nėra: diekite tik tuos, kuriais pasitikite. Peržiūrėta reiškia, kad žmogus jį apžiūrėjo, o ne garantuoja.
+No signing key is set for this registry, so its list cannot be trusted and nothing is fetched. The project's key is not published yet; for another registry, set its address and key under Advanced.	Šiam registrui nenustatytas parašo raktas, todėl jo sąrašu negalima pasitikėti ir nieko neatsisiunčiama. Projekto raktas dar neskelbiamas; kitam registrui nustatykite adresą ir raktą skyriuje Išplėstiniai.
+The list is up to date.	Sąrašas atnaujintas.
+update(s) available. Select a plugin and press Update.	galima atnaujinimų. Pasirinkite papildinį ir paspauskite Atnaujinti.
+All installed plugins are up to date.	Visi įdiegti papildiniai atnaujinti.
+List from	Sąrašas iš
+No list yet. Press Refresh.	Sąrašo dar nėra. Paspauskite Atnaujinti.
