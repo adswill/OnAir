@@ -79,11 +79,11 @@ bool AtvVideo::Impl::stepLock(Lock& L, double tL, bool pal, double nominal, doub
     // to either side of the U axis and are folded together by mirroring about it). It stands out of the noise far below the level at which one
     // line's burst does: this is what decides whether there is colour.
     {
-        const int pr = pal ? (int)(curNo & 1) : 0;
+        const int pr = (int)(curNo & 1);
         const double a = wq / 150.0;
         L.fe[pr] += (b - L.fe[pr]) * a;
-        const std::complex<double> m = pal ? 0.5 * (L.fe[0] - std::conj(L.fe[1])) : L.fe[0];
-        const double var = std::max(1e-12, L.nz * (pal ? 0.5 : 1.0) * (1.0 / 150.0) / 2.0 * (0.5 + 0.5 * wq));
+        const std::complex<double> m = pal ? 0.5 * (L.fe[0] - std::conj(L.fe[1])) : 0.5 * (L.fe[0] + L.fe[1]);
+        const double var = std::max(1e-12, L.nz * 0.5 * (1.0 / 150.0) / 2.0 * (0.5 + 0.5 * wq));
         const double p2 = std::norm(m);
         L.fz = p2 / var;
         L.famp = std::sqrt(std::max(0.0, p2 - var)) / nominal;
@@ -174,14 +174,20 @@ void AtvVideo::Impl::decideColour() {
     double bestErr = 1e9;
     for (size_t k = 0; k < cands.size(); k++) {
         const Lock& c = cands[k];
-        if (c.amp < 0.5 || c.lines < 50 || c.err2 > 0.4) continue;      // 0.4 rad^2: about 36 degrees rms; a loop that follows noise has more than 3
+        // A burst that is too noisy for one line to show (weak signal) is judged on the average of the lines instead: it must stand out of the
+        // noise by a wide margin (power ratio 40) and be about the size of the standard's burst. For PAL that average is folded about the U axis,
+        // so an NTSC burst does not pass as PAL.
+        const bool weakOk = c.lines >= 50 && c.fz > 40.0 && c.famp > 0.5 && c.famp < 1.6
+                            && (candKind[k] == kAtvPal || std::abs(c.fe[0] - c.fe[1]) < 0.4 * std::abs(c.fe[0] + c.fe[1]));      // NTSC: both line parities alike
+        if (!weakOk && (c.amp < 0.5 || c.lines < 50 || c.err2 > 0.4)) continue;      // 0.4 rad^2: about 36 degrees rms; a loop that follows noise has more than 3
         // A PAL loop also locks to an NTSC burst (the sum of two bursts at the same phase points anywhere it is turned to): PAL needs the
         // burst to swing to either side of the U axis on alternate lines, by about 0.7 of its size.
-        if (candKind[k] == kAtvPal) {
+        if (candKind[k] == kAtvPal && !weakOk) {
             const double nom = lines == 525 ? 0.2 : 3.0 / 14;
             if (!(c.vacc[0] * c.vacc[1] < 0 && std::min(std::fabs(c.vacc[0]), std::fabs(c.vacc[1])) > 0.3 * nom * std::min(1.0, c.amp))) continue;
         }
-        if (c.err2 < bestErr) { bestErr = c.err2; best = (int)k; }
+        const double rank = weakOk ? 1.0 / (1.0 + c.fz) : c.err2;          // the loop with the clearest burst
+        if (rank < bestErr) { bestErr = rank; best = (int)k; }
     }
     int kind = kAtvMono;
     if (best >= 0) kind = candKind[(size_t)best];
