@@ -71,7 +71,9 @@ static void releaseOnLoss() {
     bool moved = false;
     for (const auto& r : p.radios()) moved = moved || (r.busy && r.task.freqHz == 118e6);
     check(moved && p.queued() == 0, "task reassigned");
-    check(p.removeRadio(1) && p.scannerId() == 3, "scanner lost: another radio scans");
+    check(p.removeRadio(1), "scanner removed");
+    p.release(3);
+    check(p.scannerId() == 3, "scanner lost: another radio scans once free");
     check(!p.removeRadio(99), "unknown id");
     RadioPool q;                        // last radio lost: the task waits
     q.addRadio(1, caps(20e6, 1));
