@@ -7,6 +7,7 @@
 // Receive only: nothing is ever sent, nothing is decrypted or interpreted; the payload is shown as the bytes it is.
 #include "dect2/common/time_fmt.h"
 #include "app.h"
+#include "state/results_export.h"
 #include "dect2/loraraw/loraraw_rx.h"
 #include "dect2/loraraw/loraraw_tel.h"
 #include <algorithm>
@@ -145,6 +146,18 @@ void framesView(App& a) {
     if (ImGui::Button("Clear")) { a.engine.loraraw().clearResults(); S.sel = -1; }
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("Forget every frame heard so far");
     flowBreak();
+    static std::string saveNote;
+    resexp::Table x;
+    x.cols = {"time_utc", "sf", "bw_khz", "cr", "len", "crc", "snr_db", "level_db", "cfo_khz", "payload_hex", "text"};
+    for (size_t i : rows) {
+        const auto& r = log[i];
+        x.add({dect2::timefmt::format(r.wallTime, dect2::timefmt::Zone::Utc, dect2::timefmt::Style::DateClock, false), std::to_string(r.sf),
+               resexp::num(r.bwHz / 1e3, 1), std::to_string(r.cr), std::to_string(r.len), !r.hasCrc ? "none" : r.crcOk ? "ok" : "bad",
+               resexp::num(r.snrDb, 2), resexp::num(r.levelDb, 1), resexp::num(r.cfoHz / 1e3, 2), r.hex, r.ascii},
+              (double)r.wallTime);
+    }
+    resexp::saveButton(x, "loraraw_frames", saveNote, "svlrraw");
+    if (!saveNote.empty()) { ImGui::SameLine(); ImGui::TextDisabled("%s", saveNote.c_str()); }
     if (!ImGui::BeginTable("##lrlog", 11, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_ScrollX,
                            ImVec2(0, ImGui::GetContentRegionAvail().y)))
         return;

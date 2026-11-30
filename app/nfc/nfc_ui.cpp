@@ -5,6 +5,7 @@
 // Receive only. ISO/IEC 14443 Type A / Type B and ISO/IEC 15693 as far as the public specs allow.
 #include "app.h"
 #include "dect2/nfc/nfc_engine.h"
+#include "state/results_export.h"
 #include <algorithm>
 #include <cstdio>
 #include <string>
@@ -33,6 +34,12 @@ void tab(App& a) {
     // ---- tag table ----
     if (!t.tags.empty()) {
         ImGui::SeparatorText("Tags");
+        static std::string tagNote;
+        resexp::Table x; x.cols = {"uid", "type", "atqa", "sak", "ats", "seen_count"};
+        for (const dect2::NfcTag& tag : t.tags)
+            x.add({tag.uid, tag.type, tag.haveAtqa ? std::to_string(tag.atqa) : "", tag.haveSak ? std::to_string(tag.sak) : "", tag.ats, std::to_string(tag.seenCount)});
+        resexp::saveButton(x, "nfc_tags", tagNote, "svnfct");
+        if (!tagNote.empty()) { ImGui::SameLine(); ImGui::TextDisabled("%s", tagNote.c_str()); }
         if (ImGui::BeginTable("nfc_tags", 6, ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingStretchProp | ImGuiTableFlags_Borders)) {
             ImGui::TableSetupColumn("UID");
             ImGui::TableSetupColumn("Type");

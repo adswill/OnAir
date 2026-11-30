@@ -6,6 +6,7 @@
 // Receive only: what devices broadcast openly, as a scanner app shows it; nothing is ever sent, connected to or paired with.
 #include "dect2/common/time_fmt.h"
 #include "app.h"
+#include "state/results_export.h"
 #include "dect2/ble/ble_proto.h"
 #include "dect2/ble/ble_rx.h"
 #include "dect2/ble/ble_tel.h"
@@ -116,11 +117,29 @@ void filters(App& a) {
     flowBreak();
 }
 
+std::string infoText(const dect2::BleDevice& d) {
+    std::string info = d.beacon;
+    if (!d.services.empty()) { if (!info.empty()) info += "; "; info += d.services; }
+    if (d.txPower != 127) { if (!info.empty()) info += "; "; info += "tx " + std::to_string(d.txPower) + " dBm"; }
+    return info;
+}
+
 void devicesView(App& a) {
     privacyNote();
     if (!live(a)) { ImGui::TextDisabled("%s", a.engine.running() ? "starting" : "start the receiver to see the devices around you"); return; }
     filters(a);
     const dect2::BleTelemetry& t = a.rx.ble;
+    static std::string saveNote;
+    resexp::Table x;
+    x.cols = {"address", "address_type", "name", "rssi_dbfs", "packets", "vendor", "beacon_services", "last_seen_utc"};
+    for (const auto& d : t.devices) {
+        if (!passes(d)) continue;
+        x.add({d.addr, kindShort(d.kind), d.name, resexp::num(d.rssi, 0), std::to_string(d.packets), d.vendor, infoText(d),
+               dect2::timefmt::format(d.lastWall, dect2::timefmt::Zone::Utc, dect2::timefmt::Style::DateClock, false)},
+              (double)d.lastWall);
+    }
+    resexp::saveButton(x, "ble_devices", saveNote, "svbledev");
+    if (!saveNote.empty()) { ImGui::SameLine(); ImGui::TextDisabled("%s", saveNote.c_str()); }
     if (!ImGui::BeginTable("##bledev", 8, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_ScrollX,
                            ImVec2(0, ImGui::GetContentRegionAvail().y)))
         return;
@@ -159,10 +178,7 @@ void devicesView(App& a) {
         ImGui::TableNextColumn(); ImGui::Text("%llu", (unsigned long long)d.packets);
         ImGui::TableNextColumn(); ImGui::TextUnformatted(d.vendor.c_str());
         ImGui::TableNextColumn();
-        std::string info = d.beacon;
-        if (!d.services.empty()) { if (!info.empty()) info += "; "; info += d.services; }
-        if (d.txPower != 127) { if (!info.empty()) info += "; "; info += "tx " + std::to_string(d.txPower) + " dBm"; }
-        ImGui::TextUnformatted(info.c_str());
+        ImGui::TextUnformatted(infoText(d).c_str());
         ImGui::PopID();
     }
     ImGui::EndTable();

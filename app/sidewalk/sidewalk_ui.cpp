@@ -4,6 +4,7 @@
 // Amazon Sidewalk screens (receive only): the frame headers heard (time, channel, kind, addresses, sequence, length), the beacons and the events. Payloads are encrypted.
 #include "dect2/common/time_fmt.h"
 #include "app.h"
+#include "state/results_export.h"
 #include "gfx/gfx.h"
 #include "i18n/i18n.h"
 #include "dect2/sidewalk/sidewalk_rx.h"
@@ -31,6 +32,22 @@ void presets(App& a) {
 
 void packetsView(App& a) {
     const auto& pk = a.rx.sidewalk.packets;
+    static std::string saveNote;
+    resexp::Table x;
+    x.cols = {"utc", "channel", "channel_mhz", "level_db", "kind", "from", "to", "sequence", "payload_len", "hop_seed", "hop_number"};
+    char from[24], to[24];
+    for (const auto& p : pk) {
+        from[0] = to[0] = '\0';
+        if (p.beacon) { snprintf(from, sizeof from, "%llX", (unsigned long long)p.gwId); snprintf(to, sizeof to, "%llX", (unsigned long long)p.panId); }
+        else if (p.hasAddr) { snprintf(from, sizeof from, "%llX", (unsigned long long)p.src); snprintf(to, sizeof to, "%llX", (unsigned long long)p.dst); }
+        x.add({dect2::timefmt::format(p.utc, dect2::timefmt::Zone::Utc, dect2::timefmt::Style::DateClock, false), std::to_string(p.channel),
+               resexp::num(p.chanMhz, 1), resexp::num(p.rssiDb, 0), p.kind, from, to,
+               p.beacon ? "" : p.hasAddr ? std::to_string(p.seqNum) : "", p.hasAddr ? std::to_string(p.payloadLen) : "",
+               p.beacon ? std::to_string(p.hopSeed) : "", p.beacon ? std::to_string(p.hopSeq) : ""},
+              (double)p.utc);
+    }
+    resexp::saveButton(x, "sidewalk_packets", saveNote, "svswp");
+    if (!saveNote.empty()) { ImGui::SameLine(); ImGui::TextDisabled("%s", saveNote.c_str()); }
     if (!ImGui::BeginTable("##swp", 7, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_BordersInnerV, ImVec2(0, ImGui::GetContentRegionAvail().y))) return;
     ImGui::TableSetupScrollFreeze(0, 1);
     ImGui::TableSetupColumn("UTC"); ImGui::TableSetupColumn(tr("Channel")); ImGui::TableSetupColumn(tr("Level")); ImGui::TableSetupColumn(tr("Kind"));
