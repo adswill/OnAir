@@ -58,6 +58,7 @@ struct AdsbAircraft {
     int emergency = 0;               // emergency state 0 - 7 (TC 28), 0 none; 7500, 7600 and 7700 squawks count as well
     bool ground = false;             // on the ground
     bool alert = false, spi = false;
+    bool modeSOnly = false;          // known only from address / parity replies (DF0/4/5/16/20/21): no ADS-B heard, so no position
     bool tisb = false;               // seen in DF18 (TIS-B / ADS-R / non-transponder)
     std::vector<AdsbTrackPoint> track;   // recent positions, oldest first (for the map)
     int cprHave = 0;                 // bit 0: even CPR in the last 15 s, bit 1: odd (table Fix column when there is still no lat/lon)

@@ -30,6 +30,7 @@ AdsbTracker::AdsbTracker() {}
 
 void AdsbTracker::reset() {
     rec_.clear();
+    cand_.clear();
     frames_.clear();
     good_ = bad_ = corrected_ = 0;
     std::memset(dfCount_, 0, sizeof dfCount_);
@@ -217,6 +218,35 @@ bool AdsbTracker::plausibleReply(const AdsbRaw& raw, int df, int len, uint32_t i
     return true;
 }
 
+// Candidate learner. The address of an address / parity reply is whatever the remainder says, so noise gives random addresses that never come
+// back; a real aircraft answers radar every few seconds with an altitude that moves slowly and a squawk that does not change.
+bool AdsbTracker::learnModeS(const AdsbRaw& raw, int df, int len, uint32_t icao, double now) {
+    if (icao < 0x000100 || icao == 0xFFFFFF) return false;                        // all zeros, the lowest block and all ones are not aircraft addresses
+    if (len < 56) return false;
+    if ((df == 4 || df == 5 || df == 20 || df == 21) && bitsAt(raw, 6, 3) > 5) return false;
+    int alt = adsb::kNoAltitude, sq = -1;
+    if (df == 0 || df == 4 || df == 16 || df == 20) { if (!decodeAc13(bitsAt(raw, 20, 13), alt) || alt < -1200) return false; }
+    else sq = decodeId13(bitsAt(raw, 20, 13));
+    if (cand_.size() >= 256 && cand_.find(icao) == cand_.end()) {      // bounded: drop the candidate whose last reply is oldest
+        auto old = cand_.begin();
+        for (auto it = cand_.begin(); it != cand_.end(); ++it) if (it->second.hits.back().t < old->second.hits.back().t) old = it;
+        cand_.erase(old);
+    }
+    auto& h = cand_[icao].hits;
+    while (!h.empty() && now - h.front().t > 30.0) h.erase(h.begin());
+    for (const CandHit& p : h) {                                          // inconsistent with an earlier reply: start again from this one
+        const double dt = std::max(0.0, now - p.t);
+        bool bad = std::fabs(raw.levelDbfs - p.level) > kReplyLevelDb;
+        if (alt != adsb::kNoAltitude && p.alt != adsb::kNoAltitude && std::abs(alt - p.alt) > 400 + 100.0 * dt) bad = true;   // 6000 ft/min plus slack
+        if (sq >= 0 && p.squawk >= 0 && sq != p.squawk) bad = true;
+        if (bad) { h.clear(); break; }
+    }
+    h.push_back({now, alt, sq, raw.levelDbfs});
+    if (h.size() < 3) return false;
+    cand_.erase(icao);
+    return true;
+}
+
 bool AdsbTracker::accept(AdsbRaw& raw, AdsbFrame& out, bool countBad) {
     const double now = raw.timeSec;
     now_ = std::max(now_, now);
@@ -238,6 +268,7 @@ bool AdsbTracker::accept(AdsbRaw& raw, AdsbFrame& out, bool countBad) {
         } else {
             icao = rem;                                                    // address / parity: the parity carries the address
             ok = knownAddress(icao, now) && plausibleReply(raw, df, len, icao);
+            if (!ok && opt_.learnModeS && !knownAddress(icao, now)) ok = learnModeS(raw, df, len, icao, now);
         }
         raw.bits = len;
     }
@@ -264,6 +295,13 @@ bool AdsbTracker::accept(AdsbRaw& raw, AdsbFrame& out, bool countBad) {
     touchedNew_ = false;
     apply(out);
     out.newAircraft = touchedNew_;
+    if (!trusted && (df == 0 || df == 4 || df == 5 || df == 16 || df == 20 || df == 21)) {   // a reply that carried its address in the parity
+        auto it = rec_.find(icao);
+        if (it != rec_.end()) {
+            if (out.newAircraft) it->second.a.modeSOnly = true;                      // new from this reply: no ADS-B heard
+            if (it->second.a.modeSOnly) it->second.lastTrusted = now;               // keeps the address known, so the next replies pass plausibleReply
+        }
+    }
     return true;
 }
 
@@ -325,7 +363,7 @@ void AdsbTracker::apply(const AdsbFrame& f, uint8_t src) {
     const uint32_t key = f.icao | (nonIcao ? 0x1000000u : 0u);
     Rec& r = touch(key, f.timeSec);
     const double posBefore = r.lastPos;
-    if (f.bits == 112 ? (f.df == 17 || f.df == 18 || f.df == 19) : f.df == 11) r.lastTrusted = f.timeSec;
+    if (f.bits == 112 ? (f.df == 17 || f.df == 18 || f.df == 19) : f.df == 11) { r.lastTrusted = f.timeSec; r.a.modeSOnly = false; }
     applyMsg(r, f);
     r.a.srcId = src;
     if (r.lastPos != posBefore) noteStats(r);
@@ -625,6 +663,10 @@ void AdsbTracker::applyMsg(Rec& r, const AdsbFrame& f) {
 
 void AdsbTracker::tick(double now) {
     now_ = std::max(now_, now);
+    for (auto it = cand_.begin(); it != cand_.end();) {   // candidates age out after 30 s
+        if (it->second.hits.empty() || now - it->second.hits.back().t > 30.0) it = cand_.erase(it);
+        else ++it;
+    }
     while (now >= stats_.nextSample && stats_.rateSeries.size() < 2000) {   // a point every 10 s: message rate and aircraft in the table
         stats_.rateSeries.push_back((float)(windows_[0] + windows_[1] + windows_[2] + windows_[3]));
         stats_.countSeries.push_back((uint16_t)std::min<size_t>(rec_.size(), 65535));

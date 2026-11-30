@@ -112,7 +112,7 @@ void filterBar(App& a) {
     if (ImGui::InputTextWithHint("##adsbfind", tr("Search callsign, hex, reg, type"), txt, sizeof txt)) S.filter.text = txt;
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Every word must be found in the address, callsign, registration, type or operator (any case)."));
     ImGui::SameLine();
-    const bool more = S.filter.altMinFt >= 0 || S.filter.altMaxFt >= 0 || !S.filter.squawks.empty() || !S.filter.categories.empty() || S.filter.ground || S.filter.militaryOnly;
+    const bool more = S.filter.altMinFt >= 0 || S.filter.altMaxFt >= 0 || !S.filter.squawks.empty() || !S.filter.categories.empty() || S.filter.ground || S.filter.militaryOnly || S.filter.hideModeS;
     if (ImGui::Button(more ? tr("Filter *##adsbflt") : tr("Filter##adsbflt"))) ImGui::OpenPopup("##adsbfltpop");
     if (ImGui::BeginPopup("##adsbfltpop")) {
         auto band = [](const char* id, int& v) {
@@ -144,6 +144,8 @@ void filterBar(App& a) {
         }
         ImGui::Checkbox(tr("Military address blocks only"), &S.filter.militaryOnly);
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("US AE0000-AFFFFF and UK 43C000-43CFFF. Other countries' military aircraft are not in a known block."));
+        { bool ms = !S.filter.hideModeS; if (ImGui::Checkbox(tr("Mode S only"), &ms)) S.filter.hideModeS = !ms; }
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Aircraft heard only as radar replies: no position, so they are not on the map."));
         if (ImGui::Button(tr("Clear all##adsbflt"))) { S.filter = dect2::AdsbFilter(); txt[0] = 0; }
         ImGui::EndPopup();
     }
@@ -223,6 +225,7 @@ void aircraftTable(App& a, bool compact) {
             ImGui::SameLine(0, 4 * gUi); ImGui::TextColored(kWarn, "%s", pa->category.empty() ? "PA" : pa->category.c_str());
             if (ImGui::IsItemHovered()) ImGui::SetTooltip("plane-alert-db: %s\n%s %s\n%s", pa->operatorName.c_str(), pa->registration.c_str(), pa->type.c_str(), pa->tagText().c_str());
         }
+        if (ac.modeSOnly) { ImGui::SameLine(0, 4 * gUi); ImGui::TextColored(kWarn, "%s", tr("Mode S")); }
         if (seenNewToday(ac.icao)) {   // never heard before today (adsb_seen_ui.cpp)
             ImGui::SameLine(0, 4 * gUi); ImGui::TextColored(kGood, "new");
             if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("First heard ever today (ADS-B, History)"));

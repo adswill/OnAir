@@ -17,7 +17,8 @@ struct AdsbFilter {
     std::string categories;     // emitter categories, "A3,A5" or a letter ("B" = every B); empty: any
     int ground = 0;             // 0 any, 1 ground only, 2 airborne only
     bool militaryOnly = false;  // military address blocks (adsbMilitaryAddress)
-    bool active() const { return !text.empty() || altMinFt >= 0 || altMaxFt >= 0 || !squawks.empty() || !categories.empty() || ground != 0 || militaryOnly; }
+    bool hideModeS = false;     // hide aircraft known only from radar replies (Mode S only); shown by default
+    bool active() const { return !text.empty() || altMinFt >= 0 || altMaxFt >= 0 || !squawks.empty() || !categories.empty() || ground != 0 || militaryOnly || hideModeS; }
 };
 
 // The parts of the registration database the text search also looks at (empty when unknown).
