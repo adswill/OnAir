@@ -11,6 +11,7 @@
 #include "dect2/dab/dab_tii.h"
 #include "dect2/dab/dab_fig.h"
 #include "dect2/dab/dab_proto.h"
+#include "dect2/dab/dab_fm_ann.h"
 #include "dect2/dsp/resampler.h"
 #include "dect2/channels/channel_find.h"
 #include "dect2/common/diag.h"
@@ -134,6 +135,10 @@ struct DabReceiver::Impl {
     struct PtyInfo { int pty = -1; bool dyn = false; int lang = -1; };
     std::map<uint32_t, PtyInfo> ptyInfo;
     std::map<uint32_t, DabAnnSupport> annSup;
+    std::map<uint32_t, DabFmSupport> fmSup;   // FIG 0/27 (FM announcement support), 0/28 (switching) and 0/31 (re-direction)
+    std::map<int, DabFmSwitch> fmSw;
+    DabFicRedirect redir;
+    bool redirSeen = false;
     // extended labels (FIG 2, UTF-8 or UCS-2 in segments): the segments of each label heard, and the labels complete (those replace the FIG 1 ones)
     struct LabelSegs { int toggle = -1, total = 0; bool ucs2 = false; std::map<int, std::vector<uint8_t>> segs; };
     std::map<std::string, LabelSegs> fig2Segs;
@@ -851,7 +856,7 @@ struct DabReceiver::Impl {
                 // a different ensemble id on the same tuning (a new mux): drop what the previous one told us, the sub-channel ids are only valid per ensemble
                 if (ens.eid != 0 && ens.eid != (uint16_t)eid) {
                     DIAG_DEBUG(558659, "The ensemble identifier changed from 0x%04X to 0x%04X on the same tuning, so the service tables start over.", (unsigned)ens.eid, (unsigned)eid);
-                    ens = DabEnsemble(); ptyInfo.clear(); annSup.clear(); annSw.clear(); fig2Segs.clear(); fig2Done.clear(); spiDec.reset(); spiDec.clearStore(); spiDirty = true;
+                    ens = DabEnsemble(); ptyInfo.clear(); annSup.clear(); annSw.clear(); fmSup.clear(); fmSw.clear(); redirSeen = false; fig2Segs.clear(); fig2Done.clear(); spiDec.reset(); spiDec.clearStore(); spiDirty = true;
                 }
                 ens.eid = (uint16_t)eid;
             }
@@ -963,6 +968,12 @@ struct DabReceiver::Impl {
                 sw.subId = e.subId;
                 annSw[sw.cluster] = {sw, ficFrames};
             }
+        } else if (ext == 27) {   // FM announcement support: SId, PI codes of the FM station
+            for (const auto& e : parseFmSupport(d, n)) fmSup[e.first] = e.second;
+        } else if (ext == 28) {   // FM announcement switching: cluster, new flag, region, PI code
+            for (const DabFmSwitch& w : parseFmSwitch(d, n)) fmSw[w.cluster] = w;
+        } else if (ext == 31) {   // FIC re-direction flags
+            redirSeen = parseFicRedirect(d, n, redir);
         } else if (ext == 10) {
             dabp::Fig010Time t;
             if (dabp::fig0Time(d, n, t) && t.mjd > 40587) ens.utc = t.utc;
@@ -1188,7 +1199,7 @@ struct DabReceiver::Impl {
         spiDec.reset(); spiDec.clearStore(); spiDirty = true; spiDecI.reset();
         tel = DabTelemetry(); tel.seq = telSeq;
         mainDec.reset();
-        ptyInfo.clear(); annSup.clear(); annSw.clear(); fig2Segs.clear(); fig2Done.clear();
+        ptyInfo.clear(); annSup.clear(); annSw.clear(); fmSup.clear(); fmSw.clear(); redirSeen = false; fig2Segs.clear(); fig2Done.clear();
         figs.clear(); figStat.clear(); ficFill = 0; ficFibs = 0; ficBadN = 0; ficFrames = 0; ficSeq++;
         for (int& v : lastFill) v = 0;
         audio.flushSync();
@@ -1276,6 +1287,10 @@ DabEnsemble DabReceiver::ensemble() const {
         if (it != p_->ptyInfo.end()) { kv.second.pty = it->second.pty; kv.second.ptyDynamic = it->second.dyn; kv.second.language = it->second.lang; }
     }
     e.annSupport = p_->annSup;
+    e.fmSupport = p_->fmSup;
+    e.fmSwitch = p_->fmSw;
+    e.redirect = p_->redir;
+    e.redirectSeen = p_->redirSeen;
     for (const auto& kv : p_->annSw)   // an announcement is on while its FIG keeps coming (they repeat about every second) and says so
         if (kv.second.first.asw != 0 && p_->ficFrames <= kv.second.second + 40) e.annActive.push_back(kv.second.first);
     return e;
