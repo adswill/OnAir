@@ -235,7 +235,7 @@ int main() {
             cand += h.stats().candidates;
             if (got) {
                 locked++;
-                if (!targetPresent || std::fabs(lk.freqHz - want) > 7000) wrong++;
+                if (!targetPresent || std::fabs(lk.freqHz - want) > 7000) { wrong++; printf("  wrong lock tr=%d at %.4f MHz, target %.4f\n", tr, lk.freqHz / 1e6, want / 1e6); }
                 else { latSum += h.stats().lockLatencySec; latMax = std::max(latMax, h.stats().lockLatencySec); }
                 CHECK(!lk.preroll.empty());
             } else if (targetPresent) missed++;

@@ -187,7 +187,7 @@ Proof provePocsag(const HuntTarget& t, const cf32* iq, size_t n, double rate, do
     const uint32_t kSync = 0x7CD215D8u;
     int bestErr = 99, bestBaud = 0;
     for (int baud : {1200, 512, 2400}) {
-        const int d = std::max(1, (int)(rate / (baud * 8.0)));
+        const int d = std::max(1, (int)(rate / std::max(baud * 8.0, 24000.0)));
         const double sps = rate / d / baud;
         const auto fm = discriminator(channel(iq, n, rate, offHz, d));
         if (fm.size() < (size_t)(sps * 64)) continue;
@@ -209,7 +209,7 @@ Proof provePocsag(const HuntTarget& t, const cf32* iq, size_t n, double rate, do
             }
         }
     }
-    pr.ok = bestErr <= 1;
+    pr.ok = bestErr == 0;   // an exact 32-bit sync word: weaker matches are noise (a 1-bit slack gave a false lock on a DMR signal)
     pr.score = 1.0 - bestErr / 32.0;
     char b[96];
     snprintf(b, sizeof b, "%s sync word errors=%d baud=%d", t.name.c_str(), bestErr, bestBaud);
@@ -325,6 +325,14 @@ std::vector<HuntCandidate> huntLook(const cf32* iq, size_t n, double rate, const
     return out;
 }
 
+// The power inside a channel of widthHz around offHz (the lock picks the strongest of three neighbouring rasters: a signal spills into them)
+static double channelEnergy(const cf32* x, size_t n, double rate, double offHz, double widthHz) {
+    const auto z = channel(x, n, rate, offHz, std::max(1, (int)(rate / (widthHz * 1.5))));
+    double e = 0;
+    for (const auto& v : z) e += std::norm(v);
+    return e;
+}
+
 // ---------------- the hunt ----------------
 bool Hunter::run(sweep::SweepSource& src, const std::atomic<bool>* cancel, HuntLock& lock, std::string& err) {
     const HuntTarget* t = huntTarget(cfg_.target);
@@ -382,12 +390,17 @@ bool Hunter::run(sweep::SweepSource& src, const std::atomic<bool>* cancel, HuntL
                 st_.candidates++;
                 const Proof pr = proveTarget(*t, proof.data(), proof.size(), rate, c.offHz);
                 if (pr.ok) {
+                    double off = c.offHz, bestE = channelEnergy(proof.data(), proof.size(), rate, off, su_.channelHz);
+                    for (double dOff : {-su_.channelHz, su_.channelHz}) {
+                        const double e = channelEnergy(proof.data(), proof.size(), rate, c.offHz + dOff, su_.channelHz);
+                        if (e > bestE) { bestE = e; off = c.offHz + dOff; }
+                    }
                     lock.locked = true;
-                    lock.freqHz = centre + c.offHz;
+                    lock.freqHz = centre + off;
                     lock.mode = t->id;
                     lock.preroll = ring.take();
                     lock.rateHz = rate;
-                    lock.offHz = c.offHz;
+                    lock.offHz = off;
                     st_.elapsedSec = st_.lockLatencySec = clock;
                     return true;
                 }
