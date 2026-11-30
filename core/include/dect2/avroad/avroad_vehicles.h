@@ -18,6 +18,8 @@ struct VehicleObs {
     std::string kind;               // "BSM" or "CAM"
     double lat = 0, lon = 0;        // degrees
     double timeSec = 0;             // when it was heard, on the telemetry clock
+    float speedMs = -1, headingDeg = -1;   // BSM speed and heading, -1 when not sent
+    int stationType = -1;                  // CAM station type, -1 when not sent
 };
 
 class VehicleTable {

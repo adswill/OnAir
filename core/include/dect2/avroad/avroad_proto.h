@@ -48,13 +48,22 @@ std::string ermesSystemText(const ErmesSystem& s);
 std::string ermesMessageText(int category, const std::vector<uint32_t>& data18);   // category: 0 tone, 1 numeric, 2 alphanumeric, 3 transparent
 
 // ---- 802.11p / ITS-G5 safety messages
+// Motion and station type as far as a message carries them; -1 when it does not, or the sender marks the value unavailable.
+struct Motion { float speedMs = -1, headingDeg = -1; int stationType = -1; };
+inline float bsmSpeedMs(int raw) { return raw >= 8191 ? -1.0f : raw * 0.02f; }           // TransmissionAndSpeed: 0.02 m/s steps, 8191 = unavailable
+inline float bsmHeadingDeg(int raw) { return raw >= 28801 ? -1.0f : raw * 0.0125f; }     // Heading: 0.0125 degree steps, 28801 = unavailable
+// ITS station type names, by number; "?" when out of range
+inline const char* stationTypeName(int st) {
+    static const char* kSt[16] = {"unknown", "pedestrian", "cyclist", "moped", "motorcycle", "car", "bus", "light truck", "heavy truck", "trailer", "special vehicle", "tram", "", "", "", "roadside unit"};
+    return st >= 0 && st < 16 ? kSt[st] : "?";
+}
 struct Bsm { int msgCnt = 0; uint32_t id = 0; int lat = 0, lon = 0, elev = 0, speed = 0, heading = 0; };
 bool bsmParse(const uint8_t* p, size_t n, Bsm& out);             // p at the start of the MessageFrame (messageId 20, UPER)
 struct Cam { uint32_t station = 0; int protocol = 0, stationType = 0, lat = 0, lon = 0; };
 bool camParse(const uint8_t* p, size_t n, Cam& out);             // p at the ItsPduHeader
 struct ItsMsg { std::string kind, text; uint32_t station = 0; bool hasPos = false, headerOnly = false; double lat = 0, lon = 0; };
 bool itsMessageParse(const uint8_t* p, size_t n, ItsMsg& out);   // p at the ItsPduHeader: SPATEM, MAPEM, IVIM, CPM or VAM; false for any other message id
-std::string itsFrameText(const uint8_t* mpdu, size_t n, std::string& kind, std::string& id, double* latLon, bool& hasPos);  // an 802.11 data frame; "" when no safety message was found
+std::string itsFrameText(const uint8_t* mpdu, size_t n, std::string& kind, std::string& id, double* latLon, bool& hasPos, Motion* mo = nullptr);  // an 802.11 data frame; "" when no safety message was found
 
 // ---- DSRC tolling: HDLC framing only
 struct DsrcFrame { size_t bytes = 0; int lidBytes = 0; bool broadcast = false; int control = 0; };
