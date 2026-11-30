@@ -12,6 +12,9 @@
 #include "ui/kit/session_list.h"
 #include "ui/kit/kit.h"
 #include "dect2/aero/aero_tel.h"
+#include "dect2/export/mode_exports.h"
+#include "state/results_export.h"
+#include "ui/kit/mode_export_ui.h"
 #include "dect2/audio/audioout.h"
 #include <algorithm>
 #include <cctype>
@@ -219,6 +222,13 @@ void messageView(App& a) {
     const dect2::AeroTelemetry& t = a.rx.aero;
     const bool on = live(a);
     filterRow();
+    {
+        static std::string note;
+        resexp::Table x; x.cols = {"time", "aes_address", "registration", "flight", "label", "label_text", "text"};
+        for (const auto& m : t.messages) x.add({m.wallTime > 0 ? dect2::xport::isoUtc((double)m.wallTime) : "", aes(m.aesId), m.registration, m.flight, m.label, m.labelText, m.text}, (double)m.wallTime);
+        resexp::saveButton(x, "aero_messages", note, "svaero");
+        if (!note.empty()) { ImGui::SameLine(); ImGui::TextDisabled("%s", note.c_str()); }
+    }
     const float H = ImGui::GetContentRegionAvail().y;
     const float listH = std::max(120.f * gUi, H * 0.58f);
     if (ImGui::BeginTable("##aomsg", 7, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_BordersInnerV, ImVec2(0, listH))) {
@@ -478,6 +488,21 @@ void mapView(App& a) {
 void aircraftView(const App& a) {
     const dect2::AeroTelemetry& t = a.rx.aero;
     const bool on = live(a);
+    {
+        static std::string note, geoNote;
+        resexp::Table x; x.cols = {"aes_address", "registration", "flight", "messages", "last_label", "logged_on", "last_heard_s_ago", "lat", "lon", "alt_ft"};
+        for (const auto& c : t.aircraft)
+            x.add({c.aesId ? aes(c.aesId) : "", c.registration, c.flight, std::to_string(c.messages), c.lastLabel, c.loggedOn ? "1" : "0", resexp::num(t.timeSec - c.lastHeard, 0),
+                   c.hasPos ? resexp::num(c.lat, 6) : "", c.hasPos ? resexp::num(c.lon, 6) : "", c.hasPos && c.hasAlt ? std::to_string(c.altFt) : ""}, (double)c.lastWall);
+        resexp::saveButton(x, "aero_aircraft", note, "svaeroa");
+        ImGui::SameLine();
+        const char* tip = tr("Every aircraft with a position as a point, for Google Earth (KML) or a GPS app (GPX)");
+        kit::exportButton(tr("Positions KML..."), tip, "aero-positions", ".kml", [&] { const auto g = dect2::xport::aeroGeo(t.aircraft); return dect2::xport::toKml(g.points, g.tracks, "Aero"); }, geoNote);
+        ImGui::SameLine();
+        kit::exportButton(tr("Positions GPX..."), tip, "aero-positions", ".gpx", [&] { const auto g = dect2::xport::aeroGeo(t.aircraft); return dect2::xport::toGpx(g.points, g.tracks, "Aero"); }, geoNote);
+        if (!note.empty()) { ImGui::SameLine(); ImGui::TextDisabled("%s", note.c_str()); }
+        if (!geoNote.empty()) { ImGui::SameLine(); ImGui::TextDisabled("%s", geoNote.c_str()); }
+    }
     if (!ImGui::BeginTable("##aoair", 9, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_ScrollX | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_BordersInnerV, ImVec2(0, ImGui::GetContentRegionAvail().y))) return;
     ImGui::TableSetupScrollFreeze(0, 1);
     ImGui::TableSetupColumn("AES address"); ImGui::TableSetupColumn("Registration"); ImGui::TableSetupColumn("Flight"); ImGui::TableSetupColumn("Messages");

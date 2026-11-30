@@ -5,6 +5,7 @@
 #include "dect2/export/mode_exports.h"
 #include <algorithm>
 #include <cmath>
+#include <cstdio>
 
 namespace dect2::xport {
 namespace {
@@ -38,6 +39,56 @@ GeoSet aisGeo(const std::vector<AisVessel>& v) {
             for (const AisTrackPoint& q : s.track) { GeoPoint p; p.lat = q.lat; p.lon = q.lon; t.pts.push_back(p); }
             g.tracks.push_back(std::move(t));
         }
+    }
+    return g;
+}
+
+GeoSet aeroGeo(const std::vector<AeroAircraft>& a) {
+    GeoSet g;
+    for (const AeroAircraft& c : a) {
+        if (!c.hasPos) continue;
+        GeoPoint p;
+        char hex[12]; snprintf(hex, sizeof hex, "%06X", c.aesId);
+        p.name = c.registration.empty() ? std::string(hex) : c.registration;
+        p.desc = c.flight;
+        p.lat = c.lat; p.lon = c.lon;
+        if (c.hasAlt) { p.hasAlt = true; p.altM = c.altFt * 0.3048; }
+        g.points.push_back(p);
+    }
+    return g;
+}
+
+GeoSet vdl4Geo(const std::vector<Vdl4Aircraft>& a) {
+    GeoSet g;
+    for (const Vdl4Aircraft& c : a) {
+        char hex[12]; snprintf(hex, sizeof hex, "%06X", c.addr);
+        if (c.hasPos) {
+            GeoPoint p; p.name = hex; p.lat = c.lat; p.lon = c.lon;
+            if (c.hasAlt) { p.hasAlt = true; p.altM = c.altFt * 0.3048; }
+            g.points.push_back(p);
+        }
+        if (c.track.size() >= 2) {
+            GeoTrack t; t.name = hex;
+            for (const Vdl4TrackPoint& q : c.track) {
+                GeoPoint p; p.lat = q.lat; p.lon = q.lon;
+                if (q.altFt != 0) { p.hasAlt = true; p.altM = q.altFt * 0.3048; }
+                t.pts.push_back(p);
+            }
+            g.tracks.push_back(std::move(t));
+        }
+    }
+    return g;
+}
+
+GeoSet iridiumGeo(const std::vector<IridiumRingAlert>& r) {
+    GeoSet g;
+    for (const IridiumRingAlert& a : r) {
+        if (!a.hasPos) continue;
+        GeoPoint p;
+        p.name = "sat " + std::to_string(a.sat) + " beam " + std::to_string(a.beam);
+        p.desc = std::to_string(a.paged) + " paged";
+        p.lat = a.lat; p.lon = a.lon;
+        g.points.push_back(p);
     }
     return g;
 }

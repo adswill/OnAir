@@ -1,6 +1,7 @@
 // SBAS screens: the satellites that are tracked with the message types each has sent, the message viewer, the fast corrections of a satellite with their UDRE,
 // the ionospheric grid summary, and the GEO navigation message, time offset and almanac. Receive only: the corrections are shown, never applied to a position.
 #include "app.h"
+#include "state/results_export.h"
 #include "dect2/gnss/gnss_tel.h"
 #include "dect2/sbas/sbas_engine.h"
 #include "dect2/sbas/sbas_msg.h"
@@ -112,6 +113,13 @@ void satellitesView(App& a, const dect2::SbasTelemetry& t) {
 
 // ---- messages
 void messagesView(App& a, const dect2::SbasTelemetry& t) {
+    static std::string note;
+    {
+        resexp::Table x; x.cols = {"signal_time_s", "prn", "type", "text"};
+        for (auto it = t.log.rbegin(); it != t.log.rend(); ++it) x.add({resexp::num(it->timeS, 0), std::to_string(it->prn), std::to_string(it->type), it->text});
+        resexp::saveButton(x, "sbas_messages", note, "svsbas");
+        if (!note.empty()) { ImGui::SameLine(); ImGui::TextDisabled("%s", note.c_str()); }
+    }
     if (ImGui::BeginTable("##sbtypes", 3, ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_BordersInnerV, ImVec2(std::min(ImGui::GetContentRegionAvail().x, 520.f * gUi), 150 * gUi))) {
         ImGui::TableSetupScrollFreeze(0, 1);
         ImGui::TableSetupColumn("Type"); ImGui::TableSetupColumn("Content", ImGuiTableColumnFlags_WidthStretch); ImGui::TableSetupColumn("Count");
