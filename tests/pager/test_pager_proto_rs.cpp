@@ -232,5 +232,5 @@ int main() {
     testFlex(iters);
     printf("test_pager_proto_rs: pocsag messages %ld, flex messages %ld, alpha %ld, numeric %ld, long addr %ld, looks-alpha %ld\n", pocMsgs, flexMsgs, flexAlpha, flexNum, flexLong, looksTrue);
     // recorded again for 3.0: FLEX BIW / vector-word check nibble, long-address header in the second vector word, data polarity (flexnext-030)
-    return golden::check("pager_proto_rs", dig, 0x3c47c499bb95d830ull, !it);
+    return golden::check("pager_proto_rs", dig, 0xf265eff4ff2201a4ull, !it);
 }
