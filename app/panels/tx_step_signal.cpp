@@ -18,7 +18,7 @@ namespace {
 Ic groupIcon(int g) {
     static const Ic ic[kNumGroups] = {
         Ic::Tv, Ic::Radio,                                                                                  // TV, broadcast radio
-        Ic::Antenna, Ic::Signal, Ic::Pulse,                                                                 // aircraft datalinks, navaids and radar, drones and light aviation
+        Ic::Antenna, Ic::Signal, Ic::Echo, Ic::Pulse,                                                                      // aircraft datalinks, navaids, radar, drones and light aviation
         Ic::Compass,                                                                                        // maritime
         Ic::Globe, Ic::Signal, Ic::Chip, Ic::Bolt, Ic::Gauge, Ic::Gauge, Ic::Gauge, Ic::Wave,              // navigation ... science and sensing
         Ic::Speaker, Ic::Signal, Ic::Bolt,                                                                  // two-way radio, cellular and rail, pagers

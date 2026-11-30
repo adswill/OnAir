@@ -35,7 +35,7 @@ inline uint32_t tagsOfGroup(int g) {
     switch (g) {
         case TV: return TTv | TBroadcast;
         case BroadcastRadio: return TBroadcast;
-        case AircraftDatalinks: case NavaidsRadar: case DronesLightAviation: return TAviation | TData;
+        case AircraftDatalinks: case NavaidsRadar: case Radar: case DronesLightAviation: return TAviation | TData;
         case Maritime: return TMarine | TData;
         case Navigation: case MobileDataSats: case CubeSats: case RescueTracking: return TSatellite;
         case WeatherSatsLow: case WeatherSatsHigh: return TSatellite | TWeather;

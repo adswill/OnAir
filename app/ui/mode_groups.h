@@ -16,7 +16,7 @@ namespace modegroups {
 // the order of kGroupNames (mode_table.cpp)
 enum Id : int {
     TV, BroadcastRadio,
-    AircraftDatalinks, NavaidsRadar, DronesLightAviation,
+    AircraftDatalinks, NavaidsRadar, Radar, DronesLightAviation,
     Maritime,
     Navigation, MobileDataSats, CubeSats, RescueTracking, WeatherSatsLow, WeatherSatsHigh, WeatherSondes, Science,
     TwoWayRadio, CellularRail, Pagers,
