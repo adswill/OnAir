@@ -154,6 +154,16 @@ static void testJson() {
     const std::string rmc = feedfmt::gnssRmc(fix), gga = feedfmt::gnssGga(fix);
     CHECK(rmc.rfind("$GPRMC,", 0) == 0 && rmc.find("*") != std::string::npos && rmc.size() >= 4 && rmc.substr(rmc.size() - 2) == "\r\n", "RMC: %s", rmc.c_str());
     CHECK(gga.rfind("$GPGGA,", 0) == 0 && gga.find("54") != std::string::npos, "GGA: %s", gga.c_str());
+    // GSA: GPS 4, 5, 9, 12, 24 with PDOP 2.5, HDOP 1.3, VDOP 2.1: one sentence without a system ID
+    GnssFix gsaFix = fix;
+    gsaFix.usedPrns = {4, 5, 9, 12, 24}; gsaFix.pdop = 2.5f; gsaFix.hdop = 1.3f; gsaFix.vdop = 2.1f;
+    const std::string gsa1 = feedfmt::gnssGsa(gsaFix);
+    CHECK(gsa1 == "$GPGSA,A,3,04,05,09,12,24,,,,,,,,2.5,1.3,2.1*39\r\n", "GSA one system: %s", gsa1.c_str());
+    // GPS 4, 5, GLONASS slot 3 (NMEA 67) and Galileo 7 (NMEA 307): one sentence per system, each with its system ID
+    gsaFix.usedPrns = {4, 5, 67, 307};
+    const std::string gsa2 = feedfmt::gnssGsa(gsaFix);
+    CHECK(gsa2 == "$GNGSA,A,3,04,05,,,,,,,,,,,2.5,1.3,2.1,1*36\r\n$GNGSA,A,3,67,,,,,,,,,,,,2.5,1.3,2.1,2*35\r\n"
+                  "$GNGSA,A,3,07,,,,,,,,,,,,2.5,1.3,2.1,3*32\r\n", "GSA three systems: %s", gsa2.c_str());
     const std::string ble = feedfmt::bleJson("C0:FF:EE:12:34:56", "Lock", -42.5f);
     CHECK(ble.find("\"type\":\"ble\"") != std::string::npos && ble.find("\"mac\":\"C0:FF:EE:12:34:56\"") != std::string::npos && ble.find("\"rssi\":-42.5") != std::string::npos, "BLE JSON: %s", ble.c_str());
     CHECK(depth(ble) == 0, "BLE JSON balanced");

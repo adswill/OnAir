@@ -32,6 +32,11 @@ void GnssReceiver::Impl::applyFix(double S, bool solved, GnssSolution& sl, std::
         fix.nSats = sl.nUsed;
         for (int s = 0; s < GnssSystems; s++) fix.nSatsPerSystem[s] = 0;
         for (size_t k = 0; k < obs.size(); k++) if (sl.used[k]) fix.nSatsPerSystem[meas[idx[k]].sys]++;
+        fix.usedPrns.clear();
+        for (size_t k = 0; k < obs.size(); k++) if (sl.used[k]) {
+            const int n = gnssNmeaSatNumber(meas[idx[k]].sys, meas[idx[k]].prn);
+            if (n > 0) fix.usedPrns.push_back(n);
+        }
         if (fix.nSatsPerSystem[GnssQzss] > 0) { fix.systemInFix[GnssQzss] = true; fix.clockBiasM[GnssQzss] = fix.clockBiasM[GnssGps]; }
         fix.ggtoApplied = false; fix.ggtoNs = ggtoValid ? ggtoAt(tr0) * 1e9 : 0.0;
         if (fix.nSatsPerSystem[GnssGalileo] > 0 && !sl.sysUsed[GnssGalileo]) {
