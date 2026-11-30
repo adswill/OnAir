@@ -6490,3 +6490,53 @@ On (HHMMSS)	Başlangıç (SSDDSS)
 Off (HHMMSS)	Bitiş (SSDDSS)
 QTH	QTH
 QSL sent	Gönderilen QSL
+QSL rcvd	Alınan QSL
+Exch sent	Gönderilen değişim
+Exch rcvd	Alınan değişim
+DUPE in this contest	Bu yarışmada TEKRAR
+Worked before on	Daha önce çalışıldı:
+Log it	Günlüğe yaz
+Ctrl+Enter saves	Ctrl+Enter kaydeder
+Built-in country table (about 200 entities)	Yerleşik ülke tablosu (yaklaşık 200 varlık)
+entities	varlıklar
+prefixes	önekler
+Search: call, grid, country, band:20m, mode:FT8, qsl:n ...	Ara: çağrı, karo, ülke, band:20m, mode:FT8, qsl:n ...
+Add QSO	QSO ekle
+Undo	Geri al
+Redo	Yinele
+Import ADIF	ADIF içe aktar
+Writes the QSOs shown (all of them when the search is empty) as an ADIF file, e.g. to sign with TQSL for LoTW.	Gösterilen QSO'ları (arama boşsa hepsini) bir ADIF dosyası olarak yazar, örneğin LoTW için TQSL ile imzalamak üzere.
+Country file	Ülke dosyası
+Mark QSL not received	QSL alınmadı olarak işaretle
+Mark QSL received	QSL alındı olarak işaretle
+Show on the map	Haritada göster
+Show all QSOs with this call	Bu çağrı işaretiyle tüm QSO'ları göster
+QSOs	QSO'lar
+grids	karolar
+confirmed	onaylı
+Longest distance	En uzun mesafe
+QSOs in the last hour of operating	Çalışmanın son saatindeki QSO'lar
+Per band	Banda göre
+Per mode	Moda göre
+Per continent	Kıtaya göre
+Per hour of the day	Günün saatine göre
+worked	çalışıldı
+W worked, C confirmed (QSL card or LoTW). Mark a QSL in the log with a right click on the QSO.	W çalışıldı, C onaylı (QSL kartı ya da LoTW). Günlükte bir QSL'yi QSO'ya sağ tıklayarak işaretleyin.
+Still needed	Hâlâ gerekli
+total W / C	toplam W / C
+Contest mode	Yarışma modu
+Every QSO logged gets the contest id and the exchange; the serial number counts up; dupes are marked in the decode list.	Günlüğe yazılan her QSO yarışma kimliğini ve değişimi alır; seri numarası artar; tekrarlar çözme listesinde işaretlenir.
+My CQ zone	Benim CQ bölgem
+My ITU zone	Benim ITU bölgem
+My grid	Benim karom
+My exchange	Benim değişimim
+From my station	İstasyonumdan
+Next serial	Sonraki seri
+Go on from the log	Günlükten devam et
+Sent exchange	Gönderilen değişim
+Dupe sheet	Tekrar çizelgesi
+QSOs in	Gelen QSO'lar
+Cabrillo export	Cabrillo dışa aktarma
+Operators	Operatörler
+Club	Kulüp
+Export Cabrillo...	Cabrillo dışa aktar...
