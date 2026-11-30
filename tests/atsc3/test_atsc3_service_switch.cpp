@@ -2,8 +2,8 @@
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
 // Issue #650: ATSC 3.0 crashed when another service was selected. The receive thread feeds ROUTE packets while the user interface changes the
-// service and asks for the service's components, MPD and state. This test does the same on a synthetic broadcast with two services, for a few
-// seconds, and then checks that the receiver settled on the last service. Run it with the thread sanitizer to see the races themselves.
+// service and asks for the service's components, MPD and state. This test does the same on a synthetic broadcast with two services, for a fixed
+// number of service changes, and then checks that the receiver settled on the last service. Run it with the thread sanitizer to see the races themselves.
 // Needs the fragmented test files: test_atsc3_service_switch <video.mp4> <audio.mp4>
 #include "atsc3_sim.h"
 #include <atomic>
@@ -120,6 +120,7 @@ int main(int argc, char** argv) {
     }
     std::atomic<bool> run{true};
     std::atomic<long> pushed{0}, switches{0}, reads{0};
+    const int kSwitches = 400;   // a fixed number of service changes, so the run does not depend on the machine's speed
     // the receive thread: the service list, then both services over and over (a broadcast carries all its services at once)
     std::thread rxThread([&] {
         size_t i = 0;
@@ -134,9 +135,8 @@ int main(int argc, char** argv) {
     });
     // the user interface: switch services as fast as a user (and faster), asking for everything about the service each time
     std::thread uiThread([&] {
-        int which = 0;
-        while (run) {
-            rx.selectService(which++ % 2 ? 1002 : 1001);
+        for (int which = 0; which < kSwitches; which++) {
+            rx.selectService(which % 2 ? 1002 : 1001);
             (void)rx.components(); (void)rx.mpd(); (void)rx.serviceReady(); (void)rx.stats(); (void)rx.selectedService(); (void)rx.services();
             switches++;
             std::this_thread::sleep_for(std::chrono::microseconds(300));
@@ -145,11 +145,11 @@ int main(int argc, char** argv) {
     // the player: reads the transport stream while the services change
     std::thread player([&] { uint8_t buf[8192]; while (run) { rx.readTsTimed(buf, sizeof buf, 5); reads++; } });
 
-    std::this_thread::sleep_for(std::chrono::seconds(4));
+    uiThread.join();   // the user interface makes its fixed number of changes, then the others stop
     run = false;
-    rxThread.join(); uiThread.join(); player.join();
+    rxThread.join(); player.join();
     printf("  %ld packets, %ld service switches, %ld reads without a crash\n", pushed.load(), switches.load(), reads.load());
-    CHECK(switches > 50, "the service was switched many times");
+    CHECK(switches == kSwitches, "every service change ran");
 
     // settled: select the second service once and feed it; it has to come up with its two components
     CHECK(rx.selectService(1002) || true, "select");
