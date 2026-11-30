@@ -156,6 +156,9 @@ bool start(App& a, const std::vector<FreqRange>& rs, int target, double bwKhz) {
     if (rs.empty()) return false;
     const FreqRange& r = rs[0];
     S.target = target; S.bwKhz = (float)bwKhz;
+    if (a.devIdx < 0 || a.devIdx >= (int)a.devices.size() || !a.devices[a.devIdx].isRadio()) {   // no radio picked yet: take the first one plugged in
+        for (int i = 0; i < (int)a.devices.size(); i++) if (a.devices[i].isRadio()) { a.devIdx = i; break; }
+    }
     if (a.devIdx < 0 || a.devIdx >= (int)a.devices.size() || !a.devices[a.devIdx].isRadio()) { S.note = tr("Pick a radio first."); return false; }
     S.scanIdx = sweepIdx(a);
     S.dev = a.devices[S.scanIdx];
@@ -193,7 +196,8 @@ std::string sweepKey(const DeviceInfo& d) { return d.name + "|" + d.serial; }
 
 HuntView view(const App& a) {
     HuntView v;
-    v.hasRadio = a.devIdx >= 0 && a.devIdx < (int)a.devices.size() && a.devices[a.devIdx].isRadio();
+    v.hasRadio = false;   // any radio plugged in: Start picks one when none is chosen yet
+    for (const auto& d : a.devices) if (d.isRadio()) { v.hasRadio = true; break; }
     v.active = S.active.load();
     v.state = v.active ? S.ho.state() : Handoff::Idle;
     v.freqHz = S.ho.freqHz(); v.mode = S.ho.mode();
