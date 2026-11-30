@@ -5629,3 +5629,453 @@ Show the strongest five	Mostrar as cinco mais fortes
 Networks per channel (bar) and the strongest signal seen on it (dBm). Few networks on a channel = a good one to use; channels 1, 6 and 11 do not overlap.	Redes por canal (barra) e o sinal mais forte visto nele (dBm). Poucas redes num canal = um bom para usar; os canais 1, 6 e 11 não se sobrepõem.
 Data (hex)	Dados (hex)
 Frame (hex)	Trama (hex)
+Every parameter of the selected radio. Changes apply with Listen (or Apply while listening).	Todos os parâmetros do rádio selecionado. As mudanças são aplicadas com Ouvir (ou Aplicar durante a escuta).
+Baud (serial)	Baud (serial)
+Channel (0-125)	Canal (0-125)
+Data rate	Taxa de dados
+Address width (3-5)	Largura do endereço (3-5)
+Address (hex, first byte first)	Endereço (hex, primeiro byte primeiro)
+Auto acknowledge	Confirmação automática
+Retry delay (x250 us, 0-15)	Atraso entre tentativas (x250 us, 0-15)
+Retries (0-15)	Tentativas (0-15)
+Payload length (0 = dynamic, 1-32)	Tamanho do payload (0 = dinâmico, 1-32)
+Power	Potência
+Promiscuous (find unknown addresses)	Promíscuo (encontrar endereços desconhecidos)
+The chip is set to a 2-byte address with no CRC and the raw bytes are searched for frames by OnAir. Sees much less than the SDR mode: only frames the chip's matcher lets through.	O chip é configurado com um endereço de 2 bytes sem CRC e o OnAir procura quadros nos bytes brutos. Vê bem menos que o modo SDR: só quadros que o comparador do chip deixa passar.
+Channel (0 = hop)	Canal (0 = salto)
+Hop time (ms)	Tempo de salto (ms)
+Channels (bit mask 37/38/39)	Canais (máscara de bits 37/38/39)
+Active scan	Varredura ativa
+Power (0-7)	Potência (0-7)
+Channel (11-26)	Canal (11-26)
+WiFi is receive only: this radio never transmits WiFi.	O WiFi é somente recepção: este rádio nunca transmite WiFi.
+The firmware does not transmit 802.15.4 yet.	O firmware ainda não transmite 802.15.4.
+Arm	Armar
+Text instead of hex	Texto em vez de hex
+No acknowledge	Sem confirmação
+Send	Enviar
+The payload is not valid hex.	O payload não é um hex válido.
+sent	enviado
+nRF24 / ESP32 radio	Rádio nRF24 / ESP32
+An ESP32 board on USB (with an nRF24L01+ module for 2.4 GHz packets) as a receiver: nRF24 packets, Bluetooth LE advertising and WiFi networks. Firmware: firmware/esp32. Not yet tried on a real board.	Uma placa ESP32 via USB (com um módulo nRF24L01+ para pacotes de 2,4 GHz) como receptor: pacotes nRF24, anúncios Bluetooth LE e redes WiFi. Firmware: firmware/esp32. Ainda não testado em placa real.
+Rescan	Procurar de novo
+No USB serial port found. Plug the ESP32 in (a USB-serial driver may be needed).	Nenhuma porta serial USB encontrada. Conecte o ESP32 (pode ser necessário um driver USB-serial).
+No nRF24 module found on the SPI bus (check the wiring and the 3.3 V supply).	Nenhum módulo nRF24 encontrado no barramento SPI (verifique a fiação e a alimentação de 3,3 V).
+Auto, hopping	Automático, saltando
+An ESP32 that is not joined to an access point sends ESP-NOW on channel 1 unless its program sets another; one joined to a network uses the network's channel. Auto steps through the channels.	Um ESP32 que não está conectado a um ponto de acesso envia ESP-NOW no canal 1, a menos que o programa defina outro; um conectado a uma rede usa o canal da rede. Automático percorre os canais.
+Dwell	Permanência
+Channel 14	Canal 14
+Japan only, 2484 MHz	Somente Japão, 2484 MHz
+List frames with a bad FCS	Listar quadros com FCS inválido
+ESP-NOW frames whose checksum failed are listed in Messages, marked; they never count as a device	Quadros ESP-NOW cuja soma de verificação falhou são listados em Mensagens, marcados; nunca contam como dispositivo
+Forget every device and message heard so far	Esquecer todos os dispositivos e mensagens ouvidos até agora
+start the receiver to see the ESP-NOW devices around you	inicie o receptor para ver os dispositivos ESP-NOW ao seu redor
+no ESP-NOW devices yet	ainda nenhum dispositivo ESP-NOW
+Encryption	Criptografia
+the Flippers' password	a senha dos Flippers
+key set	chave definida
+needs 64 hex digits	precisa de 64 dígitos hex
+no key yet	ainda sem chave
+The key as a Flipper shows it under Key > Display:	A chave como o Flipper a mostra em Key > Display:
+Send with	Enviar com
+no radio that can transmit	nenhum rádio que possa transmitir
+TX gain	Ganho de TX
+The radio's own TX gain. A Flipper in the same room needs very little; the HackRF's +14 dB amplifier stays off	O ganho de TX do próprio rádio. Um Flipper na mesma sala precisa de muito pouco; o amplificador de +14 dB do HackRF fica desligado
+half duplex: the receiver pauses while a line is sent	semi-duplex: o receptor pausa enquanto uma linha é enviada
+the receiver keeps listening while it sends	o receptor continua ouvindo enquanto envia
+start the receiver to hear the Flippers (you can still send)	inicie o receptor para ouvir os Flippers (você ainda pode enviar)
+nothing heard yet: on the Flipper open Apps > Sub-GHz > ESubGhzChat, the same frequency, and the same encryption	nada ouvido ainda: no Flipper abra Apps > Sub-GHz > ESubGhzChat, na mesma frequência e com a mesma criptografia
+(encrypted)	(criptografado)
+an encrypted line this key does not open (set the Flippers' password or key above)	uma linha criptografada que esta chave não abre (defina a senha ou a chave dos Flippers acima)
+a repeat of an encrypted line, dropped (as a Flipper drops it)	uma repetição de linha criptografada, descartada (como o Flipper a descarta)
+type a line for the Flippers, Enter sends	digite uma linha para os Flippers; Enter envia
+Connect a radio that can transmit (HackRF, PlutoSDR, LimeSDR, USRP, bladeRF)	Conecte um rádio que possa transmitir (HackRF, PlutoSDR, LimeSDR, USRP, bladeRF)
+sending on	enviando em
+ (receiver paused)	 (receptor pausado)
+more waiting	mais aguardando
+lines go out on	as linhas saem em
+, encrypted (AES-256-GCM)	, criptografado (AES-256-GCM)
+, in the clear	, em texto claro
+Forget the chat and the packets heard so far	Esquecer o chat e os pacotes ouvidos até agora
+Octets	Octetos
+Payload	Payload
+no Flipper heard yet	nenhum Flipper ouvido ainda
+sending	enviando
+paused for sending	pausado para envio
+Chat frequency	Frequência do chat
+433.92 MHz is the app's default; the Flippers must all use the same frequency	433,92 MHz é o padrão do app; todos os Flippers devem usar a mesma frequência
+Receive only. Fleet Broadcast is a 16 channel, 75 Bd multiplex sent as 1200 Bd differential BPSK from UHF military SATCOM satellites. Channel 0 is for synchronisation; the other channels are usually random-looking, encrypted data. This screen finds the carrier, the clock and the frame and shows what each channel looks like. Nothing is decoded and nothing is decrypted.	Somente recepção. O Fleet Broadcast é um multiplex de 16 canais a 75 Bd, enviado como BPSK diferencial de 1200 Bd a partir de satélites militares SATCOM em UHF. O canal 0 serve para sincronismo; os outros canais costumam ser dados criptografados de aparência aleatória. Esta tela encontra a portadora, o clock e o quadro e mostra a aparência de cada canal. Nada é decodificado nem descriptografado.
+sync pattern (repeats)	padrão de sincronismo (repete)
+reversals 1010...	inversões 1010...
+idle (constant)	ocioso (constante)
+random-looking, probably encrypted: not decoded	de aparência aleatória, provavelmente criptografado: não decodificado
+not enough data	dados insuficientes
+One row per frame, newest at the bottom, one column per channel (0 on the left); a filled cell is a 1 bit.	Uma linha por quadro, o mais novo embaixo, uma coluna por canal (0 à esquerda); uma célula preenchida é um bit 1.
+start the receiver to look for a Fleet Broadcast carrier	inicie o receptor para procurar uma portadora do Fleet Broadcast
+Clear##fbr	Limpar##fbr
+Forget the log and the symbol count	Esquecer o registro e a contagem de símbolos
+no bits yet: waiting for a BPSK carrier with a 1200 Bd clock	ainda sem bits: aguardando uma portadora BPSK com clock de 1200 Bd
+Several columns of the 16-bit frame repeat, so the frame start cannot be told. The columns are shown as they come.	Várias colunas do quadro de 16 bits se repetem, então o início do quadro não pode ser identificado. As colunas são mostradas conforme chegam.
+Bits are flowing but no column repeats yet (the sync pattern of channel 0 is not published: a repeat of 3 to 64 frames is looked for). The columns are shown as they come.	Os bits estão fluindo, mas nenhuma coluna se repete ainda (o padrão de sincronismo do canal 0 não é publicado: procura-se uma repetição de 3 a 64 quadros). As colunas são mostradas conforme chegam.
+Col	Col
+Changes	Mudanças
+Ones	Uns
+Last 64 bits (hex)	Últimos 64 bits (hex)
+Frames as 16 bit words (hex, channel 0 is the top bit, newest last)	Quadros como palavras de 16 bits (hex, canal 0 é o bit mais alto, mais novo por último)
+No plain text is expected here: the public description has never seen any on Fleet Broadcast. A random-looking channel is shown as hex and left alone.	Nenhum texto simples é esperado aqui: a descrição pública nunca viu nenhum no Fleet Broadcast. Um canal de aparência aleatória é mostrado em hex e deixado como está.
+no BPSK carrier heard yet	nenhuma portadora BPSK ouvida ainda
+listed carrier	portadora listada
+acquisition	aquisição
+symbol clock	clock de símbolos
+decision quality	qualidade da decisão
+Last bits as received (the polarity is not published)	Últimos bits como recebidos (a polaridade não é publicada)
+What each part rests on:	Em que se baseia cada parte:
+Carriers 250.450, 250.550 and 250.650 MHz; 16 channel, 75 Bd multiplex; differential BPSK at 1200 Bd; channel 0 for synchronisation; the other channels usually random-looking, encrypted data, sometimes KG-84; no plain text ever seen: the description on r00t.cz (Fleet Broadcast Decoder v0.5, 2009).	Portadoras 250,450, 250,550 e 250,650 MHz; multiplex de 16 canais a 75 Bd; BPSK diferencial a 1200 Bd; canal 0 para sincronismo; os outros canais costumam ser dados criptografados de aparência aleatória, às vezes KG-84; nenhum texto simples já visto: a descrição em r00t.cz (Fleet Broadcast Decoder v0.5, 2009).
+16 channels of 75 Bd make 1200 Bd: a frame is 16 bits, one bit per channel. A US Navy FLTSATCOM shore-terminal description also gives 75 bit/s subchannels sent time-division multiplexed at 1200 bit/s.	16 canais de 75 Bd dão 1200 Bd: um quadro tem 16 bits, um bit por canal. Uma descrição do terminal de satélite FLTSATCOM da Marinha dos EUA também cita subcanais de 75 bit/s enviados por multiplexação no tempo a 1200 bit/s.
+The software on that page is personal-use, binary only: none of it is used. Everything here is written from the description.	O software dessa página é de uso pessoal, somente binário: nada dele é usado. Tudo aqui foi escrito a partir da descrição.
+Not published, so not claimed: the sync pattern of channel 0, the pulse shape, the bit polarity, any message framing inside a channel, which satellite uses which carrier. The frame start is found as the one column of the 16-bit frame that repeats (3 to 64 frames) and taken for channel 0: that is an assumption, not a check against the real sync word. Use the polarity switch if the idle channels look swapped.	Não publicado, por isso não afirmado: o padrão de sincronismo do canal 0, o formato do pulso, a polaridade dos bits, qualquer enquadramento de mensagem dentro de um canal, qual satélite usa qual portadora. O início do quadro é encontrado como a única coluna do quadro de 16 bits que se repete (3 a 64 quadros) e tomada como canal 0: isso é uma suposição, não uma verificação contra a palavra de sincronismo real. Use a chave de polaridade se os canais ociosos parecerem invertidos.
+Checked only on simulated signals built from the description (the test sync pattern is our own 31-bit sequence). No real recording was available. Nothing is decrypted and nothing is transmitted. Know your local rules before receiving.	Verificado apenas com sinais simulados construídos a partir da descrição (o padrão de sincronismo de teste é uma sequência própria de 31 bits). Nenhuma gravação real estava disponível. Nada é descriptografado e nada é transmitido. Conheça as regras locais antes de receber.
+Carriers (click to tune)	Portadoras (clique para sintonizar)
+The three Fleet Broadcast carriers listed on r00t.cz. The satellite's Doppler shift of a few kHz is searched around the tuned frequency.	As três portadoras do Fleet Broadcast listadas em r00t.cz. O desvio Doppler do satélite, de alguns kHz, é procurado em torno da frequência sintonizada.
+Invert bits##fbr	Inverter bits##fbr
+The bit polarity is not published. Switch it when the idle channels look swapped.	A polaridade dos bits não é publicada. Troque-a quando os canais ociosos parecerem invertidos.
+bearing	rumo
+FLARM proximity	Proximidade FLARM
+Proximity alert	Alerta de proximidade
+Alerts once when an aircraft enters the distance and altitude band around the receiver position (the station). Off by default.	Avisa uma vez quando uma aeronave entra na faixa de distância e altitude em torno da posição do receptor (a estação). Desligado por padrão.
+distance and +/- altitude band	faixa de distância e de altitude +/-
+other station	outra estação
+outside the capture	fora da captura
+Go to the strongest	Ir para a mais forte
+Moves to the strongest alternative frequency and keeps it only if the programme code (PI) is the same.	Muda para a frequência alternativa mais forte e só a mantém se o código do programa (PI) for o mesmo.
+Follow automatically	Seguir automaticamente
+When this station gets weak, moves to a stronger frequency of the same programme, as a car radio does.	Quando esta estação fica fraca, muda para uma frequência mais forte do mesmo programa, como faz um rádio de carro.
+Census: every station at once	Censo: todas as estações de uma vez
+Reads every station inside the capture at the same time, without tuning. A wider capture covers more of the band.	Lê todas as estações dentro da captura ao mesmo tempo, sem sintonizar. Uma captura mais larga cobre mais da banda.
+Run census	Executar censo
+needs a capture of at least 1 MHz	precisa de uma captura de pelo menos 1 MHz
+Antenna direction	Direção da antena
+Turn the antenna to a heading, type it, press Add reading. After 4 or more headings that go around the compass the best direction is shown.	Gire a antena até um rumo, digite-o e pressione Adicionar leitura. Após 4 ou mais rumos que cubram a bússola, a melhor direção é mostrada.
+heading (deg)	rumo (graus)
+Add reading	Adicionar leitura
+Distant stations	Estações distantes
+Save DX log (CSV)	Salvar registro DX (CSV)
+Could not copy the file into the settings folder	Não foi possível copiar o arquivo para a pasta de configurações
+%d files imported, %d skipped (not TMC lists or tables).	%d arquivos importados, %d ignorados (não são listas ou tabelas TMC).
+Table %d%s. Locations from your table (%zu).	Tabela %d%s. Localizações da sua tabela (%zu).
+, enhanced mode	, modo aprimorado
+Table %d%s. Locations are shown as codes: import your country's location table.	Tabela %d%s. As localizações são mostradas como códigos: importe a tabela de localizações do seu país.
+Your location table is number %d, the station uses table %d: the names may be wrong.	Sua tabela de localizações é a número %d, a estação usa a tabela %d: os nomes podem estar errados.
+No messages yet.	Nenhuma mensagem ainda.
+diversion advised	desvio recomendado
+%s; received %d min ago, expires in %d min	%s; recebido há %d min, expira em %d min
+TMC tables and log	Tabelas e registro TMC
+Your files: %zu events, %zu locations (in %s).	Seus arquivos: %zu eventos, %zu localizações (em %s).
+Import file...	Importar arquivo...
+An event list or a location table (CSV with ; , or tab, or a TISA .DAT file); the columns are found on their own	Uma lista de eventos ou uma tabela de localizações (CSV com ; , ou tabulação, ou um arquivo TISA .DAT); as colunas são encontradas automaticamente
+Import folder...	Importar pasta...
+Every list and table in a folder, such as the TISA exchange files (POINTS, ROADS, SEGMENTS, NAMES, OFFSETS ...)	Todas as listas e tabelas de uma pasta, como os arquivos de troca TISA (POINTS, ROADS, SEGMENTS, NAMES, OFFSETS ...)
+Remove all	Remover tudo
+The TMC files were removed from the settings folder.	Os arquivos TMC foram removidos da pasta de configurações.
+Event language	Idioma dos eventos
+Write a log (CSV and text)	Gravar um registro (CSV e texto)
+Log file...	Arquivo de registro...
+No log file set: choose one and every new message is written to it.	Nenhum arquivo de registro definido: escolha um e cada nova mensagem será gravada nele.
+Logging to %s.csv and .txt	Gravando em %s.csv e .txt
+Now playing	Tocando agora
+Text (eRT)	Texto (eRT)
+Type and flags	Tipo e sinalizações
+music	música
+speech	fala
+On a weak station the stereo part carries most of the hiss: Auto mixes it down towards mono as the signal gets weaker. Pick Stereo below to keep full stereo.	Em uma estação fraca, a parte estéreo carrega a maior parte do chiado: o Auto mistura para mono conforme o sinal enfraquece. Escolha Estéreo abaixo para manter o estéreo completo.
+Subcarriers	Subportadoras
+RDS2 text	Texto RDS2
+Listen to	Ouvir
+the programme	o programa
+Multipath	Multipercurso
+echo found, equaliser on	eco encontrado, equalizador ligado
+RDS details	Detalhes do RDS
+Programme type name	Nome do tipo de programa
+Station clock	Relógio da estação
+Country code (ECC)	Código do país (ECC)
+Programme item	Item do programa
+Other network	Outra rede
+Data applications	Aplicações de dados
+Blocks	Blocos
+Played (RadioText+ songs)##fmpl	Tocadas (músicas RadioText+)##fmpl
+Combines the two fields of an interlaced picture. Keeps more detail, but moving objects may show comb-like edges.	Combina os dois campos de uma imagem entrelaçada. Mantém mais detalhe, mas objetos em movimento podem mostrar bordas em forma de pente.
+Displays each field in turn and fills its missing lines from neighbouring lines. Motion looks smoother, but vertical detail is reduced.	Exibe cada campo em sequência e preenche suas linhas faltantes com linhas vizinhas. O movimento fica mais suave, mas o detalhe vertical é reduzido.
+Aspect	Proporção
+The shape of the picture on screen. 16:9 stretches an anamorphic 16:9 picture back to its width. Auto follows the wide screen signalling when the video carries it, else 4:3.	O formato da imagem na tela. 16:9 estica uma imagem 16:9 anamórfica até a largura. Auto segue a sinalização de tela larga quando o vídeo a traz; senão, 4:3.
+Repeater downlink	Downlink do repetidor
+Repeater uplink	Uplink do repetidor
+no positions yet (GPS in the slow data)	ainda sem posições (GPS nos dados lentos)
+GPS	GPS
+GPS bytes after the fields	bytes de GPS após os campos
+Hex	Hex
+New picture	Nova imagem
+Steps through the memories marked 'Include in the memory scan' in this demodulator and stops while the squelch is open. A memory that needs another mode hands the scan to the Scanner window.	Percorre as memórias marcadas como 'Incluir na varredura de memórias' neste demodulador e para enquanto o squelch estiver aberto. Uma memória que precisa de outro modo passa a varredura para a janela do Scanner.
+Scan this band	Varrer esta banda
+Steps through the band the VFO is in, from the band plan, at its channel spacing.	Percorre a banda em que está o VFO, pelo plano de bandas, no seu espaçamento de canal.
+The VFO is not inside a band of the active band plan.	O VFO não está dentro de uma banda do plano de bandas ativo.
+Lock out	Bloquear
+Skips this frequency from now on (a memory keeps the lockout) and moves on.	Ignora esta frequência a partir de agora (uma memória mantém o bloqueio) e segue em frente.
+Make priority	Definir prioridade
+Marks this memory as the priority channel (one at a time): it is looked at every few seconds while the scan runs.	Marca esta memória como canal prioritário (um de cada vez): ela é verificada a cada poucos segundos enquanto a varredura roda.
+Resume delay: how long after the squelch closes the scan stays before moving on.	Atraso de retomada: quanto tempo depois de o squelch fechar a varredura fica parada antes de seguir.
+Squelch is off: the scan will not stop.	O squelch está desligado: a varredura não vai parar.
+FFT size: bins in the spectrum. More is finer but costs more CPU; Auto follows the sample rate.	Tamanho da FFT: divisões no espectro. Mais é mais fino, mas custa mais CPU; Auto segue a taxa de amostragem.
+averaging off	média desligada
+averaging %.2f s	média %.2f s
+Time constant of the averaged spectrum line: longer is calmer	Constante de tempo da linha de espectro médio: mais longa é mais calma
+waterfall: max speed	cascata: velocidade máxima
+waterfall: %g rows/s	cascata: %g linhas/s
+max (a row a frame)	máx (uma linha por quadro)
+%g rows/s (CW, fast)	%g linhas/s (CW, rápido)
+%g rows/s	%g linhas/s
+Waterfall speed. Slower rows hold a longer time in the picture; the Waterfall corner button has every rate, the detail and the export.	Velocidade da cascata. Linhas mais lentas ficam mais tempo na imagem; o botão de canto da Cascata tem todas as taxas, o detalhe e a exportação.
+4.0 General layout	4.0 Layout geral
+Off: the General receiver goes back to the layout of 3.9 (the Listen tab). The same switch is in its Listen tab.	Desligado: o receptor Geral volta ao layout da 3.9 (a aba Ouvir). A mesma chave fica na aba Ouvir.
+Output device and levels: the speaker settings button above	Dispositivo de saída e níveis: o botão de configurações de alto-falante acima
+Bookmarks	Favoritos
+Signals	Sinais
+MORE  receiver details, history, memories, second mode	MAIS  detalhes do receptor, histórico, memórias, segundo modo
+Bandwidth lines use the free space beside each name and fade at neighbouring labels. Hover a name for its full bandwidth.	As linhas de largura usam o espaço livre ao lado de cada nome e somem perto de outros rótulos. Passe o mouse sobre um nome para ver a largura total.
+Bandwidth: %s	Largura: %s
+Identify: on###idbtn	Identificar: ligado###idbtn
+Identify###idbtn	Identificar###idbtn
+channel filter %d kHz	filtro de canal %d kHz
+drag to change the channel filter (%s)	arraste para mudar o filtro de canal (%s)
+%.4f MHz  (step %s%s)	%.4f MHz  (passo %s%s)
+, fine	, fino
+row from 	linha desde
+ ago	 atrás
+click to decode %.4f MHz (radio centre stays)	clique para decodificar %.4f MHz (o centro do rádio fica)
+click to centre the radio on %.4f MHz	clique para centralizar o rádio em %.4f MHz
+drag to tune, Shift for fine steps; drag the scale or right-drag to pan	arraste para sintonizar, Shift para passos finos; arraste a escala ou arraste com o botão direito para deslocar
+The width is measured from the spectrum of the channel (7.56 MHz of signal on an 8 MHz channel, 5.67 MHz on a 6 MHz one).	A largura é medida pelo espectro do canal (7,56 MHz de sinal num canal de 8 MHz, 5,67 MHz num de 6 MHz).
+Found: %.0f MHz	Encontrado: %.0f MHz
+A receiver set to the wrong width finds nothing: leave it on Automatic unless the channel plan says otherwise.	Um receptor com largura errada não encontra nada: deixe em Automático, a menos que o plano de canais diga o contrário.
+Whole span: on###widebtn	Faixa inteira: ligada###widebtn
+Whole span###widebtn	Faixa inteira###widebtn
+The limit of decoders is reached: the weakest carriers are not decoded. Each decoder uses CPU.	O limite de decodificadores foi atingido: as portadoras mais fracas não são decodificadas. Cada decodificador usa CPU.
+Whole span: on###mtvbtn	Faixa inteira: ligada###mtvbtn
+Whole span###mtvbtn	Faixa inteira###mtvbtn
+capture at least %g MHz for two %g MHz channels	captura de pelo menos %g MHz para dois canais de %g MHz
+capture at least 3 MHz: DVB-S/S2 transponders are found in the spectrum	captura de pelo menos 3 MHz: transponders DVB-S/S2 são encontrados no espectro
+Each receiver uses CPU. The default is 3 on a computer with 8 cores or more, 2 on a smaller one. The strongest signals are decoded first.	Cada receptor usa CPU. O padrão é 3 num computador com 8 núcleos ou mais, 2 num menor. Os sinais mais fortes são decodificados primeiro.
+Notch (follows the tuning). The spectrum shows the signal after the notch, so a carrier under it reads low here.	Notch (acompanha a sintonia). O espectro mostra o sinal depois do notch, então uma portadora sob ele aparece baixa aqui.
+Notch (stays at this RF frequency). The spectrum shows the signal after the notch, so a carrier under it reads low here.	Notch (fica nesta frequência de RF). O espectro mostra o sinal depois do notch, então uma portadora sob ele aparece baixa aqui.
+Zoom	Zoom
+Frequency zoom (top = narrowest view, down to about 1 kHz)	Zoom de frequência (topo = visão mais estreita, até cerca de 1 kHz)
+Max	Máx
+Top of the dB range (higher = more vertical stretch)	Topo da faixa de dB (mais alto = mais esticado na vertical)
+Min	Mín
+Bottom of the dB range (raises or lowers the trace on screen)	Base da faixa de dB (eleva ou abaixa o traço na tela)
+Keep the spectrum and waterfall ranges on the noise floor of the view (click again to stop following; moving Min or Max stops it too)	Mantém as faixas do espectro e da cascata no piso de ruído da visão (clique de novo para parar de seguir; mexer em Mín ou Máx também para)
+The waterfall's colours. Navy heat (the default) and Blue green keep the noise floor dark with its texture; the auto range puts the floor where each palette reads best.	As cores da cascata. Calor azul-marinho (o padrão) e Azul-verde mantêm o piso de ruído escuro com sua textura; a faixa automática põe o piso onde cada paleta fica melhor.
+Reads the same with the common colour blindnesses	Lê-se bem com os daltonismos comuns
+Start from	Começar a partir de
+Add a stop	Adicionar um ponto de parada
+Reset spectrum	Redefinir espectro
+Restore the default spectrum and waterfall levels and the usual half-and-half split (does not change panel layout)	Restaura os níveis padrão do espectro e da cascata e a divisão usual meio a meio (não muda o layout dos painéis)
+Brightness	Brilho
+Moves every level up or down the colour scale (double click: 0)	Move todos os níveis para cima ou para baixo na escala de cor (duplo clique: 0)
+Spreads the levels apart (above 1) or together (below 1) around the middle (double click: 1)	Afasta os níveis (acima de 1) ou os aproxima (abaixo de 1) em torno do meio (duplo clique: 1)
+Gamma	Gama
+Colour intensity	Intensidade da cor
+How vivid the colours are, apart from the level range: 0 is grey, 100% the map as it is, 200% twice as saturated (double click: 100%)	Quão vívidas são as cores, à parte da faixa de níveis: 0 é cinza, 100% é o mapa como está, 200% (duas vezes mais saturado) (duplo clique: 100%)
+Reset levels	Redefinir níveis
+Smooth noise (2D low-pass)	Suavizar ruído (passa-baixa 2D)
+Softens the speckle of the noise: each point is averaged with its neighbours across and in time. Off by default: it also softens the weakest narrow signals.	Suaviza o granulado do ruído: cada ponto é média com seus vizinhos, na horizontal e no tempo. Desligado por padrão: também suaviza os sinais estreitos mais fracos.
+Auto: under the floor	Auto: abaixo do piso
+How far under the noise floor the colours start: more lifts the noise into brighter colours (the floor is followed over about 2 s; double click: the look's value)	Quão abaixo do piso de ruído começam as cores: mais eleva o ruído para cores mais claras (o piso é seguido por cerca de 2 s; duplo clique: o valor do visual)
+Auto: range	Auto: faixa
+How many dB the colours span from their start: a signal this far over the start is at the hot end (double click: the look's value)	Quantos dB as cores abrangem a partir do início: um sinal este tanto acima do início fica na ponta quente (duplo clique: o valor do visual)
+Each mode keeps its own colours	Cada modo mantém suas próprias cores
+The colour map chosen in a mode comes back the next time that mode is chosen	O mapa de cores escolhido num modo volta quando esse modo for escolhido de novo
+Custom gradient	Gradiente personalizado
+Detail (columns across the band)	Detalhe (colunas pela banda)
+Standard	Padrão
+Finer columns keep narrow signals sharp when zoomed in (NFM, SSB, DMR, TETRA). Up to 64k columns (32 MB); never more than the FFT has bins.	Colunas mais finas mantêm sinais estreitos nítidos ao dar zoom (NFM, SSB, DMR, TETRA). Até 64 mil colunas (32 MB); nunca mais que as divisões da FFT.
+Now %d columns: the FFT has %zu bins. A bigger FFT size (Spectrum menu) gives more.	Agora %d colunas: a FFT tem %zu divisões. Uma FFT maior (menu Espectro) dá mais.
+Fast (Morse / CW)	Rápido (Morse / CW)
+CW / fast	CW / rápido
+100 rows a second, each from a short transform (about 20 ms of signal), whatever the frame rate: dots and dashes of Morse get several rows each. The picture then holds about 5 seconds. Costs a little CPU for the extra transforms.	100 linhas por segundo, cada uma de uma transformada curta (cerca de 20 ms de sinal), seja qual for a taxa de quadros: pontos e traços do Morse ganham várias linhas cada. A imagem então guarda cerca de 5 segundos. Custa um pouco de CPU pelas transformadas extras.
+%g rows a second: a row every %.1f ms.	%g linhas por segundo: uma linha a cada %.1f ms.
+Palette	Paleta
+Classic	Clássico
+Tuner style	Estilo sintonizador
+How the tuned band is drawn over the spectrum and the waterfall.	Como a banda sintonizada é desenhada sobre o espectro e a cascata.
+As the look has them	Como o visual os define
+Offsets from the tuned frequency	Deslocamentos a partir da frequência sintonizada
+Axis labels	Rótulos do eixo
+Label size	Tamanho do rótulo
+look (%d)	visual (%d)
+Smoothing	Suavização
+Mild smoothing of the trace across (after a peak-keeping reduction to one point a pixel). Far left: as the look has it.	Suavização leve do traço na horizontal (depois de uma redução que mantém os picos a um ponto por pixel). Extrema esquerda: como o visual define.
+Noise floor line	Linha do piso de ruído
+A line at the noise floor of the view (the 20th percentile of the trace) with its level	Uma linha no piso de ruído da visão (o 20º percentil do traço) com seu nível
+Fit dB range	Ajustar faixa de dB
+Set the dB range once: 12 dB under the noise floor to 10 dB over the strongest signal (the sliders on the right set it by hand)	Define a faixa de dB de uma vez: 12 dB abaixo do piso de ruído até 10 dB acima do sinal mais forte (os controles à direita a ajustam manualmente)
+Smooth zoom	Zoom suave
+The wheel zoom (around the mouse) eases in over a few frames	O zoom da roda (em torno do mouse) suaviza em poucos quadros
+Mode step	Passo do modo
+Click snap	Encaixe ao clicar
+A click on the spectrum or the waterfall tunes to a multiple of this step (Mode step: 100 kHz for FM, 12.5 kHz for PMR, else 1 kHz)	Um clique no espectro ou na cascata sintoniza num múltiplo deste passo (Passo do modo: 100 kHz para FM, 12,5 kHz para PMR, senão 1 kHz)
+Live line too	Linha ao vivo também
+The unaveraged spectrum, faint, under the averaged line	O espectro sem média, fraco, sob a linha média
+Min hold	Retenção mínima
+The lowest level of each bin: the noise floor under the signals (it rises back at the max-hold fall rate)	O nível mais baixo de cada divisão: o piso de ruído sob os sinais (sobe de volta na taxa de queda da retenção máxima)
+Grey	Cinza
+Colour of the hold lines	Cor das linhas de retenção
+Shared channels	Canais compartilhados
+Names of the channels other people shared for your country and city (Scan > Shared channels). Turning it on downloads that list from github.com/adswill/OnAir-channels.	Nomes dos canais que outras pessoas compartilharam para o seu país e cidade (Varredura > Canais compartilhados). Ligar isso baixa essa lista de github.com/adswill/OnAir-channels.
+Line thickness	Espessura da linha
+Trace colour	Cor do traço
+Bins in the spectrum: more is finer but costs more CPU. Auto follows the sample rate. 128k and 256k are for zooming into narrow signals; they update slower and cost the most.	Divisões do espectro: mais é mais fino, mas custa mais CPU. Auto segue a taxa de amostragem. 128k e 256k servem para dar zoom em sinais estreitos; atualizam mais devagar e custam mais.
+512k and 1M update a few times a second. With the zoom FFT on (Resolution below) a zoomed-in view gets a bin per pixel anyway, at far less CPU.	512k e 1M atualizam algumas vezes por segundo. Com a FFT de zoom ligada (Resolução abaixo), uma visão ampliada ganha uma divisão por pixel de qualquer forma, com bem menos CPU.
+Resolution (advanced)	Resolução (avançado)
+Zoom FFT	FFT de zoom
+Zoomed in, the visible part of the band gets its own transform (mixed down and decimated), so the spectrum and the waterfall have at least one real bin per screen pixel. On by default; it runs only while the full-band bins are coarser than the pixels.	Com zoom, a parte visível da banda ganha sua própria transformada (deslocada e decimada), então o espectro e a cascata têm pelo menos uma divisão real por pixel da tela. Ligada por padrão; roda só enquanto as divisões da banda inteira forem mais grossas que os pixels.
+Zoom FFT bins at most	Divisões da FFT de zoom no máximo
+The zoom transform asks for about four bins per pixel of the view at most this many. Lower saves CPU on very wide windows.	A transformada de zoom pede cerca de quatro divisões por pixel da visão, no máximo este número. Menor economiza CPU em janelas muito largas.
+Zoom FFT: decimated by %d to %.4g kHz, %zu bins of %.3g Hz	FFT de zoom: decimada por %d para %.4g kHz, %zu divisões de %.3g Hz
+Zoom FFT: idle (the full-band bins are fine enough for this view)	FFT de zoom: ociosa (as divisões da banda inteira já são finas o bastante para esta visão)
+Window	Janela
+The window of the display transforms. Hann: the usual. Blackman-Harris and Nuttall: less leakage beside strong signals, slightly wider bins. Flat top: true levels of tones, wide bins. Rectangular: the narrowest bins, the most leakage.	A janela das transformadas de exibição. Hann: o habitual. Blackman-Harris e Nuttall: menos vazamento ao lado de sinais fortes, divisões um pouco mais largas. Topo plano: níveis reais de tons, divisões largas. Retangular: as divisões mais estreitas, o maior vazamento.
+Overlap	Sobreposição
+How much long transforms share with the one before. Auto keeps about 30 rows a second and limits 512k and 1M to 3/4. Less overlap: fewer rows a second and less CPU.	Quanto cada transformada longa compartilha com a anterior. Auto mantém cerca de 30 linhas por segundo e limita 512k e 1M a 3/4. Menos sobreposição: menos linhas por segundo e menos CPU.
+Resolution readout	Leitura de resolução
+Hz per bin of the lines drawn and Hz per pixel of the view, at the bottom right of the spectrum	Hz por divisão das linhas desenhadas e Hz por pixel da visão, no canto inferior direito do espectro
+Soft zoom (the look before 4.0)	Zoom suave (o visual anterior à 4.0)
+Zoomed in, the waterfall is stretched and its levels blended between bins, and the trace curves between bins. Off: sharp steps, a texel per pixel.	Com zoom, a cascata é esticada e seus níveis são misturados entre as divisões, e o traço faz curvas entre elas. Desligado: degraus nítidos, um texel por pixel.
+Noise blanker	Bloqueador de ruído
+Blank impulse noise	Bloquear ruído de impulso
+Removes short strong clicks (ignition, power lines, switching supplies) from the samples before the spectrum and the decoder. Off by default: it can hurt strong wideband signals.	Remove cliques fortes e curtos (ignição, linhas de energia, fontes chaveadas) das amostras antes do espectro e do decodificador. Desligado por padrão: pode prejudicar sinais largos fortes.
+%.2f%% blanked	%.2f%% bloqueados
+A sample this many times the mean level starts a blank: lower catches weaker clicks but may cut signal peaks	Uma amostra essa quantas vezes maior que o nível médio inicia um bloqueio: menor pega cliques mais fracos, mas pode cortar picos do sinal
+How long each blank lasts after a click: as short as removes the click	Quanto dura cada bloqueio depois de um clique: tão curto quanto remover o clique
+Drag on spectrum	Arrastar no espectro
+Tune (like SDR++)	Sintonizar (como o SDR++)
+Press to tune there and drag to keep tuning (Shift or Ctrl: fine steps). Drag the frequency scale, right- or middle-drag, or turn the wheel over the scale to pan.	Pressione para sintonizar ali e arraste para continuar sintonizando (Shift ou Ctrl: passos finos). Arraste a escala de frequência, arraste com o botão direito ou o do meio, ou gire a roda sobre a escala para deslocar.
+Pan (old OnAir)	Deslocar (OnAir antigo)
+A drag moves the view, a click tunes	Um arrasto move a visão, um clique sintoniza
+Spectrum click (a pan past the band retunes the radio)	Clique no espectro (um deslocamento além da banda resintoniza o rádio)
+Retune radio	Resintonizar o rádio
+Move the radio to the clicked frequency (the usual behaviour)	Move o rádio para a frequência clicada (o comportamento usual)
+Decode offset only	Só deslocar a decodificação
+Keep the radio centre fixed and shift the decoder to the clicked frequency (avoid moving the LO / DC spike)	Mantém o centro do rádio fixo e desloca o decodificador para a frequência clicada (evita mover o pico do LO / DC)
+Dragging moves the tuned frequency instead	Arrastar move a frequência sintonizada
+Off: dragging past the band moves the radio and the view, the tuned frequency stays. On: the tuned frequency travels with the radio.	Desligado: arrastar além da banda move o rádio e a visão, a frequência sintonizada fica. Ligado: a frequência sintonizada acompanha o rádio.
+Decode shift %+.1f kHz	Deslocamento da decodificação %+.1f kHz
+Centre decode	Centralizar decodificação
+Per Hz (the noise floor stays put when the FFT size changes)	Por Hz (o piso de ruído fica no lugar quando o tamanho da FFT muda)
+Levels as power per hertz: a bigger FFT splits the noise into narrower bins, which per bin reads lower; per Hz the floor stays where it is. Off: per FFT bin, as before.	Níveis como potência por hertz: uma FFT maior divide o ruído em divisões mais estreitas, que por divisão leem mais baixo; por Hz o piso fica onde está. Desligado: por divisão da FFT, como antes.
+The demodulator bandwidth is wider than the recording: no room to move the tune box.	A largura do demodulador é maior que a gravação: não há espaço para mover a caixa de sintonia.
+The tune box stops at the edge of the recorded band (the passband must stay inside it).	A caixa de sintonia para na borda da banda gravada (a banda passante deve ficar dentro dela).
+The passband touches the edge of the recorded band.	A banda passante toca a borda da banda gravada.
+the mode's own step	o passo próprio do modo
+Waterfall paused: scroll back through the rows	Cascata pausada: role para trás pelas linhas
+power (dBm/Hz)	potência (dBm/Hz)
+power (dBm/bin)	potência (dBm/divisão)
+power (dBFS/Hz)	potência (dBFS/Hz)
+RBW	RBW
+bin	divisão
+  zoom FFT	  FFT de zoom
+Spectrum###specbtn	Espectro###specbtn
+Share this channel...	Compartilhar este canal...
+Adds this channel from your last scan to the public list. You see exactly what is sent first.	Adiciona este canal da sua última varredura à lista pública. Você vê exatamente o que é enviado antes.
+Add a marker here	Adicionar um marcador aqui
+Remove this marker	Remover este marcador
+Clear all markers	Limpar todos os marcadores
+A narrow band-stop at this frequency, in front of the spectrum and the decoders: a birdie is removed. The spectrum shows the signal after the notch, so it reads low there. Edit or remove it in the Auto gain options (Notches).	Um rejeita-faixa estreito nesta frequência, antes do espectro e dos decodificadores: um birdie é removido. O espectro mostra o sinal depois do notch, então ele aparece baixo ali. Edite ou remova nas opções de Ganho automático (Notches).
+Waterfall colour range (automatic, on the noise floor). Drag to move it, scroll to widen or narrow it.	Faixa de cores da cascata (automática, no piso de ruído). Arraste para mover; role para alargar ou estreitar.
+Waterfall colour range. Drag to move it, scroll to widen or narrow it, double click for automatic.	Faixa de cores da cascata. Arraste para mover, role para alargar ou estreitar, duplo clique para automático.
+Paused###wfbtn	Pausada###wfbtn
+Waterfall###wfbtn	Cascata###wfbtn
+Performance	Desempenho
+OpenGL runs in software here (%s): the processor draws every frame, beside the receiver.	O OpenGL roda por software aqui (%s): o processador desenha cada quadro, ao lado do receptor.
+Use low-power drawing	Usar desenho de baixo consumo
+Keep full drawing	Manter desenho completo
+View > Low-power drawing changes it later.	Exibir > Desenho de baixo consumo muda isso depois.
+Low-power drawing	Desenho de baixo consumo
+Set by ONAIR_LOW_POWER_DRAW or --low-power-draw for this run.	Definido por ONAIR_LOW_POWER_DRAW ou --low-power-draw nesta execução.
+A lower frame rate cap and a simpler aircraft map (no trails). For computers without a graphics driver (software OpenGL).	Um limite menor de quadros por segundo e um mapa de aeronaves mais simples (sem rastros). Para computadores sem driver gráfico (OpenGL por software).
+Ghost: compare with an earlier spectrum	Fantasma: comparar com um espectro anterior
+Draws a stored earlier spectrum faintly behind the live line and shades the signals that are new since then	Desenha um espectro anterior guardado, fraco, atrás da linha ao vivo e sombreia os sinais que são novos desde então
+Save snapshot now	Salvar instantâneo agora
+snapshot saved	instantâneo salvo
+nothing to save: start the receiver first	nada para salvar: inicie o receptor primeiro
+Advanced##ghostadv	Avançado##ghostadv
+Compare with	Comparar com
+(choose)	(escolher)
+Highlight new signals	Destacar sinais novos
+New above (dB)	Novo acima de (dB)
+Auto snapshot every (h, 0 = off)	Instantâneo automático a cada (h, 0 = desligado)
+Keep the newest	Manter os mais novos
+%d snapshots	%d instantâneos
+No spectrum yet: start a receiver	Ainda sem espectro: inicie um receptor
+Frozen (Space)	Congelado (Espaço)
+%.4f MHz, %.1f s ago: click to tune	%.4f MHz, há %.1f s: clique para sintonizar
+%.4f MHz, %.1f s ago	%.4f MHz, há %.1f s
+Waterfall: 3D view, colour map, intensity range, speed and pause	Cascata: visão 3D, mapa de cores, faixa de intensidade, velocidade e pausa
+Reset view	Redefinir visão
+Back to the flat spectrum and waterfall (the waterfall history is kept)	Volta ao espectro e à cascata planos (o histórico da cascata é mantido)
+Camera back to the chosen angle and zoom (double click does the same)	Câmera de volta ao ângulo e zoom escolhidos (duplo clique faz o mesmo)
+3D view	Visão 3D
+The history as a landscape: drag to orbit, Shift or right drag to pan, wheel to zoom, Ctrl+wheel for the height, click to tune	O histórico como uma paisagem: arraste para orbitar, Shift ou arraste com o botão direito para deslocar, roda para zoom, Ctrl+roda para a altura, clique para sintonizar
+Reset view##wf3dpop	Redefinir visão##wf3dpop
+Freeze	Congelar
+Rows	Linhas
+How many rows of the history stand in the landscape (beyond 512 they build up while the view is open)	Quantas linhas do histórico formam a paisagem (acima de 512 elas se acumulam enquanto a visão está aberta)
+Height	Altura
+Smooth	Suavizar
+Peak ridge	Crista de pico
+Shading	Sombreamento
+%d x %d grid, %d quads; last build %.1f ms%s	grade %d x %d, %d quads; última construção %.1f ms%s
+ (low power)	 (baixo consumo)
+areas	áreas
+polygon points	pontos do polígono
+GOES-N / O / P LRIT (BPSK 293.883 ksym/s): the older series, now retired or stored; recordings and spare satellites.	GOES-N / O / P LRIT (BPSK 293,883 ksym/s): as séries antigas, hoje aposentadas ou armazenadas; gravações e satélites reserva.
+GOES-16 / 18 / 19 HRIT and EMWIN (BPSK 927 ksym/s). Point a dish (about 1 m, or a grid antenna) at the satellite with an LNA and a 1.7 GHz filter at the feed; the signal is far below the noise of a plain antenna.	GOES-16 / 18 / 19 HRIT e EMWIN (BPSK 927 ksym/s). Aponte uma antena parabólica (cerca de 1 m, ou uma antena de grade) para o satélite com um LNA e um filtro de 1,7 GHz na alimentação; o sinal fica bem abaixo do ruído de uma antena comum.
+GOES-R HRIT, 927 ksym/s	HRIT do GOES-R, 927 ksym/s
+GOES-N/O/P LRIT, 293.883 ksym/s	LRIT do GOES-N/O/P, 293,883 ksym/s
+Both links carry the same CCSDS frames and LRIT files; only the symbol rate and the frequency differ.	Os dois enlaces carregam os mesmos quadros CCSDS e arquivos LRIT; só a taxa de símbolos e a frequência diferem.
+No platform rows found: use address, name, lat, lon, agency.	Nenhuma linha de plataforma encontrada: use endereço, nome, lat, lon, agência.
+Loaded %zu platform names (%zu rows skipped).	%zu nomes de plataforma carregados (%zu linhas ignoradas).
+Appends every message to hrdcp.csv in the data folder, also when nobody watches the screen.	Acrescenta cada mensagem a hrdcp.csv na pasta de dados, mesmo quando ninguém olha a tela.
+No message yet. Tune 402.3 MHz (the HRDCP part of the Meteosat regional band, 402.2 to 402.435 MHz) with 0.25 Msps or more: platforms send in their assigned time slots, once every few minutes to once an hour.	Nenhuma mensagem ainda. Sintonize 402,3 MHz (a parte HRDCP da banda regional Meteosat, 402,2 a 402,435 MHz) com 0,25 Msps ou mais: as plataformas enviam nos seus horários designados, de alguns em alguns minutos até uma vez por hora.
+Meteosat and Himawari platforms: 402.0 to 402.435 MHz, centre 402.22 MHz.	Plataformas Meteosat e Himawari: 402,0 a 402,435 MHz, centro 402,22 MHz.
+Sequence	Sequência
+1200 bit/s, offset QPSK, convolutional and Reed-Solomon code	1200 bit/s, QPSK deslocado, código convolucional e Reed-Solomon
+message	mensagem
+sequence	sequência
+alert	alerta
+self-timed	autotemporizada
+gzip	gzip
+compressed	comprimida
+not compressed	não comprimida
+health	saúde
+check	verificação
+CRC good	CRC correto
+CRC bad	CRC incorreto
+code frames	quadros de código
+byte errors corrected	erros de byte corrigidos
+binary	binário
+bytes (hex)	bytes (hex)
+Import names...##dcsnm	Importar nomes...##dcsnm
+Loads a CSV of platform names: address (8 hex digits), name, latitude, longitude, agency. The file is kept in the data folder, and the names replace the addresses.	Carrega um CSV de nomes de plataforma: endereço (8 dígitos hex), nome, latitude, longitude, agência. O arquivo fica na pasta de dados, e os nomes substituem os endereços.
+Meteosat HRDCP 402.3 MHz	HRDCP Meteosat 402,3 MHz
+The HRDCP assignments lie in 402.2005 - 402.4345 MHz: 0.25 Msps around 402.3 MHz holds them all.	As atribuições HRDCP ficam entre 402,2005 e 402,4345 MHz: 0,25 Msps em torno de 402,3 MHz as contém todas.
+Relay downlink 1679.85 MHz	Downlink do relé 1679,85 MHz
+Meteosat / Himawari 402.22 MHz	Meteosat / Himawari 402,22 MHz
+Uplink 401.85 MHz	Uplink 401,85 MHz
+The satellite retransmits the uplink carriers around 1679.85 MHz: one dish hears a hemisphere of platforms. Tested on simulated signals only.	O satélite retransmite as portadoras de uplink em torno de 1679,85 MHz: uma antena ouve um hemisfério de plataformas. Testado apenas com sinais simulados.
+Auto (from the band)	Auto (pela banda)
+How the channel numbers are counted: NESDIS (GOES), EUMETSAT TD 16 table 11 (Meteosat), or none for Himawari (JMA publishes frequencies only). Auto uses GOES below 402.0 MHz and Meteosat from there up.	Como os números de canal são contados: NESDIS (GOES), EUMETSAT TD 16 tabela 11 (Meteosat), ou nenhum para Himawari (a JMA publica só frequências). Auto usa GOES abaixo de 402,0 MHz e Meteosat a partir daí.
+Meteosat high rate data collection platforms: a 2 s carrier, then the message at 1200 bit/s offset QPSK with a convolutional and a Reed-Solomon code and a CRC, on a 3 kHz assignment of 402.2 to 402.435 MHz. The 8-digit hex address names the platform.	Plataformas de coleta de dados de alta taxa do Meteosat: uma portadora de 2 s, depois a mensagem a 1200 bit/s em QPSK deslocado com código convolucional e Reed-Solomon e um CRC, numa atribuição de 3 kHz de 402,2 a 402,435 MHz. O endereço hex de 8 dígitos identifica a plataforma.
+The test signal is HRDCP platforms at 402.2945 and 402.3245 MHz; the noise is set as Eb/N0.	O sinal de teste são plataformas HRDCP em 402,2945 e 402,3245 MHz; o ruído é definido como Eb/N0.
+Access flags: ACS %s, NECI %s	Sinalizações de acesso: ACS %s, NECI %s
+set	definido
+not set	não definido
