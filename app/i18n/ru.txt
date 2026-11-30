@@ -5270,3 +5270,403 @@ No tone system recognised yet.	Система тонов пока не расп�
 No keys dialled yet.	Набранных клавиш пока нет.
 Constellation check: no regular grid recognised.	Проверка созвездия: регулярная сетка не распознана.
 The symbol cloud looks like	Облако символов похоже на
+A check of the received symbols against each QAM grid, judged against what a random cloud would score on the same grid (a finer grid always fits better). The decoder finds its order from the stream by itself; this is a second opinion.	Проверка принятых символов по каждой сетке QAM, оценённая относительно того, что набрала бы случайная точка на той же сетке (более мелкая сетка всегда подходит лучше). Декодер сам находит порядок из потока; это второе мнение.
+decoder uses	декодер использует
+Digital sideband levels	Уровни цифровых боковых полос
+Power of the lower and upper digital sideband against the host signal, from the capture spectrum. A first-adjacent station hurts one side: a clear imbalance tells which. Needs a capture at least 440 kHz wide around the station.	Мощность нижней и верхней цифровой боковой полосы относительно основного сигнала, по спектру захвата. Станция в соседнем канале мешает одной стороне: явный перекос покажет какой. Нужен захват шириной не менее 440 kHz вокруг станции.
+The capture is too narrow around the station (needs +-240 kHz, bins under 2 kHz).	Захват слишком узкий вокруг станции (нужно ±240 kHz, бины меньше 2 kHz).
+No HD Radio sidebands found in the spectrum.	Боковых полос HD Radio в спектре не найдено.
+lower	нижняя
+upper	верхняя
+imbalance	перекос
+Free channels for	Свободные каналы для
+pilots	пилотов
+Channels that nobody is using (from the last scan), spaced so the pilots do not clash: not within 20 MHz of a transmitter, at least 37 MHz apart. Channels never measured are not offered: scan first.	Каналы, которыми никто не пользуется (по последнему сканированию), разнесённые так, чтобы пилоты не мешали: не ближе 20 MHz к передатчику, не ближе 37 MHz друг к другу. Каналы, которые не измерялись, не предлагаются: сначала сканируйте.
+Scan first.	Сначала сканируйте.
+No free channel found.	Свободного канала не найдено.
+Link budget, ramp and SWR	Бюджет линии, нарастание и КСВ
+Notes only: they never block or change a transmission.	Только заметки: они никогда не блокируют и не меняют передачу.
+The link budget needs this radio's power table (Advanced > Calibration).	Бюджету линии нужна таблица мощности этого радио (Дополнительно > Калибровка).
+Cable loss TX dB	Потери в кабеле TX dB
+TX antenna dBi	Антенна TX dBi
+RX antenna dBi	Антенна RX dBi
+RX loss dB	Потери RX dB
+Fade margin dB	Запас на замирания dB
+RX sensitivity dBm	Чувствительность RX dBm
+EIRP %.1f dBm, path loss %.1f dB, received %.1f dBm, margin %+.1f dB, free-space range at zero margin %.1f km	EIRP %.1f dBm, потери на трассе %.1f dB, принято %.1f dBm, запас %+.1f dB, дальность в свободном пространстве при нулевом запасе %.1f km
+Free space plus the margin you enter: terrain and buildings are not modelled.	Свободное пространство плюс введённый вами запас: рельеф и здания не моделируются.
+Ramp from dBm	Нарастание от dBm
+step dB	шаг dB
+Steps to the target power	Шагов до целевой мощности
+Set the level for each step with "Set the level for this power" and watch the SWR.	Задайте уровень для каждого шага кнопкой «Задать уровень для этой мощности» и следите за КСВ.
+SWR you measured	Измеренный КСВ
+SWR %.2f: %.0f %% of the forward power is reflected. %s	КСВ %.2f: %.0f %% прямой мощности отражается. %s
+No change needed.	Изменений не нужно.
+Advice: back off about %.1f dB%s	Совет: снизьте примерно на %.1f dB%s
+could not read	не удалось прочитать
+not a qt-dab transmitter list	не список передатчиков qt-dab
+qt-dab's list: %d transmitters (FMLIST data, personal use, read in place)	Список qt-dab: %d передатчиков (данные FMLIST, для личного использования, читается на месте)
+using qt-dab's transmitter list in place:	используется список передатчиков qt-dab на месте:
+%d transmitter position(s) known: %d from %d shared list(s), %d from your own file, %d from qt-dab's list%s	Известно позиций передатчиков: %d — %d из %d общих списков, %d из вашего файла, %d из списка qt-dab%s
+no transmitter list yet	списка передатчиков пока нет
+Optional: only if you know where this transmitter stands. It puts it on the map for everyone who hears it.	Необязательно: только если вы знаете, где стоит этот передатчик. Он появится на карте для всех, кто его слышит.
+Only positions you know yourself or from a source that allows it: not from qt-dab's or FMLIST's list.	Только позиции, которые вы знаете сами или из источника, допускающего это: не из списка qt-dab или FMLIST.
+The ensemble's country is not known yet (it comes with FIG 0/9) and none is set below, so no shared list is used.	Страна ансамбля пока не известна (она приходит с FIG 0/9), и ниже не задана, поэтому общий список не используется.
+Nobody has shared a transmitter for %s yet: the OnAir-channels repository has no list for it.	Для %s пока никто не поделился передатчиком: в репозитории OnAir-channels нет списка для неё.
+The shared list for %s could not be downloaded (no network?).	Общий список для %s не удалось скачать (нет сети?).
+The shared list for %s is being fetched.	Общий список для %s загружается.
+The shared list for %s has %d transmitter(s).	В общем списке для %s передатчиков: %d.
+(Country from the setting below: the ensemble has not sent its own yet.)	(Страна из настройки ниже: ансамбль ещё не передал свою.)
+No list in use knows any transmitter of this ensemble (EId %04X).	Ни один используемый список не знает ни одного передатчика этого ансамбля (EId %04X).
+The lists know %d transmitter(s) of this ensemble (EId %04X), but not TII %d/%d.	Списки знают передатчиков этого ансамбля: %d (EId %04X), но не TII %d/%d.
+The ensemble sends transmitter positions (FIG 0/22), but none for this transmitter or its MainId.	Ансамбль передаёт позиции передатчиков (FIG 0/22), но ни для этого передатчика, ни для его MainId.
+The ensemble does not send transmitter positions (FIG 0/22): few networks do, and later editions of the standard dropped it.	Ансамбль не передаёт позиции передатчиков (FIG 0/22): так делают немногие сети, а в более поздних редакциях стандарта это убрали.
+Where transmitter positions come from	Откуда берутся позиции передатчиков
+A DAB transmitter sends only its own TII code (MainId / SubId), not where it stands. Some networks also send a table of positions (FIG 0/22), 	DAB-передатчик передаёт только свой код TII (MainId / SubId), а не где он стоит. Некоторые сети также передают таблицу позиций (FIG 0/22), 
+position(s) from qt-dab's list left out (FMLIST data, not for sharing)	позиции из списка qt-dab не учтены (данные FMLIST, не для публикации)
+near MainId %d's reference point	рядом с опорной точкой MainId %d
+position sent by the ensemble	позиция, переданная ансамблем
+no position known yet for the transmitters heard: the reasons are below the map	позиция для слышных передатчиков пока не известна: причины ниже карты
+%d of %d transmitter(s) heard have no known position yet.	Для %d из %d слышных передатчиков позиция пока не известна.
+What you can do:	Что можно сделать:
+qt-dab's transmitter list was found on this computer:	Список передатчиков qt-dab найден на этом компьютере:
+use it	использовать его
+FMLIST's data, for personal use: OnAir reads it where it is and never copies, exports or shares it.	Данные FMLIST, для личного использования: OnAir читает их на месте и никогда не копирует, не экспортирует и не делится ими.
+Have a transmitter list (qt-dab's .txdata.tii, or a CSV)? "import list..." below.	Есть список передатчиков (.txdata.tii от qt-dab или CSV)? См. «импорт списка...» ниже.
+Know where a transmitter stands? Put it in your own list ("export heard", fill in, "import list..."), or share it with everyone: "share..." on its row (optional).	Знаете, где стоит передатчик? Внесите его в свой список («экспорт слышных», заполните, «импорт списка...») или поделитесь со всеми: «поделиться...» в его строке (необязательно).
+from your own file	из вашего файла
+from qt-dab's list (FMLIST data, personal use)	из списка qt-dab (данные FMLIST, личное использование)
+from the shared list (OnAir-channels, public domain)	из общего списка (OnAir-channels, общественное достояние)
+sent by the ensemble itself (FIG 0/22), no site name	передано самим ансамблем (FIG 0/22), без названия места
+position unknown	позиция неизвестна
+share...	поделиться...
+Transmitter delays	Задержки передатчиков
+A path arrives beyond the guard interval: it interferes. A directional antenna away from it helps.	Путь приходит позже защитного интервала: он создаёт помехи. Направленная антенна в другую сторону помогает.
+Strongest path comes from bearing	Самый сильный путь приходит с пеленга
+not reachable	недоступно
+downloading	загрузка
+shared lists:	общие списки:
+stop using it	перестать использовать
+no picture received yet (not every station sends one)	картинка не принята (не каждая станция её шлёт)
+WAV (decoded)	WAV (декодировано)
+As broadcast (m4a / mp2)	как вещается (m4a / mp2)
+signal lost: looking on other frequencies	сигнал пропал: ищу на других частотах
+Played (DL Plus songs)##dabpl	Проигрывается (песни DL Plus)##dabpl
+Every ensemble in the capture	Каждый ансамбль в захвате
+With a capture of several MHz: reads every Band III ensemble in it at once, no scanning. Click a channel to listen.	С захватом шириной в несколько MHz: читает сразу все ансамбли Band III в нём, без сканирования. Нажмите канал, чтобы послушать.
+No ensemble in the capture yet (needs at least 3 MHz of Band III).	В захвате пока нет ансамблей (нужно не менее 3 MHz Band III).
+TII	TII
+Ensemble changes	Смены ансамбля
+All services	Все службы
+also	также
+Search artist, title, station	Поиск по исполнителю, названию, станции
+%zu songs (kept in %s)	песен: %zu (хранятся в %s)
+Artist	Исполнитель
+Nothing yet: stations that tag their songs (RadioText+ on FM, DL Plus on DAB) fill this list.	Пока ничего: станции, которые помечают свои песни (RadioText+ на FM, DL Plus на DAB), заполняют этот список.
+No KrakenSDR / KerberosSDR found (dongles with serials 1000 to 1004), or the RTL-SDR library is missing.	KrakenSDR / KerberosSDR не найден (донглы с серийными номерами 1000–1004) или нет библиотеки RTL-SDR.
+: press Calibrate before measuring.	: нажмите «Калибровать» перед измерением.
+Dual AD9361: 	Двойной AD9361: 
+Two channels: the direction finder needs the antenna array's geometry for them (a pair: use the interferometer) and a calibration.	Два канала: пеленгатору нужна геометрия антенной решётки для них (пара: используйте интерферометр) и калибровка.
+Calibration failed: the channels are not coherent, or the noise source did not switch.	Калибровка не удалась: каналы не когерентны или источник шума не переключился.
+Steer a receive beam of the array. The chosen beam can feed the receiver as a virtual input (Beam 1 to Beam 4).	Направьте приёмный луч антенной решётки. Выбранный луч может подаваться в приёмник как виртуальный вход (Луч 1–Луч 4).
+Delay and sum	Задержка и сумма
+MVDR (Capon)	MVDR (Capon)
+Null steering (LCMV)	Подавление направления (LCMV)
+Beamformer	Формирователь луча
+Follow the strongest MUSIC peak	Следовать за сильнейшим пиком MUSIC
+Azimuth	Азимут
+Elevation (3D arrays)	Угол места (объёмные решётки)
+Null toward	Ноль в направлении
+Waiting for samples.	Жду отсчётов.
+Look %.0f\xC2\xB0, beamwidth %.0f\xC2\xB0, noise gain %.1f dB	Направление %.0f\xC2\xB0, ширина луча %.0f\xC2\xB0, усиление шума %.1f dB
+Response toward the null: %.0f dB	Отклик в направлении нуля: %.0f dB
+KrakenSDR / KerberosSDR (USB)	KrakenSDR / KerberosSDR (USB)
+Dual AD9361 (RX1 + RX2, Pluto clone)	Двойной AD9361 (RX1 + RX2, клон Pluto)
+address##dfpl	адрес##dfpl
+gain dB##dfpl	усиление dB##dfpl
+Msps##dfpl	Msps##dfpl
+Scan band	Сканировать диапазон
+283.5 - 325 kHz, 0.5 kHz steps	283.5 – 325 kHz, шаг 0.5 kHz
+About 6 s on each channel, so a whole frame fits. Every station heard is listed once with its strongest frequency; Stop keeps the list.	Около 6 с на каждом канале, чтобы уместился целый кадр. Каждая услышанная станция записывается один раз с самой сильной частотой; «Стоп» сохраняет список.
+listening on	слушаю на
+Bit rate	Битрейт
+Drones above 120 m, within 5 km of an airport, or near a manned aircraft heard on ADS-B at the same time (needs ADS-B running as the second mode). Each drone and reason once per 10 minutes.	Дроны выше 120 m, в пределах 5 km от аэропорта или рядом с пилотируемым самолётом, слышным одновременно по ADS-B (нужен ADS-B как второй режим). Каждый дрон и причина — один раз за 10 минут.
+No pulse pairs yet. Tune to the reply frequency of a DME beacon near an airport or on an airway; a beacon usually needs a line of sight, and the channel table in the Known frequencies list helps.	Пары импульсов пока нет. Настройтесь на частоту ответа маяка DME рядом с аэропортом или на трассе; маяку обычно нужна прямая видимость, помогает таблица каналов в списке известных частот.
+TACAN radial	Радиал TACAN
+Voice codec loaded	Голосовой кодек загружен
+AMBE+2 plug-in. Encrypted calls are shown as ENC and not decoded.	Плагин AMBE+2. Зашифрованные вызовы показываются как ENC и не декодируются.
+AMBE+2 through the mbelib you installed. Encrypted calls are not decoded.	AMBE+2 через установленный вами mbelib. Зашифрованные вызовы не декодируются.
+Voice codec missing	Голосовой кодек отсутствует
+DMR uses AMBE+2. Install the plug-in from the help. Calls are still found and logged.	DMR использует AMBE+2. Установите плагин из справки. Вызовы всё равно находятся и записываются в журнал.
+Trunked system	Транковая система
+Adjacent site	Соседний узел
+rest channel	канал покоя
+group	группа
+Hytera XPT	Hytera XPT
+Field positions	Поля позиций
+Inferred from the control blocks. The maker publishes no description.	Выведено из управляющих блоков. Производитель не публикует описания.
+free LCN	свободный LCN
+Talkgroup activity	Активность групп разговоров
+Show on map##wlmap	Показать на карте##wlmap
+Call list	Список вызовов
+last	последний
+continues	продолжается
+no data in this frame	в этом кадре данных нет
+data in this frame	в этом кадре есть данные
+finishes here	заканчивается здесь
+reserved	зарезервировано
+none in this mode	в этом режиме нет
+slow data	медленные данные
+Find DRM	Найти DRM
+Looks a few seconds at each short wave band for channels shaped like DRM and lists them. A radio that captures at least 500 kHz is needed. The shape is a guess until it decodes.	Несколько секунд смотрит каждый коротковолновый диапазон на каналы формы DRM и перечисляет их. Нужно радио, захватывающее не менее 500 kHz. Форма — догадка, пока не декодируется.
+Stop finding##drm	Остановить поиск##drm
+Stopped.	Остановлено.
+Stopped: you tuned by hand.	Остановлено: вы настроились вручную.
+Stopped: the receiver was stopped.	Остановлено: приёмник остановлен.
+No DRM-shaped channel found right now.	Канала формы DRM сейчас не найдено.
+Done.	Готово.
+Looking at %.3f MHz (%d of %d).	Смотрю %.3f MHz (%d из %d).
+Decode	Декодировать
+scheduled now: %s	сейчас по расписанию: %s
+Schedule updated.	Расписание обновлено.
+Broadcast schedule (drm.org)	Расписание вещания (drm.org)
+Update from drm.org	Обновить с drm.org
+Get the schedule from drm.org	Получить расписание с drm.org
+Downloads the current DRM broadcast schedule from the DRM Association's web site (one page, about 300 KB). A copy is kept for offline use. Nothing else is sent.	Скачивает текущее расписание вещания DRM с сайта DRM Association (одна страница, около 300 KB). Копия хранится для работы без сети. Больше ничего не отправляется.
+No schedule yet: get it from drm.org (needs the internet once).	Расписания пока нет: получите его с drm.org (нужна сеть один раз).
+Season %s (%s to %s), updated %s; this copy fetched %s. All times UTC.	Сезон %s (%s – %s), обновлён %s; эта копия получена %s. Все времена UTC.
+On air now	Сейчас в эфире
+Only the broadcasts scheduled for this minute (and the ones whose days are not known). Off: the whole schedule, the next start first.	Только передачи, назначенные на эту минуту (и те, чьи дни не известны). Выкл.: всё расписание, сначала ближайший старт.
+All regions	Все регионы
+Nothing scheduled on air right now in this region. Untick On air now for the whole list.	В этом регионе сейчас в эфире ничего не назначено. Снимите «Сейчас в эфире», чтобы увидеть весь список.
+No entries.	Записей нет.
+Language / target	Язык / адресат
+Tune to %.0f kHz and decode. %s	Настройтесь на %.0f kHz и декодируйте. %s
+on air now	сейчас в эфире
+maybe now (days not fixed)	может быть сейчас (дни не фиксированы)
+times not listed	времена не указаны
+Other frequencies this station announces: the same multiplex, or the same programme on AM, FM or DAB. Click to tune. Greyed: not on the air now by its own schedule.	Другие частоты, которые объявляет эта станция: тот же мультиплекс или та же программа на AM, FM или DAB. Нажмите, чтобы настроиться. Серое: по её расписанию сейчас не в эфире.
+same multiplex	тот же мультиплекс
+alternative programme	альтернативная программа
+Stations heard	Услышанные станции
+Programme	Программа
+Frequencies, kHz	Частоты, kHz
+Channel filter	Фильтр канала
+Keeps only the DRM channel width and drops the AM stations beside it. 10 kHz: most DRM30 broadcasts. The box in the spectrum follows this choice (off: the occupancy found in the signal). The receiver still detects the occupancy itself. Changing it restarts the search.	Оставляет только ширину канала DRM и отбрасывает станции AM рядом с ним. 10 kHz: большинство передач DRM30. Рамка в спектре следует этому выбору (выкл.: занятость, найденная в сигнале). Приёмник сам всё равно определяет занятость. Смена перезапускает поиск.
+DOCSIS	DOCSIS
+upstream	восходящий
+downstream	нисходящий
+ITU-T J.83 annex B: North American cable, 64-QAM or 256-QAM with its own error correction.	ITU-T J.83 annex B: североамериканский кабель, 64-QAM или 256-QAM со своей коррекцией ошибок.
+Looking for the announcement channel. It can take a few seconds once the carrier is locked.	Ищу канал объявлений. Может занять несколько секунд, когда несущая захвачена.
+Announcement channel from	Канал объявлений с
+Times the stream changed	Время смены потока
+Network information	Сетевая информация
+(unnamed network)	(безымянная сеть)
+Service information	Служебная информация
+(not named yet)	(пока без названия)
+complete, checksum wrong	полный, контрольная сумма неверна
+complete	полный
+Could not write	Не удалось записать
+The file is no longer held by the receiver	Файл больше не удерживается приёмником
+no file yet	файла пока нет
+Files	Файлы
+Announcement channel	Канал объявлений
+no session yet	сессии пока нет
+Some sessions use ROUTE. OnAir lists them but does not receive them yet.	Некоторые сессии используют ROUTE. OnAir показывает их в списке, но пока не принимает.
+DVB-NIP: internet data sent over a DVB-S2 satellite carrier. Set the carrier in the tuning bar.	DVB-NIP: интернет-данные, переданные по несущей спутника DVB-S2. Задайте несущую в строке настройки.
+no services yet	служб пока нет
+symbol rate	символьная скорость
+GSE frames	Кадры GSE
+IP packets	IP-пакеты
+UDP datagrams	UDP-датаграммы
+Announcement	Объявление
+Auto measures the width of the carrier in the spectrum. Set it by hand for weak or narrow carriers.	Auto измеряет ширину несущей по спектру. Для слабых или узких несущих задайте её вручную.
+Feed hunter: try every narrow carrier	Охотник за фидами: попробовать каждую узкую несущую
+Contribution feeds: carriers up to 12 Msym/s, tried one by one for 20 seconds. Carriers that appear after the first 30 seconds are marked new. A carrier that never locks may be another standard or not TV at all.	Фиды контрибуции: несущие до 12 Msym/s, перебираются по одной по 20 секунд. Несущие, появившиеся после первых 30 секунд, помечаются как новые. Несущая, которая так и не захватывается, может быть другим стандартом или вовсе не TV.
+No narrow carrier found yet.	Узких несущих пока не найдено.
+trying	пробую
+Try the rest again	Повторить остальные
+ISS HamTV preset	Пресет ISS HamTV
+ISS HamTV: 2395 MHz, DVB-S, 2.0 Msym/s, FEC 1/2. Needs an S-band antenna and pass tracking; check ARISS for whether it is on.	ISS HamTV: 2395 MHz, DVB-S, 2.0 Msym/s, FEC 1/2. Нужна антенна S-диапазона и слежение за пролётом; проверьте на ARISS, работает ли он.
+DVB-SH (satellite and terrestrial mobile TV, S band 2170 - 2200 MHz, also UHF and L band): the OFDM form (SH-A) and the TDM satellite form (SH-B) 	DVB-SH (мобильное ТВ со спутника и наземное, диапазон S 2170–2200 MHz, также UHF и L): форма OFDM (SH-A) и спутниковая форма TDM (SH-B) 
+TPS decoded	TPS декодирован
+OFDM found	OFDM найден
+Searching	Поиск
+Codewords ok/bad	Кодовые слова ок/ошибка
+SNR from the continual pilots (dB)	SNR по непрерывным пилотам (dB)
+DVB-SH OFDM (SH-A): 1K, 2K, 4K or 8K carriers, QPSK or 16-QAM (also hierarchical), the 3GPP2 turbo code at rates 1/5 to 2/3, a bit 	DVB-SH OFDM (SH-A): несущие 1K, 2K, 4K или 8K, QPSK или 16-QAM (также иерархическая), турбо-код 3GPP2 со скоростями от 1/5 до 2/3, бит 
+Start the receiver with DVB-SH selected.	Запустите приёмник с выбранным DVB-SH.
+channel width	ширина канала
+waveform	форма сигнала
+TDM (SH-B)	TDM (SH-B)
+TDM	TDM
+code rate	скорость кода
+time interleaver	временной перемежитель
+low latency	низкая задержка
+signalled; the low latency bursts (annex B) are not separated	сигнализируется; пачки низкой задержки (приложение B) не выделяются
+OFDM	OFDM
+cell id	cell id
+TPS frames	кадры TPS
+codewords	кодовые слова
+input rate	входная скорость
+too low for DVB-SH	слишком низкая для DVB-SH
+Automatic tries 5, 8, 7, 6 and 1.7 MHz until OFDM symbols are found.	Auto перебирает 5, 8, 7, 6 и 1.7 MHz, пока не найдутся символы OFDM.
+OFDM and TDM	OFDM и TDM
+OFDM (SH-A)	OFDM (SH-A)
+Automatic tries each channel width as OFDM and then as TDM (the satellite form, whose symbol rate is found from the table of the standard).	Auto перебирает каждую ширину канала как OFDM, затем как TDM (спутниковую форму, символьная скорость которой берётся из таблицы стандарта).
+TDM scrambling code	Код скремблирования TDM
+The physical layer scrambling sequence number n of the TDM waveform; 0 is the default of a single-beam system.	Номер последовательности скремблирования физического уровня n у сигнала TDM; 0 — значение по умолчанию для системы с одним лучом.
+Low-priority stream	Поток низкого приоритета
+Hierarchical 16-QAM carries two streams: the robust high-priority one (default) and the low-priority one.	Иерархическая 16-QAM несёт два потока: устойчивый высокоприоритетный (по умолчанию) и низкоприоритетный.
+This satellite is below your horizon.	Этот спутник ниже вашего горизонта.
+Point the antenna %s (%.0f deg), %.1f deg up.	Наведите антенну %s (%.0f град.), поднимите на %.1f град.
+Chosen from your position as the highest satellite.	Выбран по вашей позиции как самый высокий спутник.
+Undo##easesat	Отменить##easesat
+Auto band	Авто-диапазон
+Listens 30 s on each band used in your region, settles where devices are heard and keeps sampling the others. One radio can still miss a device that sends rarely. Tuning by hand turns it off.	Слушает по 30 с на каждом диапазоне, используемом в вашем регионе, задерживается там, где слышны устройства, и продолжает проверять остальные. Одно радио всё равно может пропустить устройство, которое передаёт редко. Настройка вручную это выключает.
+Starts when the receiver runs.	Запускается при работе приёмника.
+Auto band off: you tuned by hand.	Авто-диапазон выключен: вы настроились вручную.
+On %.2f MHz, where decodes arrive.	На %.2f MHz, где приходят декодирования.
+Looking for devices, now on %.2f MHz.	Ищу устройства, сейчас на %.2f MHz.
+%d repeaters from Open Repeater, downloaded %s	%d ретрансляторов из Open Repeater, скачано %s
+%d repeaters, %d rows skipped	%d ретрансляторов, пропущено строк: %d
+Repeaters near me	Ретрансляторы рядом со мной
+Lists the repeaters closest to your position from a list you import. Clicking one tunes to it.	Перечисляет ретрансляторы, ближайшие к вашей позиции, из импортированного вами списка. Нажатие на один настраивает на него.
+Import list...	Импорт списка...
+Download from Open Repeater	Скачать из Open Repeater
+Downloads the repeaters within 300 km of your position from openrepeater.org (CC0 data) with your own API key (free account, 30 requests a day), and keeps a copy on this computer. Needs your position (View > Map) and the key below.	Скачивает ретрансляторы в радиусе 300 km от вашей позиции с openrepeater.org (данные CC0) с вашим собственным ключом API (бесплатный аккаунт, 30 запросов в день) и хранит копию на этом компьютере. Нужны ваша позиция (Вид > Карта) и ключ ниже.
+Open Repeater API key	Ключ API Open Repeater
+Repeater data: Open Repeater (openrepeater.org), CC0. Your key and the list stay on this computer; nothing is bundled.	Данные ретрансляторов: Open Repeater (openrepeater.org), CC0. Ваш ключ и список остаются на этом компьютере; ничего не встроено.
+OnAir ships no repeater list. Download one from Open Repeater with your own free API key, or export a CSV from a repeater directory you use (columns for the output frequency and the position) and import it here. It stays on this computer.	OnAir не поставляет список ретрансляторов. Скачайте его из Open Repeater со своим бесплатным ключом API или экспортируйте CSV из каталога ретрансляторов, которым пользуетесь (столбцы выходной частоты и позиции), и импортируйте его здесь. Он остаётся на этом компьютере.
+Set your position (View > Map) to see the ones near you.	Задайте свою позицию (Вид > Карта), чтобы увидеть ближайшие.
+None within 300 km in this list.	В этом списке в радиусе 300 km ничего нет.
+Call	Позывной
+Transponders this network announces	Транспондеры, которые объявляет эта сеть
+Pol	Поляризация
+Mod	Модуляция
+this one	этот
+Align	Выравнивание
+A large level bar with peak hold, for pointing a dish.	Большая полоса уровня с удержанием пика, для наведения антенны.
+Align the dish	Выровняйте антенну
+no signal yet	сигнала пока нет
+Peak %.1f dB	Пик %.1f dB
+Sound tone	Звуковой тон
+Rises with the level, so you can aim without looking at the screen. Off until ticked.	Растёт вместе с уровнем, поэтому можно наводить, не глядя на экран. Выключен, пока не отмечен.
+Move the dish in small steps and let the bar settle after each one.	Двигайте антенну маленькими шагами и давайте полосе успокоиться после каждого.
+The voice codec for this mode is not installed. Calls and data still decode, the sound stays off.	Голосовой кодек для этого режима не установлен. Вызовы и данные декодируются, звук остаётся выключенным.
+Hide##codecnote	Скрыть##codecnote
+Needs a user test	Нужна проверка пользователем
+Written from the public Eurobalise specification (UNISIG SUBSET-036) only; no real recording was available. EBICab 700 and 900 telegram formats are not public and are not decoded: such bursts are listed with their length.	Написано только по открытой спецификации Eurobalise (UNISIG SUBSET-036); настоящей записи не было. Форматы телеграмм EBICab 700 и 900 не опубликованы и не декодируются: такие пачки перечисляются с их длиной.
+Radio: HackRF or another receiver that reaches 4.2 MHz at 4 Msps or more, antenna: a small loop near the track-side antenna.	Радио: HackRF или другой приёмник, достигающий 4.2 MHz при 4 Msps или больше; антенна: маленькая рамка возле антенны у путей.
+The up-link is a magnetic field around 4.234 MHz (FSK 3.951 / 4.516 MHz, 564.48 kbit/s). It exists only while a train's 27.095 MHz tele-powering field is over the balise. The radio is tuned 1 MHz higher so the signal stays clear of the DC spike.	Восходящий канал — магнитное поле около 4.234 MHz (FSK 3.951 / 4.516 MHz, 564.48 kbit/s). Оно существует, только пока над бализой проходит поле питания поезда 27.095 MHz. Радио настроено на 1 MHz выше, чтобы сигнал не попадал на всплеск постоянного тока.
+Copies	Копии
+no telegrams yet	телеграмм пока нет
+Balise in group	Бализа в группе
+Group size	Размер группы
+no balises yet	бализ пока нет
+First bits (hex) and hint	Первые биты (hex) и подсказка
+no other bursts	других пачек нет
+Balise	Бализа
+telegrams	телеграммы
+without a telegram	без телеграммы
+data rate	скорость данных
+Telegram	Телеграмма
+The speakers could not be opened.	Не удалось открыть динамики.
+The radio's sound output could not be opened.	Не удалось открыть звуковой выход радио.
+Transmit time-out: the radio waits until the EchoLink station stops.	Тайм-аут передачи: радио ждёт, пока станция EchoLink не закончит.
+password	пароль
+saved (type to change)	сохранён (введите, чтобы изменить)
+A callsign validated by EchoLink (echolink.org) is needed. The password is kept in the settings and never shown or logged.	Нужен позывной, подтверждённый EchoLink (echolink.org). Пароль хранится в настройках и никогда не показывается и не записывается в журнал.
+Repeaters	Ретрансляторы
+Conferences	Конференции
+Search callsign, place or node	Поиск по позывному, месту или узлу
+Refresh list	Обновить список
+Description	Описание
+Node	Узел
+Add to the conference	Добавить в конференцию
+Connect to	Подключиться к
+That station is not in the list any more: refresh it.	Эта станция больше не в списке: обновите его.
+Disconnect everyone	Отключить всех
+Disconnect	Отключить
+Hosting a conference: %s connected	Вы ведёте конференцию: подключено %s
+Packets in / lost	Пакетов принято / потеряно
+calling	вызов
+RECEIVING	ПРИЁМ
+quiet	тихо
+not transmitting	не передаётся
+Hold to talk	Удерживать для разговора
+Talk (latched)	Говорить (закреплено)
+VOX	VOX
+Station info	Сведения о станции
+Type a message and press Enter	Введите сообщение и нажмите Enter
+Packets in %llu, out %llu, lost %llu	Пакетов принято %llu, отправлено %llu, потеряно %llu
+Directory servers	Серверы каталога
+UDP port (audio; control is the next one)	UDP-порт (звук; управление — следующий)
+Accept calls from other stations	Принимать вызовы от других станций
+Host a conference (everyone who connects hears everyone)	Вести конференцию (все, кто подключается, слышат всех)
+Stations at most	Станций не более
+Use the conference's own callsign (*NAME*), registered for it at echolink.org.	Используйте собственный позывной конференции (*NAME*), зарегистрированный для неё на echolink.org.
+Proxy (relay)	Прокси (ретрансляция)
+For a computer whose UDP ports cannot be reached: everything goes through one TCP connection to an EchoLink proxy.	Для компьютера, до UDP-портов которого не достучаться: всё идёт через одно TCP-соединение к прокси EchoLink.
+Proxy host	Адрес прокси
+empty = no proxy	пусто = без прокси
+Proxy port	Порт прокси
+empty = public proxy	пусто = публичный прокси
+Proxy password	Пароль прокси
+Takes effect at the next log-in (Log out, then Log in).	Вступает в силу при следующем входе (Выйти, затем Войти).
+VOX threshold (dBFS)	Порог VOX (dBFS)
+VOX hold (ms)	Удержание VOX (ms)
+Find sound devices	Найти звуковые устройства
+Speakers	Динамики
+IP address	IP-адрес
+Connect to this address	Подключиться к этому адресу
+Not an IPv4 address, or already connected.	Это не адрес IPv4 или уже подключено.
+Link to RF channel	Связать с радиоканалом
+(off by default)	(по умолчанию выключено)
+Linking EchoLink to a radio	Связь EchoLink с радио
+A link sends what the radio receives to the EchoLink connection and transmits what EchoLink sends. Running a link or 	Связь передаёт то, что принимает радио, в соединение EchoLink, и передаёт то, что шлёт EchoLink. Работа связи или 
+I understand, turn the link on	Я понимаю, включить связь
+Radio audio in (its speaker)	Вход звука радио (его динамик)
+Radio audio out (its microphone)	Выход звука радио (его микрофон)
+Squelch (dBFS)	Шумоподавитель (dBFS)
+The radio's own VOX	Собственный VOX радио
+Hamlib (CAT, RTS or DTR)	Hamlib (CAT, RTS или DTR)
+Keying	Манипуляция
+Hamlib model	Модель Hamlib
+Port or host:port	Порт или host:port
+CAT command	Команда CAT
+RTS line	Линия RTS
+DTR line	Линия DTR
+PTT by	PTT через
+Tail (ms)	Хвост (ms)
+Transmit time-out (s, 0 = none)	Тайм-аут передачи (s, 0 = нет)
+EchoLink	EchoLink
+Log in and list stations	Войти и показать станции
+Log out	Выйти
+working...	выполняется...
+Account	Аккаунт
+Connection	Соединение
+RF link	Радиоканал
+Proxy:	Прокси:
+UDP ports 5198 and 5199 must reach this computer (forward them on the router) for stations to hear you, or use a proxy (Advanced).	Для того чтобы станции слышали вас, UDP-порты 5198 и 5199 должны доходить до этого компьютера (пробросьте их на роутере), или используйте прокси (Дополнительно).
+Long wave needs an SDRplay, an Airspy HF+, an RTL-SDR in direct sampling mode, or an upconverter in front of a radio that starts at a few MHz (set it under the radio's settings), 	Длинные волны требуют SDRplay, Airspy HF+, RTL-SDR в режиме прямой оцифровки или преобразователя перед радио, которое начинает с нескольких MHz (задаётся в настройках радио), 
+The computer clock when each time packet began, minus the stamp in the packet and the path delay, averaged over the last packets. It includes the 	Часы компьютера в момент начала каждого пакета времени минус метка в пакете и задержка пути, усреднённые по последним пакетам. Сюда входит 
+connecting...	подключение...
+Payload (hex)	Полезная нагрузка (hex)
+Observation only: this radio never transmits WiFi, never deauthenticates and never captures passwords.	Только наблюдение: это радио никогда не передаёт WiFi, никого не деаутентифицирует и не перехватывает пароли.
+networks	сети
+clients	клиенты
+Clients	Клиенты
+Asked for	Запрошено
+no networks yet	сетей пока нет
+Show the strongest five	Показать пять сильнейших
+Networks per channel (bar) and the strongest signal seen on it (dBm). Few networks on a channel = a good one to use; channels 1, 6 and 11 do not overlap.	Сети на каждом канале (столбец) и самый сильный сигнал, виденный на нём (dBm). Мало сетей на канале = хороший для использования; каналы 1, 6 и 11 не перекрываются.
+Data (hex)	Данные (hex)
+Frame (hex)	Кадр (hex)
+Every parameter of the selected radio. Changes apply with Listen (or Apply while listening).	Все параметры выбранного радио. Изменения применяются кнопкой «Слушать» (или «Применить» во время прослушивания).
+Baud (serial)	Скорость порта (serial)
+Channel (0-125)	Канал (0-125)
+Data rate	Скорость данных
+Address width (3-5)	Ширина адреса (3-5)
+Address (hex, first byte first)	Адрес (hex, сначала первый байт)
+Auto acknowledge	Автоподтверждение
