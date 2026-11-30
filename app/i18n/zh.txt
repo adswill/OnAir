@@ -917,17 +917,7 @@ New token	新令牌
 Copy token	复制令牌
 listening on %s port %d, %d HTTP and %d WebSocket client(s), %d requests, %d refused	正在监听 %s，端口 %d，%d 个 HTTP 和 %d 个 WebSocket 客户端，%d 个请求，%d 个被拒绝
 Programs on this computer need no token; any other address must send it as 'Authorization: Bearer <token>'. The API lists the radios, starts and stops the receiver, sets mode, frequency, sample rate and gain, and gives the telemetry and the spectrum as JSON, also as a WebSocket stream. Endpoints: see README.md.	本机上的程序无需令牌；其他任何地址都必须以 'Authorization: Bearer <令牌>' 发送令牌。该 API 可列出无线电设备、启动和停止接收机、设置模式、频率、采样率和增益，并以 JSON（也可通过 WebSocket 流）提供遥测数据和频谱。端点：见 README.md。
-Stop optimising	停止优化
-Optimise gain	优化增益
-Optimise gain: steps through the radio's gain range and measures the reception quality at each step (the mode's SNR while it is locked, else the signal-to-noise ratio of the spectrum around the channel, else the ADC level), then sets the lowest gain that is within 0.5 dB of the best quality and does not overload the ADC. Takes about 40 s and needs a signal. The AGC is paused and stays off.	优化增益：逐步扫描无线电设备的增益范围，并在每一步测量接收质量（模式锁定时用其 SNR，否则用信道周围频谱的信噪比，再否则用 ADC 电平），然后设置与最佳质量相差不超过 0.5 dB 且不使 ADC 过载的最低增益。约需 40 秒，并且需要有信号。AGC 会暂停并保持关闭。
 Undo gain	撤销增益
-Go back to the gain (and the AGC setting) from before the last optimisation	恢复到上次优化之前的增益（和 AGC 设置）
-Optimising gain %d/%d: %d dB ...	正在优化增益 %d/%d：%d dB ...
-Every gain step overloaded the ADC: the lowest gain was kept	每个增益步进都使 ADC 过载：保留了最低增益
-Gain optimised: %d dB (was %d dB)	增益已优化：%d dB（原为 %d dB）
-judged by the mode's SNR	依据模式的 SNR 判定
-judged by the SNR in the spectrum	依据频谱中的 SNR 判定
-judged by the ADC level	依据 ADC 电平判定
 Transmit...	发射...
 Send this mode's own signal through a radio that can transmit. Off until you start it; needs a licence or permission.	通过支持发射的无线电发送此模式自身的信号。在您启动之前保持关闭；需要许可证或许可。
 TRANSMITTING	正在发射
@@ -4834,11 +4824,9 @@ A discone is poor above 1.3 GHz.	盘锥天线在 1.3 GHz 以上效果差。
 A discone is poor below 25 MHz.	盘锥天线在 25 MHz 以下效果差。
 A discone is weak below 25 MHz: for FT8 add a long wire or a loop.	盘锥天线在 25 MHz 以下增益低：听 FT8 请加长导线天线或环形天线。
 A drag moves the view, a click tunes	拖动平移视图，点击调谐
-A file of the raw radio samples. Played back, it behaves like the radio at that moment, so any mode can decode it again.	原始无线电采样文件。回放时就像当时的电台，任何模式都能再次解码。
 A file with errors is never imported. Fix the lines above and try again.	有错误的文件不会被导入。请修复上方各行后重试。
 A fixed number of hertz added to what the radio is told, for a radio or converter that radiates a set amount off.	告知电台的频率上附加一个固定赫兹数，用于补偿有固定频偏的电台或变频器。
 A frame that fails its check is tried again with one wrong bit (or two in a row) corrected. More frames from weak stations; a repaired frame is marked [1 bit fixed]. Off by default: a few repaired frames could be wrong.	校验失败的帧会尝试纠正一位（或连续两位）错误后重试。能收到更多弱台帧；修复的帧会标注 [修复 1 位]。默认关闭：少数被修复的帧可能有误。
-A gate that keeps the sound muted until a signal is stronger than its level, so you do not hear hiss between transmissions.	门限：信号电平超过设定值前保持静音，这样在两段发射之间听不到噪声。
 A grid is 2 letters, 2 digits and optionally 2 letters (KO24 / KO24pq).	网格定位器由 2 个字母、2 位数字和可选的 2 个字母组成（KO24 / KO24pq）。
 A hit starts this far above the dynamic noise floor of its own channel.	命中须高出其自身信道的动态底噪这么多。
 A host:port address needs model 2 (rigctld), not this serial rig.	host:port 地址需要型号 2（rigctld），而不是此串口电台。
@@ -4870,7 +4858,6 @@ A radio controlled over CAT (an Icom IC-R8600, an IC-7300, a rigctld on the netw
 A radio on another computer or on the network: a PlutoSDR by IP, an rtl_tcp server, a SpyServer, an SDR++ server, SoapyRemote, a Hermes Lite 2 or a Red Pitaya	另一台电脑或网络上的电台：IP 连接的 PlutoSDR、rtl_tcp 服务器、SpyServer、SDR++ 服务器、SoapyRemote、Hermes Lite 2 或 Red Pitaya
 A radio on the network is not found by looking: add it under Setup wizard or the source list.	网络上的电台无法通过搜索发现：请在「设置向导」或源列表中添加。
 A radio with a GPSDO or a PPS input: pick that time source in the radio's settings; the samples then carry hardware time.	带 GPSDO 或 PPS 输入的电台：在该电台的设置中选择该时间源，采样即携带硬件时间。
-A ratio on a log scale: +3 dB is double the power, +10 dB is ten times, +20 dB a hundred times.	对数刻度上的比值：+3 dB 是功率两倍，+10 dB 是十倍，+20 dB 是一百倍。
 A receiver set to the wrong width finds nothing: leave it on Automatic unless the channel plan says otherwise.	带宽设置错误的接收机什么也找不到：除非信道规划另有要求，请保持「自动」。
 A recording is the usual way to use this link	使用此链路通常靠录音
 A regular 100 / 120 Hz impulse train (mains interference) is being ignored.	规则性的 100 / 120 Hz 脉冲串（市电干扰）正被忽略。
@@ -5546,7 +5533,6 @@ Carriers at most	载波上限
 Carriers followed at once##csm_nch	同时跟踪的载波数##csm_nch
 Carriers in the span (click: listen and show; double click or Tune: tune to it)	跨度内的载波（点击：收听并显示；双击或「调谐」：调谐过去）
 Carriers: no interferer found in the channel	载波：信道中未发现干扰
-Catches the radio waves. It matters more than the radio: a good antenna in the right place beats an expensive receiver.	捕捉无线电波。它比电台更重要：一副位置得当的好天线胜过昂贵的接收机。
 Category##adsbcat	类别##adsbcat
 Cc	抄送
 Cell	小区
@@ -5604,7 +5590,6 @@ Checking that the link answers from the internet ...	正在检查该链接是否
 Checks the directory, the web server on this computer and your public address, one after the other. Nothing is listed or changed.	依次检查目录、本机 Web 服务器和公网地址。不做任何列出或更改。
 Checks what this aircraft claims against what the receiver can measure. A low score is a hint, not proof: a shaded antenna, ducting or a faulty transponder look similar.	核对该飞机声称的值与接收机实测值。低分只是提示，不是证据：天线遮蔽、波导传播或故障应答机看起来都很相似。
 Checksum	校验和
-Checkup	体检
 Chile	智利
 Chip violations	码片违例
 Choose IC-R8600_usb_iq.spt (or spt_seq.json). OnAir converts it, checks its SHA-256 and keeps a copy in your OnAir folder.	选择 IC-R8600_usb_iq.spt（或 spt_seq.json）。OnAir 会转换它、校验 SHA-256，并在你的 OnAir 文件夹中保存一份副本。
@@ -5727,8 +5712,6 @@ Compare with	与…对比
 Compatible with my radio	与我的电台兼容
 Complete	完成
 Composite stereo	复合立体声
-Concepts	概念
-Concepts (glossary)	概念（术语表）
 Conferences	会议
 Connect a radio that can transmit (HackRF, PlutoSDR, LimeSDR, USRP, bladeRF)	连接能发射的电台（HackRF、PlutoSDR、LimeSDR、USRP、bladeRF）
 Connect on start	启动时连接
@@ -6056,7 +6039,6 @@ Draws a stored earlier spectrum faintly behind the live line and shades the sign
 Drift Hz/s	漂移 Hz/s
 Drift ppm	漂移 ppm
 Drift track (ppm over time)	漂移曲线（ppm 随时间）
-Driver	驱动
 Driver and permission notes for this computer	此电脑的驱动与权限说明
 Driver status	驱动状态
 Driver written from the work of Topol (in collaboration with AI, MIT) and Pieter Ibelings (ic-r8600-usb-iq, MIT).	驱动基于 Topol 的工作（与 AI 合作，MIT）和 Pieter Ibelings（ic-r8600-usb-iq，MIT）编写。
@@ -6660,26 +6642,21 @@ Hourly rate: the first full hour is still being counted	小时速率：第一个
 Hours:	小时数：
 Hover a line for the file names, the folder and the official source.	悬停某行可查看文件名、文件夹和官方来源。
 How far a crackle must stand over the noise floor to count. Lower finds weaker (more distant) strikes but also counts noise.	杂音必须高出底噪多少才算数。调低可发现更弱（更远）的闪电，但也会把噪声计入。
-How far a signal stands above the noise floor, in decibels (dB). Around 10 dB is usable; 20 dB or more is clean.	信号高出底噪多少，以分贝（dB）计。约 10 dB 可用；20 dB 以上很干净。
 How far the decoder got:	解码器进展到：
 How far the listening frequency is from the radio's centre frequency	收听频率与电台中心频率的距离
-How far the wanted signal is from the radio's centre frequency. OnAir often tunes a little off centre to avoid the spike at the centre.	所需信号与电台中心频率的距离。OnAir 经常稍微偏离中心调谐，以避开中心处的尖刺。
 How far under the noise floor the colours start: more lifts the noise into brighter colours (the floor is followed over about 2 s; double click: the look's value)	颜色从底噪下方多少开始：越大越多噪声被抬入亮色（底噪约 2 秒内跟随；双击：外观的值）
 How fast the max-hold line falls. 0 keeps it until reset.	最大保持线衰减多快。0 表示保持到重置。
-How information rides on the radio wave: AM changes its strength, FM changes its frequency, digital modes switch between set states.	信息如何搭载在无线电波上：AM 改变波的强度，FM 改变波的频率，数字模式在设定的状态间切换。
 How long each blank lasts after a click: as short as removes the click	每次咔嗒后消隐持续多久：以刚好消除咔嗒为准
 How long the .ts file is. One minute for a still picture unless you change it; the file's own length for a video. A stream has no length: it runs until you press Stop.	.ts 文件的长度。静态图片默认一分钟（可改）；视频为文件自身长度。流没有长度：一直运行到你按「停止」。
 How many audio tracks, each at the audio bitrate below.	音轨数量，每条使用下方的音频码率。
 How many balloons are followed at once (1: the dial channel only).	同时跟踪多少个气球（1：仅拨号信道）。
 How many dB the colours span from their start: a signal this far over the start is at the hot end (double click: the look's value)	颜色从起点跨越多少 dB：超出起点此值的信号位于热端（双击：外观的值）
 How many frames (200) and stations (300) are kept before the oldest leave. Larger lists suit a full day of monitoring; they use more memory.	保留多少帧（200）和电台（300），超出的最旧记录被淘汰。更大的列表适合全天监测；占用更多内存。
-How many measurements per second the radio sends. It sets how wide a piece of the spectrum you see at once: 2 million samples a second shows about 2 MHz.	电台每秒发送多少测量值。它决定你一次看到的频谱宽度：每秒 200 万个采样约显示 2 MHz。
 How many rows of the history stand in the landscape (beyond 512 they build up while the view is open)	横向放置多少行历史（超过 512 时会在视图打开期间累积）
 How many rows the lists keep before the oldest leave: standard is 100 packets, 150 nodes, 100 messages, 150 APRS stations, 200 LoRaWAN devices. Larger sizes use more memory and a little more CPU; Save results exports what is kept.	列表保留多少行，超出的最旧记录被淘汰：标准为 100 个数据包、150 个节点、100 条消息、150 个 APRS 电台、200 个 LoRaWAN 设备。更大的尺寸占用更多内存和稍多 CPU；「保存结果」导出当前保留的内容。
 How many transmissions the schedule makes, the first included. 0: until Stop is pressed.	定时计划发射多少次（含第一次）。0：直到按下「停止」。
 How much long transforms share with the one before. Auto keeps about 30 rows a second and limits 512k and 1M to 3/4. Less overlap: fewer rows a second and less CPU.	长变换与前一个共享多少。自动保持约每秒 30 行，并将 512k 和 1M 限制为 3/4。重叠越少：每秒行数越少，CPU 占用越低。
 How much spectrum the radio captures around the frequency. The standard bandwidth is the mode's own width; tick Custom to set any width you like (a decoder that searches for carriers then finds every one inside it). A wider capture needs a higher sample rate and more processor time; a limit here only warns.	电台在频率周围采集多宽的频谱。标准带宽为模式自身的宽度；勾选「自定义」可设置任意宽度（搜索载波的解码器会找到其中每一个）。更宽的采集需要更高采样率和更多处理器时间；这里的限制仅作警告。
-How much the radio amplifies before it measures. Too low: weak signals disappear. Too high: strong signals overload the radio and create false copies.	电台在测量前放大多少。太低：弱信号消失。太高：强信号使电台过载并产生假镜像。
 How often the live ground-station list is asked for while it is used (2 minutes at the least).	使用实时地面站列表时多久请求一次（至少 2 分钟）。
 How quickly Auto reacts (hold and settle times are divided by it). Overloads are always acted on at once.	自动增益反应多快（保持和稳定时间被它除）。过载总是立即处理。
 How the channel numbers are counted: NESDIS (GOES), EUMETSAT TD 16 table 11 (Meteosat), or none for Himawari (JMA publishes frequencies only). Auto uses GOES below 402.0 MHz and Meteosat from there up.	信道编号的计算方式：NESDIS（GOES）、EUMETSAT TD 16 表 11（Meteosat），Himawari 无（JMA 仅公布频率）。自动在 402.0 MHz 以下用 GOES，以上用 Meteosat。
@@ -6689,7 +6666,6 @@ How the tuned band is drawn over the spectrum and the waterfall.	调谐的频段
 How thick the spectrum line is drawn.	频谱线画多粗。
 How vivid the colours are, apart from the level range: 0 is grey, 100% the map as it is, 200% twice as saturated (double click: 100%)	颜色的鲜艳程度（与电平范围无关）：0 为灰色，100% 为原图，200% 为两倍饱和（双击：100%）
 How vivid the waterfall colours are, apart from the level range: 0 is grey, 1 the map as it is, 2 twice as saturated.	瀑布图颜色的鲜艳程度（与电平范围无关）：0 为灰色，1 为原图，2 为两倍饱和。
-How wide a slice around the frequency is used. A filter narrower than the signal loses it; much wider lets in noise and neighbours.	使用频率周围多宽的一段。滤波器比信号窄会丢失信号；宽太多则放进噪声和邻道。
 Huffman table incomplete: unknown codes show as ~. Put the table of the public ARRL PACTOR page (Annex, section 9) in a file and load it:	哈夫曼表不完整：未知代码显示为 ~。请把公开的 ARRL PACTOR 页面（附录第 9 节）中的表格放入文件并加载：
 Huffman table loaded	哈夫曼表已加载
 Humidity	湿度
@@ -6724,7 +6700,6 @@ IQ clip	IQ 片段
 IQ clip length (s)	IQ 片段长度（秒）
 IQ file	IQ 文件
 IQ instead of audio	IQ 代替音频
-IQ recording	IQ 录音
 IQ recording format	IQ 录音格式
 IQ recording only	仅 IQ 录音
 IQ recording only (framing not decoded)	仅 IQ 录音（帧结构不解码）
@@ -6781,7 +6756,6 @@ Imported %d settings	已导入 %d 项设置
 Imported as profile 	已导入为配置文件 
 Imported: 	已导入：
 In OBS Studio: Settings > Stream, Service "Custom..."	在 OBS Studio 中：设置 > 串流，服务选「Custom...」
-In OnAir, a mode is one kind of signal with its decoder: FM, DVB-T, ADS-B, FT8 and so on.	在 OnAir 中，模式是一种信号及其解码器：FM、DVB-T、ADS-B、FT8 等等。
 In Transmit, choose "Video generator" as the video source (or type this name as the video file). Start streaming here first: until then the transmitter sends null packets.	在「发射」中，把视频源选为「视频发生器」（或把这个名称作为视频文件输入）。请先在这里开始串流：在此之前发射机发送空包。
 In VLC on a receiving PC (multicast group)	在接收电脑的 VLC 中（组播组）
 In VLC on the receiving PC	在接收电脑的 VLC 中
@@ -7592,20 +7566,6 @@ None yet: a thermal is a glider circling and climbing. They also show on the FLA
 None: warnings are kept from the NAVTEX messages decoded, until cancelled or expired.	无：警告来自已解码的 NAVTEX 消息，直到取消或过期。
 Normal range %.0f km (%zu samples), ducting beyond %.0f km, farthest ever %.0f km	正常范围 %.0f km（%zu 个样本），%.0f km 外为波导传播，历史最远 %.0f km
 Normal, 12 kHz	正常，12 kHz
-Normal: 406 MHz beacons are rare, mostly tests and exercises.	正常：406 MHz 信标很少见，多为测试和演练。
-Normal: DSC calls can be many minutes apart.	正常：DSC calls 可能间隔很多分钟。
-Normal: NAVTEX is broadcast in scheduled slots, several hours apart per station.	正常：NAVTEX 在预定时段广播，各台站间隔数小时。
-Normal: aircraft send only when nearby; gaps of minutes are normal.	正常：飞机仅在附近时发送；间隔几分钟很正常。
-Normal: charts follow a broadcast schedule; nothing is sent between them.	正常：图按广播时间表下发；之间不会发送任何内容。
-Normal: gliders fly by day and in season.	正常：滑翔机白天飞行且有季节性。
-Normal: most sites launch near 11:15 and 23:15 UTC.	正常：大多数站点在 UTC 11:15 和 23:15 附近施放。
-Normal: nodes send seconds to hours apart.	正常：节点发送间隔从几秒到几小时。
-Normal: pagers can be quiet for minutes between messages.	正常：寻呼机在消息之间可能安静数分钟。
-Normal: selective calls are sporadic.	正常：选呼是零星的。
-Normal: sensors send every 30 s to a few minutes.	正常：传感器每 30 秒到几分钟发送一次。
-Normal: tones are heard only when someone transmits.	正常：只在有人发射时才能听到音调。
-Normal: traffic comes and goes with the band; low frequencies work best at night.	正常：业务量随频段起伏；低频段夜间效果最好。
-Normal: without ships in range there is nothing to hear.	正常：范围内没有船只就没什么可听。
 North = 0°	北 = 0°
 Norway	挪威
 Not a picture, video or sound: 	不是图片、视频或声音：
@@ -7645,7 +7605,6 @@ Nothing is sent unless this is armed. Without a licence or outside the amateur b
 Nothing is sent unless this is armed. Without a licence, outside the amateur bands or outside your country's plan OnAir warns you and still sends: you are responsible. Disarmed again when you halt or the watchdog fires.	未预备前不会发送任何内容。无执照、在业余频段之外或在你国家的规划之外时，OnAir 会警告但仍会发送：你须自行负责。停止或看门狗触发时会自动解除预备。
 Nothing is written to the recording while the squelch holds the sound off.	静噪关闭声音期间不会写入录音。
 Nothing matches	无匹配
-Nothing matches "%s"	没有匹配「%s」
 Nothing matches. Try another word, e.g. colour, update, audio.	无匹配。换个词试试，例如颜色、更新、音频。
 Nothing measured yet: leave ALE running on a few channels (soundings come every half hour or so).	尚无测量：让 ALE 在几个信道上运行（探测约每半小时一次）。
 Nothing more to turn down. Try a narrower mode or close other programs.	没有可再降低的了。试试更窄的模式或关闭其他程序。
@@ -7796,7 +7755,6 @@ Open Repeater API key	Open Repeater API 密钥
 Open Zadig	打开 Zadig
 Open a scanner	打开扫描器
 Open backup ...	打开备份……
-Open by itself when nothing decodes	没有解码时自动打开
 Open download page	打开下载页面
 Open file...	打开文件……
 Open folder##picsave	打开文件夹##picsave
@@ -7904,7 +7862,6 @@ Park azimuth	归位方位角
 Park elevation	归位仰角
 Parks on the Air, Summits on the Air, WWFF and IOTA. While an activation runs, every logged QSO carries your reference (MY_SIG, MY_POTA_REF ...). A station picked from a POTA or SOTA spot gets its reference in the log too.	Parks on the Air、Summits on the Air、WWFF 和 IOTA。激活期间，每条记录的 QSO 都带上你的参考（MY_SIG、MY_POTA_REF …）。从 POTA 或 SOTA 通报选择的台站，其参考也会记入日志。
 Partial	部分
-Parts per million: how far the radio's clock is off. 1 ppm at 100 MHz is 100 Hz. Cheap radios can be off by 20 to 50 ppm; a TCXO radio by 1 or less.	百万分率：电台时钟的偏差。100 MHz 下 1 ppm 是 100 Hz。廉价电台可偏 20 至 50 ppm；TCXO 电台 1 ppm 或更低。
 Pass on the floods and the direct packets routed through this node, as a MeshCore repeater does. Off by default: it transmits for others, so mind the duty cycle	像 MeshCore 中继那样转发泛洪和经此节点路由的数据包。默认关闭：它会为他人发射，请注意占空比。
 Pass reports	过境报告
 Pass reports##metpass	过境报告##metpass
@@ -8436,7 +8393,6 @@ Run census	运行普查
 Run decoder check	运行译码器检查
 Run setup again	重新运行设置
 Run the evaluation	运行评估
-Run the setup again	再次运行设置
 Runs OnAir's own receiver on the signal above (with the impairments set here) and reports whether it decodes. The signal is played from a temporary file; no radio is used.	用上方信号（连同此处设置的失真）运行 OnAir 自己的接收机并报告是否解码。信号从临时文件播放；不使用电台。
 Runs the application from the carousel with a subset of MHEG-5. Tested with synthetic carousels only, not with a real UK broadcast.	以 MHEG-5 子集从轮播运行应用。仅用合成轮播测试过，未用真实英国广播测试。
 Runs the lab on many made-up signals (FSK, GMSK, OOK, PSK with line codes, scramblers, preambles, CRCs, noise and offsets) and counts how often each stage gets the truth back.	在许多虚构信号（FSK、GMSK、OOK、带线路码的 PSK、扰码器、前导码、CRC、噪声和偏移）上运行实验室，并统计每个阶段找回真值的频率。
@@ -8458,7 +8414,6 @@ SITOR-A	SITOR-A
 SITOR-A / AMTOR (ARQ) links are monitored too: both stations, repeats dropped. Tested on simulated signals.	SITOR-A / AMTOR（ARQ）链路同样受监控：两个台站，重复部分去除。在模拟信号上测试。
 SNR (dB)	SNR（dB）
 SNR (noise)	SNR（噪声）
-SNR (signal-to-noise ratio)	SNR（信噪比）
 SNR from the continual pilots (dB)	来自连续导频的 SNR（dB）
 SNR median / best	SNR 中值 / 最佳
 SNR of each balloon in 3 kHz. Horus Binary decodes down to about -6 dB, RTTY 100 Bd to about 0 dB.	每支气球在 3 kHz 中的 SNR。Horus Binary 可解到约 -6 dB，RTTY 100 Bd 约 0 dB。
@@ -8589,7 +8544,6 @@ Scramble	扰码
 Scrambler	扰码器
 Sea, land, cloud	海、陆、云
 Seam	接缝
-Search (for example gain)	搜索（例如 gain）
 Search all settings	搜索所有设置
 Search artist, title, station	搜索艺人、标题、电台
 Search callsign, hex, reg, type	搜索呼号、十六进制、注册号、类型
@@ -8806,7 +8760,6 @@ Sign out##badges	退出登录##badges
 Sign-in cancelled.	登录已取消。
 Signal Lab	信号实验室
 Signal Lab...	信号实验室……
-Signal and noise floor	信号与噪声底
 Signal at %s	%s 处的信号
 Signal detected	检测到信号
 Signal number	信号编号
@@ -9341,14 +9294,12 @@ The network radio's stream was down (a reconnect): those samples never reached O
 The newest clips are kept; older ones are deleted automatically. A starred clip is always kept.	保留最新片段；较旧的自动删除。加星的片段永远保留。
 The newest phase steps of the first carriers (one digit per symbol, 0 to 3 = steps of 90 degrees in D-QPSK):	前几个载波最新的相位步进（每个符号一个数字，0 至 3 = D-QPSK 中 90 度步进）：
 The noise floor is %.1f dB above the ADC's own noise (%.1f dBFS per bin). Below about %.0f dB more gain buys sensitivity; far above it, gain only costs headroom.	噪声底比 ADC 自身噪声高 %.1f dB（每 bin %.1f dBFS）。低于约 %.0f dB 时加增益可换灵敏度；远高于它时增益只损失余量。
-The noise floor is the grainy hiss everywhere in the spectrum. A signal is anything that stands out above it.	噪声底就是频谱上颗粒状的嘶声。信号是任何突出于其上的东西。
 The noise floor stays put when the FFT size changes. Off: dB per bin.	FFT 大小改变时噪声底保持不变。关：按每 bin 计 dB。
 The offset includes your receiver's own clock error. A GPS-locked or calibrated radio gives the tightest match; with an uncalibrated radio keep the allowance wide or rely on the key-up transient, pilot and spurs.	偏移包含你接收机自身的时钟误差。GPS 锁定或校准过的电台匹配最紧；未校准时保持容限放宽，或依靠按键瞬态、导频和杂散。
 The packet ID of the first audio track; further tracks follow it.	第一条音轨的包 ID；后续音轨紧随其后。
 The packet ID of the video stream.	视频流的包 ID。
 The packet IDs of the PMT, the video and the audio. Automatic gives one programme with the usual PIDs (PMT 0x1000, video 0x100, audio 0x101). Set them yourself to test a receiver's handling of specific PIDs.	PMT、视频和音频的包 ID。自动给出一个节目，使用常用 PID（PMT 0x1000，视频 0x100，音频 0x101）。自行设置可测试接收机对特定 PID 的处理。
 The page the teletext view opens on.	图文电视视图打开时显示的页。
-The part of OnAir that turns a received signal back into sound, pictures, text or positions. Each mode has its own.	OnAir 中把接收到的信号还原成声音、图像、文本或位置的部分。每个模式都有自己的译码器。
 The passband touches the edge of the recorded band.	通带触及录音频段的边缘。
 The passphrase needs at least 8 characters.	口令至少需要 8 个字符。
 The password and tokens are stored in the integrations folder of your data folder (readable by you only). They are never put into a log, a message or this window. Nothing is sent to the OnAir map by this window.	密码和令牌保存在数据文件夹的 integrations 文件夹中（仅你可读）。它们绝不会写入日志、消息或此窗口。此窗口不会向 OnAir 地图发送任何内容。
@@ -9428,13 +9379,11 @@ The slicer thresholds follow the signal by themselves; nothing to write.	切片�
 The small antenna that came with the radio	电台附赠的小天线
 The small whip is poor above 1 GHz.	小鞭天线在 1 GHz 以上效果差。
 The small whip is poor on short wave.	小鞭天线在短波效果差。
-The software that lets the computer talk to the radio. On Windows it is usually WinUSB, installed with Zadig; on Linux, udev rules give your account access.	让计算机与电台通信的软件。Windows 上通常是 Zadig 安装的 WinUSB；Linux 上用 udev 规则授予账号访问权限。
 The sound card the rig's audio or IQ comes in on (the rig's USB audio, a VAC or a line input). None: CAT control only, silence as IQ.	电台音频或 IQ 进入所用的声卡（电台 USB 声卡、虚拟声卡或线路输入）。无：仅 CAT 控制，IQ 为静音。
 The sound file replaces the camera's microphone.	声音文件代替摄像头麦克风。
 The sound input to use. It is opened only when you press Start.	要使用的声音输入。仅在你按「开始」时打开。
 The source has no receiver yet.	该信号源还没有接收机。
 The speakers could not be opened.	扬声器无法打开。
-The spectrum is a live graph of signal strength across frequency. The waterfall stacks those graphs over time, so steady and short signals look different.	频谱是信号强度随频率变化的实时图。瀑布图把这些图按时间堆叠，因此稳定信号和短信号看起来不同。
 The spectrum scanner and the general receiver. Nothing is hidden.	频谱扫描器和通用接收机。没有任何隐藏。
 The speech engine failed: 	语音引擎失败：
 The speech model could not be loaded.	语音模型无法加载。
@@ -9489,7 +9438,6 @@ The width is measured from the spectrum of the channel (7.56 MHz of signal on an
 The width of the channel around the dial that the analyser looks at; it takes the signal nearest the dial.\nThe standard is 200 kHz. Tick Custom to make it narrower by hand and isolate one signal, or wider.	分析仪查看的刻度周围信道宽度；取离刻度最近的信号。\n标准为 200 kHz。勾选「自定义」可手动收窄以隔离单个信号，或加宽。
 The wind the sonde measured on the way up, the fall rate fitted to the descent, a Kalman filter on the drift near the ground,\nthe terrain and (opt-in) a wind forecast, with an uncertainty ellipse. Off: the 3.9 estimate (constant drift, sea-level ground).	探空仪上升途中测得的风、拟合到下降段的下落率、对近地面漂移的卡尔曼滤波，\n地形和（可选）风预报，并给出不确定椭圆。关闭：使用 3.9 估计（恒定漂移、海平面地面）。
 The window of the display transforms. Hann: the usual. Blackman-Harris and Nuttall: less leakage beside strong signals, slightly wider bins. Flat top: true levels of tones, wide bins. Rectangular: the narrowest bins, the most leakage.	显示变换的窗函数。Hann：常用。Blackman-Harris 和 Nuttall：强信号旁泄漏更少，bin 略宽。Flat top：音调真实电平，bin 宽。Rectangular：bin 最窄，泄漏最多。
-The words you meet on a radio, in plain language. Type to search.	你在电台上遇到的词，用平实语言解释。输入即可搜索。
 The world map with the chosen satellites' orbits, footprints and day and night	世界地图，显示所选卫星的轨道、覆盖区和昼夜
 The zoom transform asks for about four bins per pixel of the view at most this many. Lower saves CPU on very wide windows.	缩放变换要求视图每像素约 4 个 bin，上限为此值。调低可在很宽的窗口上节省 CPU。
 Their report	对方报告
@@ -9926,7 +9874,6 @@ What the public list shows. List or remove the radio with the button under the l
 What the setup does	初始设置的作用
 What this receiver has actually heard, kept in a local file (30 days, 4 MB) and never uploaded: FT8 / FT4 / WSPR stations with a locator and beacons with a known place. 'Not heard' only means something on bands you were listening to.	此接收机实际收到的内容，保存在本地文件中（30 天，4 MB），绝不上传：带网格定位的 FT8 / FT4 / WSPR 台站和已知位置的信标。「未听到」仅指在你收听的频段上没有听到。
 What to do about the radio's own spike in the middle of the spectrum	如何处理电台自身在频谱中央的尖峰
-What works, and what would make reception better.	哪些有效，以及什么能让接收更好。
 What your CQ says: CQ DX asks for distant stations only, CQ POTA for park hunters ...	你的 CQ 含义：CQ DX 只呼叫远端台站，CQ POTA 面向公园猎手……
 What your decodes show: who hears you, antenna pattern, APRS health, talkgroup busy hours, trunk load, automatic pages, overdue broadcasts	你的解码显示的内容：谁听到了你、天线方向图、APRS 健康状况、通话组繁忙时段、集群负载、自动寻呼、逾期广播
 Wheel notches per step	每步滚轮格数
@@ -10321,7 +10268,6 @@ crosses: ideal points, dots: symbols after carrier recovery	十字：理想点�
 current	当前
 cut off	切断
 cutting about %.0f Hz	削减约 %.0f Hz
-dB (decibel)	dB（分贝）
 dBm = dBFS +	dBm = dBFS +
 daily average	日均值
 dark ship: silent for (minutes)	幽灵船：静默（分钟）
@@ -10860,7 +10806,6 @@ power	功率
 power (dBFS/Hz)	功率（dBFS/Hz）
 power (dBm/Hz)	功率（dBm/Hz）
 power (dBm/bin)	功率（dBm/bin）
-ppm (frequency error)	ppm（频率误差）
 preamble	前导码
 prefixes	前缀
 present	存在

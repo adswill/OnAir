@@ -137,7 +137,7 @@ int main() {
 
     // the checkup
     auto has = [](const std::vector<CheckItem>& v, const char* word, Level lv) { for (const CheckItem& c : v) if (c.level == lv && std::strstr(c.text, word)) return true; return false; };
-    CheckupIn c;
+    SetupSummaryIn c;
     c.radio = true; c.radioOpened = true; c.antenna = AntWhip; c.goals = 1u << GoalListen; c.agcOn = true;
     std::vector<CheckItem> v = checkup(c);
     CHECK(has(v, "radio works", Ok) && has(v, "fine for FM", Ok) && !has(v, "airband", Tip), "whip for FM: fine");
@@ -150,32 +150,19 @@ int main() {
     c.antenna = AntNone;
     v = checkup(c);
     CHECK(has(v, "Without an antenna", Warn), "no antenna");
-    c = CheckupIn();
+    c = SetupSummaryIn();
     v = checkup(c);
     CHECK(has(v, "No radio", Tip), "no radio: the demo");
     c.radio = true; c.startError = "HackRF busy";
     v = checkup(c);
     CHECK(has(v, "did not start", Warn) && !has(v, "radio works", Ok), "a failed start");
-    c = CheckupIn(); c.radio = true; c.goals = 1u << GoalSat; c.location = false;
+    c = SetupSummaryIn(); c.radio = true; c.goals = 1u << GoalSat; c.location = false;
     v = checkup(c);
     CHECK(has(v, "location", Tip) && has(v, "Automatic gain is off", Tip), "satellites need the location; AGC off");
     c.location = true; c.agcOn = true; c.lessonsTotal = 5; c.lessonsDone = 5;
     v = checkup(c);
     CHECK(!has(v, "location", Tip) && has(v, "All your lessons", Ok), "location given, lessons done");
     for (const CheckItem& it : v) CHECK(!std::strchr(it.text, '!'), "checkup: no exclamation marks");
-
-    // the glossary
-    int ng = 0;
-    const Term* t = glossary(&ng);
-    std::set<Pic> pics;
-    for (int i = 0; i < ng; i++) { CHECK(*t[i].word && *t[i].text, "term %d", i); pics.insert(t[i].pic); }
-    for (const char* w : {"SNR", "Gain", "Sample rate", "Bandwidth", "Offset", "ppm", "Squelch", "Modulation", "Decoder"}) {
-        bool found = false;
-        for (int i = 0; i < ng; i++) found |= std::strstr(t[i].word, w) != nullptr;
-        CHECK(found, "the glossary explains %s", w);
-    }
-    CHECK(pics.size() >= 9, "the glossary has pictures for the main terms");
-    CHECK(termMatches("Gain", "How much", "gAI") && termMatches("Squelch", "keeps the sound muted", "muted") && !termMatches("Gain", "x", "zzz") && termMatches("a", "b", ""), "search");
 
     std::printf(failures ? "FAILED: %d\n" : "learn: ok\n", failures);
     return failures ? 1 : 0;

@@ -929,23 +929,13 @@ remind %.0f min before	%.0f 分前に通知
 saved	保存しました
 searching for Red Pitaya boards…	Red Pitaya ボードを検索中…
 Copy token	トークンをコピー
-Every gain step overloaded the ADC: the lowest gain was kept	どのゲイン段階でも ADC が過負荷になったため、最小のゲインを維持しました
-Gain optimised: %d dB (was %d dB)	ゲインを最適化しました: %d dB (以前は %d dB)
-Go back to the gain (and the AGC setting) from before the last optimisation	直前の最適化より前のゲイン (と AGC の設定) に戻します
 Let other computers connect (LAN, needs the token)	他のコンピューターからの接続を許可 (LAN、トークンが必要)
 Let scripts and other programs control this receiver	スクリプトや他のプログラムがこの受信機を制御できるようにする
 New token	新しいトークン
-Optimise gain	ゲインを最適化
-Optimise gain: steps through the radio's gain range and measures the reception quality at each step (the mode's SNR while it is locked, else the signal-to-noise ratio of the spectrum around the channel, else the ADC level), then sets the lowest gain that is within 0.5 dB of the best quality and does not overload the ADC. Takes about 40 s and needs a signal. The AGC is paused and stays off.	ゲインを最適化: 無線機のゲイン範囲を段階的に変えながら各段階の受信品質を測定します (ロック中はモードの SNR、そうでなければチャンネル周辺のスペクトラムの信号対雑音比、それもなければ ADC レベル)。その後、最良の品質から 0.5 dB 以内で ADC を過負荷にしない最小のゲインを設定します。約 40 秒かかり、信号が必要です。AGC は一時停止し、オフのままになります。
-Optimising gain %d/%d: %d dB ...	ゲインを最適化中 %d/%d: %d dB ...
 Programs on this computer need no token; any other address must send it as 'Authorization: Bearer <token>'. The API lists the radios, starts and stops the receiver, sets mode, frequency, sample rate and gain, and gives the telemetry and the spectrum as JSON, also as a WebSocket stream. Endpoints: see README.md.	このコンピューター上のプログラムにはトークンは不要です。それ以外のアドレスからは 'Authorization: Bearer <token>' として送信する必要があります。この API では、無線機の一覧、受信機の開始と停止、モード・周波数・サンプルレート・ゲインの設定ができ、テレメトリとスペクトラムを JSON で (WebSocket ストリームでも) 取得できます。エンドポイントは README.md を参照してください。
 Remote control API (HTTP and WebSocket)	リモート制御 API (HTTP と WebSocket)
-Stop optimising	最適化を停止
 Token	トークン
 Undo gain	ゲインを元に戻す
-judged by the ADC level	ADC レベルで判定
-judged by the SNR in the spectrum	スペクトラムの SNR で判定
-judged by the mode's SNR	モードの SNR で判定
 listening on %s port %d, %d HTTP and %d WebSocket client(s), %d requests, %d refused	%s ポート %d で待ち受け中、HTTP クライアント %d 件、WebSocket クライアント %d 件、リクエスト %d 件、拒否 %d 件
 
 #  transmit (RX / TX switch, Transmit panel)

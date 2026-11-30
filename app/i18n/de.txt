@@ -936,17 +936,7 @@ New token	Neues Token
 Copy token	Token kopieren
 listening on %s port %d, %d HTTP and %d WebSocket client(s), %d requests, %d refused	hört auf %s, Port %d, %d HTTP- und %d WebSocket-Client(s), %d Anfragen, %d abgelehnt
 Programs on this computer need no token; any other address must send it as 'Authorization: Bearer <token>'. The API lists the radios, starts and stops the receiver, sets mode, frequency, sample rate and gain, and gives the telemetry and the spectrum as JSON, also as a WebSocket stream. Endpoints: see README.md.	Programme auf diesem Computer brauchen kein Token; jede andere Adresse muss es als 'Authorization: Bearer <Token>' senden. Die API listet die Funkgeräte auf, startet und stoppt den Empfänger, stellt Modus, Frequenz, Abtastrate und Verstärkung ein und liefert Telemetrie und Spektrum als JSON, auch als WebSocket-Strom. Endpunkte: siehe README.md.
-Stop optimising	Optimieren beenden
-Optimise gain	Verstärkung optimieren
-Optimise gain: steps through the radio's gain range and measures the reception quality at each step (the mode's SNR while it is locked, else the signal-to-noise ratio of the spectrum around the channel, else the ADC level), then sets the lowest gain that is within 0.5 dB of the best quality and does not overload the ADC. Takes about 40 s and needs a signal. The AGC is paused and stays off.	Verstärkung optimieren: durchläuft den Verstärkungsbereich des Funkgeräts und misst bei jedem Schritt die Empfangsqualität (das SNR des Modus, solange er eingerastet ist, sonst das Signal-Rausch-Verhältnis des Spektrums um den Kanal, sonst den ADC-Pegel). Danach wird die niedrigste Verstärkung gesetzt, die höchstens 0,5 dB unter der besten Qualität liegt und den ADC nicht übersteuert. Dauert etwa 40 s und braucht ein Signal. Die AGC wird angehalten und bleibt aus.
 Undo gain	Verstärkung zurücksetzen
-Go back to the gain (and the AGC setting) from before the last optimisation	Zur Verstärkung (und AGC-Einstellung) vor der letzten Optimierung zurückkehren
-Optimising gain %d/%d: %d dB ...	Verstärkung wird optimiert %d/%d: %d dB ...
-Every gain step overloaded the ADC: the lowest gain was kept	Jeder Verstärkungsschritt hat den ADC übersteuert: die niedrigste Verstärkung wurde beibehalten
-Gain optimised: %d dB (was %d dB)	Verstärkung optimiert: %d dB (vorher %d dB)
-judged by the mode's SNR	bewertet nach dem SNR des Modus
-judged by the SNR in the spectrum	bewertet nach dem SNR im Spektrum
-judged by the ADC level	bewertet nach dem ADC-Pegel
 
 #  transmit (View > Transmit)
 Transmit...	Senden...

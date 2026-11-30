@@ -415,7 +415,7 @@ inline unsigned goalBitsFor(unsigned bits) {
 // ---- the antenna screen: what the chosen antenna means for the ticked interests (the lines of the checkup, without the radio and gain lines) ----
 struct AntennaTip { learn::Level level; const char* text; };   // text is N_()
 inline std::vector<AntennaTip> antennaTips(int antenna, unsigned interestBits) {
-    learn::CheckupIn in;
+    learn::SetupSummaryIn in;
     in.radio = true; in.radioOpened = true; in.agcOn = true; in.location = true;
     in.antenna = std::max(0, std::min((int)learn::AntCount - 1, antenna));
     in.goals = goalBitsFor(interestBits);

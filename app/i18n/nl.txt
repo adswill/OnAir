@@ -929,23 +929,13 @@ remind %.0f min before	herinner %.0f min van tevoren
 saved	opgeslagen
 searching for Red Pitaya boards…	zoeken naar Red Pitaya-borden…
 Copy token	Token kopiëren
-Every gain step overloaded the ADC: the lowest gain was kept	Elke versterkingsstap overbelastte de ADC: de laagste versterking is aangehouden
-Gain optimised: %d dB (was %d dB)	Versterking geoptimaliseerd: %d dB (was %d dB)
-Go back to the gain (and the AGC setting) from before the last optimisation	Terug naar de versterking (en de AGC-instelling) van vóór de laatste optimalisatie
 Let other computers connect (LAN, needs the token)	Andere computers laten verbinden (LAN, token vereist)
 Let scripts and other programs control this receiver	Scripts en andere programma's deze ontvanger laten bedienen
 New token	Nieuw token
-Optimise gain	Versterking optimaliseren
-Optimise gain: steps through the radio's gain range and measures the reception quality at each step (the mode's SNR while it is locked, else the signal-to-noise ratio of the spectrum around the channel, else the ADC level), then sets the lowest gain that is within 0.5 dB of the best quality and does not overload the ADC. Takes about 40 s and needs a signal. The AGC is paused and stays off.	Versterking optimaliseren: loopt het versterkingsbereik van de radio door en meet bij elke stap de ontvangstkwaliteit (de SNR van de modus zolang die vergrendeld is, anders de signaal-ruisverhouding van het spectrum rond het kanaal, anders het ADC-niveau) en stelt dan de laagste versterking in die binnen 0.5 dB van de beste kwaliteit ligt en de ADC niet overbelast. Duurt ongeveer 40 s en vereist een signaal. De AGC wordt gepauzeerd en blijft uit.
-Optimising gain %d/%d: %d dB ...	Versterking optimaliseren %d/%d: %d dB ...
 Programs on this computer need no token; any other address must send it as 'Authorization: Bearer <token>'. The API lists the radios, starts and stops the receiver, sets mode, frequency, sample rate and gain, and gives the telemetry and the spectrum as JSON, also as a WebSocket stream. Endpoints: see README.md.	Programma's op deze computer hebben geen token nodig; elk ander adres moet het meesturen als 'Authorization: Bearer <token>'. De API toont de radio's, start en stopt de ontvanger, stelt modus, frequentie, samplefrequentie en versterking in en levert de telemetrie en het spectrum als JSON, ook als WebSocket-stream. Endpoints: zie README.md.
 Remote control API (HTTP and WebSocket)	API voor afstandsbediening (HTTP en WebSocket)
-Stop optimising	Optimaliseren stoppen
 Token	Token
 Undo gain	Versterking ongedaan maken
-judged by the ADC level	beoordeeld op het ADC-niveau
-judged by the SNR in the spectrum	beoordeeld op de SNR in het spectrum
-judged by the mode's SNR	beoordeeld op de SNR van de modus
 listening on %s port %d, %d HTTP and %d WebSocket client(s), %d requests, %d refused	luistert op %s poort %d, %d HTTP- en %d WebSocket-client(s), %d verzoeken, %d geweigerd
 
 #  transmit (RX / TX switch, Transmit panel)

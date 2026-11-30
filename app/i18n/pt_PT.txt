@@ -917,19 +917,9 @@ listening on %s port %d, %d HTTP and %d WebSocket client(s), %d requests, %d ref
 -	-
 8 MHz	8 MHz
 MHz	MHz
-Every gain step overloaded the ADC: the lowest gain was kept	Cada passo de ganho sobrecarregou o ADC: foi mantido o ganho mais baixo
-Gain optimised: %d dB (was %d dB)	Ganho otimizado: %d dB (era %d dB)
-Go back to the gain (and the AGC setting) from before the last optimisation	Voltar ao ganho (e à definição do AGC) de antes da última otimização
 OnAir still asks the radio for it, but the radio or its driver may not reach this frequency, or the signal may be weak or absent.	O OnAir continua a pedi-la ao rádio, mas o rádio ou o seu controlador pode não alcançar esta frequência, ou o sinal pode ser fraco ou inexistente.
-Optimise gain	Otimizar ganho
-Optimise gain: steps through the radio's gain range and measures the reception quality at each step (the mode's SNR while it is locked, else the signal-to-noise ratio of the spectrum around the channel, else the ADC level), then sets the lowest gain that is within 0.5 dB of the best quality and does not overload the ADC. Takes about 40 s and needs a signal. The AGC is paused and stays off.	Otimizar ganho: percorre a gama de ganho do rádio e mede a qualidade de receção em cada passo (o SNR do modo enquanto está sincronizado, senão a relação sinal-ruído do espetro em redor do canal, senão o nível do ADC), e define depois o ganho mais baixo que fique a 0,5 dB da melhor qualidade e não sobrecarregue o ADC. Demora cerca de 40 s e precisa de um sinal. O AGC é pausado e fica desligado.
-Optimising gain %d/%d: %d dB ...	A otimizar o ganho %d/%d: %d dB ...
-Stop optimising	Parar otimização
 This frequency is outside what this radio is specified for	Esta frequência está fora do que este rádio especifica
 Undo gain	Anular ganho
-judged by the ADC level	avaliado pelo nível do ADC
-judged by the SNR in the spectrum	avaliado pelo SNR no espetro
-judged by the mode's SNR	avaliado pelo SNR do modo
 
 #  transmit (RX / TX switch, Transmit panel)
 Transmit...	Transmitir...
