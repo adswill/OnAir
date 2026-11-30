@@ -2,6 +2,8 @@
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
 #include "dect2/scan/learnwire.h"
+#include <cmath>
+#include <cstdio>
 #include <fstream>
 
 namespace dect2 {
@@ -10,6 +12,13 @@ namespace scan {
 namespace {
 std::string at(const std::string& dir, const std::string& file) { return dir.empty() ? file : dir + "/" + file; }
 }  // namespace
+
+std::string learnLocationKey(bool positionSet, double lat, double lon, int region) {
+    char buf[48];
+    if (positionSet && std::isfinite(lat) && std::isfinite(lon)) std::snprintf(buf, sizeof buf, "%.2f_%.2f", lat, lon);
+    else std::snprintf(buf, sizeof buf, "region%d", region);
+    return buf;
+}
 
 bool ScanLearn::save(const std::string& dir, const std::string& location, const std::string& serial) const {
     std::ofstream a(at(dir, Learn::fileName(location, serial)));

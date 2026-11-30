@@ -66,15 +66,21 @@ struct St {
     dect2::scan::LockoutBook locks;        // frequencies the user locked out (perm)
     dect2::scan::PriorityClock prio;       // the Lists tab's priority channel: visited between two ranges, every prio.everySec() seconds
     FreqRange prioRange;
-    dect2::scan::SpurDb spurs;             // learned steady carriers, drawn as ticks on the spectrum
+    dect2::scan::SpurDb viewSpurs;         // the Hunt tab's copy of learn.spurs, taken under learnMu in view()
     std::vector<std::shared_ptr<dect2::scan::SpectrumTrace>> traces;   // one per range, kept after the hunt; the Hunt tab draws them
     dect2::scan::ScanLearn learn;          // the hunt's learning: noise model, activity, steady carriers (ticks), lockouts; saved per location and radio
     std::mutex learnMu;                    // guards learn between the worker and the UI
     dect2::scan::OpenHit hit;              // the hit the radio is parked on: its log row, open until the hold ends
     bool hitRec = false;                   // this hit started the audio recording (stop it when the hit ends)
+    std::string locKey;                    // the learned state's location key, taken at start so save() writes the same file
 } S;
 
-const char* const kLearnLocation = "site";   // the file key of the learned state (per location, see scan/learnwire.h)
+// the file key of the learned state: the receiver position, else the region setting (see scan/learnwire.h)
+std::string learnLocation() {
+    double lat = 0, lon = 0;
+    receiverLocation(lat, lon);
+    return dect2::scan::learnLocationKey(receiverLocationSet(), lat, lon, plat::prefs().getI("setupRegion", 0));
+}
 
 void join() { if (S.th.joinable() && !S.working.load()) S.th.join(); }
 
@@ -190,7 +196,7 @@ bool start(App& a, const std::vector<FreqRange>& rs, int target, double bwKhz) {
         S.unknowns.push_back(u);
     };
     S.cfg.learn = &S.learn; S.cfg.learnMu = &S.learnMu; S.cfg.epochS = (double)std::time(nullptr);
-    { std::lock_guard<std::mutex> g(S.learnMu); S.learn.learn.clear(); S.learn.spurs.clear(); S.learn.load(plat::dataDir(), kLearnLocation, radioKeyOf(S.dev)); }
+    { std::lock_guard<std::mutex> g(S.learnMu); S.locKey = learnLocation(); S.learn.learn.clear(); S.learn.spurs.clear(); S.learn.load(plat::dataDir(), S.locKey, radioKeyOf(S.dev)); }
     S.ranges = rs; S.cur = 0; S.held = S.skip = false; S.passes = 0; S.learned = 0; S.startedAt = glfwGetTime();
     S.hopsPerSec = huntSetup(r, *huntTarget(S.cfg.target), S.bwKhz * 1e3, S.radio).hopsPerSec;
     S.note.clear(); S.haveLock = false;
@@ -214,12 +220,14 @@ HuntView view(const App& a) {
     v.freqHz = S.ho.freqHz(); v.mode = S.ho.mode();
     v.hangSec = S.ho.hangSec; v.hangEnd = S.hangEnd; v.held = S.held;
     v.hopsPerSec = S.hopsPerSec; v.elapsedSec = v.active ? glfwGetTime() - S.startedAt : 0;
-    v.passes = S.passes.load(); v.spursSkipped = (int)S.spurs.spurs().size() + S.learned.load();
-    v.ranges = S.ranges; v.book = &S.book; v.spurs = &S.spurs; v.note = S.note;
     for (const auto& t : S.traces) v.traces.push_back(t);
     if (v.active && !S.traces.empty()) { const double r = S.traces[(size_t)S.cur % S.traces.size()]->hopsPerSec(); if (r > 0) v.hopsPerSec = r; }
-    v.passes = S.passes.load(); v.spursSkipped = (int)S.learn.spurs.spurs().size() + S.learned.load();
-    v.ranges = S.ranges; v.book = &S.book; v.spurs = &S.learn.spurs; v.note = S.note;
+    {   // the worker writes learn during the hunt: the Hunt tab draws a copy taken under the lock
+        std::lock_guard<std::mutex> g(S.learnMu);
+        S.viewSpurs = S.learn.spurs;
+    }
+    v.passes = S.passes.load(); v.spursSkipped = (int)S.viewSpurs.spurs().size() + S.learned.load();
+    v.ranges = S.ranges; v.book = &S.book; v.spurs = &S.viewSpurs; v.note = S.note;
     return v;
 }
 bool start(App& a, const std::vector<FreqRange>& ranges, int target, double bwKhz) { return ::start(a, ranges, target, bwKhz); }
@@ -254,7 +262,7 @@ void stop() {
     if (S.th.joinable()) S.th.join();
     S.working = false;
     std::lock_guard<std::mutex> g(S.learnMu);
-    S.learn.save(plat::dataDir(), kLearnLocation, radioKeyOf(S.dev));
+    S.learn.save(plat::dataDir(), S.locKey, radioKeyOf(S.dev));
     finishHit();
 }
 

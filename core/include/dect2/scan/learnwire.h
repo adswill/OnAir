@@ -25,5 +25,8 @@ struct ScanLearn {
     bool load(const std::string& dir, const std::string& location, const std::string& serial);
 };
 
+// The file key of the learned state for this place: the receiver position (rounded to about 1 km) when it is set, else the region setting.
+std::string learnLocationKey(bool positionSet, double lat, double lon, int region);
+
 }  // namespace scan
 }  // namespace dect2
