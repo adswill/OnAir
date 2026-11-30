@@ -3812,3 +3812,451 @@ Spectrum detail: normal
 Spectrum detail: fine
 Spectrum detail: finest
 How finely the narrowband spectrum and waterfall are resolved: fine has half the bin width of normal, finest a quarter, so CW and digital carriers stand out and close stations separate. Costs a little more CPU, and the lock restarts when you change it.
+    Record##tvrec
+  (open index.html there for a gallery)
+  zoom FFT
+ (Switch to it to use it)
+ (automatic)
+ (complete)
+ (continuous)
+ (control message frame type)
+ (dial)
+ (from the neighbouring hours)
+ (image)
+ (in the sweep)
+ (learning the station's curve: 3 days)
+ (lengths vary)
+ (low power)
+ (measured)
+ (no duty-cycle limit for this frequency in OnAir's table: check your local rules)
+ (not from the marketplace)
+ (on air)
+ (perhaps: few symbols)
+ (receiver paused)
+ (spur)
+ (the computer dropped samples: lower the sample rate)
+ (unconfirmed)
+ Reallocated or analog-only today.
+ ago
+ are set from the model.
+ emergency
+ encrypted
+ files saved to 
+ hops
+ hops, direct
+ is open now: tuned there.
+ patch
+"%s" (%s %s) went quiet and %s %s appeared on the same channel. New battery?
+"0x2DD4" (hex, 4 bits per digit), "0b1011" or "1011" (bits)
+#name or channel name
+%+.1f kHz at AOS, %+.1f kHz at LOS
+%.0f Hz  (click: put the notch here)
+%.0f dB headroom
+%.0f kHz searched
+%.1f characters/s
+%.1f dB in 48 kHz, carrier error %+.0f Hz
+%.1f dB is outside this radio's gain scale (%.1f to %.1f dB); the radio will hold it at its own limit.
+%.1f deg/hop
+%.1f kB written
+%.1f kHz: %zu carrier(s); %s
+%.1f kHz: %zu carrier(s); the strongest %+.2f Hz off the channel
+%.1f minutes ago
+%.1f%% of set rate
+%.2f%% blanked
+%.3f Msps stitched, span %.3f MHz, overlap %.0f kHz, each radio at %.3f Msps
+%.4f MHz  %.0f %% available, %zu outages, SNR %.1f dB
+%.4f MHz  (step %s%s)
+%.4f MHz, %.0f dB over the floor, TEDS QAM %.0f kHz (%d sub-carriers%s), identified only
+%.4f MHz, %.1f s ago
+%.4f MHz, %.1f s ago: click to tune
+%d actions share a key with another action: both fire. They are marked in orange.
+%d confirmed channels of %zu raw hits; step %.1f kHz, dwell %.1f ms%s
+%d do not fit in one capture on this radio and stay off until you tune to them.
+%d errors: the definition does not run until they are fixed
+%d files imported, %d skipped (not TMC lists or tables).
+%d frames late: the encoder is too slow for real time
+%d keyboard actions match
+%d measurements this session: %+.2f ppm, 95%% interval +-%.2f ppm.
+%d message(s) held part way:
+%d min left
+%d names for this system type (%d in all). They are shown beside the talkgroup numbers.
+%d network(s), %llu seen, %llu ignored, control port %d, %llu requests served
+%d of %d done
+%d of %d level clusters found    separation %.1f    %s %.1f dB
+%d of %d transmitter(s) heard have no known position yet.
+%d receive-only radios hidden
+%d receivers moved to a better radio.
+%d repeaters from Open Repeater, downloaded %s
+%d repeaters, %d rows skipped
+%d sent, %d failed
+%d snapshots
+%d sound files, played in name order
+%d stations beacon too often, %d use an obsolete or long path
+%d sweeps, %.0f%%
+%d transmitter position(s) known: %d from %d shared list(s), %d from your own file, %d from qt-dab's list%s
+%d vehicles
+%d videos, played in name order
+%d x %d grid, %d quads; last build %.1f ms%s
+%g rows a second: a row every %.1f ms.
+%g rows/s
+%g rows/s (CW, fast)
+%llu IP packets received
+%llu bits, %llu sync words
+%llu bytes lost
+%llu detected
+%llu frames
+%llu frames kept back (last: %s)
+%llu good, %llu failed the CRC
+%llu messages, %llu sync words, %llu failed checks
+%llu pi/8-D8PSK slots on this carrier, %llu of their signalling blocks decoded
+%llu samples of the stream lost
+%llu saved, last: %s
+%llu sent, %llu acknowledged, keep-alive %llu / %llu%s%s
+%s  %s  max %.0f deg  %.1f min
+%s  MODCOD %d -> %d
+%s  every %.0f min, last %s
+%s  fade %.1f dB, %.0f s, lowest margin %.1f dB%s
+%s  fringe %.1f dB, reflector %.1f m, azimuth %.0f deg%s
+%s %d, %.0f Bd    symbols %llu    sync words %llu    frames %llu    %s    last SNR %.0f dB
+%s (set by the driver)
+%s at the end of each frame, over bits %s%zu.., %s first, %s, %d of %d frames
+%s every %s
+%s may be a busted copy: %s
+%s on %d kHz decodes best at %02d:00 UTC
+%s over bits %s%zu..%zu, at bit %zu, %s first, %s, %d of %d frames
+%s, %llu frames uploaded, %llu station uploads, %llu dropped, %llu retries
+%s, %llu packets forwarded, %llu beacons, %llu dropped, %llu reconnects
+%s, %llu sent, %llu dropped, %llu reconnects
+%s, %llu spots sent, %llu duplicates skipped, %llu failed
+%s, hour from %s UTC: %d calls, %.2f Erlang carried, %.2f offered, %d channels, blocking %.1f %%, peak %d at once
+%s: %.0f %% lost (%u of %u), %u repeats, %u restarts
+%s: %.0f L on the register; last night %s, usual %s; %.0f h since the water last stood still
+%s: %.0f MHz/s measured (retune-limited ceiling %.0f), %d hops/pass, pass %.2f s, settle %.1f ms%s, %d active hits%s
+%s: %d channels seen, the first hour is not over yet
+%s: %s scintillation, S4 %.2f
+%s: %zu services, %zu changes logged
+%s: only you switch it
+%s: path %.0f %% in daylight%s%s
+%s; received %d min ago, expires in %d min
+%u in the table
+%u ships sent message 27
+%u stations
+%zu VLF paths with sunrise and sunset marks today
+%zu burst(s), on %.0f %% of the time, mean burst %.2f ms%s
+%zu carriers logged, %zu CubeSats with learned beacons
+%zu carriers logged; lowest availability %.0f %% (%.4f MHz)
+%zu conversations, %zu active now
+%zu files, about %s in all
+%zu frames from %.1f s of recording (%llu sync words, %llu symbols)
+%zu heard, %d active
+%zu ignored pages hidden
+%zu known launch sites (%d from your file)
+%zu located decodes; the distance is taken out, what is left per direction:
+%zu messages, %zu tracks (from this node and the paired ones; the same message heard twice is one row)
+%zu nodes (%zu in the last hour), %llu packets, channel use %.1f %% in the last hour
+%zu nodes watched. The alerts are the automations Mesh node silent, Mesh node battery low and New mesh node near me (off until you switch them on).
+%zu of %zu shown
+%zu pages received, %llu packets
+%zu part(s) of the range were not covered.
+%zu record(s), %zu error(s), %zu warning(s)
+%zu songs (kept in %s)
+%zu station and frequency entries in the best-hour book
+%zu symbols
+%zu today; every day is kept in %s
+%zu vessels
+%zu vessels heading for %s
+(Country from the setting below: the ensemble has not sent its own yet.)
+(a wide signal is slow to make: turn this off and use Generate)
+(as received; its coding is not public)
+(as received; the pattern is not public)
+(choose)
+(click a window first)
+(connect and read position)
+(empty)
+(empty: all; numbers separated by commas)
+(encrypted)
+(kept in memory for this run only)
+(network)
+(no history yet)
+(no identity)
+(no modem profile: add one under Modems)
+(no other radio found)
+(no title)
+(none yet)
+(none, anonymous)
+(none, pick one in the Recording tab)
+(not checked: needs the device key)
+(not named yet)
+(not sent yet)
+(off by default)
+(on by itself for the downlink)
+(silence, noise, repeats)
+(simplified)
+(skipped)
+(some hidden)
+(star a mode below)
+(this radio reaches %.1f Msps)
+(too slow)
+(unnamed network)
+(updating the orbits from celestrak.org)
+* = it is sending to the transmitter now. Start it in Tools > Digital video generator with Output "Transmitter" and the same number. An empty service name takes the generator's own. Its mux rate is its share of the channel.
+* marks a setting that differs from its default. Changes apply at once and are saved.
++ Channel
++ Range
++ add generator##vgadd
++-90 degrees instead of +-1.1 rad phase modulation
+, CPU guard on
+, Q rail paired with the next I
+, RTTY-framed bytes
+, Wenet (LDPC)
+, a standard rate
+, confirmed by the mode's own detector
+, daylight saving
+, encrypted
+, encrypted (AES-256-GCM)
+, enhanced mode
+, fine
+, good moment now
+, in the clear
+, in the grayline now
+, lock lost
+, multipath
+, on battery
+, parked on a hop to record
+, peer to peer
+, phase ambiguity resolved
+, receiver paused
+, spectrum inverted
+, system information unchanged
+, the mode's own detector did not confirm it
+, voice
+, which the repeater reports busy
+, window covered
+-3 dB width
+. Still listening...
+... %zu more
+0 = automatic (2.4 for RTL-SDRs)
+0 = default (128)
+0 = not calibrated. S9 is -73 dBm below 30 MHz and -93 dBm above.
+0 is off.
+0 opens at the weakest signal, higher wants a cleaner one. FM channels open on the drop of the noise, AM and single sideband channels on the carrier finder's threshold.
+0 uses the mode's own step.
+00 - 23 UTC
+0: any altitude
+0: automatic, a quarter of the signal's width (at least 25 kHz). Tune further away and OnAir goes back to General.
+0: hits are free frequencies. A channel width snaps hits to that raster (25, 12.5, 8.33 ...).
+1 Channel
+1 day
+1 hour
+1 minute
+1 receive-only radio hidden
+1 row per 10 s
+1 row per minute
+1 row/s
+1 slot in
+1. Install Mercury (Rhizomatica, open source) and start it; it exposes a VARA-style TCP interface.
+1. Install VARA FM from its author's site and start it. It is Windows software.
+1. Install VARA HF from its author's site (EA5HVK) and start it. It is Windows software.
+1. Install ardopcf (open source) and start it: ardopcf 8515 <capture device> <playback device> (see its USAGE files).
+1. Sign in
+10 MHz
+10 rows/s
+100 rows a second, each from a short transform (about 20 ms of signal), whatever the frame rate: dots and dashes of Morse get several rows each. The picture then holds about 5 seconds. Costs a little CPU for the extra transforms.
+11 m / CB band
+118-137 (MHz)
+1200 baud tone balance. Auto (best for most): the receiver tries several mark / space weights at once and covers +-6 dB. De-emphasis: for stations sending through a microphone input (pre-emphasised; the 2200 Hz tone louder). Pre-emphasis: for a sound card on a radio's speaker output (de-emphasised; the 1200 Hz tone louder).
+1200 bit/s burst on FM
+1200 bit/s coded, short
+1200 bit/s uncoded
+1200 bit/s, offset QPSK, convolutional and Reed-Solomon code
+15 minutes
+150 bit/s coded, short
+16 channel SATCOM multiplex
+16 channels of 75 Bd make 1200 Bd: a frame is 16 bits, one bit per channel. A US Navy FLTSATCOM shore-terminal description also gives 75 bit/s subchannels sent time-division multiplexed at 1200 bit/s.
+180##faxr2
+2 Modulation
+2 hours
+2 m / 70 cm, FM + CTCSS
+2 rows/s
+2. Choose the plugin file (.onairplugin, up to 25 MiB)
+2. In OnAir add a Mercury profile: host 127.0.0.1, command port 8300, data port 8301 (Mercury: -p <base_port>, data = base + 1).
+2. In OnAir add a VARA FM profile: host 127.0.0.1, command port 8300, data port 8301 (VARA FM and HF both default to these, so run one at a time or change one program's ports).
+2. In OnAir add an ARDOP profile: host 127.0.0.1, command port 8515, data port 8516.
+2. Linux and macOS: people run it under Wine in its own prefix (see the Pat wiki page on VARA and the DF3FY guide, linked in docs/HFMODEMS-3.9.md). OnAir cannot check that setup.
+2.4 GHz, channel 0-125
+20 MHz
+24 seconds on the listened channel: every carrier on it to about 0.1 Hz (split channels, hets), over-modulation, carrier shift and dead air.
+2400 bit/s coded, short
+2400 bit/s uncoded
+27 MHz, AM / FM / SSB
+283.5 - 325 kHz, 0.5 kHz steps
+2FSK / GFSK
+3 Symbol rate
+3-D comb (still pictures)
+3. BW: 500, 2300 or 2750 (2750 behaves as 2300 today). Add a gateway with link type External modem and pick the profile.
+3. Choose the BW (ARQBW), for example 500MAX, or leave it empty for the modem's own setting.
+3. Describe it
+3. In OnAir add a VARA HF profile: host 127.0.0.1, command port 8300, data port 8301 (the defaults; check VARA's Settings > TCP ports).
+3. VARA FM has no BW command. Digipeaters go in the gateway's Via field and are sent as: CONNECT <mycall> <call> via <digi1> <digi2>.
+30 days
+30 days##bo
+30 s##rpl
+300 bit/s coded, short
+3600 bit/s uncoded
+365 days
+3D view
+3G / 4G neighbour information: the cell sends SI2quater
+3G-ALE PDUs
+4 Line code
+4 or 6 characters, e.g. KO24 or KO24pq. The Map view of OnAir shows the locator of any place.
+4. Add a gateway with link type External modem and pick the profile.
+4. Add a gateway with link type External modem, pick the profile, enter the gateway's call sign.
+4. BW: 500, 2300 (the default) or 2750. Add a gateway with link type External modem and pick the profile.
+4. Preview
+4.0 General layout
+433.92 MHz is the app's default; the Flippers must all use the same frequency
+433.92 MHz, 250 kHz. RTL-SDR or HackRF; 315, 868 and 915 MHz work the same way.
+446 MHz, NFM + CTCSS / DCS
+462 / 467 MHz, NFM + CTCSS / DCS
+48 kHz is the broadcast standard; use 32 or 44.1 kHz only if your receiver needs it.
+4:2:0 colour at 8 bits per sample, the common choice that every receiver decodes. Other formats would need the whole chain to support them.
+4FSK
+5 Frames
+5 MHz
+5 minutes
+5 rows/s
+5. For a peer-to-peer session mark the gateway entry as another station: OnAir then sends P2P SESSION.
+5.1 to the speakers
+50 us (Europe, most of the world) or 75 us (Americas); Off for a flat response.
+512k and 1M update a few times a second. With the zoom FFT on (Resolution below) a zoomed-in view gets a bin per pixel anyway, at far less CPU.
+6 Bit viewer
+6 hours
+6 m scatter, 50.230 MHz
+60 Hz mains
+60 rows/s
+600 bit/s coded, short
+7 days##bo
+7.1 to the speakers
+75 bit/s coded, short
+8-bit (small), float (exact) or X-Midas BLUE .tmp with float samples.
+802.11n frames
+90 left##faxrl
+90 right##faxrr
+99 % width
+: a different transmitter of this network
+: no dial frequency for this mode
+: press Calibrate before measuring.
+; next: 
+< Back to the list
+A %s  %.1f dBFS
+A .sigmf-meta file with the frequency, rate and mode next to each recording.
+A 1 changes the level (NRZ-M)
+A 10 MHz overview made by scanning in steps. Decoding pauses while it scans; click a signal in it to tune there.
+A 2D smoothing of the waterfall.
+A 406 MHz distress beacon (EPIRB on a boat, ELT in an aircraft, PLB carried by a person) sends a burst of about half a second every 50 seconds: an unmodulated 
+A 70 cm Yagi or a good vertical is enough during a pass; pick the satellite, then start the receiver. Doppler is handled by the demodulator.
+A CSV with a radio ID column and callsign / name columns (radioid.net user.csv, or your own list).
+A CSV with one station per line: ident, frequency in kHz, latitude, longitude, name. A heard beacon matches a station with the same ident and a frequency within 1 kHz.
+A DAB transmitter sends only its own TII code (MainId / SubId), not where it stands. Some networks also send a table of positions (FIG 0/22), 
+A HackRF, Airspy or RTL-SDR needs WinUSB the same way.
+A KiwiSDR is a receiver on the internet that covers 0 to 30 MHz; OnAir takes its 12 kHz IQ stream. 
+A MIDI knob moves the radio gain: the HackRF LNA and VGA, or the overall gain of a radio that has one. Set the controller numbers below. Buttons with a light (antenna power) get the light switched on and off from the app.
+A Maidenhead locator (JN55wi) or coordinates (54.68, 25.28). Press Enter.
+A Mercury call can last up to 300 s before it gives up: the connect timeout of the profile is 330 s unless you set one.
+A PNG, JPEG, BMP or other picture. It is scaled to the resolution below with the picture fit you choose.
+A Sigfox device sends each message as one frame or three (ranks 1, 2 and 3) on different frequencies inside a 200 kHz channel, each about 100 Hz wide 
+A WAV audio file cannot be played as an IQ source.
+A band with text running through it; direction and speed per block
+A bench for signals: nothing here is transmitted and no radio is used. To send a signal on air, use the Transmit panel (it stays behind Arm, your licence and the band plan).
+A blank canvas: add blocks (radio sources, spectrum, demodulators, audio, decoders, map, satellite tracker, rotator, transmitter ...) and arrange them as you like
+A blank workspace. Add block (or a right click here) puts a block on the canvas: start with a Radio source, then a Spectrum and waterfall, a Decoder, a Demodulator and an Audio output that use it. 
+A callsign validated by EchoLink (echolink.org) is needed. The password is kept in the settings and never shown or logged.
+A carrier must be this far above the noise floor to be found
+A carrier, then a modulation that is not A2 Manchester (A3 QPSK, ZE, Argos-4?): not decoded, its specification is not public
+A channel is listed once it was seen in two sweeps. Images of strong signals, steady spurs and the radio's DC spike are hidden (untick "confirmed channels only" to see them flagged).
+A channel scan has the radio
+A check of the received symbols against each QAM grid, judged against what a random cloud would score on the same grid (a finer grid always fits better). The decoder finds its order from the stream by itself; this is a second opinion.
+A click on the spectrum or the waterfall tunes to a multiple of this step (Mode step: 100 kHz for FM, 12.5 kHz for PMR, else 1 kHz)
+A click on the spectrum puts the radio centre there.
+A continuous 400 bit/s Manchester signal with made-up HDLC frames, following the Doppler curve of a pass.
+A conversation ends after silence of (s)
+A different frequency is best in
+A dipole (two rods in a V or a line)
+A dipole is poor at this frequency.
+A dipole works well when its rods match the band: about 75 cm each for FM, 53 cm for satellites at 137 MHz.
+A discone (a cone of rods, usually outdoors)
+A discone covers FM, airband, AIS and ADS-B. It is a good all-round choice.
+A discone is poor above 1.3 GHz.
+A discone is poor below 25 MHz.
+A discone is weak below 25 MHz: for FT8 add a long wire or a loop.
+A drag moves the view, a click tunes
+A driver library is only needed for its own radio. A radio with a red cross is plugged in but cannot be opened: the line says why.
+A file with errors is never imported. Fix the lines above and try again.
+A fixed frequency
+A fixed number of hertz added to what the radio is told, for a radio or converter that radiates a set amount off.
+A frame repeats every N symbols with the sync word at the start; the receiver keeps sync across cycles
+A frame that fails its check is tried again with one wrong bit (or two in a row) corrected. More frames from weak stations; a repaired frame is marked [1 bit fixed]. Off by default: a few repaired frames could be wrong.
+A gentle -3 dB above 6 kHz.
+A grid is 2 letters, 2 digits and optionally 2 letters (KO24 / KO24pq).
+A hit starts this far above the dynamic noise floor of its own channel.
+A host:port address needs model 2 (rigctld), not this serial rig.
+A large level bar with peak hold, for pointing a dish.
+A line at the noise floor of the view (the 20th percentile of the trace) with its level
+A line at the noise floor with its level.
+A line under the signals at the lowest level (the noise floor).
+A link sends what the radio receives to the EchoLink connection and transmits what EchoLink sends. Running a link or 
+A list is a group of memories. Switched-off lists are hidden from the panel and the quick-tune bar.
+A lock means the receiver found and decoded the signal. A mode without a lock indicator in the engine shows no lock here; check its own panel (Open in decoder).
+A logo from a PNG file (transparency kept), scaled into its box
+A long wire
+A long wire is good for short wave and FT8.
+A loop antenna
+A loop is good for long, medium and short wave.
+A lower frame rate cap and a simpler aircraft map (no trails). For computers without a graphics driver (software OpenGL).
+A made-up signal with a known structure (the same generator as the evaluation): see what the lab finds, then compare with what was sent.
+A marker at the station position on every map, and the distance and bearing from it to the pointer and to the selected object. Nothing is drawn until a position is set.
+A modifier alone cannot be a key
+A monitor, TV or its HDMI / DVI cable leaks its pixel clock and the picture data repeating every line: lines at the clock and its 
+A moved or resized block settles on the grid and against the edges of the others
+A name for this place (e.g. Home, Field day). Shown in exports; every screen uses the same one.
+A narrow band-stop at the place you right-clicked, in front of the spectrum and the decoders. Edit its width or remove it in the Auto gain options (Notches).
+A narrow band-stop at this frequency, in front of the spectrum and the decoders: a birdie is removed. The spectrum shows the signal after the notch, so it reads low there. Edit or remove it in the Auto gain options (Notches).
+A network needs both MCC and MNC (or neither).
+A network radio is limited by its link: keep the sample rate low if the sound breaks up.
+A new carrier must stay on this long before it is decoded
+A new file each time the sound starts again.
+A new over starts after a pause of (s)
+A notch at the recording's centre in front of the demodulator: the SDR's own DC spike / LO leakage does not reach the signal. The spectrum still shows the spike.
+A notification and a sound, at most every 30 minutes while it holds. Edit or switch it off in View > Automations.
+A password is set. It is stored only as a salted hash, never as text.
+A path arrives beyond the guard interval: it interferes. A directional antenna away from it helps.
+A playlist address is added to your lists and its channels shown on the right. A single stream (HLS .m3u8, MPEG-TS over http, udp:// or rtp://, also multicast) starts playing.
+A pulsar is thousands of times weaker than the noise in a single sample. It shows only after minutes to hours of folding, and only if the antenna collects enough: roughly one square metre of effective area with a low-noise amplifier at the feed (a dish of 1.5 to 2 m, or an array of several long Yagis) for the brightest northern pulsar B0329+54 at 408 MHz. A whip, a discone or a wideband dipole (0.1 m2) will not show any pulsar. The numbers come from the radiometer equation below and from simulated data; this mode has not been tested on a real pulsar.
+A quiet carrier keeps its decoder this long
+A radio controlled over CAT (an Icom IC-R8600, an IC-7300, a rigctld on the network): OnAir and the rig follow each other's frequency and mode. IQ or audio comes from a sound card. OnAir never transmits through this.
+A radio on another computer or on the network: a PlutoSDR by IP, an rtl_tcp server, a SpyServer, an SDR++ server, SoapyRemote, a Hermes Lite 2 or a Red Pitaya
+A radio on the network is not found by looking: add it under Setup wizard or the source list.
+A radio with a GPSDO or a PPS input: pick that time source in the radio's settings; the samples then carry hardware time.
+A receiver set to the wrong width finds nothing: leave it on Automatic unless the channel plan says otherwise.
+A recording is running: it ends when OnAir quits.
+A recording is the usual way to use this link
+A red cross on an optional line is not a problem: OnAir uses another encoder, or the add-on is only for some countries.
+A regular 100 / 120 Hz impulse train (mains interference) is being ignored.
+A repeat needs an end: turn off Repeat until stopped, or set the timeout timer.
+A row passes when its measured depth reaches the limit. Empty: no limit. Carrier leak and opposite sideband are under the tone; IMD under PEP.
+A sample this many times the mean level starts a blank: lower catches weaker clicks but may cut signal peaks
+A satellite is only heard while it passes overhead, a few minutes at a time. The Passes window lists when the next ones come, from your location.
+A second OnAir (Add network radio, rtl_tcp), SDR# or SDR++ connects to this computer's address and the port. Samples are sent as 8-bit IQ at the rate the radio runs at. 
+A second line that keeps the highest level, falling at the rate above.
+A second sensor fills what the first does not send (for example a rain gauge next to a thermometer).
+A sensor that has not been heard for this long leaves the list (a car passing with tyre sensors, a neighbour's thermometer). Sensors you pin keep their place. Most sensors send every 30 to 180 seconds.
+A ship list or coast station list as CSV / TXT / TSV (for example from yaddnet.org, saved by you): MMSI, name, call sign, country, and for coast stations latitude and longitude, or a position in degrees and minutes. Delimiter and columns are found automatically; the list is merged into the local table.
+A short measurement with the present correction: does it still hold? Nothing is stored.
+A short telescopic or magnet whip. Fine for FM and strong local signals.
+A short-wave loop is weak above 30 MHz: for VHF and UHF use a whip, a dipole or a discone.
+A site is where sondes are first heard low and climbing (within 5 km is the same site). A landing is the last position after a burst, below 1500 m.
+A slow waterfall shows the average of the frames in between, not the highest level.
+A small DC added to I. With Q, cancels the carrier the radio leaks at its centre: adjust for the smallest spike at the centre frequency.
+A small DC added to Q (see Carrier leak I).
+A small signed list kept by the OnAir maintainers: listed, reviewed and verified plugins.
+A software-defined radio. OnAir talks to it through its driver.
