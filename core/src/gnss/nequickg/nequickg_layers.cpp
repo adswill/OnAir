@@ -134,12 +134,12 @@ void f2_fourier(const ccir_f2_table_t* f2, const ccir_fm3_table_t* fm3, double a
   }
 }
 
-double e_layer_critical_freq(const position_t* pos, const NeQuickG_time_t* time, double az) {
-  const angle_restricted_t decl = solar_get_declination(time);
-  const double chi = solar_get_effective_zenith_angle(pos, time, &decl);
+double e_layer_critical_freq(const position_t* pos, const NeQuickG_time_t* t, double az) {
+  const angle_restricted_t decl = solar_get_declination(t);
+  const double chi = solar_get_effective_zenith_angle(pos, t, &decl);
   const double ee = NeQuickG_exp(kELatFactor * pos->latitude.degree);
   const double seas = [&]() {
-    switch (time->month) {
+    switch (t->month) {
       case 1: case 2: case 11: case 12: return -1.0;
       case 3: case 4: case 9: case 10: return 0.0;
       default: return 1.0;  // 5..8
@@ -163,9 +163,9 @@ double f1_critical_freq(double foE, double foF2) {
 
 bool layers_compute(int month, double utc_hours, double az, const position_t* pPosition,
                     layers_t* pOut) {
-  NeQuickG_time_t time;
-  NeQuickG_time_init(&time);
-  if (!NeQuickG_time_set(&time, month, utc_hours)) {
+  NeQuickG_time_t t;
+  NeQuickG_time_init(&t);
+  if (!NeQuickG_time_set(&t, month, utc_hours)) {
     return false;
   }
   const ccir_f2_table_t* f2 = ccir_get_f2(month);
@@ -186,7 +186,7 @@ bool layers_compute(int month, double utc_hours, double az, const position_t* pP
   const double cos_lat = pPosition->latitude.cos;
 
   layers_t& L = *pOut;
-  L.foE = e_layer_critical_freq(pPosition, &time, az);
+  L.foE = e_layer_critical_freq(pPosition, &t, az);
   L.NmE = get_e_density(L.foE);
   L.hmE = kEMaxHeightKm;
 
