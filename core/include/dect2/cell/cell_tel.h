@@ -54,6 +54,10 @@ struct CellTower {
     bool acEmergencyBarred = false, acSignallingBarred = false, acDataBarred = false;
     int acSigFactor = -1, acSigTime = -1, acDataFactor = -1, acDataTime = -1;   // AC-BarringConfig enumeration indices (factor 0..15, time 0..7), -1 absent
     int t300 = 0, t310 = 0, n310 = 0, timeAlignMs = 0;
+    // SIB6: UTRA carriers for reselection, one text line per FDD carrier
+    bool hasSib6 = false;
+    int tReselUtraSec = -1, sfMedium = -1, sfHigh = -1, tddCarriers = 0;
+    std::vector<std::string> utraFdd;
     // SIB3
     bool hasSib3 = false;
     int qHystDb = 0, prio = 0, sIntraDb = -1, sNonIntraDb = -1, threshServingLowDb = 0, tReselSec = 0;

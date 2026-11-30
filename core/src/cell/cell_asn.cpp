@@ -260,6 +260,46 @@ void acConfig(Coder& c, bool& barred, int& factor, int& time) {   // AC-BarringC
     uint32_t sp = 0; c.u(sp, 5);
 }
 
+// SIB6 (spec 17557; CarrierFreqUTRA-FDD 17584, CarrierFreqUTRA-TDD 17626). Read in full: in an SI message SIB6 has no length,
+// so the rest of the message cannot be found without decoding it.
+void utraFdd(Coder& c, LteUtraFdd& f) {
+    bool e; c.ext(e);
+    bool hasPrio = false; c.b(hasPrio);
+    c.i(f.carrierFreq, 0, 16383);                       // ARFCN-ValueUTRA
+    if (hasPrio) c.i(f.cellReselPrio, 0, 7); else f.cellReselPrio = -1;
+    c.i(f.threshHigh, 0, 31); c.i(f.threshLow, 0, 31);  // ReselectionThreshold: raw index
+    int q = 0; c.i(q, -60, -13); f.qRxLevMinDbm = 2 * q + 1;   // q-RxLevMin: field value * 2 + 1 dBm (spec field description)
+    c.i(f.pMaxUtra, -50, 33); c.i(f.qQualMin, -24, 0);
+    c.tail(e);
+}
+
+void utraTdd(Coder& c) {                                // counted only: read to reach what follows
+    bool e; c.ext(e);
+    bool hasPrio = false; c.b(hasPrio);
+    c.skipI(0, 16383); if (hasPrio) c.skipI(0, 7);
+    c.skipI(0, 31); c.skipI(0, 31); c.skipI(-60, -13); c.skipI(-50, 33);
+    c.tail(e);
+}
+
+void sib6(Coder& c, LteSib6& s) {
+    bool e; c.ext(e);
+    bool hasFdd = false, hasTdd = false, hasSf = false;
+    c.b(hasFdd); c.b(hasTdd); c.b(hasSf);
+    if (hasFdd) {
+        int n = 1; c.i(n, 1, 16);                        // SIZE (1..maxUTRA-FDD-Carrier)
+        s.fdd.assign((size_t)n, LteUtraFdd());
+        for (LteUtraFdd& f : s.fdd) utraFdd(c, f);
+    }
+    if (hasTdd) {
+        int n = 1; c.i(n, 1, 16);
+        s.tdd = n;
+        for (int k = 0; k < n && c.ok(); k++) utraTdd(c);
+    }
+    c.i(s.tReselUtraSec, 0, 7);                          // T-Reselection, seconds
+    if (hasSf) { c.i(s.sfMedium, 0, 3); c.i(s.sfHigh, 0, 3); }
+    c.tail(e);
+}
+
 void sib2(Coder& c, LteSib2& s) {
     bool e; c.ext(e);
     bool hasAc = s.acBarring, hasMbsfn = s.mbsfnConfigs > 0;
@@ -556,7 +596,8 @@ bool lteParseBcch(const Bits& msg, LteBcch& out) {
         else if (t == 9) { sib9Read(r, out.hnbName); out.has9 = r.ok(); }
         else if (t == 10) { LteWarnSeg w; sib10Read(r, w); if (r.ok()) out.warn.push_back(std::move(w)); }
         else if (t == 11) { LteWarnSeg w; sib11or12Read(r, w, 11); if (r.ok()) out.warn.push_back(std::move(w)); }
-        else break;                        // SIB6 to SIB8 are not read (the rest of the message cannot be found without them)
+        else if (t == 6) { sib6(c, out.sib6); out.has6 = r.ok(); }
+        else break;                        // SIB7 and SIB8 are not read (the rest of the message cannot be found without them)
     }
     return !out.sibsSeen.empty();
 }

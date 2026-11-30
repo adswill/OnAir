@@ -483,6 +483,17 @@ struct CellReceiver::Impl {
                 snprintf(b, sizeof b, "WARNING SIB%d %s (id %u): %.150s", pm.sib, pm.category.empty() ? "unlisted id" : pm.category.c_str(), pm.messageId, pm.text.c_str());
                 event(b, sec);
             }
+            if (bc.has6) {                    // SIB6: the UTRA FDD carrier list and T-Reselection
+                const cell::LteSib6& s6 = bc.sib6;
+                t->hasSib6 = true; t->tReselUtraSec = s6.tReselUtraSec; t->sfMedium = s6.sfMedium; t->sfHigh = s6.sfHigh; t->tddCarriers = s6.tdd;
+                t->utraFdd.clear();
+                for (const cell::LteUtraFdd& f : s6.fdd) {
+                    char b[160];
+                    snprintf(b, sizeof b, "ARFCN %d, priority %d, thresholds %d / %d, q-RxLevMin %d dBm, p-Max %d dBm",
+                             f.carrierFreq, f.cellReselPrio, f.threshHigh, f.threshLow, f.qRxLevMinDbm, f.pMaxUtra);
+                    t->utraFdd.push_back(b);
+                }
+            }
             if (bc.has2) {
                 const cell::LteSib2& s = bc.sib2;
                 t->hasSib2 = true;

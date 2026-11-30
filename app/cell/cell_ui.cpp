@@ -373,6 +373,11 @@ void detail(App& a) {
         if (c.acSigFactor >= 0) ImGui::TextDisabled(tr("Access barring, signalling: %s"), dect2::cell::lteBarringText(c.acSigFactor, c.acSigTime).c_str());
         if (c.acDataFactor >= 0) ImGui::TextDisabled(tr("Access barring, data: %s"), dect2::cell::lteBarringText(c.acDataFactor, c.acDataTime).c_str());
     }
+    if (c.hasSib6) {   // SIB6: UTRA FDD carriers for cell reselection, raw values as sent
+        ImGui::TextDisabled(tr("UTRA FDD carriers: %d, T-Reselection %d s"), (int)c.utraFdd.size(), c.tReselUtraSec);
+        for (const std::string& l : c.utraFdd) ImGui::TextDisabled("%s", l.c_str());
+        if (c.tddCarriers > 0) ImGui::TextDisabled(tr("UTRA TDD carriers: %d"), c.tddCarriers);
+    }
     if (!c.hnbName.empty()) ImGui::Text("SIB9: home eNB name %s", c.hnbName.c_str());
     if (c.hasTime) {
         char tb[40] = "";
