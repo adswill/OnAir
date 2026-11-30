@@ -36,6 +36,7 @@ struct HfdigSstvImage {
     bool complete = false;           // all lines received
     double slantPpm = 0;
     int64_t unixTime = 0;            // when the picture started
+    uint64_t supersedes = 0;         // the id of the picture this one is the re-decode of (the screen replaces it)
     std::vector<uint8_t> rgb;        // width * height * 3, row by row
 };
 
@@ -48,6 +49,8 @@ struct HfdigSstvTelemetry {
     int lines = 0;                   // picture rows decoded
     double slantPpm = 0;             // line period error of the signal against the receiver's clock
     double offsetHz = 0;             // tuning error measured on the sync pulses
+    int modeIndex = -1;              // table index of the picture on show (sstvModeInfo), -1 none
+    bool adjustable = false;         // a finished picture with its stored audio: slant, shift and mode can be changed
     uint64_t imageSeq = 0;           // grows whenever `image` changed
     uint64_t picturesDone = 0;       // pictures finished since the program started
     std::shared_ptr<const HfdigSstvImage> image;                  // the picture being received, or the last one; null before the first
@@ -82,6 +85,12 @@ public:
     // the noise-adaptive picture filter (on by default; a clean picture passes unchanged). Off: the pixels as measured, as in 3.9
     // (thread safe: an atomic flag, read by the receiver thread)
     void setNoiseFilter(bool on);
+    // manual control (thread safe: queued, run by the receiver thread at its next feedAudio() / telemetry())
+    void manualStart(int mode);                  // a picture begins now in this mode (index), no VIS header or sync wait
+    void manualStop();                           // ends the picture and keeps it
+    // the current (or last) picture again from its stored audio, in `mode` (index; -1: as first detected), slant in ppm and
+    // horizontal shift in pixels on top of the measured ones (absolute values; shift > 0 moves the picture to the right)
+    void redecode(int mode, double slantPpm, double offsetPx);
 
 private:
     struct Impl;

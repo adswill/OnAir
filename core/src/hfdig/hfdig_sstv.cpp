@@ -33,6 +33,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <memory>
+#include <mutex>
 #include <vector>
 #include "dect2/common/mathconst.h"
 
@@ -97,8 +98,16 @@ struct HfdigSstv::Impl {
         int pendLine = -1;
         uint64_t id = 0;
         int64_t t0 = 0;
+        bool manual = false;                 // started by hand (or re-decoded): the first sync pulse is searched over a whole line, no VIS
+        double adjSlant = 0, adjOff = 0;     // the user's slant (ppm) and horizontal shift (samples) on top of the measured line times
     } rx;
     bool active = false;
+    // stored audio of the picture (phase steps), for the manual controls: the live picture, then the last one in arch
+    std::vector<float> rec; uint64_t recStart = 0; int recMargin = 0; bool recording = false; int origMode = -1;
+    struct Arch { Rx rx; std::vector<float> rec; uint64_t recStart = 0; int recMargin = 0; int origMode = -1; bool valid = false; } arch;
+    const std::vector<double>* lin = nullptr; double linBase = 0; bool replaying = false;
+    std::mutex cmdMu;
+    struct Cmd { bool start = false, stop = false, redec = false; int mode = 0; double slant = 0, off = 0; } cmd;
     std::atomic<bool> noiseFilter{true};   // the receiver thread reads it; the setter may come from the UI thread
 
     // ------------------------------------------------------------ report
@@ -126,7 +135,7 @@ struct HfdigSstv::Impl {
         hpos = 0; zprev = {0.f, 0.f}; phase = 0; n = 0;
         std::fill(ph.begin(), ph.end(), 0.0);
         vs = Idle; leadCount = 0; trans = 0; leadSum = 0; inPulse = false; events.clear();
-        active = false;
+        active = false; recording = false; arch.valid = false;
         image.reset(); dirty = false; lastMode.clear(); lastVis = -1; lastW = lastH = 0; lastSlant = lastOff = 0;
         imageSeq++;
         tel = HfdigSstvTelemetry();
@@ -134,6 +143,13 @@ struct HfdigSstv::Impl {
 
     // ------------------------------------------------------------ phase access
     double phaseAt(double t) const {
+        if (lin) {
+            const double u = std::max(0.0, t - linBase);
+            const size_t i = (size_t)u;
+            if (lin->empty()) return 0.0;
+            if (i + 1 >= lin->size()) return lin->back();
+            return (*lin)[i] + ((*lin)[i + 1] - (*lin)[i]) * (u - (double)i);
+        }
         const double fl = std::floor(t);
         const uint64_t i = (uint64_t)fl;
         const double a = ph[i & (kRing - 1)], b = ph[(i + 1) & (kRing - 1)];
@@ -154,7 +170,11 @@ struct HfdigSstv::Impl {
         float sr = 0, si = 0;
         for (int k = 0; k < kTaps; k++) { sr += taps[(size_t)k] * wr[k]; si += taps[(size_t)k] * wi[k]; }
         const std::complex<float> z(sr, si);
-        if (n > 0) phase += std::arg(z * std::conj(zprev));
+        if (n > 0) {
+            const float d = std::arg(z * std::conj(zprev));
+            phase += d;
+            if (recording) { if (rec.size() < (size_t)3600000) rec.push_back(d); else recording = false; }
+        }
         zprev = z;
         ph[n & (kRing - 1)] = phase;
         n++;
@@ -258,7 +278,8 @@ struct HfdigSstv::Impl {
     }
 
     // ------------------------------------------------------------ receiving
-    void startRx(const Spec& s, bool vis, double c0, double off) {
+    static int modeIndex(const Spec* sp) { return (int)(sp - table().data()); }
+    void setupRx(const Spec& s, bool vis, double c0, double off) {
         rx = Rx();
         rx.sp = &s; rx.vis = vis; rx.c0 = c0; rx.off = off;
         rx.periodS = s.info.lineMs * 8;
@@ -267,6 +288,13 @@ struct HfdigSstv::Impl {
         for (auto& hst : rx.lapHist) hst.assign(kLapBins, 0);
         rx.id = gNextId++;
         rx.t0 = (int64_t)std::time(nullptr);
+    }
+    void startRx(const Spec& s, bool vis, double c0, double off) {
+        setupRx(s, vis, c0, off);
+        origMode = modeIndex(&s);
+        recMargin = (int)std::min<uint64_t>(n, 3000); recStart = n - (uint64_t)recMargin; rec.clear(); rec.reserve((size_t)(s.totalLines * rx.periodS * 1.05) + 8000);
+        for (uint64_t i = recStart; i < n; i++) rec.push_back(i == 0 ? 0.f : (float)(ph[i & (kRing - 1)] - ph[(i - 1) & (kRing - 1)]));
+        recording = true;
         active = true; vs = Idle; leadCount = 0; leadSum = 0; leadMean = kCenter; events.clear(); inPulse = false;
         lastMode = s.info.name; lastVis = vis ? s.info.vis : -1; lastW = s.info.width; lastH = s.info.height;
         lastSlant = 0; lastOff = off;
@@ -274,12 +302,13 @@ struct HfdigSstv::Impl {
         tel.state = 1;
     }
 
-    double ratio() const { return rx.nFit >= 8 && rx.b > 0 ? rx.b / rx.periodS : 1.0; }
+    double adjR() const { return 1.0 + rx.adjSlant * 1e-6; }
+    double ratio() const { return (rx.nFit >= 8 && rx.b > 0 ? rx.b / rx.periodS : 1.0) * adjR(); }
     // where line k starts (samples)
     double lineStart(int k) const {
-        if (rx.nFit == 0) return rx.c0 + k * rx.periodS;
-        if (rx.nFit >= 8 && rx.b > 0) return rx.c0 + rx.a + rx.b * k;
-        return rx.c0 + rx.a + k * rx.periodS;     // too few lines for the slope: offset only
+        if (rx.nFit == 0) return rx.c0 + k * rx.periodS * adjR() + rx.adjOff;
+        if (rx.nFit >= 8 && rx.b > 0) return rx.c0 + rx.a + rx.b * k * adjR() + rx.adjOff;
+        return rx.c0 + rx.a + k * rx.periodS * adjR() + rx.adjOff;     // too few lines for the slope: offset only
     }
 
     void advanceRx() {
@@ -288,11 +317,12 @@ struct HfdigSstv::Impl {
         for (;;) {
             const double r = ratio();
             if (rx.detect < sp.totalLines) {
-                const double hw = (rx.detect == 0 && rx.vis ? 40.0 : 10.0) * 8;
-                const double s = lineStart(rx.detect) + sp.syncOffMs * 8 * r;
+                const bool wide = rx.manual && rx.nFit == 0;   // by hand: the first pulse is anywhere in a line
+                const double hw = wide ? rx.periodS * 0.5 : (rx.detect == 0 && rx.vis ? 40.0 : 10.0) * 8;
+                const double s = lineStart(rx.detect) + sp.syncOffMs * 8 * r + (wide ? hw : 0);
                 if (now >= s + hw + sp.info.syncMs * 8 + 4) { detectSync(rx.detect, s, hw); rx.detect++; if (!active) return; continue; }
             }
-            if (rx.extract < rx.detect && rx.extract < sp.totalLines) {
+            if (rx.extract < rx.detect && rx.extract < sp.totalLines && !(rx.manual && rx.nFit == 0)) {
                 if (now >= lineStart(rx.extract) + rx.periodS * r + 8) {
                     extractLine(rx.extract);
                     rx.extract++;
@@ -333,8 +363,13 @@ struct HfdigSstv::Impl {
         const bool gated = rx.nFit >= 3 && std::fabs(cm - lineStart(k)) > 3 * 8;
         if (!found || gated) {
             // a picture that began with a VIS header runs to its last line on the free-running clock; one found from sync pulses alone may be a false start
-            if (++rx.missed >= 12 && !rx.vis) finish(false);
+            if (++rx.missed >= 12 && !rx.vis && !rx.manual) finish(false);
             return;
+        }
+        if (rx.manual && rx.nFit == 0) {   // the first pulse found by hand: it is line 0; it must stand clear of the rest of the line
+            double md = 0; { std::vector<double> q(m); std::nth_element(q.begin(), q.begin() + q.size() / 2, q.end()); md = q[q.size() / 2]; }
+            if (mv > 1260 || md - mv < 200) { ++rx.missed; return; }
+            rx.c0 = cm; rx.detect = 0; rx.extract = 0; k = 0;
         }
         rx.missed = 0;
         measureNoise(tb, W);
@@ -518,30 +553,106 @@ struct HfdigSstv::Impl {
     std::shared_ptr<HfdigSstvImage> snapshot(bool complete) const {
         auto im = std::make_shared<HfdigSstvImage>();
         im->id = rx.id; im->mode = rx.sp->info.name; im->width = rx.sp->info.width; im->height = rx.sp->info.height;
-        im->lines = rx.rows; im->complete = complete; im->slantPpm = rx.slant; im->unixTime = rx.t0; im->rgb = rx.rgb;
+        im->lines = rx.rows; im->complete = complete; im->slantPpm = rx.slant + rx.adjSlant; im->unixTime = rx.t0; im->rgb = rx.rgb;
         return im;
     }
 
     void finish(bool complete) {
         active = false;
         filterRows(rx.rows, true);
+        if (replaying) return;
+        recording = false;
         if (rx.rows > 4 || complete) {
             auto im = snapshot(complete);
             image = im; imageSeq++;
             history.insert(history.begin(), im);
             if (history.size() > (size_t)kSstvHistory) history.resize((size_t)kSstvHistory);
             done++;
+            arch.rx = std::move(rx); arch.rec = std::move(rec); arch.recStart = recStart; arch.recMargin = recMargin; arch.origMode = origMode; arch.valid = true;
+            rx = Rx(); rx.sp = arch.rx.sp;
         }
         dirty = false;
         tel.state = 2;
         vs = Idle; leadCount = 0; leadSum = 0; leadMean = kCenter; events.clear(); inPulse = false;
     }
 
+    // ------------------------------------------------------------ manual control (the receiver thread runs the queued command)
+    void doStart(int mi) {
+        if (active || table().empty()) return;
+        if (mi < 0 || mi >= (int)table().size()) mi = 0;
+        startRx(table()[(size_t)mi], false, (double)n, 0);
+        rx.manual = true;
+    }
+    void doStop() { if (active) finish(rx.rows >= rx.sp->info.height); }
+    void noteLast() { lastMode = rx.sp->info.name; lastVis = -1; lastW = rx.sp->info.width; lastH = rx.sp->info.height; lastSlant = rx.slant + rx.adjSlant; lastOff = rx.off; }
+    // the picture again from the stored audio: in mode `mode` (-1: the one first detected) and with slant (ppm) and shift (pixels) on top
+    void doRedecode(int mode, double slantPpm, double offPx) {
+        const bool live = active;
+        if (!live && !arch.valid) return;
+        const std::vector<float>& src = live ? rec : arch.rec;
+        const uint64_t base = live ? recStart : arch.recStart;
+        const int margin = live ? recMargin : arch.recMargin;
+        const Rx& cur = live ? rx : arch.rx;
+        const int want = mode < 0 ? (live ? origMode : arch.origMode) : mode;
+        const bool same = want == modeIndex(cur.sp);
+        if (want < 0 || want >= (int)table().size() || (live && same) || src.empty()) return;
+        std::vector<double> L(src.size());
+        { double acc = 0; for (size_t j = 0; j < src.size(); j++) { acc += src[j]; L[j] = acc; } }
+        lin = &L; linBase = (double)base; replaying = true;
+        const uint64_t nSave = n;
+        const uint64_t oldId = cur.id; const int64_t t0 = cur.t0;
+        Rx keep; if (live) keep = std::move(rx); else { keep = Rx(); rx = std::move(arch.rx); }
+        if (!live && same) {       // same mode: only the line times move, every line is cut again
+            rx.adjSlant = slantPpm;
+            rx.adjOff = -offPx * rx.sp->scans[0].lenMs / rx.sp->scans[0].px * 8;
+            const int lines = rx.extract;
+            rx.rows = 0; rx.lapRows = rx.filtRows = 0; rx.pendLine = -1; rx.noiseHz2 = rx.noiseHz2;
+            for (auto& h : rx.lapHist) h.assign(kLapBins, 0);
+            std::fill(rx.raw.begin(), rx.raw.end(), 0); std::fill(rx.rgb.begin(), rx.rgb.end(), 0);
+            for (int k = 0; k < lines; k++) extractLine(k);
+            filterRows(rx.rows, true);
+        } else {
+            const double noise = keep.noiseHz2; (void)noise;
+            setupRx(table()[(size_t)want], false, (double)base + margin, 0);
+            rx.manual = true; rx.id = oldId; rx.t0 = t0;
+            n = base + L.size(); active = true;
+            advanceRx();
+            if (active) filterRows(rx.rows, true);
+        }
+        const bool completed = !active || rx.rows >= rx.sp->info.height;
+        n = nSave; lin = nullptr; replaying = false;
+        if (live) {
+            noteLast(); dirty = true; tel.state = 1; active = true;
+            if (completed) finish(true);
+            return;
+        }
+        active = false;
+        rx.id = gNextId++;
+        auto im = snapshot(completed);
+        im->supersedes = oldId;
+        bool found = false;
+        for (auto& h : history) if (h && h->id == oldId) { h = im; found = true; }
+        if (!found) history.insert(history.begin(), im);
+        if (image && image->id == oldId) image = im;
+        imageSeq++; noteLast(); dirty = false; tel.state = 2;
+        arch.rx = std::move(rx); rx = Rx(); rx.sp = arch.rx.sp;
+        if (!same) arch.origMode = arch.origMode;
+    }
+    void runCommands() {
+        Cmd c;
+        { std::lock_guard<std::mutex> lk(cmdMu); c = cmd; cmd = Cmd(); }
+        if (c.stop) doStop();
+        if (c.start) doStart(c.mode);
+        if (c.redec) doRedecode(c.mode, c.slant, c.off);
+    }
+
     void publish(HfdigSstvTelemetry& out) {
+        runCommands();
         if (active && dirty) { image = snapshot(false); imageSeq++; dirty = false; }
         tel.mode = lastMode; tel.visCode = lastVis; tel.width = lastW; tel.height = lastH;
         tel.lines = active ? rx.rows : (image ? image->lines : 0);
         tel.slantPpm = lastSlant; tel.offsetHz = lastOff;
+        tel.modeIndex = (active || arch.valid) ? modeIndex(active ? rx.sp : arch.rx.sp) : -1; tel.adjustable = !active && arch.valid;
         tel.imageSeq = imageSeq; tel.picturesDone = done; tel.image = image; tel.history = history;
         out = tel;
     }
@@ -551,11 +662,15 @@ HfdigSstv::HfdigSstv() : p_(std::make_unique<Impl>()) {}
 HfdigSstv::~HfdigSstv() = default;
 void HfdigSstv::reset() { p_->resetAll(); }
 void HfdigSstv::feedAudio(const float* x, size_t n) {
+    p_->runCommands();
     for (size_t i = 0; i < n; i++) p_->sample(x[i]);
     p_->tel.audioSamples += n;
 }
 void HfdigSstv::telemetry(HfdigSstvTelemetry& out) const { p_->publish(out); }
 void HfdigSstv::setNoiseFilter(bool on) { p_->noiseFilter = on; }
+void HfdigSstv::manualStart(int mode) { std::lock_guard<std::mutex> lk(p_->cmdMu); p_->cmd.start = true; p_->cmd.mode = mode; }
+void HfdigSstv::manualStop() { std::lock_guard<std::mutex> lk(p_->cmdMu); p_->cmd.stop = true; }
+void HfdigSstv::redecode(int mode, double slantPpm, double offsetPx) { std::lock_guard<std::mutex> lk(p_->cmdMu); p_->cmd.redec = true; p_->cmd.mode = mode; p_->cmd.slant = slantPpm; p_->cmd.off = offsetPx; }
 void HfdigSstv::setHistory(std::vector<std::shared_ptr<const HfdigSstvImage>> h) {
     for (const auto& im : h) if (im && im->id >= gNextId.load()) gNextId = im->id + 1;   // new pictures get higher numbers (the screen lists by them)
     if (h.size() > (size_t)kSstvHistory) h.resize((size_t)kSstvHistory);
