@@ -8,6 +8,7 @@
 #include "../app.h"
 #include "dect2/fastscan/handoff.h"
 #include "dect2/fastscan/plan.h"
+#include "dect2/scan/lockout.h"
 #include "dect2/scan/spur_db.h"
 #include "hunt_vm.h"
 
@@ -31,6 +32,9 @@ void hold(bool on);                // keep the parked channel until released
 void skip();                       // back to the sweep now
 void lockOutCurrent();             // lock out the parked frequency, then skip
 void lockOut(double freqHz);       // toggle a row's lockout
+const dect2::scan::LockoutBook& lockBook();                // the hunt's lockouts (Lists tab)
+void unlock(double freqHz);                                // clears a lockout of the hunt
+void setPriority(double freqHz, double everySec, double bwKhz);   // priority channel: visited every everySec s (0 or freq 0: off)
 void togglePriority(double freqHz);
 void tick(App& a);                                          // every frame: takes a lock, parks, follows the carrier, resumes
 }  // namespace huntrun
