@@ -84,6 +84,8 @@ DirOutcome dirClassifyPublic(int status, bool bodyLooksRight, const std::string&
 int dirRetryDelay(int fails, bool soon, int intervalSec);
 // "Sat, 31 Oct 2026 10:00:00 GMT" to unix seconds; false when it is not that form.
 bool dirParseHttpDate(const std::string& s, long long& unixSec);
+// The status code of a response's first line: "HTTP/1.1 200 OK" and "HTTP/2 404" (curl -i over HTTP/2 has no minor version); 0 when it is not one.
+int dirHttpStatus(const char* line);
 
 // The status file the heartbeat keeps up to date (<key file folder>/web_directory_status.json); the app reads it, nothing blocks on it.
 struct DirStatus {
