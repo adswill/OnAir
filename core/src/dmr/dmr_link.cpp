@@ -8,6 +8,7 @@
 #include "dect2/dmr/dmr_lrrp.h"
 #include "dect2/dmr/dmr_nmea.h"
 #include "dect2/dmr/dmr_raw.h"
+#include "dect2/dmr/dmr_mbc.h"
 #include "dect2/dmr/dmr_repair.h"
 #include "dect2/dmr/dmr_response.h"
 #include <algorithm>
@@ -768,8 +769,10 @@ Link::Outcome Link::decodeData(Track& t, const Bits& burst, const float* z, int 
         uint8_t d[10];
         if (cor >= 0 && crcBlockCheck(info, mask, d)) {
             tel_.crcOk++; o.valid = true;
-            // field layout not decoded here: the 80 information bits as hex
-            t.lastBurst = std::string(dt == kDtPiHeader ? "PI header" : dt == kDtMbcHeader ? "MBC header" : "USBD") + " raw " + dmr::rawHex(d, 10);
+            // PI header: layout not decoded, the 80 information bits as hex; MBC header and USBD: fields decoded (dmr_mbc.h)
+            if (dt == kDtPiHeader) t.lastBurst = "PI header raw " + dmr::rawHex(d, 10);
+            else if (dt == kDtMbcHeader) t.lastBurst = dmr::mbcHeaderText(d);
+            else t.lastBurst = dmr::usbdText(d);
         }
         else { tel_.crcBad++; t.lastBurst += " (CRC)"; }
         break;
