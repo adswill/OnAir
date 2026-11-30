@@ -88,7 +88,7 @@ void AtvVideo::Impl::extractPicture(double tL, int row, int field) {
                 palPrev[k] = rvAt(i) * (1.f - f) + rvAt(i + 1) * f;
             }
             const double span = std::max(1e-9, Tr - Br);
-            const float thr2 = (float)(4.0 * noiseVar + (0.05 * span) * (0.05 * span));
+            const float thr2 = (float)(4.0 * noiseVar + (0.02 * span) * (0.02 * span));
             atvPalCombLuma(rawv.data(), palPrev.data(), bpf.data(), nb, bp.data(), len, thr2, lum.data(), palD, palBpD, palOut);
         } else {
             for (size_t k = 0; k < len; k++) lum[k] -= bp[k];
