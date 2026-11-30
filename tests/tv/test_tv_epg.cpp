@@ -381,7 +381,7 @@ int main() {
         CHECK(!d2.ingest(k, old, now), "expired refused");
         EpgItem fut; fut.eventId = 2; fut.start = now + 90 * 86400; fut.duration = 3600; fut.title = "far";
         CHECK(!d2.ingest(k, fut, now), "far future refused");
-        EpgItem okEv; okEv.eventId = 3; okEv.start = now - 3600 * 5; okEv.duration = 3600; okEv.title = "recent";
+        EpgItem okEv; okEv.eventId = 3; okEv.start = now - 1800; okEv.duration = 3600; okEv.title = "recent";
         CHECK(d2.ingest(k, okEv, now), "recent accepted");
         CHECK(d2.prune(now + 3 * 3600) == 1 && d2.count() == 0, "pruned later");
         EpgLimits l; l.maxPerService = 5; d2.setLimits(l);

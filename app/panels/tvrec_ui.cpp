@@ -567,6 +567,19 @@ void detailsPane(App& a) {
         for (auto& c : s.rec.conflicts()) if (c.id == one->id) { ImGui::TextColored(pal::warnAmber(), "%s", tr("Not enough tuners: this overlaps a recording on another multiplex and will not be recorded.")); break; }
         if (one->state == RecJob::Failed || one->state == RecJob::Missed) ImGui::TextColored(pal::warnAmber(), "%s", one->error.c_str());
     }
+    if (ImGui::CollapsingHeader(trw("Schedule"), ImGuiTreeNodeFlags_DefaultOpen)) {
+        ImGui::BeginChild("evsched", ImVec2(0, 160), false);
+        const int64_t nowS = nowUtc();
+        for (const EpgItem& x : s.epg.events(s.selKey)) {
+            if (x.end() <= nowS) continue;
+            char dur[32]; snprintf(dur, sizeof dur, "%d %s", (x.duration + 30) / 60, tr("min"));
+            const std::string line = tvTime(x.start, "both") + "   " + dur + "   " + x.title;
+            ImGui::PushID(x.eventId);
+            if (ImGui::Selectable(line.c_str(), x.eventId == s.selEvent)) s.selEvent = x.eventId;
+            ImGui::PopID();
+        }
+        ImGui::EndChild();
+    }
     ImGui::Separator();
     ImGui::BeginChild("evtxt", ImVec2(0, 0));
     ImGui::PushTextWrapPos(0);
