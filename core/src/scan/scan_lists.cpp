@@ -79,13 +79,15 @@ std::vector<ListItem> bandRanges(const std::vector<bandplan::Plan>& plans, const
 
 std::vector<ListItem> mergeLists(const std::vector<ListItem>& a, const std::vector<ListItem>& b) {
     std::vector<ListItem> out;
-    for (const ListItem& it : a) out.push_back(it);
-    for (const ListItem& it : b) {
+    // one rule for both inputs: a point is dropped when the list already holds it, duplicates inside `a` included
+    auto add = [&](const ListItem& it) {
         const bool dup = !it.range() && std::any_of(out.begin(), out.end(), [&](const ListItem& o) {
             return !o.range() && std::fabs(o.freqHz - it.freqHz) < 1.0 && o.mode == it.mode;
         });
         if (!dup) out.push_back(it);
-    }
+    };
+    for (const ListItem& it : a) add(it);
+    for (const ListItem& it : b) add(it);
     return out;
 }
 

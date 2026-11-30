@@ -208,14 +208,16 @@ Proof proveSync(const HuntTarget& t, const cf32* iq, size_t n, double rate, doub
     const auto z = channel(iq, n, rate, offHz, d);
     const auto fm = discriminator(z);
     if (fm.size() < (size_t)(sps * 40)) { pr.what = "too few samples"; return pr; }
-    // a sync proof needs a signal first: these modes are FSK (constant envelope) or filtered PSK, noise is Rayleigh (spread / mean
-    // about 0.52), and noise through the discriminator correlates with short sync words far too often
+    // the shortest sync pattern decides how much a proof needs: noise through the discriminator correlates with short sync words far too
+    // often, so they need a carrier (envelope spread) first; a 32-symbol pattern (the BLE access address) cannot be matched by noise
+    size_t minLen = sp.pats.empty() ? 0 : sp.pats[0].size();
+    for (const auto& p : sp.pats) minLen = std::min(minLen, p.size());
     double em = 0, es = 0;
     for (const auto& v : z) em += std::abs(v);
     em /= (double)z.size();
     for (const auto& v : z) { const double e = std::abs(v) - em; es += e * e; }
     const double envCv = em > 0 ? std::sqrt(es / (double)z.size()) / em : 1;
-    if (envCv > 0.42) { char b[96]; snprintf(b, sizeof b, "%s: no carrier (envelope spread %.2f)", t.name.c_str(), envCv); pr.what = b; return pr; }
+    if (minLen < 32 && envCv > 0.42) { char b[96]; snprintf(b, sizeof b, "%s: no carrier (envelope spread %.2f)", t.name.c_str(), envCv); pr.what = b; return pr; }
     double best = 0;
     int bestHits = 0;
     for (int k = 0; k < 8; k++) {
@@ -250,14 +252,60 @@ Proof proveSync(const HuntTarget& t, const cf32* iq, size_t n, double rate, doub
                     if (dist > 2 && (dist + 1) % sp.period <= 2) { h = std::max(h, 2); }
                     else if (dist > 2 && dist % sp.period <= 1) { h = std::max(h, 2); }
                 }
-            if (!hits.empty() && best >= 0.95) h = std::max(h, sp.minHits);   // one very clean sync
+            // one very clean sync proves the mode, but only for a long pattern: a 10- or 11-symbol pattern (NXDN, TETRA) matches random
+            // data at 0.95 in about one position per capture, so it needs its hits one frame apart as well
+            if (minLen >= 16 && !hits.empty() && best >= 0.95) h = std::max(h, sp.minHits);
         }
         bestHits = std::max(bestHits, h);
     }
     pr.score = best;
+    pr.hits = bestHits;
     pr.ok = bestHits >= sp.minHits;
     char b[96];
     snprintf(b, sizeof b, "%s sync r=%.2f hits=%d", t.name.c_str(), best, bestHits);
+    pr.what = b;
+    return pr;
+}
+
+// Bluetooth LE advertising: the 32-bit access address as one coherent matched filter over the whole pattern (1 Mbit/s GFSK, +-250 kHz).
+// A single discriminator sample per symbol has too little SNR at a weak capture; the complex sum over all 32 symbols does not.
+Proof proveBle(const HuntTarget& t, const cf32* iq, size_t n, double rate, double offHz) {
+    Proof pr;
+    const SyncSpec sp = syncSpec(t.id);
+    if (sp.pats.empty()) { pr.what = t.name + ": no pattern"; return pr; }
+    const int d = std::max(1, (int)(rate / (t.symRate * 8)));
+    const double rOut = rate / d;
+    const auto z = channel(iq, n, rate, offHz, d);
+    const std::vector<double>& p = sp.pats[0];
+    const size_t L = (size_t)std::floor((double)p.size() * rOut / t.symRate);
+    if (L < 8 || z.size() < L) { pr.what = t.name + ": too few samples"; return pr; }
+    const double kDev = 250e3;   // modulation index 0.5 at 1 Mbit/s
+    std::vector<cd> T(L);
+    double ph = 0;
+    for (size_t m = 0; m < L; m++) {
+        const size_t j = std::min((size_t)((double)m * t.symRate / rOut), p.size() - 1);
+        T[m] = cd(std::cos(ph), std::sin(ph));
+        ph += 2 * M_PI * p[j] * kDev / rOut;
+    }
+    std::vector<double> pw(z.size() + 1, 0.0);   // running energy of the capture
+    for (size_t i = 0; i < z.size(); i++) pw[i + 1] = pw[i] + std::norm(z[i]);
+    const double tn = std::sqrt((double)L), kThr = 0.6;   // normalised correlation: 1 for a clean copy, about 0.1 for noise
+    double best = 0;
+    int hits = 0;
+    bool inRun = false;
+    for (size_t s = 0; s + L <= z.size(); s++) {
+        cd c(0, 0);
+        for (size_t m = 0; m < L; m++) c += z[s + m] * std::conj(T[m]);
+        const double e = pw[s + L] - pw[s];
+        const double r = e > 1e-12 ? std::abs(c) / (tn * std::sqrt(e)) : 0;
+        best = std::max(best, r);
+        if (r >= kThr) { if (!inRun) hits++; inRun = true; }
+        else inRun = false;
+    }
+    pr.score = best;
+    pr.ok = hits >= sp.minHits;
+    char b[96];
+    snprintf(b, sizeof b, "%s sync r=%.2f hits=%d", t.name.c_str(), best, hits);
     pr.what = b;
     return pr;
 }
@@ -387,7 +435,9 @@ Proof proveHdlc(const HuntTarget& t, const cf32* iq, size_t n, double rate, doub
             }
         }
     }
-    pr.ok = bestRun >= 3;
+    // four flags in a row: noise and other modes give three in a row about once in 16 captures (a flag is 1 in 256 random bytes),
+    // four in a row is far rarer, and a real APRS or AIS frame starts with many flags
+    pr.ok = bestRun >= 4;
     pr.score = std::min(bestRun, 8) / 8.0;
     char b[96];
     snprintf(b, sizeof b, "%s flags in a row=%d", t.name.c_str(), bestRun);
@@ -771,6 +821,7 @@ Proof proveTarget(const HuntTarget& t, const cf32* iq, size_t n, double rate, do
     else if (t.id == "am") pr = proveAm(t, iq, n, rate, offHz);
     else if (t.id == "nfm" || t.id == "wfm") pr = proveFm(t, iq, n, rate, offHz, t.id == "wfm");
     else if (t.id == "aprs" || t.id == "ais") pr = proveHdlc(t, iq, n, rate, offHz);
+    else if (t.id == "ble") pr = proveBle(t, iq, n, rate, offHz);
     else if (t.id == "adsb") pr = proveAdsb(t, iq, n, rate, offHz);
     else if (t.id == "acars") pr = proveAcars(t, iq, n, rate, offHz);
     else if (t.id == "vdl2") pr = proveVdl2(t, iq, n, rate, offHz);
@@ -784,14 +835,17 @@ Proof proveTarget(const HuntTarget& t, const cf32* iq, size_t n, double rate, do
 HuntUnknown describeUnknown(const cf32* iq, size_t n, double rate, double offHz, double freqHz, const HuntCandidate& c) {
     HuntUnknown u;
     u.freqHz = freqHz; u.snrDb = c.snrDb; u.bwHz = c.bwHz;
-    Proof best;
-    std::string bestId;
+    Proof best, guessProof;
+    std::string bestId, guessId;
     for (const auto& t : huntTargets()) {
         if (t.id == kHuntAnyId || t.id == kHuntSweepId) continue;
         const Proof p = proveTarget(t, iq, n, rate, offHz);
+        if (p.ok) continue;   // a confirmed proof is not a partial guess; a constant-envelope FM proof passes on any steady carrier, speech included
         if (bestId.empty() || p.score > best.score) { best = p; bestId = t.id; }
+        // a guess needs hits over several windows (two or more, under the proof's own threshold), never one best-window statistic
+        if (p.hits >= 2 && (guessId.empty() || p.score > guessProof.score)) { guessProof = p; guessId = t.id; }
     }
-    u.guess = best.score >= kHuntGuessMin ? bestId : std::string();
+    u.guess = !guessId.empty() && guessProof.score >= kHuntGuessMin ? guessId : std::string();
     char b[160];
     std::snprintf(b, sizeof b, "%s, snr %.1f dB, width %.1f kHz", best.what.c_str(), c.snrDb, c.bwHz / 1e3);
     u.evidence = b;

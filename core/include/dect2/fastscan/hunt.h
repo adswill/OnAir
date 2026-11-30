@@ -60,7 +60,7 @@ HuntSetup huntSetup(const FreqRange& range, const HuntTarget& t, double userBwHz
 double fastHopSec(const RadioProfile& r, double settleSec, double blockBytes, double lookSec);
 
 // ---- stage 2: proof ----
-struct Proof { bool ok = false; double score = 0; std::string what; std::string mode; };   // mode: the proving target's id (empty unless ok)
+struct Proof { bool ok = false; double score = 0; std::string what; std::string mode; int hits = 0; };   // mode: the proving target's id (empty unless ok); hits: sync hits over the windows
 // iq: a capture at rateHz of the hop; offHz: the channel's offset from the centre. The deadline is the caller's (how much it captured).
 Proof proveTarget(const HuntTarget& t, const cf32* iq, size_t n, double rateHz, double offHz);
 
