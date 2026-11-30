@@ -7,6 +7,7 @@
 #include "../d40/d40_ui.h"
 #include "transcribe/transcribe_app.h"
 #include "ui/ui_common.h"
+#include "ui/kit/kit.h"
 #include "gfx/plot.h"
 #include "dect2/airband/airband_gen.h"
 #include "dect2/airband/airband_mil.h"
@@ -245,6 +246,23 @@ void led(ImU32 col) {
     ImGui::SameLine(0, 2 * gUi);
 }
 
+// The panel's one warning line, queued for kit::warnFlush: channels outside what the radio takes in (the capture
+// buttons follow it), else the scanner note
+void queueWarning(const App& a) {
+    if (!live(a)) return;
+    const auto& t = a.rx.airband;
+    int in = 0;
+    for (size_t i = 0; i < t.channels.size() && i < S.chans.size(); i++) in += t.channels[i].inBand;
+    if (!S.chans.empty() && !(t.channels.size() < S.chans.size() || in == (int)S.chans.size())) {
+        char b[192];
+        if (in) snprintf(b, sizeof b, tr("%d of %zu channels are outside what the radio takes in now. Tune to a capture:"), (int)S.chans.size() - in, S.chans.size());
+        else snprintf(b, sizeof b, tr("None of the %zu channels is inside what the radio takes in now. Tune to a capture:"), S.chans.size());
+        kit::warnLine(2, b);
+        return;
+    }
+    if (t.hopOn && S.hopOn && t.hopGroups > 1) kit::warnLine(1, tr("Scanning: moves to busy channels by itself — turn off Hop across the band to stay on one frequency"));
+}
+
 // What is in the list but outside what the radio takes in: one button per capture that holds some of it
 void captureBanner(App& a) {
     if (!live(a) || S.chans.empty()) return;
@@ -255,10 +273,6 @@ void captureBanner(App& a) {
     std::vector<double> f;
     for (const auto& c : S.chans) f.push_back(c.freqHz);
     const auto g = dect2::airbandPlanGroups(f, dect2::airbandUsableSpanHz(a.engine.sampleRate() > 0 ? a.engine.sampleRate() : a.tune.sampleRate));
-    ImGui::PushTextWrapPos(0);
-    if (in) ImGui::TextColored(pal::warnAmber(), tr("%d of %zu channels are outside what the radio takes in now. Tune to a capture:"), (int)S.chans.size() - in, S.chans.size());
-    else ImGui::TextColored(pal::warnAmber(), tr("None of the %zu channels is inside what the radio takes in now. Tune to a capture:"), S.chans.size());
-    ImGui::PopTextWrapPos();
     for (size_t k = 0; k < g.size(); k++) {
         char b[96];
         snprintf(b, sizeof b, "%.3f - %.3f MHz (%zu)##capt%zu", g[k].loHz / 1e6, g[k].hiHz / 1e6, g[k].members.size(), k);
@@ -273,6 +287,10 @@ void channelView(App& a) {
     airportSection(a, applyChannels);
     addRow(a);
     ImGui::Spacing();
+    queueWarning(a);
+    ImGui::PushTextWrapPos(0);
+    kit::warnFlush();
+    ImGui::PopTextWrapPos();
     captureBanner(a);
     const auto& tel = a.rx.airband;
     if (live(a) && !S.chans.empty()) {
@@ -283,9 +301,8 @@ void channelView(App& a) {
         else if (inBand) ImGui::TextDisabled("%s", tr("No signal: every channel is quiet."));
     }
     if (S.autoOn) { ImGui::PushTextWrapPos(0); ImGui::TextDisabled("%s", tr("Auto opens every carrier that transmits. Use Listen to hear a carrier you see. Guide: docs/AIRBAND-AUTO.md")); ImGui::PopTextWrapPos(); }   // #668
-    if (live(a) && S.hopOn && tel.hopOn && tel.hopGroups > 1) {   // the scanner moves the dial by itself: say so
+    if (live(a) && S.hopOn && tel.hopOn && tel.hopGroups > 1) {   // the scanner moves the dial by itself: its warning line is queued above
         ImGui::PushTextWrapPos(0);
-        ImGui::TextColored(pal::warnAmber(), "%s", tr("Scanning: moves to busy channels by itself — turn off Hop across the band to stay on one frequency"));
         if (S.hopMhz > 0) ImGui::TextDisabled(tr("Now at %.3f MHz, moved there: %s"), S.hopMhz, (S.hopBusy ? tr("busy") : tr("next")));
         if (tel.hopNextHz > 0) ImGui::TextDisabled(tr("Window %d of %d, next %.3f MHz"), tel.hopGroup + 1, tel.hopGroups, tel.hopNextHz / 1e6);
         ImGui::PopTextWrapPos();
@@ -440,7 +457,8 @@ void seenView(App& a) {
     }
     if (v.empty()) { flowNext(8 * gUi); ImGui::TextDisabled("%s", tr("Nothing yet: carriers show here a moment after they start transmitting.")); }
     flowEnd();
-    if (!v.empty() && v.front()->approx) ImGui::TextColored(pal::warnAmber(), "%s", tr("The radio's tuning error is not measured yet: names may be off by a channel."));
+    if (!v.empty() && v.front()->approx) kit::warnLine(1, tr("The radio's tuning error is not measured yet: names may be off by a channel."));
+    kit::warnFlush();
     if (!ImGui::BeginTable("##airseen", 6, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_BordersInnerV, ImVec2(0, ImGui::GetContentRegionAvail().y))) return;
     ImGui::TableSetupScrollFreeze(0, 1);
     ImGui::TableSetupColumn("Channel"); ImGui::TableSetupColumn("Airport"); ImGui::TableSetupColumn("Level"); ImGui::TableSetupColumn("Heard");
