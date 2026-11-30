@@ -51,6 +51,14 @@ uint64_t hashBytes(const std::vector<uint8_t>& d) {
 
 struct Rec { PacketStation s; };
 
+// A callsign as the packet carries it, for comparing: blanks at the ends cut, upper case
+static std::string callKey(const std::string& c) {
+    const size_t a = c.find_first_not_of(' '), b = c.find_last_not_of(' ');
+    std::string s = a == std::string::npos ? std::string() : c.substr(a, b - a + 1);
+    for (char& ch : s) if (ch >= 'a' && ch <= 'z') ch = (char)(ch - 32);
+    return s;
+}
+
 } // namespace
 
 struct PacketReceiver::Impl {
@@ -101,6 +109,7 @@ struct PacketReceiver::Impl {
     std::deque<PacketFrameInfo> frames;
     std::unordered_map<std::string, Rec> stations;
     AprsMessageLog msgs;                   // messages and bulletins (aprs_board.h)
+    AprsTrendStore telTrends;              // the scaled telemetry series per station (aprs_trend.h)
     PacketTelemetry t;
     int lastState = 0;
     PacketTelemetry pub;
@@ -185,6 +194,7 @@ struct PacketReceiver::Impl {
             for (AprsWx& w : kv.second.s.wxHist) w.timeSec += dt;
         }
         msgs.shiftTimes(dt);
+        telTrends.shiftTimes(dt);
         paths.shiftTimes(dt);
     }
     void fillLists(PacketTelemetry& o) const {
@@ -195,6 +205,7 @@ struct PacketReceiver::Impl {
         o.stations.clear();
         for (const PacketStation* s : order) o.stations.push_back(*s);
         o.messages = msgs.list();
+        o.telTrends = telTrends;
         o.myCall = msgs.myCall();
     }
     void republish() {   // procMu held: the lists alone, with no signal to wait for
@@ -290,6 +301,7 @@ struct PacketReceiver::Impl {
             if (stations.size() >= kMaxStations()) {
                 auto old = stations.begin();
                 for (auto j = stations.begin(); j != stations.end(); ++j) if (j->second.s.lastHeardSec < old->second.s.lastHeardSec) old = j;
+                telTrends.forget(old->first);
                 stations.erase(old);
             }
             it = stations.emplace(call, Rec()).first;
@@ -377,7 +389,29 @@ struct PacketReceiver::Impl {
         } else touchStation(pf.from, isAprs ? &a : nullptr, false, "", tnow);
         if (isAprs && (a.type == "Object" || a.type == "Item") && !a.name.empty()) touchStation(a.name, &a, true, inner.empty() ? pf.from : inner, tnow);
         if (isAprs && a.type == "Message") noteMessage(inner.empty() ? pf.from : inner, a, tnow);
+        {   // telemetry: the definitions a station sends to itself, and its T# frames (aprs_telemetry.h)
+            const std::string src = inner.empty() ? pf.from : inner;
+            if (isAprs && a.type == "Message" && callKey(a.name) == callKey(src)) noteTelemetryDefs(src, a.text);
+            else if (f.isUi() && f.pid == 0xF0 && f.info.rfind("T#", 0) == 0) noteTelemetryFrame(src, f.info, tnow);
+        }
         clearFailsNear(baud, tt);
+    }
+
+    // the definitions a station sends to itself (PARM., UNIT., EQNS., BITS.): kept for that station
+    void noteTelemetryDefs(const std::string& src, const std::string& text) {
+        auto it = stations.find(src);
+        if (it != stations.end() && aprsTelemetryFeedDefs(text, it->second.s.tel)) it->second.s.hasTel = true;
+    }
+    // a T# frame: its raw values and bits kept, the scaled values into the station's trend series
+    void noteTelemetryFrame(const std::string& src, const std::string& info, double tnow) {
+        auto it = stations.find(src);
+        TelemetryFrame fr;
+        if (it == stations.end() || !aprsTelemetryParseT(info, fr)) return;
+        PacketStation& s = it->second.s;
+        s.hasTelFrame = true; s.telFrame = fr; s.telFrameSec = tnow;
+        const auto v = aprsTelemetryApply(s.tel, fr.raw);
+        for (size_t i = 0; i < 5; i++) s.telScaled[i] = v[i];
+        aprsTrendAddTelemetry(telTrends, src, tnow, s.tel, fr.raw);
     }
 
     // a message, bulletin, ack or reject: into the Messages view, and new ones to the automations (aprs.message)
@@ -565,7 +599,7 @@ bool PacketReceiver::telemetry(PacketTelemetry& out, uint64_t lastSeq) {
 }
 void PacketReceiver::clearResults() {
     std::lock_guard<std::mutex> lk(p_->procMu);
-    p_->frames.clear(); p_->stations.clear(); p_->msgs.clear();
+    p_->frames.clear(); p_->stations.clear(); p_->msgs.clear(); p_->telTrends.clear();
     p_->paths.clear();
     p_->republish();
     { std::lock_guard<std::mutex> tl(p_->telMu); p_->pub.digis.clear(); p_->pub.edges.clear(); p_->pub.directFrames = 0; }

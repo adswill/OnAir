@@ -3,11 +3,11 @@
 
 // APRS trend series: a time series per station and per value (weather, telemetry channels), for the small trend plots in a station's detail.
 // Pure logic, header only: no receiver, no UI. A point is a value heard at a signal time; the store keeps the last 24 h, at most
-// kTrendMaxPoints points per series, oldest first. NaN values are not stored. Telemetry bodies ("T#" frames, APRS101 chapter 13) are parsed here.
+// kTrendMaxPoints points per series, oldest first. NaN values are not stored. The telemetry series come from the T# frames of aprs_telemetry.h.
 #pragma once
 #include <algorithm>
 #include <cmath>
-#include <cstdlib>
+#include "aprs_telemetry.h"
 #include <map>
 #include <string>
 #include <vector>
@@ -55,47 +55,17 @@ public:
     }
     void shiftTimes(double dt) { for (auto& c : m_) for (auto& s : c.second) for (auto& p : s.second) p.timeSec += dt; }
     void clear() { m_.clear(); }
+    void forget(const std::string& call) { m_.erase(call); }
     bool empty() const { return m_.empty(); }
 
 private:
     std::map<std::string, std::map<std::string, std::vector<AprsTrendPoint>>> m_;
 };
 
-// An APRS telemetry body, the text after "T#": "sss,a1,a2,a3,a4,a5,bbbbbbbb". seq -1 when it is not a number (the "MIC" metadata sequence);
-// an analog channel is NaN when the field is empty or not a number; bits -1 when absent, else the 8 digits as a number (bit 1 is the last digit).
-struct AprsTelemetryBody {
-    int seq = -1;
-    double analog[5] = {NAN, NAN, NAN, NAN, NAN};
-    int bits = -1;
-};
-
-inline bool aprsParseTelemetry(const std::string& body, AprsTelemetryBody& out) {
-    out = AprsTelemetryBody();
-    std::vector<std::string> f;
-    size_t a = 0;
-    for (;;) {
-        const size_t c = body.find(',', a);
-        f.push_back(body.substr(a, c == std::string::npos ? std::string::npos : c - a));
-        if (c == std::string::npos) break;
-        a = c + 1;
-    }
-    if (f.empty() || f.size() > 7) return false;
-    auto number = [](const std::string& s, double& v) {
-        if (s.empty()) return false;
-        char* end = nullptr;
-        v = std::strtod(s.c_str(), &end);
-        return end == s.c_str() + s.size() && std::isfinite(v);
-    };
-    const std::string& q = f[0];
-    if (!q.empty() && q.size() <= 4 && std::all_of(q.begin(), q.end(), [](char c) { return c >= '0' && c <= '9'; })) out.seq = std::atoi(q.c_str());
-    for (size_t i = 1; i < f.size() && i <= 5; i++) { double v; if (number(f[i], v)) out.analog[i - 1] = v; }
-    if (f.size() == 7 && f[6].size() == 8) {
-        int b = 0;
-        bool ok = true;
-        for (char c : f[6]) { if (c != '0' && c != '1') { ok = false; break; } b = b * 2 + (c - '0'); }
-        if (ok) out.bits = b;
-    }
-    return true;
+// The scaled analog values of a T# frame into the station's series, named by its PARM. names (CH1 to CH5 when unnamed)
+inline void aprsTrendAddTelemetry(AprsTrendStore& st, const std::string& call, double timeSec, const TelemetryDefs& defs, const int (&raw)[5]) {
+    const auto v = aprsTelemetryApply(defs, raw);
+    for (size_t i = 0; i < 5; i++) st.add(call, defs.names[i].empty() ? "CH" + std::to_string(i + 1) : defs.names[i], timeSec, v[i]);
 }
 
 } // namespace dect2

@@ -5,6 +5,8 @@
 // The first members are copied into RxTelemetry (history plot, top bar): keep them and their meaning.
 #pragma once
 #include "aprs_board.h"
+#include "aprs_telemetry.h"
+#include "aprs_trend.h"
 #include "packet_path.h"
 #include <cstdint>
 #include <cstdio>
@@ -46,6 +48,12 @@ struct PacketStation {
     bool hasWx = false;          // a weather station (aprs_board.h): the last values, merged over the reports, and the last 24 h
     AprsWx wx;
     std::vector<AprsWx> wxHist;
+    bool hasTel = false;         // PARM. / UNIT. / EQNS. / BITS. sent by this station to itself (aprs_telemetry.h)
+    TelemetryDefs tel;
+    bool hasTelFrame = false;    // the last T# frame: its raw values and bits, the scaled analog values, when heard
+    double telFrameSec = 0;
+    TelemetryFrame telFrame;
+    double telScaled[5] = {0, 0, 0, 0, 0};
 };
 
 struct PacketTelemetry {
@@ -77,6 +85,7 @@ struct PacketTelemetry {
     // results (the newest frame last; the stations newest first)
     std::vector<PacketFrameInfo> frames;
     std::vector<PacketStation> stations;
+    AprsTrendStore telTrends;               // the scaled telemetry series per station (aprs_trend.h)
     std::vector<AprsMessage> messages;      // messages, bulletins and weather service bulletins, oldest first (aprs_board.h)
     std::string myCall;                     // setMyCall(): the user's callsign, for "to me"
 };
