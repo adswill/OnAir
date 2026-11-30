@@ -5908,3 +5908,303 @@ Out-landings	Außenlandungen
 Alt	Höhe
 no aircraft heard yet	noch kein Flugzeug gehört
 payloads	Nutzlasten
+reserved key	reserviert
+FLARM beside it	FLARM daneben
+farthest	am weitesten
+simulated aircraft around the receiver position, four made-up devices on every channel	simulierte Flugzeuge um die Empfängerposition, vier erfundene Geräte auf jedem Kanal
+Every aircraft with a position as a point, for Google Earth (KML) or a GPS app (GPX)	Jedes Flugzeug mit Position als Punkt, für Google Earth (KML) oder eine GPS-App (GPX)
+Positions KML...	Positionen KML...
+Positions GPX...	Positionen GPX...
+Log-ons	Anmeldungen
+Signal units	Signaleinheiten
+Save each transmission	Jede Sendung speichern
+Every squelch opening of every channel becomes a short WAV named with the channel, the frequency and the UTC time. How many are kept, and for how many days, is set in the list below.	Jede Rauschsperren-Öffnung jedes Kanals wird zu einer kurzen WAV-Datei, benannt nach Kanal, Frequenz und UTC-Zeit. Wie viele behalten werden und für wie viele Tage, wird in der Liste unten eingestellt.
+Auto##airauto	Auto##airauto
+Open every carrier that keys up on the airband raster by itself: no list and no airport needed. 121.500 (guard) is always open and has priority. What it hears is remembered.	Öffnet jeden Träger, der auf dem Flugfunk-Raster von selbst sendet: keine Liste und kein Flughafen nötig. 121.500 (Notfrequenz) ist immer offen und hat Vorrang. Was er hört, wird gemerkt.
+Blacklist	Sperrliste
+Carriers listed here are never opened by Auto. Block one from the seen carriers below, or type its frequency.	Hier gelistete Träger öffnet Auto nie. Sperre einen aus den unten gesehenen Trägern oder tippe seine Frequenz ein.
+not a channel: 118.000 - 136.990 on the 25 or 8.33 kHz raster, or 225.000 - 399.975 (military UHF) on the 25 kHz raster	kein Kanal: 118.000 - 136.990 im 25- oder 8,33-kHz-Raster oder 225.000 - 399.975 (militärisches UHF) im 25-kHz-Raster
+Remove##airblack	Entfernen##airblack
+Hop across the band##airhop	Über das Band springen##airhop
+When the radio cannot take the whole band (or your whole channel list) at once: it moves between captures by itself, stays where something is said, and comes back to busy ones more often. Channels marked P are visited at least every fourth move. A list that fits in one capture never hops.	Wenn das Radio nicht das ganze Band (oder deine ganze Kanalliste) auf einmal aufnehmen kann: Es wechselt zwischen den Aufnahmen von selbst, bleibt dort, wo etwas gesagt wird, und kehrt öfter zu belegten Kanälen zurück. Mit P markierte Kanäle werden mindestens bei jedem vierten Wechsel besucht. Eine Liste, die in eine Aufnahme passt, springt nie.
+Hold##airhold	Halten##airhold
+Military UHF##airmil	Militärisches UHF##airmil
+Scanning: moves to busy channels by itself — turn off Hop across the band to stay on one frequency	Suchlauf: wechselt von selbst zu belegten Kanälen — schalte Über das Band springen aus, um auf einer Frequenz zu bleiben
+Now at %.3f MHz, moved there: %s	Jetzt bei %.3f MHz, dorthin gewechselt: %s
+busy	belegt
+next	nächste
+Window %d of %d, next %.3f MHz	Fenster %d von %d, als Nächstes %.3f MHz
+Auto, on air: %s	Auto, auf Sendung: %s
+Auto, watching: %s	Auto, beobachtet: %s
+Auto: waiting for a carrier to key up.	Auto: wartet, bis ein Träger sendet.
+Scanning the band in %d captures, now %d.	Das Band wird in %d Aufnahmen abgesucht, jetzt %d.
+Stop##lis	Stopp##lis
+Listen##lis	Hören##lis
+30 s##rpl	30 s##rpl
+Saved: play it in Recordings.	Gespeichert: in Aufnahmen abspielen.
+Replay: the last 30 s of transmissions on this channel (the gaps left out), saved as a clip in Recordings.	Wiederholung: die letzten 30 s der Sendungen auf diesem Kanal (ohne die Pausen), als Clip in Aufnahmen gespeichert.
+Only active##airact	Nur aktive##airact
+Listen##seen	Hören##seen
+Hear it now without adding it to the list.	Jetzt hören, ohne ihn zur Liste hinzuzufügen.
+Block##seen	Sperren##seen
+Auto never opens this carrier by itself. Undo it in Blacklist.	Auto öffnet diesen Träger nie von selbst. Rückgängig in der Sperrliste machen.
+Recordings	Aufnahmen
+Loaded %s, the nearest airport (%.0f km): %zu channels.	%s geladen, der nächste Flughafen (%.0f km): %zu Kanäle.
+Listening to %s %s, %.3f MHz (best guess from the aircraft's height and position).	Höre %s %s auf %.3f MHz (beste Schätzung aus Höhe und Position des Flugzeugs).
+Listening to %s: all its channels.	Höre %s: alle seine Kanäle.
+Airports##airportsec	Flughäfen##airportsec
+Near me##aptnear	In meiner Nähe##aptnear
+Load channels##aptload	Kanäle laden##aptload
+Save as memory set##aptmem	Als Speichersatz sichern##aptmem
+Downloading ...##aptweb	Lade herunter ...##aptweb
+Refresh from the web##aptweb	Aus dem Web aktualisieren##aptweb
+Import CSV ...##aptimp	CSV importieren ...##aptimp
+Back to built-in##aptback	Zurück zu den eingebauten##aptback
+Filter (on)	Filter (an)
+Show only some stations: Class A, Class B, base stations, aids to navigation, groups of ship types, and countries	Nur einige Stationen zeigen: Klasse A, Klasse B, Basisstationen, Navigationshilfen, Gruppen von Schiffstypen und Länder
+Station class	Stationsklasse
+Ship type (ships without a type heard yet are "Not received")	Schiffstyp (Schiffe ohne bisher gehörten Typ sind „Nicht empfangen")
+Country (flag state of the MMSI); none ticked shows all	Land (Flaggenstaat der MMSI); ohne Haken werden alle gezeigt
+no station heard yet	noch keine Station gehört
+Moving only (0.5 kn or more)	Nur fahrende (0,5 kn oder mehr)
+Show everything	Alles zeigen
+Alerts go to Automations as ais.cpa and ais.geofence (notification, sound, webhook, recording ...). Both are off until you turn them on.	Warnungen gehen als ais.cpa und ais.geofence an Automatisierungen (Benachrichtigung, Ton, Webhook, Aufnahme ...). Beide sind aus, bis du sie einschaltest.
+Close-approach alerts (CPA)	Warnungen bei Annäherung (CPA)
+Set the receiver position first (Settings): the closest approach is measured to it.	Setze zuerst die Empfängerposition (Einstellungen): Die nächste Annäherung wird dazu gemessen.
+closer than (nm)	näher als (nm)
+within (minutes)	innerhalb (Minuten)
+Geofences	Geofences
+One per line:  name;lat,lon,radius_nm   or   name;poly;lat,lon lat,lon lat,lon ...	Eine pro Zeile:  Name;lat,lon,radius_nm   oder   Name;poly;lat,lon lat,lon lat,lon ...
+Alerts use the station filter (the Filter button above the table): only the stations it shows raise them.	Warnungen nutzen den Stationsfilter (die Schaltfläche Filter über der Tabelle): nur die Stationen, die er zeigt, lösen sie aus.
+Spoof, clone and dark-ship checks	Prüfung auf Spoofing, Klone und dunkle Schiffe
+Flags positions no ship could reach, one MMSI in two places, aids that moved, wrong station class, impossible speeds, renamed ships, and ships that went silent inside the sea this receiver covers. Automatic; alerts go to Automations as ais.anomaly.	Markiert Positionen, die kein Schiff erreichen könnte, eine MMSI an zwei Orten, verschobene Hilfen, falsche Stationsklasse, unmögliche Geschwindigkeiten, umbenannte Schiffe und Schiffe, die im Meer dieses Empfängers verstummt sind. Automatisch; Warnungen gehen als ais.anomaly an Automatisierungen.
+dark ship: silent for (minutes)	dunkles Schiff: still seit (Minuten)
+jump: speed limit (kn)	Sprung: Geschwindigkeitsgrenze (kn)
+same ship again after (minutes)	gleiches Schiff wieder nach (Minuten)
+my own ship is moving	mein eigenes Schiff fährt
+speed (kn)	Geschwindigkeit (kn)
+course (deg)	Kurs (Grad)
+Anomalies	Auffälligkeiten
+ships tracked	verfolgte Schiffe
+bearing sectors known	bekannte Peilsektoren
+farthest range	größte Reichweite
+Set the receiver position (Settings) to turn on the dark-ship check.	Setze die Empfängerposition (Einstellungen), um die Prüfung auf dunkle Schiffe einzuschalten.
+Learning what this receiver hears in each direction (the dark-ship check starts by itself).	Lernt, was dieser Empfänger in jeder Richtung hört (die Prüfung auf dunkle Schiffe startet von selbst).
+UTC	UTC
+Ship	Schiff
+Recent alerts	Letzte Warnungen
+UN/LOCODE: two letters for the country and three for the place, as many crews type it.	UN/LOCODE: zwei Buchstaben für das Land und drei für den Ort, wie viele Besatzungen es eintippen.
+other spellings, comma separated	andere Schreibweisen, durch Komma getrennt
+Port is here (receiver position)##aposr	Hafen ist hier (Empfängerposition)##aposr
+The port's position gives the distance and an ETA from each vessel's speed. Without it only the declared ETA is shown.	Die Position des Hafens liefert die Entfernung und eine ETA aus der Geschwindigkeit jedes Schiffs. Ohne sie wird nur die angegebene ETA gezeigt.
+Type a port to see the vessels that give it as their destination.	Tippe einen Hafen ein, um die Schiffe zu sehen, die ihn als Ziel angeben.
+ETA (declared)	ETA (angegeben)
+ETA (speed)	ETA (Geschwindigkeit)
+Draught	Tiefgang
+Destination as sent	Ziel wie gesendet
+Channels in the capture: %s%s%s%s	Kanäle in der Aufnahme: %s%s%s%s
+AIS 1 + 2 (162.000)	AIS 1 + 2 (162.000)
+all four (159.400)	alle vier (159.400)
+One capture of %.1f Msps or more holds AIS 1, AIS 2 and the long-range channels 75 and 76 (message 27)	Eine Aufnahme mit %.1f Msps oder mehr enthält AIS 1, AIS 2 und die Fernkanäle 75 und 76 (Nachricht 27)
+Hop: AIS 1 + 2 for 1 min, 75 + 76 for 3 min 20 s	Wechsel: AIS 1 + 2 für 1 min, 75 + 76 für 3 min 20 s
+For a radio that cannot hold all four channels: message 27 comes every 3 minutes, so a dwell a little longer than that hears every class A ship in range once	Für ein Radio, das nicht alle vier Kanäle halten kann: Nachricht 27 kommt alle 3 Minuten, daher hört eine etwas längere Verweildauer jedes Klasse-A-Schiff in Reichweite einmal.
+Satellite mode (Doppler +-4.5 kHz, collisions)	Satellitenmodus (Doppler +-4.5 kHz, Kollisionen)
+For IQ received by a satellite in low earth orbit: wider channel filters, Doppler tracking, and decoding of bursts that land on top of each other (more CPU)	Für IQ eines Satelliten in niedriger Erdumlaufbahn: breitere Kanalfilter, Doppler-Nachführung und Dekodierung von Bursts, die übereinanderliegen (mehr CPU)
+Vessels ever heard: %zu   today: %u, of them new: %u   farthest today: %.0f km	Jemals gehörte Schiffe: %zu   heute: %u, davon neu: %u   weitester heute: %.0f km
+Farthest ever: class A %.0f km (%s), class B %.0f km (%s), others %.0f km (%s)	Am weitesten jemals: Klasse A %.0f km (%s), Klasse B %.0f km (%s), andere %.0f km (%s)
+Set the receiver position for distances (Tuner, Locate).	Setze die Empfängerposition für Entfernungen (Tuner, Orten).
+Days CSV...##aisseen	Tage als CSV...##aisseen
+No days yet: the log fills while the receiver runs.	Noch keine Tage: Das Protokoll füllt sich, während der Empfänger läuft.
+unique vessels per day (30 days)	verschiedene Schiffe pro Tag (30 Tage)
+vessels per hour today (local, 0-23)	Schiffe pro Stunde heute (Ortszeit, 0-23)
+Find MMSI, name or type	MMSI, Name oder Typ suchen
+First heard	Zuerst gehört
+Days	Tage
+unknown country	unbekanntes Land
+no stations heard yet	noch keine Stationen gehört
+click a station	Klicke auf eine Station
+MMSI type	MMSI-Typ
+fix device	Positionsgerät
+fix accuracy	Positionsgenauigkeit
+high, 10 m or better	hoch, 10 m oder besser
+low, over 10 m	niedrig, über 10 m
+in use	in Benutzung
+not in use	nicht in Benutzung
+on the map	auf der Karte
+Content	Inhalt
+nothing interpreted yet	noch nichts ausgewertet
+click a row	Klicke auf eine Zeile
+Name or MMSI boxes on the map. Zoomed in: from zoom 10 on. Off: only the selected vessel and the one under the pointer. All: every vessel. Click to change.	Namens- oder MMSI-Kästchen auf der Karte. Hineingezoomt: ab Zoom 10. Aus: nur das gewählte Schiff und das unter dem Zeiger. Alle: jedes Schiff. Klicke zum Ändern.
+Every vessel with a position as a point and every track as a line, for Google Earth (KML) or a GPS app (GPX)	Jedes Schiff mit Position als Punkt und jede Spur als Linie, für Google Earth (KML) oder eine GPS-App (GPX)
+Tracks KML...	Spuren KML...
+Tracks GPX...	Spuren GPX...
+Flag	Flagge
+Send to chart app (UDP)	An Seekarten-App senden (UDP)
+Sends every AIS sentence as NMEA 0183 (!AIVDM) over UDP, for chart programs. Most use 127.0.0.1 and the port they listen on (for example 10110 or 2947).	Sendet jeden AIS-Satz als NMEA 0183 (!AIVDM) über UDP an Seekartenprogramme. Die meisten nutzen 127.0.0.1 und den Port, auf dem sie hören (zum Beispiel 10110 oder 2947).
+NMEA	NMEA
+Arrivals	Ankünfte
+start the receiver to see vessels	starte den Empfänger, um Schiffe zu sehen
+signal, no good message	Signal, keine gute Nachricht
+%.1f dB in 48 kHz, carrier error %+.0f Hz	%.1f dB in 48 kHz, Trägerfehler %+.0f Hz
+Doppler %+.0f Hz (%+.1f Hz/s); %llu recovered, %llu after cancelling	Doppler %+.0f Hz (%+.1f Hz/s); %llu wiederhergestellt, %llu nach Abbruch
+%u ships sent message 27	%u Schiffe sendeten Nachricht 27
+The scan visits the enabled channels from the top down. Frequencies are the upper sideband dial, in kHz.	Der Suchlauf besucht die aktivierten Kanäle von oben nach unten. Die Frequenzen sind die Skala des oberen Seitenbands, in kHz.
+kHz	kHz
+Label	Bezeichnung
+Order	Reihenfolge
+Not an ALE channel: 1500 to 30000 kHz.	Kein ALE-Kanal: 1500 bis 30000 kHz.
+Reset to defaults##alech	Auf Standard zurücksetzen##alech
+Channels...##alechans	Kanäle...##alechans
+Add, remove, reorder and enable the channels the scan visits. Reset to defaults restores the built-in list.	Kanäle hinzufügen, entfernen, umordnen und aktivieren, die der Suchlauf besucht. Auf Standard zurücksetzen stellt die eingebaute Liste wieder her.
+Every call and sounding heard is a measurement of the path from that station on that frequency at that time of day. The best channel to reach each station now is worked out from those, from what was heard in the last half hour, and from the HF propagation monitor.	Jeder gehörte Ruf und jede Sondierung ist eine Messung des Pfades von dieser Station auf dieser Frequenz zu dieser Tageszeit. Daraus, aus dem, was in der letzten halben Stunde gehört wurde, und aus dem HF-Ausbreitungsmonitor wird der beste Kanal berechnet, um jede Station jetzt zu erreichen.
+Nothing measured yet: leave ALE running on a few channels (soundings come every half hour or so).	Noch nichts gemessen: Lass ALE auf wenigen Kanälen laufen (Sondierungen kommen etwa alle halbe Stunde).
+Best now (MHz)	Jetzt am besten (MHz)
+All channels of	Alle Kanäle von
+Bars: mean level at each UTC hour (-5 to 25 dB); the outlined hour is now.	Balken: mittlerer Pegel je UTC-Stunde (-5 bis 25 dB); die umrandete Stunde ist jetzt.
+Save TCX##anttcx	TCX speichern##anttcx
+no sensor data yet	noch keine Sensordaten
+What Argos sends	Was Argos sendet
+other (not A2)	andere (nicht A2)
+Platform ID	Plattform-ID
+as a 20 bit ID	als 20-Bit-ID
+User data	Nutzdaten
+Length field	Längenfeld
+Sync bits	Sync-Bits
+A carrier, then a modulation that is not A2 Manchester (A3 QPSK, ZE, Argos-4?): not decoded, its specification is not public	Ein Träger, dann eine Modulation, die nicht A2-Manchester ist (A3 QPSK, ZE, Argos-4?): nicht dekodiert, ihre Spezifikation ist nicht öffentlich
+from the dial	von der Skala
+unmodulated	unmoduliert
+Burst	Burst
+no burst heard yet; a PTT sends about once a minute, and only nearby ones are heard on the ground	noch kein Burst gehört; ein PTT sendet etwa einmal pro Minute, und am Boden hört man nur nahe Sender
+Offset	Versatz
+no points yet	noch keine Punkte
+no A2 platform decoded yet	noch keine A2-Plattform dekodiert
+Last data	Letzte Daten
+Burst frequencies of	Burst-Frequenzen von
+a PTT on the ground drifts slowly; one on a moving vehicle or aircraft shows its Doppler	ein PTT am Boden driftet langsam; einer auf einem fahrenden Fahrzeug oder Flugzeug zeigt seinen Doppler
+The receiver is on the uplink. Tune to 465.9875 MHz (or pick Downlink above) during a MetOp pass; the pass planner (Tools > Satellite passes) lists MetOp-B / -C with the Argos downlink.	Der Empfänger ist auf dem Uplink. Stimme während eines MetOp-Überflugs auf 465.9875 MHz ab (oder wähle oben Downlink); die Überflugplanung (Werkzeuge > Satellitenüberflüge) listet MetOp-B / -C mit dem Argos-Downlink.
+followed	verfolgt
+line over noise	Linie über Rauschen
+HDLC flags	HDLC-Flags
+Coding	Kodierung
+not settled yet	noch nicht geklärt
+with a good FCS	mit gutem FCS
+Doppler, last 10 minutes (green measured; no MetOp above the horizon, or no TLEs / receiver position for a prediction)	Doppler, letzte 10 Minuten (grün gemessen; kein MetOp über dem Horizont oder keine TLEs / Empfängerposition für eine Vorhersage)
+The two curves differ by the radio's own frequency error. When the pass planner tracks the pass it retunes for the Doppler, and the measured curve is what is left.	Die beiden Kurven unterscheiden sich um den eigenen Frequenzfehler des Radios. Wenn die Überflugplanung den Überflug verfolgt, stimmt sie für den Doppler nach, und die gemessene Kurve ist das, was übrig bleibt.
+good	gut
+Uplink 401.65 MHz	Uplink 401.65 MHz
+Downlink 465.9875 MHz	Downlink 465.9875 MHz
+Automatic: the downlink above 430 MHz, the uplink below (and for a file)	Automatisch: der Downlink oberhalb von 430 MHz, der Uplink darunter (und für eine Datei)
+Downlink	Downlink
+tune to 401.650 MHz (PTT uplink) or 465.9875 MHz (satellite downlink) and start the receiver	auf 401.650 MHz (PTT-Uplink) oder 465.9875 MHz (Satelliten-Downlink) abstimmen und den Empfänger starten
+decoded lately	zuletzt dekodiert
+downlink (satellite)	Downlink (Satellit)
+uplink (PTTs)	Uplink (PTTs)
+start the receiver to see platforms	starte den Empfänger, um Plattformen zu sehen
+a burst of another modulation	ein Burst einer anderen Modulation
+drift	Drift
+step per burst	Sprung je Burst
++-90 degrees instead of +-1.1 rad phase modulation	+-90 Grad statt +-1,1 rad Phasenmodulation
+pass Doppler	Überflug-Doppler
+Three made-up platforms in turn (24, 56 and 248 data bits) at their own frequencies. The 24 synchronisation bits are a stand-in: the real pattern is not public.	Drei erfundene Plattformen nacheinander (24, 56 und 248 Datenbits) auf ihren eigenen Frequenzen. Die 24 Synchronisationsbits sind ein Platzhalter: das echte Muster ist nicht öffentlich.
+A continuous 400 bit/s Manchester signal with made-up HDLC frames, following the Doppler curve of a pass.	Ein kontinuierliches 400-bit/s-Manchester-Signal mit erfundenen HDLC-Rahmen, das der Doppler-Kurve eines Überflugs folgt.
+Tune an inland VHF channel (156.3 - 162.0 MHz). The ATIS follows each transmission.	Stimme einen Binnen-UKW-Kanal (156,3 - 162,0 MHz) ab. Die ATIS folgt jeder Sendung.
+ATIS (ETSI EN 300 698-1 annex B) is sent by the radio of a ship on the European inland waterways when the operator lets go of the push-to-talk key: 1200 baud, 1300 / 2100 Hz tones in the DSC code. It is not AIS. The number is 9 + the country digits + the call sign (or 9 + the MMSI on radios programmed that way). The voice plays as narrow FM; the check symbol and the second copy of every symbol repair most errors.	ATIS (ETSI EN 300 698-1 Anhang B) wird vom Funkgerät eines Schiffes auf den europäischen Binnenwasserstraßen gesendet, wenn der Bediener die Sprechtaste loslässt: 1200 Baud, 1300 / 2100 Hz Töne im DSC-Code. Es ist nicht AIS. Die Nummer ist 9 + die Landesziffern + das Rufzeichen (oder 9 + die MMSI bei so programmierten Funkgeräten). Die Sprache läuft als Schmalband-FM; das Prüfsymbol und die zweite Kopie jedes Symbols korrigieren die meisten Fehler.
+Play the channel as narrow FM; decoding is the same either way	Den Kanal als Schmalband-FM abspielen; die Dekodierung ist in beiden Fällen gleich
+Call sign	Rufzeichen
+ok, repaired	in Ordnung, korrigiert
+no messages yet	noch keine Nachrichten
+Name for the selected number	Name für die gewählte Nummer
+Save name##atis	Name speichern##atis
+Kept in your ship name table (shared with the DSC and AIS screens), under the nine digits after the 9	Wird in deiner Schiffsnamentabelle gespeichert (geteilt mit den DSC- und AIS-Ansichten), unter den neun Ziffern nach der 9
+Call sign to ATIS number (ETSI EN 300 698-1 annex C): 9, the country digits (MID), the second letter of the call sign as 01 to 26, the four digits.	Rufzeichen in ATIS-Nummer (ETSI EN 300 698-1 Anhang C): 9, die Landesziffern (MID), der zweite Buchstabe des Rufzeichens als 01 bis 26, die vier Ziffern.
+Call sign##atiscs	Rufzeichen##atiscs
+MID (country digits)##atismid	MID (Landesziffern)##atismid
+two letters and four digits, for example PC8075	zwei Buchstaben und vier Ziffern, zum Beispiel PC8075
+ten digits	zehn Ziffern
+as an MMSI:	als MMSI:
+messages	Nachrichten
+check failed	Prüfung fehlgeschlagen
+other DSC calls	andere DSC-Rufe
+carrier offset	Trägerversatz
+over the floor	über dem Grundrauschen
+Tones	Töne
+Emergency alerts	Notfallwarnungen
+area	Gebiet
+issued by	herausgegeben von
+Double-click (or press F) for full screen, Esc to leave	Doppelklick (oder F drücken) für Vollbild, Esc zum Verlassen
+Enhance video	Video verbessern
+Light: less noise, cheap. Full: also repairs combing, cleans colour edges, sharpens. Works live and on recordings.	Leicht: weniger Rauschen, wenig Rechenaufwand. Voll: repariert außerdem Kammeffekte, säubert Farbkanten, schärft. Funktioniert live und an Aufnahmen.
+Picture size: square pixels at 720 or 1080 lines, in the shape the picture has (4:3 or 16:9).	Bildgröße: quadratische Pixel bei 720 oder 1080 Zeilen, im Format des Bildes (4:3 oder 16:9).
+Extra sharpening that fades out as the noise rises and stops above a limit, so noise is not sharpened (Full). 0 = off.	Zusätzliche Schärfung, die mit steigendem Rauschen ausblendet und oberhalb einer Grenze aufhört, damit Rauschen nicht geschärft wird (Voll). 0 = aus.
+Still parts keep the full picture; moving parts get their missing lines interpolated, so no combing.	Stehende Teile behalten das volle Bild; bewegte Teile erhalten ihre fehlenden Zeilen interpoliert, daher kein Kammeffekt.
+Motion denoise##vmc	Bewegungsentrauschen##vmc
+Less noise on weak signals: earlier pictures are blended in along the motion, so moving edges stay sharp. Off for strong signals.	Weniger Rauschen bei schwachen Signalen: frühere Bilder werden entlang der Bewegung eingemischt, damit bewegte Kanten scharf bleiben. Aus bei starken Signalen.
+captions	Untertitel
+Teletext	Teletext
+pages	Seiten
+3-D comb (still pictures)	3D-Kamm (stehende Bilder)
+Takes colour from the frame before where the picture is still, so it is cut cleanly. Moving parts keep the normal comb. Off by default.	Übernimmt die Farbe aus dem vorherigen Rahmen, wo das Bild stillsteht, damit es sauber geschnitten wird. Bewegte Teile behalten den normalen Kamm. Standardmäßig aus.
+Sound noise gate	Tongeräuschsperre
+Mutes the FM sound between words, where only noise is left. Off keeps all sound. At weak signals it can also mute speech.	Stummt den UKW-Ton zwischen Wörtern, wo nur noch Rauschen übrig ist. Aus behält jeden Ton. Bei schwachen Signalen kann sie auch Sprache stummschalten.
+Weak FM sound	Schwacher UKW-Ton
+Demodulates the FM sound with a phase-locked loop instead of the discriminator, which can keep the sound at weaker signals. Off keeps the classic demodulator.	Demoduliert den UKW-Ton mit einer Phasenregelschleife statt dem Diskriminator, was den Ton bei schwächeren Signalen halten kann. Aus behält den klassischen Demodulator.
+Click a broadcast to select it.	Klicke auf eine Sendung, um sie zu wählen.
+Stream %d	Stream %d
+Broadcast Code (up to 16 characters)	Sendecode (bis zu 16 Zeichen)
+Codec	Codec
+Streams	Streams
+public	öffentlich
+no broadcast yet	noch keine Sendung
+Broadcasts	Sendungen
+No TV signal on this frequency: still listening...	Kein TV-Signal auf dieser Frequenz: höre weiter zu ...
+No TV signal found here. Tune to a TV channel (or pick the standard by hand in the mode list).	Hier wurde kein TV-Signal gefunden. Stimme auf einen TV-Kanal ab (oder wähle den Standard von Hand in der Modusliste).
+Unsure what this is (%s): looking again...	Unsicher, was das ist (%s): suche erneut ...
+Unsure: %s. Pick the standard by hand in the mode list.	Unsicher: %s. Wähle den Standard von Hand in der Modusliste.
+Found %s. The %s receiver is locking...	%s gefunden. Der Empfänger %s synchronisiert sich ...
+Listening for a digital voice signal...	Höre auf ein digitales Sprachsignal ...
+Found %s (%.0f %% sure): %s	%s gefunden (%.0f %% sicher): %s
+Listening to the channel...	Höre den Kanal ab ...
+TV (auto)	TV (auto)
+Digital voice (auto)	Digitale Sprache (auto)
+Try again	Erneut versuchen
+heading	Kurs
+Sweep peak	Spitze des Sweeps
+time (s)	Zeit (s)
+peak (dB)	Spitze (dB)
+Could not reach the map server	Der Kartenserver ist nicht erreichbar
+Sign in with GitHub first.	Melde dich zuerst bei GitHub an.
+The map server did not save it	Der Kartenserver hat es nicht gespeichert
+Saved.	Gespeichert.
+GitHub sign-in goes through the OnAir plugin marketplace, which is not set up in this build yet.	Die GitHub-Anmeldung läuft über den OnAir-Plugin-Marktplatz, der in dieser Version noch nicht eingerichtet ist.
+Sign-in cancelled.	Anmeldung abgebrochen.
+The code expired. Press Sign in with GitHub again.	Der Code ist abgelaufen. Drücke erneut Bei GitHub anmelden.
+Signed in as	Angemeldet als
+The sign-in was refused on GitHub.	Die Anmeldung wurde bei GitHub abgelehnt.
+Signed in with GitHub as	Bei GitHub angemeldet als
+Sign out##badges	Abmelden##badges
+Signs OnAir out of GitHub for the map badges and the plugin marketplace (one sign-in serves both).	Meldet OnAir bei GitHub ab, für die Kartenabzeichen und den Plugin-Marktplatz (eine Anmeldung gilt für beide).
+Asking GitHub for a code...	Frage GitHub nach einem Code ...
+Open GitHub, sign in there and enter this code:	Öffne GitHub, melde dich dort an und gib diesen Code ein:
+Open GitHub##badges	GitHub öffnen##badges
+Copy code##badges	Code kopieren##badges
+Cancel##badgesignin	Abbrechen##badgesignin
+Sign in with GitHub to earn badges for what you share to the live map, and to show them on a public profile if you want. OnAir shows a code that you enter on github.com; OnAir never sees your password and keeps no GitHub token. The same sign-in is used by the plugin marketplace.	Melde dich bei GitHub an, um Abzeichen für das zu verdienen, was du auf der Live-Karte teilst, und sie auf einem öffentlichen Profil zu zeigen, wenn du willst. OnAir zeigt einen Code, den du auf github.com eingibst; OnAir sieht dein Passwort nie und behält kein GitHub-Token. Dieselbe Anmeldung nutzt der Plugin-Marktplatz.
+Sign in with GitHub##badges	Bei GitHub anmelden##badges
+Badge earned	Abzeichen verdient
+View##badgetoast	Ansehen##badgetoast
+Badges...##mapbadges	Abzeichen...##mapbadges
+Sign in with GitHub and earn badges for what you share to the live map; your profile and the leaderboard are on map.on-air.dev.	Melde dich bei GitHub an und verdiene Abzeichen für das, was du auf der Live-Karte teilst; dein Profil und die Bestenliste findest du auf map.on-air.dev.
+Badges	Abzeichen
+Earn badges	Abzeichen verdienen
+Your map posts carry your OnAir sign-in, and the map counts what you share for stats and badges. Off: posts are anonymous as before.	Deine Karten-Beiträge tragen deine OnAir-Anmeldung, und die Karte zählt, was du teilst, für Statistiken und Abzeichen. Aus: Beiträge sind wie bisher anonym.
+Public profile and leaderboard	Öffentliches Profil und Bestenliste
+Shows your badges and stats at map.on-air.dev/u/<your GitHub login>, lists you on the leaderboard and puts your top badge next to your map name. Off: only you can see them.	Zeigt deine Abzeichen und Statistiken unter map.on-air.dev/u/<dein GitHub-Login>, führt dich in der Bestenliste und setzt dein oberstes Abzeichen neben deinen Kartennamen. Aus: nur du kannst sie sehen.
+Use my area for range badges	Meinen Bereich für Reichweiten-Abzeichen nutzen
+Sends the 6-character locator square of your receiver position (about 5 x 2.5 km) with each post, so the map can measure how far you hear. The map uses it for that post and does not store it. Off: no range badges.	Sendet das 6-stellige Locator-Feld deiner Empfängerposition (etwa 5 x 2,5 km) mit jedem Beitrag, damit die Karte messen kann, wie weit du hörst. Die Karte nutzt es für diesen Beitrag und speichert es nicht. Aus: keine Reichweiten-Abzeichen.
+Set your receiver position first (ADS-B map > receiver location).	Setze zuerst deine Empfängerposition (ADS-B-Karte > Empfängerstandort).
+Link my map name to this account	Meinen Kartennamen mit diesem Konto verknüpfen
+Then only stations signed in with your GitHub account can use the name, and your badge can show next to it.	Dann können nur Stationen, die mit deinem GitHub-Konto angemeldet sind, den Namen nutzen, und dein Abzeichen kann daneben erscheinen.
+Linked map name:	Verknüpfter Kartenname:
+Sharing to the map is off.	Teilen auf der Karte ist aus.
+Turn it on in the Server menu.	Schalte es im Server-Menü ein.
+Refresh##badges	Aktualisieren##badges
