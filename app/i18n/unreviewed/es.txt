@@ -596,3 +596,253 @@ Spectrum detail: normal
 Spectrum detail: fine
 Spectrum detail: finest
 How finely the narrowband spectrum and waterfall are resolved: fine has half the bin width of normal, finest a quarter, so CW and digital carriers stand out and close stations separate. Costs a little more CPU, and the lock restarts when you change it.
+Start the receiver to see aircraft.
+Weather
+Airport weather (METAR, SPECI, TAF) found in the text of ACARS, VDL2 and HFDL messages: weather requests, D-ATIS and printer uplinks. Flight category from ceiling and visibility (FAA: LIFR, IFR, MVFR, VFR).
+Arrival ATIS
+Departure ATIS
+no weather report in the messages yet
+From me
+needs the ICAO address
+set my location (View > Map)
+Airport not found.
+ICAO or IATA code, Enter. Empty: the nearest large or medium airport to the receiver.
+Landed: came down near the field and reported the ground, or was lost low on the approach. Took off: from the ground (or first heard low) climbing out. Within 8 km, below 2000 ft above the field.
+No movements yet.
+Runway
+Set the receiver position, or type an airport code.
+landed
+nearest
+took off
+A sounding from the aircraft: wind and temperature per 1000 ft layer from the last 30 minutes (Comm-B 4,4 / 5,0 / 6,0, within 80 nm).
+Altimetry cross-check (GNSS minus barometric height against the other aircraft at the same level)
+ISA dev
+Lapse
+Layer (ft)
+No aircraft has sent wind or temperature yet (needs Comm-B replies: an interrogating radar nearby).
+jet core
+nothing found
+From the SRTM / GeoTIFF files you added in the propagation tool, at the antenna position, for 10 000, 20 000 and 40 000 ft.
+The file heywhatsthat.com makes for your panorama (the tar1090 range outline). Download it in your browser; OnAir only reads it.
+Theoretical range (terrain horizon)
+no elevation files (add them in Propagation, Terrain): worked out over sea level
+%zu today; every day is kept in %s
+0: any altitude
+Closest
+Nothing has come this close today.
+Set the receiver position first (Tuner, Locate): distances are measured from it.
+Within
+ground
+30 days
+365 days
+Airframes ever heard: %zu   today: %u, of them new: %u   positions today: %llu   farthest today: %.0f km
+Farthest ever: %.0f km (%s). Kept in %s, also after a restart.
+No days yet: the store fills while the receiver runs.
+farthest per day, km
+positions per day
+unique aircraft per day
+%zu of %zu shown
+1090 In
+ACAS
+ATC services
+Airborne only
+Aircraft and their tracks: low is warm, high is cool, on the ground is grey. Off: white, grey when the signal is old.
+Aircraft heard only as radar replies: no position, so they are not on the map.
+All heights
+Altitude and speed
+Altitude from
+Altitude to
+An aircraft that has not been heard for this long leaves the table and the map. Never keeps them until the list is cleared (the table holds at most 2000).
+By height (overlaid)
+Checks what this aircraft claims against what the receiver can measure. A low score is a hint, not proof: a shaded antenna, ducting or a faulty transponder look similar.
+Emitter category: A light to heavy and rotorcraft, B gliders, balloons, drones, C surface vehicles. One letter takes every category of it.
+Every word must be found in the address, callsign, registration, type or operator (any case).
+First heard ever today (ADS-B, History)
+Ground and airborne
+Ground only
+How the map and the table show the aircraft: altitude colours, track width, and when to drop an aircraft that is no longer heard
+IDENT
+Label text size (%)
+Listen on airband
+Military address blocks only
+Mode S
+Mode S only
+No airport with airband frequencies near this aircraft.
+QNH
+RA active
+Registration and operator
+Search callsign, hex, reg, type
+Show in the label
+Squawk and category
+Switches this receiver to Airband, tuned to the nearest airport. The channel is a best guess from the aircraft's height and position.
+TAS
+The size of the text in the boxes beside the aircraft on the map. 100 is the normal size.
+UAT In
+US AE0000-AFFFFF and UK 43C000-43CFFF. Other countries' military aircraft are not in a known block.
+acknowledged
+advisory
+autopilot modes
+claimed position is beyond the radio horizon
+claimed speed does not match the positions
+humidity
+integrity
+length/width code
+much louder than aircraft at that range
+much weaker than aircraft at that range
+position jumps
+registration callsign does not match the address
+requested
+roll
+same callsign on another address far away
+threat to 
+track rate
+trust
+Atmosphere
+Overhead
+Position hidden in Streamer mode
+Range stats
+Replay
+Forget every record?
+No records yet: they fill as the modes hear positions.
+Set the receiver position (Tuner, Locate): records are distances from it.
+When
+An aircraft that was flying and now stands still on the ground more than 3 km from any airfield in the airport table: a possible out-landing (a retrieve, or a crew that may need help). Each landing is listed once.
+FLARM beside it
+Optional, for distance and bearing. ADS-L positions are complete without it (FLARM needs it, or takes the position of the first ADS-L aircraft).
+Out-landings
+Receive only. Positions are what the aircraft broadcast. Packets from a random privacy address are shown here but never shared to the public map.
+energy on the channels, no decodable packet yet
+listening on 868.2, 868.4 and 869.525 MHz
+payloads
+reserved key
+simulated aircraft around the receiver position, four made-up devices on every channel
+Every aircraft with a position as a point, for Google Earth (KML) or a GPS app (GPX)
+Log-ons
+Positions GPX...
+Positions KML...
+Signal units
+Adds the published common channels of the military UHF air band (225 - 400 MHz AM, 25 kHz): 243.000 guard (priority)\nand 282.800 NATO on-scene SAR, and tunes to 243.000. Other channels are assigned per base: add them by hand,\nfrom On the air, or find them with the fast scan profile "Military UHF air 225-400".
+Auto never opens this carrier by itself. Undo it in Blacklist.
+Auto, on air: %s
+Auto, watching: %s
+Auto: waiting for a carrier to key up.
+Blacklist
+Carriers listed here are never opened by Auto. Block one from the seen carriers below, or type its frequency.
+Every squelch opening of every channel becomes a short WAV named with the channel, the frequency and the UTC time. How many are kept, and for how many days, is set in the list below.
+Hear it now without adding it to the list.
+Now at %.3f MHz, moved there: %s
+Open every carrier that keys up on the airband raster by itself: no list and no airport needed. 121.500 (guard) is always open and has priority. What it hears is remembered.
+Recordings
+Replay: the last 30 s of transmissions on this channel (the gaps left out), saved as a clip in Recordings.
+Save each transmission
+Saved: play it in Recordings.
+Scanning the band in %d captures, now %d.
+Scanning: moves to busy channels by itself — turn off Hop across the band to stay on one frequency
+When the radio cannot take the whole band (or your whole channel list) at once: it moves between captures by itself, stays where something is said, and comes back to busy ones more often. Channels marked P are visited at least every fourth move. A list that fits in one capture never hops.
+Window %d of %d, next %.3f MHz
+busy
+last 30 s of 
+next
+not a channel: 118.000 - 136.990 on the 25 or 8.33 kHz raster, or 225.000 - 399.975 (military UHF) on the 25 kHz raster
+Listening to %s %s, %.3f MHz (best guess from the aircraft's height and position).
+Listening to %s: all its channels.
+Loaded %s, the nearest airport (%.0f km): %zu channels.
+Alerts go to Automations as ais.cpa and ais.geofence (notification, sound, webhook, recording ...). Both are off until you turn them on.
+Alerts use the station filter (the Filter button above the table): only the stations it shows raise them.
+Anomalies
+Close-approach alerts (CPA)
+Country (flag state of the MMSI); none ticked shows all
+Filter (on)
+Flags positions no ship could reach, one MMSI in two places, aids that moved, wrong station class, impossible speeds, renamed ships, and ships that went silent inside the sea this receiver covers. Automatic; alerts go to Automations as ais.anomaly.
+Geofences
+Learning what this receiver hears in each direction (the dark-ship check starts by itself).
+Moving only (0.5 kn or more)
+One per line:  name;lat,lon,radius_nm   or   name;poly;lat,lon lat,lon lat,lon ...
+Recent alerts
+Set the receiver position (Settings) to turn on the dark-ship check.
+Set the receiver position first (Settings): the closest approach is measured to it.
+Ship
+Ship type (ships without a type heard yet are "Not received")
+Show everything
+Show only some stations: Class A, Class B, base stations, aids to navigation, groups of ship types, and countries
+Spoof, clone and dark-ship checks
+Station class
+bearing sectors known
+closer than (nm)
+course (deg)
+dark ship: silent for (minutes)
+farthest range
+jump: speed limit (kn)
+my own ship is moving
+no station heard yet
+same ship again after (minutes)
+ships tracked
+speed (kn)
+within (minutes)
+%zu vessels heading for %s
+Destination as sent
+Draught
+ETA (declared)
+ETA (speed)
+The port's position gives the distance and an ETA from each vessel's speed. Without it only the declared ETA is shown.
+Type a port to see the vessels that give it as their destination.
+UN/LOCODE: two letters for the country and three for the place, as many crews type it.
+other spellings, comma separated
+75 + 76 (156.800)
+AIS 1 + 2 (162.000)
+Channels in the capture: %s%s%s%s
+For IQ received by a satellite in low earth orbit: wider channel filters, Doppler tracking, and decoding of bursts that land on top of each other (more CPU)
+For a radio that cannot hold all four channels: message 27 comes every 3 minutes, so a dwell a little longer than that hears every class A ship in range once
+Hop: AIS 1 + 2 for 1 min, 75 + 76 for 3 min 20 s
+One capture of %.1f Msps or more holds AIS 1, AIS 2 and the long-range channels 75 and 76 (message 27)
+Satellite mode (Doppler +-4.5 kHz, collisions)
+all four (159.400)
+%zu vessels
+Farthest ever: class A %.0f km (%s), class B %.0f km (%s), others %.0f km (%s)
+Find MMSI, name or type
+No days yet: the log fills while the receiver runs.
+Set the receiver position for distances (Tuner, Locate).
+Vessels ever heard: %zu   today: %u, of them new: %u   farthest today: %.0f km
+unique vessels per day (30 days)
+vessels per hour today (local, 0-23)
+%.1f dB in 48 kHz, carrier error %+.0f Hz
+%llu detected
+%llu good, %llu failed the CRC
+%u in the table
+%u ships sent message 27
+%u stations
+Arrivals
+Content
+Doppler %+.0f Hz (%+.1f Hz/s); %llu recovered, %llu after cancelling
+Every vessel with a position as a point and every track as a line, for Google Earth (KML) or a GPS app (GPX)
+Flag
+MMSI type
+NMEA
+Name or MMSI boxes on the map. Zoomed in: from zoom 10 on. Off: only the selected vessel and the one under the pointer. All: every vessel. Click to change.
+Send to chart app (UDP)
+Sends every AIS sentence as NMEA 0183 (!AIVDM) over UDP, for chart programs. Most use 127.0.0.1 and the port they listen on (for example 10110 or 2947).
+Tracks GPX...
+Tracks KML...
+click a row
+click a station
+fix accuracy
+fix device
+high, 10 m or better
+in use
+low, over 10 m
+not in use
+nothing interpreted yet
+signal, no good message
+start the receiver to see vessels
+ALE channel
+Add, remove, reorder and enable the channels the scan visits. Reset to defaults restores the built-in list.
+All channels of
+Bars: mean level at each UTC hour (-5 to 25 dB); the outlined hour is now.
+Best now (MHz)
+Every call and sounding heard is a measurement of the path from that station on that frequency at that time of day. The best channel to reach each station now is worked out from those, from what was heard in the last half hour, and from the HF propagation monitor.
+Not an ALE channel: 1500 to 30000 kHz.
+Nothing measured yet: leave ALE running on a few channels (soundings come every half hour or so).
+Order
+The scan visits the enabled channels from the top down. Frequencies are the upper sideband dial, in kHz.
+could not write the file
+no sensor data yet
