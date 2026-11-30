@@ -13,6 +13,7 @@
 #include "dect2/audio/neural_nr.h"
 #include "dect2/dsp/exact_resampler.h"
 #include "dect2/fm/fm_rx.h"
+#include "dect2/chanvoice/chv_subtone.h"
 #include "dect2/engine/channelizer.h"
 #include "dect2/dsp/fftutil.h"
 #include "dect2/qo100/qo100_dsp.h"
@@ -86,6 +87,7 @@ struct Cfg {
     int demod = GenNfm;
     double width = 12500;
     bool sqOn = true, sqAuto = true;
+    int toneCtcss = -1, toneDcs = -1;   // NFM tone gate (-1 off): the CTCSS index, or the DCS code; CTCSS wins when both are set
     float sqDb = -60;
     bool agc = true;
     float gainDb = 20;
@@ -398,6 +400,9 @@ struct GeneralReceiver::Impl {
     bool open = false;
     double hang = 0;
     float ramp = 0;
+    dect2::chv::SubToneReader toneRd;   // tone gate: reads the sub-tone of the NFM audio (48 kHz, every adec-th sample)
+    std::vector<float> toneBuf;
+    size_t toneDec = 0;
     double fmSum = 0; uint64_t fmN = 0; double cfo = 0;
     uint64_t blkOpen = 0, blkShut = 0;
     double audPow = 0; uint64_t audN = 0;
@@ -554,6 +559,7 @@ struct GeneralReceiver::Impl {
         prev = cf32(0, 0); pllPh = 0; pllW = 0; pllWeak = false; car = 0; env = 0; carInit = false; bfoPh = 0; samReset(); nbMean = -1; nbHold = 0; nbG1 = nbG2 = nbFill = cf32(0, 0);
         dcX = dcY = deY = 0; audLp.reset(); dry.reset(); wideLp.reset(); wideLpDry.reset(); wAud.clear(); wDry.clear();
         blkPow = 0; blkN = 0; lvl = -1; open = false; hang = 0; ramp = 0;
+        toneRd.reset(); toneBuf.clear(); toneDec = 0;
         fmSum = 0; fmN = 0; cfo = 0;
         preAud.clear(); preIq.clear();
         if (fmx) { fmx->reset(); fmCf.reset(); } fmL.clear(); fmR.clear(); stRamp = 0; spkL.reset(); spkR.reset();
@@ -615,7 +621,12 @@ struct GeneralReceiver::Impl {
             const double thr = std::pow(10.0, cfg.sqDb / 10.0);
             want = lvl >= (open ? thr / 1.26 : thr);
         }
-        if (noiseCh > 0 && lvl > 0) pllWeak = lvl < noiseCh * (pllWeak ? 7.9 : 6.3);   // 4.1 fmPll 2: under 8 dB C/N (9 dB to leave)
+        if (cfg.demod == GenNfm && (cfg.toneCtcss >= 0 || cfg.toneDcs >= 0)) {   // tone gate: the squelch needs the chosen sub-tone
+            if (!toneBuf.empty()) { toneRd.feed48k(toneBuf.data(), toneBuf.size()); toneBuf.clear(); }
+            const dect2::chv::SubTone& st = toneRd.tone();
+            if (!(cfg.toneCtcss >= 0 ? st.ctcssIdx == cfg.toneCtcss : st.dcsCode == cfg.toneDcs)) want = false;
+        }
+        if (noiseCh > 0 && lvl > 0) pllWeak =lvl < noiseCh * (pllWeak ? 7.9 : 6.3);   // 4.1 fmPll 2: under 8 dB C/N (9 dB to leave)
         if (want) { open = true; hang = generalIsCw(cfg.demod) ? kHangCwSec : kHangSec; }
         else if (open) { hang -= kBlockSec; if (hang <= 0) open = false; }
         (open ? blkOpen : blkShut)++;
@@ -653,6 +664,8 @@ struct GeneralReceiver::Impl {
             // DC (a station off the channel), then the de-emphasis
             const float hp = y - dcX + (float)(1 - 2 * kPi * 20 / kGeneralAudioRate) * dcY;
             dcX = y; dcY = hp;
+            // tone gate: the discriminator audio (full scale = +-5 kHz at 1.0 for the sub-tone reader), every adec-th sample is 48 kHz
+            if (cfg.demod == GenNfm && (cfg.toneCtcss >= 0 || cfg.toneDcs >= 0) && ++toneDec >= (size_t)adec) { toneDec = 0; toneBuf.push_back(hp / (float)kOutLevel); }
             if (cfg.deemphUs > 0) { deY += deAl * (hp - deY); a = deY; }
             else a = hp;
             break;
@@ -944,6 +957,7 @@ void GeneralReceiver::feed(const cf32* x, size_t n) {
             if (m.txFile) m.endTransmission();
             if (!rebuild) { m.preAud.clear(); m.preIq.clear(); }
         }
+        if (c.toneCtcss != m.cfg.toneCtcss || c.toneDcs != m.cfg.toneDcs) { m.toneRd.reset(); m.toneBuf.clear(); m.toneDec = 0; }
         m.cfg = c; m.curRate = r;
         m.gLin = std::pow(10.0, c.gainDb / 20.0);
         m.deAl = c.deemphUs > 0 ? (float)(1 - std::exp(-1.0 / (kGeneralAudioRate * c.deemphUs * 1e-6))) : 1.f;
@@ -1019,6 +1033,11 @@ void GeneralReceiver::setSquelch(bool on, bool autoMode, float db) {
     std::lock_guard<std::mutex> lk(p_->mu);
     Cfg& c = p_->cfgSet;
     if (c.sqOn != on || c.sqAuto != autoMode || c.sqDb != db) { c.sqOn = on; c.sqAuto = autoMode; c.sqDb = db; p_->cfgDirty = true; }
+}
+void GeneralReceiver::setToneGate(int ctcss, int dcs) {
+    std::lock_guard<std::mutex> lk(p_->mu);
+    Cfg& c = p_->cfgSet;
+    if (c.toneCtcss != ctcss || c.toneDcs != dcs) { c.toneCtcss = ctcss; c.toneDcs = dcs; p_->cfgDirty = true; }
 }
 void GeneralReceiver::setAgc(bool on, float g) {
     std::lock_guard<std::mutex> lk(p_->mu);

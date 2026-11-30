@@ -77,6 +77,9 @@ public:
     void setDemod(int demod);                        // GeneralDemod
     void setWidthHz(double hz);                      // filter width (clamped to the demodulator's range)
     void setSquelch(bool on, bool autoMode, float levelDb);   // levelDb: the "level" threshold in dBFS
+    // Tone gate (NFM only; -1 off keeps the squelch as before): the squelch stays shut unless the CTCSS tone (index into tones::ctcssHz,
+    // 0 = 67.0 Hz) or else the DCS code is heard. CTCSS wins when both are given.
+    void setToneGate(int ctcssIdx, int dcsCode);
     void setAgc(bool on, float manualGainDb);        // AM / SSB / CW: AGC, or a fixed gain (dB) when off
     void setDeemphUs(double us);                     // NFM / WFM: 0 off, 50, 75, 750
     // 4.1 NFM below the FM threshold: 0 the discriminator (default), 1 a phase-locked loop demodulator, 2 automatic (the loop while the carrier is
