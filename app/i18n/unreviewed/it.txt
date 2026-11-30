@@ -580,3 +580,453 @@ Spectrum detail: normal
 Spectrum detail: fine
 Spectrum detail: finest
 How finely the narrowband spectrum and waterfall are resolved: fine has half the bin width of normal, finest a quarter, so CW and digital carriers stand out and close stations separate. Costs a little more CPU, and the lock restarts when you change it.
+The speed in the rig's own menu must match (Icom: CI-V baud rate). Data bits 
+stop bits 
+ are set from the model.
+Imported as profile 
+ (Switch to it to use it)
+threat to 
+last 30 s of 
+Doppler, last 10 minutes: green measured, orange predicted for 
+Unsure: 
+ Reallocated or analog-only today.
+Could not write 
+Not a workspace file: 
+Imported 
+Auto: 
+ (from the neighbouring hours)
+Dual AD9361: 
+Look %.0f°, beamwidth %.0f°, noise gain %.1f dB
+Promiscuous (find unknown addresses)
+The chip is set to a 2-byte address with no CRC and the raw bytes are searched for frames by OnAir. Sees much less than the SDR mode: only frames the chip's matcher lets through.
+Channel (0 = hop)
+Hop time (ms)
+Channels (bit mask 37/38/39)
+Active scan
+Power (0-7)
+Channel (11-26)
+WiFi is receive only: this radio never transmits WiFi.
+The firmware does not transmit 802.15.4 yet.
+Arm
+Text instead of hex
+No acknowledge
+Send
+The payload is not valid hex.
+sent
+nRF24 / ESP32 radio
+An ESP32 board on USB (with an nRF24L01+ module for 2.4 GHz packets) as a receiver: nRF24 packets, Bluetooth LE advertising and WiFi networks. Firmware: firmware/esp32. Not yet tried on a real board.
+Rescan
+No USB serial port found. Plug the ESP32 in (a USB-serial driver may be needed).
+No nRF24 module found on the SPI bus (check the wiring and the 3.3 V supply).
+Listen (all channels)\0Scan (active)\0
+Auto, hopping
+An ESP32 that is not joined to an access point sends ESP-NOW on channel 1 unless its program sets another; one joined to a network uses the network's channel. Auto steps through the channels.
+Dwell
+Channel 14
+Japan only, 2484 MHz
+List frames with a bad FCS
+ESP-NOW frames whose checksum failed are listed in Messages, marked; they never count as a device
+Forget every device and message heard so far
+start the receiver to see the ESP-NOW devices around you
+no ESP-NOW devices yet
+Encryption
+the Flippers' password
+key set
+needs 64 hex digits
+no key yet
+The key as a Flipper shows it under Key > Display:
+Send with
+no radio that can transmit
+TX gain
+The radio's own TX gain. A Flipper in the same room needs very little; the HackRF's +14 dB amplifier stays off
+half duplex: the receiver pauses while a line is sent
+the receiver keeps listening while it sends
+start the receiver to hear the Flippers (you can still send)
+nothing heard yet: on the Flipper open Apps > Sub-GHz > ESubGhzChat, the same frequency, and the same encryption
+(encrypted)
+an encrypted line this key does not open (set the Flippers' password or key above)
+a repeat of an encrypted line, dropped (as a Flipper drops it)
+type a line for the Flippers, Enter sends
+Connect a radio that can transmit (HackRF, PlutoSDR, LimeSDR, USRP, bladeRF)
+sending on
+ (receiver paused)
+more waiting
+lines go out on
+, encrypted (AES-256-GCM)
+, in the clear
+Forget the chat and the packets heard so far
+Octets
+Payload
+no Flipper heard yet
+sending
+paused for sending
+Chat frequency
+433.92 MHz is the app's default; the Flippers must all use the same frequency
+Receive only. Fleet Broadcast is a 16 channel, 75 Bd multiplex sent as 1200 Bd differential BPSK from UHF military SATCOM satellites. Channel 0 is for synchronisation; the other channels are usually random-looking, encrypted data. This screen finds the carrier, the clock and the frame and shows what each channel looks like. Nothing is decoded and nothing is decrypted.
+sync pattern (repeats)
+reversals 1010...
+idle (constant)
+random-looking, probably encrypted: not decoded
+not enough data
+One row per frame, newest at the bottom, one column per channel (0 on the left); a filled cell is a 1 bit.
+start the receiver to look for a Fleet Broadcast carrier
+Clear##fbr
+Forget the log and the symbol count
+no bits yet: waiting for a BPSK carrier with a 1200 Bd clock
+Several columns of the 16-bit frame repeat, so the frame start cannot be told. The columns are shown as they come.
+Bits are flowing but no column repeats yet (the sync pattern of channel 0 is not published: a repeat of 3 to 64 frames is looked for). The columns are shown as they come.
+Col
+Changes
+Ones
+Last 64 bits (hex)
+Frames as 16 bit words (hex, channel 0 is the top bit, newest last)
+No plain text is expected here: the public description has never seen any on Fleet Broadcast. A random-looking channel is shown as hex and left alone.
+no BPSK carrier heard yet
+listed carrier
+acquisition
+symbol clock
+decision quality
+Last bits as received (the polarity is not published)
+What each part rests on:
+Carriers 250.450, 250.550 and 250.650 MHz; 16 channel, 75 Bd multiplex; differential BPSK at 1200 Bd; channel 0 for synchronisation; the other channels usually random-looking, encrypted data, sometimes KG-84; no plain text ever seen: the description on r00t.cz (Fleet Broadcast Decoder v0.5, 2009).
+16 channels of 75 Bd make 1200 Bd: a frame is 16 bits, one bit per channel. A US Navy FLTSATCOM shore-terminal description also gives 75 bit/s subchannels sent time-division multiplexed at 1200 bit/s.
+The software on that page is personal-use, binary only: none of it is used. Everything here is written from the description.
+Not published, so not claimed: the sync pattern of channel 0, the pulse shape, the bit polarity, any message framing inside a channel, which satellite uses which carrier. The frame start is found as the one column of the 16-bit frame that repeats (3 to 64 frames) and taken for channel 0: that is an assumption, not a check against the real sync word. Use the polarity switch if the idle channels look swapped.
+Checked only on simulated signals built from the description (the test sync pattern is our own 31-bit sequence). No real recording was available. Nothing is decrypted and nothing is transmitted. Know your local rules before receiving.
+Carriers (click to tune)
+The three Fleet Broadcast carriers listed on r00t.cz. The satellite's Doppler shift of a few kHz is searched around the tuned frequency.
+Invert bits##fbr
+The bit polarity is not published. Switch it when the idle channels look swapped.
+bearing
+FLARM proximity
+Proximity alert
+Alerts once when an aircraft enters the distance and altitude band around the receiver position (the station). Off by default.
+distance and +/- altitude band
+other station
+outside the capture
+Go to the strongest
+Moves to the strongest alternative frequency and keeps it only if the programme code (PI) is the same.
+Follow automatically
+When this station gets weak, moves to a stronger frequency of the same programme, as a car radio does.
+Census: every station at once
+Reads every station inside the capture at the same time, without tuning. A wider capture covers more of the band.
+Run census
+needs a capture of at least 1 MHz
+Antenna direction
+Turn the antenna to a heading, type it, press Add reading. After 4 or more headings that go around the compass the best direction is shown.
+heading (deg)
+Add reading
+Distant stations
+Save DX log (CSV)
+Could not copy the file into the settings folder
+%d files imported, %d skipped (not TMC lists or tables).
+Table %d%s. Locations from your table (%zu).
+, enhanced mode
+Table %d%s. Locations are shown as codes: import your country's location table.
+Your location table is number %d, the station uses table %d: the names may be wrong.
+No messages yet.
+diversion advised
+%s; received %d min ago, expires in %d min
+TMC tables and log
+Your files: %zu events, %zu locations (in %s).
+Import file...
+An event list or a location table (CSV with ; , or tab, or a TISA .DAT file); the columns are found on their own
+Import folder...
+Every list and table in a folder, such as the TISA exchange files (POINTS, ROADS, SEGMENTS, NAMES, OFFSETS ...)
+Remove all
+The TMC files were removed from the settings folder.
+Event language
+Write a log (CSV and text)
+Log file...
+No log file set: choose one and every new message is written to it.
+Logging to %s.csv and .txt
+Now playing
+Text (eRT)
+Type and flags
+music
+speech
+On a weak station the stereo part carries most of the hiss: Auto mixes it down towards mono as the signal gets weaker. Pick Stereo below to keep full stereo.
+Subcarriers
+RDS2 text
+Listen to
+the programme
+Multipath
+echo found, equaliser on
+RDS details
+Programme type name
+Station clock
+Country code (ECC)
+Programme item
+Other network
+Data applications
+Blocks
+Played (RadioText+ songs)##fmpl
+Combines the two fields of an interlaced picture. Keeps more detail, but moving objects may show comb-like edges.
+Displays each field in turn and fills its missing lines from neighbouring lines. Motion looks smoother, but vertical detail is reduced.
+Aspect
+The shape of the picture on screen. 16:9 stretches an anamorphic 16:9 picture back to its width. Auto follows the wide screen signalling when the video carries it, else 4:3.
+Repeater downlink
+Repeater uplink
+no positions yet (GPS in the slow data)
+GPS
+GPS bytes after the fields
+Hex
+New picture
+Steps through the memories marked 'Include in the memory scan' in this demodulator and stops while the squelch is open. A memory that needs another mode hands the scan to the Scanner window.
+Scan this band
+Steps through the band the VFO is in, from the band plan, at its channel spacing.
+The VFO is not inside a band of the active band plan.
+Lock out
+Skips this frequency from now on (a memory keeps the lockout) and moves on.
+Make priority
+Marks this memory as the priority channel (one at a time): it is looked at every few seconds while the scan runs.
+Resume delay: how long after the squelch closes the scan stays before moving on.
+Squelch is off: the scan will not stop.
+FFT size: bins in the spectrum. More is finer but costs more CPU; Auto follows the sample rate.
+averaging off
+averaging %.2f s
+Time constant of the averaged spectrum line: longer is calmer
+waterfall: max speed
+waterfall: %g rows/s
+max (a row a frame)
+%g rows/s (CW, fast)
+%g rows/s
+Waterfall speed. Slower rows hold a longer time in the picture; the Waterfall corner button has every rate, the detail and the export.
+4.0 General layout
+Off: the General receiver goes back to the layout of 3.9 (the Listen tab). The same switch is in its Listen tab.
+Output device and levels: the speaker settings button above
+Bookmarks
+Signals
+MORE  receiver details, history, memories, second mode
+Bandwidth lines use the free space beside each name and fade at neighbouring labels. Hover a name for its full bandwidth.
+Bandwidth: %s
+Identify: on###idbtn
+Identify###idbtn
+channel filter %d kHz
+drag to change the channel filter (%s)
+%.4f MHz  (step %s%s)
+, fine
+row from 
+ ago
+click to decode %.4f MHz (radio centre stays)
+click to centre the radio on %.4f MHz
+drag to tune, Shift for fine steps; drag the scale or right-drag to pan
+The width is measured from the spectrum of the channel (7.56 MHz of signal on an 8 MHz channel, 5.67 MHz on a 6 MHz one).
+Found: %.0f MHz
+A receiver set to the wrong width finds nothing: leave it on Automatic unless the channel plan says otherwise.
+Whole span: on###widebtn
+Whole span###widebtn
+The limit of decoders is reached: the weakest carriers are not decoded. Each decoder uses CPU.
+Whole span: on###mtvbtn
+Whole span###mtvbtn
+capture at least %g MHz for two %g MHz channels
+capture at least 3 MHz: DVB-S/S2 transponders are found in the spectrum
+Each receiver uses CPU. The default is 3 on a computer with 8 cores or more, 2 on a smaller one. The strongest signals are decoded first.
+Notch (follows the tuning). The spectrum shows the signal after the notch, so a carrier under it reads low here.
+Notch (stays at this RF frequency). The spectrum shows the signal after the notch, so a carrier under it reads low here.
+Zoom
+Frequency zoom (top = narrowest view, down to about 1 kHz)
+Max
+Top of the dB range (higher = more vertical stretch)
+Min
+Bottom of the dB range (raises or lowers the trace on screen)
+Keep the spectrum and waterfall ranges on the noise floor of the view (click again to stop following; moving Min or Max stops it too)
+The waterfall's colours. Navy heat (the default) and Blue green keep the noise floor dark with its texture; the auto range puts the floor where each palette reads best.
+Reads the same with the common colour blindnesses
+Start from
+Add a stop
+Reset spectrum
+Restore the default spectrum and waterfall levels and the usual half-and-half split (does not change panel layout)
+Brightness
+Moves every level up or down the colour scale (double click: 0)
+Spreads the levels apart (above 1) or together (below 1) around the middle (double click: 1)
+Gamma
+Colour intensity
+How vivid the colours are, apart from the level range: 0 is grey, 100% the map as it is, 200% twice as saturated (double click: 100%)
+Reset levels
+Smooth noise (2D low-pass)
+Softens the speckle of the noise: each point is averaged with its neighbours across and in time. Off by default: it also softens the weakest narrow signals.
+Auto: under the floor
+How far under the noise floor the colours start: more lifts the noise into brighter colours (the floor is followed over about 2 s; double click: the look's value)
+Auto: range
+How many dB the colours span from their start: a signal this far over the start is at the hot end (double click: the look's value)
+Each mode keeps its own colours
+The colour map chosen in a mode comes back the next time that mode is chosen
+Custom gradient
+Detail (columns across the band)
+Standard
+Finer columns keep narrow signals sharp when zoomed in (NFM, SSB, DMR, TETRA). Up to 64k columns (32 MB); never more than the FFT has bins.
+Now %d columns: the FFT has %zu bins. A bigger FFT size (Spectrum menu) gives more.
+Fast (Morse / CW)
+CW / fast
+100 rows a second, each from a short transform (about 20 ms of signal), whatever the frame rate: dots and dashes of Morse get several rows each. The picture then holds about 5 seconds. Costs a little CPU for the extra transforms.
+%g rows a second: a row every %.1f ms.
+Palette
+Classic
+Tuner style
+How the tuned band is drawn over the spectrum and the waterfall.
+As the look has them
+Offsets from the tuned frequency
+Axis labels
+Label size
+look (%d)
+Smoothing
+Mild smoothing of the trace across (after a peak-keeping reduction to one point a pixel). Far left: as the look has it.
+Noise floor line
+A line at the noise floor of the view (the 20th percentile of the trace) with its level
+Fit dB range
+Set the dB range once: 12 dB under the noise floor to 10 dB over the strongest signal (the sliders on the right set it by hand)
+Smooth zoom
+The wheel zoom (around the mouse) eases in over a few frames
+Mode step
+Click snap
+A click on the spectrum or the waterfall tunes to a multiple of this step (Mode step: 100 kHz for FM, 12.5 kHz for PMR, else 1 kHz)
+Live line too
+The unaveraged spectrum, faint, under the averaged line
+Min hold
+The lowest level of each bin: the noise floor under the signals (it rises back at the max-hold fall rate)
+Grey
+Colour of the hold lines
+Shared channels
+Names of the channels other people shared for your country and city (Scan > Shared channels). Turning it on downloads that list from github.com/adswill/OnAir-channels.
+Line thickness
+Trace colour
+Bins in the spectrum: more is finer but costs more CPU. Auto follows the sample rate. 128k and 256k are for zooming into narrow signals; they update slower and cost the most.
+512k and 1M update a few times a second. With the zoom FFT on (Resolution below) a zoomed-in view gets a bin per pixel anyway, at far less CPU.
+Resolution (advanced)
+Zoom FFT
+Zoomed in, the visible part of the band gets its own transform (mixed down and decimated), so the spectrum and the waterfall have at least one real bin per screen pixel. On by default; it runs only while the full-band bins are coarser than the pixels.
+Zoom FFT bins at most
+The zoom transform asks for about four bins per pixel of the view at most this many. Lower saves CPU on very wide windows.
+Zoom FFT: decimated by %d to %.4g kHz, %zu bins of %.3g Hz
+Zoom FFT: idle (the full-band bins are fine enough for this view)
+Window
+The window of the display transforms. Hann: the usual. Blackman-Harris and Nuttall: less leakage beside strong signals, slightly wider bins. Flat top: true levels of tones, wide bins. Rectangular: the narrowest bins, the most leakage.
+Overlap
+How much long transforms share with the one before. Auto keeps about 30 rows a second and limits 512k and 1M to 3/4. Less overlap: fewer rows a second and less CPU.
+Resolution readout
+Hz per bin of the lines drawn and Hz per pixel of the view, at the bottom right of the spectrum
+Soft zoom (the look before 4.0)
+Zoomed in, the waterfall is stretched and its levels blended between bins, and the trace curves between bins. Off: sharp steps, a texel per pixel.
+Noise blanker
+Blank impulse noise
+Removes short strong clicks (ignition, power lines, switching supplies) from the samples before the spectrum and the decoder. Off by default: it can hurt strong wideband signals.
+%.2f%% blanked
+A sample this many times the mean level starts a blank: lower catches weaker clicks but may cut signal peaks
+How long each blank lasts after a click: as short as removes the click
+Drag on spectrum
+Tune (like SDR++)
+Press to tune there and drag to keep tuning (Shift or Ctrl: fine steps). Drag the frequency scale, right- or middle-drag, or turn the wheel over the scale to pan.
+Pan (old OnAir)
+A drag moves the view, a click tunes
+Spectrum click (a pan past the band retunes the radio)
+Retune radio
+Move the radio to the clicked frequency (the usual behaviour)
+Decode offset only
+Keep the radio centre fixed and shift the decoder to the clicked frequency (avoid moving the LO / DC spike)
+Dragging moves the tuned frequency instead
+Off: dragging past the band moves the radio and the view, the tuned frequency stays. On: the tuned frequency travels with the radio.
+Decode shift %+.1f kHz
+Centre decode
+Per Hz (the noise floor stays put when the FFT size changes)
+Levels as power per hertz: a bigger FFT splits the noise into narrower bins, which per bin reads lower; per Hz the floor stays where it is. Off: per FFT bin, as before.
+The demodulator bandwidth is wider than the recording: no room to move the tune box.
+The tune box stops at the edge of the recorded band (the passband must stay inside it).
+The passband touches the edge of the recorded band.
+the mode's own step
+Waterfall paused: scroll back through the rows
+power (dBm/Hz)
+power (dBm/bin)
+power (dBFS/Hz)
+RBW
+bin
+  zoom FFT
+Spectrum###specbtn
+Share this channel...
+Adds this channel from your last scan to the public list. You see exactly what is sent first.
+Add a marker here
+Remove this marker
+Clear all markers
+A narrow band-stop at this frequency, in front of the spectrum and the decoders: a birdie is removed. The spectrum shows the signal after the notch, so it reads low there. Edit or remove it in the Auto gain options (Notches).
+Waterfall colour range (automatic, on the noise floor). Drag to move it, scroll to widen or narrow it.
+Waterfall colour range. Drag to move it, scroll to widen or narrow it, double click for automatic.
+Paused###wfbtn
+Waterfall###wfbtn
+Performance
+OpenGL runs in software here (%s): the processor draws every frame, beside the receiver.
+Use low-power drawing
+Keep full drawing
+View > Low-power drawing changes it later.
+Low-power drawing
+Set by ONAIR_LOW_POWER_DRAW or --low-power-draw for this run.
+A lower frame rate cap and a simpler aircraft map (no trails). For computers without a graphics driver (software OpenGL).
+Ghost: compare with an earlier spectrum
+Draws a stored earlier spectrum faintly behind the live line and shades the signals that are new since then
+Save snapshot now
+snapshot saved
+nothing to save: start the receiver first
+Advanced##ghostadv
+Compare with
+(choose)
+Highlight new signals
+New above (dB)
+Auto snapshot every (h, 0 = off)
+Keep the newest
+%d snapshots
+No spectrum yet: start a receiver
+Frozen (Space)
+%.4f MHz, %.1f s ago: click to tune
+%.4f MHz, %.1f s ago
+Waterfall: 3D view, colour map, intensity range, speed and pause
+Reset view
+Back to the flat spectrum and waterfall (the waterfall history is kept)
+Camera back to the chosen angle and zoom (double click does the same)
+3D view
+The history as a landscape: drag to orbit, Shift or right drag to pan, wheel to zoom, Ctrl+wheel for the height, click to tune
+Reset view##wf3dpop
+Freeze
+Rows
+How many rows of the history stand in the landscape (beyond 512 they build up while the view is open)
+Height
+Smooth
+Peak ridge
+Shading
+%d x %d grid, %d quads; last build %.1f ms%s
+ (low power)
+areas
+polygon points
+GOES-N / O / P LRIT (BPSK 293.883 ksym/s): the older series, now retired or stored; recordings and spare satellites.
+GOES-16 / 18 / 19 HRIT and EMWIN (BPSK 927 ksym/s). Point a dish (about 1 m, or a grid antenna) at the satellite with an LNA and a 1.7 GHz filter at the feed; the signal is far below the noise of a plain antenna.
+GOES-R HRIT, 927 ksym/s
+GOES-N/O/P LRIT, 293.883 ksym/s
+Both links carry the same CCSDS frames and LRIT files; only the symbol rate and the frequency differ.
+No platform rows found: use address, name, lat, lon, agency.
+Loaded %zu platform names (%zu rows skipped).
+Appends every message to hrdcp.csv in the data folder, also when nobody watches the screen.
+No message yet. Tune 402.3 MHz (the HRDCP part of the Meteosat regional band, 402.2 to 402.435 MHz) with 0.25 Msps or more: platforms send in their assigned time slots, once every few minutes to once an hour.
+Meteosat and Himawari platforms: 402.0 to 402.435 MHz, centre 402.22 MHz.
+Sequence
+1200 bit/s, offset QPSK, convolutional and Reed-Solomon code
+message
+sequence
+alert
+self-timed
+gzip
+compressed
+not compressed
+health
+check
+CRC good
+CRC bad
+code frames
+byte errors corrected
+binary
+bytes (hex)
+Import names...##dcsnm
+Loads a CSV of platform names: address (8 hex digits), name, latitude, longitude, agency. The file is kept in the data folder, and the names replace the addresses.
+Meteosat HRDCP 402.3 MHz
+The HRDCP assignments lie in 402.2005 - 402.4345 MHz: 0.25 Msps around 402.3 MHz holds them all.
+Relay downlink 1679.85 MHz
+Meteosat / Himawari 402.22 MHz
+Uplink 401.85 MHz
+The satellite retransmits the uplink carriers around 1679.85 MHz: one dish hears a hemisphere of platforms. Tested on simulated signals only.
