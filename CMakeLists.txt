@@ -1684,6 +1684,9 @@ if(DECT2_BUILD_TESTS)
   add_executable(test_sweepcaps tests/fastscan/test_sweepcaps.cpp)   # sweep caps per radio, hop plan overlap and coverage, smart revisit, HackRF sweep blocks
   target_link_libraries(test_sweepcaps PRIVATE dect2core)
   add_test(NAME sweepcaps COMMAND test_sweepcaps)
+  add_executable(test_fwsweep_steps tests/fastscan/test_fwsweep_steps.cpp)   # HackRF firmware sweep step table: linear 20 MHz steps, contiguous captures
+  target_link_libraries(test_fwsweep_steps PRIVATE dect2core)
+  add_test(NAME fwsweep_steps COMMAND test_fwsweep_steps)
   add_executable(test_hunt tests/fastscan/test_hunt.cpp)   # hunt: setup from the mode, hop-rate bench, two-stage confirm (sync proof), confusers (TETRA next to DMR, spurs, noise bursts, FM voice)
   target_link_libraries(test_hunt PRIVATE dect2core)
   add_test(NAME hunt COMMAND test_hunt)
