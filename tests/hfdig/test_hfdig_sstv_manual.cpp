@@ -39,6 +39,30 @@ int main() {
             std::vector<uint8_t> ref; sstvTestPicture(t.image->width, t.image->height, ref);
             double s = 0; for (size_t i = 0; i < ref.size() && i < t.image->rgb.size(); i++) s += std::abs((int)ref[i] - (int)t.image->rgb[i]);
             CHECK(s / ref.size() < 12, "manual start: picture error %.1f", s / ref.size());
+            {   // diagnostics: per-channel error on even and odd rows, and the error against the reference rows shifted by dy
+                const int W = (int)t.image->width, H = (int)t.image->height;
+                const int RH = (int)(ref.size() / (3 * (size_t)W));
+                double ce[3] = {0, 0, 0}, co[3] = {0, 0, 0};
+                int ne = 0, no = 0;
+                for (int y = 0; y < H && y < RH; y++) {
+                    for (int x = 0; x < W; x++) for (int c = 0; c < 3; c++) {
+                        const size_t i = ((size_t)y * W + x) * 3 + c;
+                        const double d = std::abs((int)ref[i] - (int)t.image->rgb[i]);
+                        if (y & 1) co[c] += d; else ce[c] += d;
+                    }
+                    if (y & 1) no += W; else ne += W;
+                }
+                printf("sstv diag even rows R %.1f G %.1f B %.1f | odd rows R %.1f G %.1f B %.1f\n",
+                       ce[0] / ne, ce[1] / ne, ce[2] / ne, co[0] / no, co[1] / no, co[2] / no);
+                for (int dy = -2; dy <= 2; dy++) {
+                    double s2 = 0; int n2 = 0;
+                    for (int y = 3; y < H - 3 && y + dy < RH; y++) for (int x = 0; x < W; x++) for (int c = 0; c < 3; c++) {
+                        s2 += std::abs((int)ref[((size_t)(y + dy) * W + x) * 3 + c] - (int)t.image->rgb[((size_t)y * W + x) * 3 + c]);
+                        n2++;
+                    }
+                    printf("sstv diag row offset %d: %.1f\n", dy, s2 / n2);
+                }
+            }
         }
         // 2. slant and shift: a +12 px shift moves the content right by 12 px; a slant moves lower rows more
         if (t.image) {
