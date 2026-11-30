@@ -495,8 +495,11 @@ void Link::decodeBurst(Track& t) {
         dataLike = st.ok && st.errors <= 2 && st.cc == t.cc && kindOk;
     }
     if (dataLike) {
-        const SlotTypeInfo st = burstSlotType(burst);
-        if (st.ok && st.errors <= (t.confirmed ? 3 : 1) && (t.cc < 0 || t.cc == st.cc || !t.confirmed)) {
+        // hard decode first; the soft decision (from the symbols) only where the hard one fails, and only on a confirmed track whose colour code it matches
+        const SlotTypeInfo st = burstSlotTypeSoft(burst, z);
+        const int maxErr = st.soft ? 6 : (t.confirmed ? 3 : 1);
+        const bool ccOk = st.soft ? (t.confirmed && t.cc == st.cc) : (t.cc < 0 || t.cc == st.cc || !t.confirmed);
+        if (st.ok && st.errors <= maxErr && ccOk) {
             structure = true;
             dataBurst = true;
             dt = st.dt;

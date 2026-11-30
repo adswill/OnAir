@@ -28,8 +28,11 @@ public:
     // the same with the reliability (0..255) of each of the 216 bits: soft-decision frame correction and concealment (voice/vocoder_fec.h)
     void decodeBurstSoft(const dmr::Bits& vs216, const uint8_t rel216[216], int16_t pcm[480]);
     void fecCounts(int* frames, int* repaired, int* concealed) const { a_.fecCounts(frames, repaired, concealed); }
+    // mean bit reliability (0..255) of the last burst decoded with decodeBurstSoft; -1 after decodeBurst (no soft values). Does not change the audio.
+    int burstConfidence() const { return conf_; }
 private:
     NxdnAmbe a_;
+    int conf_ = -1;
 };
 
 } // namespace dect2
