@@ -1146,3 +1146,151 @@ Access
 Codec
 Streams
 public
+no broadcast yet
+Broadcasts
+No TV signal on this frequency: still listening...
+No TV signal found here. Tune to a TV channel (or pick the standard by hand in the mode list).
+Unsure what this is (%s): looking again...
+Unsure: %s. Pick the standard by hand in the mode list.
+Found %s. The %s receiver is locking...
+Listening for a digital voice signal...
+Found %s (%.0f %% sure): %s
+Listening to the channel...
+TV (auto)
+Digital voice (auto)
+Try again
+heading
+%d vehicles
+Sweep peak
+time (s)
+peak (dB)
+nothing yet
+Could not reach the map server
+Sign in with GitHub first.
+The map server did not save it
+Saved.
+GitHub sign-in goes through the OnAir plugin marketplace, which is not set up in this build yet.
+Sign-in cancelled.
+The code expired. Press Sign in with GitHub again.
+Signed in as
+The sign-in was refused on GitHub.
+Signed in with GitHub as
+Sign out##badges
+Signs OnAir out of GitHub for the map badges and the plugin marketplace (one sign-in serves both).
+Asking GitHub for a code...
+Open GitHub, sign in there and enter this code:
+Open GitHub##badges
+Copy code##badges
+Cancel##badgesignin
+Sign in with GitHub to earn badges for what you share to the live map, and to show them on a public profile if you want. OnAir shows a code that you enter on github.com; OnAir never sees your password and keeps no GitHub token. The same sign-in is used by the plugin marketplace.
+Sign in with GitHub##badges
+Badge earned
+View##badgetoast
+Badges...##mapbadges
+Sign in with GitHub and earn badges for what you share to the live map; your profile and the leaderboard are on map.on-air.dev.
+Badges
+Earn badges
+Your map posts carry your OnAir sign-in, and the map counts what you share for stats and badges. Off: posts are anonymous as before.
+Public profile and leaderboard
+Shows your badges and stats at map.on-air.dev/u/<your GitHub login>, lists you on the leaderboard and puts your top badge next to your map name. Off: only you can see them.
+Use my area for range badges
+Sends the 6-character locator square of your receiver position (about 5 x 2.5 km) with each post, so the map can measure how far you hear. The map uses it for that post and does not store it. Off: no range badges.
+Set your receiver position first (ADS-B map > receiver location).
+Link my map name to this account
+Then only stations signed in with your GitHub account can use the name, and your badge can show next to it.
+Linked map name:
+Sharing to the map is off.
+Turn it on in the Server menu.
+Refresh##badges
+Open my profile
+Leaderboard##badges
+Badges:
+Hours:
+Days:
+Streak:
+Objects
+aircraft
+ships
+countries
+range
+Badge
+Progress
+earned
+Previous channel of the plan
+Automatic (from your location)
+type a channel
+Show reallocated channels
+Channel %s of %s: %.3f MHz, %g MHz wide.%s
+ Reallocated or analog-only today.
+Channels of %s. The frequency in the box is not on one of them. Change the region in the list.
+Next channel of the plan
+BGAN is the Inmarsat data service. This lists its forward carriers (the satellite to terminal side) and reads the system information each one broadcasts: which satellite, which spot beam, which network, how busy the return channels are. It does not decode voice or data, does not show who is connected, and has only been tested on signals made by the test generator, never on a real BGAN recording.
+Stop##bganscan
+Scan 1525 - 1559 MHz##bgan
+Automatic: steps the radio across the band, a few seconds at each step, and lists every BGAN carrier it can identify.
+Clear##bgan
+Save carriers CSV...
+The carriers found as a table
+Save signalling...
+The network, satellites, spot beams and log as plain text
+scanning step %d of %d
+No carriers yet. Press Scan to walk the band.
+Bearer
+Spot
+Beam
+GMR-2 class (IsatPhone type)
+not identified
+global
+regional
+narrow
+Frame structure only: this bearer type's tables are not published, or it is below the code's limit
+What the network broadcasts
+Primary bearers announced
+System information
+BGAN bearers
+GMR-2 class carriers
+FEC blocks good / bad
+Group of carriers
+BGAN
+no receiver
+no source
+Pick a source
+Add a Radio source block first
+The radio source this block uses
+Block settings
+Take out of the tabs
+Tab with ...
+Put this block into tabs with another one (or drag it by its title onto the other block's title)
+Remove block
+No channel
+kHz offset
+From the source's tuned frequency; the channel must be inside its capture
+kHz wide
+squelch dB
+volume
+pan
+Start the source: the channel shares its capture.
+Hear this source
+Only one receiver plays its sound at a time
+Demodulator blocks mixed in
+local
+Local time
+No receiver for this block: OnAir runs four at most. Remove another Radio source block, or close a receiver.
+Resume
+Paused: the source's decoder stops (it runs the General receiver at the same frequency), the other blocks keep working
+Paused.
+Another decoder block uses this source: a receiver runs one mode. Add another Radio source block for a second mode at the same time.
+This block has no source (it was removed). Pick one above, or add a Radio source block.
+The source has no receiver yet.
+This tool window is on the canvas already
+Four receivers at most
+Add block
+New from a template
+The saved workspaces (they keep their blocks, places, links and settings); New from a template
+Save as...
+Save a copy
+Rename
+Could not write 
+Not a workspace file: 
+Imported 
+Delete the workspace "%s"?

@@ -4796,3 +4796,151 @@ Access	Acceso
 Codec	Códec
 Streams	Flujos
 public	pública
+no broadcast yet	aún no hay emisiones
+Broadcasts	Emisiones
+No TV signal on this frequency: still listening...	No hay señal de TV en esta frecuencia: sigue escuchando...
+No TV signal found here. Tune to a TV channel (or pick the standard by hand in the mode list).	No se encontró señal de TV aquí. Sintoniza un canal de TV (o elige el estándar a mano en la lista de modos).
+Unsure what this is (%s): looking again...	No está claro qué es (%s): buscando de nuevo...
+Unsure: %s. Pick the standard by hand in the mode list.	No está claro: %s. Elige el estándar a mano en la lista de modos.
+Found %s. The %s receiver is locking...	Encontrado %s. El receptor de %s se está enganchando...
+Listening for a digital voice signal...	Escuchando una señal de voz digital...
+Found %s (%.0f %% sure): %s	Encontrado %s (%.0f %% seguro): %s
+Listening to the channel...	Escuchando el canal...
+TV (auto)	TV (auto)
+Digital voice (auto)	Voz digital (auto)
+Try again	Reintentar
+heading	rumbo
+%d vehicles	%d vehículos
+Sweep peak	Pico del barrido
+time (s)	tiempo (s)
+peak (dB)	pico (dB)
+nothing yet	nada todavía
+Could not reach the map server	No se pudo contactar con el servidor del mapa
+Sign in with GitHub first.	Inicia sesión con GitHub primero.
+The map server did not save it	El servidor del mapa no lo guardó
+Saved.	Guardado.
+GitHub sign-in goes through the OnAir plugin marketplace, which is not set up in this build yet.	El inicio de sesión con GitHub pasa por el mercado de complementos de OnAir, que aún no está configurado en esta versión.
+Sign-in cancelled.	Inicio de sesión cancelado.
+The code expired. Press Sign in with GitHub again.	El código caducó. Pulsa Iniciar sesión con GitHub de nuevo.
+Signed in as	Sesión iniciada como
+The sign-in was refused on GitHub.	GitHub rechazó el inicio de sesión.
+Signed in with GitHub as	Sesión iniciada con GitHub como
+Sign out##badges	Cerrar sesión##badges
+Signs OnAir out of GitHub for the map badges and the plugin marketplace (one sign-in serves both).	Cierra la sesión de OnAir en GitHub para las insignias del mapa y el mercado de complementos (un solo inicio sirve para ambos).
+Asking GitHub for a code...	Pidiendo un código a GitHub...
+Open GitHub, sign in there and enter this code:	Abre GitHub, inicia sesión allí e introduce este código:
+Open GitHub##badges	Abrir GitHub##badges
+Copy code##badges	Copiar código##badges
+Cancel##badgesignin	Cancelar##badgesignin
+Sign in with GitHub to earn badges for what you share to the live map, and to show them on a public profile if you want. OnAir shows a code that you enter on github.com; OnAir never sees your password and keeps no GitHub token. The same sign-in is used by the plugin marketplace.	Inicia sesión con GitHub para ganar insignias por lo que compartes en el mapa en directo, y para mostrarlas en un perfil público si quieres. OnAir muestra un código que introduces en github.com; OnAir nunca ve tu contraseña y no guarda ningún token de GitHub. El mismo inicio de sesión sirve para el mercado de complementos.
+Sign in with GitHub##badges	Iniciar sesión con GitHub##badges
+Badge earned	Insignia obtenida
+View##badgetoast	Ver##badgetoast
+Badges...##mapbadges	Insignias...##mapbadges
+Sign in with GitHub and earn badges for what you share to the live map; your profile and the leaderboard are on map.on-air.dev.	Inicia sesión con GitHub y gana insignias por lo que compartes en el mapa en directo; tu perfil y la clasificación están en map.on-air.dev.
+Badges	Insignias
+Earn badges	Ganar insignias
+Your map posts carry your OnAir sign-in, and the map counts what you share for stats and badges. Off: posts are anonymous as before.	Tus publicaciones en el mapa llevan tu inicio de sesión de OnAir, y el mapa cuenta lo que compartes para estadísticas e insignias. Desactivado: las publicaciones son anónimas como antes.
+Public profile and leaderboard	Perfil público y clasificación
+Shows your badges and stats at map.on-air.dev/u/<your GitHub login>, lists you on the leaderboard and puts your top badge next to your map name. Off: only you can see them.	Muestra tus insignias y estadísticas en map.on-air.dev/u/<tu usuario de GitHub>, te lista en la clasificación y pone tu mejor insignia junto a tu nombre en el mapa. Desactivado: solo tú puedes verlas.
+Use my area for range badges	Usar mi zona para las insignias de alcance
+Sends the 6-character locator square of your receiver position (about 5 x 2.5 km) with each post, so the map can measure how far you hear. The map uses it for that post and does not store it. Off: no range badges.	Envía con cada publicación el cuadrado localizador de 6 caracteres de la posición de tu receptor (unos 5 x 2,5 km), para que el mapa mida hasta dónde escuchas. El mapa lo usa para esa publicación y no lo guarda. Desactivado: sin insignias de alcance.
+Set your receiver position first (ADS-B map > receiver location).	Primero fija la posición de tu receptor (mapa ADS-B > ubicación del receptor).
+Link my map name to this account	Vincular mi nombre en el mapa a esta cuenta
+Then only stations signed in with your GitHub account can use the name, and your badge can show next to it.	Así, solo las estaciones con sesión iniciada con tu cuenta de GitHub podrán usar el nombre, y tu insignia podrá mostrarse junto a él.
+Linked map name:	Nombre en el mapa vinculado:
+Sharing to the map is off.	Compartir en el mapa está desactivado.
+Turn it on in the Server menu.	Actívalo en el menú Servidor.
+Refresh##badges	Actualizar##badges
+Open my profile	Abrir mi perfil
+Leaderboard##badges	Clasificación##badges
+Badges:	Insignias:
+Hours:	Horas:
+Days:	Días:
+Streak:	Racha:
+Objects	Objetos
+aircraft	aviones
+ships	barcos
+countries	países
+range	alcance
+Badge	Insignia
+Progress	Progreso
+earned	obtenida
+Previous channel of the plan	Canal anterior del plan
+Automatic (from your location)	Automático (según tu ubicación)
+type a channel	escribe un canal
+Show reallocated channels	Mostrar canales reasignados
+Channel %s of %s: %.3f MHz, %g MHz wide.%s	Canal %s de %s: %.3f MHz, %g MHz de ancho.%s
+ Reallocated or analog-only today.	 Reasignado o solo analógico hoy.
+Channels of %s. The frequency in the box is not on one of them. Change the region in the list.	Canales de %s. La frecuencia del cuadro no está en ninguno. Cambia la región en la lista.
+Next channel of the plan	Canal siguiente del plan
+BGAN is the Inmarsat data service. This lists its forward carriers (the satellite to terminal side) and reads the system information each one broadcasts: which satellite, which spot beam, which network, how busy the return channels are. It does not decode voice or data, does not show who is connected, and has only been tested on signals made by the test generator, never on a real BGAN recording.	BGAN es el servicio de datos de Inmarsat. Lista sus portadoras directas (del satélite al terminal) y lee la información del sistema que emite cada una: qué satélite, qué haz puntual, qué red, cuán ocupados están los canales de retorno. No decodifica voz ni datos, no muestra quién está conectado, y solo se ha probado con señales del generador de pruebas, nunca con una grabación real de BGAN.
+Stop##bganscan	Detener##bganscan
+Scan 1525 - 1559 MHz##bgan	Escanear 1525 - 1559 MHz##bgan
+Automatic: steps the radio across the band, a few seconds at each step, and lists every BGAN carrier it can identify.	Automático: avanza la radio por la banda, unos segundos en cada paso, y lista cada portadora BGAN que puede identificar.
+Clear##bgan	Borrar##bgan
+Save carriers CSV...	Guardar CSV de portadoras...
+The carriers found as a table	Las portadoras encontradas en una tabla
+Save signalling...	Guardar señalización...
+The network, satellites, spot beams and log as plain text	La red, los satélites, los haces puntuales y el registro como texto plano
+scanning step %d of %d	paso de escaneo %d de %d
+No carriers yet. Press Scan to walk the band.	Aún no hay portadoras. Pulsa Escanear para recorrer la banda.
+Bearer	Portador
+Spot	Puntual
+Beam	Haz
+GMR-2 class (IsatPhone type)	Clase GMR-2 (tipo IsatPhone)
+not identified	no identificado
+global	global
+regional	regional
+narrow	estrecho
+Frame structure only: this bearer type's tables are not published, or it is below the code's limit	Solo estructura de trama: las tablas de este tipo de portador no están publicadas, o está por debajo del límite del código
+What the network broadcasts	Lo que emite la red
+Primary bearers announced	Portadores primarios anunciados
+System information	Información del sistema
+BGAN bearers	Portadores BGAN
+GMR-2 class carriers	Portadoras de clase GMR-2
+FEC blocks good / bad	Bloques FEC correctos / erróneos
+Group of carriers	Grupo de portadoras
+BGAN	BGAN
+no receiver	sin receptor
+no source	sin fuente
+Pick a source	Elige una fuente
+Add a Radio source block first	Primero añade un bloque de fuente de radio
+The radio source this block uses	La fuente de radio que usa este bloque
+Block settings	Ajustes del bloque
+Take out of the tabs	Sacar de las pestañas
+Tab with ...	Pestaña con ...
+Put this block into tabs with another one (or drag it by its title onto the other block's title)	Pon este bloque en pestañas con otro (o arrástralo por su título sobre el título del otro bloque)
+Remove block	Quitar bloque
+No channel	Sin canal
+kHz offset	desfase en kHz
+From the source's tuned frequency; the channel must be inside its capture	Desde la frecuencia sintonizada de la fuente; el canal debe estar dentro de su captura
+kHz wide	kHz de ancho
+squelch dB	silenciador dB
+volume	volumen
+pan	balance
+Start the source: the channel shares its capture.	Inicia la fuente: el canal comparte su captura.
+Hear this source	Escuchar esta fuente
+Only one receiver plays its sound at a time	Solo un receptor reproduce su sonido a la vez
+Demodulator blocks mixed in	Bloques demoduladores mezclados
+local	local
+Local time	Hora local
+No receiver for this block: OnAir runs four at most. Remove another Radio source block, or close a receiver.	Sin receptor para este bloque: OnAir ejecuta cuatro como máximo. Quita otro bloque de fuente de radio o cierra un receptor.
+Resume	Reanudar
+Paused: the source's decoder stops (it runs the General receiver at the same frequency), the other blocks keep working	En pausa: el decodificador de la fuente se detiene (usa el receptor General en la misma frecuencia), los demás bloques siguen funcionando
+Paused.	En pausa.
+Another decoder block uses this source: a receiver runs one mode. Add another Radio source block for a second mode at the same time.	Otro bloque decodificador usa esta fuente: un receptor ejecuta un modo. Añade otro bloque de fuente de radio para un segundo modo a la vez.
+This block has no source (it was removed). Pick one above, or add a Radio source block.	Este bloque no tiene fuente (se quitó). Elige una arriba o añade un bloque de fuente de radio.
+The source has no receiver yet.	La fuente aún no tiene receptor.
+This tool window is on the canvas already	Esta ventana de herramienta ya está en el lienzo
+Four receivers at most	Cuatro receptores como máximo
+Add block	Añadir bloque
+New from a template	Nuevo desde una plantilla
+The saved workspaces (they keep their blocks, places, links and settings); New from a template	Los espacios de trabajo guardados (conservan sus bloques, posiciones, enlaces y ajustes); Nuevo desde una plantilla
+Save as...	Guardar como...
+Save a copy	Guardar una copia
+Rename	Renombrar
+Could not write 	No se pudo escribir
+Not a workspace file: 	No es un archivo de espacio de trabajo:
+Imported 	Importado
+Delete the workspace "%s"?	¿Eliminar el espacio de trabajo "%s"?
