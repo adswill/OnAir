@@ -45,6 +45,8 @@ pub struct Data<'a> {
     pub source: u32,
     pub request_id: u32,
     pub reply_id: u32,
+    /// Data.emoji (field 8): 1 marks a reaction to the message it names.
+    pub emoji: u32,
 }
 
 /// The firmware accepts any Data that parses and has a portnum; to avoid taking random bytes from a wrong key for a message the portnum must also come
@@ -71,6 +73,7 @@ pub fn parse_data(p: &[u8]) -> Option<Data<'_>> {
             5 => d.source = f.value as u32,
             6 => d.request_id = f.value as u32,
             7 => d.reply_id = f.value as u32,
+            8 if f.wire == 5 => d.emoji = f.value as u32,
             _ => {}
         }
     }
@@ -171,6 +174,9 @@ pub fn decode_port(d: &Data, c: &Ctx) -> Decoded {
             m.packet_id = c.packet_id;
             m.reply_id = d.reply_id;
             out.detail.write(|w| {
+                if d.emoji != 0 {
+                    w.str("reaction: ");
+                }
                 clip(w, m.text.as_bytes(), 80);
                 if d.reply_id != 0 {
                     w.str(" (reply)");
@@ -322,12 +328,14 @@ fn nodeinfo(d: &Data, _from_id: &S64, out: &mut Decoded) {
     let mut u = Node::default();
     let (mut hw, mut role) = (0i32, 0i32);
     let mut has_key = false;
+    let mut licensed = false;
     while let Some(f) = r.next() {
         match (f.num, f.wire) {
             (2, 2) => u.long_name.set(f.data),
             (3, 2) => u.short_name.set(f.data),
             (5, 0) => hw = f.value as i32,
             (7, 0) => role = f.value as i32,
+            (6, 0) => licensed = f.value != 0,
             (8, 2) => has_key = f.data.len() == 32,
             _ => {}
         }
@@ -350,6 +358,9 @@ fn nodeinfo(d: &Data, _from_id: &S64, out: &mut Decoded) {
         w.bytes(u.role.as_bytes());
         if has_key {
             w.str(", has public key");
+        }
+        if licensed {
+            w.str(", licensed");
         }
     });
     out.node = Some(u);
@@ -679,11 +690,13 @@ fn traceroute(d: &Data, c: &Ctx, from_id: &S64, out: &mut Decoded) {
     let req = d.want_response || d.request_id == 0;
     let mut back = 0usize;
     let mut n_snr = 0usize;
+    let mut n_snr_back = 0usize;
     let mut r = Reader::new(d.payload);
     while let Some(f) = r.next() {
         match f.num {
             2 => pb::each_varint(&f, |_| n_snr += 1),
             3 => pb::each_fixed32(&f, |_| back += 1),
+            4 => pb::each_varint(&f, |_| n_snr_back += 1),
             _ => {}
         }
     }
@@ -724,19 +737,46 @@ fn traceroute(d: &Data, c: &Ctx, from_id: &S64, out: &mut Decoded) {
         }
         if back > 0 {
             w.str(", back ");
-            w.udec(back as u64);
-            w.str(" hops");
+            let mut first = true;
+            let mut r = Reader::new(d.payload);
+            while let Some(f) = r.next() {
+                if f.num == 3 {
+                    pb::each_fixed32(&f, |n| {
+                        if !first {
+                            w.str(" > ");
+                        }
+                        first = false;
+                        node_id(w, n);
+                    });
+                }
+            }
+            if n_snr_back > 0 {
+                w.str(" (SNR");
+                let mut r = Reader::new(d.payload);
+                while let Some(f) = r.next() {
+                    if f.num == 4 {
+                        pb::each_varint(&f, |v| {
+                            w.byte(b' ');
+                            w.fixed(format_f, 1, (v as u32 as i32) as f64 / 4.0);
+                        });
+                    }
+                }
+                w.str(" dB)");
+            }
         }
     });
 }
 
-/// NEIGHBORINFO_APP (mesh.proto NeighborInfo): the number of neighbours and the first four with their SNR.
+/// NEIGHBORINFO_APP (mesh.proto NeighborInfo): the number of neighbours, the broadcast interval and every neighbour with its SNR.
 fn neighbors(d: &Data, out: &mut Decoded) {
     let mut r = Reader::new(d.payload);
     let mut count = 0usize;
+    let mut interval = 0u64;
     let mut list = S2048::default();
     while let Some(f) = r.next() {
-        if f.num == 4 && f.wire == 2 {
+        if f.num == 3 && f.wire == 0 {
+            interval = f.value;
+        } else if f.num == 4 && f.wire == 2 {
             let mut nr = Reader::new(f.data);
             let mut id = 0u32;
             let mut snr = 0f32;
@@ -747,26 +787,29 @@ fn neighbors(d: &Data, out: &mut Decoded) {
                     snr = g.as_f32();
                 }
             }
-            if count < 4 {
-                let first = list.len == 0;
-                let prev = list;
-                list.write(|w| {
-                    w.bytes(prev.as_bytes());
-                    if !first {
-                        w.str(", ");
-                    }
-                    node_id(w, id);
-                    w.byte(b' ');
-                    w.fixed(format_f, 1, snr as f64);
-                    w.str(" dB");
-                });
-            }
+            let first = list.len == 0;
+            let prev = list;
+            list.write(|w| {
+                w.bytes(prev.as_bytes());
+                if !first {
+                    w.str(", ");
+                }
+                node_id(w, id);
+                w.byte(b' ');
+                w.fixed(format_f, 1, snr as f64);
+                w.str(" dB");
+            });
             count += 1;
         }
     }
     out.detail.write(|w| {
         w.udec(count as u64);
         w.str(" neighbors");
+        if interval > 0 {
+            w.str(", every ");
+            w.udec(interval);
+            w.str(" s");
+        }
         if list.len != 0 {
             w.str(": ");
             w.bytes(list.as_bytes());
