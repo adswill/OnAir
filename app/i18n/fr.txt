@@ -7133,3 +7133,302 @@ offline mode is on	le mode hors ligne est activé
 Install	Installer
 Ignored (address outside your sources):	Ignoré (adresse hors de vos sources) :
 Manifest format (JSON): {"format":"onair-datasets-1","entries":[{"id","version","url","sha256","licence","size"}]}	Format du manifeste (JSON) : {"format":"onair-datasets-1","entries":[{"id","version","url","sha256","licence","size"}]}
+The reference data OnAir uses. Your own file layered over a dataset wins over the bundled one (by key for lists), and Reset to bundled removes it again. Map tiles, satellite elements and station lists that you download are in View > Data packs.	Les données de référence utilisées par OnAir. Votre propre fichier, superposé à un jeu de données, remplace celui fourni (par clé pour les listes), et « Rétablir la version fournie » le supprime à nouveau. Les tuiles de carte, les éléments satellites et les listes de stations que vous téléchargez se trouvent dans Affichage > Paquets de données.
+Credits and licences of every dataset: Help > Credits (THIRD_PARTY.md). Data you import stays on your computer.	Crédits et licences de chaque jeu de données : Aide > Crédits (THIRD_PARTY.md). Les données que vous importez restent sur votre ordinateur.
+Datasets	Jeux de données
+Huffman table loaded	Table de Huffman chargée
+Experimental	Expérimental
+PACTOR-I is decoded from its public description only; no real recording was available. PACTOR-II, -III and -IV have their own modes (physical layer only: their coding is proprietary and not decoded).	PACTOR-I est décodé uniquement à partir de sa description publique ; aucun enregistrement réel n'était disponible. PACTOR-II, -III et -IV ont leurs propres modes (couche physique seulement : leur codage est propriétaire et n'est pas décodé).
+PACTOR has no calling frequency: these buttons only jump to the digital part of each band.	PACTOR n'a pas de fréquence d'appel : ces boutons vont seulement à la partie numérique de chaque bande.
+CRC failed (kept for memory ARQ)	CRC en échec (conservé pour l'ARQ à mémoire)
+Side	Côté
+no packets yet	aucun paquet pour l'instant
+Huffman table incomplete: unknown codes show as ~. Put the table of the public ARRL PACTOR page (Annex, section 9) in a file and load it:	Table de Huffman incomplète : les codes inconnus s'affichent en ~. Placez la table de la page publique ARRL PACTOR (annexe, section 9) dans un fichier et chargez-le :
+Load table##pac	Charger la table##pac
+could not read the table	impossible de lire la table
+Seen as	Vu comme
+speed level	niveau de vitesse
+Detected from the signal only. The data cannot be decoded: PACTOR-II, -III and -IV are proprietary (SCS) and their coding is not public. The PACTOR-II / -III / -IV modes show the symbols.	Détecté seulement à partir du signal. Les données ne peuvent pas être décodées : PACTOR-II, -III et -IV sont propriétaires (SCS) et leur codage n'est pas public. Les modes PACTOR-II / -III / -IV affichent les symboles.
+tone pair	paire de tons
+control signals	signaux de contrôle
+repeats	répétitions
+memory ARQ saves	sauvegardes ARQ à mémoire
+changeovers	inversions de sens
+connect packets	paquets de connexion
+Physical layer only	Couche physique seulement
+The channel coding of PACTOR-II, -III and -IV is proprietary (SCS) and not published. This mode finds the carriers, the symbol clock and the repeating frame structure and shows the symbols; it does not produce text.	Le codage de canal de PACTOR-II, -III et -IV est propriétaire (SCS) et n'est pas publié. Ce mode trouve les porteuses, l'horloge des symboles et la structure de trame répétée, et affiche les symboles ; il ne produit pas de texte.
+The signal on the channel looks like	Le signal sur le canal ressemble à
+occupies about	occupe environ
+clock line	raie d'horloge
+constellation	constellation
+estimate, no equaliser	estimation, pas d'égaliseur
+analysis	analyse
+frame repeats	répétitions de trame
+constant part	partie constante
+none found yet	aucune trouvée pour l'instant
+Newest symbols: timing recovered and power normalised, no equaliser yet	Derniers symboles : synchronisation retrouvée et puissance normalisée, pas encore d'égaliseur
+The newest phase steps of the first carriers (one digit per symbol, 0 to 3 = steps of 90 degrees in D-QPSK):	Les derniers sauts de phase des premières porteuses (un chiffre par symbole, 0 à 3 = sauts de 90 degrés en D-QPSK) :
+analyses	analyses
+with a signal	avec un signal
+Show only pages whose address, name or text contains this.	Afficher seulement les messages dont l'adresse, le nom ou le texte contient ceci.
+POCSAG + FLEX (both)	POCSAG + FLEX (les deux)
+Decode POCSAG and FLEX at the same time on this channel, whichever mode entry is selected. They share one demodulator; only the channel you are tuned to is heard, so use it when a network or neighbouring channels carry both.	Décode POCSAG et FLEX en même temps sur ce canal, quelle que soit l'entrée de mode choisie. Ils partagent un seul démodulateur ; seul le canal sur lequel vous êtes accordé est écouté, donc utilisez-le quand un réseau ou des canaux voisins transportent les deux.
+POCSAG is the ITU-R M.584 / CCIR Radiopaging Code No. 1 (RPC1): the same signal, so CCIR paging on the pager bands is decoded here at 512, 1200 and 2400 baud. The CCIR 5-tone selective calls are in the Tones mode.	POCSAG est le code de radiomessagerie n° 1 de l'UIT-R M.584 / CCIR (RPC1) : le même signal, donc la radiomessagerie CCIR sur les bandes des récepteurs est décodée ici à 512, 1200 et 2400 bauds. Les appels sélectifs CCIR à 5 tons sont dans le mode Tons.
+Selective call tones (CCIR / ZVEI / EEA / EIA / DZVEI...)	Tons d'appel sélectif (CCIR / ZVEI / EEA / EIA / DZVEI...)
+Also decode five-tone sequential calls (CCIR, ZVEI1/2, EEA, EIA, DZVEI) on the same channel audio, alongside POCSAG and FLEX. They appear in the table with the standard in the Protocol column and the digits as the message.	Décode aussi les appels séquentiels à cinq tons (CCIR, ZVEI1/2, EEA, EIA, DZVEI) sur le même audio de canal, en même temps que POCSAG et FLEX. Ils apparaissent dans le tableau, avec la norme dans la colonne Protocole et les chiffres comme message.
+Hide automatic pages	Masquer les messages automatiques
+Hides the capcodes that send the same text at a steady pace (test and keep-alive pages), as found in View > Insights > Pagers.	Masque les capcodes qui envoient le même texte à un rythme régulier (pages de test et de maintien en liaison), comme indiqué dans Affichage > Analyses > Récepteurs de poche.
+Combine repeats	Combiner les répétitions
+Networks send a page more than once. When a copy has code words the error correction cannot repair, the same words from an earlier copy of the same page are used, so the message comes out complete. Pages made this way are marked.	Les réseaux envoient un message plus d'une fois. Quand une copie contient des mots de code que la correction d'erreurs ne peut pas réparer, les mêmes mots d'une copie antérieure du même message sont utilisés, de sorte que le message sort complet. Les messages ainsi reconstitués sont marqués.
+Repair text	Réparer le texte
+When a code word is lost, the missing characters are filled in from words this address sent before, but only when one reading clearly beats the others. Guessed characters are shown in colour and listed in the tooltip; characters that cannot be guessed stay as ?.	Quand un mot de code est perdu, les caractères manquants sont complétés à partir des mots que cette adresse a envoyés auparavant, mais seulement quand une lecture l'emporte nettement sur les autres. Les caractères devinés sont affichés en couleur et listés dans l'info-bulle ; ceux qui ne peuvent pas être devinés restent en ?.
+Read positions and fields	Lire les positions et les champs
+Finds coordinates (decimal, degrees and minutes, UTM, MGRS) and place names from pager_places.csv (name,lat,lon per line) in the data folder, names the parts each address always sends, and groups pages of several addresses about one event. All of it stays on this computer.	Trouve les coordonnées (décimales, degrés et minutes, UTM, MGRS) et les noms de lieux à partir de pager_places.csv (nom,lat,lon par ligne) dans le dossier des données, nomme les parties que chaque adresse envoie toujours, et regroupe les messages de plusieurs adresses sur un même événement. Tout reste sur cet ordinateur.
+Include medical pages	Inclure les messages médicaux
+Off by default for privacy: pages that look medical are not analysed, grouped or learned from.	Désactivé par défaut pour la vie privée : les messages qui semblent médicaux ne sont ni analysés, ni regroupés, ni utilisés pour l'apprentissage.
+Name this address	Nommer cette adresse
+Ignore this address	Ignorer cette adresse
+Right-click to ignore this address.	Clic droit pour ignorer cette adresse.
+Right-click to choose how pages to this address are read, or to ignore it.	Clic droit pour choisir comment les messages de cette adresse sont lus, ou pour l'ignorer.
+Repaired from %d copies of this page: code words lost in this copy were taken from an earlier one.	Réparé à partir de %d copies de ce message : les mots de code perdus dans cette copie ont été pris sur une copie antérieure.
+%zu ignored pages hidden	%zu messages ignorés masqués
+Show ignored	Afficher les ignorés
+Ignored pages are shown	Les messages ignorés sont affichés
+Hide ignored	Masquer les ignorés
+Ignore list	Liste d'exclusion
+Capcodes (RICs) whose pages are hidden from Messages, separated by spaces or commas; a range like 2000-2099. Works for POCSAG and FLEX. The pages are still received.	Capcodes (RIC) dont les messages sont masqués dans Messages, séparés par des espaces ou des virgules ; une plage comme 2000-2099. Fonctionne pour POCSAG et FLEX. Les messages sont quand même reçus.
+Import names...	Importer les noms...
+Could not read the file	Impossible de lire le fichier
+added	ajouté
+replaced	remplacé
+Load capcode names from a CSV file: columns capcode (or a range like 1000-1099), name, category, protocol (POCSAG, FLEX or empty for both). Semicolon or tab separated files work too. Names with the same capcode and protocol are replaced, the rest stay.	Charger les noms de capcodes depuis un fichier CSV : colonnes capcode (ou une plage comme 1000-1099), nom, catégorie, protocole (POCSAG, FLEX, ou vide pour les deux). Les fichiers séparés par des points-virgules ou des tabulations fonctionnent aussi. Les noms ayant le même capcode et le même protocole sont remplacés, les autres restent.
+Export names...	Exporter les noms...
+Could not write the file	Impossible d'écrire le fichier
+Save the capcode names as a CSV file (opens in a spreadsheet).	Enregistrer les noms de capcodes dans un fichier CSV (s'ouvre dans un tableur).
+Clear names	Effacer les noms
+Find pagers	Trouver des récepteurs de poche
+No known pager frequencies for your region.	Aucune fréquence de radiomessagerie connue pour votre région.
+Listens 20 s on each known pager frequency of your region and stops where a page is decoded.	Écoute 20 s sur chaque fréquence de radiomessagerie connue de votre région et s'arrête là où un message est décodé.
+Stop finding	Arrêter la recherche
+Found pages here.	Messages trouvés ici.
+No pages heard on the known frequencies.	Aucun message entendu sur les fréquences connues.
+Listening on %.4f MHz (%d of %d).	Écoute sur %.4f MHz (%d sur %d).
+Nothing heard yet. Your radio is wide enough to decode every pager carrier in its band at once.	Rien entendu pour l'instant. Votre récepteur est assez large pour décoder toutes les porteuses de radiomessagerie de sa bande en même temps.
+Turn on Whole span	Activer Toute la plage
+No thanks##pgwide	Non merci##pgwide
+Scan the span for pagers	Chercher des récepteurs de poche dans la plage
+Looks at every 25 kHz channel of the capture for a minute and a half and lists those that send POCSAG or FLEX with their speed and page count. Click a row to tune to it.	Examine chaque canal de 25 kHz de la capture pendant une minute et demie et liste ceux qui envoient du POCSAG ou du FLEX, avec leur vitesse et le nombre de messages. Cliquez sur une ligne pour vous y accorder.
+Scan again##pgscan	Relancer la recherche##pgscan
+Stop scanning##pgscan	Arrêter la recherche##pgscan
+Scan finished (%.0f s of signal).	Recherche terminée (%.0f s de signal).
+Scanning the span: %.0f s of signal. Pages come in bursts, so give it a minute.	Recherche dans la plage : %.0f s de signal. Les messages arrivent par salves, donc laissez-lui une minute.
+Frequency MHz	Fréquence MHz
+Pages	Messages
+no pages yet	aucun message pour l'instant
+least attenuation: this radio sets its own level	atténuation minimale : ce récepteur règle son propre niveau
+can be damaged by strong signals	peut être endommagé par les signaux forts
+The amp can fry itself on strong signals while it is on. Leave it off unless the antenna is weak and nothing strong is near.	L'ampli peut se détruire sur les signaux forts quand il est allumé. Laissez-le éteint sauf si l'antenne est faible et qu'aucun signal fort n'est à proximité.
+IP datagrams	Datagrammes IP
+%llu IP packets received	%llu paquets IP reçus
+Write them to a pcap file	Les écrire dans un fichier pcap
+Every IP packet (DVB-H MPE, DVB-C2 GSE) goes to broadcast_ip.pcap in the data folder (libpcap, link type RAW). Open it in Wireshark. Switching it on again starts a new file.	Chaque paquet IP (DVB-H MPE, DVB-C2 GSE) est écrit dans broadcast_ip.pcap, dans le dossier des données (libpcap, type de lien RAW). Ouvrez-le dans Wireshark. Le réactiver crée un nouveau fichier.
+Advanced: forward over UDP	Avancé : transférer par UDP
+port	port
+whole IP packets (not just the UDP payload)	paquets IP entiers (pas seulement la charge UDP)
+Off: the payload of each UDP datagram goes to the address, so a player can open udp://@:port (port 0 keeps each datagram's own port). On: every IP packet is sent whole, for an analyser.	Désactivé : la charge de chaque datagramme UDP est envoyée à l'adresse, pour qu'un lecteur puisse ouvrir udp://@:port (le port 0 garde le port propre à chaque datagramme). Activé : chaque paquet IP est envoyé entier, pour un analyseur.
+forward	transfert
+pcap: %llu packets, %.1f MB in %s	pcap : %llu paquets, %.1f Mo dans %s
+UDP: %llu datagrams to %s:%d, %llu not UDP, %llu send errors	UDP : %llu datagrammes vers %s:%d, %llu non UDP, %llu erreurs d'envoi
+the L1 signalling part 2 has not been decoded yet	la partie 2 de la signalisation L1 n'est pas encore décodée
+data slice %d PLP %d: %s %s, payload %s	tranche de données %d PLP %d : %s %s, charge utile %s
+density	densité
+clusters	groupes
+no errors	aucune erreur
+Satellite by its own network table:	Satellite selon sa propre table réseau :
+transponders	transpondeurs
+guide of other transport streams (EIT other)	guide des autres flux de transport (EIT autres)
+voice noise remover	suppresseur de bruit vocal
+Voice noise remover (neural)	Suppresseur de bruit vocal (neuronal)
+Removes steady background noise from speech with a small neural network (RNNoise). For voice only: it treats music and data tones as noise. Adds about 20 ms of delay.	Supprime le bruit de fond constant de la parole avec un petit réseau de neurones (RNNoise). Pour la voix seulement : il traite la musique et les tonalités de données comme du bruit. Ajoute environ 20 ms de retard.
+Removes steady background noise from speech with a small neural network (RNNoise). For voice only: it treats music and data tones as noise, so leave it off for those. Adds about 20 ms of delay.	Supprime le bruit de fond constant de la parole avec un petit réseau de neurones (RNNoise). Pour la voix seulement : il traite la musique et les tonalités de données comme du bruit, donc laissez-le désactivé pour ceux-ci. Ajoute environ 20 ms de retard.
+Type the exact frequency in Hz (20 to 20000).	Saisissez la fréquence exacte en Hz (20 à 20000).
+Remove CTCSS/DCS tone	Supprimer le ton CTCSS/DCS
+Cuts the sub-audible tone (CTCSS 67 to 254 Hz, DCS) that two-way radios send under the voice, with a steep 300 Hz high-pass like the radios use. Leave it off for music.	Coupe le ton infra-audible (CTCSS 67 à 254 Hz, DCS) que les radios bidirectionnelles envoient sous la voix, avec un filtre passe-haut raide à 300 Hz comme celui des radios. Laissez-le désactivé pour la musique.
+%.0f Hz  (click: put the notch here)	%.0f Hz  (clic : placer l'encoche ici)
+Stop recording	Arrêter l'enregistrement
+Record audio (WAV)	Enregistrer l'audio (WAV)
+only while the squelch is open	seulement pendant que le squelch est ouvert
+Nothing is written to the recording while the squelch holds the sound off.	Rien n'est écrit dans l'enregistrement pendant que le squelch coupe le son.
+Swap L/R	Inverser G/D
+Left only	Gauche seulement
+Right only	Droite seulement
+Fast	Rapide
+Slow	Lent
+SNR (noise)	SNR (bruit)
+DCS code	code DCS
+Flat	Plat
+Voice	Voix
+Music	Musique
+Audio: squelch, filters, EQ, notch, AGC, output ...  (Alt+Up / Alt+Down: volume, Alt+M: mute)	Audio : squelch, filtres, égaliseur, encoche, CAG, sortie ...  (Alt+Haut / Alt+Bas : volume, Alt+M : muet)
+settings are kept for this mode	les réglages sont conservés pour ce mode
+Audio control on	Commande audio activée
+Switches the whole chain below. Off: the sound is exactly as the mode makes it.	Active ou désactive toute la chaîne ci-dessous. Désactivé : le son est exactement tel que le mode le produit.
+opens at %.0f dBFS	s'ouvre à %.0f dBFS
+opens at %.0f dB over the noise	s'ouvre à %.0f dB au-dessus du bruit
+closes %.0f dB lower (hysteresis)	se ferme %.0f dB plus bas (hystérésis)
+opens only while this sub-audible tone is present (about 0.2 s)	s'ouvre seulement pendant que ce ton infra-audible est présent (environ 0,2 s)
+octal code, for example 023	code octal, par exemple 023
+hang %.0f ms	maintien %.0f ms
+tail elimination %.0f ms	élimination de la queue %.0f ms
+Delays the sound a little so the burst of noise at the end of a transmission is cut off before it is heard.	Retarde un peu le son pour que la salve de bruit en fin d'émission soit coupée avant d'être entendue.
+open  (measure %.0f)	ouvert  (mesure %.0f)
+closed  (measure %.0f)	fermé  (mesure %.0f)
+High-pass	Passe-haut
+Low-pass	Passe-bas
+Audio bandwidth: AM 100-5000, NFM 300-3000, SSB 300-2700 Hz (already set for each kind of mode)	Largeur de bande audio : AM 100-5000, NFM 300-3000, BLU 300-2700 Hz (déjà réglée pour chaque type de mode)
+Equalizer	Égaliseur
+Notch	Encoche
+Finds a steady whistle and cuts it, following it as it drifts (an adaptive line enhancer).	Repère un sifflement constant et le coupe en le suivant pendant sa dérive (un amplificateur de raie adaptatif).
+cutting about %.0f Hz	coupe environ %.0f Hz
+De-emphasis	Désaccentuation
+Leave off unless the mode does not de-emphasise by itself (FM broadcast: 50 us Europe, 75 us Americas).	À laisser désactivé sauf si le mode ne désaccentue pas de lui-même (radio FM : 50 µs en Europe, 75 µs en Amériques).
+gain now %+.1f dB (no boost of the noise between transmissions)	gain actuel %+.1f dB (pas d'amplification du bruit entre les émissions)
+clarifier %+.0f Hz	clarifieur %+.0f Hz
+Shifts the whole sound up or down, for a single-sideband station that is a little off tune.	Décale tout le son vers le haut ou vers le bas, pour une station en bande latérale unique légèrement désaccordée.
+CW tone %.0f Hz	Ton CW %.0f Hz
+The pitch of the CW tone you hear. The receiver makes 700 Hz; this moves it.	La hauteur du ton CW que vous entendez. Le récepteur produit 700 Hz ; ceci le déplace.
+Noise reduction (spectral gating) is in Audio cleanup, the button next to this one.	La réduction de bruit (porte spectrale) se trouve dans Nettoyage audio, le bouton à côté de celui-ci.
+not found: using the default	introuvable : utilisation de la valeur par défaut
+Remembered for this mode; used the next time the mode's sound starts. A device that is gone falls back to the default.	Mémorisé pour ce mode ; utilisé la prochaine fois que le son du mode démarre. Un périphérique absent revient à la valeur par défaut.
+latency %.0f ms	latence %.0f ms
+Sound queued before playback starts. Lower: less delay, but more risk of dropouts. Applies to modes that do not set their own.	Son mis en file avant le début de la lecture. Plus bas : moins de retard, mais plus de risque de coupures. S'applique aux modes qui ne définissent pas le leur.
+Output rate: the mode's own (48 kHz); the system converts it.	Fréquence de sortie : celle du mode (48 kHz) ; le système la convertit.
+solo	solo
+Solo: only this receiver's sound plays, the others are muted.	Solo : seul le son de ce récepteur est joué, les autres sont coupés.
+mute	muet
+Reset audio to defaults	Rétablir l'audio par défaut
+CLIP	ÉCRÊTAGE
+ADC headroom %.1f dB (target %.0f dB): the robust peak is that far below full scale	Marge du CAN %.1f dB (cible %.0f dB) : le pic robuste est à cette distance sous la pleine échelle
+Peak %.1f dBFS, rms %.1f dBFS, crest %.1f dB, clipped %.3f %%	Crête %.1f dBFS, efficace %.1f dBFS, facteur de crête %.1f dB, écrêté %.3f %%
+Noise floor %.1f dBFS per bin, %.1f dB over the ADC's own noise; channel SNR %.1f dB	Plancher de bruit %.1f dBFS par case, %.1f dB au-dessus du bruit propre du CAN ; SNR du canal %.1f dB
+Overloads: %d	Surcharges : %d
+Red lamp: the ADC clipped in the last 2 s	Voyant rouge : le CAN a écrêté pendant les 2 dernières secondes
+(no history yet)	(pas encore d'historique)
+Now: %s, %s, %.1f dB	Maintenant : %s, %s, %.1f dB
+My own headroom target	Ma propre cible de marge
+Off: the mode's own (%.0f dB). How far the signal's peaks stay below the ADC's full scale.	Désactivé : celle du mode (%.0f dB). Distance à laquelle les crêtes du signal restent sous la pleine échelle du CAN.
+Max gain	Gain maximum
+Step size	Pas
+Optimise once: the spacing of the sweep (auto: about 10 steps over the range). Safe start: the ramp's step (auto: 3 dB).	Optimiser une fois : l'espacement du balayage (auto : environ 10 pas sur la plage). Démarrage sûr : le pas de la rampe (auto : 3 dB).
+Loop speed	Vitesse de boucle
+How quickly Auto reacts (hold and settle times are divided by it). Overloads are always acted on at once.	Vitesse de réaction du mode Auto (les temps de maintien et de stabilisation y sont divisés). Les surcharges sont toujours traitées immédiatement.
+Settle time	Temps de stabilisation
+Wait after each change before measuring, on top of the radio's own %.2f s (a decoder needs time to re-lock).	Attente après chaque changement avant la mesure, en plus des %.2f s propres au récepteur (un décodeur a besoin de temps pour se re-synchroniser).
+Measure time	Temps de mesure
+My own Safe start rise	Ma propre montée du démarrage sûr
+Safe start ramps up from the lowest gain until the noise floor has risen this much (the mode's: %.0f dB): the antenna's noise is then above the radio's.	Le démarrage sûr monte depuis le gain le plus bas jusqu'à ce que le plancher de bruit ait monté de cette valeur (celle du mode : %.0f dB) : le bruit de l'antenne est alors au-dessus de celui du récepteur.
+Quality metric	Mesure de qualité
+What Optimise once maximises. The mode's: %s. A decoder number (MER / SNR / BER / lock) is used only while it locks; else the channel SNR from the spectrum.	Ce que « Optimiser une fois » maximise. Celle du mode : %s. Un chiffre du décodeur (MER / SNR / BER / verrouillage) n'est utilisé que pendant le verrouillage ; sinon le SNR du canal issu du spectre.
+Auto v2: climb the measured SNR / decoder quality (off: the old headroom loop)	Auto v2 : remonter le SNR mesuré / la qualité du décodeur (désactivé : l'ancienne boucle de marge)
+Auto v2 tries a neighbouring gain now and then and keeps it when the decoder (or the SNR in the channel) gets better, with no clipping, headroom floor and no intermodulation. The old loop holds a fixed headroom.	Auto v2 essaie de temps en temps un gain voisin et le garde lorsque le décodeur (ou le SNR du canal) s'améliore, sans écrêtage, sans marge minimale et sans intermodulation. L'ancienne boucle maintient une marge fixe.
+Auto also checks for intermodulation (a short +3 dB step now and then)	Auto vérifie aussi l'intermodulation (un court pas de +3 dB de temps en temps)
+Stages it may adjust	Étages qu'il peut régler
+Let auto gain switch the amp (default off)	Laisser le gain auto commuter l'ampli (désactivé par défaut)
+%s: only you switch it	%s : vous seul le commutez
+%s (set by the driver)	%s (réglé par le pilote)
+History (gain, quality)	Historique (gain, qualité)
+Gain steps of this unit	Pas de gain de cet appareil
+The tables hold typical gain steps; a real tuner differs by several dB from unit to unit. This steps through every gain once (about 30 s, antenna disconnected or any steady noise), measures the real steps and keeps them for this unit. It also tells you when the gain control does not work.	Les tables contiennent des pas de gain typiquesiques ; un tuner réel diffère de plusieurs dB d'un appareil à l'autre. Ceci parcourt chaque gain une fois (environ 30 s, antenne débranchée ou tout bruit constant), mesure les pas réels et les garde pour cet appareil. Il vous indique aussi quand la commande de gain ne fonctionne pas.
+Measure my gain steps	Mesurer mes pas de gain
+Calibrated: %d steps, largest difference from the table %.1f dB	Étalonné : %d pas, écart maximal avec la table %.1f dB
+Remembered gains	Gains mémorisés
+mode %s, from %s MHz: %.1f dB (%s %.1f)	mode %s, à partir de %s MHz : %.1f dB (%s %.1f)
+Use the remembered gain	Utiliser le gain mémorisé
+Auto gain settings: targets, limits, stages, history, remembered gains	Réglages du gain auto : cibles, limites, étages, historique, gains mémorisés
+reduce the gain	réduire le gain
+Stages	Étages
+follows overall	suit le gain global
+Steps (dB):	Pas (dB) :
+Set by hand it replaces what the overall gain gives this stage. Touching it turns Auto gain off.	Réglé à la main, il remplace ce que le gain global donne à cet étage. Le toucher désactive le gain auto.
+Reset to overall gain	Revenir au gain global
+Every stage follows the overall gain again.	Chaque étage suit à nouveau le gain global.
+Back to the gain from before the last Optimise once / Safe start	Retour au gain d'avant le dernier « Optimiser une fois » / « Démarrage sûr »
+ADC	CAN
+%.0f dB headroom	marge %.0f dB
+floor %+.0f dB over ADC	plancher %+.0f dB au-dessus du CAN
+The noise floor is %.1f dB above the ADC's own noise (%.1f dBFS per bin). Below about %.0f dB more gain buys sensitivity; far above it, gain only costs headroom.	Le plancher de bruit est %.1f dB au-dessus du bruit propre du CAN (%.1f dBFS par case). En dessous d'environ %.0f dB, plus de gain apporte de la sensibilité ; bien au-delà, le gain ne fait que coûter de la marge.
+Auto gain: searching ...	Gain auto : recherche ...
+Why this gain?	Pourquoi ce gain ?
+Re-optimise	Réoptimiser
+Searches 4-6 gains again (about 3 s) and keeps the best one for this mode and band. Auto does this by itself at start, after a retune and in a new band.	Recherche à nouveau 4 à 6 gains (environ 3 s) et garde le meilleur pour ce mode et cette bande. Auto le fait tout seul au démarrage, après un changement de réglage et dans une nouvelle bande.
+Auto gain: %s %.0f %% (%.1f dB) ...	Gain auto : %s %.0f %% (%.1f dB) ...
+Auto gain: %s	Gain auto : %s
+About rules	À propos des règles
+That file could not be read (or it is too large).	Ce fichier n'a pas pu être lu (ou il est trop volumineux).
+Not an OnAir backup (no readable manifest).	Ce n'est pas une sauvegarde OnAir (aucun manifeste lisible).
+The secrets block is damaged.	Le bloc des secrets est endommagé.
+settings.txt in the backup is damaged.	settings.txt dans la sauvegarde est endommagé.
+settings that need a tick were left out	les réglages qui demandent une case cochée ont été laissés de côté
+files would be written	fichiers seraient écrits
+kept as they are	conservés tels quels
+settings would be set	réglages seraient appliqués
+files restored	fichiers restaurés
+settings set	réglages appliqués
+Close OnAir and start it again now, without changing anything first: a running OnAir would write its old settings over the restored ones.	Fermez OnAir puis relancez-le tout de suite, sans rien changer avant : un OnAir en cours écrirait ses anciens réglages par-dessus ceux restaurés.
+Backup and restore	Sauvegarde et restauration
+Make a backup	Créer une sauvegarde
+One .onairbackup file (a plain zip) with what you tick below. Recordings, models and the codec files are not included.	Un fichier .onairbackup (un zip ordinaire) contenant ce que vous cochez ci-dessous. Les enregistrements, les modèles et les fichiers de codecs ne sont pas inclus.
+Include secrets (voice keys, QRZ / Club Log / eQSL and other credentials)	Inclure les secrets (clés vocales, QRZ / Club Log / eQSL et autres identifiants)
+Warning: secrets are encrypted with your passphrase (PBKDF2, AES-256, HMAC). Without the passphrase they cannot be recovered, and OnAir cannot reset it. Keep the file private. Voice keys that are protected by this computer's keychain will not open on another computer.	Attention : les secrets sont chiffrés avec votre phrase de passe (PBKDF2, AES-256, HMAC). Sans elle, ils ne peuvent pas être récupérés, et OnAir ne peut pas la réinitialiser. Gardez ce fichier privé. Les clés vocales protégées par le trousseau de cet ordinateur ne s'ouvriront pas sur un autre ordinateur.
+Passphrase again	Phrase de passe, à nouveau
+The two passphrases differ.	Les deux phrases de passe sont différentes.
+The passphrase needs at least 8 characters.	La phrase de passe doit comporter au moins 8 caractères.
+Save backup ...	Enregistrer la sauvegarde ...
+The file could not be written.	Le fichier n'a pas pu être écrit.
+secrets encrypted	secrets chiffrés
+no secrets	aucun secret
+files were too large or unreadable and were left out	fichiers trop volumineux ou illisibles, laissés de côté
+Automatic backup	Sauvegarde automatique
+Back up once a week (without secrets)	Sauvegarder une fois par semaine (sans secrets)
+Folder:	Dossier :
+Restore from a backup	Restaurer depuis une sauvegarde
+Open backup ...	Ouvrir la sauvegarde ...
+Made by OnAir	Créée par OnAir
+Tick what to restore:	Cochez ce qu'il faut restaurer :
+files	fichiers
+This backup holds encrypted secrets (voice keys, credentials). Enter its passphrase to restore them; leave it empty to restore everything else.	Cette sauvegarde contient des secrets chiffrés (clés vocales, identifiants). Saisissez sa phrase de passe pour les restaurer ; laissez-la vide pour restaurer le reste.
+Backup passphrase	Phrase de passe de la sauvegarde
+Secrets unlocked.	Secrets déverrouillés.
+settings in this backup are never restored (credentials in the plain part, odd names).	les réglages de cette sauvegarde ne sont jamais restaurés (identifiants dans la partie en clair, noms étranges).
+These settings can open the program to the network, change server addresses, uploads, transmit options or paths. They are NOT restored unless you tick them:	Ces réglages peuvent ouvrir le programme au réseau, modifier les adresses des serveurs, les envois, les options d'émission ou les chemins. Ils ne sont PAS restaurés sauf si vous les cochez :
+Merge: keep what is here, add what is missing	Fusionner : garder ce qui est ici, ajouter ce qui manque
+Replace: overwrite with the backup's copy	Remplacer : écraser avec la copie de la sauvegarde
+Dry run (change nothing)	Essai à blanc (ne rien modifier)
+Restore ... (overwrites)	Restaurer ... (écrase)
+Restore now	Restaurer maintenant
+Click Restore now again to overwrite. A safety backup is made first.	Cliquez de nouveau sur « Restaurer maintenant » pour écraser. Une sauvegarde de sécurité est faite au préalable.
+Red Button (MHEG-5 interactive TV)	Touche rouge (TV interactive MHEG-5)
+Runs the application from the carousel with a subset of MHEG-5. Tested with synthetic carousels only, not with a real UK broadcast.	Lance l'application du carrousel avec un sous-ensemble de MHEG-5. Testé seulement avec des carrousels synthétiques, pas avec une vraie diffusion britannique.
+Start Red Button	Lancer la touche rouge
+No start-up application in the carousel yet.	Aucune application de démarrage dans le carrousel pour l'instant.
+no DSM-CC carousel found	aucun carrousel DSM-CC trouvé
+Data services: the files of the data carousels are shown (name, size, save to disk, text, pictures, MHEG-5 object tree and scene drawing); interactive pages are not run, except by the limited Red Button subset below. EXPERIMENTAL: untested on a real broadcast stream, and the Hong Kong DTMB MHEG-5 profile (weather and stock pages) is not verified.	Services de données : les fichiers des carrousels de données sont affichés (nom, taille, enregistrement sur disque, texte, images, arborescence d'objets MHEG-5 et dessin de scène) ; les pages interactives ne sont pas exécutées, sauf par le sous-ensemble limité de la touche rouge ci-dessous. EXPÉRIMENTAL : non testé sur un vrai flux de diffusion, et le profil MHEG-5 DTMB de Hong Kong (pages météo et bourse) n'est pas vérifié.
+Save all files	Enregistrer tous les fichiers
+  (open index.html there for a gallery)	  (ouvrir index.html là-bas pour une galerie)
+Refresh preview	Actualiser l'aperçu
+object carousel	carrousel d'objets
+object carousel (gateway not yet received)	carrousel d'objets (passerelle pas encore reçue)
+data carousel	carrousel de données
+Complete	Complet
+not yet	pas encore
+Select a file to preview it.	Sélectionnez un fichier pour l'aperçu.
+This file is not complete yet (the carousel is still being received).	Ce fichier n'est pas encore complet (le carrousel est encore en cours de réception).
+MHEG-5 file (ISO/IEC 13522-5). Interactive links not followed.	Fichier MHEG-5 (ISO/IEC 13522-5). Liens interactifs non suivis.
+Scene %dx%d: %zu drawn items, %d links and %d programs (not run)	Scène %dx%d : %zu éléments dessinés, %d liens et %d programmes (non exécutés)
+Show the object tree	Afficher l'arborescence d'objets
+parse stopped:	analyse arrêtée :
+Open download page	Ouvrir la page de téléchargement
+Personal information	Informations personnelles
+The debug dump and the screenshot contain personal information.	Le fichier de débogage et la capture d'écran contiennent des informations personnelles.
+The debug dump contains personal information.	Le fichier de débogage contient des informations personnelles.
+The screenshot contains personal information.	La capture d'écran contient des informations personnelles.
