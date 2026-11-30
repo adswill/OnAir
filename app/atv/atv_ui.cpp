@@ -54,7 +54,8 @@ struct State {
     int vSize = 0;                              // 0 as received, 1 720p, 2 1080p
     float vTemporal = 1.f, vSpatial = 1.f, vChroma = 1.f, vSharpen = 1.f;   // Advanced
     bool vAdvanced = false, vSquare = false, vReset = false;
-    dect2::AtvEnhancer venh;                    // used by the worker only while vJob is running
+    bool vDeint = false;                        // Advanced: adaptive deinterlace of the enhancer (atv_deint.h)
+    dect2::AtvEnhancer venh;                   // used by the worker only while vJob is running
     std::future<VEnhResult> vJob;
     std::atomic<double> vMs{0};                             // the last picture's time on the worker
     int lastSys = 0;
@@ -75,6 +76,7 @@ void loadState() {
     S.vSpatial = (float)std::clamp(plat::prefs().getI("atvVEnhS", 100), 0L, 200L) / 100.f;
     S.vChroma = (float)std::clamp(plat::prefs().getI("atvVEnhC", 100), 0L, 200L) / 100.f;
     S.vSharpen = (float)std::clamp(plat::prefs().getI("atvVEnhH", 100), 0L, 200L) / 100.f;
+    S.vDeint = plat::prefs().getI("atvVEnhD", 0) != 0;
     S.denoise = (int)std::clamp(plat::prefs().getI("atvDenoise", -1), -1L, 3L);
     S.letterbox = (int)std::clamp(plat::prefs().getI("atvLetterbox", 0), 0L, 2L);
     S.aspect[0] = (int)std::clamp(plat::prefs().getI("atvAspect0", 0), 0L, 2L);
@@ -287,6 +289,7 @@ void uploadFrame(App& a) {
     const int mod = a.rx.atv.modulation;
     p.displayAspect = (mod >= 0 && mod <= 1) ? dect2::atvDisplayAspect(S.aspect[mod], a.rx.atv.wssText) : (double)f->width / f->height;
     p.temporal = S.vTemporal; p.spatial = S.vSpatial; p.chroma = S.vChroma; p.sharpen = S.vSharpen;
+    p.deint = S.vDeint ? 1 : 0;
     p.keepParity = f->field & 1;
     if (S.vReset) { S.venh.reset(); S.vReset = false; }
     S.vJob = std::async(std::launch::async, [f, p]() {
@@ -402,6 +405,8 @@ void tab(App& a) {
             sl("noise (space)##vs", "atvVEnhS", S.vSpatial, "Edge-preserving smoothing inside one picture (Full). 0 = off.");
             sl("colour edges##vc", "atvVEnhC", S.vChroma, "Pulls the colour back to the brightness edges (Full). 0 = off.");
             sl("sharpness##vh", "atvVEnhH", S.vSharpen, "Sharpening with noise coring and no ringing (Full). 0 = off.");
+            if (ImGui::Checkbox(tr("Adaptive deinterlace##vdeint"), &S.vDeint)) plat::prefs().setI("atvVEnhD", S.vDeint ? 1 : 0);
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Still parts keep the full picture; moving parts get their missing lines interpolated, so no combing."));
         }
     }
     S.enh.e.setSource("Analog TV frame");

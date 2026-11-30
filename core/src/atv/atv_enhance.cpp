@@ -3,6 +3,7 @@
 
 // Analog TV video enhancer (atv_enhance.h). Planes are 8 bit Y, Cb, Cr (BT.601 full range, the same arithmetic both ways).
 #include "dect2/atv/atv_enhance.h"
+#include "dect2/atv/atv_deint.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
@@ -172,9 +173,20 @@ bool AtvEnhancer::process(const uint8_t* rgba, int w, int h, const AtvEnhParams&
         }
     }
 
+    // ---- adaptive deinterlace (deint 1, any level): static parts keep the weave, moving parts take the missing lines from the newer field
+    // by edge-directed interpolation; field n-2 is the previous picture's lines of the same parity (atv_deint.h)
+    if (p.deint == 1 && have_) {
+        const int keep = p.keepParity & 1;
+        std::vector<uint8_t> dm, t(n);
+        atvDeintMotion(Y.data(), pY_.data(), w, h, keep, dm);
+        atvDeintPlane(Y.data(), dm, w, h, keep, (int)T, t.data()); Y.swap(t);
+        atvDeintPlane(Cb.data(), dm, w, h, keep, (int)T, t.data()); Cb.swap(t);
+        atvDeintPlane(Cr.data(), dm, w, h, keep, (int)T, t.data()); Cr.swap(t);
+    }
+
     // ---- comb repair in moving areas (Full): of the two fields woven together, only the older one's lines are replaced (by the mean of the
     // newer field's lines above and below) where something moved and the line sticks out of both neighbours; the newer field stays as it is
-    if (full && have_) {
+    if (full && have_ && p.deint != 1) {
         const float thr = T * 1.2f + 6.f;
         const int keep = p.keepParity & 1;
         for (int y = 1; y + 1 < h; y++) {
