@@ -24,6 +24,7 @@
 #include <cstring>
 #include <ctime>
 #include <fstream>
+#include <map>
 #include <string>
 #include <vector>
 
@@ -83,13 +84,30 @@ void filters(App& a) {
     flowBreak();
 }
 
-// "Save Wigle CSV": every network heard so far, in the wardriving column layout; tagged with the GNSS fix when there is one
+// The best-signal position of every network (per BSSID), kept while the mode runs. Sampled each frame from the GNSS fix.
+std::map<std::string, dect2::wifi::BestFix>& bestFixes() {
+    static std::map<std::string, dect2::wifi::BestFix> m;
+    return m;
+}
+
+void noteBestFixes(const App& a) {
+    const auto& fix = a.rx.gnss.fix;
+    if (!fix.valid) return;
+    auto& m = bestFixes();
+    for (const auto& d : a.rx.wifi.aps)
+        dect2::wifi::noteBestFix(m[d.bssid], d.rssi, true, fix.latDeg, fix.lonDeg, fix.heightM, fix.hErrM);
+}
+
+// "Save Wigle CSV": every network heard so far, in the wardriving column layout; each row at the position it was heard with the strongest signal
 void saveWigle(App& a) {
     static std::string note;
     if (ImGui::SmallButton(tr("Save Wigle CSV...##wigle"))) {
-        const auto& fix = a.rx.gnss.fix;
+        const auto& m = bestFixes();
         std::vector<dect2::wifi::WigleRow> rows;
-        for (const auto& d : a.rx.wifi.aps) rows.push_back(dect2::wifi::wigleRowOf(d, fix.valid, fix.latDeg, fix.lonDeg, fix.heightM));
+        for (const auto& d : a.rx.wifi.aps) {
+            auto it = m.find(d.bssid);
+            rows.push_back(dect2::wifi::wigleRowOf(d, it != m.end() ? it->second : dect2::wifi::BestFix()));
+        }
         const std::string p = saveFileDialog(("wifi-" + resexp::stamp() + ".csv").c_str());
         if (!p.empty()) {
             std::ofstream o(dect2::u8file(p), std::ios::binary);
@@ -99,7 +117,7 @@ void saveWigle(App& a) {
     }
     ImGui::SameLine(0, 4 * gUi);
     ImGui::TextDisabled("(?)");
-    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("WigleWifi-1.4 CSV for wardriving sites. Each row has the current GNSS position when the receiver has a fix. The level is the radio's dBFS, not a calibrated dBm."));
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("WigleWifi-1.4 CSV for wardriving sites. Each row has the position the network was heard at with the strongest signal, when the receiver had a fix. The level is the radio's dBFS, not a calibrated dBm."));
     if (!note.empty()) { ImGui::SameLine(0, 8 * gUi); ImGui::TextDisabled("%s", note.c_str()); }
 }
 
@@ -235,7 +253,7 @@ void clientsView(App& a) {
 
 // ---------------------------------------------------------------- hooks
 
-void tick(App& a) { wfui::hopTick(a); }
+void tick(App& a) { wfui::hopTick(a); noteBestFixes(a); }
 
 void tuner(App& a, bool& retune) { wfui::tunerControls(a, retune); }
 

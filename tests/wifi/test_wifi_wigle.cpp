@@ -40,7 +40,7 @@ int main() {
     a.firstSeen = 1700000000; a.channel = 6; a.rssi = -61;
     wifi::WigleRow b;
     b.bssid = "10:20:30:40:50:60"; b.ssid = ""; b.authMode = "[OPEN][ESS]";
-    b.firstSeen = 0; b.channel = 11; b.rssi = -80; b.hasFix = true; b.lat = 52.3702160; b.lon = 4.8951680; b.altM = 12.5;
+    b.firstSeen = 0; b.channel = 11; b.rssi = -80; b.hasFix = true; b.lat = 52.3702160; b.lon = 4.8951680; b.altM = 12.5; b.accM = 4.5;
     const std::string csv = wifi::toWigleCsv({a, b});
     const auto ls = lines(csv);
     CHECK(ls.size() == 4, "lines: %zu", ls.size());
@@ -48,21 +48,47 @@ int main() {
     CHECK(ls.size() > 1 && ls[1] == "MAC,SSID,AuthMode,FirstSeen,Channel,RSSI,CurrentLatitude,CurrentLongitude,AltitudeMeters,AccuracyMeters,Type", "columns");
     CHECK(ls.size() > 2 && ls[2] == "00:04:0E:12:34:56,\"Cafe, \"\"Wi-Fi\"\"\",[WPA2-PSK][ESS],2023-11-14 22:13:20,6,-61,0.0000000,0.0000000,0,0,WIFI",
           "no-fix row: %s", ls.size() > 2 ? ls[2].c_str() : "");
-    CHECK(ls.size() > 3 && ls[3] == "10:20:30:40:50:60,,[OPEN][ESS],1970-01-01 00:00:00,11,-80,52.3702160,4.8951680,12.5,0,WIFI",
+    CHECK(ls.size() > 3 && ls[3] == "10:20:30:40:50:60,,[OPEN][ESS],1970-01-01 00:00:00,11,-80,52.3702160,4.8951680,12.5,4.5,WIFI",
           "fix row: %s", ls.size() > 3 ? ls[3].c_str() : "");
     CHECK(csv.back() == '\n', "ends with a line break");
 
     // no networks: the preamble and the columns only
     CHECK(lines(wifi::toWigleCsv({})).size() == 2, "empty log is two lines");
 
+    // best fix: the first fix taken while heard, then only a stronger level replaces it; no fix never changes it
+    wifi::BestFix best;
+    wifi::noteBestFix(best, -70, false, 1, 1, 1, 1);
+    CHECK(!best.hasFix, "no fix: nothing stored");
+    wifi::noteBestFix(best, -70, true, 52.0, 4.0, 10.0, 5.0);
+    CHECK(best.hasFix && best.lat == 52.0 && best.rssi == -70, "first fix stored");
+    wifi::noteBestFix(best, -75, true, 53.0, 5.0, 11.0, 6.0);
+    CHECK(best.lat == 52.0, "weaker sighting keeps the stored position");
+    wifi::noteBestFix(best, -60, false, 9.0, 9.0, 9.0, 9.0);
+    CHECK(best.lat == 52.0, "sighting without a fix keeps it");
+    wifi::noteBestFix(best, -60, true, 52.5, 4.5, 12.0, 3.0);
+    CHECK(best.lat == 52.5 && best.lon == 4.5 && best.altM == 12.0 && best.accM == 3.0 && best.rssi == -60, "stronger sighting replaces it");
+    wifi::noteBestFix(best, -60, true, 1.0, 1.0, 1.0, 1.0);
+    CHECK(best.lat == 52.5, "equal level does not replace it");
+
+    // the CSV row takes the best fix, and the accuracy column carries its error estimate
+    WifiAp heard;
+    heard.bssid = "AA:BB:CC:DD:EE:FF"; heard.ssid = "Lab"; heard.firstWall = 1700000000; heard.rssi = -55.0f; heard.heardOn = 1;
+    const wifi::WigleRow br = wifi::wigleRowOf(heard, best);
+    CHECK(br.hasFix && br.lat == 52.5 && br.accM == 3.0, "row takes the best fix");
+    const auto bl = lines(wifi::toWigleCsv({br}));
+    CHECK(bl.size() == 3 && bl[2] == "AA:BB:CC:DD:EE:FF,Lab,[OPEN][ESS],2023-11-14 22:13:20,1,-55,52.5000000,4.5000000,12.0,3.0,WIFI",
+          "best-fix row: %s", bl.size() > 2 ? bl[2].c_str() : "");
+
     // a radio row turns into a Wigle row: the heard channel when the AP sent none, no fix means zeros
     WifiAp ap;
     ap.bssid = "AA:BB:CC:DD:EE:FF"; ap.ssid = "Lab"; ap.security = 4; ap.channel = 0; ap.heardOn = 1;
     ap.firstWall = 1700000000; ap.rssi = -55.4f;
-    const wifi::WigleRow r = wifi::wigleRowOf(ap, false, 1.0, 2.0, 3.0);
+    const wifi::WigleRow r = wifi::wigleRowOf(ap, wifi::BestFix());
     CHECK(r.channel == 1 && r.rssi == -55 && r.lat == 0 && r.lon == 0 && !r.hasFix, "row from AP without a fix");
-    const wifi::WigleRow f = wifi::wigleRowOf(ap, true, 52.5, 13.4, 34.0);
-    CHECK(f.lat == 52.5 && f.lon == 13.4 && f.altM == 34.0 && f.hasFix, "row from AP with a fix");
+    wifi::BestFix bf;
+    wifi::noteBestFix(bf, -50, true, 52.5, 13.4, 34.0, 2.0);
+    const wifi::WigleRow f = wifi::wigleRowOf(ap, bf);
+    CHECK(f.lat == 52.5 && f.lon == 13.4 && f.altM == 34.0 && f.accM == 2.0 && f.hasFix, "row from AP with a fix");
 
     return fails ? 1 : 0;
 }
