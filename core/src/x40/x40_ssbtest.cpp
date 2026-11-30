@@ -34,6 +34,12 @@ public:
     void fill(X40Telemetry& t) const override {
         if (!have_) { t.headline = "waiting for data"; return; }
         if (res_.kind == 0) { t.headline = "no clean test tone (one tone, or two tones within 10 dB, 100 - 3500 Hz from the carrier)"; return; }
+        // the limit check's numbers: carrier and opposite sideband under the tone; IMD under PEP (6.02 dB over one tone), as the limits are stated
+        auto put = [&](SsbProduct p, bool present, double db, bool under) { SsbReading r; r.present = present; r.depthDb = db; r.floorOnly = under; t.ssb[(int)p] = r; };
+        put(SsbProduct::Carrier, true, res_.carrier.db, res_.carrier.under);
+        put(SsbProduct::OppositeSideband, true, res_.opp.db, res_.opp.under);
+        const SsbProduct imd[3] = {SsbProduct::Imd3, SsbProduct::Imd5, SsbProduct::Imd7};
+        for (int i = 0; i < 3; i++) put(imd[i], res_.kind == 2, res_.im[i].db + 6.02, res_.im[i].under);
         if (res_.kind == 1) {
             t.headline = fmt("one tone %.0f Hz (%s): carrier %s, opposite sideband %s, 2nd harmonic %s", res_.f1, res_.usb ? "USB" : "LSB", lvl(res_.carrier).c_str(), lvl(res_.opp).c_str(), lvl(res_.h[0]).c_str());
         } else {

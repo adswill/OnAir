@@ -8,6 +8,7 @@
 #include "dect2/export/mode_exports.h"
 #include "dect2/x40/x40_rx.h"
 #include "dect2/x40/x40_tel.h"
+#include "dect2/x40/ssb_limits.h"
 #include "dect2/common/diag.h"
 #include "dect2/x40/stl_cfg.h"
 #include "dect2/x40/fskmodem_cfg.h"
@@ -63,11 +64,71 @@ void x40PlotDraw(const X40Plot& p, int id) {
     ImGui::PopID();
 }
 
+// SSB transmitter test: one limit per product (dBc, empty = no limit), saved with the other x40 settings. The limits stay in one text line (ssb_limits.h).
+struct SsbForm {
+    std::array<dect2::x40::SsbLimit, dect2::x40::kSsbProducts> lim{};
+    char txt[dect2::x40::kSsbProducts][16]{};
+    bool loaded = false;
+};
+
+SsbForm& ssbForm() {
+    static SsbForm f;
+    if (!f.loaded) {
+        f.loaded = true;
+        f.lim = dect2::x40::ssbLimitsFromText(plat::prefs().getS("x40SsbLimits", ""));
+        for (int i = 0; i < dect2::x40::kSsbProducts; i++)
+            if (f.lim[i].set) snprintf(f.txt[i], sizeof f.txt[i], "%g", f.lim[i].depthDb);
+    }
+    return f;
+}
+
+// The limit rows: IMD3, IMD5, carrier leak, opposite sideband. A limit field per row, the measured depth, PASS / FAIL (only while the test is live)
+void ssbLimitTable(const App& a, bool on) {
+    using namespace dect2::x40;
+    SsbForm& f = ssbForm();
+    const std::array<SsbReading, kSsbProducts> none{};
+    const std::array<SsbReading, kSsbProducts>& rd = on ? a.rx.x40.ssb : none;
+    static const SsbProduct order[4] = {SsbProduct::Imd3, SsbProduct::Imd5, SsbProduct::Carrier, SsbProduct::OppositeSideband};
+    ImGui::TextDisabled("%s", tr("Limit check (dB under the reference)"));
+    ImGui::SameLine(); ImGui::TextDisabled("(?)");
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("A row passes when its measured depth reaches the limit. Empty: no limit. Carrier leak and opposite sideband are under the tone; IMD under PEP."));
+    if (!ImGui::BeginTable("##ssblim", 4)) return;
+    ImGui::TableSetupColumn(tr("Product")); ImGui::TableSetupColumn(tr("Limit (dBc)")); ImGui::TableSetupColumn(tr("Measured")); ImGui::TableSetupColumn(tr("Result"));
+    ImGui::TableHeadersRow();
+    for (SsbProduct p : order) {
+        const int i = (int)p;
+        ImGui::TableNextRow();
+        ImGui::TableSetColumnIndex(0); ImGui::TextUnformatted(tr(ssbProductName(p)));
+        ImGui::TableSetColumnIndex(1);
+        ImGui::PushID(i); ImGui::SetNextItemWidth(90 * gUi);
+        if (ImGui::InputText("##ssblimit", f.txt[i], sizeof f.txt[i], ImGuiInputTextFlags_CharsDecimal)) {
+            f.lim[i] = ssbLimitsFromText(std::string(ssbProductKey(p)) + "=" + f.txt[i])[i];
+            plat::prefs().setS("x40SsbLimits", ssbLimitsToText(f.lim));
+        }
+        const SsbRowResult r = ssbCheck(f.lim, rd)[(size_t)i];
+        ImGui::TableSetColumnIndex(2);
+        if (!on) ImGui::TextDisabled("%s", "-");
+        else if (!rd[i].present) ImGui::TextDisabled("%s", tr("not measured"));
+        else {
+            char m[48];
+            snprintf(m, sizeof m, rd[i].floorOnly ? tr("under -%.0f dB") : tr("-%.1f dB"), rd[i].depthDb);
+            ImGui::TextUnformatted(m);
+        }
+        ImGui::TableSetColumnIndex(3);
+        if (!on || !r.checked) ImGui::TextDisabled("%s", "-");
+        else if (r.pass) ImGui::TextColored(pal::okGreen(), "%s", tr("PASS"));
+        else ImGui::TextColored(pal::badRed(), "%s", tr("FAIL"));
+        ImGui::PopID();
+    }
+    ImGui::EndTable();
+}
+
 template <int V> bool live(const App& a) { return a.rx.standard == dect2::x40::activeOfVariant(V); }
 
 template <int V> void tab(App& a) {
     if constexpr (V == dect2::x40::Scada) { scadaTab(a); return; }   // its stored messages stay readable while stopped
-    if (!live<V>(a)) { ImGui::TextDisabled("%s", tr(a.engine.running() ? "starting" : "stopped")); return; }
+    if constexpr (V == dect2::x40::SsbTest) { ssbLimitTable(a, live<V>(a)); ImGui::Separator(); }
+    if (!live<V>(a)){ ImGui::TextDisabled("%s", tr(a.engine.running() ? "starting" : "stopped")); return; }
     const X40Telemetry& t = a.rx.x40;
     ImGui::PushFont(a.mono, 0); ImGui::TextUnformatted(t.headline.c_str()); ImGui::PopFont();
     if constexpr (V == dect2::x40::OokPulse) {

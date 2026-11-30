@@ -3,11 +3,13 @@
 
 // Telemetry of the 4.0 signal modes (family block 881 - 896, docs/X40-4.0.md) and their screens.
 #pragma once
+#include <array>
 #include <cmath>
 #include <cstdint>
 #include <string>
 #include <utility>
 #include <vector>
+#include "dect2/x40/ssb_limits.h"
 
 namespace dect2 {
 
@@ -55,6 +57,7 @@ struct X40Telemetry {
     std::vector<X40Row> rows;        // newest first
     std::vector<std::vector<std::pair<float, float>>> ookBursts;
     std::vector<X40Plot> plots;      // the tool's curves (noise floor per band, Allan deviation, phase noise)
+    std::array<dect2::x40::SsbReading, dect2::x40::kSsbProducts> ssb{};   // SSB test: the numbers behind the limit check (product order)
 };
 
 inline std::string x40Summary(const X40Telemetry& t) { return t.headline; }
