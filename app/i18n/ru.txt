@@ -6445,3 +6445,760 @@ Auto##ftx	Авто##ftx
 Listens with every sub-mode and period at once and shows what decodes; a wrong one fails its check. Uses more CPU than one setting.	Слушает все поджанры и периоды одновременно и показывает, что декодируется; неверный не проходит проверку. Использует больше процессора, чем одна настройка.
 manual settings (Advanced)	ручные настройки (дополнительно)
 Auto: listening on every setting	Авто: слушает на всех настройках
+While no QSO runs, the band follows the schedule (UTC). "auto" picks the band with the most decodes in the last hour and visits every band now and then.	Когда QSO не идёт, диапазон следует расписанию (UTC). «auto» выбирает диапазон с наибольшим числом декодов за последний час и время от времени проходит все диапазоны.
+Found: %g s	Найдено: %g с
+Found: %s, %g s	Найдено: %s, %g с
+Found: %s	Найдено: %s
+Advanced##ftxopt	Дополнительно##ftxopt
+Changing one of these turns Auto off.	Изменение любого из них выключает «Авто».
+The same position as in every other mode (ADS-B antenna position, Passes, Map). It is marked on the map below.	Та же позиция, что и в других режимах (антенна ADS-B, Пролёты, Карта). Отмечена на карте ниже.
+computer clock corrected by %+.1f s	часы компьютера скорректированы на %+.1f с
+no band on this hour	на этот час диапазона нет
+: no dial frequency for this mode	: для этого режима нет частоты настройки
+now 	сейчас 
+Band hopping##hfhop	Смена диапазонов##hfhop
+Hop bands every 2 minutes	Смена диапазона каждые 2 минуты
+For one narrow radio: at the start of each 2-minute slot the dial moves to the next band switched on for this UTC hour. The radio follows when it is under OnAir's control.	Для одного узкополосного радио: в начале каждого 2-минутного слота настройка переходит к следующему диапазону, включённому на этот час UTC. Радио следует за этим, когда оно под управлением OnAir.
+Coordinated (the same band as other stations)	Согласованная (тот же диапазон, что у других станций)
+The 20-minute cycle 160, 80, 60, 40, 30, 20, 17, 15, 12, 10 m, one band per 2-minute slot from the hour, as WSJT-X's coordinated hopping. A band you switched off gives its slot to the next one. Your own frequencies are not part of that cycle: with this on they are used only in an hour where no standard band is ticked; switch it off to hop to them in turn.	Цикл 20 минут: 160, 80, 60, 40, 30, 20, 17, 15, 12, 10 м, по одному диапазону на 2-минутный слот от начала часа, как согласованная смена в WSJT-X. Выключенный диапазон отдаёт свой слот следующему. Ваши частоты в этот цикл не входят: при включении они используются только в час, когда не отмечен ни один стандартный диапазон; выключите, чтобы переходить на них по очереди.
+copy down	записать
+Your own frequencies	Свои частоты
+The dial frequency in MHz (upper sideband), for example 14.0910 for a DXpedition. Any frequency from 100 kHz to 1.3 GHz is accepted; one outside the amateur bands or away from the usual dial only gets a warning.	Частота настройки в МГц (верхняя боковая), например 14.0910 для DXpedition. Принимается любая частота от 100 кГц до 1,3 ГГц; вне любительских диапазонов или далеко от обычной настройки выводится только предупреждение.
+label (optional)	метка (необязательно)
+Hop to this frequency (when its mode is the one shown here and the hour is ticked in the table).	Перейти на эту частоту (когда её режим совпадает с показанным здесь и час отмечен в таблице).
+RSID heard	Услышан RSID
+Finds the tones and bandwidth, or the variant, from the signal and tries them on the decoder. Follows the signal when it changes.	Находит тоны и полосу или вариант по сигналу и пробует их в декодере. Следует за сигналом при его смене.
+Auto: starts with the receiver	Авто: запускается вместе с приёмником
+Found: %d tones, %d Hz	Найдено: %d тонов, %d Гц
+Auto: listening...	Авто: слушаю...
+Advanced##kbd	Дополнительно##kbd
+The audio frequency of the middle of the signal, 300 .. 3500 Hz from the dial. Click the signal in the spectrum or waterfall to set it: the dial stays where it is.	Звуковая частота середины сигнала, 300 .. 3500 Гц от настройки. Щёлкните сигнал в спектре или водопаде, чтобы задать её: настройка остаётся на месте.
+Finds the speed, shift and polarity from the signal and follows it when it changes. Needs about 6 s of signal.	Находит скорость, сдвиг и полярность по сигналу и следует за ними при изменении. Нужно около 6 с сигнала.
+Found: %g baud, %g Hz shift, %s	Найдено: %g Бод, сдвиг %g Гц, %s
+reversed	инверсия
+normal	обычная
+Auto: no RTTY found yet	Авто: RTTY пока не найден
+Auto: listening for RTTY...	Авто: слушаю RTTY...
+Advanced##rtty	Дополнительно##rtty
+Reverse	Инверсия
+The mark tone is the upper one (normal: the lower one).	Тон метки — верхний (в обычном режиме — нижний).
+Weather reports (SYNOP land stations, SHIP ships) found in the text, newest first	Метеосводки (наземные станции SYNOP, суда SHIP), найденные в тексте, сначала новые
+Copy reports	Копировать сводки
+SITOR-A / AMTOR (ARQ) links are monitored too: both stations, repeats dropped. Tested on simulated signals.	Связи SITOR-A / AMTOR (ARQ) тоже отслеживаются: обе станции, повторы отбрасываются. Проверено на смоделированных сигналах.
+SITOR-A	SITOR-A
+selective call	избирательный вызов
+Save...	Сохранить...
+no SITOR-A link heard yet	связь SITOR-A пока не слышна
+Never	Никогда
+Remove after	Убирать через
+Take an aircraft off the map and the list this long after its last transmission. Never keeps every aircraft.	Самолёт убирается с карты и из списка через столько после последней передачи. «Никогда» оставляет все самолёты.
+Only aircraft with a position	Только самолёты с позицией
+Nearby	Рядом
+Band and channels	Диапазон и каналы
+Automatic (needs a start-of-message pattern)	Автоматически (нужен шаблон начала сообщения)
+2400 bit/s coded, short	2400 бит/с, кодированный, короткий
+1200 bit/s coded, short	1200 бит/с, кодированный, короткий
+600 bit/s coded, short	600 бит/с, кодированный, короткий
+300 bit/s coded, short	300 бит/с, кодированный, короткий
+150 bit/s coded, short	150 бит/с, кодированный, короткий
+75 bit/s coded, short	75 бит/с, кодированный, короткий
+3600 bit/s uncoded	3600 бит/с, некодированный
+2400 bit/s uncoded	2400 бит/с, некодированный
+1200 bit/s uncoded	1200 бит/с, некодированный
+Baud (0 = automatic)	Бод (0 = автоматически)
+Shift Hz (0 = automatic)	Сдвиг, Гц (0 = автоматически)
+Encrypted traffic stays as bytes; nothing is decrypted.	Зашифрованный трафик остаётся байтами; ничего не расшифровывается.
+Plain-text channels are shown; encrypted streams only by speed and bit count. Nothing is decrypted.	Открытые каналы показываются; зашифрованные потоки — только по скорости и числу бит. Ничего не расшифровывается.
+Frame structure only: the bit mapping and codes of Link 11 are not public.	Только структура кадра: отображение битов и коды Link 11 не публичны.
+channels on	каналы включены
+Doppler tone offset	Смещение доплеровского тона
+frequency error	ошибка частоты
+3G-ALE PDUs	PDU 3G-ALE
+STANAG 5066 D_PDUs	D_PDU STANAG 5066
+tone centre	центр тона
+shift	сдвиг
+good / bad	хорошо / плохо
+follow	следовать
+no payload heard yet	полезная нагрузка пока не слышна
+Alt m	Выс. м
+Climb m/s	Подъём м/с
+Batt V	Бат. В
+Sats	Спутники
+waiting for samples	жду отсчёты
+no payload decoded yet	полезная нагрузка ещё не декодирована
+frequency	частота
+payload ID	ID полезной нагрузки
+packet	пакет
+position	позиция
+altitude	высота
+climb	подъём
+satellites	спутники
+temperature	температура
+battery	батарея
+from you	от вас
+copy sentence	копировать предложение
+copy position	копировать позицию
+Sentence	Предложение
+Payload IDs	ID полезных нагрузок
+Custom fields (v2 bytes 21 to 29)	Пользовательские поля (v2, байты 21–29)
+Defaults	По умолчанию
+start the receiver to see balloons	запустите приёмник, чтобы увидеть шары
+%zu heard, %d active	слышно %zu, активно %d
+span search	поиск по диапазону
+Tones Hz	Тоны, Гц
+Packets / syncs	Пакеты / синхронизации
+ (dial)	 (шкала)
+Horus Binary	Horus Binary
+RTTY	RTTY
+Altitude against time	Высота по времени
+Dial channel: spectrum and the tones followed	Канал настройки: спектр и отслеживаемые тоны
+Payloads	Полезные нагрузки
+CHANNELS	КАНАЛЫ
+How many balloons are followed at once (1: the dial channel only).	Сколько шаров отслеживается одновременно (1: только канал настройки).
+clear list	очистить список
+SNR of each balloon in 3 kHz. Horus Binary decodes down to about -6 dB, RTTY 100 Bd to about 0 dB.	ОСШ каждого шара в полосе 3 кГц. Horus Binary декодируется примерно до -6 дБ, RTTY 100 Бод — примерно до 0 дБ.
+mirrored (LSB)	зеркально (LSB)
+Threads	Потоки
+The integrations file could not be read:	Не удалось прочитать файл интеграций:
+Aircraft (ADS-B)	Самолёты (ADS-B)
+ACARS	ACARS
+VDL Mode 2	VDL Mode 2
+HFDL	HFDL
+Pagers	Пейджеры
+Ships (AIS)	Суда (AIS)
+DSC	DSC
+Radiosondes	Радиозонды
+GNSS	GNSS
+LoRa and mesh	LoRa и mesh
+Bluetooth	Bluetooth
+Drone Remote ID	Drone Remote ID
+Signals (SARSAT, beacons, ...)	Сигналы (SARSAT, маяки, ...)
+Text messages (Inmarsat-C, Aero, NAVTEX ...)	Текстовые сообщения (Inmarsat-C, Aero, NAVTEX ...)
+Digital voice calls (who called whom, never audio)	Цифровые голосовые вызовы (кто кому звонил, без аудио)
+Sub-GHz sensors (readings)	Датчики суб-ГГц (показания)
+HF digital and CW decodes	Цифровые и CW-декодирования в KB
+FM and DAB text (now playing)	Текст FM и DAB (что сейчас играет)
+Finished pictures	Готовые изображения
+Plug-in events	События плагинов
+Finished sessions	Завершённые сессии
+Satellite passes	Пролёты спутников
+Time signals	Сигналы времени
+Receiver status	Состояние приёмника
+Publish to an MQTT broker	Публиковать в брокер MQTT
+OnAir connects only to the broker you type here, and only while this is ticked. There is no default server.	OnAir подключается только к брокеру, который вы введёте здесь, и только пока это отмечено. Сервера по умолчанию нет.
+Broker address	Адрес брокера
+e.g. 192.168.1.20 or broker.example.org	например 192.168.1.20 или broker.example.org
+Port##mqtt	Порт##mqtt
+TLS (encrypted)	TLS (шифрование)
+Client id	ID клиента
+empty: made up at random	пусто: назначается случайно
+Example:	Пример:
+Retain messages (the broker keeps the last one per topic)	Сохранять сообщения (брокер хранит последнее для каждой темы)
+Delivery	Доставка
+Home Assistant discovery	Автообнаружение Home Assistant
+Announces five sensors (last aircraft, vessel, APRS station, pager message, radiosonde) and an online / offline state. The announcements are retained, as Home Assistant expects.	Объявляет пять датчиков (последний самолёт, судно, станция APRS, сообщение пейджера, радиозонд) и состояние «в сети / не в сети». Объявления сохраняются, как ожидает Home Assistant.
+Discovery prefix	Префикс обнаружения
+State topic base	Базовая тема состояния
+Accept commands over MQTT	Принимать команды по MQTT
+Subscribes to <base>/cmd/<name> and runs the receiver controls: start, stop, frequency (145.5MHz), samplerate, gain, autogain, mode, volume, mute, record (iq, audio, stop). The answer goes to <base>/cmdresult. Receive only: there is no transmit command. Anyone who can publish to your broker can retune this receiver, so give the broker a login.	Подписывается на <base>/cmd/<name> и выполняет команды приёмника: start, stop, frequency (145.5MHz), samplerate, gain, autogain, mode, volume, mute, record (iq, audio, stop). Ответ уходит в <base>/cmdresult. Только приём: команды передачи нет. Любой, кто может публиковать в вашем брокере, сможет перенастроить этот приёмник, поэтому задайте брокеру логин.
+Send a test message	Отправить тестовое сообщение
+Post every event to a webhook	Отправлять каждое событие на webhook
+One JSON object per event, posted to the address you give. Sent only while this is ticked.	Один объект JSON на событие, отправляется на указанный адрес. Отправка только пока это отмечено.
+Append every event to a JSON-lines file	Дописывать каждое событие в файл JSON Lines
+a path in a folder you can write to	путь в папке, в которую можно писать
+Rotate at (MB, 0 = never)	Ротация при (МБ, 0 = никогда)
+Send a test message##web	Отправить тестовое сообщение##web
+Save decoded messages to files	Сохранять декодированные сообщения в файлы
+Every message OnAir decodes, in every mode, is appended to a file in the folder below: one file per day per mode (for example onair-Inmarsat-C-2026-10-31.jsonl). Each record has the UTC time, mode, sender / id, frequency, signal quality and the message text with all decoded fields.	Каждое сообщение, которое декодирует OnAir во всех режимах, дописывается в файл в папке ниже: один файл на день и режим (например onair-Inmarsat-C-2026-10-31.jsonl). Каждая запись содержит время UTC, режим, отправителя / ID, частоту, качество сигнала и текст сообщения со всеми декодированными полями.
+a folder you can write to	папка, в которую можно писать
+Use the default	Использовать по умолчанию
+This is separate from the message database and from the UDP output (Settings > Server), which sends over the network and writes no file.	Это отдельно от базы сообщений и от вывода UDP (Настройки > Сервер), который передаёт данные по сети и файлов не пишет.
+Choose what goes out. Voice entries are call records (who, which talkgroup), never audio. Encrypted traffic is not decoded, so nothing of it goes out.	Выберите, что отправлять. Голосовые записи — это записи вызовов (кто, какая группа), но не аудио. Зашифрованный трафик не декодируется, поэтому он не отправляется.
+At most this many events per second (0 = no limit)	Не более стольких событий в секунду (0 = без ограничения)
+Saved messages	Сохранённые сообщения
+Dropped (queue full):	Отброшено (очередь полна):
+over the rate limit:	сверх лимита:
+The password and tokens are stored in the integrations folder of your data folder (readable by you only). They are never put into a log, a message or this window. Nothing is sent to the OnAir map by this window.	Пароль и токены хранятся в папке интеграций в каталоге данных (читаются только вами). Они никогда не попадают в журнал, сообщение или в это окно. Это окно ничего не отправляет на карту OnAir.
+Integrations	Интеграции
+Send what OnAir decodes to other programs: MQTT (Home Assistant, Node-RED ...), a webhook or a file. Everything is off until you tick it and type the address.	Отправка декодированного OnAir в другие программы: MQTT (Home Assistant, Node-RED ...), webhook или файл. Всё выключено, пока вы не отметите пункт и не введёте адрес.
+Save messages	Сохранять сообщения
+MQTT	MQTT
+Webhook and file	Webhook и файл
+NOW	СЕЙЧАС
+%d min left	осталось %d мин
+NEXT	ДАЛЕЕ
+no programme information for this channel in the guide	в программе передач нет сведений об этом канале
+OnAir plays television that is streamed over the internet. It comes with no channels: add a playlist (M3U / M3U8) from your provider or another source you are allowed to use, or paste the address of one stream. You are responsible for what you open.	OnAir воспроизводит телевидение, передаваемое через интернет. Каналов в комплекте нет: добавьте плейлист (M3U / M3U8) от вашего провайдера или другого разрешённого вам источника либо вставьте адрес одного потока. Вы отвечаете за то, что открываете.
+Internet TV	Интернет-ТВ
+Opens: playlists (M3U / M3U8, an address or a file); HLS streams (.m3u8, live or on demand, several bitrates, AES-128); MPEG-TS over http or https; udp:// and rtp:// (also multicast).	Открывает: плейлисты (M3U / M3U8, адрес или файл); потоки HLS (.m3u8, прямой эфир или по запросу, несколько битрейтов, AES-128); MPEG-TS по http или https; udp:// и rtp:// (также multicast).
+Not yet: RTSP, DASH, fragmented MP4 (CMAF) HLS. Never: DRM protected streams (Widevine, PlayReady, FairPlay); OnAir tells you and stops.	Пока нет: RTSP, DASH, фрагментированный MP4 (CMAF) HLS. Никогда: потоки под защитой DRM (Widevine, PlayReady, FairPlay); OnAir сообщает об этом и останавливается.
+OnAir comes with no channels. You are responsible for what you open; use sources you may watch.	В OnAir каналов нет. Вы отвечаете за то, что открываете; используйте только источники, которые вам можно смотреть.
+Free public channels: the community project iptv-org (github.com/iptv-org/iptv) keeps playlists of publicly available streams. This is a text pointer, nothing is fetched from it.	Бесплатные публичные каналы: проект сообщества iptv-org (github.com/iptv-org/iptv) ведёт плейлисты общедоступных потоков. Это текстовая ссылка, ничего оттуда не загружается.
+If a stream says 403 or refuses to play, Advanced has User-Agent, Referer and headers. Details: docs/IPTV.md.	Если поток отвечает 403 или не воспроизводится, в разделе «Дополнительно» есть User-Agent, Referer и заголовки. Подробности: docs/IPTV.md.
+A playlist address is added to your lists and its channels shown on the right. A single stream (HLS .m3u8, MPEG-TS over http, udp:// or rtp://, also multicast) starts playing.	Адрес плейлиста добавляется в ваши списки, а его каналы показываются справа. Один поток (HLS .m3u8, MPEG-TS по http, udp:// или rtp://, также multicast) сразу начинает воспроизводиться.
+Matched to the channels by their tvg-id. The playlist often names its own guide; it is filled in for you.	Сопоставляется с каналами по tvg-id. Плейлист часто сам указывает свою программу передач; она заполняется автоматически.
+One per line, Name: value. For example Authorization or Cookie, if your provider gives you one.	По одной на строке, Имя: значение. Например Authorization или Cookie, если их выдал ваш провайдер.
+By default OnAir refuses an https server whose certificate does not verify (self-signed, expired, wrong name) and shows the reason. Tick this to open it anyway.	По умолчанию OnAir отказывает в https-сервере, сертификат которого не проверяется (самоподписанный, просроченный, с другим именем), и показывает причину. Отметьте, чтобы всё равно открыть.
+Pick a channel in the list on the right, or add a playlist or a stream address above.	Выберите канал в списке справа или добавьте плейлист или адрес потока выше.
+Press the ? button for what is supported and where to find free public channels.	Нажмите кнопку ?, чтобы узнать, что поддерживается и где найти бесплатные публичные каналы.
+No channels yet. Add a playlist on the left.	Каналов пока нет. Добавьте плейлист слева.
+Set the receiver position (Settings) to see the satellites above you.	Задайте позицию приёмника (Настройки), чтобы видеть спутники над вами.
+No Iridium elements in the TLE files: download them in View > Passes (the Iridium group), or paste them there.	В файлах TLE нет элементов Iridium: загрузите их в Вид > Пролёты (группа Iridium) или вставьте их туда.
+Iridium satellites above the horizon (grey: not heard, green: identified)	Спутники Iridium над горизонтом (серый: не слышны, зелёный: опознаны)
+Receiver frequency error from the satellites:	Ошибка частоты приёмника по спутникам:
+The common offset between the measured and the predicted Doppler of the identified satellites: a free frequency calibration at 1.6 GHz.	Общее смещение между измеренным и предсказанным доплером опознанных спутников: бесплатная калибровка частоты на 1,6 ГГц.
+Listening: a satellite is identified after a few ring alerts spread over 20 seconds or more.	Прослушивание: спутник опознаётся после нескольких сигналов вызова, растянутых на 20 секунд и более.
+none identified yet	пока никого не опознано
+Header #	Заголовок #
+Fit	Вписать
+probably	вероятно
+below horizon	под горизонтом
+Every ring alert with a position as a point, for Google Earth (KML) or a GPS app (GPX)	Каждый сигнал вызова с позицией как точка для Google Earth (KML) или GPS-приложения (GPX)
+Pager	Пейджер
+Show the ACARS messages carried in short burst data here instead of the pager messages	Показывать здесь сообщения ACARS, переданные короткими пакетами, вместо сообщений пейджера
+ACARS in short burst data (%llu packets)	ACARS в коротких пакетах (пакетов: %llu)
+The ACARS screen (Iridium tabs) has the filters, the aircraft list and copy / save.	Экран ACARS (вкладки Iridium) содержит фильтры, список самолётов и копирование / сохранение.
+Ring alerts	Сигналы вызова
+SBD	SBD
+Sky	Небо
+Emergency warning: the broadcaster has set the alert start flag (TMCC)	Аварийное предупреждение: вещатель выставил флаг начала тревоги (TMCC)
+Each station whose beacon was valid since the receiver started: last heard, beacon frames and best SNR.	Каждая станция, чей маяк был верным с момента запуска приёмника: когда слышна последний раз, кадры маяка и лучшее ОСШ.
+callsign	позывной
+last heard	последний раз слышна
+beacons	маяки
+best SNR	лучшее ОСШ
+s ago	с назад
+Auto-save pictures	Автосохранение изображений
+Saves each picture as a PNG once every layer of its burst is received, into the data folder under kait, named by the time it was saved.	Сохраняет каждое изображение как PNG, когда получен каждый слой его пакета, в папку данных kait, с именем по времени сохранения.
+Before you use voice keys	Перед использованием голосовых ключей
+Not now	Не сейчас
+Passphrase	Парольная фраза
+Your keys are locked with a passphrase. Type it to unlock them. Until then nothing is decrypted.	Ваши ключи заблокированы парольной фразой. Введите её, чтобы разблокировать. До этого ничего не расшифровывается.
+Your keys are locked: the key file could not be opened with this computer's keychain.	Ваши ключи заблокированы: файл ключей не удалось открыть с помощью связки ключей этого компьютера.
+Unlock	Разблокировать
+Name##k	Имя##k
+Protocol##k	Протокол##k
+Algorithm##k	Алгоритм##k
+Hytera privacy is not an ETSI standard: the method follows the open-source DSD-FME. Enter your own key. It is checked against DSD-FME's algorithm only, not yet against a live Hytera call, and the DMR receiver does not apply it to live audio yet.	Защита Hytera не является стандартом ETSI: метод следует открытому DSD-FME. Введите свой ключ. Он проверяется только по алгоритму DSD-FME, пока не по живому вызову Hytera, а приёмник DMR пока не применяет его к живому звуку.
+Key (hex)	Ключ (hex)
+Reveal##keyform	Показать##keyform
+Use this key for calls with (optional)	Использовать этот ключ для вызовов с (необязательно)
+Leave blank to match any. A call that carries a key id uses only the keys with that id.	Оставьте пустым, чтобы подходил любой. Вызов с ID ключа использует только ключи с этим ID.
+Key id##k	ID ключа##k
+Algorithm id (e.g. 0x84)##k	ID алгоритма (например 0x84)##k
+Talkgroup##k	Группа##k
+Unit / radio id##k	ID абонента / радио##k
+NAC (P25)##k	NAC (P25)##k
+Colour code (DMR)##k	Цветовой код (DMR)##k
+Enabled##keyform	Включён##keyform
+Save key	Сохранить ключ
+Delete the key	Удалить ключ
+This cannot be undone.	Это нельзя отменить.
+Delete ALL voice keys?	Удалить ВСЕ голосовые ключи?
+Every key is removed from this computer. Export them first if you want a copy.	Все ключи будут удалены с этого компьютера. Сначала экспортируйте их, если нужна копия.
+Delete all keys	Удалить все ключи
+This is an OnAir export locked with a passphrase. Type it to see what is inside.	Это экспорт OnAir, защищённый парольной фразой. Введите её, чтобы увидеть содержимое.
+to import	к импорту
+already there	уже есть
+problems	проблемы
+Keys are shown masked. Nothing is imported until you press Import.	Ключи показаны скрыто. Ничего не импортируется, пока вы не нажмёте «Импорт».
+No keys found in that file. Columns: name,protocol,algorithm,key,keyid,algid,talkgroup,unit,nac,cc,enabled	В файле не найдено ключей. Столбцы: name,protocol,algorithm,key,keyid,algid,talkgroup,unit,nac,cc,enabled
+Import	Импорт
+Set a passphrase first.	Сначала задайте парольную фразу.
+Locked with a passphrase (.oavk)	Заблокировано парольной фразой (.oavk)
+Plain text CSV (not protected)	Открытый CSV (не защищён)
+Passphrase (8 or more characters)	Парольная фраза (не менее 8 символов)
+Algorithm	Алгоритм
+Key id	ID ключа
+Talkgroup / ID / NAC / CC	Группа / ID / NAC / CC
+Key	Ключ
+Hide	Скрыть
+Reveal	Показать
+Voice keys	Голосовые ключи
+protected by a passphrase	защищено парольной фразой
+protected by the 	защищено 
+If you reset or wiped the keychain, the old key file cannot be opened any more. You can move it aside (it is kept as keys.oavk.discarded) and start a new store.	Если вы сбросили или стёрли связку ключей, старый файл ключей больше не открывается. Его можно отодвинуть в сторону (он сохранится как keys.oavk.discarded) и начать новое хранилище.
+Move the old key file aside	Отодвинуть старый файл ключей в сторону
+OnAir decrypts a call only with a key you add here. A call that names a key id uses only keys with that id; a call that does not is tried against your enabled keys for its protocol, in this order. OnAir never searches for a key.	OnAir расшифровывает вызов только ключом, который вы добавили здесь. Вызов с ID ключа использует только ключи с этим ID; вызов без ID проверяется по включённым ключам для своего протокола, в таком порядке. OnAir никогда не ищет ключи сам.
+Choose a passphrase	Выберите парольную фразу
+This system has no keychain OnAir can use, so your keys are locked with a passphrase you type each time OnAir starts. If you forget it the keys cannot be recovered.	В этой системе нет связки ключей, которую может использовать OnAir, поэтому ключи защищаются парольной фразой, которую вы вводите при каждом запуске OnAir. Если её забыть, ключи не восстановить.
+Set passphrase	Задать парольную фразу
+Add key...	Добавить ключ...
+Lock now	Заблокировать сейчас
+Remove the keys from memory. Nothing is decrypted until you unlock them again.	Убрать ключи из памяти. Ничего не расшифровывается, пока вы их снова не разблокируете.
+Check keys...	Проверить ключи...
+Voice keys...	Голосовые ключи...
+Encrypted calls are decrypted only with a key you add yourself.	Зашифрованные вызовы расшифровываются только ключом, который вы добавили сами.
+Network time: %s	Сетевое время: %s
+Locomotive code: %s, serial: %s	Код локомотива: %s, серийный номер: %s
+Cab end (raw): %s	Конец кабины (сырой): %s
+Auto tries every channel width. The 1523 kHz width needs a sample rate of 2 Msps or more.	«Авто» перебирает все ширины канала. Ширине 1523 кГц нужна частота дискретизации 2 Msps или выше.
+Hop pattern	Шаблон прыжков
+Counter	Счётчик
+Your name on the map (optional)	Ваше имя на карте (необязательно)
+empty = anonymous	пусто = анонимно
+This is what will be sent: name = %s	Будет отправлено: имя = %s
+(none, anonymous)	(нет, анонимно)
+Use 2 to 24 characters.	Используйте от 2 до 24 символов.
+Use only letters, digits, spaces and _ - . in the name.	В имени используйте только буквы, цифры, пробелы и _ - .
+The name cannot be a web address or e-mail address.	Имя не может быть веб-адресом или адресом e-mail.
+That name is not allowed. Please choose another.	Такое имя не допускается. Выберите другое.
+This name is public. It is shown on every icon you were the last to hear, and people can search for it on the map. Leave it empty to stay anonymous.	Это имя публичное. Оно показывается на каждом значке станции, которую вы слышали последней, и по нему можно искать на карте. Оставьте поле пустым, чтобы остаться анонимным.
+Use this name	Использовать это имя
+Stay anonymous	Остаться анонимным
+Sending as: %s	Отправка от имени: %s
+Your name on the map: anonymous	Ваше имя на карте: анонимно
+Your name on the map:	Ваше имя на карте:
+Optional and public: a name shown on the icons you were the last to hear. Empty = anonymous.	Необязательно и публично: имя, показываемое на значках станций, которые вы слышали последними. Пусто = анонимно.
+Share ham contacts on the map	Делиться связями любителей на карте
+Decoded FT8, FT4 and WSPR contacts and the QSOs you log: the callsigns, the mode, the band and the time, drawn at the centre of each station's locator square. Off until you choose it.	Декодированные связи FT8, FT4 и WSPR и QSO из вашего журнала: позывные, режим, диапазон и время, наносятся в центр квадрата локатора каждой станции. Выключено, пока вы не включите.
+Ham contacts: use 6-character locators (about 5 x 2.5 km)	Связи любителей: использовать 6-символьные локаторы (около 5 x 2,5 км)
+By default a contact is drawn at the centre of its 4-character square (about 110 x 55 km). This draws it at the centre of the 6-character square instead. Your own position is never sent more precisely than your locator.	По умолчанию связь рисуется в центре её 4-символьного квадрата (около 110 x 55 км). Этот режим рисует её в центре 6-символьного квадрата. Ваша позиция никогда не отправляется точнее вашего локатора.
+When this is on, the amateur radio contacts you decode (FT8, FT4, WSPR) and the QSOs you log are sent to map.on-air.dev for the public map: the callsigns of both stations, the mode, the band and frequency, the time, and where each station is as the centre of its locator square (4 characters, about 110 x 55 km, unless you choose 6). Your own station is drawn at your locator square, never at an exact location. Logbook notes, signal reports, your QRZ or other account details and your receiver location are not sent. Callsigns are public information, but this is your choice: it needs "Send data to map server" to be on as well, repeats are sent once, and you can turn it off at any time in the Server menu.	Когда это включено, декодированные связи любительского радио (FT8, FT4, WSPR) и ваши QSO из журнала отправляются на map.on-air.dev для публичной карты: позывные обеих станций, режим, диапазон и частота, время и место каждой станции как центр её квадрата локатора (4 символа, около 110 x 55 км, если вы не выберете 6). Ваша станция рисуется по квадрату вашего локатора, никогда в точном месте. Заметки журнала, сигнальные рапорты, данные QRZ или других аккаунтов и место приёмника не отправляются. Позывные — открытая информация, но решение за вами: также должна быть включена опция «Отправлять данные на сервер карты»; повторы отправляются один раз, отключить можно в любой момент в меню Сервер.
+Share ham contacts	Делиться связями любителей
+When this is on, positions decoded from the signals you receive are sent to map.on-air.dev so they can appear on the public map. Catalogue satellite orbits, your receiver location, drone operator locations, privacy-flagged FLARM aircraft, and the built-in test signal are not sent. Your name is not sent unless you choose to type one under Server > Your name on the map; if you do, it is public, shown on the icons you were the last to hear, and searchable. You can turn this off at any time from Server.	Когда это включено, позиции, декодированные из принимаемых сигналов, отправляются на map.on-air.dev, чтобы появиться на публичной карте. Каталожные орбиты спутников, место приёмника, места операторов дронов, самолёты FLARM с пометкой приватности и встроенный тестовый сигнал не отправляются. Ваше имя не отправляется, если вы не введёте его в Сервер > Ваше имя на карте; если введёте, оно публично, показывается на значках станций, которые вы слышали последними, и доступно для поиска. Отключить можно в любой момент в меню Сервер.
+Send positions	Отправлять позиции
+No, do not ask again	Нет, больше не спрашивать
+Connecting to server…	Подключение к серверу…
+Retrying connecting with server	Повторное подключение к серверу
+Map sharing paused while transmitting	Общий доступ к карте приостановлен во время передачи
+Send data to map server	Отправлять данные на сервер карты
+The map is at map.on-air.dev	Карта находится на map.on-air.dev
+Send decoded positions to the public map	Отправлять декодированные позиции на публичную карту
+connecting	подключение
+retrying	повтор
+Point antenna rotator	Навести поворотное устройство антенны
+From me:	От меня:
+My location not set - click to set it	Место не задано — нажмите, чтобы задать
+Settings > Location: the position shown on every map, with the distance to what you receive.	Настройки > Местоположение: позиция, которая показывается на каждой карте, с расстоянием до принимаемого.
+Pointer:	Указатель:
+Remove the plotted aircraft, ground stations and lines from the map (the decoded lists are emptied too).	Убрать с карты нанесённые самолёты, наземные станции и линии (декодированные списки тоже очищаются).
+Weather picture	Изображение погоды
+The Meteor-M or GOES picture being received, placed on the map from the satellite's orbit	Принимаемое изображение Meteor-M или GOES, размещаемое на карте по орбите спутника
+opacity %.2f	непрозрачность %.2f
+Export GeoTIFF + KML	Экспорт GeoTIFF + KML
+Writes the picture as a GeoTIFF (EPSG:4326), a KML ground overlay and the PNG into <data folder>/weather-overlay	Записывает изображение как GeoTIFF (EPSG:4326), наложение KML и PNG в <папка данных>/weather-overlay
+Advanced##wxadv	Дополнительно##wxadv
+swath km	полоса, км
+clock shift s	сдвиг часов, с
+mirror left/right	зеркало слева/справа
+longitude E	долгота E
+disk width %	ширина диска %
+No sea distress incident. A DSC distress alert, an AIS-SART, MOB or EPIRB-AIS opens one; AIS positions, NAVTEX and ships nearby join it by themselves.	Морских инцидентов бедствия нет. Инцидент открывается сигналом бедствия DSC, AIS-SART, MOB или EPIRB-AIS; позиции AIS, NAVTEX и суда рядом присоединяются к нему сами.
+Closed incident	Закрытый инцидент
+INCIDENT	ИНЦИДЕНТ
+From you	От вас
+Set the receiver position (Settings) to see distance and bearing.	Задайте позицию приёмника (Настройки), чтобы видеть расстояние и пеленг.
+No position yet: neither the call nor AIS gave one.	Позиции пока нет: ни вызов, ни AIS её не дали.
+DSC and AIS positions differ by	Позиции DSC и AIS отличаются на
+AIS age	Возраст AIS
+Nature	Характер
+DSC calls	Вызовы DSC
+relays	ретрансляторы
+acknowledged by	подтверждено
+Device	Устройство
+Vessels nearby (they can help)	Суда рядом (могут помочь)
+Vessel	Судно
+Closest approach	Ближайшее сближение
+Timeline	Хронология
+about to start	вот-вот начнётся
+in %d min	через %d мин
+in %d h %d min	через %d ч %d мин
+Each station sends for ten minutes every four hours. Set your position (View > Map) to see the nearest ones and when they send.	Каждая станция передаёт десять минут каждые четыре часа. Задайте свою позицию (Вид > Карта), чтобы увидеть ближайшие и время их передач.
+No station on this frequency in the list.	В списке нет станции на этой частоте.
+Next from your nearest stations: %s (%c), %s.	Далее от ближайших станций: %s (%c), %s.
+Stations and times come from a community list and may be out of date. Range is usually about 400 nautical miles.	Станции и время взяты из списка сообщества и могут быть устаревшими. Дальность обычно около 400 морских миль.
+No NAVTEX message yet.	Сообщений NAVTEX пока нет.
+Nearest stations###navnear	Ближайшие станции###navnear
+A ship list or coast station list as CSV / TXT / TSV (for example from yaddnet.org, saved by you): MMSI, name, call sign, country, and for coast stations latitude and longitude, or a position in degrees and minutes. Delimiter and columns are found automatically; the list is merged into the local table.	Список судов или береговых станций в CSV / TXT / TSV (например с yaddnet.org, сохранённый вами): MMSI, название, позывной, страна и для береговых станций широта и долгота или позиция в градусах и минутах. Разделитель и столбцы определяются автоматически; список объединяется с местной таблицей.
+known stations	известных станций
+No column of 9-digit MMSI numbers was found in this file.	В этом файле не найдено столбца с 9-значными номерами MMSI.
+tab	табуляция
+semicolon	точка с запятой
+bar	вертикальная черта
+spaces	пробелы
+comma	запятая
+separator	разделитель
+header row found	строка заголовков найдена
+no header row	строки заголовков нет
+stations	станции
+new	новых
+updated	обновлено
+with position	с позицией
+copy MMSI	копировать MMSI
+Listen on %.1f kHz USB##dschf%d	Слушать на %.1f кГц USB##dschf%d
+Opens the General receiver in USB on this frequency. The call may name one frequency for each direction.	Открывает общий приёмник в USB на этой частоте. Вызов может указать по одной частоте на каждое направление.
+save PNG	сохранить PNG
+clear picture##faxclr	очистить изображение##faxclr
+start now##faxnow	начать сейчас##faxnow
+Starts a picture at the current line, without phasing. Line it up with the phase control.	Начинает изображение с текущей строки, без фазировки. Выровняйте регулятором фазы.
+stop##faxstop	стоп##faxstop
+Ends the picture being drawn.	Завершает рисуемое изображение.
+rotate	поворот
+90 right##faxrr	90 вправо##faxrr
+Turn the picture 90 degrees clockwise (key ]). Applies to the picture on the screen and to the PNGs saved from now on; the setting is remembered.	Поворачивает изображение на 90 градусов по часовой стрелке (клавиша ]). Действует на изображение на экране и на PNG, сохраняемые с этого момента; настройка запоминается.
+90 left##faxrl	90 влево##faxrl
+Turn the picture 90 degrees counter-clockwise (key [).	Поворачивает изображение на 90 градусов против часовой стрелки (клавиша [).
+180##faxr2	180##faxr2
+phase	фаза
+Slides the whole picture sideways, wrapping round, like the phase control of other fax programs. Use it when the black bar of the left margin sits in the middle. Shown at once and applied to the PNGs you save.	Сдвигает всё изображение в сторону с переносом по кругу, как регулятор фазы в других факс-программах. Используйте, когда чёрная полоса левого поля оказывается в середине. Показывается сразу и применяется к сохраняемым PNG.
+auto##faxpha	авто##faxpha
+Finds the darkest vertical bar and moves it to the left edge.	Находит самую тёмную вертикальную полосу и переносит её к левому краю.
+reset##faxphr	сброс##faxphr
+Stopped following: you tuned by hand.	Слежение остановлено: вы настроили вручную.
+Stopped following: the receiver was stopped.	Слежение остановлено: приёмник остановлен.
+No broadcast listed for this choice.	Для этого выбора передач не указано.
+Next: %s %s at %02d:%02d UTC, in %lld min.	Далее: %s %s в %02d:%02d UTC, через %lld мин.
+Receiving: %s %s.	Приём: %s %s.
+Follow the schedule	Следовать расписанию
+Tunes two minutes before each broadcast of the region or station and receives it. Charts are kept by the autosave. A chart under way is never interrupted. Tuning by hand or Stop ends it.	Настраивается за две минуты до каждой передачи региона или станции и принимает её. Карты сохраняются автосохранением. Идущая карта никогда не прерывается. Ручная настройка или «Стоп» завершают приём.
+Any station	Любая станция
+heard only	только услышанные
+trails	следы
+names	имена
+search MMSI, name, country	поиск по MMSI, имени, стране
+positions kept	сохранено позиций
+ago	назад
+not heard yet	ещё не слышно
+distress	бедствие
+No bookmarks yet. Press the star by the frequency to keep this one.	Закладок пока нет. Нажмите звёздочку у частоты, чтобы сохранить эту.
+Add all (keep both)	Добавить все (оставить оба)
+Skip the ones I have	Пропустить уже имеющиеся
+Replace mine with the file's	Заменить мои данными из файла
+Fill in what mine is missing	Дополнить то, чего не хватает в моих
+Could not read 	Не удалось прочитать 
+Reads OnAir memories (JSON or CSV), SDR++ Frequency Manager, SDR# frequency lists, CHIRP CSV, plain frequency CSV files or 'frequency,name' lines. You see what is new and what you have already before anything is added.	Читает память OnAir (JSON или CSV), SDR++ Frequency Manager, списки частот SDR#, CHIRP CSV, простые CSV с частотами или строки 'frequency,name'. Перед добавлением вы видите, что новое, а что уже есть.
+Export as...	Экспорт как...
+Writes the memories of the lists that are switched on. CHIRP and SDR# files keep repeater offsets, tones and the demodulator; OnAir files keep everything.	Записывает память включённых списков. Файлы CHIRP и SDR# сохраняют сдвиги ретрансляторов, тоны и демодулятор; файлы OnAir сохраняют всё.
+lines had no frequency and are left out	строк без частоты пропущено
+Same frequency and mode	Та же частота и режим
+Tick all	Отметить все
+Untick the ones I have	Снять отметку с имеющихся
+have it	уже есть
+Added %zu, merged %zu, left out %zu.	Добавлено: %zu, объединено: %zu, пропущено: %zu.
+My lists	Мои списки
+A list is a group of memories. Switched-off lists are hidden from the panel and the quick-tune bar.	Список — это группа ячеек памяти. Выключенные списки скрыты с панели и из панели быстрой настройки.
+That name is taken or empty.	Это имя занято или пусто.
+No lists yet: give memories a group, or add a built-in list below.	Списков пока нет: задайте ячейкам группу или добавьте встроенный список ниже.
+Add built-in list...	Добавить встроенный список...
+Nothing in the data for that list and region.	В данных для этого списка и региона ничего нет.
+Bookmark stored.	Закладка сохранена.
+Bookmark removed.	Закладка удалена.
+Listen to this too	Слушать и это тоже
+Coverage from direct receptions (1 km cells)	Покрытие прямым приёмом (ячейки 1 км)
+no direct reception with a position yet	прямого приёма с позицией пока нет
+cells	ячейки
+SNR median / best	ОСШ медиана / лучшее
+Margin	Запас
+Direct messages are readable only with your own node key (Voice keys window). Others show as encrypted for the recipient.	Прямые сообщения читаются только вашим ключом узла (окно голосовых ключей). Остальные показываются как зашифрованные для получателя.
+no direct message heard yet	прямых сообщений пока не слышно
+Watch this node	Следить за этим узлом
+Sample jumps undone to get the CRC right: the radio dropped samples inside this frame. 0 = none.	Скачки отсчётов отменены, чтобы верно получить CRC: радио потеряло отсчёты внутри этого кадра. 0 = нет.
+Topology	Топология
+Share	Поделиться
+Per min	В минуту
+Node watch (right-click a node in the node table to watch it)	Наблюдение за узлами (щёлкните узел правой кнопкой в таблице, чтобы следить за ним)
+silent after (h, 0 off)##mw	молчит дольше (ч, 0 — выкл.)##mw
+battery below (%, 0 off)##mw	батарея ниже (%, 0 — выкл.)##mw
+new node within (km, 0 off)##mw	новый узел в пределах (км, 0 — выкл.)##mw
+%zu nodes watched. The alerts are the automations Mesh node silent, Mesh node battery low and New mesh node near me (off until you switch them on).	Наблюдается узлов: %zu. Оповещения — это автоматизации «Mesh-узел молчит», «Mesh-узел: низкий заряд» и «Новый mesh-узел рядом» (выключены, пока вы их не включите).
+LoRaWAN packet forwarder (receive only)	Пересылка пакетов LoRaWAN (только приём)
+Forward LoRaWAN uplinks to my network server##lwf	Пересылать восходящие LoRaWAN на мой сетевой сервер##lwf
+Semtech UDP packet forwarder: the uplinks OnAir hears go to your own gateway entry on ChirpStack or The Things Network (register a gateway with the EUI below). Downlinks are never transmitted.	Пересыльщик пакетов Semtech UDP: восходящие пакеты, которые слышит OnAir, уходят в вашу запись шлюза в ChirpStack или The Things Network (зарегистрируйте шлюз с EUI ниже). Нисходящие никогда не передаются.
+gateway EUI, 16 hex digits	EUI шлюза, 16 hex-цифр
+%llu sent, %llu acknowledged, keep-alive %llu / %llu%s%s	отправлено: %llu, подтверждено: %llu, keep-alive %llu / %llu%s%s
+queued	в очереди
+sent, waiting for the ACK	отправлено, ждём ACK
+delivered	доставлено
+no ACK	нет ACK
+Join MeshCore again	Войти в MeshCore снова
+Join MeshCore	Войти в MeshCore
+The name in your adverts and in front of your channel messages	Имя в ваших объявлениях и перед сообщениями канала
+key	ключ
+Your public key (the first byte is your path hash):	Ваш открытый ключ (первый байт — хэш пути):
+Arm transmit	Включить передачу
+Nothing goes on the air until this is on. It is off at every start of OnAir.	Ничего не уходит в эфир, пока это не включено. При каждом запуске OnAir оно выключено.
+with	с
+half duplex: the receiver pauses while it sends	полудуплекс: приёмник пауза на время передачи
+the receiver keeps listening	приёмник продолжает слушать
+Airtime, last hour	Занятость эфира за последний час
+Counted by OnAir since it started; the limit is the band's, not OnAir's. Nothing is blocked.	Считается OnAir с момента запуска; предел задаёт диапазон, а не OnAir. Ничего не блокируется.
+over the duty-cycle limit of this band: stop sending	превышен лимит скважности этого диапазона: прекратите передачу
+Airtime, last hour:	Занятость эфира за последний час:
+ (no duty-cycle limit for this frequency in OnAir's table: check your local rules)	 (лимита скважности для этой частоты в таблице OnAir нет: проверьте местные правила)
+, receiver paused	, приёмник на паузе
+frames waiting: arm transmit to send them	кадры ждут: включите передачу, чтобы отправить их
+Advanced##mcadv	Дополнительно##mcadv
+Path hash	Хэш пути
+Bytes per repeater in the path of the floods you start. 1 is the default; some regions use 2 or 3 (their preset says so)	Байт на ретранслятор в пути рассылок, которые вы запускаете. 1 — по умолчанию; в некоторых регионах используют 2 или 3 (это указано в их пресете)
+Repeater mode	Режим ретранслятора
+repeated	ретранслировано
+Position in adverts	Позиция в объявлениях
+Show the private key	Показать закрытый ключ
+Anyone with this key can read your messages and send as you. It never leaves this computer unless you copy it.	Любой, у кого есть этот ключ, может читать ваши сообщения и отправлять от вашего имени. Он не покидает этот компьютер, если вы сами его не скопируете.
+none yet (Join MeshCore makes one)	пока нет (его создаёт «Войти в MeshCore»)
+import: the 64 byte private key in hex	импорт: закрытый ключ 64 байта в hex
+imported	импортирован
+Remove the channel	Удалить канал
+#name or channel name	#имя или имя канала
+key (hex or base64; none for #name)	ключ (hex или base64; для #имени не нужен)
+Add channel	Добавить канал
+a channel with that name is already there	канал с таким именем уже есть
+Contacts	Контакты
+none heard yet: a node shows here when its advert is heard	пока никого не слышно: узел появится здесь, когда будет услышано его объявление
+hops	хопов
+no route yet: messages flood	маршрута пока нет: сообщения рассылаются всем
+route: 	маршрут: 
+ hops	 хопов
+no route: flood	маршрута нет: рассылка
+ hops, direct	 хопов, напрямую
+Reset route	Сбросить маршрут
+Remove contact	Удалить контакт
+attempt(s)	попыток
+no messages on this channel yet	на этом канале пока нет сообщений
+no messages with this contact yet	с этим контактом пока нет сообщений
+type a message, Enter sends	введите сообщение, Enter отправляет
+Join MeshCore first: it makes your identity	Сначала войдите в MeshCore: он создаст вашу идентичность
+Send advert	Отправить объявление
+Tell the mesh who you are (flood: repeaters pass it on). Others add you to their contacts from it	Сообщить сети, кто вы (рассылкой: ретрансляторы передают дальше). По нему другие добавляют вас в свои контакты
+Advert to neighbours	Объявление соседям
+A zero-hop advert: only the nodes that hear you directly	Объявление без хопов: его получат только узлы, которые слышат вас напрямую
+Pass reports##metpass	Отчёты о пролётах##metpass
+No passes yet. A pass is written when frames stop for a minute.	Пролётов пока нет. Пролёт записывается, когда кадры прекращаются на минуту.
+Gaps	Пропуски
+Against similar passes	По сравнению с похожими пролётами
+As received	Как принято
+Contrast stretch	Растяжка контраста
+Thermal colours	Тепловые цвета
+Stretch + brighten	Растяжка + осветление
+Calls followed from this capture	Вызовы, отслеженные в этой записи
+Caller	Вызывающий
+Slot	Слот
+Input %.0f Hz, centre %.4f MHz. Traffic channels inside the capture are followed as FM; nothing encrypted is decoded.	Вход %.0f Гц, центр %.4f МГц. Голосовые каналы внутри записи отслеживаются как FM; ничего зашифрованного не декодируется.
+Waterfall and detector resolution. A larger FFT separates the echo from the beacon line more finely and shows fainter pings, a smaller one follows short pings in time more closely. Restarts the detector.	Разрешение водопада и детектора. Больший FFT точнее отделяет эхо от линии маяка и показывает более слабые пинги, меньший точнее следует за короткими пингами во времени. Перезапускает детектор.
+Analysis bandwidth around the centre. A narrower one lowers the noise, a wider one finds the beacon further from the centre. Restarts the detector.	Полоса анализа вокруг центра. Более узкая снижает шум, более широкая находит маяк дальше от центра. Перезапускает детектор.
+Satellites seen in the GRAVES radar's reflection: lines that last longer than a meteor and sweep in Doppler, named from the bistatic Doppler curve of every satellite with known elements (Dijon to your location).	Спутники, видимые в отражении радара GRAVES: линии, которые держатся дольше метеора и смещаются по доплеру; названы по бистатической кривой доплера каждого спутника с известными элементами (Дижон — до вашего места).
+echoes	эхо
+named	названо
+No orbital elements yet: open View > Passes once to download them.	Орбитальных элементов пока нет: один раз откройте Вид > Пролёты, чтобы загрузить их.
+or a neighbour	или соседний
+NavIC L5, 1176.45 MHz. Needs an L5 antenna, and the satellites are receivable around India only. Checked on simulated signals only.	NavIC L5, 1176,45 МГц. Нужна антенна L5; спутники принимаются только в районе Индии. Проверено только на смоделированных сигналах.
+Subframes	Субкадры
+Time of week	Время недели
+Week	Неделя
+Import stations...	Импорт станций...
+A CSV with one station per line: ident, frequency in kHz, latitude, longitude, name. A heard beacon matches a station with the same ident and a frequency within 1 kHz.	CSV с одной станцией на строке: ident, частота в кГц, широта, долгота, название. Услышанный маяк сопоставляется со станцией с тем же ident и частотой в пределах 1 кГц.
+Could not read that file	Не удалось прочитать этот файл
+Lines skipped	Пропущено строк
+Beacons in the band	Маяки в диапазоне
+Ident	Ident
+Tune to 13.56 MHz and start the receiver. NFC only carries a few centimetres: hold a loop antenna within a few cm of the reader.	Настройтесь на 13,56 МГц и запустите приёмник. NFC работает на расстоянии в несколько сантиметров: держите рамочную антенну в нескольких см от считывателя.
+No frames yet. NFC only carries a few centimetres: hold a loop antenna within a few cm of the reader, with the card on the reader.	Кадров пока нет. NFC работает на расстоянии в несколько сантиметров: держите рамочную антенну в нескольких см от считывателя, с картой на нём.
+Needs a 2.4 GHz SDR	Нужен SDR на 2,4 ГГц
+Radios that reach 2.4 GHz and work here: HackRF One / Pro, PlutoSDR (with the extended frequency range), bladeRF, LimeSDR, USRP B200 / B210 / B205mini. Not possible: RTL-SDR (up to 1.7 GHz), Airspy R2 / Mini, SDRplay RSP1A / RSPduo / RSPdx and sound cards.	Радио, которые достают до 2,4 ГГц и работают здесь: HackRF One / Pro, PlutoSDR (с расширенным диапазоном), bladeRF, LimeSDR, USRP B200 / B210 / B205mini. Невозможно: RTL-SDR (до 1,7 ГГц), Airspy R2 / Mini, SDRplay RSP1A / RSPduo / RSPdx и звуковые карты.
+Tune to a channel: 2400 + N MHz (N = 0..125). 250 kbit/s, 1 and 2 Mbit/s are tried together.	Настройка на канал: 2400 + N МГц (N = 0..125). Проверяются вместе 250 кбит/с, 1 и 2 Мбит/с.
+Enhanced ShockBurst frames of nRF24L01(+) chips (wireless mice and keyboards, sensors, toys, RC links). The address is not on the air as such: it is found by trying 3 to 5 byte addresses and accepting a frame whose CRC is valid. A frame with a CRC-8 (less certain than a CRC-16 one) is shown once it is seen three times. Frames of other 2.4 GHz systems (Bluetooth LE, Wi-Fi, Zigbee) are not ESB and give no frame.	Кадры Enhanced ShockBurst чипов nRF24L01(+) (беспроводные мыши и клавиатуры, датчики, игрушки, радиоуправление). Адреса в эфире как такового нет: он находится перебором адресов по 3–5 байт и принятием кадра с верным CRC. Кадр с CRC-8 (менее надёжным, чем CRC-16) показывается, когда его увидели трижды. Кадры других систем 2,4 ГГц (Bluetooth LE, Wi-Fi, Zigbee) не являются ESB и кадров не дают.
+ESP32 radio...	Радио на ESP32...
+Use an ESP32 board with an nRF24L01+ module on USB instead of an SDR: receive and send nRF24 packets, Bluetooth LE and WiFi networks	Плата ESP32 с модулем nRF24L01+ по USB вместо SDR: приём и передача пакетов nRF24, сетей Bluetooth LE и WiFi
+no addresses yet	адресов пока нет
+by rate	по скорости
+without a frame	без кадра
+no data	нет данных
+OpenSky identifier: the channel is measured, nothing is decoded	Идентификатор OpenSky: канал измеряется, ничего не декодируется
+OpenSky's air interface is not public and its traffic is encrypted.	Радиоинтерфейс OpenSky не публичен, а трафик зашифрован.
+analysing (about 1.5 s of signal)	анализ (около 1,5 с сигнала)
+Frequency levels	Уровни по частоте
+Level spread	Разброс уровней
+Occupied width (90 %)	Занятая полоса (90 %)
+Burst period	Период пачек
+carrier on	несущая включена
+Continuous carrier	Непрерывная несущая
+Patches	Патчи
+none heard	ничего не слышно
+Supergroup	Супергруппа
+Units on this site	Абоненты на этой площадке
+Talkgroups	Группы вызова
+Follow	Следовать
+Where your antenna is (decimal degrees, degrees minutes seconds, or a Maidenhead locator). It gives the distance and bearing of every aircraft. The same setting as the ADS-B screen's.	Где находится антенна (десятичные градусы, градусы-минуты-секунды или локатор Maidenhead). По ней считаются расстояние и пеленг до каждого самолёта. Та же настройка, что на экране ADS-B.
+ICAO	ICAO
+Type code	Код типа
+P3i proximity	Близость P3i
+Alerts once when an aircraft enters the distance and altitude band around the receiver position. Off by default.	Оповещает один раз, когда самолёт входит в полосу расстояния и высоты вокруг позиции приёмника. По умолчанию выключено.
+energy on 869.525 MHz, no decodable packet yet	энергия на 869,525 МГц, декодируемого пакета пока нет
+listening on 869.525 MHz (tune it, at least 400 ksps)	слушаю на 869,525 МГц (настройте, не менее 400 ksps)
+Receive only. PilotAware P3i: 2-FSK 38.4 kbit/s on 869.525 MHz. Positions are what the aircraft broadcast openly. The aircraft type is shown as the raw code (its numbering is not public); no climb rate is sent.	Только приём. PilotAware P3i: 2-FSK 38,4 кбит/с на 869,525 МГц. Позиции — то, что самолёт открыто передаёт. Тип самолёта показывается сырым кодом (его нумерация не публична); скорость подъёма не передаётся.
+simulated aircraft around the receiver position, four made-up devices	смоделированные самолёты вокруг позиции приёмника, четыре выдуманных устройства
+reports, the last 24 h	отчёты за последние 24 ч
+This station has not sent that value.	Эта станция это значение не передавала.
+No weather station heard yet. APRS weather stations (the blue-green ones on the map) appear here with their temperature, wind, rain, humidity and pressure.	Метеостанций пока не слышно. Метеостанции APRS (бирюзовые на карте) появятся здесь с температурой, ветром, осадками, влажностью и давлением.
+Wind km/h	Ветер, км/ч
+Gust	Порыв
+Rain 1 h / 24 h / today mm	Осадки 1 ч / 24 ч / сегодня, мм
+Humidity %	Влажность %
+Pressure hPa	Давление гПа
+My callsign	Мой позывной
+Messages to this callsign are marked "to you". Without an SSID every SSID of it counts. Empty: the APRS-IS login callsign (Feeds). Switch on the "APRS message to me" automation for a notification.	Сообщения на этот позывной помечаются «вам». Без SSID учитывается любой SSID. Пусто: позывной входа в APRS-IS (Каналы). Включите автоматизацию «APRS-сообщение мне», чтобы получать уведомление.
+Bulletins	Бюллетени
+No bulletin heard yet. Bulletins (BLN0-9), announcements (BLNA-Z), group bulletins and weather service bulletins (NWS, SKY, CWA, BOM) are listed here.	Бюллетеней пока не слышно. Здесь перечислены бюллетени (BLN0-9), объявления (BLNA-Z), групповые бюллетени и бюллетени метеослужб (NWS, SKY, CWA, BOM).
+copies	копий
+Only mine	Только мои
+Only the conversations with your callsign.	Только переписки с вашим позывным.
+No APRS message heard yet. Messages between stations appear here as conversations, with their acknowledgements.	APRS-сообщений пока не слышно. Сообщения между станциями показываются здесь как переписки, с подтверждениями.
+new to you	новые для вас
+rejected	отклонено
+no ack heard	подтверждение не слышно
+No digipeater heard yet. Frames show them in their path once they repeat a packet.	Дигипитеров пока не слышно. Кадры показывают их в пути, как только они ретранслируют пакет.
+Digipeater	Дигипитер
+Repeats	Повторы
+IGate	IGate
+looping	зацикливание
+silent	молчит
+11 m / CB band	11 м / диапазон CB
+Packet on the 11 m / CB band: 27.235 MHz, FM. CB rules differ by country; check yours.	Пакеты в диапазоне 11 м / CB: 27,235 МГц, FM. Правила CB различаются по странам; проверьте свои.
+How many frames (200) and stations (300) are kept before the oldest leave. Larger lists suit a full day of monitoring; they use more memory.	Сколько кадров (200) и станций (300) хранится, прежде чем уйдут самые старые. Большие списки подходят для суток мониторинга; они занимают больше памяти.
+Emphasis	Предыскажения
+1200 baud tone balance. Auto (best for most): the receiver tries several mark / space weights at once and covers +-6 dB. De-emphasis: for stations sending through a microphone input (pre-emphasised; the 2200 Hz tone louder). Pre-emphasis: for a sound card on a radio's speaker output (de-emphasised; the 1200 Hz tone louder).	Баланс тонов 1200 Бод. Авто (лучше для большинства): приёмник одновременно пробует несколько весов метки / пробела и покрывает ±6 дБ. Деэмфазис: для станций, передающих через микрофонный вход (с предыскажением; тон 2200 Гц громче). Предыскажение: для звуковой карты на выходе динамика радио (деэмфазированный; тон 1200 Гц громче).
+Fix bits	Исправлять биты
+A frame that fails its check is tried again with one wrong bit (or two in a row) corrected. More frames from weak stations; a repaired frame is marked [1 bit fixed]. Off by default: a few repaired frames could be wrong.	Кадр, не прошедший проверку, пробуется снова с исправлением одного неверного бита (или двух подряд). Больше кадров от слабых станций; исправленный кадр помечается [1 бит исправлен]. По умолчанию выключено: некоторые исправленные кадры могут быть неверными.
+Vote	Голосование
+Several demodulators run side by side. When none of them gets a frame right, their copies are voted bit by bit and the few bits they disagree on are tried until the check fits. More frames at the edge of reception; frames made this way are marked [repaired by vote]. On by default.	Несколько демодуляторов работают параллельно. Если ни один не принял кадр верно, их копии голосуют побитно, и биты, в которых они расходятся, перебираются, пока проверка не сойдётся. Больше кадров на краю приёма; такие кадры помечаются [исправлено голосованием]. По умолчанию включено.
+FM audio	FM-аудио
+Radio IQ	IQ радио
+Radio IQ: an SDR (or a sound card carrying IQ). FM audio: a sound card on a radio's discriminator (9600 baud too) or speaker output (1200 baud), with the sound card chosen as the radio.	IQ радио: SDR (или звуковая карта с IQ). FM-аудио: звуковая карта на дискриминаторе радио (также 9600 Бод) или на выходе динамика (1200 Бод), при выборе звуковой карты как радио.
+Channel busy %.0f %% of the last 10 minutes by %d stations	Канал занят %.0f %% за последние 10 минут, станций: %d
+Median gap s	Медианный промежуток, с
+Shortest s	Кратчайший, с
+Airtime %	Занятость эфира, %
+Same text	Тот же текст
+beacons fast	маяки слишком частые
+big share	большая доля
+same text again and again	один и тот же текст снова и снова
+Winlink	Winlink
+Channel use	Загрузка канала
+Digipeaters	Дигипитеры
+bundled	встроенные
+user-installed	установлены пользователем
+outdated	устарели
+download pack	загрузить пакет
+Fetching 	Загрузка 
+Everything is up to date.	Всё актуально.
+Updates available.	Доступны обновления.
+Installed update: 	Установленное обновление: 
+No .tsv, .csv, .txt or .json file in that folder.	В этой папке нет файла .tsv, .csv, .txt или .json.
+Cannot read that file (or it is larger than 64 MB).	Не удаётся прочитать этот файл (или он больше 64 МБ).
+Import into: %s	Импорт в: %s
+%zu record(s), %zu error(s), %zu warning(s)	записей: %zu, ошибок: %zu, предупреждений: %zu
+... %zu more	... ещё %zu
+line 	строка 
+Imported: 	Импортировано: 
+A file with errors is never imported. Fix the lines above and try again.	Файл с ошибками не импортируется никогда. Исправьте строки выше и попробуйте снова.
+Dataset	Набор данных
+Version	Версия
+Status / updated	Состояние / обновлено
+Actions	Действия
+Credit	Авторство
+View > Data packs	Вид > Пакеты данных
+Folder...	Папка...
+Really reset	Действительно сбросить
+Back to the bundled data: 	Возврат к встроенным данным: 
+Reset to bundled	Сбросить к встроенным
+Updates (off by default)	Обновления (по умолчанию выключены)
+OnAir never fetches datasets by itself. With this switched on, the buttons below fetch a small manifest (manifest.json) from the sources you list, and only from them. Each file is checked against the sha256 and size in the manifest before it is installed. The data you imported yourself is never replaced without your click.	OnAir никогда не загружает наборы данных сам. Когда это включено, кнопки ниже загружают небольшой манифест (manifest.json) только из перечисленных вами источников. Каждый файл проверяется по sha256 и размеру из манифеста до установки. Данные, которые вы импортировали сами, не заменяются без вашего нажатия.
+Allow update checks (my click only)	Разрешить проверку обновлений (только по моему нажатию)
+Offline mode	Автономный режим
+No network access from this window while on	Пока включено, это окно не обращается к сети
+Sources (a manifest is read from <source>/manifest.json):	Источники (манифест читается из <источник>/manifest.json):
+Add source	Добавить источник
+A source is https://host[/path], with no user name, query or spaces.	Источник — это https://хост[/путь], без имени пользователя, запроса и пробелов.
+Check for updates	Проверить обновления
+switch on 'Allow update checks' first	сначала включите «Разрешить проверку обновлений»
+offline mode is on	включён автономный режим
+Install	Установить
+Ignored (address outside your sources):	Пропущено (адрес вне ваших источников):
+Manifest format (JSON): {"format":"onair-datasets-1","entries":[{"id","version","url","sha256","licence","size"}]}	Формат манифеста (JSON): {"format":"onair-datasets-1","entries":[{"id","version","url","sha256","licence","size"}]}
+The reference data OnAir uses. Your own file layered over a dataset wins over the bundled one (by key for lists), and Reset to bundled removes it again. Map tiles, satellite elements and station lists that you download are in View > Data packs.	Справочные данные, которые использует OnAir. Ваш файл поверх набора данных важнее встроенного (для списков — по ключу), а «Сбросить к встроенным» его убирает. Плитки карты, орбитальные элементы и списки станций, которые вы загружаете, находятся в Вид > Пакеты данных.
+Credits and licences of every dataset: Help > Credits (THIRD_PARTY.md). Data you import stays on your computer.	Авторство и лицензии каждого набора данных: Справка > Авторство (THIRD_PARTY.md). Импортированные вами данные остаются на вашем компьютере.
+Datasets	Наборы данных
+Huffman table loaded	Таблица Хаффмана загружена
+Experimental	Экспериментально
+PACTOR-I is decoded from its public description only; no real recording was available. PACTOR-II, -III and -IV have their own modes (physical layer only: their coding is proprietary and not decoded).	PACTOR-I декодируется только по публичному описанию; реальной записи не было. У PACTOR-II, -III и -IV свои режимы (только физический уровень: их кодирование закрытое и не декодируется).
+PACTOR has no calling frequency: these buttons only jump to the digital part of each band.	У PACTOR нет частоты вызова: эти кнопки только переводят в цифровую часть каждого диапазона.
+CRC failed (kept for memory ARQ)	CRC не прошёл (сохранён для memory ARQ)
+unproto / FEC repeat  	непротокол / повтор FEC  
+repeat  	повтор  
+memory ARQ  	memory ARQ  
+break-in  	брейк-ин  
+QRT  	QRT  
+Side	Сторона
+no packets yet	пакетов пока нет
+Huffman table incomplete: unknown codes show as ~. Put the table of the public ARRL PACTOR page (Annex, section 9) in a file and load it:	Таблица Хаффмана неполная: неизвестные коды показываются как ~. Поместите таблицу с публичной страницы ARRL PACTOR (Приложение, раздел 9) в файл и загрузите его:
+Load table##pac	Загрузить таблицу##pac
+could not read the table	не удалось прочитать таблицу
+Seen as	Распознано как
+speed level	уровень скорости
+Detected from the signal only. The data cannot be decoded: PACTOR-II, -III and -IV are proprietary (SCS) and their coding is not public. The PACTOR-II / -III / -IV modes show the symbols.	Определено только по сигналу. Данные не декодируются: PACTOR-II, -III и -IV — закрытые (SCS), их кодирование не публично. Режимы PACTOR-II / -III / -IV показывают символы.
+tone pair	пара тонов
+control signals	управляющие сигналы
+repeats	повторы
+memory ARQ saves	экономит memory ARQ
+changeovers	переключения
+connect packets	пакеты соединения
+Physical layer only	Только физический уровень
+The channel coding of PACTOR-II, -III and -IV is proprietary (SCS) and not published. This mode finds the carriers, the symbol clock and the repeating frame structure and shows the symbols; it does not produce text.	Канальное кодирование PACTOR-II, -III и -IV закрытое (SCS) и не публикуется. Этот режим находит несущие, тактовую частоту символов и повторяющуюся структуру кадров и показывает символы; текст он не выдаёт.
+The signal on the channel looks like	Сигнал в канале похож на
+occupies about	занимает около
+clock line	линия тактовой частоты
+constellation	созвездие
+estimate, no equaliser	оценка, без эквалайзера
+analysis	анализ
+frame repeats	повторы кадров
+constant part	постоянная часть
+none found yet	пока ничего не найдено
+Newest symbols: timing recovered and power normalised, no equaliser yet	Новые символы: синхронизация восстановлена, мощность нормирована, эквалайзера пока нет
+The newest phase steps of the first carriers (one digit per symbol, 0 to 3 = steps of 90 degrees in D-QPSK):	Последние фазовые шаги первых несущих (одна цифра на символ, 0–3 = шаги по 90 градусов в D-QPSK):
+analyses	анализы
+with a signal	с сигналом
+Show only pages whose address, name or text contains this.	Показывать только страницы, в адресе, имени или тексте которых есть это.
+POCSAG + FLEX (both)	POCSAG + FLEX (оба)
+Decode POCSAG and FLEX at the same time on this channel, whichever mode entry is selected. They share one demodulator; only the channel you are tuned to is heard, so use it when a network or neighbouring channels carry both.	Декодировать POCSAG и FLEX одновременно на этом канале, какой бы режим ни был выбран. Они используют один демодулятор; слышен только канал, на который вы настроены, поэтому используйте, когда в сети или на соседних каналах есть оба.
+POCSAG is the ITU-R M.584 / CCIR Radiopaging Code No. 1 (RPC1): the same signal, so CCIR paging on the pager bands is decoded here at 512, 1200 and 2400 baud. The CCIR 5-tone selective calls are in the Tones mode.	POCSAG — это ITU-R M.584 / CCIR Radiopaging Code No. 1 (RPC1): тот же сигнал, поэтому пейджинг CCIR в полосах пейджеров декодируется здесь на 512, 1200 и 2400 Бод. Пятитоновые избирательные вызовы CCIR — в режиме «Тоны».
+Selective call tones (CCIR / ZVEI / EEA / EIA / DZVEI...)	Тоны избирательного вызова (CCIR / ZVEI / EEA / EIA / DZVEI...)
+Also decode five-tone sequential calls (CCIR, ZVEI1/2, EEA, EIA, DZVEI) on the same channel audio, alongside POCSAG and FLEX. They appear in the table with the standard in the Protocol column and the digits as the message.	Также декодировать пятитоновые последовательные вызовы (CCIR, ZVEI1/2, EEA, EIA, DZVEI) в том же звуке канала, наряду с POCSAG и FLEX. Они появляются в таблице: стандарт — в столбце «Протокол», цифры — как сообщение.
+Hide automatic pages	Скрывать автоматические страницы
+Hides the capcodes that send the same text at a steady pace (test and keep-alive pages), as found in View > Insights > Pagers.	Скрывает капкоды, которые шлют один и тот же текст с постоянным темпом (тестовые и keep-alive страницы), как найдено в Вид > Аналитика > Пейджеры.
+Combine repeats	Объединять повторы
+Networks send a page more than once. When a copy has code words the error correction cannot repair, the same words from an earlier copy of the same page are used, so the message comes out complete. Pages made this way are marked.	Сети передают страницу более одного раза. Если в копии есть кодовые слова, которые коррекция ошибок не может восстановить, берутся те же слова из более ранней копии той же страницы, и сообщение выходит целым. Такие страницы помечаются.
+Repair text	Восстанавливать текст
+When a code word is lost, the missing characters are filled in from words this address sent before, but only when one reading clearly beats the others. Guessed characters are shown in colour and listed in the tooltip; characters that cannot be guessed stay as ?.	Если кодовое слово утрачено, недостающие символы дополняются из слов, которые этот адрес передавал раньше, но только когда одно чтение явно лучше других. Угаданные символы показываются цветом и перечисляются в подсказке; символы, которые угадать нельзя, остаются как ?.
+Read positions and fields	Читать позиции и поля
+Finds coordinates (decimal, degrees and minutes, UTM, MGRS) and place names from pager_places.csv (name,lat,lon per line) in the data folder, names the parts each address always sends, and groups pages of several addresses about one event. All of it stays on this computer.	Находит координаты (десятичные, градусы и минуты, UTM, MGRS) и названия мест по pager_places.csv (name,lat,lon в строке) в папке данных, называет части, которые каждый адрес передаёт всегда, и группирует страницы нескольких адресов об одном событии. Всё это остаётся на этом компьютере.
+Include medical pages	Включать медицинские страницы
+Off by default for privacy: pages that look medical are not analysed, grouped or learned from.	По умолчанию выключено из соображений приватности: страницы, похожие на медицинские, не анализируются, не группируются и не используются для обучения.
+Name this address	Назвать этот адрес
+Ignore this address	Игнорировать этот адрес
+Right-click to ignore this address.	Щёлкните правой кнопкой, чтобы игнорировать этот адрес.
+Right-click to choose how pages to this address are read, or to ignore it.	Щёлкните правой кнопкой, чтобы выбрать, как читаются страницы на этот адрес, или чтобы игнорировать его.
+Repaired from %d copies of this page: code words lost in this copy were taken from an earlier one.	Восстановлено по копиям этой страницы (%d): кодовые слова, утраченные в этой копии, взяты из более ранней.
+%zu ignored pages hidden	скрыто игнорируемых страниц: %zu
+Show ignored	Показать игнорируемые
+Ignored pages are shown	Игнорируемые страницы показаны
+Hide ignored	Скрыть игнорируемые
+Ignore list	Список игнорирования
+Capcodes (RICs) whose pages are hidden from Messages, separated by spaces or commas; a range like 2000-2099. Works for POCSAG and FLEX. The pages are still received.	Капкоды (RIC), страницы которых скрыты из «Сообщений», через пробел или запятую; диапазон, например 2000-2099. Работает для POCSAG и FLEX. Страницы при этом всё равно принимаются.
+Import names...	Импорт названий...
+Could not read the file	Не удалось прочитать файл
+added	добавлено
+replaced	заменено
+Load capcode names from a CSV file: columns capcode (or a range like 1000-1099), name, category, protocol (POCSAG, FLEX or empty for both). Semicolon or tab separated files work too. Names with the same capcode and protocol are replaced, the rest stay.	Загрузка названий капкодов из CSV-файла: столбцы capcode (или диапазон, например 1000-1099), name, category, protocol (POCSAG, FLEX или пусто для обоих). Файлы с разделителями «точка с запятой» или табуляцией тоже подходят. Названия с тем же капкодом и протоколом заменяются, остальные остаются.
+Export names...	Экспорт названий...
+Could not write the file	Не удалось записать файл
+Save the capcode names as a CSV file (opens in a spreadsheet).	Сохранить названия капкодов в CSV-файл (открывается в таблице).
+Clear names	Очистить названия
+Find pagers	Поиск пейджеров
+No known pager frequencies for your region.	Для вашего региона нет известных частот пейджеров.
+Listens 20 s on each known pager frequency of your region and stops where a page is decoded.	Слушает по 20 с на каждой известной частоте пейджеров вашего региона и останавливается там, где декодируется страница.
+Stop finding	Остановить поиск
+Found pages here.	Здесь найдены страницы.
+No pages heard on the known frequencies.	На известных частотах страниц не слышно.
+Listening on %.4f MHz (%d of %d).	Слушаю %.4f МГц (%d из %d).
+Nothing heard yet. Your radio is wide enough to decode every pager carrier in its band at once.	Пока ничего не слышно. Ваше радио достаточно широкое, чтобы сразу декодировать все несущие пейджеров в своей полосе.
