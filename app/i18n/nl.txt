@@ -4120,3 +4120,301 @@ Automatic plays 5.1 or 7.1 TV sound (Dolby Digital, Dolby Digital Plus, the bed 
 Automatic (the device's speakers)|Stereo|Stereo, Dolby Surround (Lt/Rt)|5.1|7.1	Automatisch (de luidsprekers van het apparaat)|Stereo|Stereo, Dolby Surround (Lt/Rt)|5.1|7.1
 Pass Dolby audio through to my receiver (bitstream, experimental)	Dolby-audio doorgeven aan mijn ontvanger (bitstream, experimenteel)
 Sends Dolby Digital and Dolby Digital Plus (with its Dolby Atmos) untouched over HDMI or optical to an AV receiver or soundbar, which decodes it: OnAir decodes nothing. Works only with devices that accept a bitstream; a laptop's own speakers cannot take it. Not tested on real hardware yet. The volume is then set on the receiver.	Stuurt Dolby Digital en Dolby Digital Plus (met Dolby Atmos) ongewijzigd via HDMI of optisch naar een AV-ontvanger of soundbar, die het decodeert: OnAir decodeert niets. Werkt alleen met apparaten die een bitstream accepteren; de eigen luidsprekers van een laptop kunnen dat niet. Nog niet getest op echte hardware. Het volume wordt dan op de ontvanger ingesteld.
+Output device	Uitvoerapparaat
+The sound output for every mode that has not picked its own in its Audio pop-up. Default: the system's.	De geluidsuitvoer voor elke modus die in het pop-upvenster Audio geen eigen keuze heeft gemaakt. Standaard: die van het systeem.
+Audio AGC for new modes	Audio-AGC voor nieuwe modi
+The audio level control a mode starts with the first time you use it. Each mode keeps its own after that.	De audioniveauregeling waarmee een modus de eerste keer start dat u hem gebruikt. Daarna houdt elke modus de eigen instelling aan.
+Off|Fast|Slow	Uit|Snel|Langzaam
+Squelch for new modes	Squelch voor nieuwe modi
+The squelch a mode starts with the first time you use it: off, by level, or by speech-to-noise.	De squelch waarmee een modus de eerste keer start: uit, op niveau, of op spraak-naar-ruis.
+Off|Level|Speech to noise	Uit|Niveau|Spraak-naar-ruis
+Squelch opens at (dB)	Squelch opent bij (dB)
+Level squelch: dBFS. Speech to noise: dB.	Niveausquelch: dBFS. Spraak-naar-ruis: dB.
+FM bass (dB)	FM-bas (dB)
+Tone control of FM broadcast.	Toonregeling van FM-omroep.
+FM treble (dB)	FM-hoog (dB)
+FM warm sound	FM-warm geluid
+A gentle -3 dB above 6 kHz.	Een zachte -3 dB boven 6 kHz.
+FM audio bandwidth	FM-audiobandbreedte
+Full is 15 kHz; narrower is quieter on a weak station.	Volledig is 15 kHz; smaller klinkt zachter bij een zwakke zender.
+Full (15 kHz)|12 kHz|8 kHz|5 kHz	Volledig (15 kHz)|12 kHz|8 kHz|5 kHz
+Hide short drop-outs	Korte onderbrekingen verbergen
+Fills short gaps in TV and DAB sound instead of a click.	Vult korte gaten in tv- en DAB-geluid in plaats van een klik.
+Loudness boost (dB)	Luidheidsversterking (dB)
+Extra gain after the volume slider, with a soft limiter against clipping. Raise it when the sound is too quiet even at full volume; 0 is the old level.	Extra versterking na de volumeschuif, met een zachte begrenzer tegen vervorming. Verhoog hem als het geluid zelfs op vol volume te zacht is; 0 is het oude niveau.
+Sound card rate (Hz)	Samplesnelheid geluidskaart (Hz)
+The sample rate of the sound card input and output.	De samplesnelheid van de ingang en uitgang van de geluidskaart.
+Passthrough output	Doorgeefuitgang
+The output that goes to the receiver. Empty: the TV sound's output. Linux: an ALSA device such as hdmi:CARD=0,DEV=0 (the receiver's HDMI port).	De uitgang naar de ontvanger. Leeg: de uitgang van het tv-geluid. Linux: een ALSA-apparaat zoals hdmi:CARD=0,DEV=0 (de HDMI-poort van de ontvanger).
+IQ recording format	IQ-opnameformaat
+8-bit (small), float (exact) or X-Midas BLUE .tmp with float samples.	8-bit (klein), float (exact) of X-Midas BLUE .tmp met float-samples.
+Recordings folder	Map met opnamen
+Where recordings (IQ, audio, images, logs) are saved. Choose your own folder; default is inside the data folder.	Waar opnamen (IQ, audio, beelden, logboeken) worden opgeslagen. Kies zelf een map; standaard is binnen de datamap.
+Data folder	Datamap
+Where recordings, layouts and settings live.	Waar opnamen, indelingen en instellingen staan.
+IQ file name	IQ-bestandsnaam
+Tokens: {mode} {freq} (MHz) {khz} {rate} (Msps) {date} {time} {utcdate} {utctime}. Empty: onair_{mode}_{freq}MHz_{rate}Msps_{date}-{time}. Keep {freq}MHz and {rate}Msps so OnAir can read the file back.	Tokens: {mode} {freq} (MHz) {khz} {rate} (Msps) {date} {time} {utcdate} {utctime}. Leeg: onair_{mode}_{freq}MHz_{rate}Msps_{date}-{time}. Behoud {freq}MHz en {rate}Msps zodat OnAir het bestand later kan terugvinden.
+Split IQ recordings every (MB)	IQ-opnamen splitsen per (MB)
+Starts a new file when one reaches this size. 0: one file.	Begint een nieuw bestand wanneer er één deze grootte bereikt. 0: één bestand.
+Stop recording below free space (MB)	Opnemen stoppen bij minder vrije ruimte (MB)
+An IQ recording stops when the disk has less than this left. 0: only when it is full.	Een IQ-opname stopt wanneer de schijf minder dan dit over heeft. 0: alleen als hij vol is.
+SigMF metadata beside IQ files	SigMF-metadata naast IQ-bestanden
+A .sigmf-meta file with the frequency, rate and mode next to each recording.	Een .sigmf-meta-bestand met de frequentie, snelheid en modus naast elke opname.
+Audio recording format	Audio-opnameformaat
+WAV, FLAC or MP3 (MP3 needs the LAME library).	WAV, FLAC of MP3 (MP3 heeft de LAME-bibliotheek nodig).
+Record audio only while there is sound	Audio alleen opnemen als er geluid is
+Leaves the silence out.	Laat de stilte weg.
+One audio file per transmission	Een audiobestand per zending
+A new file each time the sound starts again.	Een nieuw bestand elke keer dat het geluid opnieuw begint.
+Keep recording audio across retunes	Audio-opname behouden bij het hertafstemmen
+Off: a retune ends the file.	Uit: een hertafstemming beëindigt het bestand.
+FM: force mono	FM: forceer mono
+A weak station is quieter in mono.	Een zwakke zender klinkt in mono zachter.
+FM stereo	FM-stereo
+Auto, mono, or stereo whenever a pilot is there.	Auto, mono, of stereo zodra een pilootsignaal aanwezig is.
+FM de-emphasis	FM-de-emphasis
+50 us (Europe, most of the world) or 75 us (Americas); Off for a flat response.	50 µs (Europa, het grootste deel van de wereld) of 75 µs (Amerika); Uit voor een vlakke respons.
+RDS meanings	RDS-betekenissen
+Auto picks RBDS for odd tenths of a MHz; or force RDS (Europe) or RBDS (US).	Auto kiest RBDS voor oneven tienden van een MHz; of forceer RDS (Europa) of RBDS (VS).
+FM squelch (dB SNR)	FM-squelch (dB SNR)
+0 is off.	0 is uit.
+Default|1 min|5 min|30 min|1 h|6 h|24 h|Never|Custom	Standaard|1 min|5 min|30 min|1 uur|6 uur|24 uur|Nooit|Aangepast
+Teletext start page	Teletekst-startpagina
+The page the teletext view opens on.	De pagina waarop de teletekstweergave opent.
+Preferred TV language	Voorkeurstaal tv
+Language code for audio and subtitle choice, e.g. eng.	Taalcode voor de keuze van audio en ondertitels, bijvoorbeeld eng.
+TV pause buffer (MB)	Tv-pauzebuffer (MB)
+How much of the TV service is kept so Pause can go on later.	Hoeveel van de tv-zender bewaard blijft, zodat Pauze later verder kan.
+Station latitude	Breedtegraad station
+Degrees, north positive. Used by the maps, passes, ADS-B and distances.	Graden, noord positief. Gebruikt door de kaarten, passages, ADS-B en afstanden.
+Station longitude	Lengtegraad station
+Degrees, east positive.	Graden, oost positief.
+Station locator	Locator station
+The Maidenhead locator of the position above. Type a locator or coordinates here and the latitude and longitude follow. The FT8, WSPR, PSK Reporter and Winlink locators use it unless you choose another there.	De Maidenhead-locator van de positie hierboven. Typ hier een locator of coördinaten en de breedte- en lengtegraad volgen. De FT8-, WSPR-, PSK Reporter- en Winlink-locators gebruiken hem, tenzij u daar een andere kiest.
+Station height (m)	Hoogte station (m)
+Height of the antenna above sea level in metres. Used by the pass planner's look angles and Doppler.	Hoogte van de antenne boven zeeniveau in meters. Gebruikt voor de kijkhoeken en Doppler van de passageplanner.
+Station name	Naam station
+A name for this place (e.g. Home, Field day). Shown in exports; every screen uses the same one.	Een naam voor deze plek (bijvoorbeeld Thuis, Veldwedstrijd). Wordt in exports getoond; elk scherm gebruikt dezelfde.
+Show my location on maps	Mijn locatie op kaarten tonen
+A marker at the station position on every map, and the distance and bearing from it to the pointer and to the selected object. Nothing is drawn until a position is set.	Een markering op de positie van het station op elke kaart, en de afstand en richting ervandaan naar de aanwijzer en naar het gekozen object. Er wordt niets getekend tot een positie is ingesteld.
+Range rings around my location	Afstandscirkels rond mijn locatie
+Circles around the marker at the distances below.	Cirkels rond de markering op de afstanden hieronder.
+Range ring distances	Afstanden van de cirkels
+Comma separated, in the distance unit of Settings > Units (nm or km), up to 8, e.g. 50,100,200.	Door komma's gescheiden, in de afstandseenheid van Instellingen > Eenheden (nm of km), maximaal 8, bijvoorbeeld 50,100,200.
+Keys, mouse buttons and wheel	Toetsen, muisknoppen en wiel
+Every action with its keys: Set records a key, Clear removes it, Default puts it back. Conflicts are marked; import and export the whole set.	Elke actie met de bijbehorende toetsen: Instellen legt een toets vast, Wissen verwijdert hem, Standaard zet hem terug. Conflicten worden gemarkeerd; importeer en exporteer de hele set.
+Mouse wheel changes sliders	Muiswiel verandert schuifregelaars
+On (default): the wheel over a slider changes its value. Off: the wheel scrolls the panel instead, and sliders change only by dragging, clicking or the keyboard.	Aan (standaard): het wiel boven een schuifregelaar verandert de waarde. Uit: het wiel scrolt het paneel, en schuifregelaars veranderen alleen door slepen, klikken of het toetsenbord.
+System notifications	Systeemmeldingen
+Alerts (watch lists, automations, pass reminders) also go to the system's notification centre.	Meldingen (watchlists, automatiseringen, herinneringen voor passages) gaan ook naar het meldingencentrum van het systeem.
+Banner in OnAir	Banner in OnAir
+Alerts show a banner at the top of the OnAir window.	Meldingen tonen een banner bovenaan het OnAir-venster.
+Banner time (seconds)	Duur van de banner (seconden)
+How long the banner stays.	Hoe lang de banner blijft staan.
+Alert sounds	Meldingsgeluiden
+Alerts that play a sound play it. Off: silent.	Meldingen die een geluid afspelen, doen dat. Uit: stil.
+Quiet hours	Stille uren
+No system notifications and no alert sounds between the two times below (the banner still shows).	Geen systeemmeldingen en geen meldingsgeluiden tussen de twee tijden hieronder (de banner blijft wel tonen).
+Quiet from (minutes after midnight)	Stil vanaf (minuten na middernacht)
+e.g. 1320 is 22:00. Local time.	Bijvoorbeeld 1320 is 22:00. Lokale tijd.
+Quiet until (minutes after midnight)	Stil tot (minuten na middernacht)
+e.g. 420 is 07:00. Local time.	Bijvoorbeeld 420 is 07:00. Lokale tijd.
+Look for a new official version when the app starts.	Bij het starten van de app zoeken naar een nieuwe officiële versie.
+Offer test versions too. Off: stable only.	Ook testversies aanbieden. Uit: alleen stabiele versies.
+Download updates by itself	Updates zelf downloaden
+Download and install when a new version is found.	Downloaden en installeren wanneer een nieuwe versie is gevonden.
+Automatic uses GitHub; or GitHub only; or a mirror only.	Automatisch gebruikt GitHub; of alleen GitHub; of alleen een spiegelserver.
+If GitHub cannot be reached, try the mirror address below for the update check.	Als GitHub niet bereikbaar is, het spiegeladres hieronder proberen voor de updatecontrole.
+Mirror address	Spiegeladres
+https://host/{url} or a base address. The mirror sees that you check for updates.	https://host/{url} of een basisadres. De spiegelserver ziet dat u op updates controleert.
+UDP output host	UDP-uitvoer host
+Where the transport stream output sends its packets.	Waar de transportstroom-uitvoer zijn pakketten naartoe stuurt.
+UDP output port	UDP-uitvoerpoort
+The UDP port that the transport stream is sent to.	De UDP-poort waar de transportstroom naartoe gaat.
+UDP output as RTP	UDP-uitvoer als RTP
+Wrap the transport stream in RTP packets. Off: plain UDP.	De transportstroom in RTP-pakketten verpakken. Uit: gewone UDP.
+Map tile server	Kaarttegelserver
+Address of the map tiles with {z} {x} {y}. Empty: OpenStreetMap (https://tile.openstreetmap.org/{z}/{x}/{y}.png). Tiles of another server are cached apart. The server sees which map area you look at.	Adres van de kaarttegels met {z} {x} {y}. Leeg: OpenStreetMap (https://tile.openstreetmap.org/{z}/{x}/{y}.png). Tegels van een andere server worden apart opgeslagen. De server ziet welk kaartgebied u bekijkt.
+Map colours	Kaartkleuren
+The background (sea) colour, grid, outline, text and tile tint of every map, with presets and a reset. The default look is unchanged until you pick a colour.	De achtergrondkleur (zee), het raster, de contouren, de tekst en de tegelkleur van elke kaart, met voorinstellingen en een reset. De standaardlook verandert niet tot u een kleur kiest.
+Map tile cache size (MB)	Grootte van de kaarttegelcache (MB)
+When the tiles take more room, the ones used longest ago are deleted.	Wanneer de tegels meer ruimte nemen, worden de tegels die het langst niet gebruikt zijn verwijderd.
+Map badges	Kaartbadges
+Sign in with GitHub and earn badges for what you share to the live map (Server > Badges). Off until you sign in and turn on Earn badges; your profile and the leaderboard are on map.on-air.dev.	Meld u aan met GitHub en verdien badges voor wat u deelt op de live kaart (Server > Badges). Uit tot u zich aanmeldt en Badges verdienen aanzet; uw profiel en de ranglijst staan op map.on-air.dev.
+Keep map tiles between runs	Kaarttegels bewaren tussen sessies
+Off: the tiles of a session are deleted when OnAir ends.	Uit: de tegels van een sessie worden verwijderd wanneer OnAir eindigt.
+Streamer mode	Streamermodus
+Keeps private details off the screen while you stream or share it. The switches below say which. Also File > Streamer mode; a notice stays in the status line while it is on.	Houdt privégegevens uit beeld terwijl u streamt of schermdeelt. De schakelaars hieronder bepalen welke. Ook Bestand > Streamermodus; een melding blijft in de statusregel zolang hij aan staat.
+Hide my location	Mijn locatie verbergen
+The station position, locator, name and height are not shown; maps, markers, range rings, distance and bearing from home and the region guess treat the position as not set. The stored position is not changed.	De positie, locator, naam en hoogte van het station worden niet getoond; kaarten, markeringen, afstandscirkels, afstand en richting vanaf thuis en de regiogok behandelen de positie als niet ingesteld. De opgeslagen positie verandert niet.
+Hide callsigns and serial numbers	Roepnamen en serienummers verbergen
+The callsigns you entered for the ham uploads and services (PSKReporter, WSPRnet, SondeHub, Winlink, EchoLink, APRS, packet) and the rotator serial read as empty while Streamer mode is on, so nothing that needs them uploads or sends. Off by default. Typing in those fields while it is on does nothing; your saved values return when you turn it off.	De roepnamen die u invoerde voor de amateur-uploads en diensten (PSKReporter, WSPRnet, SondeHub, Winlink, EchoLink, APRS, packet) en het serienummer van de rotator worden leeg getoond terwijl de streamermodus aan staat, zodat niets wat ze nodig heeft uploadt of verzendt. Standaard uit. Typen in die velden doet niets zolang hij aan staat; uw opgeslagen waarden komen terug wanneer u hem uitzet.
+Hide network addresses	Netwerkadressen verbergen
+The UDP output host, the update mirror and the map tile server are not shown in Settings.	De UDP-uitvoer-host, de updatespiegel en de kaarttegelserver worden niet in Instellingen getoond.
+Hide file paths	Bestandspaden verbergen
+The data folder path is not shown in Settings.	Het pad van de datamap wordt niet in Instellingen getoond.
+What leaves this computer	Wat deze computer verlaat
+The update check (when on) sends one HTTPS request to api.github.com, or to your mirror, with the header User-Agent: OnAir/<version>. GitHub therefore sees your IP address and the app version, nothing else. The plug-in Store (View > Plugins > Store) contacts its registry only when you press Refresh, open a plug-in's page or install one: HTTPS requests to the registry address with the header User-Agent: OnAir-Store/<version>; that server sees your IP address and the app version, nothing else. Sending your station to the map server and the Discord status are opt-in and off until you turn them on. The HFDL live ground-station list (below) is off until you turn it on.	De updatecontrole (indien aan) stuurt één HTTPS-verzoek naar api.github.com, of naar uw spiegelserver, met de header User-Agent: OnAir/<version>. GitHub ziet dus uw IP-adres en de appversie, niets anders. De plug-inwinkel (Weergave > Plug-ins > Winkel) benadert zijn register alleen wanneer u op Vernieuwen drukt, de pagina van een plug-in opent of er een installeert: HTTPS-verzoeken naar het registeradres met de header User-Agent: OnAir-Store/<version>; die server ziet uw IP-adres en de appversie, niets anders. Het naar de kaartserver sturen van uw station en de Discord-status zijn opt-in en staan uit tot u ze aanzet. De live lijst van HFDL-grondstations (hieronder) staat uit tot u hem aanzet.
+Casting to a TV or speaker	Casten naar een tv of luidspreker
+OnAir looks for TVs, speakers and Chromecasts on your network only when you press Find devices in the Cast list: one search packet (SSDP or mDNS) goes to your local network, never to the Internet. Casting sends the playing service from this computer to that device on your own network, using an address with a secret key; nothing is uploaded.	OnAir zoekt alleen naar tv's, luidsprekers en Chromecasts op uw netwerk wanneer u op Apparaten zoeken in de castlijst drukt: één zoekpakket (SSDP of mDNS) gaat naar uw lokale netwerk, nooit naar het internet. Casten stuurt de afspelende dienst vanaf deze computer naar dat apparaat op uw eigen netwerk, via een adres met een geheime sleutel; er wordt niets geüpload.
+Fetch online map tiles	Online kaarttegels ophalen
+The map screens load OpenStreetMap tiles (or your tile server's). Only tile numbers are sent; the server sees your IP address and the area. Off: offline maps only.	De kaartschermen laden OpenStreetMap-tegels (of die van uw tegelserver). Alleen tegelnummers worden verstuurd; de server ziet uw IP-adres en het gebied. Uit: alleen offline kaarten.
+HFDL: live ground-station list (hfdl.observer)	HFDL: live lijst van grondstations (hfdl.observer)
+The HFDL Nearby view and the automatic band choice ask hfdl.observer which frequencies the ground stations use now: one HTTPS request to hfdl.observer/active.json at most every few minutes, only while the view is open or a band choice is automatic, with the header User-Agent: OnAir/<version>. The site sees your IP address and the app version; your position is never sent. Off: the squitters this receiver hears only. Never in Offline mode.	De weergave HFDL in de buurt en de automatische bandkeuze vragen hfdl.observer welke frequenties de grondstations nu gebruiken: hoogstens één HTTPS-verzoek naar hfdl.observer/active.json elke paar minuten, alleen zolang de weergave open is of een bandkeuze automatisch is, met de header User-Agent: OnAir/<version>. De site ziet uw IP-adres en de appversie; uw positie wordt nooit verstuurd. Uit: alleen de squitters die deze ontvanger hoort. Nooit in de offlinemodus.
+HFDL live list: minutes between requests	HFDL-livelijst: minuten tussen verzoeken
+How often the live ground-station list is asked for while it is used (2 minutes at the least).	Hoe vaak de live lijst van grondstations wordt opgevraagd terwijl hij in gebruik is (minimaal 2 minuten).
+Low power mode	Zuinige modus
+Slower redraws and background work to save battery.	Tragere hertekeningen en achtergrondwerk om de batterij te sparen.
+Save power when hidden	Energie sparen als verborgen
+Slower spectrum updates while the window is hidden or minimised.	Tragere spectrumupdates terwijl het venster verborgen of geminimaliseerd is.
+No drawing while the window is minimised or hidden. Decoding goes on.	Niet tekenen terwijl het venster geminimaliseerd of verborgen is. Decoderen gaat door.
+Use GPU where available	GPU gebruiken waar beschikbaar
+Error correction (LDPC, Viterbi) runs on the graphics card for the modes that have a GPU stage. Off: the CPU does it all. The decoded result is the same.	Foutcorrectie (LDPC, Viterbi) draait op de videokaart voor de modi die een GPU-stap hebben. Uit: de CPU doet alles. Het gedecodeerde resultaat is hetzelfde.
+GPU per mode	GPU per modus
+Override the tick above for one mode. Modes without a GPU stage show a disabled tick and the reason.	Overschrijft het vinkje hierboven voor één modus. Modi zonder GPU-stap tonen een uitgeschakeld vinkje met de reden.
+DVB error correction on	DVB-foutcorrectie aan
+CPU, GPU or Automatic (default) for the DVB-T2 LDPC decoder.	CPU, GPU of Automatisch (standaard) voor de DVB-T2 LDPC-decoder.
+Performance overlay	Prestatie-overlay
+Frame rate, CPU per thread and wake-ups in a corner.	Beeldsnelheid, CPU per thread en wake-ups in een hoek.
+Plug-ins	Plug-ins
+Add your own decoders as plug-ins (a native library plus a manifest). Plug-ins are listed in the mode list under PLUGINS. They run native code with this program's rights: install only ones you trust. The Store tab installs signed plug-ins from a registry when you ask (nothing is fetched by itself).	Voeg uw eigen decoders toe als plug-ins (een native bibliotheek plus een manifest). Plug-ins staan in de moduslijst onder PLUGINS. Ze draaien native code met de rechten van dit programma: installeer alleen plug-ins die u vertrouwt. Het tabblad Winkel installeert ondertekende plug-ins uit een register wanneer u erom vraagt (er wordt niets vanzelf opgehaald).
+Scripts and rules	Scripts en regels
+Run a program or script when something is decoded, with the decoded fields in its arguments. Off until you tick Allow running programs in Automations.	Start een programma of script wanneer iets gedecodeerd wordt, met de gedecodeerde velden in de argumenten. Uit tot u Programma's uitvoeren toestaan in Automatiseringen aanvinkt.
+Settings profiles	Instellingenprofielen
+Save every setting of this window and the keys under a name, switch between them (e.g. Home, Portable, Night), and export or import a profile as a file.	Sla elke instelling van dit venster en de sneltoetsen op onder een naam, wissel tussen profielen (bijvoorbeeld Thuis, Portable, Nacht), en exporteer of importeer een profiel als bestand.
+Verbose logging	Uitgebreid logboek
+USB transfer counts, data rates, stall restarts and frame times in the log. For bug reports.	USB-overdrachtstellingen, datasnelheden, stallherstarts en frametijden in het logboek. Voor foutmeldingen.
+FFmpeg libraries	FFmpeg-bibliotheken
+Bundled (default): the FFmpeg inside OnAir. External folder: your own FFmpeg build (shared libavcodec, libavutil, e.g. an official build with software codecs) is used by the optional add-ons that load FFmpeg at run time (AC-4, AVS+). OnAir ships and downloads no extra codecs; the TV, DAB and DRM decoders keep using the bundled FFmpeg.	Meegeleverd (standaard): de FFmpeg in OnAir. Externe map: uw eigen FFmpeg-build (gedeelde libavcodec, libavutil, bijvoorbeeld een officiële build met softwarecodecs) wordt gebruikt door de optionele add-ons die FFmpeg tijdens het draaien laden (AC-4, AVS+). OnAir levert en downloadt geen extra codecs; de tv-, DAB- en DRM-decoders blijven de meegeleverde FFmpeg gebruiken.
+Optional libraries and codecs	Optionele bibliotheken en codecs
+Every library OnAir loads at run time and does not ship (MP3, AAC, voice codecs, radio drivers), with found or missing, the folder to put it in and the official source.	Elke bibliotheek die OnAir tijdens het draaien laadt en niet meelevert (MP3, AAC, spraakcodecs, radiodrivers), met gevonden of ontbrekend, de map waarin hij moet, en de officiële bron.
+Log SDRconnect websocket traffic	SDRconnect-websocketverkeer loggen
+Write every message OnAir sends to and receives from SDRconnect (nRSP-ST) with a time stamp to sdrconnect-ws.log in the data folder. For bug reports. IQ data is not logged.	Schrijf elk bericht dat OnAir naar SDRconnect (nRSP-ST) stuurt en ervan ontvangt met een tijdstempel naar sdrconnect-ws.log in de datamap. Voor foutmeldingen. IQ-data wordt niet gelogd.
+Receiver on its own thread	Ontvanger op eigen thread
+At high sample rates the receiver runs on a second CPU core, behind the front end, so a fast computer keeps up with more. Automatic: from 4 Msps on a computer with 4 or more cores, not in Low power mode. The results are the same; takes effect at the next Start.	Bij hoge samplesnelheden draait de ontvanger achter de voorkant op een tweede CPU-kern, zodat een snelle computer meer bijhoudt. Automatisch: vanaf 4 Msps op een computer met 4 of meer kernen, niet in de zuinige modus. De resultaten zijn gelijk; werkt vanaf de volgende Start.
+Decoding threads (-1 = automatic)	Decodeerthreads (-1 = automatisch)
+How many worker threads the decoders use, 0 to 64. -1 lets OnAir choose from the number of CPU cores. A lower number leaves cores free for other programs; takes effect at the next start. The DECT2_THREADS environment variable still wins.	Hoeveel werkthreads de decoders gebruiken, 0 tot 64. -1 laat OnAir kiezen op basis van het aantal CPU-kernen. Een lager getal laat kernen vrij voor andere programma's; werkt bij de volgende start. De omgevingsvariabele DECT2_THREADS wint nog steeds.
+MIDI controller	MIDI-controller
+A MIDI knob moves the radio gain: the HackRF LNA and VGA, or the overall gain of a radio that has one. Set the controller numbers below. Buttons with a light (antenna power) get the light switched on and off from the app.	Een MIDI-knop verandert de versterking van de ontvanger: de LNA en VGA van de HackRF, of de totale versterking van een ontvanger die die heeft. Stel hieronder de controllernummers in. Knoppen met een lampje (antenne-voeding) krijgen het lampje aan en uit vanuit de app.
+MIDI port	MIDI-poort
+Part of the port's name. Empty uses the first MIDI input.	Een deel van de naam van de poort. Leeg gebruikt de eerste MIDI-ingang.
+MIDI channel (0 = any)	MIDI-kanaal (0 = elk)
+The one channel listened to, 1 to 16; 0 listens to all.	Het ene kanaal waar naar geluisterd wordt, 1 tot 16; 0 luistert naar alle.
+MIDI knob: LNA (controller number, -1 = none)	MIDI-knop: LNA (controllernummer, -1 = geen)
+The controller number that sets the HackRF LNA (0 to 40 dB in 8 dB steps).	Het controllernummer dat de LNA van de HackRF instelt (0 tot 40 dB in stappen van 8 dB).
+MIDI knob: VGA (controller number, -1 = none)	MIDI-knop: VGA (controllernummer, -1 = geen)
+The controller number that sets the HackRF VGA (0 to 62 dB in 2 dB steps).	Het controllernummer dat de VGA van de HackRF instelt (0 tot 62 dB in stappen van 2 dB).
+MIDI knob: overall gain (controller number, -1 = none)	MIDI-knop: totale versterking (controllernummer, -1 = geen)
+The controller number that sets the overall gain of a radio that has one (SoapySDR and native drivers).	Het controllernummer dat de totale versterking instelt van een ontvanger die die heeft (SoapySDR- en native drivers).
+MIDI button: antenna power (number, -1 = none)	MIDI-knop: antenne-voeding (nummer, -1 = geen)
+The controller or note number that switches the bias-tee (antenna power) of a radio that has it. A controller number turns it on at 64 or more and off below; a note toggles it on each press. The button's light follows the setting.	Het controller- of notenummer dat de bias-tee (antenne-voeding) schakelt van een ontvanger die die heeft. Een controllernummer zet hem aan vanaf 64 of hoger en uit daaronder; een noot schakelt hem bij elke druk om. Het lampje van de knop volgt de instelling.
+MIDI antenna power button is a note	MIDI-knop voor antenne-voeding is een noot
+On: the number above is a note (a pad or key) and its light is a note too. Off: it is a controller number.	Aan: het getal hierboven is een noot (een pad of toets) en het lampje ook. Uit: het is een controllernummer.
+Save the log	Logboek opslaan
+Write the log lines of this run to a text file in the data folder.	Schrijft de logregels van deze run naar een tekstbestand in de datamap.
+Export or import settings	Instellingen exporteren of importeren
+Write all these settings to a file, or read them back.	Schrijft al deze instellingen naar een bestand, of leest ze terug.
+Reset every setting	Elke instelling resetten
+Put every setting of this window back to its default.	Zet elke instelling van dit venster terug op de standaard.
+Automatic (the device's speakers)	Automatisch (luidsprekers van het apparaat)
+Stereo, Dolby Surround (Lt/Rt)	Stereo, Dolby Surround (Lt/Rt)
+The last frequency	De laatste frequentie
+A fixed frequency	Een vaste frequentie
+Ask	Vragen
+Always restore	Altijd herstellen
+Never offer	Nooit aanbieden
+While receiving or recording	Tijdens ontvangen of opnemen
+Always	Altijd
+Every frame	Elk frame
+60 rows/s	60 rijen/s
+10 rows/s	10 rijen/s
+5 rows/s	5 rijen/s
+2 rows/s	2 rijen/s
+1 row/s	1 rij/s
+1 row per 10 s	1 rij per 10 s
+1 row per minute	1 rij per minuut
+Soft white	Zachtwit
+Amber	Amber
+Green	Groen
+Cyan	Cyaan
+Yellow	Geel
+Orange (CB safe)	Oranje (CB-veilig)
+Sky blue (CB safe)	Hemelsblauw (CB-veilig)
+Pink	Roze
+Light blue	Lichtblauw
+Pale cyan	Bleekcyaan
+Pale steel	Bleekstaal
+Grey (default)	Grijs (standaard)
+As the look	Zoals de look
+Speech to noise	Spraak-naar-ruis
+Full (15 kHz)	Volledig (15 kHz)
+Current profile:	Huidig profiel:
+Pick a saved profile	Kies een opgeslagen profiel
+Switch to it	Schakel erheen
+Profile %s: %d settings	Profiel %s: %d instellingen
+Could not read that profile	Dat profiel kon niet worden gelezen
+Yes, delete it	Ja, verwijderen
+Could not delete it	Kon niet worden verwijderd
+Profile deleted	Profiel verwijderd
+Name, e.g. Night	Naam, bijvoorbeeld Nacht
+Save the current settings as this profile	Huidige instellingen als dit profiel opslaan
+Import a profile file...	Profielbestand importeren...
+That file is not a settings profile	Dat bestand is geen instellingenprofiel
+Could not store the profile	Het profiel kon niet worden opgeslagen
+The mode of the last run	De modus van de laatste run
+Search modes	Modi zoeken
+The system's default	De standaard van het systeem
+That device is not connected: the system's default is used.	Dat apparaat is niet verbonden: de standaard van het systeem wordt gebruikt.
+Open Plug-ins...	Plug-ins openen...
+Open Badges...	Badges openen...
+Open Automations...	Automatiseringen openen...
+Running programs is allowed.	Programma's uitvoeren is toegestaan.
+Running programs is off.	Programma's uitvoeren staat uit.
+Open Modes shown...	Getoonde modi openen...
+Open the key editor	De sleuteleditor openen
+Bundled (default)	Meegeleverd (standaard)
+External folder	Externe map
+Folder with libavcodec and libavutil	Map met libavcodec en libavutil
+Takes effect the next time an add-on looks for its library (restart if unsure).	Gaat in zodra een add-on de bibliotheek weer zoekt (herstart als u het niet zeker weet).
+Copy path	Pad kopiëren
+Save log	Logboek opslaan
+Imported %d settings	%d instellingen geïmporteerd
+Reset every setting...	Elke instelling resetten...
+Every setting in this window, the keys included, goes back to its default. Continue?	Elke instelling in dit venster, ook de sneltoetsen, gaat terug naar de standaard. Doorgaan?
+All settings reset	Alle instellingen gereset
+Hidden in Streamer mode	Verborgen in streamermodus
+restart needed	herstart nodig
+Settings##settingswin	Instellingen##settingswin
+Search all settings	Alle instellingen doorzoeken
+matching settings	overeenkomende instellingen
+%d keyboard actions match	%d sneltoetsacties komen overeen
+Show them	Toon ze
+Nothing matches. Try another word, e.g. colour, update, audio.	Niets komt overeen. Probeer een ander woord, bijvoorbeeld kleur, update, audio.
+Reset this page	Deze pagina resetten
+Advanced##adv	Geavanceerd##adv
+* marks a setting that differs from its default. Changes apply at once and are saved.	* markeert een instelling die afwijkt van de standaard. Wijzigingen gaan meteen in en worden opgeslagen.
+Zoom in	Inzoomen
+Zoom out	Uitzoomen
+Weather	Weer
+Starting...	Starten...
+Start the receiver to see aircraft.	Start de ontvanger om vliegtuigen te zien.
+Airport weather (METAR, SPECI, TAF) found in the text of ACARS, VDL2 and HFDL messages: weather requests, D-ATIS and printer uplinks. Flight category from ceiling and visibility (FAA: LIFR, IFR, MVFR, VFR).	Luchthavenweer (METAR, SPECI, TAF) gevonden in de tekst van ACARS-, VDL2- en HFDL-berichten: weeraanvragen, D-ATIS en printeruplinks. Vluchtcategorie uit plafond en zicht (FAA: LIFR, IFR, MVFR, VFR).
+no weather report in the messages yet	nog geen weerrapport in de berichten
+Arrival ATIS	Aankomst-ATIS
+Departure ATIS	Vertrek-ATIS
+ATIS	ATIS
+Registration	Registratie
+needs the ICAO address	heeft het ICAO-adres nodig
+Flight	Vlucht
+Altitude	Hoogte
+From me	Van mij
+set my location (View > Map)	stel mijn locatie in (Weergave > Kaart)
+nearest	dichtstbij
+ICAO or IATA code, Enter. Empty: the nearest large or medium airport to the receiver.	ICAO- of IATA-code, Enter. Leeg: de dichtstbijzijnde grote of middelgrote luchthaven bij de ontvanger.
+Landed: came down near the field and reported the ground, or was lost low on the approach. Took off: from the ground (or first heard low) climbing out. Within 8 km, below 2000 ft above the field.	Geland: neergekomen dicht bij het veld en het grondwerk gemeld, of laag in de nadering verloren. Opgestegen: vanaf de grond (of eerst laag gehoord) klimmend. Binnen 8 km, onder 2000 ft boven het veld.
+Reg	Reg
+Runway	Baan
+landed	geland
+took off	opgestegen
+No movements yet.	Nog geen bewegingen.
+A sounding from the aircraft: wind and temperature per 1000 ft layer from the last 30 minutes (Comm-B 4,4 / 5,0 / 6,0, within 80 nm).	Een sondering van het vliegtuig: wind en temperatuur per laag van 1000 ft uit de laatste 30 minuten (Comm-B 4,4 / 5,0 / 6,0, binnen 80 nm).
