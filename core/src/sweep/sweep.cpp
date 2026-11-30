@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
 #include "dect2/sweep/sweep.h"
+#include "dect2/sweep/settle_gate.h"
 #include "dect2/automation/engine.h"
 #include "dect2/common/threadpool.h"
 #include "dect2/dsp/dsp_compat.h"
@@ -296,6 +297,7 @@ bool IqSweepSource::retune(double hz, std::string& err) {
     if (!src_) { err = "not open"; return false; }
     TuneSettings s = base_;
     s.centerHz = hz;
+    retuneAt_ = std::chrono::duration<double>(Clock::now().time_since_epoch()).count();
     return src_->retune(s, err);
 }
 size_t IqSweepSource::capture(cf32* out, size_t n) {
@@ -314,7 +316,10 @@ size_t IqSweepSource::capture(cf32* out, size_t n) {
 double IqSweepSource::sampleRate() const { return src_ ? src_->sampleRate() : base_.sampleRate; }
 void IqSweepSource::discard(double seconds) {
     // wait out the settle time, then drop everything that arrived meanwhile (samples from before and during the retune)
-    std::this_thread::sleep_for(std::chrono::duration<double>(seconds));
+    // fast reads: the wait runs from the retune command, which the settle already counts (calibrateSettle includes the call itself)
+    const double now = std::chrono::duration<double>(Clock::now().time_since_epoch()).count();
+    const double wait = fast_ && retuneAt_ > 0 ? settleRemainingSec(now, retuneAt_, seconds) : seconds;
+    if (wait > 0) std::this_thread::sleep_for(std::chrono::duration<double>(wait));
     ring_.skipToNewest(0);
 }
 

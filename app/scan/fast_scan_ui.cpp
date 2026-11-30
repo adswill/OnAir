@@ -12,6 +12,7 @@
 #include "../memory/memory_ui.h"
 #include "../ui/ui_common.h"
 #include "fast_scan_ui.h"
+#include "hunt_run.h"
 #include "scan_plan.h"
 #include <algorithm>
 #include <atomic>
@@ -181,6 +182,7 @@ void worker(DeviceInfo dev, TuneSettings t, FastScanConfig cfg, ScanProfile prof
         S.msg = std::string(tr("The firmware sweep is not available, using the retune loop: ")) + ferr;
     }
     sweep::IqSweepSource src(dev, t);
+    src.setFastReads(true);   // scan mode: small USB transfers (the normal streaming path is unchanged)
     if (!src.open(err)) { std::lock_guard<std::mutex> l(S.mu); S.msg = err; S.running = false; return; }
     if (S.autoSettle && !cfg.plan.bands.empty()) {
         const double st = sweep::calibrateSettle(src, cfg.plan.bands[0].loHz, cfg.plan.bands[0].hiHz, err);
@@ -340,6 +342,9 @@ void stop() {
 
 void controls(App& a) {
     load();
+    huntrun::tick(a);
+    huntrun::dropdown(a, S.view.bins() ? S.view.startHz : 0.0, S.view.bins() ? S.view.freqOf(S.view.bins()) : 0.0);
+    ImGui::SameLine();
     const bool run = S.running.load();
     if (S.th.joinable() && !run) S.th.join();
     if (ImGui::Button(tr(run ? "Stop" : "Start fast scan"))) { if (run) stop(); else startScan(a); }

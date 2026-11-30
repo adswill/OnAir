@@ -103,6 +103,7 @@ void generalScanBar(App& a) {
     const bool haveBand = bandPlanBoundsAt(a, generalListenHz(a), lo, hi, bstep, bname);
     ImGui::BeginDisabled(running || !haveBand);
     if (ImGui::SmallButton(tr("Scan this band")) || (keyStart && haveBand)) {
+    if (ImGui::SmallButton(tr("Scan this band"))) {
         gNote.clear(); gKey = key;
         const genscan::BandRange b = genscan::bandRange(lo, hi, (bstep > 0 ? bstep : stepHz) / 1e3);
         if (!gScan.startBand(b, key, gSet, now)) gNote = "This band cannot be scanned.";
@@ -115,6 +116,8 @@ void generalScanBar(App& a) {
     if (ImGui::SmallButton(tr("Stop")) || keyStop) { gScan.stop(); gNote.clear(); }
     ImGui::SameLine(0, 4 * gUi);
     if (ImGui::SmallButton(tr("Lock out")) || keyLockNow) {
+    if (ImGui::SmallButton(tr("Stop"))) { gScan.stop(); gNote.clear(); }
+    if (ImGui::SmallButton(tr("Lock out"))) {
         const double f = gScan.target().mhz;
         const bool mem = gScan.what == genscan::What::Memories;
         if (gScan.lockout(now)) tuneTo(a, gScan.target().mhz); else gNote = "Nothing left to scan.";

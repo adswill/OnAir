@@ -133,7 +133,10 @@ public:
     size_t capture(cf32* out, size_t n) override;
     double sampleRate() const override;
     void discard(double seconds) override;
+    void setFastReads(bool on) { base_.scanMode = on; fast_ = on; }   // before open(): small USB blocks (scan mode); off = normal streaming
 private:
+    bool fast_ = false;
+    double retuneAt_ = 0;   // steady-clock seconds when the last retune started
     DeviceInfo dev_;
     TuneSettings base_;
     std::unique_ptr<IqSource> src_;

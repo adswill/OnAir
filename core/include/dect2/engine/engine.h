@@ -358,6 +358,8 @@ public:
         iqTap_ = std::move(f);
         iqTapOn_.store((bool)iqTap_);
     }
+    // Fast scan hand-off: samples at the radio's rate (centre = the tuned frequency) that the receiver hears before the live stream, so the start of a call is decoded
+    void primeIq(std::vector<std::complex<float>> x) { std::lock_guard<std::mutex> lk(primeMu_); prime_ = std::move(x); }
     // Time machine (time_machine.h): the last seconds of the raw samples are kept in memory; timeMachineSave() writes the window around now to a file.
     // setTimeMachine: seconds <= 0 is off; applied now when the radio runs, and again at every start. Returns the window the memory budget allows.
     double setTimeMachine(double seconds, int decimate, int memBudgetMB);
@@ -963,6 +965,8 @@ private:
     int logS1_ = -1, logS2_ = -1, logGi_ = -2, logState_ = -1, logFrameSyms_ = 0;
 
     IqRing ring_;
+    std::mutex primeMu_;
+    std::vector<std::complex<float>> prime_;   // primeIq(): taken by the analysis loop before the ring
     // CPU accounts (cpu_meter.h): "rx<N> front" (the sample path), "rx<N> spectrum", "rx<N> decoder", "rx<N> second"; made from receiverId_
     std::atomic<int> cpuFront_{0}, cpuSpec_{0}, cpuDec_{0}, cpuSec_{0};
     void cpuAccounts();

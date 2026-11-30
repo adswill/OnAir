@@ -227,7 +227,7 @@ target_sources(dect2core PRIVATE core/src/dsp/zoom_spectrum.cpp)   # 4.0: the zo
 target_sources(dect2core PRIVATE core/src/t2/t2ldpc.cpp)
 target_sources(dect2core PRIVATE core/src/tv/avsplus_dec.cpp)
 target_sources(dect2core PRIVATE core/src/tv/ip_out.cpp)   # IP output of DVB-H MPE and DVB-C2 GSE: pcap file and UDP forward
-target_sources(dect2core PRIVATE core/src/sweep/survey.cpp core/src/sweep/panorama.cpp core/src/fastscan/floor.cpp core/src/fastscan/hits.cpp core/src/fastscan/plan.cpp core/src/fastscan/record.cpp core/src/fastscan/scanner.cpp core/src/fastscan/profile.cpp core/src/fastscan/qualify.cpp core/src/fastscan/fwsweep.cpp)
+target_sources(dect2core PRIVATE core/src/sweep/survey.cpp core/src/sweep/panorama.cpp core/src/fastscan/floor.cpp core/src/fastscan/hits.cpp core/src/fastscan/plan.cpp core/src/fastscan/record.cpp core/src/fastscan/scanner.cpp core/src/fastscan/profile.cpp core/src/fastscan/qualify.cpp core/src/fastscan/fwsweep.cpp core/src/fastscan/hunt.cpp)
 target_sources(dect2core PRIVATE core/src/source/usb_fd.cpp core/src/source/usb_fd_io.cpp core/src/source/audio_push.cpp)   # radios opened by the platform and handed over as USB descriptors (Android): rtl_fd_shim.h
 target_sources(dect2core PRIVATE core/src/source/mirics_regs.cpp core/src/source/mirics_usb.cpp)   # SDRplay RSP1 / Mirics MSi2500 + MSi001: OnAir's own libusb driver (#503)
 # the built-in band plans: data/bandplans/builtin.json compiled in as text (bandplan.cpp parses it); a changed file configures again
@@ -845,6 +845,7 @@ if(DECT2_BUILD_APP)
   list(APPEND APP_SOURCES app/state/tune_worker.cpp)   # the radio retune off the UI thread, newest request wins
   list(APPEND APP_SOURCES app/scan/fast_scan_ui.cpp app/ui/input_map.cpp)
   list(APPEND APP_SOURCES app/scan/scan_view.cpp app/ui/view_switch.cpp app/ui/view_switch_ui.cpp)   # the Scan view and the RX / TX / Ham / Scan choice (app/ui/view_switch.h)
+  list(APPEND APP_SOURCES app/scan/fast_scan_ui.cpp app/scan/hunt_run.cpp app/ui/input_map.cpp)
   list(APPEND APP_SOURCES app/ui/settings_apply.cpp)
   if(APPLE)
     list(APPEND APP_SOURCES app/ui/a11y_speech_cocoa.mm)   # #667: screen reader speech
@@ -1659,6 +1660,21 @@ if(DECT2_BUILD_TESTS)
   add_executable(test_scan_lockout tests/scan/test_lockout.cpp)   # scan lockouts (ageing recheck schedule, proven hit, Perm/Timed) and the per-band noise guard
   target_link_libraries(test_scan_lockout PRIVATE dect2core)
   add_test(NAME scan_lockout COMMAND test_scan_lockout)
+  add_executable(test_settle_gate tests/fastscan/test_settle_gate.cpp)   # scan-mode discard by the retune timestamp (core/include/dect2/sweep/settle_gate.h)
+  target_link_libraries(test_settle_gate PRIVATE dect2core)
+  add_test(NAME settle_gate COMMAND test_settle_gate)
+  add_executable(test_handoff tests/fastscan/test_handoff.cpp)   # hunt hand-off state machine: hit, proof, hold, carrier gone, resume; false candidate
+  target_link_libraries(test_handoff PRIVATE dect2core)
+  add_test(NAME handoff COMMAND test_handoff)
+  add_executable(test_preroll_feed tests/fastscan/test_preroll_feed.cpp)   # pre-roll to the decoder: mix to baseband and resample
+  target_link_libraries(test_preroll_feed PRIVATE dect2core)
+  add_test(NAME preroll_feed COMMAND test_preroll_feed)
+  add_executable(test_hunt_ui tests/fastscan/test_hunt_ui.cpp)   # the Scan dropdown logic: range text, targets, the step / dwell line
+  target_link_libraries(test_hunt_ui PRIVATE dect2core)
+  add_test(NAME hunt_ui COMMAND test_hunt_ui)
+  add_executable(test_hunt tests/fastscan/test_hunt.cpp)   # hunt: setup from the mode, hop-rate bench, two-stage confirm (sync proof), confusers (TETRA next to DMR, spurs, noise bursts, FM voice)
+  target_link_libraries(test_hunt PRIVATE dect2core)
+  add_test(NAME hunt COMMAND test_hunt)
   add_executable(test_survey tests/sweep/test_survey.cpp)
   target_link_libraries(test_survey PRIVATE dect2core)
   add_test(NAME survey COMMAND test_survey)
