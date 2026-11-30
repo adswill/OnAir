@@ -5,6 +5,7 @@
 // data), the decoded headers and end frames, the PMR446 channel presets with "scan all 16", and a "?" about the mbelib library the
 // voice needs (docs/CODECS.md).
 #include "dect2/common/time_fmt.h"
+#include "dect2/dpmr/dpmr_slow.h"
 #include "app.h"
 #include "state/results_export.h"
 #include "ui/kit/mode_panel.h"
@@ -230,6 +231,32 @@ void list(App& a) {
     ImGui::EndTable();
 }
 
+// the CCH slow data fields (ETSI TS 102 658 clauses 5.5.29.1 and 5.5.29.2), decoded for the last CCH's mode
+std::string slowText(const dect2::DpmrTelemetry& t) {
+    const auto f = dect2::dpmr::slowFields(t.slowData, t.cchMode);
+    char b[192];
+    if (f.userSlow) {
+        const auto byteText = [](uint8_t v) {
+            char s[24];
+            if (v >= 32 && v < 127) snprintf(s, sizeof s, "0x%02X '%c'", v, v);
+            else snprintf(s, sizeof s, "0x%02X", v);
+            return std::string(s);
+        };
+        snprintf(b, sizeof b, "%s, %s; %s, %s", byteText(f.user1).c_str(), f.cont1 ? tr("last") : tr("continues"),
+                 byteText(f.user2).c_str(), f.cont2 ? tr("last") : tr("continues"));
+    } else if (f.dataSlow && f.dp == 0) {
+        snprintf(b, sizeof b, "%s", tr("no data in this frame"));
+    } else if (f.dataSlow && f.dp == 3) {
+        snprintf(b, sizeof b, "%s, %s, %d bytes, %s", tr("data in this frame"), dect2::dpmr::slowFormatName(f.format), f.dataLength,
+                 f.dataEnds ? tr("finishes here") : tr("continues"));
+    } else if (f.dataSlow) {
+        snprintf(b, sizeof b, "%s", tr("reserved"));
+    } else {
+        snprintf(b, sizeof b, "%s", tr("none in this mode"));
+    }
+    return b;
+}
+
 void receiver(App& a) {
     wideCarriersTable(a, 0);
     if (!live(a)) { ImGui::TextDisabled("%s", a.engine.running() ? "starting" : "stopped"); return; }
@@ -242,6 +269,7 @@ void receiver(App& a) {
     kvRow(a, "bit errors", "%.2f %% (corrected by the Hamming code)", t.berPct);
     kvRow(a, "header", "%llu good, %llu failed", (unsigned long long)t.hdrOk, (unsigned long long)t.hdrBad);
     kvRow(a, "CCH", "%llu good, %llu failed CRC, slow data 0x%05X, version %d", (unsigned long long)t.cchOk, (unsigned long long)t.cchBad, t.slowData, t.cchVersion);
+    if (t.cchOk) kvRow(a, tr("slow data"), "%s", slowText(t).c_str());
     kvRow(a, "data blocks", "%llu good, %llu failed CRC", (unsigned long long)t.dataOk, (unsigned long long)t.dataBad);
     kvRow(a, "end frames", "%llu good, %llu failed", (unsigned long long)t.endOk, (unsigned long long)t.endBad);
     kvRow(a, "voice", "%llu frames, %llu decoded%s, %llu calls joined late", (unsigned long long)t.voiceFrames, (unsigned long long)t.voiceDecoded, t.ambe ? "" : " (mbelib not found: click ? for the file names and folders)",

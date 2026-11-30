@@ -54,6 +54,7 @@ struct DpmrTelemetry {
     uint64_t voiceFrames = 0, voiceDecoded = 0, lateEntries = 0;
     uint32_t slowData = 0;       // the last CCH slow data (18 bits)
     int cchVersion = 0;          // the last CCH 2-bit version field
+    int cchMode = 0;             // the last CCH communications mode (clause 5.5.7)
     bool scanning = false;       // scanning the 16 PMR446 channels
     int channel = 0;             // the channel listened to now (PMR446 1 to 16, 0 other)
     bool ambe = false;           // mbelib found
