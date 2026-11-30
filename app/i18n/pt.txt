@@ -6229,3 +6229,153 @@ Privacy: a DX cluster and the Reverse Beacon Network are telnet servers that ask
 DX cluster	DX cluster
 cluster host	servidor do cluster
 RBN (CW, RTTY)	RBN (CW, RTTY)
+RBN digital (FT8, FT4)	RBN digital (FT8, FT4)
+PSK Reporter: who hears me	PSK Reporter: quem me ouve
+Enter your callsign first: the cluster, RBN and PSK Reporter need it.	Informe antes o seu indicativo: o cluster, a RBN e o PSK Reporter precisam dele.
+Alert on needed stations	Alertar sobre estações que faltam
+new DXCC	novo DXCC
+on a new band	em uma banda nova
+in a new mode	em um modo novo
+new zone	nova zona
+new state	novo estado
+new grid	novo locator
+new prefix	novo prefixo
+watch list: calls or patterns, e.g. 3Y0J VP8* */MM	lista de observação: indicativos ou padrões, por exemplo 3Y0J VP8* */MM
+Last alert:	Último alerta:
+This band only	Somente esta banda
+Needed only	Somente os que faltam
+works split	funciona split
+transmit on	transmitir em
+Forget the split	Esquecer o split
+Needed	Faltam
+Ref	Ref
+Spotter	Spotter
+Parks on the Air, Summits on the Air, WWFF and IOTA. While an activation runs, every logged QSO carries your reference (MY_SIG, MY_POTA_REF ...). A station picked from a POTA or SOTA spot gets its reference in the log too.	Parks on the Air, Summits on the Air, WWFF e IOTA. Durante uma ativação, cada QSO registrado leva a sua referência (MY_SIG, MY_POTA_REF ...). Uma estação escolhida a partir de um spot POTA ou SOTA também recebe a referência no registro.
+My reference	Minha referência
+does not look like a reference of this program	não parece uma referência deste programa
+Restart the activation now	Reiniciar a ativação agora
+Start the activation	Iniciar a ativação
+activated	ativado
+QSOs still needed today	QSOs que ainda faltam hoje
+Export the POTA file for 	Exportar o arquivo POTA para 
+Upload the file at pota.app yourself; OnAir does not send it.	Envie o arquivo em pota.app você mesmo; o OnAir não o envia.
+Export the SOTA CSV	Exportar o CSV SOTA
+Hunting	Caçando
+Stations picked from POTA / SOTA spots; their reference goes into the log with the QSO.	Estações escolhidas a partir de spots POTA / SOTA; a referência delas vai para o registro com o QSO.
+Clear the list	Limpar a lista
+Optional. With an account at QRZ.com (XML subscription) or HamQTH, OnAir looks up the name, QTH and grid of the station you work. Your user name and password stay in OnAir's settings on this computer and are sent only to that service, over HTTPS, in the request body. Off: only the cache and your own log are used.	Opcional. Com uma conta no QRZ.com (assinatura XML) ou no HamQTH, o OnAir busca o nome, o QTH e o locator da estação com quem você trabalha. Seu nome de usuário e senha ficam nas configurações do OnAir neste computador e são enviados somente a esse serviço, por HTTPS, no corpo do pedido. Desligado: somente o cache e o seu próprio registro são usados.
+Online lookup	Consulta online
+User	Usuário
+Calls in the cache:	Indicativos no cache:
+county	condado
+uses LoTW	usa LoTW
+uses eQSL	usa eQSL
+looking up...	consultando...
+lookup	consultar
+Country (ISO code)	País (código ISO)
+no built-in band plan for it: the region is used	sem plano de bandas embutido: usa-se a região
+Use my position: 	Usar minha posição: 
+Antennas	Antenas
+e.g. dipole 40 m, 3 el Yagi	por exemplo dipolo 40 m, Yagi 3 el
+Band hopping	Troca de banda automática
+While no QSO runs, the band follows the schedule (UTC). "auto" picks the band with the most decodes in the last hour and visits every band now and then.	Enquanto nenhum QSO estiver em curso, a banda segue a programação (UTC). "auto" escolhe a banda com mais decodificações na última hora e visita todas as bandas de vez em quando.
+now:	agora:
+Logbook tools: Cabrillo, QSL confirmations, backups, LoTW	Ferramentas do registro: Cabrillo, confirmações QSL, cópias de segurança, LoTW
+Import Cabrillo	Importar Cabrillo
+QSL confirmations from a downloaded ADIF file:	Confirmações QSL de um arquivo ADIF baixado:
+Back up the log now	Fazer cópia de segurança do registro agora
+backups (one a day, the last 30 kept) in	cópias de segurança (uma por dia, as últimas 30 mantidas) em
+OnAir does not hold your LoTW certificate. With TQSL installed, OnAir writes the QSOs not yet sent to a file and asks TQSL to sign and upload it; TQSL uses your own certificate and station location.	O OnAir não guarda o seu certificado LoTW. Com o TQSL instalado, o OnAir grava os QSOs ainda não enviados em um arquivo e pede ao TQSL que o assine e envie; o TQSL usa o seu próprio certificado e a localização da sua estação.
+TQSL program	Programa TQSL
+Station location	Localização da estação
+Sign and upload with TQSL	Assinar e enviar com TQSL
+TQSL is running...	O TQSL está em execução...
+Logbook uploads (off by default)	Envios do registro (desligados por padrão)
+Privacy: when a service is switched on, each logged QSO is sent to it over HTTPS: the other station's callsign and grid, mode, band and frequency, the reports, the UTC time, and your own callsign and grid. Nothing else, and nothing at all while a service is off. Your keys and passwords stay on this computer and go only to that service. LoTW is not supported (it needs TQSL certificates): export the ADIF log and sign it with TQSL.	Privacidade: quando um serviço está ligado, cada QSO registrado é enviado a ele por HTTPS: o indicativo e o locator da outra estação, modo, banda e frequência, os relatórios, a hora UTC e o seu próprio indicativo e locator. Nada além disso, e nada enquanto o serviço estiver desligado. Suas chaves e senhas ficam neste computador e vão somente para esse serviço. O LoTW não é suportado (precisa de certificados TQSL): exporte o registro ADIF e assine-o com o TQSL.
+Upload automatically after logging	Enviar automaticamente após registrar
+QRZ API key	Chave de API do QRZ
+Club Log email	E-mail do Club Log
+Club Log app password	Senha de aplicativo do Club Log
+Club Log API key	Chave de API do Club Log
+eQSL user	Usuário do eQSL
+eQSL password	Senha do eQSL
+Upload now	Enviar agora
+Waiting	Aguardando
+Slots: blue heard, red sent, orange not sent; outlined: your next transmissions; E / O even / odd	Slots: azul ouvido, vermelho enviado, laranja não enviado; com contorno: suas próximas transmissões; E / O par / ímpar
+Sub-mode	Submodo
+not an amateur band: you are responsible for being allowed to transmit here	não é banda de radioamador: a responsabilidade de estar autorizado a transmitir aqui é sua
+Setup	Configuração
+Station setup: callsign, grid, licence, band plan, power, antenna, rig and audio (F2)	Configuração da estação: indicativo, locator, licença, plano de bandas, potência, antena, rádio e áudio (F2)
+Enter your callsign and a 4 or 6 character grid locator.	Informe seu indicativo e um locator de 4 ou 6 caracteres.
+No licence set: you are responsible for being allowed to transmit.	Nenhuma licença definida: a responsabilidade de estar autorizado a transmitir é sua.
+PTT rig	Rádio PTT
+Audio out	Saída de áudio
+Audio level into the rig. Set it so the rig shows no ALC action and the power stays low.	Nível de áudio enviado ao rádio. Ajuste para que o rádio não mostre atuação do ALC e a potência fique baixa.
+Split (fake it)	Split (simulado)
+Slot modes with a CAT rig: for each transmission the rig's dial moves in 500 Hz steps so your audio stays between 1500 and 2000 Hz (cleaner, no harmonics in the passband), and comes back after. The RF frequency is the same.	Modos de slot com rádio CAT: a cada transmissão o dial do rádio se move em passos de 500 Hz para que o seu áudio fique entre 1500 e 2000 Hz (mais limpo, sem harmônicos na faixa), e volta depois. A frequência de RF é a mesma.
+Stops at once: the burst is cut, PTT released, the QSO and the beacon stopped, TX disarmed (Esc)	Para na hora: a rajada é cortada, o PTT é solto, o QSO e o beacon param, TX desarmado (Esc)
+Nothing is sent unless this is armed. Without a licence, outside the amateur bands or outside your country's plan OnAir warns you and still sends: you are responsible. Disarmed again when you halt or the watchdog fires.	Nada é enviado sem armar. Sem licença, fora das bandas de radioamador ou fora do plano do seu país, o OnAir avisa e envia mesmo assim: a responsabilidade é sua. Desarmado de novo quando você para ou quando o watchdog dispara.
+Hold TX frequency: calling a station does not move your TX frequency to theirs.	Manter frequência de TX: chamar uma estação não move a sua frequência de TX para a dela.
+Auto-seq	Auto-sequência
+Answers the replies to your CQ or call by itself: report, R-report, RR73, 73.	Responde sozinho às respostas ao seu CQ ou chamada: relatório, R-relatório, RR73, 73.
+TX slot	Slot de TX
+Even	Par
+Odd	Ímpar
+1 slot in	1 slot em
+Duty cycle: one 2 minute slot in N. 1 sends in every slot: a long duty cycle can damage the radio.	Ciclo de trabalho: um slot de 2 minutos em N. 1 envia em todo slot: um ciclo de trabalho longo pode danificar o rádio.
+Stop beacon	Parar beacon
+Start beacon	Iniciar beacon
+Call CQ in your TX slots (F6)	Chamar CQ nos seus slots de TX (F6)
+Answer best CQ	Responder ao melhor CQ
+Calls the most wanted CQ of the last slot: a new DXCC first, then new on the band, a new grid, not worked before, the strongest (F7)	Chama o CQ mais desejado do último slot: primeiro um DXCC novo, depois novo na banda, um locator novo, não trabalhado antes, o mais forte (F7)
+Clear DX	Limpar DX
+Ends the QSO without sending anything more (F4)	Encerra o QSO sem enviar mais nada (F4)
+What your CQ says: CQ DX asks for distant stations only, CQ POTA for park hunters ...	O que o seu CQ diz: CQ DX pede somente estações distantes, CQ POTA para caçadores de parques ...
+Field Day: your class and ARRL / RAC section, e.g. 2B EMA	Field Day: sua classe e seção ARRL / RAC, por exemplo 2B EMA
+RTTY Roundup: 579 and your state / province, or a serial number from DX, e.g. 579 MA or 579 0001	RTTY Roundup: 579 e o seu estado / província, ou um número de série do DX, por exemplo 579 MA ou 579 0001
+Rig and audio	Rádio e áudio
+Automation: band hopping	Automação: troca de banda
+Receive audio before the AGC. Keep it out of the red: about -30 to -10 dBFS is good.	Áudio de recepção antes do AGC. Mantenha fora do vermelho: cerca de -30 a -10 dBFS é bom.
+The audio level sent to the rig while transmitting (the Level slider). The rig's own ALC and power meters are what count.	O nível de áudio enviado ao rádio durante a transmissão (o controle Nível). Valem os medidores de ALC e potência do próprio rádio.
+Logged	Registrado
+Answer this CQ	Responder a este CQ
+Call this station	Chamar esta estação
+Set my TX frequency here	Definir minha frequência de TX aqui
+QSOs with this call in the log	QSOs com este indicativo no registro
+Worked before:	Já trabalhado:
+Split: they listen on	Split: eles ouvem em
+Set the rig's split	Definir o split do rádio
+Split off	Split desligado
+Pick a station in the list, or call CQ	Escolha uma estação na lista, ou chame CQ
+Not armed: nothing will be sent	Não armado: nada será enviado
+free text or a macro	texto livre ou uma macro
+Send next	Enviar a seguir
+Cancel the chosen message	Cancelar a mensagem escolhida
+Delete this macro	Excluir esta macro
+Keep as a macro	Guardar como macro
+Contest	Concurso
+Last logged:	Último registrado:
+Open the log	Abrir o registro
+no text yet	ainda sem texto
+Change dB	Variação em dB
+Sudden change	Mudança súbita
+out of span	fora do intervalo
+level, one value per minute (right = now)	nível, um valor por minuto (direita = agora)
+the history starts after the first minute	o histórico começa após o primeiro minuto
+sudden changes	mudanças súbitas
+A step of more than the threshold within ten minutes on a station that is clearly present is marked. Sunrise and sunset along the path also change a signal (slowly); check a mark against the GOES X-ray flux before calling it a flare.	Um salto maior que o limite em dez minutos numa estação claramente presente é marcado. Nascer e pôr do sol ao longo do caminho também mudam um sinal (devagar); confira uma marca com o fluxo de raios X do GOES antes de chamá-la de explosão solar.
+noise power	potência de ruído
+sidereal time	tempo sideral
+absorption	absorção
+quiet-day curve	curva de dia calmo
+interference rejected	interferência rejeitada
+Absorption, one value per minute (right = now)	Absorção, um valor por minuto (direita = agora)
+Noise power, one value per minute	Potência de ruído, um valor por minuto
+Needs a receiver whose gain does not change (turn off automatic gain), an antenna that looks straight up, and a clean frequency near 30 MHz. A gain change looks like absorption.	Precisa de um receptor cujo ganho não mude (desligue o ganho automático), de uma antena apontada para cima e de uma frequência limpa perto de 30 MHz. Uma mudança de ganho parece absorção.
+observed	observado
+best S/N	melhor S/N
+detected	detectado
+not detected: needs 7	não detectado: precisa de 7
+period, DM	período, DM
+Folded profile (one pulse period)	Perfil dobrado (um período de pulso)
+S/N against dispersion measure	S/N contra medida de dispersão
