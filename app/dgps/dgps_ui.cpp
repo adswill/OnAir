@@ -3,7 +3,11 @@
 
 // DGPS beacon screens: the station ID, bit rate, carrier offset, level, message counts, the decoded messages (corrections, reference station position, almanac, text).
 #include "app.h"
+#include "dect2/common/time_fmt.h"
 #include "dect2/dgps/dgps_engine.h"
+#include "dect2/dgps/dgps_scan.h"
+#include "state/results_export.h"
+#include <ctime>
 #include "../adsb/adsb_map.h"
 #include "ui/kit/theme_tokens.h"
 #include "ui/ui_common.h"
@@ -92,14 +96,76 @@ std::string typesText(const dect2::DgpsTelemetry& t) {
     return s;
 }
 
+// the band scan: steps the radio across the channel plan, one dwell per channel, and keeps one row per station heard
+struct ScanState { bool on = false, tuned = false; int step = 0; double dwellStart = 0; uint64_t blocksAtStart = 0; std::vector<dect2::dgps::scan::Heard> heard; std::string note; } SC;
+
+void scanTick(App& a, const dect2::DgpsTelemetry& t) {
+    namespace sc = dect2::dgps::scan;
+    if (!SC.on) return;
+    if (!live(a)) { SC.on = false; return; }
+    const sc::Plan p;
+    const double now = ImGui::GetTime();
+    if (SC.tuned) {
+        if (t.blocksOk > SC.blocksAtStart)
+            sc::noteHeard(SC.heard, t.stationId, sc::beaconKhz(sc::channelKhz(p, SC.step), t.cfoHz), (float)t.levelDb, (int)t.bitRate, (long long)std::time(nullptr));
+        if (!sc::dwellDone(SC.dwellStart, now, p.dwellSec)) return;
+        SC.step = sc::nextStep(SC.step, sc::stepCount(p));
+    }
+    const double khz = sc::channelKhz(p, SC.step);
+    a.freqMhz = khz / 1000.0;
+    a.tune.centerHz = khz * 1000.0 + dect2::dgpsTuning().tuneOffsetHz;   // the radio sits the mode's tune offset above the beacon
+    a.engine.retune(a.tune);   // no reset: the list stays
+    SC.tuned = true; SC.dwellStart = now; SC.blocksAtStart = t.blocksOk;
+}
+
+void scanView(App&) {
+    namespace sc = dect2::dgps::scan;
+    const sc::Plan p;
+    if (ImGui::SmallButton(SC.on ? tr("Stop scan") : tr("Scan band"))) {
+        SC.on = !SC.on;
+        if (SC.on) { SC.tuned = false; SC.step = 0; }
+    }
+    ImGui::SameLine();
+    helpHint(tr("283.5 - 325 kHz, 0.5 kHz steps"), tr("About 6 s on each channel, so a whole frame fits. Every station heard is listed once with its strongest frequency; Stop keeps the list."));
+    if (SC.on && SC.tuned) {
+        char b[96]; snprintf(b, sizeof b, "%s %.1f kHz", tr("listening on"), sc::channelKhz(p, SC.step));
+        ImGui::TextDisabled("%s", b);
+    }
+    if (SC.heard.empty()) {
+        ImGui::TextDisabled("%s", tr("no stations heard yet"));
+    } else if (ImGui::BeginTable("dgscan", 5, ImGuiTableFlags_Borders | ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit)) {
+        ImGui::TableSetupColumn(tr("Station ID")); ImGui::TableSetupColumn(tr("Frequency")); ImGui::TableSetupColumn(tr("Level"));
+        ImGui::TableSetupColumn(tr("Bit rate")); ImGui::TableSetupColumn(tr("Last heard"));
+        ImGui::TableHeadersRow();
+        for (const sc::Heard& h : SC.heard) {
+            ImGui::TableNextRow();
+            ImGui::TableNextColumn(); ImGui::Text("%d", h.stationId);
+            ImGui::TableNextColumn(); ImGui::Text("%.1f kHz", h.khz);
+            ImGui::TableNextColumn(); ImGui::Text("%.0f dBFS", h.levelDb);
+            ImGui::TableNextColumn(); ImGui::Text("%d bit/s", h.bitRate);
+            ImGui::TableNextColumn(); ImGui::Text("%s", dect2::timefmt::clock(h.lastUnix).c_str());
+        }
+        ImGui::EndTable();
+    }
+    resexp::Table x;
+    x.cols = {"station_id", "frequency_khz", "level_dbfs", "bit_rate", "hits", "time"};
+    for (const sc::Heard& h : SC.heard)
+        x.add({std::to_string(h.stationId), resexp::num(h.khz, 1), resexp::num(h.levelDb, 0), std::to_string(h.bitRate), std::to_string(h.hits),
+               dect2::timefmt::showUtc(h.lastUnix)}, (double)h.lastUnix);
+    resexp::saveButton(x, "dgpsscan", SC.note, "svdgpsscan");
+    if (!SC.note.empty()) { ImGui::SameLine(); ImGui::TextDisabled("%s", SC.note.c_str()); }
+}
+
 void tab(App& a) {
+    scanTick(a, a.rx.dgps);
     if (!live(a)) {
         ImGui::TextDisabled("%s", a.engine.running() ? "starting" : "tune to about 300 kHz (283.5 - 325 kHz) and start the receiver");
         return;
     }
     const dect2::DgpsTelemetry& t = a.rx.dgps;
-    subNav("dgpsv", M.view, {"Messages", "Map"});
+    subNav("dgpsv", M.view, {"Messages", "Map", "Scan"});
     if (M.view == 1) { mapView(a, t); return; }
+    if (M.view == 2) { scanView(a); return; }
     ImGui::Text("DGPS beacon: MSK at %.0f bit/s, RTCM SC-104 messages", t.dataValid ? t.bitRate : 200.0);
     ImGui::Spacing();
     if (t.dataValid) ImGui::Text("Station ID: %d", t.stationId);
