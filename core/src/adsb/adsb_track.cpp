@@ -235,6 +235,7 @@ bool AdsbTracker::learnModeS(const AdsbRaw& raw, int df, int len, uint32_t icao,
     }
     auto& h = cand_[icao].hits;
     while (!h.empty() && now - h.front().t > 30.0) h.erase(h.begin());
+    if (!h.empty() && now - h.back().t < 1.0) return false;               // radar replies come seconds apart; a burst of near copies is one event (or damage), not three
     for (const CandHit& p : h) {                                          // inconsistent with an earlier reply: start again from this one
         const double dt = std::max(0.0, now - p.t);
         bool bad = std::fabs(raw.levelDbfs - p.level) > kReplyLevelDb;
