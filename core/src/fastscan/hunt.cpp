@@ -170,7 +170,7 @@ Proof proveSync(const HuntTarget& t, const cf32* iq, size_t n, double rate, doub
                     if (dist > 2 && (dist + 1) % sp.period <= 2) { h = std::max(h, 2); }
                     else if (dist > 2 && dist % sp.period <= 1) { h = std::max(h, 2); }
                 }
-            if (!hits.empty() && best >= 0.97) h = std::max(h, sp.minHits);   // one very clean sync
+            if (!hits.empty() && best >= 0.95) h = std::max(h, sp.minHits);   // one very clean sync
         }
         bestHits = std::max(bestHits, h);
     }
@@ -222,7 +222,7 @@ Proof proveAm(const HuntTarget& t, const cf32* iq, size_t n, double rate, double
     const int d = std::max(1, (int)(rate / 48000.0));
     const double rOut = rate / d;
     auto z = channel(iq, n, rate, offHz, d);
-    if (z.size() < 2048) { pr.what = "too few samples"; return pr; }
+    if (z.size() < 1024) { pr.what = "too few samples"; return pr; }
     size_t N = 1;
     while (N * 2 <= z.size() && N < 8192) N *= 2;
     std::vector<cd> a(N);
@@ -380,21 +380,30 @@ bool Hunter::run(sweep::SweepSource& src, const std::atomic<bool>* cancel, HuntL
                 if (keep.size() >= 4) break;
             }
             if (keep.empty()) continue;
-            std::vector<cf32> proof(nProof);
-            if (src.capture(proof.data(), nProof) < nProof) { err = "the source ended"; return false; }
-            clock += (double)nProof / rate;
-            PreRoll ring(nLook + nProof);
-            ring.push(look.data(), look.size());
-            ring.push(proof.data(), proof.size());
-            for (const auto& c : keep) {
-                st_.candidates++;
-                const Proof pr = proveTarget(*t, proof.data(), proof.size(), rate, c.offHz);
-                if (pr.ok) {
+            // stage 2 runs on what is already captured (the look counts) and is retried after every short chunk: lock at the first chunk that proves
+            std::vector<cf32> proof = look;
+            const size_t nChunk = std::max<size_t>((size_t)(0.025 * rate), 4096);
+            const size_t nMax = nLook + nProof;
+            bool locked = false;
+            while (!locked) {
+                const size_t take = std::min(nChunk, nMax > proof.size() ? nMax - proof.size() : (size_t)0);
+                if (take == 0) break;
+                const size_t at = proof.size();
+                proof.resize(at + take);
+                if (src.capture(proof.data() + at, take) < take) { err = "the source ended"; return false; }
+                clock += (double)take / rate;
+                for (size_t ci = 0; ci < keep.size() && !locked; ci++) {
+                    const auto& c = keep[ci];
+                    const Proof pr = proveTarget(*t, proof.data(), proof.size(), rate, c.offHz);
+                    if (!pr.ok) continue;
                     double off = c.offHz, bestE = channelEnergy(proof.data(), proof.size(), rate, off, su_.channelHz);
                     for (double dOff : {-su_.channelHz, su_.channelHz}) {
                         const double e = channelEnergy(proof.data(), proof.size(), rate, c.offHz + dOff, su_.channelHz);
                         if (e > bestE) { bestE = e; off = c.offHz + dOff; }
                     }
+                    PreRoll ring(proof.size());
+                    ring.push(proof.data(), proof.size());
+                    st_.candidates++;
                     lock.locked = true;
                     lock.freqHz = centre + off;
                     lock.mode = t->id;
@@ -402,8 +411,12 @@ bool Hunter::run(sweep::SweepSource& src, const std::atomic<bool>* cancel, HuntL
                     lock.rateHz = rate;
                     lock.offHz = off;
                     st_.elapsedSec = st_.lockLatencySec = clock;
-                    return true;
+                    locked = true;
                 }
+            }
+            if (locked) return true;
+            for (const auto& c : keep) {
+                st_.candidates++;
                 st_.falseCandidates++;
                 const long key = (long)std::lround((centre + c.offHz) / su_.channelHz);
                 if (++fails[key] == cfg_.learnAfter) st_.learned++;
