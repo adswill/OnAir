@@ -455,7 +455,12 @@ bool ServerHost::stop(std::string&) {
     return true;
 }
 
-bool ServerHost::setMode(int family, const std::string& sub, std::string& err) {
+bool ServerHost::setMode(int family, const std::string& sub, std::string& err) { return setModeImpl(family, sub, err, false); }
+
+// A visitor's mode change keeps the owner's centre: the mode's default frequency is not applied, so the hardware is not retuned.
+bool ServerHost::setModeKeepCentre(int family, const std::string& sub, std::string& err) { return setModeImpl(family, sub, err, true); }
+
+bool ServerHost::setModeImpl(int family, const std::string& sub, std::string& err, bool keepCentre) {
     std::lock_guard<std::mutex> lk(mu_);
     int found = -1;
     for (size_t i = 0; i < modes_.size() && found < 0; i++) if (modes_[i].family == family && (sub.empty() ? modes_[i].sub.empty() : modes_[i].sub == sub)) found = (int)i;
@@ -464,7 +469,7 @@ bool ServerHost::setMode(int family, const std::string& sub, std::string& err) {
     const bool was = e_.running();
     stopLocked();
     modeIdx_ = found;
-    freqHz_ = modes_[(size_t)found].defMhz * 1e6;
+    if (!keepCentre) freqHz_ = modes_[(size_t)found].defMhz * 1e6;
     saveState();
     if (was && wantRun_) { const bool ok = startLocked(err); err_ = ok ? std::string() : err; return ok; }   // the browser does not make the user stop first
     return true;

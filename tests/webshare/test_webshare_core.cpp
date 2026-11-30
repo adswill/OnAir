@@ -373,6 +373,10 @@ static void testListeners() {
     CHK(locationText(54.6872, 25.2797, 1) == "54.7,25.3" && locationText(0, 0, 1).empty());
     ShareSettings dflt; const std::string cd = buildServerConf(dflt, resolvePlan(dflt, tr), 8073, 8765, "", "token01234567890123456789");
     CHK(cd.find("web_relay=1") != std::string::npos && cd.find("web_allow_tx") == std::string::npos && cd.find("web_control") == std::string::npos && cd.find("web_password") == std::string::npos);
+    // a link from the internet always confines listeners to the shared span, even with limit_to_range off; a LAN link leaves it to the owner
+    CHK(cd.find("web_allow_range=") != std::string::npos && cd.find("web_allow_range=" + rangeSpecMHz(resolvePlan(dflt, tr).loHz, resolvePlan(dflt, tr).hiHz) + "MHz") != std::string::npos);
+    ShareSettings lan0; lan0.link = "lan"; lan0.limitToRange = false;
+    CHK(buildServerConf(lan0, resolvePlan(lan0, tr), 8073, 8765, "", "").find("web_allow_range=") == std::string::npos);
 }
 
 // 4.9: internet listeners get no password wall (the listener page at "/", the app at /app/ watch-only), and the share lists the radio in the same click

@@ -424,7 +424,8 @@ std::string buildServerConf(const ShareSettings& s, const Plan& plan, int port, 
     }
     c << "web_decoders_off=" << off << "\n";
     if (s.legalAck) c << "web_legal_ack=" << onair_web::kLegalNoticeVersion << "\nweb_decoders_on=" << on << "\n";
-    if (s.limitToRange && s.allowRanges.empty()) c << "web_allow_range=" << rangeSpecMHz(plan.loHz, plan.hiHz) << "MHz\n";
+    // the shared span is always the listeners' range on the internet (a visitor may not tune outside it); on a LAN link the owner decides
+    if (s.allowRanges.empty() && (s.limitToRange || s.link != "lan")) c << "web_allow_range=" << rangeSpecMHz(plan.loHz, plan.hiHz) << "MHz\n";
     return c.str();
 }
 
