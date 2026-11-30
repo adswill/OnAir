@@ -48,4 +48,42 @@ export class ReportStore {
     );
     return { created: !existing };
   }
+
+  // Counts one mode's reports. Only accounts whose GitHub account is older than 30 days count; younger ones (and reports
+  // whose account row is unknown) are "pending". accounts = counted accounts (works + fails).
+  counts(modeId, nowSec) {
+    const cutoff = nowSec - 30 * 24 * 3600;
+    const out = { works: 0, fails: 0, accounts: 0, pending: 0 };
+    const rows = this.sql.exec(
+      `SELECT r.verdict AS verdict, (u.gh_created IS NOT NULL AND u.gh_created <= ?) AS aged, COUNT(*) AS n
+       FROM rp_reports r LEFT JOIN rp_users u ON u.uid = r.uid
+       WHERE r.mode_id = ? GROUP BY r.verdict, aged`,
+      cutoff, modeId,
+    ).toArray();
+    for (const r of rows) {
+      if (!r.aged) { out.pending += r.n; continue; }
+      out[r.verdict === "works" ? "works" : "fails"] += r.n;
+      out.accounts += r.n;
+    }
+    return out;
+  }
+
+  // The most recent reports for one mode, newest first. The login is returned only when the account chose to show it.
+  notes(modeId, limit) {
+    return this.sql.exec(
+      `SELECT r.verdict AS verdict, r.radio AS radio, r.version AS version, r.country AS country, r.note AS note,
+         r.updated_at AS updated_at, r.show_name AS show_name, u.login AS login
+       FROM rp_reports r LEFT JOIN rp_users u ON u.uid = r.uid
+       WHERE r.mode_id = ? ORDER BY r.updated_at DESC LIMIT ?`,
+      modeId, limit,
+    ).toArray().map((r) => ({
+      verdict: r.verdict,
+      radio: r.radio,
+      version: r.version,
+      country: r.country,
+      note: r.note,
+      updated_at: r.updated_at,
+      login: r.show_name ? (r.login ?? null) : null,
+    }));
+  }
 }
