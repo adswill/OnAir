@@ -8,6 +8,7 @@
 #include "dect2/avroad/avroad_vehicles.h"
 #include "dect2/avroad/avroad_proto.h"
 #include "../adsb/adsb_map.h"
+#include "gfx/plot.h"
 #include <cstdio>
 #include <string>
 
@@ -61,11 +62,27 @@ void vehicleMap(const AvRoadTelemetry& t) {
     adsbmap::legend(size.x, tr("%d vehicles"), (int)shown.size());
 }
 
+// Weather radar: the peak level of each of the last sweeps against time; each volume start is a vertical line.
+void sweepPeakPlot(const AvRoadTelemetry& t) {
+    if (t.sweeps.size() < 2) return;
+    std::vector<double> xs, ys, starts;
+    for (const auto& s : t.sweeps) { xs.push_back(s.timeSec); ys.push_back(s.peakDb); if (s.newVolume) starts.push_back(s.timeSec); }
+    ImGui::TextDisabled("%s", tr("Sweep peak"));
+    if (plt::BeginPlot("##sweeppeak", ImVec2(-1, 150 * gUi), plt::Flags_NoLegend)) {
+        plt::SetupAxes(tr("time (s)"), tr("peak (dB)"), plt::AxisFlags_AutoFit, plt::AxisFlags_AutoFit);
+        plt::Spec sp; sp.LineColor = pal::accent(1.f); sp.LineWeight = 1.5f; sp.Marker = plt::Marker_Circle; sp.MarkerSize = 3.f;
+        plt::PlotLine("Sweep peak", xs.data(), ys.data(), (int)xs.size(), sp);
+        if (!starts.empty()) { plt::Spec vs; vs.LineColor = pal::accent(0.5f); vs.Flags = plt::InfLines_Vertical; plt::PlotInfLines("volume start", starts.data(), (int)starts.size(), vs); }
+        plt::EndPlot();
+    }
+}
+
 template <int V> void tab(App& a) {
     if (!live<V>(a)) { ImGui::TextDisabled("%s", tr(a.engine.running() ? "starting" : "stopped")); return; }
     const AvRoadTelemetry& t = a.rx.avroad;
     ImGui::PushFont(a.mono, 0); ImGui::TextUnformatted(t.headline.c_str()); ImGui::PopFont();
     if constexpr (V == 7) vehicleMap(t);
+    if constexpr (V == 11) sweepPeakPlot(t);
     if (t.rows.empty()) { ImGui::TextDisabled("%s", tr("nothing decoded yet")); return; }
     if (ImGui::BeginTable("##avr", 5, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_Resizable, ImVec2(0, ImGui::GetContentRegionAvail().y))) {
         ImGui::TableSetupColumn(tr("Time")); ImGui::TableSetupColumn(tr("Kind")); ImGui::TableSetupColumn(tr("ID")); ImGui::TableSetupColumn(tr("Decoded"), ImGuiTableColumnFlags_WidthStretch); ImGui::TableSetupColumn(tr("Position"));

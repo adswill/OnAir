@@ -3,6 +3,7 @@
 
 // Detection only: pulse radars (marine and weather) by their pulses and the beam passing the receiver; OFDM systems (LDACS, AeroMACS, C-V2X) by the cyclic prefix.
 #include "avroad_int.h"
+#include "dect2/avroad/radar_sweeps.h"
 #include <algorithm>
 #include <cstring>
 #include <deque>
@@ -22,7 +23,7 @@ public:
     bool configure(double fs) override { fs_ = fs; bucket_ = (int64_t)(fs * 0.002); reset(); return true; }
     void reset() override {
         n_ = 0; noise_ = 0; inPulse_ = false; lastStart_ = -1; bucketAt_ = 0; bucketPeak_ = 0;
-        buckets_.clear(); crossings_.clear(); inCross_ = false; prevSweepLevel_ = 0; sweeps_ = 0; volumes_ = 0; volSweeps_ = 0; sweepN_ = 0; pris_.clear(); widths_.clear();
+        buckets_.clear(); crossings_.clear(); inCross_ = false; series_.clear(); sweeps_ = 0; volumes_ = 0; volSweeps_ = 0; sweepN_ = 0; pris_.clear(); widths_.clear();
     }
     void feed(const cf32* x, size_t n) override {
         for (size_t i = 0; i < n; i++) {
@@ -49,6 +50,7 @@ public:
         t.facts.push_back({"beamwidth", beamDeg_ > 0 ? fmt("%.1f deg (from the crossing width and the rotation)", beamDeg_) : std::string("-")});
         t.facts.push_back({"crossings", fmt("%zu", crossings_.size())});
         if (weather_) t.facts.push_back({"scan pattern", fmt("%d sweeps in this volume, %d volumes, last volume %.0f s", volSweeps_, volumes_, lastVolumeSec_)});
+        if (weather_) t.sweeps.assign(series_.sweeps().begin(), series_.sweeps().end());
         t.facts.push_back({"bearing", "needs direction finding (two coherent channels); one antenna only gives the rotation"});
     }
 private:
@@ -120,21 +122,19 @@ private:
         const Cross& c = crossings_.back();
         if (weather_) {
             sweepN_++;
-            bool newVol = prevSweepLevel_ != 0 && c.peakDb - prevSweepLevel_ > kNewVolumeDb;
+            const bool newVol = series_.push(c.t, c.peakDb);
             if (newVol) { volumes_++; lastVolumeSec_ = (float)(c.t - volumeStart_); volumeStart_ = c.t; volSweeps_ = 0; sweepN_ = 1; }
             volSweeps_++;
-            prevSweepLevel_ = c.peakDb;
             out->row("Sweep", fmt("%d", sweepN_), fmt("period %.2f s, %s, pulse %.2f us, peak %.1f dB%s", m, prfText_.c_str(), widthNow_, c.peakDb, newVol ? ", new volume" : ""), c.peakDb);
         } else if (prev <= 0 || std::fabs(prev - m) > 0.05f * m || c.t - lastRow_ > 30) {
             lastRow_ = c.t;
             out->row("Radar", fmt("%.0f Hz", prfNow_), fmt("%.1f rpm, %s, pulse %.2f us, beamwidth %.1f deg", 60 / m, prfText_.c_str(), widthNow_, beamDeg_), c.peakDb);
         }
     }
-    static constexpr float kNewVolumeDb = 2.5f;
     bool weather_;
     double fs_ = 0;
     int64_t bucket_ = 0, n_ = 0, bucketAt_ = 0, pStart_ = 0, lastStart_ = -1;
-    float noise_ = 0, pPeak_ = 0, bucketPeak_ = 0, widthNow_ = 0, prfNow_ = 0, beamDeg_ = 0, lastRotation_ = 0, prevSweepLevel_ = 0, lastVolumeSec_ = 0;
+    float noise_ = 0, pPeak_ = 0, bucketPeak_ = 0, widthNow_ = 0, prfNow_ = 0, beamDeg_ = 0, lastRotation_ = 0, lastVolumeSec_ = 0;
     bool inPulse_ = false, inCross_ = false;
     std::deque<std::pair<double, float>> buckets_;
     double ct_ = 0, cFrom_ = 0, ct2_ = 0, lastRow_ = -1e9, volumeStart_ = 0; float cw_ = 0, cp_ = 0; int gap_ = 0;
@@ -142,6 +142,7 @@ private:
     std::deque<float> pris_, widths_;
     std::string prfText_;
     int sweeps_ = 0, volumes_ = 0, volSweeps_ = 0, sweepN_ = 0;
+    SweepSeries series_;             // weather: the peak of each sweep, for the sweep-peak chart
     uint64_t pulses_ = 0;
 };
 
