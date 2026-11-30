@@ -6683,3 +6683,153 @@ Unlock	Sblocca
 Name##k	Nome##k
 Protocol##k	Protocollo##k
 Algorithm##k	Algoritmo##k
+Hytera privacy is not an ETSI standard: the method follows the open-source DSD-FME. Enter your own key. It is checked against DSD-FME's algorithm only, not yet against a live Hytera call, and the DMR receiver does not apply it to live audio yet.	La privacy Hytera non è uno standard ETSI: il metodo segue il progetto open source DSD-FME. Inserisci la tua chiave. Viene verificata solo con l'algoritmo di DSD-FME, non ancora con una chiamata Hytera reale, e il ricevitore DMR non la applica ancora all'audio in diretta.
+Key (hex)	Chiave (esadecimale)
+Reveal##keyform	Mostra##keyform
+Use this key for calls with (optional)	Usa questa chiave per le chiamate con (facoltativo)
+Leave blank to match any. A call that carries a key id uses only the keys with that id.	Lascia vuoto per accettare qualsiasi chiamata. Una chiamata che riporta un ID chiave usa solo le chiavi con quell'ID.
+Key id##k	ID chiave##k
+Algorithm id (e.g. 0x84)##k	ID algoritmo (ad es. 0x84)##k
+Talkgroup##k	Talkgroup##k
+Unit / radio id##k	ID unità / radio##k
+NAC (P25)##k	NAC (P25)##k
+Colour code (DMR)##k	Codice colore (DMR)##k
+Enabled##keyform	Attiva##keyform
+Save key	Salva chiave
+Delete the key	Elimina la chiave
+This cannot be undone.	Non è possibile annullare l'operazione.
+Delete ALL voice keys?	Eliminare TUTTE le chiavi vocali?
+Every key is removed from this computer. Export them first if you want a copy.	Ogni chiave viene rimossa da questo computer. Esportale prima se vuoi una copia.
+Delete all keys	Elimina tutte le chiavi
+This is an OnAir export locked with a passphrase. Type it to see what is inside.	Questa è un'esportazione di OnAir protetta da una frase d'accesso. Digitala per vedere il contenuto.
+to import	da importare
+already there	già presenti
+problems	problemi
+Keys are shown masked. Nothing is imported until you press Import.	Le chiavi sono mostrate mascherate. Non viene importato nulla finché non premi Importa.
+No keys found in that file. Columns: name,protocol,algorithm,key,keyid,algid,talkgroup,unit,nac,cc,enabled	Nessuna chiave trovata in quel file. Colonne: name,protocol,algorithm,key,keyid,algid,talkgroup,unit,nac,cc,enabled
+Import	Importa
+Set a passphrase first.	Imposta prima una frase d'accesso.
+Locked with a passphrase (.oavk)	Bloccato con una frase d'accesso (.oavk)
+Plain text CSV (not protected)	CSV di testo semplice (non protetto)
+Passphrase (8 or more characters)	Frase d'accesso (almeno 8 caratteri)
+Algorithm	Algoritmo
+Key id	ID chiave
+Talkgroup / ID / NAC / CC	Talkgroup / ID / NAC / CC
+Key	Chiave
+Hide	Nascondi
+Reveal	Mostra
+Voice keys	Chiavi vocali
+protected by a passphrase	protetto da una frase d'accesso
+protected by the 	protetto dal 
+If you reset or wiped the keychain, the old key file cannot be opened any more. You can move it aside (it is kept as keys.oavk.discarded) and start a new store.	Se hai reimpostato o cancellato il portachiavi, il vecchio file delle chiavi non può più essere aperto. Puoi spostarlo da parte (viene conservato come keys.oavk.discarded) e avviare un nuovo archivio.
+Move the old key file aside	Sposta da parte il vecchio file delle chiavi
+OnAir decrypts a call only with a key you add here. A call that names a key id uses only keys with that id; a call that does not is tried against your enabled keys for its protocol, in this order. OnAir never searches for a key.	OnAir decifra una chiamata solo con una chiave che aggiungi qui. Una chiamata che indica un ID chiave usa solo le chiavi con quell'ID; una chiamata che non lo indica viene provata con le tue chiavi attive per il suo protocollo, in quest'ordine. OnAir non cerca mai una chiave.
+Choose a passphrase	Scegli una frase d'accesso
+This system has no keychain OnAir can use, so your keys are locked with a passphrase you type each time OnAir starts. If you forget it the keys cannot be recovered.	Questo sistema non ha un portachiavi utilizzabile da OnAir, quindi le tue chiavi sono bloccate con una frase d'accesso che digiti ad ogni avvio di OnAir. Se la dimentichi, le chiavi non potranno essere recuperate.
+Set passphrase	Imposta frase d'accesso
+Add key...	Aggiungi chiave...
+Lock now	Blocca ora
+Remove the keys from memory. Nothing is decrypted until you unlock them again.	Rimuove le chiavi dalla memoria. Non viene decifrato nulla finché non le sblocchi di nuovo.
+Check keys...	Verifica chiavi...
+Voice keys...	Chiavi vocali...
+Encrypted calls are decrypted only with a key you add yourself.	Le chiamate cifrate vengono decifrate solo con una chiave che aggiungi tu.
+Network time: %s	Ora di rete: %s
+Locomotive code: %s, serial: %s	Codice locomotiva: %s, seriale: %s
+Cab end (raw): %s	Estremità cabina (grezzo): %s
+Auto tries every channel width. The 1523 kHz width needs a sample rate of 2 Msps or more.	Auto prova ogni larghezza di canale. La larghezza di 1523 kHz richiede una frequenza di campionamento di 2 Msps o più.
+Hop pattern	Schema di salto
+Counter	Contatore
+Your name on the map (optional)	Il tuo nome sulla mappa (facoltativo)
+empty = anonymous	vuoto = anonimo
+This is what will be sent: name = %s	Questo è ciò che verrà inviato: nome = %s
+(none, anonymous)	(nessuno, anonimo)
+Use 2 to 24 characters.	Usa da 2 a 24 caratteri.
+Use only letters, digits, spaces and _ - . in the name.	Nel nome usa solo lettere, cifre, spazi e _ - .
+The name cannot be a web address or e-mail address.	Il nome non può essere un indirizzo web o e-mail.
+That name is not allowed. Please choose another.	Questo nome non è consentito. Scegline un altro.
+This name is public. It is shown on every icon you were the last to hear, and people can search for it on the map. Leave it empty to stay anonymous.	Questo nome è pubblico. Viene mostrato su ogni icona che sei stato l'ultimo a ricevere, e le persone possono cercarlo sulla mappa. Lascialo vuoto per restare anonimo.
+Use this name	Usa questo nome
+Stay anonymous	Resta anonimo
+Sending as: %s	Invio come: %s
+Your name on the map: anonymous	Il tuo nome sulla mappa: anonimo
+Your name on the map:	Il tuo nome sulla mappa:
+Optional and public: a name shown on the icons you were the last to hear. Empty = anonymous.	Facoltativo e pubblico: un nome mostrato sulle icone che sei stato l'ultimo a ricevere. Vuoto = anonimo.
+Share ham contacts on the map	Condividi i contatti radioamatoriali sulla mappa
+Decoded FT8, FT4 and WSPR contacts and the QSOs you log: the callsigns, the mode, the band and the time, drawn at the centre of each station's locator square. Off until you choose it.	I contatti FT8, FT4 e WSPR decodificati e i QSO che registri: i nominativi, la modalità, la banda e l'ora, disegnati al centro del riquadro locatore di ogni stazione. Disattivato finché non lo scegli.
+Ham contacts: use 6-character locators (about 5 x 2.5 km)	Contatti radioamatoriali: usa locatori a 6 caratteri (circa 5 x 2,5 km)
+By default a contact is drawn at the centre of its 4-character square (about 110 x 55 km). This draws it at the centre of the 6-character square instead. Your own position is never sent more precisely than your locator.	Per impostazione predefinita un contatto è disegnato al centro del suo riquadro a 4 caratteri (circa 110 x 55 km). Questa opzione lo disegna invece al centro del riquadro a 6 caratteri. La tua posizione non viene mai inviata con più precisione del tuo locatore.
+When this is on, the amateur radio contacts you decode (FT8, FT4, WSPR) and the QSOs you log are sent to map.on-air.dev for the public map: the callsigns of both stations, the mode, the band and frequency, the time, and where each station is as the centre of its locator square (4 characters, about 110 x 55 km, unless you choose 6). Your own station is drawn at your locator square, never at an exact location. Logbook notes, signal reports, your QRZ or other account details and your receiver location are not sent. Callsigns are public information, but this is your choice: it needs "Send data to map server" to be on as well, repeats are sent once, and you can turn it off at any time in the Server menu.	Quando è attivo, i contatti radioamatoriali che decodifichi (FT8, FT4, WSPR) e i QSO che registri vengono inviati a map.on-air.dev per la mappa pubblica: i nominativi di entrambe le stazioni, la modalità, la banda e la frequenza, l'ora e la posizione di ogni stazione come centro del suo riquadro locatore (4 caratteri, circa 110 x 55 km, a meno che tu scelga 6). La tua stazione è disegnata sul tuo riquadro locatore, mai in una posizione esatta. Non vengono inviate le note del registro, i rapporti di segnale, i dati del tuo account QRZ o altri e la posizione del ricevitore. I nominativi sono informazioni pubbliche, ma la scelta è tua: richiede anche "Invia dati al server della mappa" attivo, le ripetizioni vengono inviate una volta sola, e puoi disattivarlo in qualsiasi momento nel menu Server.
+Share ham contacts	Condividi contatti radioamatoriali
+When this is on, positions decoded from the signals you receive are sent to map.on-air.dev so they can appear on the public map. Catalogue satellite orbits, your receiver location, drone operator locations, privacy-flagged FLARM aircraft, and the built-in test signal are not sent. Your name is not sent unless you choose to type one under Server > Your name on the map; if you do, it is public, shown on the icons you were the last to hear, and searchable. You can turn this off at any time from Server.	Quando è attivo, le posizioni decodificate dai segnali che ricevi vengono inviate a map.on-air.dev per poter apparire sulla mappa pubblica. Non vengono inviate le orbite satellitari di catalogo, la posizione del ricevitore, le posizioni degli operatori di droni, gli aerei FLARM con flag di privacy e il segnale di prova integrato. Il tuo nome non viene inviato a meno che tu non scelga di digitarne uno in Server > Il tuo nome sulla mappa; in tal caso è pubblico, mostrato sulle icone che sei stato l'ultimo a ricevere, e ricercabile. Puoi disattivarlo in qualsiasi momento da Server.
+Send positions	Invia posizioni
+No, do not ask again	No, non chiedere più
+Connecting to server…	Connessione al server…
+Retrying connecting with server	Nuovo tentativo di connessione al server
+Map sharing paused while transmitting	Condivisione della mappa in pausa durante la trasmissione
+Send data to map server	Invia dati al server della mappa
+The map is at map.on-air.dev	La mappa è su map.on-air.dev
+Send decoded positions to the public map	Invia le posizioni decodificate alla mappa pubblica
+connecting	connessione
+retrying	nuovo tentativo
+Point antenna rotator	Punta il rotore dell'antenna
+From me:	Da me:
+My location not set - click to set it	Posizione non impostata - clicca per impostarla
+Settings > Location: the position shown on every map, with the distance to what you receive.	Impostazioni > Posizione: la posizione mostrata su ogni mappa, con la distanza da ciò che ricevi.
+Pointer:	Puntatore:
+Remove the plotted aircraft, ground stations and lines from the map (the decoded lists are emptied too).	Rimuove dalla mappa gli aerei, le stazioni a terra e le linee tracciate (anche gli elenchi decodificati vengono svuotati).
+Weather picture	Immagine meteo
+The Meteor-M or GOES picture being received, placed on the map from the satellite's orbit	L'immagine Meteor-M o GOES in ricezione, posizionata sulla mappa dall'orbita del satellite
+opacity %.2f	opacità %.2f
+Export GeoTIFF + KML	Esporta GeoTIFF + KML
+Writes the picture as a GeoTIFF (EPSG:4326), a KML ground overlay and the PNG into <data folder>/weather-overlay	Scrive l'immagine come GeoTIFF (EPSG:4326), un overlay a terra KML e il PNG in <cartella dati>/weather-overlay
+Advanced##wxadv	Avanzate##wxadv
+swath km	ampiezza km
+clock shift s	spostamento orologio s
+mirror left/right	specchia sinistra/destra
+longitude E	longitudine E
+disk width %	larghezza disco %
+No sea distress incident. A DSC distress alert, an AIS-SART, MOB or EPIRB-AIS opens one; AIS positions, NAVTEX and ships nearby join it by themselves.	Nessun incidente di soccorso in mare. Un allarme di soccorso DSC, un AIS-SART, MOB o EPIRB-AIS ne apre uno; posizioni AIS, NAVTEX e navi vicine vi si aggiungono da sole.
+Closed incident	Incidente chiuso
+INCIDENT	INCIDENTE
+From you	Da te
+Set the receiver position (Settings) to see distance and bearing.	Imposta la posizione del ricevitore (Impostazioni) per vedere distanza e rilevamento.
+No position yet: neither the call nor AIS gave one.	Nessuna posizione ancora: né la chiamata né l'AIS ne hanno fornita una.
+DSC and AIS positions differ by	Le posizioni DSC e AIS differiscono di
+AIS age	Età AIS
+Nature	Natura
+DSC calls	Chiamate DSC
+relays	ripetitori
+acknowledged by	confermato da
+Device	Dispositivo
+Vessels nearby (they can help)	Navi vicine (possono aiutare)
+Vessel	Nave
+Closest approach	Avvicinamento minimo
+Timeline	Cronologia
+about to start	sta per iniziare
+in %d min	tra %d min
+in %d h %d min	tra %d h %d min
+Each station sends for ten minutes every four hours. Set your position (View > Map) to see the nearest ones and when they send.	Ogni stazione trasmette per dieci minuti ogni quattro ore. Imposta la tua posizione (Visualizza > Mappa) per vedere le più vicine e quando trasmettono.
+No station on this frequency in the list.	Nessuna stazione su questa frequenza nell'elenco.
+Next from your nearest stations: %s (%c), %s.	Prossime dalle stazioni più vicine: %s (%c), %s.
+Stations and times come from a community list and may be out of date. Range is usually about 400 nautical miles.	Stazioni e orari provengono da un elenco della comunità e potrebbero non essere aggiornati. La portata è di solito circa 400 miglia nautiche.
+No NAVTEX message yet.	Nessun messaggio NAVTEX ancora.
+Nearest stations###navnear	Stazioni più vicine###navnear
+A ship list or coast station list as CSV / TXT / TSV (for example from yaddnet.org, saved by you): MMSI, name, call sign, country, and for coast stations latitude and longitude, or a position in degrees and minutes. Delimiter and columns are found automatically; the list is merged into the local table.	Un elenco di navi o di stazioni costiere in CSV / TXT / TSV (ad esempio da yaddnet.org, salvato da te): MMSI, nome, nominativo, paese e, per le stazioni costiere, latitudine e longitudine, oppure una posizione in gradi e minuti. Separatore e colonne vengono rilevati automaticamente; l'elenco viene unito alla tabella locale.
+known stations	stazioni note
+No column of 9-digit MMSI numbers was found in this file.	In questo file non è stata trovata nessuna colonna di numeri MMSI a 9 cifre.
+tab	tabulazione
+semicolon	punto e virgola
+bar	barra
+spaces	spazi
+comma	virgola
+separator	separatore
+header row found	riga di intestazione trovata
+no header row	nessuna riga di intestazione
+stations	stazioni
+new	nuove
+updated	aggiornate
+with position	con posizione
+copy MMSI	copia MMSI
+Listen on %.1f kHz USB##dschf%d	Ascolta su %.1f kHz USB##dschf%d
+Opens the General receiver in USB on this frequency. The call may name one frequency for each direction.	Apre il ricevitore Generale in USB su questa frequenza. La chiamata può indicare una frequenza per ciascuna direzione.
+save PNG	salva PNG
