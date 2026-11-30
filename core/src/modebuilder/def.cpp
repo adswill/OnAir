@@ -317,7 +317,7 @@ ParseResult parseDefinition(const std::string& text) {
     // modulation
     if (const aj::Value* m = obj(c, root, "", "modulation")) {
         const std::string P = "modulation";
-        c.keys(*m, P, {"type", "order", "symbol_rate", "deviation_hz", "bt", "differential", "gray", "symbol_map", "offset_hz", "fft_size", "cyclic_prefix", "used_carriers", "pilot_every"});
+        c.keys(*m, P, {"type", "order", "symbol_rate", "deviation_hz", "bt", "differential", "gray", "symbol_map", "offset_hz", "fft_size", "cyclic_prefix", "used_carriers", "pilot_every", "carrier_delay_symbols"});
         const std::string t = lower(str(c, *m, P, "type", ""));
         if (t == "ook") d.mod = Mod::OOK;
         else if (t == "ask") d.mod = Mod::ASK;
@@ -339,6 +339,7 @@ ParseResult parseDefinition(const std::string& text) {
             d.ofdmCp = inum(c, *m, P, "cyclic_prefix", 16, 0, 1024);
             d.ofdmUsed = inum(c, *m, P, "used_carriers", 48, 2, 1020);
             d.ofdmPilotEvery = inum(c, *m, P, "pilot_every", 6, 0, 64);
+            d.ofdmCarrierDelay = inum(c, *m, P, "carrier_delay_symbols", 0, 0, 1000);
         }
         d.symbolRate = num(c, *m, P, "symbol_rate", 0, 1, 10e6, true);
         d.deviationHz = num(c, *m, P, "deviation_hz", 0, 0, 10e6);
@@ -669,6 +670,18 @@ ParseResult parseDefinition(const std::string& text) {
     return r;
 }
 
+int minCycleSymbols(const Definition& d) {
+    if (d.mod == Mod::OFDM || d.lenMode == LenMode::EndFlag) return 0;
+    if (d.line == Line::B4B5 || d.line == Line::B8B10 || d.line == Line::Miller) return 0;
+    const double ex = stage::lineExpansion(d.line);
+    const double need = (d.sync.bits + (double)stage::chipBits(d, stage::codedBits(d, (size_t)d.longestFrameBytes() * 8))) * ex / d.bitsPerSymbol();
+    for (int s = std::max(8, (int)std::ceil(need - 1e-9)); s < std::max(8, (int)std::ceil(need - 1e-9)) + 64; s++) {
+        const double chips = (double)s * d.bitsPerSymbol();
+        if (std::fabs(chips / ex - std::round(chips / ex)) <= 1e-9) return s;
+    }
+    return 0;
+}
+
 std::vector<Issue> validate(const Definition& d) {
     std::vector<Issue> out;
     Ctx c{out};
@@ -809,6 +822,7 @@ std::string toJson(const Definition& d) {
         if (!d.symbolMap.empty()) { m += ", \"symbol_map\": ["; for (size_t i = 0; i < d.symbolMap.size(); i++) m += (i ? ", " : "") + std::to_string(d.symbolMap[i]); m += "]"; }
         if (d.offsetHz != 0) m += ", \"offset_hz\": " + numStr(d.offsetHz);
         if (d.mod == Mod::OFDM) m += ", \"fft_size\": " + std::to_string(d.ofdmFft) + ", \"cyclic_prefix\": " + std::to_string(d.ofdmCp) + ", \"used_carriers\": " + std::to_string(d.ofdmUsed) + ", \"pilot_every\": " + std::to_string(d.ofdmPilotEvery);
+        if (d.ofdmCarrierDelay) m += ", \"carrier_delay_symbols\": " + std::to_string(d.ofdmCarrierDelay);
         line("modulation", m + " }");
     }
     {

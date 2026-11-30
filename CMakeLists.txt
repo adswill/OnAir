@@ -1897,6 +1897,11 @@ if(DECT2_BUILD_TESTS)
   target_sources(test_mb_blocks PRIVATE core/src/dsp/dsp_compat.cpp)   # the FFT without dect2core: portable kernels, as test_fft_bits
   target_compile_definitions(test_mb_blocks PRIVATE DECT2_PORTABLE)
   add_test(NAME mb_blocks COMMAND test_mb_blocks)
+  add_executable(test_mb_gh666 tests/modebuilder/test_mb_gh666.cpp)   # RRC pulse taps, OFDM carrier delay and the minimum cycle of the Mode Builder (#666)
+  target_link_libraries(test_mb_gh666 PRIVATE dect2_modebuilder)
+  target_sources(test_mb_gh666 PRIVATE core/src/dsp/dsp_compat.cpp)
+  target_compile_definitions(test_mb_gh666 PRIVATE DECT2_PORTABLE)
+  add_test(NAME mb_gh666 COMMAND test_mb_gh666)
 
   # automations: expression language, rules engine, Lua sandbox, templates, recipes
   add_executable(test_automation tests/automation/test_automation.cpp)

@@ -51,6 +51,8 @@ double gaussPulse(double t, double bt) {
 }
 }   // namespace
 
+double rrcTap(double t, double beta, bool root) { return rcPulse(t, beta, root); }
+
 // the frame of a definition with a typed payload: the payload at payloadOffset, zeros around it, length field and check value filled in
 static std::vector<uint8_t> payloadFrame(const Definition& d) {
     const std::vector<uint8_t> pl = d.payloadBytes();
