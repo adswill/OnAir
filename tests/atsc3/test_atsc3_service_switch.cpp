@@ -23,6 +23,22 @@ using namespace dect2::atsc3;
 static int fails = 0;
 #define CHECK(c, m) do { if (!(c)) { printf("FAIL: %s\n", m); fails++; } } while (0)
 
+// the names of this process's threads, for a report when the count grows (Linux: the kernel's comm name of each thread)
+static void printThreadNames() {
+#if defined(__linux__)
+    if (DIR* d = opendir("/proc/self/task")) {
+        while (dirent* e = readdir(d)) {
+            if (e->d_name[0] == '.') continue;
+            char path[80], name[64] = "?";
+            snprintf(path, sizeof path, "/proc/self/task/%s/comm", e->d_name);
+            if (FILE* f = fopen(path, "r")) { if (!fgets(name, sizeof name, f)) snprintf(name, sizeof name, "?\n"); fclose(f); }
+            printf("    thread %s %s", e->d_name, name);   // the name ends with its newline
+        }
+        closedir(d);
+    }
+#endif
+}
+
 // threads of this process (-1 where it cannot be counted)
 static int threadCount() {
 #if defined(__linux__)
@@ -98,26 +114,31 @@ int main(int argc, char** argv) {
     const auto s1 = serviceStream(dst1, vinit, vseg, ainit, aseg), s2 = serviceStream(dst2, ainit, aseg, vinit, vseg);   // the second service has other codecs on the same flows: a remux component must not be reused for it
     printf("  %zu + %zu IP packets for the two services\n", s1.size(), s2.size());
 
-    Atsc3Receiver rx;
     // "--threads": many service changes in a row on one thread; the threads of the old services must end with them (each change used to leave a
-    // demuxer thread per component behind, and macOS ran out of threads in the long run above)
+    // demuxer thread per component behind, and macOS ran out of threads in the long run above). The leak came and went between runs, so the
+    // check is repeated five times in one run, each with a new receiver; a count that grows lists the threads by name.
     if (argc > 3 && std::string(argv[3]) == "--threads") {
-        for (auto& p : lls) rx.pushIp(p.data(), p.size());
-        int base = -1, peak = 0;
-        for (int i = 0; i < 200; i++) {
-            rx.selectService(i % 2 ? 1002 : 1001);
-            for (auto& p : (i % 2 ? s2 : s1)) rx.pushIp(p.data(), p.size());
-            const int n = threadCount();
-            if (i == 3) base = n;
-            if (i > 3) peak = std::max(peak, n);
+        for (int rep = 0; rep < 5; rep++) {
+            Atsc3Receiver rx;
+            for (auto& p : lls) rx.pushIp(p.data(), p.size());
+            int base = -1, peak = 0;
+            for (int i = 0; i < 200; i++) {
+                rx.selectService(i % 2 ? 1002 : 1001);
+                for (auto& p : (i % 2 ? s2 : s1)) rx.pushIp(p.data(), p.size());
+                const int n = threadCount();
+                if (i == 3) base = n;
+                if (i > 3) peak = std::max(peak, n);
+            }
+            printf("  run %d: threads %d after 4 switches, at most %d after 200\n", rep + 1, base, peak);
+            if (base < 0) { rx.stop(); printf("atsc3_service_switch_threads SKIPPED (threads cannot be counted here)\n"); return 0; }
+            CHECK(peak <= base + 8, "the thread count stays bounded over 200 service changes");
+            if (peak > base + 8) printThreadNames();   // the threads alive now, by name
+            rx.stop();
         }
-        printf("  threads: %d after 4 switches, at most %d after 200\n", base, peak);
-        if (base < 0) { rx.stop(); printf("atsc3_service_switch_threads SKIPPED (threads cannot be counted here)\n"); return 0; }
-        CHECK(peak <= base + 8, "the thread count stays bounded over 200 service changes");
-        rx.stop();
         printf(fails ? "FAILED\n" : "atsc3_service_switch_threads OK\n");
         return fails ? 1 : 0;
     }
+    Atsc3Receiver rx;
     std::atomic<bool> run{true};
     std::atomic<long> pushed{0}, switches{0}, reads{0};
     const int kSwitches = 400;   // a fixed number of service changes, so the run does not depend on the machine's speed
