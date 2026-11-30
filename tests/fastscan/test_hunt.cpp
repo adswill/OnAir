@@ -28,7 +28,7 @@ static int gFail = 0;
 static uint64_t mix(uint64_t x) { x += 0x9E3779B97F4A7C15ULL; x = (x ^ (x >> 30)) * 0xBF58476D1CE4E5B9ULL; x = (x ^ (x >> 27)) * 0x94D049BB133111EBULL; return x ^ (x >> 31); }
 
 struct Sig {
-    enum Kind { Dmr, Tetra, Pocsag, Am, Spur, FmVoice, NoiseBurst, Aprs, Ais, SyncSym } kind = Spur;
+    enum Kind { Dmr, Tetra, Pocsag, Am, Spur, FmVoice, NoiseBurst, Aprs, Ais, SyncSym, AdsbPpm } kind = Spur;
     double freqHz = 0, amp = 1.2, tStart = 0, tEnd = 1e9, baud = 1200;
     uint64_t seed = 1;
     double phase = 0;   // FM integrator
@@ -99,6 +99,12 @@ struct Sig {
                 break;
             }
             case Spur: z = amp; break;
+            case AdsbPpm: {   // 1090 MHz pulse position: a pulse of amp on each chip of 'line' (baud chips per second)
+                const size_t k = (size_t)(tt * baud);
+                if (k >= line.size() || !line[k]) break;
+                z = amp;
+                break;
+            }
             case FmVoice:
                 phase += 2 * M_PI * 3000 * (0.5 * std::sin(2 * M_PI * 400 * tt) + 0.5 * std::sin(2 * M_PI * 1100 * tt)) / rate;
                 z = std::polar(amp, phase);
@@ -366,6 +372,72 @@ int main() {
             printf("dpmr: %s\n", p.what.c_str());
             CHECK(p.ok);
         }
+    }
+
+    // ---- Bluetooth LE (advertising access address, GFSK 1 Mbit/s) and ADS-B (1090 MHz preamble): HuntBleProof, HuntAdsbProof,
+    // HuntBleAdsbNoiseNoProof ----
+    unsigned aaPat[32];
+    {
+        int j = 0;
+        for (unsigned byte : {0xD6u, 0xBEu, 0x89u, 0x8Eu}) for (int b = 0; b < 8; b++) aaPat[j++] = ((byte >> b) & 1) ? 1 : 0;
+    }
+    {
+        Sig g = mk(Sig::SyncSym, 2000, 61, 1000000);
+        g.symLevels.resize(20000);
+        for (size_t i = 0; i < g.symLevels.size(); i++) g.symLevels[i] = (mix(61 * 131 + i) & 1) ? 1.0 : -1.0;
+        for (size_t p0 : {2000u, 12000u}) for (size_t j = 0; j < 32; j++) g.symLevels[p0 + j] = aaPat[j] ? 1.0 : -1.0;
+        g.devHz = 250e3;   // GFSK: +-250 kHz at 1 Mbit/s
+        SimSource s({g}, R, 61);
+        std::vector<cf32> x((size_t)(0.03 * R));
+        std::string e; s.retune(0, e); s.capture(x.data(), x.size());
+        const Proof p = proveTarget(*huntTarget("ble"), x.data(), x.size(), R, 2000);
+        printf("ble: %s\n", p.what.c_str());
+        CHECK(p.ok);
+    }
+    // a 240-chip message (preamble, then 112 PPM bits: a 1 is pulse-then-gap, a 0 gap-then-pulse) at each start, 2 Msps chips
+    auto adsbLine = [](size_t total, std::vector<size_t> starts, uint64_t seed) {
+        static const int pre[16] = {1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0};
+        std::vector<uint8_t> l(total, 0);
+        for (size_t st : starts) {
+            size_t c = st;
+            for (int i = 0; i < 16; i++) l[c++] = (uint8_t)pre[i];
+            for (int b = 0; b < 112; b++) { const int bit = (int)(mix(seed * 977 + st + b) & 1); l[c++] = (uint8_t)bit; l[c++] = (uint8_t)!bit; }
+        }
+        return l;
+    };
+    {
+        Sig g = mk(Sig::AdsbPpm, 2000, 62, 2000000);
+        g.amp = 5.0;
+        g.line = adsbLine(40000, {5000, 20000}, 62);   // two messages: the two-hit proof
+        SimSource s({g}, R, 62);
+        std::vector<cf32> x((size_t)(0.02 * R));
+        std::string e; s.retune(0, e); s.capture(x.data(), x.size());
+        const Proof p = proveTarget(*huntTarget("adsb"), x.data(), x.size(), R, 2000);
+        printf("adsb: %s\n", p.what.c_str());
+        CHECK(p.ok);
+    }
+    {
+        Sig g = mk(Sig::AdsbPpm, 2000, 63, 2000000);
+        g.amp = 10.0;
+        g.line = adsbLine(40000, {5000}, 63);   // one strong message: the single-hit proof
+        SimSource s({g}, R, 63);
+        std::vector<cf32> x((size_t)(0.02 * R));
+        std::string e; s.retune(0, e); s.capture(x.data(), x.size());
+        const Proof p = proveTarget(*huntTarget("adsb"), x.data(), x.size(), R, 2000);
+        printf("adsb strong: %s\n", p.what.c_str());
+        CHECK(p.ok);
+    }
+    {
+        int falseProof = 0, trials = 8;
+        for (int i = 0; i < trials; i++) {
+            SimSource s({}, R, 80 + i);   // noise only
+            std::vector<cf32> x((size_t)(0.1 * R));
+            std::string e; s.retune(0, e); s.capture(x.data(), x.size());
+            if (proveTarget(*huntTarget("ble"), x.data(), x.size(), R, 0).ok) falseProof++;
+            if (proveTarget(*huntTarget("adsb"), x.data(), x.size(), R, 0).ok) falseProof++;
+        }
+        printf("noise taken for BLE/ADS-B: false proofs %d of %d\n", falseProof, trials * 2);
+        CHECK(falseProof == 0);
     }
 
     // ---- TETRA taken for DMR: the proof must not pass ----
