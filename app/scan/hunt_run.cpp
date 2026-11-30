@@ -8,6 +8,7 @@
 #include "dect2/fastscan/preroll_feed.h"
 #include "dect2/scan/hit_log.h"
 #include "dect2/scan/lockout.h"
+#include "dect2/scan/scan_lists.h"
 #include "dect2/scan/spur_db.h"
 #include "dect2/scan/trace.h"
 #include "dect2/scan/learnwire.h"
@@ -22,6 +23,7 @@
 #include "log_tab.h"
 #include "imgui.h"
 #include <GLFW/glfw3.h>
+#include <algorithm>
 #include <atomic>
 #include <memory>
 #include <chrono>
@@ -59,6 +61,8 @@ struct St {
     std::vector<HuntUnknown> unknowns;     // failed candidates from the worker, drained into the book by tick() (under mu)
     Handoff::State prevSt = Handoff::Idle;
     dect2::scan::LockoutBook locks;        // frequencies the user locked out (perm)
+    dect2::scan::PriorityClock prio;       // the Lists tab's priority channel: visited between two ranges, every prio.everySec() seconds
+    FreqRange prioRange;
     dect2::scan::SpurDb spurs;             // learned steady carriers, drawn as ticks on the spectrum
     std::vector<std::unique_ptr<dect2::scan::SpectrumTrace>> traces;   // one per range, kept after the hunt; the Hunt tab draws them
     dect2::scan::ScanLearn learn;          // the hunt's learning: noise model, activity, steady carriers (ticks), lockouts; saved per location and radio
@@ -116,13 +120,14 @@ void worker() {
     S.working = false;
 }
 
-void begin(App& a) {   // sweep (again) from the start of the range
+void begin(App& a, const FreqRange* only = nullptr) {   // sweep (again) from the start of the range; only: one window (a priority visit)
     join();
     if (S.th.joinable()) return;
-    if (!S.ranges.empty()) {   // the range of this pass
+    if (only) { S.fr = *only; S.cfg.range = S.fr; S.cfg.maxSec = 1; S.tune.centerHz = S.fr.loHz; }
+    else if (!S.ranges.empty()) {   // the range of this pass
         S.fr = S.ranges[S.cur % S.ranges.size()];
         S.cfg.range = S.fr;
-        S.cfg.maxSec = S.ranges.size() > 1 ? 20 : 1e9;
+        S.cfg.maxSec = S.prio.everySec() > 0 ? S.prio.everySec() : (S.ranges.size() > 1 ? 20 : 1e9);   // a priority channel makes the sweep stop every N s
         S.tune.centerHz = S.fr.loHz;
     }
     S.cancel = false; S.working = true;
@@ -193,6 +198,15 @@ void lockOutCurrent() {
     skip();
 }
 void togglePriority(double freqHz) { if (huntvm::Row* r = S.book.find(freqHz)) r->star = !r->star; }
+void setPriority(double freqHz, double everySec, double bwKhz) {
+    S.prio.configure(freqHz > 0 ? everySec : 0, glfwGetTime());
+    S.prioRange = {freqHz - std::max(bwKhz, 25.0) * 500, freqHz + std::max(bwKhz, 25.0) * 500};
+}
+const dect2::scan::LockoutBook& lockBook() { return S.locks; }
+void unlock(double freqHz) {
+    S.locks.unlock((int64_t)freqHz);
+    if (huntvm::Row* r = S.book.find(freqHz)) r->locked = false;
+}
 void lockOut(double freqHz) {
     { std::lock_guard<std::mutex> g(S.learnMu); S.learn.locks.lockPerm((int64_t)freqHz); }
     if (huntvm::Row* r = S.book.find(freqHz)) r->locked = !r->locked;
@@ -253,7 +267,10 @@ void tick(App& a) {
         }
     } else if (S.ho.state() == Handoff::Sweeping && !S.working.load() && !S.haveLock) {
         join();
-        if (!S.th.joinable() && S.note.empty()) { S.cur++; begin(a); }   // next range
+        if (!S.th.joinable() && S.note.empty()) {
+            if (S.prio.due(now)) { S.prio.visited(now); begin(a, &S.prioRange); }   // priority visit: the range counter does not move
+            else { S.cur++; begin(a); }   // next range
+        }
     }
 }
 

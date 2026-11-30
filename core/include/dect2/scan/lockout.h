@@ -43,6 +43,7 @@ public:
     double nextRecheck(int64_t freqHz, double now) const;   // time the lock ends; < 0 when not locked, infinity for Perm
     LockKind kind(int64_t freqHz, double now) const;
     const LockRecord* record(int64_t freqHz) const;
+    const std::map<int64_t, LockRecord>& records() const { return rec_; }   // every record, locked or not (frequency order)
 private:
     std::map<int64_t, LockRecord> rec_;
 };

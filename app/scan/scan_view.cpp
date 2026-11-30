@@ -14,12 +14,13 @@ bool& scanViewFlag() {
 void huntTab(App& a);   // hunt_tab.cpp
 void channelsTab(App& a);   // channels_tab.cpp
 void radiosTab(App& a);   // radios_tab.cpp
+void listsTab(App& a);   // lists_tab.cpp
 
 namespace {
 void tabHunt(App& a) { huntTab(a); }
 void tabChannels(App& a) { channelsTab(a); }
 void tabRadios(App& a) { radiosTab(a); }
-void tabLists(App&) {}
+void tabLists(App& a) { listsTab(a); }
 void tabLog(App& a) { logTab(a); }
 void tabLearn(App&) {}
 }  // namespace
