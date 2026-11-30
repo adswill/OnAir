@@ -385,6 +385,11 @@ void detail(App& a) {
             const std::string prio = g.cellReselPrio >= 0 ? std::to_string(g.cellReselPrio) : std::string("-");
             ImGui::TextDisabled(tr("GERAN %s ARFCN %s (prio %s, Qrxlevmin %d dBm)"), g.band ? "PCS1900" : "DCS1800", list.c_str(), prio.c_str(), g.qRxLevMinDbm);
         }
+    if (c.hasSib13 && !c.mbms.empty()) {   // SIB13: MBSFN (MBMS) areas, raw schedule values as in 36.331 (periods in radio frames)
+        ImGui::Text(tr("MBMS areas: %d"), (int)c.mbms.size());
+        for (const auto& a : c.mbms)
+            ImGui::TextDisabled(tr("Area %d: MCCH every %d frames at offset %d, changes every %d frames, MCS %d, non-MBSFN %d symbols"),
+                                a.areaId, a.mcchRepetitionRf, a.mcchOffset, a.mcchModificationRf, a.signallingMcs, a.nonMbsfnSymbols);
     }
     if (!c.hnbName.empty()) ImGui::Text("SIB9: home eNB name %s", c.hnbName.c_str());
     if (c.hasTime) {

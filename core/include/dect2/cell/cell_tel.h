@@ -16,6 +16,7 @@ struct CellNeigh { int pci = 0, qOffsetDb = 0; };
 struct CellInterFreq { int earfcn = 0, bwRb = 0, priority = -1, qRxLevMinDbm = 0, threshHighDb = 0, threshLowDb = 0; std::vector<CellNeigh> cells; };
 struct CellSched { int periodRf = 0; std::vector<int> sibs; };
 struct CellPciRange { int start = 0, count = 1; };   // SIB4 black-listed PCIs: first PCI and how many
+struct CellMbmsArea { int areaId = 0, nonMbsfnSymbols = 1, notificationIndicator = 0, mcchRepetitionRf = 32, mcchOffset = 0, mcchModificationRf = 512, signallingMcs = 2; };   // SIB13 MBSFN area
 
 // One LTE cell, keyed by its frequency and physical cell id
 struct CellGeranGroup { int band = 0, startArfcn = 0, cellReselPrio = -1, qRxLevMinDbm = 0; std::vector<int> arfcns; };   // SIB7 carrier group
@@ -72,6 +73,9 @@ struct CellTower {
     std::vector<CellNeigh> intra;           // SIB4 intra-frequency neighbours
     std::vector<CellPciRange> black;        // SIB4 black-listed PCI ranges
     std::vector<CellInterFreq> inter;       // SIB5 other frequencies
+    // SIB13
+    bool hasSib13 = false;
+    std::vector<CellMbmsArea> mbms;         // SIB13 MBSFN (MBMS) areas and their MCCH schedule
     std::vector<int> sibsSeen;              // SIB numbers decoded (1 = SIB1)
     std::string hnbName;                    // SIB9
     bool hasTime = false; int64_t utcSec = 0; int dst = -1, leapSeconds = -128, localOffsetQh = -64;   // SIB16

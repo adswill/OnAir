@@ -497,6 +497,34 @@ void sib11or12Read(BitReader& r, LteWarnSeg& w, int sib) {
     if (ext) r.skipExtensions();
 }
 
+// SystemInformationBlockType13-r9 (36.331, spec line 18117): mbsfn-AreaInfoList-r9 (1..8 entries), notificationConfig-r9, the
+// lateNonCriticalExtension and later additions. MBSFN-AreaInfo-r9 (spec line 37344) has an extension marker; its mcch-Config-r9 has none.
+void sib13Read(BitReader& r, LteSib13& s) {
+    const bool ext = r.bit();
+    const bool hasLate = r.bit();
+    const int n = r.range(1, 8);
+    static const int kSig[4] = {2, 7, 13, 19};
+    for (int i = 0; i < n && r.ok(); i++) {
+        LteMbsfnArea a;
+        const bool aext = r.bit();
+        a.areaId = r.range(0, 255);
+        a.nonMbsfnSymbols = r.bit() ? 2 : 1;
+        a.notificationIndicator = r.range(0, 7);
+        a.mcchRepetitionRf = 32 << r.range(0, 3);
+        a.mcchOffset = r.range(0, 10);
+        a.mcchModificationRf = 512 << r.range(0, 1);
+        a.sfAllocInfo = (int)r.u(6);
+        a.signallingMcs = kSig[r.range(0, 3)];
+        if (aext) r.skipExtensions();
+        s.areas.push_back(a);
+    }
+    s.notificationRepetition = r.bit() ? 4 : 2;
+    s.notificationOffset = r.range(0, 10);
+    s.notificationSfIndex = r.range(1, 6);
+    if (hasLate) r.skip(octetLen(r) * 8);
+    if (ext) r.skipExtensions();
+}
+
 void sib16Read(BitReader& r, LteSib16& s) {
     const bool ext = r.bit();
     const bool hasTime = r.bit();
@@ -628,6 +656,10 @@ bool lteParseBcch(const Bits& msg, LteBcch& out) {
                 LteWarnSeg w;
                 sib11or12Read(in, w, 12);
                 if (in.ok() && in.pos() <= start + len * 8) out.warn.push_back(std::move(w));
+            } else if (sib == 13) {
+                LteSib13 t;
+                sib13Read(in, t);
+                if (in.ok() && in.pos() <= start + len * 8) { out.sib13 = t; out.has13 = true; }
             } else if (sib == 16) {
                 LteSib16 t;
                 sib16Read(in, t);
