@@ -4670,21 +4670,9 @@ Sends every AIS sentence as NMEA 0183 (!AIVDM) over UDP, for chart programs. Mos
 Every call and sounding heard is a measurement of the path from that station on that frequency at that time of day. The best channel to reach each station now is worked out from those, from what was heard in the last half hour, and from the HF propagation monitor.	Каждый вызов и каждое услышанное зондирование — измерение пути от этой станции на этой частоте в это время суток. Лучший канал для связи с каждой станцией сейчас вычисляется по ним, по тому, что слышно за последние полчаса, и по монитору распространения HF.
 All channels of	Все каналы
 Out-landings	Вынужденные посадки
-The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir, and please report it if it happens again. 	Модуль SoapyRemote отсутствует в этой установке OnAir, поэтому он не может подключиться к удалённому радио. Переустановите OnAir и, если это повторится, сообщите об этом. 
-The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir (or run brew install soapyremote), and please report it if it happens again. 	Модуль SoapyRemote отсутствует в этой установке OnAir, поэтому он не может подключиться к удалённому радио. Переустановите OnAir (или выполните brew install soapyremote) и, если это повторится, сообщите об этом. 
-SoapySDR here has no SoapyRemote client module, so it cannot reach a remote radio. Install it (Debian/Ubuntu: sudo apt install soapysdr-module-remote; 	Здесь у SoapySDR нет клиентского модуля SoapyRemote, поэтому он не может подключиться к удалённому радио. Установите его (Debian/Ubuntu: sudo apt install soapysdr-module-remote; 
-The SoapySDR device arguments exactly as the driver wants them (key=value, comma separated), for radios that are not found by themselves: 	Аргументы устройства SoapySDR точно в том виде, в каком их ждёт драйвер (ключ=значение через запятую), для радио, которые не находятся сами: 
-SDR++ running as a server (sdrpp --server). It takes one client at a time: close SDR++'s own client first. 	SDR++, работающий как сервер (sdrpp --server). Он принимает одного клиента за раз: сначала закройте собственный клиент SDR++. 
-The nRSP-ST is reached through SDRconnect: run SDRconnect (or its headless build) on a computer with the WebSocket server on (port 5454) and its nRSP-ST selected, 	nRSP-ST подключается через SDRconnect: запустите SDRconnect (или его безголовую сборку) на компьютере с включённым WebSocket-сервером (порт 5454) и выбранным nRSP-ST, 
-TCI: the Transceiver Control Interface of ExpertSDR3 (and SunSDR or other programs with a TCI server), port 50001. Turn its TCI server on and type 	TCI: Transceiver Control Interface у ExpertSDR3 (и у SunSDR или других программ с TCI-сервером), порт 50001. Включите в них TCI-сервер и введите 
-An OpenWebRX web SDR on the internet or your network (port 8073). OnAir takes the server's demodulated 12 kHz audio for the channel you tune (USB, LSB, AM or narrow FM, set under Radio settings), 	Веб-SDR OpenWebRX в интернете или в вашей сети (порт 8073). OnAir берёт демодулированный звук 12 kHz с сервера для настроенного канала (USB, LSB, AM или узкополосный FM, задаётся в настройках радио), 
-A stream without a header is only I and Q, one after the other: say what they are and how fast they come. Nothing in it says the frequency, 	Поток без заголовка — это только I и Q, одно за другим: укажите, что это такое и с какой скоростью они приходят. Ничего в нём не говорит о частоте, 
-A KiwiSDR is a receiver on the internet that covers 0 to 30 MHz; OnAir takes its 12 kHz IQ stream. 	KiwiSDR — это приёмник в интернете, который охватывает от 0 до 30 MHz; OnAir берёт его поток IQ на 12 kHz. 
-On the radio's computer run SoapySDRServer --bind="0.0.0.0:55132" (port 55132, open it in the firewall). 	На компьютере радио запустите SoapySDRServer --bind="0.0.0.0:55132" (порт 55132, откройте его в брандмауэре). 
 Bars: mean level at each UTC hour (-5 to 25 dB); the outlined hour is now.	Столбцы: средний уровень в каждый час UTC (от -5 до 25 dB); обведённый час — текущий.
 Save TCX##anttcx	Сохранить TCX##anttcx
 no sensor data yet	пока нет данных датчиков
-Argos collects data from small transmitters (PTTs) on buoys, floats, animals and weather stations through low-orbit satellites. A PTT sends a burst every 	Argos собирает данные от маломощных передатчиков (PTT) на буях, дрейфующих станциях, животных и метеостанциях через спутники на низкой орбите. PTT отправляет пакет каждые 
 What Argos sends	Что отправляет Argos
 other (not A2)	другой (не A2)
 Platform ID	Идентификатор платформы
@@ -4866,7 +4854,6 @@ Channel %s of %s: %.3f MHz, %g MHz wide.%s	Канал %s из %s: %.3f MHz, ши
  Reallocated or analog-only today.	 Перераспределён или только аналоговый сегодня.
 Channels of %s. The frequency in the box is not on one of them. Change the region in the list.	Каналы %s. Частота в поле не входит ни в один из них. Смените регион в списке.
 Next channel of the plan	Следующий канал плана
-TV channel. A channel number belongs to a standard and a country: channel 2 is 57 MHz in the US, 47-54 MHz is E2 in Europe. 	Канал TV. Номер канала относится к стандарту и стране: канал 2 — 57 MHz в США, 47–54 MHz — это E2 в Европе. 
 BGAN is the Inmarsat data service. This lists its forward carriers (the satellite to terminal side) and reads the system information each one broadcasts: which satellite, which spot beam, which network, how busy the return channels are. It does not decode voice or data, does not show who is connected, and has only been tested on signals made by the test generator, never on a real BGAN recording.	BGAN — это служба данных Inmarsat. Здесь перечислены её несущие прямого направления (от спутника к терминалу) и читается системная информация, которую передаёт каждая: какой спутник, какой луч, какая сеть, насколько загружены обратные каналы. Голос и данные не декодируются, кто подключён, не показывается; проверено только на сигналах тестового генератора, никогда на настоящей записи BGAN.
 Stop##bganscan	Стоп##bganscan
 Scan 1525 - 1559 MHz##bgan	Сканировать 1525 - 1559 MHz##bgan
@@ -4895,8 +4882,6 @@ GMR-2 class carriers	Несущие класса GMR-2
 FEC blocks good / bad	Блоки FEC верные / неверные
 Group of carriers	Группа несущих
 BGAN	BGAN
-Receive only: item trackers are recognised from their public advertisements. OnAir never connects to one, sends to one or reads its owner's data. 	Только приём: метки-трекеры распознаются по их открытым объявлениям. OnAir никогда не подключается к такой метке, не отправляет ей ничего и не читает данные владельца. 
-A tracker that stays near a fixed receiver, such as a neighbour's tag, is reported too, and the levels are the radio's own, not calibrated distances. 	Трекер, который остаётся рядом с неподвижным приёмником, например чужая метка, тоже отмечается, а уровни — это собственные значения радио, а не откалиброванные расстояния. 
 no receiver	нет приёмника
 no source	нет источника
 Pick a source	Выберите источник
@@ -4948,7 +4933,6 @@ Lines from each radio source to the blocks that use it	Линии от кажд�
 Let go to put them into tabs	Отпустите, чтобы поместить во вкладки
 Workspace	Рабочая область
 A blank canvas: add blocks (radio sources, spectrum, demodulators, audio, decoders, map, satellite tracker, rotator, transmitter ...) and arrange them as you like	Пустой холст: добавьте блоки (источники радио, спектр, демодуляторы, аудио, декодеры, карту, трекер спутников, ротатор, передатчик...) и расставьте их как хотите
-A blank workspace. Add block (or a right click here) puts a block on the canvas: start with a Radio source, then a Spectrum and waterfall, a Decoder, a Demodulator and an Audio output that use it. 	Пустая рабочая область. «Добавить блок» (или правый клик здесь) кладёт блок на холст: начните с источника радио, затем спектр и водопад, декодер, демодулятор и аудиовыход, которые его используют. 
 CATS: 9600 bd 2-FSK, the frequency is set in the tuning bar	CATS: 9600 bd 2-FSK, частота задаётся в строке настройки
 no packet yet	пакетов пока нет
 no position yet	позиции пока нет
@@ -5046,9 +5030,6 @@ plays	играет
 nothing	ничего
 recorded	записано
 radio centre	центр радио
-CIS-36-50 and CIS-50-50 (BEE, T-600): 2-FSK, 36 / 50 Bd idle and 50 / 100 Bd traffic, found automatically. The start word, the session key 	CIS-36-50 и CIS-50-50 (BEE, T-600): 2-FSK, в простое 36 / 50 Bd, в трафике 50 / 100 Bd, находятся автоматически. Стартовое слово, ключ сессии 
-CIS-14 (AMOR): 2-FSK at 96 Bd. The 14-bit frame is found from its period and its fields are shown raw (state bits, two 5-bit words, 	CIS-14 (AMOR): 2-FSK на 96 Bd. 14-битный кадр находится по его периоду, его поля показаны сырыми (биты состояния, два 5-битных слова, 
-CIS-12 (MS5, AT-3004D, FIRE): 12 carriers 700 - 2900 Hz at 120 Bd with a 3300 Hz pilot. Physical layer only: the pilot, the PSK order 	CIS-12 (MS5, AT-3004D, FIRE): 12 несущих 700–2900 Hz на 120 Bd с пилотом 3300 Hz. Только физический уровень: пилот, порядок PSK 
 CIS-36 (MFSK-36): identification only, from the tone count, the 40 Hz spacing and the 10 / 20 / 40 Bd tone rate.	CIS-36 (MFSK-36): только идентификация по числу тонов, интервалу 40 Hz и скорости тонов 10 / 20 / 40 Bd.
 CIS OFDM HDR modem (CIS-45, CIS-60, CIS-93): identification only, from the OFDM symbol, the carriers and the PSK order.	Модем CIS OFDM HDR (CIS-45, CIS-60, CIS-93): только идентификация по символу OFDM, несущим и порядку PSK.
 CIS-128: identification only: about 128 OFDM carriers at about 21 Bd in 3 kHz (the 6 kHz form is not covered).	CIS-128: только идентификация: около 128 несущих OFDM на около 21 Bd в 3 kHz (форма 6 kHz не охвачена).
@@ -5322,7 +5303,6 @@ The lists know %d transmitter(s) of this ensemble (EId %04X), but not TII %d/%d.
 The ensemble sends transmitter positions (FIG 0/22), but none for this transmitter or its MainId.	Ансамбль передаёт позиции передатчиков (FIG 0/22), но ни для этого передатчика, ни для его MainId.
 The ensemble does not send transmitter positions (FIG 0/22): few networks do, and later editions of the standard dropped it.	Ансамбль не передаёт позиции передатчиков (FIG 0/22): так делают немногие сети, а в более поздних редакциях стандарта это убрали.
 Where transmitter positions come from	Откуда берутся позиции передатчиков
-A DAB transmitter sends only its own TII code (MainId / SubId), not where it stands. Some networks also send a table of positions (FIG 0/22), 	DAB-передатчик передаёт только свой код TII (MainId / SubId), а не где он стоит. Некоторые сети также передают таблицу позиций (FIG 0/22), 
 position(s) from qt-dab's list left out (FMLIST data, not for sharing)	позиции из списка qt-dab не учтены (данные FMLIST, не для публикации)
 near MainId %d's reference point	рядом с опорной точкой MainId %d
 position sent by the ensemble	позиция, переданная ансамблем
@@ -5488,13 +5468,11 @@ trying	пробую
 Try the rest again	Повторить остальные
 ISS HamTV preset	Пресет ISS HamTV
 ISS HamTV: 2395 MHz, DVB-S, 2.0 Msym/s, FEC 1/2. Needs an S-band antenna and pass tracking; check ARISS for whether it is on.	ISS HamTV: 2395 MHz, DVB-S, 2.0 Msym/s, FEC 1/2. Нужна антенна S-диапазона и слежение за пролётом; проверьте на ARISS, работает ли он.
-DVB-SH (satellite and terrestrial mobile TV, S band 2170 - 2200 MHz, also UHF and L band): the OFDM form (SH-A) and the TDM satellite form (SH-B) 	DVB-SH (мобильное ТВ со спутника и наземное, диапазон S 2170–2200 MHz, также UHF и L): форма OFDM (SH-A) и спутниковая форма TDM (SH-B) 
 TPS decoded	TPS декодирован
 OFDM found	OFDM найден
 Searching	Поиск
 Codewords ok/bad	Кодовые слова ок/ошибка
 SNR from the continual pilots (dB)	SNR по непрерывным пилотам (dB)
-DVB-SH OFDM (SH-A): 1K, 2K, 4K or 8K carriers, QPSK or 16-QAM (also hierarchical), the 3GPP2 turbo code at rates 1/5 to 2/3, a bit 	DVB-SH OFDM (SH-A): несущие 1K, 2K, 4K или 8K, QPSK или 16-QAM (также иерархическая), турбо-код 3GPP2 со скоростями от 1/5 до 2/3, бит 
 Start the receiver with DVB-SH selected.	Запустите приёмник с выбранным DVB-SH.
 channel width	ширина канала
 waveform	форма сигнала
@@ -5624,7 +5602,6 @@ Not an IPv4 address, or already connected.	Это не адрес IPv4 или у
 Link to RF channel	Связать с радиоканалом
 (off by default)	(по умолчанию выключено)
 Linking EchoLink to a radio	Связь EchoLink с радио
-A link sends what the radio receives to the EchoLink connection and transmits what EchoLink sends. Running a link or 	Связь передаёт то, что принимает радио, в соединение EchoLink, и передаёт то, что шлёт EchoLink. Работа связи или 
 I understand, turn the link on	Я понимаю, включить связь
 Radio audio in (its speaker)	Вход звука радио (его динамик)
 Radio audio out (its microphone)	Выход звука радио (его микрофон)
@@ -5649,8 +5626,6 @@ Connection	Соединение
 RF link	Радиоканал
 Proxy:	Прокси:
 UDP ports 5198 and 5199 must reach this computer (forward them on the router) for stations to hear you, or use a proxy (Advanced).	Для того чтобы станции слышали вас, UDP-порты 5198 и 5199 должны доходить до этого компьютера (пробросьте их на роутере), или используйте прокси (Дополнительно).
-Long wave needs an SDRplay, an Airspy HF+, an RTL-SDR in direct sampling mode, or an upconverter in front of a radio that starts at a few MHz (set it under the radio's settings), 	Длинные волны требуют SDRplay, Airspy HF+, RTL-SDR в режиме прямой оцифровки или преобразователя перед радио, которое начинает с нескольких MHz (задаётся в настройках радио), 
-The computer clock when each time packet began, minus the stamp in the packet and the path delay, averaged over the last packets. It includes the 	Часы компьютера в момент начала каждого пакета времени минус метка в пакете и задержка пути, усреднённые по последним пакетам. Сюда входит 
 connecting...	подключение...
 Payload (hex)	Полезная нагрузка (hex)
 Observation only: this radio never transmits WiFi, never deauthenticates and never captures passwords.	Только наблюдение: это радио никогда не передаёт WiFi, никого не деаутентифицирует и не перехватывает пароли.
