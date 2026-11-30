@@ -8324,3 +8324,584 @@ Cable feed	Alimentação por cabo
 Any radio	Qualquer rádio
 Connected to	Conectado a
 Closed captions (CC)	Legendas ocultas (CC)
+LAN swarm	Enxame na LAN
+Finds other OnAir programs on this local network and lists what they are doing. Off until you switch it on. Stays on this network (nothing goes to the internet) and sends no IQ and no audio. Controlling another node needs a one-time pairing; transmit and the voice keys can never be reached.	Encontra outros programas OnAir nesta rede local e lista o que estão a fazer. Desligado até o ativar. Fica nesta rede (nada vai para a internet) e não envia IQ nem áudio. Controlar outro nó exige um emparelhamento único; a transmissão e as teclas de voz nunca podem ser acedidas.
+Join the swarm...	Entrar no enxame...
+This is exactly what will be announced every 5 seconds:	Isto é exatamente o que será anunciado a cada 5 segundos:
+Switch on	Ligar
+Leave the swarm	Sair do enxame
+%d network(s), %llu seen, %llu ignored, control port %d, %llu requests served	%d rede(s), %llu vistas, %llu ignoradas, porta de controlo %d, %llu pedidos atendidos
+No other nodes seen yet.	Ainda não foram vistos outros nós.
+Range (MHz)	Faixa (MHz)
+Paired	Emparelhado
+Sync memories	Sincronizar memórias
+Pair...	Emparelhar...
+MHz for Tune	MHz para Sintonizar
+Type the pairing code that node shows (32 letters and digits):	Escreva o código de emparelhamento que esse nó mostra (32 letras e algarismos):
+Pair	Emparelhar
+Let another node control this one	Deixar outro nó controlar este
+Show a pairing code (2 minutes)	Mostrar um código de emparelhamento (2 minutos)
+Type it on the other node (Pair...). Anyone who sees it can pair, so keep it private. It works once.	Escreva-o no outro nó (Emparelhar...). Quem o vir pode emparelhar, por isso mantenha-o em privado. Funciona uma única vez.
+Cancel pairing	Cancelar emparelhamento
+Revoke	Revogar
+Coordinated scan	Varredura coordenada
+Scan with the paired nodes	Varrer com os nós emparelhados
+%zu part(s) of the range were not covered.	%zu parte(s) da faixa não foram cobertas.
+Pooled results	Resultados combinados
+%zu messages, %zu tracks (from this node and the paired ones; the same message heard twice is one row)	%zu mensagens, %zu trilhas (deste nó e dos emparelhados; a mesma mensagem ouvida duas vezes fica numa linha)
+Heard by	Ouvido por
+Record on decode...	Gravar ao descodificar...
+Save the samples around any decode that matches a rule you set	Guardar as amostras em volta de qualquer descodificação que corresponda a uma regra definida por si
+Freeze the picture; the service keeps filling the buffer. Play resumes from here (Space)	Congelar a imagem; o serviço continua a encher o buffer. A reprodução retoma daqui (Espaço)
+How far behind live the picture is. Drag to go back (up to %s) or forward.	Quanto a imagem está atrás do ao vivo. Arraste para voltar (até %s) ou avançar.
+Jump to live##tvlive	Ir para o ao vivo##tvlive
+Memory for the live buffer (filled %.0f MB). When it is full the oldest part is dropped.	Memória para o buffer ao vivo (preenchida %.0f MB). Quando estiver cheia, a parte mais antiga é descartada.
+Stops the recording (R)	Para a gravação (R)
+dropped %llu	descartados %llu
+The disk was too slow: some packets are missing from the recording.	O disco estava lento demais: faltam alguns pacotes na gravação.
+    Record##tvrec	    Gravar##tvrec
+Stop the recording after this many minutes (0 = no limit)	Parar a gravação após este número de minutos (0 = sem limite)
+Stop the recording at this clock time (the next time it shows it)	Parar a gravação a esta hora do relógio (na próxima vez que a mostrar)
+Previous page	Página anterior
+Next page	Próxima página
+Freeze the page (it keeps updating in the background)	Congelar a página (continua a atualizar em segundo plano)
+reveal	revelar
+Show concealed text (quiz answers)	Mostrar texto oculto (respostas de quiz)
+type a page number	escreva um número de página
+%zu pages received, %llu packets	%zu páginas recebidas, %llu pacotes
+page %d has not been received yet (pages repeat every few seconds)	a página %d ainda não foi recebida (as páginas repetem-se a cada poucos segundos)
+Previous sub-page	Subpágina anterior
+subpage %d/%d	subpágina %d/%d
+Next sub-page	Próxima subpágina
+newest	mais recente
+no channels yet - run a scan (Scan tab)	ainda não há canais - faça uma varredura (separador Varredura)
+Save the current frequency as a favourite channel	Guardar a frequência atual como canal favorito
+name for %.3f MHz	nome para %.3f MHz
+Forget this channel	Esquecer este canal
+PLP	PLP
+automatic (first data PLP)	automático (primeiro PLP de dados)
+This multiplex carries several physical layer pipes. The receiver decodes one at a time.	Este multiplex transporta vários pipes da camada física. O receptor descodifica um de cada vez.
+T2 layer	Camada T2
+This signal carries T2-Base and T2-Lite frames. The receiver follows one of them.	Este sinal transporta quadros T2-Base e T2-Lite. O receptor segue um deles.
+this stream	este fluxo
+Pick a service in the list on the right to start playback.	Escolha um serviço na lista à direita para iniciar a reprodução.
+Stop##tvplay	Parar##tvplay
+Play##tvplay	Reproduzir##tvplay
+Volume##tvvol	Volume##tvvol
+Mute##tvmute	Silenciar##tvmute
+Pop out##tvpop	Destacar##tvpop
+Show the video in a window of its own (double-click it for full screen, Esc to leave)	Mostrar o vídeo numa janela própria (clique duas vezes para ecrã inteiro, Esc para sair)
+On top##tvtop	Sempre no topo##tvtop
+Keep the pop-out video window above other windows	Manter a janela de vídeo destacada acima das outras janelas
+Full screen##tvfull	Ecrã inteiro##tvfull
+Video fills the screen (press F or Esc to leave)	O vídeo preenche o ecrã (prima F ou Esc para sair)
+Deinterlace##tvdeint	Desentrelaçar##tvdeint
+Removes the comb lines of an interlaced picture (576i, 1080i); a progressive picture is shown as it is	Remove as linhas de pente de uma imagem entrelaçada (576i, 1080i); uma imagem progressiva é mostrada como está
+Picture shape: Fit keeps the shape, Stretch widens a 4:3 picture to 16:9, Zoom fills the window and crops the edges, Fill stretches to the window	Formato da imagem: Ajustar mantém a forma, Esticar alarga uma imagem 4:3 para 16:9, Zoom preenche a janela e corta as bordas, Preencher estica para a janela
+Audio##tvaudio	Áudio##tvaudio
+no programme information is broadcast for this service	não há informação de programação transmitida para este serviço
+Msym/s	Msím/s
+stopped - showing saved results	parado - a mostrar os resultados guardados
+Clear list	Limpar lista
+Empties the service list. It fills again from the multiplex being received. The Scan tab's results are not touched.	Esvazia a lista de serviços. Volta a encher a partir do multiplex que está a ser recebido. Os resultados do separador Varredura não são alterados.
+Hide scrambled services	Ocultar serviços codificados
+Set logo (PNG)...	Definir logótipo (PNG)...
+Remove logo	Remover logótipo
+CA: %04X (ECM PID %d)	CA: %04X (ECM PID %d)
+Update: OUI %06X, v%d	Atualização: OUI %06X, v%d
+click a service to play it	clique num serviço para o reproduzir
+smooth picture gaps	suavizar falhas da imagem
+hardware video decoding	descodificação de vídeo por hardware
+This service's sound is AC-4 (Dolby). OnAir needs an optional FFmpeg with an AC-4 decoder to play it.	O som deste serviço é AC-4 (Dolby). O OnAir precisa de um FFmpeg opcional com descodificador AC-4 para o reproduzir.
+Stop saving	Parar de guardar
+%.1f kB written	%.1f kB escritos
+Save stream	Guardar fluxo
+Write the raw audio stream of this service (DRA, else MPEG audio) to a file you can play with FFmpeg (see the README).	Escreve o fluxo de áudio bruto deste serviço (DRA, senão áudio MPEG) num ficheiro que pode reproduzir com o FFmpeg (veja o README).
+audio only	só áudio
+This is a small preview. For the big picture, open the TV tab (the pop-out window and full screen are there too).	Esta é uma pré-visualização pequena. Para a imagem completa, abra o separador TV (a janela destacada e o ecrã inteiro também estão lá).
+udp	udp
+Dolby Atmos (E-AC-3 JOC)	Dolby Atmos (E-AC-3 JOC)
+Dolby Digital Plus (E-AC-3)	Dolby Digital Plus (E-AC-3)
+Dolby Digital (AC-3)	Dolby Digital (AC-3)
+bed	base
+bitstream to the receiver (experimental)	fluxo de bits para o receptor (experimental)
+7.1 to the speakers	7.1 para as colunas
+5.1 to the speakers	5.1 para as colunas
+stereo, Dolby Surround matrix	estéreo, matriz Dolby Surround
+stereo downmix	mixagem estéreo
+Dolby Atmos: OnAir plays the channel bed; the objects need Dolby's renderer. A receiver or soundbar renders them: Settings > Audio > Pass Dolby audio through.	Dolby Atmos: o OnAir reproduz a base do canal; os objetos precisam do renderizador da Dolby. Um receptor ou barra de som os renderiza: Definições > Áudio > Passar áudio Dolby sem alteração.
+Recording from the ATSC 3.0 guide is not supported yet: record the channel from the player while it plays.	A gravação a partir do guia ATSC 3.0 ainda não é suportada: grave o canal a partir do reprodutor enquanto ele toca.
+Schedule	Agendar
+min	min
+Open TS file...##tvopents	Abrir ficheiro TS...##tvopents
+Plays a transport stream (.ts) from disk in the player, T2-MI recordings too.	Reproduz um fluxo de transporte (.ts) do disco no reprodutor, incluindo gravações T2-MI.
+Choose a signal first.	Escolha primeiro um sinal.
+Radio filter	Filtro do rádio
+The radio's analogue filter in front of its transmit converter. Automatic follows the sample rate (about 95 percent of it; the HackRF picks its own nearest width). A width is sent to the driver as typed; the driver takes its nearest.	O filtro analógico do rádio, antes do conversor de transmissão. Automático segue a taxa de amostragem (cerca de 95 por cento dela; o HackRF escolhe a largura mais próxima). Uma largura é enviada ao driver como escrita; o driver usa a mais próxima.
+Automatic##txbw	Automático##txbw
+Gain stages	Estágios de ganho
+SoapySDR radios (LimeSDR, bladeRF, USRP, XTRX, ...): set a transmit gain stage by its driver name after the overall gain, for example PAD=40, IAMP=0. Each is clamped only to the range the driver reports for it; a name the driver does not list is sent anyway and the log says so. Empty: the overall gain only.	Rádios SoapySDR (LimeSDR, bladeRF, USRP, XTRX, ...): defina um estágio de ganho de transmissão pelo nome do driver após o ganho geral, por exemplo PAD=40, IAMP=0. Cada um é limitado apenas à faixa que o driver informa para ele; um nome que o driver não lista é enviado mesmo assim e o registo avisa. Vazio: só o ganho geral.
+Write the stages as name=number, separated by commas. Until then the overall gain alone is used.	Escreva os estágios como nome=número, separados por vírgulas. Até lá usa-se só o ganho geral.
+Start at (UTC)	Iniciar às (UTC)
+HH:MM or HH:MM:SS in UTC: Start waits until then (the next such time). Empty: Start sends at once.	HH:MM ou HH:MM:SS em UTC: Iniciar aguarda até essa hora (a próxima vez). Vazio: Iniciar envia de imediato.
+Not a time: write HH:MM or HH:MM:SS (UTC). Until then Start sends at once.	Não é uma hora: escreva HH:MM ou HH:MM:SS (UTC). Até lá Iniciar envia de imediato.
+Repeat every	Repetir a cada
+After a transmission has ended by itself (one pass, the timeout timer, a finite message) it is sent again this many seconds after the last start. 0: once.	Depois de uma transmissão terminar sozinha (uma passagem, o temporizador de tempo limite, uma mensagem finita) é enviada de novo este número de segundos após o último início. 0: uma vez.
+Times in all	Vezes no total
+How many transmissions the schedule makes, the first included. 0: until Stop is pressed.	Quantas transmissões o agendamento faz, incluindo a primeira. 0: até premer Parar.
+A repeat needs an end: turn off Repeat until stopped, or set the timeout timer.	Uma repetição precisa de um fim: desligue Repetir até parar, ou defina o temporizador de tempo limite.
+Scheduled: next start %s (%d sent so far)	Agendado: próximo início %s (%d enviadas até agora)
+Cancel the schedule	Cancelar o agendamento
+The scheduled transmission could not start: the radio is not free. The schedule is cancelled.	A transmissão agendada não pôde começar: o rádio não está livre. O agendamento foi cancelado.
+The calibration belongs to a radio: choose the transmit radio first.	A calibração pertence a um rádio: escolha primeiro o rádio de transmissão.
+Saved for %s. Applied to every transmission on this radio.	Guardado para %s. Aplicado a todas as transmissões deste rádio.
+Frequency correction	Correção de frequência
+The transmitter's clock error in parts per million, positive when it runs fast (the signal then goes out above the frequency asked for). Measure it with a known receiver or a frequency counter.	O erro de relógio do transmissor em partes por milhão, positivo quando ele corre depressa (o sinal sai então acima da frequência pedida). Meça-o com um receptor conhecido ou um contador de frequência.
+Use the receiver's %.2f ppm	Usar os %.2f ppm do receptor
+The receiver's correction of this same radio (its crystal is shared by both directions). Only offered when the receiver uses this radio and has a correction.	A correção do receptor deste mesmo rádio (o cristal é partilhado pelas duas direções). Só é oferecida quando o receptor usa este rádio e tem uma correção.
+A fixed number of hertz added to what the radio is told, for a radio or converter that radiates a set amount off.	Um número fixo de hertz somado ao que é dito ao rádio, para um rádio ou conversor que irradia um valor fixo deslocado.
+I/Q gain balance	Equilíbrio de ganho I/Q
+Evens out the I and Q paths of the radio's mixer. Adjust for the smallest mirror image of a test tone (it shows on the other side of the centre).	Equilibra os caminhos I e Q do misturador do rádio. Ajuste para a menor imagem espelhada de um tom de teste (aparece do outro lado do centro).
+I/Q phase balance	Equilíbrio de fase I/Q
+Corrects the phase between I and Q. Adjust with the gain balance for the smallest mirror image.	Corrige a fase entre I e Q. Ajuste junto com o equilíbrio de ganho para a menor imagem espelhada.
+Carrier leak I	Fuga de portadora I
+A small DC added to I. With Q, cancels the carrier the radio leaks at its centre: adjust for the smallest spike at the centre frequency.	Um pequeno DC somado a I. Com Q, cancela a portadora que o rádio deixa escapar no centro: ajuste para o menor pico na frequência central.
+Carrier leak Q	Fuga de portadora Q
+A small DC added to Q (see Carrier leak I).	Um pequeno DC somado a Q (veja Fuga de portadora I).
+Tip: use Carrier tune and a receiver (or the preview of a test) to watch the mirror image and the centre while you adjust.	Dica: use Sintonizar portadora e um receptor (ou a pré-visualização de um teste) para acompanhar a imagem espelhada e o centro enquanto ajusta.
+Output power at the gain settings (measured with Carrier tune)	Potência de saída nas definições de ganho (medida com Sintonizar portadora)
+Send Carrier tune (a full-scale carrier) into a power meter or a calibrated receiver and write down what it reads at a few gain settings. OnAir then shows the predicted output power of every signal (moved by its own level) and can set the level for a power you type. It never limits the power.	Envie Sintonizar portadora (uma portadora em escala total) para um medidor de potência ou um receptor calibrado e anote o que ele mostra em algumas definições de ganho. O OnAir então mostra a potência de saída prevista de cada sinal (ajustada pelo seu próprio nível) e pode definir o nível para uma potência que escrever. Nunca limita a potência.
+amp	amp
+remove	remover
+Add the current level	Adicionar o nível atual
+Adds a row at the present output level; type what the meter reads next to it.	Adiciona uma linha com o nível de saída atual; escreva ao lado o que o medidor mostrar.
+Clear the calibration	Limpar a calibração
+Forgets this radio's correction and power table.	Esquece a correção e a tabela de potência deste rádio.
+a full-scale carrier at this level: about %.1f dBm (%.2f W), from this radio's power table	uma portadora em escala total neste nível: cerca de %.1f dBm (%.2f W), pela tabela de potência deste rádio
+a full-scale carrier at this level: about %.1f dBm (%.3g mW), from this radio's power table	uma portadora em escala total neste nível: cerca de %.1f dBm (%.3g mW), pela tabela de potência deste rádio
+Set the level for this power	Definir o nível para esta potência
+%.1f dB is outside this radio's gain scale (%.1f to %.1f dB); the radio will hold it at its own limit.	%.1f dB está fora da escala de ganho deste rádio (%.1f a %.1f dB); o rádio o manterá no seu próprio limite.
+Works out the gain from the measured table. It is a prediction: check it with a meter.	Calcula o ganho pela tabela medida. É uma previsão: confirme-a com um medidor.
+Disarmed: nothing was sent within two minutes of arming.	Desarmado: nada foi enviado nos dois minutos após o armamento.
+until the message is sent	até a mensagem ser enviada
+until stopped	até parar
+ends in 	termina em 
+ARMED	ARMADO
+Writing IQ file	A escrever ficheiro IQ
+ON AIR: carrier	NO AR: portadora
+ON AIR	NO AR
+disarms in %d s	desarma em %d s
+ARM	ARMAR
+Choose a radio below, or send to a dummy load (test, no RF) or an IQ file.	Escolha um rádio abaixo, ou envie para uma carga fictícia (teste, sem RF) ou para um ficheiro IQ.
+Step 1: arming makes TRANSMIT live. Nothing is sent yet. It disarms itself after two minutes, and on Stop, Space or Esc.	Passo 1: armar torna a TRANSMISSÃO ativa. Ainda nada é enviado. Desarma-se sozinho após dois minutos, e ao parar, com Espaço ou Esc.
+WRITE THE IQ FILE	ESCREVER O FICHEIRO IQ
+RUN THE TEST (no RF)	EXECUTAR O TESTE (sem RF)
+TRANSMIT ON SCHEDULE	TRANSMITIR NO AGENDAMENTO
+TRANSMIT	TRANSMITIR
+Step 2: the signal goes out now (or at the scheduled time).	Passo 2: o sinal sai agora (ou à hora agendada).
+Makes the signal without a radio: the preview, the meters and the log show what would go out.	Gera o sinal sem rádio: a pré-visualização, os medidores e o registo mostram o que sairia.
+Stops the transmission, a carrier, a pending start and the schedule, and disarms. Space and Esc do the same.	Para a transmissão, uma portadora, um início pendente e o agendamento, e desarma. Espaço e Esc fazem o mesmo.
+Once armed, the signal goes out only while you hold the button down.	Depois de armado, o sinal sai só enquanto mantiver o botão premido.
+Space or Esc = STOP	Espaço ou Esc = PARAR
+Arm the transmitter (press again to transmit)	Armar o transmissor (prima de novo para transmitir)
+Transmit##txpop	Transmitir##txpop
+empty: the mode's demo content	vazio: o conteúdo de demonstração do modo
+Nothing to type: this generator sends its built-in test signal.	Nada a escrever: este gerador envia o seu sinal de teste incorporado.
+One click: every setting below back to its default (the filter and the gain stages to automatic, no schedule). The radio's calibration is kept.	Um clique: todas as definições abaixo voltam ao padrão (o filtro e os estágios de ganho para automático, sem agendamento). A calibração do rádio é mantida.
+radio is told %.6f MHz	ao rádio é dito %.6f MHz
+Your node	O seu nó
+Long name	Nome longo
+Short name (4)	Nome curto (4)
+Node ID	ID do nó
+Like !1a2b3c4d (8 hex digits). Empty: a stable number is made from your callsign, or the long name.	Como !1a2b3c4d (8 dígitos hexadecimais). Vazio: é criado um número estável a partir do seu indicativo, ou do nome longo.
+Callsign (ham)	Indicativo (rádio amador)
+Callsign in the message	Indicativo na mensagem
+Puts "CALLSIGN: " in front of the text, so every message identifies you.	Coloca "CALLSIGN: " antes do texto, para que cada mensagem o identifique.
+Send my node info first	Enviar primeiro as informações do meu nó
+Other nodes learn your names from the node info packet, which goes out just before the text.	Os outros nós conhecem os seus nomes pelo pacote de informações do nó, que sai logo antes do texto.
+Preset	Predefinição
+The modem preset: LongFast, LongSlow, MediumFast, ShortFast, ... (the receiver must use the same).	A predefinição do modem: LongFast, LongSlow, MediumFast, ShortFast, ... (o receptor tem de usar a mesma).
+Channel name	Nome do canal
+PSK	PSK
+default (the public key), none, or the key as base64 / 32 or 64 hex digits.	predefinida (a chave pública), nenhuma, ou a chave em base64 / 32 ou 64 dígitos hexadecimais.
+Hop limit	Limite de saltos
+Sending as node	Enviar como nó
+DTMF keypad (EchoLink, IRLP, repeater commands)	Teclado DTMF (comandos de EchoLink, IRLP, repetidor)
+Press START TRANSMITTING first: the keys go out while you transmit.	Prima primeiro INICIAR TRANSMISSÃO: as teclas saem enquanto transmite.
+Key sequence	Sequência de teclas
+Send keys	Enviar teclas
+Waiting:	A aguardar:
+EchoLink: a node number connects, # disconnects, 08 reads the status (the node's own commands apply).	EchoLink: um número de nó liga, # desliga, 08 lê o estado (aplicam-se os comandos do próprio nó).
+Advanced: DTMF timing and level	Avançado: temporização e nível DTMF
+Tone length (ms)	Duração do tom (ms)
+Gap between keys (ms)	Intervalo entre teclas (ms)
+Level of each tone (%)	Nível de cada tom (%)
+Twist: high tone above low (dB)	Twist: tom agudo acima do grave (dB)
+Sync to the repeater's time slots (listen first)	Sincronizar com os intervalos de tempo do repetidor (ouvir primeiro)
+Repeater timing heard %.1f s ago (%d bursts, %.2f ms): transmits in inbound slot %d%s	Temporização do repetidor ouvida há %.1f s (%d rajadas, %.2f ms): transmite no intervalo de entrada %d%s
+, which the repeater reports busy	, que o repetidor indica como ocupado
+Repeater not heard in the last 10 s: open the DMR receiver on the repeater's output first, or the call starts at once (wakes the repeater).	Repetidor não ouvido nos últimos 10 s: abra primeiro o receptor DMR na saída do repetidor, senão a chamada começa de imediato (acorda o repetidor).
+Advanced: DMR slot timing	Avançado: temporização de intervalos DMR
+Aligned channel timing (the repeater pairs inbound slot 2 with outbound slot 1)	Temporização de canal alinhada (o repetidor associa o intervalo de entrada 2 ao de saída 1)
+Radio latency to the air (ms)	Latência do rádio até ao ar (ms)
+The receive and transmit buffering of the radio, from the moment OnAir hands over the samples to the air. Adjust until the repeater takes the call.	A memorização de receção e transmissão do rádio, desde o momento em que o OnAir entrega as amostras ao ar. Ajuste até o repetidor aceitar a chamada.
+Browse…##audio	Procurar…##audio
+Advanced: font for other scripts	Avançado: tipo de letra para outros alfabetos
+Which characters	Quais caracteres
+Browse…##hellfont	Procurar…##hellfont
+Use this font	Usar este tipo de letra
+Built-in glyphs only	Só os glifos incorporados
+Font:	Tipo de letra:
+Video generator:	Gerador de vídeo:
+Uses the stream of a generator of Tools > Digital video generator whose output is "Transmitter" (* = it is sending now). Start it there; click again to clear.	Usa o fluxo de um gerador de Ferramentas > Gerador de vídeo digital cuja saída é "Transmissor" (* = está a enviar agora). Inicie-o lá; clique de novo para limpar.
+Live UDP stream:	Fluxo UDP em direto:
+Clear##tvudp	Limpar##tvudp
+Listen on udp://@:1234##tvudp	Escutar em udp://@:1234##tvudp
+Send an MPEG-TS stream here from OBS, ffmpeg or another program, for example ffmpeg ... -f mpegts udp://127.0.0.1:1234. Type the address in the video file field to change the port or to join a multicast group (udp://239.1.1.1:1234); RTP works too. When nothing arrives the transmitter sends null packets, when too much arrives the oldest packets are dropped.	Envie aqui um fluxo MPEG-TS a partir do OBS, do ffmpeg ou de outro programa, por exemplo ffmpeg ... -f mpegts udp://127.0.0.1:1234. Escreva o endereço no campo do ficheiro de vídeo para mudar a porta ou entrar num grupo multicast (udp://239.1.1.1:1234); RTP também funciona. Quando não chega nada, o transmissor envia pacotes nulos; quando chega demais, os pacotes mais antigos são descartados.
+Listening on %s: %llu packets in, %llu queued, %llu null packets inserted, %llu dropped, %llu re-syncs	A escutar em %s: %llu pacotes entrados, %llu em fila, %llu pacotes nulos inseridos, %llu descartados, %llu resincronizações
+Send the microphone or a file with the modulation above, instead of the test signal	Enviar o microfone ou um ficheiro com a modulação acima, em vez do sinal de teste
+Multiplex	Multiplex
+Network name	Nome da rede
+Provider	Fornecedor
+First service ID	ID do primeiro serviço
+Each service is its own programme (own video and audio PIDs in the PAT / PMT / SDT). The whole-mux MPEG-TS above, if set, replaces this.	Cada serviço é o seu próprio programa (PIDs de vídeo e áudio próprios no PAT / PMT / SDT). O MPEG-TS do multiplex inteiro acima, se definido, substitui isto.
+Video generator source	Fonte do gerador de vídeo
+Source "Video generator": the live stream of Tools > Digital video generator N (Output: Transmitter), e.g. the same picture in H.264 and in H.265. Then only the generator services are sent.	Fonte "Gerador de vídeo": o fluxo em direto de Ferramentas > Gerador de vídeo digital N (Saída: Transmissor), por exemplo a mesma imagem em H.264 e em H.265. Então só são enviados os serviços do gerador.
+Service name	Nome do serviço
+Test card	Cartão de teste
+Video file	Ficheiro de vídeo
+Camera / capture card	Câmara / placa de captura
+Video generator	Gerador de vídeo
+Programme source	Fonte do programa
+Generator	Gerador
+* = it is sending to the transmitter now. Start it in Tools > Digital video generator with Output "Transmitter" and the same number. An empty service name takes the generator's own. Its mux rate is its share of the channel.	* = está a enviar para o transmissor agora. Inicie-o em Ferramentas > Gerador de vídeo digital com Saída "Transmissor" e o mesmo número. Um nome de serviço vazio usa o do gerador. A sua taxa de multiplex é a sua parte do canal.
+Resolution	Resolução
+Video codec	Codec de vídeo
+This build has no encoder for it. Patented codecs are not shipped with OnAir; a system FFmpeg that has one is used.	Esta versão não tem codificador para ele. Os codecs patenteados não vêm com o OnAir; usa-se um FFmpeg do sistema que o tenha.
+ATSC 1.0 receivers only play MPEG-2 video	Os receptores ATSC 1.0 só reproduzem vídeo MPEG-2
+Video bit rate	Taxa de bits do vídeo
+Default (1200 kbit/s)	Padrão (1200 kbit/s)
+Auto (share of the channel)	Automático (parte do canal)
+Audio bit rate (kbit/s)	Taxa de bits do áudio (kbit/s)
+0 = default (128)	0 = padrão (128)
+The sound is MP2; ATSC receivers may expect AC-3.	O som é MP2; os receptores ATSC podem esperar AC-3.
+Camera	Câmara
+Default camera	Câmara predefinida
+Test card / bars / ramp	Cartão de teste / barras / rampa
+Picture source	Fonte da imagem
+Browse…##atvvid	Procurar…##atvvid
+The camera starts only when you press TRANSMIT.	A câmara só arranca quando premir TRANSMITIR.
+Sound of the video generator	Som do gerador de vídeo
+Sound carrier	Portadora de som
+The sound the video generator encodes (its Sound setting), live.	O som que o gerador de vídeo codifica (a sua definição de Som), em direto.
+On the air: changes to the name, text and PI are sent with the next RDS group.	No ar: as alterações ao nome, texto e PI são enviadas com o próximo grupo RDS.
+Live RDS control (programme type, flags, clock, network commands)	Controlo RDS em direto (tipo de programa, sinalizadores, relógio, comandos de rede)
+Programme type (PTY)	Tipo de programa (PTY)
+Traffic programme (TP)	Programa de trânsito (TP)
+Traffic announcement (TA)	Anúncio de trânsito (TA)
+Send the clock time	Enviar a hora do relógio
+Command port (UDP and TCP)	Porta de comandos (UDP e TCP)
+Token (optional on this computer)	Token (opcional neste computador)
+Listen for RDS commands (PS=NAME, RT=text, PI=4A21 ...)	Escutar comandos RDS (PS=NOME, RT=texto, PI=4A21 ...)
+This computer only. For other computers use the headless server or the remote API (it has the token).	Só este computador. Para outros computadores use o servidor sem interface ou a API remota (que tem o token).
+Radio text from a file (first line, for a now-playing script)	Texto do rádio a partir de um ficheiro (primeira linha, para um script de "a tocar agora")
+Named services	Serviços com nome
+The audio is the built-in tones / melody: this encoder does not take a playlist.	O áudio são os tons / melodia incorporados: este codificador não aceita uma lista de reprodução.
+Send the microphone or a file with the generator's modulation, instead of the test signal	Enviar o microfone ou um ficheiro com a modulação do gerador, em vez do sinal de teste
+Your DMR ID and callsign go on the air. Voice bits are a test pattern (OnAir cannot encode AMBE+2). Not tested on air against a real repeater.	O seu ID DMR e indicativo vão para o ar. Os bits de voz são um padrão de teste (o OnAir não consegue codificar AMBE+2). Não testado no ar com um repetidor real.
+The Winlink screen fills this transmission with its session's frames. From here: one test frame.	O ecrã Winlink preenche esta transmissão com os quadros da sua sessão. Daqui: um quadro de teste.
+ATSC 3.0 sends its own ROUTE / fMP4 test programme: there is no file or name to set.	O ATSC 3.0 envia o seu próprio programa de teste ROUTE / fMP4: não há ficheiro nem nome para definir.
+This generator sends its built-in demo programme: there is nothing to type.	Este gerador envia o seu programa de demonstração incorporado: não há nada a escrever.
+TETRA sends the downlink test pattern: there is nothing to type.	O TETRA envia o padrão de teste da ligação descendente: não há nada a escrever.
+The weather fax sends its test chart (a custom image is not wired).	O fax meteorológico envia a sua carta de teste (uma imagem personalizada não está ligada).
+No callsign: the demo LoRa APRS stations are sent (EU settings).	Sem indicativo: são enviadas as estações LoRa APRS de demonstração (definições da UE).
+Sent	Enviado
+preamble	preâmbulo
+sync word	palavra de sincronização
+Tune to	Sintonizar em
+The frequency of the chosen LoRa APRS preset; the transmitter is on another one.	A frequência da predefinição LoRa APRS escolhida; o transmissor está noutra.
+Output power	Potência de saída
+Predicted from this radio's power table (Advanced > Calibration of this radio): average and peak envelope power of what is being sent. A prediction, not a measurement.	Previsto pela tabela de potência deste rádio (Avançado > Calibração deste rádio): potência média e de pico da envolvente do que está a ser enviado. Uma previsão, não uma medição.
+~%.1f dBm average, %.1f dBm peak	~%.1f dBm média, %.1f dBm pico
+Unmodulated carrier at this frequency and level, for adjusting the transmission (drive, filter, SWR, dummy-load level), not a message. Hold the button. Stop still applies. On a radio, ARM first.	Portadora não modulada nesta frequência e nível, para ajustar a transmissão (excitação, filtro, ROE, nível da carga fictícia), não uma mensagem. Mantenha o botão premido. Parar continua a valer. Num rádio, ARME primeiro.
+Nothing sent yet.	Ainda nada enviado.
+Templates	Modelos
+CQ call	Chamada CQ
+Test pattern	Padrão de teste
+Text file...	Ficheiro de texto...
+The first 200 characters of a text file become the text to send	Os primeiros 200 caracteres de um ficheiro de texto passam a ser o texto a enviar
+Choose a signal above.	Escolha um sinal acima.
+Length (s)	Duração (s)
+Sample rate (kHz, 0 = the mode's own)	Taxa de amostragem (kHz, 0 = a do próprio modo)
+Centre frequency (MHz, file info only)	Frequência central (MHz, só informação do ficheiro)
+This signal ends by itself (a message or file): it may be shorter than the length.	Este sinal termina sozinho (uma mensagem ou ficheiro): pode ser mais curto do que a duração.
+Advanced parameters	Parâmetros avançados
+Time runs downwards over the whole signal; frequency across the span (left = lowest). Colour: level re the mean density in the band.	O tempo corre de cima para baixo ao longo de todo o sinal; a frequência ao longo da faixa (esquerda = mais baixa). Cor: nível em relação à densidade média na banda.
+Span (10^x samples)	Extensão (10^x amostras)
+Samples/symbol	Amostras/símbolo
+No signal yet.	Ainda sem sinal.
+Occupied bandwidth, 99 %	Largura de banda ocupada, 99 %
+Bandwidth at -26 dB	Largura de banda a -26 dB
+the span is too narrow to hold a neighbour channel	a extensão é estreita demais para conter um canal vizinho
+Out-of-band mask	Máscara fora da banda
+No standard's own mask is built in for this mode: the generic shoulder above is a guide, not a compliance test.	Nenhuma máscara própria de norma está incorporada neste modo: o ombro genérico acima é um guia, não um teste de conformidade.
+the sample rate does not reach far enough past the band	a taxa de amostragem não chega suficientemente além da banda
+The peaks are at full scale: the limiter rounds them in a real transmission.	Os picos estão em escala total: o limitador os arredonda numa transmissão real.
+File size by format	Tamanho do ficheiro por formato
+Runs OnAir's own receiver on the signal above (with the impairments set here) and reports whether it decodes. The signal is played from a temporary file; no radio is used.	Executa o receptor próprio do OnAir sobre o sinal acima (com as degradações definidas aqui) e informa se o descodifica. O sinal é reproduzido a partir de um ficheiro temporário; não se usa rádio.
+Fading	Desvanecimento
+Doppler (Hz)	Doppler (Hz)
+Echo delay (us)	Atraso do eco (us)
+Run decoder check	Executar verificação do descodificador
+decoding...	a descodificar...
+A lock means the receiver found and decoded the signal. A mode without a lock indicator in the engine shows no lock here; check its own panel (Open in decoder).	Um bloqueio significa que o receptor encontrou e descodificou o sinal. Um modo sem indicador de bloqueio no motor não mostra bloqueio aqui; verifique o seu próprio painel (Abrir no descodificador).
+Stop the receiver first, then press Open in decoder again.	Pare primeiro o receptor e depois prima Abrir no descodificador de novo.
+No IQ file source in this build.	Nesta versão não há fonte de ficheiro IQ.
+A WAV audio file cannot be played as an IQ source.	Um ficheiro de áudio WAV não pode ser reproduzido como fonte IQ.
+Opened as the IQ file source and the mode is selected. Press Start in the receiver.	Aberto como fonte de ficheiro IQ e o modo está selecionado. Prima Iniciar no receptor.
+Audio modes: the real part of the baseband (the audio of an upper-sideband signal whose tones sit above DC).	Modos de áudio: a parte real da banda base (o áudio de um sinal de banda lateral superior cujos tons ficam acima de DC).
+Save with the impairments (noise, offset, fading) applied	Guardar com as degradações (ruído, desvio, desvanecimento) aplicadas
+Open in decoder	Abrir no descodificador
+Writes a SigMF file into the recordings folder and makes it the receiver's IQ file source in this mode. Nothing is transmitted.	Escreve um ficheiro SigMF na pasta de gravações e torna-o a fonte de ficheiro IQ do receptor neste modo. Nada é transmitido.
+Saved: 	Guardado: 
+writing...	a escrever...
+Batch export	Exportação em lote
+Sweep one parameter over a list and write one file per value. Key: a parameter key (wpm, baudIdx, kind, toneHz, ... or an advanced key such as am.depth), or impair.snr / impair.cfo. Values: 10, 20, 30 or first:last:step.	Varre um parâmetro sobre uma lista e escreve um ficheiro por valor. Chave: uma chave de parâmetro (wpm, baudIdx, kind, toneHz, ... ou uma chave avançada como am.depth), ou impair.snr / impair.cfo. Valores: 10, 20, 30 ou primeiro:último:passo.
+pick	escolher
+Values	Valores
+Not a valid list (at most 200 values).	Lista inválida (no máximo 200 valores).
+%zu files, about %s in all	%zu ficheiros, cerca de %s no total
+Export batch	Exportar lote
+Stop##batch	Parar##batch
+TX studio	Estúdio de TX
+A bench for signals: nothing here is transmitted and no radio is used. To send a signal on air, use the Transmit panel (it stays behind Arm, your licence and the band plan).	Uma bancada para sinais: nada aqui é transmitido e não se usa rádio. Para enviar um sinal no ar, use o painel Transmitir (continua sujeito a Armar, à sua licença e ao plano de bandas).
+Open the Transmit panel	Abrir o painel Transmitir
+updating...	a atualizar...
+settings changed	definições alteradas
+Update when a setting changes	Atualizar quando uma definição mudar
+(a wide signal is slow to make: turn this off and use Generate)	(um sinal largo demora a gerar: desligue isto e use Gerar)
+Generate	Gerar
+The length was cut at the sample limit (24 M samples).	A duração foi cortada no limite de amostras (24 M amostras).
+Measurements	Medições
+Decoder check	Verificação do descodificador
+Save and batch	Guardar e lote
+External PTT: the chosen rig is not in the radio list any more; sending without it.	PTT externo: o equipamento escolhido já não está na lista de rádios; a enviar sem ele.
+External PTT: the rig could not be keyed; the transmission goes on without it. 	PTT externo: não foi possível acionar o equipamento; a transmissão continua sem ele. 
+You are also responsible for your hardware: overdriving the output, an amplifier left on or a long duty cycle can damage the radio.	É também responsável pelo seu equipamento: sobrecarregar a saída, um amplificador deixado ligado ou um ciclo de trabalho longo podem danificar o rádio.
+One rule: while you transmit, and for 10 minutes after, nothing is uploaded to the OnAir map server, and nothing you transmitted in the last 24 hours (callsign, MMSI, ICAO address) is uploaded. Decoding on your screen goes on.	Uma regra: enquanto transmite, e durante 10 minutos depois, nada é enviado ao servidor de mapas do OnAir, e nada do que transmitiu nas últimas 24 horas (indicativo, MMSI, endereço ICAO) é enviado. A descodificação no ecrã continua.
+Thank you to our supporters:	Obrigado aos nossos apoiantes:
+Nothing was changed. You can try again, or take the package from the release page.	Nada foi alterado. Pode tentar de novo, ou obter o pacote na página de lançamento.
+Release page##updfail	Página de lançamento##updfail
+Downloaded and checked against its SHA-256. OnAir does not install packages by itself: run this in a terminal.	Transferido e verificado contra o seu SHA-256. O OnAir não instala pacotes por si: execute isto num terminal.
+Copy command	Copiar comando
+Release page##manual	Página de lançamento##manual
+Then start OnAir again.	Depois inicie o OnAir de novo.
+Download and check	Transferir e verificar
+Release page##avail	Página de lançamento##avail
+GitHub is hard to reach from some networks in China: keep the update source on Automatic and turn on 'Use the mirror when GitHub cannot be reached', so update checks and downloads keep working.	O GitHub é difícil de alcançar em algumas redes na China: deixe a fonte de atualização em Automático e ative 'Usar o espelho quando o GitHub não puder ser alcançado', para que as verificações e transferências de atualização continuem a funcionar.
+Clear all##clearall	Limpar tudo##clearall
+What the link offers. The bitrate is what has to be carried: the generator's TS mux rate unless you untick it. The bandwidth is the room you have on the spectrum (a channel, a band-plan segment). The C/N is the ratio of the carrier to the noise you see on the spectrum analyser, in the same bandwidth as the signal.	O que a ligação oferece. A taxa de bits é o que tem de ser transportado: a taxa de multiplex TS do gerador, a não ser que a desmarque. A largura de banda é o espaço que tem no espetro (um canal, um segmento do plano de bandas). A C/N é a relação entre a portadora e o ruído que vê no analisador de espetro, na mesma largura de banda do sinal.
+The mode with the smallest bandwidth that carries the bitrate at this C/N, over all systems and with the parameters set in their blocks; between modes of the same bandwidth, the one with the most C/N margin. Set parameters in a block (or the bandwidth) to steer it, e.g. to a system your receiver has.	O modo com a menor largura de banda que transporta a taxa de bits com esta C/N, em todos os sistemas e com os parâmetros definidos nos seus blocos; entre modos de igual largura de banda, o que tiver mais margem de C/N. Defina parâmetros num bloco (ou a largura de banda) para o orientar, por exemplo para um sistema que o seu receptor tenha.
+Bitrate	Taxa de bits
+The generator's TS mux rate	A taxa de multiplex TS do gerador
+No mode has these parameters.	Nenhum modo tem estes parâmetros.
+The C/N is too low: these parameters need at least	A C/N é baixa demais: estes parâmetros precisam de pelo menos
+No mode with these parameters carries the bitrate within the bandwidth.	Nenhum modo com estes parâmetros transporta a taxa de bits dentro da largura de banda.
+Any	Qualquer
+All on Any	Todos em Qualquer
+Spectral efficiency	Eficiência espetral
+Available modes	Modos disponíveis
+Max Mbit/s	Máx. Mbit/s
+Mbit/s	Mbit/s
+Margin dB	Margem dB
+Most optimal mode	Modo mais ótimo
+No mode carries this bitrate within this bandwidth at this C/N. Allow more bandwidth, a lower bitrate or a better C/N, or leave more parameters on Any.	Nenhum modo transporta esta taxa de bits dentro desta largura de banda com esta C/N. Permita mais largura de banda, uma taxa de bits mais baixa ou uma C/N melhor, ou deixe mais parâmetros em Qualquer.
+Capacity in the bandwidth	Capacidade na largura de banda
+Capacity	Capacidade
+C/N needed	C/N necessária
+C/N margin	Margem de C/N
+Modes per system	Modos por sistema
+Still picture	Imagem fixa
+Test generator	Gerador de teste
+RTMP server (OBS Studio)	Servidor RTMP (OBS Studio)
+Colour bars	Barras de cor
+Grey ramp	Rampa de cinzentos
+Test tone (1 kHz)	Tom de teste (1 kHz)
+Sound of the video file / stream	Som do ficheiro de vídeo / fluxo
+Your own sound file / folder	O seu ficheiro / pasta de som
+MPEG-TS file (.ts)	Ficheiro MPEG-TS (.ts)
+UDP stream	Fluxo UDP
+RTP stream	Fluxo RTP
+Transmitter (OnAir TX)	Transmissor (OnAir TX)
+Stretch	Esticar
+Letterbox	Letterbox
+Crop	Cortar
+Video only	Só vídeo
+Video + audio	Vídeo + áudio
+Video + multiple audio tracks	Vídeo + várias faixas de áudio
+CBR	CBR
+Constrained VBR	VBR restrito
+VBR / CRF	VBR / CRF
+I-only	Só I
+Baseline	Baseline
+Main	Main
+High	High
+Left to right	Da esquerda para a direita
+Right to left	Da direita para a esquerda
+Transport stream	Fluxo de transporte
+What is encoded. Camera: a webcam or an HDMI / SDI capture card, opened only when you press Start. Still picture: one image sent as a continuous stream (a test card, a slide). Video file: any file FFmpeg can read, played from the start and looped when the length is longer. Test generator: a copy of the transmitter's own moving test picture (the test transport stream the DVB-T2 T2Generator carries in its real PLP). RTMP server: OBS Studio, on this PC or another one on the network, streams its picture and sound to OnAir; nothing else needs to be installed. Put a callsign or other text on it with the Preview tab.	O que é codificado. Câmara: uma webcam ou uma placa de captura HDMI / SDI, aberta só quando premir Iniciar. Imagem fixa: uma imagem enviada como fluxo contínuo (um cartão de teste, um slide). Ficheiro de vídeo: qualquer ficheiro que o FFmpeg leia, reproduzido desde o início e repetido quando a duração for maior. Gerador de teste: uma cópia da imagem de teste em movimento do próprio transmissor (o fluxo de transporte de teste que o T2Generator DVB-T2 leva no seu PLP real). Servidor RTMP: o OBS Studio, neste PC ou noutro da rede, envia a sua imagem e som para o OnAir; não é preciso instalar mais nada. Coloque um indicativo ou outro texto com o separador Pré-visualização.
+The cameras and capture cards found when this window opened. Press Refresh after plugging one in.	As câmaras e placas de captura encontradas quando esta janela abriu. Prima Atualizar depois de ligar uma.
+A PNG, JPEG, BMP or other picture. It is scaled to the resolution below with the picture fit you choose.	Uma imagem PNG, JPEG, BMP ou outra. É redimensionada para a resolução abaixo com o ajuste de imagem que escolher.
+The length below follows the file when you choose it. Picture and sound are decoded in step, so a file is encoded faster than real time when the output is a .ts file.	A duração abaixo segue o ficheiro quando o escolhe. Imagem e som são descodificados em sincronia, por isso um ficheiro é codificado mais depressa do que em tempo real quando a saída é um ficheiro .ts.
+RTMP address	Endereço RTMP
+Where OnAir listens for the RTMP stream, rtmp://address:port/application/stream key. 0.0.0.0 listens on every network card of this PC; port 1935 is the usual RTMP port. In OBS Studio: Settings > Stream, Service "Custom...", and copy the Server and Stream key shown below. One sender at a time; when it stops, OnAir waits for the next one and sends a black picture meanwhile. Windows asks once whether OnAir may accept connections from the network: allow it for private networks.	Onde o OnAir escuta o fluxo RTMP, rtmp://endereço:porta/aplicação/chave do fluxo. 0.0.0.0 escuta em todas as placas de rede deste PC; a porta 1935 é a porta RTMP habitual. No OBS Studio: Definições > Transmissão, Serviço "Personalizado...", e copie o Servidor e a Chave do fluxo mostrados abaixo. Um emissor de cada vez; quando parar, o OnAir aguarda o seguinte e entretanto envia uma imagem preta. O Windows pergunta uma vez se o OnAir pode aceitar ligações da rede: permita-o para redes privadas.
+Pattern	Padrão
+The test generator's picture. Test card: colour bars, a moving sweep and a chequerboard with a bouncing ball, so motion and lost packets are easy to see. Colour bars and Grey ramp: still pictures to check colours and levels. A white bar grows along the bottom once a second.	A imagem do gerador de teste. Cartão de teste: barras de cor, um varrimento em movimento e um xadrez com uma bola a saltar, para que o movimento e os pacotes perdidos sejam fáceis de ver. Barras de cor e Rampa de cinzentos: imagens fixas para verificar cores e níveis. Uma barra branca cresce na base uma vez por segundo.
+Picture fit	Ajuste de imagem
+When the source has another shape than the output (a 4:3 camera in a 16:9 picture). Stretch: fill the picture, shapes look wider or narrower. Letterbox: keep the whole source, with black bars. Crop: fill the picture and cut the edges.	Quando a fonte tem outra forma que a saída (uma câmara 4:3 numa imagem 16:9). Esticar: preenche a imagem, as formas parecem mais largas ou mais estreitas. Letterbox: mantém a fonte inteira, com barras pretas. Cortar: preenche a imagem e corta as bordas.
+What the audio tracks carry. The test tone (1 kHz at -20 dBFS) is handy to check a receiver's sound. The sound of the video file or of the RTMP stream is only there with a video file or the RTMP server as input. Silence still makes a valid audio track.	O que as faixas de áudio transportam. O tom de teste (1 kHz a -20 dBFS) serve para verificar o som de um receptor. O som do ficheiro de vídeo ou do fluxo RTMP só existe com um ficheiro de vídeo ou o servidor RTMP como entrada. O silêncio também faz uma faixa de áudio válida.
+The sound input to use. It is opened only when you press Start.	A entrada de som a usar. Só é aberta quando premir Iniciar.
+MPEG-TS file (.ts): a transport stream file; give it to the transmitter as its "MPEG-TS / video file", it is sent as it is. UDP or RTP stream: sent over the network in real time, to watch in VLC or feed another program. RTP adds a small header with a sequence number, so a player can see lost packets.	Ficheiro MPEG-TS (.ts): um ficheiro de fluxo de transporte; entregue-o ao transmissor como "Ficheiro MPEG-TS / de vídeo", é enviado tal como está. Fluxo UDP ou RTP: enviado pela rede em tempo real, para ver no VLC ou alimentar outro programa. O RTP acrescenta um pequeno cabeçalho com número de sequência, para que um reprodutor veja os pacotes perdidos.
+FFmpeg arguments	Argumentos do FFmpeg
+Extra options for the video encoder, written like on the ffmpeg command line: -preset slow -tune zerolatency -x264-params keyint=50. They are passed to the encoder as a list of options, never through a shell, and they win over the settings above. Options that would change the input, output, container, codec, filters or hardware set-up (-i, -f, -c, -vf, -map, -hwaccel ...) are refused. An option the encoder does not know is reported under the picture after starting. Audio options are not taken.	Opções extra para o codificador de vídeo, escritas como na linha de comandos do ffmpeg: -preset slow -tune zerolatency -x264-params keyint=50. São passadas ao codificador como lista de opções, nunca por uma shell, e prevalecem sobre as definições acima. As opções que alterariam a entrada, a saída, o contentor, o codec, os filtros ou a configuração de hardware (-i, -f, -c, -vf, -map, -hwaccel ...) são recusadas. Uma opção que o codificador não conheça é indicada sob a imagem depois de iniciar. Opções de áudio não são aceites.
+Name for the transmitter	Nome para o transmissor
+The transmitter reads this generator's stream by this name. Several generators can run at once (the tabs at the top); each has its own name: generator:1, generator:2 ...	O transmissor lê o fluxo deste gerador por este nome. Vários geradores podem correr ao mesmo tempo (os separadores no topo); cada um tem o seu nome: generator:1, generator:2 ...
+Where the .ts file is written. An existing file is replaced.	Onde o ficheiro .ts é escrito. Um ficheiro existente é substituído.
+The PC that receives the stream (unicast, e.g. 192.168.1.20) or a multicast group (239.0.0.0 to 239.255.255.255) that any PC on the network can join. Port 5000 unless you change it. 127.0.0.1 is this PC.	O PC que recebe o fluxo (unicast, por exemplo 192.168.1.20) ou um grupo multicast (239.0.0.0 a 239.255.255.255) a que qualquer PC da rede se pode juntar. Porta 5000, salvo se a mudar. 127.0.0.1 é este PC.
+TTL	TTL
+Multicast only: how many routers the stream may cross. 1 keeps it on this network.	Só multicast: quantos routers o fluxo pode atravessar. 1 mantém-no nesta rede.
+How long the .ts file is. One minute for a still picture unless you change it; the file's own length for a video. A stream has no length: it runs until you press Stop.	A duração do ficheiro .ts. Um minuto para uma imagem fixa, salvo se a mudar; a duração do próprio ficheiro para um vídeo. Um fluxo não tem duração: corre até premir Parar.
+TS content	Conteúdo TS
+Which streams go into the transport stream. Audio uses part of the capacity. Multiple audio tracks carry the same sound on their own PIDs, to test receivers that offer a language choice.	Que fluxos entram no fluxo de transporte. O áudio usa parte da capacidade. Várias faixas de áudio levam o mesmo som nos seus próprios PIDs, para testar receptores que oferecem escolha de idioma.
+Audio tracks	Faixas de áudio
+How many audio tracks, each at the audio bitrate below.	Quantas faixas de áudio, cada uma à taxa de bits de áudio abaixo.
+Rate control	Controlo de taxa
+CBR: a constant rate, predictable, what a broadcast link needs. Constrained VBR: the rate varies with the scene up to 1.5 times the bitrate, so the mux rate needs headroom for the peaks. VBR / CRF: a constant quality instead of a rate (x264 and x265 only), capped at twice the bitrate.	CBR: taxa constante, previsível, o que uma ligação de radiodifusão precisa. VBR restrito: a taxa varia com a cena até 1,5 vezes a taxa de bits, por isso a taxa de multiplex precisa de margem para os picos. VBR / CRF: qualidade constante em vez de taxa (só x264 e x265), limitada ao dobro da taxa de bits.
+Video bitrate	Taxa de bits do vídeo
+More bitrate generally gives a better picture but uses more of the channel. Auto follows a rule of thumb for this codec, resolution, frame rate and frame types; the estimate on the right shows what the whole stream then needs. Untick Auto to set your own. MPEG-2 has a lowest bitrate for each picture size (about 160 bit/s per 16x16 block, e.g. 150 kbit/s at 640x360): a picture must reach the receiver within about 0.7 s.	Mais taxa de bits geralmente dá melhor imagem, mas usa mais do canal. Automático segue uma regra prática para este codec, resolução, taxa de quadros e tipos de quadro; a estimativa à direita mostra o que todo o fluxo então precisa. Desmarque Automático para definir a sua. O MPEG-2 tem uma taxa de bits mínima para cada tamanho de imagem (cerca de 160 bit/s por bloco de 16x16, por exemplo 150 kbit/s a 640x360): uma imagem tem de chegar ao receptor em cerca de 0,7 s.
+CRF	CRF
+The quality level: lower is better and costs more bits. 18 is close to transparent, 23 is the x264 default, 28 is clearly softer.	O nível de qualidade: mais baixo é melhor e custa mais bits. 18 está quase transparente, 23 é o padrão do x264, 28 é claramente mais suave.
+Frame rate	Taxa de quadros
+Pictures per second. Lower rates need less data for motion but look less smooth. Some equipment takes only certain rates: 25 fps in 50 Hz countries, 30 fps in 60 Hz countries.	Imagens por segundo. Taxas mais baixas precisam de menos dados para o movimento, mas parecem menos suaves. Alguns equipamentos aceitam só certas taxas: 25 fps em países de 50 Hz, 30 fps em países de 60 Hz.
+The size of the encoded picture. Lower resolution needs less bitrate and less encoder time. Use a size your receiver supports: 720x576 is standard definition in Europe, 1280x720 and 1920x1080 are HD.	O tamanho da imagem codificada. Resolução mais baixa precisa de menos taxa de bits e menos tempo de codificação. Use um tamanho que o seu receptor suporte: 720x576 é definição padrão na Europa, 1280x720 e 1920x1080 são HD.
+Frame types	Tipos de quadro
+I/P/B: the best compression (B-frames predict from both sides). I/P: no B-frames, a little lower delay. I-only: every picture stands alone; possible, but it needs much more bitrate for the same quality.	I/P/B: a melhor compressão (os quadros B preveem a partir dos dois lados). I/P: sem quadros B, um pouco menos de atraso. Só I: cada imagem fica sozinha; possível, mas precisa de muito mais taxa de bits para a mesma qualidade.
+GOP	GOP
+The time between two keyframes (I-frames). A receiver can start or recover only on a keyframe, so a short GOP helps after a dropout and when switching channel; a long GOP compresses better. 1 to 2 s is common for broadcast.	O tempo entre dois quadros-chave (quadros I). Um receptor só arranca ou recupera num quadro-chave, por isso um GOP curto ajuda após uma falha e ao mudar de canal; um GOP longo comprime melhor. 1 a 2 s é comum na radiodifusão.
+H.264 only. Baseline: simple decoders, no B-frames. Main: the broadcast default, every receiver decodes it. High: better compression, for newer receivers.	Só H.264. Baseline: descodificadores simples, sem quadros B. Main: o padrão da radiodifusão, que todo o receptor descodifica. High: melhor compressão, para receptores mais recentes.
+Pixel format	Formato de píxeis
+4:2:0 colour at 8 bits per sample, the common choice that every receiver decodes. Other formats would need the whole chain to support them.	Cor 4:2:0 a 8 bits por amostra, a escolha comum que todo o receptor descodifica. Outros formatos precisariam de toda a cadeia para os suportar.
+Encoder preset	Predefinição do codificador
+x264 / x265 only. Slower presets compress better (a better picture at the same bitrate) but need more CPU. For a live camera or stream, choose the slowest preset that still keeps up; a warning shows frames that come late.	Só x264 / x265. Predefinições mais lentas comprimem melhor (melhor imagem à mesma taxa de bits), mas precisam de mais CPU. Para uma câmara ou fluxo em direto, escolha a predefinição mais lenta que ainda acompanhe; um aviso mostra os quadros atrasados.
+Latency tuning	Ajuste de latência
+x264 / x265 only. zerolatency removes the encoder's look-ahead and B-frames, so a live picture arrives sooner, at some cost in compression.	Só x264 / x265. zerolatency remove o look-ahead e os quadros B do codificador, para que a imagem em direto chegue mais cedo, com algum custo na compressão.
+Audio codec	Codec de áudio
+Choose one your receiver decodes. MPEG-1 Layer II is accepted by nearly every DVB receiver; AAC sounds better at the same bitrate; AC-3 is common on HD channels. Only the encoders of this FFmpeg are listed.	Escolha um que o seu receptor descodifique. O MPEG-1 Layer II é aceite por quase todo o receptor DVB; o AAC soa melhor à mesma taxa de bits; o AC-3 é comum nos canais HD. Só são listados os codificadores deste FFmpeg.
+Audio bitrate	Taxa de bits do áudio
+Per track. 64 to 96 kbit/s is fine for speech in mono, 128 to 192 kbit/s for music in stereo (MPEG-1 Layer II needs the higher end).	Por faixa. 64 a 96 kbit/s chega para fala em mono, 128 a 192 kbit/s para música em estéreo (o MPEG-1 Layer II precisa da parte alta).
+48 kHz is the broadcast standard; use 32 or 44.1 kHz only if your receiver needs it.	48 kHz é o padrão da radiodifusão; use 32 ou 44,1 kHz só se o seu receptor precisar.
+Mono saves some bitrate; stereo needs more.	O mono poupa alguma taxa de bits; o estéreo precisa de mais.
+TS mux rate	Taxa de multiplex TS
+Service ID	ID do serviço
+The programme number in the PAT and PMT, and the service ID in the SDT. Receivers use it to find the programme; 1 is fine unless you test something specific.	O número do programa no PAT e no PMT, e o ID do serviço no SDT. Os receptores usam-no para encontrar o programa; 1 serve, salvo se testar algo específico.
+The channel name a receiver shows in its list (from the SDT).	O nome do canal que um receptor mostra na sua lista (do SDT).
+The provider name in the SDT; some receivers show it with the channel.	O nome do fornecedor no SDT; alguns receptores mostram-no com o canal.
+PIDs	PIDs
+The packet IDs of the PMT, the video and the audio. Automatic gives one programme with the usual PIDs (PMT 0x1000, video 0x100, audio 0x101). Set them yourself to test a receiver's handling of specific PIDs.	Os IDs de pacote do PMT, do vídeo e do áudio. Automático dá um programa com os PIDs habituais (PMT 0x1000, vídeo 0x100, áudio 0x101). Defina-os você mesmo para testar como um receptor trata PIDs específicos.
+PMT PID	PID do PMT
+Where the programme map table is sent (0x20 to 0x1FFE).	Onde é enviada a tabela de mapa de programas (0x20 a 0x1FFE).
+Video PID	PID de vídeo
+The packet ID of the video stream.	O ID de pacote do fluxo de vídeo.
+Audio PID	PID de áudio
+The packet ID of the first audio track; further tracks follow it.	O ID de pacote da primeira faixa de áudio; as seguintes seguem-na.
+Encodes a camera, a still picture or a video file, with the overlay of the second tab, into an MPEG transport stream: a .ts file, or a UDP / RTP stream to watch in VLC. A .ts file can be given to the transmitter as its "MPEG-TS / video file". The estimate on the right of the first tab shows the bitrate the settings need, so you can fit the stream to your DVB link before encoding; the tab Digital Television Mode Selector shows which DVB modes carry it in your bandwidth at your C/N. Each setting has its own (?). The whole guide: docs/VIDEO-GENERATOR.md.	Codifica uma câmara, uma imagem fixa ou um ficheiro de vídeo, com a sobreposição do segundo separador, num fluxo de transporte MPEG: um ficheiro .ts, ou um fluxo UDP / RTP para ver no VLC. Um ficheiro .ts pode ser entregue ao transmissor como "Ficheiro MPEG-TS / de vídeo". A estimativa à direita do primeiro separador mostra a taxa de bits que as definições precisam, para ajustar o fluxo à sua ligação DVB antes de codificar; o separador Seletor de modo de televisão digital DVB mostra que modos DVB o levam na sua largura de banda com a sua C/N. Cada definição tem o seu próprio (?). O guia completo: docs/VIDEO-GENERATOR.md.
+Picture set: 	Imagem definida: 
+Video set: 	Vídeo definido: 
+Sound set: 	Som definido: 
+Not a picture, video or sound: 	Não é uma imagem, vídeo ou som: 
+Default##vgrtmp	Padrão##vgrtmp
+Not available in this build	Não disponível nesta versão
+this PC	este PC
+In OBS Studio: Settings > Stream, Service "Custom..."	No OBS Studio: Definições > Transmissão, Serviço "Personalizado..."
+Stream key	Chave do fluxo
+(empty)	(vazio)
+This PC	Este PC
+Refresh##vgcam	Atualizar##vgcam
+No camera found. Connect one and press Refresh.	Nenhuma câmara encontrada. Ligue uma e prima Atualizar.
+Picture or folder	Imagem ou pasta
+Video file or folder	Ficheiro de vídeo ou pasta
+File...##vgpath	Ficheiro...##vgpath
+Folder...##vgpath	Pasta...##vgpath
+Nothing to play there: choose a file, or a folder with pictures / videos.	Não há nada para reproduzir aí: escolha um ficheiro, ou uma pasta com imagens / vídeos.
+Slideshow of %d pictures, in name order	Diaporama de %d imagens, por ordem de nome
+%d videos, played in name order	%d vídeos, reproduzidos por ordem de nome
+Start again at the end##vgloop	Recomeçar no fim##vgloop
+Seconds per picture	Segundos por imagem
+Tip: drag a picture, video, sound file or folder onto this window.	Dica: arraste uma imagem, vídeo, ficheiro de som ou pasta para esta janela.
+When the source has another shape than the output (a 4:3 camera in 16:9): stretch it, keep it whole with black bars, or fill the picture and cut the edges	Quando a fonte tem outra forma que a saída (uma câmara 4:3 em 16:9): estique-a, mantenha-a inteira com barras pretas, ou preencha a imagem e corte as bordas
+Only with a video file or the RTMP server as input	Só com um ficheiro de vídeo ou o servidor RTMP como entrada
+Sound file or folder	Ficheiro ou pasta de som
+File...##vgapath	Ficheiro...##vgapath
+Folder...##vgapath	Pasta...##vgapath
+No sound files there.	Não há ficheiros de som aí.
+%d sound files, played in name order	%d ficheiros de som, reproduzidos por ordem de nome
+The sound file replaces the camera's microphone.	O ficheiro de som substitui o microfone da câmara.
+Browse...##vgts	Procurar...##vgts
+Copy##vgspec	Copiar##vgspec
+In Transmit, choose "Video generator" as the video source (or type this name as the video file). Start streaming here first: until then the transmitter sends null packets.	Em Transmitir, escolha "Gerador de vídeo" como fonte de vídeo (ou escreva este nome como ficheiro de vídeo). Inicie a transmissão aqui primeiro: até lá o transmissor envia pacotes nulos.
+The receiving PC (unicast) or a multicast group such as 239.1.1.1	O PC recetor (unicast) ou um grupo multicast como 239.1.1.1
+continuous while streaming	contínuo durante a transmissão
+needs an NVIDIA graphics card (GeForce GTX 600 or newer) with a current driver	precisa de uma placa gráfica NVIDIA (GeForce GTX 600 ou mais recente) com um driver atual
+needs an AMD Radeon graphics card with a current driver	precisa de uma placa gráfica AMD Radeon com um driver atual
+needs Intel graphics (Quick Sync) with its driver, switched on in the BIOS	precisa de gráficos Intel (Quick Sync) com o seu driver, ativados na BIOS
+not supported by the generator yet: it wants the pictures on the graphics card	ainda não suportado pelo gerador: quer as imagens na placa gráfica
+needs a Mac with a hardware video encoder	precisa de um Mac com codificador de vídeo por hardware
+Windows found no graphics card encoder for it; Windows' own software encoder is used instead when it works	O Windows não encontrou codificador na placa gráfica para isto; usa-se o codificador por software do próprio Windows quando funciona
+needs the HEVC Video Extensions from the Microsoft Store	precisa das Extensões de Vídeo HEVC da Microsoft Store
+needs Windows Media Foundation (the Media Feature Pack on Windows N editions)	precisa do Windows Media Foundation (o Media Feature Pack nas edições Windows N)
+does not work on this computer	não funciona neste computador
+The list shows only the encoders that work on this computer. A hardware encoder needs the matching graphics card and driver.	A lista mostra só os codificadores que funcionam neste computador. Um codificador de hardware precisa da placa gráfica e do driver correspondentes.
+Not available here:	Não disponível aqui:
+No %s encoder works here: the FFmpeg OnAir is built with has none for this computer. The bundled LGPL build has no H.264 or H.265 software encoder (x264 and x265 are GPL).	Nenhum codificador %s funciona aqui: o FFmpeg com que o OnAir é compilado não tem nenhum para este computador. A versão LGPL incluída não tem codificador de software H.264 ou H.265 (x264 e x265 são GPL).
+Hardware encoder: preset, tuning and CRF do not apply	Codificador de hardware: predefinição, ajuste e CRF não se aplicam
+CRF needs x264 or x265	CRF precisa de x264 ou x265
+CBR gives a predictable rate; VBR varies with the scene and needs headroom for the peaks	CBR dá uma taxa previsível; VBR varia com a cena e precisa de margem para os picos
+kbit/s	kbit/s
+Auto##vgvkbps	Automático##vgvkbps
+Follow the suggestion for this codec, resolution, frame rate and frame types	Seguir a sugestão para este codec, resolução, taxa de quadros e tipos de quadro
+The lowest video bitrate for MPEG-2 at	A taxa de bits de vídeo mais baixa para MPEG-2 a
+MPEG-2 tells the receiver with each picture how long to wait for it, at most about 0.7 s. Even at the lowest quality, a picture of this size needs about 160 bit/s per 16x16 block to arrive in time; below that the encoder cannot make a valid stream. For a lower bitrate, choose a smaller picture, or H.264 / H.265 if this FFmpeg has them.	O MPEG-2 diz ao receptor, com cada imagem, quanto tempo esperar por ela, no máximo cerca de 0,7 s. Mesmo na qualidade mais baixa, uma imagem deste tamanho precisa de cerca de 160 bit/s por bloco de 16x16 para chegar a tempo; abaixo disso o codificador não consegue fazer um fluxo válido. Para uma taxa de bits mais baixa, escolha uma imagem mais pequena, ou H.264 / H.265 se este FFmpeg os tiver.
+Lower is better quality and more bits. The rate is capped at twice the bitrate above.	Mais baixo é melhor qualidade e mais bits. A taxa é limitada ao dobro da taxa de bits acima.
+This encoder makes no B-frames	Este codificador não faz quadros B
+I-only is possible but needs much more bitrate for the same quality	Só I é possível, mas precisa de muito mais taxa de bits para a mesma qualidade
+all-intra	todo intra
+H.264 profiles only	só perfis H.264
+yuv420p, 8-bit (the common choice every receiver takes)	yuv420p, 8 bits (a escolha comum que todo o receptor aceita)
+Slower presets compress better but need more time	Predefinições mais lentas comprimem melhor mas precisam de mais tempo
+x264 and x265 only	só x264 e x265
+zerolatency	zerolatency
+Less encoder buffering for live use, at some cost in compression (no B-frames)	Menos memorização intermédia do codificador para uso em direto, com algum custo na compressão (sem quadros B)
+encoder option(s) will be passed	opção(ões) do codificador serão passadas
+none available	nenhuma disponível
+Auto##vgmux	Automático##vgmux
+The total TS rate with signalling and null packets. Set it to what the DVB link carries, or let it follow the estimate.	A taxa TS total com sinalização e pacotes nulos. Defina-a para o que a ligação DVB transporta, ou deixe-a seguir a estimativa.
+Automatic##vgpid	Automático##vgpid
+Audio track n uses the audio PID + n, up to	A faixa de áudio n usa o PID de áudio + n, até
+Estimated bitrate	Taxa de bits estimada
+Indicative: a rule of thumb per codec, not a measurement	Indicativa: uma regra prática por codec, não uma medição
+Video peak	Pico de vídeo
+PES and TS headers, PCR	Cabeçalhos PES e TS, PCR
+PAT, PMT, SDT	PAT, PMT, SDT
+Suggested mux rate	Taxa de multiplex sugerida
+Mux rate used	Taxa de multiplex usada
+video | audio | headers | signalling | null packets	vídeo | áudio | cabeçalhos | sinalização | pacotes nulos
+Off: only the input, the resolution and the frame rate; every other setting keeps its value. On: the output (file or stream), the sound and every encoder and transport stream setting.	Desligado: só a entrada, a resolução e a taxa de quadros; cada outra definição mantém o seu valor. Ligado: a saída (ficheiro ou fluxo), o som e todas as definições do codificador e do fluxo de transporte.
+Your text	O seu texto
+Rolling text: news, call sign, frequency...	Texto em movimento: notícias, indicativo, frequência...
+Drag onto the picture	Arraste para cima da imagem
+Drag a block from this list onto the picture, or double-click it to put it in the middle. Drag a block to move it, and the blue corner to resize a logo or the rolling band. Magnetic: blocks snap to each other's edges and to the picture's edges and centre; hold Alt to place freely. Click a block to change its text, font size, colour and box on the right; Delete removes it. Parameter blocks show the current value from the first tab and follow it. What you see is drawn by the same code as the encoded picture; while encoding, the picture here is the encoder's own and your changes go out on the next frame. More in docs/VIDEO-GENERATOR.md.	Arraste um bloco desta lista para cima da imagem, ou clique duas vezes nele para o pôr no meio. Arraste um bloco para o mover, e o canto azul para redimensionar um logótipo ou a faixa em movimento. Magnético: os blocos encaixam nas bordas uns dos outros e nas bordas e no centro da imagem; mantenha Alt para posicionar livremente. Clique num bloco para mudar o seu texto, tamanho de letra, cor e caixa à direita; Delete remove-o. Os blocos de parâmetros mostram o valor atual do primeiro separador e acompanham-no. O que vê é desenhado pelo mesmo código da imagem codificada; durante a codificação, a imagem aqui é a do próprio codificador e as suas alterações saem no quadro seguinte. Mais em docs/VIDEO-GENERATOR.md.
+Logo	Logótipo
+A logo from a PNG file (transparency kept), scaled into its box	Um logótipo de um ficheiro PNG (transparência mantida), redimensionado para a sua caixa
+Your own text, more lines allowed	O seu próprio texto, com mais linhas permitidas
+Rolling text	Texto em movimento
+A band with text running through it; direction and speed per block	Uma faixa com texto a correr por ela; direção e velocidade por bloco
