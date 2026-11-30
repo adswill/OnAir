@@ -1,0 +1,403 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
+
+#include "dect2/fastscan/hunt.h"
+#include <algorithm>
+#include <atomic>
+#include <cmath>
+#include <map>
+
+namespace dect2 {
+namespace fastscan {
+
+const std::vector<HuntTarget>& huntTargets() {
+    static const std::vector<HuntTarget> v = {
+        //  id        name              raster  bw      sym    confirm
+        {"pocsag", "POCSAG pager",      12500,  12500,  1200,  0.70},
+        {"dmr",    "DMR",               12500,  12500,  4800,  0.12},
+        {"p25",    "P25 phase 1",       12500,  12500,  4800,  0.20},
+        {"nxdn",   "NXDN",              12500,  12500,  4800,  0.20},
+        {"am",     "AM airband",        25000,  25000,  0,     0.10},
+    };
+    return v;
+}
+const HuntTarget* huntTarget(const std::string& id) {
+    for (const auto& t : huntTargets()) if (t.id == id) return &t;
+    return nullptr;
+}
+
+HuntSetup huntSetup(const FreqRange& range, const HuntTarget& t, double userBwHz, const RadioProfile& r, double settleSec) {
+    HuntSetup s;
+    s.channelHz = t.rasterHz;
+    if (userBwHz > s.channelHz) s.channelHz = userBwHz;
+    s.stepHz = std::max(s.channelHz * 2, r.rateHz * r.usableFrac);
+    s.dwellSec = std::max(r.minDwellSec, std::max(0.0015, 3072.0 / r.rateHz));
+    s.settleSec = settleSec >= 0 ? settleSec : (r.nativeSweep ? r.nativeRetuneSec : r.retuneSec);
+    s.confirmSec = t.confirmSec;
+    const double w = std::max(0.0, range.hiHz - range.loHz);
+    s.hops = std::max(1, (int)std::ceil(w / s.stepHz));
+    const double hop = s.settleSec + s.dwellSec;
+    s.sweepSec = s.hops * hop;
+    s.hopsPerSec = 1.0 / hop;
+    return s;
+}
+
+double fastHopSec(const RadioProfile& r, double settleSec, double blockBytes, double lookSec) {
+    return settleSec + blockBytes / (r.rateHz * 2.0) + lookSec;
+}
+
+// ---------------- DSP helpers ----------------
+namespace {
+using cd = std::complex<double>;
+
+void fft(std::vector<cd>& a) {
+    const size_t n = a.size();
+    for (size_t i = 1, j = 0; i < n; i++) {
+        size_t bit = n >> 1;
+        for (; j & bit; bit >>= 1) j ^= bit;
+        j ^= bit;
+        if (i < j) std::swap(a[i], a[j]);
+    }
+    for (size_t len = 2; len <= n; len <<= 1) {
+        const double ang = -2 * M_PI / (double)len;
+        const cd wl(std::cos(ang), std::sin(ang));
+        for (size_t i = 0; i < n; i += len) {
+            cd w(1, 0);
+            for (size_t k = 0; k < len / 2; k++) {
+                const cd u = a[i + k], v = a[i + k + len / 2] * w;
+                a[i + k] = u + v;
+                a[i + k + len / 2] = u - v;
+                w *= wl;
+            }
+        }
+    }
+}
+
+// Mix offHz to zero, two cascaded boxcars of length d (a CIC of order 2) and decimate by d.
+std::vector<cd> channel(const cf32* x, size_t n, double rate, double offHz, int d) {
+    std::vector<cd> m(n);
+    const double w = -2 * M_PI * offHz / rate;
+    for (size_t i = 0; i < n; i++) m[i] = cd(x[i].real(), x[i].imag()) * std::polar(1.0, w * (double)i);
+    auto box = [&](std::vector<cd>& v) {
+        std::vector<cd> o(v.size());
+        cd acc(0, 0);
+        for (size_t i = 0; i < v.size(); i++) {
+            acc += v[i];
+            if (i >= (size_t)d) acc -= v[i - d];
+            o[i] = acc / (double)d;
+        }
+        v.swap(o);
+    };
+    box(m); box(m);
+    std::vector<cd> out;
+    for (size_t i = (size_t)d; i < n; i += d) out.push_back(m[i]);
+    return out;
+}
+
+std::vector<double> discriminator(const std::vector<cd>& z) {
+    std::vector<double> d;
+    if (z.size() < 2) return d;
+    d.resize(z.size() - 1);
+    for (size_t i = 1; i < z.size(); i++) d[i - 1] = std::arg(z[i] * std::conj(z[i - 1]));
+    return d;
+}
+
+std::vector<double> levels(uint64_t bits, int nSym) {   // dibit 01 +3, 00 +1, 10 -1, 11 -3
+    std::vector<double> p(nSym);
+    for (int i = 0; i < nSym; i++) {
+        const int db = (int)((bits >> (2 * (nSym - 1 - i))) & 3);
+        p[i] = db == 1 ? 3 : db == 0 ? 1 : db == 2 ? -1 : -3;
+    }
+    return p;
+}
+
+struct SyncSpec { std::vector<std::vector<double>> pats; double minR; int period, minHits; };
+
+SyncSpec syncSpec(const std::string& id) {
+    SyncSpec s;
+    if (id == "dmr") {
+        for (uint64_t b : {0x755FD7DF75F7ULL, 0xDFF57D75DF5DULL, 0x7F7D5DD57DFDULL, 0xD5D7F77FD757ULL}) s.pats.push_back(levels(b, 24));
+        s.minR = 0.88; s.period = 144; s.minHits = 2;
+    } else if (id == "p25") {
+        s.pats.push_back(levels(0x5575F5FF77FFULL, 24));
+        s.minR = 0.93; s.period = 0; s.minHits = 1;
+    } else {   // nxdn: the 20-bit frame sync word 0xCDF59
+        s.pats.push_back(levels(0xCDF59ULL, 10));
+        s.minR = 0.95; s.period = 192; s.minHits = 2;
+    }
+    return s;
+}
+
+Proof proveSync(const HuntTarget& t, const cf32* iq, size_t n, double rate, double offHz) {
+    Proof pr;
+    const SyncSpec sp = syncSpec(t.id);
+    const int d = std::max(1, (int)(rate / (t.symRate * 8)));
+    const double rOut = rate / d, sps = rOut / t.symRate;
+    const auto z = channel(iq, n, rate, offHz, d);
+    const auto fm = discriminator(z);
+    if (fm.size() < (size_t)(sps * 40)) { pr.what = "too few samples"; return pr; }
+    double best = 0;
+    int bestHits = 0;
+    for (int k = 0; k < 8; k++) {
+        std::vector<double> s;
+        for (double pos = sps * k / 8.0; pos < (double)fm.size() - 1; pos += sps) s.push_back(fm[(size_t)pos]);
+        std::vector<size_t> hits;   // symbol positions of the best pattern's hits
+        for (const auto& p : sp.pats) {
+            const size_t L = p.size();
+            double pm = 0, pp = 0;
+            for (double v : p) pm += v;
+            pm /= L;
+            for (double v : p) pp += (v - pm) * (v - pm);
+            for (size_t i = 0; i + L <= s.size(); i++) {
+                double sm = 0, ss = 0, sc = 0;
+                for (size_t j = 0; j < L; j++) sm += s[i + j];
+                sm /= L;
+                for (size_t j = 0; j < L; j++) { const double a = s[i + j] - sm; ss += a * a; sc += a * (p[j] - pm); }
+                if (ss < 1e-9 || pp < 1e-9) continue;
+                const double r = sc / std::sqrt(ss * pp);
+                best = std::max(best, r);
+                if (r >= sp.minR) hits.push_back(i);
+            }
+        }
+        std::sort(hits.begin(), hits.end());
+        // hits that belong together: one frame period apart (or any when the mode has one sync per frame)
+        int h = hits.empty() ? 0 : 1;
+        if (sp.period > 0) {
+            h = hits.empty() ? 0 : 1;
+            for (size_t a = 0; a < hits.size(); a++)
+                for (size_t b = a + 1; b < hits.size(); b++) {
+                    const long dist = (long)hits[b] - (long)hits[a];
+                    if (dist > 2 && (dist + 1) % sp.period <= 2) { h = std::max(h, 2); }
+                    else if (dist > 2 && dist % sp.period <= 1) { h = std::max(h, 2); }
+                }
+            if (!hits.empty() && best >= 0.97) h = std::max(h, sp.minHits);   // one very clean sync
+        }
+        bestHits = std::max(bestHits, h);
+    }
+    pr.score = best;
+    pr.ok = bestHits >= sp.minHits;
+    char b[96];
+    snprintf(b, sizeof b, "%s sync r=%.2f hits=%d", t.name.c_str(), best, bestHits);
+    pr.what = b;
+    return pr;
+}
+
+Proof provePocsag(const HuntTarget& t, const cf32* iq, size_t n, double rate, double offHz) {
+    Proof pr;
+    const uint32_t kSync = 0x7CD215D8u;
+    int bestErr = 99, bestBaud = 0;
+    for (int baud : {1200, 512, 2400}) {
+        const int d = std::max(1, (int)(rate / (baud * 8.0)));
+        const double sps = rate / d / baud;
+        const auto fm = discriminator(channel(iq, n, rate, offHz, d));
+        if (fm.size() < (size_t)(sps * 64)) continue;
+        double mean = 0;
+        for (double v : fm) mean += v;
+        mean /= (double)fm.size();
+        for (int k = 0; k < 8; k++) {
+            std::vector<uint8_t> bits;
+            for (double pos = sps * k / 8.0; pos < (double)fm.size() - 1; pos += sps) bits.push_back(fm[(size_t)pos] > mean ? 1 : 0);
+            for (int pol = 0; pol < 2; pol++) {
+                uint32_t w = 0;
+                for (size_t i = 0; i < bits.size(); i++) {
+                    w = (w << 1) | (uint32_t)(bits[i] ^ pol);
+                    if (i >= 31) {
+                        const int e = __builtin_popcount(w ^ kSync);
+                        if (e < bestErr) { bestErr = e; bestBaud = baud; }
+                    }
+                }
+            }
+        }
+    }
+    pr.ok = bestErr <= 1;
+    pr.score = 1.0 - bestErr / 32.0;
+    char b[96];
+    snprintf(b, sizeof b, "%s sync word errors=%d baud=%d", t.name.c_str(), bestErr, bestBaud);
+    pr.what = b;
+    return pr;
+}
+
+Proof proveAm(const HuntTarget& t, const cf32* iq, size_t n, double rate, double offHz) {
+    Proof pr;
+    const int d = std::max(1, (int)(rate / 48000.0));
+    const double rOut = rate / d;
+    auto z = channel(iq, n, rate, offHz, d);
+    if (z.size() < 2048) { pr.what = "too few samples"; return pr; }
+    size_t N = 1;
+    while (N * 2 <= z.size() && N < 8192) N *= 2;
+    std::vector<cd> a(N);
+    for (size_t i = 0; i < N; i++) a[i] = z[i] * (0.5 - 0.5 * std::cos(2 * M_PI * (double)i / (double)N));
+    fft(a);
+    const double binHz = rOut / (double)N;
+    std::vector<double> p(N);
+    double tot = 0;
+    for (size_t i = 0; i < N; i++) {
+        double f = (double)i * binHz;
+        if (f > rOut / 2) f -= rOut;
+        p[i] = std::norm(a[i]);
+        if (std::fabs(f) < 10000) tot += p[i];
+    }
+    double pk = 0;
+    size_t pi = 0;
+    for (size_t i = 0; i < N; i++) {
+        double f = (double)i * binHz;
+        if (f > rOut / 2) f -= rOut;
+        if (std::fabs(f) < 3500 && p[i] > pk) { pk = p[i]; pi = i; }
+    }
+    double line = 0;
+    for (int k = -3; k <= 3; k++) line += p[(pi + N + (size_t)(k + (int)N)) % N];
+    const double carrier = tot > 0 ? line / tot : 0;
+    double m = 0, s = 0;
+    for (size_t i = 0; i < z.size(); i++) m += std::abs(z[i]);
+    m /= (double)z.size();
+    for (size_t i = 0; i < z.size(); i++) { const double e = std::abs(z[i]) - m; s += e * e; }
+    const double depth = m > 0 ? std::sqrt(s / (double)z.size()) / m : 0;
+    pr.ok = carrier >= 0.45 && depth >= 0.12;
+    pr.score = std::min(carrier, 1.0);
+    char b[96];
+    snprintf(b, sizeof b, "%s carrier %.2f modulation %.2f", t.name.c_str(), carrier, depth);
+    pr.what = b;
+    return pr;
+}
+}  // namespace
+
+Proof proveTarget(const HuntTarget& t, const cf32* iq, size_t n, double rate, double offHz) {
+    if (t.id == "pocsag") return provePocsag(t, iq, n, rate, offHz);
+    if (t.id == "am") return proveAm(t, iq, n, rate, offHz);
+    return proveSync(t, iq, n, rate, offHz);
+}
+
+// ---------------- stage 1 ----------------
+std::vector<HuntCandidate> huntLook(const cf32* iq, size_t n, double rate, const HuntTarget& t, double bwHz, double thr) {
+    std::vector<HuntCandidate> out;
+    const size_t N = 2048;
+    if (n < N) return out;
+    std::vector<double> pw(N, 0.0);
+    int avg = 0;
+    for (size_t s = 0; s + N <= n; s += N / 2, avg++) {
+        std::vector<cd> a(N);
+        for (size_t i = 0; i < N; i++) a[i] = cd(iq[s + i].real(), iq[s + i].imag()) * (0.5 - 0.5 * std::cos(2 * M_PI * (double)i / (double)N));
+        fft(a);
+        for (size_t i = 0; i < N; i++) pw[i] += std::norm(a[i]);
+    }
+    if (avg == 0) return out;
+    // spectrum with DC in the middle, the usable middle 75 %
+    std::vector<double> sp(N);
+    for (size_t i = 0; i < N; i++) sp[(i + N / 2) % N] = pw[i] / avg;
+    const size_t lo = N / 8, hi = N - N / 8;
+    std::vector<double> sorted(sp.begin() + lo, sp.begin() + hi);
+    std::nth_element(sorted.begin(), sorted.begin() + sorted.size() / 2, sorted.end());
+    const double floorBin = std::max(sorted[sorted.size() / 2], 1e-30);
+    const double binHz = rate / (double)N;
+    const double chW = std::max(bwHz > 0 ? bwHz : t.bwHz, 1.0);
+    const int half = std::max(1, (int)std::lround(chW / binHz / 2));
+    const double maxBw = chW * 2.4;
+    // channel power by a sliding sum; peaks are local maxima of it
+    std::vector<double> cp(N, 0.0);
+    for (size_t i = lo + half; i + half < hi; i++) {
+        double s = 0;
+        for (int k = -half; k <= half; k++) s += sp[i + k];
+        cp[i] = s;
+    }
+    const double need = std::pow(10.0, thr / 10.0) * floorBin * (2 * half + 1);
+    for (size_t i = lo + half; i + half < hi; i++) {
+        if (cp[i] < need) continue;
+        bool pk = true;
+        for (int k = -half; k <= half && pk; k++) if (k != 0 && cp[i + k] > cp[i]) pk = false;
+        if (!pk) continue;
+        // width: the contiguous bins within 20 dB of the strongest bin around the peak
+        size_t pb = i;
+        for (int k = -half; k <= half; k++) if (sp[i + k] > sp[pb]) pb = i + k;
+        const double edge = sp[pb] * 0.01;
+        size_t a = pb, b = pb;
+        while (a > lo && sp[a - 1] >= edge) a--;
+        while (b + 1 < hi && sp[b + 1] >= edge) b++;
+        const double bw = (double)(b - a + 1) * binHz;
+        if (bw > maxBw) continue;
+        HuntCandidate c;
+        c.offHz = ((double)i - (double)(N / 2)) * binHz;
+        c.snrDb = 10 * std::log10(cp[i] / (floorBin * (2 * half + 1)));
+        c.bwHz = bw;
+        out.push_back(c);
+        i += (size_t)half;
+    }
+    std::sort(out.begin(), out.end(), [](const HuntCandidate& x, const HuntCandidate& y) { return x.snrDb > y.snrDb; });
+    return out;
+}
+
+// ---------------- the hunt ----------------
+bool Hunter::run(sweep::SweepSource& src, const std::atomic<bool>* cancel, HuntLock& lock, std::string& err) {
+    const HuntTarget* t = huntTarget(cfg_.target);
+    if (!t) { err = "unknown target mode"; return false; }
+    RadioProfile rp = prof_;
+    rp.rateHz = src.sampleRate();
+    su_ = huntSetup(cfg_.range, *t, cfg_.bwHz, rp, cfg_.settleSec);
+    if (cfg_.calibrate) {
+        const double s = sweep::calibrateSettle(src, cfg_.range.loHz, std::min(cfg_.range.hiHz, cfg_.range.loHz + su_.stepHz), err);
+        if (s < 0) return false;
+        su_.settleSec = s;
+    }
+    st_ = HuntStats();
+    st_.settleSec = su_.settleSec;
+    const double rate = src.sampleRate();
+    const double hopSpan = rp.rateHz * rp.usableFrac;
+    const size_t nLook = (size_t)std::max(3072.0, su_.dwellSec * rate);
+    const size_t nProof = (size_t)(su_.confirmSec * rate);
+    std::map<long, int> fails;
+    double clock = 0;
+    for (;;) {
+        st_.passes++;
+        for (int h = 0; h < su_.hops; h++) {
+            if (cancel && cancel->load()) { err.clear(); return false; }
+            if (clock >= cfg_.maxSec) { st_.elapsedSec = clock; return false; }
+            const double centre = std::min(cfg_.range.loHz + hopSpan / 2 + h * su_.stepHz, std::max(cfg_.range.loHz + hopSpan / 2, cfg_.range.hiHz - hopSpan / 2));
+            if (!src.retune(centre, err)) return false;
+            src.discard(su_.settleSec);
+            clock += su_.settleSec;
+            std::vector<cf32> look(nLook);
+            if (src.capture(look.data(), nLook) < nLook) { err = "the source ended"; return false; }
+            clock += (double)nLook / rate;
+            st_.hops++;
+            auto cands = huntLook(look.data(), look.size(), rate, *t, cfg_.bwHz, cfg_.thresholdDb);
+            // snap to the raster, drop learned spurs, keep the best few
+            std::vector<HuntCandidate> keep;
+            for (auto c : cands) {
+                const double f = centre + c.offHz;
+                const double fs = std::round(f / su_.channelHz) * su_.channelHz;
+                if (fs < cfg_.range.loHz - su_.channelHz || fs > cfg_.range.hiHz + su_.channelHz) continue;
+                const auto it = fails.find((long)std::lround(fs / su_.channelHz));
+                if (it != fails.end() && it->second >= cfg_.learnAfter) continue;
+                c.offHz = fs - centre;
+                keep.push_back(c);
+                if (keep.size() >= 4) break;
+            }
+            if (keep.empty()) continue;
+            std::vector<cf32> proof(nProof);
+            if (src.capture(proof.data(), nProof) < nProof) { err = "the source ended"; return false; }
+            clock += (double)nProof / rate;
+            PreRoll ring(nLook + nProof);
+            ring.push(look.data(), look.size());
+            ring.push(proof.data(), proof.size());
+            for (const auto& c : keep) {
+                st_.candidates++;
+                const Proof pr = proveTarget(*t, proof.data(), proof.size(), rate, c.offHz);
+                if (pr.ok) {
+                    lock.locked = true;
+                    lock.freqHz = centre + c.offHz;
+                    lock.mode = t->id;
+                    lock.preroll = ring.take();
+                    lock.rateHz = rate;
+                    lock.offHz = c.offHz;
+                    st_.elapsedSec = st_.lockLatencySec = clock;
+                    return true;
+                }
+                st_.falseCandidates++;
+                const long key = (long)std::lround((centre + c.offHz) / su_.channelHz);
+                if (++fails[key] == cfg_.learnAfter) st_.learned++;
+            }
+        }
+    }
+}
+
+}  // namespace fastscan
+}  // namespace dect2

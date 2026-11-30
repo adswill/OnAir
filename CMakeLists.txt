@@ -227,7 +227,7 @@ target_sources(dect2core PRIVATE core/src/dsp/zoom_spectrum.cpp)   # 4.0: the zo
 target_sources(dect2core PRIVATE core/src/t2/t2ldpc.cpp)
 target_sources(dect2core PRIVATE core/src/tv/avsplus_dec.cpp)
 target_sources(dect2core PRIVATE core/src/tv/ip_out.cpp)   # IP output of DVB-H MPE and DVB-C2 GSE: pcap file and UDP forward
-target_sources(dect2core PRIVATE core/src/sweep/survey.cpp core/src/sweep/panorama.cpp core/src/fastscan/floor.cpp core/src/fastscan/hits.cpp core/src/fastscan/plan.cpp core/src/fastscan/record.cpp core/src/fastscan/scanner.cpp core/src/fastscan/profile.cpp core/src/fastscan/qualify.cpp core/src/fastscan/fwsweep.cpp)
+target_sources(dect2core PRIVATE core/src/sweep/survey.cpp core/src/sweep/panorama.cpp core/src/fastscan/floor.cpp core/src/fastscan/hits.cpp core/src/fastscan/plan.cpp core/src/fastscan/record.cpp core/src/fastscan/scanner.cpp core/src/fastscan/profile.cpp core/src/fastscan/qualify.cpp core/src/fastscan/fwsweep.cpp core/src/fastscan/hunt.cpp)
 target_sources(dect2core PRIVATE core/src/source/usb_fd.cpp core/src/source/usb_fd_io.cpp core/src/source/audio_push.cpp)   # radios opened by the platform and handed over as USB descriptors (Android): rtl_fd_shim.h
 target_sources(dect2core PRIVATE core/src/source/mirics_regs.cpp core/src/source/mirics_usb.cpp)   # SDRplay RSP1 / Mirics MSi2500 + MSi001: OnAir's own libusb driver (#503)
 # the built-in band plans: data/bandplans/builtin.json compiled in as text (bandplan.cpp parses it); a changed file configures again
@@ -1641,6 +1641,9 @@ if(DECT2_BUILD_TESTS)
   add_executable(test_fastscan tests/fastscan/test_fastscan.cpp)   # the fast wideband scanner: dynamic floor, hit tracker, planner, filterbank recorders, scan loop
   target_link_libraries(test_fastscan PRIVATE dect2core)
   add_test(NAME fastscan COMMAND test_fastscan)
+  add_executable(test_hunt tests/fastscan/test_hunt.cpp)   # hunt: setup from the mode, hop-rate bench, two-stage confirm (sync proof), confusers (TETRA next to DMR, spurs, noise bursts, FM voice)
+  target_link_libraries(test_hunt PRIVATE dect2core)
+  add_test(NAME hunt COMMAND test_hunt)
   add_executable(test_survey tests/sweep/test_survey.cpp)
   target_link_libraries(test_survey PRIVATE dect2core)
   add_test(NAME survey COMMAND test_survey)
