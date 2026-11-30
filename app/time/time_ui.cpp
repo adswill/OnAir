@@ -5,6 +5,7 @@
 // clock against it (after the path delay from the shared receiver position), the seconds tick, the symbols of the minute, the decoded
 // minute log, level / SNR / tick / offset histories, and the station and frequency pickers. LF stations need a radio that tunes below
 // 1 MHz: a note says so when the radio chosen cannot.
+#include "state/results_export.h"
 #include "app.h"
 #include "panels/clocksync_ui.h"
 #include "dect2/time/time_proto.h"
@@ -201,6 +202,13 @@ void logView(App& a) {
     }
     ImGui::SameLine();
     if (ImGui::Button("Clear")) a.engine.timesig().clearLog();
+    {
+        static std::string xnote;
+        resexp::Table x; x.cols = {"time", "ok", "minute", "symbols"};
+        for (const auto& l : log) x.add({clock(l.wallTime), l.ok ? "1" : "0", l.text, l.bits}, (double)l.wallTime);
+        resexp::saveButton(x, "time_signals", xnote, "timx");
+        if (!xnote.empty()) ImGui::TextDisabled("%s", xnote.c_str());
+    }
     if (!ImGui::BeginTable("##tmlog", 3, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_ScrollX,
                            ImVec2(0, ImGui::GetContentRegionAvail().y)))
         return;

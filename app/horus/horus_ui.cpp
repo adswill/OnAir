@@ -4,6 +4,7 @@
 // Project Horus balloon screens: the map with every payload's track, the table of payloads heard, the detail of the selected one
 // (last packet, custom fields, the sentence), the packet log, the user's payload ID and custom field tables, and the bottom row with
 // altitude against time and the tone estimator's view of the dial channel.
+#include "state/results_export.h"
 #include "app.h"
 #include "dect2/horus/horus_rx.h"
 #include "dect2/geo/maidenhead.h"
@@ -152,6 +153,14 @@ void payloadTable(App& a, bool compact) {
     const HorusTelemetry& t = a.rx.horus;
     const bool on = live(a);
     const int cols = compact ? 4 : 13;
+    if (!compact) {
+        static std::string xnote;
+        resexp::Table x; x.cols = {"name", "time_unix", "lat", "lon", "alt_m"};
+        for (const HorusPayload& p : t.payloads)
+            for (const HorusTrackPoint& q : p.track) x.add({p.callsign, resexp::num(q.unixT, 0), resexp::num(q.lat, 6), resexp::num(q.lon, 6), resexp::num(q.altM, 0)}, q.unixT);
+        resexp::saveButton(x, "horus_tracks", xnote, "horx");
+        if (!xnote.empty()) ImGui::TextDisabled("%s", xnote.c_str());
+    }
     if (!ImGui::BeginTable(compact ? "##hr_s" : "##hr_f", cols, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_ScrollX | ImGuiTableFlags_SizingFixedFit, ImVec2(0, ImGui::GetContentRegionAvail().y))) return;
     ImGui::TableSetupScrollFreeze(0, 1);
     ImGui::TableSetupColumn(tr("Payload"));

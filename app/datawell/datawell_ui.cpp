@@ -4,6 +4,7 @@
 // Datawell Waverider buoy HF link screens: the FSK carrier (spectrum, width, tone shift, symbol clock); for the 2FSK HXV format (DWR-MkIII, DWR-G, WR-SG)
 // the decoded displacements, sea state words (wave height and period, temperatures, position) and the directional spectrum, from the Datawell Waverider
 // Reference Manual; for the 4FSK HVA format only measurements (its over-the-air coding is not public). Receive only.
+#include "state/results_export.h"
 #include "dect2/common/time_fmt.h"
 #include "app.h"
 #include "dect2/datawell/datawell_rx.h"
@@ -237,6 +238,18 @@ void seaView(App& a) {
     }
     ImGui::Dummy(ImVec2(W, H));
     ImGui::TextDisabled("power spectral density against frequency, 0.025 to 0.635 Hz (%s)", s.have[3] ? "m^2/Hz" : "relative: the peak density word has not arrived yet");
+    {
+        static std::string xnote;
+        resexp::Table x; x.cols = {"hz", "psd_m2_per_hz", "direction_deg", "spread_deg", "m2", "n2", "k", "relative_psd"};
+        for (int i = 0; i < 64; i++) {
+            const dect2::DwSpec& p = t.spec[i];
+            if (!p.valid) continue;
+            x.add({resexp::num(p.hz, 3), s.have[3] ? resexp::num(p.psd, 4) : "", resexp::num(p.dirDeg, 1), resexp::num(p.spreadDeg, 1),
+                   resexp::num(p.m2, 2), resexp::num(p.n2, 2), resexp::num(p.k, 2), resexp::num(p.rpsd, 4)});
+        }
+        resexp::saveButton(x, "datawell_waves", xnote, "dwx");
+        if (!xnote.empty()) ImGui::TextDisabled("%s", xnote.c_str());
+    }
     if (!ImGui::BeginTable("##dwsp", 8, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_BordersInnerV, ImVec2(0, ImGui::GetContentRegionAvail().y))) return;
     ImGui::TableSetupScrollFreeze(0, 1);
     ImGui::TableSetupColumn("Hz"); ImGui::TableSetupColumn("PSD m2/Hz"); ImGui::TableSetupColumn("Direction"); ImGui::TableSetupColumn("Spread"); ImGui::TableSetupColumn("m2");
