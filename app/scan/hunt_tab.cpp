@@ -202,7 +202,7 @@ void spectrum(App& a, const huntrun::HuntView& v, const huntvm::CatchCard& cc, I
                     line.clear();
                     continue;
                 }
-                const float py = yBot - (yBot - yTop) * (float)dect2::scan::pseudoFraction(sn.db[j], sn.floorDb, scale);
+                const float py = yBot - (yBot - yTop) * (float)dect2::scan::pseudoFraction(sn.aboveDb[j], 0.0, scale);   // each point above its own floor, one shared scale
                 line.push_back(ImVec2(X(sn.pointHz(j)), py));
             }
             if (v.active && sn.headHz >= r.loHz && sn.headHz <= r.hiHz) dl->AddLine(ImVec2(X(sn.headHz), topY), ImVec2(X(sn.headHz), axisY), col(k.accent, 0.8f), kit::px(1.5f));
