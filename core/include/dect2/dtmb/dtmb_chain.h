@@ -91,6 +91,10 @@ private:
     ConvInterleaver<float> bitDe_;               // 4QAM-NR bit de-interleaver
     struct SymVar { cf32 s; float v; };
     ConvInterleaver<SymVar> symDe_;
+    // per-frame scratch of llrFrame (receiver thread only), kept so a frame does not allocate
+    std::vector<SymVar> scrIn_, scrDe_;
+    std::vector<cf32> scrXs_;
+    std::vector<float> scrVs_, scrRaw_, scrInfo_, scrDeint_;
     LdpcCode::Decoder syncDec_;                  // used by the alignment search and the synchronous mode
 
     // worker pool
