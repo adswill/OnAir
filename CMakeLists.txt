@@ -415,6 +415,8 @@ target_sources(dect2core PRIVATE core/src/tx/tx_params.cpp)   # transmit: the pe
 # scan: session, radio pool, spur database, comb detector, lockout (pure logic, no radio code)
 file(GLOB DECT2_SCAN_SRC CONFIGURE_DEPENDS core/src/scan/*.cpp)
 target_sources(dect2core PRIVATE ${DECT2_SCAN_SRC})
+file(GLOB DECT2_NEQUICKG_SRC CONFIGURE_DEPENDS core/src/gnss/nequickg/*.cpp)
+target_sources(dect2core PRIVATE ${DECT2_NEQUICKG_SRC})
 foreach(m ${DECT2_MODES})
   file(GLOB DECT2_MODE_SRC CONFIGURE_DEPENDS core/src/${m}/*.cpp)
   target_sources(dect2core PRIVATE ${DECT2_MODE_SRC})
@@ -1283,6 +1285,9 @@ if(DECT2_BUILD_TESTS)
   # the session framework (docs/MODE-EXPERIENCE.md, Wave 0a). Standalone programs on dect2_session_lite, so they build without the radio code and also
   # link under -DDECT2_SANITIZE_THREAD=ON quickly (the TSAN job of ci.yml builds only test_session_store_threads).
   add_executable(test_scan_radio_pool tests/scan/test_radio_pool.cpp ${DECT2_SCAN_SRC})   # scan radio pool: roles, dispatch, parking, loss, queue
+  add_executable(test_nequickg_part2 tests/gnss/test_nequickg_part2.cpp)   # NeQuick-G part 2: solar, MODIP grid
+  target_link_libraries(test_nequickg_part2 PRIVATE dect2core)
+  add_test(NAME nequickg_part2 COMMAND test_nequickg_part2)
   target_include_directories(test_scan_radio_pool PRIVATE core/include)
   add_test(NAME scan_radio_pool COMMAND test_scan_radio_pool)
   add_executable(test_family_mask tests/session/test_family_mask.cpp)
