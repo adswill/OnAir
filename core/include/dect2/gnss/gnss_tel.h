@@ -141,6 +141,15 @@ struct GnssNavInfo {
     float ggtoNs = 0;
 };
 
+// One tracked satellite for the NMEA GSV sentences: its native PRN (GLONASS: the slot, 0 when unknown); az and el only when known
+struct GnssSkySat {
+    int sys = 0, prn = 0;
+    bool hasAzEl = false;
+    float azDeg = 0, elDeg = 0;
+    float cn0 = 0;               // dB-Hz, 0 when not tracked
+    bool used = false;           // in the position solution
+};
+
 struct GnssFix {
     bool valid = false;
     double latDeg = 0, lonDeg = 0, heightM = 0;      // WGS-84, height above the ellipsoid
@@ -167,6 +176,7 @@ struct GnssFix {
     int nSats = 0;                                   // satellites in the solution
     int nSatsPerSystem[GnssSystems] = {};
     std::vector<int> usedPrns;                       // the satellites in the solution as NMEA numbers (gnssNmeaSatNumber); the GSA sentence names them
+    std::vector<GnssSkySat> trackedSky;              // every tracked satellite, at most 64; the GSV sentences list them
     float hdop = 0, vdop = 0, pdop = 0, tdop = 0;
     float hErrM = 0;                                 // estimated horizontal error (1 sigma), metres: DOP times the measured pseudorange scatter
     float vErrM = 0;

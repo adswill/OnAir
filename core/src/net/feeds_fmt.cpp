@@ -339,6 +339,49 @@ std::string gnssGsa(const GnssFix& f) {
     return out;
 }
 
+// GSV: the tracked satellites, one group per constellation (talker GP for GPS and SBAS, GL, GA, GB, GQ), at most four to a sentence. The
+// svid is the native PRN (SBAS: 33..64 as NMEA writes it, from PRN 120..151; GLONASS: the slot). Azimuth, elevation and C/N0 are empty when
+// unknown. The NMEA 4.11 signal ID comes last: GPS, SBAS, GLONASS, BeiDou and QZSS on L1 (1), Galileo on E1 (7). Empty without a fix.
+std::string gnssGsv(const GnssFix& f) {
+    if (!f.valid) return "";
+    static const char* talker[5] = {"GP", "GL", "GA", "GB", "GQ"};
+    static const int signalId[5] = {1, 1, 7, 1, 1};
+    std::vector<std::pair<int, const GnssSkySat*>> group[5];
+    for (const GnssSkySat& s : f.trackedSky) {
+        int g = s.sys == GnssGps || s.sys == GnssSbas ? 0 : s.sys == GnssGlonass ? 1 : s.sys == GnssGalileo ? 2 : s.sys == GnssBeidou ? 3 : s.sys == GnssQzss ? 4 : -1;
+        if (g < 0) continue;
+        if (s.sys == GnssSbas && (s.prn < 120 || s.prn > 151)) continue;
+        int svid = s.sys == GnssSbas ? s.prn - 87 : s.prn;
+        if (svid < 1 || svid > 99) continue;
+        group[g].push_back({svid, &s});
+    }
+    std::string out;
+    for (int g = 0; g < 5; g++) {
+        auto& v = group[g];
+        if (v.empty()) continue;
+        std::stable_sort(v.begin(), v.end(), [](const auto& a, const auto& b) { return a.first < b.first; });
+        const int n = (int)v.size();
+        const int msgs = (n + 3) / 4;
+        for (int m = 0; m < msgs; m++) {
+            std::string b = std::string(talker[g]) + "GSV," + std::to_string(msgs) + "," + std::to_string(m + 1) + "," + std::to_string(n);
+            for (int i = m * 4; i < std::min(n, m * 4 + 4); i++) {
+                const GnssSkySat& s = *v[i].second;
+                char t[40];
+                if (s.hasAzEl) {
+                    const int el = (int)std::lround(std::max(0.0f, std::min(90.0f, s.elDeg)));
+                    const int az = (int)std::lround(std::fmod(std::fmod(s.azDeg, 360.0f) + 360.0f, 360.0f)) % 360;
+                    snprintf(t, sizeof t, ",%02d,%d,%d", v[i].first, el, az);
+                } else snprintf(t, sizeof t, ",%02d,,", v[i].first);
+                b += t;
+                b += s.cn0 > 0 ? "," + std::to_string((int)std::lround(std::min(99.0f, s.cn0))) : std::string(",");
+            }
+            b += "," + std::to_string(signalId[g]);
+            out += nmeaLine(b);
+        }
+    }
+    return out;
+}
+
 std::string bleJson(const std::string& mac, const std::string& name, float rssi) {
     char r[32];
     snprintf(r, sizeof r, "%.1f", rssi);

@@ -487,6 +487,8 @@ void Feeds::gnss(const GnssFix& f) {
     if (!gga.empty()) push(kFeedGnss, std::move(gga));
     std::string gsa = feedfmt::gnssGsa(f);
     if (!gsa.empty()) push(kFeedGnss, std::move(gsa));
+    std::string gsv = feedfmt::gnssGsv(f);
+    if (!gsv.empty()) push(kFeedGnss, std::move(gsv));
 }
 
 void Feeds::ble(const std::string& mac, const std::string& name, float rssi) {
