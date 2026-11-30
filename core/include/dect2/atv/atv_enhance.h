@@ -22,6 +22,7 @@ struct AtvEnhParams {
     double displayAspect = 0;    // width / height the picture is shown with (4/3, 16/9 ...); 0 = the frame's own width / height
     int keepParity = 0;          // woven picture: the lines (y & 1) of the newer field (AtvFrame::field); the other lines are the ones repaired
     int deint = 0;               // 1 = adaptive deinterlace (atv_deint.h) in place of the comb repair: static weave, moving lines interpolated
+    int mcDenoise = 1;           // 1 = motion-compensated luma denoise (atv_enhance_mc.h) where the noise is above ~4 levels; 0 = off
     // advanced: 1 = the level's default, 0 = that step off, up to 2
     float temporal = 1, spatial = 1, chroma = 1, sharpen = 1;
 };

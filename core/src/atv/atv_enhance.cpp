@@ -4,6 +4,7 @@
 // Analog TV video enhancer (atv_enhance.h). Planes are 8 bit Y, Cb, Cr (BT.601 full range, the same arithmetic both ways).
 #include "dect2/atv/atv_enhance.h"
 #include "dect2/atv/atv_deint.h"
+#include "dect2/atv/atv_enhance_mc.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
@@ -207,6 +208,14 @@ bool AtvEnhancer::process(const uint8_t* rgba, int w, int h, const AtvEnhParams&
         }
     }
 
+    // ---- motion-compensated denoise of the luma (weak signals only): the previous picture is blended in along the motion of each block;
+    // then the luma skips the plain temporal step below, so the two never blend the same pixel twice
+    bool mcY = false;
+    if (have_ && p.mcDenoise && p.temporal > 0.f && sigma_ > 4.f) {
+        atvMcDenoise(Y.data(), pY_.data(), w, h, sigma_, std::min(0.85f, (full ? 0.85f : 0.7f) * p.temporal));
+        mcY = true;
+    }
+
     // ---- temporal noise reduction: the previous filtered picture is blended in where nothing moved
     if (have_ && p.temporal > 0.f) {
         const float amax = std::min(0.92f, (full ? 0.72f : 0.5f) * p.temporal);
@@ -215,7 +224,7 @@ bool AtvEnhancer::process(const uint8_t* rgba, int w, int h, const AtvEnhParams&
         for (size_t i = 0; i < n; i++) {
             const float a = aLut[motion[i]];
             if (a <= 0.f) continue;
-            Y[i] = clamp8f((float)Y[i] + ((float)pY_[i] - (float)Y[i]) * a);
+            if (!mcY) Y[i] = clamp8f((float)Y[i] + ((float)pY_[i] - (float)Y[i]) * a);
             Cb[i] = clamp8f((float)Cb[i] + ((float)pCb_[i] - (float)Cb[i]) * a);
             Cr[i] = clamp8f((float)Cr[i] + ((float)pCr_[i] - (float)Cr[i]) * a);
         }
