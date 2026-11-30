@@ -641,7 +641,73 @@ static void testHwTimeAndReceiver() {
     std::printf("receiver over UDP on this computer: %zu strikes, worst error %.0f m, %llu packets accepted, %llu refused\n", t.strikes.size(), worst, (unsigned long long)t.packetsOk, (unsigned long long)t.packetsAuth);
 }
 
+// ---------------------------------------------------------------- strike distance alarm
+static void testStrikeAlarm() {
+    // great circle: 1 degree of latitude is about 111.2 km; due east along the equator bearing 90
+    double d = 0, b = 0;
+    greatCircle(0, 0, 1, 0, d, b);
+    CHECK(std::fabs(d - 111.19) < 0.05 && std::fabs(b) < 1e-6, "1 deg north: %.3f km bearing %.3f", d, b);
+    greatCircle(0, 0, 0, 1, d, b);
+    CHECK(std::fabs(d - 111.19) < 0.05 && std::fabs(b - 90) < 1e-6, "1 deg east: %.3f km bearing %.3f", d, b);
+    greatCircle(50, 10, 50, 9, d, b);
+    CHECK(b > 240 && b < 300, "west of the station bearing %.2f", b);
+    greatCircle(50, 10, 50.2, 10.2, d, b);
+    CHECK(b > 0 && b < 90, "north-east bearing %.2f", b);
+
+    const int64_t t0 = 1'000'000'000LL;
+    auto st = [&](int64_t t, double lat, double lon, bool fixed) { return AlarmStrike{t, lat, lon, fixed}; };
+    // station at 50 N 10 E; a strike 0.2 deg north and 0.2 deg east is about 26.4 km away (inside 30), one 0.5 deg north is about 55.6 km (outside)
+    const double sl = 50, so = 10;
+    {
+        StrikeAlarm a;
+        AlarmHit h = a.feed({st(t0, 50.2, 10.2, true)}, true, true, sl, so, 30, 0);
+        CHECK(h.fire && h.distKm > 26 && h.distKm < 27 && h.bearingDeg > 0 && h.bearingDeg < 90, "inside: fire %d %.2f km %.1f", h.fire, h.distKm, h.bearingDeg);
+        AlarmHit o = StrikeAlarm().feed({st(t0, 50.5, 10, true)}, true, true, sl, so, 30, 0);
+        CHECK(!o.fire, "outside the threshold must not fire");
+        AlarmHit e = StrikeAlarm().feed({st(t0, 50.2, 10.2, true)}, true, true, sl, so, 0, 0);
+        CHECK(!e.fire, "a zero-km threshold fires nothing");
+    }
+    {   // no position fix: never fires, however close
+        StrikeAlarm a;
+        AlarmHit h = a.feed({st(t0, 50.01, 10.01, false)}, true, true, sl, so, 30, 0);
+        CHECK(!h.fire, "a strike without a fix must not fire");
+    }
+    {   // no station position: nothing fires
+        StrikeAlarm a;
+        AlarmHit h = a.feed({st(t0, 50.01, 10.01, true)}, true, false, sl, so, 30, 0);
+        CHECK(!h.fire, "no station position: must not fire");
+    }
+    {   // off: nothing fires, and the strikes count as seen (turning it on later does not replay them)
+        StrikeAlarm a;
+        AlarmHit off = a.feed({st(t0, 50.01, 10.01, true)}, false, true, sl, so, 30, 0);
+        CHECK(!off.fire, "off must not fire");
+        AlarmHit on = a.feed({st(t0, 50.01, 10.01, true)}, true, true, sl, so, 30, 1);
+        CHECK(!on.fire, "a strike seen while off must not fire once the alarm is on");
+        AlarmHit fresh = a.feed({st(t0 + 1, 50.01, 10.01, true)}, true, true, sl, so, 30, 2);
+        CHECK(fresh.fire, "a new strike after turning on must fire");
+    }
+    {   // a strike is judged once: the same strike in the next frame does not fire again
+        StrikeAlarm a;
+        AlarmHit first = a.feed({st(t0, 50.01, 10.01, true)}, true, true, sl, so, 30, 0);
+        AlarmHit again = a.feed({st(t0, 50.01, 10.01, true)}, true, true, sl, so, 30, 100);
+        CHECK(first.fire && !again.fire, "the same strike must fire once");
+    }
+    {   // rate limit: a second strike 10 s after an alarm is dropped; one 61 s after fires
+        StrikeAlarm a;
+        AlarmHit h1 = a.feed({st(t0, 50.01, 10.01, true)}, true, true, sl, so, 30, 0);
+        AlarmHit h2 = a.feed({st(t0 + 1, 50.01, 10.01, true)}, true, true, sl, so, 30, 10);
+        AlarmHit h3 = a.feed({st(t0 + 2, 50.01, 10.01, true)}, true, true, sl, so, 30, 61);
+        CHECK(h1.fire && !h2.fire && h3.fire, "rate limit: %d %d %d", h1.fire, h2.fire, h3.fire);
+    }
+    {   // several new strikes in one frame: the nearest one fires, once
+        StrikeAlarm a;
+        AlarmHit h = a.feed({st(t0, 50.25, 10, true), st(t0 + 1, 50.05, 10, true), st(t0 + 2, 50.02, 10, false)}, true, true, sl, so, 30, 0);
+        CHECK(h.fire && h.utcNs == t0 + 1 && h.distKm < 7, "nearest fixed strike fires: utc %lld %.2f km", (long long)h.utcNs, h.distKm);
+    }
+}
+
 int main() {
+    testStrikeAlarm();
     testGeodesy();
     testSampleClock();
     testPulseTimer();
