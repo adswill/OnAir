@@ -44,6 +44,8 @@ struct GsmrCell {
     gsmr::CcchCount ccch;         // common control channel blocks by message kind (the cell's paging and access load; no contents kept)
     int nccPermitted = 0;         // bit mask (SI2)
     std::vector<int> typesSeen;   // RR message types decoded (0x19 SI1, 0x1A SI2, 0x1B SI3, 0x1C SI4, others)
+    struct RawSi { int type = -1; gsmr::Frame23 frame{}; };
+    std::vector<RawSi> rawSi;     // the last frame of SI13, SI2ter and SI2quater as received: shown as hex, their contents are not decoded
     // measurements (dBFS: relative to the radio's full scale, not calibrated)
     float levelDb = -200, snrDb = -99;
     double cfoHz = 0;

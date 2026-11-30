@@ -39,6 +39,7 @@ struct Bcch {
     Si3 si3;                      // lai from SI3 / SI4, the rest from SI3
     std::vector<int> arfcns;      // SI1: the cell allocation, SI2 / SI2bis: the BCCH neighbours
     int nccPermitted = 0;
+    Frame23 raw{};                // the 23 octets as received (the hex view of the types whose layout is not decoded)
 };
 
 bool parseBcch(const uint8_t* m23, Bcch& out);
