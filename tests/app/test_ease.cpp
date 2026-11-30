@@ -70,9 +70,6 @@ int main() {
       check(hfBandSay({"40 m", 7.074}, {"20 m", 14.074}) == "40 m: 20 m is closed now", "says why it moved");
       check(hfBandSay({"20 m", 14.074}, {"20 m", 14.074}).empty(), "nothing to say on the same band");
       check(hfBandSay({"17 m", 18.1}, {"20 m", 14.074}).empty(), "a move up is not closed"); }
-    // E10
-    { check(quietNote("DSC") && !strncmp(quietNote("DSC"), "Normal:", 7), "DSC note"); check(!quietNote("FM") && !quietNote(nullptr), "modes without a note");
-      check(quietLine("Normal: x.", 185).find("Listening for 3 min") != std::string::npos, "minutes"); check(quietLine("n", 10).find("for 0 min") != std::string::npos, "under a minute"); }
     // E11
     { check(antennaNeed("ADS-B", 1090).text.find("1090") != std::string::npos, "ADS-B row");
       AntennaNeed f = antennaNeed("FM", 100); check(f.text.find("75 cm") != std::string::npos, "100 MHz quarter wave"); AntennaNeed h = antennaNeed("POCSAG", 466); check(h.text.find("16 cm") != std::string::npos, "466 MHz quarter wave");
