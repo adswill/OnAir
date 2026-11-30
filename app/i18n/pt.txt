@@ -147,9 +147,7 @@ Passes	Passagens
 Data feeds...	Feeds de dados...
 Data feeds	Feeds de dados
 Scanner (highly experimental)	Scanner (muito experimental)
-Scanner (highly experimental)...	Scanner (muito experimental)...
 HIGHLY EXPERIMENTAL	MUITO EXPERIMENTAL
-HIGHLY EXPERIMENTAL: step through a list of frequencies and modes, or a band, and stop on activity	MUITO EXPERIMENTAL: percorre uma lista de frequências e modos, ou uma faixa, e para ao detectar atividade
 Classic interface	Interface clássica
 New interface	Nova interface
 Try the new interface. You can switch back at any time.	Experimente a nova interface. Você pode voltar quando quiser.

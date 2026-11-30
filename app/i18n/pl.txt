@@ -151,9 +151,7 @@ Passes	Przeloty
 Data feeds...	Strumienie danych...
 Data feeds	Strumienie danych
 Scanner (highly experimental)	Skaner (bardzo eksperymentalny)
-Scanner (highly experimental)...	Skaner (bardzo eksperymentalny)...
 HIGHLY EXPERIMENTAL	BARDZO EKSPERYMENTALNE
-HIGHLY EXPERIMENTAL: step through a list of frequencies and modes, or a band, and stop on activity	BARDZO EKSPERYMENTALNE: przechodzi przez listę częstotliwości i trybów lub przez pasmo i zatrzymuje się na aktywności
 Classic interface	Interfejs klasyczny
 New interface	Nowy interfejs
 Try the new interface. You can switch back at any time.	Wypróbuj nowy interfejs. W każdej chwili możesz wrócić do poprzedniego.

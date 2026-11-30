@@ -151,9 +151,7 @@ Passes	Overvluchten
 Data feeds...	Datafeeds...
 Data feeds	Datafeeds
 Scanner (highly experimental)	Scanner (zeer experimenteel)
-Scanner (highly experimental)...	Scanner (zeer experimenteel)...
 HIGHLY EXPERIMENTAL	ZEER EXPERIMENTEEL
-HIGHLY EXPERIMENTAL: step through a list of frequencies and modes, or a band, and stop on activity	ZEER EXPERIMENTEEL: loopt een lijst met frequenties en modi of een band door en stopt bij activiteit
 Classic interface	Klassieke interface
 New interface	Nieuwe interface
 Try the new interface. You can switch back at any time.	Probeer de nieuwe interface. Je kunt op elk moment terugschakelen.

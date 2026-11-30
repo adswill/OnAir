@@ -157,9 +157,7 @@ Passes	Überflüge
 Data feeds...	Datenfeeds...
 Data feeds	Datenfeeds
 Scanner (highly experimental)	Scanner (sehr experimentell)
-Scanner (highly experimental)...	Scanner (sehr experimentell)...
 HIGHLY EXPERIMENTAL	SEHR EXPERIMENTELL
-HIGHLY EXPERIMENTAL: step through a list of frequencies and modes, or a band, and stop on activity	SEHR EXPERIMENTELL: geht eine Liste von Frequenzen und Betriebsarten oder ein Band durch und hält bei Aktivität an
 Classic interface	Klassische Oberfläche
 New interface	Neue Oberfläche
 Try the new interface. You can switch back at any time.	Die neue Oberfläche ausprobieren. Du kannst jederzeit zurückwechseln.

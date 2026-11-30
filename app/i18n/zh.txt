@@ -154,9 +154,7 @@ Passes	过境
 Data feeds...	数据源...
 Data feeds	数据源
 Scanner (highly experimental)	扫描器（高度实验性）
-Scanner (highly experimental)...	扫描器（高度实验性）...
 HIGHLY EXPERIMENTAL	高度实验性
-HIGHLY EXPERIMENTAL: step through a list of frequencies and modes, or a band, and stop on activity	高度实验性：逐个扫描频率和模式列表或一个频段，遇到活动时停下
 Classic interface	经典界面
 New interface	新界面
 Try the new interface. You can switch back at any time.	试用新界面。随时可以切换回来。
@@ -4579,7 +4577,6 @@ udp	udp
 %llu messages, %llu sync words, %llu failed checks	%llu 条消息，%llu 个同步字，%llu 次校验失败
 %llu pi/8-D8PSK slots on this carrier, %llu of their signalling blocks decoded	此载波上 %llu 个 pi/8-D8PSK 时隙，其中 %llu 个信令块已解码
 %llu sent, %llu acknowledged, keep-alive %llu / %llu%s%s	已发送 %llu，已确认 %llu，保活 %llu / %llu%s%s
-%s  %.4f MHz  %s%s  %.1f dB	%s  %.4f MHz  %s%s  %.1f dB
 %s  %s  max %.0f deg  %.1f min	%s  %s  最大 %.0f 度  %.1f 分钟
 %s  MODCOD %d -> %d	%s  MODCOD %d -> %d
 %s  every %.0f min, last %s	%s  每 %.0f 分钟一次，最近 %s
@@ -4650,7 +4647,6 @@ udp	udp
 (not sent yet)	（尚未发送）
 (off by default)	（默认关闭）
 (on by itself for the downlink)	（下行自动开启）
-(pick a group)	（选择一个组）
 (simplified)	（简化）
 (skipped)	（已跳过）
 (some hidden)	（部分已隐藏）
@@ -4936,7 +4932,6 @@ Add as##wideall_addkind	添加为##wideall_addkind
 Add block	添加模块
 Add built-in list...	添加内置列表…
 Add channel	添加频道
-Add current frequency	添加当前频率
 Add decoder here	在此添加解码器
 Add here	添加到这里
 Add key...	添加密钥…
@@ -4962,7 +4957,6 @@ Add##tg	添加##tg
 Add##tp_radd	添加##tp_radd
 Added %zu, merged %zu, left out %zu.	已添加 %zu，合并 %zu，忽略 %zu。
 Added rigs (listed with the others)	已添加的电台（与其他一起列出）
-Added the current frequency.	已添加当前频率。
 Added to the definition's own offset; read it off the waterfall of the recording	叠加到该定义自身的偏移上；从录音的瀑布图上读出
 Address (hex, first byte first)	地址（十六进制，先写第一字节）
 Address width (3-5)	地址宽度（3-5）
@@ -5006,7 +5000,6 @@ Advert to neighbours	向邻居广播
 Advice	建议
 Africa	非洲
 After a transmission has ended by itself (one pass, the timeout timer, a finite message) it is sent again this many seconds after the last start. 0: once.	发射自行结束后（单遍、超时定时器、有限消息），距上次开始这么多秒后重发。0：只发一次。
-After the activity ends, wait this long before moving on.	活动结束后再等待这么久才继续。
 After you start sharing, make one invite link per person under Listeners and invites.	开始分享后，在「听众与邀请」下为每位听众各建一个邀请链接。
 Against similar passes	与相似过境相比
 Age	时龄
@@ -5107,7 +5100,6 @@ Answer what you can. Each No shows one thing to try.	能答多少答多少。每
 Answers the replies to your CQ or call by itself: report, R-report, RR73, 73.	自动应答你 CQ 或呼叫的回复：信号报告、R 报告、RR73、73。
 Antenna above ground (m)	天线离地高度（米）
 Antenna above ground (m)##hz	天线离地高度（米）##hz
-Antenna and gain	天线与增益
 Antenna designer...	天线设计器…
 Antenna pattern from decodes	由解码结果得出天线方向图
 Antenna power	天线电源
@@ -5594,7 +5586,6 @@ Chooses for the picture: Chart for a black and white weather chart, Colour SSTV 
 Chosen from your position as the highest satellite.	按你的位置选为高度最高的卫星。
 Circles around the marker at the distances below.	在标记周围按下方距离画圈。
 Classic	经典
-Classic scanner	经典扫描器
 Clean	简洁
 Cleaning up an earlier run ...	正在清理上次运行……
 Clear DX	清除 DX
@@ -6105,7 +6096,6 @@ Enter your grid locator for the paths, distances and bearings.	输入网格定�
 Equalizer	均衡器
 Erminaz cubesat	Erminaz 立方星
 Error (km)	误差（公里）
-Error check	错误检查
 Error correction (LDPC, Viterbi) runs on the graphics card for the modes that have a GPU stage. Off: the CPU does it all. The decoded result is the same.	纠错（LDPC、Viterbi）在有 GPU 阶段的模式下运行于显卡。关闭：全部由 CPU 完成。解码结果相同。
 Es/N0	Es/N0
 Estimated bitrate	估算码率
@@ -6201,7 +6191,6 @@ Family	族
 Farthest ever: %.0f km (%s). Kept in %s, also after a restart.	史上最远：%.0f 公里（%s）。保存在 %s，重启后仍保留。
 Farthest ever: class A %.0f km (%s), class B %.0f km (%s), others %.0f km (%s)	史上最远：A 类 %.0f 公里（%s），B 类 %.0f 公里（%s），其他 %.0f 公里（%s）
 Fast (Morse / CW)	快速（摩尔斯 / CW）
-Fast scan	快速扫描
 Fast scan shows a pseudo-spectrum of a very wide span by hopping the radio quickly, and finds every signal in each window at once.	快速扫描通过快速跳频显示超宽跨度的伪频谱，并同时找到每个窗口中的每个信号。
 Favourite: click to remove	收藏：点击移除
 Favourite: starred conversations are preferred by auto-listen	收藏：加星的通话会被自动收听优先选择
@@ -6617,7 +6606,6 @@ Hourly rate: the first full hour is still being counted	小时速率：第一个
 Hours:	小时数：
 Hover a line for the file names, the folder and the official source.	悬停某行可查看文件名、文件夹和官方来源。
 How far a crackle must stand over the noise floor to count. Lower finds weaker (more distant) strikes but also counts noise.	杂音必须高出底噪多少才算数。调低可发现更弱（更远）的闪电，但也会把噪声计入。
-How far the decoder got:	解码器进展到：
 How far the listening frequency is from the radio's centre frequency	收听频率与电台中心频率的距离
 How far under the noise floor the colours start: more lifts the noise into brighter colours (the floor is followed over about 2 s; double click: the look's value)	颜色从底噪下方多少开始：越大越多噪声被抬入亮色（底噪约 2 秒内跟随；双击：外观的值）
 How fast the max-hold line falls. 0 keeps it until reset.	最大保持线衰减多快。0 表示保持到重置。
@@ -6652,7 +6640,6 @@ Hysteresis: a found carrier counts as quiet only below this	迟滞：已发现�
 Hytera XPT	Hytera XPT
 Hytera privacy is not an ETSI standard: the method follows the open-source DSD-FME. Enter your own key. It is checked against DSD-FME's algorithm only, not yet against a live Hytera call, and the DMR receiver does not apply it to live audio yet.	海能达私密呼叫不是 ETSI 标准：该方法沿用开源的 DSD-FME。输入你自己的密钥。它仅对照 DSD-FME 算法校验，尚未对照真实海能达通话验证，DMR 接收机也尚未将其应用于实时音频。
 Hz per bin of the lines drawn and Hz per pixel of the view, at the bottom right of the spectrum	所绘线条每频点 Hz 数与视图每像素 Hz 数，显示在频谱右下角
-I agree to share this clip	我同意共享此片段
 I have read it and take the responsibility	我已阅读并承担责任
 I hold an amateur licence for this callsign and will follow its rules	我持有此呼号的业余执照并将遵守其规定
 I understand, turn the link on	我明白了，开启链路
@@ -6812,7 +6799,6 @@ Keep the newest	保留最新的
 Keep the pop-out video window above other windows	让弹出的视频窗口始终位于其他窗口之上
 Keep the radio centre fixed and shift the decoder to the clicked frequency (avoid moving the LO / DC spike)	保持电台中心不动，把解码器移到点击的频率（避免移动本振 / 直流尖刺）
 Keep the spectrum and waterfall ranges on the noise floor of the view (click again to stop following; moving Min or Max stops it too)	让频谱和瀑布图范围跟随视图底噪（再次点击停止跟随；移动最小/最大值也会停止）
-Keep this CTCSS / DCS reading with the memory	将此 CTCSS / DCS 读数随存储一起保存
 Kenya	肯尼亚
 Kept	已保留
 Kept for this mode; Load layout lists them.	为此模式保留；「加载布局」列出它们。
@@ -6865,7 +6851,6 @@ Last alert:	最近一次提醒：
 Last check:	上次检查：
 Last data	最近数据
 Last heard (UTC)	最近听到（UTC）
-Last hit	最近命中
 Last logged:	最近记录：
 Last poll	最近轮询
 Last session: %s, %.3f MHz	上次会话：%s，%.3f MHz
@@ -7027,7 +7012,6 @@ Lock	锁定
 Lock now	立即锁定
 Lock out	锁定
 Locked on a signal	已锁定信号
-Locked out: skipped by the scan (a running scan sees it at the next start)	已锁定：被扫描跳过（运行中的扫描会在下次启动时看到它）
 Locked with a passphrase (.oavk)	用口令锁定（.oavk）
 Locked, but the signal is weak. Move the antenna, raise it, or try Auto gain.	已锁定，但信号较弱。移动天线、架高它，或试试自动增益。
 Lockout: ignore this frequency from now on	锁定：从此忽略此频率
@@ -7082,7 +7066,6 @@ Low-priority stream	低优先级流
 Lower %.1f dBc, upper %.1f dBc, total %.1f dBc; nearest step %d dBc	下方 %.1f dBc，上方 %.1f dBc，总 %.1f dBc；最近步进 %d dBc
 Lower gain by %.0f dB	增益降低 %.0f dB
 Lower is better quality and more bits. The rate is capped at twice the bitrate above.	越低画质越好、码率越高。速率上限为上方码率的两倍。
-Lower the gain by about %.0f dB: the signal is overloading the radio.	将增益降低约 %.0f dB：信号使电台过载。
 Lowest elevation (deg)##csm_el	最低仰角（度）##csm_el
 Lucky-7 cubesat	Lucky-7 立方星
 Luxembourg	卢森堡
@@ -7558,7 +7541,6 @@ Not yet:	还没有：
 Not yet: RTSP, DASH, fragmented MP4 (CMAF) HLS. Never: DRM protected streams (Widevine, PlayReady, FairPlay); OnAir tells you and stops.	尚不支持：RTSP、DASH、分片 MP4（CMAF）HLS。永远不支持：DRM 保护流（Widevine、PlayReady、FairPlay）；OnAir 会提示并停止。
 Notch	陷波
 Notes (saved with the analysis and in the Mode Builder description)	备注（随分析和模式构建器说明保存）
-Nothing decoding? One click looks at the live signal and the radio and says what is wrong, with a button for the fix where one is safe.	没有解码？一键检查实时信号和电台并指出问题所在，在有安全的修复措施时给出按钮。
 Nothing goes on the air until this is on. It is off at every start of OnAir.	未开启此开关前不会发射任何内容。OnAir 每次启动时它都是关的。
 Nothing has come this close today.	今天还没有这么近的。
 Nothing heard yet. Your radio is wide enough to decode every pager carrier in its band at once.	尚未听到。你的电台足够宽，能同时解码其频段内每个寻呼载波。
@@ -7578,7 +7560,6 @@ Nothing scheduled on air right now in this region. Untick On air now for the who
 Nothing sent yet.	尚未发送任何内容。
 Nothing to import	无可导入
 Nothing to play there: choose a file, or a folder with pictures / videos.	那里没有可播放内容：选择文件，或有图片 / 视频的文件夹。
-Nothing to scan: no rows in this scope (or all locked out).	无可扫描：此范围内没有行（或全部被锁定）。
 Nothing to type: this generator sends its built-in test signal.	无需输入：此发生器发送其内置测试信号。
 Nothing was changed. You can try again, or take the package from the release page.	没有任何更改。你可以重试，或从发布页获取安装包。
 Nothing yet. Findings appear here as the decoders hear things.	尚无内容。译码器听到内容时「发现」会出现在这里。
@@ -7591,7 +7572,6 @@ Now: a click centres the spectrum (the radio retunes so the clicked signal is in
 Now: a click moves the tuned signal (inside the band the tuning marker moves and the radio stays; the default).\nPress for: a click centres the spectrum by retuning the radio.	现在：点击移动已调谐信号（频带内只移动调谐标记，电台不动；默认）。\n按下后：点击通过重新调谐电台使频谱居中。
 Null steering (LCMV)	零陷控制（LCMV）
 Null toward	零陷方向
-Numbers	数字
 OFDM	OFDM
 OFDM (SH-A)	OFDM（SH-A）
 OFDM and TDM	OFDM 与 TDM
@@ -7998,7 +7978,6 @@ Proba S-band dump	Proba S 频段下传
 Proba-V X-band dump	Proba-V X 频段下传
 Probably	可能
 Probing for	正在探测
-Problem	问题
 Processing time of a block versus its duration, on the sample thread. Near 100% the receiver is just keeping up. High load and lost samples are separate: load can be high with every sample kept, and samples can be lost while load is low.	采样线程上某模块的处理时间与其时长的比值。接近 100% 时接收机只是刚好跟上。高负载和丢采样是两回事：每个采样都保留时负载也可能很高，负载低时也可能丢采样。
 Products and every channel at full size, in the data folder, and the products in the gallery	产品和每个信道全尺寸保存在数据文件夹，产品也收入图库
 Products: %zu kinds followed, none overdue	产品：已跟踪 %zu 类，无逾期
@@ -8116,7 +8095,6 @@ Rain fade log: waiting for a lock with a known MODCOD	雨衰日志：等待以�
 Rain mm	雨量 mm
 Raise gain by %.0f dB	增益提高 %.0f dB
 Raise it for hills or buildings: AOS and LOS are worked out for this elevation	有山丘或建筑时调高：AOS 和 LOS 按此仰角计算
-Raise the gain by about %.0f dB: the level is low.	将增益提高约 %.0f dB：电平偏低。
 Range (MHz)	范围（MHz）
 Range ring distances	距离圈间距
 Range rings around my location	我位置周围的距离圈
@@ -8164,7 +8142,6 @@ Receiving well.	接收良好。
 Receiving: %s %s.	接收中：%s %s。
 Recent alerts	最近警报
 Recent voice clips	最近语音片段
-Reception doctor	接收诊断
 Reception map (paths coloured by SNR red to green, shaded: night, orange line: terminator, yellow dot: sub-solar point)	接收地图（路径按 SNR 从红到绿着色，阴影：夜晚，橙线：晨昏线，黄点：日下点）
 Recognises a regular 100 / 120 Hz impulse train (lamp dimmers, chargers, power lines) and leaves it out of the count.	识别规律的 100 / 120 Hz 脉冲串（灯具调光器、充电器、电力线）并将其排除在计数之外。
 Record IQ saves the raw signal to a file for later playback.	「录制 IQ」把原始信号存为文件供以后回放。
@@ -8450,7 +8427,6 @@ Save the capcode names as a CSV file (opens in a spreadsheet).	把 capcode 名�
 Save the log	保存日志
 Save the messages in the list to a text file (.txt or .log): time, mode, frequency, address and text. The time follows View > Time display.	把列表中的消息保存为文本文件（.txt 或 .log）：时间、模式、频率、地址和文本。时间格式遵循「视图 > 时间显示」。
 Save the test signal...	保存测试信号……
-Save tone	保存音调
 Save with the impairments (noise, offset, fading) applied	连同（噪声、偏移、衰落）失真一起保存
 Save workspace	保存工作区
 Save workspace...	保存工作区……
@@ -8464,7 +8440,6 @@ Saved groups	已保存的组
 Saved messages	已保存的消息
 Saved to the memory table (group Fast scan).	已保存到存储表（快速扫描组）。
 Saved.	已保存。
-Saved. Attach both files to a GitHub issue or the signal sample library:	已保存。把两个文件都附到 GitHub 问题或信号样本库：
 Saved. It runs on every package from now on; see the Decoders view.	已保存。从现在起它对每个数据包都生效；见「译码器」视图。
 Saved:	已保存：
 Saved: 	已保存：
@@ -8476,15 +8451,11 @@ Scale	缩放
 Scale of all text and controls (also Ctrl+ and Ctrl-).	所有文字和控件的缩放（也可 Ctrl+ 和 Ctrl-）。
 Scan 1525 - 1559 MHz	扫描 1525 - 1559 MHz
 Scan 1525 - 1559 MHz##bgan	扫描 1525 - 1559 MHz##bgan
-Scan all	扫描全部
 Scan band	扫描频段
 Scan bands (a radio that sees only a few kHz: step through the HF bands)	扫描频段（电台只能看到几 kHz 时：步进遍历 HF 频段）
 Scan everything	扫描所有内容
-Scan group	扫描组
-Scan range	扫描范围
 Scan resolution (Hz, 0: automatic)##csm_sb	扫描分辨率（Hz，0：自动）##csm_sb
 Scan selection	扫描选择
-Scan starred	扫描标星项
 Scan with the paired nodes	与配对节点一起扫描
 Scan##chvscan	扫描##chvscan
 Scanning	扫描中
@@ -8552,8 +8523,6 @@ Send the clock time	发送时钟时间
 Send the microphone or a file with the generator's modulation, instead of the test signal	发送麦克风或文件的信号，使用发生器的调制，而不是测试信号
 Send the microphone or a file with the modulation above, instead of the test signal	发送麦克风或文件的信号，使用上述调制，而不是测试信号
 Send the stream over the network	通过网络发送码流
-Send this failed signal	发送这个失败的信号
-Send this failed signal...	发送这个失败的信号……
 Send to	发送到
 Send to aggregators (each target is off until you tick it, with your own account details)	发送到聚合商（每个目标都要勾选并填你自己的账号信息后才开启）
 Send what OnAir decodes to other programs: MQTT (Home Assistant, Node-RED ...), a webhook or a file. Everything is off until you tick it and type the address.	把 OnAir 解码的内容发给其他程序：MQTT（Home Assistant、Node-RED……）、Webhook 或文件。全部默认关闭，勾选并填入地址后才生效。
@@ -8842,7 +8811,6 @@ Squelch (dBFS)	静噪（dBFS）
 Squelch keeps the sound muted until a signal is there, so you do not listen to hiss between transmissions. Switch it on or move its level in the mode panel.	静噪在有信号前保持静音，这样发射间隙不必听嘶声。在模式面板中开启它或调整其电平。
 Stages it may adjust	它可调整的级
 Standard	标准
-Star	星标
 Star: keep this clip for good	星标：永久保留此片段
 Start Red Button	启动红键
 Start a radio on a shortwave band (a wide span shows the most), or press Demo to see how it looks. SSB voice that is found appears here by itself.	在一个短波频段上启动电台（宽跨度显示最多），或按「演示」看效果。找到的 SSB 语音会自动出现在这里。
@@ -8865,7 +8833,6 @@ Start the lessons	开始课程
 Start the radio (or a recording) first.	先启动电台（或录音）。
 Start the radio first.	先启动电台。
 Start the radio: the channels share its capture.	启动电台：各信道共享它的捕获。
-Start the receiver first: the doctor looks at the live signal.	先启动接收机：接收诊断工具会检查实时信号。
 Start the receiver to see TETRA terminals on the map.	启动接收机以在地图上看到 TETRA 终端。
 Start the receiver with DVB-SH selected.	以选中 DVB-SH 启动接收机。
 Start the receiver with this mode selected.	以选中此模式启动接收机。
@@ -8907,7 +8874,6 @@ Step 1: arming makes TRANSMIT live. Nothing is sent yet. It disarms itself after
 Step 2: the signal goes out now (or at the scheduled time).	第 2 步：信号现在发出（或在预定时间发出）。
 Step size	步进大小
 Step threshold	步进阈值
-Step through the range in the receiver's current mode, instead of scanning the table rows inside it.	按接收机当前模式步进该范围，而不是扫描其中表格行。
 Steps the radio through the chosen frequencies and stays on one while it is on the air.	让电台遍历所选频率，并在有信号的频率上停留。
 Still needed	仍需要
 Still picture	静止图像
@@ -8936,7 +8902,6 @@ Stopped: you tuned by hand.	已停止：你手动调谐了。
 Stopping ...	正在停止……
 Stops at once: the burst is cut, PTT released, the QSO and the beacon stopped, TX disarmed (Esc)	立即停止：突发被切断、PTT 松开、QSO 和信标停止、TX 解除预备（Esc）
 Stops the transmission, a carrier, a pending start and the schedule, and disarms. Space and Esc do the same.	停止发射、载波、待定的启动和日程，并解除预备。空格和 Esc 作用相同。
-Stores the frequency, mode and settings the receiver is on now as a new row	把接收机当前所在频率、模式和设置存为新的一行
 Streak:	连击：
 Stream key	串流密钥
 Streaming	串流中
@@ -8984,7 +8949,6 @@ Switch to Airband for me	为我切换到航空频段
 Switch to FM for me	为我切换到 FM
 Switch to FT8 for me	为我切换到 FT8
 Switch to TV for me	为我切换到电视
-Switches the receiver to the Tone decoders mode (CTCSS, DCS, DTMF ...). Tones are read live there.	把接收机切到音调译码器模式（CTCSS、DCS、DTMF……）。音调在那里实时读出。
 Switches the whole chain below. Off: the sound is exactly as the mode makes it.	切换下方整条链路。关：声音与模式输出完全一致。
 Switches this receiver to Airband, tuned to the nearest airport. The channel is a best guess from the aircraft's height and position.	把此接收机切到航空频段并调谐到最近机场。信道是按飞机高度和位置的最佳猜测。
 Switzerland	瑞士
@@ -9193,8 +9157,6 @@ The firmware sweep is not available, using the retune loop: 	固件扫频不可�
 The first 200 characters of a text file become the text to send	文本文件的前 200 个字符成为要发送的文本
 The framing, coding and FEC of ROS are not published, so nothing can be read from it. OnAir identifies the signal and its sub-mode (baud and bandwidth) and marks it on the waterfall; use the ROS program itself to read the text.	ROS 的成帧、编码和 FEC 未公开，因此无法从中读出任何内容。OnAir 识别信号及其子模式（波特率和带宽）并在瀑布图上标记；请用 ROS 程序本身读取文本。
 The frequency of the chosen LoRa APRS preset; the transmitter is on another one.	所选 LoRa APRS 预设的频率；发射机在另一个预设上。
-The gain is about right.	增益大致合适。
-The gain is at its maximum: an LNA at the antenna would help.	增益已到最大：在天线端加一个 LNA 会有帮助。
 The generator's TS mux rate	发生器的 TS 复用码率
 The helper did not unpack.	辅助程序未能解压。
 The history as a landscape: drag to orbit, Shift or right drag to pan, wheel to zoom, Ctrl+wheel for the height, click to tune	把历史变成景观：拖动旋转视角，Shift 或右键拖动平移，滚轮缩放，Ctrl+滚轮调高度，点击调谐
@@ -9221,7 +9183,6 @@ The list shows only the encoders that work on this computer. A hardware encoder 
 The listening frequency, to the hertz	收听频率，精确到赫兹
 The listing did not work.	列出失败。
 The listing program could not be started.	列表程序无法启动。
-The longest stay on one active channel. 0: stay while it is active.	在一个活动信道上的最长停留。0：活动期间一直停留。
 The lower sideband is much worse: probably a station on the channel below. The decoder relies on the cleaner side.	下边带差得多：可能是下方信道有电台。译码器依赖较干净的一侧。
 The lowest level of each bin: the noise floor under the signals (it rises back at the max-hold fall rate)	每个 bin 的最低电平：信号之下的噪声底（以最大保持回落速率回升）
 The lowest video bitrate for MPEG-2 at	MPEG-2 在……的最低视频码率
@@ -9264,7 +9225,6 @@ The pop-out video window stays above other windows.	弹出视频窗口始终位�
 The port you chose is already in use.	你选择的端口已被占用。
 The port's position gives the distance and an ETA from each vessel's speed. Without it only the declared ETA is shown.	港口位置给出距离，并按每艘船的速度估算 ETA。没有它则只显示船方申报的 ETA。
 The preview failed.	预览失败。
-The priority channel is checked every few seconds, also while another channel holds	优先信道每隔几秒检查一次，即使另一个信道正在保持
 The programme number in the PAT and PMT, and the service ID in the SDT. Receivers use it to find the programme; 1 is fine unless you test something specific.	PAT 和 PMT 中的节目号，及 SDT 中的业务 ID。接收机用它找到节目；设为 1 即可，除非要测试特定内容。
 The provider name in the SDT; some receivers show it with the channel.	SDT 中的提供商名称；有些接收机会随频道显示它。
 The pseudo-spectrum fills in as the scan goes through the bands.	伪频谱随扫描遍历频段而填充。
@@ -9410,7 +9370,6 @@ This block has no source (it was removed). Pick one above, or add a Radio source
 This build has no Hamlib. Rebuild with -DDECT2_HAVE_HAMLIB=ON after installing Hamlib.	此构建没有 Hamlib。安装 Hamlib 后以 -DDECT2_HAVE_HAMLIB=ON 重新构建。
 This build has no decoder for 	此构建没有……的译码器：
 This cannot be undone.	此操作无法撤销。
-This clip is %.2f s of what the radio received at %.4f MHz, %.1f MB, mode %s. It holds everything that was on the air in that moment, including any voice. It contains no location and nothing about you.	此片段是电台收到的 %.2f 秒内容，频率 %.4f MHz，%.1f MB，模式 %s。它包含当时空中的一切，包括任何语音。不含位置，也不含任何关于你的信息。
 This computer only. For other computers use the headless server or the remote API (it has the token).	仅限本机。其他计算机请使用无头服务器或远程 API（它有令牌）。
 This custom mode is not registered any more.	此自定义模式已不再注册。
 This encoder makes no B-frames	此编码器不生成 B 帧
@@ -9482,7 +9441,6 @@ Tone (Hz)	音调（Hz）
 Tone length (ms)	音调长度（ms）
 Tones	音调
 Tones Hz	音调 Hz
-Too few samples arrived to judge. Is the receiver running?	到达的采样太少，无法判断。接收机在运行吗？
 Too slow	太慢
 Top of the dB range (higher = more vertical stretch)	dB 范围上限（越高纵向拉伸越大）
 Topic##ntfy	主题##ntfy
@@ -9523,7 +9481,6 @@ Trunk load (Erlang B)	集群负载（Erlang B）
 Trunking and voice	集群与语音
 Try again	重试
 Try once more.	再试一次。
-Try the antenna higher up, near a window or outdoors, away from computers and chargers.	把天线放高一点，靠近窗户或室外，远离电脑和充电器。
 Try the new layout: the spectrum and waterfall stay on screen above the decoded views	试试新布局：频谱和瀑布图保持在屏幕上、位于解码视图上方
 Try the rest again	再试其余部分
 Tune %+.1f kHz	调谐 %+.1f kHz
@@ -9948,7 +9905,6 @@ Your DMR ID and callsign go on the air. Voice bits are a test pattern (OnAir can
 Your GNSS fix is %.0f km from the station position.	你的 GNSS 定位距离台站位置 %.0f 公里。
 Your HF antenna is poor at this frequency.	你的 HF 天线在此频率表现不佳。
 Your SNR	你的 SNR
-Your antenna suits this frequency.	你的天线适合此频率。
 Your call sign	你的呼号
 Your callsign and your grid locator go into every message and every log entry.	你的呼号和网格定位会进入每条消息和每条日志记录。
 Your custom modes	你的自定义模式
@@ -9957,7 +9913,6 @@ Your keyer follows the speed of the CW station in focus (the decoder's WPM), rou
 Your keys are locked with a passphrase. Type it to unlock them. Until then nothing is decrypted.	你的密钥用口令锁定。输入口令解锁。在此之前无法解密任何内容。
 Your keys are locked: the key file could not be opened with this computer's keychain.	你的密钥已锁定：密钥文件无法用此计算机的钥匙串打开。
 Your map posts carry your OnAir sign-in, and the map counts what you share for stats and badges. Off: posts are anonymous as before.	你的地图帖子携带你的 OnAir 登录信息，地图会统计你的共享以生成数据和徽章。关闭：帖子像以前一样匿名。
-Your memories are the scan list. Open the old views:	你的记忆就是扫描列表。打开旧视图：
 Your name on the map (optional)	地图上的名字（可选）
 Your name on the map:	地图上的名字：
 Your name on the map: anonymous	地图上的名字：匿名
@@ -9975,7 +9930,6 @@ Your radio works: the receiver ran on it.	你的电台工作正常：接收机�
 Your radio. OnAir looks for radios on USB and picks one for you; a radio on the network is added by its address. You can also go on without one.	你的电台。OnAir 在 USB 上查找电台并替你选一个；网络上的电台按地址添加。你也可以没有电台继续。
 Your radios and antennas, entered once: modes pick the right ones and the mode list shows what can be received	一次录入你的电台和天线：各模式会自动选择合适的设备，模式列表会显示可接收的内容。
 Your station	你的台站
-Your station lists no antenna for this frequency. An antenna made for this band will do more than any setting.	你的台站没有列出此频率的天线。为此频段制作的天线胜过任何设置。
 Your text	你的文字
 Zone	区域
 Zones	区域
@@ -10066,7 +10020,6 @@ as an MMSI:	作为 MMSI：
 ascent winds	上升风
 ascent winds##sp40a	上升风##sp40a
 assumed burst (km)	假设爆裂高度（km）
-at	在
 at full scale	满刻度
 attempt(s)	尝试次数
 attitude	姿态
@@ -10646,7 +10599,6 @@ not found: using the default	未找到：使用默认值
 not heard yet	尚未听到
 not identified	未识别
 not on the air now	现在未在空中
-not reported	未报告
 not settled yet	尚未稳定
 not supported	不支持
 not supported by the generator yet: it wants the pictures on the graphics card	发生器尚不支持：它要求图像在显卡上
@@ -10712,7 +10664,6 @@ packets waiting	等待的数据包
 pages	页数
 pan	平移
 parse stopped:	解析停止：
-partly	部分
 pass Doppler	过境多普勒
 passcode	通行码
 password	密码
@@ -10754,7 +10705,6 @@ preamble	前导码
 prefixes	前缀
 present	存在
 priority MHz	优先 MHz
-priority check	优先检查
 probably	可能
 problems	问题
 process CPU	进程 CPU
@@ -10884,7 +10834,6 @@ silent after (h, 0 off)##mw	静默超过（小时，0 关闭）##mw
 simulated aircraft around the receiver position, four made-up devices on every channel	围绕接收机位置的模拟飞机，每个频道四个虚构设备
 site	站点
 skip DFS	跳过 DFS
-skip locked-out	跳过已锁定
 skipped: receiver in use	已跳过：接收机占用中
 skipped: transmitting	已跳过：正在发射
 snapshot saved	快照已保存
@@ -11676,7 +11625,6 @@ First hit on this frequency only	仅此频率的首次命中
 Hour of day (local)	一天中的小时（本地时间）
 Hunt this list	搜寻此列表
 looking on your network...	正在您的网络中查找…
-Make a problem report (a debug dump, the log and a screenshot) to attach to a GitHub issue.	生成问题报告（调试转储、日志和截图），附加到 GitHub issue。
 Mode (any)	模式（任意）
 Mute all	全部静音
 No channels. Catches appear here.	没有频道。捕获结果会显示在这里。

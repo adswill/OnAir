@@ -157,9 +157,7 @@ Passes	Praskridimai
 Data feeds...	Duomenų srautai...
 Data feeds	Duomenų srautai
 Scanner (highly experimental)	Skeneris (labai eksperimentinis)
-Scanner (highly experimental)...	Skeneris (labai eksperimentinis)...
 HIGHLY EXPERIMENTAL	LABAI EKSPERIMENTINIS
-HIGHLY EXPERIMENTAL: step through a list of frequencies and modes, or a band, and stop on activity	LABAI EKSPERIMENTINIS: pereina dažnių ir režimų sąrašą arba juostą ir sustoja aptikęs aktyvumą
 Classic interface	Klasikinė sąsaja
 New interface	Nauja sąsaja
 Try the new interface. You can switch back at any time.	Išbandykite naują sąsają. Grįžti galima bet kada.

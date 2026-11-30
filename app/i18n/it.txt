@@ -148,9 +148,7 @@ Passes	Passaggi
 Data feeds...	Flussi di dati...
 Data feeds	Flussi di dati
 Scanner (highly experimental)	Scanner (altamente sperimentale)
-Scanner (highly experimental)...	Scanner (altamente sperimentale)...
 HIGHLY EXPERIMENTAL	ALTAMENTE SPERIMENTALE
-HIGHLY EXPERIMENTAL: step through a list of frequencies and modes, or a band, and stop on activity	ALTAMENTE SPERIMENTALE: scorre un elenco di frequenze e modi, o una banda, e si ferma in presenza di attività
 Classic interface	Interfaccia classica
 New interface	Nuova interfaccia
 Try the new interface. You can switch back at any time.	Prova la nuova interfaccia. Puoi tornare indietro in qualsiasi momento.

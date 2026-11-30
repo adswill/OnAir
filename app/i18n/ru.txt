@@ -148,9 +148,7 @@ Passes	Пролёты
 Data feeds...	Потоки данных...
 Data feeds	Потоки данных
 Scanner (highly experimental)	Сканер (крайне экспериментальный)
-Scanner (highly experimental)...	Сканер (крайне экспериментальный)...
 HIGHLY EXPERIMENTAL	КРАЙНЕ ЭКСПЕРИМЕНТАЛЬНО
-HIGHLY EXPERIMENTAL: step through a list of frequencies and modes, or a band, and stop on activity	КРАЙНЕ ЭКСПЕРИМЕНТАЛЬНО: перебирает список частот и режимов или диапазон и останавливается при появлении активности
 Classic interface	Классический интерфейс
 New interface	Новый интерфейс
 Try the new interface. You can switch back at any time.	Попробуйте новый интерфейс. Вернуться назад можно в любой момент.

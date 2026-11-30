@@ -158,9 +158,7 @@ Passes	Geçişler
 Data feeds...	Veri akışları...
 Data feeds	Veri akışları
 Scanner (highly experimental)	Tarayıcı (oldukça deneysel)
-Scanner (highly experimental)...	Tarayıcı (oldukça deneysel)...
 HIGHLY EXPERIMENTAL	OLDUKÇA DENEYSEL
-HIGHLY EXPERIMENTAL: step through a list of frequencies and modes, or a band, and stop on activity	OLDUKÇA DENEYSEL: bir frekans ve kip listesinde ya da bir bantta adım adım ilerleyin ve etkinlikte durun
 Classic interface	Klasik arayüz
 New interface	Yeni arayüz
 Try the new interface. You can switch back at any time.	Yeni arayüzü deneyin. İstediğiniz zaman geri dönebilirsiniz.

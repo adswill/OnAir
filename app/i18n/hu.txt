@@ -156,9 +156,7 @@ Passes	Átvonulások
 Data feeds...	Adatforrások...
 Data feeds	Adatforrások
 Scanner (highly experimental)	Pásztázó (erősen kísérleti)
-Scanner (highly experimental)...	Pásztázó (erősen kísérleti)...
 HIGHLY EXPERIMENTAL	ERŐSEN KÍSÉRLETI
-HIGHLY EXPERIMENTAL: step through a list of frequencies and modes, or a band, and stop on activity	ERŐSEN KÍSÉRLETI: frekvenciák és üzemmódok listáján vagy egy sávon lépked, és aktivitásnál megáll
 Classic interface	Klasszikus felület
 New interface	Új felület
 Try the new interface. You can switch back at any time.	Próbáld ki az új felületet. Bármikor visszaválthatsz.

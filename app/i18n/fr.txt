@@ -157,9 +157,7 @@ Passes	Passages
 Data feeds...	Flux de données...
 Data feeds	Flux de données
 Scanner (highly experimental)	Scanner (très expérimental)
-Scanner (highly experimental)...	Scanner (très expérimental)...
 HIGHLY EXPERIMENTAL	TRÈS EXPÉRIMENTAL
-HIGHLY EXPERIMENTAL: step through a list of frequencies and modes, or a band, and stop on activity	TRÈS EXPÉRIMENTAL : parcourt une liste de fréquences et de modes, ou une bande, et s'arrête sur une activité
 Classic interface	Interface classique
 New interface	Nouvelle interface
 Try the new interface. You can switch back at any time.	Essayez la nouvelle interface. Vous pouvez revenir en arrière à tout moment.

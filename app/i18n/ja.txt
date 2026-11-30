@@ -151,9 +151,7 @@ Passes	衛星パス
 Data feeds...	データフィード...
 Data feeds	データフィード
 Scanner (highly experimental)	スキャナー (非常に実験的)
-Scanner (highly experimental)...	スキャナー (非常に実験的)...
 HIGHLY EXPERIMENTAL	非常に実験的
-HIGHLY EXPERIMENTAL: step through a list of frequencies and modes, or a band, and stop on activity	非常に実験的: 周波数とモードのリスト、またはバンドを順に巡回し、信号があると停止します
 Classic interface	クラシックインターフェース
 New interface	新しいインターフェース
 Try the new interface. You can switch back at any time.	新しいインターフェースを試せます。いつでも元に戻せます。
