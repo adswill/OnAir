@@ -11,6 +11,9 @@
 #include "ui/kit/session_list.h"
 #include "../adsb/adsb_map.h"
 #include "dect2/iridium/iridium_tel.h"
+#include "dect2/export/mode_exports.h"
+#include "state/results_export.h"
+#include "ui/kit/mode_export_ui.h"
 #include "dect2/iridium/iridium_voice.h"
 #include "iridium_extra_ui.h"
 #include "dect2/codec/codec_registry.h"
@@ -412,6 +415,23 @@ void scatter(App& a, ImVec2 size, bool legend = true) {
 void ringAlerts(App& a) {
     const IridiumTelemetry& t = a.rx.iridium;
     { ImGui::PushTextWrapPos(0); ImGui::TextDisabled("%zu ring alerts kept, %llu TMSIs paged in all (the identities are on the Pager tab)", t.ringAlerts.size(), (unsigned long long)t.pagedTotal); ImGui::PopTextWrapPos(); }
+    {
+        static std::string note, geoNote;
+        resexp::Table x; x.cols = {"time", "sat", "beam", "lat", "lon", "alt_km", "paged", "frequency_hz"};
+        for (const auto& r : t.ringAlerts) {
+            const double ut = t.hasTime ? t.iridiumUtc - (t.timeSec - r.time) : 0;
+            x.add({ut > 0 ? dect2::xport::isoUtc(ut) : "", resexp::num(r.time, 1), std::to_string(r.sat), std::to_string(r.beam),
+                   r.hasPos ? resexp::num(r.lat, 6) : "", r.hasPos ? resexp::num(r.lon, 6) : "", r.hasPos ? resexp::num(r.altKm, 0) : "", std::to_string(r.paged), resexp::num(r.freqHz, 0)}, ut);
+        }
+        resexp::saveButton(x, "iridium_ring_alerts", note, "svirira");
+        ImGui::SameLine();
+        const char* tip = tr("Every ring alert with a position as a point, for Google Earth (KML) or a GPS app (GPX)");
+        kit::exportButton(tr("Positions KML..."), tip, "iridium-ring-alerts", ".kml", [&] { const auto g = dect2::xport::iridiumGeo(t.ringAlerts); return dect2::xport::toKml(g.points, g.tracks, "Iridium"); }, geoNote);
+        ImGui::SameLine();
+        kit::exportButton(tr("Positions GPX..."), tip, "iridium-ring-alerts", ".gpx", [&] { const auto g = dect2::xport::iridiumGeo(t.ringAlerts); return dect2::xport::toGpx(g.points, g.tracks, "Iridium"); }, geoNote);
+        if (!note.empty()) { ImGui::SameLine(); ImGui::TextDisabled("%s", note.c_str()); }
+        if (!geoNote.empty()) { ImGui::SameLine(); ImGui::TextDisabled("%s", geoNote.c_str()); }
+    }
     if (!ImGui::BeginTable("##iri_ra", 7, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingFixedFit, ImVec2(0, ImGui::GetContentRegionAvail().y))) return;
     ImGui::TableSetupScrollFreeze(0, 1);
     ImGui::TableSetupColumn("Time"); ImGui::TableSetupColumn("Sat"); ImGui::TableSetupColumn("Beam"); ImGui::TableSetupColumn("Position", ImGuiTableColumnFlags_WidthStretch);
