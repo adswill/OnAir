@@ -2,10 +2,11 @@
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
 // Native driver for the Airspy HF+ and HF+ Discovery: the radio's own library (libairspyhf) is loaded at run time when it is installed. See native_common.h.
-// The radio is an HF/VHF receiver with a very narrow output (at most 912 kHz): it suits the narrow modes (DRM, AIS, marine, FM, ...), not TV.
+// The radio is an HF/VHF receiver with a narrow output (at most 1475 kHz with firmware 6.0): it suits the narrow modes (DRM, AIS, marine, FM, ...), not TV.
 #include "native_common.h"
 #include "dect2/common/diag.h"
 #include "dect2/source/usb_fd.h"   // Android: radios handed over as descriptors
+#include "dect2/source/airspyhf_rates.h"
 #include <chrono>
 #include <map>
 #include <set>
@@ -195,7 +196,7 @@ protected:
         if (!dev_) { DIAG_DEBUG(946727, "The Airspy HF+ was asked to configure itself while no device is open, so nothing is changed."); return false; }
         auto& api = airspyhf();
         if (!live) {
-            // 912 / 768 / 456 / 384 / 256 / 192 kHz depending on the model: the smallest one that is fast enough
+            // firmware 6.0: 1475 / 1024 / 768 / 650 / 512 / 256 / 192 ksps: the smallest one that is fast enough
             uint32_t count = 0;
             api.get_samplerates(dev_, &count, 0);
             std::vector<uint32_t> rates(std::min<uint32_t>(count, 16));
@@ -203,8 +204,7 @@ protected:
             std::sort(rates.begin(), rates.end());
             if (rates.empty()) { DIAG_ERROR(563562, "The Airspy HF+ reports no supported sample rates, so it cannot be started."); err = "Airspy HF+: the radio reports no sample rates"; return false; }
             const double top = rates.back();
-            double pick = top;
-            for (uint32_t r : rates) if (r >= s.sampleRate * 0.999) { pick = r; break; }
+            const double pick = airspyHfPickRate(rates, s.sampleRate);
             if (s.sampleRate > top * 1.001) {
                 // a channel that fits in the radio's output (DRM, AIS, a single FM station, ...) is fine at the fastest rate; a wide one (TV, DAB) cannot be received
                 if (s.bandwidthMhz * 1e6 > top * 0.8) {
@@ -394,8 +394,8 @@ void listAirspyHf(std::vector<DeviceInfo>& out) {
         d.name = std::string("Airspy HF+ ") + b;
         d.minFreqHz = kMinFreqHz; d.maxFreqHz = kMaxFreqHz;
         d.gainMinDb = 0; d.gainMaxDb = kGainMaxDb;
-        // the rates come from the radio (a Discovery has 912 kHz as well); when it is busy (streaming here, or in another program) the standard model's list
-        d.minRateHz = 192e3; d.maxRateHz = 768e3;
+        // the rates come from the radio; when it is busy (streaming here, or in another program) the firmware 6.0 range is shown
+        d.minRateHz = 192e3; d.maxRateHz = 1475e3;
         AirspyHfApi::airspyhf_device* dev = nullptr;
         if (!gHfOpen.count(sn[i]) && airspyhf().openSn(&dev, sn[i]) == 0 && dev) {
             uint32_t count = 0, rates[16] = {0};
