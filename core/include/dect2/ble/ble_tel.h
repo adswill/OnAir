@@ -21,6 +21,7 @@ struct BleDevice {
     bool random = false;
     int kind = 0;                      // ble::addrKind: 0 public, 1 random static, 2 resolvable private, 3 non-resolvable private, 4 random
     std::string name, vendor, beacon, services;
+    bool beaconDecoded = false;        // beacon has a decoded item; raw-only adverts do not replace it
     int company = -1;
     int txPower = 127;                 // 127: not sent
     int flags = -1;
