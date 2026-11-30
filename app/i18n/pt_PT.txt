@@ -2377,50 +2377,11 @@ Save the rewind	Guardar o retrocesso
 Seconds to keep after the event	Segundos a manter após o evento
 FM broadcast	Rádio FM
 Airband	Banda aeronáutica
-DAB / VHF band III	DAB / VHF banda III
-UHF TV	TV UHF
-868 MHz ISM	ISM 868 MHz
-ADS-B 1090 MHz	ADS-B 1090 MHz
-Measuring %s (%d/%d)	A medir %s (%d/%d)
 Pick a radio first (the test signal and files cannot be measured)	Escolha primeiro um rádio (o sinal de teste e os ficheiros não podem ser medidos)
-None of the measuring bands is inside this radio's range	Nenhuma das bandas de medição está dentro do alcance deste rádio
-%s: the ADC is overloaded (%.2f%% of the samples clip). Lower the gain or add an attenuator.	%s: o ADC está sobrecarregado (%.2f%% das amostras são cortadas). Baixe o ganho ou adicione um atenuador.
-%s: a strong signal (%.0f dB over the floor) overloads the ADC while other bands are starved at this gain. Add a band-stop filter for that band (an FM notch for the FM band) instead of lowering the gain.	%s: um sinal forte (%.0f dB acima do piso de ruído) sobrecarrega o ADC enquanto outras bandas ficam fracas com este ganho. Adicione um filtro rejeita-banda para essa banda (um filtro notch de FM para a banda FM) em vez de baixar o ganho.
-%s: the ADC level is high (%.1f dBFS rms), little headroom is left for strong signals. Lower the gain a little.	%s: o nível do ADC está alto (%.1f dBFS rms) e sobra pouca margem para sinais fortes. Baixe um pouco o ganho.
-%s: the receiver noise is only %.1f dB above the ADC's own, so weak signals are lost. Raise the gain.	%s: o ruído do receptor está apenas %.1f dB acima do próprio ADC, por isso os sinais fracos perdem-se. Aumente o ganho.
-%s: the receiver noise is only %.1f dB above the ADC's own and the gain is already at its maximum. Add a low-noise amplifier (LNA) next to the antenna.	%s: o ruído do receptor está apenas %.1f dB acima do próprio ADC e o ganho já está no máximo. Adicione um amplificador de baixo ruído (LNA) junto à antena.
-%s: the gain could be about %.0f dB lower without losing sensitivity, which gives more headroom against strong signals.	%s: o ganho poderia ser cerca de %.0f dB menor sem perder sensibilidade, o que dá mais margem contra sinais fortes.
-%s: the noise floor is %.0f dB higher than in the quietest band. Look for a local noise source (LED lighting, switching power supplies, computers), move the antenna away from it, or add a ferrite choke on the cable.	%s: o piso de ruído está %.0f dB acima do da banda mais calma. Procure uma fonte local de ruído (iluminação LED, fontes comutadas, computadores), afaste a antena dela ou ponha uma ferrite no cabo.
-No %s stations were found, though there are normally some. Check the antenna and the cable; the band may also be empty in your area.	Não foi encontrada nenhuma estação %s, embora normalmente haja. Verifique a antena e o cabo; a banda também pode estar vazia na sua zona.
-The strongest %s station is only %.0f dB over the noise (a healthy antenna gives at least %.0f dB). Move the antenna higher or outdoors, or add a band filter and an LNA.	A estação %s mais forte está apenas %.0f dB acima do ruído (uma boa antena dá pelo menos %.0f dB). Ponha a antena mais alta ou no exterior, ou adicione um filtro de banda e um LNA.
-The radio's clock is %+.1f ppm off. Enter %+.1f as the frequency correction (ppm) in the radio's settings.	O relógio do rádio está desviado %+.1f ppm. Introduza %+.1f como correção de frequência (ppm) nas definições do rádio.
-The radio's clock is %+.1f ppm off: fine.	O relógio do rádio está desviado %+.1f ppm: está bem.
-ADS-B range is short: the farthest aircraft was %.0f nm away (a clear outdoor antenna reaches 150 nm or more); the weakest direction is around %.0f degrees. Move the antenna higher, with a clear view of the sky.	O alcance ADS-B é curto: o avião mais distante estava a %.0f nm (uma antena exterior desimpedida chega a 150 nm ou mais); a direção mais fraca é cerca de %.0f graus. Ponha a antena mais alta, com vista livre para o céu.
-No aircraft at all in %.0f sectors of 10 degrees starting at %.0f degrees, while the neighbouring directions reach far: something blocks the view there (a wall, a hill, a building).	Nenhum avião em %.0f setores de 10 graus a partir de %.0f graus, enquanto as direções vizinhas chegam longe: algo bloqueia a vista aí (uma parede, uma colina, um edifício).
-ADS-B range: not enough positions yet. Run the ADS-B mode with the antenna position set for a few minutes, then run the report again.	Alcance ADS-B: ainda não há posições suficientes. Use o modo ADS-B durante alguns minutos com a posição da antena definida e execute o relatório de novo.
-Nothing wrong found. The gain, noise floor and reference stations look healthy.	Nada de errado encontrado. O ganho, o piso de ruído e as estações de referência parecem saudáveis.
-Station health report	Relatório da estação
-Gain: %.0f dB	Ganho: %.0f dB
-%s: noise floor %.1f dBFS per bin, ADC margin %.1f dB, strongest signal %.0f dB over the floor, ADC level %.1f dBFS, clipping %.2f%%	%s: piso de ruído %.1f dBFS por bin, margem do ADC %.1f dB, sinal mais forte %.0f dB acima do piso, nível do ADC %.1f dBFS, corte %.2f%%
-   %s stations found: %d, strongest %.0f dB over the floor	   estações %s encontradas: %d, a mais forte %.0f dB acima do piso
-The numbers are relative to the receiver itself (not calibrated to dBm).	Os números são relativos ao próprio receptor (não calibrados em dBm).
-Station health	Estado da estação
-Measures the noise floor and the ADC level on a few bands, looks for FM, DAB and DVB-T stations, and tells you what to change at the antenna. The receiver stops while it measures (about a minute).	Mede o piso de ruído e o nível do ADC em algumas bandas, procura estações FM, DAB e DVB-T e diz o que mudar na antena. O receptor pára durante a medição (cerca de um minuto).
-known carrier MHz (optional)	portadora conhecida MHz (opcional)
 A carrier whose frequency you trust (an ATSC pilot, a cell tower's beacon, a time signal). The report gives the radio's clock error in ppm from it. Leave at 0 to skip.	Uma portadora cuja frequência conhece bem (um piloto ATSC, o farol de uma torre móvel, um sinal horário). O relatório dá daí o erro do relógio do rádio em ppm. Deixe em 0 para saltar.
-Save report...	Guardar relatório...
-Save as JSON...	Guardar como JSON...
-Noise floor	Piso de ruído
-ADC margin	Margem do ADC
-%.1f dBFS	%.1f dBFS
-%.0f dB	%.0f dB
 none found	nenhuma encontrada
-%s: %d, best %.0f dB	%s: %d, melhor %.0f dB
 Clock error: %+.2f ppm (%+.0f Hz at %.4f MHz)	Erro do relógio: %+.2f ppm (%+.0f Hz a %.4f MHz)
 No carrier found at the frequency given	Não foi encontrada nenhuma portadora na frequência indicada
-What to do	O que fazer
-ADS-B range by direction	Alcance ADS-B por direção
-Check station	Verificar estação
 # interference hunter
 Unknown	Desconhecido
 Switching power supply	Fonte chaveada
@@ -3679,9 +3640,6 @@ DC spike	Pico DC
 What to do about the radio's own spike in the middle of the spectrum	O que fazer com o pico próprio do rádio no centro do espetro
 Antenna power	Alimentação da antena
 GNSS antennas	Antenas GNSS
-The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir, and please report it if it happens again. 	O módulo SoapyRemote está em falta nesta instalação do OnAir, por isso não consegue ligar-se a um rádio remoto. Reinstale o OnAir e, se voltar a acontecer, reporte-o.
-The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir (or run brew install soapyremote), and please report it if it happens again. 	O módulo SoapyRemote está em falta nesta instalação do OnAir, por isso não consegue ligar-se a um rádio remoto. Reinstale o OnAir (ou execute brew install soapyremote) e, se voltar a acontecer, reporte-o.
-SoapySDR here has no SoapyRemote client module, so it cannot reach a remote radio. Install it (Debian/Ubuntu: sudo apt install soapysdr-module-remote; 	O SoapySDR aqui não tem o módulo cliente SoapyRemote, por isso não consegue ligar-se a um rádio remoto. Instale-o (Debian/Ubuntu: sudo apt install soapysdr-module-remote; 
 Look for ANAN / OpenHPSDR radios on this computer's networks again	Procurar de novo rádios ANAN / OpenHPSDR neste computador
 searching for ANAN / OpenHPSDR radios…	a procurar rádios ANAN / OpenHPSDR…
 No ANAN / OpenHPSDR radio answered: type its address.	Nenhum rádio ANAN / OpenHPSDR respondeu: escreva o endereço.
@@ -3693,28 +3651,20 @@ Is its SDR transceiver app running? The search only looks on this computer's net
 The search only looks on this computer's networks. Is the radio on?	A procura só olha para as redes deste computador. O rádio está ligado?
 Device string	Cadeia do dispositivo
 Device string help	Ajuda da cadeia do dispositivo
-The SoapySDR device arguments exactly as the driver wants them (key=value, comma separated), for radios that are not found by themselves: 	Os argumentos do dispositivo SoapySDR exatamente como o controlador os quer (chave=valor, separados por vírgulas), para rádios que não são encontrados sozinhos: 
 About adding a PlutoSDR	Sobre a adição de um PlutoSDR
 About SDR++ server	Sobre o servidor SDR++
-SDR++ running as a server (sdrpp --server). It takes one client at a time: close SDR++'s own client first. 	SDR++ a correr como servidor (sdrpp --server). Aceita um cliente de cada vez: feche primeiro o cliente do próprio SDR++.
 About nRSP-ST	Sobre o nRSP-ST
-The nRSP-ST is reached through SDRconnect: run SDRconnect (or its headless build) on a computer with the WebSocket server on (port 5454) and its nRSP-ST selected, 	O nRSP-ST é alcançado através do SDRconnect: execute o SDRconnect (ou a sua versão sem interface) num computador com o servidor WebSocket ligado (porta 5454) e o nRSP-ST selecionado, 
 About TCI	Sobre o TCI
-TCI: the Transceiver Control Interface of ExpertSDR3 (and SunSDR or other programs with a TCI server), port 50001. Turn its TCI server on and type 	TCI: a interface de controlo de transcetor do ExpertSDR3 (e do SunSDR ou de outros programas com servidor TCI), porta 50001. Ligue o servidor TCI e escreva 
 blank for the usual /ws/	em branco para o habitual /ws/
 About OpenWebRX	Sobre o OpenWebRX
-An OpenWebRX web SDR on the internet or your network (port 8073). OnAir takes the server's demodulated 12 kHz audio for the channel you tune (USB, LSB, AM or narrow FM, set under Radio settings), 	Um receptor web SDR na internet ou na sua rede (porta 8073). O OnAir recebe o áudio demodulado de 12 kHz do servidor para o canal sintonizado (USB, LSB, AM ou FM estreita, definido em Definições do rádio), 
 About this stream	Sobre esta transmissão
 Skip bytes	Bytes a saltar
 About raw streams	Sobre transmissões em bruto
-A stream without a header is only I and Q, one after the other: say what they are and how fast they come. Nothing in it says the frequency, 	Uma transmissão sem cabeçalho é só I e Q, um a seguir ao outro: indique o que são e a que velocidade chegam. Nada nela indica a frequência, 
 About KiwiSDR	Sobre o KiwiSDR
 KiwiSDR, Web-888 and UberSDR all speak the KiwiSDR protocol (UberSDR through its KiwiSDR-compatible endpoint), so they all connect here.	O KiwiSDR, o Web-888 e o UberSDR falam todos o protocolo KiwiSDR (o UberSDR através do seu ponto de extremidade compatível com KiwiSDR), por isso ligam-se todos aqui.
 About public receivers	Sobre os receptores públicos
-A KiwiSDR is a receiver on the internet that covers 0 to 30 MHz; OnAir takes its 12 kHz IQ stream. 	Um KiwiSDR é um receptor na internet que cobre de 0 a 30 MHz; o OnAir recebe a sua transmissão IQ de 12 kHz. 
 About remote drivers	Sobre os controladores remotos
 Server setup	Configuração do servidor
-On the radio's computer run SoapySDRServer --bind="0.0.0.0:55132" (port 55132, open it in the firewall). 	No computador do rádio execute SoapySDRServer --bind="0.0.0.0:55132" (porta 55132, abra-a na firewall).
 Search: r8600, icom, 3079 …	Procurar: r8600, icom, 3079 …
 Click, then type part of the name (r8600, icom, ft-991) or the Hamlib number (3079) to filter the list.	Clique e escreva parte do nome (r8600, icom, ft-991) ou o número Hamlib (3079) para filtrar a lista.
 The Hamlib model number (rigctl -l), typed directly. IC-R8600 is 3079, IC-7300 is 3073, 2 is a rigctld on the network.	O número de modelo Hamlib (rigctl -l), escrito diretamente. O IC-R8600 é 3079, o IC-7300 é 3073, 2 é um rigctld na rede.
