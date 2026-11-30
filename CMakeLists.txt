@@ -3571,6 +3571,9 @@ if(DECT2_BUILD_TESTS)
   add_executable(test_propnotify tests/propopen/test_propnotify.cpp)   # propagation beacon openings: start / end with hysteresis
   target_link_libraries(test_propnotify PRIVATE dect2core)
   add_test(NAME propnotify COMMAND test_propnotify)
+  add_executable(test_occheat tests/occheat/test_occheat.cpp)   # occupancy heat map: busy share per time-of-day cell (core/include/dect2/occheat)
+  target_link_libraries(test_occheat PRIVATE dect2core)
+  add_test(NAME occheat COMMAND test_occheat)
 
   # tests/<mode>/test_<mode>_*.cpp: one test program each; tools/<mode>tool.cpp: the mode's generator / receiver tool
   foreach(m ${DECT2_MODES})
