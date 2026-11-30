@@ -7906,3 +7906,153 @@ key	Schlüssel
 Your public key (the first byte is your path hash):	Ihr öffentlicher Schlüssel (das erste Byte ist Ihr Pfad-Hash):
 Arm transmit	Senden scharf schalten
 Nothing goes on the air until this is on. It is off at every start of OnAir.	Nichts wird gesendet, bis dies eingeschaltet ist. Es ist bei jedem Start von OnAir ausgeschaltet.
+with	mit
+half duplex: the receiver pauses while it sends	Halbduplex: der Empfänger pausiert beim Senden
+the receiver keeps listening	der Empfänger hört weiter zu
+Airtime, last hour	Sendezeit, letzte Stunde
+Counted by OnAir since it started; the limit is the band's, not OnAir's. Nothing is blocked.	Von OnAir seit dem Start gezählt; die Grenze ist die des Bandes, nicht die von OnAir. Nichts wird blockiert.
+over the duty-cycle limit of this band: stop sending	über der Tastverhältnis-Grenze dieses Bandes: Senden stoppen
+Airtime, last hour:	Sendezeit, letzte Stunde:
+ (no duty-cycle limit for this frequency in OnAir's table: check your local rules)	 (kein Tastverhältnis-Limit für diese Frequenz in OnAirs Tabelle: prüfen Sie Ihre lokalen Regeln)
+frames waiting: arm transmit to send them	Rahmen warten: Senden scharf schalten, um sie zu senden
+Path hash	Pfad-Hash
+Bytes per repeater in the path of the floods you start. 1 is the default; some regions use 2 or 3 (their preset says so)	Bytes pro Repeater im Pfad der Fluten, die Sie starten. 1 ist der Standard; manche Regionen nutzen 2 oder 3 (ihre Voreinstellung sagt es)
+Repeater mode	Repeater-Modus
+repeated	weitergeleitet
+Position in adverts	Position in Ankündigungen
+Show the private key	Den privaten Schlüssel anzeigen
+Anyone with this key can read your messages and send as you. It never leaves this computer unless you copy it.	Wer diesen Schlüssel hat, kann Ihre Nachrichten lesen und in Ihrem Namen senden. Er verlässt diesen Computer nie, außer Sie kopieren ihn.
+none yet (Join MeshCore makes one)	noch keiner (MeshCore beitreten erstellt einen)
+import: the 64 byte private key in hex	Import: der 64-Byte-private Schlüssel in Hex
+imported	importiert
+Remove the channel	Den Kanal entfernen
+#name or channel name	#Name oder Kanalname
+key (hex or base64; none for #name)	Schlüssel (Hex oder Base64; keiner bei #Name)
+a channel with that name is already there	ein Kanal mit diesem Namen ist schon vorhanden
+Contacts	Kontakte
+none heard yet: a node shows here when its advert is heard	noch keiner gehört: ein Knoten erscheint hier, sobald seine Ankündigung gehört wird
+hops	Sprünge
+no route yet: messages flood	noch keine Route: Nachrichten werden geflutet
+route: 	Route: 
+no route: flood	keine Route: Flut
+Reset route	Route zurücksetzen
+Remove contact	Kontakt entfernen
+attempt(s)	Versuch(e)
+no messages on this channel yet	noch keine Nachrichten in diesem Kanal
+no messages with this contact yet	noch keine Nachrichten mit diesem Kontakt
+type a message, Enter sends	Nachricht eingeben, Enter sendet
+Join MeshCore first: it makes your identity	Treten Sie zuerst MeshCore bei: Das erstellt Ihre Identität
+Send advert	Ankündigung senden
+Tell the mesh who you are (flood: repeaters pass it on). Others add you to their contacts from it	Dem Mesh mitteilen, wer Sie sind (Flut: Repeater geben es weiter). Andere fügen Sie daraus zu ihren Kontakten hinzu
+Pass reports##metpass	Überflug-Berichte##metpass
+No passes yet. A pass is written when frames stop for a minute.	Noch keine Überflüge. Ein Überflug wird geschrieben, wenn die Rahmen eine Minute lang ausbleiben.
+Gaps	Lücken
+Against similar passes	Gegen ähnliche Überflüge
+As received	Wie empfangen
+Contrast stretch	Kontrastdehnung
+Thermal colours	Thermische Farben
+Stretch + brighten	Dehnen + aufhellen
+Waterfall and detector resolution. A larger FFT separates the echo from the beacon line more finely and shows fainter pings, a smaller one follows short pings in time more closely. Restarts the detector.	Auflösung von Wasserfall und Detektor. Eine größere FFT trennt das Echo genauer von der Bakenlinie und zeigt schwächere Pings, eine kleinere folgt kurzen Pings zeitlich genauer. Startet den Detektor neu.
+Analysis bandwidth around the centre. A narrower one lowers the noise, a wider one finds the beacon further from the centre. Restarts the detector.	Analysebandbreite um die Mitte. Eine schmalere senkt das Rauschen, eine breitere findet die Bake weiter von der Mitte entfernt. Startet den Detektor neu.
+Satellites seen in the GRAVES radar's reflection: lines that last longer than a meteor and sweep in Doppler, named from the bistatic Doppler curve of every satellite with known elements (Dijon to your location).	Satelliten, die im Reflex des GRAVES-Radars zu sehen sind: Linien, die länger als ein Meteor dauern und sich im Doppler verschieben, benannt anhand der bistatischen Doppler-Kurve jedes Satelliten mit bekannten Elementen (Dijon bis zu Ihrem Standort).
+echoes	Echos
+named	benannt
+No orbital elements yet: open View > Passes once to download them.	Noch keine Bahnelemente: Öffnen Sie einmal Ansicht > Überflüge, um sie herunterzuladen.
+or a neighbour	oder ein Nachbar
+NavIC L5, 1176.45 MHz. Needs an L5 antenna, and the satellites are receivable around India only. Checked on simulated signals only.	NavIC L5, 1176.45 MHz. Braucht eine L5-Antenne, und die Satelliten sind nur rund um Indien empfangbar. Nur mit simulierten Signalen geprüft.
+Subframes	Unterrahmen
+Time of week	Wochenzeit
+Week	Woche
+Import stations...	Stationen importieren...
+A CSV with one station per line: ident, frequency in kHz, latitude, longitude, name. A heard beacon matches a station with the same ident and a frequency within 1 kHz.	Eine CSV mit einer Station pro Zeile: Kennung, Frequenz in kHz, Breite, Länge, Name. Eine gehörte Bake passt zu einer Station mit derselben Kennung und einer Frequenz innerhalb von 1 kHz.
+Could not read that file	Diese Datei konnte nicht gelesen werden
+Lines skipped	Übersprungene Zeilen
+Beacons in the band	Baken im Band
+Ident	Kennung
+Tune to 13.56 MHz and start the receiver. NFC only carries a few centimetres: hold a loop antenna within a few cm of the reader.	Auf 13.56 MHz abstimmen und den Empfänger starten. NFC reicht nur wenige Zentimeter: Halten Sie eine Schleifenantenne wenige cm vom Lesegerät entfernt.
+No frames yet. NFC only carries a few centimetres: hold a loop antenna within a few cm of the reader, with the card on the reader.	Noch keine Rahmen. NFC reicht nur wenige Zentimeter: Halten Sie eine Schleifenantenne wenige cm vom Lesegerät entfernt, mit der Karte auf dem Lesegerät.
+Needs a 2.4 GHz SDR	Braucht ein 2,4-GHz-SDR
+Radios that reach 2.4 GHz and work here: HackRF One / Pro, PlutoSDR (with the extended frequency range), bladeRF, LimeSDR, USRP B200 / B210 / B205mini. Not possible: RTL-SDR (up to 1.7 GHz), Airspy R2 / Mini, SDRplay RSP1A / RSPduo / RSPdx and sound cards.	Funkgeräte, die 2,4 GHz erreichen und hier funktionieren: HackRF One / Pro, PlutoSDR (mit erweitertem Frequenzbereich), bladeRF, LimeSDR, USRP B200 / B210 / B205mini. Nicht möglich: RTL-SDR (bis 1.7 GHz), Airspy R2 / Mini, SDRplay RSP1A / RSPduo / RSPdx und Soundkarten.
+Tune to a channel: 2400 + N MHz (N = 0..125). 250 kbit/s, 1 and 2 Mbit/s are tried together.	Auf einen Kanal abstimmen: 2400 + N MHz (N = 0..125). 250 kbit/s, 1 und 2 Mbit/s werden zusammen probiert.
+Enhanced ShockBurst frames of nRF24L01(+) chips (wireless mice and keyboards, sensors, toys, RC links). The address is not on the air as such: it is found by trying 3 to 5 byte addresses and accepting a frame whose CRC is valid. A frame with a CRC-8 (less certain than a CRC-16 one) is shown once it is seen three times. Frames of other 2.4 GHz systems (Bluetooth LE, Wi-Fi, Zigbee) are not ESB and give no frame.	Enhanced-ShockBurst-Rahmen von nRF24L01(+)-Chips (kabellose Mäuse und Tastaturen, Sensoren, Spielzeug, RC-Verbindungen). Die Adresse ist als solche nicht in der Luft: Sie wird gefunden, indem 3 bis 5 Byte lange Adressen probiert werden und ein Rahmen mit gültiger CRC angenommen wird. Ein Rahmen mit CRC-8 (unsicherer als eine CRC-16) wird angezeigt, wenn er dreimal gesehen wurde. Rahmen anderer 2,4-GHz-Systeme (Bluetooth LE, WLAN, Zigbee) sind kein ESB und ergeben keinen Rahmen.
+ESP32 radio...	ESP32-Funkgerät...
+Use an ESP32 board with an nRF24L01+ module on USB instead of an SDR: receive and send nRF24 packets, Bluetooth LE and WiFi networks	Ein ESP32-Board mit einem nRF24L01+-Modul am USB statt eines SDR verwenden: nRF24-Pakete, Bluetooth LE und WLAN-Netze empfangen und senden
+no addresses yet	noch keine Adressen
+by rate	nach Rate
+without a frame	ohne Rahmen
+no data	keine Daten
+OpenSky identifier: the channel is measured, nothing is decoded	OpenSky-Kennung: der Kanal wird gemessen, nichts wird dekodiert
+OpenSky's air interface is not public and its traffic is encrypted.	Die Luftschnittstelle von OpenSky ist nicht öffentlich, und der Verkehr ist verschlüsselt.
+analysing (about 1.5 s of signal)	wird analysiert (etwa 1,5 s Signal)
+Frequency levels	Frequenzpegel
+Level spread	Pegelstreuung
+Occupied width (90 %)	Belegte Breite (90 %)
+Burst period	Burst-Periode
+carrier on	Träger an
+Continuous carrier	Dauerträger
+Patches	Patches
+none heard	nichts gehört
+Supergroup	Supergruppe
+Units on this site	Einheiten an diesem Standort
+Talkgroups	Talkgroups
+Follow	folgen
+Where your antenna is (decimal degrees, degrees minutes seconds, or a Maidenhead locator). It gives the distance and bearing of every aircraft. The same setting as the ADS-B screen's.	Wo Ihre Antenne steht (Dezimalgrad, Grad Minuten Sekunden oder ein Maidenhead-Locator). Daraus ergeben sich Entfernung und Peilung jedes Flugzeugs. Dieselbe Einstellung wie in der ADS-B-Ansicht.
+ICAO	ICAO
+Type code	Typcode
+P3i proximity	P3i-Nähe
+Alerts once when an aircraft enters the distance and altitude band around the receiver position. Off by default.	Meldet einmal, wenn ein Flugzeug in den Entfernungs- und Höhenbereich um die Empfängerposition eintritt. Standardmäßig aus.
+energy on 869.525 MHz, no decodable packet yet	Energie auf 869.525 MHz, noch kein dekodierbares Paket
+listening on 869.525 MHz (tune it, at least 400 ksps)	hört auf 869.525 MHz (abstimmen, mindestens 400 ksps)
+Receive only. PilotAware P3i: 2-FSK 38.4 kbit/s on 869.525 MHz. Positions are what the aircraft broadcast openly. The aircraft type is shown as the raw code (its numbering is not public); no climb rate is sent.	Nur Empfang. PilotAware P3i: 2-FSK 38,4 kbit/s auf 869.525 MHz. Positionen sind, was die Flugzeuge offen aussenden. Der Flugzeugtyp wird als Rohcode angezeigt (seine Nummerierung ist nicht öffentlich); eine Steigrate wird nicht gesendet.
+simulated aircraft around the receiver position, four made-up devices	simulierte Flugzeuge um die Empfängerposition, vier erfundene Geräte
+reports, the last 24 h	Berichte, die letzten 24 h
+This station has not sent that value.	Diese Station hat diesen Wert nicht gesendet.
+No weather station heard yet. APRS weather stations (the blue-green ones on the map) appear here with their temperature, wind, rain, humidity and pressure.	Noch keine Wetterstation gehört. APRS-Wetterstationen (die blaugrünen auf der Karte) erscheinen hier mit Temperatur, Wind, Regen, Luftfeuchte und Luftdruck.
+Wind km/h	Wind km/h
+Gust	Böe
+Rain 1 h / 24 h / today mm	Regen 1 h / 24 h / heute mm
+Humidity %	Luftfeuchte %
+Pressure hPa	Luftdruck hPa
+My callsign	Mein Rufzeichen
+Messages to this callsign are marked "to you". Without an SSID every SSID of it counts. Empty: the APRS-IS login callsign (Feeds). Switch on the "APRS message to me" automation for a notification.	Nachrichten an dieses Rufzeichen werden als „an Sie“ markiert. Ohne SSID zählt jede SSID dazu. Leer: das Anmelde-Rufzeichen für APRS-IS (Feeds). Schalten Sie die Automatisierung „APRS-Nachricht an mich“ für eine Benachrichtigung ein.
+Bulletins	Rundschreiben
+No bulletin heard yet. Bulletins (BLN0-9), announcements (BLNA-Z), group bulletins and weather service bulletins (NWS, SKY, CWA, BOM) are listed here.	Noch kein Rundschreiben gehört. Rundschreiben (BLN0-9), Bekanntmachungen (BLNA-Z), Gruppenrundschreiben und Wetterdienst-Rundschreiben (NWS, SKY, CWA, BOM) werden hier aufgeführt.
+copies	Kopien
+Only mine	Nur meine
+Only the conversations with your callsign.	Nur die Gespräche mit Ihrem Rufzeichen.
+No APRS message heard yet. Messages between stations appear here as conversations, with their acknowledgements.	Noch keine APRS-Nachricht gehört. Nachrichten zwischen Stationen erscheinen hier als Gespräche mit ihren Bestätigungen.
+new to you	neu für Sie
+rejected	abgelehnt
+no ack heard	keine Bestätigung gehört
+No digipeater heard yet. Frames show them in their path once they repeat a packet.	Noch kein Digipeater gehört. Rahmen zeigen sie in ihrem Pfad, sobald sie ein Paket weiterleiten.
+Digipeater	Digipeater
+Repeats	Wiederholungen
+IGate	IGate
+looping	Schleife
+silent	still
+Packet on the 11 m / CB band: 27.235 MHz, FM. CB rules differ by country; check yours.	Packet auf dem 11-m-/CB-Band: 27.235 MHz, FM. Die CB-Regeln unterscheiden sich je Land; prüfen Sie Ihre.
+How many frames (200) and stations (300) are kept before the oldest leave. Larger lists suit a full day of monitoring; they use more memory.	Wie viele Rahmen (200) und Stationen (300) behalten werden, bevor die ältesten gehen. Größere Listen eignen sich für einen ganzen Tag Überwachung; sie brauchen mehr Speicher.
+Emphasis	Anhebung
+1200 baud tone balance. Auto (best for most): the receiver tries several mark / space weights at once and covers +-6 dB. De-emphasis: for stations sending through a microphone input (pre-emphasised; the 2200 Hz tone louder). Pre-emphasis: for a sound card on a radio's speaker output (de-emphasised; the 1200 Hz tone louder).	Tonbalance bei 1200 Baud. Auto (für die meisten am besten): der Empfänger probiert mehrere Mark-/Space-Gewichte gleichzeitig und deckt ±6 dB ab. De-Emphasis: für Stationen, die über einen Mikrofoneingang senden (vorangehoben; der 2200-Hz-Ton lauter). Pre-Emphasis: für eine Soundkarte am Lautsprecherausgang eines Funkgeräts (abgesenkt; der 1200-Hz-Ton lauter).
+Fix bits	Bits korrigieren
+A frame that fails its check is tried again with one wrong bit (or two in a row) corrected. More frames from weak stations; a repaired frame is marked [1 bit fixed]. Off by default: a few repaired frames could be wrong.	Ein Rahmen, der seine Prüfung nicht besteht, wird erneut versucht, wobei ein falsches Bit (oder zwei hintereinander) korrigiert wird. Mehr Rahmen von schwachen Stationen; ein repariertes Rahmen wird als [1 bit fixed] markiert. Standardmäßig aus: einige reparierte Rahmen könnten falsch sein.
+Vote	Abstimmung
+Several demodulators run side by side. When none of them gets a frame right, their copies are voted bit by bit and the few bits they disagree on are tried until the check fits. More frames at the edge of reception; frames made this way are marked [repaired by vote]. On by default.	Mehrere Demodulatoren laufen nebeneinander. Wenn keiner einen Rahmen richtig erhält, werden ihre Kopien Bit für Bit abgestimmt, und die wenigen Bits, bei denen sie sich uneinig sind, werden probiert, bis die Prüfung passt. Mehr Rahmen am Empfangsrand; so entstandene Rahmen werden als [repaired by vote] markiert. Standardmäßig an.
+FM audio	FM-Audio
+Radio IQ	Funk-IQ
+Radio IQ: an SDR (or a sound card carrying IQ). FM audio: a sound card on a radio's discriminator (9600 baud too) or speaker output (1200 baud), with the sound card chosen as the radio.	Funk-IQ: ein SDR (oder eine Soundkarte mit IQ). FM-Audio: eine Soundkarte am Diskriminator eines Funkgeräts (auch 9600 Baud) oder am Lautsprecherausgang (1200 Baud), wobei die Soundkarte als Funkgerät gewählt wird.
+Winlink	Winlink
+Digipeaters	Digipeater
+bundled	mitgeliefert
+user-installed	vom Benutzer installiert
+outdated	veraltet
+download pack	Paket herunterladen
+Fetching 	Wird abgerufen 
+Everything is up to date.	Alles ist auf dem neuesten Stand.
+Updates available.	Updates verfügbar.
+Installed update: 	Installiertes Update: 
+No .tsv, .csv, .txt or .json file in that folder.	Keine .tsv-, .csv-, .txt- oder .json-Datei in diesem Ordner.
+Cannot read that file (or it is larger than 64 MB).	Diese Datei kann nicht gelesen werden (oder sie ist größer als 64 MB).
+Import into: %s	Importieren in: %s
+line 	Zeile 
+Imported: 	Importiert: 
