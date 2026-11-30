@@ -229,6 +229,15 @@ void details(App& a, View& v) {
         kv(a, "MSC capacity used", "%d of %d CU (%.0f %%)", used, kCu, 100.0 * used / kCu);
         kv(a, "Sub-channel bit rates", "%d kbit/s of %d kbit/s", kbit, kCu * 64 / 24);
         for (const DabAnnSwitch& sw : e.annActive) kv(a, "Announcement on", "cluster %d: %s, sub-channel %d", sw.cluster, [&] { std::string t; for (int i = 0; i < 16; i++) if (sw.asw & (1u << i)) t += (t.empty() ? "" : ", ") + std::string(dabAnnouncementTypeName(i)); return t; }().c_str(), sw.subId);
+        for (const auto& kv2 : e.fmSwitch) kv(a, "FM announcement switch", "cluster %d: PI 0x%04X, region %d, %s", kv2.first, kv2.second.pi, kv2.second.region, kv2.second.newFlag ? "new" : "repeated");
+        if (e.redirectSeen) {   // FIG 0/31: the FIG types carried in the other FIC (AIC)
+            std::string t;
+            auto add = [&t](int type, int j) { char b[16]; snprintf(b, sizeof b, "%d/%d", type, j); t += (t.empty() ? "" : ", ") + std::string(b); };
+            for (int j = 0; j < 32; j++) if (e.redirect.type0 & (1u << j)) add(0, j);
+            for (int j = 0; j < 8; j++) if (e.redirect.type1 & (1u << j)) add(1, j);
+            for (int j = 0; j < 8; j++) if (e.redirect.type2 & (1u << j)) add(2, j);
+            kv(a, "FIC re-direction", "%s", t.empty() ? "none" : ("FIG " + t + " in the AIC").c_str());
+        }
         kv(a, "FIC blocks", "%llu ok, %llu bad", (unsigned long long)v.fic.fibOk, (unsigned long long)v.fic.fibBad);
     } else if (s.rfind("svc:", 0) == 0) {
         const uint32_t sid = (uint32_t)std::strtoul(s.c_str() + 4, nullptr, 10);
@@ -263,6 +272,12 @@ void details(App& a, View& v) {
                 if (lg != in.language.end()) kv(a, "Language", "%d  %s", lg->second, dabLanguageName(lg->second));
                 const auto an = in.announce.find(sid);
                 if (an != in.announce.end()) announceText(a, an->second);
+                const auto fm = e.fmSupport.find(sid);
+                if (fm != e.fmSupport.end()) {
+                    std::string pis;
+                    for (int p : fm->second.pi) { char b[16]; snprintf(b, sizeof b, "0x%04X", p); pis += (pis.empty() ? "" : ", ") + std::string(b); }
+                    kv(a, "FM announcement", "%s", pis.empty() ? "PI code from the CEI" : ("PI " + pis).c_str());
+                }
                 const auto ua = in.userApps.find(sid);
                 if (ua != in.userApps.end()) for (int t : ua->second) kv(a, "User application", "0x%03X  %s", t, dabUserAppName(t).c_str());
                 const auto oe = in.otherEnsembles.find(sid);

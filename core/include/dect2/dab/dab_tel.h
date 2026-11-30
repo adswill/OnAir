@@ -93,6 +93,23 @@ struct DabAnnSwitch {
     bool region = false;          // the announcement is for a region only (not evaluated)
 };
 
+// FM announcement support of a service (FIG 0/27, EN 300 401 8.1.11.2.1): the PI codes of the FM station that carries its announcements
+struct DabFmSupport {
+    std::vector<int> pi;          // 16-bit PI codes; empty when the FIG says the CEI applies
+};
+// FM announcement switching (FIG 0/28, EN 300 401 8.1.11.2.2): the cluster of the current ensemble and the PI code of the FM station that switches
+struct DabFmSwitch {
+    int cluster = 0;
+    bool newFlag = false;         // a new announcement (false: a repetition)
+    int region = 0;               // region Id of the current ensemble (6 bits)
+    int pi = 0;
+};
+// FIC re-direction flags (FIG 0/31, EN 300 401 8.1.12): the FIG types that are carried in the AIC (another FIC) instead of this one
+struct DabFicRedirect {
+    uint32_t type0 = 0;           // FIG 0 extension flags, bit j = FIG 0/j
+    uint8_t type1 = 0, type2 = 0; // FIG 1 and FIG 2 extension flags, bit j = FIG 1/j or 2/j
+};
+
 struct DabEnsemble {
     std::map<int, int> subFec;    // sub-channel id -> FEC scheme (FIG 0/14)
     bool valid = false;           // ensemble id and at least one service seen
@@ -105,6 +122,10 @@ struct DabEnsemble {
     std::map<uint32_t, DabService> services;
     std::map<uint32_t, DabAnnSupport> annSupport;   // service id -> announcement support
     std::vector<DabAnnSwitch> annActive;            // announcements heard in the last few seconds
+    std::map<uint32_t, DabFmSupport> fmSupport;     // service id -> FM announcement support (FIG 0/27)
+    std::map<int, DabFmSwitch> fmSwitch;            // cluster -> FM announcement switching (FIG 0/28)
+    DabFicRedirect redirect;                        // FIC re-direction (FIG 0/31)
+    bool redirectSeen = false;
 };
 
 // The audio parameters in the header byte of a DAB+ superframe (ETSI TS 102 563 clause 5.2): b6 DAC rate, b5 SBR, b4 AAC channel mode, b3 PS, b2..0 MPEG Surround
