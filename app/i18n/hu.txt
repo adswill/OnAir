@@ -4349,3 +4349,411 @@ Automatic plays 5.1 or 7.1 TV sound (Dolby Digital, Dolby Digital Plus, the bed 
 Sends Dolby Digital and Dolby Digital Plus (with its Dolby Atmos) untouched over HDMI or optical to an AV receiver or soundbar, which decodes it: OnAir decodes nothing. Works only with devices that accept a bitstream; a laptop's own speakers cannot take it. Not tested on real hardware yet. The volume is then set on the receiver.	A Dolby Digital és a Dolby Digital Plus (a Dolby Atmosszal együtt) változatlanul küldi HDMI-n vagy optikai kimeneten egy AV-vevőnek vagy hangsávnak, amely dekódolja: az OnAir nem dekódol semmit. Csak a bitfolyamot elfogadó eszközökkel működik; a laptop saját hangszórói nem tudják fogadni. Valódi hardveren még nem tesztelt. A hangerőt ilyenkor a vevőn kell beállítani.
 Tokens: {mode} {freq} (MHz) {khz} {rate} (Msps) {date} {time} {utcdate} {utctime}. Empty: onair_{mode}_{freq}MHz_{rate}Msps_{date}-{time}. Keep {freq}MHz and {rate}Msps so OnAir can read the file back.	Jelölők: {mode} {freq} (MHz) {khz} {rate} (Msps) {date} {time} {utcdate} {utctime}. Üresen: onair_{mode}_{freq}MHz_{rate}Msps_{date}-{time}. Tartsa meg a {freq}MHz és a {rate}Msps részt, hogy az OnAir vissza tudja olvasni a fájlt.
 The Maidenhead locator of the position above. Type a locator or coordinates here and the latitude and longitude follow. The FT8, WSPR, PSK Reporter and Winlink locators use it unless you choose another there.	A fenti pozíció Maidenhead-lokátora. Írjon ide lokátort vagy koordinátákat, és a szélesség és hosszúság követi. Az FT8, WSPR, PSK Reporter és Winlink lokátorok ezt használják, hacsak máshol nem választ másikat.
+Address of the map tiles with {z} {x} {y}. Empty: OpenStreetMap (https://tile.openstreetmap.org/{z}/{x}/{y}.png). Tiles of another server are cached apart. The server sees which map area you look at.	Térképcsempék címe {z} {x} {y} helyettesítőkkel. Üresen: OpenStreetMap (https://tile.openstreetmap.org/{z}/{x}/{y}.png). Más kiszolgáló csempéi külön gyorsítótárba kerülnek. A kiszolgáló látja, melyik térképrészletet néz.
+The station position, locator, name and height are not shown; maps, markers, range rings, distance and bearing from home and the region guess treat the position as not set. The stored position is not changed.	Az állomás helyzetét, lokátorát, nevét és magasságát nem mutatjuk; a térkép, a jelölők, a távolsági körök, a távolság és irány a saját helyről, valamint a régió becslése a helyzetet beállítatlannak kezeli. A tárolt helyzet nem változik.
+The callsigns you entered for the ham uploads and services (PSKReporter, WSPRnet, SondeHub, Winlink, EchoLink, APRS, packet) and the rotator serial read as empty while Streamer mode is on, so nothing that needs them uploads or sends. Off by default. Typing in those fields while it is on does nothing; your saved values return when you turn it off.	A rádióamatőr-feltöltésekhez és szolgáltatásokhoz (PSKReporter, WSPRnet, SondeHub, Winlink, EchoLink, APRS, packet) megadott hívójelek és a forgató sorozatszáma üresnek látszanak, amíg a Streamer mód be van kapcsolva, így semmi, ami ezeket igényli, nem tölt fel és nem küld. Alapértelmezésben ki. Ha be van kapcsolva, a mezőkbe írás nincs hatással; a mentett értékek kikapcsoláskor visszatérnek.
+The update check (when on) sends one HTTPS request to api.github.com, or to your mirror, with the header User-Agent: OnAir/<version>. GitHub therefore sees your IP address and the app version, nothing else. The plug-in Store (View > Plugins > Store) contacts its registry only when you press Refresh, open a plug-in's page or install one: HTTPS requests to the registry address with the header User-Agent: OnAir-Store/<version>; that server sees your IP address and the app version, nothing else. Sending your station to the map server and the Discord status are opt-in and off until you turn them on. The HFDL live ground-station list (below) is off until you turn it on.	A frissítés-ellenőrzés (ha be van kapcsolva) egyetlen HTTPS kérést küld az api.github.com címre vagy a tükrözőjére, a User-Agent: OnAir/<version> fejléccel. Így a GitHub az IP-címét és az alkalmazás verzióját látja, mást nem. A bővítménytár (Nézet > Bővítmények > Tár) csak akkor kapcsolódik a nyilvántartásához, ha a Frissítés gombot nyomja, egy bővítmény oldalát nyitja meg vagy telepít egyet: HTTPS kérések a nyilvántartás címére, a User-Agent: OnAir-Store/<version> fejléccel; a szerver az IP-címét és az alkalmazás verzióját látja, mást nem. A térképszervernek küldött állomásadatok és a Discord-állapot opt-in, és addig ki vannak kapcsolva, amíg be nem kapcsolja. A HFDL élő földi állomás-lista (lent) addig ki van kapcsolva, amíg be nem kapcsolja.
+OnAir looks for TVs, speakers and Chromecasts on your network only when you press Find devices in the Cast list: one search packet (SSDP or mDNS) goes to your local network, never to the Internet. Casting sends the playing service from this computer to that device on your own network, using an address with a secret key; nothing is uploaded.	Az OnAir TV-ket, hangszórókat és Chromecast-eszközöket csak akkor keres a hálózatán, ha a Cast listában megnyomja az Eszközök keresése gombot: egyetlen keresőcsomag (SSDP vagy mDNS) megy a helyi hálózatra, soha nem az internetre. A castolás a lejátszott szolgáltatást ebből a számítógépből küldi a készülékre a saját hálózatán, titkos kulccsal ellátott címmel; semmi nem töltődik fel.
+The HFDL Nearby view and the automatic band choice ask hfdl.observer which frequencies the ground stations use now: one HTTPS request to hfdl.observer/active.json at most every few minutes, only while the view is open or a band choice is automatic, with the header User-Agent: OnAir/<version>. The site sees your IP address and the app version; your position is never sent. Off: the squitters this receiver hears only. Never in Offline mode.	A HFDL Közeli nézet és az automatikus sávválasztás megkérdezi a hfdl.observer oldalt, hogy a földi állomások most mely frekvenciákat használják: legfeljebb néhány percenként egy HTTPS kérés a hfdl.observer/active.json címre, csak amíg a nézet nyitva van vagy az automatikus sávválasztás be van kapcsolva, a User-Agent: OnAir/<version> fejléccel. Az oldal az IP-címét és az alkalmazás verzióját látja; a helyzetét soha nem küldjük. Ki: csak a vevő által hallott squitterek. Offline módban soha.
+Add your own decoders as plug-ins (a native library plus a manifest). Plug-ins are listed in the mode list under PLUGINS. They run native code with this program's rights: install only ones you trust. The Store tab installs signed plug-ins from a registry when you ask (nothing is fetched by itself).	Saját dekódereket adhat hozzá bővítményként (natív könyvtár és jegyzék). A bővítmények a módlistában a BŐVÍTMÉNYEK alatt jelennek meg. Natív kódot futtatnak ennek a programnak a jogaival: csak megbízható bővítményt telepítsen. A Tár fül aláírt bővítményeket telepít egy nyilvántartásból, ha kéri (magától semmi nem töltődik le).
+Bundled (default): the FFmpeg inside OnAir. External folder: your own FFmpeg build (shared libavcodec, libavutil, e.g. an official build with software codecs) is used by the optional add-ons that load FFmpeg at run time (AC-4, AVS+). OnAir ships and downloads no extra codecs; the TV, DAB and DRM decoders keep using the bundled FFmpeg.	Beépített (alapértelmezett): az OnAir-ba épített FFmpeg. Külső mappa: saját FFmpeg-build (megosztott libavcodec, libavutil, például hivatalos build szoftveres kodekekkel), amelyet a futás közben FFmpeget betöltő kiegészítők használnak (AC-4, AVS+). Az OnAir nem szállít és nem tölt le extra kodekeket; a TV-, DAB- és DRM-dekóderek továbbra is a beépített FFmpeget használják.
+At high sample rates the receiver runs on a second CPU core, behind the front end, so a fast computer keeps up with more. Automatic: from 4 Msps on a computer with 4 or more cores, not in Low power mode. The results are the same; takes effect at the next Start.	Nagy mintavételi frekvencián a vevő a front end mögött egy második CPU-magon fut, így egy gyors számítógép többet bír. Automatikus: 4 Msps-tól, legalább 4 maggal rendelkező számítógépen, az alacsony fogyasztású mód kivételével. Az eredmény ugyanaz; a következő indításkor lép életbe.
+How many worker threads the decoders use, 0 to 64. -1 lets OnAir choose from the number of CPU cores. A lower number leaves cores free for other programs; takes effect at the next start. The DECT2_THREADS environment variable still wins.	A dekóderek munkaszálainak száma, 0 és 64 között. A -1 az OnAir-ra bízza a választást a CPU-magok száma alapján. Kisebb szám több magat szabadít fel más programoknak; a következő indításkor lép életbe. A DECT2_THREADS környezeti változó továbbra is elsőbbséget élvez.
+A MIDI knob moves the radio gain: the HackRF LNA and VGA, or the overall gain of a radio that has one. Set the controller numbers below. Buttons with a light (antenna power) get the light switched on and off from the app.	Egy MIDI-kar a vevő erősítését állítja: a HackRF LNA és VGA, vagy egy erősítésű rádió teljes erősítése. Állítsa be lent a vezérlőszámokat. A lámpás gombok (antennatáp) lámpáját az alkalmazás kapcsolja be és ki.
+The controller or note number that switches the bias-tee (antenna power) of a radio that has it. A controller number turns it on at 64 or more and off below; a note toggles it on each press. The button's light follows the setting.	A vezérlő- vagy hangjegyszám, amely a bias-tee-t (antennatápot) kapcsolja, ha a rádiónak van ilyen. Vezérlőszám 64-től bekapcsol, alatta kikapcsol; a hangjegy minden nyomásra vált. A gomb lámpája a beállítást követi.
+Imported as profile 	Profilként importálva: 
+ (Switch to it to use it)	 (Váltson rá a használatához)
+Airport weather (METAR, SPECI, TAF) found in the text of ACARS, VDL2 and HFDL messages: weather requests, D-ATIS and printer uplinks. Flight category from ceiling and visibility (FAA: LIFR, IFR, MVFR, VFR).	Repülőtéri időjárás (METAR, SPECI, TAF) az ACARS, VDL2 és HFDL üzenetek szövegében: időjárás-kérések, D-ATIS és nyomtatott feltöltések. Repülési kategória a mennyezet és a látótávolság alapján (FAA: LIFR, IFR, MVFR, VFR).
+Landed: came down near the field and reported the ground, or was lost low on the approach. Took off: from the ground (or first heard low) climbing out. Within 8 km, below 2000 ft above the field.	Leszállt: a repülőtér közelében ért földet, és jelentette a talajt, vagy alacsonyan, a megközelítésen veszett el. Felszállt: a talajról (vagy először alacsonyan hallva) emelkedve. 8 km-en belül, a repülőtér felett 2000 láb alatt.
+No aircraft has sent wind or temperature yet (needs Comm-B replies: an interrogating radar nearby).	Még egyetlen repülőgép sem küldött szél- vagy hőmérséklet-adatot (Comm-B válaszok kellenek: a közelben egy lekérdező radar).
+tropopause	tropopauza
+freezing level	fagyási szint
+jet core	sugárfolyam-mag
+Layer (ft)	Réteg (láb)
+Wind	Szél
+Temp C	Hőm. C
+ISA dev	ISA elt.
+Lapse	Lapse-ráta
+Samples	Minták
+Altimetry cross-check (GNSS minus barometric height against the other aircraft at the same level)	Magasságmérés-ellenőrzés (GNSS-magasság mínusz barometrikus magasság, a többi géphez képest azonos szinten)
+nothing found	nincs találat
+no elevation files (add them in Propagation, Terrain): worked out over sea level	nincsenek magassági fájlok (adja hozzá a Terjedés, Terep részben): tengerszint feletti számítással
+Theoretical range (terrain horizon)	Elméleti hatótávolság (terephorizont)
+Show on the map##hz	Megjelenítés a térképen##hz
+Import upintheair.json...##hz	upintheair.json importálása...##hz
+The file heywhatsthat.com makes for your panorama (the tar1090 range outline). Download it in your browser; OnAir only reads it.	A heywhatsthat.com által készített fájl a panorámájához (a tar1090 hatótávolság-körvonala). Töltse le a böngészőjében; az OnAir csak olvassa.
+Work out from elevation files##hz	Számítás magassági fájlokból##hz
+From the SRTM / GeoTIFF files you added in the propagation tool, at the antenna position, for 10 000, 20 000 and 40 000 ft.	A terjedési eszközben hozzáadott SRTM / GeoTIFF fájlokból, az antenna helyzetében, 10 000, 20 000 és 40 000 láb magasságra.
+Antenna above ground (m)##hz	Antenna a talaj felett (m)##hz
+Remove##hz	Eltávolítás##hz
+Overhead now:	Most felettünk:
+Within	Belül
+below	alatta
+0: any altitude	0: bármilyen magasság
+Save CSV...##adsboh	CSV mentése...##adsboh
+could not write the file	a fájlt nem lehetett írni
+%zu today; every day is kept in %s	%zu ma; minden nap megőrződik itt: %s
+Set the receiver position first (Tuner, Locate): distances are measured from it.	Először állítsa be a vevő helyzetét (Hangolás, Helymeghatározás): a távolságokat innen mérjük.
+Closest	Legközelebbi
+ground	föld
+Nothing has come this close today.	Ma még nem jött ilyen közel semmi.
+Airframes ever heard: %zu   today: %u, of them new: %u   positions today: %llu   farthest today: %.0f km	Eddig hallott légi járművek: %zu   ma: %u, ebből új: %u   pozíciók ma: %llu   legtávolabbi ma: %.0f km
+Farthest ever: %.0f km (%s). Kept in %s, also after a restart.	Eddigi legtávolabbi: %.0f km (%s). Megőrizve itt: %s, újraindítás után is.
+30 days	30 nap
+365 days	365 nap
+Save CSV...##adsbseen	CSV mentése...##adsbseen
+No days yet: the store fills while the receiver runs.	Még nincs nap: a tár a vevő működése közben töltődik.
+unique aircraft per day	egyedi légi jármű naponta
+positions per day	pozíció naponta
+farthest per day, km	legtávolabbi naponta, km
+Aviation (kt, ft, nm)	Repülés (csomó, láb, tengeri mérföld)
+How the map and the table show the aircraft: altitude colours, track width, and when to drop an aircraft that is no longer heard	Hogyan jelennek meg a térképen és a táblázatban a légi járművek: magassági színek, nyomvonal-vastagság, és mikor vegyük le azt, amelyet már nem hallunk
+Aircraft and their tracks: low is warm, high is cool, on the ground is grey. Off: white, grey when the signal is old.	Légi járművek és nyomvonalaik: az alacsony meleg, a magas hideg, a földön szürke. Ki: fehér, szürke, ha a jel régi.
+Label text size (%)	Címke szövegmérete (%)
+The size of the text in the boxes beside the aircraft on the map. 100 is the normal size.	A térképen a légi járművek melletti dobozok szövegének mérete. A 100 a normál méret.
+Show in the label	Megjelenítés a címkében
+Altitude and speed	Magasság és sebesség
+Squawk and category	Squawk és kategória
+Registration and operator	Lajstromjel és üzemeltető
+An aircraft that has not been heard for this long leaves the table and the map. Never keeps them until the list is cleared (the table holds at most 2000).	Az a légi jármű, amelyet ennyi ideje nem hallottunk, kikerül a táblázatból és a térképről. Soha: a lista törlésig megtartja (a táblázat legfeljebb 2000-et tart).
+Search callsign, hex, reg, type	Hívójel, hex, lajstrom, típus keresése
+Every word must be found in the address, callsign, registration, type or operator (any case).	Minden szónak meg kell találhatónak lennie a címben, hívójelben, lajstromjelben, típusban vagy üzemeltetőben (kis- és nagybetű nem számít).
+Filter *##adsbflt	Szűrő *##adsbflt
+Filter##adsbflt	Szűrő##adsbflt
+Altitude from	Magasság-tól
+Altitude to	Magasság-ig
+Squawk##adsbsq	Squawk##adsbsq
+Category##adsbcat	Kategória##adsbcat
+Emitter category: A light to heavy and rotorcraft, B gliders, balloons, drones, C surface vehicles. One letter takes every category of it.	Kibocsátó kategória: A könnyű és nehéz gépek és helikopterek, B vitorlázógépek, léggömbök, drónok, C felszíni járművek. Egy betű az adott betű összes kategóriáját választja.
+Ground and airborne	Földön és levegőben
+Ground only	Csak földön
+Airborne only	Csak levegőben
+Military address blocks only	Csak katonai címtartományok
+US AE0000-AFFFFF and UK 43C000-43CFFF. Other countries' military aircraft are not in a known block.	Az USA AE0000-AFFFFF és az Egyesült Királyság 43C000-43CFFF tartománya. Más országok katonai gépei nem ismert tartományban vannak.
+Mode S only	Csak Mode S
+Aircraft heard only as radar replies: no position, so they are not on the map.	Olyan légi járművek, amelyek csak radarválaszként hallhatók: nincs pozíciójuk, ezért nincsenek a térképen.
+Clear all##adsbflt	Összes törlése##adsbflt
+%zu of %zu shown	%zu / %zu látható
+Show all##adsbflt	Összes megjelenítése##adsbflt
+Mode S	Mode S
+First heard ever today (ADS-B, History)	Ma először hallva (ADS-B, előzmények)
+Listen on airband	Hallgatás a légi sávon
+No airport with airband frequencies near this aircraft.	Nincs ehhez a légi járműhöz közeli, légisávi frekvenciákkal rendelkező repülőtér.
+Switches this receiver to Airband, tuned to the nearest airport. The channel is a best guess from the aircraft's height and position.	A vevőt a légi sávra kapcsolja, a legközelebbi repülőtérre hangolva. A csatorna a légi jármű magasságából és helyzetéből becsült.
+roll	billenés
+TAS	TAS
+track rate	pályaszög-sebesség
+QNH	QNH
+humidity	páratartalom
+autopilot modes	autopilóta-módok
+integrity	integritás
+ACAS	ACAS
+UAT In	UAT be
+RA active	RA aktív
+IDENT	IDENT
+ATC services	ATC szolgáltatások
+length/width code	hossz/szélesség kód
+trust	megbízhatóság
+much louder than aircraft at that range	sokkal erősebb, mint egy ekkora távolságban lévő repülőgép
+much weaker than aircraft at that range	sokkal gyengébb, mint egy ekkora távolságban lévő repülőgép
+claimed position is beyond the radio horizon	a bejelentett pozíció a rádióhorizonton túl van
+position jumps	a pozíció ugrál
+claimed speed does not match the positions	a bejelentett sebesség nem egyezik a pozíciókkal
+registration callsign does not match the address	a lajstromjel nem egyezik a címmel
+same callsign on another address far away	ugyanez a hívójel máshol, messze, másik címen
+Checks what this aircraft claims against what the receiver can measure. A low score is a hint, not proof: a shaded antenna, ducting or a faulty transponder look similar.	Összeveti, amit ez a légi jármű állít, azzal, amit a vevő mérni tud. Az alacsony pontszám csak utalás, nem bizonyíték: egy árnyékolt antenna, csatornavezetés vagy hibás transzponder hasonlóan néz ki.
+advisory	tájékoztatás
+threat to 	veszély erre: 
+requested	kérve
+acknowledged	nyugtázva
+refused	elutasítva
+cancelled	törölve
+All heights	Minden magasság
+By height (overlaid)	Magasság szerint (egymásra helyezve)
+Position hidden in Streamer mode	Pozíció elrejtve a Streamer módban
+Radar	Radar
+Range stats	Hatótávolság-statisztika
+Atmosphere	Légkör
+Overhead	Felettünk
+Replay	Visszajátszás
+Records board (personal best distances)##recb	Rekordtábla (személyes legjobb távolságok)##recb
+Set the receiver position (Tuner, Locate): records are distances from it.	Állítsa be a vevő helyzetét (Hangolás, Helymeghatározás): a rekordok ettől mért távolságok.
+No records yet: they fill as the modes hear positions.	Még nincsenek rekordok: a módok pozíciók hallásakor töltik fel.
+Who	Ki
+When	Mikor
+Reset all records##recb	Összes rekord visszaállítása##recb
+Forget every record?	Minden rekordot elfelejtsük?
+Reset##recbyes	Visszaállítás##recbyes
+Cancel##recbno	Mégse##recbno
+receiver position	vevő helyzete
+Set	Beállítás
+position set	helyzet beállítva
+position set from the locator	helyzet beállítva a lokátorból
+not a position: try 54.687, 25.280 or a locator such as KO24	nem helyzet: próbálja 54.687, 25.280 vagy egy lokátor, például KO24 formában
+Optional, for distance and bearing. ADS-L positions are complete without it (FLARM needs it, or takes the position of the first ADS-L aircraft).	Nem kötelező, a távolsághoz és iránymeghatározáshoz. Az ADS-L pozíciók enélkül is teljesek (a FLARM-nak kell, vagy az első ADS-L gép helyzetét veszi át).
+Climb	Emelkedés
+An aircraft that was flying and now stands still on the ground more than 3 km from any airfield in the airport table: a possible out-landing (a retrieve, or a crew that may need help). Each landing is listed once.	Egy repülőgép, amely repült, és most a földön áll, több mint 3 km-re a repülőterek táblázatában szereplő bármelyik repülőtértől: lehetséges kényszerleszállás (kiszállás, vagy a személyzet segítségre szorulhat). Minden leszállás egyszer szerepel.
+Receive only. Positions are what the aircraft broadcast. Packets from a random privacy address are shown here but never shared to the public map.	Csak vétel. A pozíciók azok, amelyeket a légi jármű sugároz. Egy véletlenszerű adatvédelmi címről érkező csomagok itt láthatók, de a nyilvános térképre soha nem kerülnek.
+Out-landings	Kényszerleszállások
+Alt	Mag.
+no aircraft heard yet	még nincs hallott légi jármű
+payloads	hasznos terhek
+reserved key	fenntartott kulcs
+FLARM beside it	FLARM mellette
+farthest	legtávolabbi
+simulated aircraft around the receiver position, four made-up devices on every channel	szimulált légi járművek a vevő helyzete körül, csatornánként négy kitalált eszköz
+Every aircraft with a position as a point, for Google Earth (KML) or a GPS app (GPX)	Minden pozícióval rendelkező légi jármű pontként, Google Earth (KML) vagy GPS-alkalmazás (GPX) számára
+Positions KML...	Pozíciók KML-ben...
+Positions GPX...	Pozíciók GPX-ben...
+Log-ons	Bejelentkezések
+Signal units	Jelerősség-egységek
+Save each transmission	Minden adás mentése
+Every squelch opening of every channel becomes a short WAV named with the channel, the frequency and the UTC time. How many are kept, and for how many days, is set in the list below.	Minden csatorna minden zárnyitása rövid WAV-fájlként mentődik, a csatornával, a frekvenciával és az UTC idővel elnevezve. Hogy hány fájl marad meg és hány napig, az alábbi listában állítható.
+Auto##airauto	Automatikus##airauto
+Open every carrier that keys up on the airband raster by itself: no list and no airport needed. 121.500 (guard) is always open and has priority. What it hears is remembered.	Minden olyan vivőt megnyit, amely a légi sávon a rácson magától bekapcsol: nincs lista és nincs szükség repülőtérre. A 121,500 (vészfrekvencia) mindig nyitva van és elsőbbséget élvez. Amit hall, azt megjegyzi.
+Blacklist	Tiltólista
+Carriers listed here are never opened by Auto. Block one from the seen carriers below, or type its frequency.	Az itt felsoroltakat az automatikus mód soha nem nyitja meg. Tiltson le egyet a lent látott vivők közül, vagy írja be a frekvenciáját.
+Add##airblack	Hozzáadás##airblack
+not a channel: 118.000 - 136.990 on the 25 or 8.33 kHz raster, or 225.000 - 399.975 (military UHF) on the 25 kHz raster	Nem csatorna: 118,000 – 136,990 a 25 vagy 8,33 kHz-es rácson, vagy 225,000 – 399,975 (katonai UHF) a 25 kHz-es rácson
+Remove##airblack	Eltávolítás##airblack
+Hop across the band##airhop	Ugrás a sávon keresztül##airhop
+When the radio cannot take the whole band (or your whole channel list) at once: it moves between captures by itself, stays where something is said, and comes back to busy ones more often. Channels marked P are visited at least every fourth move. A list that fits in one capture never hops.	Ha a rádió nem tudja egyszerre befogni az egész sávot (vagy az egész csatornalistáját): a befogások között magától mozog, ott marad, ahol beszélnek, és a foglaltakhoz gyakrabban tér vissza. A P-vel jelölt csatornákat legalább négyenként egyszer meglátogatja. Egy befogásba beleférő lista soha nem ugrál.
+Hold##airhold	Tartás##airhold
+Military UHF##airmil	Katonai UHF##airmil
+Scanning: moves to busy channels by itself — turn off Hop across the band to stay on one frequency	Pásztázás: magától a foglalt csatornákra lép — kapcsolja ki az Ugrás a sávon keresztül opciót, hogy egy frekvencián maradjon
+Now at %.3f MHz, moved there: %s	Most %.3f MHz-en, ide lépett: %s
+busy	foglalt
+next	következő
+Window %d of %d, next %.3f MHz	%d. ablak a %d-ből, következő %.3f MHz
+Auto, on air: %s	Automatikus, adásban: %s
+Auto, watching: %s	Automatikus, figyelés: %s
+Auto: waiting for a carrier to key up.	Automatikus: várakozás, hogy egy vivő megszólaljon.
+Scanning the band in %d captures, now %d.	A sáv pásztázása %d befogásban, most %d.
+Stop##lis	Leállítás##lis
+Listen##lis	Hallgatás##lis
+30 s##rpl	30 mp##rpl
+last 30 s of 	az utolsó 30 mp: 
+Saved: play it in Recordings.	Mentve: a Felvételek között játssza le.
+Replay: the last 30 s of transmissions on this channel (the gaps left out), saved as a clip in Recordings.	Visszajátszás: a csatorna utolsó 30 másodperce az adások között (a szünetek nélkül), klipként mentve a Felvételek közé.
+Only active##airact	Csak aktív##airact
+Add all##seenall	Összes hozzáadása##seenall
+Listen##seen	Hallgatás##seen
+Hear it now without adding it to the list.	Hallgassa meg most anélkül, hogy a listához adná.
+Add##seen	Hozzáadás##seen
+Block##seen	Tiltás##seen
+Auto never opens this carrier by itself. Undo it in Blacklist.	Az automatikus mód ezt a vivőt magától soha nem nyitja meg. A Tiltólistában visszavonhatja.
+Recordings	Felvételek
+Loaded %s, the nearest airport (%.0f km): %zu channels.	Betöltve: %s, a legközelebbi repülőtér (%.0f km): %zu csatorna.
+Listening to %s %s, %.3f MHz (best guess from the aircraft's height and position).	Hallgatás: %s %s, %.3f MHz (a légi jármű magasságából és helyzetéből becsülve).
+Listening to %s: all its channels.	Hallgatás: %s, minden csatornája.
+Airports##airportsec	Repülőterek##airportsec
+Near me##aptnear	Közelem##aptnear
+Load channels##aptload	Csatornák betöltése##aptload
+Add to list##aptadd	Hozzáadás a listához##aptadd
+Save as memory set##aptmem	Mentés memóriakészletként##aptmem
+Downloading ...##aptweb	Letöltés ...##aptweb
+Refresh from the web##aptweb	Frissítés a webről##aptweb
+Import CSV ...##aptimp	CSV importálása ...##aptimp
+Back to built-in##aptback	Vissza a beépítettre##aptback
+Filter (on)	Szűrő (be)
+Show only some stations: Class A, Class B, base stations, aids to navigation, groups of ship types, and countries	Csak egyes állomások megjelenítése: A osztály, B osztály, bázisállomások, navigációs segédeszközök, hajótípus-csoportok és országok
+Station class	Állomásosztály
+Ship type (ships without a type heard yet are "Not received")	Hajótípus (a még nem hallott típusú hajók: "Nem érkezett")
+Country (flag state of the MMSI); none ticked shows all	Ország (az MMSI zászlóállama); ha egy sincs bejelölve, mindet mutatja
+no station heard yet	még nincs hallott állomás
+Moving only (0.5 kn or more)	Csak mozgók (0,5 csomó vagy több)
+Show everything	Minden megjelenítése
+Alerts go to Automations as ais.cpa and ais.geofence (notification, sound, webhook, recording ...). Both are off until you turn them on.	Riasztások az Automatizálásokba mennek ais.cpa és ais.geofence néven (értesítés, hang, webhook, rögzítés ...). Mindkettő addig ki van kapcsolva, amíg be nem kapcsolja.
+Close-approach alerts (CPA)	Közelítési riasztások (CPA)
+Set the receiver position first (Settings): the closest approach is measured to it.	Először állítsa be a vevő helyzetét (Beállítások): a legközelebbi megközelítést ehhez mérjük.
+closer than (nm)	közelebb, mint (tengeri mérföld)
+within (minutes)	belül (perc)
+Geofences	Geokerítések
+One per line:  name;lat,lon,radius_nm   or   name;poly;lat,lon lat,lon lat,lon ...	Soronként egy: név;lat,lon,sugár_nm   vagy   név;poly;lat,lon lat,lon lat,lon ...
+Alerts use the station filter (the Filter button above the table): only the stations it shows raise them.	A riasztások a szűrőt használják (a táblázat feletti Szűrő gomb): csak az általa mutatott állomások váltják ki őket.
+Spoof, clone and dark-ship checks	Hamisítás-, klón- és sötét hajó ellenőrzések
+Flags positions no ship could reach, one MMSI in two places, aids that moved, wrong station class, impossible speeds, renamed ships, and ships that went silent inside the sea this receiver covers. Automatic; alerts go to Automations as ais.anomaly.	Megjelöli azokat a pozíciókat, ahová egy hajó nem juthatott el, egy MMSI-t két helyen, a mozgó segédeszközöket, a rossz állomásosztályt, a lehetetlen sebességeket, az átnevezett hajókat, és azokat a hajókat, amelyek elhallgattak a vevő által lefedett tengeren belül. Automatikus; a riasztások az Automatizálásokba mennek ais.anomaly néven.
+dark ship: silent for (minutes)	sötét hajó: csendben (perc)
+jump: speed limit (kn)	ugrás: sebességhatár (csomó)
+same ship again after (minutes)	ugyanez a hajó újra után (perc)
+my own ship is moving	a saját hajóm mozog
+speed (kn)	sebesség (csomó)
+course (deg)	irány (fok)
+Anomalies	Anomáliák
+ships tracked	követett hajók
+bearing sectors known	ismert iránysávok
+farthest range	legtávolabbi hatótávolság
+Set the receiver position (Settings) to turn on the dark-ship check.	Állítsa be a vevő helyzetét (Beállítások) a sötét hajó ellenőrzés bekapcsolásához.
+Learning what this receiver hears in each direction (the dark-ship check starts by itself).	Tanulja, mit hall a vevő az egyes irányokban (a sötét hajó ellenőrzés magától indul).
+UTC	UTC
+Ship	Hajó
+Recent alerts	Legutóbbi riasztások
+UN/LOCODE: two letters for the country and three for the place, as many crews type it.	UN/LOCODE: két betű az országnak, három a helynek, ahogy a legénység gépeli.
+other spellings, comma separated	más írásmódok, vesszővel elválasztva
+Port is here (receiver position)##aposr	A kikötő itt van (vevő helyzete)##aposr
+The port's position gives the distance and an ETA from each vessel's speed. Without it only the declared ETA is shown.	A kikötő helyzete adja a távolságot és az érkezési időt minden hajó sebességéből. Enélkül csak a bejelentett érkezési idő jelenik meg.
+Type a port to see the vessels that give it as their destination.	Írjon be egy kikötőt, hogy lássa a hajókat, amelyek célként ezt adják meg.
+%zu vessels heading for %s	%zu hajó tart ide: %s
+ETA (declared)	Érkezés (bejelentett)
+ETA (speed)	Érkezés (sebesség)
+Draught	Merülés
+Destination as sent	Elküldött célállomás
+Channels in the capture: %s%s%s%s	Csatornák a befogásban: %s%s%s%s
+AIS 1 + 2 (162.000)	AIS 1 + 2 (162,000)
+all four (159.400)	mind a négy (159,400)
+One capture of %.1f Msps or more holds AIS 1, AIS 2 and the long-range channels 75 and 76 (message 27)	Legalább %.1f Msps-es befogás tartalmazza az AIS 1-et, az AIS 2-t és a 75-ös és 76-os hosszú távú csatornákat (27-es üzenet)
+Hop: AIS 1 + 2 for 1 min, 75 + 76 for 3 min 20 s	Ugrás: AIS 1 + 2 1 percig, 75 + 76 3 perc 20 másodpercig
+For a radio that cannot hold all four channels: message 27 comes every 3 minutes, so a dwell a little longer than that hears every class A ship in range once	Olyan rádióhoz, amely nem tartja mind a négy csatornát: a 27-es üzenet 3 percenként jön, így az ennél valamivel hosszabb tartózkodás hatótávon belül minden A osztályú hajót egyszer hall
+Satellite mode (Doppler +-4.5 kHz, collisions)	Műholdas mód (Doppler ±4,5 kHz, ütközések)
+For IQ received by a satellite in low earth orbit: wider channel filters, Doppler tracking, and decoding of bursts that land on top of each other (more CPU)	Alacsony Föld körüli pályán keringő műholdtól érkező IQ-hoz: szélesebb csatornaszűrők, Doppler-követés, és egymásra eső burst-ök dekódolása (több CPU)
+Vessels ever heard: %zu   today: %u, of them new: %u   farthest today: %.0f km	Eddig hallott hajók: %zu   ma: %u, ebből új: %u   legtávolabbi ma: %.0f km
+Farthest ever: class A %.0f km (%s), class B %.0f km (%s), others %.0f km (%s)	Eddigi legtávolabbi: A osztály %.0f km (%s), B osztály %.0f km (%s), egyebek %.0f km (%s)
+Set the receiver position for distances (Tuner, Locate).	Állítsa be a vevő helyzetét a távolságokhoz (Hangolás, Helymeghatározás).
+Days CSV...##aisseen	Napok CSV...##aisseen
+No days yet: the log fills while the receiver runs.	Még nincs nap: a napló a vevő működése közben töltődik.
+unique vessels per day (30 days)	egyedi hajó naponta (30 nap)
+vessels per hour today (local, 0-23)	hajó óránként ma (helyi, 0–23)
+Find MMSI, name or type	MMSI, név vagy típus keresése
+%zu vessels	%zu hajó
+First heard	Először hallva
+Days	Napok
+unknown country	ismeretlen ország
+start the receiver	indítsa el a vevőt
+no stations heard yet	még nincs hallott állomás
+click a station	kattintson egy állomásra
+MMSI type	MMSI típusa
+fix device	helymeghatározó eszköz
+fix accuracy	pontosság
+high, 10 m or better	magas, 10 m vagy jobb
+low, over 10 m	alacsony, 10 m felett
+in use	használatban
+not in use	nincs használatban
+on the map	a térképen
+Content	Tartalom
+nothing interpreted yet	még nincs értelmezett adat
+click a row	kattintson egy sorra
+Name or MMSI boxes on the map. Zoomed in: from zoom 10 on. Off: only the selected vessel and the one under the pointer. All: every vessel. Click to change.	Név- vagy MMSI-dobozok a térképen. Nagyítva: a 10-es nagyítástól. Ki: csak a kiválasztott hajó és a mutató alatti. Összes: minden hajó. Kattintásra változik.
+Every vessel with a position as a point and every track as a line, for Google Earth (KML) or a GPS app (GPX)	Minden hajó pozíciója pontként és minden nyomvonal vonalként, Google Earth (KML) vagy GPS-alkalmazás (GPX) számára
+Tracks KML...	Nyomvonalak KML-ben...
+Tracks GPX...	Nyomvonalak GPX-ben...
+Flag	Zászló
+Send to chart app (UDP)	Küldés térképalkalmazásnak (UDP)
+Sends every AIS sentence as NMEA 0183 (!AIVDM) over UDP, for chart programs. Most use 127.0.0.1 and the port they listen on (for example 10110 or 2947).	Minden AIS-mondatot NMEA 0183 (!AIVDM) formában küld UDP-n, térképprogramoknak. A legtöbb a 127.0.0.1 címet és azt a portot használja, amelyen hallgat (például 10110 vagy 2947).
+NMEA	NMEA
+Arrivals	Érkezések
+start the receiver to see vessels	indítsa el a vevőt a hajók megtekintéséhez
+%u stations	%u állomás
+signal, no good message	jel, de nincs jó üzenet
+%llu good, %llu failed the CRC	%llu jó, %llu hibás CRC
+%llu detected	%llu észlelve
+%.1f dB in 48 kHz, carrier error %+.0f Hz	%.1f dB 48 kHz-en, vivőhiba %+.0f Hz
+Doppler %+.0f Hz (%+.1f Hz/s); %llu recovered, %llu after cancelling	Doppler %+.0f Hz (%+.1f Hz/s); %llu helyreállítva, %llu törlés után
+%u ships sent message 27	%u hajó küldött 27-es üzenetet
+%u in the table	%u a táblázatban
+ALE channels##alechans	ALE-csatornák##alechans
+The scan visits the enabled channels from the top down. Frequencies are the upper sideband dial, in kHz.	A pásztázás az engedélyezett csatornákat felülről lefelé látogatja. A frekvenciák a felső oldalsávos tárcsa szerint, kHz-ben.
+kHz	kHz
+Label	Címke
+Order	Sorrend
+Add##alech	Hozzáadás##alech
+Not an ALE channel: 1500 to 30000 kHz.	Nem ALE-csatorna: 1500–30000 kHz.
+Reset to defaults##alech	Visszaállítás alapértelmezettre##alech
+ALE channel	ALE-csatorna
+Channels...##alechans	Csatornák...##alechans
+Add, remove, reorder and enable the channels the scan visits. Reset to defaults restores the built-in list.	Hozzáadás, eltávolítás, átrendezés és engedélyezés azokhoz a csatornákhoz, amelyeket a pásztázás látogat. Az alapértelmezettre állítás visszaállítja a beépített listát.
+Every call and sounding heard is a measurement of the path from that station on that frequency at that time of day. The best channel to reach each station now is worked out from those, from what was heard in the last half hour, and from the HF propagation monitor.	Minden hívás és hallott mérőjel mérés az adott állomásig az adott frekvencián, a napszakban. Ezekből, a fél órában hallottakból és a HF-terjedési monitorból számítjuk ki, melyik csatornán érhető el most az egyes állomás a legjobban.
+Nothing measured yet: leave ALE running on a few channels (soundings come every half hour or so).	Még nincs mérés: hagyja az ALE-t futni néhány csatornán (mérőjelek nagyjából fél óránként érkeznek).
+Best now (MHz)	Most legjobb (MHz)
+All channels of	Minden csatornája:
+Bars: mean level at each UTC hour (-5 to 25 dB); the outlined hour is now.	Oszlopok: átlagos szint minden UTC-órában (-5 és 25 dB között); a körvonalas óra most van.
+Save TCX##anttcx	TCX mentése##anttcx
+no sensor data yet	még nincs szenzoradat
+What Argos sends	Amit az Argos küld
+other (not A2)	egyéb (nem A2)
+Platform ID	Platform-azonosító
+as a 20 bit ID	20 bites azonosítóként
+User data	Felhasználói adat
+Length field	Hosszmező
+(as received; its coding is not public)	(ahogy érkezett; kódolása nem nyilvános)
+Sync bits	Szinkronbitek
+(as received; the pattern is not public)	(ahogy érkezett; a minta nem nyilvános)
+A carrier, then a modulation that is not A2 Manchester (A3 QPSK, ZE, Argos-4?): not decoded, its specification is not public	Vivő, majd nem A2 Manchester moduláció (A3 QPSK, ZE, Argos-4?): nem dekódolt, specifikációja nem nyilvános
+from the dial	a tárcsáról
+unmodulated	moduláció nélkül
+Burst	Burst
+no burst heard yet; a PTT sends about once a minute, and only nearby ones are heard on the ground	még nem hallott burst; egy PTT körülbelül percenként ad, a földön csak a közeli adók hallhatók
+Offset	Eltolás
+no points yet	még nincs pont
+no A2 platform decoded yet	még nem dekódolt A2 platform
+Last data	Utolsó adat
+Burst frequencies of	Burst-frekvenciák:
+a PTT on the ground drifts slowly; one on a moving vehicle or aircraft shows its Doppler	A földi PTT lassan sodródik; egy mozgó járművön vagy repülőgépen lévő a Doppler-eltolódását mutatja
+The receiver is on the uplink. Tune to 465.9875 MHz (or pick Downlink above) during a MetOp pass; the pass planner (Tools > Satellite passes) lists MetOp-B / -C with the Argos downlink.	A vevő a felmenő ágon van. Hangoljon 465,9875 MHz-re (vagy válassza fent a Lefelé ágat) egy MetOp-áthaladás alatt; az áthaladás-tervező (Eszközök > Műholdas áthaladások) felsorolja a MetOp-B/-C Argos lefelé ágát.
+followed	követve
+line over noise	vonal a zaj felett
+Bits	Bitek
+HDLC flags	HDLC-jelzők
+Coding	Kódolás
+not settled yet	még nem dőlt el
+with a good FCS	jó FCS-sel
+Doppler, last 10 minutes (green measured; no MetOp above the horizon, or no TLEs / receiver position for a prediction)	Doppler, az utolsó 10 perc (zöld mért; nincs MetOp a horizont felett, vagy nincsenek TLE-k / vevőhelyzet az előrejelzéshez)
+Doppler, last 10 minutes: green measured, orange predicted for 	Doppler, az utolsó 10 perc: zöld mért, narancs előrejelzett, erre: 
+The two curves differ by the radio's own frequency error. When the pass planner tracks the pass it retunes for the Doppler, and the measured curve is what is left.	A két görbe a rádió saját frekvenciahibájában tér el. Amikor az áthaladás-tervező követi az áthaladást, a Doppler miatt újrahangol, és a mért görbe az, ami megmarad.
+good	jó
+Uplink 401.65 MHz	Felmenő 401,65 MHz
+Downlink 465.9875 MHz	Lefelé 465,9875 MHz
+Automatic: the downlink above 430 MHz, the uplink below (and for a file)	Automatikus: a lefelé ág 430 MHz felett, a felmenő alatta (és fájl esetén)
+Downlink	Lefelé
+tune to 401.650 MHz (PTT uplink) or 465.9875 MHz (satellite downlink) and start the receiver	hangoljon 401,650 MHz-re (PTT felmenő) vagy 465,9875 MHz-re (műholdas lefelé), és indítsa el a vevőt
+decoded lately	nemrég dekódolt
+Link	Kapcsolat
+downlink (satellite)	lefelé (műhold)
+uplink (PTTs)	felmenő (PTT-k)
+start the receiver to see platforms	indítsa el a vevőt a platformok megtekintéséhez
+a burst of another modulation	másik moduláció burstje
+drift	sodródás
+step per burst	lépés burstönként
++-90 degrees instead of +-1.1 rad phase modulation	±90 fok a ±1,1 rad fázismoduláció helyett
+pass Doppler	áthaladás Doppler
+Three made-up platforms in turn (24, 56 and 248 data bits) at their own frequencies. The 24 synchronisation bits are a stand-in: the real pattern is not public.	Három kitalált platform felváltva (24, 56 és 248 adatbit) a saját frekvenciáján. A 24 szinkronbit helyettesítő: a valódi minta nem nyilvános.
+A continuous 400 bit/s Manchester signal with made-up HDLC frames, following the Doppler curve of a pass.	Folyamatos, 400 bit/s-os Manchester-jel kitalált HDLC-keretekkel, egy áthaladás Doppler-görbéjét követve.
+Tune an inland VHF channel (156.3 - 162.0 MHz). The ATIS follows each transmission.	Hangoljon egy belvízi VHF-csatornára (156,3 – 162,0 MHz). Az ATIS minden adást követ.
+ATIS (ETSI EN 300 698-1 annex B) is sent by the radio of a ship on the European inland waterways when the operator lets go of the push-to-talk key: 1200 baud, 1300 / 2100 Hz tones in the DSC code. It is not AIS. The number is 9 + the country digits + the call sign (or 9 + the MMSI on radios programmed that way). The voice plays as narrow FM; the check symbol and the second copy of every symbol repair most errors.	Az ATIS (ETSI EN 300 698-1, B melléklet) az európai belvízi utakon a hajó rádiója küldi, amikor a kezelő elengedi a PTT-gombot: 1200 baud, 1300 / 2100 Hz hangok a DSC-kódban. Nem AIS. A szám 9 + az országkódok + a hívójel (vagy 9 + az MMSI azoknál a rádióknál, amelyek így vannak programozva). A hang keskenysávú FM-ként szól; az ellenőrző szimbólum és minden szimbólum második példánya a legtöbb hibát javítja.
+Play the channel as narrow FM; decoding is the same either way	Játssza le a csatornát keskenysávú FM-ként; a dekódolás mindkét esetben ugyanaz
+ATIS number	ATIS-szám
+Call sign	Hívójel
+ok, repaired	rendben, javítva
+no messages yet	még nincsenek üzenetek
+Name for the selected number	A kiválasztott számhoz tartozó név
+Save name##atis	Név mentése##atis
+Kept in your ship name table (shared with the DSC and AIS screens), under the nine digits after the 9	A hajónév-táblázatban tárolódik (a DSC és AIS képernyővel közösen), a 9 utáni kilenc számjegy alatt
+Call sign to ATIS number (ETSI EN 300 698-1 annex C): 9, the country digits (MID), the second letter of the call sign as 01 to 26, the four digits.	Hívójel ATIS-számmá (ETSI EN 300 698-1, C melléklet): 9, az országkódok (MID), a hívójel második betűje 01-től 26-ig, a négy számjegy.
+Call sign##atiscs	Hívójel##atiscs
+MID (country digits)##atismid	MID (országkódok)##atismid
+two letters and four digits, for example PC8075	két betű és négy számjegy, például PC8075
+ATIS number to call sign	ATIS-szám hívójellé
+ATIS number##atisnum	ATIS-szám##atisnum
+ten digits	tíz számjegy
+as an MMSI:	MMSI-ként:
+messages	üzenetek
+check failed	ellenőrzés sikertelen
+other DSC calls	egyéb DSC-hívások
+carrier offset	vivőeltolódás
+over the floor	a zajpadló felett
+Tones	Hangok
+Emergency alerts	Vészriasztások
+area	terület
+issued by	kiadta
+Double-click (or press F) for full screen, Esc to leave	Dupla kattintás (vagy F) a teljes képernyőhöz, Esc a kilépéshez
+Enhance video	Videó javítása
+Light: less noise, cheap. Full: also repairs combing, cleans colour edges, sharpens. Works live and on recordings.	Könnyű: kevesebb zaj, olcsó. Teljes: javítja a fésűzést is, tisztítja a színszéleket, élesít. Élőben és felvételeken is működik.
+Picture size: square pixels at 720 or 1080 lines, in the shape the picture has (4:3 or 16:9).	Képméret: négyzetes pixelek 720 vagy 1080 soron, a kép alakjában (4:3 vagy 16:9).
+Extra sharpening that fades out as the noise rises and stops above a limit, so noise is not sharpened (Full). 0 = off.	További élesítés, amely a zaj növekedésével elhalványul és egy határ felett megszűnik, így a zaj nem élesedik (Teljes). 0 = ki.
+Adaptive deinterlace##vdeint	Adaptív soron-kompenzálás##vdeint
+Still parts keep the full picture; moving parts get their missing lines interpolated, so no combing.	Az álló részek megtartják a teljes képet; a mozgó részek hiányzó soraikat interpolálják, így nincs fésűzés.
+Motion denoise##vmc	Mozgáskiszűrés##vmc
+Less noise on weak signals: earlier pictures are blended in along the motion, so moving edges stay sharp. Off for strong signals.	Kevesebb zaj gyenge jelnél: a korábbi képek a mozgás mentén keverődnek be, így a mozgó élek élesek maradnak. Erős jelnél ki.
+captions	feliratok
+Teletext	Teletext
+pages	oldalak
+3-D comb (still pictures)	3D fésű (álló képek)
