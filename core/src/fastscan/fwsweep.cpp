@@ -34,20 +34,21 @@ bool firmwareSweepApplies(const FastPlanConfig& wanted, const RadioProfile& r) {
     return hi > lo && hi - lo > r.rateHz * r.usableFrac;
 }
 
-FwSweepPlan planFirmwareSweep(const FastPlanConfig& wanted, const RadioProfile& r, bool interleaved) {
+FwSweepPlan planFirmwareSweep(const FastPlanConfig& wanted, const RadioProfile&, bool interleaved) {
     FwSweepPlan p;
     p.plan = wanted;
     double lo = 1e18, hi = 0;
     for (const FreqRange& b : wanted.bands) if (b.hiHz > b.loHz) { lo = std::min(lo, b.loHz); hi = std::max(hi, b.hiHz); }
     if (hi <= lo) return p;
-    const double hop = interleaved ? 20e6 : r.rateHz * r.usableFrac;   // linear: 15 MHz at 20 Msps; interleaved: the 20 MHz step
+    // linear: the whole 20 MHz capture per step (1 GHz = 50 steps); the firmware always runs at kFirmwareRateHz, whatever the scan profile says
+    const double hop = interleaved ? 20e6 : kFirmwareRateHz;
     p.stepHz = hop; p.offsetHz = interleaved ? 7.5e6 : hop / 2;
     p.interleaved = interleaved;
     const double lo0 = std::max(1.0, std::floor(lo / 1e6));
     const double n = std::max(1.0, std::ceil((hi - lo0 * 1e6) / hop));
     p.loMhz = (uint16_t)lo0;
     p.hiMhz = (uint16_t)std::min(7250.0, lo0 + n * hop / 1e6);
-    p.plan.bands = {{lo0 * 1e6, lo0 * 1e6 + n * hop - r.rateHz / 512.0}};   // one grid starting on the whole MHz; the firmware steps are the hops
+    p.plan.bands = {{lo0 * 1e6, lo0 * 1e6 + n * hop - kFirmwareRateHz / 512.0}};   // one grid starting on the whole MHz; the firmware steps are the hops
     return p;
 }
 

@@ -138,7 +138,7 @@ static void testSweepBlocks() {
     // the plan: linear from the caps, interleaved on the 20 MHz step, fallback when the range fits one hop or the radio has no sweep
     FastPlanConfig w; w.bands = {{100e6, 1100e6}};
     const FwSweepPlan lin = planFirmwareSweep(w, radioProfile("hackrf")), il = planFirmwareSweep(w, radioProfile("hackrf"), true);
-    CHECK(!lin.interleaved && std::fabs(lin.stepHz - 15e6) < 1 && il.interleaved && std::fabs(il.stepHz - 20e6) < 1 && std::fabs(il.offsetHz - 7.5e6) < 1);
+    CHECK(!lin.interleaved && std::fabs(lin.stepHz - 20e6) < 1 && std::fabs(lin.offsetHz - 10e6) < 1 && il.interleaved && std::fabs(il.stepHz - 20e6) < 1 && std::fabs(il.offsetHz - 7.5e6) < 1);
     CHECK(lin.loMhz == 100 && lin.hiMhz >= 1100 && il.hiMhz >= 1100 && il.hiMhz <= 1120);
     CHECK(firmwareSweepApplies(w, radioProfile("hackrf")));
     FastPlanConfig narrow; narrow.bands = {{145e6, 152e6}};
