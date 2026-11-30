@@ -45,7 +45,9 @@ struct FakeP2 {
     std::atomic<uint32_t> phase{0};
     std::atomic<int> att{-1};
     std::atomic<int> highPackets{0};
-    std::thread th;
+    std::atomic<bool> running{false};   // the run bit of the last high priority packet from the PC
+    std::atomic<int> ddcPort{0}, statusPort{0};
+    std::thread th, sender;
     sock_t sb = kBadSock, sd = kBadSock, sh = kBadSock, tx = kBadSock;
     bool start() {   // the real fixed ports: 1024 discovery + General, 1025 DDC specific, 1027 high priority
         int p = 1024, p1 = 1025, p3 = 1027, z = 0;
@@ -55,15 +57,13 @@ struct FakeP2 {
         tx = bindUdp(z);
         if (sb == kBadSock || sd == kBadSock || sh == kBadSock || tx == kBadSock) return false;
         base = 1024;
-        th = std::thread([this] { run(); });
+        th = std::thread([this] { control(); });
+        sender = std::thread([this] { send(); });
         return true;
     }
-    void run() {
+    // control: discovery, General, DDC specific and high priority packets from the PC; never sends samples itself
+    void control() {
         unsigned char b[2048];
-        int statusPort = 0, ddcPort = 0;
-        uint32_t seq = 0;
-        double ph = 0;
-        int sent = 0;
         while (!stop) {
             sockaddr_in from{};
             socklen_t fl = sizeof from;
@@ -79,40 +79,68 @@ struct FakeP2 {
             n = recvfrom(sd, (char*)b, sizeof b, 0, (sockaddr*)&from, &fl);
             if (n == 1444) rateKhz = b[18] << 8 | b[19];
             n = recvfrom(sh, (char*)b, sizeof b, 0, (sockaddr*)&from, &fl);
-            bool running = false;
             if (n == 1444) {
-                running = b[4] & 1;
+                running = (b[4] & 1) != 0;
                 phase = (uint32_t)b[9] << 24 | (uint32_t)b[10] << 16 | (uint32_t)b[11] << 8 | b[12];
                 att = b[1443];
                 highPackets++;
             }
-            if (running && ddcPort && rateKhz > 0 && sent < 400) {   // a few packets of a tone at +10 kHz, packet 5 missing
-                const double rate = rateKhz * 1000.0;
-                sockaddr_in to{};
-                to.sin_family = AF_INET;
-                to.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
-                to.sin_port = htons((uint16_t)ddcPort);
-                for (int k = 0; k < 20; k++) {
-                    unsigned char p[1444] = {};
-                    if (seq == 5) seq++;   // lost on the way
-                    p[0] = seq >> 24; p[1] = seq >> 16; p[2] = seq >> 8; p[3] = (unsigned char)seq;
-                    p[12] = 0; p[13] = 24; p[14] = 238 >> 8; p[15] = 238 & 255;
-                    for (int i = 0; i < 238; i++) {
-                        const int32_t re = (int32_t)(std::cos(ph) * 4000000), im = (int32_t)(std::sin(ph) * 4000000);
-                        ph += 2 * M_PI * 10e3 / rate;
-                        unsigned char* q = p + 16 + 6 * i;
-                        q[0] = re >> 16; q[1] = re >> 8; q[2] = (unsigned char)re; q[3] = im >> 16; q[4] = im >> 8; q[5] = (unsigned char)im;
-                    }
-                    sockSendTo(tx, p, sizeof p, to);
-                    seq++; sent++;
-                }
-                if (statusPort) { unsigned char st[60] = {}; st[5] = 1; sockSendTo(tx, st, sizeof st, [&] { sockaddr_in t = to; t.sin_port = htons((uint16_t)statusPort); return t; }()); }
+        }
+    }
+    // sender: the samples are paced by elapsed time since the PC started the run, not by how many packets were asked for.
+    // Each pass sends the packets that are due by now, so a late wake-up (Windows sleeps in ~15.6 ms steps on a loaded machine)
+    // sends a few more packets and the rate still holds. Packet 5 is never sent (one packet of 238 samples is the gap).
+    void send() {
+        uint32_t seq = 0;
+        double ph = 0;
+        uint64_t sentPackets = 0;
+        bool started = false;
+        std::chrono::steady_clock::time_point t0{}, lastStatus{};
+        while (!stop) {
+            const int dp = ddcPort;
+            if (!running || !dp || rateKhz <= 0) {
+                started = false;
+                std::this_thread::sleep_for(std::chrono::milliseconds(1));
+                continue;
             }
+            const double rate = rateKhz * 1000.0;
+            const auto now = std::chrono::steady_clock::now();
+            if (!started) { t0 = now; lastStatus = now; sentPackets = 0; started = true; }
+            const double due = std::chrono::duration<double>(now - t0).count() * rate / 238.0;
+            sockaddr_in to{};
+            to.sin_family = AF_INET;
+            to.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+            to.sin_port = htons((uint16_t)dp);
+            while ((double)sentPackets < due) {
+                unsigned char p[1444] = {};
+                if (seq == 5) seq++;   // lost on the way
+                p[0] = seq >> 24; p[1] = seq >> 16; p[2] = seq >> 8; p[3] = (unsigned char)seq;
+                p[12] = 0; p[13] = 24; p[14] = 238 >> 8; p[15] = 238 & 255;
+                for (int i = 0; i < 238; i++) {
+                    const int32_t re = (int32_t)(std::cos(ph) * 4000000), im = (int32_t)(std::sin(ph) * 4000000);
+                    ph += 2 * M_PI * 10e3 / rate;
+                    unsigned char* q = p + 16 + 6 * i;
+                    q[0] = re >> 16; q[1] = re >> 8; q[2] = (unsigned char)re; q[3] = im >> 16; q[4] = im >> 8; q[5] = (unsigned char)im;
+                }
+                sockSendTo(tx, p, sizeof p, to);
+                seq++; sentPackets++;
+            }
+            const int sp = statusPort;
+            if (sp && now - lastStatus >= std::chrono::milliseconds(20)) {
+                lastStatus = now;
+                unsigned char st[60] = {};
+                st[5] = 1;
+                sockaddr_in t = to;
+                t.sin_port = htons((uint16_t)sp);
+                sockSendTo(tx, st, sizeof st, t);
+            }
+            std::this_thread::sleep_for(std::chrono::milliseconds(1));
         }
     }
     void end() {
         stop = true;
         if (th.joinable()) th.join();
+        if (sender.joinable()) sender.join();
         for (sock_t s : {sb, sd, sh, tx}) if (s != kBadSock) sockClose(s);
     }
 };
@@ -172,7 +200,8 @@ static void testStream() {
     ts.gainDb = -12;
     CHECK(src->start(ts, ring, err));
     std::vector<cf32> got;
-    const auto end = std::chrono::steady_clock::now() + std::chrono::seconds(5);
+    // the stream is paced by the fake radio's clock, so 20000 samples come in well under a second on an idle machine; 15 s allows a loaded one
+    const auto end = std::chrono::steady_clock::now() + std::chrono::seconds(15);
     while (std::chrono::steady_clock::now() < end && got.size() < 20000) {
         cf32 buf[4096];
         const size_t n = ring.read(buf, 4096);
