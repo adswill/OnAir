@@ -13,6 +13,7 @@
 #include "ui_preview.h"
 #include "../general/general_panels.h"
 #include "../state/listen_freq.h"
+#include "../memory/memory_options.h"
 #include "../codec/speech_codec_ui.h"
 #include "../voice/voice_monitor_ui.h"
 #include "ui_common.h"
@@ -1150,6 +1151,12 @@ void topBar(App& a, ImVec2 disp) {
         const float W = ImGui::GetContentRegionAvail().x;
         ImGui::SetCursorScreenPos(ImVec2(o.x + 58 * gUi, o.y));
         float digitsEnd = freqDigits(a);
+        {   // the star: one press keeps this frequency, mode and filter as a bookmark, the next removes it
+            const bool on = memoryQuickStarred(a);
+            ImGui::SetCursorScreenPos(ImVec2(digitsEnd + 6 * gUi, o.y + 8 * gUi));
+            if (iconFlat(Ic::Star, tr(on ? "Bookmarked. Click to remove" : "Click to bookmark this frequency, mode and filter"), on)) memoryStoreQuick(a);
+            digitsEnd = ImGui::GetItemRectMax().x;
+        }
         if (isGeneralFamily(a.family)) {   // 4.0: the General receiver's demodulator and filter as a button by the frequency (a click: the choices)
             ImGui::SetCursorScreenPos(ImVec2(digitsEnd + 12 * gUi, o.y + 8 * gUi));
             digitsEnd = generalDemodChip(a);

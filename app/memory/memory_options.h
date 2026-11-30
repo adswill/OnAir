@@ -27,6 +27,12 @@ int memoryModeIndex(const std::string& key);
 
 dect2::Memory memoryCapture(const App& a);                      // the receiver as it is now (name left for the caller)
 std::string memorySuggestName(const App& a);                    // the station name when the mode knows one, else the mode and frequency
+std::string memoryStationName(const App& a);                    // the station name the mode knows (RDS name, call sign), else empty
+uint64_t memoryCurrentFreqHz(const App& a);                     // the frequency a store would keep
+std::string memoryCurrentModeKey(const App& a);                 // the mode key a store would keep
+void memoryStoreQuick(App& a);                                  // the star: store the current frequency, mode and filter named, no dialog; stored already: remove it
+bool memoryQuickStarred(const App& a);                          // a bookmark exists at the current frequency and mode
+void bookmarksList(App& a);                                   // bookmarks_ui.cpp: the bookmarks list of the General sidebar
 // Applies a memory to a receiver. withMode false: the frequency only. A running receiver is retuned (and restarted when the mode or the sample rate
 // changes); a stopped one is set up for its next start. false with note set when nothing was done (mode not built, a scan holds the radio ...).
 bool memoryRecallApp(App& a, const dect2::Memory& m, bool withMode, std::string& note);

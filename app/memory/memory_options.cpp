@@ -65,13 +65,29 @@ dect2::Memory memoryCapture(const App& a) {
     return m;
 }
 
-std::string memorySuggestName(const App& a) {
+std::string memoryStationName(const App& a) {
     if (a.fmMode && !a.rx.fm.psName.empty()) {   // the station name the RDS sends
         std::string n = a.rx.fm.psName;
         while (!n.empty() && n.back() == ' ') n.pop_back();
         if (!n.empty()) return n;
     }
     if (a.fmMode && !a.rx.fm.callSign.empty()) return a.rx.fm.callSign;
+    return std::string();
+}
+
+uint64_t memoryCurrentFreqHz(const App& a) {
+    uint64_t hz = (uint64_t)std::llround(a.freqMhz * 1e6);
+    if (isGeneralFamily(a.family)) { const double g = generalListenHz(a); if (g > 0) hz = (uint64_t)std::llround(g); }
+    return hz;
+}
+
+std::string memoryCurrentModeKey(const App& a) {
+    for (int i = 0; i < kNumModes; i++) if (modeSelected(a, kModes[i])) return memoryModeKey(kModes[i]);
+    return std::string();
+}
+
+std::string memorySuggestName(const App& a) {
+    { const std::string n = memoryStationName(a); if (!n.empty()) return n; }
     std::string mode;
     for (int i = 0; i < kNumModes; i++) if (modeSelected(a, kModes[i])) { mode = kModes[i].name; break; }
     char b[96];

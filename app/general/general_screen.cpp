@@ -10,6 +10,7 @@
 #include "ui/ui2_internal.h"
 #include "general/general_layout.h"
 #include "general/general_panels.h"
+#include "memory/memory_options.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -122,6 +123,8 @@ void sidebarBody(App& a) {
 // the drawer under the waterfall: what used to be the other tabs of the General receiver
 void drawerTabs(App& a) {
     modeActionBar(a);
+    static bool memFirst = false;   // the drawer opens on its Memory tab when there are memories (once per run)
+    if (!memFirst && !memoryBank().empty()) { memFirst = true; a.memoryTab = true; gForceTab = "Memory"; }
     gTabOwner = &a;
     gMainTabBar = nullptr;
     if (pal::dev() ? kit::beginTabs("##gdrawer") : ImGui::BeginTabBar("##gdrawer")) {
