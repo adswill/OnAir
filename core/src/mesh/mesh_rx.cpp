@@ -380,6 +380,8 @@ struct MeshReceiver::Impl {
         row.detail = pk.detail;
         row.viaMqtt = pk.viaMqtt; row.nextHop = pk.nextHop; row.relayNode = pk.relayNode;
         row.path = pk.path;
+        row.dm = pk.dm; row.pki = pk.pki; row.wantAck = pk.wantAck; row.channelHash = pk.channelHash; row.routeType = pk.routeType; row.pathLen = pk.pathHashCount;
+        row.payloadLen = pk.payloadLen; row.srcHash = pk.srcHash; row.dstHash = pk.dstHash; row.dmFor = pk.dmFor; row.dmKey = pk.dmKey;
         count(proto_, pk.type.empty() ? "?" : pk.type);
         const int hops = proto_ == 1 ? (pk.hopStart > 0 && pk.hopLimit >= 0 && pk.hopStart >= pk.hopLimit ? pk.hopStart - pk.hopLimit : -1)
                                           : pk.pathHashCount;

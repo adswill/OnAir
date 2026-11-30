@@ -8,6 +8,9 @@
 #include "mesh_rs_util.h"
 #include "dect2/common/rs_abi.h"
 #include "dect2/mesh/mesh_crypto.h"
+#include "dect2/mesh/mesh_dm.h"
+#include "dect2/mesh/mesh_pb.h"
+#include "dect2/voicekeys/voice_keys.h"
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -69,9 +72,11 @@ MeshDecodeResult MeshProto::decodeMeshtastic(const uint8_t* p, size_t n, const M
     pi.nextHop = h.next_hop;
     pi.relayNode = h.relay;
     pi.channel = meshFmt("0x%02x", chan);
+    pi.dm = to != 0xFFFFFFFFu;
     r.ok = true;
     const uint8_t* body = p + 16;
     const size_t m = n - 16;
+    pi.payloadLen = m;
     if (m == 0) { pi.type = "EMPTY"; pi.note = "no payload"; return r; }
 
     std::vector<MeshtasticChannel> chans;
@@ -81,26 +86,26 @@ MeshDecodeResult MeshProto::decodeMeshtastic(const uint8_t* p, size_t n, const M
     }
     // channels whose hash matches first, then every other known key (the hash is only a hint; a channel with a custom name and
     // the default key is common). Plausibility is checked on the decrypted Data either way.
-    bool hashMatched = false;
-    std::vector<uint8_t> plain(m);
-    for (int pass = 0; pass < 2; pass++) {
-        for (const MeshtasticChannel& c : chans) {
-            const bool match = c.hash == chan;
-            if ((pass == 0) != match) continue;
-            if (match) hashMatched = true;
-            std::memcpy(plain.data(), body, m);
-            if (!c.key.empty()) {
-                uint8_t nonce[16] = {};
-                for (int i = 0; i < 4; i++) { nonce[i] = (uint8_t)(id >> (8 * i)); nonce[8 + i] = (uint8_t)(from >> (8 * i)); }
-                if (!aesCtr(c.key.data(), c.key.size(), nonce, plain.data(), m)) continue;
-            }
-            auto d = std::make_unique<OnairMeshMtDecoded>();
-            if (!onair_mesh_mt_decode(plain.data(), m, from, to, h.flags >> 5, h.flags & 7, id, d.get())) continue;
+    // NodeInfo: remember the sender's public key (User.public_key, field 8) for reading DMs later
+    auto learnNodeInfo = [&](const uint8_t* pl, size_t pm, uint32_t num) {
+        meshpb::Reader dr(pl, pm);
+        meshpb::Field f;
+        const uint8_t* user = nullptr;
+        size_t ul = 0;
+        while (dr.next(f)) if (f.num == 2 && f.wire == 2) { user = f.data; ul = f.len; }
+        if (!user) return;
+        meshpb::Reader ur(user, ul);
+        while (ur.next(f)) if (f.num == 8 && f.wire == 2 && f.len == 32) addMeshtasticNodeKey(num, f.data);
+    };
+    // the Data protobuf is plausible: fill the result (shared by the channel keys and the PKI key)
+    auto accept = [&](const uint8_t* pl, size_t pm, bool match, const std::string& cname) -> bool {
+        auto d = std::make_unique<OnairMeshMtDecoded>();
+        if (!onair_mesh_mt_decode(pl, pm, from, to, h.flags >> 5, h.flags & 7, id, d.get())) return false;
             pi.decrypted = true;
             pi.portnum = d->portnum;
             pi.type = str(d->type_name);
-            if (match) pi.channel = c.name;
-            else pi.note = "decrypted with the key of channel " + c.name + " (header hash differs)";
+            if (match) pi.channel = cname;
+            else pi.note = "decrypted with the key of channel " + cname + " (header hash differs)";
             pi.detail = str(d->detail);
             if (d->has_message) {
                 MeshTextMessage t;
@@ -116,8 +121,50 @@ MeshDecodeResult MeshProto::decodeMeshtastic(const uint8_t* p, size_t n, const M
                 node(d->node, u);
                 r.nodes.push_back(u);
             }
+        if (d->portnum == 4) learnNodeInfo(pl, pm, from);
+        return true;
+    };
+    bool hashMatched = false;
+    std::vector<uint8_t> plain(m);
+    for (int pass = 0; pass < 2; pass++) {
+        for (const MeshtasticChannel& c : chans) {
+            const bool match = c.hash == chan;
+            if ((pass == 0) != match) continue;
+            if (match) hashMatched = true;
+            std::memcpy(plain.data(), body, m);
+            if (!c.key.empty()) {
+                uint8_t nonce[16] = {};
+                for (int i = 0; i < 4; i++) { nonce[i] = (uint8_t)(id >> (8 * i)); nonce[8 + i] = (uint8_t)(from >> (8 * i)); }
+                if (!aesCtr(c.key.data(), c.key.size(), nonce, plain.data(), m)) continue;
+            }
+            if (!accept(plain.data(), m, match, c.name)) continue;
             return r;
         }
+    }
+    // Meshtastic 2.5+ PKI direct message: channel byte 0, to one node. Only the user's OWN imported node key is tried (mesh_dm.h).
+    if (chan == 0 && to != 0xFFFFFFFFu && !hashMatched) {
+        pi.pki = true;
+        std::array<uint8_t, 32> spub{};
+        bool haveSender = false;
+        { std::lock_guard<std::mutex> g(s_->m); auto it = s_->mtPub.find(from); if (it != s_->mtPub.end()) { spub = it->second; haveSender = true; } }
+        if (haveSender) {
+            voicekeys::CallKeyInfo ki;
+            ki.protocol = voicekeys::Protocol::Meshtastic;
+            for (const voicekeys::VoiceKey& k : voicekeys::store().candidates(ki)) {
+                if (k.protocol != voicekeys::Protocol::Meshtastic || k.algorithm != voicekeys::Algorithm::MeshPrivKey || k.key.size() != 32) continue;
+                std::vector<uint8_t> dp;
+                if (!meshdm::meshtasticPkiDecrypt(k.key.data(), spub.data(), from, id, body, m, dp)) continue;
+                if (!accept(dp.data(), dp.size(), true, "direct")) continue;
+                pi.channel = "direct";
+                pi.dmKey = k.name;
+                pi.note = "direct message, decrypted with key " + k.name;
+                return r;
+            }
+        }
+        pi.type = "ENCRYPTED";
+        pi.dmFor = "encrypted for " + nodeStr(to);
+        pi.note = haveSender ? pi.dmFor : pi.dmFor + " (sender public key not seen yet)";
+        return r;
     }
     pi.type = "ENCRYPTED";
     if (chan == 0 && to != 0xFFFFFFFFu && !hashMatched) pi.note = "encrypted (direct)";
@@ -170,6 +217,68 @@ bool decodeGroupPayload(int type, int hcnt, const std::string& via, const uint8_
 
 } // namespace
 
+// MeshCore end-to-end packets (REQ / RESPONSE / TXT_MSG / PATH): dest hash, source hash, MAC, data. Read only with the user's own imported
+// node key and a sender public key seen in an advert (mesh_dm.h). false: not readable (the fields are filled either way).
+bool MeshProto::decodeCoreDm(int kind, const uint8_t* pay, size_t m, MeshPacketInfo& pi, MeshDecodeResult& r) const {
+    pi.dm = true;
+    pi.payloadLen = m;
+    pi.dstHash = meshFmt("%02x", pay[0]);
+    pi.srcHash = meshFmt("%02x", pay[1]);
+    std::vector<std::array<uint8_t, 32>> pubs;
+    { std::lock_guard<std::mutex> g(s_->m); pubs = s_->mcPub; }
+    voicekeys::CallKeyInfo ki;
+    ki.protocol = voicekeys::Protocol::MeshCore;
+    for (const voicekeys::VoiceKey& k : voicekeys::store().candidates(ki)) {
+        uint8_t prv[64], own[32];
+        if (k.protocol != voicekeys::Protocol::MeshCore || k.algorithm != voicekeys::Algorithm::MeshPrivKey || !meshdm::meshcoreExpandPrivate(k.key, prv)) continue;
+        ed25519PublicFromPrivate(prv, own);
+        if (own[0] != pay[0]) continue;                                 // not addressed to this node
+        for (const auto& sp : pubs) {
+            if (sp[0] != pay[1]) continue;
+            std::vector<uint8_t> d;
+            if (!meshdm::meshcoreDmDecrypt(prv, sp.data(), pay + 2, m - 2, d)) continue;
+            pi.decrypted = true;
+            pi.dmKey = k.name;
+            pi.from = hexEncode(sp.data(), 32);
+            pi.to = hexEncode(own, 32);
+            if (kind == 2 && d.size() > 5) {                            // TXT_MSG: time (4), flags (1), text
+                MeshTextMessage t;
+                t.protocol = MeshProtocol::MeshCore;
+                t.channel = "direct";
+                t.from = pi.from.substr(0, 8);
+                t.to = pi.to.substr(0, 8);
+                size_t e = d.size();
+                while (e > 5 && d[e - 1] == 0) e--;
+                t.text.assign((const char*)d.data() + 5, e - 5);
+                t.senderTime = (uint32_t)d[0] | (uint32_t)d[1] << 8 | (uint32_t)d[2] << 16 | (uint32_t)d[3] << 24;
+                r.messages.push_back(t);
+                pi.type = "TXT_MSG";
+                pi.detail = "direct message from " + t.from;
+            }
+            pi.note = "direct message, decrypted with key " + k.name;
+            return true;
+        }
+    }
+    pi.dmFor = "encrypted for " + pi.dstHash;
+    pi.note = pi.dmFor;
+    return false;
+}
+
+void MeshProto::addMeshtasticNodeKey(uint32_t num, const uint8_t pub[32]) const {
+    std::lock_guard<std::mutex> g(s_->m);
+    std::array<uint8_t, 32> k;
+    std::memcpy(k.data(), pub, 32);
+    s_->mtPub[num] = k;
+}
+
+void MeshProto::addMeshCoreNodeKey(const uint8_t pub[32]) const {
+    std::lock_guard<std::mutex> g(s_->m);
+    std::array<uint8_t, 32> k;
+    std::memcpy(k.data(), pub, 32);
+    for (const auto& x : s_->mcPub) if (x == k) return;
+    s_->mcPub.push_back(k);
+}
+
 MeshDecodeResult MeshProto::decodeMeshCore(const uint8_t* p, size_t n, const MeshRadioInfo&) const {
     MeshDecodeResult r;
     MeshPacketInfo& pi = r.packet;
@@ -197,6 +306,8 @@ MeshDecodeResult MeshProto::decodeMeshCore(const uint8_t* p, size_t n, const Mes
         msg.insert(msg.end(), pay + 100, pay + 100 + al);
         sigOk = ed25519Verify(pay + 36, msg.data(), msg.size(), pay);
     }
+    if (h.kind == 4 && sigOk) addMeshCoreNodeKey(pay);                 // a verified advert: remember the public key for DMs
+    pi.payloadLen = m;
     auto o = std::make_unique<OnairMeshMcOut>();
     onair_mesh_mc_decode(p, n, &h, sigOk, o.get());
     if (o->from.len) pi.from = str(o->from);
@@ -217,6 +328,7 @@ MeshDecodeResult MeshProto::decodeMeshCore(const uint8_t* p, size_t n, const Mes
         { std::lock_guard<std::mutex> g(s_->m); chans = s_->mc; }
         if (h.kind == 5 || h.kind == 6) {
             decodeGroupPayload(h.kind, h.hcnt, via, pay, m, chans, pi, r);
+        } else if (m >= 4 && decodeCoreDm(h.kind, pay, m, pi, r)) {
         } else if (!decodeGroupPayload(5, h.hcnt, via, pay, m, chans, pi, r)) {   // end-to-end encrypted: dest hash + src hash + MAC + data
             pi.note = "encrypted (direct)";
             pi.detail = "to " + pi.to + " from " + pi.from + via;

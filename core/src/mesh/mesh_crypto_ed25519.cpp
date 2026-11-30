@@ -270,19 +270,10 @@ void fswap(Fe a, Fe b, int64_t bit) {
 }
 } // namespace
 
-void ed25519KeyExchange(uint8_t shared[32], const uint8_t otherPub[32], const uint8_t prv[64]) {
-    // orlp/ed25519 key_exchange.c: the Edwards y of the other key to the Montgomery u = (1 + y) / (1 - y), then the X25519 ladder with the
-    // clamped first half of the private key. The ladder has no branch on the key bits.
-    uint8_t e[32];
-    std::memcpy(e, prv, 32);
-    e[0] &= 248; e[31] &= 63; e[31] |= 64;
-    Fe x1, x2, z2, x3, z3, t0, t1, one, c121666;
-    funpack(x1, otherPub);
-    fset(one, 1);
-    fadd(t0, x1, one);
-    fsub(t1, one, x1);
-    finv(t1, t1);
-    fmul(x1, t0, t1);
+namespace {
+// the X25519 ladder (RFC 7748) on the Montgomery u in x1 with the clamped scalar e
+void ladder(uint8_t shared[32], Fe x1, const uint8_t e[32]) {
+    Fe x2, z2, x3, z3, t0, t1, c121666;
     fset(x2, 1); fset(z2, 0); fcopy(x3, x1); fset(z3, 1);
     fset(c121666, 0); c121666[0] = 0xDB42; c121666[1] = 1;     // 121666
     int64_t swap = 0;
@@ -314,6 +305,32 @@ void ed25519KeyExchange(uint8_t shared[32], const uint8_t otherPub[32], const ui
     finv(z2, z2);
     fmul(x2, x2, z2);
     fpack(shared, x2);
+}
+} // namespace
+
+void ed25519KeyExchange(uint8_t shared[32], const uint8_t otherPub[32], const uint8_t prv[64]) {
+    // orlp/ed25519 key_exchange.c: the Edwards y of the other key to the Montgomery u = (1 + y) / (1 - y), then the X25519 ladder with the
+    // clamped first half of the private key. The ladder has no branch on the key bits.
+    uint8_t e[32];
+    std::memcpy(e, prv, 32);
+    e[0] &= 248; e[31] &= 63; e[31] |= 64;
+    Fe x1, t0, t1, one;
+    funpack(x1, otherPub);
+    fset(one, 1);
+    fadd(t0, x1, one);
+    fsub(t1, one, x1);
+    finv(t1, t1);
+    fmul(x1, t0, t1);
+    ladder(shared, x1, e);
+}
+
+void x25519(uint8_t out[32], const uint8_t scalar[32], const uint8_t u[32]) {
+    uint8_t e[32];
+    std::memcpy(e, scalar, 32);
+    e[0] &= 248; e[31] &= 127; e[31] |= 64;
+    Fe x1;
+    funpack(x1, u);
+    ladder(out, x1, e);
 }
 
 bool ed25519Verify(const uint8_t sig[64], const uint8_t* msg, size_t n, const uint8_t pub[32]) {

@@ -5,6 +5,8 @@
 #pragma once
 #include "dect2/mesh/mesh_proto.h"
 #include <cstdint>
+#include <array>
+#include <map>
 #include <mutex>
 #include <string>
 #include <vector>
@@ -37,6 +39,8 @@ struct MeshProto::State {
     mutable std::mutex m;
     std::vector<MeshtasticChannel> mt;
     std::vector<MeshCoreChannel> mc;
+    std::map<uint32_t, std::array<uint8_t, 32>> mtPub;   // NodeInfo public keys
+    std::vector<std::array<uint8_t, 32>> mcPub;          // advert public keys
 };
 
 std::string meshFmt(const char* fmt, ...) __attribute__((format(printf, 1, 2)));

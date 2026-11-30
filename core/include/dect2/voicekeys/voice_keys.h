@@ -22,7 +22,7 @@
 namespace dect2 {
 namespace voicekeys {
 
-enum class Protocol : uint8_t { Any = 0, Dmr, P25, Nxdn, Dpmr, Zigbee, ZWave, WiSun, WMBus, LoRaWAN, EspNow, Thread };
+enum class Protocol : uint8_t { Any = 0, Dmr, P25, Nxdn, Dpmr, Zigbee, ZWave, WiSun, WMBus, LoRaWAN, EspNow, Thread, Meshtastic, MeshCore };
 const char* protocolName(Protocol p);
 bool protocolFromName(const std::string& s, Protocol& p);
 
@@ -35,6 +35,7 @@ enum class Algorithm : uint8_t {
     Aes256Ofb,   // AES-256 in OFB (P25 AES; DMR/NXDN AES-256)
     Scrambler,   // 15-bit LFSR scrambler seeded by the key (NXDN and dPMR scramblers)
     HyteraBp,    // Hytera Basic Privacy: 40 / 128 / 256 bit repeating key stream over the 49 vocoder bits (DMR, hytera.h). Not an ETSI standard
+    MeshPrivKey, // the user's OWN mesh node private key (Meshtastic X25519, 32 bytes; MeshCore Ed25519: 64 byte private key or 32 byte seed): direct messages to that node only (mesh_dm.h)
     HyteraEnhanced, // Hytera Enhanced Privacy: 40-bit RC4 key plus the 40-bit message indicator (DMR, hytera.h). Not an ETSI standard
 };
 const char* algorithmName(Algorithm a);

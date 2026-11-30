@@ -16,7 +16,7 @@ const char* protocolName(Protocol p) {
     switch (p) { case Protocol::Dmr: return "DMR"; case Protocol::P25: return "P25"; case Protocol::Nxdn: return "NXDN";
                  case Protocol::Dpmr: return "dPMR"; case Protocol::Zigbee: return "Zigbee"; case Protocol::ZWave: return "Z-Wave";
                  case Protocol::WiSun: return "Wi-SUN"; case Protocol::WMBus: return "wM-Bus"; case Protocol::LoRaWAN: return "LoRaWAN";
-                 case Protocol::EspNow: return "ESP-NOW"; case Protocol::Thread: return "Thread"; default: return "any"; }
+                 case Protocol::EspNow: return "ESP-NOW"; case Protocol::Thread: return "Thread"; case Protocol::Meshtastic: return "Meshtastic"; case Protocol::MeshCore: return "MeshCore"; default: return "any"; }
 }
 bool protocolFromName(const std::string& s, Protocol& p) {
     std::string t; for (char c : s) t += (char)std::tolower((unsigned char)c);
@@ -28,6 +28,8 @@ bool protocolFromName(const std::string& s, Protocol& p) {
     if (t == "lorawan") { p = Protocol::LoRaWAN; return true; }
     if (t == "esp-now" || t == "espnow") { p = Protocol::EspNow; return true; }
     if (t == "thread") { p = Protocol::Thread; return true; }
+    if (t == "meshtastic") { p = Protocol::Meshtastic; return true; }
+    if (t == "meshcore") { p = Protocol::MeshCore; return true; }
     if (t == "dmr") { p = Protocol::Dmr; return true; }
     if (t == "p25") { p = Protocol::P25; return true; }
     if (t == "nxdn") { p = Protocol::Nxdn; return true; }
@@ -39,7 +41,7 @@ const char* algorithmName(Algorithm a) {
     switch (a) { case Algorithm::Rc4: return "RC4"; case Algorithm::DesOfb: return "DES-OFB";
                  case Algorithm::Aes128Ofb: return "AES-128-OFB"; case Algorithm::Aes256Ofb: return "AES-256-OFB";
                  case Algorithm::Scrambler: return "scrambler"; case Algorithm::HyteraBp: return "Hytera-BP";
-                 case Algorithm::HyteraEnhanced: return "Hytera-Enhanced"; default: return "none"; }
+                 case Algorithm::HyteraEnhanced: return "Hytera-Enhanced"; case Algorithm::MeshPrivKey: return "mesh-private-key"; default: return "none"; }
 }
 bool algorithmFromName(const std::string& s, Algorithm& a) {
     std::string t; for (char c : s) if (!std::isspace((unsigned char)c)) t += (char)std::tolower((unsigned char)c);
@@ -50,6 +52,7 @@ bool algorithmFromName(const std::string& s, Algorithm& a) {
     if (t == "scrambler" || t == "lfsr") { a = Algorithm::Scrambler; return true; }
     if (t == "hytera-bp" || t == "hyterabp" || t == "hbp" || t == "hytera") { a = Algorithm::HyteraBp; return true; }
     if (t == "hytera-enhanced" || t == "hytera-ep" || t == "hyteraenhanced" || t == "hep") { a = Algorithm::HyteraEnhanced; return true; }
+    if (t == "mesh-private-key" || t == "meshkey") { a = Algorithm::MeshPrivKey; return true; }
     if (t == "none" || t.empty()) { a = Algorithm::None; return true; }
     return false;
 }
@@ -90,6 +93,8 @@ std::string parseKeyHex(Algorithm a, const std::string& hex, std::vector<uint8_t
     }
     if (a == Algorithm::HyteraBp && !(out.size() == 5 || out.size() == 16 || out.size() == 32))
         return "Hytera-BP needs 5, 16 or 32 key bytes (10, 32 or 64 hex digits), got " + std::to_string(out.size());
+    if (a == Algorithm::MeshPrivKey && !(out.size() == 32 || out.size() == 64))
+        return "a mesh node private key is 32 bytes (64 hex digits) or, MeshCore, 64 bytes (128 hex digits), got " + std::to_string(out.size());
     if (a == Algorithm::Scrambler && out.size() == 2 && (out[0] & 0x80)) {
         // the seed is 15 bits; the top bit must be clear
         return "the scrambler seed is 15 bits: the first hex digit must be 0-7";

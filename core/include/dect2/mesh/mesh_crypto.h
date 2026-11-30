@@ -62,6 +62,9 @@ void ed25519SignPrivate(const uint8_t prv[64], const uint8_t pub[32], const uint
 // then X25519 with the private key's first half. The ladder does not branch on the key; the signing above is variable-time.
 void ed25519KeyExchange(uint8_t shared[32], const uint8_t otherPub[32], const uint8_t prv[64]);
 
+// X25519 (RFC 7748): out = scalar * u (scalar clamped here). Meshtastic 2.5+ direct messages use it (mesh_dm.h).
+void x25519(uint8_t out[32], const uint8_t scalar[32], const uint8_t u[32]);
+
 // text helpers
 bool base64Decode(const std::string& s, std::vector<uint8_t>& out);   // standard alphabet, padding optional, spaces ignored
 std::string base64Encode(const uint8_t* p, size_t n);
