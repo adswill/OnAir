@@ -99,6 +99,7 @@ struct HfdigSstv::Impl {
         uint64_t id = 0;
         int64_t t0 = 0;
         bool manual = false;                 // started by hand (or re-decoded): the first sync pulse is searched over a whole line, no VIS
+        std::vector<double> offs;            // no VIS: the tuning offsets of the first sync pulses (median until 8 lines are in)
         double adjSlant = 0, adjOff = 0;     // the user's slant (ppm) and horizontal shift (samples) on top of the measured line times
     } rx;
     bool active = false;
@@ -323,7 +324,8 @@ struct HfdigSstv::Impl {
                 const double s = lineStart(rx.detect) + sp.syncOffMs * 8 * r + (wide ? hw : 0);
                 if (now >= s + hw + sp.info.syncMs * 8 + 4) { detectSync(rx.detect, s, hw); rx.detect++; if (!active) return; continue; }
             }
-            if (rx.extract < rx.detect && rx.extract < sp.totalLines && !(rx.manual && rx.nFit == 0)) {
+            const bool hold = rx.manual && (rx.nFit == 0 || (!rx.vis && rx.nFit < 8));   // by hand: no line is cut before the offset is known
+            if (rx.extract < rx.detect && rx.extract < sp.totalLines && !hold) {
                 if (now >= lineStart(rx.extract) + rx.periodS * r + 8) {
                     extractLine(rx.extract);
                     rx.extract++;
@@ -374,7 +376,11 @@ struct HfdigSstv::Impl {
         }
         rx.missed = 0;
         measureNoise(tb, W);
-        if (!rx.vis) rx.off = rx.nFit == 0 ? mv - 1200 - 12 : 0.9 * rx.off + 0.1 * (mv - 1200 - 12);   // no leader to measure: the sync pulse (its mean sits about 12 Hz high, the filter blurs its edges)
+        if (!rx.vis) {   // no leader to measure: the sync pulse (its mean sits about 12 Hz high, the filter blurs its edges); one pulse alone can be off, so the median of the first 8
+            rx.offs.push_back(mv - 1200 - 12);
+            if (rx.nFit < 8) { std::vector<double> q(rx.offs); std::nth_element(q.begin(), q.begin() + q.size() / 2, q.end()); rx.off = q[q.size() / 2]; }
+            else rx.off = 0.9 * rx.off + 0.1 * (mv - 1200 - 12);
+        }
         const double cc = cm - rx.c0;
         rx.nFit++; rx.sk += k; rx.sc += cc; rx.skk += (double)k * k; rx.skc += k * cc;
         const double nn = rx.nFit;

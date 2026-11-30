@@ -39,7 +39,6 @@ int main() {
             std::vector<uint8_t> ref; sstvTestPicture(t.image->width, t.image->height, ref);
             double s = 0; for (size_t i = 0; i < ref.size() && i < t.image->rgb.size(); i++) s += std::abs((int)ref[i] - (int)t.image->rgb[i]);
             CHECK(s / ref.size() < 12, "manual start: picture error %.1f", s / ref.size());
-            printf("sstv diag offsetHz %.1f slantPpm %.1f\n", t.offsetHz, t.slantPpm);
         }
         // 2. slant and shift: a +12 px shift moves the content right by 12 px; a slant moves lower rows more
         if (t.image) {
