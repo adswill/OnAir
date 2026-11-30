@@ -42,7 +42,6 @@ MHz	MHz
 Mic level	Nivel del micrófono
 Microphone	Micrófono
 Mode	Modo
-No Red Pitaya answered on this computer's networks (is its SDR transceiver app running?): type its address.	Ninguna Red Pitaya respondió en las redes de este equipo (¿está en marcha su app de transceptor SDR?): escribe su dirección.
 Path	Ruta
 QO-100 path	Ruta QO-100
 Radio ID	ID de radio
@@ -704,7 +703,6 @@ NB-IoT, band scan	NB-IoT, barrido de banda
 NCDXF/IARU, Long Dashes, single letters	NCDXF/IARU, rayas largas, letras sueltas
 Network	Red
 Network radio: %llu samples lost (underruns)	Radio de red: %llu muestras perdidas (subdesbordamientos)
-No Hermes Lite 2 answered on this computer's networks: type its address.	Ningún Hermes Lite 2 respondió en las redes de este ordenador: escribe su dirección.
 No radio found	No se encontró ninguna radio
 No sound output	Sin salida de sonido
 North America	Norteamérica

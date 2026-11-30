@@ -42,7 +42,6 @@ MHz	MHz
 Mic level	Mikrofon szintje
 Microphone	Mikrofon
 Mode	Üzemmód
-No Red Pitaya answered on this computer's networks (is its SDR transceiver app running?): type its address.	Egyetlen Red Pitaya sem válaszolt a számítógép hálózatain (fut az SDR transceiver alkalmazása?): írd be a címét.
 Path	Útvonal
 QO-100 path	QO-100 útvonal
 Radio ID	Rádióazonosító
@@ -690,7 +689,6 @@ NB-IoT, band scan	NB-IoT, sávkeresés
 NCDXF/IARU, Long Dashes, single letters	NCDXF/IARU, hosszú vonások, egyes betűk
 Network	Hálózat
 Network radio: %llu samples lost (underruns)	Hálózati rádió: %llu minta elveszett (alulcsordulás)
-No Hermes Lite 2 answered on this computer's networks: type its address.	Egyetlen Hermes Lite 2 sem válaszolt a számítógép hálózatain: adja meg a címét.
 No radio found	Nem található rádió
 No sound output	Nincs hangkimenet
 North America	Észak-Amerika

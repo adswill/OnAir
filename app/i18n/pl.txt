@@ -697,7 +697,6 @@ NB-IoT, band scan	NB-IoT, skan pasma
 NCDXF/IARU, Long Dashes, single letters	NCDXF/IARU, długie kreski, pojedyncze litery
 Network	Sieć
 Network radio: %llu samples lost (underruns)	Radio sieciowe: utracono %llu próbek (niedobory)
-No Hermes Lite 2 answered on this computer's networks: type its address.	Żaden Hermes Lite 2 nie odpowiedział w sieciach tego komputera: wpisz jego adres.
 No radio found	Nie znaleziono radia
 No sound output	Brak wyjścia dźwięku
 North America	Ameryka Północna
@@ -909,7 +908,6 @@ Last hour	Ostatnia godzina
 Longest range: %.0f %s at %.0f deg (%llu reports)	Największy zasięg: %.0f %s przy %.0f st. (raportów: %llu)
 Look for Red Pitaya boards on this computer's networks again	Wyszukaj ponownie płytki Red Pitaya w sieciach tego komputera
 MHz	MHz
-No Red Pitaya answered on this computer's networks (is its SDR transceiver app running?): type its address.	Żadna Red Pitaya nie odpowiedziała w sieciach tego komputera (czy działa jej aplikacja SDR transceiver?): wpisz jej adres.
 Nothing heard yet: the plot fills in as positions arrive.	Jeszcze nic nie usłyszano: wykres zapełnia się w miarę napływania pozycji.
 Pass of %s in %d:%02d (max %.0f deg): the receiver starts by itself	Przelot %s za %d:%02d (maks. %.0f st.): odbiornik uruchomi się sam
 Plug the radio into a USB 3 port directly on the computer, not through a USB 2 hub.	Podłącz radio do portu USB 3 bezpośrednio w komputerze, nie przez hub USB 2.

@@ -43,7 +43,6 @@ MHz	MHz
 Mic level	Mikrofon seviyesi
 Microphone	Mikrofon
 Mode	Kip
-No Red Pitaya answered on this computer's networks (is its SDR transceiver app running?): type its address.	Bu bilgisayarın ağlarında hiçbir Red Pitaya yanıt vermedi (SDR alıcı-verici uygulaması çalışıyor mu?): adresini yazın.
 Path	Yol
 QO-100 path	QO-100 yolu
 Radio ID	Telsiz kimliği
@@ -705,7 +704,6 @@ NB-IoT, band scan	NB-IoT, bant taraması
 NCDXF/IARU, Long Dashes, single letters	NCDXF/IARU, Uzun Çizgiler, tek harfler
 Network	Ağ
 Network radio: %llu samples lost (underruns)	Ağ telsizi: %llu örnek kayboldu (besleme yetişmedi)
-No Hermes Lite 2 answered on this computer's networks: type its address.	Bu bilgisayarın ağlarında hiçbir Hermes Lite 2 yanıt vermedi: adresini yazın.
 No radio found	Telsiz bulunamadı
 No sound output	Ses çıkışı yok
 North America	Kuzey Amerika

@@ -680,7 +680,6 @@ NB-IoT, band scan	NB-IoT, сканирование диапазонов
 NCDXF/IARU, Long Dashes, single letters	NCDXF/IARU, длинные тире, одиночные буквы
 Network	Сеть
 Network radio: %llu samples lost (underruns)	Сетевое радио: потеряно отсчётов: %llu (underrun)
-No Hermes Lite 2 answered on this computer's networks: type its address.	Ни один Hermes Lite 2 не ответил в сетях этого компьютера: введите его адрес.
 No radio found	Радио не найдено
 No sound output	Нет вывода звука
 North America	Северная Америка
@@ -876,7 +875,6 @@ FM	FM
 Dark	Тёмная
 High contrast (black, white, yellow)	Высокий контраст (чёрный, белый, жёлтый)
 Look for Red Pitaya boards on this computer's networks again	Снова искать платы Red Pitaya в сетях этого компьютера
-No Red Pitaya answered on this computer's networks (is its SDR transceiver app running?): type its address.	Ни одна Red Pitaya не ответила в сетях этого компьютера (запущено ли её SDR-приложение трансивера?): введите её адрес.
 searching for Red Pitaya boards…	поиск плат Red Pitaya…
 All time	За всё время
 Automatic update	Автоматическое обновление

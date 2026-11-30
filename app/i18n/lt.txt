@@ -42,7 +42,6 @@ MHz	MHz
 Mic level	Mikrofono lygis
 Microphone	Mikrofonas
 Mode	Režimas
-No Red Pitaya answered on this computer's networks (is its SDR transceiver app running?): type its address.	Šio kompiuterio tinkluose neatsakė joks Red Pitaya (ar paleista jo SDR transceiver programa?): įveskite jo adresą.
 Path	Kelias
 QO-100 path	QO-100 kelias
 Radio ID	Radijo ID
@@ -704,7 +703,6 @@ NB-IoT, band scan	NB-IoT, juostos skenavimas
 NCDXF/IARU, Long Dashes, single letters	NCDXF/IARU, ilgi brūkšniai, pavienės raidės
 Network	Tinklas
 Network radio: %llu samples lost (underruns)	Tinklo radijas: prarasta %llu imčių (trūkumas)
-No Hermes Lite 2 answered on this computer's networks: type its address.	Šio kompiuterio tinkluose neatsiliepė joks Hermes Lite 2: įveskite jo adresą.
 No radio found	Radijas nerastas
 No sound output	Nėra garso išvesties
 North America	Šiaurės Amerika

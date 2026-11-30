@@ -107,7 +107,6 @@ Mic level
 Microphone
 Morse identification, up to four letters.
 NAVTEX sends the text (ZCZC / NNNN are added when missing). DSC (when that service is selected) uses the MMSI.
-No Red Pitaya answered on this computer's networks (is its SDR transceiver app running?): type its address.
 No group
 No identifier to look up
 No memories yet. Tune to a frequency you want to keep and press Store current; or import a list.

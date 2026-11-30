@@ -40,7 +40,6 @@ MHz	MHz
 Mic level	麦克风电平
 Microphone	麦克风
 Mode	模式
-No Red Pitaya answered on this computer's networks (is its SDR transceiver app running?): type its address.	本机网络上没有 Red Pitaya 应答（其 SDR 收发器应用是否在运行？）：请输入其地址。
 Path	路径
 QO-100 path	QO-100 路径
 Radio ID	无线电 ID
@@ -687,7 +686,6 @@ NB-IoT, band scan	NB-IoT，频段扫描
 NCDXF/IARU, Long Dashes, single letters	NCDXF/IARU，长划，单个字母
 Network	网络
 Network radio: %llu samples lost (underruns)	网络电台：丢失 %llu 个采样（数据不足）
-No Hermes Lite 2 answered on this computer's networks: type its address.	此电脑的网络上没有 Hermes Lite 2 响应：请输入其地址。
 No radio found	未找到电台
 No sound output	没有声音输出
 North America	北美
