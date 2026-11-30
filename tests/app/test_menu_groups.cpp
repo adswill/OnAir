@@ -89,7 +89,7 @@ int main() {
     for (const char* l : kRemoved) CHECK(seen[l] == 0, "\"%s\" was removed in 4.9 but is still in the table", l);
     { int nm = 0; const MovedItem* mv = movedItems(nm);
       for (const char* l : kRemoved) { int c = 0; for (int i = 0; i < nm; i++) if (!strcmp(mv[i].was, l)) { c++; CHECK(!strncmp(mv[i].label, "Moved: use ", 11), "%s: stub text", l); } CHECK(c == 1, "\"%s\" has %d Moved stubs (want 1)", l, c); }
-      for (int i = 0; i < nm; i++) CHECK(mv[i].sub >= 0 && mv[i].sub < kNumSubMenus && subMenu(mv[i].sub).menu == mv[i].menu, "stub %d: submenu does not belong to its menu", i); }
+      for (int i = 0; i < nm; i++) CHECK(mv[i].sub == kTopLevel || (mv[i].sub >= 0 && mv[i].sub < kNumSubMenus && subMenu(mv[i].sub).menu == mv[i].menu), "stub %d: submenu does not belong to its menu", i); }
     { int more = -1; for (int s = 0; s < kNumSubMenus; s++) if (!strcmp(subMenu(s).title, "More tools")) more = s;
       CHECK(more >= 0, "More tools submenu missing");
       for (const char* l : {"Insights", "Signal Lab...", "Protocol lab...", "Passive radar", "Interference hunter", "nRF24 / ESP32 radio...", "Digital video generator...", "LAN swarm..."}) {
@@ -98,13 +98,14 @@ int main() {
     CHECK(seen["Plugin store..."] == 1, "Plugin store entry missing");
     CHECK(seen["Record on decode..."] == 1, "Record on decode entry missing");
     CHECK(seen["Shared channel list"] == 1, "Shared channel list entry missing");
-    CHECK(n == (int)(sizeof kOld / sizeof kOld[0]) + 3, "table has %d items, the old menu %d (without the 4 removed) + Plugin store + Record on decode + Shared channel list", n, (int)(sizeof kOld / sizeof kOld[0]));
-    CHECK(n == 48, "48 entries (52 minus the 4 removed), got %d", n);
+    CHECK(seen["Signal check"] == 1, "Signal check entry missing (Analyse, top level)");
+    CHECK(n == (int)(sizeof kOld / sizeof kOld[0]) + 4, "table has %d items, the old menu %d (without the 4 removed) + Plugin store + Record on decode + Shared channel list + Signal check", n, (int)(sizeof kOld / sizeof kOld[0]));
+    CHECK(n == 49, "49 entries (52 minus the 4 removed, plus Signal check), got %d", n);
     // the Simple layout reaches items by id (toolById): the ones it uses must still exist
     for (Tool t : {Tool::Frequencies, Tool::Messages, Tool::Transcripts, Tool::Map, Tool::Heard, Tool::Recordings, Tool::Scheduler, Tool::Backup})
         CHECK(ids.count((int)t) == 1, "Simple layout tool id %d missing", (int)t);
     // entries per menu, and no menu over the limit
-    const int want[kNumMenus] = {9, 15, 14, 4, 6};   // Receive, Decode, Analyse, Server (the new feeds), Advanced
+    const int want[kNumMenus] = {9, 15, 14, 4, 7};   // Receive, Decode, Analyse (+ Signal check), Server (the new feeds), Advanced (+ Calibrate frequency, moved from Analyse)
     for (int m = 0; m < kNumMenus; m++) {
         CHECK(perMenu[m] == want[m], "menu %s has %d entries, want %d", menuTitle((Menu)m), perMenu[m], want[m]);
         CHECK(perMenu[m] <= kMaxMenuEntries && kMaxMenuEntries == 16, "menu %s has %d entries: no menu over 16", menuTitle((Menu)m), perMenu[m]);
@@ -117,7 +118,7 @@ int main() {
         CHECK(*subMenu(s).title, "submenu %d has no title", s);
         CHECK(perSub[s] >= 2 && perSub[s] <= 9, "submenu %d (%s) has %d items", s, subMenu(s).title, perSub[s]);
     }
-    CHECK(perSub[0] == 3 && perSub[1] == 2 && perSub[2] == 3 && perSub[3] == 6 && perSub[4] == 2 && perSub[5] == 3 && perSub[6] == 4 && perSub[7] == 2 && perSub[8] == 8, "submenu item counts");
+    CHECK(perSub[0] == 3 && perSub[1] == 2 && perSub[2] == 3 && perSub[3] == 6 && perSub[4] == 3 && perSub[5] == 4 && perSub[6] == 2 && perSub[7] == 8, "submenu item counts");
     CHECK(matchesQuery("Interference hunter", "HUNT") && matchesQuery("Map", "") && !matchesQuery("Map", "zzz"), "search");
     // Alt accelerators: one letter per top-level menu, no two the same, anything else opens nothing
     CHECK(menuForAccelerator('f') == TopMenu::File && menuForAccelerator('F') == TopMenu::File, "Alt+F opens File");
