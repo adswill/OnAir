@@ -64,6 +64,7 @@ public:
     void setAudioFocus(int standardMode, int carrierId);
     // Yaesu Fusion: the user's codec plug-in for every carrier receiver (each needs its own decoder state, so a factory; new carriers too)
     void setFusionCodecFactory(std::function<std::unique_ptr<codec::SpeechCodec>()> f);
+    void setHdrProgram(int p);                               // HD Radio Whole span: the program (0 = HD1) every carrier receiver plays, new ones too
     void setVolume(float v);                                // the sound level of the carrier that plays (all carrier receivers, new ones too)
     // The radio's centre frequency: carriers still inside the span after a retune keep running; those that have gone keep their absolute
     // frequency in the logs (any thread)

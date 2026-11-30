@@ -198,7 +198,8 @@ void tick(App& a) {
     {   // the sound follows the volume, the mute and the program selected on the right (HD1 .. HD4 ...); cheap atomics, so every frame
         dect2::HdrReceiver& r = a.engine.hdr();
         const HdrProgram* sp = selected(a.rx.hdr);
-        r.setVolume(a.volume); r.setMuted(a.muted); r.setProgram(sp ? sp->number : S.sel);
+        r.setVolume(a.volume); r.setMuted(a.muted); const int prog = sp ? sp->number : S.sel;
+        r.setProgram(prog); a.engine.setWideHdrProgram(prog);   // the single receiver and, in Whole span, every carrier receiver
     }
     if (!a.engine.running()) {   // forget the pictures of the last session
         for (auto& kv : S.pics) delete kv.second.img;

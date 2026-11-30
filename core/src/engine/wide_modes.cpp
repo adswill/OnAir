@@ -29,6 +29,7 @@
 #include "dect2/ale/ale_rx.h"
 #include "dect2/hdr/hdr_find.h"
 #include "dect2/hdr/hdr_rx.h"
+#include <type_traits>
 #include "dect2/ale/ale_tel.h"
 #include "dect2/drm/drm_find.h"
 #include "dect2/drm/drm_rx.h"
@@ -151,6 +152,7 @@ struct WideModes::Impl {
     int pagerProtos = 3, pagerBauds = 7; bool pagerSelcall = false;   // the single receiver's settings, copied to every carrier's receiver (setPagerOptions)
     bool muted = false;
     float volume = 1.f;
+    int hdrProgram = 0;                 // setHdrProgram: the HD Radio program (0 = HD1) every carrier receiver plays
     int sel = 0;
     WideTuning tuning = [] { WideTuning t; t.cpuBudget = 0; return t; }();   // no CPU limit until the engine sets one (tests run faster than real time)
     double centerHz = 0;
@@ -170,7 +172,7 @@ struct WideModes::Impl {
         WideOps<Rx, Tel> o;
         o.outRate = outRate; o.occupiedHz = 60000; o.preRollSec = kPreRoll;
         o.log = [this](const std::string& line) { if (log) log(line); };
-        o.setup = [this](Rx& r) { commonSetup(r, log); r.setVolume(volume); };
+        o.setup = [this](Rx& r) { commonSetup(r, log); r.setVolume(volume); if constexpr (std::is_same_v<Rx, HdrReceiver>) r.setProgram(hdrProgram); };
         o.audio = [](Rx& r, bool play) { audioSwitch(r, play); };
         o.clear = [](Rx& r) { clearIf(r, 0); };
         return o;
@@ -581,6 +583,11 @@ void WideModes::setVolume(float v) {
     p_->fusion->forEach([v](FusionReceiver& r) { r.setVolume(v); });
     p_->drm->forEach([v](DrmReceiver& r) { r.setVolume(v); });
     p_->hdr->forEach([v](HdrReceiver& r) { r.setVolume(v); });
+}
+
+void WideModes::setHdrProgram(int p) {
+    p_->hdrProgram = p;
+    p_->hdr->forEach([p](HdrReceiver& r) { r.setProgram(p); });
 }
 
 void WideModes::setCenterHz(double hz) {
