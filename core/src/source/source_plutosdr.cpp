@@ -8,6 +8,7 @@
 #include "dect2/source/pluto_ports.h"
 #include "dect2/df/source.h"
 #include "native_common.h"
+#include "dect2/source/atten_map.h"
 #include <cerrno>
 #include <functional>
 #include <map>
@@ -469,7 +470,7 @@ protected:
             char v[64] = {0};
             if (iio().channel_attr_read && iio().channel_attr_read(rxCh_, "hardwaregain_available", v, sizeof v - 1) > 0) rangeIn(v, gmin, gmax);
         }
-        const double g = std::min(gmax, std::max(std::max(0.0, gmin), s.gainDb));
+        const double g = atten::plutoGainDb(s.gainDb, std::max(gmin, atten::minDb(atten::Radio::Pluto)), gmax);   // below 0 dB: the AD9361's lowest manual gain
         if (gainMode_ != "manual" && !gainMode_.empty()) return true;   // the radio's AGC sets the gain (hardwaregain is for manual mode only)
         if (dual_ && rxCh2_) {   // the second input has its own gain: "RX2 gain" (a negative value: the same as the first input, #398)
             const double g2r = radioNumber(s, "gain2", -1);
@@ -810,7 +811,7 @@ DeviceInfo plutoEntry(const std::string& uri, const std::string& desc, bool prob
     d.maxRateHz = 61.44e6; d.minRateHz = kFirMinRate;   // 2.048 Msps through the optional RX-only FIR, otherwise at least 2.1 Msps in hardware
     d.pickMinRateHz = 0.52e6;   // the sample-rate list goes lower (#367): a rate the converter cannot run becomes 2.1 Msps and the receiver resamples
     d.steadyRateHz = plutoLinkRate(uri);
-    d.gainMinDb = 0; d.gainMaxDb = 73;
+    d.gainMinDb = atten::minDb(atten::Radio::Pluto); d.gainMaxDb = 73;
     d.minFreqHz = 70e6; d.maxFreqHz = 6e9;
     d.canTransmit = true;   // PlutoTx (the AD9361 transmits; not tested on a radio)
     d.txFullDuplex = true;  // native RX/TX share their context and clock; incompatible configurations are refused at open

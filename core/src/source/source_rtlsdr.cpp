@@ -3,6 +3,7 @@
 
 // Native driver for the RTL-SDR: the radio's own library is loaded at run time when it is installed. See native_common.h.
 #include "native_common.h"
+#include "dect2/source/atten_map.h"
 #include "dect2/common/diag.h"
 #include "dect2/engine/mode_tuning.h"
 #include "dect2/common/platform.h"
@@ -531,6 +532,7 @@ void listRtl(std::vector<DeviceInfo>& out) {
         d.maxRateHz = kDxpMaxRate; d.minRateHz = 0.9e6;
         d.rateRanges = {{0.225001e6, 0.3e6}, {0.900001e6, kDxpMaxRate}};   // librtlsdr refuses 0.3 to 0.9 Msps (and above 3.2); the dongles (NESDR SMArt v5 ...) are sold for up to 3.2 Msps, some drop samples above 2.56 (the automatic rate stays at or below 2.56)
         d.gainMinDb = 0; d.gainMaxDb = 49.6;
+        d.gainNote = atten::note(atten::Radio::RtlSdr);   // the slider stops at the tuner's lowest gain
         int tuner = -1;
         const std::string key = d.nativeArgs + "/" + label + "/" + d.serial;
         {

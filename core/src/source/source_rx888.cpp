@@ -17,6 +17,7 @@
 // - The firmware starts the sample stream with STARTFX3 after the host has queued its bulk transfers, and stops it with STOPFX3.
 #include "dect2/common/thread_name.h"
 #include "native_common.h"
+#include "dect2/source/atten_map.h"
 #include "native_realddc.h"
 #include "rx888_usb.h"
 #include <cstring>
@@ -368,8 +369,9 @@ double rx888HfIfGainDb(int index) {
 
 Rx888Gains rx888Gains(double slider, double hfAtt) {
     Rx888Gains g;
-    slider = std::clamp(slider, 0.0, kRx888GainMaxDb);
-    g.dat31 = (int)std::clamp(std::lround(hfAtt * 2), 0L, 63L);
+    const double sliderIn = slider;
+    slider = std::clamp(atten::rx888IfSliderDb(slider), 0.0, kRx888GainMaxDb);
+    g.dat31 = (int)std::clamp(std::lround(atten::rx888AttDb(sliderIn, hfAtt) * 2), 0L, 63L);   // below 0 dB the slider adds the attenuator
     // HF: the attenuator is a setting of its own; the slider is the AD8340 IF gain, from its lowest step upwards
     double best = 1e9;
     const double target = rx888HfIfGainDb(0) + slider;
@@ -978,7 +980,8 @@ void listRx888(std::vector<DeviceInfo>& out) {
         d.name += " — Zadig WinUSB 00F3+00F1, replug USB";
 #endif
         d.minRateHz = kRx888MinOutHz; d.maxRateHz = kRx888MaxOutHz;   // any rate in between (and custom ones above, up to the 140 MHz clock): the clock is divided by a whole number, never below what is asked
-        d.gainMinDb = 0; d.gainMaxDb = kRx888GainMaxDb;
+        d.gainMinDb = atten::minDb(atten::Radio::Rx888); d.gainMaxDb = kRx888GainMaxDb;
+        d.gainNote = "Below 0 dB the HF attenuator (up to 31.5 dB) takes over; the Attenuator setting is the least it uses";
         d.minFreqHz = kHfMinHz; d.maxFreqHz = kVhfMaxHz;
         d.hasBiasTee = true;
         d.settings = rx888Settings();
