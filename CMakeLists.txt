@@ -1607,6 +1607,9 @@ if(DECT2_BUILD_TESTS)
   pkg_get_variable(AVSPLUS_STOCK_FFMPEG_LIBDIR libavcodec libdir)   # the stock FFmpeg folder the loader tests (AVS+, AC-3) open; on CI a missing folder fails the test
   if(DECT2_FFMPEG_PREFIX)
     set(AVSPLUS_STOCK_FFMPEG_LIBDIR "${DECT2_FFMPEG_PREFIX}/lib")
+  elseif(WIN32 AND AVSPLUS_STOCK_FFMPEG_LIBDIR)
+    # MSYS2: the FFmpeg DLLs sit in ../bin; ../lib holds only the import libraries (.dll.a), which the loader cannot open
+    get_filename_component(AVSPLUS_STOCK_FFMPEG_LIBDIR "${AVSPLUS_STOCK_FFMPEG_LIBDIR}/../bin" ABSOLUTE)
   endif()
   add_test(NAME avsplus COMMAND test_avsplus "${AVSPLUS_STOCK_FFMPEG_LIBDIR}")
   add_executable(test_ts_record tests/tv/test_ts_record.cpp)

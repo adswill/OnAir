@@ -151,7 +151,7 @@ int main(int argc, char** argv) {
         int linked = 0;
         for (auto& e : fs::directory_iterator(stock, ec)) {
             const std::string n = e.path().filename().string();
-            if (n.rfind("libav", 0) == 0 || n.rfind("libsw", 0) == 0 || n.rfind("avcodec", 0) == 0 || n.rfind("avutil", 0) == 0) { fs::create_symlink(fs::absolute(e.path()), hot / n, ec); if (!ec) linked++; }
+            if (n.rfind("libav", 0) == 0 || n.rfind("libsw", 0) == 0 || n.rfind("avcodec", 0) == 0 || n.rfind("avutil", 0) == 0) { fs::create_symlink(fs::absolute(e.path()), hot / n, ec); if (ec) { ec.clear(); fs::copy_file(e.path(), hot / n, fs::copy_options::overwrite_existing, ec); } if (!ec) linked++; }   // Windows without the symlink privilege: copy
         }
         CHECK(linked > 0, "nothing to link from %s", stock.string().c_str());
         CHECK(!avsPlusPoll(3600), "the folder was not looked at again before the interval ran out");
