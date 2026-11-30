@@ -15,6 +15,8 @@
 #include <string>
 #include <vector>
 
+#include "dect2/avroad/avroad_proto.h"
+
 namespace dect2::avroad {
 
 using dect2::math::kPi;
@@ -22,7 +24,7 @@ using dect2::math::kPi;
 // What a decoder reports to the receiver
 struct Sink {
     virtual ~Sink() = default;
-    virtual void row(const char* kind, const std::string& id, const std::string& text, float levelDb, const double* latLon = nullptr) = 0;
+    virtual void row(const char* kind, const std::string& id, const std::string& text, float levelDb, const double* latLon = nullptr, const Motion& mo = Motion()) = 0;
     virtual void good(float snrDb = 0, double cfoHz = 0) = 0;
     virtual void bad() = 0;
     virtual void energy() = 0;               // something is on the channel

@@ -6,6 +6,7 @@
 #include "dect2/avroad/avroad_rx.h"
 #include "dect2/avroad/avroad_tel.h"
 #include "dect2/avroad/avroad_vehicles.h"
+#include "dect2/avroad/avroad_proto.h"
 #include "../adsb/adsb_map.h"
 #include <cstdio>
 #include <string>
@@ -24,7 +25,7 @@ adsbmap::View gVehicleView;
 void vehicleMap(const AvRoadTelemetry& t) {
     for (auto it = t.rows.rbegin(); it != t.rows.rend(); ++it) {   // oldest first, so the newest sighting of a station wins
         if (!it->hasPos || (it->kind != "BSM" && it->kind != "CAM")) continue;
-        gVehicles.update({it->id, it->kind, it->lat, it->lon, it->timeSec});
+        gVehicles.update({it->id, it->kind, it->lat, it->lon, it->timeSec, it->speedMs, it->headingDeg, it->stationType});
     }
     gVehicles.prune(t.timeSec);
     const ImVec2 size(ImGui::GetContentRegionAvail().x, 240 * gUi), p0 = ImGui::GetCursorScreenPos();
@@ -39,6 +40,22 @@ void vehicleMap(const AvRoadTelemetry& t) {
         const ImU32 col = (base & 0x00FFFFFF) | ((ImU32)(255.0 * s.alpha) << 24);
         dl->AddCircleFilled(p, 4 * gUi, col);
         if (labels) dl->AddText(ImVec2(p.x + 6 * gUi, p.y - 6 * gUi), col, s.obs->id.c_str());
+    }
+    if (ImGui::IsMouseHoveringRect(p0, ImVec2(p0.x + size.x, p0.y + size.y))) {   // the nearest vehicle under the pointer
+        const ImVec2 mouse = ImGui::GetMousePos();
+        const dect2::avroad::VehicleObs* hit = nullptr; float best = 144 * gUi * gUi;
+        for (const auto& s : shown) {
+            const ImVec2 p = adsbmap::project(s.obs->lat, s.obs->lon);
+            const float d = (p.x - mouse.x) * (p.x - mouse.x) + (p.y - mouse.y) * (p.y - mouse.y);
+            if (d < best) { best = d; hit = s.obs; }
+        }
+        if (hit) {
+            char b[200]; int n = snprintf(b, sizeof b, "%s (%s)", hit->id.c_str(), hit->kind.c_str());
+            if (hit->stationType >= 0) n += snprintf(b + n, sizeof b - n, "\n%s", dect2::avroad::stationTypeName(hit->stationType));
+            if (hit->speedMs >= 0) n += snprintf(b + n, sizeof b - n, "\n%s %.1f m/s", tr("speed"), hit->speedMs);
+            if (hit->headingDeg >= 0) n += snprintf(b + n, sizeof b - n, "\n%s %.0f deg", tr("heading"), hit->headingDeg);
+            ImGui::SetTooltip("%s", b);
+        }
     }
     dl->PopClipRect();
     adsbmap::legend(size.x, tr("%d vehicles"), (int)shown.size());

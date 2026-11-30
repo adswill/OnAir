@@ -16,6 +16,8 @@ struct AvRoadRow {
     bool hasPos = false;
     double lat = 0, lon = 0;
     float levelDb = 0;
+    float speedMs = -1, headingDeg = -1;     // BSM only: speed and heading, -1 when not sent
+    int stationType = -1;                    // CAM only: the ITS station type, -1 when not sent
 };
 
 struct AvRoadTelemetry {
