@@ -4,6 +4,8 @@
 #include "kit.h"
 #include "../ui2_internal.h"
 #include "dial_logic.h"
+#include "warn_queue.h"
+#include <vector>
 #include <unordered_map>
 #include <algorithm>
 #include <cmath>
@@ -279,6 +281,14 @@ void labelValue(const char* label, const char* fmt, ...) {
 }  // namespace kit
 
 namespace kit {
+
+static std::vector<warnq::Line>& warnQueue() { static std::vector<warnq::Line> q; return q; }
+void warnLine(int prio, const char* text) { warnQueue().push_back({prio, text ? text : ""}); }
+void warnFlush() {
+    std::vector<warnq::Line>& q = warnQueue();
+    if (const warnq::Line* l = warnq::pick(q)) statusText(Status::Warn, l->text.c_str());
+    q.clear();
+}
 
 void statusText(Status st, const char* text) {
     const Tokens& k = tokens();
