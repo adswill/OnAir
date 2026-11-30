@@ -40,15 +40,14 @@ static void store() {
 }
 
 static void telemetry() {
-    AprsTelemetryBody b;
-    CHECK(aprsParseTelemetry("123,001,255,000,999,512,10101010", b), "full body parses");
-    CHECK(b.seq == 123 && b.analog[0] == 1 && b.analog[1] == 255 && b.analog[3] == 999 && b.analog[4] == 512, "seq and analog values");
-    CHECK(b.bits == 0xAA, "bits 10101010 = 170, got %d", b.bits);
-    CHECK(aprsParseTelemetry("007,1,,3", b), "short body parses");
-    CHECK(b.seq == 7 && b.analog[0] == 1 && std::isnan(b.analog[1]) && b.analog[2] == 3 && std::isnan(b.analog[3]) && b.bits == -1, "empty field is NaN, no bits");
-    CHECK(aprsParseTelemetry("MIC,1,2,3,4,5,00000000", b) && b.seq == -1 && b.bits == 0, "MIC sequence is not a number");
-    CHECK(aprsParseTelemetry("001,abc,2,3,4,5,1111111x", b) && std::isnan(b.analog[0]) && b.bits == -1, "bad analog and bad bits are left out");
-    CHECK(!aprsParseTelemetry("1,2,3,4,5,6,7,8", b), "more than seven fields is refused");
+    TelemetryFrame f;
+    CHECK(aprsTelemetryParseT("T#123,001,255,000,999,512,10101010", f), "full frame parses");
+    CHECK(f.seq == 123 && f.raw[0] == 1 && f.raw[1] == 255 && f.raw[3] == 999 && f.raw[4] == 512, "seq and raw values");
+    CHECK(f.bits[0] && !f.bits[1] && f.bits[6] && !f.bits[7], "bits 10101010");
+    CHECK(!aprsTelemetryParseT("T#007,1,,3,4,5,00000000", f), "an empty analog field is refused");
+    CHECK(!aprsTelemetryParseT("T#MIC,1,2,3,4,5,00000000", f), "a non-numeric sequence is refused");
+    CHECK(!aprsTelemetryParseT("T#001,abc,2,3,4,5,11111111", f), "a bad analog value is refused");
+    CHECK(!aprsTelemetryParseT("T#1,2,3,4,5,6,7,8", f), "more than seven fields is refused");
 }
 
 int main() {

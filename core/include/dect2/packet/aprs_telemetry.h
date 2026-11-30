@@ -134,6 +134,11 @@ inline bool aprsTelemetryParseT(const std::string& text, TelemetryFrame& out) {
     return true;
 }
 
+// A definitions message (PARM., UNIT., EQNS. or BITS.) into a station's definitions; false when it is none of them or is malformed
+inline bool aprsTelemetryFeedDefs(const std::string& text, TelemetryDefs& defs) {
+    return aprsTelemetryParseParm(text, defs) || aprsTelemetryParseUnit(text, defs) || aprsTelemetryParseEqns(text, defs) || aprsTelemetryParseBits(text, defs);
+}
+
 // Scaled analog values of a frame: value = a*x*x + b*x + c for each channel
 inline std::array<double, 5> aprsTelemetryApply(const TelemetryDefs& defs, const int (&raw)[5]) {
     std::array<double, 5> out{};

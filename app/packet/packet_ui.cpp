@@ -298,6 +298,16 @@ void mapView(App& a, ImVec2 size) {
                 if (!std::isnan(x.rain24hMm)) { snprintf(vb, sizeof vb, "rain 24 h %.1f mm", x.rain24hMm); m += vb; }
                 if (!m.empty()) snprintf(b[n++], 160, "%s", m.c_str());
             }
+            if (v.hasTelFrame) {   // the last T# frame, scaled with the station's definitions: name, value, unit
+                if (n < 10) snprintf(b[n++], 160, "%s  seq %d", tr("telemetry"), v.telFrame.seq);
+                for (int k = 0; k < 5 && n < 10; k++) {
+                    const std::string nm = v.tel.names[k].empty() ? "CH" + std::to_string(k + 1) : v.tel.names[k];
+                    snprintf(b[n++], 160, "%s  %.2f %s", nm.c_str(), v.telScaled[k], v.tel.units[k].c_str());
+                }
+                std::string bits;
+                for (int k = 0; k < 8; k++) bits += v.telFrame.bits[k] ? '1' : '0';
+                if (n < 10) snprintf(b[n++], 160, "bits %s", bits.c_str());
+            }
             if (!v.comment.empty() && n < 10) snprintf(b[n++], 160, "%s", v.comment.c_str());
             float w = 0;
             for (int i = 0; i < n; i++) w = std::max(w, ImGui::CalcTextSize(b[i]).x);

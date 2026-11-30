@@ -3,6 +3,7 @@
 
 // APRS telemetry definitions (aprs_telemetry.h): PARM., UNIT., EQNS., BITS. parsing, the T# frame, and scaling.
 #include "dect2/packet/aprs_telemetry.h"
+#include "dect2/packet/aprs_trend.h"
 #include <cmath>
 #include <cstdio>
 using namespace dect2;
@@ -62,10 +63,33 @@ static void scaling() {
     CHECK(w[0] == 100 && w[1] == 200, "default EQNS is the identity");
 }
 
+// End to end: a station sends its definitions to itself, then a T# frame; the scaled values come out named and in units, and the trend series take them
+static void endToEnd() {
+    TelemetryDefs d;
+    CHECK(aprsTelemetryFeedDefs("PARM.Volt,Temp,Hum,Press,Rain,Door,Fan,Lamp,Alarm", d), "PARM fed");
+    CHECK(aprsTelemetryFeedDefs("UNIT.V,C,%,hPa,mm", d), "UNIT fed");
+    CHECK(aprsTelemetryFeedDefs("EQNS.0,0.1,0,0,1,-40,0,1,0,0,1,0,0,1,0", d), "EQNS fed");
+    CHECK(aprsTelemetryFeedDefs("BITS.10000000,Lab Station", d), "BITS fed");
+    CHECK(!aprsTelemetryFeedDefs("T#042,250,050,120,007,009,10100000", d), "a T# frame is not a definition");
+    TelemetryFrame f;
+    CHECK(aprsTelemetryParseT("T#042,250,050,120,007,009,10100000", f), "T# frame parses");
+    const auto v = aprsTelemetryApply(d, f.raw);
+    CHECK(std::fabs(v[0] - 25) < 1e-9 && std::fabs(v[1] - 10) < 1e-9 && v[2] == 120, "scaled values: volt 25, temp 10, hum 120");
+    CHECK(d.names[0] == "Volt" && d.units[0] == "V" && d.units[1] == "C" && d.bitNames[0] == "Door", "names and units per channel");
+    CHECK(d.project == "Lab Station" && d.bitsSense == "10000000" && f.bits[0] && !f.bits[1], "project title and bits");
+    AprsTrendStore st;
+    aprsTrendAddTelemetry(st, "LY4WX", 100, d, f.raw);
+    CHECK(st.get("LY4WX", "Volt").size() == 1 && std::fabs(st.get("LY4WX", "Volt")[0].value - 25) < 1e-9, "trend series named Volt");
+    TelemetryDefs blank;   // no PARM.: the series are named CH1 to CH5
+    aprsTrendAddTelemetry(st, "LY4WX", 200, blank, f.raw);
+    CHECK(st.get("LY4WX", "CH3").size() == 1 && std::fabs(st.get("LY4WX", "CH3")[0].value - 120) < 1e-9, "an unnamed channel is CH3 in the trend store");
+}
+
 int main() {
     defsParse();
     frameParse();
     scaling();
+    endToEnd();
     printf(fails ? "%d FAILED\n" : "all passed\n", fails);
     return fails ? 1 : 0;
 }
