@@ -5151,3 +5151,603 @@ Fewest channels for 90 percent of the traffic	Mažiausiai kanalų 90 procentų s
 Replay: where every aircraft was a few minutes ago, from the positions received since this window started (up to one hour back, gaps of more than 2 minutes are not bridged).	Atkūrimas: kur kiekvienas orlaivis buvo prieš kelias minutes, pagal padėtis, gautas nuo šio lango pradžios (iki vienos valandos atgal; daugiau nei 2 minučių tarpai nejungiami).
 Flying circles or a holding pattern:	Skraidymas apskritimais ar laikymo ratu:
 turns	posūkiai
+clockwise	pagal laikrodžio rodyklę
+anticlockwise	prieš laikrodžio rodyklę
+No aircraft is flying circles (needs about one full turn in 15 minutes).	Nė vienas orlaivis nesuka ratų (reikia maždaug vieno pilno apsisukimo per 15 minučių).
+%.1f minutes ago	prieš %.1f min.
+aircraft at that time	orlaiviai tuo metu
+tracked	sekama
+Nothing yet: keep the receiver running.	Kol kas nieko: palikite imtuvą veikiantį.
+Altitude ft	Aukštis, ft
+Distance km	Atstumas, km
+ATIS letter tracker and VOLMET	ATIS raidžių sekimas ir VOLMET
+Reads the live transcripts of the airband channels (Transcripts need the speech model). A channel whose label says ATIS or VOLMET, or that read an information letter twice, is an ATIS channel: the current letter, its age, and a notice when the letter changes. A VOLMET read-out lists the airports it named.	Skaito gyvus oro eterio kanalų tekstus (tekstams reikia kalbos modelio). Kanalas, kurio etiketėje yra ATIS arba VOLMET, arba kuris du kartus perskaitė informacijos raidę, yra ATIS kanalas: dabartinė raidė, jos amžius ir pranešimas, kai raidė pasikeičia. VOLMET nuskaitymas parodo, kuriuos oro uostus jis paminėjo.
+No ATIS channel found yet.	ATIS kanalo kol kas nerasta.
+information	informacija
+minutes ago	min. atgal
+letter not read yet	raidė dar neperskaityta
+VOLMET airports	VOLMET oro uostai
+Coverage by bearing and ship types	Aprėptis pagal kryptį ir laivų tipus
+Set your position (ADS-B antenna position) for the coverage.	Nustatykite savo vietą (ADS-B antenos padėtį) aprėpčiai.
+Typical nm	Įprastas nm
+Farthest nm	Toliausias nm
+Blind sectors (heard on both sides, nothing in between)	Aklosios zonos (girdima iš abiejų pusių, tarp jų nieko)
+Kept for this session; 24 hours of reports.	Saugoma šiai sesijai; 24 valandų pranešimai.
+Ships by type	Laivai pagal tipą
+Carrier, sideband and station ID	Nešlys, šoninė juosta ir stoties ID
+The listened channel is outside the capture.	Klausomas kanalas yra už įrašo ribų.
+A steady offset of 50 to 200 Hz marks an off-raster or pirate transmitter; it is also what the synchronous detector has to pull in.	Pastovi 50–200 Hz nuokrypa rodo ne rastro arba piratinį siųstuvą; tai taip pat ir tai, ką sinchroninis detektorius turi pritraukti.
+No carrier line found in the channel.	Kanale nešlio linijos nerasta.
+Looks like	Atrodo kaip
+Station ID: put a schedule file (khz,HHMM,HHMM,days,name,country; for example from an EiBi export) at am_schedule.csv in the data folder.	Stoties ID: į duomenų aplanką kaip am_schedule.csv įdėkite tvarkaraščio failą (khz,HHMM,HHMM,days,name,country; pvz., iš EiBi eksporto).
+Station ID: nothing in your schedule on this frequency now.	Stoties ID: šiuo metu jūsų tvarkaraštyje šio dažnio nėra.
+Stations heard and CQ callers	Girdimos stotys ir CQ šaukiantys
+Callsigns found in the decoded text of all signals in the window, newest first, with the number of times seen. CQ marks a station that was read calling CQ. Garbled text can give false calls: check by ear.	Visuose lange esančiuose signaluose dekoduotame tekste rasti kvietimo ženklai, naujausi pirmi, su matymų skaičiumi. CQ žymi stotį, kuri buvo perskaityta šaukiant CQ. Iškreiptas tekstas gali duoti klaidingus ženklus: patikrinkite girdėdami.
+CQ callers only##d40cwh	Tik CQ šaukiantys##d40cwh
+stations heard	girdimos stotys
+Service ranking and transmitters	Paslaugų reitingas ir siųstuvai
+Ranking needs 3 readings (15 s) of a locked ensemble.	Reitingui reikia 3 matavimų (15 s) užrakinto ansamblio.
+Mean SNR	Vidutinis SNR
+Best first: a high mean SNR that stays steady and is decoded in every reading. Readings are of the ensemble the service belongs to, so ranking compares services across the ensembles you visit.	Geriausia pirma: aukštas vidutinis SNR, kuris išlieka stabilus ir dekoduojamas kiekvieno matavimo metu. Matavimai daromi to ansamblio, kuriam priklauso paslauga, todėl reitinge lyginamos paslaugos tarp ansamblių, kuriuos aplankote.
+Transmitter names: put a CSV (main,sub,name,lat,lon[,kW]) at dab_transmitters.csv in the data folder.	Siųstuvų pavadinimai: į duomenų aplanką kaip dab_transmitters.csv įdėkite CSV (main,sub,name,lat,lon[,kW]) failą.
+No transmitter identification heard yet.	Siųstuvo identifikacijos kol kas negirdėta.
+Set your position (ADS-B antenna position) for distance and bearing.	Nustatykite savo vietą (ADS-B antenos padėtį) atstumui ir krypčiai.
+not in your list	nėra jūsų sąraše
+Station names and DX alarm	Stočių pavadinimai ir DX signalas
+No station above 6 dB yet.	Kol kas nėra stoties virš 6 dB.
+Also on	Taip pat dažniu
+The name is the one most reads agree on (8 clean characters). The same programme code on two frequencies within 300 kHz is one station.	Pavadinimas – tas, kurį daugumoje nuskaitymų sutinka (8 švarūs simboliai). Tas pats programos kodas dviem dažniais per 300 kHz yra viena stotis.
+DX opening alarm	DX atsivėrimo signalas
+Warns when several foreign stations appear that this site does not normally receive (tropo or sporadic-E). Learn this site's normal band first.	Įspėja, kai pasirodo keletas užsienio stočių, kurių ši vieta paprastai nepriima (troposfera arba sporadinis E). Pirma išmokite įprastą šios vietos juostą.
+Learn normal band	Išmokti įprastą juostą
+learning: leave the census running for a few minutes, then untick	mokoma: palikite apskaitą kelias minutes veikiančią, tada nuimkite žymę
+No baseline yet: tick Learn normal band.	Bazinės ribos kol kas nėra: pažymėkite Išmokti įprastą juostą.
+Heard stations, band summary and clear frequency	Girdimos stotys, juostų santrauka ir laisvas dažnis
+Built from the decodes of this session. Heard: callsigns in the messages, newest first. Band summary: spots in the last 30 minutes per band, with the farthest one and the directions it is open to (needs your position and the stations' locators). Clear frequency: the widest gap in 200 - 2900 Hz for the even and the odd slot, from the last decodes: call there to avoid sitting on somebody. Suggested band: the busiest of the last hour, every band still revisited every 30 minutes.	Sudaryta iš šios sesijos dekodavimų. Girdima: kvietimo ženklai žinutėse, naujausi pirmi. Juostų santrauka: spotai per paskutines 30 min. kiekvienoje juostoje, su toliausiu ir kryptimis, į kurias ji atsivėrusi (reikia jūsų vietos ir stočių lokatorių). Laisvas dažnis: plačiausias tarpas 200–2900 Hz lyginiuose ir nelyginiuose lizduose pagal paskutinius dekodavimus: šaukite ten, kad nesutrukdytumėte kitam. Siūlomas dažnis: užimčiausia paskutinės valandos juosta, kiekviena juosta vis tiek aplankoma kas 30 min.
+No decodes in the last 30 minutes.	Per paskutines 30 min. dekodavimų nėra.
+Clear frequency	Laisvas dažnis
+even slots	lyginiai lizdai
+odd slots	nelyginiai lizdai
+quieter	tylesnis
+odd	nelyginiai
+even	lyginiai
+Suggested band	Siūlomas dažnis
+CQ callers only##d40ftxh	CQ šaukiantys##d40ftxh
+Best beacon frequency for this hour	Geriausias radijo pluošto dažnis šiai valandai
+Learned from what this receiver heard at this hour of the day on each beacon frequency (averaged over days, kept between runs in hf_bandclock.txt). It needs a few days of listening; a missing hour is filled from the hours next to it, and says so. No propagation model, nothing is downloaded.	Išmoksta iš to, ką šis imtuvas girdėjo šią paros valandą kiekviename radijo pluošto dažnyje (vidurkis per dienas, išsaugoma tarp paleidimų hf_bandclock.txt). Reikia kelių dienų klausymo; trūkstama valanda užpildoma iš gretimų valandų, ir tai nurodoma. Jokio sklidimo modelio, nieko neatsisiunčiama.
+Nothing learned yet for this hour: leave the beacon monitor running.	Šiai valandai dar nieko neišmokta: palikite radijo pluošto stebėjimą veikiantį.
+Best now	Geriausias dabar
+typically	paprastai
+ (from the neighbouring hours)	(iš gretimų valandų)
+A different frequency is best in	Geriausiai veikia kitas dažnis
+h (UTC)	val. (UTC)
+No change expected in the next 24 hours.	Per kitas 24 valandas pokyčių nelaukiama.
+Line code worked out from the pulse and gap lengths of this burst: how the bits are coded, the short and long length, the gap that separates repeated rows and the bits per row. The flex line can be pasted into rtl_433. Noise bursts are not claimed; the confidence tells how well the lengths fit.	Linijos kodas, nustatytas pagal šio sprogimo impulsų ir tarpų ilgius: kaip koduojami bitai, trumpas ir ilgas ilgiai, tarpas, skiriantis pasikartojančias eilutes, ir bitų skaičius eilutėje. Flex eilutę galima įklijuoti į rtl_433. Triukšmo sprogimai nepriskiriami; patikimumas parodo, kaip gerai ilgiai atitinka.
+Classifier: no regular line code found.	Klasifikatorius: reguliaraus linijos kodo nerasta.
+Classifier	Klasifikatorius
+bits per row	bitų eilutėje
+Capcode groups	Capcode grupės
+None yet: capcodes paged together at least 3 times within 20 seconds form a group.	Kol kas nėra: capcodes, kurie kartu iškviesti bent 3 kartus per 20 sekundžių, sudaro grupę.
+capcodes	capcodes
+incidents	incidentai
+Incidents (one row per beacon)	Incidentai (viena eilutė kiekvienam radijo bakenui)
+Bursts of the same beacon ID grouped. A real beacon repeats about every 50 seconds and, if it carries a position, sends it again; a 5 second echo or a single burst is not flagged. Self-test bursts are counted separately. Receive only: do not rely on this for safety.	To paties bakenų ID sprogimai sugrupuoti. Tikras bakenas kartojasi maždaug kas 50 sekundžių, o jei turi padėtį, ją siunčia vėl; 5 sekundžių aidas ar vienas sprogimas nežymimi. Savitikros sprogimai skaičiuojami atskirai. Tik priėmimas: šiuo nesiremkite saugumui.
+No beacon yet.	Bakeno kol kas nėra.
+Repeat	Kartojimas
+Position drift	Padėties dreifas
+Rank	Vieta
+self-test	savitikra
+Look at this	Pažiūrėkite į tai
+test	testas
+watch	stebėti
+Blind scan and dish pointing	Aklas skenavimas ir antenos nukreipimas
+Scanning...	Skenuojama...
+Scan the capture for carriers	Skenuoti įrašą ieškant nešlių
+Averages 40 spectrum frames of the whole capture and lists every carrier: centre, width, symbol rate (snapped to a standard rate) and C/N. Widen the capture to cover the LNB band.	Vidurkina 40 spektro kadrų visam įrašui ir išvardija kiekvieną nešlį: centrą, plotį, simbolių spartą (prisnaptinta prie standartinės spartos) ir C/N. Išplėskite įrašą, kad apimtų LNB juostą.
+No scan yet.	Skenavimo kol kas nėra.
+Narrowest carrier (MHz)	Siauriausias nešlys (MHz)
+Dish pointing aid	Antenos nukreipimo pagalba
+Reset peak	Atstatyti smailę
+LNB drift watch	LNB dreifo stebėjimas
+Tune onto a steady beacon or carrier and leave the receiver locked: the offset of the carrier from the tuned frequency is the LNB's error. It shows the error in kHz and ppm of the LO, the drift per minute, and says when it has settled (an LNB drifts while it warms up: wait before fine pointing).	Nustatykite į stabilų bakeną ar nešlį ir palikite imtuvą užrakintą: nešlio nuokrypa nuo nustatyto dažnio yra LNB klaida. Rodoma klaida kHz ir ppm LO, dreifas per minutę ir pranešama, kai įsivyravo (LNB dreifuoja šildydamasis: prieš tiksliai nukreipiant palaukite).
+LNB LO (MHz)	LNB LO (MHz)
+Collecting: needs about a minute of a locked carrier.	Renkama: reikia maždaug minutės užrakinto nešlio.
+Error	Klaida
+settled	įsivyravo
+still drifting	dar dreifuoja
+Activity map and signal names	Aktyvumo žemėlapis ir signalų pavadinimai
+Keep an activity map	Vesti aktyvumo žemėlapį
+Counts, per 25 kHz cell and hour of the day, how often a signal was there. Saved between runs and merged over days. A signal in a cell that was almost always quiet at this hour raises an alert.	Skaičiuoja, kiek kartų signalas buvo kiekviename 25 kHz langelyje ir paros valandą. Išsaugoma tarp paleidimų ir sujungiama per dienas. Signalas langelyje, kuris tuo metu beveik visada buvo tylus, sukelia įspėjimą.
+Forget the map	Pamiršti žemėlapį
+sweeps added this session; alerts need 20 sweeps at the same hour	pridėta šios sesijos apžvalgų; įspėjimams reikia 20 apžvalgų tuo pačiu metu
+Activity by hour	Aktyvumas pagal valandas
+Rows are 25 kHz channels, columns the hours of the day. Brighter means busier.	Eilutės – 25 kHz kanalai, stulpeliai – paros valandos. Ryškiau – užimčiau.
+channels with data, first 40 shown	kanalai su duomenimis, rodoma pirmi 40
+Busy hours	Užimtos valandos
+No group calls yet	Grupinių skambučių kol kas nėra
+Busiest now	Dabar užimčiausia
+The talkgroup with the most airtime in the last 2 minutes. It only changes when another one is clearly busier for a while.	Grupė, turinti daugiausia eterio laiko per paskutines 2 minutes. Keičiasi tik tada, kai kita aiškiai užimtesnė jau kurį laiką.
+Airtime s	Eterio laikas s
+Radios	Radijo stotys
+Last 50 min	Paskutinės 50 min.
+talkgroup names loaded from talkgroups.csv	pavadinimai įkelti iš talkgroups.csv
+Names: put talkgroups.csv (decimal id, name; or a RadioReference export) in the data folder.	Pavadinimai: į duomenų aplanką įdėkite talkgroups.csv (dešimtainis ID, pavadinimas; arba RadioReference eksportas).
+Reload names	Įkelti pavadinimus iš naujo
+Tone system and dialled numbers	Tono sistema ir surinkti numeriai
+The tones heard in the last 20 seconds are matched against CTCSS, DTMF, the five-tone plans (ZVEI, CCIR, EEA, EIA, DZVEI) and SELCAL. It is a guess to pick the right decoder, not a lock. Dialled keys are joined into numbers and codes; a repeat within 2 minutes is counted, not listed.	Per paskutines 20 sekundžių girdimi tonai lyginami su CTCSS, DTMF, penkių tonų planais (ZVEI, CCIR, EEA, EIA, DZVEI) ir SELCAL. Tai spėjimas, kuris parenka tinkamą dekoderį, o ne užraktas. Surinkti klavišai sujungiami į numerius ir kodus; pakartojimas per 2 minutes skaičiuojamas, bet neįrašomas į sąrašą.
+No tone system recognised yet.	Tono sistema kol kas neatpažinta.
+No keys dialled yet.	Surinkto skaičiaus kol kas nėra.
+Constellation check: no regular grid recognised.	Konstelacijos patikra: reguliaraus tinklelio neatpažinta.
+The symbol cloud looks like	Simbolių debesis atrodo kaip
+A check of the received symbols against each QAM grid, judged against what a random cloud would score on the same grid (a finer grid always fits better). The decoder finds its order from the stream by itself; this is a second opinion.	Priimti simboliai tikrinami su kiekvienu QAM tinkleliu ir vertinami pagal tai, kiek atsitiktinis debesis gautų tame pačiame tinklelyje (smulkesnis tinklelis visada tinka geriau). Dekoderis eilės tvarką nustato pats iš srauto; tai antra nuomonė.
+decoder uses	dekoderis naudoja
+Digital sideband levels	Skaitmeninių šoninių juostų lygiai
+Power of the lower and upper digital sideband against the host signal, from the capture spectrum. A first-adjacent station hurts one side: a clear imbalance tells which. Needs a capture at least 440 kHz wide around the station.	Apatinės ir viršutinės skaitmeninės šoninės juostos galia lyginama su pagrindiniu signalu pagal įrašo spektrą. Kaimyninė stotis paveikia vieną pusę: aiškus disbalansas parodo, kuri. Reikia bent 440 kHz pločio įrašo aplink stotį.
+The capture is too narrow around the station (needs +-240 kHz, bins under 2 kHz).	Įrašas per siauras aplink stotį (reikia ±240 kHz, dažnių juostelės mažesnės nei 2 kHz).
+No HD Radio sidebands found in the spectrum.	Spektre HD Radio šoninių juostų nerasta.
+lower	apatinė
+upper	viršutinė
+imbalance	disbalansas
+Free channels for	Laisvi kanalai
+pilots	pilotai
+Channels that nobody is using (from the last scan), spaced so the pilots do not clash: not within 20 MHz of a transmitter, at least 37 MHz apart. Channels never measured are not offered: scan first.	Kanalai, kurių niekas nenaudoja (iš paskutinio skenavimo), išdėstyti taip, kad pilotai nesusikirstų: ne arčiau kaip 20 MHz nuo siųstuvo, bent 37 MHz vienas nuo kito. Kanalai, kurių niekada nematuota, nesiūlomi: pirma skenuokite.
+Scan first.	Pirma skenuokite.
+No free channel found.	Laisvo kanalo nerasta.
+Link budget, ramp and SWR	Ryšio biudžetas, rampa ir SWR
+Notes only: they never block or change a transmission.	Tik pastabos: jos niekada neblokuoja ir nekeičia perdavimo.
+The link budget needs this radio's power table (Advanced > Calibration).	Ryšio biudžetui reikia šio radijo galios lentelės (Išplėstinė > Kalibravimas).
+Cable loss TX dB	Kabelio nuostoliai TX dB
+TX antenna dBi	TX antenos dBi
+RX antenna dBi	RX antenos dBi
+RX loss dB	RX nuostoliai dB
+Fade margin dB	Atsarginė riba dB
+RX sensitivity dBm	RX jautrumas dBm
+EIRP %.1f dBm, path loss %.1f dB, received %.1f dBm, margin %+.1f dB, free-space range at zero margin %.1f km	EIRP %.1f dBm, kelio nuostoliai %.1f dB, gauta %.1f dBm, riba %+.1f dB, laisvos erdvės nuotolis esant nuliui ribos %.1f km
+Free space plus the margin you enter: terrain and buildings are not modelled.	Laisva erdvė plius jūsų įvesta riba: reljefas ir pastatai nemodeliuojami.
+Ramp from dBm	Rampa nuo dBm
+step dB	žingsnis dB
+Steps to the target power	Žingsniai iki tikslinės galios
+Set the level for each step with "Set the level for this power" and watch the SWR.	Kiekvienam žingsniui nustatykite lygį spausdami „Nustatyti šios galios lygį“ ir stebėkite SWR.
+SWR you measured	Išmatuotas SWR
+SWR %.2f: %.0f %% of the forward power is reflected. %s	SWR %.2f: %.0f %% priekinės galios atsispindi. %s
+No change needed.	Pakeitimų nereikia.
+Advice: back off about %.1f dB%s	Patarimas: sumažinkite maždaug %.1f dB%s
+could not read	nepavyko perskaityti
+not a qt-dab transmitter list	ne qt-dab siųstuvų sąrašas
+qt-dab's list: %d transmitters (FMLIST data, personal use, read in place)	qt-dab sąrašas: %d siųstuvų (FMLIST duomenys, asmeniniam naudojimui, skaitoma vietoje)
+using qt-dab's transmitter list in place:	naudojamas qt-dab siųstuvų sąrašas vietoje:
+%d transmitter position(s) known: %d from %d shared list(s), %d from your own file, %d from qt-dab's list%s	žinoma %d siųstuvo padėtis: %d iš %d bendro(-ų) sąrašo(-ų), %d iš jūsų failo, %d iš qt-dab sąrašo%s
+no transmitter list yet	siųstuvų sąrašo dar nėra
+Optional: only if you know where this transmitter stands. It puts it on the map for everyone who hears it.	Neprivaloma: tik jei žinote, kur stovi šis siųstuvas. Tada jis rodomas žemėlapyje visiems, kurie jį girdi.
+Only positions you know yourself or from a source that allows it: not from qt-dab's or FMLIST's list.	Tik jūsų pačių arba šaltinio, kuris tai leidžia, padėtys: ne iš qt-dab ar FMLIST sąrašo.
+The ensemble's country is not known yet (it comes with FIG 0/9) and none is set below, so no shared list is used.	Ansamblio šalis dar nežinoma (ji ateina su FIG 0/9), ir žemiau nenustatyta, todėl bendras sąrašas nenaudojamas.
+Nobody has shared a transmitter for %s yet: the OnAir-channels repository has no list for it.	%s siųstuvo dar niekas nebendrino: OnAir-channels saugykloje jam sąrašo nėra.
+The shared list for %s could not be downloaded (no network?).	%s bendro sąrašo atsisiųsti nepavyko (nėra tinklo?).
+The shared list for %s is being fetched.	%s bendro sąrašo dabar gaunamas.
+The shared list for %s has %d transmitter(s).	%s bendrame sąraše yra %d siųstuvas(-ai).
+(Country from the setting below: the ensemble has not sent its own yet.)	(Šalis iš žemiau esančio nustatymo: ansamblis dar nepasiuntė savosios.)
+No list in use knows any transmitter of this ensemble (EId %04X).	Jokiame naudojamame sąraše nėra šio ansamblio siųstuvo (EId %04X).
+The lists know %d transmitter(s) of this ensemble (EId %04X), but not TII %d/%d.	Sąrašai žino %d šio ansamblio siųstuvą(-us) (EId %04X), bet ne TII %d/%d.
+The ensemble sends transmitter positions (FIG 0/22), but none for this transmitter or its MainId.	Ansamblis siunčia siųstuvų padėtis (FIG 0/22), bet jokios šiam siųstuvui ar jo MainId.
+The ensemble does not send transmitter positions (FIG 0/22): few networks do, and later editions of the standard dropped it.	Ansamblis nesiunčia siųstuvų padėčių (FIG 0/22): ne daug tinklų tai daro, o vėlesni standarto leidimai tai atsisakė.
+Where transmitter positions come from	Iš kur ateina siųstuvų padėtys
+position(s) from qt-dab's list left out (FMLIST data, not for sharing)	padėtis(-ys) iš qt-dab sąrašo praleista(-os) (FMLIST duomenys, bendrinti negalima)
+near MainId %d's reference point	netoli MainId %d atskaitos taško
+position sent by the ensemble	padėtį nusiuntė ansamblis
+no position known yet for the transmitters heard: the reasons are below the map	kol kas nežinoma padėtis girdimiems siųstuvams: priežastys žemėlapio apačioje
+%d of %d transmitter(s) heard have no known position yet.	%d iš %d girdimo(-ų) siųstuvo(-ų) padėtis dar nežinoma.
+What you can do:	Ką galite padaryti:
+qt-dab's transmitter list was found on this computer:	qt-dab siųstuvų sąrašas rastas šiame kompiuteryje:
+use it	naudoti jį
+FMLIST's data, for personal use: OnAir reads it where it is and never copies, exports or shares it.	FMLIST duomenys, asmeniniam naudojimui: OnAir juos skaito vietoje ir niekada nekopijuoja, neeksportuoja ir nebendrina.
+Have a transmitter list (qt-dab's .txdata.tii, or a CSV)? "import list..." below.	Turite siųstuvų sąrašą (qt-dab .txdata.tii arba CSV)? Žr. „importuoti sąrašą...“ žemiau.
+Know where a transmitter stands? Put it in your own list ("export heard", fill in, "import list..."), or share it with everyone: "share..." on its row (optional).	Žinote, kur stovi siųstuvas? Įdėkite jį į savo sąrašą („eksportuoti girdimus“, užpildykite, „importuoti sąrašą...“), arba bendrinkite su visais: „bendrinti...“ jo eilutėje (neprivaloma).
+from your own file	iš jūsų failo
+from qt-dab's list (FMLIST data, personal use)	iš qt-dab sąrašo (FMLIST duomenys, asmeniniam naudojimui)
+from the shared list (OnAir-channels, public domain)	iš bendro sąrašo (OnAir-channels, viešas domenas)
+sent by the ensemble itself (FIG 0/22), no site name	ansamblio pačio nusiųsta (FIG 0/22), be vietovės pavadinimo
+position unknown	padėtis nežinoma
+share...	bendrinti...
+Transmitter delays	Siųstuvų vėlavimai
+A path arrives beyond the guard interval: it interferes. A directional antenna away from it helps.	Kelias atvyksta už apsaugos intervalo ribų: jis trukdo. Kryptinė antena, nukreipta nuo jo, padeda.
+Strongest path comes from bearing	Stipriausias kelias ateina iš krypties
+not reachable	nepasiekiama
+downloading	atsisiunčiama
+shared lists:	bendri sąrašai:
+stop using it	nebenaudoti
+no picture received yet (not every station sends one)	nuotrauka dar negauta (ne kiekviena stotis ją siunčia)
+WAV (decoded)	WAV (dekoduota)
+As broadcast (m4a / mp2)	kaip transliuojama (m4a / mp2)
+signal lost: looking on other frequencies	signalas prarastas: ieškoma kitais dažniais
+Played (DL Plus songs)##dabpl	Groti (DL Plus dainos)##dabpl
+Every ensemble in the capture	Visi ansambliai įraše
+With a capture of several MHz: reads every Band III ensemble in it at once, no scanning. Click a channel to listen.	Su keliais MHz įrašu: vienu metu nuskaito visus III juostos ansamblius, be skenavimo. Spustelėkite kanalą, kad klausytumėte.
+No ensemble in the capture yet (needs at least 3 MHz of Band III).	Įraše dar nėra ansamblio (reikia bent 3 MHz III juostos).
+TII	TII
+Ensemble changes	Ansamblio pakeitimai
+All services	Visos paslaugos
+also	taip pat
+Search artist, title, station	Ieškoti atlikėjo, pavadinimo, stoties
+%zu songs (kept in %s)	%zu dainų (saugoma %s)
+Artist	Atlikėjas
+Nothing yet: stations that tag their songs (RadioText+ on FM, DL Plus on DAB) fill this list.	Kol kas nieko: stotys, kurios žymi savo dainas (RadioText+ FM, DL Plus DAB), užpildo šį sąrašą.
+No KrakenSDR / KerberosSDR found (dongles with serials 1000 to 1004), or the RTL-SDR library is missing.	KrakenSDR / KerberosSDR nerasta (siųstuvai su serijiniais numeriais nuo 1000 iki 1004), arba trūksta RTL-SDR bibliotekos.
+: press Calibrate before measuring.	: prieš matuojant paspauskite Kalibruoti.
+Dual AD9361: 	Dvigubas AD9361: 
+Two channels: the direction finder needs the antenna array's geometry for them (a pair: use the interferometer) and a calibration.	Du kanalai: krypčių ieškikliui reikia antenų masyvo geometrijos (pora: naudokite interferometrą) ir kalibravimo.
+Calibration failed: the channels are not coherent, or the noise source did not switch.	Kalibravimas nepavyko: kanalai nekoherentiški arba triukšmo šaltinis nepersijungė.
+Steer a receive beam of the array. The chosen beam can feed the receiver as a virtual input (Beam 1 to Beam 4).	Nukreipkite masyvo priėmimo spindulį. Pasirinktas spindulys gali maitinti imtuvą kaip virtualus įėjimas (Spindulys 1–4).
+Delay and sum	Uždelsimas ir sumavimas
+MVDR (Capon)	MVDR (Capon)
+Null steering (LCMV)	Nulio formavimas (LCMV)
+Beamformer	Spindulio formavimas
+Follow the strongest MUSIC peak	Sekti stipriausią MUSIC smailę
+Azimuth	Azimutas
+Elevation (3D arrays)	Elevacija (3D masyvai)
+Null toward	Nulis į
+Waiting for samples.	Laukiama pavyzdžių.
+Response toward the null: %.0f dB	Atsakas į nulį: %.0f dB
+KrakenSDR / KerberosSDR (USB)	KrakenSDR / KerberosSDR (USB)
+Dual AD9361 (RX1 + RX2, Pluto clone)	Dvigubas AD9361 (RX1 + RX2, Pluto klonas)
+address##dfpl	adresas##dfpl
+gain dB##dfpl	stiprinimas dB##dfpl
+Msps##dfpl	Msps##dfpl
+Scan band	Skenuoti juostą
+283.5 - 325 kHz, 0.5 kHz steps	283,5 – 325 kHz, 0,5 kHz žingsniai
+About 6 s on each channel, so a whole frame fits. Every station heard is listed once with its strongest frequency; Stop keeps the list.	Apie 6 s kiekvienam kanalui, kad tilptų visas kadras. Kiekviena girdima stotis įrašoma vieną kartą su stipriausiu dažniu; Stabdyti išsaugo sąrašą.
+listening on	klausoma
+Bit rate	Bitų sparta
+Drones above 120 m, within 5 km of an airport, or near a manned aircraft heard on ADS-B at the same time (needs ADS-B running as the second mode). Each drone and reason once per 10 minutes.	Dronai virš 120 m, per 5 km nuo oro uosto arba šalia pilotuojamo orlaivio, girdimo ADS-B tuo pačiu metu (reikia ADS-B veikiančio kaip antrasis režimas). Kiekvienas dronas ir priežastis – vieną kartą per 10 minučių.
+No pulse pairs yet. Tune to the reply frequency of a DME beacon near an airport or on an airway; a beacon usually needs a line of sight, and the channel table in the Known frequencies list helps.	Impulsų porų kol kas nėra. Nustatykite DME bakeno atsakymo dažnį prie oro uosto arba oro koridoriuje; bakenui paprastai reikia matomumo, o kanalų lentelė Žinomų dažnių sąraše padeda.
+TACAN radial	TACAN radialas
+Voice codec loaded	Balso kodekas įkeltas
+AMBE+2 plug-in. Encrypted calls are shown as ENC and not decoded.	AMBE+2 papildinys. Šifruoti skambučiai rodomi kaip ENC ir nedekoduojami.
+AMBE+2 through the mbelib you installed. Encrypted calls are not decoded.	AMBE+2 per jūsų įdiegtą mbelib. Šifruoti skambučiai nedekoduojami.
+Voice codec missing	Balso kodeko nėra
+DMR uses AMBE+2. Install the plug-in from the help. Calls are still found and logged.	DMR naudoja AMBE+2. Įdiekite papildinį iš pagalbos. Skambučiai vis tiek randami ir įrašomi.
+Trunked system	Sekama sistema
+Adjacent site	Gretimas centras
+rest channel	poilsio kanalas
+group	grupė
+Hytera XPT	Hytera XPT
+Field positions	Lauko pozicijos
+Inferred from the control blocks. The maker publishes no description.	Išvesta iš valdymo blokų. Gamintojas aprašymo neskelbia.
+free LCN	laisvas LCN
+Talkgroup activity	Pokalbių grupių aktyvumas
+Show on map##wlmap	Rodyti žemėlapyje##wlmap
+Call list	Skambučių sąrašas
+last	paskutinis
+continues	tęsiasi
+no data in this frame	šiame kadre duomenų nėra
+data in this frame	šiame kadre yra duomenų
+finishes here	baigiasi čia
+reserved	rezervuota
+none in this mode	šiame režime nėra
+slow data	lėti duomenys
+Find DRM	Ieškoti DRM
+Looks a few seconds at each short wave band for channels shaped like DRM and lists them. A radio that captures at least 500 kHz is needed. The shape is a guess until it decodes.	Kiekvienoje trumpųjų bangų juostoje kelias sekundes ieško DRM panašių kanalų ir juos išvardija. Reikia imtuvo, įrašančio bent 500 kHz. Forma yra spėjimas, kol nedekoduojama.
+Stop finding##drm	Sustabdyti paiešką##drm
+Stopped.	Sustabdyta.
+Stopped: you tuned by hand.	Sustabdyta: dažnį nustatėte rankiniu būdu.
+Stopped: the receiver was stopped.	Sustabdyta: imtuvas buvo sustabdytas.
+No DRM-shaped channel found right now.	Kol kas DRM panašaus kanalo nerasta.
+Done.	Baigta.
+Looking at %.3f MHz (%d of %d).	Žiūrima į %.3f MHz (%d iš %d).
+Decode	Dekoduoti
+scheduled now: %s	dabar pagal tvarkaraštį: %s
+Schedule updated.	Tvarkaraštis atnaujintas.
+Broadcast schedule (drm.org)	Transliacijų tvarkaraštis (drm.org)
+Update from drm.org	Atnaujinti iš drm.org
+Get the schedule from drm.org	Gauti tvarkaraštį iš drm.org
+Downloads the current DRM broadcast schedule from the DRM Association's web site (one page, about 300 KB). A copy is kept for offline use. Nothing else is sent.	Atsisiunčia dabartinį DRM transliacijų tvarkaraštį iš DRM Association svetainės (vienas puslapis, apie 300 KB). Kopija saugoma darbui neprisijungus. Nieko kito neišsiunčiama.
+No schedule yet: get it from drm.org (needs the internet once).	Tvarkaraščio dar nėra: gaukite iš drm.org (reikia interneto kartą).
+Season %s (%s to %s), updated %s; this copy fetched %s. All times UTC.	Sezonas %s (%s – %s), atnaujinta %s; ši kopija gauta %s. Visi laikai UTC.
+On air now	Dabar eteryje
+Only the broadcasts scheduled for this minute (and the ones whose days are not known). Off: the whole schedule, the next start first.	Tik transliacijos, numatytos šią minutę (ir tos, kurių dienos nežinomos). Išjungta: visas tvarkaraštis, pirmas artimiausias pradžia.
+All regions	Visi regionai
+Nothing scheduled on air right now in this region. Untick On air now for the whole list.	Šiuo metu šiame regione eteryje nieko nenumatyta. Nuimkite žymę Dabar eteryje, kad matytumėte visą sąrašą.
+No entries.	Įrašų nėra.
+Language / target	Kalba / tikslinė auditorija
+Tune to %.0f kHz and decode. %s	Derinti į %.0f kHz ir dekoduoti. %s
+on air now	dabar eteryje
+maybe now (days not fixed)	galbūt dabar (dienos nenustatytos)
+times not listed	laikai neįrašyti
+Other frequencies this station announces: the same multiplex, or the same programme on AM, FM or DAB. Click to tune. Greyed: not on the air now by its own schedule.	Kiti dažniai, kuriuos ši stotis skelbia: tas pats multipleksas arba ta pati programa AM, FM ar DAB. Spustelėkite, kad derintumėte. Pilkai: pagal savo tvarkaraštį dabar neeteryje.
+same multiplex	tas pats multipleksas
+alternative programme	alternatyvi programa
+Stations heard	Girdimos stotys
+Programme	Programa
+Frequencies, kHz	Dažniai, kHz
+Channel filter	Kanalo filtras
+Keeps only the DRM channel width and drops the AM stations beside it. 10 kHz: most DRM30 broadcasts. The box in the spectrum follows this choice (off: the occupancy found in the signal). The receiver still detects the occupancy itself. Changing it restarts the search.	Palieka tik DRM kanalo plotį ir atmeta šalia esančias AM stotis. 10 kHz: dauguma DRM30 transliacijų. Spektre esanti dėžutė seka šį pasirinkimą (išjungta: signale rasta užimtumas). Imtuvas užimtumą vis tiek aptinka pats. Pakeitus, paieška pradedama iš naujo.
+DOCSIS	DOCSIS
+upstream	aukštyn
+downstream	žemyn
+ITU-T J.83 annex B: North American cable, 64-QAM or 256-QAM with its own error correction.	ITU-T J.83 annex B: Šiaurės Amerikos kabelinė televizija, 64-QAM arba 256-QAM su savo klaidų taisymu.
+Looking for the announcement channel. It can take a few seconds once the carrier is locked.	Ieškoma pranešimų kanalo. Kai nešlys užrakintas, tai gali užtrukti kelias sekundes.
+Announcement channel from	Pranešimų kanalas iš
+Times the stream changed	Laikai, kada srautas pasikeitė
+Network information	Tinklo informacija
+(unnamed network)	(neįvardytas tinklas)
+Service information	Paslaugos informacija
+(not named yet)	(dar nepavadinta)
+complete, checksum wrong	baigta, kontrolinė suma neteisinga
+complete	baigta
+Could not write	Nepavyko įrašyti
+The file is no longer held by the receiver	Failo imtuvas nebeturi
+no file yet	failo dar nėra
+Files	Failai
+Announcement channel	Pranešimų kanalas
+no session yet	seanso dar nėra
+Some sessions use ROUTE. OnAir lists them but does not receive them yet.	Kai kurie seansai naudoja ROUTE. OnAir juos išvardija, bet dar nepriima.
+DVB-NIP: internet data sent over a DVB-S2 satellite carrier. Set the carrier in the tuning bar.	DVB-NIP: per DVB-S2 palydovo nešlį siunčiami interneto duomenys. Nustatykite nešlį derinimo juostoje.
+no services yet	paslaugų dar nėra
+symbol rate	simbolių sparta
+GSE frames	GSE kadrai
+IP packets	IP paketai
+UDP datagrams	UDP datagramos
+Announcement	Pranešimas
+Auto measures the width of the carrier in the spectrum. Set it by hand for weak or narrow carriers.	Auto išmatuoja nešlio plotį spektre. Silpniems arba siauriems nešliams nustatykite rankiniu būdu.
+Feed hunter: try every narrow carrier	Srauto medžiotojas: bandyti kiekvieną siaurą nešlį
+Contribution feeds: carriers up to 12 Msym/s, tried one by one for 20 seconds. Carriers that appear after the first 30 seconds are marked new. A carrier that never locks may be another standard or not TV at all.	Srautai iš studijos: nešliai iki 12 Msym/s, bandomi po vieną 20 sekundžių. Nešliai, atsiradę po pirmųjų 30 sekundžių, pažymimi kaip nauji. Nešlys, kuris niekada neužrakinamas, gali būti kitas standartas arba visai ne TV.
+No narrow carrier found yet.	Siauro nešlio kol kas nerasta.
+trying	bandoma
+Try the rest again	Bandyti dar kartą
+ISS HamTV preset	ISS HamTV išankstinis nustatymas
+ISS HamTV: 2395 MHz, DVB-S, 2.0 Msym/s, FEC 1/2. Needs an S-band antenna and pass tracking; check ARISS for whether it is on.	ISS HamTV: 2395 MHz, DVB-S, 2,0 Msym/s, FEC 1/2. Reikia S juostos antenos ir praėjimo sekimo; patikrinkite ARISS, ar tai veikia.
+TPS decoded	TPS dekoduotas
+OFDM found	OFDM rastas
+Searching	Ieškoma
+Codewords ok/bad	Kodžodžiai gerai/blogai
+SNR from the continual pilots (dB)	SNR pagal nuolatinius pilotus (dB)
+Start the receiver with DVB-SH selected.	Paleiskite imtuvą pasirinkę DVB-SH.
+channel width	kanalo plotis
+waveform	bangos forma
+TDM (SH-B)	TDM (SH-B)
+TDM	TDM
+code rate	kodo sparta
+time interleaver	laiko kaitaliotojas
+low latency	mažas vėlavimas
+signalled; the low latency bursts (annex B) are not separated	pažymėta; mažo vėlavimo sprogimai (priedas B) neatskiriami
+OFDM	OFDM
+cell id	ląstelės ID
+TPS frames	TPS kadrai
+codewords	kodžodžiai
+input rate	įvesties sparta
+too low for DVB-SH	per maža DVB-SH
+Automatic tries 5, 8, 7, 6 and 1.7 MHz until OFDM symbols are found.	Automatinis bando 5, 8, 7, 6 ir 1,7 MHz, kol randami OFDM simboliai.
+OFDM and TDM	OFDM ir TDM
+OFDM (SH-A)	OFDM (SH-A)
+Automatic tries each channel width as OFDM and then as TDM (the satellite form, whose symbol rate is found from the table of the standard).	Automatinis bando kiekvieną kanalo plotį kaip OFDM, o paskui kaip TDM (palydovinė forma, kurios simbolių sparta randama pagal standarto lentelę).
+TDM scrambling code	TDM maišymo kodas
+The physical layer scrambling sequence number n of the TDM waveform; 0 is the default of a single-beam system.	TDM bangos formos fizinio sluoksnio maišymo sekos numeris n; 0 – vieno spindulio sistemos numatytasis.
+Low-priority stream	Žemo prioriteto srautas
+Hierarchical 16-QAM carries two streams: the robust high-priority one (default) and the low-priority one.	Hierarchinis 16-QAM neša du srautus: patikimą aukšto prioriteto (numatytasis) ir žemo prioriteto.
+This satellite is below your horizon.	Šis palydovas žemiau jūsų horizonto.
+Point the antenna %s (%.0f deg), %.1f deg up.	Nukreipkite anteną %s (%.0f laipsn.), %.1f laipsn. aukštyn.
+Chosen from your position as the highest satellite.	Pasirinkta pagal jūsų vietą kaip aukščiausias palydovas.
+Undo##easesat	Atšaukti##easesat
+Auto band	Automatinė juosta
+Listens 30 s on each band used in your region, settles where devices are heard and keeps sampling the others. One radio can still miss a device that sends rarely. Tuning by hand turns it off.	Klauso 30 s kiekvienoje jūsų regione naudojamoje juostoje, nusistovi ten, kur girdimi įrenginiai, ir toliau tikrina kitas. Vienas imtuvas vis tiek gali praleisti įrenginį, kuris siunčia retai. Rankinis derinimas tai išjungia.
+Starts when the receiver runs.	Prasideda paleidus imtuvą.
+Auto band off: you tuned by hand.	Automatinė juosta išjungta: dažnį nustatėte rankiniu būdu.
+On %.2f MHz, where decodes arrive.	Ties %.2f MHz, kur ateina dekodavimai.
+Looking for devices, now on %.2f MHz.	Ieškoma įrenginių, dabar ties %.2f MHz.
+%d repeaters from Open Repeater, downloaded %s	%d retransliatorių iš Open Repeater, atsisiųsta %s
+%d repeaters, %d rows skipped	%d retransliatorių, %d eilučių praleista
+Repeaters near me	Retransliatoriai netoli manęs
+Lists the repeaters closest to your position from a list you import. Clicking one tunes to it.	Išvardija retransliatorius, artimiausius jūsų vietai, iš importuoto sąrašo. Spustelėjus vieną, derinama į jį.
+Import list...	Importuoti sąrašą...
+Download from Open Repeater	Atsisiųsti iš Open Repeater
+Downloads the repeaters within 300 km of your position from openrepeater.org (CC0 data) with your own API key (free account, 30 requests a day), and keeps a copy on this computer. Needs your position (View > Map) and the key below.	Atsisiunčia retransliatorius per 300 km nuo jūsų vietos iš openrepeater.org (CC0 duomenys) su jūsų pačių API raktu (nemokama paskyra, 30 užklausų per dieną) ir išsaugo kopiją šiame kompiuteryje. Reikia jūsų vietos (Rodinys > Žemėlapis) ir žemiau esančio rakto.
+Open Repeater API key	Open Repeater API raktas
+Repeater data: Open Repeater (openrepeater.org), CC0. Your key and the list stay on this computer; nothing is bundled.	Retransliatorių duomenys: Open Repeater (openrepeater.org), CC0. Jūsų raktas ir sąrašas lieka šiame kompiuteryje; nieko nepridedama.
+OnAir ships no repeater list. Download one from Open Repeater with your own free API key, or export a CSV from a repeater directory you use (columns for the output frequency and the position) and import it here. It stays on this computer.	OnAir retransliatorių sąrašo nepateikia. Atsisiųskite iš Open Repeater su savo nemokamu API raktu arba eksportuokite CSV iš naudojamo retransliatorių katalogo (stulpeliai išvesties dažniui ir padėčiai) ir importuokite čia. Jis lieka šiame kompiuteryje.
+Set your position (View > Map) to see the ones near you.	Nustatykite savo vietą (Rodinys > Žemėlapis), kad pamatytumėte artimiausius.
+None within 300 km in this list.	Šiame sąraše per 300 km nėra nieko.
+Call	Šaukinys
+Transponders this network announces	Šio tinklo skelbiami transponderiai
+Pol	Poliarizacija
+Mod	Moduliacija
+this one	šis
+Align	Suderinti
+A large level bar with peak hold, for pointing a dish.	Didelė lygio juosta su smailės fiksavimu, antenos nukreipimui.
+Align the dish	Nukreipkite anteną
+no signal yet	signalo dar nėra
+Peak %.1f dB	Smailė %.1f dB
+Sound tone	Garsinis tonas
+Rises with the level, so you can aim without looking at the screen. Off until ticked.	Kyla kartu su lygiu, todėl galite nukreipti nežiūrėdami į ekraną. Išjungta, kol nepažymėta.
+Move the dish in small steps and let the bar settle after each one.	Judinkite anteną mažais žingsneliais ir po kiekvieno palaukite, kol juosta nusistovės.
+The voice codec for this mode is not installed. Calls and data still decode, the sound stays off.	Šiam režimui balso kodeko nėra įdiegta. Skambučiai ir duomenys vis tiek dekoduojami, garsas lieka išjungtas.
+Hide##codecnote	Slėpti##codecnote
+Needs a user test	Reikia vartotojo bandymo
+Written from the public Eurobalise specification (UNISIG SUBSET-036) only; no real recording was available. EBICab 700 and 900 telegram formats are not public and are not decoded: such bursts are listed with their length.	Parašyta tik pagal viešą Eurobalise specifikaciją (UNISIG SUBSET-036); tikro įrašo nebuvo. EBICab 700 ir 900 telegramų formatai neviešai, todėl nededekoduojami: tokie sprogimai išvardijami su jų ilgiu.
+Radio: HackRF or another receiver that reaches 4.2 MHz at 4 Msps or more, antenna: a small loop near the track-side antenna.	Radijas: HackRF arba kitas imtuvas, pasiekiantis 4,2 MHz esant 4 Msps ar daugiau; antena: maža kilpa šalia bėgių antenos.
+The up-link is a magnetic field around 4.234 MHz (FSK 3.951 / 4.516 MHz, 564.48 kbit/s). It exists only while a train's 27.095 MHz tele-powering field is over the balise. The radio is tuned 1 MHz higher so the signal stays clear of the DC spike.	Aukšties ryšys yra magnetinis laukas apie 4,234 MHz (FSK 3,951 / 4,516 MHz, 564,48 kbit/s). Jis egzistuoja tik tada, kai traukinio 27,095 MHz maitinimo laukas yra virš baliza. Radijas derinamas 1 MHz aukščiau, kad signalas nesusimaišytų su DC smaigaliu.
+Copies	Kopijos
+no telegrams yet	telegramų dar nėra
+Balise in group	Balizė grupėje
+Group size	Grupės dydis
+no balises yet	balizių dar nėra
+First bits (hex) and hint	Pirmi bitai (hex) ir užuomina
+no other bursts	kitų sprogimų nėra
+Balise	Balizė
+telegrams	telegramos
+without a telegram	be telegramos
+data rate	duomenų sparta
+Telegram	Telegrama
+The speakers could not be opened.	Nepavyko atidaryti garsiakalbių.
+The radio's sound output could not be opened.	Nepavyko atidaryti radijo garso išvesties.
+Transmit time-out: the radio waits until the EchoLink station stops.	Perdavimo laiko riba: radijas laukia, kol EchoLink stotis nustos.
+password	slaptažodis
+saved (type to change)	išsaugotas (rašykite, kad pakeistumėte)
+A callsign validated by EchoLink (echolink.org) is needed. The password is kept in the settings and never shown or logged.	Reikia EchoLink (echolink.org) patvirtinto skambinamojo ženklo. Slaptažodis laikomas nustatymuose ir niekada nerodomas ar neįrašomas į žurnalą.
+Repeaters	Retransliatoriai
+Conferences	Konferencijos
+Search callsign, place or node	Ieškoti skambinamojo ženklo, vietos ar mazgo
+Refresh list	Atnaujinti sąrašą
+Description	Aprašymas
+Node	Mazgas
+Add to the conference	Pridėti į konferenciją
+Connect to	Prisijungti prie
+That station is not in the list any more: refresh it.	Ta stotis nebėra sąraše: atnaujinkite.
+Disconnect everyone	Atjungti visus
+Disconnect	Atjungti
+Hosting a conference: %s connected	Konferencijos vedimas: prijungta %s
+Packets in / lost	Paketai įeina / prarasta
+calling	skambina
+RECEIVING	PRIIMAMA
+quiet	tyla
+not transmitting	neperduodama
+Hold to talk	Laikykite, kad kalbėtumėte
+Talk (latched)	Kalbėti (užfiksuota)
+VOX	VOX
+Station info	Stoties informacija
+Type a message and press Enter	Įrašykite žinutę ir paspauskite Enter
+Packets in %llu, out %llu, lost %llu	Paketai įeina %llu, išeina %llu, prarasta %llu
+Directory servers	Katalogų serveriai
+UDP port (audio; control is the next one)	UDP prievadas (garsas; valdymas – kitas)
+Accept calls from other stations	Priimti skambučius iš kitų stočių
+Host a conference (everyone who connects hears everyone)	Vesti konferenciją (visi prisijungę girdi visus)
+Stations at most	Stotys daugiausia
+Use the conference's own callsign (*NAME*), registered for it at echolink.org.	Naudoti konferencijos savąjį skambinamąjį ženklą (*PAVADINIMAS*), užregistruotą echolink.org.
+Proxy (relay)	Tarpinis serveris (relė)
+For a computer whose UDP ports cannot be reached: everything goes through one TCP connection to an EchoLink proxy.	Kompiuteriui, kurio UDP prievadų nepasiekti: viskas eina per vieną TCP ryšį su EchoLink tarpiniu serveriu.
+Proxy host	Tarpinio serverio adresas
+empty = no proxy	tuščia = be tarpinio serverio
+Proxy port	Tarpinio serverio prievadas
+empty = public proxy	tuščia = viešasis tarpinis serveris
+Proxy password	Tarpinio serverio slaptažodis
+Takes effect at the next log-in (Log out, then Log in).	Įsigalioja kitame prisijungime (Atsijungti, tada Prisijungti).
+VOX threshold (dBFS)	VOX slenkstis (dBFS)
+VOX hold (ms)	VOX laikymas (ms)
+Find sound devices	Rasti garso įrenginius
+Speakers	Garsiakalbiai
+IP address	IP adresas
+Connect to this address	Prisijungti prie šio adreso
+Not an IPv4 address, or already connected.	Tai ne IPv4 adresas arba jau prisijungta.
+Link to RF channel	Susieti su RF kanalu
+(off by default)	(pagal nutylėjimą išjungta)
+Linking EchoLink to a radio	EchoLink susiejimas su radijo stotimi
+I understand, turn the link on	Suprantu, įjungti susiejimą
+Radio audio in (its speaker)	Radijo garso įėjimas (jo garsiakalbis)
+Radio audio out (its microphone)	Radijo garso išėjimas (jo mikrofonas)
+Squelch (dBFS)	Tylos slenkstis (dBFS)
+The radio's own VOX	Paties radijo VOX
+Hamlib (CAT, RTS or DTR)	Hamlib (CAT, RTS arba DTR)
+Keying	Raktavimas
+Hamlib model	Hamlib modelis
+Port or host:port	Prievadas arba host:port
+CAT command	CAT komanda
+RTS line	RTS linija
+DTR line	DTR linija
+PTT by	PTT per
+Tail (ms)	Uodega (ms)
+Transmit time-out (s, 0 = none)	Perdavimo laiko riba (s, 0 = jokios)
+EchoLink	EchoLink
+Log in and list stations	Prisijungti ir išvardyti stotis
+Log out	Atsijungti
+working...	dirbama...
+Account	Paskyra
+Connection	Ryšys
+RF link	RF ryšys
+Proxy:	Tarpinis serveris:
+UDP ports 5198 and 5199 must reach this computer (forward them on the router) for stations to hear you, or use a proxy (Advanced).	Kad stotys jus girdėtų, UDP prievadai 5198 ir 5199 turi pasiekti šį kompiuterį (nukreipkite juos maršrutizatoriuje), arba naudokite tarpinį serverį (Išplėstinė).
+connecting...	jungiamasi...
+Payload (hex)	Duomenys (hex)
+Observation only: this radio never transmits WiFi, never deauthenticates and never captures passwords.	Tik stebėjimas: šis radijas niekada neperduoda WiFi, neatjungia ir nefiksuoja slaptažodžių.
+networks	tinklai
+clients	klientai
+Clients	Klientai
+Asked for	Paprašyta
+no networks yet	tinklų dar nėra
+Show the strongest five	Rodyti stipriausius penkis
+Networks per channel (bar) and the strongest signal seen on it (dBm). Few networks on a channel = a good one to use; channels 1, 6 and 11 do not overlap.	Tinklai kiekviename kanale (juosta) ir stipriausias signalas, matytas jame (dBm). Kanale mažai tinklų = geras pasirinkimas; kanalai 1, 6 ir 11 nesipina.
+Data (hex)	Duomenys (hex)
+Frame (hex)	Kadras (hex)
+Every parameter of the selected radio. Changes apply with Listen (or Apply while listening).	Kiekvienas pasirinkto radijo parametras. Pakeitimai taikomi su Klausyti (arba Taikyti klausant).
+Baud (serial)	Baudų sparta (nuoseklusis)
+Channel (0-125)	Kanalas (0–125)
+Data rate	Duomenų sparta
+Address width (3-5)	Adreso plotis (3–5)
+Address (hex, first byte first)	Adresas (hex, pirmas baitas pirmiausia)
+Auto acknowledge	Automatinis patvirtinimas
+Retry delay (x250 us, 0-15)	Pakartojimo delsa (x250 us, 0–15)
+Retries (0-15)	Pakartojimai (0–15)
+Payload length (0 = dynamic, 1-32)	Krovinio ilgis (0 = dinaminis, 1–32)
+Power	Galia
+Promiscuous (find unknown addresses)	Promiscuous (rasti nežinomus adresus)
+The chip is set to a 2-byte address with no CRC and the raw bytes are searched for frames by OnAir. Sees much less than the SDR mode: only frames the chip's matcher lets through.	Lustas nustatomas 2 baitų adresui be CRC, o neapdoroti baitai ieškomi kadrų OnAir. Mato gerokai mažiau nei SDR režimas: tik kadrus, kuriuos praleidžia lusto atitikmuo.
+Channel (0 = hop)	Kanalas (0 = šokinėjimas)
+Hop time (ms)	Šokinėjimo laikas (ms)
+Channels (bit mask 37/38/39)	Kanalai (bitų kaukė 37/38/39)
+Active scan	Aktyvus skenavimas
+Power (0-7)	Galia (0–7)
+Channel (11-26)	Kanalas (11–26)
+WiFi is receive only: this radio never transmits WiFi.	WiFi tik priimamas: šis radijas niekada neperduoda WiFi.
+The firmware does not transmit 802.15.4 yet.	Programinė įranga dar neperduoda 802.15.4.
+Arm	Paruošti
+Text instead of hex	Tekstas vietoj hex
+No acknowledge	Be patvirtinimo
+Send	Siųsti
+The payload is not valid hex.	Krovinys nėra galiojantis hex.
+sent	išsiųsta
+nRF24 / ESP32 radio	nRF24 / ESP32 radijas
+An ESP32 board on USB (with an nRF24L01+ module for 2.4 GHz packets) as a receiver: nRF24 packets, Bluetooth LE advertising and WiFi networks. Firmware: firmware/esp32. Not yet tried on a real board.	ESP32 plokštė per USB (su nRF24L01+ moduliu 2,4 GHz paketams) kaip imtuvas: nRF24 paketai, Bluetooth LE skelbimai ir WiFi tinklai. Programinė įranga: firmware/esp32. Dar neišbandyta su tikra plokšte.
+Rescan	Nuskaityti iš naujo
+No USB serial port found. Plug the ESP32 in (a USB-serial driver may be needed).	USB nuosekliojo prievado nerasta. Prijunkite ESP32 (gali reikėti USB-serial tvarkyklės).
+No nRF24 module found on the SPI bus (check the wiring and the 3.3 V supply).	SPI magistralėje nerasta nRF24 modulio (patikrinkite laidus ir 3,3 V maitinimą).
+Auto, hopping	Auto, šokinėjimas
+An ESP32 that is not joined to an access point sends ESP-NOW on channel 1 unless its program sets another; one joined to a network uses the network's channel. Auto steps through the channels.	ESP32, neprisijungusi prie prieigos taško, siunčia ESP-NOW 1 kanale, nebent jos programa nustato kitaip; prisijungusi prie tinklo naudoja tinklo kanalą. Auto perjungia kanalus.
+Dwell	Laikymas
+Channel 14	14 kanalas
+Japan only, 2484 MHz	Tik Japonijai, 2484 MHz
+List frames with a bad FCS	Rodyti kadrus su bloga FCS
+ESP-NOW frames whose checksum failed are listed in Messages, marked; they never count as a device	ESP-NOW kadrai, kurių kontrolinė suma nepavyko, išvardijami žinutėse, pažymėti; jie niekada neskaičiuojami kaip įrenginys
+Forget every device and message heard so far	Pamiršti visus įrenginius ir žinutes, girdėtas iki šiol
+start the receiver to see the ESP-NOW devices around you	paleiskite imtuvą, kad matytumėte aplinkinius ESP-NOW įrenginius
+no ESP-NOW devices yet	ESP-NOW įrenginių kol kas nėra
+Put in front of every line you send ("Name: text"), as a Flipper puts its own name	Rašoma prieš kiekvieną jūsų siunčiamą eilutę („Vardas: tekstas“), kaip Flipper prideda savo vardą
+Encryption	Šifravimas
+the Flippers' password	Flipper slaptažodis
+key set	raktas nustatytas
+needs 64 hex digits	reikia 64 hex skaitmenų
+no key yet	rakto dar nėra
+The key as a Flipper shows it under Key > Display:	Raktas, kaip jį rodo Flipper, meniu Raktas > Rodyti:
+Send with	Siųsti su
+no radio that can transmit	nėra radijo, kuris galėtų perduoti
+TX gain	TX stiprinimas
+The radio's own TX gain. A Flipper in the same room needs very little; the HackRF's +14 dB amplifier stays off	Paties radijo TX stiprinimas. Flipper tame pačiame kambaryje reikia labai mažai; HackRF +14 dB stiprintuvas lieka išjungtas
+half duplex: the receiver pauses while a line is sent	pusiau dvikryptis: imtuvas sustoja, kol siunčiama eilutė
+the receiver keeps listening while it sends	imtuvas toliau klauso siųsdamas
+start the receiver to hear the Flippers (you can still send)	paleiskite imtuvą, kad girdėtumėte Flipper (siųsti vis tiek galite)
+nothing heard yet: on the Flipper open Apps > Sub-GHz > ESubGhzChat, the same frequency, and the same encryption	kol kas nieko negirdėta: Flipper įrenginyje atidarykite Programos > Sub-GHz > ESubGhzChat, tas pats dažnis ir tas pats šifravimas
+(encrypted)	(užšifruota)
+an encrypted line this key does not open (set the Flippers' password or key above)	užšifruota eilutė, kurios šis raktas neatveria (nustatykite aukščiau Flipper slaptažodį arba raktą)
+a repeat of an encrypted line, dropped (as a Flipper drops it)	pakartota užšifruota eilutė, atmesta (kaip ją atmeta Flipper)
+type a line for the Flippers, Enter sends	rašykite eilutę Flipper, Enter siunčia
+Connect a radio that can transmit (HackRF, PlutoSDR, LimeSDR, USRP, bladeRF)	Prijunkite radiją, kuris gali perduoti (HackRF, PlutoSDR, LimeSDR, USRP, bladeRF)
+sending on	siunčiama į
+ (receiver paused)	 (imtuvas sustabdytas)
+more waiting	laukiama daugiau
+lines go out on	eilutės išsiunčiamos į
+, encrypted (AES-256-GCM)	, šifruota (AES-256-GCM)
+, in the clear	, be šifravimo
+Forget the chat and the packets heard so far	Pamiršti pokalbį ir kol kas girdėtus paketus
+Octets	Oktetai
+Payload	Krovinys
+no Flipper heard yet	Flipper dar negirdėta
+sending	siunčiama
+paused for sending	sustabdyta siuntimui
+Chat frequency	Pokalbio dažnis
+433.92 MHz is the app's default; the Flippers must all use the same frequency	433,92 MHz yra programos numatytasis; visi Flipper turi naudoti tą patį dažnį
+Receive only. Fleet Broadcast is a 16 channel, 75 Bd multiplex sent as 1200 Bd differential BPSK from UHF military SATCOM satellites. Channel 0 is for synchronisation; the other channels are usually random-looking, encrypted data. This screen finds the carrier, the clock and the frame and shows what each channel looks like. Nothing is decoded and nothing is decrypted.	Tik priėmimas. Fleet Broadcast yra 16 kanalų, 75 Bd multipleksas, siunčiamas kaip 1200 Bd diferencialinis BPSK iš UHF karinių SATCOM palydovų. 0 kanalas skirtas sinchronizacijai; kiti kanalai dažniausiai atrodo kaip atsitiktiniai, užšifruoti duomenys. Šis ekranas randa nešlį, taktą ir kadrą ir parodo, kaip atrodo kiekvienas kanalas. Nieko nedekoduojama ir neiššifruojama.
+sync pattern (repeats)	sinchronizacijos šablonas (kartojasi)
+reversals 1010...	perjungimai 1010...
+idle (constant)	tuščia (pastovu)
+random-looking, probably encrypted: not decoded	atsitiktinio atrodymo, greičiausiai užšifruota: nededekoduojama
+not enough data	per mažai duomenų
+One row per frame, newest at the bottom, one column per channel (0 on the left); a filled cell is a 1 bit.	Viena eilutė kiekvienam kadrui, naujausias apačioje, po vieną stulpelį kiekvienam kanalui (0 kairėje); užpildyta langelis – 1 bitas.
+start the receiver to look for a Fleet Broadcast carrier	paleiskite imtuvą, kad ieškotų Fleet Broadcast nešlio
+Clear##fbr	Išvalyti##fbr
+Forget the log and the symbol count	Pamiršti įrašą ir simbolių skaičių
