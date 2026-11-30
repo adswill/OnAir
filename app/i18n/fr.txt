@@ -7432,3 +7432,451 @@ Personal information	Informations personnelles
 The debug dump and the screenshot contain personal information.	Le fichier de débogage et la capture d'écran contiennent des informations personnelles.
 The debug dump contains personal information.	Le fichier de débogage contient des informations personnelles.
 The screenshot contains personal information.	La capture d'écran contient des informations personnelles.
+unproto / FEC repeat  	unproto / répétition FEC  
+repeat  	répétition  
+memory ARQ  	ARQ en mémoire  
+break-in  	break-in  
+QRT  	QRT  
+Not a usable backup: 	Pas une sauvegarde utilisable :  
+The backup does not match its manifest: 	La sauvegarde ne correspond pas à son manifeste :  
+Secrets: 	Secrets :  
+Could not make the safety backup, so nothing was restored: 	Impossible de faire la sauvegarde de sécurité, rien n'a donc été restauré :  
+Backup saved: 	Sauvegarde enregistrée :  
+ files saved to 	fichiers enregistrés dans  
+They can hold what you entered in OnAir (keys, passwords, callsigns, positions, messages) and information about this computer. Anyone you send the zip to, or who can see the GitHub issue, can read it.	Ils peuvent contenir ce que vous avez saisi dans OnAir (clés, mots de passe, indicatifs, positions, messages) ainsi que des informations sur cet ordinateur. Toute personne à qui vous envoyez le zip, ou qui peut voir le ticket GitHub, peut le lire.
+You can leave them out: press Abort and untick them. The report is then much less useful to find the problem.	Vous pouvez les exclure : appuyez sur Annuler et décochez-les. Le rapport est alors beaucoup moins utile pour trouver le problème.
+By pressing "I agree, continue" you confirm that you were told this personal information is saved in the zip and is sent along when you share it.	En appuyant sur « J'accepte, continuer », vous confirmez qu'on vous a informé que ces données personnelles sont enregistrées dans le zip et envoyées avec lui lors du partage.
+I agree, continue	J'accepte, continuer
+Abort	Annuler
+Report a problem	Signaler un problème
+OnAir saved its current state.	OnAir a enregistré son état actuel.
+OnAir crashed the last time it ran. Its state at the crash was saved.	OnAir a planté la dernière fois qu'il a tourné. Son état au moment du plantage a été enregistré.
+OnAir did not respond for a while. Its state at that moment was saved.	OnAir n'a pas répondu pendant un moment. Son état à ce moment-là a été enregistré.
+OnAir did not respond the last time it ran, and was closed. Its state at that moment was saved.	OnAir n'a pas répondu la dernière fois qu'il a tourné et a été fermé. Son état à ce moment-là a été enregistré.
+Answer the three questions and press Save. Attach the zip to a new issue on GitHub (github.com/adswill/OnAir/issues). Nothing is uploaded by OnAir.	Répondez aux trois questions et appuyez sur Enregistrer. Joignez le zip à un nouveau ticket sur GitHub (github.com/adswill/OnAir/issues). OnAir n'envoie rien.
+No stack dump	Pas de vidage de pile
+What were you doing?	Que faisiez-vous ?
+How can you reproduce it?	Comment peut-on reproduire le problème ?
+What is the core problem, or what do you want changed?	Quel est le problème de fond, ou que voulez-vous changer ?
+Troubleshooter (optional)	Assistant de dépannage (facultatif)
+In the zip	Dans le zip
+Debug dump: the stacks of all threads	Vidage de débogage : les piles de tous les threads
+Screenshot of the OnAir window	Capture d'écran de la fenêtre d'OnAir
+Information about this computer (processor, SIMD, graphics, memory)	Informations sur cet ordinateur (processeur, SIMD, graphisme, mémoire)
+Log, newest part	Journal, partie la plus récente
+The crash report of the last run	Le rapport de plantage de la dernière exécution
+The stack memory and the screenshot can hold personal data: keys, passwords, callsigns, positions, messages. Leave them out if that matters. Log lines that may hold a key, a token or a password are left out, and folder paths are shortened.	La mémoire de pile et la capture d'écran peuvent contenir des données personnelles : clés, mots de passe, indicatifs, positions, messages. Excluez-les si c'est important. Les lignes de journal pouvant contenir une clé, un jeton ou un mot de passe sont retirées, et les chemins de dossiers sont raccourcis.
+Show the information about this computer	Afficher les informations sur cet ordinateur
+Saved. Attach this file to a new GitHub issue.	Enregistré. Joignez ce fichier à un nouveau ticket GitHub.
+Could not write the zip file.	Impossible d'écrire le fichier zip.
+Show recording##iq	Afficher l'enregistrement##iq
+Skip silence	Ignorer le silence
+Audio recording writes to the file only while there is sound, like a squelch: the silent parts are left out, with a short lead-in and tail kept around each burst of sound.	L'enregistrement audio n'écrit dans le fichier que lorsqu'il y a du son, comme un squelch : les parties silencieuses sont omises, avec un court début et une fin gardés autour de chaque salve de son.
+Keep recording	Continuer l'enregistrement
+Audio recording carries on when you change the mode or the frequency, or stop the receiver. Off: it stops by itself then. The Stop button always works.	L'enregistrement audio se poursuit quand vous changez de mode ou de fréquence, ou quand vous arrêtez le récepteur. Désactivé : il s'arrête alors de lui-même. Le bouton Arrêter fonctionne toujours.
+Show recording##aud	Afficher l'enregistrement##aud
+Hear this channel	Écouter ce canal
+Play the tuned channel through the speakers in any mode, to recognise a signal: the radio's samples are demodulated as USB, LSB, narrow FM or AM. Stays silent while the mode plays its own sound.	Joue le canal réglé dans les haut-parleurs, dans n'importe quel mode, pour reconnaître un signal : les échantillons de la radio sont démodulés en USB, LSB, FM étroite ou AM. Reste silencieux quand le mode joue son propre son.
+Outputs...	Sorties...
+Where "Hear this channel" plays: the output device, a second output (for example a virtual audio cable for fldigi or WSJT-X) and a local network stream	Où joue « Écouter ce canal » : le périphérique de sortie, une seconde sortie (par exemple un câble audio virtuel pour fldigi ou WSJT-X) et un flux réseau local
+rec	enr
+Recording the radio's raw samples: click to stop	Enregistrement des échantillons bruts de la radio : cliquez pour arrêter
+Record the radio's raw samples (IQ) to a file, in the format chosen under Record IQ in the side panel	Enregistrer les échantillons bruts (IQ) de la radio dans un fichier, au format choisi sous Enregistrer IQ dans le panneau latéral
+Chart	Carte
+Photo	Photo
+Colour SSTV	SSTV couleur
+Chooses for the picture: Chart for a black and white weather chart, Colour SSTV for a colour SSTV picture, Satellite for weather satellites, Photo for the rest	Choisit pour l'image : Carte pour une carte météo en noir et blanc, SSTV couleur pour une image SSTV en couleur, Satellite pour les satellites météo, Photo pour le reste
+Weather charts: slant and line start fixed, broken lines repaired, specks removed, black and white levels tuned around the ink threshold, text sharpened. Never blurs thin lines	Cartes météo : pente et début de ligne fixés, lignes brisées réparées, taches retirées, niveaux noir et blanc réglés autour du seuil d'encre, texte affiné. Ne floute jamais les lignes fines
+Photos and slides: specks removed, gentle edge-preserving denoise, auto levels, sharpening	Photos et diapositives : taches retirées, débruitage doux préservant les contours, niveaux automatiques, netteté
+Weather satellites: stripes evened out, broken lines repaired, specks removed, auto levels, local contrast (CLAHE), light sharpening	Satellites météo : rayures uniformisées, lignes brisées réparées, taches retirées, niveaux automatiques, contraste local (CLAHE), netteté légère
+Colour SSTV: slant fixed, broken lines repaired, colour fringes (chroma offset) fixed, chroma noise smoothed, colour cast removed, auto levels	SSTV couleur : pente corrigée, lignes brisées réparées, franges de couleur (décalage de chrominance) corrigées, bruit de chrominance lissé, dominante de couleur retirée, niveaux automatiques
+Your own settings (any slider in the settings switches to this)	Vos propres réglages (tout curseur des réglages passe à ce mode)
+Sea, land, cloud	Mer, terre, nuages
+Temperature (infrared)	Température (infrarouge)
+Geometry	Géométrie
+Automatic slant	Pente automatique
+Measures the clock error from how the line starts drift down the picture and straightens it	Mesure l'erreur d'horloge à partir de la dérive du début des lignes le long de l'image, et la redresse
+Slant (px per line)	Pente (px par ligne)
+Automatic line start	Début de ligne automatique
+Finds the sync bar or margin and turns the picture round so it is not split in two	Trouve la barre de synchro ou la marge et retourne l'image pour qu'elle ne soit pas coupée en deux
+Line start shift (px)	Décalage du début de ligne (px)
+Repair broken lines	Réparer les lignes brisées
+Line jitter	Gigue de ligne
+Lines up each line with the ones around it (timing jitter)	Aligne chaque ligne sur celles qui l'entourent (gigue de synchronisation)
+Width as received	Largeur telle que reçue
+Fax width	Largeur du fax
+Noise	Bruit
+Remove specks	Retirer les taches
+Even out stripes	Uniformiser les rayures
+Even out bands	Uniformiser les bandes
+Denoise	Débruitage
+Non-local means	Moyennes non locales
+Stronger and slower than the default bilateral filter (not used while a picture is still arriving)	Plus fort et plus lent que le filtre bilatéral par défaut (non utilisé tant qu'une image arrive)
+Deinterlace	Désentrelacer
+Chart levels	Niveaux de carte
+Black ink and white paper found from the picture; the step between them made harder without making thin lines jagged	Encre noire et papier blanc trouvés dans l'image ; la transition entre les deux est durcie sans rendre les lignes fines dentelées
+Auto levels	Niveaux automatiques
+Local contrast (CLAHE)	Contraste local (CLAHE)
+Detail and colour	Détail et couleur
+Sharpen	Netteté
+Sharpen radius	Rayon de netteté
+Upscale x2	Agrandir x2
+Lanczos, held to the range of the pixels around (no ringing); not used while a picture is still arriving	Lanczos, borné à la plage des pixels voisins (sans halo) ; non utilisé tant qu'une image arrive
+Colour fringes	Franges de couleur
+Moves the colour back under the brightness (SSTV chroma offset) and smooths the colour noise more than the detail	Ramène la couleur sous la luminosité (décalage de chrominance SSTV) et lisse le bruit de couleur plus que le détail
+Colour cast	Dominante de couleur
+Enhance	Améliorer
+Shows the picture enhanced. The picture as received is always kept and saved as it is	Affiche l'image améliorée. L'image telle que reçue est toujours conservée et enregistrée telle quelle
+Enhancement settings	Réglages d'amélioration
+after	après
+before | after	avant | après
+Before and after: the part left of the line is the picture as received	Avant et après : la partie à gauche de la ligne est l'image telle que reçue
+Hold to compare	Maintenir pour comparer
+Save enhanced PNG...	Enregistrer le PNG amélioré...
+Apply to all new images	Appliquer à toutes les nouvelles images
+new pictures start enhanced, and the gallery keeps an enhanced copy next to each one	les nouvelles images démarrent améliorées, et la galerie garde une copie améliorée à côté de chacune
+enhancing...	amélioration en cours...
+error	erreur
+settings##x	Réglages##x
+%s, %llu sent, %llu dropped, %llu reconnects	%s, %llu envoyés, %llu perdus, %llu reconnexions
+Host	Hôte
+Key / id line (optional)	Ligne clé / identifiant (facultatif)
+Add a target...	Ajouter une cible...
+more frames like it	d'autres trames de ce type
+SondeHub (tracker.sondehub.org)	SondeHub (tracker.sondehub.org)
+off by default, see note	désactivé par défaut, voir la note
+SondeHub upload is switched off until SondeHub has validated OnAir's decoders (see issue #526)	L'envoi vers SondeHub reste désactivé tant que SondeHub n'a pas validé les décodeurs d'OnAir (voir le ticket n° 526)
+The SondeHub database and map. Not APRS-IS: OnAir sends the frames over HTTPS in SondeHub's own format, every 15 s.	La base de données et la carte de SondeHub. Ce n'est pas APRS-IS : OnAir envoie les trames en HTTPS dans le format propre à SondeHub, toutes les 15 s.
+%s, %llu frames uploaded, %llu station uploads, %llu dropped, %llu retries	%s, %llu trames envoyées, %llu envois de stations, %llu perdus, %llu nouvelles tentatives
+%llu frames kept back (last: %s)	%llu trames retenues (dernière : %s)
+last upload:	dernier envoi :
+Uploader callsign	Indicatif de l'envoyeur
+Antenna (optional)	Antenne (facultatif)
+Send my station position (shown on the SondeHub map)	Envoyer ma position de station (affichée sur la carte SondeHub)
+Chase car: send my moving GPS position every 30 s	Voiture suiveuse : envoyer ma position GPS en mouvement toutes les 30 s
+Needs a live GPS position (Radiosonde map > My position > GPS). Without one the chase position is not sent.	Nécessite une position GPS en direct (Carte des radiosondes > Ma position > GPS). Sans elle, la position de la voiture n'est pas envoyée.
+The uploader callsign needs 3 to 64 characters.	L'indicatif de l'envoyeur doit comporter de 3 à 64 caractères.
+What is sent##sondehubjson	Ce qui est envoyé##sondehubjson
+Station record (PUT /listeners):	Fiche de la station (PUT /listeners) :
+(not sent yet)	(pas encore envoyé)
+Last telemetry upload (PUT /sondes/telemetry, gzip-compressed):	Dernier envoi de télémétrie (PUT /sondes/telemetry, compressé en gzip) :
+SondeHub's last answer:	Dernière réponse de SondeHub :
+(none yet)	(aucune pour l'instant)
+Advanced##sondehubadv	Avancé##sondehubadv
+upload every (s)##sondehub	envoi toutes les (s)##sondehub
+SondeHub's own uploader uses 15 s. While a DFM or Meisei sonde is heard the wait is 1.5 times longer (at most 30 s) so SondeHub's checks get enough points.	L'envoyeur officiel de SondeHub utilise 15 s. Pendant qu'une radiosonde DFM ou Meisei est reçue, l'attente est 1,5 fois plus longue (30 s au maximum) pour que SondeHub ait assez de points.
+Contact e-mail (optional, only the SondeHub admins see it)	E-mail de contact (facultatif, vu seulement par les administrateurs de SondeHub)
+Server##sondehubsrv	Serveur##sondehubsrv
+%s, %llu packets forwarded, %llu beacons, %llu dropped, %llu reconnects	%s, %llu paquets transmis, %llu balises, %llu perdus, %llu reconnexions
+last line:	dernière ligne :
+Callsign-SSID	Indicatif-SSID
+beacon every (min)	balise toutes les (min)
+Not a valid callsign (like DG9BFC-10).	Indicatif non valide (comme DG9BFC-10).
+Everything that sends what you receive to a website or service. Each one is off until you tick it. Your callsign and location are in My station.	Tout ce qui envoie ce que vous recevez vers un site ou un service. Chacun est désactivé tant que vous ne le cochez pas. Votre indicatif et votre position sont dans Ma station.
+APRS-IS	APRS-IS
+Receive-only: packets heard on the air go to APRS-IS, nothing from the Internet is ever sent out on the air. Your passcode stays in your settings only.	Réception seule : les paquets entendus sur l'air sont envoyés vers APRS-IS ; rien d'Internet n'est jamais émis sur l'air. Votre code d'accès reste uniquement dans vos réglages.
+Not a valid callsign (like LY1ABC or LY1ABC-10).	Indicatif non valide (comme LY1ABC ou LY1ABC-10).
+Advanced##aprsgate	Avancé##aprsgate
+packets per minute, all	paquets par minute, tous
+packets per minute, per station	paquets par minute, par station
+same packet again after (s)	même paquet à nouveau après (s)
+WSPRnet	WSPRnet
+Send WSPR spots to WSPRnet (wsprnet.org)	Envoyer les spots WSPR à WSPRnet (wsprnet.org)
+%s, %llu spots sent, %llu duplicates skipped, %llu failed	%s, %llu spots envoyés, %llu doublons ignorés, %llu échecs
+WSPR decodes only. Spots are public. A valid amateur radio callsign and locator are required.	Décodages WSPR uniquement. Les spots sont publics. Un indicatif radioamateur valide et un locator sont nécessaires.
+Radiosonde upload (SondeHub, APRS-IS)	Envoi des radiosondes (SondeHub, APRS-IS)
+ADS-B aggregators	Agrégateurs ADS-B
+Send to aggregators (each target is off until you tick it, with your own account details)	Envoyer aux agrégateurs (chaque cible reste désactivée tant que vous ne la cochez pas, avec vos propres coordonnées de compte)
+AIS aggregators	Agrégateurs AIS
+KISS (packet radio)	KISS (radio paquet)
+Your callsign, location and antenna height in one place. The uploads, the maps and the sonde look angles use them.	Votre indicatif, votre position et la hauteur de votre antenne au même endroit. Les envois, les cartes et les angles de visée des sondes les utilisent.
+Use it for all upload targets	Les utiliser pour toutes les cibles d'envoi
+Copies this callsign into PSK Reporter, WSPRnet (without the -SSID), SondeHub and the radiosonde APRS-IS targets. The APRS-IS passcodes stay as they are.	Copie cet indicatif dans PSK Reporter, WSPRnet (sans le -SSID), SondeHub et les cibles APRS-IS des radiosondes. Les codes d'accès APRS-IS restent inchangés.
+No location set yet.	Aucune position définie pour l'instant.
+locator or latitude, longitude##stnloc	locator ou latitude, longitude##stnloc
+A Maidenhead locator (JN55wi) or coordinates (54.68, 25.28). Press Enter.	Un locator de Maidenhead (JN55wi) ou des coordonnées (54.68, 25.28). Appuyez sur Entrée.
+Set location from the map	Définir la position depuis la carte
+Location settings...	Réglages de position...
+Antenna height	Hauteur de l'antenne
+Own height (m)##sondeown	Hauteur propre (m)##sondeown
+Set your antenna height above sea level, in metres. It goes into the station position of the uploads and is used for the line-of-sight angle to a sonde. Press Enter.	Indiquez la hauteur de votre antenne au-dessus du niveau de la mer, en mètres. Elle entre dans la position de la station des envois et sert à l'angle de visibilité directe vers une sonde. Appuyez sur Entrée.
+Height is 0 m: set your antenna height above sea level.	La hauteur est de 0 m : indiquez la hauteur de votre antenne au-dessus du niveau de la mer.
+For a map or navigation program that takes a GPS: the sonde chosen in the radiosonde list is sent as GPS sentences.	Pour une carte ou un logiciel de navigation qui reçoit un GPS : la sonde choisie dans la liste des radiosondes est envoyée sous forme de phrases GPS.
+Selected sonde in Google Earth	Sonde sélectionnée dans Google Earth
+Upload to websites	Envoyer vers des sites web
+Send to programs	Envoyer vers des logiciels
+Share my radio	Partager ma radio
+My station	Ma station
+Serial / NMEA output	Sortie série / NMEA
+Install the Aaronia RTSA-Suite PRO	Installer l'Aaronia RTSA-Suite PRO
+OnAir drives the SPECTRAN V6 and V6 ECO through Aaronia's RTSA API library, which comes with the RTSA-Suite PRO. OnAir cannot include it.	OnAir pilote le SPECTRAN V6 et le V6 ECO par la bibliothèque RTSA API d'Aaronia, fournie avec la RTSA-Suite PRO. OnAir ne peut pas l'inclure.
+Aaronia offers the RTSA-Suite PRO for Windows and Linux. On a Mac, use the SPECTRAN from a Windows or Linux computer.	Aaronia propose la RTSA-Suite PRO pour Windows et Linux. Sur Mac, utilisez le SPECTRAN depuis un ordinateur Windows ou Linux.
+Download the RTSA-Suite PRO for Windows from aaronia.com/downloads and install it (with its SPECTRAN V6 driver).	Téléchargez la RTSA-Suite PRO pour Windows sur aaronia.com/downloads et installez-la (avec son pilote SPECTRAN V6).
+Download the RTSA-Suite PRO for Linux from aaronia.com/downloads and install it (to /opt/aaronia-rtsa-suite).	Téléchargez la RTSA-Suite PRO pour Linux sur aaronia.com/downloads et installez-la (dans /opt/aaronia-rtsa-suite).
+Add Aaronia's udev rule as its installer explains, then unplug and replug the SPECTRAN.	Ajoutez la règle udev d'Aaronia comme l'explique son installeur, puis débranchez et rebranchez le SPECTRAN.
+Restart OnAir and press the refresh button next to the radio list.	Redémarrez OnAir et appuyez sur le bouton d'actualisation à côté de la liste des radios.
+Open Aaronia downloads	Ouvrir les téléchargements Aaronia
+SPECTRAN notes	Notes SPECTRAN
+Install the Tektronix RSA API	Installer la RSA API de Tektronix
+OnAir drives the Tektronix RSA306, RSA500A and RSA600A through Tektronix's RSA API library, a free download from tek.com. OnAir cannot include it.	OnAir pilote les RSA306, RSA500A et RSA600A de Tektronix par la bibliothèque RSA API de Tektronix, téléchargeable gratuitement sur tek.com. OnAir ne peut pas l'inclure.
+Tektronix offers the RSA API for Windows and Linux. On a Mac, use the analyser from a Windows or Linux computer.	Tektronix propose la RSA API pour Windows et Linux. Sur Mac, utilisez l'analyseur depuis un ordinateur Windows ou Linux.
+Close SignalVu-PC if it is open.	Fermez SignalVu-PC s'il est ouvert.
+Download the RSA API for Linux from tek.com (Support > Software, search for "RSA API") and install it as its notes explain, with its udev rule.	Téléchargez la RSA API pour Linux sur tek.com (Support > Logiciels, recherchez « RSA API ») et installez-la comme l'explique sa notice, avec sa règle udev.
+Open the RSA API download	Ouvrir le téléchargement de la RSA API
+Tektronix RSA notes	Notes Tektronix RSA
+Set up the RX888 MkII on Windows	Configurer le RX888 MkII sous Windows
+OnAir talks to the RX888 MkII over USB with libusb. On Windows the radio needs the WinUSB driver from Zadig for both USB IDs: 04B4:00F3 (boot loader) and 04B4:00F1 (running, "RX888mk2"). Use a USB 3 port; official packages include SDDC_FX3.img in the codecs folder.	OnAir communique avec le RX888 MkII en USB via libusb. Sous Windows, la radio a besoin du pilote WinUSB de Zadig pour les deux identifiants USB : 04B4:00F3 (chargeur de démarrage) et 04B4:00F1 (en fonctionnement, « RX888mk2 »). Utilisez un port USB 3 ; les paquets officiels contiennent SDDC_FX3.img dans le dossier codecs.
+On macOS and Linux this Windows driver step does not apply; use udev rules on Linux if the radio is not listed.	Sous macOS et Linux, cette étape de pilote Windows ne s'applique pas ; utilisez les règles udev sous Linux si la radio n'est pas listée.
+Install WinUSB with Zadig (zadig.akeo.ie): Options → List All Devices.	Installez WinUSB avec Zadig (zadig.akeo.ie) : Options → List All Devices.
+Install WinUSB for 04B4:00F3, then again for 04B4:00F1 (RX888mk2).	Installez WinUSB pour 04B4:00F3, puis de nouveau pour 04B4:00F1 (RX888mk2).
+Unplug the USB cable, plug into a USB 3 port on the computer, then press refresh in the radio list.	Débranchez le câble USB, branchez-le sur un port USB 3 de l'ordinateur, puis appuyez sur actualiser dans la liste des radios.
+Install OnAir's udev rules (install-udev-rules.sh), then unplug and replug the radio.	Installez les règles udev d'OnAir (install-udev-rules.sh), puis débranchez et rebranchez la radio.
+Open Zadig	Ouvrir Zadig
+RX888 notes	Notes RX888
+The IC-R8600 needs Icom's firmware file	L'IC-R8600 a besoin du fichier de micrologiciel d'Icom
+The I/Q OUT port of the IC-R8600 has no program of its own: OnAir loads Icom's firmware into its RAM each time (nothing is flashed to the radio). The file is Icom's, so OnAir cannot include it.	Le port I/Q OUT de l'IC-R8600 n'a pas de programme propre : OnAir charge le micrologiciel d'Icom dans sa RAM à chaque fois (rien n'est gravé dans la radio). Le fichier appartient à Icom, OnAir ne peut donc pas l'inclure.
+Copy that file to this computer.	Copiez ce fichier sur cet ordinateur.
+Open Radio settings for the radio and choose Import Icom firmware.	Ouvrez les réglages de la radio et choisissez Importer le micrologiciel Icom.
+Set up the IC-R8600 I/Q port on Windows	Configurer le port I/Q de l'IC-R8600 sous Windows
+OnAir talks to the IC-R8600 I/Q port over USB with libusb. On Windows it needs the WinUSB driver for both USB IDs: 0C26:0022 (before the firmware) and 0C26:0023 (running). Icom's own driver, HDSDR and OnAir cannot share the port.	OnAir communique avec le port I/Q de l'IC-R8600 en USB via libusb. Sous Windows, il a besoin du pilote WinUSB pour les deux identifiants USB : 0C26:0022 (avant le micrologiciel) et 0C26:0023 (en fonctionnement). Le pilote propre d'Icom, HDSDR et OnAir ne peuvent pas partager le port.
+This is a Windows driver problem. On this system, close any other program that uses the radio, unplug the I/Q USB cable, plug it in again and press the refresh button.	C'est un problème de pilote Windows. Sur ce système, fermez tout autre logiciel qui utilise la radio, débranchez le câble USB I/Q, rebranchez-le et appuyez sur le bouton d'actualisation.
+Close HDSDR and any other program that uses the radio.	Fermez HDSDR et tout autre logiciel qui utilise la radio.
+In Zadig (zadig.akeo.ie), List All Devices and install WinUSB for 0C26:0022, then again for 0C26:0023 once it has appeared.	Dans Zadig (zadig.akeo.ie), List All Devices puis installez WinUSB pour 0C26:0022, puis de nouveau pour 0C26:0023 une fois qu'il est apparu.
+Unplug and replug the I/Q USB cable, then press the refresh button.	Débranchez et rebranchez le câble USB I/Q, puis appuyez sur le bouton d'actualisation.
+The RX888 came back on the Cypress driver	Le RX888 est revenu avec le pilote Cypress
+OnAir loaded the RX888 firmware, and the radio then reconnects as USB ID 04B4:00F1. The Cypress driver from the official RX-888 setup (the one HDSDR and ExtIO use) has that device. OnAir talks to the radio with libusb instead, and it does not ship a driver.	OnAir a chargé le micrologiciel du RX888, et la radio se reconnecte alors sous l'identifiant USB 04B4:00F1. Le pilote Cypress de l'installation officielle du RX-888 (celui qu'utilisent HDSDR et ExtIO) gère ce périphérique. OnAir parle à la radio via libusb à la place, et il ne fournit aucun pilote.
+This is a Windows driver. On this system, unplug the radio, plug it into a USB 3 port and try again.	C'est un pilote Windows. Sur ce système, débranchez la radio, branchez-la sur un port USB 3 et réessayez.
+Install the WinUSB driver once with Zadig (zadig.akeo.ie): Options, List All Devices, choose the device whose USB ID is 04B4:00F1, choose the driver WinUSB, then Install.	Installez une fois le pilote WinUSB avec Zadig (zadig.akeo.ie) : Options, List All Devices, choisissez le périphérique dont l'identifiant USB est 04B4:00F1, choisissez le pilote WinUSB, puis Installer.
+Do the same for 04B4:00F3 if OnAir can no longer see the radio before it starts.	Faites de même pour 04B4:00F3 si OnAir ne voit plus la radio avant son démarrage.
+Unplug the radio, plug it into a USB 3 port and press the refresh button.	Débranchez la radio, branchez-la sur un port USB 3 et appuyez sur le bouton d'actualisation.
+The RX888 did not come back after its firmware loaded	Le RX888 n'est pas revenu après le chargement de son micrologiciel
+Starting the RX888 loads a program into its USB chip. The radio disconnects (that is the USB sound) and connects again as a new device. OnAir looked for that new device and it did not show up in time.	Le démarrage du RX888 charge un programme dans sa puce USB. La radio se déconnecte (c'est le son USB) puis se reconnecte comme nouveau périphérique. OnAir a cherché ce nouveau périphérique, qui n'est pas apparu à temps.
+Unplug the radio, plug it into a USB 3 port on the computer and press the refresh button.	Débranchez la radio, branchez-la sur un port USB 3 de l'ordinateur et appuyez sur le bouton d'actualisation.
+Try once more.	Réessayez une fois de plus.
+In Zadig (zadig.akeo.ie), List All Devices and install the WinUSB driver for USB ID 04B4:00F1. The USB package from the official RX-888 setup hides this device from OnAir, and OnAir does not ship a driver.	Dans Zadig (zadig.akeo.ie), List All Devices, puis installez le pilote WinUSB pour l'identifiant USB 04B4:00F1. Le paquet USB de l'installation officielle du RX-888 masque ce périphérique à OnAir, et OnAir ne fournit aucun pilote.
+Press the refresh button.	Appuyez sur le bouton d'actualisation.
+The radio is busy	La radio est occupée
+Another program, or another receiver in OnAir, is using this radio. Only one can use it at a time.	Un autre logiciel, ou un autre récepteur dans OnAir, utilise cette radio. Une seule application peut l'utiliser à la fois.
+Close the other program (another SDR program, a second OnAir, a command line tool).	Fermez l'autre logiciel (un autre logiciel SDR, une seconde instance d'OnAir, un outil en ligne de commande).
+Unplug the radio, plug it in again and press the refresh button next to the radio list.	Débranchez la radio, rebranchez-la et appuyez sur le bouton d'actualisation à côté de la liste des radios.
+This account may not use the radio	Ce compte n'est peut-être pas autorisé à utiliser la radio
+The radio is plugged in, but the system does not let your account open it.	La radio est branchée, mais le système ne laisse pas votre compte l'ouvrir.
+If it still fails, close other SDR programs.	Si cela échoue encore, fermez les autres logiciels SDR.
+The radio has the wrong driver	La radio a le mauvais pilote
+The system gave the radio a driver OnAir cannot use.	Le système a attribué à la radio un pilote qu'OnAir ne peut pas utiliser.
+Close other SDR programs that may have taken the radio.	Fermez les autres logiciels SDR qui ont pu prendre la radio.
+Plug the radio in on USB 3 for an RX888 MkII.	Branchez le RX888 MkII sur un port USB 3.
+Install WinUSB with Zadig (zadig.akeo.ie) for 04B4:00F3 and 04B4:00F1, then unplug and replug.	Installez WinUSB avec Zadig (zadig.akeo.ie) pour 04B4:00F3 et 04B4:00F1, puis débranchez et rebranchez.
+A HackRF, Airspy or RTL-SDR needs WinUSB the same way.	Un HackRF, un Airspy ou un RTL-SDR a besoin de WinUSB de la même façon.
+Picture deleted.	Image supprimée.
+Undo##picdel	Annuler##picdel
+Delete this picture (Undo for a few seconds)	Supprimer cette image (Annuler pendant quelques secondes)
+Operating system	Système d'exploitation
+Processor	Processeur
+Instructions	Instructions
+Memory (RAM)	Mémoire (RAM)
+Graphics card	Carte graphique
+Graphics API	API graphique
+GPU computing	Calcul GPU
+FFmpeg	FFmpeg
+Item	Élément
+Minimum	Minimum
+Recommended	Recommandé
+This computer	Cet ordinateur
+Green: OK. Amber: works, below the recommended. Red: below the minimum.	Vert : OK. Orange : fonctionne, sous le recommandé. Rouge : sous le minimum.
+Trying the encoders of this computer...	Essai des encodeurs de cet ordinateur...
+work on this computer	fonctionne sur cet ordinateur
+A red cross on an optional line is not a problem: OnAir uses another encoder, or the add-on is only for some countries.	Une croix rouge sur une ligne facultative n'est pas un problème : OnAir utilise un autre encodeur, ou le module complémentaire n'existe que pour certains pays.
+Media	Médias
+FFmpeg name	Nom FFmpeg
+works	fonctionne
+missing (optional)	absent (facultatif)
+Looking for the radio drivers and the radios plugged in...	Recherche des pilotes des radios et des radios branchées...
+Copy to clipboard##usb	Copier dans le presse-papiers##usb
+Copies the USB radio drivers list as text	Copie la liste des pilotes USB des radios en texte
+A driver library is only needed for its own radio. A radio with a red cross is plugged in but cannot be opened: the line says why.	Une bibliothèque de pilote n'est nécessaire que pour sa propre radio. Une radio marquée d'une croix rouge est branchée mais ne peut pas être ouverte : la ligne indique pourquoi.
+Driver or radio	Pilote ou radio
+ready	prêt
+cannot be opened	ne peut pas être ouvert
+No radio OnAir knows is plugged in.	Aucune radio connue d'OnAir n'est branchée.
+Hardware	Matériel
+Copy to clipboard	Copier dans le presse-papiers
+Copies everything on this page as text, for a bug report or a forum post	Copie tout le contenu de cette page en texte, pour un rapport de bogue ou un message de forum
+Minimum requirements	Configuration minimale
+Media support	Prise en charge des médias
+USB radio drivers	Pilotes USB des radios
+ship	navire
+call sign	indicatif
+Rare catch	Prise rare
+Dossier	Dossier
+Latest messages	Derniers messages
+Search everything heard	Rechercher tout ce qui a été entendu
+Call sign, ICAO address, MMSI, frequency (162.025) or a word	Indicatif, adresse ICAO, MMSI, fréquence (162.025) ou un mot
+The message history could not be opened.	L'historique des messages n'a pas pu être ouvert.
+Not heard yet.	Pas encore entendu.
+First heard (UTC)	Premier entendu (UTC)
+Last heard (UTC)	Dernier entendu (UTC)
+(no identity)	(aucune identité)
+Rare catch alerts	Alertes de prises rares
+Nothing yet. Findings appear here as the decoders hear things.	Rien pour l'instant. Les découvertes apparaissent ici au fur et à mesure que les décodeurs entendent des signaux.
+Area	Zone
+Finding	Découverte
+Set your call sign and locator in the Ham radio mode to see who hears you.	Renseignez votre indicatif et votre locator dans le mode Radioamateur pour voir qui vous entend.
+Who hears me (FT8, FT4, JS8)	Qui m'entend (FT8, FT4, JS8)
+No station has called or answered you yet.	Aucune station ne vous a encore appelé ou répondu.
+Their report	Leur rapport
+Your SNR	Votre SNR
+Balance	Bilan
+Their report of you minus your SNR of them: above 0 they hear you better than you hear them	Leur rapport sur vous moins votre SNR sur eux : au-dessus de 0, ils vous entendent mieux que vous ne les entendez
+Antenna pattern from decodes	Diagramme d'antenne d'après les décodages
+%zu located decodes; the distance is taken out, what is left per direction:	%zu décodages localisés ; la distance est retirée, il reste la répartition par direction :
+APRS network health	État du réseau APRS
+%d stations beacon too often, %d use an obsolete or long path	%d stations émettent leurs balises trop souvent, %d utilisent un chemin obsolète ou trop long
+every	toutes les
+Talkgroups: busiest hours (local time)	Groupes de conversation : heures les plus chargées (heure locale)
+No talkgroup calls yet (DMR, P25, NXDN, TETRA, trunked systems).	Aucun appel de groupe pour l'instant (DMR, P25, NXDN, TETRA, réseaux à canaux partagés).
+Busiest	La plus chargée
+Next busy	Prochaine charge
+Trunk load (Erlang B)	Charge du réseau à canaux partagés (Erlang B)
+%s: %d channels seen, the first hour is not over yet	%s : %d canaux vus, la première heure n'est pas encore écoulée
+%s, hour from %s UTC: %d calls, %.2f Erlang carried, %.2f offered, %d channels, blocking %.1f %%, peak %d at once	%s, heure à partir de %s UTC : %d appels, %.2f Erlang écoulés, %.2f offerts, %d canaux, blocage %.1f %%, pic de %d simultanés
+Automatic and test pages	Pages automatiques et de test
+None found yet: a capcode needs seven pages of the same text at a steady pace.	Aucune pour l'instant : un capcode a besoin de sept messages identiques à un rythme régulier.
+%s every %s	%s toutes les %s
+Learned broadcast schedules (UTC)	Horaires de diffusion appris (UTC)
+None yet: a slot is learned after decodes at the same time on three days.	Aucun pour l'instant : un créneau est appris après des décodages à la même heure pendant trois jours.
+Thermals (FLARM, OGN): last 30 minutes	Ascendances (FLARM, OGN) : 30 dernières minutes
+None yet: a thermal is a glider circling and climbing. They also show on the FLARM map.	Aucune pour l'instant : une ascendance est un planeur qui tourne et prend de l'altitude. Elles apparaissent aussi sur la carte FLARM.
+Altitude band	Tranche d'altitude
+Gliders	Planeurs
+Where	Où
+Last used (UTC)	Dernière utilisation (UTC)
+HFDL propagation: share of squitters heard per UTC hour	Propagation HFDL : part des squitters entendus par heure UTC
+No HFDL ground station heard yet. Learned over days; kept between runs.	Aucune station au sol HFDL entendue pour l'instant. Appris sur plusieurs jours ; conservé d'un lancement à l'autre.
+Best frequency this hour: %d kHz (%.1f stations' worth of squitters)	Meilleure fréquence cette heure : %d kHz (environ %.1f stations en squitters)
+00 - 23 UTC	00 - 23 UTC
+Manoeuvre alerts (emergency squawks, steep descents and climbs, sharp turns, go-arounds) appear under Findings.	Les alertes de manœuvre (codes d'urgence, descentes et montées raides, virages serrés, remises de gaz) apparaissent dans Découvertes.
+AIS ducting	Conduit AIS
+Set the receiver position (Settings) to measure AIS ranges.	Réglez la position du récepteur (Réglages) pour mesurer les portées AIS.
+Normal range %.0f km (%zu samples), ducting beyond %.0f km, farthest ever %.0f km	Portée normale %.0f km (%zu mesures), conduit au-delà de %.0f km, record %.0f km
+Ducting now, since %s UTC	Conduit en cours, depuis %s UTC
+No ducting now.	Pas de conduit en cours.
+NAVTEX warnings in force	Avertissements NAVTEX en vigueur
+None: warnings are kept from the NAVTEX messages decoded, until cancelled or expired.	Aucun : les avertissements sont conservés à partir des messages NAVTEX décodés, jusqu'à leur annulation ou leur expiration.
+until %s UTC	jusqu'à %s UTC
+Mesh census (Meshtastic, MeshCore, LoRa APRS, MeshCom)	Recensement des réseaux maillés (Meshtastic, MeshCore, LoRa APRS, MeshCom)
+No mesh packet yet.	Aucun paquet maillé pour l'instant.
+%zu nodes (%zu in the last hour), %llu packets, channel use %.1f %% in the last hour	%zu nœuds (%zu dans la dernière heure), %llu paquets, occupation du canal %.1f %% dans la dernière heure
+Roles: %s	Rôles : %s
+Hops (packets): %s	Sauts (paquets) : %s
+Busiest hours (UTC): %s	Heures les plus chargées (UTC) : %s
+Fewest hops	Moins de sauts
+Airtime	Temps d'antenne
+LoRaWAN health	État du LoRaWAN
+No LoRaWAN frame yet (LoRaWAN mode, or the mesh mode's LoRaWAN channels).	Aucune trame LoRaWAN pour l'instant (mode LoRaWAN, ou canaux LoRaWAN du mode maillé).
+This hour: %u join requests, %u join accepts, %u uplinks, %u downlinks	Cette heure : %u demandes d'adhésion, %u adhésions acceptées, %u liaisons montantes, %u liaisons descendantes
+Spreading factors, last 24 h: %s	Facteurs d'étalement, 24 dernières heures : %s
+%s: %.0f %% lost (%u of %u), %u repeats, %u restarts	%s : %.0f %% perdus (%u sur %u), %u répétitions, %u redémarrages
+My water meters (wireless M-Bus)	Mes compteurs d'eau (M-Bus sans fil)
+Mark your own meter in the Wireless M-Bus mode (Meters, select it) to check it for leaks.	Repérez votre propre compteur dans le mode M-Bus sans fil (Compteurs, sélectionnez-le) pour vérifier les fuites.
+%s: %.0f L on the register; last night %s, usual %s; %.0f h since the water last stood still	%s : %.0f L au compteur ; la nuit dernière %s, d'habitude %s ; %.0f h depuis la dernière immobilité de l'eau
+Insights	Analyses
+Findings	Découvertes
+Ham	Radioamateur
+HF utility	Utilitaires HF
+Aviation	Aviation
+Marine	Marine
+IoT	IoT
+Broadcast and TV	Radiodiffusion et TV
+Satellites and science	Satellites et sciences
+Analyse decodes	Analyser les décodages
+Who hears me, antenna pattern, APRS health, talkgroup activity, trunk load, automatic pages, overdue broadcasts, aircraft manoeuvres, thermals, HFDL propagation, AIS ducting, NAVTEX warnings, mesh census, LoRaWAN health, my water meter. All of it stays on this computer.	Qui m'entend, diagramme d'antenne, état de l'APRS, activité des groupes, charge des réseaux, pages automatiques, diffusions en retard, manœuvres d'avions, ascendances, propagation HFDL, conduit AIS, avertissements NAVTEX, recensement des réseaux maillés, état du LoRaWAN, mon compteur d'eau. Tout reste sur cet ordinateur.
+Clear findings	Effacer les découvertes
+Decoding ...	Décodage...
+%zu frames from %.1f s of recording (%llu sync words, %llu symbols)	%zu trames sur %.1f s d'enregistrement (%llu mots de synchro, %llu symboles)
+Wrote	Écrit
+Cannot write	Écriture impossible
+Test signal: %d frames sent, %d decoded correctly, %zu listed (SNR %.0f dB, offset %.0f Hz, clock %.0f ppm)	Signal de test : %d trames envoyées, %d décodées correctement, %zu listées (SNR %.0f dB, décalage %.0f Hz, horloge %.0f ppm)
+Time (s)	Temps (s)
+Sync err	Erreur de synchro
+FEC fixed	FEC corrigé
+FEC	FEC
+bad	mauvais
+"0x2DD4" (hex, 4 bits per digit), "0b1011" or "1011" (bits)	« 0x2DD4 » (hexa, 4 bits par chiffre), « 0b1011 » ou « 1011 » (bits)
+Id (file name)	Identifiant (nom de fichier)
+Per subcarrier	Par sous-porteuse
+Cyclic prefix (samples)	Préfixe cyclique (échantillons)
+Carrier delay (symbols before each block)	Délai de porteuse (symboles avant chaque bloc)
+Carrier-off lead-in before each OFDM block (the transmitter's key-up delay); 0 = none	Silence de porteuse avant chaque bloc OFDM (délai d'armement de l'émetteur) ; 0 = aucun
+Used subcarriers	Sous-porteuses utilisées
+Pilot every n subcarriers (0 = none)	Pilote toutes les n sous-porteuses (0 = aucun)
+Symbol rate below is the OFDM symbol rate; the block runs at symbol rate x (FFT size + cyclic prefix)	Le débit de symboles ci-dessous est celui de l'OFDM ; le bloc tourne au débit de symboles x (taille FFT + préfixe cyclique)
+Levels	Niveaux
+Symbol rate (Bd)	Débit de symboles (Bd)
+Symbols on the air per second; with Manchester and the other line codes this counts the chips	Symboles émis par seconde ; avec Manchester et les autres codes de ligne, on compte les chips
+Deviation (Hz, 0 = symbol rate / 2)	Excursion (Hz, 0 = débit de symboles / 2)
+Gaussian BT	BT gaussien
+Differential (DPSK)	Différentiel (DPSK)
+Gray-coded symbols	Symboles en code de Gray
+Offset from the tuned frequency (Hz)	Décalage par rapport à la fréquence réglée (Hz)
+Filter bandwidth (Hz, 0 = automatic)	Largeur du filtre (Hz, 0 = automatique)
+Pulse shape	Forme d'impulsion
+Line code	Code de ligne
+A 1 changes the level (NRZ-M)	Un 1 change le niveau (NRZ-M)
+Polarity	Polarité
+Bit order	Ordre des bits
+Sync bit errors allowed	Erreurs de bits de synchro admises
+Walsh coding k (0 = off, 2 to 6)	Codage de Walsh k (0 = désactivé, 2 à 6)
+k bits become one of 2^k Walsh code words of 2^k chips; the receiver picks the strongest correlation	k bits deviennent l'un des 2^k mots de code de Walsh de 2^k chips ; le récepteur choisit la corrélation la plus forte
+Cycle length (symbols, 0 = off)	Longueur de cycle (symboles, 0 = désactivé)
+Sets the shortest cycle that holds the sync word and the longest frame	Fixe le cycle le plus court qui contient le mot de synchro et la plus longue trame
+A frame repeats every N symbols with the sync word at the start; the receiver keeps sync across cycles	Une trame se répète tous les N symboles, avec le mot de synchro au début ; le récepteur garde la synchro d'un cycle à l'autre
+Cycles it may miss	Cycles qu'il peut manquer
+Scrambler	Brouilleur
+Taps (e.g. 9,5)	Prises (par ex. 9,5)
+Seed	Graine
+Field offset (bits)	Décalage du champ (bits)
+Field width (bits)	Largeur du champ (bits)
+Multiplier	Multiplicateur
+Adjust (bytes)	Ajustement (octets)
+Shortest (bytes)	Plus court (octets)
+Longest (bytes)	Plus long (octets)
+End flag	Drapeau de fin
+HDLC bit stuffing	Bourrage de bits HDLC
+Payload data	Données utiles
+Payload offset (bytes)	Décalage des données utiles (octets)
+Constraint length K	Longueur de contrainte K
+Polynomials (octal, e.g. 0171,0133)	Polynômes (octal, par ex. 0171,0133)
+Tail bits	Bits de queue
+Symbol bits	Bits par symbole
+Field polynomial (hex)	Polynôme de champ (hexa)
+First root	Première racine
+Root spacing	Espacement des racines
+Interleaver rows	Lignes de l'entrelaceur
+Interleaver columns	Colonnes de l'entrelaceur
+Model	Modèle
+Width (bits)	Largeur (bits)
+Reflect in	Réfléchir en entrée
+Reflect out	Réfléchir en sortie
+First byte covered	Premier octet couvert
+List frames with a wrong check value	Lister les trames avec une valeur de contrôle erronée
+Scale	Échelle
+Names (0=off, 1=on)	Noms (0 = désactivé, 1 = activé)
+Add a field	Ajouter un champ
+Offsets count bits from the first bit after the sync word (after FEC and descrambling).	Les décalages comptent les bits à partir du premier bit après le mot de synchro (après FEC et désembrouillage).
+when	quand
+{name} is a field's value, {name.units} its units, {name.raw} the raw number; {_crc}, {_len}, {_hex}.	{name} est la valeur d'un champ, {name.units} son unité, {name.raw} le nombre brut ; {_crc}, {_len}, {_hex}.
+Examples	Exemples
+Nothing saved yet	Rien d'enregistré pour l'instant
+New	Nouveau
+Open file...	Ouvrir un fichier...
+Keep it in the data folder (modes/<id>.json)	Le garder dans le dossier des données (modes/<id>.json)
+Save as file...	Enregistrer sous un fichier...
+Update the mode	Mettre à jour le mode
+Register as mode	Enregistrer comme mode
+In the mode list under CUSTOM MODES:	Dans la liste des modes, sous MODES PERSONNALISÉS :
+Save it and list it as a mode of its own (group CUSTOM MODES): picking it tunes to its frequency and decodes the live signal on receiver 1	Enregistrez-le et listez-le comme mode à part (groupe MODES PERSONNALISÉS) : le choisir règle sur sa fréquence et décode le signal en direct sur le récepteur 1
+Remove the mode	Retirer le mode
+Removed from the mode list (the entry goes at the next start); the definition file is kept.	Retiré de la liste des modes (l'entrée disparaît au prochain démarrage) ; le fichier de définition est conservé.
+The definition is valid.	La définition est valide.
+The definition is valid, with warnings:	La définition est valide, avec des avertissements :
