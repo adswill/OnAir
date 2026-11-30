@@ -144,7 +144,13 @@ double Learn::pNow(double f, double now) const {
     if (!c || c->hist.size() != (size_t)kBuckets) return 0;
     const double fade = now > c->histT ? std::pow(0.5, (now - c->histT) / p_.halfLifeS) : 1.0;
     const int i = bucketOf(now);
-    const double rate = fade * (c->hist[i] + 0.5 * (c->hist[(i + kBuckets - 1) % kBuckets] + c->hist[(i + 1) % kBuckets]));
+    auto smooth = [&](int d) {   // the bucket and its two neighbouring hours of day d
+        const int h = i % 24;
+        return c->hist[d * 24 + h] + 0.5 * (c->hist[d * 24 + (h + 23) % 24] + c->hist[d * 24 + (h + 1) % 24]);
+    };
+    double avgDays = 0;   // the same hour on every day of the week: a daily habit shows even when each weekday bucket holds little
+    for (int d = 0; d < 7; d++) avgDays += smooth(d) / 7.0;
+    const double rate = fade * std::max(smooth(i / 24), 1.5 * avgDays);
     double p = 1.0 - std::exp(-rate);
     const double rec = now >= c->lastSeen ? std::exp(-(now - c->lastSeen) / 900.0) : 1.0;
     p += (1.0 - p) * 0.5 * rec;
