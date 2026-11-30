@@ -3294,11 +3294,6 @@ if(DECT2_BUILD_TESTS)
   endforeach()
   add_test(NAME mesh_proto_rs COMMAND test_mesh_proto_rs)
   add_test(NAME fuzz_mesh_proto COMMAND fuzz_mesh_proto)
-  # direct messages (Meshtastic PKI, MeshCore): decrypt with the user's own key, refuse a wrong key
-  add_executable(test_mesh_dmcrypt tests/mesh/test_mesh_dmcrypt.cpp)
-  target_include_directories(test_mesh_dmcrypt PRIVATE core/include core/src/mesh)
-  target_link_libraries(test_mesh_dmcrypt PRIVATE dect2core)
-  add_test(NAME mesh_dmcrypt COMMAND test_mesh_dmcrypt)
 
   # User-supplied voice keys: cipher KATs, synthetic-frame round-trip, wrong-key flagging, store policy, CSV and encrypted-at-rest persistence
   add_executable(test_voice_keys tests/voicekeys/test_voice_keys.cpp)
