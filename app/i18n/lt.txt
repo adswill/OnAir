@@ -4869,3 +4869,303 @@ Link my map name to this account	Susieti mano žemėlapio vardą su šia paskyra
 Then only stations signed in with your GitHub account can use the name, and your badge can show next to it.	Tada vardą gali naudoti tik stotys, prisijungusios su jūsų GitHub paskyra, ir šalia jo gali būti rodomas jūsų ženkliukas.
 Linked map name:	Susietas žemėlapio vardas:
 Sharing to the map is off.	Bendrinimas su žemėlapiu išjungtas.
+Turn it on in the Server menu.	Įjunkite Serverio meniu.
+Refresh##badges	Atnaujinti##badges
+Open my profile	Atidaryti mano profilį
+Leaderboard##badges	Lyderių lentelė##badges
+Badges:	Ženkliukai:
+Hours:	Valandos:
+Days:	Dienos:
+Streak:	Serija:
+Objects	Objektai
+aircraft	orlaiviai
+ships	laivai
+countries	šalys
+range	nuotolis
+Badge	Ženkliukas
+Progress	Pažanga
+earned	gauta
+Previous channel of the plan	Ankstesnis plano kanalas
+Automatic (from your location)	Automatinis (pagal jūsų vietą)
+type a channel	įveskite kanalą
+Show reallocated channels	Rodyti perskirstytus kanalus
+Channel %s of %s: %.3f MHz, %g MHz wide.%s	Kanalas %s iš %s: %.3f MHz, %g MHz pločio.%s
+ Reallocated or analog-only today.	 Šiandien perskirstytas arba tik analoginis.
+Channels of %s. The frequency in the box is not on one of them. Change the region in the list.	%s kanalai. Dažnis langelyje nė viename iš jų nėra. Pakeiskite regioną sąraše.
+Next channel of the plan	Kitas plano kanalas
+TV channel. A channel number belongs to a standard and a country: channel 2 is 57 MHz in the US, 47-54 MHz is E2 in Europe. 	TV kanalas. Kanalo numeris priklauso standartui ir šaliai: 2 kanalas JAV yra 57 MHz, 47–54 MHz Europoje yra E2. 
+BGAN is the Inmarsat data service. This lists its forward carriers (the satellite to terminal side) and reads the system information each one broadcasts: which satellite, which spot beam, which network, how busy the return channels are. It does not decode voice or data, does not show who is connected, and has only been tested on signals made by the test generator, never on a real BGAN recording.	BGAN – Inmarsat duomenų paslauga. Čia išvardijami jos tiesioginiai nešliai (palydovas į terminalą) ir nuskaitoma sistemos informacija, kurią transliuoja kiekvienas: kuris palydovas, kuris taškinis spindulys, koks tinklas, kiek užimti grįžtamieji kanalai. Balso ar duomenų nedekoduoja, nerodo, kas prisijungęs, ir išbandyta tik su bandymų generatoriaus signalais, niekada tikru BGAN įrašu.
+Stop##bganscan	Sustabdyti##bganscan
+Scan 1525 - 1559 MHz##bgan	Skenuoti 1525–1559 MHz##bgan
+Automatic: steps the radio across the band, a few seconds at each step, and lists every BGAN carrier it can identify.	Automatinis: perkelia radiją per juostą, kelias sekundes kiekviename žingsnyje, ir išvardija kiekvieną BGAN nešlį, kurį gali atpažinti.
+Clear##bgan	Išvalyti##bgan
+Save carriers CSV...	Įrašyti nešlių CSV...
+The carriers found as a table	Rasti nešliai lentelėje
+Save signalling...	Įrašyti signalizaciją...
+The network, satellites, spot beams and log as plain text	Tinklas, palydovai, taškiniai spinduliai ir žurnalas kaip grynasis tekstas
+scanning step %d of %d	skenavimo žingsnis %d iš %d
+No carriers yet. Press Scan to walk the band.	Nešlių dar nėra. Spauskite Skenuoti, kad praeitumėte juostą.
+Bearer	Nešlys
+Spot	Taškas
+Beam	Spindulys
+GMR-2 class (IsatPhone type)	GMR-2 klasė (IsatPhone tipas)
+not identified	neatpažinta
+global	globalus
+regional	regioninis
+narrow	siauras
+Frame structure only: this bearer type's tables are not published, or it is below the code's limit	Tik kadrų struktūra: šio nešlio tipo lentelės neskelbiamos arba jis žemiau kodo ribos
+What the network broadcasts	Ką transliuoja tinklas
+Primary bearers announced	Paskelbti pagrindiniai nešliai
+System information	Sistemos informacija
+BGAN bearers	BGAN nešliai
+GMR-2 class carriers	GMR-2 klasės nešliai
+FEC blocks good / bad	FEC blokai geri / blogi
+Group of carriers	Nešlių grupė
+BGAN	BGAN
+Receive only: item trackers are recognised from their public advertisements. OnAir never connects to one, sends to one or reads its owner's data. 	Tik priėmimas: daiktų sekliai atpažįstami pagal jų viešus skelbimus. OnAir niekada neprisijungia prie jo, nesiunčia jam ir neskaito jo savininko duomenų. 
+A tracker that stays near a fixed receiver, such as a neighbour's tag, is reported too, and the levels are the radio's own, not calibrated distances. 	Sekliai, kurie lieka arti fiksuoto imtuvo, pvz., kaimyno žymė, taip pat pranešami, o lygiai yra radijo paties, o ne kalibruoti atstumai. 
+no receiver	nėra imtuvo
+no source	nėra šaltinio
+Pick a source	Pasirinkite šaltinį
+Add a Radio source block first	Pirma pridėkite Radijo šaltinio bloką
+The radio source this block uses	Radijo šaltinis, kurį naudoja šis blokas
+Block settings	Bloko nustatymai
+Take out of the tabs	Ištraukti iš skirtukų
+Tab with ...	Skirtukas su ...
+Put this block into tabs with another one (or drag it by its title onto the other block's title)	Įdėkite šį bloką į skirtukus su kitu (arba vilkite jį už pavadinimo į kito bloko pavadinimą)
+Remove block	Pašalinti bloką
+No channel	Nėra kanalo
+kHz offset	kHz poslinkis
+From the source's tuned frequency; the channel must be inside its capture	Nuo šaltinio derinto dažnio; kanalas turi būti jo įraše
+kHz wide	kHz pločio
+squelch dB	tylos slopinimas dB
+volume	garsumas
+pan	panoramavimas
+Start the source: the channel shares its capture.	Paleiskite šaltinį: kanalas dalijasi savo įrašymu.
+Hear this source	Klausyti šio šaltinio
+Only one receiver plays its sound at a time	Vienu metu tik vienas imtuvas groja savo garsą
+Demodulator blocks mixed in	Įmaišyti demoduliatorių blokai
+local	vietinis
+Local time	Vietinis laikas
+No receiver for this block: OnAir runs four at most. Remove another Radio source block, or close a receiver.	Šiam blokui nėra imtuvo: OnAir vienu metu paleidžia daugiausia keturis. Pašalinkite kitą Radijo šaltinio bloką arba uždarykite imtuvą.
+Resume	Tęsti
+Paused: the source's decoder stops (it runs the General receiver at the same frequency), the other blocks keep working	Pristabdyta: šaltinio dekoderis sustoja (jis paleidžia Bendrą imtuvą tuo pačiu dažniu), kiti blokai toliau veikia
+Paused.	Pristabdyta.
+Another decoder block uses this source: a receiver runs one mode. Add another Radio source block for a second mode at the same time.	Kitas dekoderio blokas naudoja šį šaltinį: imtuvas vykdo vieną režimą. Pridėkite kitą Radijo šaltinio bloką, kad tuo pačiu metu veiktų antras režimas.
+This block has no source (it was removed). Pick one above, or add a Radio source block.	Šis blokas neturi šaltinio (jis pašalintas). Pasirinkite vieną aukščiau arba pridėkite Radijo šaltinio bloką.
+The source has no receiver yet.	Šaltinis dar neturi imtuvo.
+This tool window is on the canvas already	Šis įrankio langas jau yra drobėje
+Four receivers at most	Daugiausia keturi imtuvai
+Add block	Pridėti bloką
+New from a template	Naujas iš šablono
+The saved workspaces (they keep their blocks, places, links and settings); New from a template	Išsaugotos darbo erdvės (jos išlaiko savo blokus, vietas, ryšius ir nustatymus); Naujas iš šablono
+Save as...	Įrašyti kaip...
+Save a copy	Įrašyti kopiją
+Rename	Pervadinti
+Could not write 	Nepavyko įrašyti 
+Not a workspace file: 	Ne darbo erdvės failas: 
+Imported 	Importuota 
+Delete the workspace "%s"?	Ištrinti darbo erdvę „%s“?
+Delete it	Ištrinti
+Snap	Lipnumas
+A moved or resized block settles on the grid and against the edges of the others	Perkeltas ar pakeistas dydis blokas nusėda ant tinklelio ir prie kitų blokų kraštų
+grid	tinklelis
+Links	Ryšiai
+Lines from each radio source to the blocks that use it	Linijos nuo kiekvieno radijo šaltinio iki blokų, kurie jį naudoja
+Let go to put them into tabs	Paleiskite, kad įdėtumėte į skirtukus
+Workspace	Darbo erdvė
+A blank canvas: add blocks (radio sources, spectrum, demodulators, audio, decoders, map, satellite tracker, rotator, transmitter ...) and arrange them as you like	Tuščia drobė: pridėkite blokus (radijo šaltinius, spektrą, demoduliatorius, garsą, dekoderius, žemėlapį, palydovų sekiklį, rotatorių, siųstuvą ...) ir išdėstykite, kaip norite
+A blank workspace. Add block (or a right click here) puts a block on the canvas: start with a Radio source, then a Spectrum and waterfall, a Decoder, a Demodulator and an Audio output that use it. 	Tuščia darbo erdvė. Pridėti bloką (arba dešiniuoju spustelėjimu čia) padeda bloką ant drobės: pradėkite nuo Radijo šaltinio, tada Spektras ir vandenkritis, Dekoderis, Demoduliatorius ir Garso išvestis, kurie jį naudoja. 
+CATS: 9600 bd 2-FSK, the frequency is set in the tuning bar	CATS: 9600 bd 2-FSK, dažnis nustatomas derinimo juostoje
+no packet yet	paketo dar nėra
+no position yet	padėties dar nėra
+needs two packets with a position	reikia dviejų paketų su padėtimi
+Upload to FELiNET (aprs.fi)	Įkelti į FELiNET (aprs.fi)
+Sends the CATS packets you receive to felinet.cats.radio, which feeds aprs.fi. This uploads what you receive to a public service. Uses your callsign from Settings > Station.	Siunčia jūsų gautus CATS paketus į felinet.cats.radio, kuris maitina aprs.fi. Tai įkelia tai, ką priimate, į viešą paslaugą. Naudoja jūsų šaukinį iš Nustatymai > Stotis.
+This build has no TLS, so the upload is not available.	Šioje versijoje nėra TLS, todėl įkėlimas neprieinamas.
+Set your callsign in Settings > Station first.	Pirma nustatykite savo šaukinį Nustatymai > Stotis.
+FELiNET	FELiNET
+connected	prijungta
+not connected	neprijungta
+Base stations heard in this 1.25 MHz channel by their pilot, with the system identity and time from their Sync Channel.	Bazinės stotys, girdimos šiame 1,25 MHz kanale pagal jų pilotą, su sistemos tapatybe ir laiku iš jų sinchronizavimo kanalo.
+Start the receiver with this mode selected.	Pirma paleiskite imtuvą su pasirinktu šiuo režimu.
+Band class %d	Juostos klasė %d
+Carrier offset	Nešlio poslinkis
+Paging channel	Peržiūros kanalas
+System time	Sistemos laikas
+Extended paging channel: ch %d	Išplėstinis peržiūros kanalas: ch %d
+Local time %s (offset %+.1f h%s), %d leap seconds	Vietinis laikas %s (poslinkis %+.1f h%s), %d sekundžių šuoliai
+, daylight saving	, vasaros laikas
+base stations	bazinės stotys
+scans	skenavimai
+LTE-M: SIB1-BR sent (schedulingInfoSIB1-BR %d: %d repetitions, %d bit transport block)%s	LTE-M: SIB1-BR išsiųstas (schedulingInfoSIB1-BR %d: %d pakartojimų, %d bitų transporto blokas)%s
+, system information unchanged	, sistemos informacija nepakito
+Max power %s, CSG %s, IMS emergency %s	Didžiausia galia %s, CSG %s, IMS avarinis %s
+TDD: uplink-downlink config %d, special subframe config %d	TDD: aukštyn–žemyn konfigūracija %d, specialaus kadro konfigūracija %d
+Access barring: emergency calls %s	Prieigos blokavimas: avariniai skambučiai %s
+barred	užblokuota
+Access barring, signalling: %s	Prieigos blokavimas, signalizacija: %s
+Access barring, data: %s	Prieigos blokavimas, duomenys: %s
+UTRA FDD carriers: %d, T-Reselection %d s	UTRA FDD nešliai: %d, T-Reselection %d s
+UTRA TDD carriers: %d	UTRA TDD nešliai: %d
+GERAN reselection: %d s	GERAN perrinkimas: %d s
+GERAN %s ARFCN %s (prio %s, Qrxlevmin %d dBm)	GERAN %s ARFCN %s (prioritetas %s, Qrxlevmin %d dBm)
+MBMS areas: %d	MBMS zonos: %d
+Area %d: MCCH every %d frames at offset %d, changes every %d frames, MCS %d, non-MBSFN %d symbols	Zona %d: MCCH kas %d kadrus, poslinkis %d, keičiasi kas %d kadrus, MCS %d, ne MBSFN %d simboliai
+SIB14 EAB, all PLMNs: category %s, barred %s	SIB14 EAB, visi PLMN: kategorija %s, užblokuota %s
+SIB14 EAB %s: category %s, barred %s	SIB14 EAB %s: kategorija %s, užblokuota %s
+SIB14 EAB %s: not set	SIB14 EAB %s: nenustatyta
+SIB14 EAB signal threshold index %d	SIB14 EAB signalo slenksčio indeksas %d
+Black-listed PCIs: %s	Juodajame sąraše PCI: %s
+No public warning received. Cells broadcast these only while an alert or a test is active.	Viešo perspėjimo negauta. Ląstelės tai transliuoja tik tada, kai aktyvus įspėjimas ar bandymas.
+unlisted identifier	neįtrauktas identifikatorius
+Plan	Planas
+Auto: 	Automatinis: 
+Auto: follow the location setting	Automatinis: sekti vietos nustatymą
+The channel plan of the service for your region. Automatic takes it from the country or position set in the setup; the channel numbers and frequencies differ between regions.	Paslaugos kanalų planas jūsų regionui. Automatinis paima jį iš šalies ar padėties, nustatytos sąrankoje; kanalų numeriai ir dažniai skirtingi regionuose.
+Tune the radio yourself	Derinkite radiją patys
+Tunes the radio to the middle of the band (or the bottom 8 MHz of a wide one). The VHF bands use 25 kHz channels; the UHF bands use 100 kHz cells. Move the radio with the frequency box to look at another part of a wide band.	Derina radiją į juostos vidurį (arba žemiausius 8 MHz plačios juostos). VHF juostos naudoja 25 kHz kanalus; UHF juostos – 100 kHz ląsteles. Perkelkite radiją dažnio langeliu, kad pažiūrėtumėte kitą plačios juostos dalį.
+Automatic: the strongest open channel	Automatinis: stipriausias atviras kanalas
+Pick a channel. With a wide radio every channel of the span is followed at once and this chooses the one you hear.	Pasirinkite kanalą. Su plačiu radijo imtuvu kiekvienas intervalo kanalas stebimas iš karto, o čia pasirenkamas tas, kurį girdite.
+Automatic decides from the signal on each transmission: a constant envelope is FM, a carrier with a changing envelope is AM, no carrier is single sideband (USB or LSB from the side the energy is on). Pick one to force it.	Automatinis sprendžia pagal signalą kiekviename perdavime: pastovi obvelopė yra FM, nešlys su kintama obvelope yra AM, nėra nešlio yra vienos šoninės juostos (USB arba LSB pagal tai, kurioje pusėje yra energija). Pasirinkite vieną, kad priverstumėte.
+0 opens at the weakest signal, higher wants a cleaner one. FM channels open on the drop of the noise, AM and single sideband channels on the carrier finder's threshold.	0 atsidaro ties silpniausiu signalu, didesnis nori švaresnio. FM kanalai atsidaro pagal triukšmo kritimą, AM ir vienos šoninės juostos kanalai – pagal nešlio ieškiklio slenkstį.
+De-emphasis##chvde	De-emfazė##chvde
+FM radios send pre-emphasised audio (6 dB per octave, 750 us); this takes it out. Off gives flat audio.	FM radijai siunčia iš anksto paryškintą garsą (6 dB per oktavą, 750 us); tai jį pašalina. Išjungta duoda tiesinį garsą.
+Scan##chvscan	Skenavimas##chvscan
+Steps the radio through the chosen frequencies and stays on one while it is on the air.	Perjungia radiją per pasirinktus dažnius ir sustoja ties vienu, kol jis yra eteryje.
+Plays the first of the chosen channels that opens, stays on it until it has been quiet for the hang time, then goes on.	Groja pirmąjį iš pasirinktų kanalų, kuris atsidaro, lieka ant jo, kol tyla per užlaikymo laiką, tada eina toliau.
+Channels...##chvsl	Kanalai...##chvsl
+All	Visi
+None	Nė vieno
+Record##chvrec	Įrašyti##chvrec
+One WAV file per transmission, for every channel of the span: time, channel and frequency in the name.	Vienas WAV failas kiekvienam perdavimui, visiems intervalo kanalams: laikas, kanalas ir dažnis pavadinime.
+MDC-1200 is the 1200 bit/s data burst of Motorola radios that sends the unit ID when the key is pressed or released. Any FM carrier in the span is followed; the ID appears in the list below. FleetSync (Kenwood) has its own mode.	MDC-1200 yra Motorola radijų 1200 bit/s duomenų impulsas, kuris siunčia įrenginio ID paspaudus ar atleidus mygtuką. Sekamas bet kuris FM nešlys intervale; ID rodomas žemiau esančiame sąraše. FleetSync (Kenwood) turi savo režimą.
+FleetSync is the 1200 bit/s data burst of Kenwood radios that sends the fleet and unit number at the start of a transmission (FleetSync and FleetSync II). Any FM carrier in the span is followed; each burst appears in the list below. Only the fleet and unit number are decoded: the message type, status text and position bits of the burst are shown as raw words because their layout is not published.	FleetSync yra Kenwood radijų 1200 bit/s duomenų impulsas, kuris perdavimo pradžioje siunčia parko ir įrenginio numerį (FleetSync ir FleetSync II). Sekamas bet kuris FM nešlys intervale; kiekvienas impulsas rodomas žemiau esančiame sąraše. Dekoduojami tik parko ir įrenginio numeriai: impulso žinutės tipas, būsenos tekstas ir padėties bitai rodomi kaip neapdoroti žodžiai, nes jų išdėstymas neskelbiamas.
+Finds wireless microphone transmitters: wide FM carriers (about 40 to 200 kHz) in the UHF bands of your region, and narrow FM ones (25 kHz channels) in the VHF bands 169 - 171, 173.8 - 175.0 and 174 - 216 MHz. Pick a band to tune the radio to it. Click a candidate to listen. Many systems compress the audio (companding), which sounds harsh and breathing without the matching expander; digital systems show as wide carriers that are not FM.	Randa belaidžių mikrofonų siųstuvus: platūs FM nešliai (apie 40–200 kHz) jūsų regiono UHF juostose ir siauri FM (25 kHz kanalai) VHF juostose 169–171, 173,8–175,0 ir 174–216 MHz. Pasirinkite juostą, kad radijas į ją perderintų. Spustelėkite kandidatą, kad klausytumėtės. Daugelis sistemų suspaudžia garsą (kompandavimas), kuris be atitinkamo išplėtiklio skamba šiurkščiai ir pulsuojančiai; skaitmeninės sistemos rodomos kaip platūs nešliai, kurie nėra FM.
+Automatic: the strongest open channel plays. Click a channel in the list to listen to it.	Automatinis: groja stipriausias atviras kanalas. Spustelėkite kanalą sąraše, kad jį klausytumėte.
+Listen on	Klausytis
+On the air at minutes	Eteryje minutėmis
+past the hour (5 minute slots, UTC)	po valandos (5 minučių lizdai, UTC)
+Only channels that are active or heard##chvoa	Tik aktyvūs arba girdimi kanalai##chvoa
+carriers followed	sekami nešliai
+start the receiver: a wide radio follows every channel at once	paleiskite imtuvą: platus radijas seka kiekvieną kanalą iš karto
+Tone	Tonas
+Total	Iš viso
+off the plan	nuo plano
+not on the air now	dabar neeteryje
+OPEN	ATIDARYTA
+no call yet	šaukimo dar nėra
+no MDC-1200 burst heard yet	MDC-1200 impulso dar negirdėta
+Unit ID	Įrenginio ID
+Argument	Argumentas
+Meaning	Reikšmė
+no FleetSync burst heard yet	FleetSync impulso dar negirdėta
+Fleet	Parkas
+Raw words	Neapdoroti žodžiai
+start the receiver with a wide radio (10 Msps or more)	paleiskite imtuvą su platesniu radijo imtuvu (10 Msps ar daugiau)
+no candidate yet: tune the radio to the middle of a microphone band and switch the microphone on	kandidato dar nėra: derinkite radiją į mikrofonų juostos vidurį ir įjunkite mikrofoną
+analog FM	analoginis FM
+not FM (digital?)	ne FM (skaitmeninis?)
+MDC-1200 IDs	MDC-1200 ID
+FleetSync IDs	FleetSync ID
+plan	planas
+plays	groja
+nothing	nieko
+recorded	įrašyta
+radio centre	radijo centras
+CIS-36-50 and CIS-50-50 (BEE, T-600): 2-FSK, 36 / 50 Bd idle and 50 / 100 Bd traffic, found automatically. The start word, the session key 	CIS-36-50 ir CIS-50-50 (BEE, T-600): 2-FSK, 36 / 50 Bd tuščiąja eiga ir 50 / 100 Bd srautu, aptinkama automatiškai. Pradžios žodis, sesijos raktas 
+CIS-14 (AMOR): 2-FSK at 96 Bd. The 14-bit frame is found from its period and its fields are shown raw (state bits, two 5-bit words, 	CIS-14 (AMOR): 2-FSK 96 Bd. 14 bitų kadras randamas pagal jo periodą, o jo laukai rodomi neapdoroti (būsenos bitai, du 5 bitų žodžiai, 
+CIS-12 (MS5, AT-3004D, FIRE): 12 carriers 700 - 2900 Hz at 120 Bd with a 3300 Hz pilot. Physical layer only: the pilot, the PSK order 	CIS-12 (MS5, AT-3004D, FIRE): 12 nešlių 700–2900 Hz 120 Bd su 3300 Hz pilotu. Tik fizinis sluoksnis: pilotas, PSK eilė 
+CIS-36 (MFSK-36): identification only, from the tone count, the 40 Hz spacing and the 10 / 20 / 40 Bd tone rate.	CIS-36 (MFSK-36): tik identifikavimas pagal tonų skaičių, 40 Hz tarpą ir 10 / 20 / 40 Bd tonų greitį.
+CIS OFDM HDR modem (CIS-45, CIS-60, CIS-93): identification only, from the OFDM symbol, the carriers and the PSK order.	CIS OFDM HDR modemas (CIS-45, CIS-60, CIS-93): tik identifikavimas pagal OFDM simbolį, nešlius ir PSK eilę.
+CIS-128: identification only: about 128 OFDM carriers at about 21 Bd in 3 kHz (the 6 kHz form is not covered).	CIS-128: tik identifikavimas: apie 128 OFDM nešliai apie 21 Bd 3 kHz juostoje (6 kHz forma nenagrinėjama).
+CIS-3000: identification only: a single 8-PSK carrier at 3000 Bd.	CIS-3000: tik identifikavimas: vienas 8-PSK nešlys 3000 Bd.
+Tune the dial frequency, upper sideband. Checked on simulated signals only.	Derinkite skalės dažnį, viršutinė šoninė juosta. Patikrinta tik su modeliuotais signalais.
+read	skaityta
+failed a check	nepraėjo patikros
+Events	Įvykiai
+Speed (Bd, 0 = automatic)	Greitis (Bd, 0 = automatinis)
+Shift (Hz, 0 = automatic)	Poslinkis (Hz, 0 = automatinis)
+The Dropbox link with the ready-built codec files is posted in the Discord: download the files for your system, put them in the codecs folder and press Look again.	Dropbox nuoroda su paruoštais kodekų failais paskelbta Discord: atsisiųskite failus savo sistemai, įdėkite į kodekų aplanką ir paspauskite Ieškoti dar kartą.
+Look again##wizcodecs	Ieškoti dar kartą##wizcodecs
+Copy build command##wizcodecs	Kopijuoti kūrimo komandą##wizcodecs
+Libraries OnAir can use when you add them. Put the file in the codecs folder; it survives updates. Get each one only from its official page below: a DLL from an unofficial site can be malware.	Bibliotekos, kurias OnAir gali naudoti, kai jas pridedate. Įdėkite failą į kodekų aplanką; jis išlieka po atnaujinimų. Kiekvieną gaukite tik iš jos oficialaus puslapio žemiau: DLL iš neoficialios svetainės gali būti kenkėjiška programa.
+File names	Failų pavadinimai
+Put it in	Įdėkite į
+Official source	Oficialus šaltinis
+Found	Rasta
+Hover a line for the file names, the folder and the official source.	Užvedę pelę ant eilutės pamatysite failų pavadinimus, aplanką ir oficialų šaltinį.
+Look again##optlibs	Ieškoti dar kartą##optlibs
+Full list and where to get them	Pilnas sąrašas ir kur juos gauti
+Start the receiver.	Paleiskite imtuvą.
+Listening for 16 equally spaced carriers. CP16 is read by eye on a waterfall: the picture appears here once the carriers and their rows are found (about 10 seconds of signal).	Klausomasi 16 vienodai išdėstytų nešlių. CP16 skaitomas akimis vandenkritidėje: vaizdas čia atsiranda, kai randami nešliai ir jų eilutės (apie 10 sekundžių signalo).
+Dot size	Taško dydis
+Characters read	Perskaityti simboliai
+None yet.	Dar nieko.
+Read by matching the dots against the font. The picture above is what was received; trust it over the characters when they differ.	Skaitoma sulyginant taškus su šriftu. Aukščiau esantis vaizdas yra tai, kas gauta; jei jie skiriasi nuo simbolių, pasitikėkite vaizdu.
+Lowest carrier	Žemiausias nešlys
+spacing	tarpas
+Row	Eilutė
+a character	simbolis
+Lower sideband	Apatinė šoninė juosta
+Upper sideband	Viršutinė šoninė juosta
+contrast	kontrastas
+Fixed parameters (instead of measuring them)	Fiksuoti parametrai (vietoj matavimo)
+Lowest carrier (Hz)	Žemiausias nešlys (Hz)
+Spacing (Hz)	Tarpas (Hz)
+Seconds a character	Sekundės vienam simboliui
+Read characters	Skaityti simbolius
+Font: CP16 stations send 16 x 16 dot characters, usually from an HZK16 font. The characters are read best with the sender's font: choose an HZK16 file or a .ttf / .otf here. Empty: the bundled Noto Sans CJK SC, drawn at 16 dots.	Šriftas: CP16 stotys siunčia 16 x 16 taškų simbolius, dažniausiai iš HZK16 šrifto. Simboliai geriausiai skaitomi siuntėjo šriftu: čia pasirinkite HZK16 failą arba .ttf / .otf. Tuščia: įtrauktas Noto Sans CJK SC, piešiamas 16 taškų.
+Font file	Šrifto failas
+Browse…##cp16font	Naršyti…##cp16font
+Use this font##cp16	Naudoti šį šriftą##cp16
+Font loaded.	Šriftas įkeltas.
+About this mode	Apie šį režimą
+Identification and measurements only: the Crossfire radio protocol is not published, so no packet is decoded and nothing is shown of what the link carries. A link is named only when its hop pattern matches the 150 Hz mode. Use a capture of at least 6 Msps so enough hop channels are heard.	Tik identifikavimas ir matavimai: Crossfire radijo protokolas neskelbiamas, todėl joks paketas nedekoduojamas ir nieko nerodoma apie tai, ką perduoda ryšys. Ryšys įvardijamas tik tada, kai jo šuolių šablonas atitinka 150 Hz režimą. Naudokite bent 6 Msps įrašą, kad išgirstumėte pakankamai šuolių kanalų.
+Packet rate	Paketų greitis
+Hop channels heard	Girdimi šuolių kanalai
+Spread	Išsklaidymas
+no Crossfire link heard yet	dar negirdėta nė vieno Crossfire ryšio
+What was measured	Kas išmatuota
+Signal level of the newest report (dB)	Naujausio pranešimo signalo lygis (dB)
+links	ryšiai
+bursts	impulsai
+Follow satellites from the table (passes and Doppler)##csm_pass	Sekti palydovus pagal lentelę (praskridimai ir Doplerio poslinkis)##csm_pass
+Look for carriers the table does not explain##csm_blind	Ieškoti nešlių, kurių lentelė nepaaiškina##csm_blind
+Minimum SNR (dB)##csm_snr	Mažiausias SNR (dB)##csm_snr
+Carriers followed at once##csm_nch	Vienu metu sekami nešliai##csm_nch
+Lowest elevation (deg)##csm_el	Mažiausias aukštis (laipsniai)##csm_el
+Search window around the predicted carrier (Hz)##csm_sw	Paieškos langas aplink prognozuotą nešlį (Hz)##csm_sw
+Modulation of unknown carriers##csm_mod	Nežinomų nešlių moduliacija##csm_mod
+Baud rate (0: automatic, any value)##csm_baud	Simbolių greitis (0: automatinis, bet kuri reikšmė)##csm_baud
+Channel width (Hz, 0: automatic, any value)##csm_cw	Kanalo plotis (Hz, 0: automatinis, bet kuri reikšmė)##csm_cw
+Scan resolution (Hz, 0: automatic)##csm_sb	Skenavimo skyra (Hz, 0: automatinė)##csm_sb
+Name##csm_nn	Pavadinimas##csm_nn
+NORAD number##csm_nd	NORAD numeris##csm_nd
+Frequency (MHz)##csm_nf	Dažnis (MHz)##csm_nf
+Modulation##csm_nm	Moduliacija##csm_nm
+Baud rate##csm_nb	Simbolių greitis##csm_nb
+Add##csm_add	Pridėti##csm_add
+Refresh orbits##csm_tle	Atnaujinti orbitas##csm_tle
+Export##csm_exp	Eksportuoti##csm_exp
+Clear##csm_clr	Išvalyti##csm_clr
+Forward to SatNOGS DB##csm_sids	Siųsti į SatNOGS DB##csm_sids
+Each new frame of a known satellite (NORAD number) is sent at once to db.satnogs.org under your callsign and the receiver position, as gr-satellites does. The satellite teams use these frames.	Kiekvienas naujas žinomo palydovo (NORAD numeris) kadras nedelsiant siunčiamas į db.satnogs.org jūsų šaukiniu ir imtuvo padėtimi, kaip daro gr-satellites. Palydovų komandos naudoja šiuos kadrus.
+your callsign	jūsų šaukinys
+%d sent, %d failed	išsiųsta %d, nepavyko %d
+Needs your callsign and the receiver position (Tuner, Locate).	Reikia jūsų šaukinio ir imtuvo padėties (Derintuvas, Nustatyti vietą).
+Call and country	Šaukinys ir šalis
+Keying trend	Siuntimo tendencija
+Speed, dit:dah ratio and character spacing of the focused signal, a point a second. Ideal keying: dashes 3 dots long (1:3) and gaps between characters 3 dots.	Focusuoto signalo greitis, taškų ir brūkšnių santykis bei tarpai tarp simbolių, po tašką per sekundę. Idealus siuntimas: brūkšniai 3 taškų ilgio (1:3) ir tarpai tarp simbolių 3 taškai.
+waiting for a locked signal	laukiama užrakinto signalo
+dash : dot	brūkšnys : taškas
+gap, dots	tarpas, taškai
+Channel load	Kanalo apkrova
+No messages in the last 30 minutes.	Per paskutines 30 minučių pranešimų nebuvo.
+Per minute	Per minutę
+Good	Geri
+Cumulative share	Kumuliacinė dalis
+Fewest channels for 90 percent of the traffic	Mažiausiai kanalų 90 procentų srauto
+Replay: where every aircraft was a few minutes ago, from the positions received since this window started (up to one hour back, gaps of more than 2 minutes are not bridged).	Atkūrimas: kur kiekvienas orlaivis buvo prieš kelias minutes, pagal padėtis, gautas nuo šio lango pradžios (iki vienos valandos atgal; daugiau nei 2 minučių tarpai nejungiami).
+Flying circles or a holding pattern:	Skraidymas apskritimais ar laikymo ratu:
+turns	posūkiai
