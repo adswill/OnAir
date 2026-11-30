@@ -60,6 +60,7 @@ export class ReportStore {
       );
     `);
     sql.exec(USERS_DDL);
+    sql.exec("CREATE TABLE IF NOT EXISTS rp_writes (uid INTEGER NOT NULL, at INTEGER NOT NULL);");
   }
 
   // The account row for one uid (gh_created in ms, or null when the account never signed in), or null when unknown.
@@ -79,6 +80,39 @@ export class ReportStore {
       row.showName ? 1 : 0, nowSec, nowSec,
     );
     return { created: !existing };
+  }
+
+  // One account's reports, newest first: its own rows only (the export and the page of its own reports).
+  mine(uid) {
+    return this.sql.exec(
+      `SELECT mode_id AS mode, verdict, radio, sample_rate, version, country, note, show_name, created_at, updated_at
+       FROM rp_reports WHERE uid = ? ORDER BY updated_at DESC`,
+      uid,
+    ).toArray();
+  }
+
+  // Removes every report of one account, and the account row (it is rebuilt at the next sign-in).
+  deleteAll(uid) {
+    this.sql.exec("DELETE FROM rp_reports WHERE uid = ?", uid);
+    this.sql.exec("DELETE FROM rp_users WHERE uid = ?", uid);
+  }
+
+  // Removes one account's report for one mode. Returns the number of rows removed (0 or 1).
+  deleteMode(uid, modeId) {
+    const had = this.sql.exec("SELECT 1 AS x FROM rp_reports WHERE mode_id = ? AND uid = ?", modeId, uid).toArray().length;
+    this.sql.exec("DELETE FROM rp_reports WHERE mode_id = ? AND uid = ?", modeId, uid);
+    return had;
+  }
+
+  // Logs one accepted write (the rate limit reads these). Rows older than a day are dropped here.
+  logWrite(uid, nowSec) {
+    this.sql.exec("INSERT INTO rp_writes (uid, at) VALUES (?, ?)", uid, nowSec);
+    this.sql.exec("DELETE FROM rp_writes WHERE at < ?", nowSec - 86400);
+  }
+
+  // How many writes one account made at or after sinceSec (unix seconds).
+  writesSince(uid, sinceSec) {
+    return this.sql.exec("SELECT COUNT(*) AS n FROM rp_writes WHERE uid = ? AND at >= ?", uid, sinceSec).toArray()[0].n;
   }
 
   // Counts one mode's reports. Only accounts whose GitHub account is older than 30 days count; younger ones (and reports
