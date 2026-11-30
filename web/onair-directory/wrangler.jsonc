@@ -1,5 +1,5 @@
 {
-  // OnAir directory Worker. Not deployed by any script in this repo: the owner follows docs/ONAIR-DIRECTORY.md.
+  // OnAir directory Worker (docs/ONAIR-DIRECTORY.md). Production: `npx wrangler deploy`. Staging: `npx wrangler deploy --env staging`.
   "name": "onair-directory",
   "main": "src/index.js",
   "compatibility_date": "2026-05-03",
@@ -9,11 +9,25 @@
     "run_worker_first": true
   },
   "d1_databases": [
-    // replace database_id with the id `wrangler d1 create onair-directory` prints
-    { "binding": "DB", "database_name": "onair-directory", "database_id": "REPLACE-WITH-D1-ID" }
+    // production: the id `wrangler d1 list` shows for onair-directory (not a secret)
+    { "binding": "DB", "database_name": "onair-directory", "database_id": "dcc1da6b-f781-4728-96e2-78a81713ab2c" }
   ],
+  "routes": [{ "pattern": "web.on-air.dev", "custom_domain": true }],
   "triggers": { "crons": ["17 * * * *"] },
   "vars": { "MAX_SERVERS": "2000" },
   // secrets (never in this file): wrangler secret put ADMIN_TOKEN ; wrangler secret put IP_SALT
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  "env": {
+    // staging on workers.dev: its own D1 (schema: npx wrangler d1 execute onair-directory-staging --env staging --remote --file schema.sql), no routes
+    "staging": {
+      "name": "onair-directory-staging",
+      "workers_dev": true,
+      "routes": [],
+      "d1_databases": [
+        { "binding": "DB", "database_name": "onair-directory-staging", "database_id": "87b38422-90a3-4c44-b9e8-ed8904c0b94d" }
+      ],
+      "triggers": { "crons": ["17 * * * *"] },
+      "vars": { "MAX_SERVERS": "50" }
+    }
+  }
 }

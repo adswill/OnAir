@@ -372,7 +372,30 @@ static void testListeners() {
     CHK(cd.find("web_relay=1") != std::string::npos && cd.find("web_allow_tx") == std::string::npos && cd.find("web_control") == std::string::npos && cd.find("web_password") == std::string::npos);
 }
 
+// 4.9: internet listeners get no password wall (the listener page at "/", the app at /app/ watch-only), and the share lists the radio in the same click
+static void testInternetListeners() {
+    ShareSettings d; d.maxUsers = 12;   // the default link: auto (relay first)
+    onair_server::ConfigFile c; c.parse(buildServerConf(d, resolvePlan(d, rtl()), 8073, 8765, "", ""));
+    CHK(c.get("app_home") == "0" && c.flag("app_public", false) && !c.flag("app_public_tune", true) && c.get("app_public_max") == "12");
+    CHK(c.get("web_auth") == "open" && c.get("web_control").empty());   // everyone tunes their own channel; the radio's centre, gain and mode stay the owner's
+    for (const char* l : {"relay", "tunnel", "own"}) {
+        ShareSettings t; t.link = l;
+        onair_server::ConfigFile ct; ct.parse(buildServerConf(t, resolvePlan(t, rtl()), 8073, 8765, "", ""));
+        CHK(ct.flag("app_public", false) && !ct.flag("app_public_tune", true) && ct.get("app_home") == "0");
+    }
+    ShareSettings lan; lan.link = "lan";
+    onair_server::ConfigFile cl; cl.parse(buildServerConf(lan, resolvePlan(lan, rtl()), 8073, 8765, "", ""));
+    CHK(!cl.flag("app_public", false) && cl.get("app_home").empty());
+    // listed by default, a tick box for link-only, never for the LAN; no location unless the owner adds one
+    CHK(listsOnShare(d) && !listsOnShare(lan) && d.loc.empty());
+    ShareSettings off; off.listPublic = false;
+    CHK(!listsOnShare(off));
+    CHK(settingsFromText(settingsToText(off)).listPublic == false && settingsFromText(settingsToText(d)).listPublic == true);
+    CHK(settingsFromText("list_public=0\n").listPublic == true);   // the old key was 0 for everyone who never chose
+}
+
 int main() {
+    testInternetListeners();
     testSettingsValid3();
     testListeners();
     testPrefsRoundTrip();

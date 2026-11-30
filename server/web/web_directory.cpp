@@ -101,11 +101,11 @@ bool splitResponse(const std::string& raw, Http& h) {
         hdrStart = pos;
         bodyAt = endH + 4;
         pos = bodyAt;
-        const int st = atoi(raw.c_str() + hdrStart + 9);
+        const int st = dirHttpStatus(raw.c_str() + hdrStart);
         if (st != 100 && raw.compare(pos, 5, "HTTP/") != 0) break;   // the final block
     }
     if (hdrStart == std::string::npos) return false;
-    h.status = atoi(raw.c_str() + hdrStart + 9);
+    h.status = dirHttpStatus(raw.c_str() + hdrStart);
     const std::string hdr = raw.substr(hdrStart, bodyAt - hdrStart);
     for (size_t i = 0; i < hdr.size();) {
         size_t e = hdr.find("\r\n", i);

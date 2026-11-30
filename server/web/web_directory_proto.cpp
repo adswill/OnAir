@@ -406,6 +406,15 @@ int dirRetryDelay(int fails, bool soon, int intervalSec) {
     return std::max(5, d);
 }
 
+int dirHttpStatus(const char* line) {
+    if (!line || strncmp(line, "HTTP/", 5) != 0) return 0;
+    const char* p = line + 5;
+    while (*p && *p != ' ' && *p != '\r' && *p != '\n') p++;
+    while (*p == ' ') p++;
+    if (p[0] < '1' || p[0] > '9' || p[1] < '0' || p[1] > '9' || p[2] < '0' || p[2] > '9') return 0;
+    return (p[0] - '0') * 100 + (p[1] - '0') * 10 + (p[2] - '0');
+}
+
 bool dirParseHttpDate(const std::string& s, long long& out) {
     static const char* mon[] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
     char wd[8] = {}, mo[8] = {};

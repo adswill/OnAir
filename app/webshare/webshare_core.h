@@ -78,7 +78,7 @@ struct ShareSettings {
     std::string antenna;              // shown to listeners (the page header)
     std::string ownUrl;               // link == "own"
     // step 2
-    bool listPublic = false;
+    bool listPublic = true;           // Share on web also lists it on the public directory (the tick box); off: a link only. Never for "lan"
     std::string name = "OnAir Web", desc, loc, contact, radioLabel, dirUrl = "https://web.on-air.dev";
     int locDecimals = 1;              // 0: about 100 km, 1: about 10 km (default: coarse), 2: about 1 km ...
     bool reach = false;               // the directory may check once an hour that the server answers
@@ -119,6 +119,8 @@ void setGroup(ShareSettings& s, const std::string& group, bool on);
 
 // ---------------------------------------------------------------- onair-server's settings
 // The sharing server's settings file. publicUrl empty while there is no address yet.
+// True when a share with these settings also lists the radio on the public directory (one click: no separate step).
+bool listsOnShare(const ShareSettings& s);
 std::string buildServerConf(const ShareSettings& s, const Plan& plan, int port, int apiPort, const std::string& publicUrl, const std::string& adminToken);
 // The listing program's settings file (preview and heartbeat): the same name / address / radio / coverage as the server, the directory, and the confirmation code.
 std::string buildDirectoryConf(const ShareSettings& s, const Plan& plan, int port, const std::string& publicUrl, const std::string& ack, const std::string& keyFile);

@@ -4978,7 +4978,7 @@ Adds a row at the present output level; type what the meter reads next to it.	�
 Adds the product on screen as a frame of a weather loop; several passes make a loop	把屏幕上的产品作为天气循环的一帧加入；多次过境组成循环
 Adds the published common channels of the military UHF air band (225 - 400 MHz AM, 25 kHz): 243.000 guard (priority)\nand 282.800 NATO on-scene SAR, and tunes to 243.000. Other channels are assigned per base: add them by hand,\nfrom On the air, or find them with the fast scan profile "Military UHF air 225-400".	添加军用 UHF 航空频段（225 - 400 MHz AM，25 kHz）已公开的公用信道：243.000 警戒（优先）\n和 282.800 NATO 现场搜救，并调谐到 243.000。其他信道按基地分配：手动添加、\n从「正在播出」添加，或用「快速扫描」配置文件「军用 UHF 航空 225-400」查找。
 Adds the talkgroup, or replaces the name when the number is already in the list	添加通话组；若号码已在列表中则替换其名称
-Adds this radio to the public list at web.on-air.dev. You see exactly what will be sent first, and nothing is sent until you confirm.	把此电台加入 web.on-air.dev 的公开列表。你先看清楚将要发送的内容，确认前不会发送任何信息。
+Adds this radio to the public list at web.on-air.dev. Never sent: listener addresses or what anyone listens to.	把此电台加入 web.on-air.dev 的公开列表。从不发送：听众地址或任何人收听的内容。
 Adjacent site	相邻台站
 Adjust (bytes)	调整（字节）
 Advanced (step, dwell, threshold, floor, recording)	高级（步进、驻留、阈值、底噪、录音）
@@ -6970,7 +6970,7 @@ Linux: your account needs permission to open the radio. The udev rules (install-
 List frames with a bad FCS	列出 FCS 错误的帧
 List frames with a wrong check value	列出校验值错误的帧
 List it	列出它
-List on web.on-air.dev ...	在 web.on-air.dev 上列出…
+List on web.on-air.dev	在 web.on-air.dev 上列出
 List the modes you hid in Modes shown (a search finds them anyway)	列出你在「显示模式」中隐藏的模式（搜索仍能找到它们）
 Listed on the public directory.	已在公共目录中列出。
 Listen (all channels)0Scan (active)0	收听（所有信道）0扫描（主动）0
@@ -8005,7 +8005,7 @@ Press the refresh button.	按刷新按钮。
 Press to tune there and drag to keep tuning (Shift or Ctrl: fine steps). Drag the frequency scale, right- or middle-drag, or turn the wheel over the scale to pan.	按下调到那里，拖动持续调谐（Shift 或 Ctrl：细调）。拖动频率刻度、右键或中键拖动，或在刻度上滚动滚轮以平移。
 Pressure	气压
 Pressure hPa	气压 hPa
-Preview the new listing	预览新的列表
+Update the listing	更新列表信息
 Preview: nothing is encoded or sent	预览：不编码也不发送任何内容
 Previous channel of the plan	计划的上一信道
 Previous page	上一页
@@ -9982,7 +9982,7 @@ You can also install cloudflared yourself (brew install cloudflared), or use Acc
 You can go on without one: the demo signal and IQ files work with no hardware.	你可以没有电台继续：演示信号和 IQ 文件无需硬件。
 You can still pick it.	你仍然可以选择它。
 You can turn the question back on, or share later, in the Scan tab under Shared data.	你可以稍后重新打开该问题，或在「扫描」选项卡的「共享数据」下共享。
-You changed something that is part of the listing. Preview it again before it is sent.	你更改了属于列表信息的内容。发送前再次预览。
+You changed something that is part of the listing. Press Update the listing.	你更改了属于列表信息的内容。请按「更新列表信息」。
 You published this plugin before: this upload is its new version.	你之前发布过这个插件：本次上传是它的新版本。
 Your DMR ID and callsign go on the air. Voice bits are a test pattern (OnAir cannot encode AMBE+2). Not tested on air against a real repeater.	你的 DMR ID 和呼号会通过无线电发射出去。语音数据为测试图样（OnAir 无法编码 AMBE+2）。尚未使用真实中继进行空中测试。
 Your GNSS fix is %.0f km from the station position.	你的 GNSS 定位距离台站位置 %.0f 公里。
@@ -10094,7 +10094,6 @@ analysing the bits	正在分析比特
 analysis	分析
 and	和
 and %d more	以及另外 %d 个
-and list it again without asking	并不再询问就重新列出它
 another station (peer to peer)	另一个台站（点对点）
 answered by message	以消息回复
 answers message	回复消息

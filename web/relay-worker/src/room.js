@@ -87,7 +87,8 @@ export class Room extends DurableObject {
     const h = await checkHello(typeof msg === 'string' ? msg : '', a.nonce, Date.now() / 1000);
     if (!h.ok) return this.fail(ws, h.code, h.message);
     const e = this.env, port = e.RELAY_PUBLIC_PORT ? ':' + e.RELAY_PUBLIC_PORT : '';
-    const url = `${e.RELAY_SCHEME || 'https'}://${h.label}${e.RELAY_LABEL_SUFFIX || '-r.on-air.dev'}${port}/`;
+    const url = e.RELAY_PATH_LABELS === '1' ? `${e.RELAY_SCHEME || 'https'}://${e.RELAY_MAIN_HOST}${port}/l/${h.label}/`
+      : `${e.RELAY_SCHEME || 'https'}://${h.label}${e.RELAY_LABEL_SUFFIX || '-r.on-air.dev'}${port}/`;
     const room = this.ctx.id.toString();
     const r = await this.registry().claim({ id: h.id, label: h.label, room, name: h.name, url, listed: h.listed });
     if (!r.ok) return this.fail(ws, r.code, r.message);
