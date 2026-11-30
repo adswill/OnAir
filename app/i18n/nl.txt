@@ -5185,3 +5185,553 @@ Call and country	Roepnaam en land
 Keying trend	Seintrend
 Speed, dit:dah ratio and character spacing of the focused signal, a point a second. Ideal keying: dashes 3 dots long (1:3) and gaps between characters 3 dots.	Snelheid, dit:dah-verhouding en tekenafstand van het gefocuste signaal, één punt per seconde. Ideale seingeving: streepjes 3 puntjes lang (1:3) en pauzes tussen tekens 3 puntjes.
 waiting for a locked signal	wachten op een vergrendeld signaal
+dash : dot	streep : punt
+gap, dots	pauze, punten
+Channel load	Kanaalbelasting
+No messages in the last 30 minutes.	Geen berichten in de laatste 30 minuten.
+Per minute	Per minuut
+Good	Goed
+Cumulative share	Cumulatief aandeel
+Fewest channels for 90 percent of the traffic	Minste kanalen voor 90 procent van het verkeer
+Replay: where every aircraft was a few minutes ago, from the positions received since this window started (up to one hour back, gaps of more than 2 minutes are not bridged).	Herhaling: waar elk vliegtuig enkele minuten geleden was, op basis van de ontvangen posities sinds dit venster begon (tot een uur terug; gaten van meer dan 2 minuten worden niet overbrugd).
+Flying circles or a holding pattern:	Cirkels vliegen of een wachtpatroon:
+turns	bochten
+clockwise	met de klok mee
+anticlockwise	tegen de klok in
+No aircraft is flying circles (needs about one full turn in 15 minutes).	Geen vliegtuig vliegt cirkels (vereist ongeveer één volledige bocht in 15 minuten).
+%.1f minutes ago	%.1f minuten geleden
+aircraft at that time	vliegtuigen op dat moment
+tracked	gevolgd
+Nothing yet: keep the receiver running.	Nog niets: laat de ontvanger draaien.
+Altitude ft	Hoogte ft
+Distance km	Afstand km
+ATIS letter tracker and VOLMET	ATIS-letteronderzoeker en VOLMET
+Reads the live transcripts of the airband channels (Transcripts need the speech model). A channel whose label says ATIS or VOLMET, or that read an information letter twice, is an ATIS channel: the current letter, its age, and a notice when the letter changes. A VOLMET read-out lists the airports it named.	Leest de live transcripten van de luchtbandkanalen (transcripties vereisen het spraakmodel). Een kanaal waarvan het label ATIS of VOLMET zegt, of dat twee keer een informatieletter leest, is een ATIS-kanaal: de huidige letter, de leeftijd ervan, en een melding wanneer de letter verandert. Een VOLMET-uitlezing toont de luchthavens die werden genoemd.
+No ATIS channel found yet.	Nog geen ATIS-kanaal gevonden.
+information	informatie
+minutes ago	minuten geleden
+letter not read yet	letter nog niet gelezen
+VOLMET airports	VOLMET-luchthavens
+Coverage by bearing and ship types	Bereik per peiling en scheepstypen
+Set your position (ADS-B antenna position) for the coverage.	Stel je positie in (ADS-B-antennepositie) voor het bereik.
+Typical nm	Typisch nm
+Farthest nm	Verste nm
+Blind sectors (heard on both sides, nothing in between)	Blinde sectoren (aan beide kanten gehoord, er tussen niets)
+Kept for this session; 24 hours of reports.	Bewaard voor deze sessie; 24 uur aan rapporten.
+Ships by type	Schepen per type
+Carrier, sideband and station ID	Draaggolf, zijband en zender-ID
+The listened channel is outside the capture.	Het beluisterde kanaal ligt buiten de opname.
+A steady offset of 50 to 200 Hz marks an off-raster or pirate transmitter; it is also what the synchronous detector has to pull in.	Een vaste verschuiving van 50 tot 200 Hz duidt op een zender buiten het raster of een piraatzender; het is ook wat de synchrone detector moet vastpakken.
+No carrier line found in the channel.	Geen draaggolflijn gevonden in het kanaal.
+Looks like	Lijkt op
+Station ID: put a schedule file (khz,HHMM,HHMM,days,name,country; for example from an EiBi export) at am_schedule.csv in the data folder.	Zender-ID: zet een roosterbestand (khz,HHMM,HHMM,dagen,naam,land; bijvoorbeeld uit een EiBi-export) als am_schedule.csv in de datamap.
+Station ID: nothing in your schedule on this frequency now.	Zender-ID: niets in je rooster op deze frequentie nu.
+Stations heard and CQ callers	Gehoorde zenders en CQ-roepers
+Callsigns found in the decoded text of all signals in the window, newest first, with the number of times seen. CQ marks a station that was read calling CQ. Garbled text can give false calls: check by ear.	Roepnamen gevonden in de gedecodeerde tekst van alle signalen in het venster, nieuwste eerst, met het aantal keren dat ze zijn gezien. CQ markeert een zender die CQ riep. Verminkte tekst kan valse roepnamen geven: controleer op gehoor.
+CQ callers only##d40cwh	Alleen CQ-roepers##d40cwh
+stations heard	gehoorde zenders
+Service ranking and transmitters	Dienstrangschikking en zenders
+Ranking needs 3 readings (15 s) of a locked ensemble.	Rangschikking vereist 3 metingen (15 s) van een vergrendeld ensemble.
+Mean SNR	Gemiddelde SNR
+Best first: a high mean SNR that stays steady and is decoded in every reading. Readings are of the ensemble the service belongs to, so ranking compares services across the ensembles you visit.	Eerst het beste: een hoge gemiddelde SNR die stabiel blijft en in elke meting wordt gedecodeerd. Metingen gaan over het ensemble waartoe de dienst behoort, zodat de rangschikking diensten vergelijkt over de ensembles die je bezoekt.
+Transmitter names: put a CSV (main,sub,name,lat,lon[,kW]) at dab_transmitters.csv in the data folder.	Zendernamen: zet een CSV (main,sub,name,lat,lon[,kW]) als dab_transmitters.csv in de datamap.
+No transmitter identification heard yet.	Nog geen zenderidentificatie gehoord.
+Set your position (ADS-B antenna position) for distance and bearing.	Stel je positie in (ADS-B-antennepositie) voor afstand en peiling.
+not in your list	niet in je lijst
+Station names and DX alarm	Zendernamen en DX-alarm
+No station above 6 dB yet.	Nog geen zender boven 6 dB.
+Also on	Ook op
+The name is the one most reads agree on (8 clean characters). The same programme code on two frequencies within 300 kHz is one station.	De naam is die waar de meeste metingen het over eens zijn (8 schone tekens). Dezelfde programmacode op twee frequenties binnen 300 kHz is één zender.
+DX opening alarm	DX-openingsalarm
+Warns when several foreign stations appear that this site does not normally receive (tropo or sporadic-E). Learn this site's normal band first.	Waarschuwt wanneer meerdere buitenlandse zenders verschijnen die deze locatie normaal niet ontvangt (troposfeer of sporadische E). Leer eerst de normale band van deze locatie.
+Learn normal band	Normale band leren
+learning: leave the census running for a few minutes, then untick	leren: laat de telling enkele minuten draaien, en vink dan uit
+No baseline yet: tick Learn normal band.	Nog geen referentie: vink Normale band leren aan.
+Heard stations, band summary and clear frequency	Gehoorde zenders, bandoverzicht en vrije frequentie
+Built from the decodes of this session. Heard: callsigns in the messages, newest first. Band summary: spots in the last 30 minutes per band, with the farthest one and the directions it is open to (needs your position and the stations' locators). Clear frequency: the widest gap in 200 - 2900 Hz for the even and the odd slot, from the last decodes: call there to avoid sitting on somebody. Suggested band: the busiest of the last hour, every band still revisited every 30 minutes.	Opgebouwd uit de decodeerresultaten van deze sessie. Gehoord: roepnamen in de berichten, nieuwste eerst. Bandoverzicht: meldingen van de laatste 30 minuten per band, met de verste en de richtingen waarnaar hij open is (vereist je positie en de locators van de zenders). Vrije frequentie: de breedste opening in 200 - 2900 Hz voor de even en de oneven sleuf, uit de laatste decodeerresultaten: roep daar om niet bovenop iemand te zitten. Voorgestelde band: de drukste van het laatste uur, elke band nog steeds elke 30 minuten herbezocht.
+No decodes in the last 30 minutes.	Geen decodeerresultaten in de laatste 30 minuten.
+Clear frequency	Vrije frequentie
+even slots	even sleuven
+odd slots	oneven sleuven
+quieter	rustiger
+odd	oneven
+even	even
+Suggested band	Voorgestelde band
+CQ callers only##d40ftxh	Alleen CQ-roepers##d40ftxh
+Best beacon frequency for this hour	Beste baken-frequentie voor dit uur
+Learned from what this receiver heard at this hour of the day on each beacon frequency (averaged over days, kept between runs in hf_bandclock.txt). It needs a few days of listening; a missing hour is filled from the hours next to it, and says so. No propagation model, nothing is downloaded.	Geleerd van wat deze ontvanger op dit uur van de dag op elke baken-frequentie hoorde (gemiddeld over dagen, bewaard tussen runs in hf_bandclock.txt). Het heeft enkele dagen luisteren nodig; een ontbrekend uur wordt gevuld met de uren ernaast, en dat wordt gezegd. Geen propagatiemodel, niets wordt gedownload.
+Nothing learned yet for this hour: leave the beacon monitor running.	Nog niets geleerd voor dit uur: laat de bakenmonitor draaien.
+Best now	Nu het beste
+typically	gewoonlijk
+ (from the neighbouring hours)	 (van de naburige uren)
+A different frequency is best in	Een andere frequentie is het beste over
+h (UTC)	u (UTC)
+No change expected in the next 24 hours.	Geen verandering verwacht in de komende 24 uur.
+Line code worked out from the pulse and gap lengths of this burst: how the bits are coded, the short and long length, the gap that separates repeated rows and the bits per row. The flex line can be pasted into rtl_433. Noise bursts are not claimed; the confidence tells how well the lengths fit.	Lijncode afgeleid uit de puls- en pauzelengtes van deze burst: hoe de bits gecodeerd zijn, de korte en lange lengte, de pauze die herhaalde rijen scheidt en de bits per rij. De flex-lijn kan in rtl_433 worden geplakt. Ruisbursts worden niet opgeëist; het vertrouwen geeft aan hoe goed de lengtes passen.
+Classifier: no regular line code found.	Classificator: geen regelmatige lijncode gevonden.
+Classifier	Classificator
+bits per row	bits per rij
+Capcode groups	Capcode-groepen
+None yet: capcodes paged together at least 3 times within 20 seconds form a group.	Nog geen: capcodes die samen minstens 3 keer binnen 20 seconden worden opgeroepen vormen een groep.
+capcodes	capcodes
+incidents	incidenten
+Incidents (one row per beacon)	Incidenten (één rij per baken)
+Bursts of the same beacon ID grouped. A real beacon repeats about every 50 seconds and, if it carries a position, sends it again; a 5 second echo or a single burst is not flagged. Self-test bursts are counted separately. Receive only: do not rely on this for safety.	Bursts van dezelfde baken-ID gegroepeerd. Een echte baken herhaalt ongeveer elke 50 seconden en stuurt, als hij een positie draagt, die opnieuw; een echo van 5 seconden of een enkele burst wordt niet gemarkeerd. Zelftest-bursts worden apart geteld. Alleen ontvangen: vertrouw hier niet op voor veiligheid.
+No beacon yet.	Nog geen baken.
+Repeat	Herhaling
+Position drift	Positieverschuiving
+Rank	Rang
+self-test	zelftest
+Look at this	Bekijk dit
+test	test
+watch	let op
+Blind scan and dish pointing	Blinde scan en schotelrichting
+Scanning...	Scannen...
+Scan the capture for carriers	Scan de opname op draaggolven
+Averages 40 spectrum frames of the whole capture and lists every carrier: centre, width, symbol rate (snapped to a standard rate) and C/N. Widen the capture to cover the LNB band.	Middelt 40 spectrumframes van de hele opname en toont elke draaggolf: midden, breedte, symboolsnelheid (afgerond op een standaardsnelheid) en C/N. Maak de opname breder om de LNB-band te dekken.
+No scan yet.	Nog geen scan.
+Narrowest carrier (MHz)	Smalste draaggolf (MHz)
+Dish pointing aid	Hulp bij schotelrichting
+Reset peak	Piek resetten
+LNB drift watch	LNB-driftcontrole
+Tune onto a steady beacon or carrier and leave the receiver locked: the offset of the carrier from the tuned frequency is the LNB's error. It shows the error in kHz and ppm of the LO, the drift per minute, and says when it has settled (an LNB drifts while it warms up: wait before fine pointing).	Stem af op een stabiel baken of een draaggolf en laat de ontvanger vergrendeld: de afwijking van de draaggolf ten opzichte van de afgestelde frequentie is de fout van de LNB. Hij toont de fout in kHz en ppm van de LO, de drift per minuut, en meldt wanneer hij gestabiliseerd is (een LNB driftt tijdens het opwarmen: wacht daarmee voor het fijn richten).
+LNB LO (MHz)	LNB LO (MHz)
+Collecting: needs about a minute of a locked carrier.	Verzamelen: heeft ongeveer een minuut vergrendelde draaggolf nodig.
+Error	Fout
+settled	gestabiliseerd
+still drifting	driftt nog
+Activity map and signal names	Activiteitenkaart en signaalnamen
+Keep an activity map	Activiteitenkaart bijhouden
+Counts, per 25 kHz cell and hour of the day, how often a signal was there. Saved between runs and merged over days. A signal in a cell that was almost always quiet at this hour raises an alert.	Telt per cel van 25 kHz en uur van de dag hoe vaak er een signaal was. Wordt tussen runs bewaard en over dagen samengevoegd. Een signaal in een cel die op dit uur bijna altijd stil was, geeft een melding.
+Forget the map	Kaart wissen
+sweeps added this session; alerts need 20 sweeps at the same hour	sweeps toegevoegd in deze sessie; meldingen hebben 20 sweeps op hetzelfde uur nodig
+Activity by hour	Activiteit per uur
+Rows are 25 kHz channels, columns the hours of the day. Brighter means busier.	Rijen zijn kanalen van 25 kHz, kolommen de uren van de dag. Lichter betekent drukker.
+channels with data, first 40 shown	kanalen met data, eerste 40 getoond
+Busy hours	Drukke uren
+No group calls yet	Nog geen groepsgesprekken
+Busiest now	Nu drukst
+The talkgroup with the most airtime in the last 2 minutes. It only changes when another one is clearly busier for a while.	De talkgroup met de meeste zendtijd in de laatste 2 minuten. Wisselt alleen als een andere duidelijk drukker is geweest, een tijdje.
+Airtime s	Zendtijd s
+Radios	Radio's
+Last 50 min	Laatste 50 min
+talkgroup names loaded from talkgroups.csv	talkgroupnamen geladen uit talkgroups.csv
+Names: put talkgroups.csv (decimal id, name; or a RadioReference export) in the data folder.	Namen: zet talkgroups.csv (decimaal id, naam; of een RadioReference-export) in de datamap.
+Reload names	Namen opnieuw laden
+Tone system and dialled numbers	Toonsysteem en gekozen nummers
+The tones heard in the last 20 seconds are matched against CTCSS, DTMF, the five-tone plans (ZVEI, CCIR, EEA, EIA, DZVEI) and SELCAL. It is a guess to pick the right decoder, not a lock. Dialled keys are joined into numbers and codes; a repeat within 2 minutes is counted, not listed.	De tonen van de laatste 20 seconden worden vergeleken met CTCSS, DTMF, de vijftoonsplannen (ZVEI, CCIR, EEA, EIA, DZVEI) en SELCAL. Het is een gok om de juiste decoder te kiezen, geen vergrendeling. Gekozen toetsen worden samengevoegd tot nummers en codes; een herhaling binnen 2 minuten wordt geteld, niet getoond.
+No tone system recognised yet.	Nog geen toonsysteem herkend.
+No keys dialled yet.	Nog geen toetsen gekozen.
+Constellation check: no regular grid recognised.	Constellatiecontrole: geen regelmatig raster herkend.
+The symbol cloud looks like	De symboolwolk lijkt op
+A check of the received symbols against each QAM grid, judged against what a random cloud would score on the same grid (a finer grid always fits better). The decoder finds its order from the stream by itself; this is a second opinion.	Een controle van de ontvangen symbolen tegen elk QAM-raster, afgewogen tegen wat een willekeurige wolk op hetzelfde raster zou scoren (een fijner raster past altijd beter). De decoder vindt zijn orde zelf uit de stroom; dit is een tweede mening.
+decoder uses	decoder gebruikt
+Digital sideband levels	Niveaus van digitale zijbanden
+Power of the lower and upper digital sideband against the host signal, from the capture spectrum. A first-adjacent station hurts one side: a clear imbalance tells which. Needs a capture at least 440 kHz wide around the station.	Vermogen van de onderste en bovenste digitale zijband ten opzichte van het hoofdsignaal, uit het opnamespectrum. Een direct naburig station hindert één kant: een duidelijke onbalans laat zien welke. Heeft een opname nodig van minstens 440 kHz breed rond het station.
+The capture is too narrow around the station (needs +-240 kHz, bins under 2 kHz).	De opname is te smal rond het station (heeft +-240 kHz nodig, bins onder 2 kHz).
+No HD Radio sidebands found in the spectrum.	Geen HD Radio-zijbanden gevonden in het spectrum.
+lower	onder
+upper	boven
+imbalance	onbalans
+Free channels for	Vrije kanalen voor
+pilots	pilots
+Channels that nobody is using (from the last scan), spaced so the pilots do not clash: not within 20 MHz of a transmitter, at least 37 MHz apart. Channels never measured are not offered: scan first.	Kanalen die niemand gebruikt (uit de laatste scan), zo gekozen dat de pilots elkaar niet storen: niet binnen 20 MHz van een zender, minstens 37 MHz uit elkaar. Kanalen die nooit gemeten zijn, worden niet aangeboden: scan eerst.
+Scan first.	Scan eerst.
+No free channel found.	Geen vrij kanaal gevonden.
+Link budget, ramp and SWR	Linkbudget, ramp en SWR
+Notes only: they never block or change a transmission.	Alleen aantekeningen: ze blokkeren of wijzigen nooit een uitzending.
+The link budget needs this radio's power table (Advanced > Calibration).	Het linkbudget heeft de vermogenstabel van deze zender nodig (Geavanceerd > Kalibratie).
+Cable loss TX dB	Kabelverlies TX dB
+TX antenna dBi	TX-antenne dBi
+RX antenna dBi	RX-antenne dBi
+RX loss dB	RX-verlies dB
+Fade margin dB	Fadingmarge dB
+RX sensitivity dBm	RX-gevoeligheid dBm
+EIRP %.1f dBm, path loss %.1f dB, received %.1f dBm, margin %+.1f dB, free-space range at zero margin %.1f km	EIRP %.1f dBm, padverlies %.1f dB, ontvangen %.1f dBm, marge %+.1f dB, vrije-ruimtebereik bij nulmarge %.1f km
+Free space plus the margin you enter: terrain and buildings are not modelled.	Vrije ruimte plus de marge die je invoert: terrein en gebouwen worden niet gemodelleerd.
+Ramp from dBm	Ramp vanaf dBm
+step dB	stap dB
+Steps to the target power	Stappen naar het doelvermogen
+Set the level for each step with "Set the level for this power" and watch the SWR.	Stel het niveau per stap in met "Stel het niveau in voor dit vermogen" en let op de SWR.
+SWR you measured	Gemeten SWR
+SWR %.2f: %.0f %% of the forward power is reflected. %s	SWR %.2f: %.0f %% van het voorwaartse vermogen wordt teruggekaatst. %s
+No change needed.	Geen wijziging nodig.
+Advice: back off about %.1f dB%s	Advies: draai ongeveer %.1f dB terug%s
+could not read	kon niet lezen
+not a qt-dab transmitter list	geen qt-dab-zenderlijst
+qt-dab's list: %d transmitters (FMLIST data, personal use, read in place)	lijst van qt-dab: %d zenders (FMLIST-gegevens, persoonlijk gebruik, ter plaatse gelezen)
+using qt-dab's transmitter list in place:	gebruikt de zenderlijst van qt-dab ter plaatse:
+%d transmitter position(s) known: %d from %d shared list(s), %d from your own file, %d from qt-dab's list%s	%d zenderpositie(s) bekend: %d uit %d gedeelde lijst(en), %d uit je eigen bestand, %d uit de lijst van qt-dab%s
+no transmitter list yet	nog geen zenderlijst
+Optional: only if you know where this transmitter stands. It puts it on the map for everyone who hears it.	Optioneel: alleen als je weet waar deze zender staat. Hij komt dan op de kaart voor iedereen die hem hoort.
+Only positions you know yourself or from a source that allows it: not from qt-dab's or FMLIST's list.	Alleen posities die je zelf kent of uit een bron die dat toestaat: niet uit de lijst van qt-dab of FMLIST.
+The ensemble's country is not known yet (it comes with FIG 0/9) and none is set below, so no shared list is used.	Het land van het ensemble is nog niet bekend (het komt met FIG 0/9) en er is hieronder geen ingesteld, dus er wordt geen gedeelde lijst gebruikt.
+Nobody has shared a transmitter for %s yet: the OnAir-channels repository has no list for it.	Nog niemand heeft een zender voor %s gedeeld: de OnAir-channels-repository heeft er geen lijst voor.
+The shared list for %s could not be downloaded (no network?).	De gedeelde lijst voor %s kon niet worden gedownload (geen netwerk?).
+The shared list for %s is being fetched.	De gedeelde lijst voor %s wordt opgehaald.
+The shared list for %s has %d transmitter(s).	De gedeelde lijst voor %s heeft %d zender(s).
+(Country from the setting below: the ensemble has not sent its own yet.)	(Land uit de instelling hieronder: het ensemble heeft er nog geen eigen gestuurd.)
+No list in use knows any transmitter of this ensemble (EId %04X).	Geen enkele gebruikte lijst kent een zender van dit ensemble (EId %04X).
+The lists know %d transmitter(s) of this ensemble (EId %04X), but not TII %d/%d.	De lijsten kennen %d zender(s) van dit ensemble (EId %04X), maar niet TII %d/%d.
+The ensemble sends transmitter positions (FIG 0/22), but none for this transmitter or its MainId.	Het ensemble stuurt zenderposities (FIG 0/22), maar niet voor deze zender of zijn MainId.
+The ensemble does not send transmitter positions (FIG 0/22): few networks do, and later editions of the standard dropped it.	Het ensemble stuurt geen zenderposities (FIG 0/22): weinig netwerken doen dat, en latere edities van de standaard hebben het geschrapt.
+Where transmitter positions come from	Waar zenderposities vandaan komen
+A DAB transmitter sends only its own TII code (MainId / SubId), not where it stands. Some networks also send a table of positions (FIG 0/22), 	Een DAB-zender stuurt alleen zijn eigen TII-code (MainId / SubId), niet waar hij staat. Sommige netwerken sturen ook een tabel met posities (FIG 0/22), 
+position(s) from qt-dab's list left out (FMLIST data, not for sharing)	posities uit de lijst van qt-dab weggelaten (FMLIST-gegevens, niet voor delen)
+near MainId %d's reference point	nabij het referentiepunt van MainId %d
+position sent by the ensemble	positie verstuurd door het ensemble
+no position known yet for the transmitters heard: the reasons are below the map	nog geen positie bekend voor de gehoorde zenders: de redenen staan onder de kaart
+%d of %d transmitter(s) heard have no known position yet.	%d van %d gehoorde zender(s) hebben nog geen bekende positie.
+What you can do:	Wat je kunt doen:
+qt-dab's transmitter list was found on this computer:	De zenderlijst van qt-dab is op deze computer gevonden:
+use it	gebruik hem
+FMLIST's data, for personal use: OnAir reads it where it is and never copies, exports or shares it.	FMLIST-gegevens, voor persoonlijk gebruik: OnAir leest ze waar ze staan en kopieert, exporteert of deelt ze nooit.
+Have a transmitter list (qt-dab's .txdata.tii, or a CSV)? "import list..." below.	Heb je een zenderlijst (qt-dab's .txdata.tii of een CSV)? Gebruik "lijst importeren..." hieronder.
+Know where a transmitter stands? Put it in your own list ("export heard", fill in, "import list..."), or share it with everyone: "share..." on its row (optional).	Weet je waar een zender staat? Zet hem in je eigen lijst ("gehoorde exporteren", invullen, "lijst importeren..."), of deel hem met iedereen: "delen..." op zijn rij (optioneel).
+from your own file	uit je eigen bestand
+from qt-dab's list (FMLIST data, personal use)	uit de lijst van qt-dab (FMLIST-gegevens, persoonlijk gebruik)
+from the shared list (OnAir-channels, public domain)	uit de gedeelde lijst (OnAir-channels, publiek domein)
+sent by the ensemble itself (FIG 0/22), no site name	door het ensemble zelf gestuurd (FIG 0/22), geen plaatsnaam
+position unknown	positie onbekend
+share...	delen...
+Transmitter delays	Vertragingen van zenders
+A path arrives beyond the guard interval: it interferes. A directional antenna away from it helps.	Een pad komt aan na het beschermingsinterval: het stoort. Een richtantenne die er vanaf wijst helpt.
+Strongest path comes from bearing	Sterkste pad komt van peiling
+not reachable	niet bereikbaar
+downloading	downloaden
+shared lists:	gedeelde lijsten:
+stop using it	gebruik hem niet meer
+no picture received yet (not every station sends one)	nog geen beeld ontvangen (niet elk station stuurt er een)
+WAV (decoded)	WAV (gedecodeerd)
+As broadcast (m4a / mp2)	Zoals uitgezonden (m4a / mp2)
+signal lost: looking on other frequencies	signaal verloren: zoekt op andere frequenties
+Played (DL Plus songs)##dabpl	Afgespeeld (DL Plus-nummers)##dabpl
+Every ensemble in the capture	Elk ensemble in de opname
+With a capture of several MHz: reads every Band III ensemble in it at once, no scanning. Click a channel to listen.	Met een opname van meerdere MHz: leest in één keer elk Band III-ensemble erin, zonder scannen. Klik op een kanaal om te luisteren.
+No ensemble in the capture yet (needs at least 3 MHz of Band III).	Nog geen ensemble in de opname (heeft minstens 3 MHz Band III nodig).
+TII	TII
+Ensemble changes	Ensemblewijzigingen
+All services	Alle diensten
+also	ook
+Search artist, title, station	Zoek artiest, titel, station
+%zu songs (kept in %s)	%zu nummers (bewaard in %s)
+Artist	Artiest
+Nothing yet: stations that tag their songs (RadioText+ on FM, DL Plus on DAB) fill this list.	Nog niets: stations die hun nummers taggen (RadioText+ op FM, DL Plus op DAB) vullen deze lijst.
+No KrakenSDR / KerberosSDR found (dongles with serials 1000 to 1004), or the RTL-SDR library is missing.	Geen KrakenSDR / KerberosSDR gevonden (dongles met serienummers 1000 tot 1004), of de RTL-SDR-bibliotheek ontbreekt.
+: press Calibrate before measuring.	: druk op Kalibreren voordat je meet.
+Dual AD9361: 	Dubele AD9361: 
+Two channels: the direction finder needs the antenna array's geometry for them (a pair: use the interferometer) and a calibration.	Twee kanalen: de richtingzoeker heeft daarvoor de geometrie van de antennegroep nodig (een paar: gebruik de interferometer) en een kalibratie.
+Calibration failed: the channels are not coherent, or the noise source did not switch.	Kalibratie mislukt: de kanalen zijn niet coherent, of de ruisbron is niet geschakeld.
+Steer a receive beam of the array. The chosen beam can feed the receiver as a virtual input (Beam 1 to Beam 4).	Stuur een ontvangstbundel van de groep. De gekozen bundel kan de ontvanger voeden als virtuele ingang (Bundel 1 tot Bundel 4).
+Delay and sum	Vertraging en optelling
+MVDR (Capon)	MVDR (Capon)
+Null steering (LCMV)	Nulsturing (LCMV)
+Beamformer	Bundelvormer
+Follow the strongest MUSIC peak	Volg de sterkste MUSIC-piek
+Azimuth	Azimut
+Elevation (3D arrays)	Elevatie (3D-groepen)
+Null toward	Nul richting
+Waiting for samples.	Wacht op samples.
+Look %.0f\xC2\xB0, beamwidth %.0f\xC2\xB0, noise gain %.1f dB	Kijk %.0f\xC2\xB0, bundelbreedte %.0f\xC2\xB0, ruisversterking %.1f dB
+Response toward the null: %.0f dB	Respons richting de nul: %.0f dB
+KrakenSDR / KerberosSDR (USB)	KrakenSDR / KerberosSDR (USB)
+Dual AD9361 (RX1 + RX2, Pluto clone)	Dubele AD9361 (RX1 + RX2, Pluto-kloon)
+address##dfpl	adres##dfpl
+gain dB##dfpl	versterking dB##dfpl
+Msps##dfpl	Msps##dfpl
+Scan band	Scanband
+283.5 - 325 kHz, 0.5 kHz steps	283.5 - 325 kHz, stappen van 0.5 kHz
+About 6 s on each channel, so a whole frame fits. Every station heard is listed once with its strongest frequency; Stop keeps the list.	Ongeveer 6 s per kanaal, zodat een heel frame past. Elk gehoord station staat één keer, met zijn sterkste frequentie; Stop houdt de lijst.
+listening on	luistert op
+Bit rate	Bitsnelheid
+Drones above 120 m, within 5 km of an airport, or near a manned aircraft heard on ADS-B at the same time (needs ADS-B running as the second mode). Each drone and reason once per 10 minutes.	Drones boven 120 m, binnen 5 km van een luchthaven, of nabij een bemand vliegtuig dat tegelijk op ADS-B wordt gehoord (heeft ADS-B als tweede modus nodig). Elke drone en reden één keer per 10 minuten.
+No pulse pairs yet. Tune to the reply frequency of a DME beacon near an airport or on an airway; a beacon usually needs a line of sight, and the channel table in the Known frequencies list helps.	Nog geen pulsparen. Stem af op de antwoordfrequentie van een DME-baken bij een luchthaven of op een luchtweg; een baken heeft meestal zicht nodig, en de kanaaltabel in de lijst met bekende frequenties helpt.
+TACAN radial	TACAN-radiaal
+Voice codec loaded	Spraakcodec geladen
+AMBE+2 plug-in. Encrypted calls are shown as ENC and not decoded.	AMBE+2-plug-in. Versleutelde gesprekken worden als ENC getoond en niet gedecodeerd.
+AMBE+2 through the mbelib you installed. Encrypted calls are not decoded.	AMBE+2 via de mbelib die je hebt geïnstalleerd. Versleutelde gesprekken worden niet gedecodeerd.
+Voice codec missing	Spraakcodec ontbreekt
+DMR uses AMBE+2. Install the plug-in from the help. Calls are still found and logged.	DMR gebruikt AMBE+2. Installeer de plug-in via de help. Gesprekken worden nog steeds gevonden en gelogd.
+Trunked system	Trunked-systeem
+Adjacent site	Naburige site
+rest channel	rustkanaal
+group	groep
+Hytera XPT	Hytera XPT
+Field positions	Veldposities
+Inferred from the control blocks. The maker publishes no description.	Afgeleid uit de besturingsblokken. De fabrikant publiceert geen beschrijving.
+free LCN	vrij LCN
+Talkgroup activity	Talkgroupactiviteit
+Show on map##wlmap	Toon op kaart##wlmap
+Call list	Gesprekkenlijst
+last	laatste
+continues	gaat door
+no data in this frame	geen data in dit frame
+data in this frame	data in dit frame
+finishes here	eindigt hier
+reserved	gereserveerd
+none in this mode	niet in deze modus
+slow data	trage data
+Find DRM	DRM zoeken
+Looks a few seconds at each short wave band for channels shaped like DRM and lists them. A radio that captures at least 500 kHz is needed. The shape is a guess until it decodes.	Kijkt enkele seconden per kortegolfband naar kanalen met de vorm van DRM en toont ze. Een zender die minstens 500 kHz opneemt is nodig. De vorm is een gok tot hij decodeert.
+Stop finding##drm	Stop zoeken##drm
+Stopped.	Gestopt.
+Stopped: you tuned by hand.	Gestopt: je hebt handmatig afgestemd.
+Stopped: the receiver was stopped.	Gestopt: de ontvanger is gestopt.
+No DRM-shaped channel found right now.	Nu geen kanaal met DRM-vorm gevonden.
+Done.	Klaar.
+Looking at %.3f MHz (%d of %d).	Kijkt naar %.3f MHz (%d van %d).
+Decode	Decoderen
+scheduled now: %s	nu gepland: %s
+Schedule updated.	Schema bijgewerkt.
+Broadcast schedule (drm.org)	Uitzendschema (drm.org)
+Update from drm.org	Bijwerken van drm.org
+Get the schedule from drm.org	Haal het schema op van drm.org
+Downloads the current DRM broadcast schedule from the DRM Association's web site (one page, about 300 KB). A copy is kept for offline use. Nothing else is sent.	Downloadt het huidige DRM-uitzendschema van de website van de DRM Association (één pagina, ongeveer 300 KB). Een kopie wordt bewaard voor offline gebruik. Verder wordt niets verstuurd.
+No schedule yet: get it from drm.org (needs the internet once).	Nog geen schema: haal het van drm.org (heeft één keer internet nodig).
+Season %s (%s to %s), updated %s; this copy fetched %s. All times UTC.	Seizoen %s (%s tot %s), bijgewerkt %s; deze kopie opgehaald %s. Alle tijden UTC.
+On air now	Nu on air
+Only the broadcasts scheduled for this minute (and the ones whose days are not known). Off: the whole schedule, the next start first.	Alleen de uitzendingen die voor deze minuut gepland zijn (en die waarvan de dagen niet bekend zijn). Uit: het hele schema, de eerstvolgende start eerst.
+All regions	Alle regio's
+Nothing scheduled on air right now in this region. Untick On air now for the whole list.	Nu niets on air gepland in deze regio. Vink Nu on air uit voor de hele lijst.
+No entries.	Geen items.
+Language / target	Taal / doelgebied
+Tune to %.0f kHz and decode. %s	Stem af op %.0f kHz en decodeer. %s
+on air now	nu on air
+maybe now (days not fixed)	misschien nu (dagen niet vast)
+times not listed	tijden niet vermeld
+Other frequencies this station announces: the same multiplex, or the same programme on AM, FM or DAB. Click to tune. Greyed: not on the air now by its own schedule.	Andere frequenties die dit station aankondigt: dezelfde multiplex, of hetzelfde programma op AM, FM of DAB. Klik om af te stemmen. Grijs: volgens het eigen schema nu niet on air.
+same multiplex	dezelfde multiplex
+alternative programme	alternatief programma
+Stations heard	Gehoorde stations
+Programme	Programma
+Frequencies, kHz	Frequenties, kHz
+Channel filter	Kanaalfilter
+Keeps only the DRM channel width and drops the AM stations beside it. 10 kHz: most DRM30 broadcasts. The box in the spectrum follows this choice (off: the occupancy found in the signal). The receiver still detects the occupancy itself. Changing it restarts the search.	Houdt alleen de DRM-kanaalbreedte en laat de AM-stations ernaast weg. 10 kHz: de meeste DRM30-uitzendingen. Het kader in het spectrum volgt deze keuze (uit: de bezetting die in het signaal is gevonden). De ontvanger detecteert de bezetting zelf nog steeds. Wijzigen start het zoeken opnieuw.
+DOCSIS	DOCSIS
+upstream	upstream
+downstream	downstream
+ITU-T J.83 annex B: North American cable, 64-QAM or 256-QAM with its own error correction.	ITU-T J.83 bijlage B: Noord-Amerikaanse kabel, 64-QAM of 256-QAM met eigen foutcorrectie.
+Looking for the announcement channel. It can take a few seconds once the carrier is locked.	Zoekt het aankondigingskanaal. Dit kan enkele seconden duren zodra de draaggolf vergrendeld is.
+Announcement channel from	Aankondigingskanaal van
+Times the stream changed	Keren dat de stroom veranderde
+Network information	Netwerkinformatie
+(unnamed network)	(netwerk zonder naam)
+Service information	Dienstinformatie
+(not named yet)	(nog niet benoemd)
+complete, checksum wrong	compleet, controlesom fout
+complete	compleet
+Could not write	Kon niet schrijven
+The file is no longer held by the receiver	Het bestand wordt niet meer door de ontvanger vastgehouden
+no file yet	nog geen bestand
+Files	Bestanden
+Announcement channel	Aankondigingskanaal
+no session yet	nog geen sessie
+Some sessions use ROUTE. OnAir lists them but does not receive them yet.	Sommige sessies gebruiken ROUTE. OnAir toont ze, maar ontvangt ze nog niet.
+DVB-NIP: internet data sent over a DVB-S2 satellite carrier. Set the carrier in the tuning bar.	DVB-NIP: internetdata verstuurd via een DVB-S2-satellietdraaggolf. Stel de draaggolf in de afstemmingsbalk in.
+no services yet	nog geen diensten
+symbol rate	symboolsnelheid
+GSE frames	GSE-frames
+IP packets	IP-pakketten
+UDP datagrams	UDP-datagrammen
+Announcement	Aankondiging
+Auto measures the width of the carrier in the spectrum. Set it by hand for weak or narrow carriers.	Auto meet de breedte van de draaggolf in het spectrum. Stel hem handmatig in voor zwakke of smalle draaggolven.
+Feed hunter: try every narrow carrier	Feedjager: probeer elke smalle draaggolf
+Contribution feeds: carriers up to 12 Msym/s, tried one by one for 20 seconds. Carriers that appear after the first 30 seconds are marked new. A carrier that never locks may be another standard or not TV at all.	Contributiefeeds: draaggolven tot 12 Msym/s, één voor één 20 seconden geprobeerd. Draaggolven die na de eerste 30 seconden verschijnen, worden als nieuw gemarkeerd. Een draaggolf die nooit vergrendelt kan een andere standaard zijn of helemaal geen tv.
+No narrow carrier found yet.	Nog geen smalle draaggolf gevonden.
+trying	probeert
+Try the rest again	Probeer de rest opnieuw
+ISS HamTV preset	ISS HamTV-voorinstelling
+ISS HamTV: 2395 MHz, DVB-S, 2.0 Msym/s, FEC 1/2. Needs an S-band antenna and pass tracking; check ARISS for whether it is on.	ISS HamTV: 2395 MHz, DVB-S, 2.0 Msym/s, FEC 1/2. Heeft een S-bandantenne en passagevolging nodig; controleer bij ARISS of hij aan staat.
+DVB-SH (satellite and terrestrial mobile TV, S band 2170 - 2200 MHz, also UHF and L band): the OFDM form (SH-A) and the TDM satellite form (SH-B) 	DVB-SH (satelliet- en terrestrische mobiele tv, S-band 2170 - 2200 MHz, ook UHF en L-band): de OFDM-vorm (SH-A) en de TDM-satellietvorm (SH-B) 
+TPS decoded	TPS gedecodeerd
+OFDM found	OFDM gevonden
+Searching	Zoekt
+Codewords ok/bad	Codewoorden goed/fout
+SNR from the continual pilots (dB)	SNR uit de continue pilots (dB)
+DVB-SH OFDM (SH-A): 1K, 2K, 4K or 8K carriers, QPSK or 16-QAM (also hierarchical), the 3GPP2 turbo code at rates 1/5 to 2/3, a bit 	DVB-SH OFDM (SH-A): 1K, 2K, 4K of 8K draaggolven, QPSK of 16-QAM (ook hiërarchisch), de 3GPP2-turbocode met snelheden 1/5 tot 2/3, een bit 
+Start the receiver with DVB-SH selected.	Start de ontvanger met DVB-SH geselecteerd.
+channel width	kanaalbreedte
+waveform	golfvorm
+TDM (SH-B)	TDM (SH-B)
+TDM	TDM
+code rate	coderingssnelheid
+time interleaver	tijd-interleaver
+low latency	lage latentie
+signalled; the low latency bursts (annex B) are not separated	aangegeven; de lage-latentiebursts (bijlage B) worden niet gescheiden
+OFDM	OFDM
+cell id	cel-id
+TPS frames	TPS-frames
+codewords	codewoorden
+input rate	ingangssnelheid
+too low for DVB-SH	te laag voor DVB-SH
+Automatic tries 5, 8, 7, 6 and 1.7 MHz until OFDM symbols are found.	Automatisch probeert 5, 8, 7, 6 en 1.7 MHz tot OFDM-symbolen gevonden zijn.
+OFDM and TDM	OFDM en TDM
+OFDM (SH-A)	OFDM (SH-A)
+Automatic tries each channel width as OFDM and then as TDM (the satellite form, whose symbol rate is found from the table of the standard).	Automatisch probeert elke kanaalbreedte als OFDM en daarna als TDM (de satellietvorm, waarvan de symboolsnelheid uit de tabel van de standaard wordt gehaald).
+TDM scrambling code	TDM-scrambling-code
+The physical layer scrambling sequence number n of the TDM waveform; 0 is the default of a single-beam system.	Het scramblingvolgnummer n van de fysieke laag van de TDM-golfvorm; 0 is de standaard van een enkelbundelsysteem.
+Low-priority stream	Stroom met lage prioriteit
+Hierarchical 16-QAM carries two streams: the robust high-priority one (default) and the low-priority one.	Hiërarchische 16-QAM draagt twee stromen: de robuuste stroom met hoge prioriteit (standaard) en die met lage prioriteit.
+This satellite is below your horizon.	Deze satelliet staat onder je horizon.
+Point the antenna %s (%.0f deg), %.1f deg up.	Richt de antenne %s (%.0f graden), %.1f graden omhoog.
+Chosen from your position as the highest satellite.	Gekozen vanaf je positie als de hoogste satelliet.
+Undo##easesat	Ongedaan maken##easesat
+Auto band	Auto-band
+Listens 30 s on each band used in your region, settles where devices are heard and keeps sampling the others. One radio can still miss a device that sends rarely. Tuning by hand turns it off.	Luistert 30 s op elke band die in je regio gebruikt wordt, blijft staan waar apparaten worden gehoord en blijft de andere bemonsteren. Eén zender kan nog steeds een apparaat missen dat zelden zendt. Handmatig afstemmen schakelt het uit.
+Starts when the receiver runs.	Start wanneer de ontvanger draait.
+Auto band off: you tuned by hand.	Auto-band uit: je hebt handmatig afgestemd.
+On %.2f MHz, where decodes arrive.	Op %.2f MHz, waar decodes binnenkomen.
+Looking for devices, now on %.2f MHz.	Zoekt naar apparaten, nu op %.2f MHz.
+%d repeaters from Open Repeater, downloaded %s	%d repeaters van Open Repeater, gedownload %s
+%d repeaters, %d rows skipped	%d repeaters, %d rijen overgeslagen
+Repeaters near me	Repeaters bij mij in de buurt
+Lists the repeaters closest to your position from a list you import. Clicking one tunes to it.	Toont de repeaters die het dichtst bij je positie liggen uit een lijst die je importeert. Klikken op één stemt erop af.
+Import list...	Lijst importeren...
+Download from Open Repeater	Downloaden van Open Repeater
+Downloads the repeaters within 300 km of your position from openrepeater.org (CC0 data) with your own API key (free account, 30 requests a day), and keeps a copy on this computer. Needs your position (View > Map) and the key below.	Downloadt de repeaters binnen 300 km van je positie van openrepeater.org (CC0-gegevens) met je eigen API-sleutel (gratis account, 30 verzoeken per dag), en bewaart een kopie op deze computer. Heeft je positie (Beeld > Kaart) en de sleutel hieronder nodig.
+Open Repeater API key	Open Repeater API-sleutel
+Repeater data: Open Repeater (openrepeater.org), CC0. Your key and the list stay on this computer; nothing is bundled.	Repeaterdata: Open Repeater (openrepeater.org), CC0. Je sleutel en de lijst blijven op deze computer; er wordt niets meegeleverd.
+OnAir ships no repeater list. Download one from Open Repeater with your own free API key, or export a CSV from a repeater directory you use (columns for the output frequency and the position) and import it here. It stays on this computer.	OnAir levert geen repeaterlijst mee. Download er een van Open Repeater met je eigen gratis API-sleutel, of exporteer een CSV uit een repeaterdirectory die je gebruikt (kolommen voor de uitgangsfrequentie en de positie) en importeer die hier. Hij blijft op deze computer.
+Set your position (View > Map) to see the ones near you.	Stel je positie in (Beeld > Kaart) om de repeaters bij jou in de buurt te zien.
+None within 300 km in this list.	Geen binnen 300 km in deze lijst.
+Call	Roepnaam
+Transponders this network announces	Transponders die dit netwerk aankondigt
+Pol	Pol
+Mod	Mod
+this one	deze
+Align	Uitlijnen
+A large level bar with peak hold, for pointing a dish.	Een grote niveaubalk met piekhouder, voor het richten van een schotel.
+Align the dish	Lijn de schotel uit
+no signal yet	nog geen signaal
+Peak %.1f dB	Piek %.1f dB
+Sound tone	Geluidstoon
+Rises with the level, so you can aim without looking at the screen. Off until ticked.	Stijgt mee met het niveau, zodat je kunt richten zonder naar het scherm te kijken. Uit tot je hem aanvinkt.
+Move the dish in small steps and let the bar settle after each one.	Beweeg de schotel in kleine stappen en laat de balk na elke stap stabiliseren.
+The voice codec for this mode is not installed. Calls and data still decode, the sound stays off.	De spraakcodec voor deze modus is niet geïnstalleerd. Gesprekken en data worden nog steeds gedecodeerd, het geluid blijft uit.
+Hide##codecnote	Verberg##codecnote
+Needs a user test	Heeft een gebruikerstest nodig
+Written from the public Eurobalise specification (UNISIG SUBSET-036) only; no real recording was available. EBICab 700 and 900 telegram formats are not public and are not decoded: such bursts are listed with their length.	Alleen geschreven op basis van de openbare Eurobalise-specificatie (UNISIG SUBSET-036); er was geen echte opname beschikbaar. De telegramformaten EBICab 700 en 900 zijn niet openbaar en worden niet gedecodeerd: zulke bursts worden met hun lengte getoond.
+Radio: HackRF or another receiver that reaches 4.2 MHz at 4 Msps or more, antenna: a small loop near the track-side antenna.	Zender: HackRF of een andere ontvanger die 4.2 MHz haalt bij 4 Msps of meer, antenne: een kleine lus bij de antenne langs het spoor.
+The up-link is a magnetic field around 4.234 MHz (FSK 3.951 / 4.516 MHz, 564.48 kbit/s). It exists only while a train's 27.095 MHz tele-powering field is over the balise. The radio is tuned 1 MHz higher so the signal stays clear of the DC spike.	De up-link is een magnetisch veld rond 4.234 MHz (FSK 3.951 / 4.516 MHz, 564.48 kbit/s). Hij bestaat alleen zolang het 27.095 MHz-teruggevoedingsveld van een trein over de balise ligt. De zender is 1 MHz hoger afgestemd zodat het signaal vrij blijft van de DC-piek.
+Copies	Kopieën
+no telegrams yet	nog geen telegrammen
+Balise in group	Balise in groep
+Group size	Groepsgrootte
+no balises yet	nog geen balises
+First bits (hex) and hint	Eerste bits (hex) en hint
+no other bursts	geen andere bursts
+Balise	Balise
+telegrams	telegrammen
+without a telegram	zonder telegram
+data rate	datasnelheid
+Telegram	Telegram
+The speakers could not be opened.	De luidsprekers konden niet worden geopend.
+The radio's sound output could not be opened.	De geluidsuitgang van de zender kon niet worden geopend.
+Transmit time-out: the radio waits until the EchoLink station stops.	Zendtime-out: de zender wacht tot het EchoLink-station stopt.
+password	wachtwoord
+saved (type to change)	opgeslagen (typ om te wijzigen)
+A callsign validated by EchoLink (echolink.org) is needed. The password is kept in the settings and never shown or logged.	Een door EchoLink (echolink.org) gevalideerde roepnaam is nodig. Het wachtwoord wordt in de instellingen bewaard en nooit getoond of gelogd.
+Repeaters	Repeaters
+Conferences	Conferenties
+Search callsign, place or node	Zoek roepnaam, plaats of node
+Refresh list	Lijst verversen
+Description	Beschrijving
+Node	Node
+Add to the conference	Toevoegen aan de conferentie
+Connect to	Verbind met
+That station is not in the list any more: refresh it.	Dat station staat niet meer in de lijst: ververs hem.
+Disconnect everyone	Verbreek iedereen
+Disconnect	Verbreek
+Hosting a conference: %s connected	Conferentie hosten: %s verbonden
+Packets in / lost	Pakketten in / verloren
+calling	roept
+RECEIVING	ONTVANGT
+quiet	stil
+not transmitting	zendt niet
+Hold to talk	Houd ingedrukt om te praten
+Talk (latched)	Praten (vergrendeld)
+VOX	VOX
+Station info	Stationinfo
+Type a message and press Enter	Typ een bericht en druk op Enter
+Packets in %llu, out %llu, lost %llu	Pakketten in %llu, uit %llu, verloren %llu
+Directory servers	Directoryservers
+UDP port (audio; control is the next one)	UDP-poort (audio; besturing is de volgende)
+Accept calls from other stations	Accepteer gesprekken van andere stations
+Host a conference (everyone who connects hears everyone)	Host een conferentie (iedereen die verbindt hoort iedereen)
+Stations at most	Stations maximaal
+Use the conference's own callsign (*NAME*), registered for it at echolink.org.	Gebruik de eigen roepnaam van de conferentie (*NAAM*), geregistreerd voor haar bij echolink.org.
+Proxy (relay)	Proxy (relay)
+For a computer whose UDP ports cannot be reached: everything goes through one TCP connection to an EchoLink proxy.	Voor een computer waarvan de UDP-poorten niet bereikbaar zijn: alles gaat via één TCP-verbinding naar een EchoLink-proxy.
+Proxy host	Proxyhost
+empty = no proxy	leeg = geen proxy
+Proxy port	Proxypoort
+empty = public proxy	leeg = openbare proxy
+Proxy password	Proxywachtwoord
+Takes effect at the next log-in (Log out, then Log in).	Werkt bij de volgende aanmelding (Afmelden, daarna Aanmelden).
+VOX threshold (dBFS)	VOX-drempel (dBFS)
+VOX hold (ms)	VOX-houdtijd (ms)
+Find sound devices	Geluidsapparaten zoeken
+Speakers	Luidsprekers
+IP address	IP-adres
+Connect to this address	Verbind met dit adres
+Not an IPv4 address, or already connected.	Geen IPv4-adres, of al verbonden.
+Link to RF channel	Koppeling naar RF-kanaal
+(off by default)	(standaard uit)
+Linking EchoLink to a radio	EchoLink koppelen aan een zender
+A link sends what the radio receives to the EchoLink connection and transmits what EchoLink sends. Running a link or 	Een koppeling stuurt wat de zender ontvangt naar de EchoLink-verbinding en zendt uit wat EchoLink stuurt. Een koppeling draaien of 
+I understand, turn the link on	Ik begrijp het, zet de koppeling aan
+Radio audio in (its speaker)	Zender-audio in (zijn luidspreker)
+Radio audio out (its microphone)	Zender-audio uit (zijn microfoon)
+Squelch (dBFS)	Squelch (dBFS)
+The radio's own VOX	De eigen VOX van de zender
+Hamlib (CAT, RTS or DTR)	Hamlib (CAT, RTS of DTR)
+Keying	Sturing
+Hamlib model	Hamlib-model
+Port or host:port	Poort of host:poort
+CAT command	CAT-commando
+RTS line	RTS-lijn
+DTR line	DTR-lijn
+PTT by	PTT via
+Tail (ms)	Nasleep (ms)
+Transmit time-out (s, 0 = none)	Zendtime-out (s, 0 = geen)
+EchoLink	EchoLink
+Log in and list stations	Aanmelden en stations tonen
+Log out	Afmelden
+working...	bezig...
+Account	Account
+Connection	Verbinding
+RF link	RF-koppeling
+Proxy:	Proxy:
+UDP ports 5198 and 5199 must reach this computer (forward them on the router) for stations to hear you, or use a proxy (Advanced).	UDP-poorten 5198 en 5199 moeten deze computer bereiken (stuur ze door op de router) zodat stations je horen, of gebruik een proxy (Geavanceerd).
+Long wave needs an SDRplay, an Airspy HF+, an RTL-SDR in direct sampling mode, or an upconverter in front of a radio that starts at a few MHz (set it under the radio's settings), 	Lange golf heeft een SDRplay, een Airspy HF+, een RTL-SDR in directe-samplingmodus of een upconverter nodig voor een zender die bij enkele MHz begint (stel die in onder de instellingen van de zender), 
+The computer clock when each time packet began, minus the stamp in the packet and the path delay, averaged over the last packets. It includes the 	De computerklok op het moment dat elk tijdpakket begon, min de tijdstempel in het pakket en de padvertraging, gemiddeld over de laatste pakketten. Hij bevat de 
+connecting...	verbinden...
+Payload (hex)	Payload (hex)
+Observation only: this radio never transmits WiFi, never deauthenticates and never captures passwords.	Alleen observatie: deze zender zendt nooit WiFi uit, deauthenticeert nooit en legt nooit wachtwoorden vast.
+networks	netwerken
+clients	clients
+Clients	Clients
+Asked for	Gevraagd naar
+no networks yet	nog geen netwerken
+Show the strongest five	Toon de sterkste vijf
+Networks per channel (bar) and the strongest signal seen on it (dBm). Few networks on a channel = a good one to use; channels 1, 6 and 11 do not overlap.	Netwerken per kanaal (balk) en het sterkste signaal dat erop gezien is (dBm). Weinig netwerken op een kanaal = een goede om te gebruiken; kanalen 1, 6 en 11 overlappen niet.
+Data (hex)	Data (hex)
+Frame (hex)	Frame (hex)
+Every parameter of the selected radio. Changes apply with Listen (or Apply while listening).	Elke parameter van de gekozen zender. Wijzigingen werken met Luisteren (of Toepassen tijdens het luisteren).
+Baud (serial)	Baud (serieel)
+Channel (0-125)	Kanaal (0-125)
+Data rate	Datasnelheid
+Address width (3-5)	Adresbreedte (3-5)
+Address (hex, first byte first)	Adres (hex, eerste byte eerst)
+Auto acknowledge	Automatische bevestiging
+Retry delay (x250 us, 0-15)	Herhaalvertraging (x250 us, 0-15)
+Retries (0-15)	Herhalingen (0-15)
+Payload length (0 = dynamic, 1-32)	Payloadlengte (0 = dynamisch, 1-32)
+Power	Vermogen
+Promiscuous (find unknown addresses)	Promiscu (onbekende adressen zoeken)
+The chip is set to a 2-byte address with no CRC and the raw bytes are searched for frames by OnAir. Sees much less than the SDR mode: only frames the chip's matcher lets through.	De chip staat op een adres van 2 bytes zonder CRC en OnAir zoekt de ruwe bytes af op frames. Ziet veel minder dan de SDR-modus: alleen frames die de matcher van de chip doorlaat.
+Channel (0 = hop)	Kanaal (0 = hop)
+Hop time (ms)	Hoptijd (ms)
+Channels (bit mask 37/38/39)	Kanalen (bitmasker 37/38/39)
+Active scan	Actieve scan
+Power (0-7)	Vermogen (0-7)

@@ -2087,3 +2087,553 @@ Call and country
 Keying trend
 Speed, dit:dah ratio and character spacing of the focused signal, a point a second. Ideal keying: dashes 3 dots long (1:3) and gaps between characters 3 dots.
 waiting for a locked signal
+dash : dot
+gap, dots
+Channel load
+No messages in the last 30 minutes.
+Per minute
+Good
+Cumulative share
+Fewest channels for 90 percent of the traffic
+Replay: where every aircraft was a few minutes ago, from the positions received since this window started (up to one hour back, gaps of more than 2 minutes are not bridged).
+Flying circles or a holding pattern:
+turns
+clockwise
+anticlockwise
+No aircraft is flying circles (needs about one full turn in 15 minutes).
+%.1f minutes ago
+aircraft at that time
+tracked
+Nothing yet: keep the receiver running.
+Altitude ft
+Distance km
+ATIS letter tracker and VOLMET
+Reads the live transcripts of the airband channels (Transcripts need the speech model). A channel whose label says ATIS or VOLMET, or that read an information letter twice, is an ATIS channel: the current letter, its age, and a notice when the letter changes. A VOLMET read-out lists the airports it named.
+No ATIS channel found yet.
+information
+minutes ago
+letter not read yet
+VOLMET airports
+Coverage by bearing and ship types
+Set your position (ADS-B antenna position) for the coverage.
+Typical nm
+Farthest nm
+Blind sectors (heard on both sides, nothing in between)
+Kept for this session; 24 hours of reports.
+Ships by type
+Carrier, sideband and station ID
+The listened channel is outside the capture.
+A steady offset of 50 to 200 Hz marks an off-raster or pirate transmitter; it is also what the synchronous detector has to pull in.
+No carrier line found in the channel.
+Looks like
+Station ID: put a schedule file (khz,HHMM,HHMM,days,name,country; for example from an EiBi export) at am_schedule.csv in the data folder.
+Station ID: nothing in your schedule on this frequency now.
+Stations heard and CQ callers
+Callsigns found in the decoded text of all signals in the window, newest first, with the number of times seen. CQ marks a station that was read calling CQ. Garbled text can give false calls: check by ear.
+CQ callers only##d40cwh
+stations heard
+Service ranking and transmitters
+Ranking needs 3 readings (15 s) of a locked ensemble.
+Mean SNR
+Best first: a high mean SNR that stays steady and is decoded in every reading. Readings are of the ensemble the service belongs to, so ranking compares services across the ensembles you visit.
+Transmitter names: put a CSV (main,sub,name,lat,lon[,kW]) at dab_transmitters.csv in the data folder.
+No transmitter identification heard yet.
+Set your position (ADS-B antenna position) for distance and bearing.
+not in your list
+Station names and DX alarm
+No station above 6 dB yet.
+Also on
+The name is the one most reads agree on (8 clean characters). The same programme code on two frequencies within 300 kHz is one station.
+DX opening alarm
+Warns when several foreign stations appear that this site does not normally receive (tropo or sporadic-E). Learn this site's normal band first.
+Learn normal band
+learning: leave the census running for a few minutes, then untick
+No baseline yet: tick Learn normal band.
+Heard stations, band summary and clear frequency
+Built from the decodes of this session. Heard: callsigns in the messages, newest first. Band summary: spots in the last 30 minutes per band, with the farthest one and the directions it is open to (needs your position and the stations' locators). Clear frequency: the widest gap in 200 - 2900 Hz for the even and the odd slot, from the last decodes: call there to avoid sitting on somebody. Suggested band: the busiest of the last hour, every band still revisited every 30 minutes.
+No decodes in the last 30 minutes.
+Clear frequency
+even slots
+odd slots
+quieter
+odd
+even
+Suggested band
+CQ callers only##d40ftxh
+Best beacon frequency for this hour
+Learned from what this receiver heard at this hour of the day on each beacon frequency (averaged over days, kept between runs in hf_bandclock.txt). It needs a few days of listening; a missing hour is filled from the hours next to it, and says so. No propagation model, nothing is downloaded.
+Nothing learned yet for this hour: leave the beacon monitor running.
+Best now
+typically
+ (from the neighbouring hours)
+A different frequency is best in
+h (UTC)
+No change expected in the next 24 hours.
+Line code worked out from the pulse and gap lengths of this burst: how the bits are coded, the short and long length, the gap that separates repeated rows and the bits per row. The flex line can be pasted into rtl_433. Noise bursts are not claimed; the confidence tells how well the lengths fit.
+Classifier: no regular line code found.
+Classifier
+bits per row
+Capcode groups
+None yet: capcodes paged together at least 3 times within 20 seconds form a group.
+capcodes
+incidents
+Incidents (one row per beacon)
+Bursts of the same beacon ID grouped. A real beacon repeats about every 50 seconds and, if it carries a position, sends it again; a 5 second echo or a single burst is not flagged. Self-test bursts are counted separately. Receive only: do not rely on this for safety.
+No beacon yet.
+Repeat
+Position drift
+Rank
+self-test
+Look at this
+test
+watch
+Blind scan and dish pointing
+Scanning...
+Scan the capture for carriers
+Averages 40 spectrum frames of the whole capture and lists every carrier: centre, width, symbol rate (snapped to a standard rate) and C/N. Widen the capture to cover the LNB band.
+No scan yet.
+Narrowest carrier (MHz)
+Dish pointing aid
+Reset peak
+LNB drift watch
+Tune onto a steady beacon or carrier and leave the receiver locked: the offset of the carrier from the tuned frequency is the LNB's error. It shows the error in kHz and ppm of the LO, the drift per minute, and says when it has settled (an LNB drifts while it warms up: wait before fine pointing).
+LNB LO (MHz)
+Collecting: needs about a minute of a locked carrier.
+Error
+settled
+still drifting
+Activity map and signal names
+Keep an activity map
+Counts, per 25 kHz cell and hour of the day, how often a signal was there. Saved between runs and merged over days. A signal in a cell that was almost always quiet at this hour raises an alert.
+Forget the map
+sweeps added this session; alerts need 20 sweeps at the same hour
+Activity by hour
+Rows are 25 kHz channels, columns the hours of the day. Brighter means busier.
+channels with data, first 40 shown
+Busy hours
+No group calls yet
+Busiest now
+The talkgroup with the most airtime in the last 2 minutes. It only changes when another one is clearly busier for a while.
+Airtime s
+Radios
+Last 50 min
+talkgroup names loaded from talkgroups.csv
+Names: put talkgroups.csv (decimal id, name; or a RadioReference export) in the data folder.
+Reload names
+Tone system and dialled numbers
+The tones heard in the last 20 seconds are matched against CTCSS, DTMF, the five-tone plans (ZVEI, CCIR, EEA, EIA, DZVEI) and SELCAL. It is a guess to pick the right decoder, not a lock. Dialled keys are joined into numbers and codes; a repeat within 2 minutes is counted, not listed.
+No tone system recognised yet.
+No keys dialled yet.
+Constellation check: no regular grid recognised.
+The symbol cloud looks like
+A check of the received symbols against each QAM grid, judged against what a random cloud would score on the same grid (a finer grid always fits better). The decoder finds its order from the stream by itself; this is a second opinion.
+decoder uses
+Digital sideband levels
+Power of the lower and upper digital sideband against the host signal, from the capture spectrum. A first-adjacent station hurts one side: a clear imbalance tells which. Needs a capture at least 440 kHz wide around the station.
+The capture is too narrow around the station (needs +-240 kHz, bins under 2 kHz).
+No HD Radio sidebands found in the spectrum.
+lower
+upper
+imbalance
+Free channels for
+pilots
+Channels that nobody is using (from the last scan), spaced so the pilots do not clash: not within 20 MHz of a transmitter, at least 37 MHz apart. Channels never measured are not offered: scan first.
+Scan first.
+No free channel found.
+Link budget, ramp and SWR
+Notes only: they never block or change a transmission.
+The link budget needs this radio's power table (Advanced > Calibration).
+Cable loss TX dB
+TX antenna dBi
+RX antenna dBi
+RX loss dB
+Fade margin dB
+RX sensitivity dBm
+EIRP %.1f dBm, path loss %.1f dB, received %.1f dBm, margin %+.1f dB, free-space range at zero margin %.1f km
+Free space plus the margin you enter: terrain and buildings are not modelled.
+Ramp from dBm
+step dB
+Steps to the target power
+Set the level for each step with "Set the level for this power" and watch the SWR.
+SWR you measured
+SWR %.2f: %.0f %% of the forward power is reflected. %s
+No change needed.
+Advice: back off about %.1f dB%s
+could not read
+not a qt-dab transmitter list
+qt-dab's list: %d transmitters (FMLIST data, personal use, read in place)
+using qt-dab's transmitter list in place:
+%d transmitter position(s) known: %d from %d shared list(s), %d from your own file, %d from qt-dab's list%s
+no transmitter list yet
+Optional: only if you know where this transmitter stands. It puts it on the map for everyone who hears it.
+Only positions you know yourself or from a source that allows it: not from qt-dab's or FMLIST's list.
+The ensemble's country is not known yet (it comes with FIG 0/9) and none is set below, so no shared list is used.
+Nobody has shared a transmitter for %s yet: the OnAir-channels repository has no list for it.
+The shared list for %s could not be downloaded (no network?).
+The shared list for %s is being fetched.
+The shared list for %s has %d transmitter(s).
+(Country from the setting below: the ensemble has not sent its own yet.)
+No list in use knows any transmitter of this ensemble (EId %04X).
+The lists know %d transmitter(s) of this ensemble (EId %04X), but not TII %d/%d.
+The ensemble sends transmitter positions (FIG 0/22), but none for this transmitter or its MainId.
+The ensemble does not send transmitter positions (FIG 0/22): few networks do, and later editions of the standard dropped it.
+Where transmitter positions come from
+A DAB transmitter sends only its own TII code (MainId / SubId), not where it stands. Some networks also send a table of positions (FIG 0/22), 
+position(s) from qt-dab's list left out (FMLIST data, not for sharing)
+near MainId %d's reference point
+position sent by the ensemble
+no position known yet for the transmitters heard: the reasons are below the map
+%d of %d transmitter(s) heard have no known position yet.
+What you can do:
+qt-dab's transmitter list was found on this computer:
+use it
+FMLIST's data, for personal use: OnAir reads it where it is and never copies, exports or shares it.
+Have a transmitter list (qt-dab's .txdata.tii, or a CSV)? "import list..." below.
+Know where a transmitter stands? Put it in your own list ("export heard", fill in, "import list..."), or share it with everyone: "share..." on its row (optional).
+from your own file
+from qt-dab's list (FMLIST data, personal use)
+from the shared list (OnAir-channels, public domain)
+sent by the ensemble itself (FIG 0/22), no site name
+position unknown
+share...
+Transmitter delays
+A path arrives beyond the guard interval: it interferes. A directional antenna away from it helps.
+Strongest path comes from bearing
+not reachable
+downloading
+shared lists:
+stop using it
+no picture received yet (not every station sends one)
+WAV (decoded)
+As broadcast (m4a / mp2)
+signal lost: looking on other frequencies
+Played (DL Plus songs)##dabpl
+Every ensemble in the capture
+With a capture of several MHz: reads every Band III ensemble in it at once, no scanning. Click a channel to listen.
+No ensemble in the capture yet (needs at least 3 MHz of Band III).
+TII
+Ensemble changes
+All services
+also
+Search artist, title, station
+%zu songs (kept in %s)
+Artist
+Nothing yet: stations that tag their songs (RadioText+ on FM, DL Plus on DAB) fill this list.
+No KrakenSDR / KerberosSDR found (dongles with serials 1000 to 1004), or the RTL-SDR library is missing.
+: press Calibrate before measuring.
+Dual AD9361: 
+Two channels: the direction finder needs the antenna array's geometry for them (a pair: use the interferometer) and a calibration.
+Calibration failed: the channels are not coherent, or the noise source did not switch.
+Steer a receive beam of the array. The chosen beam can feed the receiver as a virtual input (Beam 1 to Beam 4).
+Delay and sum
+MVDR (Capon)
+Null steering (LCMV)
+Beamformer
+Follow the strongest MUSIC peak
+Azimuth
+Elevation (3D arrays)
+Null toward
+Waiting for samples.
+Look %.0f\xC2\xB0, beamwidth %.0f\xC2\xB0, noise gain %.1f dB
+Response toward the null: %.0f dB
+KrakenSDR / KerberosSDR (USB)
+Dual AD9361 (RX1 + RX2, Pluto clone)
+address##dfpl
+gain dB##dfpl
+Msps##dfpl
+Scan band
+283.5 - 325 kHz, 0.5 kHz steps
+About 6 s on each channel, so a whole frame fits. Every station heard is listed once with its strongest frequency; Stop keeps the list.
+listening on
+Bit rate
+Drones above 120 m, within 5 km of an airport, or near a manned aircraft heard on ADS-B at the same time (needs ADS-B running as the second mode). Each drone and reason once per 10 minutes.
+No pulse pairs yet. Tune to the reply frequency of a DME beacon near an airport or on an airway; a beacon usually needs a line of sight, and the channel table in the Known frequencies list helps.
+TACAN radial
+Voice codec loaded
+AMBE+2 plug-in. Encrypted calls are shown as ENC and not decoded.
+AMBE+2 through the mbelib you installed. Encrypted calls are not decoded.
+Voice codec missing
+DMR uses AMBE+2. Install the plug-in from the help. Calls are still found and logged.
+Trunked system
+Adjacent site
+rest channel
+group
+Hytera XPT
+Field positions
+Inferred from the control blocks. The maker publishes no description.
+free LCN
+Talkgroup activity
+Show on map##wlmap
+Call list
+last
+continues
+no data in this frame
+data in this frame
+finishes here
+reserved
+none in this mode
+slow data
+Find DRM
+Looks a few seconds at each short wave band for channels shaped like DRM and lists them. A radio that captures at least 500 kHz is needed. The shape is a guess until it decodes.
+Stop finding##drm
+Stopped.
+Stopped: you tuned by hand.
+Stopped: the receiver was stopped.
+No DRM-shaped channel found right now.
+Done.
+Looking at %.3f MHz (%d of %d).
+Decode
+scheduled now: %s
+Schedule updated.
+Broadcast schedule (drm.org)
+Update from drm.org
+Get the schedule from drm.org
+Downloads the current DRM broadcast schedule from the DRM Association's web site (one page, about 300 KB). A copy is kept for offline use. Nothing else is sent.
+No schedule yet: get it from drm.org (needs the internet once).
+Season %s (%s to %s), updated %s; this copy fetched %s. All times UTC.
+On air now
+Only the broadcasts scheduled for this minute (and the ones whose days are not known). Off: the whole schedule, the next start first.
+All regions
+Nothing scheduled on air right now in this region. Untick On air now for the whole list.
+No entries.
+Language / target
+Tune to %.0f kHz and decode. %s
+on air now
+maybe now (days not fixed)
+times not listed
+Other frequencies this station announces: the same multiplex, or the same programme on AM, FM or DAB. Click to tune. Greyed: not on the air now by its own schedule.
+same multiplex
+alternative programme
+Stations heard
+Programme
+Frequencies, kHz
+Channel filter
+Keeps only the DRM channel width and drops the AM stations beside it. 10 kHz: most DRM30 broadcasts. The box in the spectrum follows this choice (off: the occupancy found in the signal). The receiver still detects the occupancy itself. Changing it restarts the search.
+DOCSIS
+upstream
+downstream
+ITU-T J.83 annex B: North American cable, 64-QAM or 256-QAM with its own error correction.
+Looking for the announcement channel. It can take a few seconds once the carrier is locked.
+Announcement channel from
+Times the stream changed
+Network information
+(unnamed network)
+Service information
+(not named yet)
+complete, checksum wrong
+complete
+Could not write
+The file is no longer held by the receiver
+no file yet
+Files
+Announcement channel
+no session yet
+Some sessions use ROUTE. OnAir lists them but does not receive them yet.
+DVB-NIP: internet data sent over a DVB-S2 satellite carrier. Set the carrier in the tuning bar.
+no services yet
+symbol rate
+GSE frames
+IP packets
+UDP datagrams
+Announcement
+Auto measures the width of the carrier in the spectrum. Set it by hand for weak or narrow carriers.
+Feed hunter: try every narrow carrier
+Contribution feeds: carriers up to 12 Msym/s, tried one by one for 20 seconds. Carriers that appear after the first 30 seconds are marked new. A carrier that never locks may be another standard or not TV at all.
+No narrow carrier found yet.
+trying
+Try the rest again
+ISS HamTV preset
+ISS HamTV: 2395 MHz, DVB-S, 2.0 Msym/s, FEC 1/2. Needs an S-band antenna and pass tracking; check ARISS for whether it is on.
+DVB-SH (satellite and terrestrial mobile TV, S band 2170 - 2200 MHz, also UHF and L band): the OFDM form (SH-A) and the TDM satellite form (SH-B) 
+TPS decoded
+OFDM found
+Searching
+Codewords ok/bad
+SNR from the continual pilots (dB)
+DVB-SH OFDM (SH-A): 1K, 2K, 4K or 8K carriers, QPSK or 16-QAM (also hierarchical), the 3GPP2 turbo code at rates 1/5 to 2/3, a bit 
+Start the receiver with DVB-SH selected.
+channel width
+waveform
+TDM (SH-B)
+TDM
+code rate
+time interleaver
+low latency
+signalled; the low latency bursts (annex B) are not separated
+OFDM
+cell id
+TPS frames
+codewords
+input rate
+too low for DVB-SH
+Automatic tries 5, 8, 7, 6 and 1.7 MHz until OFDM symbols are found.
+OFDM and TDM
+OFDM (SH-A)
+Automatic tries each channel width as OFDM and then as TDM (the satellite form, whose symbol rate is found from the table of the standard).
+TDM scrambling code
+The physical layer scrambling sequence number n of the TDM waveform; 0 is the default of a single-beam system.
+Low-priority stream
+Hierarchical 16-QAM carries two streams: the robust high-priority one (default) and the low-priority one.
+This satellite is below your horizon.
+Point the antenna %s (%.0f deg), %.1f deg up.
+Chosen from your position as the highest satellite.
+Undo##easesat
+Auto band
+Listens 30 s on each band used in your region, settles where devices are heard and keeps sampling the others. One radio can still miss a device that sends rarely. Tuning by hand turns it off.
+Starts when the receiver runs.
+Auto band off: you tuned by hand.
+On %.2f MHz, where decodes arrive.
+Looking for devices, now on %.2f MHz.
+%d repeaters from Open Repeater, downloaded %s
+%d repeaters, %d rows skipped
+Repeaters near me
+Lists the repeaters closest to your position from a list you import. Clicking one tunes to it.
+Import list...
+Download from Open Repeater
+Downloads the repeaters within 300 km of your position from openrepeater.org (CC0 data) with your own API key (free account, 30 requests a day), and keeps a copy on this computer. Needs your position (View > Map) and the key below.
+Open Repeater API key
+Repeater data: Open Repeater (openrepeater.org), CC0. Your key and the list stay on this computer; nothing is bundled.
+OnAir ships no repeater list. Download one from Open Repeater with your own free API key, or export a CSV from a repeater directory you use (columns for the output frequency and the position) and import it here. It stays on this computer.
+Set your position (View > Map) to see the ones near you.
+None within 300 km in this list.
+Call
+Transponders this network announces
+Pol
+Mod
+this one
+Align
+A large level bar with peak hold, for pointing a dish.
+Align the dish
+no signal yet
+Peak %.1f dB
+Sound tone
+Rises with the level, so you can aim without looking at the screen. Off until ticked.
+Move the dish in small steps and let the bar settle after each one.
+The voice codec for this mode is not installed. Calls and data still decode, the sound stays off.
+Hide##codecnote
+Needs a user test
+Written from the public Eurobalise specification (UNISIG SUBSET-036) only; no real recording was available. EBICab 700 and 900 telegram formats are not public and are not decoded: such bursts are listed with their length.
+Radio: HackRF or another receiver that reaches 4.2 MHz at 4 Msps or more, antenna: a small loop near the track-side antenna.
+The up-link is a magnetic field around 4.234 MHz (FSK 3.951 / 4.516 MHz, 564.48 kbit/s). It exists only while a train's 27.095 MHz tele-powering field is over the balise. The radio is tuned 1 MHz higher so the signal stays clear of the DC spike.
+Copies
+no telegrams yet
+Balise in group
+Group size
+no balises yet
+First bits (hex) and hint
+no other bursts
+Balise
+telegrams
+without a telegram
+data rate
+Telegram
+The speakers could not be opened.
+The radio's sound output could not be opened.
+Transmit time-out: the radio waits until the EchoLink station stops.
+password
+saved (type to change)
+A callsign validated by EchoLink (echolink.org) is needed. The password is kept in the settings and never shown or logged.
+Repeaters
+Conferences
+Search callsign, place or node
+Refresh list
+Description
+Node
+Add to the conference
+Connect to
+That station is not in the list any more: refresh it.
+Disconnect everyone
+Disconnect
+Hosting a conference: %s connected
+Packets in / lost
+calling
+RECEIVING
+quiet
+not transmitting
+Hold to talk
+Talk (latched)
+VOX
+Station info
+Type a message and press Enter
+Packets in %llu, out %llu, lost %llu
+Directory servers
+UDP port (audio; control is the next one)
+Accept calls from other stations
+Host a conference (everyone who connects hears everyone)
+Stations at most
+Use the conference's own callsign (*NAME*), registered for it at echolink.org.
+Proxy (relay)
+For a computer whose UDP ports cannot be reached: everything goes through one TCP connection to an EchoLink proxy.
+Proxy host
+empty = no proxy
+Proxy port
+empty = public proxy
+Proxy password
+Takes effect at the next log-in (Log out, then Log in).
+VOX threshold (dBFS)
+VOX hold (ms)
+Find sound devices
+Speakers
+IP address
+Connect to this address
+Not an IPv4 address, or already connected.
+Link to RF channel
+(off by default)
+Linking EchoLink to a radio
+A link sends what the radio receives to the EchoLink connection and transmits what EchoLink sends. Running a link or 
+I understand, turn the link on
+Radio audio in (its speaker)
+Radio audio out (its microphone)
+Squelch (dBFS)
+The radio's own VOX
+Hamlib (CAT, RTS or DTR)
+Keying
+Hamlib model
+Port or host:port
+CAT command
+RTS line
+DTR line
+PTT by
+Tail (ms)
+Transmit time-out (s, 0 = none)
+EchoLink
+Log in and list stations
+Log out
+working...
+Account
+Connection
+RF link
+Proxy:
+UDP ports 5198 and 5199 must reach this computer (forward them on the router) for stations to hear you, or use a proxy (Advanced).
+Long wave needs an SDRplay, an Airspy HF+, an RTL-SDR in direct sampling mode, or an upconverter in front of a radio that starts at a few MHz (set it under the radio's settings), 
+The computer clock when each time packet began, minus the stamp in the packet and the path delay, averaged over the last packets. It includes the 
+connecting...
+Payload (hex)
+Observation only: this radio never transmits WiFi, never deauthenticates and never captures passwords.
+networks
+clients
+Clients
+Asked for
+no networks yet
+Show the strongest five
+Networks per channel (bar) and the strongest signal seen on it (dBm). Few networks on a channel = a good one to use; channels 1, 6 and 11 do not overlap.
+Data (hex)
+Frame (hex)
+Every parameter of the selected radio. Changes apply with Listen (or Apply while listening).
+Baud (serial)
+Channel (0-125)
+Data rate
+Address width (3-5)
+Address (hex, first byte first)
+Auto acknowledge
+Retry delay (x250 us, 0-15)
+Retries (0-15)
+Payload length (0 = dynamic, 1-32)
+Power
+Promiscuous (find unknown addresses)
+The chip is set to a 2-byte address with no CRC and the raw bytes are searched for frames by OnAir. Sees much less than the SDR mode: only frames the chip's matcher lets through.
+Channel (0 = hop)
+Hop time (ms)
+Channels (bit mask 37/38/39)
+Active scan
+Power (0-7)
