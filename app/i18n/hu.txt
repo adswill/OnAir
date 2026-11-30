@@ -3626,3 +3626,528 @@ Spectrum detail: fine	Spektrumrészlet: finom
 Spectrum detail: finest	Spektrumrészlet: legfinomabb
 How finely the narrowband spectrum and waterfall are resolved: fine has half the bin width of normal, finest a quarter, so CW and digital carriers stand out and close stations separate. Costs a little more CPU, and the lock restarts when you change it.	Mennyire finoman bontja a keskenysávú spektrumot és a vízesést: a finom a normál bináris szélességének felét, a legfinomabb a negyedét használja, így a CW és digitális vivők jobban kiütköznek, a közeli állomások szétválnak. Kicsit több CPU kell, és a rögzítés újraindul, ha átállítod.
 Put back	Visszadokkolás
+ATSC 8-VSB receiver	ATSC 8-VSB vevő
+Hide this radio	Ez a rádió elrejtése
+Hidden radios (click to show)	Elrejtett rádiók (kattintásra megjelenítés)
+Search the network for radios	Rádiók keresése a hálózaton
+Group radios…	Rádiók csoportosítása…
+Add Hamlib rig…	Hamlib rig hozzáadása…
+Rig link lost, reconnecting:	A rig kapcsolata megszakadt, újracsatlakozás:
+Advanced: hide	Speciális: elrejtés
+Set the gain by hand. Touching a gain turns Auto off.	Az erősítést kézzel állítja be. Az erősítés érintésekor az automatika kikapcsol.
+The radio's overall gain	A rádió teljes erősítése
+The RF amplifier's gain (the radio sets it in 8 dB steps)	Az RF-erősítő erőssége (a rádió 8 dB-es lépésekben állítja)
+The baseband gain after the mixer (2 dB steps)	Az alapsávi erősítés a keverő után (2 dB-es lépésekben)
+Corrections	Korrekciók
+DC spike	DC-csúcs
+What to do about the radio's own spike in the middle of the spectrum	Mit tegyünk a rádió saját, spektrum-közepi csúcsával
+Antenna power	Antennatáp
+GNSS antennas	GNSS-antennák
+Look for ANAN / OpenHPSDR radios on this computer's networks again	ANAN / OpenHPSDR rádiók újrakeresése ezen a számítógép hálózatain
+searching for ANAN / OpenHPSDR radios…	ANAN / OpenHPSDR rádiók keresése…
+No ANAN / OpenHPSDR radio answered: type its address.	Egyetlen ANAN / OpenHPSDR rádió sem válaszolt: írja be a címét.
+No Red Pitaya answered: type its address.	Egyetlen Red Pitaya sem válaszolt: írja be a címét.
+No Hermes Lite 2 answered: type its address.	Egyetlen Hermes Lite 2 sem válaszolt: írja be a címét.
+About the search	A keresésről
+Is the radio on, and does it run Protocol 2 firmware? The search only looks on this computer's networks.	Be van kapcsolva a rádió, és a 2. protokoll firmwarét futtatja? A keresés csak ezen a számítógép hálózatait nézi.
+Is its SDR transceiver app running? The search only looks on this computer's networks.	Fut a rádió SDR-adóvevő alkalmazása? A keresés csak ezen a számítógép hálózatait nézi.
+The search only looks on this computer's networks. Is the radio on?	A keresés csak ezen a számítógép hálózatait nézi. Be van kapcsolva a rádió?
+Device string	Eszközsztring
+Device string help	Az eszközsztring súgója
+About adding a PlutoSDR	A PlutoSDR hozzáadásáról
+About SDR++ server	Az SDR++ szerverről
+About nRSP-ST	Az nRSP-ST-ről
+About TCI	A TCI-ról
+blank for the usual /ws/	üresen hagyva a szokásos /ws/
+About OpenWebRX	Az OpenWebRX-ről
+About this stream	Erről a folyamról
+Skip bytes	Kihagyott bájtok
+About raw streams	A nyers folyamokról
+About KiwiSDR	A KiwiSDR-ről
+KiwiSDR, Web-888 and UberSDR all speak the KiwiSDR protocol (UberSDR through its KiwiSDR-compatible endpoint), so they all connect here.	A KiwiSDR, a Web-888 és az UberSDR mind a KiwiSDR protokollt beszélik (az UberSDR a KiwiSDR-kompatibilis végpontján keresztül), ezért mind itt csatlakoznak.
+About public receivers	A nyilvános vevőkről
+About remote drivers	A távoli illesztőprogramokról
+Server setup	Szerver beállítása
+Search: r8600, icom, 3079 …	Keresés: r8600, icom, 3079 …
+Click, then type part of the name (r8600, icom, ft-991) or the Hamlib number (3079) to filter the list.	Kattintson, majd írja be a nevének egy részét (r8600, icom, ft-991) vagy a Hamlib-számot (3079) a lista szűréséhez.
+The Hamlib model number (rigctl -l), typed directly. IC-R8600 is 3079, IC-7300 is 3073, 2 is a rigctld on the network.	A Hamlib modellszáma (rigctl -l), közvetlenül beírva. Az IC-R8600 a 3079, az IC-7300 a 3073; a 2 egy hálózati rigctld.
+This Hamlib has no model with that number.	Ez a Hamlib nem tartalmaz ilyen számú modellt.
+Driver status	Illesztőprogram állapota
+choose a port	válasszon portot
+No serial ports found: plug the rig in and press Refresh.	Nem található soros port: csatlakoztassa a rigt, majd nyomja meg a Frissítést.
+Network (rigctld) …	Hálózat (rigctld) …
+Look for serial ports again (after plugging the rig in).	Soros portok keresése újra (a rig csatlakoztatása után).
+Port or address	Port vagy cím
+Type it by hand if the list does not show your port. host:port is for a rigctld (model 2) on this or another computer.	Kézzel írja be, ha a lista nem mutatja a portját. A host:port egy rigctld-hez (2-es modell) való, ezen vagy másik számítógépen.
+A host:port address needs model 2 (rigctld), not this serial rig.	A host:port címhez 2-es modell (rigctld) kell, nem ez a soros rig.
+The speed in the rig's own menu must match (Icom: CI-V baud rate). Data bits 	A sebességnek meg kell egyeznie a rig saját menüjében beállítottal (Icom: CI-V baud). Az adatbitek
+stop bits 	stopbitek
+ are set from the model.	 a modellből vannak beállítva.
+None (CAT only)	Nincs (csak CAT)
+Sound card	Hangkártya
+The sound card the rig's audio or IQ comes in on (the rig's USB audio, a VAC or a line input). None: CAT control only, silence as IQ.	A hangkártya, amelyen a rig hang- vagy IQ-jele bejön (a rig USB-hangja, egy VAC vagy egy line-bemenet). Nincs: csak CAT-vezérlés, csend IQ-ként.
+Choose the rig's port or type its address.	Válassza ki a rig portját, vagy írja be a címét.
+Added rigs (listed with the others)	Hozzáadott rigek (a többi között listázva)
+Rig connected:	Rig csatlakoztatva:
+Hamlib rigs	Hamlib rigek
+This build has no Hamlib. Rebuild with -DDECT2_HAVE_HAMLIB=ON after installing Hamlib.	Ez a build nem tartalmaz Hamlibet. A Hamlib telepítése után építse újra a -DDECT2_HAVE_HAMLIB=ON kapcsolóval.
+About CAT radios	A CAT-rádiókról
+A radio controlled over CAT (an Icom IC-R8600, an IC-7300, a rigctld on the network): OnAir and the rig follow each other's frequency and mode. IQ or audio comes from a sound card. OnAir never transmits through this.	CAT-tal vezérelt rádió (Icom IC-R8600, IC-7300, hálózati rigctld): az OnAir és a rig követik egymás frekvenciáját és módját. Az IQ vagy a hang hangkártyáról jön. Az OnAir ezen keresztül soha nem ad le jelet.
+Hamlib + audio	Hamlib + hang
+Hamlib follows the rig's frequency and mode both ways; IQ or audio is captured at the sound card's rate.	A Hamlib mindkét irányban követi a rig frekvenciáját és módját; az IQ vagy a hang a hangkártya sebességén rögzül.
+radio runs at %s	a rádió %s sebességgel fut
+The radio is running at %s; %s was asked for. The driver rounded the rate, or OnAir runs the radio faster on purpose (offset tuning away from the DC spike, Decimate in OnAir) and brings it back to the asked rate itself.	A rádió %s sebességgel fut; %s volt kérve. Az illesztőprogram kerekített, vagy az OnAir szándékosan gyorsabban futtatja a rádiót (eltolt hangolás a DC-csúcstól, Decimálás az OnAirban), és ezt maga visszahozza a kért sebességre.
+The radio's sample rate for this mode, remembered for this radio. The standard rate is the mode's own; tick Custom to choose any rate: the ones the radio lists, or a typed one that goes to the driver as it is. A rate the radio does not list, or below what the decoder needs, only gets a warning.	A rádió mintavételi sebessége ehhez a módhoz, ennek a rádiónak emlékezve. A szabványos sebesség a mód sajátja; jelölje be az Egyéni opciót bármely sebesség választásához: a rádió által felsoroltak közül, vagy egy beírt értéket, amely változatlanul megy az illesztőprogramnak. A rádió által nem listázott, vagy a dekóder igénye alatti sebesség csak figyelmeztetést ad.
+Custom##srcustom	Egyéni##srcustom
+content	tartalom
+built-in	beépített
+Built-in	Beépített
+Picture file	Képfájl
+no file	nincs fájl
+built-in sound	beépített hang
+your sound	saját hang
+Audio file...	Hangfájl...
+Clear##saud	Törlés##saud
+the video's own	a videó saját
+File info	Fájl adatai
+The centre frequency and the rate of the recording. The spectrum stays on the centre; the tune box moves across the recorded band.	A felvétel középfrekvenciája és sebessége. A spektrum a középen marad; a hangolómező a rögzített sávon mozog.
+Centre frequency (MHz)	Középfrekvencia (MHz)
+Auto-detect	Automatikus felismerés
+Reads the rate, format and centre from the SigMF / BLUE / WAV header, else from the file name (for example 100.5MHz_2Msps).	A sebességet, formátumot és középfrekvenciát a SigMF / BLUE / WAV fejlécéből olvassa, egyébként a fájlnévből (például 100.5MHz_2Msps).
+Ignore DC spike	DC-csúcs kihagyása
+A notch at the recording's centre in front of the demodulator: the SDR's own DC spike / LO leakage does not reach the signal. The spectrum still shows the spike.	Mélyáteresztő szűrő a felvétel középpontjában, a demodulátor előtt: az SDR saját DC-csúcsa és LO-szivárgása nem jut a jelbe. A spektrum továbbra is mutatja a csúcsot.
+Hamlib CAT	Hamlib CAT
+Frequency and mode go to the rig over the serial port. Set a sound card id when adding the rig for IQ or a speaker tap; leave it empty for CAT-only (silence IQ).	A frekvenciát és a módot soros porton küldi a rignak. Rig hozzáadásakor adjon meg hangkártya-azonosítót az IQ-hoz vagy hangszóró-leágazáshoz; CAT-only módhoz hagyja üresen (csend IQ).
+Unified	Egységes
+Unified: the spectrum and waterfall stay on screen above the decoded views (F6 folds them)	Egységes: a spektrum és a vízesés a dekódolt nézetek fölött marad a képernyőn (F6 összecsukja)
+Look	Megjelenés
+Dev A	A fejlesztő
+Dev B	B fejlesztő
+Studio	Stúdió
+Mono Pro	Mono Pro
+Daylight	Nappali
+Talk to EchoLink stations, links, repeaters and conferences over the Internet	Beszélgetés EchoLink-állomásokkal, kapcsolatokkal, ismétlőkkel és konferenciákkal az interneten keresztül
+Packets of a mode in Wireshark: capture interface, pcapng files and GSMTAP	Egy mód csomagjai a Wiresharkban: rögzítési interfész, pcapng-fájlok és GSMTAP
+An ESP32 board (with an nRF24L01+ module) on USB: receive nRF24 packets, Bluetooth LE and WiFi networks; transmit behind the Arm switch	USB-n csatlakozó ESP32-kártya (nRF24L01+ modullal): nRF24-csomagok, Bluetooth LE és WiFi-hálózatok vétele; adás az Arm kapcsoló mögött
+Blind analysis of an unknown digital signal from the spectrum or a recording, stage by stage with confidences, a bit viewer and a Mode Builder export	Ismeretlen digitális jel vakelemzése a spektrumból vagy felvételből, fokozatonként, megbízhatósági értékekkel, bitnézővel és Mode Builder exporttal
+Build a decoder without code: describe the modulation, sync word, frame, FEC, CRC and fields, test it on a recording, add it to the mode list	Dekóder kód nélkül: írja le a modulációt, a szinkronszót, a keretet, az FEC-et, a CRC-t és a mezőket, tesztelje felvételen, majd adja hozzá a módlistához
+Make a transmit signal as a file: spectrum, waterfall, measurements and a decoder check. No radio, nothing is transmitted	Adójel fájlként: spektrum, vízesés, mérések és dekóderellenőrzés. Rádió nélkül, semmi nem sugárzódik
+Encode a camera, a still picture or a video file with an overlay into an MPEG transport stream: a .ts file or a UDP / RTP stream (port 5000)	Kamera, állókép vagy videófájl kódolása átfedéssel MPEG-transzportfolyamba: .ts fájl vagy UDP / RTP folyam (5000-es port)
+Send decoded events (aircraft, ships, APRS, pagers, sondes ...) to an MQTT broker, Home Assistant, a webhook or a JSON-lines file. Off until you set it up	Dekódolt események (repülőgépek, hajók, APRS, pagerek, szondák ...) küldése MQTT-brókernek, Home Assistantnek, webhooknak vagy JSON-sorfájlnak. Addig kikapcsolva, amíg be nem állítja
+Finds SSB voice on the span and organises it into conversations you can just listen to: auto-listen, record, timeline	A sávban SSB-beszédet keres, és beszélgetésekbe rendezi, amelyeket egyszerűen meghallgathat: automatikus hallgatás, felvétel, idővonal
+Reference data (frequency lists, airports, band plans): source, licence, your own files over the bundled ones, opt-in updates	Referenciaadatok (frekvencialisták, repterek, sávtervek): forrás, licenc, saját fájlok a mellékelt fájlok felett, választható frissítések
+Design and model wire antennas: templates, impedance and SWR across a band, radiation pattern, optimiser, calculators	Vezetékes antennák tervezése és modellezése: sablonok, impedancia és SWR egy sávon, sugárzási minta, optimalizáló, számológépek
+One box for a call sign, ICAO address, MMSI or frequency, across the history of every mode	Egy hely hívójelhez, ICAO-címhez, MMSI-hez vagy frekvenciához, minden mód előzményeiben
+What your decodes show: who hears you, antenna pattern, APRS health, talkgroup busy hours, trunk load, automatic pages, overdue broadcasts	Dekódolásai megmutatják: ki hall téged, antennaminta, APRS-állapot, csoportforgalmi csúcsórák, trunk-terhelés, automatikus hívások, lejárt adások
+Your radios and antennas, entered once: modes pick the right ones and the mode list shows what can be received	A rádióid és antennáid egyszer megadva: a módok a megfelelőket választják, a módlista mutatja, mi vehető
+Verbose	Részletes
+Adds USB transfer counts, bytes per second, stall restarts and frame times to the log.	USB-átviteli számlálókat, bájt/másodperc értéket, leállás-újraindításokat és keretidőket ad a naplóhoz.
+Save log...	Napló mentése...
+This mode is too slow for this computer: samples are being dropped. Try a lower sample rate or a narrower mode.	Ez a mód túl lassú ehhez a számítógéphez: mintákat dobunk el. Próbáljon alacsonyabb mintavételi sebességet vagy keskenyebb módot.
+load	betöltés
+The receiver is running; the word follows the mode's lock	A vevő fut; a szó a mód zárolását követi
+A channel scan has the radio	Csatornakeresés foglalja a rádiót
+The receiver is stopped: press Start (Space)	A vevő le van állítva: nyomja meg az Indítás (Szóköz) gombot
+The listening frequency, to the hertz	A hallgatási frekvencia, hertz pontossággal
+The time, as set in Settings > Time display	Az idő, ahogy a Beállítások > Időmegjelenítés alatt van megadva
+Timed jobs and satellite passes: tune the radio, record audio, IQ or the log, then put everything back	Időzített feladatok és műholdátvonulások: hangolja a rádiót, rögzítsen hangot, IQ-t vagy naplót, majd állítson vissza mindent
+Every recording in one list: search, play, trim, convert, tag, delete with undo, and a size budget per folder	Minden felvétel egy listában: keresés, lejátszás, vágás, konvertálás, címkézés, törlés visszavonással, mappánkénti méretkorláttal
+Blind analysis of an unknown digital signal: select it on the spectrum (Identify or Shift+drag) or load a recording	Ismeretlen digitális jel vakelemzése: jelölje ki a spektrumon (Azonosítás vagy Shift+húzás), vagy töltsön be egy felvételt
+Make a transmit signal as a file, with spectrum, waterfall, measurements and a decoder check. No radio, nothing is transmitted.	Adójel fájlként, spektrummal, vízeséssel, mérésekkel és dekóderellenőrzéssel. Rádió nélkül, semmi nem sugárzódik.
+Browse, install and update plugins from the signed plugin registry. Nothing is fetched until you ask.	Bővítmények böngészése, telepítése és frissítése az aláírt bővítménylistából. Addig semmi nem töltődik le, amíg nem kéri.
+Where a transmitter can be received: predicted SNR on the map from power, frequency, time and the SNR you need. No terrain.	Hol vehető egy adó: előrejelzett SNR a térképen a teljesítmény, a frekvencia, az idő és a kívánt SNR alapján. Domborzat nincs.
+Your own decryption keys for digital voice (P25, NXDN). Nothing is decrypted without a key you add.	Saját visszafejtő kulcsok digitális beszédhez (P25, NXDN). Kulcs hozzáadása nélkül semmi nem fejtődik vissza.
+Measure this radio's frequency error (ppm) against an FM station, an ATSC pilot, a time-signal carrier, or by typing what you see	A rádió frekvenciahibájának (ppm) mérése FM-állomáshoz, ATSC-pilothoz, időjelvivőhöz vagy a látott érték beírásával
+Screen arrangement	Képernyő-elrendezés
+Try the new layout: the spectrum and waterfall stay on screen above the decoded views	Próbálja ki az új elrendezést: a spektrum és a vízesés a dekódolt nézetek fölött marad a képernyőn
+Fit panels to their content	Panelek igazítása a tartalomhoz
+The list on the right and the lower row take only the room they need: an empty row is hidden, a small plot moves beside the list, a list of a line or two becomes a strip over the spectrum. Off: the fixed sizes.	A jobb oldali lista és az alsó sor csak a szükséges helyet foglalja el: az üres sor elrejtődik, a kis ábra a lista mellé kerül, az egy-két soros lista pedig a spektrum fölötti csíkká válik. Ki: a rögzített méretek.
+Theme	Téma
+Colour scheme	Színséma
+Dev A (graphite)	A fejlesztő (grafit)
+Dev B (terminal green)	B fejlesztő (terminálzöld)
+Studio (slate, rounded)	Stúdió (palaszürke, lekerekített)
+Mono Pro (OLED, amber)	Mono Pro (OLED, borostyán)
+Daylight (light, blue)	Nappali (világos, kék)
+Controls (keys and mouse) ...	Vezérlés (billentyűk és egér) ...
+What the mouse wheel, keys and extra mouse buttons do on the spectrum and waterfall: zoom, tune, pan, step size, shortcuts	Mit tesz az egérgörgő, a billentyűk és az extra egérgombok a spektrumon és a vízesésen: nagyítás, hangolás, eltolás, lépésköz, gyorsbillentyűk
+Power and system	Energia és rendszer
+Adds USB transfer counts, bytes per second, stall detections and restarts and frame times to the log. For bug reports: switch it on, reproduce the problem, then Save bug report (Diagnostics).	USB-átviteli számlálókat, bájt/másodperc értéket, leállás-észlelést és újraindítást, keretidőket ad a naplóhoz. Hibajelentéshez: kapcsolja be, idézze elő a problémát, majd Hibajelentés mentése (Diagnosztika).
+Low power mode: off	Energiatakarékos mód: ki
+Low power mode: automatic (on battery or hot)	Energiatakarékos mód: automatikus (akkumulátoron vagy melegen)
+Low power mode: always	Energiatakarékos mód: mindig
+While it applies: the spectrum and telemetry update less often, the window redraws at 30 fps when you type and at 10 fps behind other windows. A playing TV picture keeps its frame rate.	Alkalmazás közben: a spektrum és a telemetria ritkábban frissül, az ablak 30 fps-sel rajzol gépelésnél, 10 fps-sel más ablakok mögött. A lejátszott TV-kép megtartja képkockasebességét.
+Save power when hidden: off	Energiatakarékos mód rejtve: ki
+Save power when hidden: on battery	Energiatakarékos mód rejtve: akkumulátoron
+Save power when hidden: always	Energiatakarékos mód rejtve: mindig
+While the window is minimised or hidden: the spectrum and telemetry update a few times a second and scans wait. Decoding and audio go on.	Ha az ablak minimalizálva vagy rejtve van: a spektrum és a telemetria másodpercenként párszor frissül, a keresések várnak. A dekódolás és a hang folytatódik.
+Back to the default interface: the new interface with classic panels, the Sidebar arrangement, no docking, no touch mode	Vissza az alapértelmezett felülethez: az új felület klasszikus panelekkel, Oldalsáv-elrendezéssel, dokkolás nélkül, érintési mód nélkül
+Forgets the saved window positions of every mode and the sizes of the panels	Elfelejti minden mód mentett ablakpozícióit és a panelek méreteit
+Fill the display, hiding the taskbar (F11 or Alt+Enter). The same shortcut leaves it.	Teljes képernyő, a tálcát elrejtve (F11 vagy Alt+Enter). Ugyanez a gyorsbillentyű ki is lép belőle.
+Exit program	Kilépés a programból
+Browse all modes...	Minden mód böngészése...
+Modes shown...	Megjelenített módok...
+Setup and lessons	Beállítás és leckék
+Run setup again	Beállítás újrafuttatása
+Continue the lessons	Leckék folytatása
+Moved: use Signal check (was Checkup)	Áthelyezve: használja a Jelellenőrzést (korábban Ellenőrzés)
+Moved: use the (?) tips (was Concepts glossary)	Áthelyezve: használja a (?) tippeket (korábban Fogalomszójegyzék)
+Guided tours	Vezetett túrák
+This computer, the minimum requirements and which video and audio formats work here	Ez a számítógép, a minimumkövetelmények, és hogy mely videó- és hangformátumok működnek itt
+Voice codecs	Beszédkodekek
+Voice monitor	Hangfigyelő
+Choose a mode...	Válasszon módot...
+Record the radio signal (IQ)	A rádiójel rögzítése (IQ)
+How far the listening frequency is from the radio's centre frequency	Mennyire van a hallgatási frekvencia a rádió középfrekvenciájától
+The bandwidth of the mode's channel filter (Reset this mode puts the default back)	A mód csatornaszűrőjének sávszélessége (a Mód visszaállítása az alapértelmezettet állítja vissza)
+Ham voice	Amatőr hangátvitel
+Click: tune	Kattintás: hangolás
+Amateur voice by the IARU band plan of your region: lower sideband below 10 MHz, upper sideband above (60 m upper), FM for the 10 m, 6 m, 2 m and 70 cm segments. A click tunes the segment's calling or middle frequency and sets the demodulator and filter. The segments are the IARU plans; your country's plan can be narrower. 30 m has no voice; 11 m is CB, not amateur. The region follows your locator (Ham setup, receiver position or setup location); choose it by hand under Advanced. See docs/ham-voice.md.	Amatőr hangátvitel a régiója IARU-sávtervei szerint: 10 MHz alatt alsó, felette felső oldalsáv (60 m felső), a 10 m, 6 m, 2 m és 70 cm szakaszokon FM. Kattintásra a szakasz hívó- vagy középfrekvenciájára hangol, és beállítja a demodulátort és a szűrőt. A szakaszok az IARU-tervek; az országának terve ennél szűkebb lehet. A 30 m-en nincs beszéd; a 11 m CB, nem amatőr. A régiót a lokátora adja (Ham beállítás, vevőpozíció vagy beállítási hely); kézzel a Speciálisban választható. Lásd: docs/ham-voice.md.
+Advanced##hvadv	Speciális##hvadv
+Region##hvreg	Régió##hvreg
+Advanced##gwfmadv	Speciális##gwfmadv
+Mono##gwfmmono	Mono##gwfmmono
+Zero beat	Nulla-ütem
+Auto quality	Automatikus minőség
+Noise: auto	Zaj: automatikus
+Noise: off	Zaj: ki
+Noise: gentle	Zaj: enyhe
+Noise: strong	Zaj: erős
+Enhanced treble	Fokozott magas hangok
+Detector: auto	Detektor: automatikus
+Synchronous	Szinkron
+Sync upper only	Csak felső szinkron
+Sync lower only	Csak alsó szinkron
+Use the 4.0 layout	A 4.0-s elrendezés használata
+Auto from the band plan##gautom	Automatikus a sávterv alapján##gautom
+Auto from the band plan	Automatikus a sávterv alapján
+shortcuts	gyorsbillentyűk
+Broadcast bands (AM)	Műsorszóró sávok (AM)
+The demodulator and the filter: click to change them (also in the sidebar, and a right click on the VFO band)	A demodulátor és a szűrő: kattintson a módosításukhoz (az oldalsávban is, és a VFO-sávon jobb kattintással)
+Band: a press tunes the last frequency you had there, with its demodulator (PageUp / PageDown)	Sáv: egy nyomás az ott utoljára használt frekvenciára hangol, a hozzá tartozó demodulátorral (PageUp / PageDown)
+Record: click for the audio, Shift+click for the radio signal (IQ). R also records the audio.	Felvétel: kattintás a hangra, Shift+kattintás a rádiójelre (IQ). Az R a hangot is rögzíti.
+step	lépés
+Tune to the stored A frequency (empty until stored). Shift-click stores the VFO frequency in A.	Hangolás a tárolt A frekvenciára (üres, amíg nincs tárolva). A Shift-kattintás a VFO frekvenciáját A-ba menti.
+Tune to the stored B frequency (empty until stored). Shift-click stores the VFO frequency in B.	Hangolás a tárolt B frekvenciára (üres, amíg nincs tárolva). A Shift-kattintás a VFO frekvenciáját B-be menti.
+Swap	Csere
+Exchange the A and B frequencies	Az A és a B frekvencia cseréje
+AMSS	AMSS
+Add notch here	Szűrő ide
+A narrow band-stop at the place you right-clicked, in front of the spectrum and the decoders. Edit its width or remove it in the Auto gain options (Notches).	Keskeny sávzáró a jobb gombbal kattintott helyen, a spektrum és a dekóderek előtt. Szélességét vagy törlését az Automatikus erősítés beállításaiban (Szűrők) módosíthatja.
+The notch list is full (8). Delete one in the Auto gain options (Notches).	A szűrőlista megtelt (8). Töröljön egyet az Automatikus erősítés beállításaiban (Szűrők).
+Meshtastic channel link	Meshtastic csatornahivatkozás
+Paste the link the Meshtastic app shares (Channels, Share, or the text of its QR code). It holds the channel keys, so it is hidden here.	Illessze be a Meshtastic-alkalmazás által megosztott hivatkozást (Csatornák, Megosztás, vagy a QR-kódjának szövege). Csatornakulcsokat tartalmaz, ezért itt rejtve van.
+Import##mturl	Importálás##mturl
+Copy link##mturl	Hivatkozás másolása##mturl
+Table size	Táblázatméret
+How many rows the lists keep before the oldest leave: standard is 100 packets, 150 nodes, 100 messages, 150 APRS stations, 200 LoRaWAN devices. Larger sizes use more memory and a little more CPU; Save results exports what is kept.	Hány sort tartanak meg a listák, mielőtt a legrégebbi kikerül: alapértelmezés 100 csomag, 150 csomópont, 100 üzenet, 150 APRS-állomás, 200 LoRaWAN-eszköz. A nagyobb méret több memóriát és kicsit több CPU-t használ; az Eredmények mentése a megtartottakat exportálja.
+Export keys...##mkexp	Kulcsok exportálása...##mkexp
+Saves every key to a text file: one line each, protocol, channel name and key. Keep it safe, the keys are not encrypted.	Minden kulcsot szöveges fájlba ment: soronként egy, protokoll, csatornanév és kulcs. Őrizze meg, a kulcsok nincsenek titkosítva.
+Import keys...##mkimp	Kulcsok importálása...##mkimp
+1 receive-only radio hidden	1 csak vételi rádió elrejtve
+%d receive-only radios hidden	%d csak vételi rádió elrejtve
+hide##rxonly	elrejtés##rxonly
+show##rxonly	megjelenítés##rxonly
+Key a rig's PTT while transmitting	Egy rig PTT-jének lehúzása adás közben
+For an amplifier, transverter or sequencer behind the SDR: the rig's PTT (CAT, RTS, DTR or VOX, as set up for the rig in the Ham view) is keyed just before the RF starts and released right after it stops. If the rig does not answer, the transmission goes on and a note says so.	Erősítőhöz, átalakítóhoz vagy szekvenszerhez az SDR mögött: a rig PTT-je (CAT, RTS, DTR vagy VOX, a Ham nézetben a righez beállítottak szerint) közvetlenül az RF indulása előtt aktiválódik, és röviddel a leállás után engedődik el. Ha a rig nem válaszol, az adás folytatódik, és erről egy megjegyzés szól.
+No Hamlib rig in the radio list: add one with Add Hamlib rig.	Nincs Hamlib rig a rádiólistában: adjon hozzá egyet a Hamlib rig hozzáadása gombbal.
+Rig	Rig
+PTT by %s (the rig's profile in the Ham view).	PTT a %s szerint (a rig profilja a Ham nézetben).
+Send to	Küldés ide
+Dummy load (test, no RF)	Terhelés-helyettesítő (teszt, nincs RF)
+IQ file	IQ-fájl
+The signal goes to the transmit radio below. TRANSMIT needs ARM first.	A jel az alábbi adóvevő rádióhoz megy. Az ADÁSHOZ előbb a BEKAPCSOLÁS kell.
+Runs the signal generator at the radio's sample rate into nothing: no radio is opened and nothing is sent. The preview, meters and log show what would go out.	A jelgenerátort a rádió mintavételi sebességén futtatja a semmibe: nem nyit meg rádiót, és nem küld semmit. Az előnézet, a mérők és a napló mutatják, mi menne ki.
+Writes the same IQ to a file instead (SigMF, WAV, raw ...): no radio is needed.	Ugyanazt az IQ-t fájlba írja (SigMF, WAV, nyers ...): nincs szükség rádióra.
+Test scene settings (shared with the receiver's test signal)	Teszt-jelenet beállításai (a vevő tesztjelével közösek)
+Noise, SNR and frequency offsets here are for the receiver's test signal: the transmitter always sends the clean signal.	A zaj, az SNR és a frekvenciaeltolások itt a vevő tesztjelére vonatkoznak: az adó mindig a tiszta jelet küldi.
+Other programs	Más programok
+Calibration of this radio	Ennek a rádiónak a kalibrálása
+This radio's frequency correction, I/Q balance, carrier leak and measured output power. Saved per radio and applied to every transmission on it.	A rádió frekvenciakorrekciója, I/Q-egyensúlya, vivőszivárgása és mért kimeneti teljesítménye. Rádiónként mentődik, és minden rajta történő adásra alkalmazódik.
+Quit OnAir?##exitask	Kilép az OnAir-ból?##exitask
+A recording is running: it ends when OnAir quits.	Felvétel fut: az OnAir kilépésekor véget ér.
+The receiver is running.	A vevő fut.
+Quit OnAir?	Kilép az OnAir-ból?
+Settings > General > Confirm before quitting	Beállítások > Általános > Megerősítés kilépés előtt
+Quit	Kilépés
+IQ recording stopped: the disk is almost full	Az IQ-felvétel leállt: majdnem megtelt a lemez
+button	gomb
+checkbox	jelölőnégyzet
+edit	szerkesztés
+checked	bejelölve
+not checked	nincs bejelölve
+expanded	kibontva
+collapsed	összecsukva
+unlabelled	címke nélkül
+General	Általános
+Appearance	Megjelenés
+Recording and files	Felvétel és fájlok
+Network and updates	Hálózat és frissítések
+Privacy	Adatvédelem
+Streamer	Streamer
+Plug-ins and scripts	Bővítmények és szkriptek
+Keyboard and mouse	Billentyűzet és egér
+Notifications	Értesítések
+Profiles	Profilok
+The interface language. Same as the system follows the computer.	A felület nyelve. Ugyanaz, mint amit a számítógép rendszere használ.
+Choose which modes the mode lists, picker and keys 1-9 show.	Válassza ki, mely módokat mutassa a módlisták, a választó és az 1–9 billentyűk.
+Start-up mode	Indítási mód
+The mode OnAir opens with: the one you had last (default) or always the same one.	Az a mód, amellyel az OnAir indul: az utolsó (alapértelmezett), vagy mindig ugyanaz.
+Open in	Megnyitás itt
+The screen OnAir opens with: the mode of the last run (default), Listen (General), or the decoder (the mode of the last run, never General). A new profile opens in Listen (General) on the FM band.	Az a képernyő, amellyel az OnAir indul: az utolsó futás módja (alapértelmezett), a Hallgatás (Általános), vagy a dekóder (az utolsó futás módja, soha nem Általános). Az új profil a Hallgatás (Általános) nézetben nyílik, az FM sávon.
+The mode of the last run|Listen (General)|The decoder	Az utolsó futás módja|Hallgatás (Általános)|A dekóder
+Start-up frequency	Indítási frekvencia
+The frequency OnAir starts on: the last one (default) or a fixed frequency below.	Az a frekvencia, amelyen az OnAir indul: az utolsó (alapértelmezett), vagy az alábbi rögzített frekvencia.
+The last frequency|A fixed frequency	Az utolsó frekvencia|Rögzített frekvencia
+Fixed start-up frequency (MHz)	Rögzített indítási frekvencia (MHz)
+Used when Start-up frequency is A fixed frequency.	Akkor használatos, ha az Indítási frekvencia Rögzített frekvencia.
+Start the receiver when OnAir starts	Vevő indítása az OnAir indulásakor
+Opens the radio you used last and starts receiving at once. Off (default): press Start.	A legutóbb használt rádiót nyitja meg, és azonnal vételt kezd. Ki (alapértelmezett): nyomja meg az Indítást.
+After a crash, restore the last session	Összeomlás után az utolsó munkamenet visszaállítása
+When OnAir did not end normally: ask (default), restore it at once, or never offer it.	Ha az OnAir nem rendesen állt le: kérdez (alapértelmezett), azonnal visszaállít, vagy soha nem ajánlja fel.
+Ask|Always restore|Never offer	Kérdez|Mindig állítsa vissza|Soha ne ajánlja fel
+Keep the frequency when changing mode	Frekvencia megtartása módváltáskor
+Changing mode keeps the frequency the radio is on instead of jumping to the new mode's default (the Mode Browser has the same checkbox; Shift-click does it once).	A módváltás megtartja a rádió aktuális frekvenciáját, ahelyett, hogy az új mód alapértelmezettjére ugrana (a Módböngészőnek ugyanez a jelölőnégyzete van; a Shift-kattintás egyszer teszi meg).
+Confirm before quitting	Megerősítés kilépés előtt
+Ask before the window closes: never (default), only while the radio receives or records, or always.	Kérdez, mielőtt az ablak bezárul: soha (alapértelmezett), csak vétel vagy felvétel közben, vagy mindig.
+Never|While receiving or recording|Always	Soha|Vétel vagy felvétel közben|Mindig
+Rich Presence: tell Discord which mode you listen to. Off until you turn it on.	Rich Presence: megmondja a Discordnak, melyik módot hallgatja. Addig ki, amíg be nem kapcsolja.
+Show the frequency in Discord	Frekvencia megjelenítése a Discordon
+Include the tuned frequency in the Discord status.	A hangolt frekvenciát is beveszi a Discord-státuszba.
+Colour palette	Színpaletta
+Terminal, Instrument, Mono, Dev A (graphite) or Dev B (terminal green).	Terminal, Instrument, Mono, A fejlesztő (grafit) vagy B fejlesztő (terminálzöld).
+Simple layout	Egyszerű elrendezés
+Fewer menus: Listen, Decode, Record, Settings and Help, larger buttons, everything else under More. Off by default; nothing else changes.	Kevesebb menü: Hallgatás, Dekódolás, Felvétel, Beállítások és Súgó, nagyobb gombok, minden más a További alatt. Alapértelmezetten ki; mást nem változtat.
+Speak the interface (screen reader)	A felület felolvasása (képernyőolvasó)
+OnAir says the item you reach with the Tab and arrow keys, the mode and the frequency out loud through the system voice (Windows speech, VoiceOver voice on macOS, speech-dispatcher on Linux). Works together with the keyboard: Tab, the arrow keys, Space and Enter. Off by default.	Az OnAir a Tab- és nyílbillentyűkkel elért elemet, a módot és a frekvenciát hangosan bemondja a rendszerhangon keresztül (Windows-beszéd, macOS VoiceOver-hang, Linuxon speech-dispatcher). A billentyűzettel együtt működik: Tab, nyilak, Szóköz és Enter. Alapértelmezetten ki.
+Reduce motion	Mozgás csökkentése
+Indicators that pulse (the transmit lamp, the direction finder, the guided tour) stay steady instead.	A pulzáló jelzők (az adás lámpája, az iránymérő, a vezetett túra) állandók maradnak.
+Light or high contrast	Világos vagy nagy kontraszt
+Dark (default), light, or black/white/yellow high contrast.	Sötét (alapértelmezett), világos, vagy fekete/fehér/sárga nagy kontraszt.
+Replace the accent colour of the interface.	A felület kiemelőszínének cseréje.
+Layout of the interface	A felület elrendezése
+Sidebar (default), Scope, Tiles, Faceplate and the Scope variants, Panel.	Oldalsáv (alapértelmezett), Kijelző, Csempék, Lapka és a Kijelző változatai, Panel.
+Level, gain and S-meter bars: Bars (default) or Analogue dials, small moving-coil meters with a needle, a peak marker and coloured zones.	Szint-, erősítés- és S-mérő sávok: Sávok (alapértelmezett) vagy Analóg skálák, kis mozgótekercses mérők mutatóval, csúcsjelzővel és színes zónákkal.
+Bars|Analogue dials	Sávok|Analóg skálák
+Unified layout	Egységes elrendezés
+Spectrum and waterfall stay above the decoded views instead of separate tabs.	A spektrum és a vízesés a dekódolt nézetek fölött marad, nem külön lapokon.
+RX / TX / Ham / Scan buttons size	Az RX / TX / Ham / Scan gombok mérete
+Size of the big RX, TX, Ham and Scan buttons at the top. 1 is the default; smaller leaves more room.	A felső nagy RX, TX, Ham és Scan gombok mérete. Az 1 az alapértelmezett; a kisebb több helyet hagy.
+Scale of all text and controls (also Ctrl+ and Ctrl-).	Minden szöveg és vezérlő mérete (Ctrl+ és Ctrl- is).
+Font look	Betűkép
+Clean (default), Current or Compact.	Tiszta (alapértelmezett), Jelenlegi vagy Tömör.
+Back to the new interface, Sidebar layout, no touch mode, no docking. Also Ctrl+Shift+M and View > Restore the default view.	Vissza az új felülethez, Oldalsáv-elrendezéssel, érintési mód és dokkolás nélkül. Ctrl+Shift+M is, és a Nézet > Alapértelmezett nézet visszaállítása.
+Big buttons, an on-screen keypad and a full-screen mode picker for tablets.	Nagy gombok, képernyős billentyűzet és teljes képernyős módválasztó táblagépekhez.
+Touch control size	Érintésvezérlés mérete
+Height and padding of the touch interface's buttons, top bar and dock. Smaller leaves more room for the panels on small screens.	Az érintőfelület gombjainak, felső sávjának és dokkjának magassága és margója. A kisebb több helyet hagy a panelek számára kis képernyőkön.
+Small|Compact|Default|Large|Extra large	Kicsi|Tömör|Alapértelmezett|Nagy|Extra nagy
+Touch text size	Érintéses szövegméret
+Extra text scale of the touch interface.	Az érintőfelület további szövegskálája.
+Time display	Időmegjelenítés
+Show times in UTC or in this computer's local time, with or without the zone label.	Az időt UTC-ben vagy a számítógép helyi idejében mutatja, zónajelzéssel vagy anélkül.
+Aircraft units	Repülőgép-mértékegységek
+ADS-B, Mode A/C and HFDL: aviation units (knots, feet, nautical miles) or metric (km/h or m/s, metres, km). Only what is shown and exported changes; the feeds stay in aviation units.	ADS-B, Mode A/C és HFDL: légügyi egységek (csomó, láb, tengeri mérföld) vagy metrikus (km/h vagy m/s, méter, km). Csak a megjelenített és exportált adatok változnak; a források légügyi egységekben maradnak.
+Aviation (kt, ft, nm)|Metric	Repülési (kt, ft, nm)|Metrikus
+Metric speed	Metrikus sebesség
+km/h or m/s, when the aircraft units are metric.	km/h vagy m/s, ha a repülőgép-mértékegységek metrikusak.
+Previews of the looks	A kinézetek előnézete
+Hover a colour palette, layout, font look, text size or waterfall colour map (in Settings and the View menu) to see a small picture of the interface with it. Nothing changes until you pick one.	Vigye az egeret egy színpaletta, elrendezés, betűkép, szövegméret vagy vízesés-színskála fölé (a Beállításokban és a Nézet menüben), hogy kis képet lásson a felületről. Addig semmi nem változik, amíg nem választ.
+Mouse wheel action	Egérgörgő művelete
+Without modifiers, choose whether the wheel tunes by the step on the VFO band and zooms elsewhere, always tunes, or always zooms. Ctrl and Shift retain their usual zoom actions.	Módosítók nélkül megadhatja, hogy a görgő a VFO-sávon a lépésközzel hangoljon-e és máshol nagyítson, mindig hangoljon, vagy mindig nagyítson. A Ctrl és a Shift megtartja a szokásos nagyítási műveleteket.
+tune on VFO band else zoom|tune only|zoom only	hangol a VFO-sávon, egyébként nagyít|csak hangol|csak nagyít
+Waterfall colours	Vízesés színei
+The colour map of the waterfall.	A vízesés színskálája.
+Waterfall range follows the noise floor	A vízesés tartománya követi a zajpadlót
+The intensity range tracks the noise so weak signals show.	Az intenzitástartomány a zajt követi, hogy a gyenge jelek látszódjanak.
+Waterfall contrast curve	Vízesés kontrasztgörbéje
+Below 1 lifts weak signals.	1 alatt felemeli a gyenge jeleket.
+Waterfall colour intensity	Vízesés színintenzitása
+How vivid the waterfall colours are, apart from the level range: 0 is grey, 1 the map as it is, 2 twice as saturated.	A színek élénkségét a szinttartománytól függetlenül: 0 szürke, 1 a térkép eredetileg, 2 kétszer telítettebb.
+Waterfall brightness	Vízesés fényereje
+Shifts every level.	Minden szintet eltol.
+Waterfall contrast	Vízesés kontrasztja
+Stretches the levels.	Megnyújtja a szinteket.
+Clock time on the waterfall	Órai idő a vízesésen
+Label rows with the clock time instead of seconds ago.	A sorokat az óraidővel címkézi a másodpercek helyett.
+Average slow rows	Lassú sorok átlagolása
+A slow waterfall shows the average of the frames in between, not the highest level.	A lassú vízesés a közbülső keretek átlagát mutatja, nem a legmagasabb szintet.
+Waterfall time smoothing (seconds)	Vízesés időbeli simítása (másodperc)
+Averages each waterfall row with the rows before it. 0 (default) shows every spectrum frame as it is, with no smoothing in time; higher values smooth the noise but smear short bursts over several rows.	Minden vízesés-sort az előtte lévőkkel átlagol. A 0 (alapértelmezett) minden spektrumkeretet változatlanul mutat, időbeli simítás nélkül; a nagyobb értékek simítják a zajt, de a rövid kitöréseket több sorra kenik.
+Waterfall noise reduction	Vízesés zajcsökkentése
+A 2D smoothing of the waterfall.	A vízesés 2D-s simítása.
+Spectrum range follows the noise floor	A spektrum tartománya követi a zajpadlót
+The dB range of the spectrum follows the view.	A spektrum dB-tartománya követi a nézetet.
+Levels in dB per Hz	Szintek dB/Hz egységben
+The noise floor stays put when the FFT size changes. Off: dB per bin.	A zajpadló a helyén marad, ha az FFT-méret változik. Ki: dB/szűrő.
+Show dBm instead of dBFS	dBm megjelenítése dBFS helyett
+Levels as dBm where the radio is calibrated.	Szintek dBm-ben, ahol a rádió kalibrálva van.
+Fill under the spectrum line	Kitöltés a spektrumvonal alatt
+Colour the area under the spectrum line.	A spektrumvonal alatti terület színezése.
+Show the grid lines behind the spectrum.	Rácsvonalak mutatása a spektrum mögött.
+Mark the strongest peaks on the spectrum.	A legerősebb csúcsok jelölése a spektrumon.
+Level readout at the cursor	Szint kijelzése a kurzornál
+Show the level and frequency under the mouse pointer.	Az egérmutató alatti szint és frekvencia megjelenítése.
+Spectrum line thickness	A spektrumvonal vastagsága
+How thick the spectrum line is drawn.	Milyen vastagon rajzolódjon a spektrumvonal.
+Spectrum averaging (seconds)	Spektrum átlagolása (másodperc)
+Time constant of the averaged trace. 0 shows the raw frames.	Az átlagolt görbe időállandója. A 0 a nyers kereteket mutatja.
+Max-hold fall (dB per second)	Max-tartás csökkenése (dB másodpercenként)
+How fast the max-hold line falls. 0 keeps it until reset.	Milyen gyorsan esik a max-tartás vonala. A 0 visszaállításig megtartja.
+Bins of the spectrum. Automatic picks 8192 to 32768 from the sample rate; more bins show finer detail and cost more CPU.	A spektrum szűrőszáma. Az automatikus a mintavételi sebességtől függően 8192 és 32768 közül választ; több szűrő finomabb részletet mutat, de több CPU-t kér.
+Automatic|4096|8192|16384|32768|65536|131072|262144	Automatikus|4096|8192|16384|32768|65536|131072|262144
+Waterfall speed	Vízesés sebessége
+Rows per second. Every frame (default) is about 30; slower rows each keep the highest level of the frames in between.	Sor másodpercenként. Minden keret (alapértelmezett) kb. 30; a lassabb sorok a közbülső keretek legmagasabb szintjét tartják meg.
+Every frame|60 rows/s|10 rows/s|5 rows/s|2 rows/s|1 row/s|1 row per 10 s|1 row per minute	Minden keret|60 sor/s|10 sor/s|5 sor/s|2 sor/s|1 sor/s|1 sor 10 másodpercenként|1 sor percenként
+Max-hold line	Max-tartás vonala
+A second line that keeps the highest level, falling at the rate above.	Egy második vonal, amely a legmagasabb szintet tartja, a fenti sebességgel csökkenve.
+Min-hold line	Min-tartás vonala
+A line under the signals at the lowest level (the noise floor).	Egy vonal a jelek alatt, a legalacsonyabb szinten (a zajpadlón).
+A line at the noise floor with its level.	Vízszintes vonal a zajpadlón, a szintjével.
+Station names on the spectrum	Állomásnevek a spektrumon
+Names from the band plan, the frequency database, FM, DAB, DVB and the memories on the spectrum and the waterfall.	A sávterv, a frekvenciaadatbázis, az FM, a DAB, a DVB és a memóriák nevei a spektrumon és a vízesésen.
+Spectrum line colour	Spektrumvonal színe
+The colour of the spectrum line. The colour-blind safe ones read for everybody.	A spektrumvonal színe. A színvakok számára biztonságosak mindenki számára olvashatók.
+Soft white|Amber|Green|Cyan|Yellow|Orange (CB safe)|Sky blue (CB safe)|Pink|Light blue|Pale cyan|Pale steel	Lágy fehér|Borostyán|Zöld|Cián|Sárga|Narancs (CB-biztos)|Égkék (CB-biztos)|Rózsaszín|Világoskék|Halvány cián|Halvány acélszürke
+Max-hold line colour	Max-tartás vonalának színe
+The usual grey, or one of the line colours.	A szokásos szürke, vagy az egyik vonalszín.
+Grey (default)|Soft white|Amber|Green|Cyan|Yellow|Orange (CB safe)|Sky blue (CB safe)|Pink|Light blue|Pale cyan|Pale steel	Szürke (alapértelmezett)|Lágy fehér|Borostyán|Zöld|Cián|Sárga|Narancs (CB-biztos)|Égkék (CB-biztos)|Rózsaszín|Világoskék|Halvány cián|Halvány acélszürke
+Smooth the spectrum line	Spektrumvonal simítása
+Mild smoothing passes over the line; As the look keeps the look's own choice.	Enyhe simítás a vonalon; a Kinézet szerint a kinézet saját választását tartja meg.
+As the look|Off|1|2|3|4	A kinézet szerint|Ki|1|2|3|4
+Frequency scale	Frekvenciaskála
+Frequencies, or offsets from the tuned frequency.	Frekvenciák, vagy eltolások a hangolt frekvenciától.
+As the look|Frequencies|Offsets from the tuned frequency	A kinézet szerint|Frekvenciák|Eltolások a hangolt frekvenciától
+Scale text size	Skála szövegmérete
+Size of the scale numbers, times the look's own.	A skálaszámok mérete, a kinézet saját szorzójával.
+The wheel zoom eases in over a few frames. Off: it jumps.	A görgős nagyítás néhány keret alatt simul be. Ki: ugrik.
+Waterfall floor below the noise (dB)	Vízesés padlója a zaj alatt (dB)
+With the range following the noise floor: how far under the noise the darkest colour sits.	Ha a tartomány a zajpadlót követi: milyen messze van a zaj alatt a legsötétebb szín.
+Waterfall range (dB)	Vízesés tartománya (dB)
+With the range following the noise floor: from the darkest to the brightest colour.	Ha a tartomány a zajpadlót követi: a legsötétebbtől a legvilágosabb színig.
+Default range: bottom (dB)	Alapértelmezett tartomány: alsó (dB)
+Where the spectrum's scale starts after Reset and the range key (Ctrl+Home by default).	Hol kezdődjön a spektrum skálája a Visszaállítás és a tartómező (alapból Ctrl+Home) után.
+Default range: top (dB)	Alapértelmezett tartomány: felső (dB)
+Where the spectrum's scale ends after Reset and the range key.	Hol érjen véget a spektrum skálája a Visszaállítás és a tartóbillentyű után.
+Range keys step (dB)	Tartóbillentyűk lépésköze (dB)
+How far the range keys (Ctrl+Up and Ctrl+Down by default) move the scale.	Mennyivel mozdítják a skálát a tartóbillentyűk (alapból Ctrl+Fel és Ctrl+Le).
+Spectrum click	Spektrum-kattintás
+Retune the radio or only move the decode offset (sticky LO).	Hangolja újra a rádiót, vagy csak a dekódolási eltolást mozgassa (rögzített LO).
+Click centres the radio	A kattintás a rádió középpontjába helyez
+A click on the spectrum puts the radio centre there.	A spektrumra kattintva a rádió középpontja oda kerül.
+Tune: press on the spectrum or waterfall to tune there and drag to keep tuning, Shift or Ctrl for fine steps; drag the frequency scale, right- or middle-drag, or the wheel over the scale to pan. Pan: a drag moves the view and a click tunes (the old OnAir).	Hangolás: nyomja meg a spektrumon vagy a vízesésen, hogy oda hangoljon, húzással tartsa a hangolást; Shift vagy Ctrl a finom lépésekhez. Húzza a frekvenciaskálát, jobb- vagy középső gombbal húzza, vagy a görgővel a skála fölött a nézet mozgatásához. Eltolás: húzással mozgatja a nézetet, kattintással hangol (a régi OnAir).
+Dragging the band moves the tuned frequency	A sáv húzása mozgatja a hangolt frekvenciát
+When you drag the view past the edge of the band, the tuned frequency moves with the radio. Off: only the radio centre moves.	Ha a nézetet a sáv szélén túl húzza, a hangolt frekvencia a rádióval együtt mozdul. Ki: csak a rádió középpontja mozdul.
+Click snaps to a multiple of (Hz)	A kattintás ennek többszörösére ugrik (Hz)
+0 uses the mode's own step.	0 a mód saját lépésközét használja.
+Measure the channel width by itself	A csatornaszélesség külön mérése
+The engine measures the width and switches (DVB).	A motor méri a szélességet és vált (DVB).
+Automatic gain	Automatikus erősítés
+The radio's gain is set by itself (Auto in the gain control); off: the gains you set.	A rádió erősítését maga állítja be (Automatikus a erősítésszabályzón); ki: az Ön által beállított erősítések.
+Remove the DC spike	A DC-csúcs eltávolítása
+Takes the centre spike of the radio out of the samples.	Kiveszi a rádió középső csúcsát a mintákból.
+Correct IQ imbalance	IQ-egyensúlytalanság javítása
+Removes the mirror image a radio's IQ imbalance makes.	Eltünteti azt a tükörképet, amelyet a rádió IQ-egyensúlytalansága okoz.
+Tune off-centre by itself	Középponton kívüli hangolás magától
+Keeps the wanted signal away from the radio's centre spike.	A kívánt jelet távol tartja a rádió középső csúcsától.
+Notch fixed spurs	Rögzített zavarók kiszűrése
+Finds carriers that never move (the radio's own) and removes them.	Megtalálja a sosem mozduló vivőket (a rádió sajátjait) és kiszűri azokat.
+Cuts short pulses (ignition, power lines).	Rövid impulzusok levágása (gyújtás, tápvezetékek).
+Noise blanker threshold	Impulzuszaj-kapu küszöbe
+Times the mean level that counts as a pulse. Lower cuts more.	Annak az átlagos szintnek a szorzója, amit impulzusnak tekint. Alacsonyabb értéknél többet vág le.
+Noise blanker width (us)	Impulzuszaj-kapu szélessége (µs)
+How long each cut is.	Mennyi ideig tart minden levágás.
+Video pop-out stays on top	A kiugrasztott videó mindig felül marad
+The pop-out video window stays above other windows.	A kiugrasztott videóablak más ablakok fölött marad.
+Show subtitles	Feliratok mutatása
+Subtitles of the video modes, when the station sends them.	A videómódok feliratai, ha az adó küldi.
+TV sound speakers	TV-hang hangszórók
+Automatic plays 5.1 or 7.1 TV sound (Dolby Digital, Dolby Digital Plus, the bed of Dolby Atmos) on as many speakers as the output device has, and mixes it to stereo otherwise. Or always stereo, stereo with Dolby Surround (Lt/Rt) matrix for a surround decoder, 5.1 or 7.1.	Az automatikus az 5.1 vagy 7.1 TV-hangot (Dolby Digital, Dolby Digital Plus, a Dolby Atmos alapsáv) annyi hangszórón játssza, amennyi a kimeneti eszközön van, egyébként sztereóra keveri. Vagy mindig sztereó, sztereó Dolby Surround (Lt/Rt) mátrixszal surround-dekóderhez, 5.1 vagy 7.1.
+Automatic (the device's speakers)|Stereo|Stereo, Dolby Surround (Lt/Rt)|5.1|7.1	Automatikus (az eszköz hangszórói)|Sztereó|Sztereó, Dolby Surround (Lt/Rt)|5.1|7.1
+Pass Dolby audio through to my receiver (bitstream, experimental)	Dolby-hang átengedése a vevőmnek (bitfolyam, kísérleti)
+Sends Dolby Digital and Dolby Digital Plus (with its Dolby Atmos) untouched over HDMI or optical to an AV receiver or soundbar, which decodes it: OnAir decodes nothing. Works only with devices that accept a bitstream; a laptop's own speakers cannot take it. Not tested on real hardware yet. The volume is then set on the receiver.	A Dolby Digital és a Dolby Digital Plus (a Dolby Atmosszal együtt) változatlanul küldi HDMI-n vagy optikai kimeneten egy AV-vevőnek vagy hangsávnak, amely dekódolja: az OnAir nem dekódol semmit. Csak a bitfolyamot elfogadó eszközökkel működik; a laptop saját hangszórói nem tudják fogadni. Valódi hardveren még nem tesztelt. A hangerőt ilyenkor a vevőn kell beállítani.
+Output device	Kimeneti eszköz
+The sound output for every mode that has not picked its own in its Audio pop-up. Default: the system's.	A hangkimenet minden olyan módhoz, amely a saját Hang felugró ablakában nem választott. Alapértelmezett: a rendszeré.
+Audio AGC for new modes	Hang AGC az új módoknál
+The audio level control a mode starts with the first time you use it. Each mode keeps its own after that.	A hangszint-szabályzó, amellyel egy mód először indul. Utána minden mód a sajátját tartja meg.
+Off|Fast|Slow	Ki|Gyors|Lassú
+Squelch for new modes	Zárolás az új módoknál
+The squelch a mode starts with the first time you use it: off, by level, or by speech-to-noise.	A zárolás, amellyel egy mód először indul: ki, szint szerint, vagy beszéd-zaj arány szerint.
+Off|Level|Speech to noise	Ki|Szint|Beszéd és zaj aránya
+Squelch opens at (dB)	A zárolás nyit ekkor (dB)
+Level squelch: dBFS. Speech to noise: dB.	Szintes zárolás: dBFS. Beszéd és zaj aránya: dB.
+FM bass (dB)	FM mélyek (dB)
+Tone control of FM broadcast.	Az FM-műsorszórás hangszínszabályzója.
+FM treble (dB)	FM magas hangok (dB)
+FM warm sound	FM meleg hang
+A gentle -3 dB above 6 kHz.	Enyhe −3 dB 6 kHz felett.
+FM audio bandwidth	FM hang sávszélessége
+Full is 15 kHz; narrower is quieter on a weak station.	A teljes 15 kHz; a szűkebb halkabb egy gyenge adón.
+Full (15 kHz)|12 kHz|8 kHz|5 kHz	Teljes (15 kHz)|12 kHz|8 kHz|5 kHz
+Hide short drop-outs	Rövid kiesések elrejtése
+Fills short gaps in TV and DAB sound instead of a click.	Kitölti a rövid réseket a TV- és DAB-hangban kattanás helyett.
+Loudness boost (dB)	Hangerő-növelés (dB)
+Extra gain after the volume slider, with a soft limiter against clipping. Raise it when the sound is too quiet even at full volume; 0 is the old level.	Extra erősítés a hangerőcsúszka után, lágy korláttal a torzítás ellen. Emelje, ha a hang teljes hangerőnél is halk; a 0 a régi szint.
+Sound card rate (Hz)	Hangkártya sebessége (Hz)
+The sample rate of the sound card input and output.	A hangkártya bemenetének és kimenetének mintavételi sebessége.
+Passthrough output	Átengedő kimenet
+The output that goes to the receiver. Empty: the TV sound's output. Linux: an ALSA device such as hdmi:CARD=0,DEV=0 (the receiver's HDMI port).	A vevőhöz menő kimenet. Üresen: a TV-hang kimenete. Linux: ALSA-eszköz, például hdmi:CARD=0,DEV=0 (a vevő HDMI-portja).
+IQ recording format	IQ-felvétel formátuma
+8-bit (small), float (exact) or X-Midas BLUE .tmp with float samples.	8 bites (kicsi), lebegőpontos (pontos) vagy X-Midas BLUE .tmp lebegőpontos mintákkal.
+Recordings folder	Felvételek mappája
+Where recordings (IQ, audio, images, logs) are saved. Choose your own folder; default is inside the data folder.	Ahová a felvételek (IQ, hang, képek, naplók) kerülnek. Válasszon saját mappát; az alapértelmezett az adatmappán belül van.
+Data folder	Adatmappa
+Where recordings, layouts and settings live.	Ahol a felvételek, elrendezések és beállítások vannak.
+IQ file name	IQ-fájl neve
+Tokens: {mode} {freq} (MHz) {khz} {rate} (Msps) {date} {time} {utcdate} {utctime}. Empty: onair_{mode}_{freq}MHz_{rate}Msps_{date}-{time}. Keep {freq}MHz and {rate}Msps so OnAir can read the file back.	Jelölők: {mode} {freq} (MHz) {khz} {rate} (Msps) {date} {time} {utcdate} {utctime}. Üresen: onair_{mode}_{freq}MHz_{rate}Msps_{date}-{time}. Tartsa meg a {freq}MHz és a {rate}Msps részt, hogy az OnAir vissza tudja olvasni a fájlt.
+Split IQ recordings every (MB)	IQ-felvételek felosztása (MB)
+Starts a new file when one reaches this size. 0: one file.	Új fájlt kezd, ha az eléri ezt a méretet. 0: egy fájl.
+Stop recording below free space (MB)	Felvétel megállítása ennyi szabad hely alatt (MB)
+An IQ recording stops when the disk has less than this left. 0: only when it is full.	Az IQ-felvétel leáll, ha a lemezen ennél kevesebb marad. 0: csak ha megtelt.
+SigMF metadata beside IQ files	SigMF-metaadat az IQ-fájlok mellett
+A .sigmf-meta file with the frequency, rate and mode next to each recording.	Egy .sigmf-meta fájl minden felvétel mellett, a frekvenciával, sebességgel és móddal.
+Audio recording format	Hangfelvétel formátuma
+WAV, FLAC or MP3 (MP3 needs the LAME library).	WAV, FLAC vagy MP3 (az MP3-hoz a LAME-könyvtár kell).
+Record audio only while there is sound	Hang rögzítése csak akkor, ha van hang
+Leaves the silence out.	A csendet kihagyja.
+One audio file per transmission	Egy hangfájl adásonként
+A new file each time the sound starts again.	Új fájl minden alkalommal, amikor a hang újra elindul.
+Keep recording audio across retunes	Hangfelvétel folytatása átállításkor is
+Off: a retune ends the file.	Ki: az átállítás lezárja a fájlt.
+FM: force mono	FM: kényszerített mono
+A weak station is quieter in mono.	Egy gyenge adó monóban halkabb.
+FM stereo	FM sztereó
+Auto, mono, or stereo whenever a pilot is there.	Automatikus, mono, vagy sztereó, ha van pilot jel.
+FM de-emphasis	FM-deemphasis
+50 us (Europe, most of the world) or 75 us (Americas); Off for a flat response.	50 µs (Európa, a világ nagy része) vagy 75 µs (Amerika); Ki a lapos átvitelhez.
+RDS meanings	RDS-jelentések
+Auto picks RBDS for odd tenths of a MHz; or force RDS (Europe) or RBDS (US).	Az automatikus a páratlan tizedes MHz-eken RBDS-t választ; vagy kényszerítse RDS-t (Európa) vagy RBDS-t (USA).
+FM squelch (dB SNR)	FM-zárolás (dB SNR)
+0 is off.	A 0 a ki.
+Default|1 min|5 min|30 min|1 h|6 h|24 h|Never|Custom	Alapértelmezett|1 perc|5 perc|30 perc|1 óra|6 óra|24 óra|Soha|Egyéni
+Teletext start page	Teletext kezdőoldala
+The page the teletext view opens on.	Az oldal, amelyen a teletext nézet nyílik.
+Preferred TV language	Preferált TV-nyelv
+Language code for audio and subtitle choice, e.g. eng.	Nyelvkód a hang- és feliratválasztáshoz, például eng.
+TV pause buffer (MB)	TV-szüneteltetési puffer (MB)
+How much of the TV service is kept so Pause can go on later.	A TV-adásnak ennyi részét tartja meg, hogy később folytatható legyen a szüneteltetés.
+Station latitude	Állomás szélessége
+Degrees, north positive. Used by the maps, passes, ADS-B and distances.	Fokban, északi pozitív. A térképek, átvonulások, ADS-B és távolságok használják.
+Station longitude	Állomás hosszúsága
+Degrees, east positive.	Fokban, keleti pozitív.
+Station locator	Állomás lokátora
+The Maidenhead locator of the position above. Type a locator or coordinates here and the latitude and longitude follow. The FT8, WSPR, PSK Reporter and Winlink locators use it unless you choose another there.	A fenti pozíció Maidenhead-lokátora. Írjon ide lokátort vagy koordinátákat, és a szélesség és hosszúság követi. Az FT8, WSPR, PSK Reporter és Winlink lokátorok ezt használják, hacsak máshol nem választ másikat.
+Station height (m)	Állomás magassága (m)
+Height of the antenna above sea level in metres. Used by the pass planner's look angles and Doppler.	Az antenna tengerszint feletti magassága méterben. A pályatervező látószögeihez és a Dopplerhez használja.
+Station name	Állomás neve
+A name for this place (e.g. Home, Field day). Shown in exports; every screen uses the same one.	Név ennek a helynek (például Otthon, Terepnap). Az exportokban látszik; minden képernyő ugyanazt használja.
+Show my location on maps	Saját helyem mutatása a térképeken
+A marker at the station position on every map, and the distance and bearing from it to the pointer and to the selected object. Nothing is drawn until a position is set.	Jelölő az állomás helyén minden térképen, valamint a távolság és az irány a mutatótól és a kijelölt objektumtól. Addig semmi nem rajzolódik, amíg nincs pozíció.
+Range rings around my location	Távolsági körök a helyem körül
+Circles around the marker at the distances below.	Körök a jelölő körül az alábbi távolságoknál.
+Range ring distances	Távolsági körök távolságai
+Comma separated, in the distance unit of Settings > Units (nm or km), up to 8, e.g. 50,100,200.	Vesszővel elválasztva, a Beállítások > Mértékegységek távolságegységében (nm vagy km), legfeljebb 8, például 50,100,200.
+Keys, mouse buttons and wheel	Billentyűk, egérgombok és görgő
+Every action with its keys: Set records a key, Clear removes it, Default puts it back. Conflicts are marked; import and export the whole set.	Minden művelet a billentyűivel: a Beállítás rögzít egy billentyűt, a Törlés eltávolítja, az Alapértelmezett visszaállítja. Az ütközéseket jelöli; a teljes készletet importálhatja és exportálhatja.
+Mouse wheel changes sliders	Az egérgörgő csúszkákat állít
+On (default): the wheel over a slider changes its value. Off: the wheel scrolls the panel instead, and sliders change only by dragging, clicking or the keyboard.	Be (alapértelmezett): a csúszka fölötti görgő megváltoztatja az értékét. Ki: a görgő a panelt görgeti, a csúszkák csak húzással, kattintással vagy billentyűzettel változnak.
+System notifications	Rendszerértesítések
