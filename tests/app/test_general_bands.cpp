@@ -19,7 +19,7 @@ int main() {
 
     size_t n = 0;
     const BandSpec* b = bandList(n);
-    check(n == 25, "25 band buttons (LW, MW, 17 SW, FM, Air, Marine, CB, PMR, 2 m, 70 cm)");
+    check(n == 24, "24 band buttons (LW, MW, 15 SW 120 m to 10 m, FM, Air, Marine, CB, PMR, 2 m, 70 cm)");
     check(b[0].loHz < b[1].loHz, "LW comes before MW");
     for (size_t i = 0; i < n; i++) check(b[i].hiHz > b[i].loHz, "every band has a range");
 
