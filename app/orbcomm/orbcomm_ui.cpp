@@ -10,6 +10,7 @@
 #include "ui/ui_common.h"
 #include "../adsb/adsb_map.h"
 #include "dect2/orbcomm/orbcomm_rx.h"
+#include "state/results_export.h"
 #include <algorithm>
 #include <cmath>
 #include <cstring>
@@ -162,6 +163,16 @@ void satTable(App& a, bool compact) {
     }
     ImGui::PopFont();
     ImGui::EndTable();
+    if (!compact && !v.empty()) {
+        static std::string note;
+        resexp::Table x; x.cols = {"id", "heard_s_ago", "doppler_hz", "lat", "lon", "alt_km", "freq_hz", "snr_db", "packets", "bad"};
+        for (const OrbcommSat* s : v)
+            x.add({std::to_string(s->id), resexp::num(t.timeSec - s->lastHeard, 0), resexp::num(s->dopplerHz, 0), s->hasPos ? resexp::num(s->lat, 4) : "",
+                   s->hasPos ? resexp::num(s->lon, 4) : "", s->hasPos ? resexp::num(s->altKm, 1) : "", resexp::num(s->freqHz, 0), resexp::num(s->snrDb, 1),
+                   std::to_string((unsigned long long)s->packets), std::to_string((unsigned long long)s->bad)});
+        resexp::saveButton(x, "orbcomm_sats", note, "svorbs");
+        if (!note.empty()) { ImGui::SameLine(); ImGui::TextDisabled("%s", note.c_str()); }
+    }
 }
 
 void satDetail(App& a) {

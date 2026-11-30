@@ -9,6 +9,7 @@
 #include "dect2/fbr/fbr_tel.h"
 #include "i18n/i18n.h"
 #include "platform/platform.h"
+#include "state/results_export.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdarg>
@@ -121,6 +122,16 @@ void channelsView(App& a) {
             ImGui::TableNextColumn(); ImGui::PushFont(a.mono, 0); ImGui::TextUnformatted(ch.hex.c_str()); ImGui::PopFont();
         }
         ImGui::EndTable();
+    }
+    {
+        static std::string note;
+        resexp::Table x; x.cols = {"channel", "looks_like", "changes_pct", "ones_pct", "last_64_bits_hex"};
+        for (int c = 0; c < dect2::kFbrChannels; c++) {
+            const dect2::FbrChannel& ch = t.ch[c];
+            x.add({std::to_string(c), classText(ch.cls), resexp::num(ch.activity * 100, 0), resexp::num(ch.ones * 100, 0), ch.hex});
+        }
+        resexp::saveButton(x, "fbr_channels", note, "svfbr");
+        if (!note.empty()) { ImGui::SameLine(); ImGui::TextDisabled("%s", note.c_str()); }
     }
     if (t.framed) {
         ImGui::Spacing();

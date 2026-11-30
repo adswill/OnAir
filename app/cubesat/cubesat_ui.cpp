@@ -10,6 +10,7 @@
 #include "dect2/cubesat/cubesat_rx.h"
 #include "dect2/cubesat/cubesat_tel.h"
 #include "dect2/net/feeds.h"
+#include "state/results_export.h"
 #include <algorithm>
 #include <cctype>
 #include <cmath>
@@ -119,6 +120,18 @@ void framesView(App& a) {
     ImGui::InputTextWithHint("##cbf", "filter: satellite, callsign, text", S.filter, sizeof S.filter);
     flowNext();
     if (ImGui::SmallButton("Clear")) { a.engine.cubesat().clearFrames(); S.selKey = 0; }
+    ImGui::SameLine();
+    {
+        static std::string note;
+        resexp::Table x; x.cols = {"time", "satellite", "framing", "baud", "from_to", "bytes", "rs_errors", "text"};
+        for (const auto& f : fr) {
+            if (!passes(f)) continue;
+            x.add({clock(f.wallTime, f.timeSec), f.sat.empty() ? "-" : f.sat, framingShort(f.framing), std::to_string(f.baud), addrText(f),
+                   std::to_string(f.data.size()), std::to_string(f.rsErrors), asciiOf(f.payload)});
+        }
+        resexp::saveButton(x, "cubesat_frames", note, "svcbt");
+        if (!note.empty()) { ImGui::SameLine(); ImGui::TextDisabled("%s", note.c_str()); }
+    }
     const float h = ImGui::GetContentRegionAvail().y;
     const float listH = S.selKey ? h * 0.45f : h;
     if (ImGui::BeginTable("##cbt", 6, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_BordersInnerV, ImVec2(0, listH))) {

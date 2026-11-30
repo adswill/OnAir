@@ -7,6 +7,7 @@
 #include "app.h"
 #include "dect2/globalstar/globalstar_rx.h"
 #include "dect2/globalstar/globalstar_tel.h"
+#include "state/results_export.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdarg>
@@ -65,6 +66,15 @@ void channelsView(App& a) {
     ImGui::PopTextWrapPos();
     if (!on) { ImGui::TextDisabled("%s", a.engine.running() ? "starting" : "stopped"); return; }
     const dect2::GlobalstarTelemetry& t = a.rx.globalstar;
+    if (!t.chan.empty()) {
+        static std::string note;
+        resexp::Table x; x.cols = {"channel", "mhz", "in_view", "active", "power_db", "snr_db", "occupancy", "doppler_hz", "events"};
+        for (const dect2::GsChannel& c : t.chan)
+            x.add({std::to_string(c.index + 1), resexp::num(c.centreMhz, 2), c.inView ? "1" : "0", c.active ? "1" : "0", c.inView ? resexp::num(c.powerDb, 1) : "",
+                   c.active ? resexp::num(c.snrDb, 1) : "", resexp::num(c.occupancy, 3), c.active ? resexp::num(c.dopplerHz, 0) : "", std::to_string(c.events)});
+        resexp::saveButton(x, "globalstar_channels", note, "svgsc");
+        if (!note.empty()) { ImGui::SameLine(); ImGui::TextDisabled("%s", note.c_str()); }
+    }
     if (ImGui::BeginTable("##gsc", 7, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_BordersInnerV, ImVec2(0, ImGui::GetContentRegionAvail().y))) {
         ImGui::TableSetupScrollFreeze(0, 1);
         ImGui::TableSetupColumn("Ch"); ImGui::TableSetupColumn("MHz"); ImGui::TableSetupColumn("Power");

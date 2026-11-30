@@ -7,6 +7,7 @@
 #include "dect2/satmisc/sat_elements.h"
 #include "dect2/satmisc/satdetect_live.h"
 #include "dect2/satmisc/satdetect_tel.h"
+#include "state/results_export.h"
 #include <algorithm>
 #include <atomic>
 #include <chrono>
@@ -121,6 +122,15 @@ void linesView(App& a, const dect2::SatDetectTelemetry& t) {
         row++;
     }
     ImGui::EndTable();
+    {
+        static std::string note;
+        resexp::Table x; x.cols = {"mhz", "offset_hz", "active", "snr_db", "drift_hz_s", "seconds", "channel", "satellite", "ambiguous", "fit_hz"};
+        for (const auto& l : t.lines)
+            x.add({l.mhz > 0 ? resexp::num(l.mhz, 4) : "", resexp::num(l.offsetHz, 0), l.active ? "1" : "0", resexp::num(l.snrDb, 0), resexp::num(l.driftHzS, 1),
+                   resexp::num(l.durSec, 0), l.channel, l.sat, l.ambiguous ? "1" : "0", l.sat.empty() ? "" : resexp::num(l.rmsHz, 0)});
+        resexp::saveButton(x, "satcom_carriers", note, "svsdl");
+        if (!note.empty()) { ImGui::SameLine(); ImGui::TextDisabled("%s", note.c_str()); }
+    }
 }
 
 void channelsView(App&, const dect2::SatDetectTelemetry& t) {
@@ -140,6 +150,15 @@ void channelsView(App&, const dect2::SatDetectTelemetry& t) {
         ImGui::TableNextColumn(); ImGui::TextUnformatted(c.channel.c_str());
     }
     ImGui::EndTable();
+    {
+        static std::string note;
+        resexp::Table x; x.cols = {"mhz", "width_khz", "snr_db", "duty_pct", "bursts", "channel", "active"};
+        for (const auto& c : t.channels)
+            x.add({c.mhz > 0 ? resexp::num(c.mhz, 3) : "", resexp::num(c.widthHz / 1e3, 1), resexp::num(c.snrDb, 0), resexp::num(c.duty * 100, 0),
+                   std::to_string(c.bursts), c.channel, c.active ? "1" : "0"});
+        resexp::saveButton(x, "satcom_channels", note, "svsdc");
+        if (!note.empty()) { ImGui::SameLine(); ImGui::TextDisabled("%s", note.c_str()); }
+    }
 }
 
 void framesView(const dect2::SatDetectTelemetry& t) {
