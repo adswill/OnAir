@@ -685,7 +685,7 @@ The full list: [docs/FEATURES.md](docs/FEATURES.md) and [docs/TOOLS-AND-NOTES.md
 - [Codecs](docs/CODECS.md) (voice and audio codecs you install yourself) and [optional libraries](docs/OPTIONAL-LIBRARIES.md)
 - [Plugins](docs/plugins.md) and the [plugin SDK](docs/PLUGIN-SDK.md)
 - [Updates and Discord status](docs/UPDATES.md)
-- Changelogs: one file per release in [docs/](docs/) (for example [4.7](docs/CHANGELOG-4.7.md)), and the [releases page](https://github.com/adswill/OnAir/releases)
+- Changelogs: one file per release in [docs/](docs/) (for example [4.8](docs/CHANGELOG-4.8.md)), and the [releases page](https://github.com/adswill/OnAir/releases)
 - The wiki, a page per mode: [on-air.dev/docs](https://on-air.dev/docs/)
 
 > [!NOTE]
