@@ -3896,3 +3896,603 @@ Order	Orden
 The scan visits the enabled channels from the top down. Frequencies are the upper sideband dial, in kHz.	El escaneo visita los canales activos de arriba abajo. Las frecuencias son de banda lateral superior, en kHz.
 could not write the file	no se pudo escribir el archivo
 no sensor data yet	aún no hay datos de sensores
+ATSC 8-VSB receiver	Receptor ATSC 8-VSB
+Hide this radio	Ocultar esta radio
+Hidden radios (click to show)	Radios ocultas (clic para mostrar)
+Search the network for radios	Buscar radios en la red
+Group radios…	Agrupar radios…
+Add Hamlib rig…	Añadir equipo Hamlib…
+Rig link lost, reconnecting:	Se perdió el enlace con el equipo, reconectando:
+Advanced: hide	Avanzado: ocultar
+Set the gain by hand. Touching a gain turns Auto off.	Ajusta la ganancia a mano. Al tocar una ganancia, Auto se desactiva.
+The radio's overall gain	La ganancia total de la radio
+The RF amplifier's gain (the radio sets it in 8 dB steps)	La ganancia del amplificador de RF (la radio la ajusta en pasos de 8 dB)
+The baseband gain after the mixer (2 dB steps)	La ganancia de banda base tras el mezclador (pasos de 2 dB)
+Corrections	Correcciones
+DC spike	Pico de CC
+What to do about the radio's own spike in the middle of the spectrum	Qué hacer con el pico propio de la radio en el centro del espectro
+Antenna power	Alimentación de antena
+GNSS antennas	Antenas GNSS
+Look for ANAN / OpenHPSDR radios on this computer's networks again	Buscar otra vez radios ANAN / OpenHPSDR en las redes de este equipo
+searching for ANAN / OpenHPSDR radios…	buscando radios ANAN / OpenHPSDR…
+No ANAN / OpenHPSDR radio answered: type its address.	Ninguna radio ANAN / OpenHPSDR respondió: escriba su dirección.
+No Red Pitaya answered: type its address.	Ningún Red Pitaya respondió: escriba su dirección.
+No Hermes Lite 2 answered: type its address.	Ningún Hermes Lite 2 respondió: escriba su dirección.
+About the search	Acerca de la búsqueda
+Is the radio on, and does it run Protocol 2 firmware? The search only looks on this computer's networks.	¿Está encendida la radio y ejecuta firmware del Protocolo 2? La búsqueda solo mira en las redes de este equipo.
+Is its SDR transceiver app running? The search only looks on this computer's networks.	¿Está en marcha su aplicación de transceptor SDR? La búsqueda solo mira en las redes de este equipo.
+The search only looks on this computer's networks. Is the radio on?	La búsqueda solo mira en las redes de este equipo. ¿Está encendida la radio?
+Device string	Cadena de dispositivo
+Device string help	Ayuda de la cadena de dispositivo
+About adding a PlutoSDR	Acerca de añadir un PlutoSDR
+About SDR++ server	Acerca del servidor de SDR++
+About nRSP-ST	Acerca de nRSP-ST
+About TCI	Acerca de TCI
+blank for the usual /ws/	en blanco para la habitual /ws/
+About OpenWebRX	Acerca de OpenWebRX
+About this stream	Acerca de este flujo
+Skip bytes	Bytes a saltar
+About raw streams	Acerca de los flujos sin procesar
+About KiwiSDR	Acerca de KiwiSDR
+KiwiSDR, Web-888 and UberSDR all speak the KiwiSDR protocol (UberSDR through its KiwiSDR-compatible endpoint), so they all connect here.	KiwiSDR, Web-888 y UberSDR hablan todos el protocolo KiwiSDR (UberSDR a través de su punto de conexión compatible con KiwiSDR), así que aquí se conectan todos.
+About public receivers	Acerca de los receptores públicos
+About remote drivers	Acerca de los controladores remotos
+Server setup	Configuración del servidor
+Search: r8600, icom, 3079 …	Buscar: r8600, icom, 3079 …
+Click, then type part of the name (r8600, icom, ft-991) or the Hamlib number (3079) to filter the list.	Haga clic y escriba parte del nombre (r8600, icom, ft-991) o el número Hamlib (3079) para filtrar la lista.
+The Hamlib model number (rigctl -l), typed directly. IC-R8600 is 3079, IC-7300 is 3073, 2 is a rigctld on the network.	El número de modelo Hamlib (rigctl -l), escrito directamente. IC-R8600 es 3079, IC-7300 es 3073, 2 es un rigctld en la red.
+This Hamlib has no model with that number.	Esta Hamlib no tiene ningún modelo con ese número.
+Driver status	Estado del controlador
+choose a port	elija un puerto
+No serial ports found: plug the rig in and press Refresh.	No se encontraron puertos serie: conecte el equipo y pulse Actualizar.
+Network (rigctld) …	Red (rigctld) …
+Look for serial ports again (after plugging the rig in).	Buscar puertos serie otra vez (después de conectar el equipo).
+Port or address	Puerto o dirección
+Type it by hand if the list does not show your port. host:port is for a rigctld (model 2) on this or another computer.	Escríbalo a mano si la lista no muestra su puerto. host:puerto es para un rigctld (modelo 2) en este u otro equipo.
+A host:port address needs model 2 (rigctld), not this serial rig.	Una dirección host:puerto necesita el modelo 2 (rigctld), no este equipo serie.
+The speed in the rig's own menu must match (Icom: CI-V baud rate). Data bits 	La velocidad del menú del equipo debe coincidir (Icom: velocidad CI-V). Bits de datos 
+stop bits 	bits de parada 
+ are set from the model.	 los fija el modelo.
+None (CAT only)	Ninguno (solo CAT)
+Sound card	Tarjeta de sonido
+The sound card the rig's audio or IQ comes in on (the rig's USB audio, a VAC or a line input). None: CAT control only, silence as IQ.	La tarjeta de sonido por la que entra el audio o IQ del equipo (su audio USB, un VAC o una entrada de línea). Ninguna: solo control CAT, silencio como IQ.
+Choose the rig's port or type its address.	Elija el puerto del equipo o escriba su dirección.
+Added rigs (listed with the others)	Equipos añadidos (listados con los demás)
+Rig connected:	Equipo conectado:
+Hamlib rigs	Equipos Hamlib
+This build has no Hamlib. Rebuild with -DDECT2_HAVE_HAMLIB=ON after installing Hamlib.	Esta compilación no tiene Hamlib. Recompile con -DDECT2_HAVE_HAMLIB=ON después de instalar Hamlib.
+About CAT radios	Acerca de las radios CAT
+A radio controlled over CAT (an Icom IC-R8600, an IC-7300, a rigctld on the network): OnAir and the rig follow each other's frequency and mode. IQ or audio comes from a sound card. OnAir never transmits through this.	Una radio controlada por CAT (un Icom IC-R8600, un IC-7300, un rigctld en la red): OnAir y el equipo siguen mutuamente la frecuencia y el modo. El IQ o el audio llegan de una tarjeta de sonido. OnAir nunca transmite por esta vía.
+Hamlib + audio	Hamlib + audio
+Hamlib follows the rig's frequency and mode both ways; IQ or audio is captured at the sound card's rate.	Hamlib sigue la frecuencia y el modo del equipo en ambos sentidos; el IQ o el audio se captura a la tasa de la tarjeta de sonido.
+radio runs at %s	la radio funciona a %s
+The radio is running at %s; %s was asked for. The driver rounded the rate, or OnAir runs the radio faster on purpose (offset tuning away from the DC spike, Decimate in OnAir) and brings it back to the asked rate itself.	La radio funciona a %s; se pidió %s. El controlador redondeó la tasa, o OnAir hace funcionar la radio más rápido a propósito (desplazamiento de sintonía lejos del pico de CC, Diezmar en OnAir) y ella misma la devuelve a la tasa pedida.
+The radio's sample rate for this mode, remembered for this radio. The standard rate is the mode's own; tick Custom to choose any rate: the ones the radio lists, or a typed one that goes to the driver as it is. A rate the radio does not list, or below what the decoder needs, only gets a warning.	La tasa de muestreo de la radio para este modo, recordada para esta radio. La tasa estándar es la del propio modo; marque Personalizada para elegir cualquier tasa: las que lista la radio, o una escrita que llega al controlador tal cual. Una tasa que la radio no lista, o inferior a la que necesita el decodificador, solo muestra un aviso.
+Custom##srcustom	Personalizada##srcustom
+content	contenido
+built-in	integrado
+Built-in	Integrado
+Picture file	Archivo de imagen
+no file	sin archivo
+built-in sound	sonido integrado
+your sound	su sonido
+Audio file...	Archivo de audio...
+Clear##saud	Borrar##saud
+the video's own	el propio del vídeo
+File info	Información del archivo
+The centre frequency and the rate of the recording. The spectrum stays on the centre; the tune box moves across the recorded band.	La frecuencia central y la tasa de la grabación. El espectro se queda en el centro; la casilla de sintonía se mueve por la banda grabada.
+Centre frequency (MHz)	Frecuencia central (MHz)
+Auto-detect	Detección automática
+Reads the rate, format and centre from the SigMF / BLUE / WAV header, else from the file name (for example 100.5MHz_2Msps).	Lee la tasa, el formato y el centro de la cabecera SigMF / BLUE / WAV, o si no, del nombre del archivo (por ejemplo 100.5MHz_2Msps).
+Ignore DC spike	Ignorar pico de CC
+A notch at the recording's centre in front of the demodulator: the SDR's own DC spike / LO leakage does not reach the signal. The spectrum still shows the spike.	Un filtro de muesca en el centro de la grabación, delante del demodulador: el pico de CC del SDR y la fuga del oscilador local no llegan a la señal. El espectro sigue mostrando el pico.
+Hamlib CAT	CAT de Hamlib
+Frequency and mode go to the rig over the serial port. Set a sound card id when adding the rig for IQ or a speaker tap; leave it empty for CAT-only (silence IQ).	La frecuencia y el modo van al equipo por el puerto serie. Indique un id de tarjeta de sonido al añadir el equipo para IQ o una toma de altavoz; déjelo vacío para solo CAT (IQ en silencio).
+Unified	Unificado
+Unified: the spectrum and waterfall stay on screen above the decoded views (F6 folds them)	Unificado: el espectro y la cascada se quedan en pantalla sobre las vistas decodificadas (F6 las pliega)
+Look	Aspecto
+Dev A	Dev A
+Dev B	Dev B
+Studio	Studio
+Mono Pro	Mono Pro
+Daylight	Diurno
+Talk to EchoLink stations, links, repeaters and conferences over the Internet	Hable con estaciones de EchoLink, enlaces, repetidores y conferencias por Internet
+Packets of a mode in Wireshark: capture interface, pcapng files and GSMTAP	Paquetes de un modo en Wireshark: interfaz de captura, archivos pcapng y GSMTAP
+An ESP32 board (with an nRF24L01+ module) on USB: receive nRF24 packets, Bluetooth LE and WiFi networks; transmit behind the Arm switch	Una placa ESP32 (con un módulo nRF24L01+) por USB: recibe paquetes nRF24, Bluetooth LE y redes WiFi; transmite tras el interruptor Armar
+Blind analysis of an unknown digital signal from the spectrum or a recording, stage by stage with confidences, a bit viewer and a Mode Builder export	Análisis a ciegas de una señal digital desconocida desde el espectro o una grabación, etapa por etapa con confianzas, un visor de bits y una exportación al Constructor de modos
+Build a decoder without code: describe the modulation, sync word, frame, FEC, CRC and fields, test it on a recording, add it to the mode list	Cree un decodificador sin código: describa la modulación, la palabra de sincronía, la trama, FEC, CRC y los campos, pruébelo con una grabación y añádalo a la lista de modos
+Make a transmit signal as a file: spectrum, waterfall, measurements and a decoder check. No radio, nothing is transmitted	Genere una señal de transmisión como archivo: espectro, cascada, medidas y comprobación del decodificador. Sin radio; no se transmite nada
+Encode a camera, a still picture or a video file with an overlay into an MPEG transport stream: a .ts file or a UDP / RTP stream (port 5000)	Codifique una cámara, una imagen fija o un vídeo con superposición en un flujo de transporte MPEG: un archivo .ts o un flujo UDP / RTP (puerto 5000)
+Send decoded events (aircraft, ships, APRS, pagers, sondes ...) to an MQTT broker, Home Assistant, a webhook or a JSON-lines file. Off until you set it up	Envíe eventos decodificados (aviones, barcos, APRS, buscapersonas, sondas ...) a un broker MQTT, Home Assistant, un webhook o un archivo JSON por líneas. Desactivado hasta que lo configure
+Finds SSB voice on the span and organises it into conversations you can just listen to: auto-listen, record, timeline	Localiza voz SSB en la banda y la organiza en conversaciones que puede escuchar sin más: escucha automática, grabación, línea de tiempo
+Reference data (frequency lists, airports, band plans): source, licence, your own files over the bundled ones, opt-in updates	Datos de referencia (listas de frecuencias, aeropuertos, planes de banda): fuente, licencia, sus propios archivos sobre los incluidos, actualizaciones voluntarias
+Design and model wire antennas: templates, impedance and SWR across a band, radiation pattern, optimiser, calculators	Diseñe y modele antenas de hilo: plantillas, impedancia y ROE a lo largo de una banda, diagrama de radiación, optimizador, calculadoras
+One box for a call sign, ICAO address, MMSI or frequency, across the history of every mode	Un solo lugar para un indicativo, dirección ICAO, MMSI o frecuencia, a lo largo del historial de todos los modos
+What your decodes show: who hears you, antenna pattern, APRS health, talkgroup busy hours, trunk load, automatic pages, overdue broadcasts	Lo que muestran sus decodificaciones: quién le oye, patrón de la antena, estado de APRS, horas de ocupación de grupos, carga de troncal, avisos automáticos, emisiones atrasadas
+Your radios and antennas, entered once: modes pick the right ones and the mode list shows what can be received	Sus radios y antenas, introducidas una vez: los modos eligen las adecuadas y la lista de modos muestra lo que se puede recibir
+Verbose	Detallado
+Adds USB transfer counts, bytes per second, stall restarts and frame times to the log.	Añade al registro los recuentos de transferencias USB, bytes por segundo, reinicios por bloqueo y tiempos de trama.
+Save log...	Guardar registro...
+This mode is too slow for this computer: samples are being dropped. Try a lower sample rate or a narrower mode.	Este modo es demasiado lento para este equipo: se descartan muestras. Pruebe una tasa de muestreo menor o un modo más estrecho.
+load	cargar
+The receiver is running; the word follows the mode's lock	El receptor está en marcha; la palabra sigue el enganche del modo
+A channel scan has the radio	Un escaneo de canales tiene la radio
+The receiver is stopped: press Start (Space)	El receptor está detenido: pulse Iniciar (Espacio)
+The listening frequency, to the hertz	La frecuencia de escucha, al hercio
+The time, as set in Settings > Time display	La hora, según se configura en Ajustes > Visualización de la hora
+Timed jobs and satellite passes: tune the radio, record audio, IQ or the log, then put everything back	Tareas programadas y pasadas de satélites: sintonizar la radio, grabar audio, IQ o el registro, y luego dejarlo todo como estaba
+Every recording in one list: search, play, trim, convert, tag, delete with undo, and a size budget per folder	Todas las grabaciones en una lista: buscar, reproducir, recortar, convertir, etiquetar, borrar con deshacer y un límite de tamaño por carpeta
+Blind analysis of an unknown digital signal: select it on the spectrum (Identify or Shift+drag) or load a recording	Análisis a ciegas de una señal digital desconocida: selecciónela en el espectro (Identificar o Mayús+arrastrar) o cargue una grabación
+Make a transmit signal as a file, with spectrum, waterfall, measurements and a decoder check. No radio, nothing is transmitted.	Genere una señal de transmisión como archivo, con espectro, cascada, medidas y comprobación del decodificador. Sin radio; no se transmite nada.
+Browse, install and update plugins from the signed plugin registry. Nothing is fetched until you ask.	Busque, instale y actualice complementos desde el registro firmado de complementos. No se descarga nada hasta que lo pida.
+Where a transmitter can be received: predicted SNR on the map from power, frequency, time and the SNR you need. No terrain.	Dónde puede recibirse un transmisor: SNR previsto en el mapa según potencia, frecuencia, hora y el SNR que necesite. Sin relieve.
+Your own decryption keys for digital voice (P25, NXDN). Nothing is decrypted without a key you add.	Sus propias claves de descifrado para voz digital (P25, NXDN). No se descifra nada sin una clave que usted añada.
+Measure this radio's frequency error (ppm) against an FM station, an ATSC pilot, a time-signal carrier, or by typing what you see	Mida el error de frecuencia (ppm) de esta radio con una emisora FM, un piloto ATSC, una portadora de señal horaria, o escribiendo lo que vea
+Screen arrangement	Disposición de la pantalla
+Try the new layout: the spectrum and waterfall stay on screen above the decoded views	Pruebe la nueva disposición: el espectro y la cascada se quedan en pantalla sobre las vistas decodificadas
+Fit panels to their content	Ajustar paneles al contenido
+The list on the right and the lower row take only the room they need: an empty row is hidden, a small plot moves beside the list, a list of a line or two becomes a strip over the spectrum. Off: the fixed sizes.	La lista de la derecha y la fila inferior solo ocupan el espacio que necesitan: una fila vacía se oculta, un gráfico pequeño pasa junto a la lista, y una lista de una o dos líneas se convierte en una franja sobre el espectro. Desactivado: tamaños fijos.
+Theme	Tema
+Colour scheme	Esquema de color
+Dev A (graphite)	Dev A (grafito)
+Dev B (terminal green)	Dev B (verde terminal)
+Studio (slate, rounded)	Studio (pizarra, redondeado)
+Mono Pro (OLED, amber)	Mono Pro (OLED, ámbar)
+Daylight (light, blue)	Diurno (claro, azul)
+Controls (keys and mouse) ...	Controles (teclas y ratón) ...
+What the mouse wheel, keys and extra mouse buttons do on the spectrum and waterfall: zoom, tune, pan, step size, shortcuts	Qué hacen la rueda del ratón, las teclas y los botones extra del ratón sobre el espectro y la cascada: zoom, sintonía, desplazamiento, tamaño de paso, atajos
+Power and system	Energía y sistema
+Adds USB transfer counts, bytes per second, stall detections and restarts and frame times to the log. For bug reports: switch it on, reproduce the problem, then Save bug report (Diagnostics).	Añade al registro los recuentos de transferencias USB, bytes por segundo, detecciones y reinicios por bloqueo y tiempos de trama. Para informes de error: actívelo, reproduzca el problema y luego guarde el informe (Diagnóstico).
+Low power mode: off	Modo de bajo consumo: desactivado
+Low power mode: automatic (on battery or hot)	Modo de bajo consumo: automático (con batería o calentamiento)
+Low power mode: always	Modo de bajo consumo: siempre
+While it applies: the spectrum and telemetry update less often, the window redraws at 30 fps when you type and at 10 fps behind other windows. A playing TV picture keeps its frame rate.	Mientras se aplica: el espectro y la telemetría se actualizan con menos frecuencia; la ventana se redibuja a 30 fps al escribir y a 10 fps detrás de otras ventanas. Una imagen de TV en reproducción mantiene su tasa de cuadros.
+Save power when hidden: off	Ahorrar energía cuando está oculta: desactivado
+Save power when hidden: on battery	Ahorrar energía cuando está oculta: con batería
+Save power when hidden: always	Ahorrar energía cuando está oculta: siempre
+While the window is minimised or hidden: the spectrum and telemetry update a few times a second and scans wait. Decoding and audio go on.	Mientras la ventana está minimizada u oculta: el espectro y la telemetría se actualizan unas pocas veces por segundo y los escaneos esperan. La decodificación y el audio siguen.
+Back to the default interface: the new interface with classic panels, the Sidebar arrangement, no docking, no touch mode	Volver a la interfaz predeterminada: la nueva interfaz con paneles clásicos, la disposición de barra lateral, sin acoplamiento ni modo táctil
+Forgets the saved window positions of every mode and the sizes of the panels	Olvida las posiciones guardadas de las ventanas de cada modo y los tamaños de los paneles
+Fill the display, hiding the taskbar (F11 or Alt+Enter). The same shortcut leaves it.	Llenar la pantalla ocultando la barra de tareas (F11 o Alt+Intro). El mismo atajo sale.
+Exit program	Salir del programa
+Browse all modes...	Ver todos los modos...
+Modes shown...	Modos mostrados...
+Setup and lessons	Configuración y lecciones
+Run setup again	Volver a ejecutar la configuración
+Continue the lessons	Continuar las lecciones
+Moved: use Signal check (was Checkup)	Movido: use Comprobación de señal (antes Revisión)
+Moved: use the (?) tips (was Concepts glossary)	Movido: use los consejos (?) (antes Glosario de conceptos)
+Guided tours	Recorridos guiados
+This computer, the minimum requirements and which video and audio formats work here	Este equipo, los requisitos mínimos y qué formatos de vídeo y audio funcionan aquí
+Voice codecs	Códecs de voz
+Voice monitor	Monitor de voz
+Choose a mode...	Elija un modo...
+Record the radio signal (IQ)	Grabar la señal de radio (IQ)
+How far the listening frequency is from the radio's centre frequency	Cuánto dista la frecuencia de escucha de la frecuencia central de la radio
+The bandwidth of the mode's channel filter (Reset this mode puts the default back)	El ancho de banda del filtro de canal del modo (Restablecer este modo devuelve el predeterminado)
+Ham voice	Radioaficionados (voz)
+Click: tune	Clic: sintonizar
+Amateur voice by the IARU band plan of your region: lower sideband below 10 MHz, upper sideband above (60 m upper), FM for the 10 m, 6 m, 2 m and 70 cm segments. A click tunes the segment's calling or middle frequency and sets the demodulator and filter. The segments are the IARU plans; your country's plan can be narrower. 30 m has no voice; 11 m is CB, not amateur. The region follows your locator (Ham setup, receiver position or setup location); choose it by hand under Advanced. See docs/ham-voice.md.	Voz de radioaficionados según el plan de bandas de la IARU de su región: banda lateral inferior por debajo de 10 MHz, superior por encima (60 m superior), FM para los segmentos de 10 m, 6 m, 2 m y 70 cm. Un clic sintoniza la frecuencia de llamada o central del segmento y ajusta el demodulador y el filtro. Los segmentos son los planes IARU; el plan de su país puede ser más estrecho. 30 m no tiene voz; 11 m es CB, no radioaficionado. La región sigue su localizador (Configuración de radioaficionado, posición del receptor o ubicación de la configuración); elíjala a mano en Avanzado. Vea docs/ham-voice.md.
+Advanced##hvadv	Avanzado##hvadv
+Region##hvreg	Región##hvreg
+Advanced##gwfmadv	Avanzado##gwfmadv
+Mono##gwfmmono	Mono##gwfmmono
+Zero beat	Cero de batido
+Auto quality	Calidad automática
+Noise: auto	Ruido: automático
+Noise: off	Ruido: desactivado
+Noise: gentle	Ruido: suave
+Noise: strong	Ruido: fuerte
+Enhanced treble	Agudos realzados
+Detector: auto	Detector: automático
+Synchronous	Síncrono
+Sync upper only	Sincronía solo superior
+Sync lower only	Sincronía solo inferior
+Use the 4.0 layout	Usar la disposición 4.0
+Auto from the band plan##gautom	Automático según el plan de bandas##gautom
+Auto from the band plan	Automático según el plan de bandas
+shortcuts	atajos
+Broadcast bands (AM)	Bandas de radiodifusión (AM)
+The demodulator and the filter: click to change them (also in the sidebar, and a right click on the VFO band)	El demodulador y el filtro: haga clic para cambiarlos (también en la barra lateral, y con clic derecho en la banda VFO)
+Band: a press tunes the last frequency you had there, with its demodulator (PageUp / PageDown)	Banda: una pulsación sintoniza la última frecuencia que tuvo allí, con su demodulador (AvPág / RePág)
+Record: click for the audio, Shift+click for the radio signal (IQ). R also records the audio.	Grabar: clic para el audio, Mayús+clic para la señal de radio (IQ). R también graba el audio.
+step	paso
+Tune to the stored A frequency (empty until stored). Shift-click stores the VFO frequency in A.	Sintoniza la frecuencia A guardada (vacía hasta guardarla). Mayús+clic guarda la frecuencia del VFO en A.
+Tune to the stored B frequency (empty until stored). Shift-click stores the VFO frequency in B.	Sintoniza la frecuencia B guardada (vacía hasta guardarla). Mayús+clic guarda la frecuencia del VFO en B.
+Swap	Intercambiar
+Exchange the A and B frequencies	Intercambia las frecuencias A y B
+AMSS	AMSS
+Add notch here	Añadir muesca aquí
+A narrow band-stop at the place you right-clicked, in front of the spectrum and the decoders. Edit its width or remove it in the Auto gain options (Notches).	Una banda eliminada estrecha en el punto donde hizo clic derecho, delante del espectro y de los decodificadores. Cambie su ancho o quítela en las opciones de Ganancia automática (Muescas).
+The notch list is full (8). Delete one in the Auto gain options (Notches).	La lista de muescas está llena (8). Borre una en las opciones de Ganancia automática (Muescas).
+Meshtastic channel link	Enlace de canal de Meshtastic
+Paste the link the Meshtastic app shares (Channels, Share, or the text of its QR code). It holds the channel keys, so it is hidden here.	Pegue el enlace que comparte la app Meshtastic (Canales, Compartir, o el texto de su código QR). Contiene las claves del canal, por eso aquí se oculta.
+Import##mturl	Importar##mturl
+Copy link##mturl	Copiar enlace##mturl
+Table size	Tamaño de tabla
+How many rows the lists keep before the oldest leave: standard is 100 packets, 150 nodes, 100 messages, 150 APRS stations, 200 LoRaWAN devices. Larger sizes use more memory and a little more CPU; Save results exports what is kept.	Cuántas filas guardan las listas antes de que salgan las más antiguas: lo estándar es 100 paquetes, 150 nodos, 100 mensajes, 150 estaciones APRS, 200 dispositivos LoRaWAN. Tamaños mayores usan más memoria y algo más de CPU; Guardar resultados exporta lo que se conserva.
+Export keys...##mkexp	Exportar claves...##mkexp
+Saves every key to a text file: one line each, protocol, channel name and key. Keep it safe, the keys are not encrypted.	Guarda todas las claves en un archivo de texto: una línea por cada una, protocolo, nombre del canal y clave. Guárdelo a buen recaudo; las claves no van cifradas.
+Import keys...##mkimp	Importar claves...##mkimp
+1 receive-only radio hidden	1 radio solo de recepción oculta
+%d receive-only radios hidden	%d radios solo de recepción ocultas
+hide##rxonly	ocultar##rxonly
+show##rxonly	mostrar##rxonly
+Key a rig's PTT while transmitting	Accionar el PTT del equipo al transmitir
+For an amplifier, transverter or sequencer behind the SDR: the rig's PTT (CAT, RTS, DTR or VOX, as set up for the rig in the Ham view) is keyed just before the RF starts and released right after it stops. If the rig does not answer, the transmission goes on and a note says so.	Para un amplificador, transverter o secuenciador tras el SDR: el PTT del equipo (CAT, RTS, DTR o VOX, según se configure en la vista Radioaficionado) se activa justo antes de que salga la RF y se suelta justo después de que cese. Si el equipo no responde, la transmisión sigue y un aviso lo indica.
+No Hamlib rig in the radio list: add one with Add Hamlib rig.	No hay equipo Hamlib en la lista de radios: añada uno con Añadir equipo Hamlib.
+Rig	Equipo
+PTT by %s (the rig's profile in the Ham view).	PTT por %s (el perfil del equipo en la vista Radioaficionado).
+Send to	Enviar a
+Dummy load (test, no RF)	Carga ficticia (prueba, sin RF)
+IQ file	Archivo IQ
+The signal goes to the transmit radio below. TRANSMIT needs ARM first.	La señal va a la radio de transmisión de abajo. TRANSMITIR necesita primero ARMAR.
+Runs the signal generator at the radio's sample rate into nothing: no radio is opened and nothing is sent. The preview, meters and log show what would go out.	Ejecuta el generador de señales a la tasa de muestreo de la radio hacia la nada: no se abre ninguna radio y no se envía nada. La vista previa, los medidores y el registro muestran lo que saldría.
+Writes the same IQ to a file instead (SigMF, WAV, raw ...): no radio is needed.	Escribe el mismo IQ en un archivo en su lugar (SigMF, WAV, sin procesar ...): no hace falta ninguna radio.
+Test scene settings (shared with the receiver's test signal)	Ajustes de la escena de prueba (compartidos con la señal de prueba del receptor)
+Noise, SNR and frequency offsets here are for the receiver's test signal: the transmitter always sends the clean signal.	El ruido, la SNR y los desplazamientos de frecuencia aquí son para la señal de prueba del receptor: el transmisor siempre envía la señal limpia.
+Other programs	Otros programas
+Calibration of this radio	Calibración de esta radio
+This radio's frequency correction, I/Q balance, carrier leak and measured output power. Saved per radio and applied to every transmission on it.	La corrección de frecuencia, el equilibrio I/Q, la fuga de portadora y la potencia de salida medida de esta radio. Se guarda por radio y se aplica a toda transmisión por ella.
+Quit OnAir?##exitask	¿Salir de OnAir?##exitask
+A recording is running: it ends when OnAir quits.	Hay una grabación en marcha: termina cuando OnAir se cierra.
+The receiver is running.	El receptor está en marcha.
+Quit OnAir?	¿Salir de OnAir?
+Settings > General > Confirm before quitting	Ajustes > General > Confirmar antes de salir
+Quit	Salir
+IQ recording stopped: the disk is almost full	Grabación IQ detenida: el disco está casi lleno
+button	botón
+checkbox	casilla
+edit	campo de edición
+checked	marcada
+not checked	no marcada
+expanded	desplegado
+collapsed	plegado
+unlabelled	sin etiqueta
+General	General
+Appearance	Apariencia
+Recording and files	Grabación y archivos
+Network and updates	Red y actualizaciones
+Privacy	Privacidad
+Streamer	Streamer
+Plug-ins and scripts	Complementos y scripts
+Keyboard and mouse	Teclado y ratón
+Notifications	Notificaciones
+Profiles	Perfiles
+The interface language. Same as the system follows the computer.	El idioma de la interfaz. Igual que el del sistema, que sigue el del equipo.
+Choose which modes the mode lists, picker and keys 1-9 show.	Elija qué modos muestran las listas de modos, el selector y las teclas 1-9.
+Start-up mode	Modo de inicio
+The mode OnAir opens with: the one you had last (default) or always the same one.	El modo con el que se abre OnAir: el último que usó (predeterminado) o siempre el mismo.
+Open in	Abrir en
+The screen OnAir opens with: the mode of the last run (default), Listen (General), or the decoder (the mode of the last run, never General). A new profile opens in Listen (General) on the FM band.	La pantalla con la que se abre OnAir: el modo de la última sesión (predeterminado), Escuchar (General) o el decodificador (el modo de la última sesión, nunca General). Un perfil nuevo abre en Escuchar (General) en la banda FM.
+The mode of the last run|Listen (General)|The decoder	El modo de la última sesión|Escuchar (General)|El decodificador
+Start-up frequency	Frecuencia de inicio
+The frequency OnAir starts on: the last one (default) or a fixed frequency below.	La frecuencia con la que empieza OnAir: la última (predeterminado) o una frecuencia fija más abajo.
+The last frequency|A fixed frequency	La última frecuencia|Una frecuencia fija
+Fixed start-up frequency (MHz)	Frecuencia de inicio fija (MHz)
+Used when Start-up frequency is A fixed frequency.	Se usa cuando Frecuencia de inicio es Una frecuencia fija.
+Start the receiver when OnAir starts	Iniciar el receptor al arrancar OnAir
+Opens the radio you used last and starts receiving at once. Off (default): press Start.	Abre la radio que usó por última vez y empieza a recibir de inmediato. Desactivado (predeterminado): pulse Iniciar.
+After a crash, restore the last session	Tras un fallo, restaurar la última sesión
+When OnAir did not end normally: ask (default), restore it at once, or never offer it.	Cuando OnAir no terminó normalmente: preguntar (predeterminado), restaurarla de inmediato o no ofrecerla nunca.
+Ask|Always restore|Never offer	Preguntar|Restaurar siempre|No ofrecer nunca
+Keep the frequency when changing mode	Mantener la frecuencia al cambiar de modo
+Changing mode keeps the frequency the radio is on instead of jumping to the new mode's default (the Mode Browser has the same checkbox; Shift-click does it once).	Cambiar de modo mantiene la frecuencia en que está la radio en lugar de saltar a la predeterminada del nuevo modo (el Explorador de modos tiene la misma casilla; Mayús+clic lo hace una vez).
+Confirm before quitting	Confirmar antes de salir
+Ask before the window closes: never (default), only while the radio receives or records, or always.	Pregunta antes de cerrar la ventana: nunca (predeterminado), solo mientras la radio recibe o graba, o siempre.
+Never|While receiving or recording|Always	Nunca|Mientras recibe o graba|Siempre
+Rich Presence: tell Discord which mode you listen to. Off until you turn it on.	Presencia enriquecida: indique a Discord qué modo escucha. Desactivado hasta que lo active.
+Show the frequency in Discord	Mostrar la frecuencia en Discord
+Include the tuned frequency in the Discord status.	Incluir la frecuencia sintonizada en el estado de Discord.
+Colour palette	Paleta de colores
+Terminal, Instrument, Mono, Dev A (graphite) or Dev B (terminal green).	Terminal, Instrumento, Mono, Dev A (grafito) o Dev B (verde terminal).
+Simple layout	Disposición sencilla
+Fewer menus: Listen, Decode, Record, Settings and Help, larger buttons, everything else under More. Off by default; nothing else changes.	Menos menús: Escuchar, Decodificar, Grabar, Ajustes y Ayuda, botones más grandes, todo lo demás bajo Más. Desactivado por defecto; nada más cambia.
+Speak the interface (screen reader)	Leer la interfaz (lector de pantalla)
+OnAir says the item you reach with the Tab and arrow keys, the mode and the frequency out loud through the system voice (Windows speech, VoiceOver voice on macOS, speech-dispatcher on Linux). Works together with the keyboard: Tab, the arrow keys, Space and Enter. Off by default.	OnAir dice en voz alta el elemento al que llega con las teclas Tab y flechas, el modo y la frecuencia, con la voz del sistema (voz de Windows, voz de VoiceOver en macOS, speech-dispatcher en Linux). Funciona junto con el teclado: Tab, flechas, Espacio e Intro. Desactivado por defecto.
+Reduce motion	Reducir movimiento
+Indicators that pulse (the transmit lamp, the direction finder, the guided tour) stay steady instead.	Los indicadores que pulsan (la luz de transmisión, el radiogoniómetro, el recorrido guiado) se quedan fijos.
+Light or high contrast	Claro o alto contraste
+Dark (default), light, or black/white/yellow high contrast.	Oscuro (predeterminado), claro, o alto contraste en blanco, negro y amarillo.
+Replace the accent colour of the interface.	Cambia el color de acento de la interfaz.
+Layout of the interface	Disposición de la interfaz
+Sidebar (default), Scope, Tiles, Faceplate and the Scope variants, Panel.	Barra lateral (predeterminado), Escala, Mosaicos, Placa frontal y sus variantes de Escala, Panel.
+Level, gain and S-meter bars: Bars (default) or Analogue dials, small moving-coil meters with a needle, a peak marker and coloured zones.	Barras de nivel, ganancia y S-metro: Barras (predeterminado) o Diales analógicos, pequeños medidores de bobina móvil con aguja, marcador de pico y zonas de color.
+Bars|Analogue dials	Barras|Diales analógicos
+Unified layout	Disposición unificada
+Spectrum and waterfall stay above the decoded views instead of separate tabs.	El espectro y la cascada se quedan sobre las vistas decodificadas en lugar de en pestañas separadas.
+RX / TX / Ham / Scan buttons size	Tamaño de los botones RX, TX, Ham y Escaneo
+Size of the big RX, TX, Ham and Scan buttons at the top. 1 is the default; smaller leaves more room.	Tamaño de los botones grandes RX, TX, Ham y Escaneo de arriba. 1 es el predeterminado; más pequeño deja más espacio.
+Scale of all text and controls (also Ctrl+ and Ctrl-).	Escala de todo el texto y los controles (también Ctrl+ y Ctrl-).
+Font look	Aspecto de la fuente
+Clean (default), Current or Compact.	Limpio (predeterminado), Actual o Compacto.
+Back to the new interface, Sidebar layout, no touch mode, no docking. Also Ctrl+Shift+M and View > Restore the default view.	Vuelve a la nueva interfaz, disposición de barra lateral, sin modo táctil, sin acoplamiento. También Ctrl+Mayús+M y Vista > Restaurar la vista predeterminada.
+Big buttons, an on-screen keypad and a full-screen mode picker for tablets.	Botones grandes, teclado en pantalla y selector de modo a pantalla completa para tabletas.
+Touch control size	Tamaño de los controles táctiles
+Height and padding of the touch interface's buttons, top bar and dock. Smaller leaves more room for the panels on small screens.	Altura y margen de los botones de la interfaz táctil, la barra superior y el dock. Más pequeño deja más espacio a los paneles en pantallas pequeñas.
+Small|Compact|Default|Large|Extra large	Pequeño|Compacto|Predeterminado|Grande|Muy grande
+Touch text size	Tamaño del texto táctil
+Extra text scale of the touch interface.	Escala de texto adicional de la interfaz táctil.
+Time display	Visualización de la hora
+Show times in UTC or in this computer's local time, with or without the zone label.	Muestra las horas en UTC o en la hora local de este equipo, con o sin la etiqueta de zona.
+Aircraft units	Unidades de aeronaves
+ADS-B, Mode A/C and HFDL: aviation units (knots, feet, nautical miles) or metric (km/h or m/s, metres, km). Only what is shown and exported changes; the feeds stay in aviation units.	ADS-B, Modo A/C y HFDL: unidades aeronáuticas (nudos, pies, millas náuticas) o métricas (km/h o m/s, metros, km). Solo cambia lo que se muestra y exporta; las fuentes siguen en unidades aeronáuticas.
+Aviation (kt, ft, nm)|Metric	Aeronáutica (kt, ft, nm)|Métrico
+Metric speed	Velocidad métrica
+km/h or m/s, when the aircraft units are metric.	km/h o m/s, cuando las unidades de aeronaves son métricas.
+Previews of the looks	Vistas previas de los aspectos
+Hover a colour palette, layout, font look, text size or waterfall colour map (in Settings and the View menu) to see a small picture of the interface with it. Nothing changes until you pick one.	Pase el ratón sobre una paleta de colores, una disposición, un aspecto de fuente, un tamaño de texto o un mapa de colores de la cascada (en Ajustes y en el menú Vista) para ver una pequeña imagen de la interfaz con él. Nada cambia hasta que elija uno.
+Mouse wheel action	Acción de la rueda del ratón
+Without modifiers, choose whether the wheel tunes by the step on the VFO band and zooms elsewhere, always tunes, or always zooms. Ctrl and Shift retain their usual zoom actions.	Sin modificadores, elija si la rueda sintoniza por el paso en la banda VFO y hace zoom en lo demás, siempre sintoniza o siempre hace zoom. Ctrl y Mayús conservan sus acciones de zoom habituales.
+tune on VFO band else zoom|tune only|zoom only	sintonizar en la banda VFO si no zoom|solo sintonizar|solo zoom
+Waterfall colours	Colores de la cascada
+The colour map of the waterfall.	El mapa de colores de la cascada.
+Waterfall range follows the noise floor	El rango de la cascada sigue al ruido de fondo
+The intensity range tracks the noise so weak signals show.	El rango de intensidad sigue al ruido para que se vean las señales débiles.
+Waterfall contrast curve	Curva de contraste de la cascada
+Below 1 lifts weak signals.	Por debajo de 1 realza las señales débiles.
+Waterfall colour intensity	Intensidad de color de la cascada
+How vivid the waterfall colours are, apart from the level range: 0 is grey, 1 the map as it is, 2 twice as saturated.	Cuán vivos son los colores de la cascada, aparte del rango de niveles: 0 es gris, 1 el mapa tal cual, 2 el doble de saturado.
+Waterfall brightness	Brillo de la cascada
+Shifts every level.	Desplaza todos los niveles.
+Waterfall contrast	Contraste de la cascada
+Stretches the levels.	Estira los niveles.
+Clock time on the waterfall	Hora de reloj en la cascada
+Label rows with the clock time instead of seconds ago.	Etiqueta las filas con la hora de reloj en lugar de los segundos transcurridos.
+Average slow rows	Promediar filas lentas
+A slow waterfall shows the average of the frames in between, not the highest level.	Una cascada lenta muestra el promedio de los cuadros intermedios, no el nivel más alto.
+Waterfall time smoothing (seconds)	Suavizado temporal de la cascada (segundos)
+Averages each waterfall row with the rows before it. 0 (default) shows every spectrum frame as it is, with no smoothing in time; higher values smooth the noise but smear short bursts over several rows.	Promedia cada fila de la cascada con las anteriores. 0 (predeterminado) muestra cada cuadro del espectro tal cual, sin suavizado en el tiempo; valores mayores suavizan el ruido pero difuminan las ráfagas cortas en varias filas.
+Waterfall noise reduction	Reducción de ruido de la cascada
+A 2D smoothing of the waterfall.	Un suavizado 2D de la cascada.
+Spectrum range follows the noise floor	El rango del espectro sigue al ruido de fondo
+The dB range of the spectrum follows the view.	El rango en dB del espectro sigue a la vista.
+Levels in dB per Hz	Niveles en dB por Hz
+The noise floor stays put when the FFT size changes. Off: dB per bin.	El ruido de fondo se mantiene fijo al cambiar el tamaño de la FFT. Desactivado: dB por casilla.
+Show dBm instead of dBFS	Mostrar dBm en lugar de dBFS
+Levels as dBm where the radio is calibrated.	Niveles en dBm donde la radio está calibrada.
+Fill under the spectrum line	Rellenar bajo la línea del espectro
+Colour the area under the spectrum line.	Colorea el área bajo la línea del espectro.
+Show the grid lines behind the spectrum.	Mostrar las líneas de cuadrícula detrás del espectro.
+Mark the strongest peaks on the spectrum.	Marcar los picos más fuertes en el espectro.
+Level readout at the cursor	Lectura de nivel en el cursor
+Show the level and frequency under the mouse pointer.	Muestra el nivel y la frecuencia bajo el puntero del ratón.
+Spectrum line thickness	Grosor de la línea del espectro
+How thick the spectrum line is drawn.	Grosor con que se dibuja la línea del espectro.
+Spectrum averaging (seconds)	Promedio del espectro (segundos)
+Time constant of the averaged trace. 0 shows the raw frames.	Constante de tiempo de la traza promediada. 0 muestra los cuadros sin procesar.
+Max-hold fall (dB per second)	Caída del máximo mantenido (dB por segundo)
+How fast the max-hold line falls. 0 keeps it until reset.	Velocidad con que cae la línea de máximo mantenido. 0 la mantiene hasta restablecerla.
+Bins of the spectrum. Automatic picks 8192 to 32768 from the sample rate; more bins show finer detail and cost more CPU.	Casillas del espectro. Automático elige de 8192 a 32768 según la tasa de muestreo; más casillas muestran más detalle y cuestan más CPU.
+Automatic|4096|8192|16384|32768|65536|131072|262144	Automático|4096|8192|16384|32768|65536|131072|262144
+Waterfall speed	Velocidad de la cascada
+Rows per second. Every frame (default) is about 30; slower rows each keep the highest level of the frames in between.	Filas por segundo. Cada cuadro (predeterminado) son unas 30; las filas más lentas guardan cada una el nivel más alto de los cuadros intermedios.
+Every frame|60 rows/s|10 rows/s|5 rows/s|2 rows/s|1 row/s|1 row per 10 s|1 row per minute	Cada cuadro|60 filas/s|10 filas/s|5 filas/s|2 filas/s|1 fila/s|1 fila cada 10 s|1 fila por minuto
+Max-hold line	Línea de máximo mantenido
+A second line that keeps the highest level, falling at the rate above.	Una segunda línea que guarda el nivel más alto, cayendo a la velocidad indicada.
+Min-hold line	Línea de mínimo mantenido
+A line under the signals at the lowest level (the noise floor).	Una línea bajo las señales al nivel más bajo (el ruido de fondo).
+A line at the noise floor with its level.	Una línea en el ruido de fondo con su nivel.
+Station names on the spectrum	Nombres de estaciones en el espectro
+Names from the band plan, the frequency database, FM, DAB, DVB and the memories on the spectrum and the waterfall.	Nombres del plan de bandas, la base de frecuencias, FM, DAB, DVB y las memorias en el espectro y la cascada.
+Spectrum line colour	Color de la línea del espectro
+The colour of the spectrum line. The colour-blind safe ones read for everybody.	El color de la línea del espectro. Los aptos para daltónicos se leen para todos.
+Soft white|Amber|Green|Cyan|Yellow|Orange (CB safe)|Sky blue (CB safe)|Pink|Light blue|Pale cyan|Pale steel	Blanco suave|Ámbar|Verde|Cian|Amarillo|Naranja (apto para daltónicos)|Azul cielo (apto para daltónicos)|Rosa|Azul claro|Cian pálido|Acero pálido
+Max-hold line colour	Color de la línea de máximo mantenido
+The usual grey, or one of the line colours.	El gris habitual, o uno de los colores de línea.
+Grey (default)|Soft white|Amber|Green|Cyan|Yellow|Orange (CB safe)|Sky blue (CB safe)|Pink|Light blue|Pale cyan|Pale steel	Gris (predeterminado)|Blanco suave|Ámbar|Verde|Cian|Amarillo|Naranja (apto para daltónicos)|Azul cielo (apto para daltónicos)|Rosa|Azul claro|Cian pálido|Acero pálido
+Smooth the spectrum line	Suavizar la línea del espectro
+Mild smoothing passes over the line; As the look keeps the look's own choice.	Pasadas suaves de suavizado sobre la línea; Como el aspecto mantiene la elección propia del aspecto.
+As the look|Off|1|2|3|4	Como el aspecto|Desactivado|1|2|3|4
+Frequency scale	Escala de frecuencias
+Frequencies, or offsets from the tuned frequency.	Frecuencias, o desplazamientos desde la frecuencia sintonizada.
+As the look|Frequencies|Offsets from the tuned frequency	Como el aspecto|Frecuencias|Desplazamientos desde la frecuencia sintonizada
+Scale text size	Tamaño del texto de la escala
+Size of the scale numbers, times the look's own.	Tamaño de los números de la escala, multiplicado por el del aspecto.
+The wheel zoom eases in over a few frames. Off: it jumps.	El zoom de la rueda entra suavemente en unos cuadros. Desactivado: salta.
+Waterfall floor below the noise (dB)	Suelo de la cascada bajo el ruido (dB)
+With the range following the noise floor: how far under the noise the darkest colour sits.	Con el rango siguiendo al ruido de fondo: cuánto queda bajo el ruido el color más oscuro.
+Waterfall range (dB)	Rango de la cascada (dB)
+With the range following the noise floor: from the darkest to the brightest colour.	Con el rango siguiendo al ruido de fondo: del color más oscuro al más claro.
+Default range: bottom (dB)	Rango predeterminado: inferior (dB)
+Where the spectrum's scale starts after Reset and the range key (Ctrl+Home by default).	Dónde empieza la escala del espectro tras Restablecer y la tecla de rango (Ctrl+Inicio por defecto).
+Default range: top (dB)	Rango predeterminado: superior (dB)
+Where the spectrum's scale ends after Reset and the range key.	Dónde termina la escala del espectro tras Restablecer y la tecla de rango.
+Range keys step (dB)	Paso de las teclas de rango (dB)
+How far the range keys (Ctrl+Up and Ctrl+Down by default) move the scale.	Cuánto mueven la escala las teclas de rango (Ctrl+Arriba y Ctrl+Abajo por defecto).
+Spectrum click	Clic en el espectro
+Retune the radio or only move the decode offset (sticky LO).	Sintonizar la radio o solo mover el desplazamiento de decodificación (LO fijo).
+Click centres the radio	El clic centra la radio
+A click on the spectrum puts the radio centre there.	Un clic en el espectro pone allí el centro de la radio.
+Tune: press on the spectrum or waterfall to tune there and drag to keep tuning, Shift or Ctrl for fine steps; drag the frequency scale, right- or middle-drag, or the wheel over the scale to pan. Pan: a drag moves the view and a click tunes (the old OnAir).	Sintonizar: pulse en el espectro o la cascada para sintonizar allí y arrastre para seguir sintonizando; Mayús o Ctrl para pasos finos; arrastre la escala de frecuencias, arrastre con botón derecho o central, o la rueda sobre la escala para desplazar. Desplazar: un arrastre mueve la vista y un clic sintoniza (el OnAir antiguo).
+Dragging the band moves the tuned frequency	Arrastrar la banda mueve la frecuencia sintonizada
+When you drag the view past the edge of the band, the tuned frequency moves with the radio. Off: only the radio centre moves.	Cuando arrastra la vista más allá del borde de la banda, la frecuencia sintonizada se mueve con la radio. Desactivado: solo se mueve el centro de la radio.
+Click snaps to a multiple of (Hz)	El clic ajusta a un múltiplo de (Hz)
+0 uses the mode's own step.	0 usa el paso propio del modo.
+Measure the channel width by itself	Medir el ancho del canal por sí solo
+The engine measures the width and switches (DVB).	El motor mide el ancho y cambia (DVB).
+Automatic gain	Ganancia automática
+The radio's gain is set by itself (Auto in the gain control); off: the gains you set.	La ganancia de la radio se ajusta sola (Auto en el control de ganancia); desactivado: las ganancias que usted fije.
+Remove the DC spike	Quitar el pico de CC
+Takes the centre spike of the radio out of the samples.	Quita de las muestras el pico central de la radio.
+Correct IQ imbalance	Corregir el desequilibrio I/Q
+Removes the mirror image a radio's IQ imbalance makes.	Elimina la imagen espejo que causa el desequilibrio I/Q de una radio.
+Tune off-centre by itself	Sintonizar fuera del centro por sí solo
+Keeps the wanted signal away from the radio's centre spike.	Mantiene la señal deseada lejos del pico central de la radio.
+Notch fixed spurs	Muescas de espurios fijos
+Finds carriers that never move (the radio's own) and removes them.	Encuentra las portadoras que nunca se mueven (las de la propia radio) y las elimina.
+Cuts short pulses (ignition, power lines).	Corta pulsos breves (encendido, líneas eléctricas).
+Noise blanker threshold	Umbral del supresor de impulsos
+Times the mean level that counts as a pulse. Lower cuts more.	Multiplica el nivel medio que cuenta como pulso. Un valor menor corta más.
+Noise blanker width (us)	Ancho del supresor de impulsos (us)
+How long each cut is.	Cuánto dura cada corte.
+Video pop-out stays on top	El vídeo en ventana flotante se mantiene encima
+The pop-out video window stays above other windows.	La ventana flotante de vídeo se queda sobre las demás ventanas.
+Show subtitles	Mostrar subtítulos
+Subtitles of the video modes, when the station sends them.	Subtítulos de los modos de vídeo, cuando la emisora los envía.
+TV sound speakers	Altavoces del sonido de TV
+Automatic plays 5.1 or 7.1 TV sound (Dolby Digital, Dolby Digital Plus, the bed of Dolby Atmos) on as many speakers as the output device has, and mixes it to stereo otherwise. Or always stereo, stereo with Dolby Surround (Lt/Rt) matrix for a surround decoder, 5.1 or 7.1.	Automático reproduce el sonido de TV 5.1 o 7.1 (Dolby Digital, Dolby Digital Plus, la base de Dolby Atmos) en tantos altavoces como tenga el dispositivo de salida, y lo mezcla a estéreo si no. O siempre estéreo, estéreo con matriz Dolby Surround (Lt/Rt) para un decodificador envolvente, 5.1 o 7.1.
+Automatic (the device's speakers)|Stereo|Stereo, Dolby Surround (Lt/Rt)|5.1|7.1	Automático (los altavoces del dispositivo)|Estéreo|Estéreo, Dolby Surround (Lt/Rt)|5.1|7.1
+Pass Dolby audio through to my receiver (bitstream, experimental)	Enviar el audio Dolby a mi receptor (flujo de bits, experimental)
+Sends Dolby Digital and Dolby Digital Plus (with its Dolby Atmos) untouched over HDMI or optical to an AV receiver or soundbar, which decodes it: OnAir decodes nothing. Works only with devices that accept a bitstream; a laptop's own speakers cannot take it. Not tested on real hardware yet. The volume is then set on the receiver.	Envía Dolby Digital y Dolby Digital Plus (con su Dolby Atmos) sin tocar por HDMI u óptico a un receptor AV o barra de sonido, que lo decodifica: OnAir no decodifica nada. Funciona solo con dispositivos que acepten flujo de bits; los altavoces de un portátil no pueden. Aún no probado en hardware real. El volumen se fija entonces en el receptor.
+Output device	Dispositivo de salida
+The sound output for every mode that has not picked its own in its Audio pop-up. Default: the system's.	La salida de sonido de cada modo que no haya elegido la suya en su ventana de Audio. Predeterminado: el del sistema.
+Audio AGC for new modes	AGC de audio para modos nuevos
+The audio level control a mode starts with the first time you use it. Each mode keeps its own after that.	El control de nivel de audio con el que empieza un modo la primera vez que lo usa. Después cada modo guarda el suyo.
+Off|Fast|Slow	Desactivado|Rápido|Lento
+Squelch for new modes	Silenciador para modos nuevos
+The squelch a mode starts with the first time you use it: off, by level, or by speech-to-noise.	El silenciador con el que empieza un modo la primera vez que lo usa: desactivado, por nivel o por relación voz-ruido.
+Off|Level|Speech to noise	Desactivado|Nivel|Voz a ruido
+Squelch opens at (dB)	El silenciador abre a (dB)
+Level squelch: dBFS. Speech to noise: dB.	Silenciador por nivel: dBFS. Voz a ruido: dB.
+FM bass (dB)	Graves de FM (dB)
+Tone control of FM broadcast.	Control de tono de la radiodifusión FM.
+FM treble (dB)	Agudos de FM (dB)
+FM warm sound	Sonido cálido de FM
+A gentle -3 dB above 6 kHz.	Un suave -3 dB por encima de 6 kHz.
+FM audio bandwidth	Ancho de banda de audio FM
+Full is 15 kHz; narrower is quieter on a weak station.	Completo es 15 kHz; más estrecho suena más bajo en una emisora débil.
+Full (15 kHz)|12 kHz|8 kHz|5 kHz	Completo (15 kHz)|12 kHz|8 kHz|5 kHz
+Hide short drop-outs	Ocultar cortes breves
+Fills short gaps in TV and DAB sound instead of a click.	Rellena los huecos cortos del sonido de TV y DAB en lugar de un chasquido.
+Loudness boost (dB)	Refuerzo de sonoridad (dB)
+Extra gain after the volume slider, with a soft limiter against clipping. Raise it when the sound is too quiet even at full volume; 0 is the old level.	Ganancia extra tras el control de volumen, con un limitador suave contra la distorsión. Súbala cuando el sonido sea demasiado bajo incluso al volumen máximo; 0 es el nivel anterior.
+Sound card rate (Hz)	Tasa de la tarjeta de sonido (Hz)
+The sample rate of the sound card input and output.	La tasa de muestreo de la entrada y salida de la tarjeta de sonido.
+Passthrough output	Salida de paso
+The output that goes to the receiver. Empty: the TV sound's output. Linux: an ALSA device such as hdmi:CARD=0,DEV=0 (the receiver's HDMI port).	La salida que va al receptor. Vacío: la salida del sonido de TV. Linux: un dispositivo ALSA como hdmi:CARD=0,DEV=0 (el puerto HDMI del receptor).
+IQ recording format	Formato de grabación IQ
+8-bit (small), float (exact) or X-Midas BLUE .tmp with float samples.	8 bits (pequeño), float (exacto) o X-Midas BLUE .tmp con muestras float.
+Recordings folder	Carpeta de grabaciones
+Where recordings (IQ, audio, images, logs) are saved. Choose your own folder; default is inside the data folder.	Dónde se guardan las grabaciones (IQ, audio, imágenes, registros). Elija su propia carpeta; por defecto está dentro de la carpeta de datos.
+Data folder	Carpeta de datos
+Where recordings, layouts and settings live.	Dónde están las grabaciones, disposiciones y ajustes.
+IQ file name	Nombre del archivo IQ
+Tokens: {mode} {freq} (MHz) {khz} {rate} (Msps) {date} {time} {utcdate} {utctime}. Empty: onair_{mode}_{freq}MHz_{rate}Msps_{date}-{time}. Keep {freq}MHz and {rate}Msps so OnAir can read the file back.	Campos: {mode} {freq} (MHz) {khz} {rate} (Msps) {date} {time} {utcdate} {utctime}. Vacío: onair_{mode}_{freq}MHz_{rate}Msps_{date}-{time}. Conserve {freq}MHz y {rate}Msps para que OnAir pueda leer el archivo después.
+Split IQ recordings every (MB)	Dividir las grabaciones IQ cada (MB)
+Starts a new file when one reaches this size. 0: one file.	Empieza un archivo nuevo cuando uno llega a este tamaño. 0: un solo archivo.
+Stop recording below free space (MB)	Parar la grabación bajo espacio libre (MB)
+An IQ recording stops when the disk has less than this left. 0: only when it is full.	Una grabación IQ se detiene cuando el disco tiene menos de esto libre. 0: solo cuando está lleno.
+SigMF metadata beside IQ files	Metadatos SigMF junto a los archivos IQ
+A .sigmf-meta file with the frequency, rate and mode next to each recording.	Un archivo .sigmf-meta con la frecuencia, la tasa y el modo junto a cada grabación.
+Audio recording format	Formato de grabación de audio
+WAV, FLAC or MP3 (MP3 needs the LAME library).	WAV, FLAC o MP3 (MP3 necesita la biblioteca LAME).
+Record audio only while there is sound	Grabar audio solo mientras hay sonido
+Leaves the silence out.	Deja fuera el silencio.
+One audio file per transmission	Un archivo de audio por transmisión
+A new file each time the sound starts again.	Un archivo nuevo cada vez que el sonido vuelve a empezar.
+Keep recording audio across retunes	Seguir grabando audio al cambiar de sintonía
+Off: a retune ends the file.	Desactivado: un cambio de sintonía termina el archivo.
+FM: force mono	FM: forzar mono
+A weak station is quieter in mono.	Una emisora débil suena más baja en mono.
+FM stereo	Estéreo FM
+Auto, mono, or stereo whenever a pilot is there.	Automático, mono, o estéreo siempre que haya piloto.
+FM de-emphasis	Desénfasis de FM
+50 us (Europe, most of the world) or 75 us (Americas); Off for a flat response.	50 us (Europa, la mayor parte del mundo) o 75 us (América); Desactivado para una respuesta plana.
+RDS meanings	Significados RDS
+Auto picks RBDS for odd tenths of a MHz; or force RDS (Europe) or RBDS (US).	Automático elige RBDS para décimas impares de MHz; o fuerce RDS (Europa) o RBDS (EE. UU.).
+FM squelch (dB SNR)	Silenciador FM (dB SNR)
+0 is off.	0 es desactivado.
+Default|1 min|5 min|30 min|1 h|6 h|24 h|Never|Custom	Predeterminado|1 min|5 min|30 min|1 h|6 h|24 h|Nunca|Personalizado
+Teletext start page	Página inicial de teletexto
+The page the teletext view opens on.	La página en la que se abre la vista de teletexto.
+Preferred TV language	Idioma de TV preferido
+Language code for audio and subtitle choice, e.g. eng.	Código de idioma para elegir audio y subtítulos, por ejemplo eng.
+TV pause buffer (MB)	Búfer de pausa de TV (MB)
+How much of the TV service is kept so Pause can go on later.	Cuánto del servicio de TV se guarda para que Pausa pueda continuar después.
+Station latitude	Latitud de la estación
+Degrees, north positive. Used by the maps, passes, ADS-B and distances.	Grados, norte positivo. Lo usan los mapas, pasadas, ADS-B y distancias.
+Station longitude	Longitud de la estación
+Degrees, east positive.	Grados, este positivo.
+Station locator	Localizador de la estación
+The Maidenhead locator of the position above. Type a locator or coordinates here and the latitude and longitude follow. The FT8, WSPR, PSK Reporter and Winlink locators use it unless you choose another there.	El localizador Maidenhead de la posición de arriba. Escriba aquí un localizador o coordenadas y la latitud y la longitud se ajustan. Los localizadores de FT8, WSPR, PSK Reporter y Winlink lo usan salvo que elija otro allí.
+Station height (m)	Altura de la estación (m)
+Height of the antenna above sea level in metres. Used by the pass planner's look angles and Doppler.	Altura de la antena sobre el nivel del mar, en metros. Lo usan los ángulos de elevación y el Doppler del planificador de pasadas.
+Station name	Nombre de la estación
+A name for this place (e.g. Home, Field day). Shown in exports; every screen uses the same one.	Un nombre para este lugar (por ejemplo Casa, Día de campo). Aparece en las exportaciones; todas las pantallas usan el mismo.
+Show my location on maps	Mostrar mi ubicación en los mapas
+A marker at the station position on every map, and the distance and bearing from it to the pointer and to the selected object. Nothing is drawn until a position is set.	Un marcador en la posición de la estación en cada mapa, y la distancia y el rumbo desde él hasta el puntero y hasta el objeto seleccionado. No se dibuja nada hasta fijar una posición.
+Range rings around my location	Anillos de alcance alrededor de mi ubicación
+Circles around the marker at the distances below.	Círculos alrededor del marcador a las distancias de abajo.
+Range ring distances	Distancias de los anillos de alcance
+Comma separated, in the distance unit of Settings > Units (nm or km), up to 8, e.g. 50,100,200.	Separadas por comas, en la unidad de distancia de Ajustes > Unidades (nm o km), hasta 8, por ejemplo 50,100,200.
+Keys, mouse buttons and wheel	Teclas, botones del ratón y rueda
+Every action with its keys: Set records a key, Clear removes it, Default puts it back. Conflicts are marked; import and export the whole set.	Cada acción con sus teclas: Definir graba una tecla, Borrar la quita, Predeterminado la devuelve. Los conflictos se marcan; importe y exporte el conjunto completo.
+Mouse wheel changes sliders	La rueda del ratón cambia los controles deslizantes
+On (default): the wheel over a slider changes its value. Off: the wheel scrolls the panel instead, and sliders change only by dragging, clicking or the keyboard.	Activado (predeterminado): la rueda sobre un control deslizante cambia su valor. Desactivado: la rueda desplaza el panel, y los deslizantes cambian solo arrastrando, con clic o con el teclado.
+System notifications	Notificaciones del sistema
+Alerts (watch lists, automations, pass reminders) also go to the system's notification centre.	Las alertas (listas de vigilancia, automatizaciones, recordatorios de pasadas) también van al centro de notificaciones del sistema.
+Banner in OnAir	Aviso en OnAir
+Alerts show a banner at the top of the OnAir window.	Las alertas muestran un aviso en la parte superior de la ventana de OnAir.
+Banner time (seconds)	Tiempo del aviso (segundos)
+How long the banner stays.	Cuánto tiempo permanece el aviso.
+Alert sounds	Sonidos de alerta
+Alerts that play a sound play it. Off: silent.	Las alertas que reproducen un sonido lo reproducen. Desactivado: silencio.
+Quiet hours	Horas silenciosas
+No system notifications and no alert sounds between the two times below (the banner still shows).	Sin notificaciones del sistema ni sonidos de alerta entre las dos horas de abajo (el aviso sigue mostrándose).
+Quiet from (minutes after midnight)	Silencio desde (minutos después de medianoche)
+e.g. 1320 is 22:00. Local time.	Por ejemplo 1320 son las 22:00. Hora local.
+Quiet until (minutes after midnight)	Silencio hasta (minutos después de medianoche)
+e.g. 420 is 07:00. Local time.	Por ejemplo 420 son las 07:00. Hora local.
+Look for a new official version when the app starts.	Buscar una nueva versión oficial al arrancar la app.
+Offer test versions too. Off: stable only.	Ofrecer también versiones de prueba. Desactivado: solo estables.
+Download updates by itself	Descargar las actualizaciones por sí solo
+Download and install when a new version is found.	Descarga e instala cuando se encuentra una versión nueva.
+Automatic uses GitHub; or GitHub only; or a mirror only.	Automático usa GitHub; o solo GitHub; o solo un espejo.
+If GitHub cannot be reached, try the mirror address below for the update check.	Si no se puede contactar con GitHub, pruebe la dirección del espejo de abajo para buscar actualizaciones.
+Mirror address	Dirección del espejo
+https://host/{url} or a base address. The mirror sees that you check for updates.	https://host/{url} o una dirección base. El espejo ve que busca actualizaciones.
+UDP output host	Host de salida UDP
+Where the transport stream output sends its packets.	Adónde envía sus paquetes la salida del flujo de transporte.
+UDP output port	Puerto de salida UDP
+The UDP port that the transport stream is sent to.	El puerto UDP al que se envía el flujo de transporte.
+UDP output as RTP	Salida UDP como RTP
+Wrap the transport stream in RTP packets. Off: plain UDP.	Envuelve el flujo de transporte en paquetes RTP. Desactivado: UDP simple.
+Map tile server	Servidor de teselas del mapa
+Address of the map tiles with {z} {x} {y}. Empty: OpenStreetMap (https://tile.openstreetmap.org/{z}/{x}/{y}.png). Tiles of another server are cached apart. The server sees which map area you look at.	Dirección de las teselas del mapa con {z} {x} {y}. Vacío: OpenStreetMap (https://tile.openstreetmap.org/{z}/{x}/{y}.png). Las teselas de otro servidor se guardan aparte. El servidor ve qué zona del mapa mira.
+Map colours	Colores del mapa
+The background (sea) colour, grid, outline, text and tile tint of every map, with presets and a reset. The default look is unchanged until you pick a colour.	El color de fondo (mar), la cuadrícula, el contorno, el texto y el tinte de las teselas de cada mapa, con preajustes y restablecimiento. El aspecto predeterminado no cambia hasta que elija un color.
+Map tile cache size (MB)	Tamaño de la caché de teselas (MB)
+When the tiles take more room, the ones used longest ago are deleted.	Cuando las teselas ocupan más espacio, se borran las usadas hace más tiempo.
+Map badges	Insignias del mapa
+Sign in with GitHub and earn badges for what you share to the live map (Server > Badges). Off until you sign in and turn on Earn badges; your profile and the leaderboard are on map.on-air.dev.	Inicie sesión con GitHub y gane insignias por lo que comparta en el mapa en vivo (Servidor > Insignias). Desactivado hasta que inicie sesión y active Ganar insignias; su perfil y la clasificación están en map.on-air.dev.
+Keep map tiles between runs	Mantener las teselas del mapa entre sesiones
+Off: the tiles of a session are deleted when OnAir ends.	Desactivado: las teselas de una sesión se borran al terminar OnAir.
+Streamer mode	Modo streamer
+Keeps private details off the screen while you stream or share it. The switches below say which. Also File > Streamer mode; a notice stays in the status line while it is on.	Mantiene los datos privados fuera de la pantalla mientras transmite o comparte. Los interruptores de abajo indican cuáles. También Archivo > Modo streamer; mientras esté activo, un aviso queda en la barra de estado.
+Hide my location	Ocultar mi ubicación
+The station position, locator, name and height are not shown; maps, markers, range rings, distance and bearing from home and the region guess treat the position as not set. The stored position is not changed.	No se muestran la posición de la estación, el localizador, el nombre ni la altura; los mapas, marcadores, anillos de alcance, distancia y rumbo desde casa, y la estimación de región tratan la posición como no fijada. La posición guardada no cambia.
+Hide callsigns and serial numbers	Ocultar indicativos y números de serie
+The callsigns you entered for the ham uploads and services (PSKReporter, WSPRnet, SondeHub, Winlink, EchoLink, APRS, packet) and the rotator serial read as empty while Streamer mode is on, so nothing that needs them uploads or sends. Off by default. Typing in those fields while it is on does nothing; your saved values return when you turn it off.	Los indicativos que introdujo para las subidas y servicios de radioaficionado (PSKReporter, WSPRnet, SondeHub, Winlink, EchoLink, APRS, paquetes) y el número de serie del rotor aparecen vacíos mientras el modo streamer está activo, así nada que los necesite sube ni envía. Desactivado por defecto. Escribir en esos campos mientras está activo no hace nada; sus valores guardados vuelven al desactivarlo.
+Hide network addresses	Ocultar direcciones de red
+The UDP output host, the update mirror and the map tile server are not shown in Settings.	El host de salida UDP, el espejo de actualizaciones y el servidor de teselas no se muestran en Ajustes.
+Hide file paths	Ocultar rutas de archivos
+The data folder path is not shown in Settings.	La ruta de la carpeta de datos no se muestra en Ajustes.
+What leaves this computer	Qué sale de este equipo
+The update check (when on) sends one HTTPS request to api.github.com, or to your mirror, with the header User-Agent: OnAir/<version>. GitHub therefore sees your IP address and the app version, nothing else. The plug-in Store (View > Plugins > Store) contacts its registry only when you press Refresh, open a plug-in's page or install one: HTTPS requests to the registry address with the header User-Agent: OnAir-Store/<version>; that server sees your IP address and the app version, nothing else. Sending your station to the map server and the Discord status are opt-in and off until you turn them on. The HFDL live ground-station list (below) is off until you turn it on.	La búsqueda de actualizaciones (si está activa) envía una petición HTTPS a api.github.com, o a su espejo, con la cabecera User-Agent: OnAir/<version>. Así GitHub ve su dirección IP y la versión de la app, nada más. La Tienda de complementos (Ver > Complementos > Tienda) contacta con su registro solo cuando pulsa Actualizar, abre la página de un complemento o instala uno: peticiones HTTPS a la dirección del registro con la cabecera User-Agent: OnAir-Store/<version>; ese servidor ve su dirección IP y la versión de la app, nada más. Enviar su estación al servidor del mapa y el estado de Discord son voluntarios y están desactivados hasta que los active. La lista en vivo de estaciones terrestres HFDL (abajo) está desactivada hasta que la active.
+Casting to a TV or speaker	Enviar a una TV o altavoz
+OnAir looks for TVs, speakers and Chromecasts on your network only when you press Find devices in the Cast list: one search packet (SSDP or mDNS) goes to your local network, never to the Internet. Casting sends the playing service from this computer to that device on your own network, using an address with a secret key; nothing is uploaded.	OnAir busca TV, altavoces y Chromecast en su red solo cuando pulsa Buscar dispositivos en la lista de envío: un paquete de búsqueda (SSDP o mDNS) va a su red local, nunca a Internet. Enviar manda el servicio que se reproduce desde este equipo a ese dispositivo en su propia red, con una dirección que lleva una clave secreta; no se sube nada.
+Fetch online map tiles	Obtener teselas de mapas en línea
+The map screens load OpenStreetMap tiles (or your tile server's). Only tile numbers are sent; the server sees your IP address and the area. Off: offline maps only.	Las pantallas de mapas cargan teselas de OpenStreetMap (o de su servidor de teselas). Solo se envían números de tesela; el servidor ve su dirección IP y la zona. Desactivado: solo mapas sin conexión.
+HFDL: live ground-station list (hfdl.observer)	HFDL: lista en vivo de estaciones terrestres (hfdl.observer)
+The HFDL Nearby view and the automatic band choice ask hfdl.observer which frequencies the ground stations use now: one HTTPS request to hfdl.observer/active.json at most every few minutes, only while the view is open or a band choice is automatic, with the header User-Agent: OnAir/<version>. The site sees your IP address and the app version; your position is never sent. Off: the squitters this receiver hears only. Never in Offline mode.	La vista HFDL Cercanas y la elección automática de banda preguntan a hfdl.observer qué frecuencias usan ahora las estaciones terrestres: como máximo una petición HTTPS a hfdl.observer/active.json cada pocos minutos, solo mientras la vista está abierta o la elección de banda es automática, con la cabecera User-Agent: OnAir/<version>. El sitio ve su dirección IP y la versión de la app; su posición nunca se envía. Desactivado: solo los squitters que oye este receptor. Nunca en modo sin conexión.
+HFDL live list: minutes between requests	Lista en vivo HFDL: minutos entre peticiones
+How often the live ground-station list is asked for while it is used (2 minutes at the least).	Con qué frecuencia se pide la lista en vivo de estaciones terrestres mientras se usa (2 minutos como mínimo).
+Low power mode	Modo de bajo consumo
+Slower redraws and background work to save battery.	Redibujados y trabajo en segundo plano más lentos para ahorrar batería.
+Save power when hidden	Ahorrar energía cuando está oculta
+Slower spectrum updates while the window is hidden or minimised.	Actualizaciones del espectro más lentas mientras la ventana está oculta o minimizada.
+No drawing while the window is minimised or hidden. Decoding goes on.	Sin dibujar mientras la ventana está minimizada u oculta. La decodificación sigue.
+Use GPU where available	Usar la GPU donde esté disponible
+Error correction (LDPC, Viterbi) runs on the graphics card for the modes that have a GPU stage. Off: the CPU does it all. The decoded result is the same.	La corrección de errores (LDPC, Viterbi) se ejecuta en la tarjeta gráfica para los modos que tienen una etapa GPU. Desactivado: la CPU hace todo. El resultado decodificado es el mismo.
+GPU per mode	GPU por modo
+Override the tick above for one mode. Modes without a GPU stage show a disabled tick and the reason.	Anula la casilla de arriba para un modo. Los modos sin etapa GPU muestran una casilla desactivada y el motivo.
+DVB error correction on	Corrección de errores DVB activada
+CPU, GPU or Automatic (default) for the DVB-T2 LDPC decoder.	CPU, GPU o Automático (predeterminado) para el decodificador LDPC de DVB-T2.
+Performance overlay	Superposición de rendimiento
+Frame rate, CPU per thread and wake-ups in a corner.	Tasa de cuadros, CPU por hilo y despertares en una esquina.
+Plug-ins	Complementos
+Add your own decoders as plug-ins (a native library plus a manifest). Plug-ins are listed in the mode list under PLUGINS. They run native code with this program's rights: install only ones you trust. The Store tab installs signed plug-ins from a registry when you ask (nothing is fetched by itself).	Añada sus propios decodificadores como complementos (una biblioteca nativa más un manifiesto). Los complementos aparecen en la lista de modos bajo COMPLEMENTOS. Ejecutan código nativo con los derechos de este programa: instale solo los que confíe. La pestaña Tienda instala complementos firmados desde un registro cuando lo pide (nada se descarga por sí solo).
+Scripts and rules	Programas y reglas
+Run a program or script when something is decoded, with the decoded fields in its arguments. Off until you tick Allow running programs in Automations.	Ejecute un programa o script cuando se decodifique algo, con los campos decodificados en sus argumentos. Desactivado hasta que marque Permitir ejecutar programas en Automatizaciones.
+Settings profiles	Perfiles de ajustes
