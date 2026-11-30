@@ -167,7 +167,7 @@ private:
 
 std::unique_ptr<TxGenerator> makeKaalTxGenerator(const TxRequest& r, double rateHz, std::string& err) {
     if (rateHz < 48000.0 - 1) { err = DIAG_TEXT(443108, "KAAL needs a transmit sample rate of at least 48 kHz but got %.0f Hz, so the transmission is not started.", rateHz); return nullptr; }
-    if (r.o("kaal.frame", 3.0) >= 3.5) {   // frame version 4
+    if (r.o("kaal.frame", 4.0) >= 3.5) {   // frame version 4
         auto g = std::make_unique<KaalGenV4>(rateHz, r.pullAudio);
         std::string cs, gr, text;
         double pw = 0;

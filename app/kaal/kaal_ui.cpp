@@ -210,7 +210,7 @@ void kaalPanel(TxUi& s, bool running) {
         s.kaalBeacon = p.getB("tx.kaal.beacon", true);
         s.kaalBitrate = (int)p.getD("tx.kaal.bitrate", 16);
         if (s.kaalBitrate != 12 && s.kaalBitrate != 16 && s.kaalBitrate != 24 && s.kaalBitrate != 32) s.kaalBitrate = 16;
-        s.kaalFrame = (int)p.getD("tx.kaal.frame", 3) == 4 ? 4 : 3;
+        s.kaalFrame = (int)p.getD("tx.kaal.frame", 4) == 4 ? 4 : 3;
         s.kaalV4Profile = std::max(1, std::min(4, (int)p.getD("tx.kaal.v4profile", 2)));
         s.kaalV4Voice = std::max(0, std::min(4, (int)p.getD("tx.kaal.v4voice", 1)));
     }

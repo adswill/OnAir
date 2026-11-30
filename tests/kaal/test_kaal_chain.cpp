@@ -27,6 +27,7 @@ static TxRequest request() {
     r.text = "Hi, I am testing KAAL.";
     r.opt["kaal.powerDbm"] = 20;
     r.opt["kaal.beacon"] = 1;
+    r.opt["kaal.frame"] = 3;   // the v3 stream these tests check (the default is frame version 4)
     r.opt["kaal.bitrate"] = gBitrate;
     pulled = 0;
     r.pullAudio = [](float* st, int n) {

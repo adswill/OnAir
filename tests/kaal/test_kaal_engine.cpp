@@ -24,6 +24,7 @@ int main() {
     r.text = "Hi, I am testing KAAL.";
     r.opt["kaal.powerDbm"] = 20;
     r.opt["kaal.beacon"] = 1;
+    r.opt["kaal.frame"] = 3;   // the v3 stream these tests check (the default is frame version 4)
     r.pullAudio = [&](float* st, int n) {   // speech-like: a wobbling pitch with a slow level change
         for (int i = 0; i < n; i++, pulled++) {
             const double t = (double)pulled / 48000.0;
