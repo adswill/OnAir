@@ -8330,3 +8330,153 @@ Add antenna	Ajouter une antenne
 Enter your antennas once. Modes then use the right radio and antenna by themselves, and the mode list shows what can be received here and what is missing.	Saisissez vos antennes une seule fois. Les modes utilisent alors d'eux-mêmes le bon récepteur et la bonne antenne, et la liste des modes indique ce qui peut être reçu ici et ce qui manque.
 No radio found yet. Connect one and it appears here.	Aucun récepteur trouvé pour l'instant. Connectez-en un et il apparaîtra ici.
 Surprise me	Surprenez-moi
+Tries a mode this station can receive, ones you have not heard yet more often.	Essaie un mode que cette station peut recevoir ; ceux que vous n'avez pas encore entendus reviennent plus souvent.
+Choose the radio automatically	Choisir le récepteur automatiquement
+Selecting a mode moves to another free radio only when the selected one cannot do it. A radio that works is left alone.	Choisir un mode ne passe sur un autre récepteur libre que si le récepteur choisi ne peut pas le faire. Un récepteur qui fonctionne est laissé tranquille.
+Give every stopped receiver its best free radio	Donner à chaque récepteur arrêté son meilleur récepteur libre
+Active (has an amplifier)	Active (avec amplificateur)
+Dish	Parabole
+Cable feed	Alimentation par câble
+Any radio	Tout récepteur
+Connected to	Connecté à
+Closed captions (CC)	Sous-titres (CC)
+LAN swarm	Essaim local
+Finds other OnAir programs on this local network and lists what they are doing. Off until you switch it on. Stays on this network (nothing goes to the internet) and sends no IQ and no audio. Controlling another node needs a one-time pairing; transmit and the voice keys can never be reached.	Trouve les autres programmes OnAir de ce réseau local et affiche ce qu'ils font. Désactivé tant que vous ne l'activez pas. Reste sur ce réseau (rien ne part sur Internet) et n'envoie ni IQ ni audio. Piloter un autre nœud demande un appairage unique ; l'émission et les touches vocales ne sont jamais accessibles.
+Join the swarm...	Rejoindre l'essaim...
+This is exactly what will be announced every 5 seconds:	Voici exactement ce qui sera annoncé toutes les 5 secondes :
+Switch on	Activer
+Leave the swarm	Quitter l'essaim
+%d network(s), %llu seen, %llu ignored, control port %d, %llu requests served	%d réseau(x), %llu vus, %llu ignorés, port de contrôle %d, %llu demandes traitées
+No other nodes seen yet.	Aucun autre nœud vu pour l'instant.
+Range (MHz)	Plage (MHz)
+Paired	Appairé
+Sync memories	Synchroniser les mémoires
+Pair...	Appairer...
+MHz for Tune	MHz pour Caler
+Type the pairing code that node shows (32 letters and digits):	Saisissez le code d'appairage affiché par ce nœud (32 lettres et chiffres) :
+Pair	Appairer
+Let another node control this one	Laisser un autre nœud piloter celui-ci
+Show a pairing code (2 minutes)	Afficher un code d'appairage (2 minutes)
+Type it on the other node (Pair...). Anyone who sees it can pair, so keep it private. It works once.	Saisissez-le sur l'autre nœud (Appairer...). Quiconque le voit peut s'appairer, gardez-le donc privé. Il ne fonctionne qu'une fois.
+Cancel pairing	Annuler l'appairage
+Revoke	Révoquer
+Coordinated scan	Balayage coordonné
+Scan with the paired nodes	Balayer avec les nœuds appairés
+%zu part(s) of the range were not covered.	%zu partie(s) de la plage n'ont pas été couvertes.
+Pooled results	Résultats communs
+%zu messages, %zu tracks (from this node and the paired ones; the same message heard twice is one row)	%zu messages, %zu pistes (de ce nœud et des nœuds appairés ; un même message entendu deux fois ne compte qu'une ligne)
+Heard by	Entendu par
+Record on decode...	Enregistrer au décodage...
+Save the samples around any decode that matches a rule you set	Enregistrer les échantillons autour de chaque décodage qui correspond à une règle que vous définissez
+Freeze the picture; the service keeps filling the buffer. Play resumes from here (Space)	Figer l'image ; le service continue de remplir la mémoire tampon. La lecture reprend d'ici (Espace)
+How far behind live the picture is. Drag to go back (up to %s) or forward.	Retard de l'image par rapport au direct. Faites glisser pour revenir en arrière (jusqu'à %s) ou avancer.
+Jump to live##tvlive	Aller au direct##tvlive
+Memory for the live buffer (filled %.0f MB). When it is full the oldest part is dropped.	Mémoire du tampon en direct (rempli à %.0f Mo). Quand elle est pleine, la partie la plus ancienne est abandonnée.
+Stops the recording (R)	Arrête l'enregistrement (R)
+dropped %llu	%llu abandonnés
+The disk was too slow: some packets are missing from the recording.	Le disque était trop lent : des paquets manquent dans l'enregistrement.
+Stop the recording after this many minutes (0 = no limit)	Arrêter l'enregistrement après ce nombre de minutes (0 = sans limite)
+Stop the recording at this clock time (the next time it shows it)	Arrêter l'enregistrement à cette heure (la prochaine fois qu'elle s'affiche)
+Previous page	Page précédente
+Next page	Page suivante
+Freeze the page (it keeps updating in the background)	Figer la page (elle continue de se mettre à jour en arrière-plan)
+reveal	révéler
+Show concealed text (quiz answers)	Afficher le texte masqué (réponses de quiz)
+type a page number	saisissez un numéro de page
+%zu pages received, %llu packets	%zu pages reçues, %llu paquets
+page %d has not been received yet (pages repeat every few seconds)	la page %d n'a pas encore été reçue (les pages se répètent toutes les quelques secondes)
+Previous sub-page	Sous-page précédente
+subpage %d/%d	sous-page %d/%d
+Next sub-page	Sous-page suivante
+newest	la plus récente
+no channels yet - run a scan (Scan tab)	pas encore de canaux : lancez un balayage (onglet Balayage)
+Save the current frequency as a favourite channel	Enregistrer la fréquence actuelle comme canal favori
+name for %.3f MHz	nom pour %.3f MHz
+Forget this channel	Oublier ce canal
+PLP	PLP
+automatic (first data PLP)	automatique (premier PLP de données)
+This multiplex carries several physical layer pipes. The receiver decodes one at a time.	Ce multiplex transporte plusieurs tuyaux de couche physique. Le récepteur en décode un à la fois.
+T2 layer	Couche T2
+This signal carries T2-Base and T2-Lite frames. The receiver follows one of them.	Ce signal transporte des trames T2-Base et T2-Lite. Le récepteur en suit une.
+this stream	ce flux
+Pick a service in the list on the right to start playback.	Choisissez un service dans la liste à droite pour lancer la lecture.
+Stop##tvplay	Arrêter##tvplay
+Play##tvplay	Lire##tvplay
+Volume##tvvol	Volume##tvvol
+Mute##tvmute	Muet##tvmute
+Pop out##tvpop	Détacher##tvpop
+Show the video in a window of its own (double-click it for full screen, Esc to leave)	Afficher la vidéo dans sa propre fenêtre (double-clic pour le plein écran, Échap pour quitter)
+On top##tvtop	Au premier plan##tvtop
+Keep the pop-out video window above other windows	Garder la fenêtre vidéo détachée au-dessus des autres fenêtres
+Full screen##tvfull	Plein écran##tvfull
+Video fills the screen (press F or Esc to leave)	La vidéo remplit l'écran (appuyez sur F ou Échap pour quitter)
+Deinterlace##tvdeint	Désentrelacer##tvdeint
+Removes the comb lines of an interlaced picture (576i, 1080i); a progressive picture is shown as it is	Supprime les lignes en peigne d'une image entrelacée (576i, 1080i) ; une image progressive s'affiche telle quelle
+Picture shape: Fit keeps the shape, Stretch widens a 4:3 picture to 16:9, Zoom fills the window and crops the edges, Fill stretches to the window	Forme de l'image : Ajuster garde la forme, Étirer élargit une image 4:3 en 16:9, Zoom remplit la fenêtre et rogne les bords, Remplir étire à la fenêtre
+Audio##tvaudio	Audio##tvaudio
+no programme information is broadcast for this service	aucune information de programme n'est diffusée pour ce service
+Msym/s	Msym/s
+stopped - showing saved results	arrêté - affichage des résultats enregistrés
+Clear list	Vider la liste
+Empties the service list. It fills again from the multiplex being received. The Scan tab's results are not touched.	Vide la liste des services. Elle se remplit à nouveau à partir du multiplex reçu. Les résultats de l'onglet Balayage ne sont pas modifiés.
+Hide scrambled services	Masquer les services brouillés
+Set logo (PNG)...	Définir le logo (PNG)...
+Remove logo	Supprimer le logo
+CA: %04X (ECM PID %d)	CA : %04X (PID ECM %d)
+Update: OUI %06X, v%d	Mise à jour : OUI %06X, v%d
+click a service to play it	cliquez sur un service pour le lire
+smooth picture gaps	lisser les trous d'image
+hardware video decoding	décodage vidéo matériel
+This service's sound is AC-4 (Dolby). OnAir needs an optional FFmpeg with an AC-4 decoder to play it.	Le son de ce service est en AC-4 (Dolby). OnAir a besoin d'un FFmpeg facultatif avec un décodeur AC-4 pour le lire.
+Stop saving	Arrêter l'enregistrement
+%.1f kB written	%.1f ko écrits
+Save stream	Enregistrer le flux
+Write the raw audio stream of this service (DRA, else MPEG audio) to a file you can play with FFmpeg (see the README).	Écrire le flux audio brut de ce service (DRA, sinon audio MPEG) dans un fichier lisible avec FFmpeg (voir le README).
+audio only	audio seulement
+This is a small preview. For the big picture, open the TV tab (the pop-out window and full screen are there too).	Ceci est un petit aperçu. Pour l'image en grand, ouvrez l'onglet TV (la fenêtre détachée et le plein écran y sont aussi).
+udp	udp
+Dolby Atmos (E-AC-3 JOC)	Dolby Atmos (E-AC-3 JOC)
+Dolby Digital Plus (E-AC-3)	Dolby Digital Plus (E-AC-3)
+Dolby Digital (AC-3)	Dolby Digital (AC-3)
+bed	lit
+bitstream to the receiver (experimental)	flux binaire vers le récepteur (expérimental)
+7.1 to the speakers	7.1 vers les enceintes
+5.1 to the speakers	5.1 vers les enceintes
+stereo, Dolby Surround matrix	stéréo, matrice Dolby Surround
+stereo downmix	mixage stéréo
+Dolby Atmos: OnAir plays the channel bed; the objects need Dolby's renderer. A receiver or soundbar renders them: Settings > Audio > Pass Dolby audio through.	Dolby Atmos : OnAir joue le lit du canal ; les objets exigent le moteur de rendu de Dolby. Un récepteur ou une barre de son les rend : Réglages > Audio > Transmettre l'audio Dolby tel quel.
+Recording from the ATSC 3.0 guide is not supported yet: record the channel from the player while it plays.	L'enregistrement depuis le guide ATSC 3.0 n'est pas encore pris en charge : enregistrez le canal depuis le lecteur pendant sa lecture.
+Schedule	Programme
+min	min
+Open TS file...##tvopents	Ouvrir un fichier TS...##tvopents
+Plays a transport stream (.ts) from disk in the player, T2-MI recordings too.	Lit un flux de transport (.ts) depuis le disque dans le lecteur, y compris les enregistrements T2-MI.
+Choose a signal first.	Choisissez d'abord un signal.
+Radio filter	Filtre du récepteur
+The radio's analogue filter in front of its transmit converter. Automatic follows the sample rate (about 95 percent of it; the HackRF picks its own nearest width). A width is sent to the driver as typed; the driver takes its nearest.	Le filtre analogique du récepteur, placé devant son convertisseur d'émission. Automatique suit le débit d'échantillonnage (environ 95 pour cent de celui-ci ; le HackRF choisit sa largeur la plus proche). Une largeur est transmise au pilote telle que saisie ; le pilote prend la plus proche.
+Automatic##txbw	Automatique##txbw
+Gain stages	Étages de gain
+SoapySDR radios (LimeSDR, bladeRF, USRP, XTRX, ...): set a transmit gain stage by its driver name after the overall gain, for example PAD=40, IAMP=0. Each is clamped only to the range the driver reports for it; a name the driver does not list is sent anyway and the log says so. Empty: the overall gain only.	Récepteurs SoapySDR (LimeSDR, bladeRF, USRP, XTRX, ...) : réglez un étage de gain d'émission par son nom de pilote après le gain global, par exemple PAD=40, IAMP=0. Chacun n'est limité qu'à la plage annoncée par le pilote ; un nom que le pilote ne liste pas est tout de même envoyé et le journal le signale. Vide : gain global seulement.
+Write the stages as name=number, separated by commas. Until then the overall gain alone is used.	Écrivez les étages sous la forme nom=nombre, séparés par des virgules. Jusque-là, seul le gain global est utilisé.
+Start at (UTC)	Démarrer à (UTC)
+HH:MM or HH:MM:SS in UTC: Start waits until then (the next such time). Empty: Start sends at once.	HH:MM ou HH:MM:SS en UTC : Démarrer attend jusqu'à cette heure (la prochaine fois). Vide : Démarrer émet tout de suite.
+Not a time: write HH:MM or HH:MM:SS (UTC). Until then Start sends at once.	Ce n'est pas une heure : écrivez HH:MM ou HH:MM:SS (UTC). Jusque-là, Démarrer émet tout de suite.
+Repeat every	Répéter toutes les
+After a transmission has ended by itself (one pass, the timeout timer, a finite message) it is sent again this many seconds after the last start. 0: once.	Une fois qu'une émission s'est terminée d'elle-même (un passage, la minuterie de délai, un message fini), elle est renvoyée autant de secondes après le dernier démarrage. 0 : une fois.
+Times in all	Nombre total de fois
+How many transmissions the schedule makes, the first included. 0: until Stop is pressed.	Nombre d'émissions que le programme effectue, la première comprise. 0 : jusqu'à ce que Arrêter soit pressé.
+A repeat needs an end: turn off Repeat until stopped, or set the timeout timer.	Une répétition a besoin d'une fin : désactivez Répéter jusqu'à l'arrêt, ou réglez la minuterie de délai.
+Scheduled: next start %s (%d sent so far)	Programmé : prochain démarrage %s (%d envoyées jusqu'ici)
+Cancel the schedule	Annuler le programme
+The scheduled transmission could not start: the radio is not free. The schedule is cancelled.	L'émission programmée n'a pas pu démarrer : le récepteur n'est pas libre. Le programme est annulé.
+The calibration belongs to a radio: choose the transmit radio first.	Le calibrage appartient à un récepteur : choisissez d'abord le récepteur d'émission.
+Saved for %s. Applied to every transmission on this radio.	Enregistré pour %s. Appliqué à chaque émission sur ce récepteur.
+Frequency correction	Correction de fréquence
+The transmitter's clock error in parts per million, positive when it runs fast (the signal then goes out above the frequency asked for). Measure it with a known receiver or a frequency counter.	L'erreur d'horloge de l'émetteur en parties par million, positive quand elle va trop vite (le signal sort alors au-dessus de la fréquence demandée). Mesurez-la avec un récepteur connu ou un fréquencemètre.
+Use the receiver's %.2f ppm	Utiliser les %.2f ppm du récepteur
+The receiver's correction of this same radio (its crystal is shared by both directions). Only offered when the receiver uses this radio and has a correction.	La correction du récepteur pour ce même appareil (son quartz est commun aux deux sens). Proposée seulement quand le récepteur utilise cet appareil et a une correction.
+A fixed number of hertz added to what the radio is told, for a radio or converter that radiates a set amount off.	Un nombre fixe de hertz ajouté à la fréquence donnée au récepteur, pour un appareil ou un convertisseur qui rayonne décalé d'une valeur fixe.
+I/Q gain balance	Équilibre de gain I/Q
+Evens out the I and Q paths of the radio's mixer. Adjust for the smallest mirror image of a test tone (it shows on the other side of the centre).	Égalise les voies I et Q du mélangeur du récepteur. Réglez pour l'image miroir la plus petite d'un ton de test (elle apparaît de l'autre côté du centre).
+I/Q phase balance	Équilibre de phase I/Q
+Corrects the phase between I and Q. Adjust with the gain balance for the smallest mirror image.	Corrige la phase entre I et Q. Réglez-le avec l'équilibre de gain pour l'image miroir la plus petite.
+Carrier leak I	Fuite de porteuse I
