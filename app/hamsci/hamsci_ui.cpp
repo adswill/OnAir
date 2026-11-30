@@ -6,9 +6,11 @@
 // flare), the riometer (absorption against a sidereal quiet-day curve) and pulsar folding (profile, S/N, and what antenna it takes).
 // Auto is on for every mode; the manual settings sit under the decoder options and turn Auto off when changed.
 #include "app.h"
+#include "gfx/gfx.h"
 #include "i18n/i18n.h"
 #include "dect2/common/time_fmt.h"
 #include "dect2/hamsci/hamsci_gen.h"
+#include "dect2/hamsci/hamsci_qrss_png.h"
 #include "dect2/hamsci/hamsci_rx.h"
 #include "platform/platform.h"
 #include "ui/kit/kit.h"
@@ -17,6 +19,8 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <ctime>
+#include <filesystem>
 #include <fstream>
 #include <string>
 #include <vector>
@@ -39,6 +43,9 @@ struct State {
     bool pushed = false;
     uint64_t qdcSeen = 0;
     std::string qdcSaved;
+    bool pngAuto = false;      // QRSS / DFCW: one PNG per UTC day (and on stop) into the qrss folder
+    long long pngDay = -1;     // the UTC day the auto save is counting
+    std::string pngMsg;
 };
 State gS[kHamsciKinds];
 
@@ -55,6 +62,7 @@ void load(int K) {
     s.dotSec = (float)plat::prefs().getD(("hsDot_" + id).c_str(), 3.0);
     s.variant = (int)plat::prefs().getI(("hsVariant_" + id).c_str(), 0);
     s.dfcwRev = plat::prefs().getB(("hsRev_" + id).c_str(), false);
+    s.pngAuto = plat::prefs().getB("hsQrssPngAuto", false);
     s.sidRise = (float)plat::prefs().getD("hsSidRise", 1.5);
     s.rioLon = (float)plat::prefs().getD("hsRioLon", 20.0);
     s.rioThr = (float)plat::prefs().getD("hsRioThr", 0.3);
@@ -341,6 +349,49 @@ void evtTab(App& a, const HamsciTelemetry& t, State& s, int K) {
     if (ImGui::CollapsingHeader(trw("Event list"), ImGuiTreeNodeFlags_DefaultOpen)) decodeList(a, t);
 }
 
+// ---- QRSS / DFCW picture: Save PNG and the daily / on-stop file in the qrss folder
+std::string qrssPngSave(const App& a, int K, long long endUtc, bool withTime) {
+    const HamsciTelemetry& t = a.rx.hamsci;
+    hamsci::QrssPngInfo info;
+    info.label = K == kHsDfcw ? "DFCW" : "QRSS";
+    info.centreHz = t.qrss.centreHz; info.spanHz = t.qrss.spanHz; info.rowSec = t.qrss.rowSec;
+    info.dialMhz = a.freqMhz; info.endUtc = endUtc;
+    const hamsci::QrssPng p = hamsci::composeQrssPng(t.qrss.rows, info);
+    const std::string dir = plat::dataDir() + "/qrss";
+    std::error_code ec;
+    std::filesystem::create_directories(std::filesystem::path(reinterpret_cast<const char8_t*>(dir.c_str())), ec);
+    const std::string path = dir + "/" + hamsci::qrssPngName(a.freqMhz, endUtc, withTime);
+    return gfx::writePng(path.c_str(), p.rgba.data(), p.w, p.h) ? "saved " + path : "could not write " + path;
+}
+
+// the auto save: the day that ends is saved at its last second, and the picture is saved when the grabber stops
+void qrssPngTick(const App& a, int K, bool run) {
+    State& s = gS[K];
+    if (K != kHsQrss && K != kHsDfcw) return;
+    const long long now = (long long)std::time(nullptr);
+    const bool has = !a.rx.hamsci.qrss.rows.empty();
+    if (!run) {
+        if (s.wasRunning && s.pngAuto && has) s.pngMsg = qrssPngSave(a, K, now, false);
+        s.pngDay = -1;
+        return;
+    }
+    if (!s.pngAuto || !has) return;
+    const long long day = now / 86400;
+    if (s.pngDay < 0) s.pngDay = day;
+    else if (day != s.pngDay) { s.pngMsg = qrssPngSave(a, K, s.pngDay * 86400 + 86399, false); s.pngDay = day; }
+}
+
+void qrssPngRow(App& a, int K) {
+    State& s = gS[K];
+    if (ImGui::SmallButton((std::string(tr("Save PNG")) + "##qrsspng").c_str())) s.pngMsg = qrssPngSave(a, K, (long long)std::time(nullptr), true);
+    ImGui::SameLine();
+    if (ImGui::Checkbox((std::string(tr("Save one PNG per UTC day")) + "##qrssauto").c_str(), &s.pngAuto)) {
+        plat::prefs().setB("hsQrssPngAuto", s.pngAuto); plat::prefs().flush();
+        s.pngDay = -1;
+    }
+    if (!s.pngMsg.empty()) ImGui::TextDisabled("%s", s.pngMsg.c_str());
+}
+
 // ---- the tab
 void tab(App& a, int K) {
     load(K);
@@ -352,7 +403,7 @@ void tab(App& a, int K) {
     State& s = gS[K];
     if (!t.found.empty()) kv(a, tr("found"), "%s", t.found.c_str());
     switch (K) {
-    case kHsQrss: case kHsDfcw: spectrogram(a, t, std::max(160.f, 200 * gUi)); textBox(a, t, std::max(70.f, 90 * gUi)); break;
+    case kHsQrss: case kHsDfcw: spectrogram(a, t, std::max(160.f, 200 * gUi)); qrssPngRow(a, K); textBox(a, t, std::max(70.f, 90 * gUi)); break;
     case kHsThrob: textBox(a, t, std::max(160.f, ImGui::GetContentRegionAvail().y)); break;
     case kHsSid: sidTab(a, t, s); break;
     case kHsRiometer: rioTab(a, t); break;
@@ -496,6 +547,7 @@ void tick(App& a, int K) {
         plat::prefs().setS("hsRioQdc", s.qdcSaved);
         plat::prefs().flush();
     }
+    qrssPngTick(a, K, run);
     s.wasRunning = run;
 }
 
