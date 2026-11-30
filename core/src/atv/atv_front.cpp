@@ -436,8 +436,8 @@ void AtvSound::process(const cf32* x, size_t n, std::vector<float>& out) {
         s.deemX1 = xin;
         s.aud[j] = (float)s.deemY;
     }
-    // FM only: the noise gate and click suppressor run on the audio, with the raw discriminator (full deviation = 1) as the noise estimate
-    if (!am_) s.gate.process(s.aud.data(), disc.data(), n2, 1.0 / s.devHz);
+    // FM only: the noise gate and click suppressor run on the audio (the gate tracks the audio level against its noise floor)
+    if (!am_) s.gate.process(s.aud.data(), n2);
     std::vector<float>& zero = s.zero;
     zero.assign(n2, 0.f);
     s.t3i.resize(n2 / (size_t)s.d3 + 4); s.t3q.resize(s.t3i.size());
