@@ -16,6 +16,7 @@
 #include "dect2/x40/obw_limit.h"
 #include "dect2/x40/freqacc_ppm.h"
 #include "dect2/selfcal/selfcal.h"
+#include "dect2/x40/enr_table.h"
 #include "dect2/x40/scada_proto.h"
 #include "../ism/ook_scatter_ui.h"
 #include "ui/theme.h"
@@ -318,6 +319,52 @@ void freqAccUse(App& a) {
     if (ok) { char b[64]; snprintf(b, sizeof b, tr("Sets %+.2f ppm"), np); ImGui::SameLine(); ImGui::TextDisabled("%s", b); }
 }
 
+// Noise source for the noise figure meter: its ENR (one value in dB, or MHz:dB pairs for a frequency table), saved by name; the meter then lists NF for it at the tuned frequency
+void enrControls(App& a) {
+    using namespace dect2::x40;
+    static bool loaded = false;
+    static std::vector<NamedEnr> saved;
+    static int sel = -1;
+    static char name[48] = "", pts[160] = "";
+    plat::Prefs& p = plat::prefs();
+    NoiseSourceConfig& ns = noiseSourceConfig();
+    if (!loaded) { loaded = true; saved = parseNamedEnr(p.getS("x40EnrSources", "")); }
+    auto apply = [&](const std::vector<EnrPoint>& v) { std::lock_guard<std::mutex> lk(ns.mu); ns.points = v; };
+    { std::lock_guard<std::mutex> lk(ns.mu); ns.tunedMHz = a.freqMhz; }
+    const std::vector<EnrPoint> typed = parseEnrPoints(pts);
+
+    ImGui::TextDisabled("%s", tr("Noise source (ENR)"));
+    ImGui::SetNextItemWidth(220 * gUi);
+    if (ImGui::BeginCombo("##enrsrc", sel >= 0 ? saved[sel].name.c_str() : tr("Custom"))) {
+        if (ImGui::Selectable(tr("Custom"), sel < 0)) sel = -1;
+        for (int i = 0; i < (int)saved.size(); i++)
+            if (ImGui::Selectable(saved[i].name.c_str(), sel == i)) {
+                sel = i; snprintf(name, sizeof name, "%s", saved[i].name.c_str()); snprintf(pts, sizeof pts, "%s", formatEnrPoints(saved[i].points).c_str()); apply(saved[i].points);
+            }
+        ImGui::EndCombo();
+    }
+    ImGui::SetNextItemWidth(220 * gUi);
+    ImGui::InputTextWithHint("##enrname", tr("Name"), name, sizeof name);
+    ImGui::SetNextItemWidth(220 * gUi);
+    ImGui::InputTextWithHint("##enrpts", tr("15 or 144:5.2, 433:5.4"), pts, sizeof pts);
+    if (ImGui::SmallButton(tr("Use")) && !typed.empty()) apply(typed);
+    ImGui::SameLine();
+    if (ImGui::SmallButton(tr("Save")) && !typed.empty() && !cleanEnrName(name).empty()) {
+        const std::string nm = cleanEnrName(name);
+        auto it = std::find_if(saved.begin(), saved.end(), [&](const NamedEnr& n) { return n.name == nm; });
+        if (it == saved.end()) { saved.push_back({nm, typed}); sel = (int)saved.size() - 1; }
+        else { it->points = typed; sel = (int)(it - saved.begin()); }
+        p.setS("x40EnrSources", formatNamedEnr(saved)); apply(typed);
+    }
+    if (sel >= 0) {
+        ImGui::SameLine();
+        if (ImGui::SmallButton(tr("Delete"))) { saved.erase(saved.begin() + sel); sel = -1; p.setS("x40EnrSources", formatNamedEnr(saved)); apply({}); }
+    }
+    std::vector<EnrPoint> act; double f = 0;
+    { std::lock_guard<std::mutex> lk(ns.mu); act = ns.points; f = ns.tunedMHz; }
+    if (!act.empty()) ImGui::TextDisabled(tr("Active: ENR %.2f dB at %.3f MHz"), enrAt(act, f), f);
+}
+
 template <int V> void decoder(App& a, bool&) {
     if (ImGui::SmallButton(trw("Clear"))) {
         a.engine.x40().clearResults(V);
@@ -331,6 +378,7 @@ template <int V> void decoder(App& a, bool&) {
     }
     if constexpr (V == dect2::x40::Stl) stlControls();
     if constexpr (V == dect2::x40::FskModem) fskControls();
+    if constexpr (V == dect2::x40::YFactor) enrControls(a);
     if constexpr (V == dect2::x40::OccBw) obwLimitControls(a);
     if constexpr (V == dect2::x40::FreqAcc) freqAccUse(a);
 }

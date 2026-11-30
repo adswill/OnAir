@@ -8,8 +8,12 @@
 // noise (not a carrier) as the only thing in the 200 kHz; the cold state must not be below the receiver's own noise by much more than the source's ENR allows. The meter only knows the step: it cannot know that the
 // source is a calibrated one. Receive only.
 #include "x40_dsp.h"
+#include "dect2/x40/enr_table.h"
 
 namespace dect2::x40 {
+
+NoiseSourceConfig& noiseSourceConfig() { static NoiseSourceConfig c; return c; }
+
 
 namespace {
 constexpr double kWorkTarget = 250000, kCut = 100000, kBlockSec = 0.025, kWinSec = 0.25, kAgreeDb = 0.15, kStepDb = 0.3;
@@ -38,10 +42,14 @@ public:
         t.headline = fmt("Y = %.2f dB (%.3f), %d steps seen; NF for ENR 15 dB: %s", m, y, nSteps_, nfStr(15.0, y).c_str());
         t.facts.push_back({"Y-factor", fmt("%.3f dB (linear %.4f), spread %.3f dB over the last %zu steps", m, y, sd, steps_.size())});
         for (int i = 0; i < 4; i++) t.facts.push_back({fmt("noise figure if the source is ENR %.1f dB", kEnr[i]), nfStr(kEnr[i], y)});
+        {   // the user's own source (a named ENR or a frequency table), at the tuned frequency
+            NoiseSourceConfig& ns = noiseSourceConfig(); std::lock_guard<std::mutex> lk(ns.mu);
+            if (!ns.points.empty()) { const double enr = enrAt(ns.points, ns.tunedMHz); t.facts.push_back({fmt("noise figure for your source (ENR %.2f dB at %.3f MHz)", enr, ns.tunedMHz), nfStr(enr, y)}); }
+        }
         t.facts.push_back({"steps", fmt("%d seen", nSteps_)});
     }
 private:
-    static std::string nfStr(double enr, double y) { const double v = y - 1; if (v <= 0) return "-"; const double nf = enr - 10 * std::log10(v); return nf < 0 ? fmt("%.2f dB (negative: the source's ENR is lower than this step implies)", nf) : fmt("%.2f dB", nf); }
+    static std::string nfStr(double enr, double y) { const double nf = nfFromY(enr, y); if (std::isnan(nf)) return "-"; return nf < 0 ? fmt("%.2f dB (negative: the source's ENR is lower than this step implies)", nf) : fmt("%.2f dB", nf); }
     void block(double db) {
         t_ += kBlockSec; blk_.push_back(db);
         if ((int)blk_.size() < winBlocks_) return;
