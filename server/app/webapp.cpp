@@ -182,11 +182,15 @@ static bool strArg(const std::map<std::string, JsonVal>& b, const char* k, std::
 }
 
 // what: "start", "stop", "mode", "frequency", "gain", "samplerate", "bandwidth", "demod", "autostart"
-bool WebApp::control(const std::string& what, const std::map<std::string, JsonVal>& body, std::string& json, int& status) {
+bool WebApp::control(const std::string& what, const std::map<std::string, JsonVal>& body, std::string& json, int& status, bool visitor) {
     std::string e;
     double v = 0;
     status = 200;
     json = "{\"ok\":true}";
+    // a visitor (public_tune) may switch the mode and the demodulator; anything that moves the radio's centre, rate, gain or bandwidth is the owner's
+    if (visitor && (what == "frequency" || what == "gain" || what == "samplerate" || what == "bandwidth" || what == "autostart")) {
+        status = 403; json = "{\"error\":\"watching only: visitors may change the mode and the demodulator, not the tuning\"}"; return true;
+    }
     if (what == "start") {
         double dev = -1;
         numArg(body, "device", dev);
@@ -215,12 +219,13 @@ bool WebApp::control(const std::string& what, const std::map<std::string, JsonVa
         return true;
     }
     if (what == "mode") {
+        auto setTo = [&](int f, const std::string& s, std::string& er) { return visitor ? host_.setModeKeepCentre(f, s, er) : host_.setMode(f, s, er); };
         std::string sub, id;
         double fam = -1;
         if (strArg(body, "id", id)) {
             const onair_server::ModeEntry* m = host_.findMode(id);
             if (!m) { status = 404; json = "{\"error\":\"no such mode\"}"; return true; }
-            if (!host_.setMode(m->family, m->sub, e)) { status = 400; json = "{\"error\":" + jsonStr(e) + "}"; }
+            if (!setTo(m->family, m->sub, e)) { status = 400; json = "{\"error\":" + jsonStr(e) + "}"; }
             return true;
         }
         if (!numArg(body, "family", fam)) { status = 400; json = "{\"error\":\"give family (and sub) or id\"}"; return true; }
@@ -229,11 +234,11 @@ bool WebApp::control(const std::string& what, const std::map<std::string, JsonVa
         const dect2::webschema::WebModeRow* rows = dect2::webschema::webModeRows(n);
         for (int i = 0; i < n; i++) {
             if (rows[i].family != (int)fam || sub != rows[i].sub) continue;
-            if (host_.setMode(rows[i].engineStd, rows[i].sub, e)) return true;
+            if (setTo(rows[i].engineStd, rows[i].sub, e)) return true;
             // a row whose protocol the server lists under another number (NPR-70: row 600, the server's "npr" sub-mode): by its id, else the family alone
             const onair_server::ModeEntry* m = rows[i].sub[0] ? host_.findMode(rows[i].sub) : nullptr;
-            if (m && host_.setMode(m->family, m->sub, e)) return true;
-            if (rows[i].sub[0] && host_.setMode(rows[i].engineStd, "", e)) return true;
+            if (m && setTo(m->family, m->sub, e)) return true;
+            if (rows[i].sub[0] && setTo(rows[i].engineStd, "", e)) return true;
             status = 400; json = "{\"error\":" + jsonStr(e) + "}";
             return true;
         }
@@ -428,7 +433,7 @@ bool WebApp::api(const AppRequest& r, AppReply& out) {
         }
         std::string j;
         int st = 200;
-        control(p, body, j, st);
+        control(p, body, j, st, w.role == Role::Viewer);
         json(out, st, j);
         return true;
     }
@@ -566,13 +571,13 @@ void WebApp::webSocket(onair_web::AppWs& ws) {
                 if (!sessions_.mayControl(w)) { ws.sendText(errMsg("forbidden", "watching only")); continue; }
                 std::string out;
                 int st = 200;
-                if (type == "tune") { std::map<std::string, JsonVal> b; if (numArg(j, "hz", v)) { b["hz"].kind = JsonVal::Num; b["hz"].num = v; } control("frequency", b, out, st); }
-                else if (type == "gain") { std::map<std::string, JsonVal> b; if (numArg(j, "db", v)) { b["db"].kind = JsonVal::Num; b["db"].num = v; } control("gain", b, out, st); }
+                if (type == "tune") { std::map<std::string, JsonVal> b; if (numArg(j, "hz", v)) { b["hz"].kind = JsonVal::Num; b["hz"].num = v; } control("frequency", b, out, st, viewer); }
+                else if (type == "gain") { std::map<std::string, JsonVal> b; if (numArg(j, "db", v)) { b["db"].kind = JsonVal::Num; b["db"].num = v; } control("gain", b, out, st, viewer); }
                 else {
                     std::string id;
                     if (viewer && opt_.publicModeAllowed && strArg(j, "id", id) && !opt_.publicModeAllowed(id)) { ws.sendText(errMsg("private", "that mode is private")); continue; }
                     if (viewer && opt_.publicModeAllowed && !strArg(j, "id", id)) { ws.sendText(errMsg("bad", "use the HTTP API for mode changes by family")); continue; }
-                    control("mode", j, out, st);
+                    control("mode", j, out, st, viewer);
                 }
                 if (st != 200) ws.sendText(errMsg("refused", out));
                 nextStatus = 0;

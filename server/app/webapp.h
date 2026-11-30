@@ -62,7 +62,7 @@ private:
     bool serveStatic(const onair_web::AppRequest& r, onair_web::AppReply& out);
     std::string infoJson(const Who& w, bool tls);
     std::string statusJson();
-    bool control(const std::string& what, const std::map<std::string, dect2::JsonVal>& body, std::string& json, int& status);
+    bool control(const std::string& what, const std::map<std::string, dect2::JsonVal>& body, std::string& json, int& status, bool visitor = false);
     bool viewerMayWatch(std::string& why);
     static void json(onair_web::AppReply& out, int status, const std::string& body) { out.status = status; out.body = body; out.type = "application/json"; }
     static void err(onair_web::AppReply& out, int status, const std::string& msg);

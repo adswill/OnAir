@@ -571,10 +571,16 @@ int main() {
     r = vis.post("codecs/accept", "{\"id\":\"tetra\"}");
     CHECK(r.status == 403 && !accepted(lan.get("codecs").body, "tetra"), "a visitor cannot accept a codec notice: %d", r.status);
     r = lan.post("settings", "{\"app_public_tune\":true}");
+    auto centreOf = [](const std::string& s) { const size_t p = s.find("\"frequencyHz\":"); return p == std::string::npos ? std::string() : s.substr(p, s.find_first_of(",}", p) - p); };
+    const std::string centreBefore = centreOf(lan.get("status").body);
     r = vis.post("frequency", "{\"hz\":100100000}");
-    CHECK(r.status == 200, "public_tune: a visitor tunes: %d %s", r.status, r.body.c_str());
+    CHECK(r.status == 403 && has(r.body, "watching only"), "public_tune: a visitor may not retune the hardware: %d %s", r.status, r.body.c_str());
+    r = vis.post("gain", "{\"db\":20}");
+    CHECK(r.status == 403, "a visitor may not change the gain: %d", r.status);
+    CHECK(centreOf(lan.get("status").body) == centreBefore, "the centre is unchanged after the visitor's refused tune");
     r = vis.post("mode", "{\"family\":11,\"sub\":\"\"}");
     CHECK(r.status == 200, "a visitor picks ADS-B (web-safe): %d %s", r.status, r.body.c_str());
+    CHECK(centreOf(lan.get("status").body) == centreBefore, "a visitor's mode change keeps the owner's centre: %s", centreBefore.c_str());
     r = vis.post("mode", "{\"family\":9,\"sub\":\"\"}");
     CHECK(r.status == 403 && has(r.body, "private"), "a visitor cannot switch to DMR (voice, not on the allow-list): %d %s", r.status, r.body.c_str());
     r = vis.post("tx/start", "{}");

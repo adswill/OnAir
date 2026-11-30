@@ -54,6 +54,7 @@ public:
     bool start(int deviceIndex, std::string& err) override;
     bool stop(std::string& err) override;
     bool setMode(int family, const std::string& subId, std::string& err) override;
+    bool setModeKeepCentre(int family, const std::string& subId, std::string& err);   // a visitor's mode change: the centre stays
     bool setFrequencyHz(double hz, std::string& err) override;
     bool setSampleRateHz(double hz, std::string& err) override;
     bool setCaptureBandwidthHz(double hz, std::string& err) override;
@@ -177,6 +178,7 @@ private:
     bool startLocked(std::string& err);
     void stopLocked();
     bool retuneLocked(std::string& err);
+    bool setModeImpl(int family, const std::string& sub, std::string& err, bool keepCentre);
     void pickDevice(const std::string& want);
     void refreshDevices(bool force);        // under mu_
     void saveState();                       // under mu_: into cfg_, marks it for writing

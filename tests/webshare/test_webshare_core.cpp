@@ -151,6 +151,7 @@ static void testServerConf() {
     CHK(c.get("device") == "HackRF Pro" && c.flag("autostart", false) && c.get("mode") == "fm");
     CHK(std::fabs(c.num("freq_mhz", 0) - 97.75) < 1e-6 && std::fabs(c.num("rate_msps", 0) - p.rateHz / 1e6) < 1e-6 && c.num("gain_db", 0) == 33);
     CHK(c.num("port", 0) == 8766 && !c.flag("lan", true));
+    CHK(c.flag("app_public", false) && c.flag("app_public_tune", false) && c.num("app_public_max", 0) == 20);
     bool madeAdmin = false;
     onair_web::WebSettings w = onair_web::loadWebSettings(c, madeAdmin);
     CHK(w.on && w.server.port == 8075 && w.server.bind == "127.0.0.1" && w.server.trustProxy && !madeAdmin);
@@ -177,6 +178,8 @@ static void testServerConf() {
     CHK(c4.flag("web_relay", false) && c4.get("web_relay_url") == "wss://relay.on-air.dev/relay/v1/host" && c4.flag("web_trust_proxy", false) && c4.get("web_bind") == "127.0.0.1");
     CHK(c4.get("web_max_per_ip") == "3" && c4.get("web_cpu_cap_pct") == "60" && c4.get("web_max_kbps") == "4000" && c4.get("web_idle_min") == "15" && c4.get("web_public_max_min") == "60");
     CHK(c4.get("web_max_bins") == "2048" && c4.get("web_max_fps") == "12" && c4.get("web_antenna") == "Loop");
+    CHK(relayStatusUrl("wss://relay.on-air.dev/relay/v1/host") == "https://relay.on-air.dev/relay/v1/status");
+    CHK(relayStatusUrl("ws://127.0.0.1:8080/relay/v1/host") == "http://127.0.0.1:8080/relay/v1/status" && relayStatusUrl("").empty());
     ShareSettings iv; iv.inviteOnly = true; iv.password = "secret-password";
     onair_server::ConfigFile c5; c5.parse(buildServerConf(iv, resolvePlan(iv, rtl()), 8073, 8765, "", ""));
     CHK(c5.get("web_auth") == "invite" && c5.get("web_password").empty());
@@ -370,28 +373,33 @@ static void testListeners() {
     CHK(locationText(54.6872, 25.2797, 1) == "54.7,25.3" && locationText(0, 0, 1).empty());
     ShareSettings dflt; const std::string cd = buildServerConf(dflt, resolvePlan(dflt, tr), 8073, 8765, "", "token01234567890123456789");
     CHK(cd.find("web_relay=1") != std::string::npos && cd.find("web_allow_tx") == std::string::npos && cd.find("web_control") == std::string::npos && cd.find("web_password") == std::string::npos);
+    // a link from the internet always confines listeners to the shared span, even with limit_to_range off; a LAN link leaves it to the owner
+    CHK(cd.find("web_allow_range=") != std::string::npos && cd.find("web_allow_range=" + rangeSpecMHz(resolvePlan(dflt, tr).loHz, resolvePlan(dflt, tr).hiHz) + "MHz") != std::string::npos);
+    ShareSettings lan0; lan0.link = "lan"; lan0.limitToRange = false;
+    CHK(buildServerConf(lan0, resolvePlan(lan0, tr), 8073, 8765, "", "").find("web_allow_range=") == std::string::npos);
 }
 
 // 4.9: internet listeners get no password wall (the listener page at "/", the app at /app/ watch-only), and the share lists the radio in the same click
 static void testInternetListeners() {
     ShareSettings d; d.maxUsers = 12;   // the default link: auto (relay first)
     onair_server::ConfigFile c; c.parse(buildServerConf(d, resolvePlan(d, rtl()), 8073, 8765, "", ""));
-    CHK(c.get("app_home") == "0" && c.flag("app_public", false) && !c.flag("app_public_tune", true) && c.get("app_public_max") == "12");
-    CHK(c.get("web_auth") == "open" && c.get("web_control").empty());   // everyone tunes their own channel; the radio's centre, gain and mode stay the owner's
+    CHK(c.get("app_home") == "0" && c.flag("app_public", false) && c.flag("app_public_tune", false) && c.get("app_public_max") == "12");
+    CHK(c.get("web_auth") == "open" && c.get("web_control").empty());   // visitors tune inside the span the owner set (never a hardware retune); the radio's centre, gain and hardware stay the owner's
     for (const char* l : {"relay", "tunnel", "own"}) {
         ShareSettings t; t.link = l;
         onair_server::ConfigFile ct; ct.parse(buildServerConf(t, resolvePlan(t, rtl()), 8073, 8765, "", ""));
-        CHK(ct.flag("app_public", false) && !ct.flag("app_public_tune", true) && ct.get("app_home") == "0");
+        CHK(ct.flag("app_public", false) && ct.flag("app_public_tune", false) && ct.get("app_home") == "0");
     }
     ShareSettings lan; lan.link = "lan";
     onair_server::ConfigFile cl; cl.parse(buildServerConf(lan, resolvePlan(lan, rtl()), 8073, 8765, "", ""));
     CHK(!cl.flag("app_public", false) && cl.get("app_home").empty());
     // listed by default, a tick box for link-only, never for the LAN; no location unless the owner adds one
-    CHK(listsOnShare(d) && !listsOnShare(lan) && d.loc.empty());
+    ShareSettings dl = d; dl.listPublic = true;
+    CHK(!listsOnShare(d) && listsOnShare(dl) && !listsOnShare(lan) && d.loc.empty());
     ShareSettings off; off.listPublic = false;
     CHK(!listsOnShare(off));
-    CHK(settingsFromText(settingsToText(off)).listPublic == false && settingsFromText(settingsToText(d)).listPublic == true);
-    CHK(settingsFromText("list_public=0\n").listPublic == true);   // the old key was 0 for everyone who never chose
+    CHK(settingsFromText(settingsToText(off)).listPublic == false && settingsFromText(settingsToText(dl)).listPublic == true);
+    CHK(settingsFromText("list_public=0\n").listPublic == false);   // the old key is not read: listing is opt-in, off by default
 }
 
 int main() {

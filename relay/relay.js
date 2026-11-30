@@ -211,7 +211,7 @@ function createRelay(opt = {}) {
 
   function listing() {
     const l = [];
-    for (const r of rooms.values()) if (r.listed) l.push({ id: r.id, name: r.name, url: r.url, listeners: r.conns.size, since: r.since });
+    // the relay no longer lists radios itself: the web directory takes them from the signed heartbeats (one source of truth)
     l.sort((a, b) => b.listeners - a.listeners || a.name.localeCompare(b.name));
     return l;
   }
