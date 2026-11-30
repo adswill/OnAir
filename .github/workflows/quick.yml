@@ -73,6 +73,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with: { fetch-depth: "${{ inputs.tests == 'auto' && '0' || '1' }}" }
+      - name: Normalise the test names (test_x, x|y and x,y all mean x y)
+        shell: bash
+        env: { RAW: "${{ inputs.tests }}" }
+        run: echo "TESTS_N=$(echo "$RAW" | tr '|,' '  ' | sed -E 's/(^| )test_/\1/g' | xargs)" >> "$GITHUB_ENV"
       - name: Gate (tools/gate/run.sh)
         if: inputs.gate && runner.os == 'Linux'
         run: tools/gate/run.sh
@@ -109,7 +113,7 @@ jobs:
           cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DDECT2_BUILD_APP=ON -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_C_FLAGS=-g0 -DCMAKE_CXX_FLAGS=-g0 -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache $LD $EXTRA_CMAKE
       - name: Select the build targets of the named tests (their programs, also for tests whose program has another name)
         if: inputs.tests != '' && inputs.tests != 'auto'
-        env: { TESTS: "${{ inputs.tests }}" }
+        env: { TESTS: "${{ env.TESTS_N }}" }
         run: python3 tools/ci_select.py --build-dir build --only "$TESTS" --out sel
       - name: Select the tests the change can affect (tests=auto)
         if: inputs.tests == 'auto'
@@ -122,7 +126,7 @@ jobs:
             exit 1
           fi
       - name: Build
-        env: { TESTS: "${{ inputs.tests }}", EXTRA: "${{ inputs.targets }}" }
+        env: { TESTS: "${{ env.TESTS_N }}", EXTRA: "${{ inputs.targets }}" }
         run: |
           T=""; for t in $TESTS; do T="$T test_$t"; done
           [ -f sel/targets.txt ] && T=$(tr -d "\r" < sel/targets.txt)
@@ -132,7 +136,7 @@ jobs:
           cmake --build build -j 4 --target $SEL
       - name: Build the comparison ref
         if: inputs.compare != ''
-        env: { TESTS: "${{ inputs.tests }}", CMP: "${{ inputs.compare }}", CCACHE_BASEDIR: "${{ runner.temp }}/cmp" }
+        env: { TESTS: "${{ env.TESTS_N }}", CMP: "${{ inputs.compare }}", CCACHE_BASEDIR: "${{ runner.temp }}/cmp" }
         run: |
           git fetch --depth=1 origin "$CMP"
           git worktree add "$RUNNER_TEMP/cmp" FETCH_HEAD
@@ -149,7 +153,7 @@ jobs:
         with: { path: .ccache, key: "ccache-${{ inputs.os }}-quick-${{ github.ref_name }}" }
       - name: Test
         if: inputs.tests != ''
-        env: { TESTS: "${{ inputs.tests }}", TEST_ENV: "${{ inputs.env }}", TEST_TIMEOUT: "${{ inputs.timeout }}", VERBOSE: "${{ inputs.verbose }}", CMP: "${{ inputs.compare }}" }
+        env: { TESTS: "${{ env.TESTS_N }}", TEST_ENV: "${{ inputs.env }}", TEST_TIMEOUT: "${{ inputs.timeout }}", VERBOSE: "${{ inputs.verbose }}", CMP: "${{ inputs.compare }}" }
         run: |
           for kv in $(echo "$TEST_ENV" | tr ';' ' '); do export "$kv"; echo "env: $kv"; done   # NAME=value pairs, separated by spaces or semicolons
           R=$(echo $TESTS | tr ' ' '\n' | sed 's/.*/^&$/' | paste -sd'|' -)
@@ -203,6 +207,10 @@ jobs:
           install: >-
             git python mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja mingw-w64-ucrt-x86_64-pkgconf mingw-w64-ucrt-x86_64-ccache mingw-w64-ucrt-x86_64-rust
             mingw-w64-ucrt-x86_64-ffmpeg mingw-w64-ucrt-x86_64-glfw mingw-w64-ucrt-x86_64-hackrf mingw-w64-ucrt-x86_64-soapysdr mingw-w64-ucrt-x86_64-libiconv mingw-w64-ucrt-x86_64-python
+      - name: Normalise the test names (test_x, x|y and x,y all mean x y)
+        shell: bash
+        env: { RAW: "${{ inputs.tests }}" }
+        run: echo "TESTS_N=$(echo "$RAW" | tr '|,' '  ' | sed -E 's/(^| )test_/\1/g' | xargs)" >> "$GITHUB_ENV"
       - name: Extra packages
         if: inputs.packages != ''
         env: { PKGS: "${{ inputs.packages }}" }
@@ -217,7 +225,7 @@ jobs:
             ccache-windows-warm-
             ccache-windows-
       - name: Configure and build
-        env: { TESTS: "${{ inputs.tests }}", EXTRA: "${{ inputs.targets }}", EXTRA_CMAKE: "${{ inputs.cmake_args }}" }
+        env: { TESTS: "${{ env.TESTS_N }}", EXTRA: "${{ inputs.targets }}", EXTRA_CMAKE: "${{ inputs.cmake_args }}" }
         run: |
           cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DDECT2_BUILD_APP=ON -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_C_FLAGS=-g0 -DCMAKE_CXX_FLAGS=-g0 -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache $EXTRA_CMAKE
           ALL=$(ninja -C build -t targets all | cut -d: -f1)
@@ -235,7 +243,7 @@ jobs:
       - name: Create /tmp for the native tests
         run: mkdir -p /d/tmp /c/tmp
       - name: Test
-        env: { TESTS: "${{ inputs.tests }}", TEST_ENV: "${{ inputs.env }}", TEST_TIMEOUT: "${{ inputs.timeout }}", VERBOSE: "${{ inputs.verbose }}" }
+        env: { TESTS: "${{ env.TESTS_N }}", TEST_ENV: "${{ inputs.env }}", TEST_TIMEOUT: "${{ inputs.timeout }}", VERBOSE: "${{ inputs.verbose }}" }
         run: |
           for kv in $(echo "$TEST_ENV" | tr ';' ' '); do export "$kv"; echo "env: $kv"; done
           R=$(echo $TESTS | tr ' ' '\n' | sed 's/.*/^&$/' | paste -sd'|' -)
