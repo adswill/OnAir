@@ -7531,3 +7531,1002 @@ The SondeHub database and map. Not APRS-IS: OnAir sends the frames over HTTPS in
 last upload:	último envio:
 Uploader callsign	Indicativo do emissor do envio
 Antenna (optional)	Antena (opcional)
+Look %.0f°, beamwidth %.0f°, noise gain %.1f dB	Olhar %.0f°, abertura do feixe %.0f°, ganho de ruído %.1f dB
+Send my station position (shown on the SondeHub map)	Enviar a posição da minha estação (mostrada no mapa do SondeHub)
+Chase car: send my moving GPS position every 30 s	Carro de acompanhamento: enviar minha posição GPS em movimento a cada 30 s
+Needs a live GPS position (Radiosonde map > My position > GPS). Without one the chase position is not sent.	Precisa de uma posição GPS ao vivo (mapa de radiossonda > Minha posição > GPS). Sem ela, a posição do acompanhamento não é enviada.
+The uploader callsign needs 3 to 64 characters.	O indicativo de envio precisa de ter de 3 a 64 caracteres.
+What is sent##sondehubjson	O que é enviado##sondehubjson
+Station record (PUT /listeners):	Registo da estação (PUT /listeners):
+(not sent yet)	(ainda não enviado)
+Last telemetry upload (PUT /sondes/telemetry, gzip-compressed):	Último envio de telemetria (PUT /sondes/telemetry, compactado em gzip):
+SondeHub's last answer:	Última resposta do SondeHub:
+(none yet)	(nenhuma ainda)
+Advanced##sondehubadv	Avançado##sondehubadv
+upload every (s)##sondehub	enviar a cada (s)##sondehub
+SondeHub's own uploader uses 15 s. While a DFM or Meisei sonde is heard the wait is 1.5 times longer (at most 30 s) so SondeHub's checks get enough points.	O envio próprio do SondeHub usa 15 s. Enquanto uma sonda DFM ou Meisei estiver a ser ouvida, a espera é 1.5 vez maior (no máximo 30 s) para que as verificações do SondeHub tenham pontos suficientes.
+Contact e-mail (optional, only the SondeHub admins see it)	E-mail de contato (opcional, só os administradores do SondeHub veem)
+Server##sondehubsrv	Servidor##sondehubsrv
+%s, %llu packets forwarded, %llu beacons, %llu dropped, %llu reconnects	%s, %llu pacotes encaminhados, %llu balizas, %llu descartados, %llu reconexões
+last line:	última linha:
+Callsign-SSID	Indicativo-SSID
+beacon every (min)	baliza a cada (min)
+Not a valid callsign (like DG9BFC-10).	Indicativo inválido (como DG9BFC-10).
+Everything that sends what you receive to a website or service. Each one is off until you tick it. Your callsign and location are in My station.	Tudo o que envia o que você recebe para um site ou serviço. Cada um fica desligado até você marcá-lo. Seu indicativo e localização ficam em Minha estação.
+APRS-IS	APRS-IS
+Receive-only: packets heard on the air go to APRS-IS, nothing from the Internet is ever sent out on the air. Your passcode stays in your settings only.	Somente recepção: pacotes ouvidos no ar vão para a APRS-IS; nada da Internet é jamais enviado ao ar. Seu passcode fica somente nas suas definições.
+Not a valid callsign (like LY1ABC or LY1ABC-10).	Indicativo inválido (como LY1ABC ou LY1ABC-10).
+Advanced##aprsgate	Avançado##aprsgate
+packets per minute, all	pacotes por minuto, todos
+packets per minute, per station	pacotes por minuto, por estação
+same packet again after (s)	mesmo pacote de novo após (s)
+WSPRnet	WSPRnet
+Send WSPR spots to WSPRnet (wsprnet.org)	Enviar spots WSPR ao WSPRnet (wsprnet.org)
+%s, %llu spots sent, %llu duplicates skipped, %llu failed	%s, %llu spots enviados, %llu duplicados ignorados, %llu falhas
+WSPR decodes only. Spots are public. A valid amateur radio callsign and locator are required.	Somente decodificações WSPR. Os spots são públicos. É preciso um indicativo e localizador de radioamador válidos.
+Radiosonde upload (SondeHub, APRS-IS)	Envio de radiossonda (SondeHub, APRS-IS)
+ADS-B aggregators	Agregadores ADS-B
+Send to aggregators (each target is off until you tick it, with your own account details)	Enviar para agregadores (cada destino fica desligado até você marcá-lo, com os seus próprios dados de conta)
+AIS aggregators	Agregadores AIS
+KISS (packet radio)	KISS (rádio pacote)
+Your callsign, location and antenna height in one place. The uploads, the maps and the sonde look angles use them.	Seu indicativo, localização e altura da antena em um só lugar. Os envios, os mapas e os ângulos de visada das sondas os usam.
+Use it for all upload targets	Usar para todos os destinos de envio
+Copies this callsign into PSK Reporter, WSPRnet (without the -SSID), SondeHub and the radiosonde APRS-IS targets. The APRS-IS passcodes stay as they are.	Copia este indicativo para o PSK Reporter, WSPRnet (sem o -SSID), SondeHub e os destinos APRS-IS de radiossonda. Os passcodes da APRS-IS permanecem como estão.
+No location set yet.	Nenhuma localização definida ainda.
+locator or latitude, longitude##stnloc	localizador ou latitude, longitude##stnloc
+A Maidenhead locator (JN55wi) or coordinates (54.68, 25.28). Press Enter.	Um localizador Maidenhead (JN55wi) ou coordenadas (54.68, 25.28). Prima Enter.
+Set location from the map	Definir localização pelo mapa
+Location settings...	Definições de localização...
+Antenna height	Altura da antena
+Own height (m)##sondeown	Altura própria (m)##sondeown
+Set your antenna height above sea level, in metres. It goes into the station position of the uploads and is used for the line-of-sight angle to a sonde. Press Enter.	Defina a altura da sua antena acima do nível do mar, em metros. Ela vai para a posição da estação nos envios e é usada para o ângulo de visada até uma sonda. Prima Enter.
+Height is 0 m: set your antenna height above sea level.	A altura é 0 m: defina a altura da sua antena acima do nível do mar.
+For a map or navigation program that takes a GPS: the sonde chosen in the radiosonde list is sent as GPS sentences.	Para um programa de mapas ou navegação que recebe GPS: a sonda escolhida na lista de radiossondas é enviada como sentenças GPS.
+Selected sonde in Google Earth	Sonda selecionada no Google Earth
+Upload to websites	Enviar para sites
+Send to programs	Enviar para programas
+Share my radio	Compartilhar meu rádio
+My station	Minha estação
+Serial / NMEA output	Saída serial / NMEA
+Install the Aaronia RTSA-Suite PRO	Instalar o Aaronia RTSA-Suite PRO
+OnAir drives the SPECTRAN V6 and V6 ECO through Aaronia's RTSA API library, which comes with the RTSA-Suite PRO. OnAir cannot include it.	O OnAir controla o SPECTRAN V6 e o V6 ECO pela biblioteca RTSA API da Aaronia, que vem com o RTSA-Suite PRO. O OnAir não pode incluí-la.
+Aaronia offers the RTSA-Suite PRO for Windows and Linux. On a Mac, use the SPECTRAN from a Windows or Linux computer.	A Aaronia oferece o RTSA-Suite PRO para Windows e Linux. No Mac, use o SPECTRAN a partir de um computador com Windows ou Linux.
+Download the RTSA-Suite PRO for Windows from aaronia.com/downloads and install it (with its SPECTRAN V6 driver).	Transfira o RTSA-Suite PRO para Windows em aaronia.com/downloads e instale-o (com o driver do SPECTRAN V6).
+Download the RTSA-Suite PRO for Linux from aaronia.com/downloads and install it (to /opt/aaronia-rtsa-suite).	Transfira o RTSA-Suite PRO para Linux em aaronia.com/downloads e instale-o (em /opt/aaronia-rtsa-suite).
+Add Aaronia's udev rule as its installer explains, then unplug and replug the SPECTRAN.	Adicione a regra udev da Aaronia conforme o instalador explica e depois desligue e ligue o SPECTRAN novamente.
+Restart OnAir and press the refresh button next to the radio list.	Reinicie o OnAir e prima o botão de atualizar ao lado da lista de rádios.
+Open Aaronia downloads	Abrir transferências da Aaronia
+SPECTRAN notes	Notas do SPECTRAN
+Install the Tektronix RSA API	Instalar a RSA API da Tektronix
+OnAir drives the Tektronix RSA306, RSA500A and RSA600A through Tektronix's RSA API library, a free download from tek.com. OnAir cannot include it.	O OnAir controla o RSA306, o RSA500A e o RSA600A da Tektronix pela biblioteca RSA API da Tektronix, um transferência gratuito em tek.com. O OnAir não pode incluí-la.
+Tektronix offers the RSA API for Windows and Linux. On a Mac, use the analyser from a Windows or Linux computer.	A Tektronix oferece a RSA API para Windows e Linux. No Mac, use o analisador a partir de um computador com Windows ou Linux.
+Close SignalVu-PC if it is open.	Feche o SignalVu-PC se ele estiver aberto.
+Download the RSA API for Linux from tek.com (Support > Software, search for "RSA API") and install it as its notes explain, with its udev rule.	Transfira a RSA API para Linux em tek.com (Support > Software, pesquise por "RSA API") e instale-a conforme as notas explicam, com a regra udev.
+Open the RSA API download	Abrir o transferência da RSA API
+Tektronix RSA notes	Notas da Tektronix RSA
+Set up the RX888 MkII on Windows	Configurar o RX888 MkII no Windows
+OnAir talks to the RX888 MkII over USB with libusb. On Windows the radio needs the WinUSB driver from Zadig for both USB IDs: 04B4:00F3 (boot loader) and 04B4:00F1 (running, "RX888mk2"). Use a USB 3 port; official packages include SDDC_FX3.img in the codecs folder.	O OnAir conversa com o RX888 MkII por USB usando libusb. No Windows, o rádio precisa do driver WinUSB do Zadig para os dois IDs USB: 04B4:00F3 (carregador de inicialização) e 04B4:00F1 (em funcionamento, "RX888mk2"). Use uma porta USB 3; os pacotes oficiais incluem o SDDC_FX3.img na pasta de codecs.
+On macOS and Linux this Windows driver step does not apply; use udev rules on Linux if the radio is not listed.	No macOS e no Linux esta etapa de driver do Windows não se aplica; use regras udev no Linux se o rádio não aparecer na lista.
+Install WinUSB with Zadig (zadig.akeo.ie): Options → List All Devices.	Instale o WinUSB com o Zadig (zadig.akeo.ie): Options → List All Devices.
+Install WinUSB for 04B4:00F3, then again for 04B4:00F1 (RX888mk2).	Instale o WinUSB para 04B4:00F3 e depois de novo para 04B4:00F1 (RX888mk2).
+Unplug the USB cable, plug into a USB 3 port on the computer, then press refresh in the radio list.	Desligue o cabo USB, ligue-o a uma porta USB 3 do computador e depois prima atualizar na lista de rádios.
+Install OnAir's udev rules (install-udev-rules.sh), then unplug and replug the radio.	Instale as regras udev do OnAir (install-udev-rules.sh) e depois desligue e ligue o rádio novamente.
+Open Zadig	Abrir o Zadig
+RX888 notes	Notas do RX888
+The IC-R8600 needs Icom's firmware file	O IC-R8600 precisa do ficheiro de firmware da Icom
+The I/Q OUT port of the IC-R8600 has no program of its own: OnAir loads Icom's firmware into its RAM each time (nothing is flashed to the radio). The file is Icom's, so OnAir cannot include it.	A porta I/Q OUT do IC-R8600 não tem programa próprio: o OnAir carrega o firmware da Icom na memória RAM a cada vez (nada é gravado no rádio). O ficheiro é da Icom, por isso o OnAir não pode incluí-lo.
+Copy that file to this computer.	Copie esse ficheiro para este computador.
+Open Radio settings for the radio and choose Import Icom firmware.	Abra as Definições do rádio e escolha Importar firmware da Icom.
+Set up the IC-R8600 I/Q port on Windows	Configurar a porta I/Q do IC-R8600 no Windows
+OnAir talks to the IC-R8600 I/Q port over USB with libusb. On Windows it needs the WinUSB driver for both USB IDs: 0C26:0022 (before the firmware) and 0C26:0023 (running). Icom's own driver, HDSDR and OnAir cannot share the port.	O OnAir conversa com a porta I/Q do IC-R8600 por USB usando libusb. No Windows ela precisa do driver WinUSB para os dois IDs USB: 0C26:0022 (antes do firmware) e 0C26:0023 (em funcionamento). O driver próprio da Icom, o HDSDR e o OnAir não podem compartilhar a porta.
+This is a Windows driver problem. On this system, close any other program that uses the radio, unplug the I/Q USB cable, plug it in again and press the refresh button.	Este é um problema de driver do Windows. Neste sistema, feche qualquer outro programa que use o rádio, desligue o cabo USB I/Q, ligue-o de novo e prima o botão de atualizar.
+Close HDSDR and any other program that uses the radio.	Feche o HDSDR e qualquer outro programa que use o rádio.
+In Zadig (zadig.akeo.ie), List All Devices and install WinUSB for 0C26:0022, then again for 0C26:0023 once it has appeared.	No Zadig (zadig.akeo.ie), List All Devices e instale o WinUSB para 0C26:0022 e depois de novo para 0C26:0023 quando ele aparecer.
+Unplug and replug the I/Q USB cable, then press the refresh button.	Desligue e ligue o cabo USB I/Q novamente e prima o botão de atualizar.
+The RX888 came back on the Cypress driver	O RX888 voltou com o driver Cypress
+OnAir loaded the RX888 firmware, and the radio then reconnects as USB ID 04B4:00F1. The Cypress driver from the official RX-888 setup (the one HDSDR and ExtIO use) has that device. OnAir talks to the radio with libusb instead, and it does not ship a driver.	O OnAir carregou o firmware do RX888, e o rádio então se reconecta com o ID USB 04B4:00F1. O driver Cypress da instalação oficial do RX-888 (o que o HDSDR e o ExtIO usam) tem esse dispositivo. O OnAir conversa com o rádio usando libusb, e não inclui driver.
+This is a Windows driver. On this system, unplug the radio, plug it into a USB 3 port and try again.	Este é um driver do Windows. Neste sistema, desligue o rádio, ligue-o a uma porta USB 3 e tente de novo.
+Install the WinUSB driver once with Zadig (zadig.akeo.ie): Options, List All Devices, choose the device whose USB ID is 04B4:00F1, choose the driver WinUSB, then Install.	Instale o driver WinUSB uma vez com o Zadig (zadig.akeo.ie): Options, List All Devices, escolha o dispositivo cujo ID USB é 04B4:00F1, escolha o driver WinUSB e depois Install.
+Do the same for 04B4:00F3 if OnAir can no longer see the radio before it starts.	Faça o mesmo para 04B4:00F3 se o OnAir já não vir o rádio antes de iniciar.
+Unplug the radio, plug it into a USB 3 port and press the refresh button.	Desligue o rádio, ligue-o a uma porta USB 3 e prima o botão de atualizar.
+The RX888 did not come back after its firmware loaded	O RX888 não voltou depois de carregar o firmware
+Starting the RX888 loads a program into its USB chip. The radio disconnects (that is the USB sound) and connects again as a new device. OnAir looked for that new device and it did not show up in time.	Iniciar o RX888 carrega um programa no chip USB dele. O rádio desliga (esse é o som do USB) e se liga de novo como um dispositivo novo. O OnAir procurou esse dispositivo novo, mas ele não apareceu a tempo.
+Unplug the radio, plug it into a USB 3 port on the computer and press the refresh button.	Desligue o rádio, ligue-o a uma porta USB 3 do computador e prima o botão de atualizar.
+Try once more.	Tente mais uma vez.
+In Zadig (zadig.akeo.ie), List All Devices and install the WinUSB driver for USB ID 04B4:00F1. The USB package from the official RX-888 setup hides this device from OnAir, and OnAir does not ship a driver.	No Zadig (zadig.akeo.ie), List All Devices e instale o driver WinUSB para o ID USB 04B4:00F1. O pacote USB da instalação oficial do RX-888 esconde este dispositivo do OnAir, e o OnAir não inclui driver.
+Press the refresh button.	Prima o botão de atualizar.
+The radio is busy	O rádio está ocupado
+Another program, or another receiver in OnAir, is using this radio. Only one can use it at a time.	Outro programa, ou outro receptor no OnAir, está a usar este rádio. Só um pode usá-lo de cada vez.
+Close the other program (another SDR program, a second OnAir, a command line tool).	Feche o outro programa (outro programa SDR, um segundo OnAir, uma ferramenta de linha de comando).
+Unplug the radio, plug it in again and press the refresh button next to the radio list.	Desligue o rádio, ligue-o de novo e prima o botão de atualizar ao lado da lista de rádios.
+This account may not use the radio	Esta conta pode não usar o rádio
+The radio is plugged in, but the system does not let your account open it.	O rádio está ligado, mas o sistema não deixa sua conta abri-lo.
+If it still fails, close other SDR programs.	Se ainda falhar, feche outros programas SDR.
+The radio has the wrong driver	O rádio tem o driver errado
+The system gave the radio a driver OnAir cannot use.	O sistema deu ao rádio um driver que o OnAir não consegue usar.
+Close other SDR programs that may have taken the radio.	Feche outros programas SDR que possam ter ocupado o rádio.
+Plug the radio in on USB 3 for an RX888 MkII.	Ligue o rádio em USB 3 no caso de um RX888 MkII.
+Install WinUSB with Zadig (zadig.akeo.ie) for 04B4:00F3 and 04B4:00F1, then unplug and replug.	Instale o WinUSB com o Zadig (zadig.akeo.ie) para 04B4:00F3 e 04B4:00F1, depois desligue e ligue.
+A HackRF, Airspy or RTL-SDR needs WinUSB the same way.	Um HackRF, Airspy ou RTL-SDR precisa do WinUSB da mesma forma.
+Picture deleted.	Imagem apagada.
+Undo##picdel	Desfazer##picdel
+Delete this picture (Undo for a few seconds)	Apagar esta imagem (Desfazer por alguns segundos)
+Operating system	Sistema operacional
+Processor	Processador
+Instructions	Instruções
+Memory (RAM)	Memória (RAM)
+Graphics card	Placa de vídeo
+Graphics API	API gráfica
+GPU computing	Computação em GPU
+FFmpeg	FFmpeg
+Item	Item
+Minimum	Mínimo
+Recommended	Recomendado
+This computer	Este computador
+Green: OK. Amber: works, below the recommended. Red: below the minimum.	Verde: OK. Âmbar: funciona, abaixo do recomendado. Vermelho: abaixo do mínimo.
+Trying the encoders of this computer...	Testando os codificadores deste computador...
+work on this computer	funciona neste computador
+A red cross on an optional line is not a problem: OnAir uses another encoder, or the add-on is only for some countries.	Uma cruz vermelha numa linha opcional não é problema: o OnAir usa outro codificador, ou o complemento só serve para alguns países.
+Media	Multimédia
+FFmpeg name	Nome no FFmpeg
+works	funciona
+missing (optional)	ausente (opcional)
+Looking for the radio drivers and the radios plugged in...	Procurando os drivers e os rádios ligados...
+Copy to clipboard##usb	Copiar para a área de transferência##usb
+Copies the USB radio drivers list as text	Copia a lista de drivers de rádio USB como texto
+A driver library is only needed for its own radio. A radio with a red cross is plugged in but cannot be opened: the line says why.	Uma biblioteca de driver só é necessária para o próprio rádio. Um rádio com cruz vermelha está ligado, mas não pode ser aberto: a linha diz o motivo.
+Driver or radio	Driver ou rádio
+ready	pronto
+cannot be opened	não pode ser aberto
+No radio OnAir knows is plugged in.	Nenhum rádio que o OnAir conhece está ligado.
+Hardware	Hardware
+Copy to clipboard	Copiar para a área de transferência
+Copies everything on this page as text, for a bug report or a forum post	Copia tudo desta página como texto, para um relatório de erro ou uma postagem em fórum
+Minimum requirements	Requisitos mínimos
+Media support	Suporte de multimédia
+USB radio drivers	Drivers de rádio USB
+ship	navio
+call sign	indicativo
+Rare catch	Captura rara
+Dossier	Dossiê
+Latest messages	Mensagens recentes
+Search everything heard	Pesquisar tudo o que foi ouvido
+Call sign, ICAO address, MMSI, frequency (162.025) or a word	Indicativo, endereço ICAO, MMSI, frequência (162.025) ou uma palavra
+The message history could not be opened.	Não foi possível abrir o histórico de mensagens.
+Not heard yet.	Ainda não ouvido.
+First heard (UTC)	Primeiro ouvido (UTC)
+Last heard (UTC)	Último ouvido (UTC)
+(no identity)	(sem identificação)
+Rare catch alerts	Alertas de captura rara
+Nothing yet. Findings appear here as the decoders hear things.	Nada ainda. Os achados aparecem aqui conforme os decodificadores ouvem.
+Area	Área
+Finding	Achado
+Set your call sign and locator in the Ham radio mode to see who hears you.	Defina seu indicativo e localizador no modo Rádio amador para ver quem ouve você.
+Who hears me (FT8, FT4, JS8)	Quem me ouve (FT8, FT4, JS8)
+No station has called or answered you yet.	Nenhuma estação chamou ou respondeu você ainda.
+Their report	O relatório deles
+Your SNR	Sua SNR
+Balance	Saldo
+Their report of you minus your SNR of them: above 0 they hear you better than you hear them	O relatório deles sobre você menos a SNR sua sobre eles: acima de 0, eles ouvem você melhor do que você os ouve
+Antenna pattern from decodes	Padrão de antena a partir das decodificações
+%zu located decodes; the distance is taken out, what is left per direction:	%zu decodificações localizadas; a distância é descontada, o que sobra por direção:
+APRS network health	Saúde da rede APRS
+%d stations beacon too often, %d use an obsolete or long path	%d estações transmitem beacon com frequência demais, %d usam um caminho obsoleto ou longo
+every	a cada
+Talkgroups: busiest hours (local time)	Talkgroups: horas de maior movimento (hora local)
+No talkgroup calls yet (DMR, P25, NXDN, TETRA, trunked systems).	Nenhuma chamada de talkgroup ainda (DMR, P25, NXDN, TETRA, sistemas trunked).
+Busiest	Mais movimentado
+Next busy	Próximo movimento
+Trunk load (Erlang B)	Carga do tronco (Erlang B)
+%s: %d channels seen, the first hour is not over yet	%s: %d canais vistos, a primeira hora ainda não terminou
+%s, hour from %s UTC: %d calls, %.2f Erlang carried, %.2f offered, %d channels, blocking %.1f %%, peak %d at once	%s, hora de %s UTC: %d chamadas, %.2f Erlang transportados, %.2f oferecidos, %d canais, bloqueio %.1f %%, pico de %d simultâneos
+Automatic and test pages	Páginas automáticas e de teste
+None found yet: a capcode needs seven pages of the same text at a steady pace.	Nenhuma encontrada ainda: um capcode precisa de sete páginas do mesmo texto em ritmo constante.
+%s every %s	%s a cada %s
+Learned broadcast schedules (UTC)	Horários de transmissão aprendidos (UTC)
+None yet: a slot is learned after decodes at the same time on three days.	Nenhum ainda: um horário é aprendido depois de decodificações no mesmo horário em três dias.
+Thermals (FLARM, OGN): last 30 minutes	Térmicas (FLARM, OGN): últimos 30 minutos
+None yet: a thermal is a glider circling and climbing. They also show on the FLARM map.	Nenhuma ainda: uma térmica é um planador fazendo círculos e subindo. Elas também aparecem no mapa FLARM.
+Altitude band	Faixa de altitude
+Gliders	Planadores
+Where	Onde
+Last used (UTC)	Último uso (UTC)
+HFDL propagation: share of squitters heard per UTC hour	Propagação HFDL: parcela dos squitters ouvidos por hora UTC
+No HFDL ground station heard yet. Learned over days; kept between runs.	Nenhuma estação de solo HFDL ouvida ainda. Aprendido ao longo de dias; mantido entre as execuções.
+Best frequency this hour: %d kHz (%.1f stations' worth of squitters)	Melhor frequência nesta hora: %d kHz (%.1f estações de squitters)
+00 - 23 UTC	00 - 23 UTC
+Manoeuvre alerts (emergency squawks, steep descents and climbs, sharp turns, go-arounds) appear under Findings.	Alertas de manobra (códigos de emergência, descidas e subidas íngremes, curvas fechadas, arremetidas) aparecem em Achados.
+AIS ducting	Propagação por dutos (AIS)
+Set the receiver position (Settings) to measure AIS ranges.	Defina a posição do receptor (Definições) para medir os alcances do AIS.
+Normal range %.0f km (%zu samples), ducting beyond %.0f km, farthest ever %.0f km	Alcance normal %.0f km (%zu amostras), propagação por dutos além de %.0f km, o mais distante já registrado %.0f km
+Ducting now, since %s UTC	Propagação por dutos agora, desde %s UTC
+No ducting now.	Nenhuma propagação por dutos agora.
+NAVTEX warnings in force	Avisos NAVTEX em vigor
+None: warnings are kept from the NAVTEX messages decoded, until cancelled or expired.	Nenhum: os avisos são mantidos a partir das mensagens NAVTEX decodificadas, até serem cancelados ou expirarem.
+until %s UTC	até %s UTC
+Mesh census (Meshtastic, MeshCore, LoRa APRS, MeshCom)	Censo de malhas (Meshtastic, MeshCore, LoRa APRS, MeshCom)
+No mesh packet yet.	Nenhum pacote de malha ainda.
+%zu nodes (%zu in the last hour), %llu packets, channel use %.1f %% in the last hour	%zu nós (%zu na última hora), %llu pacotes, uso do canal %.1f %% na última hora
+Roles: %s	Funções: %s
+Hops (packets): %s	Saltos (pacotes): %s
+Busiest hours (UTC): %s	Horas de maior movimento (UTC): %s
+Fewest hops	Menos saltos
+Airtime	Tempo no ar
+LoRaWAN health	Saúde do LoRaWAN
+No LoRaWAN frame yet (LoRaWAN mode, or the mesh mode's LoRaWAN channels).	Nenhum quadro LoRaWAN ainda (modo LoRaWAN, ou os canais LoRaWAN do modo de malha).
+This hour: %u join requests, %u join accepts, %u uplinks, %u downlinks	Nesta hora: %u pedidos de entrada, %u entradas aceitas, %u uplinks, %u downlinks
+Spreading factors, last 24 h: %s	Fatores de espalhamento, últimas 24 h: %s
+%s: %.0f %% lost (%u of %u), %u repeats, %u restarts	%s: %.0f %% perdidos (%u de %u), %u repetições, %u reinícios
+My water meters (wireless M-Bus)	Meus medidores de água (M-Bus sem fio)
+Mark your own meter in the Wireless M-Bus mode (Meters, select it) to check it for leaks.	Marque o seu próprio medidor no modo M-Bus sem fio (Medidores, selecione-o) para verificar vazamentos.
+%s: %.0f L on the register; last night %s, usual %s; %.0f h since the water last stood still	%s: %.0f L no registrador; ontem à noite %s, o habitual %s; %.0f h desde que a água parou pela última vez
+Insights	Percepções
+Findings	Achados
+Ham	Rádio amador
+HF utility	Utilitários em HF
+Aviation	Aviação
+Marine	Marítimo
+IoT	IoT
+Broadcast and TV	Radiodifusão e TV
+Satellites and science	Satélites e ciência
+Analyse decodes	Analisar decodificações
+Who hears me, antenna pattern, APRS health, talkgroup activity, trunk load, automatic pages, overdue broadcasts, aircraft manoeuvres, thermals, HFDL propagation, AIS ducting, NAVTEX warnings, mesh census, LoRaWAN health, my water meter. All of it stays on this computer.	Quem me ouve, padrão de antena, saúde do APRS, atividade de talkgroups, carga do tronco, páginas automáticas, transmissões atrasadas, manobras de aeronaves, térmicas, propagação HFDL, propagação por dutos do AIS, avisos NAVTEX, censo de malhas, saúde do LoRaWAN, meu medidor de água. Tudo isso fica neste computador.
+Clear findings	Limpar achados
+Decoding ...	Decodificando ...
+%zu frames from %.1f s of recording (%llu sync words, %llu symbols)	%zu quadros de %.1f s de gravação (%llu palavras de sincronismo, %llu símbolos)
+Wrote	Gravado
+Cannot write	Não foi possível gravar
+Test signal: %d frames sent, %d decoded correctly, %zu listed (SNR %.0f dB, offset %.0f Hz, clock %.0f ppm)	Sinal de teste: %d quadros enviados, %d decodificados corretamente, %zu listados (SNR %.0f dB, desvio %.0f Hz, relógio %.0f ppm)
+Time (s)	Tempo (s)
+Sync err	Erro de sincronismo
+FEC fixed	FEC corrigido
+FEC	FEC
+bad	mau
+"0x2DD4" (hex, 4 bits per digit), "0b1011" or "1011" (bits)	"0x2DD4" (hex, 4 bits por dígito), "0b1011" ou "1011" (bits)
+Id (file name)	Id (nome do ficheiro)
+Per subcarrier	Por subportadora
+Cyclic prefix (samples)	Prefixo cíclico (amostras)
+Carrier delay (symbols before each block)	Atraso da portadora (símbolos antes de cada bloco)
+Carrier-off lead-in before each OFDM block (the transmitter's key-up delay); 0 = none	Pré-entrada com portadora desligada antes de cada bloco OFDM (o atraso de acionamento do transmissor); 0 = nenhum
+Used subcarriers	Subportadoras usadas
+Pilot every n subcarriers (0 = none)	Piloto a cada n subportadoras (0 = nenhum)
+Symbol rate below is the OFDM symbol rate; the block runs at symbol rate x (FFT size + cyclic prefix)	A taxa de símbolos abaixo é a taxa de símbolos OFDM; o bloco roda na taxa de símbolos x (tamanho da FFT + prefixo cíclico)
+Levels	Níveis
+Symbol rate (Bd)	Taxa de símbolos (Bd)
+Symbols on the air per second; with Manchester and the other line codes this counts the chips	Símbolos no ar por segundo; com Manchester e os outros códigos de linha, isto conta os chips
+Deviation (Hz, 0 = symbol rate / 2)	Desvio (Hz, 0 = taxa de símbolos / 2)
+Gaussian BT	BT gaussiano
+Differential (DPSK)	Diferencial (DPSK)
+Gray-coded symbols	Símbolos com codificação Gray
+Offset from the tuned frequency (Hz)	Desvio da frequência sintonizada (Hz)
+Filter bandwidth (Hz, 0 = automatic)	Largura de banda do filtro (Hz, 0 = automática)
+Pulse shape	Formato do pulso
+Line code	Código de linha
+A 1 changes the level (NRZ-M)	Um 1 muda o nível (NRZ-M)
+Polarity	Polaridade
+Bit order	Ordem dos bits
+Sync bit errors allowed	Erros de bit de sincronismo permitidos
+Walsh coding k (0 = off, 2 to 6)	Codificação Walsh k (0 = desligada, 2 a 6)
+k bits become one of 2^k Walsh code words of 2^k chips; the receiver picks the strongest correlation	k bits viram uma das 2^k palavras-código Walsh de 2^k chips; o receptor escolhe a correlação mais forte
+Cycle length (symbols, 0 = off)	Tamanho do ciclo (símbolos, 0 = desligado)
+Sets the shortest cycle that holds the sync word and the longest frame	Define o ciclo mais curto que contém a palavra de sincronismo e o quadro mais longo
+A frame repeats every N symbols with the sync word at the start; the receiver keeps sync across cycles	Um quadro se repete a cada N símbolos com a palavra de sincronismo no início; o receptor mantém o sincronismo entre os ciclos
+Cycles it may miss	Ciclos que podem ser perdidos
+Scrambler	Embaralhador
+Taps (e.g. 9,5)	Derivações (ex.: 9,5)
+Seed	Semente
+Field offset (bits)	Deslocamento do campo (bits)
+Field width (bits)	Largura do campo (bits)
+Multiplier	Multiplicador
+Adjust (bytes)	Ajuste (bytes)
+Shortest (bytes)	Mais curto (bytes)
+Longest (bytes)	Mais longo (bytes)
+End flag	Marcador de fim
+HDLC bit stuffing	Preenchimento de bits HDLC
+Payload data	Dados úteis
+Payload offset (bytes)	Deslocamento dos dados úteis (bytes)
+Constraint length K	Comprimento de restrição K
+Polynomials (octal, e.g. 0171,0133)	Polinômios (octal, ex.: 0171,0133)
+Tail bits	Bits de cauda
+Symbol bits	Bits do símbolo
+Field polynomial (hex)	Polinômio do corpo (hex)
+First root	Primeira raiz
+Root spacing	Espaçamento das raízes
+Interleaver rows	Linhas do entrelaçador
+Interleaver columns	Colunas do entrelaçador
+Model	Modelo
+Width (bits)	Largura (bits)
+Reflect in	Refletir entrada
+Reflect out	Refletir saída
+First byte covered	Primeiro byte coberto
+List frames with a wrong check value	Listar quadros com valor de verificação errado
+Scale	Escala
+Names (0=off, 1=on)	Nomes (0 = desligado, 1 = ligado)
+Add a field	Adicionar um campo
+Offsets count bits from the first bit after the sync word (after FEC and descrambling).	Os deslocamentos contam bits a partir do primeiro bit depois da palavra de sincronismo (depois do FEC e do desembaralhamento).
+when	quando
+{name} is a field's value, {name.units} its units, {name.raw} the raw number; {_crc}, {_len}, {_hex}.	{name} é o valor de um campo, {name.units} a unidade dele, {name.raw} o número bruto; {_crc}, {_len}, {_hex}.
+Examples	Exemplos
+Nothing saved yet	Nada guardado ainda
+New	Novo
+Open file...	Abrir ficheiro...
+Keep it in the data folder (modes/<id>.json)	Manter na pasta de dados (modes/<id>.json)
+Save as file...	Guardar como ficheiro...
+Update the mode	Atualizar o modo
+Register as mode	Registar como modo
+In the mode list under CUSTOM MODES:	Na lista de modos em MODOS PERSONALIZADOS:
+Save it and list it as a mode of its own (group CUSTOM MODES): picking it tunes to its frequency and decodes the live signal on receiver 1	Guarde e liste como um modo próprio (grupo MODOS PERSONALIZADOS): ao escolhê-lo, sintoniza na frequência dele e decodifica o sinal ao vivo no receptor 1
+Remove the mode	Remover o modo
+Removed from the mode list (the entry goes at the next start); the definition file is kept.	Removido da lista de modos (a entrada sai na próxima inicialização); o ficheiro de definição é mantido.
+The definition is valid.	A definição é válida.
+The definition is valid, with warnings:	A definição é válida, com avisos:
+%d errors: the definition does not run until they are fixed	%d erros: a definição não roda até que sejam corrigidos
+Decode a recording with this definition, or a test signal made from it (random frame contents, with the noise and errors you set).	Decodifique uma gravação com esta definição, ou um sinal de teste feito a partir dela (conteúdo de quadros aleatório, com o ruído e os erros que você definir).
+Added to the definition's own offset; read it off the waterfall of the recording	Somado ao deslocamento próprio da definição; leia-o na cascata da gravação
+Test on recording	Testar na gravação
+Test signal	Sinal de teste
+SNR (dB)	SNR (dB)
+Frequency error (Hz)	Erro de frequência (Hz)
+Clock error (ppm)	Erro de relógio (ppm)
+Generate and decode	Gerar e decodificar
+Save the test signal...	Guardar o sinal de teste...
+Mode Builder	Construtor de modos
+Form	Formulário
+The JSON has errors; the form shows the last valid definition and editing it replaces the JSON.	O JSON tem erros; o formulário mostra a última definição válida, e editá-lo substitui o JSON.
+JSON	JSON
+Tidy	Organizar
+Rewrite the JSON in the standard layout (valid definitions only)	Reescreve o JSON no formato padrão (somente definições válidas)
+Paste	Colar
+Format: docs/MODE-BUILDER.md (the Signal Lab writes the same JSON)	Formato: docs/MODE-BUILDER.md (o Laboratório de sinais grava o mesmo JSON)
+The Mode Builder makes a decoder from a description of a digital protocol: modulation, sync word, frame length, error correction, check value and fields. Build one, test it on a recording or on a test signal made from it, then register it: it is listed here as a mode of its own.	O Construtor de modos cria um decodificador a partir da descrição de um protocolo digital: modulação, palavra de sincronismo, tamanho do quadro, correção de erros, valor de verificação e campos. Crie um, teste-o numa gravação ou num sinal de teste feito a partir dele, e depois registre-o: ele aparece aqui como um modo próprio.
+Open the Mode Builder	Abrir o Construtor de modos
+No custom modes yet.	Nenhum modo personalizado ainda.
+Your custom modes	Seus modos personalizados
+instantaneous frequency (Hz)	frequência instantânea (Hz)
+envelope (1 = full scale)	envoltória (1 = escala plena)
+Measured values saved to the definition.	Valores medidos salvos na definição.
+Waiting for a signal: the view fills while the squelch is open.	Aguardando um sinal: a visualização se preenche enquanto o silenciador está aberto.
+orange: slicer thresholds, green: measured level centres	laranja: limiares do fatiador, verde: centros de nível medidos
+crosses: ideal points, dots: symbols after carrier recovery	cruzes: pontos ideais, pontos: símbolos depois da recuperação da portadora
+%d of %d level clusters found    separation %.1f    %s %.1f dB	%d de %d agrupamentos de nível encontrados    separação %.1f    %s %.1f dB
+eye SNR	SNR do olho
+EVM %.1f %%    Eb/N0 %.1f dB    carrier offset %+.0f Hz	EVM %.1f %%    Eb/N0 %.1f dB    desvio da portadora %+.0f Hz
+threshold %zu: %.4g %s (measured %.4g)	limiar %zu: %.4g %s (medido %.4g)
+measured deviation %.0f Hz    offset %+.0f Hz	desvio medido %.0f Hz    desvio %+.0f Hz
+The clusters are not separate yet: weak signal, wrong symbol rate or deviation, or only noise.	Os agrupamentos ainda não estão separados: sinal fraco, taxa de símbolos ou desvio errados, ou só ruído.
+Use measured deviation / offset	Usar desvio / deslocamento medido
+Writes the measured deviation and the carrier offset into the definition.	Grava na definição o desvio medido e o deslocamento da portadora.
+Writes the measured carrier offset into the definition.	Grava na definição o deslocamento da portadora medido.
+The slicer thresholds follow the signal by themselves; nothing to write.	Os limiares do fatiador acompanham o sinal sozinhos; nada a gravar.
+This custom mode is not registered any more.	Este modo personalizado não está mais registrado.
+Edit in Mode Builder	Editar no Construtor de modos
+Custom modes run on receiver 1.	Modos personalizados rodam no receptor 1.
+%s %d, %.0f Bd    symbols %llu    sync words %llu    frames %llu    %s    last SNR %.0f dB	%s %d, %.0f Bd    símbolos %llu    palavras de sincronismo %llu    quadros %llu    %s    última SNR %.0f dB
+Custom mode: signal	Modo personalizado: sinal
+Custom mode: listening	Modo personalizado: escutando
+The definition does not load:	A definição não carrega:
+From the Protocol lab: check the frame length, the fields and the check value, then test it on the recording.	No Laboratório de protocolos: verifique o tamanho do quadro, os campos e o valor de verificação, depois teste na gravação.
+Whole-span carrier detector	Detector de portadoras em toda a faixa
+Threshold dB	Limiar dB
+A carrier must be this far above the noise floor to be found	Uma portadora precisa de estar este tanto acima do piso de ruído para ser encontrada
+Quiet below dB	Silêncio abaixo de dB
+Hysteresis: a found carrier counts as quiet only below this	Histerese: uma portadora encontrada só conta como silenciosa abaixo deste valor
+Minimum SNR dB	SNR mínima dB
+Mode's own dwell and hold	Permanência e retenção próprias do modo
+A new carrier must stay on this long before it is decoded	Uma nova portadora precisa permanecer este tempo antes de ser decodificada
+Hold s	Retenção s
+A quiet carrier keeps its decoder this long	Uma portadora silenciosa mantém o decodificador por este tempo
+Carriers at most	Portadoras no máximo
+When the decoders take longer than this share of real time, the weakest carrier is dropped (never the one you listen to)	Quando os decodificadores levarem mais do que esta fatia do tempo real, a portadora mais fraca é descartada (nunca a que você ouve)
+Channel spacing of the search. Automatic uses the mode's own (12.5 kHz for DMR). The raster passes through the channel you are tuned to.	Espaçamento de canais da busca. Automático usa o do próprio modo (12,5 kHz para DMR). A grade passa pelo canal em que você está sintonizado.
+Snap found frequencies to the raster	Ajustar as frequências encontradas à grade
+Show each carrier on its channel centre instead of the measured frequency, which wanders a few hundred Hz with the transmitter's drift.	Mostra cada portadora no centro do canal, em vez da frequência medida, que oscila algumas centenas de Hz com a deriva do transmissor.
+Known channels first	Canais conhecidos primeiro
+Channels of this mode in the frequency database are found at a 3 dB lower threshold	Canais deste modo no banco de frequências são encontrados com um limiar 3 dB menor
+only	somente
+Carriers in the span (click: listen and show; double click or Tune: tune to it)	Portadoras na faixa (clique: ouvir e mostrar; clique duplo ou Sintonizar: sintonizar nela)
+Settings##wide	Definições##wide
+noise %.1f dB, %zu carriers, CPU %.0f %% of real time, at most %d	ruído %.1f dB, %zu portadoras, CPU %.0f %% do tempo real, no máximo %d
+too slow: the weakest carriers were dropped (%llu); raise the CPU limit or narrow the span	lento demais: as portadoras mais fracas foram descartadas (%llu); aumente o limite de CPU ou estreite a faixa
+filter	filtro
+locked only	somente travados
+on air only	somente no ar
+Age	Idade
+a known channel of this mode (frequency database)	um canal conhecido deste modo (banco de frequências)
+held %.0f s	retido %.0f s
+Rec	Gravar
+Stop the IQ recording of this carrier	Parar a gravação IQ desta portadora
+Record this carrier's IQ (WAV, 4 samples per channel step) to the carriers folder	Gravar o IQ desta portadora (WAV, 4 amostras por passo de canal) na pasta de portadoras
+Last 7 days	Últimos 7 dias
+Last 30 days	Últimos 30 dias
+MHz (0 = open)	MHz (0 = aberto)
+Source file	Ficheiro de origem
+Best match first	Melhor correspondência primeiro
+Recording:	Gravação:
+Open mode screen	Abrir ecrã do modo
+Export TXT	Exportar TXT
+Export GeoJSON	Exportar GeoJSON
+Rebuild index	Reconstruir índice
+Notches	Notches
+Narrow band-stops in front of the spectrum, the waterfall and the decoders, for a birdie you point at: right-click a peak on the spectrum and choose Add notch here. 'Stays at this RF frequency' keeps cancelling the same carrier when you retune; 'Follows the tuning' keeps the same offset from the centre (an image or LO artefact of the radio). The spectrum shows the signal after the notch.	Filtros rejeita-faixa estreitos antes do espectro, da cascata e dos decodificadores, para um sinal espúrio que você aponta: clique com o botão direito num pico do espectro e escolha Adicionar notch aqui. 'Fica nesta frequência de RF' continua cancelando a mesma portadora quando você muda a sintonia; 'Acompanha a sintonia' mantém o mesmo deslocamento em relação ao centro (um artefato de imagem ou de oscilador local do rádio). O espectro mostra o sinal depois do notch.
+Notch on	Notch ligado
+Offset from the centre of the capture. Type Hz, kHz or MHz (a bare number is kHz); a minus sign is below the centre.	Deslocamento em relação ao centro da captura. Escreva Hz, kHz ou MHz (um número sem unidade é kHz); um sinal de menos fica abaixo do centro.
+Radio frequency of the carrier. Type Hz, kHz or MHz (a bare number is MHz).	Frequência de RF da portadora. Escreva Hz, kHz ou MHz (um número sem unidade é MHz).
+Width of the cut, 25 Hz to 5 kHz. A narrow notch removes a carrier; a wider one forgives a carrier that drifts.	Largura do corte, de 25 Hz a 5 kHz. Um notch estreito remove uma portadora; um mais largo perdoa uma portadora que deriva.
+Stays at this RF frequency	Fica nesta frequência de RF
+Follows the tuning	Acompanha a sintonia
+None. Right-click a peak on the spectrum: Add notch here.	Nenhum. Clique com o botão direito num pico do espectro: Adicionar notch aqui.
+Delete all notches	Apagar todos os notches
+Add a notch at the tuned frequency	Adicionar um notch na frequência sintonizada
+CubeSat	CubeSat
+Picture (two channels)	Imagem (dois canais)
+Instrument data	Dados de instrumentos
+High-resolution picture	Imagem de alta resolução
+Picture (three channels)	Imagem (três canais)
+Space-weather telemetry	Telemetria de clima espacial
+Microwave scans	Varreduras de micro-ondas
+Platform messages	Mensagens da plataforma
+Pictures, during announced events	Imagens, durante eventos anunciados
+APRS packets	Pacotes APRS
+Activity monitor	Monitor de atividade
+LoRa frames	Quadros LoRa
+Telemetry frames	Quadros de telemetria
+IQ recording only (framing not decoded)	Somente gravação IQ (enquadramento não decodificado)
+IQ recording only	Somente gravação IQ
+skipped: receiver in use	ignorado: receptor em uso
+skipped: transmitting	ignorado: transmitindo
+Download TLEs from Keplerpass	Transferir TLEs do Keplerpass
+From: Celestrak, Keplerpass, and any TLE servers you add	De: Celestrak, Keplerpass e de quaisquer servidores TLE que você adicionar
+Hide TLE servers	Ocultar servidores TLE
+Manage TLE servers	Gerenciar servidores TLE
+Built-in: Celestrak and Keplerpass (always available)	Integrados: Celestrak e Keplerpass (sempre disponíveis)
+Add server	Adicionar servidor
+About the Doppler fit	Sobre o ajuste de Doppler
+now, %d min left	agora, faltam %d min
+Orbits: built-in set, %.0f days old	Órbitas: conjunto integrado, com %.0f dias
+Orbits: updated %.0f h ago	Órbitas: atualizadas há %.0f h
+Orbits: updated %.0f days ago	Órbitas: atualizadas há %.0f dias
+Orbits: from files	Órbitas: a partir de ficheiros
+Satellite orbits age: older ones predict the times less well. They update by themselves once a day while this window is open or a pass is armed; without a network the saved and built-in ones are used.	As órbitas de satélites envelhecem: as mais antigas preveem os horários com menos precisão. Elas se atualizam sozinhas uma vez por dia enquanto esta janela estiver aberta ou uma passagem estiver armada; sem rede, são usadas as salvas e as integradas.
+poor	mau
+low	baixo
+fair	razoável
+excellent	excelente
+find a satellite (name)	encontrar um satélite (nome)
+On the map with its last and next orbit and its footprint	No mapa, com a última e a próxima órbita e a área de cobertura
+az %.0f  el %.0f  range %.0f km	az %.0f  el %.0f  alcance %.0f km
+%+.1f kHz at AOS, %+.1f kHz at LOS	%+.1f kHz no AOS, %+.1f kHz no LOS
+%s - %s  max %.0f°  %d:%02d  %s > %s	%s - %s  máx. %.0f°  %d:%02d  %s > %s
+Orbit %.1f days old at this pass	Órbita com %.1f dias nesta passagem
+The times could be off by about %.0f s. Update the orbits.	Os horários podem estar errados em cerca de %.0f s. Atualize as órbitas.
+Stop this pass	Parar esta passagem
+Cancel this pass	Cancelar esta passagem
+At AOS the receiver tunes, sets the mode, follows the Doppler shift, records and decodes, then saves. A receiver in another mode is switched for the pass and put back afterwards.	No AOS o receptor sintoniza, define o modo, acompanha o desvio Doppler, grava e decodifica, depois guarda. Um receptor em outro modo é trocado para a passagem e recolocado depois.
+The antenna mount follows the pass.	A montagem da antena acompanha a passagem.
+peak over %.0f deg	pico acima de %.0f graus
+Lists a pass when it climbs at least this high. A listed pass is still received from horizon to horizon.	Lista uma passagem quando ela sobe pelo menos até esta altura. Uma passagem listada ainda é recebida do horizonte ao horizonte.
+Only what my setup can hear	Somente o que minha montagem consegue ouvir
+Hides passes whose frequency is outside the selected radio or antenna. Nothing is blocked: untick it to arm anything.	Oculta as passagens cuja frequência está fora do rádio ou da antena selecionados. Nada é bloqueado: desmarque para armar qualquer uma.
+Any antenna	Qualquer antena
+VHF (137-146 MHz)	VHF (137-146 MHz)
+UHF (400-470 MHz)	UHF (400-470 MHz)
+VHF + UHF	VHF + UHF
+L-band dish (1.4-1.8 GHz)	Antena parabólica em banda L (1,4-1,8 GHz)
+and %d more	e mais %d
+Starts	Início
+conflict with %s	conflito com %s
+Track and record this pass: at AOS the receiver tunes, sets the mode, follows the Doppler shift and records	Rastrear e gravar esta passagem: no AOS o receptor sintoniza, define o modo, acompanha o desvio Doppler e grava
+Follow and schedule	Acompanhar e agendar
+following #%d	acompanhando #%d
+Follow the satellite	Acompanhar o satélite
+Every pass of this satellite, as long as this is ticked. To receive one pass, arm it instead.	Cada passagem deste satélite, enquanto estiver marcado. Para receber uma passagem, arme-a.
+Point the antenna mount	Apontar a montagem da antena
+Drives the rotator or telescope mount set up in View > Antenna rotator: waits at the rise point, follows the satellite, parks at LOS	Controla o rotor ou a montagem de telescópio configurados em Exibir > Rotor de antena: aguarda no ponto de nascer, acompanha o satélite, estaciona no LOS
+horizon %.0f deg	horizonte %.0f graus
+Raise it for hills or buildings: AOS and LOS are worked out for this elevation	Aumente para colinas ou prédios: o AOS e o LOS são calculados para esta elevação
+Show retired satellites	Mostrar satélites aposentados
+Satellites that have stopped transmitting for good (NOAA 15, 18 and 19, decommissioned in 2025)	Satélites que pararam de transmitir de vez (NOAA 15, 18 e 19, desativados em 2025)
+Take every listed pass by itself	Tomar cada passagem listada isoladamente
+Takes the passes the filters list, highest priority first. Overlapping passes are trimmed or skipped; a pass you armed always wins over these.	Pega as passagens que os filtros listam, da maior prioridade para a menor. Passagens sobrepostas são aparadas ou ignoradas; uma passagem que você armou sempre tem prioridade sobre elas.
+Also switch a running receiver	Também trocar um receptor em funcionamento
+Finished passes	Passagens concluídas
+Update orbits	Atualizar órbitas
+The world map with the chosen satellites' orbits, footprints and day and night	O mapa-múndi com as órbitas, as áreas de cobertura e o dia e a noite dos satélites escolhidos
+working out the passes: the next one will be armed	calculando as passagens: a próxima será armada
+Getting the satellite orbits from celestrak.org...	Obtendo as órbitas dos satélites de celestrak.org...
+No orbits for this satellite yet: update them in View > Passes.	Ainda não há órbitas para este satélite: atualize-as em Exibir > Passagens.
+Working out the next pass...	Calculando a próxima passagem...
+No pass of this satellite in the next two days.	Nenhuma passagem deste satélite nos próximos dois dias.
+(updating the orbits from celestrak.org)	(atualizando as órbitas de celestrak.org)
+Save pictures to	Guardar imagens em
+Pictures you save go to a folder per mode inside this one, named by date, time and mode.	As imagens que você guardar vão para uma pasta por modo dentro desta, nomeada pela data, hora e modo.
+Open folder##picsave	Abrir pasta##picsave
+Open folder##picsaved	Abrir pasta##picsaved
+OOK / ASK	OOK / ASK
+2FSK / GFSK	2FSK / GFSK
+4FSK	4FSK
+Open in Mode Builder	Abrir no Construtor de modos
+Turn this result into a decoder: the Mode Builder opens with a definition made from it	Transforme este resultado em um decodificador: o Construtor de modos abre com uma definição feita a partir dele
+Measure this radio's clock error	Medir o erro de relógio deste rádio
+Measures how far this radio's clock is off against a signal of known frequency and sets the ppm correction for this radio. Let the radio warm up for about 10 minutes first.	Mede o quanto o relógio deste rádio está desviado em relação a um sinal de frequência conhecida e define a correção em ppm para este rádio. Deixe o rádio aquecer por cerca de 10 minutos antes.
+This radio has no frequency correction setting: the result cannot be applied.	Este rádio não tem ajuste de correção de frequência: o resultado não pode ser aplicado.
+Method	Método
+The station the receiver is tuned to	A estação em que o receptor está sintonizado
+Typed carrier	Portadora digitada
+or an AM carrier of known frequency (MHz, 0 = list)	ou uma portadora AM de frequência conhecida (MHz, 0 = lista)
+A station's pilot is not always exact: repeat on two or three stations. Strong, steady stations are best.	O piloto de uma estação nem sempre é exato: repita em duas ou três estações. As estações fortes e estáveis são as melhores.
+The ATSC pilot sits 309.44 kHz above the lower channel edge; the radio is tuned to it. A main carrier, accurate to a fraction of a ppm.	O piloto ATSC fica 309,44 kHz acima da borda inferior do canal; o rádio é sintonizado nele. Uma portadora principal, precisa a uma fração de ppm.
+Time stations and long/medium-wave broadcast carriers are exact. The radio must reach the frequency (direct sampling or an upconverter below 24 MHz).	As estações de hora certa e as portadoras de radiodifusão em ondas longas/médias são exatas. O rádio precisa alcançar a frequência (amostragem direta ou um conversor de subida abaixo de 24 MHz).
+Expected frequency (MHz)	Frequência esperada (MHz)
+Observed frequency (MHz)	Frequência observada (MHz)
+Type the frequency a signal shows with the present setting, and the frequency it should have.	Escreva a frequência que um sinal mostra com a definição atual, e a frequência que ele deveria ter.
+Done: %+.2f ppm (95%% interval +-%.2f ppm).	Concluído: %+.2f ppm (intervalo de 95%% +-%.2f ppm).
+Quick check	Verificação rápida
+A short measurement with the present correction: does it still hold? Nothing is stored.	Uma medição curta com a correção atual: ela ainda vale? Nada é guardado.
+Track drift (10 min)	Acompanhar a deriva (10 min)
+Measure every minute or so for 10 minutes and draw the drift: shows when the radio has warmed up.	Meça a cada minuto, aproximadamente, durante 10 minutos e desenhe a deriva: mostra quando o rádio aqueceu.
+Drift track (ppm over time)	Curva de deriva (ppm ao longo do tempo)
+%d measurements this session: %+.2f ppm, 95%% interval +-%.2f ppm.	%d medições nesta sessão: %+.2f ppm, intervalo de 95%% +-%.2f ppm.
+Apply %+.2f ppm to this radio	Aplicar %+.2f ppm a este rádio
+Icom IC-R8600 firmware	Firmware do Icom IC-R8600
+Firmware found.	Firmware encontrado.
+Needs Icom firmware, see ?	Precisa do firmware da Icom, veja ?
+Import Icom firmware...	Importar firmware da Icom...
+Firmware stored in 	Firmware guardado em 
+Choose IC-R8600_usb_iq.spt (or spt_seq.json). OnAir converts it, checks its SHA-256 and keeps a copy in your OnAir folder.	Escolha IC-R8600_usb_iq.spt (ou spt_seq.json). O OnAir o converte, verifica o SHA-256 dele e guarda uma cópia na sua pasta do OnAir.
+Icom IC-R8600 (I/Q)	Icom IC-R8600 (I/Q)
+Where to get it	Onde obter
+What OnAir does	O que o OnAir faz
+Windows, Linux	Windows, Linux
+Driver written from the work of Topol (in collaboration with AI, MIT) and Pieter Ibelings (ic-r8600-usb-iq, MIT).	Driver escrito a partir do trabalho de Topol (em colaboração com AI, MIT) e de Pieter Ibelings (ic-r8600-usb-iq, MIT).
+Loading driver settings...	A carregar as definições do driver...
+Search name, tag or note (#tag = exact tag)	Pesquisar nome, etiqueta ou nota (#etiqueta = etiqueta exata)
+Advanced##libadv	Avançado##libadv
+No tags yet: use Edit on a recording to add tags and a note.	Nenhuma etiqueta ainda: use Editar numa gravação para adicionar etiquetas e uma nota.
+Clear filter	Limpar filtro
+Edit##rectag	Editar##rectag
+Tags and a note for this recording	Etiquetas e uma nota para esta gravação
+Tags, separated by commas	Etiquetas, separadas por vírgulas
+Save##rectag	Guardar##rectag
+Cancel##rectag	Cancelar##rectag
+Does the radio show in the Source list?	O rádio aparece na lista de Fontes?
+Unplug the radio and plug it into another USB port with a data cable. On Linux, check the radio's udev rules (Help > Troubleshooting). Then pick the radio again in the Source list.	Desligue o rádio e ligue-o em outra porta USB com um cabo de dados. No Linux, verifique as regras udev do rádio (Ajuda > Solução de problemas). Depois escolha o rádio de novo na lista de Fontes.
+Is the antenna connected to the radio's receive port?	A antena está ligada à porta de recepção do rádio?
+Connect the antenna to the port the radio labels for receive, and tighten the connector. Try another antenna cable if you have one.	Ligue a antena à porta que o rádio indica para recepção, e aperte o conector. Tente outro cabo de antena, se tiver um.
+Does the spectrum show signal when you tune to a station you know is on the air?	O espectro mostra sinal quando você sintoniza uma estação que você sabe que está no ar?
+Check the frequency and the band for the mode, then raise the gain a little. Make sure the sample rate is Auto.	Confira a frequência e a faixa do modo, depois aumente um pouco o ganho. Verifique se a taxa de amostragem está em Automática.
+Does the radio accept the sample rate the mode needs?	O rádio aceita a taxa de amostragem que o modo precisa?
+Set the sample rate to Auto. A radio cannot run at every rate, so OnAir then picks the nearest rate the radio offers.	Defina a taxa de amostragem como Automática. Um rádio não funciona em todas as taxas, então o OnAir escolhe a taxa mais próxima que o rádio oferece.
+Do you hear sound when Listen is on?	Você ouve som quando Ouvir está ligado?
+Turn Listen on, raise the volume, and choose the output device in the audio output popup.	Ligue Ouvir, aumente o volume e escolha o dispositivo de saída no menu de saída de áudio.
+Answer what you can. Each No shows one thing to try.	Responda o que puder. Cada Não mostra uma coisa a tentar.
+Yes	Sim
+Antenna rotator	Rotor de antena
+Antenna rotator or telescope mount: GS-232 / Yaesu, Hamlib rotctld (works with almost any rotator) or ASCOM Alpaca. Corrected az/el include your offsets below.	Rotor de antena ou montagem de telescópio: GS-232 / Yaesu, Hamlib rotctld (funciona com quase qualquer rotor) ou ASCOM Alpaca. Az/el corrigidos incluem seus deslocamentos abaixo.
+Serial	Serial
+TCP	TCP
+Hamlib rotctld	Hamlib rotctld
+ASCOM Alpaca	ASCOM Alpaca
+Start rotctld (Hamlib) for your rotator, then connect here. Goto mounts.	Inicie o rotctld (Hamlib) para o seu rotor e depois ligue aqui. Montagens Goto.
+Alpaca runs over HTTP on every OS. On Windows, reach an ASCOM driver through the ASCOM Remote server. Takes Alt/Az positions, and axis speeds when the mount allows it.	O Alpaca funciona por HTTP em todos os sistemas. No Windows, alcance um driver ASCOM pelo servidor ASCOM Remote. Aceita posições Alt/Az e velocidades dos eixos quando a montagem permitir.
+Telescope number	Número do telescópio
+Find Alpaca servers	Encontrar servidores Alpaca
+No Alpaca server answered on this network.	Nenhum servidor Alpaca respondeu nesta rede.
+Test connection	Testar ligação
+testing…	testando…
+Connect on start	Ligar ao iniciar
+Calibration and limits	Calibração e limites
+Azimuth offset (°)	Deslocamento de azimute (°)
+Elevation offset (°)	Deslocamento de elevação (°)
+Corrected = mechanical + offset. Map bearings use corrected azimuth.	Corrigido = mecânico + deslocamento. As direções no mapa usam o azimute corrigido.
+Shortest path azimuth	Azimute de menor caminho
+Limit azimuth travel	Limitar o curso do azimute
+Az min	Az mín
+Az max	Az máx
+Limit elevation travel	Limitar o curso da elevação
+El min	El mín
+El max	El máx
+Park azimuth	Azimute de repouso
+Park elevation	Elevação de repouso
+Calibrate with a geostationary satellite	Calibrar com um satélite geoestacionário
+Peak the dish on a DVB-S signal from the satellite (signal meter or OnAir lock). Leave the rotator as it is — even if it reads 0° when you are not on north. OnAir compares the true sky direction to the mechanical reading and stores the offset.	Aponte a parabólica para o pico de um sinal DVB-S do satélite (medidor de sinal ou travamento do OnAir). Deixe o rotor como está — mesmo que ele marque 0° quando você não estiver no norte. O OnAir compara a direção verdadeira do céu com a leitura mecânica e guarda o deslocamento.
+Set the receiver position in ADS-B or View > Map first.	Defina antes a posição do receptor no ADS-B ou em Exibir > Mapa.
+No catalogued GEO slots above 5° elevation from here.	Nenhuma posição GEO catalogada acima de 5° de elevação daqui.
+Calibrate azimuth from peaked satellite	Calibrar o azimute pelo satélite no pico
+Calibrate elevation from peaked satellite	Calibrar a elevação pelo satélite no pico
+Calibrate az + el from peaked satellite	Calibrar az + el pelo satélite no pico
+Auto-find azimuth offset (signal peak)	Localizar automaticamente o deslocamento de azimute (pico de sinal)
+Sweeps ±24° on the rotator and picks the strongest DVB-S/S2 lock (Ku or L-band) or spectrum carrier, then sets the offset to the selected satellite. Tune near the signal first.	Varre ±24° no rotor e escolhe o travamento DVB-S/S2 mais forte (banda Ku ou L) ou a portadora do espectro, depois define o deslocamento para o satélite selecionado. Sintonize perto do sinal primeiro.
+Go to computed aim (rough)	Ir para a mira calculada (aproximada)
+Uses current offsets. After calibration this should match the satellite; before calibration, peak on signal first, then calibrate.	Usa os deslocamentos atuais. Depois da calibração, isto deve coincidir com o satélite; antes da calibração, ache o pico do sinal primeiro e depois calibre.
+Manual aim	Mira manual
+Or point at a landmark / north: enter the true bearing and apply.	Ou aponte para um marco / o norte: escreva o rumo verdadeiro e aplique.
+True azimuth now (°)	Azimute verdadeiro agora (°)
+North = 0°	Norte = 0°
+True elevation now (°)	Elevação verdadeira agora (°)
+Set azimuth offset from aim	Definir deslocamento de azimute pela mira
+(connect and read position)	(ligue e leia a posição)
+Set elevation offset from aim	Definir deslocamento de elevação pela mira
+Use a known tilt (e.g. 0° horizontal) with the antenna at that angle.	Use uma inclinação conhecida (ex.: 0° horizontal) com a antena nesse ângulo.
+Point the mount at the tracked satellite	Apontar a montagem para o satélite rastreado
+Turn on Track in View > Satellite passes. The mount waits at the rise point before AOS, follows the satellite through the pass (with axis speeds on mounts that take them) and parks or stops at LOS.	Ligue Rastrear em Exibir > Passagens de satélites. A montagem aguarda no ponto de nascer antes do AOS, acompanha o satélite durante a passagem (com velocidades dos eixos nas montagens que as aceitam) e estaciona ou para no LOS.
+Park after the pass (otherwise stop)	Estacionar após a passagem (senão parar)
+Choose a connection above first.	Escolha primeiro uma ligação acima.
+This mount takes axis speeds: smooth tracking.	Esta montagem aceita velocidades dos eixos: rastreamento suave.
+Goto mount: a new position about once a second.	Montagem Goto: uma nova posição aproximadamente a cada segundo.
+Rotator is off.	O rotor está desligado.
+Connected	Ligado
+Show mechanical position	Mostrar posição mecânica
+position unknown (not connected or no reply yet)	posição desconhecida (não ligado ou sem resposta ainda)
+Azimuth (corrected)	Azimute (corrigido)
+Elevation (corrected)	Elevação (corrigida)
+Park	Estacionar
+Read position	Ler posição
+Point at a bearing from the receiver (ADS-B / Map position):	Apontar para um rumo a partir do receptor (posição do ADS-B / Mapa):
+Point rotator	Apontar o rotor
+Set the receiver position in ADS-B or View > Map to use bearings.	Defina a posição do receptor no ADS-B ou em Exibir > Mapa para usar os rumos.
+Download failed	Falha no transferência
+SatNOGS transmitters	Transmissores SatNOGS
+Downloads the public SatNOGS DB lists (db.satnogs.org, read only, nothing is sent). Cached for 24 hours.	Transfere as listas públicas do banco SatNOGS (db.satnogs.org, somente leitura, nada é enviado). Guardadas em cache por 24 horas.
+list age	idade da lista
+no list yet: press Refresh	nenhuma lista ainda: prima Atualizar
+Alive only	Somente ativos
+receiver position not set: passes are for a placeholder	posição do receptor não definida: as passagens são para um valor provisório
+Next pass	Próxima passagem
+Sets the frequency and opens the OnAir mode that fits this mode	Define a frequência e abre o modo do OnAir que combina com este modo
+Sets the frequency (OnAir has no decoder for this mode)	Define a frequência (o OnAir não tem decodificador para este modo)
+Press Refresh to download the list	Prima Atualizar para transferir a lista
+analysing	analisando
+reading the recording	lendo a gravação
+selection at %.4f MHz, %.1f kHz wide, %.2f s	seleção em %.4f MHz, %.1f kHz de largura, %.2f s
+Paste one frame or stream per line, as bits (0/1) or hex.	Cole um quadro ou fluxo por linha, em bits (0/1) ou hex.
+analysing the bits	analisando os bits
+making and analysing a test signal	criando e analisando um sinal de teste
+Spectrum selection	Seleção no espectro
+How to select	Como selecionar
+Select the unknown signal on the spectrum: the Identify tool (key I) or Shift+drag across it. While this window is open the samples of that selection are kept, and the lab analyses them.	Selecione o sinal desconhecido no espectro: a ferramenta Identificar (tecla I) ou Shift + arrastar sobre ele. Enquanto esta janela estiver aberta, as amostras dessa seleção são mantidas, e o laboratório as analisa.
+Analyse each new selection	Analisar cada nova seleção
+Analyse the last selection	Analisar a última seleção
+Start the radio (or a recording) first.	Inicie o rádio (ou uma gravação) primeiro.
+No selection yet.	Nenhuma seleção ainda.
+Paste bits	Colar bits
+Bits you already have (from another tool): one frame or stream per line, as 0/1 or hex. Stages 4 to 6 run on them.	Bits que você já tem (de outra ferramenta): um quadro ou fluxo por linha, em 0/1 ou hex. As etapas 4 a 6 rodam sobre eles.
+Analyse the bits	Analisar os bits
+A made-up signal with a known structure (the same generator as the evaluation): see what the lab finds, then compare with what was sent.	Um sinal inventado com estrutura conhecida (o mesmo gerador da avaliação): veja o que o laboratório encontra e depois compare com o que foi enviado.
+Signal number	Número do sinal
+Make and analyse	Criar e analisar
+Saved analysis	Análise guarda
+An analysis saved before (its frames, fields and notes).	Uma análise guarda antes (seus quadros, campos e notas).
+Load...	Carregar...
+loading	a carregar
+Order (0 auto)	Ordem (0 = automática)
+Symbol rate (Bd, 0 = estimate)	Taxa de símbolos (Bd, 0 = estimar)
+Shortest pause between bursts (ms)	Pausa mais curta entre rajadas (ms)
+Sent:	Enviado:
+Copy the log	Copiar o registo
+Bandwidth %.0f Hz (99 %% of the power), %.0f Hz at -3 dB	Largura de banda %.0f Hz (99 %% da potência), %.0f Hz em -3 dB
+Carrier offset %+.1f Hz, SNR %.1f dB	Desvio da portadora %+.1f Hz, SNR %.1f dB
+%zu burst(s), on %.0f %% of the time, mean burst %.2f ms%s	%zu rajada(s), ativa %.0f %% do tempo, rajada média %.2f ms%s
+ (continuous)	 (contínuo)
+The bursts repeat every %.3f ms	As rajadas se repetem a cada %.3f ms
+Family	Família
+Used: %s-%d	Usado: %s-%d
+Deviation %.0f Hz, tone spacing %.0f Hz, modulation index %.2f	Desvio %.0f Hz, espaçamento de tons %.0f Hz, índice de modulação %.2f
+Spread-spectrum hint: noise-like, or a repeating chip code.	Indício de espalhamento espectral: semelhante a ruído, ou um código de chips que se repete.
+envelope variation %.2f, kurtosis %.2f, near-zero %.0f %%, x^n lines %.0f / %.0f / %.0f / %.0f, frequency levels %d, cyclic prefix %.2f, flatness %.2f	variação da envoltória %.2f, curtose %.2f, quase zero %.0f %%, linhas x^n %.0f / %.0f / %.0f / %.0f, níveis de frequência %d, prefixo cíclico %.2f, planicidade %.2f
+%zu symbols	%zu símbolos
+EVM %.0f %%	EVM %.0f %%
+timing jitter %.3f symbols	jitter de temporização %.3f símbolos
+soft values of the slicer	valores suaves do fatiador
+constellation after the carrier loop	constelação depois do laço da portadora
+Symbol rate %.3f Bd, confidence %.0f %%	Taxa de símbolos %.3f Bd, confiança %.0f %%
+Rate (Bd)	Taxa (Bd)
+Estimates within 2 % vote together; spectral lines at twice or three times a rate support it. Set the rate under Options to override.	Estimativas dentro de 2 % votam juntas; linhas espectrais no dobro ou no triplo de uma taxa a apoiam. Defina a taxa em Opções para substituir.
+The decodings tried, most structured first. Two-chip codes (Manchester, Miller) need valid chip pairs. Pick one to decode the frames again with it.	As decodificações testadas, as mais estruturadas primeiro. Códigos de dois chips (Manchester, Miller) precisam de pares de chips válidos. Escolha uma para decodificar os quadros de novo com ela.
+Descrambler	Desembaralhador
+Chip violations	Violações de chips
+Invert the bits	Inverter os bits
+Descramble with it	Desembaralhar com ele
+Preamble %zu bits; %zu frames of %zu bits%s	Preâmbulo de %zu bits; %zu quadros de %zu bits%s
+ (lengths vary)	 (os comprimentos variam)
+Bit-stream autocorrelation peaks at lags %s	Picos de autocorrelação do fluxo de bits nos atrasos %s
+Sync word (bits)	Palavra de sincronismo (bits)
+Re-frame	Reenquadrar
+Sync word candidate	Candidata a palavra de sincronismo
+No checksum from the catalogue fits the frames (CRC-8/16/32 variants, Fletcher-16, sums, XOR; every start, position, bit and byte order, both polarities). The bits may still hold errors, or the frames are whitened another way.	Nenhuma soma de verificação do catálogo combina com os quadros (variantes CRC-8/16/32, Fletcher-16, somas, XOR; todo início, posição, ordem de bits e de bytes, nas duas polaridades). Os bits ainda podem ter erros, ou os quadros estão branqueados de outra forma.
+%s at the end of each frame, over bits %s%zu.., %s first, %s, %d of %d frames	%s no fim de cada quadro, sobre os bits %s%zu.., %s primeiro, %s, %d de %d quadros
+%s over bits %s%zu..%zu, at bit %zu, %s first, %s, %d of %d frames	%s sobre os bits %s%zu..%zu, no bit %zu, %s primeiro, %s, %d de %d quadros
+Frame %d, bits %zu..%zu (%zu bits)	Quadro %d, bits %zu..%zu (%zu bits)
+LSB first	LSB primeiro
+This field in every frame	Este campo em todos os quadros
+Make this a field	Transformar em campo
+No frames yet.	Nenhum quadro ainda.
+Heat: how often a bit changes	Mapa de calor: com que frequência um bit muda
+Heat: entropy	Mapa de calor: entropia
+Diff two frames	Comparar dois quadros
+bit %d: ones %.0f %%, entropy %.2f, changes %.0f %%	bit %d: uns %.0f %%, entropia %.2f, mudanças %.0f %%
+Frames %d and %d differ in %zu bits: %s	Os quadros %d e %d diferem em %zu bits: %s
+Click or drag across the bits of a frame to read them as hex, numbers or text.	Clique ou arraste sobre os bits de um quadro para lê-los como hex, números ou texto.
+Frame 0	Quadro 0
+Notes (saved with the analysis and in the Mode Builder description)	Notas (salvas com a análise e na descrição do Construtor de modos)
+Mode Builder description...	Descrição do Construtor de modos...
+Symbol rate, modulation, line code, sync word, frame length, fields and checksum as JSON (docs/SIGNAL-LAB.md); Mode Builder turns it into a decoder.	Taxa de símbolos, modulação, código de linha, palavra de sincronismo, tamanho do quadro, campos e soma de verificação em JSON (docs/SIGNAL-LAB.md); o Construtor de modos o transforma em decodificador.
+Copy it	Copiar
+Frames as CSV...	Quadros como CSV...
+Hex dump...	Despejo hex...
+Copy the hex dump	Copiar o despejo hex
+Save the analysis...	Guardar a análise...
+The description plus the frames, the decoded streams, the log and your notes; load it again under Saved analysis.	A descrição mais os quadros, os fluxos decodificados, o registo e suas notas; carregue-a de novo em Análise guarda.
+Runs the lab on many made-up signals (FSK, GMSK, OOK, PSK with line codes, scramblers, preambles, CRCs, noise and offsets) and counts how often each stage gets the truth back.	Roda o laboratório em muitos sinais inventados (FSK, GMSK, OOK, PSK com códigos de linha, embaralhadores, preâmbulos, CRCs, ruído e desvios) e conta com que frequência cada etapa recupera a verdade.
+Run the evaluation	Executar a avaliação
+evaluating	avaliando
+Copy the report	Copiar o relatório
+No selection yet: select the signal on the spectrum first.	Nenhuma seleção ainda: selecione o sinal no espectro primeiro.
+Demodulates LoRa (chirp spread spectrum) frames from the Recording or the last spectrum selection with the settings below, or finds the settings itself. Receive only: nothing is decrypted.	Demodula quadros LoRa (espalhamento espectral por chirp) da Gravação ou da última seleção no espectro com as definições abaixo, ou encontra as definições sozinho. Somente recepção: nada é decifrado.
+Recording (the file of the Recording tab)	Gravação (o ficheiro da aba Gravação)
+Last spectrum selection	Última seleção no espectro
+(none, pick one in the Recording tab)	(nenhum, escolha um na aba Gravação)
+Spreading factor	Fator de espalhamento
+Coding rate	Taxa de codificação
+Only used with the implicit header: an explicit header carries the coding rate.	Usado só com o cabeçalho implícito: um cabeçalho explícito traz a taxa de codificação.
+Sync word (hex)	Palavra de sincronismo (hex)
+Low data rate optimisation	Otimização para transfere taxa de dados
+Implicit header	Cabeçalho implícito
+Payload bytes	Bytes de carga útil
+CRC	CRC
+Inverted IQ	IQ invertido
+Preamble chirps	Chirps do preâmbulo
+Offset from the centre (Hz)	Deslocamento em relação ao centro (Hz)
+Auto-detect also measures the offset	A detecção automática também mede o deslocamento
+Demodulate	Demodular
+Auto-detect parameters	Parâmetros de detecção automática
+Survey all channels	Varrer todos os canais
+Finds every LoRa signal in the whole capture at once, whatever its spreading factor, bandwidth or sync word, and says which network it looks like (Meshtastic preset, LoRaWAN plan, LoRa APRS, MeshCore, private). Nothing has to be set first.	Encontra de uma vez todo sinal LoRa em toda a captura, qualquer que seja o fator de espalhamento, a largura de banda ou a palavra de sincronismo, e diz a qual rede ele parece pertencer (predefinição Meshtastic, plano LoRaWAN, LoRa APRS, MeshCore, privada). Nada precisa de ser definido antes.
+Centre frequency of the capture (MHz, optional)	Frequência central da captura (MHz, opcional)
+surveying the LoRa signals	varrendo os sinais LoRa
+searching the LoRa parameters	procurando os parâmetros LoRa
+demodulating LoRa	demodulando LoRa
+Combinations that heard a preamble (best first):	Combinações que ouviram um preâmbulo (melhores primeiro):
+Duty	Ciclo de trabalho
+Copy the frames as hex	Copiar os quadros em hex
+Signal Lab	Laboratório de sinais
+Works out an unknown digital signal step by step: channel, modulation, symbol rate, symbols, line code, frames, checksum and fields. Every stage shows what it found and how sure it is.	Descobre um sinal digital desconhecido passo a passo: canal, modulação, taxa de símbolos, símbolos, código de linha, quadros, soma de verificação e campos. Cada etapa mostra o que encontrou e o quanto tem certeza.
+Summary	Resumo
+1 Channel	1 Canal
+2 Modulation	2 Modulação
+3 Symbol rate	3 Taxa de símbolos
+4 Line code	4 Código de linha
+5 Frames	5 Quadros
+6 Bit viewer	6 Visualizador de bits
+LoRa demodulator	Demodulador LoRa
+Evaluation	Avaliação
+no radio here reaches this frequency	nenhum rádio aqui alcança esta frequência
+needs a radio with a higher sample rate	precisa de um rádio com taxa de amostragem mais alta
+no free radio connected	nenhum rádio livre ligado
+no antenna for this band	nenhuma antena para esta faixa
+needs an active antenna	precisa de uma antena ativa
+needs a dish	precisa de uma parabólica
+needs a cable feed	precisa de uma alimentação por cabo
+the active antenna needs power (this radio has no bias tee)	a antena ativa precisa de alimentação (este rádio não tem bias tee)
+%d receivers moved to a better radio.	%d receptores passados para um rádio melhor.
+Add antenna	Adicionar antena
+Enter your antennas once. Modes then use the right radio and antenna by themselves, and the mode list shows what can be received here and what is missing.	Informe suas antenas uma vez. Os modos então usam sozinhos o rádio e a antena certos, e a lista de modos mostra o que pode ser recebido aqui e o que falta.
+No radio found yet. Connect one and it appears here.	Nenhum rádio encontrado ainda. Ligue um e ele aparece aqui.
+Surprise me	Surpreenda-me
+Tries a mode this station can receive, ones you have not heard yet more often.	Tenta um modo que esta estação pode receber, dando preferência aos que você ainda não ouviu.
+Choose the radio automatically	Escolher o rádio automaticamente
+Selecting a mode moves to another free radio only when the selected one cannot do it. A radio that works is left alone.	Ao selecionar um modo, ele só muda para outro rádio livre quando o escolhido não consegue fazê-lo. Um rádio que funciona é deixado em paz.
+Give every stopped receiver its best free radio	Dar a cada receptor parado o seu melhor rádio livre
+Active (has an amplifier)	Ativa (tem amplificador)
+Dish	Parabólica
+Cable feed	Alimentação por cabo
+Any radio	Qualquer rádio
+Connected to	Ligado a
+Closed captions (CC)	Legendas ocultas (CC)
+LAN swarm	Enxame LAN
+Finds other OnAir programs on this local network and lists what they are doing. Off until you switch it on. Stays on this network (nothing goes to the internet) and sends no IQ and no audio. Controlling another node needs a one-time pairing; transmit and the voice keys can never be reached.	Encontra outros programas OnAir nesta rede local e lista o que estão a fazer. Desligado até o ativar. Fica nesta rede (nada vai para a Internet) e não envia IQ nem áudio. Controlar outro nó exige um emparelhamento único; a transmissão e as teclas de voz nunca podem ser alcançadas.
+Join the swarm...	Juntar-se ao enxame...
+This is exactly what will be announced every 5 seconds:	Isto é exatamente o que será anunciado a cada 5 segundos:
+Switch on	Ligar
+Leave the swarm	Sair do enxame
+%d network(s), %llu seen, %llu ignored, control port %d, %llu requests served	%d rede(s), %llu vistas, %llu ignoradas, porta de controlo %d, %llu pedidos atendidos
+No other nodes seen yet.	Ainda não foi visto nenhum outro nó.
+Range (MHz)	Intervalo (MHz)
+Paired	Emparelhado
+Sync memories	Sincronizar memórias
+Pair...	Emparelhar...
+MHz for Tune	MHz para Sintonizar
+Type the pairing code that node shows (32 letters and digits):	Escreva o código de emparelhamento que esse nó mostra (32 letras e algarismos):
+Pair	Emparelhar
+Let another node control this one	Deixar outro nó controlar este
+Show a pairing code (2 minutes)	Mostrar um código de emparelhamento (2 minutos)
+Type it on the other node (Pair...). Anyone who sees it can pair, so keep it private. It works once.	Escreva-o no outro nó (Emparelhar...). Quem o vir pode emparelhar, por isso mantenha-o privado. Funciona uma vez.
+Cancel pairing	Cancelar emparelhamento
+Revoke	Revogar
+Coordinated scan	Pesquisa coordenada
+Scan with the paired nodes	Pesquisar com os nós emparelhados
+%zu part(s) of the range were not covered.	%zu parte(s) do intervalo não foram cobertas.
+Pooled results	Resultados combinados
+%zu messages, %zu tracks (from this node and the paired ones; the same message heard twice is one row)	%zu mensagens, %zu trajetos (deste nó e dos emparelhados; a mesma mensagem ouvida duas vezes é uma linha)
+Heard by	Ouvido por
+Record on decode...	Gravar ao descodificar...
+Save the samples around any decode that matches a rule you set	Guardar as amostras à volta de qualquer descodificação que corresponda a uma regra que definiu
+Freeze the picture; the service keeps filling the buffer. Play resumes from here (Space)	Congelar a imagem; o serviço continua a encher o buffer. A reprodução retoma daqui (Espaço)
+How far behind live the picture is. Drag to go back (up to %s) or forward.	Quanto a imagem está atrasada em relação ao direto. Arraste para recuar (até %s) ou avançar.
+Jump to live##tvlive	Ir para o direto##tvlive
+Memory for the live buffer (filled %.0f MB). When it is full the oldest part is dropped.	Memória para o buffer do direto (cheio %.0f MB). Quando estiver cheio, a parte mais antiga é descartada.
+Stops the recording (R)	Para a gravação (R)
+dropped %llu	descartados %llu
+The disk was too slow: some packets are missing from the recording.	O disco era demasiado lento: faltam alguns pacotes na gravação.
+    Record##tvrec	   Gravar##tvrec
+Stop the recording after this many minutes (0 = no limit)	Parar a gravação após este número de minutos (0 = sem limite)
+Stop the recording at this clock time (the next time it shows it)	Parar a gravação a esta hora (a próxima vez que a mostrar)
+Previous page	Página anterior
+Next page	Página seguinte
+Freeze the page (it keeps updating in the background)	Congelar a página (continua a atualizar-se em segundo plano)
+reveal	revelar
+Show concealed text (quiz answers)	Mostrar texto oculto (respostas do quiz)
+type a page number	escreva um número de página
+%zu pages received, %llu packets	%zu páginas recebidas, %llu pacotes
+page %d has not been received yet (pages repeat every few seconds)	a página %d ainda não foi recebida (as páginas repetem-se a cada poucos segundos)
+Previous sub-page	Subpágina anterior
+subpage %d/%d	subpágina %d/%d
+Next sub-page	Subpágina seguinte
+newest	mais recente
+no channels yet - run a scan (Scan tab)	ainda não há canais - faça uma pesquisa (separador Pesquisar)
+Save the current frequency as a favourite channel	Guardar a frequência atual como canal favorito
+name for %.3f MHz	nome para %.3f MHz
+Forget this channel	Esquecer este canal
+PLP	PLP
+automatic (first data PLP)	automático (primeiro PLP de dados)
+This multiplex carries several physical layer pipes. The receiver decodes one at a time.	Este multiplex transporta vários canais da camada física. O recetor descodifica um de cada vez.
+T2 layer	Camada T2
+This signal carries T2-Base and T2-Lite frames. The receiver follows one of them.	Este sinal transporta tramas T2-Base e T2-Lite. O recetor segue uma delas.
+this stream	este fluxo
+Pick a service in the list on the right to start playback.	Escolha um serviço na lista à direita para iniciar a reprodução.
+Stop##tvplay	Parar##tvplay
+Play##tvplay	Reproduzir##tvplay
+Volume##tvvol	Volume##tvvol
+Mute##tvmute	Silenciar##tvmute
+Pop out##tvpop	Destacar##tvpop
+Show the video in a window of its own (double-click it for full screen, Esc to leave)	Mostrar o vídeo numa janela própria (duplo clique para ecrã inteiro, Esc para sair)
+On top##tvtop	Sempre no topo##tvtop
+Keep the pop-out video window above other windows	Manter a janela de vídeo destacada acima das outras janelas
+Full screen##tvfull	Ecrã inteiro##tvfull
+Video fills the screen (press F or Esc to leave)	O vídeo preenche o ecrã (prima F ou Esc para sair)
+Deinterlace##tvdeint	Desentrelaçar##tvdeint
+Removes the comb lines of an interlaced picture (576i, 1080i); a progressive picture is shown as it is	Remove as linhas em pente de uma imagem entrelaçada (576i, 1080i); uma imagem progressiva é mostrada como está
+Picture shape: Fit keeps the shape, Stretch widens a 4:3 picture to 16:9, Zoom fills the window and crops the edges, Fill stretches to the window	Forma da imagem: Ajustar mantém a forma, Esticar alarga uma imagem 4:3 para 16:9, Zoom preenche a janela e corta as margens, Preencher estica até à janela
+Audio##tvaudio	Áudio##tvaudio
+no programme information is broadcast for this service	não é transmitida informação de programas para este serviço
+Msym/s	Msímb./s
+stopped - showing saved results	parado - a mostrar resultados guardados
+Clear list	Limpar lista
+Empties the service list. It fills again from the multiplex being received. The Scan tab's results are not touched.	Esvazia a lista de serviços. Volta a encher-se a partir do multiplex que está a ser recebido. Os resultados do separador Pesquisar não são alterados.
+Hide scrambled services	Ocultar serviços codificados
+Set logo (PNG)...	Definir logótipo (PNG)...
+Remove logo	Remover logótipo
+CA: %04X (ECM PID %d)	CA: %04X (PID ECM %d)
+Update: OUI %06X, v%d	Atualização: OUI %06X, v%d
+click a service to play it	clique num serviço para o reproduzir
+smooth picture gaps	suavizar falhas da imagem
+hardware video decoding	descodificação de vídeo por hardware
+This service's sound is AC-4 (Dolby). OnAir needs an optional FFmpeg with an AC-4 decoder to play it.	O som deste serviço é AC-4 (Dolby). O OnAir precisa de um FFmpeg opcional com um descodificador AC-4 para o reproduzir.
+Stop saving	Parar de guardar
+%.1f kB written	%.1f kB escritos
+Save stream	Guardar fluxo
+Write the raw audio stream of this service (DRA, else MPEG audio) to a file you can play with FFmpeg (see the README).	Escrever o fluxo de áudio bruto deste serviço (DRA, senão áudio MPEG) num ficheiro que pode reproduzir com o FFmpeg (ver o README).
+audio only	só áudio
+This is a small preview. For the big picture, open the TV tab (the pop-out window and full screen are there too).	Esta é uma pré-visualização pequena. Para a imagem completa, abra o separador TV (a janela destacada e o ecrã inteiro também estão lá).
+udp	udp
+Dolby Atmos (E-AC-3 JOC)	Dolby Atmos (E-AC-3 JOC)
+Dolby Digital Plus (E-AC-3)	Dolby Digital Plus (E-AC-3)
+Dolby Digital (AC-3)	Dolby Digital (AC-3)
+bed	base
+bitstream to the receiver (experimental)	fluxo de bits para o recetor (experimental)
+7.1 to the speakers	7.1 para as colunas
+5.1 to the speakers	5.1 para as colunas
+stereo, Dolby Surround matrix	estéreo, matriz Dolby Surround
+stereo downmix	redução para estéreo
+Dolby Atmos: OnAir plays the channel bed; the objects need Dolby's renderer. A receiver or soundbar renders them: Settings > Audio > Pass Dolby audio through.	Dolby Atmos: o OnAir reproduz a base do canal; os objetos precisam do renderizador da Dolby. Um recetor ou barra de som os renderiza: Definições > Áudio > Transmitir áudio Dolby.
+Recording from the ATSC 3.0 guide is not supported yet: record the channel from the player while it plays.	A gravação a partir do guia ATSC 3.0 ainda não é suportada: grave o canal a partir do leitor enquanto ele reproduz.
+Schedule	Agendar
+min	min
+Open TS file...##tvopents	Abrir ficheiro TS...##tvopents
+Plays a transport stream (.ts) from disk in the player, T2-MI recordings too.	Reproduz um fluxo de transporte (.ts) do disco no leitor, incluindo gravações T2-MI.
+Choose a signal first.	Escolha primeiro um sinal.
+Radio filter	Filtro do rádio
+The radio's analogue filter in front of its transmit converter. Automatic follows the sample rate (about 95 percent of it; the HackRF picks its own nearest width). A width is sent to the driver as typed; the driver takes its nearest.	O filtro analógico do rádio à frente do seu conversor de transmissão. Automático segue a taxa de amostragem (cerca de 95 por cento dela; o HackRF escolhe a sua largura mais próxima). Uma largura é enviada ao controlador como escrita; o controlador usa a mais próxima.
+Automatic##txbw	Automático##txbw
+Gain stages	Etapas de ganho
+SoapySDR radios (LimeSDR, bladeRF, USRP, XTRX, ...): set a transmit gain stage by its driver name after the overall gain, for example PAD=40, IAMP=0. Each is clamped only to the range the driver reports for it; a name the driver does not list is sent anyway and the log says so. Empty: the overall gain only.	Rádios SoapySDR (LimeSDR, bladeRF, USRP, XTRX, ...): defina uma etapa de ganho de transmissão pelo nome do controlador depois do ganho geral, por exemplo PAD=40, IAMP=0. Cada uma é limitada apenas ao intervalo que o controlador indica para ela; um nome que o controlador não lista é enviado mesmo assim e o registo diz isso. Vazio: só o ganho geral.
+Write the stages as name=number, separated by commas. Until then the overall gain alone is used.	Escreva as etapas como nome=número, separadas por vírgulas. Até lá, usa-se só o ganho geral.
+Start at (UTC)	Iniciar às (UTC)
+HH:MM or HH:MM:SS in UTC: Start waits until then (the next such time). Empty: Start sends at once.	HH:MM ou HH:MM:SS em UTC: Iniciar espera até lá (a próxima vez com essa hora). Vazio: Iniciar envia de imediato.
+Not a time: write HH:MM or HH:MM:SS (UTC). Until then Start sends at once.	Não é uma hora: escreva HH:MM ou HH:MM:SS (UTC). Até lá, Iniciar envia de imediato.
+Repeat every	Repetir a cada
+After a transmission has ended by itself (one pass, the timeout timer, a finite message) it is sent again this many seconds after the last start. 0: once.	Depois de uma transmissão terminar sozinha (uma passagem, o temporizador de limite, uma mensagem finita), é enviada de novo este número de segundos após o último início. 0: uma vez.
+Times in all	Número total de vezes
+How many transmissions the schedule makes, the first included. 0: until Stop is pressed.	Quantas transmissões o agendamento faz, incluindo a primeira. 0: até premir Parar.
+A repeat needs an end: turn off Repeat until stopped, or set the timeout timer.	Uma repetição precisa de um fim: desative Repetir até parar ou defina o temporizador de limite.
+Scheduled: next start %s (%d sent so far)	Agendado: próximo início %s (%d enviadas até agora)
+Cancel the schedule	Cancelar o agendamento
+The scheduled transmission could not start: the radio is not free. The schedule is cancelled.	A transmissão agendada não pôde iniciar: o rádio não está livre. O agendamento foi cancelado.
+The calibration belongs to a radio: choose the transmit radio first.	A calibração pertence a um rádio: escolha primeiro o rádio de transmissão.
+Saved for %s. Applied to every transmission on this radio.	Guardado para %s. Aplicado a todas as transmissões deste rádio.
+Frequency correction	Correção de frequência
+The transmitter's clock error in parts per million, positive when it runs fast (the signal then goes out above the frequency asked for). Measure it with a known receiver or a frequency counter.	O erro do relógio do transmissor em partes por milhão, positivo quando corre depressa (o sinal sai então acima da frequência pedida). Meça-o com um recetor conhecido ou um frequencímetro.
+Use the receiver's %.2f ppm	Usar o %.2f ppm do recetor
+The receiver's correction of this same radio (its crystal is shared by both directions). Only offered when the receiver uses this radio and has a correction.	A correção do recetor deste mesmo rádio (o seu cristal é partilhado pelas duas direções). Só é oferecida quando o recetor usa este rádio e tem uma correção.
+A fixed number of hertz added to what the radio is told, for a radio or converter that radiates a set amount off.	Um número fixo de hertz somado ao que é indicado ao rádio, para um rádio ou conversor que irradia um desvio fixo.
+I/Q gain balance	Equilíbrio de ganho I/Q
+Evens out the I and Q paths of the radio's mixer. Adjust for the smallest mirror image of a test tone (it shows on the other side of the centre).	Equilibra os caminhos I e Q do misturador do rádio. Ajuste para a menor imagem espelhada de um tom de teste (aparece do outro lado do centro).
+I/Q phase balance	Equilíbrio de fase I/Q
+Corrects the phase between I and Q. Adjust with the gain balance for the smallest mirror image.	Corrige a fase entre I e Q. Ajuste com o equilíbrio de ganho para a menor imagem espelhada.
+Carrier leak I	Fuga de portadora I
+A small DC added to I. With Q, cancels the carrier the radio leaks at its centre: adjust for the smallest spike at the centre frequency.	Uma pequena DC somada a I. Com Q, anula a portadora que o rádio deixa escapar no centro: ajuste para o pico menor na frequência central.
+Carrier leak Q	Fuga de portadora Q
+A small DC added to Q (see Carrier leak I).	Uma pequena DC somada a Q (ver Fuga de portadora I).
+Tip: use Carrier tune and a receiver (or the preview of a test) to watch the mirror image and the centre while you adjust.	Dica: use Sintonizar portadora e um recetor (ou a pré-visualização de um teste) para ver a imagem espelhada e o centro enquanto ajusta.
+Output power at the gain settings (measured with Carrier tune)	Potência de saída nas definições de ganho (medida com Sintonizar portadora)
+Send Carrier tune (a full-scale carrier) into a power meter or a calibrated receiver and write down what it reads at a few gain settings. OnAir then shows the predicted output power of every signal (moved by its own level) and can set the level for a power you type. It never limits the power.	Envie Sintonizar portadora (uma portadora à escala total) para um medidor de potência ou um recetor calibrado e anote o que indica em algumas definições de ganho. O OnAir mostra então a potência de saída prevista de cada sinal (deslocada pelo seu próprio nível) e pode definir o nível para uma potência que escreva. Nunca limita a potência.
+amp	amp
+remove	remover
+Add the current level	Adicionar o nível atual
+Adds a row at the present output level; type what the meter reads next to it.	Adiciona uma linha com o nível de saída atual; escreva ao lado o que o medidor indica.
+Clear the calibration	Limpar a calibração
+Forgets this radio's correction and power table.	Esquece a correção e a tabela de potência deste rádio.
+a full-scale carrier at this level: about %.1f dBm (%.2f W), from this radio's power table	uma portadora à escala total neste nível: cerca de %.1f dBm (%.2f W), pela tabela de potência deste rádio
+a full-scale carrier at this level: about %.1f dBm (%.3g mW), from this radio's power table	uma portadora à escala total neste nível: cerca de %.1f dBm (%.3g mW), pela tabela de potência deste rádio
+Set the level for this power	Definir o nível para esta potência
+%.1f dB is outside this radio's gain scale (%.1f to %.1f dB); the radio will hold it at its own limit.	%.1f dB está fora da escala de ganho deste rádio (%.1f a %.1f dB); o rádio mantém-no no seu próprio limite.
+Works out the gain from the measured table. It is a prediction: check it with a meter.	Calcula o ganho a partir da tabela medida. É uma previsão: verifique-a com um medidor.
+Disarmed: nothing was sent within two minutes of arming.	Desarmado: nada foi enviado nos dois minutos após o armar.
+until the message is sent	até a mensagem ser enviada
+until stopped	até parar
+ends in 	termina em
+ARMED	ARMADO
+Writing IQ file	A escrever ficheiro IQ
+ON AIR: carrier	NO AR: portadora
+ON AIR	NO AR
+disarms in %d s	desarma em %d s
+ARM	ARMAR
+Choose a radio below, or send to a dummy load (test, no RF) or an IQ file.	Escolha um rádio abaixo, ou envie para uma carga fictícia (teste, sem RF) ou um ficheiro IQ.
+Step 1: arming makes TRANSMIT live. Nothing is sent yet. It disarms itself after two minutes, and on Stop, Space or Esc.	Passo 1: armar torna a TRANSMISSÃO ativa. Ainda nada é enviado. Desarma-se sozinho após dois minutos, e ao Parar, Espaço ou Esc.
+WRITE THE IQ FILE	ESCREVER O FICHEIRO IQ
+RUN THE TEST (no RF)	EXECUTAR O TESTE (sem RF)
+TRANSMIT ON SCHEDULE	TRANSMITIR CONFORME AGENDA
+TRANSMIT	TRANSMITIR
+Step 2: the signal goes out now (or at the scheduled time).	Passo 2: o sinal sai agora (ou à hora agendada).
+Makes the signal without a radio: the preview, the meters and the log show what would go out.	Gera o sinal sem rádio: a pré-visualização, os medidores e o registo mostram o que sairia.
+Stops the transmission, a carrier, a pending start and the schedule, and disarms. Space and Esc do the same.	Para a transmissão, uma portadora, um início pendente e o agendamento, e desarma. Espaço e Esc fazem o mesmo.
+Once armed, the signal goes out only while you hold the button down.	Depois de armado, o sinal só sai enquanto mantiver o botão premido.
+Space or Esc = STOP	Espaço ou Esc = PARAR
+Arm the transmitter (press again to transmit)	Armar o transmissor (prima de novo para transmitir)
+Transmit##txpop	Transmitir##txpop
+empty: the mode's demo content	vazio: o conteúdo de demonstração do modo
+Nothing to type: this generator sends its built-in test signal.	Nada para escrever: este gerador envia o seu sinal de teste incorporado.
+One click: every setting below back to its default (the filter and the gain stages to automatic, no schedule). The radio's calibration is kept.	Um clique: cada definição abaixo volta ao predefinido (o filtro e as etapas de ganho para automático, sem agendamento). A calibração do rádio é mantida.
+radio is told %.6f MHz	ao rádio é indicado %.6f MHz
+Your node	O seu nó
+Long name	Nome completo
+Short name (4)	Nome curto (4)
+Node ID	ID do nó
+Like !1a2b3c4d (8 hex digits). Empty: a stable number is made from your callsign, or the long name.	Como !1a2b3c4d (8 algarismos hexadecimais). Vazio: é criado um número estável a partir do seu indicativo ou do nome completo.
+Callsign (ham)	Indicativo (radioamador)
+Callsign in the message	Indicativo na mensagem
+Puts "CALLSIGN: " in front of the text, so every message identifies you.	Põe "INDICATIVO: " à frente do texto, para que cada mensagem o identifique.
+Send my node info first	Enviar primeiro as informações do meu nó
+Other nodes learn your names from the node info packet, which goes out just before the text.	Os outros nós conhecem os seus nomes pelo pacote de informações do nó, que sai imediatamente antes do texto.
+Preset	Predefinição
+The modem preset: LongFast, LongSlow, MediumFast, ShortFast, ... (the receiver must use the same).	A predefinição do modem: LongFast, LongSlow, MediumFast, ShortFast, ... (o recetor deve usar a mesma).
+Channel name	Nome do canal
+PSK	PSK
+default (the public key), none, or the key as base64 / 32 or 64 hex digits.	predefinida (a chave pública), nenhuma, ou a chave em base64 / 32 ou 64 algarismos hexadecimais.
+Hop limit	Limite de saltos
+Sending as node	Enviar como nó
+DTMF keypad (EchoLink, IRLP, repeater commands)	Teclado DTMF (EchoLink, IRLP, comandos de repetidor)
+Press START TRANSMITTING first: the keys go out while you transmit.	Prima primeiro INICIAR TRANSMISSÃO: as teclas saem enquanto transmite.
+Key sequence	Sequência de teclas
+Send keys	Enviar teclas
+Waiting:	A aguardar:
