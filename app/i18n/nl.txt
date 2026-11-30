@@ -5670,3 +5670,124 @@ Hop time (ms)	Hoptijd (ms)
 Channels (bit mask 37/38/39)	Kanalen (bitmasker 37/38/39)
 Active scan	Actieve scan
 Power (0-7)	Vermogen (0-7)
+Look %.0f°, beamwidth %.0f°, noise gain %.1f dB	Richting %.0f°, bundelbreedte %.0f°, ruisversterking %.1f dB
+Channel (11-26)	Kanaal (11-26)
+WiFi is receive only: this radio never transmits WiFi.	WiFi is alleen ontvangst: deze radio zendt nooit WiFi uit.
+The firmware does not transmit 802.15.4 yet.	De firmware zendt nog geen 802.15.4 uit.
+Arm	Activeren
+Text instead of hex	Tekst in plaats van hex
+No acknowledge	Geen bevestiging
+Send	Verzenden
+The payload is not valid hex.	De lading is geen geldige hex.
+sent	verzonden
+nRF24 / ESP32 radio	nRF24 / ESP32-radio
+An ESP32 board on USB (with an nRF24L01+ module for 2.4 GHz packets) as a receiver: nRF24 packets, Bluetooth LE advertising and WiFi networks. Firmware: firmware/esp32. Not yet tried on a real board.	Een ESP32-bord via USB (met een nRF24L01+-module voor 2,4 GHz-pakketten) als ontvanger: nRF24-pakketten, Bluetooth LE-advertenties en WiFi-netwerken. Firmware: firmware/esp32. Nog niet op een echt bord getest.
+Rescan	Opnieuw zoeken
+No USB serial port found. Plug the ESP32 in (a USB-serial driver may be needed).	Geen USB-seriële poort gevonden. Sluit de ESP32 aan (mogelijk is een USB-serieel stuurprogramma nodig).
+No nRF24 module found on the SPI bus (check the wiring and the 3.3 V supply).	Geen nRF24-module gevonden op de SPI-bus (controleer de bedrading en de 3,3 V-voeding).
+Auto, hopping	Auto, springen
+An ESP32 that is not joined to an access point sends ESP-NOW on channel 1 unless its program sets another; one joined to a network uses the network's channel. Auto steps through the channels.	Een ESP32 die niet bij een toegangspunt is aangemeld, zendt ESP-NOW uit op kanaal 1, tenzij het programma een ander kanaal instelt; een die bij een netwerk hoort, gebruikt het kanaal van het netwerk. Auto loopt door de kanalen.
+Dwell	Verblijftijd
+Channel 14	Kanaal 14
+Japan only, 2484 MHz	Alleen Japan, 2484 MHz
+List frames with a bad FCS	Frames met een foute FCS tonen
+ESP-NOW frames whose checksum failed are listed in Messages, marked; they never count as a device	ESP-NOW-frames waarvan de controlesom mislukt is, staan gemarkeerd in Berichten; ze tellen nooit als apparaat mee
+Forget every device and message heard so far	Alle tot nu toe gehoorde apparaten en berichten vergeten
+start the receiver to see the ESP-NOW devices around you	start de ontvanger om de ESP-NOW-apparaten om je heen te zien
+no ESP-NOW devices yet	nog geen ESP-NOW-apparaten
+Encryption	Versleuteling
+the Flippers' password	het wachtwoord van de Flippers
+key set	sleutel ingesteld
+needs 64 hex digits	vereist 64 hexcijfers
+no key yet	nog geen sleutel
+The key as a Flipper shows it under Key > Display:	De sleutel zoals een Flipper hem toont onder Key > Display:
+Send with	Verzenden met
+no radio that can transmit	geen radio die kan zenden
+TX gain	Zendversterking
+The radio's own TX gain. A Flipper in the same room needs very little; the HackRF's +14 dB amplifier stays off	De eigen zendversterking van de radio. Een Flipper in dezelfde kamer heeft er heel weinig nodig; de +14 dB-versterker van de HackRF blijft uit
+half duplex: the receiver pauses while a line is sent	halfduplex: de ontvanger pauzeert terwijl een regel wordt verzonden
+the receiver keeps listening while it sends	de ontvanger blijft luisteren terwijl hij zendt
+start the receiver to hear the Flippers (you can still send)	start de ontvanger om de Flippers te horen (je kunt nog steeds zenden)
+nothing heard yet: on the Flipper open Apps > Sub-GHz > ESubGhzChat, the same frequency, and the same encryption	nog niets gehoord: open op de Flipper Apps > Sub-GHz > ESubGhzChat, dezelfde frequentie en dezelfde versleuteling
+(encrypted)	(versleuteld)
+an encrypted line this key does not open (set the Flippers' password or key above)	een versleutelde regel die deze sleutel niet opent (stel hierboven het wachtwoord of de sleutel van de Flippers in)
+a repeat of an encrypted line, dropped (as a Flipper drops it)	een herhaling van een versleutelde regel, weggelaten (zoals een Flipper die weglaat)
+type a line for the Flippers, Enter sends	typ een regel voor de Flippers, Enter verzendt
+Connect a radio that can transmit (HackRF, PlutoSDR, LimeSDR, USRP, bladeRF)	Sluit een radio aan die kan zenden (HackRF, PlutoSDR, LimeSDR, USRP, bladeRF)
+sending on	verzenden op
+ (receiver paused)	 (ontvanger gepauzeerd)
+more waiting	nog meer wachtend
+lines go out on	regels gaan uit op
+, encrypted (AES-256-GCM)	, versleuteld (AES-256-GCM)
+, in the clear	, onversleuteld
+Forget the chat and the packets heard so far	De chat en de tot nu toe gehoorde pakketten vergeten
+Octets	Octetten
+Payload	Lading
+no Flipper heard yet	nog geen Flipper gehoord
+sending	verzenden
+paused for sending	gepauzeerd voor verzenden
+Chat frequency	Chatfrequentie
+433.92 MHz is the app's default; the Flippers must all use the same frequency	433,92 MHz is de standaard van de app; de Flippers moeten allemaal dezelfde frequentie gebruiken
+Receive only. Fleet Broadcast is a 16 channel, 75 Bd multiplex sent as 1200 Bd differential BPSK from UHF military SATCOM satellites. Channel 0 is for synchronisation; the other channels are usually random-looking, encrypted data. This screen finds the carrier, the clock and the frame and shows what each channel looks like. Nothing is decoded and nothing is decrypted.	Alleen ontvangen. Fleet Broadcast is een multiplex van 16 kanalen, 75 Bd, verzonden als 1200 Bd differentiële BPSK vanaf UHF-militaire SATCOM-satellieten. Kanaal 0 is voor synchronisatie; de andere kanalen zien er meestal willekeurig uit en zijn versleuteld. Dit scherm zoekt de draaggolf, de klok en het frame en toont hoe elk kanaal eruitziet. Er wordt niets gedecodeerd en niets ontsleuteld.
+sync pattern (repeats)	syncpatroon (herhaalt)
+reversals 1010...	omkeringen 1010...
+idle (constant)	rust (constant)
+random-looking, probably encrypted: not decoded	willekeurig van uiterlijk, waarschijnlijk versleuteld: niet gedecodeerd
+not enough data	onvoldoende gegevens
+One row per frame, newest at the bottom, one column per channel (0 on the left); a filled cell is a 1 bit.	Eén rij per frame, nieuwste onderaan, één kolom per kanaal (0 links); een gevulde cel is een 1-bit.
+start the receiver to look for a Fleet Broadcast carrier	start de ontvanger om naar een Fleet Broadcast-draaggolf te zoeken
+Clear##fbr	Wissen##fbr
+Forget the log and the symbol count	Het logboek en de symboolteller wissen
+no bits yet: waiting for a BPSK carrier with a 1200 Bd clock	nog geen bits: wacht op een BPSK-draaggolf met een klok van 1200 Bd
+Several columns of the 16-bit frame repeat, so the frame start cannot be told. The columns are shown as they come.	Meerdere kolommen van het 16-bits frame herhalen zich, dus het begin van het frame is niet te bepalen. De kolommen worden getoond zoals ze binnenkomen.
+Bits are flowing but no column repeats yet (the sync pattern of channel 0 is not published: a repeat of 3 to 64 frames is looked for). The columns are shown as they come.	Er komen bits binnen, maar nog geen kolom herhaalt zich (het syncpatroon van kanaal 0 is niet gepubliceerd: er wordt gezocht naar een herhaling van 3 tot 64 frames). De kolommen worden getoond zoals ze binnenkomen.
+Col	Kol
+Changes	Wijzigingen
+Ones	Enen
+Last 64 bits (hex)	Laatste 64 bits (hex)
+Frames as 16 bit words (hex, channel 0 is the top bit, newest last)	Frames als 16-bits woorden (hex, kanaal 0 is de hoogste bit, nieuwste laatst)
+No plain text is expected here: the public description has never seen any on Fleet Broadcast. A random-looking channel is shown as hex and left alone.	Hier wordt geen leesbare tekst verwacht: de openbare beschrijving heeft nooit tekst op Fleet Broadcast gezien. Een willekeurig ogend kanaal wordt als hex getoond en met rust gelaten.
+no BPSK carrier heard yet	nog geen BPSK-draaggolf gehoord
+listed carrier	vermelde draaggolf
+acquisition	acquisitie
+symbol clock	symboolklok
+decision quality	kwaliteit van de beslissing
+Last bits as received (the polarity is not published)	Laatste bits zoals ontvangen (de polariteit is niet gepubliceerd)
+What each part rests on:	Waar elk onderdeel op steunt:
+Carriers 250.450, 250.550 and 250.650 MHz; 16 channel, 75 Bd multiplex; differential BPSK at 1200 Bd; channel 0 for synchronisation; the other channels usually random-looking, encrypted data, sometimes KG-84; no plain text ever seen: the description on r00t.cz (Fleet Broadcast Decoder v0.5, 2009).	Draaggolven 250,450, 250,550 en 250,650 MHz; multiplex van 16 kanalen van 75 Bd; differentiële BPSK op 1200 Bd; kanaal 0 voor synchronisatie; de andere kanalen zijn meestal willekeurig ogende, versleutelde gegevens, soms KG-84; nooit leesbare tekst gezien: de beschrijving op r00t.cz (Fleet Broadcast Decoder v0.5, 2009).
+16 channels of 75 Bd make 1200 Bd: a frame is 16 bits, one bit per channel. A US Navy FLTSATCOM shore-terminal description also gives 75 bit/s subchannels sent time-division multiplexed at 1200 bit/s.	16 kanalen van 75 Bd maken 1200 Bd: een frame is 16 bits, één bit per kanaal. Een beschrijving van een US Navy FLTSATCOM-landterminal geeft ook 75 bit/s-subkanalen, tijdsgemultiplext verzonden op 1200 bit/s.
+The software on that page is personal-use, binary only: none of it is used. Everything here is written from the description.	De software op die pagina is alleen voor persoonlijk gebruik en alleen als binair bestand: niets ervan wordt gebruikt. Alles hier is geschreven op basis van de beschrijving.
+Not published, so not claimed: the sync pattern of channel 0, the pulse shape, the bit polarity, any message framing inside a channel, which satellite uses which carrier. The frame start is found as the one column of the 16-bit frame that repeats (3 to 64 frames) and taken for channel 0: that is an assumption, not a check against the real sync word. Use the polarity switch if the idle channels look swapped.	Niet gepubliceerd, dus niet beweerd: het syncpatroon van kanaal 0, de pulsvorm, de bitpolariteit, de berichtstructuur binnen een kanaal, en welke satelliet welke draaggolf gebruikt. Het begin van het frame wordt gevonden als de ene kolom van het 16-bits frame die zich herhaalt (3 tot 64 frames) en aangenomen voor kanaal 0: dat is een aanname, geen controle tegen het echte syncwoord. Gebruik de polariteitsschakelaar als de rustkanalen omgekeerd lijken.
+Checked only on simulated signals built from the description (the test sync pattern is our own 31-bit sequence). No real recording was available. Nothing is decrypted and nothing is transmitted. Know your local rules before receiving.	Alleen gecontroleerd op gesimuleerde signalen die op de beschrijving zijn gebouwd (het testsyncpatroon is onze eigen 31-bits reeks). Er was geen echte opname beschikbaar. Niets wordt ontsleuteld en niets wordt uitgezonden. Ken je plaatselijke regels voordat je ontvangt.
+Carriers (click to tune)	Draaggolven (klik om af te stemmen)
+The three Fleet Broadcast carriers listed on r00t.cz. The satellite's Doppler shift of a few kHz is searched around the tuned frequency.	De drie Fleet Broadcast-draaggolven op r00t.cz. De Doppler-verschuiving van de satelliet van enkele kHz wordt rond de afgestemde frequentie gezocht.
+Invert bits##fbr	Bits omkeren##fbr
+The bit polarity is not published. Switch it when the idle channels look swapped.	De bitpolariteit is niet gepubliceerd. Schakel hem om als de rustkanalen omgekeerd lijken.
+bearing	peiling
+FLARM proximity	FLARM-nabijheid
+Proximity alert	Nabijheidsalarm
+Alerts once when an aircraft enters the distance and altitude band around the receiver position (the station). Off by default.	Meldt één keer wanneer een vliegtuig de afstands- en hoogteband rond de ontvangerpositie (het station) binnenkomt. Standaard uit.
+distance and +/- altitude band	afstand en +/- hoogteband
+other station	ander station
+outside the capture	buiten de opname
+Go to the strongest	Ga naar de sterkste
+Moves to the strongest alternative frequency and keeps it only if the programme code (PI) is the same.	Gaat naar de sterkste alternatieve frequentie en blijft daar alleen als de programmacode (PI) dezelfde is.
+Follow automatically	Automatisch volgen
+When this station gets weak, moves to a stronger frequency of the same programme, as a car radio does.	Als dit station zwak wordt, gaat het naar een sterkere frequentie van hetzelfde programma, zoals een autoradio doet.
+Census: every station at once	Telling: elk station tegelijk
+Reads every station inside the capture at the same time, without tuning. A wider capture covers more of the band.	Leest elk station binnen de opname tegelijk, zonder af te stemmen. Een bredere opname bestrijkt meer van de band.
+Run census	Telling starten
+needs a capture of at least 1 MHz	vereist een opname van minstens 1 MHz
+Antenna direction	Antenne-richting
+Turn the antenna to a heading, type it, press Add reading. After 4 or more headings that go around the compass the best direction is shown.	Draai de antenne naar een richting, typ die in en druk op Meting toevoegen. Na 4 of meer richtingen die het kompas rondgaan, wordt de beste richting getoond.
+heading (deg)	koers (graden)
+Add reading	Meting toevoegen
+Distant stations	Verre stations
+Save DX log (CSV)	DX-logboek opslaan (CSV)
+Could not copy the file into the settings folder	Kon het bestand niet naar de instellingenmap kopiëren
+%d files imported, %d skipped (not TMC lists or tables).	%d bestanden geïmporteerd, %d overgeslagen (geen TMC-lijsten of -tabellen).
+Table %d%s. Locations from your table (%zu).	Tabel %d%s. Locaties uit je tabel (%zu).
+, enhanced mode	, verbeterde modus
+Table %d%s. Locations are shown as codes: import your country's location table.	Tabel %d%s. Locaties worden als codes getoond: importeer de locatietabel van je land.
+Your location table is number %d, the station uses table %d: the names may be wrong.	Je locatietabel is nummer %d, het station gebruikt tabel %d: de namen kunnen fout zijn.
+No messages yet.	Nog geen berichten.
