@@ -8003,7 +8003,7 @@ find a satellite (name)	trova un satellite (nome)
 On the map with its last and next orbit and its footprint	Sulla mappa, con la sua orbita precedente e successiva e la sua area di copertura
 az %.0f  el %.0f  range %.0f km	az %.0f  el %.0f  distanza %.0f km
 %+.1f kHz at AOS, %+.1f kHz at LOS	%+.1f kHz all'AOS, %+.1f kHz al LOS
-%s - %s  max %.0f\xC2\xB0  %d:%02d  %s > %s	%s - %s  max %.0f°  %d:%02d  %s > %s
+%s - %s  max %.0f°  %d:%02d  %s > %s	%s - %s  max %.0f°  %d:%02d  %s > %s
 Orbit %.1f days old at this pass	Orbita di %.1f giorni in questo passaggio
 The times could be off by about %.0f s. Update the orbits.	Gli orari potrebbero essere sbagliati di circa %.0f s. Aggiorna le orbite.
 Stop this pass	Ferma questo passaggio
