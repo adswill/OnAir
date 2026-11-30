@@ -6208,3 +6208,53 @@ Linked map name:	Verknüpfter Kartenname:
 Sharing to the map is off.	Teilen auf der Karte ist aus.
 Turn it on in the Server menu.	Schalte es im Server-Menü ein.
 Refresh##badges	Aktualisieren##badges
+Open my profile	Mein Profil öffnen
+Leaderboard##badges	Bestenliste##badges
+Badges:	Abzeichen:
+Hours:	Stunden:
+Days:	Tage:
+Streak:	Serie:
+Objects	Objekte
+aircraft	Flugzeuge
+ships	Schiffe
+countries	Länder
+range	Reichweite
+Badge	Abzeichen
+Progress	Fortschritt
+earned	verdient
+Previous channel of the plan	Vorheriger Kanal des Plans
+Automatic (from your location)	Automatisch (von deinem Standort)
+type a channel	Kanal eingeben
+Show reallocated channels	Umverteilte Kanäle zeigen
+Channel %s of %s: %.3f MHz, %g MHz wide.%s	Kanal %s von %s: %.3f MHz, %g MHz breit.%s
+Channels of %s. The frequency in the box is not on one of them. Change the region in the list.	Kanäle von %s. Die Frequenz im Feld liegt auf keinem davon. Ändere die Region in der Liste.
+Next channel of the plan	Nächster Kanal des Plans
+BGAN is the Inmarsat data service. This lists its forward carriers (the satellite to terminal side) and reads the system information each one broadcasts: which satellite, which spot beam, which network, how busy the return channels are. It does not decode voice or data, does not show who is connected, and has only been tested on signals made by the test generator, never on a real BGAN recording.	BGAN ist der Inmarsat-Datendienst. Dies listet seine Vorwärtsträger (die Satellit-zu-Terminal-Seite) und liest die Systeminformationen, die jeder ausstrahlt: welcher Satellit, welcher Spotbeam, welches Netz, wie stark belegt die Rückkanäle sind. Es dekodiert weder Sprache noch Daten, zeigt nicht, wer verbunden ist, und wurde nur an Signalen des Testgenerators getestet, nie an einer echten BGAN-Aufnahme.
+Stop##bganscan	Stopp##bganscan
+Scan 1525 - 1559 MHz##bgan	Suchlauf 1525 - 1559 MHz##bgan
+Automatic: steps the radio across the band, a few seconds at each step, and lists every BGAN carrier it can identify.	Automatisch: schaltet das Radio in Schritten über das Band, einige Sekunden je Schritt, und listet jeden BGAN-Träger, den es erkennen kann.
+Clear##bgan	Leeren##bgan
+Save carriers CSV...	Träger als CSV speichern...
+The carriers found as a table	Die gefundenen Träger als Tabelle
+Save signalling...	Signalisierung speichern...
+The network, satellites, spot beams and log as plain text	Netz, Satelliten, Spotbeams und Protokoll als Klartext
+scanning step %d of %d	Suchlauf-Schritt %d von %d
+No carriers yet. Press Scan to walk the band.	Noch keine Träger. Drücke Suchlauf, um das Band abzugehen.
+Bearer	Bearer
+Spot	Spot
+Beam	Beam
+GMR-2 class (IsatPhone type)	GMR-2-Klasse (IsatPhone-Typ)
+not identified	nicht erkannt
+global	global
+regional	regional
+narrow	schmal
+Frame structure only: this bearer type's tables are not published, or it is below the code's limit	Nur Rahmenstruktur: die Tabellen dieses Bearer-Typs sind nicht veröffentlicht, oder er liegt unter der Grenze des Codes
+What the network broadcasts	Was das Netz ausstrahlt
+Primary bearers announced	Angekündigte Primär-Bearer
+System information	Systeminformationen
+BGAN bearers	BGAN-Bearer
+GMR-2 class carriers	Träger der GMR-2-Klasse
+FEC blocks good / bad	FEC-Blöcke gut / schlecht
+Group of carriers	Trägergruppe
+BGAN	BGAN
+no receiver	kein Empfänger
