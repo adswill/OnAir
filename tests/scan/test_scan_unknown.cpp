@@ -128,7 +128,6 @@ int main() {
         HuntCandidate c; c.offHz = 0; c.snrDb = 14; c.bwHz = 9000;
         const HuntUnknown u = describeUnknown(x.data(), n, kRate, 0, 131.5e6, c);
         CHECK(u.freqHz == 131.5e6 && u.snrDb == 14 && u.bwHz == 9000);
-        printf("TMPDBG guess='%s' proof: %s\n", u.guess.c_str(), u.evidence.c_str());   // TEMP DEBUG, remove
         CHECK(u.guess.empty());
         CHECK(u.evidence.find("snr 14.0 dB") != std::string::npos && u.evidence.find("width 9.0 kHz") != std::string::npos);
     }

@@ -259,6 +259,7 @@ Proof proveSync(const HuntTarget& t, const cf32* iq, size_t n, double rate, doub
         bestHits = std::max(bestHits, h);
     }
     pr.score = best;
+    pr.hits = bestHits;
     pr.ok = bestHits >= sp.minHits;
     char b[96];
     snprintf(b, sizeof b, "%s sync r=%.2f hits=%d", t.name.c_str(), best, bestHits);
@@ -834,15 +835,17 @@ Proof proveTarget(const HuntTarget& t, const cf32* iq, size_t n, double rate, do
 HuntUnknown describeUnknown(const cf32* iq, size_t n, double rate, double offHz, double freqHz, const HuntCandidate& c) {
     HuntUnknown u;
     u.freqHz = freqHz; u.snrDb = c.snrDb; u.bwHz = c.bwHz;
-    Proof best;
-    std::string bestId;
+    Proof best, guessProof;
+    std::string bestId, guessId;
     for (const auto& t : huntTargets()) {
         if (t.id == kHuntAnyId || t.id == kHuntSweepId) continue;
         const Proof p = proveTarget(t, iq, n, rate, offHz);
         if (p.ok) continue;   // a confirmed proof is not a partial guess; a constant-envelope FM proof passes on any steady carrier, speech included
         if (bestId.empty() || p.score > best.score) { best = p; bestId = t.id; }
+        // a guess needs hits over several windows (two or more, under the proof's own threshold), never one best-window statistic
+        if (p.hits >= 2 && (guessId.empty() || p.score > guessProof.score)) { guessProof = p; guessId = t.id; }
     }
-    u.guess = best.score >= kHuntGuessMin ? bestId : std::string();
+    u.guess = !guessId.empty() && guessProof.score >= kHuntGuessMin ? guessId : std::string();
     char b[160];
     std::snprintf(b, sizeof b, "%s, snr %.1f dB, width %.1f kHz", best.what.c_str(), c.snrDb, c.bwHz / 1e3);
     u.evidence = b;
