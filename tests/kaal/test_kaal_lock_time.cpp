@@ -14,7 +14,7 @@ using namespace dect2;
 
 static const double kLockBoundS = 1.3;   // first try at 1.25 s (was 3.0 s); 1.5 cleaned sweep periods are the least the estimates run on
 
-struct T { double lock = -1, audio = -1; uint64_t good = 0, bad = 0; };
+struct T { double lock = -1, audio = -1; uint64_t good = 0, bad = 0; size_t backlog = 0; };
 
 // lock = the time of the last "acquired" (an early lock that the receiver rejected again does not count), audio = the first audio after it.
 static T measure(const std::vector<std::complex<float>>& sig, size_t from) {
@@ -32,8 +32,10 @@ static T measure(const std::vector<std::complex<float>>& sig, size_t from) {
     for (size_t i = from; i < sig.size(); i += 480) {
         now = (double)(std::min(sig.size(), i + 480) - from) / 48000.0;
         rx.feed(&sig[i], std::min<size_t>(480, sig.size() - i));
-        if (t.lock >= 0 && t.audio < 0 && rx.popAudio(buf.data(), buf.size()) > 0) t.audio = now;
-        else if (t.lock < 0) while (rx.popAudio(buf.data(), buf.size()) > 0) {}
+        if (t.lock >= 0 && t.audio < 0) {
+            const size_t k = rx.popAudio(buf.data(), buf.size());   // the first pop after the lock: the replayed audio that is still played
+            if (k > 0) { t.audio = now; t.backlog = k; }
+        } else if (t.lock < 0) while (rx.popAudio(buf.data(), buf.size()) > 0) {}
     }
     const auto s = rx.stats();
     t.good = s.framesGood; t.bad = s.framesBad;
@@ -56,6 +58,7 @@ int main() {
                 if (snr >= 10.0) {
                     worst = std::max(worst, std::max(t.lock, t.audio));
                     CHECK(t.lock > 0 && t.audio > 0, "no lock or audio at snr %.0f cfo %.0f", snr, cfo);
+                    CHECK(t.backlog <= 16000 * 120 / 1000, "replayed audio %zu samples after the lock (> 120 ms) at snr %.0f cfo %.0f", t.backlog, snr, cfo);
                 }
             }
     {   // false-lock guard: noise only (and a sweep with no data) must give no good word and no audio

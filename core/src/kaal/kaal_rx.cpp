@@ -603,6 +603,7 @@ struct VoiceRx::Impl {
     std::vector<uint8_t> pending;  // first half of a pair
     int lastK = 240;               // information bits of the last good word, tried first
     std::deque<int16_t> out;
+    static constexpr size_t kLagKeep = 16000 * 120 / 1000;   // after a lock only the last 120 ms of the replayed buffer is played (the rest is decoded for the stats and text)
 
     bool fast = false;             // setFastAcquire: try the short acquisition buffers (off: the 3 s buffer only)
     double wAvg = 0;               // mean residual rotation per symbol (rad) left after the acquisition's rate
@@ -658,6 +659,7 @@ struct VoiceRx::Impl {
                     std::vector<cd> buf;
                     buf.swap(acq);
                     ingest(buf.data(), buf.size());
+                    if (out.size() > kLagKeep) out.erase(out.begin(), out.end() - (std::ptrdiff_t)kLagKeep);   // old replayed audio is dropped
                     if (shortTry && !shortLockOk()) {
                         // the replay of the buffer itself shows a bad seed: undo, and go on with the longer buffers (nothing was heard)
                         say("KAAL: short-buffer lock rejected on the replay");

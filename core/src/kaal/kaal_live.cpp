@@ -85,12 +85,13 @@ struct KaalLiveReceiver::Impl {
     std::atomic<float> volume{1.f};
     std::atomic<bool> muted{false}, silent{false};
     std::unique_ptr<AudioOut> audioOut;
+    int prefillFrames = -1;                  // the start threshold last set on audioOut
     std::function<void(const std::string&)> log;
     std::function<void(const int16_t*, size_t)> tap;
     KaalTelemetry pub;
     bool wasLocked = false;
 
-    void play(const int16_t* x, size_t n) {
+    void play(const int16_t* x, size_t n, bool v4 = false) {
         if (n == 0) return;
         stereo.resize(n * 3 * 2);
         float peak = 0;
@@ -106,11 +107,27 @@ struct KaalLiveReceiver::Impl {
         }
         level = std::max(peak, level * 0.9f);
         if (silent.load()) return;
-        if (!audioOut) { audioOut = std::make_unique<AudioOut>(); audioOut->start(48000); audioOut->setStartThreshold(48000 / 10); }   // 0.1 s of prefill (the speech arrives in 80 ms blocks)
+        if (!audioOut) { audioOut = std::make_unique<AudioOut>(); audioOut->start(48000); }
+        const int prefill = v4 ? 48000 * 40 / 1000 : 48000 / 10;   // v4: 40 ms; v3: 0.1 s (the speech arrives in 80 ms blocks)
+        if (prefill != prefillFrames) { audioOut->setStartThreshold(prefill); prefillFrames = prefill; }
         audioOut->setVolume(volume.load());
         audioOut->setMuted(muted.load());
-        if (audioOut->bufferedFrames() > 48000 * 3 / 2) audioOut->flush();
-        audioOut->write(stereo.data(), (int)(stereo.size() / 2));
+        // latency governor: hold the queue near 80 ms. Above 160 ms, drop silent frames from this chunk (no more than the excess);
+        // a backlog of 1.5 s still flushes as the last resort.
+        const int queued = audioOut->bufferedFrames();
+        if (queued > 48000 * 3 / 2) audioOut->flush();
+        else if (queued + (int)(stereo.size() / 2) > 48000 * 160 / 1000) {
+            size_t excess = (size_t)(queued + (int)(stereo.size() / 2) - 48000 * 80 / 1000);
+            const size_t frames = stereo.size() / 2;
+            size_t w = 0;
+            for (size_t f = 0; f < frames; f++) {
+                const bool quiet = std::fabs(stereo[2 * f]) < 0.004f && std::fabs(stereo[2 * f + 1]) < 0.004f;
+                if (excess > 0 && quiet) { excess--; continue; }
+                stereo[2 * w] = stereo[2 * f]; stereo[2 * w + 1] = stereo[2 * f + 1]; w++;
+            }
+            stereo.resize(2 * w);
+        }
+        if (!stereo.empty()) audioOut->write(stereo.data(), (int)(stereo.size() / 2));
     }
 
     // best window of Wbins bins of the averaged spectrum: its sum, its centre bin, and how far it stands above the median window (the noise)
@@ -278,7 +295,7 @@ struct KaalLiveReceiver::Impl {
             if (p.ok && !kaal::v4::profileVoice(p.profile)) v4dec->silence(v4pcm.data());   // the talker paused (DTX): the slot carried data
             else v4dec->decode(p.ok ? p.bits : nullptr, p.profile, v4pcm.data());
             if (tap) tap(v4pcm.data(), v4pcm.size());
-            play(v4pcm.data(), v4pcm.size());
+            play(v4pcm.data(), v4pcm.size(), true);
         }
         kaal::BeaconFields f;
         while (v4rx.pollBeacon(f)) {
