@@ -22,4 +22,11 @@ inline float atvComb3DWeight(float e, float noiseVar, float floorVar) {
 // comb2d or back. half: the window (2 * half + 1 samples) the disagreement is averaged over.
 void atvComb3DChroma(const float* cur, const float* back, const float* comb2d, size_t n, float noiseVar, float floorVar, float* out, int half = 3);
 
+// The same, also blended by a luminance motion test: lumNow / lumBack are the luminance of this line and of the line one colour frame back.
+// Their squared difference, averaged over 3 samples (the 3 taps along the line), must be as small as noise explains (noise on two samples, so
+// twice noiseVar) or the 3-D share is cut to 0 and the 2-D comb is kept: a luminance change the chroma test cannot see is not ghosted either.
+// lumNow or lumBack may be null, which leaves only the chroma test (atvComb3DChroma above).
+void atvComb3DChromaMotion(const float* cur, const float* back, const float* comb2d, const float* lumNow, const float* lumBack, size_t n,
+                           float noiseVar, float floorVar, float* out, int half = 3);
+
 } // namespace dect2
