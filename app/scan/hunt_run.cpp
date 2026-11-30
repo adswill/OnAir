@@ -9,6 +9,7 @@
 #include "dect2/scan/hit_log.h"
 #include "dect2/scan/lockout.h"
 #include "dect2/scan/scan_lists.h"
+#include "dect2/scan/two_radio.h"
 #include "dect2/scan/spur_db.h"
 #include "dect2/scan/trace.h"
 #include "dect2/scan/learnwire.h"
@@ -49,6 +50,7 @@ struct St {
     FreqRange fr;
     HuntConfig cfg;
     DeviceInfo dev;
+    int scanIdx = -1;                      // the radio the hunt sweeps with: the main receiver's own index (one radio: it parks) or another radio
     TuneSettings tune;
     RadioProfile radio;
     std::string note;
@@ -136,12 +138,27 @@ void begin(App& a, const FreqRange* only = nullptr) {   // sweep (again) from th
     (void)a;
 }
 
+// the radio the hunt sweeps with: the one picked in the Hunt tab (kept by key), else the radio the app listens with
+int sweepIdx(const App& a) {
+    const std::string want = plat::prefs().getS("huntSweepDev", "");
+    for (size_t i = 0; !want.empty() && i < a.devices.size(); i++) if (a.devices[i].isRadio() && huntrun::sweepKey(a.devices[i]) == want) return (int)i;
+    return a.devIdx;
+}
+
+// two radios: the sweep worker ends at each proof; this starts its next pass at once, so the sweep never waits for the main receiver
+void restartSweep(App& a) {
+    if (S.th.joinable()) S.th.join();
+    S.cur++;
+    begin(a);
+}
+
 bool start(App& a, const std::vector<FreqRange>& rs, int target, double bwKhz) {
     if (rs.empty()) return false;
     const FreqRange& r = rs[0];
     S.target = target; S.bwKhz = (float)bwKhz;
     if (a.devIdx < 0 || a.devIdx >= (int)a.devices.size() || !a.devices[a.devIdx].isRadio()) { S.note = tr("Pick a radio first."); return false; }
-    S.dev = a.devices[a.devIdx];
+    S.scanIdx = sweepIdx(a);
+    S.dev = a.devices[S.scanIdx];
     S.radio = profileForBoard(S.dev.board + " " + S.dev.name, S.dev.maxRateHz);
     if (a.engine.running()) a.engine.stop();
     S.tune = a.tune;
@@ -171,6 +188,8 @@ bool start(App& a, const std::vector<FreqRange>& rs, int target, double bwKhz) {
 }  // namespace
 
 namespace huntrun {
+
+std::string sweepKey(const DeviceInfo& d) { return d.name + "|" + d.serial; }
 
 HuntView view(const App& a) {
     HuntView v;
@@ -235,6 +254,14 @@ void tick(App& a) {
     { std::lock_guard<std::mutex> l(S.mu); if (S.haveLock) { lk = std::move(S.lock); S.haveLock = false; got = true; } }
     if (got) {   // proven: retune live, decoder of the mode, pre-roll first
         join();
+        const dect2::scan::TwoRadioAct two = dect2::scan::twoRadioAct(S.scanIdx == a.devIdx, S.hit.open());
+        if (two == dect2::scan::TwoRadioAct::LogOnly) {   // the main receiver holds a hit: this catch is logged only, the sweep goes on
+            dect2::scan::HitRecord h;
+            h.atMs = unixMs(); h.freqHz = lk.freqHz; h.mode = lk.mode; h.proof = lk.proof; h.radio = S.scanIdx; h.levelDb = lk.snrDb;
+            scanLogHit(h);
+            restartSweep(a);
+            return;
+        }
         S.ho.candidate(now, lk.freqHz, 1.0);
         if (S.ho.proof(now, lk.mode, std::move(lk.preroll)) == Handoff::Park) {
             finishHit();                       // a hit still open is logged before the new one
@@ -250,6 +277,7 @@ void tick(App& a) {
             const bool firstHere = S.book.find(lk.freqHz) == nullptr;
             S.book.seen(lk.freqHz, lk.mode, lk.proof, now);
             alertsOnProvenHit(a, lk.freqHz, lk.mode, firstHere);
+            if (two == dect2::scan::TwoRadioAct::TuneMain) restartSweep(a);   // the sweep radio never stopped: its next pass starts now
         }
         return;
     }
@@ -265,8 +293,8 @@ void tick(App& a) {
         if (act == Handoff::Resume) {   // the hang is over: the radio goes back to the sweep, nothing to click
             finishHit();
             a.engine.stop();
-            S.tune = a.tune; S.tune.sampleRate = S.radio.rateHz; S.tune.centerHz = S.fr.loHz; S.tune.bandwidthMhz = S.tune.sampleRate / 1e6;
-            begin(a);
+            if (S.scanIdx == a.devIdx) { S.tune = a.tune; S.tune.sampleRate = S.radio.rateHz; S.tune.centerHz = S.fr.loHz; S.tune.bandwidthMhz = S.tune.sampleRate / 1e6; }
+            begin(a);   // two radios: the sweep never stopped, and begin() does nothing while its worker runs
         }
     } else if (S.ho.state() == Handoff::Sweeping && !S.working.load() && !S.haveLock) {
         join();
