@@ -8,6 +8,7 @@
 // (the Mode Builder description of docs/SIGNAL-LAB.md, CSV, hex dump, the saved analysis). Nothing here decrypts anything.
 #include "dect2/common/thread_name.h"
 #include "../app.h"
+#include "../ui/ui_common.h"
 #include "dect2/common/u8file.h"
 #include "dect2/loraraw/loraraw_lab.h"
 #include "dect2/loraraw/loraraw_survey.h"
@@ -230,7 +231,7 @@ void inputPanel(App& a) {
     const bool busy = S.run == 1;
     if (!ImGui::BeginTabBar("##slin")) return;
     if (ImGui::BeginTabItem(trw("Spectrum selection"))) {
-        ImGui::TextWrapped("%s", tr("Select the unknown signal on the spectrum: the Identify tool (key I) or Shift+drag across it. While this window is open the samples of that selection are kept, and the lab analyses them."));
+        helpHint(tr("How to select"), tr("Select the unknown signal on the spectrum: the Identify tool (key I) or Shift+drag across it. While this window is open the samples of that selection are kept, and the lab analyses them."));
         const uint64_t ks = a.engine.sigid().keptSeq();
         const bool fresh = ks != 0 && ks != S.keptSeq;
         auto take = [&] {   // copies the samples (up to 32 MB) only when they are analysed
@@ -281,7 +282,7 @@ void inputPanel(App& a) {
         ImGui::EndTabItem();
     }
     if (ImGui::BeginTabItem(trw("Bits"))) {
-        ImGui::TextWrapped("%s", tr("Bits you already have (from another tool): one frame or stream per line, as 0/1 or hex. Stages 4 to 6 run on them."));
+        helpHint(tr("Paste bits"), tr("Bits you already have (from another tool): one frame or stream per line, as 0/1 or hex. Stages 4 to 6 run on them."));
         struct Cb { static int resize(ImGuiInputTextCallbackData* d) { if (d->EventFlag == ImGuiInputTextFlags_CallbackResize) { auto* s = static_cast<std::string*>(d->UserData); s->resize((size_t)d->BufTextLen); d->Buf = s->data(); } return 0; } };
         ImGui::InputTextMultiline("##slpaste", S.pasted.data(), S.pasted.capacity() + 1, ImVec2(-1, 100 * gUi), ImGuiInputTextFlags_CallbackResize, Cb::resize, &S.pasted);
         ImGui::BeginDisabled(busy);
@@ -290,7 +291,7 @@ void inputPanel(App& a) {
         ImGui::EndTabItem();
     }
     if (ImGui::BeginTabItem(trw("Test signal"))) {
-        ImGui::TextWrapped("%s", tr("A made-up signal with a known structure (the same generator as the evaluation): see what the lab finds, then compare with what was sent."));
+        helpHint(tr("Test signal"), tr("A made-up signal with a known structure (the same generator as the evaluation): see what the lab finds, then compare with what was sent."));
         ImGui::SetNextItemWidth(120 * gUi);
         ImGui::InputInt(tr("Signal number"), &S.demoSeed);
         ImGui::SameLine();
@@ -300,7 +301,7 @@ void inputPanel(App& a) {
         ImGui::EndTabItem();
     }
     if (ImGui::BeginTabItem(trw("Saved analysis"))) {
-        ImGui::TextWrapped("%s", tr("An analysis saved before (its frames, fields and notes)."));
+        helpHint(tr("Saved analysis"), tr("An analysis saved before (its frames, fields and notes)."));
         ImGui::BeginDisabled(busy);
         if (ImGui::Button(tr("Load..."))) {
             const std::string p = openFileDialog();

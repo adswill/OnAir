@@ -5,6 +5,7 @@
 // drop-down lists; an expression and a script editor are there for the rest. Recipes are single JSON files in <data folder>/automations.
 // The engine itself (events, rules, limits, the sandbox) is in core/src/automation; the actions are in automation_sink.cpp.
 #include "../app.h"
+#include "../ui/ui_common.h"
 #include "dect2/common/diag.h"
 #include "automation_internal.h"
 #include "dect2/automation/catalog.h"
@@ -763,7 +764,7 @@ void windowPanel(App& a) {
     } else {
         ImGui::TextDisabled("%s", tr("Choose a rule on the left, or make a new one."));
         ImGui::Spacing();
-        ImGui::TextWrapped("%s", tr("Rules: when something is decoded (an aircraft squawks 7700, a pager message says fire, a vessel enters an area ...), do something (notify, record, tune, log, call a webhook). Scripts do the same in Lua."));
+        helpHint(tr("About rules"), tr("Rules: when something is decoded (an aircraft squawks 7700, a pager message says fire, a vessel enters an area ...), do something (notify, record, tune, log, call a webhook). Scripts do the same in Lua."));
         ImGui::Spacing();
         logTab();
     }
