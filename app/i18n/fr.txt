@@ -6533,3 +6533,603 @@ STANAG 5066 D_PDUs	D_PDU STANAG 5066
 tone centre	centre du ton
 shift	décalage
 good / bad	bon / mauvais
+Look %.0f°, beamwidth %.0f°, noise gain %.1f dB	Visée %.0f°, ouverture %.0f°, gain de bruit %.1f dB
+follow	suivre
+no payload heard yet	aucune charge utile entendue pour l'instant
+Alt m	Alt. m
+Climb m/s	Montée m/s
+Batt V	Batt. V
+Sats	Sat.
+waiting for samples	en attente d'échantillons
+no payload decoded yet	aucune charge utile décodée pour l'instant
+frequency	fréquence
+payload ID	identifiant de charge utile
+packet	paquet
+position	position
+altitude	altitude
+climb	montée
+satellites	satellites
+temperature	température
+battery	batterie
+from you	depuis vous
+copy sentence	copier la phrase
+copy position	copier la position
+Sentence	Phrase
+Payload IDs	Identifiants de charge utile
+Custom fields (v2 bytes 21 to 29)	Champs personnalisés (v2, octets 21 à 29)
+Defaults	Valeurs par défaut
+start the receiver to see balloons	démarrez le récepteur pour voir les ballons
+%zu heard, %d active	%zu entendus, %d actifs
+span search	recherche sur la plage
+Tones Hz	Tons Hz
+Packets / syncs	Paquets / synchros
+ (dial)	 (cadran)
+Horus Binary	Horus Binary
+RTTY	RTTY
+Altitude against time	Altitude en fonction du temps
+Dial channel: spectrum and the tones followed	Canal du cadran : spectre et tons suivis
+Payloads	Charges utiles
+CHANNELS	CANAUX
+How many balloons are followed at once (1: the dial channel only).	Nombre de ballons suivis en même temps (1 : le canal du cadran seulement).
+clear list	vider la liste
+SNR of each balloon in 3 kHz. Horus Binary decodes down to about -6 dB, RTTY 100 Bd to about 0 dB.	Rapport signal/bruit de chaque ballon dans 3 kHz. Horus Binary se décode jusqu'à environ -6 dB, RTTY 100 Bd jusqu'à environ 0 dB.
+mirrored (LSB)	inversé (LSB)
+Threads	Fils d'exécution
+The integrations file could not be read:	Le fichier des intégrations n'a pas pu être lu :
+Aircraft (ADS-B)	Avions (ADS-B)
+ACARS	ACARS
+VDL Mode 2	VDL mode 2
+HFDL	HFDL
+Pagers	Bipeurs
+Ships (AIS)	Navires (AIS)
+DSC	DSC
+Radiosondes	Radiosondes
+GNSS	GNSS
+LoRa and mesh	LoRa et maillage
+Bluetooth	Bluetooth
+Drone Remote ID	Identification à distance des drones
+Signals (SARSAT, beacons, ...)	Signaux (SARSAT, balises, ...)
+Text messages (Inmarsat-C, Aero, NAVTEX ...)	Messages texte (Inmarsat-C, Aero, NAVTEX ...)
+Digital voice calls (who called whom, never audio)	Appels vocaux numériques (qui a appelé qui, jamais le son)
+Sub-GHz sensors (readings)	Capteurs sub-GHz (relevés)
+HF digital and CW decodes	Décodages numériques HF et CW
+FM and DAB text (now playing)	Texte FM et DAB (en cours de lecture)
+Finished pictures	Images terminées
+Plug-in events	Événements des extensions
+Finished sessions	Sessions terminées
+Satellite passes	Passages de satellites
+Time signals	Signaux horaires
+Receiver status	État du récepteur
+Publish to an MQTT broker	Publier vers un courtier MQTT
+OnAir connects only to the broker you type here, and only while this is ticked. There is no default server.	OnAir ne se connecte qu'au courtier que vous saisissez ici, et seulement tant que cette case est cochée. Il n'y a aucun serveur par défaut.
+Broker address	Adresse du courtier
+e.g. 192.168.1.20 or broker.example.org	par ex. 192.168.1.20 ou broker.example.org
+Port##mqtt	Port##mqtt
+TLS (encrypted)	TLS (chiffré)
+Client id	Identifiant client
+empty: made up at random	vide : généré au hasard
+Example:	Exemple :
+Placeholders: {family} {type} {sub} {mode} {ident} {freq_mhz} {field:NAME}	Espaces réservés : {family} {type} {sub} {mode} {ident} {freq_mhz} {field:NAME}
+Retain messages (the broker keeps the last one per topic)	Messages conservés (le courtier garde le dernier par sujet)
+Delivery	Envoi
+Home Assistant discovery	Découverte Home Assistant
+Announces five sensors (last aircraft, vessel, APRS station, pager message, radiosonde) and an online / offline state. The announcements are retained, as Home Assistant expects.	Annonce cinq capteurs (dernier avion, navire, station APRS, message de bipeur, radiosonde) et un état en ligne / hors ligne. Les annonces sont conservées, comme Home Assistant l'attend.
+Discovery prefix	Préfixe de découverte
+State topic base	Base des sujets d'état
+Accept commands over MQTT	Accepter les commandes par MQTT
+Subscribes to <base>/cmd/<name> and runs the receiver controls: start, stop, frequency (145.5MHz), samplerate, gain, autogain, mode, volume, mute, record (iq, audio, stop). The answer goes to <base>/cmdresult. Receive only: there is no transmit command. Anyone who can publish to your broker can retune this receiver, so give the broker a login.	S'abonne à <base>/cmd/<name> et pilote les commandes du récepteur : start, stop, frequency (145.5MHz), samplerate, gain, autogain, mode, volume, mute, record (iq, audio, stop). La réponse est envoyée à <base>/cmdresult. Réception seulement : il n'y a aucune commande d'émission. Quiconque peut publier sur votre courtier peut changer la fréquence de ce récepteur, donc donnez au courtier un identifiant de connexion.
+Send a test message	Envoyer un message de test
+Post every event to a webhook	Envoyer chaque événement à un webhook
+One JSON object per event, posted to the address you give. Sent only while this is ticked.	Un objet JSON par événement, envoyé à l'adresse indiquée. Envoyé seulement tant que cette case est cochée.
+Append every event to a JSON-lines file	Ajouter chaque événement à un fichier JSON Lines
+a path in a folder you can write to	un chemin dans un dossier accessible en écriture
+Rotate at (MB, 0 = never)	Rotation à (Mo, 0 = jamais)
+Send a test message##web	Envoyer un message de test##web
+Save decoded messages to files	Enregistrer les messages décodés dans des fichiers
+Every message OnAir decodes, in every mode, is appended to a file in the folder below: one file per day per mode (for example onair-Inmarsat-C-2026-10-31.jsonl). Each record has the UTC time, mode, sender / id, frequency, signal quality and the message text with all decoded fields.	Chaque message décodé par OnAir, dans chaque mode, est ajouté à un fichier du dossier ci-dessous : un fichier par jour et par mode (par exemple onair-Inmarsat-C-2026-10-31.jsonl). Chaque enregistrement contient l'heure UTC, le mode, l'émetteur / l'identifiant, la fréquence, la qualité du signal et le texte du message avec tous les champs décodés.
+a folder you can write to	un dossier accessible en écriture
+Use the default	Utiliser la valeur par défaut
+This is separate from the message database and from the UDP output (Settings > Server), which sends over the network and writes no file.	Ceci est distinct de la base de messages et de la sortie UDP (Réglages > Serveur), qui envoie par le réseau et n'écrit aucun fichier.
+Choose what goes out. Voice entries are call records (who, which talkgroup), never audio. Encrypted traffic is not decoded, so nothing of it goes out.	Choisissez ce qui est envoyé. Les entrées vocales sont des enregistrements d'appels (qui, quel groupe de discussion), jamais le son. Le trafic chiffré n'est pas décodé, donc rien de lui n'est envoyé.
+At most this many events per second (0 = no limit)	Au plus ce nombre d'événements par seconde (0 = pas de limite)
+Saved messages	Messages enregistrés
+Dropped (queue full):	Abandonnés (file pleine) :
+over the rate limit:	au-delà de la limite de débit :
+The password and tokens are stored in the integrations folder of your data folder (readable by you only). They are never put into a log, a message or this window. Nothing is sent to the OnAir map by this window.	Le mot de passe et les jetons sont conservés dans le dossier des intégrations de votre dossier de données (lisible par vous seul). Ils ne sont jamais écrits dans un journal, un message ou cette fenêtre. Rien n'est envoyé à la carte OnAir depuis cette fenêtre.
+Integrations	Intégrations
+Send what OnAir decodes to other programs: MQTT (Home Assistant, Node-RED ...), a webhook or a file. Everything is off until you tick it and type the address.	Envoyer ce qu'OnAir décode vers d'autres programmes : MQTT (Home Assistant, Node-RED ...), un webhook ou un fichier. Tout est désactivé tant que vous ne cochez pas la case et ne saisissez pas l'adresse.
+Save messages	Enregistrer les messages
+MQTT	MQTT
+Webhook and file	Webhook et fichier
+NOW	MAINTENANT
+%d min left	%d min restantes
+NEXT	SUIVANT
+no programme information for this channel in the guide	aucune information de programme pour cette chaîne dans le guide
+OnAir plays television that is streamed over the internet. It comes with no channels: add a playlist (M3U / M3U8) from your provider or another source you are allowed to use, or paste the address of one stream. You are responsible for what you open.	OnAir lit la télévision diffusée sur Internet. Elle n'est fournie avec aucune chaîne : ajoutez une liste de lecture (M3U / M3U8) de votre fournisseur ou d'une autre source que vous avez le droit d'utiliser, ou collez l'adresse d'un flux. Vous êtes responsable de ce que vous ouvrez.
+Internet TV	Télévision Internet
+Opens: playlists (M3U / M3U8, an address or a file); HLS streams (.m3u8, live or on demand, several bitrates, AES-128); MPEG-TS over http or https; udp:// and rtp:// (also multicast).	Ouvre : listes de lecture (M3U / M3U8, une adresse ou un fichier) ; flux HLS (.m3u8, en direct ou à la demande, plusieurs débits, AES-128) ; MPEG-TS en http ou https ; udp:// et rtp:// (aussi en multidiffusion).
+Not yet: RTSP, DASH, fragmented MP4 (CMAF) HLS. Never: DRM protected streams (Widevine, PlayReady, FairPlay); OnAir tells you and stops.	Pas encore : RTSP, DASH, HLS en MP4 fragmenté (CMAF). Jamais : les flux protégés par DRM (Widevine, PlayReady, FairPlay) ; OnAir vous le signale et s'arrête.
+OnAir comes with no channels. You are responsible for what you open; use sources you may watch.	OnAir n'est fourni avec aucune chaîne. Vous êtes responsable de ce que vous ouvrez ; utilisez des sources que vous avez le droit de regarder.
+Free public channels: the community project iptv-org (github.com/iptv-org/iptv) keeps playlists of publicly available streams. This is a text pointer, nothing is fetched from it.	Chaînes publiques gratuites : le projet communautaire iptv-org (github.com/iptv-org/iptv) tient à jour des listes de flux publics disponibles. Ce n'est qu'une indication écrite ; rien n'est téléchargé depuis là.
+If a stream says 403 or refuses to play, Advanced has User-Agent, Referer and headers. Details: docs/IPTV.md.	Si un flux répond 403 ou refuse de se lancer, Avancé propose User-Agent, Referer et les en-têtes. Détails : docs/IPTV.md.
+A playlist address is added to your lists and its channels shown on the right. A single stream (HLS .m3u8, MPEG-TS over http, udp:// or rtp://, also multicast) starts playing.	L'adresse d'une liste de lecture est ajoutée à vos listes et ses chaînes s'affichent à droite. Un flux unique (HLS .m3u8, MPEG-TS en http, udp:// ou rtp://, aussi en multidiffusion) démarre la lecture.
+Matched to the channels by their tvg-id. The playlist often names its own guide; it is filled in for you.	Associé aux chaînes par leur tvg-id. La liste de lecture indique souvent son propre guide ; il est rempli pour vous.
+One per line, Name: value. For example Authorization or Cookie, if your provider gives you one.	Un par ligne, Nom : valeur. Par exemple Authorization ou Cookie, si votre fournisseur vous en donne un.
+By default OnAir refuses an https server whose certificate does not verify (self-signed, expired, wrong name) and shows the reason. Tick this to open it anyway.	Par défaut OnAir refuse un serveur https dont le certificat ne se vérifie pas (auto-signé, expiré, nom incorrect) et affiche la raison. Cochez cette case pour l'ouvrir quand même.
+Pick a channel in the list on the right, or add a playlist or a stream address above.	Choisissez une chaîne dans la liste à droite, ou ajoutez une liste de lecture ou l'adresse d'un flux ci-dessus.
+Press the ? button for what is supported and where to find free public channels.	Appuyez sur le bouton ? pour savoir ce qui est pris en charge et où trouver des chaînes publiques gratuites.
+No channels yet. Add a playlist on the left.	Aucune chaîne pour l'instant. Ajoutez une liste de lecture à gauche.
+Set the receiver position (Settings) to see the satellites above you.	Réglez la position du récepteur (Réglages) pour voir les satellites au-dessus de vous.
+No Iridium elements in the TLE files: download them in View > Passes (the Iridium group), or paste them there.	Aucun élément Iridium dans les fichiers TLE : téléchargez-les dans Affichage > Passages (le groupe Iridium), ou collez-les là.
+Iridium satellites above the horizon (grey: not heard, green: identified)	Satellites Iridium au-dessus de l'horizon (gris : non entendu, vert : identifié)
+Receiver frequency error from the satellites:	Erreur de fréquence du récepteur d'après les satellites :
+The common offset between the measured and the predicted Doppler of the identified satellites: a free frequency calibration at 1.6 GHz.	Le décalage commun entre l'effet Doppler mesuré et prévu des satellites identifiés : un calibrage de fréquence gratuit à 1,6 GHz.
+Listening: a satellite is identified after a few ring alerts spread over 20 seconds or more.	Écoute : un satellite est identifié après quelques alertes d'anneau réparties sur 20 secondes ou plus.
+none identified yet	aucun identifié pour l'instant
+Header #	En-tête #
+Fit	Ajuster
+probably	probablement
+below horizon	sous l'horizon
+Every ring alert with a position as a point, for Google Earth (KML) or a GPS app (GPX)	Chaque alerte d'anneau avec une position, sous forme de point, pour Google Earth (KML) ou une appli GPS (GPX)
+Pager	Bipeur
+Show the ACARS messages carried in short burst data here instead of the pager messages	Afficher ici les messages ACARS transportés dans les données courtes en rafale, au lieu des messages de bipeur
+ACARS in short burst data (%llu packets)	ACARS dans les données courtes en rafale (%llu paquets)
+The ACARS screen (Iridium tabs) has the filters, the aircraft list and copy / save.	L'écran ACARS (onglets Iridium) contient les filtres, la liste des avions et copier / enregistrer.
+Ring alerts	Alertes d'anneau
+SBD	SBD
+Sky	Ciel
+Emergency warning: the broadcaster has set the alert start flag (TMCC)	Alerte d'urgence : la station a activé l'indicateur d'alerte de départ (TMCC)
+Each station whose beacon was valid since the receiver started: last heard, beacon frames and best SNR.	Chaque station dont la balise était valide depuis le démarrage du récepteur : dernière réception, trames de balise et meilleur rapport signal/bruit.
+callsign	indicatif
+last heard	dernière réception
+beacons	balises
+best SNR	meilleur rapport signal/bruit
+s ago	s plus tôt
+Auto-save pictures	Enregistrement automatique des images
+Saves each picture as a PNG once every layer of its burst is received, into the data folder under kait, named by the time it was saved.	Enregistre chaque image en PNG une fois que toutes les couches de sa rafale sont reçues, dans le dossier de données sous kait, nommée d'après l'heure d'enregistrement.
+Before you use voice keys	Avant d'utiliser les clés vocales
+Not now	Pas maintenant
+Passphrase	Phrase secrète
+Your keys are locked with a passphrase. Type it to unlock them. Until then nothing is decrypted.	Vos clés sont verrouillées par une phrase secrète. Saisissez-la pour les déverrouiller. Jusque-là, rien n'est déchiffré.
+Your keys are locked: the key file could not be opened with this computer's keychain.	Vos clés sont verrouillées : le fichier de clés n'a pas pu être ouvert avec le trousseau de cet ordinateur.
+Unlock	Déverrouiller
+Name##k	Nom##k
+Protocol##k	Protocole##k
+Algorithm##k	Algorithme##k
+Hytera privacy is not an ETSI standard: the method follows the open-source DSD-FME. Enter your own key. It is checked against DSD-FME's algorithm only, not yet against a live Hytera call, and the DMR receiver does not apply it to live audio yet.	Le chiffrement Hytera n'est pas une norme ETSI : la méthode suit le logiciel libre DSD-FME. Saisissez votre propre clé. Elle n'est vérifiée que par l'algorithme de DSD-FME, pas encore sur un appel Hytera réel, et le récepteur DMR ne l'applique pas encore au son en direct.
+Key (hex)	Clé (hexadécimal)
+Reveal##keyform	Afficher##keyform
+Use this key for calls with (optional)	Utiliser cette clé pour les appels avec (facultatif)
+Leave blank to match any. A call that carries a key id uses only the keys with that id.	Laissez vide pour correspondre à tout. Un appel qui porte un identifiant de clé n'utilise que les clés ayant cet identifiant.
+Key id##k	Identifiant de clé##k
+Algorithm id (e.g. 0x84)##k	Identifiant d'algorithme (par ex. 0x84)##k
+Talkgroup##k	Groupe de discussion##k
+Unit / radio id##k	Identifiant d'unité / de radio##k
+NAC (P25)##k	NAC (P25)##k
+Colour code (DMR)##k	Code couleur (DMR)##k
+Enabled##keyform	Activée##keyform
+Save key	Enregistrer la clé
+Delete the key	Supprimer la clé
+This cannot be undone.	Cette action est irréversible.
+Delete ALL voice keys?	Supprimer TOUTES les clés vocales ?
+Every key is removed from this computer. Export them first if you want a copy.	Chaque clé est retirée de cet ordinateur. Exportez-les d'abord si vous voulez une copie.
+Delete all keys	Supprimer toutes les clés
+This is an OnAir export locked with a passphrase. Type it to see what is inside.	Ceci est un export OnAir verrouillé par une phrase secrète. Saisissez-la pour voir ce qu'il contient.
+to import	à importer
+already there	déjà présente
+problems	problèmes
+Keys are shown masked. Nothing is imported until you press Import.	Les clés sont affichées masquées. Rien n'est importé tant que vous n'appuyez pas sur Importer.
+No keys found in that file. Columns: name,protocol,algorithm,key,keyid,algid,talkgroup,unit,nac,cc,enabled	Aucune clé trouvée dans ce fichier. Colonnes : name,protocol,algorithm,key,keyid,algid,talkgroup,unit,nac,cc,enabled
+Import	Importer
+Set a passphrase first.	Définissez d'abord une phrase secrète.
+Locked with a passphrase (.oavk)	Verrouillé par une phrase secrète (.oavk)
+Plain text CSV (not protected)	CSV en texte brut (non protégé)
+Passphrase (8 or more characters)	Phrase secrète (8 caractères ou plus)
+Algorithm	Algorithme
+Key id	Identifiant de clé
+Talkgroup / ID / NAC / CC	Groupe / ID / NAC / CC
+Key	Clé
+Hide	Masquer
+Reveal	Afficher
+Voice keys	Clés vocales
+protected by a passphrase	protégé par une phrase secrète
+protected by the 	protégé par le 
+If you reset or wiped the keychain, the old key file cannot be opened any more. You can move it aside (it is kept as keys.oavk.discarded) and start a new store.	Si vous avez réinitialisé ou effacé le trousseau, l'ancien fichier de clés ne peut plus être ouvert. Vous pouvez le mettre de côté (il est conservé sous le nom keys.oavk.discarded) et créer un nouveau stockage.
+Move the old key file aside	Mettre l'ancien fichier de clés de côté
+OnAir decrypts a call only with a key you add here. A call that names a key id uses only keys with that id; a call that does not is tried against your enabled keys for its protocol, in this order. OnAir never searches for a key.	OnAir ne déchiffre un appel qu'avec une clé que vous ajoutez ici. Un appel qui nomme un identifiant de clé n'utilise que les clés ayant cet identifiant ; un appel qui n'en nomme pas est essayé avec vos clés activées pour son protocole, dans cet ordre. OnAir ne cherche jamais une clé.
+Choose a passphrase	Choisissez une phrase secrète
+This system has no keychain OnAir can use, so your keys are locked with a passphrase you type each time OnAir starts. If you forget it the keys cannot be recovered.	Ce système n'a pas de trousseau utilisable par OnAir : vos clés sont donc verrouillées par une phrase secrète que vous saisissez à chaque démarrage d'OnAir. Si vous l'oubliez, les clés ne peuvent pas être récupérées.
+Set passphrase	Définir la phrase secrète
+Add key...	Ajouter une clé...
+Lock now	Verrouiller maintenant
+Remove the keys from memory. Nothing is decrypted until you unlock them again.	Retire les clés de la mémoire. Rien n'est déchiffré tant que vous ne les déverrouillez pas à nouveau.
+Check keys...	Vérifier les clés...
+Voice keys...	Clés vocales...
+Encrypted calls are decrypted only with a key you add yourself.	Les appels chiffrés ne sont déchiffrés qu'avec une clé que vous ajoutez vous-même.
+Network time: %s	Heure du réseau : %s
+Locomotive code: %s, serial: %s	Code de locomotive : %s, numéro de série : %s
+Cab end (raw): %s	Extrémité de cabine (brut) : %s
+Auto tries every channel width. The 1523 kHz width needs a sample rate of 2 Msps or more.	Auto essaie chaque largeur de canal. La largeur de 1523 kHz exige une fréquence d'échantillonnage de 2 Msps ou plus.
+Hop pattern	Motif de saut
+Counter	Compteur
+Your name on the map (optional)	Votre nom sur la carte (facultatif)
+empty = anonymous	vide = anonyme
+This is what will be sent: name = %s	Voici ce qui sera envoyé : nom = %s
+(none, anonymous)	(aucun, anonyme)
+Use 2 to 24 characters.	Utilisez de 2 à 24 caractères.
+Use only letters, digits, spaces and _ - . in the name.	N'utilisez que des lettres, des chiffres, des espaces et _ - . dans le nom.
+The name cannot be a web address or e-mail address.	Le nom ne peut pas être une adresse web ou une adresse e-mail.
+That name is not allowed. Please choose another.	Ce nom n'est pas autorisé. Veuillez en choisir un autre.
+This name is public. It is shown on every icon you were the last to hear, and people can search for it on the map. Leave it empty to stay anonymous.	Ce nom est public. Il est affiché sur chaque icône dont vous étiez le dernier à entendre le signal, et l'on peut le rechercher sur la carte. Laissez-le vide pour rester anonyme.
+Use this name	Utiliser ce nom
+Stay anonymous	Rester anonyme
+Sending as: %s	Envoi sous le nom : %s
+Your name on the map: anonymous	Votre nom sur la carte : anonyme
+Your name on the map:	Votre nom sur la carte :
+Optional and public: a name shown on the icons you were the last to hear. Empty = anonymous.	Facultatif et public : un nom affiché sur les icônes dont vous étiez le dernier à entendre le signal. Vide = anonyme.
+Share ham contacts on the map	Partager les contacts radioamateurs sur la carte
+Decoded FT8, FT4 and WSPR contacts and the QSOs you log: the callsigns, the mode, the band and the time, drawn at the centre of each station's locator square. Off until you choose it.	Les contacts FT8, FT4 et WSPR décodés et les QSO que vous consignez : les indicatifs, le mode, la bande et l'heure, tracés au centre du carré de localisation de chaque station. Désactivé tant que vous ne le choisissez pas.
+Ham contacts: use 6-character locators (about 5 x 2.5 km)	Contacts radioamateurs : utiliser des localisateurs à 6 caractères (environ 5 x 2,5 km)
+By default a contact is drawn at the centre of its 4-character square (about 110 x 55 km). This draws it at the centre of the 6-character square instead. Your own position is never sent more precisely than your locator.	Par défaut, un contact est tracé au centre de son carré à 4 caractères (environ 110 x 55 km). Ceci le trace plutôt au centre du carré à 6 caractères. Votre propre position n'est jamais envoyée plus précisément que votre localisateur.
+When this is on, the amateur radio contacts you decode (FT8, FT4, WSPR) and the QSOs you log are sent to map.on-air.dev for the public map: the callsigns of both stations, the mode, the band and frequency, the time, and where each station is as the centre of its locator square (4 characters, about 110 x 55 km, unless you choose 6). Your own station is drawn at your locator square, never at an exact location. Logbook notes, signal reports, your QRZ or other account details and your receiver location are not sent. Callsigns are public information, but this is your choice: it needs "Send data to map server" to be on as well, repeats are sent once, and you can turn it off at any time in the Server menu.	Quand ceci est activé, les contacts radioamateurs que vous décodez (FT8, FT4, WSPR) et les QSO que vous consignez sont envoyés à map.on-air.dev pour la carte publique : les indicatifs des deux stations, le mode, la bande et la fréquence, l'heure, et l'emplacement de chaque station au centre de son carré de localisation (4 caractères, environ 110 x 55 km, sauf si vous choisissez 6). Votre propre station est tracée sur votre carré de localisation, jamais à un emplacement exact. Les notes du journal, les rapports de signal, vos détails de compte QRZ ou autres et l'emplacement de votre récepteur ne sont pas envoyés. Les indicatifs sont des informations publiques, mais c'est votre choix : il faut aussi que « Envoyer les données au serveur de carte » soit activé, les répétitions ne sont envoyées qu'une fois, et vous pouvez le désactiver à tout moment dans le menu Serveur.
+Share ham contacts	Partager les contacts radioamateurs
+When this is on, positions decoded from the signals you receive are sent to map.on-air.dev so they can appear on the public map. Catalogue satellite orbits, your receiver location, drone operator locations, privacy-flagged FLARM aircraft, and the built-in test signal are not sent. Your name is not sent unless you choose to type one under Server > Your name on the map; if you do, it is public, shown on the icons you were the last to hear, and searchable. You can turn this off at any time from Server.	Quand ceci est activé, les positions décodées à partir des signaux que vous recevez sont envoyées à map.on-air.dev pour apparaître sur la carte publique. Les orbites de satellites du catalogue, l'emplacement de votre récepteur, les emplacements des opérateurs de drones, les avions FLARM signalés comme privés et le signal de test intégré ne sont pas envoyés. Votre nom n'est pas envoyé, sauf si vous choisissez d'en saisir un sous Serveur > Votre nom sur la carte ; dans ce cas il est public, affiché sur les icônes dont vous étiez le dernier à entendre le signal, et recherchable. Vous pouvez désactiver ceci à tout moment depuis Serveur.
+Send positions	Envoyer les positions
+No, do not ask again	Non, ne plus demander
+Connecting to server…	Connexion au serveur…
+Retrying connecting with server	Nouvelle tentative de connexion au serveur
+Map sharing paused while transmitting	Partage de la carte suspendu pendant l'émission
+Send data to map server	Envoyer les données au serveur de carte
+The map is at map.on-air.dev	La carte se trouve à map.on-air.dev
+Send decoded positions to the public map	Envoyer les positions décodées à la carte publique
+connecting	connexion
+retrying	nouvelle tentative
+Point antenna rotator	Pointer le rotor d'antenne
+From me:	Depuis moi :
+My location not set - click to set it	Position non définie : cliquez pour la définir
+Settings > Location: the position shown on every map, with the distance to what you receive.	Réglages > Position : la position affichée sur chaque carte, avec la distance jusqu'à ce que vous recevez.
+Pointer:	Pointeur :
+Remove the plotted aircraft, ground stations and lines from the map (the decoded lists are emptied too).	Retire de la carte les avions, les stations au sol et les tracés (les listes décodées sont vidées aussi).
+Weather picture	Image météo
+The Meteor-M or GOES picture being received, placed on the map from the satellite's orbit	L'image Meteor-M ou GOES en cours de réception, placée sur la carte d'après l'orbite du satellite
+opacity %.2f	opacité %.2f
+Export GeoTIFF + KML	Exporter GeoTIFF + KML
+Writes the picture as a GeoTIFF (EPSG:4326), a KML ground overlay and the PNG into <data folder>/weather-overlay	Écrit l'image en GeoTIFF (EPSG:4326), une superposition au sol KML et le PNG dans <dossier de données>/weather-overlay
+Advanced##wxadv	Avancé##wxadv
+swath km	fauchée km
+clock shift s	décalage d'horloge s
+mirror left/right	miroir gauche/droite
+longitude E	longitude E
+disk width %	largeur du disque %
+No sea distress incident. A DSC distress alert, an AIS-SART, MOB or EPIRB-AIS opens one; AIS positions, NAVTEX and ships nearby join it by themselves.	Aucun incident de détresse en mer. Une alerte de détresse DSC, un AIS-SART, MOB ou EPIRB-AIS en ouvre un ; les positions AIS, NAVTEX et les navires proches s'y ajoutent d'eux-mêmes.
+Closed incident	Incident clos
+INCIDENT	INCIDENT
+From you	Depuis vous
+Set the receiver position (Settings) to see distance and bearing.	Réglez la position du récepteur (Réglages) pour voir la distance et le relèvement.
+No position yet: neither the call nor AIS gave one.	Pas encore de position : ni l'appel ni l'AIS n'en ont donné une.
+DSC and AIS positions differ by	Les positions DSC et AIS diffèrent de
+AIS age	Âge de l'AIS
+Nature	Nature
+DSC calls	Appels DSC
+relays	relais
+acknowledged by	accusé de réception par
+Device	Appareil
+Vessels nearby (they can help)	Navires à proximité (ils peuvent aider)
+Vessel	Navire
+Closest approach	Approche la plus proche
+Timeline	Chronologie
+about to start	sur le point de commencer
+in %d min	dans %d min
+in %d h %d min	dans %d h %d min
+Each station sends for ten minutes every four hours. Set your position (View > Map) to see the nearest ones and when they send.	Chaque station émet pendant dix minutes toutes les quatre heures. Réglez votre position (Affichage > Carte) pour voir les plus proches et quand elles émettent.
+No station on this frequency in the list.	Aucune station sur cette fréquence dans la liste.
+Next from your nearest stations: %s (%c), %s.	Prochaines émissions des stations les plus proches : %s (%c), %s.
+Stations and times come from a community list and may be out of date. Range is usually about 400 nautical miles.	Les stations et les horaires proviennent d'une liste communautaire et peuvent être périmés. La portée est en général d'environ 400 milles nautiques.
+No NAVTEX message yet.	Aucun message NAVTEX pour l'instant.
+Nearest stations###navnear	Stations les plus proches###navnear
+A ship list or coast station list as CSV / TXT / TSV (for example from yaddnet.org, saved by you): MMSI, name, call sign, country, and for coast stations latitude and longitude, or a position in degrees and minutes. Delimiter and columns are found automatically; the list is merged into the local table.	Une liste de navires ou de stations côtières au format CSV / TXT / TSV (par exemple depuis yaddnet.org, enregistrée par vous) : MMSI, nom, indicatif, pays, et pour les stations côtières latitude et longitude, ou une position en degrés et minutes. Le séparateur et les colonnes sont détectés automatiquement ; la liste est fusionnée dans la table locale.
+known stations	stations connues
+No column of 9-digit MMSI numbers was found in this file.	Aucune colonne de numéros MMSI à 9 chiffres n'a été trouvée dans ce fichier.
+tab	tabulation
+semicolon	point-virgule
+bar	barre verticale
+spaces	espaces
+comma	virgule
+separator	séparateur
+header row found	ligne d'en-tête trouvée
+no header row	pas de ligne d'en-tête
+stations	stations
+new	nouvelle
+updated	mise à jour
+with position	avec position
+copy MMSI	copier le MMSI
+Listen on %.1f kHz USB##dschf%d	Écouter sur %.1f kHz USB##dschf%d
+Opens the General receiver in USB on this frequency. The call may name one frequency for each direction.	Ouvre le récepteur Général en USB sur cette fréquence. L'appel peut nommer une fréquence pour chaque sens.
+save PNG	enregistrer le PNG
+clear picture##faxclr	effacer l'image##faxclr
+start now##faxnow	démarrer maintenant##faxnow
+Starts a picture at the current line, without phasing. Line it up with the phase control.	Démarre une image à la ligne courante, sans phasage. Alignez-la avec la commande de phase.
+stop##faxstop	arrêter##faxstop
+Ends the picture being drawn.	Termine l'image en cours de tracé.
+rotate	rotation
+90 right##faxrr	90 à droite##faxrr
+Turn the picture 90 degrees clockwise (key ]). Applies to the picture on the screen and to the PNGs saved from now on; the setting is remembered.	Tourne l'image de 90 degrés dans le sens horaire (touche ]). S'applique à l'image à l'écran et aux PNG enregistrés désormais ; le réglage est mémorisé.
+90 left##faxrl	90 à gauche##faxrl
+Turn the picture 90 degrees counter-clockwise (key [).	Tourne l'image de 90 degrés dans le sens inverse des aiguilles d'une montre (touche [).
+180##faxr2	180##faxr2
+phase	phase
+Slides the whole picture sideways, wrapping round, like the phase control of other fax programs. Use it when the black bar of the left margin sits in the middle. Shown at once and applied to the PNGs you save.	Décale toute l'image latéralement, en bouclant, comme la commande de phase des autres logiciels fax. À utiliser quand la barre noire de la marge gauche se trouve au milieu. Affiché immédiatement et appliqué aux PNG que vous enregistrez.
+auto##faxpha	auto##faxpha
+Finds the darkest vertical bar and moves it to the left edge.	Trouve la barre verticale la plus sombre et la déplace vers le bord gauche.
+reset##faxphr	réinitialiser##faxphr
+Stopped following: you tuned by hand.	Suivi arrêté : vous avez réglé à la main.
+Stopped following: the receiver was stopped.	Suivi arrêté : le récepteur a été arrêté.
+No broadcast listed for this choice.	Aucune diffusion répertoriée pour ce choix.
+Next: %s %s at %02d:%02d UTC, in %lld min.	Prochaine : %s %s à %02d:%02d UTC, dans %lld min.
+Receiving: %s %s.	Réception : %s %s.
+Follow the schedule	Suivre le programme
+Tunes two minutes before each broadcast of the region or station and receives it. Charts are kept by the autosave. A chart under way is never interrupted. Tuning by hand or Stop ends it.	Se règle deux minutes avant chaque diffusion de la région ou de la station et la reçoit. Les cartes sont conservées par l'enregistrement automatique. Une carte en cours n'est jamais interrompue. Un réglage à la main ou Arrêter le termine.
+Any station	Toute station
+heard only	entendues seulement
+trails	traînées
+names	noms
+search MMSI, name, country	rechercher MMSI, nom, pays
+positions kept	positions conservées
+ago	il y a
+not heard yet	pas encore entendu
+distress	détresse
+No bookmarks yet. Press the star by the frequency to keep this one.	Aucun signet pour l'instant. Appuyez sur l'étoile à côté de la fréquence pour garder celle-ci.
+Add all (keep both)	Tout ajouter (garder les deux)
+Skip the ones I have	Ignorer celles que j'ai
+Replace mine with the file's	Remplacer les miennes par celles du fichier
+Fill in what mine is missing	Compléter ce qui manque aux miennes
+Could not read 	Impossible de lire 
+Reads OnAir memories (JSON or CSV), SDR++ Frequency Manager, SDR# frequency lists, CHIRP CSV, plain frequency CSV files or 'frequency,name' lines. You see what is new and what you have already before anything is added.	Lit les mémoires OnAir (JSON ou CSV), le gestionnaire de fréquences SDR++, les listes de fréquences SDR#, les CSV CHIRP, les simples fichiers CSV de fréquences ou les lignes « fréquence,nom ». Vous voyez ce qui est nouveau et ce que vous avez déjà avant qu'un ajout ne soit fait.
+Export as...	Exporter sous...
+Writes the memories of the lists that are switched on. CHIRP and SDR# files keep repeater offsets, tones and the demodulator; OnAir files keep everything.	Écrit les mémoires des listes activées. Les fichiers CHIRP et SDR# conservent les décalages de relais, les tons et le démodulateur ; les fichiers OnAir conservent tout.
+lines had no frequency and are left out	lignes sans fréquence, laissées de côté
+Same frequency and mode	Même fréquence et même mode
+Tick all	Tout cocher
+Untick the ones I have	Décocher celles que j'ai
+have it	déjà présente
+Added %zu, merged %zu, left out %zu.	Ajoutées : %zu, fusionnées : %zu, laissées de côté : %zu.
+My lists	Mes listes
+A list is a group of memories. Switched-off lists are hidden from the panel and the quick-tune bar.	Une liste est un groupe de mémoires. Les listes désactivées sont masquées du panneau et de la barre de réglage rapide.
+That name is taken or empty.	Ce nom est déjà pris ou vide.
+No lists yet: give memories a group, or add a built-in list below.	Aucune liste pour l'instant : donnez un groupe aux mémoires, ou ajoutez une liste intégrée ci-dessous.
+Add built-in list...	Ajouter une liste intégrée...
+Nothing in the data for that list and region.	Rien dans les données pour cette liste et cette région.
+Bookmark stored.	Signet enregistré.
+Bookmark removed.	Signet supprimé.
+Listen to this too	Écouter aussi celle-ci
+Coverage from direct receptions (1 km cells)	Couverture issue des réceptions directes (cellules de 1 km)
+no direct reception with a position yet	aucune réception directe avec position pour l'instant
+cells	cellules
+SNR median / best	rapport signal/bruit médian / meilleur
+Margin	Marge
+Direct messages are readable only with your own node key (Voice keys window). Others show as encrypted for the recipient.	Les messages directs ne sont lisibles qu'avec votre propre clé de nœud (fenêtre Clés vocales). Les autres apparaissent comme chiffrés pour le destinataire.
+no direct message heard yet	aucun message direct entendu pour l'instant
+Watch this node	Surveiller ce nœud
+Sample jumps undone to get the CRC right: the radio dropped samples inside this frame. 0 = none.	Sauts d'échantillons annulés pour obtenir le bon CRC : la radio a perdu des échantillons dans cette trame. 0 = aucun.
+Topology	Topologie
+Share	Partager
+Per min	Par min
+Node watch (right-click a node in the node table to watch it)	Surveillance des nœuds (clic droit sur un nœud dans le tableau pour le surveiller)
+silent after (h, 0 off)##mw	silencieux après (h, 0 = désactivé)##mw
+battery below (%, 0 off)##mw	batterie inférieure à (%, 0 = désactivé)##mw
+new node within (km, 0 off)##mw	nouveau nœud à moins de (km, 0 = désactivé)##mw
+%zu nodes watched. The alerts are the automations Mesh node silent, Mesh node battery low and New mesh node near me (off until you switch them on).	%zu nœuds surveillés. Les alertes sont les automatisations Nœud mesh silencieux, Batterie faible du nœud mesh et Nouveau nœud mesh près de moi (désactivées tant que vous ne les activez pas).
+LoRaWAN packet forwarder (receive only)	Relais de paquets LoRaWAN (réception seulement)
+Forward LoRaWAN uplinks to my network server##lwf	Transmettre les liaisons montantes LoRaWAN à mon serveur réseau##lwf
+Semtech UDP packet forwarder: the uplinks OnAir hears go to your own gateway entry on ChirpStack or The Things Network (register a gateway with the EUI below). Downlinks are never transmitted.	Relais de paquets UDP Semtech : les liaisons montantes entendues par OnAir sont envoyées à votre propre passerelle sur ChirpStack ou The Things Network (enregistrez une passerelle avec l'EUI ci-dessous). Les liaisons descendantes ne sont jamais émises.
+gateway EUI, 16 hex digits	EUI de la passerelle, 16 chiffres hexadécimaux
+%llu sent, %llu acknowledged, keep-alive %llu / %llu%s%s	%llu envoyés, %llu acquittés, keep-alive %llu / %llu%s%s
+queued	en file d'attente
+sent, waiting for the ACK	envoyé, en attente de l'ACK
+delivered	remis
+no ACK	pas d'ACK
+Join MeshCore again	Rejoindre MeshCore à nouveau
+Join MeshCore	Rejoindre MeshCore
+The name in your adverts and in front of your channel messages	Le nom affiché dans vos annonces et devant vos messages de canal
+key	clé
+Your public key (the first byte is your path hash):	Votre clé publique (le premier octet est votre empreinte de chemin) :
+Arm transmit	Armer l'émission
+Nothing goes on the air until this is on. It is off at every start of OnAir.	Rien n'est émis tant que ceci n'est pas activé. Il est désactivé à chaque démarrage d'OnAir.
+with	avec
+half duplex: the receiver pauses while it sends	semi-duplex : le récepteur se met en pause pendant l'envoi
+the receiver keeps listening	le récepteur continue d'écouter
+Airtime, last hour	Temps d'antenne, dernière heure
+Counted by OnAir since it started; the limit is the band's, not OnAir's. Nothing is blocked.	Compté par OnAir depuis son démarrage ; la limite est celle de la bande, pas celle d'OnAir. Rien n'est bloqué.
+over the duty-cycle limit of this band: stop sending	au-dessus de la limite de cycle d'utilisation de cette bande : arrêtez d'envoyer
+Airtime, last hour:	Temps d'antenne, dernière heure :
+ (no duty-cycle limit for this frequency in OnAir's table: check your local rules)	 (aucune limite de cycle d'utilisation pour cette fréquence dans la table d'OnAir : vérifiez vos règles locales)
+, receiver paused	, récepteur en pause
+frames waiting: arm transmit to send them	trames en attente : armez l'émission pour les envoyer
+Advanced##mcadv	Avancé##mcadv
+Path hash	Empreinte de chemin
+Bytes per repeater in the path of the floods you start. 1 is the default; some regions use 2 or 3 (their preset says so)	Octets par répéteur dans le chemin des diffusions que vous lancez. 1 par défaut ; certaines régions utilisent 2 ou 3 (leur préréglage l'indique)
+Repeater mode	Mode répéteur
+repeated	répété
+Position in adverts	Position dans les annonces
+Show the private key	Afficher la clé privée
+Anyone with this key can read your messages and send as you. It never leaves this computer unless you copy it.	Quiconque possède cette clé peut lire vos messages et envoyer à votre place. Elle ne quitte jamais cet ordinateur, sauf si vous la copiez.
+none yet (Join MeshCore makes one)	aucune pour l'instant (Rejoindre MeshCore en crée une)
+import: the 64 byte private key in hex	import : la clé privée de 64 octets en hexadécimal
+imported	importée
+Remove the channel	Supprimer le canal
+#name or channel name	#nom ou nom du canal
+key (hex or base64; none for #name)	clé (hexadécimal ou base64 ; aucune pour #nom)
+Add channel	Ajouter un canal
+a channel with that name is already there	un canal portant ce nom existe déjà
+Contacts	Contacts
+none heard yet: a node shows here when its advert is heard	aucun entendu pour l'instant : un nœud apparaît ici quand son annonce est entendue
+hops	sauts
+no route yet: messages flood	pas encore de route : les messages sont diffusés
+route: 	route : 
+ hops	 sauts
+no route: flood	pas de route : diffusion
+ hops, direct	 sauts, direct
+Reset route	Réinitialiser la route
+Remove contact	Supprimer le contact
+attempt(s)	tentative(s)
+no messages on this channel yet	aucun message sur ce canal pour l'instant
+no messages with this contact yet	aucun message avec ce contact pour l'instant
+type a message, Enter sends	saisissez un message, Entrée envoie
+Join MeshCore first: it makes your identity	Rejoignez d'abord MeshCore : cela crée votre identité
+Send advert	Envoyer une annonce
+Tell the mesh who you are (flood: repeaters pass it on). Others add you to their contacts from it	Dites au maillage qui vous êtes (diffusion : les répéteurs la relaient). Les autres vous ajoutent à leurs contacts à partir de celle-ci
+Advert to neighbours	Annonce aux voisins
+A zero-hop advert: only the nodes that hear you directly	Une annonce sans saut : seuls les nœuds qui vous entendent directement
+Pass reports##metpass	Rapports de passage##metpass
+No passes yet. A pass is written when frames stop for a minute.	Aucun passage pour l'instant. Un passage est enregistré quand les trames s'arrêtent pendant une minute.
+Gaps	Lacunes
+Against similar passes	Par rapport aux passages similaires
+As received	Tel que reçu
+Contrast stretch	Étirement du contraste
+Thermal colours	Couleurs thermiques
+Stretch + brighten	Étirement + éclaircissement
+Calls followed from this capture	Appels suivis dans cette capture
+Caller	Appelant
+Slot	Créneau
+Input %.0f Hz, centre %.4f MHz. Traffic channels inside the capture are followed as FM; nothing encrypted is decoded.	Entrée %.0f Hz, centre %.4f MHz. Les canaux de trafic présents dans la capture sont suivis en FM ; rien de chiffré n'est décodé.
+Waterfall and detector resolution. A larger FFT separates the echo from the beacon line more finely and shows fainter pings, a smaller one follows short pings in time more closely. Restarts the detector.	Résolution de la cascade et du détecteur. Une FFT plus grande sépare plus finement l'écho de la ligne de la balise et montre des signaux plus faibles, une plus petite suit mieux dans le temps les signaux courts. Redémarre le détecteur.
+Analysis bandwidth around the centre. A narrower one lowers the noise, a wider one finds the beacon further from the centre. Restarts the detector.	Largeur de bande d'analyse autour du centre. Une plus étroite réduit le bruit, une plus large trouve la balise plus loin du centre. Redémarre le détecteur.
+Satellites seen in the GRAVES radar's reflection: lines that last longer than a meteor and sweep in Doppler, named from the bistatic Doppler curve of every satellite with known elements (Dijon to your location).	Satellites vus dans la réflexion du radar GRAVES : des traces qui durent plus longtemps qu'un météore et balayent en Doppler, nommées d'après la courbe Doppler bistatique de chaque satellite dont les éléments sont connus (de Dijon jusqu'à votre position).
+echoes	échos
+named	nommés
+No orbital elements yet: open View > Passes once to download them.	Pas encore d'éléments orbitaux : ouvrez Affichage > Passages une fois pour les télécharger.
+or a neighbour	ou un voisin
+NavIC L5, 1176.45 MHz. Needs an L5 antenna, and the satellites are receivable around India only. Checked on simulated signals only.	NavIC L5, 1176,45 MHz. Nécessite une antenne L5 ; les satellites ne sont reçus qu'autour de l'Inde. Vérifié seulement sur des signaux simulés.
+Subframes	Sous-trames
+Time of week	Heure de la semaine
+Week	Semaine
+Import stations...	Importer des stations...
+A CSV with one station per line: ident, frequency in kHz, latitude, longitude, name. A heard beacon matches a station with the same ident and a frequency within 1 kHz.	Un CSV avec une station par ligne : identifiant, fréquence en kHz, latitude, longitude, nom. Une balise entendue correspond à une station ayant le même identifiant et une fréquence à 1 kHz près.
+Could not read that file	Impossible de lire ce fichier
+Lines skipped	Lignes ignorées
+Beacons in the band	Balises dans la bande
+Ident	Identifiant
+Tune to 13.56 MHz and start the receiver. NFC only carries a few centimetres: hold a loop antenna within a few cm of the reader.	Réglez sur 13,56 MHz et démarrez le récepteur. Le NFC ne porte que quelques centimètres : approchez une antenne boucle à quelques cm du lecteur.
+No frames yet. NFC only carries a few centimetres: hold a loop antenna within a few cm of the reader, with the card on the reader.	Aucune trame pour l'instant. Le NFC ne porte que quelques centimètres : approchez une antenne boucle à quelques cm du lecteur, carte posée sur le lecteur.
+Needs a 2.4 GHz SDR	Nécessite un SDR 2,4 GHz
+Radios that reach 2.4 GHz and work here: HackRF One / Pro, PlutoSDR (with the extended frequency range), bladeRF, LimeSDR, USRP B200 / B210 / B205mini. Not possible: RTL-SDR (up to 1.7 GHz), Airspy R2 / Mini, SDRplay RSP1A / RSPduo / RSPdx and sound cards.	Radios qui atteignent 2,4 GHz et fonctionnent ici : HackRF One / Pro, PlutoSDR (avec la plage de fréquences étendue), bladeRF, LimeSDR, USRP B200 / B210 / B205mini. Impossible : RTL-SDR (jusqu'à 1,7 GHz), Airspy R2 / Mini, SDRplay RSP1A / RSPduo / RSPdx et cartes son.
+Tune to a channel: 2400 + N MHz (N = 0..125). 250 kbit/s, 1 and 2 Mbit/s are tried together.	Réglez sur un canal : 2400 + N MHz (N = 0..125). Les débits 250 kbit/s, 1 et 2 Mbit/s sont essayés ensemble.
+Enhanced ShockBurst frames of nRF24L01(+) chips (wireless mice and keyboards, sensors, toys, RC links). The address is not on the air as such: it is found by trying 3 to 5 byte addresses and accepting a frame whose CRC is valid. A frame with a CRC-8 (less certain than a CRC-16 one) is shown once it is seen three times. Frames of other 2.4 GHz systems (Bluetooth LE, Wi-Fi, Zigbee) are not ESB and give no frame.	Trames Enhanced ShockBurst des puces nRF24L01(+) (souris et claviers sans fil, capteurs, jouets, liaisons RC). L'adresse n'est pas émise comme telle : elle est trouvée en essayant des adresses de 3 à 5 octets et en acceptant une trame dont le CRC est valide. Une trame à CRC-8 (moins sûre qu'un CRC-16) est affichée une fois vue trois fois. Les trames d'autres systèmes 2,4 GHz (Bluetooth LE, Wi-Fi, Zigbee) ne sont pas de l'ESB et ne donnent aucune trame.
+ESP32 radio...	Radio ESP32...
+Use an ESP32 board with an nRF24L01+ module on USB instead of an SDR: receive and send nRF24 packets, Bluetooth LE and WiFi networks	Utilisez une carte ESP32 avec un module nRF24L01+ en USB à la place d'un SDR : réception et envoi de paquets nRF24, Bluetooth LE et réseaux WiFi
+no addresses yet	aucune adresse pour l'instant
+by rate	par débit
+without a frame	sans trame
+no data	aucune donnée
+OpenSky identifier: the channel is measured, nothing is decoded	Identifiant OpenSky : le canal est mesuré, rien n'est décodé
+OpenSky's air interface is not public and its traffic is encrypted.	L'interface radio d'OpenSky n'est pas publique et son trafic est chiffré.
+analysing (about 1.5 s of signal)	analyse (environ 1,5 s de signal)
+Frequency levels	Niveaux de fréquence
+Level spread	Étalement des niveaux
+Occupied width (90 %)	Largeur occupée (90 %)
+Burst period	Période des rafales
+carrier on	porteuse active
+Continuous carrier	Porteuse continue
+Patches	Patchs
+none heard	aucun entendu
+Supergroup	Supergroupe
+Units on this site	Unités sur ce site
+Talkgroups	Groupes de discussion
+Follow	Suivre
+Where your antenna is (decimal degrees, degrees minutes seconds, or a Maidenhead locator). It gives the distance and bearing of every aircraft. The same setting as the ADS-B screen's.	Emplacement de votre antenne (degrés décimaux, degrés minutes secondes, ou locator Maidenhead). Il donne la distance et le relèvement de chaque avion. Même réglage que celui de l'écran ADS-B.
+ICAO	ICAO
+Type code	Code de type
+P3i proximity	Proximité P3i
+Alerts once when an aircraft enters the distance and altitude band around the receiver position. Off by default.	Alerte une fois quand un avion entre dans la bande de distance et d'altitude autour de la position du récepteur. Désactivé par défaut.
+energy on 869.525 MHz, no decodable packet yet	énergie sur 869,525 MHz, pas encore de paquet décodable
+listening on 869.525 MHz (tune it, at least 400 ksps)	écoute sur 869,525 MHz (à régler, au moins 400 ksps)
+Receive only. PilotAware P3i: 2-FSK 38.4 kbit/s on 869.525 MHz. Positions are what the aircraft broadcast openly. The aircraft type is shown as the raw code (its numbering is not public); no climb rate is sent.	Réception seulement. PilotAware P3i : 2-FSK 38,4 kbit/s sur 869,525 MHz. Les positions sont celles que les avions diffusent ouvertement. Le type d'avion est affiché sous forme de code brut (sa numérotation n'est pas publique) ; aucun taux de montée n'est envoyé.
+simulated aircraft around the receiver position, four made-up devices	avions simulés autour de la position du récepteur, quatre appareils fictifs
+reports, the last 24 h	rapports, les dernières 24 h
+This station has not sent that value.	Cette station n'a pas envoyé cette valeur.
+No weather station heard yet. APRS weather stations (the blue-green ones on the map) appear here with their temperature, wind, rain, humidity and pressure.	Aucune station météo entendue pour l'instant. Les stations météo APRS (les bleu-vert sur la carte) apparaissent ici avec leur température, leur vent, la pluie, l'humidité et la pression.
+Wind km/h	Vent km/h
+Gust	Rafale
+Rain 1 h / 24 h / today mm	Pluie 1 h / 24 h / aujourd'hui mm
+Humidity %	Humidité %
+Pressure hPa	Pression hPa
+My callsign	Mon indicatif
+Messages to this callsign are marked "to you". Without an SSID every SSID of it counts. Empty: the APRS-IS login callsign (Feeds). Switch on the "APRS message to me" automation for a notification.	Les messages adressés à cet indicatif sont marqués « pour vous ». Sans SSID, tous les SSID comptent. Vide : l'indicatif de connexion APRS-IS (Flux). Activez l'automatisation « Message APRS pour moi » pour une notification.
+Bulletins	Bulletins
+No bulletin heard yet. Bulletins (BLN0-9), announcements (BLNA-Z), group bulletins and weather service bulletins (NWS, SKY, CWA, BOM) are listed here.	Aucun bulletin entendu pour l'instant. Les bulletins (BLN0-9), les annonces (BLNA-Z), les bulletins de groupe et les bulletins des services météo (NWS, SKY, CWA, BOM) sont listés ici.
+copies	copies
+Only mine	Seulement les miens
+Only the conversations with your callsign.	Seulement les conversations avec votre indicatif.
+No APRS message heard yet. Messages between stations appear here as conversations, with their acknowledgements.	Aucun message APRS entendu pour l'instant. Les messages entre stations apparaissent ici sous forme de conversations, avec leurs accusés de réception.
+new to you	nouveau pour vous
+rejected	rejeté
+no ack heard	aucun accusé entendu
+No digipeater heard yet. Frames show them in their path once they repeat a packet.	Aucun digipeater entendu pour l'instant. Les trames les montrent dans leur chemin dès qu'ils répètent un paquet.
+Digipeater	Digipeater
+Repeats	Répétitions
+IGate	IGate
+looping	boucle
+silent	silencieux
+11 m / CB band	Bande 11 m / CB
+Packet on the 11 m / CB band: 27.235 MHz, FM. CB rules differ by country; check yours.	Paquet sur la bande 11 m / CB : 27,235 MHz, FM. Les règles CB varient selon le pays ; vérifiez les vôtres.
+How many frames (200) and stations (300) are kept before the oldest leave. Larger lists suit a full day of monitoring; they use more memory.	Nombre de trames (200) et de stations (300) conservées avant que les plus anciennes ne sortent. Des listes plus grandes conviennent à une journée complète d'écoute ; elles utilisent plus de mémoire.
+Emphasis	Accentuation
+1200 baud tone balance. Auto (best for most): the receiver tries several mark / space weights at once and covers +-6 dB. De-emphasis: for stations sending through a microphone input (pre-emphasised; the 2200 Hz tone louder). Pre-emphasis: for a sound card on a radio's speaker output (de-emphasised; the 1200 Hz tone louder).	Équilibre des tons 1200 bauds. Auto (le meilleur pour la plupart) : le récepteur essaie plusieurs pondérations mark / space à la fois et couvre ±6 dB. Désaccentuation : pour les stations émettant par une entrée micro (préaccentuées ; ton 2200 Hz plus fort). Préaccentuation : pour une carte son sur la sortie haut-parleur d'une radio (désaccentuée ; ton 1200 Hz plus fort).
+Fix bits	Corriger les bits
+A frame that fails its check is tried again with one wrong bit (or two in a row) corrected. More frames from weak stations; a repaired frame is marked [1 bit fixed]. Off by default: a few repaired frames could be wrong.	Une trame qui échoue à son contrôle est réessayée avec un bit faux (ou deux bits de suite) corrigé. Plus de trames de stations faibles ; une trame réparée est marquée [1 bit corrigé]. Désactivé par défaut : quelques trames réparées pourraient être fausses.
+Vote	Vote
+Several demodulators run side by side. When none of them gets a frame right, their copies are voted bit by bit and the few bits they disagree on are tried until the check fits. More frames at the edge of reception; frames made this way are marked [repaired by vote]. On by default.	Plusieurs démodulateurs fonctionnent côte à côte. Quand aucun ne reçoit une trame correcte, leurs copies sont votées bit à bit et les quelques bits en désaccord sont essayés jusqu'à ce que le contrôle passe. Plus de trames en limite de réception ; les trames obtenues ainsi sont marquées [réparée par vote]. Activé par défaut.
+FM audio	Son FM
+Radio IQ	IQ radio
+Radio IQ: an SDR (or a sound card carrying IQ). FM audio: a sound card on a radio's discriminator (9600 baud too) or speaker output (1200 baud), with the sound card chosen as the radio.	IQ radio : un SDR (ou une carte son transportant l'IQ). Son FM : une carte son branchée sur le discriminateur d'une radio (aussi 9600 bauds) ou sa sortie haut-parleur (1200 bauds), la carte son étant choisie comme radio.
+Channel busy %.0f %% of the last 10 minutes by %d stations	Canal occupé %.0f %% des 10 dernières minutes par %d stations
+Median gap s	Écart médian s
+Shortest s	Plus court s
+Airtime %	Temps d'antenne %
+Same text	Même texte
+beacons fast	balises rapides
+big share	grosse part
+same text again and again	même texte encore et encore
+Winlink	Winlink
+Channel use	Utilisation du canal
+Digipeaters	Digipeaters
+bundled	fourni
+user-installed	installé par l'utilisateur
+outdated	périmé
+download pack	télécharger le lot
+Fetching 	Récupération de 
+Everything is up to date.	Tout est à jour.
+Updates available.	Mises à jour disponibles.
+Installed update: 	Mise à jour installée : 
+No .tsv, .csv, .txt or .json file in that folder.	Aucun fichier .tsv, .csv, .txt ou .json dans ce dossier.
+Cannot read that file (or it is larger than 64 MB).	Impossible de lire ce fichier (ou il dépasse 64 Mo).
+Import into: %s	Importer dans : %s
+%zu record(s), %zu error(s), %zu warning(s)	%zu enregistrement(s), %zu erreur(s), %zu avertissement(s)
+... %zu more	... %zu de plus
+line 	ligne 
+Imported: 	Importé : 
+A file with errors is never imported. Fix the lines above and try again.	Un fichier comportant des erreurs n'est jamais importé. Corrigez les lignes ci-dessus et réessayez.
+Dataset	Jeu de données
+Version	Version
+Status / updated	État / mise à jour
+Actions	Actions
+Credit	Crédit
+View > Data packs	Affichage > Lots de données
+Folder...	Dossier...
+Really reset	Vraiment réinitialiser
+Back to the bundled data: 	Retour aux données fournies : 
+Reset to bundled	Réinitialiser aux données fournies
+Updates (off by default)	Mises à jour (désactivées par défaut)
+OnAir never fetches datasets by itself. With this switched on, the buttons below fetch a small manifest (manifest.json) from the sources you list, and only from them. Each file is checked against the sha256 and size in the manifest before it is installed. The data you imported yourself is never replaced without your click.	OnAir ne télécharge jamais de jeux de données de lui-même. Quand ceci est activé, les boutons ci-dessous récupèrent un petit manifeste (manifest.json) depuis les sources que vous listez, et seulement depuis elles. Chaque fichier est vérifié contre le sha256 et la taille du manifeste avant d'être installé. Les données que vous avez importées vous-même ne sont jamais remplacées sans votre clic.
+Allow update checks (my click only)	Autoriser la vérification des mises à jour (sur mon clic seulement)
+Offline mode	Mode hors ligne
+No network access from this window while on	Aucun accès réseau depuis cette fenêtre tant que ceci est activé
+Sources (a manifest is read from <source>/manifest.json):	Sources (un manifeste est lu depuis <source>/manifest.json) :
+Add source	Ajouter une source
+A source is https://host[/path], with no user name, query or spaces.	Une source est https://hôte[/chemin], sans nom d'utilisateur, requête ni espaces.
+Check for updates	Vérifier les mises à jour
+switch on 'Allow update checks' first	activez d'abord « Autoriser la vérification des mises à jour »
+offline mode is on	le mode hors ligne est activé
+Install	Installer
+Ignored (address outside your sources):	Ignoré (adresse hors de vos sources) :
+Manifest format (JSON): {"format":"onair-datasets-1","entries":[{"id","version","url","sha256","licence","size"}]}	Format du manifeste (JSON) : {"format":"onair-datasets-1","entries":[{"id","version","url","sha256","licence","size"}]}
