@@ -538,6 +538,10 @@ void AdsbTracker::applyMsg(Rec& r, const AdsbFrame& f) {
     if (m.atcSvc >= 0) a.atcSvc = m.atcSvc;
     if (m.lengthCode >= 0) a.lengthCode = m.lengthCode;
     if (m.sil >= 0) a.sil = m.sil;
+    if (m.nicSuppA >= 0) a.nicSuppA = m.nicSuppA;
+    if (m.gva >= 0) a.gva = m.gva;
+    if (m.nicBaro >= 0) a.nicBaro = m.nicBaro;
+    if (m.tsModeValid) a.tsModes = (m.autopilot ? 1 : 0) | (m.vnav ? 2 : 0) | (m.altHold ? 4 : 0) | (m.approach ? 8 : 0) | (m.lnav ? 16 : 0);
     if (m.hasCpr && !m.surface) {   // containment from the type code (DO-260B table, supplement bits ignored)
         static const int8_t nicOfTc[] = {-1, -1, -1, -1, -1, -1, -1, -1, -1, 11, 10, 9, 7, 8, 5, 4, 3, 2, 0};   // TC 9 - 18
         if (m.tc >= 9 && m.tc <= 18) a.nic = nicOfTc[m.tc];
@@ -561,6 +565,8 @@ void AdsbTracker::applyMsg(Rec& r, const AdsbFrame& f) {
     }
     if (c.bds == 0x50) {
         if (c.hasRoll) { a.hasRoll = true; a.rollDeg = (float)c.rollDeg; }
+        if (c.hasTas) { a.hasTas = true; a.tasKt = c.tasKt; }
+        if (c.hasTrackRate) { a.hasTrackRate = true; a.trackRateDps = (float)c.trackRateDps; }
         if (now - r.lastVel > 10.0) {   // ADS-B velocity, when it is sent, is the better source
             if (c.hasGs) { a.hasSpeed = true; a.speedKt = (float)c.gsKt; a.speedKind = 0; }
             if (c.hasTrack) { a.hasHeading = true; a.headingDeg = (float)c.trackDeg; a.headingIsTrack = true; }

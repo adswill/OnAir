@@ -375,6 +375,23 @@ void detail(App& a) {
     kv("wind", b);
     if (ac->hasSat) snprintf(b, sizeof b, "%+.0f C %s", ac->satC, ac->satDerived ? "derived" : "reported"); else snprintf(b, sizeof b, "-");
     kv("SAT", b);
+    kv(tr("roll"), ac->hasRoll ? num(true, "%+.1f deg", ac->rollDeg) : "-");
+    kv(tr("TAS"), ac->hasTas ? uSpd(ac->tasKt) + " " + au::speedUnit(S.units) : "-");
+    kv(tr("track rate"), ac->hasTrackRate ? num(true, "%+.2f deg/s", ac->trackRateDps) : "-");
+    kv(tr("QNH"), ac->hasBaroSet ? num(true, "%.1f hPa", ac->baroSetMb) : "-");
+    kv(tr("humidity"), ac->hasHumidity ? num(true, "%.0f %%", ac->humidityPct) : "-");
+    if (ac->tsModes >= 0) {   // target state (TC 29): the modes the autopilot holds
+        std::string ap;
+        auto on = [&](int bit, const char* n) { if (ac->tsModes & bit) ap += std::string(ap.empty() ? "" : ", ") + tr(n); };
+        on(1, "autopilot"); on(2, "VNAV"); on(16, "LNAV"); on(4, "alt hold"); on(8, "approach");
+        kv(tr("autopilot modes"), ap.empty() ? std::string(tr("none")) : ap);
+    } else kv(tr("autopilot modes"), "-");
+    {   // integrity and containment (TC 31 and TC 9-18)
+        std::string q;
+        auto add = [&](const char* n, int v) { if (v >= 0) q += std::string(q.empty() ? "" : ", ") + n + " " + std::to_string(v); };
+        add("SIL", ac->sil); add("NIC", ac->nic); add("NIC supp A", ac->nicSuppA); add("NIC baro", ac->nicBaro); add("GVA", ac->gva);
+        kv(tr("integrity"), q.empty() ? std::string("-") : q);
+    }
     {   // operational status (TC 31) and velocity quality (TC 19)
         std::string o;
         auto flag = [&](const char* n, int v) { if (v >= 0) o += std::string(o.empty() ? "" : ", ") + n + (v ? " yes" : " no"); };
