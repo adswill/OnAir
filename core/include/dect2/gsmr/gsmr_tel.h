@@ -41,6 +41,8 @@ struct GsmrCell {
     std::vector<int> cellAlloc;   // ARFCNs of the cell allocation (SI1)
     std::vector<int> neigh;       // ARFCNs of the BCCH neighbours (SI2)
     std::vector<int> neighBis;    // more neighbours from SI2bis (the other band of a dual band network)
+    bool hasExtNeigh = false;     // the extended neighbour list of SI2ter was read
+    std::vector<int> neighExt;    // ARFCNs of the extended BCCH neighbours (SI2ter, 44.018 10.5.2.22a)
     gsmr::CcchCount ccch;         // common control channel blocks by message kind (the cell's paging and access load; no contents kept)
     int nccPermitted = 0;         // bit mask (SI2)
     std::vector<int> typesSeen;   // RR message types decoded (0x19 SI1, 0x1A SI2, 0x1B SI3, 0x1C SI4, others)

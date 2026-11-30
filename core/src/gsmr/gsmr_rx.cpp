@@ -405,6 +405,7 @@ struct GsmrReceiver::Impl {
             if (m.type == gsmr::kSi1 && !m.listUnparsed) { t->hasSi1 = true; t->cellAlloc = m.arfcns; }
             if (m.type == gsmr::kSi2 && !m.listUnparsed) { t->hasSi2 = true; t->neigh = m.arfcns; t->nccPermitted = m.nccPermitted; }
             if (m.type == gsmr::kSi2bis && !m.listUnparsed && m.hasList) t->neighBis = m.arfcns;
+            if (m.type == gsmr::kSi2ter && m.hasExtList && !m.extUnparsed) { t->hasExtNeigh = true; t->neighExt = m.extArfcns; }
         }
     }
 };

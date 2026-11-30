@@ -173,7 +173,7 @@ void listsView(App& a) {
     if (!ImGui::BeginChild("##glists")) { ImGui::EndChild(); return; }
     bool any = false;
     for (const auto& c : t.cells) {
-        if (!c.hasSi1 && !c.hasSi2) continue;
+        if (!c.hasSi1 && !c.hasSi2 && !c.hasExtNeigh) continue;
         any = true;
         char h[96]; snprintf(h, sizeof h, "ARFCN %d %s##l%d_%d", c.arfcn, opText(c).c_str(), c.arfcn, c.bsic);
         if (!ImGui::TreeNode(h)) continue;
@@ -186,6 +186,7 @@ void listsView(App& a) {
             ImGui::PushTextWrapPos(0); ImGui::TextDisabled("%s: %s", tr("downlink / uplink MHz (R = railway band)"), d40GsmrFrequencies(c.neigh).c_str()); ImGui::PopTextWrapPos();   // 4.0 (app/d40)
             ImGui::Text("neighbour NCC permitted: 0x%02X", c.nccPermitted);
         }
+        if (c.hasExtNeigh) ImGui::Text("%s %s", tr("Extended neighbours: ARFCN list:"), listText(c.neighExt).c_str());
         if (!c.neighBis.empty()) ImGui::Text("%s %s", tr("more BCCH neighbours (SI2bis):"), listText(c.neighBis).c_str());
         ImGui::TreePop();
     }
