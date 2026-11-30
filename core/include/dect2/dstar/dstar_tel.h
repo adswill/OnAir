@@ -44,6 +44,7 @@ struct DstarCall {
     std::string my, sfx, ur, rpt1, rpt2;   // "" until known
     std::string text;            // slow data message (20 characters)
     int textBlocks = 0;          // which of its 4 blocks arrived (bits)
+    std::string slowRaw[16];     // slow data blocks of a type not decoded, by type nibble: the six bytes as hex
     bool hasPos = false;
     double lat = 0, lon = 0;
     std::string gps;             // the last GPS line
