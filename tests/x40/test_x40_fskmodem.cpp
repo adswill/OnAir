@@ -14,15 +14,19 @@ static int fails = 0;
 static std::vector<X40Row> msgs(const X40Telemetry& t) { std::vector<X40Row> v; for (auto& r : t.rows) if (r.kind == "Message") v.push_back(r); return v; }
 // the bytes of a message row: "N bytes: HH HH ... | ascii | ..."
 static std::vector<int> bytesOf(const std::string& s) { std::vector<int> v; const size_t a = s.find(": "), b = s.find("| "); if (a == std::string::npos || b == std::string::npos) return v; std::string h = s.substr(a + 2, b - a - 2); for (size_t i = 0; i + 1 < h.size(); i += 3) v.push_back((int)strtol(h.substr(i, 2).c_str(), nullptr, 16)); return v; }
-// a burst of any baud and tone pair (no preset): idle mark, start bit (space), 8 data bits LSB first, one stop bit (mark), idle mark
+// a burst of any baud and tone pair (no preset), laid out as modemBurst: silence and noise before and after, idle mark (0.4 s) in front of the bits and behind them,
+// start bit (space), 8 data bits LSB first, one stop bit (mark). Without the silence the detector has no floor to rise above: the carrier was on from the first sample.
 static std::vector<cf32> customBurst(const std::vector<uint8_t>& bytes, double fs, double baud, double mark, double space) {
     std::vector<int> bits; for (uint8_t b : bytes) { bits.push_back(0); for (int k = 0; k < 8; k++) bits.push_back((b >> k) & 1); bits.push_back(1); }
-    const double T = fs / baud; const size_t lead = (size_t)(0.6 * fs), body = (size_t)(bits.size() * T) + 2, n = 2 * lead + body;
+    const double T = fs / baud; const size_t lead = (size_t)(1.0 * fs), idle = (size_t)(0.4 * fs), body = (size_t)(bits.size() * T) + 2;
+    const size_t n = lead + idle + body + idle + lead;
     std::vector<cf32> x(n, cf32(0, 0)); double ph = 0;
-    for (size_t i = 0; i < n; i++) {
-        int bit = 1; if (i >= lead) { const size_t k = (size_t)((i - lead) / T); if (k < bits.size()) bit = bits[k]; }
+    for (size_t i = lead; i < lead + idle + body + idle; i++) {
+        int bit = 1; const double pos = (double)i - (double)(lead + idle);
+        if (pos >= 0) { const size_t k = (size_t)(pos / T); if (k < bits.size()) bit = bits[k]; }
         ph += 2 * kPi * (bit ? mark : space) / fs; x[i] = 0.4f * cf32((float)std::cos(ph), (float)std::sin(ph));
     }
+    addNoise(x, noiseFor(25, 3000, fs) * 0.25, 31);
     return x;
 }
 static std::vector<uint8_t> payload(unsigned seed, size_t n) { std::vector<uint8_t> v; Rng r(seed); for (size_t i = 0; i < n; i++) v.push_back((uint8_t)(32 + (int)std::fabs(r.g() * 30) % 90)); return v; }
