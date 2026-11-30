@@ -60,7 +60,7 @@ jobs:
           miss=""; for w in $want; do [ -f "dist/$w" ] || miss="$miss $w"; done
           [ -z "$miss" ] || { echo "missing files:$miss"; ls -l dist; exit 1; }
           (cd dist && sha256sum $want > SHA256SUMS && ls -l $want SHA256SUMS)
-          awk 'NR==1{print "# OnAir '"$V"'"; next} {print}' "docs/CHANGELOG-${V%.*}.md" > NOTES.md
+          awk 'NR==1{print "# OnAir '"$V"'"; next} {print}' "docs/CHANGELOG-${V}.md" > NOTES.md
           TAG="v$V"
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             [ "$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = true ] || { echo "$TAG is already public"; exit 1; }
