@@ -3680,3 +3680,403 @@ Spectrum detail: fine	スペクトル詳細度: 細かい
 Spectrum detail: finest	スペクトル詳細度: 最も細かい
 How finely the narrowband spectrum and waterfall are resolved: fine has half the bin width of normal, finest a quarter, so CW and digital carriers stand out and close stations separate. Costs a little more CPU, and the lock restarts when you change it.	狭帯域スペクトルとウォーターフォールの分解能です。「細かい」は標準の半分、「最も細かい」は4分の1のビン幅になり、CWやデジタルの搬送波が目立ち、近接した局が分離できます。CPU負荷が少し増え、変更するとロックがやり直されます。
 Put back	元に戻す
+ATSC 8-VSB receiver	ATSC 8-VSB 受信機
+Hide this radio	このラジオを非表示
+Hidden radios (click to show)	非表示のラジオ (クリックで表示)
+Search the network for radios	ネットワーク内のラジオを検索
+Group radios…	ラジオをグループ化…
+Add Hamlib rig…	Hamlib リグを追加…
+Rig link lost, reconnecting:	リグとの接続が切れました。再接続中:
+Advanced: hide	詳細: 非表示
+Set the gain by hand. Touching a gain turns Auto off.	ゲインを手動で設定します。ゲインに触れると自動が無効になります。
+The radio's overall gain	ラジオ全体のゲイン
+The RF amplifier's gain (the radio sets it in 8 dB steps)	RF アンプのゲイン (ラジオは 8 dB 刻みで設定します)
+The baseband gain after the mixer (2 dB steps)	ミキサー後のベースバンドゲイン (2 dB 刻み)
+Corrections	補正
+DC spike	DC スパイク
+What to do about the radio's own spike in the middle of the spectrum	スペクトラム中央にあるラジオ自身のスパイクへの対処
+Antenna power	アンテナ電源
+GNSS antennas	GNSS アンテナ
+The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir, and please report it if it happens again. 	この OnAir には SoapyRemote モジュールがないため、リモートのラジオに接続できません。OnAir を再インストールしてください。再発する場合は報告してください。 
+The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir (or run brew install soapyremote), and please report it if it happens again. 	この OnAir には SoapyRemote モジュールがないため、リモートのラジオに接続できません。OnAir を再インストールするか (または brew install soapyremote を実行)、再発する場合は報告してください。 
+SoapySDR here has no SoapyRemote client module, so it cannot reach a remote radio. Install it (Debian/Ubuntu: sudo apt install soapysdr-module-remote; 	この SoapySDR には SoapyRemote クライアントモジュールがないため、リモートのラジオに接続できません。インストールしてください (Debian/Ubuntu: sudo apt install soapysdr-module-remote; 
+Look for ANAN / OpenHPSDR radios on this computer's networks again	このコンピューターのネットワークで ANAN / OpenHPSDR ラジオを再度探す
+searching for ANAN / OpenHPSDR radios…	ANAN / OpenHPSDR ラジオを検索中…
+No ANAN / OpenHPSDR radio answered: type its address.	ANAN / OpenHPSDR ラジオが応答しません。アドレスを入力してください。
+No Red Pitaya answered: type its address.	Red Pitaya が応答しません。アドレスを入力してください。
+No Hermes Lite 2 answered: type its address.	Hermes Lite 2 が応答しません。アドレスを入力してください。
+About the search	検索について
+Is the radio on, and does it run Protocol 2 firmware? The search only looks on this computer's networks.	ラジオの電源は入っていますか？ プロトコル 2 のファームウェアですか？ 検索はこのコンピューターのネットワークだけを対象にします。
+Is its SDR transceiver app running? The search only looks on this computer's networks.	SDR トランシーバーアプリは起動していますか？ 検索はこのコンピューターのネットワークだけを対象にします。
+The search only looks on this computer's networks. Is the radio on?	検索はこのコンピューターのネットワークだけを対象にします。ラジオの電源は入っていますか？
+Device string	デバイス文字列
+Device string help	デバイス文字列のヘルプ
+The SoapySDR device arguments exactly as the driver wants them (key=value, comma separated), for radios that are not found by themselves: 	ドライバーが求める SoapySDR デバイス引数 (key=value、カンマ区切り) をそのまま入力します。自動で見つからないラジオ用です: 
+About adding a PlutoSDR	PlutoSDR の追加について
+About SDR++ server	SDR++ サーバーについて
+SDR++ running as a server (sdrpp --server). It takes one client at a time: close SDR++'s own client first. 	SDR++ をサーバーとして実行 (sdrpp --server)。同時に接続できるのは 1 台だけなので、先に SDR++ 自身のクライアントを閉じてください。 
+About nRSP-ST	nRSP-ST について
+The nRSP-ST is reached through SDRconnect: run SDRconnect (or its headless build) on a computer with the WebSocket server on (port 5454) and its nRSP-ST selected, 	nRSP-ST は SDRconnect 経由で接続します。WebSocket サーバー (ポート 5454) をオンにし、nRSP-ST を選んだ状態で SDRconnect (またはそのヘッドレス版) をコンピューターで実行してください。 
+About TCI	TCI について
+TCI: the Transceiver Control Interface of ExpertSDR3 (and SunSDR or other programs with a TCI server), port 50001. Turn its TCI server on and type 	TCI: ExpertSDR3 (または SunSDR など TCI サーバーを持つプログラム) の Transceiver Control Interface、ポート 50001。そのプログラムの TCI サーバーをオンにして入力してください。 
+blank for the usual /ws/	通常の /ws/ を使う場合は空欄
+About OpenWebRX	OpenWebRX について
+An OpenWebRX web SDR on the internet or your network (port 8073). OnAir takes the server's demodulated 12 kHz audio for the channel you tune (USB, LSB, AM or narrow FM, set under Radio settings), 	OpenWebRX のウェブ SDR (インターネットまたはネットワーク上、ポート 8073)。OnAir は同調したチャンネルについてサーバーの復調済み 12 kHz 音声を受け取ります (USB、LSB、AM、狭帯域 FM から、ラジオ設定で選択)。 
+About this stream	このストリームについて
+Skip bytes	読み飛ばすバイト数
+About raw streams	RAW ストリームについて
+A stream without a header is only I and Q, one after the other: say what they are and how fast they come. Nothing in it says the frequency, 	ヘッダーのないストリームは I と Q が交互に並んでいるだけです。何であるか、どれくらいの速さで届くかを指定してください。周波数はどこにも書かれていません。 
+About KiwiSDR	KiwiSDR について
+KiwiSDR, Web-888 and UberSDR all speak the KiwiSDR protocol (UberSDR through its KiwiSDR-compatible endpoint), so they all connect here.	KiwiSDR、Web-888、UberSDR はいずれも KiwiSDR プロトコルで通信するため、ここで接続できます (UberSDR は KiwiSDR 互換のエンドポイント経由)。
+About public receivers	公開受信機について
+A KiwiSDR is a receiver on the internet that covers 0 to 30 MHz; OnAir takes its 12 kHz IQ stream. 	KiwiSDR はインターネット上の受信機で、0 〜 30 MHz をカバーします。OnAir はその 12 kHz IQ ストリームを受け取ります。 
+About remote drivers	リモートドライバーについて
+Server setup	サーバーの設定
+On the radio's computer run SoapySDRServer --bind="0.0.0.0:55132" (port 55132, open it in the firewall). 	ラジオのコンピューターで SoapySDRServer --bind="0.0.0.0:55132" を実行します (ポート 55132。ファイアウォールで開放してください)。 
+Search: r8600, icom, 3079 …	検索: r8600、icom、3079 …
+Click, then type part of the name (r8600, icom, ft-991) or the Hamlib number (3079) to filter the list.	名前の一部 (r8600、icom、ft-991) またはハムリブ番号 (3079) を入力して一覧を絞り込みます。
+The Hamlib model number (rigctl -l), typed directly. IC-R8600 is 3079, IC-7300 is 3073, 2 is a rigctld on the network.	Hamlib のモデル番号 (rigctl -l) を直接入力します。IC-R8600 は 3079、IC-7300 は 3073、2 はネットワーク上の rigctld です。
+This Hamlib has no model with that number.	この Hamlib にはその番号のモデルがありません。
+Driver status	ドライバーの状態
+choose a port	ポートを選択
+No serial ports found: plug the rig in and press Refresh.	シリアルポートが見つかりません。リグを接続して更新を押してください。
+Network (rigctld) …	ネットワーク (rigctld) …
+Look for serial ports again (after plugging the rig in).	シリアルポートを再検索 (リグを接続した後に)。
+Port or address	ポートまたはアドレス
+Type it by hand if the list does not show your port. host:port is for a rigctld (model 2) on this or another computer.	一覧に表示されない場合は手入力してください。host:port は、このコンピューターまたは別のコンピューター上の rigctld (モデル 2) 用です。
+A host:port address needs model 2 (rigctld), not this serial rig.	host:port アドレスにはモデル 2 (rigctld) が必要です。このシリアルリグでは使えません。
+The speed in the rig's own menu must match (Icom: CI-V baud rate). Data bits 	通信速度はリグ本体のメニューと一致させてください (Icom: CI-V ボーレート)。データビット 
+stop bits 	ストップビット 
+ are set from the model.	 はモデルから設定されます。
+None (CAT only)	なし (CAT のみ)
+Sound card	サウンドカード
+The sound card the rig's audio or IQ comes in on (the rig's USB audio, a VAC or a line input). None: CAT control only, silence as IQ.	リグの音声または IQ が入るサウンドカード (リグの USB オーディオ、VAC、ライン入力)。なし: CAT 制御のみで、IQ は無音になります。
+Choose the rig's port or type its address.	リグのポートを選ぶか、アドレスを入力してください。
+Added rigs (listed with the others)	追加したリグ (他と一緒に一覧表示)
+Rig connected:	リグに接続しました:
+Hamlib rigs	Hamlib リグ
+This build has no Hamlib. Rebuild with -DDECT2_HAVE_HAMLIB=ON after installing Hamlib.	このビルドには Hamlib が含まれていません。Hamlib をインストールした後、-DDECT2_HAVE_HAMLIB=ON を付けて再ビルドしてください。
+About CAT radios	CAT 対応ラジオについて
+A radio controlled over CAT (an Icom IC-R8600, an IC-7300, a rigctld on the network): OnAir and the rig follow each other's frequency and mode. IQ or audio comes from a sound card. OnAir never transmits through this.	CAT で制御するラジオ (Icom IC-R8600、IC-7300、ネットワーク上の rigctld)。OnAir とリグは互いの周波数とモードに追従します。IQ または音声はサウンドカードから入ります。OnAir がこれを通じて送信することはありません。
+Hamlib + audio	Hamlib + 音声
+Hamlib follows the rig's frequency and mode both ways; IQ or audio is captured at the sound card's rate.	Hamlib は周波数とモードを双方向で同期します。IQ または音声はサウンドカードのレートで取り込まれます。
+radio runs at %s	ラジオは %s で動作中
+The radio is running at %s; %s was asked for. The driver rounded the rate, or OnAir runs the radio faster on purpose (offset tuning away from the DC spike, Decimate in OnAir) and brings it back to the asked rate itself.	ラジオは %s で動作中です。要求は %s でした。ドライバーがレートを丸めたか、OnAir が意図的に速く動かしています (DC スパイクから離すオフセット同調、OnAir でのデシメーション) ので、要求されたレートには自動で戻します。
+The radio's sample rate for this mode, remembered for this radio. The standard rate is the mode's own; tick Custom to choose any rate: the ones the radio lists, or a typed one that goes to the driver as it is. A rate the radio does not list, or below what the decoder needs, only gets a warning.	このラジオのこのモードのサンプルレート。このラジオ用に記憶されます。標準レートはモード固有のものです。カスタムにチェックを入れると任意のレートを選べます: ラジオが一覧にあるもの、または入力した値 (そのままドライバーに渡ります)。ラジオが一覧にないレート、またはデコーダーに必要な値未満のレートは警告のみ表示されます。
+Custom##srcustom	カスタム##srcustom
+content	内容
+built-in	内蔵
+Built-in	内蔵
+Picture file	画像ファイル
+no file	ファイルなし
+built-in sound	内蔵の音
+your sound	自分の音
+Audio file...	音声ファイル…
+Clear##saud	消去##saud
+the video's own	動画自身の
+File info	ファイル情報
+The centre frequency and the rate of the recording. The spectrum stays on the centre; the tune box moves across the recorded band.	録音の中心周波数とレート。スペクトラムは中心に留まり、同調ボックスが録音された帯域内を移動します。
+Centre frequency (MHz)	中心周波数 (MHz)
+Auto-detect	自動検出
+Reads the rate, format and centre from the SigMF / BLUE / WAV header, else from the file name (for example 100.5MHz_2Msps).	SigMF / BLUE / WAV のヘッダーからレート、形式、中心を読み取ります。なければファイル名から読み取ります (例: 100.5MHz_2Msps)。
+Ignore DC spike	DC スパイクを無視
+A notch at the recording's centre in front of the demodulator: the SDR's own DC spike / LO leakage does not reach the signal. The spectrum still shows the spike.	録音の中心に復調器の前段のノッチを入れます。SDR 自身の DC スパイク / LO 漏れが信号に届かなくなります。スペクトラムにはスパイクが表示されたままです。
+Hamlib CAT	Hamlib CAT
+Frequency and mode go to the rig over the serial port. Set a sound card id when adding the rig for IQ or a speaker tap; leave it empty for CAT-only (silence IQ).	周波数とモードはシリアルポート経由でリグに送られます。IQ やスピーカー出力のためにリグ追加時にサウンドカード ID を設定してください。CAT のみの場合は空欄 (IQ は無音)。
+Unified	統合
+Unified: the spectrum and waterfall stay on screen above the decoded views (F6 folds them)	統合: スペクトラムとウォーターフォールはデコード表示の上に残ります (F6 で折りたたみ)
+Look	見た目
+Dev A	開発 A
+Dev B	開発 B
+Studio	スタジオ
+Mono Pro	モノプロ
+Daylight	デイライト
+Talk to EchoLink stations, links, repeaters and conferences over the Internet	インターネット経由で EchoLink の局、リンク、中継局、会議に接続します
+Packets of a mode in Wireshark: capture interface, pcapng files and GSMTAP	Wireshark でモードのパケットを確認: キャプチャインターフェース、pcapng ファイル、GSMTAP
+An ESP32 board (with an nRF24L01+ module) on USB: receive nRF24 packets, Bluetooth LE and WiFi networks; transmit behind the Arm switch	USB 接続の ESP32 ボード (nRF24L01+ モジュール付き): nRF24 パケット、Bluetooth LE、WiFi ネットワークを受信。送信は Arm スイッチの後ろ
+Blind analysis of an unknown digital signal from the spectrum or a recording, stage by stage with confidences, a bit viewer and a Mode Builder export	スペクトラムまたは録音からの未知のデジタル信号のブラインド解析。段階ごとに確度、ビットビューア、モードビルダーへの書き出し付き
+Build a decoder without code: describe the modulation, sync word, frame, FEC, CRC and fields, test it on a recording, add it to the mode list	コードを書かずにデコーダーを作成: 変調、同期ワード、フレーム、FEC、CRC、フィールドを記述し、録音で試して、モード一覧に追加
+Make a transmit signal as a file: spectrum, waterfall, measurements and a decoder check. No radio, nothing is transmitted	送信信号をファイルとして作成: スペクトラム、ウォーターフォール、測定、デコーダーの確認。ラジオ不要、何も送信されません
+Encode a camera, a still picture or a video file with an overlay into an MPEG transport stream: a .ts file or a UDP / RTP stream (port 5000)	カメラ、静止画、またはオーバーレイ付きの動画ファイルを MPEG トランスポートストリームにエンコード: .ts ファイルまたは UDP / RTP ストリーム (ポート 5000)
+Send decoded events (aircraft, ships, APRS, pagers, sondes ...) to an MQTT broker, Home Assistant, a webhook or a JSON-lines file. Off until you set it up	デコードしたイベント (航空機、船舶、APRS、ページャー、ゾンデなど) を MQTT ブローカー、Home Assistant、Webhook、または JSON 行ファイルに送信。設定するまでオフ
+Finds SSB voice on the span and organises it into conversations you can just listen to: auto-listen, record, timeline	帯域内の SSB 音声を見つけて会話ごとに整理します。自動再生、録音、タイムライン付き
+Reference data (frequency lists, airports, band plans): source, licence, your own files over the bundled ones, opt-in updates	参照データ (周波数リスト、空港、バンドプラン): 出典、ライセンス、同梱データより自分のファイルを優先、任意の更新
+Design and model wire antennas: templates, impedance and SWR across a band, radiation pattern, optimiser, calculators	ワイヤーアンテナの設計とモデリング: テンプレート、帯域全体のインピーダンスと SWR、放射パターン、最適化、計算機
+One box for a call sign, ICAO address, MMSI or frequency, across the history of every mode	コールサイン、ICAO アドレス、MMSI、周波数を 1 か所で、すべてのモードの履歴をまたいで検索
+What your decodes show: who hears you, antenna pattern, APRS health, talkgroup busy hours, trunk load, automatic pages, overdue broadcasts	デコード結果の表示: 誰があなたを受信しているか、アンテナパターン、APRS の状態、トークグループの繁忙時間、トランク負荷、自動ページ、期限切れの放送
+Your radios and antennas, entered once: modes pick the right ones and the mode list shows what can be received	ラジオとアンテナを一度入力すれば、モードが適切なものを選び、モード一覧に受信可能なものが表示されます
+Verbose	詳細
+Adds USB transfer counts, bytes per second, stall restarts and frame times to the log.	USB 転送回数、1 秒あたりのバイト数、ストール再開、フレーム時間をログに追加します。
+Save log...	ログを保存…
+This mode is too slow for this computer: samples are being dropped. Try a lower sample rate or a narrower mode.	このモードはこのコンピューターには遅すぎます: サンプルが落ちています。サンプルレートを下げるか、狭いモードを試してください。
+load	読み込み
+The receiver is running; the word follows the mode's lock	受信機は動作中です。表示はモードのロックに従います
+A channel scan has the radio	チャンネルスキャン中はラジオを使用しています
+The receiver is stopped: press Start (Space)	受信機は停止中です: 開始 (Space) を押してください
+The listening frequency, to the hertz	受信周波数 (ヘルツ単位)
+The time, as set in Settings > Time display	時刻 (設定 > 時刻表示 で設定したもの)
+Timed jobs and satellite passes: tune the radio, record audio, IQ or the log, then put everything back	時間指定ジョブと衛星パス: ラジオを同調し、音声、IQ、またはログを録音し、その後すべてを元に戻します
+Every recording in one list: search, play, trim, convert, tag, delete with undo, and a size budget per folder	すべての録音を 1 つの一覧で: 検索、再生、トリム、変換、タグ付け、取り消し付き削除、フォルダーごとの容量制限
+Blind analysis of an unknown digital signal: select it on the spectrum (Identify or Shift+drag) or load a recording	未知のデジタル信号のブラインド解析: スペクトラムで選択 (特定または Shift+ドラッグ) するか、録音を読み込んでください
+Make a transmit signal as a file, with spectrum, waterfall, measurements and a decoder check. No radio, nothing is transmitted.	送信信号をファイルとして作成。スペクトラム、ウォーターフォール、測定、デコーダーの確認付き。ラジオ不要、何も送信されません。
+Browse, install and update plugins from the signed plugin registry. Nothing is fetched until you ask.	署名付きプラグインレジストリからプラグインを閲覧、インストール、更新します。要求するまで何も取得されません。
+Where a transmitter can be received: predicted SNR on the map from power, frequency, time and the SNR you need. No terrain.	送信機がどこで受信できるか: 出力、周波数、時刻、必要な SNR から予測 SNR を地図に表示。地形は考慮しません。
+Your own decryption keys for digital voice (P25, NXDN). Nothing is decrypted without a key you add.	デジタル音声 (P25、NXDN) の自分の復号鍵。追加した鍵がない限り復号されません。
+Measure this radio's frequency error (ppm) against an FM station, an ATSC pilot, a time-signal carrier, or by typing what you see	FM 局、ATSC パイロット、時刻信号の搬送波、または見えた値の入力によって、このラジオの周波数誤差 (ppm) を測定
+Screen arrangement	画面の配置
+Try the new layout: the spectrum and waterfall stay on screen above the decoded views	新しいレイアウトを試す: スペクトラムとウォーターフォールはデコード表示の上に残ります
+Fit panels to their content	パネルを内容に合わせる
+The list on the right and the lower row take only the room they need: an empty row is hidden, a small plot moves beside the list, a list of a line or two becomes a strip over the spectrum. Off: the fixed sizes.	右側のリストと下段は必要なスペースだけを使います。空の行は隠れ、小さなプロットはリストの横に移動し、1、2 行のリストはスペクトラム上の帯になります。オフ: 固定サイズ。
+Theme	テーマ
+Colour scheme	配色
+Dev A (graphite)	開発 A (グラファイト)
+Dev B (terminal green)	開発 B (ターミナルグリーン)
+Studio (slate, rounded)	スタジオ (スレート、角丸)
+Mono Pro (OLED, amber)	モノプロ (OLED、アンバー)
+Daylight (light, blue)	デイライト (ライト、ブルー)
+Controls (keys and mouse) ...	操作 (キーとマウス) ...
+What the mouse wheel, keys and extra mouse buttons do on the spectrum and waterfall: zoom, tune, pan, step size, shortcuts	スペクトラムとウォーターフォールでマウスホイール、キー、追加のマウスボタンが行う操作: ズーム、同調、パン、ステップ幅、ショートカット
+Power and system	電源とシステム
+Adds USB transfer counts, bytes per second, stall detections and restarts and frame times to the log. For bug reports: switch it on, reproduce the problem, then Save bug report (Diagnostics).	USB 転送回数、1 秒あたりのバイト数、ストール検出と再開、フレーム時間をログに追加します。不具合報告用: オンにして問題を再現し、診断から不具合報告を保存してください。
+Low power mode: off	低電力モード: オフ
+Low power mode: automatic (on battery or hot)	低電力モード: 自動 (バッテリー駆動時または高温時)
+Low power mode: always	低電力モード: 常にオン
+While it applies: the spectrum and telemetry update less often, the window redraws at 30 fps when you type and at 10 fps behind other windows. A playing TV picture keeps its frame rate.	適用中: スペクトラムとテレメトリーの更新頻度が下がります。入力中は 30 fps、他のウィンドウの背後では 10 fps で再描画します。再生中のテレビ映像のフレームレートは保たれます。
+Save power when hidden: off	非表示時の省電力: オフ
+Save power when hidden: on battery	非表示時の省電力: バッテリー駆動時
+Save power when hidden: always	非表示時の省電力: 常にオン
+While the window is minimised or hidden: the spectrum and telemetry update a few times a second and scans wait. Decoding and audio go on.	ウィンドウが最小化または非表示の間: スペクトラムとテレメトリーは数回/秒の更新になり、スキャンは待機します。デコードと音声は続きます。
+Back to the default interface: the new interface with classic panels, the Sidebar arrangement, no docking, no touch mode	標準のインターフェースに戻す: 従来のパネルを使う新しいインターフェース、サイドバー配置、ドッキングなし、タッチモードなし
+Forgets the saved window positions of every mode and the sizes of the panels	すべてのモードの保存済みウィンドウ位置とパネルのサイズを忘れます
+Fill the display, hiding the taskbar (F11 or Alt+Enter). The same shortcut leaves it.	タスクバーを隠して画面全体に表示 (F11 または Alt+Enter)。同じショートカットで戻ります。
+Exit program	プログラムを終了
+Browse all modes...	すべてのモードを閲覧…
+Modes shown...	表示するモード…
+Setup and lessons	セットアップとレッスン
+Run setup again	セットアップをやり直す
+Continue the lessons	レッスンを続ける
+Moved: use Signal check (was Checkup)	移動済み: 信号チェックを使用 (旧チェックアップ)
+Moved: use the (?) tips (was Concepts glossary)	移動済み: (?) のヒントを使用 (旧用語集)
+Guided tours	ガイド付きツアー
+This computer, the minimum requirements and which video and audio formats work here	このコンピューター、最低要件、ここで動作する映像・音声形式
+Voice codecs	音声コーデック
+Voice monitor	音声モニター
+Choose a mode...	モードを選択…
+Record the radio signal (IQ)	ラジオの信号を録音 (IQ)
+How far the listening frequency is from the radio's centre frequency	受信周波数がラジオの中心周波数からどれだけ離れているか
+The bandwidth of the mode's channel filter (Reset this mode puts the default back)	モードのチャンネルフィルターの帯域幅 (このモードをリセットすると既定値に戻ります)
+Ham voice	アマチュア無線音声
+Click: tune	クリック: 同調
+Amateur voice by the IARU band plan of your region: lower sideband below 10 MHz, upper sideband above (60 m upper), FM for the 10 m, 6 m, 2 m and 70 cm segments. A click tunes the segment's calling or middle frequency and sets the demodulator and filter. The segments are the IARU plans; your country's plan can be narrower. 30 m has no voice; 11 m is CB, not amateur. The region follows your locator (Ham setup, receiver position or setup location); choose it by hand under Advanced. See docs/ham-voice.md.	地域の IARU バンドプランによるアマチュア音声。10 MHz 未満は下側波帯、それ以上は上側波帯 (60 m は上側波帯)、10 m、6 m、2 m、70 cm の区間は FM。クリックで区間の呼出しまたは中央周波数に同調し、復調器とフィルターを設定します。区間は IARU のプランで、国のプランはより狭い場合があります。30 m は音声なし、11 m は CB でアマチュアではありません。地域はロケーター (ハムのセットアップ、受信機の位置、またはセットアップ場所) に従います。詳細で手動選択できます。docs/ham-voice.md を参照。
+Advanced##hvadv	詳細##hvadv
+Region##hvreg	地域##hvreg
+Advanced##gwfmadv	詳細##gwfmadv
+Mono##gwfmmono	モノラル##gwfmmono
+Zero beat	ゼロビート
+Auto quality	自動品質
+Noise: auto	ノイズ: 自動
+Noise: off	ノイズ: オフ
+Noise: gentle	ノイズ: 弱
+Noise: strong	ノイズ: 強
+Enhanced treble	高域の強調
+Detector: auto	検出器: 自動
+Synchronous	同期
+Sync upper only	上側波帯のみ同期
+Sync lower only	下側波帯のみ同期
+Use the 4.0 layout	4.0 のレイアウトを使う
+Auto from the band plan##gautom	バンドプランから自動##gautom
+Auto from the band plan	バンドプランから自動
+shortcuts	ショートカット
+Broadcast bands (AM)	放送バンド (AM)
+The demodulator and the filter: click to change them (also in the sidebar, and a right click on the VFO band)	復調器とフィルター: クリックで変更 (サイドバーや VFO 帯の右クリックでも可)
+Band: a press tunes the last frequency you had there, with its demodulator (PageUp / PageDown)	バンド: 押すと、そのバンドで最後に使った周波数と復調器に同調します (PageUp / PageDown)
+Record: click for the audio, Shift+click for the radio signal (IQ). R also records the audio.	録音: クリックで音声、Shift+クリックでラジオ信号 (IQ)。R キーでも音声を録音します。
+step	ステップ
+Tune to the stored A frequency (empty until stored). Shift-click stores the VFO frequency in A.	保存済みの A 周波数に同調 (保存するまで空)。Shift+クリックで VFO の周波数を A に保存します。
+Tune to the stored B frequency (empty until stored). Shift-click stores the VFO frequency in B.	保存済みの B 周波数に同調 (保存するまで空)。Shift+クリックで VFO の周波数を B に保存します。
+Swap	入替
+Exchange the A and B frequencies	A と B の周波数を入れ替え
+AMSS	AMSS
+Add notch here	ここにノッチを追加
+A narrow band-stop at the place you right-clicked, in front of the spectrum and the decoders. Edit its width or remove it in the Auto gain options (Notches).	右クリックした位置に、スペクトラムとデコーダーの手前で入る狭い帯域阻止フィルター。幅の編集や削除は自動ゲインのオプション (ノッチ) で行えます。
+The notch list is full (8). Delete one in the Auto gain options (Notches).	ノッチの一覧がいっぱいです (8 件)。自動ゲインのオプション (ノッチ) で 1 件削除してください。
+Meshtastic channel link	Meshtastic チャンネルのリンク
+Paste the link the Meshtastic app shares (Channels, Share, or the text of its QR code). It holds the channel keys, so it is hidden here.	Meshtastic アプリが共有するリンク (チャンネル、共有、または QR コードのテキスト) を貼り付けてください。チャンネル鍵を含むため、ここでは非表示になります。
+Import##mturl	読み込み##mturl
+Copy link##mturl	リンクをコピー##mturl
+Table size	テーブルのサイズ
+How many rows the lists keep before the oldest leave: standard is 100 packets, 150 nodes, 100 messages, 150 APRS stations, 200 LoRaWAN devices. Larger sizes use more memory and a little more CPU; Save results exports what is kept.	古い行が消える前に一覧が保持する行数。標準はパケット 100、ノード 150、メッセージ 100、APRS 局 150、LoRaWAN 機器 200。大きくするとメモリと CPU をやや多く使います。結果の保存では保持されている内容が書き出されます。
+Export keys...##mkexp	鍵を書き出し…##mkexp
+Saves every key to a text file: one line each, protocol, channel name and key. Keep it safe, the keys are not encrypted.	すべての鍵をテキストファイルに保存します: 1 行ごとにプロトコル、チャンネル名、鍵。鍵は暗号化されていないので、安全に保管してください。
+Import keys...##mkimp	鍵を読み込み…##mkimp
+1 receive-only radio hidden	受信専用のラジオ 1 台を非表示
+%d receive-only radios hidden	受信専用のラジオ %d 台を非表示
+hide##rxonly	非表示##rxonly
+show##rxonly	表示##rxonly
+Key a rig's PTT while transmitting	送信中にリグの PTT をキーイング
+For an amplifier, transverter or sequencer behind the SDR: the rig's PTT (CAT, RTS, DTR or VOX, as set up for the rig in the Ham view) is keyed just before the RF starts and released right after it stops. If the rig does not answer, the transmission goes on and a note says so.	SDR の後ろにあるアンプ、トランスバーター、シーケンサー用: RF の開始直前にリグの PTT (CAT、RTS、DTR、または VOX。ハムの画面でリグ用に設定したもの) をオンにし、停止直後に解除します。リグが応答しない場合は送信を続け、その旨を通知します。
+No Hamlib rig in the radio list: add one with Add Hamlib rig.	ラジオ一覧に Hamlib リグがありません: 「Hamlib リグを追加」で追加してください。
+Rig	リグ
+PTT by %s (the rig's profile in the Ham view).	%s による PTT (ハムの画面にあるリグのプロファイル)。
+Send to	送信先
+Dummy load (test, no RF)	ダミーロード (テスト、RF なし)
+IQ file	IQ ファイル
+The signal goes to the transmit radio below. TRANSMIT needs ARM first.	信号は下の送信ラジオに送られます。送信するには先に ARM が必要です。
+Runs the signal generator at the radio's sample rate into nothing: no radio is opened and nothing is sent. The preview, meters and log show what would go out.	サンプルレートで信号発生器を動かし、出力先なしで実行します: ラジオは開かれず、何も送信されません。プレビュー、メーター、ログに送信される内容が表示されます。
+Writes the same IQ to a file instead (SigMF, WAV, raw ...): no radio is needed.	代わりに同じ IQ をファイルに書き出します (SigMF、WAV、raw など)。ラジオは不要です。
+Test scene settings (shared with the receiver's test signal)	テストシーンの設定 (受信機のテスト信号と共有)
+Noise, SNR and frequency offsets here are for the receiver's test signal: the transmitter always sends the clean signal.	ここでのノイズ、SNR、周波数オフセットは受信機のテスト信号用です。送信機は常にクリーンな信号を送ります。
+Other programs	他のプログラム
+Calibration of this radio	このラジオの校正
+This radio's frequency correction, I/Q balance, carrier leak and measured output power. Saved per radio and applied to every transmission on it.	このラジオの周波数補正、I/Q バランス、搬送波漏れ、測定した出力。ラジオごとに保存され、そのラジオのすべての送信に適用されます。
+Quit OnAir?##exitask	OnAir を終了しますか？##exitask
+A recording is running: it ends when OnAir quits.	録音中です: OnAir を終了すると録音も終わります。
+The receiver is running.	受信機は動作中です。
+Quit OnAir?	OnAir を終了しますか？
+Settings > General > Confirm before quitting	設定 > 一般 > 終了前に確認
+Quit	終了
+IQ recording stopped: the disk is almost full	IQ 録音を停止しました: ディスクの空きがほとんどありません
+button	ボタン
+checkbox	チェックボックス
+edit	編集
+checked	オン
+not checked	オフ
+expanded	展開
+collapsed	折りたたみ
+unlabelled	ラベルなし
+General	一般
+Appearance	外観
+Recording and files	録音とファイル
+Network and updates	ネットワークと更新
+Privacy	プライバシー
+Streamer	配信
+Plug-ins and scripts	プラグインとスクリプト
+Keyboard and mouse	キーボードとマウス
+Notifications	通知
+Profiles	プロファイル
+The interface language. Same as the system follows the computer.	インターフェースの言語。既定はコンピューターの設定に従います。
+Choose which modes the mode lists, picker and keys 1-9 show.	モード一覧、選択画面、数字キー 1 〜 9 に表示するモードを選びます。
+Start-up mode	起動時のモード
+The mode OnAir opens with: the one you had last (default) or always the same one.	OnAir が開くモード: 前回使ったもの (既定) または常に同じもの。
+Open in	開く画面
+The screen OnAir opens with: the mode of the last run (default), Listen (General), or the decoder (the mode of the last run, never General). A new profile opens in Listen (General) on the FM band.	OnAir が開く画面: 前回実行したモード (既定)、受信 (一般)、またはデコーダー (前回のモード。一般にはなりません)。新しいプロファイルは FM 帯の受信 (一般) で開きます。
+The mode of the last run|Listen (General)|The decoder	前回実行したモード|受信 (一般)|デコーダー
+Start-up frequency	起動時の周波数
+The frequency OnAir starts on: the last one (default) or a fixed frequency below.	OnAir が起動時に使う周波数: 前回のもの (既定) または下で指定する固定周波数。
+The last frequency|A fixed frequency	前回の周波数|固定周波数
+Fixed start-up frequency (MHz)	起動時の固定周波数 (MHz)
+Used when Start-up frequency is A fixed frequency.	起動時の周波数が「固定周波数」のときに使われます。
+Start the receiver when OnAir starts	OnAir の起動時に受信を開始
+Opens the radio you used last and starts receiving at once. Off (default): press Start.	前回使ったラジオを開き、すぐに受信を始めます。オフ (既定): 開始を押してください。
+After a crash, restore the last session	異常終了後に前回のセッションを復元
+When OnAir did not end normally: ask (default), restore it at once, or never offer it.	OnAir が正常終了しなかった場合: 確認 (既定)、すぐに復元、または復元を提案しない。
+Ask|Always restore|Never offer	確認|常に復元|復元を提案しない
+Keep the frequency when changing mode	モード変更時に周波数を維持
+Changing mode keeps the frequency the radio is on instead of jumping to the new mode's default (the Mode Browser has the same checkbox; Shift-click does it once).	モードを変えても、新しいモードの既定値に飛ばず、ラジオの現在の周波数を保ちます (モードブラウザーにも同じチェックボックスがあり、Shift+クリックで一度だけ実行できます)。
+Confirm before quitting	終了前に確認
+Ask before the window closes: never (default), only while the radio receives or records, or always.	ウィンドウを閉じる前に確認: しない (既定)、ラジオが受信または録音中のみ、または常に。
+Never|While receiving or recording|Always	しない|受信または録音中|常に
+Rich Presence: tell Discord which mode you listen to. Off until you turn it on.	リッチプレゼンス: 聴いているモードを Discord に表示します。オンにするまでオフです。
+Show the frequency in Discord	Discord に周波数を表示
+Include the tuned frequency in the Discord status.	Discord のステータスに同調中の周波数を含めます。
+Colour palette	配色
+Terminal, Instrument, Mono, Dev A (graphite) or Dev B (terminal green).	ターミナル、インストゥルメント、モノ、開発 A (グラファイト)、開発 B (ターミナルグリーン)。
+Simple layout	シンプルなレイアウト
+Fewer menus: Listen, Decode, Record, Settings and Help, larger buttons, everything else under More. Off by default; nothing else changes.	メニューを減らします: 受信、デコード、録音、設定、ヘルプ。ボタンは大きくなり、その他はすべて「その他」の下に入ります。既定はオフで、他は変わりません。
+Speak the interface (screen reader)	インターフェースを読み上げる (スクリーンリーダー)
+OnAir says the item you reach with the Tab and arrow keys, the mode and the frequency out loud through the system voice (Windows speech, VoiceOver voice on macOS, speech-dispatcher on Linux). Works together with the keyboard: Tab, the arrow keys, Space and Enter. Off by default.	Tab キーと矢印キーで移動した項目、モード、周波数を、システムの音声で読み上げます (Windows の音声、macOS の VoiceOver、Linux の speech-dispatcher)。キーボード操作 (Tab、矢印キー、Space、Enter) と併用できます。既定はオフ。
+Reduce motion	動きを減らす
+Indicators that pulse (the transmit lamp, the direction finder, the guided tour) stay steady instead.	点滅するインジケーター (送信ランプ、方向探知、ガイドツアー) は点滅せず、常時表示になります。
+Light or high contrast	明るい配色またはハイコントラスト
+Dark (default), light, or black/white/yellow high contrast.	暗い (既定)、明るい、または黒・白・黄のハイコントラスト。
+Replace the accent colour of the interface.	インターフェースのアクセント色を変えます。
+Layout of the interface	インターフェースのレイアウト
+Sidebar (default), Scope, Tiles, Faceplate and the Scope variants, Panel.	サイドバー (既定)、スコープ、タイル、フェースプレート、スコープの派生、パネル。
+Level, gain and S-meter bars: Bars (default) or Analogue dials, small moving-coil meters with a needle, a peak marker and coloured zones.	レベル、ゲイン、S メーターのバー: バー (既定) またはアナログ計器 (針、ピークマーカー、色分けされた小型可動コイルメーター)。
+Bars|Analogue dials	バー|アナログ計器
+Unified layout	統合レイアウト
+Spectrum and waterfall stay above the decoded views instead of separate tabs.	スペクトラムとウォーターフォールは、別タブではなく、デコード表示の上に残ります。
+RX / TX / Ham / Scan buttons size	RX / TX / ハム / スキャン ボタンのサイズ
+Size of the big RX, TX, Ham and Scan buttons at the top. 1 is the default; smaller leaves more room.	上部の大きな RX、TX、ハム、スキャンボタンのサイズ。1 が既定です。小さくすると余白が増えます。
+Scale of all text and controls (also Ctrl+ and Ctrl-).	すべての文字と操作部の拡大率 (Ctrl+ と Ctrl- でも可)。
+Font look	フォントの見た目
+Clean (default), Current or Compact.	クリーン (既定)、現在、またはコンパクト。
+Back to the new interface, Sidebar layout, no touch mode, no docking. Also Ctrl+Shift+M and View > Restore the default view.	新しいインターフェース、サイドバー配置、タッチモードなし、ドッキングなしに戻します。Ctrl+Shift+M、または 表示 > 既定の表示に戻す でも可能です。
+Big buttons, an on-screen keypad and a full-screen mode picker for tablets.	タブレット向けの大きなボタン、画面上のキーパッド、全画面のモード選択。
+Touch control size	タッチ操作のサイズ
+Height and padding of the touch interface's buttons, top bar and dock. Smaller leaves more room for the panels on small screens.	タッチインターフェースのボタン、上部バー、ドックの高さと余白。小さくすると、小さな画面でパネルの余白が増えます。
+Small|Compact|Default|Large|Extra large	小|コンパクト|既定|大|特大
+Touch text size	タッチ操作の文字サイズ
+Extra text scale of the touch interface.	タッチインターフェースの文字の追加倍率。
+Time display	時刻の表示
+Show times in UTC or in this computer's local time, with or without the zone label.	時刻を UTC またはこのコンピューターの現地時刻で表示します。タイムゾーン表記の有無も選べます。
+Aircraft units	航空機の単位
+ADS-B, Mode A/C and HFDL: aviation units (knots, feet, nautical miles) or metric (km/h or m/s, metres, km). Only what is shown and exported changes; the feeds stay in aviation units.	ADS-B、Mode A/C、HFDL: 航空の単位 (ノット、フィート、海里) またはメートル法 (km/h または m/s、メートル、km)。表示と書き出しのみ変わります。フィードは航空単位のままです。
+Aviation (kt, ft, nm)|Metric	航空 (kt、ft、nm)|メートル法
+Metric speed	メートル法の速度
+km/h or m/s, when the aircraft units are metric.	航空機の単位がメートル法のとき、km/h または m/s。
+Previews of the looks	見た目のプレビュー
+Hover a colour palette, layout, font look, text size or waterfall colour map (in Settings and the View menu) to see a small picture of the interface with it. Nothing changes until you pick one.	配色、レイアウト、フォントの見た目、文字サイズ、ウォーターフォールのカラーマップ (設定と表示メニュー) にマウスを重ねると、その見た目の小さな画像が表示されます。選ぶまで何も変わりません。
+Mouse wheel action	マウスホイールの動作
+Without modifiers, choose whether the wheel tunes by the step on the VFO band and zooms elsewhere, always tunes, or always zooms. Ctrl and Shift retain their usual zoom actions.	修飾キーなしのとき、ホイールが VFO 帯ではステップ幅で同調し、他では拡大するか、常に同調するか、常に拡大するかを選びます。Ctrl と Shift は通常のズーム動作を保ちます。
+tune on VFO band else zoom|tune only|zoom only	VFO 帯で同調、それ以外は拡大|同調のみ|拡大のみ
+Waterfall colours	ウォーターフォールの色
+The colour map of the waterfall.	ウォーターフォールのカラーマップ。
+Waterfall range follows the noise floor	ウォーターフォールの範囲をノイズフロアに合わせる
+The intensity range tracks the noise so weak signals show.	強度の範囲がノイズに追従し、弱い信号も見えるようになります。
+Waterfall contrast curve	ウォーターフォールのコントラスト曲線
+Below 1 lifts weak signals.	1 未満にすると弱い信号が持ち上がります。
+Waterfall colour intensity	ウォーターフォールの色の濃さ
+How vivid the waterfall colours are, apart from the level range: 0 is grey, 1 the map as it is, 2 twice as saturated.	レベル範囲とは別に、ウォーターフォールの色の鮮やかさ: 0 はグレー、1 はマップそのまま、2 は彩度 2 倍。
+Waterfall brightness	ウォーターフォールの明るさ
+Shifts every level.	すべてのレベルをずらします。
+Waterfall contrast	ウォーターフォールのコントラスト
+Stretches the levels.	レベルを引き伸ばします。
+Clock time on the waterfall	ウォーターフォールの時刻表示
+Label rows with the clock time instead of seconds ago.	行のラベルを、何秒前ではなく時計の時刻で表示します。
+Average slow rows	遅い行の平均
+A slow waterfall shows the average of the frames in between, not the highest level.	遅いウォーターフォールでは、最大レベルではなく、その間のフレームの平均を表示します。
+Waterfall time smoothing (seconds)	ウォーターフォールの時間平滑化 (秒)
+Averages each waterfall row with the rows before it. 0 (default) shows every spectrum frame as it is, with no smoothing in time; higher values smooth the noise but smear short bursts over several rows.	各行を、その前の行と平均します。0 (既定) はすべてのスペクトラムフレームをそのまま表示し、時間方向の平滑化はしません。大きくするとノイズは減りますが、短いバーストが複数行にわたってにじみます。
+Waterfall noise reduction	ウォーターフォールのノイズ低減
+A 2D smoothing of the waterfall.	ウォーターフォールの 2D 平滑化。
+Spectrum range follows the noise floor	スペクトラムの範囲をノイズフロアに合わせる
+The dB range of the spectrum follows the view.	スペクトラムの dB 範囲が表示に追従します。
+Levels in dB per Hz	レベルを dB/Hz 単位で表示
+The noise floor stays put when the FFT size changes. Off: dB per bin.	FFT サイズを変えてもノイズフロアの位置は変わりません。オフ: ビンごとの dB。
+Show dBm instead of dBFS	dBFS の代わりに dBm を表示
+Levels as dBm where the radio is calibrated.	ラジオが校正されている場合、レベルを dBm で表示します。
+Fill under the spectrum line	スペクトラム線の下を塗りつぶす
+Colour the area under the spectrum line.	スペクトラム線の下の領域に色を付けます。
+Show the grid lines behind the spectrum.	スペクトラムの後ろにグリッド線を表示します。
+Mark the strongest peaks on the spectrum.	スペクトラムで最も強いピークに印を付けます。
+Level readout at the cursor	カーソル位置のレベル表示
+Show the level and frequency under the mouse pointer.	マウスポインターの下のレベルと周波数を表示します。
+Spectrum line thickness	スペクトラム線の太さ
+How thick the spectrum line is drawn.	スペクトラム線を描く太さ。
+Spectrum averaging (seconds)	スペクトラムの平均 (秒)
+Time constant of the averaged trace. 0 shows the raw frames.	平均化した軌跡の時定数。0 は生のフレームを表示します。
+Max-hold fall (dB per second)	最大ホールドの減衰 (dB/秒)
+How fast the max-hold line falls. 0 keeps it until reset.	最大ホールド線が下がる速さ。0 はリセットまで保持します。
+Bins of the spectrum. Automatic picks 8192 to 32768 from the sample rate; more bins show finer detail and cost more CPU.	スペクトラムのビン数。自動はサンプルレートから 8192 〜 32768 を選びます。多いほど細かく見えますが、CPU を多く使います。
+Automatic|4096|8192|16384|32768|65536|131072|262144	自動|4096|8192|16384|32768|65536|131072|262144
+Waterfall speed	ウォーターフォールの速度
+Rows per second. Every frame (default) is about 30; slower rows each keep the highest level of the frames in between.	1 秒あたりの行数。すべてのフレーム (既定) は約 30 行。遅い行は、その間のフレームの最大レベルを保持します。
+Every frame|60 rows/s|10 rows/s|5 rows/s|2 rows/s|1 row/s|1 row per 10 s|1 row per minute	すべてのフレーム|60 行/秒|10 行/秒|5 行/秒|2 行/秒|1 行/秒|10 秒に 1 行|1 分に 1 行
+Max-hold line	最大ホールド線
+A second line that keeps the highest level, falling at the rate above.	最も高いレベルを保持し、上記の速さで下がる 2 本目の線。
+Min-hold line	最小ホールド線
+A line under the signals at the lowest level (the noise floor).	最も低いレベル (ノイズフロア) の信号の下に引かれる線。
+A line at the noise floor with its level.	ノイズフロアの線とそのレベル。
+Station names on the spectrum	スペクトラム上の局名
+Names from the band plan, the frequency database, FM, DAB, DVB and the memories on the spectrum and the waterfall.	バンドプラン、周波数データベース、FM、DAB、DVB、メモリの名前をスペクトラムとウォーターフォールに表示します。
+Spectrum line colour	スペクトラム線の色
+The colour of the spectrum line. The colour-blind safe ones read for everybody.	スペクトラム線の色。色覚に配慮した色は誰にでも読みやすくなります。
+Soft white|Amber|Green|Cyan|Yellow|Orange (CB safe)|Sky blue (CB safe)|Pink|Light blue|Pale cyan|Pale steel	ソフトホワイト|アンバー|グリーン|シアン|イエロー|オレンジ (CB 対応)|スカイブルー (CB 対応)|ピンク|ライトブルー|淡いシアン|淡いスチール
+Max-hold line colour	最大ホールド線の色
+The usual grey, or one of the line colours.	通常のグレー、または線の色の 1 つ。
+Grey (default)|Soft white|Amber|Green|Cyan|Yellow|Orange (CB safe)|Sky blue (CB safe)|Pink|Light blue|Pale cyan|Pale steel	グレー (既定)|ソフトホワイト|アンバー|グリーン|シアン|イエロー|オレンジ (CB 対応)|スカイブルー (CB 対応)|ピンク|ライトブルー|淡いシアン|淡いスチール
+Smooth the spectrum line	スペクトラム線を滑らかに
+Mild smoothing passes over the line; As the look keeps the look's own choice.	線に軽い平滑化をかけます。「見た目に従う」はその見た目の設定を使います。
+As the look|Off|1|2|3|4	見た目に従う|オフ|1|2|3|4
+Frequency scale	周波数目盛り
