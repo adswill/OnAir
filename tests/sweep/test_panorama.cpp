@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <functional>
 #include <random>
 using namespace dect2;
 using namespace dect2::sweep;
@@ -17,6 +18,7 @@ static int fails = 0;
 class FakeRadio : public SweepSource {
 public:
     double rate = 2.4e6;
+    std::function<double(double)> gainDb;   // optional: the radio's gain (dB) at a centre frequency, a gain step between retunes
     std::vector<std::pair<double, double>> tones;   // Hz, amplitude
     bool retune(double hz, std::string&) override { fc_ = hz; return true; }
     size_t capture(cf32* out, size_t n) override {
@@ -29,6 +31,10 @@ public:
                 re += (float)(tn.second * std::cos(ph)); im += (float)(tn.second * std::sin(ph));
             }
             out[i] = cf32(re, im);
+        }
+        if (gainDb) {
+            const float a = (float)std::pow(10.0, gainDb(fc_) / 20.0);
+            for (size_t i = 0; i < n; i++) out[i] *= a;
         }
         return n;
     }
@@ -77,6 +83,65 @@ int main() {
     // no bin falls into an empty column gap: every column is filled
     for (int i = 0; i < cols; i++) CHECK(col[i] > -149.f, "column %d empty", i);
     CHECK(panoramaColumns(Sweep(), 10).size() == 10 && panoramaColumns(Sweep(), 10)[0] == -150.f, "empty sweep");
+
+    // gain flattening: the panorama asks for it; the pure step plan puts the seams level, a strong signal on a seam does not move them
+    CHECK(c.flattenHops, "the panorama flattens its hops");
+    {
+        const size_t U = 100, H = 5;
+        const float gdb[H] = {0, 3, -2, 5, 1};
+        std::vector<float> db(U * H);
+        for (size_t h = 0; h < H; h++) for (size_t j = 0; j < U; j++) db[h * U + j] = -60.f + gdb[h] + 0.01f * (float)(j % 7);
+        db[2 * U + 3] += 30.f;   // a signal in the first edge bins of hop 2
+        const std::vector<float> g = flattenHopGains(db, U, 8);
+        CHECK(g.size() == H, "offsets %zu", g.size());
+        for (size_t h = 0; h + 1 < g.size(); h++) {
+            const float diff = (db[h * U + U - 1] + g[h]) - (db[(h + 1) * U] + g[h + 1]);
+            CHECK(std::fabs(diff) < 0.2f, "seam %zu off by %.2f dB", h, diff);
+        }
+        for (float v : flattenHopGains(std::vector<float>(3 * U, -50.f), U, 8)) CHECK(std::fabs(v) < 1e-6f, "flat hops moved by %.3f", v);
+        CHECK(flattenHopGains(db, 0, 8).empty(), "no hop width, no offsets");
+    }
+    // end to end: a radio whose gain steps between retunes. Unflattened, the seams show the steps; flattened, they do not
+    {
+        auto seamJump = [](const Sweep& sw) {
+            const size_t U = (size_t)sw.binsPerHop, K = 40;   // 40 bins a side: the mean's noise is the limit at 10
+            float worst = 0;
+            for (size_t h = 1; h < (size_t)sw.hops; h++) {
+                const size_t seam = h * U;
+                if (seam < K || seam + K > sw.bins()) continue;
+                float L = 0, R = 0;
+                for (size_t k = 0; k < K; k++) { L += sw.db[seam + k]; R += sw.db[seam - 1 - k]; }
+                worst = std::max(worst, std::fabs(L - R) / K);
+            }
+            return worst;
+        };
+        FakeRadio gr;
+        gr.gainDb = [](double hz) { return hz < 98e6 ? 0.0 : hz < 101e6 ? 4.0 : hz < 103e6 ? -3.0 : 1.5; };
+        SweepConfig cf = c;
+        cf.flattenHops = false;
+        Sweep raw, flat;
+        CHECK(runSweep(gr, cf, raw, err), "raw sweep: %s", err.c_str());
+        CHECK(runSweep(gr, c, flat, err), "flat sweep: %s", err.c_str());
+        const double jr = seamJump(raw), jf = seamJump(flat);
+        {   // DIAG_PANO: per seam, the check's own step on the raw and flattened traces, the offsets applied, and the bin noise
+            const size_t U = (size_t)raw.binsPerHop, K = 40;
+            const std::vector<float> og = flattenHopGains(raw.db, U, std::max<size_t>(8, U / 2));
+            double m = 0, v = 0; size_t nn = 0;
+            for (size_t j = U / 4; j < 3 * U / 4 && j < raw.bins(); j++) { m += raw.db[j]; nn++; }
+            m /= nn;
+            for (size_t j = U / 4; j < 3 * U / 4 && j < raw.bins(); j++) v += (raw.db[j] - m) * (raw.db[j] - m);
+            printf("DIAG_PANO U=%zu hops=%d raw_bins=%zu flat_bins=%zu bin_sd=%.3f dB expect_seam_sd=%.3f dB\n", U, raw.hops, raw.bins(), flat.bins(), std::sqrt(v / nn), std::sqrt(v / nn) * std::sqrt(2.0 / K));
+            for (size_t h = 1; h < (size_t)raw.hops; h++) {
+                const size_t seam = h * U;
+                if (seam < K || seam + K > raw.bins() || seam + K > flat.bins()) continue;
+                float rl = 0, rr = 0, fl = 0, fr = 0;
+                for (size_t k = 0; k < K; k++) { rl += raw.db[seam + k]; rr += raw.db[seam - 1 - k]; fl += flat.db[seam + k]; fr += flat.db[seam - 1 - k]; }
+                printf("DIAG_PANO seam %zu raw_step %.2f flat_step %.2f offset_left %.2f offset_right %.2f\n", h, (rl - rr) / K, (fl - fr) / K, og[h - 1], og[h]);
+            }
+        }
+        CHECK(jr > 2.0, "unflattened seams should show the gain steps: %.2f dB", jr);
+        CHECK(jf < 0.5, "flattened seams: %.2f dB", jf);
+    }
 
     printf(fails ? "FAILED %d\n" : "panorama OK\n", fails);
     return fails ? 1 : 0;

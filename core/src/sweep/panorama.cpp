@@ -18,6 +18,7 @@ SweepConfig panoramaConfig(double centreHz, double spanHz) {
     c.settleSec = 0.003;
     c.cropFrac = 0.10;
     c.dcSkip = true;
+    c.flattenHops = true;
     c.minIntervalSec = 0;
     c.maxSweeps = 0;
     return c;
