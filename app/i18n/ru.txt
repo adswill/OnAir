@@ -7202,3 +7202,301 @@ Found pages here.	Здесь найдены страницы.
 No pages heard on the known frequencies.	На известных частотах страниц не слышно.
 Listening on %.4f MHz (%d of %d).	Слушаю %.4f МГц (%d из %d).
 Nothing heard yet. Your radio is wide enough to decode every pager carrier in its band at once.	Пока ничего не слышно. Ваше радио достаточно широкое, чтобы сразу декодировать все несущие пейджеров в своей полосе.
+Placeholders: {family} {type} {sub} {mode} {ident} {freq_mhz} {field:NAME}	Заполнители: {family} {type} {sub} {mode} {ident} {freq_mhz} {field:NAME}
+Turn on Whole span	Включить «Весь диапазон»
+Scan the span for pagers	Искать пейджеры в диапазоне
+Looks at every 25 kHz channel of the capture for a minute and a half and lists those that send POCSAG or FLEX with their speed and page count. Click a row to tune to it.	Смотрит каждый канал 25 кГц записи примерно полторы минуты и выводит те, на которых идут POCSAG или FLEX, с их скоростью и числом сообщений. Щёлкните строку, чтобы настроиться на неё.
+Scan finished (%.0f s of signal).	Сканирование завершено (%.0f с сигнала).
+Scanning the span: %.0f s of signal. Pages come in bursts, so give it a minute.	Сканирование диапазона: %.0f с сигнала. Сообщения приходят пачками, подождите минуту.
+Frequency MHz	Частота, МГц
+Pages	Сообщения
+no pages yet	сообщений пока нет
+least attenuation: this radio sets its own level	наименьшее ослабление: этот приёмник сам задаёт уровень
+can be damaged by strong signals	может выйти из строя от сильных сигналов
+The amp can fry itself on strong signals while it is on. Leave it off unless the antenna is weak and nothing strong is near.	Усилитель может сгореть от сильных сигналов, пока включён. Оставляйте его выключенным, если антенна не слабая или рядом нет мощных станций.
+IP datagrams	IP-датаграммы
+%llu IP packets received	принято IP-пакетов: %llu
+Write them to a pcap file	Записывать в файл pcap
+Every IP packet (DVB-H MPE, DVB-C2 GSE) goes to broadcast_ip.pcap in the data folder (libpcap, link type RAW). Open it in Wireshark. Switching it on again starts a new file.	Каждый IP-пакет (DVB-H MPE, DVB-C2 GSE) пишется в broadcast_ip.pcap в папке данных (libpcap, тип канала RAW). Открывайте его в Wireshark. Повторное включение начинает новый файл.
+Advanced: forward over UDP	Дополнительно: пересылка по UDP
+port	порт
+whole IP packets (not just the UDP payload)	целые IP-пакеты (не только полезная нагрузка UDP)
+Off: the payload of each UDP datagram goes to the address, so a player can open udp://@:port (port 0 keeps each datagram's own port). On: every IP packet is sent whole, for an analyser.	Выключено: полезная нагрузка каждой датаграммы UDP уходит на адрес, поэтому плеер может открыть udp://@:port (порт 0 сохраняет собственный порт каждой датаграммы). Включено: каждый IP-пакет уходит целиком, для анализатора.
+forward	пересылка
+pcap: %llu packets, %.1f MB in %s	pcap: пакетов %llu, %.1f МБ в %s
+UDP: %llu datagrams to %s:%d, %llu not UDP, %llu send errors	UDP: датаграмм %llu на %s:%d, не UDP: %llu, ошибок отправки: %llu
+the L1 signalling part 2 has not been decoded yet	часть 2 сигнализации L1 пока не декодирована
+data slice %d PLP %d: %s %s, payload %s	срез данных %d PLP %d: %s %s, полезная нагрузка %s
+density	плотность
+clusters	кластеры
+no errors	ошибок нет
+Satellite by its own network table:	Спутник по его собственной таблице сетей:
+transponders	транспондеры
+guide of other transport streams (EIT other)	программа других транспортных потоков (EIT other)
+voice noise remover	подавитель шума голоса
+Voice noise remover (neural)	Подавитель шума голоса (нейронный)
+Removes steady background noise from speech with a small neural network (RNNoise). For voice only: it treats music and data tones as noise. Adds about 20 ms of delay.	Убирает постоянный фоновый шум из речи небольшой нейронной сетью (RNNoise). Только для голоса: музыку и тоны данных он считает шумом. Добавляет около 20 мс задержки.
+Removes steady background noise from speech with a small neural network (RNNoise). For voice only: it treats music and data tones as noise, so leave it off for those. Adds about 20 ms of delay.	Убирает постоянный фоновый шум из речи небольшой нейронной сетью (RNNoise). Только для голоса: музыку и тоны данных он считает шумом, поэтому для них оставьте выключенным. Добавляет около 20 мс задержки.
+Type the exact frequency in Hz (20 to 20000).	Введите точную частоту в Гц (от 20 до 20000).
+Remove CTCSS/DCS tone	Убрать тон CTCSS/DCS
+Cuts the sub-audible tone (CTCSS 67 to 254 Hz, DCS) that two-way radios send under the voice, with a steep 300 Hz high-pass like the radios use. Leave it off for music.	Срезает инфранизкий тон (CTCSS 67–254 Гц, DCS), который рации передают под голосом, крутым фильтром верхних частот 300 Гц, как это делают сами рации. Для музыки оставьте выключенным.
+%.0f Hz  (click: put the notch here)	%.0f Гц  (щелчок: поставить режектор здесь)
+Stop recording	Остановить запись
+Record audio (WAV)	Записывать звук (WAV)
+only while the squelch is open	только пока открыт шумоподавитель
+Nothing is written to the recording while the squelch holds the sound off.	Пока шумоподавитель держит звук закрытым, в запись ничего не попадает.
+Swap L/R	Поменять L/R местами
+Left only	Только левый
+Right only	Только правый
+Fast	Быстро
+Slow	Медленно
+SNR (noise)	ОСШ (шум)
+DCS code	Код DCS
+Flat	Плоский
+Voice	Голос
+Music	Музыка
+Audio: squelch, filters, EQ, notch, AGC, output ...  (Alt+Up / Alt+Down: volume, Alt+M: mute)	Звук: шумоподавитель, фильтры, эквалайзер, режектор, АРУ, выход ...  (Alt+вверх / Alt+вниз: громкость, Alt+M: без звука)
+settings are kept for this mode	настройки сохраняются для этого режима
+Audio control on	Управление звуком включено
+Switches the whole chain below. Off: the sound is exactly as the mode makes it.	Включает всю цепочку ниже. Выключено: звук точно такой, какой выдаёт режим.
+opens at %.0f dBFS	открывается при %.0f dBFS
+opens at %.0f dB over the noise	открывается при %.0f дБ над шумом
+closes %.0f dB lower (hysteresis)	закрывается на %.0f дБ ниже (гистерезис)
+opens only while this sub-audible tone is present (about 0.2 s)	открывается, только когда есть этот инфранизкий тон (около 0,2 с)
+octal code, for example 023	восьмеричный код, например 023
+hang %.0f ms	удержание %.0f мс
+tail elimination %.0f ms	удаление хвоста %.0f мс
+Delays the sound a little so the burst of noise at the end of a transmission is cut off before it is heard.	Немного задерживает звук, чтобы всплеск шума в конце передачи обрезался до того, как его услышат.
+open  (measure %.0f)	открыт  (измерение %.0f)
+closed  (measure %.0f)	закрыт  (измерение %.0f)
+High-pass	Фильтр верхних частот
+Low-pass	Фильтр нижних частот
+Audio bandwidth: AM 100-5000, NFM 300-3000, SSB 300-2700 Hz (already set for each kind of mode)	Полоса звука: AM 100–5000, NFM 300–3000, SSB 300–2700 Гц (уже задана для каждого вида режима)
+Equalizer	Эквалайзер
+Notch	Режектор
+Finds a steady whistle and cuts it, following it as it drifts (an adaptive line enhancer).	Находит устойчивый свист и срезает его, следуя за ним при дрейфе (адаптивный усилитель линии).
+cutting about %.0f Hz	срезается около %.0f Гц
+De-emphasis	Деэмфазис
+Leave off unless the mode does not de-emphasise by itself (FM broadcast: 50 us Europe, 75 us Americas).	Оставьте выключенным, если режим сам не делает деэмфазис (FM-вещание: 50 мкс Европа, 75 мкс Америка).
+gain now %+.1f dB (no boost of the noise between transmissions)	усиление сейчас %+.1f дБ (без подъёма шума между передачами)
+clarifier %+.0f Hz	кларификатор %+.0f Гц
+Shifts the whole sound up or down, for a single-sideband station that is a little off tune.	Сдвигает весь звук вверх или вниз, для станции с однополосной модуляцией, которая немного не настроена.
+CW tone %.0f Hz	тон CW %.0f Гц
+The pitch of the CW tone you hear. The receiver makes 700 Hz; this moves it.	Высота слышимого тона CW. Приёмник создаёт 700 Гц; это её меняет.
+Noise reduction (spectral gating) is in Audio cleanup, the button next to this one.	Шумоподавление (спектральный гейтинг) находится в «Очистке звука», кнопка рядом с этой.
+not found: using the default	не найдено: используется значение по умолчанию
+Remembered for this mode; used the next time the mode's sound starts. A device that is gone falls back to the default.	Запоминается для этого режима; используется при следующем запуске звука режима. Устройство, которого нет, заменяется устройством по умолчанию.
+latency %.0f ms	задержка %.0f мс
+Sound queued before playback starts. Lower: less delay, but more risk of dropouts. Applies to modes that do not set their own.	Звук, поставленный в очередь до начала воспроизведения. Меньше: меньше задержки, но больше риск обрывов. Относится к режимам, которые не задают своё.
+Output rate: the mode's own (48 kHz); the system converts it.	Частота вывода: своя у режима (48 кГц); система её преобразует.
+solo	соло
+Solo: only this receiver's sound plays, the others are muted.	Соло: играет только звук этого приёмника, остальные выключены.
+mute	без звука
+Reset audio to defaults	Сбросить звук к умолчаниям
+CLIP	ПЕРЕГРУЗ
+ADC headroom %.1f dB (target %.0f dB): the robust peak is that far below full scale	запас АЦП %.1f дБ (цель %.0f дБ): надёжный пик на столько ниже полной шкалы
+Peak %.1f dBFS, rms %.1f dBFS, crest %.1f dB, clipped %.3f %%	Пик %.1f dBFS, ср. кв. %.1f dBFS, крест-фактор %.1f дБ, ограничение %.3f %%
+Noise floor %.1f dBFS per bin, %.1f dB over the ADC's own noise; channel SNR %.1f dB	Шумовой пол %.1f dBFS на бин, %.1f дБ над собственным шумом АЦП; ОСШ канала %.1f дБ
+Overloads: %d	Перегрузки: %d
+Red lamp: the ADC clipped in the last 2 s	Красная лампа: АЦП ограничивал сигнал за последние 2 с
+(no history yet)	(истории пока нет)
+Now: %s, %s, %.1f dB	Сейчас: %s, %s, %.1f дБ
+My own headroom target	Моя цель запаса
+Off: the mode's own (%.0f dB). How far the signal's peaks stay below the ADC's full scale.	Выключено: как у режима (%.0f дБ). На сколько пики сигнала остаются ниже полной шкалы АЦП.
+Max gain	Макс. усиление
+Step size	Размер шага
+Optimise once: the spacing of the sweep (auto: about 10 steps over the range). Safe start: the ramp's step (auto: 3 dB).	Оптимизировать один раз: шаг развёртки (авто: около 10 шагов на диапазон). Безопасный старт: шаг подъёма (авто: 3 дБ).
+Loop speed	Скорость цикла
+How quickly Auto reacts (hold and settle times are divided by it). Overloads are always acted on at once.	Насколько быстро реагирует «Авто» (времена удержания и установки делятся на это значение). Перегрузки всегда обрабатываются сразу.
+Settle time	Время установки
+Wait after each change before measuring, on top of the radio's own %.2f s (a decoder needs time to re-lock).	Пауза после каждого изменения перед измерением, сверх собственных %.2f с приёмника (декодеру нужно время на повторный захват).
+Measure time	Время измерения
+My own Safe start rise	Мой подъём безопасного старта
+Safe start ramps up from the lowest gain until the noise floor has risen this much (the mode's: %.0f dB): the antenna's noise is then above the radio's.	Безопасный старт поднимает усиление от самого низкого, пока шумовой пол не вырастет на столько (у режима: %.0f дБ): тогда шум антенны выше шума приёмника.
+Quality metric	Метрика качества
+What Optimise once maximises. The mode's: %s. A decoder number (MER / SNR / BER / lock) is used only while it locks; else the channel SNR from the spectrum.	Что максимизирует «Оптимизировать один раз». У режима: %s. Число декодера (MER / SNR / BER / захват) используется, только пока он захвачен; иначе ОСШ канала по спектру.
+Auto v2: climb the measured SNR / decoder quality (off: the old headroom loop)	Авто v2: подъём по измеренному ОСШ / качеству декодера (выкл.: старый цикл запаса)
+Auto v2 tries a neighbouring gain now and then and keeps it when the decoder (or the SNR in the channel) gets better, with no clipping, headroom floor and no intermodulation. The old loop holds a fixed headroom.	Авто v2 время от времени пробует соседнее усиление и оставляет его, если декодер (или ОСШ в канале) становится лучше, без ограничения, с нижним пределом запаса и без интермодуляции. Старый цикл держит фиксированный запас.
+Auto also checks for intermodulation (a short +3 dB step now and then)	Авто также проверяет интермодуляцию (короткий шаг +3 дБ время от времени)
+Stages it may adjust	Каскады, которые он может менять
+Let auto gain switch the amp (default off)	Разрешить авто-усилению переключать усилитель (по умолчанию выключено)
+%s: only you switch it	%s: переключаете только вы
+%s (set by the driver)	%s (задаёт драйвер)
+History (gain, quality)	История (усиление, качество)
+Gain steps of this unit	Ступени усиления этого устройства
+The tables hold typical gain steps; a real tuner differs by several dB from unit to unit. This steps through every gain once (about 30 s, antenna disconnected or any steady noise), measures the real steps and keeps them for this unit. It also tells you when the gain control does not work.	В таблицах типичные ступени усиления; реальный тюнер отличается на несколько дБ от экземпляра к экземпляру. Это проходит каждую ступень один раз (около 30 с, антенна отключена или любой ровный шум), измеряет реальные ступени и сохраняет их для этого устройства. Также сообщает, когда регулировка усиления не работает.
+Measure my gain steps	Измерить мои ступени усиления
+Calibrated: %d steps, largest difference from the table %.1f dB	Откалибровано: ступеней %d, наибольшее отличие от таблицы %.1f дБ
+Remembered gains	Запомненные усиления
+mode %s, from %s MHz: %.1f dB (%s %.1f)	режим %s, с %s МГц: %.1f дБ (%s %.1f)
+Use the remembered gain	Использовать запомненное усиление
+Auto gain settings: targets, limits, stages, history, remembered gains	Настройки авто-усиления: цели, пределы, каскады, история, запомненные усиления
+reduce the gain	уменьшить усиление
+Stages	Каскады
+follows overall	следует общему
+Steps (dB):	Ступени (дБ):
+Set by hand it replaces what the overall gain gives this stage. Touching it turns Auto gain off.	Заданное вручную заменяет то, что даёт общее усиление для этого каскада. Изменение выключает авто-усиление.
+Reset to overall gain	Сбросить на общее усиление
+Every stage follows the overall gain again.	Каждый каскад снова следует общему усилению.
+Back to the gain from before the last Optimise once / Safe start	Вернуть усиление до последней «Оптимизации» / «Безопасного старта»
+ADC	АЦП
+%.0f dB headroom	%.0f дБ запаса
+floor %+.0f dB over ADC	пол %+.0f дБ над АЦП
+The noise floor is %.1f dB above the ADC's own noise (%.1f dBFS per bin). Below about %.0f dB more gain buys sensitivity; far above it, gain only costs headroom.	Шумовой пол на %.1f дБ выше собственного шума АЦП (%.1f dBFS на бин). Ниже примерно %.0f дБ дополнительное усиление даёт чувствительность; сильно выше — усиление только отнимает запас.
+Auto gain: searching ...	Авто-усиление: поиск ...
+Why this gain?	Почему такое усиление?
+Re-optimise	Оптимизировать заново
+Searches 4-6 gains again (about 3 s) and keeps the best one for this mode and band. Auto does this by itself at start, after a retune and in a new band.	Заново ищет 4–6 усилений (около 3 с) и оставляет лучшее для этого режима и диапазона. «Авто» делает это само при старте, после перенастройки и в новом диапазоне.
+Auto gain: %s %.0f %% (%.1f dB) ...	Авто-усиление: %s %.0f %% (%.1f дБ) ...
+Auto gain: %s	Авто-усиление: %s
+About rules	О правилах
+That file could not be read (or it is too large).	Не удалось прочитать файл (или он слишком большой).
+Not a usable backup: 	Это не подходящая копия: 
+Not an OnAir backup (no readable manifest).	Это не копия OnAir (нет читаемого манифеста).
+The backup does not match its manifest: 	Копия не совпадает со своим манифестом: 
+Secrets: 	Секреты: 
+The secrets block is damaged.	Блок секретов повреждён.
+settings.txt in the backup is damaged.	settings.txt в копии повреждён.
+settings that need a tick were left out	настройки, которые нужно отметить, пропущены
+files would be written	файлов будет записано
+kept as they are	оставлено как есть
+settings would be set	настроек будет задано
+Could not make the safety backup, so nothing was restored: 	Не удалось сделать страховочную копию, поэтому ничего не восстановлено: 
+files restored	файлов восстановлено
+settings set	настроек задано
+Close OnAir and start it again now, without changing anything first: a running OnAir would write its old settings over the restored ones.	Закройте OnAir и запустите снова, ничего не меняя: работающий OnAir запишет свои старые настройки поверх восстановленных.
+Backup and restore	Резервное копирование и восстановление
+Make a backup	Создать копию
+One .onairbackup file (a plain zip) with what you tick below. Recordings, models and the codec files are not included.	Один файл .onairbackup (обычный zip) с тем, что отмечено ниже. Записи, модели и файлы кодеков не входят.
+Include secrets (voice keys, QRZ / Club Log / eQSL and other credentials)	Включить секреты (голосовые ключи, QRZ / Club Log / eQSL и другие учётные данные)
+Warning: secrets are encrypted with your passphrase (PBKDF2, AES-256, HMAC). Without the passphrase they cannot be recovered, and OnAir cannot reset it. Keep the file private. Voice keys that are protected by this computer's keychain will not open on another computer.	Внимание: секреты шифруются вашей парольной фразой (PBKDF2, AES-256, HMAC). Без парольной фразы их не восстановить, и OnAir её не сбросит. Храните файл в тайне. Голосовые ключи, защищённые связкой ключей этого компьютера, не откроются на другом компьютере.
+Passphrase again	Парольная фраза ещё раз
+The two passphrases differ.	Парольные фразы не совпадают.
+The passphrase needs at least 8 characters.	Парольная фраза должна быть не короче 8 символов.
+Save backup ...	Сохранить копию ...
+The file could not be written.	Не удалось записать файл.
+Backup saved: 	Копия сохранена: 
+secrets encrypted	секреты зашифрованы
+no secrets	секретов нет
+files were too large or unreadable and were left out	файлы слишком большие или не читаются, пропущены
+Automatic backup	Автоматическая копия
+Back up once a week (without secrets)	Копировать раз в неделю (без секретов)
+Folder:	Папка:
+Restore from a backup	Восстановить из копии
+Open backup ...	Открыть копию ...
+Made by OnAir	Создано OnAir
+Tick what to restore:	Отметьте, что восстановить:
+files	файлы
+This backup holds encrypted secrets (voice keys, credentials). Enter its passphrase to restore them; leave it empty to restore everything else.	В этой копии есть зашифрованные секреты (голосовые ключи, учётные данные). Введите её парольную фразу, чтобы восстановить их; оставьте поле пустым, чтобы восстановить остальное.
+Backup passphrase	Парольная фраза копии
+Secrets unlocked.	Секреты открыты.
+settings in this backup are never restored (credentials in the plain part, odd names).	настройки из этой копии никогда не восстанавливаются (учётные данные в открытой части, странные имена).
+These settings can open the program to the network, change server addresses, uploads, transmit options or paths. They are NOT restored unless you tick them:	Эти настройки могут открыть программу для сети, поменять адреса серверов, отправку данных, параметры передачи или пути. Они НЕ восстанавливаются, если их не отметить:
+Merge: keep what is here, add what is missing	Слияние: оставить что есть здесь, добавить недостающее
+Replace: overwrite with the backup's copy	Замена: перезаписать копией из резервной копии
+Dry run (change nothing)	Пробный запуск (ничего не менять)
+Restore ... (overwrites)	Восстановить ... (перезапишет)
+Restore now	Восстановить сейчас
+Click Restore now again to overwrite. A safety backup is made first.	Нажмите «Восстановить сейчас» ещё раз для перезаписи. Перед этим создаётся страховочная копия.
+Red Button (MHEG-5 interactive TV)	Красная кнопка (интерактивное ТВ MHEG-5)
+Runs the application from the carousel with a subset of MHEG-5. Tested with synthetic carousels only, not with a real UK broadcast.	Запускает приложение из карусели, с частью MHEG-5. Проверено только на синтетических каруселях, а не на реальной британской передаче.
+Start Red Button	Запустить «Красную кнопку»
+No start-up application in the carousel yet.	В карусели пока нет стартового приложения.
+no DSM-CC carousel found	карусель DSM-CC не найдена
+Data services: the files of the data carousels are shown (name, size, save to disk, text, pictures, MHEG-5 object tree and scene drawing); interactive pages are not run, except by the limited Red Button subset below. EXPERIMENTAL: untested on a real broadcast stream, and the Hong Kong DTMB MHEG-5 profile (weather and stock pages) is not verified.	Службы данных: показываются файлы каруселей данных (имя, размер, сохранение на диск, текст, картинки, дерево объектов MHEG-5 и отрисовка сцены); интерактивные страницы не запускаются, кроме ограниченной части «Красной кнопки» ниже. ЭКСПЕРИМЕНТАЛЬНО: не проверено на реальном потоке вещания, а профиль MHEG-5 DTMB Гонконга (страницы погоды и акций) не проверен.
+Save all files	Сохранить все файлы
+ files saved to 	файлов сохранено в 
+  (open index.html there for a gallery)	(откройте там index.html для галереи)
+Refresh preview	Обновить просмотр
+object carousel	карусель объектов
+object carousel (gateway not yet received)	карусель объектов (шлюз ещё не получен)
+data carousel	карусель данных
+Complete	Готово
+not yet	ещё нет
+Select a file to preview it.	Выберите файл для просмотра.
+This file is not complete yet (the carousel is still being received).	Файл ещё не полный (карусель ещё принимается).
+MHEG-5 file (ISO/IEC 13522-5). Interactive links not followed.	Файл MHEG-5 (ISO/IEC 13522-5). Интерактивные ссылки не открываются.
+Scene %dx%d: %zu drawn items, %d links and %d programs (not run)	Сцена %dx%d: нарисовано элементов %zu, ссылок %d и программ %d (не запущено)
+Show the object tree	Показать дерево объектов
+parse stopped:	разбор остановлен:
+Open download page	Открыть страницу загрузки
+Personal information	Личные данные
+The debug dump and the screenshot contain personal information.	Дамп отладки и снимок экрана содержат личные данные.
+The debug dump contains personal information.	Дамп отладки содержит личные данные.
+The screenshot contains personal information.	Снимок экрана содержит личные данные.
+They can hold what you entered in OnAir (keys, passwords, callsigns, positions, messages) and information about this computer. Anyone you send the zip to, or who can see the GitHub issue, can read it.	В них могут быть данные, которые вы вводили в OnAir (ключи, пароли, позывные, координаты, сообщения), и сведения об этом компьютере. Любой, кому вы отправите zip, или кто увидит задачу на GitHub, сможет их прочитать.
+You can leave them out: press Abort and untick them. The report is then much less useful to find the problem.	Их можно не включать: нажмите «Отмена» и снимите отметки. Тогда отчёт заметно меньше поможет найти проблему.
+By pressing "I agree, continue" you confirm that you were told this personal information is saved in the zip and is sent along when you share it.	Нажимая «Согласен, продолжить», вы подтверждаете, что вас предупредили: эти личные данные сохраняются в zip и отправляются вместе с ним, когда вы им делитесь.
+I agree, continue	Согласен, продолжить
+Abort	Отмена
+Report a problem	Сообщить о проблеме
+OnAir saved its current state.	OnAir сохранил текущее состояние.
+OnAir crashed the last time it ran. Its state at the crash was saved.	OnAir аварийно завершился при последнем запуске. Его состояние на момент сбоя сохранено.
+OnAir did not respond for a while. Its state at that moment was saved.	OnAir какое-то время не отвечал. Его состояние в тот момент сохранено.
+OnAir did not respond the last time it ran, and was closed. Its state at that moment was saved.	При последнем запуске OnAir не отвечал и был закрыт. Его состояние в тот момент сохранено.
+Answer the three questions and press Save. Attach the zip to a new issue on GitHub (github.com/adswill/OnAir/issues). Nothing is uploaded by OnAir.	Ответьте на три вопроса и нажмите «Сохранить». Приложите zip к новой задаче на GitHub (github.com/adswill/OnAir/issues). OnAir ничего не выгружает.
+No stack dump	Дампа стека нет
+What were you doing?	Что вы делали?
+How can you reproduce it?	Как это воспроизвести?
+What is the core problem, or what do you want changed?	В чём суть проблемы или что вы хотите изменить?
+Troubleshooter (optional)	Помощник по неполадкам (необязательно)
+In the zip	В zip
+Debug dump: the stacks of all threads	Дамп отладки: стеки всех потоков
+Screenshot of the OnAir window	Снимок окна OnAir
+Information about this computer (processor, SIMD, graphics, memory)	Сведения об этом компьютере (процессор, SIMD, графика, память)
+Log, newest part	Журнал, последняя часть
+The crash report of the last run	Отчёт о сбое при последнем запуске
+The stack memory and the screenshot can hold personal data: keys, passwords, callsigns, positions, messages. Leave them out if that matters. Log lines that may hold a key, a token or a password are left out, and folder paths are shortened.	Память стека и снимок экрана могут содержать личные данные: ключи, пароли, позывные, координаты, сообщения. Не включайте их, если это важно. Строки журнала, где может быть ключ, токен или пароль, пропускаются, а пути к папкам сокращаются.
+Show the information about this computer	Показать сведения об этом компьютере
+Saved. Attach this file to a new GitHub issue.	Сохранено. Приложите этот файл к новой задаче на GitHub.
+Could not write the zip file.	Не удалось записать zip-файл.
+Skip silence	Пропускать тишину
+Audio recording writes to the file only while there is sound, like a squelch: the silent parts are left out, with a short lead-in and tail kept around each burst of sound.	Запись звука пишется в файл только пока есть звук, как шумоподавитель: тихие участки пропускаются, а вокруг каждого всплеска звука сохраняются короткие вступление и хвост.
+Keep recording	Продолжать запись
+Audio recording carries on when you change the mode or the frequency, or stop the receiver. Off: it stops by itself then. The Stop button always works.	Запись звука продолжается при смене режима или частоты либо остановке приёмника. Выключено: тогда она останавливается сама. Кнопка «Стоп» работает всегда.
+Hear this channel	Слушать этот канал
+Play the tuned channel through the speakers in any mode, to recognise a signal: the radio's samples are demodulated as USB, LSB, narrow FM or AM. Stays silent while the mode plays its own sound.	Воспроизводит настроенный канал через динамики в любом режиме, чтобы распознать сигнал: отсчёты приёмника демодулируются как USB, LSB, узкополосный FM или AM. Молчит, пока режим играет свой звук.
+Outputs...	Выходы...
+Where "Hear this channel" plays: the output device, a second output (for example a virtual audio cable for fldigi or WSJT-X) and a local network stream	Куда выводится «Слушать этот канал»: устройство вывода, второй выход (например, виртуальный аудиокабель для fldigi или WSJT-X) и поток в локальной сети
+rec	запись
+Recording the radio's raw samples: click to stop	Запись отсчётов приёмника: щёлкните, чтобы остановить
+Record the radio's raw samples (IQ) to a file, in the format chosen under Record IQ in the side panel	Записывать отсчёты приёмника (IQ) в файл в формате, выбранном в «Запись IQ» на боковой панели
+Chart	Карта
+Photo	Фото
+Colour SSTV	Цветной SSTV
+Chooses for the picture: Chart for a black and white weather chart, Colour SSTV for a colour SSTV picture, Satellite for weather satellites, Photo for the rest	Выбирает обработку картинки: «Карта» для чёрно-белой метеокарты, «Цветной SSTV» для цветной SSTV-картинки, «Спутник» для метеоспутников, «Фото» для остального
+Weather charts: slant and line start fixed, broken lines repaired, specks removed, black and white levels tuned around the ink threshold, text sharpened. Never blurs thin lines	Метеокарты: наклон и начало строк исправлены, разорванные строки восстановлены, пятна убраны, уровни чёрного и белого подстроены под порог чернил, текст стал резче. Тонкие линии никогда не размываются
+Photos and slides: specks removed, gentle edge-preserving denoise, auto levels, sharpening	Фото и слайды: пятна убраны, мягкое шумоподавление с сохранением краёв, авто-уровни, резкость
+Weather satellites: stripes evened out, broken lines repaired, specks removed, auto levels, local contrast (CLAHE), light sharpening	Метеоспутники: полосы выровнены, разорванные строки восстановлены, пятна убраны, авто-уровни, локальный контраст (CLAHE), лёгкая резкость
+Colour SSTV: slant fixed, broken lines repaired, colour fringes (chroma offset) fixed, chroma noise smoothed, colour cast removed, auto levels	Цветной SSTV: наклон исправлен, разорванные строки восстановлены, цветная кайма (смещение цветности) исправлена, шум цветности сглажен, цветовой оттенок убран, авто-уровни
+Your own settings (any slider in the settings switches to this)	Свои настройки (любой ползунок в настройках переключает на это)
+Sea, land, cloud	Море, суша, облака
+Temperature (infrared)	Температура (инфракрасный)
+Geometry	Геометрия
+Automatic slant	Автоматический наклон
+Measures the clock error from how the line starts drift down the picture and straightens it	Измеряет ошибку тактовой частоты по тому, как начала строк уплывают вниз по картинке, и выпрямляет её
+Slant (px per line)	Наклон (пикс. на строку)
+Automatic line start	Автоматическое начало строки
+Finds the sync bar or margin and turns the picture round so it is not split in two	Находит полосу синхронизации или поле и поворачивает картинку, чтобы она не делилась на две части
+Line start shift (px)	Сдвиг начала строки (пикс.)
+Repair broken lines	Исправить разорванные строки
+Line jitter	Дрожание строк
+Lines up each line with the ones around it (timing jitter)	Выравнивает каждую строку по соседним (дрожание синхронизации)
+Width as received	Ширина как принято
+Fax width	Ширина факса
+Noise	Шум
+Remove specks	Убрать пятна
+Even out stripes	Выровнять полосы
+Even out bands	Выровнять полосы
+Denoise	Шумоподавление
+Non-local means	Non-local means
+Stronger and slower than the default bilateral filter (not used while a picture is still arriving)	Сильнее и медленнее стандартного билатерального фильтра (не используется, пока картинка ещё поступает)
+Deinterlace	Деинтерлейс
+Chart levels	Уровни карты
+Black ink and white paper found from the picture; the step between them made harder without making thin lines jagged	Чёрные чернила и белая бумага находятся по картинке; переход между ними делается резче, но тонкие линии не становятся зубчатыми
+Auto levels	Авто-уровни
+Local contrast (CLAHE)	Локальный контраст (CLAHE)
+Detail and colour	Детали и цвет
+Sharpen	Резкость
+Sharpen radius	Радиус резкости
+Upscale x2	Увеличить x2
