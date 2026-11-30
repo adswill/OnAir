@@ -632,6 +632,12 @@ bool draw(View& v, ImVec2 size) {
     return hov;
 }
 
+void mapLabel(ImDrawList* dl, ImVec2 at, ImU32 col, const char* text) {
+    if (!text || !*text) return;
+    const ImVec2 ts = ImGui::CalcTextSize(text);
+    dl->AddRectFilled(ImVec2(at.x - 4 * gUi, at.y - 2 * gUi), ImVec2(at.x + ts.x + 4 * gUi, at.y + ts.y + 2 * gUi), IM_COL32(10, 12, 14, 210), 2.f);
+    dl->AddText(at, col, text);
+}
 void legend(float mapWidth, const char* fmt, ...) {
     char b[256];
     va_list ap; va_start(ap, fmt); vsnprintf(b, sizeof b, fmt, ap); va_end(ap);

@@ -241,7 +241,7 @@ void sondePredict40Draw(ImDrawList* dl, const dect2::SondePrediction& p) {
     const int s = (int)std::max(0.0, p.secondsLeft);
     if (p.hasSpread) std::snprintf(b, sizeof b, "lands in %d:%02d, 50 %% within %.0f m, 95 %% within %.0f m", s / 60, s % 60, p.r50M, p.r95M);
     else std::snprintf(b, sizeof b, "lands in %d:%02d", s / 60, s % 60);
-    dl->AddText(ImVec2(e.x + 9 * gUi, e.y + 4 * gUi), IM_COL32(255, 215, 120, 240), b);
+    adsbmap::mapLabel(dl, ImVec2(e.x + 9 * gUi, e.y + 4 * gUi), IM_COL32(255, 215, 120, 240), b);
 }
 
 void sondePredict40Network() {

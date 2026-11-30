@@ -162,7 +162,7 @@ void drawLayers(ImDrawList* dl, const ImVec2& p0, const ImVec2& size) {
             }
             dl->AddRectFilled(ImVec2(q.x - 4 * gUi, q.y - 4 * gUi), ImVec2(q.x + 4 * gUi, q.y + 4 * gUi), col);
             dl->AddRect(ImVec2(q.x - 4 * gUi, q.y - 4 * gUi), ImVec2(q.x + 4 * gUi, q.y + 4 * gUi), IM_COL32(0, 0, 0, 200));
-            { const unsigned t = adsbmap::overlayText(); dl->AddText(ImVec2(q.x + 7 * gUi, q.y - 7 * gUi), IM_COL32((t >> 16) & 255, (t >> 8) & 255, t & 255, 230), c.label.c_str()); }
+            { const unsigned t = adsbmap::overlayText(); adsbmap::mapLabel(dl, ImVec2(q.x + 7 * gUi, q.y - 7 * gUi), IM_COL32((t >> 16) & 255, (t >> 8) & 255, t & 255, 230), c.label.c_str()); }
         }
     if (on[dect2::LayerSat])
         for (const dect2::SatMapPoint& sp : S.sats) {
@@ -173,7 +173,7 @@ void drawLayers(ImDrawList* dl, const ImVec2& p0, const ImVec2& size) {
             const ImVec2 q = adsbmap::project(sp.lat, sp.lon);
             dl->AddCircleFilled(q, 4.5f * gUi, col);
             dl->AddCircle(q, 4.5f * gUi, IM_COL32(0, 0, 0, 220));
-            dl->AddText(ImVec2(q.x + 7 * gUi, q.y - 7 * gUi), col, sp.name.c_str());
+            adsbmap::mapLabel(dl, ImVec2(q.x + 7 * gUi, q.y - 7 * gUi), col, sp.name.c_str());
         }
     for (const dect2::MapMarker& m : S.markers) {
         if (!on[m.layer]) continue;
@@ -197,7 +197,7 @@ void drawLayers(ImDrawList* dl, const ImVec2& p0, const ImVec2& size) {
                                   ImVec2(q.x - sx * r * 0.7f + sy * r * 0.6f, q.y - sy * r * 0.7f - sx * r * 0.6f), col);
         } else dl->AddCircleFilled(q, 4 * gUi, col);
         if (sel) dl->AddCircle(q, 10 * gUi, IM_COL32(255, 255, 255, 230), 24, 1.5f * gUi);
-        if (size.x > 300 * gUi) dl->AddText(ImVec2(q.x + 8 * gUi, q.y - 7 * gUi), IM_COL32((adsbmap::overlayText() >> 16) & 255, (adsbmap::overlayText() >> 8) & 255, adsbmap::overlayText() & 255, 220), m.label.c_str());
+        if (size.x > 300 * gUi) adsbmap::mapLabel(dl, ImVec2(q.x + 8 * gUi, q.y - 7 * gUi), IM_COL32((adsbmap::overlayText() >> 16) & 255, (adsbmap::overlayText() >> 8) & 255, adsbmap::overlayText() & 255, 220), m.label.c_str());
     }
 }
 

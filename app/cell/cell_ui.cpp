@@ -540,7 +540,7 @@ void mapView(App& a) {
     if (haveRx) {
         const ImVec2 q = adsbmap::project(rLat, rLon);
         dl->AddRectFilled(ImVec2(q.x - 4 * gUi, q.y - 4 * gUi), ImVec2(q.x + 4 * gUi, q.y + 4 * gUi), IM_COL32(255, 255, 255, 230));
-        dl->AddText(ImVec2(q.x + 7 * gUi, q.y - 7 * gUi), IM_COL32(255, 255, 255, 230), "receiver");
+        adsbmap::mapLabel(dl, ImVec2(q.x + 7 * gUi, q.y - 7 * gUi), IM_COL32(255, 255, 255, 230), "receiver");
     }
     int shown = 0;
     for (const auto& c : a.rx.cell.cells) {
@@ -555,7 +555,7 @@ void mapView(App& a) {
         dl->AddCircleFilled(q, 5 * gUi, opColour(c, 255));
         dl->AddCircle(q, 5 * gUi, IM_COL32(0, 0, 0, 200));
         char b[96]; snprintf(b, sizeof b, "%s eNB %u/%d PCI %d", c.op.empty() ? (c.plmns.empty() ? "?" : c.plmns[0].c_str()) : c.op.c_str(), c.enb, c.sector, c.pci);
-        if (adsbmap::labelsAt(S.map.zoom, false)) dl->AddText(ImVec2(q.x + 7 * gUi, q.y - 7 * gUi), IM_COL32(240, 240, 240, 255), b);
+        if (adsbmap::labelsAt(S.map.zoom, false)) adsbmap::mapLabel(dl, ImVec2(q.x + 7 * gUi, q.y - 7 * gUi), IM_COL32(240, 240, 240, 255), b);
     }
     dl->PopClipRect();
     ImGui::SetCursorScreenPos(ImVec2(p0.x + 8 * gUi, p0.y + sz.y - ImGui::GetTextLineHeight() - 6 * gUi));

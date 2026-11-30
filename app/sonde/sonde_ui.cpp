@@ -119,7 +119,7 @@ void predictionDraw(ImDrawList* dl, const SondeInfo* sel, float mapW, ImVec2 p0,
             const ImVec2 b = adsbmap::project(r.burst.lat, r.burst.lon);
             dl->AddCircle(b, 6 * gUi, col, 16, 1.8f * gUi);
             char t[64]; snprintf(t, sizeof t, "predicted burst %.1f km", r.burst.altM / 1000.0);
-            dl->AddText(ImVec2(b.x + 8 * gUi, b.y - 7 * gUi), col, t);
+            adsbmap::mapLabel(dl, ImVec2(b.x + 8 * gUi, b.y - 7 * gUi), col, t);
         }
         const ImVec2 e = adsbmap::project(r.landing.lat, r.landing.lon);
         const float k = 7 * gUi;
@@ -127,7 +127,7 @@ void predictionDraw(ImDrawList* dl, const SondeInfo* sel, float mapW, ImVec2 p0,
         dl->AddLine(ImVec2(e.x - k, e.y + k), ImVec2(e.x + k, e.y - k), col, 2.4f * gUi);
         struct tm l; const time_t lt = (time_t)r.landing.unixT; l = *localtime(&lt);
         char t[96]; snprintf(t, sizeof t, "predicted landing %02d:%02d (%.4f, %.4f)", l.tm_hour, l.tm_min, r.landing.lat, r.landing.lon);
-        dl->AddText(ImVec2(e.x + 9 * gUi, e.y - 7 * gUi), col, t);
+        adsbmap::mapLabel(dl, ImVec2(e.x + 9 * gUi, e.y - 7 * gUi), col, t);
         char n[160]; snprintf(n, sizeof n, "Prediction (Tawhiri, SondeHub predictor), %.0f s old: a forecast from wind models, not a measurement", ImGui::GetTime() - made);
         note = n;
         if (!predictor().note().empty()) note += " | newest answer not used: " + predictor().note();
@@ -296,7 +296,7 @@ void mapView(App& a, ImVec2 size) {
             }
         }
         char b[48]; snprintf(b, sizeof b, "%s  %.1f km", s.serial.c_str(), s.altM / 1000.0);
-        dl->AddText(ImVec2(q.x + 9 * gUi, q.y - 8 * gUi), IM_COL32(235, 238, 240, s.active ? 255 : 150), b);
+        adsbmap::mapLabel(dl, ImVec2(q.x + 9 * gUi, q.y - 8 * gUi), IM_COL32(235, 238, 240, s.active ? 255 : 150), b);
         const float d = std::hypot(q.x - click.x, q.y - click.y);
         if (clicked && d < hitD) { hitD = d; hit = &s; }
     }

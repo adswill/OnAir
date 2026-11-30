@@ -199,7 +199,7 @@ void mapView(App& a) {
         if (S.labels && adsbmap::labelsAt(S.map.zoom, false)) {
             char b[96];
             if (k.hasLevel) snprintf(b, sizeof b, "%s  FL%03.0f", label(k).c_str(), k.flightLevel); else snprintf(b, sizeof b, "%s", label(k).c_str());
-            dl->AddText(ImVec2(q.x + 9 * gUi, q.y - 7 * gUi), IM_COL32(255, 255, 255, 230), b);
+            adsbmap::mapLabel(dl, ImVec2(q.x + 9 * gUi, q.y - 7 * gUi), IM_COL32(255, 255, 255, 230), b);
         }
         if (clicked) { const float dd = std::hypot(click.x - q.x, click.y - q.y); if (dd < bestD) { bestD = dd; S.sel = k.key; } }
     }

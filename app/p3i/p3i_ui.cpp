@@ -143,7 +143,7 @@ void mapView(const dect2::P3iTelemetry& t) {
         dl->AddConcavePolyFilled(g, 12, col);
         dl->AddPolyline(g, 12, sel ? ImGui::GetColorU32(ImGuiCol_Text) : ImGui::GetColorU32(ImGuiCol_WindowBg, 0.6f), ImDrawFlags_Closed, sel ? 1.6f : 1.f);
         char b[64]; snprintf(b, sizeof b, "%s  %dm", idText(ac.id).c_str(), ac.altM);
-        if (adsbmap::labelsAt(S.map.zoom, sel)) dl->AddText(ImVec2(q.x + 9 * gUi, q.y - 7 * gUi), ImGui::GetColorU32(ImGuiCol_Text, 0.9f), b);
+        if (adsbmap::labelsAt(S.map.zoom, sel)) adsbmap::mapLabel(dl, ImVec2(q.x + 9 * gUi, q.y - 7 * gUi), ImGui::GetColorU32(ImGuiCol_Text, 0.9f), b);
         if (clicked) { const float dd = std::hypot(click.x - q.x, click.y - q.y); if (dd < bestD) { bestD = dd; S.sel = ac.id; } }
     }
     dl->PopClipRect();
@@ -232,7 +232,7 @@ void decoder(App& a, bool&) {
     loadState();
     positionControls(a);
     flowNext();
-    if (ImGui::SmallButton(tr("Clear"))) { a.engine.p3i().clearResults(); S.sel = 0xFFFFFFFFu; }
+    if (resultsClearButton("p3i")) { a.engine.p3i().clearResults(); S.sel = 0xFFFFFFFFu; }
 }
 
 void synth(App& a, bool& changed) {

@@ -34,6 +34,8 @@ inline ImU32 tint(unsigned rgb, int alpha) { return (ImU32)(alpha << 24) | ((rgb
 unsigned panelColour();                        // 0xRRGGBB backing for panels drawn over the map
 unsigned legible(unsigned rgb);                // a marker/line colour pushed to hold contrast on the map background
 bool tilesAvailable();                         // at least one tile is on screen
+// A text label on any map: the text on the dark box the ADS-B labels use, so it reads over light tiles too. `at` is the text's top left corner.
+void mapLabel(ImDrawList* dl, ImVec2 at, ImU32 col, const char* text);
 void legend(float mapWidth, const char* fmt, ...);   // TextDisabled() along the bottom left of the map (the cursor put there): cut short before the credit
 // The controls every map has, on the line of the screen's own buttons: a "tiles" button with its menu (whether downloaded tiles are kept or
 // deleted when OnAir closes, how many there are per zoom level, deleting them) and the "online map" switch. Both are one setting for every
