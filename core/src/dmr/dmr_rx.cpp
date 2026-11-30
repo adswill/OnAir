@@ -91,6 +91,17 @@ struct StreamFir {
         pos = 0;
     }
     void reset() { std::fill(buf.begin(), buf.end(), T()); pos = 0; }
+    // New taps mid-stream: the newest samples are kept, so the output moves to the new filter without a transient (design() would clear them)
+    void redesign(std::vector<float> taps) {
+        const size_t oldN = h.size(), m = taps.size();
+        std::vector<T> win(m, T());                  // the newest min(m, oldN) samples, oldest first
+        for (size_t k = 0; k < m && k < oldN; k++) win[m - 1 - k] = buf[pos + oldN - 1 - k];
+        std::reverse(taps.begin(), taps.end());
+        h = std::move(taps);
+        buf.assign(2 * m, T());
+        for (size_t i = 0; i < m; i++) buf[i] = buf[i + m] = win[i];
+        pos = 0;
+    }
     T push(T x) {
         const size_t n = h.size();
         buf[pos] = x;
@@ -486,7 +497,7 @@ struct DmrReceiver::Impl {
         const double off = coarseHz + ncoHz;
         if (chanAdapted && !adaptiveChanNeedsRedesign(chanOffsetHz, off)) return;
         const ChanBand b = adaptiveChanBand(kChanPass, kChanStop, kChanHalfWidthHz, off, true);
-        chan.design(lowpassTaps(b.pass, b.stop, kWorkRate, 55, 31));
+        chan.redesign(lowpassTaps(b.pass, b.stop, kWorkRate, 55, 31));   // keeps the delay line: no transient inside a burst
         chanAdapted = true; chanOffsetHz = off;
     }
 
