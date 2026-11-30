@@ -6,6 +6,7 @@
 // regularity are measured, a break in the train and any long transmission are logged. It does not decode or interpret the voice and makes no claim on
 // what a message means. The AM audio is the carrier envelope with the carrier (mean) removed, so a tuning error of a few hundred Hz does not matter.
 #include "x40_dsp.h"
+#include "dect2/x40/uvb76_notify.h"
 #include <deque>
 
 namespace dect2::x40 {
@@ -23,7 +24,7 @@ public:
     }
     void reset() override {
         dec_.reset(); gate_.reset(); lp1_ = lp2_ = 0; dc_ = 0; acc_ = 0; cnt_ = 0; t_ = 0; floor_ = -1; on_ = false; onT_ = offT_ = 0; lastOn_ = -1;
-        periods_.clear(); lens_.clear(); smoothDb_ = -200; locked_ = false; started_ = false;
+        periods_.clear(); lens_.clear(); smoothDb_ = -200; locked_ = false; started_ = false; notify_ = Uvb76Notifier();
     }
     void feed(const cf32* x, size_t n) override {
         dec_.process(x, n, [&](cf32 a) {
@@ -61,7 +62,7 @@ private:
         return median(d) * 1e3;
     }
     void block(float p, float carrier) {
-        if (!gate_.present()) { on_ = false; return; }   // no carrier on the channel: noise makes no buzz
+        if (!gate_.present()) { on_ = false; note(notify_.update(t_, false)); return; }   // no carrier on the channel: noise makes no buzz
         // modulation power relative to the carrier, in dB; the floor follows the quiet level (slowly up, fast down)
         const float db = toDb(p / std::max(carrier * carrier, 1e-12f));
         if (smoothDb_ < -150) smoothDb_ = db; else smoothDb_ += 0.5f * (db - smoothDb_);
@@ -76,11 +77,17 @@ private:
             event(onT_, now);
         }
         if (on_) out->energy();
+        note(notify_.update(now, on_));
         // a break in the train is noticed while it is still going on
         if (locked_ && !on_ && lastOn_ >= 0 && now - lastOn_ > 3.0 * medianPeriod() && !breakLogged_) {
             breakLogged_ = true; breaks_++;
             out->row("Train break", fmt("%.0f s", now - lastOn_), "the buzz train stopped", smoothDb_);
         }
+    }
+    // the notifier's events as rows: the app raises the alert from them
+    void note(Uvb76Event e) {
+        if (e == Uvb76Event::BuzzStopped) out->row("Buzz stopped", "", fmt("no buzz for over %.0f s", notify_.stopSec()), smoothDb_);
+        else if (e == Uvb76Event::VoiceStarted) out->row("Voice started", "", "a voice message; not decoded", smoothDb_);
     }
     void event(double on, double off) {
         const double len = off - on;
@@ -103,7 +110,7 @@ private:
             if (spreadMs() < 0.15 * m * 1e3) { locked_ = true; out->row("Buzz train", fmt("%.1f /min", rate()), fmt("period %.2f s, buzz %.2f s", m, medianLen()), smoothDb_); }
         }
     }
-    Decimator dec_; CarrierGate gate_;
+    Decimator dec_; CarrierGate gate_; Uvb76Notifier notify_;
     double rate_ = 1, t_ = 0, onT_ = 0, offT_ = 0, lastOn_ = -1, lastOnStart_ = 0;
     int blockN_ = 1, cnt_ = 0, breaks_ = 0, longTx_ = 0;
     float lp1_ = 0, lp2_ = 0, lp_ = 0.5f;
