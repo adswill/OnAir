@@ -222,8 +222,12 @@ void tab(App& a) {
     if (!im || im->rows == 0 || !S.tex) {
         ImGui::Spacing();
         ImGui::PushTextWrapPos(0);
-        ImGui::TextDisabled("%s", !a.engine.running() ? "Start the receiver during a pass (View > Passes can start it at AOS and follow the Doppler)."
-                                                      : on ? dect2::meteorSummary(t).c_str() : "starting");
+        if (!a.engine.running()) {
+            ImGui::TextDisabled("%s", tr("Start the receiver during a pass."));
+            ImGui::SameLine(0, 4);
+            if (ImGui::SmallButton("?##metpass")) ImGui::OpenPopup("metpasshelp");
+            if (ImGui::BeginPopup("metpasshelp")) { ImGui::TextUnformatted(tr("View > Passes can start it at AOS and follow the Doppler.")); ImGui::EndPopup(); }
+        } else ImGui::TextDisabled("%s", on ? dect2::meteorSummary(t).c_str() : "starting");
         ImGui::PopTextWrapPos();
         return;
     }

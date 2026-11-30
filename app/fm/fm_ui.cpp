@@ -4,6 +4,7 @@
 // FM broadcast radio panels: tuning, status line, station panel with RDS, diagnostic plots and the band scanner.
 #include "../d40/d40_ui.h"
 #include "app.h"
+#include "ui/ui_common.h"
 #include "dab/played_ui.h"
 #include "../ui/typography.h"
 #include "state/results_export.h"
@@ -666,7 +667,7 @@ void fmRadioTab(App& a) {
     sectionHeader(Ic::Radio, "Stations");
     size_t found = 0;
     for (const auto& r : a.fmScan.results) if (r.found) found++;
-    if (!found) { { ImGui::PushTextWrapPos(0); ImGui::TextDisabled("No stations listed yet. Start the receiver and run the band scan in the Scan tab."); ImGui::PopTextWrapPos(); } return; }
+    if (!found) { ImGui::TextDisabled("%s", tr("No stations yet: run the band scan.")); return; }
     if (ImGui::BeginTable("fmsta", 6, ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersInnerH | ImGuiTableFlags_SizingStretchProp)) {
         ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, 34 * gUi); ImGui::TableSetupColumn("MHz", ImGuiTableColumnFlags_WidthFixed, 80 * gUi);
         ImGui::TableSetupColumn("Station"); ImGui::TableSetupColumn("Type"); ImGui::TableSetupColumn("SNR", ImGuiTableColumnFlags_WidthFixed, 70 * gUi);
@@ -792,7 +793,7 @@ void fmScanTab(App& a) {
     const bool run = a.engine.running();
     double lo = 87.0, hi = 108.0;
     fmScanPrefsRange(lo, hi);
-    { ImGui::PushTextWrapPos(0); ImGui::TextDisabled("Surveys an FM range for carriers, then listens to each one and reads its name. About two minutes for 87 - 108 MHz."); ImGui::PopTextWrapPos(); }
+    helpHint(tr("Band scan"), tr("Surveys an FM range for carriers, then listens to each one and reads its name. About two minutes for 87 - 108 MHz."));
     {
         ImGui::BeginDisabled(s.running);
         float flo = (float)lo, fhi = (float)hi;

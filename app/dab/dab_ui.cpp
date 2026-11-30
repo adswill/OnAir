@@ -3,6 +3,7 @@
 
 // DAB / DAB+ digital radio panels.
 #include "app.h"
+#include "ui/ui_common.h"
 #include "d40/d40_ui.h"
 #include "dab/played_ui.h"
 #include "panels/journaline_view.h"
@@ -861,7 +862,7 @@ void dabRadioTab(App& a) {
 void dabEnsembleTab(App& a) {
     const DabTelemetry& d = a.rx.dab;
     const DabEnsemble ens = a.engine.dabEnsemble();
-    { ImGui::PushTextWrapPos(0); ImGui::TextDisabled("DAB receiver, transmission mode I: null symbol and phase reference sync, DQPSK, fast information channel, EEP sub-channels, DAB+ superframes"); ImGui::PopTextWrapPos(); }
+    helpHint(tr("DAB receiver"), tr("DAB receiver, transmission mode I: null symbol and phase reference sync, DQPSK, fast information channel, EEP sub-channels, DAB+ superframes"));
     ImGui::Spacing();
     auto row = [&](const char* k, const char* fmt, auto... v) {   // a long value wraps under itself in a narrow tab
         ImGui::TextDisabled("%s", k); ImGui::SameLine(std::min(190 * gUi, ImGui::GetContentRegionAvail().x * 0.45f));
@@ -958,7 +959,7 @@ void dabScanTab(App& a) {
     dabCensusSection(a);
     kit::warnFlush();
     const bool run = a.engine.running();
-    { ImGui::PushTextWrapPos(0); ImGui::TextDisabled("Tunes through the 38 Band III channels (5A to 13F) and lists the ensembles with their stations. Channels without DAB are left after 0.7 s, so it takes 30 s to a minute."); ImGui::PopTextWrapPos(); }
+    helpHint(tr("Band III scan"), tr("Tunes through the 38 Band III channels (5A to 13F) and lists the ensembles with their stations. Channels without DAB are left after 0.7 s, so it takes 30 s to a minute."));
     ImGui::Spacing();
     if (!s.running) {
         ImGui::BeginDisabled(!run);
@@ -1075,9 +1076,7 @@ void dabJournalineTab(App& a) {
     static uint32_t chosen = 0;
     static bool have = false;
     static JlViewState jv;
-    ImGui::PushTextWrapPos(0);
-    ImGui::TextDisabled("Journaline: text and menus ('news and information'), ETSI TS 102 979. Pick a service; the pages arrive in a carousel, so a page can take a while to show up. Packet mode services need no audio; for a station with Journaline in its PAD the audio plays as well.");
-    ImGui::PopTextWrapPos();
+    helpHint(tr("Journaline"), tr("Journaline: text and menus ('news and information'), ETSI TS 102 979. Pick a service; the pages arrive in a carousel, so a page can take a while to show up. Packet mode services need no audio; for a station with Journaline in its PAD the audio plays as well."));
     int shown = 0;
     for (const auto& kv : ens.services) {
         const DabService& sv = kv.second;

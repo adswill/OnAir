@@ -328,9 +328,26 @@ bool calibrateDialog(App& a, const DeviceInfo& d) {
     }
     ImGui::EndDisabled();
     ImGui::PushTextWrapPos(450 * gUi);
-    if (c.method == 0) ImGui::TextDisabled("%s", tr("A station's pilot is not always exact: repeat on two or three stations. Strong, steady stations are best."));
-    else if (c.method == 1) ImGui::TextDisabled("%s", tr("The ATSC pilot sits 309.44 kHz above the lower channel edge; the radio is tuned to it. A main carrier, accurate to a fraction of a ppm."));
-    else if (c.method == 2) ImGui::TextDisabled("%s", tr("Time stations and long/medium-wave broadcast carriers are exact. The radio must reach the frequency (direct sampling or an upconverter below 24 MHz)."));
+    // one short line per method; the full explanation sits behind (?)
+    const char* methodShort = c.method == 0 ? tr("Repeat on two or three strong stations.")
+                            : c.method == 1 ? tr("A main carrier: accurate to a fraction of a ppm.")
+                            : c.method == 2 ? tr("Exact, if the radio reaches the frequency.")
+                            : nullptr;
+    const char* methodLong = c.method == 0 ? tr("A station's pilot is not always exact: repeat on two or three stations. Strong, steady stations are best.")
+                           : c.method == 1 ? tr("The ATSC pilot sits 309.44 kHz above the lower channel edge; the radio is tuned to it. A main carrier, accurate to a fraction of a ppm.")
+                           : c.method == 2 ? tr("Time stations and long/medium-wave broadcast carriers are exact. The radio must reach the frequency (direct sampling or an upconverter below 24 MHz).")
+                           : nullptr;
+    if (methodShort) {
+        ImGui::TextDisabled("%s", methodShort);
+        ImGui::SameLine();
+        if (ImGui::SmallButton("?##calmethod")) ImGui::OpenPopup("calmethodhelp");
+        if (ImGui::BeginPopup("calmethodhelp")) {
+            ImGui::PushTextWrapPos(ImGui::GetFontSize() * 28);
+            ImGui::TextUnformatted(methodLong);
+            ImGui::PopTextWrapPos();
+            ImGui::EndPopup();
+        }
+    }
     ImGui::PopTextWrapPos();
 
     char b[240];
