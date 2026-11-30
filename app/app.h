@@ -203,6 +203,7 @@ struct App {
     bool stationOpen = false;           // My station window (View > My station; app/panels/station_ui.cpp)
     bool heardOpen = false;             // Search everything heard (View > Search everything; app/panels/heard_ui.cpp)
     bool insightOpen = false;           // Insights (View > Insights; app/panels/insight_ui.cpp): who hears me, talkgroup activity, trunk load, automatic pages, overdue broadcasts
+    bool signalCheckOpen = false;       // the Signal check card under the mode action row (app/panels/signal_check_ui.cpp)
     bool doctorOpen = false;            // the Reception Doctor window (View > Reception doctor; app/panels/doctor_ui.cpp)
     bool stationHealthOpen = false;     // the station health report window (View > Station health; app/panels/station_health_ui.cpp)
     bool voiceScoutOpen = false;
@@ -1039,6 +1040,8 @@ std::string modeAntennaNote(const ModeDef& m);
 void modeHintsLine(App& a);   // ui/mode_hints.cpp: next pass, satellite visibility and other per-mode hints under the next step line (antenna false: without the antenna line)
 std::string modeAntennaHint(const App& a);    // ui/mode_hints.cpp: the antenna text of the mode on screen (the (?) beside the mode name), empty when there is none
 std::string modeGeoNote(const ModeDef& m);   // ui/mode_hints.cpp: non-blocking "below your horizon" note for the mode browser
+void signalCheckStart(App& a);              // panels/signal_check_ui.cpp: "Check signal": opens the card and takes a capture
+void signalCheckCard(App& a);               // panels/signal_check_ui.cpp: the card under the mode action row (a.signalCheckOpen)
 void modeActionBar(App& a);                  // ui/kit/mode_actions.cpp: next step line, "Auto setup" and "Reset this mode" with its undo note
 bool captureRowShown(const App& a);           // the Advanced row is drawn for a radio or the test signal (not a recording or a sound card)
 bool sampleRateAdvanced(App& a);              // ui/toolbar_source.cpp: the sample-rate half of that row (true when it changed the rate)

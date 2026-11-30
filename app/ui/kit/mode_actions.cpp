@@ -91,7 +91,7 @@ void modeActionBar(App& a) {
     const bool undo = gUndo.have && ImGui::GetTime() < gUndo.until && gUndo.family == presetsapp::modeKey(a);
     if (gUndo.have && ImGui::GetTime() >= gUndo.until) gUndo.have = false;
     float rightW = 0;
-    if (radio) rightW += bw(tr("Auto setup")) + sp + bw(tr("Reset this mode"));
+    if (radio) rightW += bw(tr("Check signal")) + sp + bw(tr("Auto setup")) + sp + bw(tr("Reset this mode"));
     if (level) rightW += (rightW > 0 ? gap : 0.f) + modepanel::levelBarWidth();
     const float undoW = undo ? std::min(ImGui::CalcTextSize(gUndo.what.c_str()).x, 260 * gUi) + sp + bw(tr("Undo")) + sp : 0.f;
     const float avail = ImGui::GetContentRegionAvail().x, x0 = ImGui::GetCursorPosX();
@@ -113,6 +113,8 @@ void modeActionBar(App& a) {
         }
         if (radio) {
             ImGui::SameLine(0, 0); ImGui::SetCursorPosX(std::max(x, endX - rightW));
+            if (ImGui::SmallButton(tr("Check signal"))) signalCheckStart(a);
+            ImGui::SameLine();
             if (ImGui::SmallButton(tr("Auto setup"))) { const std::string s = autoSetup(a); gUndo.what = std::string(tr("Auto setup: ")) + s; }
             if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) ImGui::SetTooltip("%s", tr("One click: Auto gain, this mode's own bandwidth and sample rate, and the frequency nudged onto the signal when it is a narrow one. Every step can be undone."));
             ImGui::SameLine();
@@ -137,6 +139,7 @@ void modeActionBar(App& a) {
         nextStepLine(a, avail);
         if (undo || radio || level) { ImGui::Dummy(ImVec2(0, 0)); rest(x0, endX); }
     }
+    signalCheckCard(a);   // the Signal check card opens below the row
     modeHintsLine(a);   // the other hints, each a row of its own when it has something to say
     ImGui::PopID();
     ImGui::Spacing();
