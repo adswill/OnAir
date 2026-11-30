@@ -1189,7 +1189,12 @@ void topBar(App& a, ImVec2 disp) {
         if (!simpleMenus()) quickStrip(a, sumX + modesW + std::min(summaryWidth(a), sumMax) + 24 * gUi, (mw > 0 ? meterX : o.x + W - vw) - 18 * gUi, o.y, 40 * gUi);
         if (mw > 0) levelMeter(a, meterX, o.y, mw);
         ImGui::SetCursorScreenPos(ImVec2(o.x + W - vw + 4 * gUi, o.y + 8 * gUi));
-        volumeControl(a, vw);
+        if (isGeneralFamily(a.family)) {   // 4.9: the round record button right of the volume
+            const float rw = 64 * gUi;
+            volumeControl(a, vw - rw);
+            ImGui::SameLine(0, 6 * gUi);
+            generalRecordButton(a);
+        } else volumeControl(a, vw);
         tourMark("audio", ImVec2(o.x + W - vw, o.y), ImVec2(o.x + W, o.y + 40 * gUi));
     }
     ImGui::EndChild();
