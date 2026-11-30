@@ -20,6 +20,7 @@
 #include "gfx/vfo_marker.h"
 #include "general/general_bands.h"
 #include "general/general_layout.h"
+#include "general/general_vfoab.h"
 #include "general/general_panels.h"
 #include "ui/touch.h"
 #include <algorithm>
@@ -45,6 +46,7 @@ const char* const kDeemphNames[] = {"off", "50 us", "75 us", "750 us"};
 
 struct State {
     bool loaded = false;
+    genvfoab::VfoAB vfoAB;                   // 4.9: the stored A and B frequencies (the bar's A, B and Swap buttons)
     int demod = dect2::GenNfm;
     double width[dect2::GenDemodCount] = {};
     int step[dect2::GenDemodCount] = {};
@@ -153,6 +155,8 @@ void load() {
     S.amAuto = p.getB("genAmAuto", true); S.amNr = (int)std::clamp(p.getI("genAmNr", -1), -1L, 100L); S.amEnh = p.getB("genAmEnh", false);
     S.nb = p.getB("genNb", false); S.nbDb = (float)std::clamp(p.getD("genNbDb", 12), 6.0, 30.0);
     S.chanOff = p.getD("genOffset", 0);
+    S.vfoAB.store(genvfoab::Slot::A, std::max(0.0, p.getD("genVfoA", 0)));
+    S.vfoAB.store(genvfoab::Slot::B, std::max(0.0, p.getD("genVfoB", 0)));
     S.hvRegion = (int)std::clamp(p.getI("ham.voiceRegion", 0), 0L, 3L);
 }
 void save() {
@@ -179,6 +183,7 @@ void save() {
     p.setI("genDeNfm", S.deNfm); p.setI("genDeWfm", S.deWfm); p.setB("genWfmMono", S.wfmMono); p.setD("genPitch", S.pitch); p.setD("genOffset", S.chanOff);
     p.setI("genAmDet", S.amDet); p.setB("genNb", S.nb); p.setD("genNbDb", S.nbDb);
     p.setB("genAmAuto", S.amAuto); p.setI("genAmNr", S.amNr); p.setB("genAmEnh", S.amEnh);
+    p.setD("genVfoA", std::max(0.0, S.vfoAB.recall(genvfoab::Slot::A))); p.setD("genVfoB", std::max(0.0, S.vfoAB.recall(genvfoab::Slot::B)));
 }
 
 double listenHz(const App& a) { return a.freqMhz * 1e6 + S.chanOff; }
@@ -1324,6 +1329,22 @@ void generalBar(App& a) {
     ImGui::SameLine(0, 8 * gUi);
     if (ImGui::SmallButton(tr("Centre"))) { S.chanOff = 0; tuneFreq(a, snap(listenHz(a)) / 1e6); S.lastDial = a.freqMhz; save(); }
     tip("Tune the radio so the VFO sits in the middle of the captured band");
+    // 4.9: A and B: a click tunes to the stored frequency; Shift-click stores the frequency the VFO is on now. Swap exchanges A and B.
+    ImGui::SameLine(0, 6 * gUi);
+    ImGui::PushID("gvfoab");
+    for (const auto slot : {genvfoab::Slot::A, genvfoab::Slot::B}) {
+        if (ImGui::SmallButton(slot == genvfoab::Slot::A ? tr("A") : tr("B"))) {
+            if (ImGui::GetIO().KeyShift) S.vfoAB.store(slot, listenHz(a) / 1e6);
+            else if (const double mhz = S.vfoAB.recall(slot); mhz >= 0) { S.chanOff = 0; tuneFreq(a, mhz); S.lastDial = a.freqMhz; }
+            save();
+        }
+        tip(slot == genvfoab::Slot::A ? tr("Tune to the stored A frequency (empty until stored). Shift-click stores the VFO frequency in A.")
+                                      : tr("Tune to the stored B frequency (empty until stored). Shift-click stores the VFO frequency in B."));
+        ImGui::SameLine(0, 2 * gUi);
+    }
+    if (ImGui::SmallButton(tr("Swap"))) { S.vfoAB.swap(); save(); }
+    tip(tr("Exchange the A and B frequencies"));
+    ImGui::PopID();
     if (S.demod == dect2::GenWfm && live(a) && T(a).wfmFm) {   // 4.9: the pilot lamp, the station name and the radio text of broadcast FM
         const auto& t = T(a);
         ImGui::SameLine(0, 10 * gUi);
