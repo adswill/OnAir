@@ -246,6 +246,7 @@ void sib1(Coder& c, LteSib1& s) {
         }
         if (!c.ok()) return;
     }
+    if (c.rd()) s.tdd = hasTdd;                          // the flag was read: the TDD fields below belong to the cell
     if (hasTdd) { c.i(s.sfAssign, 0, 6); c.i(s.specialSf, 0, 8); }
     c.ev(s.siWindowMs, kSiWin, 7);
     c.i(s.valueTag, 0, 31);
