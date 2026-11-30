@@ -250,7 +250,6 @@ static void floatingWindows(App& a, ImVec2 disp) {
     stationWindow(a);
     heardWindow(a);
     insightWindow(a);
-    receptionDoctorWindow(a);
     wideAllWindow(a);
     trunkPoolWindow(a);
     calibrateFrequencyDraw(a);
