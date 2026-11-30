@@ -251,7 +251,6 @@ static void floatingWindows(App& a, ImVec2 disp) {
     heardWindow(a);
     insightWindow(a);
     receptionDoctorWindow(a);
-    rfFingerprintWindow(a);
     wideAllWindow(a);
     trunkPoolWindow(a);
     calibrateFrequencyDraw(a);

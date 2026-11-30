@@ -1158,7 +1158,6 @@ if(DECT2_BUILD_APP)
     target_link_libraries(dect2 PRIVATE winmm)
   endif()
   target_sources(dect2 PRIVATE app/panels/wide_all_ui.cpp)   # Everything in view: wide multi-signal decode window
-  target_sources(dect2 PRIVATE app/panels/rffp_ui.cpp)   # RF fingerprint window (docs/RF-FINGERPRINT.md)
   target_link_libraries(dect2 PRIVATE dect2core imgui onair_web)
   target_include_directories(dect2 PRIVATE server)
   target_sources(dect2 PRIVATE server/server_config.cpp)

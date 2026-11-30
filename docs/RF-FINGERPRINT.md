@@ -1,5 +1,7 @@
 # RF fingerprint (View > RF fingerprint)
 
+The window was removed in 4.9. The fingerprint code in core/src/fingerprint stays (its tests use it).
+
 Recognise an individual NFM, WFM or AM transmitter by its RF fingerprint, also when it sends only a carrier (a repeater keying up with no audio).
 
 ## Use
