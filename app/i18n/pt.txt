@@ -8324,3 +8324,302 @@ Cable feed	Alimentação por cabo
 Any radio	Qualquer rádio
 Connected to	Conectado a
 Closed captions (CC)	Legendas ocultas (CC)
+Download the "RSA Application Programming Interface (API) for 64-bit Windows" from tek.com (Support > Software, search for "RSA API") and install it; it goes to C:\Tektronix\RSA_API and brings the USB driver.	Baixe a "RSA Application Programming Interface (API) for 64-bit Windows" em tek.com (Suporte > Software, pesquise por "RSA API") e instale-a; ela vai para C:\Tektronix\RSA_API e traz o driver USB.
+On a Windows PC, install Icom's free "USB I/Q Package for HDSDR"; it puts IC-R8600_usb_iq.spt in C:\Windows\System32\IC-R8600\.	Num PC com Windows, instale o "USB I/Q Package for HDSDR" gratuito da Icom; ele coloca IC-R8600_usb_iq.spt em C:\Windows\System32\IC-R8600\.
+LAN swarm	Enxame na LAN
+Finds other OnAir programs on this local network and lists what they are doing. Off until you switch it on. Stays on this network (nothing goes to the internet) and sends no IQ and no audio. Controlling another node needs a one-time pairing; transmit and the voice keys can never be reached.	Encontra outros programas OnAir nesta rede local e lista o que estão a fazer. Desligado até o ativar. Fica nesta rede (nada vai para a internet) e não envia IQ nem áudio. Controlar outro nó exige um emparelhamento único; a transmissão e as teclas de voz nunca podem ser acedidas.
+Join the swarm...	Entrar no enxame...
+This is exactly what will be announced every 5 seconds:	Isto é exatamente o que será anunciado a cada 5 segundos:
+Switch on	Ligar
+Leave the swarm	Sair do enxame
+%d network(s), %llu seen, %llu ignored, control port %d, %llu requests served	%d rede(s), %llu vistas, %llu ignoradas, porta de controlo %d, %llu pedidos atendidos
+No other nodes seen yet.	Ainda não foram vistos outros nós.
+Range (MHz)	Faixa (MHz)
+Paired	Emparelhado
+Sync memories	Sincronizar memórias
+Pair...	Emparelhar...
+MHz for Tune	MHz para Sintonizar
+Type the pairing code that node shows (32 letters and digits):	Escreva o código de emparelhamento que esse nó mostra (32 letras e algarismos):
+Pair	Emparelhar
+Let another node control this one	Deixar outro nó controlar este
+Show a pairing code (2 minutes)	Mostrar um código de emparelhamento (2 minutos)
+Type it on the other node (Pair...). Anyone who sees it can pair, so keep it private. It works once.	Escreva-o no outro nó (Emparelhar...). Quem o vir pode emparelhar, por isso mantenha-o em privado. Funciona uma única vez.
+Cancel pairing	Cancelar emparelhamento
+Revoke	Revogar
+Coordinated scan	Varredura coordenada
+Scan with the paired nodes	Varrer com os nós emparelhados
+%zu part(s) of the range were not covered.	%zu parte(s) da faixa não foram cobertas.
+Pooled results	Resultados combinados
+%zu messages, %zu tracks (from this node and the paired ones; the same message heard twice is one row)	%zu mensagens, %zu trilhas (deste nó e dos emparelhados; a mesma mensagem ouvida duas vezes fica numa linha)
+Heard by	Ouvido por
+Record on decode...	Gravar ao descodificar...
+Save the samples around any decode that matches a rule you set	Guardar as amostras em volta de qualquer descodificação que corresponda a uma regra definida por si
+Freeze the picture; the service keeps filling the buffer. Play resumes from here (Space)	Congelar a imagem; o serviço continua a encher o buffer. A reprodução retoma daqui (Espaço)
+How far behind live the picture is. Drag to go back (up to %s) or forward.	Quanto a imagem está atrás do ao vivo. Arraste para voltar (até %s) ou avançar.
+Jump to live##tvlive	Ir para o ao vivo##tvlive
+Memory for the live buffer (filled %.0f MB). When it is full the oldest part is dropped.	Memória para o buffer ao vivo (preenchida %.0f MB). Quando estiver cheia, a parte mais antiga é descartada.
+Stops the recording (R)	Para a gravação (R)
+dropped %llu	descartados %llu
+The disk was too slow: some packets are missing from the recording.	O disco estava lento demais: faltam alguns pacotes na gravação.
+    Record##tvrec	    Gravar##tvrec
+Stop the recording after this many minutes (0 = no limit)	Parar a gravação após este número de minutos (0 = sem limite)
+Stop the recording at this clock time (the next time it shows it)	Parar a gravação a esta hora do relógio (na próxima vez que a mostrar)
+Previous page	Página anterior
+Next page	Próxima página
+Freeze the page (it keeps updating in the background)	Congelar a página (continua a atualizar em segundo plano)
+reveal	revelar
+Show concealed text (quiz answers)	Mostrar texto oculto (respostas de quiz)
+type a page number	escreva um número de página
+%zu pages received, %llu packets	%zu páginas recebidas, %llu pacotes
+page %d has not been received yet (pages repeat every few seconds)	a página %d ainda não foi recebida (as páginas repetem-se a cada poucos segundos)
+Previous sub-page	Subpágina anterior
+subpage %d/%d	subpágina %d/%d
+Next sub-page	Próxima subpágina
+newest	mais recente
+no channels yet - run a scan (Scan tab)	ainda não há canais - faça uma varredura (separador Varredura)
+Save the current frequency as a favourite channel	Guardar a frequência atual como canal favorito
+name for %.3f MHz	nome para %.3f MHz
+Forget this channel	Esquecer este canal
+PLP	PLP
+automatic (first data PLP)	automático (primeiro PLP de dados)
+This multiplex carries several physical layer pipes. The receiver decodes one at a time.	Este multiplex transporta vários pipes da camada física. O receptor descodifica um de cada vez.
+T2 layer	Camada T2
+This signal carries T2-Base and T2-Lite frames. The receiver follows one of them.	Este sinal transporta quadros T2-Base e T2-Lite. O receptor segue um deles.
+this stream	este fluxo
+Pick a service in the list on the right to start playback.	Escolha um serviço na lista à direita para iniciar a reprodução.
+Stop##tvplay	Parar##tvplay
+Play##tvplay	Reproduzir##tvplay
+Volume##tvvol	Volume##tvvol
+Mute##tvmute	Silenciar##tvmute
+Pop out##tvpop	Destacar##tvpop
+Show the video in a window of its own (double-click it for full screen, Esc to leave)	Mostrar o vídeo numa janela própria (clique duas vezes para ecrã inteiro, Esc para sair)
+On top##tvtop	Sempre no topo##tvtop
+Keep the pop-out video window above other windows	Manter a janela de vídeo destacada acima das outras janelas
+Full screen##tvfull	Ecrã inteiro##tvfull
+Video fills the screen (press F or Esc to leave)	O vídeo preenche o ecrã (prima F ou Esc para sair)
+Deinterlace##tvdeint	Desentrelaçar##tvdeint
+Removes the comb lines of an interlaced picture (576i, 1080i); a progressive picture is shown as it is	Remove as linhas de pente de uma imagem entrelaçada (576i, 1080i); uma imagem progressiva é mostrada como está
+Picture shape: Fit keeps the shape, Stretch widens a 4:3 picture to 16:9, Zoom fills the window and crops the edges, Fill stretches to the window	Formato da imagem: Ajustar mantém a forma, Esticar alarga uma imagem 4:3 para 16:9, Zoom preenche a janela e corta as bordas, Preencher estica para a janela
+Audio##tvaudio	Áudio##tvaudio
+no programme information is broadcast for this service	não há informação de programação transmitida para este serviço
+Msym/s	Msím/s
+stopped - showing saved results	parado - a mostrar os resultados guardados
+Clear list	Limpar lista
+Empties the service list. It fills again from the multiplex being received. The Scan tab's results are not touched.	Esvazia a lista de serviços. Volta a encher a partir do multiplex que está a ser recebido. Os resultados do separador Varredura não são alterados.
+Hide scrambled services	Ocultar serviços codificados
+Set logo (PNG)...	Definir logótipo (PNG)...
+Remove logo	Remover logótipo
+CA: %04X (ECM PID %d)	CA: %04X (ECM PID %d)
+Update: OUI %06X, v%d	Atualização: OUI %06X, v%d
+click a service to play it	clique num serviço para o reproduzir
+smooth picture gaps	suavizar falhas da imagem
+hardware video decoding	descodificação de vídeo por hardware
+This service's sound is AC-4 (Dolby). OnAir needs an optional FFmpeg with an AC-4 decoder to play it.	O som deste serviço é AC-4 (Dolby). O OnAir precisa de um FFmpeg opcional com descodificador AC-4 para o reproduzir.
+Stop saving	Parar de guardar
+%.1f kB written	%.1f kB escritos
+Save stream	Guardar fluxo
+Write the raw audio stream of this service (DRA, else MPEG audio) to a file you can play with FFmpeg (see the README).	Escreve o fluxo de áudio bruto deste serviço (DRA, senão áudio MPEG) num ficheiro que pode reproduzir com o FFmpeg (veja o README).
+audio only	só áudio
+This is a small preview. For the big picture, open the TV tab (the pop-out window and full screen are there too).	Esta é uma pré-visualização pequena. Para a imagem completa, abra o separador TV (a janela destacada e o ecrã inteiro também estão lá).
+udp	udp
+Dolby Atmos (E-AC-3 JOC)	Dolby Atmos (E-AC-3 JOC)
+Dolby Digital Plus (E-AC-3)	Dolby Digital Plus (E-AC-3)
+Dolby Digital (AC-3)	Dolby Digital (AC-3)
+bed	base
+bitstream to the receiver (experimental)	fluxo de bits para o receptor (experimental)
+7.1 to the speakers	7.1 para as colunas
+5.1 to the speakers	5.1 para as colunas
+stereo, Dolby Surround matrix	estéreo, matriz Dolby Surround
+stereo downmix	mixagem estéreo
+Dolby Atmos: OnAir plays the channel bed; the objects need Dolby's renderer. A receiver or soundbar renders them: Settings > Audio > Pass Dolby audio through.	Dolby Atmos: o OnAir reproduz a base do canal; os objetos precisam do renderizador da Dolby. Um receptor ou barra de som os renderiza: Definições > Áudio > Passar áudio Dolby sem alteração.
+Recording from the ATSC 3.0 guide is not supported yet: record the channel from the player while it plays.	A gravação a partir do guia ATSC 3.0 ainda não é suportada: grave o canal a partir do reprodutor enquanto ele toca.
+Schedule	Agendar
+min	min
+Open TS file...##tvopents	Abrir ficheiro TS...##tvopents
+Plays a transport stream (.ts) from disk in the player, T2-MI recordings too.	Reproduz um fluxo de transporte (.ts) do disco no reprodutor, incluindo gravações T2-MI.
+Choose a signal first.	Escolha primeiro um sinal.
+Radio filter	Filtro do rádio
+The radio's analogue filter in front of its transmit converter. Automatic follows the sample rate (about 95 percent of it; the HackRF picks its own nearest width). A width is sent to the driver as typed; the driver takes its nearest.	O filtro analógico do rádio, antes do conversor de transmissão. Automático segue a taxa de amostragem (cerca de 95 por cento dela; o HackRF escolhe a largura mais próxima). Uma largura é enviada ao driver como escrita; o driver usa a mais próxima.
+Automatic##txbw	Automático##txbw
+Gain stages	Estágios de ganho
+SoapySDR radios (LimeSDR, bladeRF, USRP, XTRX, ...): set a transmit gain stage by its driver name after the overall gain, for example PAD=40, IAMP=0. Each is clamped only to the range the driver reports for it; a name the driver does not list is sent anyway and the log says so. Empty: the overall gain only.	Rádios SoapySDR (LimeSDR, bladeRF, USRP, XTRX, ...): defina um estágio de ganho de transmissão pelo nome do driver após o ganho geral, por exemplo PAD=40, IAMP=0. Cada um é limitado apenas à faixa que o driver informa para ele; um nome que o driver não lista é enviado mesmo assim e o registo avisa. Vazio: só o ganho geral.
+Write the stages as name=number, separated by commas. Until then the overall gain alone is used.	Escreva os estágios como nome=número, separados por vírgulas. Até lá usa-se só o ganho geral.
+Start at (UTC)	Iniciar às (UTC)
+HH:MM or HH:MM:SS in UTC: Start waits until then (the next such time). Empty: Start sends at once.	HH:MM ou HH:MM:SS em UTC: Iniciar aguarda até essa hora (a próxima vez). Vazio: Iniciar envia de imediato.
+Not a time: write HH:MM or HH:MM:SS (UTC). Until then Start sends at once.	Não é uma hora: escreva HH:MM ou HH:MM:SS (UTC). Até lá Iniciar envia de imediato.
+Repeat every	Repetir a cada
+After a transmission has ended by itself (one pass, the timeout timer, a finite message) it is sent again this many seconds after the last start. 0: once.	Depois de uma transmissão terminar sozinha (uma passagem, o temporizador de tempo limite, uma mensagem finita) é enviada de novo este número de segundos após o último início. 0: uma vez.
+Times in all	Vezes no total
+How many transmissions the schedule makes, the first included. 0: until Stop is pressed.	Quantas transmissões o agendamento faz, incluindo a primeira. 0: até premer Parar.
+A repeat needs an end: turn off Repeat until stopped, or set the timeout timer.	Uma repetição precisa de um fim: desligue Repetir até parar, ou defina o temporizador de tempo limite.
+Scheduled: next start %s (%d sent so far)	Agendado: próximo início %s (%d enviadas até agora)
+Cancel the schedule	Cancelar o agendamento
+The scheduled transmission could not start: the radio is not free. The schedule is cancelled.	A transmissão agendada não pôde começar: o rádio não está livre. O agendamento foi cancelado.
+The calibration belongs to a radio: choose the transmit radio first.	A calibração pertence a um rádio: escolha primeiro o rádio de transmissão.
+Saved for %s. Applied to every transmission on this radio.	Guardado para %s. Aplicado a todas as transmissões deste rádio.
+Frequency correction	Correção de frequência
+The transmitter's clock error in parts per million, positive when it runs fast (the signal then goes out above the frequency asked for). Measure it with a known receiver or a frequency counter.	O erro de relógio do transmissor em partes por milhão, positivo quando ele corre depressa (o sinal sai então acima da frequência pedida). Meça-o com um receptor conhecido ou um contador de frequência.
+Use the receiver's %.2f ppm	Usar os %.2f ppm do receptor
+The receiver's correction of this same radio (its crystal is shared by both directions). Only offered when the receiver uses this radio and has a correction.	A correção do receptor deste mesmo rádio (o cristal é partilhado pelas duas direções). Só é oferecida quando o receptor usa este rádio e tem uma correção.
+A fixed number of hertz added to what the radio is told, for a radio or converter that radiates a set amount off.	Um número fixo de hertz somado ao que é dito ao rádio, para um rádio ou conversor que irradia um valor fixo deslocado.
+I/Q gain balance	Equilíbrio de ganho I/Q
+Evens out the I and Q paths of the radio's mixer. Adjust for the smallest mirror image of a test tone (it shows on the other side of the centre).	Equilibra os caminhos I e Q do misturador do rádio. Ajuste para a menor imagem espelhada de um tom de teste (aparece do outro lado do centro).
+I/Q phase balance	Equilíbrio de fase I/Q
+Corrects the phase between I and Q. Adjust with the gain balance for the smallest mirror image.	Corrige a fase entre I e Q. Ajuste junto com o equilíbrio de ganho para a menor imagem espelhada.
+Carrier leak I	Fuga de portadora I
+A small DC added to I. With Q, cancels the carrier the radio leaks at its centre: adjust for the smallest spike at the centre frequency.	Um pequeno DC somado a I. Com Q, cancela a portadora que o rádio deixa escapar no centro: ajuste para o menor pico na frequência central.
+Carrier leak Q	Fuga de portadora Q
+A small DC added to Q (see Carrier leak I).	Um pequeno DC somado a Q (veja Fuga de portadora I).
+Tip: use Carrier tune and a receiver (or the preview of a test) to watch the mirror image and the centre while you adjust.	Dica: use Sintonizar portadora e um receptor (ou a pré-visualização de um teste) para acompanhar a imagem espelhada e o centro enquanto ajusta.
+Output power at the gain settings (measured with Carrier tune)	Potência de saída nas definições de ganho (medida com Sintonizar portadora)
+Send Carrier tune (a full-scale carrier) into a power meter or a calibrated receiver and write down what it reads at a few gain settings. OnAir then shows the predicted output power of every signal (moved by its own level) and can set the level for a power you type. It never limits the power.	Envie Sintonizar portadora (uma portadora em escala total) para um medidor de potência ou um receptor calibrado e anote o que ele mostra em algumas definições de ganho. O OnAir então mostra a potência de saída prevista de cada sinal (ajustada pelo seu próprio nível) e pode definir o nível para uma potência que escrever. Nunca limita a potência.
+amp	amp
+remove	remover
+Add the current level	Adicionar o nível atual
+Adds a row at the present output level; type what the meter reads next to it.	Adiciona uma linha com o nível de saída atual; escreva ao lado o que o medidor mostrar.
+Clear the calibration	Limpar a calibração
+Forgets this radio's correction and power table.	Esquece a correção e a tabela de potência deste rádio.
+a full-scale carrier at this level: about %.1f dBm (%.2f W), from this radio's power table	uma portadora em escala total neste nível: cerca de %.1f dBm (%.2f W), pela tabela de potência deste rádio
+a full-scale carrier at this level: about %.1f dBm (%.3g mW), from this radio's power table	uma portadora em escala total neste nível: cerca de %.1f dBm (%.3g mW), pela tabela de potência deste rádio
+Set the level for this power	Definir o nível para esta potência
+%.1f dB is outside this radio's gain scale (%.1f to %.1f dB); the radio will hold it at its own limit.	%.1f dB está fora da escala de ganho deste rádio (%.1f a %.1f dB); o rádio o manterá no seu próprio limite.
+Works out the gain from the measured table. It is a prediction: check it with a meter.	Calcula o ganho pela tabela medida. É uma previsão: confirme-a com um medidor.
+Disarmed: nothing was sent within two minutes of arming.	Desarmado: nada foi enviado nos dois minutos após o armamento.
+until the message is sent	até a mensagem ser enviada
+until stopped	até parar
+ends in 	termina em 
+ARMED	ARMADO
+Writing IQ file	A escrever ficheiro IQ
+ON AIR: carrier	NO AR: portadora
+ON AIR	NO AR
+disarms in %d s	desarma em %d s
+ARM	ARMAR
+Choose a radio below, or send to a dummy load (test, no RF) or an IQ file.	Escolha um rádio abaixo, ou envie para uma carga fictícia (teste, sem RF) ou para um ficheiro IQ.
+Step 1: arming makes TRANSMIT live. Nothing is sent yet. It disarms itself after two minutes, and on Stop, Space or Esc.	Passo 1: armar torna a TRANSMISSÃO ativa. Ainda nada é enviado. Desarma-se sozinho após dois minutos, e ao parar, com Espaço ou Esc.
+WRITE THE IQ FILE	ESCREVER O FICHEIRO IQ
+RUN THE TEST (no RF)	EXECUTAR O TESTE (sem RF)
+TRANSMIT ON SCHEDULE	TRANSMITIR NO AGENDAMENTO
+TRANSMIT	TRANSMITIR
+Step 2: the signal goes out now (or at the scheduled time).	Passo 2: o sinal sai agora (ou à hora agendada).
+Makes the signal without a radio: the preview, the meters and the log show what would go out.	Gera o sinal sem rádio: a pré-visualização, os medidores e o registo mostram o que sairia.
+Stops the transmission, a carrier, a pending start and the schedule, and disarms. Space and Esc do the same.	Para a transmissão, uma portadora, um início pendente e o agendamento, e desarma. Espaço e Esc fazem o mesmo.
+Once armed, the signal goes out only while you hold the button down.	Depois de armado, o sinal sai só enquanto mantiver o botão premido.
+Space or Esc = STOP	Espaço ou Esc = PARAR
+Arm the transmitter (press again to transmit)	Armar o transmissor (prima de novo para transmitir)
+Transmit##txpop	Transmitir##txpop
+empty: the mode's demo content	vazio: o conteúdo de demonstração do modo
+Nothing to type: this generator sends its built-in test signal.	Nada a escrever: este gerador envia o seu sinal de teste incorporado.
+One click: every setting below back to its default (the filter and the gain stages to automatic, no schedule). The radio's calibration is kept.	Um clique: todas as definições abaixo voltam ao padrão (o filtro e os estágios de ganho para automático, sem agendamento). A calibração do rádio é mantida.
+radio is told %.6f MHz	ao rádio é dito %.6f MHz
+Your node	O seu nó
+Long name	Nome longo
+Short name (4)	Nome curto (4)
+Node ID	ID do nó
+Like !1a2b3c4d (8 hex digits). Empty: a stable number is made from your callsign, or the long name.	Como !1a2b3c4d (8 dígitos hexadecimais). Vazio: é criado um número estável a partir do seu indicativo, ou do nome longo.
+Callsign (ham)	Indicativo (rádio amador)
+Callsign in the message	Indicativo na mensagem
+Puts "CALLSIGN: " in front of the text, so every message identifies you.	Coloca "CALLSIGN: " antes do texto, para que cada mensagem o identifique.
+Send my node info first	Enviar primeiro as informações do meu nó
+Other nodes learn your names from the node info packet, which goes out just before the text.	Os outros nós conhecem os seus nomes pelo pacote de informações do nó, que sai logo antes do texto.
+Preset	Predefinição
+The modem preset: LongFast, LongSlow, MediumFast, ShortFast, ... (the receiver must use the same).	A predefinição do modem: LongFast, LongSlow, MediumFast, ShortFast, ... (o receptor tem de usar a mesma).
+Channel name	Nome do canal
+PSK	PSK
+default (the public key), none, or the key as base64 / 32 or 64 hex digits.	predefinida (a chave pública), nenhuma, ou a chave em base64 / 32 ou 64 dígitos hexadecimais.
+Hop limit	Limite de saltos
+Sending as node	Enviar como nó
+DTMF keypad (EchoLink, IRLP, repeater commands)	Teclado DTMF (comandos de EchoLink, IRLP, repetidor)
+Press START TRANSMITTING first: the keys go out while you transmit.	Prima primeiro INICIAR TRANSMISSÃO: as teclas saem enquanto transmite.
+Key sequence	Sequência de teclas
+Send keys	Enviar teclas
+Waiting:	A aguardar:
+EchoLink: a node number connects, # disconnects, 08 reads the status (the node's own commands apply).	EchoLink: um número de nó liga, # desliga, 08 lê o estado (aplicam-se os comandos do próprio nó).
+Advanced: DTMF timing and level	Avançado: temporização e nível DTMF
+Tone length (ms)	Duração do tom (ms)
+Gap between keys (ms)	Intervalo entre teclas (ms)
+Level of each tone (%)	Nível de cada tom (%)
+Twist: high tone above low (dB)	Twist: tom agudo acima do grave (dB)
+Sync to the repeater's time slots (listen first)	Sincronizar com os intervalos de tempo do repetidor (ouvir primeiro)
+Repeater timing heard %.1f s ago (%d bursts, %.2f ms): transmits in inbound slot %d%s	Temporização do repetidor ouvida há %.1f s (%d rajadas, %.2f ms): transmite no intervalo de entrada %d%s
+, which the repeater reports busy	, que o repetidor indica como ocupado
+Repeater not heard in the last 10 s: open the DMR receiver on the repeater's output first, or the call starts at once (wakes the repeater).	Repetidor não ouvido nos últimos 10 s: abra primeiro o receptor DMR na saída do repetidor, senão a chamada começa de imediato (acorda o repetidor).
+Advanced: DMR slot timing	Avançado: temporização de intervalos DMR
+Aligned channel timing (the repeater pairs inbound slot 2 with outbound slot 1)	Temporização de canal alinhada (o repetidor associa o intervalo de entrada 2 ao de saída 1)
+Radio latency to the air (ms)	Latência do rádio até ao ar (ms)
+The receive and transmit buffering of the radio, from the moment OnAir hands over the samples to the air. Adjust until the repeater takes the call.	A memorização de receção e transmissão do rádio, desde o momento em que o OnAir entrega as amostras ao ar. Ajuste até o repetidor aceitar a chamada.
+Browse…##audio	Procurar…##audio
+Advanced: font for other scripts	Avançado: tipo de letra para outros alfabetos
+Which characters	Quais caracteres
+Browse…##hellfont	Procurar…##hellfont
+Use this font	Usar este tipo de letra
+Built-in glyphs only	Só os glifos incorporados
+Font:	Tipo de letra:
+Video generator:	Gerador de vídeo:
+Uses the stream of a generator of Tools > Digital video generator whose output is "Transmitter" (* = it is sending now). Start it there; click again to clear.	Usa o fluxo de um gerador de Ferramentas > Gerador de vídeo digital cuja saída é "Transmissor" (* = está a enviar agora). Inicie-o lá; clique de novo para limpar.
+Live UDP stream:	Fluxo UDP em direto:
+Clear##tvudp	Limpar##tvudp
+Listen on udp://@:1234##tvudp	Escutar em udp://@:1234##tvudp
+Send an MPEG-TS stream here from OBS, ffmpeg or another program, for example ffmpeg ... -f mpegts udp://127.0.0.1:1234. Type the address in the video file field to change the port or to join a multicast group (udp://239.1.1.1:1234); RTP works too. When nothing arrives the transmitter sends null packets, when too much arrives the oldest packets are dropped.	Envie aqui um fluxo MPEG-TS a partir do OBS, do ffmpeg ou de outro programa, por exemplo ffmpeg ... -f mpegts udp://127.0.0.1:1234. Escreva o endereço no campo do ficheiro de vídeo para mudar a porta ou entrar num grupo multicast (udp://239.1.1.1:1234); RTP também funciona. Quando não chega nada, o transmissor envia pacotes nulos; quando chega demais, os pacotes mais antigos são descartados.
+Listening on %s: %llu packets in, %llu queued, %llu null packets inserted, %llu dropped, %llu re-syncs	A escutar em %s: %llu pacotes entrados, %llu em fila, %llu pacotes nulos inseridos, %llu descartados, %llu resincronizações
+Send the microphone or a file with the modulation above, instead of the test signal	Enviar o microfone ou um ficheiro com a modulação acima, em vez do sinal de teste
+Multiplex	Multiplex
+Network name	Nome da rede
+Provider	Fornecedor
+First service ID	ID do primeiro serviço
+Each service is its own programme (own video and audio PIDs in the PAT / PMT / SDT). The whole-mux MPEG-TS above, if set, replaces this.	Cada serviço é o seu próprio programa (PIDs de vídeo e áudio próprios no PAT / PMT / SDT). O MPEG-TS do multiplex inteiro acima, se definido, substitui isto.
+Video generator source	Fonte do gerador de vídeo
+Source "Video generator": the live stream of Tools > Digital video generator N (Output: Transmitter), e.g. the same picture in H.264 and in H.265. Then only the generator services are sent.	Fonte "Gerador de vídeo": o fluxo em direto de Ferramentas > Gerador de vídeo digital N (Saída: Transmissor), por exemplo a mesma imagem em H.264 e em H.265. Então só são enviados os serviços do gerador.
+Service name	Nome do serviço
+Test card	Cartão de teste
+Video file	Ficheiro de vídeo
+Camera / capture card	Câmara / placa de captura
+Video generator	Gerador de vídeo
+Programme source	Fonte do programa
+Generator	Gerador
+* = it is sending to the transmitter now. Start it in Tools > Digital video generator with Output "Transmitter" and the same number. An empty service name takes the generator's own. Its mux rate is its share of the channel.	* = está a enviar para o transmissor agora. Inicie-o em Ferramentas > Gerador de vídeo digital com Saída "Transmissor" e o mesmo número. Um nome de serviço vazio usa o do gerador. A sua taxa de multiplex é a sua parte do canal.
+Resolution	Resolução
+Video codec	Codec de vídeo
+This build has no encoder for it. Patented codecs are not shipped with OnAir; a system FFmpeg that has one is used.	Esta versão não tem codificador para ele. Os codecs patenteados não vêm com o OnAir; usa-se um FFmpeg do sistema que o tenha.
+ATSC 1.0 receivers only play MPEG-2 video	Os receptores ATSC 1.0 só reproduzem vídeo MPEG-2
+Video bit rate	Taxa de bits do vídeo
+Default (1200 kbit/s)	Padrão (1200 kbit/s)
+Auto (share of the channel)	Automático (parte do canal)
+Audio bit rate (kbit/s)	Taxa de bits do áudio (kbit/s)
+0 = default (128)	0 = padrão (128)
+The sound is MP2; ATSC receivers may expect AC-3.	O som é MP2; os receptores ATSC podem esperar AC-3.
+Camera	Câmara
+Default camera	Câmara predefinida
+Test card / bars / ramp	Cartão de teste / barras / rampa
+Picture source	Fonte da imagem
+Browse…##atvvid	Procurar…##atvvid
+The camera starts only when you press TRANSMIT.	A câmara só arranca quando premir TRANSMITIR.
+Sound of the video generator	Som do gerador de vídeo
+Sound carrier	Portadora de som
+The sound the video generator encodes (its Sound setting), live.	O som que o gerador de vídeo codifica (a sua definição de Som), em direto.
+On the air: changes to the name, text and PI are sent with the next RDS group.	No ar: as alterações ao nome, texto e PI são enviadas com o próximo grupo RDS.
+Live RDS control (programme type, flags, clock, network commands)	Controlo RDS em direto (tipo de programa, sinalizadores, relógio, comandos de rede)
+Programme type (PTY)	Tipo de programa (PTY)
+Traffic programme (TP)	Programa de trânsito (TP)
+Traffic announcement (TA)	Anúncio de trânsito (TA)
+Send the clock time	Enviar a hora do relógio
+Command port (UDP and TCP)	Porta de comandos (UDP e TCP)
+Token (optional on this computer)	Token (opcional neste computador)
+Listen for RDS commands (PS=NAME, RT=text, PI=4A21 ...)	Escutar comandos RDS (PS=NOME, RT=texto, PI=4A21 ...)
+This computer only. For other computers use the headless server or the remote API (it has the token).	Só este computador. Para outros computadores use o servidor sem interface ou a API remota (que tem o token).
+Radio text from a file (first line, for a now-playing script)	Texto do rádio a partir de um ficheiro (primeira linha, para um script de "a tocar agora")
+Named services	Serviços com nome
+The audio is the built-in tones / melody: this encoder does not take a playlist.	O áudio são os tons / melodia incorporados: este codificador não aceita uma lista de reprodução.
+Send the microphone or a file with the generator's modulation, instead of the test signal	Enviar o microfone ou um ficheiro com a modulação do gerador, em vez do sinal de teste
+Your DMR ID and callsign go on the air. Voice bits are a test pattern (OnAir cannot encode AMBE+2). Not tested on air against a real repeater.	O seu ID DMR e indicativo vão para o ar. Os bits de voz são um padrão de teste (o OnAir não consegue codificar AMBE+2). Não testado no ar com um repetidor real.
+The Winlink screen fills this transmission with its session's frames. From here: one test frame.	O ecrã Winlink preenche esta transmissão com os quadros da sua sessão. Daqui: um quadro de teste.
+ATSC 3.0 sends its own ROUTE / fMP4 test programme: there is no file or name to set.	O ATSC 3.0 envia o seu próprio programa de teste ROUTE / fMP4: não há ficheiro nem nome para definir.
+This generator sends its built-in demo programme: there is nothing to type.	Este gerador envia o seu programa de demonstração incorporado: não há nada a escrever.
+TETRA sends the downlink test pattern: there is nothing to type.	O TETRA envia o padrão de teste da ligação descendente: não há nada a escrever.
+The weather fax sends its test chart (a custom image is not wired).	O fax meteorológico envia a sua carta de teste (uma imagem personalizada não está ligada).
+No callsign: the demo LoRa APRS stations are sent (EU settings).	Sem indicativo: são enviadas as estações LoRa APRS de demonstração (definições da UE).
+Sent	Enviado
+preamble	preâmbulo
+sync word	palavra de sincronização
+Tune to	Sintonizar em
+The frequency of the chosen LoRa APRS preset; the transmitter is on another one.	A frequência da predefinição LoRa APRS escolhida; o transmissor está noutra.
+Output power	Potência de saída
