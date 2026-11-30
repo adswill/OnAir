@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
 // NXDN receiver (see nxdn_rx.h).
+#include "dect2/common/payload_hex.h"
 #include "dect2/nxdn/nxdn_rx.h"
 #include "dect2/dsp/up6.h"
 #include "dect2/dsp/cic3.h"
@@ -280,7 +281,7 @@ struct NxdnReceiver::Impl {
     uint8_t sf[4][18]; bool sfOk[4] = {};
     int sfRan = -1;
     // short data being received
-    bool sdOn = false; int sdSrc = -1, sdDst = -1, sdType = 4, sdBlocks = 0; std::string sdText; double sdStart = 0; int64_t sdWall = 0; int sdBaud = 0;
+    bool sdOn = false; int sdSrc = -1, sdDst = -1, sdType = 4, sdBlocks = 0; std::string sdText; std::vector<int> sdRaw; bool sdBinary = false; double sdStart = 0; int64_t sdWall = 0; int sdBaud = 0;
     double statLast = -10; int statKey = -1;
     uint32_t callBer = 0, callBits = 0;
     std::unique_ptr<NxdnAmbe> ambe;
@@ -460,7 +461,7 @@ struct NxdnReceiver::Impl {
         sdOn = false;
         NxdnCall n;
         n.wallTime = sdWall; n.startSec = sdStart; n.durSec = sigSec() - sdStart; n.kind = 2; n.src = sdSrc; n.dst = sdDst; n.callType = sdType;
-        n.text = sdText; n.baud = sdBaud; n.ran = tel.ran; n.endSeen = true;
+        n.text = sdText; n.baud = sdBaud; n.ran = tel.ran; n.endSeen = true; n.hex = dect2::payloadHex(sdRaw); n.binary = sdBinary;
         pushLog(n);
         event("short data " + nxdnId(sdSrc) + " -> " + nxdnId(sdDst) + ": " + sdText);
     }
@@ -503,12 +504,13 @@ struct NxdnReceiver::Impl {
             const NxdnCall& n = tel.now;
             if (n.active && (n.src == m.src || n.src < 0) && (n.dst == m.dst || n.dst < 0)) {   // the call goes on (or its ids arrive)
                 const bool cipherChanged = tel.now.cipher != m.cipher || tel.now.keyId != m.keyId;
-                tel.now.src = m.src; tel.now.dst = m.dst; tel.now.callType = m.callType; tel.now.cipher = m.cipher; tel.now.keyId = m.keyId; tel.now.ran = ran;
+                tel.now.src = m.src; tel.now.dst = m.dst; tel.now.callType = m.callType; tel.now.cipher = m.cipher; tel.now.keyId = m.keyId; tel.now.ran = ran; tel.now.emergency = (m.option & 0x80) != 0;
                 if (cipherChanged) applyKey();
                 return;
             }
             startCall(m.src, m.dst, m.callType, m.cipher, m.keyId, ran, c.baud, fromSacch);
-            snprintf(b, sizeof b, "VCALL %s %d -> %d%s%s", nxdn::callTypeName(m.callType), m.src, m.dst, m.cipher ? ", encrypted" : "", fromSacch ? " (joined late)" : "");
+            tel.now.emergency = (m.option & 0x80) != 0;
+            snprintf(b, sizeof b, "VCALL %s %d -> %d%s%s%s", nxdn::callTypeName(m.callType), m.src, m.dst, m.cipher ? ", encrypted" : "", fromSacch ? " (joined late)" : "", tel.now.emergency ? ", emergency" : "");
             event(b);
             break;
         }
@@ -536,12 +538,17 @@ struct NxdnReceiver::Impl {
         }
         case nxdn::kSdHeader:
             endData();
-            sdOn = true; sdSrc = m.src; sdDst = m.dst; sdType = m.callType; sdBlocks = m.blocks; sdText.clear(); sdStart = sigSec(); sdWall = (int64_t)time(nullptr); sdBaud = c.baud;
+            sdOn = true; sdSrc = m.src; sdDst = m.dst; sdType = m.callType; sdBlocks = m.blocks; sdText.clear(); sdRaw.clear(); sdBinary = false; sdStart = sigSec(); sdWall = (int64_t)time(nullptr); sdBaud = c.baud;
             break;
         case nxdn::kSdData:
             if (sdOn && m.block * 8 >= (int)sdText.size()) {
                 if ((int)sdText.size() < m.block * 8) sdText.append((size_t)(m.block * 8) - sdText.size(), '?');   // a lost block
                 sdText += m.text;
+                if (sdRaw.size() < (size_t)m.block * 8 + 8) sdRaw.resize((size_t)m.block * 8 + 8, -1);
+                for (int i = 0; i < 8; i++) {   // the payload bytes as sent, zeros included (body: type, block, then the bytes)
+                    const int v = 2 + i < (int)m.body.size() ? (uint8_t)m.body[(size_t)(2 + i)] : -1;
+                    sdRaw[(size_t)m.block * 8 + i] = v; sdBinary = sdBinary || dect2::payloadBinary(v);
+                }
                 if (m.block + 1 >= sdBlocks) endData();
             }
             break;

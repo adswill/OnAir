@@ -29,6 +29,9 @@ struct NxdnCall {
     uint32_t voiceFrames = 0;
     bool voice = false;          // AMBE+2 decoded to sound
     std::string text;            // status: "status N"; short data: the text
+    bool emergency = false;      // VCALL option bit 7: flagged as an emergency
+    bool binary = false;         // short data: a payload byte is neither printable nor zero (the hex is shown)
+    std::string hex;             // short data: the payload bytes as hex, "--" for a lost block's byte
     float berPct = 0;
 };
 

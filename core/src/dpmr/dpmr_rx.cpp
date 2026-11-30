@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
 // dPMR receiver (see dpmr_rx.h).
+#include "dect2/common/payload_hex.h"
 #include "dect2/dpmr/dpmr_rx.h"
 #include "dect2/dsp/up6.h"
 #include "dect2/dsp/cic3.h"
@@ -300,7 +301,7 @@ struct DpmrReceiver::Impl {
     double berErr = 0, berBits = 0, snrAvg = 0;
     uint32_t callBer = 0, callBits = 0;
     int idHalves[4] = {-1, -1, -1, -1};
-    bool sdOn = false; DpmrCall sd; int sdBlocks = 0;
+    bool sdOn = false; DpmrCall sd; int sdBlocks = 0; std::vector<int> sdRaw; bool sdBinary = false;
     std::unique_ptr<NxdnAmbe> ambe;
     std::vector<float> aud8, pcmOut;
     Up6 up;   // 8 -> 48 kHz (dsp/up6.h)
@@ -413,7 +414,7 @@ struct DpmrReceiver::Impl {
         if (h.type != dpmr::kHdrComm) return;
         if (h.commMode == dpmr::kData1 || h.commMode == dpmr::kData2 || h.commMode == dpmr::kPacket) {
             endData();
-            sdOn = true; sd = fresh(h.commMode == dpmr::kPacket ? 3 : 2);
+            sdOn = true; sd = fresh(h.commMode == dpmr::kPacket ? 3 : 2); sdRaw.clear(); sdBinary = false;
             sd.src = h.own; sd.dst = h.called; sd.callType = h.callType; sd.commMode = h.commMode; sd.emergency = h.emergency;
             sdBlocks = h.extra;
             return;
@@ -446,7 +447,7 @@ struct DpmrReceiver::Impl {
         dpmr::Cch c;
         const int fixed = blockAt(s + 12 * kSps, 36, 6, info);
         const bool ok = fixed >= 0 && dpmr::cchParse(info, c);
-        if (ok) { tel.cchOk++; addBer(fixed, 72); fn = c.frame; tel.slowData = c.slowData; good(snr); }
+        if (ok) { tel.cchOk++; addBer(fixed, 72); fn = c.frame; tel.slowData = c.slowData; tel.cchVersion = c.version; good(snr); }
         else tel.cchBad++;
         if (fromSearch && !ok) { counts(); return false; }
         if (fromSearch) frameIdx = c.frame;   // late entry: the frame number places it in the superframe
@@ -460,6 +461,9 @@ struct DpmrReceiver::Impl {
                 if (sdOn && blk * 21 >= (int)sd.text.size()) {
                     if ((int)sd.text.size() < blk * 21) sd.text.append((size_t)(blk * 21) - sd.text.size(), '?');
                     sd.text += txt;
+                    if (sdRaw.size() < (size_t)blk * 21 + 21) sdRaw.resize((size_t)blk * 21 + 21, -1);
+                    uint8_t raw[21]; dpmr::dataBytes(info, raw);
+                    for (int i = 0; i < 21; i++) { sdRaw[(size_t)blk * 21 + i] = raw[i]; sdBinary = sdBinary || dect2::payloadBinary(raw[i]); }
                 }
             } else tel.dataBad++;
         } else if (mode >= 0) {
@@ -522,7 +526,7 @@ struct DpmrReceiver::Impl {
     void endData() {
         if (!sdOn) return;
         sdOn = false;
-        sd.durSec = sigSec() - sd.startSec; sd.endSeen = true;
+        sd.durSec = sigSec() - sd.startSec; sd.endSeen = true; sd.hex = dect2::payloadHex(sdRaw); sd.binary = sdBinary;
         pushLog(sd);
         event(std::string(sd.kind == 3 ? "packet data " : "short message ") + dpmrId(sd.src) + " -> " + dpmrId(sd.dst) + ": " + sd.text);
     }

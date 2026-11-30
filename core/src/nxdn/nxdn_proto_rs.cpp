@@ -63,6 +63,8 @@ bool parseMsg(const uint8_t* bits, int nBits, Msg& m) {
     m.type = c.type; m.callType = c.call_type; m.option = c.option; m.src = c.src; m.dst = c.dst; m.cipher = c.cipher; m.keyId = c.key_id;
     m.status = c.status; m.block = c.block; m.blocks = c.blocks; m.location = c.location; m.service = c.service; m.channel = c.channel;
     m.text.assign((const char*)c.text, c.text_len);
+    m.body.assign((size_t)(nBits + 7) / 8, '\0');
+    for (int i = 0; i < nBits; i++) if (bits[i] & 1) m.body[(size_t)i / 8] |= (char)(0x80 >> (i % 8));
     return ok;
 }
 

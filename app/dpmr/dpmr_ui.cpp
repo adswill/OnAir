@@ -128,7 +128,8 @@ void callsView(App& a) {
         ImGui::TableNextColumn(); ImGui::TextUnformatted(ccText(e.cc).c_str());
         ImGui::TableNextColumn();
         if (e.emergency) { ImGui::TextColored(pal::warnAmber(), "emergency"); ImGui::SameLine(); }
-        ImGui::TextUnformatted(e.kind == 0 ? (e.voice ? "voice played" : "") : e.text.c_str());
+        if (e.binary) { ImGui::PushFont(a.mono, 0); ImGui::TextUnformatted(e.hex.c_str()); ImGui::PopFont(); }
+        else ImGui::TextUnformatted(e.kind == 0 ? (e.voice ? "voice played" : "") : e.text.c_str());
         ImGui::TableNextColumn(); ImGui::Text("%.1f s", e.durSec);
         if (ImGui::IsItemHovered())
             ImGui::SetTooltip("%s%s%s, %.1f %% bit errors", e.endSeen ? "ended with the end frame" : "signal lost", e.lateEntry ? ", joined late" : "",
@@ -240,7 +241,7 @@ void receiver(App& a) {
     kvRow(a, "frame syncs", "FS1 %llu, FS2 %llu, FS3 %llu, FS4 %llu", (unsigned long long)t.fs1, (unsigned long long)t.fs2, (unsigned long long)t.fs3, (unsigned long long)t.fs4);
     kvRow(a, "bit errors", "%.2f %% (corrected by the Hamming code)", t.berPct);
     kvRow(a, "header", "%llu good, %llu failed", (unsigned long long)t.hdrOk, (unsigned long long)t.hdrBad);
-    kvRow(a, "CCH", "%llu good, %llu failed CRC, slow data 0x%05X", (unsigned long long)t.cchOk, (unsigned long long)t.cchBad, t.slowData);
+    kvRow(a, "CCH", "%llu good, %llu failed CRC, slow data 0x%05X, version %d", (unsigned long long)t.cchOk, (unsigned long long)t.cchBad, t.slowData, t.cchVersion);
     kvRow(a, "data blocks", "%llu good, %llu failed CRC", (unsigned long long)t.dataOk, (unsigned long long)t.dataBad);
     kvRow(a, "end frames", "%llu good, %llu failed", (unsigned long long)t.endOk, (unsigned long long)t.endBad);
     kvRow(a, "voice", "%llu frames, %llu decoded%s, %llu calls joined late", (unsigned long long)t.voiceFrames, (unsigned long long)t.voiceDecoded, t.ambe ? "" : " (mbelib not found: click ? for the file names and folders)",

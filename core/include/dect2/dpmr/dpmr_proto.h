@@ -73,6 +73,8 @@ bool endParse(const uint8_t info[48], End& e);
 // data block: block number, 21 characters, CRC-16; 192 bits
 void dataBits(int block, const std::string& text21, uint8_t info[192]);
 bool dataParse(const uint8_t info[192], int& block, std::string& text);
+// the 21 payload bytes as sent (zeros included): call after dataParse, which checks the CRC
+void dataBytes(const uint8_t info[192], uint8_t out[21]);
 
 const char* hdrTypeName(int t);
 const char* commModeName(int m);

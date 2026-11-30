@@ -189,6 +189,10 @@ bool dataParse(const uint8_t b[192], int& block, std::string& t) {
     for (int i = 0; i < 21; i++) { const char ch = (char)get(b, p, 8); if (ch) t += (ch >= 32 && ch < 127) ? ch : '.'; }
     return true;
 }
+void dataBytes(const uint8_t b[192], uint8_t out[21]) {
+    int p = 8;
+    for (int i = 0; i < 21; i++) out[i] = (uint8_t)get(b, p, 8);
+}
 
 const char* hdrTypeName(int t) {
     static const char* n[] = {"call", "connection request", "unconnect", "acknowledge", "system request", "status"};

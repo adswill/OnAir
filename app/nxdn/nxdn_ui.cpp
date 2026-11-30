@@ -122,7 +122,9 @@ void callsView(App& a) {
         ImGui::TableNextColumn(); ImGui::Text("%d", e.ran);
         ImGui::TableNextColumn();
         if (e.cipher) { ImGui::TextColored(pal::warnAmber(), "encrypted"); ImGui::SameLine(); }
-        ImGui::TextUnformatted(e.kind == 0 ? (e.voice ? "voice played" : "") : e.text.c_str());
+        if (e.emergency) { ImGui::TextColored(pal::warnAmber(), "emergency"); ImGui::SameLine(); }
+        if (e.binary) { ImGui::PushFont(a.mono, 0); ImGui::TextUnformatted(e.hex.c_str()); ImGui::PopFont(); }
+        else ImGui::TextUnformatted(e.kind == 0 ? (e.voice ? "voice played" : "") : e.text.c_str());
         ImGui::TableNextColumn(); ImGui::Text("%.1f s", e.durSec);
         if (ImGui::IsItemHovered())
             ImGui::SetTooltip("NXDN%d, %s%s, %.1f %% bit errors", e.baud == 4800 ? 96 : 48, e.endSeen ? "ended with TX_REL" : "signal lost", e.lateEntry ? ", joined late" : "", e.berPct);
