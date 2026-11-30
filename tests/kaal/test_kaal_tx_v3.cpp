@@ -13,6 +13,18 @@ using namespace dect2;
 using namespace dect2::kaal;
 #include "../common/test_util.h"
 
+// SNR of audio[j] against pcm[j + start] for j in [from, to)
+static double snrAt(const std::vector<int16_t>& pcm, const std::vector<int16_t>& audio, long start, long from, long to) {
+    double s = 0, e = 0;
+    for (long j = from; j < to; j++) {
+        const long i = j + start;
+        if (j < 0 || j >= (long)audio.size() || i < 0 || i >= (long)pcm.size()) continue;
+        const double r = pcm[(size_t)i], d = r - audio[(size_t)j];
+        s += r * r; e += d * d;
+    }
+    return e > 0 ? 10 * std::log10(s / e) : -99;
+}
+
 static std::vector<std::complex<float>> makeIq(int kb, const std::vector<int16_t>& x, size_t chunk, const char* call) {
     VoiceTx tx;
     tx.configure(kb >= 24 ? 96000 : 48000);   // 24 / 32 kbit/s: 16 ksym/s, the same stream at twice the speed; the receiver reads it as 48 kHz
@@ -46,18 +58,17 @@ int main() {
             for (size_t n; (n = rx.popAudio(b.data(), b.size())) > 0;) audio.insert(audio.end(), b.begin(), b.begin() + (std::ptrdiff_t)n);
         }
         const RxStats st = rx.stats();
-        // best-lag SNR against the input
-        double bestSnr = -99;
-        for (int lag = -700; lag <= 700; lag += 1) {
-            double s = 0, e = 0;
-            for (size_t i = 16000; i < 16000 + 16000 * 8 && i < pcm.size(); i++) {
-                const long j = (long)i + lag;
-                if (j < 0 || j >= (long)audio.size()) continue;
-                const double r = pcm[i], d = r - audio[(size_t)j];
-                s += r * r; e += d * d;
-            }
-            if (e > 0) bestSnr = std::max(bestSnr, 10 * std::log10(s / e));
+        // best-lag SNR against the input. After a lock only the tail of the replayed audio is played (the 4.9 post-lock cut), so the audio
+        // starts at an unknown input sample: a coarse search over the start, then the lag search around it
+        const long base = (long)pcm.size() - (long)audio.size();
+        long start = base;
+        double coarse = -99;
+        for (long c = base - 9000; c <= base + 1000; c++) {
+            const double v = snrAt(pcm, audio, c, 2000, 18000);
+            if (v > coarse) { coarse = v; start = c; }
         }
+        double bestSnr = -99;
+        for (long lag = -700; lag <= 700; lag++) bestSnr = std::max(bestSnr, snrAt(pcm, audio, start + lag, 2000, 18000));
         printf("  rx: words good %llu bad %llu, bitrate read %d, audio %zu samples, SNR vs input %.1f dB, sweep ID '%s'\n", (unsigned long long)st.framesGood,
                (unsigned long long)st.framesBad, st.bitrateKbps, audio.size(), bestSnr, st.idCall.c_str());
         CHECK(st.bitrateKbps == kb, "%d: bitrate read %d", kb, st.bitrateKbps);

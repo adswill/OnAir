@@ -41,7 +41,7 @@ int main() {
 
     const std::string app = readSource("app/app.h");
     need("app/app.h", app, "constexpr int kNumFamilies = ");
-    need("app/app.h", app, "constexpr int kNumGroups = 35;");
+    need("app/app.h", app, "constexpr int kNumGroups = 36;");   // 4.9: RADAR group added (KAAL is now group 34)
     absent("app/app.h", app, "kaalOpen");
 
     const std::string modeui = readSource("app/panels/modeui.cpp");
