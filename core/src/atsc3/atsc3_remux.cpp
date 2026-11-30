@@ -166,6 +166,7 @@ struct Atsc3Remux::Impl {
         std::deque<Chunk> chunks;
         size_t pos = 0;                 // read position in chunks.front()
         bool ended = false;
+        std::atomic<bool> retired{false};   // ended for good by retireBefore(): later data is ignored and the output no longer holds it
         // media segments with samples that the demuxer has read to the end since it gave its last packet: a demuxer that has lost the box
         // boundaries reads on and gives nothing, and is started again on the next segment
         std::atomic<int> segsNoPacket{0};
@@ -341,7 +342,7 @@ struct Atsc3Remux::Impl {
                 c->q.push_back(cp);
                 pcv.notify_all();
                 // do not let one component run far ahead of the muxer
-                while (c->q.size() > 4000 && !stopping.load()) pcv.wait_for(lk, std::chrono::milliseconds(50));
+                while (c->q.size() > 4000 && !stopping.load() && !c->retired.load()) pcv.wait_for(lk, std::chrono::milliseconds(50));
             }
             lk.unlock();
             av_packet_unref(pkt);
@@ -398,7 +399,7 @@ struct Atsc3Remux::Impl {
     // nothing (AC-4 sound without the AC-4 library) does not start the output again: that would only break the stream for no gain.
     bool newComponent() {
         std::lock_guard<std::mutex> l2(mu);
-        for (auto& c : comps) if (c.second->opened && c.second->playable && c.second->outStream.empty()) return true;
+        for (auto& c : comps) if (c.second->opened && !c.second->retired && c.second->playable && c.second->outStream.empty()) return true;
         return false;
     }
 
@@ -440,7 +441,7 @@ struct Atsc3Remux::Impl {
         {
             std::lock_guard<std::mutex> lk(pmu);
             std::lock_guard<std::mutex> l2(mu);
-            for (auto& c : comps) if (c.second->opened) { cs.push_back(c.second.get()); if (c.second->outStream.empty()) fresh.push_back(c.second.get()); }
+            for (auto& c : comps) if (c.second->opened && !c.second->retired) { cs.push_back(c.second.get()); if (c.second->outStream.empty()) fresh.push_back(c.second.get()); }
             // the demuxer of a component may be replaced while this runs (restartDemuxer): its streams are the same, and the old one is kept
             for (Comp* c : cs) ics[c] = c->ic;
         }
@@ -752,6 +753,7 @@ void Atsc3Remux::push(int id, const std::vector<uint8_t>& data) {
     Impl::Comp* c = p_->find(id, true);
     {
         std::lock_guard<std::mutex> lk(c->mu);
+        if (c->retired) return;
         // an init segment that comes round again (a repeating or looped broadcast) would confuse the running demuxer: it has it already
         const bool init = data.size() >= 8 && (!memcmp(&data[4], "ftyp", 4) || !memcmp(&data[4], "moov", 4));
         long samples = 0;
@@ -813,6 +815,24 @@ int Atsc3Remux::readTimed(uint8_t* buf, int size, int timeoutMs) {
         return n;
     }
     return p_->outEnded ? -1 : 0;
+}
+
+void Atsc3Remux::retireBefore(int id) {
+    std::vector<Impl::Comp*> old;
+    {
+        std::lock_guard<std::mutex> lk(p_->mu);
+        for (auto& c : p_->comps) {
+            if (c.first >= id) continue;
+            std::lock_guard<std::mutex> l2(c.second->mu);
+            if (c.second->retired) continue;
+            c.second->retired = true; c.second->ended = true;
+            c.second->chunks.clear(); c.second->pos = 0;
+            c.second->cv.notify_all();
+            old.push_back(c.second.get());
+        }
+    }
+    p_->pcv.notify_all();
+    for (Impl::Comp* c : old) if (c->th.joinable()) c->th.join();   // outside the locks: the demuxer thread takes them to finish
 }
 
 void Atsc3Remux::stop() {

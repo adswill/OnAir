@@ -2978,6 +2978,7 @@ if(DECT2_BUILD_TESTS)
   add_executable(test_atsc3_service_switch tests/atsc3/test_atsc3_service_switch.cpp)
   target_link_libraries(test_atsc3_service_switch PRIVATE dect2core)
   add_test(NAME atsc3_service_switch COMMAND test_atsc3_service_switch ${ONAIR_ROOT}/tests/data/route_video.mp4 ${ONAIR_ROOT}/tests/data/route_audio.mp4)
+  add_test(NAME atsc3_service_switch_threads COMMAND test_atsc3_service_switch ${ONAIR_ROOT}/tests/data/route_video.mp4 ${ONAIR_ROOT}/tests/data/route_audio.mp4 --threads)
 
   add_executable(test_atsc3_sync tests/atsc3/test_atsc3_sync.cpp)
   target_link_libraries(test_atsc3_sync PRIVATE dect2core)
