@@ -46,5 +46,12 @@ int main() {
     RxTelemetry t; uint64_t seq = 0; CHECK(w.telemetry(22, t, seq), "telemetry");
     int locked = 0; for (const auto& r : t.wide) { printf("carrier %+.0f kHz state %d %s\n", r.hz / 1e3, r.state, r.info.c_str()); if (r.state == 2) locked++; }
     CHECK(locked == 2, "two locked: %d", locked);
+    // the program picked in the list (HD2) has to reach the carrier receivers of the whole-span bank: the sound line says which program plays
+    CHECK(t.hdr.programs.size() >= 2, "the selected carrier announces HD1 and HD2: %zu", t.hdr.programs.size());
+    CHECK(t.hdr.soundProgram == 0, "HD1 plays by default: %d", t.hdr.soundProgram);
+    w.setHdrProgram(1);
+    for (int k = 0; k < 8; k++) { a->generate(x.data(), chunk); b->generate(y.data(), chunk); for (size_t i = 0; i < chunk; i++) s[i] = x[i] * cf32((float)std::cos(wa * (double)(n + i)), (float)std::sin(wa * (double)(n + i))) + y[i] * cf32((float)std::cos(wb * (double)(n + i)), (float)std::sin(wb * (double)(n + i))); w.feed(22, s.data(), chunk); n += chunk; }
+    CHECK(w.telemetry(22, t, seq), "telemetry after the program change");
+    CHECK(t.hdr.soundProgram == 1, "HD2 plays after selecting it: %d", t.hdr.soundProgram);
     return testSummary("hdr_wide");
 }

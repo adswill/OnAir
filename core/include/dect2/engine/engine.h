@@ -793,6 +793,7 @@ public:
     void setWideMuted(bool m) { wide_.setMuted(m); }
     void setFusionCodecFactory(std::function<std::unique_ptr<codec::SpeechCodec>()> f) { wide_.setFusionCodecFactory(std::move(f)); }   // Yaesu Fusion in the whole-span bank: a decoder per carrier
     void setWideVolume(float v) { wide_.setVolume(v); }   // the volume slider reaches every carrier receiver of the whole-span modes
+    void setWideHdrProgram(int p) { wide_.setHdrProgram(p); }   // HD Radio Whole span: the program to hear on the selected carrier (HD1 = 0)
     void setWideSelected(int carrierId) { wide_.setSelected(carrierId); }   // the carrier whose sound plays and whose detail shows (0: the best locked)
     static bool wideSupported(int analysisMode) { return WideModes::supports(analysisMode); }
     // the whole-span detector's settings (threshold, hysteresis, minimum SNR, dwell, hold, cap, CPU budget, known channels)
