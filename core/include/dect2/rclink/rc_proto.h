@@ -34,6 +34,8 @@ struct Decoded {
     bool encrypted = false;    // the payload stays opaque (structure only)
     bool hasPos = false;
     double lat = 0, lon = 0, altM = 0;
+    bool hasVolt = false; double voltV = 0;    // MAVLink SYS_STATUS battery voltage
+    bool hasAlt = false; double relAltM = 0;   // MAVLink GLOBAL_POSITION_INT altitude above home
 };
 
 std::string hexOf(const uint8_t* p, size_t n);
