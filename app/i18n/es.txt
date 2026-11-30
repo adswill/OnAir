@@ -5365,3 +5365,452 @@ Search artist, title, station	Buscar artista, título, emisora
 %zu songs (kept in %s)	%zu canciones (guardadas en %s)
 Artist	Artista
 Nothing yet: stations that tag their songs (RadioText+ on FM, DL Plus on DAB) fill this list.	Aún nada: las emisoras que etiquetan sus canciones (RadioText+ en FM, DL Plus en DAB) llenan esta lista.
+No KrakenSDR / KerberosSDR found (dongles with serials 1000 to 1004), or the RTL-SDR library is missing.	No se encontró KrakenSDR / KerberosSDR (dongles con números de serie 1000 a 1004), o falta la biblioteca RTL-SDR.
+: press Calibrate before measuring.	: pulse Calibrar antes de medir.
+Dual AD9361: 	AD9361 doble: 
+Two channels: the direction finder needs the antenna array's geometry for them (a pair: use the interferometer) and a calibration.	Dos canales: el buscador de dirección necesita la geometría del conjunto de antenas para ellos (un par: use el interferómetro) y una calibración.
+Calibration failed: the channels are not coherent, or the noise source did not switch.	La calibración falló: los canales no son coherentes o la fuente de ruido no cambió.
+Steer a receive beam of the array. The chosen beam can feed the receiver as a virtual input (Beam 1 to Beam 4).	Orienta un haz de recepción del conjunto. El haz elegido puede alimentar el receptor como entrada virtual (Haz 1 a Haz 4).
+Delay and sum	Retardo y suma
+MVDR (Capon)	MVDR (Capon)
+Null steering (LCMV)	Orientación de nulos (LCMV)
+Beamformer	Formador de haces
+Follow the strongest MUSIC peak	Seguir el pico MUSIC más fuerte
+Azimuth	Acimut
+Elevation (3D arrays)	Elevación (conjuntos 3D)
+Null toward	Nulo hacia
+Waiting for samples.	Esperando muestras.
+Response toward the null: %.0f dB	Respuesta hacia el nulo: %.0f dB
+KrakenSDR / KerberosSDR (USB)	KrakenSDR / KerberosSDR (USB)
+Dual AD9361 (RX1 + RX2, Pluto clone)	AD9361 doble (RX1 + RX2, clon de Pluto)
+address##dfpl	dirección##dfpl
+gain dB##dfpl	ganancia dB##dfpl
+Msps##dfpl	Msps##dfpl
+Scan band	Escanear banda
+283.5 - 325 kHz, 0.5 kHz steps	283,5 - 325 kHz, pasos de 0,5 kHz
+About 6 s on each channel, so a whole frame fits. Every station heard is listed once with its strongest frequency; Stop keeps the list.	Unos 6 s en cada canal, para que quepa un cuadro completo. Cada emisora oída aparece una vez con su frecuencia más fuerte; Detener conserva la lista.
+listening on	escuchando en
+Bit rate	Velocidad de bits
+Drones above 120 m, within 5 km of an airport, or near a manned aircraft heard on ADS-B at the same time (needs ADS-B running as the second mode). Each drone and reason once per 10 minutes.	Drones por encima de 120 m, a menos de 5 km de un aeropuerto, o cerca de una aeronave tripulada oída por ADS-B al mismo tiempo (requiere ADS-B activo como segundo modo). Cada dron y motivo una vez cada 10 minutos.
+No pulse pairs yet. Tune to the reply frequency of a DME beacon near an airport or on an airway; a beacon usually needs a line of sight, and the channel table in the Known frequencies list helps.	Aún no hay pares de pulsos. Sintonice la frecuencia de respuesta de un radiofaro DME cerca de un aeropuerto o en una aerovía; un radiofaro suele necesitar línea de vista, y la tabla de canales de la lista de frecuencias conocidas ayuda.
+TACAN radial	Radial TACAN
+Voice codec loaded	Códec de voz cargado
+AMBE+2 plug-in. Encrypted calls are shown as ENC and not decoded.	Complemento AMBE+2. Las llamadas cifradas se muestran como ENC y no se decodifican.
+AMBE+2 through the mbelib you installed. Encrypted calls are not decoded.	AMBE+2 mediante la mbelib instalada. Las llamadas cifradas no se decodifican.
+Voice codec missing	Falta el códec de voz
+DMR uses AMBE+2. Install the plug-in from the help. Calls are still found and logged.	DMR usa AMBE+2. Instale el complemento desde la ayuda. Las llamadas se siguen encontrando y registrando.
+Trunked system	Sistema troncalizado
+Adjacent site	Sitio adyacente
+rest channel	canal de reposo
+group	grupo
+Hytera XPT	Hytera XPT
+Field positions	Posiciones de campo
+Inferred from the control blocks. The maker publishes no description.	Deducido de los bloques de control. El fabricante no publica descripción.
+free LCN	LCN libre
+Talkgroup activity	Actividad de grupos de conversación
+Show on map##wlmap	Mostrar en el mapa##wlmap
+Call list	Lista de llamadas
+last	última
+continues	continúa
+no data in this frame	sin datos en este cuadro
+data in this frame	datos en este cuadro
+finishes here	termina aquí
+reserved	reservado
+none in this mode	ninguno en este modo
+slow data	datos lentos
+Find DRM	Buscar DRM
+Looks a few seconds at each short wave band for channels shaped like DRM and lists them. A radio that captures at least 500 kHz is needed. The shape is a guess until it decodes.	Mira unos segundos en cada banda de onda corta buscando canales con forma de DRM y los lista. Se necesita una radio que capture al menos 500 kHz. La forma es una suposición hasta que decodifique.
+Stop finding##drm	Detener búsqueda##drm
+Stopped.	Detenido.
+Stopped: you tuned by hand.	Detenido: sintonizó a mano.
+Stopped: the receiver was stopped.	Detenido: se detuvo el receptor.
+No DRM-shaped channel found right now.	No se encontró ningún canal con forma de DRM por ahora.
+Done.	Listo.
+Looking at %.3f MHz (%d of %d).	Mirando %.3f MHz (%d de %d).
+Decode	Decodificar
+scheduled now: %s	programado ahora: %s
+Schedule updated.	Programación actualizada.
+Broadcast schedule (drm.org)	Programación de emisiones (drm.org)
+Update from drm.org	Actualizar desde drm.org
+Get the schedule from drm.org	Obtener la programación de drm.org
+Downloads the current DRM broadcast schedule from the DRM Association's web site (one page, about 300 KB). A copy is kept for offline use. Nothing else is sent.	Descarga la programación actual de emisiones DRM desde el sitio web de DRM Association (una página, unos 300 KB). Se guarda una copia para uso sin conexión. No se envía nada más.
+No schedule yet: get it from drm.org (needs the internet once).	Aún no hay programación: obténgala de drm.org (necesita internet una vez).
+Season %s (%s to %s), updated %s; this copy fetched %s. All times UTC.	Temporada %s (%s a %s), actualizada %s; esta copia descargada %s. Todas las horas en UTC.
+On air now	En emisión ahora
+Only the broadcasts scheduled for this minute (and the ones whose days are not known). Off: the whole schedule, the next start first.	Solo las emisiones programadas para este minuto (y las que no tienen días conocidos). Desactivado: toda la programación, empezando por la siguiente.
+All regions	Todas las regiones
+Nothing scheduled on air right now in this region. Untick On air now for the whole list.	Nada programado en emisión ahora en esta región. Desmarque En emisión ahora para ver la lista completa.
+No entries.	Sin entradas.
+Language / target	Idioma / destino
+Tune to %.0f kHz and decode. %s	Sintonizar a %.0f kHz y decodificar. %s
+on air now	en emisión ahora
+maybe now (days not fixed)	quizá ahora (días no fijos)
+times not listed	horarios no indicados
+Other frequencies this station announces: the same multiplex, or the same programme on AM, FM or DAB. Click to tune. Greyed: not on the air now by its own schedule.	Otras frecuencias que anuncia esta emisora: el mismo multiplex, o el mismo programa en AM, FM o DAB. Pulse para sintonizar. En gris: no está en emisión ahora según su propia programación.
+same multiplex	mismo multiplex
+alternative programme	programa alternativo
+Stations heard	Emisoras escuchadas
+Programme	Programa
+Frequencies, kHz	Frecuencias, kHz
+Channel filter	Filtro de canal
+Keeps only the DRM channel width and drops the AM stations beside it. 10 kHz: most DRM30 broadcasts. The box in the spectrum follows this choice (off: the occupancy found in the signal). The receiver still detects the occupancy itself. Changing it restarts the search.	Conserva solo el ancho de canal DRM y descarta las emisoras AM junto a él. 10 kHz: la mayoría de emisiones DRM30. El recuadro del espectro sigue esta elección (desactivado: la ocupación encontrada en la señal). El receptor sigue detectando la ocupación por sí mismo. Cambiarlo reinicia la búsqueda.
+DOCSIS	DOCSIS
+upstream	subida
+downstream	bajada
+ITU-T J.83 annex B: North American cable, 64-QAM or 256-QAM with its own error correction.	ITU-T J.83 anexo B: cable norteamericano, 64-QAM o 256-QAM con su propia corrección de errores.
+Looking for the announcement channel. It can take a few seconds once the carrier is locked.	Buscando el canal de anuncios. Puede tardar unos segundos una vez enganchada la portadora.
+Announcement channel from	Canal de anuncios desde
+Times the stream changed	Veces que cambió el flujo
+Network information	Información de red
+(unnamed network)	(red sin nombre)
+Service information	Información de servicio
+(not named yet)	(sin nombre aún)
+complete, checksum wrong	completo, suma de control incorrecta
+complete	completo
+Could not write	No se pudo escribir
+The file is no longer held by the receiver	El receptor ya no retiene el archivo
+no file yet	aún sin archivo
+Files	Archivos
+Announcement channel	Canal de anuncios
+no session yet	aún sin sesión
+Some sessions use ROUTE. OnAir lists them but does not receive them yet.	Algunas sesiones usan ROUTE. OnAir las lista pero aún no las recibe.
+DVB-NIP: internet data sent over a DVB-S2 satellite carrier. Set the carrier in the tuning bar.	DVB-NIP: datos de internet enviados sobre una portadora de satélite DVB-S2. Ajuste la portadora en la barra de sintonía.
+no services yet	aún sin servicios
+symbol rate	tasa de símbolos
+GSE frames	tramas GSE
+IP packets	paquetes IP
+UDP datagrams	datagramas UDP
+Announcement	Anuncio
+Auto measures the width of the carrier in the spectrum. Set it by hand for weak or narrow carriers.	Automático mide el ancho de la portadora en el espectro. Ajústelo a mano para portadoras débiles o estrechas.
+Feed hunter: try every narrow carrier	Buscador de enlaces: probar cada portadora estrecha
+Contribution feeds: carriers up to 12 Msym/s, tried one by one for 20 seconds. Carriers that appear after the first 30 seconds are marked new. A carrier that never locks may be another standard or not TV at all.	Enlaces de contribución: portadoras de hasta 12 Msym/s, probadas una por una durante 20 segundos. Las portadoras que aparecen después de los primeros 30 segundos se marcan como nuevas. Una portadora que nunca se engancha puede ser otro estándar o no ser TV.
+No narrow carrier found yet.	Aún no se encontró ninguna portadora estrecha.
+trying	probando
+Try the rest again	Probar de nuevo el resto
+ISS HamTV preset	Preajuste ISS HamTV
+ISS HamTV: 2395 MHz, DVB-S, 2.0 Msym/s, FEC 1/2. Needs an S-band antenna and pass tracking; check ARISS for whether it is on.	ISS HamTV: 2395 MHz, DVB-S, 2,0 Msym/s, FEC 1/2. Necesita antena de banda S y seguimiento de paso; compruebe en ARISS si está activo.
+TPS decoded	TPS decodificado
+OFDM found	OFDM encontrado
+Searching	Buscando
+Codewords ok/bad	Palabras de código ok/malas
+SNR from the continual pilots (dB)	SNR a partir de los pilotos continuos (dB)
+Start the receiver with DVB-SH selected.	Inicie el receptor con DVB-SH seleccionado.
+channel width	ancho de canal
+waveform	forma de onda
+TDM (SH-B)	TDM (SH-B)
+TDM	TDM
+code rate	tasa de código
+time interleaver	entrelazado temporal
+low latency	baja latencia
+signalled; the low latency bursts (annex B) are not separated	señalizado; las ráfagas de baja latencia (anexo B) no se separan
+OFDM	OFDM
+cell id	ID de celda
+TPS frames	tramas TPS
+codewords	palabras de código
+input rate	tasa de entrada
+too low for DVB-SH	demasiado baja para DVB-SH
+Automatic tries 5, 8, 7, 6 and 1.7 MHz until OFDM symbols are found.	Automático prueba 5, 8, 7, 6 y 1,7 MHz hasta encontrar símbolos OFDM.
+OFDM and TDM	OFDM y TDM
+OFDM (SH-A)	OFDM (SH-A)
+Automatic tries each channel width as OFDM and then as TDM (the satellite form, whose symbol rate is found from the table of the standard).	Automático prueba cada ancho de canal como OFDM y luego como TDM (la forma satelital, cuya tasa de símbolos se obtiene de la tabla del estándar).
+TDM scrambling code	Código de aleatorización TDM
+The physical layer scrambling sequence number n of the TDM waveform; 0 is the default of a single-beam system.	El número de secuencia de aleatorización de la capa física n de la forma de onda TDM; 0 es el valor por defecto de un sistema de un solo haz.
+Low-priority stream	Flujo de baja prioridad
+Hierarchical 16-QAM carries two streams: the robust high-priority one (default) and the low-priority one.	La 16-QAM jerárquica transporta dos flujos: el robusto de alta prioridad (por defecto) y el de baja prioridad.
+This satellite is below your horizon.	Este satélite está por debajo de su horizonte.
+Point the antenna %s (%.0f deg), %.1f deg up.	Oriente la antena hacia %s (%.0f grados), %.1f grados de elevación.
+Chosen from your position as the highest satellite.	Elegido desde su posición como el satélite más alto.
+Undo##easesat	Deshacer##easesat
+Auto band	Banda automática
+Listens 30 s on each band used in your region, settles where devices are heard and keeps sampling the others. One radio can still miss a device that sends rarely. Tuning by hand turns it off.	Escucha 30 s en cada banda usada en su región, se fija donde se oyen los dispositivos y sigue muestreando las demás. Una radio aún puede perder un dispositivo que transmite poco. Sintonizar a mano la desactiva.
+Starts when the receiver runs.	Empieza cuando se ejecuta el receptor.
+Auto band off: you tuned by hand.	Banda automática desactivada: sintonizó a mano.
+On %.2f MHz, where decodes arrive.	En %.2f MHz, donde llegan las decodificaciones.
+Looking for devices, now on %.2f MHz.	Buscando dispositivos, ahora en %.2f MHz.
+%d repeaters from Open Repeater, downloaded %s	%d repetidores de Open Repeater, descargados %s
+%d repeaters, %d rows skipped	%d repetidores, %d filas omitidas
+Repeaters near me	Repetidores cerca de mí
+Lists the repeaters closest to your position from a list you import. Clicking one tunes to it.	Lista los repetidores más cercanos a su posición de una lista que importa. Al pulsar uno, sintoniza con él.
+Import list...	Importar lista...
+Download from Open Repeater	Descargar de Open Repeater
+Downloads the repeaters within 300 km of your position from openrepeater.org (CC0 data) with your own API key (free account, 30 requests a day), and keeps a copy on this computer. Needs your position (View > Map) and the key below.	Descarga los repetidores a menos de 300 km de su posición desde openrepeater.org (datos CC0) con su propia clave de API (cuenta gratuita, 30 peticiones al día), y guarda una copia en este ordenador. Necesita su posición (Ver > Mapa) y la clave de abajo.
+Open Repeater API key	Clave de API de Open Repeater
+Repeater data: Open Repeater (openrepeater.org), CC0. Your key and the list stay on this computer; nothing is bundled.	Datos de repetidores: Open Repeater (openrepeater.org), CC0. Su clave y la lista se quedan en este ordenador; no se incluyen.
+OnAir ships no repeater list. Download one from Open Repeater with your own free API key, or export a CSV from a repeater directory you use (columns for the output frequency and the position) and import it here. It stays on this computer.	OnAir no incluye ninguna lista de repetidores. Descargue una de Open Repeater con su propia clave de API gratuita, o exporte un CSV de un directorio de repetidores que use (columnas de la frecuencia de salida y la posición) e impórtelo aquí. Se queda en este ordenador.
+Set your position (View > Map) to see the ones near you.	Indique su posición (Ver > Mapa) para ver los más cercanos.
+None within 300 km in this list.	Ninguno a menos de 300 km en esta lista.
+Call	Indicativo
+Transponders this network announces	Transpondedores que anuncia esta red
+Pol	Pol
+Mod	Mod
+this one	este
+Align	Alinear
+A large level bar with peak hold, for pointing a dish.	Una barra de nivel grande con retención de pico, para orientar una antena parabólica.
+Align the dish	Alinear la parabólica
+no signal yet	aún sin señal
+Peak %.1f dB	Pico %.1f dB
+Sound tone	Tono de sonido
+Rises with the level, so you can aim without looking at the screen. Off until ticked.	Sube con el nivel, así puede orientar sin mirar la pantalla. Desactivado hasta marcarlo.
+Move the dish in small steps and let the bar settle after each one.	Mueva la parabólica en pasos pequeños y deje que la barra se estabilice tras cada uno.
+The voice codec for this mode is not installed. Calls and data still decode, the sound stays off.	El códec de voz de este modo no está instalado. Las llamadas y los datos se siguen decodificando; el sonido queda apagado.
+Hide##codecnote	Ocultar##codecnote
+Needs a user test	Necesita una prueba del usuario
+Written from the public Eurobalise specification (UNISIG SUBSET-036) only; no real recording was available. EBICab 700 and 900 telegram formats are not public and are not decoded: such bursts are listed with their length.	Escrito solo a partir de la especificación pública de Eurobalise (UNISIG SUBSET-036); no había ninguna grabación real disponible. Los formatos de telegramas EBICab 700 y 900 no son públicos y no se decodifican: estas ráfagas se listan con su longitud.
+Radio: HackRF or another receiver that reaches 4.2 MHz at 4 Msps or more, antenna: a small loop near the track-side antenna.	Radio: HackRF u otro receptor que llegue a 4.2 MHz con 4 Msps o más; antena: un pequeño lazo junto a la antena de la vía.
+The up-link is a magnetic field around 4.234 MHz (FSK 3.951 / 4.516 MHz, 564.48 kbit/s). It exists only while a train's 27.095 MHz tele-powering field is over the balise. The radio is tuned 1 MHz higher so the signal stays clear of the DC spike.	El enlace de subida es un campo magnético alrededor de 4.234 MHz (FSK 3.951 / 4.516 MHz, 564.48 kbit/s). Solo existe mientras el campo de tele-alimentación de 27.095 MHz del tren está sobre la baliza. La radio se sintoniza 1 MHz más alto para que la señal quede lejos del pico de CC.
+Copies	Copias
+no telegrams yet	aún sin telegramas
+Balise in group	Baliza en grupo
+Group size	Tamaño del grupo
+no balises yet	aún sin balizas
+First bits (hex) and hint	Primeros bits (hex) y pista
+no other bursts	sin otras ráfagas
+Balise	Baliza
+telegrams	telegramas
+without a telegram	sin telegrama
+data rate	velocidad de datos
+Telegram	Telegrama
+The speakers could not be opened.	No se pudieron abrir los altavoces.
+The radio's sound output could not be opened.	No se pudo abrir la salida de sonido de la radio.
+Transmit time-out: the radio waits until the EchoLink station stops.	Límite de transmisión: la radio espera hasta que la estación EchoLink se detenga.
+password	contraseña
+saved (type to change)	guardada (escriba para cambiar)
+A callsign validated by EchoLink (echolink.org) is needed. The password is kept in the settings and never shown or logged.	Se necesita un indicativo validado por EchoLink (echolink.org). La contraseña se guarda en los ajustes y nunca se muestra ni se registra.
+Repeaters	Repetidores
+Conferences	Conferencias
+Search callsign, place or node	Buscar indicativo, lugar o nodo
+Refresh list	Actualizar lista
+Description	Descripción
+Node	Nodo
+Add to the conference	Añadir a la conferencia
+Connect to	Conectar con
+That station is not in the list any more: refresh it.	Esa estación ya no está en la lista: actualícela.
+Disconnect everyone	Desconectar a todos
+Disconnect	Desconectar
+Hosting a conference: %s connected	Alojando una conferencia: %s conectados
+Packets in / lost	Paquetes entrantes / perdidos
+calling	llamando
+RECEIVING	RECIBIENDO
+quiet	en silencio
+not transmitting	no transmite
+Hold to talk	Mantener para hablar
+Talk (latched)	Hablar (fijado)
+VOX	VOX
+Station info	Información de la estación
+Type a message and press Enter	Escriba un mensaje y pulse Intro
+Packets in %llu, out %llu, lost %llu	Paquetes entrantes %llu, salientes %llu, perdidos %llu
+Directory servers	Servidores de directorio
+UDP port (audio; control is the next one)	Puerto UDP (audio; el control es el siguiente)
+Accept calls from other stations	Aceptar llamadas de otras estaciones
+Host a conference (everyone who connects hears everyone)	Alojar una conferencia (todos los que se conectan se oyen entre sí)
+Stations at most	Estaciones como máximo
+Use the conference's own callsign (*NAME*), registered for it at echolink.org.	Use el indicativo propio de la conferencia (*NOMBRE*), registrado para ella en echolink.org.
+Proxy (relay)	Proxy (relé)
+For a computer whose UDP ports cannot be reached: everything goes through one TCP connection to an EchoLink proxy.	Para un ordenador al que no se puede llegar por sus puertos UDP: todo pasa por una única conexión TCP a un proxy de EchoLink.
+Proxy host	Servidor proxy
+empty = no proxy	vacío = sin proxy
+Proxy port	Puerto del proxy
+empty = public proxy	vacío = proxy público
+Proxy password	Contraseña del proxy
+Takes effect at the next log-in (Log out, then Log in).	Se aplica en el próximo inicio de sesión (cierre sesión y vuelva a entrar).
+VOX threshold (dBFS)	Umbral VOX (dBFS)
+VOX hold (ms)	Retención VOX (ms)
+Find sound devices	Buscar dispositivos de sonido
+Speakers	Altavoces
+IP address	Dirección IP
+Connect to this address	Conectar a esta dirección
+Not an IPv4 address, or already connected.	No es una dirección IPv4, o ya está conectado.
+Link to RF channel	Enlazar con el canal de RF
+(off by default)	(desactivado por defecto)
+Linking EchoLink to a radio	Enlazar EchoLink con una radio
+I understand, turn the link on	Lo entiendo, activar el enlace
+Radio audio in (its speaker)	Entrada de audio de la radio (su altavoz)
+Radio audio out (its microphone)	Salida de audio de la radio (su micrófono)
+Squelch (dBFS)	Silenciador (dBFS)
+The radio's own VOX	El VOX propio de la radio
+Hamlib (CAT, RTS or DTR)	Hamlib (CAT, RTS o DTR)
+Keying	Manipulación
+Hamlib model	Modelo de Hamlib
+Port or host:port	Puerto o host:puerto
+CAT command	Comando CAT
+RTS line	Línea RTS
+DTR line	Línea DTR
+PTT by	PTT mediante
+Tail (ms)	Cola (ms)
+Transmit time-out (s, 0 = none)	Límite de transmisión (s, 0 = ninguno)
+EchoLink	EchoLink
+Log in and list stations	Iniciar sesión y listar estaciones
+Log out	Cerrar sesión
+working...	trabajando...
+Account	Cuenta
+Connection	Conexión
+RF link	Enlace RF
+Proxy:	Proxy:
+UDP ports 5198 and 5199 must reach this computer (forward them on the router) for stations to hear you, or use a proxy (Advanced).	Los puertos UDP 5198 y 5199 deben llegar a este ordenador (redirígalos en el router) para que las estaciones le oigan, o use un proxy (Avanzado).
+connecting...	conectando...
+Payload (hex)	Carga útil (hex)
+Observation only: this radio never transmits WiFi, never deauthenticates and never captures passwords.	Solo observación: esta radio nunca transmite WiFi, nunca desautentica y nunca captura contraseñas.
+networks	redes
+clients	clientes
+Clients	Clientes
+Asked for	Solicitado
+no networks yet	aún sin redes
+Show the strongest five	Mostrar las cinco más fuertes
+Networks per channel (bar) and the strongest signal seen on it (dBm). Few networks on a channel = a good one to use; channels 1, 6 and 11 do not overlap.	Redes por canal (barra) y la señal más fuerte vista en él (dBm). Pocas redes en un canal = buen canal para usar; los canales 1, 6 y 11 no se solapan.
+Data (hex)	Datos (hex)
+Frame (hex)	Trama (hex)
+Every parameter of the selected radio. Changes apply with Listen (or Apply while listening).	Cada parámetro de la radio seleccionada. Los cambios se aplican con Escuchar (o Aplicar mientras escucha).
+Baud (serial)	Baudios (serie)
+Channel (0-125)	Canal (0-125)
+Data rate	Velocidad de datos
+Address width (3-5)	Ancho de dirección (3-5)
+Address (hex, first byte first)	Dirección (hex, primer byte primero)
+Auto acknowledge	Acuse automático
+Retry delay (x250 us, 0-15)	Retardo de reintento (x250 us, 0-15)
+Retries (0-15)	Reintentos (0-15)
+Payload length (0 = dynamic, 1-32)	Longitud de carga útil (0 = dinámica, 1-32)
+Power	Potencia
+Promiscuous (find unknown addresses)	Promiscuo (buscar direcciones desconocidas)
+The chip is set to a 2-byte address with no CRC and the raw bytes are searched for frames by OnAir. Sees much less than the SDR mode: only frames the chip's matcher lets through.	El chip está configurado con una dirección de 2 bytes sin CRC y OnAir busca tramas en los bytes en bruto. Ve mucho menos que el modo SDR: solo las tramas que deja pasar el filtro del chip.
+Channel (0 = hop)	Canal (0 = saltar)
+Hop time (ms)	Tiempo de salto (ms)
+Channels (bit mask 37/38/39)	Canales (máscara de bits 37/38/39)
+Active scan	Escaneo activo
+Power (0-7)	Potencia (0-7)
+Channel (11-26)	Canal (11-26)
+WiFi is receive only: this radio never transmits WiFi.	WiFi es solo recepción: esta radio nunca transmite WiFi.
+The firmware does not transmit 802.15.4 yet.	El firmware aún no transmite 802.15.4.
+Arm	Armar
+Text instead of hex	Texto en lugar de hex
+No acknowledge	Sin acuse
+Send	Enviar
+The payload is not valid hex.	La carga útil no es hex válido.
+sent	enviado
+nRF24 / ESP32 radio	Radio nRF24 / ESP32
+An ESP32 board on USB (with an nRF24L01+ module for 2.4 GHz packets) as a receiver: nRF24 packets, Bluetooth LE advertising and WiFi networks. Firmware: firmware/esp32. Not yet tried on a real board.	Una placa ESP32 por USB (con un módulo nRF24L01+ para paquetes de 2,4 GHz) como receptor: paquetes nRF24, anuncios Bluetooth LE y redes WiFi. Firmware: firmware/esp32. Aún no probado en una placa real.
+Rescan	Volver a escanear
+No USB serial port found. Plug the ESP32 in (a USB-serial driver may be needed).	No se encontró ningún puerto serie USB. Conecte el ESP32 (puede hacer falta un controlador USB-serie).
+No nRF24 module found on the SPI bus (check the wiring and the 3.3 V supply).	No se encontró ningún módulo nRF24 en el bus SPI (compruebe el cableado y la alimentación de 3,3 V).
+Auto, hopping	Automático, con saltos
+An ESP32 that is not joined to an access point sends ESP-NOW on channel 1 unless its program sets another; one joined to a network uses the network's channel. Auto steps through the channels.	Un ESP32 que no está unido a un punto de acceso envía ESP-NOW por el canal 1 salvo que su programa indique otro; uno unido a una red usa el canal de la red. Automático recorre los canales.
+Dwell	Permanencia
+Channel 14	Canal 14
+Japan only, 2484 MHz	Solo Japón, 2484 MHz
+List frames with a bad FCS	Listar tramas con FCS incorrecto
+ESP-NOW frames whose checksum failed are listed in Messages, marked; they never count as a device	Las tramas ESP-NOW con suma de control fallida se listan en Mensajes, marcadas; nunca cuentan como dispositivo
+Forget every device and message heard so far	Olvidar todos los dispositivos y mensajes oídos hasta ahora
+start the receiver to see the ESP-NOW devices around you	inicie el receptor para ver los dispositivos ESP-NOW a su alrededor
+no ESP-NOW devices yet	aún sin dispositivos ESP-NOW
+Put in front of every line you send ("Name: text"), as a Flipper puts its own name	Se antepone a cada línea que envía ("Nombre: texto"), como hace un Flipper con su propio nombre
+Encryption	Cifrado
+the Flippers' password	la contraseña de los Flipper
+key set	clave establecida
+needs 64 hex digits	necesita 64 dígitos hex
+no key yet	aún sin clave
+The key as a Flipper shows it under Key > Display:	La clave tal como la muestra un Flipper en Clave > Mostrar:
+Send with	Enviar con
+no radio that can transmit	ninguna radio que pueda transmitir
+TX gain	Ganancia TX
+The radio's own TX gain. A Flipper in the same room needs very little; the HackRF's +14 dB amplifier stays off	La ganancia TX propia de la radio. Un Flipper en la misma habitación necesita muy poca; el amplificador de +14 dB del HackRF queda apagado
+half duplex: the receiver pauses while a line is sent	semidúplex: el receptor se pausa mientras se envía una línea
+the receiver keeps listening while it sends	el receptor sigue escuchando mientras envía
+start the receiver to hear the Flippers (you can still send)	inicie el receptor para oír a los Flipper (aún puede enviar)
+nothing heard yet: on the Flipper open Apps > Sub-GHz > ESubGhzChat, the same frequency, and the same encryption	aún no se oye nada: en el Flipper abra Apps > Sub-GHz > ESubGhzChat, la misma frecuencia y el mismo cifrado
+(encrypted)	(cifrado)
+an encrypted line this key does not open (set the Flippers' password or key above)	una línea cifrada que esta clave no abre (indique arriba la contraseña o clave de los Flipper)
+a repeat of an encrypted line, dropped (as a Flipper drops it)	una repetición de una línea cifrada, descartada (como la descarta un Flipper)
+type a line for the Flippers, Enter sends	escriba una línea para los Flipper; Intro envía
+Connect a radio that can transmit (HackRF, PlutoSDR, LimeSDR, USRP, bladeRF)	Conecte una radio que pueda transmitir (HackRF, PlutoSDR, LimeSDR, USRP, bladeRF)
+sending on	enviando en
+more waiting	más en espera
+lines go out on	las líneas salen por
+, encrypted (AES-256-GCM)	, cifrado (AES-256-GCM)
+, in the clear	, en claro
+Forget the chat and the packets heard so far	Olvidar el chat y los paquetes oídos hasta ahora
+Octets	Octetos
+Payload	Carga útil
+no Flipper heard yet	aún no se oye ningún Flipper
+sending	enviando
+paused for sending	en pausa para enviar
+Chat frequency	Frecuencia del chat
+433.92 MHz is the app's default; the Flippers must all use the same frequency	433.92 MHz es el valor por defecto de la app; todos los Flipper deben usar la misma frecuencia
+Receive only. Fleet Broadcast is a 16 channel, 75 Bd multiplex sent as 1200 Bd differential BPSK from UHF military SATCOM satellites. Channel 0 is for synchronisation; the other channels are usually random-looking, encrypted data. This screen finds the carrier, the clock and the frame and shows what each channel looks like. Nothing is decoded and nothing is decrypted.	Solo recepción. Fleet Broadcast es un multiplex de 16 canales a 75 Bd, enviado como BPSK diferencial a 1200 Bd desde satélites militares UHF de SATCOM. El canal 0 es para sincronización; los demás suelen ser datos de aspecto aleatorio y cifrados. Esta pantalla encuentra la portadora, el reloj y la trama, y muestra el aspecto de cada canal. No se decodifica nada ni se descifra nada.
+sync pattern (repeats)	patrón de sincronización (se repite)
+reversals 1010...	inversiones 1010...
+idle (constant)	inactivo (constante)
+random-looking, probably encrypted: not decoded	aspecto aleatorio, probablemente cifrado: no decodificado
+not enough data	datos insuficientes
+One row per frame, newest at the bottom, one column per channel (0 on the left); a filled cell is a 1 bit.	Una fila por trama, la más nueva abajo, una columna por canal (0 a la izquierda); una celda rellena es un bit 1.
+start the receiver to look for a Fleet Broadcast carrier	inicie el receptor para buscar una portadora de Fleet Broadcast
+Clear##fbr	Borrar##fbr
+Forget the log and the symbol count	Olvidar el registro y el recuento de símbolos
+no bits yet: waiting for a BPSK carrier with a 1200 Bd clock	aún no hay bits: esperando una portadora BPSK con reloj de 1200 Bd
+Several columns of the 16-bit frame repeat, so the frame start cannot be told. The columns are shown as they come.	Varias columnas de la trama de 16 bits se repiten, así que no se puede saber el inicio de trama. Las columnas se muestran tal como llegan.
+Bits are flowing but no column repeats yet (the sync pattern of channel 0 is not published: a repeat of 3 to 64 frames is looked for). The columns are shown as they come.	Llegan bits pero aún no se repite ninguna columna (el patrón de sincronización del canal 0 no está publicado: se busca una repetición de 3 a 64 tramas). Las columnas se muestran tal como llegan.
+Col	Col
+Changes	Cambios
+Ones	Unos
+Last 64 bits (hex)	Últimos 64 bits (hex)
+Frames as 16 bit words (hex, channel 0 is the top bit, newest last)	Tramas como palabras de 16 bits (hex, el canal 0 es el bit superior, la más nueva al final)
+No plain text is expected here: the public description has never seen any on Fleet Broadcast. A random-looking channel is shown as hex and left alone.	No se espera texto claro aquí: la descripción pública nunca vio ninguno en Fleet Broadcast. Un canal de aspecto aleatorio se muestra en hex y no se toca.
+no BPSK carrier heard yet	aún no se oye ninguna portadora BPSK
+listed carrier	portadora listada
+acquisition	adquisición
+symbol clock	reloj de símbolos
+decision quality	calidad de decisión
+Last bits as received (the polarity is not published)	Últimos bits tal como se reciben (la polaridad no está publicada)
+What each part rests on:	En qué se basa cada parte:
+Carriers 250.450, 250.550 and 250.650 MHz; 16 channel, 75 Bd multiplex; differential BPSK at 1200 Bd; channel 0 for synchronisation; the other channels usually random-looking, encrypted data, sometimes KG-84; no plain text ever seen: the description on r00t.cz (Fleet Broadcast Decoder v0.5, 2009).	Portadoras 250.450, 250.550 y 250.650 MHz; multiplex de 16 canales a 75 Bd; BPSK diferencial a 1200 Bd; canal 0 para sincronización; los demás canales suelen ser datos de aspecto aleatorio y cifrados, a veces KG-84; nunca se ha visto texto claro: la descripción en r00t.cz (Fleet Broadcast Decoder v0.5, 2009).
+16 channels of 75 Bd make 1200 Bd: a frame is 16 bits, one bit per channel. A US Navy FLTSATCOM shore-terminal description also gives 75 bit/s subchannels sent time-division multiplexed at 1200 bit/s.	16 canales de 75 Bd dan 1200 Bd: una trama son 16 bits, un bit por canal. Una descripción de la estación terrestre FLTSATCOM de la US Navy también indica subcanales de 75 bit/s enviados por multiplexación temporal a 1200 bit/s.
+The software on that page is personal-use, binary only: none of it is used. Everything here is written from the description.	El software de esa página es solo binario para uso personal: no se usa nada de él. Todo esto está escrito a partir de la descripción.
+Not published, so not claimed: the sync pattern of channel 0, the pulse shape, the bit polarity, any message framing inside a channel, which satellite uses which carrier. The frame start is found as the one column of the 16-bit frame that repeats (3 to 64 frames) and taken for channel 0: that is an assumption, not a check against the real sync word. Use the polarity switch if the idle channels look swapped.	No publicado, así que no se afirma: el patrón de sincronización del canal 0, la forma del pulso, la polaridad de los bits, cualquier trama de mensaje dentro de un canal, qué satélite usa qué portadora. El inicio de trama se encuentra como la columna de la trama de 16 bits que se repite (3 a 64 tramas) y se toma por el canal 0: eso es una suposición, no una comprobación contra la palabra de sincronización real. Use el interruptor de polaridad si los canales inactivos parecen intercambiados.
+Checked only on simulated signals built from the description (the test sync pattern is our own 31-bit sequence). No real recording was available. Nothing is decrypted and nothing is transmitted. Know your local rules before receiving.	Probado solo con señales simuladas construidas a partir de la descripción (el patrón de sincronización de prueba es nuestra propia secuencia de 31 bits). No había ninguna grabación real disponible. No se descifra nada y no se transmite nada. Conozca las normas locales antes de recibir.
+Carriers (click to tune)	Portadoras (pulse para sintonizar)
+The three Fleet Broadcast carriers listed on r00t.cz. The satellite's Doppler shift of a few kHz is searched around the tuned frequency.	Las tres portadoras de Fleet Broadcast listadas en r00t.cz. El desplazamiento Doppler del satélite, de unos pocos kHz, se busca alrededor de la frecuencia sintonizada.
+Invert bits##fbr	Invertir bits##fbr
+The bit polarity is not published. Switch it when the idle channels look swapped.	La polaridad de los bits no está publicada. Cámbiela cuando los canales inactivos parezcan intercambiados.
+bearing	rumbo
+FLARM proximity	Proximidad FLARM
+Proximity alert	Alerta de proximidad
+Alerts once when an aircraft enters the distance and altitude band around the receiver position (the station). Off by default.	Avisa una vez cuando una aeronave entra en la banda de distancia y altitud alrededor de la posición del receptor (la estación). Desactivado por defecto.
+distance and +/- altitude band	banda de distancia y altitud +/-
+other station	otra estación
+outside the capture	fuera de la captura
+Go to the strongest	Ir a la más fuerte
+Moves to the strongest alternative frequency and keeps it only if the programme code (PI) is the same.	Se mueve a la frecuencia alternativa más fuerte y se queda en ella solo si el código de programa (PI) es el mismo.
+Follow automatically	Seguir automáticamente
+When this station gets weak, moves to a stronger frequency of the same programme, as a car radio does.	Cuando esta emisora se debilita, pasa a una frecuencia más fuerte del mismo programa, como hace una radio de coche.
+Census: every station at once	Censo: todas las emisoras a la vez
+Reads every station inside the capture at the same time, without tuning. A wider capture covers more of the band.	Lee todas las emisoras dentro de la captura a la vez, sin sintonizar. Una captura más ancha cubre más de la banda.
+Run census	Ejecutar censo
+needs a capture of at least 1 MHz	necesita una captura de al menos 1 MHz
+Antenna direction	Dirección de la antena
+Turn the antenna to a heading, type it, press Add reading. After 4 or more headings that go around the compass the best direction is shown.	Gire la antena a un rumbo, escríbalo y pulse Añadir lectura. Tras 4 o más rumbos que recorran la brújula se muestra la mejor dirección.
+heading (deg)	rumbo (grados)
+Add reading	Añadir lectura
+Distant stations	Emisoras lejanas
+Save DX log (CSV)	Guardar registro DX (CSV)
+Could not copy the file into the settings folder	No se pudo copiar el archivo a la carpeta de ajustes
+%d files imported, %d skipped (not TMC lists or tables).	%d archivos importados, %d omitidos (no son listas ni tablas TMC).
+Table %d%s. Locations from your table (%zu).	Tabla %d%s. Ubicaciones de su tabla (%zu).
+, enhanced mode	, modo mejorado
+Table %d%s. Locations are shown as codes: import your country's location table.	Tabla %d%s. Las ubicaciones se muestran como códigos: importe la tabla de ubicaciones de su país.
+Your location table is number %d, the station uses table %d: the names may be wrong.	Su tabla de ubicaciones es la número %d, la emisora usa la tabla %d: los nombres pueden ser incorrectos.
+No messages yet.	Aún no hay mensajes.
+diversion advised	se recomienda desvío
+%s; received %d min ago, expires in %d min	%s; recibido hace %d min, caduca en %d min
+TMC tables and log	Tablas y registro TMC
+Your files: %zu events, %zu locations (in %s).	Sus archivos: %zu eventos, %zu ubicaciones (en %s).
+Import file...	Importar archivo...
+An event list or a location table (CSV with ; , or tab, or a TISA .DAT file); the columns are found on their own	Una lista de eventos o una tabla de ubicaciones (CSV con ; , o tabulador, o un archivo TISA .DAT); las columnas se detectan solas
+Import folder...	Importar carpeta...
+Every list and table in a folder, such as the TISA exchange files (POINTS, ROADS, SEGMENTS, NAMES, OFFSETS ...)	Todas las listas y tablas de una carpeta, como los archivos de intercambio TISA (POINTS, ROADS, SEGMENTS, NAMES, OFFSETS ...)
+Remove all	Eliminar todo
+The TMC files were removed from the settings folder.	Los archivos TMC se eliminaron de la carpeta de ajustes.
+Event language	Idioma de los eventos
+Write a log (CSV and text)	Escribir un registro (CSV y texto)
+Log file...	Archivo de registro...
+No log file set: choose one and every new message is written to it.	No hay archivo de registro: elija uno y cada mensaje nuevo se escribirá en él.
+Logging to %s.csv and .txt	Registrando en %s.csv y .txt
+Now playing	Reproduciendo ahora
+Text (eRT)	Texto (eRT)

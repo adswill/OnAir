@@ -1715,3 +1715,452 @@ Search artist, title, station
 %zu songs (kept in %s)
 Artist
 Nothing yet: stations that tag their songs (RadioText+ on FM, DL Plus on DAB) fill this list.
+No KrakenSDR / KerberosSDR found (dongles with serials 1000 to 1004), or the RTL-SDR library is missing.
+: press Calibrate before measuring.
+Dual AD9361: 
+Two channels: the direction finder needs the antenna array's geometry for them (a pair: use the interferometer) and a calibration.
+Calibration failed: the channels are not coherent, or the noise source did not switch.
+Steer a receive beam of the array. The chosen beam can feed the receiver as a virtual input (Beam 1 to Beam 4).
+Delay and sum
+MVDR (Capon)
+Null steering (LCMV)
+Beamformer
+Follow the strongest MUSIC peak
+Azimuth
+Elevation (3D arrays)
+Null toward
+Waiting for samples.
+Response toward the null: %.0f dB
+KrakenSDR / KerberosSDR (USB)
+Dual AD9361 (RX1 + RX2, Pluto clone)
+address##dfpl
+gain dB##dfpl
+Msps##dfpl
+Scan band
+283.5 - 325 kHz, 0.5 kHz steps
+About 6 s on each channel, so a whole frame fits. Every station heard is listed once with its strongest frequency; Stop keeps the list.
+listening on
+Bit rate
+Drones above 120 m, within 5 km of an airport, or near a manned aircraft heard on ADS-B at the same time (needs ADS-B running as the second mode). Each drone and reason once per 10 minutes.
+No pulse pairs yet. Tune to the reply frequency of a DME beacon near an airport or on an airway; a beacon usually needs a line of sight, and the channel table in the Known frequencies list helps.
+TACAN radial
+Voice codec loaded
+AMBE+2 plug-in. Encrypted calls are shown as ENC and not decoded.
+AMBE+2 through the mbelib you installed. Encrypted calls are not decoded.
+Voice codec missing
+DMR uses AMBE+2. Install the plug-in from the help. Calls are still found and logged.
+Trunked system
+Adjacent site
+rest channel
+group
+Hytera XPT
+Field positions
+Inferred from the control blocks. The maker publishes no description.
+free LCN
+Talkgroup activity
+Show on map##wlmap
+Call list
+last
+continues
+no data in this frame
+data in this frame
+finishes here
+reserved
+none in this mode
+slow data
+Find DRM
+Looks a few seconds at each short wave band for channels shaped like DRM and lists them. A radio that captures at least 500 kHz is needed. The shape is a guess until it decodes.
+Stop finding##drm
+Stopped.
+Stopped: you tuned by hand.
+Stopped: the receiver was stopped.
+No DRM-shaped channel found right now.
+Done.
+Looking at %.3f MHz (%d of %d).
+Decode
+scheduled now: %s
+Schedule updated.
+Broadcast schedule (drm.org)
+Update from drm.org
+Get the schedule from drm.org
+Downloads the current DRM broadcast schedule from the DRM Association's web site (one page, about 300 KB). A copy is kept for offline use. Nothing else is sent.
+No schedule yet: get it from drm.org (needs the internet once).
+Season %s (%s to %s), updated %s; this copy fetched %s. All times UTC.
+On air now
+Only the broadcasts scheduled for this minute (and the ones whose days are not known). Off: the whole schedule, the next start first.
+All regions
+Nothing scheduled on air right now in this region. Untick On air now for the whole list.
+No entries.
+Language / target
+Tune to %.0f kHz and decode. %s
+on air now
+maybe now (days not fixed)
+times not listed
+Other frequencies this station announces: the same multiplex, or the same programme on AM, FM or DAB. Click to tune. Greyed: not on the air now by its own schedule.
+same multiplex
+alternative programme
+Stations heard
+Programme
+Frequencies, kHz
+Channel filter
+Keeps only the DRM channel width and drops the AM stations beside it. 10 kHz: most DRM30 broadcasts. The box in the spectrum follows this choice (off: the occupancy found in the signal). The receiver still detects the occupancy itself. Changing it restarts the search.
+DOCSIS
+upstream
+downstream
+ITU-T J.83 annex B: North American cable, 64-QAM or 256-QAM with its own error correction.
+Looking for the announcement channel. It can take a few seconds once the carrier is locked.
+Announcement channel from
+Times the stream changed
+Network information
+(unnamed network)
+Service information
+(not named yet)
+complete, checksum wrong
+complete
+Could not write
+The file is no longer held by the receiver
+no file yet
+Files
+Announcement channel
+no session yet
+Some sessions use ROUTE. OnAir lists them but does not receive them yet.
+DVB-NIP: internet data sent over a DVB-S2 satellite carrier. Set the carrier in the tuning bar.
+no services yet
+symbol rate
+GSE frames
+IP packets
+UDP datagrams
+Announcement
+Auto measures the width of the carrier in the spectrum. Set it by hand for weak or narrow carriers.
+Feed hunter: try every narrow carrier
+Contribution feeds: carriers up to 12 Msym/s, tried one by one for 20 seconds. Carriers that appear after the first 30 seconds are marked new. A carrier that never locks may be another standard or not TV at all.
+No narrow carrier found yet.
+trying
+Try the rest again
+ISS HamTV preset
+ISS HamTV: 2395 MHz, DVB-S, 2.0 Msym/s, FEC 1/2. Needs an S-band antenna and pass tracking; check ARISS for whether it is on.
+TPS decoded
+OFDM found
+Searching
+Codewords ok/bad
+SNR from the continual pilots (dB)
+Start the receiver with DVB-SH selected.
+channel width
+waveform
+TDM (SH-B)
+TDM
+code rate
+time interleaver
+low latency
+signalled; the low latency bursts (annex B) are not separated
+OFDM
+cell id
+TPS frames
+codewords
+input rate
+too low for DVB-SH
+Automatic tries 5, 8, 7, 6 and 1.7 MHz until OFDM symbols are found.
+OFDM and TDM
+OFDM (SH-A)
+Automatic tries each channel width as OFDM and then as TDM (the satellite form, whose symbol rate is found from the table of the standard).
+TDM scrambling code
+The physical layer scrambling sequence number n of the TDM waveform; 0 is the default of a single-beam system.
+Low-priority stream
+Hierarchical 16-QAM carries two streams: the robust high-priority one (default) and the low-priority one.
+This satellite is below your horizon.
+Point the antenna %s (%.0f deg), %.1f deg up.
+Chosen from your position as the highest satellite.
+Undo##easesat
+Auto band
+Listens 30 s on each band used in your region, settles where devices are heard and keeps sampling the others. One radio can still miss a device that sends rarely. Tuning by hand turns it off.
+Starts when the receiver runs.
+Auto band off: you tuned by hand.
+On %.2f MHz, where decodes arrive.
+Looking for devices, now on %.2f MHz.
+%d repeaters from Open Repeater, downloaded %s
+%d repeaters, %d rows skipped
+Repeaters near me
+Lists the repeaters closest to your position from a list you import. Clicking one tunes to it.
+Import list...
+Download from Open Repeater
+Downloads the repeaters within 300 km of your position from openrepeater.org (CC0 data) with your own API key (free account, 30 requests a day), and keeps a copy on this computer. Needs your position (View > Map) and the key below.
+Open Repeater API key
+Repeater data: Open Repeater (openrepeater.org), CC0. Your key and the list stay on this computer; nothing is bundled.
+OnAir ships no repeater list. Download one from Open Repeater with your own free API key, or export a CSV from a repeater directory you use (columns for the output frequency and the position) and import it here. It stays on this computer.
+Set your position (View > Map) to see the ones near you.
+None within 300 km in this list.
+Call
+Transponders this network announces
+Pol
+Mod
+this one
+Align
+A large level bar with peak hold, for pointing a dish.
+Align the dish
+no signal yet
+Peak %.1f dB
+Sound tone
+Rises with the level, so you can aim without looking at the screen. Off until ticked.
+Move the dish in small steps and let the bar settle after each one.
+The voice codec for this mode is not installed. Calls and data still decode, the sound stays off.
+Hide##codecnote
+Needs a user test
+Written from the public Eurobalise specification (UNISIG SUBSET-036) only; no real recording was available. EBICab 700 and 900 telegram formats are not public and are not decoded: such bursts are listed with their length.
+Radio: HackRF or another receiver that reaches 4.2 MHz at 4 Msps or more, antenna: a small loop near the track-side antenna.
+The up-link is a magnetic field around 4.234 MHz (FSK 3.951 / 4.516 MHz, 564.48 kbit/s). It exists only while a train's 27.095 MHz tele-powering field is over the balise. The radio is tuned 1 MHz higher so the signal stays clear of the DC spike.
+Copies
+no telegrams yet
+Balise in group
+Group size
+no balises yet
+First bits (hex) and hint
+no other bursts
+Balise
+telegrams
+without a telegram
+data rate
+Telegram
+The speakers could not be opened.
+The radio's sound output could not be opened.
+Transmit time-out: the radio waits until the EchoLink station stops.
+password
+saved (type to change)
+A callsign validated by EchoLink (echolink.org) is needed. The password is kept in the settings and never shown or logged.
+Repeaters
+Conferences
+Search callsign, place or node
+Refresh list
+Description
+Node
+Add to the conference
+Connect to
+That station is not in the list any more: refresh it.
+Disconnect everyone
+Disconnect
+Hosting a conference: %s connected
+Packets in / lost
+calling
+RECEIVING
+quiet
+not transmitting
+Hold to talk
+Talk (latched)
+VOX
+Station info
+Type a message and press Enter
+Packets in %llu, out %llu, lost %llu
+Directory servers
+UDP port (audio; control is the next one)
+Accept calls from other stations
+Host a conference (everyone who connects hears everyone)
+Stations at most
+Use the conference's own callsign (*NAME*), registered for it at echolink.org.
+Proxy (relay)
+For a computer whose UDP ports cannot be reached: everything goes through one TCP connection to an EchoLink proxy.
+Proxy host
+empty = no proxy
+Proxy port
+empty = public proxy
+Proxy password
+Takes effect at the next log-in (Log out, then Log in).
+VOX threshold (dBFS)
+VOX hold (ms)
+Find sound devices
+Speakers
+IP address
+Connect to this address
+Not an IPv4 address, or already connected.
+Link to RF channel
+(off by default)
+Linking EchoLink to a radio
+I understand, turn the link on
+Radio audio in (its speaker)
+Radio audio out (its microphone)
+Squelch (dBFS)
+The radio's own VOX
+Hamlib (CAT, RTS or DTR)
+Keying
+Hamlib model
+Port or host:port
+CAT command
+RTS line
+DTR line
+PTT by
+Tail (ms)
+Transmit time-out (s, 0 = none)
+EchoLink
+Log in and list stations
+Log out
+working...
+Account
+Connection
+RF link
+Proxy:
+UDP ports 5198 and 5199 must reach this computer (forward them on the router) for stations to hear you, or use a proxy (Advanced).
+connecting...
+Payload (hex)
+Observation only: this radio never transmits WiFi, never deauthenticates and never captures passwords.
+networks
+clients
+Clients
+Asked for
+no networks yet
+Show the strongest five
+Networks per channel (bar) and the strongest signal seen on it (dBm). Few networks on a channel = a good one to use; channels 1, 6 and 11 do not overlap.
+Data (hex)
+Frame (hex)
+Every parameter of the selected radio. Changes apply with Listen (or Apply while listening).
+Baud (serial)
+Channel (0-125)
+Data rate
+Address width (3-5)
+Address (hex, first byte first)
+Auto acknowledge
+Retry delay (x250 us, 0-15)
+Retries (0-15)
+Payload length (0 = dynamic, 1-32)
+Power
+Promiscuous (find unknown addresses)
+The chip is set to a 2-byte address with no CRC and the raw bytes are searched for frames by OnAir. Sees much less than the SDR mode: only frames the chip's matcher lets through.
+Channel (0 = hop)
+Hop time (ms)
+Channels (bit mask 37/38/39)
+Active scan
+Power (0-7)
+Channel (11-26)
+WiFi is receive only: this radio never transmits WiFi.
+The firmware does not transmit 802.15.4 yet.
+Arm
+Text instead of hex
+No acknowledge
+Send
+The payload is not valid hex.
+sent
+nRF24 / ESP32 radio
+An ESP32 board on USB (with an nRF24L01+ module for 2.4 GHz packets) as a receiver: nRF24 packets, Bluetooth LE advertising and WiFi networks. Firmware: firmware/esp32. Not yet tried on a real board.
+Rescan
+No USB serial port found. Plug the ESP32 in (a USB-serial driver may be needed).
+No nRF24 module found on the SPI bus (check the wiring and the 3.3 V supply).
+Auto, hopping
+An ESP32 that is not joined to an access point sends ESP-NOW on channel 1 unless its program sets another; one joined to a network uses the network's channel. Auto steps through the channels.
+Dwell
+Channel 14
+Japan only, 2484 MHz
+List frames with a bad FCS
+ESP-NOW frames whose checksum failed are listed in Messages, marked; they never count as a device
+Forget every device and message heard so far
+start the receiver to see the ESP-NOW devices around you
+no ESP-NOW devices yet
+Put in front of every line you send ("Name: text"), as a Flipper puts its own name
+Encryption
+the Flippers' password
+key set
+needs 64 hex digits
+no key yet
+The key as a Flipper shows it under Key > Display:
+Send with
+no radio that can transmit
+TX gain
+The radio's own TX gain. A Flipper in the same room needs very little; the HackRF's +14 dB amplifier stays off
+half duplex: the receiver pauses while a line is sent
+the receiver keeps listening while it sends
+start the receiver to hear the Flippers (you can still send)
+nothing heard yet: on the Flipper open Apps > Sub-GHz > ESubGhzChat, the same frequency, and the same encryption
+(encrypted)
+an encrypted line this key does not open (set the Flippers' password or key above)
+a repeat of an encrypted line, dropped (as a Flipper drops it)
+type a line for the Flippers, Enter sends
+Connect a radio that can transmit (HackRF, PlutoSDR, LimeSDR, USRP, bladeRF)
+sending on
+more waiting
+lines go out on
+, encrypted (AES-256-GCM)
+, in the clear
+Forget the chat and the packets heard so far
+Octets
+Payload
+no Flipper heard yet
+sending
+paused for sending
+Chat frequency
+433.92 MHz is the app's default; the Flippers must all use the same frequency
+Receive only. Fleet Broadcast is a 16 channel, 75 Bd multiplex sent as 1200 Bd differential BPSK from UHF military SATCOM satellites. Channel 0 is for synchronisation; the other channels are usually random-looking, encrypted data. This screen finds the carrier, the clock and the frame and shows what each channel looks like. Nothing is decoded and nothing is decrypted.
+sync pattern (repeats)
+reversals 1010...
+idle (constant)
+random-looking, probably encrypted: not decoded
+not enough data
+One row per frame, newest at the bottom, one column per channel (0 on the left); a filled cell is a 1 bit.
+start the receiver to look for a Fleet Broadcast carrier
+Clear##fbr
+Forget the log and the symbol count
+no bits yet: waiting for a BPSK carrier with a 1200 Bd clock
+Several columns of the 16-bit frame repeat, so the frame start cannot be told. The columns are shown as they come.
+Bits are flowing but no column repeats yet (the sync pattern of channel 0 is not published: a repeat of 3 to 64 frames is looked for). The columns are shown as they come.
+Col
+Changes
+Ones
+Last 64 bits (hex)
+Frames as 16 bit words (hex, channel 0 is the top bit, newest last)
+No plain text is expected here: the public description has never seen any on Fleet Broadcast. A random-looking channel is shown as hex and left alone.
+no BPSK carrier heard yet
+listed carrier
+acquisition
+symbol clock
+decision quality
+Last bits as received (the polarity is not published)
+What each part rests on:
+Carriers 250.450, 250.550 and 250.650 MHz; 16 channel, 75 Bd multiplex; differential BPSK at 1200 Bd; channel 0 for synchronisation; the other channels usually random-looking, encrypted data, sometimes KG-84; no plain text ever seen: the description on r00t.cz (Fleet Broadcast Decoder v0.5, 2009).
+16 channels of 75 Bd make 1200 Bd: a frame is 16 bits, one bit per channel. A US Navy FLTSATCOM shore-terminal description also gives 75 bit/s subchannels sent time-division multiplexed at 1200 bit/s.
+The software on that page is personal-use, binary only: none of it is used. Everything here is written from the description.
+Not published, so not claimed: the sync pattern of channel 0, the pulse shape, the bit polarity, any message framing inside a channel, which satellite uses which carrier. The frame start is found as the one column of the 16-bit frame that repeats (3 to 64 frames) and taken for channel 0: that is an assumption, not a check against the real sync word. Use the polarity switch if the idle channels look swapped.
+Checked only on simulated signals built from the description (the test sync pattern is our own 31-bit sequence). No real recording was available. Nothing is decrypted and nothing is transmitted. Know your local rules before receiving.
+Carriers (click to tune)
+The three Fleet Broadcast carriers listed on r00t.cz. The satellite's Doppler shift of a few kHz is searched around the tuned frequency.
+Invert bits##fbr
+The bit polarity is not published. Switch it when the idle channels look swapped.
+bearing
+FLARM proximity
+Proximity alert
+Alerts once when an aircraft enters the distance and altitude band around the receiver position (the station). Off by default.
+distance and +/- altitude band
+other station
+outside the capture
+Go to the strongest
+Moves to the strongest alternative frequency and keeps it only if the programme code (PI) is the same.
+Follow automatically
+When this station gets weak, moves to a stronger frequency of the same programme, as a car radio does.
+Census: every station at once
+Reads every station inside the capture at the same time, without tuning. A wider capture covers more of the band.
+Run census
+needs a capture of at least 1 MHz
+Antenna direction
+Turn the antenna to a heading, type it, press Add reading. After 4 or more headings that go around the compass the best direction is shown.
+heading (deg)
+Add reading
+Distant stations
+Save DX log (CSV)
+Could not copy the file into the settings folder
+%d files imported, %d skipped (not TMC lists or tables).
+Table %d%s. Locations from your table (%zu).
+, enhanced mode
+Table %d%s. Locations are shown as codes: import your country's location table.
+Your location table is number %d, the station uses table %d: the names may be wrong.
+No messages yet.
+diversion advised
+%s; received %d min ago, expires in %d min
+TMC tables and log
+Your files: %zu events, %zu locations (in %s).
+Import file...
+An event list or a location table (CSV with ; , or tab, or a TISA .DAT file); the columns are found on their own
+Import folder...
+Every list and table in a folder, such as the TISA exchange files (POINTS, ROADS, SEGMENTS, NAMES, OFFSETS ...)
+Remove all
+The TMC files were removed from the settings folder.
+Event language
+Write a log (CSV and text)
+Log file...
+No log file set: choose one and every new message is written to it.
+Logging to %s.csv and .txt
+Now playing
+Text (eRT)
