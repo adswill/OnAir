@@ -379,12 +379,12 @@ static void testListeners() {
 static void testInternetListeners() {
     ShareSettings d; d.maxUsers = 12;   // the default link: auto (relay first)
     onair_server::ConfigFile c; c.parse(buildServerConf(d, resolvePlan(d, rtl()), 8073, 8765, "", ""));
-    CHK(c.get("app_home") == "0" && c.flag("app_public", false) && !c.flag("app_public_tune", true) && c.get("app_public_max") == "12");
-    CHK(c.get("web_auth") == "open" && c.get("web_control").empty());   // everyone tunes their own channel; the radio's centre, gain and mode stay the owner's
+    CHK(c.get("app_home") == "0" && c.flag("app_public", false) && c.flag("app_public_tune", false) && c.get("app_public_max") == "12");
+    CHK(c.get("web_auth") == "open" && c.get("web_control").empty());   // visitors tune inside the span the owner set (never a hardware retune); the radio's centre, gain and hardware stay the owner's
     for (const char* l : {"relay", "tunnel", "own"}) {
         ShareSettings t; t.link = l;
         onair_server::ConfigFile ct; ct.parse(buildServerConf(t, resolvePlan(t, rtl()), 8073, 8765, "", ""));
-        CHK(ct.flag("app_public", false) && !ct.flag("app_public_tune", true) && ct.get("app_home") == "0");
+        CHK(ct.flag("app_public", false) && ct.flag("app_public_tune", false) && ct.get("app_home") == "0");
     }
     ShareSettings lan; lan.link = "lan";
     onair_server::ConfigFile cl; cl.parse(buildServerConf(lan, resolvePlan(lan, rtl()), 8073, 8765, "", ""));
