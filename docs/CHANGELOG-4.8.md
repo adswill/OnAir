@@ -7,13 +7,13 @@ OnAir 4.8 adds ten new modes (MUSE Hi-Vision, DVB-NIP, Auracast, LR-FHSS, Wirele
 
 | System | File |
 |---|---|
-| macOS 15 or later, Apple silicon | `OnAir-4.8.0-macos-arm64.dmg` |
-| macOS 15 or later, Intel | `OnAir-4.8.0-macos-x86_64.dmg` |
-| Windows 10 / 11, 64-bit | `OnAir-4.8.0-windows-x64-setup.exe` or `OnAir-4.8.0-windows-x64.zip` |
-| Linux x86-64 | `onair_4.8.0_amd64.deb`, `OnAir-4.8.0-linux-x86_64.AppImage` or `onair-4.8.0-linux-x86_64-portable.tar.gz` |
-| Linux arm64 | `onair_4.8.0_arm64.deb`, `OnAir-4.8.0-linux-aarch64.AppImage` or `onair-4.8.0-linux-aarch64-portable.tar.gz` |
-| Raspberry Pi 4 / 5 | `OnAir-4.8.0-raspberrypi-arm64.img.xz` (docs/RASPBERRY-PI.md) |
-| Android 9 or later, arm64 | `OnAir-4.8.0-android.apk` |
+| macOS 15 or later, Apple silicon | `OnAir-4.8-macos-arm64.dmg` |
+| macOS 15 or later, Intel | `OnAir-4.8-macos-x86_64.dmg` |
+| Windows 10 / 11, 64-bit | `OnAir-4.8-windows-x64-setup.exe` or `OnAir-4.8-windows-x64.zip` |
+| Linux x86-64 | `onair_4.8_amd64.deb`, `OnAir-4.8-linux-x86_64.AppImage` or `onair-4.8-linux-x86_64-portable.tar.gz` |
+| Linux arm64 | `onair_4.8_arm64.deb`, `OnAir-4.8-linux-aarch64.AppImage` or `onair-4.8-linux-aarch64-portable.tar.gz` |
+| Raspberry Pi 4 / 5 | `OnAir-4.8-raspberrypi-arm64.img.xz` (docs/RASPBERRY-PI.md) |
+| Android 9 or later, arm64 | `OnAir-4.8-android.apk` |
 
 `SHA256SUMS` lists the checksum of every file. **Measured** numbers come from OnAir's own generated test signals, not from over-the-air recordings, unless a line says so.
 

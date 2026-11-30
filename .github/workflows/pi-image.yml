@@ -4,12 +4,12 @@ run-name: Raspberry Pi image ${{ inputs.version || inputs.deb_run_id || 'latest 
 # The ready Raspberry Pi image (docs/RASPBERRY-PI.md): the official Raspberry Pi OS Lite arm64 image with the OnAir arm64 .deb installed,
 # the headless server and its web page switched on, onair.local through avahi, and onair-config.txt on the boot drive.
 # It only produces an artifact (OnAir-<version>-raspberrypi-arm64.img.xz + .sha256): nothing is attached to a release here.
-# Where the .deb comes from: deb_run_id (the linux-arm64 artifact of a Release run), else version (a published release, e.g. 4.7.0), else the latest release.
+# Where the .deb comes from: deb_run_id (the linux-arm64 artifact of a Release run), else version (a published release, e.g. 4.7), else the latest release.
 on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Release whose arm64 .deb goes into the image (e.g. 4.7.0); empty = the latest published release"
+        description: "Release whose arm64 .deb goes into the image (e.g. 4.7); empty = the latest published release"
         required: false
       deb_run_id:
         description: "Instead: the id of a Release workflow run whose linux-arm64 artifact holds the .deb"
