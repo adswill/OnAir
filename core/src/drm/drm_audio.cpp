@@ -6,6 +6,7 @@
 #include "dect2/drm/drm_aac.h"
 #include "dect2/drm/drm_fec.h"
 #include "dect2/drm/drm_usac_lib.h"
+#include "dect2/drm/xaac_lib.h"
 #include "dect2/drm/drm_usac_ext.h"
 #include "dect2/common/diag.h"
 #include "dect2/dsp/exact_resampler.h"
@@ -294,6 +295,8 @@ struct AudioDecoder::Impl {
     AVCodecContext* ctx = nullptr;
     AVFrame* frame = nullptr;
     AVPacket* pkt = nullptr;
+    std::unique_ptr<XaacSession> xaac;     // the optional libxaac decoder (xaac_lib.h), tried first; falls through to libfdk-aac when absent or refused
+    uint64_t xGen = 0;                     // the XaacLib generation openXhe() saw
     std::unique_ptr<UsacSession> fdk;      // the optional libfdk-aac decoder (loaded at run time), used before FFmpeg when it is there
     std::shared_ptr<UsacExternalDecoder> ext;   // the platform / plug-in decoder (drm_usac_ext.h) when it is the one in use
     uint64_t extGen = 0;
@@ -323,6 +326,7 @@ struct AudioDecoder::Impl {
         if (ctx) avcodec_free_context(&ctx);
         if (frame) av_frame_free(&frame);
         if (pkt) av_packet_free(&pkt);
+        xaac.reset();
         fdk.reset();
         if (ext) { ext->close(); ext.reset(); }
         aac.release();
@@ -339,6 +343,12 @@ struct AudioDecoder::Impl {
         char nb[160];
         snprintf(nb, sizeof nb, "xHE-AAC, %.1f kHz %s", cfg.rateHz() / 1000.0, cfg.mode == 2 ? "stereo" : "mono");
         libGen = UsacLib::generation();
+        xGen = XaacLib::generation();
+        if (const XaacLib xl = XaacLib::shared(); xl.ok()) {
+            xaac.reset(new XaacSession(xl));
+            if (xaac->open(asc)) { open = true; info = std::string(nb) + " (libxaac)"; baseInfo = info; return true; }
+            xaac.reset();   // refused: the libfdk-aac / FFmpeg path below takes over
+        }
         if (const UsacLib lib = usacLib(); lib.ok()) {
             fdk.reset(new UsacSession(lib));
             if (fdk->open(asc)) { open = true; info = std::string(nb) + " (libfdk-aac)"; baseInfo = info; return true; }
@@ -430,7 +440,7 @@ struct AudioDecoder::Impl {
     }
 
     bool decodeAu(const std::vector<uint8_t>& au, std::vector<float>& out) {
-        if (cfg.coding == 3 && !fdk && !ext && (libGen != UsacLib::generation() || extGen != usac_ext::generation())) openXhe();   // "Look again" in the DRM panel: libfdk-aac added while running
+        if (cfg.coding == 3 && !fdk && !ext && (libGen != UsacLib::generation() || xGen != XaacLib::generation() || extGen != usac_ext::generation())) openXhe();   // "Look again" in the DRM panel: libfdk-aac added while running
         if (!open) return false;
         if (!started) {
             if (au.empty() || !(au[0] & 0x80)) { gap(out, auOut); return false; }   // usacIndependencyFlag: the first frame the decoder can start with
@@ -454,9 +464,14 @@ struct AudioDecoder::Impl {
             decFails = 0;
             return true;
         }
-        if (fdk) {
+        if (xaac || fdk) {
             std::vector<int16_t> pcm; int rate = 0, ch = 0;
-            if (!fdk->decode(au, pcm, rate, ch)) { decFails++; char eb[100]; snprintf(eb, sizeof eb, "libfdk-aac returned no audio (%s returned 0x%x)", fdk->lastStep(), (unsigned)fdk->lastError()); DIAG_DEBUG_EVERY(284646, 5, "The libfdk-aac decoder returned no audio for an xHE-AAC frame (%s returned 0x%x), so the frame is replaced by a gap.", fdk->lastStep(), (unsigned)fdk->lastError()); lastErr = eb; gap(out, auOut); return false; }
+            const bool got = xaac ? xaac->decode(au, pcm, rate, ch) : fdk->decode(au, pcm, rate, ch);
+            if (!got) {
+                decFails++;
+                char eb[100]; snprintf(eb, sizeof eb, "%s returned no audio (%s returned 0x%x)", xaac ? "libxaac" : "libfdk-aac", xaac ? xaac->lastStep() : fdk->lastStep(), (unsigned)(xaac ? xaac->lastError() : fdk->lastError()));
+                lastErr = eb; gap(out, auOut); return false;
+            }
             const size_t n = pcm.size() / (size_t)ch;
             rin.resize(n);
             for (size_t i = 0; i < n; i++) rin[i] = cf32(pcm[i * (size_t)ch] / 32768.f, pcm[i * (size_t)ch + (size_t)(ch > 1 ? 1 : 0)] / 32768.f);
@@ -503,7 +518,7 @@ struct AudioDecoder::Impl {
         }
         // the frames are good (CRC); whether sound comes out depends on the decoder
         if (samples > before) { state = 2; info = baseInfo; }
-        else if (decFails >= 3) { state = 1; info = baseInfo + ": the frames are fine but the xHE-AAC decoder refuses this stream (" + lastErr + ")" + (fdk || ext ? "" : std::string("; FFmpeg has no MPS212 and no eSBR tools, install ") + UsacLib::libraryHint() + ", see docs/CODECS.md"); }
+        else if (decFails >= 3) { state = 1; info = baseInfo + ": the frames are fine but the xHE-AAC decoder refuses this stream (" + lastErr + ")" + (fdk || xaac || ext ? "" : std::string("; FFmpeg has no MPS212 and no eSBR tools, install ") + UsacLib::libraryHint() + ", see docs/CODECS.md"); }
         else if (state != 2) state = 1;
     }
 
@@ -586,7 +601,7 @@ bool AudioDecoder::decodable() const { return p_->open; }
 void AudioDecoder::reset() {
     Impl& d = *p_;
     d.xhe.reset();
-    if (d.open && d.started) { if (d.ctx) avcodec_flush_buffers(d.ctx); if (d.fdk) d.fdk->open(xheAscFromSdc(d.cfg)); if (d.ext) d.ext->flush(); }
+    if (d.open && d.started) { if (d.ctx) avcodec_flush_buffers(d.ctx); if (d.fdk) d.fdk->open(xheAscFromSdc(d.cfg)); if (d.xaac) d.xaac->open(xheAscFromSdc(d.cfg)); if (d.ext) d.ext->flush(); }
     d.started = false;
     if (d.aacOk) d.aac.reset();
 }
