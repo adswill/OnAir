@@ -4757,3 +4757,420 @@ captions	feliratok
 Teletext	Teletext
 pages	oldalak
 3-D comb (still pictures)	3D fésű (álló képek)
+Takes colour from the frame before where the picture is still, so it is cut cleanly. Moving parts keep the normal comb. Off by default.	A kép a fagyott kép előző kockájából veszi a színt, így tisztán vágódik. A mozgó részek megtartják a szokásos fésűzést. Alapértelmezésben ki.
+Sound noise gate	Hangzajkapu
+Mutes the FM sound between words, where only noise is left. Off keeps all sound. At weak signals it can also mute speech.	Szavak között elnémítja az FM-hangot, ahol már csak zaj van. Kikapcsolva minden hang szól. Gyenge jelnél a beszédet is elnémíthatja.
+Weak FM sound	Gyenge FM-hang
+Demodulates the FM sound with a phase-locked loop instead of the discriminator, which can keep the sound at weaker signals. Off keeps the classic demodulator.	Fáziszárt hurokkal demodulálja az FM-hangot a diszkriminátor helyett, ami gyengébb jelnél is megtarthatja a hangot. Kikapcsolva a klasszikus demodulátor marad.
+Click a broadcast to select it.	Kattintson egy adásra a kiválasztásához.
+Stream %d	%d. folyam
+Broadcast Code (up to 16 characters)	Adássági kód (legfeljebb 16 karakter)
+Access	Hozzáférés
+Codec	Kodek
+Streams	Folyamok
+public	nyilvános
+no broadcast yet	még nincs adás
+Broadcasts	Adások
+No TV signal on this frequency: still listening...	Nincs TV-jel ezen a frekvencián: még hallgatom...
+No TV signal found here. Tune to a TV channel (or pick the standard by hand in the mode list).	Itt nincs TV-jel. Hangoljon egy TV-csatornára (vagy válassza ki kézzel a szabványt a módlistában).
+Unsure what this is (%s): looking again...	Nem biztos, mi ez (%s): újra keresem...
+Unsure: %s. Pick the standard by hand in the mode list.	Bizonytalan: %s. Válassza ki kézzel a szabványt a módlistában.
+Found %s. The %s receiver is locking...	Megvan: %s. A %s vevő éppen zárolódik...
+Listening for a digital voice signal...	Digitális hangjelre várakozás...
+Unsure: 	Bizonytalan: 
+. Still listening...	. Még hallgatom...
+Listening to the channel...	Csatorna hallgatása...
+TV (auto)	TV (automatikus)
+Digital voice (auto)	Digitális hang (automatikus)
+Try again	Újrapróbálás
+heading	irány
+%d vehicles	%d jármű
+Sweep peak	Pásztázási csúcs
+time (s)	idő (mp)
+peak (dB)	csúcs (dB)
+nothing yet	még semmi
+Could not reach the map server	A térképszerverrel nem sikerült kapcsolatot teremteni
+Sign in with GitHub first.	Először jelentkezzen be GitHubbal.
+The map server did not save it	A térképszerver nem mentette el
+Saved.	Mentve.
+GitHub sign-in goes through the OnAir plugin marketplace, which is not set up in this build yet.	A GitHub-bejelentkezés az OnAir bővítménypiacon keresztül megy, amely ebben az építésben még nincs beállítva.
+Sign-in cancelled.	A bejelentkezés megszakítva.
+The code expired. Press Sign in with GitHub again.	A kód lejárt. Nyomja meg újra a Bejelentkezés GitHubbal gombot.
+Signed in as	Bejelentkezve mint
+The sign-in was refused on GitHub.	A bejelentkezést a GitHub elutasította.
+Signed in with GitHub as	Bejelentkezve GitHubbal mint
+Sign out##badges	Kijelentkezés##badges
+Signs OnAir out of GitHub for the map badges and the plugin marketplace (one sign-in serves both).	Kijelentkezteti az OnAir-t a GitHubról a térképes jelvényekhez és a bővítménypiachoz (egy bejelentkezés mindkettőhöz elég).
+Asking GitHub for a code...	Kód kérése a GitHubtól...
+Open GitHub, sign in there and enter this code:	Nyissa meg a GitHubot, jelentkezzen be ott, és írja be ezt a kódot:
+Open GitHub##badges	GitHub megnyitása##badges
+Copy code##badges	Kód másolása##badges
+Cancel##badgesignin	Mégse##badgesignin
+Sign in with GitHub to earn badges for what you share to the live map, and to show them on a public profile if you want. OnAir shows a code that you enter on github.com; OnAir never sees your password and keeps no GitHub token. The same sign-in is used by the plugin marketplace.	Jelentkezzen be GitHubbal, hogy jelvényeket kapjon azért, amit az élő térképen megoszt, és ha szeretné, nyilvános profilon is megjelenítse őket. Az OnAir egy kódot mutat, amelyet a github.com oldalon ír be; az OnAir sosem látja a jelszavát, és nem tárol GitHub-tokent.
+Sign in with GitHub##badges	Bejelentkezés GitHubbal##badges
+Badge earned	Jelvény megszerezve
+View##badgetoast	Megnézem##badgetoast
+Badges...##mapbadges	Jelvények...##mapbadges
+Sign in with GitHub and earn badges for what you share to the live map; your profile and the leaderboard are on map.on-air.dev.	Jelentkezzen be GitHubbal, és szerezzen jelvényeket az élő térképre megosztottakért; a profilja és a ranglista a map.on-air.dev oldalon van.
+Badges	Jelvények
+Earn badges	Jelvények szerzése
+Your map posts carry your OnAir sign-in, and the map counts what you share for stats and badges. Off: posts are anonymous as before.	A térképes bejegyzései az OnAir-bejelentkezését viselik, a térkép pedig a megosztottakat statisztikához és jelvényekhez számolja. Kikapcsolva: a bejegyzések névtelenek, mint eddig.
+Public profile and leaderboard	Nyilvános profil és ranglista
+Shows your badges and stats at map.on-air.dev/u/<your GitHub login>, lists you on the leaderboard and puts your top badge next to your map name. Off: only you can see them.	A jelvényeit és statisztikáit a map.on-air.dev/u/<az Ön GitHub-neve> címen mutatja, a ranglistára felveszi, és a legjobb jelvényét a térképes neve mellé teszi. Kikapcsolva: csak Ön láthatja őket.
+Use my area for range badges	A területem használata a hatótávolság-jelvényekhez
+Sends the 6-character locator square of your receiver position (about 5 x 2.5 km) with each post, so the map can measure how far you hear. The map uses it for that post and does not store it. Off: no range badges.	Minden bejegyzéshez elküldi a vevő helyzete 6 karakteres lokátor-négyzetét (kb. 5 x 2,5 km), hogy a térkép meg tudja mérni, milyen messzire hall. A térkép csak ehhez a bejegyzéshez használja, nem tárolja. Kikapcsolva: nincsenek hatótávolság-jelvények.
+Set your receiver position first (ADS-B map > receiver location).	Először állítsa be a vevő helyzetét (ADS-B térkép > vevő helye).
+Link my map name to this account	A térképes nevem hozzárendelése ehhez a fiókhoz
+Then only stations signed in with your GitHub account can use the name, and your badge can show next to it.	Ezután a nevet csak a GitHub-fiókjával bejelentkezett állomások használhatják, és a jelvénye mellette megjelenhet.
+Linked map name:	Hozzárendelt térképes név:
+Sharing to the map is off.	A megosztás a térképre ki van kapcsolva.
+Turn it on in the Server menu.	Kapcsolja be a Szerver menüben.
+Refresh##badges	Frissítés##badges
+Open my profile	Profilom megnyitása
+Leaderboard##badges	Ranglista##badges
+Badges:	Jelvények:
+Hours:	Órák:
+Days:	Napok:
+Streak:	Sorozat:
+Objects	Objektumok
+aircraft	légi járművek
+ships	hajók
+countries	országok
+range	hatótávolság
+Badge	Jelvény
+Progress	Haladás
+earned	megszerezve
+Previous channel of the plan	Az előző csatorna a tervben
+Automatic (from your location)	Automatikus (a helyzete alapján)
+type a channel	írjon be egy csatornát
+Show reallocated channels	Átosztott csatornák megjelenítése
+Channel %s of %s: %.3f MHz, %g MHz wide.%s	%s %s csatornája: %.3f MHz, %g MHz széles.%s
+ Reallocated or analog-only today.	 Ma már átosztott vagy csak analóg.
+Channels of %s. The frequency in the box is not on one of them. Change the region in the list.	%s csatornái. A dobozban lévő frekvencia egyikükön sincs. Módosítsa a régiót a listában.
+Next channel of the plan	A terv következő csatornája
+BGAN is the Inmarsat data service. This lists its forward carriers (the satellite to terminal side) and reads the system information each one broadcasts: which satellite, which spot beam, which network, how busy the return channels are. It does not decode voice or data, does not show who is connected, and has only been tested on signals made by the test generator, never on a real BGAN recording.	A BGAN az Inmarsat adatszolgáltatása. Ez a műhold-terminál irányú vivőit sorolja fel, és beolvassa az egyes vivők által sugárzott rendszerinformációt: melyik műhold, melyik körsugárzású folt, melyik hálózat, mennyire foglalt a visszacsatorna
+Stop##bganscan	Leállítás##bganscan
+Scan 1525 - 1559 MHz##bgan	Pásztázás 1525 – 1559 MHz##bgan
+Automatic: steps the radio across the band, a few seconds at each step, and lists every BGAN carrier it can identify.	Automatikus: a rádiót lépésenként végigviszi a sávon, lépésenként néhány másodpercig, és felsorolja az összes azonosítható BGAN-vivőt.
+Clear##bgan	Törlés##bgan
+Save carriers CSV...	Vivők CSV mentése...
+The carriers found as a table	A talált vivők táblázatban
+Save signalling...	Jelzések mentése...
+The network, satellites, spot beams and log as plain text	A hálózat, műholdak, körsugárzású foltok és napló egyszerű szövegként
+scanning step %d of %d	pásztázási lépés: %d / %d
+No carriers yet. Press Scan to walk the band.	Még nincsenek vivők. A sáv bejárásához nyomja meg a Pásztázás gombot.
+Bearer	Hordozó
+Spot	Folt
+Beam	Sugár
+GMR-2 class (IsatPhone type)	GMR-2 osztály (IsatPhone típus)
+not identified	nem azonosított
+global	globális
+regional	regionális
+narrow	keskeny
+Frame structure only: this bearer type's tables are not published, or it is below the code's limit	Csak a keretszerkezet: ennek a hordozótípusnak a táblázatai nem nyilvánosak, vagy a kód határán kívül esik
+What the network broadcasts	Amit a hálózat sugároz
+Primary bearers announced	Bejelentett elsődleges hordozók
+System information	Rendszerinformáció
+BGAN bearers	BGAN-hordozók
+GMR-2 class carriers	GMR-2 osztályú vivők
+FEC blocks good / bad	FEC-blokkok jó / hibás
+Group of carriers	Vivőcsoport
+BGAN	BGAN
+no receiver	nincs vevő
+no source	nincs forrás
+Pick a source	Válasszon forrást
+Add a Radio source block first	Először adjon hozzá egy Rádióforrás-blokkot
+The radio source this block uses	Az általa használt rádióforrás
+Block settings	Blokk beállításai
+Take out of the tabs	Kivétel a fülekből
+Tab with ...	Fül más blokkal:
+Put this block into tabs with another one (or drag it by its title onto the other block's title)	Tegye ezt a blokkot egy másik blokkal közös fülbe (vagy húzza a címsorával a másik blokk címsorára)
+Remove block	Blokk eltávolítása
+No channel	Nincs csatorna
+kHz offset	kHz eltolás
+From the source's tuned frequency; the channel must be inside its capture	A forrás hangolt frekvenciájából; a csatornának a befogásán belül kell lennie
+kHz wide	kHz széles
+squelch dB	zajzár dB
+volume	hangerő
+pan	panoráma
+Start the source: the channel shares its capture.	Indítsa el a forrást: a csatorna osztozik a befogásán.
+Hear this source	Ezt a forrást hallgatom
+Only one receiver plays its sound at a time	Egyszerre csak egy vevő szól
+Demodulator blocks mixed in	Bekevert demodulátor-blokkok
+local	helyi
+Local time	Helyi idő
+No receiver for this block: OnAir runs four at most. Remove another Radio source block, or close a receiver.	Nincs vevő ehhez a blokkhoz: az OnAir legfeljebb négyet futtat. Távolítson el egy másik Rádióforrás-blokkot, vagy zárjon be egy vevőt.
+Resume	Folytatás
+Paused: the source's decoder stops (it runs the General receiver at the same frequency), the other blocks keep working	Szüneteltetve: a forrás dekódere leáll (ugyanazon a frekvencián az Általános vevőt futtatja), a többi blokk működik tovább
+Paused.	Szüneteltetve.
+Another decoder block uses this source: a receiver runs one mode. Add another Radio source block for a second mode at the same time.	Egy másik dekóderblokk használja ezt a forrást: egy vevő egy módot futtat. Adjon hozzá még egy Rádióforrás-blokkot a második móddal egyidejűleg.
+This block has no source (it was removed). Pick one above, or add a Radio source block.	Ennek a blokknak nincs forrása (eltávolították). Válasszon egyet fent, vagy adjon hozzá egy Rádióforrás-blokkot.
+The source has no receiver yet.	A forrásnak még nincs vevője.
+This tool window is on the canvas already	Ez az eszközablak már a vásznon van
+Four receivers at most	Legfeljebb négy vevő
+Add block	Blokk hozzáadása
+New from a template	Új sablonból
+The saved workspaces (they keep their blocks, places, links and settings); New from a template	A mentett munkaterületek (megtartják a blokkjaikat, helyüket, kapcsolataikat és beállításaikat); Új sablonból
+Save as...	Mentés másként...
+Save a copy	Másolat mentése
+Rename	Átnevezés
+Could not write 	Nem sikerült írni: 
+Not a workspace file: 	Nem munkaterület-fájl: 
+Imported 	Importálva: 
+Delete the workspace "%s"?	Törli a(z) „%s” munkaterületet?
+Delete it	Törlés
+Snap	Igazítás
+A moved or resized block settles on the grid and against the edges of the others	Az áthelyezett vagy átméretezett blokk a rácshoz és a többi blokk széleihez igazodik
+grid	rács
+Links	Kapcsolatok
+Lines from each radio source to the blocks that use it	Vonalak minden rádióforrástól az azt használó blokkokhoz
+Let go to put them into tabs	Engedje el, hogy fülekbe kerüljenek
+Workspace	Munkaterület
+A blank canvas: add blocks (radio sources, spectrum, demodulators, audio, decoders, map, satellite tracker, rotator, transmitter ...) and arrange them as you like	Üres vászon: adjon hozzá blokkokat (rádióforrások, spektrum, demodulátorok, hang, dekóderek, térkép, műholdkövető, forgató, adó ...) és rendezze el őket tetszés szerint
+CATS: 9600 bd 2-FSK, the frequency is set in the tuning bar	CATS: 9600 bd 2-FSK, a frekvenciát a hangolósávban állítja be
+no packet yet	még nincs csomag
+no position yet	még nincs pozíció
+needs two packets with a position	két pozíciós csomag kell
+Upload to FELiNET (aprs.fi)	Feltöltés a FELiNET-re (aprs.fi)
+Sends the CATS packets you receive to felinet.cats.radio, which feeds aprs.fi. This uploads what you receive to a public service. Uses your callsign from Settings > Station.	A vett CATS-csomagokat a felinet.cats.radio címre küldi, amely az aprs.fi-t táplálja. Ez a vett adatokat egy nyilvános szolgáltatásnak tölti fel. A Beállítások > Állomás menüben megadott hívójelét használja.
+This build has no TLS, so the upload is not available.	Ez az építés nem tartalmaz TLS-t, ezért a feltöltés nem érhető el.
+Set your callsign in Settings > Station first.	Először állítsa be a hívójelét a Beállítások > Állomás menüben.
+FELiNET	FELiNET
+connected	kapcsolódva
+not connected	nincs kapcsolat
+Base stations heard in this 1.25 MHz channel by their pilot, with the system identity and time from their Sync Channel.	Az ebben az 1,25 MHz-es csatornában pilótajelükkel hallott bázisállomások, a szinkronizációs csatornájukból származó rendszer-azonosítóval és idővel.
+Start the receiver with this mode selected.	Indítsa el a vevőt ezzel a módszerrel.
+Band class %d	Sávosztály %d
+Carrier offset	Vivőeltolódás
+Paging channel	Hívócsatorna
+System time	Rendszer-idő
+Extended paging channel: ch %d	Kiterjesztett hívócsatorna: %d. csatorna
+Local time %s (offset %+.1f h%s), %d leap seconds	Helyi idő %s (eltolás %+.1f ó%s), %d szökőmásodperc
+, daylight saving	, nyári időszámítás
+base stations	bázisállomások
+scans	pásztázások
+LTE-M: SIB1-BR sent (schedulingInfoSIB1-BR %d: %d repetitions, %d bit transport block)%s	LTE-M: SIB1-BR elküldve (schedulingInfoSIB1-BR %d: %d ismétlés, %d bites szállítási blokk)%s
+, system information unchanged	, rendszerinformáció változatlan
+Max power %s, CSG %s, IMS emergency %s	Max. teljesítmény %s, CSG %s, IMS-vészhívás %s
+TDD: uplink-downlink config %d, special subframe config %d	TDD: fel-lefelé konfiguráció %d, speciális alkeret-konfiguráció %d
+Access barring: emergency calls %s	Hozzáférés-tiltás: vészhívások %s
+barred	tiltva
+Access barring, signalling: %s	Hozzáférés-tiltás, jelzés: %s
+Access barring, data: %s	Hozzáférés-tiltás, adat: %s
+UTRA FDD carriers: %d, T-Reselection %d s	UTRA FDD vivők: %d, T-újraválasztás %d mp
+UTRA TDD carriers: %d	UTRA TDD vivők: %d
+GERAN reselection: %d s	GERAN-újraválasztás: %d mp
+GERAN %s ARFCN %s (prio %s, Qrxlevmin %d dBm)	GERAN %s ARFCN %s (prioritás %s, Qrxlevmin %d dBm)
+MBMS areas: %d	MBMS-területek: %d
+Area %d: MCCH every %d frames at offset %d, changes every %d frames, MCS %d, non-MBSFN %d symbols	%d. terület: MCCH %d keretenként, eltolás %d, %d keretenként változik, MCS %d, nem MBSFN %d szimbólum
+SIB14 EAB, all PLMNs: category %s, barred %s	SIB14 EAB, minden PLMN: kategória %s, tiltva %s
+SIB14 EAB %s: category %s, barred %s	SIB14 EAB %s: kategória %s, tiltva %s
+SIB14 EAB %s: not set	SIB14 EAB %s: nincs beállítva
+SIB14 EAB signal threshold index %d	SIB14 EAB jelküszöb-index %d
+Black-listed PCIs: %s	Feketelistás PCI-k: %s
+No public warning received. Cells broadcast these only while an alert or a test is active.	Nincs nyilvános figyelmeztetés. A cellák ezeket csak riasztás vagy teszt alatt sugározzák.
+unlisted identifier	nem listázott azonosító
+Plan	Terv
+Auto: 	Automatikus: 
+Auto: follow the location setting	Auto: a helyzetbeállítás szerint
+The channel plan of the service for your region. Automatic takes it from the country or position set in the setup; the channel numbers and frequencies differ between regions.	A szolgáltatás csatornatervje a régiójához. Az automatikus a beállításnál megadott országból vagy helyzetből veszi; a csatornaszámok és frekvenciák régiónként eltérnek.
+Tune the radio yourself	Hangolja a rádiót kézzel
+Tunes the radio to the middle of the band (or the bottom 8 MHz of a wide one). The VHF bands use 25 kHz channels; the UHF bands use 100 kHz cells. Move the radio with the frequency box to look at another part of a wide band.	A rádiót a sáv közepére hangolja (vagy egy széles sáv alsó 8 MHz-ére). A VHF-sávok 25 kHz-es csatornákat, az UHF-sávok 100 kHz-es cellákat használnak. A frekvenciamezővel mozgassa a rádiót, hogy másikat nézzen.
+Automatic: the strongest open channel	Automatikus: a legerősebb nyitott csatorna
+Pick a channel. With a wide radio every channel of the span is followed at once and this chooses the one you hear.	Válasszon csatornát. Széles rádiónál a tartomány minden csatornáját egyszerre követjük, és ez választja ki azt, amelyiket hall.
+Automatic decides from the signal on each transmission: a constant envelope is FM, a carrier with a changing envelope is AM, no carrier is single sideband (USB or LSB from the side the energy is on). Pick one to force it.	Az automatikus mód az egyes adások jele alapján dönt: állandó burkoló az FM, változó burkolójú vivő az AM, vivő nélkül egyoldalsáv (USB vagy LSB aszerint, melyik oldalon van az energia).
+0 opens at the weakest signal, higher wants a cleaner one. FM channels open on the drop of the noise, AM and single sideband channels on the carrier finder's threshold.	0: a leggyengébb jelnél nyit, magasabb érték tisztább jelet kér. Az FM-csatornák a zaj csökkenésekor, az AM- és egyoldalsávú csatornák a vivőkereső küszöbénél nyitnak.
+De-emphasis##chvde	De-emphasis##chvde
+FM radios send pre-emphasised audio (6 dB per octave, 750 us); this takes it out. Off gives flat audio.	Az FM-adók előhangsúlyozott hangot küldenek (6 dB oktávonként, 750 µs); ez kiveszi. Kikapcsolva lapos hang lesz.
+Scan##chvscan	Pásztázás##chvscan
+Steps the radio through the chosen frequencies and stays on one while it is on the air.	Végigviszi a rádiót a kiválasztott frekvenciákon, és az adás alatt az egyiken marad.
+Plays the first of the chosen channels that opens, stays on it until it has been quiet for the hang time, then goes on.	Lejátssza a kiválasztott csatornák közül az elsőt, amelyik nyit, rajta marad, amíg a tartási idő ideje csendes, majd tovább megy.
+Channels...##chvsl	Csatornák...##chvsl
+All	Mind
+None	Egy sem
+Record##chvrec	Rögzítés##chvrec
+One WAV file per transmission, for every channel of the span: time, channel and frequency in the name.	Adásonként egy WAV-fájl, a tartomány minden csatornájához: az idő, a csatorna és a frekvencia a névben.
+Automatic: the strongest open channel plays. Click a channel in the list to listen to it.	Automatikus: a legerősebb nyitott csatorna szól. Kattintson egy csatornára a listában, hogy hallgassa.
+Listen on	Hallgatás ezen
+On the air at minutes	Adásban percenként
+past the hour (5 minute slots, UTC)	az óra után (5 perces rések, UTC)
+Only channels that are active or heard##chvoa	Csak aktív vagy hallott csatornák##chvoa
+carriers followed	követett vivők
+start the receiver: a wide radio follows every channel at once	indítsa el a vevőt: a széles rádió egyszerre követ minden csatornát
+Tone	Hang
+Total	Összesen
+off the plan	a terven kívül
+not on the air now	most nincs adásban
+OPEN	NYITVA
+no call yet	még nincs hívás
+no MDC-1200 burst heard yet	még nem hallott MDC-1200 burst
+Unit ID	Egységazonosító
+Argument	Argumentum
+Meaning	Jelentés
+no FleetSync burst heard yet	még nem hallott FleetSync burst
+Fleet	Flotta
+Raw words	Nyers szavak
+start the receiver with a wide radio (10 Msps or more)	indítsa el a vevőt széles rádióval (10 Msps vagy több)
+no candidate yet: tune the radio to the middle of a microphone band and switch the microphone on	még nincs jelölt: hangolja a rádiót egy mikrofonsáv közepére, és kapcsolja be a mikrofont
+analog FM	analóg FM
+not FM (digital?)	nem FM (digitális?)
+MDC-1200 IDs	MDC-1200 azonosítók
+FleetSync IDs	FleetSync azonosítók
+plan	terv
+plays	lejátszások
+nothing	semmi
+recorded	rögzítve
+radio centre	rádió középpontja
+CIS-36 (MFSK-36): identification only, from the tone count, the 40 Hz spacing and the 10 / 20 / 40 Bd tone rate.	CIS-36 (MFSK-36): csak azonosítás a hangszámból, a 40 Hz-es távolságból és a 10 / 20 / 40 Bd hangsebességből.
+CIS OFDM HDR modem (CIS-45, CIS-60, CIS-93): identification only, from the OFDM symbol, the carriers and the PSK order.	CIS OFDM HDR modem (CIS-45, CIS-60, CIS-93): csak azonosítás az OFDM-szimbólumból, a vivőkből és a PSK-rendből.
+CIS-128: identification only: about 128 OFDM carriers at about 21 Bd in 3 kHz (the 6 kHz form is not covered).	CIS-128: csak azonosítás: körülbelül 128 OFDM-vivő, körülbelül 21 Bd-en, 3 kHz-en belül (a 6 kHz-es forma nincs lefedve).
+CIS-3000: identification only: a single 8-PSK carrier at 3000 Bd.	CIS-3000: csak azonosítás: egyetlen 8-PSK vivő 3000 Bd-en.
+Tune the dial frequency, upper sideband. Checked on simulated signals only.	Hangolja a tárcsafrekvenciát, felső oldalsáv. Csak szimulált jeleken ellenőrizve.
+read	olvasva
+failed a check	egy ellenőrzésen megbukott
+Events	Események
+Speed (Bd, 0 = automatic)	Sebesség (Bd, 0 = automatikus)
+Shift (Hz, 0 = automatic)	Eltolás (Hz, 0 = automatikus)
+The Dropbox link with the ready-built codec files is posted in the Discord: download the files for your system, put them in the codecs folder and press Look again.	A kész kodek-fájlokat tartalmazó Dropbox-hivatkozás a Discordon van közzétéve: töltse le a fájlokat a rendszeréhez, tegye a kodekek mappájába, és nyomja meg az Újra keresés gombot.
+Look again##wizcodecs	Újra keresés##wizcodecs
+Copy build command##wizcodecs	Build-parancs másolása##wizcodecs
+Libraries OnAir can use when you add them. Put the file in the codecs folder; it survives updates. Get each one only from its official page below: a DLL from an unofficial site can be malware.	Könyvtárak, amelyeket az OnAir hozzáadáskor használhat. A fájlt a kodekek mappájába tegye; frissítéseknél megmarad. Mindegyiket csak az alábbi hivatalos oldalról töltse le: egy nem hivatalos oldalról származó DLL rosszindulatú program lehet.
+File names	Fájlnevek
+Put it in	Ide tegye
+Official source	Hivatalos forrás
+Found	Megtalálva
+Hover a line for the file names, the folder and the official source.	Vigye az egérmutatót egy sorra a fájlnevekért, a mappáért és a hivatalos forrásért.
+Look again##optlibs	Újra keresés##optlibs
+Full list and where to get them	Teljes lista és beszerzési helyek
+Start the receiver.	Indítsa el a vevőt.
+Listening for 16 equally spaced carriers. CP16 is read by eye on a waterfall: the picture appears here once the carriers and their rows are found (about 10 seconds of signal).	16 egyenlő közű vivőt hallgat. A CP16-ot szemmel olvassák egy vízesésen: a kép itt jelenik meg, amint a vivők és sorai megvannak (körülbelül 10 másodpercnyi jel).
+Dot size	Pont mérete
+Characters read	Olvasott karakterek
+None yet.	Még nincs.
+Read by matching the dots against the font. The picture above is what was received; trust it over the characters when they differ.	A pontokat a betűkészlethez illesztve olvassa. A fenti kép a vett jel; ha eltér a karakterektől, a képnek higgyen.
+Lowest carrier	Legalacsonyabb vivő
+spacing	távolság
+Row	Sor
+a character	egy karakter
+Lower sideband	Alsó oldalsáv
+Upper sideband	Felső oldalsáv
+contrast	kontraszt
+Fixed parameters (instead of measuring them)	Rögzített paraméterek (mérés helyett)
+Lowest carrier (Hz)	Legalacsonyabb vivő (Hz)
+Spacing (Hz)	Távolság (Hz)
+Seconds a character	Másodperc karakterenként
+Read characters	Olvasott karakterek
+Font file	Betűkészlet-fájl
+Browse…##cp16font	Tallózás…##cp16font
+Use this font##cp16	Ezt a betűkészletet használja##cp16
+Font loaded.	Betűkészlet betöltve.
+Packet rate	Csomagsebesség
+Hop channels heard	Hallott ugrócsatornák
+Spread	Szórás
+no Crossfire link heard yet	még nem hallott Crossfire-kapcsolat
+What was measured	Mit mértünk
+Signal level of the newest report (dB)	Legutóbbi jelentés jelszintje (dB)
+links	kapcsolatok
+bursts	burst-ök
+Follow satellites from the table (passes and Doppler)##csm_pass	Műholdak követése a táblázatból (áthaladások és Doppler)##csm_pass
+Look for carriers the table does not explain##csm_blind	Keresés a táblázat által meg nem magyarázott vivőkre##csm_blind
+Minimum SNR (dB)##csm_snr	Minimális SNR (dB)##csm_snr
+Carriers followed at once##csm_nch	Egyszerre követett vivők##csm_nch
+Lowest elevation (deg)##csm_el	Legalacsonyabb magassági szög (fok)##csm_el
+Search window around the predicted carrier (Hz)##csm_sw	Keresési ablak a előrejelzett vivő körül (Hz)##csm_sw
+Modulation of unknown carriers##csm_mod	Ismeretlen vivők modulációja##csm_mod
+Baud rate (0: automatic, any value)##csm_baud	Baud-sebesség (0: automatikus, bármely érték)##csm_baud
+Channel width (Hz, 0: automatic, any value)##csm_cw	Csatornaszélesség (Hz, 0: automatikus, bármely érték)##csm_cw
+Scan resolution (Hz, 0: automatic)##csm_sb	Pásztázási felbontás (Hz, 0: automatikus)##csm_sb
+Name##csm_nn	Név##csm_nn
+NORAD number##csm_nd	NORAD-szám##csm_nd
+Frequency (MHz)##csm_nf	Frekvencia (MHz)##csm_nf
+Modulation##csm_nm	Moduláció##csm_nm
+Baud rate##csm_nb	Baud-sebesség##csm_nb
+Add##csm_add	Hozzáadás##csm_add
+Refresh orbits##csm_tle	Pályák frissítése##csm_tle
+Export##csm_exp	Exportálás##csm_exp
+Clear##csm_clr	Törlés##csm_clr
+Forward to SatNOGS DB##csm_sids	Továbbítás a SatNOGS DB-nek##csm_sids
+your callsign	az Ön hívójele
+%d sent, %d failed	%d elküldve, %d sikertelen
+Needs your callsign and the receiver position (Tuner, Locate).	Hívójel és a vevő helyzete szükséges (Hangolás, Helymeghatározás).
+Call and country	Hívójel és ország
+Keying trend	Adási trend
+Speed, dit:dah ratio and character spacing of the focused signal, a point a second. Ideal keying: dashes 3 dots long (1:3) and gaps between characters 3 dots.	A kiválasztott jel sebessége, pont:vonal aránya és karakterközei, másodpercenként egy pont. Ideális adás: a vonal 3 pont hosszú (1:3), a karakterek közötti rés 3 pont.
+waiting for a locked signal	zárt jelre várakozás
+dash : dot	vonal : pont
+gap, dots	rés, pont
+Channel load	Csatornaterhelés
+No messages in the last 30 minutes.	Nincs üzenet az elmúlt 30 percben.
+Per minute	Percenként
+Good	Jó
+Cumulative share	Kumulatív arány
+Fewest channels for 90 percent of the traffic	Legkevesebb csatorna a forgalom 90 százalékához
+Flying circles or a holding pattern:	Körözés vagy tartózkodási kör:
+turns	fordulat
+clockwise	óramutató járásával egyező
+anticlockwise	óramutató járásával ellentétes
+No aircraft is flying circles (needs about one full turn in 15 minutes).	Egy repülőgép sem köröz (15 perc alatt nagyjából egy teljes fordulat kell).
+%.1f minutes ago	%.1f perccel ezelőtt
+aircraft at that time	ekkor látott légi jármű
+tracked	követett
+Nothing yet: keep the receiver running.	Még semmi: tartsa futva a vevőt.
+Altitude ft	Magasság láb
+Distance km	Távolság km
+ATIS letter tracker and VOLMET	ATIS-betű követő és VOLMET
+No ATIS channel found yet.	Még nincs ATIS-csatorna.
+information	tájékoztató
+minutes ago	perccel ezelőtt
+letter not read yet	betű még nincs olvasva
+VOLMET airports	VOLMET-repülőterek
+Coverage by bearing and ship types	Lefedettség irány és hajótípus szerint
+Set your position (ADS-B antenna position) for the coverage.	Állítsa be a helyzetét (ADS-B antenna helyzete) a lefedettséghez.
+Typical nm	Tipikus tengeri mérföld
+Farthest nm	Legtávolabbi tengeri mérföld
+Blind sectors (heard on both sides, nothing in between)	Vak szektorok (mindkét oldalon hallva, közte semmi)
+Kept for this session; 24 hours of reports.	Erre a munkamenetre tárolva; 24 óra jelentései.
+Ships by type	Hajók típus szerint
+Carrier, sideband and station ID	Vivő, oldalsáv és állomásazonosító
+The listened channel is outside the capture.	A hallgatott csatorna a befogáson kívül van.
+A steady offset of 50 to 200 Hz marks an off-raster or pirate transmitter; it is also what the synchronous detector has to pull in.	Állandó 50–200 Hz-es eltolás rácson kívüli vagy illegális adót jelez; ezt húzza be a szinkron detektor is.
+No carrier line found in the channel.	Nincs vivővonal a csatornában.
+Looks like	Ez úgy néz ki, mint
+Station ID: nothing in your schedule on this frequency now.	Állomásazonosító: most nincs a menetrendjében ezen a frekvencián.
+Stations heard and CQ callers	Hallott állomások és CQ-hívók
+CQ callers only##d40cwh	Csak CQ-hívók##d40cwh
+stations heard	hallott állomások
+Service ranking and transmitters	Szolgáltatásrangsor és adók
+Ranking needs 3 readings (15 s) of a locked ensemble.	A rangsorhoz egy zárt együttes 3 mérése (15 mp) kell.
+Mean SNR	Átlagos SNR
+Transmitter names: put a CSV (main,sub,name,lat,lon[,kW]) at dab_transmitters.csv in the data folder.	Adónevek: tegyen egy CSV-fájlt (main,sub,name,lat,lon[,kW]) a dab_transmitters.csv nevű fájlba az adatmappában.
+No transmitter identification heard yet.	Még nincs adóazonosítás.
+Set your position (ADS-B antenna position) for distance and bearing.	Állítsa be a helyzetét (ADS-B antenna helyzete) a távolsághoz és iránymeghatározáshoz.
+not in your list	nincs a listáján
+Station names and DX alarm	Állomásnevek és DX-riasztás
+No station above 6 dB yet.	Még nincs 6 dB feletti állomás.
+Also on	Ezen is
+The name is the one most reads agree on (8 clean characters). The same programme code on two frequencies within 300 kHz is one station.	A név az, amelyiken a legtöbb olvasat egyezik (8 tiszta karakter). Ugyanaz a programkód két frekvencián 300 kHz-en belül egy állomás.
+DX opening alarm	DX-nyitás riasztás
+Warns when several foreign stations appear that this site does not normally receive (tropo or sporadic-E). Learn this site's normal band first.	Figyelmeztet, ha több olyan külföldi állomás jelenik meg, amelyet ez a hely rendszerint nem fog (troposzféra vagy szporadikus E). Először tanulja meg a hely szokásos sávját.
+Learn normal band	Normál sáv megtanulása
+learning: leave the census running for a few minutes, then untick	tanulás: hagyja futni a számlálást néhány percig, majd törölje a jelölést
+No baseline yet: tick Learn normal band.	Még nincs alap: jelölje be a Normál sáv megtanulása lehetőséget.
+No decodes in the last 30 minutes.	Az elmúlt 30 percben nincs dekódolás.
+Clear frequency	Szabad frekvencia
+even slots	páros rések
+odd slots	páratlan rések
+quieter	csendesebb
+odd	páratlan
+even	páros
+Suggested band	Javasolt sáv
+CQ callers only##d40ftxh	Csak CQ-hívók##d40ftxh
+Best beacon frequency for this hour	A legjobb jeladó-frekvencia ebben az órában
+Nothing learned yet for this hour: leave the beacon monitor running.	Ebben az órában még nincs tanult adat: hagyja futni a jeladó-figyelőt.
+Best now	Most a legjobb
+typically	általában
+ (from the neighbouring hours)	 (a szomszédos órákból)
+A different frequency is best in	Egy másik frekvencia a legjobb ekkor
+h (UTC)	ó (UTC)
+No change expected in the next 24 hours.	A következő 24 órában nem várható változás.
+Found %s (%.0f %% sure): %s	Megvan: %s (%.0f %% biztos): %s
