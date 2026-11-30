@@ -8700,3 +8700,592 @@ writing...	rašoma...
 Batch export	Paketinis eksportavimas
 Sweep one parameter over a list and write one file per value. Key: a parameter key (wpm, baudIdx, kind, toneHz, ... or an advanced key such as am.depth), or impair.snr / impair.cfo. Values: 10, 20, 30 or first:last:step.	Vieną parametrą perbėgama per sąrašą ir kiekvienai reikšmei įrašomas vienas failas. Raktas: parametro raktas (wpm, baudIdx, kind, toneHz, ... arba išplėstinis raktas, pavyzdžiui am.depth), arba impair.snr / impair.cfo. Reikšmės: 10, 20, 30 arba first:last:step.
 pick	pasirinkti
+Values	Reikšmės
+Not a valid list (at most 200 values).	Netinkamas sąrašas (ne daugiau kaip 200 reikšmių).
+%zu files, about %s in all	%zu failai, iš viso apie %s
+Export batch	Eksportuoti paketą
+Stop##batch	Sustabdyti##batch
+TX studio	Siuntimo studija
+A bench for signals: nothing here is transmitted and no radio is used. To send a signal on air, use the Transmit panel (it stays behind Arm, your licence and the band plan).	Signalų stendas: čia niekas nesiunčiama ir radijas nenaudojamas. Signalui siųsti eteriu naudokite Siuntimo skydelį (jis lieka už Arm, jūsų licencijos ir dažnių plano).
+Open the Transmit panel	Atidaryti siuntimo skydelį
+updating...	atnaujinama...
+settings changed	nustatymai pakeisti
+Update when a setting changes	Atnaujinti keičiant nustatymą
+(a wide signal is slow to make: turn this off and use Generate)	(platus signalas generuojamas lėtai: išjunkite ir naudokite Generuoti)
+Generate	Generuoti
+The length was cut at the sample limit (24 M samples).	Trukmė apkirpta iki imčių ribos (24 M imčių).
+Measurements	Matavimai
+Decoder check	Dekoderio patikra
+Save and batch	Įrašyti ir paketu
+External PTT: the chosen rig is not in the radio list any more; sending without it.	Išorinis PTT: pasirinkto įrenginio nebėra radijo sąraše; siunčiama be jo.
+You are also responsible for your hardware: overdriving the output, an amplifier left on or a long duty cycle can damage the radio.	Taip pat atsakote už savo įrangą: išvesties pervaldymas, įjungtas stiprintuvas ar ilgas darbo ciklas gali sugadinti radijo įrenginį.
+One rule: while you transmit, and for 10 minutes after, nothing is uploaded to the OnAir map server, and nothing you transmitted in the last 24 hours (callsign, MMSI, ICAO address) is uploaded. Decoding on your screen goes on.	Viena taisyklė: kol siunčiate ir 10 minučių po to, į OnAir žemėlapio serverį nieko neįkeliama, taip pat neįkeliama nieko, ką siuntėte per paskutines 24 valandas (kvietimo ženklas, MMSI, ICAO adresas). Dekodavimas ekrane tęsiasi.
+Thank you to our supporters:	Ačiū mūsų rėmėjams:
+Nothing was changed. You can try again, or take the package from the release page.	Nieko nepakeista. Galite bandyti dar kartą arba parsisiųsti paketą iš leidimo puslapio.
+Release page##updfail	Leidimo puslapis##updfail
+Downloaded and checked against its SHA-256. OnAir does not install packages by itself: run this in a terminal.	Parsisiųsta ir patikrinta pagal SHA-256. OnAir paketų pats neįdiegia: paleiskite tai terminale.
+Copy command	Kopijuoti komandą
+Release page##manual	Leidimo puslapis##manual
+Then start OnAir again.	Tada vėl paleiskite OnAir.
+Download and check	Parsisiųsti ir patikrinti
+Release page##avail	Leidimo puslapis##avail
+GitHub is hard to reach from some networks in China: keep the update source on Automatic and turn on 'Use the mirror when GitHub cannot be reached', so update checks and downloads keep working.	GitHub kai kuriuose tinkluose Kinijoje sunkiai pasiekiamas: palikite atnaujinimo šaltinį Automatinis ir įjunkite „Naudoti veidrodį, kai GitHub nepasiekiamas“, kad atnaujinimų tikrinimas ir parsisiuntimai veiktų.
+Clear all##clearall	Išvalyti viską##clearall
+What the link offers. The bitrate is what has to be carried: the generator's TS mux rate unless you untick it. The bandwidth is the room you have on the spectrum (a channel, a band-plan segment). The C/N is the ratio of the carrier to the noise you see on the spectrum analyser, in the same bandwidth as the signal.	Ką siūlo ryšys. Bitų srautas – tai, ką reikia perduoti: generatoriaus TS mux greitis, nebent jo atžymėsite. Juostos plotis – laisva vieta spektre (kanalas, dažnių plano atkarpa). C/N – nešlio ir triukšmo santykis, matomas spektro analizatoriuje toje pačioje juostoje kaip signalas.
+The mode with the smallest bandwidth that carries the bitrate at this C/N, over all systems and with the parameters set in their blocks; between modes of the same bandwidth, the one with the most C/N margin. Set parameters in a block (or the bandwidth) to steer it, e.g. to a system your receiver has.	Režimas su mažiausiu juostos pločiu, kuris perduoda šį bitų srautą esant šiam C/N, iš visų sistemų ir su blokuose nustatytais parametrais; tarp to paties pločio režimų – tas, kurio C/N atsarga didžiausia. Keiskite parametrus bloke (ar juostos plotį), kad jį nukreiptumėte, pvz., į sistemą, kurią priima jūsų imtuvas.
+Bitrate	Bitų srautas
+The generator's TS mux rate	Generatoriaus TS mux greitis
+No mode has these parameters.	Nė vienas režimas neturi šių parametrų.
+The C/N is too low: these parameters need at least	C/N per mažas: šiems parametrams reikia bent
+No mode with these parameters carries the bitrate within the bandwidth.	Nė vienas režimas su šiais parametrais šioje juostoje neperduoda šio bitų srauto.
+Any	Bet kuris
+All on Any	Visi – bet kuris
+Spectral efficiency	Spektrinis efektyvumas
+Available modes	Galimi režimai
+Max Mbit/s	Maks. Mbit/s
+Mbit/s	Mbit/s
+Margin dB	Atsarga dB
+Most optimal mode	Optimaliausias režimas
+No mode carries this bitrate within this bandwidth at this C/N. Allow more bandwidth, a lower bitrate or a better C/N, or leave more parameters on Any.	Nė vienas režimas šioje juostoje neperduoda šio bitų srauto esant šiam C/N. Leiskite didesnę juostą, mažesnį bitų srautą ar geresnį C/N arba palikite daugiau parametrų Bet kuris.
+Capacity in the bandwidth	Talpa juostoje
+Capacity	Talpa
+C/N needed	Reikalingas C/N
+C/N margin	C/N atsarga
+Modes per system	Režimai pagal sistemą
+Still picture	Nejudantis vaizdas
+Test generator	Bandymo generatorius
+RTMP server (OBS Studio)	RTMP serveris (OBS Studio)
+Colour bars	Spalvų juostos
+Grey ramp	Pilkas gradientas
+Test tone (1 kHz)	Bandymo tonas (1 kHz)
+Sound of the video file / stream	Vaizdo failo / srauto garsas
+Your own sound file / folder	Jūsų garso failas / aplankas
+MPEG-TS file (.ts)	MPEG-TS failas (.ts)
+UDP stream	UDP srautas
+RTP stream	RTP srautas
+Transmitter (OnAir TX)	Siųstuvas (OnAir TX)
+Stretch	Ištempti
+Letterbox	Juodos juostos
+Crop	Apkirpti
+Video only	Tik vaizdas
+Video + audio	Vaizdas + garsas
+Video + multiple audio tracks	Vaizdas + keli garso takeliai
+CBR	CBR (pastovus)
+Constrained VBR	Ribotas VBR
+VBR / CRF	VBR / CRF
+I-only	Tik I
+Baseline	Baseline
+Main	Main
+High	High
+Left to right	Iš kairės į dešinę
+Right to left	Iš dešinės į kairę
+Transport stream	Transporto srautas
+What is encoded. Camera: a webcam or an HDMI / SDI capture card, opened only when you press Start. Still picture: one image sent as a continuous stream (a test card, a slide). Video file: any file FFmpeg can read, played from the start and looped when the length is longer. Test generator: a copy of the transmitter's own moving test picture (the test transport stream the DVB-T2 T2Generator carries in its real PLP). RTMP server: OBS Studio, on this PC or another one on the network, streams its picture and sound to OnAir; nothing else needs to be installed. Put a callsign or other text on it with the Preview tab.	Kas koduojama. Kamera: internetinė kamera arba HDMI / SDI užkodavimo kortelė, atidaroma tik paspaudus Pradėti. Nejudantis vaizdas: vienas vaizdas, siunčiamas kaip nuolatinis srautas (bandymo kortelė, skaidrė). Vaizdo failas: bet kuris FFmpeg skaitomas failas, leidžiamas nuo pradžios ir kartojamas, jei trukmė ilgesnė. Bandymo generatorius: siųstuvo paties judančio bandymo vaizdo kopija (bandymo TS srautas, kurį DVB-T2 T2Generator perduoda savo tikrame PLP). RTMP serveris: OBS Studio šiame kompiuteryje ar kitame tinklo kompiuteryje siunčia vaizdą ir garsą į OnAir; kitos programos įdiegti nereikia. Kvietimo ženklą ar kitą tekstą uždėkite skirtuke Peržiūra.
+The cameras and capture cards found when this window opened. Press Refresh after plugging one in.	Kameros ir užkodavimo kortelės, rastos atidarius šį langą. Prijungę vieną, paspauskite Atnaujinti.
+A PNG, JPEG, BMP or other picture. It is scaled to the resolution below with the picture fit you choose.	PNG, JPEG, BMP ar kitas paveikslėlis. Jis keičiamas iki žemiau nurodytos raiškos pagal jūsų pasirinktą vaizdo pritaikymą.
+The length below follows the file when you choose it. Picture and sound are decoded in step, so a file is encoded faster than real time when the output is a .ts file.	Žemiau nurodyta trukmė pasirinkus failą seka failo trukmę. Vaizdas ir garsas koduojami sinchroniškai, todėl, kai išvestis yra .ts failas, failas koduojamas greičiau nei realiu laiku.
+RTMP address	RTMP adresas
+Pattern	Raštas
+The test generator's picture. Test card: colour bars, a moving sweep and a chequerboard with a bouncing ball, so motion and lost packets are easy to see. Colour bars and Grey ramp: still pictures to check colours and levels. A white bar grows along the bottom once a second.	Bandymo generatoriaus vaizdas. Bandymo kortelė: spalvų juostos, judanti šviesos juosta ir šachmatinis laukas su šokinėjančiu kamuoliuku, todėl judesį ir prarastus paketus lengva pastebėti. Spalvų juostos ir Pilkas gradientas: nejudantys vaizdai spalvoms ir lygiams tikrinti. Balta juosta kas sekundę auga apačioje.
+Picture fit	Vaizdo pritaikymas
+When the source has another shape than the output (a 4:3 camera in a 16:9 picture). Stretch: fill the picture, shapes look wider or narrower. Letterbox: keep the whole source, with black bars. Crop: fill the picture and cut the edges.	Kai šaltinis turi kitokią formą nei išvestis (4:3 kamera 16:9 vaizde). Ištempti: užpildyti vaizdą, formos atrodo platesnės ar siauresnės. Juodos juostos: palikti visą šaltinį su juodomis juostomis. Apkirpti: užpildyti vaizdą ir nukirpti kraštus.
+What the audio tracks carry. The test tone (1 kHz at -20 dBFS) is handy to check a receiver's sound. The sound of the video file or of the RTMP stream is only there with a video file or the RTMP server as input. Silence still makes a valid audio track.	Ką neša garso takeliai. Bandymo tonas (1 kHz, −20 dBFS) patogus imtuvo garsui tikrinti. Vaizdo failo ar RTMP srauto garsas yra tik tada, kai įvestis – vaizdo failas ar RTMP serveris. Tyla vis tiek yra tinkamas garso takelis.
+The sound input to use. It is opened only when you press Start.	Garso įvestis. Ji atidaroma tik paspaudus Pradėti.
+FFmpeg arguments	FFmpeg argumentai
+Extra options for the video encoder, written like on the ffmpeg command line: -preset slow -tune zerolatency -x264-params keyint=50. They are passed to the encoder as a list of options, never through a shell, and they win over the settings above. Options that would change the input, output, container, codec, filters or hardware set-up (-i, -f, -c, -vf, -map, -hwaccel ...) are refused. An option the encoder does not know is reported under the picture after starting. Audio options are not taken.	Papildomos vaizdo koderio parinktys, rašomos kaip FFmpeg komandų eilutėje: -preset slow -tune zerolatency -x264-params keyint=50. Jos perduodamos koderiui kaip parinkčių sąrašas, ne per apvalkalą, ir laimi prieš aukščiau nurodytus nustatymus. Parinktys, kurios keistų įvestį, išvestį, konteinerį, kodeką, filtrus ar aparatinę dalį (-i, -f, -c, -vf, -map, -hwaccel ...), atmetamos. Koderio nežinoma parinktis pranešama po paleidimo, po paveikslėliu. Garso parinktys nepriimamos.
+Name for the transmitter	Siųstuvo pavadinimas
+The transmitter reads this generator's stream by this name. Several generators can run at once (the tabs at the top); each has its own name: generator:1, generator:2 ...	Siųstuvas skaito šio generatoriaus srautą pagal šį pavadinimą. Vienu metu gali veikti keli generatoriai (skirtukai viršuje); kiekvienas turi savo pavadinimą: generator:1, generator:2 ...
+Where the .ts file is written. An existing file is replaced.	Kur įrašomas .ts failas. Esamas failas pakeičiamas.
+The PC that receives the stream (unicast, e.g. 192.168.1.20) or a multicast group (239.0.0.0 to 239.255.255.255) that any PC on the network can join. Port 5000 unless you change it. 127.0.0.1 is this PC.	Kompiuteris, priimantis srautą (unicast, pvz., 192.168.1.20), arba multicast grupė (239.0.0.0 – 239.255.255.255), prie kurios gali prisijungti bet kuris tinklo kompiuteris. Prievadas 5000, nebent pakeisite. 127.0.0.1 yra šis kompiuteris.
+TTL	TTL
+Multicast only: how many routers the stream may cross. 1 keeps it on this network.	Tik multicast: kiek maršrutizatorių srautas gali pereiti. 1 laiko jį šiame tinkle.
+How long the .ts file is. One minute for a still picture unless you change it; the file's own length for a video. A stream has no length: it runs until you press Stop.	Kokia ilga .ts failo trukmė. Nejudančiam vaizdui – viena minutė, nebent pakeisite; vaizdo failui – paties failo trukmė. Srautas neturi trukmės: jis veikia, kol paspausite Sustabdyti.
+TS content	TS turinys
+Which streams go into the transport stream. Audio uses part of the capacity. Multiple audio tracks carry the same sound on their own PIDs, to test receivers that offer a language choice.	Kurie srautai patenka į transporto srautą. Garsas naudoja dalį talpos. Keli garso takeliai neša tą patį garsą savo PID, kad būtų galima išbandyti imtuvus su kalbos pasirinkimu.
+Audio tracks	Garso takeliai
+How many audio tracks, each at the audio bitrate below.	Kiek garso takelių, kiekvienas su žemiau nurodytu garso bitų srautu.
+Rate control	Greičio valdymas
+CBR: a constant rate, predictable, what a broadcast link needs. Constrained VBR: the rate varies with the scene up to 1.5 times the bitrate, so the mux rate needs headroom for the peaks. VBR / CRF: a constant quality instead of a rate (x264 and x265 only), capped at twice the bitrate.	CBR: pastovus greitis, nuspėjamas, ko reikia transliacijos ryšiui. Ribotas VBR: greitis kinta pagal sceną iki 1,5 karto didesnio nei bitų srautas, todėl mux greičiui reikia atsargos pikams. VBR / CRF: pastovi kokybė vietoj greičio (tik x264 ir x265), ribojama iki dvigubo bitų srauto.
+Video bitrate	Vaizdo bitų srautas
+More bitrate generally gives a better picture but uses more of the channel. Auto follows a rule of thumb for this codec, resolution, frame rate and frame types; the estimate on the right shows what the whole stream then needs. Untick Auto to set your own. MPEG-2 has a lowest bitrate for each picture size (about 160 bit/s per 16x16 block, e.g. 150 kbit/s at 640x360): a picture must reach the receiver within about 0.7 s.	Didesnis bitų srautas paprastai duoda geresnį vaizdą, bet naudoja daugiau kanalo. Automatinis seka praktinę taisyklę šiam kodekui, raiškai, kadrų dažniui ir kadrų tipams; dešinėje rodomas įvertis parodo, kiek viso srauto tada reikia. Atžymėkite Automatinis, kad nustatytumėte savo. MPEG-2 turi mažiausią bitų srautą kiekvienam vaizdo dydžiui (apie 160 bit/s vienam 16x16 blokui, pvz., 150 kbit/s esant 640x360): vaizdas turi pasiekti imtuvą per maždaug 0,7 s.
+CRF	CRF
+The quality level: lower is better and costs more bits. 18 is close to transparent, 23 is the x264 default, 28 is clearly softer.	Kokybės lygis: mažesnis yra geresnis, bet kainuoja daugiau bitų. 18 beveik nepastebimas skirtumas, 23 – x264 numatytasis, 28 aiškiai minkštesnis.
+Frame rate	Kadrų dažnis
+Pictures per second. Lower rates need less data for motion but look less smooth. Some equipment takes only certain rates: 25 fps in 50 Hz countries, 30 fps in 60 Hz countries.	Vaizdų per sekundę. Mažesniems dažniams reikia mažiau duomenų judesiui, bet atrodo mažiau glotniai. Kai kuri įranga priima tik tam tikrus dažnius: 25 kadrai/s šalyse su 50 Hz, 30 kadrų/s šalyse su 60 Hz.
+The size of the encoded picture. Lower resolution needs less bitrate and less encoder time. Use a size your receiver supports: 720x576 is standard definition in Europe, 1280x720 and 1920x1080 are HD.	Užkoduoto vaizdo dydis. Mažesnė raiška reikalauja mažesnio bitų srauto ir koderio laiko. Naudokite dydį, kurį palaiko jūsų imtuvas: 720x576 – standartinė raiška Europoje, 1280x720 ir 1920x1080 – HD.
+Frame types	Kadrų tipai
+I/P/B: the best compression (B-frames predict from both sides). I/P: no B-frames, a little lower delay. I-only: every picture stands alone; possible, but it needs much more bitrate for the same quality.	I/P/B: geriausias suspaudimas (B kadrai prognozuojami iš abiejų pusių). I/P: be B kadrų, šiek tiek mažesnis vėlinimas. Tik I: kiekvienas vaizdas stovi atskirai; galima, bet tai pačiai kokybei reikia gerokai didesnio bitų srauto.
+GOP	GOP
+The time between two keyframes (I-frames). A receiver can start or recover only on a keyframe, so a short GOP helps after a dropout and when switching channel; a long GOP compresses better. 1 to 2 s is common for broadcast.	Laikas tarp dviejų raktinių kadrų (I kadrų). Imtuvas gali pradėti ar atsigauti tik nuo raktinio kadro, todėl trumpas GOP padeda po pertraukos ir perjungiant kanalą; ilgas GOP geriau suspaudžia. Transliacijai įprasta 1–2 s.
+H.264 only. Baseline: simple decoders, no B-frames. Main: the broadcast default, every receiver decodes it. High: better compression, for newer receivers.	Tik H.264. Baseline: paprasti dekoderiai, be B kadrų. Main: transliacijos numatytasis, kiekvienas imtuvas jį dekoduoja. High: geresnis suspaudimas, naujesniems imtuvams.
+Pixel format	Pikselių formatas
+4:2:0 colour at 8 bits per sample, the common choice that every receiver decodes. Other formats would need the whole chain to support them.	4:2:0 spalva, 8 bitai vienam dydžiui – įprastas pasirinkimas, kurį dekoduoja kiekvienas imtuvas. Kiti formatai reikalautų, kad visa grandinė juos palaikytų.
+Encoder preset	Koderio profilis
+x264 / x265 only. Slower presets compress better (a better picture at the same bitrate) but need more CPU. For a live camera or stream, choose the slowest preset that still keeps up; a warning shows frames that come late.	Tik x264 / x265. Lėtesni profiliai geriau suspaudžia (geresnis vaizdas tam pačiam bitų srautui), bet reikia daugiau CPU. Gyvai kamerai ar srautui pasirinkite lėčiausią profilį, kuris dar spėja; įspėjimas rodo vėluojančius kadrus.
+Latency tuning	Vėlinimo derinimas
+x264 / x265 only. zerolatency removes the encoder's look-ahead and B-frames, so a live picture arrives sooner, at some cost in compression.	Tik x264 / x265. zerolatency pašalina koderio išankstinį žvilgsnį ir B kadrus, todėl gyvas vaizdas pasiekia greičiau, už tam tikrą suspaudimo kainą.
+Audio codec	Garso kodekas
+Choose one your receiver decodes. MPEG-1 Layer II is accepted by nearly every DVB receiver; AAC sounds better at the same bitrate; AC-3 is common on HD channels. Only the encoders of this FFmpeg are listed.	Pasirinkite tokį, kurį dekoduoja jūsų imtuvas. MPEG-1 Layer II priima beveik kiekvienas DVB imtuvas; AAC skamba geriau tam pačiam bitų srautui; AC-3 dažnas HD kanaluose. Sąraše rodomi tik šio FFmpeg koderiai.
+Audio bitrate	Garso bitų srautas
+Per track. 64 to 96 kbit/s is fine for speech in mono, 128 to 192 kbit/s for music in stereo (MPEG-1 Layer II needs the higher end).	Vienam takeliui. 64–96 kbit/s tinka kalbai monofoniškai, 128–192 kbit/s muzikai stereo (MPEG-1 Layer II reikia aukštesnės ribos).
+48 kHz is the broadcast standard; use 32 or 44.1 kHz only if your receiver needs it.	48 kHz yra transliacijos standartas; 32 ar 44,1 kHz naudokite tik tada, jei to reikia jūsų imtuvui.
+Mono saves some bitrate; stereo needs more.	Monofonija sutaupo dalį bitų srauto; stereo reikia daugiau.
+TS mux rate	TS mux greitis
+Service ID	Paslaugos ID
+The programme number in the PAT and PMT, and the service ID in the SDT. Receivers use it to find the programme; 1 is fine unless you test something specific.	Programos numeris PAT ir PMT bei paslaugos ID SDT. Imtuvai pagal jį randa programą; 1 tinka, nebent testuojate ką nors konkretaus.
+The channel name a receiver shows in its list (from the SDT).	Kanalo pavadinimas, kurį imtuvas rodo savo sąraše (iš SDT).
+The provider name in the SDT; some receivers show it with the channel.	Paslaugos teikėjo pavadinimas SDT; kai kurie imtuvai rodo jį kartu su kanalu.
+PIDs	PID
+The packet IDs of the PMT, the video and the audio. Automatic gives one programme with the usual PIDs (PMT 0x1000, video 0x100, audio 0x101). Set them yourself to test a receiver's handling of specific PIDs.	PMT, vaizdo ir garso paketų ID. Automatinis duoda vieną programą su įprastais PID (PMT 0x1000, vaizdas 0x100, garsas 0x101). Nustatykite patys, kad išbandytumėte imtuvo elgseną su konkrečiais PID.
+PMT PID	PMT PID
+Where the programme map table is sent (0x20 to 0x1FFE).	Kur siunčiama programos žemėlapio lentelė (0x20–0x1FFE).
+Video PID	Vaizdo PID
+The packet ID of the video stream.	Vaizdo srauto paketo ID.
+Audio PID	Garso PID
+The packet ID of the first audio track; further tracks follow it.	Pirmo garso takelio paketo ID; kiti takeliai seka po jo.
+Default##vgrtmp	Numatytasis##vgrtmp
+Not available in this build	Šioje versijoje nepasiekiama
+this PC	šis kompiuteris
+Stream key	Srauto raktas
+(empty)	(tuščia)
+This PC	Šis kompiuteris
+Refresh##vgcam	Atnaujinti##vgcam
+No camera found. Connect one and press Refresh.	Kameros nerasta. Prijunkite kamerą ir paspauskite Atnaujinti.
+Picture or folder	Paveikslėlis ar aplankas
+Video file or folder	Vaizdo failas ar aplankas
+File...##vgpath	Failas...##vgpath
+Folder...##vgpath	Aplankas...##vgpath
+Nothing to play there: choose a file, or a folder with pictures / videos.	Ten nėra ko leisti: pasirinkite failą arba aplanką su paveikslėliais ar vaizdo įrašais.
+Slideshow of %d pictures, in name order	Skaidrių demonstracija: %d paveikslėliai, pagal pavadinimą
+%d videos, played in name order	%d vaizdo įrašai, leidžiami pagal pavadinimą
+Start again at the end##vgloop	Po pabaigos kartoti nuo pradžios##vgloop
+Seconds per picture	Sekundės vienam paveikslėliui
+Tip: drag a picture, video, sound file or folder onto this window.	Patarimas: vilkite paveikslėlį, vaizdo įrašą, garso failą ar aplanką į šį langą.
+When the source has another shape than the output (a 4:3 camera in 16:9): stretch it, keep it whole with black bars, or fill the picture and cut the edges	Kai šaltinis turi kitokią formą nei išvestis (4:3 kamera 16:9): ištempti, palikti visą su juodomis juostomis arba užpildyti vaizdą ir nukirpti kraštus
+Only with a video file or the RTMP server as input	Tik tada, kai įvestis – vaizdo failas ar RTMP serveris
+Sound file or folder	Garso failas ar aplankas
+File...##vgapath	Failas...##vgapath
+Folder...##vgapath	Aplankas...##vgapath
+No sound files there.	Ten garso failų nėra.
+%d sound files, played in name order	%d garso failai, leidžiami pagal pavadinimą
+The sound file replaces the camera's microphone.	Garso failas pakeičia kameros mikrofoną.
+Browse...##vgts	Naršyti...##vgts
+Copy##vgspec	Kopijuoti##vgspec
+The receiving PC (unicast) or a multicast group such as 239.1.1.1	Priimantis kompiuteris (unicast) arba multicast grupė, pvz., 239.1.1.1
+continuous while streaming	nuolat, kol siunčiama srautu
+needs an NVIDIA graphics card (GeForce GTX 600 or newer) with a current driver	reikia NVIDIA vaizdo plokštės (GeForce GTX 600 ar naujesnės) su naujausia tvarkykle
+needs an AMD Radeon graphics card with a current driver	reikia AMD Radeon vaizdo plokštės su naujausia tvarkykle
+needs Intel graphics (Quick Sync) with its driver, switched on in the BIOS	reikia Intel grafikos (Quick Sync) su tvarkykle, įjungtos BIOS nustatymuose
+not supported by the generator yet: it wants the pictures on the graphics card	generatoriuje dar nepalaikoma: jam reikia vaizdų vaizdo plokštėje
+needs a Mac with a hardware video encoder	reikia Mac su aparatiniu vaizdo koderiu
+Windows found no graphics card encoder for it; Windows' own software encoder is used instead when it works	Windows nerado jam vaizdo plokštės koderio; kai veikia, naudojamas Windows programinis koderis
+needs the HEVC Video Extensions from the Microsoft Store	reikia HEVC Video Extensions iš Microsoft Store
+needs Windows Media Foundation (the Media Feature Pack on Windows N editions)	reikia Windows Media Foundation (Media Feature Pack Windows N leidimuose)
+does not work on this computer	šiame kompiuteryje neveikia
+The list shows only the encoders that work on this computer. A hardware encoder needs the matching graphics card and driver.	Sąraše rodomi tik šiame kompiuteryje veikiantys koderiai. Aparatiniam koderiui reikia atitinkamos vaizdo plokštės ir tvarkyklės.
+Not available here:	Čia nepasiekiama:
+No %s encoder works here: the FFmpeg OnAir is built with has none for this computer. The bundled LGPL build has no H.264 or H.265 software encoder (x264 and x265 are GPL).	Čia neveikia nė vienas %s koderis: OnAir sukompiliuotas FFmpeg šiam kompiuteriui neturi nė vieno. Kartu pateikiama LGPL versija neturi H.264 ar H.265 programinio koderio (x264 ir x265 yra GPL).
+Hardware encoder: preset, tuning and CRF do not apply	Aparatinis koderis: profilis, derinimas ir CRF netaikomi
+CRF needs x264 or x265	CRF reikia x264 ar x265
+CBR gives a predictable rate; VBR varies with the scene and needs headroom for the peaks	CBR duoda nuspėjamą greitį; VBR kinta pagal sceną ir reikia atsargos pikams
+kbit/s	kbit/s
+Auto##vgvkbps	Automatinis##vgvkbps
+Follow the suggestion for this codec, resolution, frame rate and frame types	Sekti pasiūlymą šiam kodekui, raiškai, kadrų dažniui ir kadrų tipams
+The lowest video bitrate for MPEG-2 at	Mažiausias MPEG-2 vaizdo bitų srautas esant
+MPEG-2 tells the receiver with each picture how long to wait for it, at most about 0.7 s. Even at the lowest quality, a picture of this size needs about 160 bit/s per 16x16 block to arrive in time; below that the encoder cannot make a valid stream. For a lower bitrate, choose a smaller picture, or H.264 / H.265 if this FFmpeg has them.	MPEG-2 kiekviename vaizde nurodo imtuvui, kiek ilgai jo laukti, ne ilgiau kaip maždaug 0,7 s. Net esant mažiausiai kokybei, šio dydžio vaizdui reikia apie 160 bit/s vienam 16x16 blokui, kad laiku pasiektų; mažiau koderis negali sukurti tinkamo srauto. Mažesniam bitų srautui pasirinkite mažesnį vaizdą arba H.264 / H.265, jei šis FFmpeg jų turi.
+Lower is better quality and more bits. The rate is capped at twice the bitrate above.	Mažesnis yra geresnė kokybė ir daugiau bitų. Greitis ribojamas iki dvigubo aukščiau nurodyto bitų srauto.
+This encoder makes no B-frames	Šis koderis B kadrų nekuria
+I-only is possible but needs much more bitrate for the same quality	Tik I galima, bet tai pačiai kokybei reikia gerokai didesnio bitų srauto
+all-intra	visi vidiniai kadrai (all-intra)
+H.264 profiles only	Tik H.264 profiliai
+yuv420p, 8-bit (the common choice every receiver takes)	yuv420p, 8 bitai (įprastas pasirinkimas, kurį priima kiekvienas imtuvas)
+Slower presets compress better but need more time	Lėtesni profiliai geriau suspaudžia, bet reikia daugiau laiko
+x264 and x265 only	Tik x264 ir x265
+zerolatency	zerolatency
+Less encoder buffering for live use, at some cost in compression (no B-frames)	Mažiau koderio buferizavimo gyvam naudojimui, už tam tikrą suspaudimo kainą (be B kadrų)
+encoder option(s) will be passed	koderiui bus perduota parinktis (-os)
+none available	nėra
+Auto##vgmux	Automatinis##vgmux
+The total TS rate with signalling and null packets. Set it to what the DVB link carries, or let it follow the estimate.	Bendras TS greitis su signalizacija ir tuščiais paketais. Nustatykite pagal tai, ką perduoda DVB ryšys, arba leiskite sekti įvertį.
+Automatic##vgpid	Automatinis##vgpid
+Audio track n uses the audio PID + n, up to	Garso takelis n naudoja garso PID + n, iki
+Estimated bitrate	Įvertintas bitų srautas
+Indicative: a rule of thumb per codec, not a measurement	Orientacinis: praktinė taisyklė kiekvienam kodekui, o ne matavimas
+Video peak	Vaizdo pikas
+PES and TS headers, PCR	PES ir TS antraštės, PCR
+PAT, PMT, SDT	PAT, PMT, SDT
+Suggested mux rate	Siūlomas mux greitis
+Mux rate used	Naudojamas mux greitis
+video | audio | headers | signalling | null packets	vaizdas | garsas | antraštės | signalizacija | tušti paketai
+Off: only the input, the resolution and the frame rate; every other setting keeps its value. On: the output (file or stream), the sound and every encoder and transport stream setting.	Išjungta: keičiama tik įvestis, raiška ir kadrų dažnis; kiti nustatymai išlieka. Įjungta: keičiama išvestis (failas ar srautas), garsas ir visi koderio bei transporto srauto nustatymai.
+Your text	Jūsų tekstas
+Rolling text: news, call sign, frequency...	Judantis tekstas: naujienos, kvietimo ženklas, dažnis...
+Drag onto the picture	Vilkite ant paveikslėlio
+Drag a block from this list onto the picture, or double-click it to put it in the middle. Drag a block to move it, and the blue corner to resize a logo or the rolling band. Magnetic: blocks snap to each other's edges and to the picture's edges and centre; hold Alt to place freely. Click a block to change its text, font size, colour and box on the right; Delete removes it. Parameter blocks show the current value from the first tab and follow it. What you see is drawn by the same code as the encoded picture; while encoding, the picture here is the encoder's own and your changes go out on the next frame. More in docs/VIDEO-GENERATOR.md.	Vilkite bloką iš šio sąrašo ant paveikslėlio arba du kartus spustelėkite, kad jis atsidurtų viduryje. Vilkite bloką, kad perkeltumėte, o mėlynu kampu keiskite logotipo ar judančios juostos dydį. Magnetas: blokai prisitraukia prie kitų blokų kraštų ir paveikslėlio kraštų bei centro; laisvam išdėstymui laikykite Alt. Spustelėkite bloką, kad dešinėje pakeistumėte jo tekstą, šrifto dydį, spalvą ir dėžutę; Delete pašalina. Parametrų blokai rodo dabartinę pirmo skirtuko reikšmę ir ją seka. Tai, ką matote, nupiešia tas pats kodas kaip ir užkoduotas vaizdas; koduojant čia rodomas koderio vaizdas, o pakeitimai į srautą patenka su kitu kadru. Daugiau – docs/VIDEO-GENERATOR.md.
+Logo	Logotipas
+A logo from a PNG file (transparency kept), scaled into its box	Logotipas iš PNG failo (skaidrumas išsaugomas), pritaikytas dėžutei
+Your own text, more lines allowed	Jūsų tekstas, galima kelios eilutės
+Rolling text	Judantis tekstas
+A band with text running through it; direction and speed per block	Juosta su tekstu, slenkančiu per ją; kryptis ir greitis kiekvienam blokui
+Now:	Dabar:
+Magnetic	Magnetas
+Blocks snap to each other's edges and to the picture's edges and centre. Hold Alt while dragging to place freely.	Blokai prisitraukia prie kitų blokų kraštų ir paveikslėlio kraštų bei centro. Vilkdami laikykite Alt, kad dėtumėte laisvai.
+Click a block to change it	Spustelėkite bloką, kad jį pakeistumėte
+Parameter	Parametras
+Picture file (PNG)	Paveikslėlio failas (PNG)
+Browse...##vglogo	Naršyti...##vglogo
+height %.0f %%	aukštis %.0f %%
+%.1f characters/s	%.1f simb./s
+band width %.0f %%	juostos plotis %.0f %%
+Font size	Šrifto dydis
+Colour##vgcol	Spalva##vgcol
+Dark box behind	Tamsi dėžutė fone
+Logo: choose a PNG file	Logotipas: pasirinkite PNG failą
+Not encoding: this is only a preview. Press Start encoding to write the file.	Nekoduojama: tai tik peržiūra. Paspauskite Pradėti koduoti, kad įrašytumėte failą.
+Not streaming: this is only a preview. Press Start streaming to send it.	Srautas nesiunčiamas: tai tik peržiūra. Paspauskite Pradėti srautą, kad jį išsiųstumėte.
+No font for the overlay text was found: text blocks are not drawn.	Uždėjimo tekstui šrifto nerasta: tekstiniai blokai nepiešiami.
+Drag to move, the corner to resize (logo, rolling text), Delete removes the selected block.	Vilkite, kad perkeltumėte, kampu keiskite dydį (logotipas, judantis tekstas), Delete pašalina pasirinktą bloką.
+Start encoding	Pradėti koduoti
+Start streaming	Pradėti srautą
+Stop preview	Sustabdyti peržiūrą
+Start preview	Pradėti peržiūrą
+Shows the moving picture with its overlay on the Preview tab. Nothing is encoded, written or sent: the red cross stays until you start streaming or encoding.	Skirtuke Peržiūra rodomas judantis vaizdas su uždėjimu. Nieko neužkoduojama, neįrašoma ir nesiunčiama: raudonas kryžius lieka, kol pradėsite srautą ar koduojimą.
+Looking for encoders and cameras...	Ieškoma koderių ir kamerų...
+Encoding	Koduojama
+Streaming	Siunčiama srautu
+(simplified)	(supaprastinta)
+%d frames late: the encoder is too slow for real time	%d kadrai vėluoja: koderis per lėtas realiam laikui
+Preview: nothing is encoded or sent	Peržiūra: nieko neužkoduojama ir nesiunčiama
+Written	Įrašyta
+Queued for the transmitter as	Įtraukta į siųstuvo eilę kaip
+Will be queued for the transmitter as	Bus įtraukta į siųstuvo eilę kaip
+packets waiting	paketų laukia
+Streaming to	Siunčiama į
+Will stream to	Bus siunčiama į
+Copy##vgurl	Kopijuoti##vgurl
+In VLC on a receiving PC (multicast group)	VLC priimančiame kompiuteryje (multicast grupė)
+In VLC on the receiving PC	VLC priimančiame kompiuteryje
+Media > Open Network Stream	Media > Open Network Stream (Atidaryti tinklo srautą)
+Digital video generator	Skaitmeninis vaizdo generatorius
++ add generator##vgadd	+ pridėti generatorių##vgadd
+Another generator with its own source, settings and stream, running at the same time (for several programmes). * = sending.	Kitas generatorius su savo šaltiniu, nustatymais ir srautu, veikiantis tuo pačiu metu (keliems programoms). * = siunčiama.
+Sources and encoding	Šaltiniai ir koduojimas
+Digital Television Mode Selector	Skaitmeninės televizijos režimų parinkiklis
+None of them fits this radio's sample rate.	Nė vienas netelpa į šio radijo imties dažnį.
+All of them are now in the capture (%.1f Msps).	Visi dabar įtraukti į įrašą (%.1f Msps).
+%d do not fit in one capture on this radio and stay off until you tune to them.	%d netelpa viename šio radijo įraše ir lieka išjungti, kol į juos nepersijungsite.
+Several modes at once	Keli režimai vienu metu
+Place signals at fixed frequencies, each with its own mode: they are decoded together from this capture, and stop by themselves when you tune away.	Signalai dedami fiksuotais dažniais, kiekvienas su savo režimu: jie dekoduojami kartu iš šio įrašo ir patys sustoja, kai persijungiate.
+Place at the tuned frequency	Dėti į nustatytą dažnį
+Fit them all in one capture	Sutalpinti visus viename įraše
+Decode only these	Dekoduoti tik šiuos
+On: the other signals in the capture stay off. Off: everything found is decoded as well.	Įjungta: kiti įraše esantys signalai lieka išjungti. Išjungta: dekoduojama ir viskas, kas rasta.
+Mode##wideMid	Režimas##wideMid
+Width kHz##wideMid	Plotis kHz##wideMid
+Add decoder here	Pridėti dekoderį čia
+CPU limit %##wideall_cpu	CPU riba %##wideall_cpu
+Add as##wideall_addkind	Pridėti kaip##wideall_addkind
+Add selected region##wideall_addsel	Pridėti pasirinktą sritį##wideall_addsel
+Add tuned signal##wideall_addtun	Pridėti nustatytą signalą##wideall_addtun
+Listen##l	Klausyti##l
+Token##api	Raktas##api
+New token##api	Naujas raktas##api
+Copy token##api	Kopijuoti raktą##api
+rigctl server (Hamlib, for gpredict and logging programs)	rigctl serveris (Hamlib, gpredict ir žurnalo programoms)
+rigctl port	rigctl prievadas
+CAT on a serial port (Kenwood TS-2000, for OmniRig)	CAT nuoseklusis prievadas (Kenwood TS-2000, OmniRig)
+CAT port	CAT prievadas
+COM8, /dev/ttyUSB0 or a pty. Pair it with a virtual COM port (com0com, VSPE) and set OmniRig's rig type to Kenwood TS-2000 on the other end.	COM8, /dev/ttyUSB0 arba pty. Susiekite su virtualiu COM prievadu (com0com, VSPE) ir kitame gale OmniRig įrenginio tipą nustatykite Kenwood TS-2000.
+CAT baud	CAT greitis (baud)
+CAT port open	CAT prievadas atidarytas
+Send decoded messages as UDP JSON lines (network only, no file; use View > Integrations > Save messages for files)	Siųsti dekoduotas žinutes kaip UDP JSON eilutes (tik tinklu, be failo; failams naudokite Rodyti > Integracijos > Įrašyti žinutes)
+UDP address	UDP adresas
+UDP port	UDP prievadas
+Port##mcp	Prievadas##mcp
+Let other computers connect (LAN, needs the token)##mcp	Leisti kitiems kompiuteriams prisijungti (LAN, reikia rakto)##mcp
+Programs on this computer need the token too##mcp	Programoms šiame kompiuteryje taip pat reikia rakto##mcp
+Token##mcp	Raktas##mcp
+New token##mcp	Naujas raktas##mcp
+Copy token##mcp	Kopijuoti raktą##mcp
+Copy##mcpcopy	Kopijuoti##mcpcopy
+Clear log##mcp	Išvalyti žurnalą##mcp
+Store	Saugoti
+Auto finds BPSK31, PSK63, QPSK and the faster modes from the signals in the band. Pick one to fix it.	Automatinis iš juostos signalų randa BPSK31, PSK63, QPSK ir greitesnius režimus. Pasirinkite vieną, kad jį fiksuotumėte.
+Checked against generated signals only; no real satellite recording was available. Reports of what it does with real signals help.	Patikrinta tik su sugeneruotais signalais; tikro palydovo įrašo nebuvo. Pranešimai apie darbą su tikrais signalais padeda.
+Analyse again	Analizuoti iš naujo
+Drop the lock and look at the signal nearest the dial again (after tuning to another signal, for example)	Atleisti užraktą ir vėl ieškoti artimiausio skalės signalo (pavyzdžiui, po persijungimo į kitą signalą)
+Save bits	Įrašyti bitus
+Write the decoded bits, packed into bytes (first bit in the top bit), to a new file in the psk-bits folder of the OnAir data folder	Įrašyti dekoduotus bitus, supakuotus į baitus (pirmasis bitas aukščiausias), į naują failą OnAir duomenų aplanko psk-bits aplanke
+-3 dB width	-3 dB plotis
+99 % width	99 % Plotis
+, a standard rate	, standartinis greitis
+measured	išmatuota
+confidence	patikimumas
+EVM per order tried	EVM pagal išbandytą eilę
+pulse shape	impulso forma
+quality	kokybė
+Doppler rate	Doplerio greitis
+lock	užraktas
+, phase ambiguity resolved	, fazės neaiškumas pašalintas
+symbol-rate candidates	simbolių greičio kandidatai
+strength	stiprumas
+spectrum of |x|^2: the symbol-rate line (marked)	|x|^2 spektras: simbolių greičio linija (pažymėta)
+spectrum of x^%d: the carrier line at %d x the offset (marked)	x^%d spektras: nešlio linija %d x nuokrypis (pažymėta)
+%llu bits, %llu sync words	%llu bitai, %llu sinchronizacijos žodžiai
+no bits yet	bitų dar nėra
+Eye (I rail)	Akis (I kanalas)
+|x|^2 line spectrum	|x|^2 linijinis spektras
+search span	paieškos intervalas
+channel rate	kanalo greitis
+rotation	pasukimas
+, spectrum inverted	, spektras apverstas
+, Q rail paired with the next I	, Q kanalas poruojamas su kitu I
+bits	bitai
+Lock	Užraktas
+Automatic unless set here	Automatinis, jei čia nenustatyta
+Symbol rate (0 = auto)	Simbolių greitis (0 = auto)
+standard	standartinis
+Custom##pskdbwcustom	Pasirinktinis##pskdbwcustom
+Ctrl-click to type any value (no limit). Keep the signal and its sidebands inside it, and the neighbours outside.	Ctrl-spustelėkite, kad įvestumėte bet kokią reikšmę (ribos nėra). Signalas ir jo šoninės juostos turi tilpti viduje, kaimynai – išorėje.
+Differential	Diferencialinis
+Bits (0101...) or hex (1ACFFC1D for CCSDS). Fixes the phase ambiguity and starts each line of the bit view; empty: none	Bitai (0101...) arba šešioliktainis (1ACFFC1D CCSDS). Pašalina fazės neaiškumą ir pradeda kiekvieną bitų rodinio eilutę; tuščia: nėra
+Invert bits	Apversti bitus
+Snap to standard rates	Prisitraukti prie standartinių greičių
+Follow the Doppler	Sekti Doplerį
+Doppler ramp of the test signal	Bandymo signalo Doplerio kilimas
+Relevance	Aktualumas
+Most liked	Labiausiai patinka
+Most downloaded	Dažniausiai parsisiųsti
+Newest	Naujausi
+Harmful (malware, steals data)	Kenksmingas (kenkėjiška programa, vagia duomenis)
+Does not work	Neveikia
+Licence problem	Licencijos problema
+Spam or fake	Šiukšlės ar netikras
+Something else	Kita
+Files: read and write files	Failai: skaityti ir rašyti failus
+unreviewed	nepatikrinta
+Nobody has checked this plugin. It runs with this program's full rights.	Šio papildinio niekas nepatikrino. Jis veikia su visomis šios programos teisėmis.
+Sign out	Atsijungti
+Open GitHub	Atidaryti GitHub
+Copy code	Kopijuoti kodą
+Cancel##signin	Atšaukti##signin
+Waiting for GitHub at	Laukiama GitHub adresu
+Uploading and reporting need a GitHub account. OnAir shows a code, you enter it on github.com; OnAir never sees your password and keeps no GitHub token. Only your GitHub login name is stored, as the author.	Įkėlimui ir pranešimams reikia GitHub paskyros. OnAir parodo kodą, kurį įvedate github.com; OnAir niekada nemato jūsų slaptažodžio ir nesaugo GitHub rakto. Kaip autorius saugomas tik jūsų GitHub prisijungimo vardas.
+Sign in with GitHub	Prisijungti per GitHub
+Cannot open the file.	Failo atidaryti nepavyksta.
+The file is larger than 25 MiB.	Failas didesnis nei 25 MiB.
+Upload plugin	Įkelti papildinį
+1. Sign in	1. Prisijunkite
+2. Choose the plugin file (.onairplugin, up to 25 MiB)	2. Pasirinkite papildinio failą (.onairplugin, iki 25 MiB)
+Choose file...	Pasirinkti failą...
+checks out	patikrinta
+Systems	Sistemos
+Permissions	Leidimai
+You published this plugin before: this upload is its new version.	Šį papildinį jau skelbėte: šis įkėlimas yra jo nauja versija.
+3. Describe it	3. Aprašykite
+Title (required)	Pavadinimas (privaloma)
+Description (required): what it does, which radios and modes, how to use it.	Aprašymas (privaloma): ką daro, kuriems radijams ir režimams, kaip naudoti.
+Link to the source repository (optional, https://...)	Nuoroda į šaltinio saugyklą (neprivaloma, https://...)
+Tags (optional, up to 8): ft8, aprs, map	Žymos (neprivaloma, iki 8): ft8, aprs, map
+4. Preview	4. Peržiūra
+(no title)	(be pavadinimo)
+It is published at once and marked unreviewed. Your GitHub login name is shown as the author. The moderators can remove it at any time.	Skelbiama iš karto ir pažymima kaip nepatikrinta. Kaip autorius rodomas jūsų GitHub prisijungimo vardas. Moderatoriai gali pašalinti bet kada.
+The link must start with https://	Nuoroda turi prasidėti https://
+Publish new version	Skelbti naują versiją
+Publish	Skelbti
+Published	Paskelbta
+It is listed now (unreviewed).	Dabar įtraukta į sąrašą (nepatikrinta).
+Community plugins: anyone with a GitHub account can publish here, and nobody reviews them first. A plugin runs with this program's full rights: install only what you trust.	Bendruomenės papildiniai: čia gali skelbti kiekvienas su GitHub paskyra, o niekas jų iš anksto netikrina. Papildinys veikia su visomis šios programos teisėmis: diekite tik tai, kuo pasitikite.
+Opening this panel fetches the list from plugins.on-air.dev; searching, opening a plugin, liking and installing fetch more. That server sees your IP address; likes and download counts use a random id of this OnAir installation, stored there only as a salted hash.	Atidarius šį skydelį sąrašas gaunamas iš plugins.on-air.dev; ieškant, atidarant papildinį, patinkant ir diegiant gaunama daugiau. Tas serveris mato jūsų IP adresą; patinka ir parsisiuntimų skaičiams naudojamas atsitiktinis šios OnAir diegimo ID, ten saugomas tik kaip maišytas hešas.
+Search plugins	Ieškoti papildinių
+Other systems too	Kitos sistemos taip pat
+Loading...	Kraunama...
+No plugins found.	Papildinių nerasta.
+likes	patinka
+downloads	parsisiuntimai
+Show more	Rodyti daugiau
+Unreviewed: nobody has checked this plugin. It runs with this program's full rights.	Nepatikrinta: šio papildinio niekas nepatikrino. Jis veikia su visomis šios programos teisėmis.
+It says it needs	Jis sako, kad reikia
+It says it needs no permissions.	Jis sako, kad leidimų nereikia.
+Source repository	Šaltinio saugykla
+Cannot be installed here	Čia negalima įdiegti
+Installed version	Įdiegta versija
+Removed	Pašalinta
+Unlike	Nebepatinka
+Like	Patinka
+Install an unreviewed plugin?	Diegti nepatikrintą papildinį?
+This plugin is unreviewed: anyone with a GitHub account can publish in the community marketplace and nobody has checked this one. It is native code. Once it runs it can do anything this program can do on your computer (read, change or delete your files, use the network), whatever it says it needs; there is no sandbox. Install it only if you trust its author, ideally after reading its source.	Šis papildinys nepatikrintas: bendruomenės turguje gali skelbti kiekvienas su GitHub paskyra, o šio niekas netikrino. Tai vietinis kodas. Paleistas jis gali daryti viską, ką šis programa gali jūsų kompiuteryje (skaityti, keisti ar trinti failus, naudoti tinklą), nepriklausomai nuo to, ko jis prašo; smėlio dėžės nėra. Diekite tik tuo atveju, jei pasitikite autoriumi, idealiai perskaitę jo šaltinį.
+Read the source first	Pirma perskaitykite šaltinį
+I understand: this unreviewed plugin runs with this program's full rights	Suprantu: šis nepatikrintas papildinys veikia su visomis šios programos teisėmis
+Install anyway	Diegti vis tiek
+It is off until you turn it on in the Installed tab.	Išjungta, kol neįjungsite skirtuke Įdiegta.
+Report this plugin	Pranešti apie šį papildinį
+The moderators read every report and can remove the plugin. Your GitHub login name is sent with the report.	Moderatoriai skaito kiekvieną pranešimą ir gali papildinį pašalinti. Su pranešimu siunčiamas jūsų GitHub prisijungimo vardas.
+Send report	Siųsti pranešimą
+Report sent. Thank you.	Pranešimas išsiųstas. Ačiū.
+Cancel##report	Atšaukti##report
+verified	patikrinta
+reviewed	peržiūrėta
+listed	įtraukta
+Verified: a maintainer read the source, built it and compared it with the package. This is still not a guarantee.	Patikrinta: prižiūrėtojas perskaitė šaltinį, sukompiliavo ir palygino su paketu. Tai vis tiek nėra garantija.
+Reviewed: a person looked at it. This is not a guarantee.	Peržiūrėta: žmogus jį apžiūrėjo. Tai nėra garantija.
+Listed: it only meets the listing rules (open licence, declared permissions). Nobody has looked at its code.	Įtraukta: tenkina tik sąrašo taisykles (atvira licencija, nurodyti leidimai). Jo kodo niekas nežiūrėjo.
+Switched off by the registry	Registras išjungė
+Nothing is fetched until you press Refresh, open a plugin or install one. The registry is %s; that server sees your IP address and the OnAir version, nothing else. No account, no telemetry.	Nieko neatsisiunčiama, kol nepaspausite Atnaujinti, neatidarysite papildinio ar jo neįdiegsite. Registras: %s; tas serveris mato tik jūsų IP adresą ir OnAir versiją, nieko daugiau. Jokios paskyros, jokios telemetrijos.
+the registry folder	registro aplankas
+Plugins are native code and run with this program's rights. There is no sandbox for untrusted plugins yet: install only plugins you trust. Reviewed means a person looked at it, not a guarantee.	Papildiniai yra vietinis kodas ir veikia su šios programos teisėmis. Nepatikimiems papildiniams smėlio dėžės dar nėra: diekite tik tuos, kuriais pasitikite. Peržiūrėta reiškia, kad žmogus jį apžiūrėjo, o ne garantuoja.
+No signing key is set for this registry, so its list cannot be trusted and nothing is fetched. The project's key is not published yet; for another registry, set its address and key under Advanced.	Šiam registrui nenustatytas parašo raktas, todėl jo sąrašu negalima pasitikėti ir nieko neatsisiunčiama. Projekto raktas dar neskelbiamas; kitam registrui nustatykite adresą ir raktą skyriuje Išplėstiniai.
+The list is up to date.	Sąrašas atnaujintas.
+update(s) available. Select a plugin and press Update.	galima atnaujinimų. Pasirinkite papildinį ir paspauskite Atnaujinti.
+All installed plugins are up to date.	Visi įdiegti papildiniai atnaujinti.
+List from	Sąrašas iš
+No list yet. Press Refresh.	Sąrašo dar nėra. Paspauskite Atnaujinti.
+The community marketplace is not set up in this build yet (no signing key), so nothing is fetched.	Bendruomenės turgus šioje versijoje dar nesukonfigūruotas (nėra parašo rakto), todėl nieko neatsisiunčiama.
+listing(s) hidden: not for this computer, this plugin interface version or this OnAir version.	įrašas(-ai) paslėpti: neskirti šiam kompiuteriui, šiai papildinio sąsajos versijai ar šiai OnAir versijai.
+All categories	Visos kategorijos
+No plugins to show.	Papildinių rodyti nėra.
+update	atnaujinti
+Project page	Projekto puslapis
+Source code	Šaltinio kodas
+Install plugin?	Diegti papildinį?
+It asks for	Prašo
+It asks for no permissions.	Leidimų neprašo.
+This is native code. Once it runs it can do anything this program can do on your computer, whatever it asks for here; there is no sandbox yet. Install it only if you trust its author.	Tai vietinis kodas. Paleistas jis gali daryti viską, ką ši programa gali jūsų kompiuteryje, nepriklausomai nuo to, ko čia prašo; smėlio dėžės dar nėra. Diekite tik tada, jei pasitikite autoriumi.
+I understand that this plugin is native code	Suprantu, kad šis papildinys yra vietinis kodas
+Install now	Diegti dabar
+Advanced: registry address and key	Išplėstiniai: registro adresas ir raktas
+The registry is a folder of files on an https:// address (or a local folder). Its list is signed; OnAir only accepts a list signed with the key below (64 hex digits). Do not use a registry whose key you did not get from its owner.	Registras – tai failų aplankas https:// adresu (arba vietinis aplankas). Jo sąrašas pasirašytas; OnAir priima tik sąrašą, pasirašytą žemiau nurodytu raktu (64 šešioliktainiai skaitmenys). Nenaudokite registro, kurio rakto negavote iš jo savininko.
+Public key (hex); empty = the project's key for the project's registry	Viešasis raktas (šešioliktainis); tuščia = projekto registro projekto raktas
+Use the project's registry	Naudoti projekto registrą
+Community marketplace	Bendruomenės turgus
+Anyone with a GitHub account can publish here. Plugins are not reviewed.	Čia gali skelbti kiekvienas su GitHub paskyra. Papildiniai netikrinami.
+Reviewed registry	Peržiūrėtas registras
+A small signed list kept by the OnAir maintainers: listed, reviewed and verified plugins.	Mažas pasirašytas sąrašas, kurį tvarko OnAir prižiūrėtojai: įtraukti, peržiūrėti ir patikrinti papildiniai.
+The confirmed tracks as a table	Patvirtinti takeliai lentelėje
+no radar heard yet	radaro dar negirdėti
+first	pirmas
+Brake pressure trend	Stabdžių slėgio kitimas
+Brake pipe pressure in kPa of this train, oldest reading on the left	Šio traukinio stabdžių linijos slėgis kPa, seniausias rodmuo kairėje
+Start the receiver to listen	Paleiskite imtuvą klausymui
+%llu messages, %llu sync words, %llu failed checks	%llu pranešimai, %llu sinchronizacijos žodžiai, %llu nepavykę patikrinimai
+Tail ID	Uodegos ID
+Cars	Vagonai
+Pressure kPa	Slėgis kPa
+Test frame	Bandymo kadras
+Corrected bits: %d	Ištaisyti bitai: %d
+Station %u, track %u, actual track %u, driver %u	Stotis %u, takelis %u, faktinis takelis %u, mašinistas %u
+Weight %u t, length %.1f	Svoris %u t, ilgis %.1f
+Signal %d, semaphore %d, locomotive role %d	Signalas %d, semaforas %d, lokomotyvo vaidmuo %d
+Action code: 0x%02X, reserved: 0x%02X	Veiksmo kodas: 0x%02X, rezervuota: 0x%02X
+Parameter: %s	Parametras: %s
+Clock: %s	Laikrodis: %s
+binding phrase (optional)	susiejimo frazė (neprivaloma)
+Your own ExpressLRS binding phrase. Without it only the link structure is shown (SYNC frames, rate and hop index); with it the RC channels of that link are unpacked. It stays in memory and is not saved.	Jūsų ExpressLRS susiejimo frazė. Be jos rodoma tik ryšio struktūra (SYNC kadrai, greitis ir šuolio indeksas); su ja išskleidžiami to ryšio RC kanalai. Ji laikoma atmintyje ir neįrašoma.
+Air speed	Oro greitis
+structure only	tik struktūra
+no links heard yet	ryšių dar negirdėti
+Battery voltage (V)	Baterijos įtampa (V)
+Altitude above home (m)	Aukštis virš pradinės vietos (m)
+Link state (0 none, 1 heard, 2 decoded)	Ryšio būsena (0 nėra, 1 girdėta, 2 dekoduota)
+ExpressLRS valid packets per second	ExpressLRS teisingi paketai per sekundę
+Valid ExpressLRS packets	Teisingi ExpressLRS paketai
+Lost (bad CRC)	Prarasta (blogas CRC)
+LoRa preambles	LoRa preambulės
+Partial	Dalinis
+ROS is detected and its sub-mode named from the public description of its tones. Its text is not decoded: the framing, coding and FEC of ROS are not published.	ROS aptinkamas, o jo submodis įvardijamas pagal viešą jo tonų aprašymą. Tekstas nedekoduojamas: ROS kadravimas, kodavimas ir FEC nėra paskelbti.
+ROS has no calling frequency in this list: the buttons only jump to the digital part of each band (upper sideband dial).	ROS šiame sąraše neturi šaukimo dažnio: mygtukai tik peršoka į kiekvienos juostos skaitmeninę dalį (viršutinės šoninės juostos skalė).
+Sideband audio, 0 - 3500 Hz above the dial, newest at the top. The yellow band is the tone range of the signal found.	Šoninės juostos garsas, 0–3500 Hz virš skalės, naujausias viršuje. Geltona juosta – rasto signalo tonų ruožas.
+sub-mode	submodis
+tone grid	tonų tinklelis
+tone range	tonų ruožas
+score	įvertis
+Text decoding: partial, needs a public spec	Teksto dekodavimas: dalinis, reikia viešos specifikacijos
+The framing, coding and FEC of ROS are not published, so nothing can be read from it. OnAir identifies the signal and its sub-mode (baud and bandwidth) and marks it on the waterfall; use the ROS program itself to read the text.	ROS kadravimas, kodavimas ir FEC nėra paskelbti, todėl iš jo nieko nenuskaitoma. OnAir nustato signalą ir jo submodį (baud ir juostos plotį) bei pažymi jį vandenkritoje; tekstui skaityti naudokite pačią ROS programą.
+no detections yet	aptikimų dar nėra
+detections	aptikimai
+signals not ROS	signalai, ne ROS
+band over floor	juosta virš triukšmo
+Physical layer only, needs a recording	Tik fizinis sluoksnis, reikia įrašo
+Robust Packet: the carriers, the 50 baud clock, the speed level (D-BPSK or D-QPSK) and the demodulated symbols are shown. The convolutional code polynomials, the interleaver, the scrambler, the callsign compression and the packet types are not public, so no AX.25 frames or text are produced until a recording lets them be worked out.	Robust Packet: rodomi nešliai, 50 baud taktas, greičio lygis (D-BPSK ar D-QPSK) ir demoduliuoti simboliai. Konvoliucinio kodo polinomai, kaitaliotuvas, maišytuvas, kvietimo ženklo suspaudimas ir paketų tipai nėra vieši, todėl AX.25 kadrų ar teksto nekuriama, kol įrašas neleis jų išsiaiškinti.
+comb contrast	šukų kontrastas
+from the published description	pagal viešą aprašymą
+Symbols	Simboliai
+First bits (coded)	Pirmi bitai (koduoti)
+no burst yet	serijos dar nėra
+no symbols yet	simbolių dar nėra
+The phase steps of the newest burst on the first carriers (one digit per symbol; 0 / 1 in D-BPSK, 0 to 3 = steps of 90 degrees in D-QPSK):	Naujausios serijos fazės žingsniai pirmuose nešliuose (vienas skaitmuo vienam simboliui; 0 / 1 D-BPSK, 0–3 = 90 laipsnių žingsniai D-QPSK):
+BCH(250,202) good	BCH(250,202) gerai
+first good, second not present (short message)	pirmas geras, antro nėra (trumpa žinutė)
+about 3 m (15 bit fractions of a degree)	apie 3 m (15 bitų laipsnio dalys)
+Rotating field	Sukamasis laukas
+second generation, 250 bits	antra karta, 250 bitų
+Decoded from	Dekoduota iš
+bursts added together (none decoded alone)	serijų sudėta kartu (nė viena neatskirai nedekoduota)
+Frame as received	Kadras, kaip gautas
+Frame after repair	Kadras po taisymo
+Repaired bit numbers	Ištaisytų bitų numeriai
+Copy frame (hex)##sarcf	Kopijuoti kadrą (hex)##sarcf
+Bit 1 first, the sync bits included, zero-padded on the right to a whole hex digit. The repaired frame; the received one is shown above.	Pirmas bitas pirmas, sinchronizacijos bitai įskaičiuoti, dešinėje užpildyta nuliais iki pilno šešioliktainio skaitmens. Ištaisytas kadras; gautas rodomas aukščiau.
+Copy received frame (hex)##sarcr	Kopijuoti gautą kadrą (hex)##sarcr
+Copy report##sarcp	Kopijuoti ataskaitą##sarcp
+Beacons send on 406.0 - 406.1 MHz. The search and rescue satellites repeat that band on their downlink, each one somewhere in 1544 - 1545 MHz (an L-band antenna): tune near a satellite's carrier there.	Signaliniai siųstuvai siunčia 406,0–406,1 MHz. Paieškos ir gelbėjimo palydovai tą juostą retransliuoja savo nusileidimo ryšiu, kiekvienas kažkur 1544–1545 MHz (L juostos antena): ten derinkite prie palydovo nešlio.
+Search the whole capture	Ieškoti visame įraše
+Look for beacon bursts across the whole sample rate (up to 1.1 MHz) instead of 100 kHz around the dial. On by itself on the 1544 - 1545 MHz downlink. Set the radio to 2 Msps to cover the whole downlink band.	Ieškoti signalinių serijų visame imties dažnyje (iki 1,1 MHz), o ne 100 kHz aplink skalę. Savaime įjungiama 1544–1545 MHz nusileidimo ryšyje. Nustatykite radiją į 2 Msps, kad apimtų visą nusileidimo juostą.
+(on by itself for the downlink)	(nusileidimo ryšiui savaime įjungta)
+How wide the search is. Each 90 kHz channel costs CPU time: on a slow computer that lags, choose fewer channels (centred on the dial).	Kiek plati paieška. Kiekvienas 90 kHz kanalas kainuoja CPU laiko: lėtame kompiuteryje, kuris atsilieka, pasirinkite mažiau kanalų (centruotų skalėje).
+%.0f kHz searched	%.0f kHz ieškoma
+Save every burst as a baseband file##sarexp	Įrašyti kiekvieną seriją kaip bazinio dažnio failą##sarexp
+Each burst that looks like a beacon, decoded or not, is saved as a WAV file (I and Q, 32 kHz, the carrier at zero, 400 bit/s phase modulation) in %s	Kiekviena į signalinį panaši serija, dekoduota ar ne, įrašoma kaip WAV failas (I ir Q, 32 kHz, nešlys nulyje, 400 bit/s fazinė moduliacija) į %s
+%llu saved, last: %s	%llu įrašyta, paskutinis: %s
+No carrier yet.	Nešlio dar nėra.
+Drift Hz/s	Dreifas Hz/s
+Fit Hz	Tikslumas Hz
+No active channel yet.	Aktyvaus kanalo dar nėra.
+Duty %	Darbo ciklas %
+Hours	Valandos
+Hours: one bar per hour of the day (local time) for each channel: how long it was active then, summed over the days kept. The tallest bar is the busiest hour.	Valandos: kiekvienam kanalui po stulpelį kiekvienai paros valandai (vietinis laikas): kiek laiko jis tada buvo aktyvus, sudėta per išsaugotas dienas. Aukščiausias stulpelis – užimtiausia valanda.
+Detected	Aptikta
+Not detected	Neaptikta
+Repetition	Pakartojimas
+Change band by itself when nothing is heard	Savaime keisti juostą, kai nieko negirdėti
+Goes between the VHF downlinks (145.800 and 145.825 in one view) and the UHF repeater every 20 seconds until a carrier is found.	Kas 20 sekundžių keičia VHF nusileidimo ryšius (145,800 ir 145,825 viename rodinyje) ir UHF retransliatorių, kol rasime nešlį.
+Satellites with elements	Palydovai su elementais
+Noise only	Tik triukšmas
+Enter a frequency above 0	Įveskite dažnį, didesnį už 0
+Pick at least one action	Pasirinkite bent vieną veiksmą
+Webhook URL must start with http:// or https://	Webhook URL turi prasidėti http:// arba https://
+Frequency range	Dažnių ruožas
+Off: one frequency (within 4 kHz). On: a range of frequencies.	Išjungta: vienas dažnis (4 kHz ribose). Įjungta: dažnių ruožas.
+Mode (any)	Režimas (bet koks)
+Tag (any)	Žyma (bet kokia)
+Transcript keyword	Transkripcijos raktažodis
+First hit on this frequency only	Tik pirmas atitikimas šiame dažnyje
+Webhook URL	Webhook URL
+Cooldown (s)	Atvėsimas (s)
+Runs when the Hunt proves a hit that matches a rule. Nothing is sent unless a rule is here.	Veikia, kai Medžioklė patvirtina taisyklę atitinkantį atitikimą. Nieko nesiunčiama, jei čia nėra taisyklės.
+Add rule	Pridėti taisyklę
+Scan alert	Skenavimo įspėjimas
+Cast to a TV or speaker	Transliuoti į televizorių ar garsiakalbį
+Find devices	Ieškoti įrenginių
+looking on your network...	ieškoma jūsų tinkle...
+Press Find devices. Nothing is sent on the network before that.	Paspauskite Ieškoti įrenginių. Iki tol tinkle nieko nesiunčiama.
+Cast the playing service	Transliuoti leidžiamą paslaugą
+The network tuner is not reachable from the network.	Tinklo imtuvas tinklu nepasiekiamas.
+Play a service first (click it in the list), then pick a device.	Pirmiausia paleiskite paslaugą (spustelėkite ją sąraše), tada pasirinkite įrenginį.
+casting to %s	transliuojama į %s
+stop casting	sustabdyti transliaciją
+Smart TVs and many speakers (DLNA / UPnP). No device in the list? They must be on the same Wi-Fi network as this computer, and the TV's media renderer must be on. Starting takes several seconds. The picture and sound go out as broadcast; your own sound plays on as usual.	Išmanieji televizoriai ir daugelis garsiakalbių (DLNA / UPnP). Sąraše nieko nėra? Jie turi būti tame pačiame Wi-Fi tinkle kaip šis kompiuteris, o televizoriaus medijos atvaizdavimo įrenginys turi būti įjungtas. Paleidimas trunka kelias sekundes. Vaizdas ir garsas siunčiami kaip transliacija; jūsų garsas leidžiamas įprastai.
+Stop cast	Sustabdyti transliaciją
+Cast	Transliuoti
+Send the playing service to a TV or speaker on your network. Nothing is sent until you press Find devices.	Siųskite leidžiamą paslaugą į televizorių ar garsiakalbį savo tinkle. Nieko nesiunčiama, kol nepaspausite Ieškoti įrenginių.
+Nothing heard yet	Dar nieko negirdėta
++ Channel	+ Kanalas
+Talking	Kalba
+Muted	Nutildyta
+Channels open when the hunt hears voice and close after the hang. Solo plays only the soloed channels.	Kanalai atsidaro, kai medžioklė girdi balsą, ir užsidaro po pauzės. Solo leidžia tik solo kanalus.
+Mute all	Nutildyti visus
+Unmute all	Įjungti visus garsus
+No channels. Catches appear here.	Kanalų nėra. Čia rodomi užfiksuoti signalai.
+HackRF firmware sweep (receive only).	HackRF programinės įrangos skenavimas (tik priėmimas).
+Recording is not possible at this sample rate and channel width.	Įrašyti šiuo imties dažniu ir kanalo pločiu negalima.
+Pick a radio first (the test signal and files cannot scan).	Pirmiausia pasirinkite radiją (bandymo signalas ir failai neskenuojami).

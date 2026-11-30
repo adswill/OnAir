@@ -4641,3 +4641,592 @@ writing...
 Batch export
 Sweep one parameter over a list and write one file per value. Key: a parameter key (wpm, baudIdx, kind, toneHz, ... or an advanced key such as am.depth), or impair.snr / impair.cfo. Values: 10, 20, 30 or first:last:step.
 pick
+Values
+Not a valid list (at most 200 values).
+%zu files, about %s in all
+Export batch
+Stop##batch
+TX studio
+A bench for signals: nothing here is transmitted and no radio is used. To send a signal on air, use the Transmit panel (it stays behind Arm, your licence and the band plan).
+Open the Transmit panel
+updating...
+settings changed
+Update when a setting changes
+(a wide signal is slow to make: turn this off and use Generate)
+Generate
+The length was cut at the sample limit (24 M samples).
+Measurements
+Decoder check
+Save and batch
+External PTT: the chosen rig is not in the radio list any more; sending without it.
+You are also responsible for your hardware: overdriving the output, an amplifier left on or a long duty cycle can damage the radio.
+One rule: while you transmit, and for 10 minutes after, nothing is uploaded to the OnAir map server, and nothing you transmitted in the last 24 hours (callsign, MMSI, ICAO address) is uploaded. Decoding on your screen goes on.
+Thank you to our supporters:
+Nothing was changed. You can try again, or take the package from the release page.
+Release page##updfail
+Downloaded and checked against its SHA-256. OnAir does not install packages by itself: run this in a terminal.
+Copy command
+Release page##manual
+Then start OnAir again.
+Download and check
+Release page##avail
+GitHub is hard to reach from some networks in China: keep the update source on Automatic and turn on 'Use the mirror when GitHub cannot be reached', so update checks and downloads keep working.
+Clear all##clearall
+What the link offers. The bitrate is what has to be carried: the generator's TS mux rate unless you untick it. The bandwidth is the room you have on the spectrum (a channel, a band-plan segment). The C/N is the ratio of the carrier to the noise you see on the spectrum analyser, in the same bandwidth as the signal.
+The mode with the smallest bandwidth that carries the bitrate at this C/N, over all systems and with the parameters set in their blocks; between modes of the same bandwidth, the one with the most C/N margin. Set parameters in a block (or the bandwidth) to steer it, e.g. to a system your receiver has.
+Bitrate
+The generator's TS mux rate
+No mode has these parameters.
+The C/N is too low: these parameters need at least
+No mode with these parameters carries the bitrate within the bandwidth.
+Any
+All on Any
+Spectral efficiency
+Available modes
+Max Mbit/s
+Mbit/s
+Margin dB
+Most optimal mode
+No mode carries this bitrate within this bandwidth at this C/N. Allow more bandwidth, a lower bitrate or a better C/N, or leave more parameters on Any.
+Capacity in the bandwidth
+Capacity
+C/N needed
+C/N margin
+Modes per system
+Still picture
+Test generator
+RTMP server (OBS Studio)
+Colour bars
+Grey ramp
+Test tone (1 kHz)
+Sound of the video file / stream
+Your own sound file / folder
+MPEG-TS file (.ts)
+UDP stream
+RTP stream
+Transmitter (OnAir TX)
+Stretch
+Letterbox
+Crop
+Video only
+Video + audio
+Video + multiple audio tracks
+CBR
+Constrained VBR
+VBR / CRF
+I-only
+Baseline
+Main
+High
+Left to right
+Right to left
+Transport stream
+What is encoded. Camera: a webcam or an HDMI / SDI capture card, opened only when you press Start. Still picture: one image sent as a continuous stream (a test card, a slide). Video file: any file FFmpeg can read, played from the start and looped when the length is longer. Test generator: a copy of the transmitter's own moving test picture (the test transport stream the DVB-T2 T2Generator carries in its real PLP). RTMP server: OBS Studio, on this PC or another one on the network, streams its picture and sound to OnAir; nothing else needs to be installed. Put a callsign or other text on it with the Preview tab.
+The cameras and capture cards found when this window opened. Press Refresh after plugging one in.
+A PNG, JPEG, BMP or other picture. It is scaled to the resolution below with the picture fit you choose.
+The length below follows the file when you choose it. Picture and sound are decoded in step, so a file is encoded faster than real time when the output is a .ts file.
+RTMP address
+Pattern
+The test generator's picture. Test card: colour bars, a moving sweep and a chequerboard with a bouncing ball, so motion and lost packets are easy to see. Colour bars and Grey ramp: still pictures to check colours and levels. A white bar grows along the bottom once a second.
+Picture fit
+When the source has another shape than the output (a 4:3 camera in a 16:9 picture). Stretch: fill the picture, shapes look wider or narrower. Letterbox: keep the whole source, with black bars. Crop: fill the picture and cut the edges.
+What the audio tracks carry. The test tone (1 kHz at -20 dBFS) is handy to check a receiver's sound. The sound of the video file or of the RTMP stream is only there with a video file or the RTMP server as input. Silence still makes a valid audio track.
+The sound input to use. It is opened only when you press Start.
+FFmpeg arguments
+Extra options for the video encoder, written like on the ffmpeg command line: -preset slow -tune zerolatency -x264-params keyint=50. They are passed to the encoder as a list of options, never through a shell, and they win over the settings above. Options that would change the input, output, container, codec, filters or hardware set-up (-i, -f, -c, -vf, -map, -hwaccel ...) are refused. An option the encoder does not know is reported under the picture after starting. Audio options are not taken.
+Name for the transmitter
+The transmitter reads this generator's stream by this name. Several generators can run at once (the tabs at the top); each has its own name: generator:1, generator:2 ...
+Where the .ts file is written. An existing file is replaced.
+The PC that receives the stream (unicast, e.g. 192.168.1.20) or a multicast group (239.0.0.0 to 239.255.255.255) that any PC on the network can join. Port 5000 unless you change it. 127.0.0.1 is this PC.
+TTL
+Multicast only: how many routers the stream may cross. 1 keeps it on this network.
+How long the .ts file is. One minute for a still picture unless you change it; the file's own length for a video. A stream has no length: it runs until you press Stop.
+TS content
+Which streams go into the transport stream. Audio uses part of the capacity. Multiple audio tracks carry the same sound on their own PIDs, to test receivers that offer a language choice.
+Audio tracks
+How many audio tracks, each at the audio bitrate below.
+Rate control
+CBR: a constant rate, predictable, what a broadcast link needs. Constrained VBR: the rate varies with the scene up to 1.5 times the bitrate, so the mux rate needs headroom for the peaks. VBR / CRF: a constant quality instead of a rate (x264 and x265 only), capped at twice the bitrate.
+Video bitrate
+More bitrate generally gives a better picture but uses more of the channel. Auto follows a rule of thumb for this codec, resolution, frame rate and frame types; the estimate on the right shows what the whole stream then needs. Untick Auto to set your own. MPEG-2 has a lowest bitrate for each picture size (about 160 bit/s per 16x16 block, e.g. 150 kbit/s at 640x360): a picture must reach the receiver within about 0.7 s.
+CRF
+The quality level: lower is better and costs more bits. 18 is close to transparent, 23 is the x264 default, 28 is clearly softer.
+Frame rate
+Pictures per second. Lower rates need less data for motion but look less smooth. Some equipment takes only certain rates: 25 fps in 50 Hz countries, 30 fps in 60 Hz countries.
+The size of the encoded picture. Lower resolution needs less bitrate and less encoder time. Use a size your receiver supports: 720x576 is standard definition in Europe, 1280x720 and 1920x1080 are HD.
+Frame types
+I/P/B: the best compression (B-frames predict from both sides). I/P: no B-frames, a little lower delay. I-only: every picture stands alone; possible, but it needs much more bitrate for the same quality.
+GOP
+The time between two keyframes (I-frames). A receiver can start or recover only on a keyframe, so a short GOP helps after a dropout and when switching channel; a long GOP compresses better. 1 to 2 s is common for broadcast.
+H.264 only. Baseline: simple decoders, no B-frames. Main: the broadcast default, every receiver decodes it. High: better compression, for newer receivers.
+Pixel format
+4:2:0 colour at 8 bits per sample, the common choice that every receiver decodes. Other formats would need the whole chain to support them.
+Encoder preset
+x264 / x265 only. Slower presets compress better (a better picture at the same bitrate) but need more CPU. For a live camera or stream, choose the slowest preset that still keeps up; a warning shows frames that come late.
+Latency tuning
+x264 / x265 only. zerolatency removes the encoder's look-ahead and B-frames, so a live picture arrives sooner, at some cost in compression.
+Audio codec
+Choose one your receiver decodes. MPEG-1 Layer II is accepted by nearly every DVB receiver; AAC sounds better at the same bitrate; AC-3 is common on HD channels. Only the encoders of this FFmpeg are listed.
+Audio bitrate
+Per track. 64 to 96 kbit/s is fine for speech in mono, 128 to 192 kbit/s for music in stereo (MPEG-1 Layer II needs the higher end).
+48 kHz is the broadcast standard; use 32 or 44.1 kHz only if your receiver needs it.
+Mono saves some bitrate; stereo needs more.
+TS mux rate
+Service ID
+The programme number in the PAT and PMT, and the service ID in the SDT. Receivers use it to find the programme; 1 is fine unless you test something specific.
+The channel name a receiver shows in its list (from the SDT).
+The provider name in the SDT; some receivers show it with the channel.
+PIDs
+The packet IDs of the PMT, the video and the audio. Automatic gives one programme with the usual PIDs (PMT 0x1000, video 0x100, audio 0x101). Set them yourself to test a receiver's handling of specific PIDs.
+PMT PID
+Where the programme map table is sent (0x20 to 0x1FFE).
+Video PID
+The packet ID of the video stream.
+Audio PID
+The packet ID of the first audio track; further tracks follow it.
+Default##vgrtmp
+Not available in this build
+this PC
+Stream key
+(empty)
+This PC
+Refresh##vgcam
+No camera found. Connect one and press Refresh.
+Picture or folder
+Video file or folder
+File...##vgpath
+Folder...##vgpath
+Nothing to play there: choose a file, or a folder with pictures / videos.
+Slideshow of %d pictures, in name order
+%d videos, played in name order
+Start again at the end##vgloop
+Seconds per picture
+Tip: drag a picture, video, sound file or folder onto this window.
+When the source has another shape than the output (a 4:3 camera in 16:9): stretch it, keep it whole with black bars, or fill the picture and cut the edges
+Only with a video file or the RTMP server as input
+Sound file or folder
+File...##vgapath
+Folder...##vgapath
+No sound files there.
+%d sound files, played in name order
+The sound file replaces the camera's microphone.
+Browse...##vgts
+Copy##vgspec
+The receiving PC (unicast) or a multicast group such as 239.1.1.1
+continuous while streaming
+needs an NVIDIA graphics card (GeForce GTX 600 or newer) with a current driver
+needs an AMD Radeon graphics card with a current driver
+needs Intel graphics (Quick Sync) with its driver, switched on in the BIOS
+not supported by the generator yet: it wants the pictures on the graphics card
+needs a Mac with a hardware video encoder
+Windows found no graphics card encoder for it; Windows' own software encoder is used instead when it works
+needs the HEVC Video Extensions from the Microsoft Store
+needs Windows Media Foundation (the Media Feature Pack on Windows N editions)
+does not work on this computer
+The list shows only the encoders that work on this computer. A hardware encoder needs the matching graphics card and driver.
+Not available here:
+No %s encoder works here: the FFmpeg OnAir is built with has none for this computer. The bundled LGPL build has no H.264 or H.265 software encoder (x264 and x265 are GPL).
+Hardware encoder: preset, tuning and CRF do not apply
+CRF needs x264 or x265
+CBR gives a predictable rate; VBR varies with the scene and needs headroom for the peaks
+kbit/s
+Auto##vgvkbps
+Follow the suggestion for this codec, resolution, frame rate and frame types
+The lowest video bitrate for MPEG-2 at
+MPEG-2 tells the receiver with each picture how long to wait for it, at most about 0.7 s. Even at the lowest quality, a picture of this size needs about 160 bit/s per 16x16 block to arrive in time; below that the encoder cannot make a valid stream. For a lower bitrate, choose a smaller picture, or H.264 / H.265 if this FFmpeg has them.
+Lower is better quality and more bits. The rate is capped at twice the bitrate above.
+This encoder makes no B-frames
+I-only is possible but needs much more bitrate for the same quality
+all-intra
+H.264 profiles only
+yuv420p, 8-bit (the common choice every receiver takes)
+Slower presets compress better but need more time
+x264 and x265 only
+zerolatency
+Less encoder buffering for live use, at some cost in compression (no B-frames)
+encoder option(s) will be passed
+none available
+Auto##vgmux
+The total TS rate with signalling and null packets. Set it to what the DVB link carries, or let it follow the estimate.
+Automatic##vgpid
+Audio track n uses the audio PID + n, up to
+Estimated bitrate
+Indicative: a rule of thumb per codec, not a measurement
+Video peak
+PES and TS headers, PCR
+PAT, PMT, SDT
+Suggested mux rate
+Mux rate used
+video | audio | headers | signalling | null packets
+Off: only the input, the resolution and the frame rate; every other setting keeps its value. On: the output (file or stream), the sound and every encoder and transport stream setting.
+Your text
+Rolling text: news, call sign, frequency...
+Drag onto the picture
+Drag a block from this list onto the picture, or double-click it to put it in the middle. Drag a block to move it, and the blue corner to resize a logo or the rolling band. Magnetic: blocks snap to each other's edges and to the picture's edges and centre; hold Alt to place freely. Click a block to change its text, font size, colour and box on the right; Delete removes it. Parameter blocks show the current value from the first tab and follow it. What you see is drawn by the same code as the encoded picture; while encoding, the picture here is the encoder's own and your changes go out on the next frame. More in docs/VIDEO-GENERATOR.md.
+Logo
+A logo from a PNG file (transparency kept), scaled into its box
+Your own text, more lines allowed
+Rolling text
+A band with text running through it; direction and speed per block
+Now:
+Magnetic
+Blocks snap to each other's edges and to the picture's edges and centre. Hold Alt while dragging to place freely.
+Click a block to change it
+Parameter
+Picture file (PNG)
+Browse...##vglogo
+height %.0f %%
+%.1f characters/s
+band width %.0f %%
+Font size
+Colour##vgcol
+Dark box behind
+Logo: choose a PNG file
+Not encoding: this is only a preview. Press Start encoding to write the file.
+Not streaming: this is only a preview. Press Start streaming to send it.
+No font for the overlay text was found: text blocks are not drawn.
+Drag to move, the corner to resize (logo, rolling text), Delete removes the selected block.
+Start encoding
+Start streaming
+Stop preview
+Start preview
+Shows the moving picture with its overlay on the Preview tab. Nothing is encoded, written or sent: the red cross stays until you start streaming or encoding.
+Looking for encoders and cameras...
+Encoding
+Streaming
+(simplified)
+%d frames late: the encoder is too slow for real time
+Preview: nothing is encoded or sent
+Written
+Queued for the transmitter as
+Will be queued for the transmitter as
+packets waiting
+Streaming to
+Will stream to
+Copy##vgurl
+In VLC on a receiving PC (multicast group)
+In VLC on the receiving PC
+Media > Open Network Stream
+Digital video generator
++ add generator##vgadd
+Another generator with its own source, settings and stream, running at the same time (for several programmes). * = sending.
+Sources and encoding
+Digital Television Mode Selector
+None of them fits this radio's sample rate.
+All of them are now in the capture (%.1f Msps).
+%d do not fit in one capture on this radio and stay off until you tune to them.
+Several modes at once
+Place signals at fixed frequencies, each with its own mode: they are decoded together from this capture, and stop by themselves when you tune away.
+Place at the tuned frequency
+Fit them all in one capture
+Decode only these
+On: the other signals in the capture stay off. Off: everything found is decoded as well.
+Mode##wideMid
+Width kHz##wideMid
+Add decoder here
+CPU limit %##wideall_cpu
+Add as##wideall_addkind
+Add selected region##wideall_addsel
+Add tuned signal##wideall_addtun
+Listen##l
+Token##api
+New token##api
+Copy token##api
+rigctl server (Hamlib, for gpredict and logging programs)
+rigctl port
+CAT on a serial port (Kenwood TS-2000, for OmniRig)
+CAT port
+COM8, /dev/ttyUSB0 or a pty. Pair it with a virtual COM port (com0com, VSPE) and set OmniRig's rig type to Kenwood TS-2000 on the other end.
+CAT baud
+CAT port open
+Send decoded messages as UDP JSON lines (network only, no file; use View > Integrations > Save messages for files)
+UDP address
+UDP port
+Port##mcp
+Let other computers connect (LAN, needs the token)##mcp
+Programs on this computer need the token too##mcp
+Token##mcp
+New token##mcp
+Copy token##mcp
+Copy##mcpcopy
+Clear log##mcp
+Store
+Auto finds BPSK31, PSK63, QPSK and the faster modes from the signals in the band. Pick one to fix it.
+Checked against generated signals only; no real satellite recording was available. Reports of what it does with real signals help.
+Analyse again
+Drop the lock and look at the signal nearest the dial again (after tuning to another signal, for example)
+Save bits
+Write the decoded bits, packed into bytes (first bit in the top bit), to a new file in the psk-bits folder of the OnAir data folder
+-3 dB width
+99 % width
+, a standard rate
+measured
+confidence
+EVM per order tried
+pulse shape
+quality
+Doppler rate
+lock
+, phase ambiguity resolved
+symbol-rate candidates
+strength
+spectrum of |x|^2: the symbol-rate line (marked)
+spectrum of x^%d: the carrier line at %d x the offset (marked)
+%llu bits, %llu sync words
+no bits yet
+Eye (I rail)
+|x|^2 line spectrum
+search span
+channel rate
+rotation
+, spectrum inverted
+, Q rail paired with the next I
+bits
+Lock
+Automatic unless set here
+Symbol rate (0 = auto)
+standard
+Custom##pskdbwcustom
+Ctrl-click to type any value (no limit). Keep the signal and its sidebands inside it, and the neighbours outside.
+Differential
+Bits (0101...) or hex (1ACFFC1D for CCSDS). Fixes the phase ambiguity and starts each line of the bit view; empty: none
+Invert bits
+Snap to standard rates
+Follow the Doppler
+Doppler ramp of the test signal
+Relevance
+Most liked
+Most downloaded
+Newest
+Harmful (malware, steals data)
+Does not work
+Licence problem
+Spam or fake
+Something else
+Files: read and write files
+unreviewed
+Nobody has checked this plugin. It runs with this program's full rights.
+Sign out
+Open GitHub
+Copy code
+Cancel##signin
+Waiting for GitHub at
+Uploading and reporting need a GitHub account. OnAir shows a code, you enter it on github.com; OnAir never sees your password and keeps no GitHub token. Only your GitHub login name is stored, as the author.
+Sign in with GitHub
+Cannot open the file.
+The file is larger than 25 MiB.
+Upload plugin
+1. Sign in
+2. Choose the plugin file (.onairplugin, up to 25 MiB)
+Choose file...
+checks out
+Systems
+Permissions
+You published this plugin before: this upload is its new version.
+3. Describe it
+Title (required)
+Description (required): what it does, which radios and modes, how to use it.
+Link to the source repository (optional, https://...)
+Tags (optional, up to 8): ft8, aprs, map
+4. Preview
+(no title)
+It is published at once and marked unreviewed. Your GitHub login name is shown as the author. The moderators can remove it at any time.
+The link must start with https://
+Publish new version
+Publish
+Published
+It is listed now (unreviewed).
+Community plugins: anyone with a GitHub account can publish here, and nobody reviews them first. A plugin runs with this program's full rights: install only what you trust.
+Opening this panel fetches the list from plugins.on-air.dev; searching, opening a plugin, liking and installing fetch more. That server sees your IP address; likes and download counts use a random id of this OnAir installation, stored there only as a salted hash.
+Search plugins
+Other systems too
+Loading...
+No plugins found.
+likes
+downloads
+Show more
+Unreviewed: nobody has checked this plugin. It runs with this program's full rights.
+It says it needs
+It says it needs no permissions.
+Source repository
+Cannot be installed here
+Installed version
+Removed
+Unlike
+Like
+Install an unreviewed plugin?
+This plugin is unreviewed: anyone with a GitHub account can publish in the community marketplace and nobody has checked this one. It is native code. Once it runs it can do anything this program can do on your computer (read, change or delete your files, use the network), whatever it says it needs; there is no sandbox. Install it only if you trust its author, ideally after reading its source.
+Read the source first
+I understand: this unreviewed plugin runs with this program's full rights
+Install anyway
+It is off until you turn it on in the Installed tab.
+Report this plugin
+The moderators read every report and can remove the plugin. Your GitHub login name is sent with the report.
+Send report
+Report sent. Thank you.
+Cancel##report
+verified
+reviewed
+listed
+Verified: a maintainer read the source, built it and compared it with the package. This is still not a guarantee.
+Reviewed: a person looked at it. This is not a guarantee.
+Listed: it only meets the listing rules (open licence, declared permissions). Nobody has looked at its code.
+Switched off by the registry
+Nothing is fetched until you press Refresh, open a plugin or install one. The registry is %s; that server sees your IP address and the OnAir version, nothing else. No account, no telemetry.
+the registry folder
+Plugins are native code and run with this program's rights. There is no sandbox for untrusted plugins yet: install only plugins you trust. Reviewed means a person looked at it, not a guarantee.
+No signing key is set for this registry, so its list cannot be trusted and nothing is fetched. The project's key is not published yet; for another registry, set its address and key under Advanced.
+The list is up to date.
+update(s) available. Select a plugin and press Update.
+All installed plugins are up to date.
+List from
+No list yet. Press Refresh.
+The community marketplace is not set up in this build yet (no signing key), so nothing is fetched.
+listing(s) hidden: not for this computer, this plugin interface version or this OnAir version.
+All categories
+No plugins to show.
+update
+Project page
+Source code
+Install plugin?
+It asks for
+It asks for no permissions.
+This is native code. Once it runs it can do anything this program can do on your computer, whatever it asks for here; there is no sandbox yet. Install it only if you trust its author.
+I understand that this plugin is native code
+Install now
+Advanced: registry address and key
+The registry is a folder of files on an https:// address (or a local folder). Its list is signed; OnAir only accepts a list signed with the key below (64 hex digits). Do not use a registry whose key you did not get from its owner.
+Public key (hex); empty = the project's key for the project's registry
+Use the project's registry
+Community marketplace
+Anyone with a GitHub account can publish here. Plugins are not reviewed.
+Reviewed registry
+A small signed list kept by the OnAir maintainers: listed, reviewed and verified plugins.
+The confirmed tracks as a table
+no radar heard yet
+first
+Brake pressure trend
+Brake pipe pressure in kPa of this train, oldest reading on the left
+Start the receiver to listen
+%llu messages, %llu sync words, %llu failed checks
+Tail ID
+Cars
+Pressure kPa
+Test frame
+Corrected bits: %d
+Station %u, track %u, actual track %u, driver %u
+Weight %u t, length %.1f
+Signal %d, semaphore %d, locomotive role %d
+Action code: 0x%02X, reserved: 0x%02X
+Parameter: %s
+Clock: %s
+binding phrase (optional)
+Your own ExpressLRS binding phrase. Without it only the link structure is shown (SYNC frames, rate and hop index); with it the RC channels of that link are unpacked. It stays in memory and is not saved.
+Air speed
+structure only
+no links heard yet
+Battery voltage (V)
+Altitude above home (m)
+Link state (0 none, 1 heard, 2 decoded)
+ExpressLRS valid packets per second
+Valid ExpressLRS packets
+Lost (bad CRC)
+LoRa preambles
+Partial
+ROS is detected and its sub-mode named from the public description of its tones. Its text is not decoded: the framing, coding and FEC of ROS are not published.
+ROS has no calling frequency in this list: the buttons only jump to the digital part of each band (upper sideband dial).
+Sideband audio, 0 - 3500 Hz above the dial, newest at the top. The yellow band is the tone range of the signal found.
+sub-mode
+tone grid
+tone range
+score
+Text decoding: partial, needs a public spec
+The framing, coding and FEC of ROS are not published, so nothing can be read from it. OnAir identifies the signal and its sub-mode (baud and bandwidth) and marks it on the waterfall; use the ROS program itself to read the text.
+no detections yet
+detections
+signals not ROS
+band over floor
+Physical layer only, needs a recording
+Robust Packet: the carriers, the 50 baud clock, the speed level (D-BPSK or D-QPSK) and the demodulated symbols are shown. The convolutional code polynomials, the interleaver, the scrambler, the callsign compression and the packet types are not public, so no AX.25 frames or text are produced until a recording lets them be worked out.
+comb contrast
+from the published description
+Symbols
+First bits (coded)
+no burst yet
+no symbols yet
+The phase steps of the newest burst on the first carriers (one digit per symbol; 0 / 1 in D-BPSK, 0 to 3 = steps of 90 degrees in D-QPSK):
+BCH(250,202) good
+first good, second not present (short message)
+about 3 m (15 bit fractions of a degree)
+Rotating field
+second generation, 250 bits
+Decoded from
+bursts added together (none decoded alone)
+Frame as received
+Frame after repair
+Repaired bit numbers
+Copy frame (hex)##sarcf
+Bit 1 first, the sync bits included, zero-padded on the right to a whole hex digit. The repaired frame; the received one is shown above.
+Copy received frame (hex)##sarcr
+Copy report##sarcp
+Beacons send on 406.0 - 406.1 MHz. The search and rescue satellites repeat that band on their downlink, each one somewhere in 1544 - 1545 MHz (an L-band antenna): tune near a satellite's carrier there.
+Search the whole capture
+Look for beacon bursts across the whole sample rate (up to 1.1 MHz) instead of 100 kHz around the dial. On by itself on the 1544 - 1545 MHz downlink. Set the radio to 2 Msps to cover the whole downlink band.
+(on by itself for the downlink)
+How wide the search is. Each 90 kHz channel costs CPU time: on a slow computer that lags, choose fewer channels (centred on the dial).
+%.0f kHz searched
+Save every burst as a baseband file##sarexp
+Each burst that looks like a beacon, decoded or not, is saved as a WAV file (I and Q, 32 kHz, the carrier at zero, 400 bit/s phase modulation) in %s
+%llu saved, last: %s
+No carrier yet.
+Drift Hz/s
+Fit Hz
+No active channel yet.
+Duty %
+Hours
+Hours: one bar per hour of the day (local time) for each channel: how long it was active then, summed over the days kept. The tallest bar is the busiest hour.
+Detected
+Not detected
+Repetition
+Change band by itself when nothing is heard
+Goes between the VHF downlinks (145.800 and 145.825 in one view) and the UHF repeater every 20 seconds until a carrier is found.
+Satellites with elements
+Noise only
+Enter a frequency above 0
+Pick at least one action
+Webhook URL must start with http:// or https://
+Frequency range
+Off: one frequency (within 4 kHz). On: a range of frequencies.
+Mode (any)
+Tag (any)
+Transcript keyword
+First hit on this frequency only
+Webhook URL
+Cooldown (s)
+Runs when the Hunt proves a hit that matches a rule. Nothing is sent unless a rule is here.
+Add rule
+Scan alert
+Cast to a TV or speaker
+Find devices
+looking on your network...
+Press Find devices. Nothing is sent on the network before that.
+Cast the playing service
+The network tuner is not reachable from the network.
+Play a service first (click it in the list), then pick a device.
+casting to %s
+stop casting
+Smart TVs and many speakers (DLNA / UPnP). No device in the list? They must be on the same Wi-Fi network as this computer, and the TV's media renderer must be on. Starting takes several seconds. The picture and sound go out as broadcast; your own sound plays on as usual.
+Stop cast
+Cast
+Send the playing service to a TV or speaker on your network. Nothing is sent until you press Find devices.
+Nothing heard yet
++ Channel
+Talking
+Muted
+Channels open when the hunt hears voice and close after the hang. Solo plays only the soloed channels.
+Mute all
+Unmute all
+No channels. Catches appear here.
+HackRF firmware sweep (receive only).
+Recording is not possible at this sample rate and channel width.
+Pick a radio first (the test signal and files cannot scan).
