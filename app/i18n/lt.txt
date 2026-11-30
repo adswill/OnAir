@@ -3669,3 +3669,903 @@ Spectrum detail: fine	Spektro detalumas: smulkus
 Spectrum detail: finest	Spektro detalumas: smulkiausias
 How finely the narrowband spectrum and waterfall are resolved: fine has half the bin width of normal, finest a quarter, so CW and digital carriers stand out and close stations separate. Costs a little more CPU, and the lock restarts when you change it.	Kaip smulkiai skiriamas siaurajuostis spektras ir krioklys: smulkus turi pusę įprasto bino pločio, smulkiausias ketvirtadalį, todėl CW ir skaitmeninės nešlės geriau išsiskiria, o artimos stotys atsiskiria. Reikia kiek daugiau CPU, o pakeitus užraktas paleidžiamas iš naujo.
 Put back	Grąžinti atgal
+ATSC 8-VSB receiver	ATSC 8-VSB imtuvas
+Hide this radio	Slėpti šį radiją
+Hidden radios (click to show)	Paslėpti radijai (spustelėkite, kad rodytų)
+Search the network for radios	Ieškoti radijų tinkle
+Group radios…	Grupuoti radijus…
+Add Hamlib rig…	Pridėti Hamlib įrenginį…
+Rig link lost, reconnecting:	Įrenginio ryšys prarastas, jungiamasi iš naujo:
+Advanced: hide	Išplėstinė: slėpti
+Set the gain by hand. Touching a gain turns Auto off.	Nustatyti stiprinimą rankiniu būdu. Pakeitus stiprinimą, Auto išjungiamas.
+The radio's overall gain	Bendras radijo stiprinimas
+The RF amplifier's gain (the radio sets it in 8 dB steps)	RF stiprintuvo stiprinimas (radijas nustato 8 dB žingsniais)
+The baseband gain after the mixer (2 dB steps)	Bazinio dažnio stiprinimas po maišytuvo (2 dB žingsniais)
+Corrections	Korekcijos
+DC spike	DC smailė
+What to do about the radio's own spike in the middle of the spectrum	Ką daryti su paties radijo smailę spektro viduryje
+Antenna power	Antenos maitinimas
+GNSS antennas	GNSS antenos
+Look for ANAN / OpenHPSDR radios on this computer's networks again	Vėl ieškoti ANAN / OpenHPSDR radijų šio kompiuterio tinkluose
+searching for ANAN / OpenHPSDR radios…	ieškoma ANAN / OpenHPSDR radijų…
+No ANAN / OpenHPSDR radio answered: type its address.	Nė vienas ANAN / OpenHPSDR radijas neatsiliepė: įveskite jo adresą.
+No Red Pitaya answered: type its address.	Nė vienas Red Pitaya neatsiliepė: įveskite jo adresą.
+No Hermes Lite 2 answered: type its address.	Nė vienas Hermes Lite 2 neatsiliepė: įveskite jo adresą.
+About the search	Apie paiešką
+Is the radio on, and does it run Protocol 2 firmware? The search only looks on this computer's networks.	Ar radijas įjungtas ir ar veikia Protocol 2 programinė įranga? Paieška ieško tik šio kompiuterio tinkluose.
+Is its SDR transceiver app running? The search only looks on this computer's networks.	Ar veikia jo SDR siųstuvo-imtuvo programa? Paieška ieško tik šio kompiuterio tinkluose.
+The search only looks on this computer's networks. Is the radio on?	Paieška ieško tik šio kompiuterio tinkluose. Ar radijas įjungtas?
+Device string	Įrenginio eilutė
+Device string help	Įrenginio eilutės pagalba
+About adding a PlutoSDR	Apie PlutoSDR pridėjimą
+About SDR++ server	Apie SDR++ serverį
+About nRSP-ST	Apie nRSP-ST
+About TCI	Apie TCI
+blank for the usual /ws/	palikite tuščią įprastam /ws/
+About OpenWebRX	Apie OpenWebRX
+About this stream	Apie šį srautą
+Skip bytes	Praleisti baitus
+About raw streams	Apie neapdorotus srautus
+About KiwiSDR	Apie KiwiSDR
+KiwiSDR, Web-888 and UberSDR all speak the KiwiSDR protocol (UberSDR through its KiwiSDR-compatible endpoint), so they all connect here.	KiwiSDR, Web-888 ir UberSDR visi kalba KiwiSDR protokolu (UberSDR per jo su KiwiSDR suderinamą galinį tašką), todėl visi jungiasi čia.
+About public receivers	Apie viešuosius imtuvus
+About remote drivers	Apie nuotolinius tvarkykles
+Server setup	Serverio nustatymas
+Search: r8600, icom, 3079 …	Ieškoti: r8600, icom, 3079 …
+Click, then type part of the name (r8600, icom, ft-991) or the Hamlib number (3079) to filter the list.	Spustelėkite ir įveskite dalį pavadinimo (r8600, icom, ft-991) arba Hamlib numerį (3079), kad filtruotumėte sąrašą.
+The Hamlib model number (rigctl -l), typed directly. IC-R8600 is 3079, IC-7300 is 3073, 2 is a rigctld on the network.	Hamlib modelio numeris (rigctl -l), įvestas tiesiogiai. IC-R8600 yra 3079, IC-7300 yra 3073, 2 yra tinkle esantis rigctld.
+This Hamlib has no model with that number.	Šis Hamlib neturi modelio su tokiu numeriu.
+Driver status	Tvarkyklės būsena
+choose a port	pasirinkite prievadą
+No serial ports found: plug the rig in and press Refresh.	Nerasta nuoseklių prievadų: prijunkite įrenginį ir paspauskite Atnaujinti.
+Network (rigctld) …	Tinklas (rigctld) …
+Look for serial ports again (after plugging the rig in).	Vėl ieškoti nuoseklių prievadų (prijungus įrenginį).
+Port or address	Prievadas arba adresas
+Type it by hand if the list does not show your port. host:port is for a rigctld (model 2) on this or another computer.	Jei sąraše nematote savo prievado, įveskite rankiniu būdu. host:port skirtas rigctld (modelis 2) šiame ar kitame kompiuteryje.
+A host:port address needs model 2 (rigctld), not this serial rig.	host:port adresui reikia modelio 2 (rigctld), o ne šio nuoseklaus įrenginio.
+The speed in the rig's own menu must match (Icom: CI-V baud rate). Data bits 	Greitis radijo meniu turi sutapti (Icom: CI-V baud rate). Duomenų bitai 
+stop bits 	stabdymo bitai 
+ are set from the model.	 nustatomi pagal modelį.
+None (CAT only)	Nėra (tik CAT)
+Sound card	Garso kortelė
+The sound card the rig's audio or IQ comes in on (the rig's USB audio, a VAC or a line input). None: CAT control only, silence as IQ.	Garso kortelė, į kurią patenka radijo garsas ar IQ (radijo USB garsas, VAC ar linijinis įėjimas). Nėra: tik CAT valdymas, tyla kaip IQ.
+Choose the rig's port or type its address.	Pasirinkite radijo prievadą arba įveskite jo adresą.
+Added rigs (listed with the others)	Pridėti įrenginiai (rodomi kartu su kitais)
+Rig connected:	Radijas prijungtas:
+Hamlib rigs	Hamlib įrenginiai
+This build has no Hamlib. Rebuild with -DDECT2_HAVE_HAMLIB=ON after installing Hamlib.	Šioje versijoje nėra Hamlib. Įdiegę Hamlib, perkompiliuokite su -DDECT2_HAVE_HAMLIB=ON.
+About CAT radios	Apie CAT radijus
+A radio controlled over CAT (an Icom IC-R8600, an IC-7300, a rigctld on the network): OnAir and the rig follow each other's frequency and mode. IQ or audio comes from a sound card. OnAir never transmits through this.	Radijas, valdomas per CAT (Icom IC-R8600, IC-7300, tinkle esantis rigctld): OnAir ir radijas seka vienas kito dažnį ir režimą. IQ ar garsas ateina iš garso kortelės. OnAir per tai niekada nesiunčia.
+Hamlib + audio	Hamlib + garsas
+Hamlib follows the rig's frequency and mode both ways; IQ or audio is captured at the sound card's rate.	Hamlib seka radijo dažnį ir režimą abiem kryptimis; IQ ar garsas įrašomas garso kortelės dažniu.
+radio runs at %s	radijas veikia %s
+The radio is running at %s; %s was asked for. The driver rounded the rate, or OnAir runs the radio faster on purpose (offset tuning away from the DC spike, Decimate in OnAir) and brings it back to the asked rate itself.	Radijas veikia %s; buvo prašoma %s. Tvarkyklė suapvalino dažnį arba OnAir tyčia paleidžia radiją greičiau (poslinkio derinimas nuo DC smailės, Decimate OnAir) ir pats grąžina prašomą dažnį.
+The radio's sample rate for this mode, remembered for this radio. The standard rate is the mode's own; tick Custom to choose any rate: the ones the radio lists, or a typed one that goes to the driver as it is. A rate the radio does not list, or below what the decoder needs, only gets a warning.	Šio režimo radijo imties dažnis, įsimintas šiam radijui. Standartinis dažnis yra paties režimo; pažymėkite Pasirinktinis, kad pasirinktumėte bet kokį dažnį: radijo siūlomus arba įvestą, kuris perduodamas tvarkyklei kaip yra. Dažnis, kurio radijas nesiūlo, arba žemesnis nei reikalingas dekoderiui, tik įspėja.
+Custom##srcustom	Pasirinktinis##srcustom
+content	turinys
+built-in	įmontuotas
+Built-in	Įmontuotas
+Picture file	Paveikslėlio failas
+no file	failo nėra
+built-in sound	įmontuotas garsas
+your sound	jūsų garsas
+Audio file...	Garso failas...
+Clear##saud	Išvalyti##saud
+the video's own	vaizdo įrašo savas
+File info	Failo informacija
+The centre frequency and the rate of the recording. The spectrum stays on the centre; the tune box moves across the recorded band.	Įrašo centrinis dažnis ir greitis. Spektras lieka centre; derinimo laukelis slenka per įrašytą juostą.
+Centre frequency (MHz)	Centrinis dažnis (MHz)
+Auto-detect	Automatiškai aptikti
+Reads the rate, format and centre from the SigMF / BLUE / WAV header, else from the file name (for example 100.5MHz_2Msps).	Nuskaito greitį, formatą ir centrą iš SigMF / BLUE / WAV antraštės, kitaip iš failo pavadinimo (pavyzdžiui, 100.5MHz_2Msps).
+Ignore DC spike	Ignoruoti DC smailę
+A notch at the recording's centre in front of the demodulator: the SDR's own DC spike / LO leakage does not reach the signal. The spectrum still shows the spike.	Režekcija įrašo centre prieš demoduliatorių: SDR savoji DC smailė / LO nutekėjimas nepasiekia signalo. Spektre smailė vis tiek rodoma.
+Hamlib CAT	Hamlib CAT
+Frequency and mode go to the rig over the serial port. Set a sound card id when adding the rig for IQ or a speaker tap; leave it empty for CAT-only (silence IQ).	Dažnis ir režimas siunčiami radijui per nuoseklųjį prievadą. Pridedant įrenginį nustatykite garso kortelės ID IQ ar garsiakalbio šakai; palikite tuščią, jei tik CAT (IQ tyla).
+Unified	Sujungtas
+Unified: the spectrum and waterfall stay on screen above the decoded views (F6 folds them)	Sujungtas: spektras ir vandenkritis lieka ekrane virš dekoduojamų rodinių (F6 juos suskleidžia)
+Look	Išvaizda
+Dev A	Dev A
+Dev B	Dev B
+Studio	Studio
+Mono Pro	Mono Pro
+Daylight	Daylight
+Talk to EchoLink stations, links, repeaters and conferences over the Internet	Kalbėkitės su EchoLink stotimis, jungtimis, retransliatoriais ir konferencijomis internete
+Packets of a mode in Wireshark: capture interface, pcapng files and GSMTAP	Režimo paketai Wireshark programoje: fiksavimo sąsaja, pcapng failai ir GSMTAP
+An ESP32 board (with an nRF24L01+ module) on USB: receive nRF24 packets, Bluetooth LE and WiFi networks; transmit behind the Arm switch	ESP32 plokštė (su nRF24L01+ moduliu) per USB: priimti nRF24 paketus, Bluetooth LE ir WiFi tinklus; siųsti už Arm jungiklio
+Blind analysis of an unknown digital signal from the spectrum or a recording, stage by stage with confidences, a bit viewer and a Mode Builder export	Aklas nežinomo skaitmeninio signalo tyrimas iš spektro ar įrašo, etapas po etapo su patikimumu, bitų peržiūra ir Mode Builder eksportas
+Build a decoder without code: describe the modulation, sync word, frame, FEC, CRC and fields, test it on a recording, add it to the mode list	Sukurkite dekoderį be kodo: aprašykite moduliaciją, sinchronizacijos žodį, rėmelį, FEC, CRC ir laukus, išbandykite įraše, pridėkite prie režimų sąrašo
+Make a transmit signal as a file: spectrum, waterfall, measurements and a decoder check. No radio, nothing is transmitted	Sukurkite siunčiamą signalą kaip failą: spektras, vandenkritis, matavimai ir dekoderio patikra. Radijo nėra, nieko neperduodama
+Encode a camera, a still picture or a video file with an overlay into an MPEG transport stream: a .ts file or a UDP / RTP stream (port 5000)	Užkoduokite kamerą, nuotrauką ar vaizdo failą su perdanga į MPEG transporto srautą: .ts failą arba UDP / RTP srautą (prievadas 5000)
+Send decoded events (aircraft, ships, APRS, pagers, sondes ...) to an MQTT broker, Home Assistant, a webhook or a JSON-lines file. Off until you set it up	Siųskite dekoduotus įvykius (lėktuvus, laivus, APRS, pranešimų gaviklius, zondus ...) į MQTT brokerį, Home Assistant, webhook ar JSON eilučių failą. Išjungta, kol nenustatysite
+Finds SSB voice on the span and organises it into conversations you can just listen to: auto-listen, record, timeline	Suranda SSB kalbą juostoje ir suskirsto ją į pokalbius, kuriuos galima tiesiog klausyti: automatinis klausymas, įrašymas, laiko juosta
+Reference data (frequency lists, airports, band plans): source, licence, your own files over the bundled ones, opt-in updates	Nuorodų duomenys (dažnių sąrašai, oro uostai, dažnių planai): šaltinis, licencija, jūsų failai virš pateiktų, pasirenkami atnaujinimai
+Design and model wire antennas: templates, impedance and SWR across a band, radiation pattern, optimiser, calculators	Projektuokite ir modeliuokite laidines antenas: šablonai, impedansas ir SWR per juostą, spinduliavimo diagrama, optimizatorius, skaičiuokliai
+One box for a call sign, ICAO address, MMSI or frequency, across the history of every mode	Viena vieta šaukinio ženklui, ICAO adresui, MMSI ar dažniui visoje visų režimų istorijoje
+What your decodes show: who hears you, antenna pattern, APRS health, talkgroup busy hours, trunk load, automatic pages, overdue broadcasts	Ką rodo jūsų dekodai: kas jus girdi, antenos diagrama, APRS būklė, talkgroup užimtumo valandos, trunk apkrova, automatiniai pranešimai, pavėluoti transliavimai
+Your radios and antennas, entered once: modes pick the right ones and the mode list shows what can be received	Jūsų radijai ir antenos, įvesti vieną kartą: režimai parenka tinkamus, o režimų sąraše matyti, ką galima priimti
+Verbose	Išsamus
+Adds USB transfer counts, bytes per second, stall restarts and frame times to the log.	Prideda USB perdavimų skaičių, baitų per sekundę, sustojimų perkrovimus ir kadrų trukmes į žurnalą.
+Save log...	Įrašyti žurnalą...
+This mode is too slow for this computer: samples are being dropped. Try a lower sample rate or a narrower mode.	Šis režimas šiam kompiuteriui per lėtas: mėginiai metami. Pabandykite mažesnį imties dažnį arba siauresnį režimą.
+load	įkelti
+The receiver is running; the word follows the mode's lock	Imtuvas veikia; žodis seka režimo užraktą
+A channel scan has the radio	Kanalų skenavimas naudoja radiją
+The receiver is stopped: press Start (Space)	Imtuvas sustabdytas: paspauskite Pradėti (Tarpas)
+The listening frequency, to the hertz	Klausymo dažnis, iki hercų
+The time, as set in Settings > Time display	Laikas, nustatytas Nustatymai > Laiko rodymas
+Timed jobs and satellite passes: tune the radio, record audio, IQ or the log, then put everything back	Pagal laiką vykdomos užduotys ir palydovų praskridimai: sureguliuoja radiją, įrašo garsą, IQ ar žurnalą, o po to viską grąžina
+Every recording in one list: search, play, trim, convert, tag, delete with undo, and a size budget per folder	Visi įrašai viename sąraše: paieška, grojimas, apkarpymas, konvertavimas, žymėjimas, trynimas su atšaukimu ir dydžio biudžetas kiekvienam aplankui
+Blind analysis of an unknown digital signal: select it on the spectrum (Identify or Shift+drag) or load a recording	Aklas nežinomo skaitmeninio signalo tyrimas: pažymėkite jį spektre (Identify arba Shift+vilkimas) arba įkelkite įrašą
+Make a transmit signal as a file, with spectrum, waterfall, measurements and a decoder check. No radio, nothing is transmitted.	Sukurkite siunčiamą signalą kaip failą, su spektru, vandenkritiu, matavimais ir dekoderio patikra. Radijo nėra, nieko neperduodama.
+Browse, install and update plugins from the signed plugin registry. Nothing is fetched until you ask.	Naršykite, įdiekite ir atnaujinkite papildinius iš pasirašyto papildinių registro. Nieko neatsisiunčiama, kol neprašysite.
+Where a transmitter can be received: predicted SNR on the map from power, frequency, time and the SNR you need. No terrain.	Kur galima priimti siųstuvą: numatomas SNR žemėlapyje pagal galią, dažnį, laiką ir jums reikalingą SNR. Be reljefo.
+Your own decryption keys for digital voice (P25, NXDN). Nothing is decrypted without a key you add.	Jūsų skaitmeninio balso (P25, NXDN) dešifravimo raktai. Nieko nedešifruojama be jūsų pridėto rakto.
+Measure this radio's frequency error (ppm) against an FM station, an ATSC pilot, a time-signal carrier, or by typing what you see	Išmatuokite šio radijo dažnio paklaidą (ppm) pagal FM stotį, ATSC pilotą, laiko signalo nešlį ar įvedę tai, ką matote
+Screen arrangement	Ekranų išdėstymas
+Try the new layout: the spectrum and waterfall stay on screen above the decoded views	Išbandykite naują išdėstymą: spektras ir vandenkritis lieka ekrane virš dekoduojamų rodinių
+Fit panels to their content	Pritaikyti skydelius prie turinio
+The list on the right and the lower row take only the room they need: an empty row is hidden, a small plot moves beside the list, a list of a line or two becomes a strip over the spectrum. Off: the fixed sizes.	Dešinėje esantis sąrašas ir apatinė eilė užima tik reikalingą vietą: tuščia eilutė paslepiama, mažas grafikas perkeliamas šalia sąrašo, vienos–dviejų eilučių sąrašas tampa juosta virš spektro. Išjungta: fiksuoti dydžiai.
+Theme	Tema
+Colour scheme	Spalvų schema
+Dev A (graphite)	Dev A (grafitas)
+Dev B (terminal green)	Dev B (terminalo žalia)
+Studio (slate, rounded)	Studio (šiferis, suapvalinta)
+Mono Pro (OLED, amber)	Mono Pro (OLED, gintaras)
+Daylight (light, blue)	Daylight (šviesi, mėlyna)
+Controls (keys and mouse) ...	Valdymas (klavišai ir pelė) ...
+What the mouse wheel, keys and extra mouse buttons do on the spectrum and waterfall: zoom, tune, pan, step size, shortcuts	Ką daro pelės ratukas, klavišai ir papildomi pelės mygtukai spektre ir vandenkritiu: mastelis, derinimas, slinkimas, žingsnio dydis, spartieji klavišai
+Power and system	Maitinimas ir sistema
+Adds USB transfer counts, bytes per second, stall detections and restarts and frame times to the log. For bug reports: switch it on, reproduce the problem, then Save bug report (Diagnostics).	Prideda USB perdavimų skaičių, baitų per sekundę, sustojimų aptikimus ir perkrovimus bei kadrų trukmes į žurnalą. Klaidų pranešimams: įjunkite, atkurkite problemą, tada Įrašyti klaidos ataskaitą (Diagnostika).
+Low power mode: off	Mažos galios režimas: išjungtas
+Low power mode: automatic (on battery or hot)	Mažos galios režimas: automatinis (nuo baterijos ar įkaitus)
+Low power mode: always	Mažos galios režimas: visada
+While it applies: the spectrum and telemetry update less often, the window redraws at 30 fps when you type and at 10 fps behind other windows. A playing TV picture keeps its frame rate.	Kol taikoma: spektras ir telemetrija atnaujinami rečiau, langas perpiešiamas 30 kadrų/s rašant ir 10 kadrų/s kitiems langams viršuje. Grojamo TV vaizdo kadrų dažnis išlieka.
+Save power when hidden: off	Taupyti energiją paslėpus: išjungta
+Save power when hidden: on battery	Taupyti energiją paslėpus: įjungta (ant baterijos)
+Save power when hidden: always	Taupyti energiją paslėpus: visada
+While the window is minimised or hidden: the spectrum and telemetry update a few times a second and scans wait. Decoding and audio go on.	Kai langas sumažintas arba paslėptas: spektras ir telemetrija atnaujinami kelis kartus per sekundę, o skenavimai laukia. Dekodavimas ir garsas tęsiasi.
+Back to the default interface: the new interface with classic panels, the Sidebar arrangement, no docking, no touch mode	Grįžti į numatytąją sąsają: nauja sąsaja su klasikiniais skydeliais, Sidebar išdėstymas, be prijungimo prie krašto, be jutiklinio režimo
+Forgets the saved window positions of every mode and the sizes of the panels	Pamiršta išsaugotas visų režimų langų pozicijas ir skydelių dydžius
+Fill the display, hiding the taskbar (F11 or Alt+Enter). The same shortcut leaves it.	Užpildyti ekraną, slepiant užduočių juostą (F11 arba Alt+Enter). Tas pats spartusis klavišas išeina.
+Exit program	Išeiti iš programos
+Browse all modes...	Naršyti visus režimus...
+Modes shown...	Rodomi režimai...
+Setup and lessons	Sąranka ir pamokos
+Run setup again	Paleisti sąranką iš naujo
+Continue the lessons	Tęsti pamokas
+Moved: use Signal check (was Checkup)	Perkelta: naudokite Signalo patikrinimą (buvo Patikra)
+Moved: use the (?) tips (was Concepts glossary)	Perkelta: naudokite (?) patarimus (buvo Sąvokų žodynas)
+Guided tours	Vadovaujamos ekskursijos
+This computer, the minimum requirements and which video and audio formats work here	Šis kompiuteris, minimalūs reikalavimai ir kurie vaizdo bei garso formatai čia veikia
+Voice codecs	Balso kodekai
+Voice monitor	Balso stebėjimas
+Choose a mode...	Pasirinkite režimą...
+Record the radio signal (IQ)	Įrašyti radijo signalą (IQ)
+How far the listening frequency is from the radio's centre frequency	Kiek klausymo dažnis nutolęs nuo radijo centrinio dažnio
+The bandwidth of the mode's channel filter (Reset this mode puts the default back)	Režimo kanalo filtro juosta (Atstatyti šį režimą grąžina numatytąją)
+Ham voice	Mėgėjų balsas
+Click: tune	Spustelėkite: derinti
+Amateur voice by the IARU band plan of your region: lower sideband below 10 MHz, upper sideband above (60 m upper), FM for the 10 m, 6 m, 2 m and 70 cm segments. A click tunes the segment's calling or middle frequency and sets the demodulator and filter. The segments are the IARU plans; your country's plan can be narrower. 30 m has no voice; 11 m is CB, not amateur. The region follows your locator (Ham setup, receiver position or setup location); choose it by hand under Advanced. See docs/ham-voice.md.	Mėgėjų balsas pagal jūsų regiono IARU juostų planą: apatinė šoninė juosta žemiau 10 MHz, viršutinė virš jos (60 m – viršutinė), FM 10 m, 6 m, 2 m ir 70 cm segmentams. Spustelėjus derinama segmento šaukimo ar vidurio dažnis, nustatomas demoduliatorius ir filtras. Segmentai atitinka IARU planus; jūsų šalies planas gali būti siauresnis. 30 m balso nėra; 11 m yra CB, ne mėgėjų. Regionas seka jūsų lokatorių (Ham nustatymai, imtuvo padėtis ar nustatymų vieta); pasirinkite jį rankiniu būdu skiltyje Išplėstinė. Žr. docs/ham-voice.md.
+Advanced##hvadv	Išplėstinė##hvadv
+Region##hvreg	Regionas##hvreg
+Advanced##gwfmadv	Išplėstinė##gwfmadv
+Mono##gwfmmono	Mono##gwfmmono
+Zero beat	Nulinis dažnio pūtimas
+Auto quality	Automatinė kokybė
+Noise: auto	Triukšmas: automatinis
+Noise: off	Triukšmas: išjungtas
+Noise: gentle	Triukšmas: švelnus
+Noise: strong	Triukšmas: stiprus
+Enhanced treble	Sustiprinti aukštus dažnius
+Detector: auto	Detektorius: automatinis
+Synchronous	Sinchroninis
+Sync upper only	Tik sinchroninė viršutinė juosta
+Sync lower only	Tik sinchroninė apatinė juosta
+Use the 4.0 layout	Naudoti 4.0 išdėstymą
+Auto from the band plan##gautom	Automatiškai pagal juostų planą##gautom
+Auto from the band plan	Automatiškai pagal juostų planą
+shortcuts	spartieji klavišai
+Broadcast bands (AM)	Transliacijos juostos (AM)
+The demodulator and the filter: click to change them (also in the sidebar, and a right click on the VFO band)	Demoduliatorius ir filtras: spustelėkite, kad pakeistumėte (taip pat šoniniame skydelyje ir dešiniu pelės klavišu ant VFO juostos)
+Band: a press tunes the last frequency you had there, with its demodulator (PageUp / PageDown)	Juosta: paspaudimas nustato paskutinį dažnį, kuris čia buvo, su jo demoduliatoriumi (PageUp / PageDown)
+Record: click for the audio, Shift+click for the radio signal (IQ). R also records the audio.	Įrašyti: spustelėkite garsui, Shift+spustelėkite radijo signalui (IQ). R taip pat įrašo garsą.
+step	žingsnis
+Tune to the stored A frequency (empty until stored). Shift-click stores the VFO frequency in A.	Derinti į išsaugotą A dažnį (tuščia, kol neišsaugota). Shift+spustelėjimas išsaugo VFO dažnį į A.
+Tune to the stored B frequency (empty until stored). Shift-click stores the VFO frequency in B.	Derinti į išsaugotą B dažnį (tuščia, kol neišsaugota). Shift+spustelėjimas išsaugo VFO dažnį į B.
+Swap	Keisti
+Exchange the A and B frequencies	Sukeisti A ir B dažnius
+AMSS	AMSS
+Add notch here	Pridėti režekciją čia
+A narrow band-stop at the place you right-clicked, in front of the spectrum and the decoders. Edit its width or remove it in the Auto gain options (Notches).	Siaura juostos atmetimo zona ten, kur spustelėjote dešiniuoju klavišu, prieš spektrą ir dekoderius. Plotį galite keisti arba ją pašalinti automatinio stiprinimo nustatymuose (Režekcijos).
+The notch list is full (8). Delete one in the Auto gain options (Notches).	Režekcijų sąrašas pilnas (8). Ištrinkite vieną automatinio stiprinimo nustatymuose (Režekcijos).
+Meshtastic channel link	Meshtastic kanalo nuoroda
+Paste the link the Meshtastic app shares (Channels, Share, or the text of its QR code). It holds the channel keys, so it is hidden here.	Įklijuokite nuorodą, kurią bendrina Meshtastic programa (Kanalai, Bendrinti, arba QR kodo tekstas). Ji saugo kanalų raktus, todėl čia paslepiama.
+Import##mturl	Importuoti##mturl
+Copy link##mturl	Kopijuoti nuorodą##mturl
+Table size	Lentelės dydis
+How many rows the lists keep before the oldest leave: standard is 100 packets, 150 nodes, 100 messages, 150 APRS stations, 200 LoRaWAN devices. Larger sizes use more memory and a little more CPU; Save results exports what is kept.	Kiek eilučių sąrašai saugo prieš pasenančias: standartiškai 100 paketų, 150 mazgų, 100 žinučių, 150 APRS stočių, 200 LoRaWAN įrenginių. Didesni dydžiai naudoja daugiau atminties ir šiek tiek daugiau CPU; Išsaugoti rezultatus eksportuoja tai, kas saugoma.
+Export keys...##mkexp	Eksportuoti raktus...##mkexp
+Saves every key to a text file: one line each, protocol, channel name and key. Keep it safe, the keys are not encrypted.	Išsaugo visus raktus teksto faile: po vieną eilutę kiekvienam, protokolas, kanalo pavadinimas ir raktas. Saugokite jį, raktai nešifruoti.
+Import keys...##mkimp	Importuoti raktus...##mkimp
+1 receive-only radio hidden	Paslėptas 1 tik priėmimo radijas
+%d receive-only radios hidden	Paslėpta %d tik priėmimo radijų
+hide##rxonly	slėpti##rxonly
+show##rxonly	rodyti##rxonly
+Key a rig's PTT while transmitting	Įjungti radijo PTT perduodant
+For an amplifier, transverter or sequencer behind the SDR: the rig's PTT (CAT, RTS, DTR or VOX, as set up for the rig in the Ham view) is keyed just before the RF starts and released right after it stops. If the rig does not answer, the transmission goes on and a note says so.	Stiprintuvui, transverteriui ar sekvenceriui už SDR: radijo PTT (CAT, RTS, DTR arba VOX, nustatytas radijui Ham rodinyje) įjungiamas prieš pradedant RF ir atjungiamas iš karto po jo sustojimo. Jei radijas neatsako, perdavimas tęsiasi ir apie tai pranešama.
+No Hamlib rig in the radio list: add one with Add Hamlib rig.	Radijų sąraše nėra Hamlib radijo: pridėkite jį su Pridėti Hamlib įrenginį.
+Rig	Radijas
+PTT by %s (the rig's profile in the Ham view).	PTT per %s (radijo profilis Ham rodinyje).
+Send to	Siųsti į
+Dummy load (test, no RF)	Fiktyvi apkrova (bandymas, be RF)
+IQ file	IQ failas
+The signal goes to the transmit radio below. TRANSMIT needs ARM first.	Signalas siunčiamas į toliau esantį perdavimo radiją. PERDAVIMUI pirmiausia reikia ARM.
+Runs the signal generator at the radio's sample rate into nothing: no radio is opened and nothing is sent. The preview, meters and log show what would go out.	Paleidžia signalo generatorių radijo imties dažniu į nieką: radijas neatidaromas ir nieko nesiunčiama. Peržiūra, matuokliai ir žurnalas rodo, kas būtų išsiųsta.
+Writes the same IQ to a file instead (SigMF, WAV, raw ...): no radio is needed.	Vietoj to į failą įrašo tą patį IQ (SigMF, WAV, neapdorotas ...): radijas nereikalingas.
+Test scene settings (shared with the receiver's test signal)	Bandomosios scenos nustatymai (bendri su imtuvo bandomuoju signalu)
+Noise, SNR and frequency offsets here are for the receiver's test signal: the transmitter always sends the clean signal.	Čia nurodytas triukšmas, SNR ir dažnio poslinkiai skirti imtuvo bandomajam signalui: siųstuvas visada siunčia švarų signalą.
+Other programs	Kitos programos
+Calibration of this radio	Šio radijo kalibravimas
+This radio's frequency correction, I/Q balance, carrier leak and measured output power. Saved per radio and applied to every transmission on it.	Šio radijo dažnio korekcija, I/Q balansas, nešlio nutekėjimas ir išmatuota išvestinė galia. Išsaugoma kiekvienam radijui ir taikoma visiems jo perdavimams.
+Quit OnAir?##exitask	Išeiti iš OnAir?##exitask
+A recording is running: it ends when OnAir quits.	Vyksta įrašymas: jis baigiasi, kai OnAir išjungiamas.
+The receiver is running.	Imtuvas veikia.
+Quit OnAir?	Išeiti iš OnAir?
+Settings > General > Confirm before quitting	Nustatymai > Bendrieji > Patvirtinti prieš išeinant
+Quit	Išeiti
+IQ recording stopped: the disk is almost full	IQ įrašymas sustabdytas: diskas beveik pilnas
+button	mygtukas
+checkbox	žymimasis langelis
+edit	redaguoti
+checked	pažymėta
+not checked	nepažymėta
+expanded	išskleista
+collapsed	suskleista
+unlabelled	be pavadinimo
+General	Bendrieji
+Appearance	Išvaizda
+Recording and files	Įrašymas ir failai
+Network and updates	Tinklas ir atnaujinimai
+Privacy	Privatumas
+Streamer	Transliuotojas
+Keyboard and mouse	Klaviatūra ir pelė
+Notifications	Pranešimai
+Profiles	Profiliai
+The interface language. Same as the system follows the computer.	Sąsajos kalba. Tokia pati, kokią naudoja kompiuteris.
+Choose which modes the mode lists, picker and keys 1-9 show.	Pasirinkite, kuriuos režimus rodys režimų sąrašai, parinkiklis ir klavišai 1–9.
+Start-up mode	Paleisties režimas
+The mode OnAir opens with: the one you had last (default) or always the same one.	Režimas, su kuriuo atsidaro OnAir: paskutinis naudotas (numatytasis) arba visada tas pats.
+Open in	Atidaryti su
+The screen OnAir opens with: the mode of the last run (default), Listen (General), or the decoder (the mode of the last run, never General). A new profile opens in Listen (General) on the FM band.	Ekranas, su kuriuo atsidaro OnAir: paskutinio paleidimo režimas (numatytasis), Klausymas (Bendras) arba dekoderis (paskutinio paleidimo režimas, niekada Bendras). Naujas profilis atsidaro Klausyme (Bendras) FM juostoje.
+The mode of the last run|Listen (General)|The decoder	Paskutinio paleidimo režimas|Klausymas (Bendras)|Dekoderis
+Start-up frequency	Paleisties dažnis
+The frequency OnAir starts on: the last one (default) or a fixed frequency below.	Dažnis, kuriuo OnAir pradeda: paskutinis (numatytasis) arba fiksuotas žemiau nurodytas dažnis.
+The last frequency|A fixed frequency	Paskutinis dažnis|Fiksuotas dažnis
+Fixed start-up frequency (MHz)	Fiksuotas paleisties dažnis (MHz)
+Used when Start-up frequency is A fixed frequency.	Naudojama, kai Paleisties dažnis nustatytas į Fiksuotas dažnis.
+Start the receiver when OnAir starts	Paleisti imtuvą kartu su OnAir
+Opens the radio you used last and starts receiving at once. Off (default): press Start.	Atidaro paskutinį naudotą radiją ir iš karto pradeda priėmimą. Išjungta (numatytasis): paspauskite Pradėti.
+After a crash, restore the last session	Po avarijos atkurti paskutinę sesiją
+When OnAir did not end normally: ask (default), restore it at once, or never offer it.	Kai OnAir nebaigė darbo tinkamai: klausti (numatytasis), iš karto atkurti arba niekada nesiūlyti.
+Ask|Always restore|Never offer	Klausti|Visada atkurti|Niekada nesiūlyti
+Keep the frequency when changing mode	Keisti režimą ir išlaikyti dažnį
+Changing mode keeps the frequency the radio is on instead of jumping to the new mode's default (the Mode Browser has the same checkbox; Shift-click does it once).	Keičiant režimą išlaikomas radijo dažnis, o ne peršokama į naujo režimo numatytąjį (Režimų naršyklėje yra tas pats langelis; Shift+spustelėjimas atlieka tai vieną kartą).
+Confirm before quitting	Patvirtinti prieš išeinant
+Ask before the window closes: never (default), only while the radio receives or records, or always.	Klausti prieš uždarant langą: niekada (numatytasis), tik kai radijas priima ar įrašo, arba visada.
+Never|While receiving or recording|Always	Niekada|Kai priima arba įrašo|Visada
+Rich Presence: tell Discord which mode you listen to. Off until you turn it on.	Rich Presence: pasakykite Discord, kurį režimą klausote. Išjungta, kol neįjungsite.
+Show the frequency in Discord	Rodyti dažnį Discord
+Include the tuned frequency in the Discord status.	Įtraukti derinamą dažnį į Discord būseną.
+Colour palette	Spalvų paletė
+Terminal, Instrument, Mono, Dev A (graphite) or Dev B (terminal green).	Terminal, Instrument, Mono, Dev A (grafitas) arba Dev B (terminalo žalia).
+Simple layout	Paprastas išdėstymas
+Fewer menus: Listen, Decode, Record, Settings and Help, larger buttons, everything else under More. Off by default; nothing else changes.	Mažiau meniu: Klausyti, Dekoduoti, Įrašyti, Nustatymai ir Pagalba, didesni mygtukai, viskas kita – skiltyje Daugiau. Pagal numatytuosius išjungta; nieko kito nekeičia.
+Speak the interface (screen reader)	Kalbinti sąsają (ekrano skaitytuvas)
+OnAir says the item you reach with the Tab and arrow keys, the mode and the frequency out loud through the system voice (Windows speech, VoiceOver voice on macOS, speech-dispatcher on Linux). Works together with the keyboard: Tab, the arrow keys, Space and Enter. Off by default.	OnAir garsiai ištars elementą, į kurį pasiekiate klavišais Tab ir rodyklėmis, režimą ir dažnį per sistemos balsą (Windows kalba, VoiceOver balsas macOS, speech-dispatcher Linux). Veikia kartu su klaviatūra: Tab, rodyklės, Tarpas ir Enter. Pagal numatytuosius išjungta.
+Reduce motion	Mažinti judesį
+Indicators that pulse (the transmit lamp, the direction finder, the guided tour) stay steady instead.	Mirksintys indikatoriai (perdavimo lemputė, krypties radijas, vadovaujama ekskursija) lieka pastovūs.
+Light or high contrast	Šviesi arba didelio kontrasto
+Dark (default), light, or black/white/yellow high contrast.	Tamsi (numatytoji), šviesi arba juoda/balta/geltona didelio kontrasto.
+Replace the accent colour of the interface.	Pakeisti sąsajos akcento spalvą.
+Layout of the interface	Sąsajos išdėstymas
+Sidebar (default), Scope, Tiles, Faceplate and the Scope variants, Panel.	Sidebar (numatytasis), Scope, Tiles, Faceplate ir Scope variantai, Panel.
+Level, gain and S-meter bars: Bars (default) or Analogue dials, small moving-coil meters with a needle, a peak marker and coloured zones.	Lygio, stiprinimo ir S-metro juostos: Juostos (numatytasis) arba Analoginiai rodyklės, maži judančios ritės matuokliai su rodykle, piko žymeklis ir spalvotos zonos.
+Bars|Analogue dials	Juostos|Analoginiai rodyklės
+Unified layout	Vieningas išdėstymas
+Spectrum and waterfall stay above the decoded views instead of separate tabs.	Spektras ir vandenkritis lieka virš dekoduojamų rodinių, o ne atskiruose skirtukuose.
+RX / TX / Ham / Scan buttons size	Didelių RX / TX / Ham / Scan mygtukų dydis
+Size of the big RX, TX, Ham and Scan buttons at the top. 1 is the default; smaller leaves more room.	Didelių RX, TX, Ham ir Scan mygtukų viršuje dydis. 1 yra numatytasis; mažesnis suteikia daugiau vietos.
+Scale of all text and controls (also Ctrl+ and Ctrl-).	Visų teksto ir valdiklių mastelis (taip pat Ctrl+ ir Ctrl-).
+Font look	Šrifto išvaizda
+Clean (default), Current or Compact.	Švari (numatytasis), Dabartinė arba Kompaktiška.
+Back to the new interface, Sidebar layout, no touch mode, no docking. Also Ctrl+Shift+M and View > Restore the default view.	Grįžti į naują sąsają, Sidebar išdėstymą, be jutiklinio režimo, be prijungimo prie krašto. Taip pat Ctrl+Shift+M ir Rodinys > Atkurti numatytą rodinį.
+Big buttons, an on-screen keypad and a full-screen mode picker for tablets.	Dideli mygtukai, ekrano klaviatūra ir viso ekrano režimo pasirinkiklis planšetėms.
+Touch text size	Jutiklinio teksto dydis
+Extra text scale of the touch interface.	Papildomas jutiklinės sąsajos teksto mastelis.
+Time display	Laiko rodymas
+Show times in UTC or in this computer's local time, with or without the zone label.	Rodyti laiką UTC arba šio kompiuterio vietiniu laiku, su zonos žyma arba be jos.
+Aircraft units	Orlaivių vienetai
+ADS-B, Mode A/C and HFDL: aviation units (knots, feet, nautical miles) or metric (km/h or m/s, metres, km). Only what is shown and exported changes; the feeds stay in aviation units.	ADS-B, Mode A/C ir HFDL: aviaciniai vienetai (mazgai, pėdos, jūrmylės) arba metriniai (km/h arba m/s, metrai, km). Keičiasi tik rodoma ir eksportuojama dalis; srautai lieka aviaciniais vienetais.
+Aviation (kt, ft, nm)|Metric	Aviaciniai (kt, ft, nm)|Metriniai
+Metric speed	Metrinis greitis
+km/h or m/s, when the aircraft units are metric.	km/h arba m/s, kai orlaivių vienetai metriniai.
+Previews of the looks	Išvaizdų peržiūros
+Hover a colour palette, layout, font look, text size or waterfall colour map (in Settings and the View menu) to see a small picture of the interface with it. Nothing changes until you pick one.	Užvedę pelę ant spalvų paletės, išdėstymo, šrifto išvaizdos, teksto dydžio ar vandenkričio spalvų žemėlapio (Nustatymuose ir Rodinio meniu), pamatysite nedidelį sąsajos vaizdą su juo. Nieko nepasikeičia, kol nepasirinksite.
+Mouse wheel action	Pelės ratuko veiksmas
+Without modifiers, choose whether the wheel tunes by the step on the VFO band and zooms elsewhere, always tunes, or always zooms. Ctrl and Shift retain their usual zoom actions.	Be modifikatorių pasirinkite, ar ratukas derina per žingsnį VFO juostoje ir keičia mastelį kitur, visada derina, ar visada keičia mastelį. Ctrl ir Shift išlaiko įprastus mastelio veiksmus.
+tune on VFO band else zoom|tune only|zoom only	derinti VFO juostoje, kitur keisti mastelį|tik derinti|tik keisti mastelį
+Waterfall colours	Vandenkričio spalvos
+The colour map of the waterfall.	Vandenkričio spalvų žemėlapis.
+Waterfall range follows the noise floor	Vandenkričio diapazonas seka triukšmo lygį
+The intensity range tracks the noise so weak signals show.	Intensyvumo diapazonas seka triukšmą, kad matytųsi silpni signalai.
+Waterfall contrast curve	Vandenkričio kontrasto kreivė
+Below 1 lifts weak signals.	Mažiau nei 1 pakelia silpnus signalus.
+Waterfall colour intensity	Vandenkričio spalvų intensyvumas
+How vivid the waterfall colours are, apart from the level range: 0 is grey, 1 the map as it is, 2 twice as saturated.	Kiek ryškios vandenkričio spalvos, nepriklausomai nuo lygių diapazono: 0 yra pilka, 1 – žemėlapis kaip yra, 2 – dvigubai sotesnė.
+Waterfall brightness	Vandenkričio ryškumas
+Shifts every level.	Pastumia visus lygius.
+Waterfall contrast	Vandenkričio kontrastas
+Stretches the levels.	Ištempia lygius.
+Clock time on the waterfall	Laikas pagal laikrodį vandenkryčio ekrane
+Label rows with the clock time instead of seconds ago.	Eilutes žymėti laikrodžio laiku, o ne sekundėmis prieš.
+Average slow rows	Vidutinės lėtos eilutės
+A slow waterfall shows the average of the frames in between, not the highest level.	Lėtas vandenkritis rodo tarpinių kadrų vidurkį, o ne aukščiausią lygį.
+Waterfall time smoothing (seconds)	Vandenkričio laiko glotninimas (sekundėmis)
+Averages each waterfall row with the rows before it. 0 (default) shows every spectrum frame as it is, with no smoothing in time; higher values smooth the noise but smear short bursts over several rows.	Kiekvieną vandenkričio eilutę vidurkina su ankstesnėmis eilutėmis. 0 (numatytasis) rodo kiekvieną spektro kadrą kaip yra, be glotninimo laike; didesnės reikšmės glotnina triukšmą, bet trumpus impulsus paskirsto per kelias eilutes.
+Waterfall noise reduction	Vandenkričio triukšmo mažinimas
+A 2D smoothing of the waterfall.	Dvimatis vandenkričio glotninimas.
+Spectrum range follows the noise floor	Spektro diapazonas seka triukšmo lygį
+The dB range of the spectrum follows the view.	Spektro dB diapazonas seka rodinį.
+Levels in dB per Hz	Lygiai dB per Hz
+The noise floor stays put when the FFT size changes. Off: dB per bin.	Triukšmo lygis lieka vietoje keičiant FFT dydį. Išjungta: dB per dažnių juostelę.
+Show dBm instead of dBFS	Rodyti dBm vietoj dBFS
+Levels as dBm where the radio is calibrated.	Lygiai dBm ten, kur radijas kalibruotas.
+Fill under the spectrum line	Užpildyti po spektro linija
+Colour the area under the spectrum line.	Nuspalvinti plotą po spektro linija.
+Show the grid lines behind the spectrum.	Rodyti tinklelio linijas už spektro.
+Mark the strongest peaks on the spectrum.	Pažymėti stipriausius smailių taškus spektre.
+Level readout at the cursor	Lygio rodmuo žymeklyje
+Show the level and frequency under the mouse pointer.	Rodyti lygį ir dažnį po pelės žymekliu.
+Spectrum line thickness	Spektro linijos storis
+How thick the spectrum line is drawn.	Kiek storai piešiama spektro linija.
+Spectrum averaging (seconds)	Spektro vidurkinimas (sekundėmis)
+Time constant of the averaged trace. 0 shows the raw frames.	Vidurkintos kreivės laiko konstanta. 0 rodo neapdorotus kadrus.
+Max-hold fall (dB per second)	Maksimumo išlaikymo kritimas (dB per sekundę)
+How fast the max-hold line falls. 0 keeps it until reset.	Kaip greitai krinta maksimumo išlaikymo linija. 0 ją palieka, kol nebus atstatyta.
+Bins of the spectrum. Automatic picks 8192 to 32768 from the sample rate; more bins show finer detail and cost more CPU.	Spektro dažnių juostelės. Automatinis parenka 8192–32768 pagal imties dažnį; daugiau juostelių rodo smulkesnes detales, bet naudoja daugiau CPU.
+Automatic|4096|8192|16384|32768|65536|131072|262144	Automatinis|4096|8192|16384|32768|65536|131072|262144
+Waterfall speed	Vandenkričio greitis
+Rows per second. Every frame (default) is about 30; slower rows each keep the highest level of the frames in between.	Eilutės per sekundę. Kiekvienas kadras (numatytasis) yra apie 30; lėtesnės eilutės kiekviena išsaugo tarpinių kadrų aukščiausią lygį.
+Every frame|60 rows/s|10 rows/s|5 rows/s|2 rows/s|1 row/s|1 row per 10 s|1 row per minute	Kiekvienas kadras|60 eilučių/s|10 eilučių/s|5 eilutės/s|2 eilutės/s|1 eilutė/s|1 eilutė per 10 s|1 eilutė per minutę
+Max-hold line	Maksimumo išlaikymo linija
+A second line that keeps the highest level, falling at the rate above.	Antra linija, kuri išlaiko aukščiausią lygį ir krinta nurodytu greičiu.
+Min-hold line	Minimumo išlaikymo linija
+A line under the signals at the lowest level (the noise floor).	Linija po signalais, žemiausiame lygyje (triukšmo lygis).
+A line at the noise floor with its level.	Linija triukšmo lygyje su jos lygiu.
+Station names on the spectrum	Stočių pavadinimai spektre
+Names from the band plan, the frequency database, FM, DAB, DVB and the memories on the spectrum and the waterfall.	Pavadinimai iš juostų plano, dažnių duomenų bazės, FM, DAB, DVB ir atminties spektre bei vandenkryčio ekrane.
+Spectrum line colour	Spektro linijos spalva
+The colour of the spectrum line. The colour-blind safe ones read for everybody.	Spektro linijos spalva. Spalvų aklumui saugios spalvos skaitomos visiems.
+Soft white|Amber|Green|Cyan|Yellow|Orange (CB safe)|Sky blue (CB safe)|Pink|Light blue|Pale cyan|Pale steel	Minkšta balta|Gintaro|Žalia|Ciano|Geltona|Oranžinė (CB saugi)|Dangaus mėlyna (CB saugi)|Rožinė|Šviesiai mėlyna|Blyškiai ciano|Blyški plieno
+Max-hold line colour	Maksimumo išlaikymo linijos spalva
+The usual grey, or one of the line colours.	Įprasta pilka arba viena iš linijos spalvų.
+Grey (default)|Soft white|Amber|Green|Cyan|Yellow|Orange (CB safe)|Sky blue (CB safe)|Pink|Light blue|Pale cyan|Pale steel	Pilka (numatytasis)|Minkšta balta|Gintaro|Žalia|Ciano|Geltona|Oranžinė (CB saugi)|Dangaus mėlyna (CB saugi)|Rožinė|Šviesiai mėlyna|Blyškiai ciano|Blyški plieno
+Smooth the spectrum line	Glotninti spektro liniją
+Mild smoothing passes over the line; As the look keeps the look's own choice.	Švelnūs glotninimo praėjimai per liniją; Kaip išvaizda išlaiko išvaizdos pasirinkimą.
+As the look|Off|1|2|3|4	Kaip išvaizda|Išjungta|1|2|3|4
+Frequency scale	Dažnių skalė
+Frequencies, or offsets from the tuned frequency.	Dažniai arba poslinkiai nuo derinamo dažnio.
+As the look|Frequencies|Offsets from the tuned frequency	Kaip išvaizda|Dažniai|Poslinkiai nuo derinamo dažnio
+Scale text size	Skalės teksto dydis
+Size of the scale numbers, times the look's own.	Skalės skaičių dydis, sudaugintas iš išvaizdos dydžio.
+The wheel zoom eases in over a few frames. Off: it jumps.	Ratuko mastelio keitimas sklandžiai įsijungia per kelis kadrus. Išjungta: iš karto peršoka.
+Waterfall floor below the noise (dB)	Vandenkričio dugnas žemiau triukšmo (dB)
+With the range following the noise floor: how far under the noise the darkest colour sits.	Kai diapazonas seka triukšmo lygį: kiek žemiau triukšmo yra tamsiausia spalva.
+Waterfall range (dB)	Vandenkričio diapazonas (dB)
+With the range following the noise floor: from the darkest to the brightest colour.	Kai diapazonas seka triukšmo lygį: nuo tamsiausios iki ryškiausios spalvos.
+Default range: bottom (dB)	Numatytasis diapazonas: apačia (dB)
+Where the spectrum's scale starts after Reset and the range key (Ctrl+Home by default).	Kur prasideda spektro skalė po atstatymo ir diapazono klavišo (pagal numatytuosius Ctrl+Home).
+Default range: top (dB)	Numatytasis diapazonas: viršus (dB)
+Where the spectrum's scale ends after Reset and the range key.	Kur baigiasi spektro skalė po atstatymo ir diapazono klavišo.
+Range keys step (dB)	Diapazono klavišų žingsnis (dB)
+How far the range keys (Ctrl+Up and Ctrl+Down by default) move the scale.	Per kiek diapazono klavišai (pagal numatytuosius Ctrl+Up ir Ctrl+Down) perstumia skalę.
+Spectrum click	Spektro spustelėjimas
+Retune the radio or only move the decode offset (sticky LO).	Perderinti radijo dažnį arba tik perkelti dekodavimo poslinkį (lipnus LO).
+Click centres the radio	Spustelėjimas centruoja radiją
+A click on the spectrum puts the radio centre there.	Spustelėjus spektre radijo centras perkeliamas į tą vietą.
+Tune: press on the spectrum or waterfall to tune there and drag to keep tuning, Shift or Ctrl for fine steps; drag the frequency scale, right- or middle-drag, or the wheel over the scale to pan. Pan: a drag moves the view and a click tunes (the old OnAir).	Derinti: paspauskite spektre ar vandenkryčio ekrane, kad derintumėte ten, ir vilkite, kad tęstumėte derinimą; Shift ar Ctrl – smulkesniems žingsniams; vilkite dažnių skalę, vilkite dešiniuoju ar vidurinio mygtuko, arba ratuku virš skalės, kad slinktumėte. Slinkti: vilkimas perkelia rodinį, o spustelėjimas derina (senasis OnAir).
+Dragging the band moves the tuned frequency	Vilkimas per juostą perkelia derinamą dažnį
+When you drag the view past the edge of the band, the tuned frequency moves with the radio. Off: only the radio centre moves.	Kai rodinį vilkiate už juostos krašto, derinamas dažnis juda kartu su radiju. Išjungta: juda tik radijo centras.
+Click snaps to a multiple of (Hz)	Spustelėjimas prisitraukia prie kartotinio (Hz)
+0 uses the mode's own step.	0 naudoja paties režimo žingsnį.
+Measure the channel width by itself	Išmatuoti kanalo plotį atskirai
+The engine measures the width and switches (DVB).	Variklis išmatuoja plotį ir persijungia (DVB).
+Automatic gain	Automatinis stiprinimas
+The radio's gain is set by itself (Auto in the gain control); off: the gains you set.	Radijo stiprinimą nustato pats (Auto stiprinimo valdiklyje); išjungta: stiprinimai, kuriuos nustatėte.
+Remove the DC spike	Pašalinti DC smailę
+Takes the centre spike of the radio out of the samples.	Iš imčių pašalina radijo centrinę smailę.
+Correct IQ imbalance	Taisyti IQ disbalansą
+Removes the mirror image a radio's IQ imbalance makes.	Pašalina veidrodinį vaizdą, kurį sukuria radijo IQ disbalansas.
+Tune off-centre by itself	Derinti nuo centro savarankiškai
+Keeps the wanted signal away from the radio's centre spike.	Tikslus signalas laikomas toli nuo radijo centrinės smailės.
+Notch fixed spurs	Režekuoti pastovius trikdžius
+Finds carriers that never move (the radio's own) and removes them.	Randa nešlius, kurie niekada nesijudina (paties radijo), ir juos pašalina.
+Cuts short pulses (ignition, power lines).	Nukerpa trumpus impulsus (uždegimas, elektros linijos).
+Noise blanker threshold	Triukšmo blokatoriaus slenkstis
+Times the mean level that counts as a pulse. Lower cuts more.	Nustato vidutinį lygį, kuris laikomas impulsu. Mažesnė reikšmė nukerpa daugiau.
+Noise blanker width (us)	Triukšmo blokatoriaus plotis (us)
+How long each cut is.	Kiek ilgai trunka kiekvienas kirpimas.
+Video pop-out stays on top	Iškeltas vaizdo langas lieka viršuje
+The pop-out video window stays above other windows.	Iškeltas vaizdo langas lieka virš kitų langų.
+Show subtitles	Rodyti subtitrus
+Subtitles of the video modes, when the station sends them.	Vaizdo režimų subtitrai, kai stotis juos siunčia.
+TV sound speakers	TV garso garsiakalbiai
+Automatic plays 5.1 or 7.1 TV sound (Dolby Digital, Dolby Digital Plus, the bed of Dolby Atmos) on as many speakers as the output device has, and mixes it to stereo otherwise. Or always stereo, stereo with Dolby Surround (Lt/Rt) matrix for a surround decoder, 5.1 or 7.1.	Automatinis groja 5.1 arba 7.1 TV garsą (Dolby Digital, Dolby Digital Plus, Dolby Atmos pagrindą) per tiek garsiakalbių, kiek turi išvesties įrenginys, kitaip sumaišo į stereo. Arba visada stereo, stereo su Dolby Surround (Lt/Rt) matrica erdviniam dekoderiui, 5.1 arba 7.1.
+Automatic (the device's speakers)|Stereo|Stereo, Dolby Surround (Lt/Rt)|5.1|7.1	Automatinis (įrenginio garsiakalbiai)|Stereo|Stereo, Dolby Surround (Lt/Rt)|5.1|7.1
+Pass Dolby audio through to my receiver (bitstream, experimental)	Perduoti Dolby garsą į mano imtuvą (bitų srautas, eksperimentinis)
+Sends Dolby Digital and Dolby Digital Plus (with its Dolby Atmos) untouched over HDMI or optical to an AV receiver or soundbar, which decodes it: OnAir decodes nothing. Works only with devices that accept a bitstream; a laptop's own speakers cannot take it. Not tested on real hardware yet. The volume is then set on the receiver.	Siunčia Dolby Digital ir Dolby Digital Plus (su Dolby Atmos) nepakeistus per HDMI ar optinį kabelį į AV imtuvą ar garso juostą, kuri juos dekoduoja: OnAir nieko nedekoduoja. Veikia tik su įrenginiais, priimančiais bitų srautą; nešiojamojo kompiuterio garsiakalbiai to nepriima. Dar neišbandyta realiame įrenginyje. Garsumas tada nustatomas imtuve.
+Output device	Išvesties įrenginys
+The sound output for every mode that has not picked its own in its Audio pop-up. Default: the system's.	Garso išvestis visiems režimams, kurie nepasirinko savo Garso iššokančiajame lange. Numatytasis: sistemos.
+Audio AGC for new modes	Garso AGC naujiems režimams
+The audio level control a mode starts with the first time you use it. Each mode keeps its own after that.	Garso lygio valdiklis, su kuriuo režimas pradeda pirmą kartą jį naudodamas. Kiekvienas režimas vėliau išlaiko savąjį.
+Off|Fast|Slow	Išjungta|Greitas|Lėtas
+Squelch for new modes	Tylos slenkstis naujiems režimams
+The squelch a mode starts with the first time you use it: off, by level, or by speech-to-noise.	Tylos slenkstis, su kuriuo režimas pradeda pirmą kartą jį naudodamas: išjungtas, pagal lygį arba pagal kalbos ir triukšmo santykį.
+Off|Level|Speech to noise	Išjungta|Lygis|Kalba ir triukšmas
+Squelch opens at (dB)	Tylos slenkstis atsidaro prie (dB)
+Level squelch: dBFS. Speech to noise: dB.	Lygio tylos slenkstis: dBFS. Kalbos ir triukšmo: dB.
+FM bass (dB)	FM bosai (dB)
+Tone control of FM broadcast.	FM transliacijos tembro valdiklis.
+FM treble (dB)	FM aukštieji (dB)
+FM warm sound	FM šiltas garsas
+A gentle -3 dB above 6 kHz.	Švelnus −3 dB virš 6 kHz.
+FM audio bandwidth	FM garso juosta
+Full is 15 kHz; narrower is quieter on a weak station.	Pilna yra 15 kHz; siauresnė yra tylesnė silpnoje stotyje.
+Full (15 kHz)|12 kHz|8 kHz|5 kHz	Pilna (15 kHz)|12 kHz|8 kHz|5 kHz
+Hide short drop-outs	Slėpti trumpus dingimus
+Fills short gaps in TV and DAB sound instead of a click.	Užpildo trumpas TV ir DAB garso pertraukas, vietoj spragtelėjimo.
+Loudness boost (dB)	Garsumo stiprinimas (dB)
+Extra gain after the volume slider, with a soft limiter against clipping. Raise it when the sound is too quiet even at full volume; 0 is the old level.	Papildomas stiprinimas po garsumo slankiklio, su švelniu ribotuvu nuo perkrovos. Padidinkite, kai garsas per tylus net esant visam garsumui; 0 yra senasis lygis.
+Sound card rate (Hz)	Garso kortelės dažnis (Hz)
+The sample rate of the sound card input and output.	Garso kortelės įvesties ir išvesties imties dažnis.
+Passthrough output	Perdavimo išvestis
+The output that goes to the receiver. Empty: the TV sound's output. Linux: an ALSA device such as hdmi:CARD=0,DEV=0 (the receiver's HDMI port).	Išvestis, kuri eina į imtuvą. Tuščia: TV garso išvestis. Linux: ALSA įrenginys, pvz., hdmi:CARD=0,DEV=0 (imtuvo HDMI jungtis).
+IQ recording format	IQ įrašymo formatas
+8-bit (small), float (exact) or X-Midas BLUE .tmp with float samples.	8 bitų (mažas), float (tikslus) arba X-Midas BLUE .tmp su float imtimis.
+Recordings folder	Įrašų aplankas
+Where recordings (IQ, audio, images, logs) are saved. Choose your own folder; default is inside the data folder.	Kur išsaugomi įrašai (IQ, garsas, vaizdai, žurnalai). Pasirinkite savo aplanką; numatytasis yra duomenų aplanke.
+Data folder	Duomenų aplankas
+Where recordings, layouts and settings live.	Kur laikomi įrašai, išdėstymai ir nustatymai.
+IQ file name	IQ failo pavadinimas
+Tokens: {mode} {freq} (MHz) {khz} {rate} (Msps) {date} {time} {utcdate} {utctime}. Empty: onair_{mode}_{freq}MHz_{rate}Msps_{date}-{time}. Keep {freq}MHz and {rate}Msps so OnAir can read the file back.	Žymos: {mode} {freq} (MHz) {khz} {rate} (Msps) {date} {time} {utcdate} {utctime}. Tuščia: onair_{mode}_{freq}MHz_{rate}Msps_{date}-{time}. Palikite {freq}MHz ir {rate}Msps, kad OnAir galėtų perskaityti failą.
+Split IQ recordings every (MB)	Dalyti IQ įrašus kas (MB)
+Starts a new file when one reaches this size. 0: one file.	Pradeda naują failą, kai pasiekiamas šis dydis. 0: vienas failas.
+Stop recording below free space (MB)	Sustabdyti įrašymą, kai laisvos vietos mažiau nei (MB)
+An IQ recording stops when the disk has less than this left. 0: only when it is full.	IQ įrašymas sustoja, kai diske lieka mažiau nei tiek. 0: tik kai diskas pilnas.
+SigMF metadata beside IQ files	SigMF metaduomenys šalia IQ failų
+A .sigmf-meta file with the frequency, rate and mode next to each recording.	Kiekvieno įrašo šalia esantis .sigmf-meta failas su dažniu, greičiu ir režimu.
+Audio recording format	Garso įrašymo formatas
+WAV, FLAC or MP3 (MP3 needs the LAME library).	WAV, FLAC arba MP3 (MP3 reikia LAME bibliotekos).
+Record audio only while there is sound	Įrašyti garsą tik kai yra garsas
+Leaves the silence out.	Tylos nebus įrašomos.
+One audio file per transmission	Vienas garso failas kiekvienam perdavimui
+A new file each time the sound starts again.	Naujas failas kiekvieną kartą, kai garsas prasideda iš naujo.
+Keep recording audio across retunes	Toliau įrašyti garsą perderinant
+Off: a retune ends the file.	Išjungta: perderinimas baigia failą.
+FM: force mono	FM: priverstinis monofoninis
+A weak station is quieter in mono.	Silpna stotis mono režime tylesnė.
+FM stereo	FM stereo
+Auto, mono, or stereo whenever a pilot is there.	Automatinis, mono arba stereo, kai yra pilotinis signalas.
+FM de-emphasis	FM de-emfazė
+50 us (Europe, most of the world) or 75 us (Americas); Off for a flat response.	50 us (Europa, didžioji pasaulio dalis) arba 75 us (Amerika); Išjungta – tiesinis atsakas.
+RDS meanings	RDS reikšmės
+Auto picks RBDS for odd tenths of a MHz; or force RDS (Europe) or RBDS (US).	Automatinis parenka RBDS nelyginiems MHz dešimtosioms; arba priverstinai RDS (Europa) ar RBDS (JAV).
+FM squelch (dB SNR)	FM tylos slenkstis (dB SNR)
+0 is off.	0 – išjungta.
+Default|1 min|5 min|30 min|1 h|6 h|24 h|Never|Custom	Numatytasis|1 min|5 min|30 min|1 val.|6 val.|24 val.|Niekada|Pasirinktinis
+Teletext start page	Teletekstų pradžios puslapis
+The page the teletext view opens on.	Puslapis, kuriame atsidaro teleteksto rodinys.
+Preferred TV language	Pageidaujama TV kalba
+Language code for audio and subtitle choice, e.g. eng.	Kalbos kodas garso ir subtitrų pasirinkimui, pvz., eng.
+TV pause buffer (MB)	TV pauzės buferis (MB)
+How much of the TV service is kept so Pause can go on later.	Kiek TV transliacijos saugoma, kad vėliau būtų galima tęsti pauzę.
+Station latitude	Stoties platuma
+Degrees, north positive. Used by the maps, passes, ADS-B and distances.	Laipsniai, šiaurės kryptimi teigiami. Naudoja žemėlapiai, praskridimai, ADS-B ir atstumai.
+Station longitude	Stoties ilguma
+Degrees, east positive.	Laipsniai, rytų kryptimi teigiami.
+Station locator	Stoties lokatorius
+The Maidenhead locator of the position above. Type a locator or coordinates here and the latitude and longitude follow. The FT8, WSPR, PSK Reporter and Winlink locators use it unless you choose another there.	Maidenhead lokatorius pozicijai aukščiau. Čia įveskite lokatorių ar koordinates, ir platuma bei ilguma atsinaujins. FT8, WSPR, PSK Reporter ir Winlink lokatoriai jį naudoja, nebent kur nors kitur pasirinksite kitą.
+Station height (m)	Stoties aukštis (m)
+Height of the antenna above sea level in metres. Used by the pass planner's look angles and Doppler.	Antenos aukštis virš jūros lygio metrais. Naudoja praskridimų planuoklio kampai ir Doplerio poslinkis.
+Station name	Stoties pavadinimas
+A name for this place (e.g. Home, Field day). Shown in exports; every screen uses the same one.	Šios vietos pavadinimas (pvz., Namai, Lauko diena). Rodomas eksportuose; visi ekranai naudoja tą patį.
+Show my location on maps	Rodyti mano vietą žemėlapiuose
+A marker at the station position on every map, and the distance and bearing from it to the pointer and to the selected object. Nothing is drawn until a position is set.	Žymeklis stoties vietoje kiekviename žemėlapyje, o nuo jo – atstumas ir kryptis iki žymeklio ir pasirinkto objekto. Nieko nepiešiama, kol nenustatyta pozicija.
+Range rings around my location	Atstumo žiedai aplink mano vietą
+Circles around the marker at the distances below.	Apskritimai aplink žymeklį žemiau nurodytais atstumais.
+Range ring distances	Atstumo žiedų atstumai
+Comma separated, in the distance unit of Settings > Units (nm or km), up to 8, e.g. 50,100,200.	Atskirti kableliais, Nustatymai > Vienetai atstumo vienetais (nm arba km), iki 8, pvz., 50,100,200.
+Keys, mouse buttons and wheel	Klavišai, pelės mygtukai ir ratukas
+Every action with its keys: Set records a key, Clear removes it, Default puts it back. Conflicts are marked; import and export the whole set.	Kiekvienas veiksmas su savo klavišais: Nustatyti įrašo klavišą, Išvalyti pašalina, Numatytasis grąžina. Konfliktai pažymimi; importuokite ir eksportuokite visą rinkinį.
+Mouse wheel changes sliders	Pelės ratukas keičia slankiklius
+On (default): the wheel over a slider changes its value. Off: the wheel scrolls the panel instead, and sliders change only by dragging, clicking or the keyboard.	Įjungta (numatytasis): ratukas virš slankiklio keičia jo reikšmę. Išjungta: ratukas slenka skydelį, o slankikliai keičiami tik vilkimu, spustelėjimu ar klaviatūra.
+System notifications	Sistemos pranešimai
+Alerts (watch lists, automations, pass reminders) also go to the system's notification centre.	Įspėjimai (stebėjimo sąrašai, automatizavimai, praskridimų priminimai) taip pat siunčiami į sistemos pranešimų centrą.
+Banner in OnAir	Juosta OnAir
+Alerts show a banner at the top of the OnAir window.	Įspėjimai rodo juostą OnAir lango viršuje.
+Banner time (seconds)	Juostos rodymo laikas (sekundėmis)
+How long the banner stays.	Kiek laiko juosta lieka matoma.
+Alert sounds	Įspėjimų garsai
+Alerts that play a sound play it. Off: silent.	Įspėjimai, kurie groja garsą, jį groja. Išjungta: tylu.
+Quiet hours	Tylios valandos
+No system notifications and no alert sounds between the two times below (the banner still shows).	Nėra sistemos pranešimų ir įspėjimų garsų tarp žemiau nurodytų dviejų laikų (juosta vis tiek rodoma).
+Quiet from (minutes after midnight)	Tyla nuo (minučių nuo vidurnakčio)
+e.g. 1320 is 22:00. Local time.	Pvz., 1320 yra 22:00. Vietinis laikas.
+Quiet until (minutes after midnight)	Tyla iki (minučių nuo vidurnakčio)
+e.g. 420 is 07:00. Local time.	Pvz., 420 yra 07:00. Vietinis laikas.
+Look for a new official version when the app starts.	Ieškoti naujos oficialios versijos programai paleidus.
+Offer test versions too. Off: stable only.	Siūlyti ir bandomąsias versijas. Išjungta: tik stabilios.
+Download updates by itself	Atsisiųsti atnaujinimus savaime
+Download and install when a new version is found.	Atsisiųsti ir įdiegti, kai rasta nauja versija.
+Automatic uses GitHub; or GitHub only; or a mirror only.	Automatinis naudoja GitHub; arba tik GitHub; arba tik veidrodį.
+If GitHub cannot be reached, try the mirror address below for the update check.	Jei GitHub nepasiekiamas, atnaujinimų tikrinimui išbandykite žemiau esantį veidrodžio adresą.
+Mirror address	Veidrodžio adresas
+https://host/{url} or a base address. The mirror sees that you check for updates.	https://host/{url} arba bazinis adresas. Veidrodis mato, kad tikrinate atnaujinimus.
+UDP output host	UDP išvesties serveris
+Where the transport stream output sends its packets.	Kur transporto srauto išvestis siunčia savo paketus.
+UDP output port	UDP išvesties prievadas
+The UDP port that the transport stream is sent to.	UDP prievadas, į kurį siunčiamas transporto srautas.
+UDP output as RTP	UDP išvestis kaip RTP
+Wrap the transport stream in RTP packets. Off: plain UDP.	Įpakuoti transporto srautą į RTP paketus. Išjungta: paprastas UDP.
+Map tile server	Žemėlapio plytelių serveris
+Address of the map tiles with {z} {x} {y}. Empty: OpenStreetMap (https://tile.openstreetmap.org/{z}/{x}/{y}.png). Tiles of another server are cached apart. The server sees which map area you look at.	Žemėlapio plytelių adresas su {z} {x} {y}. Tuščia: OpenStreetMap (https://tile.openstreetmap.org/{z}/{x}/{y}.png). Kito serverio plytelės talpinamos atskirai. Serveris mato, kurią žemėlapio sritį žiūrite.
+Map colours	Žemėlapio spalvos
+The background (sea) colour, grid, outline, text and tile tint of every map, with presets and a reset. The default look is unchanged until you pick a colour.	Kiekvieno žemėlapio fono (jūros) spalva, tinklelis, kontūras, tekstas ir plytelių atspalvis, su paruoštomis reikšmėmis ir atstatymu. Numatytasis vaizdas nesikeičia, kol nepasirinksite spalvos.
+Map tile cache size (MB)	Žemėlapio plytelių talpyklos dydis (MB)
+When the tiles take more room, the ones used longest ago are deleted.	Kai plytelės užima daugiau vietos, ištrinamos ilgiausiai nenaudotos.
+Map badges	Žemėlapio ženkliukai
+Sign in with GitHub and earn badges for what you share to the live map (Server > Badges). Off until you sign in and turn on Earn badges; your profile and the leaderboard are on map.on-air.dev.	Prisijunkite su GitHub ir gaukite ženkliukus už tai, ką bendrinate tiesioginiame žemėlapyje (Serveris > Ženkliukai). Išjungta, kol neprisijungsite ir neįjungsite Gauti ženkliukus; jūsų profilis ir lyderių lentelė yra map.on-air.dev.
+Keep map tiles between runs	Laikyti žemėlapio plyteles tarp paleidimų
+Off: the tiles of a session are deleted when OnAir ends.	Išjungta: sesijos plytelės ištrinamos, kai OnAir baigiamas.
+Streamer mode	Transliuotojo režimas
+Keeps private details off the screen while you stream or share it. The switches below say which. Also File > Streamer mode; a notice stays in the status line while it is on.	Slepia asmeninę informaciją ekrane, kai transliuojate ar bendrinate. Toliau esantys jungikliai nurodo, kokią. Taip pat Failas > Transliuotojo režimas; pranešimas lieka būsenos eilutėje, kol jis įjungtas.
+Hide my location	Slėpti mano vietą
+The station position, locator, name and height are not shown; maps, markers, range rings, distance and bearing from home and the region guess treat the position as not set. The stored position is not changed.	Stoties pozicija, lokatorius, pavadinimas ir aukštis nerodomi; žemėlapiai, žymekliai, atstumo žiedai, atstumas ir kryptis nuo namų bei regiono spėjimas laiko poziciją nenustatyta. Išsaugota pozicija nekeičiama.
+Hide callsigns and serial numbers	Slėpti šaukinius ir serijinius numerius
+The callsigns you entered for the ham uploads and services (PSKReporter, WSPRnet, SondeHub, Winlink, EchoLink, APRS, packet) and the rotator serial read as empty while Streamer mode is on, so nothing that needs them uploads or sends. Off by default. Typing in those fields while it is on does nothing; your saved values return when you turn it off.	Šaukiniai, įvesti mėgėjų įkėlimams ir paslaugoms (PSKReporter, WSPRnet, SondeHub, Winlink, EchoLink, APRS, paketai), ir rotatoriaus serijinis numeris rodomi kaip tušti, kol įjungtas Transliuotojo režimas, todėl nieko, kam jų reikia, neįkeliama ir nesiunčiama. Pagal numatytuosius išjungta. Rašymas tuose laukuose, kol jis įjungtas, nieko nedaro; išsaugotos reikšmės grįžta jį išjungus.
+Hide network addresses	Slėpti tinklo adresus
+The UDP output host, the update mirror and the map tile server are not shown in Settings.	UDP išvesties serveris, atnaujinimų veidrodis ir žemėlapio plytelių serveris nerodomi Nustatymuose.
+Hide file paths	Slėpti failų kelius
+The data folder path is not shown in Settings.	Duomenų aplanko kelias nerodomas Nustatymuose.
+What leaves this computer	Kas palieka šį kompiuterį
+The update check (when on) sends one HTTPS request to api.github.com, or to your mirror, with the header User-Agent: OnAir/<version>. GitHub therefore sees your IP address and the app version, nothing else. The plug-in Store (View > Plugins > Store) contacts its registry only when you press Refresh, open a plug-in's page or install one: HTTPS requests to the registry address with the header User-Agent: OnAir-Store/<version>; that server sees your IP address and the app version, nothing else. Sending your station to the map server and the Discord status are opt-in and off until you turn them on. The HFDL live ground-station list (below) is off until you turn it on.	Atnaujinimų tikrinimas (kai įjungtas) siunčia vieną HTTPS užklausą į api.github.com arba į jūsų veidrodį su antraštę User-Agent: OnAir/<version>. Todėl GitHub mato jūsų IP adresą ir programos versiją, nieko daugiau. Papildinių parduotuvė (Rodinys > Papildiniai > Parduotuvė) kreipiasi į savo registrą tik kai paspaudžiate Atnaujinti, atidarote papildinio puslapį ar jį įdiegiate: HTTPS užklausos į registro adresą su antraštę User-Agent: OnAir-Store/<version>; tas serveris mato jūsų IP adresą ir programos versiją, nieko daugiau. Stoties siuntimas į žemėlapio serverį ir Discord būsena yra pasirenkami ir išjungti, kol neįjungsite. HFDL tiesioginis įžemės stočių sąrašas (žemiau) išjungtas, kol neįjungsite.
+Casting to a TV or speaker	Transliavimas į TV ar garsiakalbį
+OnAir looks for TVs, speakers and Chromecasts on your network only when you press Find devices in the Cast list: one search packet (SSDP or mDNS) goes to your local network, never to the Internet. Casting sends the playing service from this computer to that device on your own network, using an address with a secret key; nothing is uploaded.	OnAir ieško TV, garsiakalbių ir Chromecast įrenginių tinkle tik tada, kai paspaudžiate Rasti įrenginius Transliavimo sąraše: vienas paieškos paketas (SSDP arba mDNS) siunčiamas į vietinį tinklą, niekada į internetą. Transliavimas siunčia grojamą paslaugą iš šio kompiuterio į tą įrenginį jūsų tinkle, naudodamas adresą su slaptu raktu; nieko neįkeliama.
+Fetch online map tiles	Atsisiųsti internetinių žemėlapių plyteles
+The map screens load OpenStreetMap tiles (or your tile server's). Only tile numbers are sent; the server sees your IP address and the area. Off: offline maps only.	Žemėlapių ekranai įkelia OpenStreetMap plyteles (arba jūsų plytelių serverio). Siunčiami tik plytelių numeriai; serveris mato jūsų IP adresą ir sritį. Išjungta: tik neprisijungus veikiantys žemėlapiai.
+HFDL: live ground-station list (hfdl.observer)	HFDL: tiesioginis įžemės stočių sąrašas (hfdl.observer)
+The HFDL Nearby view and the automatic band choice ask hfdl.observer which frequencies the ground stations use now: one HTTPS request to hfdl.observer/active.json at most every few minutes, only while the view is open or a band choice is automatic, with the header User-Agent: OnAir/<version>. The site sees your IP address and the app version; your position is never sent. Off: the squitters this receiver hears only. Never in Offline mode.	HFDL Netoliese rodinys ir automatinis juostos pasirinkimas klausia hfdl.observer, kokius dažnius įžemės stotys naudoja dabar: ne daugiau kaip viena HTTPS užklausa į hfdl.observer/active.json kas kelias minutes, tik kol rodinys atidarytas arba juostos pasirinkimas automatinis, su antraštę User-Agent: OnAir/<version>. Svetainė mato jūsų IP adresą ir programos versiją; jūsų pozicija niekada nesiunčiama. Išjungta: tik šio imtuvo girdimi squitteriai. Niekada neprisijungus (Offline) režime.
+HFDL live list: minutes between requests	HFDL tiesioginis sąrašas: minutės tarp užklausų
+How often the live ground-station list is asked for while it is used (2 minutes at the least).	Kaip dažnai prašoma tiesioginio įžemės stočių sąrašo, kol jis naudojamas (ne mažiau nei 2 minutės).
+Low power mode	Mažos galios režimas
+Slower redraws and background work to save battery.	Lėtesnis perpiešimas ir foninis darbas baterijai taupyti.
+Save power when hidden	Taupyti energiją paslėpus
+Slower spectrum updates while the window is hidden or minimised.	Lėtesni spektro atnaujinimai, kai langas paslėptas ar sumažintas.
+No drawing while the window is minimised or hidden. Decoding goes on.	Jokio piešimo, kai langas sumažintas arba paslėptas. Dekodavimas tęsiasi.
+Use GPU where available	Naudoti GPU, kai galima
+Error correction (LDPC, Viterbi) runs on the graphics card for the modes that have a GPU stage. Off: the CPU does it all. The decoded result is the same.	Klaidų taisymas (LDPC, Viterbi) vykdomas grafikos plokštėje režimams, turintiems GPU etapą. Išjungta: viską atlieka CPU. Dekodavimo rezultatas tas pats.
+GPU per mode	GPU pagal režimą
+Override the tick above for one mode. Modes without a GPU stage show a disabled tick and the reason.	Perrašo aukščiau pažymėtą langelį vienam režimui. Režimai be GPU etapo rodo išjungtą langelį ir priežastį.
+DVB error correction on	DVB klaidų taisymas įjungtas
+CPU, GPU or Automatic (default) for the DVB-T2 LDPC decoder.	CPU, GPU arba Automatinis (numatytasis) DVB-T2 LDPC dekoderiui.
+Performance overlay	Našumo perdanga
+Frame rate, CPU per thread and wake-ups in a corner.	Kadrų dažnis, CPU kiekviename sraute ir pabudimai kampe.
+Add your own decoders as plug-ins (a native library plus a manifest). Plug-ins are listed in the mode list under PLUGINS. They run native code with this program's rights: install only ones you trust. The Store tab installs signed plug-ins from a registry when you ask (nothing is fetched by itself).	Pridėkite savo dekoderius kaip papildinius (vietinė biblioteka ir manifestas). Papildiniai išvardyti režimų sąraše skiltyje PLUGINS. Jie vykdo vietinį kodą su šios programos teisėmis: įdiekite tik patikimus. Skirtukas Parduotuvė įdiegia pasirašytus papildinius iš registro, kai paprašote (nieko nesiunčiama savaime).
+Run a program or script when something is decoded, with the decoded fields in its arguments. Off until you tick Allow running programs in Automations.	Paleisti programą ar skriptą, kai kas nors dekoduojama, su dekoduotais laukais jo argumentuose. Išjungta, kol nepažymėsite Leisti vykdyti programas Automatizavimuose.
+Settings profiles	Nustatymų profiliai
+Save every setting of this window and the keys under a name, switch between them (e.g. Home, Portable, Night), and export or import a profile as a file.	Išsaugokite visus šio lango nustatymus ir klavišus pavadinimu, perjunkite tarp jų (pvz., Namai, Nešiojamas, Naktis) ir eksportuokite ar importuokite profilį kaip failą.
+Verbose logging	Išsamus žurnalas
+USB transfer counts, data rates, stall restarts and frame times in the log. For bug reports.	USB perdavimų skaičiai, duomenų greičiai, sustojimų perkrovimai ir kadrų trukmės žurnale. Klaidų pranešimams.
+FFmpeg libraries	FFmpeg bibliotekos
+Bundled (default): the FFmpeg inside OnAir. External folder: your own FFmpeg build (shared libavcodec, libavutil, e.g. an official build with software codecs) is used by the optional add-ons that load FFmpeg at run time (AC-4, AVS+). OnAir ships and downloads no extra codecs; the TV, DAB and DRM decoders keep using the bundled FFmpeg.	Įtrauktos (numatytasis): FFmpeg, esantis OnAir viduje. Išorinis aplankas: jūsų FFmpeg versija (bendrinamos libavcodec, libavutil, pvz., oficiali versija su programinės įrangos kodekais), naudojama pasirenkamiems papildiniams, kurie FFmpeg įkelia vykdymo metu (AC-4, AVS+). OnAir papildomų kodekų neįtraukia ir neatsisiunčia; TV, DAB ir DRM dekoderiai ir toliau naudoja įtrauktą FFmpeg.
+Optional libraries and codecs	Pasirenkamos bibliotekos ir kodekai
+Every library OnAir loads at run time and does not ship (MP3, AAC, voice codecs, radio drivers), with found or missing, the folder to put it in and the official source.	Kiekviena biblioteka, kurią OnAir įkelia vykdymo metu ir kuri nėra įtraukta (MP3, AAC, balso kodekai, radijo tvarkyklės), su rasta arba trūkstama būsena, aplanku, kur ją dėti, ir oficialiu šaltiniu.
+Log SDRconnect websocket traffic	Įrašyti SDRconnect websocket srautą
+Write every message OnAir sends to and receives from SDRconnect (nRSP-ST) with a time stamp to sdrconnect-ws.log in the data folder. For bug reports. IQ data is not logged.	Įrašo kiekvieną OnAir žinutę, siunčiamą į SDRconnect (nRSP-ST) ir iš jo, su laiko žyma į sdrconnect-ws.log duomenų aplanke. Klaidų pranešimams. IQ duomenys neįrašomi.
+Receiver on its own thread	Imtuvas savo gijoje
+At high sample rates the receiver runs on a second CPU core, behind the front end, so a fast computer keeps up with more. Automatic: from 4 Msps on a computer with 4 or more cores, not in Low power mode. The results are the same; takes effect at the next Start.	Dideliais imties dažniais imtuvas veikia antrame CPU branduolyje už priekinės dalies, todėl greitas kompiuteris spėja su didesniu srautu. Automatinis: nuo 4 Msps kompiuteryje su 4 ar daugiau branduolių, ne mažos galios režimu. Rezultatai tokie patys; įsigalioja kitą kartą paleidžiant.
+Decoding threads (-1 = automatic)	Dekodavimo gijos (-1 = automatinis)
+How many worker threads the decoders use, 0 to 64. -1 lets OnAir choose from the number of CPU cores. A lower number leaves cores free for other programs; takes effect at the next start. The DECT2_THREADS environment variable still wins.	Kiek darbinių gijų naudoja dekoderiai, nuo 0 iki 64. -1 leidžia OnAir pasirinkti pagal CPU branduolių skaičių. Mažesnis skaičius palieka branduolių kitoms programoms; įsigalioja kitą kartą paleidus. Aplinkos kintamasis DECT2_THREADS vis tiek turi pirmenybę.
+MIDI controller	MIDI valdiklis
+A MIDI knob moves the radio gain: the HackRF LNA and VGA, or the overall gain of a radio that has one. Set the controller numbers below. Buttons with a light (antenna power) get the light switched on and off from the app.	MIDI rankenėlė keičia radijo stiprinimą: HackRF LNA ir VGA arba bendrą stiprinimą radijo, kuris jį turi. Nustatykite valdiklio numerius žemiau. Mygtukai su lemputė (antenos maitinimas) įjungia ir išjungia lemputę iš programos.
+MIDI port	MIDI prievadas
+Part of the port's name. Empty uses the first MIDI input.	Dalis prievado pavadinimo. Tuščia naudoja pirmą MIDI įvestį.
+MIDI channel (0 = any)	MIDI kanalas (0 = bet koks)
+The one channel listened to, 1 to 16; 0 listens to all.	Vienas klausomas kanalas, nuo 1 iki 16; 0 klauso visų.
+MIDI knob: LNA (controller number, -1 = none)	MIDI rankenėlė: LNA (valdiklio numeris, -1 = nėra)
+The controller number that sets the HackRF LNA (0 to 40 dB in 8 dB steps).	Valdiklio numeris, kuris nustato HackRF LNA (0–40 dB, 8 dB žingsniais).
+MIDI knob: VGA (controller number, -1 = none)	MIDI rankenėlė: VGA (valdiklio numeris, -1 = nėra)
+The controller number that sets the HackRF VGA (0 to 62 dB in 2 dB steps).	Valdiklio numeris, kuris nustato HackRF VGA (0–62 dB, 2 dB žingsniais).
+MIDI knob: overall gain (controller number, -1 = none)	MIDI rankenėlė: bendras stiprinimas (valdiklio numeris, -1 = nėra)
+The controller number that sets the overall gain of a radio that has one (SoapySDR and native drivers).	Valdiklio numeris, kuris nustato bendrą radijo, turinčio tokį, stiprinimą (SoapySDR ir vietinės tvarkyklės).
+MIDI button: antenna power (number, -1 = none)	MIDI mygtukas: antenos maitinimas (numeris, -1 = nėra)
+The controller or note number that switches the bias-tee (antenna power) of a radio that has it. A controller number turns it on at 64 or more and off below; a note toggles it on each press. The button's light follows the setting.	Valdiklio arba natos numeris, kuris įjungia ar išjungia bias-tee (antenos maitinimą) radijui, kuris jį turi. Valdiklio numeris įjungia nuo 64 ar daugiau ir išjungia žemiau; nata perjungia kiekvienu paspaudimu. Mygtuko lemputė seka nustatymą.
+MIDI antenna power button is a note	MIDI antenos maitinimo mygtukas yra nata
+On: the number above is a note (a pad or key) and its light is a note too. Off: it is a controller number.	Įjungta: aukščiau nurodytas numeris yra nata (trinkelė ar klavišas), o jos lemputė taip pat nata. Išjungta: tai valdiklio numeris.
+Save the log	Išsaugoti žurnalą
+Write the log lines of this run to a text file in the data folder.	Šio paleidimo žurnalo eilutes įrašo į teksto failą duomenų aplanke.
+Export or import settings	Eksportuoti ar importuoti nustatymus
+Write all these settings to a file, or read them back.	Įrašo visus šiuos nustatymus į failą arba juos nuskaito.
+Reset every setting	Atstatyti visus nustatymus
+Put every setting of this window back to its default.	Grąžina kiekvieną šio lango nustatymą į numatytąjį.
+Automatic (the device's speakers)	Automatinis (įrenginio garsiakalbiai)
+Stereo, Dolby Surround (Lt/Rt)	Stereo, Dolby Surround (Lt/Rt)
+The last frequency	Paskutinis dažnis
+A fixed frequency	Fiksuotas dažnis
+Ask	Klausti
+Always restore	Visada atkurti
+Never offer	Niekada nesiūlyti
+While receiving or recording	Kai priima ar įrašo
+Always	Visada
+Every frame	Kiekvienas kadras
+60 rows/s	60 eilučių/s
+10 rows/s	10 eilučių/s
+5 rows/s	5 eilutės/s
+2 rows/s	2 eilutės/s
+1 row/s	1 eilutė/s
+1 row per 10 s	1 eilutė per 10 s
+1 row per minute	1 eilutė per minutę
+Soft white	Minkšta balta
+Amber	Gintaro
+Green	Žalia
+Cyan	Ciano
+Yellow	Geltona
+Orange (CB safe)	Oranžinė (CB saugi)
+Sky blue (CB safe)	Dangaus mėlyna (CB saugi)
+Pink	Rožinė
+Light blue	Šviesiai mėlyna
+Pale cyan	Blyškiai ciano
+Pale steel	Blyški plieno
+Grey (default)	Pilka (numatytasis)
+As the look	Kaip išvaizda
+Speech to noise	Kalba ir triukšmas
+Full (15 kHz)	Pilna (15 kHz)
+Current profile:	Dabartinis profilis:
+Pick a saved profile	Pasirinkite išsaugotą profilį
+Switch to it	Perjungti į jį
+Profile %s: %d settings	Profilis %s: %d nustatymai
+Could not read that profile	Nepavyko perskaityti to profilio
+Yes, delete it	Taip, ištrinti jį
+Could not delete it	Nepavyko ištrinti
+Profile deleted	Profilis ištrintas
+Name, e.g. Night	Pavadinimas, pvz., Naktis
+Save the current settings as this profile	Išsaugoti dabartinius nustatymus kaip šį profilį
+Import a profile file...	Importuoti profilio failą...
+That file is not a settings profile	Tas failas nėra nustatymų profilis
+Imported as profile 	Importuota kaip profilis 
+ (Switch to it to use it)	 (perjunkite į jį, kad naudotumėte)
+Could not store the profile	Nepavyko išsaugoti profilio
+The mode of the last run	Paskutinio paleidimo režimas
+Search modes	Ieškoti režimų
+The system's default	Sistemos numatytasis
+That device is not connected: the system's default is used.	Tas įrenginys neprijungtas: naudojamas sistemos numatytasis.
+Open Badges...	Atidaryti Ženkliukus...
+Open Modes shown...	Atidaryti Rodomus režimus...
+Open the key editor	Atidaryti klavišų redaktorių
+Bundled (default)	Įtrauktas (numatytasis)
+External folder	Išorinis aplankas
+Folder with libavcodec and libavutil	Aplankas su libavcodec ir libavutil
+Takes effect the next time an add-on looks for its library (restart if unsure).	Įsigalioja kitą kartą, kai papildinys ieško savo bibliotekos (jei nesate tikri, paleiskite iš naujo).
+Copy path	Kopijuoti kelią
+Save log	Išsaugoti žurnalą
+Imported %d settings	Importuota %d nustatymų
+Reset every setting...	Atstatyti visus nustatymus...
+Every setting in this window, the keys included, goes back to its default. Continue?	Kiekvienas šio lango nustatymas, įskaitant klavišus, grįš į numatytąjį. Tęsti?
+All settings reset	Visi nustatymai atstatyti
+Hidden in Streamer mode	Paslėpta Transliuotojo režime
+restart needed	reikia paleisti iš naujo
+Settings##settingswin	Nustatymai##settingswin
+Search all settings	Ieškoti visuose nustatymuose
+matching settings	atitinkantys nustatymai
+%d keyboard actions match	%d klaviatūros veiksmai atitinka
+Show them	Rodyti juos
+Nothing matches. Try another word, e.g. colour, update, audio.	Nieko neatitinka. Pabandykite kitą žodį, pvz., spalva, atnaujinimas, garsas.
+Reset this page	Atstatyti šį puslapį
+Advanced##adv	Išplėstinė##adv
+* marks a setting that differs from its default. Changes apply at once and are saved.	* žymi nustatymą, kuris skiriasi nuo numatytojo. Pakeitimai įsigalioja iš karto ir išsaugomi.
+Zoom in	Padidinti
+Zoom out	Sumažinti
+Weather	Oras
+Starting...	Paleidžiama...
+Start the receiver to see aircraft.	Paleiskite imtuvą, kad matytumėte orlaivius.
+Airport weather (METAR, SPECI, TAF) found in the text of ACARS, VDL2 and HFDL messages: weather requests, D-ATIS and printer uplinks. Flight category from ceiling and visibility (FAA: LIFR, IFR, MVFR, VFR).	Oro uostų oras (METAR, SPECI, TAF), rastas ACARS, VDL2 ir HFDL žinučių tekste: oro užklausos, D-ATIS ir spausdintuvo siuntimai. Skrydžio kategorija pagal debesų aukštį ir matomumą (FAA: LIFR, IFR, MVFR, VFR).
+no weather report in the messages yet	žinučių dar nėra oro ataskaitos
+Arrival ATIS	Atvykimo ATIS
+Departure ATIS	Išvykimo ATIS
+ATIS	ATIS
+Registration	Registracija
+needs the ICAO address	reikia ICAO adreso
+Flight	Skrydis
+Altitude	Aukštis
+From me	Nuo manęs
+set my location (View > Map)	nustatyti mano vietą (Rodinys > Žemėlapis)
+nearest	artimiausias
+ICAO or IATA code, Enter. Empty: the nearest large or medium airport to the receiver.	ICAO ar IATA kodas, Enter. Tuščia: artimiausias didelis ar vidutinis oro uostas nuo imtuvo.
+Landed: came down near the field and reported the ground, or was lost low on the approach. Took off: from the ground (or first heard low) climbing out. Within 8 km, below 2000 ft above the field.	Nusileido: nusileido netoli aikštės ir pranešė apie žemę arba buvo prarastas žemai prieigoje. Pakilo: nuo žemės (ar pirmą kartą girdėtas žemai) kylant. 8 km spinduliu, žemiau 2000 pėdų virš aikštės.
+Reg	Reg
+Runway	Takas
+landed	nusileido
+took off	pakilo
+No movements yet.	Judėjimų dar nėra.
+A sounding from the aircraft: wind and temperature per 1000 ft layer from the last 30 minutes (Comm-B 4,4 / 5,0 / 6,0, within 80 nm).	Orlaivio zondavimas: vėjas ir temperatūra kiekviename 1000 pėdų sluoksnyje per paskutines 30 minučių (Comm-B 4,4 / 5,0 / 6,0, 80 nm ribose).
+No aircraft has sent wind or temperature yet (needs Comm-B replies: an interrogating radar nearby).	Nė vienas orlaivis dar neatsiuntė vėjo ar temperatūros (reikia Comm-B atsakymų: netoliese skenuojantis radaras).
+tropopause	tropopauzė
+freezing level	užšalimo lygis
+jet core	srovės branduolys
+Layer (ft)	Sluoksnis (ft)
+Wind	Vėjas
+Temp C	Temp C
+ISA dev	ISA nuokrypis
+Lapse	Lapse
+Samples	Imtys
+Altimetry cross-check (GNSS minus barometric height against the other aircraft at the same level)	Aukščio patikra (GNSS minus barometrinis aukštis, palyginti su kitais tame pačiame lygyje esančiais orlaiviais)
+nothing found	nieko nerasta
+no elevation files (add them in Propagation, Terrain): worked out over sea level	nėra aukščio failų (pridėkite juos Sklidimas, Reljefas): skaičiuota nuo jūros lygio
+Theoretical range (terrain horizon)	Teorinis nuotolis (reljefo horizontas)
+Show on the map##hz	Rodyti žemėlapyje##hz
+Import upintheair.json...##hz	Importuoti upintheair.json...##hz
+The file heywhatsthat.com makes for your panorama (the tar1090 range outline). Download it in your browser; OnAir only reads it.	Failas, kurį heywhatsthat.com sukuria jūsų panoramai (tar1090 nuotolio kontūras). Atsisiųskite naršyklėje; OnAir jį tik nuskaito.
+Work out from elevation files##hz	Apskaičiuoti pagal aukščio failus##hz
+From the SRTM / GeoTIFF files you added in the propagation tool, at the antenna position, for 10 000, 20 000 and 40 000 ft.	Pagal SRTM / GeoTIFF failus, kuriuos pridėjote sklidimo įrankyje, antenos vietoje, 10 000, 20 000 ir 40 000 pėdų aukščiams.
+Antenna above ground (m)##hz	Antena virš žemės (m)##hz
+Remove##hz	Pašalinti##hz
+Overhead now:	Virš galvos dabar:
+Within	Per
+below	žemiau
+0: any altitude	0: bet koks aukštis
+Save CSV...##adsboh	Įrašyti CSV...##adsboh
+could not write the file	nepavyko įrašyti failo
+%zu today; every day is kept in %s	%zu šiandien; kiekviena diena saugoma %s
+Set the receiver position first (Tuner, Locate): distances are measured from it.	Pirmiausia nustatykite imtuvo vietą (Tiuneris, Nustatyti): atstumai matuojami nuo jos.
+Closest	Artimiausias
+ground	žemė
+Nothing has come this close today.	Šiandien dar nieko nepriartėjo taip arti.
+Airframes ever heard: %zu   today: %u, of them new: %u   positions today: %llu   farthest today: %.0f km	Orlaivių korpusų išgirsta iš viso: %zu   šiandien: %u, iš jų naujų: %u   pozicijų šiandien: %llu   tolimiausias šiandien: %.0f km
+Farthest ever: %.0f km (%s). Kept in %s, also after a restart.	Tolimiausias iš viso: %.0f km (%s). Saugoma %s, išlieka ir po paleidimo iš naujo.
+30 days	30 dienų
+365 days	365 dienų
+Save CSV...##adsbseen	Įrašyti CSV...##adsbseen
+No days yet: the store fills while the receiver runs.	Dienų dar nėra: saugykla pildosi, kol veikia imtuvas.
+unique aircraft per day	unikalūs orlaiviai per dieną
+positions per day	pozicijos per dieną
+farthest per day, km	tolimiausias per dieną, km
+Aviation (kt, ft, nm)	Aviacijos (kt, ft, nm)
+How the map and the table show the aircraft: altitude colours, track width, and when to drop an aircraft that is no longer heard	Kaip žemėlapis ir lentelė rodo orlaivius: aukščio spalvos, trajektorijos plotis ir kada pašalinti orlaivį, kurio daugiau negirdima
+Aircraft and their tracks: low is warm, high is cool, on the ground is grey. Off: white, grey when the signal is old.	Orlaiviai ir jų trajektorijos: žemas – šiltas, aukštas – šaltas, ant žemės – pilka. Išjungta: balta, pilka, kai signalas senas.
+Label text size (%)	Etiketės teksto dydis (%)
+The size of the text in the boxes beside the aircraft on the map. 100 is the normal size.	Teksto dydis dėžutėse šalia orlaivių žemėlapyje. 100 yra įprastas dydis.
+Show in the label	Rodyti etiketėje
+Altitude and speed	Aukštis ir greitis
+Squawk and category	Squawk ir kategorija
+Registration and operator	Registracija ir operatorius
+An aircraft that has not been heard for this long leaves the table and the map. Never keeps them until the list is cleared (the table holds at most 2000).	Orlaivis, kurio tiek laiko negirdėta, išnyksta iš lentelės ir žemėlapio. Niekada – laiko visiškai nenaikina, kol sąrašas nevalomas (lentelėje talpinama daugiausia 2000).
+Search callsign, hex, reg, type	Ieškoti šaukinio, hex, reg, tipo
+Every word must be found in the address, callsign, registration, type or operator (any case).	Kiekvienas žodis turi būti rastas adrese, šaukinyje, registracijoje, tipe ar operatoriuje (bet kuri raidžių forma).
+Filter *##adsbflt	Filtras *##adsbflt
+Filter##adsbflt	Filtras##adsbflt
+Altitude from	Aukštis nuo
+Altitude to	Aukštis iki
+Squawk##adsbsq	Squawk##adsbsq
+Category##adsbcat	Kategorija##adsbcat
+Emitter category: A light to heavy and rotorcraft, B gliders, balloons, drones, C surface vehicles. One letter takes every category of it.	Skleidėjo kategorija: A – lengvi iki sunkių ir sraigtasparniai, B – planeriai, balionai, dronai, C – sausumos transporto priemonės. Viena raidė apima visas jos kategorijas.
+Ground and airborne	Ant žemės ir ore
+Ground only	Tik ant žemės
+Airborne only	Tik ore
+Military address blocks only	Tik karinių adresų blokai
+US AE0000-AFFFFF and UK 43C000-43CFFF. Other countries' military aircraft are not in a known block.	JAV AE0000–AFFFFF ir JK 43C000–43CFFF. Kitų šalių karinių orlaivių nėra žinomuose blokuose.
+Mode S only	Tik Mode S
+Aircraft heard only as radar replies: no position, so they are not on the map.	Orlaiviai, girdimi tik kaip radaro atsakymai: pozicijos nėra, todėl žemėlapyje jų nėra.
+Clear all##adsbflt	Išvalyti visus##adsbflt
+%zu of %zu shown	%zu iš %zu rodoma
+Show all##adsbflt	Rodyti visus##adsbflt
+Mode S	Mode S
+First heard ever today (ADS-B, History)	Pirmą kartą šiandien išgirstas (ADS-B, Istorija)
+Listen on airband	Klausytis oro juostos
+No airport with airband frequencies near this aircraft.	Šiam orlaiviui netoli nėra oro uosto su oro juostos dažniais.
+Switches this receiver to Airband, tuned to the nearest airport. The channel is a best guess from the aircraft's height and position.	Perjungia šį imtuvą į Oro juostą, sureguliuotą į artimiausią oro uostą. Kanalas yra geriausias spėjimas pagal orlaivio aukštį ir padėtį.
+roll	ritinys
+TAS	TAS
+track rate	trajektorijos greitis
+QNH	QNH
+humidity	drėgmė
+autopilot modes	autopilotų režimai
+integrity	vientisumas
+ACAS	ACAS
+UAT In	UAT In
+RA active	RA aktyvus
+IDENT	IDENT
+ATC services	ATC paslaugos
+length/width code	ilgio/pločio kodas
+trust	patikimumas
+much louder than aircraft at that range	daug garsiau nei orlaiviai tuo atstumu
+much weaker than aircraft at that range	daug tyliau nei orlaiviai tuo atstumu
+claimed position is beyond the radio horizon	deklaruota padėtis už radijo horizonto
+position jumps	pozicijos šuoliai
+claimed speed does not match the positions	deklaruotas greitis neatitinka pozicijų
+registration callsign does not match the address	registracijos šaukinys neatitinka adreso
+same callsign on another address far away	tas pats šaukinys kitame, toli esančiame adrese
+Checks what this aircraft claims against what the receiver can measure. A low score is a hint, not proof: a shaded antenna, ducting or a faulty transponder look similar.	Tikrina, ką šis orlaivis deklaruoja, su tuo, ką imtuvas gali išmatuoti. Žemas įvertinimas yra užuomina, ne įrodymas: užtemdyta antena, kanalo sąlygos ar sugedęs transponderis atrodo panašiai.
+advisory	patarimas
+threat to 	grėsmė 
+requested	prašoma
+acknowledged	patvirtinta
+refused	atmesta
+cancelled	atšaukta
+All heights	Visi aukščiai
+By height (overlaid)	Pagal aukštį (perdengta)
+Position hidden in Streamer mode	Padėtis paslėpta Transliuotojo režime
+Radar	Radaras
+Range stats	Nuotolio statistika
+Atmosphere	Atmosfera
+Overhead	Virš galvos
+Replay	Atkūrimas
+Records board (personal best distances)##recb	Įrašų lenta (asmeniniai geriausi atstumai)##recb
+Set the receiver position (Tuner, Locate): records are distances from it.	Nustatykite imtuvo vietą (Tiuneris, Nustatyti): įrašai yra atstumai nuo jos.
+No records yet: they fill as the modes hear positions.	Įrašų dar nėra: jie pildosi, kai režimai girdi pozicijas.
+Who	Kas
+When	Kada
+Reset all records##recb	Atstatyti visus įrašus##recb
+Forget every record?	Pamiršti visus įrašus?
+Reset##recbyes	Atstatyti##recbyes
+Cancel##recbno	Atšaukti##recbno
+receiver position	imtuvo pozicija
+Set	Nustatyti
+position set	pozicija nustatyta
+position set from the locator	pozicija nustatyta pagal lokatorių
+not a position: try 54.687, 25.280 or a locator such as KO24	ne pozicija: pabandykite 54.687, 25.280 arba lokatorių, pvz., KO24
+Optional, for distance and bearing. ADS-L positions are complete without it (FLARM needs it, or takes the position of the first ADS-L aircraft).	Neprivaloma, atstumui ir krypčiai. ADS-L pozicijos yra pilnos ir be to (FLARM jo reikia arba paima pirmo ADS-L orlaivio poziciją).
+Climb	Kilimas
+An aircraft that was flying and now stands still on the ground more than 3 km from any airfield in the airport table: a possible out-landing (a retrieve, or a crew that may need help). Each landing is listed once.	Orlaivis, kuris skrido, o dabar stovi ant žemės daugiau nei 3 km nuo bet kurio aerodromo oro uostų lentelėje: galimas nusileidimas ne aerodrome (surinkimas ar įgula, galbūt reikalinga pagalba). Kiekvienas nusileidimas įrašomas vieną kartą.
+Receive only. Positions are what the aircraft broadcast. Packets from a random privacy address are shown here but never shared to the public map.	Tik priėmimas. Pozicijos yra tai, ką orlaiviai transliuoja. Paketai iš atsitiktinio privataus adreso čia rodomi, bet niekada nesidalijami viešame žemėlapyje.
+Out-landings	Nusileidimai ne aerodrome
+Alt	Aukšt.
+no aircraft heard yet	dar negirdėta orlaivių
+payloads	naudiniai
+reserved key	rezervuotas raktas
+FLARM beside it	šalia FLARM
+farthest	tolimiausias
+simulated aircraft around the receiver position, four made-up devices on every channel	modeliuojami orlaiviai aplink imtuvo poziciją, keturi išgalvoti įrenginiai kiekviename kanale
+Every aircraft with a position as a point, for Google Earth (KML) or a GPS app (GPX)	Kiekvienas orlaivis su pozicija kaip taškas, Google Earth (KML) ar GPS programai (GPX)
+Positions KML...	Pozicijų KML...
+Positions GPX...	Pozicijų GPX...
+Log-ons	Prisijungimai
+Signal units	Signalo vienetai
+Save each transmission	Įrašyti kiekvieną perdavimą
+Every squelch opening of every channel becomes a short WAV named with the channel, the frequency and the UTC time. How many are kept, and for how many days, is set in the list below.	Kiekvienas kiekvieno kanalo atsidarymas tampa trumpu WAV failu, pavadintu kanalu, dažniu ir UTC laiku. Kiek jų saugoma ir kiek dienų, nustatoma žemiau esančiame sąraše.
+Auto##airauto	Auto##airauto
+Open every carrier that keys up on the airband raster by itself: no list and no airport needed. 121.500 (guard) is always open and has priority. What it hears is remembered.	Automatiškai atidaro kiekvieną nešlį, kuris įsijungia oro juostos rastre: be sąrašo ir be oro uosto. 121.500 (apsauginis) visada atidarytas ir turi pirmenybę. Tai, ką girdi, įsimenama.
+Blacklist	Juodasis sąrašas
+Carriers listed here are never opened by Auto. Block one from the seen carriers below, or type its frequency.	Čia nurodytų nešlių Auto niekada neatidaro. Blokuokite vieną iš matytų nešlių žemiau arba įveskite jo dažnį.
+Add##airblack	Pridėti##airblack
+not a channel: 118.000 - 136.990 on the 25 or 8.33 kHz raster, or 225.000 - 399.975 (military UHF) on the 25 kHz raster	ne kanalas: 118.000–136.990 25 arba 8.33 kHz rastre, arba 225.000–399.975 (karinis UHF) 25 kHz rastre
+Remove##airblack	Pašalinti##airblack
+Hop across the band##airhop	Peršokti per juostą##airhop
+When the radio cannot take the whole band (or your whole channel list) at once: it moves between captures by itself, stays where something is said, and comes back to busy ones more often. Channels marked P are visited at least every fourth move. A list that fits in one capture never hops.	Kai radijas negali paimti visos juostos (ar viso kanalų sąrašo) iš karto: jis pats persijungia tarp įrašų, lieka ten, kur kažkas kalba, ir dažniau grįžta prie užimtų. Kanalai, pažymėti P, aplankomi bent kas ketvirtą perjungimą. Sąrašas, tilpęs viename įraše, niekada nešokinėja.
+Hold##airhold	Laikyti##airhold
+Military UHF##airmil	Karinis UHF##airmil
+Scanning: moves to busy channels by itself — turn off Hop across the band to stay on one frequency	Skenavimas: pats persijungia į užimtus kanalus – išjunkite Peršokti per juostą, kad liktumėte viename dažnyje
+Now at %.3f MHz, moved there: %s	Dabar %.3f MHz, perjungta čia: %s
+busy	užimtas
+next	kitas
+Window %d of %d, next %.3f MHz	Langas %d iš %d, kitas %.3f MHz
+Auto, on air: %s	Auto, eteryje: %s
+Auto, watching: %s	Auto, stebima: %s
+Auto: waiting for a carrier to key up.	Auto: laukiama, kol nešlys įsijungs.
+Scanning the band in %d captures, now %d.	Skenuojama juosta %d įrašais, dabar %d.
+Stop##lis	Stabdyti##lis
+Listen##lis	Klausytis##lis
+30 s##rpl	30 s##rpl
+last 30 s of 	paskutinės 30 s 
+Saved: play it in Recordings.	Įrašyta: paleiskite Įrašuose.
+Replay: the last 30 s of transmissions on this channel (the gaps left out), saved as a clip in Recordings.	Atkūrimas: paskutinės 30 s perdavimų šiame kanale (praleidžiant tarpus), įrašyta kaip klipas Įrašuose.
+Only active##airact	Tik aktyvūs##airact
