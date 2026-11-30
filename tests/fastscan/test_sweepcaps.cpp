@@ -4,6 +4,7 @@
 // Sweep capabilities per radio, the hop plan (coverage, edge overlap, last hop), the smart-revisit order, and the HackRF sweep blocks.
 #include "dect2/fastscan/fwsweep.h"
 #include "dect2/fastscan/plan.h"
+#include "dect2/fastscan/quicktune.h"
 #include "dect2/fastscan/radio_caps.h"
 #include <cmath>
 #include <cstdio>
@@ -144,11 +145,30 @@ static void testSweepBlocks() {
     CHECK(!firmwareSweepApplies(narrow, radioProfile("hackrf")) && !firmwareSweepApplies(w, radioProfile("rtlsdr")));
 }
 
+static void testBladeQuickTuneTable() {
+    // one entry per hop centre of the scan; a lookup by frequency finds the hop, a frequency between hops finds none
+    const std::vector<double> cs = quickTuneCentres(2400e6, 2480e6, 20e6);   // 2400, 2420, 2440, 2460, 2480 MHz
+    CHECK(cs.size() == 5 && cs.front() == 2400e6 && std::fabs(cs.back() - 2480e6) < 1);
+    QuickTuneTable<int> t;   // the entry is the hop index here; the bladeRF driver stores the library's quick-tune parameters
+    t.build(cs, [&](double hz, int& e) { e = (int)std::llround((hz - 2400e6) / 20e6); return true; });
+    CHECK(t.size() == cs.size());
+    const int* a = t.find(2440.2e6, 1e6);
+    CHECK(a && *a == 2);
+    CHECK(!t.find(2430e6, 1e6));   // 10 MHz from both neighbours
+    // a hop the driver cannot prepare has no entry; the other hops still find theirs
+    QuickTuneTable<int> u;
+    u.build(cs, [&](double hz, int& e) { if (hz == 2420e6) return false; e = 1; return true; });
+    CHECK(u.size() == 4 && !u.find(2420e6, 1e6) && u.find(2440e6, 1e6) && u.find(2400e6, 1e6));
+    // a step of 0 or a one-hop range is one centre at the low end
+    CHECK(quickTuneCentres(2400e6, 2480e6, 0).size() == 1 && quickTuneCentres(2400e6, 2400e6, 20e6).size() == 1);
+}
+
 int main() {
     testCaps();
     testPlanOverlap();
     testRevisit();
     testSweepBlocks();
+    testBladeQuickTuneTable();
     if (gFail == 0) printf("sweepcaps: all passed\n");
     return gFail ? 1 : 0;
 }
