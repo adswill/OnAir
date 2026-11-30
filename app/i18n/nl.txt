@@ -6621,3 +6621,760 @@ Accept commands over MQTT	Opdrachten via MQTT accepteren
 Subscribes to <base>/cmd/<name> and runs the receiver controls: start, stop, frequency (145.5MHz), samplerate, gain, autogain, mode, volume, mute, record (iq, audio, stop). The answer goes to <base>/cmdresult. Receive only: there is no transmit command. Anyone who can publish to your broker can retune this receiver, so give the broker a login.	Abonneert op <base>/cmd/<name> en bedient de ontvangerregelaars: start, stop, frequency (145.5MHz), samplerate, gain, autogain, mode, volume, mute, record (iq, audio, stop). Het antwoord gaat naar <base>/cmdresult. Alleen ontvangen: er is geen zendopdracht. Wie naar je broker kan publiceren, kan deze ontvanger omafstemmen, geef de broker dus een login.
 Send a test message	Stuur een testbericht
 Post every event to a webhook	Stuur elke gebeurtenis naar een webhook
+Look %.0f\xC2\xB0, beamwidth %.0f\xC2\xB0, noise gain %.1f dB	Richting %.0f\xC2\xB0, bundelbreedte %.0f\xC2\xB0, ruisversterking %.1f dB
+One JSON object per event, posted to the address you give. Sent only while this is ticked.	Eén JSON-object per gebeurtenis, verzonden naar het adres dat u opgeeft. Wordt alleen verstuurd zolang dit is aangevinkt.
+Append every event to a JSON-lines file	Elke gebeurtenis toevoegen aan een JSON-lines-bestand
+a path in a folder you can write to	een pad in een map waarin u kunt schrijven
+Rotate at (MB, 0 = never)	Roteren bij (MB, 0 = nooit)
+Send a test message##web	Stuur een testbericht##web
+Save decoded messages to files	Gedecodeerde berichten naar bestanden opslaan
+Every message OnAir decodes, in every mode, is appended to a file in the folder below: one file per day per mode (for example onair-Inmarsat-C-2026-10-31.jsonl). Each record has the UTC time, mode, sender / id, frequency, signal quality and the message text with all decoded fields.	Elk bericht dat OnAir decodeert, in elke modus, wordt toegevoegd aan een bestand in de onderstaande map: één bestand per dag per modus (bijvoorbeeld onair-Inmarsat-C-2026-10-31.jsonl). Elk record bevat de UTC-tijd, modus, afzender / id, frequentie, signaalkwaliteit en de berichttekst met alle gedecodeerde velden.
+This is separate from the message database and from the UDP output (Settings > Server), which sends over the network and writes no file.	Dit staat los van de berichtendatabase en van de UDP-uitvoer (Instellingen > Server), die over het netwerk verstuurt en geen bestand schrijft.
+Choose what goes out. Voice entries are call records (who, which talkgroup), never audio. Encrypted traffic is not decoded, so nothing of it goes out.	Kies wat er wordt verstuurd. Spraakvermeldingen zijn oproepgegevens (wie, welke talkgroup), nooit audio. Versleuteld verkeer wordt niet gedecodeerd, dus daarvan gaat niets weg.
+At most this many events per second (0 = no limit)	Maximaal zoveel gebeurtenissen per seconde (0 = geen limiet)
+Saved messages	Opgeslagen berichten
+Dropped (queue full):	Weggegooid (wachtrij vol):
+over the rate limit:	boven de snelheidslimiet:
+The password and tokens are stored in the integrations folder of your data folder (readable by you only). They are never put into a log, a message or this window. Nothing is sent to the OnAir map by this window.	Het wachtwoord en de tokens worden opgeslagen in de integrations-map van uw datamap (alleen door u leesbaar). Ze worden nooit in een logboek, bericht of dit venster gezet. Er wordt via dit venster niets naar de OnAir-kaart gestuurd.
+Integrations	Integraties
+Send what OnAir decodes to other programs: MQTT (Home Assistant, Node-RED ...), a webhook or a file. Everything is off until you tick it and type the address.	Stuur wat OnAir decodeert naar andere programma's: MQTT (Home Assistant, Node-RED ...), een webhook of een bestand. Alles staat uit tot u het aanvinkt en het adres invult.
+Save messages	Berichten opslaan
+MQTT	MQTT
+Webhook and file	Webhook en bestand
+NOW	NU
+%d min left	nog %d min
+NEXT	VOLGEND
+no programme information for this channel in the guide	geen programma-informatie voor dit kanaal in de gids
+OnAir plays television that is streamed over the internet. It comes with no channels: add a playlist (M3U / M3U8) from your provider or another source you are allowed to use, or paste the address of one stream. You are responsible for what you open.	OnAir speelt televisie af die via internet wordt gestreamd. Er zijn geen kanalen bij: voeg een afspeellijst (M3U / M3U8) toe van uw aanbieder of een andere bron die u mag gebruiken, of plak het adres van één stream. U bent verantwoordelijk voor wat u opent.
+Internet TV	Internet-tv
+Opens: playlists (M3U / M3U8, an address or a file); HLS streams (.m3u8, live or on demand, several bitrates, AES-128); MPEG-TS over http or https; udp:// and rtp:// (also multicast).	Opent: afspeellijsten (M3U / M3U8, een adres of een bestand); HLS-streams (.m3u8, live of on demand, meerdere bitrates, AES-128); MPEG-TS via http of https; udp:// en rtp:// (ook multicast).
+Not yet: RTSP, DASH, fragmented MP4 (CMAF) HLS. Never: DRM protected streams (Widevine, PlayReady, FairPlay); OnAir tells you and stops.	Nog niet: RTSP, DASH, gefragmenteerde MP4 (CMAF) HLS. Nooit: DRM-beveiligde streams (Widevine, PlayReady, FairPlay); OnAir meldt dit en stopt.
+OnAir comes with no channels. You are responsible for what you open; use sources you may watch.	OnAir bevat geen kanalen. U bent verantwoordelijk voor wat u opent; gebruik bronnen die u mag bekijken.
+Free public channels: the community project iptv-org (github.com/iptv-org/iptv) keeps playlists of publicly available streams. This is a text pointer, nothing is fetched from it.	Gratis openbare kanalen: het gemeenschapsproject iptv-org (github.com/iptv-org/iptv) houdt afspeellijsten bij van openbaar beschikbare streams. Dit is alleen een tekstverwijzing; er wordt niets van daar opgehaald.
+If a stream says 403 or refuses to play, Advanced has User-Agent, Referer and headers. Details: docs/IPTV.md.	Als een stream 403 meldt of niet wil afspelen, heeft Geavanceerd User-Agent, Referer en headers. Details: docs/IPTV.md.
+A playlist address is added to your lists and its channels shown on the right. A single stream (HLS .m3u8, MPEG-TS over http, udp:// or rtp://, also multicast) starts playing.	Een afspeellijstadres wordt aan uw lijsten toegevoegd en de kanalen worden rechts getoond. Een enkele stream (HLS .m3u8, MPEG-TS via http, udp:// of rtp://, ook multicast) begint af te spelen.
+Matched to the channels by their tvg-id. The playlist often names its own guide; it is filled in for you.	Gekoppeld aan de kanalen via hun tvg-id. De afspeellijst noemt vaak zijn eigen gids; die wordt voor u ingevuld.
+One per line, Name: value. For example Authorization or Cookie, if your provider gives you one.	Eén per regel, Naam: waarde. Bijvoorbeeld Authorization of Cookie, als uw aanbieder er een geeft.
+By default OnAir refuses an https server whose certificate does not verify (self-signed, expired, wrong name) and shows the reason. Tick this to open it anyway.	Standaard weigert OnAir een https-server waarvan het certificaat niet klopt (zelfondertekend, verlopen, verkeerde naam) en toont de reden. Vink dit aan om hem toch te openen.
+Pick a channel in the list on the right, or add a playlist or a stream address above.	Kies een kanaal in de lijst rechts, of voeg hierboven een afspeellijst of een streamadres toe.
+Press the ? button for what is supported and where to find free public channels.	Druk op de ?-knop voor wat wordt ondersteund en waar u gratis openbare kanalen vindt.
+No channels yet. Add a playlist on the left.	Nog geen kanalen. Voeg links een afspeellijst toe.
+Set the receiver position (Settings) to see the satellites above you.	Stel de positie van de ontvanger in (Instellingen) om de satellieten boven u te zien.
+No Iridium elements in the TLE files: download them in View > Passes (the Iridium group), or paste them there.	Geen Iridium-elementen in de TLE-bestanden: download ze via Weergave > Passages (de Iridium-groep), of plak ze daar.
+Iridium satellites above the horizon (grey: not heard, green: identified)	Iridium-satellieten boven de horizon (grijs: niet gehoord, groen: herkend)
+Receiver frequency error from the satellites:	Frequentiefout van de ontvanger uit de satellieten:
+The common offset between the measured and the predicted Doppler of the identified satellites: a free frequency calibration at 1.6 GHz.	De gemeenschappelijke afwijking tussen de gemeten en voorspelde Doppler van de herkende satellieten: een vrije frequentiekalibratie op 1,6 GHz.
+Listening: a satellite is identified after a few ring alerts spread over 20 seconds or more.	Luisteren: een satelliet wordt herkend na enkele ringwaarschuwingen verspreid over 20 seconden of meer.
+none identified yet	nog niets herkend
+Header #	Kop #
+Fit	Fit
+probably	waarschijnlijk
+below horizon	onder de horizon
+Every ring alert with a position as a point, for Google Earth (KML) or a GPS app (GPX)	Elke ringwaarschuwing met een positie als punt, voor Google Earth (KML) of een gps-app (GPX)
+Pager	Pager
+Show the ACARS messages carried in short burst data here instead of the pager messages	Toon hier de ACARS-berichten uit korte burstdata in plaats van de pagerberichten
+ACARS in short burst data (%llu packets)	ACARS in korte burstdata (%llu pakketten)
+The ACARS screen (Iridium tabs) has the filters, the aircraft list and copy / save.	Het ACARS-scherm (Iridium-tabbladen) heeft de filters, de vliegtuiglijst en kopiëren / opslaan.
+Ring alerts	Ringwaarschuwingen
+SBD	SBD
+Sky	Hemel
+Emergency warning: the broadcaster has set the alert start flag (TMCC)	Noodwaarschuwing: de zender heeft de startvlag voor alarm gezet (TMCC)
+Each station whose beacon was valid since the receiver started: last heard, beacon frames and best SNR.	Elk station waarvan het baken geldig was sinds de ontvanger startte: laatst gehoord, bakenframes en beste SNR.
+callsign	roepnaam
+last heard	laatst gehoord
+beacons	bakens
+best SNR	beste SNR
+s ago	s geleden
+Auto-save pictures	Afbeeldingen automatisch opslaan
+Saves each picture as a PNG once every layer of its burst is received, into the data folder under kait, named by the time it was saved.	Slaat elke afbeelding als PNG op zodra elke laag van de burst is ontvangen, in de datamap onder kait, genoemd naar het tijdstip van opslaan.
+Before you use voice keys	Voordat u spraaksleutels gebruikt
+Not now	Nu niet
+Passphrase	Wachtwoordzin
+Your keys are locked with a passphrase. Type it to unlock them. Until then nothing is decrypted.	Uw sleutels zijn vergrendeld met een wachtwoordzin. Typ die om ze te ontgrendelen. Tot dan wordt er niets ontsleuteld.
+Your keys are locked: the key file could not be opened with this computer's keychain.	Uw sleutels zijn vergrendeld: het sleutelbestand kon niet met de sleutelhanger van deze computer worden geopend.
+Unlock	Ontgrendelen
+Name##k	Naam##k
+Protocol##k	Protocol##k
+Algorithm##k	Algoritme##k
+Hytera privacy is not an ETSI standard: the method follows the open-source DSD-FME. Enter your own key. It is checked against DSD-FME's algorithm only, not yet against a live Hytera call, and the DMR receiver does not apply it to live audio yet.	Hytera-privacy is geen ETSI-standaard: de methode volgt de open-source DSD-FME. Voer uw eigen sleutel in. Die wordt alleen tegen het algoritme van DSD-FME gecontroleerd, nog niet tegen een live Hytera-oproep, en de DMR-ontvanger past hem nog niet toe op live audio.
+Key (hex)	Sleutel (hex)
+Reveal##keyform	Tonen##keyform
+Use this key for calls with (optional)	Gebruik deze sleutel voor oproepen met (optioneel)
+Leave blank to match any. A call that carries a key id uses only the keys with that id.	Leeg laten om op alles te passen. Een oproep met een sleutel-id gebruikt alleen de sleutels met dat id.
+Key id##k	Sleutel-id##k
+Algorithm id (e.g. 0x84)##k	Algoritme-id (bijv. 0x84)##k
+Talkgroup##k	Talkgroup##k
+Unit / radio id##k	Eenheid / radio-id##k
+NAC (P25)##k	NAC (P25)##k
+Colour code (DMR)##k	Kleurcode (DMR)##k
+Enabled##keyform	Ingeschakeld##keyform
+Save key	Sleutel opslaan
+Delete the key	Sleutel verwijderen
+This cannot be undone.	Dit kan niet ongedaan worden gemaakt.
+Delete ALL voice keys?	Alle spraaksleutels verwijderen?
+Every key is removed from this computer. Export them first if you want a copy.	Elke sleutel wordt van deze computer verwijderd. Exporteer ze eerst als u een kopie wilt.
+Delete all keys	Alle sleutels verwijderen
+This is an OnAir export locked with a passphrase. Type it to see what is inside.	Dit is een OnAir-export die met een wachtwoordzin is vergrendeld. Typ die om te zien wat erin zit.
+to import	om te importeren
+already there	al aanwezig
+problems	problemen
+Keys are shown masked. Nothing is imported until you press Import.	Sleutels worden gemaskeerd getoond. Er wordt niets geïmporteerd tot u op Importeren drukt.
+No keys found in that file. Columns: name,protocol,algorithm,key,keyid,algid,talkgroup,unit,nac,cc,enabled	Geen sleutels gevonden in dat bestand. Kolommen: name,protocol,algorithm,key,keyid,algid,talkgroup,unit,nac,cc,enabled
+Import	Importeren
+Set a passphrase first.	Stel eerst een wachtwoordzin in.
+Locked with a passphrase (.oavk)	Vergrendeld met een wachtwoordzin (.oavk)
+Plain text CSV (not protected)	Gewone tekst-CSV (niet beveiligd)
+Passphrase (8 or more characters)	Wachtwoordzin (8 tekens of meer)
+Algorithm	Algoritme
+Key id	Sleutel-id
+Talkgroup / ID / NAC / CC	Talkgroup / ID / NAC / CC
+Key	Sleutel
+Hide	Verbergen
+Reveal	Tonen
+Voice keys	Spraaksleutels
+protected by a passphrase	beveiligd met een wachtwoordzin
+protected by the 	beveiligd door de 
+If you reset or wiped the keychain, the old key file cannot be opened any more. You can move it aside (it is kept as keys.oavk.discarded) and start a new store.	Als u de sleutelhanger heeft gereset of gewist, kan het oude sleutelbestand niet meer worden geopend. U kunt het opzij zetten (het wordt bewaard als keys.oavk.discarded) en een nieuwe opslag beginnen.
+Move the old key file aside	Het oude sleutelbestand opzij zetten
+OnAir decrypts a call only with a key you add here. A call that names a key id uses only keys with that id; a call that does not is tried against your enabled keys for its protocol, in this order. OnAir never searches for a key.	OnAir ontsleutelt een oproep alleen met een sleutel die u hier toevoegt. Een oproep die een sleutel-id noemt, gebruikt alleen sleutels met dat id; een oproep die dat niet doet, wordt geprobeerd met uw ingeschakelde sleutels voor het protocol, in deze volgorde. OnAir zoekt nooit naar een sleutel.
+Choose a passphrase	Kies een wachtwoordzin
+This system has no keychain OnAir can use, so your keys are locked with a passphrase you type each time OnAir starts. If you forget it the keys cannot be recovered.	Dit systeem heeft geen sleutelhanger die OnAir kan gebruiken, dus uw sleutels worden vergrendeld met een wachtwoordzin die u elke keer typt als OnAir start. Als u die vergeet, kunnen de sleutels niet worden hersteld.
+Set passphrase	Wachtwoordzin instellen
+Add key...	Sleutel toevoegen...
+Lock now	Nu vergrendelen
+Remove the keys from memory. Nothing is decrypted until you unlock them again.	Verwijder de sleutels uit het geheugen. Er wordt niets ontsleuteld tot u ze weer ontgrendelt.
+Check keys...	Sleutels controleren...
+Voice keys...	Spraaksleutels...
+Encrypted calls are decrypted only with a key you add yourself.	Versleutelde oproepen worden alleen ontsleuteld met een sleutel die u zelf toevoegt.
+Network time: %s	Netwerktijd: %s
+Locomotive code: %s, serial: %s	Locomotiefcode: %s, serienummer: %s
+Cab end (raw): %s	Cabineeinde (ruw): %s
+Auto tries every channel width. The 1523 kHz width needs a sample rate of 2 Msps or more.	Automatisch probeert elke kanaalbreedte. De breedte van 1523 kHz vereist een samplefrequentie van 2 Msps of meer.
+Hop pattern	Sprongpatroon
+Counter	Teller
+Your name on the map (optional)	Uw naam op de kaart (optioneel)
+empty = anonymous	leeg = anoniem
+This is what will be sent: name = %s	Dit wordt verstuurd: naam = %s
+(none, anonymous)	(geen, anoniem)
+Use 2 to 24 characters.	Gebruik 2 tot 24 tekens.
+Use only letters, digits, spaces and _ - . in the name.	Gebruik in de naam alleen letters, cijfers, spaties en _ - .
+The name cannot be a web address or e-mail address.	De naam kan geen webadres of e-mailadres zijn.
+That name is not allowed. Please choose another.	Die naam is niet toegestaan. Kies een andere.
+This name is public. It is shown on every icon you were the last to hear, and people can search for it on the map. Leave it empty to stay anonymous.	Deze naam is openbaar. Hij wordt getoond bij elk icoon dat u als laatste hoorde, en mensen kunnen er op de kaart naar zoeken. Laat hem leeg om anoniem te blijven.
+Use this name	Deze naam gebruiken
+Stay anonymous	Anoniem blijven
+Sending as: %s	Verzenden als: %s
+Your name on the map: anonymous	Uw naam op de kaart: anoniem
+Your name on the map:	Uw naam op de kaart:
+Optional and public: a name shown on the icons you were the last to hear. Empty = anonymous.	Optioneel en openbaar: een naam die wordt getoond bij de iconen die u als laatste hoorde. Leeg = anoniem.
+Share ham contacts on the map	Hamcontacten delen op de kaart
+Decoded FT8, FT4 and WSPR contacts and the QSOs you log: the callsigns, the mode, the band and the time, drawn at the centre of each station's locator square. Off until you choose it.	Gedecodeerde FT8-, FT4- en WSPR-contacten en de QSO's die u logt: de roepnamen, de modus, de band en de tijd, getekend in het midden van het vierkant van elk station. Uit tot u het kiest.
+Ham contacts: use 6-character locators (about 5 x 2.5 km)	Hamcontacten: gebruik locators van 6 tekens (ongeveer 5 x 2,5 km)
+By default a contact is drawn at the centre of its 4-character square (about 110 x 55 km). This draws it at the centre of the 6-character square instead. Your own position is never sent more precisely than your locator.	Standaard wordt een contact getekend in het midden van zijn vierkant van 4 tekens (ongeveer 110 x 55 km). Dit tekent het in plaats daarvan in het midden van het vierkant van 6 tekens. Uw eigen positie wordt nooit preciezer verstuurd dan uw locator.
+When this is on, the amateur radio contacts you decode (FT8, FT4, WSPR) and the QSOs you log are sent to map.on-air.dev for the public map: the callsigns of both stations, the mode, the band and frequency, the time, and where each station is as the centre of its locator square (4 characters, about 110 x 55 km, unless you choose 6). Your own station is drawn at your locator square, never at an exact location. Logbook notes, signal reports, your QRZ or other account details and your receiver location are not sent. Callsigns are public information, but this is your choice: it needs "Send data to map server" to be on as well, repeats are sent once, and you can turn it off at any time in the Server menu.	Als dit aan staat, worden de radioamateurcontacten die u decodeert (FT8, FT4, WSPR) en de QSO's die u logt naar map.on-air.dev gestuurd voor de openbare kaart: de roepnamen van beide stations, de modus, de band en frequentie, de tijd, en waar elk station is als midden van zijn locatorvierkant (4 tekens, ongeveer 110 x 55 km, tenzij u 6 kiest). Uw eigen station wordt getekend op uw locatorvierkant, nooit op een exacte plek. Logboeknotities, signaalrapporten, uw QRZ- of andere accountgegevens en uw ontvangerlocatie worden niet verstuurd. Roepnamen zijn openbare informatie, maar dit is uw keuze: het vereist ook dat "Gegevens naar de kaartserver sturen" aan staat, herhalingen worden één keer verstuurd, en u kunt het op elk moment uitzetten in het Server-menu.
+Share ham contacts	Hamcontacten delen
+When this is on, positions decoded from the signals you receive are sent to map.on-air.dev so they can appear on the public map. Catalogue satellite orbits, your receiver location, drone operator locations, privacy-flagged FLARM aircraft, and the built-in test signal are not sent. Your name is not sent unless you choose to type one under Server > Your name on the map; if you do, it is public, shown on the icons you were the last to hear, and searchable. You can turn this off at any time from Server.	Als dit aan staat, worden posities die uit de signalen die u ontvangt zijn gedecodeerd naar map.on-air.dev gestuurd, zodat ze op de openbare kaart kunnen verschijnen. Catalogus-satellietbanen, uw ontvangerlocatie, locaties van dronebedieners, FLARM-vliegtuigen met privacyvlag en het ingebouwde testsignaal worden niet verstuurd. Uw naam wordt niet verstuurd tenzij u er een typt onder Server > Uw naam op de kaart; als u dat doet, is hij openbaar, getoond bij de iconen die u als laatste hoorde, en doorzoekbaar. U kunt dit op elk moment uitzetten via Server.
+Send positions	Posities versturen
+No, do not ask again	Nee, niet opnieuw vragen
+Connecting to server…	Verbinden met de server…
+Retrying connecting with server	Opnieuw verbinden met de server
+Map sharing paused while transmitting	Kaartdeling gepauzeerd tijdens zenden
+Send data to map server	Gegevens naar de kaartserver sturen
+The map is at map.on-air.dev	De kaart staat op map.on-air.dev
+Send decoded positions to the public map	Gedecodeerde posities naar de openbare kaart sturen
+connecting	verbinden
+retrying	opnieuw proberen
+Point antenna rotator	Antennerotator richten
+From me:	Vanaf mij:
+My location not set - click to set it	Mijn locatie is niet ingesteld - klik om hem in te stellen
+Settings > Location: the position shown on every map, with the distance to what you receive.	Instellingen > Locatie: de positie die op elke kaart wordt getoond, met de afstand tot wat u ontvangt.
+Pointer:	Aanwijzer:
+Remove the plotted aircraft, ground stations and lines from the map (the decoded lists are emptied too).	Verwijder de getekende vliegtuigen, grondstations en lijnen van de kaart (de gedecodeerde lijsten worden ook geleegd).
+Weather picture	Weerbeeld
+The Meteor-M or GOES picture being received, placed on the map from the satellite's orbit	Het Meteor-M- of GOES-beeld dat wordt ontvangen, op de kaart geplaatst vanuit de baan van de satelliet
+opacity %.2f	dekking %.2f
+Export GeoTIFF + KML	GeoTIFF + KML exporteren
+Writes the picture as a GeoTIFF (EPSG:4326), a KML ground overlay and the PNG into <data folder>/weather-overlay	Schrijft het beeld als GeoTIFF (EPSG:4326), een KML-grondoverlay en de PNG naar <datamap>/weather-overlay
+Advanced##wxadv	Geavanceerd##wxadv
+swath km	zwaadbreedte km
+clock shift s	klokverschuiving s
+mirror left/right	links/rechts spiegelen
+longitude E	lengtegraad O
+disk width %	schijfbreedte %
+No sea distress incident. A DSC distress alert, an AIS-SART, MOB or EPIRB-AIS opens one; AIS positions, NAVTEX and ships nearby join it by themselves.	Geen zeenood-incident. Een DSC-noodmelding, een AIS-SART, MOB of EPIRB-AIS opent er een; AIS-posities, NAVTEX en schepen in de buurt voegen zich er vanzelf bij.
+Closed incident	Afgesloten incident
+INCIDENT	INCIDENT
+From you	Vanaf u
+Set the receiver position (Settings) to see distance and bearing.	Stel de positie van de ontvanger in (Instellingen) om afstand en peilrichting te zien.
+No position yet: neither the call nor AIS gave one.	Nog geen positie: noch de oproep noch AIS gaf er een.
+DSC and AIS positions differ by	DSC- en AIS-posities verschillen met
+AIS age	AIS-leeftijd
+Nature	Soort
+DSC calls	DSC-oproepen
+relays	relais
+acknowledged by	bevestigd door
+Device	Apparaat
+Vessels nearby (they can help)	Schepen in de buurt (ze kunnen helpen)
+Vessel	Schip
+Closest approach	Dichtste nadering
+Timeline	Tijdlijn
+about to start	begint zo
+in %d min	over %d min
+in %d h %d min	over %d u %d min
+Each station sends for ten minutes every four hours. Set your position (View > Map) to see the nearest ones and when they send.	Elk station zendt om de vier uur tien minuten. Stel uw positie in (Weergave > Kaart) om de dichtstbijzijnde te zien en wanneer ze zenden.
+No station on this frequency in the list.	Geen station op deze frequentie in de lijst.
+Next from your nearest stations: %s (%c), %s.	Volgende van uw dichtstbijzijnde stations: %s (%c), %s.
+Stations and times come from a community list and may be out of date. Range is usually about 400 nautical miles.	Stations en tijden komen uit een gemeenschapslijst en kunnen verouderd zijn. Het bereik is meestal ongeveer 400 zeemijl.
+No NAVTEX message yet.	Nog geen NAVTEX-bericht.
+Nearest stations###navnear	Dichtstbijzijnde stations###navnear
+A ship list or coast station list as CSV / TXT / TSV (for example from yaddnet.org, saved by you): MMSI, name, call sign, country, and for coast stations latitude and longitude, or a position in degrees and minutes. Delimiter and columns are found automatically; the list is merged into the local table.	Een scheepslijst of kuststationlijst als CSV / TXT / TSV (bijvoorbeeld van yaddnet.org, door u opgeslagen): MMSI, naam, roepnaam, land, en voor kuststations breedte- en lengtegraad, of een positie in graden en minuten. Scheidingsteken en kolommen worden automatisch gevonden; de lijst wordt samengevoegd met de lokale tabel.
+known stations	bekende stations
+No column of 9-digit MMSI numbers was found in this file.	Geen kolom met 9-cijferige MMSI-nummers gevonden in dit bestand.
+tab	tab
+semicolon	puntkomma
+bar	streepje
+spaces	spaties
+comma	komma
+separator	scheidingsteken
+header row found	kopregel gevonden
+no header row	geen kopregel
+stations	stations
+new	nieuw
+updated	bijgewerkt
+with position	met positie
+copy MMSI	MMSI kopiëren
+Listen on %.1f kHz USB##dschf%d	Luister op %.1f kHz USB##dschf%d
+Opens the General receiver in USB on this frequency. The call may name one frequency for each direction.	Opent de algemene ontvanger in USB op deze frequentie. De oproep kan voor elke richting een frequentie noemen.
+save PNG	PNG opslaan
+clear picture##faxclr	beeld wissen##faxclr
+start now##faxnow	nu starten##faxnow
+Starts a picture at the current line, without phasing. Line it up with the phase control.	Start een beeld op de huidige regel, zonder fasering. Lijn het uit met de faseregeling.
+stop##faxstop	stoppen##faxstop
+Ends the picture being drawn.	Beëindigt het beeld dat wordt getekend.
+rotate	draaien
+90 right##faxrr	90 rechts##faxrr
+Turn the picture 90 degrees clockwise (key ]). Applies to the picture on the screen and to the PNGs saved from now on; the setting is remembered.	Draai het beeld 90 graden rechtsom (toets ]). Geldt voor het beeld op het scherm en voor de PNG's die vanaf nu worden opgeslagen; de instelling wordt onthouden.
+90 left##faxrl	90 links##faxrl
+Turn the picture 90 degrees counter-clockwise (key [).	Draai het beeld 90 graden linksom (toets [).
+180##faxr2	180##faxr2
+phase	fase
+Slides the whole picture sideways, wrapping round, like the phase control of other fax programs. Use it when the black bar of the left margin sits in the middle. Shown at once and applied to the PNGs you save.	Schuift het hele beeld zijdelings, met doorloop, zoals de faseregeling van andere faxprogramma's. Gebruik het wanneer de zwarte balk van de linkermarge in het midden staat. Wordt meteen getoond en toegepast op de PNG's die u opslaat.
+auto##faxpha	automatisch##faxpha
+Finds the darkest vertical bar and moves it to the left edge.	Zoekt de donkerste verticale balk en verplaatst die naar de linkerrand.
+reset##faxphr	resetten##faxphr
+Stopped following: you tuned by hand.	Volgen gestopt: u heeft handmatig afgestemd.
+Stopped following: the receiver was stopped.	Volgen gestopt: de ontvanger is gestopt.
+No broadcast listed for this choice.	Geen uitzending vermeld voor deze keuze.
+Next: %s %s at %02d:%02d UTC, in %lld min.	Volgende: %s %s om %02d:%02d UTC, over %lld min.
+Receiving: %s %s.	Ontvangen: %s %s.
+Follow the schedule	Het schema volgen
+Tunes two minutes before each broadcast of the region or station and receives it. Charts are kept by the autosave. A chart under way is never interrupted. Tuning by hand or Stop ends it.	Stemt twee minuten voor elke uitzending van de regio of het station af en ontvangt die. Kaarten worden bewaard door de automatische opslag. Een lopende kaart wordt nooit onderbroken. Handmatig afstemmen of Stoppen beëindigt het.
+Any station	Elk station
+heard only	alleen gehoord
+trails	sporen
+names	namen
+search MMSI, name, country	zoek MMSI, naam, land
+positions kept	bewaarde posities
+ago	geleden
+not heard yet	nog niet gehoord
+distress	nood
+No bookmarks yet. Press the star by the frequency to keep this one.	Nog geen bladwijzers. Druk op de ster bij de frequentie om deze te bewaren.
+Add all (keep both)	Alles toevoegen (beide houden)
+Skip the ones I have	Die ik al heb overslaan
+Replace mine with the file's	De mijne vervangen door die uit het bestand
+Fill in what mine is missing	Aanvullen wat bij mij ontbreekt
+Could not read 	Kon niet lezen 
+Reads OnAir memories (JSON or CSV), SDR++ Frequency Manager, SDR# frequency lists, CHIRP CSV, plain frequency CSV files or 'frequency,name' lines. You see what is new and what you have already before anything is added.	Leest OnAir-geheugens (JSON of CSV), SDR++ Frequency Manager, SDR#-frequentielijsten, CHIRP-CSV, gewone frequentie-CSV-bestanden of regels 'frequentie,naam'. U ziet wat nieuw is en wat u al heeft voordat er iets wordt toegevoegd.
+Export as...	Exporteren als...
+Writes the memories of the lists that are switched on. CHIRP and SDR# files keep repeater offsets, tones and the demodulator; OnAir files keep everything.	Schrijft de geheugens van de lijsten die aan staan. CHIRP- en SDR#-bestanden bewaren repeaterverschuivingen, tonen en de demodulator; OnAir-bestanden bewaren alles.
+lines had no frequency and are left out	regels hadden geen frequentie en worden weggelaten
+Same frequency and mode	Zelfde frequentie en modus
+Tick all	Alles aanvinken
+Untick the ones I have	Die ik al heb uitvinken
+have it	heb ik al
+Added %zu, merged %zu, left out %zu.	Toegevoegd %zu, samengevoegd %zu, weggelaten %zu.
+My lists	Mijn lijsten
+A list is a group of memories. Switched-off lists are hidden from the panel and the quick-tune bar.	Een lijst is een groep geheugens. Uitgeschakelde lijsten zijn verborgen in het paneel en de snelafstembalk.
+That name is taken or empty.	Die naam is al in gebruik of leeg.
+No lists yet: give memories a group, or add a built-in list below.	Nog geen lijsten: geef geheugens een groep, of voeg hieronder een ingebouwde lijst toe.
+Add built-in list...	Ingebouwde lijst toevoegen...
+Nothing in the data for that list and region.	Niets in de gegevens voor die lijst en regio.
+Bookmark stored.	Bladwijzer opgeslagen.
+Bookmark removed.	Bladwijzer verwijderd.
+Listen to this too	Luister ook hiernaar
+Coverage from direct receptions (1 km cells)	Bereik uit directe ontvangsten (cellen van 1 km)
+no direct reception with a position yet	nog geen directe ontvangst met een positie
+cells	cellen
+SNR median / best	SNR mediaan / beste
+Margin	Marge
+Direct messages are readable only with your own node key (Voice keys window). Others show as encrypted for the recipient.	Directe berichten zijn alleen leesbaar met uw eigen node-sleutel (venster Spraaksleutels). Andere worden voor de ontvanger als versleuteld getoond.
+no direct message heard yet	nog geen direct bericht gehoord
+Watch this node	Deze node volgen
+Sample jumps undone to get the CRC right: the radio dropped samples inside this frame. 0 = none.	Samplesprongen ongedaan gemaakt om de CRC goed te krijgen: de radio liet samples vallen binnen dit frame. 0 = geen.
+Topology	Topologie
+Share	Delen
+Per min	Per min
+Node watch (right-click a node in the node table to watch it)	Nodebewaking (klik met de rechtermuisknop op een node in de nodetabel om hem te volgen)
+silent after (h, 0 off)##mw	stil na (u, 0 uit)##mw
+battery below (%, 0 off)##mw	batterij onder (%, 0 uit)##mw
+new node within (km, 0 off)##mw	nieuwe node binnen (km, 0 uit)##mw
+%zu nodes watched. The alerts are the automations Mesh node silent, Mesh node battery low and New mesh node near me (off until you switch them on).	%zu nodes gevolgd. De meldingen zijn de automatiseringen Mesh-node stil, Mesh-node batterij laag en Nieuwe mesh-node bij mij in de buurt (uit tot u ze aanzet).
+LoRaWAN packet forwarder (receive only)	LoRaWAN-pakketdoorgever (alleen ontvangen)
+Forward LoRaWAN uplinks to my network server##lwf	LoRaWAN-uplinks naar mijn netwerkserver doorsturen##lwf
+Semtech UDP packet forwarder: the uplinks OnAir hears go to your own gateway entry on ChirpStack or The Things Network (register a gateway with the EUI below). Downlinks are never transmitted.	Semtech UDP-pakketdoorgever: de uplinks die OnAir hoort gaan naar uw eigen gatewayvermelding op ChirpStack of The Things Network (registreer een gateway met de onderstaande EUI). Downlinks worden nooit verzonden.
+gateway EUI, 16 hex digits	gateway-EUI, 16 hexcijfers
+%llu sent, %llu acknowledged, keep-alive %llu / %llu%s%s	%llu verzonden, %llu bevestigd, keep-alive %llu / %llu%s%s
+queued	in de wachtrij
+sent, waiting for the ACK	verzonden, wachten op de ACK
+delivered	afgeleverd
+no ACK	geen ACK
+Join MeshCore again	Opnieuw deelnemen aan MeshCore
+Join MeshCore	Deelnemen aan MeshCore
+The name in your adverts and in front of your channel messages	De naam in uw advertenties en voor uw kanaalberichten
+key	sleutel
+Your public key (the first byte is your path hash):	Uw publieke sleutel (de eerste byte is uw padhash):
+Arm transmit	Zenden inschakelen
+Nothing goes on the air until this is on. It is off at every start of OnAir.	Er gaat niets de lucht in tot dit aan staat. Het staat bij elke start van OnAir uit.
+with	met
+half duplex: the receiver pauses while it sends	halfduplex: de ontvanger pauzeert tijdens het zenden
+the receiver keeps listening	de ontvanger blijft luisteren
+Airtime, last hour	Zendtijd, afgelopen uur
+Counted by OnAir since it started; the limit is the band's, not OnAir's. Nothing is blocked.	Geteld door OnAir sinds de start; de limiet is die van de band, niet van OnAir. Er wordt niets geblokkeerd.
+over the duty-cycle limit of this band: stop sending	boven de duty-cycle-limiet van deze band: stop met zenden
+Airtime, last hour:	Zendtijd, afgelopen uur:
+ (no duty-cycle limit for this frequency in OnAir's table: check your local rules)	(geen duty-cycle-limiet voor deze frequentie in de tabel van OnAir: controleer uw lokale regels)
+, receiver paused	, ontvanger gepauzeerd
+frames waiting: arm transmit to send them	frames wachten: zenden inschakelen om ze te versturen
+Advanced##mcadv	Geavanceerd##mcadv
+Path hash	Padhash
+Bytes per repeater in the path of the floods you start. 1 is the default; some regions use 2 or 3 (their preset says so)	Bytes per repeater in het pad van de floods die u start. 1 is de standaard; sommige regio's gebruiken 2 of 3 (hun preset zegt dat)
+Repeater mode	Repeaterstand
+repeated	herhaald
+Position in adverts	Positie in advertenties
+Show the private key	Privésleutel tonen
+Anyone with this key can read your messages and send as you. It never leaves this computer unless you copy it.	Wie deze sleutel heeft, kan uw berichten lezen en als u verzenden. Hij verlaat deze computer nooit, tenzij u hem kopieert.
+none yet (Join MeshCore makes one)	nog geen (Deelnemen aan MeshCore maakt er een)
+import: the 64 byte private key in hex	importeren: de 64-byte privésleutel in hex
+imported	geïmporteerd
+Remove the channel	Het kanaal verwijderen
+key (hex or base64; none for #name)	sleutel (hex of base64; leeg voor #naam)
+Add channel	Kanaal toevoegen
+a channel with that name is already there	er is al een kanaal met die naam
+Contacts	Contacten
+none heard yet: a node shows here when its advert is heard	nog niets gehoord: een node verschijnt hier wanneer zijn advertentie is gehoord
+hops	hops
+no route yet: messages flood	nog geen route: berichten flooden
+ hops	hops
+no route: flood	geen route: flood
+ hops, direct	hops, direct
+Reset route	Route resetten
+Remove contact	Contact verwijderen
+attempt(s)	poging(en)
+no messages on this channel yet	nog geen berichten in dit kanaal
+no messages with this contact yet	nog geen berichten met dit contact
+type a message, Enter sends	typ een bericht, Enter verstuurt
+Join MeshCore first: it makes your identity	Neem eerst deel aan MeshCore: dat maakt uw identiteit
+Send advert	Advertentie versturen
+Tell the mesh who you are (flood: repeaters pass it on). Others add you to their contacts from it	Laat het mesh weten wie u bent (flood: repeaters geven het door). Anderen voegen u daaruit aan hun contacten toe
+Advert to neighbours	Advertentie naar buren
+A zero-hop advert: only the nodes that hear you directly	Een advertentie zonder hops: alleen de nodes die u direct horen
+Pass reports##metpass	Passagerapporten##metpass
+No passes yet. A pass is written when frames stop for a minute.	Nog geen passages. Een passage wordt geschreven wanneer de frames een minuut stoppen.
+Gaps	Gaten
+Against similar passes	Tegen vergelijkbare passages
+As received	Zoals ontvangen
+Contrast stretch	Contrastrekking
+Thermal colours	Thermische kleuren
+Stretch + brighten	Rekken + helderder
+Calls followed from this capture	Oproepen gevolgd uit deze opname
+Caller	Beller
+Slot	Slot
+Input %.0f Hz, centre %.4f MHz. Traffic channels inside the capture are followed as FM; nothing encrypted is decoded.	Invoer %.0f Hz, midden %.4f MHz. Verkeerskanalen binnen de opname worden als FM gevolgd; niets versleutelds wordt gedecodeerd.
+Waterfall and detector resolution. A larger FFT separates the echo from the beacon line more finely and shows fainter pings, a smaller one follows short pings in time more closely. Restarts the detector.	Resolutie van de waterval en de detector. Een grotere FFT scheidt de echo van de bakenlijn fijner en toont zwakkere pings; een kleinere volgt korte pings nauwkeuriger in de tijd. Start de detector opnieuw.
+Analysis bandwidth around the centre. A narrower one lowers the noise, a wider one finds the beacon further from the centre. Restarts the detector.	Analysebandbreedte rond het midden. Een smallere verlaagt de ruis, een bredere vindt het baken verder van het midden. Start de detector opnieuw.
+Satellites seen in the GRAVES radar's reflection: lines that last longer than a meteor and sweep in Doppler, named from the bistatic Doppler curve of every satellite with known elements (Dijon to your location).	Satellieten gezien in de reflectie van de GRAVES-radar: lijnen die langer duren dan een meteoor en in Doppler bewegen, genoemd naar de bistatische Doppler-curve van elke satelliet met bekende elementen (Dijon tot uw locatie).
+echoes	echo's
+named	benoemd
+No orbital elements yet: open View > Passes once to download them.	Nog geen baanelementen: open één keer Weergave > Passages om ze te downloaden.
+or a neighbour	of een buur
+NavIC L5, 1176.45 MHz. Needs an L5 antenna, and the satellites are receivable around India only. Checked on simulated signals only.	NavIC L5, 1176,45 MHz. Vereist een L5-antenne, en de satellieten zijn alleen rond India te ontvangen. Alleen gecontroleerd op gesimuleerde signalen.
+Subframes	Subframes
+Time of week	Tijd van de week
+Week	Week
+Import stations...	Stations importeren...
+A CSV with one station per line: ident, frequency in kHz, latitude, longitude, name. A heard beacon matches a station with the same ident and a frequency within 1 kHz.	Een CSV met één station per regel: ident, frequentie in kHz, breedtegraad, lengtegraad, naam. Een gehoord baken komt overeen met een station met dezelfde ident en een frequentie binnen 1 kHz.
+Could not read that file	Kon dat bestand niet lezen
+Lines skipped	Overgeslagen regels
+Beacons in the band	Bakens in de band
+Ident	Ident
+Tune to 13.56 MHz and start the receiver. NFC only carries a few centimetres: hold a loop antenna within a few cm of the reader.	Stem af op 13,56 MHz en start de ontvanger. NFC reikt maar enkele centimeters: houd een lusantenne op een paar cm van de lezer.
+No frames yet. NFC only carries a few centimetres: hold a loop antenna within a few cm of the reader, with the card on the reader.	Nog geen frames. NFC reikt maar enkele centimeters: houd een lusantenne op een paar cm van de lezer, met de kaart op de lezer.
+Needs a 2.4 GHz SDR	Vereist een 2,4 GHz-SDR
+Radios that reach 2.4 GHz and work here: HackRF One / Pro, PlutoSDR (with the extended frequency range), bladeRF, LimeSDR, USRP B200 / B210 / B205mini. Not possible: RTL-SDR (up to 1.7 GHz), Airspy R2 / Mini, SDRplay RSP1A / RSPduo / RSPdx and sound cards.	Radio's die 2,4 GHz bereiken en hier werken: HackRF One / Pro, PlutoSDR (met het uitgebreide frequentiebereik), bladeRF, LimeSDR, USRP B200 / B210 / B205mini. Niet mogelijk: RTL-SDR (tot 1,7 GHz), Airspy R2 / Mini, SDRplay RSP1A / RSPduo / RSPdx en geluidskaarten.
+Tune to a channel: 2400 + N MHz (N = 0..125). 250 kbit/s, 1 and 2 Mbit/s are tried together.	Stem af op een kanaal: 2400 + N MHz (N = 0..125). 250 kbit/s, 1 en 2 Mbit/s worden samen geprobeerd.
+Enhanced ShockBurst frames of nRF24L01(+) chips (wireless mice and keyboards, sensors, toys, RC links). The address is not on the air as such: it is found by trying 3 to 5 byte addresses and accepting a frame whose CRC is valid. A frame with a CRC-8 (less certain than a CRC-16 one) is shown once it is seen three times. Frames of other 2.4 GHz systems (Bluetooth LE, Wi-Fi, Zigbee) are not ESB and give no frame.	Enhanced ShockBurst-frames van nRF24L01(+)-chips (draadloze muizen en toetsenborden, sensoren, speelgoed, RC-verbindingen). Het adres staat als zodanig niet in de lucht: het wordt gevonden door 3 tot 5 byte-adressen te proberen en een frame te accepteren waarvan de CRC klopt. Een frame met een CRC-8 (minder zeker dan een CRC-16) wordt getoond zodra het drie keer is gezien. Frames van andere 2,4 GHz-systemen (Bluetooth LE, Wi-Fi, Zigbee) zijn geen ESB en leveren geen frame op.
+ESP32 radio...	ESP32-radio...
+Use an ESP32 board with an nRF24L01+ module on USB instead of an SDR: receive and send nRF24 packets, Bluetooth LE and WiFi networks	Gebruik een ESP32-bord met een nRF24L01+-module via USB in plaats van een SDR: nRF24-pakketten, Bluetooth LE- en WiFi-netwerken ontvangen en verzenden
+no addresses yet	nog geen adressen
+by rate	op snelheid
+without a frame	zonder frame
+no data	geen gegevens
+OpenSky identifier: the channel is measured, nothing is decoded	OpenSky-identificatie: het kanaal wordt gemeten, er wordt niets gedecodeerd
+OpenSky's air interface is not public and its traffic is encrypted.	De luchtinterface van OpenSky is niet openbaar en het verkeer is versleuteld.
+analysing (about 1.5 s of signal)	analyseren (ongeveer 1,5 s signaal)
+Frequency levels	Frequentieniveaus
+Level spread	Niveauspreiding
+Occupied width (90 %)	Bezette breedte (90 %)
+Burst period	Burstperiode
+carrier on	draaggolf aan
+Continuous carrier	Continue draaggolf
+Patches	Patches
+none heard	niets gehoord
+Supergroup	Supergroep
+Units on this site	Eenheden op deze site
+Talkgroups	Talkgroups
+Follow	Volgen
+Where your antenna is (decimal degrees, degrees minutes seconds, or a Maidenhead locator). It gives the distance and bearing of every aircraft. The same setting as the ADS-B screen's.	Waar uw antenne staat (decimale graden, graden minuten seconden, of een Maidenhead-locator). Hiermee krijgt elk vliegtuig afstand en peilrichting. Dezelfde instelling als in het ADS-B-scherm.
+ICAO	ICAO
+Type code	Typecode
+P3i proximity	P3i-nabijheid
+Alerts once when an aircraft enters the distance and altitude band around the receiver position. Off by default.	Meldt één keer wanneer een vliegtuig de afstand- en hoogteband rond de ontvangerpositie binnenkomt. Standaard uit.
+energy on 869.525 MHz, no decodable packet yet	energie op 869,525 MHz, nog geen decodeerbaar pakket
+listening on 869.525 MHz (tune it, at least 400 ksps)	luistert op 869,525 MHz (stem af, minimaal 400 ksps)
+Receive only. PilotAware P3i: 2-FSK 38.4 kbit/s on 869.525 MHz. Positions are what the aircraft broadcast openly. The aircraft type is shown as the raw code (its numbering is not public); no climb rate is sent.	Alleen ontvangen. PilotAware P3i: 2-FSK 38,4 kbit/s op 869,525 MHz. Posities zijn wat de vliegtuigen openlijk uitzenden. Het vliegtuigtype wordt als ruwe code getoond (de nummering is niet openbaar); er wordt geen klimsnelheid verstuurd.
+simulated aircraft around the receiver position, four made-up devices	gesimuleerde vliegtuigen rond de ontvangerpositie, vier verzonnen apparaten
+reports, the last 24 h	rapporten, de laatste 24 u
+This station has not sent that value.	Dit station heeft die waarde niet verstuurd.
+No weather station heard yet. APRS weather stations (the blue-green ones on the map) appear here with their temperature, wind, rain, humidity and pressure.	Nog geen weerstation gehoord. APRS-weerstations (de blauwgroene op de kaart) verschijnen hier met hun temperatuur, wind, regen, luchtvochtigheid en luchtdruk.
+Wind km/h	Wind km/u
+Gust	Windstoot
+Rain 1 h / 24 h / today mm	Regen 1 u / 24 u / vandaag mm
+Humidity %	Luchtvochtigheid %
+Pressure hPa	Luchtdruk hPa
+My callsign	Mijn roepnaam
+Messages to this callsign are marked "to you". Without an SSID every SSID of it counts. Empty: the APRS-IS login callsign (Feeds). Switch on the "APRS message to me" automation for a notification.	Berichten aan deze roepnaam worden gemarkeerd als "aan u". Zonder SSID telt elke SSID mee. Leeg: de inlogroepnaam van APRS-IS (Feeds). Zet de automatisering "APRS-bericht aan mij" aan voor een melding.
+Bulletins	Bulletins
+No bulletin heard yet. Bulletins (BLN0-9), announcements (BLNA-Z), group bulletins and weather service bulletins (NWS, SKY, CWA, BOM) are listed here.	Nog geen bulletin gehoord. Bulletins (BLN0-9), aankondigingen (BLNA-Z), groepsbulletins en weerdienstbulletins (NWS, SKY, CWA, BOM) worden hier getoond.
+copies	kopieën
+Only mine	Alleen de mijne
+Only the conversations with your callsign.	Alleen de gesprekken met uw roepnaam.
+No APRS message heard yet. Messages between stations appear here as conversations, with their acknowledgements.	Nog geen APRS-bericht gehoord. Berichten tussen stations verschijnen hier als gesprekken, met hun bevestigingen.
+new to you	nieuw voor u
+rejected	afgewezen
+no ack heard	geen ack gehoord
+No digipeater heard yet. Frames show them in their path once they repeat a packet.	Nog geen digipeater gehoord. Frames tonen ze in hun pad zodra ze een pakket herhalen.
+Digipeater	Digipeater
+Repeats	Herhalingen
+IGate	IGate
+looping	lussen
+silent	stil
+11 m / CB band	11 m / CB-band
+Packet on the 11 m / CB band: 27.235 MHz, FM. CB rules differ by country; check yours.	Pakket op de 11 m / CB-band: 27,235 MHz, FM. De CB-regels verschillen per land; controleer de uwe.
+How many frames (200) and stations (300) are kept before the oldest leave. Larger lists suit a full day of monitoring; they use more memory.	Hoeveel frames (200) en stations (300) er worden bewaard voordat de oudste verdwijnen. Grotere lijsten passen bij een volle dag monitoren; ze gebruiken meer geheugen.
+Emphasis	Accent
+1200 baud tone balance. Auto (best for most): the receiver tries several mark / space weights at once and covers +-6 dB. De-emphasis: for stations sending through a microphone input (pre-emphasised; the 2200 Hz tone louder). Pre-emphasis: for a sound card on a radio's speaker output (de-emphasised; the 1200 Hz tone louder).	Toonbalans 1200 baud. Automatisch (het beste voor de meeste): de ontvanger probeert meerdere mark- / space-gewichten tegelijk en dekt +-6 dB. De-emphasis: voor stations die via een microfooningang zenden (met pre-emphasis; de 2200 Hz-toon luider). Pre-emphasis: voor een geluidskaart op de luidsprekeruitgang van een radio (met de-emphasis; de 1200 Hz-toon luider).
+Fix bits	Bits herstellen
+A frame that fails its check is tried again with one wrong bit (or two in a row) corrected. More frames from weak stations; a repaired frame is marked [1 bit fixed]. Off by default: a few repaired frames could be wrong.	Een frame dat de controle niet haalt, wordt opnieuw geprobeerd met één verkeerd bit (of twee achter elkaar) gecorrigeerd. Meer frames van zwakke stations; een hersteld frame wordt gemarkeerd als [1 bit hersteld]. Standaard uit: enkele herstelde frames kunnen fout zijn.
+Vote	Stemming
+Several demodulators run side by side. When none of them gets a frame right, their copies are voted bit by bit and the few bits they disagree on are tried until the check fits. More frames at the edge of reception; frames made this way are marked [repaired by vote]. On by default.	Meerdere demodulators draaien naast elkaar. Als geen van hen een frame goed krijgt, worden hun kopieën bit voor bit gestemd en worden de weinige bits waarover ze het oneens zijn geprobeerd tot de controle klopt. Meer frames aan de rand van de ontvangst; frames die zo zijn gemaakt, worden gemarkeerd als [hersteld door stemming]. Standaard aan.
+FM audio	FM-audio
+Radio IQ	Radio-IQ
+Radio IQ: an SDR (or a sound card carrying IQ). FM audio: a sound card on a radio's discriminator (9600 baud too) or speaker output (1200 baud), with the sound card chosen as the radio.	Radio-IQ: een SDR (of een geluidskaart die IQ draagt). FM-audio: een geluidskaart op de discriminator van een radio (ook 9600 baud) of de luidsprekeruitgang (1200 baud), met de geluidskaart gekozen als radio.
+Channel busy %.0f %% of the last 10 minutes by %d stations	Kanaal bezet %.0f %% van de afgelopen 10 minuten door %d stations
+Median gap s	Mediane tussentijd s
+Shortest s	Kortste s
+Airtime %	Zendtijd %
+Same text	Dezelfde tekst
+beacons fast	bakens snel
+big share	groot aandeel
+same text again and again	steeds dezelfde tekst
+Winlink	Winlink
+Channel use	Kanaalgebruik
+Digipeaters	Digipeaters
+bundled	meegeleverd
+user-installed	door de gebruiker geïnstalleerd
+outdated	verouderd
+download pack	pakket downloaden
+Fetching 	Ophalen 
+Everything is up to date.	Alles is up-to-date.
+Updates available.	Updates beschikbaar.
+Installed update: 	Geïnstalleerde update: 
+No .tsv, .csv, .txt or .json file in that folder.	Geen .tsv-, .csv-, .txt- of .json-bestand in die map.
+Cannot read that file (or it is larger than 64 MB).	Kan dat bestand niet lezen (of het is groter dan 64 MB).
+Import into: %s	Importeren naar: %s
+%zu record(s), %zu error(s), %zu warning(s)	%zu record(s), %zu fout(en), %zu waarschuwing(en)
+... %zu more	... %zu meer
+line 	regel 
+Imported: 	Geïmporteerd: 
+A file with errors is never imported. Fix the lines above and try again.	Een bestand met fouten wordt nooit geïmporteerd. Corrigeer de regels hierboven en probeer opnieuw.
+Dataset	Dataset
+Version	Versie
+Status / updated	Status / bijgewerkt
+Actions	Acties
+Credit	Naamsvermelding
+View > Data packs	Weergave > Datapakketten
+Folder...	Map...
+Really reset	Echt resetten
+Back to the bundled data: 	Terug naar de meegeleverde gegevens: 
+Reset to bundled	Resetten naar meegeleverd
+Updates (off by default)	Updates (standaard uit)
+OnAir never fetches datasets by itself. With this switched on, the buttons below fetch a small manifest (manifest.json) from the sources you list, and only from them. Each file is checked against the sha256 and size in the manifest before it is installed. The data you imported yourself is never replaced without your click.	OnAir haalt datasets nooit zelf op. Als dit aan staat, halen de knoppen hieronder een klein manifest (manifest.json) op uit de bronnen die u opgeeft, en alleen daaruit. Elk bestand wordt vóór de installatie gecontroleerd op de sha256 en grootte in het manifest. Gegevens die u zelf hebt geïmporteerd, worden nooit vervangen zonder uw klik.
+Allow update checks (my click only)	Updatecontroles toestaan (alleen op mijn klik)
+Offline mode	Offlinemodus
+No network access from this window while on	Geen netwerktoegang vanuit dit venster terwijl aan
+Sources (a manifest is read from <source>/manifest.json):	Bronnen (een manifest wordt gelezen uit <bron>/manifest.json):
+Add source	Bron toevoegen
+A source is https://host[/path], with no user name, query or spaces.	Een bron is https://host[/pad], zonder gebruikersnaam, query of spaties.
+Check for updates	Controleren op updates
+switch on 'Allow update checks' first	zet eerst 'Updatecontroles toestaan' aan
+offline mode is on	offlinemodus staat aan
+Install	Installeren
+Ignored (address outside your sources):	Genegeerd (adres buiten uw bronnen):
+Manifest format (JSON): {"format":"onair-datasets-1","entries":[{"id","version","url","sha256","licence","size"}]}	Manifestformaat (JSON): {"format":"onair-datasets-1","entries":[{"id","version","url","sha256","licence","size"}]}
+The reference data OnAir uses. Your own file layered over a dataset wins over the bundled one (by key for lists), and Reset to bundled removes it again. Map tiles, satellite elements and station lists that you download are in View > Data packs.	De referentiegegevens die OnAir gebruikt. Uw eigen bestand bovenop een dataset gaat voor op het meegeleverde (per sleutel bij lijsten), en Resetten naar meegeleverd verwijdert het weer. Kaarttegels, satellietelementen en stationslijsten die u downloadt staan in Weergave > Datapakketten.
+Credits and licences of every dataset: Help > Credits (THIRD_PARTY.md). Data you import stays on your computer.	Naamsvermeldingen en licenties van elke dataset: Help > Credits (THIRD_PARTY.md). Gegevens die u importeert, blijven op uw computer.
+Datasets	Datasets
+Huffman table loaded	Huffman-tabel geladen
+Experimental	Experimenteel
+PACTOR-I is decoded from its public description only; no real recording was available. PACTOR-II, -III and -IV have their own modes (physical layer only: their coding is proprietary and not decoded).	PACTOR-I wordt alleen uit de openbare beschrijving gedecodeerd; er was geen echte opname beschikbaar. PACTOR-II, -III en -IV hebben hun eigen modi (alleen de fysieke laag: hun codering is eigendom en wordt niet gedecodeerd).
+PACTOR has no calling frequency: these buttons only jump to the digital part of each band.	PACTOR heeft geen roepfrequentie: deze knoppen springen alleen naar het digitale deel van elke band.
+CRC failed (kept for memory ARQ)	CRC mislukt (bewaard voor geheugen-ARQ)
+unproto / FEC repeat  	unproto / FEC-herhaling  
+repeat  	herhaling  
+memory ARQ  	geheugen-ARQ  
+break-in  	doorbreken  
+QRT  	QRT  
+Side	Kant
+no packets yet	nog geen pakketten
+Huffman table incomplete: unknown codes show as ~. Put the table of the public ARRL PACTOR page (Annex, section 9) in a file and load it:	Huffman-tabel onvolledig: onbekende codes worden als ~ getoond. Zet de tabel van de openbare ARRL PACTOR-pagina (Bijlage, sectie 9) in een bestand en laad dat:
+Load table##pac	Tabel laden##pac
+could not read the table	kon de tabel niet lezen
+Seen as	Gezien als
+speed level	snelheidsniveau
+Detected from the signal only. The data cannot be decoded: PACTOR-II, -III and -IV are proprietary (SCS) and their coding is not public. The PACTOR-II / -III / -IV modes show the symbols.	Alleen uit het signaal gedetecteerd. De data kan niet worden gedecodeerd: PACTOR-II, -III en -IV zijn eigendom (SCS) en hun codering is niet openbaar. De modi PACTOR-II / -III / -IV tonen de symbolen.
+tone pair	toonpaar
+control signals	regelsignalen
+repeats	herhalingen
+memory ARQ saves	geheugen-ARQ-besparingen
+changeovers	omschakelingen
+connect packets	verbindingspakketten
+Physical layer only	Alleen fysieke laag
+The channel coding of PACTOR-II, -III and -IV is proprietary (SCS) and not published. This mode finds the carriers, the symbol clock and the repeating frame structure and shows the symbols; it does not produce text.	De kanaalcodering van PACTOR-II, -III en -IV is eigendom (SCS) en niet gepubliceerd. Deze modus vindt de draaggolven, de symboolklok en de herhalende frame-structuur en toont de symbolen; hij levert geen tekst.
+The signal on the channel looks like	Het signaal op het kanaal lijkt op
+occupies about	beslaat ongeveer
+clock line	kloklijn
+constellation	constellatie
+estimate, no equaliser	schatting, geen equalizer
+analysis	analyse
+frame repeats	frameherhalingen
+constant part	vast deel
+none found yet	nog niets gevonden
+Newest symbols: timing recovered and power normalised, no equaliser yet	Nieuwste symbolen: timing hersteld en vermogen genormaliseerd, nog geen equalizer
+The newest phase steps of the first carriers (one digit per symbol, 0 to 3 = steps of 90 degrees in D-QPSK):	De nieuwste fasestappen van de eerste draaggolven (één cijfer per symbool, 0 tot 3 = stappen van 90 graden in D-QPSK):
+analyses	analyses
+with a signal	met een signaal
+Show only pages whose address, name or text contains this.	Toon alleen pagina's waarvan het adres, de naam of de tekst dit bevat.
+POCSAG + FLEX (both)	POCSAG + FLEX (beide)
+Decode POCSAG and FLEX at the same time on this channel, whichever mode entry is selected. They share one demodulator; only the channel you are tuned to is heard, so use it when a network or neighbouring channels carry both.	Decodeer POCSAG en FLEX tegelijk op dit kanaal, ongeacht welke modusvermelding is gekozen. Ze delen één demodulator; alleen het kanaal waarop u bent afgestemd wordt gehoord, dus gebruik dit wanneer een netwerk of buurkanalen beide dragen.
+POCSAG is the ITU-R M.584 / CCIR Radiopaging Code No. 1 (RPC1): the same signal, so CCIR paging on the pager bands is decoded here at 512, 1200 and 2400 baud. The CCIR 5-tone selective calls are in the Tones mode.	POCSAG is de ITU-R M.584 / CCIR Radiopaging Code No. 1 (RPC1): hetzelfde signaal, dus CCIR-pagers op de pagerbanden worden hier gedecodeerd op 512, 1200 en 2400 baud. De CCIR 5-toon selectieve oproepen staan in de modus Tonen.
+Selective call tones (CCIR / ZVEI / EEA / EIA / DZVEI...)	Selectieve oproeptonen (CCIR / ZVEI / EEA / EIA / DZVEI...)
+Also decode five-tone sequential calls (CCIR, ZVEI1/2, EEA, EIA, DZVEI) on the same channel audio, alongside POCSAG and FLEX. They appear in the table with the standard in the Protocol column and the digits as the message.	Decodeer ook vijftoon-opeenvolgende oproepen (CCIR, ZVEI1/2, EEA, EIA, DZVEI) op dezelfde kanaalaudio, naast POCSAG en FLEX. Ze verschijnen in de tabel met de standaard in de kolom Protocol en de cijfers als bericht.
+Hide automatic pages	Automatische pagina's verbergen
+Hides the capcodes that send the same text at a steady pace (test and keep-alive pages), as found in View > Insights > Pagers.	Verbergt de capcodes die in een vast tempo dezelfde tekst sturen (test- en keep-alive-pagina's), zoals gevonden in Weergave > Inzichten > Pagers.
+Combine repeats	Herhalingen combineren
+Networks send a page more than once. When a copy has code words the error correction cannot repair, the same words from an earlier copy of the same page are used, so the message comes out complete. Pages made this way are marked.	Netwerken sturen een pagina vaker dan één keer. Wanneer een kopie codewoorden heeft die de foutcorrectie niet kan herstellen, worden dezelfde woorden uit een eerdere kopie van dezelfde pagina gebruikt, zodat het bericht compleet wordt. Pagina's die zo zijn gemaakt, worden gemarkeerd.
+Repair text	Tekst herstellen
+When a code word is lost, the missing characters are filled in from words this address sent before, but only when one reading clearly beats the others. Guessed characters are shown in colour and listed in the tooltip; characters that cannot be guessed stay as ?.	Wanneer een codewoord verloren gaat, worden de ontbrekende tekens ingevuld uit woorden die dit adres eerder stuurde, maar alleen wanneer één lezing duidelijk de andere overtreft. Geraden tekens worden in kleur getoond en staan in de infotekst; tekens die niet te raden zijn blijven ?.
+Read positions and fields	Posities en velden lezen
+Finds coordinates (decimal, degrees and minutes, UTM, MGRS) and place names from pager_places.csv (name,lat,lon per line) in the data folder, names the parts each address always sends, and groups pages of several addresses about one event. All of it stays on this computer.	Zoekt coördinaten (decimaal, graden en minuten, UTM, MGRS) en plaatsnamen uit pager_places.csv (naam,breedte,lengte per regel) in de datamap, benoemt de delen die elk adres altijd stuurt, en groepeert pagina's van meerdere adressen over één gebeurtenis. Dit alles blijft op deze computer.
+Include medical pages	Medische pagina's meenemen
+Off by default for privacy: pages that look medical are not analysed, grouped or learned from.	Standaard uit voor de privacy: pagina's die medisch lijken worden niet geanalyseerd, gegroepeerd of geleerd.
+Name this address	Dit adres een naam geven
+Ignore this address	Dit adres negeren
+Right-click to ignore this address.	Klik met de rechtermuisknop om dit adres te negeren.
+Right-click to choose how pages to this address are read, or to ignore it.	Klik met de rechtermuisknop om te kiezen hoe pagina's naar dit adres worden gelezen, of om het te negeren.
+Repaired from %d copies of this page: code words lost in this copy were taken from an earlier one.	Hersteld uit %d kopieën van deze pagina: codewoorden die in deze kopie verloren waren, zijn uit een eerdere genomen.
+%zu ignored pages hidden	%zu genegeerde pagina's verborgen
+Show ignored	Genegeerde tonen
+Ignored pages are shown	Genegeerde pagina's worden getoond
+Hide ignored	Genegeerde verbergen
+Ignore list	Negeerlijst
+Capcodes (RICs) whose pages are hidden from Messages, separated by spaces or commas; a range like 2000-2099. Works for POCSAG and FLEX. The pages are still received.	Capcodes (RIC's) waarvan de pagina's uit Berichten worden verborgen, gescheiden door spaties of komma's; een bereik zoals 2000-2099. Werkt voor POCSAG en FLEX. De pagina's worden nog steeds ontvangen.
+Import names...	Namen importeren...
+Could not read the file	Kon het bestand niet lezen
+added	toegevoegd
+replaced	vervangen
+Load capcode names from a CSV file: columns capcode (or a range like 1000-1099), name, category, protocol (POCSAG, FLEX or empty for both). Semicolon or tab separated files work too. Names with the same capcode and protocol are replaced, the rest stay.	Laad capcodenamen uit een CSV-bestand: kolommen capcode (of een bereik zoals 1000-1099), naam, categorie, protocol (POCSAG, FLEX of leeg voor beide). Bestanden met puntkomma's of tabs werken ook. Namen met dezelfde capcode en protocol worden vervangen, de rest blijft.
+Export names...	Namen exporteren...
+Could not write the file	Kon het bestand niet schrijven
+Save the capcode names as a CSV file (opens in a spreadsheet).	Sla de capcodenamen op als CSV-bestand (opent in een spreadsheet).
+Clear names	Namen wissen
+Find pagers	Pagers zoeken
+No known pager frequencies for your region.	Geen bekende pagerfrequenties voor uw regio.
+Listens 20 s on each known pager frequency of your region and stops where a page is decoded.	Luistert 20 s op elke bekende pagerfrequentie van uw regio en stopt waar een pagina wordt gedecodeerd.
+Stop finding	Zoeken stoppen
+Found pages here.	Hier gevonden pagina's.
+No pages heard on the known frequencies.	Geen pagina's gehoord op de bekende frequenties.
+Listening on %.4f MHz (%d of %d).	Luisteren op %.4f MHz (%d van %d).
+Nothing heard yet. Your radio is wide enough to decode every pager carrier in its band at once.	Nog niets gehoord. Uw radio is breed genoeg om elke pagerdraaggolf in zijn band tegelijk te decoderen.
+Turn on Whole span	Zet Hele spanne aan
+No thanks##pgwide	Nee, bedankt##pgwide
+Scan the span for pagers	Het bereik scannen op pagers
+Looks at every 25 kHz channel of the capture for a minute and a half and lists those that send POCSAG or FLEX with their speed and page count. Click a row to tune to it.	Kijkt anderhalve minuut naar elk kanaal van 25 kHz in de opname en noemt de kanalen die POCSAG of FLEX verzenden, met hun snelheid en aantal pagina's. Klik op een rij om erop af te stemmen.
+Scan again##pgscan	Opnieuw scannen##pgscan
+Stop scanning##pgscan	Scannen stoppen##pgscan
+Scan finished (%.0f s of signal).	Scan klaar (%.0f s signaal).
+Scanning the span: %.0f s of signal. Pages come in bursts, so give it a minute.	Het bereik wordt gescand: %.0f s signaal. Pagina's komen in bursts, dus geef het even de tijd.
+Frequency MHz	Frequentie MHz
+Pages	Pagina's
+no pages yet	nog geen pagina's
+least attenuation: this radio sets its own level	minste demping: deze radio stelt zijn eigen niveau in
+can be damaged by strong signals	kan beschadigd raken door sterke signalen
+The amp can fry itself on strong signals while it is on. Leave it off unless the antenna is weak and nothing strong is near.	De versterker kan zichzelf stukbranden bij sterke signalen terwijl hij aan staat. Laat hem uit tenzij de antenne zwak is en er niets sterks in de buurt is.
+IP datagrams	IP-datagrammen
+%llu IP packets received	%llu IP-pakketten ontvangen
+Write them to a pcap file	Naar een pcap-bestand schrijven
+Every IP packet (DVB-H MPE, DVB-C2 GSE) goes to broadcast_ip.pcap in the data folder (libpcap, link type RAW). Open it in Wireshark. Switching it on again starts a new file.	Elk IP-pakket (DVB-H MPE, DVB-C2 GSE) gaat naar broadcast_ip.pcap in de datamap (libpcap, linktype RAW). Open het in Wireshark. Opnieuw aanzetten start een nieuw bestand.
+Advanced: forward over UDP	Geavanceerd: doorsturen via UDP
+port	poort
+whole IP packets (not just the UDP payload)	hele IP-pakketten (niet alleen de UDP-payload)
+Off: the payload of each UDP datagram goes to the address, so a player can open udp://@:port (port 0 keeps each datagram's own port). On: every IP packet is sent whole, for an analyser.	Uit: de payload van elk UDP-datagram gaat naar het adres, zodat een speler udp://@:poort kan openen (poort 0 behoudt de eigen poort van elk datagram). Aan: elk IP-pakket wordt helemaal verstuurd, voor een analysator.
+forward	doorsturen
+pcap: %llu packets, %.1f MB in %s	pcap: %llu pakketten, %.1f MB in %s
+UDP: %llu datagrams to %s:%d, %llu not UDP, %llu send errors	UDP: %llu datagrammen naar %s:%d, %llu geen UDP, %llu verzendfouten
+the L1 signalling part 2 has not been decoded yet	de L1-signalering deel 2 is nog niet gedecodeerd
+data slice %d PLP %d: %s %s, payload %s	datasleuf %d PLP %d: %s %s, payload %s
+density	dichtheid
+clusters	clusters
+no errors	geen fouten
+Satellite by its own network table:	Satelliet via de eigen netwerktabel:
+transponders	transponders
+guide of other transport streams (EIT other)	gids van andere transportstreams (EIT other)
+voice noise remover	spraakruisonderdrukking
+Voice noise remover (neural)	Spraakruisonderdrukking (neuraal)
+Removes steady background noise from speech with a small neural network (RNNoise). For voice only: it treats music and data tones as noise. Adds about 20 ms of delay.	Verwijdert constante achtergrondruis uit spraak met een klein neuraal netwerk (RNNoise). Alleen voor spraak: muziek- en datatonen worden als ruis gezien. Voegt ongeveer 20 ms vertraging toe.
+Removes steady background noise from speech with a small neural network (RNNoise). For voice only: it treats music and data tones as noise, so leave it off for those. Adds about 20 ms of delay.	Verwijdert constante achtergrondruis uit spraak met een klein neuraal netwerk (RNNoise). Alleen voor spraak: muziek- en datatonen worden als ruis gezien, dus laat hem voor die uit. Voegt ongeveer 20 ms vertraging toe.
+Type the exact frequency in Hz (20 to 20000).	Typ de exacte frequentie in Hz (20 tot 20000).
+Remove CTCSS/DCS tone	CTCSS/DCS-toon verwijderen
+Cuts the sub-audible tone (CTCSS 67 to 254 Hz, DCS) that two-way radios send under the voice, with a steep 300 Hz high-pass like the radios use. Leave it off for music.	Snijdt de subhoorbare toon (CTCSS 67 tot 254 Hz, DCS) weg die portofoons onder de spraak sturen, met een steil hoogdoorlaatfilter van 300 Hz zoals de radio's gebruiken. Laat hem uit voor muziek.
+%.0f Hz  (click: put the notch here)	%.0f Hz  (klik: zet de notch hier)
+Stop recording	Opnemen stoppen
+Record audio (WAV)	Audio opnemen (WAV)
+only while the squelch is open	alleen terwijl de squelch open is
+Nothing is written to the recording while the squelch holds the sound off.	Er wordt niets in de opname geschreven terwijl de squelch het geluid uithoudt.
+Swap L/R	L/R omwisselen
+Left only	Alleen links
+Right only	Alleen rechts
+Fast	Snel
+Slow	Langzaam
+SNR (noise)	SNR (ruis)
+DCS code	DCS-code
+Flat	Vlak
+Voice	Spraak
+Music	Muziek
+Audio: squelch, filters, EQ, notch, AGC, output ...  (Alt+Up / Alt+Down: volume, Alt+M: mute)	Audio: squelch, filters, EQ, notch, AGC, uitgang ...  (Alt+Omhoog / Alt+Omlaag: volume, Alt+M: dempen)
+settings are kept for this mode	instellingen worden bewaard voor deze modus
+Audio control on	Audiobesturing aan
+Switches the whole chain below. Off: the sound is exactly as the mode makes it.	Schakelt de hele keten hieronder. Uit: het geluid is precies zoals de modus het maakt.
+opens at %.0f dBFS	opent bij %.0f dBFS
+opens at %.0f dB over the noise	opent bij %.0f dB boven de ruis
+closes %.0f dB lower (hysteresis)	sluit %.0f dB lager (hysterese)
+opens only while this sub-audible tone is present (about 0.2 s)	opent alleen terwijl deze subhoorbare toon aanwezig is (ongeveer 0,2 s)
+octal code, for example 023	octaalcode, bijvoorbeeld 023
+hang %.0f ms	nahangen %.0f ms
+tail elimination %.0f ms	staartverwijdering %.0f ms
+Delays the sound a little so the burst of noise at the end of a transmission is cut off before it is heard.	Vertraagt het geluid een beetje, zodat de ruisstoot aan het eind van een zending wordt afgekapt voordat hij te horen is.
+open  (measure %.0f)	open  (meting %.0f)
+closed  (measure %.0f)	dicht  (meting %.0f)
+High-pass	Hoogdoorlaat
+Low-pass	Laagdoorlaat
+Audio bandwidth: AM 100-5000, NFM 300-3000, SSB 300-2700 Hz (already set for each kind of mode)	Audiobandbreedte: AM 100-5000, NFM 300-3000, SSB 300-2700 Hz (al ingesteld voor elk soort modus)
+Equalizer	Equalizer
+Notch	Notch
+Finds a steady whistle and cuts it, following it as it drifts (an adaptive line enhancer).	Zoekt een vaste fluittoon en snijdt die weg, en volgt hem terwijl hij afdrijft (een adaptieve lijnversterker).
+cutting about %.0f Hz	snijdt ongeveer %.0f Hz weg
+De-emphasis	De-emphasis
+Leave off unless the mode does not de-emphasise by itself (FM broadcast: 50 us Europe, 75 us Americas).	Laat uit tenzij de modus zelf niet de-emphasis toepast (FM-omroep: 50 us Europa, 75 us Amerika).
+gain now %+.1f dB (no boost of the noise between transmissions)	versterking nu %+.1f dB (geen versterking van de ruis tussen zendingen)
+clarifier %+.0f Hz	clarifier %+.0f Hz
+Shifts the whole sound up or down, for a single-sideband station that is a little off tune.	Verschuift het hele geluid omhoog of omlaag, voor een single-sideband-station dat iets naast de juiste afstemming zit.
+CW tone %.0f Hz	CW-toon %.0f Hz
+The pitch of the CW tone you hear. The receiver makes 700 Hz; this moves it.	De toonhoogte van de CW-toon die u hoort. De ontvanger maakt 700 Hz; dit verschuift hem.
+Noise reduction (spectral gating) is in Audio cleanup, the button next to this one.	Ruisreductie (spectrale poort) staat bij Audio-opschoning, de knop naast deze.
+not found: using the default	niet gevonden: de standaard wordt gebruikt
+Remembered for this mode; used the next time the mode's sound starts. A device that is gone falls back to the default.	Onthouden voor deze modus; wordt gebruikt de volgende keer dat het geluid van de modus start. Een apparaat dat weg is, valt terug op de standaard.
+latency %.0f ms	latentie %.0f ms
+Sound queued before playback starts. Lower: less delay, but more risk of dropouts. Applies to modes that do not set their own.	Geluid in de wachtrij voordat het afspelen begint. Lager: minder vertraging, maar meer kans op haperingen. Geldt voor modi die er geen eigen instellen.
+Output rate: the mode's own (48 kHz); the system converts it.	Uitvoersnelheid: die van de modus zelf (48 kHz); het systeem zet hem om.
+solo	solo
+Solo: only this receiver's sound plays, the others are muted.	Solo: alleen het geluid van deze ontvanger speelt, de rest is gedempt.
+mute	dempen
+Reset audio to defaults	Audio resetten naar standaard
+CLIP	CLIP
+ADC headroom %.1f dB (target %.0f dB): the robust peak is that far below full scale	ADC-marge %.1f dB (doel %.0f dB): de robuuste piek ligt zo ver onder vol bereik
+Peak %.1f dBFS, rms %.1f dBFS, crest %.1f dB, clipped %.3f %%	Piek %.1f dBFS, rms %.1f dBFS, crest %.1f dB, geklipt %.3f %%
+Noise floor %.1f dBFS per bin, %.1f dB over the ADC's own noise; channel SNR %.1f dB	Ruisvloer %.1f dBFS per bin, %.1f dB boven de eigen ruis van de ADC; kanaal-SNR %.1f dB
+Overloads: %d	Overbelastingen: %d
+Red lamp: the ADC clipped in the last 2 s	Rood lampje: de ADC heeft in de laatste 2 s geklipt
+(no history yet)	(nog geen geschiedenis)
+Now: %s, %s, %.1f dB	Nu: %s, %s, %.1f dB
+My own headroom target	Mijn eigen doel voor de marge
+Off: the mode's own (%.0f dB). How far the signal's peaks stay below the ADC's full scale.	Uit: die van de modus zelf (%.0f dB). Hoe ver de pieken van het signaal onder het volle bereik van de ADC blijven.
+Max gain	Maximale versterking
+Step size	Stapgrootte
+Optimise once: the spacing of the sweep (auto: about 10 steps over the range). Safe start: the ramp's step (auto: 3 dB).	Eenmaal optimaliseren: de afstand tussen de stappen van de sweep (automatisch: ongeveer 10 stappen over het bereik). Veilige start: de stap van de oprit (automatisch: 3 dB).
+Loop speed	Lussnelheid
+How quickly Auto reacts (hold and settle times are divided by it). Overloads are always acted on at once.	Hoe snel Automatisch reageert (wacht- en instelltijden worden erdoor gedeeld). Overbelastingen worden altijd meteen aangepakt.
+Settle time	Instel-tijd
+Wait after each change before measuring, on top of the radio's own %.2f s (a decoder needs time to re-lock).	Wacht na elke wijziging voordat er wordt gemeten, bovenop de eigen %.2f s van de radio (een decoder heeft tijd nodig om weer te vergrendelen).
+Measure time	Meettijd
+My own Safe start rise	Mijn eigen stijging bij veilige start
+Safe start ramps up from the lowest gain until the noise floor has risen this much (the mode's: %.0f dB): the antenna's noise is then above the radio's.	Veilige start loopt op vanaf de laagste versterking tot de ruisvloer zoveel is gestegen (die van de modus: %.0f dB): de ruis van de antenne ligt dan boven die van de radio.
+Quality metric	Kwaliteitsmaat
+What Optimise once maximises. The mode's: %s. A decoder number (MER / SNR / BER / lock) is used only while it locks; else the channel SNR from the spectrum.	Wat Eenmaal optimaliseren maximaliseert. Die van de modus: %s. Een decoderwaarde (MER / SNR / BER / vergrendeling) wordt alleen gebruikt zolang hij vergrendelt; anders de kanaal-SNR uit het spectrum.
+Auto v2: climb the measured SNR / decoder quality (off: the old headroom loop)	Auto v2: klimmen op de gemeten SNR / decoderkwaliteit (uit: de oude marge-lus)
+Auto v2 tries a neighbouring gain now and then and keeps it when the decoder (or the SNR in the channel) gets better, with no clipping, headroom floor and no intermodulation. The old loop holds a fixed headroom.	Auto v2 probeert af en toe een naburige versterking en houdt die als de decoder (of de SNR in het kanaal) beter wordt, zonder clipping, ondergrens voor de marge en zonder intermodulatie. De oude marge-lus houdt een vaste marge aan.
+Auto also checks for intermodulation (a short +3 dB step now and then)	Automatisch controleert ook op intermodulatie (af en toe een korte stap van +3 dB)
+Stages it may adjust	Trappen die het mag aanpassen
+Let auto gain switch the amp (default off)	Laat automatische versterking de versterker schakelen (standaard uit)
+%s: only you switch it	%s: alleen u schakelt hem
+%s (set by the driver)	%s (ingesteld door het stuurprogramma)
+History (gain, quality)	Geschiedenis (versterking, kwaliteit)
+Gain steps of this unit	Versterkingsstappen van dit apparaat
+The tables hold typical gain steps; a real tuner differs by several dB from unit to unit. This steps through every gain once (about 30 s, antenna disconnected or any steady noise), measures the real steps and keeps them for this unit. It also tells you when the gain control does not work.	De tabellen bevatten typische versterkingsstappen; een echte tuner verschilt van apparaat tot apparaat met enkele dB. Dit doorloopt elke versterking één keer (ongeveer 30 s, antenne losgekoppeld of constante ruis), meet de echte stappen en bewaart ze voor dit apparaat. Het meldt ook wanneer de versterkingsregeling niet werkt.
+Measure my gain steps	Mijn versterkingsstappen meten
+Calibrated: %d steps, largest difference from the table %.1f dB	Gekalibreerd: %d stappen, grootste verschil met de tabel %.1f dB
+Remembered gains	Onthouden versterkingen
+mode %s, from %s MHz: %.1f dB (%s %.1f)	modus %s, vanaf %s MHz: %.1f dB (%s %.1f)
+Use the remembered gain	De onthouden versterking gebruiken
+Auto gain settings: targets, limits, stages, history, remembered gains	Instellingen automatische versterking: doelen, grenzen, trappen, geschiedenis, onthouden versterkingen
+reduce the gain	verlaag de versterking
+Stages	Trappen
+follows overall	volgt het totaal
+Steps (dB):	Stappen (dB):
+Set by hand it replaces what the overall gain gives this stage. Touching it turns Auto gain off.	Handmatig ingesteld vervangt het wat het totaal voor deze trap geeft. Aanraken zet Automatische versterking uit.
+Reset to overall gain	Resetten naar totale versterking
+Every stage follows the overall gain again.	Elke trap volgt weer de totale versterking.
+Back to the gain from before the last Optimise once / Safe start	Terug naar de versterking van vóór de laatste Eenmaal optimaliseren / Veilige start
+ADC	ADC
+%.0f dB headroom	%.0f dB marge
+floor %+.0f dB over ADC	vloer %+.0f dB boven ADC
+The noise floor is %.1f dB above the ADC's own noise (%.1f dBFS per bin). Below about %.0f dB more gain buys sensitivity; far above it, gain only costs headroom.	De ruisvloer ligt %.1f dB boven de eigen ruis van de ADC (%.1f dBFS per bin). Onder ongeveer %.0f dB levert meer versterking gevoeligheid op; ver daarboven kost versterking alleen marge.
+Auto gain: searching ...	Automatische versterking: zoeken ...
+Why this gain?	Waarom deze versterking?
+Re-optimise	Opnieuw optimaliseren
+Searches 4-6 gains again (about 3 s) and keeps the best one for this mode and band. Auto does this by itself at start, after a retune and in a new band.	Zoekt opnieuw 4-6 versterkingen (ongeveer 3 s) en houdt de beste voor deze modus en band. Automatisch doet dit zelf bij het starten, na het opnieuw afstemmen en in een nieuwe band.
+Auto gain: %s %.0f %% (%.1f dB) ...	Automatische versterking: %s %.0f %% (%.1f dB) ...
+Auto gain: %s	Automatische versterking: %s
+About rules	Over de regels
+That file could not be read (or it is too large).	Dat bestand kon niet worden gelezen (of het is te groot).
+Not a usable backup: 	Geen bruikbare back-up: 
+Not an OnAir backup (no readable manifest).	Geen OnAir-back-up (geen leesbaar manifest).
+The backup does not match its manifest: 	De back-up komt niet overeen met zijn manifest: 
+Secrets: 	Geheimen: 
+The secrets block is damaged.	Het geheimenblok is beschadigd.
+settings.txt in the backup is damaged.	settings.txt in de back-up is beschadigd.
+settings that need a tick were left out	instellingen die een vinkje nodig hebben zijn weggelaten
+files would be written	bestanden zouden worden geschreven
+kept as they are	blijven zoals ze zijn
+settings would be set	instellingen zouden worden ingesteld
