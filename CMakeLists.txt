@@ -3528,6 +3528,9 @@ if(DECT2_BUILD_TESTS)
   add_executable(test_afsk_advice tests/packet/test_afsk_advice.cpp)   # APRS / Packet level hints: too low, clipping, tone balance thresholds
   target_link_libraries(test_afsk_advice PRIVATE dect2core)
   add_test(NAME afsk_advice COMMAND test_afsk_advice)
+  add_executable(test_propnotify tests/propopen/test_propnotify.cpp)   # propagation beacon openings: start / end with hysteresis
+  target_link_libraries(test_propnotify PRIVATE dect2core)
+  add_test(NAME propnotify COMMAND test_propnotify)
 
   # tests/<mode>/test_<mode>_*.cpp: one test program each; tools/<mode>tool.cpp: the mode's generator / receiver tool
   foreach(m ${DECT2_MODES})
