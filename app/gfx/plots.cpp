@@ -1063,10 +1063,12 @@ static void dbRangeSliders(App& a, ImVec2 colMin, float colW, float h) {
     ImGui::SetCursorScreenPos(ImVec2(sliderX(), y));
     ImGui::PushID("dbz");
     float zoom = a.specZoom;
-    if (ImGui::VSliderFloat("##specfreqzoom", ImVec2(sw, trackH), &zoom, 0.f, 1.f, "")) a.specZoom = zoom;
+    const bool zoomChanged = ImGui::VSliderFloat("##specfreqzoom", ImVec2(sw, trackH), &zoom, 0.f, 1.f, "");
+    if (zoomChanged) a.specZoom = zoom;
     if (ImGui::IsItemActive()) a.specZoom = zoom;
     gFreqZoomSliderActive = ImGui::IsItemActive();
-    if (gFreqZoomSliderActive) applyFreqZoomSlider(a, a.specZoom);
+    if (gFreqZoomSliderActive || zoomChanged) applyFreqZoomSlider(a, a.specZoom);   // a drag, or a mouse-wheel notch
+    if (zoomChanged && !ImGui::IsItemActive()) save = true;
     if (ImGui::IsItemDeactivatedAfterEdit()) save = true;
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Frequency zoom (top = narrowest view, down to about 1 kHz)"));
     ImGui::PopID();
@@ -1085,6 +1087,7 @@ static void dbRangeSliders(App& a, ImVec2 colMin, float colW, float h) {
         a.yMax = hi;
         a.wf.maxDb = hi;
         a.wf.autoTrack = a.specAutoDb = false;
+        if (!ImGui::IsItemActive()) save = true;   // a mouse-wheel notch
     }
     if (ImGui::IsItemDeactivatedAfterEdit()) save = true;
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Top of the dB range (higher = more vertical stretch)"));
@@ -1104,6 +1107,7 @@ static void dbRangeSliders(App& a, ImVec2 colMin, float colW, float h) {
         a.yMin = lo;
         a.wf.minDb = lo;
         a.wf.autoTrack = a.specAutoDb = false;
+        if (!ImGui::IsItemActive()) save = true;   // a mouse-wheel notch
     }
     if (ImGui::IsItemDeactivatedAfterEdit()) save = true;
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Bottom of the dB range (raises or lowers the trace on screen)"));

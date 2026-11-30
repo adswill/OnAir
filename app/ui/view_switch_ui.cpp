@@ -7,6 +7,7 @@
 #include "icons.h"
 #include "kit/theme_tokens.h"
 #include "../i18n/i18n.h"
+#include "../platform/platform.h"
 #include <algorithm>
 #include <cmath>
 
@@ -14,8 +15,10 @@ float drawViewSwitch(bool transmitting, float totalW) {
     struct Seg { const char* label; Ic icon; };
     const Seg segs[4] = {{tr("RX"), Ic::Antenna}, {tr("TX"), Ic::Radio}, {tr("Ham"), Ic::Wave}, {tr("Scan"), Ic::Scan}};
     const kit::Tokens& t = kit::tokens();
-    const float h = ImGui::GetFrameHeight() * 2.f;
-    const float pad = 12 * gUi, gap = 2 * gUi, rad = 3 * gUi, isz = h * 0.42f;
+    // Settings > Appearance > "RX / TX / Ham / Scan buttons size": 1 = the default big bar, 0.5 - 1.5
+    const float sc = std::clamp((float)plat::prefs().getD("viewSwitchScale", 1.0), 0.5f, 1.5f);
+    const float h = ImGui::GetFrameHeight() * 2.f * sc;
+    const float pad = 12 * gUi * sc, gap = 2 * gUi, rad = 3 * gUi, isz = h * 0.42f;
     float seg = h * 1.9f;
     for (const Seg& s : segs) seg = std::max(seg, ImGui::CalcTextSize(s.label).x + isz + 3 * pad);
     if (totalW > 0) seg = std::max(1.f, (totalW - 3 * gap) / 4);

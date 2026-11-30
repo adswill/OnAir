@@ -2824,7 +2824,7 @@ static bool WheelAdjustScalar(ImGuiID id, bool hovered, ImGuiDataType dt, void* 
     const bool isInt = dt == ImGuiDataType_S32;
     const bool hasRange = hasR && hi > lo;
     double step;
-    if (hasRange) step = (hi - lo) / 50.0; else step = drag_speed > 0 ? drag_speed * 10.0 : (isInt ? 1.0 : 0.1);
+    if (hasRange) step = (hi - lo) / ((flags & ImGuiSliderFlags_Vertical) ? 200.0 : 50.0); else   // a tall vertical bar (spectrum Zoom / Max / Min) moves in finer steps step = drag_speed > 0 ? drag_speed * 10.0 : (isInt ? 1.0 : 0.1);
     if (isInt) step = ImMax(1.0, (double)(int)(step * mul + 0.5)); else step *= mul;
     double nv;
     if ((flags & ImGuiSliderFlags_Logarithmic) && !isInt && v > 0) nv = v * ImPow(1.0 + 0.05 * mul, dir);
@@ -3664,6 +3664,7 @@ bool ImGui::VSliderScalar(const char* label, const ImVec2& size, ImGuiDataType d
     // Slider behavior
     ImRect grab_bb;
     bool value_changed = SliderBehavior(frame_bb, id, data_type, p_data, p_min, p_max, format, flags | ImGuiSliderFlags_Vertical, &grab_bb);
+    if (WheelAdjustScalar(id, hovered, data_type, p_data, p_min, p_max, 0.0f, flags | ImGuiSliderFlags_Vertical)) value_changed = true;   // OnAir: the wheel moves vertical bars too
     if (value_changed)
         MarkItemEdited(id);
 
