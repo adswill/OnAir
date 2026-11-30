@@ -34,7 +34,7 @@ public:
 
     void configure(double inputRateHz);
     void setSignalOffset(double hz);
-    void setAdaptiveChannel(bool on);    // on (default): once a frame decodes, the measured carrier error is moved into the oscillator; off = AFC only
+    void setAdaptiveChannel(bool on);    // on: once a frame decodes, the measured carrier error is moved into the oscillator; off (default) = AFC only
     // C4FM (the usual P25 modulation), the simulcast CQPSK demodulator (p25_lsm.h), or Auto: C4FM, switching to the simulcast one while
     // no frame sync is found for about 2 s with a signal present, and back after another 2 s without one
     enum class Demod { Auto, C4fm, Lsm };

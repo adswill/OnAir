@@ -78,7 +78,7 @@ int mlHex(const float* sb, int n, const HexTab& t) {
 struct P25Receiver::Impl {
     std::mutex mu;
     double rateSet = 0, offsetSet = 0;
-    bool adaptSet = true, adaptOn = true;
+    bool adaptSet = false, adaptOn = false;   // adaptive re-centring off by default: on, it cost short bursts and the trunked control channel
     std::atomic<bool> resetReq{true};
     std::function<void(const std::string&)> log;
     std::function<void(const float*, size_t)> tapSet, tap;
@@ -184,14 +184,14 @@ struct P25Receiver::Impl {
         }
         lsmIn.clear();
     }
-    void setLsm(bool on) {
+    void setLsm(bool on, bool announce = true) {   // announce: false for the Auto search, which toggles every 2 s with no signal
         runLsm();   // the samples so far are decoded with the old choice
         if (on == useLsm) return;
         useLsm = on;
         modeSince = sigSec();
         if (lsm) lsm->reset();
         pend.clear(); candN = -1; candR = 0;
-        event(on ? "Demodulator: simulcast (LSM)" : "Demodulator: C4FM");
+        if (announce) event(on ? "Demodulator: simulcast (LSM)" : "Demodulator: C4FM");
     }
     // called every report (0.25 s of input): applies the setting, and in Auto switches while no frame sync is found for about 2 s
     void updateDemod() {
@@ -203,7 +203,7 @@ struct P25Receiver::Impl {
             modeSince = now;
         }
         if (demodPref != 0 || now - modeSince < kAutoSecs) return;
-        if (tel.levelDb > kPresentDb && now - lastGood > kAutoSecs) setLsm(!useLsm);
+        if (tel.levelDb > kPresentDb && now - lastGood > kAutoSecs) setLsm(!useLsm, false);
     }
 
     void input(std::complex<double> x) {

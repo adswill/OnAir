@@ -436,7 +436,7 @@ static bool set_50(Engine& e, const std::string& n, double v) {
     if (n == "setDemod") { call(r, &Rx<decltype(r)>::setDemod, v); return true; }
     return false;
 }
-static const char kOpt_51[] = R"JSON([{"n":"setAdaptiveChannel","k":"bool","l":"Adaptive Channel","h":"on (default): once a frame decodes, the measured carrier error is moved into the oscillator; off = AFC only","t":"s"},{"n":"setDemodulator","k":"choice","c":[{"v":0,"l":"Auto"},{"v":1,"l":"C4fm"},{"v":2,"l":"Lsm"}],"l":"Demodulator","t":"s"}])JSON";
+static const char kOpt_51[] = R"JSON([{"n":"setAdaptiveChannel","k":"bool","l":"Adaptive Channel","h":"on: once a frame decodes, the measured carrier error is moved into the oscillator; off (default) = AFC only","t":"s"},{"n":"setDemodulator","k":"choice","c":[{"v":0,"l":"Auto"},{"v":1,"l":"C4fm"},{"v":2,"l":"Lsm"}],"l":"Demodulator","t":"s"}])JSON";
 static bool set_51(Engine& e, const std::string& n, double v) {
     auto& r = e.p25();
     if (n == "setAdaptiveChannel") { call(r, &Rx<decltype(r)>::setAdaptiveChannel, v); return true; }
