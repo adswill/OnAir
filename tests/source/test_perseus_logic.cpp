@@ -31,6 +31,8 @@ int main() {
     CHECK(perseusAttStep(30) == 0 && perseusAttStep(100) == 0, "top of the slider is 0 dB");
     CHECK(perseusAttStep(20) == 1 && perseusAttStep(10) == 2 && perseusAttStep(0) == 3 && perseusAttStep(-5) == 3, "steps");
     CHECK(perseusAttStep(24) == 1 && perseusAttStep(14) == 2, "rounding");
+    CHECK(perseusAttFromOption("0") == 0 && perseusAttFromOption("10") == 1 && perseusAttFromOption("20") == 2 && perseusAttFromOption("30") == 3, "attenuator setting");
+    CHECK(perseusAttFromOption("") == 0 && perseusAttFromOption("x") == 0, "unknown setting is no attenuation");
     printf(fails ? "perseus_logic: %d FAILED\n" : "perseus_logic: all passed\n", fails);
     return fails ? 1 : 0;
 }

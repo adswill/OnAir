@@ -88,6 +88,10 @@ std::vector<double> ratesOf(PerseusApi::descr_t* d) {
 
 std::vector<RadioSetting> perseusSettings() {
     return {ppmSetting(0.01),
+            choiceSetting("atten", "Attenuator",
+                          "The radio's attenuator in front of the converter: 0, 10, 20 or 30 dB. It stays where you set it (the gain slider and\n"
+                          "Auto gain do not move it). 0 dB (the default) for weak signals; more when strong ones overload the radio.",
+                          {"0", "10", "20", "30"}, {"0 dB", "10 dB", "20 dB", "30 dB"}, "0"),
             choiceSetting("preamp", "Preamp",
                           "The radio's +10 dB preamplifier in front of the converter. Off (the default); turn it on for weak signals when there is\n"
                           "no strong one nearby.",
@@ -199,7 +203,7 @@ private:
         if (dither != dither_ || preamp != preamp_) {
             if (api.set_adc(dev_, dither, preamp) == 0) { dither_ = dither; preamp_ = preamp; }
         }
-        const int att = perseusAttStep(s.gainDb);
+        const int att = perseusAttFromOption(radioOption(s, "atten", "0"));   // a setting, not the gain slider: Auto gain moved that one and the attenuator clicked on and off (#662)
         if (att != att_ && api.set_attenuator_n(dev_, att) == 0) att_ = att;
         const bool presel = radioOption(s, "presel", "on") != "off";
         const double tuneHz = std::max(ppmCorrectedHz(s.centerHz, radioPpm(s)), 0.0);
@@ -268,7 +272,7 @@ void listPerseus(std::vector<DeviceInfo>& out) {
         d.name = std::string("Perseus") + (m.sn ? " " + d.serial : "");
         d.minRateHz = rates.front(); d.maxRateHz = rates.back();
         for (double r : rates) d.rateRanges.emplace_back(r, r);
-        d.gainMinDb = 0; d.gainMaxDb = kGainMaxDb;
+        d.gainMinDb = 0; d.gainMaxDb = kGainMaxDb; d.gainNote = "The Perseus attenuator is the Attenuator setting";
         d.minFreqHz = kMinFreqHz; d.maxFreqHz = kMaxFreqHz;
         d.settings = perseusSettings();
         list.push_back(d);
