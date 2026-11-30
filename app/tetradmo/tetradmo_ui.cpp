@@ -3,6 +3,7 @@
 
 // TETRA Direct Mode screens: the calls heard, the DSB / DNB counts, the messages. Clear speech goes through the same user-installed TETRA codec as the TETRA mode; encrypted calls are listed and left alone.
 #include "app.h"
+#include "state/results_export.h"
 #include "i18n/i18n.h"
 #include "dect2/tetra/tetra_voice.h"
 #include "dect2/tetradmo/tetradmo_rx.h"
@@ -34,6 +35,16 @@ void tab(App& a) {
     ImGui::TextDisabled("%s", tr("Speech: the user-installed TETRA codec, clear calls only. Nothing encrypted is decoded."));
     ImGui::Spacing();
     ImGui::SeparatorText(tr("Calls"));
+    {
+        static std::string saveNote;
+        resexp::Table x; x.cols = {"state", "source", "destination", "mni", "seconds", "notes"};
+        for (const dect2::TetraDmoCall& c : t.calls)
+            x.add({c.active ? "on air" : "ended", std::to_string(c.src), std::string(c.group ? "G " : "") + std::to_string(c.dest),
+                   std::to_string(c.mni >> 14) + "/" + std::to_string(c.mni & 0x3FFF), resexp::num(c.durSec, 1),
+                   std::string(dect2::tetraDmoCommName(c.commType)) + (c.encrypted ? ", encrypted" : "") + (c.voice ? ", voice" : "")});
+        resexp::saveButton(x, "tetra_dmo_calls", saveNote, "svtdmocall");
+        if (!saveNote.empty()) { ImGui::SameLine(); ImGui::TextDisabled("%s", saveNote.c_str()); }
+    }
     if (ImGui::BeginTable("dmocalls", 6, ImGuiTableFlags_Borders | ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingFixedFit, ImVec2(0, 200 * gUi))) {
         ImGui::TableSetupScrollFreeze(0, 1);
         ImGui::TableSetupColumn(tr("State")); ImGui::TableSetupColumn(tr("Source")); ImGui::TableSetupColumn(tr("Destination")); ImGui::TableSetupColumn("MNI"); ImGui::TableSetupColumn(tr("Seconds")); ImGui::TableSetupColumn(tr("Notes"), ImGuiTableColumnFlags_WidthStretch);
@@ -56,6 +67,14 @@ void receiver(App& a) { if (live(a)) ImGui::TextUnformatted(dect2::tetraDmoSumma
 void list(App& a) {
     if (!live(a)) return;
     const dect2::TetraDmoTelemetry& t = a.rx.tetradmo;
+    {
+        static std::string saveNote;
+        resexp::Table x; x.cols = {"time_s", "burst", "frame", "slot", "message"};
+        for (const dect2::TetraDmoRow& r : t.rows)
+            x.add({resexp::num(r.timeSec, 1), r.burst, std::to_string(r.frame), std::to_string(r.slot), r.text});
+        resexp::saveButton(x, "tetra_dmo_messages", saveNote, "svtdmomsg");
+        if (!saveNote.empty()) { ImGui::SameLine(); ImGui::TextDisabled("%s", saveNote.c_str()); }
+    }
     if (ImGui::BeginTable("dmomsg", 4, ImGuiTableFlags_Borders | ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingFixedFit)) {
         ImGui::TableSetupColumn(tr("Time (s)")); ImGui::TableSetupColumn(tr("Burst")); ImGui::TableSetupColumn(tr("Slot")); ImGui::TableSetupColumn(tr("Message"), ImGuiTableColumnFlags_WidthStretch);
         ImGui::TableHeadersRow();
