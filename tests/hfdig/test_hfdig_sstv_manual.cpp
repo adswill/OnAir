@@ -39,55 +39,7 @@ int main() {
             std::vector<uint8_t> ref; sstvTestPicture(t.image->width, t.image->height, ref);
             double s = 0; for (size_t i = 0; i < ref.size() && i < t.image->rgb.size(); i++) s += std::abs((int)ref[i] - (int)t.image->rgb[i]);
             CHECK(s / ref.size() < 12, "manual start: picture error %.1f", s / ref.size());
-            {   // diagnostics: per-channel error on even and odd rows, and the error against the reference rows shifted by dy
-                const int W = (int)t.image->width, H = (int)t.image->height;
-                const int RH = (int)(ref.size() / (3 * (size_t)W));
-                double ce[3] = {0, 0, 0}, co[3] = {0, 0, 0};
-                int ne = 0, no = 0;
-                for (int y = 0; y < H && y < RH; y++) {
-                    for (int x = 0; x < W; x++) for (int c = 0; c < 3; c++) {
-                        const size_t i = ((size_t)y * W + x) * 3 + c;
-                        const double d = std::abs((int)ref[i] - (int)t.image->rgb[i]);
-                        if (y & 1) co[c] += d; else ce[c] += d;
-                    }
-                    if (y & 1) no += W; else ne += W;
-                }
-                printf("sstv diag even rows R %.1f G %.1f B %.1f | odd rows R %.1f G %.1f B %.1f\n",
-                       ce[0] / ne, ce[1] / ne, ce[2] / ne, co[0] / no, co[1] / no, co[2] / no);
-                for (int dy = -2; dy <= 2; dy++) {
-                    double s2 = 0; int n2 = 0;
-                    for (int y = 3; y < H - 3 && y + dy < RH; y++) for (int x = 0; x < W; x++) for (int c = 0; c < 3; c++) {
-                        s2 += std::abs((int)ref[((size_t)(y + dy) * W + x) * 3 + c] - (int)t.image->rgb[((size_t)y * W + x) * 3 + c]);
-                        n2++;
-                    }
-                    printf("sstv diag row offset %d: %.1f\n", dy, s2 / n2);
-                }
-                {   // channel means, channel-swap and inversion errors, best horizontal shift
-                    double mr[3] = {0, 0, 0}, mq[3] = {0, 0, 0}, sw = 0, inv = 0;
-                    int nn = 0;
-                    const size_t n = std::min(ref.size(), t.image->rgb.size());
-                    for (size_t p = 0; p + 2 < n; p += 3) for (int c = 0; c < 3; c++) {
-                        mr[c] += ref[p + c]; mq[c] += t.image->rgb[p + c];
-                        sw += std::abs((int)ref[p + 2 - c] - (int)t.image->rgb[p + c]);
-                        inv += std::abs(255 - (int)t.image->rgb[p + c] - (int)ref[p + c]);
-                        nn++;
-                    }
-                    const double npx = (double)(n / 3);
-                    printf("sstv diag mean ref R %.1f G %.1f B %.1f | decoded R %.1f G %.1f B %.1f\n",
-                           mr[0] / npx, mr[1] / npx, mr[2] / npx, mq[0] / npx, mq[1] / npx, mq[2] / npx);
-                    printf("sstv diag swapped R/B error %.1f, inverted error %.1f\n", sw / nn, inv / nn);
-                    int bestDx = 0; double bestE = 1e9;
-                    for (int dx = -40; dx <= 40; dx += 2) {
-                        double s3 = 0; int n3 = 0;
-                        for (int y = 3; y < H - 3 && y < RH; y++) for (int x = 40; x < W - 40; x++) for (int c = 0; c < 3; c++) {
-                            s3 += std::abs((int)ref[((size_t)y * W + x + dx) * 3 + c] - (int)t.image->rgb[((size_t)y * W + x) * 3 + c]);
-                            n3++;
-                        }
-                        if (s3 / n3 < bestE) { bestE = s3 / n3; bestDx = dx; }
-                    }
-                    printf("sstv diag best horizontal shift %d error %.1f\n", bestDx, bestE);
-                }
-            }
+            printf("sstv diag offsetHz %.1f slantPpm %.1f\n", t.offsetHz, t.slantPpm);
         }
         // 2. slant and shift: a +12 px shift moves the content right by 12 px; a slant moves lower rows more
         if (t.image) {
