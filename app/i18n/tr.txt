@@ -5440,3 +5440,153 @@ FleetSync IDs	FleetSync kimlikleri
 plan	plan
 plays	çalar
 nothing	hiçbir şey
+recorded	kaydedildi
+radio centre	radyo merkezi
+CIS-36 (MFSK-36): identification only, from the tone count, the 40 Hz spacing and the 10 / 20 / 40 Bd tone rate.	CIS-36 (MFSK-36): yalnızca tanımlama; ton sayısından, 40 Hz aralıktan ve 10 / 20 / 40 Bd ton hızından.
+CIS OFDM HDR modem (CIS-45, CIS-60, CIS-93): identification only, from the OFDM symbol, the carriers and the PSK order.	CIS OFDM HDR modem (CIS-45, CIS-60, CIS-93): yalnızca tanımlama; OFDM sembolünden, taşıyıcılardan ve PSK derecesinden.
+CIS-128: identification only: about 128 OFDM carriers at about 21 Bd in 3 kHz (the 6 kHz form is not covered).	CIS-128: yalnızca tanımlama: 3 kHz içinde yaklaşık 21 Bd'de yaklaşık 128 OFDM taşıyıcı (6 kHz biçimi kapsanmaz).
+CIS-3000: identification only: a single 8-PSK carrier at 3000 Bd.	CIS-3000: yalnızca tanımlama: 3000 Bd'de tek bir 8-PSK taşıyıcı.
+Tune the dial frequency, upper sideband. Checked on simulated signals only.	Kadran frekansına, üst yan banda ayarlayın. Yalnızca simüle edilmiş sinyallerde denendi.
+read	okundu
+failed a check	bir denetimden geçemedi
+Events	Olaylar
+Speed (Bd, 0 = automatic)	Hız (Bd, 0 = otomatik)
+Shift (Hz, 0 = automatic)	Kayma (Hz, 0 = otomatik)
+The Dropbox link with the ready-built codec files is posted in the Discord: download the files for your system, put them in the codecs folder and press Look again.	Hazır codec dosyalarının Dropbox bağlantısı Discord'da paylaşıldı: sisteminize uygun dosyaları indirin, codecs klasörüne koyun ve Yeniden bak'a basın.
+Look again##wizcodecs	Yeniden bak##wizcodecs
+Copy build command##wizcodecs	Derleme komutunu kopyala##wizcodecs
+Libraries OnAir can use when you add them. Put the file in the codecs folder; it survives updates. Get each one only from its official page below: a DLL from an unofficial site can be malware.	Eklediğinizde OnAir'in kullanabileceği kitaplıklar. Dosyayı codecs klasörüne koyun; güncellemelerde kalır. Her birini yalnızca aşağıdaki resmi sayfasından alın: resmi olmayan bir siteden gelen bir DLL kötü amaçlı yazılım olabilir.
+File names	Dosya adları
+Put it in	Şuraya koyun
+Official source	Resmi kaynak
+Found	Bulundu
+Hover a line for the file names, the folder and the official source.	Dosya adları, klasör ve resmi kaynak için bir satırın üzerine gelin.
+Look again##optlibs	Yeniden bak##optlibs
+Full list and where to get them	Tam liste ve nereden alınacakları
+Start the receiver.	Alıcıyı başlatın.
+Listening for 16 equally spaced carriers. CP16 is read by eye on a waterfall: the picture appears here once the carriers and their rows are found (about 10 seconds of signal).	16 eşit aralıklı taşıyıcı dinleniyor. CP16, şelale ekranında gözle okunur: taşıyıcılar ve satırları bulunduğunda görüntü burada belirir (yaklaşık 10 saniyelik sinyal).
+Dot size	Nokta boyutu
+Characters read	Okunan karakterler
+None yet.	Henüz yok.
+Read by matching the dots against the font. The picture above is what was received; trust it over the characters when they differ.	Noktalar yazı tipiyle eşleştirilerek okunur. Yukarıdaki görüntü alınandır; farklı olduklarında karakterlere göre görüntüye güvenin.
+Lowest carrier	En alt taşıyıcı
+spacing	aralık
+Row	Satır
+a character	bir karakter
+Lower sideband	Alt yan bant
+Upper sideband	Üst yan bant
+contrast	kontrast
+Fixed parameters (instead of measuring them)	Sabit parametreler (ölçmek yerine)
+Lowest carrier (Hz)	En alt taşıyıcı (Hz)
+Spacing (Hz)	Aralık (Hz)
+Seconds a character	Bir karakter için saniye
+Read characters	Okunan karakterler
+Font: CP16 stations send 16 x 16 dot characters, usually from an HZK16 font. The characters are read best with the sender's font: choose an HZK16 file or a .ttf / .otf here. Empty: the bundled Noto Sans CJK SC, drawn at 16 dots.	Yazı tipi: CP16 istasyonları genellikle bir HZK16 yazı tipinden 16 x 16 nokta karakterler gönderir. Karakterler en iyi gönderenin yazı tipiyle okunur: burada bir HZK16 dosyası ya da .ttf / .otf seçin. Boşsa, 16 noktayla çizilen birlikte gelen Noto Sans CJK SC kullanılır.
+Font file	Yazı tipi dosyası
+Browse…##cp16font	Gözat…##cp16font
+Use this font##cp16	Bu yazı tipini kullan##cp16
+Font loaded.	Yazı tipi yüklendi.
+About this mode	Bu kip hakkında
+Identification and measurements only: the Crossfire radio protocol is not published, so no packet is decoded and nothing is shown of what the link carries. A link is named only when its hop pattern matches the 150 Hz mode. Use a capture of at least 6 Msps so enough hop channels are heard.	Yalnızca tanımlama ve ölçümler: Crossfire radyo protokolü yayımlanmadığı için hiçbir paket çözülmez ve bağlantının taşıdığı hiçbir şey gösterilmez. Bir bağlantı yalnızca atlama deseni 150 Hz kipiyle eşleşirse adlandırılır. Yeterli atlama kanalının duyulması için en az 6 Msps bir yakalama kullanın.
+Packet rate	Paket hızı
+Hop channels heard	Duyulan atlama kanalları
+Spread	Yayılım
+no Crossfire link heard yet	henüz Crossfire bağlantısı duyulmadı
+What was measured	Ölçülenler
+Signal level of the newest report (dB)	En yeni raporun sinyal seviyesi (dB)
+links	bağlantılar
+bursts	patlamalar
+Follow satellites from the table (passes and Doppler)##csm_pass	Tablodaki uyduları izle (geçişler ve Doppler)##csm_pass
+Look for carriers the table does not explain##csm_blind	Tablonun açıklamadığı taşıyıcıları ara##csm_blind
+Minimum SNR (dB)##csm_snr	En düşük SNR (dB)##csm_snr
+Carriers followed at once##csm_nch	Aynı anda izlenen taşıyıcılar##csm_nch
+Lowest elevation (deg)##csm_el	En düşük yükseklik açısı (derece)##csm_el
+Search window around the predicted carrier (Hz)##csm_sw	Öngörülen taşıyıcının etrafındaki arama penceresi (Hz)##csm_sw
+Modulation of unknown carriers##csm_mod	Bilinmeyen taşıyıcıların modülasyonu##csm_mod
+Baud rate (0: automatic, any value)##csm_baud	Baud hızı (0: otomatik, herhangi bir değer)##csm_baud
+Channel width (Hz, 0: automatic, any value)##csm_cw	Kanal genişliği (Hz, 0: otomatik, herhangi bir değer)##csm_cw
+Scan resolution (Hz, 0: automatic)##csm_sb	Tarama çözünürlüğü (Hz, 0: otomatik)##csm_sb
+Name##csm_nn	Ad##csm_nn
+NORAD number##csm_nd	NORAD numarası##csm_nd
+Frequency (MHz)##csm_nf	Frekans (MHz)##csm_nf
+Modulation##csm_nm	Modülasyon##csm_nm
+Baud rate##csm_nb	Baud hızı##csm_nb
+Add##csm_add	Ekle##csm_add
+Refresh orbits##csm_tle	Yörüngeleri yenile##csm_tle
+Export##csm_exp	Dışa aktar##csm_exp
+Clear##csm_clr	Temizle##csm_clr
+Forward to SatNOGS DB##csm_sids	SatNOGS DB'ye ilet##csm_sids
+Each new frame of a known satellite (NORAD number) is sent at once to db.satnogs.org under your callsign and the receiver position, as gr-satellites does. The satellite teams use these frames.	Bilinen bir uydunun (NORAD numarası) her yeni çerçevesi, gr-satellites'in yaptığı gibi çağrı işaretinizle ve alıcı konumuyla birlikte hemen db.satnogs.org'a gönderilir. Uydu ekipleri bu çerçeveleri kullanır.
+your callsign	çağrı işaretiniz
+Needs your callsign and the receiver position (Tuner, Locate).	Çağrı işaretinizi ve alıcı konumunu gerektirir (Tuner, Locate).
+Call and country	Çağrı ve ülke
+Keying trend	Anahtarlama eğilimi
+Speed, dit:dah ratio and character spacing of the focused signal, a point a second. Ideal keying: dashes 3 dots long (1:3) and gaps between characters 3 dots.	Odaklanılan sinyalin hızı, nokta:çizgi oranı ve karakter aralığı, saniyede bir nokta. İdeal anahtarlama: çizgiler 3 nokta uzunluğunda (1:3) ve karakterler arası boşluklar 3 nokta.
+waiting for a locked signal	kilitli bir sinyal bekleniyor
+dash : dot	çizgi : nokta
+gap, dots	boşluk, nokta
+Channel load	Kanal yükü
+No messages in the last 30 minutes.	Son 30 dakikada mesaj yok.
+Per minute	Dakika başına
+Good	İyi
+Cumulative share	Birikimli pay
+Fewest channels for 90 percent of the traffic	Trafiğin yüzde 90'ı için en az kanal
+Replay: where every aircraft was a few minutes ago, from the positions received since this window started (up to one hour back, gaps of more than 2 minutes are not bridged).	Tekrar oynatma: her uçağın birkaç dakika önce nerede olduğu, bu pencere başladığından beri alınan konumlardan (en fazla bir saat geriye, 2 dakikadan uzun boşluklar köprülenmez).
+Flying circles or a holding pattern:	Daire çizen ya da bekleme deseninde uçanlar:
+turns	dönüş
+clockwise	saat yönünde
+anticlockwise	saat yönünün tersine
+No aircraft is flying circles (needs about one full turn in 15 minutes).	Daire çizen uçak yok (15 dakikada yaklaşık bir tam dönüş gerekir).
+aircraft at that time	o andaki uçaklar
+tracked	izlenen
+Nothing yet: keep the receiver running.	Henüz yok: alıcıyı çalışır tutun.
+Altitude ft	İrtifa ft
+Distance km	Mesafe km
+ATIS letter tracker and VOLMET	ATIS harf izleyicisi ve VOLMET
+Reads the live transcripts of the airband channels (Transcripts need the speech model). A channel whose label says ATIS or VOLMET, or that read an information letter twice, is an ATIS channel: the current letter, its age, and a notice when the letter changes. A VOLMET read-out lists the airports it named.	Havabandı kanallarının canlı dökümlerini okur (Dökümler konuşma modeli gerektirir). Etiketinde ATIS ya da VOLMET yazan ya da bir bilgi harfini iki kez okuyan kanal bir ATIS kanalıdır: geçerli harf, yaşı ve harf değiştiğinde bildirim. Bir VOLMET okumasında adı geçen havalimanları listelenir.
+No ATIS channel found yet.	Henüz ATIS kanalı bulunamadı.
+information	bilgi
+minutes ago	dakika önce
+letter not read yet	harf henüz okunmadı
+VOLMET airports	VOLMET havalimanları
+Coverage by bearing and ship types	Yöne göre kapsama ve gemi türleri
+Set your position (ADS-B antenna position) for the coverage.	Kapsama için konumunuzu (ADS-B anten konumu) ayarlayın.
+Typical nm	Tipik deniz mili
+Farthest nm	En uzak deniz mili
+Blind sectors (heard on both sides, nothing in between)	Kör sektörler (iki yanda duyulan, arada hiçbir şey olmayan)
+Kept for this session; 24 hours of reports.	Bu oturum için tutulur; 24 saatlik raporlar.
+Ships by type	Türe göre gemiler
+Carrier, sideband and station ID	Taşıyıcı, yan bant ve istasyon kimliği
+The listened channel is outside the capture.	Dinlenen kanal yakalamanın dışında.
+A steady offset of 50 to 200 Hz marks an off-raster or pirate transmitter; it is also what the synchronous detector has to pull in.	50 ila 200 Hz arasında sabit bir kayma, ızgara dışı ya da korsan bir vericiyi işaretler; senkron dedektörün yakalaması gereken de budur.
+No carrier line found in the channel.	Kanalda taşıyıcı çizgisi bulunamadı.
+Looks like	Benziyor
+Station ID: put a schedule file (khz,HHMM,HHMM,days,name,country; for example from an EiBi export) at am_schedule.csv in the data folder.	İstasyon kimliği: veri klasöründe am_schedule.csv dosyasına bir çizelge dosyası (khz,HHMM,HHMM,days,name,country; örneğin bir EiBi dışa aktarımından) koyun.
+Station ID: nothing in your schedule on this frequency now.	İstasyon kimliği: çizelgenizde şu an bu frekansta bir şey yok.
+Stations heard and CQ callers	Duyulan istasyonlar ve CQ çağıranlar
+Callsigns found in the decoded text of all signals in the window, newest first, with the number of times seen. CQ marks a station that was read calling CQ. Garbled text can give false calls: check by ear.	Penceredeki tüm sinyallerin çözülmüş metninde bulunan çağrı işaretleri, en yeniden eskiye, görülme sayısıyla. CQ, CQ çağrısı yaptığı okunan istasyonu işaretler. Bozuk metin yanlış çağrılar üretebilir: kulakla kontrol edin.
+CQ callers only##d40cwh	Yalnızca CQ çağıranlar##d40cwh
+stations heard	duyulan istasyonlar
+Service ranking and transmitters	Hizmet sıralaması ve vericiler
+Ranking needs 3 readings (15 s) of a locked ensemble.	Sıralama için kilitli bir topluluktan 3 okuma (15 sn) gerekir.
+Mean SNR	Ortalama SNR
+Best first: a high mean SNR that stays steady and is decoded in every reading. Readings are of the ensemble the service belongs to, so ranking compares services across the ensembles you visit.	En iyisi önce: sabit kalan ve her okumada çözülen yüksek ortalama SNR. Okumalar hizmetin ait olduğu topluluğa aittir; bu nedenle sıralama, ziyaret ettiğiniz topluluklar arasında hizmetleri karşılaştırır.
+Transmitter names: put a CSV (main,sub,name,lat,lon[,kW]) at dab_transmitters.csv in the data folder.	Verici adları: veri klasöründe dab_transmitters.csv dosyasına bir CSV (main,sub,name,lat,lon[,kW]) koyun.
+No transmitter identification heard yet.	Henüz verici tanımlaması duyulmadı.
+Set your position (ADS-B antenna position) for distance and bearing.	Mesafe ve yön için konumunuzu (ADS-B anten konumu) ayarlayın.
+not in your list	listenizde yok
+Station names and DX alarm	İstasyon adları ve DX alarmı
+No station above 6 dB yet.	Henüz 6 dB'nin üzerinde istasyon yok.
+Also on	Ayrıca
+The name is the one most reads agree on (8 clean characters). The same programme code on two frequencies within 300 kHz is one station.	Ad, çoğu okumanın üzerinde uzlaştığı addır (8 temiz karakter). 300 kHz içindeki iki frekanstaki aynı program kodu tek bir istasyondur.
+DX opening alarm	DX açılış alarmı
+Warns when several foreign stations appear that this site does not normally receive (tropo or sporadic-E). Learn this site's normal band first.	Bu sitenin normalde almadığı birkaç yabancı istasyon göründüğünde uyarır (troposfer ya da sporadik-E). Önce bu sitenin normal bandını öğrenin.
+Learn normal band	Normal bandı öğren
+learning: leave the census running for a few minutes, then untick	öğreniliyor: sayımı birkaç dakika çalışır bırakın, sonra işareti kaldırın
+No baseline yet: tick Learn normal band.	Henüz temel yok: Normal bandı öğren kutusunu işaretleyin.
+Heard stations, band summary and clear frequency	Duyulan istasyonlar, bant özeti ve boş frekans
+Built from the decodes of this session. Heard: callsigns in the messages, newest first. Band summary: spots in the last 30 minutes per band, with the farthest one and the directions it is open to (needs your position and the stations' locators). Clear frequency: the widest gap in 200 - 2900 Hz for the even and the odd slot, from the last decodes: call there to avoid sitting on somebody. Suggested band: the busiest of the last hour, every band still revisited every 30 minutes.	Bu oturumun çözümlerinden oluşturulur. Duyulanlar: mesajlardaki çağrı işaretleri, en yeniden eskiye. Bant özeti: bant başına son 30 dakikadaki noktalar, en uzak olanı ve açık olduğu yönlerle (konumunuz ve istasyonların lokatörleri gerekir). Boş frekans: son çözümlerden çift ve tek dilim için 200 - 2900 Hz arasındaki en geniş boşluk: birinin üzerine oturmamak için orada çağrın. Önerilen bant: son bir saatin en yoğunu; her bant yine de 30 dakikada bir yeniden ziyaret edilir.
+No decodes in the last 30 minutes.	Son 30 dakikada çözüm yok.
+Clear frequency	Boş frekans
+even slots	çift dilimler
+odd slots	tek dilimler
