@@ -4114,3 +4114,603 @@ A small DC added to I. With Q, cancels the carrier the radio leaks at its centre
 A small DC added to Q (see Carrier leak I).	Q'ya eklenen küçük DC (Taşıyıcı sızıntısı I'ya bakın).
 A small signed list kept by the OnAir maintainers: listed, reviewed and verified plugins.	OnAir bakımcılarının tuttuğu küçük, imzalı liste: listelenmiş, incelenmiş ve doğrulanmış eklentiler.
 A software-defined radio. OnAir talks to it through its driver.	Yazılım tanımlı bir alıcı. OnAir onunla sürücüsü üzerinden konuşur.
+ATSC 8-VSB receiver	ATSC 8-VSB alıcısı
+Hide this radio	Bu radyoyu gizle
+Hidden radios (click to show)	Gizli radyolar (göstermek için tıklayın)
+Search the network for radios	Ağda radyo ara
+Group radios…	Radyoları grupla…
+Add Hamlib rig…	Hamlib cihazı ekle…
+Rig link lost, reconnecting:	Cihaz bağlantısı koptu, yeniden bağlanılıyor:
+Advanced: hide	Gelişmiş: gizle
+Set the gain by hand. Touching a gain turns Auto off.	Kazancı elle ayarla. Bir kazanca dokunmak Otomatik'i kapatır.
+The radio's overall gain	Radyonun genel kazancı
+The RF amplifier's gain (the radio sets it in 8 dB steps)	RF yükseltecinin kazancı (radyo bunu 8 dB adımlarla ayarlar)
+The baseband gain after the mixer (2 dB steps)	Karıştırıcıdan sonraki bant tabanı kazancı (2 dB adımlar)
+Corrections	Düzeltmeler
+DC spike	DC pik
+What to do about the radio's own spike in the middle of the spectrum	Radyonun spektrum ortasındaki kendi pikiyle ne yapılacağı
+Antenna power	Anten gücü
+GNSS antennas	GNSS antenleri
+The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir, and please report it if it happens again. 	Bu OnAir kurulumunda SoapyRemote modülü eksik, bu yüzden uzak bir radyoya ulaşamıyor. OnAir'ı yeniden kurun ve sorun tekrarlarsa bildirin.
+The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir (or run brew install soapyremote), and please report it if it happens again. 	Bu OnAir kurulumunda SoapyRemote modülü eksik, bu yüzden uzak bir radyoya ulaşamıyor. OnAir'ı yeniden kurun (ya da brew install soapyremote çalıştırın) ve sorun tekrarlarsa bildirin.
+SoapySDR here has no SoapyRemote client module, so it cannot reach a remote radio. Install it (Debian/Ubuntu: sudo apt install soapysdr-module-remote; 	Bu SoapySDR kurulumunda SoapyRemote istemci modülü yok, bu yüzden uzak bir radyoya ulaşamaz. Kurun (Debian/Ubuntu: sudo apt install soapysdr-module-remote;
+Look for ANAN / OpenHPSDR radios on this computer's networks again	Bu bilgisayarın ağlarında ANAN / OpenHPSDR radyolarını yeniden ara
+searching for ANAN / OpenHPSDR radios…	ANAN / OpenHPSDR radyoları aranıyor…
+No ANAN / OpenHPSDR radio answered: type its address.	ANAN / OpenHPSDR radyosu yanıt vermedi: adresini yazın.
+No Red Pitaya answered: type its address.	Red Pitaya yanıt vermedi: adresini yazın.
+No Hermes Lite 2 answered: type its address.	Hermes Lite 2 yanıt vermedi: adresini yazın.
+About the search	Arama hakkında
+Is the radio on, and does it run Protocol 2 firmware? The search only looks on this computer's networks.	Radyo açık mı ve Protokol 2 yazılımı çalışıyor mu? Arama yalnızca bu bilgisayarın ağlarına bakar.
+Is its SDR transceiver app running? The search only looks on this computer's networks.	SDR aktarıcı uygulaması çalışıyor mu? Arama yalnızca bu bilgisayarın ağlarına bakar.
+The search only looks on this computer's networks. Is the radio on?	Arama yalnızca bu bilgisayarın ağlarına bakar. Radyo açık mı?
+Device string	Cihaz dizgisi
+Device string help	Cihaz dizgisi yardımı
+The SoapySDR device arguments exactly as the driver wants them (key=value, comma separated), for radios that are not found by themselves: 	SoapySDR cihaz argümanları, sürücünün istediği biçimde (anahtar=değer, virgülle ayrılmış). Kendiliğinden bulunmayan radyolar için:
+About adding a PlutoSDR	PlutoSDR eklemek hakkında
+About SDR++ server	SDR++ sunucusu hakkında
+SDR++ running as a server (sdrpp --server). It takes one client at a time: close SDR++'s own client first. 	SDR++ sunucu olarak çalışıyor (sdrpp --server). Aynı anda bir istemci kabul eder: önce SDR++'ın kendi istemcisini kapatın.
+About nRSP-ST	nRSP-ST hakkında
+The nRSP-ST is reached through SDRconnect: run SDRconnect (or its headless build) on a computer with the WebSocket server on (port 5454) and its nRSP-ST selected, 	nRSP-ST'ye SDRconnect üzerinden erişilir: WebSocket sunucusu (5454 portu) açık ve nRSP-ST seçili olarak SDRconnect'i (ya da başsız sürümünü) bir bilgisayarda çalıştırın.
+About TCI	TCI hakkında
+TCI: the Transceiver Control Interface of ExpertSDR3 (and SunSDR or other programs with a TCI server), port 50001. Turn its TCI server on and type 	TCI: ExpertSDR3'ün Transceiver Control Interface'i (ve SunSDR veya TCI sunucusu olan diğer programlar), 50001 portu. TCI sunucusunu açın ve şunu yazın:
+blank for the usual /ws/	Genelde kullanılan /ws/ için boş bırakın
+About OpenWebRX	OpenWebRX hakkında
+An OpenWebRX web SDR on the internet or your network (port 8073). OnAir takes the server's demodulated 12 kHz audio for the channel you tune (USB, LSB, AM or narrow FM, set under Radio settings), 	İnternette ya da ağınızda bir OpenWebRX web SDR (8073 portu). OnAir, sunucunun seçtiğiniz kanal için ürettiği 12 kHz ses akışını alır (USB, LSB, AM veya dar FM; Radyo ayarları altında seçilir),
+About this stream	Bu akış hakkında
+Skip bytes	Atlanacak bayt
+About raw streams	Ham akışlar hakkında
+A stream without a header is only I and Q, one after the other: say what they are and how fast they come. Nothing in it says the frequency, 	Başlığı olmayan bir akış yalnızca birbirini izleyen I ve Q verisidir: ne olduklarını ve hızlarını belirtin. Akışta frekansı gösteren bir şey yoktur,
+About KiwiSDR	KiwiSDR hakkında
+KiwiSDR, Web-888 and UberSDR all speak the KiwiSDR protocol (UberSDR through its KiwiSDR-compatible endpoint), so they all connect here.	KiwiSDR, Web-888 ve UberSDR hepsi KiwiSDR protokolünü kullanır (UberSDR, KiwiSDR uyumlu uç noktası üzerinden), bu yüzden hepsi burada bağlanır.
+About public receivers	Herkese açık alıcılar hakkında
+A KiwiSDR is a receiver on the internet that covers 0 to 30 MHz; OnAir takes its 12 kHz IQ stream. 	KiwiSDR, 0 ile 30 MHz arasını kapsayan internetteki bir alıcıdır; OnAir onun 12 kHz IQ akışını alır.
+About remote drivers	Uzak sürücüler hakkında
+Server setup	Sunucu kurulumu
+On the radio's computer run SoapySDRServer --bind="0.0.0.0:55132" (port 55132, open it in the firewall). 	Radyonun bilgisayarında SoapySDRServer --bind="0.0.0.0:55132" çalıştırın (55132 portu, güvenlik duvarında açın).
+Search: r8600, icom, 3079 …	Ara: r8600, icom, 3079 …
+Click, then type part of the name (r8600, icom, ft-991) or the Hamlib number (3079) to filter the list.	Tıklayın, sonra adın bir kısmını (r8600, icom, ft-991) ya da Hamlib numarasını (3079) yazarak listeyi süzün.
+The Hamlib model number (rigctl -l), typed directly. IC-R8600 is 3079, IC-7300 is 3073, 2 is a rigctld on the network.	Hamlib model numarası (rigctl -l), doğrudan yazılır. IC-R8600 3079, IC-7300 3073'tür; 2 ağdaki bir rigctld'dir.
+This Hamlib has no model with that number.	Bu Hamlib'de bu numaralı bir model yok.
+Driver status	Sürücü durumu
+choose a port	bir bağlantı noktası seçin
+No serial ports found: plug the rig in and press Refresh.	Seri bağlantı noktası bulunamadı: cihazı takın ve Yenile'ye basın.
+Network (rigctld) …	Ağ (rigctld) …
+Look for serial ports again (after plugging the rig in).	Seri bağlantı noktalarını yeniden ara (cihazı taktıktan sonra).
+Port or address	Bağlantı noktası ya da adres
+Type it by hand if the list does not show your port. host:port is for a rigctld (model 2) on this or another computer.	Listede portunuz yoksa elle yazın. host:port, bu ya da başka bir bilgisayardaki rigctld (model 2) içindir.
+The speed in the rig's own menu must match (Icom: CI-V baud rate). Data bits 	Cihazın kendi menüsündeki hız eşleşmeli (Icom: CI-V baud hızı). Veri bitleri
+stop bits 	durdurma bitleri
+None (CAT only)	Yok (yalnızca CAT)
+Sound card	Ses kartı
+The sound card the rig's audio or IQ comes in on (the rig's USB audio, a VAC or a line input). None: CAT control only, silence as IQ.	Cihazın sesi ya da IQ verisinin geldiği ses kartı (cihazın USB sesi, bir VAC ya da hat girişi). Yok: yalnızca CAT denetimi, IQ olarak sessizlik.
+Choose the rig's port or type its address.	Cihazın bağlantı noktasını seçin ya da adresini yazın.
+Added rigs (listed with the others)	Eklenen cihazlar (diğerleriyle birlikte listelenir)
+Rig connected:	Cihaz bağlandı:
+Hamlib rigs	Hamlib cihazları
+This build has no Hamlib. Rebuild with -DDECT2_HAVE_HAMLIB=ON after installing Hamlib.	Bu derlemede Hamlib yok. Hamlib kurduktan sonra -DDECT2_HAVE_HAMLIB=ON ile yeniden derleyin.
+About CAT radios	CAT radyoları hakkında
+Hamlib + audio	Hamlib + ses
+Hamlib follows the rig's frequency and mode both ways; IQ or audio is captured at the sound card's rate.	Hamlib, cihazın frekansını ve kipini iki yönde izler; IQ ya da ses ses kartının hızında alınır.
+radio runs at %s	radyo %s hızında çalışıyor
+The radio is running at %s; %s was asked for. The driver rounded the rate, or OnAir runs the radio faster on purpose (offset tuning away from the DC spike, Decimate in OnAir) and brings it back to the asked rate itself.	Radyo %s hızında çalışıyor; %s istendi. Sürücü hızı yuvarladı ya da OnAir radyoyu bilerek daha hızlı çalıştırıp (DC pikinden uzaklaşmak için kaydırmalı ayar, OnAir'da Decimate) istenen hıza kendisi geri getiriyor.
+The radio's sample rate for this mode, remembered for this radio. The standard rate is the mode's own; tick Custom to choose any rate: the ones the radio lists, or a typed one that goes to the driver as it is. A rate the radio does not list, or below what the decoder needs, only gets a warning.	Bu cihaz için bu kipin örnekleme hızı, cihaza özel olarak hatırlanır. Standart hız kipin kendi hızıdır; istediğiniz hızı seçmek için Özel'i işaretleyin: radyonun listelediği hızlar ya da yazdığınız hız, sürücüye olduğu gibi gider. Radyonun listelemediği ya da kodçözücünün ihtiyacının altındaki bir hız yalnızca uyarı verir.
+Custom##srcustom	Özel##srcustom
+content	içerik
+built-in	yerleşik
+Built-in	Yerleşik
+Picture file	Resim dosyası
+no file	dosya yok
+built-in sound	yerleşik ses
+your sound	kendi sesiniz
+Audio file...	Ses dosyası...
+Clear##saud	Temizle##saud
+the video's own	videonun kendisi
+File info	Dosya bilgisi
+The centre frequency and the rate of the recording. The spectrum stays on the centre; the tune box moves across the recorded band.	Kaydın merkez frekansı ve hızı. Spektrum merkezde kalır; ayar kutusu kaydedilen bant üzerinde hareket eder.
+Centre frequency (MHz)	Merkez frekansı (MHz)
+Auto-detect	Otomatik algıla
+Reads the rate, format and centre from the SigMF / BLUE / WAV header, else from the file name (for example 100.5MHz_2Msps).	Hızı, biçimi ve merkezi SigMF / BLUE / WAV başlığından okur; yoksa dosya adından okur (ör. 100.5MHz_2Msps).
+Ignore DC spike	DC pikini yoksay
+Hamlib CAT	Hamlib CAT
+Frequency and mode go to the rig over the serial port. Set a sound card id when adding the rig for IQ or a speaker tap; leave it empty for CAT-only (silence IQ).	Frekans ve kip, seri bağlantı noktası üzerinden cihaza gönderilir. IQ ya da hoparlör sesi için cihaz eklerken bir ses kartı kimliği verin; yalnızca CAT için boş bırakın (IQ sessiz olur).
+Unified	Birleşik
+Unified: the spectrum and waterfall stay on screen above the decoded views (F6 folds them)	Birleşik: spektrum ve şelale, kodu çözülmüş görünümlerin üstünde ekranda kalır (F6 bunları katlar)
+Look	Görünüm
+Dev A	Geliştirici A
+Dev B	Geliştirici B
+Studio	Stüdyo
+Mono Pro	Mono Pro
+Daylight	Gündüz
+Talk to EchoLink stations, links, repeaters and conferences over the Internet	EchoLink istasyonları, bağlantılar, tekrarlayıcılar ve konferanslarla internet üzerinden konuşun
+Packets of a mode in Wireshark: capture interface, pcapng files and GSMTAP	Wireshark'ta bir kipin paketleri: yakalama arayüzü, pcapng dosyaları ve GSMTAP
+An ESP32 board (with an nRF24L01+ module) on USB: receive nRF24 packets, Bluetooth LE and WiFi networks; transmit behind the Arm switch	USB üzerinden bir ESP32 kartı (nRF24L01+ modülüyle): nRF24 paketlerini, Bluetooth LE ve WiFi ağlarını alır; Arm anahtarının arkasında iletim yapar
+Blind analysis of an unknown digital signal from the spectrum or a recording, stage by stage with confidences, a bit viewer and a Mode Builder export	Spektrumdan ya da bir kayıttan bilinmeyen dijital bir sinyalin kör analizi; güven değerleriyle aşama aşama, bit görüntüleyici ve Mod Oluşturucu dışa aktarımı
+Build a decoder without code: describe the modulation, sync word, frame, FEC, CRC and fields, test it on a recording, add it to the mode list	Kod yazmadan bir kodçözücü oluşturun: modülasyonu, senkron sözcüğü, çerçeveyi, FEC'i, CRC'yi ve alanları tanımlayın, bir kayıtta deneyin, kip listesine ekleyin
+Make a transmit signal as a file: spectrum, waterfall, measurements and a decoder check. No radio, nothing is transmitted	Dosya olarak bir iletim sinyali üretin: spektrum, şelale, ölçümler ve kodçözücü denetimi. Radyo yok, hiçbir şey iletilmez
+Encode a camera, a still picture or a video file with an overlay into an MPEG transport stream: a .ts file or a UDP / RTP stream (port 5000)	Bir kamera, durağan resim ya da bindirmeli bir video dosyasını MPEG taşıma akışına kodlayın: bir .ts dosyası ya da UDP / RTP akışı (5000 portu)
+Send decoded events (aircraft, ships, APRS, pagers, sondes ...) to an MQTT broker, Home Assistant, a webhook or a JSON-lines file. Off until you set it up	Çözülmüş olayları (uçaklar, gemiler, APRS, çağrı cihazları, radyosondalar ...) bir MQTT sunucusuna, Home Assistant'a, bir webhook'a ya da JSON satırları dosyasına gönderin. Siz ayarlayana kadar kapalı
+Finds SSB voice on the span and organises it into conversations you can just listen to: auto-listen, record, timeline	Aralıktaki SSB konuşmalarını bulur ve dinlemeniz için sohbetlere ayırır: otomatik dinleme, kayıt, zaman çizelgesi
+Reference data (frequency lists, airports, band plans): source, licence, your own files over the bundled ones, opt-in updates	Referans verileri (frekans listeleri, havalimanları, bant planları): kaynak, lisans, paketle gelenlere tercih edilen kendi dosyalarınız, isteğe bağlı güncellemeler
+Design and model wire antennas: templates, impedance and SWR across a band, radiation pattern, optimiser, calculators	Tel antenleri tasarlayın ve modelleyin: şablonlar, bir bant boyunca empedans ve SWR, ışıma örüntüsü, optimize edici, hesaplayıcılar
+One box for a call sign, ICAO address, MMSI or frequency, across the history of every mode	Bir çağrı işareti, ICAO adresi, MMSI ya da frekans için tek kutu; tüm kiplerin geçmişi boyunca
+What your decodes show: who hears you, antenna pattern, APRS health, talkgroup busy hours, trunk load, automatic pages, overdue broadcasts	Kodçözümleriniz neyi gösterir: sizi kimin duyduğu, anten örüntüsü, APRS sağlığı, konuşma grubu yoğun saatleri, trunk yükü, otomatik çağrılar, süresi geçmiş yayınlar
+Your radios and antennas, entered once: modes pick the right ones and the mode list shows what can be received	Radyolarınız ve antenleriniz, bir kez girilir: kipler doğru olanları seçer ve kip listesi neyin alınabildiğini gösterir
+Verbose	Ayrıntılı
+Adds USB transfer counts, bytes per second, stall restarts and frame times to the log.	USB aktarım sayılarını, saniyedeki baytları, akış yeniden başlatmalarını ve kare sürelerini günlüğe ekler.
+Save log...	Günlüğü kaydet...
+This mode is too slow for this computer: samples are being dropped. Try a lower sample rate or a narrower mode.	Bu kip bu bilgisayar için çok yavaş: örnekler atılıyor. Daha düşük bir örnekleme hızı ya da daha dar bir kip deneyin.
+load	yükle
+The receiver is running; the word follows the mode's lock	Alıcı çalışıyor; kelime kipin kilidini izler
+The receiver is stopped: press Start (Space)	Alıcı durdu: Başlat'a basın (Boşluk)
+The listening frequency, to the hertz	Dinlenen frekans, hertz hassasiyetinde
+The time, as set in Settings > Time display	Saat, Ayarlar > Zaman gösterimi altında ayarlandığı gibi
+Timed jobs and satellite passes: tune the radio, record audio, IQ or the log, then put everything back	Zamanlanmış işler ve uydu geçişleri: radyoyu ayarlar, ses, IQ ya da günlüğü kaydeder, sonra her şeyi eski haline getirir
+Every recording in one list: search, play, trim, convert, tag, delete with undo, and a size budget per folder	Tüm kayıtlar tek listede: ara, oynat, kırp, dönüştür, etiketle, geri alma ile sil ve klasör başına boyut bütçesi
+Blind analysis of an unknown digital signal: select it on the spectrum (Identify or Shift+drag) or load a recording	Bilinmeyen dijital bir sinyalin kör analizi: spektrumda seçin (Tanımla ya da Shift+sürükle) ya da bir kayıt yükleyin
+Make a transmit signal as a file, with spectrum, waterfall, measurements and a decoder check. No radio, nothing is transmitted.	Dosya olarak bir iletim sinyali üretin; spektrum, şelale, ölçümler ve kodçözücü denetimi ile. Radyo yok, hiçbir şey iletilmez.
+Browse, install and update plugins from the signed plugin registry. Nothing is fetched until you ask.	Eklentileri imzalı eklenti kaydından tarayın, kurun ve güncelleyin. Siz istemeden hiçbir şey indirilmez.
+Where a transmitter can be received: predicted SNR on the map from power, frequency, time and the SNR you need. No terrain.	Bir vericinin nerede alınabileceği: güç, frekans, zaman ve ihtiyaç duyduğunuz SNR'den haritada tahmini SNR. Arazi verisi yok.
+Your own decryption keys for digital voice (P25, NXDN). Nothing is decrypted without a key you add.	Dijital ses (P25, NXDN) için kendi şifre çözme anahtarlarınız. Eklediğiniz bir anahtar olmadan hiçbir şey çözülmez.
+Measure this radio's frequency error (ppm) against an FM station, an ATSC pilot, a time-signal carrier, or by typing what you see	Bu radyonun frekans hatasını (ppm) bir FM istasyonuna, bir ATSC pilotuna, bir zaman sinyali taşıyıcısına karşı ölçün ya da gördüğünüzü yazarak
+Screen arrangement	Ekran düzeni
+Try the new layout: the spectrum and waterfall stay on screen above the decoded views	Yeni düzeni deneyin: spektrum ve şelale, kodu çözülmüş görünümlerin üstünde ekranda kalır
+Fit panels to their content	Panelleri içeriğine göre sığdır
+The list on the right and the lower row take only the room they need: an empty row is hidden, a small plot moves beside the list, a list of a line or two becomes a strip over the spectrum. Off: the fixed sizes.	Sağdaki liste ve alt sıra yalnızca ihtiyaç duydukları alanı alır: boş bir sıra gizlenir, küçük bir grafik listenin yanına geçer, bir ya da iki satırlık bir liste spektrumun üstünde bir şeride dönüşür. Kapalıyken: sabit boyutlar.
+Theme	Tema
+Colour scheme	Renk şeması
+Dev A (graphite)	Geliştirici A (grafit)
+Dev B (terminal green)	Geliştirici B (terminal yeşili)
+Studio (slate, rounded)	Stüdyo (arduvaz, yuvarlak)
+Mono Pro (OLED, amber)	Mono Pro (OLED, kehribar)
+Daylight (light, blue)	Gündüz (açık, mavi)
+Controls (keys and mouse) ...	Denetimler (tuşlar ve fare) ...
+What the mouse wheel, keys and extra mouse buttons do on the spectrum and waterfall: zoom, tune, pan, step size, shortcuts	Fare tekerleği, tuşlar ve ek fare düğmeleri spektrum ve şelalede ne yapar: yakınlaştırma, ayar, kaydırma, adım boyutu, kısayollar
+Power and system	Güç ve sistem
+Adds USB transfer counts, bytes per second, stall detections and restarts and frame times to the log. For bug reports: switch it on, reproduce the problem, then Save bug report (Diagnostics).	USB aktarım sayılarını, saniyedeki baytları, tıkanma algılamalarını ve yeniden başlatmaları ile kare sürelerini günlüğe ekler. Hata raporu için: açın, sorunu yeniden üretin, sonra Hata raporunu kaydet (Tanılama) düğmesine basın.
+Low power mode: off	Düşük güç modu: kapalı
+Low power mode: automatic (on battery or hot)	Düşük güç modu: otomatik (pilde ya da ısındığında)
+Low power mode: always	Düşük güç modu: her zaman
+While it applies: the spectrum and telemetry update less often, the window redraws at 30 fps when you type and at 10 fps behind other windows. A playing TV picture keeps its frame rate.	Uygulandığında: spektrum ve telemetri daha seyrek güncellenir; yazı yazarken pencere 30 kare/sn, başka pencerelerin arkasındayken 10 kare/sn yeniden çizilir. Oynayan TV görüntüsü kare hızını korur.
+Save power when hidden: off	Gizlendiğinde gücü koru: kapalı
+Save power when hidden: on battery	Gizlendiğinde gücü koru: pildeyken
+Save power when hidden: always	Gizlendiğinde gücü koru: her zaman
+While the window is minimised or hidden: the spectrum and telemetry update a few times a second and scans wait. Decoding and audio go on.	Pencere küçültüldüğünde ya da gizlendiğinde: spektrum ve telemetri saniyede birkaç kez güncellenir ve taramalar bekler. Kodçözme ve ses devam eder.
+Back to the default interface: the new interface with classic panels, the Sidebar arrangement, no docking, no touch mode	Varsayılan arayüze dön: klasik panelli yeni arayüz, Kenar çubuğu düzeni, yerleştirme yok, dokunmatik kipi yok
+Forgets the saved window positions of every mode and the sizes of the panels	Her kipin kayıtlı pencere konumlarını ve panel boyutlarını unutur
+Fill the display, hiding the taskbar (F11 or Alt+Enter). The same shortcut leaves it.	Ekranı doldurur, görev çubuğunu gizler (F11 ya da Alt+Enter). Aynı kısayol çıkar.
+Exit program	Programdan çık
+Browse all modes...	Tüm kipleri gözat...
+Modes shown...	Gösterilen kipler...
+Setup and lessons	Kurulum ve dersler
+Run setup again	Kurulumu yeniden çalıştır
+Continue the lessons	Derslere devam et
+Moved: use Signal check (was Checkup)	Taşındı: Sinyal denetimini kullanın (eski adı Denetim)
+Moved: use the (?) tips (was Concepts glossary)	Taşındı: (?) ipuçlarını kullanın (eski adı Kavramlar sözlüğü)
+Guided tours	Rehberli turlar
+This computer, the minimum requirements and which video and audio formats work here	Bu bilgisayar, asgari gereksinimler ve burada hangi video ve ses biçimlerinin çalıştığı
+Voice codecs	Ses kodekleri
+Voice monitor	Ses izleyici
+Choose a mode...	Bir kip seçin...
+Record the radio signal (IQ)	Radyo sinyalini kaydet (IQ)
+How far the listening frequency is from the radio's centre frequency	Dinlenen frekansın radyonun merkez frekansından uzaklığı
+The bandwidth of the mode's channel filter (Reset this mode puts the default back)	Kip kanal filtresinin bant genişliği (Bu kipi sıfırla varsayılanı geri koyar)
+Ham voice	Amatör ses
+Click: tune	Tıklayın: ayarla
+Amateur voice by the IARU band plan of your region: lower sideband below 10 MHz, upper sideband above (60 m upper), FM for the 10 m, 6 m, 2 m and 70 cm segments. A click tunes the segment's calling or middle frequency and sets the demodulator and filter. The segments are the IARU plans; your country's plan can be narrower. 30 m has no voice; 11 m is CB, not amateur. The region follows your locator (Ham setup, receiver position or setup location); choose it by hand under Advanced. See docs/ham-voice.md.	Bölgenizin IARU bant planına göre amatör ses: 10 MHz'in altında alt yan bant, üstünde üst yan bant (60 m üst yan bant), 10 m, 6 m, 2 m ve 70 cm dilimleri için FM. Tıklamak, dilimin çağrı ya da orta frekansına ayarlar ve demodülatör ile filtreyi seçer. Dilimler IARU planlarıdır; ülkenizin planı daha dar olabilir. 30 m'de ses yoktur; 11 m CB'dir, amatör değildir. Bölge, konum belirleyicinizi izler (Ham kurulumu, alıcı konumu ya da kurulum yeri); Gelişmiş altında elle seçin. Bkz. docs/ham-voice.md.
+Advanced##hvadv	Gelişmiş##hvadv
+Region##hvreg	Bölge##hvreg
+Advanced##gwfmadv	Gelişmiş##gwfmadv
+Mono##gwfmmono	Mono##gwfmmono
+Zero beat	Sıfır vuruşu
+Auto quality	Otomatik kalite
+Noise: auto	Gürültü: otomatik
+Noise: off	Gürültü: kapalı
+Noise: gentle	Gürültü: hafif
+Noise: strong	Gürültü: güçlü
+Enhanced treble	Güçlendirilmiş tiz
+Detector: auto	Dedektör: otomatik
+Synchronous	Senkron
+Sync upper only	Yalnızca üst senkron
+Sync lower only	Yalnızca alt senkron
+Use the 4.0 layout	4.0 düzenini kullan
+Auto from the band plan##gautom	Bant planından otomatik##gautom
+Auto from the band plan	Bant planından otomatik
+shortcuts	kısayollar
+Broadcast bands (AM)	Yayın bantları (AM)
+The demodulator and the filter: click to change them (also in the sidebar, and a right click on the VFO band)	Demodülatör ve filtre: değiştirmek için tıklayın (ayrıca kenar çubuğunda ve VFO bandına sağ tıklamada)
+Band: a press tunes the last frequency you had there, with its demodulator (PageUp / PageDown)	Bant: bir basış, orada en son kullandığınız frekansa, o kipin demodülatörüyle ayarlar (PageUp / PageDown)
+Record: click for the audio, Shift+click for the radio signal (IQ). R also records the audio.	Kayıt: ses için tıklayın, radyo sinyali (IQ) için Shift+tıklayın. R de sesi kaydeder.
+step	adım
+Tune to the stored A frequency (empty until stored). Shift-click stores the VFO frequency in A.	Kayıtlı A frekansına ayarla (kaydedilene kadar boş). Shift-tıklama VFO frekansını A'ya kaydeder.
+Tune to the stored B frequency (empty until stored). Shift-click stores the VFO frequency in B.	Kayıtlı B frekansına ayarla (kaydedilene kadar boş). Shift-tıklama VFO frekansını B'ye kaydeder.
+Swap	Değiş
+Exchange the A and B frequencies	A ve B frekanslarını değiştir
+AMSS	AMSS
+Add notch here	Buraya çentik ekle
+The notch list is full (8). Delete one in the Auto gain options (Notches).	Çentik listesi dolu (8). Otomatik kazanç seçeneklerinde (Çentikler) birini silin.
+Meshtastic channel link	Meshtastic kanal bağlantısı
+Paste the link the Meshtastic app shares (Channels, Share, or the text of its QR code). It holds the channel keys, so it is hidden here.	Meshtastic uygulamasının paylaştığı bağlantıyı yapıştırın (Kanallar, Paylaş ya da QR kodunun metni). Kanal anahtarlarını içerdiği için burada gizlidir.
+Import##mturl	İçe aktar##mturl
+Copy link##mturl	Bağlantıyı kopyala##mturl
+Table size	Tablo boyutu
+How many rows the lists keep before the oldest leave: standard is 100 packets, 150 nodes, 100 messages, 150 APRS stations, 200 LoRaWAN devices. Larger sizes use more memory and a little more CPU; Save results exports what is kept.	En eski satırlar gitmeden önce listelerin kaç satır tuttuğu: standart 100 paket, 150 düğüm, 100 ileti, 150 APRS istasyonu, 200 LoRaWAN cihazı. Daha büyük boyutlar daha çok bellek ve biraz daha fazla işlemci kullanır; Sonuçları kaydet tutulanı dışa aktarır.
+Export keys...##mkexp	Anahtarları dışa aktar...##mkexp
+Saves every key to a text file: one line each, protocol, channel name and key. Keep it safe, the keys are not encrypted.	Her anahtarı bir metin dosyasına kaydeder: her satırda bir tane; protokol, kanal adı ve anahtar. Güvenle saklayın, anahtarlar şifreli değildir.
+Import keys...##mkimp	Anahtarları içe aktar...##mkimp
+hide##rxonly	gizle##rxonly
+show##rxonly	göster##rxonly
+Key a rig's PTT while transmitting	İletim sırasında bir radyonun PTT'sini sür
+For an amplifier, transverter or sequencer behind the SDR: the rig's PTT (CAT, RTS, DTR or VOX, as set up for the rig in the Ham view) is keyed just before the RF starts and released right after it stops. If the rig does not answer, the transmission goes on and a note says so.	SDR'nin arkasındaki bir amplifikatör, transverter ya da sıralayıcı için: radyonun PTT'si (CAT, RTS, DTR ya da VOX; Ham görünümünde radyo için ayarlandığı gibi) RF başlamadan hemen önce sürülür ve durduktan hemen sonra bırakılır. Radyo yanıt vermezse iletim sürer ve bir not bunu söyler.
+No Hamlib rig in the radio list: add one with Add Hamlib rig.	Radyo listesinde Hamlib radyosu yok: Hamlib cihazı ekle ile bir tane ekleyin.
+Rig	Radyo
+PTT by %s (the rig's profile in the Ham view).	Ham görünümündeki radyonun profiline göre %s ile PTT.
+Send to	Gönder
+Dummy load (test, no RF)	Yapay yük (deneme, RF yok)
+IQ file	IQ dosyası
+The signal goes to the transmit radio below. TRANSMIT needs ARM first.	Sinyal aşağıdaki iletim radyosuna gider. İLETİM için önce ARM gerekir.
+Runs the signal generator at the radio's sample rate into nothing: no radio is opened and nothing is sent. The preview, meters and log show what would go out.	Sinyal üretecini radyonun örnekleme hızında boşluğa çalıştırır: hiçbir radyo açılmaz ve hiçbir şey gönderilmez. Önizleme, ölçerler ve günlük, neyin çıkacağını gösterir.
+Writes the same IQ to a file instead (SigMF, WAV, raw ...): no radio is needed.	Bunun yerine aynı IQ'yu bir dosyaya yazar (SigMF, WAV, ham ...): radyo gerekmez.
+Test scene settings (shared with the receiver's test signal)	Test sahnesi ayarları (alıcının test sinyaliyle paylaşılır)
+Noise, SNR and frequency offsets here are for the receiver's test signal: the transmitter always sends the clean signal.	Buradaki gürültü, SNR ve frekans kaymaları alıcının test sinyali içindir: verici her zaman temiz sinyali gönderir.
+Other programs	Diğer programlar
+Calibration of this radio	Bu radyonun kalibrasyonu
+This radio's frequency correction, I/Q balance, carrier leak and measured output power. Saved per radio and applied to every transmission on it.	Bu radyonun frekans düzeltmesi, I/Q dengesi, taşıyıcı sızıntısı ve ölçülen çıkış gücü. Radyo başına kaydedilir ve o radyodaki her iletime uygulanır.
+Quit OnAir?##exitask	OnAir'dan çıkılsın mı?##exitask
+The receiver is running.	Alıcı çalışıyor.
+Quit OnAir?	OnAir'dan çıkılsın mı?
+Settings > General > Confirm before quitting	Ayarlar > Genel > Çıkmadan önce onayla
+Quit	Çık
+IQ recording stopped: the disk is almost full	IQ kaydı durdu: disk neredeyse dolu
+button	düğme
+checkbox	onay kutusu
+edit	düzenle
+checked	işaretli
+not checked	işaretli değil
+expanded	genişletilmiş
+collapsed	daraltılmış
+unlabelled	etiketsiz
+General	Genel
+Appearance	Görünüm
+Recording and files	Kayıt ve dosyalar
+Network and updates	Ağ ve güncellemeler
+Privacy	Gizlilik
+Streamer	Yayıncı
+Keyboard and mouse	Klavye ve fare
+Notifications	Bildirimler
+Profiles	Profiller
+The interface language. Same as the system follows the computer.	Arayüz dili. Sistem bilgisayarı nasıl izliyorsa aynı.
+Choose which modes the mode lists, picker and keys 1-9 show.	Kip listelerinde, seçicide ve 1-9 tuşlarında hangi kiplerin gösterileceğini seçin.
+Start-up mode	Başlangıç kipi
+The mode OnAir opens with: the one you had last (default) or always the same one.	OnAir'ın açıldığı kip: en son kullandığınız (varsayılan) ya da her zaman aynı olan.
+Open in	Şurada aç
+The screen OnAir opens with: the mode of the last run (default), Listen (General), or the decoder (the mode of the last run, never General). A new profile opens in Listen (General) on the FM band.	OnAir'ın açıldığı ekran: son çalıştırmanın kipi (varsayılan), Dinle (Genel) ya da kodçözücü (son çalıştırmanın kipi, asla Genel değil). Yeni bir profil FM bandında Dinle (Genel) ile açılır.
+The mode of the last run|Listen (General)|The decoder	Son çalıştırmanın kipi|Dinle (Genel)|Kodçözücü
+Start-up frequency	Başlangıç frekansı
+The frequency OnAir starts on: the last one (default) or a fixed frequency below.	OnAir'ın başladığı frekans: son frekans (varsayılan) ya da aşağıdaki sabit frekans.
+The last frequency|A fixed frequency	Son frekans|Sabit bir frekans
+Fixed start-up frequency (MHz)	Sabit başlangıç frekansı (MHz)
+Used when Start-up frequency is A fixed frequency.	Başlangıç frekansı Sabit bir frekans olduğunda kullanılır.
+Start the receiver when OnAir starts	OnAir açıldığında alıcıyı başlat
+Opens the radio you used last and starts receiving at once. Off (default): press Start.	En son kullandığınız radyoyu açar ve hemen almaya başlar. Kapalı (varsayılan): Başlat'a basın.
+After a crash, restore the last session	Çökmeden sonra son oturumu geri yükle
+When OnAir did not end normally: ask (default), restore it at once, or never offer it.	OnAir normal kapanmadığında: sor (varsayılan), hemen geri yükle ya da hiç sunma.
+Ask|Always restore|Never offer	Sor|Her zaman geri yükle|Hiç sunma
+Keep the frequency when changing mode	Kip değiştirirken frekansı koru
+Changing mode keeps the frequency the radio is on instead of jumping to the new mode's default (the Mode Browser has the same checkbox; Shift-click does it once).	Kip değiştirmek, yeni kipin varsayılanına atlamak yerine radyonun üzerinde olduğu frekansı korur (Kip Tarayıcısında da aynı onay kutusu vardır; Shift-tıklama bunu bir kez yapar).
+Confirm before quitting	Çıkmadan önce onayla
+Ask before the window closes: never (default), only while the radio receives or records, or always.	Pencere kapanmadan önce sorar: hiçbir zaman (varsayılan), yalnızca radyo alırken ya da kaydederken, ya da her zaman.
+Never|While receiving or recording|Always	Hiçbir zaman|Alırken ya da kaydederken|Her zaman
+Rich Presence: tell Discord which mode you listen to. Off until you turn it on.	Rich Presence: Discord'a hangi kipi dinlediğinizi söyler. Açana kadar kapalı.
+Show the frequency in Discord	Frekansı Discord'da göster
+Include the tuned frequency in the Discord status.	Ayarlanan frekansı Discord durumuna ekle.
+Colour palette	Renk paleti
+Terminal, Instrument, Mono, Dev A (graphite) or Dev B (terminal green).	Terminal, Enstrüman, Mono, Geliştirici A (grafit) ya da Geliştirici B (terminal yeşili).
+Simple layout	Basit düzen
+Fewer menus: Listen, Decode, Record, Settings and Help, larger buttons, everything else under More. Off by default; nothing else changes.	Daha az menü: Dinle, Kodçöz, Kaydet, Ayarlar ve Yardım, daha büyük düğmeler; diğer her şey Daha fazla altında. Varsayılan olarak kapalı; başka hiçbir şey değişmez.
+Speak the interface (screen reader)	Arayüzü seslendir (ekran okuyucu)
+OnAir says the item you reach with the Tab and arrow keys, the mode and the frequency out loud through the system voice (Windows speech, VoiceOver voice on macOS, speech-dispatcher on Linux). Works together with the keyboard: Tab, the arrow keys, Space and Enter. Off by default.	OnAir, Tab ve ok tuşlarıyla ulaştığınız öğeyi, kipi ve frekansı sistem sesiyle sesli okur (Windows konuşması, macOS'te VoiceOver sesi, Linux'ta speech-dispatcher). Klavyeyle birlikte çalışır: Tab, ok tuşları, Boşluk ve Enter. Varsayılan olarak kapalı.
+Reduce motion	Hareketi azalt
+Indicators that pulse (the transmit lamp, the direction finder, the guided tour) stay steady instead.	Yanıp sönen göstergeler (iletim lambası, yön bulucu, rehberli tur) bunun yerine sabit kalır.
+Light or high contrast	Açık ya da yüksek kontrast
+Dark (default), light, or black/white/yellow high contrast.	Koyu (varsayılan), açık ya da siyah/beyaz/sarı yüksek kontrast.
+Replace the accent colour of the interface.	Arayüzün vurgu rengini değiştirin.
+Layout of the interface	Arayüzün düzeni
+Sidebar (default), Scope, Tiles, Faceplate and the Scope variants, Panel.	Kenar çubuğu (varsayılan), Kapsam, Kutular, Ön panel ve Kapsam çeşitleri, Panel.
+Level, gain and S-meter bars: Bars (default) or Analogue dials, small moving-coil meters with a needle, a peak marker and coloured zones.	Seviye, kazanç ve S-metre çubukları: Çubuklar (varsayılan) ya da Analog göstergeler; iğneli küçük hareketli bobin ölçerler, tepe işaretçisi ve renkli bölgeler.
+Bars|Analogue dials	Çubuklar|Analog göstergeler
+Unified layout	Birleşik düzen
+Spectrum and waterfall stay above the decoded views instead of separate tabs.	Spektrum ve şelale, ayrı sekmeler yerine kodu çözülmüş görünümlerin üstünde kalır.
+RX / TX / Ham / Scan buttons size	RX / TX / Ham / Tara düğmelerinin boyutu
+Size of the big RX, TX, Ham and Scan buttons at the top. 1 is the default; smaller leaves more room.	Üstteki büyük RX, TX, Ham ve Tara düğmelerinin boyutu. 1 varsayılandır; daha küçük olan daha fazla alan bırakır.
+Scale of all text and controls (also Ctrl+ and Ctrl-).	Tüm metin ve denetimlerin ölçeği (Ctrl+ ve Ctrl- ile de).
+Font look	Yazı görünümü
+Clean (default), Current or Compact.	Temiz (varsayılan), Mevcut ya da Kompakt.
+Back to the new interface, Sidebar layout, no touch mode, no docking. Also Ctrl+Shift+M and View > Restore the default view.	Yeni arayüze, Kenar çubuğu düzenine, dokunmatik kipi olmadan ve yerleştirme olmadan dön. Ayrıca Ctrl+Shift+M ve Görünüm > Varsayılan görünümü geri yükle.
+Big buttons, an on-screen keypad and a full-screen mode picker for tablets.	Tabletler için büyük düğmeler, ekran tuş takımı ve tam ekran kip seçici.
+Touch control size	Dokunmatik denetim boyutu
+Height and padding of the touch interface's buttons, top bar and dock. Smaller leaves more room for the panels on small screens.	Dokunmatik arayüzün düğmelerinin, üst çubuğunun ve dock'unun yüksekliği ve iç boşluğu. Küçük olan, küçük ekranlarda paneller için daha fazla yer bırakır.
+Small|Compact|Default|Large|Extra large	Küçük|Kompakt|Varsayılan|Büyük|Çok büyük
+Touch text size	Dokunmatik yazı boyutu
+Extra text scale of the touch interface.	Dokunmatik arayüzün ek metin ölçeği.
+Time display	Zaman gösterimi
+Show times in UTC or in this computer's local time, with or without the zone label.	Saatleri UTC ya da bu bilgisayarın yerel saatinde, bölge etiketiyle ya da etiketsiz gösterir.
+Aircraft units	Uçak birimleri
+ADS-B, Mode A/C and HFDL: aviation units (knots, feet, nautical miles) or metric (km/h or m/s, metres, km). Only what is shown and exported changes; the feeds stay in aviation units.	ADS-B, Mode A/C ve HFDL: havacılık birimleri (knot, feet, deniz mili) ya da metrik (km/s ya da m/s, metre, km). Yalnızca gösterilen ve dışa aktarılan değişir; veri akışları havacılık birimlerinde kalır.
+Aviation (kt, ft, nm)|Metric	Havacılık (kt, ft, nm)|Metrik
+Metric speed	Metrik hız
+km/h or m/s, when the aircraft units are metric.	Uçak birimleri metrik olduğunda km/s ya da m/s.
+Previews of the looks	Görünümlerin önizlemesi
+Hover a colour palette, layout, font look, text size or waterfall colour map (in Settings and the View menu) to see a small picture of the interface with it. Nothing changes until you pick one.	Ayarlarda ve Görünüm menüsünde bir renk paletine, düzene, yazı görünümüne, metin boyutuna ya da şelale renk haritasına üzerinize gelin; arayüzün küçük bir resmini görün. Birini seçene kadar hiçbir şey değişmez.
+Mouse wheel action	Fare tekerleği eylemi
+Without modifiers, choose whether the wheel tunes by the step on the VFO band and zooms elsewhere, always tunes, or always zooms. Ctrl and Shift retain their usual zoom actions.	Değiştirici tuşlar olmadan tekerleğin VFO bandında adım kadar ayarlayıp başka yerde yakınlaştırıp yakınlaştırmayacağını, her zaman ayarlayacağını ya da her zaman yakınlaştıracağını seçin. Ctrl ve Shift olağan yakınlaştırma eylemlerini korur.
+tune on VFO band else zoom|tune only|zoom only	VFO bandında ayarla, yoksa yakınlaştır|yalnızca ayarla|yalnızca yakınlaştır
+Waterfall colours	Şelale renkleri
+The colour map of the waterfall.	Şelalenin renk haritası.
+Waterfall range follows the noise floor	Şelale aralığı gürültü tabanını izler
+The intensity range tracks the noise so weak signals show.	Yoğunluk aralığı gürültüyü izler, böylece zayıf sinyaller görünür.
+Waterfall contrast curve	Şelale kontrast eğrisi
+Below 1 lifts weak signals.	1'in altında zayıf sinyalleri yükseltir.
+Waterfall colour intensity	Şelale renk yoğunluğu
+How vivid the waterfall colours are, apart from the level range: 0 is grey, 1 the map as it is, 2 twice as saturated.	Seviye aralığından bağımsız olarak şelale renklerinin ne kadar canlı olduğu: 0 gri, 1 harita olduğu gibi, 2 iki kat doygun.
+Waterfall brightness	Şelale parlaklığı
+Shifts every level.	Her seviyeyi kaydırır.
+Waterfall contrast	Şelale kontrastı
+Stretches the levels.	Seviyeleri gerer.
+Clock time on the waterfall	Şelalede saat zamanı
+Label rows with the clock time instead of seconds ago.	Satırları saniye önce yerine saat zamanıyla etiketler.
+Average slow rows	Yavaş satırları ortalama
+Waterfall time smoothing (seconds)	Şelale zaman yumuşatma (saniye)
+Averages each waterfall row with the rows before it. 0 (default) shows every spectrum frame as it is, with no smoothing in time; higher values smooth the noise but smear short bursts over several rows.	Her şelale satırını önceki satırlarla ortalar. 0 (varsayılan) her spektrum karesini olduğu gibi gösterir, zamanda yumuşatma yoktur; daha yüksek değerler gürültüyü yumuşatır ama kısa patlamaları birkaç satıra yayar.
+Waterfall noise reduction	Şelale gürültü azaltma
+Spectrum range follows the noise floor	Spektrum aralığı gürültü tabanını izler
+The dB range of the spectrum follows the view.	Spektrumun dB aralığı görünümü izler.
+Levels in dB per Hz	Seviyeler dB/Hz cinsinden
+The noise floor stays put when the FFT size changes. Off: dB per bin.	FFT boyutu değiştiğinde gürültü tabanı yerinde kalır. Kapalı: dB/bin.
+Show dBm instead of dBFS	dBFS yerine dBm göster
+Levels as dBm where the radio is calibrated.	Radyonun kalibre edildiği yerde seviyeler dBm olarak.
+Fill under the spectrum line	Spektrum çizgisinin altını doldur
+Colour the area under the spectrum line.	Spektrum çizgisinin altındaki alanı renklendirir.
+Show the grid lines behind the spectrum.	Spektrumun arkasında ızgara çizgilerini göster.
+Mark the strongest peaks on the spectrum.	Spektrumdaki en güçlü tepeleri işaretle.
+Level readout at the cursor	İmlecde seviye okuması
+Show the level and frequency under the mouse pointer.	Fare işaretçisinin altındaki seviyeyi ve frekansı gösterir.
+Spectrum line thickness	Spektrum çizgisi kalınlığı
+How thick the spectrum line is drawn.	Spektrum çizgisinin ne kadar kalın çizileceği.
+Spectrum averaging (seconds)	Spektrum ortalaması (saniye)
+Time constant of the averaged trace. 0 shows the raw frames.	Ortalaması alınmış izin zaman sabiti. 0 ham kareleri gösterir.
+Max-hold fall (dB per second)	Maksimum tutma düşüşü (dB/saniye)
+How fast the max-hold line falls. 0 keeps it until reset.	Maksimum tutma çizgisinin ne kadar hızlı düştüğü. 0, sıfırlanana kadar tutar.
+Bins of the spectrum. Automatic picks 8192 to 32768 from the sample rate; more bins show finer detail and cost more CPU.	Spektrumun bin sayısı. Otomatik, örnekleme hızına göre 8192 ile 32768 arasını seçer; daha fazla bin daha ince ayrıntı verir ama daha çok işlemci harcar.
+Automatic|4096|8192|16384|32768|65536|131072|262144	Otomatik|4096|8192|16384|32768|65536|131072|262144
+Waterfall speed	Şelale hızı
+Rows per second. Every frame (default) is about 30; slower rows each keep the highest level of the frames in between.	Saniyedeki satır. Her kare (varsayılan) yaklaşık 30'dur; daha yavaş satırların her biri, aralarındaki karelerin en yüksek seviyesini tutar.
+Every frame|60 rows/s|10 rows/s|5 rows/s|2 rows/s|1 row/s|1 row per 10 s|1 row per minute	Her kare|60 satır/sn|10 satır/sn|5 satır/sn|2 satır/sn|1 satır/sn|10 sn'de 1 satır|dakikada 1 satır
+Max-hold line	Maksimum tutma çizgisi
+Min-hold line	Minimum tutma çizgisi
+Station names on the spectrum	Spektrumda istasyon adları
+Names from the band plan, the frequency database, FM, DAB, DVB and the memories on the spectrum and the waterfall.	Bant planından, frekans veritabanından, FM, DAB, DVB ve hafızalardan gelen adlar spektrumda ve şelalede gösterilir.
+Spectrum line colour	Spektrum çizgisi rengi
+The colour of the spectrum line. The colour-blind safe ones read for everybody.	Spektrum çizgisinin rengi. Renk körlerine uygun olanlar herkes için okunur.
+Soft white|Amber|Green|Cyan|Yellow|Orange (CB safe)|Sky blue (CB safe)|Pink|Light blue|Pale cyan|Pale steel	Yumuşak beyaz|Kehribar|Yeşil|Camgöbeği|Sarı|Turuncu (CB güvenli)|Gök mavisi (CB güvenli)|Pembe|Açık mavi|Soluk camgöbeği|Soluk çelik
+Max-hold line colour	Maksimum tutma çizgisi rengi
+The usual grey, or one of the line colours.	Olağan gri ya da çizgi renklerinden biri.
+Grey (default)|Soft white|Amber|Green|Cyan|Yellow|Orange (CB safe)|Sky blue (CB safe)|Pink|Light blue|Pale cyan|Pale steel	Gri (varsayılan)|Yumuşak beyaz|Kehribar|Yeşil|Camgöbeği|Sarı|Turuncu (CB güvenli)|Gök mavisi (CB güvenli)|Pembe|Açık mavi|Soluk camgöbeği|Soluk çelik
+Smooth the spectrum line	Spektrum çizgisini yumuşat
+Mild smoothing passes over the line; As the look keeps the look's own choice.	Çizgi üzerinden hafif bir yumuşatma geçer; Görünüm gibi, görünümün kendi seçimini korur.
+As the look|Off|1|2|3|4	Görünüm gibi|Kapalı|1|2|3|4
+Frequency scale	Frekans ölçeği
+Frequencies, or offsets from the tuned frequency.	Frekanslar ya da ayarlanan frekanstan uzaklıklar.
+As the look|Frequencies|Offsets from the tuned frequency	Görünüm gibi|Frekanslar|Ayarlanan frekanstan uzaklıklar
+Scale text size	Ölçek yazı boyutu
+Size of the scale numbers, times the look's own.	Ölçek sayılarının boyutu; görünümün kendi boyutuyla çarpılır.
+The wheel zoom eases in over a few frames. Off: it jumps.	Tekerlek yakınlaştırması birkaç karede yumuşakça gelir. Kapalı: atlar.
+Waterfall floor below the noise (dB)	Gürültünün altındaki şelale tabanı (dB)
+With the range following the noise floor: how far under the noise the darkest colour sits.	Aralık gürültü tabanını izlerken: en koyu rengin gürültünün ne kadar altında olduğu.
+Waterfall range (dB)	Şelale aralığı (dB)
+With the range following the noise floor: from the darkest to the brightest colour.	Aralık gürültü tabanını izlerken: en koyu renkten en parlak renge.
+Default range: bottom (dB)	Varsayılan aralık: alt (dB)
+Where the spectrum's scale starts after Reset and the range key (Ctrl+Home by default).	Sıfırladıktan ve aralık tuşundan (varsayılan olarak Ctrl+Home) sonra spektrum ölçeğinin nereden başladığı.
+Default range: top (dB)	Varsayılan aralık: üst (dB)
+Where the spectrum's scale ends after Reset and the range key.	Sıfırladıktan ve aralık tuşundan sonra spektrum ölçeğinin nerede bittiği.
+Range keys step (dB)	Aralık tuşu adımı (dB)
+How far the range keys (Ctrl+Up and Ctrl+Down by default) move the scale.	Aralık tuşlarının (varsayılan olarak Ctrl+Yukarı ve Ctrl+Aşağı) ölçeği ne kadar hareket ettirdiği.
+Spectrum click	Spektrum tıklaması
+Retune the radio or only move the decode offset (sticky LO).	Radyoyu yeniden ayarla ya da yalnızca kod çözme kaymasını taşı (yapışkan LO).
+Click centres the radio	Tıklama radyoyu merkeze alır
+Tune: press on the spectrum or waterfall to tune there and drag to keep tuning, Shift or Ctrl for fine steps; drag the frequency scale, right- or middle-drag, or the wheel over the scale to pan. Pan: a drag moves the view and a click tunes (the old OnAir).	Ayarla: spektrumda ya da şelalede basın, orada ayarlansın ve sürükleyerek ayarlamaya devam edin; ince adımlar için Shift ya da Ctrl. Kaydırmak için frekans ölçeğini sürükleyin, sağ ya da orta tuşla sürükleyin ya da ölçeğin üstünde tekerleği kullanın. Kaydır: sürükleme görünümü taşır, tıklama ayarlar (eski OnAir).
+Dragging the band moves the tuned frequency	Bandı sürükleyince ayarlanan frekans taşınır
+When you drag the view past the edge of the band, the tuned frequency moves with the radio. Off: only the radio centre moves.	Görünümü bandın kenarının ötesine sürüklediğinizde, ayarlanan frekans radyoyla birlikte hareket eder. Kapalı: yalnızca radyonun merkezi hareket eder.
+Click snaps to a multiple of (Hz)	Tıklama şunun katına oturur (Hz)
+Measure the channel width by itself	Kanal genişliğini kendi başına ölç
+The engine measures the width and switches (DVB).	Motor genişliği ölçer ve anahtarlar (DVB).
+Automatic gain	Otomatik kazanç
+The radio's gain is set by itself (Auto in the gain control); off: the gains you set.	Radyonun kazancı kendiliğinden ayarlanır (kazanç denetimindeki Otomatik); kapalı: sizin ayarladığınız kazançlar.
+Remove the DC spike	DC pikini kaldır
+Takes the centre spike of the radio out of the samples.	Radyonun merkez pikini örneklerden çıkarır.
+Correct IQ imbalance	IQ dengesizliğini düzelt
+Removes the mirror image a radio's IQ imbalance makes.	Bir radyonun IQ dengesizliğinin yarattığı ayna görüntüyü kaldırır.
+Tune off-centre by itself	Merkezden uzakta kendiliğinden ayarla
+Keeps the wanted signal away from the radio's centre spike.	İstenen sinyali radyonun merkez pikinden uzak tutar.
+Notch fixed spurs	Sabit parazitleri çentikle
+Finds carriers that never move (the radio's own) and removes them.	Hiç hareket etmeyen taşıyıcıları (radyonun kendisine ait olanları) bulur ve kaldırır.
+Cuts short pulses (ignition, power lines).	Kısa darbeleri keser (ateşleme, elektrik hatları).
+Noise blanker threshold	Gürültü susturucu eşiği
+Times the mean level that counts as a pulse. Lower cuts more.	Darbe sayılacak ortalama seviyeyi zamanlar. Düşük değer daha çok keser.
+Noise blanker width (us)	Gürültü susturucu genişliği (us)
+How long each cut is.	Her kesintinin ne kadar sürdüğü.
+Video pop-out stays on top	Video ayrık pencere her zaman üstte
+The pop-out video window stays above other windows.	Ayrılmış video penceresi diğer pencerelerin üstünde kalır.
+Show subtitles	Altyazıları göster
+Subtitles of the video modes, when the station sends them.	İstasyon gönderdiğinde video kiplerinin altyazıları.
+TV sound speakers	TV sesi hoparlörleri
+Automatic plays 5.1 or 7.1 TV sound (Dolby Digital, Dolby Digital Plus, the bed of Dolby Atmos) on as many speakers as the output device has, and mixes it to stereo otherwise. Or always stereo, stereo with Dolby Surround (Lt/Rt) matrix for a surround decoder, 5.1 or 7.1.	Otomatik, 5.1 ya da 7.1 TV sesini (Dolby Digital, Dolby Digital Plus, Dolby Atmos'un temeli) çıkış aygıtında olan hoparlör sayısınca çalar; yoksa stereoya karıştırır. Ya da her zaman stereo; surround kod çözücü için Dolby Surround (Lt/Rt) matrisli stereo, 5.1 ya da 7.1.
+Automatic (the device's speakers)|Stereo|Stereo, Dolby Surround (Lt/Rt)|5.1|7.1	Otomatik (aygıtın hoparlörleri)|Stereo|Stereo, Dolby Surround (Lt/Rt)|5.1|7.1
+Pass Dolby audio through to my receiver (bitstream, experimental)	Dolby sesini alıcıma aktar (bit akışı, deneysel)
+Sends Dolby Digital and Dolby Digital Plus (with its Dolby Atmos) untouched over HDMI or optical to an AV receiver or soundbar, which decodes it: OnAir decodes nothing. Works only with devices that accept a bitstream; a laptop's own speakers cannot take it. Not tested on real hardware yet. The volume is then set on the receiver.	Dolby Digital ve Dolby Digital Plus'ı (Dolby Atmos ile birlikte) HDMI ya da optik üzerinden bir AV alıcısına ya da ses çubuğuna değiştirmeden gönderir; onu alıcı çözer: OnAir hiçbir şeyi çözmez. Yalnızca bit akışı kabul eden aygıtlarla çalışır; dizüstü bilgisayarın kendi hoparlörleri bunu alamaz. Henüz gerçek donanımda test edilmedi. Ses seviyesi bunun yerine alıcıda ayarlanır.
+Output device	Çıkış aygıtı
+The sound output for every mode that has not picked its own in its Audio pop-up. Default: the system's.	Kendi Ses penceresinde kendi aygıtını seçmemiş her kip için ses çıkışı. Varsayılan: sistemin.
+Audio AGC for new modes	Yeni kipler için ses AGC'si
+The audio level control a mode starts with the first time you use it. Each mode keeps its own after that.	Bir kipin ilk kullanımda başladığı ses seviyesi denetimi. Bundan sonra her kip kendisininkini tutar.
+Off|Fast|Slow	Kapalı|Hızlı|Yavaş
+Squelch for new modes	Yeni kipler için sessizlik kapısı
+The squelch a mode starts with the first time you use it: off, by level, or by speech-to-noise.	Bir kipin ilk kullanımda başladığı sessizlik kapısı: kapalı, seviyeye göre ya da konuşma-gürültü oranına göre.
+Off|Level|Speech to noise	Kapalı|Seviye|Konuşma-gürültü
+Squelch opens at (dB)	Sessizlik kapısı açılır (dB)
+Level squelch: dBFS. Speech to noise: dB.	Seviye sessizlik kapısı: dBFS. Konuşma-gürültü: dB.
+FM bass (dB)	FM bas (dB)
+Tone control of FM broadcast.	FM yayınının ton denetimi.
+FM treble (dB)	FM tiz (dB)
+FM warm sound	FM sıcak ses
+FM audio bandwidth	FM ses bant genişliği
+Full is 15 kHz; narrower is quieter on a weak station.	Tam 15 kHz'dir; daha dar olan zayıf bir istasyonda daha sessiz çalar.
+Full (15 kHz)|12 kHz|8 kHz|5 kHz	Tam (15 kHz)|12 kHz|8 kHz|5 kHz
+Hide short drop-outs	Kısa kopmaları gizle
+Fills short gaps in TV and DAB sound instead of a click.	TV ve DAB sesinde tık sesi yerine kısa boşlukları doldurur.
+Loudness boost (dB)	Ses yükseltme (dB)
+Extra gain after the volume slider, with a soft limiter against clipping. Raise it when the sound is too quiet even at full volume; 0 is the old level.	Ses kaydırıcısından sonra ek kazanç; kırpmaya karşı yumuşak bir sınırlayıcıyla. Tam ses seviyesinde bile sesi çok kısıksa artırın; 0 eski seviyedir.
+Sound card rate (Hz)	Ses kartı hızı (Hz)
+The sample rate of the sound card input and output.	Ses kartı girişinin ve çıkışının örnekleme hızı.
+Passthrough output	Geçirme çıkışı
+The output that goes to the receiver. Empty: the TV sound's output. Linux: an ALSA device such as hdmi:CARD=0,DEV=0 (the receiver's HDMI port).	Alıcıya giden çıkış. Boşsa: TV sesinin çıkışı. Linux: hdmi:CARD=0,DEV=0 gibi bir ALSA aygıtı (alıcının HDMI girişi).
+IQ recording format	IQ kayıt biçimi
+Recordings folder	Kayıt klasörü
+Where recordings (IQ, audio, images, logs) are saved. Choose your own folder; default is inside the data folder.	Kayıtların (IQ, ses, resim, günlükler) kaydedildiği yer. Kendi klasörünüzü seçin; varsayılan veri klasörünün içidir.
+Data folder	Veri klasörü
+Where recordings, layouts and settings live.	Kayıtların, düzenlerin ve ayarların bulunduğu yer.
+IQ file name	IQ dosya adı
+Tokens: {mode} {freq} (MHz) {khz} {rate} (Msps) {date} {time} {utcdate} {utctime}. Empty: onair_{mode}_{freq}MHz_{rate}Msps_{date}-{time}. Keep {freq}MHz and {rate}Msps so OnAir can read the file back.	Belirteçler: {mode} {freq} (MHz) {khz} {rate} (Msps) {date} {time} {utcdate} {utctime}. Boşsa: onair_{mode}_{freq}MHz_{rate}Msps_{date}-{time}. OnAir dosyayı geri okuyabilsin diye {freq}MHz ve {rate}Msps'i koruyun.
+Split IQ recordings every (MB)	IQ kayıtlarını her (MB) bölün
+Starts a new file when one reaches this size. 0: one file.	Bir dosya bu boyuta ulaşınca yeni dosya başlatır. 0: tek dosya.
+Stop recording below free space (MB)	Boş alan şu değerin altına düşünce kaydı durdur (MB)
+An IQ recording stops when the disk has less than this left. 0: only when it is full.	Disk bundan az yer kaldığında IQ kaydı durur. 0: yalnızca disk dolunca.
+SigMF metadata beside IQ files	IQ dosyalarının yanında SigMF üst verisi
+Audio recording format	Ses kayıt biçimi
+WAV, FLAC or MP3 (MP3 needs the LAME library).	WAV, FLAC ya da MP3 (MP3 için LAME kitaplığı gerekir).
+Record audio only while there is sound	Yalnızca ses varken ses kaydet
+Leaves the silence out.	Sessizliği dışarıda bırakır.
+One audio file per transmission	İletim başına bir ses dosyası
+Keep recording audio across retunes	Yeniden ayarlarken ses kaydına devam et
+Off: a retune ends the file.	Kapalı: yeniden ayar dosyayı bitirir.
+FM: force mono	FM: zorla mono
+A weak station is quieter in mono.	Zayıf bir istasyon monoda daha kısık çalar.
+FM stereo	FM stereo
+Auto, mono, or stereo whenever a pilot is there.	Otomatik, mono ya da bir pilot sinyal olduğunda stereo.
+FM de-emphasis	FM vurgu azaltma
+RDS meanings	RDS anlamları
+Auto picks RBDS for odd tenths of a MHz; or force RDS (Europe) or RBDS (US).	Otomatik, tek onluklu MHz değerlerinde RBDS seçer; ya da RDS (Avrupa) ya da RBDS (ABD) zorlayın.
+FM squelch (dB SNR)	FM sessizlik kapısı (dB SNR)
+Default|1 min|5 min|30 min|1 h|6 h|24 h|Never|Custom	Varsayılan|1 dk|5 dk|30 dk|1 sa|6 sa|24 sa|Hiçbir zaman|Özel
+Teletext start page	Teletext başlangıç sayfası
+The page the teletext view opens on.	Teletext görünümünün açıldığı sayfa.
+Preferred TV language	Tercih edilen TV dili
+Language code for audio and subtitle choice, e.g. eng.	Ses ve altyazı seçimi için dil kodu, ör. eng.
+TV pause buffer (MB)	TV duraklatma arabelleği (MB)
+How much of the TV service is kept so Pause can go on later.	Duraklat'ın daha sonra devam edebilmesi için TV yayınından ne kadarının tutulacağı.
+Station latitude	İstasyon enlemi
+Degrees, north positive. Used by the maps, passes, ADS-B and distances.	Derece, kuzey pozitif. Haritalar, geçişler, ADS-B ve mesafeler için kullanılır.
+Station longitude	İstasyon boylamı
+Degrees, east positive.	Derece, doğu pozitif.
+Station locator	İstasyon konum kodu
+The Maidenhead locator of the position above. Type a locator or coordinates here and the latitude and longitude follow. The FT8, WSPR, PSK Reporter and Winlink locators use it unless you choose another there.	Yukarıdaki konumun Maidenhead konum kodu. Burada bir kod ya da koordinat yazın; enlem ve boylam buna uyar. FT8, WSPR, PSK Reporter ve Winlink konum kodları, orada başka bir tane seçmediğiniz sürece bunu kullanır.
+Station height (m)	İstasyon yüksekliği (m)
+Height of the antenna above sea level in metres. Used by the pass planner's look angles and Doppler.	Antenin deniz seviyesinden yüksekliği, metre. Geçiş planlayıcısının bakış açıları ve Doppler için kullanılır.
+Station name	İstasyon adı
+Show my location on maps	Konumumu haritalarda göster
+Range rings around my location	Konumumun etrafında menzil halkaları
+Circles around the marker at the distances below.	Aşağıdaki mesafelerde işaretçinin etrafındaki daireler.
+Range ring distances	Menzil halkası mesafeleri
+Comma separated, in the distance unit of Settings > Units (nm or km), up to 8, e.g. 50,100,200.	Virgülle ayrılmış, Ayarlar > Birimler'deki mesafe biriminde (nm ya da km), en fazla 8, ör. 50,100,200.
+Keys, mouse buttons and wheel	Tuşlar, fare düğmeleri ve tekerlek
+Every action with its keys: Set records a key, Clear removes it, Default puts it back. Conflicts are marked; import and export the whole set.	Her eylem ve tuşları: Ayarla bir tuş kaydeder, Temizle kaldırır, Varsayılan geri koyar. Çakışmalar işaretlenir; tüm kümeyi içe ve dışa aktarın.
+Mouse wheel changes sliders	Fare tekerleği kaydırıcıları değiştirir
+On (default): the wheel over a slider changes its value. Off: the wheel scrolls the panel instead, and sliders change only by dragging, clicking or the keyboard.	Açık (varsayılan): kaydırıcının üstündeki tekerlek değerini değiştirir. Kapalı: tekerlek bunun yerine paneli kaydırır, kaydırıcılar yalnızca sürükleme, tıklama ya da klavyeyle değişir.
+System notifications	Sistem bildirimleri
+Alerts (watch lists, automations, pass reminders) also go to the system's notification centre.	Uyarılar (izleme listeleri, otomasyonlar, geçiş hatırlatıcıları) sistemin bildirim merkezine de gider.
+Banner in OnAir	OnAir'da afiş
+Alerts show a banner at the top of the OnAir window.	Uyarılar OnAir penceresinin üstünde bir afiş gösterir.
+Banner time (seconds)	Afiş süresi (saniye)
+How long the banner stays.	Afişin ne kadar kaldığı.
+Alert sounds	Uyarı sesleri
+Alerts that play a sound play it. Off: silent.	Ses çalan uyarılar sesini çalar. Kapalı: sessiz.
+Quiet hours	Sessiz saatler
+No system notifications and no alert sounds between the two times below (the banner still shows).	Aşağıdaki iki saat arasında sistem bildirimi ve uyarı sesi yok (afiş yine gösterilir).
+Quiet from (minutes after midnight)	Şu saatten itibaren sessiz (gece yarısından sonraki dakika)
+e.g. 1320 is 22:00. Local time.	ör. 1320 saat 22:00. Yerel saat.
+Quiet until (minutes after midnight)	Şu saate kadar sessiz (gece yarısından sonraki dakika)
+e.g. 420 is 07:00. Local time.	ör. 420 saat 07:00. Yerel saat.
+Look for a new official version when the app starts.	Uygulama başladığında yeni resmi sürüm ara.
+Offer test versions too. Off: stable only.	Deneme sürümlerini de sun. Kapalı: yalnızca kararlı.
+Download updates by itself	Güncellemeleri kendiliğinden indir
+Download and install when a new version is found.	Yeni bir sürüm bulunduğunda indir ve kur.
+Automatic uses GitHub; or GitHub only; or a mirror only.	Otomatik GitHub'ı kullanır; ya da yalnızca GitHub; ya da yalnızca bir ayna.
+If GitHub cannot be reached, try the mirror address below for the update check.	GitHub'a ulaşılamazsa güncelleme denetimi için aşağıdaki ayna adresini deneyin.
+Mirror address	Ayna adresi
+https://host/{url} or a base address. The mirror sees that you check for updates.	https://host/{url} ya da bir temel adres. Ayna, güncelleme denetimi yaptığınızı görür.
+UDP output host	UDP çıkış sunucusu
+Where the transport stream output sends its packets.	Taşıma akışı çıkışının paketlerini gönderdiği yer.
+UDP output port	UDP çıkış portu
+The UDP port that the transport stream is sent to.	Taşıma akışının gönderildiği UDP portu.
+UDP output as RTP	UDP çıkışı RTP olarak
+Wrap the transport stream in RTP packets. Off: plain UDP.	Taşıma akışını RTP paketlerine sarar. Kapalı: düz UDP.
+Map tile server	Harita döşeme sunucusu
+Address of the map tiles with {z} {x} {y}. Empty: OpenStreetMap (https://tile.openstreetmap.org/{z}/{x}/{y}.png). Tiles of another server are cached apart. The server sees which map area you look at.	{z} {x} {y} ile harita döşemelerinin adresi. Boşsa: OpenStreetMap (https://tile.openstreetmap.org/{z}/{x}/{y}.png). Başka bir sunucunun döşemeleri ayrı önbelleğe alınır. Sunucu hangi harita alanına baktığınızı görür.
+Map colours	Harita renkleri
+The background (sea) colour, grid, outline, text and tile tint of every map, with presets and a reset. The default look is unchanged until you pick a colour.	Her haritanın arka plan (deniz) rengi, ızgara, çizgi, metin ve döşeme tonu; hazır ayarlar ve sıfırlama ile. Bir renk seçene kadar varsayılan görünüm değişmez.
+Map tile cache size (MB)	Harita döşeme önbelleği boyutu (MB)
+When the tiles take more room, the ones used longest ago are deleted.	Döşemeler daha fazla yer kaplarsa en uzun süredir kullanılmayanlar silinir.
+Map badges	Harita rozetleri
+Sign in with GitHub and earn badges for what you share to the live map (Server > Badges). Off until you sign in and turn on Earn badges; your profile and the leaderboard are on map.on-air.dev.	GitHub ile oturum açın ve canlı haritaya paylaştıklarınızla rozet kazanın (Sunucu > Rozetler). Oturum açıp Rozet kazan'ı açana kadar kapalıdır; profiliniz ve liderlik tablosu map.on-air.dev adresindedir.
+Keep map tiles between runs	Harita döşemelerini çalıştırmalar arasında tut
+Off: the tiles of a session are deleted when OnAir ends.	Kapalı: bir oturumun döşemeleri OnAir kapanınca silinir.
+Streamer mode	Yayıncı kipi
+Keeps private details off the screen while you stream or share it. The switches below say which. Also File > Streamer mode; a notice stays in the status line while it is on.	Yayın yaparken ya da paylaşırken özel ayrıntıları ekrandan uzak tutar. Aşağıdaki anahtarlar hangilerinin olduğunu söyler. Ayrıca Dosya > Yayıncı kipi; açıkken durum satırında bir not kalır.
+Hide my location	Konumumu gizle
+The station position, locator, name and height are not shown; maps, markers, range rings, distance and bearing from home and the region guess treat the position as not set. The stored position is not changed.	İstasyon konumu, konum kodu, adı ve yüksekliği gösterilmez; haritalar, işaretçiler, menzil halkaları, evden mesafe ve yön ile bölge tahmini konumu ayarlanmamış sayar. Kayıtlı konum değişmez.
+Hide callsigns and serial numbers	Çağrı işaretlerini ve seri numaralarını gizle
+The callsigns you entered for the ham uploads and services (PSKReporter, WSPRnet, SondeHub, Winlink, EchoLink, APRS, packet) and the rotator serial read as empty while Streamer mode is on, so nothing that needs them uploads or sends. Off by default. Typing in those fields while it is on does nothing; your saved values return when you turn it off.	Telsiz yüklemeleri ve hizmetler için girdiğiniz çağrı işaretleri (PSKReporter, WSPRnet, SondeHub, Winlink, EchoLink, APRS, paket) ve döndürücü seri numarası, Yayıncı kipi açıkken boş okunur; bunlara ihtiyaç duyan hiçbir şey yüklenmez ya da gönderilmez. Varsayılan olarak kapalı. Açıkken bu alanlara yazmak bir şey yapmaz; kapattığınızda kayıtlı değerleriniz geri gelir.
+Hide network addresses	Ağ adreslerini gizle
+The UDP output host, the update mirror and the map tile server are not shown in Settings.	UDP çıkış sunucusu, güncelleme aynası ve harita döşeme sunucusu Ayarlar'da gösterilmez.
+Hide file paths	Dosya yollarını gizle
+The data folder path is not shown in Settings.	Veri klasörünün yolu Ayarlar'da gösterilmez.
+What leaves this computer	Bu bilgisayardan neler çıkar
+The update check (when on) sends one HTTPS request to api.github.com, or to your mirror, with the header User-Agent: OnAir/<version>. GitHub therefore sees your IP address and the app version, nothing else. The plug-in Store (View > Plugins > Store) contacts its registry only when you press Refresh, open a plug-in's page or install one: HTTPS requests to the registry address with the header User-Agent: OnAir-Store/<version>; that server sees your IP address and the app version, nothing else. Sending your station to the map server and the Discord status are opt-in and off until you turn them on. The HFDL live ground-station list (below) is off until you turn it on.	Güncelleme denetimi (açıkken) api.github.com'a ya da aynanıza, User-Agent: OnAir/<sürüm> başlığıyla tek bir HTTPS isteği gönderir. Bu nedenle GitHub IP adresinizi ve uygulama sürümünü görür, başka hiçbir şeyi görmez. Eklenti Mağazası (Görünüm > Eklentiler > Mağaza) yalnızca Yenile'ye bastığınızda, bir eklentinin sayfasını açtığınızda ya da bir eklenti kurduğunuzda kayıt defterine ulaşır: User-Agent: OnAir-Store/<sürüm> başlığıyla kayıt defteri adresine HTTPS istekleri; bu sunucu IP adresinizi ve uygulama sürümünü görür, başka hiçbir şeyi görmez. İstasyonunuzu harita sunucusuna göndermek ve Discord durumu isteğe bağlıdır ve siz açana kadar kapalıdır. HFDL canlı yer istasyonu listesi (aşağıda) siz açana kadar kapalıdır.
+Casting to a TV or speaker	TV ya da hoparlöre yayınlama
+OnAir looks for TVs, speakers and Chromecasts on your network only when you press Find devices in the Cast list: one search packet (SSDP or mDNS) goes to your local network, never to the Internet. Casting sends the playing service from this computer to that device on your own network, using an address with a secret key; nothing is uploaded.	OnAir, TV, hoparlör ve Chromecast'leri yalnızca Yayın listesinde Aygıtları bul'a bastığınızda ağınızda arar: yerel ağınıza tek bir arama paketi (SSDP ya da mDNS) gider, internete asla gitmez. Yayın, çalan servisi bu bilgisayardan kendi ağınızdaki o aygıta, gizli anahtarlı bir adresle gönderir; hiçbir şey yüklenmez.
+Fetch online map tiles	Çevrimiçi harita döşemelerini getir
+The map screens load OpenStreetMap tiles (or your tile server's). Only tile numbers are sent; the server sees your IP address and the area. Off: offline maps only.	Harita ekranları OpenStreetMap döşemelerini (ya da kendi döşeme sunucunuzunkini) yükler. Yalnızca döşeme numaraları gönderilir; sunucu IP adresinizi ve alanı görür. Kapalı: yalnızca çevrimdışı haritalar.
+HFDL: live ground-station list (hfdl.observer)	HFDL: canlı yer istasyonu listesi (hfdl.observer)
+The HFDL Nearby view and the automatic band choice ask hfdl.observer which frequencies the ground stations use now: one HTTPS request to hfdl.observer/active.json at most every few minutes, only while the view is open or a band choice is automatic, with the header User-Agent: OnAir/<version>. The site sees your IP address and the app version; your position is never sent. Off: the squitters this receiver hears only. Never in Offline mode.	HFDL Yakındakiler görünümü ve otomatik bant seçimi, yer istasyonlarının şu an hangi frekansları kullandığını hfdl.observer'a sorar: görünüm açıkken ya da bir bant seçimi otomatikken, en fazla her birkaç dakikada bir hfdl.observer/active.json adresine tek bir HTTPS isteği, User-Agent: OnAir/<sürüm> başlığıyla. Site IP adresinizi ve uygulama sürümünü görür; konumunuz asla gönderilmez. Kapalı: yalnızca bu alıcının duyduğu squitter'lar. Çevrimdışı kipte asla.
+HFDL live list: minutes between requests	HFDL canlı liste: istekler arasındaki dakika
+How often the live ground-station list is asked for while it is used (2 minutes at the least).	Kullanıldığı sürece canlı yer istasyonu listesinin ne sıklıkla istendiği (en az 2 dakika).
+Low power mode	Düşük güç modu
+Slower redraws and background work to save battery.	Pili korumak için yeniden çizim ve arka plan işini yavaşlatır.
+Save power when hidden	Gizlendiğinde gücü koru
+Slower spectrum updates while the window is hidden or minimised.	Pencere gizliyken ya da küçültülmüşken spektrum güncellemeleri yavaşlar.
+No drawing while the window is minimised or hidden. Decoding goes on.	Pencere küçültüldüğünde ya da gizlendiğinde çizim yok. Kodçözme devam eder.
+Use GPU where available	Varsa GPU kullan
+Error correction (LDPC, Viterbi) runs on the graphics card for the modes that have a GPU stage. Off: the CPU does it all. The decoded result is the same.	Hata düzeltme (LDPC, Viterbi), GPU aşaması olan kipler için ekran kartında çalışır. Kapalı: işlemci hepsini yapar. Çözülen sonuç aynıdır.
+GPU per mode	Kip başına GPU
+Override the tick above for one mode. Modes without a GPU stage show a disabled tick and the reason.	Yukarıdaki işareti tek bir kip için geçersiz kılın. GPU aşaması olmayan kipler devre dışı bir işaret ve nedenini gösterir.
+DVB error correction on	DVB hata düzeltme açık
+CPU, GPU or Automatic (default) for the DVB-T2 LDPC decoder.	DVB-T2 LDPC kod çözücü için İşlemci, GPU ya da Otomatik (varsayılan).
+Performance overlay	Performans katmanı
+Frame rate, CPU per thread and wake-ups in a corner.	Bir köşede kare hızı, iş parçacığı başına işlemci ve uyanmalar.
+Add your own decoders as plug-ins (a native library plus a manifest). Plug-ins are listed in the mode list under PLUGINS. They run native code with this program's rights: install only ones you trust. The Store tab installs signed plug-ins from a registry when you ask (nothing is fetched by itself).	Kendi kodçözücülerinizi eklenti olarak ekleyin (yerel bir kitaplık ve bir bildirim dosyası). Eklentiler kip listesinde EKLENTİLER altında listelenir. Bu program haklarıyla yerel kod çalıştırırlar: yalnızca güvendiklerinizi kurun. Mağaza sekmesi, siz istediğinizde imzalı eklentileri bir kayıt defterinden kurar (kendiliğinden hiçbir şey indirilmez).
+Run a program or script when something is decoded, with the decoded fields in its arguments. Off until you tick Allow running programs in Automations.	Bir şey çözüldüğünde bir program ya da betik çalıştırın; çözülen alanlar argümanlarında yer alır. Otomasyonlarda Programların çalışmasına izin ver'i işaretleyene kadar kapalı.
+Settings profiles	Ayar profilleri
+Save every setting of this window and the keys under a name, switch between them (e.g. Home, Portable, Night), and export or import a profile as a file.	Bu penceredeki her ayarı ve tuşları bir ad altında kaydedin, aralarında geçiş yapın (ör. Ev, Taşınabilir, Gece) ve bir profili dosya olarak dışa ya da içe aktarın.
+Verbose logging	Ayrıntılı günlük
+USB transfer counts, data rates, stall restarts and frame times in the log. For bug reports.	Günlükte USB aktarım sayıları, veri hızları, tıkanma yeniden başlatmaları ve kare süreleri. Hata raporları için.
+FFmpeg libraries	FFmpeg kitaplıkları
+Bundled (default): the FFmpeg inside OnAir. External folder: your own FFmpeg build (shared libavcodec, libavutil, e.g. an official build with software codecs) is used by the optional add-ons that load FFmpeg at run time (AC-4, AVS+). OnAir ships and downloads no extra codecs; the TV, DAB and DRM decoders keep using the bundled FFmpeg.	Paketli (varsayılan): OnAir'ın içindeki FFmpeg. Harici klasör: kendi FFmpeg derlemeniz (paylaşılan libavcodec, libavutil; ör. yazılım kodekli resmi bir derleme), çalışma anında FFmpeg yükleyen isteğe bağlı eklentiler tarafından kullanılır (AC-4, AVS+). OnAir ek kodek göndermez ve indirmez; TV, DAB ve DRM kod çözücüleri paketli FFmpeg'i kullanmaya devam eder.
+Optional libraries and codecs	İsteğe bağlı kitaplıklar ve kodekler
+Every library OnAir loads at run time and does not ship (MP3, AAC, voice codecs, radio drivers), with found or missing, the folder to put it in and the official source.	OnAir'ın çalışma anında yüklediği ve kendisinin göndermediği her kitaplık (MP3, AAC, ses kodekleri, radyo sürücüleri); bulundu ya da eksik, koyulacağı klasör ve resmi kaynak ile.
+Log SDRconnect websocket traffic	SDRconnect websocket trafiğini günlüğe kaydet
+Write every message OnAir sends to and receives from SDRconnect (nRSP-ST) with a time stamp to sdrconnect-ws.log in the data folder. For bug reports. IQ data is not logged.	OnAir'ın SDRconnect'e (nRSP-ST) gönderdiği ve ondan aldığı her iletiyi, zaman damgasıyla veri klasöründeki sdrconnect-ws.log dosyasına yazar. Hata raporları için. IQ verisi günlüğe yazılmaz.
+Receiver on its own thread	Alıcı kendi iş parçacığında
+At high sample rates the receiver runs on a second CPU core, behind the front end, so a fast computer keeps up with more. Automatic: from 4 Msps on a computer with 4 or more cores, not in Low power mode. The results are the same; takes effect at the next Start.	Yüksek örnekleme hızlarında alıcı, ön uçun arkasında ikinci bir işlemci çekirdeğinde çalışır; böylece hızlı bir bilgisayar daha fazlasına yetişir. Otomatik: 4 veya daha fazla çekirdeği olan bir bilgisayarda 4 Msps'den itibaren, Düşük güç modunda değil. Sonuçlar aynıdır; bir sonraki Başlat'ta geçerli olur.
+Decoding threads (-1 = automatic)	Kodçözme iş parçacıkları (-1 = otomatik)
+How many worker threads the decoders use, 0 to 64. -1 lets OnAir choose from the number of CPU cores. A lower number leaves cores free for other programs; takes effect at the next start. The DECT2_THREADS environment variable still wins.	Kod çözücülerin kaç işçi iş parçacığı kullanacağı, 0 ile 64 arası. -1, OnAir'ın işlemci çekirdek sayısına göre seçmesini sağlar. Daha düşük bir sayı diğer programlar için çekirdek bırakır; bir sonraki başlatmada geçerli olur. DECT2_THREADS ortam değişkeni yine öncelikli olur.
+MIDI controller	MIDI denetleyici
+MIDI port	MIDI bağlantı noktası
+Part of the port's name. Empty uses the first MIDI input.	Bağlantı noktası adının bir parçası. Boşsa ilk MIDI girişi kullanılır.
