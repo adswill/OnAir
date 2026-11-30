@@ -11,6 +11,7 @@
 #include "ui/kit/session_list.h"
 #include "ui/kit/mode_frame.h"
 #include "ui/kit/mode_panel.h"
+#include "ui/ui_common.h"
 #include "dmr_map.h"
 #include <ctime>
 #include "dect2/trunkpool/tg_activity.h"
@@ -352,12 +353,8 @@ void callsView(App& a) {
         std::string vp;
         const bool plug = dect2::codec::pluginLoaded("ambe2", &vp);
         const bool mbe = plug || dect2::dmrAmbeAvailable(&vp);
-        ImGui::PushStyleColor(ImGuiCol_Text, mbe ? pal::okGreen() : pal::warnAmber());
-        ImGui::PushTextWrapPos(0);
-        ImGui::TextUnformatted(mbe ? (plug ? "Voice codec loaded: AMBE+2 plug-in. Encrypted calls are shown as ENC and not decoded." : "Voice codec loaded: AMBE+2 through the mbelib you installed. Encrypted calls are not decoded.")
-                                   : "Voice codec missing: DMR uses AMBE+2. Install the plug-in (see ?). Calls are still found and logged.");
-        ImGui::PopTextWrapPos();
-        ImGui::PopStyleColor();
+        if (mbe) helpHint(tr("Voice codec loaded"), plug ? tr("AMBE+2 plug-in. Encrypted calls are shown as ENC and not decoded.") : tr("AMBE+2 through the mbelib you installed. Encrypted calls are not decoded."));
+        else helpHint(tr("Voice codec missing"), tr("DMR uses AMBE+2. Install the plug-in from the help. Calls are still found and logged."));
         if (mbe) ImGui::TextDisabled("%s", vp.c_str());
         voiceKeysLink(a);   // encrypted DMR is detected and skipped (docs/KEYS.md); the Keys window explains what is supported
         ImGui::AlignTextToFramePadding();
@@ -382,7 +379,7 @@ void callsView(App& a) {
     }
     if (on && t.xpt.seen && ImGui::TreeNode(trw("Hytera XPT"))) {   // recognised from its control blocks: no setting
         ImGui::TextUnformatted(dect2::xptSummary(t.xpt).c_str());
-        ImGui::TextDisabled("%s", tr("Field positions from DSD-FME's findings; the maker publishes no description."));
+        helpHint(tr("Field positions"), tr("Inferred from the control blocks. The maker publishes no description."));
         for (int i = 0; i < 24; i++) {
             const auto& l = t.xpt.lsn[i];
             if (l.status < 0) continue;

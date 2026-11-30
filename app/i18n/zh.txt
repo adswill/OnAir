@@ -6226,7 +6226,6 @@ Fewest hops	最少跳数
 Field Day: your class and ARRL / RAC section, e.g. 2B EMA	野外日：你的组别和 ARRL / RAC 分区，例如 2B EMA
 Field offset (bits)	字段偏移（比特）
 Field polynomial (hex)	字段多项式（十六进制）
-Field positions from DSD-FME's findings; the maker publishes no description.	字段位置来自 DSD-FME 的发现；制造商未发布说明。
 Field width (bits)	字段宽度（比特）
 Figure	图形
 File (.ts)	文件（.ts）
