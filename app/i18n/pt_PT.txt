@@ -5982,7 +5982,6 @@ Waterfall colour range (automatic, on the noise floor). Drag to move it, scroll 
 Waterfall colour range. Drag to move it, scroll to widen or narrow it, double click for automatic.	Gama de cores da cascata. Arraste para a mover, desloque a roda para alargar ou estreitar, duplo clique para automático.
 Paused###wfbtn	Em pausa###wfbtn
 Waterfall###wfbtn	Cascata###wfbtn
-How vivid the colours are, apart from the level range: 0 is grey, 100% the map as it is, 200% twice as saturated (double click: 100%)	Quão vivas são as cores, à parte da gama de níveis: 0 é cinzento, 100% o mapa tal como está, 200% duas vezes mais saturado (duplo clique: 100%)
 Performance	Desempenho
 OpenGL runs in software here (%s): the processor draws every frame, beside the receiver.	O OpenGL corre aqui em software (%s): o processador desenha cada imagem, ao lado do recetor.
 Use low-power drawing	Usar desenho de baixo consumo
@@ -6422,7 +6421,6 @@ Found: %g s	Encontrado: %g s
 Found: %s, %g s	Encontrado: %s, %g s
 Found: %s	Encontrado: %s
 Advanced##ftxopt	Avançado##ftxopt
-Periods are from memory and drift with the Earth's motion; the search covers 0.02 % around the period. Check the ATNF pulsar catalogue before a long run.	Os períodos vêm da memória e derivam com o movimento da Terra; a pesquisa cobre 0,02 % em torno do período. Consulte o catálogo de pulsares ATNF antes de uma longa execução.
 Changing one of these turns Auto off.	Alterar um destes desliga o Automático.
 The same position as in every other mode (ADS-B antenna position, Passes, Map). It is marked on the map below.	A mesma posição que em todos os outros modos (posição da antena ADS-B, Passagens, Mapa). Está assinalada no mapa abaixo.
 computer clock corrected by %+.1f s	relógio do computador corrigido em %+.1f s
