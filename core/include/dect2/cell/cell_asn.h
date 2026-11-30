@@ -43,8 +43,8 @@ int bitsFor(long nValues);            // bits of a constrained whole number with
 
 struct Plmn { int mcc = -1, mnc = -1, mncDigits = 2; bool reserved = false; };
 std::string plmnText(const Plmn& p);  // "246-01"
-// SIB2 AC-BarringConfig as shown: the raw enumeration indices (the percentages and seconds are not shown until the table is checked
-// against TS 36.331); "" when the barring is not sent (factor -1)
+// SIB2 AC-BarringConfig as shown: factor index 0..15 -> p00..p95 (percent), time index 0..7 -> s4..s512 (seconds); "" when the barring
+// is not sent (factor -1)
 std::string lteBarringText(int factor, int time);
 
 struct LteSib1 {

@@ -49,10 +49,15 @@ std::string plmnText(const Plmn& p) {
     return b;
 }
 
+// AC-BarringConfig (TS 36.331 ASN.1 in SystemInformationBlockType2, spec line 16733): ac-BarringFactor ENUMERATED { p00, p05, ..., p95 } (16 values)
+// and ac-BarringTime ENUMERATED { s4, s8, ..., s512 } (8 values); the names carry the percentage and the seconds.
 std::string lteBarringText(int factor, int time) {
-    if (factor < 0) return "";
+    static const int kPct[16] = {0, 5, 10, 15, 20, 25, 30, 40, 50, 60, 70, 75, 80, 85, 90, 95};
+    static const int kSec[8] = {4, 8, 16, 32, 64, 128, 256, 512};
+    if (factor < 0 || factor > 15) return "";
+    const int t = time < 0 ? 0 : (time > 7 ? 7 : time);
     char b[64];
-    snprintf(b, sizeof b, "factor index %d of 15, time index %d of 7", factor, time < 0 ? 0 : time);
+    snprintf(b, sizeof b, "%d %%, %d s", kPct[factor], kSec[t]);
     return b;
 }
 

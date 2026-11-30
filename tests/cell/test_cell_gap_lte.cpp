@@ -12,9 +12,12 @@ using namespace dect2::cell;
 #include "../common/test_util.h"
 
 int main() {
-    // barring text: raw indices, nothing when the barring is not sent
+    // barring text: factor index 0..15 is p00..p95, time index 0..7 is s4..s512 (36.331 AC-BarringConfig); nothing when not sent
     CHECK(lteBarringText(-1, -1).empty(), "no barring config: empty text");
-    CHECK(lteBarringText(9, 2) == "factor index 9 of 15, time index 2 of 7", "barring text: %s", lteBarringText(9, 2).c_str());
+    CHECK(lteBarringText(9, 2) == "60 %, 16 s", "barring text p60/s16: %s", lteBarringText(9, 2).c_str());
+    CHECK(lteBarringText(0, 7) == "0 %, 512 s", "barring text p00/s512: %s", lteBarringText(0, 7).c_str());
+    CHECK(lteBarringText(15, 0) == "95 %, 4 s", "barring text p95/s4: %s", lteBarringText(15, 0).c_str());
+    CHECK(lteBarringText(16, 0).empty(), "factor index out of range: empty");
 
     // SIB2: signalling barred (factor 9, time 2), emergency barred, data config with factor 15 (95 %% allowed) and time 7
     {
