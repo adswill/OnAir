@@ -4697,3 +4697,153 @@ User data	Dane użytkownika
 Length field	Pole długości
 (as received; its coding is not public)	(jak odebrane; kodowanie nie jest publiczne)
 Sync bits	Bity synchronizacji
+(as received; the pattern is not public)	(jak odebrane; wzorzec nie jest publiczny)
+A carrier, then a modulation that is not A2 Manchester (A3 QPSK, ZE, Argos-4?): not decoded, its specification is not public	Nośna, a potem modulacja inna niż A2 Manchester (A3 QPSK, ZE, Argos-4?): nie jest dekodowana, jej specyfikacja nie jest publiczna
+from the dial	ze skali
+unmodulated	bez modulacji
+Burst	Seria
+no burst heard yet; a PTT sends about once a minute, and only nearby ones are heard on the ground	jeszcze nie słyszano serii; PTT nadaje mniej więcej raz na minutę, a na ziemi słychać tylko bliskie
+Offset	Przesunięcie
+no points yet	jeszcze brak punktów
+no A2 platform decoded yet	jeszcze nie zdekodowano platformy A2
+Last data	Ostatnie dane
+Burst frequencies of	Częstotliwości serii
+a PTT on the ground drifts slowly; one on a moving vehicle or aircraft shows its Doppler	PTT na ziemi dryfuje powoli; ten na pojeździe lub statku powietrznym w ruchu pokazuje swój Doppler
+The receiver is on the uplink. Tune to 465.9875 MHz (or pick Downlink above) during a MetOp pass; the pass planner (Tools > Satellite passes) lists MetOp-B / -C with the Argos downlink.	Odbiornik jest na łączu w górę. Nastrój 465.9875 MHz (albo wybierz Łącze w dół powyżej) podczas przelotu MetOp; planer przelotów (Narzędzia > Przeloty satelitów) wymienia MetOp-B / -C z łączem Argos w dół.
+followed	śledzony
+line over noise	linia nad szumem
+Bits	Bity
+HDLC flags	flagi HDLC
+Coding	Kodowanie
+not settled yet	jeszcze nieustalone
+with a good FCS	z poprawnym FCS
+Doppler, last 10 minutes (green measured; no MetOp above the horizon, or no TLEs / receiver position for a prediction)	Doppler, ostatnie 10 minut (zielone zmierzone; brak MetOp nad horyzontem albo brak TLE / położenia odbiornika do prognozy)
+Doppler, last 10 minutes: green measured, orange predicted for 	Doppler, ostatnie 10 minut: zielone zmierzone, pomarańczowe przewidziane dla 
+The two curves differ by the radio's own frequency error. When the pass planner tracks the pass it retunes for the Doppler, and the measured curve is what is left.	Krzywe różnią się błędem częstotliwości samego radia. Gdy planer przelotów śledzi przelot, dostraja się do Dopplera, a zmierzona krzywa to to, co zostaje.
+good	dobre
+Uplink 401.65 MHz	Łącze w górę 401.65 MHz
+Downlink 465.9875 MHz	Łącze w dół 465.9875 MHz
+Automatic: the downlink above 430 MHz, the uplink below (and for a file)	Automatycznie: łącze w dół powyżej 430 MHz, łącze w górę poniżej (i dla pliku)
+Downlink	Łącze w dół
+tune to 401.650 MHz (PTT uplink) or 465.9875 MHz (satellite downlink) and start the receiver	nastrój 401.650 MHz (łącze w górę PTT) albo 465.9875 MHz (łącze w dół satelity) i uruchom odbiornik
+decoded lately	ostatnio zdekodowane
+Link	Łącze
+downlink (satellite)	łącze w dół (satelita)
+uplink (PTTs)	łącze w górę (PTT)
+start the receiver to see platforms	uruchom odbiornik, aby zobaczyć platformy
+a burst of another modulation	seria innej modulacji
+drift	dryf
+step per burst	skok na serię
++-90 degrees instead of +-1.1 rad phase modulation	±90 stopni zamiast modulacji fazowej ±1,1 rad
+pass Doppler	Doppler przelotu
+Three made-up platforms in turn (24, 56 and 248 data bits) at their own frequencies. The 24 synchronisation bits are a stand-in: the real pattern is not public.	Trzy wymyślone platformy po kolei (24, 56 i 248 bitów danych) na własnych częstotliwościach. 24 bity synchronizacji są zastępcze: prawdziwy wzorzec nie jest publiczny.
+A continuous 400 bit/s Manchester signal with made-up HDLC frames, following the Doppler curve of a pass.	Ciągły sygnał Manchester 400 bit/s z wymyślonymi ramkami HDLC, podążający za krzywą Dopplera przelotu.
+Tune an inland VHF channel (156.3 - 162.0 MHz). The ATIS follows each transmission.	Nastrój kanał VHF śródlądowy (156.3 - 162.0 MHz). ATIS podąża za każdą transmisją.
+ATIS (ETSI EN 300 698-1 annex B) is sent by the radio of a ship on the European inland waterways when the operator lets go of the push-to-talk key: 1200 baud, 1300 / 2100 Hz tones in the DSC code. It is not AIS. The number is 9 + the country digits + the call sign (or 9 + the MMSI on radios programmed that way). The voice plays as narrow FM; the check symbol and the second copy of every symbol repair most errors.	ATIS (ETSI EN 300 698-1 załącznik B) jest wysyłany przez radio statku na europejskich drogach wodnych śródlądowych, gdy operator puści klawisz PTT: 1200 bodów, tony 1300 / 2100 Hz w kodzie DSC. To nie jest AIS. Numer to 9 + cyfry kraju + znak wywoławczy (albo 9 + MMSI w radiach tak zaprogramowanych). Głos brzmi jak wąski FM; symbol kontrolny i druga kopia każdego symbolu naprawiają większość błędów.
+Play the channel as narrow FM; decoding is the same either way	Odtwarzaj kanał jako wąski FM; dekodowanie jest takie samo
+ATIS number	Numer ATIS
+Call sign	Znak wywoławczy
+ok, repaired	w porządku, naprawiono
+no messages yet	jeszcze brak wiadomości
+Name for the selected number	Nazwa dla wybranego numeru
+Save name##atis	Zapisz nazwę##atis
+Kept in your ship name table (shared with the DSC and AIS screens), under the nine digits after the 9	Zapisywane w tabeli nazw statków (wspólnej z ekranami DSC i AIS) pod dziewięcioma cyframi po 9
+Call sign to ATIS number (ETSI EN 300 698-1 annex C): 9, the country digits (MID), the second letter of the call sign as 01 to 26, the four digits.	Znak wywoławczy na numer ATIS (ETSI EN 300 698-1 załącznik C): 9, cyfry kraju (MID), druga litera znaku wywoławczego jako 01 do 26, cztery cyfry.
+Call sign##atiscs	Znak wywoławczy##atiscs
+MID (country digits)##atismid	MID (cyfry kraju)##atismid
+two letters and four digits, for example PC8075	dwie litery i cztery cyfry, na przykład PC8075
+ATIS number to call sign	Numer ATIS na znak wywoławczy
+ATIS number##atisnum	Numer ATIS##atisnum
+ten digits	dziesięć cyfr
+as an MMSI:	jako MMSI:
+messages	wiadomości
+check failed	kontrola nieudana
+other DSC calls	inne wywołania DSC
+carrier offset	przesunięcie nośnej
+over the floor	ponad poziomem szumu
+Tones	Tony
+Emergency alerts	Alarmy ratunkowe
+area	obszar
+issued by	wydany przez
+Double-click (or press F) for full screen, Esc to leave	Dwukrotne kliknięcie (albo klawisz F) to pełny ekran, Esc wychodzi
+Enhance video	Popraw wideo
+Light: less noise, cheap. Full: also repairs combing, cleans colour edges, sharpens. Works live and on recordings.	Lekki: mniej szumu, tanio. Pełny: dodatkowo naprawia grzebieniowanie, czyści krawędzie kolorów i wyostrza. Działa na żywo i na nagraniach.
+Picture size: square pixels at 720 or 1080 lines, in the shape the picture has (4:3 or 16:9).	Rozmiar obrazu: kwadratowe piksele przy 720 lub 1080 liniach, w kształcie obrazu (4:3 lub 16:9).
+Extra sharpening that fades out as the noise rises and stops above a limit, so noise is not sharpened (Full). 0 = off.	Dodatkowe wyostrzanie, które zanika, gdy szum rośnie, i przestaje powyżej progu, więc szum nie jest wyostrzany (Pełny). 0 = wyłączone.
+Adaptive deinterlace##vdeint	Adaptacyjne odplecenie##vdeint
+Still parts keep the full picture; moving parts get their missing lines interpolated, so no combing.	Nieruchome części zachowują pełny obraz; ruchome dostają interpolowane brakujące linie, więc nie ma grzebieniowania.
+Motion denoise##vmc	Redukcja szumu ruchu##vmc
+Less noise on weak signals: earlier pictures are blended in along the motion, so moving edges stay sharp. Off for strong signals.	Mniej szumu przy słabych sygnałach: wcześniejsze obrazy są mieszane wzdłuż ruchu, więc krawędzie w ruchu pozostają ostre. Wyłączone dla silnych sygnałów.
+captions	napisy
+Teletext	Teletekst
+pages	strony
+3-D comb (still pictures)	Grzebień 3D (obrazy nieruchome)
+Takes colour from the frame before where the picture is still, so it is cut cleanly. Moving parts keep the normal comb. Off by default.	Pobiera kolor z poprzedniej klatki tam, gdzie obraz jest nieruchomy, więc jest czysto wycięty. Ruchome części zachowują zwykły grzebień. Domyślnie wyłączone.
+Sound noise gate	Bramka szumów dźwięku
+Mutes the FM sound between words, where only noise is left. Off keeps all sound. At weak signals it can also mute speech.	Wycisza dźwięk FM między słowami, gdzie zostaje tylko szum. Wyłączone zachowuje cały dźwięk. Przy słabych sygnałach może też wyciszać mowę.
+Weak FM sound	Słaby dźwięk FM
+Demodulates the FM sound with a phase-locked loop instead of the discriminator, which can keep the sound at weaker signals. Off keeps the classic demodulator.	Demoduluje dźwięk FM pętlą synchronizacji fazy zamiast dyskryminatorem, co może utrzymać dźwięk przy słabszych sygnałach. Wyłączone zachowuje klasyczny demodulator.
+Click a broadcast to select it.	Kliknij audycję, aby ją wybrać.
+Stream %d	Strumień %d
+Broadcast Code (up to 16 characters)	Kod audycji (do 16 znaków)
+Access	Dostęp
+Codec	Kodek
+Streams	Strumienie
+public	publiczny
+no broadcast yet	jeszcze brak audycji
+Broadcasts	Audycje
+No TV signal on this frequency: still listening...	Brak sygnału TV na tej częstotliwości: nadal słucham...
+No TV signal found here. Tune to a TV channel (or pick the standard by hand in the mode list).	Nie znaleziono tu sygnału TV. Nastrój kanał TV (albo wybierz standard ręcznie na liście trybów).
+Unsure what this is (%s): looking again...	Nie wiadomo, co to jest (%s): szukam ponownie...
+Unsure: %s. Pick the standard by hand in the mode list.	Niepewne: %s. Wybierz standard ręcznie na liście trybów.
+Found %s. The %s receiver is locking...	Znaleziono %s. Odbiornik %s się blokuje...
+Listening for a digital voice signal...	Nasłuchiwanie sygnału cyfrowego głosu...
+Unsure: 	Niepewne: 
+. Still listening...	. Nadal słucham...
+Found %s (%.0f %% sure): %s	Znaleziono %s (pewność %.0f %%): %s
+Listening to the channel...	Słucham kanału...
+TV (auto)	TV (auto)
+Digital voice (auto)	Cyfrowy głos (auto)
+Try again	Spróbuj ponownie
+heading	kurs
+%d vehicles	%d pojazdów
+Sweep peak	Szczyt przemiatania
+time (s)	czas (s)
+peak (dB)	szczyt (dB)
+nothing yet	jeszcze nic
+Could not reach the map server	Nie udało się połączyć z serwerem mapy
+Sign in with GitHub first.	Najpierw zaloguj się przez GitHub.
+The map server did not save it	Serwer mapy tego nie zapisał
+Saved.	Zapisano.
+GitHub sign-in goes through the OnAir plugin marketplace, which is not set up in this build yet.	Logowanie przez GitHub idzie przez marketplace wtyczek OnAir, który nie jest jeszcze skonfigurowany w tej wersji.
+Sign-in cancelled.	Logowanie anulowane.
+The code expired. Press Sign in with GitHub again.	Kod wygasł. Naciśnij ponownie Zaloguj przez GitHub.
+Signed in as	Zalogowano jako
+The sign-in was refused on GitHub.	Logowanie zostało odrzucone przez GitHub.
+Signed in with GitHub as	Zalogowano przez GitHub jako
+Sign out##badges	Wyloguj##badges
+Signs OnAir out of GitHub for the map badges and the plugin marketplace (one sign-in serves both).	Wylogowuje OnAir z GitHub dla odznak mapy i marketplace wtyczek (jedno logowanie obsługuje oba).
+Asking GitHub for a code...	Pobieranie kodu z GitHub...
+Open GitHub, sign in there and enter this code:	Otwórz GitHub, zaloguj się tam i wpisz ten kod:
+Open GitHub##badges	Otwórz GitHub##badges
+Copy code##badges	Kopiuj kod##badges
+Cancel##badgesignin	Anuluj##badgesignin
+Sign in with GitHub to earn badges for what you share to the live map, and to show them on a public profile if you want. OnAir shows a code that you enter on github.com; OnAir never sees your password and keeps no GitHub token. The same sign-in is used by the plugin marketplace.	Zaloguj się przez GitHub, aby zdobywać odznaki za to, co udostępniasz na mapie na żywo, i pokazywać je na profilu publicznym, jeśli chcesz. OnAir pokazuje kod, który wpisujesz na github.com; OnAir nigdy nie widzi hasła i nie przechowuje tokenu GitHub. Tego samego logowania używa marketplace wtyczek.
+Sign in with GitHub##badges	Zaloguj przez GitHub##badges
+Badge earned	Zdobyto odznakę
+View##badgetoast	Zobacz##badgetoast
+Badges...##mapbadges	Odznaki...##mapbadges
+Sign in with GitHub and earn badges for what you share to the live map; your profile and the leaderboard are on map.on-air.dev.	Zaloguj się przez GitHub i zdobywaj odznaki za to, co udostępniasz na mapie na żywo; profil i ranking są na map.on-air.dev.
+Badges	Odznaki
+Earn badges	Zdobywaj odznaki
+Your map posts carry your OnAir sign-in, and the map counts what you share for stats and badges. Off: posts are anonymous as before.	Twoje wpisy na mapie niosą Twoje logowanie OnAir, a mapa liczy to, co udostępniasz, do statystyk i odznak. Wyłączone: wpisy są anonimowe jak dotąd.
+Public profile and leaderboard	Profil publiczny i ranking
+Shows your badges and stats at map.on-air.dev/u/<your GitHub login>, lists you on the leaderboard and puts your top badge next to your map name. Off: only you can see them.	Pokazuje Twoje odznaki i statystyki pod adresem map.on-air.dev/u/<your GitHub login>, umieszcza Cię w rankingu i ustawia najlepszą odznakę obok nazwy na mapie. Wyłączone: widzisz je tylko Ty.
+Use my area for range badges	Użyj mojego obszaru do odznak zasięgu
+Sends the 6-character locator square of your receiver position (about 5 x 2.5 km) with each post, so the map can measure how far you hear. The map uses it for that post and does not store it. Off: no range badges.	Wysyła 6-znakowy kwadrat lokalizatora Twojego położenia odbiornika (około 5 x 2,5 km) z każdym wpisem, aby mapa mogła zmierzyć, jak daleko słyszysz. Mapa używa tego dla tego wpisu i tego nie przechowuje. Wyłączone: brak odznak zasięgu.
+Set your receiver position first (ADS-B map > receiver location).	Najpierw ustaw położenie odbiornika (mapa ADS-B > położenie odbiornika).
+Link my map name to this account	Powiąż moją nazwę na mapie z tym kontem
+Then only stations signed in with your GitHub account can use the name, and your badge can show next to it.	Wtedy tylko stacje zalogowane na konto GitHub mogą używać tej nazwy, a obok niej może być widoczna Twoja odznaka.
+Linked map name:	Powiązana nazwa na mapie:
+Sharing to the map is off.	Udostępnianie na mapę jest wyłączone.
+Turn it on in the Server menu.	Włącz to w menu Serwer.
