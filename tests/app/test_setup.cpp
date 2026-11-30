@@ -4,6 +4,7 @@
 // The setup wizard v2 (app/ui/setup_logic.h): the place search, the mapping from a place or a position to the country, ITU region, band
 // plan, FM step, DAB band III, TV plan and time zone for several countries, the interests, and who gets the wizard.
 #include "../../app/ui/setup_logic.h"
+#include "../../app/ui/start_open_logic.h"
 #include <cstdio>
 #include <filesystem>
 #include <fstream>
@@ -212,6 +213,29 @@ int main() {
             CHECK(generic != learn::radioBlurb(bd, ""), "board '%s' has no radio line", bd.c_str());
         }
         CHECK(std::string(learn::radioBlurb("rtltcp", "")).find("rtl_tcp") == 0 && std::string(learn::radioBlurb("airspyhf", "")).find("Airspy HF+") == 0, "rtl_tcp and Airspy HF+ are not taken for an RTL-SDR or an Airspy");
+    }
+
+    // ---- 4.9 start as a receiver: Open in, the start plan, the wizard's FM start, the fresh-profile defaults (ui/start_open_logic.h) ----
+    {
+        using namespace startopen;
+        CHECK(choiceOf(-1) == OpenLastMode && choiceOf(7) == OpenLastMode && choiceOf(0) == OpenLastMode, "Open in: an unknown value is the mode of the last run");
+        CHECK(choiceOf(1) == OpenGeneral && choiceOf(2) == OpenDecoder, "Open in: Listen (General) and the decoder keep their values");
+        CHECK(plan(OpenLastMode, false, true, false) == Plan::Saved, "the mode of the last run: the saved mode, even on a fresh profile");
+        CHECK(plan(OpenGeneral, false, true, false) == Plan::GeneralFm, "a fresh profile with a radio: General on the FM band");
+        CHECK(plan(OpenGeneral, false, false, false) == Plan::Saved, "a fresh profile without a radio: the listen wizard decides, the saved mode stays");
+        CHECK(plan(OpenGeneral, true, true, false) == Plan::General, "a finished setup: General, where it was left (no FM band jump)");
+        CHECK(plan(OpenGeneral, true, false, false) == Plan::General, "a finished setup without a radio: General still");
+        CHECK(plan(OpenDecoder, false, true, false) == Plan::Decoder && plan(OpenDecoder, true, true, false) == Plan::Decoder, "the decoder: never General");
+        CHECK(plan(OpenGeneral, false, true, true) == Plan::Saved && plan(OpenDecoder, true, true, true) == Plan::Saved, "a fixed start-up mode wins over Open in");
+        CHECK(wizardGeneralFm(OpenGeneral, "fm", true), "the wizard's FM start with Listen (General) and a radio opens General on the FM band");
+        CHECK(!wizardGeneralFm(OpenGeneral, "fm", false), "the wizard's FM start without a radio keeps the FM decoder");
+        CHECK(!wizardGeneralFm(OpenGeneral, "tv", true) && !wizardGeneralFm(OpenGeneral, "specan", true), "the wizard's other first interests keep their own mode");
+        CHECK(!wizardGeneralFm(OpenDecoder, "fm", true) && !wizardGeneralFm(OpenLastMode, "fm", true), "the decoder and the last mode keep the FM decoder");
+        CHECK(freshOpen() == OpenGeneral && freshAutoBand(), "a fresh profile opens in General with Auto from the band plan on");
+        const double fmLt = fmMhzOf("LT"), fmUs = fmMhzOf("US"), fmNone = fmMhzOf("");
+        CHECK(fmLt >= 76 && fmLt <= 110, "the FM start of Lithuania is in the FM band (%.2f)", fmLt);
+        CHECK(fmUs >= 87 && fmUs <= 109, "the FM start of the US is in the FM band (%.2f)", fmUs);
+        CHECK(fmNone > 0 && fmMhzOf("EU") == fmMhzOf("LT"), "an unknown country takes a sane FM start (%.2f)", fmNone);
     }
 
     if (failures) { std::printf("%d failures\n", failures); return 1; }

@@ -416,7 +416,8 @@ static void setupFinish(App& a, int how) {
         modepanel::setEasyMode(a.setupEasy);
         if (a.setupInterests) {
             applyInterests(a, d);
-            selectModeById(a, setup::startModeFor(a.setupInterests));
+            const std::string startId = setup::startModeFor(a.setupInterests);
+            if (!startOpenWizard(a, startId, setup::regionDefaults(d).fmMhz)) selectModeById(a, startId);   // 4.9: Listen (General) opens General on the FM band
         }
     }
     plat::prefs().setB("setupDone", true);

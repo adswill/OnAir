@@ -1032,6 +1032,9 @@ void firstStartAfterStart(App& a);            // ui/first_start.cpp: the receive
 void firstStartTick(App& a);                  // every frame
 void firstStartSay(const std::string& text);    // a note in the hint strip for about a minute and a half
 void firstStartHint(App& a);                  // its line in the hint strip
+void startOpenGeneral(App& a, bool fmBand, double fmMhz);   // ui/first_start.cpp (4.9): the General receiver, on the FM band when fmBand
+void startOpenFrame(App& a);                  // ui/first_start.cpp (4.9): Settings > Open in, at the first frame after the start-up
+bool startOpenWizard(App& a, const std::string& startModeId, double fmMhz);   // ui/first_start.cpp (4.9): the wizard's start; true when General took it
 const char* curModeName(const App& a);        // ui/mode_hints.cpp: the name of the current mode-list entry (null: none)
 std::string modeAntennaNote(const ModeDef& m);
 void modeHintsLine(App& a, bool antenna = true);   // ui/mode_hints.cpp: next pass, satellite visibility and other per-mode hints under the next step line (antenna false: without the antenna line)

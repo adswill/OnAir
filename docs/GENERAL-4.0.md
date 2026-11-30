@@ -66,7 +66,7 @@ The faceplate, tiles, docking, classic and touch interfaces keep their own layou
 |---|---|
 | Status | the status lines (RX lamp, summary, network-radio sample losses, auto-detect, transcripts) |
 | Source | radio, sample rate, source options (file, synthetic, sound card), gain, tuner, radio settings |
-| Radio | demodulator grid (new: DSB, RAW, CW-L, SAM as a button), Auto from the band plan (new, off), filter presets and a bandwidth slider (new), squelch Off / Level / Auto with Set and the meter, AGC or fixed gain, FM de-emphasis, CW pitch, AM Auto quality, its noise reduction, enhanced treble, the AM detector, the noise blanker and its level |
+| Radio | demodulator grid (new: DSB, RAW, CW-L, SAM as a button), Auto from the band plan (new; on for a fresh profile, off for an existing one, with "Auto" shown by the demodulator button), filter presets and a bandwidth slider (new), squelch Off / Level / Auto with Set and the meter, AGC or fixed gain, FM de-emphasis, CW pitch, AM Auto quality, its noise reduction, enhanced treble, the AM detector, the noise blanker and its level |
 | Audio | volume, mute, the speaker settings (output device), audio clean-up and voice inversion buttons, high-pass / low-pass / notch filters, the neural noise remover (NFM, WFM, AM) |
 | Display | peak hold, spectrum and waterfall dB ranges with Auto, layout, look, reset, palette, tuner style; FFT size, averaging and waterfall speed (new here; they were only in the corner popups), the 4.0 layout switch |
 | Recording | record WAV / FLAC / MP3, the recordings folder, one file per transmission and its count, the REC time and path, errors, pre-roll, hang, channel IQ |
@@ -97,7 +97,7 @@ The faceplate, tiles, docking, classic and touch interfaces keep their own layou
    Ctrl+B (Cmd+B) shows or hides the sidebar. These keys were not used before. Alt+M (mute) and Alt+Up / Alt+Down (volume) are left
    as they were, and so are 1-9, Space, M, F, I and C. The list is also in the tooltip of the demodulator button and in the "(?) shortcuts"
    line of the Radio section.
-5. **Auto from the band plan** is off by default. When it is on and the frequency moves into another band, the demodulator and the filter
+5. **Auto from the band plan** is on for a fresh profile and off for an existing one (a saved choice is kept; 4.9, "Auto" shows by the demodulator button while it is on). Start: Settings > General > Open in (the mode of the last run, Listen (General), or the decoder); a fresh profile with a radio opens in Listen (General) on the FM band of its region. When it is on and the frequency moves into another band, the demodulator and the filter
    are set for that band. The band comes from the active band plan, or from built-in ranges when the plan has nothing there:
    - FM broadcast: WFM 180 kHz.
    - AM broadcast, MW, LW and the shortwave broadcast bands: AM.
