@@ -424,6 +424,7 @@ void Engine::applyReset() {
     for (auto& h : rxHfm_) h.reset();
     rxRpr_.reset();
     rxCats_.reset();
+    rxMobitex_.reset();
     rxSidewalk_.reset();
     rxP3i_.reset();
     rxDvbNip_.reset();
@@ -611,6 +612,7 @@ void Engine::feedReceiver(int a, const cf32* x, size_t n) {
     if (a >= 401 && a <= 412) { rxAvRoad_.feed(x, n); return; }   // aviation, rail and road modes
     if (a == 301) { rxAdsl_.feed(x, n); rxFlarm_.feed(x, n); return; }
     if (a == 901) { rxCats_.feed(x, n); return; }   // CATS
+    if (a == 911) { rxMobitex_.feed(x, n); return; }   // MOBITEX
     if (a == 906) { rxSidewalk_.feed(x, n); return; }   // Amazon Sidewalk
     if (a == 910) { rxP3i_.feed(x, n); return; }   // PilotAware P3i
     if (a == 905) { rxDvbNip_.feed(x, n); return; }   // DVB-NIP
@@ -821,6 +823,7 @@ void Engine::resetReceiver(int a) {
     case 431: case 432: case 433: case 434: case 435: case 436: case 437: case 438: case 439: case 440: rxHfu_[a - 431].reset(); break;
     case kHfuHdrFamily + 1: case kHfuAle3gFamily + 1: case kHfuLink11Family + 1: case kHfu4481Family + 1: rxHfm_[a - kHfuExtraActiveFirst].reset(); break;
     case 901: rxCats_.reset(); break;
+    case 911: rxMobitex_.reset(); break;
     case 906: rxSidewalk_.reset(); break;
     case 910: rxP3i_.reset(); break;
     case 905: rxDvbNip_.reset(); break;

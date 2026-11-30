@@ -442,6 +442,7 @@ int Engine::pollMode(int a, RxTelemetry& t, uint64_t* seqs) {
     case 604: case 605: case 606: case 607:   /* kHfuHdrFamily + 1 .. kHfu4481Family + 1 */ return pollStd(rxHfm_[a - kHfuExtraActiveFirst], a, t, hfmSeq_[a - kHfuExtraActiveFirst], &RxTelemetry::hfutil);   // STANAG 4539 (603), 3G-ALE (604), Link 11 (605), STANAG 4481 (606)
     case 905: return pollStd(rxDvbNip_, 905, t, seqs[904], &RxTelemetry::dvbnip);   // DVB-NIP (slot 904)
     case 901: return pollStd(rxCats_, 901, t, seqs[900], &RxTelemetry::cats);   // CATS (slot 900)
+    case 911: return pollStd(rxMobitex_, 911, t, seqs[910], &RxTelemetry::mobitexTel);   // MOBITEX (slot 910)
     case 906: return pollStd(rxSidewalk_, 906, t, seqs[905], &RxTelemetry::sidewalk);   // Amazon Sidewalk (slot 905)
     case 910: return pollStd(rxP3i_, 910, t, seqs[909], &RxTelemetry::p3i);   // PilotAware P3i (slot 909)
     case 908: return pollStd(rxWhart_, 908, t, seqs[907], &RxTelemetry::whart);   // WirelessHART (slot 907)
