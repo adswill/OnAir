@@ -5,6 +5,7 @@
 // of a moving target, range ellipses, two-file source.
 #include "../common/tmp_path.h"
 #include "dect2/radar/passive.h"
+#include "dect2/radar/passive_csv.h"
 #include <cmath>
 #include <cstdio>
 #include <cstring>
@@ -140,6 +141,21 @@ int main() {
         std::remove(ra); std::remove(rb);
         TwoFileSource bad("/nonexistent/a", rb, 1, 1);
         CHECK(!bad.ok(), "missing file");
+    }
+    // ---- track list as CSV: a header, then one row per confirmed track
+    {
+        std::vector<Track> trs(3);
+        trs[0].id = 1; trs[0].r = 42e3; trs[0].rdot = -120; trs[0].snrDb = 18; trs[0].confirmed = true;
+        trs[1].id = 2; trs[1].r = 55e3; trs[1].rdot = 30; trs[1].snrDb = 12; trs[1].confirmed = true;
+        trs[2].id = 3; trs[2].r = 60e3; trs[2].confirmed = false;
+        const std::string csv = tracksCsv(trs, 3.0);
+        int lines = 0;
+        for (char c : csv) if (c == '\n') lines++;
+        CHECK(lines == 3, "csv has a header and two confirmed tracks (%d lines)", lines);
+        CHECK(csv.rfind("track,range_km,rate_mps,doppler_hz,snr_db\r\n", 0) == 0, "csv header");
+        CHECK(csv.find("\r\n1,42.0,-120,+40.0,18\r\n") != std::string::npos, "csv row for track 1");
+        CHECK(csv.find("\r\n2,55.0,+30,-10.0,12\r\n") != std::string::npos, "csv row for track 2");
+        CHECK(csv.find("\r\n3,") == std::string::npos, "unconfirmed track left out");
     }
     printf(fails ? "FAILED %d\n" : "ok\n", fails);
     return fails ? 1 : 0;

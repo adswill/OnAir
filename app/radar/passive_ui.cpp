@@ -7,7 +7,10 @@
 // and the receiver. Nothing here talks to a radio: see docs/passive-radar.md for what is and is not verified.
 #include "../app.h"
 #include "../ui/scale.h"
+#include "dect2/common/diag.h"
 #include "dect2/radar/passive.h"
+#include "dect2/radar/passive_csv.h"
+#include "ui/kit/mode_export_ui.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -301,6 +304,13 @@ void windowPanel(App& a) {
     ImGui::SameLine();
     ImGui::BeginChild("##prright", ImVec2(0, 0), false);
     ImGui::TextUnformatted(tr("Tracks"));
+    {
+        static std::string csvNote;
+        ImGui::SameLine();
+        const double csvLambda = S.radar ? S.radar->config().caf.lambda() : 3.0;
+        if (kit::exportButton(trw("Save CSV..."), trw("The confirmed tracks as a table"), "radar-tracks", ".csv", [&] { return tracksCsv(S.tracks, csvLambda); }, csvNote) < 0) DIAG(151759, "The track list could not be written (%s).", csvNote.c_str());
+        kit::exportNote(csvNote);
+    }
     if (ImGui::BeginTable("##prtracks", 5, ImGuiTableFlags_SizingStretchProp | ImGuiTableFlags_RowBg)) {
         ImGui::TableSetupColumn("#"); ImGui::TableSetupColumn(tr("Range km")); ImGui::TableSetupColumn(tr("Rate m/s")); ImGui::TableSetupColumn(tr("Doppler Hz")); ImGui::TableSetupColumn("SNR");
         ImGui::TableHeadersRow();
