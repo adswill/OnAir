@@ -6113,3 +6113,153 @@ set	activado
 not set	desactivado
 Cell reselection: CBQ %s, reselect offset %d dB, temporary offset %d dB, penalty time code %d	Reselección de celda: CBQ %s, desplazamiento de reselección %d dB, desplazamiento temporal %d dB, código de tiempo de penalización %d
 SI13: BCCH change mark %d, SI change field %d, RAC %d, SPGC CCCH support %s, priority access threshold %d, network control order %d	SI13: marca de cambio BCCH %d, campo de cambio SI %d, RAC %d, soporte SPGC CCCH %s, umbral de acceso prioritario %d, orden de control de red %d
+GPRS cell options (octets 7 - 23): %s	Opciones de celda GPRS (octetos 7 - 23): %s
+SI13: GPRS mobile allocation or PBCCH present, not decoded	SI13: asignación móvil GPRS o PBCCH presente, no decodificada
+contents not decoded, raw octets:	contenido no decodificado, octetos sin procesar:
+GPRS / EDGE: the cell sends SI13	GPRS / EDGE: la celda envía SI13
+3G / 4G neighbour information: the cell sends SI2quater	Información de celdas vecinas 3G / 4G: la celda envía SI2quater
+Band: %s	Banda: %s
+CCCH load: %llu blocks, %.0f%% paging, %.0f%% assignments, %.0f%% rejects, %.0f%% idle (message kinds only, no contents read)	Carga CCCH: %llu bloques, %.0f%% búsquedas, %.0f%% asignaciones, %.0f%% rechazos, %.0f%% inactivo (solo tipos de mensaje, sin leer contenido)
+downlink / uplink MHz (R = railway band)	enlace descendente / ascendente MHz (R = banda ferroviaria)
+Extended neighbours: ARFCN list:	Vecinas ampliadas: lista de ARFCN:
+more BCCH neighbours (SI2bis):	más vecinas BCCH (SI2bis):
+When is the band open##bandopen	¿Cuándo está abierta la banda?##bandopen
+7 days##bo	7 días##bo
+30 days##bo	30 días##bo
+your own spots by band and UTC hour: the number is the days with spots in that hour; the tooltip has the spots and the farthest	tus propios spots por banda y hora UTC: el número son los días con spots en esa hora; la información emergente muestra los spots y el más lejano
+No spots yet.	Aún no hay spots.
+My name	Mi nombre
+My QTH	Mi QTH
+Audio Hz	Audio Hz
+The middle of your signal in the audio passband. Choose a clear spot on the waterfall.	El centro de tu señal en la banda de paso de audio. Elige un punto despejado en la cascada.
+Start and end tones	Tonos de inicio y fin
+Two tones at the lowest and highest tone of the signal, one second at the start and at the end, so the other station can tune you in on the waterfall.	Dos tonos en el tono más bajo y más alto de la señal, de un segundo al inicio y al final, para que la otra estación te sintonice en la cascada.
+Match speed	Igualar velocidad
+Your keyer follows the speed of the CW station in focus (the decoder's WPM), rounded, 5 to 45 WPM.	Tu manipulador sigue la velocidad de la estación CW en foco (las WPM del decodificador), redondeada, de 5 a 45 WPM.
+Focus RX here	Enfocar RX aquí
+Set RX here	Poner RX aquí
+ARMED: click to disarm	ARMADO: clic para desarmar
+Arm TX	Armar TX
+Nothing is sent unless this is armed. Without a licence or outside the amateur bands OnAir warns you and still sends: you are responsible.	No se envía nada si no está armado. Sin licencia o fuera de las bandas de radioaficionado, OnAir te avisa y aun así envía: tú eres responsable.
+Halt TX	Detener TX
+Hellschreiber is a picture: see the Hellschreiber view of the receiver.	Hellschreiber es una imagen: mira la vista Hellschreiber del receptor.
+Callsigns heard (click to work):	Indicativos escuchados (clic para trabajar):
+RST sent	RST enviado
+RST rcvd	RST recibido
+Macros:	Macros:
+Sends the buffer as one transmission. Needs Arm; a missing licence or a frequency outside the amateur bands is a warning, not a lock.	Envía el búfer como una sola transmisión. Necesita Armar; una licencia que falta o una frecuencia fuera de las bandas de radioaficionado es un aviso, no un bloqueo.
+Log QSO	Registrar QSO
+Edit QSO	Editar QSO
+Log a QSO	Registrar un QSO
+Submode	Submodo
+Power W	Potencia W
+Date (YYYYMMDD)	Fecha (AAAAMMDD)
+On (HHMMSS)	Inicio (HHMMSS)
+Off (HHMMSS)	Fin (HHMMSS)
+QTH	QTH
+QSL sent	QSL enviada
+QSL rcvd	QSL recibida
+Exch sent	Intercambio enviado
+Exch rcvd	Intercambio recibido
+DUPE in this contest	DUPE en este concurso
+Worked before on	Trabajado antes en
+Log it	Registrar
+Ctrl+Enter saves	Ctrl+Intro guarda
+Built-in country table (about 200 entities)	Tabla de países integrada (unas 200 entidades)
+entities	entidades
+prefixes	prefijos
+Search: call, grid, country, band:20m, mode:FT8, qsl:n ...	Buscar: indicativo, locator, país, band:20m, mode:FT8, qsl:n ...
+Add QSO	Añadir QSO
+Undo	Deshacer
+Redo	Rehacer
+Import ADIF	Importar ADIF
+Writes the QSOs shown (all of them when the search is empty) as an ADIF file, e.g. to sign with TQSL for LoTW.	Escribe los QSO mostrados (todos si la búsqueda está vacía) como archivo ADIF, por ejemplo para firmar con TQSL para LoTW.
+Country file	Archivo de países
+Mark QSL not received	Marcar QSL no recibida
+Mark QSL received	Marcar QSL recibida
+Show on the map	Mostrar en el mapa
+Show all QSOs with this call	Mostrar todos los QSO con este indicativo
+QSOs	QSO
+grids	locators
+confirmed	confirmados
+Longest distance	Distancia máxima
+QSOs in the last hour of operating	QSO en la última hora de operación
+Per band	Por banda
+Per mode	Por modo
+Per continent	Por continente
+Per hour of the day	Por hora del día
+worked	trabajados
+W worked, C confirmed (QSL card or LoTW). Mark a QSL in the log with a right click on the QSO.	W trabajados, C confirmados (tarjeta QSL o LoTW). Marca una QSL en el registro con clic derecho en el QSO.
+Still needed	Aún necesarios
+total W / C	total W / C
+Contest mode	Modo concurso
+Every QSO logged gets the contest id and the exchange; the serial number counts up; dupes are marked in the decode list.	Cada QSO registrado recibe el id del concurso y el intercambio; el número de serie sube; los duplicados se marcan en la lista de decodificaciones.
+My CQ zone	Mi zona CQ
+My ITU zone	Mi zona ITU
+My grid	Mi locator
+My exchange	Mi intercambio
+From my station	Desde mi estación
+Next serial	Siguiente serie
+Go on from the log	Continuar desde el registro
+Sent exchange	Intercambio enviado
+Dupe sheet	Hoja de duplicados
+QSOs in	QSO en
+Cabrillo export	Exportar Cabrillo
+Operators	Operadores
+Club	Club
+Export Cabrillo...	Exportar Cabrillo...
+Grayline	Línea gris
+Long path	Camino largo
+CQ only	Solo CQ
+sun at my station	sol en mi estación
+, in the grayline now	, en la línea gris ahora
+Enter your grid locator for the paths, distances and bearings.	Introduce tu locator para los caminos, distancias y rumbos.
+New only	Solo nuevos
+This band	Esta banda
+call or country	indicativo o país
+Stations heard in the last hour (from your own decodes). Double click: call the station.	Estaciones escuchadas en la última hora (de tus propias decodificaciones). Doble clic: llamar a la estación.
+Your callsign and your grid locator go into every message and every log entry.	Tu indicativo y tu locator van en cada mensaje y en cada registro.
+From my position: 	Desde mi posición:
+4 or 6 characters, e.g. KO24 or KO24pq. The Map view of OnAir shows the locator of any place.	4 o 6 caracteres, por ejemplo KO24 o KO24pq. La vista de mapa de OnAir muestra el locator de cualquier lugar.
+That does not look like a callsign.	Eso no parece un indicativo.
+A grid is 2 letters, 2 digits and optionally 2 letters (KO24 / KO24pq).	Un locator son 2 letras, 2 dígitos y opcionalmente 2 letras (KO24 / KO24pq).
+Callsign of	Indicativo de
+OnAir transmits only after you press Arm. It warns you when no licence is set or the signal lies outside an amateur band or your country's plan, and then leaves the decision to you: you are responsible for being allowed to transmit. Your own licence class and band plan are yours to follow.	OnAir transmite solo después de que pulses Armar. Te avisa cuando no hay licencia configurada o la señal está fuera de una banda de radioaficionado o del plan de tu país, y entonces te deja la decisión a ti: eres responsable de estar autorizado a transmitir. Tú debes seguir tu propia clase de licencia y plan de bandas.
+You are also responsible for your hardware: overdriving the output or a long duty cycle can damage the radio. While you transmit, and for 10 minutes after, nothing is uploaded to the OnAir map server.	También eres responsable de tu equipo: sobrecargar la salida o un ciclo de trabajo largo puede dañar la radio. Mientras transmites, y durante 10 minutos después, no se sube nada al servidor de mapas de OnAir.
+Licence class	Clase de licencia
+choose or type	elige o escribe
+Use the region of my grid	Usar la región de mi locator
+The band bar warns when the dial is outside your region's band.	La barra de bandas avisa cuando el dial está fuera de la banda de tu región.
+I hold an amateur licence for this callsign and will follow its rules	Tengo una licencia de radioaficionado para este indicativo y seguiré sus normas
+Without it OnAir warns you when you transmit: you are responsible for being allowed to.	Sin ella, OnAir te avisa al transmitir: tú eres responsable de estar autorizado.
+Written into the log (TX_PWR) and shown to you; OnAir does not set the rig's power.	Se escribe en el registro (TX_PWR) y se te muestra; OnAir no fija la potencia del equipo.
+Callsign lookup (optional)	Consulta de indicativo (opcional)
+PTT: a Hamlib rig keys the transmitter over CAT; none means VOX (the rig keys on the audio). Audio out is the sound card that feeds the rig. Receive audio comes from the radio source chosen in the toolbar (an SDR, or the rig's sound card as an audio source).	PTT: un equipo Hamlib activa el transmisor por CAT; ninguno significa VOX (el equipo se activa con el audio). La salida de audio es la tarjeta de sonido que alimenta el equipo. El audio de recepción viene de la fuente de radio elegida en la barra de herramientas (un SDR, o la tarjeta de sonido del equipo como fuente de audio).
+Start with a low level and raise it until the rig shows a little power and no ALC.	Empieza con un nivel bajo y súbelo hasta que el equipo muestre algo de potencia y nada de ALC.
+licence class	clase de licencia
+power	potencia
+antenna	antena
+Next: pick a band in the band bar, wait for the decodes, then double click a CQ (or press F7 to answer the best one). Arm TX before the first transmission. F1 opens the guide.	Siguiente: elige una banda en la barra de bandas, espera las decodificaciones y luego haz doble clic en un CQ (o pulsa F7 para responder al mejor). Arma TX antes de la primera transmisión. F1 abre la guía.
+Arm TX has no shortcut on purpose: it is always a click.	Armar TX no tiene atajo a propósito: siempre es un clic.
+Keyboard shortcuts	Atajos de teclado
+The dial frequency (MHz). The band bar below goes to the frequency you last used on that band in this mode.	La frecuencia del dial (MHz). La barra de bandas inferior va a la frecuencia que usaste por última vez en esa banda y en este modo.
+Receive level. Right click to calibrate it to S units (enter what a known signal reads in dBm).	Nivel de recepción. Clic derecho para calibrarlo en unidades S (introduce lo que marca una señal conocida en dBm).
+dBm = dBFS +	dBm = dBFS +
+0 = not calibrated. S9 is -73 dBm below 30 MHz and -93 dBm above.	0 = sin calibrar. S9 es -73 dBm por debajo de 30 MHz y -93 dBm por encima.
+Usual	Habitual
+Back to the usual frequency of this mode on this band (forgets the remembered one).	Vuelve a la frecuencia habitual de este modo en esta banda (olvida la recordada).
+More modes	Más modos
+Every other amateur mode OnAir decodes (JS8Call, SSTV, digital voice, packet, SSB / AM / FM): opens its own screen. Your log, callbook and spots stay in the Ham view.	Cada otro modo de radioaficionado que OnAir decodifica (JS8Call, SSTV, voz digital, paquetes, SSB / AM / FM): abre su propia pantalla. Tu registro, libro de indicativos y spots se quedan en la vista Ham.
+Spot sources (off by default)	Fuentes de spots (desactivadas por defecto)
+Privacy: a DX cluster and the Reverse Beacon Network are telnet servers that ask for your callsign; OnAir sends only that. POTA and SOTA spots are read from their public pages; nothing about you is sent. PSK Reporter is asked which stations heard your callsign (the callsign is in the request). Nothing runs while it is off.	Privacidad: un DX cluster y la Reverse Beacon Network son servidores telnet que piden tu indicativo; OnAir envía solo eso. Los spots de POTA y SOTA se leen de sus páginas públicas; no se envía nada sobre ti. A PSK Reporter se le pregunta qué estaciones escucharon tu indicativo (el indicativo va en la petición). Nada se ejecuta mientras esté desactivado.
+DX cluster	DX cluster
+cluster host	servidor del cluster
+RBN (CW, RTTY)	RBN (CW, RTTY)
+RBN digital (FT8, FT4)	RBN digital (FT8, FT4)
+PSK Reporter: who hears me	PSK Reporter: quién me escucha
+Enter your callsign first: the cluster, RBN and PSK Reporter need it.	Introduce primero tu indicativo: el cluster, RBN y PSK Reporter lo necesitan.
+Alert on needed stations	Avisar de estaciones necesarias
+new DXCC	nuevo DXCC
+on a new band	en una banda nueva
+in a new mode	en un modo nuevo
+new zone	zona nueva
