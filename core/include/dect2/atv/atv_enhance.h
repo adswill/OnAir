@@ -25,6 +25,7 @@ struct AtvEnhParams {
     int mcDenoise = 1;           // 1 = motion-compensated luma denoise (atv_enhance_mc.h) where the noise is above ~4 levels; 0 = off
     // advanced: 1 = the level's default, 0 = that step off, up to 2
     float temporal = 1, spatial = 1, chroma = 1, sharpen = 1;
+    float noiseSharpen = 1;     // 0..2: noise-aware sharpening after the scaling (atv_sharpen.h, Full); 1 = mild, fades out with the noise
 };
 
 class AtvEnhancer {
