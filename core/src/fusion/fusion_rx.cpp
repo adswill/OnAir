@@ -289,18 +289,22 @@ struct FusionReceiver::Impl {
         }
         double e = 0;
         std::vector<uint8_t> bits((size_t)fusion::kFrameBits);
+        float sf[fusion::kFrameBits];   // soft bits (positive = a 1): the MSB is 1 below zero, the LSB 1 beyond +-2 levels
         for (int i = 0; i < fusion::kFrameDibits; i++) {
-            const int lv = slice((float)((v[i] - d) / g));
+            const float x = (float)((v[i] - d) / g);
+            const int lv = slice(x);
             const double r = v[i] - g * s[i] - d;
             e += r * r;
             const int dib = fusion::levelDibit(lv);
             bits[(size_t)(2 * i)] = (uint8_t)(dib >> 1);
             bits[(size_t)(2 * i + 1)] = (uint8_t)(dib & 1);
+            sf[2 * i] = std::max(-3.f, std::min(3.f, -x));
+            sf[2 * i + 1] = std::max(-3.f, std::min(3.f, std::fabs(x) - 2.f));
         }
         const float snr = (float)(10 * std::log10(5 * g * g / std::max(e / fusion::kFrameDibits, 1e-9)));
         if (acq && snr < 4) return false;
         fusion::FrameContent c;
-        if (!fusion::parseFrameBits(bits.data(), c)) { tel.blocksBad++; return false; }
+        if (!fusion::parseFrameBits(bits.data(), c, sf)) { tel.blocksBad++; return false; }
         polarity = pol;
         tel.inverted = pol < 0;
         tel.cfoHz = d + afcApplied;
