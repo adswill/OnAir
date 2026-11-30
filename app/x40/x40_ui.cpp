@@ -17,6 +17,7 @@
 #include <algorithm>
 #include <cstdio>
 #include <string>
+#include <vector>
 
 bool notchAdd(App& a, double rfHz);
 
@@ -63,11 +64,29 @@ void x40PlotDraw(const X40Plot& p, int id) {
     ImGui::PopID();
 }
 
+// VLF MSK: a system notification for each on-air / off-air / bit-rate row of the monitor, once per row. Rows are newest first; the first look only syncs.
+void vlfNotify(const X40Telemetry& t) {
+    static double notedSec = 0; static bool synced = false;
+    if (t.rows.empty()) return;
+    const double newest = t.rows.front().timeSec;
+    if (!synced || newest < notedSec) { synced = true; notedSec = newest; return; }
+    std::vector<const X40Row*> fresh;
+    for (const X40Row& r : t.rows) { if (r.timeSec <= notedSec) break; if (r.kind == "Transmitter") fresh.push_back(&r); }
+    notedSec = newest;
+    if (!plat::prefs().getB("notifySystem", true)) return;
+    for (auto it = fresh.rbegin(); it != fresh.rend(); ++it) {
+        const X40Row& r = **it;
+        const std::string title = r.id == "on" ? tr("VLF transmitter on air") : r.id == "off" ? tr("VLF transmitter off air") : tr("VLF transmitter changed bit rate");
+        plat::notify(title, tr(r.text.c_str()));
+    }
+}
+
 template <int V> bool live(const App& a) { return a.rx.standard == dect2::x40::activeOfVariant(V); }
 
 template <int V> void tab(App& a) {
     if constexpr (V == dect2::x40::Scada) { scadaTab(a); return; }   // its stored messages stay readable while stopped
     if (!live<V>(a)) { ImGui::TextDisabled("%s", tr(a.engine.running() ? "starting" : "stopped")); return; }
+    if constexpr (V == dect2::x40::VlfMsk) vlfNotify(a.rx.x40);
     const X40Telemetry& t = a.rx.x40;
     ImGui::PushFont(a.mono, 0); ImGui::TextUnformatted(t.headline.c_str()); ImGui::PopFont();
     if constexpr (V == dect2::x40::OokPulse) {
