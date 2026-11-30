@@ -43,7 +43,7 @@ OnAir 4.8 adds ten new modes (MUSE Hi-Vision, DVB-NIP, Auracast, LR-FHSS, Wirele
 - **ATSC 3.0 programme guide** (A/332 ESG) in the TV guide and in the channel scan (#729, thanks @Felbs).
 - **Raspberry Pi image**: first-boot config, ready to flash (docs/RASPBERRY-PI.md).
 - **FELiNET and aprs.fi upload for CATS** (#643): off by default, uses the callsign from Station settings.
-- **GNSS**: a Kalman position and velocity filter, velocity from Doppler with a VTG sentence, weak-signal lock gates, longer acquisition rounds, an RTCM 3.x decoder and an NTRIP client for RTK-lite (docs/gnss-rtk.md), and Galileo search without a GPS fix.
+- **GNSS**: a Kalman position and velocity filter, velocity from Doppler with a VTG sentence, weak-signal lock gates, longer acquisition rounds, Galileo search without a GPS fix, and an RTCM 3.x decoder with an NTRIP client that read correction streams (docs/gnss-rtk.md; they do not change the position yet).
 - **Exports**: Save buttons for AIS (KML, GPX), RID, ASTERIX, radiosonde (CSV, GPX), BGAN, ALE, HF beacons, X40 and KAWS.
 - **Maps**: APRS stations with OnAir's own symbol icons, the CATS balloon track and altitude against time, a Yaesu System Fusion call log with a position map, a DGPS reference station map with range rings.
 - **Talkgroup and vendor names**: NXDN, EDACS and SmartNet talkgroup names; vendor names beside Bluetooth Classic addresses.
