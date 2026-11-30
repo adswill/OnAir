@@ -3870,3 +3870,403 @@ Other programs	Другие программы
 Calibration of this radio	Калибровка этого радио
 This radio's frequency correction, I/Q balance, carrier leak and measured output power. Saved per radio and applied to every transmission on it.	Поправка частоты этого радио, баланс I/Q, утечка несущей и измеренная выходная мощность. Сохраняется для каждого радио и применяется ко всем его передачам.
 Quit OnAir?##exitask	Выйти из OnAir?##exitask
+A recording is running: it ends when OnAir quits.	Идёт запись: она останавливается при выходе из OnAir.
+The receiver is running.	Приёмник работает.
+Quit OnAir?	Выйти из OnAir?
+Settings > General > Confirm before quitting	Настройки > Общие > Подтверждать выход
+Quit	Выход
+IQ recording stopped: the disk is almost full	Запись IQ остановлена: на диске почти не осталось места
+button	кнопка
+checkbox	флажок
+edit	поле ввода
+checked	отмечено
+not checked	не отмечено
+expanded	развёрнуто
+collapsed	свёрнуто
+unlabelled	без подписи
+General	Общие
+Appearance	Оформление
+Recording and files	Запись и файлы
+Network and updates	Сеть и обновления
+Privacy	Конфиденциальность
+Streamer	Стример
+Plug-ins and scripts	Плагины и скрипты
+Keyboard and mouse	Клавиатура и мышь
+Notifications	Уведомления
+Profiles	Профили
+The interface language. Same as the system follows the computer.	Язык интерфейса. Тот же, что у системы.
+Choose which modes the mode lists, picker and keys 1-9 show.	Выберите режимы, которые показывают списки режимов, выбор и клавиши 1–9.
+Start-up mode	Режим при запуске
+The mode OnAir opens with: the one you had last (default) or always the same one.	Режим, с которым открывается OnAir: последний использованный (по умолчанию) или всегда один и тот же.
+Open in	Открывать в
+The screen OnAir opens with: the mode of the last run (default), Listen (General), or the decoder (the mode of the last run, never General). A new profile opens in Listen (General) on the FM band.	Экран, с которым открывается OnAir: режим последнего запуска (по умолчанию), Прослушивание (Общие) или декодер (режим последнего запуска, но не Общие). Новый профиль открывается в Прослушивании (Общие) на диапазоне FM.
+The mode of the last run|Listen (General)|The decoder	Режим последнего запуска|Прослушивание (Общие)|Декодер
+Start-up frequency	Частота при запуске
+The frequency OnAir starts on: the last one (default) or a fixed frequency below.	Частота, на которой стартует OnAir: последняя (по умолчанию) или фиксированная, указанная ниже.
+The last frequency|A fixed frequency	Последняя частота|Фиксированная частота
+Fixed start-up frequency (MHz)	Фиксированная частота при запуске (МГц)
+Used when Start-up frequency is A fixed frequency.	Используется, когда «Частота при запуске» — «Фиксированная частота».
+Start the receiver when OnAir starts	Запускать приёмник вместе с OnAir
+Opens the radio you used last and starts receiving at once. Off (default): press Start.	Открывает радио, которым вы пользовались последним, и сразу начинает приём. Выкл. (по умолчанию): нажмите «Старт».
+After a crash, restore the last session	После сбоя восстанавливать последний сеанс
+When OnAir did not end normally: ask (default), restore it at once, or never offer it.	Если OnAir завершился некорректно: спрашивать (по умолчанию), восстанавливать сразу или никогда не предлагать.
+Ask|Always restore|Never offer	Спрашивать|Всегда восстанавливать|Никогда не предлагать
+Keep the frequency when changing mode	Сохранять частоту при смене режима
+Changing mode keeps the frequency the radio is on instead of jumping to the new mode's default (the Mode Browser has the same checkbox; Shift-click does it once).	При смене режима частота остаётся прежней, а не переходит к умолчанию нового режима (в обозревателе режимов есть такой же флажок; Shift+щелчок делает это разово).
+Confirm before quitting	Подтверждать выход
+Ask before the window closes: never (default), only while the radio receives or records, or always.	Спрашивать перед закрытием окна: никогда (по умолчанию), только пока идёт приём или запись, или всегда.
+Never|While receiving or recording|Always	Никогда|Во время приёма или записи|Всегда
+Rich Presence: tell Discord which mode you listen to. Off until you turn it on.	Rich Presence: сообщать Discord, какой режим вы слушаете. Выключено, пока не включите.
+Show the frequency in Discord	Показывать частоту в Discord
+Include the tuned frequency in the Discord status.	Указывать настроенную частоту в статусе Discord.
+Colour palette	Цветовая палитра
+Terminal, Instrument, Mono, Dev A (graphite) or Dev B (terminal green).	Terminal, Instrument, Mono, Dev A (графит) или Dev B (зелёный терминал).
+Simple layout	Простой макет
+Fewer menus: Listen, Decode, Record, Settings and Help, larger buttons, everything else under More. Off by default; nothing else changes.	Меньше меню: Прослушивание, Декодирование, Запись, Настройки и Справка, крупнее кнопки, остальное в «Ещё». По умолчанию выключено; ничего другого не меняется.
+Speak the interface (screen reader)	Озвучивать интерфейс (экранный диктор)
+OnAir says the item you reach with the Tab and arrow keys, the mode and the frequency out loud through the system voice (Windows speech, VoiceOver voice on macOS, speech-dispatcher on Linux). Works together with the keyboard: Tab, the arrow keys, Space and Enter. Off by default.	OnAir проговаривает элемент, на который вы переходите клавишами Tab и стрелками, а также режим и частоту системным голосом (речь Windows, голос VoiceOver на macOS, speech-dispatcher в Linux). Работает вместе с клавиатурой: Tab, стрелки, Пробел и Enter. По умолчанию выключено.
+Reduce motion	Уменьшить движение
+Indicators that pulse (the transmit lamp, the direction finder, the guided tour) stay steady instead.	Пульсирующие индикаторы (лампа передачи, пеленгатор, экскурсия по программе) остаются неподвижными.
+Light or high contrast	Светлая или высококонтрастная тема
+Dark (default), light, or black/white/yellow high contrast.	Тёмная (по умолчанию), светлая или высококонтрастная чёрно-бело-жёлтая.
+Replace the accent colour of the interface.	Заменить акцентный цвет интерфейса.
+Layout of the interface	Расположение интерфейса
+Sidebar (default), Scope, Tiles, Faceplate and the Scope variants, Panel.	Sidebar (по умолчанию), Scope, Tiles, Faceplate и варианты Scope, Panel.
+Level, gain and S-meter bars: Bars (default) or Analogue dials, small moving-coil meters with a needle, a peak marker and coloured zones.	Полосы уровня, усиления и S-метра: Полосы (по умолчанию) или Аналоговые шкалы — небольшие стрелочные приборы с иглой, маркером пика и цветными зонами.
+Bars|Analogue dials	Полосы|Аналоговые шкалы
+Unified layout	Единый макет
+Spectrum and waterfall stay above the decoded views instead of separate tabs.	Спектр и водопад остаются над декодированными видами, а не на отдельных вкладках.
+RX / TX / Ham / Scan buttons size	Размер кнопок RX / TX / Ham / Scan
+Size of the big RX, TX, Ham and Scan buttons at the top. 1 is the default; smaller leaves more room.	Размер больших кнопок RX, TX, Ham и Scan вверху. 1 — по умолчанию; меньше — больше места.
+Scale of all text and controls (also Ctrl+ and Ctrl-).	Масштаб всего текста и элементов управления (также Ctrl+ и Ctrl-).
+Font look	Вид шрифта
+Clean (default), Current or Compact.	Clean (по умолчанию), Current или Compact.
+Back to the new interface, Sidebar layout, no touch mode, no docking. Also Ctrl+Shift+M and View > Restore the default view.	Вернуть новый интерфейс, макет Sidebar, без сенсорного режима и без стыковки. Также Ctrl+Shift+M и Вид > Восстановить вид по умолчанию.
+Big buttons, an on-screen keypad and a full-screen mode picker for tablets.	Крупные кнопки, экранная клавиатура и выбор полноэкранного режима для планшетов.
+Touch control size	Размер элементов управления касанием
+Height and padding of the touch interface's buttons, top bar and dock. Smaller leaves more room for the panels on small screens.	Высота и отступы кнопок сенсорного интерфейса, верхней панели и дока. Меньше — больше места для панелей на маленьких экранах.
+Small|Compact|Default|Large|Extra large	Мелкий|Компактный|По умолчанию|Крупный|Очень крупный
+Touch text size	Размер текста для касания
+Extra text scale of the touch interface.	Дополнительный масштаб текста сенсорного интерфейса.
+Time display	Отображение времени
+Show times in UTC or in this computer's local time, with or without the zone label.	Показывать время в UTC или в местном времени этого компьютера, с обозначением часового пояса или без него.
+Aircraft units	Единицы для самолётов
+ADS-B, Mode A/C and HFDL: aviation units (knots, feet, nautical miles) or metric (km/h or m/s, metres, km). Only what is shown and exported changes; the feeds stay in aviation units.	ADS-B, Mode A/C и HFDL: авиационные единицы (узлы, футы, морские мили) или метрические (км/ч или м/с, метры, км). Меняется только то, что показывается и экспортируется; потоки остаются в авиационных единицах.
+Aviation (kt, ft, nm)|Metric	Авиационные (кт, фт, мор. мили)|Метрические
+Metric speed	Метрическая скорость
+km/h or m/s, when the aircraft units are metric.	км/ч или м/с, когда единицы для самолётов метрические.
+Previews of the looks	Предпросмотр вида
+Hover a colour palette, layout, font look, text size or waterfall colour map (in Settings and the View menu) to see a small picture of the interface with it. Nothing changes until you pick one.	Наведите курсор на цветовую палитру, макет, вид шрифта, размер текста или цветовую карту водопада (в Настройках и меню Вид), чтобы увидеть небольшой пример интерфейса. Ничего не меняется, пока не выберете.
+Mouse wheel action	Действие колёсика мыши
+Without modifiers, choose whether the wheel tunes by the step on the VFO band and zooms elsewhere, always tunes, or always zooms. Ctrl and Shift retain their usual zoom actions.	Без модификаторов выберите, настраивает ли колёсико частоту шагом на полосе VFO, а в остальных случаях масштабирует, всегда настраивает или всегда масштабирует. Ctrl и Shift сохраняют обычные действия масштабирования.
+tune on VFO band else zoom|tune only|zoom only	настройка на полосе VFO, иначе масштаб|только настройка|только масштаб
+Waterfall colours	Цвета водопада
+The colour map of the waterfall.	Цветовая карта водопада.
+Waterfall range follows the noise floor	Диапазон водопада следует за шумовым уровнем
+The intensity range tracks the noise so weak signals show.	Диапазон яркости следует за шумом, чтобы были видны слабые сигналы.
+Waterfall contrast curve	Кривая контраста водопада
+Below 1 lifts weak signals.	Значения ниже 1 поднимают слабые сигналы.
+Waterfall colour intensity	Насыщенность цветов водопада
+How vivid the waterfall colours are, apart from the level range: 0 is grey, 1 the map as it is, 2 twice as saturated.	Насколько яркими будут цвета водопада, помимо диапазона уровней: 0 — серый, 1 — карта как есть, 2 — вдвое насыщеннее.
+Waterfall brightness	Яркость водопада
+Shifts every level.	Сдвигает все уровни.
+Waterfall contrast	Контраст водопада
+Stretches the levels.	Растягивает уровни.
+Clock time on the waterfall	Время на водопаде
+Label rows with the clock time instead of seconds ago.	Подписывать строки временем по часам вместо «секунд назад».
+Average slow rows	Усреднять медленные строки
+A slow waterfall shows the average of the frames in between, not the highest level.	Медленный водопад показывает среднее кадров между строками, а не максимальный уровень.
+Waterfall time smoothing (seconds)	Сглаживание водопада по времени (секунды)
+Averages each waterfall row with the rows before it. 0 (default) shows every spectrum frame as it is, with no smoothing in time; higher values smooth the noise but smear short bursts over several rows.	Усредняет каждую строку водопада с предыдущими строками. 0 (по умолчанию) показывает каждый кадр спектра как есть, без сглаживания по времени; большие значения сглаживают шум, но размазывают короткие всплески на несколько строк.
+Waterfall noise reduction	Шумоподавление водопада
+A 2D smoothing of the waterfall.	Двумерное сглаживание водопада.
+Spectrum range follows the noise floor	Диапазон спектра следует за шумовым уровнем
+The dB range of the spectrum follows the view.	Диапазон спектра в дБ следует за видом.
+Levels in dB per Hz	Уровни в дБ на Гц
+The noise floor stays put when the FFT size changes. Off: dB per bin.	Уровень шума не сдвигается при изменении размера FFT. Выкл.: дБ на отсчёт.
+Show dBm instead of dBFS	Показывать dBm вместо dBFS
+Levels as dBm where the radio is calibrated.	Уровни в dBm там, где приёмник откалиброван.
+Fill under the spectrum line	Заливка под линией спектра
+Colour the area under the spectrum line.	Окрашивать область под линией спектра.
+Show the grid lines behind the spectrum.	Показывать сетку за спектром.
+Mark the strongest peaks on the spectrum.	Отмечать самые сильные пики на спектре.
+Level readout at the cursor	Отсчёт уровня у курсора
+Show the level and frequency under the mouse pointer.	Показывать уровень и частоту под указателем мыши.
+Spectrum line thickness	Толщина линии спектра
+How thick the spectrum line is drawn.	Толщина линии спектра.
+Spectrum averaging (seconds)	Усреднение спектра (секунды)
+Time constant of the averaged trace. 0 shows the raw frames.	Постоянная времени усреднённой кривой. 0 показывает сырые кадры.
+Max-hold fall (dB per second)	Спад максимума (дБ в секунду)
+How fast the max-hold line falls. 0 keeps it until reset.	Как быстро падает линия максимума. 0 — держать до сброса.
+Bins of the spectrum. Automatic picks 8192 to 32768 from the sample rate; more bins show finer detail and cost more CPU.	Отсчёты спектра. Автоматически выбирает 8192–32768 по частоте дискретизации; больше отсчётов — точнее, но больше нагрузка на процессор.
+Automatic|4096|8192|16384|32768|65536|131072|262144	Автоматически|4096|8192|16384|32768|65536|131072|262144
+Waterfall speed	Скорость водопада
+Rows per second. Every frame (default) is about 30; slower rows each keep the highest level of the frames in between.	Строк в секунду. Каждый кадр (по умолчанию) — около 30; более медленные строки сохраняют максимум уровня кадров между ними.
+Every frame|60 rows/s|10 rows/s|5 rows/s|2 rows/s|1 row/s|1 row per 10 s|1 row per minute	Каждый кадр|60 строк/с|10 строк/с|5 строк/с|2 строки/с|1 строка/с|1 строка за 10 с|1 строка в минуту
+Max-hold line	Линия максимума
+A second line that keeps the highest level, falling at the rate above.	Вторая линия, которая хранит максимальный уровень и падает с указанной выше скоростью.
+Min-hold line	Линия минимума
+A line under the signals at the lowest level (the noise floor).	Линия под сигналами на самом низком уровне (уровень шума).
+A line at the noise floor with its level.	Линия на уровне шума с его значением.
+Station names on the spectrum	Названия станций на спектре
+Names from the band plan, the frequency database, FM, DAB, DVB and the memories on the spectrum and the waterfall.	Названия из плана диапазонов, базы частот, FM, DAB, DVB и памяти — на спектре и водопаде.
+Spectrum line colour	Цвет линии спектра
+The colour of the spectrum line. The colour-blind safe ones read for everybody.	Цвет линии спектра. Цвета, безопасные для дальтоников, хорошо видны всем.
+Soft white|Amber|Green|Cyan|Yellow|Orange (CB safe)|Sky blue (CB safe)|Pink|Light blue|Pale cyan|Pale steel	Мягкий белый|Янтарный|Зелёный|Бирюзовый|Жёлтый|Оранжевый (безопасный для дальтоников)|Небесно-голубой (безопасный для дальтоников)|Розовый|Светло-голубой|Бледно-бирюзовый|Бледно-стальной
+Max-hold line colour	Цвет линии максимума
+The usual grey, or one of the line colours.	Обычный серый или один из цветов линий.
+Grey (default)|Soft white|Amber|Green|Cyan|Yellow|Orange (CB safe)|Sky blue (CB safe)|Pink|Light blue|Pale cyan|Pale steel	Серый (по умолчанию)|Мягкий белый|Янтарный|Зелёный|Бирюзовый|Жёлтый|Оранжевый (безопасный для дальтоников)|Небесно-голубой (безопасный для дальтоников)|Розовый|Светло-голубой|Бледно-бирюзовый|Бледно-стальной
+Smooth the spectrum line	Сглаживать линию спектра
+Mild smoothing passes over the line; As the look keeps the look's own choice.	Лёгкое сглаживание линии; «Как у вида» сохраняет выбор вида.
+As the look|Off|1|2|3|4	Как у вида|Выкл.|1|2|3|4
+Frequency scale	Шкала частот
+Frequencies, or offsets from the tuned frequency.	Частоты или смещения от настроенной частоты.
+As the look|Frequencies|Offsets from the tuned frequency	Как у вида|Частоты|Смещения от настроенной частоты
+Scale text size	Размер текста шкалы
+Size of the scale numbers, times the look's own.	Размер цифр шкалы, умноженный на значение вида.
+The wheel zoom eases in over a few frames. Off: it jumps.	Колёсико масштабирует плавно, за несколько кадров. Выкл.: скачок.
+Waterfall floor below the noise (dB)	Нижняя граница водопада ниже шума (дБ)
+With the range following the noise floor: how far under the noise the darkest colour sits.	При диапазоне, следующем за шумом: насколько ниже шума находится самый тёмный цвет.
+Waterfall range (dB)	Диапазон водопада (дБ)
+With the range following the noise floor: from the darkest to the brightest colour.	При диапазоне, следующем за шумом: от самого тёмного до самого яркого цвета.
+Default range: bottom (dB)	Диапазон по умолчанию: низ (дБ)
+Where the spectrum's scale starts after Reset and the range key (Ctrl+Home by default).	Где начинается шкала спектра после сброса и клавиши диапазона (по умолчанию Ctrl+Home).
+Default range: top (dB)	Диапазон по умолчанию: верх (дБ)
+Where the spectrum's scale ends after Reset and the range key.	Где заканчивается шкала спектра после сброса и клавиши диапазона.
+Range keys step (dB)	Шаг клавиш диапазона (дБ)
+How far the range keys (Ctrl+Up and Ctrl+Down by default) move the scale.	На сколько клавиши диапазона (по умолчанию Ctrl+стрелка вверх и Ctrl+стрелка вниз) сдвигают шкалу.
+Spectrum click	Щелчок по спектру
+Retune the radio or only move the decode offset (sticky LO).	Перестраивать приёмник или только смещать декодер (липкий LO).
+Click centres the radio	Щелчок центрирует приёмник
+A click on the spectrum puts the radio centre there.	Щелчок по спектру ставит центр приёмника туда.
+Tune: press on the spectrum or waterfall to tune there and drag to keep tuning, Shift or Ctrl for fine steps; drag the frequency scale, right- or middle-drag, or the wheel over the scale to pan. Pan: a drag moves the view and a click tunes (the old OnAir).	Настройка: нажмите на спектр или водопад, чтобы настроиться, и тяните, чтобы продолжать; Shift или Ctrl — для мелких шагов; тяните шкалу частот, правой или средней кнопкой, или колёсико над шкалой для перемещения. Перемещение: перетаскивание двигает вид, а щелчок настраивает (как в старом OnAir).
+Dragging the band moves the tuned frequency	Перетаскивание полосы двигает настроенную частоту
+When you drag the view past the edge of the band, the tuned frequency moves with the radio. Off: only the radio centre moves.	Когда вы тянете вид за край полосы, настроенная частота движется вместе с приёмником. Выкл.: двигается только центр приёмника.
+Click snaps to a multiple of (Hz)	Привязка щелчка к кратному (Гц)
+0 uses the mode's own step.	0 — использовать шаг самого режима.
+Measure the channel width by itself	Измерять ширину канала самостоятельно
+The engine measures the width and switches (DVB).	Движок измеряет ширину и переключается (DVB).
+Automatic gain	Автоматическое усиление
+The radio's gain is set by itself (Auto in the gain control); off: the gains you set.	Усиление приёмника задаётся само (Auto в регуляторе усиления); выкл.: заданные вами значения.
+Remove the DC spike	Убрать пик постоянной составляющей
+Takes the centre spike of the radio out of the samples.	Удаляет центральный пик приёмника из отсчётов.
+Correct IQ imbalance	Коррекция дисбаланса IQ
+Removes the mirror image a radio's IQ imbalance makes.	Убирает зеркальное изображение, которое создаёт дисбаланс IQ приёмника.
+Tune off-centre by itself	Настраивать смещение автоматически
+Keeps the wanted signal away from the radio's centre spike.	Держит полезный сигнал подальше от центрального пика приёмника.
+Notch fixed spurs	Подавлять постоянные помехи
+Finds carriers that never move (the radio's own) and removes them.	Находит несущие, которые не двигаются (собственные приёмника), и удаляет их.
+Cuts short pulses (ignition, power lines).	Срезает короткие импульсы (зажигание, линии электропередачи).
+Noise blanker threshold	Порог шумового блэнкера
+Times the mean level that counts as a pulse. Lower cuts more.	Множитель среднего уровня, который считается импульсом. Меньше — режет больше.
+Noise blanker width (us)	Ширина шумового блэнкера (мкс)
+How long each cut is.	Длительность каждого среза.
+Video pop-out stays on top	Видео в отдельном окне поверх других
+The pop-out video window stays above other windows.	Окно видео в отдельном окне остаётся поверх других окон.
+Show subtitles	Показывать субтитры
+Subtitles of the video modes, when the station sends them.	Субтитры видеорежимов, если станция их передаёт.
+TV sound speakers	Звук ТВ через динамики
+Automatic plays 5.1 or 7.1 TV sound (Dolby Digital, Dolby Digital Plus, the bed of Dolby Atmos) on as many speakers as the output device has, and mixes it to stereo otherwise. Or always stereo, stereo with Dolby Surround (Lt/Rt) matrix for a surround decoder, 5.1 or 7.1.	Автоматически воспроизводит звук ТВ 5.1 или 7.1 (Dolby Digital, Dolby Digital Plus, основной слой Dolby Atmos) на всех динамиках устройства вывода, а иначе сводит в стерео. Либо всегда стерео, стерео с матрицей Dolby Surround (Lt/Rt) для декодера объёмного звука, 5.1 или 7.1.
+Automatic (the device's speakers)|Stereo|Stereo, Dolby Surround (Lt/Rt)|5.1|7.1	Автоматически (динамики устройства)|Стерео|Стерео, Dolby Surround (Lt/Rt)|5.1|7.1
+Pass Dolby audio through to my receiver (bitstream, experimental)	Передавать звук Dolby на ресивер (битстрим, экспериментально)
+Sends Dolby Digital and Dolby Digital Plus (with its Dolby Atmos) untouched over HDMI or optical to an AV receiver or soundbar, which decodes it: OnAir decodes nothing. Works only with devices that accept a bitstream; a laptop's own speakers cannot take it. Not tested on real hardware yet. The volume is then set on the receiver.	Отправляет Dolby Digital и Dolby Digital Plus (с Dolby Atmos) без изменений по HDMI или оптике на AV-ресивер или саундбар, который их декодирует: OnAir ничего не декодирует. Работает только с устройствами, принимающими битстрим; встроенные динамики ноутбука не могут. Пока не проверено на реальном железе. Громкость задаётся на ресивере.
+Output device	Устройство вывода
+The sound output for every mode that has not picked its own in its Audio pop-up. Default: the system's.	Звуковой выход для всех режимов, которые не выбрали свой во всплывающем окне «Аудио». По умолчанию — системный.
+Audio AGC for new modes	Автоматическая регулировка звука (AGC) для новых режимов
+The audio level control a mode starts with the first time you use it. Each mode keeps its own after that.	Регулировка уровня звука, с которой режим стартует при первом использовании. Дальше каждый режим помнит своё.
+Off|Fast|Slow	Выкл.|Быстрая|Медленная
+Squelch for new modes	Шумоподавитель для новых режимов
+The squelch a mode starts with the first time you use it: off, by level, or by speech-to-noise.	Шумоподавитель, с которым режим стартует при первом использовании: выкл., по уровню или по соотношению речь/шум.
+Off|Level|Speech to noise	Выкл.|По уровню|Речь/шум
+Squelch opens at (dB)	Шумоподавитель открывается при (дБ)
+Level squelch: dBFS. Speech to noise: dB.	Шумоподавитель по уровню: дБFS. Речь/шум: дБ.
+FM bass (dB)	Басы FM (дБ)
+Tone control of FM broadcast.	Регулятор тембра радиовещания FM.
+FM treble (dB)	Высокие частоты FM (дБ)
+FM warm sound	Мягкий звук FM
+A gentle -3 dB above 6 kHz.	Мягкий спад −3 дБ выше 6 кГц.
+FM audio bandwidth	Полоса звука FM
+Full is 15 kHz; narrower is quieter on a weak station.	Полная — 15 кГц; более узкая тише на слабой станции.
+Full (15 kHz)|12 kHz|8 kHz|5 kHz	Полная (15 кГц)|12 кГц|8 кГц|5 кГц
+Hide short drop-outs	Скрывать короткие провалы
+Fills short gaps in TV and DAB sound instead of a click.	Заполняет короткие пропуски в звуке ТВ и DAB вместо щелчка.
+Loudness boost (dB)	Усиление громкости (дБ)
+Extra gain after the volume slider, with a soft limiter against clipping. Raise it when the sound is too quiet even at full volume; 0 is the old level.	Дополнительное усиление после ползунка громкости, с мягким ограничителем против искажений. Поднимите, если звук тихий даже на полной громкости; 0 — прежний уровень.
+Sound card rate (Hz)	Частота звуковой карты (Гц)
+The sample rate of the sound card input and output.	Частота дискретизации входа и выхода звуковой карты.
+Passthrough output	Выход для передачи на ресивер
+The output that goes to the receiver. Empty: the TV sound's output. Linux: an ALSA device such as hdmi:CARD=0,DEV=0 (the receiver's HDMI port).	Выход, который идёт на ресивер. Пусто: выход звука ТВ. Linux: устройство ALSA, например hdmi:CARD=0,DEV=0 (HDMI-порт ресивера).
+IQ recording format	Формат записи IQ
+8-bit (small), float (exact) or X-Midas BLUE .tmp with float samples.	8-битный (компактный), float (точный) или X-Midas BLUE .tmp с отсчётами float.
+Recordings folder	Папка записей
+Where recordings (IQ, audio, images, logs) are saved. Choose your own folder; default is inside the data folder.	Куда сохраняются записи (IQ, звук, изображения, журналы). Выберите свою папку; по умолчанию — внутри папки данных.
+Data folder	Папка данных
+Where recordings, layouts and settings live.	Где хранятся записи, раскладки и настройки.
+IQ file name	Имя файла IQ
+Tokens: {mode} {freq} (MHz) {khz} {rate} (Msps) {date} {time} {utcdate} {utctime}. Empty: onair_{mode}_{freq}MHz_{rate}Msps_{date}-{time}. Keep {freq}MHz and {rate}Msps so OnAir can read the file back.	Подстановки: {mode} {freq} (МГц) {khz} {rate} (Msps) {date} {time} {utcdate} {utctime}. Пусто: onair_{mode}_{freq}MHz_{rate}Msps_{date}-{time}. Оставьте {freq}MHz и {rate}Msps, чтобы OnAir мог прочитать файл обратно.
+Split IQ recordings every (MB)	Делить запись IQ каждые (МБ)
+Starts a new file when one reaches this size. 0: one file.	Начинает новый файл, когда текущий достигает этого размера. 0: один файл.
+Stop recording below free space (MB)	Останавливать запись при свободном месте ниже (МБ)
+An IQ recording stops when the disk has less than this left. 0: only when it is full.	Запись IQ останавливается, когда на диске остаётся меньше этого. 0: только когда диск полон.
+SigMF metadata beside IQ files	Метаданные SigMF рядом с файлами IQ
+A .sigmf-meta file with the frequency, rate and mode next to each recording.	Файл .sigmf-meta с частотой, скоростью и режимом рядом с каждой записью.
+Audio recording format	Формат записи звука
+WAV, FLAC or MP3 (MP3 needs the LAME library).	WAV, FLAC или MP3 (для MP3 нужна библиотека LAME).
+Record audio only while there is sound	Писать звук только при наличии звука
+Leaves the silence out.	Пропускает тишину.
+One audio file per transmission	Один аудиофайл на передачу
+A new file each time the sound starts again.	Новый файл каждый раз, когда звук начинается снова.
+Keep recording audio across retunes	Продолжать запись звука при перестройке
+Off: a retune ends the file.	Выкл.: перестройка завершает файл.
+FM: force mono	FM: принудительно моно
+A weak station is quieter in mono.	Слабая станция в моно звучит тише.
+FM stereo	Стерео FM
+Auto, mono, or stereo whenever a pilot is there.	Авто, моно или стерео, когда есть пилот-тон.
+FM de-emphasis	Деэмфазис FM
+50 us (Europe, most of the world) or 75 us (Americas); Off for a flat response.	50 мкс (Европа и большая часть мира) или 75 мкс (Америка); «Выкл.» для плоской характеристики.
+RDS meanings	Значения RDS
+Auto picks RBDS for odd tenths of a MHz; or force RDS (Europe) or RBDS (US).	Авто выбирает RBDS для нечётных десятых МГц; либо принудительно RDS (Европа) или RBDS (США).
+FM squelch (dB SNR)	Шумоподавитель FM (дБ SNR)
+0 is off.	0 — выключен.
+Default|1 min|5 min|30 min|1 h|6 h|24 h|Never|Custom	По умолчанию|1 мин|5 мин|30 мин|1 ч|6 ч|24 ч|Никогда|Своё
+Teletext start page	Стартовая страница телетекста
+The page the teletext view opens on.	Страница, на которой открывается телетекст.
+Preferred TV language	Предпочтительный язык ТВ
+Language code for audio and subtitle choice, e.g. eng.	Код языка для выбора звука и субтитров, например eng.
+TV pause buffer (MB)	Буфер паузы ТВ (МБ)
+How much of the TV service is kept so Pause can go on later.	Сколько передачи ТВ хранится, чтобы паузу можно было продолжить позже.
+Station latitude	Широта станции
+Degrees, north positive. Used by the maps, passes, ADS-B and distances.	Градусы, север положительный. Используется картами, пролётами, ADS-B и расстояниями.
+Station longitude	Долгота станции
+Degrees, east positive.	Градусы, восток положительный.
+Station locator	Локатор станции
+The Maidenhead locator of the position above. Type a locator or coordinates here and the latitude and longitude follow. The FT8, WSPR, PSK Reporter and Winlink locators use it unless you choose another there.	Локатор Maidenhead для указанной позиции. Введите здесь локатор или координаты, и широта с долготой подстроятся. Локаторы FT8, WSPR, PSK Reporter и Winlink используют его, если вы не выбрали другой там.
+Station height (m)	Высота станции (м)
+Height of the antenna above sea level in metres. Used by the pass planner's look angles and Doppler.	Высота антенны над уровнем моря в метрах. Используется углами места и доплеровским сдвигом планировщика пролётов.
+Station name	Название станции
+A name for this place (e.g. Home, Field day). Shown in exports; every screen uses the same one.	Название этого места (например, Дом, Полевой день). Показывается в экспорте; везде используется одно и то же.
+Show my location on maps	Показывать моё местоположение на картах
+A marker at the station position on every map, and the distance and bearing from it to the pointer and to the selected object. Nothing is drawn until a position is set.	Маркер на позиции станции на каждой карте, а также расстояние и пеленг от неё до указателя и выбранного объекта. Ничего не рисуется, пока не задана позиция.
+Range rings around my location	Кольца дальности вокруг моего местоположения
+Circles around the marker at the distances below.	Окружности вокруг маркера на расстояниях ниже.
+Range ring distances	Расстояния колец дальности
+Comma separated, in the distance unit of Settings > Units (nm or km), up to 8, e.g. 50,100,200.	Через запятую, в единицах расстояния из Настройки > Единицы (мор. мили или км), до 8, например 50,100,200.
+Keys, mouse buttons and wheel	Клавиши, кнопки мыши и колёсико
+Every action with its keys: Set records a key, Clear removes it, Default puts it back. Conflicts are marked; import and export the whole set.	Каждое действие с его клавишами: «Задать» записывает клавишу, «Очистить» удаляет, «По умолчанию» возвращает. Конфликты отмечены; весь набор можно импортировать и экспортировать.
+Mouse wheel changes sliders	Колёсико мыши меняет ползунки
+On (default): the wheel over a slider changes its value. Off: the wheel scrolls the panel instead, and sliders change only by dragging, clicking or the keyboard.	Вкл. (по умолчанию): колёсико над ползунком меняет его значение. Выкл.: колёсико прокручивает панель, а ползунки меняются только перетаскиванием, щелчком или клавиатурой.
+System notifications	Системные уведомления
+Alerts (watch lists, automations, pass reminders) also go to the system's notification centre.	Оповещения (списки наблюдения, автоматизации, напоминания о пролётах) также идут в центр уведомлений системы.
+Banner in OnAir	Баннер в OnAir
+Alerts show a banner at the top of the OnAir window.	Оповещения показывают баннер вверху окна OnAir.
+Banner time (seconds)	Время баннера (секунды)
+How long the banner stays.	Сколько времени баннер остаётся на экране.
+Alert sounds	Звуки оповещений
+Alerts that play a sound play it. Off: silent.	Оповещения со звуком его проигрывают. Выкл.: без звука.
+Quiet hours	Тихие часы
+No system notifications and no alert sounds between the two times below (the banner still shows).	Между двумя временами ниже не показываются системные уведомления и не звучат оповещения (баннер по-прежнему виден).
+Quiet from (minutes after midnight)	Тихо с (минут после полуночи)
+e.g. 1320 is 22:00. Local time.	Например, 1320 — это 22:00. Местное время.
+Quiet until (minutes after midnight)	Тихо до (минут после полуночи)
+e.g. 420 is 07:00. Local time.	Например, 420 — это 07:00. Местное время.
+Look for a new official version when the app starts.	Искать новую официальную версию при запуске приложения.
+Offer test versions too. Off: stable only.	Предлагать и тестовые версии. Выкл.: только стабильные.
+Download updates by itself	Загружать обновления самостоятельно
+Download and install when a new version is found.	Загружать и устанавливать, когда найдена новая версия.
+Automatic uses GitHub; or GitHub only; or a mirror only.	Автоматически — через GitHub; либо только GitHub; либо только зеркало.
+If GitHub cannot be reached, try the mirror address below for the update check.	Если GitHub недоступен, для проверки обновлений попробовать адрес зеркала ниже.
+Mirror address	Адрес зеркала
+https://host/{url} or a base address. The mirror sees that you check for updates.	https://host/{url} или базовый адрес. Зеркало видит, что вы проверяете обновления.
+UDP output host	Хост вывода UDP
+Where the transport stream output sends its packets.	Куда транспортный поток отправляет свои пакеты.
+UDP output port	Порт вывода UDP
+The UDP port that the transport stream is sent to.	Порт UDP, на который отправляется транспортный поток.
+UDP output as RTP	Вывод UDP в RTP
+Wrap the transport stream in RTP packets. Off: plain UDP.	Упаковывает транспортный поток в пакеты RTP. Выкл.: обычный UDP.
+Map tile server	Сервер тайлов карты
+Address of the map tiles with {z} {x} {y}. Empty: OpenStreetMap (https://tile.openstreetmap.org/{z}/{x}/{y}.png). Tiles of another server are cached apart. The server sees which map area you look at.	Адрес тайлов карты с {z} {x} {y}. Пусто: OpenStreetMap (https://tile.openstreetmap.org/{z}/{x}/{y}.png). Тайлы другого сервера кэшируются отдельно. Сервер видит, какой участок карты вы смотрите.
+Map colours	Цвета карт
+The background (sea) colour, grid, outline, text and tile tint of every map, with presets and a reset. The default look is unchanged until you pick a colour.	Цвет фона (моря), сетки, контуров, текста и оттенка тайлов для каждой карты, с пресетами и сбросом. Внешний вид по умолчанию не меняется, пока вы не выберете цвет.
+Map tile cache size (MB)	Размер кэша тайлов карты (МБ)
+When the tiles take more room, the ones used longest ago are deleted.	Когда тайлы занимают больше места, удаляются те, которыми пользовались раньше всего.
+Map badges	Значки на картах
+Sign in with GitHub and earn badges for what you share to the live map (Server > Badges). Off until you sign in and turn on Earn badges; your profile and the leaderboard are on map.on-air.dev.	Войдите через GitHub и получайте значки за то, чем делитесь на живой карте (Сервер > Значки). Выключено, пока вы не войдёте и не включите «Получать значки»; профиль и таблица лидеров — на map.on-air.dev.
+Keep map tiles between runs	Хранить тайлы карт между запусками
+Off: the tiles of a session are deleted when OnAir ends.	Выкл.: тайлы сеанса удаляются при завершении OnAir.
+Streamer mode	Режим стримера
+Keeps private details off the screen while you stream or share it. The switches below say which. Also File > Streamer mode; a notice stays in the status line while it is on.	Скрывает личные данные на экране, пока вы стримите или показываете экран. Переключатели ниже указывают, что именно. Также Файл > Режим стримера; пока режим включён, в строке состояния есть напоминание.
+Hide my location	Скрыть моё местоположение
+The station position, locator, name and height are not shown; maps, markers, range rings, distance and bearing from home and the region guess treat the position as not set. The stored position is not changed.	Позиция станции, локатор, название и высота не показываются; карты, маркеры, кольца дальности, расстояние и пеленг от дома и определение региона считают позицию не заданной. Сохранённая позиция не меняется.
+Hide callsigns and serial numbers	Скрыть позывные и серийные номера
+The callsigns you entered for the ham uploads and services (PSKReporter, WSPRnet, SondeHub, Winlink, EchoLink, APRS, packet) and the rotator serial read as empty while Streamer mode is on, so nothing that needs them uploads or sends. Off by default. Typing in those fields while it is on does nothing; your saved values return when you turn it off.	Позывные, которые вы ввели для загрузок и сервисов радиолюбителей (PSKReporter, WSPRnet, SondeHub, Winlink, EchoLink, APRS, пакетный режим), и серийный номер ротатора при включённом режиме стримера выглядят пустыми, поэтому ничего, что их требует, не загружается и не отправляется. По умолчанию выключено. Ввод в эти поля при включённом режиме ничего не делает; сохранённые значения вернутся, когда вы выключите режим.
+Hide network addresses	Скрыть сетевые адреса
+The UDP output host, the update mirror and the map tile server are not shown in Settings.	Хост вывода UDP, зеркало обновлений и сервер тайлов карты не показываются в Настройках.
+Hide file paths	Скрыть пути к файлам
+The data folder path is not shown in Settings.	Путь к папке данных не показывается в Настройках.
+What leaves this computer	Что уходит с этого компьютера
+The update check (when on) sends one HTTPS request to api.github.com, or to your mirror, with the header User-Agent: OnAir/<version>. GitHub therefore sees your IP address and the app version, nothing else. The plug-in Store (View > Plugins > Store) contacts its registry only when you press Refresh, open a plug-in's page or install one: HTTPS requests to the registry address with the header User-Agent: OnAir-Store/<version>; that server sees your IP address and the app version, nothing else. Sending your station to the map server and the Discord status are opt-in and off until you turn them on. The HFDL live ground-station list (below) is off until you turn it on.	Проверка обновлений (если включена) отправляет один HTTPS-запрос на api.github.com или на ваше зеркало с заголовком User-Agent: OnAir/<версия>. Поэтому GitHub видит ваш IP-адрес и версию приложения, и больше ничего. Магазин плагинов (Вид > Плагины > Магазин) обращается к своему реестру только при нажатии «Обновить», открытии страницы плагина или установке: HTTPS-запросы на адрес реестра с заголовком User-Agent: OnAir-Store/<версия>; сервер видит ваш IP-адрес и версию приложения, и больше ничего. Отправка вашей станции на сервер карты и статус Discord — по желанию и выключены, пока вы их не включите. Живой список наземных станций HFDL (ниже) выключен, пока вы его не включите.
+Casting to a TV or speaker	Трансляция на ТВ или колонку
+OnAir looks for TVs, speakers and Chromecasts on your network only when you press Find devices in the Cast list: one search packet (SSDP or mDNS) goes to your local network, never to the Internet. Casting sends the playing service from this computer to that device on your own network, using an address with a secret key; nothing is uploaded.	OnAir ищет ТВ, колонки и Chromecast в вашей сети только когда вы нажимаете «Найти устройства» в списке трансляции: один поисковый пакет (SSDP или mDNS) уходит в локальную сеть, никогда в интернет. Трансляция отправляет воспроизводимую службу с этого компьютера на устройство в вашей сети по адресу с секретным ключом; ничего не загружается в облако.
+Fetch online map tiles	Загружать онлайн-тайлы карт
+The map screens load OpenStreetMap tiles (or your tile server's). Only tile numbers are sent; the server sees your IP address and the area. Off: offline maps only.	Экраны карт загружают тайлы OpenStreetMap (или вашего сервера тайлов). Отправляются только номера тайлов; сервер видит ваш IP-адрес и участок. Выкл.: только офлайн-карты.
+HFDL: live ground-station list (hfdl.observer)	HFDL: живой список наземных станций (hfdl.observer)
+The HFDL Nearby view and the automatic band choice ask hfdl.observer which frequencies the ground stations use now: one HTTPS request to hfdl.observer/active.json at most every few minutes, only while the view is open or a band choice is automatic, with the header User-Agent: OnAir/<version>. The site sees your IP address and the app version; your position is never sent. Off: the squitters this receiver hears only. Never in Offline mode.	Вид HFDL «Рядом» и автоматический выбор диапазона спрашивают hfdl.observer, какие частоты станции используют сейчас: не чаще одного HTTPS-запроса к hfdl.observer/active.json каждые несколько минут, только пока открыт вид или выбор диапазона автоматический, с заголовком User-Agent: OnAir/<версия>. Сайт видит ваш IP-адрес и версию приложения; ваша позиция никогда не отправляется. Выкл.: только squitter-сообщения, которые слышит этот приёмник. Никогда в офлайн-режиме.
+HFDL live list: minutes between requests	Живой список HFDL: минут между запросами
+How often the live ground-station list is asked for while it is used (2 minutes at the least).	Как часто запрашивать живой список наземных станций, пока он используется (не менее 2 минут).
+Low power mode	Режим экономии энергии
+Slower redraws and background work to save battery.	Реже перерисовка и фоновая работа ради батареи.
+Save power when hidden	Экономить энергию в скрытом окне
+Slower spectrum updates while the window is hidden or minimised.	Реже обновляется спектр, пока окно скрыто или свёрнуто.
+No drawing while the window is minimised or hidden. Decoding goes on.	Не рисовать, пока окно свёрнуто или скрыто. Декодирование продолжается.
+Use GPU where available	Использовать GPU, если есть
+Error correction (LDPC, Viterbi) runs on the graphics card for the modes that have a GPU stage. Off: the CPU does it all. The decoded result is the same.	Коррекция ошибок (LDPC, Витерби) выполняется на видеокарте для режимов, у которых есть этап GPU. Выкл.: всё делает процессор. Результат декодирования тот же.
+GPU per mode	GPU для каждого режима
+Override the tick above for one mode. Modes without a GPU stage show a disabled tick and the reason.	Переопределяет галочку выше для одного режима. Режимы без этапа GPU показывают отключённую галочку и причину.
+DVB error correction on	Коррекция ошибок DVB: включено
+CPU, GPU or Automatic (default) for the DVB-T2 LDPC decoder.	ЦП, GPU или Автоматически (по умолчанию) для LDPC-декодера DVB-T2.
+Performance overlay	Оверлей производительности
+Frame rate, CPU per thread and wake-ups in a corner.	Частота кадров, ЦП по потокам и пробуждения в углу.
+Plug-ins	Плагины
+Add your own decoders as plug-ins (a native library plus a manifest). Plug-ins are listed in the mode list under PLUGINS. They run native code with this program's rights: install only ones you trust. The Store tab installs signed plug-ins from a registry when you ask (nothing is fetched by itself).	Добавляйте свои декодеры как плагины (нативная библиотека и манифест). Плагины перечислены в списке режимов в разделе PLUGINS. Они выполняют нативный код с правами этой программы: устанавливайте только доверенные. Вкладка «Магазин» устанавливает подписанные плагины из реестра по вашему запросу (ничего не загружается само).
+Scripts and rules	Скрипты и правила
+Run a program or script when something is decoded, with the decoded fields in its arguments. Off until you tick Allow running programs in Automations.	Запускает программу или скрипт при декодировании, с декодированными полями в аргументах. Выключено, пока вы не отметите «Разрешить запуск программ» в Автоматизациях.
+Settings profiles	Профили настроек
+Save every setting of this window and the keys under a name, switch between them (e.g. Home, Portable, Night), and export or import a profile as a file.	Сохраняйте все настройки этого окна и клавиши под именем, переключайтесь между ними (например, Дом, Портативный, Ночной) и экспортируйте или импортируйте профиль в файл.
+Verbose logging	Подробный журнал
+USB transfer counts, data rates, stall restarts and frame times in the log. For bug reports.	Объёмы передачи USB, скорости данных, перезапуски при зависаниях и времена кадров в журнале. Для отчётов об ошибках.
+FFmpeg libraries	Библиотеки FFmpeg
+Bundled (default): the FFmpeg inside OnAir. External folder: your own FFmpeg build (shared libavcodec, libavutil, e.g. an official build with software codecs) is used by the optional add-ons that load FFmpeg at run time (AC-4, AVS+). OnAir ships and downloads no extra codecs; the TV, DAB and DRM decoders keep using the bundled FFmpeg.	Встроенные (по умолчанию): FFmpeg внутри OnAir. Внешняя папка: ваша сборка FFmpeg (общие libavcodec, libavutil, например официальная сборка с программными кодеками) используется необязательными дополнениями, которые загружают FFmpeg во время работы (AC-4, AVS+). OnAir не поставляет и не загружает дополнительные кодеки; декодеры ТВ, DAB и DRM продолжают использовать встроенный FFmpeg.
+Optional libraries and codecs	Необязательные библиотеки и кодеки
+Every library OnAir loads at run time and does not ship (MP3, AAC, voice codecs, radio drivers), with found or missing, the folder to put it in and the official source.	Каждая библиотека, которую OnAir загружает во время работы и не поставляет (MP3, AAC, голосовые кодеки, драйверы радиоприёмников), с отметкой «найдено» или «не найдено», папкой для её размещения и официальным источником.
+Log SDRconnect websocket traffic	Журналировать трафик websocket SDRconnect
+Write every message OnAir sends to and receives from SDRconnect (nRSP-ST) with a time stamp to sdrconnect-ws.log in the data folder. For bug reports. IQ data is not logged.	Записывает с временными метками каждое сообщение, которое OnAir отправляет SDRconnect (nRSP-ST) и получает от него, в файл sdrconnect-ws.log в папке данных. Для отчётов об ошибках. Данные IQ не журналируются.
+Receiver on its own thread	Приёмник в отдельном потоке
+At high sample rates the receiver runs on a second CPU core, behind the front end, so a fast computer keeps up with more. Automatic: from 4 Msps on a computer with 4 or more cores, not in Low power mode. The results are the same; takes effect at the next Start.	На высоких частотах дискретизации приёмник работает на втором ядре ЦП, за входным каскадом, поэтому быстрый компьютер справляется с большим. Автоматически: с 4 Msps на компьютере с 4 и более ядрами, но не в режиме экономии энергии. Результаты те же; вступает в силу при следующем «Старт».
+Decoding threads (-1 = automatic)	Потоки декодирования (-1 = автоматически)
+How many worker threads the decoders use, 0 to 64. -1 lets OnAir choose from the number of CPU cores. A lower number leaves cores free for other programs; takes effect at the next start. The DECT2_THREADS environment variable still wins.	Сколько рабочих потоков используют декодеры: от 0 до 64. -1 — OnAir выбирает по числу ядер ЦП. Меньшее число оставляет ядра для других программ; вступает в силу при следующем запуске. Переменная окружения DECT2_THREADS по-прежнему важнее.
+MIDI controller	MIDI-контроллер
+A MIDI knob moves the radio gain: the HackRF LNA and VGA, or the overall gain of a radio that has one. Set the controller numbers below. Buttons with a light (antenna power) get the light switched on and off from the app.	MIDI-ручка меняет усиление приёмника: LNA и VGA HackRF или общее усиление приёмника, у которого оно есть. Задайте номера контроллеров ниже. Кнопки с индикатором (питание антенны) включают и выключают индикатор из приложения.
+MIDI port	Порт MIDI
+Part of the port's name. Empty uses the first MIDI input.	Часть названия порта. Пусто — первый MIDI-вход.
+MIDI channel (0 = any)	Канал MIDI (0 = любой)
+The one channel listened to, 1 to 16; 0 listens to all.	Слушаемый канал, от 1 до 16; 0 — слушать все.
+MIDI knob: LNA (controller number, -1 = none)	MIDI-ручка: LNA (номер контроллера, -1 = нет)
+The controller number that sets the HackRF LNA (0 to 40 dB in 8 dB steps).	Номер контроллера, который задаёт LNA HackRF (от 0 до 40 дБ с шагом 8 дБ).
+MIDI knob: VGA (controller number, -1 = none)	MIDI-ручка: VGA (номер контроллера, -1 = нет)
+The controller number that sets the HackRF VGA (0 to 62 dB in 2 dB steps).	Номер контроллера, который задаёт VGA HackRF (от 0 до 62 дБ с шагом 2 дБ).
+MIDI knob: overall gain (controller number, -1 = none)	MIDI-ручка: общее усиление (номер контроллера, -1 = нет)
+The controller number that sets the overall gain of a radio that has one (SoapySDR and native drivers).	Номер контроллера, который задаёт общее усиление приёмника, если оно есть (SoapySDR и нативные драйверы).
+MIDI button: antenna power (number, -1 = none)	MIDI-кнопка: питание антенны (номер, -1 = нет)
+The controller or note number that switches the bias-tee (antenna power) of a radio that has it. A controller number turns it on at 64 or more and off below; a note toggles it on each press. The button's light follows the setting.	Номер контроллера или ноты, который переключает bias-tee (питание антенны) приёмника, если оно есть. Номер контроллера включает его при 64 и выше и выключает ниже; нота переключает при каждом нажатии. Индикатор кнопки следует за настройкой.
+MIDI antenna power button is a note	MIDI-кнопка питания антенны — это нота
+On: the number above is a note (a pad or key) and its light is a note too. Off: it is a controller number.	Вкл.: номер выше — нота (пэд или клавиша), и её индикатор тоже нота. Выкл.: это номер контроллера.
+Save the log	Сохранить журнал
+Write the log lines of this run to a text file in the data folder.	Записывает строки журнала этого запуска в текстовый файл в папке данных.
+Export or import settings	Экспорт или импорт настроек
+Write all these settings to a file, or read them back.	Записать все эти настройки в файл или прочитать их обратно.
+Reset every setting	Сбросить все настройки
+Put every setting of this window back to its default.	Вернуть каждую настройку этого окна к значению по умолчанию.
+Automatic (the device's speakers)	Автоматически (динамики устройства)
+Stereo, Dolby Surround (Lt/Rt)	Стерео, Dolby Surround (Lt/Rt)
+The last frequency	Последняя частота
+A fixed frequency	Фиксированная частота
