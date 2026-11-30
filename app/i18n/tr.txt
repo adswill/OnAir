@@ -891,7 +891,6 @@ WSJT, 14.100 MHz	WSJT, 14.100 MHz
 %s, %llu spots sent in %llu packets, %llu duplicates skipped	%s, %llu paket içinde %llu spot gönderildi, %llu yinelenen atlandı
 offset %+.3f %+.3f	kayma %+.3f %+.3f
 sigma %.3f per axis (%.0f%% of the half-distance to a neighbour)	eksen başına sigma %.3f (komşuya yarım mesafenin %.0f%% kadarı)
-A second OnAir (Add network radio, rtl_tcp), SDR# or SDR++ connects to this computer's address and the port. Samples are sent as 8-bit IQ at the rate the radio runs at. Without 'allow remote control' the clients cannot change the frequency or gain.	Bu bilgisayarın adresine ve portuna ikinci bir OnAir (Ağ radyosu ekle, rtl_tcp), SDR# veya SDR++ bağlanır. Örnekler, radyonun çalıştığı hızda 8 bit IQ olarak gönderilir. 'Uzaktan denetim izni' olmadan istemciler frekansı veya kazancı değiştiremez.
 Sends the FT8, FT4, FT2, WSPR, JS8Call, PSK31 and CW stations you decode to pskreporter.info, so they show on its public map and statistics. A report is: the sender's callsign, frequency, SNR, mode, its locator when the message has one, and when it was heard; with your callsign, locator, antenna text and 'OnAir'. Reports are batched and sent every 5 minutes; the same station on the same band is sent once per 10 minutes. Nothing is sent until you tick the box. Spots are public: use your own valid amateur radio callsign. CW and PSK31 are only reported when the text says 'DE callsign'.	Çözdüğünüz FT8, FT4, FT2, WSPR, JS8Call, PSK31 ve CW istasyonlarını pskreporter.info'ya gönderir; böylece bunlar sitenin genel haritasında ve istatistiklerinde görünür. Bir rapor şunları içerir: gönderenin çağrı işareti, frekans, SNR, kip, varsa mesajdaki konum kodu ve ne zaman duyulduğu; ayrıca sizin çağrı işaretiniz, konum kodunuz, anten metniniz ve 'OnAir'. Raporlar toplanır ve her 5 dakikada gönderilir; aynı banttaki aynı istasyon 10 dakikada bir gönderilir. Kutuyu işaretleyene kadar hiçbir şey gönderilmez. Spotlar geneldir: kendi geçerli amatör radyo çağrı işaretinizi kullanın. CW ve PSK31 yalnızca metin 'DE callsign' dediğinde bildirilir.
 BW	BW
 CH	CH
@@ -1696,7 +1695,6 @@ Password	Parola
 blank if the owner set none	sahibi belirlemediyse boş
 Find KiwiSDR…	KiwiSDR bul…
 pick a public receiver from the list	listeden herkese açık bir alıcı seçin
-A KiwiSDR is a receiver on the internet that covers 0 to 30 MHz; OnAir takes its 12 kHz IQ stream. Public ones have few user slots and many end a session after about 30 minutes: use one connection per receiver and leave when you are done. The password is kept in OnAir's settings.	KiwiSDR, internet üzerinde 0 ile 30 MHz arasını kapsayan bir alıcıdır; OnAir onun 12 kHz'lik IQ akışını alır. Herkese açık olanların az sayıda kullanıcı yuvası vardır ve çoğu yaklaşık 30 dakika sonra oturumu bitirir: alıcı başına tek bağlantı kullanın ve işiniz bitince ayrılın. Parola OnAir'in ayarlarında saklanır.
 S-meter %.0f dBm%s	S-metre %.0f dBm%s
 , ADC overload	, ADC aşırı yüklenmesi
 Find KiwiSDR	KiwiSDR bul
@@ -2842,7 +2840,6 @@ Tone decoders	Ton çözücüler
 The test signal repeats every 40 s: CTCSS 123.0 Hz under speech-like noise, DCS D023N, DTMF 159#, a ZVEI1 call 12345, SELCAL AM-CP and a two-tone page.	Test sinyali her 40 s'de yinelenir: konuşmaya benzer gürültü altında CTCSS 123.0 Hz, DCS D023N, DTMF 159#, bir ZVEI1 çağrısı 12345, SELCAL AM-CP ve iki tonlu bir çağrı.
 CTCSS, DCS, DTMF, selcall	CTCSS, DCS, DTMF, selcall
 # COSPAS-SARSAT 406 MHz
-A 406 MHz distress beacon (EPIRB on a boat, ELT in an aircraft, PLB carried by a person) sends a burst of about half a second every 50 seconds: an unmodulated carrier, then 112 or 144 bits at 400 bit/s. The message holds a 15 digit hex ID that is unique to the beacon, the country, the kind of beacon, and often a position (rounded to 15 minutes in a short message, to 4 seconds in a long one). Two BCH checks protect the message; up to three damaged bits in the first field are repaired.\n\nOnAir only receives. Test beacons and self-test bursts are marked. If you think you heard a real one, tell the rescue coordination centre of your country; do not rely on this program for safety.	406 MHz'lik bir tehlike işaretçisi (teknede EPIRB, uçakta ELT, kişinin taşıdığı PLB) her 50 saniyede bir yaklaşık yarım saniyelik bir patlama gönderir: modülesiz bir taşıyıcı, ardından 400 bit/s'de 112 veya 144 bit. Mesaj, işaretçiye özgü 15 haneli bir onaltılık kimlik, ülke, işaretçi türü ve çoğu zaman bir konum (kısa mesajda 15 dakikaya, uzun mesajda 4 saniyeye yuvarlanır) içerir. İki BCH denetimi mesajı korur; ilk alandaki en fazla üç hasarlı bit onarılır.\n\nOnAir yalnızca alır. Test işaretçileri ve otomatik test patlamaları işaretlenir. Gerçek bir tane duyduğunuzu düşünüyorsanız ülkenizin kurtarma koordinasyon merkezine bildirin; güvenlik için bu programa güvenmeyin.
 EPIRB (boat)	EPIRB (tekne)
 ELT (aircraft)	ELT (uçak)
 PLB (person)	PLB (kişi)
@@ -3715,3 +3712,444 @@ Spectrum detail: fine	Spektrum ayrıntısı: ince
 Spectrum detail: finest	Spektrum ayrıntısı: en ince
 How finely the narrowband spectrum and waterfall are resolved: fine has half the bin width of normal, finest a quarter, so CW and digital carriers stand out and close stations separate. Costs a little more CPU, and the lock restarts when you change it.	Dar bant spektrumu ve şelalenin ne kadar ince çözüldüğü: ince, normalin bin genişliğinin yarısını, en ince dörtte birini kullanır; böylece CW ve sayısal taşıyıcılar belirginleşir, yakın istasyonlar ayrılır. Biraz daha fazla CPU kullanır ve değiştirince kilitlenme yeniden başlar.
 Put back	Geri yerleştir
+# Batch 4.9 i18n-tr: most visible first (machine translation, unreviewed).
+    Record##tvrec	Kaydet##tvrec
+  (open index.html there for a gallery)	  (galeri için orada index.html dosyasını açın)
+  zoom FFT	  FFT yakınlaştır
+ (Switch to it to use it)	 (kullanmak için buna geçin)
+ (automatic)	 (otomatik)
+ (complete)	 (tamamlandı)
+ (continuous)	 (sürekli)
+ (control message frame type)	 (kontrol mesajı çerçeve türü)
+ (dial)	 (kadran)
+ (from the neighbouring hours)	 (komşu saatlerden)
+ (image)	 (görüntü)
+ (in the sweep)	 (taramada)
+ (learning the station's curve: 3 days)	 (istasyonun eğrisi öğreniliyor: 3 gün)
+ (lengths vary)	 (uzunluklar değişir)
+ (low power)	 (düşük güç)
+ (measured)	 (ölçüldü)
+ (no duty-cycle limit for this frequency in OnAir's table: check your local rules)	 (OnAir tablosunda bu frekans için görev döngüsü sınırı yok: yerel kurallarınızı kontrol edin)
+ (not from the marketplace)	 (pazardan değil)
+ (on air)	 (yayında)
+ (perhaps: few symbols)	 (belki: az sembol)
+ (receiver paused)	 (alıcı duraklatıldı)
+ (spur)	 (hayalet sinyal)
+ (the computer dropped samples: lower the sample rate)	 (bilgisayar örnekleri kaçırdı: örnekleme hızını düşürün)
+ (unconfirmed)	 (doğrulanmadı)
+ Reallocated or analog-only today.	 Bugün yeniden tahsis edildi ya da yalnızca analog.
+ ago	 önce
+ are set from the model.	 modelden ayarlanır.
+ emergency	 acil durum
+ encrypted	 şifreli
+ files saved to 	 dosyalar şuraya kaydedildi: 
+ hops	 atlama
+ hops, direct	 atlama, doğrudan
+ is open now: tuned there.	 şu an açık: oraya ayarlandı.
+ patch	 patch
+"%s" (%s %s) went quiet and %s %s appeared on the same channel. New battery?	"%s" (%s %s) sustu ve aynı kanalda %s %s göründü. Yeni pil mi?
+"0x2DD4" (hex, 4 bits per digit), "0b1011" or "1011" (bits)	"0x2DD4" (onaltılık, basamak başına 4 bit), "0b1011" ya da "1011" (bit)
+#name or channel name	#ad ya da kanal adı
+%+.1f kHz at AOS, %+.1f kHz at LOS	AOS'ta %+.1f kHz, LOS'ta %+.1f kHz
+%.0f Hz  (click: put the notch here)	%.0f Hz  (tıkla: çentiği buraya koy)
+%.0f dB headroom	%.0f dB pay
+%.0f kHz searched	%.0f kHz tarandı
+%.1f characters/s	%.1f karakter/sn
+%.1f dB in 48 kHz, carrier error %+.0f Hz	48 kHz'te %.1f dB, taşıyıcı hatası %+.0f Hz
+%.1f dB is outside this radio's gain scale (%.1f to %.1f dB); the radio will hold it at its own limit.	%.1f dB bu alıcının kazanç ölçeğinin dışında (%.1f ile %.1f dB); alıcı kendi sınırında tutacak.
+%.1f deg/hop	%.1f derece/atlama
+%.1f kB written	%.1f kB yazıldı
+%.1f kHz: %zu carrier(s); %s	%.1f kHz: %zu taşıyıcı; %s
+%.1f kHz: %zu carrier(s); the strongest %+.2f Hz off the channel	%.1f kHz: %zu taşıyıcı; en güçlüsü kanaldan %+.2f Hz kaymış
+%.1f minutes ago	%.1f dakika önce
+%.1f%% of set rate	ayarlı hızın %.1f%%'i
+%.2f%% blanked	%.2f%% boş
+%.3f Msps stitched, span %.3f MHz, overlap %.0f kHz, each radio at %.3f Msps	%.3f Msps birleştirildi, aralık %.3f MHz, bindirme %.0f kHz, her alıcı %.3f Msps'de
+%.4f MHz  %.0f %% available, %zu outages, SNR %.1f dB	%.4f MHz  %.0f %% erişilebilir, %zu kesinti, SNR %.1f dB
+%.4f MHz  (step %s%s)	%.4f MHz  (adım %s%s)
+%.4f MHz, %.0f dB over the floor, TEDS QAM %.0f kHz (%d sub-carriers%s), identified only	%.4f MHz, taban üstü %.0f dB, TEDS QAM %.0f kHz (%d alt taşıyıcı%s), yalnızca tanımlandı
+%.4f MHz, %.1f s ago	%.4f MHz, %.1f sn önce
+%.4f MHz, %.1f s ago: click to tune	%.4f MHz, %.1f sn önce: ayarlamak için tıkla
+%d actions share a key with another action: both fire. They are marked in orange.	%d eylem başka bir eylemle aynı tuşu paylaşıyor: ikisi de çalışır. Turuncu ile işaretlendi.
+%d confirmed channels of %zu raw hits; step %.1f kHz, dwell %.1f ms%s	%d doğrulanmış kanal, %zu ham isabetten; adım %.1f kHz, bekleme %.1f ms%s
+%d do not fit in one capture on this radio and stay off until you tune to them.	%d tek yakalamaya bu alıcıda sığmıyor; onlara ayarlayana kadar kapalı kalır.
+%d errors: the definition does not run until they are fixed	%d hata: düzeltilene kadar tanım çalışmaz
+%d files imported, %d skipped (not TMC lists or tables).	%d dosya içe aktarıldı, %d atlandı (TMC listesi ya da tablosu değil).
+%d frames late: the encoder is too slow for real time	%d çerçeve geç: kodlayıcı gerçek zaman için çok yavaş
+%d keyboard actions match	%d klavye eylemi eşleşiyor
+%d measurements this session: %+.2f ppm, 95%% interval +-%.2f ppm.	Bu oturumda %d ölçüm: %+.2f ppm, %%95 aralık ±%.2f ppm.
+%d message(s) held part way:	%d mesaj yarıda tutuldu:
+%d min left	%d dk kaldı
+%d names for this system type (%d in all). They are shown beside the talkgroup numbers.	Bu sistem türü için %d ad (toplam %d). Konuşma grubu numaralarının yanında gösterilir.
+%d network(s), %llu seen, %llu ignored, control port %d, %llu requests served	%d ağ, %llu görüldü, %llu yok sayıldı, kontrol portu %d, %llu istek karşılandı
+%d of %d done	%d / %d tamam
+%d of %d level clusters found    separation %.1f    %s %.1f dB	%d / %d seviye kümesi bulundu    ayrım %.1f    %s %.1f dB
+%d of %d transmitter(s) heard have no known position yet.	Duyulan %d / %d vericinin konumu henüz bilinmiyor.
+%d receive-only radios hidden	%d yalnızca alım alıcısı gizlendi
+%d receivers moved to a better radio.	%d alıcı daha iyi bir alıcıya taşındı.
+%d repeaters from Open Repeater, downloaded %s	Open Repeater'dan %d tekrarlayıcı, indirildi %s
+%d repeaters, %d rows skipped	%d tekrarlayıcı, %d satır atlandı
+%d sent, %d failed	%d gönderildi, %d başarısız
+%d snapshots	%d anlık görüntü
+%d sound files, played in name order	%d ses dosyası, ada göre çalındı
+%d stations beacon too often, %d use an obsolete or long path	%d istasyon çok sık işaret veriyor, %d eski ya da uzun yol kullanıyor
+%d sweeps, %.0f%%	%d tarama, %.0f%%
+%d transmitter position(s) known: %d from %d shared list(s), %d from your own file, %d from qt-dab's list%s	%d verici konumu biliniyor: %d'i %d paylaşılan listeden, %d'i kendi dosyanızdan, %d'i qt-dab listesinden%s
+%d vehicles	%d araç
+%d videos, played in name order	%d video, ada göre oynatıldı
+%d x %d grid, %d quads; last build %.1f ms%s	%d x %d ızgara, %d dörtlü; son derleme %.1f ms%s
+%g rows a second: a row every %.1f ms.	saniyede %g satır: her %.1f ms'de bir satır.
+%g rows/s	%g satır/sn
+%g rows/s (CW, fast)	%g satır/sn (CW, hızlı)
+%llu IP packets received	%llu IP paketi alındı
+%llu bits, %llu sync words	%llu bit, %llu senkron kelime
+%llu bytes lost	%llu bayt kayboldu
+%llu detected	%llu algılandı
+%llu frames	%llu çerçeve
+%llu frames kept back (last: %s)	%llu çerçeve geri tutuldu (son: %s)
+%llu good, %llu failed the CRC	%llu iyi, %llu CRC'den geçemedi
+%llu messages, %llu sync words, %llu failed checks	%llu mesaj, %llu senkron kelime, %llu başarısız denetim
+%llu pi/8-D8PSK slots on this carrier, %llu of their signalling blocks decoded	Bu taşıyıcıda %llu pi/8-D8PSK yuvası, bunların %llu sinyalleşme bloğu çözüldü
+%llu samples of the stream lost	Akıştan %llu örnek kayboldu
+%llu saved, last: %s	%llu kaydedildi, son: %s
+%llu sent, %llu acknowledged, keep-alive %llu / %llu%s%s	%llu gönderildi, %llu onaylandı, canlı tutma %llu / %llu%s%s
+%s  %s  max %.0f deg  %.1f min	%s  %s  en fazla %.0f derece  %.1f dk
+%s  MODCOD %d -> %d	%s  MODCOD %d -> %d
+%s  every %.0f min, last %s	%s  her %.0f dk, son %s
+%s  fade %.1f dB, %.0f s, lowest margin %.1f dB%s	%s  sönme %.1f dB, %.0f sn, en düşük pay %.1f dB%s
+%s  fringe %.1f dB, reflector %.1f m, azimuth %.0f deg%s	%s  kenar %.1f dB, yansıtıcı %.1f m, azimut %.0f derece%s
+%s %d, %.0f Bd    symbols %llu    sync words %llu    frames %llu    %s    last SNR %.0f dB	%s %d, %.0f Bd    semboller %llu    senkron kelimeler %llu    çerçeveler %llu    %s    son SNR %.0f dB
+%s (set by the driver)	%s (sürücü tarafından ayarlanır)
+%s at the end of each frame, over bits %s%zu.., %s first, %s, %d of %d frames	%s her çerçevenin sonunda, bit %s%zu.. üzerinde, önce %s, %s, %d / %d çerçeve
+%s every %s	%s her %s
+%s may be a busted copy: %s	%s bozuk bir kopya olabilir: %s
+%s on %d kHz decodes best at %02d:00 UTC	%s, %d kHz'de en iyi %02d:00 UTC'de çözülür
+%s over bits %s%zu..%zu, at bit %zu, %s first, %s, %d of %d frames	%s, bit %s%zu..%zu üzerinde, bit %zu'de, önce %s, %s, %d / %d çerçeve
+%s, %llu frames uploaded, %llu station uploads, %llu dropped, %llu retries	%s, %llu çerçeve yüklendi, %llu istasyon yüklemesi, %llu düştü, %llu yeniden deneme
+%s, %llu packets forwarded, %llu beacons, %llu dropped, %llu reconnects	%s, %llu paket iletildi, %llu işaret, %llu düştü, %llu yeniden bağlanma
+%s, %llu sent, %llu dropped, %llu reconnects	%s, %llu gönderildi, %llu düştü, %llu yeniden bağlanma
+%s, %llu spots sent, %llu duplicates skipped, %llu failed	%s, %llu nokta gönderildi, %llu yinelenen atlandı, %llu başarısız
+%s, hour from %s UTC: %d calls, %.2f Erlang carried, %.2f offered, %d channels, blocking %.1f %%, peak %d at once	%s, %s UTC saatinden: %d çağrı, %.2f Erlang taşındı, %.2f sunuldu, %d kanal, engelleme %.1f%%, en yüksek anda %d
+%s: %.0f %% lost (%u of %u), %u repeats, %u restarts	%s: %.0f%% kayıp (%u / %u), %u tekrar, %u yeniden başlatma
+%s: %.0f L on the register; last night %s, usual %s; %.0f h since the water last stood still	%s: kayıtta %.0f L; dün gece %s, olağan %s; su son kez durgun kaldığından beri %.0f sa
+%s: %.0f MHz/s measured (retune-limited ceiling %.0f), %d hops/pass, pass %.2f s, settle %.1f ms%s, %d active hits%s	%s: ölçülen %.0f MHz/sn (yeniden ayar sınırlı tavan %.0f), geçiş başına %d atlama, geçiş %.2f sn, oturma %.1f ms%s, %d etkin isabet%s
+%s: %d channels seen, the first hour is not over yet	%s: %d kanal görüldü, ilk saat henüz dolmadı
+%s: %s scintillation, S4 %.2f	%s: %s sintilasyon, S4 %.2f
+%s: %zu services, %zu changes logged	%s: %zu hizmet, %zu değişiklik kaydedildi
+%s: only you switch it	%s: yalnızca siz açıp kapatırsınız
+%s: path %.0f %% in daylight%s%s	%s: yol gün ışığında %.0f%%%s%s
+%s; received %d min ago, expires in %d min	%s; %d dk önce alındı, %d dk sonra sona erer
+%u in the table	tabloda %u
+%u ships sent message 27	%u gemi 27 numaralı mesajı gönderdi
+%u stations	%u istasyon
+%zu VLF paths with sunrise and sunset marks today	Bugün gün doğumu ve batımı işaretli %zu VLF yolu
+%zu burst(s), on %.0f %% of the time, mean burst %.2f ms%s	%zu patlama, zamanın %.0f%%'inde, ortalama patlama %.2f ms%s
+%zu carriers logged, %zu CubeSats with learned beacons	%zu taşıyıcı kaydedildi, öğrenilmiş işaretli %zu CubeSat
+%zu carriers logged; lowest availability %.0f %% (%.4f MHz)	%zu taşıyıcı kaydedildi; en düşük erişilebilirlik %.0f%% (%.4f MHz)
+%zu conversations, %zu active now	%zu konuşma, şu an %zu etkin
+%zu files, about %s in all	%zu dosya, toplam yaklaşık %s
+%zu frames from %.1f s of recording (%llu sync words, %llu symbols)	%zu çerçeve, %.1f sn kayıttan (%llu senkron kelime, %llu sembol)
+%zu heard, %d active	%zu duyuldu, %d etkin
+%zu ignored pages hidden	%zu yok sayılan sayfa gizlendi
+%zu known launch sites (%d from your file)	%zu bilinen fırlatma yeri (%d kendi dosyanızdan)
+%zu located decodes; the distance is taken out, what is left per direction:	%zu konumlu çözüm; mesafe çıkarıldı, yöne göre kalan:
+%zu messages, %zu tracks (from this node and the paired ones; the same message heard twice is one row)	%zu mesaj, %zu iz (bu düğümden ve eşleşen düğümlerden; iki kez duyulan aynı mesaj tek satır)
+%zu nodes (%zu in the last hour), %llu packets, channel use %.1f %% in the last hour	%zu düğüm (son saatte %zu), %llu paket, son saatte kanal kullanımı %.1f%%
+%zu nodes watched. The alerts are the automations Mesh node silent, Mesh node battery low and New mesh node near me (off until you switch them on).	%zu düğüm izleniyor. Uyarılar otomasyonlardır: Mesh düğümü sessiz, Mesh düğümü pil düşük ve Yakınımda yeni mesh düğümü (siz açana kadar kapalı).
+%zu of %zu shown	%zu / %zu gösteriliyor
+%zu pages received, %llu packets	%zu sayfa alındı, %llu paket
+%zu part(s) of the range were not covered.	Aralığın %zu bölümü kapsanmadı.
+%zu record(s), %zu error(s), %zu warning(s)	%zu kayıt, %zu hata, %zu uyarı
+%zu songs (kept in %s)	%zu şarkı (%s içinde tutulur)
+%zu station and frequency entries in the best-hour book	En iyi saat defterinde %zu istasyon ve frekans kaydı
+%zu symbols	%zu sembol
+%zu today; every day is kept in %s	Bugün %zu; her gün %s içinde tutulur
+%zu vessels	%zu gemi
+%zu vessels heading for %s	%zu gemi, %s yönüne gidiyor
+(Country from the setting below: the ensemble has not sent its own yet.)	(Aşağıdaki ayardan ülke: topluluk henüz kendisininkini göndermedi.)
+(a wide signal is slow to make: turn this off and use Generate)	(geniş sinyal yapmak yavaştır: bunu kapatıp Üret'i kullanın)
+(as received; its coding is not public)	(alındığı gibi; kodlaması herkese açık değil)
+(as received; the pattern is not public)	(alındığı gibi; desen herkese açık değil)
+(choose)	(seç)
+(click a window first)	(önce bir pencereye tıkla)
+(connect and read position)	(bağlan ve konumu oku)
+(empty)	(boş)
+(empty: all; numbers separated by commas)	(boş: hepsi; virgülle ayrılmış sayılar)
+(encrypted)	(şifreli)
+(kept in memory for this run only)	(yalnızca bu çalışma için bellekte tutulur)
+(network)	(ağ)
+(no history yet)	(henüz geçmiş yok)
+(no identity)	(kimlik yok)
+(no modem profile: add one under Modems)	(modem profili yok: Modemler altına ekleyin)
+(no other radio found)	(başka alıcı bulunamadı)
+(no title)	(başlık yok)
+(none yet)	(henüz yok)
+(none, anonymous)	(yok, anonim)
+(none, pick one in the Recording tab)	(yok, Kayıt sekmesinden birini seçin)
+(not checked: needs the device key)	(denetlenmedi: cihaz anahtarı gerekli)
+(not named yet)	(henüz adlandırılmadı)
+(not sent yet)	(henüz gönderilmedi)
+(off by default)	(varsayılan olarak kapalı)
+(on by itself for the downlink)	(aşağı bağlantı için kendiliğinden açık)
+(silence, noise, repeats)	(sessizlik, gürültü, tekrarlar)
+(simplified)	(basitleştirilmiş)
+(skipped)	(atlandı)
+(some hidden)	(bazıları gizli)
+(star a mode below)	(aşağıdan bir kipi yıldızla)
+(this radio reaches %.1f Msps)	(bu alıcı %.1f Msps'ye ulaşır)
+(too slow)	(çok yavaş)
+(unnamed network)	(adsız ağ)
+(updating the orbits from celestrak.org)	(yörüngeler celestrak.org'dan güncelleniyor)
+* = it is sending to the transmitter now. Start it in Tools > Digital video generator with Output "Transmitter" and the same number. An empty service name takes the generator's own. Its mux rate is its share of the channel.	* = şu an vericiye gönderiyor. Araçlar > Dijital video üreteci içinde Çıkış "Verici" ve aynı numarayla başlatın. Boş hizmet adı üretecin kendi adını alır. Mux hızı kanaldaki payıdır.
+* marks a setting that differs from its default. Changes apply at once and are saved.	* varsayılandan farklı bir ayarı gösterir. Değişiklikler hemen uygulanır ve kaydedilir.
++ Channel	+ Kanal
++ Range	+ Aralık
++ add generator##vgadd	+ üreteç ekle##vgadd
++-90 degrees instead of +-1.1 rad phase modulation	+-90 derece, +-1.1 rad faz modülasyonu yerine
+, CPU guard on	, CPU koruması açık
+, Q rail paired with the next I	, Q hattı bir sonraki I ile eşli
+, RTTY-framed bytes	, RTTY çerçeveli baytlar
+, Wenet (LDPC)	, Wenet (LDPC)
+, a standard rate	, standart hız
+, confirmed by the mode's own detector	, kipin kendi algılayıcısı tarafından doğrulandı
+, daylight saving	, yaz saati
+, encrypted	, şifreli
+, encrypted (AES-256-GCM)	, şifreli (AES-256-GCM)
+, enhanced mode	, gelişmiş kip
+, fine	, ince ayar
+, good moment now	, şu an iyi an
+, in the clear	, açık
+, in the grayline now	, şu an gölgehatta
+, lock lost	, kilit kayboldu
+, multipath	, çok yollu
+, on battery	, pilde
+, parked on a hop to record	, kayıt için bir atlamada bekliyor
+, peer to peer	, eşler arası
+, phase ambiguity resolved	, faz belirsizliği giderildi
+, receiver paused	, alıcı duraklatıldı
+, spectrum inverted	, spektrum ters
+, system information unchanged	, sistem bilgisi değişmedi
+, the mode's own detector did not confirm it	, kipin kendi algılayıcısı doğrulamadı
+, voice	, ses
+, which the repeater reports busy	, tekrarlayıcının meşgul bildirdiği
+, window covered	, pencere kapsandı
+-3 dB width	-3 dB genişliği
+. Still listening...	. Hâlâ dinleniyor...
+... %zu more	... %zu daha
+0 = automatic (2.4 for RTL-SDRs)	0 = otomatik (RTL-SDR için 2.4)
+0 = default (128)	0 = varsayılan (128)
+0 = not calibrated. S9 is -73 dBm below 30 MHz and -93 dBm above.	0 = kalibre edilmedi. S9, 30 MHz altında -73 dBm, üstünde -93 dBm.
+0 is off.	0 kapalıdır.
+0 opens at the weakest signal, higher wants a cleaner one. FM channels open on the drop of the noise, AM and single sideband channels on the carrier finder's threshold.	0 en zayıf sinyalde açılır, yükseldikçe daha temiz sinyal ister. FM kanalları gürültünün düşüşünde, AM ve tek yan bant kanalları taşıyıcı bulucunun eşiğinde açılır.
+0 uses the mode's own step.	0 kipin kendi adımını kullanır.
+00 - 23 UTC	00 - 23 UTC
+0: any altitude	0: her irtifa
+0: automatic, a quarter of the signal's width (at least 25 kHz). Tune further away and OnAir goes back to General.	0: otomatik, sinyal genişliğinin dörtte biri (en az 25 kHz). Daha uzağa ayarlarsanız OnAir Genel'e döner.
+0: hits are free frequencies. A channel width snaps hits to that raster (25, 12.5, 8.33 ...).	0: isabetler serbest frekanslardır. Kanal genişliği isabetleri bu ızgaraya oturtur (25, 12.5, 8.33 ...).
+1 Channel	1 Kanal
+1 day	1 gün
+1 hour	1 saat
+1 minute	1 dakika
+1 receive-only radio hidden	1 yalnızca alım alıcısı gizlendi
+1 row per 10 s	10 sn'de 1 satır
+1 row per minute	dakikada 1 satır
+1 row/s	1 satır/sn
+1 slot in	1 yuva
+1. Install Mercury (Rhizomatica, open source) and start it; it exposes a VARA-style TCP interface.	1. Mercury'yi (Rhizomatica, açık kaynak) kurun ve başlatın; VARA benzeri bir TCP arayüzü sunar.
+1. Install VARA FM from its author's site and start it. It is Windows software.	1. VARA FM'yi yazarının sitesinden kurun ve başlatın. Windows yazılımıdır.
+1. Install VARA HF from its author's site (EA5HVK) and start it. It is Windows software.	1. VARA HF'yi yazarının sitesinden (EA5HVK) kurun ve başlatın. Windows yazılımıdır.
+1. Install ardopcf (open source) and start it: ardopcf 8515 <capture device> <playback device> (see its USAGE files).	1. ardopcf'yi (açık kaynak) kurun ve başlatın: ardopcf 8515 <kayıt aygıtı> <oynatma aygıtı> (USAGE dosyalarına bakın).
+1. Sign in	1. Oturum açın
+10 MHz	10 MHz
+10 rows/s	10 satır/sn
+100 rows a second, each from a short transform (about 20 ms of signal), whatever the frame rate: dots and dashes of Morse get several rows each. The picture then holds about 5 seconds. Costs a little CPU for the extra transforms.	Saniyede 100 satır, her biri kısa bir dönüşümden (yaklaşık 20 ms sinyal); kare hızından bağımsız: Morse noktaları ve çizgileri birkaç satır alır. Resim yaklaşık 5 saniye tutar. Ek dönüşümler için biraz CPU harcar.
+11 m / CB band	11 m / CB bandı
+118-137 (MHz)	118-137 (MHz)
+1200 baud tone balance. Auto (best for most): the receiver tries several mark / space weights at once and covers +-6 dB. De-emphasis: for stations sending through a microphone input (pre-emphasised; the 2200 Hz tone louder). Pre-emphasis: for a sound card on a radio's speaker output (de-emphasised; the 1200 Hz tone louder).	1200 baud ton dengesi. Otomatik (çoğu için en iyi): alıcı birkaç mark / space ağırlığını aynı anda dener, ±6 dB'yi kapsar. De-emphasis: mikrofon girişinden gönderen istasyonlar için (ön vurgulu; 2200 Hz tonu daha güçlü). Pre-emphasis: bir radyonun hoparlör çıkışındaki ses kartı için (vurgu azaltılmış; 1200 Hz tonu daha güçlü).
+1200 bit/s burst on FM	FM üzerinde 1200 bit/s patlama
+1200 bit/s coded, short	1200 bit/s kodlu, kısa
+1200 bit/s uncoded	1200 bit/s kodsuz
+1200 bit/s, offset QPSK, convolutional and Reed-Solomon code	1200 bit/s, offset QPSK, evrişimli ve Reed-Solomon kodu
+15 minutes	15 dakika
+150 bit/s coded, short	150 bit/s kodlu, kısa
+16 channel SATCOM multiplex	16 kanallı SATCOM çoklayıcı
+16 channels of 75 Bd make 1200 Bd: a frame is 16 bits, one bit per channel. A US Navy FLTSATCOM shore-terminal description also gives 75 bit/s subchannels sent time-division multiplexed at 1200 bit/s.	75 Bd'lik 16 kanal 1200 Bd eder: bir çerçeve 16 bit, kanal başına bir bit. Bir ABD Donanması FLTSATCOM kıyı terminali tanımı da 1200 bit/s'de zaman bölmeli gönderilen 75 bit/s alt kanalları verir.
+180##faxr2	180##faxr2
+2 Modulation	2 Modülasyon
+2 hours	2 saat
+2 m / 70 cm, FM + CTCSS	2 m / 70 cm, FM + CTCSS
+2 rows/s	2 satır/sn
+2. Choose the plugin file (.onairplugin, up to 25 MiB)	2. Eklenti dosyasını seçin (.onairplugin, en fazla 25 MiB)
+2. In OnAir add a Mercury profile: host 127.0.0.1, command port 8300, data port 8301 (Mercury: -p <base_port>, data = base + 1).	2. OnAir'da bir Mercury profili ekleyin: sunucu 127.0.0.1, komut portu 8300, veri portu 8301 (Mercury: -p <base_port>, veri = base + 1).
+2. In OnAir add a VARA FM profile: host 127.0.0.1, command port 8300, data port 8301 (VARA FM and HF both default to these, so run one at a time or change one program's ports).	2. OnAir'da bir VARA FM profili ekleyin: sunucu 127.0.0.1, komut portu 8300, veri portu 8301 (VARA FM ve HF bunları varsayılan kullanır; birer birer çalıştırın ya da bir programın portlarını değiştirin).
+2. In OnAir add an ARDOP profile: host 127.0.0.1, command port 8515, data port 8516.	2. OnAir'da bir ARDOP profili ekleyin: sunucu 127.0.0.1, komut portu 8515, veri portu 8516.
+2. Linux and macOS: people run it under Wine in its own prefix (see the Pat wiki page on VARA and the DF3FY guide, linked in docs/HFMODEMS-3.9.md). OnAir cannot check that setup.	2. Linux ve macOS: kullanıcılar bunu kendi önekinde Wine altında çalıştırır (VARA ve DF3FY kılavuzu için docs/HFMODEMS-3.9.md içindeki Pat wiki sayfasına bakın). OnAir bu kurulumu denetleyemez.
+2.4 GHz, channel 0-125	2.4 GHz, kanal 0-125
+20 MHz	20 MHz
+24 seconds on the listened channel: every carrier on it to about 0.1 Hz (split channels, hets), over-modulation, carrier shift and dead air.	Dinlenen kanalda 24 saniye: üzerindeki her taşıyıcı yaklaşık 0.1 Hz'e kadar (bölünmüş kanallar, hetler), aşırı modülasyon, taşıyıcı kayması ve ölü hava.
+2400 bit/s coded, short	2400 bit/s kodlu, kısa
+2400 bit/s uncoded	2400 bit/s kodsuz
+27 MHz, AM / FM / SSB	27 MHz, AM / FM / SSB
+283.5 - 325 kHz, 0.5 kHz steps	283.5 - 325 kHz, 0.5 kHz adımlarla
+2FSK / GFSK	2FSK / GFSK
+3 Symbol rate	3 Sembol hızı
+3-D comb (still pictures)	3B tarak (durağan resimler)
+3. BW: 500, 2300 or 2750 (2750 behaves as 2300 today). Add a gateway with link type External modem and pick the profile.	3. BW: 500, 2300 ya da 2750 (2750 bugün 2300 gibi davranır). Bağlantı türü Harici modem olan bir ağ geçidi ekleyip profili seçin.
+3. Choose the BW (ARQBW), for example 500MAX, or leave it empty for the modem's own setting.	3. BW'yi (ARQBW) seçin, örneğin 500MAX, ya da modemin kendi ayarı için boş bırakın.
+3. Describe it	3. Açıklayın
+3. In OnAir add a VARA HF profile: host 127.0.0.1, command port 8300, data port 8301 (the defaults; check VARA's Settings > TCP ports).	3. OnAir'da bir VARA HF profili ekleyin: sunucu 127.0.0.1, komut portu 8300, veri portu 8301 (varsayılanlar; VARA'nın Ayarlar > TCP portlarını denetleyin).
+3. VARA FM has no BW command. Digipeaters go in the gateway's Via field and are sent as: CONNECT <mycall> <call> via <digi1> <digi2>.	3. VARA FM'in BW komutu yok. Digipeater'lar ağ geçidinin Via alanına yazılır ve şöyle gönderilir: CONNECT <mycall> <call> via <digi1> <digi2>.
+30 days	30 gün
+30 days##bo	30 gün##bo
+30 s##rpl	30 sn##rpl
+300 bit/s coded, short	300 bit/s kodlu, kısa
+3600 bit/s uncoded	3600 bit/s kodsuz
+365 days	365 gün
+3D view	3B görünüm
+3G / 4G neighbour information: the cell sends SI2quater	3G / 4G komşu bilgisi: hücre SI2quater gönderir
+3G-ALE PDUs	3G-ALE PDU'ları
+4 Line code	4 Hat kodu
+4 or 6 characters, e.g. KO24 or KO24pq. The Map view of OnAir shows the locator of any place.	4 ya da 6 karakter, örn. KO24 ya da KO24pq. OnAir'ın Harita görünümü her yerin konumunu gösterir.
+4. Add a gateway with link type External modem and pick the profile.	4. Bağlantı türü Harici modem olan bir ağ geçidi ekleyin ve profili seçin.
+4. Add a gateway with link type External modem, pick the profile, enter the gateway's call sign.	4. Bağlantı türü Harici modem olan bir ağ geçidi ekleyin, profili seçin, ağ geçidinin çağrı işaretini girin.
+4. BW: 500, 2300 (the default) or 2750. Add a gateway with link type External modem and pick the profile.	4. BW: 500, 2300 (varsayılan) ya da 2750. Bağlantı türü Harici modem olan bir ağ geçidi ekleyin ve profili seçin.
+4. Preview	4. Önizle
+4.0 General layout	4.0 Genel yerleşim
+433.92 MHz is the app's default; the Flippers must all use the same frequency	433.92 MHz uygulamanın varsayılanıdır; tüm Flipper'lar aynı frekansı kullanmalıdır
+433.92 MHz, 250 kHz. RTL-SDR or HackRF; 315, 868 and 915 MHz work the same way.	433.92 MHz, 250 kHz. RTL-SDR ya da HackRF; 315, 868 ve 915 MHz de aynı şekilde çalışır.
+446 MHz, NFM + CTCSS / DCS	446 MHz, NFM + CTCSS / DCS
+462 / 467 MHz, NFM + CTCSS / DCS	462 / 467 MHz, NFM + CTCSS / DCS
+48 kHz is the broadcast standard; use 32 or 44.1 kHz only if your receiver needs it.	48 kHz yayın standardıdır; 32 ya da 44.1 kHz'i yalnızca alıcınız gerektiriyorsa kullanın.
+4:2:0 colour at 8 bits per sample, the common choice that every receiver decodes. Other formats would need the whole chain to support them.	Örnek başına 8 bit 4:2:0 renk, her alıcının çözdüğü yaygın seçim. Diğer biçimler için tüm zincirin desteklemesi gerekir.
+4FSK	4FSK
+5 Frames	5 Çerçeve
+5 MHz	5 MHz
+5 minutes	5 dakika
+5 rows/s	5 satır/sn
+5. For a peer-to-peer session mark the gateway entry as another station: OnAir then sends P2P SESSION.	5. Eşler arası oturum için ağ geçidi girişini başka istasyon olarak işaretleyin: OnAir o zaman P2P SESSION gönderir.
+5.1 to the speakers	5.1 hoparlörlere
+50 us (Europe, most of the world) or 75 us (Americas); Off for a flat response.	50 us (Avrupa, dünyanın çoğu) ya da 75 us (Amerika); düz yanıt için Kapalı.
+512k and 1M update a few times a second. With the zoom FFT on (Resolution below) a zoomed-in view gets a bin per pixel anyway, at far less CPU.	512k ve 1M saniyede birkaç kez güncellenir. Yakınlaştırılmış FFT açıkken (aşağıda Çözünürlük) yakın görünüm zaten piksel başına bir kutu alır, çok daha az CPU ile.
+6 Bit viewer	6 Bit görüntüleyici
+6 hours	6 saat
+6 m scatter, 50.230 MHz	6 m saçılma, 50.230 MHz
+60 Hz mains	60 Hz şebeke
+60 rows/s	60 satır/sn
+600 bit/s coded, short	600 bit/s kodlu, kısa
+7 days##bo	7 gün##bo
+7.1 to the speakers	7.1 hoparlörlere
+75 bit/s coded, short	75 bit/s kodlu, kısa
+8-bit (small), float (exact) or X-Midas BLUE .tmp with float samples.	8 bit (küçük), float (tam) ya da float örnekli X-Midas BLUE .tmp.
+802.11n frames	802.11n çerçeveleri
+90 left##faxrl	90 sol##faxrl
+90 right##faxrr	90 sağ##faxrr
+99 % width	%99 genişlik
+: a different transmitter of this network	: bu ağın başka bir vericisi
+: no dial frequency for this mode	: bu kip için kadran frekansı yok
+: press Calibrate before measuring.	: ölçmeden önce Kalibre et'e basın.
+; next: 	; sonraki: 
+< Back to the list	< Listeye dön
+A %s  %.1f dBFS	A %s  %.1f dBFS
+A .sigmf-meta file with the frequency, rate and mode next to each recording.	Her kaydın yanında frekans, hız ve kipi içeren bir .sigmf-meta dosyası.
+A 1 changes the level (NRZ-M)	A 1 seviyeyi değiştirir (NRZ-M)
+A 10 MHz overview made by scanning in steps. Decoding pauses while it scans; click a signal in it to tune there.	Adım adım taramayla yapılan 10 MHz genel görünüm. Tararken çözme duraklar; oraya ayarlamak için bir sinyale tıklayın.
+A 2D smoothing of the waterfall.	Şelalenin 2B yumuşatması.
+A 70 cm Yagi or a good vertical is enough during a pass; pick the satellite, then start the receiver. Doppler is handled by the demodulator.	Bir geçiş sırasında 70 cm Yagi ya da iyi bir dikey anten yeter; uydüyü seçin, sonra alıcıyı başlatın. Doppler demodülatör tarafından giderilir.
+A CSV with a radio ID column and callsign / name columns (radioid.net user.csv, or your own list).	Telsiz kimliği sütunu ile çağrı işareti / ad sütunları içeren bir CSV (radioid.net user.csv ya da kendi listeniz).
+A CSV with one station per line: ident, frequency in kHz, latitude, longitude, name. A heard beacon matches a station with the same ident and a frequency within 1 kHz.	Her satırda bir istasyon içeren CSV: kimlik, kHz cinsinden frekans, enlem, boylam, ad. Duyulan işaret, aynı kimliğe ve 1 kHz içindeki frekansa sahip bir istasyonla eşleşir.
+A HackRF, Airspy or RTL-SDR needs WinUSB the same way.	HackRF, Airspy ya da RTL-SDR de aynı şekilde WinUSB gerektirir.
+A MIDI knob moves the radio gain: the HackRF LNA and VGA, or the overall gain of a radio that has one. Set the controller numbers below. Buttons with a light (antenna power) get the light switched on and off from the app.	Bir MIDI düğmesi alıcı kazancını değiştirir: HackRF LNA ve VGA ya da kazancı genel olan bir alıcının kazancı. Aşağıda denetleyici numaralarını ayarlayın. Işıklı düğmeler (anten gücü) ışığını uygulamadan açıp kapatır.
+A Maidenhead locator (JN55wi) or coordinates (54.68, 25.28). Press Enter.	Maidenhead konumu (JN55wi) ya da koordinat (54.68, 25.28). Enter'a basın.
+A Mercury call can last up to 300 s before it gives up: the connect timeout of the profile is 330 s unless you set one.	Bir Mercury çağrısı vazgeçmeden önce 300 sn'ye kadar sürebilir: profilin bağlantı zaman aşımı, siz ayarlamadıkça 330 sn'dir.
+A PNG, JPEG, BMP or other picture. It is scaled to the resolution below with the picture fit you choose.	PNG, JPEG, BMP ya da başka bir resim. Seçtiğiniz resim sığdırma ile aşağıdaki çözünürlüğe ölçeklenir.
+A WAV audio file cannot be played as an IQ source.	Bir WAV ses dosyası IQ kaynağı olarak çalınamaz.
+A band with text running through it; direction and speed per block	Üzerinden metin geçen bir bant; blok başına yön ve hız
+A bench for signals: nothing here is transmitted and no radio is used. To send a signal on air, use the Transmit panel (it stays behind Arm, your licence and the band plan).	Sinyaller için bir çalışma alanı: burada hiçbir şey iletilmez ve radyo kullanılmaz. Havaya sinyal göndermek için Gönder panelini kullanın (Arm, lisansınız ve bant planı ile kalır).
+A blank canvas: add blocks (radio sources, spectrum, demodulators, audio, decoders, map, satellite tracker, rotator, transmitter ...) and arrange them as you like	Boş tuval: blok ekleyin (alıcı kaynakları, spektrum, demodülatörler, ses, çözücüler, harita, uydu izleyici, döndürücü, verici ...) ve istediğiniz gibi düzenleyin
+A callsign validated by EchoLink (echolink.org) is needed. The password is kept in the settings and never shown or logged.	EchoLink (echolink.org) tarafından doğrulanmış bir çağrı işareti gerekir. Parola ayarlarda tutulur, hiçbir zaman gösterilmez ya da kaydedilmez.
+A carrier must be this far above the noise floor to be found	Bulunabilmesi için taşıyıcı gürültü tabanının bu kadar üzerinde olmalı
+A carrier, then a modulation that is not A2 Manchester (A3 QPSK, ZE, Argos-4?): not decoded, its specification is not public	Bir taşıyıcı, sonra A2 Manchester olmayan bir modülasyon (A3 QPSK, ZE, Argos-4?): çözülmez, teknik özelliği herkese açık değil
+A channel is listed once it was seen in two sweeps. Images of strong signals, steady spurs and the radio's DC spike are hidden (untick "confirmed channels only" to see them flagged).	Bir kanal iki taramada görüldükten sonra listelenir. Güçlü sinyallerin görüntüleri, sabit parazitler ve alıcının DC pikleri gizlenir ("yalnızca doğrulanmış kanallar" işaretini kaldırarak bunları işaretli görebilirsiniz).
+A channel scan has the radio	Kanal taramasında alıcı
+A check of the received symbols against each QAM grid, judged against what a random cloud would score on the same grid (a finer grid always fits better). The decoder finds its order from the stream by itself; this is a second opinion.	Alınan sembollerin her QAM ızgarasına karşı denetimi; aynı ızgarada rastgele bir bulutun alacağı puanla karşılaştırılır (daha ince ızgara her zaman daha iyi uyar). Çözücü sırayı akıştan kendi bulur; bu ikinci bir görüştür.
+A click on the spectrum or the waterfall tunes to a multiple of this step (Mode step: 100 kHz for FM, 12.5 kHz for PMR, else 1 kHz)	Spektrum ya da şelaleye tıklama bu adımın katına ayarlar (Kip adımı: FM için 100 kHz, PMR için 12.5 kHz, aksi halde 1 kHz)
+A click on the spectrum puts the radio centre there.	Spektrumda tıklama alıcı merkezini oraya koyar.
+A continuous 400 bit/s Manchester signal with made-up HDLC frames, following the Doppler curve of a pass.	Uydurma HDLC çerçeveli, sürekli 400 bit/s Manchester sinyali; bir geçişin Doppler eğrisini izler.
+A conversation ends after silence of (s)	Sessizlik (sn) sonrası konuşma biter
+A different frequency is best in	Farklı bir frekans en iyisidir:
+A dipole (two rods in a V or a line)	Dipol (V ya da çizgi şeklinde iki çubuk)
+A dipole is poor at this frequency.	Dipol bu frekansta zayıftır.
+A dipole works well when its rods match the band: about 75 cm each for FM, 53 cm for satellites at 137 MHz.	Dipol çubukları banda uyduğunda iyi çalışır: FM için her biri yaklaşık 75 cm, 137 MHz uydular için 53 cm.
+A discone (a cone of rods, usually outdoors)	Discone (genellikle dışarıda, konik çubuklar)
+A discone covers FM, airband, AIS and ADS-B. It is a good all-round choice.	Discone FM, havacılık bandı, AIS ve ADS-B'yi kapsar. Genel amaçlı iyi bir seçimdir.
+A discone is poor above 1.3 GHz.	Discone 1.3 GHz üzerinde zayıftır.
+A discone is poor below 25 MHz.	Discone 25 MHz altında zayıftır.
+A discone is weak below 25 MHz: for FT8 add a long wire or a loop.	Discone 25 MHz altında zayıftır: FT8 için uzun tel ya da döngü ekleyin.
+A drag moves the view, a click tunes	Sürükleme görünümü taşır, tıklama ayarlar
+A driver library is only needed for its own radio. A radio with a red cross is plugged in but cannot be opened: the line says why.	Sürücü kütüphanesi yalnızca kendi alıcısı için gerekir. Kırmızı çarpılı alıcı takılı ama açılamıyor: satır nedenini söyler.
+A file with errors is never imported. Fix the lines above and try again.	Hatalı bir dosya asla içe aktarılmaz. Yukarıdaki satırları düzeltip yeniden deneyin.
+A fixed frequency	Sabit frekans
+A fixed number of hertz added to what the radio is told, for a radio or converter that radiates a set amount off.	Alıcıya söylenene eklenen sabit hertz miktarı; belirli bir miktar kaçak yayan alıcı ya da dönüştürücü için.
+A frame repeats every N symbols with the sync word at the start; the receiver keeps sync across cycles	Bir çerçeve her N sembolde, başında senkron kelimesiyle tekrarlanır; alıcı döngüler boyunca senkronu korur
+A frame that fails its check is tried again with one wrong bit (or two in a row) corrected. More frames from weak stations; a repaired frame is marked [1 bit fixed]. Off by default: a few repaired frames could be wrong.	Denetimi geçemeyen bir çerçeve, bir yanlış biti (ya da art arda iki biti) düzeltilerek yeniden denenir. Zayıf istasyonlardan daha çok çerçeve; onarılan çerçeve [1 bit düzeltildi] ile işaretlenir. Varsayılan olarak kapalı: birkaç onarılan çerçeve yanlış olabilir.
+A gentle -3 dB above 6 kHz.	6 kHz üzerinde hafif -3 dB.
+A grid is 2 letters, 2 digits and optionally 2 letters (KO24 / KO24pq).	Bir ızgara 2 harf, 2 rakam ve isteğe bağlı 2 harftir (KO24 / KO24pq).
+A hit starts this far above the dynamic noise floor of its own channel.	Bir isabet, kendi kanalının dinamik gürültü tabanının bu kadar üzerinden başlar.
+A host:port address needs model 2 (rigctld), not this serial rig.	Sunucu:port adresi model 2 (rigctld) gerektirir, bu seri cihaz değil.
+A large level bar with peak hold, for pointing a dish.	Anten yönlendirmek için tepe tutmalı büyük seviye çubuğu.
+A line at the noise floor of the view (the 20th percentile of the trace) with its level	Görünümün gürültü tabanında (izin %20'lik dilimi) seviyesiyle bir çizgi
+A line at the noise floor with its level.	Seviyesiyle gürültü tabanında bir çizgi.
+A line under the signals at the lowest level (the noise floor).	En düşük seviyede (gürültü tabanı) sinyallerin altında bir çizgi.
+A list is a group of memories. Switched-off lists are hidden from the panel and the quick-tune bar.	Liste bir hafıza grubudur. Kapatılmış listeler panelden ve hızlı ayar çubuğundan gizlenir.
+A lock means the receiver found and decoded the signal. A mode without a lock indicator in the engine shows no lock here; check its own panel (Open in decoder).	Kilit, alıcının sinyali bulup çözdüğü anlamına gelir. Motorda kilit göstergesi olmayan bir kip burada kilit göstermez; kendi paneline bakın (Çözücüde aç).
+A logo from a PNG file (transparency kept), scaled into its box	PNG dosyasından logo (saydamlık korunur), kutusuna ölçeklenmiş
+A long wire	Uzun tel
+A long wire is good for short wave and FT8.	Uzun tel kısa dalga ve FT8 için iyidir.
+A loop antenna	Döngü anteni
+A loop is good for long, medium and short wave.	Döngü uzun, orta ve kısa dalga için iyidir.
+A lower frame rate cap and a simpler aircraft map (no trails). For computers without a graphics driver (software OpenGL).	Daha düşük kare hızı sınırı ve daha basit uçak haritası (izler yok). Grafik sürücüsü olmayan bilgisayarlar için (yazılım OpenGL).
+A made-up signal with a known structure (the same generator as the evaluation): see what the lab finds, then compare with what was sent.	Bilinen bir yapıya sahip uydurma sinyal (değerlendirmeyle aynı üreteç): laboratuvarın ne bulduğuna bakın, sonra gönderilenle karşılaştırın.
+A marker at the station position on every map, and the distance and bearing from it to the pointer and to the selected object. Nothing is drawn until a position is set.	Her haritada istasyon konumunda bir işaret ve ondan imleç ile seçili nesneye mesafe ve yön. Konum ayarlanana kadar hiçbir şey çizilmez.
+A modifier alone cannot be a key	Tek başına bir değiştirici tuş olamaz
+A moved or resized block settles on the grid and against the edges of the others	Taşınan ya da boyutu değiştirilen blok ızgaraya ve diğerlerinin kenarlarına oturur
+A name for this place (e.g. Home, Field day). Shown in exports; every screen uses the same one.	Bu yer için bir ad (örn. Ev, Saha günü). Dışa aktarımlarda gösterilir; her ekran aynısını kullanır.
+A narrow band-stop at the place you right-clicked, in front of the spectrum and the decoders. Edit its width or remove it in the Auto gain options (Notches).	Sağ tıkladığınız yerde, spektrum ve çözücülerin önünde dar bir bant durdurucu. Genişliğini düzenleyin ya da Otomatik kazanç seçeneklerinde (Çentikler) kaldırın.
+A narrow band-stop at this frequency, in front of the spectrum and the decoders: a birdie is removed. The spectrum shows the signal after the notch, so it reads low there. Edit or remove it in the Auto gain options (Notches).	Bu frekansta, spektrum ve çözücülerin önünde dar bir bant durdurucu: bir parazit kaldırılır. Spektrum çentikten sonraki sinyali gösterir, bu yüzden orada düşük okunur. Otomatik kazanç seçeneklerinde (Çentikler) düzenleyin ya da kaldırın.
+A network needs both MCC and MNC (or neither).	Bir ağ hem MCC hem MNC gerektirir (ya da ikisi de yok).
+A network radio is limited by its link: keep the sample rate low if the sound breaks up.	Ağ alıcısı bağlantısıyla sınırlıdır: ses kesilirse örnekleme hızını düşük tutun.
+A new carrier must stay on this long before it is decoded	Yeni bir taşıyıcı çözülmeden önce bu kadar süre kalmalı
+A new file each time the sound starts again.	Ses her yeniden başladığında yeni bir dosya.
+A new over starts after a pause of (s)	Bu kadar duraklamadan (sn) sonra yeni bir konuşma başlar
+A notch at the recording's centre in front of the demodulator: the SDR's own DC spike / LO leakage does not reach the signal. The spectrum still shows the spike.	Demodülatörün önünde kaydın merkezinde bir çentik: SDR'nin kendi DC pikleri / LO sızıntısı sinyale ulaşmaz. Spektrum yine de piki gösterir.
+A notification and a sound, at most every 30 minutes while it holds. Edit or switch it off in View > Automations.	Bildirim ve ses; koşul sürdükçe en fazla 30 dakikada bir. Görünüm > Otomasyonlar'da düzenleyin ya da kapatın.
+A password is set. It is stored only as a salted hash, never as text.	Bir parola ayarlandı. Yalnızca tuzlu bir özet olarak saklanır, düz metin olarak asla.
+A path arrives beyond the guard interval: it interferes. A directional antenna away from it helps.	Bir yol koruma aralığının ötesinde gelir: girişim yapar. Ondan uzağa yönlendirilmiş bir anten yardımcı olur.
+A playlist address is added to your lists and its channels shown on the right. A single stream (HLS .m3u8, MPEG-TS over http, udp:// or rtp://, also multicast) starts playing.	Bir oynatma listesi adresi listelerinize eklenir ve kanalları sağda gösterilir. Tek bir akış (HLS .m3u8, http üzerinden MPEG-TS, udp:// ya da rtp://, çoklu yayın dahil) oynatılmaya başlar.
+A pulsar is thousands of times weaker than the noise in a single sample. It shows only after minutes to hours of folding, and only if the antenna collects enough: roughly one square metre of effective area with a low-noise amplifier at the feed (a dish of 1.5 to 2 m, or an array of several long Yagis) for the brightest northern pulsar B0329+54 at 408 MHz. A whip, a discone or a wideband dipole (0.1 m2) will not show any pulsar. The numbers come from the radiometer equation below and from simulated data; this mode has not been tested on a real pulsar.	Bir pulsar tek örnekte gürültüden binlerce kat zayıftır; yalnızca dakikalar-saatler katlamadan sonra ve anten yeterli alan topladığında görünür (408 MHz'de B0329+54 için yaklaşık 1 m² etkin alan: 1.5-2 m çanak ya da uzun Yagi dizisi). Çubuk, discone ve geniş bant dipol görünmez. Sayılar radyometre denkleminden ve simüle veriden gelir; gerçek pulsar üzerinde test edilmedi.
+A quiet carrier keeps its decoder this long	Sessiz bir taşıyıcı çözücüsünü bu kadar tutar
+A radio controlled over CAT (an Icom IC-R8600, an IC-7300, a rigctld on the network): OnAir and the rig follow each other's frequency and mode. IQ or audio comes from a sound card. OnAir never transmits through this.	CAT üzerinden denetlenen bir alıcı (Icom IC-R8600, IC-7300, ağda rigctld): OnAir ve cihaz birbirinin frekansını ve kipini izler. IQ ya da ses bir ses kartından gelir. OnAir bunun üzerinden hiçbir zaman yayın yapmaz.
+A radio on another computer or on the network: a PlutoSDR by IP, an rtl_tcp server, a SpyServer, an SDR++ server, SoapyRemote, a Hermes Lite 2 or a Red Pitaya	Başka bir bilgisayarda ya da ağdaki alıcı: IP ile PlutoSDR, rtl_tcp sunucusu, SpyServer, SDR++ sunucusu, SoapyRemote, Hermes Lite 2 ya da Red Pitaya
+A radio on the network is not found by looking: add it under Setup wizard or the source list.	Ağdaki bir alıcı bakarak bulunmaz: Kurulum sihirbazı ya da kaynak listesi altına ekleyin.
+A radio with a GPSDO or a PPS input: pick that time source in the radio's settings; the samples then carry hardware time.	GPSDO ya da PPS girişi olan alıcı: alıcının ayarlarında bu zaman kaynağını seçin; örnekler donanım zamanı taşır.
+A receiver set to the wrong width finds nothing: leave it on Automatic unless the channel plan says otherwise.	Yanlış genişliğe ayarlı alıcı hiçbir şey bulamaz: kanal planı aksini söylemiyorsa Otomatik'te bırakın.
+A recording is running: it ends when OnAir quits.	Bir kayıt sürüyor: OnAir kapanınca biter.
+A recording is the usual way to use this link	Bu bağlantıyı kullanmanın olağan yolu bir kayıttır
+A red cross on an optional line is not a problem: OnAir uses another encoder, or the add-on is only for some countries.	İsteğe bağlı bir satırdaki kırmızı çarpı sorun değildir: OnAir başka bir kodlayıcı kullanır ya da eklenti yalnızca bazı ülkeler içindir.
+A regular 100 / 120 Hz impulse train (mains interference) is being ignored.	Düzenli 100 / 120 Hz darbe dizisi (şebeke girişimi) yok sayılıyor.
+A repeat needs an end: turn off Repeat until stopped, or set the timeout timer.	Tekrarın bir sonu olmalı: Durdurana kadar Tekrarı kapatın ya da zaman aşımı zamanlayıcısını ayarlayın.
+A row passes when its measured depth reaches the limit. Empty: no limit. Carrier leak and opposite sideband are under the tone; IMD under PEP.	Ölçülen derinlik sınıra ulaştığında bir satır geçer. Boş: sınır yok. Taşıyıcı sızıntısı ve ters yan bant ton altında; IMD PEP altında.
+A sample this many times the mean level starts a blank: lower catches weaker clicks but may cut signal peaks	Ortalama seviyenin bu kadar katı olan bir örnek boşluk başlatır: düşük değerler daha zayıf tıkları yakalar ama sinyal tepelerini kesebilir
+A satellite is only heard while it passes overhead, a few minutes at a time. The Passes window lists when the next ones come, from your location.	Bir uydu yalnızca geçerken, birkaç dakika boyunca duyulur. Geçişler penceresi konumunuzdan bir sonraki geçişlerin ne zaman olduğunu listeler.
+A second line that keeps the highest level, falling at the rate above.	En yüksek seviyeyi tutan ikinci bir çizgi; yukarıdaki hızda düşer.
+A second sensor fills what the first does not send (for example a rain gauge next to a thermometer).	İkinci bir sensör, birincinin göndermediğini tamamlar (örn. termometrenin yanındaki yağmur ölçer).
+A sensor that has not been heard for this long leaves the list (a car passing with tyre sensors, a neighbour's thermometer). Sensors you pin keep their place. Most sensors send every 30 to 180 seconds.	Bu süredir duyulmayan bir sensör listeden çıkar (lastik sensörlü geçen araba, komşunun termometresi). Sabitlediğiniz sensörler yerlerini korur. Çoğu sensör her 30 ila 180 saniyede bir gönderir.
+A ship list or coast station list as CSV / TXT / TSV (for example from yaddnet.org, saved by you): MMSI, name, call sign, country, and for coast stations latitude and longitude, or a position in degrees and minutes. Delimiter and columns are found automatically; the list is merged into the local table.	Gemi ya da kıyı istasyonu listesi CSV / TXT / TSV olarak (örn. yaddnet.org'dan, sizin kaydettiğiniz): MMSI, ad, çağrı işareti, ülke ve kıyı istasyonları için enlem ve boylam ya da derece ve dakika cinsinden konum. Ayırıcı ve sütunlar otomatik bulunur; liste yerel tabloya eklenir.
+A short measurement with the present correction: does it still hold? Nothing is stored.	Mevcut düzeltmeyle kısa bir ölçüm: hâlâ geçerli mi? Hiçbir şey kaydedilmez.
+A short telescopic or magnet whip. Fine for FM and strong local signals.	Kısa teleskopik ya da mıknatıslı çubuk anten. FM ve güçlü yerel sinyaller için uygun.
+A short-wave loop is weak above 30 MHz: for VHF and UHF use a whip, a dipole or a discone.	Kısa dalga döngüsü 30 MHz üzerinde zayıftır: VHF ve UHF için çubuk, dipol ya da discone kullanın.
+A site is where sondes are first heard low and climbing (within 5 km is the same site). A landing is the last position after a burst, below 1500 m.	Bir yer, sondalar ilk kez alçakta duyulup yükselen yerdir (5 km içi aynı yer sayılır). İniş, bir patlamadan sonraki son konumdur ve 1500 m altındadır.
+A slow waterfall shows the average of the frames in between, not the highest level.	Yavaş bir şelale, kareler arasındaki ortalamayı gösterir, en yüksek seviyeyi değil.
+A small DC added to I. With Q, cancels the carrier the radio leaks at its centre: adjust for the smallest spike at the centre frequency.	I'ya eklenen küçük DC. Q ile birlikte, radyonun merkezinde sızdırdığı taşıyıcıyı iptal eder: merkez frekansta en küçük piki bulacak şekilde ayarlayın.
+A small DC added to Q (see Carrier leak I).	Q'ya eklenen küçük DC (Taşıyıcı sızıntısı I'ya bakın).
+A small signed list kept by the OnAir maintainers: listed, reviewed and verified plugins.	OnAir bakımcılarının tuttuğu küçük, imzalı liste: listelenmiş, incelenmiş ve doğrulanmış eklentiler.
+A software-defined radio. OnAir talks to it through its driver.	Yazılım tanımlı bir alıcı. OnAir onunla sürücüsü üzerinden konuşur.
