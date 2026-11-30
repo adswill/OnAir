@@ -108,6 +108,24 @@ void setupBar(App& a, const huntrun::HuntView& v, const huntvm::CatchCard& cc) {
         kit::combo("##hwidthc", &U.widthSel, items, 4, kit::px(100));
         ImGui::EndDisabled();
     });
+    fa.item("##hsweep", [&] {   // which radio sweeps; the main receiver (the one the app listens with) plays what it catches
+        ImGui::AlignTextToFramePadding(); ImGui::TextDisabled("%s", tr("Sweep with")); ImGui::SameLine(0, kit::px(k.s4));
+        const std::string pick = plat::prefs().getS("huntSweepDev", "");
+        std::string shown = tr("This radio");
+        for (const DeviceInfo& d : a.devices) if (d.isRadio() && !pick.empty() && huntrun::sweepKey(d) == pick) shown = d.name;
+        ImGui::BeginDisabled(v.active);
+        ImGui::SetNextItemWidth(kit::px(160));
+        if (ImGui::BeginCombo("##hsweepc", shown.c_str())) {
+            if (ImGui::Selectable(tr("This radio"), pick.empty())) plat::prefs().setS("huntSweepDev", "");
+            for (const DeviceInfo& d : a.devices) {
+                if (!d.isRadio()) continue;
+                const std::string key = huntrun::sweepKey(d);
+                if (ImGui::Selectable(d.name.c_str(), key == pick)) plat::prefs().setS("huntSweepDev", key);
+            }
+            ImGui::EndCombo();
+        }
+        ImGui::EndDisabled();
+    });
     fa.item("##hrec", [&] {
         bool rec = plat::prefs().getB("scanRecordHits", false);
         if (ImGui::Checkbox(tr("Record hits"), &rec)) plat::prefs().setB("scanRecordHits", rec);

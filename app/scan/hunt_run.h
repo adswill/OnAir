@@ -16,6 +16,7 @@
 namespace huntrun {
 bool running();
 void stop();
+std::string sweepKey(const dect2::DeviceInfo& d);   // the key a radio is kept under as the "Sweep with" pick (name and serial)
 void dropdown(App& a, double viewLoHz, double viewHiHz);   // the "Scan" button + pop-up; viewLoHz / viewHiHz: the visible span (0: unknown)
 struct HuntView {   // what the Hunt tab draws (one copy per frame; book and spurs point at the hunt's own lists)
     bool hasRadio = false, active = false, held = false;
