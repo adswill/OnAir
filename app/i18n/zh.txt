@@ -11717,7 +11717,6 @@ The radio hops over the ranges. A signal that proves its mode is caught: the rad
 \#name or channel name	#名称或频道名
 %d vehicles	%d 辆车
 %llu saved, last: %s	已保存 %llu 条，最近：%s
-%s - %s  max %.0fÂ°  %d:%02d  %s > %s	%s - %s  最大 %.0f°  %d:%02d  %s > %s
 (not named yet)	（尚未命名）
 (silence, noise, repeats)	（静音、噪声、重复）
 (too slow)	（太慢）
@@ -11816,8 +11815,6 @@ Check signal	检查信号
 Clear markers	清除标记
 Click a broadcast to select it.	点击广播以选中。
 Click to tune the radio to this frequency and listen.	点击将电台调谐到此频率并收听。
-Controls  â´	控件  ▴
-Controls  â¾	控件  ▾
 Copy reports	复制报告
 Core network	核心网
 Could not read that file	无法读取该文件
@@ -11914,7 +11911,6 @@ Live Google Earth...	实时 Google Earth...
 Loaded %zu platform names (%zu rows skipped).	已加载 %zu 个平台名称（跳过 %zu 行）。
 Loads a CSV of platform names: address (8 hex digits), name, latitude, longitude, agency. The file is kept in the data folder, and the names replace the addresses.	加载平台名称 CSV：地址（8 位十六进制）、名称、纬度、经度、机构。文件保存在数据文件夹中，名称将替换地址。
 Lock out of the scan	排除在扫描之外
-Look %.0fÂ°, beamwidth %.0fÂ°, noise gain %.1f dB	朝向 %.0f°，波束宽度 %.0f°，噪声增益 %.1f dB
 Looking for the announcement channel. It can take a few seconds once the carrier is locked.	正在查找播报信道。载波锁定后可能需要几秒钟。
 Looks at every 25 kHz channel of the capture for a minute and a half and lists those that send POCSAG or FLEX with their speed and page count. Click a row to tune to it.	在采集中每个 25 kHz 信道上监听约一分半钟，列出发送 POCSAG 或 FLEX 的信道及其速率和页数。点击某行即可调谐到该信道。
 Looks for AM signals in everything the radio shows, whatever the width or the band: airband, shortwave, medium wave, CB.	在电台显示的所有内容中查找 AM 信号，不论宽度或频段：航空、短波、中波、CB。
@@ -12019,7 +12015,7 @@ Saves the radio's samples (and the sound, when it plays) from a few seconds befo
 Scan again	重新扫描
 Scan finished (%.0f s of signal).	扫描完成（信号 %.0f 秒）。
 Scan the span for pagers	扫描范围内的寻呼机
-Scan â¾	扫描 ▾
+Scan ▾	扫描 ▾
 Scanning the band in %d captures, now %d.	正在分 %d 次采集扫描频段，当前第 %d 次。
 Scanning the span: %.0f s of signal. Pages come in bursts, so give it a minute.	正在扫描范围：信号 %.0f 秒。寻呼以突发形式出现，请等待一分钟。
 Scanning: moves to busy channels by itself — turn off Hop across the band to stay on one frequency	扫描：会自动移至繁忙信道——若要停留在单一频率，请关闭在整个频段内跳频
