@@ -13,6 +13,8 @@
 #include <ctime>
 #include <set>
 #include "../ui/input_map.h"
+#include "../general/general_panels.h"
+#include "bookmarks_logic.h"
 
 namespace {
 
@@ -63,6 +65,27 @@ void storeCurrent(App& a) {
     m.name = memorySuggestName(*t);
     memui::openEdit(m, true);
 }
+
+}  // namespace
+
+// The star at the top bar: one press stores, the next removes; the name is the station's or the band's, no dialog.
+void memoryStoreQuick(App& a) {
+    App* t = targetApp(a);
+    std::string band, svc; double w = 0;
+    bandPlanServiceAt(*t, (double)memoryCurrentFreqHz(*t), svc, w, band);
+    const bookmarks::Toggle r = bookmarks::toggle(memoryBank(), memoryCapture(*t), memoryStationName(*t), band, 0);
+    if (r.changed) memoryChanged();
+    if (r.added) say(tr("Bookmark stored."));
+    else if (r.changed) say(tr("Bookmark removed."));
+}
+
+bool memoryQuickStarred(const App& a) {
+    const MemoryBank& b = memoryBank();
+    if (b.empty()) return false;
+    return bookmarks::find(b, memoryCurrentFreqHz(a), memoryCurrentModeKey(a)) != nullptr;
+}
+
+namespace {
 
 void loadPrefsOnce() {
     if (u.loaded) return;

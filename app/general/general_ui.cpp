@@ -1084,6 +1084,7 @@ void generalSideBookmarks(App& a) {
     ImGui::SameLine();
     if (ImGui::SmallButton(tr("Frequencies..."))) a.freqOpen = true;
     tip("Known frequencies of every mode (Ctrl+Shift+F)");
+    bookmarksList(a);
     hamVoiceUi(a);
     if (ImGui::TreeNodeEx(trw("Broadcast bands (AM)"), amBroadcast(a) ? ImGuiTreeNodeFlags_DefaultOpen : 0)) {
         ImGui::PushTextWrapPos(0);
