@@ -7,6 +7,7 @@
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
+#include <string>
 
 namespace dect2 {
 namespace native {
@@ -31,6 +32,14 @@ inline size_t perseusConvert(const uint8_t* in, size_t bytes, float* out) {
 inline int perseusAttStep(double gainDb) {
     const double g = std::min(std::max(gainDb, 0.0), 30.0);
     return (int)std::lround((30.0 - g) / 10.0);
+}
+
+// The Attenuator setting ("0", "10", "20", "30" dB) -> the attenuator step 0..3; anything else is no attenuation
+inline int perseusAttFromOption(const std::string& v) {
+    if (v == "10") return 1;
+    if (v == "20") return 2;
+    if (v == "30") return 3;
+    return 0;
 }
 
 } // namespace native
