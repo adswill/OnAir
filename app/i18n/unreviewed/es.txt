@@ -1594,3 +1594,124 @@ Dish pointing aid
 Reset peak
 LNB drift watch
 Tune onto a steady beacon or carrier and leave the receiver locked: the offset of the carrier from the tuned frequency is the LNB's error. It shows the error in kHz and ppm of the LO, the drift per minute, and says when it has settled (an LNB drifts while it warms up: wait before fine pointing).
+LNB LO (MHz)
+Collecting: needs about a minute of a locked carrier.
+Error
+settled
+still drifting
+Activity map and signal names
+Keep an activity map
+Counts, per 25 kHz cell and hour of the day, how often a signal was there. Saved between runs and merged over days. A signal in a cell that was almost always quiet at this hour raises an alert.
+Forget the map
+sweeps added this session; alerts need 20 sweeps at the same hour
+Activity by hour
+Rows are 25 kHz channels, columns the hours of the day. Brighter means busier.
+channels with data, first 40 shown
+Busy hours
+No group calls yet
+Busiest now
+The talkgroup with the most airtime in the last 2 minutes. It only changes when another one is clearly busier for a while.
+Airtime s
+Radios
+Last 50 min
+talkgroup names loaded from talkgroups.csv
+Names: put talkgroups.csv (decimal id, name; or a RadioReference export) in the data folder.
+Reload names
+Tone system and dialled numbers
+The tones heard in the last 20 seconds are matched against CTCSS, DTMF, the five-tone plans (ZVEI, CCIR, EEA, EIA, DZVEI) and SELCAL. It is a guess to pick the right decoder, not a lock. Dialled keys are joined into numbers and codes; a repeat within 2 minutes is counted, not listed.
+No tone system recognised yet.
+No keys dialled yet.
+Constellation check: no regular grid recognised.
+The symbol cloud looks like
+A check of the received symbols against each QAM grid, judged against what a random cloud would score on the same grid (a finer grid always fits better). The decoder finds its order from the stream by itself; this is a second opinion.
+decoder uses
+Digital sideband levels
+Power of the lower and upper digital sideband against the host signal, from the capture spectrum. A first-adjacent station hurts one side: a clear imbalance tells which. Needs a capture at least 440 kHz wide around the station.
+The capture is too narrow around the station (needs +-240 kHz, bins under 2 kHz).
+No HD Radio sidebands found in the spectrum.
+lower
+upper
+imbalance
+Free channels for
+pilots
+Channels that nobody is using (from the last scan), spaced so the pilots do not clash: not within 20 MHz of a transmitter, at least 37 MHz apart. Channels never measured are not offered: scan first.
+Scan first.
+No free channel found.
+Link budget, ramp and SWR
+Notes only: they never block or change a transmission.
+The link budget needs this radio's power table (Advanced > Calibration).
+Cable loss TX dB
+TX antenna dBi
+RX antenna dBi
+RX loss dB
+Fade margin dB
+RX sensitivity dBm
+EIRP %.1f dBm, path loss %.1f dB, received %.1f dBm, margin %+.1f dB, free-space range at zero margin %.1f km
+Free space plus the margin you enter: terrain and buildings are not modelled.
+Ramp from dBm
+step dB
+Steps to the target power
+Set the level for each step with "Set the level for this power" and watch the SWR.
+SWR you measured
+SWR %.2f: %.0f %% of the forward power is reflected. %s
+No change needed.
+Advice: back off about %.1f dB%s
+could not read
+not a qt-dab transmitter list
+qt-dab's list: %d transmitters (FMLIST data, personal use, read in place)
+using qt-dab's transmitter list in place:
+%d transmitter position(s) known: %d from %d shared list(s), %d from your own file, %d from qt-dab's list%s
+no transmitter list yet
+Optional: only if you know where this transmitter stands. It puts it on the map for everyone who hears it.
+Only positions you know yourself or from a source that allows it: not from qt-dab's or FMLIST's list.
+The ensemble's country is not known yet (it comes with FIG 0/9) and none is set below, so no shared list is used.
+Nobody has shared a transmitter for %s yet: the OnAir-channels repository has no list for it.
+The shared list for %s could not be downloaded (no network?).
+The shared list for %s is being fetched.
+The shared list for %s has %d transmitter(s).
+(Country from the setting below: the ensemble has not sent its own yet.)
+No list in use knows any transmitter of this ensemble (EId %04X).
+The lists know %d transmitter(s) of this ensemble (EId %04X), but not TII %d/%d.
+The ensemble sends transmitter positions (FIG 0/22), but none for this transmitter or its MainId.
+The ensemble does not send transmitter positions (FIG 0/22): few networks do, and later editions of the standard dropped it.
+Where transmitter positions come from
+position(s) from qt-dab's list left out (FMLIST data, not for sharing)
+near MainId %d's reference point
+position sent by the ensemble
+no position known yet for the transmitters heard: the reasons are below the map
+%d of %d transmitter(s) heard have no known position yet.
+What you can do:
+qt-dab's transmitter list was found on this computer:
+use it
+FMLIST's data, for personal use: OnAir reads it where it is and never copies, exports or shares it.
+Have a transmitter list (qt-dab's .txdata.tii, or a CSV)? "import list..." below.
+Know where a transmitter stands? Put it in your own list ("export heard", fill in, "import list..."), or share it with everyone: "share..." on its row (optional).
+from your own file
+from qt-dab's list (FMLIST data, personal use)
+from the shared list (OnAir-channels, public domain)
+sent by the ensemble itself (FIG 0/22), no site name
+position unknown
+share...
+Transmitter delays
+A path arrives beyond the guard interval: it interferes. A directional antenna away from it helps.
+Strongest path comes from bearing
+not reachable
+downloading
+shared lists:
+stop using it
+no picture received yet (not every station sends one)
+WAV (decoded)
+As broadcast (m4a / mp2)
+signal lost: looking on other frequencies
+Played (DL Plus songs)##dabpl
+Every ensemble in the capture
+With a capture of several MHz: reads every Band III ensemble in it at once, no scanning. Click a channel to listen.
+No ensemble in the capture yet (needs at least 3 MHz of Band III).
+TII
+Ensemble changes
+All services
+also
+Search artist, title, station
+%zu songs (kept in %s)
+Artist
+Nothing yet: stations that tag their songs (RadioText+ on FM, DL Plus on DAB) fill this list.
