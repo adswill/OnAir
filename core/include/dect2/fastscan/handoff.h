@@ -54,10 +54,15 @@ public:
         }
         return None;
     }
-    // The decoder of a hunted mode: the engine mode key the hand-off switches to (empty: stay in the demodulator that is on)
+    // The decoder of a hunted mode: the engine mode key the hand-off switches to (empty: stay in the demodulator that is on).
+    // Each key is the mode's modeKey() in app/scan/scanner_ui.cpp: the row's subId, or else the ModeTuning id of its engine standard.
     static std::string decoderKey(const std::string& huntId) {
         if (huntId == "pocsag" || huntId == "dmr" || huntId == "p25" || huntId == "nxdn") return huntId;
-        if (huntId == "am") return "am";
+        if (huntId == "am" || huntId == "flex") return huntId;
+        if (huntId == "aprs") return "packet";     // APRS / AX.25 row, engine standard 26
+        if (huntId == "ysf") return "fusion";      // Yaesu Fusion row, engine standard 130
+        if (huntId == "ais" || huntId == "m17" || huntId == "dstar" || huntId == "tetra" || huntId == "dpmr") return huntId;
+        if (huntId == "ble" || huntId == "adsb") return huntId;
         return "";
     }
 private:
