@@ -59,6 +59,7 @@ struct Msg {
     std::string text;            // short data: 8 characters per block
     uint32_t location = 0;       // SITE_INFO / SRV_INFO: the 24-bit location id
     int service = 0, channel = 0;
+    std::string body;            // the message bits packed MSB first (set by parseMsg): short data payload bytes are body[2..9]
 };
 // bytes: MSB first; returns the bit count used
 int buildMsg(const Msg& m, uint8_t* bits, int maxBits);
