@@ -181,6 +181,7 @@ void worker(DeviceInfo dev, TuneSettings t, FastScanConfig cfg, ScanProfile prof
         S.msg = std::string(tr("The firmware sweep is not available, using the retune loop: ")) + ferr;
     }
     sweep::IqSweepSource src(dev, t);
+    src.setFastReads(true);   // scan mode: small USB transfers (the normal streaming path is unchanged)
     if (!src.open(err)) { std::lock_guard<std::mutex> l(S.mu); S.msg = err; S.running = false; return; }
     if (S.autoSettle && !cfg.plan.bands.empty()) {
         const double st = sweep::calibrateSettle(src, cfg.plan.bands[0].loHz, cfg.plan.bands[0].hiHz, err);

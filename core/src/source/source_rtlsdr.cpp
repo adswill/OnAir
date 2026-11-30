@@ -9,6 +9,7 @@
 #include <deque>
 #include <map>
 #include "rtl_fd_shim.h"
+#include "dect2/sweep/settle_gate.h"
 
 namespace dect2 {
 namespace native {
@@ -282,9 +283,11 @@ protected:
         return configure(s, err, false);
     }
     double lastTuneHz_ = -1;
+    bool scan_ = false;   // opened in scan mode (TuneSettings::scanMode): small USB transfers
     bool configure(const TuneSettings& s, std::string& err, bool live) override {
         if (!dev_) { DIAG_DEBUG(669489, "The RTL-SDR was asked to configure itself while no device is open, so nothing is changed."); return false; }
         if (!live) {
+            scan_ = s.scanMode;
             // a TV channel cannot be squeezed into what a dongle delivers: say so instead of streaming a useless rate
             if (s.sampleRate > 3.2e6 && !s.rateChosen) {   // (a rate the user chose goes to the driver as it is; the DXpatrol is sold for up to 3.2 Msps, the same ceiling)
                 char b[200];
@@ -414,7 +417,8 @@ protected:
         }
 #endif
         // blocks until cancel_async(); 15 buffers of 256 kB (the library's defaults)
-        rtl().read_async(dev_, &RtlSource::callback, this, 0, 0);
+        // scan mode (a scanner opened the radio): 16 KiB transfers, so the samples of the old frequency leave the pipe in ms after a retune
+        rtl().read_async(dev_, &RtlSource::callback, this, 0, scan_ ? (uint32_t)sweep::kScanBlockBytes : 0);
     }
     void interrupt() override { if (dev_) rtl().cancel_async(dev_); }   // (a blocking read_sync ends with its block)
 
@@ -425,7 +429,7 @@ private:
     // narrowband decoder loses its symbol timing at every gap. So this thread only reads, back to back, and a second thread converts the
     // blocks in order: 0.03-0.05%. Stop still waits for at most one block.
     void readSyncLoop() {
-        const size_t bytes = (size_t)std::clamp(std::lround(rate_ * 2 * 0.1 / 16384) * 16384, 16384L, 262144L);
+        const size_t bytes = scan_ ? sweep::kScanBlockBytes : (size_t)std::clamp(std::lround(rate_ * 2 * 0.1 / 16384) * 16384, 16384L, 262144L);
         std::mutex mu;
         std::condition_variable cv;
         std::deque<std::vector<unsigned char>> full;   // read, waiting for the conversion

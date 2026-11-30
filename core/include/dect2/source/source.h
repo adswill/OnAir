@@ -53,6 +53,7 @@ struct TuneSettings {
     SynthConfig synth;
     double signalBwMhz() const { return channelBwMhz > 0 ? channelBwMhz : bandwidthMhz; }   // the signal's own width (SNR in the channel, gain, the decoders that need it), not the custom capture width
     double centerHz = 522e6;
+    bool scanMode = false;             // opened by a scanner (hops often): a driver that can, uses small USB transfers so a retune settles in ms; takes effect when the radio is opened
     double sampleRate = 18285714.2857; // 2x native rate for an 8 MHz channel
     double basebandFilterHz = 0;       // 0 = auto
     bool rateChosen = false;           // the user chose this sample rate (Custom): a driver's own safety cap on the rate (an RTL-SDR's 2.56 Msps) does not hold it down; the driver may still refuse it and says so
