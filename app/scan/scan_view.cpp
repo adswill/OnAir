@@ -3,6 +3,7 @@
 
 #include "scan_view.h"
 #include "../app.h"
+#include "log_tab.h"
 #include <cstdlib>
 
 bool& scanViewFlag() {
@@ -18,7 +19,7 @@ void tabHunt(App& a) { huntTab(a); }
 void tabChannels(App& a) { channelsTab(a); }
 void tabRadios(App&) {}
 void tabLists(App&) {}
-void tabLog(App&) {}
+void tabLog(App& a) { logTab(a); }
 void tabLearn(App&) {}
 }  // namespace
 
