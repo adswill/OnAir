@@ -21,8 +21,8 @@ int main() {
     CHECK(tcx::isoUtc(0) == "1970-01-01T00:00:00Z", "epoch %s", tcx::isoUtc(0).c_str());
 
     std::vector<tcx::Point> pts(2);
-    pts[0].unix = 1700000000; pts[0].hr = 120; pts[0].speedMs = 5.0;
-    pts[1].unix = 1700000002; pts[1].cadence = 85; pts[1].watts = 200;
+    pts[0].unixS = 1700000000; pts[0].hr = 120; pts[0].speedMs = 5.0;
+    pts[1].unixS = 1700000002; pts[1].cadence = 85; pts[1].watts = 200;
     const std::string x = tcx::build(pts);
 
     CHECK(x.find("<?xml version=\"1.0\" encoding=\"UTF-8\"?>") == 0, "xml declaration");
@@ -47,8 +47,8 @@ int main() {
     const std::vector<tcx::Point> m = tcx::pointsOf({hr, spd});
     CHECK(m.size() == 2, "merged points %zu", m.size());
     if (m.size() == 2) {
-        CHECK(m[0].unix == 1700000000 && m[0].hr == 120, "first second heart rate");
-        CHECK(m[1].unix == 1700000001 && m[1].hr == 121 && m[1].speedMs > 9.99 && m[1].speedMs < 10.01, "second second merge (36 km/h = 10 m/s)");
+        CHECK(m[0].unixS == 1700000000 && m[0].hr == 120, "first second heart rate");
+        CHECK(m[1].unixS == 1700000001 && m[1].hr == 121 && m[1].speedMs > 9.99 && m[1].speedMs < 10.01, "second second merge (36 km/h = 10 m/s)");
     }
 
     printf(fails ? "anttcx: %d FAILED\n" : "anttcx: all passed\n", fails);

@@ -15,7 +15,7 @@ namespace dect2::tcx {
 
 // One trackpoint. A value at -1 is left out of the file.
 struct Point {
-    int64_t unix = 0;          // UTC unix seconds
+    int64_t unixS = 0;           // UTC unix seconds
     int hr = -1;               // HeartRateBpm
     int cadence = -1;          // Cadence, rpm
     double speedMs = -1;       // TPX Speed, m/s
@@ -58,11 +58,11 @@ inline std::string build(const std::vector<Point>& pts) {
         " xsi:schemaLocation=\"http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2"
         " http://www.garmin.com/xmlschemas/TrainingCenterDatabasev2.xsd\">\n"
         "  <Activities>\n    <Activity Sport=\"Other\">\n";
-    const std::string start = isoUtc(pts.empty() ? 0 : pts.front().unix);
-    const double total = pts.empty() ? 0 : (double)(pts.back().unix - pts.front().unix);
+    const std::string start = isoUtc(pts.empty() ? 0 : pts.front().unixS);
+    const double total = pts.empty() ? 0 : (double)(pts.back().unixS - pts.front().unixS);
     double dist = 0;
     for (size_t i = 1; i < pts.size(); i++)
-        if (pts[i - 1].speedMs >= 0) dist += pts[i - 1].speedMs * (double)(pts[i].unix - pts[i - 1].unix);
+        if (pts[i - 1].speedMs >= 0) dist += pts[i - 1].speedMs * (double)(pts[i].unixS - pts[i - 1].unixS);
     x += "      <Id>" + start + "</Id>\n";
     x += "      <Lap StartTime=\"" + start + "\">\n";
     x += "        <TotalTimeSeconds>" + num(total, 0) + "</TotalTimeSeconds>\n";
@@ -72,7 +72,7 @@ inline std::string build(const std::vector<Point>& pts) {
     x += "        <Track>\n";
     for (const Point& p : pts) {
         x += "          <Trackpoint>\n";
-        x += "            <Time>" + isoUtc(p.unix) + "</Time>\n";
+        x += "            <Time>" + isoUtc(p.unixS) + "</Time>\n";
         if (p.hr >= 0) x += "            <HeartRateBpm><Value>" + std::to_string(p.hr) + "</Value></HeartRateBpm>\n";
         if (p.cadence >= 0) x += "            <Cadence>" + std::to_string(p.cadence) + "</Cadence>\n";
         if (p.speedMs >= 0 || p.watts >= 0) {
@@ -96,7 +96,7 @@ inline std::vector<Point> pointsOf(const std::vector<AntDevice>& devs) {
         for (const AntSample& s : d.history) {
             const int64_t t = d.firstWall + (int64_t)std::floor(s.sec - d.firstSec);
             Point& p = by[t];
-            p.unix = t;
+            p.unixS = t;
             if (d.type == ant::HeartRate) p.hr = (int)std::lround(s.value);
             else if (d.type == ant::BikeCadence) p.cadence = (int)std::lround(s.value);
             else if (d.type == ant::BikeSpeed || d.type == ant::BikeSpeedCadence || d.type == ant::StrideSdm) p.speedMs = s.value / 3.6;
