@@ -46,6 +46,14 @@ int main() {
     { RadarPlan p; p.priPattern = {0.8e-3}; p.durationSec = 12; p.snrDb = 28; auto t = runRadar(p, fs);
       CHECK(factS(t, "antenna scan") == "not seen", "constant: scan '%s'", factS(t, "antenna scan").c_str());
       CHECK(factS(t, "antenna beamwidth").empty(), "constant: beamwidth '%s'", factS(t, "antenna beamwidth").c_str()); }
+    // PRI histogram: a constant-PRI feed gives one plot whose biggest bin is at the PRI (1 ms = 1000 us; a bin is 25 us wide)
+    { RadarPlan p; p.priPattern = {1.0e-3}; p.pw = 1e-6; p.durationSec = 6; auto t = runRadar(p, fs);
+      const X40Plot* ph = nullptr; for (auto& q : t.plots) if (q.title == "PRI histogram") ph = &q;
+      CHECK(ph != nullptr, "PRI histogram: no plot");
+      if (ph && !ph->series.empty()) {
+          double bestX = 0, bestY = -1; for (auto& pt : ph->series[0].pts) if (pt.second > bestY) { bestY = pt.second; bestX = pt.first; }
+          CHECK(bestY > 0 && std::fabs(bestX - 1000.0) <= 25.0, "PRI histogram: biggest bin at %.1f us, want 1000", bestX);
+      } }
     // noise sweep: pulse peak over the noise sigma
     printf("level sweep (1 us pulses, PRI 1 ms, 6 s, peak amplitude over the noise sigma): type read\n");
     for (double snr : {20.0, 17.0, 14.0, 11.0, 9.0, 7.0}) {

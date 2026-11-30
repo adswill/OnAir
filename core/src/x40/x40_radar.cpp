@@ -26,6 +26,7 @@ public:
     void reset() override {
         dec_.reset(); n_ = 0; mean_ = 0; var_ = 0; warm_ = 0; in_ = false; pul_.clear(); nextReport_ = kReportSec; have_ = false; cls_.clear(); cnt_ = 0; seen_ = 0;
         pri_ = pw_ = scan_ = beamDeg_ = 0; staggerN_ = 0; prfHz_ = 0; spread_ = 0; ifHz_ = 0; levelDb_ = -120; lastEmit_.clear(); cand_.clear(); history_.clear(); nPulses_ = 0; lastPulseT_ = -1e9;
+        spacings_.clear();
     }
     void feed(const cf32* x, size_t n) override { dec_.process(x, n, [&](cf32 a) { step(a); }); }
     void fill(X40Telemetry& t) const override {
@@ -41,6 +42,17 @@ public:
             t.facts.push_back({"pulse level", fmt("%.1f dB (relative)", levelDb_)});
             t.facts.push_back({"antenna scan", scan_ > 0 ? fmt("%.2f s per turn (%.1f rpm)", scan_, 60.0 / scan_) : std::string("not seen")});
             if (scan_ > 0 && beamDeg_ > 0) t.facts.push_back({"antenna beamwidth", fmt("%.2f deg", beamDeg_)});
+            if (!spacings_.empty() && pri_ > 0) {
+                // PRI histogram: the spacings between pulses, 40 bins from 0.5 to 1.5 times the PRI (x in microseconds, y the count per bin)
+                constexpr int kBins = 40;
+                std::vector<double> cnt(kBins, 0.0);
+                const double lo = 0.5 * pri_, bw = pri_ / kBins;
+                for (double v : spacings_) { const int b = (int)std::floor((v - lo) / bw); if (b >= 0 && b < kBins) cnt[b] += 1; }
+                X40Plot ph; ph.title = "PRI histogram"; ph.xLabel = "spacing between pulses"; ph.xUnit = "us"; ph.yLabel = "count"; ph.yUnit = "pulses";
+                X40PlotSeries sr; sr.name = "spacings";
+                for (int b = 0; b < kBins; b++) sr.pts.push_back({(lo + (b + 0.5) * bw) * 1e6, cnt[b]});
+                ph.series.push_back(std::move(sr)); t.plots.push_back(std::move(ph));
+            }
         }
     }
 private:
@@ -115,6 +127,7 @@ private:
                 }
             }
             if (!cls.empty() && cls == "constant PRI") spread = 0;
+            if (!cls.empty()) spacings_ = d;   // the histogram in fill() shows the spacings this report classified
         }
         if (cls.empty()) {
             cnt_ = 0; cand_.clear();
@@ -187,7 +200,7 @@ private:
     }
     Decimator dec_; double rate_ = 1, pkT_ = 0, startT_ = 0, nextReport_ = kReportSec, lastPulseT_ = -1e9, lastPri_ = 0, candPri_ = 0; uint64_t n_ = 0, warm_ = 0, nPulses_ = 0;
     float mean_ = 0, var_ = 0, pk_ = 0, levelDb_ = -120; cf32 prevA_{0, 0}, acc_{0, 0}; bool in_ = false, have_ = false; int cnt_ = 0, seen_ = 0, staggerN_ = 0;
-    std::vector<float> seg_; std::vector<Pulse> pul_, history_; std::string cls_, cand_, lastEmit_; double pri_ = 0, pw_ = 0, scan_ = 0, beamDeg_ = 0, prfHz_ = 0, spread_ = 0, ifHz_ = 0;
+    std::vector<float> seg_; std::vector<Pulse> pul_, history_; std::vector<double> spacings_; std::string cls_, cand_, lastEmit_; double pri_ = 0, pw_ = 0, scan_ = 0, beamDeg_ = 0, prfHz_ = 0, spread_ = 0, ifHz_ = 0;
 };
 }
 
