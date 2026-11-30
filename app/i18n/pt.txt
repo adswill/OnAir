@@ -8623,3 +8623,131 @@ sync word	palavra de sincronização
 Tune to	Sintonizar em
 The frequency of the chosen LoRa APRS preset; the transmitter is on another one.	A frequência da predefinição LoRa APRS escolhida; o transmissor está noutra.
 Output power	Potência de saída
+Predicted from this radio's power table (Advanced > Calibration of this radio): average and peak envelope power of what is being sent. A prediction, not a measurement.	Previsto pela tabela de potência deste rádio (Avançado > Calibração deste rádio): potência média e de pico da envolvente do que está a ser enviado. Uma previsão, não uma medição.
+~%.1f dBm average, %.1f dBm peak	~%.1f dBm média, %.1f dBm pico
+Unmodulated carrier at this frequency and level, for adjusting the transmission (drive, filter, SWR, dummy-load level), not a message. Hold the button. Stop still applies. On a radio, ARM first.	Portadora não modulada nesta frequência e nível, para ajustar a transmissão (excitação, filtro, ROE, nível da carga fictícia), não uma mensagem. Mantenha o botão premido. Parar continua a valer. Num rádio, ARME primeiro.
+Nothing sent yet.	Ainda nada enviado.
+Templates	Modelos
+CQ call	Chamada CQ
+Test pattern	Padrão de teste
+Text file...	Ficheiro de texto...
+The first 200 characters of a text file become the text to send	Os primeiros 200 caracteres de um ficheiro de texto passam a ser o texto a enviar
+Choose a signal above.	Escolha um sinal acima.
+Length (s)	Duração (s)
+Sample rate (kHz, 0 = the mode's own)	Taxa de amostragem (kHz, 0 = a do próprio modo)
+Centre frequency (MHz, file info only)	Frequência central (MHz, só informação do ficheiro)
+This signal ends by itself (a message or file): it may be shorter than the length.	Este sinal termina sozinho (uma mensagem ou ficheiro): pode ser mais curto do que a duração.
+Advanced parameters	Parâmetros avançados
+Time runs downwards over the whole signal; frequency across the span (left = lowest). Colour: level re the mean density in the band.	O tempo corre de cima para baixo ao longo de todo o sinal; a frequência ao longo da faixa (esquerda = mais baixa). Cor: nível em relação à densidade média na banda.
+Span (10^x samples)	Extensão (10^x amostras)
+Samples/symbol	Amostras/símbolo
+No signal yet.	Ainda sem sinal.
+Occupied bandwidth, 99 %	Largura de banda ocupada, 99 %
+Bandwidth at -26 dB	Largura de banda a -26 dB
+the span is too narrow to hold a neighbour channel	a extensão é estreita demais para conter um canal vizinho
+Out-of-band mask	Máscara fora da banda
+No standard's own mask is built in for this mode: the generic shoulder above is a guide, not a compliance test.	Nenhuma máscara própria de norma está incorporada neste modo: o ombro genérico acima é um guia, não um teste de conformidade.
+the sample rate does not reach far enough past the band	a taxa de amostragem não chega suficientemente além da banda
+The peaks are at full scale: the limiter rounds them in a real transmission.	Os picos estão em escala total: o limitador os arredonda numa transmissão real.
+File size by format	Tamanho do ficheiro por formato
+Runs OnAir's own receiver on the signal above (with the impairments set here) and reports whether it decodes. The signal is played from a temporary file; no radio is used.	Executa o receptor próprio do OnAir sobre o sinal acima (com as degradações definidas aqui) e informa se o descodifica. O sinal é reproduzido a partir de um ficheiro temporário; não se usa rádio.
+Fading	Desvanecimento
+Doppler (Hz)	Doppler (Hz)
+Echo delay (us)	Atraso do eco (us)
+Run decoder check	Executar verificação do descodificador
+decoding...	a descodificar...
+A lock means the receiver found and decoded the signal. A mode without a lock indicator in the engine shows no lock here; check its own panel (Open in decoder).	Um bloqueio significa que o receptor encontrou e descodificou o sinal. Um modo sem indicador de bloqueio no motor não mostra bloqueio aqui; verifique o seu próprio painel (Abrir no descodificador).
+Stop the receiver first, then press Open in decoder again.	Pare primeiro o receptor e depois prima Abrir no descodificador de novo.
+No IQ file source in this build.	Nesta versão não há fonte de ficheiro IQ.
+A WAV audio file cannot be played as an IQ source.	Um ficheiro de áudio WAV não pode ser reproduzido como fonte IQ.
+Opened as the IQ file source and the mode is selected. Press Start in the receiver.	Aberto como fonte de ficheiro IQ e o modo está selecionado. Prima Iniciar no receptor.
+Audio modes: the real part of the baseband (the audio of an upper-sideband signal whose tones sit above DC).	Modos de áudio: a parte real da banda base (o áudio de um sinal de banda lateral superior cujos tons ficam acima de DC).
+Save with the impairments (noise, offset, fading) applied	Guardar com as degradações (ruído, desvio, desvanecimento) aplicadas
+Open in decoder	Abrir no descodificador
+Writes a SigMF file into the recordings folder and makes it the receiver's IQ file source in this mode. Nothing is transmitted.	Escreve um ficheiro SigMF na pasta de gravações e torna-o a fonte de ficheiro IQ do receptor neste modo. Nada é transmitido.
+Saved: 	Guardado: 
+writing...	a escrever...
+Batch export	Exportação em lote
+Sweep one parameter over a list and write one file per value. Key: a parameter key (wpm, baudIdx, kind, toneHz, ... or an advanced key such as am.depth), or impair.snr / impair.cfo. Values: 10, 20, 30 or first:last:step.	Varre um parâmetro sobre uma lista e escreve um ficheiro por valor. Chave: uma chave de parâmetro (wpm, baudIdx, kind, toneHz, ... ou uma chave avançada como am.depth), ou impair.snr / impair.cfo. Valores: 10, 20, 30 ou primeiro:último:passo.
+pick	escolher
+Values	Valores
+Not a valid list (at most 200 values).	Lista inválida (no máximo 200 valores).
+%zu files, about %s in all	%zu ficheiros, cerca de %s no total
+Export batch	Exportar lote
+Stop##batch	Parar##batch
+TX studio	Estúdio de TX
+A bench for signals: nothing here is transmitted and no radio is used. To send a signal on air, use the Transmit panel (it stays behind Arm, your licence and the band plan).	Uma bancada para sinais: nada aqui é transmitido e não se usa rádio. Para enviar um sinal no ar, use o painel Transmitir (continua sujeito a Armar, à sua licença e ao plano de bandas).
+Open the Transmit panel	Abrir o painel Transmitir
+updating...	a atualizar...
+settings changed	definições alteradas
+Update when a setting changes	Atualizar quando uma definição mudar
+(a wide signal is slow to make: turn this off and use Generate)	(um sinal largo demora a gerar: desligue isto e use Gerar)
+Generate	Gerar
+The length was cut at the sample limit (24 M samples).	A duração foi cortada no limite de amostras (24 M amostras).
+Measurements	Medições
+Decoder check	Verificação do descodificador
+Save and batch	Guardar e lote
+External PTT: the chosen rig is not in the radio list any more; sending without it.	PTT externo: o equipamento escolhido já não está na lista de rádios; a enviar sem ele.
+External PTT: the rig could not be keyed; the transmission goes on without it. 	PTT externo: não foi possível acionar o equipamento; a transmissão continua sem ele. 
+You are also responsible for your hardware: overdriving the output, an amplifier left on or a long duty cycle can damage the radio.	É também responsável pelo seu equipamento: sobrecarregar a saída, um amplificador deixado ligado ou um ciclo de trabalho longo podem danificar o rádio.
+One rule: while you transmit, and for 10 minutes after, nothing is uploaded to the OnAir map server, and nothing you transmitted in the last 24 hours (callsign, MMSI, ICAO address) is uploaded. Decoding on your screen goes on.	Uma regra: enquanto transmite, e durante 10 minutos depois, nada é enviado ao servidor de mapas do OnAir, e nada do que transmitiu nas últimas 24 horas (indicativo, MMSI, endereço ICAO) é enviado. A descodificação no ecrã continua.
+Thank you to our supporters:	Obrigado aos nossos apoiantes:
+Nothing was changed. You can try again, or take the package from the release page.	Nada foi alterado. Pode tentar de novo, ou obter o pacote na página de lançamento.
+Release page##updfail	Página de lançamento##updfail
+Downloaded and checked against its SHA-256. OnAir does not install packages by itself: run this in a terminal.	Transferido e verificado contra o seu SHA-256. O OnAir não instala pacotes por si: execute isto num terminal.
+Copy command	Copiar comando
+Release page##manual	Página de lançamento##manual
+Then start OnAir again.	Depois inicie o OnAir de novo.
+Download and check	Transferir e verificar
+Release page##avail	Página de lançamento##avail
+GitHub is hard to reach from some networks in China: keep the update source on Automatic and turn on 'Use the mirror when GitHub cannot be reached', so update checks and downloads keep working.	O GitHub é difícil de alcançar em algumas redes na China: deixe a fonte de atualização em Automático e ative 'Usar o espelho quando o GitHub não puder ser alcançado', para que as verificações e transferências de atualização continuem a funcionar.
+Clear all##clearall	Limpar tudo##clearall
+What the link offers. The bitrate is what has to be carried: the generator's TS mux rate unless you untick it. The bandwidth is the room you have on the spectrum (a channel, a band-plan segment). The C/N is the ratio of the carrier to the noise you see on the spectrum analyser, in the same bandwidth as the signal.	O que a ligação oferece. A taxa de bits é o que tem de ser transportado: a taxa de multiplex TS do gerador, a não ser que a desmarque. A largura de banda é o espaço que tem no espetro (um canal, um segmento do plano de bandas). A C/N é a relação entre a portadora e o ruído que vê no analisador de espetro, na mesma largura de banda do sinal.
+The mode with the smallest bandwidth that carries the bitrate at this C/N, over all systems and with the parameters set in their blocks; between modes of the same bandwidth, the one with the most C/N margin. Set parameters in a block (or the bandwidth) to steer it, e.g. to a system your receiver has.	O modo com a menor largura de banda que transporta a taxa de bits com esta C/N, em todos os sistemas e com os parâmetros definidos nos seus blocos; entre modos de igual largura de banda, o que tiver mais margem de C/N. Defina parâmetros num bloco (ou a largura de banda) para o orientar, por exemplo para um sistema que o seu receptor tenha.
+Bitrate	Taxa de bits
+The generator's TS mux rate	A taxa de multiplex TS do gerador
+No mode has these parameters.	Nenhum modo tem estes parâmetros.
+The C/N is too low: these parameters need at least	A C/N é baixa demais: estes parâmetros precisam de pelo menos
+No mode with these parameters carries the bitrate within the bandwidth.	Nenhum modo com estes parâmetros transporta a taxa de bits dentro da largura de banda.
+Any	Qualquer
+All on Any	Todos em Qualquer
+Spectral efficiency	Eficiência espetral
+Available modes	Modos disponíveis
+Max Mbit/s	Máx. Mbit/s
+Mbit/s	Mbit/s
+Margin dB	Margem dB
+Most optimal mode	Modo mais ótimo
+No mode carries this bitrate within this bandwidth at this C/N. Allow more bandwidth, a lower bitrate or a better C/N, or leave more parameters on Any.	Nenhum modo transporta esta taxa de bits dentro desta largura de banda com esta C/N. Permita mais largura de banda, uma taxa de bits mais baixa ou uma C/N melhor, ou deixe mais parâmetros em Qualquer.
+Capacity in the bandwidth	Capacidade na largura de banda
+Capacity	Capacidade
+C/N needed	C/N necessária
+C/N margin	Margem de C/N
+Modes per system	Modos por sistema
+Still picture	Imagem fixa
+Test generator	Gerador de teste
+RTMP server (OBS Studio)	Servidor RTMP (OBS Studio)
+Colour bars	Barras de cor
+Grey ramp	Rampa de cinzentos
+Test tone (1 kHz)	Tom de teste (1 kHz)
+Sound of the video file / stream	Som do ficheiro de vídeo / fluxo
+Your own sound file / folder	O seu ficheiro / pasta de som
+MPEG-TS file (.ts)	Ficheiro MPEG-TS (.ts)
+UDP stream	Fluxo UDP
+RTP stream	Fluxo RTP
+Transmitter (OnAir TX)	Transmissor (OnAir TX)
+Stretch	Esticar
+Letterbox	Letterbox
+Crop	Cortar
+Video only	Só vídeo
+Video + audio	Vídeo + áudio
+Video + multiple audio tracks	Vídeo + várias faixas de áudio
+CBR	CBR
+Constrained VBR	VBR restrito
+VBR / CRF	VBR / CRF
+I-only	Só I
+Baseline	Baseline
+Main	Main
+High	High
+Left to right	Da esquerda para a direita
+Right to left	Da direita para a esquerda
+Transport stream	Fluxo de transporte
