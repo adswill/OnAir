@@ -7,6 +7,9 @@
 #include "dect2/m17/m17_proto.h"
 #include "dect2/fusion/fusion_proto.h"
 #include "dect2/dstar/dstar_proto.h"
+#include "dect2/pager/pager_proto.h"
+#include "dect2/tetra/tetra_phy.h"
+#include "dect2/dpmr/dpmr_proto.h"
 #include <mutex>
 #include <algorithm>
 #include <atomic>
@@ -32,6 +35,9 @@ const std::vector<HuntTarget>& huntTargets() {
         {"m17",    "M17",               12500,  12500,  4800,  0.12},
         {"ysf",    "YSF (C4FM)",        12500,  12500,  4800,  0.12},
         {"dstar",  "D-STAR",            12500,  12500,  4800,  0.45},   // its data sync comes every 420 ms
+        {"flex",   "FLEX",              12500,  12500,  1600,  0.12},
+        {"tetra",  "TETRA",             25000,  25000,  18000, 0.12},
+        {"dpmr",   "dPMR",              6250,   6250,   2400,  0.12},
     };
     return v;
 }
@@ -152,6 +158,22 @@ SyncSpec syncSpec(const std::string& id) {
         for (int i = 0; i < 24; i++) p.push_back(dstar::kDataSync[i] ? 1 : -1);
         s.pats.push_back(p);
         s.minR = 0.9; s.period = 0; s.minHits = 1;
+    } else if (id == "flex") {   // sync 1 marker 0xA6C6AAAA: 16 symbols of 4FSK, or 32 bits of 2FSK, at 1600 symbol/s
+        s.pats.push_back(levels(pager::kFlexMarker, 16));
+        std::vector<double> p2;
+        for (int i = 31; i >= 0; i--) p2.push_back(((pager::kFlexMarker >> i) & 1) ? 1 : -1);
+        s.pats.push_back(p2);
+        s.minR = 0.9; s.period = 0; s.minHits = 1;
+    } else if (id == "tetra") {   // training sequence 1 (22 bits, 11 pi/4-DQPSK symbols) in each normal burst, one per 255-symbol slot
+        uint64_t b = 0;
+        for (int i = 0; i < 22; i++) b = (b << 1) | tetra::kTrainN[i];
+        s.pats.push_back(levels(b, 11));
+        s.minR = 0.9; s.period = 255; s.minHits = 2;
+    } else if (id == "dpmr") {   // frame sync 1 (24 symbols) at every 192-symbol frame
+        std::vector<double> p;
+        for (int i = 0; i < dpmr::kFsLong; i++) p.push_back(dpmr::kFs1[i]);
+        s.pats.push_back(p);
+        s.minR = 0.93; s.period = 192; s.minHits = 2;
     } else {   // nxdn: the 20-bit frame sync word 0xCDF59
         s.pats.push_back(levels(0xCDF59ULL, 10));
         s.minR = 0.95; s.period = 192; s.minHits = 2;

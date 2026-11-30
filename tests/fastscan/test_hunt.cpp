@@ -10,6 +10,9 @@
 #include "dect2/m17/m17_proto.h"
 #include "dect2/fusion/fusion_proto.h"
 #include "dect2/dstar/dstar_proto.h"
+#include "dect2/pager/pager_proto.h"
+#include "dect2/tetra/tetra_phy.h"
+#include "dect2/dpmr/dpmr_proto.h"
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -297,9 +300,72 @@ int main() {
             if (proveTarget(*huntTarget("m17"), x.data(), x.size(), R, 0).ok) falseProof++;
             if (proveTarget(*huntTarget("ysf"), x.data(), x.size(), R, 0).ok) falseProof++;
             if (proveTarget(*huntTarget("dstar"), x.data(), x.size(), R, 0).ok) falseProof++;
+            if (proveTarget(*huntTarget("flex"), x.data(), x.size(), R, 0).ok) falseProof++;
+            if (proveTarget(*huntTarget("tetra"), x.data(), x.size(), R, 0).ok) falseProof++;
+            if (proveTarget(*huntTarget("dpmr"), x.data(), x.size(), R, 0).ok) falseProof++;
         }
-        printf("noise taken for M17/YSF/D-STAR: false proofs %d of %d\n", falseProof, trials * 3);
+        printf("noise taken for M17/YSF/D-STAR/FLEX/TETRA/dPMR: false proofs %d of %d\n", falseProof, trials * 6);
         CHECK(falseProof == 0);
+    }
+
+    // ---- FLEX (4FSK sync marker), TETRA (pi/4-DQPSK training sequence 1) and dPMR (frame sync 1): HuntFlexProof, HuntTetraProof,
+    // HuntTetraNotDmr, HuntDpmrProof ----
+    {
+        std::vector<double> flexPat, tetraPat, dpmrPat;
+        for (int i = 0; i < 16; i++) {
+            const int d = (int)((pager::kFlexMarker >> (30 - 2 * i)) & 3);   // dibit, first sent is the top one
+            flexPat.push_back(d == 1 ? 3 : d == 0 ? 1 : d == 2 ? -1 : -3);
+        }
+        uint64_t tb = 0;
+        for (int i = 0; i < 22; i++) tb = (tb << 1) | tetra::kTrainN[i];
+        for (int i = 0; i < 11; i++) {
+            const int d = (int)((tb >> (2 * (10 - i))) & 3);
+            tetraPat.push_back(d == 1 ? 3 : d == 0 ? 1 : d == 2 ? -1 : -3);
+        }
+        for (int i = 0; i < dpmr::kFsLong; i++) dpmrPat.push_back(dpmr::kFs1[i]);
+        const std::vector<double> alpha4 = {-3, -1, 1, 3};
+        {
+            Sig g = mk(Sig::SyncSym, 2000, 51, 1600);
+            g.symLevels = framed(flexPat, 1000, (size_t)(0.6 * 1600), 51, alpha4);
+            g.devHz = 800;
+            SimSource s({g}, R, 51);
+            std::vector<cf32> x((size_t)(0.6 * R));
+            std::string e; s.retune(0, e); s.capture(x.data(), x.size());
+            const Proof p = proveTarget(*huntTarget("flex"), x.data(), x.size(), R, 2000);
+            printf("flex: %s\n", p.what.c_str());
+            CHECK(p.ok);
+        }
+        {
+            Sig g = mk(Sig::SyncSym, 2000, 52, 18000);
+            g.symLevels = framed(tetraPat, 255, (size_t)(0.3 * 18000), 52, alpha4);
+            g.devHz = 2250;   // one level is pi/4 per symbol at 18 ksym/s
+            SimSource s({g}, R, 52);
+            std::vector<cf32> x((size_t)(0.3 * R));
+            std::string e; s.retune(0, e); s.capture(x.data(), x.size());
+            const Proof p = proveTarget(*huntTarget("tetra"), x.data(), x.size(), R, 2000);
+            printf("tetra: %s\n", p.what.c_str());
+            CHECK(p.ok);
+        }
+        {   // a DMR carrier (4800 symbol/s, its own sync) must not lock the TETRA hunt
+            Sig g = mk(Sig::Dmr, 2000, 53, 4800);
+            SimSource s({g}, R, 53);
+            std::vector<cf32> x((size_t)(0.5 * R));
+            std::string e; s.retune(0, e); s.capture(x.data(), x.size());
+            const Proof p = proveTarget(*huntTarget("tetra"), x.data(), x.size(), R, 2000);
+            printf("tetra on dmr: %s\n", p.what.c_str());
+            CHECK(!p.ok);
+        }
+        {
+            Sig g = mk(Sig::SyncSym, 2000, 54, 2400);
+            g.symLevels = framed(dpmrPat, 192, (size_t)(0.6 * 2400), 54, alpha4);
+            g.devHz = 800;
+            SimSource s({g}, R, 54);
+            std::vector<cf32> x((size_t)(0.6 * R));
+            std::string e; s.retune(0, e); s.capture(x.data(), x.size());
+            const Proof p = proveTarget(*huntTarget("dpmr"), x.data(), x.size(), R, 2000);
+            printf("dpmr: %s\n", p.what.c_str());
+            CHECK(p.ok);
+        }
     }
 
     // ---- TETRA taken for DMR: the proof must not pass ----
