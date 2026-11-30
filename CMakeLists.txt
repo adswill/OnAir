@@ -1199,6 +1199,7 @@ if(DECT2_BUILD_TESTS)
   add_test(NAME gap_dvbt COMMAND test_gap_dvbt)
   add_executable(test_w4_dvbssu tests/tv/test_w4_dvbssu.cpp)   # PMT CA descriptors, system software update selector and UNT header (pmt_ca_ssu.h)
   target_include_directories(test_w4_dvbssu PRIVATE core/include)
+  target_link_libraries(test_w4_dvbssu PRIVATE dect2core)
   add_test(NAME w4_dvbssu COMMAND test_w4_dvbssu)
   add_executable(test_mpt1327 tests/mpt1327/test_mpt1327.cpp)   # MPT1327 control channel: check code, address codewords, FFSK decoder, engine receiver
   target_link_libraries(test_mpt1327 PRIVATE dect2core)

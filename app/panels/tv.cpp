@@ -734,6 +734,16 @@ void rightPanel(App& a) {
                 t += "\n";
             }
             if (caSt != CaState::Clear) t += std::string("Conditional access: ") + caStateName(caSt) + (caSt == CaState::CaFlagClear ? " (the broadcaster sets the flag on free services too)" : "") + "\n";
+            for (const dect2::PmtCaEntry& c : sv.ca) {   // CA systems and their ECM PIDs from the PMT
+                char b[120];
+                snprintf(b, sizeof b, tr("CA: %04X (ECM PID %d)"), c.caSystemId, c.caPid);
+                t += std::string(b) + "\n";
+            }
+            for (const dect2::PmtSsu& u : sv.ssu) {   // system software update announced in the PMT
+                char b[120];
+                snprintf(b, sizeof b, tr("Update: OUI %06X, v%d"), (unsigned)u.oui, u.version);
+                t += std::string(b) + "\n";
+            }
             if (avsUndecodable) {
                 char b[260]; const std::string fam = avsFamilyName(vType, avsProf);
                 snprintf(b, sizeof b, tr("Video: %s (OnAir cannot decode this video) — audio, subtitles and data still work"), fam.c_str());
