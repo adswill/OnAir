@@ -14,9 +14,9 @@
 namespace dect2 {
 
 namespace {
-// Correlate N samples against the replica: out = {E, P, L} as (re, im). rep has N + 2D values; sample n uses rep[n + D] for the prompt, rep[n + 2D] for the
-// early one (the code advanced by D samples) and rep[n] for the late one. The carrier is removed with phase theta0 + n * dtheta (cycles).
-void correlate(const cf32* x, int N, double theta0, double dtheta, const float* rep, int D, float out[6]) {
+// Correlate N samples against the replicas: out = {E, P, L} as (re, im). rpB, reB, rlB are the prompt, early and late replicas, N values each
+// (sample n uses rpB[n], reB[n], rlB[n]). The carrier is removed with phase theta0 + n * dtheta (cycles).
+void correlate(const cf32* x, int N, double theta0, double dtheta, const float* rpB, const float* reB, const float* rlB, float out[6]) {
     float er[8] = {}, ei[8] = {}, pr[8] = {}, pi[8] = {}, lr[8] = {}, li[8] = {};
     const float* xf = reinterpret_cast<const float*>(x);
     // the carrier in blocks of 64: w[k] = exp(-j 2 pi dtheta k), block phasor z_b
@@ -41,9 +41,9 @@ void correlate(const cf32* x, int N, double theta0, double dtheta, const float* 
             yr[k] = tr * zr - ti * zi;
             yi[k] = tr * zi + ti * zr;
         }
-        const float* rp = rep + n + D;
-        const float* re_ = rep + n + 2 * D;
-        const float* rl = rep + n;
+        const float* rp = rpB + n;
+        const float* re_ = reB + n;
+        const float* rl = rlB + n;
         int k = 0;
         for (; k + 8 <= len; k += 8)
             for (int l = 0; l < 8; l++) {
@@ -65,6 +65,18 @@ void correlate(const cf32* x, int N, double theta0, double dtheta, const float* 
     out[0] = sum(er); out[1] = sum(ei); out[2] = sum(pr); out[3] = sum(pi); out[4] = sum(lr); out[5] = sum(li);
 }
 } // namespace
+
+void gnssFractionalReplica(const float* chips, int L, double phi, double rc, int N, double shiftChips, float* out) {
+    auto at = [&](long long k) { return chips[(int)(((k % L) + L) % L)]; };
+    const double half = 0.5 * rc;
+    for (int n = 0; n < N; n++) {
+        const double c = phi + n * rc + shiftChips;
+        const double a = c - half, b = c + half;
+        const long long ia = (long long)std::floor(a), ib = (long long)std::floor(b);
+        if (ia == ib) out[n] = at(ia);
+        else out[n] = (float)((at(ia) * (ib - a) + at(ib) * (b - (double)ib)) / (b - a));   // the window crosses one chip edge
+    }
+}
 
 void GnssTracker::start(const GnssSignalSpec& sp, const uint8_t* chips, int prn_, double dopplerHz, int64_t idx, double phase) {
     spec = sp;
@@ -130,9 +142,16 @@ void GnssTracker::epoch(const GnssBand& band, int N, double startIdx) {
     const double fUsed = fcar_;
     codeHz_ = rc * fs;
     const int D = spec.halfSpacing;
-    // replica: rep[j] is the chip at sample (j - D) of this epoch
-    rep_.resize((size_t)N + 2 * D);
-    {
+    const float *rp, *re, *rl;   // the prompt, early and late replicas, N values each
+    if (spec.halfSpacingChips > 0) {
+        rep_.resize(3 * (size_t)N);
+        gnssFractionalReplica(chips_.data(), L, phi_, rc, N, 0, rep_.data());
+        gnssFractionalReplica(chips_.data(), L, phi_, rc, N, spec.halfSpacingChips, rep_.data() + N);
+        gnssFractionalReplica(chips_.data(), L, phi_, rc, N, -spec.halfSpacingChips, rep_.data() + 2 * N);
+        rp = rep_.data(); re = rep_.data() + N; rl = rep_.data() + 2 * N;
+    } else {
+        // replica: rep[j] is the chip at sample (j - D) of this epoch
+        rep_.resize((size_t)N + 2 * D);
         double p = phi_ - D * rc;
         for (int j = 0; j < N + 2 * D; j++) {
             double q = p - std::floor(p / L) * L;
@@ -140,9 +159,10 @@ void GnssTracker::epoch(const GnssBand& band, int N, double startIdx) {
             rep_[j] = chips_[idx];
             p += rc;
         }
+        rp = rep_.data() + D; re = rep_.data() + 2 * D; rl = rep_.data();
     }
     float c[6];
-    correlate(band.at(pos_), N, theta_, fcar_ / fs, rep_.data(), D, c);
+    correlate(band.at(pos_), N, theta_, fcar_ / fs, rp, re, rl, c);
     const double Ie = c[0], Qe = c[1], Ip = c[2], Qp = c[3], Il = c[4], Ql = c[5];
     const double T = (double)N / fs;
     const double amp = std::sqrt(Ip * Ip + Qp * Qp);
