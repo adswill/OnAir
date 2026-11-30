@@ -435,10 +435,11 @@ static bool set_50(Engine& e, const std::string& n, double v) {
     if (n == "setDemod") { call(r, &Rx<decltype(r)>::setDemod, v); return true; }
     return false;
 }
-static const char kOpt_51[] = R"JSON([{"n":"setAdaptiveChannel","k":"bool","l":"Adaptive Channel","h":"on (default): once a frame decodes, the measured carrier error is moved into the oscillator; off = AFC only","t":"s"}])JSON";
+static const char kOpt_51[] = R"JSON([{"n":"setAdaptiveChannel","k":"bool","l":"Adaptive Channel","h":"on (default): once a frame decodes, the measured carrier error is moved into the oscillator; off = AFC only","t":"s"},{"n":"setDemodulator","k":"choice","c":[{"v":0,"l":"Auto"},{"v":1,"l":"C4fm"},{"v":2,"l":"Lsm"}],"l":"Demodulator","t":"s"}])JSON";
 static bool set_51(Engine& e, const std::string& n, double v) {
     auto& r = e.p25();
     if (n == "setAdaptiveChannel") { call(r, &Rx<decltype(r)>::setAdaptiveChannel, v); return true; }
+    if (n == "setDemodulator") { call(r, &Rx<decltype(r)>::setDemodulator, v); return true; }
     return false;
 }
 static const char kOpt_53[] = R"JSON([{"n":"setTimeOrigin","k":"num","l":"Time Origin","h":"the time of the first sample: UTC seconds for a radio, 0 for a file or the test signal","t":"s"},{"n":"setLocked","k":"bool","l":"Locked","h":"sweeps start on whole seconds (GPS-timed sounders); off: delays relative to the first echo","t":"s"},{"n":"setSelected","k":"int","l":"Selected","h":"the sounder whose ionogram the telemetry carries (-1: the latest heard)","t":"s"}])JSON";
