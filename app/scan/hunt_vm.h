@@ -15,6 +15,7 @@ namespace huntvm {
 
 struct Row {
     double freqHz = 0;
+    double bwHz = 0;      // the signal's width when known (sweep only): a wide signal is one row however its peak wanders
     std::string mode;     // empty: not proven yet
     std::string guess;    // not proven: the best guess, shown grey as "maybe ..." (empty: none)
     std::string proof;    // one line: why it counts, or the numbers behind an unknown row
@@ -79,9 +80,11 @@ public:
         return rows_.back();
     }
     // A candidate no proof confirmed: an unknown row with its guess and evidence (a proven row on the same frequency keeps its proof)
-    Row& unknown(double freqHz, const std::string& guess, const std::string& evidence, double now) {
-        Row* r = find(freqHz);
-        if (!r) { Row fresh; fresh.freqHz = freqHz; fresh.hits = 0; rows_.push_back(fresh); r = &rows_.back(); }
+    Row& unknown(double freqHz, const std::string& guess, const std::string& evidence, double now, double bwHz = 0) {
+        Row* r = nullptr;
+        for (Row& x : rows_) if (std::fabs(x.freqHz - freqHz) < std::max(4000.0, (x.bwHz + bwHz) * 0.5)) { r = &x; break; }
+        if (!r) { Row fresh; fresh.freqHz = freqHz; fresh.bwHz = bwHz; fresh.hits = 0; rows_.push_back(fresh); r = &rows_.back(); }
+        else if (bwHz > r->bwHz) r->bwHz = bwHz;
         r->hits++; r->lastSec = now;
         if (!r->proven) { r->guess = guess; r->proof = evidence; }
         return *r;

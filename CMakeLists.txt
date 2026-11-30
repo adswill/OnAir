@@ -517,6 +517,8 @@ add_library(dect2_plugin STATIC core/src/plugin/manifest.cpp core/src/plugin/res
 target_include_directories(dect2_plugin PUBLIC core/include sdk/include)
 target_link_libraries(dect2_plugin PUBLIC dect2_automation ${CMAKE_DL_LIBS})
 target_link_libraries(dect2core PUBLIC dect2_plugin)
+add_executable(onair-hunt-probe tools/hunt_probe.cpp)   # run the Hunt on a real HackRF from the command line: what it found and how fast
+target_link_libraries(onair-hunt-probe PRIVATE dect2core)
 add_executable(onair-extcap tools/onair_extcap.cpp core/src/wirecap/wire_format.cpp)   # OnAir as a Wireshark capture interface (docs/WIRESHARK-3.8.md)
 target_include_directories(onair-extcap PRIVATE core/include)
 target_compile_definitions(onair-extcap PRIVATE ONAIR_VERSION_TEXT="${PROJECT_VERSION}")

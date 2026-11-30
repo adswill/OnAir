@@ -184,7 +184,7 @@ void spectrum(App& a, const huntrun::HuntView& v, const huntvm::CatchCard& cc, I
         // the sweep of this range: the latest power of every point, and the sweep head as a line
         const dect2::scan::SpectrumTrace* tr = nullptr;
         for (size_t j = 0; j < v.ranges.size() && j < v.traces.size(); j++)
-            if (v.ranges[j].loHz == r.loHz && v.ranges[j].hiHz == r.hiHz) { tr = v.traces[j]; break; }
+            if (v.ranges[j].loHz == r.loHz && v.ranges[j].hiHz == r.hiHz) { tr = v.traces[j].get(); break; }
         if (tr) {
             const dect2::scan::TraceSnapshot sn = tr->snapshot();
             const float yTop = topY + kit::px(40), yBot = axisY - kit::px(2);

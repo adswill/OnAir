@@ -14,7 +14,11 @@ namespace fastscan {
 
 struct HuntChoice { const char* id; const char* label; };
 inline const std::vector<HuntChoice>& huntChoices() {
-    static const std::vector<HuntChoice> v = {{"am", "AM voice"}, {"dmr", "DMR"}, {"p25", "P25"}, {"nxdn", "NXDN"}, {"pocsag", "POCSAG"}, {"m17", "M17"}, {"ysf", "YSF"}, {"dstar", "D-STAR"}, {"flex", "FLEX"}, {"tetra", "TETRA"}, {"dpmr", "dPMR"}, {kHuntAnyId, "Any signal"}};
+    static const std::vector<HuntChoice> v = {
+        {"am", "AM voice"}, {"nfm", "FM voice"}, {"wfm", "FM broadcast"}, {kHuntSweepId, "Sweep only (never stops)"}, {kHuntAnyId, "Any signal"},
+        {"dmr", "DMR"}, {"p25", "P25"}, {"nxdn", "NXDN"}, {"tetra", "TETRA"}, {"dpmr", "dPMR"}, {"m17", "M17"}, {"ysf", "YSF"}, {"dstar", "D-STAR"},
+        {"pocsag", "POCSAG"}, {"flex", "FLEX"}, {"aprs", "APRS"}, {"ais", "AIS"}, {"adsb", "ADS-B"}, {"acars", "ACARS"}, {"vdl2", "VDL2"},
+        {"hfdl", "HFDL"}, {"ble", "Bluetooth LE"}, {"lora", "LoRa"}, {"meshtastic", "Meshtastic"}};
     return v;
 }
 // a range typed as "120-150" (MHz) or "121.5"; false when unreadable

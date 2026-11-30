@@ -5,6 +5,7 @@
 #include "../app.h"
 #include "log_tab.h"
 #include "alerts_ui.h"
+#include "fast_scan_ui.h"
 #include <cstdlib>
 
 bool& scanViewFlag() {
@@ -18,6 +19,7 @@ void radiosTab(App& a);   // radios_tab.cpp
 void listsTab(App& a);   // lists_tab.cpp
 
 namespace {
+void tabSweep(App& a) { fastscanui::controls(a); fastscanui::body(a); }   // the plain sweep: spectrum, waterfall and every signal, never stops
 void tabHunt(App& a) { huntTab(a); }
 void tabChannels(App& a) { channelsTab(a); }
 void tabRadios(App& a) { radiosTab(a); }
@@ -29,7 +31,7 @@ void tabLearn(App& a) { alertsSection(a); }
 void scanPanel(App& a) {
     if (!ImGui::BeginTabBar("##scantabs")) return;
     struct Tab { const char* name; void (*fn)(App&); };
-    const Tab tabs[] = {{tr("Hunt"), tabHunt}, {tr("Channels"), tabChannels}, {tr("Radios"), tabRadios},
+    const Tab tabs[] = {{tr("Sweep"), tabSweep}, {tr("Hunt"), tabHunt}, {tr("Channels"), tabChannels}, {tr("Radios"), tabRadios},
                         {tr("Lists"), tabLists}, {tr("Log"), tabLog}, {tr("Learn"), tabLearn}};
     for (const Tab& t : tabs)
         if (ImGui::BeginTabItem(t.name)) { t.fn(a); ImGui::EndTabItem(); }

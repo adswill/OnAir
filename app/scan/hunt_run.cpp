@@ -67,7 +67,7 @@ struct St {
     dect2::scan::PriorityClock prio;       // the Lists tab's priority channel: visited between two ranges, every prio.everySec() seconds
     FreqRange prioRange;
     dect2::scan::SpurDb spurs;             // learned steady carriers, drawn as ticks on the spectrum
-    std::vector<std::unique_ptr<dect2::scan::SpectrumTrace>> traces;   // one per range, kept after the hunt; the Hunt tab draws them
+    std::vector<std::shared_ptr<dect2::scan::SpectrumTrace>> traces;   // one per range, kept after the hunt; the Hunt tab draws them
     dect2::scan::ScanLearn learn;          // the hunt's learning: noise model, activity, steady carriers (ticks), lockouts; saved per location and radio
     std::mutex learnMu;                    // guards learn between the worker and the UI
     dect2::scan::OpenHit hit;              // the hit the radio is parked on: its log row, open until the hold ends
@@ -112,7 +112,9 @@ void worker() {
     HuntLock lk;
     if (src.open(err)) {
         Hunter h(S.cfg, S.radio);
-        if (!S.traces.empty()) h.attachTrace(S.traces[(size_t)S.cur % S.traces.size()].get());
+        std::shared_ptr<dect2::scan::SpectrumTrace> trace;   // held for the whole pass: a new Start may replace S.traces meanwhile
+        { std::lock_guard<std::mutex> l(S.mu); if (!S.traces.empty()) trace = S.traces[(size_t)S.cur % S.traces.size()]; }
+        if (trace) h.attachTrace(trace.get());
         const bool got = h.run(src, &S.cancel, lk, err);
         S.passes += h.stats().passes; S.learned += h.stats().learned;
         if (got) { std::lock_guard<std::mutex> l(S.mu); S.lock = std::move(lk); S.haveLock = true; }
@@ -175,9 +177,18 @@ bool start(App& a, const std::vector<FreqRange>& rs, int target, double bwKhz) {
     S.cfg.bwHz = S.bwKhz * 1e3;
     S.cfg.maxSec = 1e9;
     S.cfg.calibrate = true;
-    S.traces.clear();
-    for (const FreqRange& r : rs) S.traces.push_back(std::make_unique<dect2::scan::SpectrumTrace>(r.loHz, r.hiHz));
-    S.cfg.onUnknown = [](const HuntUnknown& u) { std::lock_guard<std::mutex> l(S.mu); S.unknowns.push_back(u); };
+    join();   // the old sweep stops writing to its traces first
+    {   // the Hunt tab may still hold the old traces this frame: they are shared, so they stay alive until it lets go
+        std::lock_guard<std::mutex> tl(S.mu);
+        S.traces.clear();
+        for (const FreqRange& fr : rs) S.traces.push_back(std::make_shared<dect2::scan::SpectrumTrace>(fr.loHz, fr.hiHz));
+    }
+    S.cfg.onUnknown = [](const HuntUnknown& u) {   // one entry per signal until tick() drains them (a sweep reports the same signals every pass)
+        std::lock_guard<std::mutex> l(S.mu);
+        for (HuntUnknown& x : S.unknowns)
+            if (std::fabs(x.freqHz - u.freqHz) < std::max(4000.0, (x.bwHz + u.bwHz) * 0.5)) { if (u.snrDb > x.snrDb) x = u; return; }
+        S.unknowns.push_back(u);
+    };
     S.cfg.learn = &S.learn; S.cfg.learnMu = &S.learnMu; S.cfg.epochS = (double)std::time(nullptr);
     { std::lock_guard<std::mutex> g(S.learnMu); S.learn.learn.clear(); S.learn.spurs.clear(); S.learn.load(plat::dataDir(), kLearnLocation, radioKeyOf(S.dev)); }
     S.ranges = rs; S.cur = 0; S.held = S.skip = false; S.passes = 0; S.learned = 0; S.startedAt = glfwGetTime();
@@ -205,7 +216,7 @@ HuntView view(const App& a) {
     v.hopsPerSec = S.hopsPerSec; v.elapsedSec = v.active ? glfwGetTime() - S.startedAt : 0;
     v.passes = S.passes.load(); v.spursSkipped = (int)S.spurs.spurs().size() + S.learned.load();
     v.ranges = S.ranges; v.book = &S.book; v.spurs = &S.spurs; v.note = S.note;
-    for (const auto& t : S.traces) v.traces.push_back(t.get());
+    for (const auto& t : S.traces) v.traces.push_back(t);
     if (v.active && !S.traces.empty()) { const double r = S.traces[(size_t)S.cur % S.traces.size()]->hopsPerSec(); if (r > 0) v.hopsPerSec = r; }
     v.passes = S.passes.load(); v.spursSkipped = (int)S.learn.spurs.spurs().size() + S.learned.load();
     v.ranges = S.ranges; v.book = &S.book; v.spurs = &S.learn.spurs; v.note = S.note;
@@ -252,7 +263,7 @@ void tick(App& a) {
     const double now = glfwGetTime();
     std::vector<HuntUnknown> unk;
     { std::lock_guard<std::mutex> l(S.mu); unk.swap(S.unknowns); }
-    for (const HuntUnknown& u : unk) S.book.unknown(u.freqHz, u.guess, u.evidence, now);
+    for (const HuntUnknown& u : unk) S.book.unknown(u.freqHz, u.guess, u.evidence, now, u.bwHz);
     bool got = false;
     HuntLock lk;
     { std::lock_guard<std::mutex> l(S.mu); if (S.haveLock) { lk = std::move(S.lock); S.haveLock = false; got = true; } }

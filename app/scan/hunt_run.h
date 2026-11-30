@@ -5,6 +5,7 @@
 // proof the radio is retuned live to the hit, the decoder of the mode starts with the pre-roll, the carrier is followed, and after the hang
 // the sweep starts again by itself.
 #pragma once
+#include <memory>
 #include "../app.h"
 #include "dect2/fastscan/handoff.h"
 #include "dect2/fastscan/plan.h"
@@ -27,7 +28,7 @@ struct HuntView {   // what the Hunt tab draws (one copy per frame; book and spu
     std::vector<dect2::fastscan::FreqRange> ranges;
     const huntvm::FoundBook* book = nullptr;
     const dect2::scan::SpurDb* spurs = nullptr;
-    std::vector<const dect2::scan::SpectrumTrace*> traces;   // one per range (parallel to ranges): the sweep the spectrum draws
+    std::vector<std::shared_ptr<const dect2::scan::SpectrumTrace>> traces;   // one per range (parallel to ranges): the sweep the spectrum draws
 };
 HuntView view(const App& a);
 bool start(App& a, const std::vector<dect2::fastscan::FreqRange>& ranges, int target, double bwKhz);   // target: index in huntChoices()

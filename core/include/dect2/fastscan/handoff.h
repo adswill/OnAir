@@ -66,6 +66,8 @@ public:
         if (huntId == "acars" || huntId == "vdl2" || huntId == "hfdl") return huntId;
         if (huntId == "lora") return "loraraw";           // the LoRa (raw) monitor (sig_known.cpp)
         if (huntId == "meshtastic") return "meshtastic";
+        if (huntId == "nfm") return "twowayfm";          // the general receiver in narrow FM
+        if (huntId == "wfm") return "fm";                // the broadcast FM receiver
         return "";
     }
 private:

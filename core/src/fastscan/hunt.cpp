@@ -48,6 +48,9 @@ const std::vector<HuntTarget>& huntTargets() {
         {"hfdl",   "HFDL",              6000,   6000,   1800,  0.20},   // HF PSK: the 127-symbol A sequence
         {"lora",   "LoRa (chirp)",      250000, 250000, 0,     0.60},   // SF7 - SF12 at 125 or 250 kHz: the dechirped preamble symbol repeats
         {"meshtastic", "Meshtastic",    250000, 250000, 0,     0.60},   // LongFast (SF11, 250 kHz) with sync word 0x2B after the preamble
+        {"nfm",    "FM voice",          12500,  12500,  0,     0.10, true},   // narrow FM: a constant envelope well above the floor
+        {"wfm",    "FM broadcast",      100000, 200000, 0,     0.05, true},   // broadcast FM: a constant envelope 100-200 kHz wide
+        {kHuntSweepId, "Sweep only",    12500,  12500,  0,     0.002},        // never stops: every signal above the floor goes to the list
     };
     return v;
 }
@@ -672,10 +675,78 @@ Proof proveLoraChirp(const HuntTarget& t, const cf32* iq, size_t n, double rate,
 }  // namespace
 
 // "any": every registered proof in registry order (the learned order is not wired yet); the first that proves holds, else the best score
+// Sweep only: the signals of one hop's power spectrum (DC in the middle). The floor is a low percentile of the usable middle (a crowded band
+// has more signal than noise, so the median would sit on the signals); runs of bins above floor + thr, with gaps of up to two bins
+// bridged, are one signal each: its frequency is the strongest bin, its width the run.
+std::vector<SweepSignal> sweepSignals(const std::vector<double>& sp, double rate, double thrDb) {
+    std::vector<SweepSignal> out;
+    const size_t N = sp.size();
+    if (N < 256) return out;
+    const size_t lo = N / 8, hi = N - N / 8;
+    // a local floor: the radio's filter makes the hop's edges quieter than its middle, so one floor for the hop would sit low.
+    // Per segment: the noise mean from the 20th percentile (a noise power bin is exponential: its 20th percentile is 0.223 of the
+    // mean); a bin's floor is the lowest of its segment and the two beside it, so a segment full of signals takes its neighbour's.
+    const size_t S = 16, seg = (hi - lo) / S;
+    std::vector<double> sf(S);
+    for (size_t k = 0; k < S; k++) {
+        std::vector<double> v(sp.begin() + (long)(lo + k * seg), sp.begin() + (long)(lo + (k + 1) * seg));
+        std::nth_element(v.begin(), v.begin() + v.size() / 5, v.end());
+        sf[k] = std::max(v[v.size() / 5] / 0.223, 1e-30);
+    }
+    auto floorAt = [&](size_t i) {
+        const size_t k = std::min(S - 1, (i - lo) / seg);
+        double f = sf[k];
+        if (k > 0) f = std::min(f, sf[k - 1]);
+        if (k + 1 < S) f = std::min(f, sf[k + 1]);
+        return f;
+    };
+    const double gain = std::pow(10.0, thrDb / 10.0);
+    const double binHz = rate / (double)N;
+    const size_t end = lo + S * seg;
+    size_t i = lo;
+    while (i < end) {
+        if (sp[i] < floorAt(i) * gain) { i++; continue; }
+        size_t a = i, b = i, pk = i, gap = 0;
+        for (size_t k = i + 1; k < end; k++) {
+            if (sp[k] >= floorAt(k) * gain) { b = k; gap = 0; if (sp[k] > sp[pk]) pk = k; }
+            else if (++gap > 2) break;
+        }
+        i = b + 1;
+        if (b - a + 1 < 2) continue;   // one bin alone: a spike, not a signal
+        SweepSignal g;
+        g.offHz = (0.5 * (double)(a + b) - (double)(N / 2)) * binHz;   // the middle of the run: steady while the modulation moves the peak
+        g.bwHz = (double)(b - a + 1) * binHz;
+        g.snrDb = 10 * std::log10(sp[pk] / floorAt(pk));
+        out.push_back(g);
+    }
+    return out;
+}
+
+// FM (voice or broadcast): the envelope of an FM carrier is flat, noise is not (Rayleigh: spread / mean about 0.52)
+Proof proveFm(const HuntTarget& t, const cf32* iq, size_t n, double rate, double offHz, bool wide) {
+    Proof pr;
+    const double want = wide ? 240000.0 : 24000.0;
+    const int d = std::max(1, (int)(rate / want));
+    auto z = channel(iq, n, rate, offHz, d);
+    if (z.size() < 256) { pr.what = "too few samples"; return pr; }
+    double m = 0, s2 = 0;
+    for (const auto& v : z) m += std::abs(v);
+    m /= (double)z.size();
+    for (const auto& v : z) { const double e = std::abs(v) - m; s2 += e * e; }
+    const double cv = m > 0 ? std::sqrt(s2 / (double)z.size()) / m : 1;
+    const double lim = wide ? 0.25 : 0.20;
+    pr.ok = cv < lim;
+    pr.score = std::max(0.0, 1.0 - cv / 0.52);
+    char b[96];
+    snprintf(b, sizeof b, "%s envelope spread %.2f (FM below %.2f)", t.name.c_str(), cv, lim);
+    pr.what = b;
+    return pr;
+}
+
 static Proof proveAny(const cf32* iq, size_t n, double rate, double offHz) {
     Proof best;
     for (const auto& u : huntTargets()) {
-        if (u.id == kHuntAnyId) continue;
+        if (u.id == kHuntAnyId || u.id == kHuntSweepId) continue;
         Proof p = proveTarget(u, iq, n, rate, offHz);
         if (p.ok) return p;
         if (best.what.empty() || p.score > best.score) best = p;
@@ -687,7 +758,9 @@ Proof proveTarget(const HuntTarget& t, const cf32* iq, size_t n, double rate, do
     if (t.id == kHuntAnyId) return proveAny(iq, n, rate, offHz);
     Proof pr;
     if (t.id == "pocsag") pr = provePocsag(t, iq, n, rate, offHz);
+    else if (t.id == kHuntSweepId) { pr.what = "sweep only"; return pr; }
     else if (t.id == "am") pr = proveAm(t, iq, n, rate, offHz);
+    else if (t.id == "nfm" || t.id == "wfm") pr = proveFm(t, iq, n, rate, offHz, t.id == "wfm");
     else if (t.id == "aprs" || t.id == "ais") pr = proveHdlc(t, iq, n, rate, offHz);
     else if (t.id == "adsb") pr = proveAdsb(t, iq, n, rate, offHz);
     else if (t.id == "acars") pr = proveAcars(t, iq, n, rate, offHz);
@@ -705,7 +778,7 @@ HuntUnknown describeUnknown(const cf32* iq, size_t n, double rate, double offHz,
     Proof best;
     std::string bestId;
     for (const auto& t : huntTargets()) {
-        if (t.id == kHuntAnyId) continue;
+        if (t.id == kHuntAnyId || t.id == kHuntSweepId) continue;
         const Proof p = proveTarget(t, iq, n, rate, offHz);
         if (bestId.empty() || p.score > best.score) { best = p; bestId = t.id; }
     }
@@ -786,7 +859,7 @@ std::vector<HuntCandidate> huntLookPower(const std::vector<double>& sp, double r
         while (a > lo && sp[a - 1] >= edge) a--;
         while (b + 1 < hi && sp[b + 1] >= edge) b++;
         const double bw = (double)(b - a + 1) * binHz;
-        if (bw > maxBw) continue;
+        if (bw > maxBw && t.id != kHuntSweepId) continue;   // sweep only lists signals of any width
         HuntCandidate c;
         c.offHz = ((double)i - (double)(N / 2)) * binHz;
         c.snrDb = 10 * std::log10(cp[i] / (floorBin * (2 * half + 1)));
@@ -889,6 +962,18 @@ bool Hunter::run(sweep::SweepSource& src, const std::atomic<bool>* cancel, HuntL
             } else {
                 cands = huntLookPower(sp, rate, *t, cfg_.bwHz, cfg_.thresholdDb);
             }
+            if (t->id == kHuntSweepId) {   // sweep only: one row per signal of this hop (any width), nothing is captured or proven
+                for (const SweepSignal& g : sweepSignals(sp, rate, cfg_.thresholdDb)) {
+                    const double f = centre + g.offHz;
+                    if (f < cfg_.range.loHz || f > cfg_.range.hiHz) continue;
+                    st_.candidates++;
+                    if (!cfg_.onUnknown) continue;
+                    HuntUnknown u; u.freqHz = f; u.snrDb = g.snrDb; u.bwHz = g.bwHz;
+                    char b[64]; std::snprintf(b, sizeof b, "signal, snr %.1f dB, width %.1f kHz", g.snrDb, g.bwHz / 1e3); u.evidence = b;
+                    cfg_.onUnknown(u);
+                }
+                continue;
+            }
             // snap to the raster, drop learned spurs, keep the best few
             std::vector<HuntCandidate> keep;
             for (auto c : cands) {
@@ -951,7 +1036,13 @@ bool Hunter::run(sweep::SweepSource& src, const std::atomic<bool>* cancel, HuntL
                 if (++fails[key] == cfg_.learnAfter) st_.learned++;
                 if (!cfg_.onUnknown) continue;
                 auto it = unknown.find(key);
-                if (it == unknown.end()) it = unknown.emplace(key, describeUnknown(proof.data(), proof.size(), rate, c.offHz, centre + c.offHz, c)).first;
+                if (it == unknown.end()) {
+                    if (t->id == kHuntSweepId) {   // sweep only: the row is the signal's level and width, no proofs are tried
+                        HuntUnknown u; u.freqHz = centre + c.offHz; u.snrDb = c.snrDb; u.bwHz = c.bwHz;
+                        char b[64]; std::snprintf(b, sizeof b, "signal, snr %.1f dB, width %.1f kHz", c.snrDb, c.bwHz / 1e3); u.evidence = b;
+                        it = unknown.emplace(key, u).first;
+                    } else it = unknown.emplace(key, describeUnknown(proof.data(), proof.size(), rate, c.offHz, centre + c.offHz, c)).first;
+                }
                 cfg_.onUnknown(it->second);
                 if (L) {   // an open with no proof: counts toward the frequency's lockout
                     auto g = lockLearn();

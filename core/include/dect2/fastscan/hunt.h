@@ -38,6 +38,7 @@ struct HuntTarget {
 // plus the id -> decoder key in Handoff::decoderKey(); the Scan menu, the sweep and the hand-off need nothing else.
 // kHuntAnyId is not a mode: it runs every other registered proof in registry order and holds on the first one that proves.
 inline constexpr const char* kHuntAnyId = "any";
+inline constexpr const char* kHuntSweepId = "sweep";   // sweep only: nothing is proven, the radio never stops, every signal is listed
 const std::vector<HuntTarget>& huntTargets();
 const HuntTarget* huntTarget(const std::string& id);   // nullptr when unknown
 
@@ -65,6 +66,8 @@ Proof proveTarget(const HuntTarget& t, const cf32* iq, size_t n, double rateHz, 
 
 // ---- stage 1 ----
 struct HuntCandidate { double offHz = 0, snrDb = 0, bwHz = 0; };
+struct SweepSignal { double offHz = 0, snrDb = 0, bwHz = 0; };   // sweep only: one signal of a hop, any width
+std::vector<SweepSignal> sweepSignals(const std::vector<double>& hopPowerSpectrum, double rateHz, double thresholdDb);
 
 // ---- a candidate no proof confirmed: an unknown Found row ----
 // guess: the mode id whose partial proof scored at least kHuntGuessMin (empty: no guess); evidence: one line with that proof's numbers
