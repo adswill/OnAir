@@ -165,6 +165,8 @@ const std::vector<Proto>& protos() {
         {{"KeeLoq code-hopping remotes (HCS200 / HCS300, 433 / 315 MHz)", "hcs200.c", "Remote", false}, OokPwm, {370, 772, 9000, 1500, 0, 152}, decKeeLoq},
         // 4.9 (ism_dec_iohome.cpp)
         {{"io-homecontrol blinds and remotes (868 MHz, 38.4 kbit/s)", "iown-homecontrol", "Remote", true}, FskPcm, {26.04f, 26.04f, 1000, 0, 0, 0}, decIohome},
+        // 4.9 (ism_dec_somfy.cpp)
+        {{"Somfy RTS remote (433.42 MHz)", "somfy_rts.c", "Remote", false}, OokPcm, {604, 604, 10000, 3000, 0, 0}, decSomfyRts},
     };
     return p;
 }
