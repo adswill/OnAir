@@ -5740,3 +5740,303 @@ With a capture of several MHz: reads every Band III ensemble in it at once, no s
 No ensemble in the capture yet (needs at least 3 MHz of Band III).	Yakalamada henüz topluluk yok (en az 3 MHz Band III gerekir).
 TII	TII
 Ensemble changes	Topluluk değişiklikleri
+All services	Tüm hizmetler
+also	ayrıca
+Search artist, title, station	Sanatçı, başlık, istasyon ara
+Artist	Sanatçı
+Nothing yet: stations that tag their songs (RadioText+ on FM, DL Plus on DAB) fill this list.	Henüz yok: şarkılarını etiketleyen istasyonlar (FM'de RadioText+, DAB'de DL Plus) bu listeyi doldurur.
+No KrakenSDR / KerberosSDR found (dongles with serials 1000 to 1004), or the RTL-SDR library is missing.	KrakenSDR / KerberosSDR bulunamadı (seri numaraları 1000 ile 1004 arasındaki donanımlar) ya da RTL-SDR kütüphanesi eksik.
+Dual AD9361: 	Çift AD9361:
+Two channels: the direction finder needs the antenna array's geometry for them (a pair: use the interferometer) and a calibration.	İki kanal: yön bulucu için anten dizisinin geometrisi (bir çift: interferometreyi kullanın) ve bir kalibrasyon gerekir.
+Calibration failed: the channels are not coherent, or the noise source did not switch.	Kalibrasyon başarısız: kanallar uyumlu değil ya da gürültü kaynağı değişmedi.
+Steer a receive beam of the array. The chosen beam can feed the receiver as a virtual input (Beam 1 to Beam 4).	Dizinin bir alma huzmesini yönlendirin. Seçilen huzme alıcıya sanal giriş olarak verilebilir (Beam 1 ile Beam 4 arası).
+Delay and sum	Gecikme ve toplama
+MVDR (Capon)	MVDR (Capon)
+Null steering (LCMV)	Boş yönlendirme (LCMV)
+Beamformer	Huzme oluşturucu
+Follow the strongest MUSIC peak	En güçlü MUSIC tepesini izle
+Azimuth	Azimut
+Elevation (3D arrays)	Yükselti (3B diziler)
+Null toward	Boş yön
+Waiting for samples.	Örnekler bekleniyor.
+Response toward the null: %.0f dB	Boş yöndeki tepki: %.0f dB
+KrakenSDR / KerberosSDR (USB)	KrakenSDR / KerberosSDR (USB)
+Dual AD9361 (RX1 + RX2, Pluto clone)	Çift AD9361 (RX1 + RX2, Pluto klonu)
+address##dfpl	adres##dfpl
+gain dB##dfpl	kazanç dB##dfpl
+Msps##dfpl	Msps##dfpl
+Scan band	Bandı tara
+About 6 s on each channel, so a whole frame fits. Every station heard is listed once with its strongest frequency; Stop keeps the list.	Her kanalda yaklaşık 6 sn, böylece bütün bir çerçeve sığar. Duyulan her istasyon en güçlü frekansıyla bir kez listelenir; Durdur listeyi tutar.
+listening on	dinleniyor:
+Bit rate	Bit hızı
+Drones above 120 m, within 5 km of an airport, or near a manned aircraft heard on ADS-B at the same time (needs ADS-B running as the second mode). Each drone and reason once per 10 minutes.	120 m üzerindeki dronlar, bir havalimanının 5 km yakınındaki ya da aynı anda ADS-B'de duyulan insanlı bir uçağın yakınındaki dronlar (ikinci mod olarak ADS-B'nin çalışması gerekir). Her drone ve nedeni 10 dakikada bir kez.
+No pulse pairs yet. Tune to the reply frequency of a DME beacon near an airport or on an airway; a beacon usually needs a line of sight, and the channel table in the Known frequencies list helps.	Henüz darbe çifti yok. Bir havalimanı yakınındaki ya da bir hava yolundaki bir DME işaretçisinin yanıt frekansına ayarlayın; işaretçi genellikle doğrudan görüş hattı ister, Bilinen frekanslar listesindeki kanal tablosu yardımcı olur.
+TACAN radial	TACAN radyali
+Voice codec loaded	Ses kodeği yüklendi
+AMBE+2 plug-in. Encrypted calls are shown as ENC and not decoded.	AMBE+2 eklentisi. Şifreli çağrılar ENC olarak gösterilir ve çözülmez.
+AMBE+2 through the mbelib you installed. Encrypted calls are not decoded.	Kurduğunuz mbelib üzerinden AMBE+2. Şifreli çağrılar çözülmez.
+Voice codec missing	Ses kodeği eksik
+DMR uses AMBE+2. Install the plug-in from the help. Calls are still found and logged.	DMR AMBE+2 kullanır. Eklentiyi yardımdan kurun. Çağrılar yine de bulunur ve kaydedilir.
+Trunked system	Trunk sistemi
+Adjacent site	Komşu site
+rest channel	dinlenme kanalı
+group	grup
+Hytera XPT	Hytera XPT
+Field positions	Alan konumları
+Inferred from the control blocks. The maker publishes no description.	Kontrol bloklarından çıkarıldı. Üretici bir açıklama yayınlamıyor.
+free LCN	boş LCN
+Talkgroup activity	Konuşma grubu etkinliği
+Show on map##wlmap	Haritada göster##wlmap
+Call list	Çağrı listesi
+last	son
+continues	devam ediyor
+no data in this frame	bu çerçevede veri yok
+data in this frame	bu çerçevede veri
+finishes here	burada biter
+reserved	ayrılmış
+none in this mode	bu modda yok
+slow data	yavaş veri
+Find DRM	DRM bul
+Looks a few seconds at each short wave band for channels shaped like DRM and lists them. A radio that captures at least 500 kHz is needed. The shape is a guess until it decodes.	Her kısa dalga bandında birkaç saniye DRM biçimli kanallara bakar ve listeler. En az 500 kHz yakalayan bir radyo gerekir. Biçim, çözülene kadar bir tahmindir.
+Stop finding##drm	Aramayı durdur##drm
+Stopped.	Durduruldu.
+Stopped: you tuned by hand.	Durduruldu: elle ayarladınız.
+Stopped: the receiver was stopped.	Durduruldu: alıcı durduruldu.
+No DRM-shaped channel found right now.	Şu an DRM biçimli kanal bulunamadı.
+Done.	Tamam.
+Looking at %.3f MHz (%d of %d).	%.3f MHz bakılıyor (%d / %d).
+Decode	Çöz
+scheduled now: %s	şu an programda: %s
+Schedule updated.	Program güncellendi.
+Broadcast schedule (drm.org)	Yayın programı (drm.org)
+Update from drm.org	drm.org'dan güncelle
+Get the schedule from drm.org	Programı drm.org'dan al
+Downloads the current DRM broadcast schedule from the DRM Association's web site (one page, about 300 KB). A copy is kept for offline use. Nothing else is sent.	Geçerli DRM yayın programını DRM Derneği'nin web sitesinden indirir (bir sayfa, yaklaşık 300 KB). Bir kopya çevrimdışı kullanım için saklanır. Başka hiçbir şey gönderilmez.
+No schedule yet: get it from drm.org (needs the internet once).	Henüz program yok: drm.org'dan alın (bir kez internet gerekir).
+Season %s (%s to %s), updated %s; this copy fetched %s. All times UTC.	Sezon %s (%s - %s), güncelleme %s; bu kopya %s tarihinde alındı. Tüm saatler UTC.
+On air now	Şu an yayında
+Only the broadcasts scheduled for this minute (and the ones whose days are not known). Off: the whole schedule, the next start first.	Yalnızca bu dakikada programlanmış yayınlar (ve günleri bilinmeyenler). Kapalı: tüm program, önce bir sonraki başlangıç.
+All regions	Tüm bölgeler
+Nothing scheduled on air right now in this region. Untick On air now for the whole list.	Bu bölgede şu an yayında programlanmış bir şey yok. Tüm liste için Şu an yayında seçeneğini kaldırın.
+No entries.	Kayıt yok.
+Language / target	Dil / hedef
+Tune to %.0f kHz and decode. %s	%.0f kHz'e ayarla ve çöz. %s
+on air now	şu an yayında
+maybe now (days not fixed)	belki şimdi (günler sabit değil)
+times not listed	saatler listelenmemiş
+Other frequencies this station announces: the same multiplex, or the same programme on AM, FM or DAB. Click to tune. Greyed: not on the air now by its own schedule.	Bu istasyonun duyurduğu diğer frekanslar: aynı multipleks ya da AM, FM veya DAB'de aynı program. Ayarlamak için tıklayın. Soluk: kendi programına göre şu an yayında değil.
+same multiplex	aynı multipleks
+alternative programme	alternatif program
+Stations heard	Duyulan istasyonlar
+Programme	Program
+Frequencies, kHz	Frekanslar, kHz
+Channel filter	Kanal filtresi
+Keeps only the DRM channel width and drops the AM stations beside it. 10 kHz: most DRM30 broadcasts. The box in the spectrum follows this choice (off: the occupancy found in the signal). The receiver still detects the occupancy itself. Changing it restarts the search.	Yalnızca DRM kanal genişliğini tutar ve yanındaki AM istasyonlarını atar. 10 kHz: DRM30 yayınlarının çoğu. Spektrumdaki kutu bu seçimi izler (kapalı: sinyalde bulunan doluluk). Alıcı dolulluğu yine kendisi algılar. Değiştirmek aramayı yeniden başlatır.
+DOCSIS	DOCSIS
+upstream	yukarı akış
+downstream	aşağı akış
+ITU-T J.83 annex B: North American cable, 64-QAM or 256-QAM with its own error correction.	ITU-T J.83 ek B: Kuzey Amerika kablosu, kendi hata düzeltmesiyle 64-QAM veya 256-QAM.
+Looking for the announcement channel. It can take a few seconds once the carrier is locked.	Duyuru kanalı aranıyor. Taşıyıcı kilitlendikten sonra birkaç saniye sürebilir.
+Announcement channel from	Duyuru kanalı kaynağı
+Times the stream changed	Akışın değiştiği zamanlar
+Network information	Ağ bilgisi
+Service information	Hizmet bilgisi
+complete, checksum wrong	tam, sağlama toplamı yanlış
+complete	tam
+Could not write	Yazılamadı
+The file is no longer held by the receiver	Dosya artık alıcı tarafından tutulmuyor
+no file yet	henüz dosya yok
+Files	Dosyalar
+Announcement channel	Duyuru kanalı
+no session yet	henüz oturum yok
+Some sessions use ROUTE. OnAir lists them but does not receive them yet.	Bazı oturumlar ROUTE kullanır. OnAir bunları listeler ama henüz almaz.
+DVB-NIP: internet data sent over a DVB-S2 satellite carrier. Set the carrier in the tuning bar.	DVB-NIP: DVB-S2 uydu taşıyıcısı üzerinden gönderilen internet verisi. Taşıyıcıyı ayar çubuğunda belirleyin.
+no services yet	henüz hizmet yok
+symbol rate	sembol hızı
+GSE frames	GSE çerçeveleri
+IP packets	IP paketleri
+UDP datagrams	UDP datagramları
+Announcement	Duyuru
+Auto measures the width of the carrier in the spectrum. Set it by hand for weak or narrow carriers.	Otomatik, taşıyıcının spektrumdaki genişliğini ölçer. Zayıf ya da dar taşıyıcılar için elle ayarlayın.
+Feed hunter: try every narrow carrier	Besleme avcısı: her dar taşıyıcıyı dene
+Contribution feeds: carriers up to 12 Msym/s, tried one by one for 20 seconds. Carriers that appear after the first 30 seconds are marked new. A carrier that never locks may be another standard or not TV at all.	Katkı beslemeleri: 12 Msym/s'ye kadar taşıyıcılar, 20 saniye boyunca tek tek denenir. İlk 30 saniyeden sonra görünen taşıyıcılar yeni olarak işaretlenir. Hiç kilitlenmeyen bir taşıyıcı başka bir standart olabilir ya da hiç TV olmayabilir.
+No narrow carrier found yet.	Henüz dar taşıyıcı bulunamadı.
+trying	deneniyor
+Try the rest again	Kalanları yeniden dene
+ISS HamTV preset	ISS HamTV ön ayarı
+ISS HamTV: 2395 MHz, DVB-S, 2.0 Msym/s, FEC 1/2. Needs an S-band antenna and pass tracking; check ARISS for whether it is on.	ISS HamTV: 2395 MHz, DVB-S, 2.0 Msym/s, FEC 1/2. S bant anten ve geçiş takibi gerekir; yayında olup olmadığını ARISS'ten kontrol edin.
+TPS decoded	TPS çözüldü
+OFDM found	OFDM bulundu
+Searching	Aranıyor
+Codewords ok/bad	Kod sözcükleri doğru/hatalı
+SNR from the continual pilots (dB)	Sürekli pilotlardan SNR (dB)
+Start the receiver with DVB-SH selected.	Alıcıyı DVB-SH seçili olarak başlatın.
+channel width	kanal genişliği
+waveform	dalga biçimi
+TDM (SH-B)	TDM (SH-B)
+TDM	TDM
+code rate	kod oranı
+time interleaver	zaman karıştırıcı
+low latency	düşük gecikme
+signalled; the low latency bursts (annex B) are not separated	sinyallenir; düşük gecikmeli patlamalar (ek B) ayrılmaz
+OFDM	OFDM
+cell id	hücre kimliği
+TPS frames	TPS çerçeveleri
+codewords	kod sözcükleri
+input rate	giriş hızı
+too low for DVB-SH	DVB-SH için çok düşük
+Automatic tries 5, 8, 7, 6 and 1.7 MHz until OFDM symbols are found.	Otomatik, OFDM sembolleri bulunana kadar 5, 8, 7, 6 ve 1,7 MHz'i dener.
+OFDM and TDM	OFDM ve TDM
+OFDM (SH-A)	OFDM (SH-A)
+Automatic tries each channel width as OFDM and then as TDM (the satellite form, whose symbol rate is found from the table of the standard).	Otomatik, her kanal genişliğini önce OFDM, sonra TDM olarak dener (uydu biçimi; sembol hızı standardın tablosundan bulunur).
+TDM scrambling code	TDM karıştırma kodu
+The physical layer scrambling sequence number n of the TDM waveform; 0 is the default of a single-beam system.	TDM dalga biçiminin fiziksel katman karıştırma dizisi numarası n; 0, tek huzmeli sistemin varsayılanıdır.
+Low-priority stream	Düşük öncelikli akış
+Hierarchical 16-QAM carries two streams: the robust high-priority one (default) and the low-priority one.	Hiyerarşik 16-QAM iki akış taşır: dayanıklı yüksek öncelikli olan (varsayılan) ve düşük öncelikli olan.
+This satellite is below your horizon.	Bu uydu ufuğunuzun altında.
+Point the antenna %s (%.0f deg), %.1f deg up.	Anteni %s (%.0f derece) yönüne çevirin, %.1f derece yukarı kaldırın.
+Chosen from your position as the highest satellite.	Konumunuzdan en yüksek uydu olarak seçildi.
+Undo##easesat	Geri al##easesat
+Auto band	Otomatik bant
+Listens 30 s on each band used in your region, settles where devices are heard and keeps sampling the others. One radio can still miss a device that sends rarely. Tuning by hand turns it off.	Bölgenizde kullanılan her bantta 30 sn dinler, cihazların duyulduğu yerde kalır ve diğerlerini örneklemeye devam eder. Tek bir radyo seyrek yayın yapan bir cihazı yine de kaçırabilir. Elle ayarlamak bunu kapatır.
+Starts when the receiver runs.	Alıcı çalıştığında başlar.
+Auto band off: you tuned by hand.	Otomatik bant kapalı: elle ayarladınız.
+On %.2f MHz, where decodes arrive.	%.2f MHz'de, çözümlerin geldiği yer.
+Looking for devices, now on %.2f MHz.	Cihazlar aranıyor, şu an %.2f MHz'de.
+Repeaters near me	Yakınımdaki tekrarlayıcılar
+Lists the repeaters closest to your position from a list you import. Clicking one tunes to it.	İçe aktardığınız bir listeden konumunuza en yakın tekrarlayıcıları listeler. Birine tıklamak onu ayarlar.
+Import list...	Listeyi içe aktar...
+Download from Open Repeater	Open Repeater'dan indir
+Downloads the repeaters within 300 km of your position from openrepeater.org (CC0 data) with your own API key (free account, 30 requests a day), and keeps a copy on this computer. Needs your position (View > Map) and the key below.	Konumunuzun 300 km çevresindeki tekrarlayıcıları, kendi API anahtarınızla (ücretsiz hesap, günde 30 istek) openrepeater.org'dan (CC0 verisi) indirir ve bir kopyasını bu bilgisayarda tutar. Konumunuz (Görünüm > Harita) ve aşağıdaki anahtar gerekir.
+Open Repeater API key	Open Repeater API anahtarı
+Repeater data: Open Repeater (openrepeater.org), CC0. Your key and the list stay on this computer; nothing is bundled.	Tekrarlayıcı verisi: Open Repeater (openrepeater.org), CC0. Anahtarınız ve liste bu bilgisayarda kalır; hiçbiri pakete eklenmez.
+OnAir ships no repeater list. Download one from Open Repeater with your own free API key, or export a CSV from a repeater directory you use (columns for the output frequency and the position) and import it here. It stays on this computer.	OnAir bir tekrarlayıcı listesiyle gelmez. Kendi ücretsiz API anahtarınızla Open Repeater'dan indirin ya da kullandığınız bir tekrarlayıcı dizininden CSV dışa aktarıp (çıkış frekansı ve konum sütunları) buraya içe aktarın. Bu bilgisayarda kalır.
+Set your position (View > Map) to see the ones near you.	Yakınınızdakileri görmek için konumunuzu ayarlayın (Görünüm > Harita).
+None within 300 km in this list.	Bu listede 300 km içinde yok.
+Call	Çağrı
+Transponders this network announces	Bu ağın duyurduğu transponderler
+Pol	Kutup
+Mod	Mod
+this one	bu
+Align	Hizala
+Align the dish	Anteni hizala
+no signal yet	henüz sinyal yok
+Peak %.1f dB	Tepe %.1f dB
+Sound tone	Ses tonu
+Rises with the level, so you can aim without looking at the screen. Off until ticked.	Seviyeyle yükselir, böylece ekrana bakmadan hizalayabilirsiniz. İşaretlenene kadar kapalı.
+Move the dish in small steps and let the bar settle after each one.	Anteni küçük adımlarla hareket ettirin ve her adımdan sonra çubuğun oturmasını bekleyin.
+The voice codec for this mode is not installed. Calls and data still decode, the sound stays off.	Bu mod için ses kodeği kurulu değil. Çağrılar ve veriler yine çözülür, ses kapalı kalır.
+Hide##codecnote	Gizle##codecnote
+Needs a user test	Kullanıcı testi gerekiyor
+Written from the public Eurobalise specification (UNISIG SUBSET-036) only; no real recording was available. EBICab 700 and 900 telegram formats are not public and are not decoded: such bursts are listed with their length.	Yalnızca herkese açık Eurobalise belirtimine (UNISIG SUBSET-036) göre yazıldı; gerçek bir kayıt yoktu. EBICab 700 ve 900 telegram biçimleri açık değildir ve çözülmez: bu tür patlamalar uzunluklarıyla listelenir.
+Radio: HackRF or another receiver that reaches 4.2 MHz at 4 Msps or more, antenna: a small loop near the track-side antenna.	Radyo: HackRF ya da 4 Msps veya daha fazlasında 4,2 MHz'e ulaşan başka bir alıcı; anten: ray kenarındaki antenin yakınında küçük bir halka.
+The up-link is a magnetic field around 4.234 MHz (FSK 3.951 / 4.516 MHz, 564.48 kbit/s). It exists only while a train's 27.095 MHz tele-powering field is over the balise. The radio is tuned 1 MHz higher so the signal stays clear of the DC spike.	Yukarı bağlantı, yaklaşık 4,234 MHz'de bir manyetik alandır (FSK 3,951 / 4,516 MHz, 564,48 kbit/s). Yalnızca bir trenin 27,095 MHz uzaktan besleme alanı balizin üzerindeyken vardır. Sinyal DC tepesinden uzak kalsın diye radyo 1 MHz yukarıya ayarlanır.
+Copies	Kopyalar
+no telegrams yet	henüz telegram yok
+Balise in group	Gruptaki balizler
+Group size	Grup boyutu
+no balises yet	henüz balize yok
+First bits (hex) and hint	İlk bitler (hex) ve ipucu
+no other bursts	başka patlama yok
+Balise	Balize
+telegrams	telegramlar
+without a telegram	telegramsız
+data rate	veri hızı
+Telegram	Telegram
+The speakers could not be opened.	Hoparlörler açılamadı.
+The radio's sound output could not be opened.	Radyonun ses çıkışı açılamadı.
+Transmit time-out: the radio waits until the EchoLink station stops.	Yayın zaman aşımı: radyo, EchoLink istasyonu duruncaya kadar bekler.
+password	parola
+saved (type to change)	kaydedildi (değiştirmek için yazın)
+Repeaters	Tekrarlayıcılar
+Conferences	Konferanslar
+Search callsign, place or node	Çağrı işareti, yer ya da düğüm ara
+Refresh list	Listeyi yenile
+Description	Açıklama
+Node	Düğüm
+Add to the conference	Konferansa ekle
+Connect to	Bağlan:
+That station is not in the list any more: refresh it.	Bu istasyon artık listede değil: yenileyin.
+Disconnect everyone	Herkesin bağlantısını kes
+Disconnect	Bağlantıyı kes
+Hosting a conference: %s connected	Konferans barındırılıyor: %s bağlı
+Packets in / lost	Gelen paketler / kayıp
+calling	aranıyor
+RECEIVING	ALINIYOR
+quiet	sessiz
+not transmitting	yayın yapılmıyor
+Hold to talk	Konuşmak için basılı tutun
+Talk (latched)	Konuş (kilitli)
+VOX	VOX
+Station info	İstasyon bilgisi
+Type a message and press Enter	Bir ileti yazın ve Enter'a basın
+Packets in %llu, out %llu, lost %llu	Gelen %llu, giden %llu, kayıp %llu paket
+Directory servers	Dizin sunucuları
+UDP port (audio; control is the next one)	UDP bağlantı noktası (ses; denetim bir sonraki)
+Accept calls from other stations	Diğer istasyonlardan çağrıları kabul et
+Host a conference (everyone who connects hears everyone)	Konferans barındır (bağlanan herkes herkesi duyar)
+Stations at most	En fazla istasyon
+Use the conference's own callsign (*NAME*), registered for it at echolink.org.	Konferansın kendi çağrı işaretini (*NAME*), echolink.org'da kaydedilmiş olarak kullanın.
+Proxy (relay)	Vekil (aktarıcı)
+For a computer whose UDP ports cannot be reached: everything goes through one TCP connection to an EchoLink proxy.	UDP bağlantı noktalarına ulaşılamayan bir bilgisayar için: her şey tek bir TCP bağlantısıyla bir EchoLink vekiline gider.
+Proxy host	Vekil sunucusu
+empty = no proxy	boş = vekil yok
+Proxy port	Vekil bağlantı noktası
+empty = public proxy	boş = herkese açık vekil
+Proxy password	Vekil parolası
+Takes effect at the next log-in (Log out, then Log in).	Bir sonraki girişte geçerli olur (Çıkış yapıp sonra Giriş yapın).
+VOX threshold (dBFS)	VOX eşiği (dBFS)
+VOX hold (ms)	VOX tutma (ms)
+Find sound devices	Ses aygıtlarını bul
+Speakers	Hoparlörler
+IP address	IP adresi
+Connect to this address	Bu adrese bağlan
+Not an IPv4 address, or already connected.	IPv4 adresi değil ya da zaten bağlı.
+Link to RF channel	RF kanalına bağlantı
+Linking EchoLink to a radio	EchoLink'i bir radyoya bağlama
+I understand, turn the link on	Anladım, bağlantıyı aç
+Radio audio in (its speaker)	Radyo ses girişi (hoparlörü)
+Radio audio out (its microphone)	Radyo ses çıkışı (mikrofonu)
+Squelch (dBFS)	Susturma (dBFS)
+The radio's own VOX	Radyonun kendi VOX'u
+Hamlib (CAT, RTS or DTR)	Hamlib (CAT, RTS veya DTR)
+Keying	Anahtarlama
+Hamlib model	Hamlib modeli
+Port or host:port	Bağlantı noktası ya da sunucu:bağlantı noktası
+CAT command	CAT komutu
+RTS line	RTS hattı
+DTR line	DTR hattı
+PTT by	PTT yöntemi
+Tail (ms)	Kuyruk (ms)
+Transmit time-out (s, 0 = none)	Yayın zaman aşımı (sn, 0 = yok)
+EchoLink	EchoLink
+Log in and list stations	Giriş yap ve istasyonları listele
+Log out	Çıkış yap
+working...	çalışıyor...
+Account	Hesap
+Connection	Bağlantı
+RF link	RF bağlantısı
+Proxy:	Vekil:
+UDP ports 5198 and 5199 must reach this computer (forward them on the router) for stations to hear you, or use a proxy (Advanced).	İstasyonların sizi duyabilmesi için UDP bağlantı noktaları 5198 ve 5199 bu bilgisayara ulaşmalı (yönlendiricide iletin) ya da bir vekil kullanın (Gelişmiş).
+connecting...	bağlanılıyor...
+Payload (hex)	Yük (hex)
+Observation only: this radio never transmits WiFi, never deauthenticates and never captures passwords.	Yalnızca gözlem: bu radyo asla WiFi yayınlamaz, kimlik doğrulamasını kaldırmaz ve parolaları yakalamaz.
+networks	ağlar
+clients	istemciler
+Clients	İstemciler
+Asked for	İstenen
+no networks yet	henüz ağ yok
+Show the strongest five	En güçlü beşi göster
+Networks per channel (bar) and the strongest signal seen on it (dBm). Few networks on a channel = a good one to use; channels 1, 6 and 11 do not overlap.	Kanal başına ağlar (çubuk) ve üzerinde görülen en güçlü sinyal (dBm). Bir kanalda az ağ = kullanmak için iyi bir kanal; 1, 6 ve 11 kanalları çakışmaz.
+Data (hex)	Veri (hex)
+Frame (hex)	Çerçeve (hex)
+Every parameter of the selected radio. Changes apply with Listen (or Apply while listening).	Seçili radyonun her parametresi. Değişiklikler Dinle ile uygulanır (ya da dinlerken Uygula ile).
+Baud (serial)	Baud hızı (seri)
+Channel (0-125)	Kanal (0-125)
+Data rate	Veri hızı
+Address width (3-5)	Adres genişliği (3-5)
+Address (hex, first byte first)	Adres (hex, önce ilk bayt)
+Auto acknowledge	Otomatik onay
+Retry delay (x250 us, 0-15)	Yeniden deneme gecikmesi (x250 us, 0-15)
+Retries (0-15)	Yeniden deneme sayısı (0-15)
+Payload length (0 = dynamic, 1-32)	Yük uzunluğu (0 = dinamik, 1-32)
