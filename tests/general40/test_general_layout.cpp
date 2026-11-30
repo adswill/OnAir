@@ -117,6 +117,14 @@ static void testDrag() {
     CHECK(wheelTuneHz(7.1e6, 3, 0) == 7.1e6, "wheel with no step");
 }
 
+static void testRit() {
+    CHECK(offsetText(0) == "", "no offset, no text");
+    CHECK(offsetText(120) == "+120 Hz", "+120: %s", offsetText(120).c_str());
+    CHECK(offsetText(-1500) == "-1.5 kHz", "-1500: %s", offsetText(-1500).c_str());
+    CHECK(offsetText(-120) == "-120 Hz", "-120: %s", offsetText(-120).c_str());
+    CHECK(offsetText(1000) == "+1.0 kHz", "1000 is kHz: %s", offsetText(1000).c_str());
+}
+
 static void testDigits() {
     using namespace fdigits;
     CHECK(placeOf(kDigits - 1) == 1 && placeOf(kDigits - 4) == 1000 && placeOf(0) == 1000000000000LL, "places");
@@ -228,6 +236,7 @@ int main() {
     testHit();
     testDrag();
     testDigits();
+    testRit();
     testAuto();
     testZoom();
     std::printf("general_layout: %d checks, %d failed\n", checks, fails);
