@@ -3,6 +3,7 @@
 #include <cmath>
 #include <cstdio>
 
+#include "../../core/src/gnss/nequickg/nequickg_ccir.h"
 #include "../../core/src/gnss/nequickg/nequickg_geometry.h"
 
 using namespace nequickg;
@@ -56,6 +57,13 @@ int main() {
   const position_t wrapped = make_position(0.0, 350.0);
   check(std::fabs(modip_get_degree(&wrapped) - kRefModip[19][18]) < 0.05,
         "MODIP at lon 350 wraps to the column of lon -10");
+
+  // CCIR tables: month 1 -> ccir11, month 12 -> ccir22; out-of-range months return null.
+  check(ccir_get_f2(0) == nullptr && ccir_get_f2(13) == nullptr, "CCIR foF2 table rejects months outside 1..12");
+  check(ccir_get_fm3(0) == nullptr && ccir_get_fm3(13) == nullptr, "CCIR Fm3 table rejects months outside 1..12");
+  check(std::fabs((*ccir_get_f2(1))[0][0][0] - 5.2396593) < 1e-9, "CCIR foF2 January (ccir11) first coefficient");
+  check(std::fabs((*ccir_get_f2(12))[0][0][0] - 5.8184547) < 1e-9, "CCIR foF2 December (ccir22) first coefficient");
+  check(std::fabs((*ccir_get_fm3(11))[0][0][0] - 3.0515985) < 1e-9, "CCIR Fm3 November (ccir21) first coefficient");
 
   std::printf("%s (%d failed)\n", g_fail == 0 ? "PASS" : "FAILED", g_fail);
   return g_fail == 0 ? 0 : 1;
