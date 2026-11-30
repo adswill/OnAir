@@ -229,6 +229,9 @@ void decScmPlus(Bits& B, Out& out);
 // 4.9 (ism_dec_davis.cpp)
 void decDavis(Bits& B, Out& out);
 
+// 4.9 (ism_dec_somfy.cpp)
+void decSomfyRts(Bits& B, Out& out);
+
 } // namespace ism_detail
 using namespace ism_detail;
 
