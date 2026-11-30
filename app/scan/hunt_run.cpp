@@ -9,6 +9,7 @@
 #include "dect2/scan/spur_db.h"
 #include "dect2/sweep/sweep.h"
 #include "hunt_vm.h"
+#include "alerts_ui.h"
 #include "../general/general_panels.h"
 #include "../ui/ui_common.h"
 #include "imgui.h"
@@ -167,7 +168,9 @@ void tick(App& a) {
             if (a.engine.running()) a.engine.retune(a.tune); else startReceiver(a);
             a.engine.primeIq(prerollForDecoder(S.ho.takePreroll(), lk.rateHz, lk.offHz, a.tune.sampleRate));
             S.parkedAt = now; S.held = S.skip = false;
+            const bool firstHere = S.book.find(lk.freqHz) == nullptr;
             S.book.seen(lk.freqHz, lk.mode, lk.proof, now);
+            alertsOnProvenHit(a, lk.freqHz, lk.mode, firstHere);
         }
         return;
     }
