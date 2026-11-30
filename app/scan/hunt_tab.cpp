@@ -13,6 +13,7 @@
 #include "../ui/ui_common.h"
 #include "../ui/view_switch.h"
 #include "dect2/fastscan/hunt_ui.h"
+#include "dect2/scan/pseudo_spectrum.h"
 #include "dect2/scan/radio_pool.h"
 #include "imgui.h"
 #include <GLFW/glfw3.h>
@@ -182,13 +183,18 @@ void spectrum(App& a, const huntrun::HuntView& v, const huntvm::CatchCard& cc, I
             dl->AddText(ImVec2(X(f) - ImGui::CalcTextSize(t).x * 0.5f, axisY + kit::px(4)), col(k.textDim), t);
         }
         // the sweep of this range: the latest power of every point, and the sweep head as a line
+        // every range is scaled the same way: dB above its own floor on one shared scale, with one threshold line across all of them
         const dect2::scan::SpectrumTrace* tr = nullptr;
         for (size_t j = 0; j < v.ranges.size() && j < v.traces.size(); j++)
             if (v.ranges[j].loHz == r.loHz && v.ranges[j].hiHz == r.hiHz) { tr = v.traces[j].get(); break; }
+        double hoverDb = std::nan("");
         if (tr) {
             const dect2::scan::TraceSnapshot sn = tr->snapshot();
+            const dect2::scan::PseudoScale scale;
             const float yTop = topY + kit::px(40), yBot = axisY - kit::px(2);
-            const double dbSpan = std::max(1.0, sn.topDb - sn.floorDb);
+            const float yThr = yBot - (yBot - yTop) * (float)dect2::scan::pseudoThresholdFraction(scale);
+            for (float x = x0 + kit::px(2); x < x0 + w; x += kit::px(8)) dl->AddLine(ImVec2(x, yThr), ImVec2(std::min(x + kit::px(4), x0 + w), yThr), col(k.warn, 0.7f));
+            if (hov && mouse.x >= x0 && mouse.x <= x0 + w) hoverDb = dect2::scan::pseudoLevelAt(sn, r.loHz + (mouse.x - x0) / w * span);
             std::vector<ImVec2> line;
             for (size_t j = 0; j <= sn.db.size(); j++) {
                 if (j == sn.db.size() || std::isnan(sn.db[j])) {
@@ -196,7 +202,7 @@ void spectrum(App& a, const huntrun::HuntView& v, const huntvm::CatchCard& cc, I
                     line.clear();
                     continue;
                 }
-                const float py = yBot - (yBot - yTop) * (float)std::min(1.0, std::max(0.0, (sn.db[j] - sn.floorDb) / dbSpan));
+                const float py = yBot - (yBot - yTop) * (float)dect2::scan::pseudoFraction(sn.db[j], sn.floorDb, scale);
                 line.push_back(ImVec2(X(sn.pointHz(j)), py));
             }
             if (v.active && sn.headHz >= r.loHz && sn.headHz <= r.hiHz) dl->AddLine(ImVec2(X(sn.headHz), topY), ImVec2(X(sn.headHz), axisY), col(k.accent, 0.8f), kit::px(1.5f));
@@ -230,7 +236,8 @@ void spectrum(App& a, const huntrun::HuntView& v, const huntvm::CatchCard& cc, I
             }
         }
         if (hov && mouse.x >= x0 && mouse.x <= x0 + w) {
-            ImGui::SetTooltip("%.4f MHz", (r.loHz + (mouse.x - x0) / w * span) / 1e6);
+            if (std::isnan(hoverDb)) ImGui::SetTooltip("%.4f MHz", (r.loHz + (mouse.x - x0) / w * span) / 1e6);
+            else ImGui::SetTooltip("%.4f MHz  %+.0f dB", (r.loHz + (mouse.x - x0) / w * span) / 1e6, hoverDb);
         }
         x0 += w;
         if (i + 1 < (int)rg.size()) {   // the dashed break between two ranges
