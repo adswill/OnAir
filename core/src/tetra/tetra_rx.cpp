@@ -896,6 +896,7 @@ struct TetraReceiver::Impl {
     uint64_t total = 0;
     double levelAcc = 0; uint64_t levelN = 0;
     double lastPubSec = -1;
+    int lastCallKind = 0, lastCallId = -1;   // the last D-RELEASE / D-ALERT / D-CALL-PROCEEDING logged (repeats of it are not logged again)
     // worker
     std::thread th;
     std::condition_variable cv;
@@ -1138,6 +1139,15 @@ struct TetraReceiver::Impl {
         }
         const bool encBefore = t->encryption();
         for (const auto& m : d.macs) {
+            for (const auto& e : m.calls) {   // call set-up phase and release in the log; the cause of a release is named (table 14.55)
+                if (e.kind != 3 && e.kind != 5 && e.kind != 6) continue;
+                if (e.kind == lastCallKind && e.callId == lastCallId) continue;
+                lastCallKind = e.kind; lastCallId = e.callId;
+                char cb[220];
+                if (e.kind == 3) snprintf(cb, sizeof cb, "%s: call %d released, cause: %s", freqText(freq).c_str(), e.callId, tetra::disconnectCauseText(e.cause).c_str());
+                else snprintf(cb, sizeof cb, "%s: call %d %s", freqText(freq).c_str(), e.callId, e.kind == 5 ? "alerting" : "call proceeding");
+                event(cb, sec);
+            }
             for (const auto& c : m.cmce) {          // clear SDS and status: the message list, the positions on the map
                 tetra::SdsMsg sm;
                 const bool ok = c.bits.size() >= 5 && (tetra::parseSdsData(c.bits, sm) || tetra::parseStatus(c.bits, sm));

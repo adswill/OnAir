@@ -111,7 +111,7 @@ pub struct Nwrk {
 }
 
 /// The call set-up facts of one clear CMCE PDU (ETSI EN 300 392-2 clause 14): kind 1 D-SETUP, 2 D-CONNECT, 3 D-DISCONNECT / D-RELEASE,
-/// 4 D-TX-GRANTED / D-TX-CONTINUE / D-TX-CEASED (the call goes on: a new talk spurt, or the end of one); the call
+/// 5 D-ALERT, 6 D-CALL-PROCEEDING (both: the call goes on, set-up phase), 4 D-TX-GRANTED / D-TX-CONTINUE / D-TX-CEASED (the call goes on: a new talk spurt, or the end of one); the call
 /// identifier; `enc` the end-to-end encryption flag of the basic service information (0 clear, 1 encrypted, -1 not stated); `slots` the
 /// "timeslot assigned" bit map (MSB = timeslot 1) and `carrier` the carrier number of the channel allocation of the same MAC-RESOURCE, -1 when it has none.
 #[repr(C)]
@@ -125,6 +125,8 @@ pub struct CallInfo {
     /// Group address (GSSI) and subscriber (ISSI), -1 unknown. Only ever set when `enc` is 0 (end-to-end encryption flag clear): kept local, never logged or sent.
     pub gssi: i32,
     pub issi: i32,
+    /// D-RELEASE disconnect cause (table 14.55, 0..31); -1 when the PDU carries none
+    pub cause: i32,
 }
 
 /// Call events kept per block.

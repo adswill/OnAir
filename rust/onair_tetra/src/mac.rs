@@ -121,6 +121,7 @@ fn parse_cmce(r: &mut Reader, slots: i32, carrier: i32, addr: i32, out: &mut Out
         return;
     }
     let (mut gssi, mut issi) = (-1i32, -1i32);
+    let mut cause = -1i32;
     let (kind, id, enc) = match ty {
         7 => {
             // D-SETUP: call id 14, call time-out 4, hook method 1, simplex/duplex 1, basic service information 8 (circuit mode type 3, encryption flag 1, ...)
@@ -197,12 +198,31 @@ fn parse_cmce(r: &mut Reader, slots: i32, carrier: i32, addr: i32, out: &mut Out
             }
             (2, id, enc)
         }
-        4 | 6 => {
+        4 => {
+            // D-DISCONNECT (table 14.7.1.6): call id 14 and the disconnect cause; only the call id is kept
             let id = r.get(14);
             if !r.ok {
                 return;
             }
             (3, id, -1)
+        }
+        6 => {
+            // D-RELEASE (table 14.12): call id 14, disconnect cause 5 (table 14.55), then the optional notification and facility
+            let id = r.get(14);
+            let c = r.get(5);
+            if !r.ok {
+                return;
+            }
+            cause = c as i32;
+            (3, id, -1)
+        }
+        0 | 1 => {
+            // D-ALERT (table 14.4) and D-CALL-PROCEEDING (table 14.5): call id 14, then the set-up phase elements; only the call id is kept
+            let id = r.get(14);
+            if !r.ok {
+                return;
+            }
+            (if ty == 0 { 5 } else { 6 }, id, -1)
         }
         9 | 10 => {
             // D-TX-CEASED, D-TX-CONTINUE: the call goes on; only the call id
@@ -248,8 +268,45 @@ fn parse_cmce(r: &mut Reader, slots: i32, carrier: i32, addr: i32, out: &mut Out
     };
     let k = out.blk.n_call as usize;
     if k < MAX_CALLS {
-        out.blk.call[k] = CallInfo { kind, call_id: id as i32, enc, slots, carrier, gssi, issi };
+        out.blk.call[k] = CallInfo { kind, call_id: id as i32, enc, slots, carrier, gssi, issi, cause };
         out.blk.n_call += 1;
+    }
+}
+
+/// Names of the disconnect causes of table 14.55 (clause 14.8.18), by 5-bit value; 24 to 31 are reserved.
+const DISCONNECT_CAUSES: [&str; 24] = [
+    "Cause not defined or unknown",
+    "User requested disconnection",
+    "Called party busy",
+    "Called party not reachable",
+    "Called party does not support encryption",
+    "Congestion in infrastructure",
+    "Not allowed traffic case",
+    "Incompatible traffic case",
+    "Requested service not available",
+    "Pre-emptive use of resource",
+    "Invalid call identifier",
+    "Call rejected by the called party",
+    "No idle CC entity",
+    "Expiry of timer",
+    "SwMI requested disconnection",
+    "Acknowledged service not completed",
+    "Unknown TETRA identity",
+    "SS-specific disconnection",
+    "Unknown external subscriber identity",
+    "Call restoration of the other user failed",
+    "Called party requires encryption",
+    "Concurrent set-up not supported",
+    "Called party is under the same DM-GATE of the calling party",
+    "Non-call owner requested disconnection",
+];
+
+/// The name of a disconnect cause (clause 14.8.18, table 14.55); "Reserved" for the reserved values, "Not stated" for -1.
+pub fn disconnect_cause_name(v: i32) -> &'static str {
+    match v {
+        0..=23 => DISCONNECT_CAUSES[v as usize],
+        -1 => "Not stated",
+        _ => "Reserved",
     }
 }
 
