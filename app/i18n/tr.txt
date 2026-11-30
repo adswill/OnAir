@@ -7340,3 +7340,453 @@ P3i proximity	P3i yakınlık
 Alerts once when an aircraft enters the distance and altitude band around the receiver position. Off by default.	Bir uçak alıcı konumunun çevresindeki mesafe ve irtifa bandına girdiğinde bir kez uyarır. Varsayılan olarak kapalı.
 energy on 869.525 MHz, no decodable packet yet	869,525 MHz'de enerji, henüz çözülebilir paket yok
 listening on 869.525 MHz (tune it, at least 400 ksps)	869,525 MHz'de dinleniyor (ayarlayın, en az 400 ksps)
+While no QSO runs, the band follows the schedule (UTC). "auto" picks the band with the most decodes in the last hour and visits every band now and then.	QSO çalışması yokken bant zamanlamayı (UTC) izler. "auto", son bir saatte en çok kod çözümü olan bandı seçer ve arada sırada her bandı ziyaret eder.
+When this is on, the amateur radio contacts you decode (FT8, FT4, WSPR) and the QSOs you log are sent to map.on-air.dev for the public map: the callsigns of both stations, the mode, the band and frequency, the time, and where each station is as the centre of its locator square (4 characters, about 110 x 55 km, unless you choose 6). Your own station is drawn at your locator square, never at an exact location. Logbook notes, signal reports, your QRZ or other account details and your receiver location are not sent. Callsigns are public information, but this is your choice: it needs "Send data to map server" to be on as well, repeats are sent once, and you can turn it off at any time in the Server menu.	Bu açıkken kodunu çözdüğünüz amatör telsiz bağlantıları (FT8, FT4, WSPR) ve kaydettiğiniz QSO'lar halka açık harita için map.on-air.dev adresine gönderilir: her iki istasyonun çağrı işaretleri, mod, bant ve frekans, zaman ve her istasyonun konumu (lokatör karesinin merkezi olarak; 4 karakter, yaklaşık 110 x 55 km, 6 seçmediğiniz sürece). Kendi istasyonunuz, kesin bir konum yerine kendi lokatör karesinizde gösterilir. Günlük notları, sinyal raporları, QRZ veya diğer hesap bilgileriniz ve alıcınızın konumu gönderilmez. Çağrı işaretleri herkese açık bilgilerdir, ancak bu sizin tercihinizdir: "Harita sunucusuna veri gönder" seçeneğinin de açık olmasını gerektirir, tekrarlar bir kez gönderilir ve Sunucu menüsünden istediğiniz zaman kapatabilirsiniz.
+Receive only. PilotAware P3i: 2-FSK 38.4 kbit/s on 869.525 MHz. Positions are what the aircraft broadcast openly. The aircraft type is shown as the raw code (its numbering is not public); no climb rate is sent.	Yalnızca alım. PilotAware P3i: 869.525 MHz üzerinde 2-FSK 38.4 kbit/s. Konumlar, uçakların açıkça yayınladığı konumlardır. Uçak tipi ham kod olarak gösterilir (numaralandırması herkese açık değildir); tırmanma hızı gönderilmez.
+simulated aircraft around the receiver position, four made-up devices	alıcı konumunun çevresindeki simüle edilmiş uçaklar, dört uydurma cihaz
+reports, the last 24 h	raporlar, son 24 saat
+This station has not sent that value.	Bu istasyon bu değeri göndermedi.
+No weather station heard yet. APRS weather stations (the blue-green ones on the map) appear here with their temperature, wind, rain, humidity and pressure.	Henüz hiçbir hava istasyonu duyulmadı. APRS hava istasyonları (haritadaki mavi-yeşil olanlar) burada sıcaklık, rüzgâr, yağış, nem ve basınç bilgileriyle görünür.
+Wind km/h	Rüzgâr km/sa
+Gust	Hamle
+Rain 1 h / 24 h / today mm	Yağış 1 sa / 24 sa / bugün mm
+Humidity %	Nem %
+Pressure hPa	Basınç hPa
+My callsign	Çağrı işaretim
+Messages to this callsign are marked "to you". Without an SSID every SSID of it counts. Empty: the APRS-IS login callsign (Feeds). Switch on the "APRS message to me" automation for a notification.	Bu çağrı işaretine gelen mesajlar "size" olarak işaretlenir. SSID olmadan, çağrı işaretinin her SSID'si sayılır. Boş bırakılırsa APRS-IS giriş çağrı işareti (Beslemeler) kullanılır. Bildirim almak için "Bana APRS mesajı" otomasyonunu açın.
+Bulletins	Bültenler
+No bulletin heard yet. Bulletins (BLN0-9), announcements (BLNA-Z), group bulletins and weather service bulletins (NWS, SKY, CWA, BOM) are listed here.	Henüz hiçbir bülten duyulmadı. Bültenler (BLN0-9), duyurular (BLNA-Z), grup bültenleri ve hava durumu servisi bültenleri (NWS, SKY, CWA, BOM) burada listelenir.
+copies	kopya
+Only mine	Yalnızca benimkiler
+Only the conversations with your callsign.	Yalnızca çağrı işaretinizle olan konuşmalar.
+No APRS message heard yet. Messages between stations appear here as conversations, with their acknowledgements.	Henüz hiçbir APRS mesajı duyulmadı. İstasyonlar arasındaki mesajlar, onaylarıyla birlikte burada konuşmalar olarak görünür.
+new to you	sizin için yeni
+rejected	reddedildi
+no ack heard	onay duyulmadı
+No digipeater heard yet. Frames show them in their path once they repeat a packet.	Henüz hiçbir digipeater duyulmadı. Çerçeveler bir paketi tekrarladıklarında yollarında görünür.
+Digipeater	Digipeater
+Repeats	Tekrarlar
+IGate	IGate
+looping	döngüye giriyor
+silent	sessiz
+Packet on the 11 m / CB band: 27.235 MHz, FM. CB rules differ by country; check yours.	11 m / CB bandında paket: 27.235 MHz, FM. CB kuralları ülkeye göre değişir; sizinkini kontrol edin.
+How many frames (200) and stations (300) are kept before the oldest leave. Larger lists suit a full day of monitoring; they use more memory.	En eskiler ayrılmadan önce kaç çerçeve (200) ve istasyon (300) tutulacağı. Daha büyük listeler bir günlük izleme için uygundur; daha fazla bellek kullanır.
+Emphasis	Vurgu
+Fix bits	Bit düzeltme
+Vote	Oylama
+Several demodulators run side by side. When none of them gets a frame right, their copies are voted bit by bit and the few bits they disagree on are tried until the check fits. More frames at the edge of reception; frames made this way are marked [repaired by vote]. On by default.	Birkaç demodülatör yan yana çalışır. Hiçbiri bir çerçeveyi doğru alamazsa, kopyaları bit bit oylanır ve üzerinde anlaşamadıkları birkaç bit, denetim tutana kadar denenir. Alımın kenarında daha fazla çerçeve; bu yolla yapılan çerçeveler [oylamayla onarıldı] olarak işaretlenir. Varsayılan olarak açıktır.
+FM audio	FM ses
+Radio IQ	Radyo IQ
+Radio IQ: an SDR (or a sound card carrying IQ). FM audio: a sound card on a radio's discriminator (9600 baud too) or speaker output (1200 baud), with the sound card chosen as the radio.	Radyo IQ: bir SDR (veya IQ taşıyan bir ses kartı). FM ses: bir telsizin diskriminatöründe (9600 baud da) veya hoparlör çıkışında (1200 baud) bir ses kartı; ses kartı telsiz olarak seçilir.
+Channel busy %.0f %% of the last 10 minutes by %d stations	Kanal meşgul: son 10 dakikanın %.0f %%'si, %d istasyon tarafından
+Median gap s	Ortanca boşluk sn
+Shortest s	En kısa sn
+Airtime %	Yayın süresi %
+Same text	Aynı metin
+beacons fast	işaretler hızlı
+big share	büyük pay
+same text again and again	aynı metin tekrar tekrar
+Winlink	Winlink
+Channel use	Kanal kullanımı
+Digipeaters	Digipeater'lar
+bundled	dahili
+user-installed	kullanıcı tarafından kurulan
+outdated	eski
+download pack	paketi indir
+Fetching 	İndiriliyor 
+Everything is up to date.	Her şey güncel.
+Updates available.	Güncellemeler mevcut.
+Installed update: 	Kurulu güncelleme: 
+No .tsv, .csv, .txt or .json file in that folder.	Bu klasörde .tsv, .csv, .txt veya .json dosyası yok.
+Cannot read that file (or it is larger than 64 MB).	Bu dosya okunamıyor (veya 64 MB'tan büyük).
+Import into: %s	Şuraya içe aktar: %s
+line 	satır 
+Imported: 	İçe aktarıldı: 
+Dataset	Veri kümesi
+Version	Sürüm
+Status / updated	Durum / güncelleme
+Actions	İşlemler
+Credit	Katkı
+View > Data packs	Görünüm > Veri paketleri
+Folder...	Klasör...
+Really reset	Gerçekten sıfırla
+Back to the bundled data: 	Dahili verilere geri dön: 
+Reset to bundled	Dahili olana sıfırla
+Updates (off by default)	Güncellemeler (varsayılan olarak kapalı)
+OnAir never fetches datasets by itself. With this switched on, the buttons below fetch a small manifest (manifest.json) from the sources you list, and only from them. Each file is checked against the sha256 and size in the manifest before it is installed. The data you imported yourself is never replaced without your click.	OnAir veri kümelerini kendiliğinden hiçbir zaman indirmez. Bu açıkken aşağıdaki düğmeler, yalnızca listelediğiniz kaynaklardan küçük bir manifest (manifest.json) indirir. Her dosya kurulmadan önce manifestteki sha256 ve boyutla denetlenir. Kendi içe aktardığınız veriler, siz tıklamadan asla değiştirilmez.
+Allow update checks (my click only)	Güncelleme denetimlerine izin ver (yalnızca benim tıklamamla)
+Offline mode	Çevrimdışı mod
+No network access from this window while on	Açıkken bu pencereden ağ erişimi yok
+Sources (a manifest is read from <source>/manifest.json):	Kaynaklar (manifest <kaynak>/manifest.json dosyasından okunur):
+Add source	Kaynak ekle
+A source is https://host[/path], with no user name, query or spaces.	Bir kaynak https://sunucu[/yol] biçiminde olmalı; kullanıcı adı, sorgu veya boşluk içermemelidir.
+Check for updates	Güncellemeleri denetle
+switch on 'Allow update checks' first	önce 'Güncelleme denetimlerine izin ver' seçeneğini açın
+offline mode is on	çevrimdışı mod açık
+Install	Kur
+Ignored (address outside your sources):	Yok sayıldı (adres kaynaklarınızın dışında):
+Manifest format (JSON): {"format":"onair-datasets-1","entries":[{"id","version","url","sha256","licence","size"}]}	Manifest biçimi (JSON): {"format":"onair-datasets-1","entries":[{"id","version","url","sha256","licence","size"}]}
+The reference data OnAir uses. Your own file layered over a dataset wins over the bundled one (by key for lists), and Reset to bundled removes it again. Map tiles, satellite elements and station lists that you download are in View > Data packs.	OnAir'ın kullandığı referans veriler. Bir veri kümesinin üzerine koyduğunuz kendi dosyanız dahili olanın yerine geçer (listeler için anahtara göre) ve Dahili olana sıfırla bunu geri alır. İndirdiğiniz harita karoları, uydu elemanları ve istasyon listeleri Görünüm > Veri paketleri içindedir.
+Credits and licences of every dataset: Help > Credits (THIRD_PARTY.md). Data you import stays on your computer.	Her veri kümesinin katkıları ve lisansları: Yardım > Katkılar (THIRD_PARTY.md). İçe aktardığınız veriler bilgisayarınızda kalır.
+Datasets	Veri kümeleri
+Huffman table loaded	Huffman tablosu yüklendi
+Experimental	Deneysel
+PACTOR-I is decoded from its public description only; no real recording was available. PACTOR-II, -III and -IV have their own modes (physical layer only: their coding is proprietary and not decoded).	PACTOR-I yalnızca herkese açık tanımından çözülür; gerçek bir kayıt yoktu. PACTOR-II, -III ve -IV'ün kendi modları vardır (yalnızca fiziksel katman: kodlamaları tescilli olup çözülmez).
+PACTOR has no calling frequency: these buttons only jump to the digital part of each band.	PACTOR'ın bir çağrı frekansı yoktur: bu düğmeler yalnızca her bandın dijital kısmına atlar.
+CRC failed (kept for memory ARQ)	CRC başarısız (bellek ARQ için tutuldu)
+unproto / FEC repeat  	unproto / FEC tekrarı  
+repeat  	tekrar  
+memory ARQ  	bellek ARQ  
+break-in  	araya girme  
+QRT  	QRT  
+Side	Taraf
+no packets yet	henüz paket yok
+Huffman table incomplete: unknown codes show as ~. Put the table of the public ARRL PACTOR page (Annex, section 9) in a file and load it:	Huffman tablosu eksik: bilinmeyen kodlar ~ olarak gösterilir. ARRL PACTOR sayfasındaki tabloyu (Ek, 9. bölüm) bir dosyaya koyup yükleyin:
+Load table##pac	Tabloyu yükle##pac
+could not read the table	tablo okunamadı
+Seen as	Şu şekilde görüldü
+speed level	hız seviyesi
+Detected from the signal only. The data cannot be decoded: PACTOR-II, -III and -IV are proprietary (SCS) and their coding is not public. The PACTOR-II / -III / -IV modes show the symbols.	Yalnızca sinyalden algılandı. Veri çözülemez: PACTOR-II, -III ve -IV tescillidir (SCS) ve kodlamaları herkese açık değildir. PACTOR-II / -III / -IV modları sembolleri gösterir.
+tone pair	ton çifti
+control signals	kontrol sinyalleri
+repeats	tekrarlar
+memory ARQ saves	bellek ARQ kurtarmaları
+changeovers	yön değiştirmeler
+connect packets	bağlantı paketleri
+Physical layer only	Yalnızca fiziksel katman
+The channel coding of PACTOR-II, -III and -IV is proprietary (SCS) and not published. This mode finds the carriers, the symbol clock and the repeating frame structure and shows the symbols; it does not produce text.	PACTOR-II, -III ve -IV kanal kodlaması tescillidir (SCS) ve yayımlanmamıştır. Bu mod taşıyıcıları, sembol saatini ve tekrarlayan çerçeve yapısını bulur ve sembolleri gösterir; metin üretmez.
+The signal on the channel looks like	Kanaldaki sinyal şuna benziyor
+occupies about	yaklaşık yer kaplar
+clock line	saat hattı
+constellation	takımyıldız
+estimate, no equaliser	tahmin, eşitleyici yok
+analysis	analiz
+frame repeats	çerçeve tekrarları
+constant part	sabit kısım
+none found yet	henüz bulunamadı
+Newest symbols: timing recovered and power normalised, no equaliser yet	En yeni semboller: zamanlama geri kazanıldı ve güç normalleştirildi, henüz eşitleyici yok
+The newest phase steps of the first carriers (one digit per symbol, 0 to 3 = steps of 90 degrees in D-QPSK):	İlk taşıyıcıların en yeni faz adımları (sembol başına bir rakam, 0 ila 3 = D-QPSK'da 90 derecelik adımlar):
+analyses	analizler
+with a signal	sinyal ile
+Show only pages whose address, name or text contains this.	Yalnızca adresi, adı veya metni bunu içeren sayfaları göster.
+POCSAG + FLEX (both)	POCSAG + FLEX (ikisi de)
+Decode POCSAG and FLEX at the same time on this channel, whichever mode entry is selected. They share one demodulator; only the channel you are tuned to is heard, so use it when a network or neighbouring channels carry both.	Seçili mod hangisi olursa olsun, bu kanalda POCSAG ve FLEX'i aynı anda çöz. İkisi tek bir demodülatörü paylaşır; yalnızca ayarlı olduğunuz kanal duyulur, bu yüzden bir ağ veya komşu kanallar ikisini de taşıdığında kullanın.
+POCSAG is the ITU-R M.584 / CCIR Radiopaging Code No. 1 (RPC1): the same signal, so CCIR paging on the pager bands is decoded here at 512, 1200 and 2400 baud. The CCIR 5-tone selective calls are in the Tones mode.	POCSAG, ITU-R M.584 / CCIR Radyo Çağrı Kodu No. 1'dir (RPC1): aynı sinyal olduğundan, çağrı cihazı bantlarındaki CCIR çağrıları burada 512, 1200 ve 2400 baud'da çözülür. CCIR 5 tonlu seçici çağrılar Tonlar modundadır.
+Selective call tones (CCIR / ZVEI / EEA / EIA / DZVEI...)	Seçici çağrı tonları (CCIR / ZVEI / EEA / EIA / DZVEI...)
+Also decode five-tone sequential calls (CCIR, ZVEI1/2, EEA, EIA, DZVEI) on the same channel audio, alongside POCSAG and FLEX. They appear in the table with the standard in the Protocol column and the digits as the message.	Aynı kanal sesinde POCSAG ve FLEX ile birlikte beş tonlu ardışık çağrıları da (CCIR, ZVEI1/2, EEA, EIA, DZVEI) çöz. Tabloda standart Protokol sütununda, rakamlar ise mesaj olarak görünür.
+Hide automatic pages	Otomatik sayfaları gizle
+Hides the capcodes that send the same text at a steady pace (test and keep-alive pages), as found in View > Insights > Pagers.	Görünüm > Analizler > Çağrı cihazları'nda görüldüğü gibi, aynı metni düzenli aralıklarla gönderen capcode'ları (test ve canlı tutma sayfaları) gizler.
+Combine repeats	Tekrarları birleştir
+Networks send a page more than once. When a copy has code words the error correction cannot repair, the same words from an earlier copy of the same page are used, so the message comes out complete. Pages made this way are marked.	Ağlar bir sayfayı birden fazla gönderir. Bir kopyada hata düzeltmenin onaramayacağı kod kelimeleri varsa, aynı sayfanın önceki bir kopyasındaki aynı kelimeler kullanılır, böylece mesaj tam çıkar. Bu yolla oluşturulan sayfalar işaretlenir.
+Repair text	Metni onar
+When a code word is lost, the missing characters are filled in from words this address sent before, but only when one reading clearly beats the others. Guessed characters are shown in colour and listed in the tooltip; characters that cannot be guessed stay as ?.	Bir kod kelimesi kaybolduğunda, eksik karakterler bu adresin daha önce gönderdiği kelimelerden doldurulur, ancak yalnızca bir okuma diğerlerinden açıkça üstünse. Tahmin edilen karakterler renkli gösterilir ve ipucunda listelenir; tahmin edilemeyen karakterler ? olarak kalır.
+Read positions and fields	Konumları ve alanları oku
+Finds coordinates (decimal, degrees and minutes, UTM, MGRS) and place names from pager_places.csv (name,lat,lon per line) in the data folder, names the parts each address always sends, and groups pages of several addresses about one event. All of it stays on this computer.	Veri klasöründeki pager_places.csv (her satırda ad,enlem,boylam) dosyasından koordinatları (ondalık, derece ve dakika, UTM, MGRS) ve yer adlarını bulur, her adresin her zaman gönderdiği parçalara ad verir ve bir olayla ilgili birden fazla adresin sayfalarını gruplar. Hepsi bu bilgisayarda kalır.
+Include medical pages	Tıbbi sayfaları dahil et
+Off by default for privacy: pages that look medical are not analysed, grouped or learned from.	Gizlilik için varsayılan olarak kapalıdır: tıbbi görünen sayfalar analiz edilmez, gruplanmaz veya bunlardan öğrenilmez.
+Name this address	Bu adrese ad ver
+Ignore this address	Bu adresi yok say
+Right-click to ignore this address.	Bu adresi yok saymak için sağ tıklayın.
+Right-click to choose how pages to this address are read, or to ignore it.	Bu adrese gelen sayfaların nasıl okunacağını seçmek veya yok saymak için sağ tıklayın.
+Repaired from %d copies of this page: code words lost in this copy were taken from an earlier one.	Bu sayfanın %d kopyasından onarıldı: bu kopyada kaybolan kod kelimeleri önceki bir kopyadan alındı.
+Show ignored	Yok sayılanları göster
+Ignored pages are shown	Yok sayılan sayfalar gösteriliyor
+Hide ignored	Yok sayılanları gizle
+Ignore list	Yok sayma listesi
+Capcodes (RICs) whose pages are hidden from Messages, separated by spaces or commas; a range like 2000-2099. Works for POCSAG and FLEX. The pages are still received.	Sayfaları Mesajlar'dan gizlenen capcode'lar (RIC), boşluk veya virgülle ayrılmış; 2000-2099 gibi bir aralık da olabilir. POCSAG ve FLEX için çalışır. Sayfalar yine de alınır.
+Import names...	Adları içe aktar...
+Could not read the file	Dosya okunamadı
+added	eklendi
+replaced	değiştirildi
+Load capcode names from a CSV file: columns capcode (or a range like 1000-1099), name, category, protocol (POCSAG, FLEX or empty for both). Semicolon or tab separated files work too. Names with the same capcode and protocol are replaced, the rest stay.	Capcode adlarını bir CSV dosyasından yükle: sütunlar capcode (veya 1000-1099 gibi bir aralık), ad, kategori, protokol (POCSAG, FLEX ya da ikisi için boş). Noktalı virgül veya sekmeyle ayrılmış dosyalar da çalışır. Aynı capcode ve protokole sahip adlar değiştirilir, diğerleri kalır.
+Export names...	Adları dışa aktar...
+Could not write the file	Dosya yazılamadı
+Save the capcode names as a CSV file (opens in a spreadsheet).	Capcode adlarını bir CSV dosyası olarak kaydet (bir elektronik tabloda açılır).
+Clear names	Adları temizle
+Find pagers	Çağrı cihazlarını bul
+No known pager frequencies for your region.	Bölgeniz için bilinen çağrı cihazı frekansı yok.
+Listens 20 s on each known pager frequency of your region and stops where a page is decoded.	Bölgenizdeki bilinen her çağrı cihazı frekansını 20 sn dinler ve bir sayfanın çözüldüğü yerde durur.
+Stop finding	Aramayı durdur
+Found pages here.	Burada sayfalar bulundu.
+No pages heard on the known frequencies.	Bilinen frekanslarda sayfa duyulmadı.
+Listening on %.4f MHz (%d of %d).	%.4f MHz üzerinde dinleniyor (%d / %d).
+Nothing heard yet. Your radio is wide enough to decode every pager carrier in its band at once.	Henüz bir şey duyulmadı. Telsiziniz, bandındaki her çağrı cihazı taşıyıcısını aynı anda çözecek kadar geniştir.
+Turn on Whole span	Tüm aralığı aç
+No thanks##pgwide	Hayır, teşekkürler##pgwide
+Scan the span for pagers	Aralıkta çağrı cihazlarını tara
+Looks at every 25 kHz channel of the capture for a minute and a half and lists those that send POCSAG or FLEX with their speed and page count. Click a row to tune to it.	Kaydın her 25 kHz kanalına bir buçuk dakika bakar ve POCSAG veya FLEX gönderenleri hızları ve sayfa sayılarıyla listeler. Ayarlamak için bir satıra tıklayın.
+Scan again##pgscan	Yeniden tara##pgscan
+Stop scanning##pgscan	Taramayı durdur##pgscan
+Scan finished (%.0f s of signal).	Tarama bitti (%.0f sn sinyal).
+Scanning the span: %.0f s of signal. Pages come in bursts, so give it a minute.	Aralık taranıyor: %.0f sn sinyal. Sayfalar patlamalar halinde gelir, bu yüzden bir dakika bekleyin.
+Frequency MHz	Frekans MHz
+Pages	Sayfalar
+no pages yet	henüz sayfa yok
+least attenuation: this radio sets its own level	en az zayıflatma: bu telsiz kendi seviyesini ayarlar
+can be damaged by strong signals	güçlü sinyallerle zarar görebilir
+The amp can fry itself on strong signals while it is on. Leave it off unless the antenna is weak and nothing strong is near.	Açıkken yükselteç güçlü sinyallerde kendini yakabilir. Anten zayıf değilse ve yakında güçlü bir sinyal yoksa kapalı bırakın.
+IP datagrams	IP datagramları
+Write them to a pcap file	Bunları bir pcap dosyasına yaz
+Every IP packet (DVB-H MPE, DVB-C2 GSE) goes to broadcast_ip.pcap in the data folder (libpcap, link type RAW). Open it in Wireshark. Switching it on again starts a new file.	Her IP paketi (DVB-H MPE, DVB-C2 GSE) veri klasöründeki broadcast_ip.pcap dosyasına yazılır (libpcap, bağlantı türü RAW). Wireshark'ta açın. Yeniden açıldığında yeni bir dosya başlar.
+Advanced: forward over UDP	Gelişmiş: UDP üzerinden ilet
+port	bağlantı noktası
+whole IP packets (not just the UDP payload)	tüm IP paketleri (yalnızca UDP yükü değil)
+Off: the payload of each UDP datagram goes to the address, so a player can open udp://@:port (port 0 keeps each datagram's own port). On: every IP packet is sent whole, for an analyser.	Kapalı: her UDP datagramının yükü adrese gider, böylece bir oynatıcı udp://@:port adresini açabilir (bağlantı noktası 0, her datagramın kendi bağlantı noktasını korur). Açık: her IP paketi bütün olarak gönderilir, bir analizör için.
+forward	ilet
+pcap: %llu packets, %.1f MB in %s	pcap: %llu paket, %.1f MB, %s konumunda
+UDP: %llu datagrams to %s:%d, %llu not UDP, %llu send errors	UDP: %llu datagram %s:%d adresine, %llu UDP değil, %llu gönderme hatası
+the L1 signalling part 2 has not been decoded yet	L1 sinyalleşmesinin 2. bölümü henüz çözülmedi
+data slice %d PLP %d: %s %s, payload %s	veri dilimi %d PLP %d: %s %s, yük %s
+density	yoğunluk
+clusters	kümeler
+no errors	hata yok
+Satellite by its own network table:	Uydu kendi ağ tablosuyla:
+transponders	transponderler
+guide of other transport streams (EIT other)	diğer taşıma akışlarının rehberi (EIT other)
+voice noise remover	ses gürültü giderici
+Voice noise remover (neural)	Ses gürültü giderici (sinirsel)
+Removes steady background noise from speech with a small neural network (RNNoise). For voice only: it treats music and data tones as noise. Adds about 20 ms of delay.	Küçük bir sinir ağı (RNNoise) ile konuşmadaki sabit arka plan gürültüsünü giderir. Yalnızca ses için: müziği ve veri tonlarını gürültü sayar. Yaklaşık 20 ms gecikme ekler.
+Removes steady background noise from speech with a small neural network (RNNoise). For voice only: it treats music and data tones as noise, so leave it off for those. Adds about 20 ms of delay.	Küçük bir sinir ağı (RNNoise) ile konuşmadaki sabit arka plan gürültüsünü giderir. Yalnızca ses için: müziği ve veri tonlarını gürültü sayar, bu yüzden onlar için kapalı bırakın. Yaklaşık 20 ms gecikme ekler.
+Type the exact frequency in Hz (20 to 20000).	Tam frekansı Hz olarak yazın (20 ila 20000).
+Remove CTCSS/DCS tone	CTCSS/DCS tonunu kaldır
+Cuts the sub-audible tone (CTCSS 67 to 254 Hz, DCS) that two-way radios send under the voice, with a steep 300 Hz high-pass like the radios use. Leave it off for music.	Telsizlerin konuşmanın altında gönderdiği duyulmayan tonu (CTCSS 67 ila 254 Hz, DCS) telsizlerin kullandığı gibi dik bir 300 Hz yüksek geçiren filtreyle keser. Müzik için kapalı bırakın.
+Stop recording	Kaydı durdur
+Record audio (WAV)	Sesi kaydet (WAV)
+only while the squelch is open	yalnızca susturucu açıkken
+Nothing is written to the recording while the squelch holds the sound off.	Susturucu sesi kapalı tuttuğu sürece kayda hiçbir şey yazılmaz.
+Swap L/R	L/R değiştir
+Left only	Yalnızca sol
+Right only	Yalnızca sağ
+Fast	Hızlı
+Slow	Yavaş
+SNR (noise)	SNR (gürültü)
+DCS code	DCS kodu
+Flat	Düz
+Voice	Konuşma
+Music	Müzik
+Audio: squelch, filters, EQ, notch, AGC, output ...  (Alt+Up / Alt+Down: volume, Alt+M: mute)	Ses: susturucu, filtreler, EQ, çentik, AGC, çıkış ...  (Alt+Yukarı / Alt+Aşağı: ses, Alt+M: sessiz)
+settings are kept for this mode	ayarlar bu mod için saklanır
+Audio control on	Ses denetimi açık
+Switches the whole chain below. Off: the sound is exactly as the mode makes it.	Aşağıdaki zincirin tamamını açar. Kapalı: ses, modun ürettiği gibidir.
+opens at %.0f dBFS	%.0f dBFS'de açılır
+opens at %.0f dB over the noise	gürültünün %.0f dB üzerinde açılır
+closes %.0f dB lower (hysteresis)	%.0f dB daha düşükte kapanır (histerezis)
+opens only while this sub-audible tone is present (about 0.2 s)	yalnızca bu duyulmayan ton varken açılır (yaklaşık 0,2 sn)
+octal code, for example 023	sekizli kod, örneğin 023
+hang %.0f ms	bekleme %.0f ms
+tail elimination %.0f ms	kuyruk giderme %.0f ms
+Delays the sound a little so the burst of noise at the end of a transmission is cut off before it is heard.	Sesi biraz geciktirir; böylece bir yayının sonundaki gürültü patlaması duyulmadan kesilir.
+open  (measure %.0f)	açık  (ölçüm %.0f)
+closed  (measure %.0f)	kapalı  (ölçüm %.0f)
+High-pass	Yüksek geçiren
+Low-pass	Alçak geçiren
+Audio bandwidth: AM 100-5000, NFM 300-3000, SSB 300-2700 Hz (already set for each kind of mode)	Ses bant genişliği: AM 100-5000, NFM 300-3000, SSB 300-2700 Hz (her mod türü için zaten ayarlı)
+Equalizer	Ekolayzır
+Notch	Çentik
+Finds a steady whistle and cuts it, following it as it drifts (an adaptive line enhancer).	Sabit bir ıslığı bulur ve kaydığı gibi takip ederek keser (uyarlanabilir hat güçlendirici).
+cutting about %.0f Hz	yaklaşık %.0f Hz kesiliyor
+De-emphasis	Vurgu azaltma
+Leave off unless the mode does not de-emphasise by itself (FM broadcast: 50 us Europe, 75 us Americas).	Mod kendiliğinden vurgu azaltmıyorsa kapalı bırakın (FM yayını: Avrupa 50 us, Amerika 75 us).
+gain now %+.1f dB (no boost of the noise between transmissions)	kazanç şimdi %+.1f dB (yayınlar arasında gürültü artırılmaz)
+clarifier %+.0f Hz	netleştirici %+.0f Hz
+Shifts the whole sound up or down, for a single-sideband station that is a little off tune.	Tüm sesi yukarı veya aşağı kaydırır; biraz kayık ayarlı bir tek yan bant istasyonu için.
+CW tone %.0f Hz	CW tonu %.0f Hz
+The pitch of the CW tone you hear. The receiver makes 700 Hz; this moves it.	Duyduğunuz CW tonunun perdesi. Alıcı 700 Hz üretir; bu değeri değiştirir.
+Noise reduction (spectral gating) is in Audio cleanup, the button next to this one.	Gürültü azaltma (spektral kapılama) bunun yanındaki düğme olan Ses temizleme içindedir.
+not found: using the default	bulunamadı: varsayılan kullanılıyor
+Remembered for this mode; used the next time the mode's sound starts. A device that is gone falls back to the default.	Bu mod için hatırlanır; modun sesi bir sonraki başlayışında kullanılır. Artık olmayan bir aygıt varsayılana döner.
+latency %.0f ms	gecikme %.0f ms
+Sound queued before playback starts. Lower: less delay, but more risk of dropouts. Applies to modes that do not set their own.	Oynatma başlamadan önce sıraya alınan ses. Düşük: daha az gecikme, ama kesinti riski daha fazla. Kendi değerini ayarlamayan modlar için geçerlidir.
+Output rate: the mode's own (48 kHz); the system converts it.	Çıkış hızı: modun kendisi (48 kHz); sistem dönüştürür.
+solo	solo
+Solo: only this receiver's sound plays, the others are muted.	Solo: yalnızca bu alıcının sesi çalar, diğerleri sessize alınır.
+mute	sessiz
+Reset audio to defaults	Sesi varsayılanlara sıfırla
+CLIP	KIRPMA
+ADC headroom %.1f dB (target %.0f dB): the robust peak is that far below full scale	ADC boşluğu %.1f dB (hedef %.0f dB): dayanıklı tepe değer tam ölçeğin bu kadar altında
+Peak %.1f dBFS, rms %.1f dBFS, crest %.1f dB, clipped %.3f %%	Tepe %.1f dBFS, rms %.1f dBFS, tepe faktörü %.1f dB, kırpılan %.3f %%
+Noise floor %.1f dBFS per bin, %.1f dB over the ADC's own noise; channel SNR %.1f dB	Her bin için gürültü tabanı %.1f dBFS, ADC'nin kendi gürültüsünün %.1f dB üzerinde; kanal SNR %.1f dB
+Overloads: %d	Aşırı yüklenmeler: %d
+Red lamp: the ADC clipped in the last 2 s	Kırmızı lamba: ADC son 2 sn'de kırptı
+Now: %s, %s, %.1f dB	Şimdi: %s, %s, %.1f dB
+My own headroom target	Kendi boşluk hedefim
+Off: the mode's own (%.0f dB). How far the signal's peaks stay below the ADC's full scale.	Kapalı: modun kendi değeri (%.0f dB). Sinyalin tepe değerlerinin ADC'nin tam ölçeğinin ne kadar altında kaldığı.
+Max gain	En yüksek kazanç
+Step size	Adım boyutu
+Optimise once: the spacing of the sweep (auto: about 10 steps over the range). Safe start: the ramp's step (auto: 3 dB).	Bir kez eniyile: tarama aralığı (otomatik: aralık boyunca yaklaşık 10 adım). Güvenli başlangıç: rampanın adımı (otomatik: 3 dB).
+Loop speed	Döngü hızı
+How quickly Auto reacts (hold and settle times are divided by it). Overloads are always acted on at once.	Otomatik modun ne kadar hızlı tepki vereceği (bekleme ve oturma süreleri bununla bölünür). Aşırı yüklenmelere her zaman hemen tepki verilir.
+Settle time	Oturma süresi
+Wait after each change before measuring, on top of the radio's own %.2f s (a decoder needs time to re-lock).	Her değişiklikten sonra ölçümden önce, telsizin kendi %.2f sn süresine ek olarak beklenir (bir kod çözücünün yeniden kilitlenmek için zamana ihtiyacı vardır).
+Measure time	Ölçüm süresi
+My own Safe start rise	Kendi Güvenli başlangıç yükselişim
+Safe start ramps up from the lowest gain until the noise floor has risen this much (the mode's: %.0f dB): the antenna's noise is then above the radio's.	Güvenli başlangıç, gürültü tabanı bu kadar yükselene kadar en düşük kazançtan artar (modun değeri: %.0f dB): böylece anten gürültüsü telsizinkinin üzerine çıkar.
+Quality metric	Kalite ölçütü
+What Optimise once maximises. The mode's: %s. A decoder number (MER / SNR / BER / lock) is used only while it locks; else the channel SNR from the spectrum.	Bir kez eniyilemenin en üst düzeye çıkardığı şey. Modun değeri: %s. Bir kod çözücü sayısı (MER / SNR / BER / kilit) yalnızca kilitliyken kullanılır; aksi halde spektrumdan kanal SNR'si kullanılır.
+Auto v2: climb the measured SNR / decoder quality (off: the old headroom loop)	Otomatik v2: ölçülen SNR / kod çözücü kalitesini yükselt (kapalı: eski boşluk döngüsü)
+Auto v2 tries a neighbouring gain now and then and keeps it when the decoder (or the SNR in the channel) gets better, with no clipping, headroom floor and no intermodulation. The old loop holds a fixed headroom.	Otomatik v2 arada sırada komşu bir kazancı dener ve kod çözücü (veya kanaldaki SNR) iyileştiğinde, kırpma, boşluk tabanı ve ara modülasyon olmadan onu tutar. Eski döngü sabit bir boşluk tutar.
+Auto also checks for intermodulation (a short +3 dB step now and then)	Otomatik ayrıca ara modülasyonu denetler (arada sırada kısa bir +3 dB adımı)
+Stages it may adjust	Ayarlayabileceği aşamalar
+Let auto gain switch the amp (default off)	Otomatik kazancın yükselteci açıp kapatmasına izin ver (varsayılan kapalı)
+History (gain, quality)	Geçmiş (kazanç, kalite)
+Gain steps of this unit	Bu ünitenin kazanç adımları
+The tables hold typical gain steps; a real tuner differs by several dB from unit to unit. This steps through every gain once (about 30 s, antenna disconnected or any steady noise), measures the real steps and keeps them for this unit. It also tells you when the gain control does not work.	Tablolar tipik kazanç adımlarını tutar; gerçek bir tuner üniteden üniteye birkaç dB farklılık gösterir. Bu, her kazancı bir kez adım adım dener (yaklaşık 30 sn, anten bağlantısı kesilmiş veya sabit bir gürültü), gerçek adımları ölçer ve bu ünite için saklar. Ayrıca kazanç denetiminin ne zaman çalışmadığını da söyler.
+Measure my gain steps	Kazanç adımlarımı ölç
+Calibrated: %d steps, largest difference from the table %.1f dB	Kalibre edildi: %d adım, tablodan en büyük fark %.1f dB
+Remembered gains	Hatırlanan kazançlar
+mode %s, from %s MHz: %.1f dB (%s %.1f)	mod %s, %s MHz'den: %.1f dB (%s %.1f)
+Use the remembered gain	Hatırlanan kazancı kullan
+Auto gain settings: targets, limits, stages, history, remembered gains	Otomatik kazanç ayarları: hedefler, sınırlar, aşamalar, geçmiş, hatırlanan kazançlar
+reduce the gain	kazancı azalt
+Stages	Aşamalar
+follows overall	genel olana uyar
+Steps (dB):	Adımlar (dB):
+Set by hand it replaces what the overall gain gives this stage. Touching it turns Auto gain off.	Elle ayarlanırsa, bu aşamaya genel kazancın verdiğini değiştirir. Dokunmak Otomatik kazancı kapatır.
+Reset to overall gain	Genel kazanca sıfırla
+Every stage follows the overall gain again.	Her aşama yeniden genel kazanca uyar.
+Back to the gain from before the last Optimise once / Safe start	Son Bir kez eniyile / Güvenli başlangıçtan önceki kazanca dön
+ADC	ADC
+floor %+.0f dB over ADC	ADC üzerinde taban %+.0f dB
+The noise floor is %.1f dB above the ADC's own noise (%.1f dBFS per bin). Below about %.0f dB more gain buys sensitivity; far above it, gain only costs headroom.	Gürültü tabanı, ADC'nin kendi gürültüsünün %.1f dB üzerinde (her bin için %.1f dBFS). Yaklaşık %.0f dB'nin altında daha fazla kazanç hassasiyet sağlar; bunun çok üzerinde ise kazanç yalnızca boşluğa mal olur.
+Auto gain: searching ...	Otomatik kazanç: aranıyor ...
+Why this gain?	Neden bu kazanç?
+Re-optimise	Yeniden eniyile
+Searches 4-6 gains again (about 3 s) and keeps the best one for this mode and band. Auto does this by itself at start, after a retune and in a new band.	4-6 kazancı yeniden arar (yaklaşık 3 sn) ve bu mod ve bant için en iyisini tutar. Otomatik bunu başlangıçta, yeniden ayarlamadan sonra ve yeni bir bantta kendiliğinden yapar.
+Auto gain: %s %.0f %% (%.1f dB) ...	Otomatik kazanç: %s %.0f %% (%.1f dB) ...
+Auto gain: %s	Otomatik kazanç: %s
+About rules	Kurallar hakkında
+That file could not be read (or it is too large).	Bu dosya okunamadı (veya çok büyük).
+Not a usable backup: 	Kullanılabilir bir yedek değil: 
+Not an OnAir backup (no readable manifest).	OnAir yedeği değil (okunabilir bir manifest yok).
+The backup does not match its manifest: 	Yedek manifestiyle eşleşmiyor: 
+Secrets: 	Gizli bilgiler: 
+The secrets block is damaged.	Gizli bilgiler bölümü bozuk.
+settings.txt in the backup is damaged.	Yedekteki settings.txt bozuk.
+settings that need a tick were left out	onay gerektiren ayarlar dışarıda bırakıldı
+files would be written	dosya yazılacaktı
+kept as they are	olduğu gibi tutulur
+settings would be set	ayar uygulanacaktı
+Could not make the safety backup, so nothing was restored: 	Güvenlik yedeği oluşturulamadı, bu yüzden hiçbir şey geri yüklenmedi: 
+files restored	dosya geri yüklendi
+settings set	ayar uygulandı
+Close OnAir and start it again now, without changing anything first: a running OnAir would write its old settings over the restored ones.	OnAir'ı şimdi kapatıp yeniden başlatın, önce hiçbir şeyi değiştirmeden: çalışan bir OnAir eski ayarlarını geri yüklenenlerin üzerine yazar.
+Backup and restore	Yedekle ve geri yükle
+Make a backup	Yedek oluştur
+One .onairbackup file (a plain zip) with what you tick below. Recordings, models and the codec files are not included.	Aşağıda işaretlediklerinizle tek bir .onairbackup dosyası (düz bir zip). Kayıtlar, modeller ve kodek dosyaları dahil değildir.
+Include secrets (voice keys, QRZ / Club Log / eQSL and other credentials)	Gizli bilgileri dahil et (ses anahtarları, QRZ / Club Log / eQSL ve diğer kimlik bilgileri)
+Warning: secrets are encrypted with your passphrase (PBKDF2, AES-256, HMAC). Without the passphrase they cannot be recovered, and OnAir cannot reset it. Keep the file private. Voice keys that are protected by this computer's keychain will not open on another computer.	Uyarı: gizli bilgiler parolanızla şifrelenir (PBKDF2, AES-256, HMAC). Parola olmadan kurtarılamazlar ve OnAir bunu sıfırlayamaz. Dosyayı gizli tutun. Bu bilgisayarın anahtarlığıyla korunan ses anahtarları başka bir bilgisayarda açılmaz.
+Passphrase again	Parolayı yeniden yazın
+The two passphrases differ.	İki parola farklı.
+The passphrase needs at least 8 characters.	Parola en az 8 karakter olmalı.
+Save backup ...	Yedeği kaydet ...
+The file could not be written.	Dosya yazılamadı.
+Backup saved: 	Yedek kaydedildi: 
+secrets encrypted	gizli bilgiler şifrelendi
+no secrets	gizli bilgi yok
+files were too large or unreadable and were left out	dosyalar çok büyük veya okunamaz olduğu için dışarıda bırakıldı
+Automatic backup	Otomatik yedek
+Back up once a week (without secrets)	Haftada bir yedekle (gizli bilgiler olmadan)
+Folder:	Klasör:
+Restore from a backup	Yedekten geri yükle
+Open backup ...	Yedeği aç ...
+Made by OnAir	OnAir tarafından oluşturuldu
+Tick what to restore:	Geri yüklenecekleri işaretleyin:
+files	dosyalar
+This backup holds encrypted secrets (voice keys, credentials). Enter its passphrase to restore them; leave it empty to restore everything else.	Bu yedek şifreli gizli bilgiler (ses anahtarları, kimlik bilgileri) içeriyor. Bunları geri yüklemek için parolasını girin; diğer her şeyi geri yüklemek için boş bırakın.
+Backup passphrase	Yedek parolası
+Secrets unlocked.	Gizli bilgilerin kilidi açıldı.
+settings in this backup are never restored (credentials in the plain part, odd names).	Bu yedekteki bazı ayarlar hiçbir zaman geri yüklenmez (düz kısımdaki kimlik bilgileri, garip adlar).
+These settings can open the program to the network, change server addresses, uploads, transmit options or paths. They are NOT restored unless you tick them:	Bu ayarlar programı ağa açabilir, sunucu adreslerini, yüklemeleri, yayın seçeneklerini veya yolları değiştirebilir. Siz işaretlemedikçe geri yüklenmezler:
+Merge: keep what is here, add what is missing	Birleştir: buradakileri tut, eksikleri ekle
+Replace: overwrite with the backup's copy	Değiştir: yedekteki kopyayla üzerine yaz
+Dry run (change nothing)	Deneme çalıştırması (hiçbir şeyi değiştirme)
+Restore ... (overwrites)	Geri yükle ... (üzerine yazar)
+Restore now	Şimdi geri yükle
+Click Restore now again to overwrite. A safety backup is made first.	Üzerine yazmak için Şimdi geri yükle'ye yeniden tıklayın. Önce bir güvenlik yedeği alınır.
+Red Button (MHEG-5 interactive TV)	Kırmızı Düğme (MHEG-5 etkileşimli TV)
+Runs the application from the carousel with a subset of MHEG-5. Tested with synthetic carousels only, not with a real UK broadcast.	Karusel'deki uygulamayı MHEG-5'in bir alt kümesiyle çalıştırır. Yalnızca sentetik karuseller üzerinde denendi, gerçek bir İngiltere yayınında değil.
+Start Red Button	Kırmızı Düğme'yi başlat
+No start-up application in the carousel yet.	Karuselde henüz bir başlangıç uygulaması yok.
+no DSM-CC carousel found	DSM-CC karuseli bulunamadı
+Data services: the files of the data carousels are shown (name, size, save to disk, text, pictures, MHEG-5 object tree and scene drawing); interactive pages are not run, except by the limited Red Button subset below. EXPERIMENTAL: untested on a real broadcast stream, and the Hong Kong DTMB MHEG-5 profile (weather and stock pages) is not verified.	Veri hizmetleri: veri karuselerinin dosyaları gösterilir (ad, boyut, diske kaydet, metin, resimler, MHEG-5 nesne ağacı ve sahne çizimi); etkileşimli sayfalar, aşağıdaki sınırlı Kırmızı Düğme alt kümesi dışında çalıştırılmaz. DENEYSEL: gerçek bir yayın akışında denenmedi ve Hong Kong DTMB MHEG-5 profili (hava durumu ve borsa sayfaları) doğrulanmadı.
+Save all files	Tüm dosyaları kaydet
+Refresh preview	Önizlemeyi yenile
+object carousel	nesne karuseli
+object carousel (gateway not yet received)	nesne karuseli (ağ geçidi henüz alınmadı)
+data carousel	veri karuseli
+Complete	Tamam
+not yet	henüz değil
+Select a file to preview it.	Önizlemek için bir dosya seçin.
+This file is not complete yet (the carousel is still being received).	Bu dosya henüz tam değil (karusel hâlâ alınıyor).
+MHEG-5 file (ISO/IEC 13522-5). Interactive links not followed.	MHEG-5 dosyası (ISO/IEC 13522-5). Etkileşimli bağlantılar izlenmez.
+Scene %dx%d: %zu drawn items, %d links and %d programs (not run)	Sahne %dx%d: %zu çizilen öğe, %d bağlantı ve %d program (çalıştırılmadı)
+Show the object tree	Nesne ağacını göster
+parse stopped:	ayrıştırma durdu:
+Open download page	İndirme sayfasını aç
+Personal information	Kişisel bilgiler
+The debug dump and the screenshot contain personal information.	Hata ayıklama dökümü ve ekran görüntüsü kişisel bilgi içeriyor.
+The debug dump contains personal information.	Hata ayıklama dökümü kişisel bilgi içeriyor.
+The screenshot contains personal information.	Ekran görüntüsü kişisel bilgi içeriyor.
+They can hold what you entered in OnAir (keys, passwords, callsigns, positions, messages) and information about this computer. Anyone you send the zip to, or who can see the GitHub issue, can read it.	OnAir'a girdiğiniz bilgileri (anahtarlar, parolalar, çağrı işaretleri, konumlar, mesajlar) ve bu bilgisayar hakkındaki bilgileri tutabilirler. Zip dosyasını gönderdiğiniz veya GitHub sorununu görebilen herkes bunu okuyabilir.
+You can leave them out: press Abort and untick them. The report is then much less useful to find the problem.	Bunları dışarıda bırakabilirsiniz: Vazgeç'e basın ve işaretlerini kaldırın. Rapor, sorunu bulmak için o zaman çok daha az işe yarar.
+By pressing "I agree, continue" you confirm that you were told this personal information is saved in the zip and is sent along when you share it.	"Kabul ediyorum, devam et"e basarak, bu kişisel bilgilerin zip dosyasına kaydedildiğini ve paylaştığınızda birlikte gönderildiğini bildirildiğinizi onaylarsınız.
+I agree, continue	Kabul ediyorum, devam et
+Abort	Vazgeç
+Report a problem	Sorun bildir
+OnAir saved its current state.	OnAir mevcut durumunu kaydetti.
+OnAir crashed the last time it ran. Its state at the crash was saved.	OnAir son çalışmasında çöktü. Çöktüğü andaki durumu kaydedildi.
+OnAir did not respond for a while. Its state at that moment was saved.	OnAir bir süre yanıt vermedi. O andaki durumu kaydedildi.
+OnAir did not respond the last time it ran, and was closed. Its state at that moment was saved.	OnAir son çalışmasında yanıt vermedi ve kapatıldı. O andaki durumu kaydedildi.
+Answer the three questions and press Save. Attach the zip to a new issue on GitHub (github.com/adswill/OnAir/issues). Nothing is uploaded by OnAir.	Üç soruyu yanıtlayın ve Kaydet'e basın. Zip dosyasını GitHub'da yeni bir sorunun (github.com/adswill/OnAir/issues) ekine ekleyin. OnAir hiçbir şey yüklemez.
+No stack dump	Yığın dökümü yok
+What were you doing?	Ne yapıyordunuz?
+How can you reproduce it?	Nasıl yeniden oluşturabilirsiniz?
+What is the core problem, or what do you want changed?	Temel sorun nedir veya neyin değişmesini istiyorsunuz?
+Troubleshooter (optional)	Sorun giderici (isteğe bağlı)
+In the zip	Zip içinde
+Debug dump: the stacks of all threads	Hata ayıklama dökümü: tüm iş parçacıklarının yığınları
+Screenshot of the OnAir window	OnAir penceresinin ekran görüntüsü
+Information about this computer (processor, SIMD, graphics, memory)	Bu bilgisayar hakkında bilgi (işlemci, SIMD, grafik, bellek)
+Log, newest part	Günlük, en yeni kısım
+The crash report of the last run	Son çalışmanın çökme raporu
+The stack memory and the screenshot can hold personal data: keys, passwords, callsigns, positions, messages. Leave them out if that matters. Log lines that may hold a key, a token or a password are left out, and folder paths are shortened.	Yığın belleği ve ekran görüntüsü kişisel veri tutabilir: anahtarlar, parolalar, çağrı işaretleri, konumlar, mesajlar. Bu önemliyse dışarıda bırakın. Anahtar, belirteç veya parola içerebilecek günlük satırları dışarıda bırakılır ve klasör yolları kısaltılır.
+Show the information about this computer	Bu bilgisayar hakkındaki bilgileri göster
+Saved. Attach this file to a new GitHub issue.	Kaydedildi. Bu dosyayı yeni bir GitHub sorununa ekleyin.
+Could not write the zip file.	Zip dosyası yazılamadı.
+Show recording##iq	Kaydı göster##iq
+Skip silence	Sessizliği atla
+Audio recording writes to the file only while there is sound, like a squelch: the silent parts are left out, with a short lead-in and tail kept around each burst of sound.	Ses kaydı, susturucu gibi yalnızca ses varken dosyaya yazar: sessiz bölümler dışarıda bırakılır, her ses patlamasının etrafında kısa bir giriş ve kuyruk tutulur.
+Keep recording	Kaydetmeye devam et
+Audio recording carries on when you change the mode or the frequency, or stop the receiver. Off: it stops by itself then. The Stop button always works.	Modu veya frekansı değiştirdiğinizde ya da alıcıyı durdurduğunuzda ses kaydı devam eder. Kapalı: o zaman kendiliğinden durur. Durdur düğmesi her zaman çalışır.
+Show recording##aud	Kaydı göster##aud
+Hear this channel	Bu kanalı dinle
+Play the tuned channel through the speakers in any mode, to recognise a signal: the radio's samples are demodulated as USB, LSB, narrow FM or AM. Stays silent while the mode plays its own sound.	Bir sinyali tanımak için ayarlı kanalı her modda hoparlörlerden çalar: telsizin örnekleri USB, LSB, dar FM veya AM olarak demodüle edilir. Mod kendi sesini çalarken sessiz kalır.
+Outputs...	Çıkışlar...
+Where "Hear this channel" plays: the output device, a second output (for example a virtual audio cable for fldigi or WSJT-X) and a local network stream	"Bu kanalı dinle"nin çalacağı yer: çıkış aygıtı, ikinci bir çıkış (örneğin fldigi veya WSJT-X için sanal bir ses kablosu) ve yerel bir ağ akışı
+rec	kayıt
+Recording the radio's raw samples: click to stop	Telsizin ham örnekleri kaydediliyor: durdurmak için tıklayın
+Record the radio's raw samples (IQ) to a file, in the format chosen under Record IQ in the side panel	Telsizin ham örneklerini (IQ) yan panelde IQ kaydet altında seçilen biçimde bir dosyaya kaydet
+Chart	Harita
+Photo	Fotoğraf
+Colour SSTV	Renkli SSTV
+Chooses for the picture: Chart for a black and white weather chart, Colour SSTV for a colour SSTV picture, Satellite for weather satellites, Photo for the rest	Resim için seçer: siyah-beyaz hava haritası için Harita, renkli SSTV resmi için Renkli SSTV, hava uyduları için Uydu, diğerleri için Fotoğraf
+Weather charts: slant and line start fixed, broken lines repaired, specks removed, black and white levels tuned around the ink threshold, text sharpened. Never blurs thin lines	Hava haritaları: eğim ve satır başlangıcı düzeltilir, kopuk çizgiler onarılır, lekeler kaldırılır, siyah-beyaz düzeyleri mürekkep eşiğine göre ayarlanır, metin keskinleştirilir. İnce çizgileri asla bulanıklaştırmaz
+Photos and slides: specks removed, gentle edge-preserving denoise, auto levels, sharpening	Fotoğraflar ve slaytlar: lekeler kaldırılır, kenarları koruyan hafif gürültü giderme, otomatik düzeyler, keskinleştirme
+Weather satellites: stripes evened out, broken lines repaired, specks removed, auto levels, local contrast (CLAHE), light sharpening	Hava uyduları: şeritler düzleştirilir, kopuk çizgiler onarılır, lekeler kaldırılır, otomatik düzeyler, yerel kontrast (CLAHE), hafif keskinleştirme
+Colour SSTV: slant fixed, broken lines repaired, colour fringes (chroma offset) fixed, chroma noise smoothed, colour cast removed, auto levels	Renkli SSTV: eğim düzeltilir, kopuk çizgiler onarılır, renk kenarları (kroma kayması) düzeltilir, kroma gürültüsü yumuşatılır, renk tonu giderilir, otomatik düzeyler
+Your own settings (any slider in the settings switches to this)	Kendi ayarlarınız (ayarlardaki herhangi bir kaydırıcı bunu seçer)
+Sea, land, cloud	Deniz, kara, bulut
+Temperature (infrared)	Sıcaklık (kızılötesi)
+Geometry	Geometri
+Automatic slant	Otomatik eğim
+Measures the clock error from how the line starts drift down the picture and straightens it	Satırların resmin aşağısına doğru nasıl kaydığından saat hatasını ölçer ve düzeltir
+Slant (px per line)	Eğim (satır başına px)
+Automatic line start	Otomatik satır başlangıcı
+Finds the sync bar or margin and turns the picture round so it is not split in two	Senkron çubuğunu veya kenar boşluğunu bulur ve resmi ikiye bölünmeyecek şekilde çevirir
+Line start shift (px)	Satır başlangıcı kayması (px)
+Repair broken lines	Kopuk çizgileri onar
+Line jitter	Satır titremesi
+Lines up each line with the ones around it (timing jitter)	Her satırı çevresindekilerle hizalar (zamanlama titremesi)
+Width as received	Alındığı gibi genişlik
+Fax width	Faks genişliği
+Noise	Gürültü
