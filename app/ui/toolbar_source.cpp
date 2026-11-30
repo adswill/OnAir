@@ -234,12 +234,18 @@ void sampleRateControl(App& a) {
         else if (a.scanner.progress().running) ImGui::TextWrapped("%s", tr("A scan is using the radio and sets its own rate."));
         else {
             ImGui::TextWrapped("%s", tr("Sample rate of the radio for this mode, remembered for this radio. Auto is the mode's own rate."));
-            if (need > 0) ImGui::TextWrapped(tr("This mode needs at least %s."), mspsText(need).c_str());
-            if (L.minHz > 0 || L.maxHz > 0) ImGui::TextWrapped(tr("This radio: %s to %s."), L.minHz > 0 ? mspsText(L.minHz).c_str() : "?", L.maxHz > 0 ? mspsText(L.maxHz).c_str() : "?");
-            ImGui::TextWrapped("%s", tr("A higher rate shows more spectrum but needs more USB bandwidth and processor time: when the status bar reports samples lost on the radio side, choose a lower rate."));
-            if (run && a.engine.radioRate() > 0) ImGui::TextWrapped(tr("The radio runs at %s."), mspsText(a.engine.radioRate()).c_str());
         }
         ImGui::PopTextWrapPos(); ImGui::EndTooltip();
+    }
+    if (radio && !a.scanner.progress().running) {   // the detail behind the RATE tooltip: one (?) beside the box
+        std::string more;
+        char b[256];
+        if (need > 0) { snprintf(b, sizeof b, tr("This mode needs at least %s."), mspsText(need).c_str()); more += std::string(b) + "\n"; }
+        if (L.minHz > 0 || L.maxHz > 0) { snprintf(b, sizeof b, tr("This radio: %s to %s."), L.minHz > 0 ? mspsText(L.minHz).c_str() : "?", L.maxHz > 0 ? mspsText(L.maxHz).c_str() : "?"); more += std::string(b) + "\n"; }
+        more += tr("A higher rate shows more spectrum but needs more USB bandwidth and processor time: when the status bar reports samples lost on the radio side, choose a lower rate.");
+        if (run && a.engine.radioRate() > 0) { snprintf(b, sizeof b, tr("The radio runs at %s."), mspsText(a.engine.radioRate()).c_str()); more += std::string("\n") + b; }
+        ImGui::SameLine(0, 4 * gUi);
+        helpHint(tr("About the sample rate"), more.c_str());
     }
     // 3.5: the rate the radio really runs at (what its driver confirmed), not the rate after OnAir's own resampling: a chosen rate that is not
     // what the radio runs (a driver that rounds, offset tuning that runs the radio faster, "Decimate in OnAir") is said, with the reason

@@ -5,6 +5,7 @@
 #include "../ui2_internal.h"
 #include "dial_logic.h"
 #include "warn_queue.h"
+#include "advanced_logic.h"
 #include <vector>
 #include <unordered_map>
 #include <algorithm>
@@ -288,6 +289,15 @@ void warnFlush() {
     std::vector<warnq::Line>& q = warnQueue();
     if (const warnq::Line* l = warnq::pick(q)) statusText(l->error ? Status::Error : Status::Warn, l->text.c_str());
     q.clear();
+}
+
+bool advancedSection(const char* label, bool& open) {
+    ImGui::PushID(label);
+    if (ImGui::ArrowButton("##arrow", open ? ImGuiDir_Down : ImGuiDir_Right)) open = advanced::toggled(open);
+    ImGui::SameLine();
+    if (ImGui::Selectable(tr(label), false, ImGuiSelectableFlags_AllowOverlap)) open = advanced::toggled(open);
+    ImGui::PopID();
+    return open;
 }
 
 void statusText(Status st, const char* text) {
