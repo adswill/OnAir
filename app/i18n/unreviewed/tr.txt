@@ -4249,3 +4249,803 @@ A small DC added to I. With Q, cancels the carrier the radio leaks at its centre
 A small DC added to Q (see Carrier leak I).
 A small signed list kept by the OnAir maintainers: listed, reviewed and verified plugins.
 A software-defined radio. OnAir talks to it through its driver.
+While no QSO runs, the band follows the schedule (UTC). "auto" picks the band with the most decodes in the last hour and visits every band now and then.
+When this is on, the amateur radio contacts you decode (FT8, FT4, WSPR) and the QSOs you log are sent to map.on-air.dev for the public map: the callsigns of both stations, the mode, the band and frequency, the time, and where each station is as the centre of its locator square (4 characters, about 110 x 55 km, unless you choose 6). Your own station is drawn at your locator square, never at an exact location. Logbook notes, signal reports, your QRZ or other account details and your receiver location are not sent. Callsigns are public information, but this is your choice: it needs "Send data to map server" to be on as well, repeats are sent once, and you can turn it off at any time in the Server menu.
+Receive only. PilotAware P3i: 2-FSK 38.4 kbit/s on 869.525 MHz. Positions are what the aircraft broadcast openly. The aircraft type is shown as the raw code (its numbering is not public); no climb rate is sent.
+simulated aircraft around the receiver position, four made-up devices
+reports, the last 24 h
+This station has not sent that value.
+No weather station heard yet. APRS weather stations (the blue-green ones on the map) appear here with their temperature, wind, rain, humidity and pressure.
+Wind km/h
+Gust
+Rain 1 h / 24 h / today mm
+Humidity %
+Pressure hPa
+My callsign
+Messages to this callsign are marked "to you". Without an SSID every SSID of it counts. Empty: the APRS-IS login callsign (Feeds). Switch on the "APRS message to me" automation for a notification.
+Bulletins
+No bulletin heard yet. Bulletins (BLN0-9), announcements (BLNA-Z), group bulletins and weather service bulletins (NWS, SKY, CWA, BOM) are listed here.
+copies
+Only mine
+Only the conversations with your callsign.
+No APRS message heard yet. Messages between stations appear here as conversations, with their acknowledgements.
+new to you
+rejected
+no ack heard
+No digipeater heard yet. Frames show them in their path once they repeat a packet.
+Digipeater
+Repeats
+IGate
+looping
+silent
+Packet on the 11 m / CB band: 27.235 MHz, FM. CB rules differ by country; check yours.
+How many frames (200) and stations (300) are kept before the oldest leave. Larger lists suit a full day of monitoring; they use more memory.
+Emphasis
+Fix bits
+Vote
+Several demodulators run side by side. When none of them gets a frame right, their copies are voted bit by bit and the few bits they disagree on are tried until the check fits. More frames at the edge of reception; frames made this way are marked [repaired by vote]. On by default.
+FM audio
+Radio IQ
+Radio IQ: an SDR (or a sound card carrying IQ). FM audio: a sound card on a radio's discriminator (9600 baud too) or speaker output (1200 baud), with the sound card chosen as the radio.
+Channel busy %.0f %% of the last 10 minutes by %d stations
+Median gap s
+Shortest s
+Airtime %
+Same text
+beacons fast
+big share
+same text again and again
+Winlink
+Channel use
+Digipeaters
+bundled
+user-installed
+outdated
+download pack
+Fetching 
+Everything is up to date.
+Updates available.
+Installed update: 
+No .tsv, .csv, .txt or .json file in that folder.
+Cannot read that file (or it is larger than 64 MB).
+Import into: %s
+line 
+Imported: 
+Dataset
+Version
+Status / updated
+Actions
+Credit
+View > Data packs
+Folder...
+Really reset
+Back to the bundled data: 
+Reset to bundled
+Updates (off by default)
+OnAir never fetches datasets by itself. With this switched on, the buttons below fetch a small manifest (manifest.json) from the sources you list, and only from them. Each file is checked against the sha256 and size in the manifest before it is installed. The data you imported yourself is never replaced without your click.
+Allow update checks (my click only)
+Offline mode
+No network access from this window while on
+Sources (a manifest is read from <source>/manifest.json):
+Add source
+A source is https://host[/path], with no user name, query or spaces.
+Check for updates
+switch on 'Allow update checks' first
+offline mode is on
+Install
+Ignored (address outside your sources):
+Manifest format (JSON): {"format":"onair-datasets-1","entries":[{"id","version","url","sha256","licence","size"}]}
+The reference data OnAir uses. Your own file layered over a dataset wins over the bundled one (by key for lists), and Reset to bundled removes it again. Map tiles, satellite elements and station lists that you download are in View > Data packs.
+Credits and licences of every dataset: Help > Credits (THIRD_PARTY.md). Data you import stays on your computer.
+Datasets
+Huffman table loaded
+Experimental
+PACTOR-I is decoded from its public description only; no real recording was available. PACTOR-II, -III and -IV have their own modes (physical layer only: their coding is proprietary and not decoded).
+PACTOR has no calling frequency: these buttons only jump to the digital part of each band.
+CRC failed (kept for memory ARQ)
+unproto / FEC repeat  
+repeat  
+memory ARQ  
+break-in  
+QRT  
+Side
+no packets yet
+Huffman table incomplete: unknown codes show as ~. Put the table of the public ARRL PACTOR page (Annex, section 9) in a file and load it:
+Load table##pac
+could not read the table
+Seen as
+speed level
+Detected from the signal only. The data cannot be decoded: PACTOR-II, -III and -IV are proprietary (SCS) and their coding is not public. The PACTOR-II / -III / -IV modes show the symbols.
+tone pair
+control signals
+repeats
+memory ARQ saves
+changeovers
+connect packets
+Physical layer only
+The channel coding of PACTOR-II, -III and -IV is proprietary (SCS) and not published. This mode finds the carriers, the symbol clock and the repeating frame structure and shows the symbols; it does not produce text.
+The signal on the channel looks like
+occupies about
+clock line
+constellation
+estimate, no equaliser
+analysis
+frame repeats
+constant part
+none found yet
+Newest symbols: timing recovered and power normalised, no equaliser yet
+The newest phase steps of the first carriers (one digit per symbol, 0 to 3 = steps of 90 degrees in D-QPSK):
+analyses
+with a signal
+Show only pages whose address, name or text contains this.
+POCSAG + FLEX (both)
+Decode POCSAG and FLEX at the same time on this channel, whichever mode entry is selected. They share one demodulator; only the channel you are tuned to is heard, so use it when a network or neighbouring channels carry both.
+POCSAG is the ITU-R M.584 / CCIR Radiopaging Code No. 1 (RPC1): the same signal, so CCIR paging on the pager bands is decoded here at 512, 1200 and 2400 baud. The CCIR 5-tone selective calls are in the Tones mode.
+Selective call tones (CCIR / ZVEI / EEA / EIA / DZVEI...)
+Also decode five-tone sequential calls (CCIR, ZVEI1/2, EEA, EIA, DZVEI) on the same channel audio, alongside POCSAG and FLEX. They appear in the table with the standard in the Protocol column and the digits as the message.
+Hide automatic pages
+Hides the capcodes that send the same text at a steady pace (test and keep-alive pages), as found in View > Insights > Pagers.
+Combine repeats
+Networks send a page more than once. When a copy has code words the error correction cannot repair, the same words from an earlier copy of the same page are used, so the message comes out complete. Pages made this way are marked.
+Repair text
+When a code word is lost, the missing characters are filled in from words this address sent before, but only when one reading clearly beats the others. Guessed characters are shown in colour and listed in the tooltip; characters that cannot be guessed stay as ?.
+Read positions and fields
+Finds coordinates (decimal, degrees and minutes, UTM, MGRS) and place names from pager_places.csv (name,lat,lon per line) in the data folder, names the parts each address always sends, and groups pages of several addresses about one event. All of it stays on this computer.
+Include medical pages
+Off by default for privacy: pages that look medical are not analysed, grouped or learned from.
+Name this address
+Ignore this address
+Right-click to ignore this address.
+Right-click to choose how pages to this address are read, or to ignore it.
+Repaired from %d copies of this page: code words lost in this copy were taken from an earlier one.
+Show ignored
+Ignored pages are shown
+Hide ignored
+Ignore list
+Capcodes (RICs) whose pages are hidden from Messages, separated by spaces or commas; a range like 2000-2099. Works for POCSAG and FLEX. The pages are still received.
+Import names...
+Could not read the file
+added
+replaced
+Load capcode names from a CSV file: columns capcode (or a range like 1000-1099), name, category, protocol (POCSAG, FLEX or empty for both). Semicolon or tab separated files work too. Names with the same capcode and protocol are replaced, the rest stay.
+Export names...
+Could not write the file
+Save the capcode names as a CSV file (opens in a spreadsheet).
+Clear names
+Find pagers
+No known pager frequencies for your region.
+Listens 20 s on each known pager frequency of your region and stops where a page is decoded.
+Stop finding
+Found pages here.
+No pages heard on the known frequencies.
+Listening on %.4f MHz (%d of %d).
+Nothing heard yet. Your radio is wide enough to decode every pager carrier in its band at once.
+Turn on Whole span
+No thanks##pgwide
+Scan the span for pagers
+Looks at every 25 kHz channel of the capture for a minute and a half and lists those that send POCSAG or FLEX with their speed and page count. Click a row to tune to it.
+Scan again##pgscan
+Stop scanning##pgscan
+Scan finished (%.0f s of signal).
+Scanning the span: %.0f s of signal. Pages come in bursts, so give it a minute.
+Frequency MHz
+Pages
+no pages yet
+least attenuation: this radio sets its own level
+can be damaged by strong signals
+The amp can fry itself on strong signals while it is on. Leave it off unless the antenna is weak and nothing strong is near.
+IP datagrams
+Write them to a pcap file
+Every IP packet (DVB-H MPE, DVB-C2 GSE) goes to broadcast_ip.pcap in the data folder (libpcap, link type RAW). Open it in Wireshark. Switching it on again starts a new file.
+Advanced: forward over UDP
+port
+whole IP packets (not just the UDP payload)
+Off: the payload of each UDP datagram goes to the address, so a player can open udp://@:port (port 0 keeps each datagram's own port). On: every IP packet is sent whole, for an analyser.
+forward
+pcap: %llu packets, %.1f MB in %s
+UDP: %llu datagrams to %s:%d, %llu not UDP, %llu send errors
+the L1 signalling part 2 has not been decoded yet
+data slice %d PLP %d: %s %s, payload %s
+density
+clusters
+no errors
+Satellite by its own network table:
+transponders
+guide of other transport streams (EIT other)
+voice noise remover
+Voice noise remover (neural)
+Removes steady background noise from speech with a small neural network (RNNoise). For voice only: it treats music and data tones as noise. Adds about 20 ms of delay.
+Removes steady background noise from speech with a small neural network (RNNoise). For voice only: it treats music and data tones as noise, so leave it off for those. Adds about 20 ms of delay.
+Type the exact frequency in Hz (20 to 20000).
+Remove CTCSS/DCS tone
+Cuts the sub-audible tone (CTCSS 67 to 254 Hz, DCS) that two-way radios send under the voice, with a steep 300 Hz high-pass like the radios use. Leave it off for music.
+Stop recording
+Record audio (WAV)
+only while the squelch is open
+Nothing is written to the recording while the squelch holds the sound off.
+Swap L/R
+Left only
+Right only
+Fast
+Slow
+SNR (noise)
+DCS code
+Flat
+Voice
+Music
+Audio: squelch, filters, EQ, notch, AGC, output ...  (Alt+Up / Alt+Down: volume, Alt+M: mute)
+settings are kept for this mode
+Audio control on
+Switches the whole chain below. Off: the sound is exactly as the mode makes it.
+opens at %.0f dBFS
+opens at %.0f dB over the noise
+closes %.0f dB lower (hysteresis)
+opens only while this sub-audible tone is present (about 0.2 s)
+octal code, for example 023
+hang %.0f ms
+tail elimination %.0f ms
+Delays the sound a little so the burst of noise at the end of a transmission is cut off before it is heard.
+open  (measure %.0f)
+closed  (measure %.0f)
+High-pass
+Low-pass
+Audio bandwidth: AM 100-5000, NFM 300-3000, SSB 300-2700 Hz (already set for each kind of mode)
+Equalizer
+Notch
+Finds a steady whistle and cuts it, following it as it drifts (an adaptive line enhancer).
+cutting about %.0f Hz
+De-emphasis
+Leave off unless the mode does not de-emphasise by itself (FM broadcast: 50 us Europe, 75 us Americas).
+gain now %+.1f dB (no boost of the noise between transmissions)
+clarifier %+.0f Hz
+Shifts the whole sound up or down, for a single-sideband station that is a little off tune.
+CW tone %.0f Hz
+The pitch of the CW tone you hear. The receiver makes 700 Hz; this moves it.
+Noise reduction (spectral gating) is in Audio cleanup, the button next to this one.
+not found: using the default
+Remembered for this mode; used the next time the mode's sound starts. A device that is gone falls back to the default.
+latency %.0f ms
+Sound queued before playback starts. Lower: less delay, but more risk of dropouts. Applies to modes that do not set their own.
+Output rate: the mode's own (48 kHz); the system converts it.
+solo
+Solo: only this receiver's sound plays, the others are muted.
+mute
+Reset audio to defaults
+CLIP
+ADC headroom %.1f dB (target %.0f dB): the robust peak is that far below full scale
+Peak %.1f dBFS, rms %.1f dBFS, crest %.1f dB, clipped %.3f %%
+Noise floor %.1f dBFS per bin, %.1f dB over the ADC's own noise; channel SNR %.1f dB
+Overloads: %d
+Red lamp: the ADC clipped in the last 2 s
+Now: %s, %s, %.1f dB
+My own headroom target
+Off: the mode's own (%.0f dB). How far the signal's peaks stay below the ADC's full scale.
+Max gain
+Step size
+Optimise once: the spacing of the sweep (auto: about 10 steps over the range). Safe start: the ramp's step (auto: 3 dB).
+Loop speed
+How quickly Auto reacts (hold and settle times are divided by it). Overloads are always acted on at once.
+Settle time
+Wait after each change before measuring, on top of the radio's own %.2f s (a decoder needs time to re-lock).
+Measure time
+My own Safe start rise
+Safe start ramps up from the lowest gain until the noise floor has risen this much (the mode's: %.0f dB): the antenna's noise is then above the radio's.
+Quality metric
+What Optimise once maximises. The mode's: %s. A decoder number (MER / SNR / BER / lock) is used only while it locks; else the channel SNR from the spectrum.
+Auto v2: climb the measured SNR / decoder quality (off: the old headroom loop)
+Auto v2 tries a neighbouring gain now and then and keeps it when the decoder (or the SNR in the channel) gets better, with no clipping, headroom floor and no intermodulation. The old loop holds a fixed headroom.
+Auto also checks for intermodulation (a short +3 dB step now and then)
+Stages it may adjust
+Let auto gain switch the amp (default off)
+History (gain, quality)
+Gain steps of this unit
+The tables hold typical gain steps; a real tuner differs by several dB from unit to unit. This steps through every gain once (about 30 s, antenna disconnected or any steady noise), measures the real steps and keeps them for this unit. It also tells you when the gain control does not work.
+Measure my gain steps
+Calibrated: %d steps, largest difference from the table %.1f dB
+Remembered gains
+mode %s, from %s MHz: %.1f dB (%s %.1f)
+Use the remembered gain
+Auto gain settings: targets, limits, stages, history, remembered gains
+reduce the gain
+Stages
+follows overall
+Steps (dB):
+Set by hand it replaces what the overall gain gives this stage. Touching it turns Auto gain off.
+Reset to overall gain
+Every stage follows the overall gain again.
+Back to the gain from before the last Optimise once / Safe start
+ADC
+floor %+.0f dB over ADC
+The noise floor is %.1f dB above the ADC's own noise (%.1f dBFS per bin). Below about %.0f dB more gain buys sensitivity; far above it, gain only costs headroom.
+Auto gain: searching ...
+Why this gain?
+Re-optimise
+Searches 4-6 gains again (about 3 s) and keeps the best one for this mode and band. Auto does this by itself at start, after a retune and in a new band.
+Auto gain: %s %.0f %% (%.1f dB) ...
+Auto gain: %s
+About rules
+That file could not be read (or it is too large).
+Not a usable backup: 
+Not an OnAir backup (no readable manifest).
+The backup does not match its manifest: 
+Secrets: 
+The secrets block is damaged.
+settings.txt in the backup is damaged.
+settings that need a tick were left out
+files would be written
+kept as they are
+settings would be set
+Could not make the safety backup, so nothing was restored: 
+files restored
+settings set
+Close OnAir and start it again now, without changing anything first: a running OnAir would write its old settings over the restored ones.
+Backup and restore
+Make a backup
+One .onairbackup file (a plain zip) with what you tick below. Recordings, models and the codec files are not included.
+Include secrets (voice keys, QRZ / Club Log / eQSL and other credentials)
+Warning: secrets are encrypted with your passphrase (PBKDF2, AES-256, HMAC). Without the passphrase they cannot be recovered, and OnAir cannot reset it. Keep the file private. Voice keys that are protected by this computer's keychain will not open on another computer.
+Passphrase again
+The two passphrases differ.
+The passphrase needs at least 8 characters.
+Save backup ...
+The file could not be written.
+Backup saved: 
+secrets encrypted
+no secrets
+files were too large or unreadable and were left out
+Automatic backup
+Back up once a week (without secrets)
+Folder:
+Restore from a backup
+Open backup ...
+Made by OnAir
+Tick what to restore:
+files
+This backup holds encrypted secrets (voice keys, credentials). Enter its passphrase to restore them; leave it empty to restore everything else.
+Backup passphrase
+Secrets unlocked.
+settings in this backup are never restored (credentials in the plain part, odd names).
+These settings can open the program to the network, change server addresses, uploads, transmit options or paths. They are NOT restored unless you tick them:
+Merge: keep what is here, add what is missing
+Replace: overwrite with the backup's copy
+Dry run (change nothing)
+Restore ... (overwrites)
+Restore now
+Click Restore now again to overwrite. A safety backup is made first.
+Red Button (MHEG-5 interactive TV)
+Runs the application from the carousel with a subset of MHEG-5. Tested with synthetic carousels only, not with a real UK broadcast.
+Start Red Button
+No start-up application in the carousel yet.
+no DSM-CC carousel found
+Data services: the files of the data carousels are shown (name, size, save to disk, text, pictures, MHEG-5 object tree and scene drawing); interactive pages are not run, except by the limited Red Button subset below. EXPERIMENTAL: untested on a real broadcast stream, and the Hong Kong DTMB MHEG-5 profile (weather and stock pages) is not verified.
+Save all files
+Refresh preview
+object carousel
+object carousel (gateway not yet received)
+data carousel
+Complete
+not yet
+Select a file to preview it.
+This file is not complete yet (the carousel is still being received).
+MHEG-5 file (ISO/IEC 13522-5). Interactive links not followed.
+Scene %dx%d: %zu drawn items, %d links and %d programs (not run)
+Show the object tree
+parse stopped:
+Open download page
+Personal information
+The debug dump and the screenshot contain personal information.
+The debug dump contains personal information.
+The screenshot contains personal information.
+They can hold what you entered in OnAir (keys, passwords, callsigns, positions, messages) and information about this computer. Anyone you send the zip to, or who can see the GitHub issue, can read it.
+You can leave them out: press Abort and untick them. The report is then much less useful to find the problem.
+By pressing "I agree, continue" you confirm that you were told this personal information is saved in the zip and is sent along when you share it.
+I agree, continue
+Abort
+Report a problem
+OnAir saved its current state.
+OnAir crashed the last time it ran. Its state at the crash was saved.
+OnAir did not respond for a while. Its state at that moment was saved.
+OnAir did not respond the last time it ran, and was closed. Its state at that moment was saved.
+Answer the three questions and press Save. Attach the zip to a new issue on GitHub (github.com/adswill/OnAir/issues). Nothing is uploaded by OnAir.
+No stack dump
+What were you doing?
+How can you reproduce it?
+What is the core problem, or what do you want changed?
+Troubleshooter (optional)
+In the zip
+Debug dump: the stacks of all threads
+Screenshot of the OnAir window
+Information about this computer (processor, SIMD, graphics, memory)
+Log, newest part
+The crash report of the last run
+The stack memory and the screenshot can hold personal data: keys, passwords, callsigns, positions, messages. Leave them out if that matters. Log lines that may hold a key, a token or a password are left out, and folder paths are shortened.
+Show the information about this computer
+Saved. Attach this file to a new GitHub issue.
+Could not write the zip file.
+Show recording##iq
+Skip silence
+Audio recording writes to the file only while there is sound, like a squelch: the silent parts are left out, with a short lead-in and tail kept around each burst of sound.
+Keep recording
+Audio recording carries on when you change the mode or the frequency, or stop the receiver. Off: it stops by itself then. The Stop button always works.
+Show recording##aud
+Hear this channel
+Play the tuned channel through the speakers in any mode, to recognise a signal: the radio's samples are demodulated as USB, LSB, narrow FM or AM. Stays silent while the mode plays its own sound.
+Outputs...
+Where "Hear this channel" plays: the output device, a second output (for example a virtual audio cable for fldigi or WSJT-X) and a local network stream
+rec
+Recording the radio's raw samples: click to stop
+Record the radio's raw samples (IQ) to a file, in the format chosen under Record IQ in the side panel
+Chart
+Photo
+Colour SSTV
+Chooses for the picture: Chart for a black and white weather chart, Colour SSTV for a colour SSTV picture, Satellite for weather satellites, Photo for the rest
+Weather charts: slant and line start fixed, broken lines repaired, specks removed, black and white levels tuned around the ink threshold, text sharpened. Never blurs thin lines
+Photos and slides: specks removed, gentle edge-preserving denoise, auto levels, sharpening
+Weather satellites: stripes evened out, broken lines repaired, specks removed, auto levels, local contrast (CLAHE), light sharpening
+Colour SSTV: slant fixed, broken lines repaired, colour fringes (chroma offset) fixed, chroma noise smoothed, colour cast removed, auto levels
+Your own settings (any slider in the settings switches to this)
+Sea, land, cloud
+Temperature (infrared)
+Geometry
+Automatic slant
+Measures the clock error from how the line starts drift down the picture and straightens it
+Slant (px per line)
+Automatic line start
+Finds the sync bar or margin and turns the picture round so it is not split in two
+Line start shift (px)
+Repair broken lines
+Line jitter
+Lines up each line with the ones around it (timing jitter)
+Width as received
+Fax width
+Noise
+Remove specks
+Even out stripes
+Even out bands
+Denoise
+Non-local means
+Stronger and slower than the default bilateral filter (not used while a picture is still arriving)
+Deinterlace
+Chart levels
+Black ink and white paper found from the picture; the step between them made harder without making thin lines jagged
+Auto levels
+Local contrast (CLAHE)
+Detail and colour
+Sharpen
+Sharpen radius
+Upscale x2
+Lanczos, held to the range of the pixels around (no ringing); not used while a picture is still arriving
+Colour fringes
+Moves the colour back under the brightness (SSTV chroma offset) and smooths the colour noise more than the detail
+Colour cast
+Enhance
+Shows the picture enhanced. The picture as received is always kept and saved as it is
+Enhancement settings
+after
+before | after
+Before and after: the part left of the line is the picture as received
+Hold to compare
+Save enhanced PNG...
+Apply to all new images
+new pictures start enhanced, and the gallery keeps an enhanced copy next to each one
+enhancing...
+error
+settings##x
+Host
+Key / id line (optional)
+Add a target...
+more frames like it
+SondeHub (tracker.sondehub.org)
+off by default, see note
+SondeHub upload is switched off until SondeHub has validated OnAir's decoders (see issue #526)
+The SondeHub database and map. Not APRS-IS: OnAir sends the frames over HTTPS in SondeHub's own format, every 15 s.
+last upload:
+Uploader callsign
+Antenna (optional)
+Send my station position (shown on the SondeHub map)
+Chase car: send my moving GPS position every 30 s
+Needs a live GPS position (Radiosonde map > My position > GPS). Without one the chase position is not sent.
+The uploader callsign needs 3 to 64 characters.
+What is sent##sondehubjson
+Station record (PUT /listeners):
+Last telemetry upload (PUT /sondes/telemetry, gzip-compressed):
+SondeHub's last answer:
+Advanced##sondehubadv
+upload every (s)##sondehub
+SondeHub's own uploader uses 15 s. While a DFM or Meisei sonde is heard the wait is 1.5 times longer (at most 30 s) so SondeHub's checks get enough points.
+Contact e-mail (optional, only the SondeHub admins see it)
+Server##sondehubsrv
+last line:
+Callsign-SSID
+beacon every (min)
+Not a valid callsign (like DG9BFC-10).
+Everything that sends what you receive to a website or service. Each one is off until you tick it. Your callsign and location are in My station.
+APRS-IS
+Receive-only: packets heard on the air go to APRS-IS, nothing from the Internet is ever sent out on the air. Your passcode stays in your settings only.
+Not a valid callsign (like LY1ABC or LY1ABC-10).
+Advanced##aprsgate
+packets per minute, all
+packets per minute, per station
+same packet again after (s)
+WSPRnet
+Send WSPR spots to WSPRnet (wsprnet.org)
+WSPR decodes only. Spots are public. A valid amateur radio callsign and locator are required.
+Radiosonde upload (SondeHub, APRS-IS)
+ADS-B aggregators
+Send to aggregators (each target is off until you tick it, with your own account details)
+AIS aggregators
+KISS (packet radio)
+Your callsign, location and antenna height in one place. The uploads, the maps and the sonde look angles use them.
+Use it for all upload targets
+Copies this callsign into PSK Reporter, WSPRnet (without the -SSID), SondeHub and the radiosonde APRS-IS targets. The APRS-IS passcodes stay as they are.
+No location set yet.
+locator or latitude, longitude##stnloc
+Set location from the map
+Location settings...
+Antenna height
+Own height (m)##sondeown
+Set your antenna height above sea level, in metres. It goes into the station position of the uploads and is used for the line-of-sight angle to a sonde. Press Enter.
+Height is 0 m: set your antenna height above sea level.
+For a map or navigation program that takes a GPS: the sonde chosen in the radiosonde list is sent as GPS sentences.
+Selected sonde in Google Earth
+Upload to websites
+Send to programs
+Share my radio
+My station
+Serial / NMEA output
+Install the Aaronia RTSA-Suite PRO
+OnAir drives the SPECTRAN V6 and V6 ECO through Aaronia's RTSA API library, which comes with the RTSA-Suite PRO. OnAir cannot include it.
+Aaronia offers the RTSA-Suite PRO for Windows and Linux. On a Mac, use the SPECTRAN from a Windows or Linux computer.
+Download the RTSA-Suite PRO for Windows from aaronia.com/downloads and install it (with its SPECTRAN V6 driver).
+Download the RTSA-Suite PRO for Linux from aaronia.com/downloads and install it (to /opt/aaronia-rtsa-suite).
+Add Aaronia's udev rule as its installer explains, then unplug and replug the SPECTRAN.
+Restart OnAir and press the refresh button next to the radio list.
+Open Aaronia downloads
+SPECTRAN notes
+Install the Tektronix RSA API
+OnAir drives the Tektronix RSA306, RSA500A and RSA600A through Tektronix's RSA API library, a free download from tek.com. OnAir cannot include it.
+Tektronix offers the RSA API for Windows and Linux. On a Mac, use the analyser from a Windows or Linux computer.
+Close SignalVu-PC if it is open.
+Download the RSA API for Linux from tek.com (Support > Software, search for "RSA API") and install it as its notes explain, with its udev rule.
+Open the RSA API download
+Tektronix RSA notes
+Set up the RX888 MkII on Windows
+OnAir talks to the RX888 MkII over USB with libusb. On Windows the radio needs the WinUSB driver from Zadig for both USB IDs: 04B4:00F3 (boot loader) and 04B4:00F1 (running, "RX888mk2"). Use a USB 3 port; official packages include SDDC_FX3.img in the codecs folder.
+On macOS and Linux this Windows driver step does not apply; use udev rules on Linux if the radio is not listed.
+Install WinUSB with Zadig (zadig.akeo.ie): Options → List All Devices.
+Install WinUSB for 04B4:00F3, then again for 04B4:00F1 (RX888mk2).
+Unplug the USB cable, plug into a USB 3 port on the computer, then press refresh in the radio list.
+Install OnAir's udev rules (install-udev-rules.sh), then unplug and replug the radio.
+Open Zadig
+RX888 notes
+The IC-R8600 needs Icom's firmware file
+The I/Q OUT port of the IC-R8600 has no program of its own: OnAir loads Icom's firmware into its RAM each time (nothing is flashed to the radio). The file is Icom's, so OnAir cannot include it.
+Copy that file to this computer.
+Open Radio settings for the radio and choose Import Icom firmware.
+Set up the IC-R8600 I/Q port on Windows
+OnAir talks to the IC-R8600 I/Q port over USB with libusb. On Windows it needs the WinUSB driver for both USB IDs: 0C26:0022 (before the firmware) and 0C26:0023 (running). Icom's own driver, HDSDR and OnAir cannot share the port.
+This is a Windows driver problem. On this system, close any other program that uses the radio, unplug the I/Q USB cable, plug it in again and press the refresh button.
+Close HDSDR and any other program that uses the radio.
+In Zadig (zadig.akeo.ie), List All Devices and install WinUSB for 0C26:0022, then again for 0C26:0023 once it has appeared.
+Unplug and replug the I/Q USB cable, then press the refresh button.
+The RX888 came back on the Cypress driver
+OnAir loaded the RX888 firmware, and the radio then reconnects as USB ID 04B4:00F1. The Cypress driver from the official RX-888 setup (the one HDSDR and ExtIO use) has that device. OnAir talks to the radio with libusb instead, and it does not ship a driver.
+This is a Windows driver. On this system, unplug the radio, plug it into a USB 3 port and try again.
+Install the WinUSB driver once with Zadig (zadig.akeo.ie): Options, List All Devices, choose the device whose USB ID is 04B4:00F1, choose the driver WinUSB, then Install.
+Do the same for 04B4:00F3 if OnAir can no longer see the radio before it starts.
+Unplug the radio, plug it into a USB 3 port and press the refresh button.
+The RX888 did not come back after its firmware loaded
+Starting the RX888 loads a program into its USB chip. The radio disconnects (that is the USB sound) and connects again as a new device. OnAir looked for that new device and it did not show up in time.
+Unplug the radio, plug it into a USB 3 port on the computer and press the refresh button.
+Try once more.
+In Zadig (zadig.akeo.ie), List All Devices and install the WinUSB driver for USB ID 04B4:00F1. The USB package from the official RX-888 setup hides this device from OnAir, and OnAir does not ship a driver.
+Press the refresh button.
+The radio is busy
+Another program, or another receiver in OnAir, is using this radio. Only one can use it at a time.
+Close the other program (another SDR program, a second OnAir, a command line tool).
+Unplug the radio, plug it in again and press the refresh button next to the radio list.
+This account may not use the radio
+The radio is plugged in, but the system does not let your account open it.
+If it still fails, close other SDR programs.
+The radio has the wrong driver
+The system gave the radio a driver OnAir cannot use.
+Close other SDR programs that may have taken the radio.
+Plug the radio in on USB 3 for an RX888 MkII.
+Install WinUSB with Zadig (zadig.akeo.ie) for 04B4:00F3 and 04B4:00F1, then unplug and replug.
+Picture deleted.
+Undo##picdel
+Delete this picture (Undo for a few seconds)
+Operating system
+Processor
+Instructions
+Memory (RAM)
+Graphics card
+Graphics API
+GPU computing
+FFmpeg
+Item
+Minimum
+Recommended
+This computer
+Green: OK. Amber: works, below the recommended. Red: below the minimum.
+Trying the encoders of this computer...
+work on this computer
+Media
+FFmpeg name
+works
+missing (optional)
+Looking for the radio drivers and the radios plugged in...
+Copy to clipboard##usb
+Copies the USB radio drivers list as text
+Driver or radio
+ready
+cannot be opened
+No radio OnAir knows is plugged in.
+Hardware
+Copy to clipboard
+Copies everything on this page as text, for a bug report or a forum post
+Minimum requirements
+Media support
+USB radio drivers
+ship
+call sign
+Rare catch
+Dossier
+Latest messages
+Search everything heard
+Call sign, ICAO address, MMSI, frequency (162.025) or a word
+The message history could not be opened.
+Not heard yet.
+First heard (UTC)
+Last heard (UTC)
+Rare catch alerts
+Nothing yet. Findings appear here as the decoders hear things.
+Area
+Finding
+Set your call sign and locator in the Ham radio mode to see who hears you.
+Who hears me (FT8, FT4, JS8)
+No station has called or answered you yet.
+Their report
+Your SNR
+Balance
+Their report of you minus your SNR of them: above 0 they hear you better than you hear them
+Antenna pattern from decodes
+APRS network health
+every
+Talkgroups: busiest hours (local time)
+No talkgroup calls yet (DMR, P25, NXDN, TETRA, trunked systems).
+Busiest
+Next busy
+Trunk load (Erlang B)
+Automatic and test pages
+None found yet: a capcode needs seven pages of the same text at a steady pace.
+Learned broadcast schedules (UTC)
+None yet: a slot is learned after decodes at the same time on three days.
+Thermals (FLARM, OGN): last 30 minutes
+None yet: a thermal is a glider circling and climbing. They also show on the FLARM map.
+Altitude band
+Gliders
+Where
+Last used (UTC)
+HFDL propagation: share of squitters heard per UTC hour
+No HFDL ground station heard yet. Learned over days; kept between runs.
+Best frequency this hour: %d kHz (%.1f stations' worth of squitters)
+Manoeuvre alerts (emergency squawks, steep descents and climbs, sharp turns, go-arounds) appear under Findings.
+AIS ducting
+Set the receiver position (Settings) to measure AIS ranges.
+Normal range %.0f km (%zu samples), ducting beyond %.0f km, farthest ever %.0f km
+Ducting now, since %s UTC
+No ducting now.
+NAVTEX warnings in force
+None: warnings are kept from the NAVTEX messages decoded, until cancelled or expired.
+until %s UTC
+Mesh census (Meshtastic, MeshCore, LoRa APRS, MeshCom)
+No mesh packet yet.
+Roles: %s
+Hops (packets): %s
+Busiest hours (UTC): %s
+Fewest hops
+Airtime
+LoRaWAN health
+No LoRaWAN frame yet (LoRaWAN mode, or the mesh mode's LoRaWAN channels).
+This hour: %u join requests, %u join accepts, %u uplinks, %u downlinks
+Spreading factors, last 24 h: %s
+My water meters (wireless M-Bus)
+Mark your own meter in the Wireless M-Bus mode (Meters, select it) to check it for leaks.
+Insights
+Findings
+Ham
+HF utility
+Aviation
+Marine
+IoT
+Broadcast and TV
+Satellites and science
+Analyse decodes
+Who hears me, antenna pattern, APRS health, talkgroup activity, trunk load, automatic pages, overdue broadcasts, aircraft manoeuvres, thermals, HFDL propagation, AIS ducting, NAVTEX warnings, mesh census, LoRaWAN health, my water meter. All of it stays on this computer.
+Clear findings
+Decoding ...
+Wrote
+Cannot write
+Test signal: %d frames sent, %d decoded correctly, %zu listed (SNR %.0f dB, offset %.0f Hz, clock %.0f ppm)
+Time (s)
+Sync err
+FEC fixed
+FEC
+bad
+Id (file name)
+Per subcarrier
+Cyclic prefix (samples)
+Carrier delay (symbols before each block)
+Carrier-off lead-in before each OFDM block (the transmitter's key-up delay); 0 = none
+Used subcarriers
+Pilot every n subcarriers (0 = none)
+Symbol rate below is the OFDM symbol rate; the block runs at symbol rate x (FFT size + cyclic prefix)
+Levels
+Symbol rate (Bd)
+Symbols on the air per second; with Manchester and the other line codes this counts the chips
+Deviation (Hz, 0 = symbol rate / 2)
+Gaussian BT
+Differential (DPSK)
+Gray-coded symbols
+Offset from the tuned frequency (Hz)
+Filter bandwidth (Hz, 0 = automatic)
+Pulse shape
+Line code
+Polarity
+Bit order
+Sync bit errors allowed
+Walsh coding k (0 = off, 2 to 6)
+k bits become one of 2^k Walsh code words of 2^k chips; the receiver picks the strongest correlation
+Cycle length (symbols, 0 = off)
+Sets the shortest cycle that holds the sync word and the longest frame
+Cycles it may miss
+Scrambler
+Taps (e.g. 9,5)
+Seed
+Field offset (bits)
+Field width (bits)
+Multiplier
+Adjust (bytes)
+Shortest (bytes)
+Longest (bytes)
+End flag
+HDLC bit stuffing
+Payload data
+Payload offset (bytes)
+Constraint length K
+Polynomials (octal, e.g. 0171,0133)
+Tail bits
+Symbol bits
+Field polynomial (hex)
+First root
+Root spacing
+Interleaver rows
+Interleaver columns
+Model
+Width (bits)
+Reflect in
+Reflect out
+First byte covered
+List frames with a wrong check value
+Scale
+Names (0=off, 1=on)
+Add a field
+Offsets count bits from the first bit after the sync word (after FEC and descrambling).
+when
+{name} is a field's value, {name.units} its units, {name.raw} the raw number; {_crc}, {_len}, {_hex}.
+Examples
+Nothing saved yet
+New
+Open file...
+Keep it in the data folder (modes/<id>.json)
+Save as file...
+Update the mode
+Register as mode
+In the mode list under CUSTOM MODES:
+Save it and list it as a mode of its own (group CUSTOM MODES): picking it tunes to its frequency and decodes the live signal on receiver 1
+Remove the mode
+Removed from the mode list (the entry goes at the next start); the definition file is kept.
+The definition is valid.
+The definition is valid, with warnings:
+Decode a recording with this definition, or a test signal made from it (random frame contents, with the noise and errors you set).
