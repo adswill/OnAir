@@ -2391,50 +2391,11 @@ Save the rewind	Geri sarmayı kaydet
 Seconds to keep after the event	Olaydan sonra tutulacak saniye
 FM broadcast	FM yayını
 Airband	Hava bandı
-DAB / VHF band III	DAB / VHF band III
-UHF TV	UHF TV
-868 MHz ISM	868 MHz ISM
-ADS-B 1090 MHz	ADS-B 1090 MHz
-Measuring %s (%d/%d)	%s ölçülüyor (%d/%d)
 Pick a radio first (the test signal and files cannot be measured)	Önce bir radyo seçin (test sinyali ve dosyalar ölçülemez)
-None of the measuring bands is inside this radio's range	Ölçüm bantlarının hiçbiri bu radyonun aralığında değil
-%s: the ADC is overloaded (%.2f%% of the samples clip). Lower the gain or add an attenuator.	%s: ADC aşırı yüklendi (örneklerin %.2f%% kadarı kırpılıyor). Kazancı düşürün veya bir zayıflatıcı ekleyin.
-%s: a strong signal (%.0f dB over the floor) overloads the ADC while other bands are starved at this gain. Add a band-stop filter for that band (an FM notch for the FM band) instead of lowering the gain.	%s: güçlü bir sinyal (tabandan %.0f dB yüksek) ADC'yi aşırı yüklerken diğer bantlar bu kazançta aç kalıyor. Kazancı düşürmek yerine o bant için bir bant durdurma filtresi ekleyin (FM bandı için bir FM çentiği).
-%s: the ADC level is high (%.1f dBFS rms), little headroom is left for strong signals. Lower the gain a little.	%s: ADC seviyesi yüksek (%.1f dBFS rms), güçlü sinyaller için az pay kaldı. Kazancı biraz düşürün.
-%s: the receiver noise is only %.1f dB above the ADC's own, so weak signals are lost. Raise the gain.	%s: alıcı gürültüsü ADC'ninkinden yalnızca %.1f dB yüksek, bu yüzden zayıf sinyaller kayboluyor. Kazancı artırın.
-%s: the receiver noise is only %.1f dB above the ADC's own and the gain is already at its maximum. Add a low-noise amplifier (LNA) next to the antenna.	%s: alıcı gürültüsü ADC'ninkinden yalnızca %.1f dB yüksek ve kazanç zaten en yükseğinde. Antenin yanına düşük gürültülü bir yükselteç (LNA) ekleyin.
-%s: the gain could be about %.0f dB lower without losing sensitivity, which gives more headroom against strong signals.	%s: duyarlılık kaybı olmadan kazanç yaklaşık %.0f dB düşürülebilir, bu da güçlü sinyallere karşı daha fazla pay verir.
-%s: the noise floor is %.0f dB higher than in the quietest band. Look for a local noise source (LED lighting, switching power supplies, computers), move the antenna away from it, or add a ferrite choke on the cable.	%s: gürültü tabanı en sessiz banttakinden %.0f dB daha yüksek. Yerel bir gürültü kaynağı arayın (LED aydınlatma, anahtarlamalı güç kaynakları, bilgisayarlar), anteni ondan uzağa taşıyın veya kabloya bir ferrit boncuk ekleyin.
-No %s stations were found, though there are normally some. Check the antenna and the cable; the band may also be empty in your area.	Normalde birkaç tane olmasına rağmen hiç %s istasyonu bulunamadı. Anteni ve kabloyu denetleyin; bant sizin bölgenizde boş da olabilir.
-The strongest %s station is only %.0f dB over the noise (a healthy antenna gives at least %.0f dB). Move the antenna higher or outdoors, or add a band filter and an LNA.	En güçlü %s istasyonu gürültünün yalnızca %.0f dB üzerinde (sağlıklı bir anten en az %.0f dB verir). Anteni daha yükseğe veya dışarıya taşıyın, ya da bir bant filtresi ve LNA ekleyin.
-The radio's clock is %+.1f ppm off. Enter %+.1f as the frequency correction (ppm) in the radio's settings.	Radyonun saati %+.1f ppm sapmış. Radyonun ayarlarında frekans düzeltmesi (ppm) olarak %+.1f girin.
-The radio's clock is %+.1f ppm off: fine.	Radyonun saati %+.1f ppm sapmış: sorun yok.
-ADS-B range is short: the farthest aircraft was %.0f nm away (a clear outdoor antenna reaches 150 nm or more); the weakest direction is around %.0f degrees. Move the antenna higher, with a clear view of the sky.	ADS-B menzili kısa: en uzak uçak %.0f nm uzaktaydı (açık havadaki bir anten 150 nm veya daha fazlasına ulaşır); en zayıf yön yaklaşık %.0f derece civarında. Anteni gökyüzünü net gören daha yüksek bir yere taşıyın.
-No aircraft at all in %.0f sectors of 10 degrees starting at %.0f degrees, while the neighbouring directions reach far: something blocks the view there (a wall, a hill, a building).	%.0f dereceden başlayan 10 derecelik %.0f dilimde hiç uçak yok, oysa komşu yönler uzağa ulaşıyor: orada görüşü bir şey kapatıyor (bir duvar, bir tepe, bir bina).
-ADS-B range: not enough positions yet. Run the ADS-B mode with the antenna position set for a few minutes, then run the report again.	ADS-B menzili: henüz yeterli konum yok. ADS-B kipini anten konumu ayarlı olarak birkaç dakika çalıştırın, sonra raporu yeniden çalıştırın.
-Nothing wrong found. The gain, noise floor and reference stations look healthy.	Sorun bulunamadı. Kazanç, gürültü tabanı ve referans istasyonlar sağlıklı görünüyor.
-Station health report	İstasyon sağlık raporu
-Gain: %.0f dB	Kazanç: %.0f dB
-%s: noise floor %.1f dBFS per bin, ADC margin %.1f dB, strongest signal %.0f dB over the floor, ADC level %.1f dBFS, clipping %.2f%%	%s: gürültü tabanı kutu başına %.1f dBFS, ADC payı %.1f dB, en güçlü sinyal tabandan %.0f dB yüksek, ADC seviyesi %.1f dBFS, kırpılma %.2f%%
-   %s stations found: %d, strongest %.0f dB over the floor	   %s istasyonu bulundu: %d, en güçlüsü tabandan %.0f dB yüksek
-The numbers are relative to the receiver itself (not calibrated to dBm).	Sayılar alıcının kendisine göredir (dBm'e kalibre edilmemiştir).
-Station health	İstasyon sağlığı
-Measures the noise floor and the ADC level on a few bands, looks for FM, DAB and DVB-T stations, and tells you what to change at the antenna. The receiver stops while it measures (about a minute).	Birkaç bantta gürültü tabanını ve ADC seviyesini ölçer, FM, DAB ve DVB-T istasyonlarını arar ve antende neyi değiştirmeniz gerektiğini söyler. Alıcı ölçüm sırasında durur (yaklaşık bir dakika).
-known carrier MHz (optional)	bilinen taşıyıcı MHz (isteğe bağlı)
 A carrier whose frequency you trust (an ATSC pilot, a cell tower's beacon, a time signal). The report gives the radio's clock error in ppm from it. Leave at 0 to skip.	Frekansına güvendiğiniz bir taşıyıcı (bir ATSC pilotu, bir baz istasyonu işaretçisi, bir zaman sinyali). Rapor radyonun saat hatasını ppm olarak bundan verir. Atlamak için 0 bırakın.
-Save report...	Raporu kaydet...
-Save as JSON...	JSON olarak kaydet...
-Noise floor	Gürültü tabanı
-ADC margin	ADC payı
-%.1f dBFS	%.1f dBFS
-%.0f dB	%.0f dB
 none found	hiçbiri bulunamadı
-%s: %d, best %.0f dB	%s: %d, en iyi %.0f dB
 Clock error: %+.2f ppm (%+.0f Hz at %.4f MHz)	Saat hatası: %+.2f ppm (%+.0f Hz, %.4f MHz'de)
 No carrier found at the frequency given	Verilen frekansta taşıyıcı bulunamadı
-What to do	Ne yapmalı
-ADS-B range by direction	Yöne göre ADS-B menzili
-Check station	İstasyonu denetle
 # interference hunter
 Unknown	Bilinmiyor
 Switching power supply	Anahtarlamalı güç kaynağı
