@@ -9,6 +9,7 @@
 #include "dect2/dsp/exact_resampler.h"
 #include "dect2/atv/atv_soundgate.h"
 #include "dect2/atv/atv_fm_pll.h"
+#include "dect2/atv/atv_fm_ifbw.h"
 #include <algorithm>
 #include <cmath>
 #include <cstring>
@@ -265,6 +266,8 @@ struct AtvSound::Impl {
     AtvSoundGate gate;                       // FM: noise gate and click suppressor on the audio (atv_soundgate.h)
     AtvFmPll pll;                            // FM: optional phase-locked loop in place of the discriminator (atv_fm_pll.h)
     bool pllOn = false;
+    AtvFmIfBw ifbw;                          // FM weak sound: the IF bandwidth follows the deviation (atv_fm_ifbw.h), only with pllOn
+    double ifApplied = 100e3;                // the IF bandwidth the sound IF low-pass was last designed for (Hz)
     std::vector<float> t1i, t1q, t2i, t2q, t3i, t3q, aud, disc, zero, mi, mq;
     double deemX1 = 0;
     std::vector<cf32> rin, rout;
@@ -287,6 +290,7 @@ void AtvSound::configure(double fs) {
     s.gate.configure(s.fs2);
     s.gate.setGateOn(gate_);
     s.pll.configure(s.fs2);
+    s.ifbw.configure(s.fs2);
     s.pllOn = pll_;
     reset();
 }
@@ -325,6 +329,7 @@ void AtvSound::reset() {
     s.gain = 0;
     s.gate.reset();
     s.pll.reset();
+    s.ifbw.reset();
     present_ = false; devKhz_ = 0; levelDb_ = -120; trim_ = 0;
     setSystem(s.devHz / 1e3, s.tauUs);
 }
@@ -404,6 +409,19 @@ void AtvSound::process(const cf32* x, size_t n, std::vector<float>& out) {
         if (present_) trim_ = std::max(-20e3, std::min(20e3, trim_ + 0.3 * mean));
         devKhz_ = am_ ? 0.f : (float)(s.devMax / 1e3);
         s.envSum = s.envSq = s.devMax = s.meanSum = s.fSq = 0; s.statN = s.meanN = 0;
+    }
+    // weak FM sound (off by default): the IF bandwidth follows the deviation, the sound IF low-pass is redesigned when it moves 3 %
+    // (the redesign restarts the filter, so it is not done for every small step)
+    if (!am_ && s.pllOn) {
+        s.ifbw.update(disc.data(), n2);
+        const double w = s.ifbw.widthHz();
+        if (std::fabs(w - s.ifApplied) > 0.03 * s.ifApplied) {
+            s.s2.design(lowpass(w / 2, std::min(150e3, s.fs2 - w / 2), s.fs1, 55, 301), s.d2);
+            s.ifApplied = w;
+        }
+    } else if (s.ifApplied != 100e3) {
+        s.s2.design(lowpass(100e3, std::min(150e3, s.fs2 - 100e3), s.fs1, 55, 301), s.d2);
+        s.ifApplied = 100e3;
     }
     // optional (off by default): the phase-locked loop gives the frequency in place of the discriminator, for weak signals
     if (!am_ && s.pllOn) s.pll.process(s.t2i.data(), s.t2q.data(), n2, disc.data());
