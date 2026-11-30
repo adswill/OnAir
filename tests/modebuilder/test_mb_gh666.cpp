@@ -30,22 +30,27 @@ static std::string fskJson(const std::string& extra) {
            std::string(R"("frame":{"length":{"mode":"fixed","bytes":16}},"crc":{"preset":"CRC-16/CCITT-FALSE"})") + (extra.empty() ? "" : "," + extra) + "}";
 }
 
-// RRC: the root raised cosine has unit energy (sum of squares at symbol spacing = 1) and its autocorrelation is zero at
-// nonzero symbol lags; the raised cosine is zero at every nonzero integer lag. The tails fall off as 1/t^2, so +-200 symbols is enough.
+// RRC: the root raised cosine has unit energy and its autocorrelation is zero at nonzero symbol lags. Both are properties of the
+// continuous pulse, so the sums run over 8 samples per symbol and are scaled by the sample spacing (1/8 symbol); one sample per
+// symbol does not show them. The raised cosine itself is 1 at 0 and zero at every nonzero integer lag. The tails fall off as
+// 1/t^2, so +-200 symbols is enough.
 static void testRrc() {
     const double beta = 0.35;
+    const int sps = 8;
+    const double dt = 1.0 / sps;
     double energy = 0;
-    for (int k = -200; k <= 200; k++) energy += rrcTap(k, beta, true) * rrcTap(k, beta, true);
+    for (int n = -200 * sps; n <= 200 * sps; n++) { const double h = rrcTap(n * dt, beta, true); energy += h * h * dt; }
     CHECK(std::fabs(energy - 1.0) < 0.01);
     for (int m = 1; m <= 3; m++) {
         double acc = 0;
-        for (int k = -200; k <= 200; k++) acc += rrcTap(k, beta, true) * rrcTap(k + m, beta, true);
+        for (int n = -200 * sps; n <= 200 * sps; n++) acc += rrcTap(n * dt, beta, true) * rrcTap(n * dt + m, beta, true) * dt;
         CHECK(std::fabs(acc) < 0.01);
     }
     CHECK(std::fabs(rrcTap(0, beta, false) - 1.0) < 1e-9);
     for (int k = 1; k <= 10; k++) CHECK(std::fabs(rrcTap(k, beta, false)) < 1e-6);
-    // the parsed definition carries the roll-off, and the generator reaches the same taps through the public function
-    Definition d = defOf(fskJson(R"("filter":{"pulse":"rrc","rolloff":0.25})"));
+    // the parsed definition carries the roll-off (RRC is for PSK and ASK; the checks refuse it for FSK), and the generator reaches the
+    // same taps through the public function
+    Definition d = defOf(R"({"onair_mode":1,"name":"gh666 rrc","sample_rate":76800,"modulation":{"type":"PSK","order":2,"symbol_rate":9600},"filter":{"pulse":"rrc","rolloff":0.25},"sync":{"word":"0x2DD4","bits":16},"frame":{"length":{"mode":"fixed","bytes":16}},"crc":{"preset":"CRC-16/CCITT-FALSE"}})");
     CHECK(d.pulseShape() == Pulse::Rrc && std::fabs(d.rolloff - 0.25) < 1e-9);
 }
 
