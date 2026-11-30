@@ -5174,3 +5174,209 @@ A different frequency is best in	Egy másik frekvencia a legjobb ekkor
 h (UTC)	ó (UTC)
 No change expected in the next 24 hours.	A következő 24 órában nem várható változás.
 Found %s (%.0f %% sure): %s	Megvan: %s (%.0f %% biztos): %s
+Classifier: no regular line code found.	Osztályozó: nem található szabályos vonalkód.
+Classifier	Osztályozó
+bits per row	bit soronként
+Capcode groups	Capcode-csoportok
+None yet: capcodes paged together at least 3 times within 20 seconds form a group.	Még nincs: 20 másodpercen belül legalább 3-szor együtt hívott capcode-ok csoportot alkotnak.
+capcodes	capcode-ok
+incidents	események
+Incidents (one row per beacon)	Események (egy sor jeladónként)
+No beacon yet.	Még nincs jeladó.
+Repeat	Ismétlés
+Position drift	Helyzet-elsodródás
+Rank	Rang
+self-test	öntesztelés
+Look at this	Nézze meg ezt
+test	teszt
+watch	figyelés
+Blind scan and dish pointing	Vak pásztázás és antennairányítás
+Scanning...	Pásztázás...
+Scan the capture for carriers	Vivők keresése a befogásban
+No scan yet.	Még nincs pásztázás.
+Narrowest carrier (MHz)	Legkeskenyebb vivő (MHz)
+Dish pointing aid	Antennairányító segéd
+Reset peak	Csúcs visszaállítása
+LNB drift watch	LNB-elsodródás figyelése
+LNB LO (MHz)	LNB LO (MHz)
+Collecting: needs about a minute of a locked carrier.	Gyűjtés: nagyjából egy perc zárolt vivő kell.
+Error	Hiba
+settled	beállt
+still drifting	még sodródik
+Activity map and signal names	Aktivitástérkép és jelnevek
+Keep an activity map	Aktivitástérkép készítése
+Forget the map	Térkép törlése
+sweeps added this session; alerts need 20 sweeps at the same hour	ebben a munkamenetben hozzáadott pásztázások; a riasztásokhoz 20 pásztázás kell ugyanabban az órában
+Activity by hour	Aktivitás óránként
+Rows are 25 kHz channels, columns the hours of the day. Brighter means busier.	A sorok 25 kHz-es csatornák, az oszlopok a nap órái. Minél világosabb, annál forgalmasabb.
+channels with data, first 40 shown	adatokkal rendelkező csatornák, az első 40 látható
+Busy hours	Forgalmas órák
+No group calls yet	Még nincs csoporthívás
+Busiest now	Most legforgalmasabb
+The talkgroup with the most airtime in the last 2 minutes. It only changes when another one is clearly busier for a while.	Az a beszélgetőcsoport, amelyiken az elmúlt 2 percben a legtöbb adásidő volt. Csak akkor vált, ha egy másik egy ideig egyértelműen forgalmasabb.
+Airtime s	Adásidő (mp)
+Radios	Rádiók
+Last 50 min	Utolsó 50 perc
+talkgroup names loaded from talkgroups.csv	beszélgetőcsoport-nevek betöltve a talkgroups.csv fájlból
+Names: put talkgroups.csv (decimal id, name; or a RadioReference export) in the data folder.	Nevek: tegyen talkgroups.csv fájlt (decimális azonosító, név; vagy RadioReference-export) az adatmappába.
+Reload names	Nevek újratöltése
+Tone system and dialled numbers	Hangrendszer és tárcsázott számok
+No tone system recognised yet.	Még nincs felismert hangrendszer.
+No keys dialled yet.	Még nincs tárcsázott gomb.
+Constellation check: no regular grid recognised.	Konstellációs ellenőrzés: nincs felismert szabályos rács.
+The symbol cloud looks like	A szimbólumfelhő ezt mutatja:
+decoder uses	dekóder használja
+Digital sideband levels	Digitális oldalsáv-szintek
+The capture is too narrow around the station (needs +-240 kHz, bins under 2 kHz).	A befogás túl keskeny az állomás körül (±240 kHz kell, 2 kHz alatti bin-ek).
+No HD Radio sidebands found in the spectrum.	Nincsenek HD Radio oldalsávok a spektrumban.
+lower	alsó
+upper	felső
+imbalance	egyensúlytalanság
+Free channels for	Szabad csatornák ehhez:
+pilots	pilotjelek
+Scan first.	Előbb pásztázzon.
+No free channel found.	Nincs szabad csatorna.
+Link budget, ramp and SWR	Átviteli költségvetés, rámpa és SWR
+Notes only: they never block or change a transmission.	Csak megjegyzések: soha nem blokkolnak és nem változtatnak adást.
+The link budget needs this radio's power table (Advanced > Calibration).	Az átviteli költségvetéshez ennek a rádiónak a teljesítménytáblája kell (Haladó > Kalibrálás).
+Cable loss TX dB	Kábelcsillapítás TX dB
+TX antenna dBi	TX-antenna dBi
+RX antenna dBi	RX-antenna dBi
+RX loss dB	RX-csillapítás dB
+Fade margin dB	Fading-tartalék dB
+RX sensitivity dBm	RX-érzékenység dBm
+EIRP %.1f dBm, path loss %.1f dB, received %.1f dBm, margin %+.1f dB, free-space range at zero margin %.1f km	EIRP %.1f dBm, útvesztés %.1f dB, vett %.1f dBm, tartalék %+.1f dB, szabadtéri hatótávolság nulla tartaléknál %.1f km
+Free space plus the margin you enter: terrain and buildings are not modelled.	Szabadtér plusz az Ön által megadott tartalék: a terep és az épületek nincsenek modellezve.
+Ramp from dBm	Rámpa dBm-ből
+step dB	lépés dB
+Steps to the target power	Lépések a célteljesítményig
+Set the level for each step with "Set the level for this power" and watch the SWR.	Állítsa be a szintet minden lépéshez a „Szint beállítása ehhez a teljesítményhez” gombbal, és figyelje az SWR-t.
+SWR you measured	Mért SWR
+SWR %.2f: %.0f %% of the forward power is reflected. %s	SWR %.2f: az előremenő teljesítmény %.0f %%-a visszaverődik. %s
+No change needed.	Nincs szükség változtatásra.
+Advice: back off about %.1f dB%s	Tanács: kb. %.1f dB-lel vegye vissza%s
+could not read	nem olvasható
+not a qt-dab transmitter list	nem qt-dab adólista
+qt-dab's list: %d transmitters (FMLIST data, personal use, read in place)	qt-dab listája: %d adó (FMLIST-adatok, személyes használatra, helyben olvasva)
+using qt-dab's transmitter list in place:	qt-dab adólistája helyben használva:
+%d transmitter position(s) known: %d from %d shared list(s), %d from your own file, %d from qt-dab's list%s	%d adóhely ismert: %d a %d megosztott listából, %d az Ön fájljából, %d a qt-dab listájából%s
+no transmitter list yet	még nincs adólista
+Optional: only if you know where this transmitter stands. It puts it on the map for everyone who hears it.	Opcionális: csak ha tudja, hol áll ez az adó. A térképen mindenki számára megjelenik, aki hallja.
+Only positions you know yourself or from a source that allows it: not from qt-dab's or FMLIST's list.	Csak az Ön által ismert vagy engedélyezett forrásból származó helyzetek: nem a qt-dab vagy FMLIST listájából.
+The ensemble's country is not known yet (it comes with FIG 0/9) and none is set below, so no shared list is used.	Az együttes országa még nem ismert (az FIG 0/9-ben érkezik), és lent sincs beállítva, ezért nincs megosztott lista használva.
+Nobody has shared a transmitter for %s yet: the OnAir-channels repository has no list for it.	Még senki nem osztott meg adót a(z) %s-hoz: az OnAir-channels tárolóban nincs hozzá lista.
+The shared list for %s could not be downloaded (no network?).	A(z) %s megosztott listája nem tölthető le (nincs hálózat?).
+The shared list for %s is being fetched.	A(z) %s megosztott listáját lekérjük.
+The shared list for %s has %d transmitter(s).	A(z) %s megosztott listájában %d adó van.
+(Country from the setting below: the ensemble has not sent its own yet.)	(Ország a lenti beállításból: az együttes még nem küldte a sajátját.)
+No list in use knows any transmitter of this ensemble (EId %04X).	A használatban lévő listák közül egy sem ismeri ennek az együttesnek egyetlen adóját sem (EId %04X).
+The lists know %d transmitter(s) of this ensemble (EId %04X), but not TII %d/%d.	A listák %d adót ismernek ebből az együttesből (EId %04X), de a TII %d/%d-et nem.
+The ensemble sends transmitter positions (FIG 0/22), but none for this transmitter or its MainId.	Az együttes küld adóhelyzeteket (FIG 0/22), de ehhez az adóhoz vagy a MainId-jéhez nincs.
+The ensemble does not send transmitter positions (FIG 0/22): few networks do, and later editions of the standard dropped it.	Az együttes nem küld adóhelyzeteket (FIG 0/22): kevés hálózat küldi, és a szabvány későbbi kiadásai elhagyták.
+Where transmitter positions come from	Honnan származnak az adóhelyzetek
+position(s) from qt-dab's list left out (FMLIST data, not for sharing)	A qt-dab listájából származó helyzet(ek) kihagyva (FMLIST-adatok, nem megosztásra)
+near MainId %d's reference point	a MainId %d referenciapontja közelében
+position sent by the ensemble	az együttes által küldött helyzet
+no position known yet for the transmitters heard: the reasons are below the map	a hallott adókhoz nincs ismert helyzet: az okok a térkép alatt vannak
+%d of %d transmitter(s) heard have no known position yet.	A hallott adók %d / %d-jének még nincs ismert helyzete.
+What you can do:	Mit tehet:
+qt-dab's transmitter list was found on this computer:	A qt-dab adólistája megvan ezen a számítógépen:
+use it	használja
+FMLIST's data, for personal use: OnAir reads it where it is and never copies, exports or shares it.	Az FMLIST adatai személyes használatra: az OnAir ott olvassa, ahol vannak, és soha nem másolja, nem exportálja és nem osztja meg.
+Have a transmitter list (qt-dab's .txdata.tii, or a CSV)? "import list..." below.	Van adólistája (qt-dab .txdata.tii vagy CSV)? Lent: „lista importálása...”.
+Know where a transmitter stands? Put it in your own list ("export heard", fill in, "import list..."), or share it with everyone: "share..." on its row (optional).	Tudja, hol áll egy adó? Tegye a saját listájába („hallottak exportálása”, töltse ki, „lista importálása...”), vagy ossza meg mindenkivel: a során lévő „megosztás...” (opcionális).
+from your own file	a saját fájlomból
+from qt-dab's list (FMLIST data, personal use)	a qt-dab listájából (FMLIST-adatok, személyes használat)
+from the shared list (OnAir-channels, public domain)	a megosztott listából (OnAir-channels, közkincs)
+sent by the ensemble itself (FIG 0/22), no site name	maga az együttes küldte (FIG 0/22), telephely-név nélkül
+position unknown	a helyzet ismeretlen
+share...	megosztás...
+Transmitter delays	Adóknál mért késleltetések
+A path arrives beyond the guard interval: it interferes. A directional antenna away from it helps.	Egy út a védőintervallumon túl érkezik: interferál. Egy tőle elforgatott irányított antenna segít.
+Strongest path comes from bearing	A legerősebb út ebből az irányból jön
+not reachable	nem érhető el
+downloading	letöltés
+shared lists:	megosztott listák:
+stop using it	használat abbahagyása
+no picture received yet (not every station sends one)	még nem érkezett kép (nem minden állomás küld)
+WAV (decoded)	WAV (dekódolva)
+As broadcast (m4a / mp2)	ahogy adták (m4a / mp2)
+signal lost: looking on other frequencies	a jel elveszett: keresés más frekvenciákon
+Played (DL Plus songs)##dabpl	Lejátszva (DL Plus dalok)##dabpl
+Every ensemble in the capture	Minden együttes a befogásban
+With a capture of several MHz: reads every Band III ensemble in it at once, no scanning. Click a channel to listen.	Több MHz-es befogásnál egyszerre beolvassa az összes III. sávbeli együttest, pásztázás nélkül. Kattintson egy csatornára a hallgatáshoz.
+No ensemble in the capture yet (needs at least 3 MHz of Band III).	Még nincs együttes a befogásban (legalább 3 MHz III. sáv kell).
+TII	TII
+Ensemble changes	Együttes-változások
+All services	Minden szolgáltatás
+also	is
+Search artist, title, station	Előadó, cím, állomás keresése
+%zu songs (kept in %s)	%zu dal (mentve ide: %s)
+Artist	Előadó
+Nothing yet: stations that tag their songs (RadioText+ on FM, DL Plus on DAB) fill this list.	Még semmi: a dalaikat címkéző állomások (FM-en RadioText+, DAB-on DL Plus) töltik meg ezt a listát.
+No KrakenSDR / KerberosSDR found (dongles with serials 1000 to 1004), or the RTL-SDR library is missing.	Nem található KrakenSDR / KerberosSDR (1000–1004 sorozatszámú kulcstartók), vagy hiányzik az RTL-SDR könyvtár.
+: press Calibrate before measuring.	: nyomja meg a Kalibrálás gombot a mérés előtt.
+Dual AD9361: 	Kettős AD9361: 
+Two channels: the direction finder needs the antenna array's geometry for them (a pair: use the interferometer) and a calibration.	Két csatorna: az iránykereséshez az antennatömb geometriája kell (párra: interferométer) és kalibráció.
+Calibration failed: the channels are not coherent, or the noise source did not switch.	Kalibráció sikertelen: a csatornák nem koherensek, vagy a zajforrás nem kapcsolt.
+Steer a receive beam of the array. The chosen beam can feed the receiver as a virtual input (Beam 1 to Beam 4).	Az antennatömb egy vételi nyalábjának irányítása. A kiválasztott nyaláb virtuális bemenetként táplálhatja a vevőt (1. nyaláb–4. nyaláb).
+Delay and sum	Késleltetés és összegzés
+MVDR (Capon)	MVDR (Capon)
+Null steering (LCMV)	Nullirányítás (LCMV)
+Beamformer	Nyalábformáló
+Follow the strongest MUSIC peak	A legerősebb MUSIC-csúcs követése
+Azimuth	Azimut
+Elevation (3D arrays)	Magassági szög (3D tömbök)
+Null toward	Null irányba
+Waiting for samples.	Minták várása.
+Response toward the null: %.0f dB	Válasz a null felé: %.0f dB
+KrakenSDR / KerberosSDR (USB)	KrakenSDR / KerberosSDR (USB)
+Dual AD9361 (RX1 + RX2, Pluto clone)	Kettős AD9361 (RX1 + RX2, Pluto-klón)
+address##dfpl	cím##dfpl
+gain dB##dfpl	erősítés dB##dfpl
+Msps##dfpl	Msps##dfpl
+Scan band	Sáv pásztázása
+283.5 - 325 kHz, 0.5 kHz steps	283,5 – 325 kHz, 0,5 kHz-es lépésekben
+listening on	hallgatás ezen:
+Bit rate	Bitsebesség
+TACAN radial	TACAN-radiál
+Voice codec loaded	Hangkodek betöltve
+AMBE+2 plug-in. Encrypted calls are shown as ENC and not decoded.	AMBE+2 bővítmény. A titkosított hívások ENC-ként jelennek meg, dekódolás nélkül.
+AMBE+2 through the mbelib you installed. Encrypted calls are not decoded.	AMBE+2 a telepített mbelib-en át. A titkosított hívások nincsenek dekódolva.
+Voice codec missing	Hangkodek hiányzik
+DMR uses AMBE+2. Install the plug-in from the help. Calls are still found and logged.	A DMR AMBE+2-t használ. Telepítse a bővítményt a súgóból. A hívások így is megtalálhatók és naplózhatók.
+Trunked system	Csoportosított rendszer
+Adjacent site	Szomszédos telephely
+rest channel	pihenő csatorna
+group	csoport
+Hytera XPT	Hytera XPT
+Field positions	Mezőpozíciók
+Inferred from the control blocks. The maker publishes no description.	A vezérlőblokkokból következtetve. A gyártó nem tesz közzé leírást.
+free LCN	szabad LCN
+Talkgroup activity	Beszélgetőcsoport-aktivitás
+Show on map##wlmap	Megjelenítés a térképen##wlmap
+Call list	Hívólista
+last	utolsó
+continues	folytatódik
+no data in this frame	nincs adat ebben a keretben
+data in this frame	adat ebben a keretben
+finishes here	itt végződik
+reserved	fenntartott
+none in this mode	nincs ebben a módban
+slow data	lassú adat
+Find DRM	DRM keresése
+Stop finding##drm	Keresés leállítása##drm
+Stopped.	Leállítva.
+Stopped: you tuned by hand.	Leállítva: Ön hangolt kézzel.
+Stopped: the receiver was stopped.	Leállítva: a vevő le lett állítva.
+No DRM-shaped channel found right now.	Most nincs DRM-alakú csatorna.
+Done.	Kész.
+Looking at %.3f MHz (%d of %d).	%.3f MHz nézése (%d / %d).
+Decode	Dekódolás
+scheduled now: %s	most ütemezve: %s
+Schedule updated.	Menetrend frissítve.
+Broadcast schedule (drm.org)	Adásmenetrend (drm.org)
+Update from drm.org	Frissítés a drm.org-ról
+Get the schedule from drm.org	Menetrend lekérése a drm.org-ról
+Downloads the current DRM broadcast schedule from the DRM Association's web site (one page, about 300 KB). A copy is kept for offline use. Nothing else is sent.	Letölti az aktuális DRM-adásmenetrendet a DRM Association weboldaláról (egy oldal, kb. 300 KB). Egy példány offline használatra megmarad. Mást nem küld.
+No schedule yet: get it from drm.org (needs the internet once).	Még nincs menetrend: kérje le a drm.org-ról (egyszer internet kell hozzá).
