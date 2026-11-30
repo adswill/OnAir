@@ -7006,3 +7006,153 @@ How much long transforms share with the one before. Auto keeps about 30 rows a s
 Resolution readout	Auflösungsanzeige
 Hz per bin of the lines drawn and Hz per pixel of the view, at the bottom right of the spectrum	Hz pro Bin der gezeichneten Linien und Hz pro Pixel der Ansicht, unten rechts im Spektrum
 Soft zoom (the look before 4.0)	Weicher Zoom (der Look vor 4.0)
+Look %.0f°, beamwidth %.0f°, noise gain %.1f dB	Blick %.0f°, Strahlbreite %.0f°, Rauschgewinn %.1f dB
+Zoomed in, the waterfall is stretched and its levels blended between bins, and the trace curves between bins. Off: sharp steps, a texel per pixel.	Beim Zoomen wird der Wasserfall gestreckt und seine Pegel zwischen den Bins verblendet, die Linie verläuft zwischen den Bins gekrümmt. Aus: scharfe Stufen, ein Texel pro Pixel.
+Blank impulse noise	Impulsrauschen ausblenden
+Removes short strong clicks (ignition, power lines, switching supplies) from the samples before the spectrum and the decoder. Off by default: it can hurt strong wideband signals.	Entfernt kurze starke Knackser (Zündung, Stromleitungen, Schaltnetzteile) aus den Samples, bevor Spektrum und Decoder sie sehen. Standardmäßig aus: kann starke Breitbandsignale beeinträchtigen.
+A sample this many times the mean level starts a blank: lower catches weaker clicks but may cut signal peaks	Ein Sample, das so viel mal über dem mittleren Pegel liegt, startet eine Ausblendung: niedriger fängt schwächere Knackser, kann aber Signalspitzen beschneiden
+How long each blank lasts after a click: as short as removes the click	Wie lange jede Ausblendung nach einem Knacker dauert: so kurz wie möglich, gerade so, dass der Knacker weg ist
+Drag on spectrum	Im Spektrum ziehen
+Tune (like SDR++)	Abstimmen (wie SDR++)
+Press to tune there and drag to keep tuning (Shift or Ctrl: fine steps). Drag the frequency scale, right- or middle-drag, or turn the wheel over the scale to pan.	Dort drücken zum Abstimmen und ziehen, um weiter abzustimmen (Umschalt oder Strg: feine Schritte). Die Frequenzskala ziehen, mit rechts oder mittlerer Taste ziehen, oder über der Skala am Rad drehen, um zu verschieben.
+Pan (old OnAir)	Verschieben (altes OnAir)
+Spectrum click (a pan past the band retunes the radio)	Klick im Spektrum (ein Verschieben über das Band hinaus stimmt das Radio um)
+Retune radio	Radio umstimmen
+Move the radio to the clicked frequency (the usual behaviour)	Das Radio auf die angeklickte Frequenz stellen (das übliche Verhalten)
+Decode offset only	Nur Decoder-Versatz
+Keep the radio centre fixed and shift the decoder to the clicked frequency (avoid moving the LO / DC spike)	Die Radiomitte festhalten und nur den Decoder auf die angeklickte Frequenz verschieben (verhindert das Wandern des LO / der DC-Spitze)
+Dragging moves the tuned frequency instead	Ziehen verschiebt stattdessen die eingestellte Frequenz
+Off: dragging past the band moves the radio and the view, the tuned frequency stays. On: the tuned frequency travels with the radio.	Aus: Ziehen über das Band hinaus verschiebt Radio und Ansicht, die eingestellte Frequenz bleibt. An: die eingestellte Frequenz wandert mit dem Radio mit.
+Decode shift %+.1f kHz	Decoder-Verschiebung %+.1f kHz
+Centre decode	Decoder zentrieren
+Per Hz (the noise floor stays put when the FFT size changes)	Pro Hz (der Rauschboden bleibt stehen, wenn sich die FFT-Größe ändert)
+Levels as power per hertz: a bigger FFT splits the noise into narrower bins, which per bin reads lower; per Hz the floor stays where it is. Off: per FFT bin, as before.	Pegel als Leistung pro Hertz: eine größere FFT teilt das Rauschen in schmalere Bins, die pro Bin niedriger anzeigen; pro Hz bleibt der Boden an seiner Stelle. Aus: pro FFT-Bin wie bisher.
+The demodulator bandwidth is wider than the recording: no room to move the tune box.	Die Demodulator-Bandbreite ist breiter als die Aufnahme: das Abstimmfeld hat keinen Platz zum Verschieben.
+The tune box stops at the edge of the recorded band (the passband must stay inside it).	Das Abstimmfeld endet am Rand des aufgenommenen Bands (der Durchlassbereich muss darin bleiben).
+The passband touches the edge of the recorded band.	Der Durchlassbereich berührt den Rand des aufgenommenen Bands.
+the mode's own step	die eigene Schrittweite des Modus
+Waterfall paused: scroll back through the rows	Wasserfall angehalten: mit dem Rad durch die Zeilen zurückblättern
+power (dBm/Hz)	Leistung (dBm/Hz)
+power (dBm/bin)	Leistung (dBm/Bin)
+power (dBFS/Hz)	Leistung (dBFS/Hz)
+RBW	RBW
+bin	Bin
+Spectrum###specbtn	Spektrum###specbtn
+Share this channel...	Diesen Kanal teilen ...
+Remove this marker	Diese Markierung entfernen
+Clear all markers	Alle Markierungen löschen
+A narrow band-stop at this frequency, in front of the spectrum and the decoders: a birdie is removed. The spectrum shows the signal after the notch, so it reads low there. Edit or remove it in the Auto gain options (Notches).	Eine schmale Bandsperre auf dieser Frequenz, vor Spektrum und Decodern: ein Störton wird entfernt. Das Spektrum zeigt das Signal nach der Kerbe, dort liegt der Wert daher niedriger. Bearbeiten oder entfernen unter den Optionen für die automatische Verstärkung (Kerben).
+Waterfall colour range (automatic, on the noise floor). Drag to move it, scroll to widen or narrow it.	Farbbereich des Wasserfalls (automatisch, am Rauschboden). Ziehen zum Verschieben, Rad zum Verbreitern oder Verengen.
+Waterfall colour range. Drag to move it, scroll to widen or narrow it, double click for automatic.	Farbbereich des Wasserfalls. Ziehen zum Verschieben, Rad zum Verbreitern oder Verengen, Doppelklick für automatisch.
+Paused###wfbtn	Angehalten###wfbtn
+Waterfall###wfbtn	Wasserfall###wfbtn
+OpenGL runs in software here (%s): the processor draws every frame, beside the receiver.	OpenGL läuft hier per Software (%s): der Prozessor zeichnet jedes Bild, neben dem Empfänger.
+Use low-power drawing	Stromsparendes Zeichnen verwenden
+Keep full drawing	Volles Zeichnen beibehalten
+View > Low-power drawing changes it later.	Ansicht > Stromsparendes Zeichnen ändert das später.
+Low-power drawing	Stromsparendes Zeichnen
+Set by ONAIR_LOW_POWER_DRAW or --low-power-draw for this run.	Für diesen Lauf per ONAIR_LOW_POWER_DRAW oder --low-power-draw gesetzt.
+A lower frame rate cap and a simpler aircraft map (no trails). For computers without a graphics driver (software OpenGL).	Eine niedrigere Bildratengrenze und eine einfachere Flugzeugkarte (ohne Spuren). Für Computer ohne Grafiktreiber (OpenGL per Software).
+Ghost: compare with an earlier spectrum	Geist: mit einem früheren Spektrum vergleichen
+Draws a stored earlier spectrum faintly behind the live line and shades the signals that are new since then	Zeichnet ein gespeichertes früheres Spektrum blass hinter der Live-Linie und schattiert die Signale, die seitdem neu sind
+Save snapshot now	Schnappschuss jetzt speichern
+snapshot saved	Schnappschuss gespeichert
+nothing to save: start the receiver first	nichts zu speichern: zuerst den Empfänger starten
+Compare with	Vergleichen mit
+Highlight new signals	Neue Signale hervorheben
+New above (dB)	Neu über (dB)
+Auto snapshot every (h, 0 = off)	Automatischer Schnappschuss alle (h, 0 = aus)
+Keep the newest	Die neuesten behalten
+No spectrum yet: start a receiver	Noch kein Spektrum: einen Empfänger starten
+Frozen (Space)	Eingefroren (Leertaste)
+Waterfall: 3D view, colour map, intensity range, speed and pause	Wasserfall: 3D-Ansicht, Farbkarte, Intensitätsbereich, Geschwindigkeit und Pause
+Back to the flat spectrum and waterfall (the waterfall history is kept)	Zurück zu Spektrum und Wasserfall in der Fläche (der Verlauf des Wasserfalls bleibt erhalten)
+Camera back to the chosen angle and zoom (double click does the same)	Kamera zurück zum gewählten Winkel und Zoom (Doppelklick macht dasselbe)
+The history as a landscape: drag to orbit, Shift or right drag to pan, wheel to zoom, Ctrl+wheel for the height, click to tune	Der Verlauf als Landschaft: ziehen zum Kreisen, Umschalt oder rechts ziehen zum Verschieben, Rad zum Zoomen, Strg+Rad für die Höhe, klicken zum Abstimmen
+Reset view##wf3dpop	Ansicht zurücksetzen##wf3dpop
+Freeze	Einfrieren
+Rows	Zeilen
+How many rows of the history stand in the landscape (beyond 512 they build up while the view is open)	Wie viele Zeilen des Verlaufs in der Landschaft stehen (über 512 bauen sie sich auf, solange die Ansicht offen ist)
+Height	Höhe
+Smooth	Glätten
+Peak ridge	Spitzenkamm
+Shading	Schattierung
+%d x %d grid, %d quads; last build %.1f ms%s	%d x %d Gitter, %d Vierecke; letzter Aufbau %.1f ms%s
+areas	Flächen
+polygon points	Polygonpunkte
+GOES-N / O / P LRIT (BPSK 293.883 ksym/s): the older series, now retired or stored; recordings and spare satellites.	GOES-N / O / P LRIT (BPSK 293,883 ksym/s): die älteren Satelliten, inzwischen ausgemustert oder eingelagert; Aufnahmen und Ersatzsatelliten.
+GOES-16 / 18 / 19 HRIT and EMWIN (BPSK 927 ksym/s). Point a dish (about 1 m, or a grid antenna) at the satellite with an LNA and a 1.7 GHz filter at the feed; the signal is far below the noise of a plain antenna.	GOES-16 / 18 / 19 HRIT und EMWIN (BPSK 927 ksym/s). Eine Schüssel (etwa 1 m oder eine Gitterantenne) mit LNA und 1,7-GHz-Filter am Speisepunkt auf den Satelliten richten; das Signal liegt weit unter dem Rauschen einer einfachen Antenne.
+GOES-R HRIT, 927 ksym/s	GOES-R HRIT, 927 ksym/s
+GOES-N/O/P LRIT, 293.883 ksym/s	GOES-N/O/P LRIT, 293,883 ksym/s
+Both links carry the same CCSDS frames and LRIT files; only the symbol rate and the frequency differ.	Beide Strecken tragen dieselben CCSDS-Rahmen und LRIT-Dateien; nur Symbolrate und Frequenz unterscheiden sich.
+No platform rows found: use address, name, lat, lon, agency.	Keine Plattformzeilen gefunden: Adresse, Name, Breite, Länge, Behörde verwenden.
+Loaded %zu platform names (%zu rows skipped).	%zu Plattformnamen geladen (%zu Zeilen übersprungen).
+Appends every message to hrdcp.csv in the data folder, also when nobody watches the screen.	Hängt jede Nachricht an hrdcp.csv im Datenordner an, auch wenn niemand den Bildschirm beobachtet.
+No message yet. Tune 402.3 MHz (the HRDCP part of the Meteosat regional band, 402.2 to 402.435 MHz) with 0.25 Msps or more: platforms send in their assigned time slots, once every few minutes to once an hour.	Noch keine Nachricht. 402,3 MHz einstellen (der HRDCP-Teil des Meteosat-Regionalbands, 402,2 bis 402,435 MHz) mit 0,25 Msps oder mehr: Plattformen senden in ihren zugewiesenen Zeitschlitzen, alle paar Minuten bis einmal pro Stunde.
+Meteosat and Himawari platforms: 402.0 to 402.435 MHz, centre 402.22 MHz.	Meteosat- und Himawari-Plattformen: 402,0 bis 402,435 MHz, Mitte 402,22 MHz.
+Sequence	Sequenz
+1200 bit/s, offset QPSK, convolutional and Reed-Solomon code	1200 bit/s, Offset-QPSK, Faltungs- und Reed-Solomon-Code
+message	Nachricht
+sequence	Sequenz
+alert	Alarm
+self-timed	selbstgetaktet
+gzip	gzip
+compressed	komprimiert
+not compressed	nicht komprimiert
+health	Zustand
+check	Prüfung
+CRC good	CRC gut
+CRC bad	CRC fehlerhaft
+code frames	Codeblöcke
+byte errors corrected	Byte-Fehler korrigiert
+binary	binär
+bytes (hex)	Bytes (hex)
+Import names...##dcsnm	Namen importieren ...##dcsnm
+Loads a CSV of platform names: address (8 hex digits), name, latitude, longitude, agency. The file is kept in the data folder, and the names replace the addresses.	Lädt eine CSV mit Plattformnamen: Adresse (8 Hex-Stellen), Name, Breite, Länge, Behörde. Die Datei bleibt im Datenordner, und die Namen ersetzen die Adressen.
+Meteosat HRDCP 402.3 MHz	Meteosat HRDCP 402,3 MHz
+The HRDCP assignments lie in 402.2005 - 402.4345 MHz: 0.25 Msps around 402.3 MHz holds them all.	Die HRDCP-Zuweisungen liegen zwischen 402,2005 und 402,4345 MHz: 0,25 Msps um 402,3 MHz erfassen alle.
+Relay downlink 1679.85 MHz	Relais-Abwärtsstrecke 1679,85 MHz
+Meteosat / Himawari 402.22 MHz	Meteosat / Himawari 402,22 MHz
+Uplink 401.85 MHz	Aufwärtsstrecke 401,85 MHz
+The satellite retransmits the uplink carriers around 1679.85 MHz: one dish hears a hemisphere of platforms. Tested on simulated signals only.	Der Satellit sendet die Aufwärtsträger um 1679,85 MHz weiter: eine Schüssel hört eine Hemisphäre von Plattformen. Nur an simulierten Signalen getestet.
+Auto (from the band)	Automatisch (aus dem Band)
+How the channel numbers are counted: NESDIS (GOES), EUMETSAT TD 16 table 11 (Meteosat), or none for Himawari (JMA publishes frequencies only). Auto uses GOES below 402.0 MHz and Meteosat from there up.	Wie die Kanalnummern gezählt werden: NESDIS (GOES), EUMETSAT TD 16 Tabelle 11 (Meteosat) oder keine für Himawari (JMA veröffentlicht nur Frequenzen). Automatisch nutzt GOES unter 402,0 MHz und Meteosat ab dort aufwärts.
+Meteosat high rate data collection platforms: a 2 s carrier, then the message at 1200 bit/s offset QPSK with a convolutional and a Reed-Solomon code and a CRC, on a 3 kHz assignment of 402.2 to 402.435 MHz. The 8-digit hex address names the platform.	Meteosat-Datensammelplattformen mit hoher Rate: ein 2-s-Träger, dann die Nachricht mit 1200 bit/s Offset-QPSK, Faltungs- und Reed-Solomon-Code sowie CRC, auf einer 3-kHz-Zuweisung von 402,2 bis 402,435 MHz. Die 8-stellige Hex-Adresse benennt die Plattform.
+The test signal is HRDCP platforms at 402.2945 and 402.3245 MHz; the noise is set as Eb/N0.	Das Testsignal sind HRDCP-Plattformen auf 402,2945 und 402,3245 MHz; das Rauschen wird als Eb/N0 eingestellt.
+Access flags: ACS %s, NECI %s	Zugriffsflags: ACS %s, NECI %s
+set	gesetzt
+Cell reselection: CBQ %s, reselect offset %d dB, temporary offset %d dB, penalty time code %d	Zellenneuauswahl: CBQ %s, Neuauswahl-Versatz %d dB, temporärer Versatz %d dB, Strafzeit-Code %d
+SI13: BCCH change mark %d, SI change field %d, RAC %d, SPGC CCCH support %s, priority access threshold %d, network control order %d	SI13: BCCH-Änderungsmarke %d, SI-Änderungsfeld %d, RAC %d, SPGC-CCCH-Unterstützung %s, Schwelle für Prioritätszugriff %d, Netzsteuerungsbefehl %d
+GPRS cell options (octets 7 - 23): %s	GPRS-Zelloptionen (Oktette 7 bis 23): %s
+SI13: GPRS mobile allocation or PBCCH present, not decoded	SI13: GPRS-Mobilzuweisung oder PBCCH vorhanden, nicht dekodiert
+contents not decoded, raw octets:	Inhalt nicht dekodiert, Rohoktette:
+GPRS / EDGE: the cell sends SI13	GPRS / EDGE: die Zelle sendet SI13
+3G / 4G neighbour information: the cell sends SI2quater	3G- / 4G-Nachbarinformationen: die Zelle sendet SI2quater
+Band: %s	Band: %s
+CCCH load: %llu blocks, %.0f%% paging, %.0f%% assignments, %.0f%% rejects, %.0f%% idle (message kinds only, no contents read)	CCCH-Last: %llu Blöcke, %.0f%% Paging, %.0f%% Zuweisungen, %.0f%% Ablehnungen, %.0f%% frei (nur Nachrichtentypen, keine Inhalte gelesen)
+Extended neighbours: ARFCN list:	Erweiterte Nachbarn: ARFCN-Liste:
+more BCCH neighbours (SI2bis):	weitere BCCH-Nachbarn (SI2bis):
+When is the band open##bandopen	Wann ist das Band offen##bandopen
+your own spots by band and UTC hour: the number is the days with spots in that hour; the tooltip has the spots and the farthest	deine eigenen Spots nach Band und UTC-Stunde: die Zahl ist die Anzahl Tage mit Spots in dieser Stunde; der Tooltipp zeigt die Spots und den weitesten
+No spots yet.	Noch keine Spots.
+My name	Mein Name
+My QTH	Mein QTH
+Audio Hz	Audio Hz
+The middle of your signal in the audio passband. Choose a clear spot on the waterfall.	Die Mitte deines Signals im Audio-Durchlassbereich. Wähle eine freie Stelle im Wasserfall.
+Start and end tones	Anfangs- und Endton
+Two tones at the lowest and highest tone of the signal, one second at the start and at the end, so the other station can tune you in on the waterfall.	Zwei Töne beim tiefsten und höchsten Ton des Signals, je eine Sekunde am Anfang und am Ende, damit die Gegenstelle dich im Wasserfall einstellen kann.
+Match speed	Geschwindigkeit angleichen
+Your keyer follows the speed of the CW station in focus (the decoder's WPM), rounded, 5 to 45 WPM.	Dein Taster folgt der Geschwindigkeit der im Fokus stehenden CW-Station (die WPM des Decoders), gerundet, 5 bis 45 WPM.
+Focus RX here	Hier RX fokussieren
+Set RX here	Hier RX setzen
+Arm TX	Senden scharf schalten
+Nothing is sent unless this is armed. Without a licence or outside the amateur bands OnAir warns you and still sends: you are responsible.	Es wird nichts gesendet, solange dies nicht scharf geschaltet ist. Ohne Lizenz oder außerhalb der Amateurfunkbänder warnt OnAir dich und sendet trotzdem: die Verantwortung liegt bei dir.
+Halt TX	Senden stoppen
+Hellschreiber is a picture: see the Hellschreiber view of the receiver.	Hellschreiber ist ein Bild: siehe die Hellschreiber-Ansicht des Empfängers.
+Callsigns heard (click to work):	Gehörte Rufzeichen (klicken zum Arbeiten):
+RST sent	RST gesendet
+RST rcvd	RST empfangen
+Macros:	Makros:
+Sends the buffer as one transmission. Needs Arm; a missing licence or a frequency outside the amateur bands is a warning, not a lock.	Sendet den Puffer als eine Übertragung. Braucht Scharfschaltung; fehlende Lizenz oder eine Frequenz außerhalb der Amateurfunkbänder ist eine Warnung, keine Sperre.
+Log QSO	QSO eintragen
+Edit QSO	QSO bearbeiten
