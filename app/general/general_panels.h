@@ -33,3 +33,9 @@ void generalVfoMenu(App& a);         // after the plots, once a frame: that menu
 void generalAutoListBody(App& a);
 // app/bandplan/bandplan_ui.cpp: the service of the active band plan's band at hz ("fm", "am", "air", "ham" ...) and its channel width; false: none
 bool bandPlanServiceAt(const App& a, double hz, std::string& service, double& widthHz, std::string& bandName);
+
+// the Scan bar (general_scan_ui.cpp, logic in general_scan.h): drawn once a frame under the General bar; also steps the scan
+void generalScanBar(App& a);
+void generalScanInfo(const App& a, bool& sqOn, bool& squelchOpen, bool& isLive, double& stepHzOut);   // general_ui.cpp: squelch on / open, the receiver delivering, the tuning step
+// app/bandplan/bandplan_ui.cpp: the bounds of the active plan's narrowest band holding hz, with its channel raster (Hz, 0: none); false: none
+bool bandPlanBoundsAt(const App& a, double hz, double& loHz, double& hiHz, double& stepHz, std::string& bandName);
