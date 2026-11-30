@@ -5,6 +5,7 @@
 #include "dect2/atv/atv_enhance.h"
 #include "dect2/atv/atv_deint.h"
 #include "dect2/atv/atv_enhance_mc.h"
+#include "dect2/atv/atv_sharpen.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
@@ -326,6 +327,13 @@ bool AtvEnhancer::process(const uint8_t* rgba, int w, int h, const AtvEnhParams&
                 d[x] = clamp8f(std::min((float)std::max(hi, c), std::max((float)std::min(lo, c), v)));
             }
         }
+        oY.swap(S);
+    }
+
+    // ---- noise-aware sharpening (Full): the detail is boosted only as far as the noise allows (none above the limit), after the scaling
+    if (full && p.noiseSharpen > 0.f) {
+        std::vector<uint8_t> S(on);
+        atvSharpenLuma(oY.data(), S.data(), ow, oh, sigma_, 0.75f * std::min(2.f, p.noiseSharpen));
         oY.swap(S);
     }
 
