@@ -16,8 +16,8 @@ fanout: the selection reaches the core (scope wide or full), so a cold build is 
 import argparse, json, math, os, re, subprocess, sys
 
 PLATS = {   # plat: (job name, runner, most shards)
-    "linux": ("Linux x86_64", "ubuntu-24.04", 9),    # max-parallel 9 in ci.yml: more would wait for a second wave
-    "macos": ("macOS arm64", "macos-15", 5),     # the free plan runs 5 macOS jobs at once
+    "linux": ("Linux x86_64", "ubuntu-24.04", 12),   # 5.0: 12 + macOS 3 + Windows 3 fit the free plan's 20 jobs once the compile jobs end
+    "macos": ("macOS arm64", "macos-15", 4),     # the free plan runs 5 macOS jobs at once
     "windows": ("Windows", "windows-2022", 4),
 }
 
@@ -31,7 +31,7 @@ def estimate(args, plat):
     cmd = [sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "ci_select.py"), "--build-dir", args.build_dir,
            "--scope", args.scope, "--shard", "1/1", "--times", args.times, "--plat", plat, "--out", out]
     if args.base: cmd += ["--base", args.base]
-    if plat != "linux": cmd += ["--no-slow"]
+    if plat != "linux": cmd += ["--no-slow"] + (["--subset", args.subset] if args.subset else [])
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode != 0:
         sys.stderr.write(r.stdout + r.stderr)
@@ -47,9 +47,10 @@ def main():
     ap.add_argument("--scope", default="auto")
     ap.add_argument("--base", default="")
     ap.add_argument("--times", default="tools/ci_times.tsv")
-    ap.add_argument("--minutes", type=float, default=10.0, help="wall minutes of tests per shard to aim for")
+    ap.add_argument("--minutes", type=float, default=5.0, help="wall minutes of tests per shard to aim for")
     ap.add_argument("--slots", type=float, default=3.2, help="tests ctest -j4 keeps running on average (measured 2.96-3.4)")
     ap.add_argument("--work", default="ci-plan")
+    ap.add_argument("--subset", default=os.environ.get("SUBSET", ""), help="macOS/Windows subset R/i (tools/ci_select.py --subset)")
     ap.add_argument("--platforms", default="all", help="all, or linux (an agent's wide check: the Linux shards only)")
     ap.add_argument("--github-output", default=os.environ.get("GITHUB_OUTPUT", ""))
     a = ap.parse_args()

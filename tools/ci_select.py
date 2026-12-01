@@ -36,6 +36,11 @@ NO_TEST_PREFIX = ("docs/", "android/", "firmware/", "packaging/", "shots/", "scr
 NO_TEST_EXT = (".md", ".txt", ".png", ".svg", ".toml")
 SRC_EXT = (".h", ".hpp", ".cpp", ".c", ".inc", ".mm")
 INC_ROOTS = ("core/include", "core/src", "app", "tests", ".", "sdk/include", "server")
+# 5.0 --subset: macOS and Windows run these in every wide check; the DSP rest gives the same answer on every system and rotates
+CHEAP_S = 5.0
+PLATFORM_RX = re.compile(r"gui|app|ui_|_ui|i18n|file|path|store|prefs|settings|session|record|wav|sigmf|export|import|audio|sound|net|http|tcp|udp|"
+                         r"server|socket|web|device|usb|soapy|hackrf|rtl|airspy|source|plugin|thread|timing|clock|time_|unicode|utf|font|shot|"
+                         r"credits|mode_numbers|tx_|_tx|codec|ffmpeg|hamlib|cat_|serial")
 DEFAULT_COST = 5.0   # seconds of a test with no measured time (a new test)
 SERIAL_SLOTS = 4     # ctest -j4: a RUN_SERIAL test keeps the other three slots idle
 
@@ -165,6 +170,12 @@ def main():
     ap.add_argument("--plat", default="linux", help="column of --times: linux, macos or windows")
     ap.add_argument("--only", default="", help="these ctest names (space separated) and no others: their real build targets (quick.yml "
                     "tests=..., the rerun command of tools/ci_failed.py)")
+    ap.add_argument("--subset", default="",
+                    help="R/i (5.0, macOS and Windows in the wide scope): every cheap test (<= 5 s), every platform test (files, threads, audio, "
+                         "network, devices, UI, timing) and 1/R of the rest, slice i (ci.yml passes the run number: R runs cover them all). "
+                         "Linux runs the whole selection; the full scope (nightly, before a release) runs everything everywhere")
+    ap.add_argument("--area-max-seconds", type=float, default=120.0,
+                    help="area scope: the changed areas' own tests stay in up to this many seconds (the tests most likely to catch the change)")
     ap.add_argument("--max-seconds", type=float, default=20.0,
                     help="scopes wide and area (the everyday checks): a test measured longer than this in --times runs only in the full "
                          "scope (nightly, before a release) or when named with --only; 0 = no limit (docs/CI-FAST.md, 5.0)")
@@ -265,8 +276,10 @@ def main():
         scope, sel = "only", {n for n in tests if n in want}
     elif scope == "full": sel = {n for n in tests if not is_measure(n) and (a.slow or not is_slow(n) or is_long(n))}
     elif scope == "wide": sel = {n for n in tests if not is_slow(n)}
-    elif scope == "area":
-        sel = {n for n in tests if (test_area.get(n, set()) & areas or n in direct) and not is_slow(n)} | {n for n in SMOKE if n in tests}
+    elif scope == "area":   # an area's own tests up to --area-max-seconds: they are the ones most likely to catch the change
+        own = lambda n: test_area.get(n, set()) & areas or n in direct
+        sel = {n for n in tests if own(n) and not is_measure(n) and "slow" not in tests[n] and "perf" not in tests[n]
+               and times.get(n, 0) <= a.area_max_seconds} | {n for n in SMOKE if n in tests}
         if not test_tgt.keys() & sel: sel = {n for n in SMOKE if n in tests}
     elif scope == "long":
         def has_long(n):
@@ -277,6 +290,12 @@ def main():
             return False
         sel = {n for n in tests if n in test_tgt and has_long(n)}
     else: sel = {n for n in SMOKE if n in tests}
+    if a.subset and scope in ("wide", "area"):
+        R, i = (int(x) for x in a.subset.split("/"))
+        before = len(sel)
+        sel = {n for n in sel if times.get(n, DEFAULT_COST) <= CHEAP_S or PLATFORM_RX.search(n) or "timing" in tests[n]
+               or zlib.crc32(n.encode()) % R == i % R}
+        why.append(f"platform subset {i % R + 1} of {R}: {len(sel)} of {before} tests (cheap, platform, and this run's slice)")
     k, n_sh = (int(x) for x in a.shard.split("/"))
     if scope in ("wide", "area"):
         moved = sorted(n for n in tests if is_long(n) and (test_area.get(n, set()) & areas or n in direct or scope == "wide"))

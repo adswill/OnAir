@@ -88,6 +88,25 @@ def main():
         check(longest in names, "full keeps the long test")
         names, out = run(d, ["CMakeLists.txt"], "--only", longest, "--times", tl, "--plat", "linux")
         check(names == {longest}, "--only runs a long test when named")
+        # 5.0 area scope: the changed area's own tests stay in up to --area-max-seconds (60 s here), the wide scope still drops them over 20 s
+        aero = sorted(n for n in pick if pick[n][0].startswith("tests/aero/") and n != first)
+        if aero:
+            ta = os.path.join(d, "times_area.tsv")
+            open(ta, "w").write("test\tlinux\n" + "".join("%s\t%d\n" % (n, 60 if n == aero[0] else 3) for n in pick))
+            aero_src = ["core/src/aero/" + sorted(os.listdir(os.path.join(ROOT, "core/src/aero")))[0]]
+            names, out = run(d, aero_src, "--times", ta, "--plat", "linux")
+            check(aero[0] in names, "area scope keeps its own 60 s test, got %s" % sorted(names))
+            names, out = run(d, aero_src, "--times", ta, "--plat", "linux", "--area-max-seconds", "30")
+            check(aero[0] not in names, "--area-max-seconds 30 drops the 60 s test")
+        # 5.0 --subset R/i: cheap tests always, the rest split over R slices that together are the whole wide selection
+        ts = os.path.join(d, "times_sub.tsv")
+        open(ts, "w").write("test\tlinux\n" + "".join("%s\t%d\n" % (n, 3 if i % 2 else 12) for i, n in enumerate(pick)))
+        full, _ = run(d, ["core/src/engine/engine.cpp"], "--times", ts, "--plat", "linux")
+        cheap = {n for i, n in enumerate(pick) if i % 2} & full
+        slices = [run(d, ["core/src/engine/engine.cpp"], "--times", ts, "--plat", "linux", "--subset", "3/%d" % i)[0] for i in (0, 1, 2)]
+        check(all(cheap <= s for s in slices), "every subset slice keeps the cheap tests")
+        check(set().union(*slices) == full, "the subset slices together are the whole wide selection")
+        check(any(len(s) < len(full) for s in slices), "a subset slice leaves some tests out")
         # a shared header followed through the includes: the result is wide or a set of areas, and it never drops the direct includers
         names, out = run(d, ["tests/common/test_long.h"])
         check("scope=" in out, "tests/common header: a scope is chosen")

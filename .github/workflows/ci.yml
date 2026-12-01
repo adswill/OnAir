@@ -37,6 +37,8 @@ concurrency:
 # ccache around every compile; one cache per os + shard (the shards build different files), restored from the newest older one,
 # saved also when the run failed. Paths are made relative (BASEDIR) so another checkout directory still hits.
 env:
+  # 5.0: macOS and Windows run a subset of the wide scope (tools/ci_select.py --subset): cheap and platform tests always, 1/4 of the rest by run
+  SUBSET: "4/${{ github.run_number }}"
   CCACHE_DIR: ${{ github.workspace }}/.ccache
   CCACHE_BASEDIR: ${{ github.workspace }}
   CCACHE_MAXSIZE: 2G
@@ -135,7 +137,7 @@ jobs:
         run: |
           BASE="$BASE_IN"; case "$BASE" in ""|0000000000000000000000000000000000000000) BASE=origin/main;; esac
           git rev-parse --verify -q "$BASE^{commit}" > /dev/null || BASE=origin/main
-          python3 tools/ci_select.py --build-dir build --base "$BASE" --scope "$SCOPE" $([ "${{ matrix.plat }}" = linux ] || echo --no-slow) --shard 1/1 --out sel > /dev/null
+          python3 tools/ci_select.py --build-dir build --base "$BASE" --scope "$SCOPE" $([ "${{ matrix.plat }}" = linux ] || echo --no-slow) $([ "${{ matrix.plat }}" = linux ] || echo --subset ${{ env.SUBSET }}) --shard 1/1 --out sel > /dev/null
           ccache -z
           python3 tools/ci_objs.py --build-dir build --targets sel/targets.txt $([ "${{ matrix.plat }}" = linux ] && echo "--extra dect2") --part ${{ matrix.part }}/${{ matrix.of }} --run -j 4
           ccache -s
@@ -184,7 +186,7 @@ jobs:
         run: |
           BASE="$BASE_IN"; case "$BASE" in ""|0000000000000000000000000000000000000000) BASE=origin/main;; esac
           git rev-parse --verify -q "$BASE^{commit}" > /dev/null || BASE=origin/main
-          python3 tools/ci_select.py --build-dir build --base "$BASE" --scope "$SCOPE" $([ "${{ matrix.plat }}" = linux ] || echo --no-slow) --shard 1/1 --out sel > /dev/null
+          python3 tools/ci_select.py --build-dir build --base "$BASE" --scope "$SCOPE" $([ "${{ matrix.plat }}" = linux ] || echo --no-slow) $([ "${{ matrix.plat }}" = linux ] || echo --subset ${{ env.SUBSET }}) --shard 1/1 --out sel > /dev/null
           ccache -z
           python3 tools/ci_objs.py --build-dir build --targets sel/targets.txt $([ "${{ matrix.plat }}" = linux ] && echo "--extra dect2") --part ${{ matrix.part }}/${{ matrix.of }} --run -j 4
           ccache -s
@@ -203,7 +205,7 @@ jobs:
       fail-fast: false
       # at most 9 Linux + 4 macOS + 4 Windows shards + the app job at once: 2-3 of the 20 free runners stay free for workers' quick.yml
       # checks, which otherwise waited behind a full run
-      max-parallel: 9
+      max-parallel: 12
       matrix: ${{ fromJSON(needs.lint.outputs.linux) }}
     steps:
       - name: Free disk space (Linux, in the background while the next steps run)
@@ -254,7 +256,7 @@ jobs:
         run: |
           BASE="$BASE_IN"; case "$BASE" in ""|0000000000000000000000000000000000000000) BASE=origin/main;; esac
           git rev-parse --verify -q "$BASE^{commit}" > /dev/null || BASE=origin/main
-          python3 tools/ci_select.py --build-dir build --base "$BASE" --scope "$SCOPE" $([ "${{ matrix.plat }}" = linux ] || echo --no-slow) --shard ${{ matrix.shard }}/${{ matrix.of }} --times tools/ci_times.tsv --plat ${{ matrix.plat }} --out sel | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 tools/ci_select.py --build-dir build --base "$BASE" --scope "$SCOPE" $([ "${{ matrix.plat }}" = linux ] || echo --no-slow) $([ "${{ matrix.plat }}" = linux ] || echo --subset ${{ env.SUBSET }}) --shard ${{ matrix.shard }}/${{ matrix.of }} --times tools/ci_times.tsv --plat ${{ matrix.plat }} --out sel | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Build the selected targets
         run: cmake --build build -j 4 --target $(tr -d "\r" < sel/targets.txt)
       - name: ccache statistics
@@ -342,7 +344,7 @@ jobs:
         run: |
           BASE="$BASE_IN"; case "$BASE" in ""|0000000000000000000000000000000000000000) BASE=origin/main;; esac
           git rev-parse --verify -q "$BASE^{commit}" > /dev/null || BASE=origin/main
-          python3 tools/ci_select.py --build-dir build --base "$BASE" --scope "$SCOPE" $([ "${{ matrix.plat }}" = linux ] || echo --no-slow) --shard ${{ matrix.shard }}/${{ matrix.of }} --times tools/ci_times.tsv --plat ${{ matrix.plat }} --out sel | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 tools/ci_select.py --build-dir build --base "$BASE" --scope "$SCOPE" $([ "${{ matrix.plat }}" = linux ] || echo --no-slow) $([ "${{ matrix.plat }}" = linux ] || echo --subset ${{ env.SUBSET }}) --shard ${{ matrix.shard }}/${{ matrix.of }} --times tools/ci_times.tsv --plat ${{ matrix.plat }} --out sel | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Build the selected targets
         run: cmake --build build -j 4 --target $(tr -d "\r" < sel/targets.txt)
       - name: ccache statistics
@@ -406,7 +408,7 @@ jobs:
           cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DDECT2_BUILD_APP=ON -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_C_FLAGS=-g0 -DCMAKE_CXX_FLAGS=-g0 -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
           BASE="$BASE_IN"; case "$BASE" in ""|0000000000000000000000000000000000000000) BASE=origin/main;; esac
           git rev-parse --verify -q "$BASE^{commit}" > /dev/null || BASE=origin/main
-          python tools/ci_select.py --build-dir build --base "$BASE" --scope "$SCOPE" --no-slow --shard 1/1 --out sel > /dev/null
+          python tools/ci_select.py --build-dir build --base "$BASE" --scope "$SCOPE" --no-slow --subset ${{ env.SUBSET }} --shard 1/1 --out sel > /dev/null
           ccache -z
           python tools/ci_objs.py --build-dir build --targets sel/targets.txt --extra dect2 --part ${{ matrix.part }}/${{ matrix.of }} --run -j 4
           ccache -s
@@ -480,7 +482,7 @@ jobs:
           cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DDECT2_BUILD_APP=ON -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_C_FLAGS=-g0 -DCMAKE_CXX_FLAGS=-g0 -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
           BASE="$BASE_IN"; case "$BASE" in ""|0000000000000000000000000000000000000000) BASE=origin/main;; esac
           git rev-parse --verify -q "$BASE^{commit}" > /dev/null || BASE=origin/main
-          python tools/ci_select.py --build-dir build --base "$BASE" --scope "$SCOPE" --no-slow --shard ${{ matrix.shard }}/${{ matrix.of }} --times tools/ci_times.tsv --plat windows --out sel
+          python tools/ci_select.py --build-dir build --base "$BASE" --scope "$SCOPE" --no-slow --subset ${{ env.SUBSET }} --shard ${{ matrix.shard }}/${{ matrix.of }} --times tools/ci_times.tsv --plat windows --out sel
           T=$(tr -d "\r" < sel/targets.txt); [ ${{ matrix.shard }} = 1 ] && T="$T dect2"
           cmake --build build -j 4 --target $T
       - name: ccache statistics
