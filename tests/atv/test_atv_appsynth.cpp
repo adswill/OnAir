@@ -1,0 +1,55 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
+
+// The app's own path for the analog TV test signal: the synthetic source at real time (pace 1, as the app runs it), the tuning the app derives
+// for the mode, and the controls the screen pushes to the receiver when a run starts (app/atv/atv_ui.cpp pushControls). The receiver must leave
+// "no signal" and lock on the default card and on the other pictures and conditions the screen offers.
+#include "dect2/atv/atv_testkit.h"
+#include "dect2/engine/engine.h"
+#include "dect2/engine/engine_testkit.h"
+#include <chrono>
+#include <cstdio>
+#include <thread>
+
+using namespace dect2;
+using namespace dect2::enginetest;
+static int fails = 0;
+#define CHECK(c, ...) do { if (!(c)) { printf("FAIL: " __VA_ARGS__); printf("\n"); fails++; } } while (0)
+
+static void run(Engine& e, const char* label, int sys, int col, int pic, double snr, double cfo) {
+    DeviceInfo dev; dev.kind = DeviceInfo::Synthetic; dev.name = "synthetic";
+    TuneSettings tune;
+    const ModeTuning* mt = modeTuning(10);
+    tune.bandwidthMhz = mt->bandwidthMhz; tune.sampleRate = mt->sampleRate; tune.basebandFilterHz = mt->basebandHz; tune.centerHz = 600e6;
+    tune.synth.mode = 10;                        // pace stays 1: real time
+    tune.synth.snrDb = snr; tune.synth.cfoHz = cfo;
+    tune.synth.modeOpt[0] = sys; tune.synth.modeOpt[1] = col; tune.synth.modeOpt[2] = pic;
+    FileOptions fo;
+    e.atv().setSilent(true);
+    e.setStandard(10);
+    CHECK(e.start(dev, tune, fo), "%s: engine started", label);
+    AtvReceiver& rx = e.atv();                   // what pushControls sends on a new run
+    rx.setDeinterlace(0); rx.setStandard(-1, -1); rx.setColour(true); rx.setComb3d(false); rx.setSaturation(1.f); rx.setHue(0.f);
+    rx.setDetector(0); rx.setNoiseReduction(-1); rx.setShowSnow(false); rx.setSoundSystem(0); rx.setSoundGate(false); rx.setSoundPll(false);
+    rx.setDualSound(0); rx.setNbtv(32, 12.5); rx.setModulation(0);
+    RxTelemetry t; uint64_t seq = 0; int state = 0;
+    const auto w0 = std::chrono::steady_clock::now();
+    while (std::chrono::steady_clock::now() - w0 < std::chrono::seconds(12)) {
+        std::this_thread::sleep_for(std::chrono::milliseconds(20));
+        if (e.latestRx(t, seq)) { seq = t.seq; state = t.standard == 9 ? t.atv.state : 0; if (state == 2) break; }
+    }
+    printf("%s: state %d, %s, carrier %.1f dBFS, dropped %llu\n", label, state, atvSummary(t.atv).c_str(), (double)t.atv.carrierDbfs, (unsigned long long)e.droppedSamples());
+    CHECK(state == 2, "%s: stuck in state %d (0 is 'no signal')", label, state);
+    e.stop();
+}
+
+int main() {
+    Engine e;
+    run(e, "default card, PAL B/G, 30 dB", 0, 0, 0, 30, 0);
+    run(e, "colour bars, PAL I", 2, 0, 1, 30, 0);
+    run(e, "grey ramp, NTSC M, offset", 4, 0, 2, 35, 20000);
+    run(e, "SECAM D/K, noisy", 3, 3, 0, 20, -30000);
+    if (fails) { printf("%d check(s) failed\n", fails); return 1; }
+    printf("OK\n");
+    return 0;
+}
