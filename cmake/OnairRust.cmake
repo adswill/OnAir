@@ -163,15 +163,22 @@ file(GLOB_RECURSE _ws_src CONFIGURE_DEPENDS "${_ws_dir}/*/src/*.rs")
 file(GLOB _ws_toml CONFIGURE_DEPENDS "${_ws_dir}/Cargo.toml" "${_ws_dir}/*/Cargo.toml")
 
 # The browser build links with -pthread (shared memory): the Rust objects need the atomics and bulk-memory features too.
+# rustup's prebuilt core/alloc for wasm32-unknown-emscripten have no atomics, and wasm-ld refuses them with --shared-memory, so the
+# browser build compiles core and alloc itself (nightly -Zbuild-std; the archive is no_std, panic=abort). It needs the network once
+# (compiler_builtins), so no --offline there. Install: rustup toolchain install nightly --component rust-src (.github/actions/web-setup).
 set(_rustflags_env "")
+set(_cargo_pre "")
+set(_cargo_post --offline)
 if(EMSCRIPTEN)
   set(_rustflags_env "RUSTFLAGS=-Ctarget-feature=+atomics,+bulk-memory,+mutable-globals")
+  set(_cargo_pre +nightly)
+  set(_cargo_post -Zbuild-std=core,alloc)
 endif()
 
 # `--features bare`: the archive is no_std and carries the panic handler (see rust/onair/src/lib.rs)
 add_custom_command(
   OUTPUT "${_lib}"
-  COMMAND ${CMAKE_COMMAND} -E env --unset=MAKEFLAGS --unset=MFLAGS --unset=CARGO_MAKEFLAGS CARGO_TARGET_DIR=${_cargo_target} ${_rustflags_env} ${ONAIR_CARGO} build ${_prof_flag} --offline ${_cross_flag}
+  COMMAND ${CMAKE_COMMAND} -E env --unset=MAKEFLAGS --unset=MFLAGS --unset=CARGO_MAKEFLAGS CARGO_TARGET_DIR=${_cargo_target} ${_rustflags_env} ${ONAIR_CARGO} ${_cargo_pre} build ${_prof_flag} ${_cargo_post} ${_cross_flag}
           --manifest-path ${_ws_dir}/Cargo.toml -p onair --features bare
   DEPENDS ${_ws_src} ${_ws_toml}
   COMMENT "cargo build onair_rs (${_want}, ${_prof_dir})"

@@ -35,7 +35,7 @@ runs:
         V=$("$D/upstream/emscripten/emcc" --version | head -1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)
         { echo "EMVER=$V"; echo "CCACHE_COMPILERCHECK=string:emcc-$V"; echo "EMSDK=$D"; } >> "$GITHUB_ENV"
         echo "Emscripten $V"
-        rustup target add wasm32-unknown-emscripten > /dev/null
+        rustup toolchain install nightly --profile minimal --component rust-src --target wasm32-unknown-emscripten > /dev/null   # -Zbuild-std (cmake/OnairRust.cmake)
     - name: Browser dependencies (cached by tools/web/build_deps.sh)
       id: deps
       uses: actions/cache/restore@v6
