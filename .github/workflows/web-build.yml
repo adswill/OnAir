@@ -193,10 +193,12 @@ jobs:
           start=$(date +%s)
           cmake --build build-web --target onair_rs_cargo > build-rust.log 2>&1
           echo "rust step $(( $(date +%s) - start )) s" | tee -a "$GITHUB_STEP_SUMMARY"
-          cmake --build build-web --target dect2 -- -k 0 > build-web.log 2>&1
+          touch .link-stamp
+          EMCC_DEBUG=1 cmake --build build-web --target dect2 -- -k 0 > build-web.log 2>&1
           rc=$?
           echo "build exit $rc after $(( $(date +%s) - start )) s" | tee -a "$GITHUB_STEP_SUMMARY"
           { echo "## Compiler cache"; echo '```'; ccache -s; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo "## Link steps (EMCC_DEBUG)"; echo '```'; grep -a -E "took [0-9.]+ seconds|emcc step" build-web.log | tail -40 | cut -c1-200; echo '```'; } >> "$GITHUB_STEP_SUMMARY" || true
           grep -a -E "error:" build-web.log | sort -u | head -60 | cut -c1-240 > compile-errors.txt
           { echo "## Errors ($(wc -l < compile-errors.txt))"; echo '```'; cat compile-errors.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           { echo "## Undefined symbols (link)"; echo '```'; grep -a -E "undefined (reference|symbol)" build-web.log | sed -E 's/.*(undefined (reference|symbol).*)/\1/' | sort | uniq -c | sort -rn | head -150 | cut -c1-240; echo '```'; } >> "$GITHUB_STEP_SUMMARY" || true
