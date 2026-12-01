@@ -1207,6 +1207,9 @@ if(DECT2_BUILD_APP)
   endif()
   target_sources(dect2 PRIVATE app/panels/wide_all_ui.cpp)   # Everything in view: wide multi-signal decode window
   target_link_libraries(dect2 PRIVATE dect2core imgui onair_web)
+  if(EMSCRIPTEN)
+    target_sources(dect2 PRIVATE app/web/ui_web.cpp)   # browser window: canvas, clipboard, keys, cursor
+  endif()
   target_include_directories(dect2 PRIVATE server)
   target_sources(dect2 PRIVATE server/server_config.cpp)
   target_sources(dect2 PRIVATE app/codec/speech_codec_ui.cpp)   # the user-installed speech codec gate and legal notice (TETRA voice)
