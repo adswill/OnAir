@@ -147,7 +147,7 @@ static bool minimisedFrame(GLFWwindow* window, App& app, const DevOpts& o, int& 
 static void applyDisplayScale(GLFWwindow* window, App& app, const ImGuiStyle& baseStyle) {
                     // there DECT2_UISCALE (dev) still sets it, to see how a Windows laptop at 125 or 150 % lays out
                     float s = 1;
-    #ifndef __APPLE__
+    #if !defined(__APPLE__) && !defined(__EMSCRIPTEN__)   // macOS and the browser: the framebuffer scale already covers the screen density
                     float xs = 1, ys = 1;
                     glfwGetWindowContentScale(window, &xs, &ys);
                     s = std::max(1.f, std::max(xs, ys));

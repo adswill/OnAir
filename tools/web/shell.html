@@ -9,7 +9,7 @@
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; background: #0d0f12; color: #d7dce2;
     font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  #canvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; display: block;
+  #canvas { position: fixed; top: 0; left: 0; width: 100vw !important; height: 100vh !important; display: block;
     outline: none; background: #0d0f12; }
   #loader { position: fixed; inset: 0; z-index: 2; display: flex; flex-direction: column;
     align-items: center; justify-content: center; gap: 14px; padding: 24px; box-sizing: border-box;
@@ -175,7 +175,8 @@
   canvas.addEventListener("pointerdown", function () { canvas.focus(); });
   document.addEventListener("pointerdown", function () { window.onairUserGesture?.(); }, true);
   document.addEventListener("contextmenu", function (e) { e.preventDefault(); });
-  // the canvas size is set by the app (app/web/ui_web.cpp, ImGui's Emscripten callbacks), not here, so the two never fight
+  // the canvas size is set by the app (app/web/ui_web.cpp, ImGui's Emscripten callbacks), not here, so the two never fight. Its CSS size
+  // is always the window (100vw x 100vh !important: GLFW's inline size must not win), and the app follows that size.
 
   var problem = environmentProblem();
   if (problem) { showError(problem[0], problem[1]); }
