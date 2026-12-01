@@ -930,6 +930,10 @@ std::vector<HuntCandidate> huntLookPower(const std::vector<double>& sp, double r
         out.push_back(c);
         if (lookOut) lookOut->peaks.push_back(scan::SweepPeak{(ll ? ll->centreHz : 0.0) + c.offHz,
             (float)(10 * std::log10(std::max(cp[i], 1e-30) / (2 * half + 1))), (float)(b - a + 1)});
+        // the noise model learns the floor here, not the carrier: a steady carrier would otherwise pull its bins' median up to its own level,
+        // and the learned gate would then block that carrier at its own bin
+        if (lookOut && lookOut->specDb.size() == N)
+            for (int k = -half; k <= half; k++) lookOut->specDb[i + k] = (float)lookOut->floorDb;
         i += (size_t)half;
     }
     std::sort(out.begin(), out.end(), [](const HuntCandidate& x, const HuntCandidate& y) { return x.snrDb > y.snrDb; });

@@ -3716,7 +3716,6 @@ if(DECT2_BUILD_TESTS)
   add_executable(test_scan_learnwire tests/scan/test_scan_learnwire.cpp)   # scan: learned stage 1 end to end (comb, spurs, AM carriers, noise burst)
   target_link_libraries(test_scan_learnwire PRIVATE dect2core)
   add_test(NAME scan_learnwire COMMAND test_scan_learnwire)
-  set_tests_properties(scan_learnwire PROPERTIES DISABLED TRUE)   # the learned stage-1 gate (HuntConfig::learnedGate) is off in 4.9 and fails this test since it was added; fix in 5.0
   add_executable(test_fu_hunt_learn tests/scan/test_fu_hunt_learn.cpp)   # scan: the learned state's location key (receiver position, else region)
   target_link_libraries(test_fu_hunt_learn PRIVATE dect2core)
   add_test(NAME scan_learn_location COMMAND test_fu_hunt_learn)
