@@ -11,7 +11,7 @@ set -euo pipefail
 PREFIX=${1:?usage: build_deps.sh <prefix>}
 mkdir -p "$PREFIX"
 PREFIX=$(cd "$PREFIX" && pwd)
-LIBUSB_VER=1.0.27
+LIBUSB_VER=1.0.29
 HACKRF_TAG=v2024.02.1
 FFMPEG_VER=8.0
 JOBS=${DEPS_JOBS:-$(sysctl -n hw.ncpu 2>/dev/null || nproc)}
@@ -30,6 +30,10 @@ else
   curl -fsSL --retry 5 --retry-all-errors -o "$WORK/libusb.tar.bz2" \
     "https://github.com/libusb/libusb/releases/download/v$LIBUSB_VER/libusb-$LIBUSB_VER.tar.bz2"
   mkdir "$WORK/libusb" && tar -xjf "$WORK/libusb.tar.bz2" -C "$WORK/libusb" --strip-components=1
+  # libusb's WebUSB file includes <stdatomic.h> (libusbi.h) before the libc++ thread headers (proxying.h): clang 24 stdatomic.h
+  # defines atomic_exchange as a macro, which breaks <atomic>. Including <thread> first parses libc++ before the macro.
+  perl -0pi -e 's|#include "libusbi.h"|#include <thread>\n#include "libusbi.h"|' "$WORK/libusb/libusb/os/emscripten_webusb.cpp"
+  grep -q "#include <thread>" "$WORK/libusb/libusb/os/emscripten_webusb.cpp" || { echo "libusb WebUSB include patch did not apply"; exit 1; }
   cd "$WORK/libusb"
   # configure's clock_gettime() probe links a plain executable, which emcc does not produce under that name ("checking for
   # clock_gettime... no"); musl always has it, so the cached answer is set (libusb 1.0.27 configure.ac, posix platform)

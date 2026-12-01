@@ -86,8 +86,12 @@ if(EMSCRIPTEN)
   set(DECT2_BUILD_TESTS OFF CACHE BOOL "" FORCE)
   add_compile_options(-pthread -msimd128 -msse4.1 -sUSE_GLFW=3)   # SSE intrinsics map to WebAssembly SIMD
   # --bind and ASYNCIFY: libusb's WebUSB back end (embind, and blocking waits on the promises) needs them at the final link
-  add_link_options(-pthread -sUSE_GLFW=3 --bind -sASYNCIFY -sPTHREAD_POOL_SIZE=8 -sALLOW_MEMORY_GROWTH=1 -sMAXIMUM_MEMORY=4GB
+  add_link_options(-pthread -sUSE_GLFW=3 --bind -sASYNCIFY -sPTHREAD_POOL_SIZE=64 -sPTHREAD_POOL_SIZE_STRICT=0 -sALLOW_MEMORY_GROWTH=1 -sMAXIMUM_MEMORY=4GB
                    -sMAX_WEBGL_VERSION=2 -sMIN_WEBGL_VERSION=2 -sFULL_ES3=1 -sEXIT_RUNTIME=0 -sSTACK_SIZE=8MB -sFORCE_FILESYSTEM=1)
+# the page shell, when the branch has one (tools/web/shell.html)
+if(EXISTS ${CMAKE_SOURCE_DIR}/tools/web/shell.html)
+  add_link_options(--shell-file ${CMAKE_SOURCE_DIR}/tools/web/shell.html)
+endif()
 endif()
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(HACKRF REQUIRED libhackrf)   # plain variables: some package managers list include paths that do not exist
