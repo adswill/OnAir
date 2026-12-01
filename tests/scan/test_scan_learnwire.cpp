@@ -91,6 +91,7 @@ int main() {
     sp.maxBins = 6;              // a pure tone's -20 dB width is a few bins here
     L.spurs = scan::SpurDb(sp);
     cfg.learn = &L;
+    cfg.learnedGate = true;
 
     // run 1: eight full passes, the source then ends
     {

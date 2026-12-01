@@ -1008,7 +1008,7 @@ bool Hunter::run(sweep::SweepSource& src, const std::atomic<bool>* cancel, HuntL
                 const int band = (int)std::floor(centre / 1e6);
                 const double now = cfg_.epochS + clock;
                 LookLearn ll;
-                ll.L = L; ll.binBase = (size_t)h * kLookBins; ll.centreHz = centre; ll.raiseDb = 0;
+                ll.L = cfg_.learnedGate ? L : nullptr; ll.binBase = (size_t)h * kLookBins; ll.centreHz = centre; ll.raiseDb = 0;
                 LookOut lo;
                 auto g = lockLearn();
                 ll.raiseDb = L->guard.raiseDb(band);

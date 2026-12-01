@@ -101,6 +101,7 @@ struct HuntConfig {
     double bwHz = 0;
     double thresholdDb = 10;
     int learnAfter = 2;      // failed proofs at one frequency before it is skipped
+    bool learnedGate = false;   // stage 1 uses the learned per-bin thresholds of learn (off in 4.9: it held back steady real carriers; 5.0)
     double maxSec = 60;      // give up (simulated or real seconds counted from capture and settle)
     double settleSec = -1;
     bool calibrate = false;  // run sweep::calibrateSettle on the path before the first hop
