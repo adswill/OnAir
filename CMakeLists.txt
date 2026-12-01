@@ -86,7 +86,7 @@ if(EMSCRIPTEN)
   set(DECT2_BUILD_TESTS OFF CACHE BOOL "" FORCE)
   add_compile_options(-pthread -msimd128 -msse4.1 -sUSE_GLFW=3)   # SSE intrinsics map to WebAssembly SIMD
   # --bind and ASYNCIFY: libusb's WebUSB back end (embind, and blocking waits on the promises) needs them at the final link
-  add_link_options(-pthread -sUSE_GLFW=3 --bind -sASYNCIFY -sPTHREAD_POOL_SIZE=64 -sPTHREAD_POOL_SIZE_STRICT=0 -sALLOW_MEMORY_GROWTH=1 -sMAXIMUM_MEMORY=4GB
+  add_link_options(-pthread -sUSE_GLFW=3 --bind -sASYNCIFY -sASYNCIFY_IGNORE_INDIRECT=1 -lidbfs.js -sFETCH=1 -sPTHREAD_POOL_SIZE=64 -sPTHREAD_POOL_SIZE_STRICT=0 -sALLOW_MEMORY_GROWTH=1 -sMAXIMUM_MEMORY=4GB
                    -sMAX_WEBGL_VERSION=2 -sMIN_WEBGL_VERSION=2 -sFULL_ES3=1 -sEXIT_RUNTIME=0 -sSTACK_SIZE=8MB -sFORCE_FILESYSTEM=1)
 # the page shell, when the branch has one (tools/web/shell.html)
 if(EXISTS ${CMAKE_SOURCE_DIR}/tools/web/shell.html)
@@ -981,6 +981,8 @@ if(DECT2_BUILD_APP)
   endif()
   if(NOT EMSCRIPTEN)
     target_link_libraries(imgui PUBLIC PkgConfig::GLFW)
+  else()
+    target_compile_definitions(imgui PUBLIC IMGUI_IMPL_OPENGL_ES3)   # WebGL2 = OpenGL ES 3.0: no desktop GL loader
   endif()
   if(APPLE)
     target_link_libraries(imgui PUBLIC "-framework Cocoa" "-framework IOKit" "-framework CoreVideo" "-framework QuartzCore")

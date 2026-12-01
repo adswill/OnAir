@@ -39,6 +39,8 @@
 #include "platform/power.h"
 #include "dect2/power/power.h"
 #include "ui/input_map.h"
+#include "web/ui_web.h"
+#include "web/store_web.h"
 #ifdef __EMSCRIPTEN__
 #include <emscripten.h>
 #endif
@@ -112,7 +114,9 @@ static PaceInfo paceFrame(GLFWwindow* window, App& app, const DevOpts& o, double
     ::power::setReceiving(ps.running);   // no App Nap while a receiver runs
     const double interval = pace::interval(ps);
     if (interval > 0 && frameNext > t) {
+#ifndef __EMSCRIPTEN__   // the browser paces frames itself (requestAnimationFrame); GLFW cannot wait there
         glfwWaitEventsTimeout(frameNext - t);
+#endif
         if (glfwGetTime() < frameNext - 0.002) lastInputT = glfwGetTime();                               // woken early: an event
     }
     frameNext = glfwGetTime() + interval;
@@ -372,6 +376,7 @@ static void frame(void* p) {
         static const float kClear[4] = {0.04f, 0.045f, 0.05f, 1.f}, kClearLight[4] = {0.955f, 0.95f, 0.96f, 1.f};
         static const float kClearHc[4] = {0.f, 0.f, 0.f, 1.f};
         gfxBackend->newFrame(w, h, app.highContrast ? kClearHc : (app.lightUi || (app.newUi && app.uiTheme == 7)) ? kClearLight : kClear);
+        webUiFrame();   // the browser build: canvas size, keys and cursor (empty elsewhere)
         ImGui_ImplGlfw_NewFrame();
         applyDisplayScale(window, app, baseStyle);
         ImGui::NewFrame();
@@ -415,7 +420,7 @@ static void frame(void* p) {
     }
 }
 
-int main(int argc, char** argv) {
+static int appMain(int argc, char** argv) {
 #ifndef __EMSCRIPTEN__
     dect2::crash::install();   // first: a crash from here on leaves a report
 #if defined(__linux__) && !defined(__EMSCRIPTEN__)
@@ -489,7 +494,11 @@ int main(int argc, char** argv) {
     typo::applyStyle(ImGui::GetStyle());
     static ImGuiStyle baseStyle = ImGui::GetStyle();   // the style at scale 1
 
+#ifdef __EMSCRIPTEN__
+    static App app;   // the browser: main's stack is gone once the main loop starts (emscripten_set_main_loop_arg)
+#else
     App app;
+#endif
     // A layout slip (an item missing after SetCursorPos, for example) is recovered by ImGui; the red 'MESSAGE FROM DEAR IMGUI' box and the assert
     // are for developers, so users do not get a popup over the window. The recovery message still goes to the debug log.
     io.ConfigErrorRecoveryEnableAssert = false;
@@ -501,6 +510,7 @@ int main(int argc, char** argv) {
 
 
     ImGui_ImplGlfw_InitForOther(window, true);
+    webUiInit(window);   // the browser build: canvas, clipboard, keys (empty elsewhere)
     glfwSetDropCallback(window, [](GLFWwindow*, int n, const char** paths) { if (n > 0 && !vgQueueDrop(n, paths)) wbQueueDrop(paths[0]); });   // a recording dropped on the window: the Signal workbench opens it
 #ifndef __EMSCRIPTEN__
     watchMonitors();
@@ -519,7 +529,11 @@ int main(int argc, char** argv) {
     if (!o.shotPath && argc <= 1 && touch::autoTouch(gWorkAreaW, gWorkAreaH, touch::touchChosen(app.touchUi, plat::prefs().has("touchAutoSeen")))) {   // #139: a small screen starts in the touch interface (View > Touch interface turns it off)
         app.touchUi = true; plat::prefs().setB("touchAutoSeen", true); savePrefs(app);
     }
+#ifdef __EMSCRIPTEN__
+    static LoopCtx ctx;
+#else
     LoopCtx ctx;
+#endif
     ctx.window = window;
     ctx.app = &app;
     ctx.gfxBackend = gfxBackend;
@@ -534,4 +548,18 @@ int main(int argc, char** argv) {
 #endif
     shutdownApp(app, gfxBackend, window);
     return gIdCheckFailed ? 3 : 0;
+}
+
+int main(int argc, char** argv) {
+#ifdef __EMSCRIPTEN__
+    // the browser: the saved settings come back from IndexedDB first (asynchronous), then the app starts; the arguments are kept
+    static std::vector<std::string> args(argv, argv + argc);
+    static std::vector<char*> av;
+    for (auto& a : args) av.push_back(a.data());
+    av.push_back(nullptr);
+    webStoreInit([] { appMain((int)args.size(), av.data()); });
+    return 0;   // the runtime stays alive (EXIT_RUNTIME=0)
+#else
+    return appMain(argc, argv);
+#endif
 }

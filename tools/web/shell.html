@@ -175,8 +175,7 @@
   canvas.addEventListener("pointerdown", function () { canvas.focus(); });
   document.addEventListener("pointerdown", function () { window.onairUserGesture?.(); }, true);
   document.addEventListener("contextmenu", function (e) { e.preventDefault(); });
-  window.addEventListener("resize", fitCanvas);
-  fitCanvas();
+  // the canvas size is set by the app (app/web/ui_web.cpp, ImGui's Emscripten callbacks), not here, so the two never fight
 
   var problem = environmentProblem();
   if (problem) { showError(problem[0], problem[1]); }
