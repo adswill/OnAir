@@ -6,6 +6,7 @@
 // The source, rig windows, status bar and mode selection are in toolbar_source.cpp, toolbar_rig.cpp, statusbar.cpp and mode_select.cpp.
 #include "../app.h"
 #include "ui_common.h"
+#include "../web/usb_web.h"
 #include "dect2/dsp/gpu_policy.h"
 #include "touch.h"
 #include "panel_layout.h"
@@ -110,6 +111,10 @@ static void toolbarSource(App& a, bool vertical, bool running) {
     // not while a scan has the radio open: a radio in use may not be listed (or its limits not be readable), and the choice would move to another one
     ImGui::BeginDisabled(a.scanner.progress().running || running);
     if (iconFlat(Ic::Refresh, tr("Rescan for devices"))) refreshDevices(a), a.devIdx = std::min(a.devIdx, (int)a.devices.size() - 1);
+#ifdef __EMSCRIPTEN__
+    ImGui::SameLine();
+    webusb::button(a, tr("USB radio..."));   // the browser lists a USB radio only after the user picks it in its chooser
+#endif
     ImGui::EndDisabled();
     ImGui::EndDisabled();
     radioMessagesUi(a, vertical);

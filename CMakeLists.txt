@@ -88,6 +88,9 @@ if(EMSCRIPTEN)
   set(DECT2_WITH_WHISPER OFF CACHE BOOL "" FORCE)
   set(DECT2_WITH_TLS OFF CACHE BOOL "" FORCE)
   set(DECT2_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+  # WebGL has no glDrawElementsBaseVertex, so ImGui's 16-bit indices wrap past 65536 vertices in one window and dense plots
+  # (constellations, waterfalls) drew stray lines and stretched quads. 32-bit indices (WebGL 2 has them) for every file.
+  add_compile_definitions("ImDrawIdx=unsigned int")
   add_compile_options(-pthread -msimd128 -msse4.1 -sUSE_GLFW=3)   # SSE intrinsics map to WebAssembly SIMD
   # No ASYNCIFY: libusb's WebUSB back end needs it only when called on the main thread (it awaits with _emval_await there); from a worker
   # thread it proxies to the main thread and waits with promise callbacks. The browser build calls libusb only from worker threads (the radio

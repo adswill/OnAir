@@ -53,7 +53,8 @@ EM_JS(void, js_request, (), {
 
 }  // namespace
 
-void picker(App& a) {
+// Lists a newly granted radio (as "Find radios" does). Called by every place that draws the button.
+static bool poll(App& a) {
     static bool ready = false;
     static int seen = 0;
     if (!ready) {
@@ -62,18 +63,34 @@ void picker(App& a) {
         for (const UsbId& id : kUsbIds) js_add_filter(id.vid, id.pid);
         seen = js_granted();
     }
-    if (js_granted() != seen) {   // a radio was granted: list it, as "Find radios" does
+    if (js_granted() != seen) {
         seen = js_granted();
         refreshDevices(a);
     }
+    return js_has_webusb() != 0;
+}
 
-    if (!js_has_webusb()) {
+void picker(App& a) {
+    if (!poll(a)) {
         ImGui::TextDisabled("%s", tr("This browser has no WebUSB. Use Chrome or Edge, or the OnAir helper."));
         return;
     }
     if (ImGui::Button(tr("Add USB radio..."))) js_request();
     ImGui::TextDisabled("%s", tr("Works in Chrome and Edge"));
     if (js_state() == 1) ImGui::TextUnformatted(tr("Click on OnAir once more to choose the radio."));
+}
+
+bool button(App& a, const char* label) {
+    const bool has = poll(a);
+    ImGui::BeginDisabled(!has);
+    const bool clicked = ImGui::Button(label ? label : tr("Add USB radio..."));
+    ImGui::EndDisabled();
+    if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+        ImGui::SetTooltip("%s", has ? (js_state() == 1 ? tr("Click on OnAir once more to choose the radio.")
+                                                       : tr("A HackRF, RTL-SDR, Airspy or other USB radio plugged into this computer: the browser asks which one OnAir may use"))
+                                    : tr("This browser has no WebUSB. Use Chrome or Edge, or the OnAir helper."));
+    if (clicked) js_request();
+    return clicked;
 }
 
 }  // namespace webusb

@@ -10,4 +10,8 @@ namespace webusb {
 // the line that says this browser has none. A grant triggers the same radio re-scan as "Find radios".
 void picker(App& a);
 
+// Just the button (toolbar, first-run wizard): the same chooser; the tooltip says what it does or why it is off. label: nullptr
+// for "Add USB radio...". Returns true on the click.
+bool button(App& a, const char* label = nullptr);
+
 }  // namespace webusb

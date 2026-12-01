@@ -10,6 +10,7 @@
 // The step is saved, so a setup closed halfway resumes there. The place tables, the mappings and the interests are in setup_logic.h
 // (tested by tests/app/test_setup.cpp); the lesson goals and the radio notes are in learn_logic.h.
 #include "../app.h"
+#include "../web/usb_web.h"
 #include "../panels/fixit.h"
 #include "dect2/geo/maidenhead.h"
 #include "dect2/engine/mode_tuning.h"
@@ -132,6 +133,10 @@ void radioStep(App& a) {
     }
     ImGui::Spacing();
     if (ImGui::Button(tr("Look again"))) refreshDevices(a);
+#ifdef __EMSCRIPTEN__
+    ImGui::SameLine();
+    webusb::button(a);   // in the browser a USB radio shows up only once picked in the browser's chooser
+#endif
     ImGui::SameLine();
     if (ImGui::Button(tr("Add a network radio..."))) { a.netAddOpen = true; a.netAddErr.clear(); }
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("A radio on another computer or on the network: a PlutoSDR by IP, an rtl_tcp server, a SpyServer, an SDR++ server, SoapyRemote, a Hermes Lite 2 or a Red Pitaya"));
