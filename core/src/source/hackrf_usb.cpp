@@ -9,6 +9,9 @@
 //
 // Why our own: the sample stream is the part of the receiver where lost data is most expensive, and this lets the reader run at the highest
 // priority, use large transfers, and write converted samples straight into the receiver's ring buffer, with one conversion and no other copy.
+#ifdef __EMSCRIPTEN__
+#include <emscripten/threading.h>
+#endif
 #include "dect2/tx/tx_control.h"
 #include "dect2/common/diag.h"
 #include "dect2/common/thread_name.h"
@@ -623,6 +626,9 @@ bool usbDevicePresent(uint16_t vid, uint16_t pid) {
 // accepts is opened for a moment and closed: openError is libusb's error, 0 when it opened (Windows: LIBUSB_ERROR_NOT_SUPPORTED means no
 // WinUSB driver). Not tried: openError 1.
 void usbForEachDevice(const std::function<void(uint16_t, uint16_t, int)>& f, const std::function<bool(uint16_t, uint16_t)>& tryOpen) {
+#ifdef __EMSCRIPTEN__
+    if (emscripten_is_main_runtime_thread()) return;   // the browser: libusb works from worker threads only (driver hints have no meaning there)
+#endif
     if (usbFdPlatform()) { for (const auto& r : usbFdList()) f(r.vid, r.pid, 1); return; }
     std::string err;
     libusb_context* ctx = acquireContext(err);
