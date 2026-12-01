@@ -34,7 +34,7 @@ env:
   CCACHE_SLOPPINESS: "time_macros,pch_defines,include_file_mtime,include_file_ctime"
   CONFIGURE: >-
     emcmake cmake -S . -B build-web -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS_RELEASE=-O1 -DCMAKE_C_FLAGS_RELEASE=-O1
-    -DCMAKE_EXE_LINKER_FLAGS_RELEASE=${{ inputs.optimise && '-Os' || '-O0' }}
+    "-DCMAKE_EXE_LINKER_FLAGS_RELEASE=${{ inputs.optimise && '-Os' || '-O0 --profiling-funcs' }}"
     -DDECT2_BUILD_TESTS=OFF -DDECT2_BUILD_APP=ON -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
 jobs:
   # the dependencies once (cached by the script's hash), so the parts only restore them
