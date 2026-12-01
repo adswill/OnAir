@@ -133,6 +133,11 @@ int main() {
     const size_t loudBin = (size_t)(hops - 1) * kLookBins + kLookBins / 2;
     CHECK(L.learn.thresholdDb(loudBin) > L.learn.thresholdDb(quietBin) + 10.0f, "the learned threshold did not adapt to the louder noise");
 
+    // DBGHUNT temporary: final state of every tone
+    for (const Tone& tn : tones) {
+        const scan::LockRecord* rr = L.locks.record(key(tn.hz));
+        std::fprintf(stderr, "DBGHUNT final %.4f MHz am %d spur %d empty %d\n", tn.hz / 1e6, (int)tn.am, (int)L.spurs.isSpur(tn.hz), rr ? rr->emptyOpens : -1);
+    }
     if (failures == 0) std::printf("test_scan_learnwire: all checks passed\n");
     return failures == 0 ? 0 : 1;
 }
