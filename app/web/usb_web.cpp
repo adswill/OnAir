@@ -78,4 +78,28 @@ void picker(App& a) {
 
 }  // namespace webusb
 
+// libusb on the main thread: its WebUSB back end would await a promise there, which needs ASYNCIFY (not linked, CMakeLists.txt). The link
+// wraps these entry points (-Wl,--wrap=...): on the main thread they answer "not supported", which every caller already treats as
+// "no radio"; worker threads get the real libusb.
+#include <emscripten/threading.h>
+struct libusb_context;
+struct libusb_device;
+struct libusb_device_handle;
+extern "C" {
+int __real_libusb_init(libusb_context** ctx);
+long __real_libusb_get_device_list(libusb_context* ctx, libusb_device*** list);
+int __real_libusb_open(libusb_device* dev, libusb_device_handle** h);
+int __wrap_libusb_init(libusb_context** ctx) {
+    if (emscripten_is_main_runtime_thread()) { if (ctx) *ctx = nullptr; return -12; }   // LIBUSB_ERROR_NOT_SUPPORTED
+    return __real_libusb_init(ctx);
+}
+long __wrap_libusb_get_device_list(libusb_context* ctx, libusb_device*** list) {
+    if (emscripten_is_main_runtime_thread()) { if (list) *list = nullptr; return -12; }
+    return __real_libusb_get_device_list(ctx, list);
+}
+int __wrap_libusb_open(libusb_device* dev, libusb_device_handle** h) {
+    if (emscripten_is_main_runtime_thread()) { if (h) *h = nullptr; return -12; }
+    return __real_libusb_open(dev, h);
+}
+}
 #endif  // __EMSCRIPTEN__
