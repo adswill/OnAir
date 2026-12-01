@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
 #include "dect2/ham/ham_upload.h"
+#include "../net/netcompat.h"
 #include "dect2/common/thread_name.h"
 #include "dect2/net/wsprnet.h"
 #include <algorithm>
@@ -94,7 +95,7 @@ UpTransport curlTransport() {
         cfg += "data = \"" + body + "\"\noutput = \"" + outF + "\"\nwrite-out = \"%output{" + codeF + "}%{http_code}\"\n";
 #ifdef _WIN32
         FILE* p = popen("curl --config - >NUL 2>&1", "w");
-#elif defined(DECT2_IOS)
+#elif defined(DECT2_IOS) || defined(__EMSCRIPTEN__)
         FILE* p = nullptr;   // no other programs on an iPhone
 #else
         FILE* p = popen("curl --config - >/dev/null 2>&1", "w");
@@ -226,7 +227,7 @@ int HamUploader::poll(long long now) {
 void HamUploader::startWorker() {
     if (th_.joinable()) return;
     quit_ = false;
-    th_ = dect2::namedThread("onair-hamup", [this] {
+    if (!kBrowserNoNet) th_ = dect2::namedThread("onair-hamup", [this] {
         while (!quit_) {
             poll((long long)time(nullptr));
             for (int i = 0; i < 10 && !quit_; i++) std::this_thread::sleep_for(std::chrono::milliseconds(300));

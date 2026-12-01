@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
 #include "dect2/net/felinet.h"
+#include "netcompat.h"
 #include "dect2/cats/cats.h"
 #include "dect2/common/thread_name.h"
 #include "h2_client.h"
@@ -176,7 +177,7 @@ void configure(const Config& c) {
     if (n.enabled && !w.running.exchange(true)) {
         if (w.th.joinable()) w.th.join();
         w.stop = false;
-        w.th = std::thread([&w] { w.run(); });
+        if (!kBrowserNoNet) w.th = std::thread([&w] { w.run(); });
     } else if (!n.enabled && w.running) {
         w.stop = true; w.cv.notify_all();
         if (w.th.joinable()) w.th.join();

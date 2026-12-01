@@ -73,6 +73,11 @@ inline bool sockRecvAll(sock_t s, void* d, size_t n) {
 
 // A connection to host:port within timeoutMs (name lookup included only as far as the system's resolver allows), or kBadSock with err set
 inline sock_t tcpConnect(const std::string& host, int port, int timeoutMs, std::string& err) {
+#ifdef __EMSCRIPTEN__
+    (void)host; (void)port; (void)timeoutMs;
+    err = "outgoing network connections are not available in the browser yet";   // no raw TCP in the browser: fail at once, never retry
+    return kBadSock;
+#endif
     netInit();
     addrinfo hints{};
     hints.ai_family = AF_UNSPEC;

@@ -470,7 +470,7 @@ void SondeHub::configure(const SondeHubConfig& in) {
         else if (I.stat.state.empty() || I.stat.state == "off") I.stat.state = "starting";
     }
     want_.store(c.enabled);
-    if (c.enabled && !I.th.joinable()) { netInit(); I.quit = false; I.th = namedThread("onair-sondehub", [&I] { I.loop(); }); }
+    if (c.enabled && !I.th.joinable() && !kBrowserNoNet) { netInit(); I.quit = false; I.th = namedThread("onair-sondehub", [&I] { I.loop(); }); }
     I.cv.notify_one();
 }
 SondeHubConfig SondeHub::config() const { std::lock_guard<std::mutex> lk(impl_->mu); return impl_->cfg; }
