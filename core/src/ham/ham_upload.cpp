@@ -13,6 +13,9 @@
 #include <fstream>
 #include <sstream>
 #include "dect2/common/diag.h"
+#if defined(__EMSCRIPTEN__)
+#include "../engine/http_web.h"
+#endif
 #ifdef _WIN32
 #define popen _popen
 #define pclose _pclose
@@ -87,6 +90,23 @@ UpTransport curlTransport() {
     return [](const std::string& url, const std::string& body) {
         UpResponse r;
         if (!isHttps(url)) { r.err = "refused: not https"; return r; }
+#if defined(__EMSCRIPTEN__)
+        // the browser's synchronous request (core/src/engine/http_web.cpp), a POST of the form body
+        dect2::WebHttp q;
+        q.method = "POST";
+        q.url = url;
+        q.body = body;
+        q.hasBody = true;
+        q.headers.push_back("Content-Type: application/x-www-form-urlencoded");
+        q.headers.push_back("User-Agent: OnAir-ham-upload");
+        q.maxSeconds = 30;
+        q.maxBytes = 65536;
+        const dect2::WebHttpReply w = dect2::webHttp(q);
+        r.status = w.status;
+        if (w.rc == 0) r.body = w.body;
+        if (!r.status) { DIAG(172369, "The log upload request got no HTTP answer from the server, so the upload failed."); r.err = "connection failed"; }
+        return r;
+#endif
         const char* t = getenv("TMPDIR"); if (!t) t = getenv("TEMP"); if (!t) t = "/tmp";
         const std::string stem = std::string(t) + "/onair_up_" + std::to_string((long long)time(nullptr)) + "_" + std::to_string(rand());
         const std::string outF = stem + ".out", codeF = stem + ".code";
