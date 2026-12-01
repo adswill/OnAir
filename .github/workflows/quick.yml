@@ -144,7 +144,8 @@ jobs:
           ch = {os.path.abspath(l.strip()) for l in open("changed.txt") if l.strip()}
           for e in json.load(open("build/compile_commands.json")):
               f = os.path.abspath(os.path.join(e["directory"], e["file"]))
-              if f in ch and "output" in e: print(e["output"])
+              if f in ch and "output" in e:   # ninja wants build-relative targets (macOS CMake writes absolute paths here)
+                  o = e["output"]; print(os.path.relpath(o, os.path.abspath("build")) if os.path.isabs(o) else o)
           PY
           [ -s objs.txt ] || { echo "nothing to compile first"; exit 0; }
           ninja -C build -k 0 $(head -400 objs.txt | tr '\n' ' ')
