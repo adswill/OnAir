@@ -128,9 +128,9 @@ void webUiFrame() {
         glfwGetWindowSize(gWin, &gw, &gh);
         if (gw != lw || gh != lh) glfwSetWindowSize(gWin, lw, lh);   // the port also resets the buffer here
         const int bw = (int)std::lround(cw * dpr), bh = (int)std::lround(ch * dpr);
-        double ew = 0, eh = 0;
+        int ew = 0, eh = 0;
         emscripten_get_canvas_element_size("#canvas", &ew, &eh);
-        if ((int)ew != bw || (int)eh != bh) emscripten_set_canvas_element_size("#canvas", bw, bh);
+        if (ew != bw || eh != bh) emscripten_set_canvas_element_size("#canvas", bw, bh);
     }
 
     // Typed text from the browser paste event.

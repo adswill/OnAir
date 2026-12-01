@@ -36,6 +36,7 @@ bool loadLibrary(const std::string& path, const Manifest& m, Lib& out, std::stri
         if (!h) { err = "cannot load the library (error " + std::to_string(GetLastError()) + ")"; return false; }
         auto fn = (onair_plugin_entry_fn)GetProcAddress((HMODULE)h, "onair_plugin_entry");
 #elif defined(__EMSCRIPTEN__)
+        void* h = nullptr; onair_plugin_entry_fn fn = nullptr;   // the names used below; no plug-ins in the browser
         (void)path;
         err = "native plug-ins are not available in the browser yet"; return false;
 #else

@@ -82,7 +82,7 @@ void webStoreFlush() {
     if (gInFlight > 0) { gPending = true; return; }
     const double wait = webstore::flushWaitMs(emscripten_get_now(), gLastFlushMs);
     if (wait <= 0.0) { syncSave(); return; }
-    if (!gTimerSet) { gTimerSet = true; emscripten_set_timeout(timerFired, wait, nullptr); }
+    if (!gTimerSet) { gTimerSet = true; emscripten_async_call(timerFired, nullptr, static_cast<int>(wait) + 1); }
 }
 
 void webStoreFlushNow() {
