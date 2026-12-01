@@ -67,6 +67,7 @@ jobs:
     name: Lint (seconds)   # the quick gate (tools/gate/run.sh); every job below waits for it. The name stays: it is a required check.
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    permissions: { contents: read, actions: read }   # actions: the cache list (tools/ci_plan.py)
     outputs:   # the shard matrices of the jobs below, sized by the selected tests' measured seconds (tools/ci_plan.py)
       linux: ${{ steps.plan.outputs.linux }}
       macos: ${{ steps.plan.outputs.macos }}
@@ -89,8 +90,9 @@ jobs:
       - name: CMake configure (release options)
         run: |
           cmake -S . -B build-configure -G Ninja -DCMAKE_BUILD_TYPE=Release -DDECT2_BUILD_APP=ON -DDECT2_BUILD_TESTS=ON -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
-      - name: Plan the shards (as many as the selected tests need, about 10 minutes of tests each)
+      - name: Plan the shards (as many as the selected tests need, about 5 minutes of tests each)
         id: plan
+        env: { GH_TOKEN: "${{ github.token }}" }   # tools/ci_plan.py reads the cache list: compile jobs are skipped only on a warm cache
         run: |
           BASE="$BASE_IN"; case "$BASE" in ""|0000000000000000000000000000000000000000) BASE=origin/main;; esac
           git rev-parse --verify -q "$BASE^{commit}" > /dev/null || BASE=origin/main
