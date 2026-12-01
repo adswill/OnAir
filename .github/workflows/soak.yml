@@ -18,6 +18,7 @@ concurrency:
 env:
   CCACHE_DIR: ${{ github.workspace }}/.ccache
   CCACHE_BASEDIR: ${{ github.workspace }}
+  CCACHE_COMPILERCHECK: content   # as the warm-up: part of the hash
   CCACHE_MAXSIZE: 1G
   CCACHE_COMPRESS: "true"
 
@@ -33,10 +34,13 @@ jobs:
         with:
           path: .ccache
           key: ccache-soak-${{ github.run_id }}
-          restore-keys: ccache-soak-
+          restore-keys: |
+            ccache-soak-
+            ccache-linux-warm-${{ github.ref_name }}-
+            ccache-linux-warm-main-
       - name: Build
         run: |
-          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DDECT2_BUILD_APP=ON -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DDECT2_BUILD_APP=ON -DCMAKE_C_FLAGS=-g0 -DCMAKE_CXX_FLAGS=-g0 -DCMAKE_EXE_LINKER_FLAGS=-fuse-ld=lld -DCMAKE_SHARED_LINKER_FLAGS=-fuse-ld=lld -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
           cmake --build build -j 4 --target onair-server soak_session_writer
       - name: Session writer soak (10 minutes)
         run: build/soak_session_writer --seconds 600

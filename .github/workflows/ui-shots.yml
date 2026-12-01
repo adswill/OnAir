@@ -27,6 +27,7 @@ jobs:
     env:
       CCACHE_DIR: ${{ github.workspace }}/.ccache
       CCACHE_BASEDIR: ${{ github.workspace }}
+      CCACHE_COMPILERCHECK: content   # as the warm-up: part of the hash
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/linux-deps
@@ -35,7 +36,10 @@ jobs:
         with:
           path: .ccache
           key: ccache-gl31-${{ hashFiles('CMakeLists.txt', 'cmake/**') }}-${{ github.sha }}
-          restore-keys: ccache-gl31-
+          restore-keys: |
+            ccache-gl31-
+            ccache-linux-warm-${{ github.ref_name }}-
+            ccache-linux-warm-main-
       - name: Build the app only
         run: |
           cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DDECT2_BUILD_APP=ON -DDECT2_BUILD_TESTS=OFF -DCMAKE_C_FLAGS=-g0 -DCMAKE_CXX_FLAGS=-g0 -DCMAKE_EXE_LINKER_FLAGS=-fuse-ld=lld -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
