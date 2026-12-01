@@ -8,6 +8,8 @@
 #include <emscripten/html5.h>
 #include <GLFW/glfw3.h>
 #include "imgui.h"
+#include "imgui_internal.h"
+#include <cstdio>
 #include "imgui_impl_glfw.h"
 #include "app.h"   // txActive(): the transmitter is keyed
 
@@ -150,5 +152,21 @@ void webUiFrame() {
 }
 
 void webToggleFullscreen() { web_toggle_fullscreen(); }
+
+// Debug (browser console): Module.ccall("onair_dbg", "string") reports what ImGui sees of the mouse, which window is under it
+// and which popup is open, to find input that reaches GLFW but not the interface.
+extern "C" EMSCRIPTEN_KEEPALIVE const char* onair_dbg() {
+    static char b[640];
+    ImGuiContext* g = ImGui::GetCurrentContext();
+    if (!g) return "no imgui context";
+    const ImGuiIO& io = g->IO;
+    snprintf(b, sizeof b, "mouse %.0f,%.0f down %d%d clicked %d | display %.0fx%.0f fbscale %.1f | hovered %s | active id %u | nav %s | "
+             "popups %d (%s) | wantmouse %d | noMouse %d | frame %d",
+             io.MousePos.x, io.MousePos.y, io.MouseDown[0], io.MouseDown[1], io.MouseClickedCount[0], io.DisplaySize.x, io.DisplaySize.y,
+             io.DisplayFramebufferScale.x, g->HoveredWindow ? g->HoveredWindow->Name : "-", g->ActiveId, g->NavWindow ? g->NavWindow->Name : "-",
+             g->OpenPopupStack.Size, g->OpenPopupStack.Size ? (g->OpenPopupStack.back().Window ? g->OpenPopupStack.back().Window->Name : "?") : "-",
+             (int)io.WantCaptureMouse, (int)((io.ConfigFlags & ImGuiConfigFlags_NoMouse) != 0), g->FrameCount);
+    return b;
+}
 
 #endif  // __EMSCRIPTEN__
