@@ -59,6 +59,14 @@ deploy_main() {
     fi
   done < <(find "$src_abs" -type f -print0)
 
+  # Service worker, manifest and icons from public-src/. The build id is a hash of
+  # the three app files, so every build has its own cache and a changed sw.js.
+  local stamp
+  stamp="$(cat "$src_abs/dect2.html" "$src_abs/dect2.js" "$src_abs/dect2.wasm" | shasum -a 256 | cut -c1-12)"
+  cp -R "$here/public-src/." "$pub/"
+  sed "s/__BUILD_ID__/$stamp/" "$pub/sw.js" > "$pub/sw.js.tmp" && mv "$pub/sw.js.tmp" "$pub/sw.js"
+  echo "service worker: build $stamp"
+
   echo "deploy: npx wrangler deploy (in $here)"
   (cd "$here" && npx wrangler deploy)
 }
