@@ -116,21 +116,16 @@ void webUiInit(GLFWwindow* window) {
 
 void webUiFrame() {
     ImGuiIO& io = ImGui::GetIO();
-    // Canvas size: CSS size is the logical size; the drawing buffer is CSS size x devicePixelRatio,
-    // so ImGui's framebuffer scale is the device pixel ratio and text is sharp.
-    double dpr = emscripten_get_device_pixel_ratio();
-    if (dpr <= 0) dpr = 1;
+    // Canvas size: CSS size is the logical size (the window size); GLFW makes the drawing buffer CSS size x devicePixelRatio.
     double cw = 0, ch = 0;
     emscripten_get_element_css_size("#canvas", &cw, &ch);
     const int lw = (int)std::lround(cw), lh = (int)std::lround(ch);
     if (lw > 0 && lh > 0) {
         int gw = 0, gh = 0;
         glfwGetWindowSize(gWin, &gw, &gh);
-        if (gw != lw || gh != lh) glfwSetWindowSize(gWin, lw, lh);   // the port also resets the buffer here
-        const int bw = (int)std::lround(cw * dpr), bh = (int)std::lround(ch * dpr);
-        int ew = 0, eh = 0;
-        emscripten_get_canvas_element_size("#canvas", &ew, &eh);
-        if (ew != bw || eh != bh) emscripten_set_canvas_element_size("#canvas", bw, bh);
+        // GLFW sizes the drawing buffer (CSS size x devicePixelRatio, GLFW_SCALE_TO_MONITOR in main_window.cpp) and reports it as the
+        // framebuffer size, so the viewport and ImGui's framebuffer scale follow; setting the buffer here as well drew into a quarter
+        if (gw != lw || gh != lh) glfwSetWindowSize(gWin, lw, lh);
     }
 
     // Typed text from the browser paste event.

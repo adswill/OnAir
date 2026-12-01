@@ -173,6 +173,9 @@ GLFWwindow* createMainWindow(int argc, char** argv) {
         if (hidden) glfwWindowHint(GLFW_VISIBLE, GLFW_FALSE);
         int winW = 1500, winH = 900;
         if (const char* ws = getenv("ONAIR_WINSIZE")) sscanf(ws, "%dx%d", &winW, &winH);   // dev: the size of a --shot window, e.g. 1000x700
+#ifdef __EMSCRIPTEN__
+        glfwWindowHint(GLFW_SCALE_TO_MONITOR, GLFW_TRUE);   // the browser: a drawing buffer of CSS size x devicePixelRatio, and GLFW reports it
+#endif
         window = glfwCreateWindow(winW, winH, "OnAir", nullptr, nullptr);
         if (!window && gfx::levelCount() > 1) fprintf(stderr, "no %s context; trying the next lower version\n", gfx::levelName());
     }
