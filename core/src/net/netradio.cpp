@@ -278,6 +278,16 @@ static std::vector<RemoteSoapyDevice> soapyRemoteListNoBlock(const NetRadio& r) 
     return {};
 }
 
+std::vector<DeviceInfo> onAirTxDevices() {
+    std::vector<DeviceInfo> out;
+    for (const bool udp : {true, false}) {
+        DeviceInfo d = native::iqStreamDevice("127.0.0.1", 7355, udp, "");   // 7355 = kTxNetPort (tx_iqstream.h)
+        d.name = udp ? "OnAir TX (UDP)" : "OnAir TX (TCP)";
+        out.push_back(d);
+    }
+    return out;
+}
+
 std::vector<DeviceInfo> netRadioDevices(const std::vector<NetRadio>& v) {
     std::vector<DeviceInfo> out;
     for (const auto& r : v) {

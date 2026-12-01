@@ -12,6 +12,7 @@
 #include <cstdio>
 #include "../platform/platform.h"
 #include "dect2/tx/tx_plan.h"
+#include "dect2/audio/audioout.h"
 
 using namespace txui;
 
@@ -151,7 +152,74 @@ void destinationPanel(TxUi& s, const TxModeSpec& mode, bool running) {
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", "The sample rate of the file. The signal is made at this rate (or resampled to it). The centre frequency written to a SigMF file is the frequency above.");
         ImGui::TextDisabled("%s", "A microphone is written at its own speed; a WAV file is written as fast as it is made and the file is closed at its end.");
     }
+    if (s.destKind == 2) {   // the network: a receiver of OnAir with the source "OnAir TX" takes it; the defaults need no typing on one computer
+        if (ImGui::RadioButton("UDP##nettx", s.netUdp)) { s.netUdp = true; pr.setB("tx.netUdp", true); }
+        ImGui::SameLine();
+        if (ImGui::RadioButton("TCP##nettx", !s.netUdp)) { s.netUdp = false; pr.setB("tx.netUdp", false); }
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("UDP: sent to the address below, the receiver listens (start order does not matter). TCP: served on the address below, the receiver connects."));
+        ImGui::SetNextItemWidth(160 * gUi);
+        if (ImGui::InputText(s.netUdp ? "Send to##nettx" : "Serve on##nettx", s.netHost, sizeof s.netHost)) pr.setS("tx.netHost", s.netHost);
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", s.netUdp ? tr("127.0.0.1: the receiver on this computer. Another computer: its address.") : tr("127.0.0.1: this computer only. 0.0.0.0: any computer on the network can connect."));
+        ImGui::SameLine();
+        ImGui::SetNextItemWidth(90 * gUi);
+        int port = s.netPort;
+        if (ImGui::InputInt("Port##nettx", &port, 0, 0)) { s.netPort = std::max(1, std::min(65535, port)); pr.setI("tx.netPort", s.netPort); }
+        char cur[48];
+        if (s.netRateHz > 0) snprintf(cur, sizeof cur, "%g ksps", s.netRateHz / 1e3); else snprintf(cur, sizeof cur, "%s", tr("Automatic"));
+        ImGui::SetNextItemWidth(160 * gUi);
+        if (ImGui::BeginCombo("Sample rate##nettx", cur)) {
+            if (ImGui::Selectable(tr("Automatic"), s.netRateHz <= 0)) { s.netRateHz = 0; pr.setD("tx.netRateHz", 0); }
+            int nr = 0;
+            const double* rates = iqFileRates(nr);
+            for (int i = 0; i < nr; i++) {
+                if (rates[i] < mode.minRateHz - 1 || (rates[i] < 13000 && mode.minRateHz <= 0)) continue;
+                char lab[48];
+                snprintf(lab, sizeof lab, "%g ksps", rates[i] / 1e3);
+                if (ImGui::Selectable(lab, std::fabs(s.netRateHz - rates[i]) < 1)) { s.netRateHz = rates[i]; pr.setD("tx.netRateHz", s.netRateHz); }
+            }
+            ImGui::EndCombo();
+        }
+        ImGui::TextDisabled("%s", tr("On the receiver choose the source OnAir TX (UDP or TCP). The frequency above and the sample rate go with the signal."));
+    }
+    if (s.destKind == 3) {   // a sound card (a cable into another radio, or a virtual audio cable)
+        const std::vector<std::string> devs = AudioOut::devices();
+        ImGui::SetNextItemWidth(std::max(160.f * gUi, ImGui::GetContentRegionAvail().x - 120 * gUi));
+        if (ImGui::BeginCombo("Output##sndtx", s.soundDevice.empty() ? tr("System default") : s.soundDevice.c_str())) {
+            if (ImGui::Selectable(tr("System default"), s.soundDevice.empty())) { s.soundDevice.clear(); pr.setS("tx.soundDevice", ""); }
+            for (const auto& d : devs) {
+                if (d.empty()) continue;
+                if (ImGui::Selectable(d.c_str(), d == s.soundDevice)) { s.soundDevice = d; pr.setS("tx.soundDevice", d.c_str()); }
+            }
+            ImGui::EndCombo();
+        }
+        ImGui::SetNextItemWidth(120 * gUi);
+        char cur[32];
+        snprintf(cur, sizeof cur, "%g kHz", s.soundRateHz / 1e3);
+        if (ImGui::BeginCombo("Sample rate##sndtx", cur)) {
+            for (int r : {44100, 48000, 96000, 192000}) {
+                if (r < mode.minRateHz - 1) continue;   // below what the mode's generator works at
+                snprintf(cur, sizeof cur, "%g kHz", r / 1e3);
+                if (ImGui::Selectable(cur, s.soundRateHz == r)) { s.soundRateHz = r; pr.setI("tx.soundRateHz", r); }
+            }
+            ImGui::EndCombo();
+        }
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("The signal is made at this rate. A mode that needs a wider signal than the card can play is not offered here: use the network or an IQ file."));
+        ImGui::SameLine();
+        if (ImGui::Checkbox("Mono (real signal)##sndtx", &s.soundMono)) pr.setB("tx.soundMono", s.soundMono);
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Off: left channel = I, right = Q (for an SDR or a program that takes IQ). On: the real part on both channels (a plain audio signal)."));
+        ImGui::SetNextItemWidth(160 * gUi);
+        float lv = s.soundLevel * 100.f;
+        if (ImGui::SliderFloat("Level##sndtx", &lv, 5.f, 100.f, "%.0f %%")) { s.soundLevel = lv / 100.f; pr.setD("tx.soundLevel", s.soundLevel); }
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("The volume of the signal on the cable. Keep it low enough that the radio on the other end is not overdriven."));
+    }
     ImGui::EndDisabled();
+    if ((s.destKind == 2 || s.destKind == 3) && (running || s.sinkCounters)) {
+        if (const TxSinkCounters* c = s.sinkCounters.get()) {
+            const double sec = c->seconds();
+            if (s.destKind == 2 && !s.netUdp) ImGui::Text("%s %d:%02d, %d %s", running ? "Sending:" : "Sent:", (int)sec / 60, (int)sec % 60, c->clients.load(), c->clients.load() == 1 ? "receiver connected" : "receivers connected");
+            else ImGui::Text("%s %d:%02d", running ? "Sending:" : "Sent:", (int)sec / 60, (int)sec % 60);
+        }
+    }
     if (s.destKind == 1 && (running || s.ifCounters)) {
         const IqFileTxCounters* c = s.ifCounters.get();
         if (c) {
@@ -242,16 +310,18 @@ void stepSettings(App& a, TxUi& s, const DeviceInfo* radio, int conflict, const 
     typo::separatorText(tr("Send to"));
     ImGui::BeginDisabled(running);
     {
-        const int cur = s.destKind == 1 ? 2 : s.dryRun ? 1 : 0;
-        const char* names[] = {tr("Radio"), tr("Dummy load (test, no RF)"), tr("IQ file")};
+        const int cur = s.destKind == 1 ? 2 : s.destKind == 2 ? 3 : s.destKind == 3 ? 4 : s.dryRun ? 1 : 0;
+        const char* names[] = {tr("Radio"), tr("Dummy load (test, no RF)"), tr("IQ file"), tr("Network (to RX)"), tr("Sound card")};
         const char* tips[] = {tr("The signal goes to the transmit radio below. TRANSMIT needs ARM first."),
                               tr("Runs the signal generator at the radio's sample rate into nothing: no radio is opened and nothing is sent. The preview, meters and log show what would go out."),
-                              tr("Writes the same IQ to a file instead (SigMF, WAV, raw ...): no radio is needed.")};
-        for (int i = 0; i < 3; i++) {
+                              tr("Writes the same IQ to a file instead (SigMF, WAV, raw ...): no radio is needed."),
+                              tr("Sends the IQ over UDP or TCP to a receiver of OnAir (on this computer or another): pick the source OnAir TX there. The frequency and sample rate go along, so it tunes by itself."),
+                              tr("Plays the signal on a sound card or a virtual audio cable (left = I, right = Q), for a cable into another radio.")};
+        for (int i = 0; i < 5; i++) {
             if (i) ImGui::SameLine();
             if (ImGui::RadioButton(names[i], cur == i) && cur != i) {
                 s.dryRun = i == 1;
-                s.destKind = i == 2 ? 1 : 0;
+                s.destKind = i == 2 ? 1 : i == 3 ? 2 : i == 4 ? 3 : 0;
                 plat::basePrefs().setB("tx.dryRun", s.dryRun);
                 plat::basePrefs().setI("tx.destKind", s.destKind);
                 txArm(s, false);   // a new destination is armed again on purpose
@@ -269,8 +339,8 @@ void stepSettings(App& a, TxUi& s, const DeviceInfo* radio, int conflict, const 
         snprintf(b, sizeof b, tr("%s is in use by RX %d, and this radio cannot receive and transmit at the same time. Choose another radio for transmitting, or stop that receiver first."), radio->name.c_str(), conflict);
         banner(Note::Warn, b);
     }
-    if (s.destKind != 1) { rangeNote(s, radio); levelRow(s, radio); }
-    if (running && s.destKind != 1) {   // a running radio can be retuned: the frequency and the level are live
+    if (s.destKind == 0) { rangeNote(s, radio); levelRow(s, radio); }
+    if (running && s.destKind == 0) {   // a running radio can be retuned: the frequency and the level are live
         const bool differs = std::fabs(s.freqMhz - s.appliedMhz) > 1e-9 || std::fabs(s.gainDb - s.appliedGain) > 1e-3f;
         ImGui::BeginDisabled(!differs);
         if (ImGui::Button(tr("Apply frequency and level now"))) {
@@ -308,12 +378,12 @@ void stepSettings(App& a, TxUi& s, const DeviceInfo* radio, int conflict, const 
         ImGui::EndDisabled();
     }
     auto section = [](const char* name) { ImGui::Spacing(); ImGui::TextDisabled("%s", name); ImGui::Separator(); };
-    if (s.destKind != 1) { section(tr("Radio")); radioControlPanel(s, radio, running); externalPttPanel(a, s, running); }
+    if (s.destKind == 0) { section(tr("Radio")); radioControlPanel(s, radio, running); externalPttPanel(a, s, running); }
     section(tr("Schedule"));
     schedulePanel(s, running);
     section(tr("Other programs"));
     iqStreamPanel(s, running);
-    if (s.destKind != 1) {
+    if (s.destKind == 0) {
         ImGui::Spacing();
         if (ImGui::TreeNode(trw("Calibration of this radio"))) { calibrationPanel(a, s, radio, running); ImGui::TreePop(); }
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("This radio's frequency correction, I/Q balance, carrier leak and measured output power. Saved per radio and applied to every transmission on it."));

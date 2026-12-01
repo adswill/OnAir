@@ -16,6 +16,7 @@
 #include <cstdint>
 #include <memory>
 #include <string>
+#include <vector>
 
 namespace dect2 {
 using cf32 = std::complex<float>;
@@ -27,6 +28,11 @@ size_t txIqBytesPerSample(TxIqFormat f);
 // n complex samples to bytes of the format (out gets n * txIqBytesPerSample bytes); values are clipped to full scale
 void txIqPack(const cf32* x, size_t n, TxIqFormat f, uint8_t* out);
 
+// One OnAir IQ-stream packet (docs/IQ-STREAM.md): the 36-byte header and n cf32 samples (n <= kTxNetPairsPerPacket), appended to out.
+constexpr size_t kTxNetPairsPerPacket = 1000;   // 8036 bytes: one UDP datagram that stays under a loopback's size limit
+constexpr int kTxNetPort = 7355;                // the default port of the "OnAir TX (network)" tunnel, TX side and RX side
+void txIqPacket(const cf32* x, size_t n, uint32_t seq, double rateHz, double centreHz, std::vector<uint8_t>& out);
+
 struct TxIqStreamConfig {
     bool enabled = false;
     int port = 7355;
@@ -34,6 +40,8 @@ struct TxIqStreamConfig {
     TxIqFormat format = TxIqFormat::Cf32;
     bool headerLine = false;              // one JSON line before the samples on the data port
     bool metaPort = true;                 // the side channel on port + 1
+    bool packets = false;                 // the OnAir IQ-stream packets (docs/IQ-STREAM.md: 36-byte header with rate and centre, cf32): what OnAir's own
+                                          // "IQ stream" receiver source reads, so an OnAir client needs no typing. format and headerLine are not used then.
     size_t maxPendingBytes = 32u << 20;   // per client; beyond it blocks are dropped for that client
 };
 

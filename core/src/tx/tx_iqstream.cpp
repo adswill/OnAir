@@ -72,6 +72,25 @@ void txIqPack(const cf32* x, size_t n, TxIqFormat f, uint8_t* out) {
     }
 }
 
+void txIqPacket(const cf32* x, size_t n, uint32_t seq, double rateHz, double centreHz, std::vector<uint8_t>& out) {
+    const size_t at = out.size();
+    out.resize(at + 36 + n * 8);
+    uint8_t* h = out.data() + at;
+    auto put32 = [](uint8_t* q, uint32_t v) { q[0] = (uint8_t)v; q[1] = (uint8_t)(v >> 8); q[2] = (uint8_t)(v >> 16); q[3] = (uint8_t)(v >> 24); };
+    const uint64_t c = centreHz > 0 ? (uint64_t)std::llround(centreHz) : 0;
+    const uint64_t ns = (uint64_t)std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now().time_since_epoch()).count();
+    put32(h, (uint32_t)(36 + n * 8));
+    put32(h + 4, seq);
+    put32(h + 8, (uint32_t)std::llround(rateHz));
+    put32(h + 12, (uint32_t)std::llround(rateHz));
+    put32(h + 16, (uint32_t)(c & 0xFFFFFFFFu));
+    put32(h + 20, (uint32_t)(ns & 0xFFFFFFFFu));
+    put32(h + 24, (uint32_t)(ns >> 32));
+    put32(h + 28, (uint32_t)(((c >> 32) & 0xFFFF) << 16));
+    put32(h + 32, 32);
+    std::memcpy(h + 36, x, n * sizeof(cf32));
+}
+
 namespace {
 std::mutex gCfgMu;
 TxIqStreamConfig gCfg;
@@ -121,6 +140,8 @@ struct TxIqStream::Impl {
     std::thread th;
     std::atomic<uint64_t> sent{0}, dropped{0};
     std::vector<uint8_t> buf;
+    double rate = 0, centre = 0;
+    uint32_t seq = 0;
 
     static void configureClient(sock_t k) {
         nonBlock(k);
@@ -152,7 +173,7 @@ struct TxIqStream::Impl {
                 any = true;
                 configureClient(k);
                 Client c; c.s = k;
-                if (cfg.headerLine) c.out = json;
+                if (cfg.headerLine && !cfg.packets) c.out = json;
                 std::lock_guard<std::mutex> lk(mu);
                 if (!flush(c)) { sockClose(k); continue; }
                 cl.push_back(std::move(c));
@@ -184,6 +205,7 @@ bool TxIqStream::start(const TxIqStreamConfig& c, double rate, double centerHz, 
     stop();
     Impl& d = *p_;
     d.cfg = c;
+    d.rate = rate; d.centre = centerHz; d.seq = 0;
     char b[320];
     snprintf(b, sizeof b, "{\"onair_tx_iq\":1,\"format\":\"%s\",\"sample_rate\":%.0f,\"center_freq\":%.0f,\"mode\":\"%s\",\"active\":true}\n",
              txIqFormatName(c.format), rate, centerHz, modeId.c_str());
@@ -218,8 +240,13 @@ void TxIqStream::push(const cf32* x, size_t n) {
     std::lock_guard<std::mutex> lk(d.mu);
     if (d.cl.empty()) return;
     const size_t bps = txIqBytesPerSample(d.cfg.format);
-    d.buf.resize(n * bps);
-    txIqPack(x, n, d.cfg.format, d.buf.data());
+    if (d.cfg.packets) {
+        d.buf.clear();
+        for (size_t off = 0; off < n; off += kTxNetPairsPerPacket) txIqPacket(x + off, std::min(kTxNetPairsPerPacket, n - off), d.seq++, d.rate, d.centre, d.buf);
+    } else {
+        d.buf.resize(n * bps);
+        txIqPack(x, n, d.cfg.format, d.buf.data());
+    }
     for (size_t i = 0; i < d.cl.size();) {
         auto& c = d.cl[i];
         if (!d.flush(c)) { sockClose(c.s); d.cl.erase(d.cl.begin() + (long)i); continue; }

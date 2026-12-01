@@ -686,6 +686,11 @@ std::vector<DeviceInfo> listRadios(std::string& err) {
         for (const auto& o : out) if (o.kind == d.kind && o.board == d.board && o.nativeArgs == d.nativeArgs && o.soapyArgs == d.soapyArgs) dup = true;
         if (!dup) out.push_back(d);
     }
+    for (auto& d : onAirTxDevices()) {   // OnAir's own transmitter over the network: one click on the receiver, nothing to type
+        bool dup = false;
+        for (const auto& o : out) if (o.kind == d.kind && o.board == d.board && o.nativeArgs == d.nativeArgs) dup = true;
+        if (!dup) out.push_back(d);
+    }
     for (auto& d : hamlibRigDevices(hamlibRigs())) out.push_back(d);
     for (auto& d : synthGroupDevices(out)) out.push_back(d);   // the radio groups the user saved whose members are here (synth_group.h)
     const std::vector<std::string> hid = hiddenRadios();
