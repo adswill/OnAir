@@ -5,8 +5,8 @@
 #
 # 5.0: the warm-up is spread over many runners. One runner compiling everything took up to 150 min. Now each part job restores the last
 # warm cache, compiles 1/N of the objects (tools/ci_objs.py, the same split as ci.yml's compile jobs) and uploads only the cache files it
-# wrote or touched; the merge job puts them into the last warm cache and saves the result. Linux 8 parts, macOS 4 (the free plan runs 5 macOS
-# jobs at once), Windows 6. A part that fails leaves its objects to the next run; the merge saves only when every part succeeded.
+# wrote or touched; the merge job puts them into the last warm cache and saves the result. Linux 4 parts, macOS 2, Windows 3: 9 runners,
+# so the checks keep most of the free plan's 20. A part that fails leaves its objects to the next run; the merge saves only when every part succeeded.
 # The last job deletes the older copies of each cache family, so the repository stays under GitHub's 10 GB.
 name: ccache warm-up
 
@@ -45,19 +45,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { plat: linux, os: ubuntu-24.04, part: 1, of: 8 }
-          - { plat: linux, os: ubuntu-24.04, part: 2, of: 8 }
-          - { plat: linux, os: ubuntu-24.04, part: 3, of: 8 }
-          - { plat: linux, os: ubuntu-24.04, part: 4, of: 8 }
-          - { plat: linux, os: ubuntu-24.04, part: 5, of: 8 }
-          - { plat: linux, os: ubuntu-24.04, part: 6, of: 8 }
-          - { plat: linux, os: ubuntu-24.04, part: 7, of: 8 }
-          - { plat: linux, os: ubuntu-24.04, part: 8, of: 8 }
-          - { plat: macos, os: macos-15, part: 1, of: 4 }
-          - { plat: macos, os: macos-15, part: 2, of: 4 }
-          - { plat: macos, os: macos-15, part: 3, of: 4 }
-          - { plat: macos, os: macos-15, part: 4, of: 4 }
+        include:   # 9 jobs, not 18: the warm-up is on nobody's critical path and must leave most of the free plan's 20 runners to the checks
+          - { plat: linux, os: ubuntu-24.04, part: 1, of: 4 }
+          - { plat: linux, os: ubuntu-24.04, part: 2, of: 4 }
+          - { plat: linux, os: ubuntu-24.04, part: 3, of: 4 }
+          - { plat: linux, os: ubuntu-24.04, part: 4, of: 4 }
+          - { plat: macos, os: macos-15, part: 1, of: 2 }
+          - { plat: macos, os: macos-15, part: 2, of: 2 }
     steps:
       - uses: actions/checkout@v7
       - name: Install dependencies (Linux)
@@ -124,13 +118,13 @@ jobs:
         with: { name: "ccache-${{ matrix.plat }}", path: .ccache, retention-days: 7, compression-level: 0, include-hidden-files: true }
 
   windows-part:
-    name: warm windows ${{ matrix.part }}/6
+    name: warm windows ${{ matrix.part }}/3
     runs-on: windows-2022
     timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3, 4, 5, 6]
+        part: [1, 2, 3]
     defaults: { run: { shell: 'msys2 {0}' } }
     steps:
       - uses: actions/checkout@v7
@@ -155,8 +149,8 @@ jobs:
           python tools/ci_select.py --build-dir build --scope full --no-slow --out sel
           mkdir -p .ccache && touch .ccache-stamp && sleep 1
           ccache -z
-          python tools/ci_objs.py --build-dir build --targets sel/targets.txt --extra dect2 --part ${{ matrix.part }}/6 --run -j 4
-          { echo "### ccache (windows part ${{ matrix.part }}/6)"; echo '```'; ccache -s; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
+          python tools/ci_objs.py --build-dir build --targets sel/targets.txt --extra dect2 --part ${{ matrix.part }}/3 --run -j 4
+          { echo "### ccache (windows part ${{ matrix.part }}/3)"; echo '```'; ccache -s; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
           cd .ccache && find . -type f -newer ../.ccache-stamp > ../touched.txt && tar -cf ../part.tar -T ../touched.txt
           echo "$(wc -l < ../touched.txt) cache files written or touched"
       - uses: actions/upload-artifact@v7
