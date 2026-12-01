@@ -44,7 +44,7 @@ function bigResponse(request, obj, key) {
   const headers = new Headers({
     "Content-Type": typeFor(key) ?? "application/octet-stream",
     "Content-Length": String(obj.size),
-    "Cache-Control": "public, max-age=300",
+    "Cache-Control": "no-cache",   // revalidate (a 304 when unchanged): a deploy must reach the next load, not 5 minutes later
     ETag: obj.httpEtag,
   });
   if (request.headers.get("If-None-Match") === obj.httpEtag) {
@@ -81,7 +81,8 @@ export default {
     const res = await env.ASSETS.fetch(new Request(assetUrl, request));
 
     const extra = {
-      "Cache-Control": isHtml ? "no-cache" : "public, max-age=300",
+      // the page, the app and the service worker revalidate on every load, so a deploy is seen at once; icons may wait
+      "Cache-Control": key.startsWith("icons/") ? "public, max-age=300" : "no-cache",
     };
     const type = typeFor(key);
     if (type) {
