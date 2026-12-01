@@ -34,6 +34,7 @@ on:
 env:
   CCACHE_DIR: ${{ github.workspace }}/.ccache
   CCACHE_BASEDIR: ${{ github.workspace }}
+  CCACHE_COMPILERCHECK: content   # as the warm-up: part of the hash
   CCACHE_MAXSIZE: 1G
   CCACHE_COMPRESS: "true"
 
@@ -55,10 +56,12 @@ jobs:
           restore-keys: |
             ccache-sens-${{ hashFiles('CMakeLists.txt', 'cmake/**') }}-
             ccache-sens-
+            ccache-linux-warm-${{ github.ref_name }}-
+            ccache-linux-warm-main-
       - name: Build sens_sweep
         env: { MODES: "${{ inputs.modes || '.*' }}" }
         run: |
-          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DDECT2_BUILD_APP=OFF -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DDECT2_BUILD_APP=OFF -DCMAKE_C_FLAGS=-g0 -DCMAKE_CXX_FLAGS=-g0 -DCMAKE_EXE_LINKER_FLAGS=-fuse-ld=lld -DCMAKE_SHARED_LINKER_FLAGS=-fuse-ld=lld -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
           case "$MODES" in qa:*) cmake --build build --target test_qa_sweep -j 4 ;; *) cmake --build build --target sens_sweep -j 4 ;; esac
       # modes "qa:REGEX" or "qa:REGEX@k/N": every engine mode through the QA sweep's generator and Engine stages (tools/sens/qa_sens.py,
       # docs/SENSITIVITY-4.1-ALL.md) instead of sens_sweep; trials 0 = 2 a point; @k/N runs one shard of the matching modes

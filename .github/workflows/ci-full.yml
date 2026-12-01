@@ -9,9 +9,7 @@ name: Full CI
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "17 2 * * *"   # nightly: GUI builds
-    - cron: "37 3 * * 0"   # weekly: the platform variants' tests and the long forms (the test jobs check github.event.schedule)
+  # no schedule: ci.yml's nightly run is the full run (docs/CI-FAST.md (4.7)); this one built everything again without the shared cache
 
 # a newer run on the same ref cancels the older one (not the nightly schedule)
 concurrency:

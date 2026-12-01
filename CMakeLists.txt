@@ -19,6 +19,10 @@ if(DECT2_CCACHE AND NOT CMAKE_CXX_COMPILER_LAUNCHER)
     set(CMAKE_CXX_COMPILER_LAUNCHER ${DECT2_CCACHE_PROGRAM})
   endif()
 endif()
+# Precompiled headers (cmake/onair_pch.h) for the big C++ targets: a faster cold build. Off for the web (Emscripten) build for now.
+# Off by default: GCC's .gch is not byte-identical from one build to the next, and ccache hashes it, so with a PCH every CI run would miss the
+# shared warm cache. A warm cache saves far more than a PCH (docs/CI-FAST.md, 5.0). Turn it on for a cold local build without ccache.
+option(DECT2_PCH "Precompiled headers for dect2core, dect2 and imgui (standard headers only; see cmake/onair_pch.h)" OFF)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 if(NOT CMAKE_BUILD_TYPE)
@@ -1208,6 +1212,35 @@ if(EXISTS "${_ONAIR_RX888_FW}")
   if(TARGET onair-server)
     _onair_bundle_rx888_fw(onair-server)
   endif()
+endif()
+
+# Precompiled headers: the standard headers of every C++ file of the big targets are parsed once per target.
+# The tests are not given one: each is a single file with its own defines, so a precompiled header per test costs about what it saves.
+if(DECT2_PCH)
+  set(_onair_pch "$<$<COMPILE_LANGUAGE:CXX>:${ONAIR_ROOT}/cmake/onair_pch.h>")
+  target_precompile_headers(dect2core PRIVATE "${_onair_pch}")
+  if(TARGET imgui)
+    target_precompile_headers(imgui PRIVATE "${_onair_pch}")
+  endif()
+  if(TARGET dect2)
+    # the app: app/app.h (1,665 lines, 69 includes: ImGui, GLFW, the engine) is included by 433 of its 543 files and was most of their
+    # ~10 s each; precompiled once, a change to it costs one header build and each file then compiles in about a second
+    option(DECT2_PCH_APP "Precompile app/app.h for the app target (DECT2_PCH)" ON)
+    if(DECT2_PCH_APP)
+      target_precompile_headers(dect2 PRIVATE "${_onair_pch}" "$<$<COMPILE_LANGUAGE:CXX>:${ONAIR_ROOT}/app/app.h>")
+      if(WIN32)
+        target_compile_definitions(dect2 PRIVATE NOMINMAX)   # app.h now comes first: windows.h from it must not define min/max
+      endif()
+    else()
+      target_precompile_headers(dect2 PRIVATE "${_onair_pch}")
+    endif()
+  endif()
+  # ccache and precompiled headers (docs/CI-FAST.md): clang stamps the header's build time into the .pch unless told not to
+  foreach(_t dect2core imgui dect2)
+    if(TARGET ${_t})
+      target_compile_options(${_t} PRIVATE "$<$<AND:$<COMPILE_LANGUAGE:CXX>,$<CXX_COMPILER_ID:Clang,AppleClang>>:SHELL:-Xclang -fno-pch-timestamp>")
+    endif()
+  endforeach()
 endif()
 
 if(DECT2_BUILD_TESTS)
