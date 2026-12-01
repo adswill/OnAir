@@ -127,3 +127,11 @@ A worker's check should cost one or a few runners, and the full run happens once
 ### Measured after
 
 (filled in from the runs on branch ci-speed below)
+
+## 5.0: minutes, not hours
+
+- **Everyday checks skip long tests.** In the `wide` and `area` scopes (worker checks, integ pushes), `tools/ci_select.py` leaves out any test measured over 20 s in `tools/ci_times.tsv` (`--max-seconds`, 0 = no limit). That is 402 of 1,926 non-slow tests, about 37,000 of 42,000 test seconds. They still run in the full scope (nightly, before a release), and immediately when named (`quick.yml tests=...`).
+- **Fail fast.** `quick.yml` compiles the source files the branch changed since its base before anything else, so a compile error ends the job in about a minute.
+- **Re-run only what failed.** A failing quick run prints the `gh workflow run` command for just the failed tests in its summary. The warm cache rebuilds only what changed.
+- **The app header is precompiled.** 433 of the app's 543 files include `app/app.h`, and each spent ~10 s parsing it and its 69 includes. It is now in the app's precompiled header (`DECT2_PCH_APP`), and clang gets `-fno-pch-timestamp` so ccache works with it.
+- **ccache that actually hits.** Each cache key is `...-<branch>-<run>-<attempt>` and is saved only after a successful build: no more frozen branch caches, and no partial saves from cancelled runs. Restores fall back to the base branch's cache, and `ccache -s` goes into every summary. The warm-up also runs for `integ-*` pushes.
