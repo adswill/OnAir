@@ -1005,6 +1005,7 @@ void netRadioWindow(App& a);
 void synthGroupWindow(App& a);   // the "Group radios" window: define, save and watch synthetic wideband groups (synth_group_ui.cpp)   // the "Add network radio" window (toolbar_rig.cpp)
 void hamlibRigWindow(App& a);  // the "Add Hamlib rig" window (toolbar_rig.cpp)
 void applyBandwidth(App& a);
+void atvFollowSynth(App& a);      // analog TV on the test signal: the receiver's modulation, line count and system E follow the signal's system (atv/atv_ui.cpp)
 double halowWantedRateHz();       // Wi-Fi HaLow (halow/halow_ui.cpp): the radio rate the chosen receive width needs (4 / 20 Msps for Auto, else the width's own)
 double halowWantedWidthMhz();     // and the widest channel it means, for the spectrum's channel marker
 // The sample rate chosen per mode and per radio (prefs "rate.<mode id>.<radioKeyOf>", in Hz; absent or 0 = Auto, the mode's own rate)

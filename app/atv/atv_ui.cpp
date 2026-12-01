@@ -10,6 +10,7 @@
 #include "panels/enhance_ui.h"
 #include "ui/video_adjust.h"
 #include "dect2/atv/atv_std.h"
+#include "dect2/atv/atv_synth_follow.h"
 #include <algorithm>
 #include <atomic>
 #include <chrono>
@@ -619,6 +620,10 @@ void tuner(App& a, bool& retune) {
         for (int m = 0; m < 4; m++)
             if (ImGui::Selectable(kModNames[m], curMod == m) && curMod != m) {
                 a.atvFm = m == 1; a.atvNbtv = m >= 2 ? m - 1 : 0; chg = true;
+                if (a.devices[a.devIdx].kind == DeviceInfo::Synthetic) {   // on the test signal the signal and the receiver stay together
+                    int& so = a.tune.synth.modeOpt[0];
+                    so = m == 1 ? 15 : m == 2 ? 13 : m == 3 ? 14 : (so >= 13 ? 0 : so);
+                }
             }
         ImGui::EndCombo();
         if (chg) {   // the radio runs at another rate: open it again
@@ -757,12 +762,22 @@ void synth(App& a, bool& changed) {
         }
     };
     ImGui::TextDisabled("system"); ImGui::SameLine(0, 5 * gUi);
+    const int sysBefore = sc.modeOpt[0];
     combo("##tsys", sc.modeOpt[0], {"B/G", "B (7 MHz)", "I", "D/K", "M", "N", "A (405)", "C", "E (819)", "H", "K'", "L", "L'", "NBTV, AM", "NBTV, FM", "FM-ATV (23 cm, 625)"}, 90);
+    if (sc.modeOpt[0] != sysBefore) {   // the receiver follows the signal: FM, NBTV and system E need another modulation and rate
+        SynthConfig prev = sc; prev.modeOpt[0] = sysBefore;
+        const int rcBefore = atvRxForSynth(prev).rateClass();
+        atvFollowSynth(a);
+        if (atvRxForSynth(sc).rateClass() != rcBefore && a.devices[a.devIdx].kind == DeviceInfo::Synthetic) {   // another radio rate: open it again (this also sends the new tuning)
+            if (a.engine.running()) startReceiver(a); else applyBandwidth(a);
+            changed = false;
+        } else changed = true;
+    }
     if (sc.modeOpt[0] == 13 || sc.modeOpt[0] == 14) {   // NBTV: the line count of the test signal (0 = 32) instead of the colour
         nextIf(180);
         ImGui::TextDisabled("lines"); ImGui::SameLine(0, 5 * gUi); ImGui::SetNextItemWidth(90 * gUi);
         int ln = sc.modeOpt[1] > 0 ? sc.modeOpt[1] : 32;
-        if (ImGui::SliderInt("##tnl", &ln, 24, 240)) { sc.modeOpt[1] = ln == 32 ? 0 : ln; changed = true; }
+        if (ImGui::SliderInt("##tnl", &ln, 24, 240)) { sc.modeOpt[1] = ln == 32 ? 0 : ln; atvFollowSynth(a); changed = true; }
     } else {
     nextIf(180);
     ImGui::TextDisabled("colour"); ImGui::SameLine(0, 5 * gUi);
@@ -838,6 +853,13 @@ void meters(const App& a, std::vector<ModeMeter>& out) {
 }
 
 } // namespace
+
+void atvFollowSynth(App& a) {
+    if (a.devices.empty() || a.devIdx < 0 || a.devIdx >= (int)a.devices.size() || a.devices[a.devIdx].kind != DeviceInfo::Synthetic) return;   // only the test signal
+    const AtvSynthRx r = atvRxForSynth(a.tune.synth);
+    a.atvFm = r.fm; a.atvNbtv = r.nbtv; a.atvWide = r.wide;
+    if (r.nbtv) { a.atvNbtvLines = r.lines; a.atvNbtvFps = r.fps; }
+}
 
 // The video-only view (double-click, F) draws instead of the tab, so it takes the new frames itself: without this the picture, and the
 // snow of an empty channel, stood still in full screen (#239)

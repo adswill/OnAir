@@ -4,6 +4,7 @@
 // The app's own path for the analog TV test signal: the synthetic source at real time (pace 1, as the app runs it), the tuning the app derives
 // for the mode, and the controls the screen pushes to the receiver when a run starts (app/atv/atv_ui.cpp pushControls). The receiver must leave
 // "no signal" and lock on the default card and on the other pictures and conditions the screen offers.
+#include "dect2/atv/atv_synth_follow.h"
 #include "dect2/atv/atv_testkit.h"
 #include "dect2/engine/engine.h"
 #include "dect2/engine/engine_testkit.h"
@@ -16,12 +17,14 @@ using namespace dect2::enginetest;
 static int fails = 0;
 #define CHECK(c, ...) do { if (!(c)) { printf("FAIL: " __VA_ARGS__); printf("\n"); fails++; } } while (0)
 
-// What the radio and the receiver get for a synthetic source whose system is `sys`, when the receiver's own (saved) modulation is `savedMod`
-// (0 AM, 1 FM video, 2 NBTV AM, 3 NBTV FM). This models the app as it is: the receiver keeps its saved modulation.
+// What the radio and the receiver get for a synthetic source whose system is `sys`: the app follows the test signal (atvRxForSynth), whatever
+// modulation the receiver was saved with (savedMod is only what it was left on; the app overrides it).
 struct Rx { int mod; bool fm, wide; int nbtv; };
 static Rx rxFor(int sys, int savedMod) {
-    (void)sys;
-    return {savedMod, savedMod == 1, false, savedMod >= 2 ? savedMod - 1 : 0};
+    (void)savedMod;
+    SynthConfig sc; sc.modeOpt[0] = sys;
+    const AtvSynthRx f = atvRxForSynth(sc);
+    return {f.modulation(), f.fm, f.wide, f.nbtv};
 }
 
 static void run(Engine& e, const char* label, int sys, int col, int pic, double snr, double cfo, int savedMod = 0, int retuneSys = -1) {
