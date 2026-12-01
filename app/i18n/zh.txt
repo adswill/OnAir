@@ -12112,7 +12112,7 @@ ATSC 3.0 (NextGen TV), 6 MHz channel, ROUTE services	ATSC 3.0（NextGen TV 下�
 ATSC 3.0, NextGen TV	ATSC 3.0，NextGen TV 下一代电视标准。
 ISDB-T (Japan, Brazil and most of South America; 8 MHz channels in the Maldives), 6, 7 or 8 MHz channel, 13 segments	ISDB-T（日本、巴西及南美洲大部分地区；马尔代夫使用 8 MHz 信道），支持 6、7 或 8 MHz 信道及 13 个分段（Segment）。
 ISDB-T (Japan, Brazil, South America)	ISDB-T 地面数字电视（日本、巴西及南美洲）。
-ISDB-TSB (ARIB STD-B29) narrow-band digital sound and data broadcasting: one or three segments, detected from the TMCC; the one-segment receiver also takes the one-seg service of an ISDB-T channel. Three-segment signals with DQPSK segments are unreliable (10-25 % of packets lost). Simulated signals only so far	ISDB-TSB（ARIB STD-B29）窄带数字声音与数据广播：支持一个或三个分段，并从 TMCC 信令中检测配置；单段接收机也可接收 ISDB-T 频道中的 One-Seg 服务。带 DQPSK 段的三段信号目前不可靠（丢包率 10–25%）。目前仅支持仿真信号。
+ISDB-TSB (ARIB STD-B29) narrow-band digital sound and data broadcasting: one or three segments, detected from the TMCC; the one-segment receiver also takes the one-seg service of an ISDB-T channel. Three-segment signals with DQPSK segments are unreliable (10-25 percent of packets lost). Simulated signals only so far	ISDB-TSB（ARIB STD-B29）窄带数字声音与数据广播：支持一个或三个分段，并从 TMCC 信令中检测配置；单段接收机也可接收 ISDB-T 频道中的 One-Seg 服务。带 DQPSK 段的三段信号目前不可靠（丢包率 10–25%）。目前仅支持仿真信号。
 ISDB-TSB: Japanese narrow-band broadcasting of one or three ISDB-T segments (430 kHz or 1.3 MHz). Tune the centre of the band, 2 Msps	ISDB-TSB：日本窄带广播，使用ISDB-T 的一个或三个分段（430 kHz 或 1.3 MHz）。调谐至频带中心，采样率设为 2 Msps。
 DVB-S, DVB-S2 and DVB-S2X satellite TV (L-band IF through an LNB)	DVB-S、DVB-S2 和 DVB-S2X 卫星电视（通过 LNB 接收 L 波段中频信号）。
 DVB-S / S2 / S2X satellite television, needs a dish and an LNB	DVB-S / S2 / S2X 卫星电视，需要卫星天线和 LNB 高频头。
