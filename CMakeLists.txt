@@ -95,6 +95,10 @@ if(EMSCRIPTEN)
   # ASYNCIFY_IGNORE_INDIRECT broke on libusb's indirect back-end calls (the start-up hung) and was most of the link time.
   add_link_options(-pthread -sUSE_GLFW=3 --bind --js-library=${CMAKE_SOURCE_DIR}/tools/web/no_await.js -lidbfs.js -sFETCH=1 -sPTHREAD_POOL_SIZE=64 -sPTHREAD_POOL_SIZE_STRICT=0 -sALLOW_MEMORY_GROWTH=1 -sINITIAL_MEMORY=128MB -sMAXIMUM_MEMORY=4GB -sEXPORTED_RUNTIME_METHODS=ccall
                    -sMAX_WEBGL_VERSION=2 -sMIN_WEBGL_VERSION=2 -sFULL_ES3=1 -sEXIT_RUNTIME=0 -sSTACK_SIZE=8MB -sFORCE_FILESYSTEM=1)
+  # test builds keep the function names for readable stack traces (.github/workflows/web-build.yml: -DDECT2_WEB_LINK_EXTRA=--profiling-funcs)
+  if(DECT2_WEB_LINK_EXTRA AND NOT DECT2_WEB_LINK_EXTRA STREQUAL "none")
+    add_link_options(${DECT2_WEB_LINK_EXTRA})
+  endif()
 # the page shell, when the branch has one (tools/web/shell.html)
 if(EXISTS ${CMAKE_SOURCE_DIR}/tools/web/shell.html)
   add_link_options(--shell-file ${CMAKE_SOURCE_DIR}/tools/web/shell.html)
