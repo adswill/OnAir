@@ -1,0 +1,14 @@
+{
+  "name": "onair-web-smoke",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Headless smoke test for the OnAir web build (CI only)",
+  "type": "module",
+  "scripts": {
+    "serve": "node serve.mjs",
+    "smoke": "node smoke.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.55.0"
+  }
+}
