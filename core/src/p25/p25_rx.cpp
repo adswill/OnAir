@@ -78,7 +78,7 @@ int mlHex(const float* sb, int n, const HexTab& t) {
 struct P25Receiver::Impl {
     std::mutex mu;
     double rateSet = 0, offsetSet = 0;
-    bool adaptSet = false, adaptOn = false;   // adaptive re-centring off by default: on, it cost short bursts and the trunked control channel
+    bool adaptSet = true, adaptOn = true;     // adaptive re-centring on by default (guarded: see adaptChan)
     std::atomic<bool> resetReq{true};
     std::function<void(const std::string&)> log;
     std::function<void(const float*, size_t)> tapSet, tap;
@@ -119,9 +119,12 @@ struct P25Receiver::Impl {
     }
     // Adaptive re-centring: once a frame decodes, the measured residual carrier error is moved into the oscillator, ahead of the channel filter.
     // The channel filter itself stays the fixed +-6 kHz design (same bandwidth). Residuals inside the 300 Hz margin are left alone.
-    void adaptChan(double residualHz) {
-        if (!adaptOn || std::fabs(residualHz) <= kAdaptChanMarginHz) return;
-        moveLo(residualHz);
+    // Safety: only on a strong frame (kAdaptMinDb), and each move is capped at kAdaptStepHz, so one noisy estimate cannot push the carrier out of the filter.
+    static constexpr float kAdaptMinDb = 15.f;
+    static constexpr double kAdaptStepHz = 1000.0;
+    void adaptChan(double residualHz, float snr) {
+        if (!adaptOn || snr < kAdaptMinDb || std::fabs(residualHz) <= kAdaptChanMarginHz) return;
+        moveLo(std::clamp(residualHz, -kAdaptStepHz, kAdaptStepHz));
     }
 
     void initFront() {
@@ -252,8 +255,8 @@ struct P25Receiver::Impl {
     }
     std::vector<float> y = std::vector<float>(kYMask + 1, 0.f);
     int64_t yN = 0;
-    int64_t candN = -1; float candR = 0; double candG = 0, candD = 0;
-    struct Pending { int64_t fs; double g, d; double frac = 0; int duid = -1, nac = -1, nidErr = 0; };
+    int64_t candN = -1; float candR = 0; double candG = 0, candD = 0, candLo = 0;
+    struct Pending { int64_t fs; double g, d; double frac = 0; double loAt = 0; int duid = -1, nac = -1, nidErr = 0; };
     std::deque<Pending> pend;
     int64_t busyUntil = -1;      // the last sample of the last frame decoded: syncs found inside it are not real
 
@@ -297,11 +300,12 @@ struct P25Receiver::Impl {
         if (std::fabs(r) > 0.8f && std::fabs(r) > candR) {
             double g, d;
             lsFit(v, p25::kSync, p25::kSyncSym, g, d);
-            if (syncOk(v, g, d)) { candN = last; candR = std::fabs(r); candG = g; candD = d; }
+            if (syncOk(v, g, d)) { candN = last; candR = std::fabs(r); candG = g; candD = d; candLo = afcHz; }
         }
         if (candN >= 0 && last - candN > kSps / 2) {
             const double r0 = candR, rm = syncR(candN - 1), rq = syncR(candN + 1), den = rm - 2 * r0 + rq;
             Pending f{candN, candG, candD};
+            f.loAt = candLo;
             f.frac = den < 0 ? std::max(-0.5, std::min(0.5, 0.5 * (rm - rq) / den)) : 0;
             pend.push_back(f);
             candN = -1; candR = 0;
@@ -465,7 +469,8 @@ struct P25Receiver::Impl {
             tel.inverted = g < 0;
             tel.deviationHz = (float)(3 * std::fabs(g));
             tel.cfoHz = d + afcHz;
-            adaptChan(d);
+            // d was measured with the oscillator as it stood at the sync; the moves made since then are taken off first
+            adaptChan(d - (afcHz - f.loAt), snr);
             snrAvg = snrAvg == 0 ? snr : 0.8 * snrAvg + 0.2 * snr;
             tel.snrDb = (float)snrAvg;
         }
