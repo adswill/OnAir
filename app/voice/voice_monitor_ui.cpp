@@ -677,7 +677,7 @@ void soundTab(vm::Monitor& m, vm::Settings s, Bufs& b, const char* title) {
     if (ImGui::SmallButton(tr("Open"))) openFolder(recordFolder(m));
     ImGui::PushTextWrapPos(0);
     ImGui::TextDisabled(tr("One WAV file per call (16 bit, the codec's rate), in a folder per day, named by time, talkgroup and source, with a JSON file of the details "
-                        "(talkgroup, source, slot, colour code / NAC / RAN, alias, start and end in UTC, error rate). Encrypted calls are never decoded, so never recorded.");
+                        "(talkgroup, source, slot, colour code / NAC / RAN, alias, start and end in UTC, error rate). Encrypted calls are never decoded, so never recorded."));
     ImGui::PopTextWrapPos();
     if (ch) { m.setSettings(s); b.gen = m.settingsGen(); save(); }
 }
