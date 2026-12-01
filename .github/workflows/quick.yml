@@ -67,7 +67,8 @@ jobs:
     env:
       CCACHE_DIR: ${{ github.workspace }}/.ccache
       CCACHE_BASEDIR: ${{ github.workspace }}
-      CCACHE_MAXSIZE: 1G
+      CCACHE_MAXSIZE: 2G
+      CCACHE_COMPILERCHECK: content
       CCACHE_COMPRESS: "true"
       CCACHE_SLOPPINESS: "time_macros,pch_defines,include_file_mtime,include_file_ctime"
     steps:
@@ -92,10 +93,13 @@ jobs:
         uses: actions/cache/restore@v6
         with:
           path: .ccache
-          key: ccache-${{ inputs.os }}-quick-${{ github.ref_name }}
+          # the exact key never exists (every save is new): the newest restore-keys match wins
+          key: ccache-${{ inputs.os }}-quick-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            ccache-${{ inputs.os }}-warm-
-            ccache-${{ inputs.os }}-
+            ccache-${{ inputs.os }}-quick-${{ github.ref_name }}-
+            ccache-${{ inputs.os }}-quick-${{ inputs.base || 'main' }}-
+            ccache-${{ inputs.os }}-warm-${{ inputs.base || 'main' }}-
+            ccache-${{ inputs.os }}-warm-main-
       # a worker of an integration branch: that branch's warm-up artifact (ccache-warm.yml), so the build starts from its code, not main's
       - name: The ccache of the integration branch this worker started from (base)
         if: inputs.base != '' && inputs.base != 'main'
@@ -133,7 +137,12 @@ jobs:
           ALL=$(ninja -C build -t targets all | cut -d: -f1)
           SEL=""; for t in $T $EXTRA; do echo "$ALL" | grep -qx "$t" && SEL="$SEL $t" || echo "note: no target $t (the test may live in a bundle; building by test name is skipped)"; done
           [ -n "$SEL" ] || { echo "nothing to build"; exit 1; }
+          ccache -z
           cmake --build build -j 4 --target $SEL
+      - name: ccache statistics (this build; also in the step summary)
+        if: always()
+        run: |
+          { echo "### ccache ($RUNNER_OS, ${{ inputs.os }})"; echo '```'; ccache -s; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Build the comparison ref
         if: inputs.compare != ''
         env: { TESTS: "${{ env.TESTS_N }}", CMP: "${{ inputs.compare }}", CCACHE_BASEDIR: "${{ runner.temp }}/cmp" }
@@ -146,11 +155,11 @@ jobs:
           ALL=$(ninja -C build-cmp -t targets all | cut -d: -f1)
           SEL=""; for t in $T; do echo "$ALL" | grep -qx "$t" && SEL="$SEL $t"; done
           [ -n "$SEL" ] && cmake --build build-cmp -j 4 --target $SEL
-      - name: Save ccache
+      - name: Save ccache (a successful build only; a cancelled or failed run saves nothing)
         uses: actions/cache/save@v6
-        # one entry per branch (the first run's; later saves of the same key are skipped): a copy per commit filled the cache store
-        if: always() && steps.cc.outputs.cache-hit != 'true'
-        with: { path: .ccache, key: "ccache-${{ inputs.os }}-quick-${{ github.ref_name }}" }
+        # one entry per run: the save of a build that succeeded is what the next run of this branch (and of its workers) restores
+        if: success()
+        with: { path: .ccache, key: "ccache-${{ inputs.os }}-quick-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}" }
       - name: Test
         if: inputs.tests != ''
         env: { TESTS: "${{ env.TESTS_N }}", TEST_ENV: "${{ inputs.env }}", TEST_TIMEOUT: "${{ inputs.timeout }}", VERBOSE: "${{ inputs.verbose }}", CMP: "${{ inputs.compare }}" }
@@ -195,7 +204,8 @@ jobs:
     env:
       CCACHE_DIR: ${{ github.workspace }}/.ccache
       CCACHE_BASEDIR: ${{ github.workspace }}
-      CCACHE_MAXSIZE: 1G
+      CCACHE_MAXSIZE: 2G
+      CCACHE_COMPILERCHECK: content
       CCACHE_COMPRESS: "true"
       CCACHE_SLOPPINESS: "time_macros,pch_defines,include_file_mtime,include_file_ctime"
     steps:
@@ -205,7 +215,7 @@ jobs:
           msystem: UCRT64
           update: true
           install: >-
-            git python mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja mingw-w64-ucrt-x86_64-pkgconf mingw-w64-ucrt-x86_64-ccache mingw-w64-ucrt-x86_64-rust
+            git python mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja mingw-w64-ucrt-x86_64-pkgconf mingw-w64-ucrt-x86_64-ccache mingw-w64-ucrt-x86_64-rust mingw-w64-ucrt-x86_64-lld
             mingw-w64-ucrt-x86_64-ffmpeg mingw-w64-ucrt-x86_64-glfw mingw-w64-ucrt-x86_64-hackrf mingw-w64-ucrt-x86_64-soapysdr mingw-w64-ucrt-x86_64-libiconv mingw-w64-ucrt-x86_64-python
       - name: Normalise the test names (test_x, x|y and x,y all mean x y)
         shell: bash
@@ -220,14 +230,16 @@ jobs:
         uses: actions/cache/restore@v6
         with:
           path: .ccache
-          key: ccache-windows-quick-${{ github.ref_name }}
+          key: ccache-windows-quick-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            ccache-windows-warm-
-            ccache-windows-
+            ccache-windows-quick-${{ github.ref_name }}-
+            ccache-windows-quick-${{ inputs.base || 'main' }}-
+            ccache-windows-warm-${{ inputs.base || 'main' }}-
+            ccache-windows-warm-main-
       - name: Configure and build
         env: { TESTS: "${{ env.TESTS_N }}", EXTRA: "${{ inputs.targets }}", EXTRA_CMAKE: "${{ inputs.cmake_args }}" }
         run: |
-          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DDECT2_BUILD_APP=ON -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_C_FLAGS=-g0 -DCMAKE_CXX_FLAGS=-g0 -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache $EXTRA_CMAKE
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DDECT2_BUILD_APP=ON -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_C_FLAGS=-g0 -DCMAKE_CXX_FLAGS=-g0 -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DCMAKE_EXE_LINKER_FLAGS=-fuse-ld=lld -DCMAKE_SHARED_LINKER_FLAGS=-fuse-ld=lld $EXTRA_CMAKE
           ALL=$(ninja -C build -t targets all | cut -d: -f1)
           # the named tests' programs (also tests whose program has another name, e.g. custom_bandwidth_all_3 -> test_custom_bandwidth_all)
           SEL=""; if [ -n "$TESTS" ]; then python tools/ci_select.py --build-dir build --only "$TESTS" --out sel > /dev/null && SEL=$(tr -d "\r" < sel/targets.txt | tr '\n' ' '); fi
@@ -235,11 +247,16 @@ jobs:
           SEL="$SEL $EXTRA"
           KEEP=""; for t in $SEL; do m=$(echo "$ALL" | grep -xE "${t%.exe}(\.exe)?" | head -n 1); if [ -n "$m" ]; then KEEP="$KEEP $m"; else echo "note: no target $t on Windows, skipped"; fi; done
           [ -n "$KEEP" ] || { echo "nothing to build"; exit 1; }
+          ccache -z
           cmake --build build -j 4 --target $KEEP
-      - name: Save ccache
+      - name: ccache statistics (this build; also in the step summary)
+        if: always()
+        run: |
+          { echo "### ccache ($RUNNER_OS, ${{ inputs.os }})"; echo '```'; ccache -s; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Save ccache (a successful build only; a cancelled or failed run saves nothing)
         uses: actions/cache/save@v6
-        if: always() && steps.cc.outputs.cache-hit != 'true'
-        with: { path: .ccache, key: "ccache-windows-quick-${{ github.ref_name }}" }
+        if: success()
+        with: { path: .ccache, key: "ccache-windows-quick-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}" }
       - name: Create /tmp for the native tests
         run: mkdir -p /d/tmp /c/tmp
       - name: Test
