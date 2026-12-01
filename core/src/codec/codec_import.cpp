@@ -155,7 +155,9 @@ FileCheck checkCodecFile(const std::string& fileName, const std::string& path, b
     r.abi = e.abi;
     if (!e.ok) { r.problem = e.problem; return r; }
     if (const std::string g = desktopLinuxProblem(elfDeps(b, bytes.size()), fileName); !g.empty()) { r.problem = g; return r; }
-#ifndef _WIN32
+#if defined(__EMSCRIPTEN__)
+    if (tryLoad) { r.problem = "codec plug-ins are not available in the browser yet"; return r; }
+#elif !defined(_WIN32)
     if (tryLoad) {
         dlerror();
         void* h = dlopen(path.c_str(), RTLD_NOW | RTLD_LOCAL);

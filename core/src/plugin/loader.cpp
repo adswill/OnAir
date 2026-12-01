@@ -35,6 +35,9 @@ bool loadLibrary(const std::string& path, const Manifest& m, Lib& out, std::stri
         void* h = (void*)LoadLibraryA(path.c_str());
         if (!h) { err = "cannot load the library (error " + std::to_string(GetLastError()) + ")"; return false; }
         auto fn = (onair_plugin_entry_fn)GetProcAddress((HMODULE)h, "onair_plugin_entry");
+#elif defined(__EMSCRIPTEN__)
+        (void)path;
+        err = "native plug-ins are not available in the browser yet"; return false;
 #else
         void* h = dlopen(path.c_str(), RTLD_NOW | RTLD_LOCAL);
         if (!h) { const char* e = dlerror(); err = std::string("cannot load the library: ") + (e ? e : "unknown error"); return false; }

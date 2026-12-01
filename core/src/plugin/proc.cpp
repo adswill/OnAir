@@ -234,6 +234,9 @@ public:
 } // namespace
 
 std::unique_ptr<Runner> startProcess(const StartOptions& o, std::string& err) {
+#if defined(__EMSCRIPTEN__)
+    (void)o; err = "plug-in helper processes are not available in the browser yet"; return nullptr;
+#endif
     if (!o.manifest || !o.results) { err = "bad start options"; return nullptr; }
     if (o.hostExe.empty() || access(o.hostExe.c_str(), X_OK) != 0) { err = "the plugin helper (onair-plugin-host) was not found"; return nullptr; }
     signal(SIGPIPE, SIG_IGN);
@@ -245,7 +248,7 @@ std::unique_ptr<Runner> startProcess(const StartOptions& o, std::string& err) {
     std::vector<char*> argv;
     for (auto& a : args) argv.push_back(const_cast<char*>(a.c_str()));
     argv.push_back(nullptr);
-#if defined(DECT2_IOS)
+#if defined(DECT2_IOS) || defined(__EMSCRIPTEN__)
     const pid_t pid = -1;   // an iPhone app starts no helper process
 #else
     const pid_t pid = fork();
@@ -256,7 +259,7 @@ std::unique_ptr<Runner> startProcess(const StartOptions& o, std::string& err) {
         dup2(outP[1], 3);
         if (devnull >= 0) { dup2(devnull, 1); dup2(devnull, 2); }
         for (int fd = 4; fd < 256; fd++) ::close(fd);
-#if !defined(DECT2_IOS)
+#if !defined(DECT2_IOS) && !defined(__EMSCRIPTEN__)
         execv(argv[0], argv.data());
 #endif
         _exit(127);

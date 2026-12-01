@@ -157,6 +157,8 @@ std::string programDir() {
     char path[4096];
     uint32_t size = sizeof path;
     if (_NSGetExecutablePath(path, &size) == 0) exe = path;
+#elif defined(__EMSCRIPTEN__)
+    // the browser has no program folder on disk: no codecs folder next to it
 #else
     char path[4096];
     const ssize_t n = readlink("/proc/self/exe", path, sizeof path - 1);

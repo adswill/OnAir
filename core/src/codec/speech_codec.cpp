@@ -53,6 +53,10 @@ void* openLibrary(const std::string& path, std::string& err) {
         return nullptr;
     }
     return reinterpret_cast<void*>(m);
+#elif defined(__EMSCRIPTEN__)
+    (void)path;
+    err = "codec plug-ins are not available in the browser yet";
+    return nullptr;
 #else
     void* h = dlopen(path.c_str(), RTLD_NOW | RTLD_LOCAL);
     if (!h) {
