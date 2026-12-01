@@ -1,0 +1,16 @@
+{
+  "name": "onair-web-test",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "routes": [
+    { "pattern": "test.on-air.dev", "custom_domain": true }
+  ],
+  "r2_buckets": [
+    { "binding": "BIG", "bucket_name": "onair-web-test" }
+  ]
+}
