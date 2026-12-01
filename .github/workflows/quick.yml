@@ -88,18 +88,14 @@ jobs:
       - name: Install dependencies (macOS)
         if: runner.os == 'macOS'
         run: tools/release/retry.sh brew install cmake ninja pkg-config ccache hackrf soapysdr libusb ffmpeg glfw
-      - name: Restore ccache (this branch's, else the nightly warm-up of main, else any)
-        id: cc
+      # the shared warm cache (ccache-warm.yml on main) + this branch's own delta over it (tools/ci_ccache_delta.sh): a branch never saves
+      # a whole 0.5 GB copy again, which kept pushing main's warm caches out of GitHub's 10 GB (docs/CI-FAST.md, 5.0)
+      - name: Restore ccache (main's warm-up)
         uses: actions/cache/restore@v6
         with:
           path: .ccache
-          # the exact key never exists (every save is new): the newest restore-keys match wins
-          key: ccache-${{ inputs.os }}-quick-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: |
-            ccache-${{ inputs.os }}-quick-${{ github.ref_name }}-
-            ccache-${{ inputs.os }}-quick-${{ inputs.base || 'main' }}-
-            ccache-${{ inputs.os }}-warm-${{ inputs.base || 'main' }}-
-            ccache-${{ inputs.os }}-warm-main-
+          key: ccache-${{ inputs.os }}-warm-main-${{ github.run_id }}
+          restore-keys: ccache-${{ inputs.os }}-warm-main-
       # a worker of an integration branch: that branch's warm-up artifact (ccache-warm.yml), so the build starts from its code, not main's
       - name: The ccache of the integration branch this worker started from (base)
         if: inputs.base != '' && inputs.base != 'main'
@@ -110,6 +106,15 @@ jobs:
           if [ -n "$R" ] && gh run download "$R" -R "$GITHUB_REPOSITORY" -n "ccache-${{ inputs.os }}" -D .ccache-base; then
             mkdir -p .ccache && cp -an .ccache-base/. .ccache/ && rm -rf .ccache-base && echo "warm from $BASE (run $R)"
           else echo "no warm-up artifact for $BASE yet: main's cache only"; fi
+      - name: Restore this branch's ccache delta
+        id: cc
+        uses: actions/cache/restore@v6
+        with:
+          path: .ccache-delta-in
+          key: ccache-${{ inputs.os }}-delta-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: ccache-${{ inputs.os }}-delta-${{ github.ref_name }}-
+      - name: Lay the delta over the warm cache
+        run: tools/ci_ccache_delta.sh restore .ccache-delta-in
       - name: Configure
         env: { EXTRA_CMAKE: "${{ inputs.cmake_args }}" }
         run: |
@@ -175,11 +180,15 @@ jobs:
           ALL=$(ninja -C build-cmp -t targets all | cut -d: -f1)
           SEL=""; for t in $T; do echo "$ALL" | grep -qx "$t" && SEL="$SEL $t"; done
           [ -n "$SEL" ] && cmake --build build-cmp -j 4 --target $SEL
-      - name: Save ccache (also after compile errors when this run started from a cache, so the next round recompiles only what changed)
+      - name: Collect this branch's ccache delta
+        id: dl
+        if: always()
+        run: tools/ci_ccache_delta.sh collect .ccache-delta-out
+      - name: Save the delta (also after compile errors, so the next round recompiles only what changed)
         uses: actions/cache/save@v6
-        # one entry per run: a superset of what it restored, so saving after a failed compile never replaces a bigger cache
-        if: always() && (steps.cc.outputs.cache-matched-key != '' || success())
-        with: { path: .ccache, key: "ccache-${{ inputs.os }}-quick-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}" }
+        # a superset of the delta it restored (the old delta's files stay in it), so a failed round never loses earlier work
+        if: always() && (steps.cc.outputs.cache-matched-key != '' || success()) && steps.dl.outputs.files != ''
+        with: { path: .ccache-delta-out, key: "ccache-${{ inputs.os }}-delta-${{ github.ref_name }}-${{ github.run_id }}" }
       - name: Test
         if: inputs.tests != ''
         env: { TESTS: "${{ env.TESTS_N }}", TEST_ENV: "${{ inputs.env }}", TEST_TIMEOUT: "${{ inputs.timeout }}", VERBOSE: "${{ inputs.verbose }}", CMP: "${{ inputs.compare }}" }
@@ -249,17 +258,21 @@ jobs:
         if: inputs.packages != ''
         env: { PKGS: "${{ inputs.packages }}" }
         run: pacman -S --noconfirm --needed $PKGS
-      - name: Restore ccache
-        id: cc
+      - name: Restore ccache (main's warm-up)
         uses: actions/cache/restore@v6
         with:
           path: .ccache
-          key: ccache-windows-quick-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: |
-            ccache-windows-quick-${{ github.ref_name }}-
-            ccache-windows-quick-${{ inputs.base || 'main' }}-
-            ccache-windows-warm-${{ inputs.base || 'main' }}-
-            ccache-windows-warm-main-
+          key: ccache-windows-warm-main-${{ github.run_id }}
+          restore-keys: ccache-windows-warm-main-
+      - name: Restore this branch's ccache delta
+        id: cc
+        uses: actions/cache/restore@v6
+        with:
+          path: .ccache-delta-in
+          key: ccache-windows-delta-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: ccache-windows-delta-${{ github.ref_name }}-
+      - name: Lay the delta over the warm cache
+        run: tools/ci_ccache_delta.sh restore .ccache-delta-in
       - name: Configure and build
         env: { TESTS: "${{ env.TESTS_N }}", EXTRA: "${{ inputs.targets }}", EXTRA_CMAKE: "${{ inputs.cmake_args }}" }
         run: |
@@ -277,10 +290,15 @@ jobs:
         if: always()
         run: |
           { echo "### ccache ($RUNNER_OS, ${{ inputs.os }})"; echo '```'; ccache -s; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Save ccache (also after compile errors when this run started from a cache, so the next round recompiles only what changed)
+      - name: Collect this branch's ccache delta
+        id: dl
+        if: always()
+        run: tools/ci_ccache_delta.sh collect .ccache-delta-out
+      - name: Save the delta (also after compile errors, so the next round recompiles only what changed)
         uses: actions/cache/save@v6
-        if: always() && (steps.cc.outputs.cache-matched-key != '' || success())
-        with: { path: .ccache, key: "ccache-windows-quick-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}" }
+        # a superset of the delta it restored (the old delta's files stay in it), so a failed round never loses earlier work
+        if: always() && (steps.cc.outputs.cache-matched-key != '' || success()) && steps.dl.outputs.files != ''
+        with: { path: .ccache-delta-out, key: "ccache-windows-delta-${{ github.ref_name }}-${{ github.run_id }}" }
       - name: Create /tmp for the native tests
         run: mkdir -p /d/tmp /c/tmp
       - name: Test

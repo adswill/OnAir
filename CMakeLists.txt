@@ -20,12 +20,9 @@ if(DECT2_CCACHE AND NOT CMAKE_CXX_COMPILER_LAUNCHER)
   endif()
 endif()
 # Precompiled headers (cmake/onair_pch.h) for the big C++ targets: a faster cold build. Off for the web (Emscripten) build for now.
-if(EMSCRIPTEN)
-  set(_dect2_pch_default OFF)
-else()
-  set(_dect2_pch_default ON)
-endif()
-option(DECT2_PCH "Precompiled headers for dect2core, dect2 and imgui (standard headers only; see cmake/onair_pch.h)" ${_dect2_pch_default})
+# Off by default: GCC's .gch is not byte-identical from one build to the next, and ccache hashes it, so with a PCH every CI run would miss the
+# shared warm cache. A warm cache saves far more than a PCH (docs/CI-FAST.md, 5.0). Turn it on for a cold local build without ccache.
+option(DECT2_PCH "Precompiled headers for dect2core, dect2 and imgui (standard headers only; see cmake/onair_pch.h)" OFF)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 if(NOT CMAKE_BUILD_TYPE)
