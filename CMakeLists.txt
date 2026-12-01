@@ -85,7 +85,8 @@ if(EMSCRIPTEN)
   set(DECT2_WITH_TLS OFF CACHE BOOL "" FORCE)
   set(DECT2_BUILD_TESTS OFF CACHE BOOL "" FORCE)
   add_compile_options(-pthread -msimd128 -msse4.1 -sUSE_GLFW=3)   # SSE intrinsics map to WebAssembly SIMD
-  add_link_options(-pthread -sUSE_GLFW=3 -sPTHREAD_POOL_SIZE=8 -sALLOW_MEMORY_GROWTH=1 -sMAXIMUM_MEMORY=4GB
+  # --bind and ASYNCIFY: libusb's WebUSB back end (embind, and blocking waits on the promises) needs them at the final link
+  add_link_options(-pthread -sUSE_GLFW=3 --bind -sASYNCIFY -sPTHREAD_POOL_SIZE=8 -sALLOW_MEMORY_GROWTH=1 -sMAXIMUM_MEMORY=4GB
                    -sMAX_WEBGL_VERSION=2 -sMIN_WEBGL_VERSION=2 -sFULL_ES3=1 -sEXIT_RUNTIME=0 -sSTACK_SIZE=8MB -sFORCE_FILESYSTEM=1)
 endif()
 find_package(PkgConfig REQUIRED)
@@ -1180,7 +1181,7 @@ if(DECT2_BUILD_APP)
   add_test(NAME text_select COMMAND test_text_select)
   add_executable(dect2 ${APP_SOURCES})
   if(EMSCRIPTEN)
-    set_target_properties(dect2 PROPERTIES SUFFIX ".html")   # dect2.html, dect2.js, dect2.wasm, dect2.worker.js
+    set_target_properties(dect2 PROPERTIES SUFFIX ".html")   # dect2.html, dect2.js, dect2.wasm (Emscripten >= 3.1.58 emits no worker script)
   endif()
   target_link_libraries(dect2 PRIVATE onair_cjk)
   target_include_directories(dect2 PRIVATE app ${CMAKE_BINARY_DIR}/generated)

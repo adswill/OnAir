@@ -1,5 +1,5 @@
 # 5.0 web version, build step: the desktop app (dect2) compiled to WebAssembly with Emscripten, for the browser.
-# Output: the artifact onair-web (dect2.html, dect2.js, dect2.wasm, dect2.worker.js). Nothing is deployed.
+# Output: the artifact onair-web (dect2.html, dect2.js, dect2.wasm). Nothing is deployed.
 #   gh workflow run web-build.yml -R adswill/OnAir --ref feat50-web-build
 name: Web build
 on:
@@ -69,7 +69,7 @@ jobs:
       - name: Size of the browser build
         if: success()
         run: |
-          ls -l build-web/dect2.html build-web/dect2.js build-web/dect2.wasm build-web/dect2.worker.js
+          ls -l build-web/dect2.html build-web/dect2.js build-web/dect2.wasm
           echo "## Browser build" >> "$GITHUB_STEP_SUMMARY"
           echo "- dect2.wasm: $(stat -c%s build-web/dect2.wasm) bytes" >> "$GITHUB_STEP_SUMMARY"
           gzip -c build-web/dect2.wasm | wc -c | sed 's/^/- dect2.wasm gzipped: /;s/$/ bytes/' >> "$GITHUB_STEP_SUMMARY"
