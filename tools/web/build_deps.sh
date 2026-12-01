@@ -37,7 +37,7 @@ else
   cd "$WORK/libusb"
   # configure's clock_gettime() probe links a plain executable, which emcc does not produce under that name ("checking for
   # clock_gettime... no"); musl always has it, so the cached answer is set (libusb 1.0.27 configure.ac, posix platform)
-  ac_cv_func_clock_gettime=yes emconfigure ./configure --host=wasm32-unknown-emscripten --prefix="$PREFIX" --disable-shared --enable-static \
+  ac_cv_func_clock_gettime=yes emconfigure ./configure --host=wasm32-unknown-emscripten --prefix="$PREFIX" --disable-shared --enable-static --with-pic \
     --disable-udev --disable-examples-build --disable-tests-build > "$WORK/libusb-configure.log" 2>&1 \
     || { tail -40 "$WORK/libusb-configure.log"; exit 1; }
   emmake make -j"$JOBS" > "$WORK/libusb-make.log" 2>&1 || { tail -40 "$WORK/libusb-make.log"; exit 1; }
