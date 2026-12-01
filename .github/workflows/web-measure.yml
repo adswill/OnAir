@@ -1,0 +1,56 @@
+# 5.0 web version, measuring step: how much of OnAir (engine, app window, Rust crates) compiles for the browser (WebAssembly) as it is.
+# Nothing is built for real or deployed; the result is the job summary and the artifact web-measure.
+#   gh workflow run web-measure.yml -R adswill/OnAir --ref feat50-web-measure
+name: Web measure
+on:
+  push:
+    branches: [feat50-web-measure]
+  workflow_dispatch:
+    inputs:
+      emsdk:
+        description: "Emscripten SDK version"
+        default: "latest"
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install dependencies (Linux)
+        uses: ./.github/actions/linux-deps
+      - name: Native configure (the file list and the generated headers)
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DDECT2_BUILD_APP=ON -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+          gen=$(ninja -C build -t targets all | cut -d: -f1 | grep -E '(^|/)generated/' || true)
+          [ -n "$gen" ] && ninja -C build $gen || true
+          echo "files in compile_commands: $(python3 -c 'import json;print(len(json.load(open("build/compile_commands.json"))))')"
+      - name: Emscripten SDK
+        env: { V: "${{ inputs.emsdk || 'latest' }}" }
+        run: |
+          git clone --depth 1 https://github.com/emscripten-core/emsdk.git "$RUNNER_TEMP/emsdk"
+          cd "$RUNNER_TEMP/emsdk" && ./emsdk install "$V" && ./emsdk activate "$V"
+          echo "$RUNNER_TEMP/emsdk" >> "$GITHUB_PATH"
+          echo "$RUNNER_TEMP/emsdk/upstream/emscripten" >> "$GITHUB_PATH"
+      - name: Compile every C/C++ file for the browser (syntax check)
+        run: |
+          em++ --version | head -1
+          python3 tools/web/wasm_measure.py build/compile_commands.json web-measure
+          cat web-measure/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Rust crates for the browser (cargo check, wasm32-unknown-emscripten)
+        if: always()
+        run: |
+          rustup target add wasm32-unknown-emscripten
+          cd rust
+          echo "## Rust crates (wasm32-unknown-emscripten)" > ../web-measure/rust.md; echo "" >> ../web-measure/rust.md
+          echo "| Crate | Result | First error |" >> ../web-measure/rust.md; echo "|---|---|---|" >> ../web-measure/rust.md
+          for c in $(python3 -c "import tomllib;print(' '.join(tomllib.load(open('Cargo.toml','rb'))['workspace']['members']))"); do
+            if cargo check -q -p "$c" --target wasm32-unknown-emscripten > "../web-measure/rust_$c.log" 2>&1; then r=ok; e=""
+            else r=FAIL; e=$(grep -m1 -E '^error' "../web-measure/rust_$c.log" | cut -c1-160 | tr '|' '/'); fi
+            echo "| $c | $r | $e |" >> ../web-measure/rust.md
+          done
+          cat ../web-measure/rust.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: web-measure, path: web-measure, retention-days: 30 }
