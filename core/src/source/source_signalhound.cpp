@@ -153,7 +153,7 @@ struct ShApi {
     virtual bool setUp(int device, const std::string& model, const Setup& su, std::string& err, bool& refTaken) = 0;
     virtual sh::Status start(int device) = 0;                            // (mu) the stream runs with what setUp set
     virtual sh::Status rate(int device, double& sampleRate) = 0;         // (mu, streaming)
-    virtual sh::Status read(int device, float* iq, int pairs, bool& loss) = 0;   // (mu, streaming) blocks until the pairs are there
+    virtual sh::Status fetch(int device, float* iq, int pairs, bool& loss) = 0;   // (mu, streaming) blocks until the pairs are there
     virtual double bandwidthFor(int step) const = 0;
     virtual double minHz(const std::string& model) const = 0;
     virtual double maxHz(const std::string& model) const = 0;
@@ -231,7 +231,7 @@ struct BbApi : ShApi {
     }
     sh::Status start(int device) override { return Initiate(device, sh::kBbStreaming, sh::kBbStreamIq); }
     sh::Status rate(int device, double& sampleRate) override { double bw = 0; return Parameters(device, &sampleRate, &bw); }
-    sh::Status read(int device, float* iq, int pairs, bool& loss) override {
+    sh::Status fetch(int device, float* iq, int pairs, bool& loss) override {
         int remaining = 0, lost = 0, sec = 0, nano = 0;
         const sh::Status st = GetIq(device, iq, pairs, nullptr, 0, 0, &remaining, &lost, &sec, &nano);
         loss = lost != 0;
@@ -314,7 +314,7 @@ struct SpApi : ShApi {
     }
     sh::Status start(int device) override { return Configure(device, sh::kSpModeIqStreaming); }
     sh::Status rate(int device, double& sampleRate) override { double bw = 0; return Parameters(device, &sampleRate, &bw); }
-    sh::Status read(int device, float* iq, int pairs, bool& loss) override { return readSpSm(*this, device, iq, pairs, loss); }
+    sh::Status fetch(int device, float* iq, int pairs, bool& loss) override { return readSpSm(*this, device, iq, pairs, loss); }
     double bandwidthFor(int step) const override { return 40e6 / double(1 << step); }   // (the SP145's 40 MHz at the full rate; the API limits what it cannot do)
     double minHz(const std::string&) const override { return 9e3; }
     double maxHz(const std::string&) const override { return 15e9; }
@@ -367,7 +367,7 @@ struct SmApi : ShApi {
     }
     sh::Status start(int device) override { return Configure(device, sh::kSmModeIqStreaming); }
     sh::Status rate(int device, double& sampleRate) override { double bw = 0; return Parameters(device, &sampleRate, &bw); }
-    sh::Status read(int device, float* iq, int pairs, bool& loss) override { return readSpSm(*this, device, iq, pairs, loss); }
+    sh::Status fetch(int device, float* iq, int pairs, bool& loss) override { return readSpSm(*this, device, iq, pairs, loss); }
     // the widest bandwidth with the software filter on, for USB devices ("I/Q sample rates")
     double bandwidthFor(int step) const override { return step == 0 ? 41.5e6 : 38.4e6 / double(1 << step); }
     double minHz(const std::string&) const override { return 100e3; }
@@ -450,7 +450,7 @@ protected:
             {
                 std::lock_guard<std::mutex> lk(api_.mu);
                 if (!mine_) return;
-                st = api_.read(h_, buf_.data(), block_, loss);
+                st = api_.fetch(h_, buf_.data(), block_, loss);
                 if (st >= 0) {
                     const float sc = scale_;
                     conv_.resize((size_t)block_);
