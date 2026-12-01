@@ -140,20 +140,7 @@ jobs:
         run: |
           git fetch -q --deepen=200 origin 2>/dev/null || true
           git fetch -q --depth=200 origin "+refs/heads/$BASE:refs/remotes/origin/$BASE" 2>/dev/null || true
-          MB=$(git merge-base HEAD "origin/$BASE" 2>/dev/null || true)
-          [ -n "$MB" ] || { echo "no merge base with $BASE in the last 200 commits: skipped"; exit 0; }
-          git diff --name-only "$MB" HEAD -- '*.cpp' '*.c' '*.cc' '*.mm' > changed.txt || true
-          echo "$(wc -l < changed.txt) changed source files since $BASE"
-          python3 - <<'PY' > objs.txt
-          import json, os
-          ch = {os.path.abspath(l.strip()) for l in open("changed.txt") if l.strip()}
-          for e in json.load(open("build/compile_commands.json")):
-              f = os.path.abspath(os.path.join(e["directory"], e["file"]))
-              if f in ch and "output" in e:   # ninja wants build-relative targets (macOS CMake writes absolute paths here)
-                  o = e["output"]; print(os.path.relpath(o, os.path.abspath("build")) if os.path.isabs(o) else o)
-          PY
-          [ -s objs.txt ] || { echo "nothing to compile first"; exit 0; }
-          ninja -C build -k 0 $(head -400 objs.txt | tr '\n' ' ')
+          python3 tools/ci_compile_changed.py --build-dir build --base "origin/$BASE"   # changed sources + direct includers of changed headers
       - name: Build
         env: { TESTS: "${{ env.TESTS_N }}", EXTRA: "${{ inputs.targets }}" }
         run: |
