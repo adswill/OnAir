@@ -129,6 +129,25 @@ jobs:
             echo "  gh workflow run ci.yml -R $GITHUB_REPOSITORY --ref $GITHUB_REF_NAME -f platforms=linux"
             exit 1
           fi
+      - name: Compile the files this branch changed first (a compile error shows in a minute, not after the whole build)
+        continue-on-error: false
+        env: { BASE: "${{ inputs.base || 'main' }}" }
+        run: |
+          git fetch -q --deepen=200 origin 2>/dev/null || true
+          git fetch -q --depth=200 origin "+refs/heads/$BASE:refs/remotes/origin/$BASE" 2>/dev/null || true
+          MB=$(git merge-base HEAD "origin/$BASE" 2>/dev/null || true)
+          [ -n "$MB" ] || { echo "no merge base with $BASE in the last 200 commits: skipped"; exit 0; }
+          git diff --name-only "$MB" HEAD -- '*.cpp' '*.c' '*.cc' '*.mm' > changed.txt || true
+          echo "$(wc -l < changed.txt) changed source files since $BASE"
+          python3 - <<'PY' > objs.txt
+          import json, os
+          ch = {os.path.abspath(l.strip()) for l in open("changed.txt") if l.strip()}
+          for e in json.load(open("build/compile_commands.json")):
+              f = os.path.abspath(os.path.join(e["directory"], e["file"]))
+              if f in ch and "output" in e: print(e["output"])
+          PY
+          [ -s objs.txt ] || { echo "nothing to compile first"; exit 0; }
+          ninja -C build -k 0 $(head -400 objs.txt | tr '\n' ' ')
       - name: Build
         env: { TESTS: "${{ env.TESTS_N }}", EXTRA: "${{ inputs.targets }}" }
         run: |
@@ -173,6 +192,10 @@ jobs:
             exit $rc
           fi
           rc=0; ctest --test-dir build -j 4 -R "$R" --output-on-failure --timeout "$TEST_TIMEOUT" $V || rc=$?
+          if [ $rc -ne 0 ] && [ -f build/Testing/Temporary/LastTestsFailed.log ]; then   # re-run only these (the warm cache rebuilds just what changed)
+            F=$(cut -d: -f2 build/Testing/Temporary/LastTestsFailed.log | xargs)
+            { echo "### Failed: $F"; echo '```'; echo "gh workflow run quick.yml -R $GITHUB_REPOSITORY --ref $GITHUB_REF_NAME -f os=${{ inputs.os }} -f tests=\"$F\""; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
           if [ -d build-cmp ]; then echo "===== the same tests from $CMP ====="; ctest --test-dir build-cmp -j 4 -R "$R" --output-on-failure --timeout "$TEST_TIMEOUT" $V || true; fi
           exit $rc
       - name: Upload SNR threshold CSV
