@@ -7,7 +7,11 @@
 // or viewport is involved and the main window's keyboard shortcuts are untouched (the window has no ImGui input callbacks).
 #include "../app.h"
 
+#ifdef __EMSCRIPTEN__
+bool gNoOsWindows = true;   // the browser has one canvas: the pop-out and the own windows stay docked in the main window
+#else
 bool gNoOsWindows = false;
+#endif
 
 namespace {
 

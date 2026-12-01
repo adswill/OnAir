@@ -31,7 +31,7 @@
 
 bool gWayland = false;
 
-#if defined(__linux__)
+#if defined(__linux__) && !defined(__EMSCRIPTEN__)
 // Linux: X11 (XWayland on a Wayland desktop) unless asked for Wayland.
 // Crash report from 0.2.2 (Ubuntu 26.04, GLFW 3.4 on Wayland, "after some time"): SIGSEGV reading 0x40 in wl_proxy_get_version(NULL), called
 // from GLFW's event loop (glfwPollEvents / glfwWaitEventsTimeout -> handleEvents -> the cursor timer -> setCursorImage). 0x40 is where
@@ -73,7 +73,7 @@ static bool glfwOnWayland() {
 #endif
 
 
-#if defined(__linux__)
+#if defined(__linux__) && !defined(__EMSCRIPTEN__)
 // #470: the renderer a window's context got (glGetString(GL_RENDERER)), read before the back end exists; "" when it cannot be read
 static std::string contextRenderer(GLFWwindow* w) {
     glfwMakeContextCurrent(w);
@@ -150,7 +150,7 @@ GLFWwindow* createMainWindow(int argc, char** argv) {
         gGlfwError = text ? text : "";
         fprintf(stderr, "GLFW error %d: %s\n", code, gGlfwError.c_str());
     });
-#if defined(__linux__)
+#if defined(__linux__) && !defined(__EMSCRIPTEN__)
     chooseGlfwPlatform(argc, argv);
     if (!glfwInit()) {   // X11 asked for and no X server after all: whatever GLFW finds
         glfwInitHint(kGlfwPlatform, kGlfwAnyPlatform);
@@ -179,13 +179,15 @@ GLFWwindow* createMainWindow(int argc, char** argv) {
     if (!window) {
         const std::string why = gGlfwError.empty() ? std::string("no reason given") : gGlfwError;
         fprintf(stderr, "OnAir: could not open a window or graphics context (%s)\n", why.c_str());
+#ifndef __EMSCRIPTEN__
         plat::showFatalError("OnAir", ("OnAir could not open its window: " + why + "\n\nThe graphics driver needs to offer at least OpenGL 3.0. "
             "On a Raspberry Pi or another board with a Mesa driver that offers only an old version, start OnAir with:\n"
             "MESA_GL_VERSION_OVERRIDE=3.3 MESA_GLSL_VERSION_OVERRIDE=330 onair\n"
             "(over SSH or without a display there is no window; set DISPLAY or use a local session).").c_str());
+#endif
         return nullptr;
     }
-#if defined(__linux__)
+#if defined(__linux__) && !defined(__EMSCRIPTEN__)
     {   // #470: llvmpipe from desktop OpenGL while a GPU is there: OpenGL ES through EGL
         const int keep = gfx::level();
         GLFWwindow* chosen = preferGpuContext(window, [&]() -> GLFWwindow* {
