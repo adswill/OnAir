@@ -36,8 +36,29 @@ jobs:
   deps:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
+    permissions: { contents: read, actions: read }
+    outputs:
+      fanout: ${{ steps.plan.outputs.fanout }}
     steps:
       - uses: actions/checkout@v7
+      # a small change (the usual error-loop round) compiles in the link job itself: starting 8 part jobs costs more than it saves.
+      # The 8 parts run when the change since the branch's last good build is big, or when there is no such build.
+      - name: Plan (fan out the compile only for a big change)
+        id: plan
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          base=$(gh run list -R "$GITHUB_REPOSITORY" -w web-build.yml -b "$GITHUB_REF_NAME" -s success -L 1 --json headSha -q '.[0].headSha' 2>/dev/null || true)
+          fan=true
+          if [ -n "$base" ] && files=$(gh api "repos/$GITHUB_REPOSITORY/compare/$base...$GITHUB_SHA" -q '.files[].filename' 2>/dev/null); then
+            src=$(printf '%s\n' "$files" | grep -cE '\.(c|cc|cpp)$' || true)
+            hdr=$(printf '%s\n' "$files" | grep -cE '\.(h|hpp)$' || true)
+            all=$(printf '%s\n' "$files" | grep -c . || true)
+            echo "since $base: $all files, $src sources, $hdr headers"
+            [ "$all" -lt 300 ] && [ "$src" -le 30 ] && [ "$hdr" -le 3 ] && fan=false
+          else
+            echo "no earlier good build on this branch"
+          fi
+          echo "fanout=$fan" | tee -a "$GITHUB_OUTPUT" "$GITHUB_STEP_SUMMARY"
       - name: Look for the cached dependencies (a hit skips this job's setup)
         id: dl
         uses: actions/cache/restore@v6
@@ -55,6 +76,7 @@ jobs:
 
   part:
     needs: deps
+    if: needs.deps.outputs.fanout == 'true'
     name: compile ${{ matrix.part }}/8
     runs-on: ubuntu-24.04
     timeout-minutes: 60
@@ -91,6 +113,7 @@ jobs:
   # the Rust archive (nightly -Zbuild-std, a few minutes cold) next to the parts instead of before the link; cached by the Rust sources
   rust:
     needs: deps
+    if: needs.deps.outputs.fanout == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -142,6 +165,8 @@ jobs:
             web-ccache-${{ env.EMVER }}-${{ github.ref_name }}-
             web-ccache-${{ env.EMVER }}-
       - uses: actions/download-artifact@v8
+        if: needs.deps.outputs.fanout == 'true'
+        continue-on-error: true
         with: { pattern: "web-part-*", path: parts }
       - name: Merge the parts' cache files
         run: |
@@ -151,6 +176,7 @@ jobs:
       - name: Nightly Rust version
         run: echo "RUSTV=$(rustc +nightly -V | tr -c 'a-zA-Z0-9.\n' '-')" >> "$GITHUB_ENV"
       - name: Restore the Rust archive
+        id: rr
         uses: actions/cache/restore@v6
         with:
           path: build-web/rust
@@ -181,6 +207,12 @@ jobs:
         with:
           path: .ccache
           key: web-ccache-${{ env.EMVER }}-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Save the Rust archive (when this job built it)
+        if: always() && steps.rr.outputs.cache-hit != 'true' && hashFiles('build-web/rust/**/libonair_rs.a') != ''
+        uses: actions/cache/save@v6
+        with:
+          path: build-web/rust
+          key: web-rust-v2-${{ env.RUSTV }}-${{ hashFiles('rust/**', 'cmake/OnairRust.cmake') }}
       - name: Size of the browser build
         if: success()
         run: |
