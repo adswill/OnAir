@@ -12,6 +12,9 @@ on:
         default: "latest"
 permissions:
   contents: read
+concurrency:
+  group: web-build-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -19,17 +22,32 @@ jobs:
     env:
       PREFIX: ${{ github.workspace }}/web-deps
       EMSDK_V: ${{ inputs.emsdk || 'latest' }}
+      EM_COMPILER_WRAPPER: ccache
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_MAXSIZE: 3G
+      CCACHE_COMPILERCHECK: content
+      CCACHE_BASEDIR: ${{ github.workspace }}
     steps:
       - uses: actions/checkout@v7
       - name: Build tools (Linux)
-        run: sudo apt-get install -y -q ninja-build pkg-config || true
+        run: sudo apt-get install -y -q ninja-build pkg-config ccache || true
+      - name: Emscripten SDK cache
+        id: emsdk-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ github.workspace }}/emsdk-cache
+          key: emsdk-${{ env.EMSDK_V }}
       - name: Emscripten SDK
         run: |
-          git clone --depth 1 https://github.com/emscripten-core/emsdk.git "$RUNNER_TEMP/emsdk"
-          cd "$RUNNER_TEMP/emsdk" && ./emsdk install "$EMSDK_V" && ./emsdk activate "$EMSDK_V"
-          echo "$RUNNER_TEMP/emsdk" >> "$GITHUB_PATH"
-          echo "$RUNNER_TEMP/emsdk/upstream/emscripten" >> "$GITHUB_PATH"
-          echo "$RUNNER_TEMP/emsdk/upstream/bin" >> "$GITHUB_PATH"
+          EMSDK_DIR="$GITHUB_WORKSPACE/emsdk-cache"
+          if [ "${{ steps.emsdk-cache.outputs.cache-hit }}" != "true" ]; then
+            git clone --depth 1 https://github.com/emscripten-core/emsdk.git "$EMSDK_DIR"
+            cd "$EMSDK_DIR" && ./emsdk install "$EMSDK_V"
+          fi
+          cd "$EMSDK_DIR" && ./emsdk activate "$EMSDK_V"
+          echo "$EMSDK_DIR" >> "$GITHUB_PATH"
+          echo "$EMSDK_DIR/upstream/emscripten" >> "$GITHUB_PATH"
+          echo "$EMSDK_DIR/upstream/bin" >> "$GITHUB_PATH"
       - name: Rust target for the browser
         run: rustup target add wasm32-unknown-emscripten
       - name: Cache the browser dependencies
@@ -46,13 +64,21 @@ jobs:
           ls "$PREFIX"/lib/pkgconfig/*.pc
           echo "## Browser dependencies" >> "$GITHUB_STEP_SUMMARY"
           ls "$PREFIX"/lib/pkgconfig/*.pc | xargs -n1 basename | sed 's/^/- /' >> "$GITHUB_STEP_SUMMARY"
+      - name: Compiler cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ github.workspace }}/.ccache
+          key: web-ccache-${{ github.ref_name }}-${{ github.sha }}
+          restore-keys: |
+            web-ccache-${{ github.ref_name }}-
+            web-ccache-
       - name: G2 configure (emcmake)
         env:
           PKG_CONFIG_LIBDIR: ${{ env.PREFIX }}/lib/pkgconfig
           PKG_CONFIG_PATH: ""
           CMAKE_PREFIX_PATH: ${{ env.PREFIX }}
         run: |
-          emcmake cmake -S . -B build-web -G Ninja -DCMAKE_BUILD_TYPE=Release -DDECT2_BUILD_TESTS=OFF -DDECT2_BUILD_APP=ON
+          emcmake cmake -S . -B build-web -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS_RELEASE=-O1 -DCMAKE_C_FLAGS_RELEASE=-O1 -DDECT2_BUILD_TESTS=OFF -DDECT2_BUILD_APP=ON
       - name: G3 build dect2 (compile, then link)
         env:
           PKG_CONFIG_LIBDIR: ${{ env.PREFIX }}/lib/pkgconfig
@@ -73,6 +99,10 @@ jobs:
           echo "## Browser build" >> "$GITHUB_STEP_SUMMARY"
           echo "- dect2.wasm: $(stat -c%s build-web/dect2.wasm) bytes" >> "$GITHUB_STEP_SUMMARY"
           gzip -c build-web/dect2.wasm | wc -c | sed 's/^/- dect2.wasm gzipped: /;s/$/ bytes/' >> "$GITHUB_STEP_SUMMARY"
+      - name: ccache stats
+        if: always()
+        run: |
+          { echo "## Compiler cache"; echo '```'; ccache -s 2>&1 || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: success()
         with:
