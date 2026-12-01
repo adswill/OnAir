@@ -24,8 +24,6 @@ jobs:
     timeout-minutes: 15
     env:
       RUN_ID: ${{ github.event.inputs.run_id || github.event.workflow_run.id }}
-      WEB_DIR: ${{ runner.temp }}/onair-web
-      SMOKE_OUT: ${{ runner.temp }}/smoke-out
       SMOKE_DIR: tools/web/smoke
     steps:
       - uses: actions/checkout@v7
@@ -36,13 +34,13 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: onair-web
-          path: ${{ env.WEB_DIR }}
+          path: ${{ runner.temp }}/onair-web
           run-id: ${{ env.RUN_ID }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Check the build files
         run: |
-          ls -l "$WEB_DIR"
-          test -f "$WEB_DIR/dect2.html" && test -f "$WEB_DIR/dect2.js" && test -f "$WEB_DIR/dect2.wasm"
+          ls -l "$RUNNER_TEMP/onair-web"
+          test -f "$RUNNER_TEMP/onair-web/dect2.html" && test -f "$RUNNER_TEMP/onair-web/dect2.js" && test -f "$RUNNER_TEMP/onair-web/dect2.wasm"
       - name: Install Playwright and Chromium
         working-directory: ${{ env.SMOKE_DIR }}
         run: |
@@ -50,7 +48,7 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Start the server
         run: |
-          node "$SMOKE_DIR/serve.mjs" "$WEB_DIR" 8080 > "$RUNNER_TEMP/serve.log" 2>&1 &
+          node "$SMOKE_DIR/serve.mjs" "$RUNNER_TEMP/onair-web" 8080 > "$RUNNER_TEMP/serve.log" 2>&1 &
           echo $! > "$RUNNER_TEMP/serve.pid"
           for i in $(seq 1 20); do
             if curl -sf -o /dev/null http://127.0.0.1:8080/; then echo "server up"; exit 0; fi
@@ -62,6 +60,7 @@ jobs:
         working-directory: ${{ env.SMOKE_DIR }}
         env:
           SMOKE_URL: http://127.0.0.1:8080/
+          SMOKE_OUT: ${{ runner.temp }}/smoke-out
         run: |
           mkdir -p "$SMOKE_OUT"
           node smoke.mjs
@@ -75,7 +74,7 @@ jobs:
           {
             echo "## Web smoke (run $RUN_ID)"
             echo '```'
-            head -n 40 "$SMOKE_OUT/console.log" 2>/dev/null | cut -c1-240 || echo "no console.log"
+            head -n 40 "$RUNNER_TEMP/smoke-out/console.log" 2>/dev/null | cut -c1-240 || echo "no console.log"
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Upload smoke results
@@ -84,6 +83,6 @@ jobs:
         with:
           name: web-smoke
           path: |
-            ${{ env.SMOKE_OUT }}/smoke.png
-            ${{ env.SMOKE_OUT }}/console.log
+            ${{ runner.temp }}/smoke-out/smoke.png
+            ${{ runner.temp }}/smoke-out/console.log
           if-no-files-found: warn
