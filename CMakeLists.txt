@@ -1223,8 +1223,24 @@ if(DECT2_PCH)
     target_precompile_headers(imgui PRIVATE "${_onair_pch}")
   endif()
   if(TARGET dect2)
-    target_precompile_headers(dect2 PRIVATE "${_onair_pch}")
+    # the app: app/app.h (1,665 lines, 69 includes: ImGui, GLFW, the engine) is included by 433 of its 543 files and was most of their
+    # ~10 s each; precompiled once, a change to it costs one header build and each file then compiles in about a second
+    option(DECT2_PCH_APP "Precompile app/app.h for the app target (DECT2_PCH)" ON)
+    if(DECT2_PCH_APP)
+      target_precompile_headers(dect2 PRIVATE "${_onair_pch}" "$<$<COMPILE_LANGUAGE:CXX>:${ONAIR_ROOT}/app/app.h>")
+      if(WIN32)
+        target_compile_definitions(dect2 PRIVATE NOMINMAX)   # app.h now comes first: windows.h from it must not define min/max
+      endif()
+    else()
+      target_precompile_headers(dect2 PRIVATE "${_onair_pch}")
+    endif()
   endif()
+  # ccache and precompiled headers (docs/CI-FAST.md): clang stamps the header's build time into the .pch unless told not to
+  foreach(_t dect2core imgui dect2)
+    if(TARGET ${_t})
+      target_compile_options(${_t} PRIVATE "$<$<AND:$<COMPILE_LANGUAGE:CXX>,$<CXX_COMPILER_ID:Clang,AppleClang>>:SHELL:-Xclang -fno-pch-timestamp>")
+    endif()
+  endforeach()
 endif()
 
 if(DECT2_BUILD_TESTS)
