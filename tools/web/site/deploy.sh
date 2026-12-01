@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+# Deploy a built OnAir web bundle (CI artifact "onair-web") to test.on-air.dev.
+#
+# Usage: tools/web/site/deploy.sh <dir-with-built-files>
+#
+# Files of 25 MiB or less are copied into public/ (static assets). Larger files are
+# uploaded to the R2 bucket onair-web-test, which the worker serves. Then
+# `npx wrangler deploy` runs. Sourcing this file only defines functions.
+
+ASSET_LIMIT=26214400   # 25 MiB, the static-asset file size limit
+BUCKET="onair-web-test"
+
+content_type_for() {
+  case "$1" in
+    *.wasm) echo "application/wasm" ;;
+    *.html) echo "text/html; charset=utf-8" ;;
+    *.js)   echo "text/javascript; charset=utf-8" ;;
+    *)      echo "application/octet-stream" ;;
+  esac
+}
+
+deploy_main() {
+  set -euo pipefail
+  local src="${1:-}"
+  if [ -z "$src" ] || [ ! -d "$src" ]; then
+    echo "usage: deploy.sh <dir-with-built-files>" >&2
+    return 2
+  fi
+  if [ ! -f "$src/dect2.html" ]; then
+    echo "error: $src/dect2.html not found; is this the onair-web artifact?" >&2
+    return 2
+  fi
+
+  local here src_abs pub f rel size
+  here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+  src_abs="$(cd "$src" && pwd)"
+  pub="$here/public"
+
+  echo "source: $src_abs"
+  echo "clearing generated copies in: $pub"
+  mkdir -p "$pub"
+  find "$pub" -mindepth 1 -maxdepth 1 ! -name .gitkeep -exec rm -rf {} +
+
+  while IFS= read -r -d '' f; do
+    rel="${f#"$src_abs"/}"
+    size=$(wc -c < "$f" | tr -d ' ')
+    if [ "$size" -gt "$ASSET_LIMIT" ]; then
+      case "$rel" in
+        dect2.wasm|*.data) ;;
+        *) echo "warning: $rel is over 25 MiB but src/worker.js does not list it as big" >&2 ;;
+      esac
+      echo "r2 upload: $rel ($size bytes) -> $BUCKET/$rel"
+      npx wrangler r2 object put "$BUCKET/$rel" --file "$f" --remote \
+        --content-type "$(content_type_for "$rel")"
+    else
+      mkdir -p "$pub/$(dirname "$rel")"
+      cp "$f" "$pub/$rel"
+      echo "asset: $rel ($size bytes) -> public/$rel"
+    fi
+  done < <(find "$src_abs" -type f -print0)
+
+  echo "deploy: npx wrangler deploy (in $here)"
+  (cd "$here" && npx wrangler deploy)
+}
+
+if [ "${BASH_SOURCE[0]}" = "$0" ]; then
+  deploy_main "$@"
+  exit $?
+fi
