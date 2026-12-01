@@ -134,7 +134,15 @@ endif()
 
 set(_cross_flag "")
 if(NOT _want STREQUAL _host_triple)
-  if(NOT EXISTS "${_sysroot}/lib/rustlib/${_want}/lib")
+  if(EMSCRIPTEN)
+    # the browser build compiles core/alloc itself with nightly -Zbuild-std (below): it needs nightly's rust-src, not the prebuilt target,
+    # and the target lives in the nightly toolchain, not in the default one ${_sysroot} points at
+    execute_process(COMMAND ${ONAIR_RUSTC} +nightly --print sysroot OUTPUT_VARIABLE _nsys OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)
+    if(NOT _nsys OR NOT EXISTS "${_nsys}/lib/rustlib/src/rust/library/core")
+      _onair_rust_unavailable("the browser build needs nightly Rust with rust-src (rustup toolchain install nightly --component rust-src)")
+      return()
+    endif()
+  elseif(NOT EXISTS "${_sysroot}/lib/rustlib/${_want}/lib")
     _onair_rust_unavailable("Rust target ${_want} is not installed (rustup target add ${_want}); nothing is downloaded")
     return()
   endif()
