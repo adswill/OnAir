@@ -1,0 +1,90 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
+# 5.0 web version: the native libraries OnAir links, built for Emscripten (WebAssembly) into one prefix, with pkg-config files.
+#   tools/web/build_deps.sh <prefix>
+# Needs emsdk on the PATH (emcc, em++, emar, emranlib, emnm, emconfigure, emcmake), make, cmake, pkg-config, curl, git.
+# Cache friendly: a library whose .pc file is already in <prefix> is skipped (CI caches the prefix).
+# libusb (WebUSB back end), libhackrf (host/libhackrf) and FFmpeg 8.0 (LGPL only, static, file protocol only, the same
+# decoders and demuxers as tools/package/build_ffmpeg.sh). Radio libraries for SoapySDR, Hamlib, RFNM and Whisper are not built.
+set -euo pipefail
+PREFIX=${1:?usage: build_deps.sh <prefix>}
+mkdir -p "$PREFIX"
+PREFIX=$(cd "$PREFIX" && pwd)
+LIBUSB_VER=1.0.27
+HACKRF_TAG=v2024.02.1
+FFMPEG_VER=8.0
+JOBS=${DEPS_JOBS:-$(sysctl -n hw.ncpu 2>/dev/null || nproc)}
+WORK=$(mktemp -d)
+trap 'rm -rf "$WORK"' EXIT
+export PKG_CONFIG_LIBDIR="$PREFIX/lib/pkgconfig:$PREFIX/share/pkgconfig"
+export PKG_CONFIG_PATH=
+export PKG_CONFIG_SYSROOT_DIR=
+
+have() { [ -f "$PREFIX/lib/pkgconfig/$1.pc" ]; }
+
+if have libusb-1.0; then
+  echo "libusb: cached"
+else
+  echo "libusb $LIBUSB_VER: building"
+  curl -fsSL --retry 5 --retry-all-errors -o "$WORK/libusb.tar.bz2" \
+    "https://github.com/libusb/libusb/releases/download/v$LIBUSB_VER/libusb-$LIBUSB_VER.tar.bz2"
+  mkdir "$WORK/libusb" && tar -xjf "$WORK/libusb.tar.bz2" -C "$WORK/libusb" --strip-components=1
+  cd "$WORK/libusb"
+  emconfigure ./configure --host=wasm32-unknown-emscripten --prefix="$PREFIX" --disable-shared --enable-static \
+    --disable-udev --disable-examples-build --disable-tests-build > "$WORK/libusb-configure.log" 2>&1 \
+    || { tail -40 "$WORK/libusb-configure.log"; exit 1; }
+  emmake make -j"$JOBS" > "$WORK/libusb-make.log" 2>&1 || { tail -40 "$WORK/libusb-make.log"; exit 1; }
+  emmake make install > "$WORK/libusb-install.log" 2>&1
+  cd "$PREFIX"
+fi
+
+if have libhackrf; then
+  echo "libhackrf: cached"
+else
+  echo "libhackrf $HACKRF_TAG: building"
+  git clone -q --depth 1 --branch "$HACKRF_TAG" https://github.com/greatscottgadgets/hackrf.git "$WORK/hackrf"
+  emcmake cmake -S "$WORK/hackrf/host/libhackrf" -B "$WORK/hackrf-build" -G "Unix Makefiles" \
+    -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$PREFIX" -DBUILD_SHARED_LIBS=OFF \
+    -DINSTALL_UDEV_RULES=OFF > "$WORK/hackrf-configure.log" 2>&1 || { tail -40 "$WORK/hackrf-configure.log"; exit 1; }
+  cmake --build "$WORK/hackrf-build" -j"$JOBS" > "$WORK/hackrf-build.log" 2>&1 || { tail -40 "$WORK/hackrf-build.log"; exit 1; }
+  cmake --install "$WORK/hackrf-build" > "$WORK/hackrf-install.log" 2>&1
+fi
+
+if have libavcodec; then
+  echo "FFmpeg $FFMPEG_VER: cached"
+else
+  echo "FFmpeg $FFMPEG_VER: building (static, file protocol only)"
+  curl -fsSL --retry 5 --retry-all-errors -o "$WORK/ffmpeg.tar.xz" "https://ffmpeg.org/releases/ffmpeg-$FFMPEG_VER.tar.xz"
+  tar -xf "$WORK/ffmpeg.tar.xz" -C "$WORK"
+  mkdir "$WORK/ffmpeg-build" && cd "$WORK/ffmpeg-build"
+  # the same configuration as tools/package/build_ffmpeg.sh, for WebAssembly: static libraries, no assembler, file protocol only
+  emconfigure "$WORK/ffmpeg-$FFMPEG_VER/configure" --prefix="$PREFIX" \
+    --enable-cross-compile --target-os=none --arch=x86_32 --disable-asm \
+    --cc=emcc --cxx=em++ --ar=emar --ranlib=emranlib --nm=emnm \
+    --disable-shared --enable-static --enable-pic \
+    --disable-programs --disable-doc --disable-debug --disable-stripping --disable-autodetect \
+    --disable-avdevice --disable-avfilter --disable-network \
+    --disable-everything \
+    --enable-protocol=file \
+    --enable-demuxer=mpegts,mpegps,mov,flv,matroska,avi,ogg,wav,mp3,flac,aac,ac3,image2,image2pipe,mjpeg,png_pipe,jpeg_pipe,bmp_pipe,webp_pipe,ppm_pipe,pgm_pipe \
+    --enable-muxer=mpegts,hls,mp4 \
+    --enable-parser=h264,hevc,mpegvideo,mpegaudio,aac,aac_latm,ac3,dvbsub,cavsvideo,vp8,vp9,mpeg4video,mjpeg,vorbis,opus,flac \
+    --enable-decoder=h264,hevc,mpeg2video,mp2,mp2float,mp3,mp3float,ac3,eac3,aac,aac_latm,dvbsub,cavs,vp8,vp9,mpeg1video,mpeg4,h263,msmpeg4v3,mjpeg,png,bmp,ppm,pgm,webp,gif,vorbis,opus,flac,alac,wmav2,pcm_s16le,pcm_s24le,pcm_s32le,pcm_f32le,pcm_u8 \
+    --enable-encoder=mpeg2video,mp2,aac,ac3 \
+    --enable-bsf=h264_mp4toannexb,hevc_mp4toannexb,aac_adtstoasc,extract_extradata,null,setts,dts2pts \
+    > "$WORK/ffmpeg-configure.log" 2>&1 || { tail -40 "$WORK/ffmpeg-configure.log"; exit 1; }
+  # licence guard, as build_ffmpeg.sh: LGPL only
+  if grep -E '^#define (CONFIG_GPL|CONFIG_VERSION3|CONFIG_NONFREE) 1' config.h; then
+    echo "FFmpeg was configured with GPL/version3/nonfree options: not allowed"; exit 1
+  fi
+  emmake make -j"$JOBS" > "$WORK/ffmpeg-make.log" 2>&1 || { tail -40 "$WORK/ffmpeg-make.log"; exit 1; }
+  emmake make install > "$WORK/ffmpeg-install.log" 2>&1
+  cd "$PREFIX"
+fi
+
+for m in libusb-1.0 libhackrf libavformat libavcodec libavutil libswscale libswresample; do
+  have "$m" || { echo "missing $PREFIX/lib/pkgconfig/$m.pc"; exit 1; }
+done
+echo "web deps in $PREFIX:"
+ls "$PREFIX/lib/pkgconfig"/*.pc

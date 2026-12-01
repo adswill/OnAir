@@ -33,7 +33,7 @@
 #ifdef __APPLE__
 #include <sys/sysctl.h>
 #endif
-#if defined(__linux__) || defined(__APPLE__)
+#if (defined(__linux__) || defined(__APPLE__)) && !defined(__EMSCRIPTEN__)
 #include <sys/utsname.h>
 #endif
 #if defined(_WIN32)
@@ -80,6 +80,8 @@ std::string osName() {
     char v[64] = ""; size_t n = sizeof v;
     sysctlbyname("kern.osproductversion", v, &n, nullptr, 0);
     return std::string("macOS ") + v;
+#elif defined(__EMSCRIPTEN__)
+    return "Browser (WebAssembly)";   // the page's own browser, no operating system to name
 #elif defined(_WIN32)
     typedef LONG (WINAPI* RtlGetVersionFn)(OSVERSIONINFOW*);
     OSVERSIONINFOW vi; memset(&vi, 0, sizeof vi); vi.dwOSVersionInfoSize = sizeof vi;
