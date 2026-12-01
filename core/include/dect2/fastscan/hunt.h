@@ -65,7 +65,9 @@ struct Proof { bool ok = false; double score = 0; std::string what; std::string 
 Proof proveTarget(const HuntTarget& t, const cf32* iq, size_t n, double rateHz, double offHz);
 
 // ---- stage 1 ----
-struct HuntCandidate { double offHz = 0, snrDb = 0, bwHz = 0; };
+// peakOffHz: the strongest bin under the peak. offHz is the channel centre, which wanders over a flat top from pass to pass; the learned
+// state (spurs, combs, lockouts) is keyed on peakOffHz so a steady carrier keeps one place.
+struct HuntCandidate { double offHz = 0, snrDb = 0, bwHz = 0, peakOffHz = 0; };
 struct SweepSignal { double offHz = 0, snrDb = 0, bwHz = 0; };   // sweep only: one signal of a hop, any width
 std::vector<SweepSignal> sweepSignals(const std::vector<double>& hopPowerSpectrum, double rateHz, double thresholdDb);
 
@@ -101,7 +103,7 @@ struct HuntConfig {
     double bwHz = 0;
     double thresholdDb = 10;
     int learnAfter = 2;      // failed proofs at one frequency before it is skipped
-    bool learnedGate = false;   // stage 1 uses the learned per-bin thresholds of learn (off in 4.9: it held back steady real carriers; 5.0)
+    bool learnedGate = true;    // stage 1 uses the learned per-bin thresholds of learn; the noise model skips carrier bins (huntLookPower) so steady carriers pass
     double maxSec = 60;      // give up (simulated or real seconds counted from capture and settle)
     double settleSec = -1;
     bool calibrate = false;  // run sweep::calibrateSettle on the path before the first hop

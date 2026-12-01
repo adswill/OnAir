@@ -16,11 +16,13 @@ fanout: the selection reaches the core (scope wide or full), so a cold build is 
 import argparse, json, math, os, re, subprocess, sys
 
 PLATS = {   # plat: (job name, runner, most shards)
-    "linux": ("Linux x86_64", "ubuntu-24.04", 9),    # max-parallel 9 in ci.yml: more would wait for a second wave
-    "macos": ("macOS arm64", "macos-15", 5),     # the free plan runs 5 macOS jobs at once
+    "linux": ("Linux x86_64", "ubuntu-24.04", 12),   # 5.0: 12 + macOS 3 + Windows 3 fit the free plan's 20 jobs once the compile jobs end
+    "macos": ("macOS arm64", "macos-15", 4),     # the free plan runs 5 macOS jobs at once
     "windows": ("Windows", "windows-2022", 4),
 }
 
+# GitHub Pro (owner 2026-12-01): 40 jobs at once, still 5 macOS. CI_MAX_JOBS (repository variable, ci.yml passes it) widens Linux and Windows
+WIDE = {"linux": 28, "windows": 8}   # with CI_MAX_JOBS >= 40: 28 + 8 + macOS 4 = 40
 REDUCED = {"linux": 7}   # a worker's check (platforms linux): leaves runners for the other workers' quick.yml checks
 
 # compile jobs per platform when the selection reaches the core
@@ -31,7 +33,7 @@ def estimate(args, plat):
     cmd = [sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "ci_select.py"), "--build-dir", args.build_dir,
            "--scope", args.scope, "--shard", "1/1", "--times", args.times, "--plat", plat, "--out", out]
     if args.base: cmd += ["--base", args.base]
-    if plat != "linux": cmd += ["--no-slow"]
+    if plat != "linux": cmd += ["--no-slow"] + (["--subset", args.subset] if args.subset else [])
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode != 0:
         sys.stderr.write(r.stdout + r.stderr)
@@ -47,24 +49,38 @@ def main():
     ap.add_argument("--scope", default="auto")
     ap.add_argument("--base", default="")
     ap.add_argument("--times", default="tools/ci_times.tsv")
-    ap.add_argument("--minutes", type=float, default=10.0, help="wall minutes of tests per shard to aim for")
+    ap.add_argument("--minutes", type=float, default=5.0, help="wall minutes of tests per shard to aim for")
     ap.add_argument("--slots", type=float, default=3.2, help="tests ctest -j4 keeps running on average (measured 2.96-3.4)")
     ap.add_argument("--work", default="ci-plan")
+    ap.add_argument("--fanout-min", type=int, default=150, help="source files a change must reach before the compile jobs start")
+    ap.add_argument("--subset", default=os.environ.get("SUBSET", ""), help="macOS/Windows subset R/i (tools/ci_select.py --subset)")
     ap.add_argument("--platforms", default="all", help="all, or linux (an agent's wide check: the Linux shards only)")
     ap.add_argument("--github-output", default=os.environ.get("GITHUB_OUTPUT", ""))
     a = ap.parse_args()
     budget = a.minutes * 60 * a.slots
+    max_jobs = int(os.environ.get("CI_MAX_JOBS") or 20)
     rows, outs, scopes = [], {}, set()
     for plat, (name, os_, most) in PLATS.items():
         est, n_tests, sc = estimate(a, plat)
         scopes.add(sc)
         # an integration batch (wide) and the nightly / release run (full) take every shard they need; a worker's Linux-only check fewer
-        cap = REDUCED.get(plat, most) if a.platforms == "linux" else most
+        most = WIDE.get(plat, most) if max_jobs >= 40 else most
+        cap = REDUCED.get(plat, most) if a.platforms == "linux" and max_jobs < 40 else most
         n = max(1, min(cap, math.ceil(est / budget))) if n_tests else 1
         outs[plat] = json.dumps({"include": [{"name": name, "os": os_, "shard": k, "of": n, "plat": plat} for k in range(1, n + 1)]},
                                 separators=(",", ":"))
         rows.append((plat, n_tests, est, n, est / n / a.slots / 60))
     fan = bool(scopes & {"wide", "full"})
+    # 5.0: the compile jobs (16 runners, 2-4 min of set-up each) only pay when the change makes many files compile again. A wide change
+    # that reaches few source files (through its headers, transitively) leaves them to the shards, which start from the warm cache.
+    if fan and "full" not in scopes and a.base:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import ci_compile_changed
+        changed, srcs, _ = ci_compile_changed.affected(a.build_dir, a.base, transitive=True)
+        if changed is not None and len(srcs) < a.fanout_min:
+            print("compile jobs skipped: the change reaches %d source files (fewer than %d), the shards compile them on the warm cache\n"
+                  % (len(srcs), a.fanout_min))
+            fan = False
     plats = [p for p in COMPILE_PARTS if a.platforms == "all" or p == a.platforms]
     for p in COMPILE_PARTS:   # one compile job per platform, so the Linux shards do not wait for the macOS parts
         outs["compile_" + p] = json.dumps({"include": [{"plat": p, "os": PLATS[p][1], "part": k, "of": COMPILE_PARTS[p]}

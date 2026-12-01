@@ -5,6 +5,7 @@
 #include "dect2/common/stage_prof.h"
 #include "dect2/common/thread_name.h"
 #include "dect2/atsc3/atsc3_frame.h"
+#include "dect2/atsc3/atsc3_ldpc_q16.h"
 #include "dect2/atsc3/atsc3_ti.h"
 #include "dect2/atsc3/atsc3_bb.h"
 #include <algorithm>
@@ -195,7 +196,12 @@ void decodeFecBlocks(const Bicm& bicm, const std::vector<std::vector<cf32>>& blo
     std::vector<char> ok(n, 0);
     // the blocks are independent: they go to the decoder in batches (one block per vector lane), the batches on a few threads
     auto decode = [&](const std::vector<size_t>& idx) {
-        const size_t bs = 16, nBatches = (idx.size() + bs - 1) / bs;
+        // 16 blocks to a batch. Where a batch is decoded word by word (no AVX2: the int16 kernel of atsc3_ldpc_q16.c takes a batch in one
+        // go, a word to a lane, so there full batches are the cheapest), fewer when 16 would leave threads idle: a PLP with 34 blocks in a
+        // frame made three batches (16, 16, 2), so two threads did all the work whatever the machine had.
+        static const bool lanes = dect2_ldpc_q16_available() && !getenv("DECT2_ATSC3_NOQ16");
+        const size_t nth = (size_t)std::max(1, threads);
+        const size_t bs = lanes ? 16 : std::max<size_t>(1, std::min<size_t>(16, (idx.size() + nth - 1) / nth)), nBatches = (idx.size() + bs - 1) / bs;
         auto work = [&](std::atomic<size_t>& next) {
             for (size_t k; (k = next++) < nBatches;) {
                 const size_t from = k * bs, to = std::min(idx.size(), from + bs);

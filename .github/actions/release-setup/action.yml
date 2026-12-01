@@ -1,0 +1,84 @@
+# The build environment of one release package (release.yml): the same in the compile-part jobs and in the package job, so the package
+# job's compiles are hits in the parts' caches (docs/CI-FAST.md, 5.0). Run after actions/checkout.
+name: Release build setup
+description: Dependencies of one release platform (linux, macos or windows; Windows is cross-built on Linux)
+inputs:
+  plat:
+    description: linux, macos or windows
+    required: true
+  arch:
+    description: x86_64 or arm64 (linux, macos)
+    default: x86_64
+outputs:
+  have:
+    description: "windows: the dependency prefix was found (true/false); always true for the other platforms"
+    value: ${{ steps.pfx.outputs.have || 'true' }}
+runs:
+  using: composite
+  steps:
+    # ---- Linux ----
+    - name: Install dependencies (Linux)
+      if: inputs.plat == 'linux'
+      shell: bash
+      run: |
+        tools/release/retry.sh sudo apt-get update
+        tools/release/retry.sh sudo apt-get install -y -o Acquire::Retries=5 build-essential file desktop-file-utils cmake ninja-build pkg-config ccache nasm patchelf curl xz-utils libhackrf-dev libsoapysdr-dev libusb-1.0-0-dev libglfw3-dev libairspy0 libbladerf2 libiio0 liblimesuite20.10-1 libuhd4.1.0 libhamlib-dev libssl-dev
+    - name: Cache the shared FFmpeg (Linux)
+      if: inputs.plat == 'linux'
+      id: ffl
+      uses: actions/cache@v6
+      with: { path: ~/ffmpeg, key: "ffmpeg-8.0-shared-${{ inputs.arch }}-${{ hashFiles('tools/package/build_ffmpeg.sh') }}" }
+    - name: "Build FFmpeg (shared, only what OnAir uses; shipped in the packages)"
+      if: inputs.plat == 'linux' && steps.ffl.outputs.cache-hit != 'true'
+      shell: bash
+      run: tools/package/build_ffmpeg.sh "$HOME/ffmpeg"
+    - name: "Gather the radio libraries (RTL-SDR is built from the RTL-SDR Blog source: the distribution's librtlsdr0 cannot drive the V4)"
+      if: inputs.plat == 'linux'
+      shell: bash
+      run: tools/package/collect_radio_libs_linux.sh "$GITHUB_WORKSPACE/build/radiolibs"
+    # ---- macOS ----
+    - name: Install dependencies (macOS)
+      if: inputs.plat == 'macos'
+      shell: bash
+      run: tools/release/retry.sh brew install cmake ninja pkg-config nasm ccache hackrf soapysdr soapyremote libusb glfw librtlsdr airspy airspyhf libbladerf limesuite uhd hamlib openssl@3   # radio libraries and Hamlib go into the app (tools/package/bundle_macos.py)
+    # No Homebrew FFmpeg (it is --enable-gpl): the LGPL shared build of tools/package/build_ffmpeg.sh, cached per architecture and script version
+    - name: Cache the shared FFmpeg (macOS)
+      if: inputs.plat == 'macos'
+      id: ffm
+      uses: actions/cache@v6
+      with: { path: ~/ffmpeg, key: "ffmpeg-8.0-shared-macos-${{ inputs.arch }}-${{ hashFiles('tools/package/build_ffmpeg.sh') }}" }
+    - name: Build FFmpeg (LGPL, shared, only what OnAir uses)
+      if: inputs.plat == 'macos' && steps.ffm.outputs.cache-hit != 'true'
+      shell: bash
+      run: tools/package/build_ffmpeg.sh "$HOME/ffmpeg"
+    # ---- Windows, cross-built on Linux ----
+    # Homebrew's mingw-w64 on Linux is the same formula and GCC as on macOS, where the dependency prefix was built, so the shipped libstdc++
+    # matches the prefix's DLLs (tools/package/check_win_dlls.sh). Linux runners have 4 cores against macOS's 3 and do not count against the
+    # free plan's 5 macOS jobs: the 4.9 Windows build took 106 min on one macOS runner.
+    - name: Get the Windows dependency prefix
+      if: inputs.plat == 'windows'
+      id: pfx
+      shell: bash
+      run: |
+        set -eu
+        ID=$(tools/package/win_prefix_id.sh)
+        if ! tools/release/retry.sh -n 3 gh release download ci-windows-prefix --repo "$GITHUB_REPOSITORY" -p "onair-win-prefix-$ID.tar.gz" -D "$RUNNER_TEMP/pfx" --clobber; then
+          echo "::error::no onair-win-prefix-$ID.tar.gz on the draft release ci-windows-prefix: run the workflow Windows prefix (win-prefix.yml), or tools/release/upload_win_prefix.sh (docs/CI-FAST.md)"
+          echo "have=false" >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then exit 1; fi   # a release tag must not ship without the Windows files; a beta or manual run only warns
+          exit 0
+        fi
+        python3 tools/package/unpack_win_prefix.py "$RUNNER_TEMP/pfx/onair-win-prefix-$ID.tar.gz" "$HOME/onair-win-prefix"
+        echo "have=true" >> "$GITHUB_OUTPUT"
+    - name: Install the cross toolchain (Homebrew mingw-w64 on Linux)
+      if: inputs.plat == 'windows' && steps.pfx.outputs.have == 'true'
+      shell: bash
+      run: |
+        set -eu
+        tools/release/retry.sh sudo apt-get update
+        tools/release/retry.sh sudo apt-get install -y -o Acquire::Retries=5 --no-install-recommends ninja-build ccache nasm pkg-config zip
+        eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+        HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 tools/release/retry.sh brew install mingw-w64
+        echo "$(brew --prefix mingw-w64)/bin" >> "$GITHUB_PATH"   # only the cross tools: Homebrew's cmake or python stay off the PATH
+        "$(brew --prefix mingw-w64)/bin/x86_64-w64-mingw32-g++" --version | head -1
+        tools/release/retry.sh rustup target add x86_64-pc-windows-gnu

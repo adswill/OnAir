@@ -11053,6 +11053,106 @@ Spectrum detail: fine	频谱细节：精细
 Spectrum detail: finest	频谱细节：最精细
 How finely the narrowband spectrum and waterfall are resolved: fine has half the bin width of normal, finest a quarter, so CW and digital carriers stand out and close stations separate. Costs a little more CPU, and the lock restarts when you change it.	窄带频谱和瀑布图的分辨精细程度：精细的频点宽度是标准的一半，最精细为四分之一，因此 CW 和数字载波更突出，相近的电台也能分开。会多占一点 CPU，更改后锁定会重新开始。
 Put back	放回主窗口
+# Additions to app/i18n/zh.txt for the voice monitor tr()/trw() patch (voice_monitor_ui.cpp).
+# Format: English key<TAB>简体中文 - same as the catalog. Append lines whose keys are NOT already in zh.txt.
+nobody talking	没有正在通话
+talking: %s from %s	通话中：%s 来自 %s
+No call in the last %.0f s.	最近 %.0f 秒内没有呼叫。
+ready	就绪
+Install codec...	安装解码器…
+encrypted call: not decoded	加密呼叫：无解码
+allow list only	仅允许列表
+vol %.0f%%	音量 %.0f%%
+The volume of %s, on top of the program's volume	%s 的音量，叠加在程序总音量之上
+Record calls	录制呼叫
+Each call that is played is saved as a WAV file with a JSON file of its details in\n%s	播放的每个呼叫会保存为 WAV 文件，并在\n%s 附带一个 JSON 详情文件
+Voice monitor...	语音监听…
+Calls, history search, talkgroup filters, mute list, priority, squelch and the output device of %s	%s 的呼叫、历史搜索、通话组过滤、静音列表、优先级、静噪与输出设备
+from %s	来自 %s
+   slot %d	   时隙 %d
+Release hold	解除锁定
+Play only %s until you release it	只播放 %s，直到你解除
+Never play %s again (the Voice monitor's mute list)	不再播放 %s（加入语音监听的静音列表）
+Looking for a signal	正在搜索信号
+Nobody is talking	没有人正在通话
+No voice codec: calls are listed but not heard (see the ? button).	未装语音解码器：呼叫会列出但听不到声音（见「?」按钮）。
+Held: other talkgroups are not played.	已锁定：不播放其他通话组。
+Scanning: the first call heard is played.	扫描中：播放收到的第一个呼叫。
+Talkgroup / target	通话组/目标
+Access	接入
+Err %	误码 %
+Mute: never played. Solo: only the solo talkgroups are played. Priority: a call of it takes the sound from the others. The lists are the ones in Filters.	静音：永不播放。独听：只播放独听的通话组。优先：它的呼叫会抢占其他呼叫的声音。列表与「过滤器」页一致。
+No talkgroup heard yet.	尚未收到通话组。
+Solo	独听
+search: talkgroup, ID, callsign, label, state	搜索：通话组、ID、呼号、标签、状态
+Clear history	清除历史
+%zu calls	%zu 个呼叫
+playing	播放中
+played	已播放
+%zu radios heard this session. Click a name to hold or mute it.	本次会话共收到 %zu 个电台。点击名称可锁定或静音。
+Radio / callsign	电台/呼号
+Last talkgroup	最近通话组
+Mute this radio	静音此电台
+Hold on its last talkgroup	锁定在它最近的通话组
+Copy ID	复制 ID
+1 min	1 分钟
+5 min	5 分钟
+15 min	15 分钟
+all session	整个会话
+last hour	最近 1 小时
+last 6 hours	最近 6 小时
+last 24 hours	最近 24 小时
+A conversation ends after this much quiet on its talkgroup.	通话组静默超过此时长，会话即结束。
+Played only	只看已播放
+With recording	含录音
+Hide encrypted	隐藏加密
+any length	任意长度
+over %.0f s	超过 %.0f 秒
+any signal	任意信号
+errors < %.0f %%	误码 < %.0f %%
+all slots	全部时隙
+slot 1	时隙 1
+slot 2	时隙 2
+%zu conversations	%zu 个会话
+could not write 	无法写入 
+Open exports folder	打开导出文件夹
+Conversation	会话
+Talk s	通话秒
+Talkers	通话人
+%zu encrypted	%zu 条加密
+emergency	紧急
+Opens the recording in your sound player:\n%s	在系统声音播放器中打开录音：\n%s
+Numbers (talkgroups or radio IDs), ranges like 3100-3199, callsigns, or prefixes like LY*.\nSeparate them with commas or new lines. A call matches when its target or its source does.	号码（通话组或电台 ID）、范围（如 3100-3199）、呼号或前缀（如 LY*）。\n用逗号或换行分隔。呼叫的目标或来源匹配即算命中。
+Play only the allow list	只播放允许列表
+Off: every call is played (scan). On: only the calls on the allow list.	关：播放所有呼叫（扫描）。开：只播放允许列表中的呼叫。
+Hold on	锁定于
+nothing (scan)	空（扫描）
+Only this talkgroup (or callsign) is played. Empty: scan every talkgroup.	只播放此通话组（或呼号）。留空：扫描所有通话组。
+Hang time	停留时间
+How long the sound stays with a call after its last frame, so the answer in a conversation is heard\nbefore another talkgroup takes over.	一个呼叫最后一帧之后声音仍保留的时长，让对话中的应答能在\n其他通话组抢占之前被听到。
+Release after	自动释放
+The hold lets go by itself after this long without a call on the held talkgroup, so you do not miss the rest of the\nband after forgetting a hold. Never: held until you release it.	锁定的通话组静默此时长后自动解除，避免忘记解除而错过\n频段其他内容。从不：一直锁定，直到你手动解除。
+Allow list	允许列表
+Mute list (never played)	静音列表（永不播放）
+Priority (takes the sound from any other call)	优先（抢占任何其他呼叫的声音）
+No usable lines found (expected: ID,name per line, or a RadioID.net user.csv).	未找到可用行（预期每行：ID,名称，或 RadioID.net 的 user.csv）。
+That list is too big (%zu names); trim it to the radios you hear.	列表太大（%zu 个名称）；请精简到实际收听的电台。
+Imported %zu names from %s.	已导入 %zu 个名称，来自 %s。
+Add names from a file: a RadioID.net user.csv (radio IDs with callsign and name), a BrandMeister or TGIF talkgroup\nlist, or any file with an ID and a name per line. Names with the same ID are replaced.	从文件添加名称：RadioID.net 的 user.csv（电台 ID 与呼号、姓名）、BrandMeister 或 TGIF 通话组\n列表，或任何每行「ID,名称」的文件。相同 ID 的名称会被替换。
+Names (one per line: 91=Worldwide, RID 3120123=LY1ABC Jonas)	名称（每行一条：91=Worldwide，RID 3120123=LY1ABC Jonas）
+A name for a talkgroup, radio ID or callsign, shown in the card and the lists and searched in the history.	通话组、电台 ID 或呼号的名称，显示在卡片和列表中，并可在历史中搜索。
+above %.1f %% errors	误码超过 %.1f %%
+Frames with more bit errors than this are not played: a call that breaks up stays quiet instead of warbling.	误码多于此值的帧不播放：破碎的呼叫保持安静，而不是发出怪声。
+system default	系统默认
+Where the voice of %s goes: another sound card lets two modes play side by side.	%s 的声音从哪里输出：另一块声卡可让两个模式同时发声。
+Record every played call	录制每个已播放的呼叫
+One WAV file per call (16 bit, the codec's rate), in a folder per day, named by time, talkgroup and source, with a JSON file of the details (talkgroup, source, slot, colour code / NAC / RAN, alias, start and end in UTC, error rate). Encrypted calls are never decoded, so never recorded.	每个呼叫一个 WAV 文件（16 位、解码器采样率），按天分文件夹，以时间、通话组和来源命名，并附 JSON 详情文件（通话组、来源、时隙、色码/NAC/RAN、别名、UTC 起止时间、误码率）。加密呼叫永不解码，因此也永不录音。
+The voice monitor of %s	%s 的语音监听
+Bit errors: %.2f %%. Speech gets rough above 3 %% and breaks up above 8 %%.	误码率：%.2f %%。超过 3 %% 声音开始粗糙，超过 8 %% 就会破碎。
+Bit errors: not measured yet	误码率：尚未测量
+Release hold##sil	解除锁定##sil
+Use default output##sil	使用默认输出##sil
+Set volume to 100 %##sil	把音量设为 100 %##sil
 
 # X40 interference-hunting and measurement tools
 Noise locator: impulse rate, repetition, level	噪声定位：脉冲频率、重复特征与电平
