@@ -18,6 +18,7 @@ How to read the "How" column: **vendored** means the source is in this repositor
 | fldigi RSID (protocol reference) | Dave Freese W1HKJ and contributors | GPL-3.0 | core/src/hfdig/hfdig_rsid.cpp (RSID code and mode numbers: protocol reference, not copied code) | reimplemented | Keep this credit; GPL-3 compatible. |
 | RS demodulators (protocol reference) | zilog80 (github.com/rs1729) | GPL-3.0 | core/src/sonde/sonde_extra.cpp (iMet, iMet-54, MRZ, iMS-100 layouts: protocol reference, not copied code; MRZ T/RH words at pos_T16/pos_H16 per mp3h1mod.c get_ptu()); core/src/sonde/sonde_gth.cpp (GTH / HT03G and CF-06AH frame layouts from cf06ht03mod.c, radiosonde_auto_rx demod/mod: protocol reference, not copied code) | reimplemented from the published decoders | Keep this credit; GPL-3 compatible. |
 | Dear ImGui | Omar Cornut and contributors | MIT | app/ and third_party/imgui (user interface) | vendored, compiled in | Keep the copyright notice and licence text (third_party/imgui/LICENSE.txt, reproduced in THIRD_PARTY.md). GPL-3 compatible. |
+| Emscripten websocket_to_posix_proxy (WebSocket-to-socket bridge for the browser build) | Emscripten authors | MIT or NCSA | tools/onair-helper/src (OnAir helper program) | vendored, changed (localhost-only bind, Origin check, MinGW build), compiled as a separate program | Keep the copyright and licence text (tools/onair-helper/LICENSE.emscripten). GPL-3 compatible. |
 | stb_truetype, stb_rect_pack, stb_textedit | Sean Barrett and contributors | MIT or public domain | third_party/imgui/imstb_*.h (fonts and text input) | vendored, compiled in | Notice kept in the file headers. GPL-3 compatible. |
 | Inter (fonts) | The Inter Project Authors (Rasmus Andersson) | SIL OFL 1.1 | third_party/fonts, app/ui/typography.cpp (interface text; Regular, Medium and SemiBold, subset); Android app: android/app/src/main/res/font (Clean and Compact looks) | bundled, embedded (compressed) in the program | OFL text must accompany the fonts: LICENSES/OFL-1.1.txt and third_party/fonts/README.md (copyright line kept). No Reserved Font Name. GPL-3 compatible for bundling. |
 | JetBrains Mono (fonts) | The JetBrains Mono Project Authors | SIL OFL 1.1 | third_party/fonts, app/ui/typography.cpp (numbers and the frequency readout; Regular and Bold, subset); Android app: android/app/src/main/res/font (all text in the default look) | bundled, embedded (compressed) in the program | OFL text must accompany the fonts: LICENSES/OFL-1.1.txt and third_party/fonts/README.md (copyright line kept). No Reserved Font Name. GPL-3 compatible for bundling. |
@@ -355,6 +356,10 @@ Copyright (c) 2002-2006 Marcus Geelnard, (c) 2006-2019 Camilla Loewy. The zlib l
 ### MapLibre GL JS (BSD-3-Clause)
 
 Loaded in the visitor's browser from unpkg; not part of this repository.
+
+### Emscripten websocket_to_posix_proxy (MIT or NCSA)
+
+tools/onair-helper/src is from emscripten-core/emscripten (tools/websocket_to_posix_proxy), changed for OnAir. Licence text: tools/onair-helper/LICENSE.emscripten. sha1.cpp and sha1.h are Steve Reid's public-domain SHA-1.
 
 ### OpenStreetMap
 

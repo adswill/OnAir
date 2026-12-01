@@ -569,3 +569,16 @@ path = [
 precedence = "closest"
 SPDX-FileCopyrightText = "Copyright (c) 2018-2023 Tomasz Lemiech (libacars); asn1c runtime Copyright (c) 2003-2017 Lev Walkin; see the header of each file"
 SPDX-License-Identifier = "MIT AND BSD-2-Clause"
+
+# Emscripten's websocket_to_posix_proxy, vendored and changed for the OnAir helper (tools/onair-helper, see THIRD_PARTY.md).
+[[annotations]]
+path = ["tools/onair-helper/src/*", "tools/onair-helper/LICENSE.emscripten"]
+precedence = "closest"
+SPDX-FileCopyrightText = "Copyright (c) 2010-2014 Emscripten authors"
+SPDX-License-Identifier = "MIT OR NCSA"
+
+[[annotations]]
+path = "tools/onair-helper/src/sha1.*"
+precedence = "closest"
+SPDX-FileCopyrightText = "Steve Reid (public domain)"
+SPDX-License-Identifier = "Unlicense"

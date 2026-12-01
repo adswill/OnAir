@@ -1,0 +1,67 @@
+name: onair-helper
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat50-web-helper]
+
+permissions:
+  contents: read
+
+jobs:
+  build-unix:
+    name: build (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, name: linux, artifact: onair-helper-linux }
+          - { os: macos-latest, name: macos, artifact: onair-helper-macos }
+    steps:
+      - uses: actions/checkout@v7
+      - name: Configure and build
+        run: |
+          cmake -S tools/onair-helper -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --config Release
+      - name: Smoke test (Origin check)
+        run: |
+          ./build/onair-helper 18765 > helper.log 2>&1 &
+          pid=$!
+          sleep 1
+          key='Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ=='
+          bad=$(curl -s -o /dev/null -w '%{http_code}' -m 3 -H 'Origin: https://evil.example' -H 'Connection: Upgrade' -H 'Upgrade: websocket' -H 'Sec-WebSocket-Version: 13' -H "$key" http://127.0.0.1:18765/ || true)
+          good=$(curl -s -o /dev/null -w '%{http_code}' -m 3 -H 'Origin: https://test.on-air.dev' -H 'Connection: Upgrade' -H 'Upgrade: websocket' -H 'Sec-WebSocket-Version: 13' -H "$key" http://127.0.0.1:18765/ || true)
+          kill "$pid" || true
+          echo "evil origin -> $bad (want 403); allowed origin -> $good (want 101)"
+          test "$bad" = "403"
+          test "$good" = "101"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.artifact }}
+          path: build/onair-helper
+          if-no-files-found: error
+
+  build-windows:
+    name: build (windows)
+    runs-on: windows-2022
+    timeout-minutes: 30
+    defaults: { run: { shell: 'msys2 {0}' } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja
+      - name: Configure and build
+        run: |
+          cmake -S tools/onair-helper -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: onair-helper-windows
+          path: build/onair-helper.exe
+          if-no-files-found: error
