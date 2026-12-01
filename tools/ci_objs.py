@@ -39,9 +39,12 @@ def main():
         if cmds.returncode != 0:
             sys.exit("ci_objs: ninja -t commands failed: " + cmds.stderr.strip()[:400])
         out.append(cmds.stdout)
-    objs, cmdline = {}, {}
+    objs, cmdline, pch = {}, {}, []
     for line in "".join(out).splitlines():
         if " -c " not in line:
+            continue
+        if re.search(r"\s-o\s+\S*cmake_pch[^\s]*\.(?:gch|pch)(?:\s|$)", line):
+            pch.append(line)   # a precompiled header (DECT2_PCH): every part builds it before the objects that use it
             continue
         m = re.search(r"\s-o\s+(\S+\.(?:o|obj))(?:\s|$)", line)
         s = re.search(r"\s-c\s+(\S+)", line)
@@ -71,6 +74,14 @@ def main():
     # (the shards then compiled everything again: 9-10 min builds in run 46018401928)
     bd = os.path.abspath(a.build_dir)
     jobs = [o for o in mine if o in cmdline]
+    def pre(line):
+        m = re.search(r"\s-o\s+(\S+)", line)
+        if m: os.makedirs(os.path.dirname(os.path.join(bd, m.group(1))), exist_ok=True)
+        return subprocess.run(line, shell=True, cwd=bd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
+    if pch:
+        with ThreadPoolExecutor(max_workers=a.j) as ex:
+            ok = list(ex.map(pre, sorted(set(pch))))
+        sys.stderr.write("ci_objs: %d precompiled headers built first (%d failed)\n" % (len(ok), len(ok) - sum(ok)))
     def one(o):
         os.makedirs(os.path.dirname(os.path.join(bd, o)), exist_ok=True)
         return subprocess.run(cmdline[o], shell=True, cwd=bd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
