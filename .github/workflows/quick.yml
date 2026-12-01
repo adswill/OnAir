@@ -174,10 +174,10 @@ jobs:
           ALL=$(ninja -C build-cmp -t targets all | cut -d: -f1)
           SEL=""; for t in $T; do echo "$ALL" | grep -qx "$t" && SEL="$SEL $t"; done
           [ -n "$SEL" ] && cmake --build build-cmp -j 4 --target $SEL
-      - name: Save ccache (a successful build only; a cancelled or failed run saves nothing)
+      - name: Save ccache (also after compile errors when this run started from a cache, so the next round recompiles only what changed)
         uses: actions/cache/save@v6
-        # one entry per run: the save of a build that succeeded is what the next run of this branch (and of its workers) restores
-        if: success()
+        # one entry per run: a superset of what it restored, so saving after a failed compile never replaces a bigger cache
+        if: always() && (steps.cc.outputs.cache-matched-key != '' || success())
         with: { path: .ccache, key: "ccache-${{ inputs.os }}-quick-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}" }
       - name: Test
         if: inputs.tests != ''
@@ -276,9 +276,9 @@ jobs:
         if: always()
         run: |
           { echo "### ccache ($RUNNER_OS, ${{ inputs.os }})"; echo '```'; ccache -s; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Save ccache (a successful build only; a cancelled or failed run saves nothing)
+      - name: Save ccache (also after compile errors when this run started from a cache, so the next round recompiles only what changed)
         uses: actions/cache/save@v6
-        if: success()
+        if: always() && (steps.cc.outputs.cache-matched-key != '' || success())
         with: { path: .ccache, key: "ccache-windows-quick-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}" }
       - name: Create /tmp for the native tests
         run: mkdir -p /d/tmp /c/tmp
