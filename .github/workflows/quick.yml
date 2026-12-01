@@ -296,4 +296,4 @@ jobs:
           for kv in $(echo "$TEST_ENV" | tr ';' ' '); do export "$kv"; echo "env: $kv"; done
           R=$(echo $TESTS | tr ' ' '\n' | sed 's/.*/^&$/' | paste -sd'|' -)
           V=""; [ "$VERBOSE" = true ] && V="-V"
-          ctest --test-dir build -j 2 -R "$R" --output-on-failure --timeout "$TEST_TIMEOUT" $V
+          ctest --test-dir build -j 4 -R "$R" --output-on-failure --timeout "$TEST_TIMEOUT" $V   # 4 cores, as ci.yml's Windows shards
