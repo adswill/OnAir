@@ -90,16 +90,19 @@ int main() {
         {"wind 128 raw", {0x80, 5, 128, 0, 0}, "Wind direction", 128 * 360.0 / 255.0, 0.5},
     };
     for (const auto& c : cases) {
-        const IsmReading* r = davis(ismDecode(frame(c.b)));
+        const auto rs = ismDecode(frame(c.b));   // kept alive: davis() points into it
+        const IsmReading* r = davis(rs);
         CHECK(r != nullptr && field(r, c.field, c.v, c.tol), "%s: %s", c.what, r ? "wrong value" : "not decoded");
     }
     {
-        const IsmReading* r = davis(ismDecode(frame({0x8F, 1, 1, 0x10, 0x00})));   // id 8, battery flag set
+        const auto rs = ismDecode(frame({0x8F, 1, 1, 0x10, 0x00}));   // id 8, battery flag set
+        const IsmReading* r = davis(rs);
         CHECK(r && r->id == "8" && r->battery == 0, "low battery id 8");
     }
     // transmitter ids 1 .. 8
     for (int id = 0; id < 8; id++) {
-        const IsmReading* r = davis(ismDecode(frame({(uint8_t)(0x80 | id), 1, 1, 0x10, 0x00})));
+        const auto rs = ismDecode(frame({(uint8_t)(0x80 | id), 1, 1, 0x10, 0x00}));
+        const IsmReading* r = davis(rs);
         CHECK(r && r->id == std::to_string(id + 1), "transmitter id %d", id + 1);
     }
     {   // the generator's frame
