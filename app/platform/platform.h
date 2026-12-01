@@ -29,6 +29,17 @@ std::string openFileDialog();
 std::string saveFileDialog(const char* defaultName);
 std::string openFolderDialog();   // an existing folder; empty when cancelled or no dialog is available (type the path then)
 
+#ifdef __EMSCRIPTEN__
+// Browser build only. The dialogs cannot block there: openFileDialog() returns "" at once and opens the browser's file chooser; the picked file
+// is made available at /input/<name> and reaches the app through the same path as a dropped file (vgQueueDrop, then wbQueueDrop).
+// saveFileDialog() returns "/export/<name>" at once: the app writes that MEMFS file, then calls offerDownload() once it is closed.
+// openFolderDialog() returns "" (no folder chooser in the browser).
+void offerDownload(const std::string& memfsPath);   // the browser saves the file as a download, then removes it from the browser's memory
+bool openUrlInBrowser(const std::string& url);      // window.open; http and https only. False when refused or blocked by the browser
+bool revealInFolder(const std::string& path);       // no folder to show in the browser: does nothing, returns false
+bool openFolder(const std::string& path);           // the same: does nothing, returns false
+#endif
+
 // Saved settings. Keys are short names; values are stored per platform (NSUserDefaults on macOS, a text file elsewhere).
 struct Channel { double freqMhz = 0, bwMhz = 8; std::string name, mode; float snrDb = 0; int nServices = 0; bool favourite = false; };
 

@@ -36,6 +36,8 @@
 #include <sys/wait.h>
 #endif
 
+#if !defined(__EMSCRIPTEN__)   // the browser build has its own file in platform_web.cpp
+
 namespace plat {
 
 #ifdef _WIN32
@@ -757,3 +759,5 @@ bool debuggerAttached() {
 }
 
 }
+
+#endif  // !defined(__EMSCRIPTEN__)

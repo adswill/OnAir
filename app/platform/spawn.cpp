@@ -145,6 +145,15 @@ bool notify(const std::string& title, const std::string& body) {
     std::string err;
     return spawnProgram("powershell.exe", {"-NoProfile", "-NonInteractive", "-Command", script}, err);
 }
+#elif defined(__EMSCRIPTEN__)
+// The browser build starts no program and has no child processes: every call says so and does nothing (platform_web.cpp has the rest).
+bool spawnProgram(const std::string&, const std::vector<std::string>&, std::string& err) { err = "the browser cannot start programs"; return false; }
+long spawnChild(const std::string&, const std::vector<std::string>&, const std::string&, std::string& err) { err = "the browser cannot start programs"; return 0; }
+bool childAlive(long) { return false; }
+void stopChild(long) {}
+void killChild(long) {}
+std::string childName(long) { return {}; }
+bool notify(const std::string&, const std::string&) { return false; }
 #else
 bool spawnProgram(const std::string& program, const std::vector<std::string>& args, std::string& err) {
     std::vector<char*> argv;

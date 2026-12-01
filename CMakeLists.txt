@@ -945,6 +945,7 @@ if(DECT2_BUILD_APP)
   else()
     list(APPEND APP_SOURCES app/platform/platform_posix.cpp)
   endif()
+  list(APPEND APP_SOURCES app/platform/platform_web.cpp)   # the browser build's platform services (Emscripten only; empty elsewhere)
   # the voice key window and the OS keychain behind it (app/keys, app/platform/keychain_*): one keychain file per system, compiled only there
   list(APPEND APP_SOURCES app/keys/keys_ui.cpp app/keys/keys_logic.cpp)
   list(APPEND APP_SOURCES app/midi/midi_app.cpp app/midi/midi_in.cpp)   # MIDI knobs for the radio gain (#543); raw ALSA on Linux, WinMM, CoreMIDI
