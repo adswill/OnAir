@@ -22,8 +22,9 @@
 bool vgQueueDrop(int n, const char** paths);
 void wbQueueDrop(const char* path);
 
-// The browser's file chooser. The chosen file goes to /input: an in-memory copy up to 512 MB, a WORKERFS mount of the File above that (WORKERFS
-// reads work only on worker threads). Then the app is told the path through onair_web_file_ready.
+// The browser's file chooser. The chosen file is copied into MEMFS at /input/<name>, whatever its size: with pthreads the legacy JS filesystem
+// lives on the main thread, and WORKERFS cannot be used from there. Then the app is told the path through onair_web_file_ready.
+// TODO(web): read very large recordings in chunks (a copy of several GB does not fit the browser's memory); until then a huge pick may fail.
 EM_JS(void, onair_web_choose_file, (), {
     const input = document.createElement('input');
     input.type = 'file';
@@ -33,12 +34,10 @@ EM_JS(void, onair_web_choose_file, (), {
         input.remove();
         if (!f) return;
         try {
-            try { FS.unmount('/input'); } catch (e) { /* not a mount: nothing to undo */ }
             if (!FS.analyzePath('/input').exists) FS.mkdir('/input');
             for (const n of FS.readdir('/input')) if (n !== '.' && n !== '..') FS.unlink('/input/' + n);
             const path = '/input/' + f.name;
-            if (f.size <= 512 * 1024 * 1024) FS.writeFile(path, new Uint8Array(await f.arrayBuffer()));
-            else FS.mount(WORKERFS, { files: [f] }, '/input');
+            FS.writeFile(path, new Uint8Array(await f.arrayBuffer()));
             Module.ccall('onair_web_file_ready', null, ['string'], [path]);
         } catch (e) {
             console.error('OnAir: the chosen file could not be made available', e);
