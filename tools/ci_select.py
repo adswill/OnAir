@@ -165,6 +165,9 @@ def main():
     ap.add_argument("--plat", default="linux", help="column of --times: linux, macos or windows")
     ap.add_argument("--only", default="", help="these ctest names (space separated) and no others: their real build targets (quick.yml "
                     "tests=..., the rerun command of tools/ci_failed.py)")
+    ap.add_argument("--max-seconds", type=float, default=20.0,
+                    help="scopes wide and area (the everyday checks): a test measured longer than this in --times runs only in the full "
+                         "scope (nightly, before a release) or when named with --only; 0 = no limit (docs/CI-FAST.md, 5.0)")
     ap.add_argument("--no-slow", dest="slow", action="store_false",
                     help="scope full without the slow tier (macOS and Windows: the slow tier runs on Linux, docs/CI-FAST.md (4.7))")
     a = ap.parse_args()
@@ -251,13 +254,16 @@ def main():
     # tests changed directly are already covered by their area
     # snr, measure: on-demand measurements (quick.yml, ctest -L), never a CI tier
     def is_measure(n): return "snr" in tests[n] or "measure" in tests[n] or "soak" in tests[n]
-    def is_slow(n): return "slow" in tests[n] or "perf" in tests[n] or is_measure(n)
+    times = load_times(a.times, a.plat)
+    # 5.0: the everyday checks stay short: a test that takes more than --max-seconds on the CI runner moves to the full tier by itself
+    def is_long(n): return a.max_seconds > 0 and times.get(n, 0) > a.max_seconds
+    def is_slow(n): return "slow" in tests[n] or "perf" in tests[n] or is_measure(n) or is_long(n)
     if a.only:
         want = set(a.only.split())
         missing = sorted(want - set(tests))
         if missing: print("ci_select: no such test: " + " ".join(missing), file=sys.stderr)
         scope, sel = "only", {n for n in tests if n in want}
-    elif scope == "full": sel = {n for n in tests if not is_measure(n) and (a.slow or not is_slow(n))}
+    elif scope == "full": sel = {n for n in tests if not is_measure(n) and (a.slow or not is_slow(n) or is_long(n))}
     elif scope == "wide": sel = {n for n in tests if not is_slow(n)}
     elif scope == "area":
         sel = {n for n in tests if (test_area.get(n, set()) & areas or n in direct) and not is_slow(n)} | {n for n in SMOKE if n in tests}
@@ -272,7 +278,9 @@ def main():
         sel = {n for n in tests if n in test_tgt and has_long(n)}
     else: sel = {n for n in SMOKE if n in tests}
     k, n_sh = (int(x) for x in a.shard.split("/"))
-    times = load_times(a.times, a.plat)
+    if scope in ("wide", "area"):
+        moved = sorted(n for n in tests if is_long(n) and (test_area.get(n, set()) & areas or n in direct or scope == "wide"))
+        if moved: why.append(f"{len(moved)} tests over {a.max_seconds:.0f} s left to the full tier: " + " ".join(moved[:20]) + (" ..." if len(moved) > 20 else ""))
     # a RUN_SERIAL test has the runner to itself while it runs: for the shard balance it costs its time on every ctest slot
     # a test with PROCESSORS p holds p of the slots
     cost = lambda n: times.get(n, DEFAULT_COST) * (SERIAL_SLOTS if n in serial else min(SERIAL_SLOTS, procs.get(n, 1)))
