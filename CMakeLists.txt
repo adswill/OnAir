@@ -3206,6 +3206,9 @@ if(DECT2_BUILD_TESTS)
   add_executable(test_mode_switch_flow tests/engine/test_mode_switch_flow.cpp)   # ADS-B -> DMR -> FM -> DMR on the test signal: samples flow after every switch
   target_link_libraries(test_mode_switch_flow PRIVATE dect2core)
   add_test(NAME mode_switch_flow COMMAND test_mode_switch_flow)
+  add_executable(test_engine_mode_switch_stall tests/engine/test_engine_mode_switch_stall.cpp)   # 200 mode switches keep frames flowing; dual receive survives a main switch
+  target_link_libraries(test_engine_mode_switch_stall PRIVATE dect2core)
+  add_test(NAME engine_mode_switch_stall COMMAND test_engine_mode_switch_stall)
   add_executable(test_scan_synth tests/engine/test_scan_synth.cpp)
   target_link_libraries(test_scan_synth PRIVATE dect2core)
   add_test(NAME scan_synth COMMAND test_scan_synth)
