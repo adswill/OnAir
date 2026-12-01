@@ -157,7 +157,7 @@ jobs:
           SEL=""; for t in $T $EXTRA; do echo "$ALL" | grep -qx "$t" && SEL="$SEL $t" || echo "note: no target $t (the test may live in a bundle; building by test name is skipped)"; done
           [ -n "$SEL" ] || { echo "nothing to build"; exit 1; }
           ccache -z
-          cmake --build build -j 4 --target $SEL
+          cmake --build build -j 4 --target $SEL -- -k 0   # every compile error in one round, not the first one only
       - name: ccache statistics (this build; also in the step summary)
         if: always()
         run: |
@@ -271,7 +271,7 @@ jobs:
           KEEP=""; for t in $SEL; do m=$(echo "$ALL" | grep -xE "${t%.exe}(\.exe)?" | head -n 1); if [ -n "$m" ]; then KEEP="$KEEP $m"; else echo "note: no target $t on Windows, skipped"; fi; done
           [ -n "$KEEP" ] || { echo "nothing to build"; exit 1; }
           ccache -z
-          cmake --build build -j 4 --target $KEEP
+          cmake --build build -j 4 --target $KEEP -- -k 0
       - name: ccache statistics (this build; also in the step summary)
         if: always()
         run: |

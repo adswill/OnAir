@@ -36,7 +36,7 @@ bool crcGood(const uint8_t* d, size_t n) {   // n includes the two CRC octets
 int sign12(int v) { return v >= 2048 ? v - 4096 : v; }
 int sext(int v, int bits) { const int m = 1 << (bits - 1); return (v ^ m) - m; }
 
-void format(std::string& s, const char* f, ...) {
+void appendf(std::string& s, const char* f, ...) {
     char b[300];
     va_list ap;
     va_start(ap, f); vsnprintf(b, sizeof b, f, ap); va_end(ap);
@@ -62,13 +62,13 @@ void parseAvpList(const uint8_t* d, size_t n, CarrierSig& s, std::string* line) 
             }
             if (s.sats.empty() || s.sats[0].id == sl.id) { if (s.sats.empty()) s.sats.push_back(sl); else if (t == 0xAD) s.sats[0] = sl; }
             else { bool f = false; for (auto& o : s.sats) if (o.id == sl.id) { o = sl; f = true; } if (!f) s.sats.push_back(sl); }
-            if (line) format(*line, " satellite %d at %.1f %s", sl.id, std::fabs(sl.lonDeg), sl.lonDeg >= 0 ? "E" : "W");
+            if (line) appendf(*line, " satellite %d at %.1f %s", sl.id, std::fabs(sl.lonDeg), sl.lonDeg >= 0 ? "E" : "W");
             break;
         }
         case 0x21: {                              // BeamInfo
             s.beamType = v[0] & 7;
             s.beamSpot = v[1];
-            if (line) format(*line, " beam %s %d", describeBeamType(s.beamType).c_str(), s.beamSpot);
+            if (line) appendf(*line, " beam %s %d", describeBeamType(s.beamType).c_str(), s.beamSpot);
             break;
         }
         case 0xF2: case 0xF3: {                   // PLMNInfo
@@ -80,7 +80,7 @@ void parseAvpList(const uint8_t* d, size_t n, CarrierSig& s, std::string* line) 
             bool f = false;
             for (auto& o : s.plmns) if (o.mcc == pl.mcc && o.mnc == pl.mnc) f = true;
             if (!f) s.plmns.push_back(pl);
-            if (line) format(*line, " network %03d-%02d", pl.mcc, pl.mnc);
+            if (line) appendf(*line, " network %03d-%02d", pl.mcc, pl.mnc);
             break;
         }
         case 0x1C: case 0x1D: case 0x1E: case 0x1F: {   // PrimaryBearer
@@ -103,7 +103,7 @@ void parseAvpList(const uint8_t* d, size_t n, CarrierSig& s, std::string* line) 
             s.utcMi = (v[2] & 7) << 3 | v[3] >> 5;
             s.utcS = (v[3] & 31) << 1 | v[4] >> 7;
             s.utcMs = (v[4] & 127) * 10;
-            if (line) format(*line, " GPS time %04d-%02d-%02d %02d:%02d:%02d", s.utcY, s.utcMo, s.utcD, s.utcH, s.utcMi, s.utcS);
+            if (line) appendf(*line, " GPS time %04d-%02d-%02d %02d:%02d:%02d", s.utcY, s.utcMo, s.utcD, s.utcH, s.utcMi, s.utcS);
             break;
         }
         case 0xAC: {                              // SatelliteStateVectors
@@ -135,7 +135,7 @@ void parseAvpList(const uint8_t* d, size_t n, CarrierSig& s, std::string* line) 
         }
         case 0xAA: if (line) *line += " access control"; break;
         case 0xF8: case 0xF9: case 0xFA: case 0xFB: case 0xFC: case 0xFD: case 0xFE: case 0xFF:
-            if (line) format(*line, " NAS info (%d octets)", len);
+            if (line) appendf(*line, " NAS info (%d octets)", len);
             break;
         default: break;
         }
@@ -170,8 +170,8 @@ void parseReturnSchedule(const uint8_t* d, size_t n, CarrierSig& s, std::string*
     if (ch != 0 && ch != 0xFFFF) s.returnMhz = mhz;
     if (rbt >= 0) s.returnBearer = rbt;
     if (line) {
-        format(*line, " return schedule %.4f MHz %d/%d slots reserved, %d connection%s", mhz, reserved, slots, ids, ids == 1 ? "" : "s");
-        if (spot >= 0 && spot != 255) format(*line, " spot %d", spot);
+        appendf(*line, " return schedule %.4f MHz %d/%d slots reserved, %d connection%s", mhz, reserved, slots, ids, ids == 1 ? "" : "s");
+        if (spot >= 0 && spot != 255) appendf(*line, " spot %d", spot);
     }
 }
 
@@ -248,15 +248,15 @@ int parseBlock(const uint8_t* d, size_t n, CarrierSig& s, std::vector<std::strin
                 s.bctId = v[3] & 15;
                 size_t al = 4;
                 if (sp) { if (slen >= 5) s.spotBeam = v[4]; al = 5; } else s.spotBeam = -1;
-                format(line, "bulletin rnc %d frame %d bearer %d", s.rnc, s.frameNo, s.fBearer);
-                if (s.spotBeam >= 0) format(line, " spot %d", s.spotBeam);
+                appendf(line, "bulletin rnc %d frame %d bearer %d", s.rnc, s.frameNo, s.fBearer);
+                if (s.spotBeam >= 0) appendf(line, " spot %d", s.spotBeam);
                 if (slen > int(al)) parseAvpList(v + al, slen - al, s, &line);
                 break; }
             case 2: parseReturnSchedule(v, slen, s, &line); break;
             case 7: parseAvpList(v, slen, s, &line); break;
-            case 8: if (slen >= 3) { s.spotMapVersion = v[0]; s.spotMapTotal = v[1]; format(line, " spot beam map v%d (%d spots)", v[0], v[1]); } break;
+            case 8: if (slen >= 3) { s.spotMapVersion = v[0]; s.spotMapTotal = v[1]; appendf(line, " spot beam map v%d (%d spots)", v[0], v[1]); } break;
             case 9: s.bearerTableEntries += slen; line += " bearer tables"; break;
-            case 10: if (slen >= 2) { s.gpsEphPrn = v[0] & 31; format(line, " GPS ephemeris"); } break;
+            case 10: if (slen >= 2) { s.gpsEphPrn = v[0] & 31; appendf(line, " GPS ephemeris"); } break;
             case 12: {
                 static const char* const p1[8] = { "primary bearers", "spot beam map", "GPS ephemeris", "PLMN", "satellite location", "state vectors", "UTC time", "timing interval" };
                 static const char* const p2[8] = { "retry", "delays", "randomising", "access control", "access burst", "GPS policy", "NAS info", "return bearer" };
