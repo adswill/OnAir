@@ -38,13 +38,18 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
+      - name: Look for the cached dependencies (a hit skips this job's setup)
+        id: dl
+        uses: actions/cache/restore@v6
+        with: { path: web-deps, key: "web-deps-v1-${{ hashFiles('tools/web/build_deps.sh') }}", lookup-only: true }
       - uses: ./.github/actions/web-setup
+        if: steps.dl.outputs.cache-hit != 'true'
         with: { emsdk: "${{ env.EMSDK_V }}" }
       - name: Browser dependencies (libusb, libhackrf, FFmpeg)
-        if: env.DEPS_HIT != 'true'
+        if: steps.dl.outputs.cache-hit != 'true' && env.DEPS_HIT != 'true'
         run: tools/web/build_deps.sh "$PREFIX"
       - name: Save the browser dependencies
-        if: env.DEPS_HIT != 'true'
+        if: steps.dl.outputs.cache-hit != 'true' && env.DEPS_HIT != 'true'
         uses: actions/cache/save@v6
         with: { path: web-deps, key: "web-deps-v1-${{ hashFiles('tools/web/build_deps.sh') }}" }
 
@@ -83,8 +88,43 @@ jobs:
       - uses: actions/upload-artifact@v7
         with: { name: "web-part-${{ matrix.part }}", path: part.tar, retention-days: 1, compression-level: 0 }
 
+  # the Rust archive (nightly -Zbuild-std, a few minutes cold) next to the parts instead of before the link; cached by the Rust sources
+  rust:
+    needs: deps
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - name: Nightly Rust version (part of the cache key, a new nightly rebuilds the archive)
+        run: |
+          rustup toolchain install nightly --profile minimal --component rust-src --target wasm32-unknown-emscripten > /dev/null
+          echo "RUSTV=$(rustc +nightly -V | tr -c 'a-zA-Z0-9.\n' '-')" >> "$GITHUB_ENV"
+      - name: Look for the cached Rust archive
+        id: rc
+        uses: actions/cache/restore@v6
+        with:
+          path: build-web/rust
+          key: web-rust-v2-${{ env.RUSTV }}-${{ hashFiles('rust/**', 'cmake/OnairRust.cmake') }}
+          lookup-only: true
+      - uses: ./.github/actions/web-setup
+        if: steps.rc.outputs.cache-hit != 'true'
+        with: { emsdk: "${{ env.EMSDK_V }}" }
+      - name: Build the Rust archive
+        if: steps.rc.outputs.cache-hit != 'true'
+        run: |
+          $CONFIGURE > /dev/null
+          start=$(date +%s)
+          cmake --build build-web --target onair_rs_cargo
+          echo "rust archive in $(( $(date +%s) - start )) s" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Save the Rust archive
+        if: steps.rc.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: build-web/rust
+          key: web-rust-v2-${{ env.RUSTV }}-${{ hashFiles('rust/**', 'cmake/OnairRust.cmake') }}
+
   build:
-    needs: [deps, part]
+    needs: [deps, part, rust]
     if: always() && needs.deps.result == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
@@ -108,13 +148,25 @@ jobs:
           mkdir -p .ccache
           n=0; for t in parts/*/part.tar; do [ -f "$t" ] && tar -xf "$t" -C .ccache && n=$((n+1)); done
           echo "merged $n of 8 parts"
+      - name: Nightly Rust version
+        run: echo "RUSTV=$(rustc +nightly -V | tr -c 'a-zA-Z0-9.\n' '-')" >> "$GITHUB_ENV"
+      - name: Restore the Rust archive
+        uses: actions/cache/restore@v6
+        with:
+          path: build-web/rust
+          key: web-rust-v2-${{ env.RUSTV }}-${{ hashFiles('rust/**', 'cmake/OnairRust.cmake') }}
       - name: Configure
-        run: $CONFIGURE
+        run: |
+          $CONFIGURE
+          # checkout and the toolchain install are newer than the restored archive: date it now, so cargo and ninja see it as up to date
+          [ -d build-web/rust ] && find build-web/rust -exec touch {} + || true
       - name: Build dect2 (cache hits, then the link)
         run: |
           set +e
           ccache -z
           start=$(date +%s)
+          cmake --build build-web --target onair_rs_cargo > build-rust.log 2>&1
+          echo "rust step $(( $(date +%s) - start )) s" | tee -a "$GITHUB_STEP_SUMMARY"
           cmake --build build-web --target dect2 -- -k 0 > build-web.log 2>&1
           rc=$?
           echo "build exit $rc after $(( $(date +%s) - start )) s" | tee -a "$GITHUB_STEP_SUMMARY"
