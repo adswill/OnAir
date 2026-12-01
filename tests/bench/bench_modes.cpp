@@ -186,6 +186,9 @@ void threadStats(int& count, double& busiest) {
 
 // ------------------------------------------------------------------ stage 1: generate the signal file
 
+// --fm-cpu (BENCH_TAIL_SECS, set by the parent): the last seconds of the file are silence (zero samples), so the IIR states decay toward denormals
+double tailSecs() { const char* t = getenv("BENCH_TAIL_SECS"); return t ? atof(t) : 0; }
+
 int genChild(const Entry& en, double rate, double secs, const std::string& path) {
     setenv("DECT2_NOPACE", "1", 1);
     TuneSettings t;
@@ -198,6 +201,7 @@ int genChild(const Entry& en, double rate, double secs, const std::string& path)
     if (!src || !src->start(t, ring, err)) { fprintf(stderr, "synthetic source: %s\n", err.c_str()); return 3; }
     const double r = src->sampleRate();
     const uint64_t total = (uint64_t)(r * secs);
+    const uint64_t sigN = (uint64_t)(r * (secs - tailSecs()));
     FILE* f = fopen(path.c_str(), "wb");
     if (!f) return 4;
     std::vector<cf32> buf(1 << 16);
@@ -215,7 +219,7 @@ int genChild(const Entry& en, double rate, double secs, const std::string& path)
         }
         lastProgress = Clock::now();
         for (size_t i = 0; i < n; i++) {
-            cf32 s = buf[i];
+            cf32 s = done + i < sigN ? buf[i] : cf32(0, 0);
             if (dph != 0) { s *= cf32((float)cos(ph), (float)sin(ph)); ph += dph; if (ph < -M_PI) ph += 2 * M_PI; }
             out[2 * i] = (int8_t)std::lround(std::min(127.f, std::max(-128.f, s.real() * 128.f)));
             out[2 * i + 1] = (int8_t)std::lround(std::min(127.f, std::max(-128.f, s.imag() * 128.f)));
@@ -299,6 +303,17 @@ int runChild(const Entry& en, double rate, double secs, const std::string& path,
             break;
         }
     }
+    // --fm-cpu: the cost per signal second in the first 10% and the last 10% of the signal, and in the silence tail (process CPU, all threads)
+    double early = 0, late = 0, tail = 0;
+    const double tailS = tailSecs();
+    if (tailS > 0 && proc > 0) {
+        auto cpuAt = [&](double x) { for (auto& p : pts) if (p.proc >= x) return p.cpu; return cpuEnd; };
+        const double S = secs - tailS, w = 0.1 * S;
+        const double cS = cpuAt(S);
+        early = cpuAt(w) / w;
+        late = (cS - cpuAt(S - w)) / w;
+        if (proc - S > 0.5 * tailS) tail = (cpuEnd - cS) / (proc - S);
+    }
     RxTelemetry rx; uint64_t seq = 0;
     e.latestRx(rx, seq);
     size_t nlog = 0;
@@ -320,9 +335,11 @@ int runChild(const Entry& en, double rate, double secs, const std::string& path,
     const uint64_t lost = e.droppedSamples();
     e.stop();
     printf("{\"cost\":%.6f,\"cpu_total\":%.4f,\"startup_cpu\":%.4f,\"processed\":%.4f,\"rss_mb\":%.1f,\"threads\":%d,\"busiest_thread_frac\":%.3f,"
-           "\"log_lines\":%zu,\"blocks_ok\":%llu,\"result_bytes\":%llu,\"result_hash\":\"%016llx\",\"ts_n\":%llu,\"ts_cps\":\"%s\",\"dropped\":%llu,\"wall\":%.3f}\n",
+           "\"log_lines\":%zu,\"blocks_ok\":%llu,\"result_bytes\":%llu,\"result_hash\":\"%016llx\",\"ts_n\":%llu,\"ts_cps\":\"%s\",\"dropped\":%llu,"
+           "\"early_cost\":%.6f,\"late_cost\":%.6f,\"tail_cost\":%.6f,\"wall\":%.3f}\n",
            cost, cpuEnd, startup, proc, peakRssMb(), maxThr, cpuEnd > 0 ? busiest / std::max(cpuSeconds(), 1e-9) : 0.0, nlog,
-           (unsigned long long)rx.blocksOk, (unsigned long long)resBytes, (unsigned long long)resHash, (unsigned long long)tsN, tsCps.c_str(), (unsigned long long)lost, wall);
+           (unsigned long long)rx.blocksOk, (unsigned long long)resBytes, (unsigned long long)resHash, (unsigned long long)tsN, tsCps.c_str(), (unsigned long long)lost,
+           early, late, tail, wall);
     fflush(stdout);
     _exit(0);   // the engine's destructor adds nothing to the figures and some receivers are slow to tear down
 }
@@ -378,7 +395,7 @@ double jnum(const std::string& s, const char* key, double def = 0) {
 
 struct Row {
     std::string id, name, status;
-    double rate = 0, cost = 0, rtf = 0, startup = 0, rss = 0, busiest = 0, wallFactor = 0;
+    double rate = 0, cost = 0, rtf = 0, startup = 0, rss = 0, busiest = 0, wallFactor = 0, early = 0, late = 0, tail = 0;
     int threads = 0;
     unsigned long long items = 0, resBytes = 0, dropped = 0;
 };
@@ -466,7 +483,7 @@ int main(int argc, char** argv) {
     }
     double secs = 10, cpuLimit = 240, wallLimit = 1200;
     std::string modes, rates = "both", outPrefix, tmpDir;
-    bool list = false, spectrum = false, compareRx = false;
+    bool list = false, spectrum = false, compareRx = false, fmCpu = false;
     std::string stage, stId, stFile;
     double stRate = 0, stSecs = 0;
     for (int i = 1; i < argc; i++) {
@@ -482,8 +499,18 @@ int main(int argc, char** argv) {
         else if (a == "--out") outPrefix = next();
         else if (a == "--tmp") tmpDir = next();
         else if (a == "--spectrum") spectrum = true;
+        else if (a == "--fm-cpu") fmCpu = true;
         else if (a == "--gen" || a == "--run") { stage = a; stId = next(); stRate = atof(next().c_str()); stSecs = atof(next().c_str()); stFile = next(); }
         else { fprintf(stderr, "unknown option %s\n", a.c_str()); return 2; }
+    }
+    // --fm-cpu (CI fm_cpu, 4.9 CPU drift): FM at 2.4 Msps through the engine for ONAIR_FM_CPU_SECONDS signal seconds (default 180), then 20 s of silence
+    const double fmCpuTail = 20, fmCpuDriftMax = 1.5;
+    if (fmCpu) {
+        const char* s = getenv("ONAIR_FM_CPU_SECONDS");
+        secs = (s && atof(s) > 0 ? atof(s) : 180) + fmCpuTail;
+        if (modes.empty()) modes = "fm";
+        cpuLimit = 1500; wallLimit = 1500;
+        setenv("BENCH_TAIL_SECS", std::to_string(fmCpuTail).c_str(), 1);
     }
     const std::vector<Entry> all = allEntries();
     auto find = [&](const std::string& id) -> const Entry* { for (auto& e : all) if (e.id == id) return &e; return nullptr; };
@@ -550,6 +577,7 @@ int main(int argc, char** argv) {
                 r.items = (unsigned long long)jnum(j, "log_lines") + (unsigned long long)jnum(j, "blocks_ok");
                 r.resBytes = (unsigned long long)jnum(j, "result_bytes");
                 r.dropped = (unsigned long long)jnum(j, "dropped");
+                r.early = jnum(j, "early_cost"); r.late = jnum(j, "late_cost"); r.tail = jnum(j, "tail_cost");
                 r.wallFactor = jnum(j, "processed") > 0 ? jnum(j, "wall") / jnum(j, "processed") : 0;
                 r.status = jnum(j, "processed") < 0.9 * secs ? "stalled" : (r.items == 0 && r.resBytes == 0) ? "ok (nothing decoded)" : "ok";
             }
@@ -568,6 +596,21 @@ int main(int argc, char** argv) {
                r.wallFactor > 0 ? r.rate / 1e6 / r.wallFactor : 0.0, r.status.c_str());
     printf("cost = CPU seconds (all threads) per second of signal; RT factor = 1/cost: streams one core could carry; startup = one-off CPU seconds; busy%% = busiest thread's share of the CPU;\n"
            "max Msps = the rate this machine sustains for the mode (signal through the whole receive path per wall second, unpaced: rate x signal / wall)\n");
+    if (fmCpu) {
+        int bad = 0;
+        for (auto& r : rows) {
+            const bool ran = r.status.rfind("ok", 0) == 0;
+            const double lateRatio = r.early > 0 ? r.late / r.early : 0, tailRatio = r.early > 0 ? r.tail / r.early : 0;
+            printf("fm_cpu %s: cost per signal second, first 10%% %.4f | last 10%% %.4f | silence tail %.4f  (late/early %.2f, tail/early %.2f; signal %.0f s + tail %.0f s; startup %.2f CPU s; denormal check on the tail)\n",
+                   r.id.c_str(), r.early, r.late, r.tail, lateRatio, tailRatio, secs - fmCpuTail, fmCpuTail, r.startup);
+            if (!ran) { printf("FAIL: run did not finish (%s)\n", r.status.c_str()); bad++; }
+            else if (lateRatio > fmCpuDriftMax) { printf("FAIL: cost grows over the signal, late/early %.2f > %.1f\n", lateRatio, fmCpuDriftMax); bad++; }
+            else if (tailRatio > fmCpuDriftMax) { printf("FAIL: silence tail costs %.2fx the first 10%% (denormals?), > %.1f\n", tailRatio, fmCpuDriftMax); bad++; }
+            else printf("PASS: late/early %.2f and tail/early %.2f, both <= %.1f\n", lateRatio, tailRatio, fmCpuDriftMax);
+        }
+        if (rows.empty()) { printf("FAIL: no run\n"); bad++; }
+        return bad ? 1 : 0;
+    }
     if (!outPrefix.empty()) {
         if (FILE* f = fopen((outPrefix + ".json").c_str(), "w")) {
             fprintf(f, "{\"seconds\":%.3f,\"rows\":[\n", secs);
