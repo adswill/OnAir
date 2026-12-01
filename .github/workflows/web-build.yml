@@ -1,6 +1,11 @@
-# 5.0 web version, build step: the desktop app (dect2) compiled to WebAssembly with Emscripten, for the browser.
+# 5.0 web version: the desktop app (dect2) compiled to WebAssembly with Emscripten, for the browser.
 # Output: the artifact onair-web (dect2.html, dect2.js, dect2.wasm). Nothing is deployed.
-#   gh workflow run web-build.yml -R adswill/OnAir --ref feat50-web-build
+#   gh workflow run web-build.yml -R adswill/OnAir --ref feat50-web
+#
+# Fast by design (docs/CI-FAST.md, 5.0): 8 part jobs each compile 1/8 of the objects (tools/ci_objs.py) into the compiler cache, then one
+# link job builds dect2 from cache hits and links. ccache runs as the compiler launcher in front of em++ (a hit never starts the em++
+# Python script), keyed by the exact Emscripten version. The cache is saved whenever the run started from a cache or succeeded, so a
+# round that fails on compile errors still keeps everything it compiled: the next round recompiles only the files that changed.
 name: Web build
 on:
   push:
@@ -15,107 +20,123 @@ permissions:
 concurrency:
   group: web-build-${{ github.ref }}
   cancel-in-progress: true
+env:
+  PREFIX: ${{ github.workspace }}/web-deps
+  EMSDK_V: ${{ inputs.emsdk || 'latest' }}
+  CCACHE_DIR: ${{ github.workspace }}/.ccache
+  CCACHE_MAXSIZE: 3G
+  CCACHE_BASEDIR: ${{ github.workspace }}
+  CCACHE_COMPRESS: "true"
+  CCACHE_SLOPPINESS: "time_macros,pch_defines,include_file_mtime,include_file_ctime"
+  CONFIGURE: >-
+    emcmake cmake -S . -B build-web -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS_RELEASE=-O1 -DCMAKE_C_FLAGS_RELEASE=-O1
+    -DDECT2_BUILD_TESTS=OFF -DDECT2_BUILD_APP=ON -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
 jobs:
-  build:
+  # the dependencies once (cached by the script's hash), so the parts only restore them
+  deps:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
-    env:
-      PREFIX: ${{ github.workspace }}/web-deps
-      EMSDK_V: ${{ inputs.emsdk || 'latest' }}
-      EM_COMPILER_WRAPPER: ccache
-      CCACHE_DIR: ${{ github.workspace }}/.ccache
-      CCACHE_MAXSIZE: 3G
-      CCACHE_COMPILERCHECK: content
-      CCACHE_BASEDIR: ${{ github.workspace }}
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
-      - name: Build tools (Linux)
-        run: sudo apt-get install -y -q ninja-build pkg-config ccache || true
-      - name: Emscripten SDK cache
-        id: emsdk-cache
-        uses: actions/cache@v4
-        with:
-          path: ${{ github.workspace }}/emsdk-cache
-          key: emsdk-${{ env.EMSDK_V }}
-      - name: Emscripten SDK
-        run: |
-          EMSDK_DIR="$GITHUB_WORKSPACE/emsdk-cache"
-          if [ "${{ steps.emsdk-cache.outputs.cache-hit }}" != "true" ]; then
-            git clone --depth 1 https://github.com/emscripten-core/emsdk.git "$EMSDK_DIR"
-            cd "$EMSDK_DIR" && ./emsdk install "$EMSDK_V"
-          fi
-          cd "$EMSDK_DIR" && ./emsdk activate "$EMSDK_V"
-          echo "$EMSDK_DIR" >> "$GITHUB_PATH"
-          echo "$EMSDK_DIR/upstream/emscripten" >> "$GITHUB_PATH"
-          echo "$EMSDK_DIR/upstream/bin" >> "$GITHUB_PATH"
-      - name: Rust target for the browser
-        run: rustup target add wasm32-unknown-emscripten
-      - name: Cache the browser dependencies
-        id: deps-cache
-        uses: actions/cache@v4
-        with:
-          path: web-deps
-          key: web-deps-v1-${{ hashFiles('tools/web/build_deps.sh') }}
+      - uses: ./.github/actions/web-setup
+        with: { emsdk: "${{ env.EMSDK_V }}" }
       - name: Browser dependencies (libusb, libhackrf, FFmpeg)
-        if: steps.deps-cache.outputs.cache-hit != 'true'
+        if: env.DEPS_HIT != 'true'
         run: tools/web/build_deps.sh "$PREFIX"
-      - name: G1 dependency .pc files
-        run: |
-          ls "$PREFIX"/lib/pkgconfig/*.pc
-          echo "## Browser dependencies" >> "$GITHUB_STEP_SUMMARY"
-          ls "$PREFIX"/lib/pkgconfig/*.pc | xargs -n1 basename | sed 's/^/- /' >> "$GITHUB_STEP_SUMMARY"
-      - name: Compiler cache
-        uses: actions/cache@v4
+      - name: Save the browser dependencies
+        if: env.DEPS_HIT != 'true'
+        uses: actions/cache/save@v6
+        with: { path: web-deps, key: "web-deps-v1-${{ hashFiles('tools/web/build_deps.sh') }}" }
+
+  part:
+    needs: deps
+    name: compile ${{ matrix.part }}/8
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/web-setup
+        with: { emsdk: "${{ env.EMSDK_V }}" }
+      - name: Restore the compiler cache
+        id: cc
+        uses: actions/cache/restore@v6
         with:
-          path: ${{ github.workspace }}/.ccache
-          key: web-ccache-${{ github.ref_name }}-${{ github.sha }}
+          path: .ccache
+          key: web-ccache-${{ env.EMVER }}-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            web-ccache-${{ github.ref_name }}-
-            web-ccache-
-      - name: G2 configure (emcmake)
-        env:
-          PKG_CONFIG_LIBDIR: ${{ env.PREFIX }}/lib/pkgconfig
-          PKG_CONFIG_PATH: ""
-          CMAKE_PREFIX_PATH: ${{ env.PREFIX }}
+            web-ccache-${{ env.EMVER }}-${{ github.ref_name }}-
+            web-ccache-${{ env.EMVER }}-
+      - name: Configure and compile this part
         run: |
-          emcmake cmake -S . -B build-web -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS_RELEASE=-O1 -DCMAKE_C_FLAGS_RELEASE=-O1 -DDECT2_BUILD_TESTS=OFF -DDECT2_BUILD_APP=ON
-      - name: G3 build dect2 (compile, then link)
-        env:
-          PKG_CONFIG_LIBDIR: ${{ env.PREFIX }}/lib/pkgconfig
-          PKG_CONFIG_PATH: ""
+          $CONFIGURE > /dev/null
+          mkdir -p .ccache && touch .ccache-stamp && sleep 1
+          ccache -z
+          echo dect2 > targets.txt
+          python3 tools/ci_objs.py --build-dir build-web --targets targets.txt --part ${{ matrix.part }}/8 --run -j 4
+          { echo "### part ${{ matrix.part }}/8"; echo '```'; ccache -s; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          cd .ccache && find . -type f -newer ../.ccache-stamp > ../touched.txt && tar -cf ../part.tar -T ../touched.txt
+          echo "$(wc -l < ../touched.txt) cache files written or touched"
+      - uses: actions/upload-artifact@v7
+        with: { name: "web-part-${{ matrix.part }}", path: part.tar, retention-days: 1, compression-level: 0 }
+
+  build:
+    needs: [deps, part]
+    if: always() && needs.deps.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/web-setup
+        with: { emsdk: "${{ env.EMSDK_V }}" }
+      - name: Restore the compiler cache
+        id: cc
+        uses: actions/cache/restore@v6
+        with:
+          path: .ccache
+          key: web-ccache-${{ env.EMVER }}-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            web-ccache-${{ env.EMVER }}-${{ github.ref_name }}-
+            web-ccache-${{ env.EMVER }}-
+      - uses: actions/download-artifact@v8
+        with: { pattern: "web-part-*", path: parts }
+      - name: Merge the parts' cache files
+        run: |
+          mkdir -p .ccache
+          n=0; for t in parts/*/part.tar; do [ -f "$t" ] && tar -xf "$t" -C .ccache && n=$((n+1)); done
+          echo "merged $n of 8 parts"
+      - name: Configure
+        run: $CONFIGURE
+      - name: Build dect2 (cache hits, then the link)
         run: |
           set +e
+          ccache -z
+          start=$(date +%s)
           cmake --build build-web --target dect2 -- -k 0 > build-web.log 2>&1
           rc=$?
-          echo "## Undefined symbols (link)" >> "$GITHUB_STEP_SUMMARY"
-          grep -a -E "undefined (reference|symbol)" build-web.log | sed -E 's/.*(undefined (reference|symbol)[^`]*`?[^'"'"']*)/\1/' | sort | uniq -c | sort -rn | head -150 | cut -c1-240 >> "$GITHUB_STEP_SUMMARY" || true
-          grep -a -E "error:" build-web.log | head -40 | cut -c1-240 > compile-errors.txt
-          echo "build exit $rc, compile errors: $(wc -l < compile-errors.txt)"
+          echo "build exit $rc after $(( $(date +%s) - start )) s" | tee -a "$GITHUB_STEP_SUMMARY"
+          { echo "## Compiler cache"; echo '```'; ccache -s; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          grep -a -E "error:" build-web.log | sort -u | head -60 | cut -c1-240 > compile-errors.txt
+          { echo "## Errors ($(wc -l < compile-errors.txt))"; echo '```'; cat compile-errors.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo "## Undefined symbols (link)"; echo '```'; grep -a -E "undefined (reference|symbol)" build-web.log | sed -E 's/.*(undefined (reference|symbol).*)/\1/' | sort | uniq -c | sort -rn | head -150 | cut -c1-240; echo '```'; } >> "$GITHUB_STEP_SUMMARY" || true
           exit $rc
+      - name: Save the compiler cache (also after compile errors, so the next round recompiles only what changed)
+        if: always() && (steps.cc.outputs.cache-matched-key != '' || success())
+        uses: actions/cache/save@v6
+        with:
+          path: .ccache
+          key: web-ccache-${{ env.EMVER }}-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Size of the browser build
         if: success()
         run: |
           ls -l build-web/dect2.html build-web/dect2.js build-web/dect2.wasm
-          echo "## Browser build" >> "$GITHUB_STEP_SUMMARY"
-          echo "- dect2.wasm: $(stat -c%s build-web/dect2.wasm) bytes" >> "$GITHUB_STEP_SUMMARY"
-          gzip -c build-web/dect2.wasm | wc -c | sed 's/^/- dect2.wasm gzipped: /;s/$/ bytes/' >> "$GITHUB_STEP_SUMMARY"
-      - name: ccache stats
-        if: always()
-        run: |
-          { echo "## Compiler cache"; echo '```'; ccache -s 2>&1 || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+          echo "- dect2.wasm: $(stat -c%s build-web/dect2.wasm) bytes, gzipped $(gzip -c build-web/dect2.wasm | wc -c)" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
         if: success()
-        with:
-          name: onair-web
-          path: build-web/dect2.*
-          if-no-files-found: error
-          retention-days: 14
-      - uses: actions/upload-artifact@v4
+        with: { name: onair-web, path: "build-web/dect2.*", if-no-files-found: error, retention-days: 14 }
+      - uses: actions/upload-artifact@v7
         if: failure()
-        with:
-          name: web-build-log
-          path: |
-            build-web.log
-            compile-errors.txt
-          if-no-files-found: ignore
-          retention-days: 7
+        with: { name: web-build-log, path: "build-web.log\ncompile-errors.txt", if-no-files-found: ignore, retention-days: 7 }
