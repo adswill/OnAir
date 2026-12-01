@@ -112,8 +112,8 @@ static void toolbarSource(App& a, bool vertical, bool running) {
     ImGui::BeginDisabled(a.scanner.progress().running || running);
     if (iconFlat(Ic::Refresh, tr("Rescan for devices"))) refreshDevices(a), a.devIdx = std::min(a.devIdx, (int)a.devices.size() - 1);
 #ifdef __EMSCRIPTEN__
-    ImGui::SameLine();
-    webusb::button(a, tr("USB radio..."));   // the browser lists a USB radio only after the user picks it in its chooser
+    // the browser lists a USB radio only after the user picks it in its chooser; its own line (beside the rescan it was cut off)
+    webusb::button(a, tr("Add USB radio (HackRF, RTL-SDR...)"));
 #endif
     ImGui::EndDisabled();
     ImGui::EndDisabled();
