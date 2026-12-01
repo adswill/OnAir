@@ -13,7 +13,6 @@ namespace scan {
 
 void SpurDb::observe(const std::vector<SweepPeak>& peaks, double now) {
     for (auto& c : cand_) c.seen = false;
-    std::vector<char> spurSeen(spurs_.size(), 0);
     for (const auto& pk : peaks) {
         const bool narrow = pk.widthBins <= p_.maxBins;
         // a known spur: still steady keeps it, modulation removes it
@@ -26,7 +25,6 @@ void SpurDb::observe(const std::vector<SweepPeak>& peaks, double now) {
             } else {
                 spurs_[i].seenInSweeps++;
                 spurs_[i].lastSeen = now;
-                spurSeen[i] = 1;
             }
         }
         if (wasSpur) continue;
