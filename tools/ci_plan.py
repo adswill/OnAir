@@ -52,6 +52,7 @@ def main():
     ap.add_argument("--minutes", type=float, default=5.0, help="wall minutes of tests per shard to aim for")
     ap.add_argument("--slots", type=float, default=3.2, help="tests ctest -j4 keeps running on average (measured 2.96-3.4)")
     ap.add_argument("--work", default="ci-plan")
+    ap.add_argument("--fanout-min", type=int, default=150, help="source files a change must reach before the compile jobs start")
     ap.add_argument("--subset", default=os.environ.get("SUBSET", ""), help="macOS/Windows subset R/i (tools/ci_select.py --subset)")
     ap.add_argument("--platforms", default="all", help="all, or linux (an agent's wide check: the Linux shards only)")
     ap.add_argument("--github-output", default=os.environ.get("GITHUB_OUTPUT", ""))
@@ -70,6 +71,16 @@ def main():
                                 separators=(",", ":"))
         rows.append((plat, n_tests, est, n, est / n / a.slots / 60))
     fan = bool(scopes & {"wide", "full"})
+    # 5.0: the compile jobs (16 runners, 2-4 min of set-up each) only pay when the change makes many files compile again. A wide change
+    # that reaches few source files (through its headers, transitively) leaves them to the shards, which start from the warm cache.
+    if fan and "full" not in scopes and a.base:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import ci_compile_changed
+        changed, srcs, _ = ci_compile_changed.affected(a.build_dir, a.base, transitive=True)
+        if changed is not None and len(srcs) < a.fanout_min:
+            print("compile jobs skipped: the change reaches %d source files (fewer than %d), the shards compile them on the warm cache\n"
+                  % (len(srcs), a.fanout_min))
+            fan = False
     plats = [p for p in COMPILE_PARTS if a.platforms == "all" or p == a.platforms]
     for p in COMPILE_PARTS:   # one compile job per platform, so the Linux shards do not wait for the macOS parts
         outs["compile_" + p] = json.dumps({"include": [{"plat": p, "os": PLATS[p][1], "part": k, "of": COMPILE_PARTS[p]}

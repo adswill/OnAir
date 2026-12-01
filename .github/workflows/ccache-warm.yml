@@ -38,7 +38,30 @@ env:   # as ci.yml and quick.yml
   HOMEBREW_NO_INSTALL_CLEANUP: "1"
 
 jobs:
+  # 5.0: a push that makes few files compile again (< 150 source files, through its headers) skips the warm-up's 9 runners: the next
+  # check compiles those few files from the cache that is there. Pushes that reach many files, the nightly run and a manual run warm up.
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      go: ${{ steps.p.outputs.go }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
+      - id: p
+        env: { BEFORE: "${{ github.event.before }}", EV: "${{ github.event_name }}" }
+        run: |
+          if [ "$EV" != push ] || [ -z "$BEFORE" ] || [ "$BEFORE" = 0000000000000000000000000000000000000000 ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            echo "go=1" >> "$GITHUB_OUTPUT"; echo "warm-up: $EV"; exit 0
+          fi
+          mkdir -p plan-db
+          git ls-files '*.cpp' '*.c' '*.cc' '*.mm' | python3 -c "import json,sys,os; json.dump([{'directory':os.getcwd(),'file':l.strip()} for l in sys.stdin], open('plan-db/compile_commands.json','w'))"
+          N=$(python3 -c "import sys; sys.path.insert(0,'tools'); import ci_compile_changed as c; ch,s,_=c.affected('plan-db','$BEFORE',transitive=True); print(len(s))")
+          if [ "$N" -ge 150 ]; then echo "go=1" >> "$GITHUB_OUTPUT"; fi
+          echo "this push reaches $N source files: warm-up $([ "$N" -ge 150 ] && echo runs || echo skipped)" | tee -a "$GITHUB_STEP_SUMMARY"
+
   unix-part:
+    needs: plan
+    if: needs.plan.outputs.go == '1'
     name: warm ${{ matrix.plat }} ${{ matrix.part }}/${{ matrix.of }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
@@ -118,6 +141,8 @@ jobs:
         with: { name: "ccache-${{ matrix.plat }}", path: .ccache, retention-days: 7, compression-level: 0, include-hidden-files: true }
 
   windows-part:
+    needs: plan
+    if: needs.plan.outputs.go == '1'
     name: warm windows ${{ matrix.part }}/3
     runs-on: windows-2022
     timeout-minutes: 90

@@ -15,6 +15,44 @@ SRC = (".cpp", ".c", ".cc", ".mm")
 HDR = (".h", ".hpp", ".inc")
 
 
+def affected(build_dir, base, transitive=False):
+    """-> (changed paths, absolute source paths to compile, changed header names). transitive: also the sources that reach a changed header
+    through other headers (by file name), for the count tools/ci_plan.py uses to decide whether the compile jobs are worth starting."""
+    mb = subprocess.run(["git", "merge-base", "HEAD", base], capture_output=True, text=True).stdout.strip()
+    if not mb:
+        return None, set(), set()
+    changed = subprocess.run(["git", "diff", "--name-only", "--diff-filter=AMR", mb, "HEAD"], capture_output=True, text=True).stdout.split()
+    srcs = {os.path.abspath(f) for f in changed if f.endswith(SRC) and os.path.exists(f)}
+    hdrs = {os.path.basename(f) for f in changed if f.endswith(HDR)}
+    if not hdrs:
+        return changed, srcs, hdrs
+    inc = re.compile(r'^\s*#\s*include\s*[<"](?:[^">]*/)?([^">/]+)[">]', re.M)
+    def includes(f):
+        try:
+            return set(inc.findall(open(f, errors="replace").read()))
+        except OSError:
+            return set()
+    reach = set(hdrs)
+    if transitive:   # every header that includes a reached header is reached too (by file name: a little wide, never too narrow)
+        heads = {}
+        for root in ("core", "app", "tests", "sdk", "server"):
+            for dp, _, fs in os.walk(root):
+                for n in fs:
+                    if n.endswith(HDR):
+                        heads.setdefault(n, set()).update(includes(os.path.join(dp, n)))
+        grew = True
+        while grew:
+            grew = False
+            for n, deps in heads.items():
+                if n not in reach and deps & reach:
+                    reach.add(n); grew = True
+    for e in json.load(open(os.path.join(build_dir, "compile_commands.json"))):
+        f = os.path.abspath(os.path.join(e["directory"], e["file"]))
+        if f not in srcs and os.path.exists(f) and includes(f) & reach:
+            srcs.add(f)
+    return changed, srcs, hdrs
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--build-dir", required=True)
@@ -22,26 +60,12 @@ def main():
     ap.add_argument("--limit", type=int, default=400)
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
-    mb = subprocess.run(["git", "merge-base", "HEAD", a.base], capture_output=True, text=True).stdout.strip()
-    if not mb:
+    changed, srcs, hdrs = affected(a.build_dir, a.base)
+    if changed is None:
         print("no merge base with %s: skipped" % a.base)
         return 0
-    changed = subprocess.run(["git", "diff", "--name-only", "--diff-filter=AMR", mb, "HEAD"], capture_output=True, text=True).stdout.split()
-    srcs = {os.path.abspath(f) for f in changed if f.endswith(SRC) and os.path.exists(f)}
-    hdrs = {os.path.basename(f) for f in changed if f.endswith(HDR)}
     db = json.load(open(os.path.join(a.build_dir, "compile_commands.json")))
     bd = os.path.abspath(a.build_dir)
-    if hdrs:
-        rx = re.compile(r'^\s*#\s*include\s*[<"](?:[^">]*/)?(%s)[">]' % "|".join(re.escape(h) for h in sorted(hdrs)), re.M)
-        for e in db:
-            f = os.path.abspath(os.path.join(e["directory"], e["file"]))
-            if f in srcs or not os.path.exists(f):
-                continue
-            try:
-                if rx.search(open(f, errors="replace").read()):
-                    srcs.add(f)
-            except OSError:
-                pass
     objs = []
     for e in db:
         f = os.path.abspath(os.path.join(e["directory"], e["file"]))
