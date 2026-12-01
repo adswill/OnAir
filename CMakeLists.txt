@@ -852,6 +852,7 @@ if(DECT2_BUILD_APP)
   list(APPEND APP_SOURCES app/scan/fast_scan_ui.cpp app/scan/hunt_run.cpp app/ui/input_map.cpp)
   list(APPEND APP_SOURCES app/scan/scan_view.cpp app/scan/hunt_tab.cpp app/scan/channels_tab.cpp app/scan/radios_tab.cpp app/scan/alerts_ui.cpp app/scan/log_tab.cpp app/scan/lists_tab.cpp app/ui/view_switch.cpp app/ui/view_switch_ui.cpp)   # the Scan view and the RX / TX / Ham / Scan choice (app/ui/view_switch.h)
   list(APPEND APP_SOURCES app/ui/settings_apply.cpp)
+  list(APPEND APP_SOURCES app/web/usb_web.cpp)   # browser build: WebUSB radio picker (empty on desktop)
   if(APPLE)
     list(APPEND APP_SOURCES app/ui/a11y_speech_cocoa.mm)   # #667: screen reader speech
   else()
