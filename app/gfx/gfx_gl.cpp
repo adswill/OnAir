@@ -389,7 +389,9 @@ Backend* create(GLFWwindow* window) {
     }
     // OpenGL ES (#470): ImGui's loader takes its functions from this context's own GetProcAddress (it would otherwise go to libGL / libOpenGL,
     // which may belong to another driver); ImGui finds the ES context by its version string and uses its ES shaders
+#ifndef __EMSCRIPTEN__   // the browser's WebGL2 functions are linked in directly: no loader (and no imgl3w in ImGui's ES3 build)
     if (glLevel(gLevel).es && imgl3wInit2([](const char* n) { return (GL3WglProc)glfwGetProcAddress(n); }) != 0) { fprintf(stderr, "OpenGL ES: the function loader failed\n"); return nullptr; }
+#endif
     if (!ImGui_ImplOpenGL3_Init(glLevel(gLevel).glsl)) return nullptr;
     return new GlBackend(window);
 }
