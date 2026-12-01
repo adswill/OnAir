@@ -13,8 +13,8 @@ on:
     branches:
       - 'release-*'
       - '!release-*-pipeline-*'   # work branches on the release tooling must not publish a beta
-  # A nightly build of the newest integration branch that publishes nothing: it only fills the ccache of main, which every branch and tag can restore
-  # (a branch cannot read another branch's cache, so the first release of a new branch used to compile everything: 90 minutes for Windows).
+  # A nightly build of the newest integration branch that publishes nothing: a packaging error (a missing DLL, a broken bundle) shows the
+  # morning after it was merged, not on release day.
   schedule:
     - cron: "47 3 * * *"
   workflow_dispatch:
@@ -95,101 +95,106 @@ jobs:
           fi
           echo "skip=${skip}" >> "$GITHUB_OUTPUT"
 
-  # ccache and the version: dect2core passes -DONAIR_VERSION="<version>" to every file that links it (CMakeLists.txt), and ccache's direct mode puts the
-  # command line into its hash, so every new version or beta number (4.5.0-beta.1234) made all 2949 compiles miss: 0.07 % hits in the Windows run of 4.5, 93 minutes.
-  # CCACHE_NODIRECT=1 hashes the preprocessed text instead, which differs only in the few files that use ONAIR_VERSION; the preprocessing costs about a tenth of a compile.
-  # Windows: cross-built on macOS with the same Homebrew mingw-w64 the dependency prefix was built with (the DLLs of the prefix need that libstdc++;
-  # a Linux cross build fails tools/package/check_win_dlls.sh). The prefix is a file of the draft release "ci-windows-prefix" of this repository, put
-  # there by tools/release/upload_win_prefix.sh; drafts are visible only to the repository. No prefix for the current cross_deps_windows.sh: a
-  # error annotation; on a v* tag the Windows job fails (win-prefix.yml rebuilds the prefix by itself after a push to main that changes it), on a beta or
-  # manual run there are no Windows files and the rest of the release goes on.
-  windows:
-    name: Windows x64 package
+  # ccache and the version: dect2core passes -DONAIR_VERSION="<version>" to every file. In direct mode that command line misses, and ccache
+  # then looks the file up in preprocessor mode, whose hash leaves -D options out: only files that use ONAIR_VERSION miss. (4.5's 0.07 % hits
+  # came from a cache that had been evicted, not from the version.) No CCACHE_NODIRECT: the package job's lookups stay direct and fast.
+  # Windows: cross-built on Linux (5.0; before on macOS) with Homebrew's mingw-w64, the same formula the dependency prefix was built with (the
+  # prefix's DLLs need that libstdc++; Ubuntu's own mingw-w64 fails tools/package/check_win_dlls.sh). The prefix is a file of the draft
+  # release "ci-windows-prefix" of this repository (tools/release/upload_win_prefix.sh, win-prefix.yml). Without it: an error annotation; on a
+  # v* tag the Windows job fails, on a beta or manual run there are no Windows files and the rest of the release goes on.
+  # 5.0: every package's compile is split into parts that run at once (tools/package/prebuild_part.sh: each compiles every N-th object
+  # into a ccache store of its own, uploaded as an artifact of the run); the package job reads all the parts, so its build is hits and links.
+  # The 4.9 packages compiled 3106 files each on one runner: Windows 106 min, macOS 64-90, Linux 55. The nightly run (schedule, main's
+  # ref) saves each package's cache; parts and package restore it. ccache's direct mode looks a version change up again in preprocessor mode,
+  # where -DONAIR_VERSION does not count, so a new version hits it too; the parts then only compile what changed since the night.
+  windows-parts:
+    name: Windows compile ${{ matrix.part }}/6
     needs: version
     if: needs.version.outputs.skip != 'true' && (github.event_name != 'workflow_dispatch' || inputs.platform == 'all' || inputs.platform == 'windows')
-    runs-on: macos-15
-    timeout-minutes: 150
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy: { fail-fast: false, matrix: { part: [1, 2, 3, 4, 5, 6] } }
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ONAIR_DEBUG_SYMBOLS: "ON"
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_BASEDIR: ${{ github.workspace }}
+      CCACHE_MAXSIZE: 2G
+      CCACHE_COMPRESS: "true"
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: "${{ needs.version.outputs.src }}" }
+      - uses: ./.github/actions/release-setup
+        id: setup
+        with: { plat: windows }
+      - name: Restore the release warm cache (the nightly run's, from main)
+        uses: actions/cache/restore@v6
+        with: { path: .ccache, key: "ccache-release-windows-${{ github.run_id }}", restore-keys: "ccache-release-windows-" }
+      - name: Compile part ${{ matrix.part }}/6
+        if: steps.setup.outputs.have == 'true'
+        env: { ONAIR_WIN_BUILD: build-windows, ONAIR_PREBUILD_PART: "${{ matrix.part }}/6", ONAIR_PART_CACHE: "${{ github.workspace }}/.ccache-part" }
+        run: tools/package/make_windows_cross.sh "${{ needs.version.outputs.ver }}"
+      - uses: actions/upload-artifact@v7
+        with: { name: "relpart-windows-${{ matrix.part }}", path: .ccache-part, retention-days: 1, compression-level: 0, if-no-files-found: ignore }
+
+  windows:
+    name: Windows x64 package
+    needs: [version, windows-parts]
+    if: ${{ !cancelled() && needs.version.outputs.skip != 'true' && (github.event_name != 'workflow_dispatch' || inputs.platform == 'all' || inputs.platform == 'windows') }}
+    runs-on: ubuntu-24.04   # cross-built on Linux with Homebrew's mingw-w64 (.github/actions/release-setup)
+    timeout-minutes: 60
     outputs:
-      built: ${{ steps.pfx.outputs.have }}
+      built: ${{ steps.setup.outputs.have }}
     env:
       GH_TOKEN: ${{ github.token }}
       ONAIR_DEBUG_SYMBOLS: "ON"   # -g1 and the target debug_symbols_zip (CMakeLists.txt): the symbols for the debug dumps
       CCACHE_DIR: ${{ github.workspace }}/.ccache
       CCACHE_BASEDIR: ${{ github.workspace }}
-      CCACHE_MAXSIZE: 1G
+      CCACHE_MAXSIZE: 2G
       CCACHE_COMPRESS: "true"
-      CCACHE_NODIRECT: "1"   # see "ccache and the version" below
     steps:
       - uses: actions/checkout@v7
         with: { ref: "${{ needs.version.outputs.src }}" }   # empty = the ref of the run; the nightly warm-up builds the newest integ-<number>
-      - name: Get the Windows dependency prefix
-        id: pfx
-        run: |
-          set -eu
-          ID=$(tools/package/win_prefix_id.sh)
-          if ! tools/release/retry.sh -n 3 gh release download ci-windows-prefix --repo "$GITHUB_REPOSITORY" -p "onair-win-prefix-$ID.tar.gz" -D "$RUNNER_TEMP/pfx" --clobber; then
-            echo "::error::no onair-win-prefix-$ID.tar.gz on the draft release ci-windows-prefix: run the workflow Windows prefix (win-prefix.yml), or tools/release/upload_win_prefix.sh (docs/CI-FAST.md)"
-            echo "have=false" >> "$GITHUB_OUTPUT"
-            # a release tag must not ship without the Windows files; a beta or manual run only warns
-            if [[ "$GITHUB_REF" == refs/tags/v* ]]; then exit 1; fi
-            exit 0
-          fi
-          python3 tools/package/unpack_win_prefix.py "$RUNNER_TEMP/pfx/onair-win-prefix-$ID.tar.gz" "$HOME/onair-win-prefix"
-          echo "have=true" >> "$GITHUB_OUTPUT"
-      - name: Install the cross toolchain
-        if: steps.pfx.outputs.have == 'true'
-        run: |
-          tools/release/retry.sh brew install cmake ninja ccache pkg-config nasm mingw-w64
-          # rustup's cargo, ahead of any Homebrew rust on the PATH (only rustup can add the Windows target)
-          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
-          export PATH="$HOME/.cargo/bin:$PATH"
-          tools/release/retry.sh rustup toolchain install stable --profile minimal
-          rustup default stable
-          tools/release/retry.sh rustup target add x86_64-pc-windows-gnu
-      - name: Restore ccache
-        if: steps.pfx.outputs.have == 'true'
+      - uses: ./.github/actions/release-setup
+        id: setup
+        with: { plat: windows }
+      - name: Restore the release warm cache (the nightly run's, from main)
         uses: actions/cache/restore@v6
-        with:
-          path: .ccache
-          key: ccache-release-windows-${{ hashFiles('CMakeLists.txt', 'cmake/**') }}-${{ github.sha }}
-          restore-keys: |
-            ccache-release-windows-${{ hashFiles('CMakeLists.txt', 'cmake/**') }}-
-            ccache-release-windows-
+        with: { path: .ccache, key: "ccache-release-windows-${{ github.run_id }}", restore-keys: "ccache-release-windows-" }
+      - name: Download the compile parts
+        uses: actions/download-artifact@v8
+        with: { pattern: "relpart-windows-*", path: relparts }
+      - name: Read the compile parts (read-only ccache stores; the build below is then hits and links)
+        run: |
+          R=""; for d in relparts/*/; do [ -d "$d" ] && R="$R file://$PWD/${d%/}|read-only=true"; done
+          { echo "CCACHE_REMOTE_STORAGE=${R# }"; echo "CCACHE_SECONDARY_STORAGE=${R# }"; } >> "$GITHUB_ENV"; echo "parts:${R:- none}"
       - name: Build the Windows zip
-        if: steps.pfx.outputs.have == 'true'
+        if: steps.setup.outputs.have == 'true'
         env:
           ONAIR_WIN_BUILD: build-windows
-          ONAIR_WIN_NO_INSTALLER: "1"   # the installer is made on Linux (windows-installer below): Homebrew's makensis crashes on some macOS versions
+          ONAIR_WIN_NO_INSTALLER: "1"   # the installer is made in windows-installer below
         run: tools/package/make_windows_cross.sh "${{ needs.version.outputs.ver }}"
       - name: Debug symbols
-        if: steps.pfx.outputs.have == 'true'
+        if: steps.setup.outputs.have == 'true'
         run: |
           cmake --build build-windows --target debug_symbols_zip
           mv "build-windows/symbols_v${{ needs.version.outputs.ver }}.zip" "build-windows/symbols_v${{ needs.version.outputs.ver }}_windows-x64.zip"
       - uses: actions/upload-artifact@v7
-        if: steps.pfx.outputs.have == 'true'
+        if: steps.setup.outputs.have == 'true'
         with:
           name: symbols_v${{ needs.version.outputs.ver }}_windows-x64
           path: build-windows/symbols_v*_windows-x64.zip
           retention-days: ${{ github.event_name == 'schedule' && 1 || 90 }}
           if-no-files-found: error
       - name: ccache statistics
-        if: always() && steps.pfx.outputs.have == 'true'
+        if: always() && steps.setup.outputs.have == 'true'
         run: ccache -s
-      - name: Save ccache
-        if: always() && steps.pfx.outputs.have == 'true'
+      - name: Save the release warm cache (nightly only, saved under main so every branch and tag can restore it)
+        if: success() && github.event_name == 'schedule'
         uses: actions/cache/save@v6
-        with:
-          path: .ccache
-          key: ccache-release-windows-${{ hashFiles('CMakeLists.txt', 'cmake/**') }}-${{ github.sha }}
-      - name: Keep only the newest ccache entry of this ref   # every run saves a new one (key ends in the commit) and the repository's 10 GB were full
-        if: always() && steps.pfx.outputs.have == 'true'
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: tools/release/prune_caches.sh "ccache-release-windows-"
+        with: { path: .ccache, key: "ccache-release-windows-${{ github.run_id }}" }
       - uses: actions/upload-artifact@v7
-        if: steps.pfx.outputs.have == 'true'
+        if: steps.setup.outputs.have == 'true'
         with:
           name: windows-x64-zip
           path: build-windows/OnAir-*-windows-x64.zip
@@ -236,18 +241,47 @@ jobs:
           retention-days: ${{ github.event_name == 'schedule' && 1 || 0 }}
           if-no-files-found: error
 
-  macos:
-    name: macOS disk image (${{ matrix.arch }})
+  macos-parts:
+    name: macOS ${{ matrix.arch }} compile ${{ matrix.part }}/3
     needs: version
     if: needs.version.outputs.skip != 'true' && (github.event_name != 'workflow_dispatch' || inputs.platform == 'all' || inputs.platform == 'macos')
+    runs-on: ${{ matrix.arch == 'arm64' && 'macos-15' || 'macos-15-intel' }}
+    timeout-minutes: 60
+    strategy: { fail-fast: false, matrix: { arch: [arm64, x86_64], part: [1, 2, 3] } }
     env:
       MACOSX_DEPLOYMENT_TARGET: "15.0"
       ONAIR_DEBUG_SYMBOLS: "ON"   # -g1 and the target debug_symbols_zip (CMakeLists.txt): the symbols for the debug dumps
       CCACHE_DIR: ${{ github.workspace }}/.ccache
       CCACHE_BASEDIR: ${{ github.workspace }}
-      CCACHE_MAXSIZE: 1G
+      CCACHE_MAXSIZE: 2G
       CCACHE_COMPRESS: "true"
-      CCACHE_NODIRECT: "1"   # see "ccache and the version" below
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: "${{ needs.version.outputs.src }}" }
+      - uses: ./.github/actions/release-setup
+        with: { plat: macos, arch: "${{ matrix.arch }}" }
+      - name: Restore the release warm cache (the nightly run's, from main)
+        uses: actions/cache/restore@v6
+        with: { path: .ccache, key: "ccache-release-macos-${{ matrix.arch }}-${{ github.run_id }}", restore-keys: "ccache-release-macos-${{ matrix.arch }}-" }
+      - name: Compile part ${{ matrix.part }}/3
+        env: { ONAIR_PREBUILD_PART: "${{ matrix.part }}/3", ONAIR_PART_CACHE: "${{ github.workspace }}/.ccache-part" }
+        run: FFMPEG_PREFIX="$HOME/ffmpeg" tools/package/make_dmg.sh "${{ needs.version.outputs.ver }}"
+      - uses: actions/upload-artifact@v7
+        with: { name: "relpart-macos-${{ matrix.arch }}-${{ matrix.part }}", path: .ccache-part, retention-days: 1, compression-level: 0, if-no-files-found: ignore }
+
+  macos:
+    name: macOS disk image (${{ matrix.arch }})
+    needs: [version, macos-parts]
+    if: ${{ !cancelled() && needs.version.outputs.skip != 'true' && (github.event_name != 'workflow_dispatch' || inputs.platform == 'all' || inputs.platform == 'macos') }}
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "15.0"
+      ONAIR_DEBUG_SYMBOLS: "ON"   # -g1 and the target debug_symbols_zip (CMakeLists.txt): the symbols for the debug dumps
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_BASEDIR: ${{ github.workspace }}
+      CCACHE_MAXSIZE: 2G
+      CCACHE_COMPRESS: "true"
+      HOMEBREW_NO_AUTO_UPDATE: "1"
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false   # the other architecture keeps building: its artifact stays usable when the failed one is run again
@@ -258,24 +292,18 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with: { ref: "${{ needs.version.outputs.src }}" }   # empty = the ref of the run; the nightly warm-up builds the newest integ-<number>
-      - name: Install dependencies
-        run: tools/release/retry.sh brew install cmake pkg-config nasm ccache hackrf soapysdr soapyremote libusb glfw librtlsdr airspy airspyhf libbladerf limesuite uhd hamlib openssl@3   # radio libraries and Hamlib go into the app (tools/package/bundle_macos.py)
-      # No Homebrew FFmpeg (it is --enable-gpl): the LGPL shared build of tools/package/build_ffmpeg.sh, cached per architecture and script version
-      - name: Cache the shared FFmpeg
-        id: ffmpeg
-        uses: actions/cache@v6
-        with: { path: ~/ffmpeg, key: "ffmpeg-8.0-shared-macos-${{ matrix.arch }}-${{ hashFiles('tools/package/build_ffmpeg.sh') }}" }
-      - name: Build FFmpeg (LGPL, shared, only what OnAir uses)
-        if: steps.ffmpeg.outputs.cache-hit != 'true'
-        run: tools/package/build_ffmpeg.sh "$HOME/ffmpeg"
-      - name: Restore ccache
+      - uses: ./.github/actions/release-setup
+        with: { plat: macos, arch: "${{ matrix.arch }}" }
+      - name: Restore the release warm cache (the nightly run's, from main)
         uses: actions/cache/restore@v6
-        with:
-          path: .ccache
-          key: ccache-release-macos-${{ matrix.arch }}-${{ hashFiles('CMakeLists.txt', 'cmake/**') }}-${{ github.sha }}
-          restore-keys: |
-            ccache-release-macos-${{ matrix.arch }}-${{ hashFiles('CMakeLists.txt', 'cmake/**') }}-
-            ccache-release-macos-${{ matrix.arch }}-
+        with: { path: .ccache, key: "ccache-release-macos-${{ matrix.arch }}-${{ github.run_id }}", restore-keys: "ccache-release-macos-${{ matrix.arch }}-" }
+      - name: Download the compile parts
+        uses: actions/download-artifact@v8
+        with: { pattern: "relpart-macos-${{ matrix.arch }}-*", path: relparts }
+      - name: Read the compile parts (read-only ccache stores; the build below is then hits and links)
+        run: |
+          R=""; for d in relparts/*/; do [ -d "$d" ] && R="$R file://$PWD/${d%/}|read-only=true"; done
+          { echo "CCACHE_REMOTE_STORAGE=${R# }"; echo "CCACHE_SECONDARY_STORAGE=${R# }"; } >> "$GITHUB_ENV"; echo "parts:${R:- none}"
       - name: Import the Developer ID certificate (only when the secrets exist, docs/SIGNING.md)
         if: github.event_name != 'schedule'   # the nightly warm-up neither signs nor notarizes
         env:
@@ -311,29 +339,57 @@ jobs:
           path: build-release/symbols_v*_macos-*.zip
           retention-days: ${{ github.event_name == 'schedule' && 1 || 90 }}
           if-no-files-found: error
-      - name: Save ccache
+      - name: ccache statistics
         if: always()
+        run: ccache -s
+      - name: Save the release warm cache (nightly only, saved under main so every branch and tag can restore it)
+        if: success() && github.event_name == 'schedule'
         uses: actions/cache/save@v6
-        with:
-          path: .ccache
-          key: ccache-release-macos-${{ matrix.arch }}-${{ hashFiles('CMakeLists.txt', 'cmake/**') }}-${{ github.sha }}
-      - name: Keep only the newest ccache entry of this ref   # every run saves a new one (key ends in the commit) and the repository's 10 GB were full
-        if: always()
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: tools/release/prune_caches.sh "ccache-release-macos-${{ matrix.arch }}-"
+        with: { path: .ccache, key: "ccache-release-macos-${{ matrix.arch }}-${{ github.run_id }}" }
       - uses: actions/upload-artifact@v7
         with:
           name: "macos-dmg-${{ matrix.arch }}"
           path: build-release/*.dmg
           retention-days: ${{ github.event_name == 'schedule' && 1 || 0 }}
 
-  linux:
-    name: Linux ${{ matrix.arch }} packages
+  linux-parts:
+    name: Linux ${{ matrix.arch }} compile ${{ matrix.part }}/5
     needs: version
     if: needs.version.outputs.skip != 'true' && (github.event_name != 'workflow_dispatch' || inputs.platform == 'all' || inputs.platform == 'linux')
+    runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-22.04-arm' || 'ubuntu-22.04' }}   # the package's runner (the oldest supported Ubuntu)
+    timeout-minutes: 60
+    strategy: { fail-fast: false, matrix: { arch: [x86_64, arm64], part: [1, 2, 3, 4, 5] } }
+    env:
+      ONAIR_DEBUG_SYMBOLS: "ON"   # -g1 and the target debug_symbols_zip (CMakeLists.txt): the symbols for the debug dumps
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_BASEDIR: ${{ github.workspace }}
+      CCACHE_MAXSIZE: 2G
+      CCACHE_COMPRESS: "true"
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: "${{ needs.version.outputs.src }}" }
+      - uses: ./.github/actions/release-setup
+        with: { plat: linux, arch: "${{ matrix.arch }}" }
+      - name: Restore the release warm cache (the nightly run's, from main)
+        uses: actions/cache/restore@v6
+        with: { path: .ccache, key: "ccache-release-linux-${{ matrix.arch }}-${{ github.run_id }}", restore-keys: "ccache-release-linux-${{ matrix.arch }}-" }
+      - name: Compile part ${{ matrix.part }}/5
+        env: { ONAIR_PREBUILD_PART: "${{ matrix.part }}/5", ONAIR_PART_CACHE: "${{ github.workspace }}/.ccache-part" }
+        run: tools/package/build_linux_release.sh "${{ needs.version.outputs.ver }}"
+      - uses: actions/upload-artifact@v7
+        with: { name: "relpart-linux-${{ matrix.arch }}-${{ matrix.part }}", path: .ccache-part, retention-days: 1, compression-level: 0, if-no-files-found: ignore }
+
+  linux:
+    name: Linux ${{ matrix.arch }} packages
+    needs: [version, linux-parts]
+    if: ${{ !cancelled() && needs.version.outputs.skip != 'true' && (github.event_name != 'workflow_dispatch' || inputs.platform == 'all' || inputs.platform == 'linux') }}
     runs-on: ${{ matrix.os }}
+    env:
+      ONAIR_DEBUG_SYMBOLS: "ON"   # -g1 and the target debug_symbols_zip (CMakeLists.txt): the symbols for the debug dumps
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_BASEDIR: ${{ github.workspace }}
+      CCACHE_MAXSIZE: 2G
+      CCACHE_COMPRESS: "true"
     strategy:
       fail-fast: false   # the other architecture keeps building
       matrix:
@@ -344,51 +400,24 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with: { ref: "${{ needs.version.outputs.src }}" }   # empty = the ref of the run; the nightly warm-up builds the newest integ-<number>
-      - name: Install dependencies
-        run: |
-          tools/release/retry.sh sudo apt-get update
-          tools/release/retry.sh sudo apt-get install -y -o Acquire::Retries=5 build-essential file desktop-file-utils cmake pkg-config ccache nasm patchelf curl xz-utils libhackrf-dev libsoapysdr-dev libusb-1.0-0-dev libglfw3-dev libairspy0 libbladerf2 libiio0 liblimesuite20.10-1 libuhd4.1.0 libhamlib-dev libssl-dev
-      - name: Cache the shared FFmpeg
-        id: ffmpeg
-        uses: actions/cache@v6
-        with: { path: ~/ffmpeg, key: "ffmpeg-8.0-shared-${{ matrix.arch }}-${{ hashFiles('tools/package/build_ffmpeg.sh') }}" }
-      - name: "Build FFmpeg (shared, only what OnAir uses, shipped in the packages so they do not depend on the FFmpeg of the system they are installed on)"
-        if: steps.ffmpeg.outputs.cache-hit != 'true'
-        run: tools/package/build_ffmpeg.sh "$HOME/ffmpeg"
-      - name: "Gather the radio libraries (RTL-SDR is built here from the RTL-SDR Blog source: the distribution's librtlsdr0 cannot drive the V4)"
-        run: tools/package/collect_radio_libs_linux.sh "$GITHUB_WORKSPACE/build/radiolibs"
-      - name: Restore ccache   # same scheme as ci.yml; separate cache per architecture; saved below also when the build fails
+      - uses: ./.github/actions/release-setup
+        with: { plat: linux, arch: "${{ matrix.arch }}" }
+      - name: Restore the release warm cache (the nightly run's, from main)
         uses: actions/cache/restore@v6
-        with:
-          path: .ccache
-          key: ccache-release-${{ matrix.arch }}-${{ hashFiles('CMakeLists.txt', 'cmake/**') }}-${{ github.sha }}
-          restore-keys: |
-            ccache-release-${{ matrix.arch }}-${{ hashFiles('CMakeLists.txt', 'cmake/**') }}-
-            ccache-release-${{ matrix.arch }}-
-      - name: Build
-        env:
-          ONAIR_DEBUG_SYMBOLS: "ON"   # -g1 and the target debug_symbols_zip (CMakeLists.txt): the symbols for the debug dumps
-          CCACHE_DIR: ${{ github.workspace }}/.ccache
-          CCACHE_BASEDIR: ${{ github.workspace }}
-          CCACHE_MAXSIZE: 1G
-          CCACHE_COMPRESS: "true"
-          CCACHE_NODIRECT: "1"   # see "ccache and the version" below
+        with: { path: .ccache, key: "ccache-release-linux-${{ matrix.arch }}-${{ github.run_id }}", restore-keys: "ccache-release-linux-${{ matrix.arch }}-" }
+      - name: Download the compile parts
+        uses: actions/download-artifact@v8
+        with: { pattern: "relpart-linux-${{ matrix.arch }}-*", path: relparts }
+      - name: Read the compile parts (read-only ccache stores; the build below is then hits and links)
         run: |
-          cmake -S . -B build -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DCMAKE_BUILD_TYPE=Release -DDECT2_BUILD_APP=ON -DDECT2_BUILD_TESTS=ON -DDECT2_HAVE_HAMLIB=ON -DDECT2_WITH_TLS=ON -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_SKIP_INSTALL_ALL_DEPENDENCY=ON -DDECT2_FFMPEG_PREFIX="$HOME/ffmpeg" -DDECT2_RADIO_LIB_DIR="$GITHUB_WORKSPACE/build/radiolibs" -DONAIR_VERSION="${{ needs.version.outputs.ver }}"
-          cmake --build build -j 4 --target dect2 dect2cli dect2scan onair-server onair-extcap
-          ccache -s
-      - name: Save ccache
-        if: always()
+          R=""; for d in relparts/*/; do [ -d "$d" ] && R="$R file://$PWD/${d%/}|read-only=true"; done
+          { echo "CCACHE_REMOTE_STORAGE=${R# }"; echo "CCACHE_SECONDARY_STORAGE=${R# }"; } >> "$GITHUB_ENV"; echo "parts:${R:- none}"
+      - name: Build
+        run: tools/package/build_linux_release.sh "${{ needs.version.outputs.ver }}"
+      - name: Save the release warm cache (nightly only, saved under main so every branch and tag can restore it)
+        if: success() && github.event_name == 'schedule'
         uses: actions/cache/save@v6
-        with:
-          path: .ccache
-          key: ccache-release-${{ matrix.arch }}-${{ hashFiles('CMakeLists.txt', 'cmake/**') }}-${{ github.sha }}
-      - name: Keep only the newest ccache entry of this ref   # every run saves a new one (key ends in the commit) and the repository's 10 GB were full
-        if: always()
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: tools/release/prune_caches.sh "ccache-release-${{ matrix.arch }}-"
+        with: { path: .ccache, key: "ccache-release-linux-${{ matrix.arch }}-${{ github.run_id }}" }
       - name: "Debug symbols (before Package: the target strips the debug sections from the programs in build/)"
         run: |
           cmake --build build --target debug_symbols_zip

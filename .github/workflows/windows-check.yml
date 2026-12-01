@@ -14,6 +14,7 @@ jobs:
   check:
     name: Windows check (${{ inputs.tag }})
     runs-on: windows-2022
+    timeout-minutes: 15   # downloads and runs a release: minutes; one run hung 75 min
     defaults: { run: { shell: bash } }
     env:
       GH_TOKEN: ${{ github.token }}

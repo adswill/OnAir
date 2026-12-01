@@ -37,9 +37,13 @@ concurrency:
 # ccache around every compile; one cache per os + shard (the shards build different files), restored from the newest older one,
 # saved also when the run failed. Paths are made relative (BASEDIR) so another checkout directory still hits.
 env:
+  # 5.0: macOS and Windows run a subset of the wide scope (tools/ci_select.py --subset): cheap and platform tests always, 1/4 of the rest by run
+  SUBSET: "4/${{ github.run_number }}"
+  # the plan's job limit (repository variable CI_MAX_JOBS: 20 on GitHub Free, 40 on Pro; tools/ci_plan.py sizes the shards from it)
+  CI_MAX_JOBS: ${{ vars.CI_MAX_JOBS || '20' }}
   CCACHE_DIR: ${{ github.workspace }}/.ccache
   CCACHE_BASEDIR: ${{ github.workspace }}
-  CCACHE_MAXSIZE: 1G
+  CCACHE_MAXSIZE: 2G
   CCACHE_COMPRESS: "true"
   CCACHE_COMPRESSLEVEL: "6"
   CCACHE_SLOPPINESS: "time_macros,pch_defines,include_file_mtime,include_file_ctime"
@@ -92,6 +96,34 @@ jobs:
           git rev-parse --verify -q "$BASE^{commit}" > /dev/null || BASE=origin/main
           python3 tools/ci_plan.py --build-dir build-configure --scope "$SCOPE" --base "$BASE" --times tools/ci_times.tsv --platforms "${{ inputs.platforms || 'all' }}" | tee -a "$GITHUB_STEP_SUMMARY"
 
+  # 5.0: fail fast. The files the change touched (and the files that include a changed header) compile first, next to the lint job; a compile
+  # error cancels the whole run within minutes, before the compile jobs and every shard find the same error 15-30 minutes later.
+  early-compile:
+    name: Compile the changed files first
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions: { contents: read, actions: write }   # actions: cancel this run on a compile error
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
+      - name: Install dependencies
+        uses: ./.github/actions/linux-deps
+      - uses: actions/cache/restore@v6
+        with: { path: .ccache, key: "ccache-linux-warm-main-${{ github.run_id }}", restore-keys: "ccache-linux-warm-main-" }
+      - name: Configure (the shards' flags) and compile the changed files
+        run: |
+          BASE="$BASE_IN"; case "$BASE" in ""|0000000000000000000000000000000000000000) BASE=origin/main;; esac
+          git rev-parse --verify -q "$BASE^{commit}" > /dev/null || BASE=origin/main
+          LD="-DCMAKE_EXE_LINKER_FLAGS=-fuse-ld=lld -DCMAKE_SHARED_LINKER_FLAGS=-fuse-ld=lld"
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DDECT2_BUILD_APP=ON -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_C_FLAGS=-g0 -DCMAKE_CXX_FLAGS=-g0 -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache "-DCMAKE_TEST_LAUNCHER=python3;$PWD/tools/ci_testtime.py" $LD > /dev/null
+          python3 tools/ci_compile_changed.py --build-dir build --base "$BASE"
+      - name: A compile error stops the whole run
+        if: failure()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          echo "::error::compile error in a changed file (above): the run is cancelled, fix it and push again"
+          gh run cancel ${{ github.run_id }} -R "$GITHUB_REPOSITORY" || true
+
   # The compile split (docs/CI-FAST.md (4.7)): when the selection reaches the core, every shard needs the same 2200 core files and many of the
   # same tests, and on a cold cache each compiled all of them on its own 3-4 cores. Part k of N compiles every N-th object file of the whole
   # selection (tools/ci_objs.py) into a ccache file store of its own; the shards read all the parts (read-only) before they build.
@@ -135,15 +167,14 @@ jobs:
         run: |
           BASE="$BASE_IN"; case "$BASE" in ""|0000000000000000000000000000000000000000) BASE=origin/main;; esac
           git rev-parse --verify -q "$BASE^{commit}" > /dev/null || BASE=origin/main
-          python3 tools/ci_select.py --build-dir build --base "$BASE" --scope "$SCOPE" $([ "${{ matrix.plat }}" = linux ] || echo --no-slow) --shard 1/1 --out sel > /dev/null
+          python3 tools/ci_select.py --build-dir build --base "$BASE" --scope "$SCOPE" $([ "${{ matrix.plat }}" = linux ] || echo --no-slow) $([ "${{ matrix.plat }}" = linux ] || echo --subset ${{ env.SUBSET }}) --shard 1/1 --out sel > /dev/null
           ccache -z
           python3 tools/ci_objs.py --build-dir build --targets sel/targets.txt $([ "${{ matrix.plat }}" = linux ] && echo "--extra dect2") --part ${{ matrix.part }}/${{ matrix.of }} --run -j 4
           ccache -s
-      - uses: actions/cache/save@v6
+      # an artifact of this run, not a cache entry: 16 part caches a run pushed main's warm caches out of the 10 GB store (5.0)
+      - uses: actions/upload-artifact@v7
         if: always()
-        with:
-          path: .ccache-p${{ matrix.part }}
-          key: ccache-${{ matrix.plat }}-part${{ matrix.part }}-${{ github.run_id }}-${{ github.run_attempt }}
+        with: { name: "ccpart-${{ matrix.plat }}-${{ matrix.part }}", path: ".ccache-p${{ matrix.part }}", retention-days: 1, compression-level: 0, if-no-files-found: ignore }
 
   compile-macos:
     needs: lint
@@ -185,15 +216,14 @@ jobs:
         run: |
           BASE="$BASE_IN"; case "$BASE" in ""|0000000000000000000000000000000000000000) BASE=origin/main;; esac
           git rev-parse --verify -q "$BASE^{commit}" > /dev/null || BASE=origin/main
-          python3 tools/ci_select.py --build-dir build --base "$BASE" --scope "$SCOPE" $([ "${{ matrix.plat }}" = linux ] || echo --no-slow) --shard 1/1 --out sel > /dev/null
+          python3 tools/ci_select.py --build-dir build --base "$BASE" --scope "$SCOPE" $([ "${{ matrix.plat }}" = linux ] || echo --no-slow) $([ "${{ matrix.plat }}" = linux ] || echo --subset ${{ env.SUBSET }}) --shard 1/1 --out sel > /dev/null
           ccache -z
           python3 tools/ci_objs.py --build-dir build --targets sel/targets.txt $([ "${{ matrix.plat }}" = linux ] && echo "--extra dect2") --part ${{ matrix.part }}/${{ matrix.of }} --run -j 4
           ccache -s
-      - uses: actions/cache/save@v6
+      # an artifact of this run, not a cache entry: 16 part caches a run pushed main's warm caches out of the 10 GB store (5.0)
+      - uses: actions/upload-artifact@v7
         if: always()
-        with:
-          path: .ccache-p${{ matrix.part }}
-          key: ccache-${{ matrix.plat }}-part${{ matrix.part }}-${{ github.run_id }}-${{ github.run_attempt }}
+        with: { name: "ccpart-${{ matrix.plat }}-${{ matrix.part }}", path: ".ccache-p${{ matrix.part }}", retention-days: 1, compression-level: 0, if-no-files-found: ignore }
 
   linux-shards:
     needs: [lint, compile-linux]
@@ -205,7 +235,7 @@ jobs:
       fail-fast: false
       # at most 9 Linux + 4 macOS + 4 Windows shards + the app job at once: 2-3 of the 20 free runners stay free for workers' quick.yml
       # checks, which otherwise waited behind a full run
-      max-parallel: 9
+      max-parallel: ${{ fromJSON(vars.CI_MAX_JOBS || '20') >= 40 && 28 || 12 }}
       matrix: ${{ fromJSON(needs.lint.outputs.linux) }}
     steps:
       - name: Free disk space (Linux, in the background while the next steps run)
@@ -229,24 +259,14 @@ jobs:
             ccache-${{ matrix.plat }}-s${{ matrix.shard }}-
             ccache-${{ matrix.plat }}-warm-
             ccache-${{ matrix.plat }}-
-      - uses: actions/cache/restore@v6
+      - name: Download the compile jobs' ccache parts (artifacts of this run)
         if: needs.lint.outputs[format('fanout_{0}', matrix.plat)] == '1'
-        with: { path: .ccache-p1, key: "ccache-${{ matrix.plat }}-part1-${{ github.run_id }}-${{ github.run_attempt }}" }
-      - uses: actions/cache/restore@v6
+        uses: actions/download-artifact@v8
+        with: { pattern: "ccpart-${{ matrix.plat }}-*", path: ccparts }
+      - name: Place the parts
         if: needs.lint.outputs[format('fanout_{0}', matrix.plat)] == '1'
-        with: { path: .ccache-p2, key: "ccache-${{ matrix.plat }}-part2-${{ github.run_id }}-${{ github.run_attempt }}" }
-      - uses: actions/cache/restore@v6
-        if: needs.lint.outputs[format('fanout_{0}', matrix.plat)] == '1'
-        with: { path: .ccache-p3, key: "ccache-${{ matrix.plat }}-part3-${{ github.run_id }}-${{ github.run_attempt }}" }
-      - uses: actions/cache/restore@v6
-        if: needs.lint.outputs[format('fanout_{0}', matrix.plat)] == '1'
-        with: { path: .ccache-p4, key: "ccache-${{ matrix.plat }}-part4-${{ github.run_id }}-${{ github.run_attempt }}" }
-      - uses: actions/cache/restore@v6
-        if: needs.lint.outputs[format('fanout_{0}', matrix.plat)] == '1'
-        with: { path: .ccache-p5, key: "ccache-${{ matrix.plat }}-part5-${{ github.run_id }}-${{ github.run_attempt }}" }
-      - uses: actions/cache/restore@v6
-        if: needs.lint.outputs[format('fanout_{0}', matrix.plat)] == '1'
-        with: { path: .ccache-p6, key: "ccache-${{ matrix.plat }}-part6-${{ github.run_id }}-${{ github.run_attempt }}" }
+        shell: bash
+        run: for k in 1 2 3 4 5 6; do [ -d "ccparts/ccpart-${{ matrix.plat }}-$k" ] && mv "ccparts/ccpart-${{ matrix.plat }}-$k" ".ccache-p$k"; done; ls -d .ccache-p* 2>/dev/null || true
       # the compile parts hold only what the compile jobs did not find in this warm cache: merged into .ccache too (files by content hash)
       - uses: actions/cache/restore@v6
         if: needs.lint.outputs[format('fanout_{0}', matrix.plat)] == '1'
@@ -266,7 +286,7 @@ jobs:
         run: |
           BASE="$BASE_IN"; case "$BASE" in ""|0000000000000000000000000000000000000000) BASE=origin/main;; esac
           git rev-parse --verify -q "$BASE^{commit}" > /dev/null || BASE=origin/main
-          python3 tools/ci_select.py --build-dir build --base "$BASE" --scope "$SCOPE" $([ "${{ matrix.plat }}" = linux ] || echo --no-slow) --shard ${{ matrix.shard }}/${{ matrix.of }} --times tools/ci_times.tsv --plat ${{ matrix.plat }} --out sel | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 tools/ci_select.py --build-dir build --base "$BASE" --scope "$SCOPE" $([ "${{ matrix.plat }}" = linux ] || echo --no-slow) $([ "${{ matrix.plat }}" = linux ] || echo --subset ${{ env.SUBSET }}) --shard ${{ matrix.shard }}/${{ matrix.of }} --times tools/ci_times.tsv --plat ${{ matrix.plat }} --out sel | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Build the selected targets
         run: cmake --build build -j 4 --target $(tr -d "\r" < sel/targets.txt)
       - name: ccache statistics
@@ -327,24 +347,14 @@ jobs:
             ccache-${{ matrix.plat }}-s${{ matrix.shard }}-
             ccache-${{ matrix.plat }}-warm-
             ccache-${{ matrix.plat }}-
-      - uses: actions/cache/restore@v6
+      - name: Download the compile jobs' ccache parts (artifacts of this run)
         if: needs.lint.outputs[format('fanout_{0}', matrix.plat)] == '1'
-        with: { path: .ccache-p1, key: "ccache-${{ matrix.plat }}-part1-${{ github.run_id }}-${{ github.run_attempt }}" }
-      - uses: actions/cache/restore@v6
+        uses: actions/download-artifact@v8
+        with: { pattern: "ccpart-${{ matrix.plat }}-*", path: ccparts }
+      - name: Place the parts
         if: needs.lint.outputs[format('fanout_{0}', matrix.plat)] == '1'
-        with: { path: .ccache-p2, key: "ccache-${{ matrix.plat }}-part2-${{ github.run_id }}-${{ github.run_attempt }}" }
-      - uses: actions/cache/restore@v6
-        if: needs.lint.outputs[format('fanout_{0}', matrix.plat)] == '1'
-        with: { path: .ccache-p3, key: "ccache-${{ matrix.plat }}-part3-${{ github.run_id }}-${{ github.run_attempt }}" }
-      - uses: actions/cache/restore@v6
-        if: needs.lint.outputs[format('fanout_{0}', matrix.plat)] == '1'
-        with: { path: .ccache-p4, key: "ccache-${{ matrix.plat }}-part4-${{ github.run_id }}-${{ github.run_attempt }}" }
-      - uses: actions/cache/restore@v6
-        if: needs.lint.outputs[format('fanout_{0}', matrix.plat)] == '1'
-        with: { path: .ccache-p5, key: "ccache-${{ matrix.plat }}-part5-${{ github.run_id }}-${{ github.run_attempt }}" }
-      - uses: actions/cache/restore@v6
-        if: needs.lint.outputs[format('fanout_{0}', matrix.plat)] == '1'
-        with: { path: .ccache-p6, key: "ccache-${{ matrix.plat }}-part6-${{ github.run_id }}-${{ github.run_attempt }}" }
+        shell: bash
+        run: for k in 1 2 3 4 5 6; do [ -d "ccparts/ccpart-${{ matrix.plat }}-$k" ] && mv "ccparts/ccpart-${{ matrix.plat }}-$k" ".ccache-p$k"; done; ls -d .ccache-p* 2>/dev/null || true
       # the compile parts hold only what the compile jobs did not find in this warm cache: merged into .ccache too (files by content hash)
       - uses: actions/cache/restore@v6
         if: needs.lint.outputs[format('fanout_{0}', matrix.plat)] == '1'
@@ -364,7 +374,7 @@ jobs:
         run: |
           BASE="$BASE_IN"; case "$BASE" in ""|0000000000000000000000000000000000000000) BASE=origin/main;; esac
           git rev-parse --verify -q "$BASE^{commit}" > /dev/null || BASE=origin/main
-          python3 tools/ci_select.py --build-dir build --base "$BASE" --scope "$SCOPE" $([ "${{ matrix.plat }}" = linux ] || echo --no-slow) --shard ${{ matrix.shard }}/${{ matrix.of }} --times tools/ci_times.tsv --plat ${{ matrix.plat }} --out sel | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 tools/ci_select.py --build-dir build --base "$BASE" --scope "$SCOPE" $([ "${{ matrix.plat }}" = linux ] || echo --no-slow) $([ "${{ matrix.plat }}" = linux ] || echo --subset ${{ env.SUBSET }}) --shard ${{ matrix.shard }}/${{ matrix.of }} --times tools/ci_times.tsv --plat ${{ matrix.plat }} --out sel | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Build the selected targets
         run: cmake --build build -j 4 --target $(tr -d "\r" < sel/targets.txt)
       - name: ccache statistics
@@ -428,15 +438,14 @@ jobs:
           cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DDECT2_BUILD_APP=ON -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_C_FLAGS=-g0 -DCMAKE_CXX_FLAGS=-g0 -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
           BASE="$BASE_IN"; case "$BASE" in ""|0000000000000000000000000000000000000000) BASE=origin/main;; esac
           git rev-parse --verify -q "$BASE^{commit}" > /dev/null || BASE=origin/main
-          python tools/ci_select.py --build-dir build --base "$BASE" --scope "$SCOPE" --no-slow --shard 1/1 --out sel > /dev/null
+          python tools/ci_select.py --build-dir build --base "$BASE" --scope "$SCOPE" --no-slow --subset ${{ env.SUBSET }} --shard 1/1 --out sel > /dev/null
           ccache -z
           python tools/ci_objs.py --build-dir build --targets sel/targets.txt --extra dect2 --part ${{ matrix.part }}/${{ matrix.of }} --run -j 4
           ccache -s
-      - uses: actions/cache/save@v6
+      # an artifact of this run, not a cache entry: 16 part caches a run pushed main's warm caches out of the 10 GB store (5.0)
+      - uses: actions/upload-artifact@v7
         if: always()
-        with:
-          path: .ccache-p${{ matrix.part }}
-          key: ccache-windows-part${{ matrix.part }}-${{ github.run_id }}-${{ github.run_attempt }}
+        with: { name: "ccpart-windows-${{ matrix.part }}", path: ".ccache-p${{ matrix.part }}", retention-days: 1, compression-level: 0, if-no-files-found: ignore }
 
   windows-shards:
     needs: [lint, compile-windows]
@@ -446,7 +455,7 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: ${{ fromJSON(vars.CI_MAX_JOBS || '20') >= 40 && 8 || 4 }}
       matrix: ${{ fromJSON(needs.lint.outputs.windows) }}
     defaults: { run: { shell: 'msys2 {0}' } }
     steps:
@@ -474,24 +483,14 @@ jobs:
       - uses: actions/cache/restore@v6
         if: needs.lint.outputs.fanout_windows == '1'
         with: { path: .ccache, key: "ccache-windows-warm-${{ github.sha }}", restore-keys: "ccache-windows-warm-" }
-      - uses: actions/cache/restore@v6
+      - name: Download the compile jobs' ccache parts (artifacts of this run)
         if: needs.lint.outputs.fanout_windows == '1'
-        with: { path: .ccache-p1, key: "ccache-windows-part1-${{ github.run_id }}-${{ github.run_attempt }}" }
-      - uses: actions/cache/restore@v6
+        uses: actions/download-artifact@v8
+        with: { pattern: "ccpart-windows-*", path: ccparts }
+      - name: Place the parts
         if: needs.lint.outputs.fanout_windows == '1'
-        with: { path: .ccache-p2, key: "ccache-windows-part2-${{ github.run_id }}-${{ github.run_attempt }}" }
-      - uses: actions/cache/restore@v6
-        if: needs.lint.outputs.fanout_windows == '1'
-        with: { path: .ccache-p3, key: "ccache-windows-part3-${{ github.run_id }}-${{ github.run_attempt }}" }
-      - uses: actions/cache/restore@v6
-        if: needs.lint.outputs.fanout_windows == '1'
-        with: { path: .ccache-p4, key: "ccache-windows-part4-${{ github.run_id }}-${{ github.run_attempt }}" }
-      - uses: actions/cache/restore@v6
-        if: needs.lint.outputs.fanout_windows == '1'
-        with: { path: .ccache-p5, key: "ccache-windows-part5-${{ github.run_id }}-${{ github.run_attempt }}" }
-      - uses: actions/cache/restore@v6
-        if: needs.lint.outputs.fanout_windows == '1'
-        with: { path: .ccache-p6, key: "ccache-windows-part6-${{ github.run_id }}-${{ github.run_attempt }}" }
+        shell: bash
+        run: for k in 1 2 3 4 5 6; do [ -d "ccparts/ccpart-windows-$k" ] && mv "ccparts/ccpart-windows-$k" ".ccache-p$k"; done; ls -d .ccache-p* 2>/dev/null || true
       - name: Read the compile jobs' ccache parts (tools/ci_objs.py)
         if: needs.lint.outputs.fanout_windows == '1'
         run: |
@@ -513,7 +512,7 @@ jobs:
           cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DDECT2_BUILD_APP=ON -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_C_FLAGS=-g0 -DCMAKE_CXX_FLAGS=-g0 -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
           BASE="$BASE_IN"; case "$BASE" in ""|0000000000000000000000000000000000000000) BASE=origin/main;; esac
           git rev-parse --verify -q "$BASE^{commit}" > /dev/null || BASE=origin/main
-          python tools/ci_select.py --build-dir build --base "$BASE" --scope "$SCOPE" --no-slow --shard ${{ matrix.shard }}/${{ matrix.of }} --times tools/ci_times.tsv --plat windows --out sel
+          python tools/ci_select.py --build-dir build --base "$BASE" --scope "$SCOPE" --no-slow --subset ${{ env.SUBSET }} --shard ${{ matrix.shard }}/${{ matrix.of }} --times tools/ci_times.tsv --plat windows --out sel
           T=$(tr -d "\r" < sel/targets.txt); [ ${{ matrix.shard }} = 1 ] && T="$T dect2"
           cmake --build build -j 4 --target $T
       - name: ccache statistics
@@ -557,24 +556,14 @@ jobs:
       - uses: actions/cache/restore@v6
         if: needs.lint.outputs.fanout_linux == '1'
         with: { path: .ccache, key: "ccache-linux-warm-${{ github.sha }}", restore-keys: "ccache-linux-warm-" }
-      - uses: actions/cache/restore@v6
+      - name: Download the compile jobs' ccache parts (artifacts of this run)
         if: needs.lint.outputs.fanout_linux == '1'
-        with: { path: .ccache-p1, key: "ccache-linux-part1-${{ github.run_id }}-${{ github.run_attempt }}" }
-      - uses: actions/cache/restore@v6
+        uses: actions/download-artifact@v8
+        with: { pattern: "ccpart-linux-*", path: ccparts }
+      - name: Place the parts
         if: needs.lint.outputs.fanout_linux == '1'
-        with: { path: .ccache-p2, key: "ccache-linux-part2-${{ github.run_id }}-${{ github.run_attempt }}" }
-      - uses: actions/cache/restore@v6
-        if: needs.lint.outputs.fanout_linux == '1'
-        with: { path: .ccache-p3, key: "ccache-linux-part3-${{ github.run_id }}-${{ github.run_attempt }}" }
-      - uses: actions/cache/restore@v6
-        if: needs.lint.outputs.fanout_linux == '1'
-        with: { path: .ccache-p4, key: "ccache-linux-part4-${{ github.run_id }}-${{ github.run_attempt }}" }
-      - uses: actions/cache/restore@v6
-        if: needs.lint.outputs.fanout_linux == '1'
-        with: { path: .ccache-p5, key: "ccache-linux-part5-${{ github.run_id }}-${{ github.run_attempt }}" }
-      - uses: actions/cache/restore@v6
-        if: needs.lint.outputs.fanout_linux == '1'
-        with: { path: .ccache-p6, key: "ccache-linux-part6-${{ github.run_id }}-${{ github.run_attempt }}" }
+        shell: bash
+        run: for k in 1 2 3 4 5 6; do [ -d "ccparts/ccpart-linux-$k" ] && mv "ccparts/ccpart-linux-$k" ".ccache-p$k"; done; ls -d .ccache-p* 2>/dev/null || true
       - name: Read the compile jobs' ccache parts
         if: needs.lint.outputs.fanout_linux == '1'
         run: |
