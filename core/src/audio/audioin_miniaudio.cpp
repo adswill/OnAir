@@ -10,6 +10,14 @@
 #include <string>
 #include <vector>
 #include "dect2/common/diag.h"
+#ifdef __EMSCRIPTEN__
+// The browser: microphone capture (getUserMedia) is not wired up yet. Reported as unavailable at once, so the caller never waits for it.
+namespace dect2 {
+bool audioInMicStart(AudioIn::Impl*, int, const std::string&, std::string& err) { err = "the microphone is not available in the browser yet"; return false; }
+void audioInMicStop(AudioIn::Impl*) {}
+std::vector<AudioInputDevice> audioInListMic() { return {}; }
+} // namespace dect2
+#else
 
 namespace dect2 {
 
@@ -134,3 +142,4 @@ std::vector<AudioInputDevice> audioInListMic() {
 }
 
 } // namespace dect2
+#endif // __EMSCRIPTEN__
