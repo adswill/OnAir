@@ -18,9 +18,9 @@ on:
     - cron: "7 1 * * *"
   workflow_dispatch:
 
-concurrency:
+concurrency:   # not cancelled: a cancel mid-build saves nothing (success-only saves) and a warm-up is up to 150 min; the next one queues
   group: ccache-warm-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -30,6 +30,7 @@ env:   # as ci.yml
   CCACHE_DIR: ${{ github.workspace }}/.ccache
   CCACHE_BASEDIR: ${{ github.workspace }}
   CCACHE_MAXSIZE: 2G
+  CCACHE_COMPILERCHECK: content
   CCACHE_COMPRESS: "true"
   CCACHE_COMPRESSLEVEL: "6"
   CCACHE_SLOPPINESS: "time_macros,pch_defines,include_file_mtime,include_file_ctime"
@@ -62,8 +63,10 @@ jobs:
         uses: actions/cache/restore@v6
         with:
           path: .ccache
-          key: ccache-${{ matrix.plat }}-warm-${{ github.run_id }}
-          restore-keys: ccache-${{ matrix.plat }}-warm-
+          key: ccache-${{ matrix.plat }}-warm-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            ccache-${{ matrix.plat }}-warm-${{ github.ref_name }}-
+            ccache-${{ matrix.plat }}-warm-main-
       - name: Build every test and the app with the flags of ci.yml
         run: |
           LD=""; [ "$RUNNER_OS" = Linux ] && LD="-DCMAKE_EXE_LINKER_FLAGS=-fuse-ld=lld -DCMAKE_SHARED_LINKER_FLAGS=-fuse-ld=lld"
@@ -71,16 +74,17 @@ jobs:
           python3 tools/ci_select.py --build-dir build --scope full --out sel
           ccache -z
           cmake --build build -j 4 --target $(tr -d "\r" < sel/targets.txt) dect2
-      - name: ccache statistics
+      - name: ccache statistics (this build; also in the step summary)
         if: always()
-        run: ccache -s
+        run: |
+          { echo "### ccache ($RUNNER_OS, warm-up)"; echo '```'; ccache -s; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/cache/save@v6
-        if: always()   # also a cancelled or failed run: what it compiled is reused
+        if: success()   # a successful build only: a cancelled or failed run saves nothing (no partial cache shadows a good one)
         with:
           path: .ccache
-          key: ccache-${{ matrix.plat }}-warm-${{ github.run_id }}
+          key: ccache-${{ matrix.plat }}-warm-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: The cache as an artifact for the workers of this integration branch (quick.yml -f base=...)
-        if: always() && github.ref != 'refs/heads/main'
+        if: success() && github.ref != 'refs/heads/main'
         uses: actions/upload-artifact@v7
         with: { name: "ccache-${{ matrix.plat }}", path: .ccache, retention-days: 7, compression-level: 0, include-hidden-files: true }
 
@@ -96,30 +100,33 @@ jobs:
           msystem: UCRT64
           update: true
           install: >-
-            git python mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja mingw-w64-ucrt-x86_64-pkgconf mingw-w64-ucrt-x86_64-ccache mingw-w64-ucrt-x86_64-rust
+            git python mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja mingw-w64-ucrt-x86_64-pkgconf mingw-w64-ucrt-x86_64-ccache mingw-w64-ucrt-x86_64-rust mingw-w64-ucrt-x86_64-lld
             mingw-w64-ucrt-x86_64-ffmpeg mingw-w64-ucrt-x86_64-glfw mingw-w64-ucrt-x86_64-hackrf mingw-w64-ucrt-x86_64-soapysdr mingw-w64-ucrt-x86_64-libiconv mingw-w64-ucrt-x86_64-python
       - name: Restore ccache
         uses: actions/cache/restore@v6
         with:
           path: .ccache
-          key: ccache-windows-warm-${{ github.run_id }}
-          restore-keys: ccache-windows-warm-
+          key: ccache-windows-warm-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            ccache-windows-warm-${{ github.ref_name }}-
+            ccache-windows-warm-main-
       - name: Build every test and the app with the flags of ci.yml
         run: |
-          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DDECT2_BUILD_APP=ON -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_C_FLAGS=-g0 -DCMAKE_CXX_FLAGS=-g0 -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DDECT2_BUILD_APP=ON -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_C_FLAGS=-g0 -DCMAKE_CXX_FLAGS=-g0 -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DCMAKE_EXE_LINKER_FLAGS=-fuse-ld=lld -DCMAKE_SHARED_LINKER_FLAGS=-fuse-ld=lld
           python tools/ci_select.py --build-dir build --scope full --no-slow --out sel
           ccache -z
           cmake --build build -j 4 --target $(tr -d "\r" < sel/targets.txt) dect2
-      - name: ccache statistics
+      - name: ccache statistics (this build; also in the step summary)
         if: always()
-        run: ccache -s
+        run: |
+          { echo "### ccache ($RUNNER_OS, warm-up)"; echo '```'; ccache -s; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/cache/save@v6
-        if: always()
+        if: success()
         with:
           path: .ccache
-          key: ccache-windows-warm-${{ github.run_id }}
+          key: ccache-windows-warm-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: The cache as an artifact for the workers of this integration branch (quick.yml -f base=...)
-        if: always() && github.ref != 'refs/heads/main'
+        if: success() && github.ref != 'refs/heads/main'
         uses: actions/upload-artifact@v7
         with: { name: "ccache-windows", path: .ccache, retention-days: 7, compression-level: 0, include-hidden-files: true }
 
