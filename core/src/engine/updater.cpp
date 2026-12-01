@@ -406,7 +406,7 @@ std::string shq(const std::string& s) {   // quoted for the shell (sh) or for cm
 FILE* openPipe(const std::string& cmd) {
 #if defined(_WIN32)
     return _popen(cmd.c_str(), "rb");
-#elif defined(DECT2_IOS) || defined(__EMSCRIPTEN__)
+#elif defined(DECT2_IOS)
     (void)cmd; return nullptr;   // an iPhone app starts no other programs
 #else
     return popen(cmd.c_str(), "r");
@@ -415,7 +415,7 @@ FILE* openPipe(const std::string& cmd) {
 int closePipe(FILE* f) {
 #if defined(_WIN32)
     return _pclose(f);
-#elif defined(DECT2_IOS) || defined(__EMSCRIPTEN__)
+#elif defined(DECT2_IOS)
     (void)f; return -1;
 #else
     return pclose(f);
@@ -441,7 +441,7 @@ std::string runCapture(const std::string& cmd, int* rc = nullptr) {
 int runCommand(const std::string& cmd) {
 #if defined(_WIN32)
     return system(("\"" + cmd + "\"").c_str());
-#elif defined(DECT2_IOS) || defined(__EMSCRIPTEN__)
+#elif defined(DECT2_IOS)
     (void)cmd; return -1;
 #else
     return system(cmd.c_str());
@@ -461,7 +461,7 @@ void spawnDetached(const std::string& script, const std::vector<std::string>& ar
     std::vector<char> c(cmd.begin(), cmd.end());
     c.push_back(0);
     if (CreateProcessA(nullptr, c.data(), nullptr, nullptr, FALSE, DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP | CREATE_NO_WINDOW, nullptr, nullptr, &si, &pi)) { CloseHandle(pi.hProcess); CloseHandle(pi.hThread); }
-#elif defined(DECT2_IOS) || defined(__EMSCRIPTEN__)
+#elif defined(DECT2_IOS)
     (void)script; (void)args;
 #else
     const pid_t pid = fork();
@@ -544,7 +544,7 @@ int runCurl(const std::vector<std::string>& args, std::string* out, const std::a
     CloseHandle(pi.hThread);
     CloseHandle(pi.hProcess);
     return cancel ? kCurlCancelled : (int)code;
-#elif defined(DECT2_IOS) || defined(__EMSCRIPTEN__)
+#elif defined(DECT2_IOS)
     (void)args; (void)out;
     return kCurlMissing;
 #else
