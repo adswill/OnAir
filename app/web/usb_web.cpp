@@ -1,0 +1,81 @@
+// WebUSB for the browser build (see usb_web.h). Everything is under __EMSCRIPTEN__: the desktop build compiles this file to nothing.
+#include "usb_web.h"
+
+namespace webusb {}
+
+#ifdef __EMSCRIPTEN__
+
+#include <emscripten.h>
+
+#include "usb_ids.h"
+#include "../app.h"
+#include "../ui/ui_common.h"
+#include "imgui.h"
+
+namespace webusb {
+namespace {
+
+// Module.onairUsb: the filters for requestDevice, a count of grants (the picker re-scans when it changes) and the state
+// (0 idle, 1 armed: the next click on the page asks, 2 the chooser is open).
+EM_JS(void, js_init, (), {
+    if (!Module.onairUsb) Module.onairUsb = { filters: [], granted: 0, state: 0 };
+});
+
+EM_JS(void, js_add_filter, (int vid, int pid), {
+    Module.onairUsb.filters.push({ vendorId: vid, productId: pid });
+});
+
+EM_JS(int, js_has_webusb, (), {
+    return (typeof navigator !== 'undefined' && navigator.usb) ? 1 : 0;
+});
+
+EM_JS(int, js_granted, (), { return Module.onairUsb.granted; });
+
+EM_JS(int, js_state, (), { return Module.onairUsb.state; });
+
+// Opens the browser's chooser. requestDevice works only inside a user activation (a click, and Chrome keeps it for a few seconds).
+// The button is handled in the frame after its click, so it is usually still inside that window: then the chooser opens now.
+// Otherwise the next pointerup on the canvas opens it, which is a click of its own.
+EM_JS(void, js_request, (), {
+    const u = Module.onairUsb;
+    const ask = () => {
+        u.state = 2;
+        navigator.usb.requestDevice({ filters: u.filters }).then(
+            () => { u.granted++; u.state = 0; },
+            () => { u.state = 0; });   // cancelled, or no radio: nothing to re-scan
+    };
+    if (navigator.userActivation && navigator.userActivation.isActive) { ask(); return; }
+    if (u.state === 1) return;
+    u.state = 1;
+    const canvas = Module.canvas || document.querySelector('canvas');
+    canvas.addEventListener('pointerup', () => { if (u.state === 1) ask(); }, { capture: true, once: true });
+});
+
+}  // namespace
+
+void picker(App& a) {
+    static bool ready = false;
+    static int seen = 0;
+    if (!ready) {
+        ready = true;
+        js_init();
+        for (const UsbId& id : kUsbIds) js_add_filter(id.vid, id.pid);
+        seen = js_granted();
+    }
+    if (js_granted() != seen) {   // a radio was granted: list it, as "Find radios" does
+        seen = js_granted();
+        refreshDevices(a);
+    }
+
+    if (!js_has_webusb()) {
+        ImGui::TextDisabled("%s", tr("This browser has no WebUSB. Use Chrome or Edge, or the OnAir helper."));
+        return;
+    }
+    if (ImGui::Button(tr("Add USB radio..."))) js_request();
+    ImGui::TextDisabled("%s", tr("Works in Chrome and Edge"));
+    if (js_state() == 1) ImGui::TextUnformatted(tr("Click on OnAir once more to choose the radio."));
+}
+
+}  // namespace webusb
+
+#endif  // __EMSCRIPTEN__
