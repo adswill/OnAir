@@ -4,7 +4,7 @@
 
 const BUILD = "__BUILD_ID__";
 const CACHE = `onair-web-${BUILD}`;
-const PAGE = "/dect2.html";
+const PAGE = "/dect2";   // the page's address: / and /dect2.html redirect here, and a cached redirect cannot answer a page load
 const SHELL = [
   PAGE,
   "/dect2.js",
@@ -36,6 +36,11 @@ async function networkFirstPage(event) {
   const cache = await caches.open(CACHE);
   try {
     const res = await fetch(event.request);
+    // a redirect (the site sends / and /dect2.html to /dect2) goes back as it is: rebuilt with new headers it
+    // becomes an error page
+    if (res.type === "opaqueredirect" || (res.status >= 300 && res.status < 400)) {
+      return res;
+    }
     if (res.ok) {
       event.waitUntil(cache.put(PAGE, res.clone()));
     }
@@ -90,7 +95,7 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET" || url.origin !== self.location.origin) {
     return;
   }
-  if (req.mode === "navigate" || url.pathname === "/" || url.pathname === PAGE) {
+  if (req.mode === "navigate" || url.pathname === "/" || url.pathname === PAGE || url.pathname === "/dect2.html") {
     event.respondWith(networkFirstPage(event));
     return;
   }
