@@ -2,11 +2,13 @@
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
 // The web build's transport for the curl helpers (updater.cpp: runCurl, so curlDownloadFile, curlRun and the updater's fetch all come
-// here). The argument list the curl program would get is read and sent as one synchronous emscripten_fetch. Web build only.
+// here), and for the callers that make requests without the curl argument list (http_web.h: webHttp). Each request is one synchronous
+// emscripten_fetch. Web build only.
 // A synchronous fetch blocks its thread, so it is for worker threads only: the page's main thread is refused (code -3). While the
 // request is in flight the browser gives no progress and no abort, so tick() and cancel are used before and after it, not during.
 
 #if defined(__EMSCRIPTEN__)
+#include "http_web.h"
 #include <emscripten/fetch.h>
 #include <emscripten/threading.h>
 #include <atomic>
@@ -34,6 +36,12 @@ struct Request {
     uint64_t maxBytes = 0;
     long maxSeconds = 0;
     bool hasBody = false, failOnHttpError = false, includeHeaders = false;
+};
+
+// What fetchOnce() got back. headers only with includeHeaders.
+struct Reply {
+    int status = 0;
+    std::string body, headers;
 };
 
 bool readFile(const std::string& path, std::string& out) {
@@ -109,19 +117,13 @@ std::string formatWrite(const std::string& fmt, int status) {
     return s;
 }
 
-}  // namespace
-
-// Runs the curl argument list in the browser (see the top of this file). The exit code like the curl program; -1 when cancelled.
-int webCurl(const std::vector<std::string>& args, std::string* out, const std::atomic<bool>& cancel, const std::function<void()>& tick) {
+// The one synchronous browser request both entry points use. rc as the curl program; cancel wins over every other result.
+int fetchOnce(const Request& r, Reply& rep, const std::atomic<bool>& cancel) {
     if (emscripten_is_main_browser_thread()) return kMainThread;   // a synchronous request would freeze the page
     if (cancel.load()) return kCancelled;
-    Request r;
-    if (!parseArgs(args, r)) return kUnsupported;
-    if (r.method.empty()) r.method = r.hasBody ? "POST" : "GET";
-
     emscripten_fetch_attr_t attr;
     emscripten_fetch_attr_init(&attr);
-    if (r.method.size() >= sizeof attr.requestMethod) return kUnsupported;
+    if (r.method.empty() || r.method.size() >= sizeof attr.requestMethod) return kUnsupported;
     std::strcpy(attr.requestMethod, r.method.c_str());
     attr.attributes = EMSCRIPTEN_FETCH_LOAD_TO_MEMORY | EMSCRIPTEN_FETCH_SYNCHRONOUS;
     attr.timeoutMSecs = r.maxSeconds > 0 ? (unsigned long)(r.maxSeconds * 1000) : 0;
@@ -144,38 +146,77 @@ int webCurl(const std::vector<std::string>& args, std::string* out, const std::a
     attr.requestData = r.hasBody ? r.body.data() : nullptr;
     attr.requestDataSize = r.hasBody ? r.body.size() : 0;
 
-    tick();
     const auto t0 = std::chrono::steady_clock::now();
     emscripten_fetch_t* f = emscripten_fetch(&attr, r.url.c_str());
     if (!f) return kCouldNotReach;
-    const int status = (int)f->status;
+    rep.status = (int)f->status;
     const long long ms = (long long)std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - t0).count();
 
     int rc = 0;
     if (cancel.load()) rc = kCancelled;
-    else if (status == 0) rc = (r.maxSeconds > 0 && ms >= r.maxSeconds * 1000) ? kTimedOut : kCouldNotReach;   // CORS refusals land here too
-    else if (r.failOnHttpError && status >= 400) rc = kHttpError;
+    else if (rep.status == 0) rc = (r.maxSeconds > 0 && ms >= r.maxSeconds * 1000) ? kTimedOut : kCouldNotReach;   // CORS refusals land here too
+    else if (r.failOnHttpError && rep.status >= 400) rc = kHttpError;
     else if (r.maxBytes && f->numBytes > r.maxBytes) rc = kTooLarge;
-
-    if (rc == 0 && !r.outFile.empty()) {
-        std::ofstream o(r.outFile, std::ios::binary | std::ios::trunc);
-        if (!o.write(f->data, (std::streamsize)f->numBytes)) rc = kWriteError;
-    }
-    else if (rc == 0 && out) {
+    if (rc == 0) {
+        rep.body.assign(f->data, (size_t)f->numBytes);
         if (r.includeHeaders) {
             const size_t n = emscripten_fetch_get_response_headers_length(f);
-            std::string h(n + 1, '\0');
-            emscripten_fetch_get_response_headers(f, &h[0], n + 1);
-            h.resize(n);
-            out->append("HTTP/1.1 " + std::to_string(status) + "\r\n" + h + "\r\n");
+            rep.headers.assign(n + 1, '\0');
+            emscripten_fetch_get_response_headers(f, &rep.headers[0], n + 1);
+            rep.headers.resize(n);
         }
-        out->append(f->data, (size_t)f->numBytes);
     }
-    if (rc == 0 && out && !r.writeFormat.empty()) out->append(formatWrite(r.writeFormat, status));
-
     emscripten_fetch_close(f);
-    tick();
     return rc;
+}
+
+const std::atomic<bool>& never() {
+    static const std::atomic<bool> off{false};
+    return off;
+}
+
+}  // namespace
+
+// Runs the curl argument list in the browser (see the top of this file). The exit code like the curl program; -1 when cancelled.
+int webCurl(const std::vector<std::string>& args, std::string* out, const std::atomic<bool>& cancel, const std::function<void()>& tick) {
+    if (emscripten_is_main_browser_thread()) return kMainThread;
+    if (cancel.load()) return kCancelled;
+    Request r;
+    if (!parseArgs(args, r)) return kUnsupported;
+    if (r.method.empty()) r.method = r.hasBody ? "POST" : "GET";
+
+    tick();
+    Reply rep;
+    int rc = fetchOnce(r, rep, cancel);
+    tick();
+    if (rc == 0 && !r.outFile.empty()) {
+        std::ofstream o(r.outFile, std::ios::binary | std::ios::trunc);
+        if (!o.write(rep.body.data(), (std::streamsize)rep.body.size())) rc = kWriteError;
+    }
+    else if (rc == 0 && out) {
+        if (r.includeHeaders) out->append("HTTP/1.1 " + std::to_string(rep.status) + "\r\n" + rep.headers + "\r\n");
+        out->append(rep.body);
+    }
+    if (rc == 0 && out && !r.writeFormat.empty()) out->append(formatWrite(r.writeFormat, rep.status));
+    return rc;
+}
+
+WebHttpReply webHttp(const WebHttp& q) {
+    Request r;
+    r.url = q.url;
+    r.method = q.method;
+    r.body = q.body;
+    r.hasBody = q.hasBody;
+    r.headers = q.headers;
+    r.maxSeconds = q.maxSeconds;
+    r.maxBytes = q.maxBytes;
+    r.failOnHttpError = q.failOnHttpError;
+    Reply rep;
+    WebHttpReply o;
+    o.rc = fetchOnce(r, rep, never());
+    o.status = rep.status;
+    if (o.rc == 0) o.body = std::move(rep.body);
+    return o;
 }
 
 }  // namespace dect2

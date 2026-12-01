@@ -9,6 +9,9 @@
 #include "datadir_ptr.h"
 #include "cjk_order.h"
 #include "dect2/common/png.h"
+#if defined(__EMSCRIPTEN__)
+#include "../../core/src/engine/http_web.h"
+#endif
 #include <algorithm>
 #include <atomic>
 #include <cstdio>
@@ -42,7 +45,55 @@ namespace plat {
 namespace { std::string utf8(const std::wstring& w); std::wstring wide(const std::string& s); }
 #endif
 
+#if defined(__EMSCRIPTEN__)
+// The web build: the browser's synchronous request (core/src/engine/http_web.cpp), worker threads only (the page's main thread gets no answer).
+namespace {
+bool fetchUrlWeb(const std::string& url, const std::string& file) {
+    dect2::WebHttp q;
+    q.url = url;
+    q.maxSeconds = 12;
+    q.failOnHttpError = true;
+    const dect2::WebHttpReply w = dect2::webHttp(q);
+    if (w.rc != 0) return false;
+    std::ofstream o(file, std::ios::binary | std::ios::trunc);
+    return (bool)o.write(w.body.data(), (std::streamsize)w.body.size());
+}
+
+HttpResult httpCallWeb(const std::string& method, const std::string& url, const std::string& body, const std::string& contentType,
+                       const std::vector<std::string>& headers, int timeoutSec, size_t maxReply) {
+    HttpResult r;
+    if (method.empty() || method.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZ") != std::string::npos) { r.net = 4; r.detail = "bad method"; return r; }
+    for (const std::string& h : headers) {
+        if (h.find('\n') != std::string::npos || h.find('\r') != std::string::npos) { r.net = 4; r.detail = "bad header"; return r; }
+    }
+    dect2::WebHttp q;
+    q.method = method;
+    q.url = url;
+    q.body = body;
+    q.hasBody = !body.empty() || method == "POST" || method == "PUT";
+    if (q.hasBody) q.headers.push_back("Content-Type: " + (contentType.empty() ? std::string("application/json") : contentType));
+    q.headers.insert(q.headers.end(), headers.begin(), headers.end());
+    q.maxSeconds = std::max(1, timeoutSec);
+    const dect2::WebHttpReply w = dect2::webHttp(q);
+    if (w.rc == 0 && w.status > 0) {
+        r.status = w.status;
+        r.body = w.body;
+        if (r.body.size() > maxReply) r.body.resize(maxReply + 1);   // one byte more than allowed: the caller sees it is too large
+        return r;
+    }
+    if (w.rc == 6) { r.net = 2; r.detail = "connection refused, unreachable or blocked by the browser"; }
+    else if (w.rc == 28) { r.net = 3; r.detail = "timed out"; }
+    else if (w.rc == -3) { r.net = 4; r.detail = "web request from the page's main thread"; }
+    else { r.net = 4; r.detail = "web request failed (code " + std::to_string(w.rc) + ")"; }
+    return r;
+}
+}  // namespace
+#endif
+
 bool fetchUrl(const std::string& url, const std::string& file, const std::string& userAgent) {
+#if defined(__EMSCRIPTEN__)
+    return fetchUrlWeb(url, file);
+#endif
 #ifdef _WIN32
     // curl.exe from System32 (not one that happens to be first on the PATH), started directly: a console window would flash up for every tile
     wchar_t sys[MAX_PATH + 1] = {0};
@@ -263,6 +314,9 @@ HttpResult httpRequest(const std::string& method, const std::string& url, const 
 }
 HttpResult httpCall(const std::string& method, const std::string& url, const std::string& body, const std::string& contentType,
                     const std::vector<std::string>& headers, const std::string& userAgent, int timeoutSec, size_t maxReply) {
+#if defined(__EMSCRIPTEN__)
+    return httpCallWeb(method, url, body, contentType, headers, timeoutSec, maxReply);
+#endif
     static std::atomic<unsigned> counter{0};
     HttpResult r;
     if (method.empty() || method.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZ") != std::string::npos) { r.net = 4; r.detail = "bad method"; return r; }
