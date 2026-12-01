@@ -831,6 +831,7 @@ bool EngineAgIo::measure(AgInput& in) {
     if (e_.latestRx(t, rxSeq_)) { rxSeq_ = t.seq; rx_ = t; haveRx_ = true; }
     in.adc = a;
     in.spectrum = &spec_;
+    in.spectrumFrames = e_.gainMeter().lastSpecFrames();
     in.rateHz = e_.radioRate() > 0 ? e_.radioRate() : e_.sampleRate();
     in.chanBwHz = bw_;
     in.offsetHz = off_;

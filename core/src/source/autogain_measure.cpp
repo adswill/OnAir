@@ -119,8 +119,16 @@ FloorEstimate estimateFloor(const std::vector<float>& dbfs, double rateHz, doubl
     return e;
 }
 
-ImdReport imdCompare(const std::vector<float>& lo, const std::vector<float>& hi, double dg) {
+ImdReport imdCompare(const std::vector<float>& lo, const std::vector<float>& hi, double dg, int nLo, int nHi) {
     ImdReport r;
+    // Two mean spectra of a noise-like signal differ bin by bin by their own scatter: 4.34 dB / sqrt(transforms) per bin, less the 3-bin smoothing
+    // (worth 1.5 independent bins, not 3: a Hann window ties the neighbours).
+    // With few transforms that scatter passes for products (a bin 3 dB over the gain step) and, where the lines are picked from the lower
+    // spectrum alone, for compression (the bins that read high there read lower in the other: seen as a slope of 0.0 to 0.5 dB per dB on an
+    // ATSC 3.0 channel whose power followed the gain exactly). Known counts: thresholds 4 sigma wide, lines picked from both spectra.
+    const bool counted = nLo > 0 && nHi > 0;
+    const double sigma = counted ? 4.34 * std::sqrt((1.0 / nLo + 1.0 / nHi) / 1.5) : 0.0;
+    const double guard = std::max(0.0, 4.0 * sigma - 3.0);
     const size_t n = std::min(lo.size(), hi.size());
     if (n < 64 || !(dg > 0.5)) return r;
     // smooth over 3 bins (the spectra are noisy), find the floor of the higher one
@@ -141,7 +149,8 @@ ImdReport imdCompare(const std::vector<float>& lo, const std::vector<float>& hi,
     for (size_t i = 0; i < n; i++) {
         if (i < 3 || i + 3 >= n || (i > n / 2 - 3 && i < n / 2 + 3)) continue;   // the edges and the DC spike
         const double h = db10(sm(hi, i)), l = db10(sm(lo, i));
-        if (l >= floorLo + 10) { pLo += lin10(lo[i]); pHi += lin10(hi[i]); }
+        const double pick = counted ? (nLo * l + nHi * (h - dg)) / (double)(nLo + nHi) : l;   // weighted by what each spectrum averages: its scatter does not lean the slope
+        if (pick >= floorLo + 10) { pLo += lin10(lo[i]); pHi += lin10(hi[i]); }
         if (h < floorHi + 10) continue;   // only clear lines count
         const double rise = h - l;
         const double excess = rise - dg;
@@ -150,8 +159,8 @@ ImdReport imdCompare(const std::vector<float>& lo, const std::vector<float>& hi,
         // A line can only be judged where the lower spectrum showed it: one hidden in the ADC's own noise at the lower gain comes out of it
         // faster than the gain (unmasking, not a product). A line that came out of the floor counts only when that floor itself followed the gain.
         if (l < floorLo + 3) {
-            if (floorMoved && h > floorHi + 13 && rise > dg + 6) { r.appeared++; r.bins.push_back((int)i); r.worstExcessDb = std::max(r.worstExcessDb, excess); }
-        } else if (l >= floorLo + 6 && rise > 2.0 * dg && excess > 3.0) { r.spurs++; r.bins.push_back((int)i); r.worstExcessDb = std::max(r.worstExcessDb, excess); }
+            if (floorMoved && h > floorHi + 13 && rise > dg + 6 + guard) { r.appeared++; r.bins.push_back((int)i); r.worstExcessDb = std::max(r.worstExcessDb, excess); }
+        } else if (l >= floorLo + 6 && rise > 2.0 * dg + guard && excess > 3.0 + guard) { r.spurs++; r.bins.push_back((int)i); r.worstExcessDb = std::max(r.worstExcessDb, excess); }
     }
     // neighbouring bins of one product count once
     int groups = 0;

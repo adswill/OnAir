@@ -140,6 +140,35 @@ static void testMeasure() {
     r = imdCompare(lo, hc, 3);
     CHECK(r.compressed && r.overload, "compression slope %.2f", r.slopeDbPerDb);
 
+    // mean spectra of a few transforms: a noise-like channel that fills the capture scatters bin by bin (an 8-VSB or OFDM mux through the app, which
+    // asks every frame). With the counts given the scatter is neither products nor compression; a real product still shows over long averages.
+    {
+        uint32_t seed = 12345;
+        auto uni = [&]() { seed = seed * 1664525u + 1013904223u; return (double)((seed >> 8) + 1) / 16777217.0; };
+        auto noisy = [&](double chanDb, int frames) {
+            std::vector<float> v(2048);
+            for (size_t k = 0; k < v.size(); k++) {
+                const bool in = k >= 200 && k < 1848;
+                double p = 0;
+                for (int f = 0; f < frames; f++) p += -std::log(uni());   // a periodogram bin: exponential
+                v[k] = (float)((in ? chanDb : chanDb - 40) + 10 * std::log10(p / frames));
+            }
+            return v;
+        };
+        for (int frames : {1, 3, 8, 24}) {
+            const std::vector<float> a = noisy(-52, frames), b2 = noisy(-50, frames);   // 2 dB of gain, the power followed it
+            const ImdReport rn = imdCompare(a, b2, 2, frames, frames);
+            CHECK(rn.valid && rn.spurs == 0 && !rn.compressed && std::fabs(rn.slopeDbPerDb - 1) < 0.35, "%d-transform spectra: %d spurs, slope %.2f", frames, rn.spurs, rn.slopeDbPerDb);
+        }
+        const std::vector<float> a1 = noisy(-52, 1), b1 = noisy(-50, 1);
+        const ImdReport r0 = imdCompare(a1, b1, 2);   // the same pair without counts: what the app used to judge by
+        CHECK(r0.overload, "single transforms without counts read as an overload (%d spurs, slope %.2f): the reason for the counts", r0.spurs, r0.slopeDbPerDb);
+        std::vector<float> l2(1024, -90.f), h2(1024, -87.f);
+        l2[300] = -40; h2[300] = -37; l2[700] = -75; h2[700] = -66;
+        const ImdReport rp = imdCompare(l2, h2, 3, 30, 30);
+        CHECK(rp.spurs == 1 && rp.overload, "a product over long averages is still found: %d spurs", rp.spurs);
+    }
+
     // the mode's quality
     RxTelemetry t; t.standard = 0; t.dataValid = true; t.dataSnrDb = 21; t.plpValid = true; t.plpMerDb = 23; t.plpPreBer = 1e-4; t.blocksOk = 90; t.blocksBad = 10;
     const Quality q = qualityFrom(t);

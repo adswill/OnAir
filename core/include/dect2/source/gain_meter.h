@@ -30,6 +30,9 @@ public:
     void process(const std::complex<float>* x, size_t n);
     // Everything since the last take (any thread). false: no new samples. spec is DC-centred dBFS per bin (total power across bins = rms^2).
     bool take(BlockStats& adc, std::vector<float>& spec);
+    // How many transforms the spectrum of the last take() averaged: 0 when it was the one before again (a take faster than a transform), so a
+    // caller that averages spectra can count what it really has
+    int lastSpecFrames() const { std::lock_guard<std::mutex> lk(mu_); return (int)lastFrames_; }
     // Peek without draining (the display)
     BlockStats peek() const;
     uint64_t samples() const { return total_.load(std::memory_order_relaxed); }
@@ -54,6 +57,7 @@ private:
     float pPeak_ = 0, pHold_ = 0; uint64_t pClip_ = 0, pN_ = 0, pHistN_ = 0; double pPow_ = 0; uint32_t pHist_[kHist] = {};
     std::vector<float> pSpecPow_; uint32_t pSpecN_ = 0;
     std::vector<float> lastSpec_;
+    uint32_t lastFrames_ = 0;
     std::atomic<uint64_t> total_{0}, wantUntil_{0};
 };
 

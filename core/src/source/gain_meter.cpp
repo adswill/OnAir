@@ -31,7 +31,7 @@ void GainMeter::reset() {
     wPeak_ = 0; wClip_ = wN_ = 0; wPow_ = 0; std::fill(std::begin(wHist_), std::end(wHist_), 0u);
     hold_ = 0; holdAge_ = 0; bufFill_ = 0; specSinceFft_ = 0;
     pPeak_ = pHold_ = 0; pClip_ = pN_ = 0; pPow_ = 0; std::fill(std::begin(pHist_), std::end(pHist_), 0u);
-    pSpecPow_.assign(kFft, 0.f); pSpecN_ = 0; lastSpec_.clear();
+    pSpecPow_.assign(kFft, 0.f); pSpecN_ = 0; lastSpec_.clear(); lastFrames_ = 0;
 }
 
 void GainMeter::process(const std::complex<float>* x, size_t n) {
@@ -126,6 +126,7 @@ bool GainMeter::take(BlockStats& adc, std::vector<float>& spec) {
     std::lock_guard<std::mutex> lk(mu_);
     if (!pN_) return false;
     adc = makeStats(pPeak_, pHold_, pClip_, pN_, pPow_, pHist_, pHistN_);
+    lastFrames_ = pSpecN_;
     if (pSpecN_) {
         spec.resize((size_t)kFft);
         for (int k = 0; k < kFft; k++) spec[(size_t)k] = 10.f * std::log10(std::max(pSpecPow_[(size_t)k] / (float)pSpecN_, 1e-14f));
