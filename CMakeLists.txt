@@ -3962,7 +3962,7 @@ endif()
 
 # ---------------------------------------------------------------- install and packages (cpack -G DEB / TGZ)
 include(GNUInstallDirs)
-if(DECT2_BUILD_APP AND NOT APPLE)
+if(DECT2_BUILD_APP AND NOT APPLE AND NOT EMSCRIPTEN)   # Linux and Windows packages; the browser build installs nothing
   install(PROGRAMS $<TARGET_FILE:dect2> DESTINATION ${CMAKE_INSTALL_BINDIR} RENAME onair)
   install(FILES packaging/linux/onair.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
   install(FILES packaging/icons/onair.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps RENAME onair.svg)
