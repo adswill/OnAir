@@ -280,6 +280,11 @@ FrameResult decodeFrame(const cf32* x, size_t n, const Bootstrap& bs, const Deco
             return r;
         }
         pos += symLen * s.numSymbols;
+        if (si == 0 && !nv.empty()) {
+            double sum = 0;
+            for (float v : nv) sum += v;
+            r.noiseVar = (float)(sum / (double)nv.size());
+        }
         // the data cells of the first subframe start in the last Preamble symbol
         std::vector<cf32> all;
         std::vector<float> noise, weight;

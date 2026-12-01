@@ -79,6 +79,11 @@ int main() {
                cs.preSyms, cs.symbols, good, total, spare);
         snprintf(m, sizeof m, "all baseband packets (ps %d)", cs.ps);
         CHECK(good == total, m);
+        // the frame's own noise figure (from the pilots of the first subframe): the SNR the receiver reports
+        const double snr = fr.noiseVar > 0 ? -10.0 * std::log10((double)fr.noiseVar) : -99;
+        printf("           SNR measured %.1f dB, sent %.1f dB\n", snr, cs.snr);
+        snprintf(m, sizeof m, "measured SNR within 3 dB of the channel's (ps %d)", cs.ps);
+        CHECK(std::fabs(snr - cs.snr) <= 3.0, m);
     }
     printf(fails ? "atsc3 frame: FAILED\n" : "atsc3 frame: ok\n");
     return fails ? 1 : 0;
