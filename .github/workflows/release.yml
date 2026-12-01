@@ -95,16 +95,18 @@ jobs:
           fi
           echo "skip=${skip}" >> "$GITHUB_OUTPUT"
 
-  # ccache and the version: dect2core passes -DONAIR_VERSION="<version>" to every file, so a cache from another version misses everything
-  # (0.07 % hits in the Windows run of 4.5). Since 5.0 no cache is carried between releases: the compile parts of the same run share the version.
+  # ccache and the version: dect2core passes -DONAIR_VERSION="<version>" to every file. In direct mode that command line misses, and ccache
+  # then looks the file up in preprocessor mode, whose hash leaves -D options out: only files that use ONAIR_VERSION miss. (4.5's 0.07 % hits
+  # came from a cache that had been evicted, not from the version.) No CCACHE_NODIRECT: the package job's lookups stay direct and fast.
   # Windows: cross-built on Linux (5.0; before on macOS) with Homebrew's mingw-w64, the same formula the dependency prefix was built with (the
   # prefix's DLLs need that libstdc++; Ubuntu's own mingw-w64 fails tools/package/check_win_dlls.sh). The prefix is a file of the draft
   # release "ci-windows-prefix" of this repository (tools/release/upload_win_prefix.sh, win-prefix.yml). Without it: an error annotation; on a
   # v* tag the Windows job fails, on a beta or manual run there are no Windows files and the rest of the release goes on.
   # 5.0: every package's compile is split into parts that run at once (tools/package/prebuild_part.sh: each compiles every N-th object
   # into a ccache store of its own, uploaded as an artifact of the run); the package job reads all the parts, so its build is hits and links.
-  # The 4.9 packages compiled 3106 files each on one runner: Windows 106 min, macOS 64-90, Linux 55. No ccache is kept between releases (a
-  # version change missed anyway, and five release caches did not fit next to the CI caches in GitHub's 10 GB): the split compile is ~10 min.
+  # The 4.9 packages compiled 3106 files each on one runner: Windows 106 min, macOS 64-90, Linux 55. The nightly run (schedule, main's
+  # ref) saves each package's cache; parts and package restore it. ccache's direct mode looks a version change up again in preprocessor mode,
+  # where -DONAIR_VERSION does not count, so a new version hits it too; the parts then only compile what changed since the night.
   windows-parts:
     name: Windows compile ${{ matrix.part }}/6
     needs: version
@@ -125,6 +127,9 @@ jobs:
       - uses: ./.github/actions/release-setup
         id: setup
         with: { plat: windows }
+      - name: Restore the release warm cache (the nightly run's, from main)
+        uses: actions/cache/restore@v6
+        with: { path: .ccache, key: "ccache-release-windows-${{ github.run_id }}", restore-keys: "ccache-release-windows-" }
       - name: Compile part ${{ matrix.part }}/6
         if: steps.setup.outputs.have == 'true'
         env: { ONAIR_WIN_BUILD: build-windows, ONAIR_PREBUILD_PART: "${{ matrix.part }}/6", ONAIR_PART_CACHE: "${{ github.workspace }}/.ccache-part" }
@@ -153,6 +158,9 @@ jobs:
       - uses: ./.github/actions/release-setup
         id: setup
         with: { plat: windows }
+      - name: Restore the release warm cache (the nightly run's, from main)
+        uses: actions/cache/restore@v6
+        with: { path: .ccache, key: "ccache-release-windows-${{ github.run_id }}", restore-keys: "ccache-release-windows-" }
       - name: Download the compile parts
         uses: actions/download-artifact@v8
         with: { pattern: "relpart-windows-*", path: relparts }
@@ -181,6 +189,10 @@ jobs:
       - name: ccache statistics
         if: always() && steps.setup.outputs.have == 'true'
         run: ccache -s
+      - name: Save the release warm cache (nightly only, saved under main so every branch and tag can restore it)
+        if: success() && github.event_name == 'schedule'
+        uses: actions/cache/save@v6
+        with: { path: .ccache, key: "ccache-release-windows-${{ github.run_id }}" }
       - uses: actions/upload-artifact@v7
         if: steps.setup.outputs.have == 'true'
         with:
@@ -249,6 +261,9 @@ jobs:
         with: { ref: "${{ needs.version.outputs.src }}" }
       - uses: ./.github/actions/release-setup
         with: { plat: macos, arch: "${{ matrix.arch }}" }
+      - name: Restore the release warm cache (the nightly run's, from main)
+        uses: actions/cache/restore@v6
+        with: { path: .ccache, key: "ccache-release-macos-${{ matrix.arch }}-${{ github.run_id }}", restore-keys: "ccache-release-macos-${{ matrix.arch }}-" }
       - name: Compile part ${{ matrix.part }}/3
         env: { ONAIR_PREBUILD_PART: "${{ matrix.part }}/3", ONAIR_PART_CACHE: "${{ github.workspace }}/.ccache-part" }
         run: FFMPEG_PREFIX="$HOME/ffmpeg" tools/package/make_dmg.sh "${{ needs.version.outputs.ver }}"
@@ -279,6 +294,9 @@ jobs:
         with: { ref: "${{ needs.version.outputs.src }}" }   # empty = the ref of the run; the nightly warm-up builds the newest integ-<number>
       - uses: ./.github/actions/release-setup
         with: { plat: macos, arch: "${{ matrix.arch }}" }
+      - name: Restore the release warm cache (the nightly run's, from main)
+        uses: actions/cache/restore@v6
+        with: { path: .ccache, key: "ccache-release-macos-${{ matrix.arch }}-${{ github.run_id }}", restore-keys: "ccache-release-macos-${{ matrix.arch }}-" }
       - name: Download the compile parts
         uses: actions/download-artifact@v8
         with: { pattern: "relpart-macos-${{ matrix.arch }}-*", path: relparts }
@@ -324,6 +342,10 @@ jobs:
       - name: ccache statistics
         if: always()
         run: ccache -s
+      - name: Save the release warm cache (nightly only, saved under main so every branch and tag can restore it)
+        if: success() && github.event_name == 'schedule'
+        uses: actions/cache/save@v6
+        with: { path: .ccache, key: "ccache-release-macos-${{ matrix.arch }}-${{ github.run_id }}" }
       - uses: actions/upload-artifact@v7
         with:
           name: "macos-dmg-${{ matrix.arch }}"
@@ -348,6 +370,9 @@ jobs:
         with: { ref: "${{ needs.version.outputs.src }}" }
       - uses: ./.github/actions/release-setup
         with: { plat: linux, arch: "${{ matrix.arch }}" }
+      - name: Restore the release warm cache (the nightly run's, from main)
+        uses: actions/cache/restore@v6
+        with: { path: .ccache, key: "ccache-release-linux-${{ matrix.arch }}-${{ github.run_id }}", restore-keys: "ccache-release-linux-${{ matrix.arch }}-" }
       - name: Compile part ${{ matrix.part }}/5
         env: { ONAIR_PREBUILD_PART: "${{ matrix.part }}/5", ONAIR_PART_CACHE: "${{ github.workspace }}/.ccache-part" }
         run: tools/package/build_linux_release.sh "${{ needs.version.outputs.ver }}"
@@ -377,6 +402,9 @@ jobs:
         with: { ref: "${{ needs.version.outputs.src }}" }   # empty = the ref of the run; the nightly warm-up builds the newest integ-<number>
       - uses: ./.github/actions/release-setup
         with: { plat: linux, arch: "${{ matrix.arch }}" }
+      - name: Restore the release warm cache (the nightly run's, from main)
+        uses: actions/cache/restore@v6
+        with: { path: .ccache, key: "ccache-release-linux-${{ matrix.arch }}-${{ github.run_id }}", restore-keys: "ccache-release-linux-${{ matrix.arch }}-" }
       - name: Download the compile parts
         uses: actions/download-artifact@v8
         with: { pattern: "relpart-linux-${{ matrix.arch }}-*", path: relparts }
@@ -386,6 +414,10 @@ jobs:
           { echo "CCACHE_REMOTE_STORAGE=${R# }"; echo "CCACHE_SECONDARY_STORAGE=${R# }"; } >> "$GITHUB_ENV"; echo "parts:${R:- none}"
       - name: Build
         run: tools/package/build_linux_release.sh "${{ needs.version.outputs.ver }}"
+      - name: Save the release warm cache (nightly only, saved under main so every branch and tag can restore it)
+        if: success() && github.event_name == 'schedule'
+        uses: actions/cache/save@v6
+        with: { path: .ccache, key: "ccache-release-linux-${{ matrix.arch }}-${{ github.run_id }}" }
       - name: "Debug symbols (before Package: the target strips the debug sections from the programs in build/)"
         run: |
           cmake --build build --target debug_symbols_zip
