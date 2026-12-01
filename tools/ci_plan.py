@@ -28,6 +28,24 @@ REDUCED = {"linux": 7}   # a worker's check (platforms linux): leaves runners fo
 # compile jobs per platform when the selection reaches the core
 COMPILE_PARTS = {"linux": 6, "macos": 4, "windows": 6}
 
+def warm_caches():
+    """-> the platforms that have a warm ccache this run can restore (ccache-<plat>-warm-*, on this ref or main), or None when the cache
+    list cannot be read (then nobody counts as warm). A skipped compile split on a cold cache would leave every shard compiling all of it."""
+    repo, ref = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_REF")
+    if not repo:
+        return None
+    r = subprocess.run(["gh", "api", "--paginate", "repos/%s/actions/caches?per_page=100&key=ccache-" % repo,
+                        "--jq", ".actions_caches[] | [.key, .ref] | @tsv"], capture_output=True, text=True)
+    if r.returncode != 0:
+        return None
+    warm = set()
+    for line in r.stdout.splitlines():
+        key, _, cref = line.partition("\t")
+        m = re.match(r"ccache-(\w+)-warm-", key)
+        if m and cref in (ref, "refs/heads/main"):
+            warm.add(m.group(1))
+    return warm
+
 def estimate(args, plat):
     out = os.path.join(args.work, "plan-" + plat)
     cmd = [sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "ci_select.py"), "--build-dir", args.build_dir,
@@ -71,22 +89,25 @@ def main():
                                 separators=(",", ":"))
         rows.append((plat, n_tests, est, n, est / n / a.slots / 60))
     fan = bool(scopes & {"wide", "full"})
+    skip_plats = set()
     # 5.0: the compile jobs (16 runners, 2-4 min of set-up each) only pay when the change makes many files compile again. A wide change
     # that reaches few source files (through its headers, transitively) leaves them to the shards, which start from the warm cache.
     if fan and "full" not in scopes and a.base:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import ci_compile_changed
         changed, srcs, _ = ci_compile_changed.affected(a.build_dir, a.base, transitive=True)
+        warm = warm_caches() or set()
         if changed is not None and len(srcs) < a.fanout_min:
-            print("compile jobs skipped: the change reaches %d source files (fewer than %d), the shards compile them on the warm cache\n"
-                  % (len(srcs), a.fanout_min))
-            fan = False
+            cold = [p for p in COMPILE_PARTS if p not in warm]
+            print("the change reaches %d source files (fewer than %d): compile jobs only for the platforms without a warm cache: %s\n"
+                  % (len(srcs), a.fanout_min, ", ".join(cold) or "none"))
+            skip_plats = {p for p in COMPILE_PARTS if p in warm}
     plats = [p for p in COMPILE_PARTS if a.platforms == "all" or p == a.platforms]
     for p in COMPILE_PARTS:   # one compile job per platform, so the Linux shards do not wait for the macOS parts
         outs["compile_" + p] = json.dumps({"include": [{"plat": p, "os": PLATS[p][1], "part": k, "of": COMPILE_PARTS[p]}
                                                        for k in range(1, COMPILE_PARTS[p] + 1)]}, separators=(",", ":"))
-        outs["fanout_" + p] = "1" if fan and p in plats else "0"
-    outs["fanout"] = "1" if fan and plats else "0"
+        outs["fanout_" + p] = "1" if fan and p in plats and p not in skip_plats else "0"
+    outs["fanout"] = "1" if fan and any(p not in skip_plats for p in plats) else "0"
     print("compile jobs: %s (scope %s, platforms %s)\n" % (", ".join("%s %d" % (p, COMPILE_PARTS[p]) for p in plats) if fan else "none",
                                                            "/".join(sorted(scopes)), a.platforms))
     print("| platform | tests | estimated test seconds | shards | minutes of tests per shard |")
