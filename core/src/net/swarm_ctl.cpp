@@ -578,7 +578,7 @@ bool SwarmCtlServer::start(int port, bool allowLoopback, std::string& err) {
     d.allowLoop = allowLoopback;
     d.stopFlag = false;
     { std::lock_guard<std::mutex> g(d.mu); d.st = CtlServerStatus(); d.st.listening = true; d.st.port = ntohs(a.sin_port); }
-    d.acceptor = std::thread([&d] { d.acceptLoop(); });
+    if (!kBrowserNoNet) d.acceptor = std::thread([&d] { d.acceptLoop(); });
     return true;
 }
 void SwarmCtlServer::stop() {

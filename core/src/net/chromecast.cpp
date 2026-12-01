@@ -314,7 +314,7 @@ struct Chromecaster::Impl {
         }
         if (!ok) { err = d.name + " did not start playing"; closeAll(); return false; }
         live = true;
-        beat = std::thread([this] {   // heartbeat: ping every 5 s, answer its pings, until stop
+        if (!kBrowserNoNet) beat = std::thread([this] {   // heartbeat: ping every 5 s, answer its pings, until stop
             int64_t next = nowMs() + 5000;
             while (!quit) {
                 CastMsg x; bool cl = false;
@@ -368,7 +368,7 @@ bool Chromecaster::available() { return tls::available(); }
 void Chromecaster::discover() {
     if (p_->busy.exchange(true)) return;
     if (p_->th.joinable()) p_->th.join();
-    p_->th = std::thread([this] { p_->search(); });
+    if (!kBrowserNoNet) p_->th = std::thread([this] { p_->search(); });
 }
 bool Chromecaster::searching() const { return p_->busy; }
 std::vector<CcDevice> Chromecaster::devices() const { std::lock_guard<std::mutex> g(p_->mu); return p_->found; }

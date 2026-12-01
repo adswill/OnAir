@@ -158,7 +158,7 @@ bool SwarmNet::start(const std::string& ownId, AnnounceFn announce, std::string&
     }
     d.announce = std::move(announce);
     d.stop = false;
-    d.th = std::thread([&d] { d.run(); });
+    if (!kBrowserNoNet) d.th = std::thread([&d] { d.run(); });
     return true;
 }
 

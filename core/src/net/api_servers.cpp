@@ -146,7 +146,7 @@ struct RigctlServer::Impl {
                     cn->s = k;
                     Conn* raw = cn.get();
                     nClients++;
-                    cn->th = dect2::namedThread("onair-rigctl-c", [this, raw] { serve(raw); });
+                    if (!kBrowserNoNet) cn->th = dect2::namedThread("onair-rigctl-c", [this, raw] { serve(raw); });
                     conns.push_back(std::move(cn));
                 }
             } else reap();
@@ -166,7 +166,7 @@ bool RigctlServer::configure(const RigctlConfig& c) {
     p.stopAll();
     { std::lock_guard<std::mutex> lk(p.mu); p.cfg = c; p.err.clear(); }
     if (!c.on) return true;
-    p.th = dect2::namedThread("onair-rigctl", [&p, c] { p.run(c); });
+    if (!kBrowserNoNet) p.th = dect2::namedThread("onair-rigctl", [&p, c] { p.run(c); });
     for (int i = 0; i < 400; i++) {
         { std::lock_guard<std::mutex> lk(p.mu); if (p.livePort || !p.err.empty()) break; }
         std::this_thread::sleep_for(std::chrono::milliseconds(5));

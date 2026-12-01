@@ -71,7 +71,7 @@ HttpGet curlGet() {
         cfg += "url = \"" + url + "\"\nheader = \"User-Agent: OnAir-ham-spots\"\noutput = \"" + outF + "\"\nwrite-out = \"%output{" + codeF + "}%{http_code}\"\n";
 #ifdef _WIN32
         FILE* p = popen("curl --config - >NUL 2>&1", "w");
-#elif defined(DECT2_IOS)
+#elif defined(DECT2_IOS) || defined(__EMSCRIPTEN__)
         FILE* p = nullptr;   // no other programs on an iPhone
 #else
         FILE* p = popen("curl --config - >/dev/null 2>&1", "w");
@@ -147,7 +147,7 @@ void SpotFeeds::pollHttp(double now) {
 
 void SpotFeeds::run() {
     std::thread t[3];
-    for (int i = 0; i < 3; i++) t[i] = std::thread([this, i] { telnetLoop(i); });
+    if (!kBrowserNoNet) for (int i = 0; i < 3; i++) t[i] = std::thread([this, i] { telnetLoop(i); });
     while (!quit_) {
         pollHttp(nowUtc());
         for (int k = 0; k < 5 && !quit_; k++) std::this_thread::sleep_for(std::chrono::milliseconds(200));

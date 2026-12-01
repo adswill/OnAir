@@ -3,6 +3,12 @@
 
 // Sockets for POSIX and Windows (Winsock) behind one small set of names.
 #pragma once
+// The browser (Emscripten) has no raw sockets and no listening servers: the network features do not start their threads there
+#ifdef __EMSCRIPTEN__
+namespace dect2 { inline constexpr bool kBrowserNoNet = true; }
+#else
+namespace dect2 { inline constexpr bool kBrowserNoNet = false; }
+#endif
 #ifdef _WIN32
 #ifndef WIN32_LEAN_AND_MEAN
 #define WIN32_LEAN_AND_MEAN

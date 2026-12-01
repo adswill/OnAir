@@ -199,7 +199,7 @@ bool tsUdpOpen(const std::string& spec, std::function<void(uint8_t*)>& out, std:
     }
     L->address = host + ":" + std::to_string(port) + (multicast ? " (multicast)" : "");
     Listener* lp = L.get();
-    lp->th = std::thread([lp] {
+    if (!kBrowserNoNet) lp->th = std::thread([lp] {
         std::vector<uint8_t> b(65536);
         while (!lp->stop) {
             const auto n = recv(lp->sock, (char*)b.data(), (int)b.size(), 0);

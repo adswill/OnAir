@@ -201,7 +201,7 @@ void WsprNet::configure(const WsprNetConfig& c) {
         start = cc.on && !p.th.joinable();
         if (start) p.quit = false;
     }
-    if (start) p.th = dect2::namedThread("onair-wspr", [&p] { p.run(); });
+    if (!kBrowserNoNet) if (start) p.th = dect2::namedThread("onair-wspr", [&p] { p.run(); });
     p.cv.notify_all();
 }
 

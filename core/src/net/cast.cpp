@@ -316,7 +316,7 @@ Caster::~Caster() { p_->join(); }
 void Caster::discover() {
     if (p_->busy.exchange(true)) return;
     p_->join();
-    p_->th = std::thread([this] { p_->search(); });
+    if (!kBrowserNoNet) p_->th = std::thread([this] { p_->search(); });
 }
 bool Caster::searching() const { return p_->busy; }
 std::vector<Device> Caster::devices() const { std::lock_guard<std::mutex> g(p_->mu); return p_->found; }
