@@ -65,7 +65,9 @@ struct Proof { bool ok = false; double score = 0; std::string what; std::string 
 Proof proveTarget(const HuntTarget& t, const cf32* iq, size_t n, double rateHz, double offHz);
 
 // ---- stage 1 ----
-struct HuntCandidate { double offHz = 0, snrDb = 0, bwHz = 0; };
+// peakOffHz: the strongest bin under the peak. offHz is the channel centre, which wanders over a flat top from pass to pass; the learned
+// state (spurs, combs, lockouts) is keyed on peakOffHz so a steady carrier keeps one place.
+struct HuntCandidate { double offHz = 0, snrDb = 0, bwHz = 0, peakOffHz = 0; };
 struct SweepSignal { double offHz = 0, snrDb = 0, bwHz = 0; };   // sweep only: one signal of a hop, any width
 std::vector<SweepSignal> sweepSignals(const std::vector<double>& hopPowerSpectrum, double rateHz, double thresholdDb);
 
