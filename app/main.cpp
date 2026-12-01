@@ -348,6 +348,9 @@ static void frame(void* p) {
     double& last = L.last;
     double& frameNext = L.frameNext;
     double& lastInputT = L.lastInputT;
+#ifdef __EMSCRIPTEN__
+    webRadioPoll();
+#endif
     ImGuiIO& io = ImGui::GetIO();
     if (fontLanguage != i18n::current()) {
         // Language changes happen during a frame; rebuild before the next one so no draw data keeps old fonts.

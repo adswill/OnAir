@@ -1000,6 +1000,9 @@ bool rememberedFreqOk(const ModeTuning* mt, double def, double fr);   // #393: a
 int modeSlot(const App& a);                    // index of famFreq / famGain for the current entry
 int engineStd(const App& a);
 void refreshDevices(App& a);
+#ifdef __EMSCRIPTEN__
+void webRadioPoll();            // the browser: puts the worker thread's radio list into the receivers when it is ready (every frame)
+#endif
 void kiwiFindWindow(App& a);    // the "Find KiwiSDR" window (toolbar_rig.cpp)
 void netRadioWindow(App& a);
 void synthGroupWindow(App& a);   // the "Group radios" window: define, save and watch synthetic wideband groups (synth_group_ui.cpp)   // the "Add network radio" window (toolbar_rig.cpp)

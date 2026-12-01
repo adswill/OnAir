@@ -89,10 +89,11 @@ if(EMSCRIPTEN)
   set(DECT2_WITH_TLS OFF CACHE BOOL "" FORCE)
   set(DECT2_BUILD_TESTS OFF CACHE BOOL "" FORCE)
   add_compile_options(-pthread -msimd128 -msse4.1 -sUSE_GLFW=3)   # SSE intrinsics map to WebAssembly SIMD
-  # --bind and ASYNCIFY: libusb's WebUSB back end (embind) awaits the browser's promises with co_await, which links _emval_await, and that
-  # exists only with ASYNCIFY or JSPI. ASYNCIFY, not JSPI: JSPI runs only in Chrome, and the app must still load in Firefox and Safari (IQ files,
-  # network radios). ASYNCIFY_IGNORE_INDIRECT keeps the instrumented part (and the link time) small.
-  add_link_options(-pthread -sUSE_GLFW=3 --bind -sASYNCIFY -sASYNCIFY_IGNORE_INDIRECT=1 -lidbfs.js -sFETCH=1 -sPTHREAD_POOL_SIZE=64 -sPTHREAD_POOL_SIZE_STRICT=0 -sALLOW_MEMORY_GROWTH=1 -sINITIAL_MEMORY=128MB -sMAXIMUM_MEMORY=4GB -sEXPORTED_RUNTIME_METHODS=ccall
+  # No ASYNCIFY: libusb's WebUSB back end needs it only when called on the main thread (it awaits with _emval_await there); from a worker
+  # thread it proxies to the main thread and waits with promise callbacks. The browser build calls libusb only from worker threads (the radio
+  # list: app/state/app_state.cpp), and tools/web/no_await.js stands in for _emval_await with a clear stop. ASYNCIFY with
+  # ASYNCIFY_IGNORE_INDIRECT broke on libusb's indirect back-end calls (the start-up hung) and was most of the link time.
+  add_link_options(-pthread -sUSE_GLFW=3 --bind --js-library=${CMAKE_SOURCE_DIR}/tools/web/no_await.js -lidbfs.js -sFETCH=1 -sPTHREAD_POOL_SIZE=64 -sPTHREAD_POOL_SIZE_STRICT=0 -sALLOW_MEMORY_GROWTH=1 -sINITIAL_MEMORY=128MB -sMAXIMUM_MEMORY=4GB -sEXPORTED_RUNTIME_METHODS=ccall
                    -sMAX_WEBGL_VERSION=2 -sMIN_WEBGL_VERSION=2 -sFULL_ES3=1 -sEXIT_RUNTIME=0 -sSTACK_SIZE=8MB -sFORCE_FILESYSTEM=1)
 # the page shell, when the branch has one (tools/web/shell.html)
 if(EXISTS ${CMAKE_SOURCE_DIR}/tools/web/shell.html)
