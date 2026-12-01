@@ -7,6 +7,7 @@
 //
 // Both backends run one thread that asks AudioOut::Impl::render() for a short block of audio and hands it to the device. The thread has a
 // high priority: if it is late, the sound breaks up.
+#ifndef __EMSCRIPTEN__   // the browser build uses audioout_miniaudio.cpp only
 #include "dect2/common/thread_name.h"
 #include "dect2/common/diag.h"
 #include "audioout_impl.h"
@@ -248,3 +249,5 @@ void audioBackendStop(AudioOut::Impl* I) {
 }
 
 } // namespace dect2
+
+#endif // __EMSCRIPTEN__

@@ -165,6 +165,12 @@ std::unique_ptr<BitstreamDevice> bitstreamOpen(const std::string& device, int li
     return d;
 }
 
+#elif defined(__EMSCRIPTEN__)
+// the browser has no bitstream output (no ALSA to dlopen)
+std::unique_ptr<BitstreamDevice> bitstreamOpen(const std::string&, int, int, std::string& err) {
+    err = "bitstream output is not available in the browser";
+    return nullptr;
+}
 #elif !defined(__APPLE__)
 namespace {
 class AlsaBitstream : public BitstreamDevice {
