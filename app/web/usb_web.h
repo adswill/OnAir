@@ -14,4 +14,8 @@ void picker(App& a);
 // for "Add USB radio...". Returns true on the click.
 bool button(App& a, const char* label = nullptr);
 
+// The same chooser from a menu item (the Radio list): lists the radio once granted. Off (false) where the browser has no WebUSB.
+bool available(App& a);
+void request();
+
 }  // namespace webusb

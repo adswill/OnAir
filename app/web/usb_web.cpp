@@ -80,6 +80,9 @@ void picker(App& a) {
     if (js_state() == 1) ImGui::TextUnformatted(tr("Click on OnAir once more to choose the radio."));
 }
 
+bool available(App& a) { return poll(a); }
+void request() { js_request(); }
+
 bool button(App& a, const char* label) {
     const bool has = poll(a);
     ImGui::BeginDisabled(!has);
