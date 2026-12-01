@@ -1021,13 +1021,6 @@ bool Hunter::run(sweep::SweepSource& src, const std::atomic<bool>* cancel, HuntL
                 if (lo.specDb.size() == kLookBins) std::copy(lo.specDb.begin(), lo.specDb.end(), passDb.begin() + (long)(h * kLookBins));
                 passPeaks.insert(passPeaks.end(), lo.peaks.begin(), lo.peaks.end());
                 const std::vector<double> comb = scan::findComb(lo.peaks);
-                // DBGHUNT temporary diagnostics (round 1 of the comb lead), removed before the fix commit
-                for (const auto& p : lo.peaks) std::fprintf(stderr, "DBGHUNT pass=%ld hop=%d peak %.4f MHz lvl %.1f w %.0f\n", (long)L->learn.sweeps(), h, p.freqHz / 1e6, (double)p.levelDb, (double)p.widthBins);
-                for (double cf : comb) std::fprintf(stderr, "DBGHUNT pass=%ld hop=%d comb %.4f MHz\n", (long)L->learn.sweeps(), h, cf / 1e6);
-                for (const HuntCandidate& c : cands) {
-                    const double f = centre + c.offHz;
-                    std::fprintf(stderr, "DBGHUNT pass=%ld hop=%d cand %.4f MHz snr %.1f spur %d locked %d\n", (long)L->learn.sweeps(), h, f / 1e6, c.snrDb, (int)L->spurs.isSpur(f), (int)L->locks.isLocked((int64_t)std::lround(f), now));
-                }
                 cands.erase(std::remove_if(cands.begin(), cands.end(), [&](const HuntCandidate& c) {
                     const double f = centre + c.offHz;
                     for (double cf : comb) if (std::fabs(cf - f) <= binHz) return true;
