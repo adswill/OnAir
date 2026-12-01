@@ -135,7 +135,7 @@ jobs:
         env: { ONAIR_WIN_BUILD: build-windows, ONAIR_PREBUILD_PART: "${{ matrix.part }}/6", ONAIR_PART_CACHE: "${{ github.workspace }}/.ccache-part" }
         run: tools/package/make_windows_cross.sh "${{ needs.version.outputs.ver }}"
       - uses: actions/upload-artifact@v7
-        with: { name: "relpart-windows-${{ matrix.part }}", path: .ccache-part, retention-days: 1, compression-level: 0, if-no-files-found: ignore }
+        with: { name: "relpart-windows-${{ matrix.part }}", path: .ccache-part, retention-days: 1, compression-level: 0, if-no-files-found: warn, include-hidden-files: true }
 
   windows:
     name: Windows x64 package
@@ -268,7 +268,7 @@ jobs:
         env: { ONAIR_PREBUILD_PART: "${{ matrix.part }}/3", ONAIR_PART_CACHE: "${{ github.workspace }}/.ccache-part" }
         run: FFMPEG_PREFIX="$HOME/ffmpeg" tools/package/make_dmg.sh "${{ needs.version.outputs.ver }}"
       - uses: actions/upload-artifact@v7
-        with: { name: "relpart-macos-${{ matrix.arch }}-${{ matrix.part }}", path: .ccache-part, retention-days: 1, compression-level: 0, if-no-files-found: ignore }
+        with: { name: "relpart-macos-${{ matrix.arch }}-${{ matrix.part }}", path: .ccache-part, retention-days: 1, compression-level: 0, if-no-files-found: warn, include-hidden-files: true }
 
   macos:
     name: macOS disk image (${{ matrix.arch }})
@@ -377,7 +377,7 @@ jobs:
         env: { ONAIR_PREBUILD_PART: "${{ matrix.part }}/5", ONAIR_PART_CACHE: "${{ github.workspace }}/.ccache-part" }
         run: tools/package/build_linux_release.sh "${{ needs.version.outputs.ver }}"
       - uses: actions/upload-artifact@v7
-        with: { name: "relpart-linux-${{ matrix.arch }}-${{ matrix.part }}", path: .ccache-part, retention-days: 1, compression-level: 0, if-no-files-found: ignore }
+        with: { name: "relpart-linux-${{ matrix.arch }}-${{ matrix.part }}", path: .ccache-part, retention-days: 1, compression-level: 0, if-no-files-found: warn, include-hidden-files: true }
 
   linux:
     name: Linux ${{ matrix.arch }} packages

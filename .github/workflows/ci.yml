@@ -176,7 +176,7 @@ jobs:
       # an artifact of this run, not a cache entry: 16 part caches a run pushed main's warm caches out of the 10 GB store (5.0)
       - uses: actions/upload-artifact@v7
         if: always()
-        with: { name: "ccpart-${{ matrix.plat }}-${{ matrix.part }}", path: ".ccache-p${{ matrix.part }}", retention-days: 1, compression-level: 0, if-no-files-found: ignore }
+        with: { name: "ccpart-${{ matrix.plat }}-${{ matrix.part }}", path: ".ccache-p${{ matrix.part }}", retention-days: 1, compression-level: 0, if-no-files-found: warn, include-hidden-files: true }
 
   compile-macos:
     needs: lint
@@ -225,7 +225,7 @@ jobs:
       # an artifact of this run, not a cache entry: 16 part caches a run pushed main's warm caches out of the 10 GB store (5.0)
       - uses: actions/upload-artifact@v7
         if: always()
-        with: { name: "ccpart-${{ matrix.plat }}-${{ matrix.part }}", path: ".ccache-p${{ matrix.part }}", retention-days: 1, compression-level: 0, if-no-files-found: ignore }
+        with: { name: "ccpart-${{ matrix.plat }}-${{ matrix.part }}", path: ".ccache-p${{ matrix.part }}", retention-days: 1, compression-level: 0, if-no-files-found: warn, include-hidden-files: true }
 
   linux-shards:
     needs: [lint, compile-linux]
@@ -447,7 +447,7 @@ jobs:
       # an artifact of this run, not a cache entry: 16 part caches a run pushed main's warm caches out of the 10 GB store (5.0)
       - uses: actions/upload-artifact@v7
         if: always()
-        with: { name: "ccpart-windows-${{ matrix.part }}", path: ".ccache-p${{ matrix.part }}", retention-days: 1, compression-level: 0, if-no-files-found: ignore }
+        with: { name: "ccpart-windows-${{ matrix.part }}", path: ".ccache-p${{ matrix.part }}", retention-days: 1, compression-level: 0, if-no-files-found: warn, include-hidden-files: true }
 
   windows-shards:
     needs: [lint, compile-windows]
