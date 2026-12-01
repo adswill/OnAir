@@ -70,6 +70,8 @@ EM_JS(void, web_state, (int wantText, int busy), {
   window.onairWeb.busy = !!busy;
 });
 
+EM_JS(int, web_inner_w, (), { return window.innerWidth | 0; });
+EM_JS(int, web_inner_h, (), { return window.innerHeight | 0; });
 EM_JS(int, web_paste_len, (), {
   var p = window.onairWeb.paste;
   return p ? lengthBytesUTF8(p) : 0;
@@ -117,9 +119,9 @@ void webUiInit(GLFWwindow* window) {
 void webUiFrame() {
     ImGuiIO& io = ImGui::GetIO();
     // Canvas size: CSS size is the logical size (the window size); GLFW makes the drawing buffer CSS size x devicePixelRatio.
-    double cw = 0, ch = 0;
-    emscripten_get_element_css_size("#canvas", &cw, &ch);
-    const int lw = (int)std::lround(cw), lh = (int)std::lround(ch);
+    // the size comes from the browser window, not from the canvas: GLFW writes the canvas size itself (inline, !important), so reading
+    // it back kept the desktop default of 1500 x 900 on any window
+    const int lw = web_inner_w(), lh = web_inner_h();
     if (lw > 0 && lh > 0) {
         int gw = 0, gh = 0;
         glfwGetWindowSize(gWin, &gw, &gh);
