@@ -59,7 +59,9 @@ jobs:
             hdr=$(printf '%s\n' "$files" | grep -cE '\.(h|hpp)$' || true)
             all=$(printf '%s\n' "$files" | grep -c . || true)
             echo "since $base: $all files, $src sources, $hdr headers"
-            [ "$all" -lt 300 ] && [ "$src" -le 30 ] && [ "$hdr" -le 3 ] && fan=false
+            # a header that most files include (app/*.h at the top level, the common core headers) recompiles hundreds of files: fan out
+            hot=$(printf '%s\n' "$files" | grep -cE '^app/[^/]+\.h$|^core/include/dect2/(common|engine)/' || true)
+            [ "$all" -lt 300 ] && [ "$src" -le 30 ] && [ "$hdr" -le 3 ] && [ "$hot" -eq 0 ] && fan=false
           else
             echo "no earlier good build on this branch"
           fi
