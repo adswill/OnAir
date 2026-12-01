@@ -9,6 +9,7 @@
 #include "datadir_ptr.h"
 #include "cjk_order.h"
 #include "dect2/common/png.h"
+#include "../web/store_web.h"
 #include <algorithm>
 #include <atomic>
 #include <cstdio>
@@ -390,6 +391,8 @@ std::string defaultDataDir() {
 #ifdef _WIN32
     if (const wchar_t* la = _wgetenv(L"LOCALAPPDATA")) d = utf8(la) + "\\OnAir";
     else return cacheDir();
+#elif defined(__EMSCRIPTEN__)
+    d = webstore::kDataDir;   // the browser store (app/web/store_web.h)
 #else
     const char* x = getenv("XDG_DATA_HOME");
     const char* h = getenv("HOME");
@@ -484,6 +487,9 @@ std::string shellQuote(const std::string& s) {
 }
 
 std::string configDir() {
+#ifdef __EMSCRIPTEN__
+    return webstore::kConfigDir;   // the browser store (app/web/store_web.h)
+#endif
     const char* x = getenv("XDG_CONFIG_HOME");
     if (x && *x) return std::string(x) + "/onair";
     const char* h = getenv("HOME");
@@ -556,7 +562,7 @@ struct FilePrefs : Prefs {
             for (auto& e : kv) f << e.first << "=" << prefstext::escape(e.second) << "\n";
             for (auto& c : channels) f << "channel=" << c.freqMhz << "|" << c.bwMhz << "|" << clean(c.name) << "|" << clean(c.mode) << "|" << c.snrDb << "|" << c.nServices << "|" << (c.favourite ? 1 : 0) << "\n";
         }
-        if (replaceFile(tmp, path)) { dirty = false; return; }
+        if (replaceFile(tmp, path)) { dirty = false; webStoreFlush(); return; }
         // the replace was refused (a virus scanner, a sync client or a locked-folder policy holds the file): write the file in place, so a
         // setting is not silently lost at exit
         std::ofstream f(fsPath(path), std::ios::trunc);
@@ -565,7 +571,7 @@ struct FilePrefs : Prefs {
             for (auto& e : kv) f << e.first << "=" << prefstext::escape(e.second) << "\n";
             for (auto& c : channels) f << "channel=" << c.freqMhz << "|" << c.bwMhz << "|" << clean(c.name) << "|" << clean(c.mode) << "|" << c.snrDb << "|" << c.nServices << "|" << (c.favourite ? 1 : 0) << "\n";
             f.flush();
-            if (f) { dirty = false; return; }
+            if (f) { dirty = false; webStoreFlush(); return; }
         }
         fprintf(stderr, "settings: cannot replace or write %s (the changes are kept in memory and tried again)\n", path.c_str());
     }
@@ -578,6 +584,7 @@ struct FilePrefs : Prefs {
         const std::string old = configDir() + "/settings-crashed.conf";
         const bool kept = replaceFile(path, old);
         kv.clear(); channels.clear(); dirty = false;
+        webStoreFlush();   // the browser store: the moved file and the empty settings are saved
         return kept ? old : "";
     }
 };
