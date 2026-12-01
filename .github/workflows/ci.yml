@@ -39,6 +39,8 @@ concurrency:
 env:
   # 5.0: macOS and Windows run a subset of the wide scope (tools/ci_select.py --subset): cheap and platform tests always, 1/4 of the rest by run
   SUBSET: "4/${{ github.run_number }}"
+  # the plan's job limit (repository variable CI_MAX_JOBS: 20 on GitHub Free, 40 on Pro; tools/ci_plan.py sizes the shards from it)
+  CI_MAX_JOBS: ${{ vars.CI_MAX_JOBS || '20' }}
   CCACHE_DIR: ${{ github.workspace }}/.ccache
   CCACHE_BASEDIR: ${{ github.workspace }}
   CCACHE_MAXSIZE: 2G
@@ -233,7 +235,7 @@ jobs:
       fail-fast: false
       # at most 9 Linux + 4 macOS + 4 Windows shards + the app job at once: 2-3 of the 20 free runners stay free for workers' quick.yml
       # checks, which otherwise waited behind a full run
-      max-parallel: 12
+      max-parallel: ${{ fromJSON(vars.CI_MAX_JOBS || '20') >= 40 && 28 || 12 }}
       matrix: ${{ fromJSON(needs.lint.outputs.linux) }}
     steps:
       - name: Free disk space (Linux, in the background while the next steps run)
@@ -453,7 +455,7 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: ${{ fromJSON(vars.CI_MAX_JOBS || '20') >= 40 && 8 || 4 }}
       matrix: ${{ fromJSON(needs.lint.outputs.windows) }}
     defaults: { run: { shell: 'msys2 {0}' } }
     steps:

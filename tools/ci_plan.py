@@ -21,6 +21,8 @@ PLATS = {   # plat: (job name, runner, most shards)
     "windows": ("Windows", "windows-2022", 4),
 }
 
+# GitHub Pro (owner 2026-12-01): 40 jobs at once, still 5 macOS. CI_MAX_JOBS (repository variable, ci.yml passes it) widens Linux and Windows
+WIDE = {"linux": 28, "windows": 8}   # with CI_MAX_JOBS >= 40: 28 + 8 + macOS 4 = 40
 REDUCED = {"linux": 7}   # a worker's check (platforms linux): leaves runners for the other workers' quick.yml checks
 
 # compile jobs per platform when the selection reaches the core
@@ -55,12 +57,14 @@ def main():
     ap.add_argument("--github-output", default=os.environ.get("GITHUB_OUTPUT", ""))
     a = ap.parse_args()
     budget = a.minutes * 60 * a.slots
+    max_jobs = int(os.environ.get("CI_MAX_JOBS") or 20)
     rows, outs, scopes = [], {}, set()
     for plat, (name, os_, most) in PLATS.items():
         est, n_tests, sc = estimate(a, plat)
         scopes.add(sc)
         # an integration batch (wide) and the nightly / release run (full) take every shard they need; a worker's Linux-only check fewer
-        cap = REDUCED.get(plat, most) if a.platforms == "linux" else most
+        most = WIDE.get(plat, most) if max_jobs >= 40 else most
+        cap = REDUCED.get(plat, most) if a.platforms == "linux" and max_jobs < 40 else most
         n = max(1, min(cap, math.ceil(est / budget))) if n_tests else 1
         outs[plat] = json.dumps({"include": [{"name": name, "os": os_, "shard": k, "of": n, "plat": plat} for k in range(1, n + 1)]},
                                 separators=(",", ":"))
