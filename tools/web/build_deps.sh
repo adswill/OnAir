@@ -50,7 +50,10 @@ if have libhackrf; then
 else
   echo "libhackrf $HACKRF_TAG: building"
   git clone -q --depth 1 --branch "$HACKRF_TAG" https://github.com/greatscottgadgets/hackrf.git "$WORK/hackrf"
+  # FindUSB1 looks libusb up through pkg-config paths, which the Emscripten toolchain file (find root path ONLY) rejects: give them
+  test -f "$PREFIX/include/libusb-1.0/libusb.h" && test -f "$PREFIX/lib/libusb-1.0.a" || { echo "libusb is not installed in $PREFIX"; exit 1; }
   emcmake cmake -S "$WORK/hackrf/host/libhackrf" -B "$WORK/hackrf-build" -G "Unix Makefiles" \
+    -DLIBUSB_INCLUDE_DIR="$PREFIX/include/libusb-1.0" -DLIBUSB_LIBRARIES="$PREFIX/lib/libusb-1.0.a" \
     -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$PREFIX" -DBUILD_SHARED_LIBS=OFF \
     -DINSTALL_UDEV_RULES=OFF > "$WORK/hackrf-configure.log" 2>&1 || { tail -40 "$WORK/hackrf-configure.log"; exit 1; }
   cmake --build "$WORK/hackrf-build" -j"$JOBS" > "$WORK/hackrf-build.log" 2>&1 || { tail -40 "$WORK/hackrf-build.log"; exit 1; }
