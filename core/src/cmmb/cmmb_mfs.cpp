@@ -1,5 +1,6 @@
 // CMMB GY/T 220.2 multiplex frame → MPEG-TS (TEMPORARY player bridge). See cmmb_mfs.h.
 #include "dect2/cmmb/cmmb_mfs.h"
+#include <algorithm>
 #include <cstdlib>
 #include <cstring>
 #include <vector>
