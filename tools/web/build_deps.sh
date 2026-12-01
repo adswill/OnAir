@@ -59,6 +59,10 @@ else
   cmake --build "$WORK/hackrf-build" -j"$JOBS" > "$WORK/hackrf-build.log" 2>&1 || { tail -40 "$WORK/hackrf-build.log"; exit 1; }
   cmake --install "$WORK/hackrf-build" > "$WORK/hackrf-install.log" 2>&1
 fi
+# libhackrf's CMake always adds a SHARED target next to the static one, whatever BUILD_SHARED_LIBS says. Under Emscripten that is a
+# wasm side module, and -lhackrf picks it before libhackrf.a: the app then wants libhackrf.so at run time ("404 libhackrf.so") and never
+# starts. Keep only the static library.
+rm -f "$PREFIX"/lib/libhackrf.so*
 
 if have libavcodec; then
   echo "FFmpeg $FFMPEG_VER: cached"
