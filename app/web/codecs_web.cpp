@@ -129,6 +129,7 @@ extern "C" EMSCRIPTEN_KEEPALIVE int onair_web_put_codec(const char* name, const 
     const size_t w = fwrite(data, 1, (size_t)n, f);
     fclose(f);
     gRescan = true;
+    webStoreFlushNow();   // as the import: kept across reloads
     return (int)w;
 }
 
