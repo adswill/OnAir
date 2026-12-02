@@ -43,6 +43,7 @@ std::unique_ptr<IqSource> makeRsa(const DeviceInfo& d);
 // ---- signalhound (Signal Hound BB60 / SP145 / SM200 through the BB, SP and SM APIs, source_signalhound.cpp)
 void listSignalHound(std::vector<DeviceInfo>& out);
 std::unique_ptr<IqSource> makeSignalHound(const DeviceInfo& d);
+std::unique_ptr<TxSink> makeSignalHoundTx(const DeviceInfo& d);
 #ifdef DECT2_HAVE_RFNM
 // ---- rfnm
 void listRfnm(std::vector<DeviceInfo>& out);
@@ -112,6 +113,7 @@ std::unique_ptr<TxSink> makeNativeTxSink(const DeviceInfo& d) {
     if (d.board == "pluto") return native::makePlutoTx(d);
     if (d.board == "usrp") return native::makeUsrpTx(d);
     if (d.board == "spectran") return native::makeSpectranTx(d);   // ---- spectran
+    if (d.board == "signalhound") return native::makeSignalHoundTx(d);   // ---- signalhound (the VSG60A / VSG200 generators)
     return nullptr;
 }
 

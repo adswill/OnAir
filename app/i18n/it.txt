@@ -7612,7 +7612,7 @@ Download the RSA API for Linux from tek.com (Support > Software, search for "RSA
 Open the RSA API download	Apri il download della RSA API
 Tektronix RSA notes	Note Tektronix RSA
 Signal Hound BB60, SP145 or SM200: a USB real-time spectrum analyser, with 27 to 40 MHz of live bandwidth.	Signal Hound BB60, SP145 o SM200: un analizzatore di spettro in tempo reale su USB, con 27-40 MHz di banda in diretta.
-Signal Hound BB60, SP145 or SM200: a real-time spectrum analyser on USB 3. Needs Signal Hound's API library. Receive only.	Signal Hound BB60, SP145 o SM200: un analizzatore di spettro in tempo reale su USB 3. Richiede la libreria API di Signal Hound. Solo ricezione.
+Signal Hound BB60, SP145 or SM200: a real-time spectrum analyser on USB 3 (a VSG60A: a signal generator, to transmit). Needs Signal Hound's API library.	Signal Hound BB60, SP145 o SM200: un analizzatore di spettro in tempo reale su USB 3 (un VSG60A: un generatore di segnali, per trasmettere). Richiede la libreria API di Signal Hound.
 Install the Signal Hound API	Installa la API di Signal Hound
 OnAir drives the Signal Hound BB60, SP145 and SM200 through Signal Hound's API libraries, which come with Spike and with Signal Hound's SDK. OnAir cannot include them.	OnAir pilota i Signal Hound BB60, SP145 e SM200 tramite le librerie API di Signal Hound, che arrivano con Spike e con l'SDK di Signal Hound. OnAir non può includerle.
 Signal Hound offers its APIs for Windows and Linux. On a Mac, use the analyser from a Windows or Linux computer.	Signal Hound offre le sue API per Windows e Linux. Su un Mac, usa l'analizzatore da un computer Windows o Linux.

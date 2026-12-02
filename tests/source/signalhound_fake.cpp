@@ -1,14 +1,16 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
-// A fake of Signal Hound's three device APIs (bb_api, sp_api, sm_api) for tests/source/test_signalhound.cpp: the functions
+// A fake of Signal Hound's device APIs (bb_api, sp_api, sm_api and vsg_api) for tests/source/test_signalhound.cpp: the functions
 // source_signalhound.cpp loads, with the same names and the declarations of core/src/source/signalhound_api_min.h, all in this one
-// library (the test copies it under the three names). Each family lists its devices (a BB60D and a BB60C, two SP145, an SM200B and an
+// library (the test copies it under their names). Each family lists its devices (a BB60D and a BB60C, two SP145, an SM200B and an
 // SM435B), keeps what was set, and plays a tone in float I/Q blocks (an eighth of a turn per sample: +rate/8, at half the reference
 // level, in the APIs' scale where I*I + Q*Q is mW). It behaves as the API manuals say: the list has the devices this program has not
-// opened; a setting only counts at the next configure, which ends the stream that runs; a read waits for its samples.
+// opened; a setting only counts at the next configure, which ends the stream that runs; a read waits for its samples; a reset closes
+// the device, which is then away for a moment.
 // fake_sh_num / fake_sh_set let the test look at the state and steer it; the keys start with "bb.", "sp." or "sm.".
 #include "../../core/src/source/signalhound_api_min.h"
+#include <algorithm>
 #include <chrono>
 #include <cmath>
 #include <cstdio>
@@ -37,7 +39,8 @@ void bump(const std::string& k) { num[k] = get(k) + 1; }
 struct Dev {
     bool open = false, streaming = false;
     double centre = 1e9, ref = -20, bw = 0;   // what was set
-    int dec = 1, dtype = -1, extRef = 0, filter = 0;
+    int dec = 1, dtype = -1, extRef = 0, filter = 0, presel = 1, gps = 0, lte = 0;
+    bool lteRun = false;
     double centreRun = 1e9, refRun = -20;     // what the stream runs with: taken at the configure
     int decRun = 1;
     long long produced = 0;                   // samples of this stream
@@ -50,7 +53,8 @@ struct Fam {
     int count() const { return (int)get(p + "count", 1); }
     Dev* at(int device) { return device >= 0 && device < 2 && d[device].open ? &d[device] : nullptr; }
 };
-Fam bb{"bb.", 40e6, 8192, 23000001, {}}, sp{"sp.", 61.44e6, 4096, 24000001, {}}, sm{"sm.", 50e6, 4096, 22000001, {}};
+Fam bb{"bb.", 40e6, 8192, 23000001, {}}, sp{"sp.", 61.44e6, 8192, 24000001, {}}, sm{"sm.", 50e6, 4096, 22000001, {}};
+double rateOf(const Fam& f, const Dev& d) { return (d.lteRun ? 61.44e6 : f.base) / d.decRun; }
 
 // the serials of the devices that are not open, as the APIs list them
 int listOf(Fam& f, int* serials, int* index, int room) {
@@ -67,6 +71,7 @@ int listOf(Fam& f, int* serials, int* index, int room) {
 Status openOf(Fam& f, int* device, int serial) {
     const int i = serial - f.serial0;
     if (!device || i < 0 || i >= f.count() || i >= 2 || get(f.p + "busy") > 0) return kErrNotFound;
+    if (get(f.p + "booting") > 0) { num[f.p + "booting"] = get(f.p + "booting") - 1; bump(f.p + "open_while_booting"); return kErrNotFound; }   // after a reset
     if (f.d[i].open) { bump(f.p + "open_twice"); return kErrNotFound; }
     f.d[i] = Dev{};
     f.d[i].open = true;
@@ -79,6 +84,24 @@ Status closeOf(Fam& f, int device) {
     if (!d) return kErrNotOpen;
     d->open = d->streaming = false;
     bump(f.p + "close");
+    return kNoError;
+}
+// a full reset: the device is closed (the BB API leaves that to the program) and is not there for the next two tries to open it
+Status presetOf(Fam& f, int device, bool closes) {
+    Dev* d = f.at(device);
+    if (!d) return kErrNotOpen;
+    d->streaming = false;
+    if (closes) { d->open = false; bump(f.p + "close"); }
+    num[f.p + "booting"] = 2;
+    bump(f.p + "preset");
+    return kNoError;
+}
+// a setting that the device only takes while it is idle
+Status idleSet(Fam& f, int device, int Dev::*field, int value) {
+    Dev* d = f.at(device);
+    if (!d) return kErrNotOpen;
+    if (d->streaming) { bump(f.p + "io_while_streaming"); return kErrGeneric; }
+    d->*field = value;
     return kNoError;
 }
 Status abortOf(Fam& f, int device) {
@@ -121,6 +144,7 @@ Status startOf(Fam& f, int device) {
     d->centreRun = d->centre;
     d->refRun = d->ref;
     d->decRun = d->dec;
+    d->lteRun = d->lte != 0;
     d->produced = 0;
     d->streaming = true;
     num[f.p + "centre_run"] = d->centreRun;
@@ -130,13 +154,16 @@ Status startOf(Fam& f, int device) {
     num[f.p + "dtype_run"] = d->dtype;
     num[f.p + "ext_ref_run"] = d->extRef;
     num[f.p + "filter_run"] = d->filter;
+    num[f.p + "presel_run"] = d->presel;
+    num[f.p + "gps_run"] = d->gps;
+    num[f.p + "lte_run"] = d->lte;
     bump(f.p + "start");
     return kNoError;
 }
 Status paramsOf(Fam& f, int device, double* rate, double* bw) {
     Dev* d = f.at(device);
     if (!d || !d->streaming) return kErrNotOpen;
-    if (rate) *rate = f.base / d->decRun;
+    if (rate) *rate = rateOf(f, *d);
     if (bw) *bw = d->bw;
     return kNoError;
 }
@@ -164,7 +191,7 @@ Status readOf(Fam& f, int device, void* iq, int pairs, int* lost) {
     if (lost) *lost = get(f.p + "loss") > 0 ? 1 : 0;
     bump(f.p + "blocks");
     num[f.p + "pairs"] = pairs;
-    num[f.p + "run_rate"] = f.base / d->decRun;
+    num[f.p + "run_rate"] = rateOf(f, *d);
     return (Status)get(f.p + "status");
 }
 
@@ -189,6 +216,7 @@ FAKE_EXPORT Status bbGetSerialNumberList2(int serials[kBbMaxDevices], int types[
 FAKE_EXPORT Status bbOpenDeviceBySerialNumber(int* device, int serial) { LOCK; return openOf(bb, device, serial); }
 FAKE_EXPORT Status bbCloseDevice(int device) { LOCK; return closeOf(bb, device); }
 FAKE_EXPORT Status bbAbort(int device) { LOCK; return abortOf(bb, device); }
+FAKE_EXPORT Status bbPreset(int device) { LOCK; return presetOf(bb, device, false); }
 FAKE_EXPORT Status bbConfigureGainAtten(int device, int gain, int atten) {
     LOCK;
     if (!bb.at(device)) return kErrNotOpen;
@@ -250,6 +278,8 @@ FAKE_EXPORT Status bbGetIQUnpacked(int device, void* iq, int pairs, int* trigger
         d->extRef = ref;                                                                                                                   \
         return kNoError;                                                                                                                   \
     }                                                                                                                                      \
+    FAKE_EXPORT Status pre##SetPreselector(int device, int on) { LOCK; return idleSet(fam, device, &Dev::presel, on); }                    \
+    FAKE_EXPORT Status pre##SetGPSTimebaseUpdate(int device, int on) { LOCK; return idleSet(fam, device, &Dev::gps, on); }                 \
     FAKE_EXPORT Status pre##Configure(int device, int mode) { LOCK; return mode == 3 ? startOf(fam, device) : kErrGeneric; }               \
     FAKE_EXPORT Status pre##GetIQParameters(int device, double* rate, double* bw) { LOCK; return paramsOf(fam, device, rate, bw); }        \
     FAKE_EXPORT Status pre##GetIQ(int device, void* iq, int pairs, double* triggers, int triggerCount, int64_t* ns, int purge, int* loss, int* remaining) { \
@@ -268,6 +298,8 @@ FAKE_EXPORT Status spGetDeviceList(int* serials, int* count) {
     *count = listOf(sp, serials, nullptr, *count);   // (the size of the array on the way in)
     return kNoError;
 }
+FAKE_EXPORT Status spPresetDevice(int device) { LOCK; return presetOf(sp, device, true); }
+FAKE_EXPORT Status smPreset(int device) { LOCK; return presetOf(sm, device, true); }
 FAKE_EXPORT Status spSetIQSoftwareFilter(int device, int on) { LOCK; Dev* d = sp.at(device); if (!d) return kErrNotOpen; d->filter = on; return kNoError; }
 FAKE_EXPORT Status spSetIQBandwidth(int device, double bw) { LOCK; Dev* d = sp.at(device); if (!d) return kErrNotOpen; d->bw = bw; return kNoError; }
 
@@ -279,12 +311,131 @@ FAKE_EXPORT Status smGetDeviceList2(int* serials, int* types, int* count) {
     if (count) *count = n;
     return kNoError;
 }
-FAKE_EXPORT Status smSetIQBaseSampleRate(int device, int base) { LOCK; if (!sm.at(device)) return kErrNotOpen; num["sm.base"] = base; return kNoError; }
+FAKE_EXPORT Status smSetIQBaseSampleRate(int device, int base) { LOCK; Dev* d = sm.at(device); if (!d) return kErrNotOpen; d->lte = base; num["sm.base"] = base; return kNoError; }
 FAKE_EXPORT Status smSetIQBandwidth(int device, int filter, double bw) {
     LOCK;
     Dev* d = sm.at(device);
     if (!d) return kErrNotOpen;
     d->filter = filter;
     d->bw = bw;
+    return kNoError;
+}
+
+// ------------------------------------------------------------------ vsg_api: one VSG60A (and a VSG200 with "vsg.count" 2)
+namespace {
+struct Gen {
+    bool open = false, rf = true;
+    double freq = 1e9, level = -10, rate = 1e6;
+    int timebase = 0;
+    double t0 = 0;            // when the first sample of this run was submitted
+    long long sent = 0;       // samples of this run
+} gen[2];
+constexpr int kGenSerial0 = 25000001;
+double nowSec() { return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count(); }
+Gen* genAt(int h) { return h >= 0 && h < 2 && gen[h].open ? &gen[h] : nullptr; }
+} // namespace
+
+FAKE_EXPORT const char* vsgGetErrorString(Status s) { return s == kNoError ? "No error" : "Fake VSG error"; }
+FAKE_EXPORT const char* vsgGetAPIVersion(void) { return "0.0.fake"; }
+FAKE_EXPORT Status vsgGetDeviceList2(int* serials, int* types, int* count) {
+    LOCK;
+    if (!serials || !types || !count) return kErrGeneric;
+    bump("vsg.list");
+    int n = 0;
+    for (int i = 0; i < (int)get("vsg.count", 1) && i < 2 && n < *count; i++) {
+        if (gen[i].open) continue;
+        serials[n] = kGenSerial0 + i;
+        types[n++] = i == 0 ? kVsgType60 : kVsgType200;
+    }
+    *count = n;
+    return kNoError;
+}
+FAKE_EXPORT Status vsgOpenDeviceBySerial(int* handle, int serial) {
+    LOCK;
+    const int i = serial - kGenSerial0;
+    if (!handle || i < 0 || i >= (int)get("vsg.count", 1) || i >= 2 || get("vsg.busy") > 0 || gen[i].open) return kErrNotFound;
+    gen[i] = Gen{};
+    gen[i].open = true;
+    *handle = i;
+    bump("vsg.open");
+    return kNoError;
+}
+FAKE_EXPORT Status vsgCloseDevice(int h) { LOCK; Gen* g = genAt(h); if (!g) return kErrNotOpen; g->open = false; bump("vsg.close"); return kNoError; }
+FAKE_EXPORT Status vsgAbort(int h) { LOCK; Gen* g = genAt(h); if (!g) return kErrNotOpen; g->sent = 0; bump("vsg.abort"); return kNoError; }
+FAKE_EXPORT Status vsgSetRFOutputState(int h, int on) {
+    LOCK;
+    Gen* g = genAt(h);
+    if (!g) return kErrNotOpen;
+    g->rf = on != 0;
+    num["vsg.rf"] = on;
+    if (!on) num["vsg.sent_at_off"] = get("vsg.samples");
+    return kNoError;
+}
+FAKE_EXPORT Status vsgSetTimebase(int h, int state) { LOCK; Gen* g = genAt(h); if (!g) return kErrNotOpen; g->timebase = state; num["vsg.timebase"] = state; return kNoError; }
+FAKE_EXPORT Status vsgSetFrequency(int h, double hz) {
+    LOCK;
+    Gen* g = genAt(h);
+    if (!g) return kErrNotOpen;
+    if (hz <= 0) return kErrGeneric;
+    g->freq = hz;
+    num["vsg.freq"] = hz;
+    bump("vsg.set_freq");
+    return kNoError;
+}
+FAKE_EXPORT Status vsgSetLevel(int h, double dbm) {
+    LOCK;
+    Gen* g = genAt(h);
+    if (!g) return kErrNotOpen;
+    Status r = kNoError;
+    if (dbm > kVsgMaxLevelDbm) { dbm = kVsgMaxLevelDbm; r = kVsgSettingClamped; }
+    if (dbm < kVsgMinLevelDbm) { dbm = kVsgMinLevelDbm; r = kVsgSettingClamped; }
+    g->level = dbm;
+    num["vsg.level"] = dbm;
+    return r;
+}
+FAKE_EXPORT Status vsgSetSampleRate(int h, double rate) {
+    LOCK;
+    Gen* g = genAt(h);
+    if (!g) return kErrNotOpen;
+    if (rate < kVsgMinRateHz || rate > kVsgMaxRateHz) return kErrGeneric;
+    if (g->sent > 0) bump("vsg.rate_while_sending");
+    g->rate = rate;
+    num["vsg.rate"] = rate;
+    return kNoError;
+}
+FAKE_EXPORT Status vsgGetSampleRate(int h, double* rate) { LOCK; Gen* g = genAt(h); if (!g || !rate) return kErrNotOpen; *rate = g->rate; return kNoError; }
+// The queue holds a fifth of a second: the call waits until the samples fit, as the generator's does
+FAKE_EXPORT Status vsgSubmitIQ(int h, float* iq, int pairs) {
+    double wait = 0;
+    {
+        LOCK;
+        Gen* g = genAt(h);
+        if (!g || !iq || pairs <= 0) return kErrNotOpen;
+        if (get("vsg.fail_after") > 0 && get("vsg.samples") >= get("vsg.fail_after")) { num["vsg.fail_after"] = 0; bump("vsg.failed"); return kErrGeneric; }
+        if (!g->rf) bump("vsg.submit_while_off");
+        if (g->sent == 0) g->t0 = nowSec();
+        double peak = get("vsg.peak");
+        for (int k = 0; k < 2 * pairs; k++) peak = std::max(peak, (double)std::fabs(iq[k]));
+        num["vsg.peak"] = peak;
+        num["vsg.first_i"] = get("vsg.samples") == 0 ? iq[0] : get("vsg.first_i");
+        g->sent += pairs;
+        num["vsg.samples"] = get("vsg.samples") + pairs;
+        bump("vsg.submits");
+        wait = double(g->sent) / g->rate - 0.2 - (nowSec() - g->t0);   // how far the queue is beyond its fifth of a second
+    }
+    if (wait > 0) std::this_thread::sleep_for(std::chrono::duration<double>(wait));
+    return kNoError;
+}
+FAKE_EXPORT Status vsgFlushAndWait(int h) {
+    double wait = 0;
+    {
+        LOCK;
+        Gen* g = genAt(h);
+        if (!g) return kErrNotOpen;
+        if (g->sent > 0) wait = double(g->sent) / g->rate - (nowSec() - g->t0);   // until the last sample has left
+        g->sent = 0;
+        bump("vsg.flush");
+    }
+    if (wait > 0) std::this_thread::sleep_for(std::chrono::duration<double>(wait));
     return kNoError;
 }

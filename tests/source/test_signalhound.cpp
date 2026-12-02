@@ -4,8 +4,10 @@
 // The Signal Hound driver (source_signalhound.cpp) against the fake of the three APIs (signalhound_fake.cpp), once for each family
 // (BB60, SP145, SM200): a device in use elsewhere, the list, the rate steps, the reference level and the sample scale, the order of
 // I and Q, retunes and a new rate (the stream ended and started again), the reference input, a stop that keeps the device open, a
-// reference level the device refuses, a stream that does not start, an unplug, and a second source for the same device.
-// With "one" as the second argument only bb_api is there: the other two families are simply not listed.
+// reference level the device refuses, a stream that does not start, a reset at the open, an unplug, a second source for the same
+// device, a gain change inside one step of the device (the stream goes on), the preselector, the GPS and the LTE rates.
+// Then the VSG60A generator (vsg_api) as a transmitter. With "one" as the second argument only bb_api is there: the other families
+// are simply not listed.
 // Never touches a real device. The fake behaves as the API manuals say and as the BB60D that was measured (docs/SIGNAL-HOUND.md).
 #include "../../core/src/source/native_common.h"
 #include <filesystem>
@@ -15,6 +17,7 @@ using namespace dect2;
 namespace dect2 { namespace native {
 void listSignalHound(std::vector<DeviceInfo>& out);
 std::unique_ptr<IqSource> makeSignalHound(const DeviceInfo& d);
+std::unique_ptr<TxSink> makeSignalHoundTx(const DeviceInfo& d);
 } }
 
 static int failures = 0;
@@ -58,6 +61,10 @@ struct Family {
     int steps;
     double minHz, maxHz, maxHz2;
     double bw2M;            // the bandwidth asked for with the rate for 2 Msps (1/16 of the full rate)
+    double maxRate;         // the fastest rate in the list (an SM200 has a second base rate)
+    double gainMax;         // the end of the gain slider: the reference level is 20 dBm minus it
+    size_t settings;        // how many radio settings the family lists
+    int overflow;           // the status the family's read returns for an overdriven converter
 };
 
 static void family(const Family& f, const std::vector<DeviceInfo>& all) {
@@ -76,8 +83,8 @@ static void family(const Family& f, const std::vector<DeviceInfo>& all) {
     const DeviceInfo dev = *found;
     CHECK(dev.board == "signalhound" && dev.kind == DeviceInfo::Native && dev.serial == serial && dev.nativeArgs == args);
     CHECK(dev.name == std::string("Signal Hound ") + f.model + " " + serial + " (experimental)");
-    CHECK(dev.maxRateHz == f.base && dev.minRateHz == f.base / double(1 << (f.steps - 1)) && dev.minFreqHz == f.minHz && dev.maxFreqHz == f.maxHz && !dev.canTransmit);
-    CHECK(dev.gainMinDb == 0 && dev.gainMaxDb == 60 && dev.settings.size() == 2);
+    CHECK(dev.maxRateHz == f.maxRate && dev.minRateHz == f.base / double(1 << (f.steps - 1)) && dev.minFreqHz == f.minHz && dev.maxFreqHz == f.maxHz && !dev.canTransmit);
+    CHECK(dev.gainMinDb == 0 && dev.gainMaxDb == f.gainMax && dev.settings.size() == f.settings);
     CHECK(num("open") == 0);
     for (const char* badArgs : {"nonsense", "xx|BB60D|1", "bb|BB60D|", "bb||5", "bb|BB60D|12a"}) {
         DeviceInfo bad = dev;
@@ -117,32 +124,78 @@ static void family(const Family& f, const std::vector<DeviceInfo>& all) {
         CHECK(num("run_rate") == rate2M && num("pairs") == std::floor(rate2M / 50));
         // a retune: the frequency with a correction, the reference level (the scale follows it). A setting only counts at the next
         // configure, so the stream is ended, set and started again
-        t.centerHz = 7.1e6; t.radio = {{"ppm", "10"}}; t.gainDb = 50;
+        t.centerHz = 7.1e6; t.radio = {{"ppm", "10"}}; t.gainDb = 35;
         CHECK(rx->retune(t, err));
-        CHECK(approx(num("centre_run"), 7.1e6 / (1 + 10e-6), 1e-3) && num("ref_run") == -30);
+        CHECK(approx(num("centre_run"), 7.1e6 / (1 + 10e-6), 1e-3) && num("ref_run") == -15);
         CHECK(num("start") == 2 && num("abort") == 1 && num("open") == 1);
         CHECK(tone(ring, mag, step) && approx(mag, 0.5, 0.01) && approx(step, kPi / 4, 1e-3));
         // the same settings again: nothing is stopped
         CHECK(rx->retune(t, err));
         CHECK(num("start") == 2 && num("abort") == 1);
-        // a gain beyond the top is taken as the top: -40 dBm
-        t.gainDb = 130;
-        CHECK(rx->retune(t, err) && num("ref_run") == -40 && num("start") == 3);
+        // 2 dB more gain: the device stays on its 5 dB step (-15 dBm), the stream is not touched, and the samples are 2 dB larger
+        t.gainDb = 37;
+        CHECK(rx->retune(t, err));
+        CHECK(num("start") == 2 && num("abort") == 1 && num("ref_run") == -15);
+        CHECK(tone(ring, mag, step) && approx(mag, 0.5 * std::pow(10.0, 2.0 / 20), 0.01) && approx(step, kPi / 4, 1e-3));
+        // 7 dB more, across a multiple of 5 dB: -22 dBm is still served from the -15 dBm step (a look of the auto gain there and back
+        // does not switch the attenuator)
+        t.gainDb = 42;
+        CHECK(rx->retune(t, err) && num("start") == 2 && num("ref_run") == -15);
+        CHECK(tone(ring, mag, step) && approx(mag, 0.5 * std::pow(10.0, 7.0 / 20), 0.01));
+        t.gainDb = 35;
+        CHECK(rx->retune(t, err) && num("start") == 2);
         CHECK(tone(ring, mag, step) && approx(mag, 0.5, 0.01));
-        t.gainDb = 50;
-        CHECK(rx->retune(t, err) && num("start") == 4);
+        // 8 dB more: the device follows to the step of that level (-23 dBm: -20 dBm); a level above its step sends it up again
+        // (-19 dBm: -15 dBm), since the device must not be set below what was asked for
+        t.gainDb = 43;
+        CHECK(rx->retune(t, err) && num("start") == 3 && num("ref_run") == -20);
+        CHECK(tone(ring, mag, step) && approx(mag, 0.5 * std::pow(10.0, 3.0 / 20), 0.01));
+        t.gainDb = 44;
+        CHECK(rx->retune(t, err) && num("start") == 3 && num("ref_run") == -20);
+        t.gainDb = 39;
+        CHECK(rx->retune(t, err) && num("start") == 4 && num("ref_run") == -15);
+        CHECK(tone(ring, mag, step) && approx(mag, 0.5 * std::pow(10.0, 4.0 / 20), 0.01));
+        t.gainDb = 35;
+        CHECK(rx->retune(t, err) && num("start") == 4 && num("ref_run") == -15);
+        // a gain beyond the top is taken as the top
+        t.gainDb = 130;
+        CHECK(rx->retune(t, err) && num("ref_run") == 20 - f.gainMax && num("start") == 5);
+        CHECK(tone(ring, mag, step) && approx(mag, 0.5, 0.01));
+        t.gainDb = 35;
+        CHECK(rx->retune(t, err) && num("start") == 6 && num("ref_run") == -15);
         // the reference input: set while the stream is ended, and switched off again
         t.radio = {{"clock", "external"}};
         CHECK(rx->retune(t, err));
-        CHECK(num("ext_ref_run") == 1 && num("start") == 5 && num("io_while_streaming") == 0);
+        CHECK(num("ext_ref_run") == 1 && num("start") == 7 && num("io_while_streaming") == 0);
         CHECK(tone(ring, mag, step) && approx(step, kPi / 4, 1e-3));
         t.radio.clear();
         CHECK(rx->retune(t, err));
-        CHECK(num("ext_ref_run") == 0 && num("start") == 6 && num("io_while_streaming") == 0);
+        CHECK(num("ext_ref_run") == 0 && num("start") == 8 && num("io_while_streaming") == 0);
+        // the settings a family has: the preselector, the GPS, the LTE rates. Each is set while the stream is ended; a family
+        // without one leaves the stream alone
+        const bool spsm = std::string(fam) != "bb", smOnly = std::string(fam) == "sm";
+        double starts = 8;
+        t.radio = {{"presel", "0"}};
+        CHECK(rx->retune(t, err));
+        if (spsm) starts++;
+        CHECK(num("start") == starts && num("io_while_streaming") == 0 && (!spsm || num("presel_run") == 0));
+        t.radio = {{"gps", "1"}};
+        CHECK(rx->retune(t, err));
+        if (spsm) starts++;   // the preselector back on and the GPS on: one restart for both
+        CHECK(num("start") == starts && num("io_while_streaming") == 0 && (!spsm || (num("presel_run") == 1 && num("gps_run") == 1)));
+        t.radio = {{"lte", "1"}};
+        CHECK(rx->retune(t, err));
+        if (spsm) starts++;
+        CHECK(num("start") == starts && (!smOnly || (num("lte_run") == 1 && rx->sampleRate() == 61.44e6 / 16)));
+        CHECK(tone(ring, mag, step) && approx(step, kPi / 4, 1e-3));
+        t.radio.clear();
+        CHECK(rx->retune(t, err));
+        if (smOnly) starts++;
+        CHECK(num("start") == starts && rx->sampleRate() == rate2M && num("io_while_streaming") == 0);
         // another rate
         t.sampleRate = f.base / 4 - 1000;
         CHECK(rx->retune(t, err));
-        CHECK(num("dec_run") == 4 && rx->sampleRate() == f.base / 4 && num("start") == 7);
+        CHECK(num("dec_run") == 4 && rx->sampleRate() == f.base / 4 && num("start") == starts + 1);
         CHECK(tone(ring, mag, step) && approx(step, kPi / 4, 1e-3) && num("run_rate") == f.base / 4);
         // every step: the exact rate, the widest and the narrowest at the ends
         for (int k = 0; k < f.steps; k++) {
@@ -199,9 +252,11 @@ static void family(const Family& f, const std::vector<DeviceInfo>& all) {
         // ---- lost samples and an overdriven input are said in the log; the stream goes on
         err.clear();
         CHECK(rx->start(t, ring, err));
+        CHECK(tone(ring, mag, step) && rx->adcOverloadSamples() == 0);
         setv("loss", 1);
-        setv("status", 2);   // (a warning: the ADC overflow of the BB and the SM API)
+        setv("status", f.overflow);   // (a warning: the family's "ADC overflow")
         CHECK(tone(ring, mag, step) && approx(mag, 0.5, 0.01));
+        CHECK(rx->adcOverloadSamples() >= 8192);   // the samples of those blocks are counted for the gain meter
         setv("loss", 0);
         setv("status", 0);
         rx->stop();
@@ -214,9 +269,15 @@ static void family(const Family& f, const std::vector<DeviceInfo>& all) {
         CHECK(!rx->start(t, ring, err));
         CHECK(err.find("did not start") != std::string::npos && num("close") > closes);
         setv("fail_start", 0);
+        // the next start opens the device again, this time with the reset the radio settings ask for: the device is reset, is away
+        // for two tries, and opens
+        const double opens = num("open");
+        t.radio = {{"reset", "1"}};
         err.clear();
         CHECK(rx->start(t, ring, err));
+        CHECK(num("preset") == 1 && num("open_while_booting") == 2 && num("open") == opens + 2);
         CHECK(tone(ring, mag, step) && approx(mag, 0.5, 0.01));
+        t.radio.clear();
     }
     {
         // ---- unplugged while it streams: the device is closed, then looked for and opened again
@@ -259,6 +320,90 @@ static void family(const Family& f, const std::vector<DeviceInfo>& all) {
     }
 }
 
+// The VSG60A generator: listed as a radio that only transmits, the level, the rate and the frequency it is set to, the pace of the
+// writes (the generator's queue is a fifth of a second), a retune while it sends, the end, and a generator that goes away.
+static void generator(const std::vector<DeviceInfo>& all) {
+    const char* fam = "vsg";
+    auto num = [&](const char* k) { return numFn((std::string("vsg.") + k).c_str()); };
+    auto setv = [&](const char* k, double v) { setFn((std::string("vsg.") + k).c_str(), v); };
+    const DeviceInfo* found = nullptr;
+    for (const auto& d : all) if (d.nativeArgs.rfind("vsg|", 0) == 0) found = &d;
+    CHECK(found != nullptr);
+    if (!found) return;
+    const DeviceInfo dev = *found;
+    CHECK(dev.board == "signalhound" && dev.nativeArgs == "vsg|VSG60A|25000001" && dev.name == "Signal Hound VSG60A 25000001 (generator, experimental)");
+    CHECK(dev.canTransmit && dev.txMinRateHz == 12.5e3 && dev.txMaxRateHz == 54e6 && dev.txGainMinDb == -120 && dev.txGainMaxDb == 10);
+    CHECK(dev.minFreqHz == 30e6 && dev.maxFreqHz == 6e9 && num("open") == 0);
+    {
+        // as a receiver it says what it is
+        auto rx = native::makeSignalHound(dev);
+        IqRing ring(1 << 16);
+        TuneSettings t;
+        std::string err;
+        CHECK(rx && !rx->start(t, ring, err));
+        CHECK(err.find("only transmits") != std::string::npos);
+    }
+    DeviceInfo notGen = dev;
+    notGen.nativeArgs = "bb|BB60D|23000001";
+    CHECK(native::makeSignalHoundTx(notGen) == nullptr);   // an analyser has no transmitter
+
+    auto tx = native::makeSignalHoundTx(dev);
+    CHECK(tx != nullptr);
+    if (!tx) return;
+    TxTune t;
+    t.centerHz = 433.92e6; t.offsetHz = 1000; t.sampleRate = 1e6; t.gainDb = -30; t.radio = {{"ppm", "10"}};
+    std::string err;
+    setv("busy", 1);
+    CHECK(!tx->open(t, err) && err.find("did not open") != std::string::npos);
+    setv("busy", 0);
+    err.clear();
+    CHECK(tx->open(t, err));
+    if (!err.empty()) std::cerr << "vsg open: " << err << '\n';
+    CHECK(num("open") == 1 && num("rate") == 1e6 && tx->sampleRate() == 1e6 && num("level") == -30 && num("rf") == 1 && num("timebase") == 0);
+    CHECK(approx(num("freq"), (433.92e6 + 1000) / (1 + 10e-6), 1e-3));
+    CHECK(tx->name() == "Signal Hound VSG60A");
+    // a second sink for the same generator is refused
+    {
+        auto tx2 = native::makeSignalHoundTx(dev);
+        std::string e2;
+        CHECK(tx2 && !tx2->open(t, e2) && e2.find("already sending") != std::string::npos);
+    }
+    // one second of samples: the first 0.2 s fit the queue, the rest is taken at the generator's pace
+    std::vector<cf32> block(40000, cf32(0.5f, -0.25f));
+    const auto t0 = std::chrono::steady_clock::now();
+    for (int k = 0; k < 25; k++) CHECK(tx->write(block.data(), block.size(), err));
+    const double took = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
+    CHECK(took > 0.7 && took < 1.5);
+    CHECK(num("samples") == 1e6 && approx(num("peak"), 0.5, 1e-6) && approx(num("first_i"), 0.5, 1e-6) && num("submit_while_off") == 0);
+    // a retune while it sends: the frequency and the level follow, another rate is refused
+    t.centerHz = 434.5e6; t.gainDb = 30;   // (beyond the generator's +10 dBm: limited, with a note)
+    err.clear();
+    CHECK(tx->retune(t, err));
+    CHECK(approx(num("freq"), (434.5e6 + 1000) / (1 + 10e-6), 1e-3) && num("level") == 10 && err.find("limited") != std::string::npos);
+    t.sampleRate = 2e6;
+    err.clear();
+    CHECK(!tx->retune(t, err) && err.find("sample rate") != std::string::npos && num("rate_while_sending") == 0);
+    t.sampleRate = 1e6;
+    // the end: what is queued is sent, then the output is off; the generator stays open, and the next open does not open it again
+    tx->close();
+    CHECK(num("flush") == 1 && num("rf") == 0 && num("sent_at_off") == 1e6 && num("close") == 0);
+    t.radio = {{"clock", "external"}};
+    t.gainDb = -200;   // below the generator's range: -120 dBm
+    err.clear();
+    CHECK(tx->open(t, err));
+    CHECK(num("open") == 1 && num("timebase") == 1 && num("level") == -120 && num("rf") == 1);
+    // the generator goes away while it sends: the write says so, and the next open looks for it again
+    setv("fail_after", num("samples") + 40001);   // (one whole write goes through, the next one fails)
+    CHECK(tx->write(block.data(), block.size(), err));
+    err.clear();
+    CHECK(!tx->write(block.data(), block.size(), err) && err.find("did not take the samples") != std::string::npos);
+    tx->close();
+    CHECK(num("close") == 1);
+    err.clear();
+    CHECK(tx->open(t, err) && num("open") == 2);
+    tx->close();
+}
+
 int main(int argc, char** argv) {
     if (argc < 2) return 2;
     const bool one = argc > 2 && std::string(argv[2]) == "one";
@@ -275,14 +420,14 @@ int main(int argc, char** argv) {
     const char* pre = "lib"; const char* ext = ".so";
     setenv("DECT2_NATIVE_LIBDIR", dir.string().c_str(), 1);
 #endif
-    // the one fake library under the names of the three APIs. The copies are three libraries with a state each, so the test talks to
+    // the one fake library under the names of the four APIs. The copies are four libraries with a state each, so the test talks to
     // the one the driver loaded for each family.
     const char* fam = "main";
-    native::DynLib fakes[3];
-    double (*nums[3])(const char*) = {};
-    void (*sets[3])(const char*, double) = {};
-    const char* stems[3] = {"bb_api", "sp_api", "sm_api"};
-    for (int i = 0; i < (one ? 1 : 3); i++) {
+    native::DynLib fakes[4];
+    double (*nums[4])(const char*) = {};
+    void (*sets[4])(const char*, double) = {};
+    const char* stems[4] = {"bb_api", "sp_api", "sm_api", "vsg_api"};
+    for (int i = 0; i < (one ? 1 : 4); i++) {
         const auto file = dir / (std::string(pre) + stems[i] + ext);
         fs::copy_file(argv[1], file);
         if (!fakes[i].open({file.string()}) || !fakes[i].get(nums[i], "fake_sh_num") || !fakes[i].get(sets[i], "fake_sh_set")) return 2;
@@ -303,18 +448,21 @@ int main(int argc, char** argv) {
         CHECK(rx && !rx->start(t, ring, err));
         CHECK(err.find("Signal Hound API is not installed") != std::string::npos);
     } else {
-        CHECK(devs.size() == 3);
+        CHECK(devs.size() == 4);   // three analysers and the generator
         CHECK(nums[0]("bb.list") == 1 && nums[1]("sp.list") == 1 && nums[2]("sm.list") == 1);   // each library was asked once
         const Family fams[3] = {
-            {"bb", "BB60D", "BB60C", 23000001, 40e6, 14, 9e3, 6.4e9, 6e9, 2e6},
-            {"sp", "SP145", "SP145", 24000001, 61.44e6, 13, 9e3, 15e9, 15e9, 2.5e6},
-            {"sm", "SM200B", "SM435B", 22000001, 50e6, 13, 100e3, 20.6e9, 44.2e9, 2.4e6},
+            {"bb", "BB60D", "BB60C", 23000001, 40e6, 14, 9e3, 6.4e9, 6e9, 2e6, 40e6, 60, 3, 2},
+            {"sp", "SP145", "SP145", 24000001, 61.44e6, 14, 9e3, 15e9, 15e9, 2.5e6, 61.44e6, 50, 5, 3},
+            {"sm", "SM200B", "SM435B", 22000001, 50e6, 13, 100e3, 20.6e9, 44.2e9, 2.4e6, 61.44e6, 60, 6, 2},
         };
         for (int i = 0; i < 3; i++) {
             numFn = nums[i];
             setFn = sets[i];
             family(fams[i], devs);
         }
+        numFn = nums[3];
+        setFn = sets[3];
+        generator(devs);
         // the BB API has its own way to the reference input: port 1 of a BB60D
         CHECK(nums[0]("bb.set_io") == 2 && nums[0]("bb.gain") == -1);
         CHECK(nums[2]("sm.base") == 0 && nums[2]("sm.filter_run") == 1 && nums[1]("sp.filter_run") == 1);
