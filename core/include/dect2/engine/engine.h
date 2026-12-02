@@ -308,10 +308,10 @@ public:
     void webSourceCheck() {
         if (!src_) return;
         const std::string n = src_->statusNote();
-        const std::string k = "the HackRF did not start: ";
+        const std::string k = "the radio did not start: ";
         if (n.compare(0, k.size(), k) != 0) return;
         { std::lock_guard<std::mutex> lk(noteMu_); startErr_ = n.substr(k.size()); }
-        log("source start failed: " + n.substr(k.size()) + " (HackRF)");
+        log("source start failed: " + n.substr(k.size()));
         stop();
     }
 #endif

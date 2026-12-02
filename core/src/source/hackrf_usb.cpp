@@ -609,7 +609,8 @@ std::unique_ptr<TxSink> makeUsbHackrfTxSink(const std::string& serial) { return 
 // Browser build: libusb's WebUSB back end answers only on a worker thread (each call is passed to the page's main thread and
 // waits there for a JavaScript promise), so the main thread may neither call libusb nor wait for a thread that does: the page
 // would hang. Every USB step of the HackRF (open, settings, close) therefore runs, in order, on one worker of its own, and
-// start / retune / stop only queue the step and return. A start that fails is reported through statusNote().
+// start / retune / stop only queue the step and return. A start that fails is reported through statusNote(). The same wrapper
+// serves every USB radio of the browser build (webUsbWorkerSource: the RTL-SDR and the other native drivers, source.cpp).
 namespace {
 class UsbWorker {
 public:
@@ -632,20 +633,20 @@ private:
     std::vector<std::function<void()>> q_;
 };
 
-class WebHackrf : public IqSource {
+class WebUsbSource : public IqSource {
 public:
-    explicit WebHackrf(std::string serial) : inner_(std::make_shared<UsbHackrf>(std::move(serial))), st_(std::make_shared<State>()) {}
-    ~WebHackrf() override { stop(); }
+    explicit WebUsbSource(std::shared_ptr<IqSource> inner) : inner_(std::move(inner)), st_(std::make_shared<State>()) {}
+    ~WebUsbSource() override { stop(); }
     bool start(const TuneSettings& s, IqRing& ring, std::string& err) override {
         (void)err;
         rate_ = s.sampleRate;
-        { std::lock_guard<std::mutex> lk(st_->mu); st_->note = "opening the HackRF..."; }
+        { std::lock_guard<std::mutex> lk(st_->mu); st_->note = "opening the radio..."; }
         auto in = inner_; auto st = st_; IqRing* r = &ring;
         UsbWorker::get().post([in, st, s, r] {
             std::string e;
             const bool ok = in->start(s, *r, e);
             std::lock_guard<std::mutex> lk(st->mu);
-            st->note = ok ? std::string() : "the HackRF did not start: " + e;
+            st->note = ok ? std::string() : "the radio did not start: " + (e.empty() ? std::string("no reason given") : e);
         });
         return true;   // the result comes later (statusNote)
     }
@@ -659,21 +660,28 @@ public:
         auto in = inner_; auto st = st_;
         UsbWorker::get().post([in, st, s] {
             std::string e;
-            if (!in->retune(s, e) && !e.empty()) { std::lock_guard<std::mutex> lk(st->mu); st->note = "HackRF: " + e; }
+            if (!in->retune(s, e) && !e.empty()) { std::lock_guard<std::mutex> lk(st->mu); st->note = "radio: " + e; }
         });
         return true;
     }
     double sampleRate() const override { return rate_; }
     bool realtimeHardware() const override { return true; }
-    std::string statusNote() const override { std::lock_guard<std::mutex> lk(st_->mu); return st_->note; }
+    std::string statusNote() const override {
+        { std::lock_guard<std::mutex> lk(st_->mu); if (!st_->note.empty()) return st_->note; }
+        return inner_->statusNote();
+    }
 private:
     struct State { mutable std::mutex mu; std::string note; };
-    std::shared_ptr<UsbHackrf> inner_;
+    std::shared_ptr<IqSource> inner_;
     std::shared_ptr<State> st_;
     double rate_ = 0;
 };
 }  // namespace
-std::unique_ptr<IqSource> makeUsbHackrfSource(const std::string& serial) { return std::make_unique<WebHackrf>(serial); }
+std::unique_ptr<IqSource> webUsbWorkerSource(std::unique_ptr<IqSource> inner) {
+    if (!inner) return nullptr;
+    return std::make_unique<WebUsbSource>(std::shared_ptr<IqSource>(std::move(inner)));
+}
+std::unique_ptr<IqSource> makeUsbHackrfSource(const std::string& serial) { return webUsbWorkerSource(std::make_unique<UsbHackrf>(serial)); }
 #else
 std::unique_ptr<IqSource> makeUsbHackrfSource(const std::string& serial) { return std::make_unique<UsbHackrf>(serial); }
 #endif

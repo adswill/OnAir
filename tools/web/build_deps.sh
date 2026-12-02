@@ -5,7 +5,7 @@
 #   tools/web/build_deps.sh <prefix>
 # Needs emsdk on the PATH (emcc, em++, emar, emranlib, emnm, emconfigure, emcmake), make, cmake, pkg-config, curl, git.
 # Cache friendly: a library whose .pc file is already in <prefix> is skipped (CI caches the prefix).
-# libusb (WebUSB back end), libhackrf (host/libhackrf) and FFmpeg 8.0 (LGPL only, static, file protocol only, the same
+# libusb (WebUSB back end), libhackrf (host/libhackrf), librtlsdr (osmocom rtl-sdr, patched for WebUSB, see below) and FFmpeg 8.0 (LGPL only, static, file protocol only, the same
 # decoders and demuxers as tools/package/build_ffmpeg.sh). Radio libraries for SoapySDR, Hamlib, RFNM and Whisper are not built.
 set -euo pipefail
 PREFIX=${1:?usage: build_deps.sh <prefix>}
@@ -13,6 +13,7 @@ mkdir -p "$PREFIX"
 PREFIX=$(cd "$PREFIX" && pwd)
 LIBUSB_VER=1.0.29
 HACKRF_TAG=v2024.02.1
+RTLSDR_TAG=v2.0.2
 FFMPEG_VER=8.0
 JOBS=${DEPS_JOBS:-$(sysctl -n hw.ncpu 2>/dev/null || nproc)}
 WORK=$(mktemp -d)
@@ -63,6 +64,30 @@ fi
 # wasm side module, and -lhackrf picks it before libhackrf.a: the app then wants libhackrf.so at run time ("404 libhackrf.so") and never
 # starts. Keep only the static library.
 rm -f "$PREFIX"/lib/libhackrf.so*
+
+# librtlsdr, static: its six C files compiled directly (its CMake builds the command-line tools too). WebUSB cannot cancel a transfer
+# that waits for data, which rtlsdr_read_async's stop relies on: the patch below makes the callback stop resubmitting once the stream is
+# stopping (that transfer is then done), and the stop loop wait for the transfers still in flight, which come back with the next data
+# (the stick streams until it is closed), instead of freeing them under the browser. The app takes the functions from this library
+# (core/src/codec/wasm_libs.cpp: dlopen of librtlsdr in the browser).
+if have librtlsdr; then
+  echo "librtlsdr: cached"
+else
+  echo "librtlsdr $RTLSDR_TAG: building"
+  git clone -q --depth 1 --branch "$RTLSDR_TAG" https://github.com/osmocom/rtl-sdr.git "$WORK/rtlsdr"
+  R="$WORK/rtlsdr/src/librtlsdr.c"
+  perl -0pi -e 's/static void LIBUSB_CALL _libusb_callback\(struct libusb_transfer \*xfer\)\n\{/static void LIBUSB_CALL _libusb_callback_orig(struct libusb_transfer *xfer)\n{/' "$R"
+  perl -0pi -e 's/(\nint rtlsdr_wait_async\()/\n\/* OnAir web build: a transfer not resubmitted is marked done (CANCELLED), and nothing is resubmitted once stopping *\/\nstatic void LIBUSB_CALL _libusb_callback(struct libusb_transfer *xfer)\n{\n\trtlsdr_dev_t *dev = (rtlsdr_dev_t *)xfer->user_data;\n\tif (RTLSDR_RUNNING != dev->async_status) { xfer->status = LIBUSB_TRANSFER_CANCELLED; return; }\n\t_libusb_callback_orig(xfer);\n\tif (LIBUSB_TRANSFER_COMPLETED != xfer->status) xfer->status = LIBUSB_TRANSFER_CANCELLED;\n}\n$1/' "$R"
+  perl -0pi -e 's/\t\t\t\t\tif \(r < 0\)\n\t\t\t\t\t\tcontinue;\n\n\t\t\t\t\tnext_status = RTLSDR_CANCELING;/\t\t\t\t\t(void)r; \/* OnAir web build: not cancelled, still in flight: wait for it *\/\n\t\t\t\t\tnext_status = RTLSDR_CANCELING;/' "$R"
+  grep -q "_libusb_callback_orig(xfer);" "$R" && grep -q "still in flight: wait for it" "$R" || { echo "librtlsdr WebUSB patch did not apply"; exit 1; }
+  mkdir -p "$WORK/rtlsdr-obj" "$PREFIX/include" "$PREFIX/lib/pkgconfig"
+  for f in librtlsdr tuner_e4k tuner_fc0012 tuner_fc0013 tuner_fc2580 tuner_r82xx; do
+    emcc -O2 -pthread -Drtlsdr_STATIC -I"$WORK/rtlsdr/include" -I"$PREFIX/include/libusb-1.0" -c "$WORK/rtlsdr/src/$f.c" -o "$WORK/rtlsdr-obj/$f.o" -w
+  done
+  emar rcs "$PREFIX/lib/librtlsdr.a" "$WORK"/rtlsdr-obj/*.o
+  cp "$WORK/rtlsdr/include/rtl-sdr.h" "$WORK/rtlsdr/include/rtl-sdr_export.h" "$PREFIX/include/"
+  printf 'prefix=%s\nlibdir=${prefix}/lib\nincludedir=${prefix}/include\n\nName: librtlsdr\nDescription: rtl-sdr (WebUSB patched)\nVersion: 2.0.2\nRequires: libusb-1.0\nLibs: -L${libdir} -lrtlsdr\nCflags: -I${includedir} -Drtlsdr_STATIC\n' "$PREFIX" > "$PREFIX/lib/pkgconfig/librtlsdr.pc"
+fi
 
 if have libavcodec; then
   echo "FFmpeg $FFMPEG_VER: cached"

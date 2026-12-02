@@ -8,7 +8,8 @@
 // CMakeLists.txt): a name that is one of these libraries opens its module from the codecs folder (libfaad.wasm, libfdk-aac.wasm ...),
 // and each function asked for is a stand-in with the same signature that runs the call on the module's thread, copying the buffers
 // between OnAir's memory and the module's. A pointer the library returns (a handle) is its address in the module's memory: OnAir only
-// passes it back. Every other dlopen goes to the C library as before (it finds nothing in the browser).
+// passes it back. librtlsdr is linked in instead: its functions are answered directly. Every other dlopen goes to the C library as
+// before (it finds nothing in the browser).
 #ifdef __EMSCRIPTEN__
 
 #include "dect2/codec/wasm_module.h"
@@ -442,18 +443,30 @@ void* standIn(Kind k, const char* name) {
 
 }  // namespace
 
+// librtlsdr is linked into the page (app/web/rtlsdr_web.cpp): its dlopen answers with this handle, its dlsym with the function itself
+extern "C" void* onair_rtlsdr_web_symbol(const char* name) __attribute__((weak));
+static int gRtlHandle;
+static bool isRtl(const char* path) {
+    if (!path) return false;
+    const std::string b = lower(std::filesystem::path(path).filename().string());
+    return b.rfind("librtlsdr", 0) == 0 || b.rfind("rtlsdr", 0) == 0;
+}
+
 extern "C" void* __wrap_dlopen(const char* path, int flags) {
+    if (isRtl(path)) return onair_rtlsdr_web_symbol ? &gRtlHandle : nullptr;
     const Kind k = kindOf(path);
     if (k == kKinds) return __real_dlopen(path, flags);
     return moduleOf(k) ? &gSlot[k] : nullptr;
 }
 
 extern "C" void* __wrap_dlsym(void* h, const char* name) {
+    if (h == &gRtlHandle) return onair_rtlsdr_web_symbol ? onair_rtlsdr_web_symbol(name) : nullptr;
     for (int k = 0; k < kKinds; k++) if (h == &gSlot[k]) return standIn((Kind)k, name);
     return __real_dlsym(h, name);
 }
 
 extern "C" int __wrap_dlclose(void* h) {
+    if (h == &gRtlHandle) return 0;
     for (int k = 0; k < kKinds; k++) if (h == &gSlot[k]) return 0;   // the module stays loaded (decoders may still hold its functions)
     return __real_dlclose(h);
 }
