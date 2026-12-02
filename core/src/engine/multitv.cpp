@@ -225,6 +225,7 @@ bool MultiTv::makeOtherReceiver(Slot& s, int std, double rate, double widthMhz, 
             if (!p->telemetry(at, last)) return false;
             t.standard = 4; t.seq = at.seq; t.state = at.locked ? 2 : at.bootstraps > 0 ? 1 : 0; t.cfoHz = at.cfoHz;
             t.dataValid = at.locked && at.serviceReady; t.blocksOk = at.bbPackets - at.bbBad; t.blocksBad = at.bbBad; t.rateOk = true;
+            if (at.locked && at.frame.valid && at.frame.snrValid) t.dataSnrDb = (float)at.frame.snrDb;   // as the single receiver (engine_loops.cpp)
             return true;
         };
         return true;
