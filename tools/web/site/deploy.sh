@@ -72,9 +72,10 @@ deploy_main() {
   STAMP="$stamp" perl -0pi -e '
     my $v = $ENV{STAMP};
     s#src="dect2\.js"#src="dect2.js?v=$v"#;
+    s#new URL\("dect2\.wasm"#new URL("dect2.wasm?v=$v"#;   # the shell downloads the module itself (progress bar)
     s#window\.Module = \{#window.Module = {\n    locateFile: function (p, prefix) { return prefix + p + (p.endsWith(".wasm") ? "?v=$v" : ""); },#;
   ' "$pub/dect2.html"
-  grep -q "dect2.js?v=$stamp" "$pub/dect2.html" && grep -q "locateFile" "$pub/dect2.html" || { echo "error: could not add the build id to dect2.html" >&2; exit 1; }
+  grep -q "dect2.js?v=$stamp" "$pub/dect2.html" && grep -q "dect2.wasm?v=$stamp" "$pub/dect2.html" && grep -q "locateFile" "$pub/dect2.html" || { echo "error: could not add the build id to dect2.html" >&2; exit 1; }
 
   echo "deploy: npx wrangler deploy (in $here)"
   (cd "$here" && npx wrangler deploy)
