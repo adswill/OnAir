@@ -56,7 +56,7 @@ async function networkFirstPage(event) {
 
 async function cacheFirst(event) {
   const cache = await caches.open(CACHE);
-  const hit = await cache.match(event.request);
+  const hit = await cache.match(event.request, { ignoreSearch: true });   // dect2.js?v=<build>: this cache is that build's already
   if (hit) {
     return isolated(hit);
   }

@@ -66,6 +66,15 @@ deploy_main() {
   cp -R "$here/public-src/." "$pub/"
   sed "s/__BUILD_ID__/$stamp/" "$pub/sw.js" > "$pub/sw.js.tmp" && mv "$pub/sw.js.tmp" "$pub/sw.js"
   echo "service worker: build $stamp"
+  # The page asks for dect2.js and dect2.wasm with the build id in the address: the edge cache keeps a copy per address (and per
+  # compression; it once served a Brotli copy of the previous dect2.js with the new dect2.wasm, which stops the app at start), so a
+  # page never mixes files of two builds.
+  STAMP="$stamp" perl -0pi -e '
+    my $v = $ENV{STAMP};
+    s#src="dect2\.js"#src="dect2.js?v=$v"#;
+    s#window\.Module = \{#window.Module = {\n    locateFile: function (p, prefix) { return prefix + p + (p.endsWith(".wasm") ? "?v=$v" : ""); },#;
+  ' "$pub/dect2.html"
+  grep -q "dect2.js?v=$stamp" "$pub/dect2.html" && grep -q "locateFile" "$pub/dect2.html" || { echo "error: could not add the build id to dect2.html" >&2; exit 1; }
 
   echo "deploy: npx wrangler deploy (in $here)"
   (cd "$here" && npx wrangler deploy)
