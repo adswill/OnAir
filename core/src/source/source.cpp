@@ -286,6 +286,7 @@ public:
     bool retune(const TuneSettings& s, std::string& err) override { return impl_ ? impl_->retune(s, err) : false; }
     double sampleRate() const override { return impl_ ? impl_->sampleRate() : 0; }
     bool realtimeHardware() const override { return true; }
+    std::string statusNote() const override { return impl_ ? impl_->statusNote() : std::string(); }
 private:
     std::string serial_;
     std::unique_ptr<IqSource> impl_;

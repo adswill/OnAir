@@ -530,6 +530,9 @@ std::string diagnosticsText(App& a) {
 
 // A failed start or retune only reaches the engine log: pick the newest such line up from there (a few times a second is plenty)
 static void pollStartError(App& a) {
+#ifdef __EMSCRIPTEN__
+    a.engine.webSourceCheck();   // the browser opens a USB radio on a worker: its failure arrives after the start
+#endif
     const bool run = a.engine.running();
     if (run && !a.diagWasRunning) a.startErr.clear();   // a successful start ends the message
     a.diagWasRunning = run;
