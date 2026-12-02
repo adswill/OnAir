@@ -46,6 +46,7 @@ bool demodulateSubframeSymbol(const SubframeParams& s, int l, const cf32* x, std
 struct SymbolRx {
     std::vector<cf32> y, hch;
     float nv = 0;
+    float nvCir = 0;   // the noise per data cell measured on the pilots' impulse response (0: not measured); for the SNR shown, not the decoder
 };
 bool receiveSymbol(const SubframeParams& s, int l, const cf32* x, SymbolRx& rx);
 // symbol l's channel response from the scattered pilots of the symbols around it as well (see the .cpp); kinds caches subframeCarrierKinds

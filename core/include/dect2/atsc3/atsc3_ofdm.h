@@ -43,6 +43,9 @@ std::vector<int> frequencyInterleaverSequence(int fftSize, int nData, int symbol
 // Channel estimate of every carrier from the pilots of a regular comb (carrier k0 + D m; est[k] valid where ok[k]): impulse response over one comb
 // period, taps under the noise dropped (atsc3_ofdm.cpp). False when the comb is too sparse or the response is not sparse enough: use interpolation.
 bool cirDenoiseChannel(int N, int noc, int D, int k0, const std::vector<cf32>& est, const std::vector<uint8_t>& ok, std::vector<cf32>& hch);
+// The noise's share of the pilot power on a comb, measured on the taps of the impulse response the channel does not occupy (each run of the comb
+// between holes on its own, tapered with a Hann window: cut off, it leaks the channel into every tap). -1 when it cannot be measured.
+float cirNoiseShare(int N, int noc, int D, int k0, const std::vector<cf32>& est, const std::vector<uint8_t>& ok);
 
 // One Preamble symbol in the time domain: `cells` (unit-power constellation points, preamble data cells before interleaving) are
 // interleaved, pilots are added, and the symbol is made with IFFT and guard interval: guard + fftSize samples of unit mean power.

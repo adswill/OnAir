@@ -101,8 +101,8 @@ struct FrameResult {
     std::vector<PlpResult> plps;
     SubframeParams subframe;
     DecodePlan plan;                              // the plan it was decoded with (the receiver applies it to the PLPs it decodes itself)
-    // The noise power per data cell of the first subframe (from its pilots; the cells have unit mean power), averaged over its cells:
-    // 0 until a subframe was demodulated. The receiver's SNR figure is 1 / this.
+    // The noise power per data cell of the first subframe (from its pilots' impulse response; the cells have unit mean power), averaged over its
+    // symbols: 0 until a subframe was demodulated. The receiver's SNR figure is 1 / this.
     float noiseVar = 0;
 };
 
