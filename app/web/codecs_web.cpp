@@ -18,6 +18,7 @@
 #include <sys/stat.h>
 
 #include <algorithm>
+#include <cstdio>
 #include <atomic>
 #include <filesystem>
 #include <memory>
@@ -116,6 +117,19 @@ extern "C" EMSCRIPTEN_KEEPALIVE int onair_codec_selftest(const char* id) {
     emscripten_log(EM_LOG_CONSOLE, "codec selftest: %s, %d Hz, %d samples, first %d %d %d", r.message.c_str(), c->sampleRate(), (int)pcm.size(),
                    pcm.size() > 2 ? pcm[0] : 0, pcm.size() > 2 ? pcm[1] : 0, pcm.size() > 2 ? pcm[2] : 0);
     return (int)pcm.size();
+}
+
+// For checks from the browser console: writes bytes as a file in the codecs folder, as the import does.
+// Module.ccall('onair_web_put_codec', 'number', ['string', 'array', 'number'], [name, bytes, bytes.length])
+extern "C" EMSCRIPTEN_KEEPALIVE int onair_web_put_codec(const char* name, const uint8_t* data, int n) {
+    mkdir(kDir, 0755);
+    const std::string path = std::string(kDir) + "/" + std::filesystem::path(name).filename().string();
+    FILE* f = fopen(path.c_str(), "wb");
+    if (!f) return 0;
+    const size_t w = fwrite(data, 1, (size_t)n, f);
+    fclose(f);
+    gRescan = true;
+    return (int)w;
 }
 
 namespace webcodecs {
