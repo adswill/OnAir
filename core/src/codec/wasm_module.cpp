@@ -65,14 +65,20 @@ EM_JS(double, onair_wm_call, (int id, const char* name, const double* args, int 
     }
 });
 
-EM_JS(void, onair_wm_write, (int id, uint32_t dst, const void* src, int n), {
+// Copies between the two memories, clipped to the end of the module's memory (a wrong pointer from a codec copies less, never throws).
+// The answer is the number of bytes copied.
+EM_JS(int, onair_wm_write, (int id, uint32_t dst, const void* src, int n), {
     const m = globalThis.__onairWasm[id];
-    new Uint8Array(m.mem.buffer, dst >>> 0, n).set(HEAPU8.subarray(src, src + n));
+    const d = dst >>> 0, k = Math.max(0, Math.min(n, m.mem.buffer.byteLength - d));
+    if (k > 0) new Uint8Array(m.mem.buffer, d, k).set(HEAPU8.subarray(src, src + k));
+    return k;
 });
 
-EM_JS(void, onair_wm_read, (int id, uint32_t src, void* dst, int n), {
+EM_JS(int, onair_wm_read, (int id, uint32_t src, void* dst, int n), {
     const m = globalThis.__onairWasm[id];
-    HEAPU8.set(new Uint8Array(m.mem.buffer, src >>> 0, n), dst);
+    const s = src >>> 0, k = Math.max(0, Math.min(n, m.mem.buffer.byteLength - s));
+    if (k > 0) HEAPU8.set(new Uint8Array(m.mem.buffer, s, k), dst);
+    return k;
 });
 
 namespace dect2::codec::wasm {

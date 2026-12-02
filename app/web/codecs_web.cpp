@@ -130,7 +130,7 @@ std::vector<std::string> installed() {
 }
 
 bool importButtons() {
-    if (gRescan.exchange(false)) speechCodecRescanAll();
+    if (gRescan.exchange(false)) appcodec::speechCodecRescanAll();
     bool changed = false;
     if (ImGui::Button(tr("Import codec files (.wasm or .zip)..."))) onair_web_pick_codecs(kDir);
     if (ImGui::IsItemHovered())
@@ -151,7 +151,7 @@ bool importButtons() {
                 std::error_code ec;
                 std::filesystem::remove(std::filesystem::path(kDir) / f, ec);
                 webStoreFlushNow();
-                speechCodecRescanAll();
+                appcodec::speechCodecRescanAll();
                 changed = true;
             }
             ImGui::PopID();

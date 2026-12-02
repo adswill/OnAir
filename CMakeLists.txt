@@ -96,7 +96,7 @@ if(EMSCRIPTEN)
   # thread it proxies to the main thread and waits with promise callbacks. The browser build calls libusb only from worker threads (the radio
   # list: app/state/app_state.cpp), and tools/web/no_await.js stands in for _emval_await with a clear stop. ASYNCIFY with
   # ASYNCIFY_IGNORE_INDIRECT broke on libusb's indirect back-end calls (the start-up hung) and was most of the link time.
-  add_link_options(-pthread -sUSE_GLFW=3 --bind --js-library=${CMAKE_SOURCE_DIR}/tools/web/no_await.js -Wl,--wrap=libusb_init,--wrap=libusb_get_device_list,--wrap=libusb_open -lidbfs.js -sFETCH=1 -sPTHREAD_POOL_SIZE=64 -sPTHREAD_POOL_SIZE_STRICT=0 -sALLOW_MEMORY_GROWTH=1 -sINITIAL_MEMORY=128MB -sMAXIMUM_MEMORY=4GB -sEXPORTED_RUNTIME_METHODS=ccall
+  add_link_options(-pthread -sUSE_GLFW=3 --bind --js-library=${CMAKE_SOURCE_DIR}/tools/web/no_await.js -Wl,--wrap=libusb_init,--wrap=libusb_get_device_list,--wrap=libusb_open,--wrap=dlopen,--wrap=dlsym,--wrap=dlclose -lidbfs.js -sFETCH=1 -sPTHREAD_POOL_SIZE=64 -sPTHREAD_POOL_SIZE_STRICT=0 -sALLOW_MEMORY_GROWTH=1 -sINITIAL_MEMORY=128MB -sMAXIMUM_MEMORY=4GB -sEXPORTED_RUNTIME_METHODS=ccall
                    -sMAX_WEBGL_VERSION=2 -sMIN_WEBGL_VERSION=2 -sFULL_ES3=1 -sEXIT_RUNTIME=0 -sSTACK_SIZE=8MB -sFORCE_FILESYSTEM=1)
   # test builds keep the function names for readable stack traces (.github/workflows/web-build.yml: -DDECT2_WEB_LINK_EXTRA=--profiling-funcs)
   if(DECT2_WEB_LINK_EXTRA AND NOT DECT2_WEB_LINK_EXTRA STREQUAL "none")
@@ -660,7 +660,7 @@ target_link_libraries(dect2core PUBLIC dect2_trigger)
 add_library(dect2_ssbconv STATIC core/src/ssbconv/voice.cpp core/src/ssbconv/scanner.cpp core/src/ssbconv/book.cpp core/src/ssbconv/synth.cpp)
 target_include_directories(dect2_ssbconv PUBLIC core/include)
 target_link_libraries(dect2core PUBLIC dect2_ssbconv)
-add_library(dect2_speechcodec STATIC core/src/codec/speech_codec.cpp core/src/codec/codec_registry.cpp core/src/codec/codec_paths.cpp core/src/codec/codec_guard.cpp core/src/codec/optional_libs.cpp core/src/codec/codec_import.cpp core/src/codec/wasm_module.cpp)
+add_library(dect2_speechcodec STATIC core/src/codec/speech_codec.cpp core/src/codec/codec_registry.cpp core/src/codec/codec_paths.cpp core/src/codec/codec_guard.cpp core/src/codec/optional_libs.cpp core/src/codec/codec_import.cpp core/src/codec/wasm_module.cpp core/src/codec/wasm_libs.cpp)
 target_include_directories(dect2_speechcodec PUBLIC core/include)
 target_link_libraries(dect2_speechcodec PUBLIC ${CMAKE_DL_LIBS} Threads::Threads)
 target_link_libraries(dect2core PUBLIC dect2_speechcodec)

@@ -44,7 +44,18 @@ public:
     virtual uint32_t alloc(size_t n) = 0;    // the module's malloc (0: none)
     virtual void release(uint32_t p) = 0;    // its free
     virtual void write(uint32_t dst, const void* src, size_t n) = 0;   // OnAir's memory into the module's
-    virtual void read(uint32_t src, void* dst, size_t n) = 0;          // and back
+    virtual void read(uint32_t src, void* dst, size_t n) = 0;          // and back (past the end of its memory: zeros)
+    std::string str(uint32_t p, size_t max = 1024) {                   // a C string in the module's memory
+        std::string out;
+        while (p && out.size() < max) {
+            char b[64] = {0};
+            read(p, b, sizeof b);
+            for (char c : b) { if (!c) return out; out += c; }
+            p += sizeof b;
+        }
+        return out;
+    }
+    template <class T> T get(uint32_t p) { T v{}; read(p, &v, sizeof v); return v; }
 };
 
 }  // namespace dect2::codec::wasm
