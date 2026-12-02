@@ -164,16 +164,18 @@ of 56 Msps divided by 1 to 4096 (OnAir takes the slowest one that carries the mo
 before starting the device in OnAir; it stays connected to OnAir until OnAir is closed. Install steps, what was measured and a test
 checklist for the other models: [docs/TEKTRONIX-RSA.md](docs/TEKTRONIX-RSA.md).
 
-# Signal Hound BB60, SP145 and SM200
+# Signal Hound BB60, SP145, SM200 and VSG60A
 
-Experimental, receive only, tried on a BB60D: Signal Hound's USB real-time spectrum analysers (BB60A / BB60C / BB60D, SP145,
-SM200A / SM200B / SM435B) through Signal Hound's device APIs (`bb_api`, `sp_api`, `sm_api`), which OnAir does not ship. On Windows
-install [Spike](https://signalhound.com/spike/): it brings the USB driver and the libraries. On Linux take the library from Signal
-Hound's [SDK](https://signalhound.com/software/signal-hound-software-development-kit-sdk/). Rates of 40 Msps (BB60), 61.44 Msps
-(SP145) or 50 Msps (SM200) divided by a power of two (OnAir takes the slowest one that carries the mode); a BB60 shows 27 MHz at
-most. Close Spike before starting the device in OnAir; it stays open in OnAir until OnAir is closed. Keep the gain low on a busy
-band (20 dB is a good start). The SP145 and the SM200 are untested. Install steps, what was measured and a test checklist for the
-other models: [docs/SIGNAL-HOUND.md](docs/SIGNAL-HOUND.md).
+Experimental, tried on a BB60D and an SP145: Signal Hound's USB real-time spectrum analysers (BB60A / BB60C / BB60D, SP145,
+SM200A / SM200B / SM435B) as receivers, and the VSG60A / VSG200 vector signal generators as transmitters, through Signal Hound's
+device APIs (`bb_api`, `sp_api`, `sm_api`, `vsg_api`), which OnAir does not ship. On Windows install
+[Spike](https://signalhound.com/spike/): it brings the USB driver and the analysers' libraries; `vsg_api` and the Linux libraries
+are in Signal Hound's [SDK](https://signalhound.com/software/signal-hound-software-development-kit-sdk/). Rates of 40 Msps (BB60),
+61.44 Msps (SP145) or 50 Msps (SM200) divided by a power of two (OnAir takes the slowest one that carries the mode); a BB60 shows
+27 MHz at most. The gain is the reference level and is set by hand: OnAir's automatic gain is off for these devices. Keep it low
+on a busy band (20 to 35 dB). Close Spike before starting the device in OnAir; it stays open in OnAir until OnAir is closed. The
+SM200 and the generators are untested. Install steps, what was measured and a test checklist for the other models:
+[docs/SIGNAL-HOUND.md](docs/SIGNAL-HOUND.md).
 
 # LimeSDR Mini (and Mini 2)
 
