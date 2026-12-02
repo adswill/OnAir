@@ -2,7 +2,7 @@
 
 **Experimental. Receive: tried on a real BB60D and a real SP145 (see "Measured" below). The SM200 / SM435 have their own API
 library of the same shape: they are listed, but nobody has tried them with OnAir, and their part of the driver was written from the
-manuals of Signal Hound's SDK. Transmit: the VSG60A / VSG200 signal generators, written from the manual and NOT RUN ON A DEVICE YET.
+manuals of Signal Hound's SDK. Transmit: the VSG60A / VSG200 vector signal generators, tried on a real VSG60A; the VSG200 is untested.
 Reports are welcome (the checklist at the end).**
 
 OnAir drives Signal Hound's USB real-time spectrum analysers and vector signal generators through Signal Hound's device APIs, the C
@@ -13,7 +13,7 @@ libraries that come with Spike and with Signal Hound's SDK. OnAir does not ship 
 | BB60A, BB60C, BB60D | `bb_api` (with `ftd2xx`) | 40 Msps divided by 1, 2, 4 ... 8192 | 9 kHz to 6 GHz (BB60D: 6.4 GHz) | BB60D |
 | SP145 | `sp_api` | 61.44 Msps divided by 1, 2, 4 ... 8192 | 9 kHz to 15 GHz | SP145 (A) |
 | SM200A, SM200B, SM435B (USB) | `sm_api` | 50 Msps (or 61.44 Msps) divided by 1, 2, 4 ... 4096 | 100 kHz to 20.6 GHz (SM435B: 44.2 GHz) | no |
-| VSG60A, VSG200 (transmit only) | `vsg_api` | any rate from 12.5 kHz to 54 Msps | 30 MHz to 6 GHz (VSG200: 100 kHz to 20 GHz) | no |
+| VSG60A, VSG200 (transmit only) | `vsg_api` | any rate from 12.5 kHz to 54 Msps | 30 MHz to 6 GHz (VSG200: 100 kHz to 20 GHz) | VSG60A |
 
 The SM200C and SM435C (10 GbE) are not supported.
 
@@ -88,7 +88,7 @@ Fix it panel has a button that opens the download page.
 - An unplugged device is closed, and looked for and opened again every second until it is back, as for OnAir's other radios.
 - The log says once per start when samples were lost and when the input was overdriven.
 
-## The generators: what the driver does (not run on a device)
+## The generators: what the driver does
 
 A VSG60A or VSG200 is in the radio list as a radio that only transmits: choose it as the radio to transmit with. As a receiver it
 says what it is.
@@ -99,6 +99,7 @@ says what it is.
   cannot.
 - The generator's queue holds about a fifth of a second; OnAir's writes wait for room in it, which paces the transmission.
 - At the end what is queued is sent, then the RF output is switched off. The generator stays open until OnAir is closed.
+- Opening a VSG60A takes 5 s (16 s the first time after it was plugged in): the start of a transmission waits that long once.
 - Radio settings: frequency correction (ppm), and the frequency reference (internal, or an external 10 MHz).
 
 ## Measured
@@ -147,17 +148,29 @@ A BB60D and an SP145 on the two outputs of a 3 dB splitter:
 - The driver's gain from 30 dB up, 1 dB at a time: the stream is ended and started only at every fifth dB (37 to 50 ms), the level
   that arrives stays within 1 dB (-72 to -73 dBm on the BB60D, -73 to -74 dBm on the SP145) and rises 1 dB per dB in dBFS.
 
-Not tried: the BB60A and BB60C, the SP145B, an external 10 MHz source, a GPS antenna, two devices at once, Linux, a signal of
+### On a VSG60A
+
+VSG60A (serial 2304...) with the VSG API 1.2.1 of the SDK, its output on the input of the BB60D through a cable with 9 dB of
+attenuation, a full-scale tone 100 kHz above the centre at 433.92 MHz, sent by OnAir's driver.
+
+- `vsgOpenDeviceBySerial` 15.7 s the first time, 4.9 s later; the end of a transmission (the queue sent, the output off) 0.45 s.
+- The tone is at 434.020 MHz, on the right side. Level set to -10, -30 and -60 dBm: -18.6, -38.5 and -68.5 dBm arrive (9 dB of
+  cable: within 0.5 dB).
+- No gaps: the envelope in blocks of 1 ms stays within 0.02 dB over 0.84 s, at 1, 20 and 54 Msps and at 12.5 ksps; 40 s at 1 Msps
+  and 16 s at 54 Msps were sent at the generator's pace (the writes wait for its queue).
+- While it sends: 1 MHz higher and 10 dB lower were taken at once (435.020 MHz, -48.7 dBm).
+- After the end nothing is left on the output (the analyser's noise, -106 dBm in 50 kHz).
+
+Not tried: the BB60A and BB60C, the SP145B, the VSG200, a transmission from OnAir's own transmit panel, an external 10 MHz source, a GPS antenna, two devices at once, Linux, a signal of
 known level (the absolute scale is the API's; the two devices agree within 1.3 dB).
 
-## What an SM200 or a VSG60A has to confirm
+## What an SM200 or a VSG200 has to confirm
 
 Nothing of these was seen on a device:
 
 - SM200 / SM435: that the library lists the device, the order of I and Q, the rates of both base rates, the bandwidths, how long
   opening and a retune take, the preselector, the GPS setting, where more gain stops adding sensitivity.
-- VSG60A / VSG200: that it is listed, that a full-scale tone leaves at the level that was set, the frequency, that a transmission
-  has no gaps, that it ends cleanly, the retune while it sends.
+- VSG200: that it is listed, and what the VSG60A showed above 6 GHz and below 30 MHz.
 
 Not covered at all: the SM200C / SM435C on 10 GbE, GPS time stamps, triggers, a manual attenuator.
 

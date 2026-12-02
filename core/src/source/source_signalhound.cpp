@@ -708,7 +708,11 @@ void listFamily(ShApi& api, std::vector<DeviceInfo>& out) {
 // vsg_api takes float I/Q at any sample rate from 12.5 kHz to 54 MHz; a sample of magnitude 1.0 leaves the generator at the level that
 // was set, in dBm. vsgSubmitIQ blocks while the generator's queue (about a fifth of a second) is full, which paces the caller as TxSink
 // asks for; the frequency and the level can be set while it sends (they are queued with the samples), a new sample rate cannot.
-// NOT RUN ON A DEVICE YET: written from the header and the manual of the SDK.
+// Measured on a VSG60A (VSG API 1.2.1 of the SDK) into a BB60D through a cable with 9 dB of attenuation (docs/SIGNAL-HOUND.md):
+// the first open takes 15.7 s and a later one 4.9 s, the close 0.45 s; a full-scale tone 100 kHz above the centre is there, on that
+// side, 0.5 dB from the level that was set (at -10, -30 and -60 dBm); its envelope stays within 0.02 dB in blocks of 1 ms at 1, 20
+// and 54 Msps (no gaps); a new frequency and level while it sends are taken; after the close nothing is left on the output.
+// The VSG200 was not run on a device.
 constexpr const char* kVsgMissingMsg =
     "Signal Hound API is not installed: the VSG60A and VSG200 need Signal Hound's vsg_api library, which comes with Signal Hound's SDK from "
     "signalhound.com. Put it next to OnAir, then restart OnAir. docs/SIGNAL-HOUND.md";
