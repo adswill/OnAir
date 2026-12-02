@@ -713,6 +713,7 @@ void listFamily(ShApi& api, std::vector<DeviceInfo>& out) {
 // side, 0.5 dB from the level that was set (at -10, -30 and -60 dBm); its envelope stays within 0.02 dB in blocks of 1 ms at 1, 20
 // and 54 Msps (no gaps); a new frequency and level while it sends are taken; after the close nothing is left on the output.
 // The VSG200 was not run on a device.
+constexpr double kVsgLeadSec = 0.15;   // silence sent ahead of a transmission, to fill the generator's queue (see open)
 constexpr const char* kVsgMissingMsg =
     "Signal Hound API is not installed: the VSG60A and VSG200 need Signal Hound's vsg_api library, which comes with Signal Hound's SDK from "
     "signalhound.com. Put it next to OnAir, then restart OnAir. docs/SIGNAL-HOUND.md";
@@ -801,6 +802,14 @@ public:
         rate_ = api.GetSampleRate(h_, &got) >= 0 && got > 0 ? got : want;
         if (!tune(t, err)) return false;
         if ((st = api.OutputState(h_, sh::kTrue)) < 0) { err = who() + ": the RF output did not switch on: " + api.text(st); return false; }
+        // The generator's queue is empty and takes its fifth of a second at once: a signal that is made in real time cannot fill it that
+        // fast, and the session would send silence in between (seen with DAB: 70 gaps in the first moments). So the queue is filled with
+        // silence first, and the writes are paced by the generator from the first sample on.
+        {
+            const std::vector<float> quiet(2 * 8192, 0.f);
+            for (long long left = (long long)(rate_ * kVsgLeadSec); left > 0; left -= 8192)
+                if (api.Submit(h_, const_cast<float*>(quiet.data()), (int)std::min<long long>(left, 8192)) < 0) break;
+        }
         api.sending.insert(serial_);
         open_ = true;
         fprintf(stderr, "%s sends at %.6g Msps on %.6f MHz, %.4g dBm at full scale\n", who().c_str(), rate_ / 1e6, freqSet_ / 1e6, levelSet_);
@@ -826,7 +835,10 @@ public:
         std::lock_guard<std::mutex> lk(api.mu);
         if (!open_) return false;
         if (t.sampleRate > 0 && std::fabs(t.sampleRate - rate_) > 1e-4 * rate_) { err = who() + ": the sample rate cannot change while it sends"; return false; }
-        return tune(t, err);
+        const double f0 = freqSet_, l0 = levelSet_;
+        if (!tune(t, err)) return false;
+        if (freqSet_ != f0 || levelSet_ != l0) { fprintf(stderr, "%s now sends on %.6f MHz, %.4g dBm at full scale\n", who().c_str(), freqSet_ / 1e6, levelSet_); fflush(stderr); }
+        return true;
     }
     void close() override {
         auto& api = vsgApi();

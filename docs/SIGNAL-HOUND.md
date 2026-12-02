@@ -98,6 +98,7 @@ says what it is.
 - **While it sends** the frequency and the level can be changed (the generator queues them with the samples); another sample rate
   cannot.
 - The generator's queue holds about a fifth of a second; OnAir's writes wait for room in it, which paces the transmission.
+  The driver sends 0.15 s of silence ahead of a transmission to fill it.
 - At the end what is queued is sent, then the RF output is switched off. The generator stays open until OnAir is closed.
 - Opening a VSG60A takes 5 s (16 s the first time after it was plugged in): the start of a transmission waits that long once.
 - Radio settings: frequency correction (ppm), and the frequency reference (internal, or an external 10 MHz).
@@ -161,7 +162,12 @@ attenuation, a full-scale tone 100 kHz above the centre at 433.92 MHz, sent by O
 - While it sends: 1 MHz higher and 10 dB lower were taken at once (435.020 MHz, -48.7 dBm).
 - After the end nothing is left on the output (the analyser's noise, -106 dBm in 50 kHz).
 
-Not tried: the BB60A and BB60C, the SP145B, the VSG200, a transmission from OnAir's own transmit panel, an external 10 MHz source, a GPS antenna, two devices at once, Linux, a signal of
+- From OnAir's transmit panel into the BB60D as OnAir's receiver: a DAB ensemble at -30 dBm was received and decoded (locked, SNR
+  30 dB, five services, audio without a bad frame), and DVB-C2 at 10 Msps was sent. The level was moved while it sent. The first
+  version sent 70 short gaps of silence in the first moments (the generator's queue is empty at the start and a signal made in
+  real time cannot fill it at once); the driver now fills the queue with 0.15 s of silence first, and no gap was reported since.
+
+Not tried: the BB60A and BB60C, the SP145B, the VSG200, an external 10 MHz source, a GPS antenna, two devices at once, Linux, a signal of
 known level (the absolute scale is the API's; the two devices agree within 1.3 dB).
 
 ## What an SM200 or a VSG200 has to confirm

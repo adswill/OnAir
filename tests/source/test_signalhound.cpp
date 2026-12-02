@@ -373,8 +373,8 @@ static void generator(const std::vector<DeviceInfo>& all) {
     const auto t0 = std::chrono::steady_clock::now();
     for (int k = 0; k < 25; k++) CHECK(tx->write(block.data(), block.size(), err));
     const double took = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
-    CHECK(took > 0.7 && took < 1.5);
-    CHECK(num("samples") == 1e6 && approx(num("peak"), 0.5, 1e-6) && approx(num("first_i"), 0.5, 1e-6) && num("submit_while_off") == 0);
+    CHECK(took > 0.85 && took < 1.5);   // (the queue was filled with 0.15 s of silence at the open, so only 0.05 s more go in at once)
+    CHECK(num("samples") == 1e6 + 150000 && approx(num("peak"), 0.5, 1e-6) && num("first_i") == 0 && num("submit_while_off") == 0);
     // a retune while it sends: the frequency and the level follow, another rate is refused
     t.centerHz = 434.5e6; t.gainDb = 30;   // (beyond the generator's +10 dBm: limited, with a note)
     err.clear();
@@ -386,14 +386,14 @@ static void generator(const std::vector<DeviceInfo>& all) {
     t.sampleRate = 1e6;
     // the end: what is queued is sent, then the output is off; the generator stays open, and the next open does not open it again
     tx->close();
-    CHECK(num("flush") == 1 && num("rf") == 0 && num("sent_at_off") == 1e6 && num("close") == 0);
+    CHECK(num("flush") == 1 && num("rf") == 0 && num("sent_at_off") == 1e6 + 150000 && num("close") == 0);
     t.radio = {{"clock", "external"}};
     t.gainDb = -200;   // below the generator's range: -120 dBm
     err.clear();
     CHECK(tx->open(t, err));
     CHECK(num("open") == 1 && num("timebase") == 1 && num("level") == -120 && num("rf") == 1);
     // the generator goes away while it sends: the write says so, and the next open looks for it again
-    setv("fail_after", num("samples") + 40001);   // (one whole write goes through, the next one fails)
+    setv("fail_after", num("samples") + 40001);   // (one whole write goes through, the next one fails; the silence of the open is in already)
     CHECK(tx->write(block.data(), block.size(), err));
     err.clear();
     CHECK(!tx->write(block.data(), block.size(), err) && err.find("did not take the samples") != std::string::npos);
