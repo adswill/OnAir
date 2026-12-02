@@ -436,15 +436,19 @@ void Bicm::decodeBatch(const std::vector<const cf32*>& cells, float noiseVar, st
     for (int b = 0; b < nb; b++) {
         llrs(cells[(size_t)b], noiseVar, llr, wOf(b));
         q[(size_t)b].resize(llr.size());
-        for (size_t i = 0; i < llr.size(); i++) q[(size_t)b][i] = (int8_t)std::lround(llr[i]);
+        for (size_t i = 0; i < llr.size(); i++) q[(size_t)b][i] = (int8_t)std::max(-31L, std::min(31L, std::lround(2.0f * llr[i])));
         ptr[(size_t)b] = q[(size_t)b].data();
     }
     std::vector<std::vector<uint8_t>> hard;
     std::vector<char> good;
     const Ldpc& code = ldpcCode(cfg_.nInner, cfg_.rate15);
-    // the values are the limited LLRs rounded to integers (+-20): with the 8-bit range filled to +-31 the decoder failed on 1.5% of the blocks, which
-    // the float decoder then had to take over
-    { DECT2_STAGE("a3.ldpc"); code.decodeBatch(ptr, 20, hard, good); }
+    // The values are the LLRs in steps of 1/2, limited to +-31. In steps of 1 (the LLRs rounded to integers) the soft bits near the threshold of
+    // these low rates are mostly 0 and +-1 (QPSK 3/15 at -4 dB: a mean |LLR| of 0.75), the decoder's offset of 1 wiped out its messages and every
+    // block of the batch failed, so the float decoder below was not tried either: 1 to 1.5 dB lost on every Type A code (64800 rate 3/15 QPSK:
+    // the float decoder 16 of 16 blocks at -4 dB, this path 0 of 16 until -2.5 dB). In steps of 1/2 it decodes within 0.5 dB of the float decoder
+    // on every Type A code (and 16QAM), with no failures at 12 and 25 dB. 40 iterations: a batch stops as soon as all its words pass, so a clean
+    // one costs no more.
+    { DECT2_STAGE("a3.ldpc"); code.decodeBatch(ptr, 40, hard, good); }
     // A block the 8-bit decoder gave up on may still decode with the float one (60 iterations). When most blocks of the batch fail it is a damaged
     // frame (a gap in the samples): the float decoder would spend about 150 ms on each and keep the whole receiver waiting for many seconds.
     int failed = 0;
@@ -452,7 +456,7 @@ void Bicm::decodeBatch(const std::vector<const cf32*>& cells, float noiseVar, st
     const bool retry = failed * 4 <= nb;
     for (int b = 0; b < nb; b++) {
         if (!good[(size_t)b] && retry) {   // the 8-bit decoder gave up: the float one has the whole 60 iterations
-            llrs(cells[(size_t)b], noiseVar, llr);
+            llrs(cells[(size_t)b], noiseVar, llr, wOf(b));   // with the channel-state weights, as in the first pass
             good[(size_t)b] = decodeLlr(llr, hard[(size_t)b]);
         }
         ok[(size_t)b] = good[(size_t)b] && finish(hard[(size_t)b], payload[(size_t)b]);
