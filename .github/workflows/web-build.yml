@@ -227,9 +227,16 @@ jobs:
         run: |
           ls -l build-web/dect2.html build-web/dect2.js build-web/dect2.wasm
           echo "- dect2.wasm: $(stat -c%s build-web/dect2.wasm) bytes, gzipped $(gzip -c build-web/dect2.wasm | wc -c)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Test codec module (a 1 kHz tone, no codec), for the codec import check in the browser
+        if: success()
+        run: |
+          emcc -O2 -sSTANDALONE_WASM --no-entry -sALLOW_MEMORY_GROWTH=1 \
+            -sEXPORTED_FUNCTIONS=_onair_speech_open,_onair_speech_close,_onair_speech_sample_rate,_onair_speech_decode,_malloc,_free \
+            tests/codec/tone_codec_plugin.c -o build-web/onair-codec-tone.wasm
+          ls -l build-web/onair-codec-tone.wasm
       - uses: actions/upload-artifact@v7
         if: success()
-        with: { name: onair-web, path: "build-web/dect2.*", if-no-files-found: error, retention-days: 14 }
+        with: { name: onair-web, path: "build-web/dect2.*\nbuild-web/onair-codec-tone.wasm", if-no-files-found: error, retention-days: 14 }
       - uses: actions/upload-artifact@v7
         if: failure()
         with: { name: web-build-log, path: "build-web.log\ncompile-errors.txt", if-no-files-found: ignore, retention-days: 7 }

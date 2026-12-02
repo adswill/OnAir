@@ -3,6 +3,7 @@
 
 // The app side of user-installed speech codecs (see speech_codec_ui.h and docs/CODECS.md).
 #include "speech_codec_ui.h"
+#include "../web/codecs_web.h"
 #include "../app.h"
 #include "dect2/tv/avsplus_dec.h"
 #include "../ui/scale.h"
@@ -108,6 +109,9 @@ bool discordCodecButton(bool compact) {
 }
 
 bool openCodecFolderButtons() {
+#ifdef __EMSCRIPTEN__
+    return webcodecs::importButtons();   // the browser has no folder to open: the files are imported into its store (app/web/codecs_web.h)
+#endif
     const auto dirs = codecSearchFolders();
     if (ImGui::Button("Open codecs folder")) openFolder(codecsFolder());
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s\n(your user folder; made if it does not exist)", codecsFolder().c_str());
@@ -223,6 +227,11 @@ void voiceCodecLine(const char* id, const char* name, const std::string& libPath
 void speechCodecRescan(const char* id) {
     last.erase(id);
     lastAt.erase(id);
+}
+
+void speechCodecRescanAll() {
+    last.clear();
+    lastAt.clear();
 }
 
 bool voiceCodecTick(const char* id) {

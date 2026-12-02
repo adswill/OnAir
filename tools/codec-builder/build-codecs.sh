@@ -14,14 +14,17 @@ PIN_COMMIT="a3c7bbdae9eb21cbfab57006c1a5daca7bdcba7f"
 
 # Non-interactive use (you have read the notice below and accept it):
 #   bash build-codecs.sh --ids all --yes [--src <mbelib-neo source dir you already downloaded>] [--out <codecs folder>]
-ARG_IDS=""; ARG_YES=""; ARG_SRC=""; ARG_OUT=""
+# For OnAir in the browser (test.on-air.dev):  --web  builds WebAssembly plug-ins (onair-codec-<id>.wasm) with Emscripten (emcc,
+# https://emscripten.org) into ./onair-codecs-web/; import them in OnAir > Settings > Codecs > Import codec files.
+ARG_IDS=""; ARG_YES=""; ARG_SRC=""; ARG_OUT=""; ARG_WEB=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --ids) ARG_IDS="$2"; shift 2 ;;
     --yes) ARG_YES="yes"; shift ;;
     --src) ARG_SRC="$2"; shift 2 ;;
     --out) ARG_OUT="$2"; shift 2 ;;
-    -h|--help) sed -n 2,5p "$0"; echo "Options: --ids all|\"tetra ambe2 ...\"  --yes  --src DIR  --out DIR"; exit 0 ;;
+    --web) ARG_WEB="yes"; shift ;;
+    -h|--help) sed -n 2,5p "$0"; echo "Options: --ids all|\"tetra ambe2 ...\"  --yes  --src DIR  --out DIR  --web"; exit 0 ;;
     *) echo "unknown option: $1"; exit 1 ;;
   esac
 done
@@ -35,6 +38,9 @@ case "$OS" in
   Linux)  EXT="so";    OUTDIR="${XDG_DATA_HOME:-$HOME/.local/share}/onair/codecs"; SHARED="-shared" ;;
   *) echo "This script is for macOS and Linux. On Windows use build-codecs.ps1."; exit 1 ;;
 esac
+if [ -n "$ARG_WEB" ]; then   # the browser: WebAssembly modules, imported in the app (nothing is copied into a system folder)
+  EXT="wasm"; OUTDIR="$PWD/onair-codecs-web"
+fi
 
 die() { echo "ERROR: $*" >&2; exit 1; }
 need() { command -v "$1" >/dev/null 2>&1 || MISSING="$MISSING $1"; }
@@ -87,9 +93,11 @@ fi
 [ "$ANSWER" = "yes" ] || { echo "Stopped. Nothing was downloaded."; exit 0; }
 
 MISSING=""
-need cmake; need cc; [ -n "$ARG_SRC" ] || need git
+if [ -n "$ARG_WEB" ]; then need cmake; need emcc; need emcmake; else need cmake; need cc; fi
+[ -n "$ARG_SRC" ] || need git
 if [ -n "$MISSING" ]; then
   echo "Missing tools:$MISSING"
+  [ -n "$ARG_WEB" ] && echo "emcc and emcmake come with the Emscripten SDK: https://emscripten.org/docs/getting_started/downloads.html (then: source emsdk_env.sh)."
   if [ "$OS" = "Darwin" ]; then echo "Install them with Xcode command line tools (xcode-select --install) and Homebrew (brew install cmake git)."
   else echo "Install them with your package manager, for example: sudo apt install git cmake build-essential"; fi
   echo "Nothing was installed or downloaded. Run this script again afterwards."
@@ -112,7 +120,8 @@ git -C "$WORK/src" checkout --quiet "$PIN_COMMIT" || die "pinned commit not foun
 fi
 
 echo "Building mbelib-neo ..."
-cmake -S "$WORK/src" -B "$WORK/build" -DCMAKE_BUILD_TYPE=Release -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
+CMK="cmake"; [ -n "$ARG_WEB" ] && CMK="emcmake cmake -DBUILD_SHARED_LIBS=OFF"   # the browser: static only
+$CMK -S "$WORK/src" -B "$WORK/build" -DCMAKE_BUILD_TYPE=Release -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
   -DMBELIB_BUILD_TESTS=OFF -DMBELIB_BUILD_EXAMPLES=OFF -DMBELIB_WARNINGS_AS_ERRORS=OFF >"$WORK/cmake.log" 2>&1 \
   || { tail -n 30 "$WORK/cmake.log"; die "cmake configure failed (log: $WORK/cmake.log)"; }
 cmake --build "$WORK/build" >"$WORK/build.log" 2>&1 || { tail -n 30 "$WORK/build.log"; die "build failed (log: $WORK/build.log)"; }
@@ -132,6 +141,14 @@ for id in $LIST; do
   echo "Building plug-in $id ..."
   # MBE_STATIC: the static mbelib-neo is linked in, so on Windows (MSYS2) its header must not mark the functions dllimport (#468)
   # shellcheck disable=SC2086
+  if [ -n "$ARG_WEB" ]; then
+    # a standalone module: its own memory, only these functions exported (OnAir in the browser: core/src/codec/wasm_module.cpp)
+    emcc -O2 -sSTANDALONE_WASM --no-entry -sALLOW_MEMORY_GROWTH=1 \
+      -sEXPORTED_FUNCTIONS=_onair_speech_open,_onair_speech_close,_onair_speech_sample_rate,_onair_speech_decode,_malloc,_free \
+      -DMBE_STATIC=1 -DCODEC_"$UPPER" -I"$WORK/src/include" -I"$GENINC" "$WRAPPER" "$LIB" -lm -o "$OUT" 2>"$WORK/cc-$id.log" \
+      && cp "$OUT" "$OUTDIR/" && DONE="$DONE $id" || { tail -n 20 "$WORK/cc-$id.log"; echo "  plug-in $id failed (see above)"; }
+    continue
+  fi
   if cc $SHARED -fPIC -O2 -DMBE_STATIC=1 -DCODEC_"$UPPER" -I"$WORK/src/include" -I"$GENINC" "$WRAPPER" "$LIB" -lm -o "$OUT" 2>"$WORK/cc-$id.log"; then
     cp "$OUT" "$OUTDIR/" && DONE="$DONE $id"
   else
@@ -142,7 +159,8 @@ done
 echo
 if [ -n "$DONE" ]; then
   echo "Installed into $OUTDIR:$DONE"
-  echo "Next: open OnAir, Help > Voice codecs, press Rescan, and accept the notice for each codec."
+  if [ -n "$ARG_WEB" ]; then echo "Next: open OnAir in the browser, Settings > Codecs > Import codec files, and pick these .wasm files (or a .zip of them)."
+  else echo "Next: open OnAir, Help > Voice codecs, press Rescan, and accept the notice for each codec."; fi
 else
   echo "No plug-in was built."
 fi

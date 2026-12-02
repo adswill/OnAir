@@ -169,6 +169,9 @@ std::string programDir() {
 }
 
 std::string userCodecDir() {
+#if defined(__EMSCRIPTEN__)
+    return "/onair/codecs";   // the browser store (IndexedDB): files imported in Settings > Codecs (app/web/codecs_web.cpp)
+#endif
     if (const char* o = getenv("DECT2_DATA_DIR"); o && *o) return joinPath(o, "codecs");
 #if defined(_WIN32)
     if (const wchar_t* la = _wgetenv(L"LOCALAPPDATA"); la && *la) return wideToUtf8(la) + "\\OnAir\\codecs";

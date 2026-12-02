@@ -43,6 +43,7 @@ bool speechCodecGate(const char* id, std::unique_ptr<dect2::codec::SpeechCodec>&
 
 // Forgets the last verdict for `id` so the next poll looks in the folder again (the Rescan button).
 void speechCodecRescan(const char* id);
+void speechCodecRescanAll();   // every codec is looked for again (after an import in the browser)
 
 // Call every frame from a voice mode: loads the plug-in `id` once it is installed and the notice accepted, and registers it in
 // dect2::codec (codec_registry.h) so every receiver of that family decodes through it. True when registered.
