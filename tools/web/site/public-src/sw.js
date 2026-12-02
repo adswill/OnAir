@@ -5,15 +5,16 @@
 const BUILD = "__BUILD_ID__";
 const CACHE = `onair-web-${BUILD}`;
 const PAGE = "/dect2";   // the page's address: / and /dect2.html redirect here, and a cached redirect cannot answer a page load
+// the app files by build id (deploy.sh puts it in the page's addresses too): the edge cache keeps one copy per address
 const SHELL = [
   PAGE,
-  "/dect2.js",
-  "/dect2.wasm",
+  `/dect2.js?v=${BUILD}`,
+  `/dect2.wasm?v=${BUILD}`,
   "/manifest.webmanifest",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
 ];
-const SHELL_PATHS = new Set(SHELL);
+const SHELL_PATHS = new Set(SHELL.map((u) => u.split("?")[0]));
 
 const ISOLATION = {
   "Cross-Origin-Opener-Policy": "same-origin",
