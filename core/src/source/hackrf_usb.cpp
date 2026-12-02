@@ -22,6 +22,7 @@
 #include <libusb.h>
 #include <algorithm>
 #include <atomic>
+#include <chrono>
 #include <condition_variable>
 #include <cmath>
 #include <cstdint>
@@ -259,7 +260,7 @@ public:
         if (!apply(s, err, false)) { dev_.close(); releaseContext(); ctx_ = nullptr; return false; }
         rate_ = s.sampleRate;
 
-        stopping_ = false; inflight_ = 0; lost_ = false;
+        stopping_ = false; draining_ = false; inflight_ = 0; lost_ = false;
         xfers_.assign(kTransferCount, nullptr);
         bufs_.assign(kTransferCount, std::vector<uint8_t>(kTransferBytes));
         if (dev_.out(kSetTransceiverMode, 1, 0) < 0) { DIAG_ERROR(679718, "The HackRF did not accept the command to start receiving, so the radio is closed again."); err = "cannot start receiving"; finish(); return false; }   // finish(): the antenna power goes off again
@@ -375,7 +376,7 @@ private:
     static void LIBUSB_CALL onTransfer(libusb_transfer* t) {
         auto* self = static_cast<UsbHackrf*>(t->user_data);
         const bool ok = t->status == LIBUSB_TRANSFER_COMPLETED;
-        if (ok && t->actual_length > 0 && !self->stopping_) {   // stopping: the ring may already belong to the next start
+        if (ok && t->actual_length > 0 && !self->stopping_ && !self->draining_) {   // stopping: the ring may already belong to the next start
             const int8_t* p = reinterpret_cast<const int8_t*>(t->buffer);
             const size_t n = (size_t)t->actual_length / 2;
             constexpr size_t kChunk = 4096;
@@ -389,7 +390,7 @@ private:
             }
         }
         if (t->status == LIBUSB_TRANSFER_NO_DEVICE) self->lost_ = true;
-        if (self->stopping_ || self->lost_ || t->status == LIBUSB_TRANSFER_CANCELLED) { self->inflight_--; return; }
+        if (self->stopping_ || self->draining_ || self->lost_ || t->status == LIBUSB_TRANSFER_CANCELLED) { self->inflight_--; return; }
         if (!ok) self->errors_++;
         if (libusb_submit_transfer(t) != 0) { self->inflight_--; self->lost_ = true; }
     }
@@ -401,6 +402,14 @@ private:
     }
 
     void finish() {
+        bool flying = false;
+#ifdef __EMSCRIPTEN__
+        // WebUSB cannot cancel a transfer that waits for data: the radio keeps sending until every transfer has come back (onTransfer
+        // no longer resubmits), and only then is it stopped. Freeing a transfer still in flight broke the next open (stop, then start).
+        draining_ = true;
+        for (int i = 0; i < 300 && inflight_ > 0 && !lost_ && events_.joinable(); i++) std::this_thread::sleep_for(std::chrono::milliseconds(10));
+        flying = inflight_ > 0 && !lost_;
+#endif
         stopping_ = true;
         if (dev_.h) dev_.out(kSetTransceiverMode, 0, 0);   // stop sending samples
         if (dev_.h && bias_) dev_.out(kAntennaEnable, 0, 0);   // antenna power never stays on after OnAir stops using the radio
@@ -410,9 +419,16 @@ private:
         // transfers that were cancelled still need their completion events
         timeval tv{0, 50000};
         for (int i = 0; i < 100 && inflight_ > 0 && ctx_; i++) libusb_handle_events_timeout_completed(ctx_, &tv, nullptr);
+        if (flying) {   // (browser) a transfer still waits for the radio: its memory is left alone rather than freed under it
+            DIAG(530771, "%d HackRF transfers had not come back when the radio was stopped, so their buffers are kept until OnAir is closed.", inflight_.load());
+            new std::vector<std::vector<uint8_t>>(std::move(bufs_));   // and the device stays open: closing it walks the transfers in flight
+            xfers_.clear(); bufs_.clear();
+            dev_.h = nullptr;
+        } else {
         for (auto*& t : xfers_) if (t) { libusb_free_transfer(t); t = nullptr; }
         xfers_.clear(); bufs_.clear();
         dev_.close();
+        }
         if (ctx_) { releaseContext(); ctx_ = nullptr; }
     }
 
@@ -425,6 +441,7 @@ private:
     std::vector<std::vector<uint8_t>> bufs_;
     std::thread events_;
     std::atomic<bool> stopping_{false};
+    std::atomic<bool> draining_{false};   // (browser) stopping: the transfers in flight come back, none is sent again
     std::atomic<bool> lost_{false};
     std::atomic<int> inflight_{0};
     std::atomic<uint64_t> errors_{0};
