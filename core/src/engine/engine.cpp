@@ -87,6 +87,11 @@ void Engine::ingest(cf32* x, size_t n) {
         const double gr = srcRate_ > 0 ? srcRate_ : rate_.load();
         if (gr != gmRate_) { gmRate_ = gr; gainMeter_.configure(gr, 8); }
         gainMeter_.process(x, n);
+        if (src_) {   // a radio that reports an overdriven converter by itself: those samples count as clipped
+            const uint64_t over = src_->adcOverloadSamples();
+            if (over > gmOverSeen_) gainMeter_.addClipped(over - gmOverSeen_);
+            gmOverSeen_ = over;
+        }
     }
     cleanSamples(iqFix_, offMix_, offsetDc_.load(), x, n, activeStd_.load());
     if (nbOn_.load(std::memory_order_relaxed)) {   // the noise blanker: clicks out before the spectrum and the decoders see them

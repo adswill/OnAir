@@ -248,7 +248,7 @@ static void toolbarGain(App& a, bool vertical, bool running, bool& retune) {
     if (!vertical) flowNext();
     autogainControl(a, vertical, running);
     static bool showManual = false;
-    const bool autoOn = a.agcOn && !curDev.gainIsDigital();   // (an IQ stream has no auto gain: its slider stays in view)
+    const bool autoOn = a.agcOn && !curDev.noAutoGain();   // (an IQ stream has no auto gain: its slider stays in view)
     if (autoOn) {
         if (!vertical) ImGui::SameLine(0, 6 * gUi);
         if (ImGui::SmallButton(showManual ? tr("Advanced: hide") : tr("Advanced"))) showManual = !showManual;
@@ -489,7 +489,9 @@ void toolbarParts(App& a, int mask, bool vertical) {
 
     const DeviceInfo& curDev = a.devices[a.devIdx];
     setAdcBits(adcBitsFor(curDev, a.engine.running() ? a.engine.sampleRate() : a.tune.sampleRate));
-    setAdcLevelCompensated(curDev.board == "airspyhf");   // the HF+ firmware scales its output itself: its dBFS level does not follow the slider
+    // the HF+ firmware scales its output itself: its dBFS level does not follow the slider. A Signal Hound hands out calibrated floats
+    // whose full scale is the reference level: a signal far below it is the normal case, not a converter that sees nothing
+    setAdcLevelCompensated(curDev.board == "airspyhf" || curDev.board == "signalhound");
 
     if (mask & TbFreq) toolbarFreq(a, vertical, retune);
     const ModeUi* mu = modeUi(a.family);

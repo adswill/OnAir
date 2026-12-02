@@ -22,7 +22,7 @@ static RadioProfile prof(const char* id) { const RadioProfile* p = radioProfileB
 // ------------------------------------------------------------------------------------------------------------------------------ models
 static void testProfiles() {
     const char* ids[] = {"hackrf", "rtl-r820t", "rtl-blog-v3", "rtl-r828d", "rtl-blog-v4", "rtl-blog-v4l", "rtl-e4000", "rtltcp", "airspy", "airspyhf",
-                         "sdrplay", "pluto", "lime", "usrp", "spectran", "bladerf", "fobos", "rx888", "spyserver", "kiwisdr", "generic"};
+                         "sdrplay", "pluto", "lime", "usrp", "spectran", "signalhound", "bladerf", "fobos", "rx888", "spyserver", "kiwisdr", "generic"};
     for (const char* id : ids) {
         const RadioProfile* p = radioProfileById(id);
         CHECK(p != nullptr, "profile %s missing", id);

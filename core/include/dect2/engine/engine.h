@@ -925,6 +925,7 @@ private:
     std::vector<cf32> offBuf_;
     ag::GainMeter gainMeter_;
     double gmRate_ = 0;
+    uint64_t gmOverSeen_ = 0;   // IqSource::adcOverloadSamples as it was last read (engine thread)
     double srcRate_ = 0;   // the radio's rate (rate_ is what the receivers get: the same, or the mode's rate with offset tuning)
     bool offsetAllowed() const;
     // the steps of start() (engine_start.cpp), called in this order
