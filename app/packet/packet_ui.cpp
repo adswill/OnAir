@@ -11,6 +11,8 @@
 #include "ui/kit/session_list.h"
 #include "ui/kit/mode_frame.h"
 #include "../adsb/adsb_map.h"
+#include "../map/aprs_icon.h"
+#include "dect2/geo/maplayers.h"
 #include "packet_board_ui.h"
 #include "dect2/geo/maidenhead.h"
 #include "dect2/packet/packet_beacons.h"
@@ -247,8 +249,14 @@ void mapView(App& a, ImVec2 size) {
             if (q.x < p0.x - 40 || q.y < p0.y - 40 || q.x > p0.x + size.x + 40 || q.y > p0.y + size.y + 40) continue;
             const bool sel = v.call == S.sel;
             const float r = (sel ? 8.f : 7.f) * gUi * 0.7f;
-            dl->AddCircleFilled(q, r, stationColour(v));
-            dl->AddCircle(q, r, sel ? IM_COL32(255, 255, 255, 255) : IM_COL32(0, 0, 0, 150), 16, sel ? 1.6f : 1.f);
+            const int icon = v.symTable ? dect2::aprsIconFor(v.symTable, v.symCode) : dect2::AprsIconNone;
+            if (icon != dect2::AprsIconNone) {   // the same symbols as the Decode map
+                drawAprsIcon(dl, q, icon, (sel ? 9.f : 8.f) * gUi, stationColour(v), dect2::aprsOverlay(v.symTable));
+                if (sel) dl->AddCircle(q, 11 * gUi, IM_COL32(255, 255, 255, 255), 20, 1.6f);
+            } else {
+                dl->AddCircleFilled(q, r, stationColour(v));
+                dl->AddCircle(q, r, sel ? IM_COL32(255, 255, 255, 255) : IM_COL32(0, 0, 0, 150), 16, sel ? 1.6f : 1.f);
+            }
             if (adsbmap::labelsAt(S.map.zoom, sel)) {
             const std::string label = v.hasWx && v.wx.any() ? v.call + "  " + dect2::aprsWxLabel(v.wx) : v.call;   // weather stations: temperature and wind
             const ImVec2 ts = ImGui::CalcTextSize(label.c_str());
