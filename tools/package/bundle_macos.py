@@ -37,7 +37,12 @@ if os.environ.get("ONAIR_RTLSDR_FRAMEWORK"):
 SEARCH += ["/opt/homebrew/lib", "/usr/local/lib", "/opt/homebrew/opt"]
 def resolve(dep, owner):
     d = os.path.dirname(owner)
-    if dep.startswith("@loader_path/"): return os.path.normpath(os.path.join(d, dep[len("@loader_path/"):]))
+    if dep.startswith("@loader_path/"):
+        p = os.path.normpath(os.path.join(d, dep[len("@loader_path/"):]))
+        # a library already copied into Frameworks keeps its @loader_path references (Homebrew boost: libboost_thread next to
+        # libboost_*), which then point into the app before the sibling is there: look it up like an @rpath name instead
+        if os.path.exists(p): return p
+        dep = "@rpath/" + dep[len("@loader_path/"):]
     if dep.startswith("@executable_path/"): return os.path.normpath(os.path.join(os.path.dirname(exe), dep[len("@executable_path/"):]))
     if dep.startswith("@rpath/"):
         name = dep[len("@rpath/"):]
