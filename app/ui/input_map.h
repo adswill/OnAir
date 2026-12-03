@@ -228,7 +228,7 @@ inline int zoomAxes(Wheel w) { return w == Wheel::ZoomBoth ? 3 : w == Wheel::Zoo
 
 // The tuning steps the Step action and the wheel use (Hz). 0 in the settings: the mode's own step (the click snap)
 inline const std::vector<int>& stepList() {
-    static const std::vector<int> s = {10, 100, 500, 1000, 5000, 6250, 8330, 10000, 12500, 25000, 100000, 200000, 1000000};
+    static const std::vector<int> s = {10, 100, 500, 1000, 5000, 6250, 8330, 10000, 12500, 15000, 25000, 100000, 200000, 1000000};
     return s;
 }
 

@@ -6,6 +6,8 @@
 // No ImGui here, so tests/general40/test_general_layout.cpp checks it.
 #pragma once
 #include <algorithm>
+#include <cstdio>
+#include <string>
 
 namespace fdigits {
 
@@ -32,5 +34,14 @@ inline int wheelSteps(float& acc, float wheel) {
 
 // the frequency after a change of delta Hz, in MHz, kept inside [loMhz, hiMhz] (a step past 0 or past the top stops there)
 inline double applyMhz(long long hz, long long delta, double loMhz, double hiMhz) { return std::min(hiMhz, std::max(loMhz, (double)(hz + delta) / 1e6)); }
+
+// The tuning step as small text beside the readout: "12.5 kHz", "15 kHz", "100 Hz", "1 MHz"
+inline std::string stepText(double hz) {
+    char b[32];
+    if (hz >= 1e6) snprintf(b, sizeof b, "%.4g MHz", hz / 1e6);
+    else if (hz >= 1e3) snprintf(b, sizeof b, "%.4g kHz", hz / 1e3);
+    else snprintf(b, sizeof b, "%.4g Hz", hz);
+    return b;
+}
 
 }  // namespace fdigits
