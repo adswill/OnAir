@@ -15,7 +15,7 @@
 
 namespace {
 
-struct ViewState { std::string group; bool inferred = false; std::string sel; };
+struct ViewState { std::string group; bool inferred = false; std::string sel; float zoom = 1.f; ImVec2 pan{0, 0}; bool drag = false; };
 std::map<std::string, ViewState>& states() { static std::map<std::string, ViewState> m; return m; }
 
 ImU32 snrColour(double snr, bool have) {
@@ -85,7 +85,7 @@ void topoView(App& a, const char* id, const dect2::TopoSnapshot& snap) {
 
     const float sideW = std::min(280.f * gUi, ImGui::GetContentRegionAvail().x * 0.38f);
     const ImVec2 avail = ImGui::GetContentRegionAvail();
-    ImGui::BeginChild("##topo_g", ImVec2(avail.x - sideW - 6 * gUi, avail.y), true);
+    ImGui::BeginChild("##topo_g", ImVec2(avail.x - sideW - 6 * gUi, avail.y), ImGuiChildFlags_Borders, ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse);
     const ImVec2 p0 = ImGui::GetCursorScreenPos(), sz = ImGui::GetContentRegionAvail();
     ImDrawList* dl = ImGui::GetWindowDrawList();
     const ImVec2 c(p0.x + sz.x / 2, p0.y + sz.y / 2);
@@ -100,7 +100,27 @@ void topoView(App& a, const char* id, const dect2::TopoSnapshot& snap) {
         const float ang = 6.2831853f * (float)seenRing[d]++ / (float)std::max(1, perRing[d]) + 0.4f * d;
         pos[i] = ImVec2(c.x + r * std::cos(ang), c.y + r * std::sin(ang));
     }
+    // zoom (wheel, around the pointer), pan (drag) and Fit; the layout above is the zoom-1 picture
     const ImVec2 mouse = ImGui::GetIO().MousePos;
+    {
+        if (ImGui::SmallButton(tr("Fit"))) { vs.zoom = 1.f; vs.pan = ImVec2(0, 0); }
+        const bool overBtn = ImGui::IsItemHovered();
+        ImGui::SameLine();
+        ImGui::TextDisabled("%s  x%.1f", tr("wheel: zoom, drag: move"), vs.zoom);
+        const bool over = ImGui::IsWindowHovered() && !overBtn && mouse.x >= p0.x && mouse.x <= p0.x + sz.x && mouse.y >= p0.y && mouse.y <= p0.y + sz.y;
+        const float wheel = ImGui::GetIO().MouseWheel;
+        if (over && wheel != 0.f) {
+            const float nz = std::clamp(vs.zoom * std::pow(1.2f, wheel), 0.5f, 40.f), k = nz / vs.zoom;
+            const ImVec2 m(mouse.x - c.x, mouse.y - c.y);   // keep the point under the pointer where it is
+            vs.pan = ImVec2(m.x - (m.x - vs.pan.x) * k, m.y - (m.y - vs.pan.y) * k);
+            vs.zoom = nz;
+        }
+        if (over && ImGui::IsMouseClicked(0)) vs.drag = true;
+        if (!ImGui::IsMouseDown(0)) vs.drag = false;
+        if (vs.drag) { vs.pan.x += ImGui::GetIO().MouseDelta.x; vs.pan.y += ImGui::GetIO().MouseDelta.y; }
+        for (ImVec2& q : pos) q = ImVec2(c.x + (q.x - c.x) * vs.zoom + vs.pan.x, c.y + (q.y - c.y) * vs.zoom + vs.pan.y);
+    }
+    dl->PushClipRect(p0, ImVec2(p0.x + sz.x, p0.y + sz.y), true);
     for (const TopoEdge& e : snap.edges) {
         auto x = idx.find(e.a), y = idx.find(e.b);
         if (x == idx.end() || y == idx.end()) continue;
@@ -130,8 +150,27 @@ void topoView(App& a, const char* id, const dect2::TopoSnapshot& snap) {
         if (cut.count(n.id)) dl->AddCircle(pos[i], r + 4 * gUi, IM_COL32(225, 80, 70, 255), 0, 2.f);
         if (i == root) dl->AddCircle(pos[i], r + 3 * gUi, IM_COL32(240, 240, 240, 220), 0, 1.5f);
         if (std::hypot(mouse.x - pos[i].x, mouse.y - pos[i].y) < r + 4 * gUi) hover = i;
-        if (n.label.size() <= 14) dl->AddText(ImVec2(pos[i].x + r + 2, pos[i].y - 7 * gUi), IM_COL32(210, 215, 220, 220), n.label.c_str());
     }
+    {   // labels: the important nodes first, and only where they do not cover another label (zoom in to see more)
+        std::vector<int> pri;
+        for (int i = 0; i < N; i++) pri.push_back(i);
+        auto rank = [&](int i) { return (i == root ? 3 : 0) + (cut.count(ns[i]->id) ? 2 : 0) + (relayed.count(ns[i]->id) ? 1 : 0); };
+        std::stable_sort(pri.begin(), pri.end(), [&](int a2, int b2) { return rank(a2) > rank(b2); });
+        std::vector<std::pair<ImVec2, ImVec2>> placed;
+        for (int i : pri) {
+            const TopoNode& n = *ns[i];
+            if (n.label.size() > 14 || pos[i].x < p0.x || pos[i].x > p0.x + sz.x || pos[i].y < p0.y || pos[i].y > p0.y + sz.y) continue;
+            const ImVec2 tp(pos[i].x + 10 * gUi, pos[i].y - 7 * gUi), ts = ImGui::CalcTextSize(n.label.c_str());
+            const ImVec2 a0(tp.x - 2, tp.y - 1), a1(tp.x + ts.x + 2, tp.y + ts.y + 1);
+            bool free = true;
+            for (const auto& pr : placed) if (a0.x < pr.second.x && a1.x > pr.first.x && a0.y < pr.second.y && a1.y > pr.first.y) { free = false; break; }
+            if (!free) continue;
+            placed.push_back({a0, a1});
+            dl->AddText(tp, IM_COL32(210, 215, 220, 220), n.label.c_str());
+        }
+    }
+    dl->PopClipRect();
+    ImGui::SetCursorScreenPos(p0);
     ImGui::Dummy(sz);
     if (hover >= 0 && ImGui::IsWindowHovered()) {
         const TopoNode& n = *ns[hover];

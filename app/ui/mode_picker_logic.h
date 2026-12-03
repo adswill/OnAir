@@ -71,6 +71,7 @@ inline uint32_t tagsOf(int group, const std::string& name) {
 // ---- items and the filter ----
 struct Item {
     std::string name, group, text;   // text: lower-case name + sub + blurb + keys (+ the translated sub), for the search
+    std::string head, desc;          // ranked search: head = name + sub + keys, desc = blurb + group; both empty = text only, as a description
     int groupIdx = 0;
     uint32_t tags = 0;
     bool active = false, hidden = false, fav = false, fits = true;
@@ -78,20 +79,68 @@ struct Item {
 inline std::string lower(std::string s) { for (char& c : s) c = (char)std::tolower((unsigned char)c); return s; }
 // letters and digits only, lower case: "ADS-B" -> "adsb" (the search text carries this too, so "adsb" finds "ADS-B")
 inline std::string squash(const std::string& s) { std::string o; for (char c : s) if (std::isalnum((unsigned char)c)) o += (char)std::tolower((unsigned char)c); return o; }
-// the one matcher of the browser, shared with the lists: every word of the query must occur in the text
-inline bool textMatches(const std::string& lowerText, const std::string& query) {
-    size_t b = 0;
-    const std::string q = lower(query);
-    bool any = false;
-    while (b < q.size()) {
-        while (b < q.size() && q[b] == ' ') b++;
-        size_t e = q.find(' ', b);
-        if (e == std::string::npos) e = q.size();
-        if (e > b) { any = true; if (lowerText.find(q.substr(b, e - b)) == std::string::npos) return false; }
-        b = e;
+// ---- the search: strict and ranked ----
+// Words are runs of letters and digits ("ADS-B" is "ads" and "b"). A query word of two or more characters must start a word of the text, a
+// one-character query word must be a whole word; it is never looked for inside other words. Name, sub line and keywords (the "head") decide
+// first; the description only counts when all the query words start words that sit close together there.
+inline std::vector<std::string> words(const std::string& s) {
+    std::vector<std::string> v;
+    std::string cur;
+    for (char c : s) {
+        if (std::isalnum((unsigned char)c)) cur += (char)std::tolower((unsigned char)c);
+        else if (!cur.empty()) { v.push_back(cur); cur.clear(); }
     }
-    (void)any;
-    return true;
+    if (!cur.empty()) v.push_back(cur);
+    return v;
+}
+// 2 = the whole word, 1 = a word that starts with it (two characters or more), 0 = no hit
+inline int wordHit(const std::vector<std::string>& t, const std::string& w) {
+    int best = 0;
+    for (const std::string& x : t) {
+        if (x == w) return 2;
+        if (w.size() >= 2 && x.size() > w.size() && x.compare(0, w.size(), w) == 0) best = 1;
+    }
+    return best;
+}
+// all the query words start words within a window a little wider than the query (the text is a sentence, not a bag of keywords)
+inline bool nearMatch(const std::vector<std::string>& t, const std::vector<std::string>& qw) {
+    if (qw.empty()) return false;
+    const size_t win = qw.size() + 2;
+    for (size_t s = 0; s < t.size(); s++) {
+        bool ok = true;
+        for (const std::string& w : qw) {
+            bool hit = false;
+            for (size_t i = s; i < t.size() && i < s + win && !hit; i++) hit = t[i] == w || (w.size() >= 2 && t[i].compare(0, w.size(), w) == 0);
+            if (!hit) { ok = false; break; }
+        }
+        if (ok) return true;
+    }
+    return false;
+}
+// the rank of one mode for a query: -1 = no match, higher = better. name: the mode name, head: name + sub + extra search words, desc: the blurb.
+inline int score(const std::string& name, const std::string& head, const std::string& desc, const std::string& query) {
+    const std::vector<std::string> qw = words(query);
+    if (qw.empty()) return -1;
+    std::vector<std::string> hw = words(head);
+    if (!hw.empty()) hw.push_back(squash(name));   // "adsb" finds "ADS-B ..." (the name without its punctuation is a word too)
+    int sum = 0;
+    bool all = !hw.empty();
+    for (const std::string& w : qw) { const int h = wordHit(hw, w); if (!h) { all = false; break; } sum += h; }
+    if (all) {
+        const std::vector<std::string> nw = words(name);
+        const std::string sn = squash(name), sq = squash(query);
+        int r = 1000 + sum * 10;
+        if (sn == sq) r += 600;
+        else if (!sq.empty() && sn.compare(0, sq.size(), sq) == 0) r += 300;
+        for (const std::string& w : qw) r += wordHit(nw, w) * 50;
+        return r;
+    }
+    return nearMatch(words(desc), qw) ? 100 : -1;
+}
+// the matcher of a flat text (tests and the lists): the text counts as a description
+inline bool textMatches(const std::string& lowerText, const std::string& query) {
+    const std::vector<std::string> qw = words(query);
+    return qw.empty() || nearMatch(words(lowerText), qw);
 }
 
 enum Tab { TabAll, TabFav, TabRecent, TabFit, kNumTabs };
@@ -103,13 +152,18 @@ struct Query {
     int group = -1;          // the rail: one group, or -1
     const std::vector<std::string>* recent = nullptr;   // for TabRecent, most recent first
 };
+// rank of an item for the search text: -1 no match, higher is better
+inline int itemScore(const Item& it, const std::string& text) {
+    if (text.empty()) return 0;
+    return it.head.empty() ? score(it.name, std::string(), it.text, text) : score(it.name, it.head, it.desc, text);
+}
 // Does the item pass everything but the tab? (the tab counts use this too)
 inline bool passes(const Item& it, const Query& q, bool ignoreTags = false) {
     const bool searching = !q.text.empty();
     if (it.hidden && !it.active && !searching && !q.showHidden) return false;   // the active mode is never hidden; a search finds hidden ones
     if (q.group >= 0 && it.groupIdx != q.group) return false;
     if (!ignoreTags && (it.tags & q.tags) != q.tags) return false;
-    return textMatches(it.text, q.text);
+    return itemScore(it, q.text) >= 0;
 }
 inline bool inTab(const Item& it, int tab, const Query& q) {
     switch (tab) {
@@ -122,6 +176,7 @@ inline bool inTab(const Item& it, int tab, const Query& q) {
 inline std::vector<int> filter(const std::vector<Item>& items, const Query& q) {
     std::vector<int> out;
     for (int i = 0; i < (int)items.size(); i++) if (passes(items[i], q) && inTab(items[i], q.tab, q)) out.push_back(i);
+    if (!q.text.empty()) std::stable_sort(out.begin(), out.end(), [&](int a, int b) { return itemScore(items[a], q.text) > itemScore(items[b], q.text); });
     if (q.tab == TabRecent && q.recent) {
         auto rank = [&](int i) { return (int)(std::find(q.recent->begin(), q.recent->end(), items[i].name) - q.recent->begin()); };
         std::stable_sort(out.begin(), out.end(), [&](int a, int b) { return rank(a) < rank(b); });

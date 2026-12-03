@@ -6,6 +6,7 @@
 #include "../app.h"
 #include "../adsb/adsb_map.h"
 #include "wx_overlay.h"
+#include "aprs_icon.h"
 #include "ui/kit/theme_tokens.h"
 #include "dect2/geo/maidenhead.h"
 #include <algorithm>
@@ -50,6 +51,8 @@ ImU32 layerColour(int l, int alpha = 255) {
     const ImU32 v = c[std::max(0, std::min(7, l))];
     return (v & 0x00FFFFFF) | ((ImU32)alpha << 24);
 }
+
+}   // namespace
 
 // An APRS symbol drawn with our own vector icons (ImGui primitives, no artwork): `icon` is a dect2::AprsIcon, the shape fits a box of
 // 2r around q; `col` fills it, the map's panel colour outlines the details. The overlay character (0-9, A-Z) is drawn on top.
@@ -105,6 +108,8 @@ void drawAprsIcon(ImDrawList* dl, ImVec2 q, int icon, float r, ImU32 col, char o
         const ImVec2 tp(q.x - ts.x * k * 0.5f, q.y - fs * 0.5f);
         dl->AddText(f, fs, ImVec2(tp.x + 1, tp.y + 1), ink, t); dl->AddText(f, fs, tp, kit::u32(kit::tokens().text), t); }
 }
+
+namespace {
 
 // the results of every receiver, once a second (they stay after the mode stops: the telemetry of a receiver that is not running is its kept list)
 void refresh(App& a) {

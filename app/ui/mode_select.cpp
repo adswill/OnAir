@@ -4,6 +4,7 @@
 // Choosing a receiver mode: selectMode(), the highlight and search tests on a kModes row, the search box of the
 // mode drop-downs and the segmented mode selector of the top bar. The table itself is in mode_table.cpp.
 // Search matches the name, the sub line, the blurb and the extra search words of a kModes row.
+#include "mode_picker_logic.h"
 #include "../app.h"
 #include "../state/presets_app.h"
 #include "../state/tune_worker.h"
@@ -97,14 +98,9 @@ bool modeSelected(const App& a, const ModeDef& m) {
 }
 bool modeMatches(const ModeDef& m, const char* q) {
     if (!q || !*q) return true;
-    auto has = [&](const char* s) {
-        if (!s) return false;
-        std::string h(s), n(q);
-        for (auto& c : h) c = (char)tolower((unsigned char)c);
-        for (auto& c : n) c = (char)tolower((unsigned char)c);
-        return h.find(n) != std::string::npos;
-    };
-    return has(m.name) || has(m.sub) || has(tr(m.sub)) || has(m.blurb) || has(m.keys);
+    auto z = [](const char* t) { return std::string(t ? t : ""); };
+    const std::string head = z(m.name) + " " + z(m.sub) + " " + (m.sub ? z(tr(m.sub)) : std::string()) + " " + z(m.keys) + " " + modepick::squash(z(m.name) + z(m.sub));
+    return modepick::score(z(m.name), head, z(m.blurb), q) >= 0;
 }
 // a search box at the top of a mode drop-down; returns the query
 const char* modeSearchBox() {
