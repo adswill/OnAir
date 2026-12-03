@@ -216,6 +216,8 @@ void stationAutoPick(App& a, bool onlyIfBusy) {
     const ModeDef* m = currentMode(a);
     const int cur = stationIndexOfDevice(a);
     if (!m || cur < 0) return;   // the test signal or a file stay what they are
+    // a Hamlib rig (IC-7300 ...) is chosen by the user and hears audio at 48 kHz: judged by the IQ rate a mode asks for it would always lose to an SDR (#707)
+    if (a.devices[(size_t)a.devIdx].kind == DeviceInfo::Hamlib) return;
     const std::vector<bool> busy = busyFor(a);
     if (onlyIfBusy && !(cur < (int)busy.size() && busy[(size_t)cur])) return;   // Start never overrules a radio that is free
     st::ModeNeed n = needOf(*m);
