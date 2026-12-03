@@ -27,6 +27,8 @@ struct DmrTelemetry;
 // A DMR carrier carries a voice call now (either time slot): the whole-span sound goes to a call before a carrier that is only locked, such as
 // a trunking control channel sending CSBKs all the time (WideOps::voice)
 bool dmrTalking(const DmrTelemetry& t);
+// whole span: add a carrier's LRRP fixes (stamped with its frequency) to the merged list, oldest first, at most 512
+void dmrMergeLocations(DmrTelemetry& into, const DmrTelemetry& from, double carrierHz);
 
 // The settings of the whole-span detector the user can change (the carriers table's settings)
 struct WideTuning {

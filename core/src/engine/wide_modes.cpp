@@ -41,6 +41,13 @@ namespace dect2 {
 
 bool dmrTalking(const DmrTelemetry& t) { return t.slot[0].state == 1 || t.slot[1].state == 1; }   // DmrSlot::state 1: voice
 
+void dmrMergeLocations(DmrTelemetry& into, const DmrTelemetry& from, double carrierHz) {
+    for (DmrLocation l : from.locations) { l.carrierId = 1; l.carrierHz = carrierHz; into.locations.push_back(l); }
+    std::stable_sort(into.locations.begin(), into.locations.end(), [](const DmrLocation& a, const DmrLocation& b) { return a.unixSec < b.unixSec; });
+    constexpr size_t kLocCap = 512;
+    if (into.locations.size() > kLocCap) into.locations.erase(into.locations.begin(), into.locations.end() - (long)kLocCap);
+}
+
 namespace {
 
 constexpr size_t kLogCap = 200;
@@ -246,10 +253,11 @@ struct WideModes::Impl {
     }
     Impl() {
         auto d = baseOps<DmrReceiver, DmrTelemetry>(1.2e6);
-        d.clearLists = [](DmrTelemetry& t) { t.callLog.clear(); t.messages.clear(); };
+        d.clearLists = [](DmrTelemetry& t) { t.callLog.clear(); t.messages.clear(); t.locations.clear(); };   // the fixes of every carrier, not only the best one's (#756)
         d.append = [](DmrTelemetry& t, const DmrTelemetry& s, double hz) {
             for (DmrCall c : s.callLog) { c.carrierId = 1; c.carrierHz = hz; t.callLog.push_back(c); }
             for (DmrMessage m : s.messages) { m.carrierId = 1; m.carrierHz = hz; t.messages.push_back(m); }
+            dmrMergeLocations(t, s, hz);
             if (t.callLog.size() > kLogCap) t.callLog.erase(t.callLog.begin(), t.callLog.end() - (long)kLogCap);
             if (t.messages.size() > kLogCap) t.messages.erase(t.messages.begin(), t.messages.end() - (long)kLogCap);
         };
