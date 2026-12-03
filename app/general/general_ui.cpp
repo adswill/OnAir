@@ -535,7 +535,13 @@ void demodOptionsUi(App& a) {
                 flowNext(6 * gUi);
                 if (ImGui::Checkbox(tr("Enhanced treble"), &S.amEnh)) save();
                 tip("Experimental: adds synthetic treble above what the station sends (made from the audio below it). Not faithful; off by default.");
-                if (live(a) && T(a).amActive && !T(a).amStatus.empty()) { ImGui::PushTextWrapPos(0); ImGui::TextDisabled("%s", T(a).amStatus.c_str()); ImGui::PopTextWrapPos(); }
+                if (live(a) && T(a).amActive && !T(a).amStatus.empty()) {
+                    // the status text changes length: keep a fixed three-line slot so the controls below do not jump (#762)
+                    const float y0 = ImGui::GetCursorPosY(), slot = ImGui::GetTextLineHeightWithSpacing() * 3;
+                    ImGui::PushTextWrapPos(0); ImGui::TextDisabled("%s", T(a).amStatus.c_str()); ImGui::PopTextWrapPos();
+                    const float used = ImGui::GetCursorPosY() - y0;
+                    if (used < slot) ImGui::Dummy(ImVec2(0, slot - used));
+                }
             }
             flowNext(10 * gUi);
             wid(130);
@@ -699,7 +705,7 @@ void audioFiltersUi(App& a) {
         ImGui::TextDisabled("%s", lab);
         nxt(3);
         wid(62);
-        if (ImGui::DragFloat(id, v, 10.f, 0.f, hi, *v > 0 ? "%.0f Hz" : "off")) { if (*v > 0 && *v < lo) *v = lo; ch = true; }
+        if (ImGui::DragFloat(id, v, 10.f, 0.f, hi, *v > 0 ? "%.0f Hz" : "off")) { if (*v > 0 && *v < lo) *v = *v < lo * 0.5f ? 0.f : lo; ch = true; }   // under half the floor snaps to off, so a drag can reach 0 (#762)
         tip(tipText);
     };
     one("##afhp", "high-pass", &S.afHp, 50.f, 3000.f, "Cut the low rumble below this frequency (drag; 0 = off)");
