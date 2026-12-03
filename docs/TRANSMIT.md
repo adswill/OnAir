@@ -202,3 +202,7 @@ built-in glyphs lack from that file, 10 pixels high inside the 14-pixel column (
 below), at most 16 columns wide. Characters the font does not have stay `?`. No font is bundled: download one (GNU Unifont or Noto Sans CJK, from their
 own sites) and keep its licence. The choice is remembered (setting `hellFont`). The built-in glyphs always win for ASCII, Latin-1, Cyrillic and Greek,
 so the fldigi-compatible picture is unchanged. Transmitting is still behind Arm; a missing licence or a frequency outside the amateur bands is a warning (see HAM_PLAN.md, "Warnings, not locks").
+
+## Send to the receiver over the network, or to a sound card
+Send to > Network (to RX): choose UDP or TCP, the address (default 127.0.0.1) and the port (default 7355), then TRANSMIT. In the receiver's radio list pick OnAir TX (UDP) or OnAir TX (TCP); it takes the sample rate and the centre frequency from the stream. For another computer: UDP, send to its address and add an IQ stream (UDP) network radio there that listens on 0.0.0.0; or TCP, serve on 0.0.0.0 and add an IQ stream (TCP) radio with the sender's address.
+Send to > Sound card: the signal is played on the chosen output device (left = I, right = Q; Mono sends the real part on both), for a cable into another radio or a virtual audio cable. No radio is opened and no ARM is needed.

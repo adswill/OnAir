@@ -8,6 +8,7 @@
 #include "../app.h"
 #include "dect2/tx/tx.h"
 #include "dect2/tx/tx_iqfile.h"
+#include "dect2/tx/tx_netsink.h"
 #include "dect2/tx/tx_control.h"
 #include "dect2/tx/tx_params.h"
 #include <memory>
@@ -117,8 +118,19 @@ struct TxUi {
     int schedDone = 0;
     double targetDbm = 10;                   // "Set the level for" (from the radio's power table)
     bool radioLoaded = false;                // filter / stages / schedule read from the settings
-    // the destination of the signal: 0 a radio, 1 an IQ file (no radio is opened or claimed, no radio-only notice applies)
+    // the destination of the signal: 0 a radio, 1 an IQ file, 2 the network (the receiver's source "OnAir TX"), 3 a sound card
+    // (1, 2 and 3: no radio is opened or claimed, no radio-only notice applies)
     int destKind = 0;
+    bool netUdp = true;                      // network: UDP (sent to the address) or TCP (served on it, the receiver connects)
+    char netHost[64] = "127.0.0.1";
+    int netPort = kTxNetPort;
+    double netRateHz = 0;                    // 0: the signal's own rate
+    std::string soundDevice;                 // sound card: an output device by name; empty = the system default
+    int soundRateHz = 48000;
+    bool soundMono = false;                  // false: left = I, right = Q
+    float soundLevel = 0.7f;
+    std::string sessionOut;                  // the running session's output word ("Sending to RX (UDP)", "Playing on the sound card"); empty: none of these
+    std::shared_ptr<TxSinkCounters> sinkCounters;   // samples, clients: kept by the network and sound card sinks
     char ifPath[512] = {};                   // the folder (or a file name without extension) the IQ file goes to
     int ifFormat = 0;                        // IqFileFormat
     double ifRateHz = 48000;                 // the sample rate of the file: the signal is made (or resampled) at this rate
@@ -176,7 +188,7 @@ SynthConfig txSynthFromRx(const TxModeSpec& m, const SynthConfig& rx);   // what
 std::vector<int> txRadios(const App& a);               // indices of the radios that can transmit
 int rxHolder(const DeviceInfo& d);                     // the receiver holding a radio (0 none)
 void release(TxUi& s);                                 // gives the claimed radio back
-inline bool noRadio(const TxUi& s) { return s.dryRun || s.destKind == 1; }   // a test or an IQ file: no radio is opened or claimed
+inline bool noRadio(const TxUi& s) { return s.dryRun || s.destKind != 0; }   // a test, an IQ file, the network or a sound card: no radio is opened or claimed
 void loadPayloadPrefs(TxUi& s);                        // callsign, grid, text, offset, recent list from the settings
 void saveStr(const char* key, const char* v);        // one text into the settings
 void saveRecent(const TxUi& s);                        // writes the recent list
