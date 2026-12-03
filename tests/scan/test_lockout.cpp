@@ -99,7 +99,8 @@ static void LockNearPeak() {
     b.lockPerm(123456789);
     CHECK(!b.isLocked(123450000, 0));
     CHECK(b.isLockedNear(123450000, 12500, 0));
-    CHECK(b.isLockedNear(123475000, 12500, 0));
+    CHECK(b.isLockedNear(123462500, 12500, 0));   // 5.7 kHz away: inside half a 25 kHz channel
+    CHECK(!b.isLockedNear(123475000, 12500, 0));  // 18.2 kHz away: the next cell
     CHECK(!b.isLockedNear(123500000, 12500, 0));
     b.unlock(123456789);
     CHECK(!b.isLockedNear(123450000, 12500, 0));
