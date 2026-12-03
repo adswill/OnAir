@@ -417,6 +417,7 @@ std::vector<std::pair<K, std::string>> parseTable(const std::string& s) {
 
 bool formView(mb::Definition& d) {
     bool ch = false;
+    static bool keepCycleMin = false;
     const float w = 150 * gUi, wide = 340 * gUi;
     auto num = [&](const char* label, double& v, const char* fmt = "%.6g") { ImGui::SetNextItemWidth(w); if (ImGui::InputDouble(label, &v, 0, 0, fmt)) ch = true; };
     auto inum = [&](const char* label, int& v) { ImGui::SetNextItemWidth(w); if (ImGui::InputInt(label, &v)) ch = true; };
@@ -486,6 +487,9 @@ bool formView(mb::Definition& d) {
             if (ImGui::SmallButton(tr("Minimum"))) { const int mn = mb::minCycleSymbols(d); if (mn > 0) { d.cycleSymbols = mn; ch = true; } }
             if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Sets the shortest cycle that holds the sync word and the longest frame"));
             if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("A frame repeats every N symbols with the sync word at the start; the receiver keeps sync across cycles"));
+            ImGui::SameLine();
+            ImGui::Checkbox(tr("Keep at minimum"), &keepCycleMin);
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("While on, every change to the signal sets the cycle length back to the shortest one that fits"));
             if (d.cycleSymbols > 0) inum(tr("Cycles it may miss"), d.flywheelMisses);
         }
         if (combo(tr("Scrambler"), d.scrambler, scr, 3, w)) ch = true;
@@ -673,6 +677,10 @@ bool formView(mb::Definition& d) {
             ImGui::PopID();
         }
         ImGui::TextDisabled("%s", tr("{name} is a field's value, {name.units} its units, {name.raw} the raw number; {_crc}, {_len}, {_hex}."));
+    }
+    if (ch && keepCycleMin && d.cycleSymbols > 0) {
+        const int mn = mb::minCycleSymbols(d);
+        if (mn > 0) d.cycleSymbols = mn;
     }
     return ch;
 }
