@@ -498,7 +498,7 @@ void sideList(App& a) {
         else { D.chMsg.clear(); D.sel = "c:" + c.name; D.chName[0] = D.chKey[0] = 0; D.dirty = true; }
     }
     if (!D.chMsg.empty()) { ImGui::PushTextWrapPos(0); ImGui::TextColored(pal::warnAmber(), "%s", D.chMsg.c_str()); ImGui::PopTextWrapPos(); }
-    if (ImGui::TreeNode(tr("Known public channels"))) {
+    if (ImGui::TreeNode(trw("Known public channels"))) {
         static const std::vector<std::string> countries = dect2::meshCoreKnownCountries();
         const std::string cur = D.dirCountry > 0 && D.dirCountry <= (int)countries.size() ? countries[D.dirCountry - 1] : std::string(tr("All countries"));
         ImGui::SetNextItemWidth(-1);
