@@ -120,3 +120,6 @@ x40 variant 54 (`x40::Scada`, after `x40::Stl`), a number of its own like GSC: f
 ### RTK radio (RTCM3) (feat50-dgps)
 
 x40 variant `x40::Rtk` (after `x40::Scada`; 55 in this branch, 56 once the DARC variant lands before it), a number of its own: family 868, active standard 869, engine standard 870, poll slot 868 (`x40::kRtkFamily`; 868 - 870 follow DARC's 865 - 867). `DECT2_X40_ACTIVE_CASES` gains 869; `kX40Ui` has 56 entries (`case 868: return &kX40Ui[55]`); `x40Tuning(55)` ends the registry list. Merge note: all indices follow the enum order, so after DARC is merged the `kX40Ui` index, `makeUi<>()` and `x40Tuning(n)` for Rtk move up by one; the family numbers stay. Decoder: core/src/x40/x40_rtk.cpp, framing and CRC-24Q in core/include/dect2/x40/rtk_proto.h.
+### DARC (feat50-darc)
+
+x40 variant 55 (`x40::Darc`, after `x40::Scada`), a number of its own: family 865, active standard 866, engine standard 867, poll slot 865 (`x40::kDarcFamily`). `familyOfVariant` and `variantOfActive` handle it like Scada; `DECT2_X40_ACTIVE_CASES` has case 866; `kX40Ui[]` has 56 entries with `case 865: return &kX40Ui[55];` in `app/panels/modeui.cpp`.

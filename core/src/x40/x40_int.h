@@ -98,6 +98,7 @@ std::unique_ptr<Decoder> makeGsc();
 std::unique_ptr<Decoder> makeStl();
 std::unique_ptr<Decoder> makeScada();
 std::unique_ptr<Decoder> makeRtk();
+std::unique_ptr<Decoder> makeDarc();
 
 // Windowed-sinc low-pass FIR with decimation by an integer factor. Complex in, complex out. Self-contained so the decoders can be tested alone.
 class Decimator {

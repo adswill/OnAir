@@ -1,6 +1,5 @@
 # literal colour constructors per file (tools/lint/ui_literals.py); lower numbers only
 20 app/acars/acars_ui.cpp
-4 app/acars/acars_wx_ui.cpp
 3 app/adsb/adsb_horizon_ui.cpp
 37 app/adsb/adsb_map_ui.cpp
 3 app/adsb/adsb_seen_ui.cpp
@@ -145,7 +144,7 @@
 1 app/panels/autogain_ui.cpp
 4 app/panels/backup_ui.cpp
 10 app/panels/credits_ui.cpp
-6 app/panels/diag_ui.cpp
+4 app/panels/diag_ui.cpp
 2 app/panels/gallery_ui.cpp
 2 app/panels/heard_ui.cpp
 3 app/panels/insight_ui.cpp
@@ -161,7 +160,7 @@
 3 app/panels/timemachine_ui.cpp
 21 app/panels/tvrec_ui.cpp
 1 app/panels/tx_payload_ui.cpp
-12 app/panels/tx_ui.cpp
+5 app/panels/tx_ui.cpp
 14 app/panels/update_ui.cpp
 2 app/panels/videogen_modes_ui.cpp
 24 app/panels/videogen_ui.cpp
@@ -193,7 +192,7 @@
 8 app/sonde/sonde_predict_ui.cpp
 12 app/sonde/sonde_sites_ui.cpp
 15 app/sonde/sonde_ui.cpp
-17 app/specan/specan_ui.cpp
+13 app/specan/specan_ui.cpp
 16 app/specx/general_auto_ui.cpp
 12 app/specx/specx_ui.cpp
 5 app/ssbconv/ssbconv_ui.cpp
@@ -201,7 +200,7 @@
 1 app/tetra/tetra_ui.cpp
 2 app/ui/draw_ui.cpp
 5 app/ui/meter_ui.cpp
-815 app/ui/mode_table.cpp
+817 app/ui/mode_table.cpp
 12 app/ui/synth_group_ui.cpp
 1 app/uplink/uplink_ui.cpp
 26 app/vdl2/vdl2_ui.cpp

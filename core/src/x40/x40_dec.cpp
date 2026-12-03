@@ -64,6 +64,7 @@ std::unique_ptr<x40::Decoder> x40::makeDecoder(int v) {
     case Stl: return makeStl();
     case Scada: return makeScada();
     case Rtk: return makeRtk();
+    case Darc: return makeDarc();
     default: return nullptr;
     }
 }
@@ -130,6 +131,7 @@ ModeTuning x40Tuning(int v) {
         {"stl", 100, 6000, 947.500, 1000000, 500000, 0.28, false},   // US STL band 944 - 952 MHz; 500 kHz is the lowest rate FmReceiver takes
         {"scada", 26, 1000, 952.0125, 250000, 96000, 0.04, false},   // US MAS band (masters 952 - 953, remotes 928 - 929 MHz); also 450 and 900 MHz data radios
         {"rtk", 400, 470, 439.500, 250000, 96000, 0.025, false},   // UHF RTK correction radios (typically 439 - 440 MHz), 12.5 / 25 kHz channels
+        {"darc", 64, 110, 100.0, 250000, 200000, 0.2, true},   // FM broadcast band; the 76 kHz data subcarrier needs 200 kHz of the FM channel
     };
     if (v < 0 || v >= kNumVariants) return t;
     const T& e = k[v];
