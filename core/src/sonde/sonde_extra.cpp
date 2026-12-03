@@ -192,6 +192,8 @@ public:
     }
 private:
     uint64_t sync_ = 0; std::vector<uint8_t> bits_; bool run_ = false; int inv_ = 0, phase_ = 0, cfgC_ = -1, cfgD_ = -1, last_ = -1;
+    // 5.0 (#733): NTC and ADC calibration words from config sub-frames 0 to 5 (floats), bit i set once sub-frame i has been seen
+    float cal_[6] = {0, 0, 0, 0, 0, 0}; int calSeen_ = 0;
     double cfgT_ = 0, tPush_ = 0;
     // on air: the preamble 1001... and then AA BF 35 Manchester coded, MSB first (Manchester: 1 -> 10, 0 -> 01 or the inverse)
     void step(int s, float v, bool soft, std::vector<SondeFix>& out) {
@@ -232,6 +234,19 @@ private:
         if ((f[3] & 15) == 0xC) cfgC_ = (int)rd32le(f + (rd16le(f + 30) == 0xFFFF ? 41 : 44));
         if ((f[3] & 15) == 0xD) cfgD_ = (int)rd32le(f + (rd16le(f + 30) == 0xFFFF ? 41 : 44));
         if ((f[3] & 15) == 0xC || (f[3] & 15) == 0xD) cfgT_ = tPush_;
+        // 5.0 (#733): the T and RH words some sondes send are empty or out of range; the calibrated temperature comes from the raw ADC reading and the
+        // NTC and ADC polynomials sent in config sub-frames 0 to 5 (get_ptu() in mp3h1mod.c, radiosonde_auto_rx, GPL-3.0, from zilog80's RS)
+        const int ofs = rd16le(f + 30) == 0xFFFF ? -3 : 0;
+        if ((f[3] & 15) < 6) { cal_[f[3] & 15] = f32(rd32le(f + 44 + ofs)); calSeen_ |= 1 << (f[3] & 15); }
+        if (!o.hasTemp && calSeen_ == 0x3F) {
+            const double adc = rd32le(f + 35 + ofs) / 100.0;
+            const double poly = adc * adc * cal_[3] + adc * cal_[4] + cal_[5];
+            const double rt = 100000.0 * poly / (32767.0 - poly);
+            if (rt > 0 && cal_[0] > 0) {
+                const double t = cal_[1] / std::log(rt / cal_[0]) - cal_[2] - 273.15;
+                if (t > -120 && t < 80) { o.tempC = t; o.hasTemp = true; }
+            }
+        }
         o.serial = "MRZ-" + (cfgC_ >= 0 ? std::to_string(cfgC_) : std::string("?")) + "-" + (cfgD_ >= 0 ? std::to_string(cfgD_) : std::string("?"));
         if (cfgC_ < 0 || cfgD_ < 0) o.serial.clear();
         // a frame goes out 6 times: report one
