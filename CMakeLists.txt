@@ -1302,7 +1302,13 @@ endif()
 if(DECT2_BUILD_TESTS)
   add_executable(test_sync tests/t2/test_sync.cpp)
   target_link_libraries(test_sync PRIVATE dect2core)
-  enable_testing()
+  # enable_testing() alone leaves ctest without any time limit: one stuck test ran 28 hours (#776). include(CTest) writes the limit
+  # (DART_TESTING_TIMEOUT) into DartConfiguration.tcl; a test's own TIMEOUT property still wins. BUILD_TESTING is set only for this call
+  # so the third-party projects added later do not start building their own tests.
+  set(DART_TESTING_TIMEOUT 1500 CACHE STRING "Seconds one test may run before ctest stops it")
+  set(BUILD_TESTING ON)
+  include(CTest)
+  unset(BUILD_TESTING)
   add_test(NAME sync COMMAND test_sync)
   add_executable(test_dme tests/dme/test_dme.cpp)
   target_link_libraries(test_dme PRIVATE dect2core)
