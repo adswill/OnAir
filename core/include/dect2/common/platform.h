@@ -41,7 +41,11 @@ inline const CoreSets& coreSets() {
     static const CoreSets s = [] {
         CoreSets c; CPU_ZERO(&c.big); CPU_ZERO(&c.little);
         long v[CPU_SETSIZE]; int n = 0;
+#ifdef __EMSCRIPTEN__
+        const long ncpu = 0;   // the browser has no /sys cpu tree: every core is taken as the same kind
+#else
         const long ncpu = sysconf(_SC_NPROCESSORS_CONF);
+#endif
         for (int i = 0; i < ncpu && i < CPU_SETSIZE; i++, n++) {
             v[i] = -1;
             for (const char* f : {"cpu_capacity", "cpufreq/cpuinfo_max_freq"}) {

@@ -3,6 +3,7 @@
 
 // The Kenwood TS-2000 CAT subset that OmniRig's TS-2000 rig file polls and sets, and the serial port it is served on: see dect2/net/cat_ts2000.h.
 #include "dect2/net/cat_ts2000.h"
+#include "netcompat.h"
 #include "dect2/common/diag.h"
 #include "dect2/common/thread_name.h"
 #include <atomic>
@@ -268,7 +269,7 @@ void CatSerialServer::configure(const CatSerialConfig& c) {
     p_->stopAll();
     { std::lock_guard<std::mutex> lk(p_->mu); p_->cfg = c; p_->err.clear(); }
     if (!c.on || c.port.empty()) return;
-    p_->th = std::thread([this, c] { p_->run(c); });
+    if (!kBrowserNoNet) p_->th = std::thread([this, c] { p_->run(c); });
 }
 std::string CatSerialServer::error() const { std::lock_guard<std::mutex> lk(p_->mu); return p_->err; }
 bool CatSerialServer::open() const { return p_->isOpen; }

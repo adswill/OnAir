@@ -21,7 +21,9 @@
 #include "panels/gallery.h"
 #include "panels/debug_report.h"
 #include "dect2/engine/crash_report.h"
+#ifndef __EMSCRIPTEN__
 #include "platform/discord_rpc.h"
+#endif
 #include <chrono>
 #include <cstdlib>
 #if defined(__linux__)
@@ -37,9 +39,14 @@
 #include "platform/power.h"
 #include "dect2/power/power.h"
 #include "ui/input_map.h"
+#include "web/ui_web.h"
+#include "web/store_web.h"
+#ifdef __EMSCRIPTEN__
+#include <emscripten.h>
+#endif
 
 // code runs before the library's (the linker places the program's own objects first), so the check here comes in time.
-#if defined(DECT2_REQUIRES_AVX2) && (defined(__x86_64__) || defined(__i386__)) && (defined(__GNUC__) || defined(__clang__))
+#if !defined(__EMSCRIPTEN__) && defined(DECT2_REQUIRES_AVX2) && (defined(__x86_64__) || defined(__i386__)) && (defined(__GNUC__) || defined(__clang__))
 namespace {
 struct CpuGate {
     CpuGate() {
@@ -63,6 +70,7 @@ GLFWwindow* gWindow = nullptr;
 
 int gWinX = 100, gWinY = 100, gWinW = 1500, gWinH = 900;
 
+#ifndef __EMSCRIPTEN__
 static discord::Rpc* gDiscord = nullptr;   // created on first use (View > Show in Discord)
 static void discordTick(const App& a) {   // posts the wanted Rich Presence; the thread does the talking
     if (!a.discordOn || !*discord::appId()) { if (gDiscord) { discord::Presence off; gDiscord->set(off); } return; }
@@ -79,6 +87,7 @@ static void discordTick(const App& a) {   // posts the wanted Rich Presence; the
     prev = p; p.startUnix = start;
     gDiscord->set(p);
 }
+#endif
 
 // frame pacing: the screen is only redrawn as often as it can change (the policy and its rates: ui/frame_pace.h). Unpaced, the loop would
 // follow the display (120 Hz on a ProMotion Mac) and draw the same spectrum several times over. Input wakes the loop at once; --shot keeps
@@ -105,7 +114,9 @@ static PaceInfo paceFrame(GLFWwindow* window, App& app, const DevOpts& o, double
     ::power::setReceiving(ps.running);   // no App Nap while a receiver runs
     const double interval = pace::interval(ps);
     if (interval > 0 && frameNext > t) {
+#ifndef __EMSCRIPTEN__   // the browser paces frames itself (requestAnimationFrame); GLFW cannot wait there
         glfwWaitEventsTimeout(frameNext - t);
+#endif
         if (glfwGetTime() < frameNext - 0.002) lastInputT = glfwGetTime();                               // woken early: an event
     }
     frameNext = glfwGetTime() + interval;
@@ -136,7 +147,7 @@ static bool minimisedFrame(GLFWwindow* window, App& app, const DevOpts& o, int& 
 static void applyDisplayScale(GLFWwindow* window, App& app, const ImGuiStyle& baseStyle) {
                     // there DECT2_UISCALE (dev) still sets it, to see how a Windows laptop at 125 or 150 % lays out
                     float s = 1;
-    #ifndef __APPLE__
+    #if !defined(__APPLE__) && !defined(__EMSCRIPTEN__)   // macOS and the browser: the framebuffer scale already covers the screen density
                     float xs = 1, ys = 1;
                     glfwGetWindowContentScale(window, &xs, &ys);
                     s = std::max(1.f, std::max(xs, ys));
@@ -273,13 +284,17 @@ static void shotReport(App& app) {
 
 // orderly shutdown: transmitter quiet, receivers stopped, results saved, windows and back end closed
 static void shutdownApp(App& app, gfx::Backend* gfxBackend, GLFWwindow* window) {
+#ifndef __EMSCRIPTEN__
     debugReportShutdown();   // the hang watchdog first: shutting down may take longer than a frame
+#endif
     webshare::stopAll();   // the OnAir Web easy setup's server and tunnel end with the app
     savePrefsFlush();
     plat::prefs().flush();   // anything set since the last write (a retry of a refused write, a key set without a save)
     layoutSaveNow();
     workspaceSessionEnd(app);   // the last-session file is marked clean first: the state is the one at exit
+#ifndef __EMSCRIPTEN__
     delete gDiscord;   // clears the status and joins its thread
+#endif
     iptvShutdown();    // an Internet TV stream stops reading before the player and the engine go away
     txShutdown();      // the transmitter goes quiet before anything else is closed
     echolinkShutdown();   // the EchoLink connection says BYE and logs out
@@ -291,7 +306,9 @@ static void shutdownApp(App& app, gfx::Backend* gfxBackend, GLFWwindow* window) 
     appResultsSave(app, true);
     dect2::sess::adaptersEndAll();   // open tracks end now, not at the next start
     dect2::sess::global().close();
+#ifndef __EMSCRIPTEN__
     updateOnExit(app);   // a downloaded update replaces this program once it has ended
+#endif
     ownWindowShutdown();
     popOutShutdown();   // its window and surface go before the back end
     gfxBackend->shutdown();
@@ -299,16 +316,117 @@ static void shutdownApp(App& app, gfx::Backend* gfxBackend, GLFWwindow* window) 
     ImGui::DestroyContext();
     glfwDestroyWindow(window);
     glfwTerminate();
+#ifndef __EMSCRIPTEN__
     dect2::crash::startupDone();   // a quick clean exit (the --shot runs) is not a failed start
+#endif
 }
 
 extern bool gOnAirIdCheck;      // third_party/imgui/imgui.cpp (test hook)
 extern int gOnAirIdConflicts;
 static bool gIdCheckFailed = false;
 
-int main(int argc, char** argv) {
+// One frame of the main loop. The desktop calls it from a while loop in main(); the browser calls it through
+// emscripten_set_main_loop_arg. Everything it carries from one frame to the next is in LoopCtx.
+struct LoopCtx {
+    GLFWwindow* window = nullptr;
+    App* app = nullptr;
+    gfx::Backend* gfxBackend = nullptr;
+    DevOpts o;
+    ImGuiStyle baseStyle;
+    std::string fontLanguage;
+    double last = 0, frameNext = 0, lastInputT = 0;
+};
+
+static void frame(void* p) {
+    LoopCtx& L = *static_cast<LoopCtx*>(p);
+    GLFWwindow* window = L.window;
+    App& app = *L.app;
+    gfx::Backend* gfxBackend = L.gfxBackend;
+    DevOpts& o = L.o;
+    const ImGuiStyle& baseStyle = L.baseStyle;
+    std::string& fontLanguage = L.fontLanguage;
+    double& last = L.last;
+    double& frameNext = L.frameNext;
+    double& lastInputT = L.lastInputT;
+#ifdef __EMSCRIPTEN__
+    webRadioPoll();
+#endif
+    ImGuiIO& io = ImGui::GetIO();
+    if (fontLanguage != i18n::current()) {
+        // Language changes happen during a frame; rebuild before the next one so no draw data keeps old fonts.
+        io.Fonts->Clear();
+        loadFonts(app, io);
+        fontLanguage = i18n::current();
+    }
+    appResultsSave(app);   // every 30 s: the lists the screens keep themselves (the engine saves its own on a thread)
+    layoutTick(app, !app.touchUi && !o.shotPath);   // per-mode window positions (desktop; not in --shot runs)
+    workspaceSessionTick(app);   // every few seconds: the last-session file (crash restore)
+#ifndef __EMSCRIPTEN__
+    discordTick(app);
+#endif
+    savePrefsTick();   // a deferred tuning save (savePrefsSoon), once the tuning has been still
+    {
+        const PaceInfo pi = paceFrame(window, app, o, frameNext, lastInputT);
+        glfwPollEvents();
+        debugReportBeat();   // the hang watchdog: the main loop runs (also while minimised)
+        wbDropTick(app);
+    #ifndef __EMSCRIPTEN__
+    updateTick(app);
+#endif
+        rcaps::frameGate(anyRunning());   // Linux / software OpenGL: input never draws faster than 60 fps; low-power drawing caps lower
+        int w, h;
+        if (minimisedFrame(window, app, o, w, h)) return;
+        static const float kClear[4] = {0.04f, 0.045f, 0.05f, 1.f}, kClearLight[4] = {0.955f, 0.95f, 0.96f, 1.f};
+        static const float kClearHc[4] = {0.f, 0.f, 0.f, 1.f};
+        gfxBackend->newFrame(w, h, app.highContrast ? kClearHc : (app.lightUi || (app.newUi && app.uiTheme == 7)) ? kClearLight : kClear);
+        webUiFrame();   // the browser build: canvas size, keys and cursor (empty elsewhere)
+        ImGui_ImplGlfw_NewFrame();
+        applyDisplayScale(window, app, baseStyle);
+        ImGui::NewFrame();
+        textSizeKeys(app);
+        if (static bool up = false; !up && ImGui::GetFrameCount() > 120 && glfwGetTime() > 5) { up = true;
+#ifndef __EMSCRIPTEN__
+            dect2::crash::startupDone();   // started: see the startup guard
+#endif
+        }
+        devAutomation(app, o);
+        settingsFrame(app);   // ui/settings_apply.cpp: start-up mode / receiver, Confirm before quitting, the IQ split and free-space guard
+        rcaps::hintWindow(app);   // software OpenGL found: offer low-power drawing once
+        double now = glfwGetTime();
+        last = now;
+        const double tUi0 = glfwGetTime();
+        receiversFrame(app, io.DisplaySize);
+        debugReportFrame(app);   // Ctrl+D, the watchdog's heartbeat, the debug report window
+        perfOverlayDraw(app);
+        popOutFrame(app);
+        ownWindowFrame(app);   // the Memory window on another screen: its own context, switched in and out
+        keepWindowsReachable();
+        ImGui::Render();
+        if (app.highContrast) lightenDrawData(ImGui::GetDrawData(), false, true);   // High contrast wins over Light
+        else if (app.lightUi || (app.newUi && app.uiTheme == 7)) lightenDrawData(ImGui::GetDrawData());
+        perfLog(tUi0);
+        perfFrame(glfwGetTime(), glfwGetTime() - tUi0, pi.interval, pi.battery, pi.occluded, app.perfOverlay);
+        const bool shotNow = o.shotPath && (o.shotAfter > 0 ? glfwGetTime() > o.shotAfter : ++o.shotFrame == (o.hackrfStart ? (app.playReq >= 0 || app.engine.player().selected() >= 0 ? 2400 : 900) : 400));
+        statusLog(app);
+        const bool autoShot = !shotNow && !gAutomationShotPath.empty();   // the Automations' screenshot action: the program's own window
+        const std::string autoPath = autoShot ? gAutomationShotPath : std::string();
+        if (autoShot) gAutomationShotPath.clear();
+        if (pi.occluded && !shotNow && !autoShot && gfxBackend->canSkipFrame()) gfxBackend->skipFrame();   // nobody can see it: no GPU work
+        else gfxBackend->endFrame(ImGui::GetDrawData(), shotNow ? o.shotPath : autoShot ? autoPath.c_str() : nullptr);
+        popOutPresent();
+        ownWindowPresent();
+        if (shotNow) {
+            shotReport(app);
+            if (gOnAirIdCheck && gOnAirIdConflicts > 0) { fprintf(stderr, "IDCHECK: %d duplicate-ID items\n", gOnAirIdConflicts); gIdCheckFailed = true; }
+            glfwSetWindowShouldClose(window, 1);
+        }
+    }
+}
+
+static int appMain(int argc, char** argv) {
+#ifndef __EMSCRIPTEN__
     dect2::crash::install();   // first: a crash from here on leaves a report
-#ifdef __linux__
+#if defined(__linux__) && !defined(__EMSCRIPTEN__)
     if (geteuid() == 0) fprintf(stderr, "OnAir: running as root is not needed; see docs for udev rules\n");
 #endif
     // a log file next to the settings (the old one is kept as onair-prev.log). Windows: standard error goes there (no console); everywhere the
@@ -329,6 +447,7 @@ int main(int argc, char** argv) {
         plat::showFatalError("OnAir", "This version of OnAir needs a processor with AVX2 and FMA instructions (any Intel or AMD processor from about 2013 on).");
         return 1;
     }
+#endif
     GLFWwindow* window = createMainWindow(argc, argv);
     if (!window) return 1;   // createMainWindow has already said why
 
@@ -341,8 +460,10 @@ int main(int argc, char** argv) {
     gfx::Backend* gfxBackend = gfx::create(window);
     if (!gfxBackend) {
         fprintf(stderr, "could not start the graphics back end (%s)\n", gfx::levelName());
+#ifndef __EMSCRIPTEN__
         plat::showFatalError("OnAir", "OnAir could not start its graphics (the OpenGL functions it needs are missing or the shaders failed).\n\n"
             "On a Raspberry Pi or another board with a Mesa driver, try:\nMESA_GL_VERSION_OVERRIDE=3.3 MESA_GLSL_VERSION_OVERRIDE=330 onair");
+#endif
         return 1;
     }
     gGfx = gfxBackend;
@@ -376,7 +497,11 @@ int main(int argc, char** argv) {
     typo::applyStyle(ImGui::GetStyle());
     static ImGuiStyle baseStyle = ImGui::GetStyle();   // the style at scale 1
 
+#ifdef __EMSCRIPTEN__
+    static App app;   // the browser: main's stack is gone once the main loop starts (emscripten_set_main_loop_arg)
+#else
     App app;
+#endif
     // A layout slip (an item missing after SetCursorPos, for example) is recovered by ImGui; the red 'MESSAGE FROM DEAR IMGUI' box and the assert
     // are for developers, so users do not get a popup over the window. The recovery message still goes to the debug log.
     io.ConfigErrorRecoveryEnableAssert = false;
@@ -388,84 +513,56 @@ int main(int argc, char** argv) {
 
 
     ImGui_ImplGlfw_InitForOther(window, true);
+    webUiInit(window);   // the browser build: canvas, clipboard, keys (empty elsewhere)
     glfwSetDropCallback(window, [](GLFWwindow*, int n, const char** paths) { if (n > 0 && !vgQueueDrop(n, paths)) wbQueueDrop(paths[0]); });   // a recording dropped on the window: the Signal workbench opens it
+#ifndef __EMSCRIPTEN__
     watchMonitors();
+#endif
     if (gWayland) ImGui::GetIO().ConfigFlags |= ImGuiConfigFlags_NoMouseCursorChange;   // see chooseGlfwPlatform()
 
     app.wf.init(gfxBackend);
     startApp(app, argc, argv);
     DevOpts o;
     parseDevFlags(app, argc, argv, o);
+#ifndef __EMSCRIPTEN__
     debugReportInit(app, argc > 1);   // the crash or hang of the last run; the hang watchdog (not for --shot and test runs)
+#endif
     loadFonts(app, io);   // preferences, the OS language and --lang have now selected the effective UI language
     std::string fontLanguage = i18n::current();
     if (!o.shotPath && argc <= 1 && touch::autoTouch(gWorkAreaW, gWorkAreaH, touch::touchChosen(app.touchUi, plat::prefs().has("touchAutoSeen")))) {   // #139: a small screen starts in the touch interface (View > Touch interface turns it off)
         app.touchUi = true; plat::prefs().setB("touchAutoSeen", true); savePrefs(app);
     }
-    double last = glfwGetTime();
-    double frameNext = 0, lastInputT = 0;
-    while (!glfwWindowShouldClose(window)) {
-        if (fontLanguage != i18n::current()) {
-            // Language changes happen during a frame; rebuild before the next one so no draw data keeps old fonts.
-            io.Fonts->Clear();
-            loadFonts(app, io);
-            fontLanguage = i18n::current();
-        }
-        appResultsSave(app);   // every 30 s: the lists the screens keep themselves (the engine saves its own on a thread)
-        layoutTick(app, !app.touchUi && !o.shotPath);   // per-mode window positions (desktop; not in --shot runs)
-        workspaceSessionTick(app);   // every few seconds: the last-session file (crash restore)
-        discordTick(app);
-        savePrefsTick();   // a deferred tuning save (savePrefsSoon), once the tuning has been still
-        {
-            const PaceInfo pi = paceFrame(window, app, o, frameNext, lastInputT);
-            glfwPollEvents();
-            debugReportBeat();   // the hang watchdog: the main loop runs (also while minimised)
-            wbDropTick(app);
-            updateTick(app);
-            rcaps::frameGate(anyRunning());   // Linux / software OpenGL: input never draws faster than 60 fps; low-power drawing caps lower
-            int w, h;
-            if (minimisedFrame(window, app, o, w, h)) continue;
-            static const float kClear[4] = {0.04f, 0.045f, 0.05f, 1.f}, kClearLight[4] = {0.955f, 0.95f, 0.96f, 1.f};
-            static const float kClearHc[4] = {0.f, 0.f, 0.f, 1.f};
-            gfxBackend->newFrame(w, h, app.highContrast ? kClearHc : (app.lightUi || (app.newUi && app.uiTheme == 7)) ? kClearLight : kClear);
-            ImGui_ImplGlfw_NewFrame();
-            applyDisplayScale(window, app, baseStyle);
-            ImGui::NewFrame();
-            textSizeKeys(app);
-            if (static bool up = false; !up && ImGui::GetFrameCount() > 120 && glfwGetTime() > 5) { up = true; dect2::crash::startupDone(); }   // started: see the startup guard
-            devAutomation(app, o);
-            settingsFrame(app);   // ui/settings_apply.cpp: start-up mode / receiver, Confirm before quitting, the IQ split and free-space guard
-            rcaps::hintWindow(app);   // software OpenGL found: offer low-power drawing once
-            double now = glfwGetTime();
-            last = now;
-            const double tUi0 = glfwGetTime();
-            receiversFrame(app, io.DisplaySize);
-            debugReportFrame(app);   // Ctrl+D, the watchdog's heartbeat, the debug report window
-            perfOverlayDraw(app);
-            popOutFrame(app);
-            ownWindowFrame(app);   // the Memory window on another screen: its own context, switched in and out
-            keepWindowsReachable();
-            ImGui::Render();
-            if (app.highContrast) lightenDrawData(ImGui::GetDrawData(), false, true);   // High contrast wins over Light
-            else if (app.lightUi || (app.newUi && app.uiTheme == 7)) lightenDrawData(ImGui::GetDrawData());
-            perfLog(tUi0);
-            perfFrame(glfwGetTime(), glfwGetTime() - tUi0, pi.interval, pi.battery, pi.occluded, app.perfOverlay);
-            const bool shotNow = o.shotPath && (o.shotAfter > 0 ? glfwGetTime() > o.shotAfter : ++o.shotFrame == (o.hackrfStart ? (app.playReq >= 0 || app.engine.player().selected() >= 0 ? 2400 : 900) : 400));
-            statusLog(app);
-            const bool autoShot = !shotNow && !gAutomationShotPath.empty();   // the Automations' screenshot action: the program's own window
-            const std::string autoPath = autoShot ? gAutomationShotPath : std::string();
-            if (autoShot) gAutomationShotPath.clear();
-            if (pi.occluded && !shotNow && !autoShot && gfxBackend->canSkipFrame()) gfxBackend->skipFrame();   // nobody can see it: no GPU work
-            else gfxBackend->endFrame(ImGui::GetDrawData(), shotNow ? o.shotPath : autoShot ? autoPath.c_str() : nullptr);
-            popOutPresent();
-            ownWindowPresent();
-            if (shotNow) {
-                shotReport(app);
-                if (gOnAirIdCheck && gOnAirIdConflicts > 0) { fprintf(stderr, "IDCHECK: %d duplicate-ID items\n", gOnAirIdConflicts); gIdCheckFailed = true; }
-                glfwSetWindowShouldClose(window, 1);
-            }
-        }
-    }
+#ifdef __EMSCRIPTEN__
+    static LoopCtx ctx;
+#else
+    LoopCtx ctx;
+#endif
+    ctx.window = window;
+    ctx.app = &app;
+    ctx.gfxBackend = gfxBackend;
+    ctx.o = o;
+    ctx.baseStyle = baseStyle;
+    ctx.fontLanguage = fontLanguage;
+    ctx.last = glfwGetTime();
+#ifdef __EMSCRIPTEN__
+    emscripten_set_main_loop_arg(frame, &ctx, 0, true);   // the browser calls frame(); this call does not return
+#else
+    while (!glfwWindowShouldClose(window)) frame(&ctx);
+#endif
     shutdownApp(app, gfxBackend, window);
     return gIdCheckFailed ? 3 : 0;
+}
+
+int main(int argc, char** argv) {
+#ifdef __EMSCRIPTEN__
+    // the browser: the saved settings come back from IndexedDB first (asynchronous), then the app starts; the arguments are kept
+    static std::vector<std::string> args(argv, argv + argc);
+    static std::vector<char*> av;
+    for (auto& a : args) av.push_back(a.data());
+    av.push_back(nullptr);
+    webStoreInit([] { appMain((int)args.size(), av.data()); });
+    return 0;   // the runtime stays alive (EXIT_RUNTIME=0)
+#else
+    return appMain(argc, argv);
+#endif
 }

@@ -637,7 +637,7 @@ struct RemoteApiServer::Impl {
                         cn->loopback = (ntohl(pa.sin_addr.s_addr) >> 24) == 127;
                         { char ab[INET_ADDRSTRLEN] = {0}; inet_ntop(AF_INET, &pa.sin_addr, ab, sizeof ab); cn->peer = ab; }
                         Conn* raw = cn.get();
-                        cn->th = dect2::namedThread("onair-api-c", [this, raw] { serve(raw); });
+                        if (!kBrowserNoNet) cn->th = dect2::namedThread("onair-api-c", [this, raw] { serve(raw); });
                         conns.push_back(std::move(cn));
                     }
                 }
@@ -675,7 +675,7 @@ bool RemoteApiServer::configure(const RemoteApiConfig& cIn) {
         return false;
     }
     { std::lock_guard<std::mutex> lk(p.mu); p.live = c; p.st.lastError.clear(); p.st.listening = false; }
-    p.th = dect2::namedThread("onair-api", [&p, c] { p.run(c); });
+    if (!kBrowserNoNet) p.th = dect2::namedThread("onair-api", [&p, c] { p.run(c); });
     for (int i = 0; i < 400; i++) {   // until it listens (or failed), so that port 0 can be read back
         { std::lock_guard<std::mutex> lk(p.mu); if (p.st.listening || !p.st.lastError.empty()) break; }
         std::this_thread::sleep_for(std::chrono::milliseconds(5));

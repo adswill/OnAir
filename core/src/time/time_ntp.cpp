@@ -109,7 +109,7 @@ bool clockSyncRun(double offsetMs, std::string& message) {
     const std::string cmd = clockElevatedCommand(os, offsetMs) + " 2>&1";
 #ifdef _WIN32
     FILE* f = _popen(cmd.c_str(), "r");
-#elif defined(DECT2_IOS)
+#elif defined(DECT2_IOS) || defined(__EMSCRIPTEN__)
     FILE* f = nullptr;   // no administrator prompt on an iPhone
 #else
     FILE* f = popen(cmd.c_str(), "r");
@@ -120,7 +120,7 @@ bool clockSyncRun(double offsetMs, std::string& message) {
     while (fgets(buf, sizeof buf, f)) { if (out.size() < 400) out += buf; }
 #ifdef _WIN32
     const int rc = _pclose(f);
-#elif defined(DECT2_IOS)
+#elif defined(DECT2_IOS) || defined(__EMSCRIPTEN__)
     const int rc = -1;
 #else
     const int rc = pclose(f);
@@ -318,7 +318,7 @@ bool Server::start(int fallbackPort, std::string& message, bool loopbackOnly, in
     m.sock = s; m.port = usedPort;
     { std::lock_guard<std::mutex> lk(m.mu); m.st = ServerStats(); }
     m.run = true;
-    m.th = dect2::namedThread("onair-ntp", [&m] { m.loop(); });
+    if (!kBrowserNoNet) m.th = dect2::namedThread("onair-ntp", [&m] { m.loop(); });
     char b[320];
     if (usedPort == firstPort) snprintf(b, sizeof b, "NTP server on UDP %d", usedPort);
     else snprintf(b, sizeof b, "%s, so the NTP server listens on UDP %d instead: clients must be told that port (or forward 123 to it)", why.c_str(), usedPort);

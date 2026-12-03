@@ -1,0 +1,47 @@
+# The browser build's tools for one job (.github/workflows/web-build.yml): ninja, ccache, the Emscripten SDK (cached by version), the
+# Rust target, and the browser dependencies prefix restored from the cache (env DEPS_HIT=true when it was there). Sets EMVER (the exact
+# emcc version) and CCACHE_COMPILERCHECK from it, and the pkg-config / CMake prefix variables.
+name: web-setup
+inputs:
+  emsdk:
+    description: "Emscripten SDK version for emsdk install"
+    default: latest
+runs:
+  using: composite
+  steps:
+    - name: Build tools
+      shell: bash
+      run: sudo apt-get install -y -q ninja-build pkg-config ccache > /dev/null
+    - name: Emscripten SDK (cached)
+      id: emsdk
+      uses: actions/cache/restore@v6
+      with: { path: emsdk-cache, key: "emsdk-v2-${{ inputs.emsdk }}" }
+    - name: Install the Emscripten SDK
+      if: steps.emsdk.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        git clone -q --depth 1 https://github.com/emscripten-core/emsdk.git emsdk-cache
+        cd emsdk-cache && ./emsdk install "${{ inputs.emsdk }}" > /dev/null
+    - name: Save the Emscripten SDK
+      if: steps.emsdk.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v6
+      with: { path: emsdk-cache, key: "emsdk-v2-${{ inputs.emsdk }}" }
+    - name: Activate
+      shell: bash
+      run: |
+        D="$GITHUB_WORKSPACE/emsdk-cache"
+        (cd "$D" && ./emsdk activate "${{ inputs.emsdk }}" > /dev/null)
+        { echo "$D"; echo "$D/upstream/emscripten"; echo "$D/upstream/bin"; } >> "$GITHUB_PATH"
+        V=$("$D/upstream/emscripten/emcc" --version | head -1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)
+        { echo "EMVER=$V"; echo "CCACHE_COMPILERCHECK=string:emcc-$V"; echo "EMSDK=$D"; } >> "$GITHUB_ENV"
+        echo "Emscripten $V"
+        rustup toolchain install nightly --profile minimal --component rust-src --target wasm32-unknown-emscripten > /dev/null   # -Zbuild-std (cmake/OnairRust.cmake)
+    - name: Browser dependencies (cached by tools/web/build_deps.sh)
+      id: deps
+      uses: actions/cache/restore@v6
+      with: { path: web-deps, key: "web-deps-v1-${{ hashFiles('tools/web/build_deps.sh') }}" }
+    - name: Environment
+      shell: bash
+      run: |
+        { echo "DEPS_HIT=${{ steps.deps.outputs.cache-hit }}"; echo "PKG_CONFIG_LIBDIR=$GITHUB_WORKSPACE/web-deps/lib/pkgconfig"
+          echo "PKG_CONFIG_PATH="; echo "CMAKE_PREFIX_PATH=$GITHUB_WORKSPACE/web-deps"; } >> "$GITHUB_ENV"

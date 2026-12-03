@@ -26,6 +26,8 @@
 #endif
 #if defined(__APPLE__)
 #include <pthread/qos.h>
+#elif defined(__EMSCRIPTEN__)
+#include <emscripten/threading.h>   // emscripten_set_thread_name
 #elif defined(__linux__)
 #include <sys/resource.h>
 #include <sys/syscall.h>
@@ -67,6 +69,8 @@ inline void setThreadName(const char* name) {
     fn(GetCurrentThread(), w);
 #elif defined(__APPLE__)
     pthread_setname_np(clipThreadName(name, kThreadNameMax).c_str());
+#elif defined(__EMSCRIPTEN__)
+    emscripten_set_thread_name(pthread_self(), clipThreadName(name, kThreadNameMax).c_str());   // the browser has no pthread_setname_np
 #else
     pthread_setname_np(pthread_self(), clipThreadName(name, kThreadNameMax).c_str());
 #endif

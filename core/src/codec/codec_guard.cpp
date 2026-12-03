@@ -58,6 +58,9 @@ __attribute__((noinline)) bool faultSafeCall(const std::function<void()>& f) {
     tCtx = nullptr;
     return true;
 }
+#elif defined(__EMSCRIPTEN__)
+// The browser has no signals: a codec call runs unguarded (no plug-in is loaded there, see speech_codec.cpp)
+bool faultSafeCall(const std::function<void()>& f) { f(); return true; }
 #else
 thread_local sigjmp_buf* tJmp = nullptr;
 struct sigaction gPrev[NSIG];

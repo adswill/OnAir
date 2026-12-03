@@ -1,0 +1,242 @@
+# 5.0 web version: the desktop app (dect2) compiled to WebAssembly with Emscripten, for the browser.
+# Output: the artifact onair-web (dect2.html, dect2.js, dect2.wasm). Nothing is deployed.
+#   gh workflow run web-build.yml -R adswill/OnAir --ref feat50-web
+#
+# Fast by design (docs/CI-FAST.md, 5.0): 8 part jobs each compile 1/8 of the objects (tools/ci_objs.py) into the compiler cache, then one
+# link job builds dect2 from cache hits and links. ccache runs as the compiler launcher in front of em++ (a hit never starts the em++
+# Python script), keyed by the exact Emscripten version. The cache is saved whenever the run started from a cache or succeeded, so a
+# round that fails on compile errors still keeps everything it compiled: the next round recompiles only the files that changed.
+name: Web build
+on:
+  push:
+    branches: [feat50-web-build, feat50-web]
+  workflow_dispatch:
+    inputs:
+      emsdk:
+        description: "Emscripten SDK version"
+        default: "latest"
+      optimise:
+        description: "Optimised link (-Os, small download, slow link) for a release instead of the fast test link (-O0)"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: web-build-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PREFIX: ${{ github.workspace }}/web-deps
+  EMSDK_V: ${{ inputs.emsdk || 'latest' }}
+  CCACHE_DIR: ${{ github.workspace }}/.ccache
+  CCACHE_MAXSIZE: 3G
+  CCACHE_BASEDIR: ${{ github.workspace }}
+  CCACHE_COMPRESS: "true"
+  CCACHE_SLOPPINESS: "time_macros,pch_defines,include_file_mtime,include_file_ctime"
+  CONFIGURE: >-
+    emcmake cmake -S . -B build-web -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS_RELEASE=-O1 -DCMAKE_C_FLAGS_RELEASE=-O1
+    -DCMAKE_EXE_LINKER_FLAGS_RELEASE=${{ inputs.optimise && '-Os' || '-O0' }} -DDECT2_WEB_LINK_EXTRA=${{ inputs.optimise && 'none' || '--profiling-funcs' }}
+    -DDECT2_BUILD_TESTS=OFF -DDECT2_BUILD_APP=ON -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+jobs:
+  # the dependencies once (cached by the script's hash), so the parts only restore them
+  deps:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions: { contents: read, actions: read }
+    outputs:
+      fanout: ${{ steps.plan.outputs.fanout }}
+    steps:
+      - uses: actions/checkout@v7
+      # a small change (the usual error-loop round) compiles in the link job itself: starting 8 part jobs costs more than it saves.
+      # The 8 parts run when the change since the branch's last good build is big, or when there is no such build.
+      - name: Plan (fan out the compile only for a big change)
+        id: plan
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          base=$(gh run list -R "$GITHUB_REPOSITORY" -w web-build.yml -b "$GITHUB_REF_NAME" -s success -L 1 --json headSha -q '.[0].headSha' 2>/dev/null || true)
+          fan=true
+          if [ -n "$base" ] && files=$(gh api "repos/$GITHUB_REPOSITORY/compare/$base...$GITHUB_SHA" -q '.files[].filename' 2>/dev/null); then
+            src=$(printf '%s\n' "$files" | grep -cE '\.(c|cc|cpp)$' || true)
+            hdr=$(printf '%s\n' "$files" | grep -cE '\.(h|hpp)$' || true)
+            all=$(printf '%s\n' "$files" | grep -c . || true)
+            echo "since $base: $all files, $src sources, $hdr headers"
+            # a header that most files include (app/*.h at the top level, the common core headers) recompiles hundreds of files: fan out
+            hot=$(printf '%s\n' "$files" | grep -cE '^app/[^/]+\.h$|^core/include/dect2/(common|engine)/' || true)
+            [ "$all" -lt 300 ] && [ "$src" -le 30 ] && [ "$hdr" -le 3 ] && [ "$hot" -eq 0 ] && fan=false
+          else
+            echo "no earlier good build on this branch"
+          fi
+          echo "fanout=$fan" | tee -a "$GITHUB_OUTPUT" "$GITHUB_STEP_SUMMARY"
+      - name: Look for the cached dependencies (a hit skips this job's setup)
+        id: dl
+        uses: actions/cache/restore@v6
+        with: { path: web-deps, key: "web-deps-v1-${{ hashFiles('tools/web/build_deps.sh') }}", lookup-only: true }
+      - uses: ./.github/actions/web-setup
+        if: steps.dl.outputs.cache-hit != 'true'
+        with: { emsdk: "${{ env.EMSDK_V }}" }
+      - name: Browser dependencies (libusb, libhackrf, FFmpeg)
+        if: steps.dl.outputs.cache-hit != 'true' && env.DEPS_HIT != 'true'
+        run: tools/web/build_deps.sh "$PREFIX"
+      - name: Save the browser dependencies
+        if: steps.dl.outputs.cache-hit != 'true' && env.DEPS_HIT != 'true'
+        uses: actions/cache/save@v6
+        with: { path: web-deps, key: "web-deps-v1-${{ hashFiles('tools/web/build_deps.sh') }}" }
+
+  part:
+    needs: deps
+    if: needs.deps.outputs.fanout == 'true'
+    name: compile ${{ matrix.part }}/8
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/web-setup
+        with: { emsdk: "${{ env.EMSDK_V }}" }
+      - name: Restore the compiler cache
+        id: cc
+        uses: actions/cache/restore@v6
+        with:
+          path: .ccache
+          key: web-ccache-${{ env.EMVER }}-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            web-ccache-${{ env.EMVER }}-${{ github.ref_name }}-
+            web-ccache-${{ env.EMVER }}-
+      - name: Configure and compile this part
+        run: |
+          $CONFIGURE > /dev/null
+          mkdir -p .ccache && touch .ccache-stamp && sleep 1
+          ccache -z
+          echo dect2 > targets.txt
+          python3 tools/ci_objs.py --build-dir build-web --targets targets.txt --part ${{ matrix.part }}/8 --run -j 4
+          { echo "### part ${{ matrix.part }}/8"; echo '```'; ccache -s; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          cd .ccache && find . -type f -newer ../.ccache-stamp > ../touched.txt && tar -cf ../part.tar -T ../touched.txt
+          echo "$(wc -l < ../touched.txt) cache files written or touched"
+      - uses: actions/upload-artifact@v7
+        with: { name: "web-part-${{ matrix.part }}", path: part.tar, retention-days: 1, compression-level: 0 }
+
+  # the Rust archive (nightly -Zbuild-std, a few minutes cold) next to the parts instead of before the link; cached by the Rust sources
+  rust:
+    needs: deps
+    if: needs.deps.outputs.fanout == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - name: Nightly Rust version (part of the cache key, a new nightly rebuilds the archive)
+        run: |
+          rustup toolchain install nightly --profile minimal --component rust-src --target wasm32-unknown-emscripten > /dev/null
+          echo "RUSTV=$(rustc +nightly -V | tr -c 'a-zA-Z0-9.\n' '-')" >> "$GITHUB_ENV"
+      - name: Look for the cached Rust archive
+        id: rc
+        uses: actions/cache/restore@v6
+        with:
+          path: build-web/rust
+          key: web-rust-v2-${{ env.RUSTV }}-${{ hashFiles('rust/**', 'cmake/OnairRust.cmake') }}
+          lookup-only: true
+      - uses: ./.github/actions/web-setup
+        if: steps.rc.outputs.cache-hit != 'true'
+        with: { emsdk: "${{ env.EMSDK_V }}" }
+      - name: Build the Rust archive
+        if: steps.rc.outputs.cache-hit != 'true'
+        run: |
+          $CONFIGURE > /dev/null
+          start=$(date +%s)
+          cmake --build build-web --target onair_rs_cargo
+          echo "rust archive in $(( $(date +%s) - start )) s" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Save the Rust archive
+        if: steps.rc.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: build-web/rust
+          key: web-rust-v2-${{ env.RUSTV }}-${{ hashFiles('rust/**', 'cmake/OnairRust.cmake') }}
+
+  build:
+    needs: [deps, part, rust]
+    if: always() && needs.deps.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/web-setup
+        with: { emsdk: "${{ env.EMSDK_V }}" }
+      - name: Restore the compiler cache
+        id: cc
+        uses: actions/cache/restore@v6
+        with:
+          path: .ccache
+          key: web-ccache-${{ env.EMVER }}-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            web-ccache-${{ env.EMVER }}-${{ github.ref_name }}-
+            web-ccache-${{ env.EMVER }}-
+      - uses: actions/download-artifact@v8
+        if: needs.deps.outputs.fanout == 'true'
+        continue-on-error: true
+        with: { pattern: "web-part-*", path: parts }
+      - name: Merge the parts' cache files
+        run: |
+          mkdir -p .ccache
+          n=0; for t in parts/*/part.tar; do [ -f "$t" ] && tar -xf "$t" -C .ccache && n=$((n+1)); done
+          echo "merged $n of 8 parts"
+      - name: Nightly Rust version
+        run: echo "RUSTV=$(rustc +nightly -V | tr -c 'a-zA-Z0-9.\n' '-')" >> "$GITHUB_ENV"
+      - name: Restore the Rust archive
+        id: rr
+        uses: actions/cache/restore@v6
+        with:
+          path: build-web/rust
+          key: web-rust-v2-${{ env.RUSTV }}-${{ hashFiles('rust/**', 'cmake/OnairRust.cmake') }}
+      - name: Configure
+        run: |
+          $CONFIGURE
+          # checkout and the toolchain install are newer than the restored archive: date it now, so cargo and ninja see it as up to date
+          [ -d build-web/rust ] && find build-web/rust -exec touch {} + || true
+      - name: Build dect2 (cache hits, then the link)
+        run: |
+          set +e
+          ccache -z
+          start=$(date +%s)
+          cmake --build build-web --target onair_rs_cargo > build-rust.log 2>&1
+          echo "rust step $(( $(date +%s) - start )) s" | tee -a "$GITHUB_STEP_SUMMARY"
+          touch .link-stamp
+          EMCC_DEBUG=1 cmake --build build-web --target dect2 -- -k 0 > build-web.log 2>&1
+          rc=$?
+          echo "build exit $rc after $(( $(date +%s) - start )) s" | tee -a "$GITHUB_STEP_SUMMARY"
+          { echo "## Compiler cache"; echo '```'; ccache -s; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo "## Link steps (EMCC_DEBUG)"; echo '```'; grep -a -E "took [0-9.]+ seconds|emcc step" build-web.log | tail -40 | cut -c1-200; echo '```'; } >> "$GITHUB_STEP_SUMMARY" || true
+          grep -a -E "error:" build-web.log | sort -u | head -60 | cut -c1-240 > compile-errors.txt
+          { echo "## Errors ($(wc -l < compile-errors.txt))"; echo '```'; cat compile-errors.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo "## Undefined symbols (link)"; echo '```'; grep -a -E "undefined (reference|symbol)" build-web.log | sed -E 's/.*(undefined (reference|symbol).*)/\1/' | sort | uniq -c | sort -rn | head -150 | cut -c1-240; echo '```'; } >> "$GITHUB_STEP_SUMMARY" || true
+          exit $rc
+      - name: Save the compiler cache (also after compile errors, so the next round recompiles only what changed)
+        if: always() && (steps.cc.outputs.cache-matched-key != '' || success())
+        uses: actions/cache/save@v6
+        with:
+          path: .ccache
+          key: web-ccache-${{ env.EMVER }}-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Save the Rust archive (when this job built it)
+        if: always() && steps.rr.outputs.cache-hit != 'true' && hashFiles('build-web/rust/**/libonair_rs.a') != ''
+        uses: actions/cache/save@v6
+        with:
+          path: build-web/rust
+          key: web-rust-v2-${{ env.RUSTV }}-${{ hashFiles('rust/**', 'cmake/OnairRust.cmake') }}
+      - name: Size of the browser build
+        if: success()
+        run: |
+          ls -l build-web/dect2.html build-web/dect2.js build-web/dect2.wasm
+          echo "- dect2.wasm: $(stat -c%s build-web/dect2.wasm) bytes, gzipped $(gzip -c build-web/dect2.wasm | wc -c)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Test codec module (a 1 kHz tone, no codec), for the codec import check in the browser
+        if: success()
+        run: |
+          emcc -O2 -sSTANDALONE_WASM --no-entry -sALLOW_MEMORY_GROWTH=1 \
+            -sEXPORTED_FUNCTIONS=_onair_speech_open,_onair_speech_close,_onair_speech_sample_rate,_onair_speech_decode,_malloc,_free \
+            tests/codec/tone_codec_plugin.c -o build-web/onair-codec-tone.wasm
+          ls -l build-web/onair-codec-tone.wasm
+      - uses: actions/upload-artifact@v7
+        if: success()
+        with: { name: onair-web, path: "build-web/dect2.*\nbuild-web/onair-codec-tone.wasm", if-no-files-found: error, retention-days: 14 }
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with: { name: web-build-log, path: "build-web.log\ncompile-errors.txt", if-no-files-found: ignore, retention-days: 7 }

@@ -28,6 +28,9 @@
 #endif
 #include <libacars/macros.h>    // la_debug_print()
 #include <libacars/util.h>
+#ifdef __EMSCRIPTEN__
+#include <unistd.h>   /* _exit() */
+#endif
 
 void *la_xcalloc(size_t nmemb, size_t size, char const *file, int line, char const *func) {
 	void *ptr = calloc(nmemb, size);

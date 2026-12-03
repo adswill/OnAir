@@ -44,6 +44,11 @@ extern char** environ;
 #include "dect2/common/timecompat.h"
 #endif
 
+#if defined(__EMSCRIPTEN__)
+// The web build's transport for runCurl (core/src/engine/http_web.cpp): the same argument list, one synchronous browser request.
+namespace dect2 { int webCurl(const std::vector<std::string>& args, std::string* out, const std::atomic<bool>& cancel, const std::function<void()>& tick); }
+#endif
+
 namespace dect2 {
 
 // ---------------------------------------------------------------- SHA-256
@@ -485,7 +490,9 @@ void spawnDetached(const std::string& script, const std::vector<std::string>& ar
 // closing OnAir never waits for a download. The exit code of curl; kCurlMissing when it could not be started, kCurlCancelled when stopped.
 constexpr int kCurlMissing = -2, kCurlCancelled = -1;
 int runCurl(const std::vector<std::string>& args, std::string* out, const std::atomic<bool>& cancel, const std::function<void()>& tick = {}) {
-#if defined(_WIN32)
+#if defined(__EMSCRIPTEN__)
+    return webCurl(args, out, cancel, tick);
+#elif defined(_WIN32)
     auto wide = [](const std::string& a) {   // the paths come from the system in the ANSI code page
         const int w = MultiByteToWideChar(CP_ACP, 0, a.c_str(), -1, nullptr, 0);
         std::wstring ws((size_t)(w > 0 ? w : 1), L'\0');
@@ -1195,6 +1202,10 @@ int curlDownloadFile(const std::string& url, const std::string& outFile, uint64_
 int curlRun(const std::vector<std::string>& args, std::string* out, const std::atomic<bool>& cancel) { return runCurl(args, out, cancel, {}); }
 std::string curlDownloadError(int rc) {
     if (rc == kCurlCancelled) return "cancelled";
+#if defined(__EMSCRIPTEN__)
+    if (rc == -3) return "this download must run on a worker thread (the page's main thread cannot wait for it)";
+    if (rc == -4) return "this download option is not available in the web version";
+#endif
     if (rc == kCurlMissing) return curlError(rc, "the download");
     if (rc == 6 || rc == 7 || rc == 28 || rc == 35 || rc == 56) return std::string("could not reach the server (") + (rc == 28 ? "it timed out;" : "is the network up?") + " curl error " + std::to_string(rc) + ")";
     return curlError(rc, "the download");

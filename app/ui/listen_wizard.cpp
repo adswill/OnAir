@@ -5,6 +5,7 @@
 // step 2 the place (its band plan, from core's bandplan registry), step 3 one of five things to listen to. It only picks settings and
 // calls the existing tune and start code (setFamily / setMode / startReceiver); it adds no DSP of its own.
 #include "../app.h"
+#include "../web/usb_web.h"
 #include "tour_logic.h"
 #include "dect2/bandplan/bandplan.h"
 #include "dect2/engine/mode_tuning.h"
@@ -129,10 +130,17 @@ void listenWizard(App& a, ImVec2 disp) {
             ImGui::Spacing();
             ImGui::TextColored(pal::warnAmber(), "%s", tr("No radio found"));
             ImGui::TextUnformatted(tr("You can go on without one: the demo signal and IQ files work with no hardware."));
+#ifdef __EMSCRIPTEN__
+            ImGui::TextUnformatted(tr("A USB radio (HackRF, RTL-SDR...) is listed once you pick it with Add USB radio: the browser asks which one."));
+#endif
             ImGui::TextUnformatted(tr("A radio on the network is not found by looking: add it under Setup wizard or the source list."));
         }
         ImGui::Spacing();
         if (ImGui::Button(tr("Look again"))) { refreshDevices(a); if (gDev >= (int)a.devices.size()) gDev = 0; }
+#ifdef __EMSCRIPTEN__
+        ImGui::SameLine();
+        webusb::button(a);
+#endif
         break;
     }
     case 1: {

@@ -327,7 +327,7 @@ void SondeUpload::configure(const std::vector<SondeUploadTarget>& t) {
         I.pub.assign(t.size(), SondeUploadStatus());
         for (auto& p : I.pub) p.state = "starting";
     }
-    if (any && !I.th.joinable()) I.th = namedThread("onair-sondeup", [&I] { I.loop(); });
+    if (any && !I.th.joinable() && !kBrowserNoNet) I.th = namedThread("onair-sondeup", [&I] { I.loop(); });
     I.cv.notify_one();
 }
 std::vector<SondeUploadTarget> SondeUpload::targets() const { std::lock_guard<std::mutex> lk(impl_->mu); return impl_->cfg; }

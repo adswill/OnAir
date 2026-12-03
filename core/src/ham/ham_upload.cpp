@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
 #include "dect2/ham/ham_upload.h"
+#include "../net/netcompat.h"
 #include "dect2/common/thread_name.h"
 #include "dect2/net/wsprnet.h"
 #include <algorithm>
@@ -12,6 +13,9 @@
 #include <fstream>
 #include <sstream>
 #include "dect2/common/diag.h"
+#if defined(__EMSCRIPTEN__)
+#include "../engine/http_web.h"
+#endif
 #ifdef _WIN32
 #define popen _popen
 #define pclose _pclose
@@ -86,6 +90,23 @@ UpTransport curlTransport() {
     return [](const std::string& url, const std::string& body) {
         UpResponse r;
         if (!isHttps(url)) { r.err = "refused: not https"; return r; }
+#if defined(__EMSCRIPTEN__)
+        // the browser's synchronous request (core/src/engine/http_web.cpp), a POST of the form body
+        dect2::WebHttp q;
+        q.method = "POST";
+        q.url = url;
+        q.body = body;
+        q.hasBody = true;
+        q.headers.push_back("Content-Type: application/x-www-form-urlencoded");
+        q.headers.push_back("User-Agent: OnAir-ham-upload");
+        q.maxSeconds = 30;
+        q.maxBytes = 65536;
+        const dect2::WebHttpReply w = dect2::webHttp(q);
+        r.status = w.status;
+        if (w.rc == 0) r.body = w.body;
+        if (!r.status) { DIAG(172369, "The log upload request got no HTTP answer from the server, so the upload failed."); r.err = "connection failed"; }
+        return r;
+#endif
         const char* t = getenv("TMPDIR"); if (!t) t = getenv("TEMP"); if (!t) t = "/tmp";
         const std::string stem = std::string(t) + "/onair_up_" + std::to_string((long long)time(nullptr)) + "_" + std::to_string(rand());
         const std::string outF = stem + ".out", codeF = stem + ".code";
@@ -94,7 +115,7 @@ UpTransport curlTransport() {
         cfg += "data = \"" + body + "\"\noutput = \"" + outF + "\"\nwrite-out = \"%output{" + codeF + "}%{http_code}\"\n";
 #ifdef _WIN32
         FILE* p = popen("curl --config - >NUL 2>&1", "w");
-#elif defined(DECT2_IOS)
+#elif defined(DECT2_IOS) || defined(__EMSCRIPTEN__)
         FILE* p = nullptr;   // no other programs on an iPhone
 #else
         FILE* p = popen("curl --config - >/dev/null 2>&1", "w");
@@ -226,7 +247,7 @@ int HamUploader::poll(long long now) {
 void HamUploader::startWorker() {
     if (th_.joinable()) return;
     quit_ = false;
-    th_ = dect2::namedThread("onair-hamup", [this] {
+    if (!kBrowserNoNet) th_ = dect2::namedThread("onair-hamup", [this] {
         while (!quit_) {
             poll((long long)time(nullptr));
             for (int i = 0; i < 10 && !quit_; i++) std::this_thread::sleep_for(std::chrono::milliseconds(300));

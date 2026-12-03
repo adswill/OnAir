@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
 #include "dect2/integrations/integrations.h"
+#include "../net/netcompat.h"
 #include "dect2/integrations/commands.h"
 #include "dect2/automation/json_mini.h"
 #include "dect2/common/thread_name.h"
@@ -674,7 +675,7 @@ void Hub::start() {
     if (p_->running) return;
     p_->running = true;
     p_->stopReq = false;
-    p_->th = dect2::namedThread("onair-integr", [this] { p_->run(); });
+    if (!kBrowserNoNet) p_->th = dect2::namedThread("onair-integr", [this] { p_->run(); });
 }
 
 void Hub::stop() {

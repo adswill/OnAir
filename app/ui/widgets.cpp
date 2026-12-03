@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
 // small reusable widgets: pill buttons, lamps, gauges, scatter and history plots, formatting helpers
+#include "web/ui_web.h"
 #include "../app.h"
 #include "typography.h"
 #include "touch.h"
@@ -176,6 +177,9 @@ GLFWmonitor* monitorFor(int x, int y, int w, int h) {
 }
 
 void toggleFullscreen() {
+#ifdef __EMSCRIPTEN__
+    webToggleFullscreen(); return;   // the browser: the page goes full screen
+#endif
     if (!gWindow) return;
     if (glfwGetWindowMonitor(gWindow)) { glfwSetWindowMonitor(gWindow, nullptr, gWinX, gWinY, gWinW, gWinH, 0); return; }
     if (!gWayland) glfwGetWindowPos(gWindow, &gWinX, &gWinY);

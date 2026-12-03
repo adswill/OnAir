@@ -9,6 +9,9 @@
 //
 // Why our own: the sample stream is the part of the receiver where lost data is most expensive, and this lets the reader run at the highest
 // priority, use large transfers, and write converted samples straight into the receiver's ring buffer, with one conversion and no other copy.
+#ifdef __EMSCRIPTEN__
+#include <emscripten/threading.h>
+#endif
 #include "dect2/tx/tx_control.h"
 #include "dect2/common/diag.h"
 #include "dect2/common/thread_name.h"
@@ -19,12 +22,15 @@
 #include <libusb.h>
 #include <algorithm>
 #include <atomic>
+#include <chrono>
+#include <condition_variable>
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <functional>
+#include <memory>
 #include <mutex>
 #include <thread>
 #include <vector>
@@ -254,7 +260,7 @@ public:
         if (!apply(s, err, false)) { dev_.close(); releaseContext(); ctx_ = nullptr; return false; }
         rate_ = s.sampleRate;
 
-        stopping_ = false; inflight_ = 0; lost_ = false;
+        stopping_ = false; draining_ = false; inflight_ = 0; lost_ = false;
         xfers_.assign(kTransferCount, nullptr);
         bufs_.assign(kTransferCount, std::vector<uint8_t>(kTransferBytes));
         if (dev_.out(kSetTransceiverMode, 1, 0) < 0) { DIAG_ERROR(679718, "The HackRF did not accept the command to start receiving, so the radio is closed again."); err = "cannot start receiving"; finish(); return false; }   // finish(): the antenna power goes off again
@@ -370,7 +376,7 @@ private:
     static void LIBUSB_CALL onTransfer(libusb_transfer* t) {
         auto* self = static_cast<UsbHackrf*>(t->user_data);
         const bool ok = t->status == LIBUSB_TRANSFER_COMPLETED;
-        if (ok && t->actual_length > 0) {
+        if (ok && t->actual_length > 0 && !self->stopping_ && !self->draining_) {   // stopping: the ring may already belong to the next start
             const int8_t* p = reinterpret_cast<const int8_t*>(t->buffer);
             const size_t n = (size_t)t->actual_length / 2;
             constexpr size_t kChunk = 4096;
@@ -384,7 +390,7 @@ private:
             }
         }
         if (t->status == LIBUSB_TRANSFER_NO_DEVICE) self->lost_ = true;
-        if (self->stopping_ || self->lost_ || t->status == LIBUSB_TRANSFER_CANCELLED) { self->inflight_--; return; }
+        if (self->stopping_ || self->draining_ || self->lost_ || t->status == LIBUSB_TRANSFER_CANCELLED) { self->inflight_--; return; }
         if (!ok) self->errors_++;
         if (libusb_submit_transfer(t) != 0) { self->inflight_--; self->lost_ = true; }
     }
@@ -396,6 +402,14 @@ private:
     }
 
     void finish() {
+        bool flying = false;
+#ifdef __EMSCRIPTEN__
+        // WebUSB cannot cancel a transfer that waits for data: the radio keeps sending until every transfer has come back (onTransfer
+        // no longer resubmits), and only then is it stopped. Freeing a transfer still in flight broke the next open (stop, then start).
+        draining_ = true;
+        for (int i = 0; i < 300 && inflight_ > 0 && !lost_ && events_.joinable(); i++) std::this_thread::sleep_for(std::chrono::milliseconds(10));
+        flying = inflight_ > 0 && !lost_;
+#endif
         stopping_ = true;
         if (dev_.h) dev_.out(kSetTransceiverMode, 0, 0);   // stop sending samples
         if (dev_.h && bias_) dev_.out(kAntennaEnable, 0, 0);   // antenna power never stays on after OnAir stops using the radio
@@ -405,9 +419,16 @@ private:
         // transfers that were cancelled still need their completion events
         timeval tv{0, 50000};
         for (int i = 0; i < 100 && inflight_ > 0 && ctx_; i++) libusb_handle_events_timeout_completed(ctx_, &tv, nullptr);
+        if (flying) {   // (browser) a transfer still waits for the radio: its memory is left alone rather than freed under it
+            DIAG(530771, "%d HackRF transfers had not come back when the radio was stopped, so their buffers are kept until OnAir is closed.", inflight_.load());
+            new std::vector<std::vector<uint8_t>>(std::move(bufs_));   // and the device stays open: closing it walks the transfers in flight
+            xfers_.clear(); bufs_.clear();
+            dev_.h = nullptr;
+        } else {
         for (auto*& t : xfers_) if (t) { libusb_free_transfer(t); t = nullptr; }
         xfers_.clear(); bufs_.clear();
         dev_.close();
+        }
         if (ctx_) { releaseContext(); ctx_ = nullptr; }
     }
 
@@ -420,6 +441,7 @@ private:
     std::vector<std::vector<uint8_t>> bufs_;
     std::thread events_;
     std::atomic<bool> stopping_{false};
+    std::atomic<bool> draining_{false};   // (browser) stopping: the transfers in flight come back, none is sent again
     std::atomic<bool> lost_{false};
     std::atomic<int> inflight_{0};
     std::atomic<uint64_t> errors_{0};
@@ -581,9 +603,159 @@ private:
 
 } // namespace
 
-std::unique_ptr<TxSink> makeUsbHackrfTxSink(const std::string& serial) { return std::make_unique<UsbHackrfTx>(serial); }
 
+
+#ifdef __EMSCRIPTEN__
+// Browser build: libusb's WebUSB back end answers only on a worker thread (each call is passed to the page's main thread and
+// waits there for a JavaScript promise), so the main thread may neither call libusb nor wait for a thread that does: the page
+// would hang. Every USB step of the HackRF (open, settings, close) therefore runs, in order, on one worker of its own, and
+// start / retune / stop only queue the step and return. A start that fails is reported through statusNote(). The same wrapper
+// serves every USB radio of the browser build (webUsbWorkerSource: the RTL-SDR and the other native drivers, source.cpp).
+namespace {
+class UsbWorker {
+public:
+    static UsbWorker& get() { static UsbWorker* w = new UsbWorker(); return *w; }   // never destroyed: the page just closes
+    void post(std::function<void()> f) {
+        { std::lock_guard<std::mutex> lk(mu_); q_.push_back(std::move(f)); }
+        cv_.notify_one();
+    }
+private:
+    UsbWorker() { std::thread([this] { run(); }).detach(); }
+    void run() {
+        for (;;) {
+            std::function<void()> f;
+            { std::unique_lock<std::mutex> lk(mu_); cv_.wait(lk, [this] { return !q_.empty(); }); f = std::move(q_.front()); q_.erase(q_.begin()); }
+            f();
+        }
+    }
+    std::mutex mu_;
+    std::condition_variable cv_;
+    std::vector<std::function<void()>> q_;
+};
+
+class WebUsbSource : public IqSource {
+public:
+    explicit WebUsbSource(std::shared_ptr<IqSource> inner) : inner_(std::move(inner)), st_(std::make_shared<State>()) {}
+    ~WebUsbSource() override { stop(); }
+    bool start(const TuneSettings& s, IqRing& ring, std::string& err) override {
+        (void)err;
+        rate_ = s.sampleRate;
+        { std::lock_guard<std::mutex> lk(st_->mu); st_->note = "opening the radio..."; }
+        auto in = inner_; auto st = st_; IqRing* r = &ring;
+        UsbWorker::get().post([in, st, s, r] {
+            std::string e;
+            const bool ok = in->start(s, *r, e);
+            std::lock_guard<std::mutex> lk(st->mu);
+            st->note = ok ? std::string() : "the radio did not start: " + (e.empty() ? std::string("no reason given") : e);
+        });
+        return true;   // the result comes later (statusNote)
+    }
+    void stop() override {
+        auto in = inner_;
+        UsbWorker::get().post([in] { in->stop(); });   // the worker keeps the driver alive until it is closed
+    }
+    bool retune(const TuneSettings& s, std::string& err) override {
+        (void)err;
+        rate_ = s.sampleRate;
+        auto in = inner_; auto st = st_;
+        UsbWorker::get().post([in, st, s] {
+            std::string e;
+            if (!in->retune(s, e) && !e.empty()) { std::lock_guard<std::mutex> lk(st->mu); st->note = "radio: " + e; }
+        });
+        return true;
+    }
+    double sampleRate() const override { return rate_; }
+    bool realtimeHardware() const override { return true; }
+    std::string statusNote() const override {
+        { std::lock_guard<std::mutex> lk(st_->mu); if (!st_->note.empty()) return st_->note; }
+        return inner_->statusNote();
+    }
+private:
+    struct State { mutable std::mutex mu; std::string note; };
+    std::shared_ptr<IqSource> inner_;
+    std::shared_ptr<State> st_;
+    double rate_ = 0;
+};
+}  // namespace
+std::unique_ptr<IqSource> webUsbWorkerSource(std::unique_ptr<IqSource> inner) {
+    if (!inner) return nullptr;
+    return std::make_unique<WebUsbSource>(std::shared_ptr<IqSource>(std::move(inner)));
+}
+std::unique_ptr<IqSource> makeUsbHackrfSource(const std::string& serial) { return webUsbWorkerSource(std::make_unique<UsbHackrf>(serial)); }
+#else
 std::unique_ptr<IqSource> makeUsbHackrfSource(const std::string& serial) { return std::make_unique<UsbHackrf>(serial); }
+#endif
+
+#ifdef __EMSCRIPTEN__
+// Browser: the transmit side of the USB worker (see WebUsbSource). open() and close() come from the page's main thread, which may neither
+// call libusb nor wait for it: they are queued on the worker and return. The samples are written by the transmit thread itself (libusb works
+// on any worker): it waits until the radio is open, and a failed open is its error.
+namespace {
+class WebTxSink : public TxSink {
+public:
+    explicit WebTxSink(std::shared_ptr<TxSink> in) : in_(std::move(in)), st_(std::make_shared<St>()) {}
+    ~WebTxSink() override { close(); }
+    bool open(const TxTune& t, std::string& err) override {
+        (void)err;
+        rate_ = t.sampleRate;
+        { std::lock_guard<std::mutex> lk(st_->mu); st_->state = 0; st_->err.clear(); }
+        auto in = in_; auto st = st_;
+        UsbWorker::get().post([in, st, t] {
+            std::string e;
+            const bool ok = in->open(t, e);
+            { std::lock_guard<std::mutex> lk(st->mu); st->state = ok ? 1 : 2; st->err = e.empty() ? "the radio did not start transmitting" : e; }
+            st->cv.notify_all();
+        });
+        return true;   // the result reaches the first write
+    }
+    bool write(const cf32* x, size_t n, std::string& err) override {
+        if (!ready(err)) return false;
+        return in_->write(x, n, err);
+    }
+    bool retune(const TxTune& t, std::string& err) override {
+        if (emscripten_is_main_runtime_thread()) {   // from the page: queued (the answer is not waited for)
+            auto in = in_;
+            UsbWorker::get().post([in, t] { std::string e; in->retune(t, e); });
+            return true;
+        }
+        if (!ready(err)) return false;
+        return in_->retune(t, err);
+    }
+    void close() override {
+        if (!in_) return;
+        auto in = in_;
+        UsbWorker::get().post([in] { in->close(); });
+        std::lock_guard<std::mutex> lk(st_->mu);
+        st_->state = 3;
+    }
+    double sampleRate() const override { const double r = in_->sampleRate(); return r > 0 ? r : rate_; }
+    bool realtime() const override { return in_->realtime(); }
+    bool fullDuplex() const override { return in_->fullDuplex(); }
+    std::string name() const override { return in_->name(); }
+    bool takesIq() const override { return in_->takesIq(); }
+private:
+    struct St { std::mutex mu; std::condition_variable cv; int state = 0; std::string err; };   // 0 opening, 1 open, 2 failed, 3 closed
+    bool ready(std::string& err) {
+        if (emscripten_is_main_runtime_thread()) { err = "the page cannot wait for the radio"; return false; }
+        std::unique_lock<std::mutex> lk(st_->mu);
+        st_->cv.wait_for(lk, std::chrono::seconds(15), [this] { return st_->state != 0; });
+        if (st_->state == 1) return true;
+        err = st_->state == 0 ? "the radio did not answer within 15 s" : st_->state == 3 ? "the transmitter was closed" : st_->err;
+        return false;
+    }
+    std::shared_ptr<TxSink> in_;
+    std::shared_ptr<St> st_;
+    double rate_ = 0;
+};
+}  // namespace
+std::unique_ptr<TxSink> webUsbWorkerTxSink(std::unique_ptr<TxSink> inner) {
+    if (!inner) return nullptr;
+    return std::make_unique<WebTxSink>(std::shared_ptr<TxSink>(std::move(inner)));
+}
+std::unique_ptr<TxSink> makeUsbHackrfTxSink(const std::string& serial) { return webUsbWorkerTxSink(std::make_unique<UsbHackrfTx>(serial)); }
+#else
+std::unique_ptr<TxSink> makeUsbHackrfTxSink(const std::string& serial) { return std::make_unique<UsbHackrfTx>(serial); }
+#endif
 
 // Is a USB device of this vendor plugged in (a radio whose own driver is missing is still on the bus)?
 bool usbVendorPresent(uint16_t vid) {
@@ -623,6 +795,9 @@ bool usbDevicePresent(uint16_t vid, uint16_t pid) {
 // accepts is opened for a moment and closed: openError is libusb's error, 0 when it opened (Windows: LIBUSB_ERROR_NOT_SUPPORTED means no
 // WinUSB driver). Not tried: openError 1.
 void usbForEachDevice(const std::function<void(uint16_t, uint16_t, int)>& f, const std::function<bool(uint16_t, uint16_t)>& tryOpen) {
+#ifdef __EMSCRIPTEN__
+    if (emscripten_is_main_runtime_thread()) return;   // the browser: libusb works from worker threads only (driver hints have no meaning there)
+#endif
     if (usbFdPlatform()) { for (const auto& r : usbFdList()) f(r.vid, r.pid, 1); return; }
     std::string err;
     libusb_context* ctx = acquireContext(err);

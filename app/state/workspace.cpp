@@ -181,6 +181,9 @@ static void applyWindowRequest() {
     if (!gWinRequest.have) return;
     const wsrec::WindowState r = gWinRequest;
     gWinRequest = wsrec::WindowState();
+#ifdef __EMSCRIPTEN__
+    return;   // the browser: one canvas that fills the page, no window to move or restore
+#endif
     GLFWwindow* win = gWindow;
     if (!win || glfwGetWindowMonitor(win)) return;   // no window, or fullscreen: left alone
     if (r.maximized) { glfwMaximizeWindow(win); return; }

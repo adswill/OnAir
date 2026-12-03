@@ -13,7 +13,10 @@
 #include "../clips/clips_ui.h"
 #include "../gfx/file_vfo.h"
 #include "../platform/power.h"
+#include <atomic>
 #include <cmath>
+#include <mutex>
+#include <thread>
 #include <cstring>
 #include "dect2/source/usb_diag.h"
 #include "dect2/source/iq_record.h"
@@ -177,6 +180,41 @@ std::string restoreRecordingMode(App& a, const std::string& description, const s
 int recFileFormatOf(int r) { return (int)(r == 3 ? dect2::FileFormat::CI16 : r >= 1 ? dect2::FileFormat::CF32 : dect2::FileFormat::CS8); }
 int engineStd(const App& a) { return a.family >= 6 ? a.family + 2 : a.family == 1 ? 3 : a.family == 2 ? 4 : a.family == 3 ? 5 : a.family == 4 ? 6 : a.family == 5 ? 7 : a.stdMode; }
 
+#ifdef __EMSCRIPTEN__
+namespace {
+std::mutex gWebRadioMu;
+std::vector<DeviceInfo> gWebRadios;
+std::string gWebRadioErr = "looking for USB radios";
+std::atomic<bool> gWebRadioBusy{false};
+std::atomic<int> gWebRadioGen{0};
+bool gWebRadioApplying = false;   // webRadioPoll is putting a finished list in: no new search
+}  // namespace
+// The browser: libusb's WebUSB back end works from worker threads only (on the main thread it would need ASYNCIFY), so the radio list is
+// made on a worker thread. This returns the last list and starts a new one; webRadioPoll refreshes the receivers when it is ready.
+static std::vector<DeviceInfo> webListRadios(std::string& err) {
+    if (!gWebRadioApplying && !gWebRadioBusy.exchange(true))
+        std::thread([] {
+            std::string e;
+            std::vector<DeviceInfo> l = listRadios(e);
+            { std::lock_guard<std::mutex> lk(gWebRadioMu); gWebRadios = std::move(l); gWebRadioErr = e; }
+            gWebRadioGen++;
+            gWebRadioBusy = false;
+        }).detach();
+    std::lock_guard<std::mutex> lk(gWebRadioMu);
+    err = gWebRadioErr;
+    return gWebRadios;
+}
+void webRadioPoll() {   // every frame (main.cpp): a finished list goes into every receiver's device list
+    static int seen = 0;
+    const int g = gWebRadioGen.load();
+    if (g == seen || gWebRadioBusy) return;
+    seen = g;
+    gWebRadioApplying = true;
+    for (App* o : receiversAll()) refreshDevices(*o);
+    gWebRadioApplying = false;
+}
+#endif
+
 void refreshDevices(App& a) {
     // the radio chosen before stays chosen when it is found again (a radio unplugged or added moves the others in the list)
     const bool hadRadio = a.devIdx >= 2 && a.devIdx < (int)a.devices.size();
@@ -196,7 +234,11 @@ void refreshDevices(App& a) {
     setHamlibRigs(a.hamlibRigs);
     setSynthGroups(a.synthGroups);   // the saved radio groups: listed after the radios they are made of
     // HackRF, the radios with a native driver (RTL-SDR, Airspy, BladeRF, LimeSDR, PlutoSDR, USRP) and the rest through SoapySDR
+#ifdef __EMSCRIPTEN__
+    for (auto& d : webListRadios(err)) a.devices.push_back(d);   // the browser: the last list of a worker thread (libusb cannot run on the main thread)
+#else
     for (auto& d : listRadios(err)) a.devices.push_back(d);
+#endif
     for (App* o : receiversAll()) {   // a radio another receiver has open may be missing from the list (drivers cannot look at a radio in use): it stays, as "in use by RX n"
         if (o == &a || !o->engine.running() || o->devIdx < 2 || o->devIdx >= (int)o->devices.size() ||
             !(o->devices[o->devIdx].isRadio() || o->devices[o->devIdx].isAudio())) continue;

@@ -27,6 +27,8 @@ struct Def {
 const char* kWhere = "%LOCALAPPDATA%\\OnAir\\codecs\\  (or a codecs folder next to OnAir.exe)";
 #elif defined(__APPLE__)
 const char* kWhere = "~/Library/Application Support/OnAir/codecs/";
+#elif defined(__EMSCRIPTEN__)
+const char* kWhere = "Settings > Codecs > Import codec files (the browser keeps them)";
 #else
 const char* kWhere = "~/.local/share/onair/codecs/";
 #endif
@@ -197,6 +199,13 @@ std::vector<OptionalLib> optionalLibraries() {
         const std::vector<std::string> pats = splitBar(d.patWin);
 #elif defined(__APPLE__)
         const std::vector<std::string> pats = splitBar(d.patMac);
+#elif defined(__EMSCRIPTEN__)
+        // the browser: the WebAssembly build of the same library (libfaad.so* -> libfaad*.wasm), imported in Settings > Codecs
+        std::vector<std::string> pats = splitBar(d.patLinux);
+        for (auto& p : pats) {
+            const size_t so = p.find(".so");
+            if (so != std::string::npos) p = p.substr(0, so) + (p.back() == '*' || p.find('*') == std::string::npos ? "*.wasm" : ".wasm");
+        }
 #else
         const std::vector<std::string> pats = splitBar(d.patLinux);
 #endif

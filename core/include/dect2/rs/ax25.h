@@ -26,7 +26,9 @@ typedef struct OnairAx25Frame {
     uint32_t npath;
     int32_t control;
     int32_t pid;            // -1: none
-    uint32_t pad;
+#if SIZE_MAX > 0xFFFFFFFFu
+    uint32_t pad;           // Rust pads here only where size_t is 8 bytes (not on wasm32)
+#endif
     size_t info_off;
 } OnairAx25Frame;
 

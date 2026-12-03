@@ -393,8 +393,8 @@ void Stream::start(const std::string& url, const StreamOptions& o, Sink sink) {
     p_->inf.state = "connecting";
     run_ = true;
     Impl* im = p_.get();
-    im->pacer = namedThread("onair-iptv-out", [im] { im->pacerLoop(); });
-    im->th = namedThread("onair-iptv", [im, this] { im->run(); run_ = false; });
+    if (!kBrowserNoNet) im->pacer = namedThread("onair-iptv-out", [im] { im->pacerLoop(); });
+    if (!kBrowserNoNet) im->th = namedThread("onair-iptv", [im, this] { im->run(); run_ = false; });
 }
 
 void Stream::stop() {

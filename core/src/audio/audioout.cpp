@@ -181,7 +181,7 @@ bool AudioOut::start(int rate, int channels) {
     rate_ = rate;
     // the device: the one set for this output, else the one chosen for the current mode (audio_control.h); one that has disappeared falls back to the default
     p_->device = actl::audioPickDevice(audioListOutputs(), device_.empty() ? defaultDevice() : device_);
-#ifdef __linux__
+#if defined(__linux__) && !defined(__EMSCRIPTEN__)
     // run with sudo, the sound server of the user who ran sudo is not found (issue #67): point PulseAudio/PipeWire at it
     if (geteuid() == 0 && !getenv("PULSE_SERVER") && !getenv("XDG_RUNTIME_DIR")) {
         if (const char* uid = getenv("SUDO_UID"); uid && *uid) {

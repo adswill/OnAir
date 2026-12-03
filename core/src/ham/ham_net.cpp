@@ -4,6 +4,9 @@
 // The spot feeds of the Ham screen (4.0): see ham_net.h.
 #include "dect2/ham/ham_net.h"
 #include "../net/tcp_client.h"
+#if defined(__EMSCRIPTEN__)
+#include "../engine/http_web.h"
+#endif
 #include <algorithm>
 #include <cctype>
 #include <chrono>
@@ -64,6 +67,19 @@ HttpGet curlGet() {
     return [](const std::string& url) {
         UpResponse r;
         if (url.compare(0, 8, "https://") != 0) { r.err = "refused: not https"; return r; }
+#if defined(__EMSCRIPTEN__)
+        // the browser's synchronous request (core/src/engine/http_web.cpp); the spot workers call this, never the page's main thread
+        dect2::WebHttp q;
+        q.url = url;
+        q.maxSeconds = 20;
+        q.maxBytes = 2097152;
+        q.headers.push_back("User-Agent: OnAir-ham-spots");
+        const dect2::WebHttpReply w = dect2::webHttp(q);
+        r.status = w.status;
+        if (w.rc == 0) r.body = w.body;
+        if (!r.status) { DIAG(368161, "The ham network request got no HTTP answer from the server, so the lookup failed."); r.err = "connection failed"; }
+        return r;
+#endif
         const char* t = getenv("TMPDIR"); if (!t) t = getenv("TEMP"); if (!t) t = "/tmp";
         const std::string stem = std::string(t) + "/onair_spots_" + std::to_string((long long)time(nullptr)) + "_" + std::to_string(rand());
         const std::string outF = stem + ".out", codeF = stem + ".code";
@@ -71,7 +87,7 @@ HttpGet curlGet() {
         cfg += "url = \"" + url + "\"\nheader = \"User-Agent: OnAir-ham-spots\"\noutput = \"" + outF + "\"\nwrite-out = \"%output{" + codeF + "}%{http_code}\"\n";
 #ifdef _WIN32
         FILE* p = popen("curl --config - >NUL 2>&1", "w");
-#elif defined(DECT2_IOS)
+#elif defined(DECT2_IOS) || defined(__EMSCRIPTEN__)
         FILE* p = nullptr;   // no other programs on an iPhone
 #else
         FILE* p = popen("curl --config - >/dev/null 2>&1", "w");
@@ -147,7 +163,7 @@ void SpotFeeds::pollHttp(double now) {
 
 void SpotFeeds::run() {
     std::thread t[3];
-    for (int i = 0; i < 3; i++) t[i] = std::thread([this, i] { telnetLoop(i); });
+    if (!kBrowserNoNet) for (int i = 0; i < 3; i++) t[i] = std::thread([this, i] { telnetLoop(i); });
     while (!quit_) {
         pollHttp(nowUtc());
         for (int k = 0; k < 5 && !quit_; k++) std::this_thread::sleep_for(std::chrono::milliseconds(200));

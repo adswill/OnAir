@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OnAir</title>
+<link rel="icon" href="data:,">
+<link rel="manifest" href="/manifest.webmanifest">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0d0f12; color: #d7dce2;
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #canvas { position: fixed; top: 0; left: 0; width: 100vw !important; height: 100vh !important; display: block;
+    outline: none; background: #0d0f12; }
+  #loader { position: fixed; inset: 0; z-index: 2; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 14px; padding: 24px; box-sizing: border-box;
+    background: #0d0f12; text-align: center; }
+  #loader h1 { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: 0.02em; }
+  #status { min-height: 1.45em; color: #9aa4b1; }
+  #bar-wrap { position: relative; width: min(360px, 80vw); height: 6px; overflow: hidden;
+    border-radius: 3px; background: #1d232b; }
+  #bar { height: 100%; width: 0; background: #4fa3ff; transition: width 0.15s linear; }
+  #bar-wrap.indet #bar { width: 30% !important; animation: slide 1.2s ease-in-out infinite; }
+  @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
+  .note { margin: 18px 0 0; max-width: 420px; color: #6f7a88; font-size: 13px; }
+  #error { position: fixed; inset: 0; z-index: 3; display: none; overflow: auto; padding: 32px 24px;
+    box-sizing: border-box; background: #0d0f12; }
+  #error .box { max-width: 640px; margin: 8vh auto 0; }
+  #error h2 { margin: 0 0 12px; font-size: 22px; font-weight: 600; color: #ff7b72; }
+  #error p { margin: 0 0 14px; }
+  #error pre { display: none; white-space: pre-wrap; word-break: break-word; margin: 0;
+    padding: 12px; border-radius: 6px; background: #161b22; color: #9aa4b1; font-size: 12px; }
+  #update { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 4;
+    display: none; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 6px;
+    background: #161b22; color: #d7dce2; font-size: 13px; box-shadow: 0 2px 10px #0008; }
+  #update button { font: inherit; padding: 4px 10px; border: 0; border-radius: 4px;
+    background: #4fa3ff; color: #0d0f12; cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0"></canvas>
+
+<div id="loader">
+  <h1>OnAir</h1>
+  <div id="status">Starting...</div>
+  <div id="bar-wrap"><div id="bar"></div></div>
+  <p class="note">Runs on your own computer. USB radios need Chrome or Edge.</p>
+</div>
+
+<div id="error" role="alert">
+  <div class="box">
+    <h2 id="error-title"></h2>
+    <p id="error-text"></p>
+    <pre id="error-log"></pre>
+  </div>
+</div>
+
+<div id="update" role="status">
+  <span>New version ready &mdash;</span>
+  <button type="button" id="update-reload">Reload</button>
+</div>
+
+<script>
+// Service worker, update note and storage persistence. Runs before the program.
+(function () {
+  "use strict";
+  var updateEl = document.getElementById("update");
+  var reloadBtn = document.getElementById("update-reload");
+  var reloading = false;
+  var persistAsked = false;
+
+  // Called by the program once it is running (see onRuntimeInitialized).
+  window.onairAppReady = function () {
+    if (persistAsked) { return; }
+    persistAsked = true;
+    if (navigator.storage && navigator.storage.persist) {
+      navigator.storage.persist().catch(function () {});
+    }
+  };
+
+  // Shown only when a new worker is waiting. The user decides when to reload.
+  function showUpdate(worker) {
+    reloadBtn.onclick = function () {
+      reloading = true;
+      worker.postMessage("SKIP_WAITING");
+    };
+    updateEl.style.display = "flex";
+  }
+
+  if ("serviceWorker" in navigator && window.isSecureContext) {
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (reloading) { location.reload(); }
+    });
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("/sw.js").then(function (reg) {
+        if (reg.waiting && navigator.serviceWorker.controller) { showUpdate(reg.waiting); }
+        reg.addEventListener("updatefound", function () {
+          var next = reg.installing;
+          next.addEventListener("statechange", function () {
+            if (next.state === "installed" && navigator.serviceWorker.controller) {
+              showUpdate(next);
+            }
+          });
+        });
+      }).catch(function (e) { console.warn("service worker not registered:", e); });
+    });
+  }
+})();
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var canvas = document.getElementById("canvas");
+  var loader = document.getElementById("loader");
+  var statusEl = document.getElementById("status");
+  var barWrap = document.getElementById("bar-wrap");
+  var barEl = document.getElementById("bar");
+  var errEl = document.getElementById("error");
+  var errTitle = document.getElementById("error-title");
+  var errText = document.getElementById("error-text");
+  var errLog = document.getElementById("error-log");
+  var logLines = [];
+  var failed = false;
+
+  function setStatus(text) { statusEl.textContent = text || ""; }
+
+  // frac in 0..1, or null for an unknown total (indeterminate bar)
+  function setBar(frac) {
+    if (frac === null) { barWrap.classList.add("indet"); return; }
+    barWrap.classList.remove("indet");
+    barEl.style.width = (Math.max(0, Math.min(1, frac)) * 100).toFixed(1) + "%";
+  }
+
+  // The first error wins; later ones are only logged.
+  function showError(title, text) {
+    if (failed) { return; }
+    failed = true;
+    loader.style.display = "none";
+    canvas.style.visibility = "hidden";
+    errTitle.textContent = title;
+    errText.textContent = text;
+    var tail = logLines.slice(-20).join("\n");
+    errLog.textContent = tail;
+    errLog.style.display = tail ? "block" : "none";
+    errEl.style.display = "block";
+  }
+
+  function environmentProblem() {
+    if (typeof SharedArrayBuffer === "undefined" || window.crossOriginIsolated !== true) {
+      return ["This page needs a secure isolated page",
+        "OnAir needs a secure, cross-origin isolated page, and this page is not one. " +
+        "Open the site address itself over https. Do not embed it in another page."];
+    }
+    var probe = document.createElement("canvas");
+    var gl = probe.getContext("webgl2");
+    if (!gl) {
+      return ["This browser has no WebGL2",
+        "OnAir draws with WebGL2. Use a current Chrome, Edge, Firefox or Safari, " +
+        "with hardware acceleration turned on."];
+    }
+    var lose = gl.getExtension("WEBGL_lose_context");
+    if (lose) { lose.loseContext(); }
+    return null;
+  }
+
+  // Fit the canvas to the window, at device pixels.
+  function fitCanvas() {
+    var dpr = window.devicePixelRatio || 1;
+    var w = Math.max(1, Math.round(window.innerWidth * dpr));
+    var h = Math.max(1, Math.round(window.innerHeight * dpr));
+    if (canvas.width !== w) { canvas.width = w; }
+    if (canvas.height !== h) { canvas.height = h; }
+  }
+
+  canvas.addEventListener("pointerdown", function () { canvas.focus(); });
+  document.addEventListener("pointerdown", function () { window.onairUserGesture?.(); }, true);
+  document.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  // the canvas size is set by the app (app/web/ui_web.cpp, ImGui's Emscripten callbacks), not here, so the two never fight. Its CSS size
+  // is always the window (100vw x 100vh !important: GLFW's inline size must not win), and the app follows that size.
+
+  var problem = environmentProblem();
+  if (problem) { showError(problem[0], problem[1]); }
+
+  window.Module = {
+    canvas: canvas,
+
+    setStatus: function (text) { setStatus(text); },
+
+    monitorRunDependencies: function (left) {
+      if (left > 0) { setStatus("Loading data..."); setBar(null); }
+    },
+
+    printErr: function (text) {
+      logLines.push(String(text));
+      if (logLines.length > 200) { logLines.shift(); }
+      console.error(text);
+    },
+
+    onAbort: function (what) {
+      logLines.push("abort: " + what);
+      showError("OnAir stopped with an error",
+        "The program stopped unexpectedly. Reload the page to try again.");
+    },
+
+    onRuntimeInitialized: function () {
+      loader.style.display = "none";
+      canvas.focus();
+      window.onairAppReady?.();
+    },
+
+    // Downloads dect2.wasm with progress, then compiles it. The script tag
+    // below starts the glue code, which calls this hook.
+    instantiateWasm: function (imports, receiveInstance) {
+      if (failed) { return {}; }
+      var url = new URL("dect2.wasm", document.baseURI).href;
+      setStatus("Downloading program...");
+      setBar(0);
+      fetch(url).then(function (res) {
+        if (!res.ok) { throw new Error("HTTP " + res.status + " for dect2.wasm"); }
+        var total = Number(res.headers.get("content-length")) || 0;
+        if (!res.body || !res.body.getReader) { return res.arrayBuffer(); }
+        var reader = res.body.getReader();
+        var chunks = [];
+        var got = 0;
+        if (!total) { setBar(null); }
+        function pump() {
+          return reader.read().then(function (r) {
+            if (r.done) { return; }
+            chunks.push(r.value);
+            got += r.value.length;
+            var mb = (got / 1048576).toFixed(1);
+            setStatus("Downloading program... " + mb + (total ? " of " +
+              (total / 1048576).toFixed(1) + " MB" : " MB"));
+            if (total) { setBar(got / total); }
+            return pump();
+          });
+        }
+        return pump().then(function () { return new Blob(chunks).arrayBuffer(); });
+      }).then(function (bytes) {
+        setStatus("Starting...");
+        setBar(null);
+        return WebAssembly.instantiate(bytes, imports);
+      }).then(function (out) {
+        receiveInstance(out.instance, out.module);
+      }, function (e) {
+        showError("The program file could not be loaded",
+          "dect2.wasm did not load (" + (e && e.message ? e.message : e) + "). " +
+          "Reload the page. If it keeps failing, the site files may be incomplete.");
+      });
+      return {};
+    }
+  };
+})();
+</script>
+{{{ SCRIPT }}}
+</body>
+</html>

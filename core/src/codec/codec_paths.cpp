@@ -157,6 +157,8 @@ std::string programDir() {
     char path[4096];
     uint32_t size = sizeof path;
     if (_NSGetExecutablePath(path, &size) == 0) exe = path;
+#elif defined(__EMSCRIPTEN__)
+    // the browser has no program folder on disk: no codecs folder next to it
 #else
     char path[4096];
     const ssize_t n = readlink("/proc/self/exe", path, sizeof path - 1);
@@ -167,6 +169,9 @@ std::string programDir() {
 }
 
 std::string userCodecDir() {
+#if defined(__EMSCRIPTEN__)
+    return "/onair/codecs";   // the browser store (IndexedDB): files imported in Settings > Codecs (app/web/codecs_web.cpp)
+#endif
     if (const char* o = getenv("DECT2_DATA_DIR"); o && *o) return joinPath(o, "codecs");
 #if defined(_WIN32)
     if (const wchar_t* la = _wgetenv(L"LOCALAPPDATA"); la && *la) return wideToUtf8(la) + "\\OnAir\\codecs";

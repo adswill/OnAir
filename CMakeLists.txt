@@ -79,6 +79,34 @@ option(DECT2_WIN_AVX2 "Windows and macOS on x86-64: build the whole receiver for
 option(DECT2_COPY_RUNTIME_DLLS "Windows (MinGW): after each build, copy the DLLs the programs need next to them so they start from the build folder (off by default: the CI and release builds package their own DLLs)" OFF)
 set(DECT2_EXTRA_RUNTIME_DLLS "" CACHE STRING "Windows: more DLLs to copy next to the programs, such as a radio library (LimeSuite.dll, rtlsdr.dll ...), separated by semicolons")
 
+if(EMSCRIPTEN)
+  # 5.0 web version (tools/web/build_deps.sh): the same app as WebAssembly. Radio libraries, Hamlib, RFNM, Whisper, tests and the
+  # headless server are native only; GLFW comes from Emscripten's port; threads are a pool of Web Workers.
+  set(DECT2_WITH_SOAPY OFF CACHE BOOL "" FORCE)
+  set(DECT2_HAVE_HAMLIB OFF CACHE BOOL "" FORCE)
+  set(DECT2_WITH_RFNM OFF CACHE BOOL "" FORCE)
+  set(DECT2_WITH_WHISPER OFF CACHE BOOL "" FORCE)
+  set(DECT2_WITH_TLS OFF CACHE BOOL "" FORCE)
+  set(DECT2_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+  # WebGL has no glDrawElementsBaseVertex, so ImGui's 16-bit indices wrap past 65536 vertices in one window and dense plots
+  # (constellations, waterfalls) drew stray lines and stretched quads. 32-bit indices (WebGL 2 has them) for every file.
+  add_compile_definitions("ImDrawIdx=unsigned int")
+  add_compile_options(-pthread -msimd128 -msse4.1 -sUSE_GLFW=3)   # SSE intrinsics map to WebAssembly SIMD
+  # No ASYNCIFY: libusb's WebUSB back end needs it only when called on the main thread (it awaits with _emval_await there); from a worker
+  # thread it proxies to the main thread and waits with promise callbacks. The browser build calls libusb only from worker threads (the radio
+  # list: app/state/app_state.cpp), and tools/web/no_await.js stands in for _emval_await with a clear stop. ASYNCIFY with
+  # ASYNCIFY_IGNORE_INDIRECT broke on libusb's indirect back-end calls (the start-up hung) and was most of the link time.
+  add_link_options(-pthread -sUSE_GLFW=3 --bind --js-library=${CMAKE_SOURCE_DIR}/tools/web/no_await.js -Wl,--wrap=libusb_init,--wrap=libusb_get_device_list,--wrap=libusb_open,--wrap=dlopen,--wrap=dlsym,--wrap=dlclose -lidbfs.js -sFETCH=1 -sPTHREAD_POOL_SIZE=64 -sPTHREAD_POOL_SIZE_STRICT=0 -sALLOW_MEMORY_GROWTH=1 -sINITIAL_MEMORY=128MB -sMAXIMUM_MEMORY=4GB -sEXPORTED_RUNTIME_METHODS=ccall
+                   -sMAX_WEBGL_VERSION=2 -sMIN_WEBGL_VERSION=2 -sFULL_ES3=1 -sEXIT_RUNTIME=0 -sSTACK_SIZE=8MB -sFORCE_FILESYSTEM=1)
+  # test builds keep the function names for readable stack traces (.github/workflows/web-build.yml: -DDECT2_WEB_LINK_EXTRA=--profiling-funcs)
+  if(DECT2_WEB_LINK_EXTRA AND NOT DECT2_WEB_LINK_EXTRA STREQUAL "none")
+    add_link_options(${DECT2_WEB_LINK_EXTRA})
+  endif()
+# the page shell, when the branch has one (tools/web/shell.html)
+if(EXISTS ${CMAKE_SOURCE_DIR}/tools/web/shell.html)
+  add_link_options(--shell-file ${CMAKE_SOURCE_DIR}/tools/web/shell.html)
+endif()
+endif()
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(HACKRF REQUIRED libhackrf)   # plain variables: some package managers list include paths that do not exist
 pkg_check_modules(LIBUSB REQUIRED libusb-1.0)   # the own HackRF driver
@@ -167,7 +195,7 @@ if(WIN32 AND NOT ANDROID AND DECT2_FFMPEG_PREFIX)
     endif()
   endforeach()
 endif()
-if(DECT2_BUILD_APP)
+if(DECT2_BUILD_APP AND NOT EMSCRIPTEN)
   pkg_check_modules(GLFW REQUIRED IMPORTED_TARGET glfw3)
 endif()
 
@@ -220,7 +248,7 @@ endif()
 list(APPEND CMAKE_MODULE_PATH ${ONAIR_ROOT}/cmake)
 include(OnairRust)   # the Rust workspace rust/ is mandatory (cmake/OnairRust.cmake): sets ONAIR_RUST_<MODULE>, onair_rust_use(); DECT2_RUST_RING / DECT2_RUST_USB are the opt-in ones
 
-add_library(dect2core STATIC core/src/source/source.cpp core/src/source/source_tci.cpp core/src/source/source_audio.cpp core/src/source/audio_if.cpp core/src/source/hamlib_rig.cpp core/src/source/rig_setup.cpp core/src/source/rig_control.cpp core/src/dsp/spectrum.cpp core/src/engine/engine.cpp core/src/engine/engine_log.cpp core/src/engine/engine_output.cpp core/src/engine/engine_tune.cpp core/src/engine/engine_watch.cpp core/src/engine/engine_loops.cpp core/src/engine/engine_start.cpp core/src/engine/engine_place.cpp core/src/engine/engine_secondary.cpp core/src/engine/engine_telemetry.cpp core/src/results/engine_results.cpp core/src/t2/t2_tables.cpp core/src/t2/t2gen.cpp core/src/t2/t2rx.cpp core/src/t2/t2rx_sync.cpp core/src/t2/t2rx_symbols.cpp core/src/t2/t2rx_l1.cpp core/src/t2/t2rx_data.cpp core/src/t2/t2pilots.cpp core/src/t2/t2ofdm.cpp core/src/dsp/ldpc.cpp core/src/t2/t2l1.cpp core/src/t2/t2interleave.cpp core/src/t2/t2fec_tables.cpp core/src/t2/t2fec.cpp core/src/t2/t2plp.cpp core/src/dsp/resampler.cpp core/src/dsp/clock_correct.cpp core/src/tv/bbunpack.cpp core/src/tv/ts.cpp core/src/tv/mpe_fec.cpp core/src/tv/psip.cpp core/src/tv/tr101290.cpp core/src/tv/arib_text.cpp core/src/tv/cc_decode.cpp core/src/tv/tsout.cpp core/src/engine/scanner.cpp core/src/source/gain.cpp core/src/channels/channel.cpp core/src/dsp/direction.cpp core/src/dsp/dsp_compat.cpp core/src/dsp/bandwidth.cpp core/src/atsc/atsc.cpp core/src/atsc/atsc_gen.cpp core/src/atsc/atsc_rx.cpp core/src/atsc/atsc_mh.cpp core/src/atsc3/atsc3_bootstrap.cpp core/src/atsc3/atsc3_ofdm.cpp core/src/atsc3/atsc3_tables.cpp core/src/atsc3/atsc3_ldpc.cpp core/src/atsc3/atsc3_ldpc_q16.c core/src/atsc3/atsc3_ldpc_tables.cpp core/src/atsc3/atsc3_ldpc_tables64.cpp core/src/atsc3/atsc3_data_tables.cpp core/src/atsc3/atsc3_l1.cpp core/src/atsc3/atsc3_sync.cpp core/src/atsc3/atsc3_rx.cpp core/src/atsc3/atsc3_receiver.cpp core/src/atsc3/atsc3_esg.cpp core/src/atsc3/atsc3_frame.cpp core/src/atsc3/atsc3_remux.cpp core/src/audio/ac4_dec.cpp core/src/audio/ac4_xcode.cpp core/src/audio/dolby_audio.cpp core/src/atsc3/atsc3_route.cpp core/src/atsc3/atsc3_mmtp.cpp core/src/atsc3/atsc3_ip.cpp core/src/common/inflate.cpp core/src/common/xmlmini.cpp core/src/atsc3/atsc3_alp.cpp core/src/atsc3/atsc3_ti.cpp core/src/atsc3/atsc3_subframe.cpp core/src/atsc3/atsc3_cellmux.cpp core/src/atsc3/atsc3_bb.cpp core/src/atsc3/atsc3_bicm.cpp core/src/atsc3/atsc3_preamble.cpp core/src/atsc3/atsc3_constellations.cpp core/src/isdbt/isdbt.cpp core/src/isdbt/isdbt_tables_data.cpp core/src/isdbt/isdbt_gen.cpp core/src/isdbt/isdbt_demod.cpp core/src/isdbt/isdbt_rx.cpp core/src/dsp/exact_resampler.cpp core/src/engine/updater.cpp core/src/channels/channel_db.cpp core/src/engine/quality.cpp core/src/tv/teletext.cpp core/src/tv/dvbsub.cpp core/src/dvbt/dvbt.cpp core/src/dvbt/dvbt_fec.cpp core/src/dvbt/dvbt_gen.cpp core/src/dvbt/dvbt_rx.cpp core/src/tv/player.cpp core/src/tv/es_save.cpp core/src/audio/audioout.cpp core/src/t2/t2_pilot_tables.cpp core/src/fm/fm_rx.cpp core/src/fm/fm_subcarrier.cpp core/src/fm/fm_rds.cpp core/src/fm/fm_tmc.cpp core/src/fm/fm_rbds.cpp core/src/fm/fm_tone.cpp core/src/fm/fm_gen.cpp core/src/fm/rds_live.cpp core/src/fm/fm_census.cpp core/src/fm/fm_af.cpp core/src/fm/fm_dx.cpp core/src/fm/fm_neighbour.cpp core/src/general/am_census.cpp core/src/general/am_find.cpp core/src/general/am_diversity.cpp core/src/general/sw_ident.cpp core/src/tv/conceal.cpp core/src/net/nettuner.cpp core/src/tv/hls.cpp core/src/source/hackrf_usb.cpp core/src/tv/demo_ts.cpp core/src/engine/crash_report.cpp core/src/engine/star_prompt.cpp core/src/engine/debug_dump.cpp core/src/source/source_native.cpp core/src/source/source_hydrasdr.cpp core/src/source/source_rtlsdr.cpp core/src/source/source_airspy.cpp core/src/source/source_bladerf.cpp core/src/source/source_limesdr.cpp core/src/source/source_plutosdr.cpp core/src/source/source_usrp.cpp core/src/source/source_sdrplay.cpp core/src/source/source_airspyhf.cpp core/src/source/source_rtltcp.cpp core/src/source/source_spyserver.cpp core/src/source/source_sdrpp.cpp core/src/source/source_hermeslite2.cpp core/src/net/netradio.cpp core/src/net/share_server.cpp core/src/source/usb_diag.cpp core/src/common/png.cpp core/src/common/threadpool.cpp core/src/power/power.cpp core/src/source/iq_record.cpp core/src/source/time_machine.cpp core/src/common/text_charset.cpp core/src/channels/channel_find.cpp core/src/channels/tvplan.cpp core/src/channels/memory_bank.cpp core/src/channels/memory_io.cpp core/src/channels/memory_json.cpp core/src/channels/memory_formats.cpp core/src/net/feeds.cpp core/src/net/feed_targets.cpp core/src/net/feeds_fmt.cpp core/src/net/aprs_gate.cpp core/src/net/pskreporter.cpp core/src/net/wsprnet.cpp core/src/source/iq_file.cpp core/src/source/bluefile.cpp core/src/dsp/carrierfind.cpp core/src/engine/wide_modes.cpp core/src/engine/widespan.cpp core/src/engine/device_claims.cpp core/src/source/source_fobos.cpp core/src/source/source_perseus.cpp core/src/source/source_g33ddc.cpp core/src/source/source_spectran.cpp core/src/source/source_rsa.cpp core/src/source/source_rx888.cpp core/src/source/source_icom.cpp core/src/source/icom_r8600.cpp core/src/engine/engine_multitv.cpp core/src/engine/channelizer.cpp core/src/engine/multitv.cpp core/src/engine/transponders.cpp core/src/tv/ts_record.cpp core/src/sweep/sweep.cpp core/src/sweep/sweep_io.cpp core/src/audio/audio_rec.cpp core/src/channels/freq_db.cpp core/src/source/source_nrspst.cpp core/src/audio/audio_monitor.cpp core/src/audio/audio_mirror.cpp core/src/audio/clip_ring.cpp core/src/export/exporters.cpp core/src/source/source_kiwisdr.cpp core/src/net/kiwi_list.cpp core/src/sweep/survey.cpp core/src/engine/vfo.cpp core/src/engine/wide_session.cpp core/src/source/source_openwebrx.cpp core/src/source/source_iqstream.cpp core/src/export/mode_exports.cpp core/src/source/source_hpsdr2.cpp)
+add_library(dect2core STATIC core/src/source/source.cpp core/src/source/source_tci.cpp core/src/source/source_audio.cpp core/src/source/audio_if.cpp core/src/source/hamlib_rig.cpp core/src/source/rig_setup.cpp core/src/source/rig_control.cpp core/src/dsp/spectrum.cpp core/src/engine/engine.cpp core/src/engine/engine_log.cpp core/src/engine/engine_output.cpp core/src/engine/engine_tune.cpp core/src/engine/engine_watch.cpp core/src/engine/engine_loops.cpp core/src/engine/engine_start.cpp core/src/engine/engine_place.cpp core/src/engine/engine_secondary.cpp core/src/engine/engine_telemetry.cpp core/src/results/engine_results.cpp core/src/t2/t2_tables.cpp core/src/t2/t2gen.cpp core/src/t2/t2rx.cpp core/src/t2/t2rx_sync.cpp core/src/t2/t2rx_symbols.cpp core/src/t2/t2rx_l1.cpp core/src/t2/t2rx_data.cpp core/src/t2/t2pilots.cpp core/src/t2/t2ofdm.cpp core/src/dsp/ldpc.cpp core/src/t2/t2l1.cpp core/src/t2/t2interleave.cpp core/src/t2/t2fec_tables.cpp core/src/t2/t2fec.cpp core/src/t2/t2plp.cpp core/src/dsp/resampler.cpp core/src/dsp/clock_correct.cpp core/src/tv/bbunpack.cpp core/src/tv/ts.cpp core/src/tv/mpe_fec.cpp core/src/tv/psip.cpp core/src/tv/tr101290.cpp core/src/tv/arib_text.cpp core/src/tv/cc_decode.cpp core/src/tv/tsout.cpp core/src/engine/scanner.cpp core/src/source/gain.cpp core/src/channels/channel.cpp core/src/dsp/direction.cpp core/src/dsp/dsp_compat.cpp core/src/dsp/bandwidth.cpp core/src/atsc/atsc.cpp core/src/atsc/atsc_gen.cpp core/src/atsc/atsc_rx.cpp core/src/atsc/atsc_mh.cpp core/src/atsc3/atsc3_bootstrap.cpp core/src/atsc3/atsc3_ofdm.cpp core/src/atsc3/atsc3_tables.cpp core/src/atsc3/atsc3_ldpc.cpp core/src/atsc3/atsc3_ldpc_q16.c core/src/atsc3/atsc3_ldpc_tables.cpp core/src/atsc3/atsc3_ldpc_tables64.cpp core/src/atsc3/atsc3_data_tables.cpp core/src/atsc3/atsc3_l1.cpp core/src/atsc3/atsc3_sync.cpp core/src/atsc3/atsc3_rx.cpp core/src/atsc3/atsc3_receiver.cpp core/src/atsc3/atsc3_esg.cpp core/src/atsc3/atsc3_frame.cpp core/src/atsc3/atsc3_remux.cpp core/src/audio/ac4_dec.cpp core/src/audio/ac4_xcode.cpp core/src/audio/dolby_audio.cpp core/src/atsc3/atsc3_route.cpp core/src/atsc3/atsc3_mmtp.cpp core/src/atsc3/atsc3_ip.cpp core/src/common/inflate.cpp core/src/common/xmlmini.cpp core/src/atsc3/atsc3_alp.cpp core/src/atsc3/atsc3_ti.cpp core/src/atsc3/atsc3_subframe.cpp core/src/atsc3/atsc3_cellmux.cpp core/src/atsc3/atsc3_bb.cpp core/src/atsc3/atsc3_bicm.cpp core/src/atsc3/atsc3_preamble.cpp core/src/atsc3/atsc3_constellations.cpp core/src/isdbt/isdbt.cpp core/src/isdbt/isdbt_tables_data.cpp core/src/isdbt/isdbt_gen.cpp core/src/isdbt/isdbt_demod.cpp core/src/isdbt/isdbt_rx.cpp core/src/dsp/exact_resampler.cpp core/src/engine/updater.cpp core/src/engine/http_web.cpp core/src/channels/channel_db.cpp core/src/engine/quality.cpp core/src/tv/teletext.cpp core/src/tv/dvbsub.cpp core/src/dvbt/dvbt.cpp core/src/dvbt/dvbt_fec.cpp core/src/dvbt/dvbt_gen.cpp core/src/dvbt/dvbt_rx.cpp core/src/tv/player.cpp core/src/tv/es_save.cpp core/src/audio/audioout.cpp core/src/t2/t2_pilot_tables.cpp core/src/fm/fm_rx.cpp core/src/fm/fm_subcarrier.cpp core/src/fm/fm_rds.cpp core/src/fm/fm_tmc.cpp core/src/fm/fm_rbds.cpp core/src/fm/fm_tone.cpp core/src/fm/fm_gen.cpp core/src/fm/rds_live.cpp core/src/fm/fm_census.cpp core/src/fm/fm_af.cpp core/src/fm/fm_dx.cpp core/src/fm/fm_neighbour.cpp core/src/general/am_census.cpp core/src/general/am_find.cpp core/src/general/am_diversity.cpp core/src/general/sw_ident.cpp core/src/tv/conceal.cpp core/src/net/nettuner.cpp core/src/tv/hls.cpp core/src/source/hackrf_usb.cpp core/src/tv/demo_ts.cpp core/src/engine/crash_report.cpp core/src/engine/star_prompt.cpp core/src/engine/debug_dump.cpp core/src/source/source_native.cpp core/src/source/source_hydrasdr.cpp core/src/source/source_rtlsdr.cpp core/src/source/source_airspy.cpp core/src/source/source_bladerf.cpp core/src/source/source_limesdr.cpp core/src/source/source_plutosdr.cpp core/src/source/source_usrp.cpp core/src/source/source_sdrplay.cpp core/src/source/source_airspyhf.cpp core/src/source/source_rtltcp.cpp core/src/source/source_spyserver.cpp core/src/source/source_sdrpp.cpp core/src/source/source_hermeslite2.cpp core/src/net/netradio.cpp core/src/net/share_server.cpp core/src/source/usb_diag.cpp core/src/common/png.cpp core/src/common/threadpool.cpp core/src/power/power.cpp core/src/source/iq_record.cpp core/src/source/time_machine.cpp core/src/common/text_charset.cpp core/src/channels/channel_find.cpp core/src/channels/tvplan.cpp core/src/channels/memory_bank.cpp core/src/channels/memory_io.cpp core/src/channels/memory_json.cpp core/src/channels/memory_formats.cpp core/src/net/feeds.cpp core/src/net/feed_targets.cpp core/src/net/feeds_fmt.cpp core/src/net/aprs_gate.cpp core/src/net/pskreporter.cpp core/src/net/wsprnet.cpp core/src/source/iq_file.cpp core/src/source/bluefile.cpp core/src/dsp/carrierfind.cpp core/src/engine/wide_modes.cpp core/src/engine/widespan.cpp core/src/engine/device_claims.cpp core/src/source/source_fobos.cpp core/src/source/source_perseus.cpp core/src/source/source_g33ddc.cpp core/src/source/source_spectran.cpp core/src/source/source_rsa.cpp core/src/source/source_rx888.cpp core/src/source/source_icom.cpp core/src/source/icom_r8600.cpp core/src/engine/engine_multitv.cpp core/src/engine/channelizer.cpp core/src/engine/multitv.cpp core/src/engine/transponders.cpp core/src/tv/ts_record.cpp core/src/sweep/sweep.cpp core/src/sweep/sweep_io.cpp core/src/audio/audio_rec.cpp core/src/channels/freq_db.cpp core/src/source/source_nrspst.cpp core/src/audio/audio_monitor.cpp core/src/audio/audio_mirror.cpp core/src/audio/clip_ring.cpp core/src/export/exporters.cpp core/src/source/source_kiwisdr.cpp core/src/net/kiwi_list.cpp core/src/sweep/survey.cpp core/src/engine/vfo.cpp core/src/engine/wide_session.cpp core/src/source/source_openwebrx.cpp core/src/source/source_iqstream.cpp core/src/export/mode_exports.cpp core/src/source/source_hpsdr2.cpp)
 target_sources(dect2core PRIVATE core/src/dsp/synth_wide.cpp)
 target_sources(dect2core PRIVATE core/src/source/synth_group.cpp)
 target_sources(dect2core PRIVATE core/src/source/synth_media.cpp)   # the picture and sound files of the synthetic source (synth_media.h)
@@ -406,7 +434,7 @@ target_sources(dect2core PRIVATE core/src/net/h2_client.cpp core/src/net/felinet
 target_sources(dect2core PRIVATE core/src/net/sondehub.cpp)   # radiosonde upload to SondeHub (docs/SONDEHUB-4.0.md)
 target_sources(dect2core PRIVATE core/src/integrations/mqtt.cpp core/src/integrations/integrations.cpp core/src/integrations/msg_archive.cpp core/src/integrations/commands.cpp)   # Integrations: MQTT client, webhook and JSON-lines sinks (docs/INTEGRATIONS.md)
 target_sources(dect2core PRIVATE core/src/net/swarm.cpp core/src/net/swarm_net.cpp core/src/net/swarm_ctl.cpp core/src/net/cast.cpp core/src/net/chromecast.cpp)   # LAN swarm: announce packets, merged results, range splitting, pairing handshake, memory sync
-if(UNIX AND NOT APPLE AND NOT DECT2_WITH_TLS)
+if(UNIX AND NOT APPLE AND NOT EMSCRIPTEN AND NOT DECT2_WITH_TLS)
   find_package(OpenSSL QUIET)   # Linux: https for Internet TV (docs/IPTV.md) uses the system's OpenSSL 3 when it is installed
   if(OPENSSL_FOUND)
     set(DECT2_WITH_TLS ON)
@@ -560,20 +588,26 @@ target_include_directories(onair_web PUBLIC server)
 target_link_libraries(onair_web PUBLIC dect2core)
 # OnAir Web 3.9: the whole receiver in a browser (server/app, web/onair-app, docs/WEB-3.9.md); linked into onair-server only, the desktop app is untouched
 set(ONAIR_WEBAPP_SOURCES server/app/webapp.cpp server/app/webapp_auth.cpp)
-add_executable(onair-server server/main.cpp server/server_config.cpp server/server_host.cpp ${ONAIR_WEBAPP_SOURCES})
-target_include_directories(onair-server PRIVATE server/app)
-target_link_libraries(onair-server PRIVATE onair_web dect2core)
+if(NOT EMSCRIPTEN)   # the headless server: sockets and processes, not in the browser
+  add_executable(onair-server server/main.cpp server/server_config.cpp server/server_host.cpp ${ONAIR_WEBAPP_SOURCES})
+  target_include_directories(onair-server PRIVATE server/app)
+  target_link_libraries(onair-server PRIVATE onair_web dect2core)
+endif()
 # onair-web-load: many fake listeners on synthetic IQ, CPU per listener (the figures in docs/ONAIR-WEB.md)
-add_executable(onair-web-load tools/onair_web_load.cpp server/server_config.cpp)
-target_link_libraries(onair-web-load PRIVATE onair_web)
+if(NOT EMSCRIPTEN)   # the headless server load tools: sockets and processes, native only
+  add_executable(onair-web-load tools/onair_web_load.cpp server/server_config.cpp)
+  target_link_libraries(onair-web-load PRIVATE onair_web)
+endif()
 # onair-app-load: fake viewers of the OnAir Web 3.9 page, process CPU per viewer count (the figures in docs/WEB-3.9.md)
-if(NOT WIN32)   # getrusage (sys/resource.h)
+if(NOT WIN32 AND NOT EMSCRIPTEN)   # getrusage (sys/resource.h); the headless server is native only
   add_executable(onair-app-load tools/onair_app_load.cpp server/server_config.cpp server/server_host.cpp ${ONAIR_WEBAPP_SOURCES})
   target_include_directories(onair-app-load PRIVATE server/app)
   target_link_libraries(onair-app-load PRIVATE onair_web dect2core)
   target_compile_definitions(onair-app-load PRIVATE ONAIR_SERVER_VERSION="${PROJECT_VERSION}")
 endif()
-target_compile_definitions(onair-server PRIVATE ONAIR_SERVER_VERSION="${PROJECT_VERSION}")
+if(TARGET onair-server)   # not built for Emscripten
+  target_compile_definitions(onair-server PRIVATE ONAIR_SERVER_VERSION="${PROJECT_VERSION}")
+endif()
 # the example plugins (built as shared libraries into <build>/plugins/<id>/)
 option(DECT2_BUILD_PLUGIN_EXAMPLES "Build the example plugins of sdk/examples" ON)
 if(DECT2_BUILD_PLUGIN_EXAMPLES)
@@ -626,7 +660,7 @@ target_link_libraries(dect2core PUBLIC dect2_trigger)
 add_library(dect2_ssbconv STATIC core/src/ssbconv/voice.cpp core/src/ssbconv/scanner.cpp core/src/ssbconv/book.cpp core/src/ssbconv/synth.cpp)
 target_include_directories(dect2_ssbconv PUBLIC core/include)
 target_link_libraries(dect2core PUBLIC dect2_ssbconv)
-add_library(dect2_speechcodec STATIC core/src/codec/speech_codec.cpp core/src/codec/codec_registry.cpp core/src/codec/codec_paths.cpp core/src/codec/codec_guard.cpp core/src/codec/optional_libs.cpp core/src/codec/codec_import.cpp)
+add_library(dect2_speechcodec STATIC core/src/codec/speech_codec.cpp core/src/codec/codec_registry.cpp core/src/codec/codec_paths.cpp core/src/codec/codec_guard.cpp core/src/codec/optional_libs.cpp core/src/codec/codec_import.cpp core/src/codec/wasm_module.cpp core/src/codec/wasm_libs.cpp)
 target_include_directories(dect2_speechcodec PUBLIC core/include)
 target_link_libraries(dect2_speechcodec PUBLIC ${CMAKE_DL_LIBS} Threads::Threads)
 target_link_libraries(dect2core PUBLIC dect2_speechcodec)
@@ -757,6 +791,13 @@ else()
   target_link_directories(dect2core PUBLIC ${LIBUSB_LIBRARY_DIRS})
   target_link_libraries(dect2core PUBLIC ${HACKRF_LIBRARIES} ${LIBUSB_LIBRARIES} PkgConfig::FFMPEG)
 endif()
+if(EMSCRIPTEN)   # the browser: librtlsdr is linked in (tools/web/build_deps.sh), the RTL-SDR driver finds it through dlopen (wasm_libs.cpp)
+  pkg_check_modules(RTLSDRWEB REQUIRED librtlsdr)
+  target_include_directories(dect2core PUBLIC ${RTLSDRWEB_INCLUDE_DIRS})   # (app/web/rtlsdr_web.cpp too)
+  target_compile_definitions(dect2core PUBLIC rtlsdr_STATIC)
+  target_link_directories(dect2core PUBLIC ${RTLSDRWEB_LIBRARY_DIRS})
+  target_link_libraries(dect2core PUBLIC rtlsdr airspy airspyhf)   # (Airspy R2 / Mini, Airspy HF+: the same build, same patch)
+endif()
 if(NOT APPLE OR IOS)
   target_sources(dect2core PRIVATE core/src/dsp/gpu_fft_stub.cpp)   # no GPU FFT outside macOS yet
 endif()
@@ -859,6 +900,7 @@ if(DECT2_BUILD_APP)
   list(APPEND APP_SOURCES app/scan/fast_scan_ui.cpp app/scan/hunt_run.cpp app/ui/input_map.cpp)
   list(APPEND APP_SOURCES app/scan/scan_view.cpp app/scan/hunt_tab.cpp app/scan/channels_tab.cpp app/scan/radios_tab.cpp app/scan/alerts_ui.cpp app/scan/log_tab.cpp app/scan/lists_tab.cpp app/ui/view_switch.cpp app/ui/view_switch_ui.cpp)   # the Scan view and the RX / TX / Ham / Scan choice (app/ui/view_switch.h)
   list(APPEND APP_SOURCES app/ui/settings_apply.cpp)
+  list(APPEND APP_SOURCES app/web/usb_web.cpp app/web/codecs_web.cpp app/web/native_libs_web.cpp)   # browser build: WebUSB radio picker (empty on desktop)
   if(APPLE)
     list(APPEND APP_SOURCES app/ui/a11y_speech_cocoa.mm)   # #667: screen reader speech
   else()
@@ -928,6 +970,8 @@ if(DECT2_BUILD_APP)
   else()
     list(APPEND APP_SOURCES app/platform/platform_posix.cpp)
   endif()
+  list(APPEND APP_SOURCES app/platform/platform_web.cpp)   # the browser build's platform services (Emscripten only; empty elsewhere)
+  list(APPEND APP_SOURCES app/web/store_web.cpp)   # the browser store (Emscripten: IDBFS under /onair); empty code on desktop
   # the voice key window and the OS keychain behind it (app/keys, app/platform/keychain_*): one keychain file per system, compiled only there
   list(APPEND APP_SOURCES app/keys/keys_ui.cpp app/keys/keys_logic.cpp)
   list(APPEND APP_SOURCES app/midi/midi_app.cpp app/midi/midi_in.cpp)   # MIDI knobs for the radio gain (#543); raw ALSA on Linux, WinMM, CoreMIDI
@@ -959,7 +1003,11 @@ if(DECT2_BUILD_APP)
   if(DECT2_UI_LAYOUT_CHECK)
     target_compile_definitions(imgui PUBLIC IMGUI_ENABLE_TEST_ENGINE DECT2_UI_LAYOUT_CHECK)
   endif()
-  target_link_libraries(imgui PUBLIC PkgConfig::GLFW)
+  if(NOT EMSCRIPTEN)
+    target_link_libraries(imgui PUBLIC PkgConfig::GLFW)
+  else()
+    target_compile_definitions(imgui PUBLIC IMGUI_IMPL_OPENGL_ES3)   # WebGL2 = OpenGL ES 3.0: no desktop GL loader
+  endif()
   if(APPLE)
     target_link_libraries(imgui PUBLIC "-framework Cocoa" "-framework IOKit" "-framework CoreVideo" "-framework QuartzCore")
     if(DECT2_UI_BACKEND STREQUAL "Metal")
@@ -1169,6 +1217,9 @@ if(DECT2_BUILD_APP)
   target_link_libraries(test_text_select PRIVATE imgui)
   add_test(NAME text_select COMMAND test_text_select)
   add_executable(dect2 ${APP_SOURCES})
+  if(EMSCRIPTEN)
+    set_target_properties(dect2 PROPERTIES SUFFIX ".html")   # dect2.html, dect2.js, dect2.wasm (Emscripten >= 3.1.58 emits no worker script)
+  endif()
   target_link_libraries(dect2 PRIVATE onair_cjk)
   target_include_directories(dect2 PRIVATE app ${CMAKE_BINARY_DIR}/generated)
   if(APPLE)
@@ -1182,6 +1233,9 @@ if(DECT2_BUILD_APP)
   endif()
   target_sources(dect2 PRIVATE app/panels/wide_all_ui.cpp)   # Everything in view: wide multi-signal decode window
   target_link_libraries(dect2 PRIVATE dect2core imgui onair_web)
+  if(EMSCRIPTEN)
+    target_sources(dect2 PRIVATE app/web/ui_web.cpp)   # browser window: canvas, clipboard, keys, cursor
+  endif()
   target_include_directories(dect2 PRIVATE server)
   target_sources(dect2 PRIVATE server/server_config.cpp)
   target_sources(dect2 PRIVATE app/codec/speech_codec_ui.cpp)   # the user-installed speech codec gate and legal notice (TETRA voice)
@@ -3963,7 +4017,7 @@ endif()
 
 # ---------------------------------------------------------------- install and packages (cpack -G DEB / TGZ)
 include(GNUInstallDirs)
-if(DECT2_BUILD_APP AND NOT APPLE)
+if(DECT2_BUILD_APP AND NOT APPLE AND NOT EMSCRIPTEN)   # Linux and Windows packages; the browser build installs nothing
   install(PROGRAMS $<TARGET_FILE:dect2> DESTINATION ${CMAKE_INSTALL_BINDIR} RENAME onair)
   install(FILES packaging/linux/onair.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
   install(FILES packaging/icons/onair.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps RENAME onair.svg)

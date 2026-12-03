@@ -302,6 +302,19 @@ public:
     bool start(const DeviceInfo& dev, const TuneSettings& tune, const FileOptions& file);
     // Why the last start() returned false, in the driver's own words (empty when it succeeded): the app shows it when a rate or bandwidth the user typed is refused
     std::string startError() const { std::lock_guard<std::mutex> lk(noteMu_); return startErr_; }
+#ifdef __EMSCRIPTEN__
+    // Browser: a USB radio opens on a worker after start() has returned (hackrf_usb.cpp); a failure comes back as the source's note
+    // and is logged here as a failed start (the UI picks it up from the log), and the receiver stops. Called on the UI thread.
+    void webSourceCheck() {
+        if (!src_) return;
+        const std::string n = src_->statusNote();
+        const std::string k = "the radio did not start: ";
+        if (n.compare(0, k.size(), k) != 0) return;
+        { std::lock_guard<std::mutex> lk(noteMu_); startErr_ = n.substr(k.size()); }
+        log("source start failed: " + n.substr(k.size()));
+        stop();
+    }
+#endif
     // The number of this receiver (RX 1, RX 2 ...): the radio it opens is claimed for it (device_claims.h), another receiver cannot open it too
     void setReceiverId(int id) { receiverId_ = id; }
     int receiverId() const { return receiverId_; }

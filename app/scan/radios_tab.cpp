@@ -8,6 +8,9 @@
 #include "../app.h"
 #include "../ui/kit/kit.h"
 #include "../ui/ui_common.h"
+#ifdef __EMSCRIPTEN__
+#include "../web/usb_web.h"
+#endif
 #include "imgui.h"
 
 namespace {
@@ -104,6 +107,9 @@ void radiosTab(App& a) {
     const float w = ImGui::CalcTextSize(find).x + ImGui::GetStyle().FramePadding.x * 2 + kit::px(16);
     ImGui::SameLine(ImGui::GetWindowContentRegionMax().x - w);
     if (kit::button(find)) refreshDevices(a);
+#ifdef __EMSCRIPTEN__
+    webusb::picker(a);   // browser build: "Add USB radio..." through WebUSB (app/web/usb_web.h)
+#endif
 
     ImGui::Separator();
     const std::vector<radiosvm::Card> cards = gBoard.cards();

@@ -31,7 +31,7 @@
 
 bool gWayland = false;
 
-#if defined(__linux__)
+#if defined(__linux__) && !defined(__EMSCRIPTEN__)
 // Linux: X11 (XWayland on a Wayland desktop) unless asked for Wayland.
 // Crash report from 0.2.2 (Ubuntu 26.04, GLFW 3.4 on Wayland, "after some time"): SIGSEGV reading 0x40 in wl_proxy_get_version(NULL), called
 // from GLFW's event loop (glfwPollEvents / glfwWaitEventsTimeout -> handleEvents -> the cursor timer -> setCursorImage). 0x40 is where
@@ -73,7 +73,7 @@ static bool glfwOnWayland() {
 #endif
 
 
-#if defined(__linux__)
+#if defined(__linux__) && !defined(__EMSCRIPTEN__)
 // #470: the renderer a window's context got (glGetString(GL_RENDERER)), read before the back end exists; "" when it cannot be read
 static std::string contextRenderer(GLFWwindow* w) {
     glfwMakeContextCurrent(w);
@@ -150,7 +150,7 @@ GLFWwindow* createMainWindow(int argc, char** argv) {
         gGlfwError = text ? text : "";
         fprintf(stderr, "GLFW error %d: %s\n", code, gGlfwError.c_str());
     });
-#if defined(__linux__)
+#if defined(__linux__) && !defined(__EMSCRIPTEN__)
     chooseGlfwPlatform(argc, argv);
     if (!glfwInit()) {   // X11 asked for and no X server after all: whatever GLFW finds
         glfwInitHint(kGlfwPlatform, kGlfwAnyPlatform);
@@ -173,19 +173,24 @@ GLFWwindow* createMainWindow(int argc, char** argv) {
         if (hidden) glfwWindowHint(GLFW_VISIBLE, GLFW_FALSE);
         int winW = 1500, winH = 900;
         if (const char* ws = getenv("ONAIR_WINSIZE")) sscanf(ws, "%dx%d", &winW, &winH);   // dev: the size of a --shot window, e.g. 1000x700
+#ifdef __EMSCRIPTEN__
+        glfwWindowHint(GLFW_SCALE_TO_MONITOR, GLFW_TRUE);   // the browser: a drawing buffer of CSS size x devicePixelRatio, and GLFW reports it
+#endif
         window = glfwCreateWindow(winW, winH, "OnAir", nullptr, nullptr);
         if (!window && gfx::levelCount() > 1) fprintf(stderr, "no %s context; trying the next lower version\n", gfx::levelName());
     }
     if (!window) {
         const std::string why = gGlfwError.empty() ? std::string("no reason given") : gGlfwError;
         fprintf(stderr, "OnAir: could not open a window or graphics context (%s)\n", why.c_str());
+#ifndef __EMSCRIPTEN__
         plat::showFatalError("OnAir", ("OnAir could not open its window: " + why + "\n\nThe graphics driver needs to offer at least OpenGL 3.0. "
             "On a Raspberry Pi or another board with a Mesa driver that offers only an old version, start OnAir with:\n"
             "MESA_GL_VERSION_OVERRIDE=3.3 MESA_GLSL_VERSION_OVERRIDE=330 onair\n"
             "(over SSH or without a display there is no window; set DISPLAY or use a local session).").c_str());
+#endif
         return nullptr;
     }
-#if defined(__linux__)
+#if defined(__linux__) && !defined(__EMSCRIPTEN__)
     {   // #470: llvmpipe from desktop OpenGL while a GPU is there: OpenGL ES through EGL
         const int keep = gfx::level();
         GLFWwindow* chosen = preferGpuContext(window, [&]() -> GLFWwindow* {
@@ -206,7 +211,7 @@ GLFWwindow* createMainWindow(int argc, char** argv) {
 #endif
     if (gfx::level() > 0) fprintf(stderr, "graphics: %s\n", gfx::levelName());
     if (const char* sz = std::getenv("ONAIR_WINDOW_SIZE")) { int w = 0, h = 0; if (sscanf(sz, "%dx%d", &w, &h) == 2 && w >= 200 && h >= 200) glfwSetWindowSize(window, w, h); }   // dev: window size for screenshots, e.g. 700x800
-#ifndef __APPLE__
+#if !defined(__APPLE__) && !defined(__EMSCRIPTEN__)   // (the browser: the canvas fills the page, no frame or work area)
     {   // the default size is in pixels: make the window as large (in points) as on a 96 dpi display, but never larger than the screen
         // (a 1366 x 768 laptop at 100 % is common: a 1500 x 900 window would hang off its bottom and right edges, hiding the status bar)
         float xs = 1, ys = 1;
