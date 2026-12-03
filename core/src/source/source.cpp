@@ -51,6 +51,7 @@ namespace dect2 {
 std::unique_ptr<IqSource> makeUsbHackrfSource(const std::string& serial);
 #ifdef __EMSCRIPTEN__
 std::unique_ptr<IqSource> webUsbWorkerSource(std::unique_ptr<IqSource> inner);   // hackrf_usb.cpp: USB work off the page's main thread
+std::unique_ptr<TxSink> webUsbWorkerTxSink(std::unique_ptr<TxSink> inner);
 #endif
 std::vector<DeviceInfo> listUsbHackrfDevices(std::string& err);
 uint32_t hackrfAutoFilterHz(double sampleRate, double channelMhz);
@@ -729,7 +730,11 @@ std::unique_ptr<TxSink> makeTxSink(const DeviceInfo& d) {
     if (!d.canTransmit) return nullptr;
     switch (d.kind) {
     case DeviceInfo::HackRF: return makeUsbHackrfTxSink(d.serial);
+#ifdef __EMSCRIPTEN__
+    case DeviceInfo::Native: return webUsbWorkerTxSink(makeNativeTxSink(d));
+#else
     case DeviceInfo::Native: return makeNativeTxSink(d);
+#endif
 #ifdef DECT2_HAVE_SOAPY
     case DeviceInfo::Soapy: return makeSoapyTxSink(d);
 #endif

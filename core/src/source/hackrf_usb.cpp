@@ -603,7 +603,7 @@ private:
 
 } // namespace
 
-std::unique_ptr<TxSink> makeUsbHackrfTxSink(const std::string& serial) { return std::make_unique<UsbHackrfTx>(serial); }
+
 
 #ifdef __EMSCRIPTEN__
 // Browser build: libusb's WebUSB back end answers only on a worker thread (each call is passed to the page's main thread and
@@ -684,6 +684,77 @@ std::unique_ptr<IqSource> webUsbWorkerSource(std::unique_ptr<IqSource> inner) {
 std::unique_ptr<IqSource> makeUsbHackrfSource(const std::string& serial) { return webUsbWorkerSource(std::make_unique<UsbHackrf>(serial)); }
 #else
 std::unique_ptr<IqSource> makeUsbHackrfSource(const std::string& serial) { return std::make_unique<UsbHackrf>(serial); }
+#endif
+
+#ifdef __EMSCRIPTEN__
+// Browser: the transmit side of the USB worker (see WebUsbSource). open() and close() come from the page's main thread, which may neither
+// call libusb nor wait for it: they are queued on the worker and return. The samples are written by the transmit thread itself (libusb works
+// on any worker): it waits until the radio is open, and a failed open is its error.
+namespace {
+class WebTxSink : public TxSink {
+public:
+    explicit WebTxSink(std::shared_ptr<TxSink> in) : in_(std::move(in)), st_(std::make_shared<St>()) {}
+    ~WebTxSink() override { close(); }
+    bool open(const TxTune& t, std::string& err) override {
+        (void)err;
+        rate_ = t.sampleRate;
+        { std::lock_guard<std::mutex> lk(st_->mu); st_->state = 0; st_->err.clear(); }
+        auto in = in_; auto st = st_;
+        UsbWorker::get().post([in, st, t] {
+            std::string e;
+            const bool ok = in->open(t, e);
+            { std::lock_guard<std::mutex> lk(st->mu); st->state = ok ? 1 : 2; st->err = e.empty() ? "the radio did not start transmitting" : e; }
+            st->cv.notify_all();
+        });
+        return true;   // the result reaches the first write
+    }
+    bool write(const cf32* x, size_t n, std::string& err) override {
+        if (!ready(err)) return false;
+        return in_->write(x, n, err);
+    }
+    bool retune(const TxTune& t, std::string& err) override {
+        if (emscripten_is_main_runtime_thread()) {   // from the page: queued (the answer is not waited for)
+            auto in = in_;
+            UsbWorker::get().post([in, t] { std::string e; in->retune(t, e); });
+            return true;
+        }
+        if (!ready(err)) return false;
+        return in_->retune(t, err);
+    }
+    void close() override {
+        if (!in_) return;
+        auto in = in_;
+        UsbWorker::get().post([in] { in->close(); });
+        std::lock_guard<std::mutex> lk(st_->mu);
+        st_->state = 3;
+    }
+    double sampleRate() const override { const double r = in_->sampleRate(); return r > 0 ? r : rate_; }
+    bool realtime() const override { return in_->realtime(); }
+    bool fullDuplex() const override { return in_->fullDuplex(); }
+    std::string name() const override { return in_->name(); }
+    bool takesIq() const override { return in_->takesIq(); }
+private:
+    struct St { std::mutex mu; std::condition_variable cv; int state = 0; std::string err; };   // 0 opening, 1 open, 2 failed, 3 closed
+    bool ready(std::string& err) {
+        if (emscripten_is_main_runtime_thread()) { err = "the page cannot wait for the radio"; return false; }
+        std::unique_lock<std::mutex> lk(st_->mu);
+        st_->cv.wait_for(lk, std::chrono::seconds(15), [this] { return st_->state != 0; });
+        if (st_->state == 1) return true;
+        err = st_->state == 0 ? "the radio did not answer within 15 s" : st_->state == 3 ? "the transmitter was closed" : st_->err;
+        return false;
+    }
+    std::shared_ptr<TxSink> in_;
+    std::shared_ptr<St> st_;
+    double rate_ = 0;
+};
+}  // namespace
+std::unique_ptr<TxSink> webUsbWorkerTxSink(std::unique_ptr<TxSink> inner) {
+    if (!inner) return nullptr;
+    return std::make_unique<WebTxSink>(std::shared_ptr<TxSink>(std::move(inner)));
+}
+std::unique_ptr<TxSink> makeUsbHackrfTxSink(const std::string& serial) { return webUsbWorkerTxSink(std::make_unique<UsbHackrfTx>(serial)); }
+#else
+std::unique_ptr<TxSink> makeUsbHackrfTxSink(const std::string& serial) { return std::make_unique<UsbHackrfTx>(serial); }
 #endif
 
 // Is a USB device of this vendor plugged in (a radio whose own driver is missing is still on the bus)?
