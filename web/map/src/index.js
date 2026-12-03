@@ -4,7 +4,7 @@
 import { validateBy, searchKey, BY_SEARCH_LIMIT } from "./by-name.js";
 import { sanitizeList, mergeStored, takeBudget, MSG_TTL_MS, MSG_TOTAL_MAX, MSG_PER_INGEST } from "./msgs.js";
 import { parseIngestBody } from "./lenient-json.js";
-import { TrailStore, SqlBackend } from "./trail-store.js";
+import { TrailStore, MemSnapBackend } from "./trail-store.js";
 import { parseTrailRequest } from "./trail.js";
 import { TrackBook, sanitize, positionTimeMs, TTL_MS } from "./track-book.js";
 import { JamBook, sanitizeJam, CELL_DEG, JAM_TTL_MS, MIN_AIRCRAFT_PUBLISHED } from "./jam.js";
@@ -166,7 +166,9 @@ export class MapHub {
     // (kind, t) index dropped: it cost an extra billed row for every track write; expiry is one scan per prune instead.
     sql.exec("DROP INDEX IF EXISTS idx_tracks_kind_t");
     // Position history per track (see trail.js for the limits). Inserts are buffered and written inside flush().
-    this.trails = new TrailStore(new SqlBackend(sql), { buffer: true });
+    // in memory, saved as one row per track every 10 minutes (MemSnapBackend: a row per point cost ~2.4 M billed rows a day)
+    this.trailDb = new MemSnapBackend(sql);
+    this.trails = new TrailStore(this.trailDb, { buffer: true });
     // The whole live picture is read once per start; from here on SQLite is write-behind storage, not the source.
     const now = Date.now();
     this.book.load(sql.exec(
@@ -276,6 +278,7 @@ export class MapHub {
         m.dirty = false;
       }
       this.trails.flush();
+      this.trailDb.snapshot(now);
       if (this.jamDirty && now - this.jamWroteAt >= 60_000) {   // one row, at most once a minute
         sql.exec("INSERT INTO meta (k, json, t) VALUES ('jam', ?, ?) ON CONFLICT(k) DO UPDATE SET json=excluded.json, t=excluded.t", JSON.stringify(this.jam.toJSON()), now);
         this.jamDirty = false; this.jamWroteAt = now;
