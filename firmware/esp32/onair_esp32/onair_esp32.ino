@@ -9,10 +9,13 @@
 #include <BLEDevice.h>
 #include <BLEAdvertising.h>
 #include <BLEScan.h>
+#include "board.h"
 #include "onair_core.h"
+#ifdef ONAIR_HAS_CC1101
+#include "cc1101.h"
+#endif
 
-// nRF24L01+ wiring (change to suit). Put 10 uF across the module's supply.
-static const int PIN_SCK = 18, PIN_MISO = 19, PIN_MOSI = 23, PIN_CSN = 5, PIN_CE = 4;
+// pins: board.h (nRF24L01+ wiring on a generic board; the T-Embed CC1101 board header when built with -DONAIR_BOARD_T_EMBED_CC1101)
 
 // ---- a small queue of received packets (radio + kRx* payload), filled by callbacks, emptied by pollRx
 struct QItem { uint8_t radio; uint8_t len; uint8_t d[200]; };
@@ -65,6 +68,25 @@ static void apply(bool tx) {
     cmd(FLUSH_RX, nullptr, nullptr, 0); cmd(FLUSH_TX, nullptr, nullptr, 0); wr(STATUS, 0x70);
 }
 } // namespace nrf
+
+#ifdef ONAIR_HAS_CC1101
+// ---- CC1101 (driver in cc1101.h): packet receive / transmit, and a raw mode that streams GDO0 pulse widths
+static cc1101::Radio cc;
+static bool ccOn = false;
+static constexpr size_t kRawMax = 128;
+static volatile uint16_t rawBuf[kRawMax];
+static volatile uint16_t rawN = 0;
+static volatile uint32_t rawLast = 0;
+static volatile bool rawFirstHigh = false;
+static void IRAM_ATTR rawEdge() {
+    const uint32_t now = micros();
+    const uint32_t d = now - rawLast;
+    rawLast = now;
+    if (rawN == 0) { rawFirstHigh = !digitalRead(PIN_CC_GDO0); }   // the level that just ended
+    else if (rawN < kRawMax) { rawBuf[rawN - 1] = d > 65535 ? 65535 : (uint16_t)d; }
+    if (rawN < kRawMax) rawN++;
+}
+#endif
 
 // ---- WiFi: promiscuous listener and active scan (observation only)
 static uint8_t wifiMode = 0, wifiChan = 0; static uint16_t wifiHop = 250; static uint32_t wifiLast = 0, wifiCh = 1; static bool wifiOn = false;
@@ -133,7 +155,7 @@ static AdvCb advCb;
 // ---- the hardware layer for the dispatcher
 class EspHal : public onair::Hal {
 public:
-    bool nrfOk = false;
+    bool nrfOk = false, ccOk = false;
     uint32_t millis() override { return ::millis(); }
     void serialWrite(const uint8_t* p, size_t n) override { Serial.write(p, n); }
     uint8_t chip() override {
@@ -154,6 +176,7 @@ public:
     uint8_t radios() override {
         uint8_t m = 0;
         if (nrfOk) m |= onair::wire::kBitNrf24;
+        if (ccOk) m |= onair::wire::kBitCc1101;
 #if !CONFIG_IDF_TARGET_ESP32S2 && !CONFIG_IDF_TARGET_ESP32H2
         m |= onair::wire::kBitWifi;
 #endif
@@ -162,7 +185,7 @@ public:
 #endif
         return m;   // 802.15.4 (C6, H2) is not wired up in this version
     }
-    const char* name() override { return "OnAir ESP32 radio"; }
+    const char* name() override { return ONAIR_BOARD_NAME; }
     uint8_t configure(uint8_t radio, const uint8_t* p, size_t n) override {
         using namespace onair::wire;
         if (radio == kRadioNrf24) {
@@ -170,6 +193,18 @@ public:
             nrf::gRetr = (p[10] << 4) | p[11]; nrf::gPlen = p[12]; nrf::gPower = p[13]; nrf::gPromisc = p[14];
             nrf::apply(false); nrf::rxOn = false; return kOk;
         }
+#ifdef ONAIR_HAS_CC1101
+        if (radio == kRadioCc1101) {
+            if (n < kCc1101ConfigLen - 1) return kBadParams;
+            cc1101::Cfg c;
+            c.freqKhz = p[0] | (p[1] << 8) | (p[2] << 16) | ((uint32_t)p[3] << 24); c.mod = p[4];
+            c.rate = p[5] | (p[6] << 8) | (p[7] << 16) | ((uint32_t)p[8] << 24); c.bwKhz = p[9] | (p[10] << 8);
+            c.devHz = p[11] | (p[12] << 8) | (p[13] << 16) | ((uint32_t)p[14] << 24); c.sync = p[15]; c.syncWord = p[16] | (p[17] << 8);
+            c.pkt = p[18]; c.len = p[19]; c.crc = p[20]; c.power = p[21];
+            cc.c = c; ccOn = false; detachInterrupt(PIN_CC_GDO0);
+            return cc.apply() ? kOk : kBadParams;
+        }
+#endif
         if (radio == kRadioWifi && n >= 4) { wifiMode = p[0]; wifiChan = p[1]; wifiHop = p[2] | (p[3] << 8); return kOk; }
         if (radio == kRadioBle && n >= 4) { bleAdv = p[0] == 1; bleActive = p[2] != 0; return kOk; }
         return kUnsupported;
@@ -177,6 +212,12 @@ public:
     uint8_t start(uint8_t radio) override {
         using namespace onair::wire;
         if (radio == kRadioNrf24) { nrf::apply(false); digitalWrite(PIN_CE, HIGH); nrf::rxOn = true; return kOk; }
+#ifdef ONAIR_HAS_CC1101
+        if (radio == kRadioCc1101) {
+            if (cc.c.pkt == 2) { rawN = 0; rawLast = micros(); attachInterrupt(PIN_CC_GDO0, rawEdge, CHANGE); }
+            cc.startRx(); ccOn = true; return kOk;
+        }
+#endif
         if (radio == kRadioWifi) {
             WiFi.mode(WIFI_STA); WiFi.disconnect();
             if (wifiMode == 0) { esp_wifi_set_promiscuous_rx_cb(&wifiRx); esp_wifi_set_promiscuous(true); wifiOn = true; }
@@ -192,6 +233,9 @@ public:
     }
     void stopAll() override {
         digitalWrite(PIN_CE, LOW); nrf::rxOn = false;
+#ifdef ONAIR_HAS_CC1101
+        if (ccOn || cc.ok) { detachInterrupt(PIN_CC_GDO0); cc.stop(); ccOn = false; }
+#endif
         if (wifiOn) { esp_wifi_set_promiscuous(false); WiFi.scanDelete(); wifiOn = false; }
         if (bleScan) bleScan->stop();
         if (bleAdv && BLEDevice::getInitialized()) BLEDevice::getAdvertising()->stop();
@@ -208,6 +252,15 @@ public:
             if (nrf::rxOn) { nrf::apply(false); digitalWrite(PIN_CE, HIGH); }
             return kOk;
         }
+#ifdef ONAIR_HAS_CC1101
+        if (radio == kRadioCc1101) {   // flags u8 | len u8 | data
+            if (n < 2 || n != 2u + p[1]) return kBadParams;
+            detachInterrupt(PIN_CC_GDO0);
+            res = cc.send(p + 2, p[1]);
+            if (ccOn) { if (cc.c.pkt == 2) { rawN = 0; rawLast = micros(); attachInterrupt(PIN_CC_GDO0, rawEdge, CHANGE); } cc.startRx(); }
+            return kOk;
+        }
+#endif
         if (radio == kRadioBle && n >= 9) {
             if (!BLEDevice::getInitialized()) BLEDevice::init("OnAir");
             BLEAdvertising* adv = BLEDevice::getAdvertising();
@@ -228,6 +281,29 @@ public:
             size_t k = 12; if (!nrf::gPromisc) { memcpy(o + k, nrf::gAddr, nrf::gWidth); k += nrf::gWidth; }
             memcpy(o + k, buf, w); len = k + w; radio = kRadioNrf24; return true;
         }
+#ifdef ONAIR_HAS_CC1101
+        if (ccOn) {
+            uint8_t* o = out;
+            if (cc.c.pkt == 2) {   // raw: u16 pulse widths in microseconds, flags bit 1 = raw, bit 2 = the first pulse was high
+                const uint32_t quiet = micros() - rawLast;
+                if (rawN >= kRawMax || (rawN > 1 && quiet > 30000)) {
+                    const uint16_t k = rawN > 1 ? rawN - 1 : 0;
+                    p32(o, ::millis()); o[4] = 2 | (rawFirstHigh ? 4 : 0); o[5] = 0; o[6] = 0; p32(o + 7, cc.c.freqKhz);
+                    o[11] = (uint8_t)(k * 2 > 240 ? 120 : k); size_t cnt = o[11];
+                    for (size_t i = 0; i < cnt; i++) { o[12 + i * 2] = rawBuf[i] & 0xFF; o[13 + i * 2] = rawBuf[i] >> 8; }
+                    o[11] = (uint8_t)cnt;
+                    rawN = 0; len = 12 + cnt * 2; radio = kRadioCc1101; return true;
+                }
+            } else {
+                uint8_t d[60]; int rssi = 0; uint8_t lqi = 0; bool crcOk = false;
+                const int dl = cc.readPacket(d, sizeof d, rssi, lqi, crcOk);
+                if (dl >= 0) {
+                    p32(o, ::millis()); o[4] = crcOk ? 1 : 0; o[5] = (uint8_t)(int8_t)rssi; o[6] = lqi; p32(o + 7, cc.c.freqKhz); o[11] = (uint8_t)dl;
+                    memcpy(o + 12, d, dl); len = 12 + dl; radio = kRadioCc1101; return true;
+                }
+            }
+        }
+#endif
         if (wifiOn && wifiMode == 0 && wifiChan == 0 && ::millis() - wifiLast >= wifiHop) { wifiLast = ::millis(); wifiCh = wifiCh % 13 + 1; esp_wifi_set_channel(wifiCh, WIFI_SECOND_CHAN_NONE); }
         else if (wifiOn && wifiMode == 0 && wifiChan && wifiLast == 0) { wifiLast = 1; esp_wifi_set_channel(wifiChan, WIFI_SECOND_CHAN_NONE); }
         if (wifiOn && wifiMode == 1) {
@@ -257,8 +333,15 @@ static onair::Core core(hal);
 void setup() {
     Serial.begin(115200);
     pinMode(PIN_CSN, OUTPUT); pinMode(PIN_CE, OUTPUT); digitalWrite(PIN_CSN, HIGH); digitalWrite(PIN_CE, LOW);
+#ifdef ONAIR_BOARD_PWR_EN
+    pinMode(ONAIR_BOARD_PWR_EN, OUTPUT); digitalWrite(ONAIR_BOARD_PWR_EN, HIGH); delay(50);   // radio modules on
+#endif
     SPI.begin(PIN_SCK, PIN_MISO, PIN_MOSI, PIN_CSN);
     hal.nrfOk = nrf::present();
+#ifdef ONAIR_HAS_CC1101
+    cc.pinCs = PIN_CC_CS; cc.pinGdo0 = PIN_CC_GDO0; cc.pinSw1 = PIN_CC_SW1; cc.pinSw0 = PIN_CC_SW0;
+    hal.ccOk = cc.begin();
+#endif
 }
 
 void loop() {

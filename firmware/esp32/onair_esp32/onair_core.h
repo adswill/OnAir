@@ -34,7 +34,7 @@ public:
         for (int i = 0; i < 8; i++) {   // a few per call so the serial input is not starved
             if (!h_.pollRx(radio, pl, n, sizeof pl)) break;
             uint8_t type = radio == wire::kRadioNrf24 ? wire::kRxNrf24 : radio == wire::kRadioBle ? wire::kRxBle
-                         : radio == wire::kRadioIeee802154 ? wire::kRxIeee802154 : wire::kRxWifi;
+                         : radio == wire::kRadioIeee802154 ? wire::kRxIeee802154 : radio == wire::kRadioCc1101 ? wire::kRxCc1101 : wire::kRxWifi;
             send(type, 0, pl, n);
             rx_++;
         }
@@ -77,13 +77,14 @@ private:
         case wire::kConfig: {
             if (n < 1) { ack(seq, type, wire::kBadParams); break; }
             const uint8_t radio = p[0];
-            if (radio < 1 || radio > 4 || !(h_.radios() & (1 << (radio - 1)))) { ack(seq, type, wire::kUnsupported); break; }
+            if (radio < 1 || radio > 5 || !(h_.radios() & (1 << (radio - 1)))) { ack(seq, type, wire::kUnsupported); break; }
             if (radio == wire::kRadioNrf24 && !nrfValid(p + 1, n - 1)) { ack(seq, type, wire::kBadParams); break; }
+            if (radio == wire::kRadioCc1101 && n != wire::kCc1101ConfigLen) { ack(seq, type, wire::kBadParams); break; }
             ack(seq, type, h_.configure(radio, p + 1, n - 1));
             break;
         }
         case wire::kStart: {
-            if (n < 1 || p[0] < 1 || p[0] > 4 || !(h_.radios() & (1 << (p[0] - 1)))) { ack(seq, type, wire::kUnsupported); break; }
+            if (n < 1 || p[0] < 1 || p[0] > 5 || !(h_.radios() & (1 << (p[0] - 1)))) { ack(seq, type, wire::kUnsupported); break; }
             ack(seq, type, h_.start(p[0]));
             break;
         }
@@ -94,8 +95,9 @@ private:
             const uint8_t radio = p[0];
             if (radio == wire::kRadioWifi) { ack(seq, type, wire::kUnsupported); break; }   // WiFi is observation only
             if (!txOn_) { ack(seq, type, wire::kTxDisabled); break; }
-            if (radio < 1 || radio > 4 || !(h_.radios() & (1 << (radio - 1)))) { ack(seq, type, wire::kUnsupported); break; }
+            if (radio < 1 || radio > 5 || !(h_.radios() & (1 << (radio - 1)))) { ack(seq, type, wire::kUnsupported); break; }
             if (radio == wire::kRadioNrf24 && (n < 3 || p[2] > 32 || n != 3u + p[2])) { ack(seq, type, wire::kBadParams); break; }
+            if (radio == wire::kRadioCc1101 && (n < 3 || p[2] < 1 || p[2] > 60 || n != 3u + p[2])) { ack(seq, type, wire::kBadParams); break; }
             uint8_t res = 2;
             const uint8_t st = h_.transmit(radio, p + 1, n - 1, res);
             ack(seq, type, st);
