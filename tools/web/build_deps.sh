@@ -89,6 +89,38 @@ else
   printf 'prefix=%s\nlibdir=${prefix}/lib\nincludedir=${prefix}/include\n\nName: librtlsdr\nDescription: rtl-sdr (WebUSB patched)\nVersion: 2.0.2\nRequires: libusb-1.0\nLibs: -L${libdir} -lrtlsdr\nCflags: -I${includedir} -Drtlsdr_STATIC\n' "$PREFIX" > "$PREFIX/lib/pkgconfig/librtlsdr.pc"
 fi
 
+# libairspy (Airspy R2 / Mini) and libairspyhf (Airspy HF+), BSD-3-Clause, static, compiled directly. The same WebUSB stop problem as
+# librtlsdr: their stop switched the radio off first and then cancelled the transfers still waiting for data, which WebUSB cannot do,
+# and closing freed them under the browser. Patched: the stop waits (up to 3 s) for every transfer to come back while the radio still
+# streams; a transfer that is not resubmitted counts as come back.
+build_airspy() {   # name repo src-subdir pkgname files...
+  local name=$1 repo=$2 sub=$3; shift 3
+  git clone -q "https://github.com/airspy/$repo.git" "$WORK/$name"
+  local src="$WORK/$name/$sub"
+  perl -pi -e 's/\r\n/\n/' "$src"/*.c "$src"/*.h
+  if [ "$name" = libairspy ]; then
+    perl -0pi -e '
+      s/(\tuint32_t transfer_count;\n)/$1\tvolatile int web_done;\n/;
+      s/(\tif \(!device->streaming \|\| device->stop_requested\)\n\t\{\n)(\t\treturn;)/$1\t\tdevice->web_done++;\n$2/;
+      s/(\t\tif \(libusb_submit_transfer\(usb_transfer\) != 0\)\n\t\t\{\n)(\t\t\tdevice->streaming = false;)/$1\t\t\tdevice->web_done++;\n$2/;
+      s/(\telse\n\t\{\n)(\t\tdevice->streaming = false;\n\t\}\n\}\n)/$1\t\tdevice->web_done++;\n$2/;
+      s/(device->streaming = true;)/$1 device->web_done = 0;/;
+      s/(device->stop_requested = true;\n)(\s*)(result1 = airspy_set_receiver_mode)/$1$2\{ struct timeval wt = { 0, 10000 }; int wi; for (wi = 0; wi < 300 && device->web_done < (int)device->transfer_count; wi++) libusb_handle_events_timeout_completed(device->usb_context, &wt, NULL); }\n$2$3/;
+    ' "$src/airspy.c"
+    [ "$(grep -c web_done "$src/airspy.c")" -ge 6 ] || { echo "libairspy WebUSB patch did not apply"; exit 1; }
+  else
+    perl -0pi -e 's/(device->stop_requested = true;\n)(\s*)(result1 = airspyhf_set_receiver_mode)/$1$2\{ struct timeval wt = { 0, 10000 }; int wi; for (wi = 0; wi < 300 && device->transfer_live > 0; wi++) libusb_handle_events_timeout_completed(device->usb_context, &wt, NULL); }\n$2$3/' "$src/airspyhf.c"
+    grep -q "transfer_live > 0; wi++" "$src/airspyhf.c" || { echo "libairspyhf WebUSB patch did not apply"; exit 1; }
+  fi
+  mkdir -p "$WORK/$name-obj" "$PREFIX/include/$name"
+  for f in "$@"; do emcc -O2 -pthread -I"$src" -I"$PREFIX/include/libusb-1.0" -c "$src/$f.c" -o "$WORK/$name-obj/$f.o" -w; done
+  emar rcs "$PREFIX/lib/$name.a" "$WORK/$name-obj"/*.o
+  cp "$src"/*.h "$PREFIX/include/$name/"
+  printf 'prefix=%s\nlibdir=${prefix}/lib\nincludedir=${prefix}/include\n\nName: %s\nDescription: %s (WebUSB patched)\nVersion: 1\nRequires: libusb-1.0\nLibs: -L${libdir} -l%s\nCflags: -I${includedir}/%s\n' "$PREFIX" "$name" "$name" "${name#lib}" "$name" > "$PREFIX/lib/pkgconfig/$name.pc"
+}
+if have libairspy; then echo "libairspy: cached"; else echo "libairspy: building"; build_airspy libairspy airspyone_host libairspy/src airspy iqconverter_float iqconverter_int16; fi
+if have libairspyhf; then echo "libairspyhf: cached"; else echo "libairspyhf: building"; build_airspy libairspyhf airspyhf libairspyhf/src airspyhf iqbalancer; fi
+
 if have libavcodec; then
   echo "FFmpeg $FFMPEG_VER: cached"
 else
