@@ -116,3 +116,7 @@ x40 variant 53 (`x40::Stl`, after `x40::Gsc` at variant 52), a block of its own:
 ### SCADA radio telemetry (feat41-scada)
 
 x40 variant 54 (`x40::Scada`, after `x40::Stl`), a number of its own like GSC: family 862, active standard 863, engine standard 864, poll slot 862 (`x40::kScadaFamily`; 857 - 867 is a free range). The Stl block now maps only its own active standard (786): with a variant after Stl, the old range test would have read 787 (Stl's engine standard) as Scada. `DECT2_X40_ACTIVE_CASES` gains 863; `kX40Ui` has 55 entries (`case 862: return &kX40Ui[54]`); `x40Tuning(54)` ends the registry list. Docs: docs/SCADA-4.1.md.
+
+### DARC (feat50-darc)
+
+x40 variant 55 (`x40::Darc`, after `x40::Scada`), a number of its own: family 865, active standard 866, engine standard 867, poll slot 865 (`x40::kDarcFamily`). `familyOfVariant` and `variantOfActive` handle it like Scada; `DECT2_X40_ACTIVE_CASES` has case 866; `kX40Ui[]` has 56 entries with `case 865: return &kX40Ui[55];` in `app/panels/modeui.cpp`.

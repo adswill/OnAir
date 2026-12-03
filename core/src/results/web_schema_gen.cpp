@@ -16749,6 +16749,7 @@ static bool put_850(const RxTelemetry& rx, std::string& s) { ev_dect2__CubeTelem
 static bool put_853(const RxTelemetry& rx, std::string& s) { ev_dect2__CubeTelemetry(s, rx.cube); return true; }
 static bool put_856(const RxTelemetry& rx, std::string& s) { ev_dect2__CubeTelemetry(s, rx.cube); return true; }
 static bool put_863(const RxTelemetry& rx, std::string& s) { ev_dect2__X40Telemetry(s, rx.x40); return true; }
+static bool put_866(const RxTelemetry& rx, std::string& s) { ev_dect2__X40Telemetry(s, rx.x40); return true; }
 static bool put_871(const RxTelemetry& rx, std::string& s) { ev_dect2__FbrTelemetry(s, rx.fbr); return true; }
 static bool put_881(const RxTelemetry& rx, std::string& s) { ev_dect2__Cp16Telemetry(s, rx.cp16); return true; }
 static bool put_882(const RxTelemetry& rx, std::string& s) { ev_dect2__X40Telemetry(s, rx.x40); return true; }
@@ -17105,6 +17106,7 @@ static const StdEntry kStd[] = {
     {853, "cube", "dect2::CubeTelemetry", kSchema_dect2__CubeTelemetry, put_853},
     {856, "cube", "dect2::CubeTelemetry", kSchema_dect2__CubeTelemetry, put_856},
     {863, "x40", "dect2::X40Telemetry", kSchema_dect2__X40Telemetry, put_863},
+    {866, "x40", "dect2::X40Telemetry", kSchema_dect2__X40Telemetry, put_866},
     {871, "fbr", "dect2::FbrTelemetry", kSchema_dect2__FbrTelemetry, put_871},
     {881, "cp16", "dect2::Cp16Telemetry", kSchema_dect2__Cp16Telemetry, put_881},
     {882, "x40", "dect2::X40Telemetry", kSchema_dect2__X40Telemetry, put_882},
@@ -17289,6 +17291,7 @@ static const WebModeRow kRows[] = {
     {888, "Qi wireless charging", 18, "Qi: packets from the phone to the charger", "", 890, 889, "x40"},
     {889, "FM modulation monitor", 1, "FM monitor: deviation, pilot, RDS, MPX power", "", 891, 890, "x40"},
     {785, "STL link (studio-to-transmitter)", 1, "STL link: composite or mono analogue studio-to-transmitter audio (simulated only)", "", 787, 786, "x40"},
+    {865, "DARC", 1, "FM 76 kHz data subcarrier", "", 867, 866, "x40"},
     {890, "AM modulation monitor", 1, "AM monitor: depth, peaks, hum, bandwidth", "", 892, 891, "x40"},
     {891, "Power-line noise locator", 32, "Power-line and impulse noise analyser: finds the impulses in a band and measures their rate and level, and tells a repetition at twice the mains frequency (100 / 120 Hz, an arcing insulator or a faulty lamp) from a half-wave one (50 / 60 Hz), a steady switching supply and random static. For hunting the source of interference with an antenna in hand. Simulated signals only", "", 893, 892, "x40"},
     {892, "Radar pulse analyser", 4, "Radar pulses: PRI, width, stagger, antenna turn", "", 894, 893, "x40"},

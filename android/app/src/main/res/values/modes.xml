@@ -531,6 +531,7 @@
         <item>PilotAware P3i</item>
         <item>MUSE</item>
         <item>MOBITEX</item>
+        <item>DARC</item>
     </string-array>
     <string-array name="mode_blurbs">
         <item>DVB-T2 / DVB-T, detected automatically</item>
@@ -1024,6 +1025,7 @@
         <item>PilotAware P3i: the traffic-awareness broadcast of PilotAware units in light aircraft and gliders on 869.525 MHz (2-FSK, 38.4 kbit/s). Each packet gives the ICAO address, position, altitude, speed and track; they are shown in a table and on the live map with distance and bearing from your receiver. Receive only. The aircraft type is shown as the raw code and no climb rate is sent.</item>
         <item>Japanese Hi-Vision analogue HDTV (1990s satellite)</item>
         <item>MOBITEX public packet data (8 kbit/s GMSK, 12.5 kHz), receive only: frames, base station, blocks with CRC; the network\'s sync word is learned from the signal</item>
+        <item>DARC (Data Radio Channel), the data subcarrier some FM broadcasters carry at 76 kHz: 16 kbit/s MSK in the FM multiplex, in blocks of 288 bits each with a 14-bit CRC and error correction of one or two bits. Finds the block start by itself, in either polarity, and shows the service blocks (header, continuity, type and number), the short, long and block message channels with their raw bytes, and counts of good, corrected and bad blocks. Receive only. Simulated signals only</item>
     </string-array>
     <string-array name="mode_subs">
         <item>T2 and T, automatic</item>
@@ -1517,6 +1519,7 @@
         <item>Light aircraft, 869.525 MHz</item>
         <item>MUSE, 16:9 picture</item>
         <item>Packet data, 8 kbit/s</item>
+        <item>FM data</item>
     </string-array>
     <string-array name="mode_keys">
         <item></item>
@@ -2010,5 +2013,6 @@
         <item>pilotaware p3i pilot aware light aircraft glider traffic awareness 869.525 869 ogn flarm adsl</item>
         <item>muse hi-vision hdtv bs japan analogue satellite</item>
         <item>mobitex mobile packet data base station public packet data gmsk 8000 8 kbit 12.5 khz 380 900 mhz frames blocks crc sync word</item>
+        <item>darc data radio channel fm 76 khz subcarrier msk 16 kbit/s multiplex japan broadcast vics traffic</item>
     </string-array>
 </resources>

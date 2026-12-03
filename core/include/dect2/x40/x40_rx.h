@@ -14,7 +14,7 @@
 #include <string>
 
 // every active standard of the receiver (882 - 897 and, for the third block, 753 - 760), for switch statements
-#define DECT2_X40_ACTIVE_CASES case 753: case 754: case 755: case 756: case 757: case 758: case 759: case 760: case 761: case 762: case 763: case 764: case 765: case 766: case 767: case 768: case 769: case 770: case 771: case 772: case 773: case 774: case 775: case 776: case 777: case 778: case 779: case 780: case 781: case 782: case 783: case 786: case 863: case 371: case 372: case 373: case 374: case 375: case 376: case 331: case 882: case 883: case 884: case 885: case 886: case 887: case 888: case 889: case 890: case 891: case 892: case 893: case 894: case 895: case 896: case 897:
+#define DECT2_X40_ACTIVE_CASES case 753: case 754: case 755: case 756: case 757: case 758: case 759: case 760: case 761: case 762: case 763: case 764: case 765: case 766: case 767: case 768: case 769: case 770: case 771: case 772: case 773: case 774: case 775: case 776: case 777: case 778: case 779: case 780: case 781: case 782: case 783: case 786: case 863: case 371: case 372: case 373: case 374: case 375: case 376: case 331: case 882: case 883: case 884: case 885: case 886: case 887: case 888: case 889: case 890: case 891: case 892: case 893: case 894: case 895: case 896: case 897: case 866:
 
 namespace dect2 {
 
@@ -31,12 +31,13 @@ enum Variant : int { RcPpm, Uvb76, Graves, Jove, Beacon, Em4100, UhfRfid, Qi, Fm
                Gsc,   // feat41-gsc: Golay paging, family 330, docs/GSC-4.1.md
                Stl,   // feat41-stl: STL link (analogue studio-to-transmitter links), family 785, docs/STL-4.1.md
                Scada, // feat41-scada: SCADA radio telemetry (Modbus RTU, DNP3), family 862, docs/SCADA-4.1.md
+               Darc,  // feat50-darc: DARC FM data subcarrier (76 kHz), family 865, docs/FAMILY-NUMBERS-4.0.md
                kNumVariants };
 // variants 0 - 14: family 881 + v, active standard 882 + v, engine standard 883 + v, poll slot 881 + v.
 // variants 15 and up (third block): family 752 + (v - 15), active standard family + 1, engine standard family + 2, poll slot = family. kNumFamilies = 900 and kPollSeqSlots = 901 stay.
 // the Rivet block (variants Xpa and up): family 370 + (v - Xpa), the same layout.
-constexpr int kFamilyBase = 880, kFirstBlock = 15, kThirdFamily = 752, kRivetFirst = Xpa, kRivetFamily = 370, kGscFamily = 330, kStlFirst = Stl, kStlFamily = 785, kScadaFamily = 862;   // Stl: its own number, family 785; Scada: its own number, family 862 (active 863, engine 864, poll slot 862) (783 / 784 are the active and engine standards of Dcr)
-constexpr int familyOfVariant(int v) { return v == Scada ? kScadaFamily : v == Gsc ? kGscFamily : v < kFirstBlock ? kFamilyBase + 1 + v : v < kRivetFirst ? kThirdFamily + (v - kFirstBlock) : v < (int)Gsc ? kRivetFamily + (v - kRivetFirst) : kStlFamily + (v - kStlFirst); }
+constexpr int kFamilyBase = 880, kFirstBlock = 15, kThirdFamily = 752, kRivetFirst = Xpa, kRivetFamily = 370, kGscFamily = 330, kStlFirst = Stl, kStlFamily = 785, kScadaFamily = 862, kDarcFamily = 865;   // Stl: its own number, family 785; Scada: its own number, family 862 (active 863, engine 864, poll slot 862) (783 / 784 are the active and engine standards of Dcr)
+constexpr int familyOfVariant(int v) { return v == Darc ? kDarcFamily : v == Scada ? kScadaFamily : v == Gsc ? kGscFamily : v < kFirstBlock ? kFamilyBase + 1 + v : v < kRivetFirst ? kThirdFamily + (v - kFirstBlock) : v < (int)Gsc ? kRivetFamily + (v - kRivetFirst) : kStlFamily + (v - kStlFirst); }
 constexpr int activeOfVariant(int v) { return familyOfVariant(v) + 1; }
 constexpr int variantOfActive(int active) {
     return active >= kFamilyBase + 2 && active <= kFamilyBase + 1 + kFirstBlock ? active - kFamilyBase - 2
@@ -44,6 +45,7 @@ constexpr int variantOfActive(int active) {
          : active >= kRivetFamily + 1 && active <= kRivetFamily + (int)Gw + 1 - kRivetFirst ? kRivetFirst + active - kRivetFamily - 1
          : active == kGscFamily + 1 ? (int)Gsc
          : active == kScadaFamily + 1 ? (int)Scada
+         : active == kDarcFamily + 1 ? (int)Darc
          : active == kStlFamily + 1 ? (int)Stl : -1;
 }
 const char* variantName(int v);

@@ -2,7 +2,7 @@
 
 Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/mode_table.cpp` by `tools/gen_modes_list.py`; don't edit by hand. The quick gate fails when this file is out of date.
 
-**407 modes.**
+**408 modes.**
 
 ## TV (20)
 
@@ -27,7 +27,7 @@ Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/m
 - **MUSE** - MUSE Hi-Vision: the 1125-line 16:9 analogue HDTV of the Japanese BS satellites, FM, about 27 MHz wide; picture only, the sound is not decoded
 - **CMMB** - CMMB, the Chinese mobile multimedia broadcasting channel (GY/T 220.1-2006): beacon, OFDM, RS and LDPC, transport stream out
 
-## Broadcast Radio (10)
+## Broadcast Radio (11)
 
 - **DAB / DAB+** - DAB and DAB+ digital radio
 - **FM** - FM broadcast radio with stereo and RDS
@@ -38,6 +38,7 @@ Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/m
 - **CDR** - CDR: China's digital radio in the FM band
 - **FM modulation monitor** - FM monitor: deviation, pilot, RDS, MPX power
 - **STL link (studio-to-transmitter)** - STL link: composite or mono analogue studio-to-transmitter audio
+- **DARC** - FM 76 kHz data subcarrier
 - **AM modulation monitor** - AM monitor: depth, peaks, hum, bandwidth
 
 ## Aircraft Datalinks (12)
