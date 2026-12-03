@@ -437,7 +437,8 @@ public:
         return true;
     }
 
-    double sampleRate() const override { return rate_; }
+    // the sound card's live rate: a mode change makes the audio source interpolate to another rate (#736), a copy taken at start would hide it from the engine
+    double sampleRate() const override { return iq_ ? iq_->sampleRate() : rate_; }
     bool realtimeHardware() const override { return true; }
 
 private:
