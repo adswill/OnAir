@@ -35,7 +35,7 @@ export function ttlFor(kind) {
   return TTL_MS[kind] || 20 * 60e3;
 }
 
-export const PERSIST_GAP_MS = 30_000;        // a moving track is written back at most this often
+export const PERSIST_GAP_MS = 120_000;       // a moving track is written back at most this often (memory is the live copy; rows written are billed)
 export const PERSIST_IDLE_GAP_MS = 300_000;  // a track that has not moved since its last write: only a heartbeat
 export const REMOVED_LOG_MS = 10 * 60e3;     // how long removals stay available to ?since= deltas
 
