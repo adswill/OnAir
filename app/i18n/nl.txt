@@ -3939,7 +3939,6 @@ Terminal, Instrument, Mono, Dev A (graphite) or Dev B (terminal green).	Terminal
 Simple layout	Eenvoudige lay-out
 Fewer menus: Listen, Decode, Record, Settings and Help, larger buttons, everything else under More. Off by default; nothing else changes.	Minder menu's: Luisteren, Decoderen, Opnemen, Instellingen en Help, grotere knoppen, al het andere onder Meer. Standaard uit; verder verandert er niets.
 Speak the interface (screen reader)	Interface voorlezen (schermlezer)
-OnAir says the item you reach with the Tab and arrow keys, the mode and the frequency out loud through the system voice (Windows speech, VoiceOver voice on macOS, speech-dispatcher on Linux). Works together with the keyboard: Tab, the arrow keys, Space and Enter. Off by default.	OnAir leest het item dat je bereikt met de Tab- en pijltjestoetsen, de modus en de frequentie hardop voor via de systeemstem (Windows-spraak, VoiceOver-stem op macOS, speech-dispatcher op Linux). Werkt samen met het toetsenbord: Tab, de pijltjestoetsen, Spatie en Enter. Standaard uit.
 Reduce motion	Beweging verminderen
 Indicators that pulse (the transmit lamp, the direction finder, the guided tour) stay steady instead.	Knipperende indicatoren (het zendlampje, de richtingzoeker, de rondleiding) blijven in plaats daarvan stil.
 Light or high contrast	Licht of hoog contrast

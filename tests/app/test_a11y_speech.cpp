@@ -41,6 +41,15 @@ int main() {
     CHECK(!r.allow(11.5, "b", 0.5), "same text within 2 s");
     CHECK(r.allow(13.0, "b", 0.5), "same text after 2 s");
     CHECK(!r.allow(20.0, "", 0.5), "empty text never");
+    CHECK(a11y::spokenFrequency(522.0) == "522.0000 MHz", "frequency in MHz");
+    CHECK(a11y::spokenFrequency(0.711) == "711.000 kHz", "frequency below 1 MHz in kHz");
+    {
+        a11y::MessageQueue q;
+        CHECK(q.last.empty(), "no last message at first");
+        q.offer("DMR: hello"); q.offer("");
+        std::string o; q.due(100.0, o);
+        CHECK(q.last == "DMR: hello" && q.pending.empty(), "last survives being spoken");
+    }
     if (failures) { std::printf("%d failure(s)\n", failures); return 1; }
     std::printf("a11y speech: ok\n");
     return 0;

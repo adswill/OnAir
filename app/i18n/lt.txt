@@ -3961,7 +3961,6 @@ Terminal, Instrument, Mono, Dev A (graphite) or Dev B (terminal green).	Terminal
 Simple layout	Paprastas išdėstymas
 Fewer menus: Listen, Decode, Record, Settings and Help, larger buttons, everything else under More. Off by default; nothing else changes.	Mažiau meniu: Klausymas, Dekodavimas, Įrašymas, Nustatymai ir Žinynas, didesni mygtukai, viskas kita – po Daugiau. Pagal numatymą išjungta; nieko kito nekeičia.
 Speak the interface (screen reader)	Kalbėti sąsają (ekrano skaitytuvas)
-OnAir says the item you reach with the Tab and arrow keys, the mode and the frequency out loud through the system voice (Windows speech, VoiceOver voice on macOS, speech-dispatcher on Linux). Works together with the keyboard: Tab, the arrow keys, Space and Enter. Off by default.	OnAir garsiai ištars elementą, į kurį pasiekiate Tab ir rodyklių klavišais, režimą bei dažnį per sistemos balsą (Windows kalba, macOS VoiceOver balsas, Linux speech-dispatcher). Veikia kartu su klaviatūra: Tab, rodyklių klavišai, tarpas ir Enter. Pagal numatymą išjungta.
 Reduce motion	Sumažinti judesį
 Indicators that pulse (the transmit lamp, the direction finder, the guided tour) stay steady instead.	Pulsuojantys indikatoriai (perdavimo lemputė, krypties radijo pelengatorius, vadovaujama ekskursija) lieka nejudantys.
 Light or high contrast	Šviesi arba didelio kontrasto
