@@ -173,6 +173,12 @@ static void testMeasure() {
     RxTelemetry t; t.standard = 0; t.dataValid = true; t.dataSnrDb = 21; t.plpValid = true; t.plpMerDb = 23; t.plpPreBer = 1e-4; t.blocksOk = 90; t.blocksBad = 10;
     const Quality q = qualityFrom(t);
     CHECK(q.locked && q.snrValid && q.merValid && q.berValid && std::fabs(q.fecOk - 0.9) < 1e-9, "quality from telemetry");
+    // ATSC 3.0: frames decode (state 2) before the chosen service's signalling has come (dataValid false): locked, with the pilots' SNR
+    RxTelemetry a3; a3.standard = 4; a3.state = 2; a3.dataValid = false; a3.dataSnrDb = 17.2f; a3.blocksOk = 30; a3.blocksBad = 10;
+    const Quality q3 = qualityFrom(a3);
+    CHECK(q3.locked && q3.snrValid && std::fabs(q3.snrDb - 17.2) < 1e-3 && std::fabs(q3.fecOk - 0.75) < 1e-9, "ATSC 3.0 locked on its frames, not on the service");
+    a3.state = 1; a3.dataSnrDb = 0;   // bootstraps seen, no frame decoded
+    CHECK(!qualityFrom(a3).locked && !qualityFrom(a3).snrValid, "ATSC 3.0 with no frame decoded is not locked");
 }
 
 static void testTargets() {

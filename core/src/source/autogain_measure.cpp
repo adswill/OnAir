@@ -183,6 +183,13 @@ Quality qualityFrom(const RxTelemetry& rx) {
     case 2: q.locked = rx.atsc.fieldSync; if (q.locked && std::isfinite(rx.atsc.snrDb)) { q.snrValid = true; q.snrDb = rx.atsc.snrDb; } break;
     case 3: q.locked = rx.dab.sync; if (q.locked && std::isfinite(rx.dab.snrDb)) { q.snrValid = true; q.snrDb = rx.dab.snrDb; } break;
     case 6: q.locked = rx.fm.carrier && rx.fm.state >= 1; if (q.locked && std::isfinite(rx.fm.snrDb)) { q.snrValid = true; q.snrDb = rx.fm.snrDb; } break;
+    case 4:   // ATSC 3.0: locked once frames decode (state 2), not only once the chosen service's signalling has come (dataValid). The pilots give
+              // the SNR from the first frame on; waiting for the service left the first gain search, which matters most, to the signal level (it
+              // went 20 dB too high and overloaded), and a multiplex whose service PLP does not decode never gave the loop a decoder figure at all.
+        q.locked = rx.state == 2;
+        if (q.locked && rx.dataSnrDb > 0 && std::isfinite(rx.dataSnrDb)) { q.snrValid = true; q.snrDb = rx.dataSnrDb; }
+        if (rx.blocksOk + rx.blocksBad > 0) q.fecOk = (double)rx.blocksOk / (double)(rx.blocksOk + rx.blocksBad);
+        break;
     default:
         q.locked = rx.dataValid;
         if (q.locked && std::isfinite(rx.dataSnrDb)) { q.snrValid = true; q.snrDb = rx.dataSnrDb; }

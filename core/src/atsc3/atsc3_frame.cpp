@@ -281,11 +281,13 @@ FrameResult decodeFrame(const cf32* x, size_t n, const Bootstrap& bs, const Deco
         // 4.0 (docs/SENSITIVITY-4.0-X3.md): the channel state of each cell goes to the soft bits (DECT2_ATSC3_NOCSI=1: one noise for every cell, as 3.9)
         const char* noCsiEnv = getenv("DECT2_ATSC3_NOCSI");
         const bool csi = !(noCsiEnv && *noCsiEnv && *noCsiEnv != '0');
-        if (!demodulateSubframe(s, x + pos, n - pos, active, &nv, csi ? &wv : nullptr)) {
+        float snrNoise = 0;
+        if (!demodulateSubframe(s, x + pos, n - pos, active, &nv, csi ? &wv : nullptr, &snrNoise)) {
             DIAG_DEBUG_EVERY(612319, 5.0, "Subframe %d of an ATSC 3.0 frame could not be demodulated, so the rest of the frame is not decoded.", si);
             return r;
         }
         pos += symLen * s.numSymbols;
+        if (si == 0) r.noiseVar = snrNoise;
         // the data cells of the first subframe start in the last Preamble symbol
         std::vector<cf32> all;
         std::vector<float> noise, weight;

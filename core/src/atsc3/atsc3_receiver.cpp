@@ -232,6 +232,7 @@ bool Atsc3Receiver::commitFrame(const FrameResult& fr, const Bootstrap& bs) {
         fi.spDx = spDx(fr.subframe.spPattern); fi.spDy = spDy(fr.subframe.spPattern);
         fi.symbols = fr.subframe.numSymbols; fi.preambleSymbols = fr.preamble.numSymbols;
         fi.bootstrapMinor = bs.minorVersion; fi.bandwidthMhz = bs.systemBandwidth == 0 ? 6 : bs.systemBandwidth == 1 ? 7 : 8; fi.preambleStructure = bs.preambleStructure;
+        if (fr.noiseVar > 0) { fi.snrValid = true; fi.snrDb = -10.0 * std::log10((double)fr.noiseVar); }
         for (size_t i = 0; i < fr.plps.size(); i++) {
             const PlpResult& pr = fr.plps[i];
             BicmConfig bc = plpBicm(pr.cfg);

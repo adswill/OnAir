@@ -45,6 +45,8 @@ struct FrameInfo {
     bool valid = false;
     int fftSize = 0, guard = 0, spDx = 0, spDy = 0, symbols = 0, preambleSymbols = 0;
     int bootstrapMinor = 0, bandwidthMhz = 0, preambleStructure = 0;
+    bool snrValid = false;   // snrDb is a measurement
+    double snrDb = 0;        // signal to noise of the data cells, from the pilots of the frame's first subframe (in-band interference counts as noise)
     struct Plp { int id = 0, bitsPerCell = 0, rate15 = 0, nInner = 0, blocks = 0, blocksOk = 0; bool leftOut = false; };   // leftOut: not decoded (plpDecodeMask())
     std::vector<Plp> plps;
 };
