@@ -207,11 +207,15 @@ private:
         if (att != att_ && api.set_attenuator_n(dev_, att) == 0) att_ = att;
         const bool presel = radioOption(s, "presel", "on") != "off";
         const double tuneHz = std::max(ppmCorrectedHz(s.centerHz, radioPpm(s)), 0.0);
+        if (!live) tuned_ = false;
+        // the same frequency again (an Auto gain or gain-steps pass reconfigures often): leave the radio alone, its relays click on a retune (#746)
+        if (tuned_ && tuneHz == tuneHz_ && presel == presel_) return true;
         if (const int r = api.set_ddc_center_freq(dev_, tuneHz, presel ? 1 : 0); r != 0) {
             DIAG_ERROR(918463, "The Perseus library refused a centre frequency of %.0f Hz with code %d, so the tune fails.", s.centerHz, r);
             err = "Perseus: the library refused " + rateText(s.centerHz) + " (" + libError() + ")";
             return false;
         }
+        tuned_ = true; tuneHz_ = tuneHz; presel_ = presel;
         return true;
     }
     static int DECT2_CALL callback(void* buf, int bytes, void* user) {
@@ -229,6 +233,8 @@ private:
     PerseusApi::descr_t* dev_ = nullptr;
     std::mutex api_;                     // the control calls of this radio (retune, open, close, start, stop)
     std::vector<double> rates_ = std::vector<double>(std::begin(kDefaultRates), std::end(kDefaultRates));
+    bool tuned_ = false, presel_ = true;   // the last centre frequency sent to the radio
+    double tuneHz_ = 0;
     int att_ = -1, preamp_ = -1, dither_ = -1;   // what the radio is set to (-1: not yet)
     std::atomic<bool> stopping_{true};   // a stop is under way (or no stream): the samples callback returns at once
     bool started_ = false;

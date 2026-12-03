@@ -57,5 +57,11 @@ int main() {
         Vdl2GroundStation z; z.airports = "ZZZZ"; z.hasPos = true; z.lat = 48.9; z.lon = -30.0;   // airport not in the table
         CHECK(!vdl2StationCheckList(z, db) && z.lon == -30.0, "unknown airport unchanged");
     }
+    {   // a bad position decode (a plane 1500 km away in a minute) is not plausible; a normal cruise step is
+        CHECK(vdl2PosPlausible(48.0, 2.0, 100.0, 48.05, 2.05, 160.0), "cruise step ok");
+        CHECK(!vdl2PosPlausible(48.0, 2.0, 100.0, 48.0, 22.0, 160.0), "one wrong digit rejected");
+        CHECK(!vdl2PosPlausible(48.0, 2.0, 100.0, 48.0, 190.0, 160.0), "impossible longitude rejected");
+        CHECK(vdl2PosPlausible(48.0, 2.0, 100.0, 48.0, 2.0, 100.0), "same moment, same place");
+    }
     return testSummary("vdl2_gsstable");
 }

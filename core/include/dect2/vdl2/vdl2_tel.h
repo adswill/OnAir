@@ -82,6 +82,15 @@ inline double vdl2DistNm(double lat1, double lon1, double lat2, double lon2) {
     return 2.0 * std::asin(std::min(1.0, std::sqrt(h))) * 3440.065;
 }
 
+// A new air position is plausible when getting there from the last one needs no more than kVdl2MaxPosKt (a bad decode puts a plane
+// hundreds of km away). Short gaps count as at least 5 s, so two reports of the same moment cannot divide by zero.
+constexpr double kVdl2MaxPosKt = 1500.0;
+inline bool vdl2PosPlausible(double prevLat, double prevLon, double prevTime, double lat, double lon, double time) {
+    if (std::fabs(lat) > 90.0 || std::fabs(lon) > 180.0) return false;
+    const double dt = std::max(5.0, std::fabs(time - prevTime));
+    return vdl2DistNm(prevLat, prevLon, lat, lon) / (dt / 3600.0) <= kVdl2MaxPosKt;
+}
+
 constexpr double kVdl2PredictMaxSec = 45.0 * 60.0;   // do not extrapolate more than 45 min past the last fix
 
 struct Vdl2Aircraft {
@@ -100,6 +109,7 @@ struct Vdl2Aircraft {
     int altFt = 0;
     std::string posKind;
     double posTime = 0;
+    int posRejects = 0;          // bad-looking positions in a row (after two, the new one is taken: the old one was the wrong one)
     bool hasTrack = false;       // from ADS-C earth ref, the report, or the last two positions
     double trackDeg = 0;
     bool hasKin = false;         // ADS-C earth reference ground speed (and vsFpm)
