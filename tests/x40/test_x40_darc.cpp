@@ -77,10 +77,11 @@ int main() {
             if (n < 50) for (auto& f : t.facts) printf("    %s: %s\n", f.first.c_str(), f.second.c_str());
         }
     }
-    {
-        Gen g; g.fs = 250000; g.errs = 2;
+    for (int e = 1; e <= 2; e++) {
+        Gen g; g.fs = 250000; g.errs = e;
         auto t = run(x40::Darc, make(g, 21), g.fs);
-        CHECK((int)t.rows.size() >= 50, "two bit errors per block: %d of %d blocks", (int)t.rows.size(), g.blocks);
+        CHECK((int)t.rows.size() >= 50, "%d bit errors per block: %d of %d blocks", e, (int)t.rows.size(), g.blocks);
+        if ((int)t.rows.size() < 50) for (auto& f : t.facts) printf("    %s: %s\n", f.first.c_str(), f.second.c_str());
     }
     {
         Gen g; g.fs = 250000; g.noData = true; g.blocks = 60;
