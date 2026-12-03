@@ -20,6 +20,7 @@
 #include "dect2/common/time_fmt.h"
 #include "dect2/engine/device_claims.h"
 #include "dect2/mesh/mesh_rx.h"
+#include "dect2/mesh/meshcore_channels.h"
 #include "dect2/mesh/meshcore_node.h"
 #include "dect2/mesh/meshcore_tx.h"
 #include "dect2/tx/tx.h"
@@ -72,6 +73,8 @@ struct Dev {
     char input[kMaxText + 1] = "";
     char name[33] = "";
     char chName[40] = "", chKey[96] = "", importHex[200] = "";
+    char dirFilter[40] = "";
+    int dirCountry = 0;                 // 0: all countries, else the index + 1 in the directory's country list
     std::string chMsg, idMsg;
     bool showKey = false, focusInput = false;
     size_t shown = 0;
@@ -495,6 +498,40 @@ void sideList(App& a) {
         else { D.chMsg.clear(); D.sel = "c:" + c.name; D.chName[0] = D.chKey[0] = 0; D.dirty = true; }
     }
     if (!D.chMsg.empty()) { ImGui::PushTextWrapPos(0); ImGui::TextColored(pal::warnAmber(), "%s", D.chMsg.c_str()); ImGui::PopTextWrapPos(); }
+    if (ImGui::TreeNode(tr("Known public channels"))) {
+        static const std::vector<std::string> countries = dect2::meshCoreKnownCountries();
+        const std::string cur = D.dirCountry > 0 && D.dirCountry <= (int)countries.size() ? countries[D.dirCountry - 1] : std::string(tr("All countries"));
+        ImGui::SetNextItemWidth(-1);
+        if (ImGui::BeginCombo("##mcdirc", cur.c_str())) {
+            if (ImGui::Selectable(tr("All countries"), D.dirCountry == 0)) D.dirCountry = 0;
+            for (size_t i = 0; i < countries.size(); i++)
+                if (ImGui::Selectable(countries[i].c_str(), D.dirCountry == (int)i + 1)) D.dirCountry = (int)i + 1;
+            ImGui::EndCombo();
+        }
+        ImGui::SetNextItemWidth(-1);
+        ImGui::InputTextWithHint("##mcdirf", tr("search the directory"), D.dirFilter, sizeof D.dirFilter);
+        const auto list = dect2::meshCoreKnownChannels(D.dirCountry > 0 && D.dirCountry <= (int)countries.size() ? countries[D.dirCountry - 1] : std::string(), D.dirFilter);
+        ImGui::TextDisabled("%zu %s", list.size(), tr("channels (from the community catalog marcelverdult/meshcore-channels)"));
+        ImGui::BeginChild("##mcdirl", ImVec2(0, 180 * gUi), true);
+        ImGuiListClipper clip;
+        clip.Begin((int)list.size());
+        while (clip.Step()) for (int i = clip.DisplayStart; i < clip.DisplayEnd; i++) {
+            const dect2::MeshCoreKnownChannel& e = *list[(size_t)i];
+            ImGui::PushID(i);
+            if (ImGui::SmallButton(tr("Add"))) {
+                Channel c;
+                std::string why;
+                if (!makeChannel(e.name, "", c, &why)) D.chMsg = why;
+                else if (!D.node.addChannel(c)) D.chMsg = tr("a channel with that name is already there");
+                else { D.chMsg.clear(); D.sel = "c:" + c.name; D.dirty = true; }
+            }
+            ImGui::SameLine(0, 6 * gUi);
+            ImGui::Text("%s  %s  %s", e.country, e.name, e.description);
+            ImGui::PopID();
+        }
+        ImGui::EndChild();
+        ImGui::TreePop();
+    }
     ImGui::Spacing();
     ImGui::TextColored(pal::heading(), "%s (%zu)", tr("Contacts"), D.node.contacts().size());
     ImGui::SameLine();
