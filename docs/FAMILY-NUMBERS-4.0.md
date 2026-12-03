@@ -116,3 +116,7 @@ x40 variant 53 (`x40::Stl`, after `x40::Gsc` at variant 52), a block of its own:
 ### SCADA radio telemetry (feat41-scada)
 
 x40 variant 54 (`x40::Scada`, after `x40::Stl`), a number of its own like GSC: family 862, active standard 863, engine standard 864, poll slot 862 (`x40::kScadaFamily`; 857 - 867 is a free range). The Stl block now maps only its own active standard (786): with a variant after Stl, the old range test would have read 787 (Stl's engine standard) as Scada. `DECT2_X40_ACTIVE_CASES` gains 863; `kX40Ui` has 55 entries (`case 862: return &kX40Ui[54]`); `x40Tuning(54)` ends the registry list. Docs: docs/SCADA-4.1.md.
+
+### RTK radio (RTCM3) (feat50-dgps)
+
+x40 variant `x40::Rtk` (after `x40::Scada`; 55 in this branch, 56 once the DARC variant lands before it), a number of its own: family 868, active standard 869, engine standard 870, poll slot 868 (`x40::kRtkFamily`; 868 - 870 follow DARC's 865 - 867). `DECT2_X40_ACTIVE_CASES` gains 869; `kX40Ui` has 56 entries (`case 868: return &kX40Ui[55]`); `x40Tuning(55)` ends the registry list. Merge note: all indices follow the enum order, so after DARC is merged the `kX40Ui` index, `makeUi<>()` and `x40Tuning(n)` for Rtk move up by one; the family numbers stay. Decoder: core/src/x40/x40_rtk.cpp, framing and CRC-24Q in core/include/dect2/x40/rtk_proto.h.

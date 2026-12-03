@@ -2,7 +2,7 @@
 
 Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/mode_table.cpp` by `tools/gen_modes_list.py`; don't edit by hand. The quick gate fails when this file is out of date.
 
-**407 modes.**
+**408 modes.**
 
 ## TV (20)
 
@@ -96,13 +96,14 @@ Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/m
 - **Marine VHF** - Marine VHF: channel picker, scan, 16 watch, whole-span activity list, recording; regional plans (ITU, Europe, Baltic, USA, Canada)
 - **ATIS (inland waterways)** - ATIS: identity of the ship that just stopped talking (country, call sign, name), message list, stations heard, narrow FM audio of the channel
 
-## Navigation (5)
+## Navigation (6)
 
 - **GNSS** - GNSS: satellite tracking and position fix
 - **DGPS beacon** - DGPS beacons: the differential correction stations that broadcast GPS corrections
 - **GNSS interference detector** - GNSS interference: class, level, sweep
 - **NavIC** - NavIC navigation message, L5
 - **SBAS** - SBAS: the correction messages of the geostationary augmentation satellites
+- **RTK radio (RTCM3)** - RTK radio links: RTCM 3 corrections, base position and message counts (receive only)
 
 ## Mobile & Data Satellites (15)
 

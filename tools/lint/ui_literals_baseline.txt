@@ -201,7 +201,7 @@
 1 app/tetra/tetra_ui.cpp
 2 app/ui/draw_ui.cpp
 5 app/ui/meter_ui.cpp
-813 app/ui/mode_table.cpp
+815 app/ui/mode_table.cpp
 12 app/ui/synth_group_ui.cpp
 1 app/uplink/uplink_ui.cpp
 26 app/vdl2/vdl2_ui.cpp
