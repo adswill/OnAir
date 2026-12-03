@@ -127,6 +127,32 @@ int main() {
         }
         prof::stageProfEnable(false);
     }
+    // Type A near its threshold: decodeBatch (the 8-bit first pass) has to decode where the float decoder does. With the soft bits rounded to
+    // whole numbers it decoded none of 16 blocks of 64800 rate 3/15 QPSK until -2.5 dB, where the float decoder takes all 16 at -4 dB.
+    {
+        BicmConfig c; c.nInner = 64800; c.rate15 = 3; c.bitsPerCell = 2; c.outer = 0;
+        Bicm bicm(c);
+        const float sigma = (float)std::sqrt(std::pow(10.0, 3.75 / 10.0) / 2.0);   // -3.75 dB
+        std::vector<std::vector<uint8_t>> sent;
+        std::vector<std::vector<cf32>> cells;
+        for (int k = 0; k < 16; k++) {
+            std::vector<uint8_t> in(bicm.kPayload());
+            for (auto& v : in) v = rng() & 1;
+            auto x = bicm.encode(in);
+            for (auto& v : x) v += cf32{g(rng), g(rng)} * sigma;
+            cells.push_back(x);
+            sent.push_back(in);
+        }
+        std::vector<const cf32*> ptr;
+        for (auto& x : cells) ptr.push_back(x.data());
+        std::vector<std::vector<uint8_t>> pl;
+        std::vector<char> good;
+        bicm.decodeBatch(ptr, 2 * sigma * sigma, pl, good);
+        int okN = 0, wrong = 0;
+        for (size_t b = 0; b < good.size(); b++) { okN += good[b] != 0; wrong += good[b] && pl[b] != sent[b]; }
+        printf("  decodeBatch, Type A 64800 3/15 QPSK at -3.75 dB: %d/16 decoded\n", okN);
+        CHECK(okN >= 15 && wrong == 0, "decodeBatch decodes Type A near the float decoder's threshold");
+    }
     printf(fails ? "atsc3 bicm: FAILED\n" : "atsc3 bicm: ok\n");
     return fails ? 1 : 0;
 }
