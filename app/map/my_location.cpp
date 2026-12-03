@@ -76,12 +76,13 @@ void infoLine(double lat, double lon) {
 
 void overlay(ImDrawList* dl, ImVec2 origin, ImVec2 size, bool hovered) {
     if (!markerOn()) return;
+    const float stripH = 8 * gUi + ImGui::GetFrameHeight() + 6 * gUi;   // the maps keep their buttons in a strip at the top (zoom, tiles, full screen): the notes go below it
     const ImVec2 end(origin.x + size.x, origin.y + size.y);
     const ImU32 text = IM_COL32((adsbmap::overlayText() >> 16) & 255, (adsbmap::overlayText() >> 8) & 255, adsbmap::overlayText() & 255, 230);
     if (!receiverLocationSet()) {
         const char* msg = tr("My location not set - click to set it");
         const ImVec2 ts = ImGui::CalcTextSize(msg);
-        const ImVec2 a(origin.x + 8 * gUi, origin.y + 6 * gUi), b(a.x + ts.x + 8 * gUi, a.y + ts.y + 4 * gUi);
+        const ImVec2 a(origin.x + 8 * gUi, origin.y + stripH), b(a.x + ts.x + 8 * gUi, a.y + ts.y + 4 * gUi);
         const unsigned pc = adsbmap::panelColour();
         dl->AddRectFilled(a, b, IM_COL32((pc >> 16) & 255, (pc >> 8) & 255, pc & 255, 200), 3.f);
         dl->AddText(ImVec2(a.x + 4 * gUi, a.y + 2 * gUi), text, msg);
@@ -123,7 +124,7 @@ void overlay(ImDrawList* dl, ImVec2 origin, ImVec2 size, bool hovered) {
             if (!s.empty()) {
                 const std::string t = std::string(tr("Pointer:")) + " " + s;
                 const ImVec2 ts = ImGui::CalcTextSize(t.c_str());
-                const ImVec2 a(end.x - ts.x - 14 * gUi, origin.y + 6 * gUi), b(end.x - 6 * gUi, a.y + ts.y + 4 * gUi);
+                const ImVec2 a(end.x - ts.x - 14 * gUi, origin.y + stripH), b(end.x - 6 * gUi, a.y + ts.y + 4 * gUi);
                 const unsigned pc = adsbmap::panelColour();
                 dl->AddRectFilled(a, b, IM_COL32((pc >> 16) & 255, (pc >> 8) & 255, pc & 255, 200), 3.f);
                 dl->AddText(ImVec2(a.x + 4 * gUi, a.y + 2 * gUi), text, t.c_str());
