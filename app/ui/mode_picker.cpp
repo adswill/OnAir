@@ -189,13 +189,17 @@ void modePicker(App& a) {
 
     // ---- items: one per mode-table row, same order ----
     static std::vector<Item> items;
-    static std::vector<std::string> baseText;
+    static std::vector<std::string> baseText, baseHead, baseDesc;
     static int baseN = 0;
     if (baseN != kNumModes) {
         baseText.assign((size_t)kNumModes, std::string());
+        baseHead.assign((size_t)kNumModes, std::string());
+        baseDesc.assign((size_t)kNumModes, std::string());
         for (int i = 0; i < kNumModes; i++) {
             const ModeDef& m = kModes[i];
             auto z = [](const char* t) { return std::string(t ? t : ""); };
+            baseHead[i] = lower(z(m.name) + " " + z(m.sub) + " " + (m.sub ? z(tr(m.sub)) : std::string()) + " " + z(m.keys) + " " + squash(z(m.name) + z(m.sub)));
+            baseDesc[i] = lower(z(m.blurb) + " " + z(kGroupNames[m.group]));
             baseText[i] = lower(z(m.name) + " " + z(m.sub) + " " + (m.sub ? z(tr(m.sub)) : std::string()) + " " + z(m.blurb) + " " + z(m.keys) + " " + z(kGroupNames[m.group]) + " " + squash(z(m.name) + z(m.sub)));   // "adsb" finds "ADS-B"
         }
         baseN = kNumModes;
@@ -208,7 +212,7 @@ void modePicker(App& a) {
     for (int i = 0; i < kNumModes; i++) {
         const ModeDef& m = kModes[i];
         Item& it = items[i];
-        it.name = m.name; it.groupIdx = m.group; it.tags = m.tags; it.text = baseText[i];
+        it.name = m.name; it.groupIdx = m.group; it.tags = m.tags; it.text = baseText[i]; it.head = baseHead[i]; it.desc = baseDesc[i];
         it.active = modeSelected(a, m); it.hidden = modeHiddenNow(a, m) || (onlyMyRegion && !myCountry.empty() && m.name && dect2::ease::modeNotUsedIn(m.name, myCountry)); it.fav = favs.count(m.name) > 0; it.fits = modeFit(a, m).ok;
     }
     const std::vector<std::string> recent = recentOf(a);
@@ -323,7 +327,8 @@ void modePicker(App& a) {
     std::vector<int> vis = filter(items, q);
     const std::string homeCountry = plat::prefs().getS("locCountry", "");   // modes used only elsewhere sort last in their group, never hidden
     auto elsewhere = [&](int x) { return kModes[x].name && dect2::ease::modeNotUsedIn(kModes[x].name, homeCountry); };
-    if (q.tab != TabRecent) std::stable_sort(vis.begin(), vis.end(), [&](int x, int y) { if (items[x].groupIdx != items[y].groupIdx) return items[x].groupIdx < items[y].groupIdx; return (int)elsewhere(x) < (int)elsewhere(y); });
+    const bool ranked = !q.text.empty() && q.tab != TabRecent;   // a search lists the best matches first, in one section
+    if (q.tab != TabRecent && !ranked) std::stable_sort(vis.begin(), vis.end(), [&](int x, int y) { if (items[x].groupIdx != items[y].groupIdx) return items[x].groupIdx < items[y].groupIdx; return (int)elsewhere(x) < (int)elsewhere(y); });
     std::vector<Sec> secs;
     std::vector<float> conf((size_t)kNumModes, 0.f);
     std::vector<char> detected((size_t)kNumModes, 0);
@@ -334,6 +339,10 @@ void modePicker(App& a) {
     }
     if (q.tab == TabRecent) {
         Sec r{tr("Recent"), IM_COL32(150, 162, 178, 255), {}};
+        for (int i : vis) if (!detected[i]) r.idx.push_back(i);
+        if (!r.idx.empty()) secs.push_back(r);
+    } else if (ranked) {
+        Sec r{tr("Best matches"), IM_COL32(150, 162, 178, 255), {}};
         for (int i : vis) if (!detected[i]) r.idx.push_back(i);
         if (!r.idx.empty()) secs.push_back(r);
     } else {
