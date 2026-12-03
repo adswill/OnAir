@@ -40,6 +40,10 @@ std::unique_ptr<TxSink> makeSpectranTx(const DeviceInfo& d);
 // ---- rsa (Tektronix RSA306 / RSA500A / RSA600A through the RSA API, source_rsa.cpp)
 void listRsa(std::vector<DeviceInfo>& out);
 std::unique_ptr<IqSource> makeRsa(const DeviceInfo& d);
+// ---- signalhound (Signal Hound BB60 / SP145 / SM200 through the BB, SP and SM APIs, source_signalhound.cpp)
+void listSignalHound(std::vector<DeviceInfo>& out);
+std::unique_ptr<IqSource> makeSignalHound(const DeviceInfo& d);
+std::unique_ptr<TxSink> makeSignalHoundTx(const DeviceInfo& d);
 #ifdef DECT2_HAVE_RFNM
 // ---- rfnm
 void listRfnm(std::vector<DeviceInfo>& out);
@@ -67,6 +71,7 @@ std::vector<DeviceInfo> listNativeDevices(std::string& err) {
         native::listIcom(out);       // ---- icom
         native::listSpectran(out);   // ---- spectran
         native::listRsa(out);        // ---- rsa
+        native::listSignalHound(out);   // ---- signalhound
         native::listMirics(out);     // ---- mirics
 #ifdef DECT2_HAVE_RFNM
         native::listRfnm(out);       // ---- rfnm
@@ -108,6 +113,7 @@ std::unique_ptr<TxSink> makeNativeTxSink(const DeviceInfo& d) {
     if (d.board == "pluto") return native::makePlutoTx(d);
     if (d.board == "usrp") return native::makeUsrpTx(d);
     if (d.board == "spectran") return native::makeSpectranTx(d);   // ---- spectran
+    if (d.board == "signalhound") return native::makeSignalHoundTx(d);   // ---- signalhound (the VSG60A / VSG200 generators)
     return nullptr;
 }
 
@@ -139,6 +145,7 @@ std::unique_ptr<IqSource> makeNativeSource(const DeviceInfo& d) {
     if (d.board == "icr8600") return native::makeIcom(d);        // ---- icom
     if (d.board == "spectran") return native::makeSpectran(d);   // ---- spectran
     if (d.board == "rsa") return native::makeRsa(d);             // ---- rsa
+    if (d.board == "signalhound") return native::makeSignalHound(d);   // ---- signalhound
     if (d.board == "mirics") return native::makeMirics(d);       // ---- mirics
 #ifdef DECT2_HAVE_RFNM
     if (d.board == "rfnm") return native::makeRfnm(d);           // ---- rfnm

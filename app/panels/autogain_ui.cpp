@@ -79,7 +79,7 @@ const char* kModeTips[] = {
     "the ADC clips or intermodulation appears. The safest first setting for an unknown antenna."};
 
 std::string calKey(const DeviceInfo& d) { return d.serial.empty() ? d.name : d.serial; }
-bool radioOk(const App& a) { return a.devIdx >= 0 && a.devIdx < (int)a.devices.size() && a.devices[(size_t)a.devIdx].isRadio() && !a.devices[(size_t)a.devIdx].gainIsDigital(); }
+bool radioOk(const App& a) { return a.devIdx >= 0 && a.devIdx < (int)a.devices.size() && a.devices[(size_t)a.devIdx].isRadio() && !a.devices[(size_t)a.devIdx].noAutoGain(); }
 void loadSettings() {
     AgShared& s = shared();
     if (s.loaded) return;
@@ -475,7 +475,7 @@ void gear() {
 
 const char* adcOverloadAdvice(const App& a, const char* byHand) {
     const bool dev = a.devIdx >= 0 && a.devIdx < (int)a.devices.size();
-    if (dev && a.devices[(size_t)a.devIdx].gainIsDigital()) return N_("reduce the gain");
+    if (dev && a.devices[(size_t)a.devIdx].noAutoGain()) return N_("reduce the gain");
     return a.agcOn ? N_("AGC is lowering the gain") : byHand;
 }
 

@@ -256,6 +256,7 @@ void refreshDevices(App& a) {
     for (auto& h : limeLibraryHints()) a.usbHints.push_back(h);
     for (auto& h : spectranApiHints()) a.usbHints.push_back(h);
     for (auto& h : rsaApiHints()) a.usbHints.push_back(h);
+    for (auto& h : signalHoundApiHints()) a.usbHints.push_back(h);
     if (hadRadio) {
         int idx = -1;
         for (int i = 2; i < (int)a.devices.size(); i++) if (a.devices[i].name == keep) { idx = i; break; }

@@ -7611,6 +7611,17 @@ Close SignalVu-PC if it is open.	Chiudi SignalVu-PC se è aperto.
 Download the RSA API for Linux from tek.com (Support > Software, search for "RSA API") and install it as its notes explain, with its udev rule.	Scarica la RSA API per Linux da tek.com (Support > Software, cerca "RSA API") e installala come spiegano le sue note, con la sua regola udev.
 Open the RSA API download	Apri il download della RSA API
 Tektronix RSA notes	Note Tektronix RSA
+Signal Hound BB60, SP145 or SM200: a USB real-time spectrum analyser, with 27 to 40 MHz of live bandwidth.	Signal Hound BB60, SP145 o SM200: un analizzatore di spettro in tempo reale su USB, con 27-40 MHz di banda in diretta.
+Signal Hound BB60, SP145 or SM200: a real-time spectrum analyser on USB 3 (a VSG60A: a signal generator, to transmit). Needs Signal Hound's API library.	Signal Hound BB60, SP145 o SM200: un analizzatore di spettro in tempo reale su USB 3 (un VSG60A: un generatore di segnali, per trasmettere). Richiede la libreria API di Signal Hound.
+Install the Signal Hound API	Installa la API di Signal Hound
+OnAir drives the Signal Hound BB60, SP145 and SM200 through Signal Hound's API libraries, which come with Spike and with Signal Hound's SDK. OnAir cannot include them.	OnAir pilota i Signal Hound BB60, SP145 e SM200 tramite le librerie API di Signal Hound, che arrivano con Spike e con l'SDK di Signal Hound. OnAir non può includerle.
+Signal Hound offers its APIs for Windows and Linux. On a Mac, use the analyser from a Windows or Linux computer.	Signal Hound offre le sue API per Windows e Linux. Su un Mac, usa l'analizzatore da un computer Windows o Linux.
+Install Spike from signalhound.com: it brings the USB driver and the API libraries, which OnAir finds in Spike's folder.	Installa Spike da signalhound.com: porta il driver USB e le librerie API, che OnAir trova nella cartella di Spike.
+Close Spike if it is open.	Chiudi Spike se è aperto.
+Download Signal Hound's SDK from signalhound.com and install the library of your device (libbb_api, libsp_api or libsm_api) to /usr/local/lib as its notes explain, with its udev rule.	Scarica l'SDK di Signal Hound da signalhound.com e installa la libreria del tuo apparecchio (libbb_api, libsp_api o libsm_api) in /usr/local/lib come spiegano le sue note, con la sua regola udev.
+Open the Spike download	Apri il download di Spike
+Open the Signal Hound SDK download	Apri il download dell'SDK di Signal Hound
+Signal Hound notes	Note Signal Hound
 Set up the RX888 MkII on Windows	Configura la RX888 MkII su Windows
 OnAir talks to the RX888 MkII over USB with libusb. On Windows the radio needs the WinUSB driver from Zadig for both USB IDs: 04B4:00F3 (boot loader) and 04B4:00F1 (running, "RX888mk2"). Use a USB 3 port; official packages include SDDC_FX3.img in the codecs folder.	OnAir comunica con la RX888 MkII via USB con libusb. Su Windows la radio richiede il driver WinUSB di Zadig per entrambi gli ID USB: 04B4:00F3 (boot loader) e 04B4:00F1 (in esecuzione, "RX888mk2"). Usa una porta USB 3; i pacchetti ufficiali includono SDDC_FX3.img nella cartella codecs.
 On macOS and Linux this Windows driver step does not apply; use udev rules on Linux if the radio is not listed.	Su macOS e Linux questo passaggio del driver Windows non serve; su Linux usa le regole udev se la radio non compare nell'elenco.

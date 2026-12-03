@@ -243,6 +243,9 @@ std::vector<RadioProfile> buildProfiles() {
                         "Chosen in the radio settings (V6: None / Amp / Preamp / Both; V6 ECO: Off / Amp 1 / Amp 2), not by Auto gain. The reference level and the amplifier together set the real gain.")},
                  "The V6 has no plain gain: the RTSA API takes a reference level plus the RF amplifier setting. OnAir rescales the samples so that the reference level is full scale.");
     for (auto& st : v.back().stages) if (st.kind == StageKind::Amp) st.userOnly = true;
+    overallRadio("signalhound", "Signal Hound BB60 / SP145 / SM200", 14, 0, 60, 1, 0.35, false,
+                 "The reference level (dBm): 0 dB = +20 dBm, each dB more is 1 dB lower. The device follows in steps of 5 dB (its attenuator and amplifier, chosen by Signal Hound's API); the rest is exact scaling of the calibrated samples.",
+                 {}, "Samples calibrated in mW by the API; OnAir rescales them so that the reference level is full scale. The API's \"ADC overflow\" counts as clipping.");
     overallRadio("bladerf", "bladeRF 2.0 micro", 12, -15, 60, 1, 0.3, true, "AD9361 gain -15..60 dB (bladeRF 1: LNA + VGA1 + VGA2 as one).",
                  {stage("blna", "LNA", StageKind::Lna, {0, 3, 6}, 3, 4, -10, true, "bladeRF 1 LNA 0 / 3 / 6 dB.")}, "12-bit ADC.");
     overallRadio("fobos", "RigExpert Fobos SDR", 14, 0, 95, 1, 0.3, false, "LNA (0 / 16 / 33 dB) + VGA (0-62 dB, 2 dB steps) as one gain; the driver fills the LNA first.",
@@ -356,6 +359,14 @@ static RadioProfile radioProfileForBase(const DeviceInfo& d) {
     if (b == "lime" || has(d.name, "lime")) return withRange(pick("lime"));
     if (b == "usrp" || has(d.name, "usrp")) return withRange(pick("usrp"));
     if (b == "spectran") return withRange(pick("spectran"));
+    if (b == "signalhound") {
+        // The steps are exact (the driver scales samples that the API calibrated in mW), which the table says by its measured values:
+        // a dB is a dB, and the step is not learnt from the strongest line of the spectrum (a broadcast station moves with its
+        // modulation). The automatic gain itself is off for these devices (DeviceInfo::noAutoGain); the profile is for the gain panel.
+        RadioProfile r = withRange(pick("signalhound"));
+        if (!r.stages.empty()) r.stages[0].actualDb = r.stages[0].steps;
+        return r;
+    }
     if (b == "bladerf" || has(d.name, "bladerf")) return withRange(pick("bladerf"));
     if (b == "fobos") return withRange(pick("fobos"));
     if (b == "rx888") return withRange(pick("rx888"));

@@ -47,6 +47,7 @@ int main() {
     CHECK(fixit::lookup("Could not start the radio: LIBUSB_ERROR_NOT_SUPPORTED") == fixit::byId("radio_driver"), "wrong driver");
     CHECK(fixit::lookup("Could not start the radio: Aaronia RTSA-Suite PRO is not installed: the SPECTRAN V6 needs ...") == fixit::byId("spectran_missing"), "spectran");
     CHECK(fixit::lookup("Could not start the radio: Tektronix RSA API is not installed: the RSA306 / RSA500A / RSA600A need ...") == fixit::byId("rsa_missing"), "tektronix rsa");
+    CHECK(fixit::lookup("Could not start the radio: Signal Hound API is not installed: the BB60, SP145 and SM200 need ...") == fixit::byId("signalhound_missing"), "signal hound");
     CHECK(fixit::lookup("everything is fine") == nullptr, "no match");
     if (!failures) std::printf("fixit: %d entries OK\n", n);
     return failures ? 1 : 0;
