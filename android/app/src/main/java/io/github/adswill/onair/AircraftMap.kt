@@ -272,11 +272,17 @@ private fun SlippyMap(list: List<Ac>, trails: Map<String, List<Pair<Double, Doub
         val w = worldPx()
         return Offset((size.width / 2.0 + (mercX(lon) - cx) * w).toFloat(), (size.height / 2.0 + (mercY(lat) - cy) * w).toFloat())
     }
-    LaunchedEffect(size, list.isEmpty()) { if (size.width > 0 && !inited && (list.isNotEmpty() || home != null)) { recentre(); inited = true } }
+    // the first fit may happen with only the home dot (no marker has arrived yet): fit once more when the first markers come, unless the user already moved the map (#777)
+    var fitted by remember { mutableStateOf(false) }
+    var touched by remember { mutableStateOf(false) }
+    LaunchedEffect(size, list.isEmpty()) {
+        if (size.width > 0 && (list.isNotEmpty() || home != null) && (!inited || (!fitted && !touched && list.isNotEmpty()))) { recentre(); inited = true; fitted = list.isNotEmpty() }
+    }
     Box(modifier.background(p.plate).border(1.dp, p.border)) {
         Canvas(Modifier.fillMaxSize()
             .pointerInput(Unit) {
                 detectTransformGestures { cen, d, zf, _ ->
+                    touched = true
                     val oldW = worldPx()
                     val nz = (z + log2(zf.toDouble()).toFloat()).coerceIn(3f, 12f)
                     val nw = worldPx(nz)

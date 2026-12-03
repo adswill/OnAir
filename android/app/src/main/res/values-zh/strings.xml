@@ -46,6 +46,8 @@
     <string name="choose_file">选择 IQ 文件</string>
     <string name="no_file">未选择文件</string>
     <string name="file_format">格式</string>
+    <string name="dtmb_width">信道带宽（DTMB）</string>
+    <string name="dtmb_width_auto">自动</string>
     <string name="file_rate">采样率（Msps）</string>
     <string name="file_open_failed">无法打开该文件。</string>
     <string name="file_hint">原始录音：.cu8、.cs8、.cf32 等。格式根据文件名推测；请设置录音时使用的采样率。</string>

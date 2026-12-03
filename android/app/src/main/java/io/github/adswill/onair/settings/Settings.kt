@@ -37,6 +37,8 @@ data class Settings(
     val spyPort: Int = 5555,
     val fileFormat: FileFormat = FileFormat.CU8,
     val fileRateHz: Double = 2.4e6,
+    /** DTMB channel width: 0 automatic, 6 or 8 MHz. */
+    val dtmbBwMhz: Int = 0,
     /** Index into Modes.all; -1 = never chosen (the app picks FM broadcast). */
     val modeIndex: Int = -1,
     val gainDb: Double = 30.0,
@@ -113,6 +115,7 @@ class SettingsStore(ctx: Context) {
         val spyPort = intPreferencesKey("spyPort")
         val fileFormat = intPreferencesKey("fileFormat")
         val fileRate = floatPreferencesKey("fileRate")
+        val dtmbBw = intPreferencesKey("dtmbBwMhz")
         val mode = intPreferencesKey("mode")
         val gain = floatPreferencesKey("gain")
         val agc = booleanPreferencesKey("agc")
@@ -174,6 +177,7 @@ class SettingsStore(ctx: Context) {
             spyPort = p[K.spyPort] ?: d.spyPort,
             fileFormat = FileFormat.of(p[K.fileFormat] ?: d.fileFormat.code),
             fileRateHz = p[K.fileRate]?.toDouble() ?: d.fileRateHz,
+            dtmbBwMhz = p[K.dtmbBw] ?: d.dtmbBwMhz,
             modeIndex = p[K.mode] ?: d.modeIndex,
             gainDb = p[K.gain]?.toDouble() ?: d.gainDb,
             agc = p[K.agc] ?: d.agc,
@@ -231,6 +235,7 @@ class SettingsStore(ctx: Context) {
         put(K.spyPort, s.spyPort, old.spyPort)
         put(K.fileFormat, s.fileFormat.code, old.fileFormat.code)
         put(K.fileRate, s.fileRateHz.toFloat(), old.fileRateHz.toFloat())
+        put(K.dtmbBw, s.dtmbBwMhz, old.dtmbBwMhz)
         put(K.mode, s.modeIndex, old.modeIndex)
         put(K.gain, s.gainDb.toFloat(), old.gainDb.toFloat())
         put(K.agc, s.agc, old.agc)

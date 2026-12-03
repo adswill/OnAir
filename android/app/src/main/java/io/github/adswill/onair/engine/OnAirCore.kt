@@ -58,6 +58,8 @@ class OnAirCore internal constructor() {
     fun setVolume(v: Float, mute: Boolean) = OnAirNative.nativeSetVolume(v, mute)
     fun general(demod: Demod, widthHz: Double, squelch: Boolean, squelchAuto: Boolean, squelchDb: Float) =
         OnAirNative.nativeGeneral(demod.ordinal, widthHz, squelch, squelchAuto, squelchDb)
+    /** DTMB channel width for the next start: 0 automatic, 6 or 8 MHz (#785). */
+    fun dtmbWidth(mhz: Int) = OnAirNative.nativeSetDtmbWidth(mhz)
     fun fmDeemphasis(us: Double) = OnAirNative.nativeFmDeemphasis(us)
 
     /** Starts an IQ recording into [dir]; Result with the file path, or the reason. Only on explicit user action. */

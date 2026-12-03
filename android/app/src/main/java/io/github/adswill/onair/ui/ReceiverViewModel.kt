@@ -180,6 +180,8 @@ class ReceiverViewModel(app: Application) : AndroidViewModel(app) {
     fun setEndpoint(kind: SourceKind, host: String, port: Int) = repo.setEndpoint(kind, host, port)
     fun refreshCaps() = repo.refreshCaps()
     fun openFile(uri: Uri) = repo.openFile(uri)
+    /** DTMB channel width (0 automatic, 6, 8 MHz); takes effect at the next start. */
+    fun setDtmbWidth(mhz: Int) = repo.updateSettings { it.copy(dtmbBwMhz = mhz) }
     fun setFileFormat(code: Int) = repo.updateSettings { it.copy(fileFormat = io.github.adswill.onair.model.FileFormat.of(code)) }
     fun setFileRate(hz: Double) = repo.updateSettings { it.copy(fileRateHz = hz) }
     fun setRate(hz: Double) = repo.setRate(hz)
