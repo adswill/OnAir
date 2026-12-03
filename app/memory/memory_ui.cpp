@@ -161,6 +161,7 @@ void row(App& a, MemoryBank& b, size_t idx, bool allowDrag, int& dragFrom, int& 
     ImGui::TableNextColumn(); ImGui::PushFont(a.mono, 0); ImGui::TextUnformatted(memui::freqReadout(m.freqHz).c_str()); ImGui::PopFont();
     ImGui::TableNextColumn();
     { const int mi = memoryModeIndex(m.mode); ImGui::TextUnformatted(m.mode.empty() ? "-" : mi >= 0 ? kModes[mi].name : m.mode.c_str()); }
+    ImGui::TableNextColumn(); ImGui::TextDisabled("%s", m.group.empty() ? "-" : m.group.c_str());
     ImGui::TableNextColumn(); ImGui::TextUnformatted(bwText(m.bandwidthHz).c_str());
     ImGui::TableNextColumn(); ImGui::TextDisabled("%s%s", m.tags.c_str(), m.scan ? (m.tags.empty() ? "scan" : "  scan") : "");
     ImGui::TableNextColumn(); ImGui::TextDisabled("%s", lastUsedText(m.lastUsed).c_str());
@@ -182,18 +183,20 @@ void table(App& a, MemoryBank& b, float h) {
     }
     const bool allowDrag = sort == MemorySort::Manual && !*u.query && !u.starsOnly && order.empty();   // a reorder only makes sense on the whole list in its own order
     const ImGuiTableFlags tf = ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersInnerH | ImGuiTableFlags_ScrollY | ImGuiTableFlags_Resizable | ImGuiTableFlags_Sortable | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_Hideable | ImGuiTableFlags_SortTristate;   // tristate: no heading is sorted until one is clicked
-    if (ImGui::BeginTable("##memtable", 7, tf, ImVec2(0, h))) {
+    if (ImGui::BeginTable("##memtable", 8, tf, ImVec2(0, h))) {
         ImGui::TableSetupScrollFreeze(0, 1);
         ImGui::TableSetupColumn("*", ImGuiTableColumnFlags_NoSort | ImGuiTableColumnFlags_NoResize | ImGuiTableColumnFlags_NoHide, 24 * gUi);
         ImGui::TableSetupColumn(tr("Name"), ImGuiTableColumnFlags_WidthStretch, 3.f);
         ImGui::TableSetupColumn(tr("Frequency"), ImGuiTableColumnFlags_WidthFixed, 112 * gUi);
         ImGui::TableSetupColumn(tr("Mode"), ImGuiTableColumnFlags_WidthFixed, 120 * gUi);
+        ImGui::TableSetupColumn(tr("Group"), ImGuiTableColumnFlags_WidthFixed, 100 * gUi);   // only in the plain list: the group folders already say it (#759)
         ImGui::TableSetupColumn(tr("Bandwidth"), ImGuiTableColumnFlags_WidthFixed | ImGuiTableColumnFlags_DefaultHide, 76 * gUi);
         ImGui::TableSetupColumn(tr("Tags"), ImGuiTableColumnFlags_WidthStretch | ImGuiTableColumnFlags_NoSort, 1.5f);
         ImGui::TableSetupColumn(tr("Last used"), ImGuiTableColumnFlags_WidthFixed, 110 * gUi);
+        ImGui::TableSetColumnEnabled(4, order.empty());   // grouped with folders in use: the folder is the group
         ImGui::TableHeadersRow();
         if (ImGuiTableSortSpecs* sp = ImGui::TableGetSortSpecs(); sp && sp->SpecsDirty) {   // a click on a heading
-            static const int colSort[7] = {0, 1, 2, 5, 0, 0, 3};   // Name, Frequency, Mode, Last used
+            static const int colSort[8] = {0, 1, 2, 5, 4, 0, 0, 3};   // Name, Frequency, Mode, Group, Last used
             const int c = sp->SpecsCount > 0 ? sp->Specs[0].ColumnIndex : 0;
             if (sp->SpecsCount > 0 && colSort[c]) { u.sort = colSort[c]; u.desc = sp->Specs[0].SortDirection == ImGuiSortDirection_Descending; savePrefsUi(); }
             sp->SpecsDirty = false;
