@@ -37,6 +37,7 @@ int adcBitsFor(const DeviceInfo& d, double rateHz) {
     if (d.board == "perseus") return 16;   // LTC2206, 16 bits at 80 MS/s (the driver scales its 24-bit samples to full scale 1.0)
     if (d.board == "fobos") return 14;   // (the driver scales its samples to full scale 1.0)
     if (d.board == "icr8600") return 16;   // the IC-R8600 I/Q output is 16 bit (the driver scales to full scale 1.0)
+    if (d.board == "signalhound") return 16;   // calibrated floats from a 14- or 16-bit converter (the driver scales the reference level to 1.0)
     if (d.board == "rx888") return 16;   // the RX888 MkII's converter (the driver scales to full scale 1.0)
     return 8;   // rtlsdr and anything new
 }

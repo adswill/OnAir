@@ -17,6 +17,9 @@ constexpr const char* kAaronia = "https://aaronia.com/downloads";
 // (the page of the RSA API 5.6.0295 for 64-bit Windows; Tektronix has one page per version, and the notes say how to find a newer one)
 constexpr const char* kTekRsaApi = "https://www.tek.com/en/support/software/application/rsa-application-programming-interface-api-for-64bit-windows-v560295";
 constexpr const char* kRsaDoc = "https://github.com/adswill/OnAir/blob/main/docs/TEKTRONIX-RSA.md";
+constexpr const char* kSpike = "https://signalhound.com/spike/";
+constexpr const char* kSignalHound = "https://signalhound.com/software/signal-hound-software-development-kit-sdk/";
+constexpr const char* kSignalHoundDoc = "https://github.com/adswill/OnAir/blob/main/docs/SIGNAL-HOUND.md";
 constexpr const char* kSpectranDoc = "https://github.com/adswill/OnAir/blob/main/docs/SPECTRAN-V6.md";
 constexpr const char* kSddcReleases = "https://github.com/renardspark/SDDC_Driver/releases";
 constexpr const char* kUhdImages = "https://files.ettus.com/manual/page_images.html";
@@ -56,6 +59,13 @@ const Entry kTable[] = {
      {N_("Download the \"RSA Application Programming Interface (API) for 64-bit Windows\" from tek.com (Support > Software, search for \"RSA API\") and install it; it goes to C:\\Tektronix\\RSA_API and brings the USB driver."), N_("Close SignalVu-PC if it is open."), N_("Restart OnAir and press the refresh button next to the radio list."), nullptr},
      {N_("Download the RSA API for Linux from tek.com (Support > Software, search for \"RSA API\") and install it as its notes explain, with its udev rule."), N_("Restart OnAir and press the refresh button next to the radio list."), nullptr},
      {{Act::OpenUrl, N_("Open the RSA API download"), kTekRsaApi, OsWin | OsLinux}, {Act::OpenUrl, N_("Tektronix RSA notes"), kRsaDoc, OsAll}, {Act::OpenDiagnostics, nullptr, "", 0}}},
+    {"signalhound_missing", "Signal Hound API is not installed", N_("Install the Signal Hound API"),
+     N_("OnAir drives the Signal Hound BB60, SP145 and SM200 through Signal Hound's API libraries, which come with Spike and with Signal Hound's SDK. OnAir cannot include them."),
+     NONE,
+     {N_("Signal Hound offers its APIs for Windows and Linux. On a Mac, use the analyser from a Windows or Linux computer."), nullptr},
+     {N_("Install Spike from signalhound.com: it brings the USB driver and the API libraries, which OnAir finds in Spike's folder."), N_("Close Spike if it is open."), N_("Restart OnAir and press the refresh button next to the radio list."), nullptr},
+     {N_("Download Signal Hound's SDK from signalhound.com and install the library of your device (libbb_api, libsp_api or libsm_api) to /usr/local/lib as its notes explain, with its udev rule."), N_("Restart OnAir and press the refresh button next to the radio list."), nullptr},
+     {{Act::OpenUrl, N_("Open the Spike download"), kSpike, OsWin}, {Act::OpenUrl, N_("Open the Signal Hound SDK download"), kSignalHound, OsLinux}, {Act::OpenUrl, N_("Signal Hound notes"), kSignalHoundDoc, OsAll}}},
     {"kernel_driver", "msi2500", N_("Linux grabbed the SDRplay radio"),
      N_("A Linux driver for TV sticks took the radio before the SDRplay software could."),
      {N_("This is a Linux problem. On this system, unplug the radio, plug it in again and press the refresh button."), nullptr}, NONE, NONE,

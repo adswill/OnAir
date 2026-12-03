@@ -87,6 +87,12 @@ void GainMeter::spectrumBlock() {
     pSpecN_++;
 }
 
+void GainMeter::addClipped(uint64_t n) {
+    if (!n || total_.load(std::memory_order_relaxed) >= wantUntil_.load(std::memory_order_relaxed)) return;   // (not armed: nothing is measured)
+    wClip_ += n;
+    wPeak_ = 1.f;
+}
+
 void GainMeter::window() {
     // the peak-hold: a 2 s tail (a window is 50 ms: 40 windows)
     if (wPeak_ >= hold_) { hold_ = wPeak_; holdAge_ = 0; }

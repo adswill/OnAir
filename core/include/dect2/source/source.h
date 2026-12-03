@@ -197,6 +197,10 @@ struct DeviceInfo {
     // An IQ stream's gain only scales samples that somebody else's receiver took: it changes no noise floor, no overload and no
     // intermodulation, so nothing that looks for the best gain (auto gain, Optimise gain) has anything to find there
     bool gainIsDigital() const { return kind == Native && board == "iqstream"; }
+    // The automatic gain has nothing to work on: a digital gain, and a Signal Hound, whose calibrated float samples have the reference
+    // level as full scale. The loop reads a floor that far above "the ADC's noise" as wasted gain at every setting and walks the gain
+    // down to its end (seen on a BB60D and an SP145). The gain slider stays in view and is the user's.
+    bool noAutoGain() const { return gainIsDigital() || (kind == Native && board == "signalhound"); }
     bool network = false;                  // reached over a network link, not USB (set where the name does not say "(network)": a Pluto found by mDNS)
     bool isNetwork() const { return network || name.find(" (network") != std::string::npos; }   // rtl_tcp, SpyServer, KiwiSDR, a Pluto by IP, ...
 };
@@ -218,6 +222,10 @@ public:
     // The radio's own spectrum over [centre - rate/2, centre + rate/2) in `bins` bins, when it has one that shows more than its IQ does (false: use the IQ's)
     virtual bool wideSpectrum(size_t bins, WideLine& out) { (void)bins; (void)out; return false; }
     virtual std::string statusNote() const { return {}; }   // stream trouble for the status line (overflow counts ...); empty while clean
+    // A running count of delivered samples that the radio itself marked as taken while its converter was overdriven, for radios whose
+    // samples cannot show it (calibrated floats after the radio's own filter: a strong signal outside the stream clips the converter and
+    // leaves no sample near full scale). The engine counts them as clipped for the gain meter. 0: the samples say it all.
+    virtual uint64_t adcOverloadSamples() const { return 0; }
     // Fast-scan hooks (sweep::SweepSource forwards them): scanBegin once with the settings and the range of hop centres the scan visits,
     // retuneFast per hop (s.centerHz is the hop), scanEnd once. The defaults change nothing.
     virtual bool scanBegin(const TuneSettings&, double /*lowHz*/, double /*highHz*/, double /*stepHz*/) { return false; }   // true: the fast path is taken

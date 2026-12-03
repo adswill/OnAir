@@ -181,6 +181,13 @@ std::vector<std::string> rsaApiHints() {
             "from tek.com (Support > Software, search for \"RSA API\") and install it, then restart OnAir"};
 }
 
+std::vector<std::string> signalHoundApiHints() {
+    // (the vendor id is the one of Signal Hound's udev rule, sh_usb.rules)
+    if (native::signalHoundApiInstalled() || !usbVendorPresent(0x2817)) return {};
+    return {"A Signal Hound device is plugged in but Signal Hound's API library (bb_api, sp_api or sm_api) was not found: it comes with Spike "
+            "and with Signal Hound's SDK, from signalhound.com. Install Spike, or set ONAIR_SIGNALHOUND_DIR to the folder that holds the library, then restart OnAir"};
+}
+
 std::vector<std::string> limeLibraryHints() {
     // the Mini (FTDI FT601, 0403:601f) is on the bus but the radio list has no LimeSDR: LimeSuite is missing, or it lists nothing
     if (!usbDevicePresent(0x0403, 0x601f)) return {};

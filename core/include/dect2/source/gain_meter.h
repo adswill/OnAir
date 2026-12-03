@@ -28,6 +28,9 @@ public:
     void reset();
     // Engine thread: every block of the radio, as delivered (before DC / IQ correction and resampling)
     void process(const std::complex<float>* x, size_t n);
+    // Engine thread: n of the samples just processed were taken while the radio's converter was overdriven (IqSource::adcOverloadSamples):
+    // they count as clipped, and the window's peak as full scale
+    void addClipped(uint64_t n);
     // Everything since the last take (any thread). false: no new samples. spec is DC-centred dBFS per bin (total power across bins = rms^2).
     bool take(BlockStats& adc, std::vector<float>& spec);
     // Peek without draining (the display)
