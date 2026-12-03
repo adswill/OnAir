@@ -87,6 +87,12 @@ bool probeSigmf(const std::string& metaPath, const std::string& dataPathIn, IqFi
 
 uint32_t rd32(const uint8_t* p) { return (uint32_t)dect2::endian::loadLe32(p); }
 
+bool hasWavMagic(const std::string& path) {
+    std::ifstream f(fsPath(path), std::ios::binary);
+    uint8_t h[12];
+    return f && f.read((char*)h, 12) && !memcmp(h, "RIFF", 4) && !memcmp(h + 8, "WAVE", 4);
+}
+
 bool probeWav(const std::string& path, IqFileInfo& out, std::string& err) {
     std::ifstream f(fsPath(path), std::ios::binary);
     if (!f) { DIAG_ERROR(545445, "The file %s could not be read, so the recording is not opened.", path.c_str()); err = "cannot read " + path; return false; }
@@ -233,6 +239,7 @@ bool probeIqFile(const std::string& path, IqFileInfo& out, std::string& err, boo
         return probeSigmf(meta, path, out, err);
     }
     if (endsWith(path, ".wav")) return probeWav(path, out, err);
+    if (!endsWith(path, ".cs8") && !endsWith(path, ".cu8") && !endsWith(path, ".cf32") && hasWavMagic(path)) return probeWav(path, out, err);   // a WAV under another name, or a file descriptor path (/proc/self/fd/N on Android)
     if (!endsWith(path, ".cs8") && !endsWith(path, ".cu8") && !endsWith(path, ".cf32") && blue::hasMagic(path)) return probeBlue(path, out, err, allowConvert);   // a BLUE file under another name
     return false;
 }

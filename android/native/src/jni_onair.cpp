@@ -274,6 +274,14 @@ FN(jstring, nativeStart)(JNIEnv* e, jobject, jint kind, jstring host, jint port,
         static const FileFormat f[] = {FileFormat::CS8, FileFormat::CU8, FileFormat::CF32, FileFormat::CI16, FileFormat::CU16};
         b.file.format = f[fmt < 0 || fmt > 4 ? 0 : fmt];
         b.file.sampleRate = fileRate > 0 ? fileRate : 2e6;
+        {   // a WAV (or BLUE) file carries its own rate and sample format; the picked file is a /proc/self/fd path with no extension, so it is recognised by its header (#789)
+            IqFileInfo info; std::string perr;
+            if (probeIqFile(b.file.path, info, perr)) {
+                b.file.path = info.dataPath; b.file.format = info.format; b.file.bigEndian = info.bigEndian;
+                b.file.offsetBytes = info.offsetBytes; b.file.endBytes = info.endBytes;
+                if (info.sampleRate > 0) b.file.sampleRate = info.sampleRate;
+            }
+        }
         b.file.loop = true;
         b.dev.serial = b.file.path;
     }
