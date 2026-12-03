@@ -44,7 +44,7 @@ OnAir 5.0 runs in the browser. The same app now builds to WebAssembly and can us
 - **Frequency readout**: the contribution is credited in the app.
 - **Toolbar**: a tooltip on the volume slider.
 - **Android**: WAV IQ files in DRM (#789), DTMB at 6 MHz (#785), and Hermes Lite 2 in the network radio list (#770).
-- **Chinese**: refined TV mode translations and descriptions (#752).
+- **Chinese**: Simplified Chinese translations for the TV modes (#752).
 
 ## Fixes
 
