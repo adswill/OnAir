@@ -307,6 +307,8 @@ inline uint8_t clamp8(int v) { return (uint8_t)(v < 0 ? 0 : v > 255 ? 255 : v); 
 bool yuvToRgba(const AvsPicture& p, uint8_t* dst) {
     const bool full = (p.format == 12);   // AV_PIX_FMT_YUVJ420P
     if (p.format != 0 && p.format != 12) return false;   // AV_PIX_FMT_YUV420P
+    // a decoder's picture with a flipped or too-narrow stride would read outside its planes (#753): refuse it instead of crashing
+    if (p.linesize[0] < p.w || p.linesize[1] < (p.w + 1) / 2 || p.linesize[2] < (p.w + 1) / 2) return false;
     const bool hd = p.h > 576;
     const int crv = hd ? 459 : 409, cgu = hd ? 55 : 100, cgv = hd ? 136 : 208, cbu = hd ? 541 : 516;   // x256
     for (int y = 0; y < p.h; y++) {
