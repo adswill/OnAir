@@ -40,6 +40,7 @@ public:
     void lockTimed(int64_t freqHz, double now, double durationS);
     void unlock(int64_t freqHz);                       // clears any lock and the record
     bool isLocked(int64_t freqHz, double now) const;
+    bool isLockedNear(int64_t freqHz, double tolHz, double now) const;   // any locked frequency within tolHz (the user locks the exact peak, the sweep looks at its raster cell)
     double nextRecheck(int64_t freqHz, double now) const;   // time the lock ends; < 0 when not locked, infinity for Perm
     LockKind kind(int64_t freqHz, double now) const;
     const LockRecord* record(int64_t freqHz) const;

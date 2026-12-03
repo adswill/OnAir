@@ -1030,7 +1030,7 @@ bool Hunter::run(sweep::SweepSource& src, const std::atomic<bool>* cancel, HuntL
                     const double f = centre + c.peakOffHz;
                     for (double cf : comb) if (std::fabs(cf - f) <= binHz) return true;
                     const double fs = std::round(f / su_.channelHz) * su_.channelHz;   // lockouts are kept on the raster
-                    return L->spurs.isSpur(f) || L->locks.isLocked((int64_t)std::lround(fs), now);
+                    return L->spurs.isSpur(f) || L->locks.isLockedNear((int64_t)std::lround(fs), su_.channelHz * 0.5, now) || L->locks.isLockedNear((int64_t)std::lround(f), su_.channelHz * 0.5, now);
                 }), cands.end());
             } else {
                 cands = huntLookPower(sp, rate, *t, cfg_.bwHz, cfg_.thresholdDb);

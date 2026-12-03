@@ -93,7 +93,20 @@ static void GuardPerBand() {
     CHECK(g.raiseDb(7) == 0.0);          // unknown band
 }
 
+// #772: the user locks the exact peak a hold showed; the sweep looks at its raster cell, a few kHz away
+static void LockNearPeak() {
+    LockoutBook b;
+    b.lockPerm(123456789);
+    CHECK(!b.isLocked(123450000, 0));
+    CHECK(b.isLockedNear(123450000, 12500, 0));
+    CHECK(b.isLockedNear(123475000, 12500, 0));
+    CHECK(!b.isLockedNear(123500000, 12500, 0));
+    b.unlock(123456789);
+    CHECK(!b.isLockedNear(123450000, 12500, 0));
+}
+
 int main() {
+    LockNearPeak();
     AgingSchedule(); ProvenHitResets(); PermAndTimed();
     GuardRaisesThreshold(); GuardRecovers(); GuardPerBand();
     if (gFail) { printf("%d failures\n", gFail); return 1; }
