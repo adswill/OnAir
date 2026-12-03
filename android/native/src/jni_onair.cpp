@@ -119,6 +119,8 @@ std::string tuningJson(int std, const SubMode* sm) {
 }
 
 // what the radio and the sample rate should be for the active mode (the desktop's applyBandwidth, without its screens)
+int gDtmbWidth = 0;   // DTMB channel width the user picked: 0 automatic (the receiver measures it), 6 or 8 MHz (#785)
+
 void applyModeTuning(Bridge& b, double wantRate) {
     TuneSettings& t = b.tune;
     t.synth.atsc = b.std == 3;
@@ -135,6 +137,12 @@ void applyModeTuning(Bridge& b, double wantRate) {
     default:
         if (const ModeTuning* mt = modeTuning(b.std)) {
             t.bandwidthMhz = mt->bandwidthMhz; t.sampleRate = mt->sampleRate; t.basebandFilterHz = mt->basebandHz;
+            if (mt->stdMode == 9) {   // DTMB: as the desktop does, automatic captures the whole 8 MHz and the receiver measures the width
+                const int w = gDtmbWidth == 6 ? 6 : 8;
+                t.bandwidthMhz = w; t.basebandFilterHz = w * 1e6;
+                t.synth.modeOpt[7] = gDtmbWidth == 6 ? 1 : 0;
+                b.eng.dtmb().setAutoWidth(gDtmbWidth == 0);
+            }
             const bool rtl = b.sourceKind == kRtlTcp || (b.sourceKind == onair::kSrcUsb && b.dev.board == "rtlsdr");
             if (rtl && mt->minSampleRate <= 2.56e6 && t.sampleRate > 2.56e6) t.sampleRate = 2.4e6;
             if (b.sourceKind == onair::kSrcSoundCard) t.sampleRate = 48000;   // the card's rate; the source interpolates for modes that want more
@@ -412,6 +420,7 @@ FN(void, nativeGeneral)(JNIEnv*, jobject, jint demod, jdouble widthHz, jboolean 
     if (widthHz > 0) g.setWidthHz(widthHz);
     g.setSquelch(sqOn, sqAuto, sqDb);
 }
+FN(void, nativeSetDtmbWidth)(JNIEnv*, jobject, jint mhz) { gDtmbWidth = mhz == 6 || mhz == 8 ? mhz : 0; }
 FN(void, nativeFmDeemphasis)(JNIEnv*, jobject, jdouble us) { gB->eng.fm().setDeemphasis(us); }
 
 // IQ recording of the radio's raw samples (the core's IqRecorder: CS8 + SigMF meta). Returns "ok\t<path>" or "err\t<reason>".

@@ -146,6 +146,15 @@ fun RadioScreen(vm: ReceiverViewModel, pickFile: () -> Unit, modifier: Modifier 
             }
         }
 
+        if (st.tuning?.std == 9) {   // DTMB (#785): automatic, 8 or 6 MHz (Cuba); applies at the next start
+            SectionLabel(stringResource(R.string.dtmb_width))
+            Section {
+                val widths = listOf(0, 8, 6)
+                val names = listOf(stringResource(R.string.dtmb_width_auto), "8 MHz", "6 MHz")
+                Dropdown(names, widths.indexOf(s.dtmbBwMhz).coerceAtLeast(0), { vm.setDtmbWidth(widths[it]) }, label = stringResource(R.string.dtmb_width))
+            }
+        }
+
         if (s.source != SourceKind.IQ_FILE) {
             SectionLabel(stringResource(R.string.section_tuner))
             Section {

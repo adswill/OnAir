@@ -53,6 +53,8 @@
     <string name="choose_file">Choose IQ file</string>
     <string name="no_file">No file chosen</string>
     <string name="file_format">Format</string>
+    <string name="dtmb_width">Channel width (DTMB)</string>
+    <string name="dtmb_width_auto">Automatic</string>
     <string name="file_rate">Sample rate (Msps)</string>
     <string name="file_open_failed">The file could not be opened.</string>
     <string name="file_hint">Raw recordings: .cu8, .cs8, .cf32 and similar. The format is guessed from the file name; set the sample rate the recording was made at.</string>

@@ -291,7 +291,7 @@ class ReceiverRepository(private val ctx: Context, private val store: SettingsSt
             s.radioFor(s.source),
         )
         AppLog.i("engine", "start ${s.source} ${"%.6f".format(st.freqMhz)} MHz, mode ${st.modeIndex}")
-        val err = try { engine.call("start") { it.start(cfg) } } catch (e: Throwable) { "Start failed: ${e.message ?: e.javaClass.simpleName}" }
+        val err = try { engine.call("start") { it.dtmbWidth(s.dtmbBwMhz); it.start(cfg) } } catch (e: Throwable) { "Start failed: ${e.message ?: e.javaClass.simpleName}" }
         val running = err.isEmpty() && try { engine.call("running") { it.running() } } catch (_: Throwable) { false }
         if (running) {
             engine.agc = s.agc
