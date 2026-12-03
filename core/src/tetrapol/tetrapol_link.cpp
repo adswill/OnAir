@@ -302,7 +302,8 @@ bool parseCallSignal(const uint8_t* t, int len, CallSignal& c) {
                 if (i >= len) return false;
                 i += 1 + t[i];   // skipped, never read
             } else {
-                return false;   // an element OnAir does not know: the message is not used
+                // an element OnAir does not know has no known length: stop reading, but keep a key reference already found
+                return c.keyRef >= 0;
             }
         }
         return i == len;
