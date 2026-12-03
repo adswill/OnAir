@@ -419,6 +419,7 @@ void applyBandwidth(App& a) {
     a.tune.synth.mode = engineStd(a) >= 4 ? engineStd(a) : 0;   // the test signal of DAB (4), ATSC 3.0 (5), ISDB-T (6), FM (7) and the modes after them
     if (const ModeTuning* mt = a.family >= 6 ? modeTuning(a.family + 2) : nullptr) {   // the mode says what the radio should do
         a.tune.bandwidthMhz = mt->bandwidthMhz; a.tune.sampleRate = mt->sampleRate; a.tune.basebandFilterHz = mt->basebandHz;
+        if (mt->stdMode == 10 && a.devices[a.devIdx].kind == DeviceInfo::Synthetic) atvFollowSynth(a);   // the test signal decides the modulation
         if (mt->stdMode == 9) {   // DTMB: the channel width the user picked (6 MHz in Cuba); the test signal follows it
             const int dtmbW = a.dtmbAuto ? 8 : a.dtmbBwMhz;    // Auto captures the whole 8 MHz and measures the width in the receiver
             a.tune.bandwidthMhz = dtmbW; a.tune.basebandFilterHz = dtmbW * 1e6;
