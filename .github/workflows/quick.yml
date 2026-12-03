@@ -187,7 +187,7 @@ jobs:
           V=""; [ "$VERBOSE" = true ] && { V="-V"; lscpu 2>/dev/null | head -20 || sysctl -n machdep.cpu.brand_string; }
           if [ "$TESTS" = auto ]; then   # the selection: the ordinary tests, then the timing tests two at a time, a failure retried once
             rc=0; ctest --test-dir build -j 4 -R "$(cat sel/fast.regex)" --output-on-failure --timeout "$TEST_TIMEOUT" $V || rc=$?
-            ctest --test-dir build -j 2 -R "$(cat sel/timing.regex)" --repeat until-pass:2 --output-on-failure --timeout "$TEST_TIMEOUT" $V || rc=$?
+            ctest --test-dir build -j 2 -R "$(cat sel/timing.regex)" --no-tests=ignore --repeat until-pass:2 --output-on-failure --timeout "$TEST_TIMEOUT" $V || rc=$?
             exit $rc
           fi
           rc=0; ctest --test-dir build -j 4 -R "$R" --output-on-failure --timeout "$TEST_TIMEOUT" $V || rc=$?
