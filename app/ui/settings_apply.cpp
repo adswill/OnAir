@@ -157,13 +157,13 @@ static void screenReaderFrame(App& a) {
     // read-out keys (#667): Ctrl+Alt+F the frequency, Ctrl+Alt+M the mode, Ctrl+Alt+R the last decoded message (not while typing in a field)
     if (!io.WantTextInput) {
         const ImGuiKeyChord mods = ImGuiMod_Ctrl | ImGuiMod_Alt;
-        if (ImGui::IsKeyChordPressed(mods | ImGuiKey_F, ImGuiInputFlags_None)) a11y::speak(a11y::spokenFrequency(a.freqMhz), true);
-        if (ImGui::IsKeyChordPressed(mods | ImGuiKey_M, ImGuiInputFlags_None)) {
+        if (ImGui::IsKeyChordPressed(mods | ImGuiKey_F)) a11y::speak(a11y::spokenFrequency(a.freqMhz), true);
+        if (ImGui::IsKeyChordPressed(mods | ImGuiKey_M)) {
             std::string nm = tr("unknown");
             for (const auto& m : allModes()) if (m.family == a.family) { nm = tr(m.name); break; }
             a11y::speak(std::string(tr("Mode")) + ", " + nm, true);
         }
-        if (ImGui::IsKeyChordPressed(mods | ImGuiKey_R, ImGuiInputFlags_None)) {
+        if (ImGui::IsKeyChordPressed(mods | ImGuiKey_R)) {
             const std::string& l = a11y::messageQueue().last;
             a11y::speak(l.empty() ? std::string(tr("No message decoded yet")) : l, true);
         }
