@@ -63,7 +63,6 @@ struct St {
     std::atomic<int> passes{0}, learned{0};
     std::vector<HuntUnknown> unknowns;     // failed candidates from the worker, drained into the book by tick() (under mu)
     Handoff::State prevSt = Handoff::Idle;
-    dect2::scan::LockoutBook locks;        // frequencies the user locked out (perm)
     dect2::scan::PriorityClock prio;       // the Lists tab's priority channel: visited between two ranges, every prio.everySec() seconds
     FreqRange prioRange;
     dect2::scan::SpurDb viewSpurs;         // the Hunt tab's copy of learn.spurs, taken under learnMu in view()
@@ -245,9 +244,9 @@ void setPriority(double freqHz, double everySec, double bwKhz) {
     S.prio.configure(freqHz > 0 ? everySec : 0, glfwGetTime());
     S.prioRange = {freqHz - std::max(bwKhz, 25.0) * 500, freqHz + std::max(bwKhz, 25.0) * 500};
 }
-const dect2::scan::LockoutBook& lockBook() { return S.locks; }
+const dect2::scan::LockoutBook& lockBook() { return S.learn.locks; }   // the book the sweep reads (#772)
 void unlock(double freqHz) {
-    S.locks.unlock((int64_t)freqHz);
+    { std::lock_guard<std::mutex> g(S.learnMu); S.learn.locks.unlock((int64_t)freqHz); }
     if (huntvm::Row* r = S.book.find(freqHz)) r->locked = false;
 }
 void lockOut(double freqHz) {

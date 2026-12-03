@@ -187,7 +187,7 @@ static void dragTuneTo(App& a, double mhz) {
     a.centreTuning = keep;
 }
 // Capture the scale at the grab so a hardware retune that moves the view does not feed back into the drag.
-static struct { int plot = -1; float startX = 0; double startMhz = 0, mhzPerPx = 0, lastMhz = 0; } gBandDrag;
+static struct { int plot = -1; float startX = 0; double startMhz = 0, mhzPerPx = 0, lastMhz = 0, pressMhz = NAN; bool moved = false; } gBandDrag;
 
 static void setupMainBandDrag(const App& a) {
     if (isGeneralFamily(a.family) || fileVfoActive(a) || a.second.drawing || touch::on() ||
@@ -199,9 +199,16 @@ static void setupMainBandDrag(const App& a) {
 
 static bool mainBandDrag(App& a, int plotId) {
     if (gBandDrag.plot == plotId) {
-        if (!ImGui::IsMouseDown(0)) { gBandDrag.plot = -1; return true; }
+        if (!ImGui::IsMouseDown(0)) {   // let go: a press that never moved was a click (#750), so it tunes where it landed, as a click beside the box does
+            const bool click = !gBandDrag.moved && std::isfinite(gBandDrag.pressMhz);
+            const double at = gBandDrag.pressMhz;
+            gBandDrag.plot = -1;
+            if (click && tunedrag::targetClickActs(at, a.freqMhz, radioCenterMhz(a), a.centreTuning && a.tuningMode != 1 && !a.fmMode)) spectrumTune(a, at);
+            return true;
+        }
         ImGui::SetMouseCursor(ImGuiMouseCursor_ResizeEW);
         const double dx = ImGui::GetIO().MousePos.x - gBandDrag.startX;
+        if (std::fabs(dx) >= 4) gBandDrag.moved = true;
         if (std::fabs(dx) >= 1 || gBandDrag.lastMhz != gBandDrag.startMhz) {
             const double target = clickTuneMhz(a, gBandDrag.startMhz + dx * gBandDrag.mhzPerPx, false);
             const double snap = modeChannelStepHz(a);
@@ -218,7 +225,8 @@ static bool mainBandDrag(App& a, int plotId) {
     if (ImGui::IsMouseClicked(0)) {
         const auto limits = plt::GetPlotLimits();
         gBandDrag = {plotId, ImGui::GetIO().MousePos.x, a.freqMhz,
-                     (limits.X.Max - limits.X.Min) / plt::GetPlotSize().x, a.freqMhz};
+                     (limits.X.Max - limits.X.Min) / plt::GetPlotSize().x, a.freqMhz,
+                     clickTuneMhz(a, plt::GetPlotMousePos().x), false};
         return true;
     }
     return false;

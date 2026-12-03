@@ -3,6 +3,7 @@
 
 #include "dect2/scan/lockout.h"
 #include <algorithm>
+#include <cmath>
 #include <limits>
 
 namespace dect2::scan {
@@ -49,6 +50,14 @@ void LockoutBook::unlock(int64_t f) { rec_.erase(f); }
 bool LockoutBook::isLocked(int64_t f, double now) const {
     auto it = rec_.find(f);
     return it != rec_.end() && it->second.kind != LockKind::None && now < it->second.lockedUntil;
+}
+
+bool LockoutBook::isLockedNear(int64_t f, double tolHz, double now) const {
+    if (isLocked(f, now)) return true;
+    const int64_t tol = (int64_t)std::llround(std::max(0.0, tolHz));
+    for (auto it = rec_.lower_bound(f - tol); it != rec_.end() && it->first <= f + tol; ++it)
+        if (it->second.kind != LockKind::None && now < it->second.lockedUntil) return true;
+    return false;
 }
 
 double LockoutBook::nextRecheck(int64_t f, double now) const {
