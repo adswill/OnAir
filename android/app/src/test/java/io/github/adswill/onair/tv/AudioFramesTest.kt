@@ -170,4 +170,15 @@ class AudioFramesTest {
         assertNotNull(AudioFramer.forFormat(AudioFormat.EAC3))
         assertTrue(detectAac(byteArrayOf(0x56, 0xE5.toByte())) == AudioFormat.AAC_LATM && detectAac(byteArrayOf(0xFF.toByte(), 0xF1.toByte())) == AudioFormat.AAC_ADTS)
     }
+
+    @Test fun draFramesAreCutBySizeField() {   // #740: two 8-byte frames (2 words), the second split across pushes
+        val fr = byteArrayOf(0x7F, 0xFF.toByte(), 0x00, 0x40, 0x00, 0x00, 0x11, 0x22)   // bit 31 = 0: words = (v >> 21) & 0x3FF = 2
+        val got = ArrayList<AudioFrame>()
+        val f = AudioFramer.forFormat(AudioFormat.DRA)
+        f.push(fr + fr.copyOfRange(0, 3), 0L, false) { a, _ -> got.add(a) }
+        f.push(fr.copyOfRange(3, 8), 0L, false) { a, _ -> got.add(a) }
+        assertEquals(2, got.size)
+        assertArrayEquals(fr, got[1].data)
+        assertEquals("audio/dra", f.config?.mime)
+    }
 }

@@ -21,6 +21,7 @@
 
 #include "dect2/engine/engine.h"
 #include "dect2/tv/avsplus_dec.h"
+#include "dect2/tv/tv_dra.h"
 #include "dect2/tv/dvb_text.h"
 #include "jni_radio.h"
 
@@ -295,6 +296,10 @@ TFN(jint, nativeAnalogFrame)(JNIEnv* e, jobject, jint which, jdoubleArray meta, 
 namespace {
 std::unique_ptr<AvsPlusDecoder> gAvs(new AvsPlusDecoder);   // a closed decoder is a new one (the class cannot be assigned)
 std::unique_ptr<AddonAudioDecoder> gAud(new AddonAudioDecoder);
+// DRA sound (#740): the user's DRA add-on through TvDraDecoder, behind the same open / feed / read calls as the Dolby add-ons
+std::unique_ptr<TvDraDecoder> gDra;
+std::vector<DraPcm> gDraOut;
+size_t gDraNext = 0;
 
 inline uint8_t clamp8(int v) { return (uint8_t)(v < 0 ? 0 : v > 255 ? 255 : v); }
 
@@ -331,6 +336,7 @@ std::string jstr(JNIEnv* e, jstring s) {
 TFN(jboolean, nativeAddonStatus)(JNIEnv* e, jobject, jstring name) {
     const std::string n = jstr(e, name);
     avsPlusPoll();
+    if (n == "dra") return cdr::draAvailable() ? JNI_TRUE : JNI_FALSE;
     return (n == "avsplus" ? avsPlusAvailable() : addonDecoderAvailable(n)) ? JNI_TRUE : JNI_FALSE;
 }
 TFN(jboolean, nativeAvsOpen)(JNIEnv*, jobject) { return gAvs->open() ? JNI_TRUE : JNI_FALSE; }
@@ -359,9 +365,27 @@ TFN(jint, nativeAvsFrame)(JNIEnv* e, jobject, jlongArray meta, jbyteArray out) {
     return (jint)bytes;
 }
 
-TFN(jboolean, nativeAudOpen)(JNIEnv* e, jobject, jstring name) { return gAud->open(jstr(e, name)) ? JNI_TRUE : JNI_FALSE; }
-TFN(void, nativeAudClose)(JNIEnv*, jobject) { gAud.reset(new AddonAudioDecoder); }
+TFN(jboolean, nativeAudOpen)(JNIEnv* e, jobject, jstring name) {
+    const std::string n = jstr(e, name);
+    gDra.reset(); gDraOut.clear(); gDraNext = 0;
+    if (n == "dra") {
+        std::unique_ptr<TvDraDecoder> d(new TvDraDecoder);
+        if (!d->usable()) return JNI_FALSE;
+        gDra = std::move(d);
+        return JNI_TRUE;
+    }
+    return gAud->open(n) ? JNI_TRUE : JNI_FALSE;
+}
+TFN(void, nativeAudClose)(JNIEnv*, jobject) { gAud.reset(new AddonAudioDecoder); gDra.reset(); gDraOut.clear(); gDraNext = 0; }
 TFN(jboolean, nativeAudFeed)(JNIEnv* e, jobject, jbyteArray data, jint size, jlong ptsUs) {
+    if (gDra) {
+        if (!data || size <= 0) return JNI_FALSE;
+        const jsize dn = std::min(size, e->GetArrayLength(data));
+        std::vector<uint8_t> dt((size_t)dn);
+        e->GetByteArrayRegion(data, 0, dn, reinterpret_cast<jbyte*>(dt.data()));
+        if (gDraNext >= gDraOut.size()) { gDraOut.clear(); gDraNext = 0; }
+        return gDra->feed(dt.data(), dt.size(), (double)ptsUs / 1e6, gDraOut) > 0 ? JNI_TRUE : JNI_FALSE;
+    }
     if (!data || size <= 0 || !gAud->isOpen()) return JNI_FALSE;
     const jsize n = std::min(size, e->GetArrayLength(data));
     std::vector<uint8_t> tmp((size_t)n);
@@ -370,6 +394,19 @@ TFN(jboolean, nativeAudFeed)(JNIEnv* e, jobject, jbyteArray data, jint size, jlo
 }
 // The next block of sound (interleaved stereo S16) into out; meta (2) = {sample rate, pts}. Samples copied (both channels counted), 0 when none yet, -(needed) when out is too small.
 TFN(jint, nativeAudRead)(JNIEnv* e, jobject, jshortArray out, jlongArray meta) {
+    if (gDra) {
+        if (!out || !meta || e->GetArrayLength(meta) < 2 || gDraNext >= gDraOut.size()) return 0;
+        const DraPcm& c = gDraOut[gDraNext];
+        const size_t cnt = c.stereo.size();
+        if ((size_t)e->GetArrayLength(out) < cnt) return -(jint)cnt;
+        std::vector<jshort> sh(cnt);
+        for (size_t k = 0; k < cnt; k++) { const float v = std::max(-1.0f, std::min(1.0f, c.stereo[k])); sh[k] = (jshort)(v * 32767.0f); }
+        jlong m[2] = {c.rate, c.pts < 0 ? (jlong)INT64_MIN : (jlong)(c.pts * 1e6)};
+        e->SetLongArrayRegion(meta, 0, 2, m);
+        e->SetShortArrayRegion(out, 0, (jsize)cnt, sh.data());
+        gDraNext++;
+        return (jint)cnt;
+    }
     if (!out || !meta || e->GetArrayLength(meta) < 2 || !gAud->isOpen()) return 0;
     AddonPcm pcm;
     if (!gAud->receive(pcm) || pcm.samples.empty()) return 0;

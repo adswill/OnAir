@@ -24,7 +24,7 @@ data class AudioConfig(val mime: String, val sampleRate: Int, val channels: Int,
     override fun hashCode(): Int = mime.hashCode() * 31 + sampleRate * 7 + channels + (csd?.contentHashCode() ?: 0)
 }
 
-enum class AudioFormat(val label: String) { AAC_ADTS("AAC"), AAC_LATM("AAC (LATM)"), AC3("AC-3"), EAC3("E-AC-3"), MPEG_AUDIO("MPEG audio") }
+enum class AudioFormat(val label: String) { AAC_ADTS("AAC"), AAC_LATM("AAC (LATM)"), AC3("AC-3"), EAC3("E-AC-3"), MPEG_AUDIO("MPEG audio"), DRA("DRA") }
 
 /** Cuts one audio stream into frames. Feed it PES packets in order; frames come out through [out] with their configuration. */
 abstract class AudioFramer {
@@ -91,6 +91,7 @@ abstract class AudioFramer {
             AudioFormat.AAC_LATM -> LatmFramer()
             AudioFormat.AC3, AudioFormat.EAC3 -> Ac3Framer()
             AudioFormat.MPEG_AUDIO -> MpegAudioFramer()
+            AudioFormat.DRA -> DraFramer()
         }
         val aacRates = intArrayOf(96000, 88200, 64000, 48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025, 8000, 7350)
     }
@@ -267,6 +268,21 @@ class LatmFramer : AudioFramer() {
             }
         }
         if (channels == 0) channels = 2
+    }
+}
+
+/** DRA (GB/T 22726, #740): frames start with 0x7FFF; the header's size field (32-bit words) gives the length. The user's add-on decodes them (mime "audio/dra"). */
+class DraFramer : AudioFramer() {
+    override fun scan(at: Int): Cut? {
+        if (accLen - at < 2) return null
+        if (u8(at) != 0x7F || u8(at + 1) != 0xFF) return Cut(null, 0, 1)
+        if (accLen - at < 6) return null
+        val v = (u8(at + 2).toLong() shl 24) or (u8(at + 3).toLong() shl 16) or (u8(at + 4).toLong() shl 8) or u8(at + 5).toLong()
+        val words = if ((v shr 31) != 0L) ((v shr 17) and 0x1FFF).toInt() else ((v shr 21) and 0x3FF).toInt()
+        if (words < 2) return Cut(null, 0, 1)
+        val len = words * 4
+        if (accLen - at < len) return null
+        return Cut(ParsedFrame(acc.copyOfRange(at, at + len), 48000, 2, 1024, AudioConfig("audio/dra", 48000, 2)), len)
     }
 }
 

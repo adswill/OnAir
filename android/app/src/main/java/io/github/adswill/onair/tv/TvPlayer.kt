@@ -476,8 +476,8 @@ class TvPlayer(private val catalog: DecoderCatalog, private val onStats: (TvPlay
                 writePcm()
                 continue
             }
-            if ((cfg.mime == "audio/ac3" || cfg.mime == "audio/eac3") && catalog.decoderFor(cfg.mime) == null) {   // Dolby without a phone decoder: the add-on
-                val name = if (cfg.mime == "audio/ac3") "ac3" else "eac3"
+            if ((cfg.mime == "audio/ac3" || cfg.mime == "audio/eac3" || cfg.mime == "audio/dra") && catalog.decoderFor(cfg.mime) == null) {   // Dolby without a phone decoder: the add-on
+                val name = if (cfg.mime == "audio/ac3") "ac3" else if (cfg.mime == "audio/dra") "dra" else "eac3"
                 if (!catalog.addonAvailable(name)) { notes += "This phone has no ${labelOfMime(cfg.mime)} decoder, so there is no sound."; aFailures = 3; audioQueue.clear(); return }
                 if (pcm != null) return   // the sink is full: wait
                 audioQueue.removeFirst()
@@ -660,6 +660,7 @@ class TvPlayer(private val catalog: DecoderCatalog, private val onStats: (TvPlay
             "audio/mp4a-latm" -> "AAC"
             "audio/ac3" -> "AC-3 (Dolby Digital)"
             "audio/eac3" -> "E-AC-3 (Dolby Digital Plus)"
+            "audio/dra" -> "DRA"
             MpegAudioFramer.MIME_MPEG_L2 -> "MPEG audio layer II (MP2)"
             MpegAudioFramer.MIME_MPEG_L1 -> "MPEG audio layer I"
             MpegAudioFramer.MIME_MPEG_L3 -> "MP3"
