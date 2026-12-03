@@ -90,7 +90,7 @@ public:
             ch.sps = rate_ / kBauds[c]; ch.box = std::max(2, (int)std::lround(ch.sps));
             ch.ring.assign((size_t)ch.box, 0.f);
         }
-        am_ = 1.0 / (0.05 * rate_); aa_ = 1.0 / (0.1 * rate_);
+        am_ = 1.0 / (0.25 * rate_); aa_ = 1.0 / (0.25 * rate_);   // slow, so that runs of equal symbols inside a frame do not move the thresholds
         reset();
         return true;
     }
