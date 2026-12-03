@@ -95,6 +95,7 @@ int main() {
     // engine: we call a station (Tx1 .. Tx5)
     {
         QsoEngine e = mk(); int logged = 0; QsoRecord lq;
+        e.config().dialHz = 14074000;
         e.onLog = [&](const QsoRecord& r) { logged++; lq = r; };
         CHECK(e.messageForSlot(0).empty());   // idle sends nothing
         e.callStation(100, "K1ABC", "FN42", -8, 105.0 /*slot index 7: odd*/, 1234);
@@ -108,6 +109,7 @@ int main() {
         e.txSent(150);
         e.onDecode(166, "LY1ABC K1ABC RR73", -10, 165.0, 1234);
         CHECK(e.state() == QsoEngine::Tx5Bye && logged == 1 && lq.call == "K1ABC" && lq.rstRcvd == "-11" && lq.rstSent == "-11");
+        CHECK(lq.freqHz == 14074000);   // the dial frequency reaches the logged QSO (ADIF FREQ and BAND)
         CHECK(e.messageForSlot(180.0) == "K1ABC LY1ABC 73");
         e.txSent(180);
         CHECK(e.state() == QsoEngine::Idle && logged == 1);

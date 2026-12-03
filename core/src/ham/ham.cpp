@@ -396,6 +396,7 @@ void QsoEngine::logQso(double now) {
     q.rstSent = reportText(dxSnr_); q.rstRcvd = rstRcvd_;
     q.myCall = up(c_.myCall); q.myGrid = up(c_.myGrid);
     q.startUtc = startUtc_ > 0 ? startUtc_ : now; q.endUtc = now;
+    q.freqHz = c_.dialHz;
     if (c_.contest) {   // the exchange: Field Day has no RST, RTTY Roundup starts with one
         auto splitRst = [this](const std::string& e, std::string& rst, std::string& rest) {
             const auto w = split(up(e));
