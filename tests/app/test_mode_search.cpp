@@ -31,9 +31,9 @@ static std::vector<Row> rows() {
         while (i < line.size() && line[i] == ' ') i++;
         if (i + 2 >= line.size() || line[i] != '{' || !std::isdigit((unsigned char)line[i + 1])) continue;
         const auto lit = literals(line);
-        if (lit.size() < 5) continue;
+        if (lit.size() < 4) continue;   // short rows have no keys
         Row x; x.name = lit[0]; x.desc = lit[1];
-        x.head = lit[0] + " " + lit[3] + " " + lit.back() + " " + squash(lit[0] + lit[3]);
+        x.head = lit[0] + " " + lit[3] + " " + (lit.size() >= 5 ? lit.back() : std::string()) + " " + squash(lit[0] + lit[3]);
         r.push_back(x);
     }
     return r;
