@@ -151,8 +151,22 @@ static void screenReaderFrame(App& a) {
     // the frequency, once it has been still for a moment
     if (a.freqMhz != gA11yFreq) { gA11yFreq = a.freqMhz; gA11yFreqChangedAt = now; }
     else if (gA11yFreq != gA11yFreqSpoken && now - gA11yFreqChangedAt > 0.7) {
-        if (gA11yFreqSpoken >= 0) { char b[64]; std::snprintf(b, sizeof b, "%.4f", gA11yFreq); a11y::speak(std::string(b) + " MHz", true); }
+        if (gA11yFreqSpoken >= 0) a11y::speak(a11y::spokenFrequency(gA11yFreq), true);
         gA11yFreqSpoken = gA11yFreq;
+    }
+    // read-out keys (#667): Ctrl+Alt+F the frequency, Ctrl+Alt+M the mode, Ctrl+Alt+R the last decoded message (not while typing in a field)
+    if (!io.WantTextInput) {
+        const ImGuiKeyChord mods = ImGuiMod_Ctrl | ImGuiMod_Alt;
+        if (ImGui::IsKeyChordPressed(mods | ImGuiKey_F, ImGuiInputFlags_None)) a11y::speak(a11y::spokenFrequency(a.freqMhz), true);
+        if (ImGui::IsKeyChordPressed(mods | ImGuiKey_M, ImGuiInputFlags_None)) {
+            std::string nm = tr("unknown");
+            for (const auto& m : allModes()) if (m.family == a.family) { nm = tr(m.name); break; }
+            a11y::speak(std::string(tr("Mode")) + ", " + nm, true);
+        }
+        if (ImGui::IsKeyChordPressed(mods | ImGuiKey_R, ImGuiInputFlags_None)) {
+            const std::string& l = a11y::messageQueue().last;
+            a11y::speak(l.empty() ? std::string(tr("No message decoded yet")) : l, true);
+        }
     }
     // the newest decoded message, at most one per 3 s (msglog_ui::bar offers them)
     std::string msg;
