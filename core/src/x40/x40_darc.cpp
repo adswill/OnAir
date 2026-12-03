@@ -80,7 +80,11 @@ public:
     }
 
 private:
-    struct Phase { double next = 0, cprev = 0; uint32_t w = 0; uint64_t cnt = 0; uint64_t lastHit = 0; int lastPol = -1, streak = 0; std::array<uint8_t, kRing> ring{}; };
+    // per bit-clock phase; the marker runs are kept per position in the block (cnt mod 288), so a chance marker match in the data does not break the run of real ones
+    struct Phase {
+        double next = 0, cprev = 0; uint32_t w = 0; uint64_t cnt = 0; std::array<uint8_t, kRing> ring{};
+        std::array<uint64_t, darc::kBlockBits> last{}; std::array<uint8_t, darc::kBlockBits> run{}; std::array<int8_t, darc::kBlockBits> pol{};
+    };
 
     void sample(cf32 z) {
         const float mag = std::abs(z);
@@ -125,11 +129,12 @@ private:
             int pol; if (bicDist(ph.w, &pol) > 1) return;
             nBic_++;
             if (out) out->energy();
-            if (ph.lastPol == pol && ph.lastHit + darc::kBlockBits == ph.cnt) ph.streak++; else ph.streak = 1;
-            ph.lastHit = ph.cnt; ph.lastPol = pol;
-            if (ph.streak >= 5) {
+            const int slot = (int)(ph.cnt % darc::kBlockBits);
+            if (ph.run[slot] && ph.pol[slot] == pol && ph.last[slot] + darc::kBlockBits == ph.cnt) { if (ph.run[slot] < 255) ph.run[slot]++; } else ph.run[slot] = 1;
+            ph.last[slot] = ph.cnt; ph.pol[slot] = (int8_t)pol;
+            if (ph.run[slot] >= 5) {
                 // lock to the middle of the run of bit-clock phases that all find the block markers: an edge phase decodes isolated bit flips wrongly
-                auto good = [&](int q) { return p_[(q % kPhases + kPhases) % kPhases].streak >= 4 && p_[(q % kPhases + kPhases) % kPhases].lastPol == pol; };
+                auto good = [&](int q) { const Phase& o = p_[(q % kPhases + kPhases) % kPhases]; return o.run[slot] >= 4 && o.pol[slot] == pol; };
                 int lo = p, hi = p;
                 while (p - lo < kPhases - 1 && good(lo - 1)) lo--;
                 while (hi - p < kPhases - 1 - (p - lo) && good(hi + 1)) hi++;
@@ -143,7 +148,7 @@ private:
             int pol; const int d = bicDist(ph.w, &pol);
             if (d <= 3 && pol == lockPol_) { miss_ = 0; nBic_++; } else miss_++;
             end_ += darc::kBlockBits;
-            if (miss_ >= 6) { locked_ = false; nLost_++; for (auto& q : p_) { q.streak = 0; q.lastPol = -1; } }
+            if (miss_ >= 6) { locked_ = false; nLost_++; for (auto& q : p_) q.run.fill(0); }
         }
     }
     void body(const Phase& ph) {
