@@ -91,6 +91,7 @@ struct CwReceiver::Impl {
     std::atomic<bool> resetReq{true}, offsetReq{false}, clearReq{false};
     bool focusReq = false; double focusHz = 0;   // under mu
     std::atomic<float> thrDb{10.f}, toneHz{700.f};
+    std::atomic<bool> singleOn{false}, singleDropReq{false};
     hfdig::Listen listen;          // the sidetone (the focused signal keying a tone) on the sound card: "Listen"
     // receiver thread
     CwTelemetry tel;
@@ -280,9 +281,13 @@ struct CwReceiver::Impl {
             if (Chan* ch = find(hz, 40)) {
                 ch->lastPeak = now;
                 if (!ch->manual) ch->setFreq(ch->f + 0.05 * (hz - ch->f));
-            } else if (!find(hz, 60) && (int)chans.size() < kCwMaxSignals && !skirt(i, v)) {
+            } else if (!singleOn.load() && !find(hz, 60) && (int)chans.size() < kCwMaxSignals && !skirt(i, v)) {
                 add(hz, false);
             }
+        }
+        if (singleDropReq.exchange(false)) {   // single frequency was just turned on: only the focus stays
+            for (const Chan& c : chans) if (c.id != focusId) retire(c);
+            chans.erase(std::remove_if(chans.begin(), chans.end(), [&](const Chan& c) { return c.id != focusId; }), chans.end());
         }
         // signals silent for 30 s are dropped (not the focus); two that drifted onto each other become one
         for (const Chan& c : chans) if (c.id != focusId && now - std::max(c.lastActive, c.lastPeak) > 30) retire(c);
@@ -571,6 +576,11 @@ void CwReceiver::clearSignals() {
     { std::lock_guard<std::mutex> lk(p_->mu); p_->pub.signals.clear(); p_->keptLoad = false; p_->keptIn.clear(); p_->pub.seq++; }
     p_->clearReq = true;
 }
+void CwReceiver::setSingle(bool on) {
+    if (p_->singleOn.exchange(on) == on || !on) return;
+    p_->singleDropReq = true;
+}
+bool CwReceiver::single() const { return p_->singleOn.load(); }
 void CwReceiver::setThresholdDb(float db) { p_->thrDb = std::max(4.f, std::min(30.f, db)); }
 void CwReceiver::setSidetone(bool on) { p_->listen.on = on; }
 void CwReceiver::setSidetoneHz(float hz) { p_->toneHz = std::max(400.f, std::min(1000.f, hz)); }

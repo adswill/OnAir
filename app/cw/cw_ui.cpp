@@ -27,6 +27,7 @@ namespace {
 struct State {
     bool sidetone = false; float pitch = 700, pushedPitch = -1;
     float thrDb = 10;
+    bool single = false; int pushedSingle = -1;
     bool wasRunning = false;
     float pushedVol = -1; bool pushedMute = false; int pushedTone = -1; float pushedThr = -1;
     bool loaded = false;
@@ -50,6 +51,7 @@ void load() {
     S.sidetone = plat::prefs().getB("cwSidetone", false);
     S.pitch = (float)plat::prefs().getD("cwPitch", 700);
     S.thrDb = (float)plat::prefs().getD("cwThreshold", 10);
+    S.single = plat::prefs().getB("cwSingle", false);
 }
 
 const ImVec4 kCallCol(1.0f, 0.82f, 0.36f, 1);
@@ -108,6 +110,9 @@ void presets(App& a) {
     ImGui::SetNextItemWidth(110 * gUi);
     if (ImGui::SliderFloat("##cwthr", &S.thrDb, 6, 24, "%.0f dB")) plat::prefs().setD("cwThreshold", S.thrDb);
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("How far over the noise floor a carrier must be to get a decoder");
+    flowNext(8 * gUi);
+    if (ImGui::Checkbox(tr("Single frequency"), &S.single)) plat::prefs().setB("cwSingle", S.single);
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Decode only the signal you click on the waterfall (no threshold, so a weak signal works too); the skimmer adds no others"));
     flowNext(8 * gUi);
     if (ImGui::Button("Clear")) a.engine.cw().clearSignals();
     flowEnd();
@@ -244,6 +249,7 @@ void tick(App& a) {
     if (!S.wasRunning || S.pitch != S.pushedPitch) { r.setSidetoneHz(S.pitch); S.pushedPitch = S.pitch; }
     if (!S.wasRunning || (int)S.sidetone != S.pushedTone) { r.setSidetone(S.sidetone); S.pushedTone = S.sidetone; }
     if (!S.wasRunning || S.thrDb != S.pushedThr) { r.setThresholdDb(S.thrDb); S.pushedThr = S.thrDb; }
+    if (!S.wasRunning || (int)S.single != S.pushedSingle) { r.setSingle(S.single); S.pushedSingle = S.single; }
     S.wasRunning = true;
 }
 
