@@ -46,7 +46,7 @@ public:
         dec_.reset(); prev_ = cf32(1, 0); ph_ = 0; buf_.assign(2 * kTaps, cf32(0, 0)); pos_ = 0; cntD_ = 0; zprev_ = cf32(1, 0); mean_ = 0; cum_ = 0; incPrev_ = 0; nSamp_ = 0;
         for (auto& p : p_) p = Phase();
         for (int i = 0; i < kPhases; i++) p_[i].next = (double)(i + 1) / kPhases * spb_ + 4.0;
-        locked_ = false; lockP_ = 0; lockPol_ = 0; end_ = 0; miss_ = 0; nBic_ = nGood_ = nFix_ = nBad_ = 0; variant_ = 0; lvl_ = 0; rows_ = 0; havePrev_ = false; recent_.clear();
+        locked_ = false; lockP_ = 0; lockPol_ = 0; end_ = 0; miss_ = 0; nBic_ = nGood_ = nFix_ = nBad_ = nLost_ = 0; variant_ = 0; lvl_ = 0; rows_ = 0; havePrev_ = false; recent_.clear();
         energyAt_ = -1;
     }
     void feed(const cf32* x, size_t n) override {
@@ -72,6 +72,7 @@ public:
         t.facts.push_back({"block markers (BIC)", fmt("%d", nBic_)});
         t.facts.push_back({"blocks good", fmt("%d", nGood_)});
         t.facts.push_back({"blocks corrected", fmt("%d (one or two bit errors repaired)", nFix_)});
+        t.facts.push_back({"timing losses", fmt("%d", nLost_)});
         t.facts.push_back({"blocks bad", fmt("%d (CRC failed, not shown)", nBad_)});
         t.facts.push_back({"subcarrier level", fmt("%.1f dB", lvl_ > 0 ? 20 * std::log10(lvl_) : -99.0)});
         for (auto& r : recent_) t.facts.push_back({"frame", r});
@@ -142,12 +143,25 @@ private:
             int pol; const int d = bicDist(ph.w, &pol);
             if (d <= 3 && pol == lockPol_) { miss_ = 0; nBic_++; } else miss_++;
             end_ += darc::kBlockBits;
-            if (miss_ >= 6) { locked_ = false; for (auto& q : p_) { q.streak = 0; q.lastPol = -1; } }
+            if (miss_ >= 6) { locked_ = false; nLost_++; for (auto& q : p_) { q.streak = 0; q.lastPol = -1; } }
         }
     }
     void body(const Phase& ph) {
+        (void)ph;
+        // the locked bit-clock phase first, then its two neighbours (a different sampling instant can have fewer bit errors); only phases that already hold the whole block
+        const int order[3] = {lockP_, (lockP_ + 1) % kPhases, (lockP_ + kPhases - 1) % kPhases};
+        for (int k = 0; k < 3; k++) {
+            const Phase& q = p_[order[k]];
+            if (q.cnt < end_ + darc::kBodyBits) continue;
+            if (decodeWord(q, k > 0)) return;
+        }
+        nBad_++;
+        if (out) out->bad();
+    }
+    bool decodeWord(const Phase& ph, bool neighbour) {
         uint8_t w[darc::kBodyBits], seq[darc::kBodyBits], d[darc::kBodyBits];
-        for (int i = 0; i < darc::kBodyBits; i++) w[i] = (uint8_t)(ph.ring[(ph.cnt - darc::kBodyBits + i) % kRing] ^ (lockPol_ ? 1 : 0));
+        for (int i = 0; i < darc::kBodyBits; i++) w[i] = (uint8_t)(ph.ring[(end_ + i) % kRing] ^ (lockPol_ ? 1 : 0));
+        (void)neighbour;
         for (int vi = 0; vi < 2; vi++) {
             const int v = (variant_ + vi) & 1;
             darc::scrambleSeq(v, seq);
@@ -169,10 +183,9 @@ private:
             if (fixed) nFix_++; else nGood_++;
             if (out) out->good(0, 0);
             frame(d);
-            return;
+            return true;
         }
-        nBad_++;
-        if (out) out->bad();
+        return false;
     }
     void frame(const uint8_t* bits) {
         uint8_t by[22];
@@ -200,7 +213,7 @@ private:
 
     Decimator dec_; std::vector<float> h_; std::vector<cf32> buf_;
     double r1_ = 1, rs_ = 1, spb_ = 1, winc_ = 0, ph_ = 0, mean_ = 0, cum_ = 0, incPrev_ = 0, energyAt_ = -1;
-    int d2_ = 1, pos_ = 0, cntD_ = 0, lockP_ = 0, lockPol_ = 0, miss_ = 0, nBic_ = 0, nGood_ = 0, nFix_ = 0, nBad_ = 0, variant_ = 0, rows_ = 0;
+    int d2_ = 1, pos_ = 0, cntD_ = 0, lockP_ = 0, lockPol_ = 0, miss_ = 0, nBic_ = 0, nGood_ = 0, nFix_ = 0, nBad_ = 0, nLost_ = 0, variant_ = 0, rows_ = 0;
     uint64_t nSamp_ = 0, end_ = 0; bool locked_ = false, havePrev_ = false; float lvl_ = 0;
     cf32 prev_{1, 0}, zprev_{1, 0}; uint8_t prevBytes_[22] = {0}; Phase p_[kPhases]; std::vector<std::string> recent_;
 };
