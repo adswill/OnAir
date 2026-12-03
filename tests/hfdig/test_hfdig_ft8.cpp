@@ -12,7 +12,9 @@
 #include "dect2/hfdig/hfdig_tel.h"
 #include "dect2/engine/mode_synth.h"
 #include <chrono>
+#include <cstdlib>
 #include <limits>
+#include <thread>
 using namespace ftxtest;
 #include "../common/test_util.h"
 
@@ -38,6 +40,12 @@ static int count(const std::vector<FtxDecode>& d, const std::vector<Station>& st
 
 int main() {
     const int M = 0;   // FT8
+    // a stuck decoder must fail this test, not hold a machine for hours (#776): the run takes about a minute, so after 15 minutes it ends here
+    std::thread([] {
+        std::this_thread::sleep_for(std::chrono::minutes(15));
+        fprintf(stderr, "test_hfdig_ft8: still running after 15 minutes, giving up\n");
+        std::_Exit(3);
+    }).detach();
     const auto t0 = std::chrono::steady_clock::now();
     // 1. the generator's stations (8 messages of 5 kinds), clean enough
     {

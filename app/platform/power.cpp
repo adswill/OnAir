@@ -81,6 +81,23 @@ bool windowOccluded(GLFWwindow*) { return false; }
 void setReceiving(bool) {}
 #endif
 
+bool sessionAway() {
+#if defined(_WIN32)
+    // a disconnected Remote Desktop session or a locked screen has no input desktop to open; asked at most four times a second
+    static double at = -1e9;
+    static bool away = false;
+    const double t = nowSec();
+    if (t - at >= 0.25) {
+        at = t;
+        if (HDESK d = OpenInputDesktop(0, FALSE, DESKTOP_SWITCHDESKTOP)) { CloseDesktop(d); away = false; }
+        else away = true;
+    }
+    return away;
+#else
+    return false;
+#endif
+}
+
 bool sampleUsage(Usage& u) {
     static double lastT = 0;
     const double t = nowSec();

@@ -907,7 +907,10 @@ void SarsatReceiver::setLogCallback(std::function<void(const std::string&)> cb) 
     p_->log = std::move(cb);
 }
 bool SarsatReceiver::telemetry(SarsatTelemetry& out, uint64_t lastSeq) {
-    std::lock_guard<std::mutex> lk(p_->mu);
+    // feed() holds this lock for a whole block, a weak-burst search included: the screen thread must not wait for it, the picture of the
+    // previous poll stays and the next frame asks again (#771: the waterfall stuttered while the receiver worked)
+    std::unique_lock<std::mutex> lk(p_->mu, std::try_to_lock);
+    if (!lk.owns_lock()) return false;
     if (p_->tel.seq <= lastSeq) return false;
     out = p_->tel;
     return true;

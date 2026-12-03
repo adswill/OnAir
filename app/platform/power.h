@@ -13,6 +13,7 @@ namespace power {
 
 bool onBattery();                         // the computer runs on its battery (read again every 10 s; false when the system cannot tell)
 bool windowOccluded(GLFWwindow* window);  // macOS: no part of the window can be seen (covered, another Space, the screen off); false elsewhere
+bool sessionAway();                       // Windows: the input desktop is unreachable (Remote Desktop disconnected, screen locked): drawing then crashes some GL drivers (#783); false elsewhere
 void setReceiving(bool on);               // macOS: while a receiver runs the app is kept out of App Nap (the radio's timers stay on time)
 
 struct ThreadCpu { std::string name; float pct = 0; };   // pct: percent of one core
