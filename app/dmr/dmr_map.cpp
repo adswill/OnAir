@@ -73,7 +73,7 @@ bool pass(const DmrLocation& loc, double now) {
 }
 
 // latest fix of each radio that passes the filters, with its movement track
-std::vector<dect2::MapMarker> dmrMarkers(const DmrTelemetry& t, double now) {
+std::vector<dect2::MapMarker> dmrMarkers(const DmrTelemetry& t, double now, double centreMhz) {
     std::vector<dect2::MapMarker> v;
     for (size_t i = t.locations.size(); i-- > 0;) {
         const DmrLocation& loc = t.locations[i];
@@ -89,6 +89,7 @@ std::vector<dect2::MapMarker> dmrMarkers(const DmrTelemetry& t, double now) {
         m.ageSec = std::max(0.0, now - loc.unixSec);
         char b[64]; snprintf(b, sizeof b, "TG %u, slot %d", loc.dst, loc.slot);
         m.detail = b;
+        if (const std::string f = dmrFixFreqText(loc, centreMhz); !f.empty()) m.detail += ", " + f;
         v.push_back(std::move(m));
     }
     for (auto& m : v) {
@@ -289,7 +290,7 @@ void dmrMap(App& a) {
                 S.map.lat = fl->lat; S.map.lon = fl->lon;
                 S.followSrc = S.selSrc; S.followFix = fl->unixSec; S.followAt = now;
             }
-    const std::vector<dect2::MapMarker> mk = dmrMarkers(t, now);
+    const std::vector<dect2::MapMarker> mk = dmrMarkers(t, now, radioCenterMhz(a));
     ImDrawList* dl = ImGui::GetWindowDrawList();
     dl->PushClipRect(p0, ImVec2(p0.x + size.x, p0.y + size.y), true);
     struct Hit { ImVec2 p; const dect2::MapMarker* m; };
@@ -402,6 +403,7 @@ void dmrMap(App& a) {
                 ImGui::Separator();
                 ImGui::Spacing();
                 ImGui::TextDisabled("TG %u, slot %d", loc->dst, loc->slot);
+                if (const std::string f = dmrFixFreqText(*loc, radioCenterMhz(a)); !f.empty()) ImGui::TextDisabled("Frequency %s", f.c_str());
                 cardSize = ImGui::GetWindowSize();
                 ImGui::End();
             }

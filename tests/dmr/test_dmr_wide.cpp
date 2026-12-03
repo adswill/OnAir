@@ -237,6 +237,13 @@ static void testDmrGrid(double stepKhz, double originHz) {
 }
 
 static void testLocations() {
+    {
+        DmrLocation f; f.carrierId = 1; f.carrierHz = 25000.0;
+        CHECK(dmrFixFreqText(f, 450.0) == "450.02500 MHz", "wide fix freq text '%s'", dmrFixFreqText(f, 450.0).c_str());
+        f.carrierId = 0; f.carrierHz = 0;
+        CHECK(dmrFixFreqText(f, 438.8125) == "438.81250 MHz", "single fix freq text");
+        CHECK(dmrFixFreqText(f, 0).empty(), "no centre, no text");
+    }
     DmrTelemetry a, b, m;
     DmrLocation l; l.hasFix = true;
     l.src = 1; l.unixSec = 100; a.locations.push_back(l);
