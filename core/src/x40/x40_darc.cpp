@@ -126,7 +126,14 @@ private:
             if (out) out->energy();
             if (ph.lastPol == pol && ph.lastHit + darc::kBlockBits == ph.cnt) ph.streak++; else ph.streak = 1;
             ph.lastHit = ph.cnt; ph.lastPol = pol;
-            if (ph.streak >= 3) { locked_ = true; lockP_ = p; lockPol_ = pol; end_ = ph.cnt; miss_ = 0; }
+            if (ph.streak >= 5) {
+                // lock to the middle of the run of bit-clock phases that all find the block markers: an edge phase decodes isolated bit flips wrongly
+                auto good = [&](int q) { return p_[(q % kPhases + kPhases) % kPhases].streak >= 4 && p_[(q % kPhases + kPhases) % kPhases].lastPol == pol; };
+                int lo = p, hi = p;
+                while (p - lo < kPhases - 1 && good(lo - 1)) lo--;
+                while (hi - p < kPhases - 1 - (p - lo) && good(hi + 1)) hi++;
+                locked_ = true; lockP_ = (((lo + hi) / 2) % kPhases + kPhases) % kPhases; lockPol_ = pol; end_ = ph.cnt; miss_ = 0;
+            }
             return;
         }
         if (p != lockP_) return;
