@@ -11230,7 +11230,6 @@ any	任意
 next	下一个
 error	错误
 change	更改
-ready	就绪
 stop	停止
 group	分组
 network	网络
@@ -11244,7 +11243,6 @@ edit	编辑
 Codec	编解码器
 left out	已省略
 Failed	失败
-Access	访问
 Hardware	硬件
 Open in	打开于
 This computer	本机
@@ -11874,7 +11872,6 @@ GPRS cell options (octets 7 - 23): %s	GPRS 小区选项（第 7 - 23 字节）�
 GPS bytes after the fields	字段之后的 GPS 字节
 GSE frames	GSE 帧
 Give a number (1 to 16777215) and a name.	请输入编号（1 至 16777215）和名称。
-Hang time	保持时间
 Hear it now without adding it to the list.	无需加入列表即可立即收听。
 Heard on	收听于
 Height the online predictor assumes the balloon bursts at, while the sonde still climbs. Kilometres. Typical 25 to 35 (a 350 g balloon: about 30).	在线预测器假定探空气球爆裂的高度，探空仪此时仍在上升。单位为公里。典型值 25 至 35（350 克气球约 30）。
