@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
+// Copyright (C) 2026 Maciej Malinowski (webglobepl)
 
 // The new interface: small widgets used by every layout (bordered panes, flat buttons and links, the big frequency
 // digits, the run button, section headings, meters, splitters, tiles and the faceplate modules).
@@ -95,9 +96,8 @@ bool textLink(const char* label) {
     return clicked;
 }
 
-// ---- the SDR++ style frequency readout: digits you can click (upper half up, lower half down) or scroll. With the mouse over it, typing a
-// number sets the digit under the mouse and moves on to the next one, the arrow keys step the digit (up/down) or pick another (left/right),
-// and a double click opens a box to type the whole frequency.
+// ---- Frequency readout: hover a digit to reveal its step buttons; clicking the digit opens the full-frequency editor.
+// Scrolling and typing over a digit still work, as do the arrow keys (up/down step, left/right select).
 bool gFreqHovered = false;   // last frame: the mouse was over the digits (the 1-9 mode keys stay off then)
 
 float freqDigitsImpl(App& a, double& mhzRef, double lo, double hi, const std::function<void(double)>& tune, float fontSize) {
@@ -106,7 +106,6 @@ float freqDigitsImpl(App& a, double& mhzRef, double lo, double hi, const std::fu
     static int keyFrame = -1;            // the frame whose arrow/number keys a readout already took
     const ImGuiID myId = ImGui::GetID("##freqdigits");
     static ImVec2 kbMouse;               // where the mouse was then: moving it gives the digit back to the mouse
-    static double preClickMhz = 0;       // the frequency before the first click of a double click, which the double click undoes
     static char typed[32] = "";
     long long hz = (long long)std::llround(mhzRef * 1e6);
     constexpr int kD = fdigits::kDigits;   // thirteen digits: up to 1000 GHz (10^12 Hz); the arithmetic is ui/freq_digits.h
@@ -117,24 +116,36 @@ float freqDigitsImpl(App& a, double& mhzRef, double lo, double hi, const std::fu
     const float cw = cs.x + 1 * gUi, ch = cs.y;
     ImDrawList* dl = ImGui::GetWindowDrawList();
     const ImVec2 o = ImGui::GetCursorScreenPos();
+    ImFontBaked* digitFont = ImGui::GetFontBaked();
+    const bool editorOpen = ImGui::IsPopupOpen("##freqtype");
+    // The step arrows float above and below the hovered digit in small windows of their own, so the readout keeps its height and a click
+    // on an arrow never reaches what is under it. Moving from the digit onto an arrow keeps that digit's arrows.
+    static ImGuiID arrowOwner = 0;       // the readout the arrows belong to (several readouts share these statics)
+    static int arrowCol = -1;            // the digit they step
+    static ImRect arrowRect[2];          // where they were drawn last frame: up, down
+    const bool mineArrows = arrowOwner == myId && arrowCol >= 0;
+    const bool overArrow = mineArrows && (ImGui::IsMouseHoveringRect(arrowRect[0].Min, arrowRect[0].Max, false)
+                                          || ImGui::IsMouseHoveringRect(arrowRect[1].Min, arrowRect[1].Max, false));
     float x = o.x;
     long long delta = 0;
-    bool leading = true, dbl = false;
+    bool leading = true, edit = false;
     int hovIdx = -1;
-    float digitX[kD];
+    float digitX[kD], digitTop[kD], digitBottom[kD];
     for (int i = 0; i < kD; i++) {
         digitX[i] = x;
         const long long place = fdigits::placeOf(i);
+        // the glyph's own top and bottom, so the arrows sit at the digit and not at the font's line padding
+        const ImFontGlyph* glyph = digitFont->FindGlyph(buf[i]);
+        digitTop[i] = o.y + std::clamp(glyph->Y0 - 1.5f * gUi, 0.f, ch * 0.25f);
+        digitBottom[i] = o.y + std::clamp(glyph->Y1 + 1.5f * gUi, ch * 0.75f, ch);
         ImGui::SetCursorScreenPos(ImVec2(x, o.y));
         ImGui::PushID(i);
         ImGui::InvisibleButton("##d", ImVec2(cw, ch));
         ImGui::PopID();
-        const bool hov = ImGui::IsItemHovered();
-        const ImVec2 p0 = ImGui::GetItemRectMin();
-        const bool upper = ImGui::GetIO().MousePos.y < p0.y + ch * 0.5f;
+        const bool onDigit = ImGui::IsItemHovered();
+        const bool hov = onDigit || (overArrow && i == arrowCol);
+        if (onDigit && ImGui::IsItemClicked(0)) edit = true;
         if (hov) hovIdx = i;
-        if (hov && ImGui::IsMouseDoubleClicked(0)) dbl = true;
-        else if (ImGui::IsItemClicked(0)) { preClickMhz = mhzRef; delta = upper ? place : -place; }
         if (hov && ImGui::GetIO().MouseWheel != 0) {
             // a mouse wheel notch is 1.0 (one step of this digit); a trackpad sends many small values, which add up to a step each time they reach 1
             static float wheelAcc = 0;
@@ -142,11 +153,7 @@ float freqDigitsImpl(App& a, double& mhzRef, double lo, double hi, const std::fu
             if (steps != 0) delta = (long long)steps * place;
             ImGui::GetIO().MouseWheel = 0;
         }
-        if (hov) {
-            dl->AddRectFilled(p0, ImVec2(p0.x + cw, p0.y + ch), IM_COL32(255, 255, 255, 18));
-            const float my = upper ? p0.y + 2 * gUi : p0.y + ch - 2 * gUi;
-            dl->AddTriangleFilled(ImVec2(p0.x + cw * 0.5f - 3 * gUi, upper ? my + 4 * gUi : my - 4 * gUi), ImVec2(p0.x + cw * 0.5f + 3 * gUi, upper ? my + 4 * gUi : my - 4 * gUi), ImVec2(p0.x + cw * 0.5f, my), u32(T.dim));
-        }
+        if (hov) dl->AddRectFilled(ImVec2(x, o.y), ImVec2(x + cw, o.y + ch), IM_COL32(255, 255, 255, 18));
         if (buf[i] != '0') leading = false;
         const bool dim = leading && i < kD - 3;   // leading zeros are shown dim, like SDR++
         char c[2] = {buf[i], 0};
@@ -154,6 +161,8 @@ float freqDigitsImpl(App& a, double& mhzRef, double lo, double hi, const std::fu
         x += cw;
         if (i < kD - 1 && (kD - 1 - i) % 3 == 0) { dl->AddText(ImVec2(x - cs.x * 0.275f, o.y), u32(T.dim), "."); x += cs.x * 0.45f; }   // the dot centred in the gap
     }
+    if (hovIdx >= 0) { arrowOwner = myId; arrowCol = hovIdx; }
+    else if (arrowOwner == myId) arrowCol = -1;
     ImGui::SetCursorScreenPos(ImVec2(x + 8 * gUi, o.y + ch * 0.5f - ImGui::GetTextLineHeight() * 0.35f));
     ImGui::PopFont();
     ImGui::AlignTextToFramePadding();
@@ -184,9 +193,41 @@ float freqDigitsImpl(App& a, double& mhzRef, double lo, double hi, const std::fu
             dl->AddRect(ImVec2(kx, o.y), ImVec2(kx + cw, o.y + ch), u32(T.dim), 2.f);
         }
     }
-    if (dbl) {
-        if (std::fabs(preClickMhz - mhzRef) > 1e-9 && preClickMhz > 0) tune(preClickMhz);   // undo the first click's step
-        snprintf(typed, sizeof typed, "%.6f", preClickMhz > 0 ? preClickMhz : mhzRef);
+    if (arrowOwner == myId && arrowCol >= 0 && !editorOpen && !edit) {
+        const float arrowH = 16 * gUi, ax = digitX[arrowCol];
+        const ImRect r[2] = {ImRect(ax, digitTop[arrowCol] - arrowH, ax + cw, digitTop[arrowCol]),
+                             ImRect(ax, digitBottom[arrowCol], ax + cw, digitBottom[arrowCol] + arrowH)};
+        for (int row = 0; row < 2; ++row) {
+            char name[48];
+            snprintf(name, sizeof name, "##freqarrow%08x_%d", (unsigned)myId, row);
+            ImGui::SetNextWindowPos(r[row].Min);
+            ImGui::SetNextWindowSize(r[row].GetSize());
+            ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0, 0));
+            ImGui::PushStyleVar(ImGuiStyleVar_WindowMinSize, ImVec2(1, 1));
+            ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.f);
+            const ImGuiWindowFlags flags = ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoFocusOnAppearing
+                                         | ImGuiWindowFlags_NoNav | ImGuiWindowFlags_NoBackground | ImGuiWindowFlags_NoScrollWithMouse;
+            if (ImGui::Begin(name, nullptr, flags)) {
+                ImGui::BringWindowToDisplayFront(ImGui::GetCurrentWindow());
+                ImGui::InvisibleButton("##step", r[row].GetSize());
+                const bool on = ImGui::IsItemHovered();
+                if (ImGui::IsItemClicked(0)) delta = row == 0 ? fdigits::placeOf(arrowCol) : -fdigits::placeOf(arrowCol);
+                ImDrawList* adl = ImGui::GetWindowDrawList();
+                adl->AddRectFilled(r[row].Min, r[row].Max, u32(ImVec4(kRail.x, kRail.y, kRail.z, 0.92f)), 3.f * gUi);
+                const float cx = ax + cw * 0.5f, cy = (r[row].Min.y + r[row].Max.y) * 0.5f;
+                const float halfW = std::min(6 * gUi, cw * 0.3f), halfH = 3.5f * gUi, dir = row == 0 ? 1.f : -1.f;
+                adl->AddTriangleFilled(ImVec2(cx - halfW, cy + dir * halfH), ImVec2(cx + halfW, cy + dir * halfH), ImVec2(cx, cy - dir * halfH),
+                                       u32(on ? T.bright : T.dim));
+            }
+            ImGui::End();
+            ImGui::PopStyleVar(3);
+            arrowRect[row] = r[row];
+        }
+    } else if (arrowOwner == myId) {
+        arrowRect[0] = arrowRect[1] = ImRect();
+    }
+    if (edit) {
+        snprintf(typed, sizeof typed, "%.6f", mhzRef);
         ImGui::OpenPopup("##freqtype");
     }
     if (ImGui::BeginPopup("##freqtype")) {
