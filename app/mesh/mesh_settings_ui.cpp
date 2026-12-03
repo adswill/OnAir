@@ -81,10 +81,10 @@ void applyRegion(App& a, int region) {
 // ---------------------------------------------------------------- custom LoRa setting, Meshtastic region
 
 // the standard LoRa bandwidths (SX126x), then the 2.4 GHz ones (SX128x, Meshtastic LORA_24)
-const double* const kBws = dect2::meshCustomBandwidthsHz().data();   // 12 entries: the names below follow them
+const double* const kBws = dect2::meshCustomBandwidthsHz().data();   // 14 entries: the names below follow them
 
-const char* kBwNames[] = {"7.8 kHz", "10.4 kHz", "15.6 kHz", "20.8 kHz", "31.25 kHz", "41.7 kHz", "62.5 kHz", "125 kHz", "250 kHz", "500 kHz",
-                          "812.5 kHz (2.4 GHz)", "1625 kHz (2.4 GHz)"};
+const char* kBwNames[] = {"7.8 kHz", "10.4 kHz", "15.6 kHz", "20.8 kHz", "31.25 kHz", "41.7 kHz", "62.5 kHz", "125 kHz", "203.125 kHz (2.4 GHz)",
+                          "250 kHz", "406.25 kHz (2.4 GHz)", "500 kHz", "812.5 kHz (2.4 GHz)", "1625 kHz (2.4 GHz)"};
 
 const int kNumBws = (int)dect2::meshCustomBandwidthsHz().size();
 
@@ -343,6 +343,13 @@ void loraSettings(App& a) {
     if (ImGui::SmallButton("0x12 MeshCore / LoRa APRS")) { c.sync = 0x12; ch = true; }
     ImGui::SameLine(0, 6 * gUi);
     if (ImGui::SmallButton("0x34 LoRaWAN")) { c.sync = 0x34; ch = true; }
+    if (ImGui::SmallButton("2.4 GHz MeshCore (2450 MHz, 812.5 kHz, SF10, 4/5)")) {
+        c.bwHz = 812500; c.sf = 10; c.cr = 5; c.sync = 0x12; c.mhz = 2450.0; a.freqMhz = 2450.0; ch = true; retune = true;
+    }
+    ImGui::SameLine(0, 6 * gUi);
+    if (ImGui::SmallButton("2.4 GHz Meshtastic LongFast (2450 MHz, 812.5 kHz, SF11, 4/8)")) {
+        c.bwHz = 812500; c.sf = 11; c.cr = 8; c.sync = 0x2B; c.mhz = 2450.0; a.freqMhz = 2450.0; ch = true; retune = true;
+    }
     ImGui::SetNextItemWidth(220 * gUi);
     if (ImGui::InputInt("Preamble (symbols)##mcp", &c.preamble, 1, 4)) { c.preamble = std::max(6, std::min(65535, c.preamble)); ch = true; }
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("Meshtastic 16, MeshCore 32 (SF8 and below) or 16, LoRa APRS and LoRaWAN 8.");

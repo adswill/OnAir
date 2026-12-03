@@ -17,7 +17,7 @@ struct MeshCustomLora {
 
 // The bandwidths the screen offers: the SX126x set, then the 2.4 GHz ones (SX128x, Meshtastic LORA_24). 62.5 kHz is the Spanish SFNarrow and EU narrow presets.
 inline const std::vector<double>& meshCustomBandwidthsHz() {
-    static const std::vector<double> v = {7812.5, 10416.667, 15625, 20833.333, 31250, 41666.667, 62500, 125000, 250000, 500000, 812500, 1625000};
+    static const std::vector<double> v = {7812.5, 10416.667, 15625, 20833.333, 31250, 41666.667, 62500, 125000, 203125, 250000, 406250, 500000, 812500, 1625000};
     return v;
 }
 
