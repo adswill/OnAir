@@ -217,7 +217,8 @@ protected:
         const uint32_t hz = (uint32_t)std::llround(std::min(f, 4.29e9));
         if (hz != sentFreq_) { ok = ok && command(kCmdFreq, hz); sentFreq_ = hz; }
         const int bias = s.biasTee ? 1 : 0;
-        if (bias != sentBias_) {   // at open (sentBias_ unknown) the state is sent too, so "off" really switches it off ok = ok && command(kCmdBiasTee, (uint32_t)bias); }
+        // at open (sentBias_ unknown) the state is sent too, so "off" really switches it off
+        if (bias != sentBias_) { ok = ok && command(kCmdBiasTee, (uint32_t)bias); }
         sentBias_ = bias;
         // the closest gain the tuner has (another radio's server: the gain as asked, in tenths of a dB)
         const int target = (int)std::lround(s.gainDb * 10);
