@@ -89,6 +89,13 @@ int main() {
         // every frequency of every VHF band maps to a band whose step is 25 kHz; 25 kHz channel numbers from 173.8 land on the raster
         for (double f = 173.8; f <= 175.0001; f += 0.025) { const double k = f * 1e6 / 25000.0; CHECK(std::fabs(k - std::round(k)) < 1e-6 && micStepHz(f, rg) == 25000.0, "channel %.3f on the 25 kHz raster", f); }
     }
+    {   // measured carriers snap to the channel raster (the MDC-1200, FleetSync and ham FM lists show them so)
+        CHECK(std::fabs(snapToRasterMhz(439.2644, 12500) - 439.2625) < 1e-9 && std::fabs(snapToRasterMhz(438.5259, 12500) - 438.525) < 1e-9 && std::fabs(snapToRasterMhz(440.0017, 12500) - 440.0) < 1e-9, "12.5 kHz snap");
+        CHECK(std::fabs(snapToRasterMhz(439.2644, 6250) - 439.2625) < 1e-9 && std::fabs(snapToRasterMhz(446.0092, 6250) - 446.00625) < 1e-9, "6.25 kHz snap");
+        CHECK(std::fabs(snapToRasterMhz(146.5200, 5000) - 146.52) < 1e-9 && std::fabs(snapToRasterMhz(146.5224, 5000) - 146.52) < 1e-9 && std::fabs(snapToRasterMhz(146.5026, 5000) - 146.505) < 1e-9, "5 kHz snap");
+        CHECK(snapToRasterMhz(145.1234, 0) == 145.1234, "no raster: unchanged");
+        for (double f = 430.0; f < 440.0; f += 0.00137) { const double s = snapToRasterMhz(f, rasterHz(Service::Mdc, 0)); CHECK(std::fabs(s - f) <= 0.00625 + 1e-9, "never more than half a step off at %.5f", f); }
+    }
     for (int s = 0; s < kServiceCount; s++) { Service back; CHECK(serviceOfFamily(familyOf((Service)s), back) && back == (Service)s, "family round trip"); }
     printf(fails ? "chv_plan: %d FAILED\n" : "chv_plan: all passed\n", fails);
     return fails ? 1 : 0;

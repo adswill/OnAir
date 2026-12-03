@@ -361,8 +361,9 @@ void activity(App& a, chv::Service sv) {
         ImGui::PopFont();
         if (c && ImGui::IsItemHovered()) ImGui::SetTooltip("%s\n%s", c->name.c_str(), tr(c->note.c_str()));
         ImGui::TableNextColumn(); ImGui::PushFont(a.mono, 0); ImGui::Text("%.4f", c ? c->mhz : (r ? r->mhz : 0.0)); ImGui::PopFont();
+        if (!c && r && r->measuredMhz > 0 && ImGui::IsItemHovered()) ImGui::SetTooltip(tr("Measured %.5f MHz (%+.2f kHz from the channel)"), r->measuredMhz, (r->measuredMhz - r->mhz) * 1e3);
         ImGui::TableNextColumn();
-        ImGui::TextUnformatted(c ? c->name.c_str() : tr("off the plan"));
+        ImGui::TextUnformatted(c ? c->name.c_str() : chv::isIdService(sv) ? tr("carrier heard") : tr("off the plan"));   // (MDC-1200 and FleetSync have no plan: any carrier on the raster is a channel)
         if (c && c->duplex()) { ImGui::SameLine(0, 4 * gUi); ImGui::TextDisabled("(+%.3f)", c->txMhz - c->mhz); }
         if (c && !c->minutes.empty() && r && !r->onAir) { ImGui::SameLine(0, 4 * gUi); ImGui::TextDisabled("%s", tr("not on the air now")); }
         ImGui::TableNextColumn();

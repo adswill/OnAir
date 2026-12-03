@@ -427,6 +427,7 @@ struct Slot {
     int id = 0, key = -1;
     std::string label;
     double mhz = 0;
+    double measuredMhz = 0;   // off the plan: where the carrier was measured (mhz is that snapped to the raster)
     bool fixed = false;       // the channelizer sits on the plan frequency (CB, HF: SSB needs an exact reference), else it follows the carrier
     Channelizer ch;
     std::unique_ptr<ChannelRx> rx;
@@ -694,7 +695,11 @@ struct ChanVoiceReceiver::Impl {
         if (!isMic() && key < 0) return nullptr;
         s->key = key;
         if (inPlan) { const auto& ch = plan()[(size_t)key]; s->label = ch.label; s->mhz = ch.mhz; }
-        else if (!isMic()) { dynKey[c.id] = key; char b[24]; snprintf(b, sizeof b, "%.4f", abs / 1e6); s->label = abs > 0 ? b : "?"; s->mhz = abs / 1e6; }
+        else if (!isMic()) {   // off the plan: shown on the channel raster of the service, the measured carrier is kept beside it
+            dynKey[c.id] = key;
+            const double snapped = abs > 0 ? chv::snapToRasterMhz(abs / 1e6, chv::rasterHz(svc, region())) : 0.0;
+            char b[24]; snprintf(b, sizeof b, "%.4f", snapped); s->label = abs > 0 ? b : "?"; s->mhz = snapped; s->measuredMhz = abs / 1e6;
+        }
         else { s->mhz = abs / 1e6; }
         s->fixed = inPlan && fixedSlots();
         double shift = c.hz;
@@ -894,7 +899,7 @@ bool ChanVoiceReceiver::telemetry(ChvTelemetry& out, uint64_t lastSeq) {
     if (wall - I.lastBuild >= 0.1) {
         I.lastBuild = wall;
         ChvTelemetry t;
-        struct SlotView { int key; std::string label; double mhz; bool active, open; double level; int demod; chv::SubTone tone; int id; double width, snr, dev, age; bool fm; bool mic; };
+        struct SlotView { int key; std::string label; double mhz; double measured; bool active, open; double level; int demod; chv::SubTone tone; int id; double width, snr, dev, age; bool fm; bool mic; };
         std::vector<SlotView> sv;
         Service svc; int reg; double span, ctr;
         std::vector<int> scanned; bool scanOn, singleTuner;
@@ -908,7 +913,7 @@ bool ChanVoiceReceiver::telemetry(ChvTelemetry& out, uint64_t lastSeq) {
             if (scanOn) { if (I.scanKeys.empty()) for (int k = 0; k < I.planSize(); k++) scanned.push_back(k); else scanned = I.scanKeys; }
             for (auto& p : I.slots) {
                 Slot& s = *p.second;
-                SlotView v; v.key = s.key; v.label = s.label; v.mhz = s.mhz; v.active = s.active; v.id = s.id; v.width = s.widthHz; v.snr = s.snrDb; v.age = s.ageSec; v.level = s.levelDb;
+                SlotView v; v.key = s.key; v.label = s.label; v.mhz = s.mhz; v.measured = s.measuredMhz; v.active = s.active; v.id = s.id; v.width = s.widthHz; v.snr = s.snrDb; v.age = s.ageSec; v.level = s.levelDb;
                 v.open = s.rx ? I.ctx.act[std::max(0, s.key)].open.load() != 0 && s.key >= 0 : false;
                 v.demod = s.rx ? s.rx->demodNow() : (int)Demod::Wfm;
                 if (s.key >= 0 && s.key < kMaxKeys) { const int ci = I.ctx.act[s.key].ctcss.load(), dc = I.ctx.act[s.key].dcs.load(); if (ci >= 0) { v.tone.ctcssIdx = ci; v.tone.ctcssHz = tones::ctcssHz(ci); } if (dc >= 0) { v.tone.dcsCode = dc / 2; v.tone.dcsInverted = dc & 1; } }
@@ -959,7 +964,7 @@ bool ChanVoiceReceiver::telemetry(ChvTelemetry& out, uint64_t lastSeq) {
             }
             if (svc != Service::Mic) {
                 for (auto& v : sv) if (v.key >= planN || chv::isIdService(svc)) {   // carriers off the plan
-                    ChvChannelRow r; r.key = v.key; r.label = v.label; r.mhz = v.mhz; r.active = v.active; r.open = v.key >= 0 && I.ctx.act[v.key].open.load() != 0; r.levelDb = v.level; r.demod = v.demod; r.tone = v.tone;
+                    ChvChannelRow r; r.key = v.key; r.label = v.label; r.mhz = v.mhz; r.measuredMhz = v.measured; r.active = v.active; r.open = v.key >= 0 && I.ctx.act[v.key].open.load() != 0; r.levelDb = v.level; r.demod = v.demod; r.tone = v.tone;
                     r.playing = v.key == playKey;
                     auto it = I.stats.find(v.key);
                     if (it != I.stats.end()) { r.calls = it->second.calls; r.totalSec = it->second.totalSec; r.lastHeardWall = it->second.lastHeardWall; r.peakDb = it->second.peakDb; r.lastTone = it->second.lastTone; }

@@ -17,6 +17,7 @@
 //   HF: HFGCS primary voice frequencies (4724.0, 8992.0, 11175.0 and 15016.0 kHz USB) and the MARS / Canadian Forces relays named on the same
 //       page; VOLMET frequencies and minute schedules from the public station list of dxinfocentre.com (2025-07).
 #pragma once
+#include <cmath>
 #include <string>
 #include <vector>
 
@@ -86,6 +87,9 @@ double rasterHz(Service s, int region);
 // Default frequency (the middle of the plan: a wide capture holds every channel) and the span the plan covers
 struct Span { double loMhz = 0, hiMhz = 0, centreMhz = 0; };
 Span planSpan(Service s, int region);
+// A measured carrier frequency snapped to the channel raster of a service (absolute grid, multiples of stepHz): 439.2644 MHz on 12.5 kHz is
+// 439.2625. A carrier is never off by more than half a step, so the snapped value is the channel the carrier belongs to.
+inline double snapToRasterMhz(double mhz, double stepHz) { return stepHz >= 1.0 ? std::round(mhz * 1e6 / stepHz) * stepHz / 1e6 : mhz; }
 
 // ---- wireless microphones: the bands a finder searches
 // stepKhz: the carrier raster of the finder in this band (UHF systems: 100 kHz cells; VHF systems: 25 kHz channels). vhf: not part of the default UHF span.
