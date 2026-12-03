@@ -295,8 +295,8 @@ void advancedBody(const Snapshot& sn, bool connected) {
         ImGui::SetNextItemWidth(120 * gUi); ImGui::InputInt(tr("Sync word value (decimal)"), &S.cc.syncWord); S.cc.syncWord = std::max(0, std::min(65535, S.cc.syncWord));
         ImGui::SetNextItemWidth(220 * gUi); ImGui::Combo(tr("Packet mode"), &S.cc.packet, tr("Fixed length\0" "Variable length\0" "Raw pulses (OOK remotes)\0"));
         ImGui::SetNextItemWidth(120 * gUi); ImGui::InputInt(tr("Length (fixed) or longest (variable)"), &S.cc.length); S.cc.length = std::max(1, std::min(60, S.cc.length));
-        ImGui::Checkbox("CRC", &S.cc.crc);
-        ImGui::SetNextItemWidth(120 * gUi); ImGui::Combo(tr("Power"), &S.cc.power, "-30 dBm\0" "-20 dBm\0" "-15 dBm\0" "-10 dBm\0" "0 dBm\0" "+5 dBm\0" "+7 dBm\0" "+10 dBm\0");
+        ImGui::PushID("cc1101"); ImGui::Checkbox("CRC", &S.cc.crc);
+        ImGui::SetNextItemWidth(120 * gUi); ImGui::Combo(tr("Power"), &S.cc.power, "-30 dBm\0" "-20 dBm\0" "-15 dBm\0" "-10 dBm\0" "0 dBm\0" "+5 dBm\0" "+7 dBm\0" "+10 dBm\0"); ImGui::PopID();
     } else {
         ImGui::SetNextItemWidth(120 * gUi); ImGui::InputInt(tr("Channel (11-26)"), &S.z154.channel); S.z154.channel = std::max(11, std::min(26, S.z154.channel));
     }
