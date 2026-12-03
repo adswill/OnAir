@@ -31,6 +31,10 @@ int main() {
     const std::vector<uint8_t> st = encodeStatus("OnAir", s);
     CHECK(rd32(st, 8) == 1);
     CHECK(rd32(st, 21) == 0 && rd32(st, 25) == 14074000);               // dial frequency, quint64
+    s.deGrid = "KO24";
+    const std::vector<uint8_t> sg = encodeStatus("OnAir", s);
+    const std::string gs(sg.begin(), sg.end());
+    CHECK(gs.find("LY1ABC") != std::string::npos && gs.find("KO24") != std::string::npos);   // DE call and grid are carried
     if (fails) { printf("%d failures\n", fails); return 1; }
     printf("ok\n");
     return 0;
