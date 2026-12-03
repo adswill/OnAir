@@ -32,9 +32,10 @@ struct State {
     std::thread th;
     std::atomic<int> busy{0};        // 1 connecting
     std::mutex mu; std::string msg;
-    int kind = 0;                    // 0 nRF24, 1 WiFi, 2 BLE, 3 802.15.4
+    int kind = 0;                    // 0 nRF24, 1 WiFi, 2 BLE, 3 802.15.4, 4 CC1101
     bool listening = false;
-    Nrf24Params nrf; BleParams ble; WifiParams wifi; Ieee154Params z154;
+    Nrf24Params nrf; BleParams ble; WifiParams wifi; Ieee154Params z154; Cc1101Params cc;
+    double ccMHz = 433.92; int ccRate = 4800;
     int wifiMode = 0;                // 0 listen, 1 scan
     int view = 0;
     int selAp = -1;
@@ -75,11 +76,12 @@ void connectAsync(const std::string& only) {
 
 void applyAndStart() {
     std::string err;
-    const int radio = S.kind == 0 ? w::kRadioNrf24 : S.kind == 1 ? w::kRadioWifi : S.kind == 2 ? w::kRadioBle : w::kRadioIeee802154;
+    const int radio = S.kind == 0 ? w::kRadioNrf24 : S.kind == 1 ? w::kRadioWifi : S.kind == 2 ? w::kRadioBle : S.kind == 4 ? w::kRadioCc1101 : w::kRadioIeee802154;
     bool ok = false;
     if (S.kind == 0) { std::vector<uint8_t> a; parseHex(S.addrHex, a); for (int i = 0; i < 5; i++) S.nrf.address[i] = i < (int)a.size() ? a[i] : 0; S.nrf.addrWidth = std::max(3, std::min(5, S.nrf.addrWidth)); ok = S.radio.configure(S.nrf, err); }
     else if (S.kind == 1) { S.wifi.scan = S.wifiMode == 1; ok = S.radio.configure(S.wifi, err); }
     else if (S.kind == 2) { ok = S.radio.configure(S.ble, err); }
+    else if (S.kind == 4) { S.cc.freqKhz = (uint32_t)(S.ccMHz * 1000.0 + 0.5); S.cc.rateBaud = (uint32_t)std::max(100, std::min(500000, S.ccRate)); ok = S.radio.configure(S.cc, err); }
     else ok = S.radio.configure(S.z154, err);
     if (ok) ok = S.radio.start(radio, err);
     S.listening = ok;
@@ -238,6 +240,26 @@ void ieeeTable(const Snapshot& sn) {
     ImGui::EndTable();
 }
 
+void cc1101Table(const Snapshot& sn) {
+    if (sn.cc1101.empty()) { ImGui::TextDisabled("%s", tr("No packets yet. Set the frequency, modulation and data rate of the transmitter, then press Listen.")); return; }
+    if (!ImGui::BeginTable("##e32cc", 7, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_BordersInnerV, ImVec2(0, ImGui::GetContentRegionAvail().y))) return;
+    ImGui::TableSetupScrollFreeze(0, 1);
+    ImGui::TableSetupColumn("UTC"); ImGui::TableSetupColumn("MHz"); ImGui::TableSetupColumn("dBm"); ImGui::TableSetupColumn("LQI"); ImGui::TableSetupColumn("CRC");
+    ImGui::TableSetupColumn(tr("Data (hex, or pulse widths in us)"), ImGuiTableColumnFlags_WidthStretch); ImGui::TableSetupColumn(tr("Text"));
+    ImGui::TableHeadersRow();
+    for (const auto& f : sn.cc1101) {
+        ImGui::TableNextRow();
+        ImGui::TableNextColumn(); ImGui::TextDisabled("%s", dect2::timefmt::clock(f.utc).c_str());
+        ImGui::TableNextColumn(); ImGui::Text("%.3f", f.freqKhz / 1000.0);
+        ImGui::TableNextColumn(); ImGui::Text("%d", f.rssi);
+        ImGui::TableNextColumn(); ImGui::Text("%d", f.lqi);
+        ImGui::TableNextColumn(); ImGui::TextUnformatted(f.raw ? "-" : f.crcOk ? tr("ok") : tr("bad"));
+        ImGui::TableNextColumn(); ImGui::TextUnformatted(f.raw ? f.text.c_str() : f.hex.c_str());
+        ImGui::TableNextColumn(); if (!f.raw) ImGui::TextDisabled("%s", f.text.c_str());
+    }
+    ImGui::EndTable();
+}
+
 void advancedBody(const Snapshot& sn, bool connected) {
     ImGui::TextDisabled("%s", tr("Every parameter of the selected radio. Changes apply with Listen (or Apply while listening)."));
     ImGui::SetNextItemWidth(120 * gUi); ImGui::InputInt(tr("Baud (serial)"), &S.baud, 0, 0);
@@ -265,6 +287,16 @@ void advancedBody(const Snapshot& sn, bool connected) {
         ImGui::SetNextItemWidth(120 * gUi); ImGui::InputInt(tr("Channels (bit mask 37/38/39)"), &S.ble.channelMask); S.ble.channelMask = std::max(1, std::min(7, S.ble.channelMask));
         ImGui::Checkbox(tr("Active scan"), &S.ble.activeScan);
         ImGui::SetNextItemWidth(120 * gUi); ImGui::InputInt(tr("Power (0-7)"), &S.ble.power); S.ble.power = std::max(0, std::min(7, S.ble.power));
+    } else if (S.kind == 4) {
+        ImGui::SetNextItemWidth(120 * gUi); ImGui::InputInt(tr("Receiver bandwidth (kHz)"), &S.cc.rxBwKhz); S.cc.rxBwKhz = std::max(58, std::min(812, S.cc.rxBwKhz));
+        int dv = (int)S.cc.devHz;
+        ImGui::SetNextItemWidth(120 * gUi); if (ImGui::InputInt(tr("FSK deviation (Hz, 0 = default)"), &dv)) S.cc.devHz = (uint32_t)std::max(0, std::min(380000, dv));
+        ImGui::SetNextItemWidth(160 * gUi); ImGui::Combo(tr("Sync word"), &S.cc.syncMode, tr("none\0" "15 of 16 bits\0" "16 of 16 bits\0" "30 of 32 bits\0"));
+        ImGui::SetNextItemWidth(120 * gUi); ImGui::InputInt(tr("Sync word value (decimal)"), &S.cc.syncWord); S.cc.syncWord = std::max(0, std::min(65535, S.cc.syncWord));
+        ImGui::SetNextItemWidth(220 * gUi); ImGui::Combo(tr("Packet mode"), &S.cc.packet, tr("Fixed length\0" "Variable length\0" "Raw pulses (OOK remotes)\0"));
+        ImGui::SetNextItemWidth(120 * gUi); ImGui::InputInt(tr("Length (fixed) or longest (variable)"), &S.cc.length); S.cc.length = std::max(1, std::min(60, S.cc.length));
+        ImGui::PushID("cc1101"); ImGui::Checkbox("CRC", &S.cc.crc);
+        ImGui::SetNextItemWidth(120 * gUi); ImGui::Combo(tr("Power"), &S.cc.power, "-30 dBm\0" "-20 dBm\0" "-15 dBm\0" "-10 dBm\0" "0 dBm\0" "+5 dBm\0" "+7 dBm\0" "+10 dBm\0"); ImGui::PopID();
     } else {
         ImGui::SetNextItemWidth(120 * gUi); ImGui::InputInt(tr("Channel (11-26)"), &S.z154.channel); S.z154.channel = std::max(11, std::min(26, S.z154.channel));
     }
@@ -274,6 +306,7 @@ void advancedBody(const Snapshot& sn, bool connected) {
     ImGui::TextUnformatted(tr("Transmit"));
     if (S.kind == 1) { ImGui::TextDisabled("%s", tr("WiFi is receive only: this radio never transmits WiFi.")); return; }
     if (S.kind == 3) { ImGui::TextDisabled("%s", tr("The firmware does not transmit 802.15.4 yet.")); return; }
+    if (S.kind == 4 && S.cc.packet == 2) { ImGui::TextDisabled("%s", tr("Raw pulse mode only receives.")); return; }
     ImGui::TextColored(ImVec4(0.95f, 0.75f, 0.35f, 1), "%s", tr(Radio::txWarning()));
     if (ImGui::Checkbox(tr("Arm"), &S.armed) && connected) { std::string e; if (!S.radio.setTxEnable(S.armed, e)) { S.armed = false; say(e); } }
     ImGui::SameLine();
@@ -289,6 +322,7 @@ void advancedBody(const Snapshot& sn, bool connected) {
         std::string e;
         bool ok;
         if (S.kind == 0) ok = S.radio.sendNrf24(d, S.noAck, e);
+        else if (S.kind == 4) ok = S.radio.sendCc1101(d, e);
         else { const uint8_t a[6] = {0xC0, 0x4F, 0x41, 0x49, 0x52, 0x01}; ok = S.radio.sendBle(S.bleAdvType, a, d, e); }
         say(ok ? tr("sent") : e);
     }
@@ -338,12 +372,14 @@ void windowPanel(App& a) {
     if (ImGui::Button(tr("Disconnect"))) { S.radio.disconnect(); S.listening = false; S.armed = false; ImGui::End(); return; }
     // radio and the simple controls (receive first)
     struct K { const char* name; int bit; };
-    static const K ks[] = {{"nRF24", w::kBitNrf24}, {"WiFi", w::kBitWifi}, {"Bluetooth LE", w::kBitBle}, {"802.15.4", w::kBitIeee802154}};
-    for (int i = 0; i < 4; i++) {
+    static const K ks[] = {{"nRF24", w::kBitNrf24}, {"WiFi", w::kBitWifi}, {"Bluetooth LE", w::kBitBle}, {"802.15.4", w::kBitIeee802154}, {"CC1101 (sub-GHz)", w::kBitCc1101}};
+    for (int i = 0; i < 5; i++) {
         if (!(sn.info.radios & ks[i].bit)) continue;
         if (i) ImGui::SameLine();
-        if (ImGui::RadioButton(ks[i].name, S.kind == i) && S.kind != i) { if (S.listening) stopListening(); S.kind = i; S.view = 0; S.selAp = -1; }
+        if (ImGui::RadioButton(i == 4 ? tr(ks[i].name) : ks[i].name, S.kind == i) && S.kind != i) { if (S.listening) stopListening(); S.kind = i; S.view = 0; S.selAp = -1; }
     }
+    if (sn.info.name.find("T-Embed") != std::string::npos && sn.info.chip == w::kChipEsp32S3)
+        ImGui::TextDisabled("%s", tr("LilyGO T-Embed CC1101 detected: the CC1101 (sub-GHz) radio and the nRF24 module are on this board."));
     if (!(sn.info.radios & w::kBitNrf24)) ImGui::TextDisabled("%s", tr("No nRF24 module found on the SPI bus (check the wiring and the 3.3 V supply)."));
     if (S.kind == 0) {
         static const int rates[3] = {250, 1000, 2000};
@@ -351,6 +387,11 @@ void windowPanel(App& a) {
         ImGui::SetNextItemWidth(110 * gUi); ImGui::InputInt(tr("Channel"), &S.nrf.channel); S.nrf.channel = std::max(0, std::min(125, S.nrf.channel));
         ImGui::SameLine(); ImGui::TextDisabled("%d MHz", 2400 + S.nrf.channel);
         ImGui::SameLine(); ImGui::SetNextItemWidth(120 * gUi); if (ImGui::Combo("##e32rate", &ri, "250 kbit/s\0" "1 Mbit/s\0" "2 Mbit/s\0")) S.nrf.rateKbps = rates[ri];
+    } else if (S.kind == 4) {
+        ImGui::SetNextItemWidth(130 * gUi); ImGui::InputDouble(tr("Frequency (MHz)"), &S.ccMHz, 0.0, 0.0, "%.4f");
+        ImGui::SameLine(); ImGui::SetNextItemWidth(120 * gUi); ImGui::Combo("##e32ccm", &S.cc.modulation, "2-FSK\0" "GFSK\0" "OOK / ASK\0" "4-FSK\0");
+        ImGui::SameLine(); ImGui::SetNextItemWidth(120 * gUi); ImGui::InputInt(tr("Data rate (baud)"), &S.ccRate, 0, 0);
+        if (!dect2::esp32::freqInChipBands(S.ccMHz)) ImGui::TextDisabled("%s", tr("The CC1101 tunes 300-348, 387-464 and 779-928 MHz only."));
     } else if (S.kind == 1) {
         ImGui::SetNextItemWidth(160 * gUi); ImGui::Combo("##e32wm", &S.wifiMode, tr("Listen (all channels)\0Scan (active)\0"));
         if (S.wifiMode == 0 && S.wifi.channel == 0) { /* hop */ }
@@ -364,7 +405,7 @@ void windowPanel(App& a) {
     // results get what is left after the Advanced header (collapsed: one line)
     const float avail = ImGui::GetContentRegionAvail().y;
     ImGui::BeginChild("##e32res", ImVec2(0, S.advOpen ? avail * 0.45f : avail - ImGui::GetFrameHeightWithSpacing() * 1.4f));
-    if (S.kind == 0) nrfTables(sn); else if (S.kind == 1) wifiTables(sn); else if (S.kind == 2) bleTable(sn); else ieeeTable(sn);
+    if (S.kind == 0) nrfTables(sn); else if (S.kind == 1) wifiTables(sn); else if (S.kind == 2) bleTable(sn); else if (S.kind == 4) cc1101Table(sn); else ieeeTable(sn);
     ImGui::EndChild();
     advanced(sn, connected);
     ImGui::End();

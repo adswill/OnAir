@@ -24,7 +24,7 @@ using Bytes = std::vector<uint8_t>;
 struct FakeHal : onair::Hal {
     std::mutex mu;
     std::deque<std::pair<uint8_t, Bytes>> rxq;
-    Bytes nrfCfg, wifiCfg, bleCfg;
+    Bytes nrfCfg, wifiCfg, bleCfg, ccCfg;
     std::vector<Bytes> txs;
     int started = 0, stops = 0;
     uint8_t mask = w::kBitNrf24 | w::kBitBle | w::kBitWifi;
@@ -36,7 +36,7 @@ struct FakeHal : onair::Hal {
     const char* name() override { return "Simulated ESP32"; }
     uint8_t configure(uint8_t r, const uint8_t* p, size_t n) override {
         std::lock_guard<std::mutex> l(mu);
-        (r == w::kRadioNrf24 ? nrfCfg : r == w::kRadioWifi ? wifiCfg : bleCfg).assign(p, p + n);
+        (r == w::kRadioNrf24 ? nrfCfg : r == w::kRadioWifi ? wifiCfg : r == w::kRadioCc1101 ? ccCfg : bleCfg).assign(p, p + n);
         return w::kOk;
     }
     uint8_t start(uint8_t) override { std::lock_guard<std::mutex> l(mu); started++; return w::kOk; }
@@ -243,6 +243,34 @@ int main() {
         Q.stop = true;
     }
 
+    // ---- CC1101 (T-Embed CC1101 and similar boards): config round trip, a received packet in the list, transmit refused before Arm
+    {
+        { std::lock_guard<std::mutex> l(P->hal.mu); P->hal.mask |= w::kBitCc1101; }
+        Cc1101Params cp; cp.freqKhz = 868300; cp.modulation = 1; cp.rateBaud = 38400; cp.rxBwKhz = 100; cp.devHz = 20000; cp.syncMode = 3; cp.syncWord = 0x2DD4;
+        cp.packet = 0; cp.length = 12; cp.crc = false; cp.power = 6;
+        CHECK(R.configure(cp, err), "cc1101 config: %s", err.c_str());
+        {
+            std::lock_guard<std::mutex> l(P->hal.mu);
+            const Bytes want = {0xCC, 0x3F, 0x0D, 0x00, 1, 0x00, 0x96, 0x00, 0x00, 100, 0, 0x20, 0x4E, 0, 0, 3, 0xD4, 0x2D, 0, 12, 0, 6};
+            CHECK(P->hal.ccCfg == want, "all CC1101 parameters arrive (%zu bytes)", P->hal.ccCfg.size());
+        }
+        CHECK(R.start(w::kRadioCc1101, err), "start cc1101: %s", err.c_str());
+        // t_ms | flags (crc ok) | rssi -71 | lqi 90 | 868300 kHz | len 5 | "hello"
+        P->hal.inject(w::kRadioCc1101, Bytes({1, 0, 0, 0, 1, (uint8_t)(int8_t)-71, 90, 0xCC, 0x3F, 0x0D, 0x00, 5, 'h', 'e', 'l', 'l', 'o'}));
+        waitFor([&] { return !R.snapshot().cc1101.empty(); });
+        const Snapshot cs = R.snapshot();
+        CHECK(cs.cc1101.size() == 1 && cs.cc1101[0].hex == "68656c6c6f" && cs.cc1101[0].text == "hello" && cs.cc1101[0].rssi == -71 && cs.cc1101[0].lqi == 90 &&
+              cs.cc1101[0].crcOk && cs.cc1101[0].freqKhz == 868300 && !cs.cc1101[0].raw, "CC1101 packet decoded into the list");
+        // raw: three pulses 300, 600, 1200 us, first pulse high
+        P->hal.inject(w::kRadioCc1101, Bytes({2, 0, 0, 0, 2 | 4, 0, 0, 0xCC, 0x3F, 0x0D, 0x00, 3, 0x2C, 0x01, 0x58, 0x02, 0xB0, 0x04}));
+        waitFor([&] { return R.snapshot().cc1101.size() == 2; });
+        const Snapshot rs = R.snapshot();
+        CHECK(rs.cc1101.size() == 2 && rs.cc1101[0].raw && rs.cc1101[0].firstHigh && rs.cc1101[0].pulses == 3 && rs.cc1101[0].text == "300 600 1200", "CC1101 raw pulses decoded");
+        CHECK(R.sendCc1101({1, 2, 3}, err) == false && err.find("Arm") != std::string::npos, "CC1101 transmit refused before Arm: %s", err.c_str());
+        { std::lock_guard<std::mutex> l(P->hal.mu); CHECK(P->hal.txs.empty(), "nothing reached the CC1101 transmitter"); }
+        CHECK(!R.sendCc1101(Bytes(61, 0), err), "61 bytes refused on the host");
+    }
+
     // ---- transmit: Arm, then the bytes arrive exactly; BLE advertising; a bad length is refused on the host
     CHECK(R.setTxEnable(true, err), "arm: %s", err.c_str());
     CHECK(R.sendNrf24({0xDE, 0xAD, 0xBE, 0xEF}, true, err), "send: %s", err.c_str());
@@ -255,6 +283,8 @@ int main() {
     CHECK(!R.sendNrf24(Bytes(33, 0), false, err), "33 bytes refused: %s", err.c_str());
     const uint8_t baddr[6] = {1, 2, 3, 4, 5, 6};
     CHECK(R.sendBle(3, baddr, {2, 1, 6}, err), "ble advertise: %s", err.c_str());
+    CHECK(R.sendCc1101({9, 8, 7}, err), "cc1101 send: %s", err.c_str());
+    { std::lock_guard<std::mutex> l(P->hal.mu); CHECK(P->hal.txs.back() == Bytes({w::kRadioCc1101, 0, 3, 9, 8, 7}), "CC1101 TX bytes arrive once armed"); }
     CHECK(R.setTxEnable(false, err) && !R.sendNrf24({1}, false, err), "disarm closes the gate");
 
     // ---- damaged and noisy line

@@ -149,6 +149,7 @@ struct Radio::Impl {
         case w::kRxBle: rxBle(p, n); break;
         case w::kRxIeee802154: rxIeee(p, n); break;
         case w::kRxWifi: rxWifi(p, n); break;
+        case w::kRxCc1101: rxCc(p, n); break;
         case w::kTxDone: if (n >= 2) txResult = p[1]; break;
         case w::kLog: note(std::string((const char*)p, n)); break;
         case w::kStats: if (n >= 12) { s.devUptimeMs = p[0] | (p[1] << 8) | (p[2] << 16) | ((uint32_t)p[3] << 24); s.devFrames = p[4] | (p[5] << 8) | (p[6] << 16) | ((uint32_t)p[7] << 24); s.devBad = p[8] | (p[9] << 8) | (p[10] << 16) | ((uint32_t)p[11] << 24); } break;
@@ -156,6 +157,28 @@ struct Radio::Impl {
         }
     }
 
+    void rxCc(const uint8_t* p, size_t n) {   // kRxCc1101 (onair_wire.h)
+        if (n < w::kRxCc1101Head) return;
+        const size_t len = p[11];
+        const bool raw = p[4] & 2;
+        const size_t bytes = raw ? len * 2 : len;
+        if (n < w::kRxCc1101Head + bytes) return;
+        s.devUptimeMs = p[0] | (p[1] << 8) | (p[2] << 16) | ((uint32_t)p[3] << 24);
+        Cc1101Packet o;
+        o.utc = nowUtc(); o.timeSec = (double)s.devUptimeMs / 1e3; o.crcOk = p[4] & 1; o.raw = raw; o.firstHigh = p[4] & 4;
+        o.rssi = (int8_t)p[5]; o.lqi = p[6];
+        o.freqKhz = p[7] | (p[8] << 8) | (p[9] << 16) | ((uint32_t)p[10] << 24);
+        const uint8_t* d = p + w::kRxCc1101Head;
+        if (raw) {
+            o.pulses = (int)len;
+            for (size_t i = 0; i < len; i++) { o.text += std::to_string(d[i * 2] | (d[i * 2 + 1] << 8)); if (i + 1 < len) o.text += ' '; }
+        } else {
+            static const char* hx = "0123456789abcdef";
+            for (size_t i = 0; i < len; i++) { o.hex += hx[d[i] >> 4]; o.hex += hx[d[i] & 15]; o.text += (d[i] >= 32 && d[i] < 127) ? (char)d[i] : '.'; }
+        }
+        s.cc1101.insert(s.cc1101.begin(), o);
+        if (s.cc1101.size() > kCc1101PacketsMax) s.cc1101.pop_back();
+    }
     void addNrfFrame(const nrf24::Frame& f, int rateKbps, bool weak) {
         Nrf24Telemetry& t = s.nrf;
         Nrf24Frame o;
@@ -332,6 +355,21 @@ bool Radio::configure(const WifiParams& c, std::string& err) {
 }
 bool Radio::configure(const Ieee154Params& c, std::string& err) {
     return p_->ackOk(w::kConfig, {w::kRadioIeee802154, (uint8_t)c.channel, (uint8_t)c.promiscuous}, err);
+}
+bool Radio::configure(const Cc1101Params& c, std::string& err) {
+    std::vector<uint8_t> v;
+    auto u32 = [&](uint32_t x) { for (int i = 0; i < 4; i++) v.push_back((uint8_t)(x >> (8 * i))); };
+    auto u16 = [&](int x) { v.push_back((uint8_t)x); v.push_back((uint8_t)(x >> 8)); };
+    put(v, w::kRadioCc1101); u32(c.freqKhz); put(v, c.modulation); u32(c.rateBaud); u16(c.rxBwKhz); u32(c.devHz);
+    put(v, c.syncMode); u16(c.syncWord); put(v, c.packet); put(v, c.length); put(v, c.crc); put(v, c.power);
+    return p_->ackOk(w::kConfig, v, err);
+}
+bool Radio::sendCc1101(const std::vector<uint8_t>& d, std::string& err) {
+    if (d.empty() || d.size() > 60) { err = "a CC1101 packet is 1 to 60 bytes"; return false; }
+    std::vector<uint8_t> v = {w::kRadioCc1101, 0, (uint8_t)d.size()};
+    v.insert(v.end(), d.begin(), d.end());
+    p_->txResult = -1;
+    return p_->ackOk(w::kTx, v, err);
 }
 bool Radio::start(int radio, std::string& err) { return p_->ackOk(w::kStart, {(uint8_t)radio}, err); }
 bool Radio::stop(std::string& err) { return p_->ackOk(w::kStop, {}, err); }

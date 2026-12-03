@@ -45,3 +45,13 @@ Wiring (default, editable at the top of the sketch): nRF24 SCK 18, MISO 19, MOSI
 ## Open items
 
 Real-hardware test on ESP32 + nRF24L01+ (owner or community); WiFi transport; Windows COM port support; 5 GHz WiFi on ESP32-C5.
+
+## LilyGO T-Embed CC1101 (Plus)
+
+PlatformIO env `t-embed-cc1101` (ESP32-S3, `-DONAIR_BOARD_T_EMBED_CC1101`); pins live in `firmware/esp32/onair_esp32/board_t_embed_cc1101.h`, taken from LilyGO's public T-Embed-CC1101 repository README (pin numbers are facts, no code copied).
+
+- Shared SPI: SCK 11, MISO 10, MOSI 9. CC1101: CS 12, GDO0 3, GDO2 38 (GDO names inferred from the repo's `BOARD_LORA_IO0/IO2`), band switches SW1 47, SW0 48 (315 MHz = 1,0; 434 = 1,1; 868/915 = 0,1). nRF24: CSN 44, CE 43. Power enable 15 (driven high at boot).
+- Wire protocol (appended, version stays 1): radio 5 `kRadioCc1101` (mask bit 16), `kConfig` 22 bytes (frequency, 2-FSK / GFSK / OOK / 4-FSK, data rate, RX bandwidth, deviation, sync mode and word, fixed / variable / raw packet mode, length, CRC, power), `kTx` flags|len|data, `kRxCc1101` (0x95: payload, RSSI, LQI, CRC ok, frequency; raw mode carries GDO0 pulse widths in microseconds). A frequency outside 300-348, 387-464, 779-928 MHz is `kBadParams` (what the chip can tune); there is no other limit. Transmit stays behind `kTxEnable`.
+- The driver (`cc1101.h`) is written from the TI CC1101 datasheet (SWRS061). The nRF24 keeps working on the same bus.
+- OnAir: the ESP32 panel offers "CC1101 (sub-GHz)" with frequency, modulation and data rate up front, the rest under Advanced, and a packet list; the T-Embed board is recognised from the HELLO_ACK chip and name.
+- Untested on hardware: the whole firmware path, the band-switch levels, the GDO pins, the PATABLE power steps and the raw mode are unverified. The loopback test (`tests/esp32`) covers config round trip, RX decode and TX refusal before Arm.

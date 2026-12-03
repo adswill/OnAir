@@ -37,13 +37,14 @@ enum : uint8_t {
     kRxBle = 0x91,
     kRxIeee802154 = 0x92,
     kRxWifi = 0x93,
+    kRxCc1101 = 0x95,   // below (0x94 is kTxDone)
     kTxDone = 0x94,     // u8 radio, u8 result (0 sent / acknowledged, 1 no acknowledge, 2 error)
     kLog = 0xA0,        // text
     kStats = 0xA1,      // u32 uptime ms, u32 frames received, u32 dropped
 };
 
-enum Radio : uint8_t { kRadioNrf24 = 1, kRadioBle = 2, kRadioIeee802154 = 3, kRadioWifi = 4 };
-enum RadioBit : uint8_t { kBitNrf24 = 1, kBitBle = 2, kBitIeee802154 = 4, kBitWifi = 8 };
+enum Radio : uint8_t { kRadioNrf24 = 1, kRadioBle = 2, kRadioIeee802154 = 3, kRadioWifi = 4, kRadioCc1101 = 5 };
+enum RadioBit : uint8_t { kBitNrf24 = 1, kBitBle = 2, kBitIeee802154 = 4, kBitWifi = 8, kBitCc1101 = 16 };
 enum Chip : uint8_t { kChipUnknown = 0, kChipEsp32 = 1, kChipEsp32S3 = 2, kChipEsp32C3 = 3, kChipEsp32C6 = 4, kChipEsp32H2 = 5, kChipEsp32S2 = 6, kChipSimulator = 255 };
 enum Status : uint8_t { kOk = 0, kUnsupported = 1, kBadParams = 2, kHwFail = 3, kTxDisabled = 4, kBusy = 5, kBadVersion = 6 };
 
@@ -69,6 +70,18 @@ constexpr size_t kRxNrf24Head = 4 + 8;
 // ---- kRxWifi: t_ms u32 | rssi i8 | channel u8 | kind u8 (0 beacon / scan result, 1 probe request, 2 probe response, 3 deauthentication, 4 disassociation,
 //   5 data frame: a client talking to an access point) | mac[6] (transmitter) | bssid[6] | reason u16 (kind 3, 4) | auth u8 (0 open, 1 WEP, 2 WPA, 3 WPA2,
 //   4 WPA/WPA2, 5 WPA3, 6 WPA2/WPA3, 7 enterprise, 255 unknown / not a beacon) | ssidLen u8 | ssid[ssidLen]
+
+// ---- CC1101 sub-GHz transceiver (T-Embed CC1101 and other boards with one; parameters per the TI datasheet), appended in protocol 1 without a version bump.
+//   kConfig, 22 bytes after the radio byte: freqKHz u32 (300000-348000, 387000-464000, 779000-928000: what the chip can tune) | modulation u8 (0 2-FSK,
+//   1 GFSK, 2 OOK/ASK, 3 4-FSK) | rate u32 (data rate, baud, 100..500000) | rxBwKHz u16 (receiver filter, nearest setting is used) | devHz u32 (FSK
+//   deviation, 0 = chip default) | syncMode u8 (0 none, 1 15/16 bits, 2 16/16, 3 30/32) | syncWord u16 | packet u8 (0 fixed length, 1 variable length,
+//   2 raw: GDO0 pulse widths, no packet engine) | length u8 (fixed length, or the longest accepted) | crc u8 (0 off, 1 on) | power u8 (0..7: about -30, -20,
+//   -15, -10, 0, +5, +7, +10 dBm). A frequency the chip cannot tune is kBadParams; there is no other limit.
+//   kTx: radio | flags u8 (0) | len u8 (1..60) | data[len]. Refused until kTxEnable, like every radio; not in raw mode.
+// ---- kRxCc1101: t_ms u32 | flags u8 (bit 0 = CRC ok or CRC off, bit 1 = raw, bit 2 = raw: the first pulse was high) | rssi i8 (dBm) | lqi u8 | freqKHz u32
+//   | len u8 | data[len]. Raw: data is len u16 (LE) pulse widths in microseconds, alternating levels.
+constexpr size_t kCc1101ConfigLen = 1 + 22;
+constexpr size_t kRxCc1101Head = 4 + 1 + 1 + 1 + 4 + 1;
 
 inline uint16_t crc16(const uint8_t* p, size_t n, uint16_t crc = 0xFFFF) {
     for (size_t i = 0; i < n; i++) {
