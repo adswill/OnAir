@@ -142,7 +142,7 @@ jobs:
     needs: [version, windows-parts]
     if: ${{ !cancelled() && needs.version.outputs.skip != 'true' && (github.event_name != 'workflow_dispatch' || inputs.platform == 'all' || inputs.platform == 'windows') }}
     runs-on: ubuntu-24.04   # cross-built on Linux with Homebrew's mingw-w64 (.github/actions/release-setup)
-    timeout-minutes: 60
+    timeout-minutes: 150   # a cache miss on the compile parts means a full build (about 110 min)
     outputs:
       built: ${{ steps.setup.outputs.have }}
     env:
