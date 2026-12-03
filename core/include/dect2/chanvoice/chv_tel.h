@@ -33,8 +33,9 @@ struct ChvChannelRow {
     int number = 0;
     std::string label;
     std::string name;
-    double mhz = 0;
+    double mhz = 0;                   // off the plan: the carrier snapped to the channel raster of the service
     double txMhz = 0;
+    double measuredMhz = 0;           // off the plan: the carrier as measured (0: a plan channel)
     bool active = false;              // a carrier is on the channel now
     bool open = false;                // and the squelch is open
     bool playing = false;

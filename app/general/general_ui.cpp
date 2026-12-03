@@ -23,6 +23,7 @@
 #include "general/general_vfoab.h"
 #include "general/general_panels.h"
 #include "ui/touch.h"
+#include "../ui/input_map.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -38,8 +39,8 @@ bool freqStepArrow(const char* id, ImGuiDir dir);
 
 namespace {
 
-const double kSteps[] = {10, 100, 1000, 2500, 5000, 6250, 8333.333333, 9000, 10000, 12500, 25000, 50000, 100000};
-const char* const kStepNames[] = {"10 Hz", "100 Hz", "1 kHz", "2.5 kHz", "5 kHz", "6.25 kHz", "8.33 kHz", "9 kHz", "10 kHz", "12.5 kHz", "25 kHz", "50 kHz", "100 kHz"};
+const double kSteps[] = {10, 100, 1000, 2500, 5000, 6250, 8333.333333, 9000, 10000, 12500, 15000, 25000, 50000, 100000};
+const char* const kStepNames[] = {"10 Hz", "100 Hz", "1 kHz", "2.5 kHz", "5 kHz", "6.25 kHz", "8.33 kHz", "9 kHz", "10 kHz", "12.5 kHz", "15 kHz", "25 kHz", "50 kHz", "100 kHz"};
 constexpr int kNumSteps = (int)(sizeof kSteps / sizeof *kSteps);
 const double kDeemph[] = {0, 50, 75, 750};
 const char* const kDeemphNames[] = {"off", "50 us", "75 us", "750 us"};
@@ -112,7 +113,7 @@ const dect2::GeneralTelemetry& T(const App& a) { return isSw(a) ? a.rx.shortwave
 dect2::GeneralReceiver& grx(App& a) { return isSw(a) ? a.engine.shortwave().general() : a.engine.general(); }
 
 bool nrOffered(int demod) { return demod == dect2::GenNfm || demod == dect2::GenWfm || demod == dect2::GenAm; }   // speech: not SSB data, CW or music
-const int kDefStep[dect2::GenDemodCount] = {9, 11, 2, 1, 1, 1, 1, 2, 1};   // 12.5 kHz NFM, 50 kHz WFM, 1 kHz AM, 100 Hz SSB / CW / DSB / CW-L, 1 kHz RAW
+const int kDefStep[dect2::GenDemodCount] = {9, 12, 2, 1, 1, 1, 1, 2, 1};   // 12.5 kHz NFM, 50 kHz WFM, 1 kHz AM, 100 Hz SSB / CW / DSB / CW-L, 1 kHz RAW
 
 void load() {
     if (S.loaded) return;
@@ -1620,6 +1621,12 @@ void generalPlotMouse(App& a, int plotId) {
         plt::PlotLine("##gtunehere", lx, ly, 2, ls);
         ImGui::SetTooltip("click to listen on %.4f MHz", to / 1e6);
     }
+}
+
+double generalStepHz(const App&) {   // the step the wheel uses now (the Controls setting, or the mode's own)
+    load();
+    const int s = inputmap::settings().stepHz;
+    return s > 0 ? (double)s : stepHz();
 }
 
 // The mouse wheel (View > Controls: Tune by step) in the general receiver: moves the listening channel by n steps (#409)

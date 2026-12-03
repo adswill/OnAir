@@ -378,7 +378,7 @@ protected:
             const bool agc = radioFlag(s, "rtlagc");
             if (agc != agc_ && rtl().set_agc_mode(dev_, agc ? 1 : 0) == 0) agc_ = agc;
         }
-        if (rtl().set_bias_tee && s.biasTee != bias_) {
+        if (rtl().set_bias_tee && (!live || s.biasTee != bias_)) {   // at open the state is always written, a dongle can power up with the bias-tee on
             if (rtl().set_bias_tee(dev_, s.biasTee ? 1 : 0) == 0) bias_ = s.biasTee;
             else if (s.biasTee) { DIAG(821014, "The RTL-SDR refused to switch the antenna bias-tee on, so the antenna gets no power."); fprintf(stderr, "RTL-SDR: the radio refused the bias-tee\n"); fflush(stderr); }
         }

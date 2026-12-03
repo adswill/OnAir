@@ -600,7 +600,7 @@ private:
                 dev_->setGain(SOAPY_SDR_RX, ch, el, std::min(std::max(atof(kv.second.c_str()), r.minimum()), r.maximum()));
             } catch (...) {}   // not an element of this radio (the setting of another one)
         }
-        if (!biasKey_.empty() && s.biasTee != bias_) {
+        if (!biasKey_.empty() && (!live || s.biasTee != bias_)) {   // at open the state is always written
             try { dev_->writeSetting(biasKey_, s.biasTee ? "true" : "false"); bias_ = s.biasTee; } catch (...) {}
         }
         return true;

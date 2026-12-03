@@ -86,7 +86,7 @@ inline std::string mhzText(double mhz) {
 }
 
 // The tuning step choices of the big up / down buttons, 1 Hz .. 10 MHz.
-inline const double* tuneSteps(int& n) { static const double s[] = {1, 10, 100, 1e3, 5e3, 6.25e3, 9e3, 10e3, 12.5e3, 25e3, 100e3, 200e3, 1e6, 10e6}; n = (int)(sizeof s / sizeof *s); return s; }
+inline const double* tuneSteps(int& n) { static const double s[] = {1, 10, 100, 1e3, 5e3, 6.25e3, 9e3, 10e3, 12.5e3, 15e3, 25e3, 100e3, 200e3, 1e6, 10e6}; n = (int)(sizeof s / sizeof *s); return s; }
 inline const char* stepLabel(double hz, char* buf, size_t n) {
     if (hz >= 1e6) snprintf(buf, n, "%g MHz", hz / 1e6);
     else if (hz >= 1e3) snprintf(buf, n, "%g kHz", hz / 1e3);

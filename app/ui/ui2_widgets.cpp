@@ -286,7 +286,11 @@ float freqDigits(App& a, float fontSize) {
         if (c.active && c.reachable(hwHz)) hwHz = c.rfToIf(hwHz);
     }
     const fmodel::Freqs f = fmodel::compute(listenMhz(a) * 1e6, 0, centreMhz * 1e6, hwHz);
-    const std::string line = fmodel::secondaryLine(f, showCentre == 1);
+    std::string line = fmodel::secondaryLine(f, showCentre == 1);
+    {   // the tuning step the wheel and the Step keys use, in small text to the right of the readout
+        const std::string st = std::string(tr("step")) + " " + fdigits::stepText(currentTuneStepHz(a));
+        line = line.empty() ? st : st + "   " + line;
+    }
     if (!line.empty()) {
         const ImVec2 p = hzPos;
         const float fs = ImGui::GetFontSize() * 0.85f;

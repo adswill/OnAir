@@ -1929,6 +1929,11 @@ static double gWfScrollLo = 0, gWfScrollHi = 0; static bool gWfScrollPending = f
 // The tuning step in Hz: the setting, or the mode's own
 static double wheelStepHz(const App& a) { return inputmap::stepHzFor(inputmap::settings(), ownTuneGridMhz(a) * 1e6); }
 
+double currentTuneStepHz(const App& a) {   // for the "step" text beside the readout
+    if (isGeneralFamily(a.family)) return generalStepHz(a);
+    return wheelStepHz(a);
+}
+
 static void tuneBySteps(App& a, int n) {
     if (!n || a.fmScan.running) return;
     if (isGeneralFamily(a.family)) { generalWheelTune(a, n, inputmap::settings().stepHz > 0 ? inputmap::settings().stepHz : 0); return; }
