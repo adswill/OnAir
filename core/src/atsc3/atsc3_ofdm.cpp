@@ -301,6 +301,47 @@ bool cirDenoiseChannel(int N, int noc, int D, int k0, const std::vector<cf32>& e
     return true;
 }
 
+float cirNoiseShare(int N, int noc, int D, int k0, const std::vector<cf32>& est, const std::vector<uint8_t>& ok) {
+    if (D < 1 || noc < 16 || (int)est.size() < noc) return -1;
+    const int mid = (noc - 1) / 2;
+    auto bin = [&](int k) { return ((k - mid) % N + N) % N; };
+    const double pi = 3.14159265358979323846;
+    // Each run of the comb without a hole on its own (in practice the two halves either side of the middle carriers). A hole filled in by
+    // interpolation is wrong by the channel's turn from one pilot to the next (a long echo on a wide comb: SP6_4 with an echo at 150 samples
+    // read 18 dB for 45), and one left at zero leaks the channel into every tap. Each run is tapered with a Hann window, or its cut-off ends do
+    // the same (8K SP4_2: about -23 dB).
+    Fft fft(N);
+    std::vector<cf32> b((size_t)N);
+    double shareSum = 0;
+    int pilots = 0;
+    for (int start = k0; start < noc;) {
+        while (start < noc && !ok[(size_t)start]) start += D;
+        int end = start;
+        while (end < noc && ok[(size_t)end]) end += D;
+        const int M = (end - start) / D;
+        if (M >= 64) {
+            std::fill(b.begin(), b.end(), cf32(0, 0));
+            for (int i = 0; i < M; i++) {
+                const int k = start + i * D;
+                b[(size_t)bin(k)] = est[(size_t)k] * (float)(0.5 - 0.5 * std::cos(2 * pi * (i + 0.5) / M));
+            }
+            fft.inverse(b.data());
+            const int W = std::min(N, (int)std::lround((double)N / D)), pre = W / 4;
+            std::vector<float> pw((size_t)W);
+            double all = 0;
+            for (int j = 0; j < W; j++) { pw[(size_t)j] = std::norm(b[(size_t)(((j - pre) % N + N) % N)]); all += pw[(size_t)j]; }
+            if (all > 0) {
+                std::nth_element(pw.begin(), pw.begin() + W / 4, pw.end());
+                const double meanNoise = pw[(size_t)(W / 4)] / 0.2877;   // 25th percentile of an exponential distribution
+                shareSum += std::min(0.999, (double)W * meanNoise / all) * M;
+                pilots += M;
+            }
+        }
+        start = end;
+    }
+    return pilots ? (float)(shareSum / pilots) : -1.f;
+}
+
 bool demodulatePreambleSymbol(const PreambleParams& p, int cred, int l, const cf32* x, std::vector<cf32>& cells, float* noiseVar, std::vector<float>* weights) {
     Plan pl;
     makePlan(p, cred, pl);

@@ -214,6 +214,27 @@ bool receiveSymbol(const SubframeParams& s, int l, const cf32* x, SymbolRx& rx) 
         std::vector<cf32> hc;
         if (cirDenoiseChannel(N, noc, D, k0, est, okp, hc)) hch = hc;
     }
+    // The noise for the SNR shown, on every 4th symbol (an N-point transform each). The neighbour differences above (rx.nv) also count the
+    // channel's own change between pilots (an echo reads as noise) and, where the scattered pilots are 4 dx apart, use only the pairs next to
+    // continual pilots; the noise taps of the impulse response have neither problem (test_atsc3_frame). The pilot noise is
+    // sigma^2 / asp^2 against |h|^2, a data cell's sigma^2.
+    if (l % 4 == 0) {
+        const int dx = spDx(s.spPattern), dy = spDy(s.spPattern);
+        const bool bnd = isBoundarySymbol(s, l);
+        const int D = bnd ? dx : dx * dy, k0 = bnd ? 0 : dx * (l % dy);
+        std::vector<cf32> est((size_t)noc);
+        std::vector<uint8_t> okp((size_t)noc, 0);
+        for (int k = k0; k < noc; k += D) {
+            // every pilot on the comb (a continual pilot has its own amplitude): filled in between neighbours instead, a long echo turns the
+            // phase too far from one pilot to the next (SP6_4: 0.44 turns for an echo at 150 samples) and the error reads as noise
+            if (kind[k] != 1 && kind[k] != 2 && kind[k] != 4) continue;
+            if (std::abs(k - mid) <= 1 && noc > 64) continue;
+            est[(size_t)k] = y[k] / (float)(2 * (kind[k] == 2 ? acp : asp) * (0.5 - r[k]));
+            okp[(size_t)k] = 1;
+        }
+        const float share = cirNoiseShare(N, noc, D, k0, est, okp);
+        if (share > 0 && share < 0.999f) rx.nvCir = (float)(asp * asp * share / (1.0 - share));
+    }
     return true;
 }
 

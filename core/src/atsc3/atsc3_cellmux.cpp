@@ -63,7 +63,7 @@ std::vector<cf32> modulateSubframe(const SubframeParams& s, const std::vector<cf
     return out;
 }
 
-bool demodulateSubframe(const SubframeParams& s, const cf32* x, size_t n, std::vector<cf32>& active, std::vector<float>* noiseVar, std::vector<float>* weights) {
+bool demodulateSubframe(const SubframeParams& s, const cf32* x, size_t n, std::vector<cf32>& active, std::vector<float>* noiseVar, std::vector<float>* weights, float* snrNoise) {
     const size_t symLen = (size_t)s.fftSize + s.guard;
     if (n < symLen * s.numSymbols) {
         DIAG_DEBUG_EVERY(894789, 10.0, "An ATSC 3.0 subframe of %d symbols needs %zu samples but only %zu are present, so it is not demodulated.", s.numSymbols, symLen * (size_t)s.numSymbols, n);
@@ -78,6 +78,12 @@ bool demodulateSubframe(const SubframeParams& s, const cf32* x, size_t n, std::v
             DIAG_DEBUG_EVERY(253155, 10.0, "ATSC 3.0 OFDM symbol %d of a subframe could not be equalised, so the subframe is not demodulated.", l);
             return false;
         }
+    if (snrNoise) {   // the impulse-response measure where it was made, else the decoder's
+        double sum = 0, sumAll = 0;
+        int n = 0;
+        for (auto& r : rx) { sumAll += r.nv; if (r.nvCir > 0) { sum += r.nvCir; n++; } }
+        *snrNoise = (float)(n ? sum / n : sumAll / s.numSymbols);
+    }
     {   // a noisy symbol takes its channel response from the pilots of its neighbours too (timeCombChannel): its own pilots alone are too sparse
         // to hold a long echo apart from the noise. Clean symbols keep their own estimate, which costs nothing more.
         constexpr float kNoisyNv = 3e-3f;

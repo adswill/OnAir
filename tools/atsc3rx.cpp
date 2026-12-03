@@ -82,6 +82,7 @@ int main(int argc, char** argv) {
     auto fi = rx.frameInfo();
     if (fi.valid) {
         printf("last frame: FFT %d, guard %d, %d symbols, %d preamble symbols\n", fi.fftSize, fi.guard, fi.symbols, fi.preambleSymbols);
+        if (fi.snrValid) printf("  SNR %.1f dB (data cells, from the pilots)\n", fi.snrDb);
         for (auto& p : fi.plps) printf("  PLP %d: %d bits/cell, rate %d/15, %d-bit LDPC, %s\n", p.id, p.bitsPerCell, p.rate15, p.nInner, p.leftOut ? "left out (not needed by the service)" : ("blocks " + std::to_string(p.blocks) + " ok " + std::to_string(p.blocksOk)).c_str());
     }
     printf("physical layer: %ld baseband packets (%ld bad), %ld frames failed\n", rs.bbPackets, rs.bbBad, rs.framesFailed);

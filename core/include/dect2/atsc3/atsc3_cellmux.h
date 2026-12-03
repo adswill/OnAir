@@ -32,9 +32,10 @@ std::vector<cf32> extractPlpCells(const std::vector<cf32>& active, const PlpAllo
 // The symbols of the subframe as samples (guard + useful part each, back to back); `active` as made by multiplexSubframe (without the prefix cells).
 std::vector<cf32> modulateSubframe(const SubframeParams& s, const std::vector<cf32>& activeAfterPrefix);
 // The reverse: returns the active cells of all symbols in order (the prefix is not part of them) and the noise estimate per cell where asked.
-// weights (optional): the channel state of each active cell (symbolCells)
+// weights (optional): the channel state of each active cell (symbolCells). snrNoise (optional): the mean noise per data cell over the subframe's
+// symbols for the SNR shown (the impulse-response measure where it was made, SymbolRx::nvCir, else the decoder's)
 bool demodulateSubframe(const SubframeParams& s, const cf32* samples, size_t n, std::vector<cf32>& active, std::vector<float>* noiseVar = nullptr,
-                        std::vector<float>* weights = nullptr);
+                        std::vector<float>* weights = nullptr, float* snrNoise = nullptr);
 
 } // namespace atsc3
 } // namespace dect2

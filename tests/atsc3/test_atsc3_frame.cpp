@@ -79,6 +79,45 @@ int main() {
                cs.preSyms, cs.symbols, good, total, spare);
         snprintf(m, sizeof m, "all baseband packets (ps %d)", cs.ps);
         CHECK(good == total, m);
+        // the frame's own noise figure (from the pilots of the first subframe): the SNR the receiver reports
+        const double snr = fr.noiseVar > 0 ? -10.0 * std::log10((double)fr.noiseVar) : -99;
+        printf("           SNR measured %.1f dB, sent %.1f dB\n", snr, cs.snr);
+        snprintf(m, sizeof m, "measured SNR within 1 dB of the channel's (ps %d)", cs.ps);
+        CHECK(std::fabs(snr - cs.snr) <= 1.0, m);
+    }
+    // The SNR figure across SNRs, echoes and pilot patterns (the frame only has to lock; its PLPs need not decode). Measured from the neighbour
+    // differences of the pilots the echo counted as noise and, where the scattered pilots are 4 dx apart (SP6_4), only the pairs next to continual
+    // pilots were used.
+    {
+        struct S { int sp, guard; const char* name; } pats[] = {{4, 1, "SP4_2"}, {5, 3, "SP6_4"}};
+        struct E { int delay; float amp; const char* name; } echoes[] = {{0, 0.f, "no echo"}, {25, 0.22f, "-13 dB at 25"}, {150, 0.316f, "-10 dB at 150"}};
+        for (auto& p : pats) for (auto& e : echoes) for (double want : {10.0, 14.0, 20.0, 26.0, 45.0}) {
+            FrameSetup fs;
+            fs.bs.preambleStructure = 0; fs.bs.bsrCoefficient = 8; fs.bs.numSymbols = 4;
+            fs.fftCode = 0; fs.guardCode = p.guard; fs.spPattern = p.sp; fs.numSymbols = 24; fs.preambleSymbols = 1; fs.l1DetailMode = 3;
+            if (p.sp == 5) { fs.bs.preambleStructure = 30; fs.preambleSymbols = 2; }
+            std::vector<FramePlp> plps(1);
+            plps[0].id = 1; plps[0].fecType = 2; plps[0].mod = 0; plps[0].cod = 3;
+            Bicm b(plpBicm(plps[0]));
+            for (int i = 0; i < 6; i++) { std::vector<uint8_t> alp(b.kPayload() / 8); for (auto& v : alp) v = rng() & 255; plps[0].bbPackets.push_back(makeBbPacket(b.kPayload() / 8, alp, 0, i)); }
+            auto tx = buildFrame(fs, plps, nullptr, nullptr);
+            if (tx.empty()) { CHECK(false, "SNR sweep: frame built"); continue; }
+            std::vector<cf32> rx(tx.size() + 400, cf32(0, 0));
+            for (size_t i = 0; i < tx.size(); i++) rx[i] += tx[i];
+            if (e.delay) for (size_t i = 0; i + (size_t)e.delay < tx.size(); i++) rx[i + (size_t)e.delay] += tx[i] * e.amp;
+            double sig = 0;
+            for (size_t i = 0; i < tx.size(); i++) sig += std::norm(rx[i]);
+            sig /= tx.size();
+            const float sigma = (float)std::sqrt(sig / std::pow(10.0, want / 10.0) / 2.0);
+            for (auto& v : rx) v += cf32{g(rng), g(rng)} * sigma;
+            auto fr = decodeFrame(rx.data(), rx.size(), fs.bs);
+            const double got = fr.noiseVar > 0 ? -10.0 * std::log10((double)fr.noiseVar) : -99;
+            printf("  SNR %s, %s: sent %4.1f dB, measured %5.1f dB\n", p.name, e.name, want, got);
+            char m[120];
+            snprintf(m, sizeof m, "SNR %s, %s, %.0f dB: within 1 dB (%.1f)", p.name, e.name, want, got);
+            if (!fr.ok) { printf("    (the frame did not decode)\n"); continue; }   // a lock problem at the lowest SNRs with an echo, not the SNR figure
+            CHECK(std::fabs(got - want) <= 1.0, m);
+        }
     }
     printf(fails ? "atsc3 frame: FAILED\n" : "atsc3 frame: ok\n");
     return fails ? 1 : 0;

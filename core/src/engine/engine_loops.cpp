@@ -241,6 +241,8 @@ void Engine::analysisLoop() {
                     t.cfoHz = at.cfoHz;
                     t.dataValid = at.locked && at.serviceReady;
                     t.blocksOk = at.bbPackets - at.bbBad; t.blocksBad = at.bbBad;
+                    // the frame's own SNR (from its pilots): what the status line shows and what Auto gain climbs on, as with the other TV modes
+                    if (at.locked && at.frame.valid && at.frame.snrValid) t.dataSnrDb = (float)at.frame.snrDb;
                     t.rateOk = true;
                     logAtsc3Events(at);
                     {
