@@ -1,4 +1,5 @@
 // VDL Mode 2 receiver: see vdl2_rx.h.
+#include "dect2/common/diag.h"
 #include "dect2/limits.h"
 #include "dect2/session/mode_adapters.h"
 #include "dect2/vdl2/vdl2_rx.h"
@@ -550,7 +551,10 @@ struct Vdl2Receiver::Impl {
                 c.hasTrack = true;
                 c.trackDeg = m.kinTrackDeg;
             }
-            if (m.hasPos && srcAir) {
+            if (m.hasPos && srcAir && c.hasPos && !vdl2PosPlausible(c.lat, c.lon, c.posTime, m.lat, m.lon, m.timeSec) && ++c.posRejects <= 2) {
+                DIAG_DEBUG_EVERY(373724, 5, "A VDL2 position that needs more than %.0f knots to reach from the last one is ignored as a bad decode.", kVdl2MaxPosKt);
+            } else if (m.hasPos && srcAir) {
+                c.posRejects = 0;
                 if (c.hasPos) {
                     const double p1 = c.lat * kPi / 180, p2 = m.lat * kPi / 180, dl = (m.lon - c.lon) * kPi / 180;
                     const double y = std::sin(dl) * std::cos(p2), x = std::cos(p1) * std::sin(p2) - std::sin(p1) * std::cos(p2) * std::cos(dl);
