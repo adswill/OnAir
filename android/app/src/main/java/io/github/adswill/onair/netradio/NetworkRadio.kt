@@ -25,6 +25,7 @@ enum class NetRadioType(
     SPYSERVER(3, "spyserver", "SpyServer", 5555, help = "Airspy's SpyServer (Airspy or RTL-SDR on a server)."),
     KIWISDR(8, "kiwisdr", "KiwiSDR", 8073, hasRemote = true, help = "A KiwiSDR web receiver (HF). The password is only for receivers that need one."),
     TCI(10, "tci", "TCI", 50001, help = "A Transceiver Control Interface server (ExpertSDR3 and others), receive only."),
+    HERMES_LITE2(4, "hl2", "Hermes Lite 2", 1024, help = "A Hermes Lite 2 on the network (HPSDR Protocol 1, UDP port 1024; not rtl_tcp). Enter its IP address."),
     SDRPP(6, "sdrpp", "SDR++ server", 5259, help = "An SDR++ server (sdrpp --server)."),
     SOAPY_REMOTE(2, "soapyremote", "SoapyRemote", 55132, hasRemote = true, availableOnAndroid = false,
         help = "Needs SoapySDR, which OnAir for Android does not include: run rtl_tcp or SpyServer on the server instead."),

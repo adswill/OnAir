@@ -439,6 +439,9 @@ void applyBandwidth(App& a) {
         } else if (mt->stdMode == 14) {   // GNSS: the rate of the tune (L1 / E1, BeiDou B1I, ...)
             a.tune.sampleRate = gnssAutoRate(a.freqMhz);
             if (a.tune.sampleRate > 2 * mt->basebandHz) a.tune.basebandFilterHz = 0.8 * a.tune.sampleRate;
+        } else if (mt->stdMode == 57 && a.devices[a.devIdx].isRadio() && a.devices[a.devIdx].maxRateHz > 0 && a.devices[a.devIdx].maxRateHz < mt->sampleRate) {   // #764: a slow radio (Airspy HF+, 768 ksps) runs the General receiver / AM broadcast at its own top rate, not 2 Msps
+            a.tune.sampleRate = a.devices[a.devIdx].maxRateHz;
+            a.tune.bandwidthMhz = 0.8 * a.tune.sampleRate / 1e6; a.tune.basebandFilterHz = 0;
         } else if (mt->stdMode == 23 && hdrIsAmBand(a.freqMhz)) {   // HD Radio AM: a 30 kHz station; 1 Msps suits the HF radios (an HF+ gives 912 ksps)
             a.tune.sampleRate = hdrSampleRate(a.freqMhz); a.tune.basebandFilterHz = 0;
         } else if (mt->stdMode == 72) {   // Wi-Fi HaLow: the rate of the receive width (4 Msps Auto 1 - 4 MHz, 20 Msps Auto all, else the width's own); the marker shows the channel width
