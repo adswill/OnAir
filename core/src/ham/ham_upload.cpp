@@ -104,7 +104,7 @@ UpTransport curlTransport() {
         const dect2::WebHttpReply w = dect2::webHttp(q);
         r.status = w.status;
         if (w.rc == 0) r.body = w.body;
-        if (!r.status) { DIAG(172369, "The log upload request got no HTTP answer from the server, so the upload failed."); r.err = "connection failed"; }
+        if (!r.status) { DIAG(933739, "The browser's log upload request got no HTTP answer from the server, so the upload failed."); r.err = "connection failed"; }
         return r;
 #endif
         const char* t = getenv("TMPDIR"); if (!t) t = getenv("TEMP"); if (!t) t = "/tmp";

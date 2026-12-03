@@ -77,7 +77,7 @@ HttpGet curlGet() {
         const dect2::WebHttpReply w = dect2::webHttp(q);
         r.status = w.status;
         if (w.rc == 0) r.body = w.body;
-        if (!r.status) { DIAG(368161, "The ham network request got no HTTP answer from the server, so the lookup failed."); r.err = "connection failed"; }
+        if (!r.status) { DIAG(787853, "The browser's ham network request got no HTTP answer from the server, so the lookup failed."); r.err = "connection failed"; }
         return r;
 #endif
         const char* t = getenv("TMPDIR"); if (!t) t = getenv("TEMP"); if (!t) t = "/tmp";
