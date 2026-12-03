@@ -126,6 +126,8 @@ static PaceInfo paceFrame(GLFWwindow* window, App& app, const DevOpts& o, double
 // true when the main window has nothing to draw this frame (minimised, or hidden with the CPU saver); the pop-out keeps playing
 static bool minimisedFrame(GLFWwindow* window, App& app, const DevOpts& o, int& w, int& h) {
     glfwGetFramebufferSize(window, &w, &h);
+    // Remote Desktop disconnected or screen locked: no window is drawn (any GL call can crash the driver) until the desktop is back (#783)
+    if (!o.shotPath && ::power::sessionAway()) { glfwWaitEventsTimeout(0.25); return true; }
     const bool skipDraw = !o.shotPath && !gNoOsWindows && app.reduceCpuHidden && !glfwGetWindowAttrib(window, GLFW_VISIBLE);
                 if (skipDraw || w == 0 || h == 0 || glfwGetWindowAttrib(window, GLFW_ICONIFIED)) {
                     // minimised: nothing to draw in the main window, but the pop-out video window stays and keeps playing
