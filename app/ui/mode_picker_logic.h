@@ -121,7 +121,8 @@ inline bool nearMatch(const std::vector<std::string>& t, const std::vector<std::
 inline int score(const std::string& name, const std::string& head, const std::string& desc, const std::string& query) {
     const std::vector<std::string> qw = words(query);
     if (qw.empty()) return -1;
-    const std::vector<std::string> hw = words(head);
+    std::vector<std::string> hw = words(head);
+    if (!hw.empty()) hw.push_back(squash(name));   // "adsb" finds "ADS-B ..." (the name without its punctuation is a word too)
     int sum = 0;
     bool all = !hw.empty();
     for (const std::string& w : qw) { const int h = wordHit(hw, w); if (!h) { all = false; break; } sum += h; }
