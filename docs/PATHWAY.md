@@ -2615,3 +2615,6 @@ Transmit > Send to has two new outputs. "Network (to RX)" sends the IQ as OnAir 
 - Release: each package's compile split over parallel part jobs (Linux 5 per arch, Windows 6, macOS 3 per arch) and Windows cross-built on Linux with Homebrew's mingw-w64 (tools/package/prebuild_part.sh, .github/actions/release-setup).
 - Fail fast: tools/ci_compile_changed.py compiles the changed files (and direct includers of changed headers) first; in ci.yml a compile error cancels the run.
 - Owner decision: wide checks run every test on Linux and a subset on macOS/Windows (cheap + platform tests + a rotating quarter); full scope still runs everything everywhere. Area checks keep their own tests up to 120 s; a worker's wide change runs the cheap wide tests on its one runner instead of ci.yml's 14 jobs.
+
+## 2026-12-04 - PACTOR-II/III decoders (#781)
+- Re-researched the public record: coding parameters (polynomials, puncturing, interleaver, CRC polynomial, header, status byte) are still unpublished; a Viterbi guess could not be told from noise. No decoder code added; docs/PACTOR-RESEARCH.md updated with the findings and the next lead (SCS technical descriptions, PMON_LZH zip from the issue, needs the owner to download).

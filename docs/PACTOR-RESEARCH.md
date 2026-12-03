@@ -41,3 +41,12 @@ PACTOR-II / -III / -IV modes (docs/pactorhf.md) and, since this change, reported
 * Wavecom decoder help: https://www.wavecom.ch/content/ext/DecoderOnlineHelp/worddocuments/pactorii.htm, https://cartoonman.github.io/WAVECOM/wavecomhtm/pactoriii.htm, https://www.wavecom.ch/content/ext/DecoderOnlineHelp/worddocuments/pactor4.htm
 * Structure and timing of PACTOR-II frames (NB6Z): https://myplace.frontier.com/~nb6z/pactor2.htm
 * SCS: https://www.scs-pactor.com/ and the PACTOR-4 page (speed levels, equaliser, PMC rates)
+
+## Re-check for issue #781 (2026-12-04)
+
+Searched again for the missing parameters (generator polynomials, puncturing patterns, interleaver, CRC polynomial, status byte, header, payload sizes). Still not public. What is
+solid: K=9 rate 1/2 code, puncturing to 2/3 and 7/8, soft Viterbi, full-frame interleaving, CRC and status byte present, levels 1-4 = DBPSK, DQPSK, 8-DPSK, 16-DPSK
+with 5/14/32/59 net bytes per standard packet and 36/76/156/276 per 3.28 s data packet (NB6Z page, which marks the level table as incomplete). The SCS PMON_LZH tool named in the
+issue needs a DR-7800 / DR-7400 modem, so it works on bytes the modem already decoded (compression layer), not on audio; its licence is not stated, so no code is taken.
+A decoder on top of the physical layer stays guesswork until the SCS technical descriptions (PACTOR-2, PACTOR-3, Advanced Data Compression, listed on the SCS downloads page)
+or a real recording with known text are studied; the owner can download them and the zip from the issue. Nothing was implemented, so the mode texts remain accurate.
