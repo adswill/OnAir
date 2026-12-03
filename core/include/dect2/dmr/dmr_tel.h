@@ -122,6 +122,15 @@ struct DmrTelemetry {
     DmrTrunkState trunk;             // the trunked system read from the control blocks (dmr_trunk.h); type 0 when none
 };
 
+// The frequency a fix came from, in MHz ("" when the centre is unknown). carrierId 0 is a single channel: the radio's own frequency;
+// otherwise the whole-span carrier, whose carrierHz is relative to the span centre.
+inline std::string dmrFixFreqText(const DmrLocation& l, double centreMhz) {
+    if (centreMhz <= 0) return std::string();
+    char b[32];
+    snprintf(b, sizeof b, "%.5f MHz", centreMhz + (l.carrierId > 0 ? l.carrierHz / 1e6 : 0.0));
+    return b;
+}
+
 // One line for the command line and the log
 inline std::string dmrSummary(const DmrTelemetry& t) {
     static const char* st[5] = {"-", "voice", "data", "idle", "ctrl"};

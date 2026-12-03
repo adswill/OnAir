@@ -236,7 +236,34 @@ static void testDmrGrid(double stepKhz, double originHz) {
     CHECK(t.wide.size() == cs.size(), "step %.2f origin %.0f: %zu rows, expected %zu", stepKhz, originHz, t.wide.size(), cs.size());
 }
 
+static void testLocations() {
+    {
+        DmrLocation f; f.carrierId = 1; f.carrierHz = 25000.0;
+        CHECK(dmrFixFreqText(f, 450.0) == "450.02500 MHz", "wide fix freq text '%s'", dmrFixFreqText(f, 450.0).c_str());
+        f.carrierId = 0; f.carrierHz = 0;
+        CHECK(dmrFixFreqText(f, 438.8125) == "438.81250 MHz", "single fix freq text");
+        CHECK(dmrFixFreqText(f, 0).empty(), "no centre, no text");
+    }
+    DmrTelemetry a, b, m;
+    DmrLocation l; l.hasFix = true;
+    l.src = 1; l.unixSec = 100; a.locations.push_back(l);
+    l.src = 2; l.unixSec = 50; b.locations.push_back(l);
+    dmrMergeLocations(m, a, 1000.0);
+    dmrMergeLocations(m, b, -2000.0);
+    CHECK(m.locations.size() == 2, "merged %zu fixes, want 2", m.locations.size());
+    if (m.locations.size() == 2) {
+        CHECK(m.locations[0].src == 2 && m.locations[1].src == 1, "fixes not oldest first");
+        CHECK(m.locations[0].carrierHz == -2000.0 && m.locations[1].carrierHz == 1000.0, "carrier frequency not kept");
+    }
+    DmrTelemetry big;
+    for (int i = 0; i < 600; i++) { l.unixSec = i; big.locations.push_back(l); }
+    DmrTelemetry capped;
+    dmrMergeLocations(capped, big, 0);
+    CHECK(capped.locations.size() == 512 && capped.locations.front().unixSec == 88, "cap keeps the newest 512");
+}
+
 int main() {
+    testLocations();
     for (double st : {12.5, 6.25, 25.0}) for (double o : {0.0, 6250.0, -4300.0}) testDmrGrid(st, o);
     testDmrTalking();
     testSnap();
