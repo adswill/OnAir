@@ -53,7 +53,6 @@ OnAir 5.0 runs in the browser. The same app now builds to WebAssembly and can us
 - **Low-pass slider**: it reaches off, and the treble status keeps a fixed slot (#762).
 - **FT8**: the station call and grid are filled in the WSJT-X UDP status packet (#747).
 - **ADIF**: QSOs made by the FT8 sequencer log the dial frequency and band (#773).
-- **SDRplay**: Low IF 2048 kHz works (#721).
 - **Airspy HF+**: AM at 768 kHz (#764).
 - **Tetrapol**: clear calls are no longer shown as unknown encryption (#782).
 - **TETRA**: back in the Hunt list (#769).
@@ -62,8 +61,14 @@ OnAir 5.0 runs in the browser. The same app now builds to WebAssembly and can us
 - **Cospas**: the waterfall is smoother (#771).
 - **MRZ-N1**: a temperature fallback (#733).
 - **Map note**: it no longer covers the map buttons (#778).
+- **Screen reader**: with "Speak the interface" on, Ctrl+Alt+F reads the frequency, Ctrl+Alt+M the mode and Ctrl+Alt+R the last decoded message (#667).
 - **RTL-SDR**: the bias tee is written off when a radio opens, and the rtl_tcp bias-tee command works again.
-- **Station**: a mode change keeps the Hamlib rig the user picked.
+- **Station**: a mode change keeps the Hamlib rig the user picked (#707).
+- **Hamlib**: the receiver follows the audio source's live sample rate (#736).
+- **Android**: DRA sound on Chinese TV is passed to the DRA add-on (#740).
+- **AVS+ video**: the picture converter checks the frame strides.
+- **Tests**: every test has a default time limit, and the FT8 slot test ends itself (#776).
+- **Perseus**: an unchanged frequency or preselector is not sent again (#746).
 - **ATSC 3.0**: Type A LDPC decodes near its threshold again (1 to 2 dB). The SNR figure is measured on the pilots' impulse response, and the receiver reports the SNR of its data cells. Auto gain counts the signal as locked once frames decode.
 - **ATSC 3.0 speed**: Type B LDPC words are decoded sixteen at a time (AVX2), and FEC batches are spread over the threads when a frame has few blocks.
 - **Auto gain**: the gain no longer walks down on a noise-like channel.
