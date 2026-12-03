@@ -16,9 +16,9 @@ struct HuntChoice { const char* id; const char* label; };
 inline const std::vector<HuntChoice>& huntChoices() {
     static const std::vector<HuntChoice> v = {
         {"am", "AM voice"}, {"nfm", "FM voice"}, {"wfm", "FM broadcast"}, {kHuntSweepId, "Sweep only (never stops)"}, {kHuntAnyId, "Any signal"},
-        {"dmr", "DMR"}, {"p25", "P25"}, {"nxdn", "NXDN"}, {"dpmr", "dPMR"}, {"m17", "M17"}, {"ysf", "YSF"}, {"dstar", "D-STAR"},
+        {"dmr", "DMR"}, {"p25", "P25"}, {"nxdn", "NXDN"}, {"dpmr", "dPMR"}, {"tetra", "TETRA"}, {"m17", "M17"}, {"ysf", "YSF"}, {"dstar", "D-STAR"},
         {"pocsag", "POCSAG"}, {"flex", "FLEX"}, {"adsb", "ADS-B"}, {"acars", "ACARS"}, {"vdl2", "VDL2"},
-        {"lora", "LoRa"}, {"meshtastic", "Meshtastic"}};   // TETRA, HFDL, Bluetooth LE, APRS and AIS come back once their proofs pass on real signals
+        {"lora", "LoRa"}, {"meshtastic", "Meshtastic"}};   // TETRA is offered when picked by hand (not under Any signal); HFDL, Bluetooth LE, APRS and AIS come back once their proofs pass on real signals
     return v;
 }
 // a range typed as "120-150" (MHz) or "121.5"; false when unreadable
