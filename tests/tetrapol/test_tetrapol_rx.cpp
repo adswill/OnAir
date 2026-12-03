@@ -147,6 +147,10 @@ static void testLink() {
           cs.channelId == 40 && cs.keyRef == 0x13 && !tp::keyRefClear(cs.keyRef), "group activation");
     const std::vector<uint8_t> st = tp::buildCallStart(0x00);
     CHECK(tp::parseCallSignal(st.data(), (int)st.size(), cs) && cs.kind == tp::CallSignal::CallStart && tp::keyRefClear(cs.keyRef), "call start clear");
+    std::vector<uint8_t> st3 = tp::buildCallStart(0x00);
+    st3.push_back(0x7e);
+    st3.push_back(0x01);
+    CHECK(tp::parseCallSignal(st3.data(), (int)st3.size(), cs) && tp::keyRefClear(cs.keyRef), "call start keeps key reference before an unknown element");
     const std::vector<uint8_t> st2 = tp::buildCallStart(-1);
     // PAS 0001-3-2 5.3.41: only key type 0 (RNK) or 15 (ESC) with key index 0 is a clear call; type 5 index 0 is the default OAK
     CHECK(tp::keyRefClear(0x00) && tp::keyRefClear(0xf0) && !tp::keyRefClear(0x50) && !tp::keyRefClear(0x10) && !tp::keyRefClear(0x4e) &&
