@@ -4397,7 +4397,6 @@ Terminal, Instrument, Mono, Dev A (graphite) or Dev B (terminal green).	Terminal
 Simple layout	Basit düzen
 Fewer menus: Listen, Decode, Record, Settings and Help, larger buttons, everything else under More. Off by default; nothing else changes.	Daha az menü: Dinle, Kodçöz, Kaydet, Ayarlar ve Yardım, daha büyük düğmeler; diğer her şey Daha fazla altında. Varsayılan olarak kapalı; başka hiçbir şey değişmez.
 Speak the interface (screen reader)	Arayüzü seslendir (ekran okuyucu)
-OnAir says the item you reach with the Tab and arrow keys, the mode and the frequency out loud through the system voice (Windows speech, VoiceOver voice on macOS, speech-dispatcher on Linux). Works together with the keyboard: Tab, the arrow keys, Space and Enter. Off by default.	OnAir, Tab ve ok tuşlarıyla ulaştığınız öğeyi, kipi ve frekansı sistem sesiyle sesli okur (Windows konuşması, macOS'te VoiceOver sesi, Linux'ta speech-dispatcher). Klavyeyle birlikte çalışır: Tab, ok tuşları, Boşluk ve Enter. Varsayılan olarak kapalı.
 Reduce motion	Hareketi azalt
 Indicators that pulse (the transmit lamp, the direction finder, the guided tour) stay steady instead.	Yanıp sönen göstergeler (iletim lambası, yön bulucu, rehberli tur) bunun yerine sabit kalır.
 Light or high contrast	Açık ya da yüksek kontrast

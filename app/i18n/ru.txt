@@ -3924,7 +3924,6 @@ Terminal, Instrument, Mono, Dev A (graphite) or Dev B (terminal green).	Terminal
 Simple layout	Простой макет
 Fewer menus: Listen, Decode, Record, Settings and Help, larger buttons, everything else under More. Off by default; nothing else changes.	Меньше меню: Прослушивание, Декодирование, Запись, Настройки и Справка, крупнее кнопки, остальное в «Ещё». По умолчанию выключено; ничего другого не меняется.
 Speak the interface (screen reader)	Озвучивать интерфейс (экранный диктор)
-OnAir says the item you reach with the Tab and arrow keys, the mode and the frequency out loud through the system voice (Windows speech, VoiceOver voice on macOS, speech-dispatcher on Linux). Works together with the keyboard: Tab, the arrow keys, Space and Enter. Off by default.	OnAir проговаривает элемент, на который вы переходите клавишами Tab и стрелками, а также режим и частоту системным голосом (речь Windows, голос VoiceOver на macOS, speech-dispatcher в Linux). Работает вместе с клавиатурой: Tab, стрелки, Пробел и Enter. По умолчанию выключено.
 Reduce motion	Уменьшить движение
 Indicators that pulse (the transmit lamp, the direction finder, the guided tour) stay steady instead.	Пульсирующие индикаторы (лампа передачи, пеленгатор, экскурсия по программе) остаются неподвижными.
 Light or high contrast	Светлая или высококонтрастная тема

@@ -3940,7 +3940,6 @@ Terminal, Instrument, Mono, Dev A (graphite) or Dev B (terminal green).	Terminal
 Simple layout	Prosty układ
 Fewer menus: Listen, Decode, Record, Settings and Help, larger buttons, everything else under More. Off by default; nothing else changes.	Mniej menu: Listen, Decode, Record, Settings i Help, większe przyciski, wszystko inne pod More. Domyślnie wyłączone; nic innego się nie zmienia.
 Speak the interface (screen reader)	Czytaj interfejs (czytnik ekranu)
-OnAir says the item you reach with the Tab and arrow keys, the mode and the frequency out loud through the system voice (Windows speech, VoiceOver voice on macOS, speech-dispatcher on Linux). Works together with the keyboard: Tab, the arrow keys, Space and Enter. Off by default.	OnAir na głos odczytuje element, do którego dojdziesz klawiszami Tab i strzałkami, tryb i częstotliwość głosem systemowym (głos Windows, VoiceOver na macOS, speech-dispatcher na Linuksie). Działa razem z klawiaturą: Tab, strzałki, Spacja i Enter. Domyślnie wyłączone.
 Reduce motion	Ogranicz ruch
 Indicators that pulse (the transmit lamp, the direction finder, the guided tour) stay steady instead.	Wskaźniki pulsujące (lampka nadawania, namiernik, wycieczka z przewodnikiem) pozostają nieruchome.
 Light or high contrast	Jasny lub wysoki kontrast

@@ -11417,7 +11417,6 @@ No Red Pitaya answered: type its address.	没有 Red Pitaya 响应：请输入�
 On (default): the wheel over a slider changes its value. Off: the wheel scrolls the panel instead, and sliders change only by dragging, clicking or the keyboard.	开（默认）：滑块上滚动滚轮会改变其数值。关：滚轮改为滚动面板，滑块只能通过拖动、点击或键盘调节。
 On: the number above is a note (a pad or key) and its light is a note too. Off: it is a controller number.	开：上方的编号为音符（打击垫或琴键），其指示灯也为音符。关：为控制器编号。
 OnAir looks for TVs, speakers and Chromecasts on your network only when you press Find devices in the Cast list: one search packet (SSDP or mDNS) goes to your local network, never to the Internet. Casting sends the playing service from this computer to that device on your own network, using an address with a secret key; nothing is uploaded.	只有在投屏列表中按下“查找设备”时，OnAir 才会在您的网络中查找电视、音箱和 Chromecast：仅向本地网络发送一个搜索数据包（SSDP 或 mDNS），从不发往互联网。投屏通过带密钥的地址，将正在播放的服务从本机发送到您本地网络上的设备；不上传任何内容。
-OnAir says the item you reach with the Tab and arrow keys, the mode and the frequency out loud through the system voice (Windows speech, VoiceOver voice on macOS, speech-dispatcher on Linux). Works together with the keyboard: Tab, the arrow keys, Space and Enter. Off by default.	OnAir 会通过系统语音（Windows 语音、macOS 的 VoiceOver、Linux 的 speech-dispatcher）朗读您用 Tab 键和方向键选中的项目、模式和频率。与键盘配合使用：Tab、方向键、空格和回车。默认关闭。
 Only my region	仅我所在地区
 OpenWebRX: a receiver shared on a web page by its owner, used through its address.	OpenWebRX：机主在网页上共享的接收机，通过其地址使用。
 Part of the port's name. Empty uses the first MIDI input.	端口名称的一部分。留空则使用第一个 MIDI 输入。
