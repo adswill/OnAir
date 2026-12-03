@@ -108,6 +108,7 @@ fun audioFormatOf(s: TvStream, firstPayload: ByteArray? = null): AudioFormat? = 
     s.streamType == 0x0F -> AudioFormat.AAC_ADTS
     s.streamType == 0x11 -> AudioFormat.AAC_LATM
     s.streamType == 0x03 || s.streamType == 0x04 -> AudioFormat.MPEG_AUDIO
+    s.streamType == 0x14 || s.codec.uppercase().startsWith("DRA") -> AudioFormat.DRA
     s.streamType == 0x81 || s.codec == "AC-3" -> AudioFormat.AC3
     s.streamType == 0x87 || s.codec == "E-AC-3" -> AudioFormat.EAC3
     s.codec == "AAC" || s.codec == "HE-AAC" -> detectAac(firstPayload) ?: AudioFormat.AAC_ADTS
@@ -133,6 +134,7 @@ fun audioMimeOf(f: AudioFormat): String = when (f) {
     AudioFormat.AAC_ADTS, AudioFormat.AAC_LATM -> "audio/mp4a-latm"
     AudioFormat.AC3 -> "audio/ac3"
     AudioFormat.EAC3 -> "audio/eac3"
+    AudioFormat.DRA -> "audio/dra"
     AudioFormat.MPEG_AUDIO -> MpegAudioFramer.MIME_MPEG_L2
 }
 
@@ -146,7 +148,7 @@ fun videoPlayability(s: TvStream, cat: DecoderCatalog): Playability {
 }
 
 /** The add-on's name for a Dolby format ("ac3" / "eac3"), or null for any other. */
-fun addonAudioName(f: AudioFormat): String? = when (f) { AudioFormat.AC3 -> "ac3"; AudioFormat.EAC3 -> "eac3"; else -> null }
+fun addonAudioName(f: AudioFormat): String? = when (f) { AudioFormat.AC3 -> "ac3"; AudioFormat.EAC3 -> "eac3"; AudioFormat.DRA -> "dra"; else -> null }
 
 fun audioPlayability(s: TvStream, cat: DecoderCatalog, firstPayload: ByteArray? = null): Playability {
     if (s.scrambled) return Playability.Scrambled
