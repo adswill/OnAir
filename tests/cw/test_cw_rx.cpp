@@ -19,7 +19,7 @@ constexpr double kOff = -20000;   // the dial sits 20 kHz below the centre, as w
 
 struct Run { CwTelemetry t; double toneRms = 0; };
 
-static Run run(const std::vector<CwGenSignal>& sigs, double secs, double cfo = 0, double focusHz = 1e9, bool tone = false, bool toneOn = true) {
+static Run run(const std::vector<CwGenSignal>& sigs, double secs, double cfo = 0, double focusHz = 1e9, bool tone = false, bool toneOn = true, bool single = false) {
     CwGenConfig c;
     c.rate = kRate; c.dialOffsetHz = kOff; c.cfoHz = cfo; c.signals = sigs; c.seed = 11;
     CwGenerator g(c);
@@ -27,6 +27,7 @@ static Run run(const std::vector<CwGenSignal>& sigs, double secs, double cfo = 0
     r.setSilent(true);
     r.configure(kRate);
     r.setSignalOffset(kOff);
+    r.setSingle(single);
     Run res;
     double e = 0; size_t ne = 0;
     if (tone) { r.setSidetone(toneOn); r.setSidetoneTap([&](const float* x, size_t n) { for (size_t i = 0; i < n; i++) e += (double)x[i] * x[i]; ne += n; }); }
@@ -129,6 +130,13 @@ int main() {
         CHECK(r.toneRms > 0.02, "sidetone rms %.3f", r.toneRms);
         const Run q = run({sig(1200, 25, "TEST DL1XYZ", 25)}, 8, 0, 1210, true, false);
         CHECK(q.toneRms == 0, "sidetone off: audio rms %.3f", q.toneRms);
+    }
+    {   // single frequency: only the picked signal gets a decoder, the other one is left alone
+        const Run r = run({sig(-2000, 20, "CQ DE LY2ABC K", 25), sig(1200, 25, "TEST DL1XYZ", 25)}, 14, 0, 1210, false, true, true);
+        CHECK(r.t.signals.size() == 1, "single: %zu signals", r.t.signals.size());
+        const CwSignal* f = cwFocus(r.t);
+        CHECK(f && std::fabs(f->offsetHz - 1200) < 30, "single focus %+.0f", f ? f->offsetHz : 0.0);
+        CHECK(f && f->text.find("TEST") != std::string::npos, "single text \"%s\"", f ? f->text.c_str() : "");
     }
     printf(fails ? "cw rx: %d FAILED\n" : "cw rx: all passed\n", fails);
     return fails ? 1 : 0;

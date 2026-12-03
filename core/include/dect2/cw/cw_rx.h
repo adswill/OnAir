@@ -49,6 +49,10 @@ public:
     void setFocusHz(double offsetHz);    // the signal nearest this offset from the dial becomes the focus (a new one when none is near)
     void clearSignals();                 // forget every signal and its text
     void setThresholdDb(float db);       // how far over the noise floor a carrier must be to be followed (default 10)
+    // Single frequency: no carrier gets a decoder by itself; only the signal picked with setFocusHz is decoded (no threshold: a weak
+    // signal the skimmer would not find is decoded all the same). Turning it on drops the other signals. Not used in the whole-span mode.
+    void setSingle(bool on);
+    bool single() const;
     void setSidetone(bool on);           // a tone for the focused signal (off by default)
     void setSidetoneHz(float hz);
     void setVolume(float v);

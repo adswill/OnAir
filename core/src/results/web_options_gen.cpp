@@ -348,11 +348,12 @@ static bool set_33(Engine& e, const std::string& n, double v) {
     if (n == "setMbms") { call(r, &Rx<decltype(r)>::setMbms, v); return true; }
     return false;
 }
-static const char kOpt_35[] = R"JSON([{"n":"setFocusHz","k":"num","l":"Focus Hz","h":"the signal nearest this offset from the dial becomes the focus (a new one when none is near)","u":"Hz","t":"s"},{"n":"setThresholdDb","k":"num","l":"Threshold dB","h":"how far over the noise floor a carrier must be to be followed (default 10)","u":"dB","t":"s"},{"n":"setSidetone","k":"bool","l":"Sidetone","h":"a tone for the focused signal (off by default)","t":"s"},{"n":"setSidetoneHz","k":"num","l":"Sidetone Hz","u":"Hz","t":"s"},{"n":"setSpotShiftHz","k":"num","l":"Spot Shift Hz","h":"internal (slice skimmers): added to a signal's offset for the PSK Reporter spot","u":"Hz","t":"a"},{"n":"setTimingDecoder","k":"int","l":"Timing Decoder","t":"a"}])JSON";
+static const char kOpt_35[] = R"JSON([{"n":"setFocusHz","k":"num","l":"Focus Hz","h":"the signal nearest this offset from the dial becomes the focus (a new one when none is near)","u":"Hz","t":"s"},{"n":"setThresholdDb","k":"num","l":"Threshold dB","h":"how far over the noise floor a carrier must be to be followed (default 10)","u":"dB","t":"s"},{"n":"setSingle","k":"bool","l":"Single","t":"s"},{"n":"setSidetone","k":"bool","l":"Sidetone","h":"a tone for the focused signal (off by default)","t":"s"},{"n":"setSidetoneHz","k":"num","l":"Sidetone Hz","u":"Hz","t":"a"},{"n":"setSpotShiftHz","k":"num","l":"Spot Shift Hz","h":"internal (slice skimmers): added to a signal's offset for the PSK Reporter spot","u":"Hz","t":"a"},{"n":"setTimingDecoder","k":"int","l":"Timing Decoder","t":"a"}])JSON";
 static bool set_35(Engine& e, const std::string& n, double v) {
     auto& r = e.cw();
     if (n == "setFocusHz") { call(r, &Rx<decltype(r)>::setFocusHz, v); return true; }
     if (n == "setThresholdDb") { call(r, &Rx<decltype(r)>::setThresholdDb, v); return true; }
+    if (n == "setSingle") { call(r, &Rx<decltype(r)>::setSingle, v); return true; }
     if (n == "setSidetone") { call(r, &Rx<decltype(r)>::setSidetone, v); return true; }
     if (n == "setSidetoneHz") { call(r, &Rx<decltype(r)>::setSidetoneHz, v); return true; }
     if (n == "setSpotShiftHz") { call(r, &Rx<decltype(r)>::setSpotShiftHz, v); return true; }
