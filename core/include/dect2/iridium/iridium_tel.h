@@ -4,6 +4,7 @@
 // Iridium receiver telemetry, shared by the receiver and the UI. Every vector is capped; a report stays well below 100 kB.
 // The first members are copied into RxTelemetry (history plot, top bar): keep them and their meaning.
 #pragma once
+#include "iridium_safetycast.h"
 #include <cstdint>
 #include <cstdio>
 #include <string>
@@ -211,6 +212,8 @@ struct IridiumTelemetry {
     std::vector<IridiumPacketRec> packets;     // newest last, at most 300
     std::vector<IridiumFrameRec> frameDump;    // newest last, at most 600
     uint64_t acarsSerial = 0;                  // serial of the newest listed ACARS message
+    std::vector<IridiumSafetyCastMsg> safetycast;   // SafetyCast messages, newest last, at most 200 (inferred carrier, see iridium_safetycast.h)
+    uint64_t safetycastSerial = 0;
     uint64_t acarsDuplicates = 0;              // retransmitted blocks dropped
     uint64_t acarsCrcBad = 0, acarsParityBad = 0;
 };
