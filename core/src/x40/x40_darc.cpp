@@ -28,9 +28,9 @@ public:
         d2_ = std::max(1, (int)std::floor(r1_ / 64000.0));
         rs_ = r1_ / d2_;
         spb_ = rs_ / kBitRate;
-        // 127-tap Blackman low-pass at 11 kHz, complex input
+        // 127-tap Blackman low-pass at 15 kHz, complex input: MSK at 16 kbit/s fills +-12 kHz (an 11 kHz cut smeared isolated bits); RDS starts 21.6 kHz away
         h_.assign(kTaps, 0.f);
-        const double fc = 11000.0 / r1_; double s = 0;
+        const double fc = 15000.0 / r1_; double s = 0;
         for (int i = 0; i < kTaps; i++) {
             const double m = i - (kTaps - 1) / 2.0;
             const double sinc = m == 0 ? 2 * fc : std::sin(2 * kPi * fc * m) / (kPi * m);
