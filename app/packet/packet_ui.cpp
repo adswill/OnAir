@@ -252,10 +252,10 @@ void mapView(App& a, ImVec2 size) {
             const int icon = v.symTable ? dect2::aprsIconFor(v.symTable, v.symCode) : dect2::AprsIconNone;
             if (icon != dect2::AprsIconNone) {   // the same symbols as the Decode map
                 drawAprsIcon(dl, q, icon, (sel ? 9.f : 8.f) * gUi, stationColour(v), dect2::aprsOverlay(v.symTable));
-                if (sel) dl->AddCircle(q, 11 * gUi, IM_COL32(255, 255, 255, 255), 20, 1.6f);
+                if (sel) dl->AddCircle(q, 11 * gUi, IM_COL32_WHITE, 20, 1.6f);
             } else {
                 dl->AddCircleFilled(q, r, stationColour(v));
-                dl->AddCircle(q, r, sel ? IM_COL32(255, 255, 255, 255) : IM_COL32(0, 0, 0, 150), 16, sel ? 1.6f : 1.f);
+                dl->AddCircle(q, r, sel ? IM_COL32_WHITE : IM_COL32(0, 0, 0, 150), 16, sel ? 1.6f : 1.f);
             }
             if (adsbmap::labelsAt(S.map.zoom, sel)) {
             const std::string label = v.hasWx && v.wx.any() ? v.call + "  " + dect2::aprsWxLabel(v.wx) : v.call;   // weather stations: temperature and wind
@@ -324,7 +324,7 @@ void mapView(App& a, ImVec2 size) {
             if (c0.x > p0.x + 80 * gUi) {
                 dl->AddRectFilled(c0, ImVec2(c0.x + w + 16 * gUi, c0.y + n * lh + 10 * gUi), IM_COL32(10, 12, 14, 225), 4.f);
                 dl->AddRect(c0, ImVec2(c0.x + w + 16 * gUi, c0.y + n * lh + 10 * gUi), IM_COL32(90, 96, 104, 255), 4.f);
-                for (int i = 0; i < n; i++) dl->AddText(ImVec2(c0.x + 8 * gUi, c0.y + 5 * gUi + i * lh), i == 0 ? IM_COL32(255, 255, 255, 255) : IM_COL32(205, 210, 215, 255), b[i]);
+                for (int i = 0; i < n; i++) dl->AddText(ImVec2(c0.x + 8 * gUi, c0.y + 5 * gUi + i * lh), i == 0 ? IM_COL32_WHITE : IM_COL32(205, 210, 215, 255), b[i]);
             }
         }
     }
