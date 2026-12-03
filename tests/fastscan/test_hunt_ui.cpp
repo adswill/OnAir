@@ -14,6 +14,9 @@ int main() {
     CHECK(huntRangeFromView(100e6, 110e6, r) && r.hiHz == 110e6);
     CHECK(!huntRangeFromView(110e6, 100e6, r));
     for (const auto& c : huntChoices()) CHECK(huntTarget(c.id) != nullptr);
+    bool hasTetra = false;
+    for (const auto& c : huntChoices()) if (std::string(c.id) == "tetra") hasTetra = true;
+    CHECK(hasTetra);
     const HuntTarget* t = huntTarget("dmr");
     FreqRange fr{440e6, 450e6};
     const std::string l = huntLine(huntSetup(fr, *t, 0, radioProfile("rtlsdr")));

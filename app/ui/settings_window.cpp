@@ -124,7 +124,7 @@ const std::map<std::string, Bind>& binds() {
         SW_PIA("adsbUnits", 0, adsbui::unitsFromPrefs()); SW_PIA("adsbSpeedUnit", 0, adsbui::unitsFromPrefs());
         NB("specFft", a.specFft);
         m["wfRate"] = Bind{[](App& a) -> double { return a.wf.rowsPerSec; }, [](App& a, double v) { a.wf.setRate((float)v); }, nullptr, nullptr};
-        NB("specHold", a.peakHold); NB("minHold", a.minHold); NB("specNfMarker", a.specNfMarker); NB("specLabels", a.specLabels);
+        NB("specHold", a.peakHold); NB("minHold", a.minHold); NB("specNfMarker", a.specNfMarker); NB("specLabels", a.specLabels); NB("wfLabels", a.wfLabels);
         NB("traceColor", a.traceColor); NB("holdColor", a.holdColor); NB("specSmoothTrace", a.specSmoothTrace); NB("specAxisLabels", a.specAxisLabels);
         NB("specLabelSize", a.specLabelSize); NB("specSmoothZoom", a.specSmoothZoom); NB("specWheelAction", a.specWheelAction); NB("wfFloorBelow", a.wf.autoBelow); NB("wfFloorSpan", a.wf.autoSpan);
         SW_PF("specDefLo", -110); SW_PF("specDefHi", -30); SW_PF("dbKeyStep", 5);

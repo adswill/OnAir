@@ -209,6 +209,9 @@ void popupBody(App& a) {
     bool save = false;
     if (ImGui::Checkbox(tr("Names on the spectrum"), &a.specLabels)) save = true;
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Station and channel names on the spectrum and the waterfall. A click on a name tunes to it and opens its mode."));
+    ImGui::BeginDisabled(!a.specLabels);
+    if (ImGui::Checkbox(tr("Names on the waterfall"), &a.wfLabels)) save = true;
+    ImGui::EndDisabled();
     ImGui::Separator();
     ImGui::BeginDisabled(!a.specLabels);
     for (int s = 0; s < autolabel::NumSrc; s++) {
@@ -245,7 +248,7 @@ float autoLabelsButton(App& a, ImVec2 plotMin, ImVec2 plotSize, float rightUsed)
 
 void autoLabelsDraw(App& a, int plotId, ImVec2 plotMin, ImVec2 plotSize, double loMhz, double hiMhz) {
     if (plotId == 0) gHovered = false;
-    if (!a.specLabels || a.specLabelMask == 0 || plotSize.x < 80 * gUi || plotSize.y < 60 * gUi || !(hiMhz > loMhz)) return;
+    if (!a.specLabels || (plotId && !a.wfLabels) || a.specLabelMask == 0 || plotSize.x < 80 * gUi || plotSize.y < 60 * gUi || !(hiMhz > loMhz)) return;
     if (plotId == 0) refresh(a);
     ImDrawList* dl = ImGui::GetWindowDrawList();
     ImFont* font = ImGui::GetFont();
