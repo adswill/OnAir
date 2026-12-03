@@ -335,7 +335,7 @@ void hamPanel(App& a) {
     hamStationLoad();
     const double now = (double)time(nullptr);
     ham::QsoConfig& c = h.eng.config();
-    c.myCall = h.call; c.myGrid = h.grid; c.mode = h.mode;
+    c.myCall = h.call; c.myGrid = h.grid; c.mode = h.mode; c.dialHz = a.freqMhz * 1e6;
     h.beacon.cfg.myCall = h.call; h.beacon.cfg.myGrid = h.grid;
     o.myCall = h.call; o.myGrid = h.grid;
     const bool isBeacon = h.mode == 3, isKbd = h.kbdIdx >= 0;

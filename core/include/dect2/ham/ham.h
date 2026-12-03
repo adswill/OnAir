@@ -106,6 +106,7 @@ struct QsoConfig {
     bool autoSeq = true;
     bool hold = false;            // Hold TX freq: a call to a station does not move the TX frequency to theirs
     double txHz = 1500;
+    double dialHz = 0;            // the radio dial frequency: written to each logged QSO (FREQ and BAND in ADIF)
     int retryLimit = 4;           // transmissions of one message without an answer before the call is given up
     double watchdogSec = 360;     // no user action for this long: halt
     std::string cqMod;            // "DX", "POTA", "TEST", "NA" ...: CQ DX LY1ABC KO24; "" plain CQ

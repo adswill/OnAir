@@ -134,6 +134,7 @@ void udpPump(const dect2::HfdigFtxTelemetry& f) {
         if (d.dialHz > 0 && d.slotUtc != U.lastStatusSlot) {
             U.lastStatusSlot = d.slotUtc;
             w::StatusMsg st; st.dialHz = (uint64_t)d.dialHz; st.mode = d.mode == 1 ? "FT4" : "FT8"; st.trPeriod = d.mode == 1 ? 8 : 15; st.rxDf = (uint32_t)d.hz;
+            st.deCall = plat::basePrefs().getS("ham.call", ""); st.deGrid = plat::basePrefs().getS("ham.grid", "");
             out.push_back(w::encodeStatus("OnAir", st));
         }
         w::DecodeMsg m; m.msSinceMidnight = (uint32_t)(std::fmod(d.slotUtc, 86400.0) * 1000.0); m.snr = (int)std::lround(d.snrDb); m.dt = d.dt;
