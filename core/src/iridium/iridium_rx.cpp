@@ -309,7 +309,18 @@ struct IridiumReceiver::Impl {
                     pr.sbdType = sbd.valid ? sbd.type : -1;
                     if (sbd.valid) { pr.headerHex = iridiumHexDump(sbd.header, 64); pr.payloadHex = iridiumHexDump(sbd.payload, 256); pr.payloadLength = (uint32_t)sbd.payload.size(); }
                     if (!sbd.valid) pr.status = "not SBD";
-                    else if (!sbd.acars.valid) pr.status = "SBD";
+                    else if (!sbd.acars.valid) {
+                        pr.status = "SBD";
+                        // SafetyCast message layer in the payload (carrier inferred, not verified on air)
+                        const int sc = iridiumSafetyCastIngest(t.safetycast, t.safetycastSerial, pk, sbd, pr.wall);
+                        if (sc) {
+                            pr.status = sc == 1 ? "SafetyCast" : "SafetyCast repeat";
+                            if (sc == 1) {
+                                const IridiumSafetyCast& m = t.safetycast.back().m;
+                                logs.push_back("Iridium SafetyCast " + m.priority + " " + m.service + " " + m.area + ": " + m.text.substr(0, 100));
+                            }
+                        }
+                    }
                     else {
                         uint64_t ser = 0;
                         const IridiumAcarsOutcome oc = iridiumAcarsIngest(t, pk, sbd, pr.wall, &ser);
