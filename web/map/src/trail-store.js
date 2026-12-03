@@ -72,6 +72,96 @@ export class SqlBackend {
   }
 }
 
+/**
+ * MemSnapBackend - the trails in memory, saved as one row per track every SNAP_MS (default 10 min).
+ * The SQL backend wrote one billed row per trail point (plus its index row, plus a delete at the cap): about 2.4 million
+ * rows a day with ~100 aircraft (Cloudflare bill, Nov 2026). Here a point costs nothing; a snapshot writes one row per
+ * track whose trail changed. A restart loses at most SNAP_MS of history.
+ */
+export const SNAP_MS = 600_000;
+export class MemSnapBackend {
+  constructor(sql, { aliveIds = null } = {}) {
+    this.sql = sql;
+    this.aliveIds = aliveIds;       // () => Set of live track ids (orphan clean-up); null: read the tracks table
+    this.byId = new Map();          // id -> { kind, rows: [{t, lat, lon, alt, hdg}] oldest first }
+    this.dirty = new Set();
+    this.gone = new Set();
+    this.n = 0;
+    this.lastSnap = 0;
+    sql.exec("CREATE TABLE IF NOT EXISTS trail_snap (id TEXT PRIMARY KEY, kind TEXT NOT NULL, json TEXT NOT NULL)");
+    for (const r of sql.exec("SELECT id, kind, json FROM trail_snap").toArray()) {
+      try { const rows = JSON.parse(r.json); this.byId.set(r.id, { kind: r.kind, rows }); this.n += rows.length; } catch { /* a damaged row is dropped */ }
+    }
+    // the old per-point table: moved into memory once, then dropped
+    const old = sql.exec("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'trails'").toArray();
+    if (old.length) {
+      for (const r of sql.exec("SELECT id, kind, t, lat, lon, alt, hdg FROM trails ORDER BY id, t").toArray()) {
+        if (this.byId.has(r.id) && !this.dirty.has(r.id)) continue;   // the snapshot already has it
+        this.insert(r.id, r.kind, { t: r.t, lat: r.lat, lon: r.lon, alt: r.alt, hdg: r.hdg });
+      }
+      sql.exec("DROP TABLE trails");
+    }
+  }
+  entry(id) { return this.byId.get(id); }
+  last(id) { const e = this.byId.get(id); return e && e.rows.length ? { ...e.rows[e.rows.length - 1] } : null; }
+  count(id) { const e = this.byId.get(id); return e ? e.rows.length : 0; }
+  insert(id, kind, p) {
+    let e = this.byId.get(id);
+    if (!e) { e = { kind, rows: [] }; this.byId.set(id, e); }
+    e.rows.push({ t: p.t, lat: p.lat, lon: p.lon, alt: p.alt ?? null, hdg: p.hdg ?? null });
+    this.n++; this.dirty.add(id); this.gone.delete(id);
+  }
+  drop(id) { const e = this.byId.get(id); if (!e) return; this.n -= e.rows.length; this.byId.delete(id); this.dirty.delete(id); this.gone.add(id); }
+  deleteOldest(id, k) {
+    const e = this.byId.get(id); if (!e || k <= 0) return;
+    const cut = Math.min(k, e.rows.length); e.rows.splice(0, cut); this.n -= cut; this.dirty.add(id);
+    if (!e.rows.length) this.drop(id);
+  }
+  deleteBefore(kind, cutoff) {
+    for (const [id, e] of this.byId) {
+      if (e.kind !== kind) continue;
+      let i = 0; while (i < e.rows.length && e.rows[i].t < cutoff) i++;
+      if (i) { e.rows.splice(0, i); this.n -= i; this.dirty.add(id); if (!e.rows.length) this.drop(id); }
+    }
+  }
+  deleteExpired(rules, now) { for (const [kind, r] of Object.entries(rules)) this.deleteBefore(kind, now - r.windowMs); }
+  deleteOrphans() {
+    const alive = this.aliveIds ? this.aliveIds() : new Set(this.sql.exec("SELECT id FROM tracks").toArray().map((r) => r.id));
+    for (const id of [...this.byId.keys()]) if (!alive.has(id)) this.drop(id);
+  }
+  total() { return this.n; }
+  deleteOldestGlobal(k) {
+    const all = [];
+    for (const [id, e] of this.byId) for (const r of e.rows) all.push([r.t, id]);
+    all.sort((a, b) => a[0] - b[0]);
+    const per = new Map();
+    for (const [, id] of all.slice(0, k)) per.set(id, (per.get(id) || 0) + 1);
+    for (const [id, c] of per) this.deleteOldest(id, c);
+  }
+  read(id, limit) { const e = this.byId.get(id); return e ? e.rows.slice(-limit).map((r) => ({ ...r })) : []; }
+  readAll() {
+    const out = [];
+    for (const id of [...this.byId.keys()].sort()) for (const r of this.byId.get(id).rows) out.push({ id, ...r });
+    return out;
+  }
+  /** Save changed trails, one row each, at most every SNAP_MS. Call inside the hub's flush transaction. Returns rows written. */
+  snapshot(now, force = false) {
+    if (!force && now - this.lastSnap < SNAP_MS) return 0;
+    this.lastSnap = now;
+    let w = 0;
+    for (const id of this.gone) { this.sql.exec("DELETE FROM trail_snap WHERE id = ?", id); w++; }
+    this.gone.clear();
+    for (const id of this.dirty) {
+      const e = this.byId.get(id); if (!e) continue;
+      this.sql.exec("INSERT INTO trail_snap (id, kind, json) VALUES (?, ?, ?) ON CONFLICT(id) DO UPDATE SET kind=excluded.kind, json=excluded.json",
+        id, e.kind, JSON.stringify(e.rows));
+      w++;
+    }
+    this.dirty.clear();
+    return w;
+  }
+}
+
 export class TrailStore {
   /** buffer: collect inserts in memory and write them in one batch on flush() (the hub does this inside its flush transaction). */
   constructor(backend, { buffer = false } = {}) {
