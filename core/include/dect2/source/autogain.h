@@ -179,7 +179,9 @@ struct ImdReport {
     std::vector<int> bins;
 };
 // Two spectra (same size, DC-centred) at gain g and g + dgDb (dg > 0)
-ImdReport imdCompare(const std::vector<float>& lo, const std::vector<float>& hi, double dgDb);
+// nLo, nHi: how many transforms each spectrum averages (0: not known). Known counts widen the product test by the spectra's own scatter and
+// take the lines for the slope from both spectra, so a pair of short averages is not read as compression or as products.
+ImdReport imdCompare(const std::vector<float>& lo, const std::vector<float>& hi, double dgDb, int nLo = 0, int nHi = 0);
 
 struct Quality {
     bool locked = false;
@@ -257,6 +259,7 @@ struct AgInput {
     double now = 0;
     BlockStats adc;
     const std::vector<float>* spectrum = nullptr;   // DC-centred dBFS bins over rateHz
+    int spectrumFrames = -1;   // transforms averaged into spectrum since the measurement before (0: the same spectrum again); -1: not known
     double rateHz = 0, chanBwHz = 0, offsetHz = 0;   // the channel the mode listens to
     Quality q;
 };
@@ -434,7 +437,8 @@ private:
     bool cutWasOob_ = false;              // the cut came from a signal outside the channel (it can leave while the channel stays idle)
     double lastSigAt_ = -1e9, lastRecoverAt_ = -1e9, recWait_ = 1.5;   // when a signal was last seen (the gain holds through a call that ended), the back-off of re-clipping recoveries
     StagePlan basePlan_; Policy basePol_ = Policy::Balanced;
-    std::vector<double> specPow_; int specCnt_ = 0;     // mean power spectrum of this dwell (linear)
+    std::vector<double> specPow_; int specCnt_ = 0;     // mean power spectrum of this dwell (linear); the count is transforms where the input says so
+    int specBaseN_ = 0; bool specCounted_ = false;      // the baseline spectrum's count; whether the counts are transforms
     std::vector<float> specBase_;                        // ... of the baseline, dB
     double clMark_ = -1, dwellFrom_ = 0, statusAt_ = -1e9;
     int clDir_ = 1;

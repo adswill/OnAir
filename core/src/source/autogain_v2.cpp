@@ -14,6 +14,7 @@
 namespace dect2::ag {
 
 namespace {
+const int kSlopeFrames = 24;   // transforms a mean spectrum needs before the slope test reads it (2.4 s of the meter's): two of them then differ by 1 dB a bin, and a third-order product's 4 dB over a 2 dB step stands clear of that
 std::string f2(const char* f, double a, double b = 0, double c = 0, double d = 0) {
     char buf[320];
     snprintf(buf, sizeof buf, f, a, b, c, d);
@@ -149,8 +150,13 @@ void AutoGainController::climbSample(const AgInput& in, double j) {
     met_.objective = j; met_.objectiveValid = true;
     if (in.spectrum && !in.spectrum->empty()) {
         if (specPow_.size() != in.spectrum->size()) { specPow_.assign(in.spectrum->size(), 0.0); specCnt_ = 0; }
-        for (size_t k = 0; k < in.spectrum->size(); k++) specPow_[k] += std::pow(10.0, (double)(*in.spectrum)[k] * 0.1);
-        specCnt_++;
+        // a caller faster than the meter's transforms (the app, every frame) gets the same spectrum several times: counted once, by its transforms
+        specCounted_ = in.spectrumFrames >= 0;
+        const int w = specCounted_ ? in.spectrumFrames : 1;
+        if (w > 0) {
+            for (size_t k = 0; k < in.spectrum->size(); k++) specPow_[k] += w * std::pow(10.0, (double)(*in.spectrum)[k] * 0.1);
+            specCnt_ += w;
+        }
     }
 }
 
@@ -267,6 +273,8 @@ bool AutoGainController::tickClimb(const AgInput& in, AgCommand& out) {
     const bool idleNoTrials = !pulsedMsgs && !hasSignal() && now - lastSigAt_ < 600.0 / sp && (!cutActive_ || now - cutAt_ > 90.0 / sp);   // (just after a cut the lost lock may be the cut's doing: the climb may look for a while)
     if (idleNoTrials && !clTrial_) { if (settled_) { blindRest_ = true; settledAt_ = now; } phase_ = Phase::Tracking; limit_.clear(); lastDecision_ = "the signal went away: the gain waits for the next one"; return false; }
     if (pulseWait || now - dwellFrom_ < dwell || (clTrial_ ? tri_.n : base_.n) < 3) return false;
+    // the slope test compares two mean spectra: both need enough transforms to mean something (a little longer on a gain, not for ever)
+    if (specCounted_ && specCnt_ < kSlopeFrames && now < std::max(dwellFrom_, changedAt_ + settleTime()) + 3.0 / sp) return false;
     if (clTrial_) return evaluateTrial(in, out);
     if (settled_) {
         const bool comf = comfortable();
@@ -361,7 +369,7 @@ bool AutoGainController::startTrial(const AgInput& in, AgCommand& out) {
         }
         // the baseline is complete: remember it and move
         basePlan_ = cur_; basePol_ = pol_;
-        specBase_ = meanDb(specPow_, specCnt_);
+        specBase_ = meanDb(specPow_, specCnt_); specBaseN_ = specCounted_ ? specCnt_ : 0;
         candKind_ = kind;
         specPow_.clear(); specCnt_ = 0;
         move(now, to, tp, what, out);
@@ -421,12 +429,14 @@ bool AutoGainController::evaluateTrial(const AgInput& in, AgCommand& out) {
     std::string slopeWhy;
     slope_ = 1;
     const bool slopeKnown = !radio_.stepsUncertain || radio_.calibrated() || unitLearned_;   // an index of an unknown radio: its real dB per step first
-    if (slopeKnown && std::fabs(dg) >= 1.5 && specCnt_ > 2 && !specBase_.empty()) {
+    const bool specEnough = !specCounted_ || (specCnt_ >= kSlopeFrames && specBaseN_ >= kSlopeFrames);   // counted spectra: both long enough, or no verdict
+    if (slopeKnown && specEnough && std::fabs(dg) >= 1.5 && specCnt_ > 2 && !specBase_.empty()) {
         const std::vector<float> hi = meanDb(specPow_, specCnt_);
         if (hi.size() == specBase_.size()) {
             const std::vector<float>& a = dg > 0 ? specBase_ : hi;
             const std::vector<float>& b = dg > 0 ? hi : specBase_;
-            const ImdReport r = imdCompare(a, b, std::fabs(dg));
+            const int nHere = specCounted_ && specBaseN_ > 0 ? specCnt_ : 0;
+            const ImdReport r = imdCompare(a, b, std::fabs(dg), dg > 0 ? specBaseN_ : nHere, dg > 0 ? nHere : specBaseN_);
             if (r.valid) {
                 slope_ = r.slopeDbPerDb;
                 if (r.spurs > 0) { imd = true; slopeWhy = f2("%.0f spurs rose %.1f dB more than the gain", r.spurs, r.worstExcessDb); }
@@ -473,7 +483,10 @@ bool AutoGainController::evaluateTrial(const AgInput& in, AgCommand& out) {
     } else if (candKind_ == 2) {
         const bool nearLimit = basePlan_.totalDb > 0 && (tight || eff < minHead_() + 1.0);
         // the objective can be blind to a front end that compresses or makes products at the higher gain (a floor margin only grows with gain): the slope test decides then
-        const bool slopeSaysDown = (imd || comp) && dg < 0;
+        // ... unless the decoder itself measured the step down and lost by it: products or compression that mattered would have given it SNR back.
+        // Without this a slope verdict that is wrong (or right about something harmless) is kept at every look, each one holding the gain above
+        // it off for minutes: seen walking an 8-VSB channel from 96 dB to 54 dB in four minutes, its SNR from 50 dB to 23 dB.
+        const bool slopeSaysDown = (imd || comp) && dg < 0 && !(decDomain && dJ < -thr);
         accept = dJ > thr || (nearLimit && dJ > -0.25 * thr) || slopeSaysDown;
         if (slopeSaysDown) { limit_ = imd ? "intermodulation" : "compression"; ceil_ = cur_.totalDb + 0.01; ceilUntil_ = std::max(ceilUntil_, now + (tgt_.kind == ModeKind::WideSpan ? 1800.0 : 180.0) / std::max(0.25, set_.loopSpeed)); }
         why = accept ? (slopeSaysDown ? f2("%.1f dB kept: ", dg) + slopeWhy : f2("%.1f dB kept: objective %+.1f dB", dg, dJ)) : f2("%.1f dB undone: objective %+.1f dB", dg, dJ);

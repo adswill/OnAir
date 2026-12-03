@@ -125,10 +125,12 @@ ag::AgInput input(App& a) {
     AgUi& s = S(a);
     // the engine thread's meter (every sample, the radio's own rate; works with the window hidden); the display analyser only before it has data
     ag::BlockStats mb; std::vector<float> ms;
-    if (a.engine.running() && a.engine.gainMeter().take(mb, ms)) { s.mAdc = mb; if (!ms.empty()) s.mSpec = ms; s.haveMeter = true; }
+    int frames = 0;   // no new samples this frame: the spectrum is the one before
+    if (a.engine.running() && a.engine.gainMeter().take(mb, ms)) { s.mAdc = mb; if (!ms.empty()) s.mSpec = ms; s.haveMeter = true; frames = a.engine.gainMeter().lastSpecFrames(); }
     if (s.haveMeter && !s.mSpec.empty()) {
         in.adc = s.mAdc;
         in.spectrum = &s.mSpec;
+        in.spectrumFrames = frames;
         in.rateHz = a.engine.radioRate() > 0 ? a.engine.radioRate() : a.engine.sampleRate();
     } else {
         in.adc = ag::fromSignalStats(a.spec.stats);
