@@ -7937,7 +7937,6 @@ Hold s	Maintien s
 A quiet carrier keeps its decoder this long	Une porteuse silencieuse garde son décodeur aussi longtemps
 Carriers at most	Porteuses au maximum
 When the decoders take longer than this share of real time, the weakest carrier is dropped (never the one you listen to)	Quand les décodeurs prennent plus que cette part du temps réel, la porteuse la plus faible est abandonnée (jamais celle que vous écoutez)
-Channel spacing of the search. Automatic uses the mode's own (12.5 kHz for DMR). The raster passes through the channel you are tuned to.	Espacement des canaux de la recherche. Automatique utilise celui du mode (12,5 kHz pour DMR). La grille passe par le canal sur lequel vous êtes calé.
 Snap found frequencies to the raster	Caler les fréquences trouvées sur la grille
 Show each carrier on its channel centre instead of the measured frequency, which wanders a few hundred Hz with the transmitter's drift.	Afficher chaque porteuse au centre de son canal au lieu de la fréquence mesurée, qui dérive de quelques centaines de Hz avec la dérive de l'émetteur.
 Known channels first	Canaux connus d'abord

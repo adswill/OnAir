@@ -5495,7 +5495,6 @@ Channel 14	信道 14
 Channel filter	信道滤波器
 Channel list	信道列表
 Channel name	信道名称
-Channel spacing of the search. Automatic uses the mode's own (12.5 kHz for DMR). The raster passes through the channel you are tuned to.	搜索的信道间隔。自动使用模式自身的间隔（DMR 为 12.5 kHz）。栅格经过你当前调谐的信道。
 Channel width (Hz, 0: automatic, any value)##csm_cw	信道宽度（Hz，0：自动，任意值）##csm_cw
 Channel width (kHz)	信道宽度（kHz）
 Channels (%zu)	信道（%zu）

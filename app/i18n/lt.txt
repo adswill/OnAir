@@ -7950,7 +7950,6 @@ Hold s	Išlaikyti s
 A quiet carrier keeps its decoder this long	Tylus nešlys tiek ilgai išlaiko savo dekoderį
 Carriers at most	Nešlių daugiausia
 When the decoders take longer than this share of real time, the weakest carrier is dropped (never the one you listen to)	Kai dekoderiams prireikia ilgiau nei tokia realaus laiko dalis, atmetamas silpniausias nešlys (niekada tas, kurį klausote)
-Channel spacing of the search. Automatic uses the mode's own (12.5 kHz for DMR). The raster passes through the channel you are tuned to.	Paieškos kanalų žingsnis. Automatinis naudoja paties režimo (DMR – 12,5 kHz). Tinklelis eina per kanalą, į kurį esate suderinę.
 Snap found frequencies to the raster	Rastus dažnius pritraukti prie tinklelio
 Show each carrier on its channel centre instead of the measured frequency, which wanders a few hundred Hz with the transmitter's drift.	Kiekvieną nešlį rodyti kanalo centre, o ne išmatuotu dažniu, kuris dėl siųstuvo dreifo svyruoja keliais šimtais Hz.
 Known channels first	Pirmiausia žinomi kanalai

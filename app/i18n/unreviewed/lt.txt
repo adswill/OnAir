@@ -3892,7 +3892,6 @@ Hold s
 A quiet carrier keeps its decoder this long
 Carriers at most
 When the decoders take longer than this share of real time, the weakest carrier is dropped (never the one you listen to)
-Channel spacing of the search. Automatic uses the mode's own (12.5 kHz for DMR). The raster passes through the channel you are tuned to.
 Snap found frequencies to the raster
 Show each carrier on its channel centre instead of the measured frequency, which wanders a few hundred Hz with the transmitter's drift.
 Known channels first
