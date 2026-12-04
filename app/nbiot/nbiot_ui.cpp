@@ -19,7 +19,7 @@
 
 namespace {
 
-constexpr int kMaxBands = 18;
+constexpr int kMaxBands = 19;
 
 struct State {
     int view = 0;                 // 0 cells, 1 log

@@ -31,7 +31,7 @@ ModeTuning nbiotTuning() {
 }
 
 const std::vector<int>& nbiotBands() {
-    static const std::vector<int> b = {20, 8, 3, 1, 28, 5, 2, 4, 12, 13, 17, 18, 19, 25, 26, 66, 71, 85};
+    static const std::vector<int> b = {20, 8, 3, 1, 28, 5, 2, 4, 12, 13, 17, 18, 19, 25, 26, 66, 71, 85, 249};
     return b;
 }
 

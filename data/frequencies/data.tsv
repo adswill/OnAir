@@ -174,6 +174,7 @@
 @mode nbiot
 806.0|NB-IoT band 20 downlink|200||nbiot|EU|
 1842.5|NB-IoT band 3 downlink|200||nbiot|EU|
+1621.25|NB-IoT band 249 (satellite, 1616-1626.5 MHz)|200|NTN Direct, LEO Doppler up to about 40 kHz|nbiot|GLOBAL|
 @mode nr
 3541.44|5G NR n78 (app default)|100000|n78 GSCN 7875|nr|GLOBAL|
 3700.0|5G NR n77/n78 C-band|100000||nr|GLOBAL|

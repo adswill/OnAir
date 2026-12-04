@@ -210,7 +210,7 @@ void scanBar(App& a) {
         if (ImGui::BeginPopup("lteother")) {
             int col = 0;
             for (const auto& b : dect2::lteBands()) {
-                if (b.band == 46 || b.band == 47 || b.band == 49) continue;
+                if (b.band == 46 || b.band == 47 || b.band == 49 || b.band == 249) continue;   // 249: NB-IoT only
                 bool listed = false; for (int k : kScanBands) if (k == b.band) listed = true;
                 if (listed) continue;
                 bool on = S.extraBands.count(b.band) > 0;

@@ -26,6 +26,12 @@ int main() {
         CHECK(has(lteBandsOfHz(464.0e6), 31) && lteBandInfo(31) && !lteBandInfo(31)->tdd, "464.0 MHz holds B31 (FDD)");
         CHECK(lteBandOfEarfcn(9920) == 32 && lteBandOfEarfcn(9919) == 31, "B31 ends at 9919, B32 starts at 9920");
     }
+    {   // band 249 (36.102 v19.0.0 Table 5.4A.2-1): NB-IoT satellite band, TDD, 1616 - 1626.5 MHz, EARFCN 196607 .. 196711
+        const LteBand* b = lteBandInfo(249);
+        CHECK(b && b->tdd && std::fabs(b->dlLowMhz - 1616) < 1e-9 && std::fabs(b->dlHighMhz - 1626.5) < 1e-9 && b->nOffsDl == 196607, "band 249 row");
+        CHECK(std::fabs(lteEarfcnToHz(196607) - 1616e6) < 1 && std::fabs(lteEarfcnToHz(196711) - 1626.4e6) < 1 && lteEarfcnToHz(196712) == 0, "band 249 EARFCN edges");
+        CHECK(lteBandOfEarfcn(196650) == 249 && lteHzToEarfcn(1621.2e6) == 196659 && lteBandsOfHz(1621.25e6) == std::vector<int>{249} && lteBandsOfHz(1626.5e6).empty(), "band 249 lookups");
+    }
     // overlaps the reports were about
     const auto b2125 = lteBandsOfHz(2125e6);
     CHECK(has(b2125, 1) && has(b2125, 4) && has(b2125, 10) && has(b2125, 66) && has(b2125, 65) && !has(b2125, 25), "2125 MHz holds B1, 4, 10, 65, 66");
