@@ -139,6 +139,13 @@ int main(int argc, char** argv) {
         d.flush();
         CHECK(!d.send(nullptr, 0, 0, false), "empty packet accepted");
     }
+    // the add-on's decoder is never closed (#753, #743: the close function of a user FFmpeg crashed): the context is parked and the next open takes it back
+    {
+        size_t before = 0;
+        { AvsPlusDecoder d; CHECK(d.open(), "open for parking: %s", d.error().c_str()); before = avsPlusParkedContexts(); }   // an earlier parked context may have been taken
+        CHECK(avsPlusParkedContexts() == before + 1, "a destroyed decoder was not parked (%zu -> %zu)", before, avsPlusParkedContexts());
+        { AvsPlusDecoder d; CHECK(d.open(), "reopen: %s", d.error().c_str()); CHECK(avsPlusParkedContexts() == before, "the parked context was not reused (%zu)", avsPlusParkedContexts()); }
+    }
 
     // ---- hot pickup: the folder is empty when the player looks, the libraries arrive later
     {

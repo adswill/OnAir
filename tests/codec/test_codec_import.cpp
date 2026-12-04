@@ -71,12 +71,15 @@ int main() {
 
     // the allowlist: names the core looks for
     for (const char* n : {"libonair_dra.so", "libmbe.so", "libmbe.so.1", "libmbe-neo.so", "libcodec2.so", "libfaad.so", "libfaad.so.2", "libfaad_hdc.so",
-                          "libfdk-aac.so", "libfdk-aac.so.2", "libmp3lame.so", "libavcodec.so", "libavcodec.so.61", "libavutil.so", "onair-codec-ambe2.so", "LIBMBE.SO"}) {
+                          "libfdk-aac.so", "libfdk-aac.so.2", "libmp3lame.so", "libavcodec.so", "libavcodec.so.61", "libavutil.so", "libswresample.so", "libswresample.so.5", "onair-codec-ambe2.so", "LIBMBE.SO"}) {
         const ImportCheck c = chk(n, arm64);
         if (!c.ok) printf("  refused %s: %s\n", n, c.problem.c_str());
         CHECK(c.ok);
         CHECK(!c.id.empty() && !c.name.empty() && c.file == n && c.abi == "arm64-v8a");
     }
+    CHECK(chk("libswresample.so", arm64).id == "ffmpeg");   // the third FFmpeg file (#753, #743)
+    // load order: libavutil, then libswresample, then libavcodec
+    CHECK(codecLoadRank("libavutil.so") < codecLoadRank("libswresample.so") && codecLoadRank("libswresample.so.5") < codecLoadRank("libavcodec.so.61"));
     CHECK(chk("libonair_dra.so", arm64).id == "dra");
     CHECK(chk("libmbe.so", arm64).id == "mbe");
     CHECK(chk("libfaad_hdc.so", arm64).id == "hdc");

@@ -60,8 +60,8 @@ bool cstrAt(const unsigned char* d, size_t size, uint64_t off, std::string& out)
 }
 
 struct Extra { const char* pattern; const char* id; };
-// FFmpeg's other half: the add-on needs libavutil next to libavcodec
-const Extra kExtra[] = {{"libavutil.so*", "ffmpeg"}};
+// FFmpeg's other halves: the add-on needs libavutil next to libavcodec, and some builds libswresample too
+const Extra kExtra[] = {{"libavutil.so*", "ffmpeg"}, {"libswresample.so*", "ffmpeg"}};
 
 } // namespace
 
@@ -159,6 +159,14 @@ FileCheck checkCodecFile(const std::string& fileName, const std::string& path, b
     if (tryLoad) { r.problem = "codec plug-ins are not available in the browser yet"; return r; }
 #elif !defined(_WIN32)
     if (tryLoad) {
+        if (codecLoadRank(fileName) == 2) {   // libavcodec: its sibling libraries first, so the check does not fail on a dependency that is next to it
+            const size_t sl = path.find_last_of('/');
+            const std::string dir = sl == std::string::npos ? std::string() : path.substr(0, sl + 1);
+            for (const char* sib : {"libavutil.so", "libswresample.so"}) {
+                const std::string sp = dir + sib;
+                if (std::ifstream(sp).good()) dlopen(sp.c_str(), RTLD_NOW | RTLD_LOCAL);
+            }
+        }
         dlerror();
         void* h = dlopen(path.c_str(), RTLD_NOW | RTLD_LOCAL);
         if (!h) {
@@ -174,6 +182,13 @@ FileCheck checkCodecFile(const std::string& fileName, const std::string& path, b
     r.ok = true;
     r.id = nm.id; r.name = nm.name; r.usedFor = nm.usedFor;
     return r;
+}
+
+int codecLoadRank(const std::string& fileName) {
+    const std::string n = lowerOf(fileName);
+    if (n.find("avutil") != std::string::npos) return 0;      // everything else depends on it
+    if (n.find("swresample") != std::string::npos) return 1;  // depends on libavutil only
+    return 2;                                                 // libavcodec and the rest
 }
 
 ImportCheck checkCodecName(const std::string& fileName) {
@@ -224,7 +239,7 @@ std::vector<ImportableCodec> importableCodecs() {
     for (const OptionalLib& o : optionalCodecDefs()) {
         ImportableCodec c;
         c.id = o.id; c.name = o.name; c.usedFor = o.usedFor; c.files = o.files; c.source = o.source;
-        if (c.id == "ffmpeg") c.files += ", libavutil.so*";
+        if (c.id == "ffmpeg") c.files += ", libavutil.so*, libswresample.so*";
         v.push_back(std::move(c));
     }
     return v;

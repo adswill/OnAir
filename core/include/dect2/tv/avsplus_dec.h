@@ -40,6 +40,9 @@ void avsPlusSetLibraryDir(const std::string& dir);
 void avsPlusSetDecoderName(const std::string& name);
 std::vector<std::string> avsPlusSearchFolders();
 
+// For tests: how many add-on decoder contexts are parked (the add-on's decoder is never closed, only flushed and reused)
+size_t avsPlusParkedContexts();
+
 // Whether an avcodec_version() major number is one the stable-field use fits (FFmpeg 5 .. 9)
 bool avsPlusAbiOk(unsigned avcodecVersion);
 
