@@ -240,6 +240,10 @@ struct HfdigHamdrm::Impl {
         state = 0; mode = -1;
         tel.state = heardThisLock ? 2 : tel.state == 2 ? 2 : 0;
         heardThisLock = false;
+        // the search starts after what was read: from the start of the buffer it found the same old signal again, locked, lost it at
+        // the same place and never moved on (feed() never returned; the 384 ksps case of test_hfdig_ft8, #776)
+        const int64_t drop = std::min<int64_t>((int64_t)bb.size(), std::max<int64_t>(0, symStart - bbBase));
+        bb.erase(bb.begin(), bb.begin() + (long)drop); bbBase += drop;
     }
 
     void run() {

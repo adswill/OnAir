@@ -4,15 +4,19 @@
 // HF digital HamDRM: the test JPEG in mode B (16-QAM, 2.5 kHz) at 20 dB (signal to noise in 3 kHz) with a +-20 Hz tuning error decodes byte
 // for byte with its name and callsign; segments left out of a transmission are reported missing and filled in by the repeat; the other
 // modes and constellations; noise alone gives nothing; and the whole HF digital receiver on the I/Q test signal.
+#include "../common/impair.h"
 #include "dect2/hfdig/hfdig_gen.h"
 #include "dect2/hfdig/hfdig_hamdrm.h"
 #include "dect2/hfdig/hfdig_rx.h"
 #include "dect2/hfdig/hfdig_tel.h"
 #include "dect2/engine/modes.h"
 #include "dect2/source/source.h"
+#include <chrono>
 #include <cmath>
 #include <cstdio>
+#include <cstdlib>
 #include <string>
+#include <thread>
 #include <vector>
 using namespace dect2;
 #include "../common/test_util.h"
@@ -167,6 +171,34 @@ int main() {
         CHECK(t.hamdrm.filesDone == 1 && sameFile(t.hamdrm, pic), "the receiver did not get the picture");
         CHECK(t.rtty.audioSamples == 0 && t.hamdrm.audioSamples > 0, "decoder mask: rtty %llu hamdrm %llu", (unsigned long long)t.rtty.audioSamples,
               (unsigned long long)t.hamdrm.audioSamples);
+    }
+    {   // #776: at 384 ksps the HamDRM search found the same old signal again after losing it and feed() never returned. The FT8 generator's
+        // audio through the whole receiver must be fed in seconds, not minutes
+        std::thread([] {
+            std::this_thread::sleep_for(std::chrono::minutes(2));
+            fprintf(stderr, "test_hfdig_hamdrm: feed() still running after 2 minutes (the HamDRM search loops), giving up\n");
+            std::_Exit(3);
+        }).detach();
+        SynthConfig sc;
+        sc.modeOpt[0] = 3;
+        sc.snrDb = 20;
+        const double rate = 384000;
+        auto syn = makeHfdigSynth(sc, rate);
+        std::vector<cf32> iq((size_t)(rate * 19));
+        syn->generate(iq.data(), iq.size());
+        impair::shift(iq, -60.0, rate);
+        iq = impair::clock(iq, -50.0);
+        impair::noise(iq, 40, 3);
+        HfdigReceiver rx;
+        rx.configure(rate);
+        rx.setSignalOffset(-hfdigTuning().tuneOffsetHz);
+        rx.setSilent(true);
+        rx.reset();
+        const auto t0 = std::chrono::steady_clock::now();
+        for (size_t i = 0; i < iq.size(); i += 65536) rx.feed(&iq[i], std::min<size_t>(65536, iq.size() - i));
+        const double sec = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
+        printf("384 ksps, 19 s of FT8 audio fed in %.1f s\n", sec);
+        CHECK(sec < 60, "feed() took %.1f s for 19 s of signal", sec);
     }
     {   // the protocol entry
         const SubMode* sm = subModeById("hamdrm");

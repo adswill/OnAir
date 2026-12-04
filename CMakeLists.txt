@@ -3862,8 +3862,8 @@ if(DECT2_BUILD_TESTS)
   if(TEST dtmb_counters)   # a regression of the position overflow can leave feed() stuck
     set_tests_properties(dtmb_counters PROPERTIES TIMEOUT 60)
   endif()
-  if(TEST hfdig_ft8)   # ends itself after 15 min; ctest stops it a little before that on a CPU too slow for it (#776)
-    set_tests_properties(hfdig_ft8 PROPERTIES TIMEOUT 900)
+  if(TEST hfdig_ft8)   # takes about 30 s; ends itself after 3 min (a HamDRM search loop once never returned at 384 ksps, #776)
+    set_tests_properties(hfdig_ft8 PROPERTIES TIMEOUT 300)
   endif()
   foreach(t test_sensors_families test_sensors_vectors test_sensors_views)   # read the repository's test tables
     if(TARGET ${t})
