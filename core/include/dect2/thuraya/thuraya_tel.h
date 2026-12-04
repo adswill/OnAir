@@ -96,6 +96,13 @@ struct ThurayaSiChange {
     std::string before, after;   // the segment's bits, hex
 };
 
+// network activity minute by minute (Investigate): counts only, never who
+struct ThurayaMinute {
+    double startSec = 0;
+    uint32_t pages = 0, pagedTerminals = 0, assignments = 0, rejects = 0;
+    int busySlots = 0;           // the most traffic timeslots busy at once in that minute
+};
+
 struct ThurayaTelemetry {
     uint64_t seq = 0;
     int state = 0;               // 0 nothing, 1 carriers seen, 2 an FCCH found (frame lock), 3 system information decoded
@@ -125,6 +132,7 @@ struct ThurayaTelemetry {
     std::vector<ThurayaGpsCheck> gpsChecks;
     std::vector<ThurayaSatTrack> satTracks;
     std::vector<ThurayaSiChange> siChanges;    // oldest first, at most 100
+    std::vector<ThurayaMinute> activity;       // oldest first, the last 24 h
     gmr1::GpsAlmanac almanac;    // the GPS almanac sent in unused paging slots (the same in every beam)
     std::vector<ThurayaCarrier> carriers;
     std::vector<ThurayaBeam> beams;

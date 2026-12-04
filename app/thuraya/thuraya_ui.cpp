@@ -335,6 +335,12 @@ std::string investigateText(const dect2::ThurayaTelemetry& t) {
     }
     s += "\nGPS broadcast orbit against the almanac:\n";
     for (const auto& g : t.gpsChecks) { snprintf(b, sizeof b, "  PRN %d: %.1f km\n", g.prn, g.diffKm); s += b; }
+    s += "\nActivity per minute (pages, terminals paged, assignments, refusals, busiest timeslots):\n";
+    for (size_t i = 0; i + 1 < t.activity.size(); i++) {
+        const auto& m = t.activity[i];
+        snprintf(b, sizeof b, "  %.0f s: %u %u %u %u %d\n", m.startSec, m.pages, m.pagedTerminals, m.assignments, m.rejects, m.busySlots);
+        s += b;
+    }
     s += "\nBroadcast changes:\n";
     for (const auto& c : t.siChanges) {
         snprintf(b, sizeof b, "  %.0f s carrier %d segment %s: %s -> %s\n", c.sec, c.arfcn, c.segment.c_str(), c.before.c_str(), c.after.c_str());
@@ -430,6 +436,22 @@ void investigateView(const App& a, const dect2::ThurayaTelemetry& t) {
             else ImGui::TextColored(pal::badRed(), "%s", tr("disagree"));
         }
         ImGui::EndTable();
+    }
+    ImGui::SeparatorText(tr("Activity"));
+    if (t.activity.size() < 2) ImGui::TextDisabled("%s", tr("counted minute by minute once a beam is decoded"));
+    else {
+        std::vector<float> pa, bs;
+        float hi = 1, hb = 1;
+        for (size_t i = 0; i + 1 < t.activity.size(); i++) {
+            const auto& m = t.activity[i];
+            pa.push_back((float)(m.pages + m.assignments)); bs.push_back((float)m.busySlots);
+            hi = std::max(hi, pa.back()); hb = std::max(hb, bs.back());
+        }
+        const auto& last = t.activity[t.activity.size() - 2];
+        kvRow(a, "last minute", "%u pages (%u terminals), %u assignments, %u refusals, up to %d timeslots busy", last.pages, last.pagedTerminals, last.assignments,
+              last.rejects, last.busySlots);
+        ImGui::PlotLines("##thact", pa.data(), (int)pa.size(), 0, tr("pages + assignments per minute"), 0, hi * 1.1f, ImVec2(-1, 60));
+        ImGui::PlotHistogram("##thbusy", bs.data(), (int)bs.size(), 0, tr("busiest timeslots per minute"), 0, hb * 1.1f, ImVec2(-1, 40));
     }
     ImGui::SeparatorText(tr("Broadcast changes"));
     if (t.siChanges.empty()) ImGui::TextDisabled("%s", tr("none: every beam broadcasts what it did in its first minute"));

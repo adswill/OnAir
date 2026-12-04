@@ -77,6 +77,12 @@ int main() {
         CHECK(still.satTracks.size() == 1 && still.satTracks[0].latMax == still.satTracks[0].latMin, "a still satellite: its latitude stays");
         for (const auto& e : still.events) CHECK(e.text.find("broadcast position moves") == std::string::npos, "a still satellite: no 'moves' event");
     }
+    {   // activity minute by minute: the made-up beam's steady paging fills each minute, and no surge or silence is called
+        ThurayaTelemetry t = run(1e6, 0, 12, 150, 0);
+        CHECK(t.activity.size() >= 2 && t.activity[0].pages > 10 && t.activity[0].assignments > 0, "activity minutes (%zu, %u pages)",
+              t.activity.size(), t.activity.empty() ? 0u : t.activity[0].pages);
+        for (const auto& e : t.events) CHECK(e.text.find("activity ") != 0, "steady beam: %s", e.text.c_str());
+    }
     {   // ordinary phones barred, three special classes open: one event says which
         SynthConfig c; c.snrDb = 12; c.modeOpt[0] = 1; c.modeOpt[3] = 0xA7FF;   // classes 0 - 9, emergency calls, 13 and 15 barred
         auto syn = makeThurayaSynth(c, 1e6);

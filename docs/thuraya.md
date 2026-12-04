@@ -33,6 +33,9 @@ every carrier of the spot beam you are in, and the receiver works on all of them
     broadcast carrier's frequency every 30 s for up to 24 h, with an event once the latitude moves. An inclined satellite moves north
     and south once a day (Thuraya-2, also at 44 E, is inclined about 8 - 9 degrees); Thuraya-4 should stay at 0. The receiver's own
     drift is in the frequency too.
+  - Activity: pages (and terminals paged), assignments, refusals and the busiest timeslot count, minute by minute for the last 24 h
+    (counts only). After ten minutes an event calls a minute with three times the usual pages and assignments (and at least 20 more),
+    or a minute with none when there usually are ten or more while the broadcast carrier is still received.
   - Broadcast changes: every form of each broadcast segment seen in a beam's first minute is known (some segments rotate); after that a
     new form seen twice is listed with its bits before and after, and an event says so. A segment that keeps changing is listed five
     times, then marked as such. Access barring, position policy, neighbours or power control changing during a recording show here.

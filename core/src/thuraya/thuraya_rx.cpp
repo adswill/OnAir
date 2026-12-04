@@ -402,6 +402,40 @@ struct ThurayaReceiver::Impl {
         check(name, type1 ? 1 : 2, bitsHex(b, start, len));   // a type 1 block holds a shorter form of a segment: kept apart
     }
 
+    // activity minute by minute, and an event when a minute is far above the usual or activity stops
+    uint64_t actBase[4] = {};
+    int actBusy = 0;
+    void noteActivity(int busyNow) {
+        auto& A = tel.activity;
+        const uint64_t cur[4] = {tel.pages, tel.pagedTerminals, tel.assignments, tel.rejects};
+        actBusy = std::max(actBusy, busyNow);
+        if (tel.state < 3) { std::copy(cur, cur + 4, actBase); actBusy = 0; return; }   // count from the first system information
+        if (A.empty()) { A.push_back({}); A.back().startSec = now; std::copy(cur, cur + 4, actBase); actBusy = 0; return; }
+        ThurayaMinute& m = A.back();
+        m.pages = (uint32_t)(cur[0] - actBase[0]); m.pagedTerminals = (uint32_t)(cur[1] - actBase[1]);
+        m.assignments = (uint32_t)(cur[2] - actBase[2]); m.rejects = (uint32_t)(cur[3] - actBase[3]);
+        m.busySlots = actBusy;
+        if (now - m.startSec < 60) return;
+        // the minute is over: against the minutes before it (at least 10)
+        if (A.size() > 10) {
+            std::vector<uint32_t> v;
+            for (size_t i = 0; i + 1 < A.size(); i++) v.push_back(A[i].pages + A[i].assignments);
+            std::nth_element(v.begin(), v.begin() + (long)v.size() / 2, v.end());
+            const uint32_t med = v[v.size() / 2], x = m.pages + m.assignments;
+            char w[200];
+            if (x > std::max<uint32_t>(3 * med, med + 20)) {
+                snprintf(w, sizeof w, "activity surge: %u pages and %u assignments in one minute (usually about %u in all)", m.pages, m.assignments, med);
+                addEvent(0, 0, w);
+            } else if (med >= 10 && x == 0 && tel.dataValid) {
+                snprintf(w, sizeof w, "activity stopped: no pages or assignments for a minute (usually about %u), the broadcast carrier still received", med);
+                addEvent(0, 0, w);
+            }
+        }
+        A.push_back({}); A.back().startSec = now;
+        std::copy(cur, cur + 4, actBase); actBusy = 0;
+        if (A.size() > 1440) A.erase(A.begin());
+    }
+
     void noteUnknown(int arfcn, const std::string& what, const std::string& raw) {
         for (auto& u : tel.unknowns) if (u.what == what) { u.count++; u.lastSec = now; if (!raw.empty()) u.rawHex = raw; return; }
         if (tel.unknowns.size() >= 40) return;
@@ -1595,6 +1629,7 @@ struct ThurayaReceiver::Impl {
                     break;
                 }
         }
+        noteActivity(calls);
         t.state = st;
         t.activeCalls = calls;
         double lvl = 0; int nl = 0;
