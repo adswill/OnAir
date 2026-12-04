@@ -9,6 +9,7 @@
 #include "../platform/platform.h"
 #include "tx_state.h"
 #include "dect2/ham/ham_sstv_editor.h"
+#include "dect2/ham/ham_sstv_mmsstv.h"
 #include "dect2/hfdig/hfdig_sstv.h"
 #include <algorithm>
 #include <cstdio>
@@ -47,6 +48,8 @@ struct Editor {
     std::vector<std::string> names;
     int nameSel = -1;
     bool namesLoaded = false;
+    std::string importErr;                // one line, empty when the last import worked
+    std::vector<std::string> importNotes;
 };
 
 Editor& E() { static Editor e; return e; }
@@ -227,7 +230,6 @@ void sstvEditorPanel(TxUi& s, bool running) {
         std::string err;
         const std::string cur = readFile(layoutDir() + "/_current.json");
         if (cur.empty() || !ed::fromJson(cur, e.lay, err)) e.lay = ed::defaultLayout(ONAIR_VERSION, s.callsign);
-        // MMSSTV import hooks here
         e.outPath = plat::dataDir() + "/sstv_editor_out.ppm";
     }
     if (!ImGui::TreeNode(tr("Picture editor"))) return;
@@ -281,6 +283,36 @@ void sstvEditorPanel(TxUi& s, bool running) {
         if (!p.empty()) { e.lay.background = p; e.rend.clearCaches(); c = true; }
     }
     if (!e.lay.background.empty()) { ImGui::SameLine(); if (ImGui::SmallButton(tr("No background"))) { e.lay.background.clear(); c = true; } }
+    // MMSSTV template import
+    if (ImGui::SmallButton(tr("Import MMSSTV template (.mtm)..."))) {
+        const std::string p = plat::openFileDialog();   // the dialog has no filter: the reader rejects anything that is not a template
+        if (!p.empty()) {
+            const std::string bytes = readFile(p);
+            ed::MmsstvMacros m;
+            m.myCall = s.callsign; m.toCall = e.toCall; m.rstSent = e.rst; m.version = ONAIR_VERSION;
+            ed::MmsstvImport r = ed::importMmsstvTemplate((const uint8_t*)bytes.data(), bytes.size(), W, H, m);
+            if (!r.ok) {
+                e.importErr = std::string(tr("Could not read this file as an MMSSTV template: ")) + baseName(p);
+                e.importNotes.clear();
+            } else {
+                const fs::path stem = fs::path(p).stem();
+                std::error_code ec;
+                fs::create_directories(plat::dataDir() + "/sstv_import", ec);
+                ed::writeMmsstvPictures(r, plat::dataDir() + "/sstv_import", stem.string() + "_");
+                e.lay = r.layout;
+                e.importNotes = r.notes;
+                e.importErr.clear();
+                e.sel = -1;
+                e.rend.clearCaches();
+                c = true;
+            }
+        }
+    }
+    if (!e.importErr.empty()) ImGui::TextColored(ImVec4(1.f, 0.4f, 0.3f, 1.f), "%s", e.importErr.c_str());
+    if (!e.importNotes.empty() && ImGui::TreeNode(tr("Import notes"))) {
+        for (const std::string& n : e.importNotes) ImGui::BulletText("%s", n.c_str());
+        ImGui::TreePop();
+    }
     // quick texts
     ImGui::TextUnformatted(tr("Quick text"));
     if (ImGui::SmallButton("CQ SSTV")) addText(e, "CQ SSTV", W, H);
