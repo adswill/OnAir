@@ -6,6 +6,7 @@
 #include <chrono>
 #include <cmath>
 #include <cstdio>
+#include <cstring>
 #include <map>
 #include <random>
 #include "dect2/common/crc.h"
@@ -823,6 +824,48 @@ std::string joinMsg(const IridiumMsgAssembler*, int fmt, const std::vector<std::
 }
 }
 
+static const char kB64[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+
+bool iridiumDecodeBurstText(const std::string& text, std::vector<uint8_t>& bytes) {
+    bytes.clear();
+    std::vector<int> q;
+    size_t pad = 0;
+    for (char c : text) {
+        if (c == '*') c = '/';
+        else if (c == '-') c = '=';
+        if (c == '=') { pad++; continue; }
+        if (pad) return false;   // data after the padding
+        const char* p = c ? strchr(kB64, c) : nullptr;
+        if (!p) return false;
+        q.push_back(int(p - kB64));
+    }
+    if (pad > 2 || (q.size() + pad) % 4 != 0 || q.size() % 4 == 1) return false;
+    if (pad != (4 - q.size() % 4) % 4) return false;
+    for (size_t i = 0; i < q.size(); i += 4) {
+        const size_t n = std::min<size_t>(4, q.size() - i);
+        uint32_t v = 0;
+        for (size_t k = 0; k < 4; k++) v = (v << 6) | (k < n ? uint32_t(q[i + k]) : 0u);
+        for (size_t k = 0; k + 1 < n; k++) bytes.push_back(uint8_t(v >> (16 - 8 * k)));
+    }
+    if (bytes.size() < 3 || crc::crc16Xmodem(bytes.data(), bytes.size()) != 0) { bytes.clear(); return false; }
+    return true;
+}
+
+std::string iridiumBuildBurstText(const std::vector<uint8_t>& payload) {
+    std::vector<uint8_t> d = payload;
+    const uint16_t c = crc::crc16Xmodem(d.data(), d.size());
+    d.push_back(uint8_t(c >> 8)); d.push_back(uint8_t(c));
+    std::string o;
+    for (size_t i = 0; i < d.size(); i += 3) {
+        const size_t n = std::min<size_t>(3, d.size() - i);
+        uint32_t v = 0;
+        for (size_t k = 0; k < 3; k++) v = (v << 8) | (k < n ? d[i + k] : 0u);
+        for (size_t k = 0; k < 4; k++) o += k <= n ? kB64[(v >> (18 - 6 * k)) & 63] : '=';
+    }
+    for (auto& ch : o) { if (ch == '/') ch = '*'; else if (ch == '=') ch = '-'; }
+    return o;
+}
+
 std::vector<IridiumPagerMessage> IridiumMsgAssembler::expire(double timeSec) {
     std::vector<IridiumPagerMessage> out;
     for (auto it = s_->buf.begin(); it != s_->buf.end();) {
@@ -871,6 +914,7 @@ std::vector<IridiumPagerMessage> IridiumMsgAssembler::feed(const IridiumFrame& f
             IridiumPagerMessage p;
             p.ric = m.ric; p.seq = m.seq; p.timeSec = timeSec; p.complete = true; p.fmt = m.fmt;
             p.text = printable(text);
+            if (m.fmt == 5 && iridiumDecodeBurstText(text, p.burstBytes)) p.burst = true;
             out.push_back(p);
         }
     }

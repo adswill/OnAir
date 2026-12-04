@@ -37,7 +37,24 @@ struct IridiumRingAlert {            // IRA
     double lat = 0, lon = 0, altKm = 0;   // as the frame carries it: the satellite (hundreds of km) or the beam centre (near 0)
     int paged = 0;                   // TMSIs paged
     double freqHz = 0;
-    std::vector<uint32_t> tmsis;     // the paged temporary identities (at most 12 per alert)
+};
+
+struct IridiumPagedBeam {            // ring-alert paging load of one beam in the last minute (identities are counted, never kept in the telemetry)
+    int sat = -1, beam = -1;
+    int pagesPerMin = 0;             // TMSIs paged in the last 60 s
+    int distinctPerMin = 0;          // different TMSIs among them
+    double last = 0;                 // receiver time of the newest ring alert of the beam
+};
+
+struct IridiumBurstRec {             // an Iridium Burst (toolkit "GDB"): a pager message that is base64 plus CRC-16/XMODEM
+    uint64_t serial = 0;
+    double time = 0;
+    int64_t wall = 0;
+    int ric = -1, seq = -1;
+    uint32_t length = 0;             // decoded bytes, CRC included
+    std::string hex;                 // the decoded bytes, "xx xx ..."
+    std::string ascii;               // and as a printable column
+    bool safetycast = false;         // the payload carried a SafetyCast message (listed on its tab)
 };
 
 struct IridiumIbcInfo {              // IBC
@@ -212,6 +229,9 @@ struct IridiumTelemetry {
     std::vector<IridiumPacketRec> packets;     // newest last, at most 300
     std::vector<IridiumFrameRec> frameDump;    // newest last, at most 600
     uint64_t acarsSerial = 0;                  // serial of the newest listed ACARS message
+    std::vector<IridiumBurstRec> burstMsgs;     // Iridium Burst messages, newest last, at most 200 (not listed as pager text)
+    uint64_t burstSerial = 0;
+    std::vector<IridiumPagedBeam> pagedBeams;   // beams paged in the last minute, by satellite and beam
     std::vector<IridiumSafetyCastMsg> safetycast;   // SafetyCast messages, newest last, at most 200 (inferred carrier, see iridium_safetycast.h)
     uint64_t safetycastSerial = 0;
     uint64_t acarsDuplicates = 0;              // retransmitted blocks dropped

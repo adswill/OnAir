@@ -138,6 +138,11 @@ void mapView(App& a, ImVec2 size) {
             const float age = (float)(t.timeSec - p.time);
             const float al = std::max(0.25f, 1.f - age / 120.f);
             dl->AddCircleFilled(adsbmap::project(p.lat, p.lon), 2.5f * gUi, satColour(p.sat, 0.6f * al));
+            if (age < 120.f) {   // approximate spot-beam footprint, about 400 km across, fading out with age
+                const ImVec2 c0 = adsbmap::project(p.lat, p.lon), c1 = adsbmap::project(std::min(85.f, p.lat + 1.8f), p.lon);
+                const float r = std::hypot(c1.x - c0.x, c1.y - c0.y);
+                if (r > 2.f) dl->AddCircle(c0, r, satColour(p.sat, 0.45f * (1.f - age / 120.f)), 48, 1.f);
+            }
         }
         std::map<int, std::vector<ImVec2>> tracks;
         for (const auto& p : t.positions) if (p.satellite) tracks[p.sat].push_back(adsbmap::project(p.lat, p.lon));
@@ -414,7 +419,7 @@ void scatter(App& a, ImVec2 size, bool legend = true) {
 
 void ringAlerts(App& a) {
     const IridiumTelemetry& t = a.rx.iridium;
-    { ImGui::PushTextWrapPos(0); ImGui::TextDisabled("%zu ring alerts kept, %llu TMSIs paged in all (the identities are on the Pager tab)", t.ringAlerts.size(), (unsigned long long)t.pagedTotal); ImGui::PopTextWrapPos(); }
+    { ImGui::PushTextWrapPos(0); ImGui::TextDisabled("%zu ring alerts kept, %llu TMSIs paged in all (per-beam counts are on the Pager tab)", t.ringAlerts.size(), (unsigned long long)t.pagedTotal); ImGui::PopTextWrapPos(); }
     {
         static std::string note, geoNote;
         resexp::Table x; x.cols = {"time", "sat", "beam", "lat", "lon", "alt_km", "paged", "frequency_hz"};
@@ -606,7 +611,7 @@ void panels(App& a) {
 void tab(App& a) {
     loadState();
     kit::modeHeader({19, "Iridium", live(a) ? 1 : a.engine.running() ? 2 : 0, -1000.f, a.freqMhz * 1e6});
-    kit::modeNav("iriv", S.view, {{tr("Live"), 0}, {tr("Tracks"), 8}, {tr("Messages"), 1, true}, {tr("Ring alerts"), 2, true}, {tr("Bursts"), 3, true}, {tr("Calls"), 4, true}, {tr("ACARS"), 5, true}, {tr("Log"), 6, true}, {tr("Pager"), 7, true}, {tr("SBD"), 10, true}, {tr("SafetyCast"), 11, true}, {tr("Sky"), 9, true}});
+    kit::modeNav("iriv", S.view, {{tr("Live"), 0}, {tr("Tracks"), 8}, {tr("Messages"), 1, true}, {tr("Ring alerts"), 2, true}, {tr("Bursts"), 3, true}, {tr("Calls"), 4, true}, {tr("ACARS"), 5, true}, {tr("Log"), 6, true}, {tr("Pager"), 7, true}, {tr("SBD"), 10, true}, {tr("SafetyCast"), 11, true}, {tr("Burst"), 12, true}, {tr("Sky"), 9, true}});
     if (S.view == 8) { kit::sessionItems(19, 3, "iridium"); return; }
     const float W = ImGui::GetContentRegionAvail().x, H = ImGui::GetContentRegionAvail().y;
     if (S.view == 4) { callsView(a); return; }
@@ -615,6 +620,7 @@ void tab(App& a) {
     if (S.view == 7) { iridiumui::pagerView(a); return; }
     if (S.view == 10) { iridiumui::sbdView(a); return; }
     if (S.view == 11) { iridiumui::safetycastView(a); return; }
+    if (S.view == 12) { iridiumui::burstView(a); return; }
     if (S.view == 9) { iridiumSkyView(a, W, H); return; }
     if (S.view == 1) { messages(a, W, H); return; }
     if (S.view == 2) { ringAlerts(a); return; }
