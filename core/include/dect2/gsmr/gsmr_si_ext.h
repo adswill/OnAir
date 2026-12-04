@@ -112,7 +112,8 @@ struct SiExt {
     bool hasSi1 = false, hasSi3 = false, hasSi4 = false;
     Si4Cbch cbch;
     Si2terRest si2ter;
-    Si2quaterRest si2q;
+    Si2quaterRest si2q;               // the latest instance
+    std::vector<Si2quaterRest> si2qParts;   // every instance seen for the current 3G_BA_IND, by SI2quater index (present = received)
     GprsCellOptions gprsOpts;
     GprsPowerControl gprsPower;
     bool hasSi9 = false; Frame23 si9{};   // SI9, SI21 and SI23 are also kept as raw octets

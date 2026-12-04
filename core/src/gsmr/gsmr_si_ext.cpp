@@ -380,7 +380,15 @@ bool applySiExt(const uint8_t* m, SiExt& st) {
     case kSi7: st.si7 = parseRestSi4(m, 3); st.hasSi7 = true; return true;
     case kSi8: st.si8 = parseRestSi4(m, 3); st.hasSi8 = true; return true;
     case kSi2ter: st.si2ter = parseRestSi2ter(m); return true;
-    case kSi2quater: st.si2q = parseRestSi2quater(m); return true;
+    case kSi2quater: {
+        Si2quaterRest q = parseRestSi2quater(m);
+        // The 3G / 4G lists are spread over the instances (index 0 .. count): keep one per index, start again when the 3G list changed
+        if (st.si2q.present && st.si2q.threeGBaInd != q.threeGBaInd) st.si2qParts.clear();
+        const size_t idx = (size_t)q.index;
+        if (st.si2qParts.size() <= idx) st.si2qParts.resize(idx + 1);
+        st.si2qParts[idx] = q;
+        st.si2q = q;
+        return true; }
     case kSi13: { GprsCellOptions o; GprsPowerControl p; if (parseSi13Gprs(m, o, p)) { st.gprsOpts = o; st.gprsPower = p; } return true; }
     case kSi9: std::copy(m, m + 23, st.si9.begin()); st.hasSi9 = true; st.si9Info = parseSi9(m); return true;
     case kSi21: std::copy(m, m + 23, st.si21.begin()); st.hasSi21 = true; st.si21Rest = parseRestSi21(m); return true;

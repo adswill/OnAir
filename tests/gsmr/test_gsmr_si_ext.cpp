@@ -288,6 +288,23 @@ int main() {
         Si2quaterRest r = parseRestSi2quater(w.f.data());
         CHECK(!r.truncated && r.eutran.size() == 1 && r.eutran[0].freqs.size() == 1 && r.eutran[0].freqs[0].earfcn == 9210 && r.eutran[0].threshHigh == 9, "SI2quater E E-UTRAN after the skipped trees");
     }
+    // the instances of SI2quater are kept per index and start again when 3G_BA_IND changes
+    {
+        auto inst = [](int baInd, int index, int uarfcn) {
+            W w(3, kSi2quater);
+            w.put(0, 1); w.put(baInd, 1); w.put(0, 1); w.put(index, 4); w.put(1, 4);
+            for (int i = 0; i < 7; i++) w.bit(0);
+            w.bit(1); w.bit(0); w.bit(0); w.bit(1); w.bit(0); w.bit(1); w.bit(0); w.put(uarfcn, 14); w.bit(0); w.put(0, 5); w.bit(0);
+            w.bit(0); w.bit(0); w.bit(0); w.hl(false);
+            return w.f;
+        };
+        SiExt st;
+        applySiExt(inst(0, 0, 10700).data(), st); applySiExt(inst(0, 1, 10725).data(), st);
+        CHECK(st.si2qParts.size() == 2 && st.si2qParts[0].fddUarfcn.size() == 1 && st.si2qParts[0].fddUarfcn[0] == 10700 && st.si2qParts[1].fddUarfcn.size() == 1 && st.si2qParts[1].fddUarfcn[0] == 10725,
+              "SI2quater instances kept by index (%zu)", st.si2qParts.size());
+        applySiExt(inst(1, 1, 10750).data(), st);
+        CHECK(st.si2qParts.size() == 2 && !st.si2qParts[0].present && st.si2qParts[1].fddUarfcn[0] == 10750, "3G_BA_IND change drops the old instances");
+    }
     // SI13 GPRS options: L/H, change mark 5, change field 10, no mobile allocation, no PBCCH, RAC 170, SPGC 1, thr 6, NCO 2;
     // options NMO 1, T3168 4, T3192 3, DRX max 5, access burst 1, control ack 0, BS_CV_MAX 12, PAN (1, 2, 3), no extension;
     // power control alpha 6, T_AVG_W 10, T_AVG_T 12, PC_MEAS_CHAN 1, N_AVG_I 7
