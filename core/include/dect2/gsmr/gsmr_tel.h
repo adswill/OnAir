@@ -6,6 +6,7 @@
 // operator code), its access parameters and the channel lists of System Information 1 to 4.
 // The first members of GsmrTelemetry are copied into RxTelemetry (history plot, top bar): keep them and their meaning.
 #pragma once
+#include "dect2/gsmr/gsmr_cbch.h"
 #include "dect2/gsmr/gsmr_si.h"
 #include "dect2/gsmr/gsmr_si_cbq.h"
 #include "dect2/gsmr/gsmr_si_ext.h"
@@ -48,6 +49,8 @@ struct GsmrCell {
     std::vector<int> neighExt;    // ARFCNs of the extended BCCH neighbours (SI2ter, 44.018 10.5.2.22a)
     gsmr::CcchCount ccch;         // common control channel blocks by message kind (the cell's paging and access load; no contents kept)
     int nccPermitted = 0;         // bit mask (SI2)
+    bool cbchCombined = false;    // combined BCCH + SDCCH/4 (CCCH_CONF 1): the only cell type whose CBCH can be read
+    gsmr::CbchState cb;           // cell broadcast messages (public warnings and area information)
     std::vector<int> typesSeen;   // RR message types decoded (0x19 SI1, 0x1A SI2, 0x1B SI3, 0x1C SI4, others)
     struct RawSi { int type = -1; gsmr::Frame23 frame{}; };
     std::vector<RawSi> rawSi;     // the last frame of SI13, SI2ter and SI2quater as received: shown as hex, their contents are not decoded
