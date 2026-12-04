@@ -2692,3 +2692,5 @@ New mode Thuraya (Satellites; family 911, standard 913): receive only, every car
 - "Sweep the band" in the Thuraya panel: steps the radio over 1525-1559 MHz (80 % of the sample rate per part, 20-300 s each); the
   events keep what each part showed. Web schema and Android tables regenerated for the Thuraya telemetry; a TextWrapped call in a
   results table replaced (UI ratchet).
+- Impairment sweep (harness, not a test): NB-NTN cell and the unknown carrier read correctly at frequency errors -7 to +4.5 kHz,
+  sample clock errors -15 to +25 ppm, and 2, 2.4, 4 and 10 Msps; at 0 dB test-signal SNR the master block still reads, SIB1 does not.
