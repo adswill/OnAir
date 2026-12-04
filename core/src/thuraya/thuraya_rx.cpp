@@ -264,6 +264,12 @@ struct ThurayaReceiver::Impl {
     bool gridKnown = false;
     double gridCand = 1e9;       // a better grid offset seen in the last scan (it is taken when the next scan agrees)
     float addDb = 0.6f;          // a carrier is this far over the floor: from the spread of the empty channels
+    // carrier numbers against the network's own: a receiver error over half a channel (15.6 kHz, 10 ppm) puts every carrier one or more
+    // numbers off. An assignment names a carrier and a timeslot; the carrier near that number whose timeslot is busy says how far off we are.
+    struct PendingAssign { int arfcn, tn; double t; };
+    std::deque<PendingAssign> pendingAssign;
+    std::map<int, int> shiftVotes;
+    int chanShift = 0;           // our grid index minus the network's carrier number
     std::map<int, double> noLockUntil;   // grid index -> time: tried, never locked, too weak to be traffic (not tried again until then)
     double now = 0, nextScan = kScanSec, nextPublish = kPublishSec;
     std::vector<std::unique_ptr<Chan>> chans;
@@ -324,6 +330,7 @@ struct ThurayaReceiver::Impl {
         now = 0; nextScan = kScanSec; nextPublish = kPublishSec;
         gridKnown = false; gridShift = 0; gridCand = 1e9; addDb = 0.6f;
         noLockUntil.clear();
+        pendingAssign.clear(); shiftVotes.clear(); chanShift = 0;
     }
 
     void clearResults() {
@@ -881,6 +888,10 @@ struct ThurayaReceiver::Impl {
             }
         }
         if (m.pagedTerminals > 0 || !m.almanacWords.empty()) { tel.pages++; tel.pagedTerminals += (uint64_t)m.pagedTerminals; addEvent(c.arfcn, 1, m.name + ": " + m.text); return; }
+        if ((m.type == 0x3F || m.type == 0x3E) && m.assignArfcn > 0 && m.assignRxTn >= 0 && m.assignRxTn < 24 && dialHz > 0) {
+            pendingAssign.push_back({m.assignArfcn, m.assignRxTn, now});
+            while (pendingAssign.size() > 32) pendingAssign.pop_front();
+        }
         if (m.type == 0x3F || m.type == 0x3E) { tel.assignments++; addEvent(c.arfcn, 2, m.name + ": " + m.text); return; }
         if (m.type == 0x3A || m.type == 0x3B || m.type == 0x3C) { tel.rejects++; addEvent(c.arfcn, 3, m.name + ": " + m.text); return; }
         addEvent(c.arfcn, 0, m.name + (m.text.empty() ? "" : ": " + m.text));
@@ -1111,7 +1122,38 @@ struct ThurayaReceiver::Impl {
         addEvent(c.arfcn, 5, std::string(ch) + " in the clear: " + s);
     }
 
+    void checkAssignments() {
+        while (!pendingAssign.empty()) {
+            const PendingAssign a = pendingAssign.front();
+            if (now - a.t < 1.5) break;             // give the call a moment to start
+            pendingAssign.pop_front();
+            if (now - a.t > 8) continue;
+            int found = 0, shift = 0;
+            for (auto& c : chans) {
+                if (!c->locked || c->role == 1 || c->arfcn <= 0) continue;
+                const int s = c->arfcn - a.arfcn;
+                if (std::abs(s) > 3) continue;
+                const SlotState& st = c->slots[a.tn];
+                if (st.busy && st.strongAt > a.t - 3) { found++; shift = s; }
+            }
+            if (found != 1) continue;               // nothing there, or more than one carrier could be it
+            const int v = ++shiftVotes[shift];
+            int other = 0;
+            for (auto& [k, n] : shiftVotes) if (k != shift) other = std::max(other, n);
+            if (shift != chanShift && v >= 3 && v >= 3 * other) {
+                chanShift = shift;
+                char b[200];
+                snprintf(b, sizeof b, "carrier numbers corrected by %+d from the assignments: the receiver is %.1f kHz off (set its LO correction to "
+                         "take this out)", -shift, (tel.cfoHz + shift * kChanSpacing) / 1e3);
+                addEvent(0, 0, b);
+            }
+        }
+    }
+
+    int netArfcn(int a) const { return a > 0 ? a - chanShift : a; }
+
     void publish() {
+        checkAssignments();
         ThurayaTelemetry& t = tel;
         t.timeSec = now; t.inputRate = fs; t.dialMhz = dialHz / 1e6;
         t.dataValid = now - lastBcchOk < 5;
@@ -1122,13 +1164,13 @@ struct ThurayaReceiver::Impl {
         for (auto& c : chans) {
             if (c->locked && c->role == 1) st = std::max(st, 2);
             ThurayaCarrier tc = c->tel;
-            tc.arfcn = c->arfcn;
+            tc.arfcn = netArfcn(c->arfcn);
             tc.offsetHz = c->offHz;
             tc.freqMhz = ((dialHz > 0 ? dialHz : 0) + c->offHz - sigOff) / 1e6;
             tc.snrDb = c->snrDb;
             tc.locked = c->locked;
             tc.role = c->tel.role ? c->tel.role : (c->role == 1 ? 1 : 0);
-            tc.cfoHz = c->cfoHz + gridShift;
+            tc.cfoHz = c->cfoHz + gridShift + chanShift * kChanSpacing;
             tc.lastSeenSec = c->lastActiveSec;
             calls += tc.activeSlots;
             t.carriers.push_back(tc);
@@ -1142,7 +1184,10 @@ struct ThurayaReceiver::Impl {
         std::lock_guard<std::mutex> lk(telMu);
         pub = t;
         pub.beams = beams;
+        for (auto& b : pub.beams) b.arfcn = netArfcn(b.arfcn);
         pub.events.assign(events.begin(), events.end());
+        for (auto& e : pub.events) e.arfcn = netArfcn(e.arfcn);
+        if (chanShift && dialHz > 0) { pub.cfoHz = tel.cfoHz + chanShift * kChanSpacing; pub.ppm = pub.cfoHz / dialHz * 1e6; }
         pub.cbchTexts.assign(cbchTexts.begin(), cbchTexts.end());
         pub.symbols.assign(lastSyms.begin(), lastSyms.begin() + (long)std::min(lastSyms.size(), kThurayaSymbolPts));
         pub.spectrum = spectrumDb;
@@ -1172,6 +1217,7 @@ std::string ThurayaReceiver::saveResults() const {
     std::lock_guard<std::mutex> lk(p_->procMu);
     const auto& t = p_->tel;
     std::vector<ThurayaEvent> ev(p_->events.begin(), p_->events.end());
+    for (auto& e : ev) e.arfcn = p_->netArfcn(e.arfcn);
     std::vector<std::string> cb(p_->cbchTexts.begin(), p_->cbchTexts.end());
     return results::pack(ev, cb, t.blocksOk, t.blocksBad, t.bcchBlocks, t.pages, t.pagedTerminals, t.assignments, t.rejects, t.cbchPages,
                          t.clearSignalling, t.cipheredBlocks);

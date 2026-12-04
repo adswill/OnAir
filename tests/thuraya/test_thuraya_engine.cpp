@@ -96,6 +96,13 @@ int main() {
         CHECK(t.state == 3 && std::fabs(t.cfoHz - cfo) < 80 && siOk(t), "cfo %.0f: state %d, measured %.0f", cfo, t.state, t.cfoHz);
     }
     { const ThurayaTelemetry t = run(250000.0, 1500, 15, 6, 0); CHECK(t.state == 3 && siOk(t), "250 ksps: state %d", t.state); }
+    for (double cfo : {25000.0, -40000.0}) {   // a receiver error over half a channel: the carrier numbers come right from the assignments
+        const ThurayaTelemetry t = run(2000000.0, cfo, 15, 12, 0);
+        bool voice485 = false;
+        for (const auto& c : t.carriers) if (c.arfcn == 485 && c.voiceBursts > 100) voice485 = true;
+        CHECK(siOk(t) && voice485 && std::fabs(t.cfoHz - cfo) < 100 && hasEvent(t, 0, "carrier numbers corrected"),
+              "cfo %.0f: beam on carrier %d, measured %.0f Hz, voice on 485 %d", cfo, t.beams.empty() ? -1 : t.beams.front().arfcn, t.cfoHz, (int)voice485);
+    }
     {   // weak: Es/N0 -1 dB and 4 kHz off at 2 Msps: the carrier is found (0.4 dB over the floor), locked, and the system information comes from
         // combining repeats
         const ThurayaTelemetry t = run(2000000.0, 4000, -1, 30, 1);
