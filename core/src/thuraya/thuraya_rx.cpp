@@ -857,7 +857,16 @@ struct ThurayaReceiver::Impl {
             }
             return;
         }
-        if (m.pagedTerminals > 0) { tel.pages++; tel.pagedTerminals += (uint64_t)m.pagedTerminals; addEvent(c.arfcn, 1, m.name + ": " + m.text); return; }
+        for (const auto& w : m.almanacWords) {
+            const int sats = tel.almanac.satellites();
+            tel.almanac.push(w.data());
+            if (tel.almanac.satellites() > sats && tel.almanac.satellites() % 8 == 1) {
+                char b[100];
+                snprintf(b, sizeof b, "GPS almanac from the paging channel: %d satellites so far", tel.almanac.satellites());
+                addEvent(c.arfcn, 0, b);
+            }
+        }
+        if (m.pagedTerminals > 0 || !m.almanacWords.empty()) { tel.pages++; tel.pagedTerminals += (uint64_t)m.pagedTerminals; addEvent(c.arfcn, 1, m.name + ": " + m.text); return; }
         if (m.type == 0x3F || m.type == 0x3E) { tel.assignments++; addEvent(c.arfcn, 2, m.name + ": " + m.text); return; }
         if (m.type == 0x3A || m.type == 0x3B || m.type == 0x3C) { tel.rejects++; addEvent(c.arfcn, 3, m.name + ": " + m.text); return; }
         addEvent(c.arfcn, 0, m.name + (m.text.empty() ? "" : ": " + m.text));

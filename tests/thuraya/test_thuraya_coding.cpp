@@ -125,6 +125,22 @@ int main() {
         o[2] = 0x3A; o[6] = 3; o[7] = 20;
         p = parseCcch(o);
         CHECK(p.valid && p.text.find("cause 3, wait 20 s") != std::string::npos, "reject: %s", p.text.c_str());
+        // paging type 3 with the TMSI availability mask 0101: identities in slots 1 and 3 (counted, not read), GPS almanac words in 2 and 4
+        std::memset(o, 0x2B, 24);
+        o[0] = (23 << 2) | 1; o[1] = 0x06; o[2] = 0x24; o[3] = 0x50;
+        const uint8_t aw[5] = {(uint8_t)(7 << 3 | 2), 0x12, 0x34, 0x56, 0x80};
+        std::memcpy(o + 8, aw, 5); std::memcpy(o + 17, aw, 5);
+        p = parseCcch(o);
+        CHECK(p.valid && p.pagedTerminals == 2 && p.almanacWords.size() == 2 && p.almanacWords[1][1] == 0x12 && p.text.find("not shown") != std::string::npos,
+              "paging with almanac words: %s", p.text.c_str());
+        GpsAlmanac alm;
+        alm.push(aw);
+        CHECK(alm.wordsReceived == 1 && alm.have[1][7] == 4 && alm.words[1][7][2] == 0x123456 && alm.satellites() == 0, "almanac word stored by page and word");
+        AlmanacSat as; as.valid = true; as.prn = 5; as.sqrtA = 5153.6; as.inclDeg = 55; as.e = 0.01;
+        double la = 0, lo = 0, alt = 0;
+        bool posOk = true;
+        for (double tow = 0; tow < 86400 && posOk; tow += 3600) posOk = almanacPosition(as, tow, la, lo, alt) && std::fabs(la) <= 55.01 && alt > 19800 && alt < 20600;
+        CHECK(posOk, "almanac orbit: latitude within the inclination, height %.0f km", alt);
         o[1] = 0x05;
         CHECK(!parseCcch(o).valid, "another protocol is not taken for RR");
     }

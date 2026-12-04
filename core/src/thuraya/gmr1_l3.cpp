@@ -337,8 +337,24 @@ CcchMessage parseCcch(const uint8_t* o) {
     char b[256];
     switch (m.type) {
     case 0x21: m.pagedTerminals = 2; m.text = "paging: up to 2 terminals (identities not shown)"; break;
-    case 0x22: m.pagedTerminals = 3; m.text = "paging: 3 terminals (identities not shown)"; break;
-    case 0x24: m.pagedTerminals = 4; m.text = "paging: 4 terminals (identities not shown)"; break;
+    case 0x22: case 0x24: {
+        // page mode (octet 4 bits 1-2) and the TMSI availability mask (bits 5-8): a slot whose bit is 0 holds a GPS almanac word (5 octets)
+        // instead of a TMSI (4 octets, never read here). Type 2 has two such slots and a third identity, type 3 four slots.
+        const int slots = m.type == 0x22 ? 2 : 4;
+        int p = 4, ids = m.type == 0x22 ? 1 : 0;
+        for (int k = 0; k < slots; k++) {
+            if ((o[3] >> (4 + k)) & 1) { ids++; p += 4; continue; }
+            if (p + 5 > 24) break;
+            const uint8_t* w = o + p;
+            if ((w[0] >> 3) >= 1 && (w[0] >> 3) <= 25 && (w[4] & 0x3F) == 0) m.almanacWords.emplace_back(w, w + 5);
+            p += 5;
+        }
+        m.pagedTerminals = ids;
+        snprintf(b, sizeof b, "paging: %d terminal%s (identities not shown)%s", ids, ids == 1 ? "" : "s",
+                 m.almanacWords.empty() ? "" : (", " + std::to_string(m.almanacWords.size()) + " GPS almanac word" + (m.almanacWords.size() > 1 ? "s" : "")).c_str());
+        m.text = b;
+        break;
+    }
     case 0x3F: {
         // MES information flag (octet 4), request reference 1 (3 octets incl. IEI-less V: 2 octets per table: cause group / RA info / FN),
         // GPS discriminator (2, not shown), channel description (4), timing offset (2), frequency offset (2)
@@ -567,6 +583,73 @@ bool parseGbch(const uint8_t* o, GpsBroadcast& g) {
     case 19: vis(5, 2); cph(9, 4); break;                 // T7
     default: break;
     }
+    return true;
+}
+
+// ---- GPS almanac (ICD-GPS-200 20.3.3.5.1.2: almanac pages, words 3 to 10, 24 data bits each) ----
+void GpsAlmanac::push(const uint8_t* w) {
+    const int page = w[0] >> 3, word = w[0] & 7, sf = w[4] >> 7, co = (w[4] >> 6) & 1;
+    if (page < 1 || page > 25) return;
+    if (cutover >= 0 && co != cutover) {   // a new almanac starts
+        std::memset(have, 0, sizeof have);
+        for (auto& s : sats) s = AlmanacSat{};
+        toaSec = -1; weekNumber = -1;
+    }
+    cutover = co;
+    wordsReceived++;
+    words[sf][page][word] = (uint32_t)w[1] << 16 | (uint32_t)w[2] << 8 | w[3];
+    have[sf][page] |= (uint8_t)(1u << word);
+    if (have[sf][page] != 0xFF) return;
+    uint8_t b[24];
+    for (int i = 0; i < 8; i++) { const uint32_t v = words[sf][page][i]; b[3 * i] = (uint8_t)(v >> 16); b[3 * i + 1] = (uint8_t)(v >> 8); b[3 * i + 2] = (uint8_t)v; }
+    Br r(b, 192);
+    r.u(2);   // data ID
+    const int sv = (int)r.u(6);
+    const double sc = 3.14159265358979;   // semicircles to radians
+    if (sv >= 1 && sv <= 32) {
+        AlmanacSat& a = sats[sv - 1];
+        a.prn = sv;
+        a.e = r.u(16) * std::ldexp(1.0, -21);
+        a.toaSec = (int)r.u(8) << 12;
+        a.inclDeg = (0.3 + r.s(16) * std::ldexp(1.0, -19)) * 180;
+        a.omegaDotRad = r.s(16) * std::ldexp(1.0, -38) * sc;
+        a.health = (int)r.u(8);
+        a.sqrtA = r.u(24) * std::ldexp(1.0, -11);
+        a.omega0Rad = r.s(24) * std::ldexp(1.0, -23) * sc;
+        a.argPerigeeRad = r.s(24) * std::ldexp(1.0, -23) * sc;
+        a.m0Rad = r.s(24) * std::ldexp(1.0, -23) * sc;
+        const unsigned af0h = r.u(8);
+        const int af1 = r.s(11);
+        const unsigned af0l = r.u(3);
+        int af0 = (int)(af0h << 3 | af0l);
+        if (af0 & 0x400) af0 -= 0x800;
+        a.af0 = af0 * std::ldexp(1.0, -20);
+        a.af1 = af1 * std::ldexp(1.0, -38);
+        a.valid = a.sqrtA > 1000;   // a GPS orbit (sqrt(26560 km) = 5154)
+    } else if (sv == 51) {          // subframe 5 page 25: reference time and week of the almanac
+        toaSec = (int)r.u(8) << 12;
+        weekNumber = (int)r.u(8);
+    }
+}
+
+bool almanacPosition(const AlmanacSat& a, double tow, double& lat, double& lon, double& altKm) {
+    if (!a.valid) return false;
+    const double mu = 3.986005e14, we = 7.2921151467e-5, A = a.sqrtA * a.sqrtA;
+    double tk = tow - a.toaSec;
+    if (tk > 302400) tk -= 604800;
+    if (tk < -302400) tk += 604800;
+    const double M = a.m0Rad + std::sqrt(mu / (A * A * A)) * tk;
+    double E = M;
+    for (int i = 0; i < 10; i++) E = M + a.e * std::sin(E);
+    const double nu = std::atan2(std::sqrt(1 - a.e * a.e) * std::sin(E), std::cos(E) - a.e);
+    const double phi = nu + a.argPerigeeRad, rr = A * (1 - a.e * std::cos(E));
+    const double xo = rr * std::cos(phi), yo = rr * std::sin(phi);
+    const double om = a.omega0Rad + (a.omegaDotRad - we) * tk - we * a.toaSec, inc = a.inclDeg * 3.14159265358979 / 180;
+    const double x = xo * std::cos(om) - yo * std::cos(inc) * std::sin(om), y = xo * std::sin(om) + yo * std::cos(inc) * std::cos(om), z = yo * std::sin(inc);
+    const double r = std::sqrt(x * x + y * y + z * z);
+    lat = std::asin(z / r) * 180 / 3.14159265358979;
+    lon = std::atan2(y, x) * 180 / 3.14159265358979;
+    altKm = (r - 6371000.0) / 1000;
     return true;
 }
 

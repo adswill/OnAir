@@ -12,10 +12,13 @@ every carrier of the spot beam you are in, and the receiver works on all of them
 - **GPS broadcast channel** (GBCH, when the beam sends one): GPS time of week and the GPS satellites in view of the spot beam. For each
   satellite you get its number (PRN), Doppler and C/A code phase at the beam centre, and its orbit polynomials. From those the app works out
   where it is: latitude, longitude, height and speed. Thuraya sends this to help the phones' GPS receivers get a fix quickly.
+- **GPS almanac**: when a paging block has slots it does not need for identities, the network fills them with words of the GPS almanac
+  (segment 3I says so). They are collected into the full almanac: every GPS satellite's orbit, health and clock. With the GPS time from the
+  GPS broadcast channel, the app shows where each satellite is now.
 - **Carriers**: every active carrier in the capture with its role (broadcast, traffic, signalling), signal to noise, frequency error and the
   busy timeslots. Busy voice timeslots are counted as calls.
 - **Events**:
-  - paging, with the number of terminals paged but never the identities
+  - paging, with the number of terminals paged (and almanac words carried) but never the identities
   - immediate assignments (channel type, carrier, timeslots, timing and frequency correction), rejects with their cause and wait time
   - cell broadcast pages
   - call setup and release in the clear: SDCCH, FACCH3, FACCH6 and FACCH9 LAPSat frames, call control, mobility and radio resource
@@ -87,7 +90,7 @@ quick look at the waterfall shows them: about 30 kHz wide, in groups, with the b
 
 The synthetic source plays one made-up spot beam:
 - a broadcast carrier: FCCH, eight system information segments, paging, assignments, a reject, a two-page cell broadcast and a GPS
-  broadcast channel (eight made-up GPS satellites)
+  broadcast channel (eight made-up GPS satellites), and a small made-up GPS almanac in paging slots
 - two voice carriers: calls with setup and release in the clear, then ciphered
 - a signalling carrier: SDCCH and data bursts
 

@@ -90,6 +90,7 @@ struct CcchMessage {
     std::string name;          // e.g. "IMMEDIATE ASSIGNMENT"
     std::string text;          // the readable content, identities left out
     int pagedTerminals = 0;    // paging: how many identities the message carried (not shown)
+    std::vector<std::vector<uint8_t>> almanacWords;   // paging type 2 / 3: GPS almanac data IEs (5 octets each) in the unused identity slots
     // immediate assignment: the dedicated channel handed out (for following the call setup on that carrier)
     int assignArfcn = -1, assignRxTn = -1, assignChanType = -1, kabLocation = -1;
     std::string chanTypeName;
@@ -145,6 +146,30 @@ struct GpsBroadcast {
 // one decoded GBCH block (108 bits as layer 1 gives them: 13 octets and the low half of the 14th); false when it is not a GBCH message
 bool parseGbch(const uint8_t* o14, GpsBroadcast& g);
 std::string gpsWeekTime(double towSec);   // "Wed 13:45:07.250"
+
+// ---- GPS almanac on the PCH (04.008 clauses 4.2.2.3, 11.5.2.62, 11.5.2.63): paging slots that carry no terminal identity carry one
+// 24-bit word of the GPS almanac instead (subframe 4 pages 2-5, 7-10, 25 and subframe 5 pages 1-25, words 3 to 10; ICD-GPS-200 coding) ----
+struct AlmanacSat {
+    bool valid = false;
+    int prn = 0, health = 0, toaSec = 0;
+    double e = 0, inclDeg = 0;         // eccentricity, inclination
+    double omegaDotRad = 0;            // rate of right ascension, rad/s
+    double sqrtA = 0;                  // sqrt(semi-major axis), sqrt(m)
+    double omega0Rad = 0, argPerigeeRad = 0, m0Rad = 0;
+    double af0 = 0, af1 = 0;           // clock, s and s/s
+};
+struct GpsAlmanac {
+    uint64_t wordsReceived = 0;
+    int cutover = -1;                  // alternates 0 / 1 with each new almanac
+    int toaSec = -1, weekNumber = -1;  // from subframe 5 page 25
+    uint8_t have[2][26] = {};          // a bit per word (0 - 7) of each page of subframes 4 and 5
+    uint32_t words[2][26][8] = {};
+    AlmanacSat sats[32];               // by PRN - 1
+    int satellites() const { int n = 0; for (const auto& s : sats) n += s.valid; return n; }
+    void push(const uint8_t* ie5);     // one GPS almanac data IE (5 octets, value part)
+};
+// where an almanac satellite is at GPS time tow (seconds of the week): sub-satellite point and height
+bool almanacPosition(const AlmanacSat& s, double tow, double& latDeg, double& lonEastDeg, double& altKm);
 
 // ---- dedicated signalling seen in the clear (FACCH3 / SDCCH / FACCH9 / FACCH6 blocks that passed their CRC) ----
 // GMR-1 encrypts these channels once ciphering starts; a block whose CRC passes was sent in the clear (call setup before ciphering,

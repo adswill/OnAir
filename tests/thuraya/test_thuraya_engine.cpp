@@ -74,6 +74,18 @@ int main() {
                   "GBCH: GPS time %s, %llu blocks", gmr1::gpsWeekTime(g.towSec).c_str(), (unsigned long long)t.gbchBlocks);
             CHECK(sats && eph && g.sats[8].prn == 0, "GBCH: %d satellites in view, Dopplers, code phases and orbits", g.visible());
         }
+        {   // the GPS almanac from the unused paging slots (24 words, three in every other paging block)
+            const gmr1::GpsAlmanac& al = t.almanac;
+            bool ok = al.satellites() == 2 && al.weekNumber == kThurayaGenAlmanacWeek && al.toaSec == kThurayaGenAlmanac[0].toaSec;
+            for (int i = 0; i < 2 && ok; i++) {
+                const auto& a = al.sats[i];
+                const auto& x = kThurayaGenAlmanac[i];
+                ok = a.prn == i + 1 && std::fabs(a.e - x.e) < 1e-6 && std::fabs(a.inclDeg - x.inclDeg) < 1e-3 && std::fabs(a.sqrtA - x.sqrtA) < 1e-3 &&
+                     std::fabs(a.omega0Rad - x.omega0Sc * 3.14159265358979) < 1e-6 && std::fabs(a.m0Rad - x.m0Sc * 3.14159265358979) < 1e-6 &&
+                     std::fabs(a.af0 - x.af0) < 1e-6 && a.toaSec == x.toaSec;
+            }
+            CHECK(ok, "GPS almanac: %d satellites, week %d, %llu words", al.satellites(), al.weekNumber, (unsigned long long)al.wordsReceived);
+        }
         // privacy: no paging identity is ever printed
         bool idFree = true;
         for (const auto& e : t.events) if (e.kind == 1 && e.text.find("identities not shown") == std::string::npos) idFree = false;

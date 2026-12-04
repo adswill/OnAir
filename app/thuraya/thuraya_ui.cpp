@@ -115,7 +115,7 @@ void beamView(const App& a, const dect2::ThurayaTelemetry& t) {
     if (s.has3I) {
         kvRow(a, "cell broadcast", s.cbchArfcn != 2047 ? "config %d on carrier %d, timeslot %d" : "config %d (none)", s.cbchConfig, s.cbchArfcn, s.cbchTs);
         kvRow(a, "timers", "pause %.1f s, RACH access %.1f s, alert %d s, page %d s, periodic update %d min", s.pauseTimeSec, s.rachAccessTimerSec, s.alertTimerSec, s.pageTimerSec, s.periodicLuMin);
-        kvRow(a, "GPS", "update every %d min or %d km, position age %d min (paging %d min), reporting %d", s.gpsUpdateTimerMin, s.gpsUpdateDistKm, s.gpsPositionAgeMin, s.pageGpsPositionAgeMin, s.positionReporting);
+        kvRow(a, "GPS", "update every %d min or %d km, position age %d min (paging %d min), reporting %d%s", s.gpsUpdateTimerMin, s.gpsUpdateDistKm, s.gpsPositionAgeMin, s.pageGpsPositionAgeMin, s.positionReporting, s.almanacOnPch ? ", almanac on the paging channel" : "");
     }
     if (s.radioLinkTimeout >= 0) kvRow(a, "radio link timeout", "%d", s.radioLinkTimeout);
     if (s.nConcurrent > 0) {
@@ -174,6 +174,32 @@ void beamView(const App& a, const dect2::ThurayaTelemetry& t) {
                     ImGui::TableNextColumn(); ImGui::Text("%.0f km", sv.altKm);
                     ImGui::TableNextColumn(); ImGui::Text("%.2f km/s", sv.speedKms);
                 } else { for (int k = 0; k < 3; k++) { ImGui::TableNextColumn(); ImGui::TextDisabled("-"); } }
+            }
+            ImGui::EndTable();
+        }
+    }
+    // the GPS almanac from the unused paging slots: every GPS satellite's orbit; where each one is now when the beam sends GPS time
+    const auto& al = t.almanac;
+    if (al.wordsReceived > 0) {
+        kvRow(a, "GPS almanac", "%d satellites, week %d, reference time %d s (%llu words from the paging channel)", al.satellites(), al.weekNumber, al.toaSec,
+              (unsigned long long)al.wordsReceived);
+        if (al.satellites() > 0 && ImGui::BeginTable("##thalm", 7, ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_BordersInnerH)) {
+            ImGui::TableSetupColumn("PRN"); ImGui::TableSetupColumn(tr("Health")); ImGui::TableSetupColumn(tr("Eccentricity"));
+            ImGui::TableSetupColumn(tr("Inclination")); ImGui::TableSetupColumn(tr("Orbit radius")); ImGui::TableSetupColumn(tr("Clock"));
+            ImGui::TableSetupColumn(g.hasTime ? tr("Over (now)") : tr("Over (reference time)"), ImGuiTableColumnFlags_WidthStretch);
+            ImGui::TableHeadersRow();
+            for (const auto& sv : al.sats) {
+                if (!sv.valid) continue;
+                ImGui::TableNextRow();
+                ImGui::TableNextColumn(); ImGui::Text("%d", sv.prn);
+                ImGui::TableNextColumn(); if (sv.health) ImGui::Text("0x%02X", sv.health); else ImGui::TextUnformatted(tr("ok"));
+                ImGui::TableNextColumn(); ImGui::Text("%.4f", sv.e);
+                ImGui::TableNextColumn(); ImGui::Text("%.2f", sv.inclDeg);
+                ImGui::TableNextColumn(); ImGui::Text("%.0f km", sv.sqrtA * sv.sqrtA / 1000);
+                ImGui::TableNextColumn(); ImGui::Text("%+.1f us", sv.af0 * 1e6);
+                ImGui::TableNextColumn();
+                double la = 0, lo = 0, h = 0;
+                if (dect2::gmr1::almanacPosition(sv, g.hasTime ? g.towSec : sv.toaSec, la, lo, h)) ImGui::Text("%s %s", latText(la).c_str(), lonText(lo).c_str());
             }
             ImGui::EndTable();
         }

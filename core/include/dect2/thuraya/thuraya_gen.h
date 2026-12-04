@@ -29,6 +29,11 @@ constexpr double kThurayaGenSatLonEast = 44.0, kThurayaGenBeamLat = 25.1, kThura
 // 20 + 40 i (degrees east, geocentric) at the curve fit time, Doppler (7 i - 20) x 40 Hz
 constexpr int kThurayaGenGpsPrn[8] = {3, 7, 11, 14, 19, 22, 28, 31};
 constexpr double kThurayaGenGpsTow0 = 302400.0;   // Wednesday 12:00
+// the GPS almanac in unused paging slots: PRN 1 and 2 (angles in semicircles, as GPS sends them), almanac week 123
+struct ThurayaGenAlmanacSat { double e, inclDeg, omegaDotSc, sqrtA, omega0Sc, argPerigeeSc, m0Sc, af0; int toaSec; };
+constexpr ThurayaGenAlmanacSat kThurayaGenAlmanac[2] = {{0.0105, 55.1, -2.6e-9, 5153.6, 0.25, -0.6, 0.4, 1.2e-4, 405504},
+                                                       {0.0031, 54.6, -2.5e-9, 5153.7, -0.42, 0.3, -0.9, -3.0e-5, 405504}};
+constexpr int kThurayaGenAlmanacWeek = 123;
 
 std::unique_ptr<ModeSynth> makeThurayaSynth(const SynthConfig& cfg, double sampleRate);
 

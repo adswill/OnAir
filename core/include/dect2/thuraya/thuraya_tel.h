@@ -69,6 +69,7 @@ struct ThurayaTelemetry {
     uint64_t gbchBlocks = 0;     // GPS broadcast channel blocks
     uint64_t gbchCombined = 0;   // of those, recovered by adding repeats
     int activeCalls = 0;         // traffic channels busy now (voice / data timeslot groups)
+    gmr1::GpsAlmanac almanac;    // the GPS almanac sent in unused paging slots (the same in every beam)
     std::vector<ThurayaCarrier> carriers;
     std::vector<ThurayaBeam> beams;
     std::vector<ThurayaEvent> events;          // newest first

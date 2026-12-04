@@ -117,7 +117,7 @@ void siBlock(int idx, int64_t fn, uint8_t out[24]) {
         header(w, true); seg1A(w);
         w.u(0, 1); w.u(9, 4);
         w.u(0, 2); w.u(1, 4); w.u((unsigned)kThurayaGenBcchArfcn, 11); w.u(0, 5);
-        w.u(30, 8); w.u(50, 8); w.u(60, 8); w.u(20, 8); w.u(0, 1);
+        w.u(30, 8); w.u(50, 8); w.u(60, 8); w.u(20, 8); w.u(1, 1);   // almanac on the PCH
         w.u(10, 8); w.u(2, 3); w.u(40, 8); w.u(20, 8); w.u(50, 8); w.u(10, 8); w.u(10, 8); w.u(0, 1); w.u(1, 2);
         break;
     }
@@ -156,6 +156,41 @@ void ccchPaging(uint8_t o[24], std::mt19937& rng) {
     for (int i = 0; i < 24; i++) o[i] = 0x2B;
     o[0] = (uint8_t)((19 << 2) | 1); o[1] = 0x06; o[2] = 0x21; o[3] = 0;
     for (int i = 4; i < 20; i++) o[i] = (uint8_t)rng();   // two identities (random: nothing real)
+}
+
+// the GPS almanac sent in unused paging slots (ICD-GPS-200 almanac pages: subframe 5 pages 1 and 2 = PRN 1 and 2, page 25 = reference time)
+uint32_t almanacWord(int idx) {   // idx 0 - 23: page (0, 1, 2 = subframe 5 pages 1, 2, 25), word 3 - 10
+    const int pg = idx / 8, wd = idx % 8;
+    uint8_t b[24] = {};
+    Bw w(b);
+    if (pg < 2) {
+        const auto& a = kThurayaGenAlmanac[pg];
+        w.u(1, 2); w.u((unsigned)(pg + 1), 6); w.u((unsigned)std::lround(a.e * 2097152), 16);
+        w.u((unsigned)(a.toaSec >> 12), 8); w.s((int)std::lround((a.inclDeg / 180 - 0.3) * 524288), 16);
+        w.s((int)std::lround(a.omegaDotSc * std::ldexp(1.0, 38)), 16); w.u(0, 8);
+        w.u((unsigned)std::lround(a.sqrtA * 2048), 24);
+        w.s((int)std::lround(a.omega0Sc * 8388608), 24); w.s((int)std::lround(a.argPerigeeSc * 8388608), 24); w.s((int)std::lround(a.m0Sc * 8388608), 24);
+        const int af0 = (int)std::lround(a.af0 * 1048576) & 0x7FF;
+        w.u((unsigned)(af0 >> 3), 8); w.s(3, 11); w.u((unsigned)(af0 & 7), 3); w.u(0, 2);
+    } else {
+        w.u(1, 2); w.u(51, 6); w.u((unsigned)(kThurayaGenAlmanac[0].toaSec >> 12), 8); w.u(kThurayaGenAlmanacWeek, 8);
+    }
+    return (uint32_t)b[3 * wd] << 16 | (uint32_t)b[3 * wd + 1] << 8 | b[3 * wd + 2];
+}
+
+// PAGING REQUEST TYPE 3: one terminal (random identity) and three GPS almanac words (TMSI availability mask 0001)
+void ccchPaging3(uint8_t o[24], std::mt19937& rng, int& almIdx) {
+    o[0] = (uint8_t)((23 << 2) | 1); o[1] = 0x06; o[2] = 0x24; o[3] = 0x10;
+    for (int i = 4; i < 8; i++) o[i] = (uint8_t)rng();
+    for (int k = 0; k < 3; k++) {
+        const int idx = almIdx++ % 24, pg = idx / 8;
+        const uint32_t v = almanacWord(idx);
+        uint8_t* w = o + 8 + 5 * k;
+        w[0] = (uint8_t)((pg < 2 ? pg + 1 : 25) << 3 | (idx % 8));
+        w[1] = (uint8_t)(v >> 16); w[2] = (uint8_t)(v >> 8); w[3] = (uint8_t)v;
+        w[4] = 0x80;   // subframe 5, cutover 0
+    }
+    o[23] = 0;   // paging information of the one terminal
 }
 
 void ccchAssignment(uint8_t o[24], int arfcn, int tn, int ct) {
@@ -347,7 +382,7 @@ private:
         if (m8 == 0) { put(c, 0, fcchBurst()); return; }
         if (m8 == 2) { siBlock((int)(cycle % 8), fn, o); put(c, 0, modulateBurst(BurstType::Bcch, encodeBcch(o))); return; }
         bool have = false;
-        if (m8 == 4) { ccchPaging(o, rng_); have = true; }
+        if (m8 == 4) { if (cycle % 2) ccchPaging3(o, rng_, almIdx_); else ccchPaging(o, rng_); have = true; }
         else if (m8 == 6 && cycle % 4 == 1) { ccchAssignment(o, 485, 6, 1); have = true; }
         else if (m8 == 6 && cycle % 4 == 3) { ccchAssignment(o, 492, 2, 13); have = true; }
         else if (m8 == 5 && cycle % 16 == 7) { ccchReject(o); have = true; }
@@ -428,6 +463,7 @@ private:
     cf noiseRot_{1.f, 0.f}, noiseStep_{1.f, 0.f};
     size_t noiseLeft_ = 0;
     std::mt19937 rng_;
+    int almIdx_ = 0;
     int scenario_ = 0;
     std::vector<Carrier> carriers_;
     std::vector<int> roles_;
