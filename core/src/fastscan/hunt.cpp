@@ -345,6 +345,8 @@ Proof provePocsag(const HuntTarget& t, const cf32* iq, size_t n, double rate, do
     return pr;
 }
 
+static const double kNoiseShare = 0.8;   // the channel filter rolls the noise off toward the edge: less of it is in the envelope than the 5..9 kHz bins show
+static const double kAmDepthMin = 0.08;    // modulation depth (envelope spread over mean, noise share taken off) that makes a carrier speech
 Proof proveAm(const HuntTarget& t, const cf32* iq, size_t n, double rate, double offHz) {
     Proof pr;
     const int d = std::max(1, (int)(rate / 48000.0));
@@ -380,10 +382,28 @@ Proof proveAm(const HuntTarget& t, const cf32* iq, size_t n, double rate, double
     m /= (double)z.size();
     for (size_t i = 0; i < z.size(); i++) { const double e = std::abs(z[i]) - m; s += e * e; }
     const double depth = m > 0 ? std::sqrt(s / (double)z.size()) / m : 0;
-    pr.ok = carrier >= 0.45 && depth >= 0.12;
+    // The envelope of a weak carrier moves with the noise alone. The noise level is read from the bins 5..9 kHz off the carrier (above the voice
+    // sidebands, below the channel edge; the median of exponential bins is ln2 of their mean) and its share of the envelope spread is taken off,
+    // so an unmodulated carrier is not mistaken for speech, and speech keeps its own depth.
+    std::vector<double> nb;
+    for (size_t i = 0; i < N; i++) {
+        double f = (double)i * binHz;
+        if (f > rOut / 2) f -= rOut;
+        if (std::fabs(f) >= 5000 && std::fabs(f) <= 9000) nb.push_back(p[i]);
+    }
+    double noiseDepth = 0;
+    if (nb.size() >= 8) {
+        std::nth_element(nb.begin(), nb.begin() + nb.size() / 2, nb.end());
+        const double pn = nb[nb.size() / 2] / std::log(2.0);                       // mean noise power per bin
+        const double lineEx = line - 7.0 * pn;                                      // carrier power in the seven bins around the peak
+        if (lineEx > 0) noiseDepth = std::sqrt(std::min(1.0, kNoiseShare * pn * (double)N / (2.0 * lineEx)));
+    }
+    const double mod = std::sqrt(std::max(0.0, depth * depth - noiseDepth * noiseDepth));
+    pr.ok = carrier >= 0.45 && mod >= kAmDepthMin;
+    pr.pending = carrier >= 0.45 && mod < kAmDepthMin;   // a carrier with no modulation (yet): a keyed-up transmitter between words, or a birdie
     pr.score = std::min(carrier, 1.0);
     char b[96];
-    snprintf(b, sizeof b, "%s carrier %.2f modulation %.2f", t.name.c_str(), carrier, depth);
+    snprintf(b, sizeof b, "%s carrier %.2f modulation %.2f", t.name.c_str(), carrier, mod);
     pr.what = b;
     return pr;
 }
@@ -976,6 +996,11 @@ bool Hunter::run(sweep::SweepSource& src, const std::atomic<bool>* cancel, HuntL
     auto lockLearn = [this]() { return cfg_.learnMu ? std::unique_lock<std::mutex>(*cfg_.learnMu) : std::unique_lock<std::mutex>(); };
     std::map<long, int> fails;
     std::map<long, HuntUnknown> unknown;   // the guess is worked out once per frequency
+    // AM: a carrier with no modulation yet (the transmitter keyed up, or a speech pause of a long broadcast such as a Volmet) is no failed proof:
+    // it is looked at again after a growing delay (a steady birdie costs one short look every half minute), and it is never learned as a spur
+    struct Pend { double next = 0, step = 0.25; };
+    std::map<long, Pend> pend;
+    const bool amTarget = t->id == "am";
     std::vector<int> order(su_.hops > 0 ? su_.hops : 0);
     for (int h = 0; h < su_.hops; h++) order[h] = h;
     double clock = 0;
@@ -1024,13 +1049,13 @@ bool Hunter::run(sweep::SweepSource& src, const std::atomic<bool>* cancel, HuntL
                 cands = huntLookPower(sp, rate, *t, cfg_.bwHz, cfg_.thresholdDb, &ll, &lo);
                 L->guard.update(band, lo.floorDb, now);
                 if (lo.specDb.size() == kLookBins) std::copy(lo.specDb.begin(), lo.specDb.end(), passDb.begin() + (long)(h * kLookBins));
-                passPeaks.insert(passPeaks.end(), lo.peaks.begin(), lo.peaks.end());
+                if (!amTarget) passPeaks.insert(passPeaks.end(), lo.peaks.begin(), lo.peaks.end());   // AM: a steady carrier may start to speak
                 const std::vector<double> comb = scan::findComb(lo.peaks, combParams);
                 cands.erase(std::remove_if(cands.begin(), cands.end(), [&](const HuntCandidate& c) {
                     const double f = centre + c.peakOffHz;
                     for (double cf : comb) if (std::fabs(cf - f) <= binHz) return true;
                     const double fs = std::round(f / su_.channelHz) * su_.channelHz;   // lockouts are kept on the raster
-                    return L->spurs.isSpur(f) || L->locks.isLockedNear((int64_t)std::lround(fs), su_.channelHz * 0.5, now) || L->locks.isLockedNear((int64_t)std::lround(f), su_.channelHz * 0.5, now);
+                    return (!amTarget && L->spurs.isSpur(f)) || L->locks.isLockedNear((int64_t)std::lround(fs), su_.channelHz * 0.5, now) || L->locks.isLockedNear((int64_t)std::lround(f), su_.channelHz * 0.5, now);
                 }), cands.end());
             } else {
                 cands = huntLookPower(sp, rate, *t, cfg_.bwHz, cfg_.thresholdDb);
@@ -1055,6 +1080,8 @@ bool Hunter::run(sweep::SweepSource& src, const std::atomic<bool>* cancel, HuntL
                 if (fs < cfg_.range.loHz - su_.channelHz || fs > cfg_.range.hiHz + su_.channelHz) continue;
                 const auto it = fails.find((long)std::lround(fs / su_.channelHz));
                 if (it != fails.end() && it->second >= cfg_.learnAfter) continue;
+                const auto pd = pend.find((long)std::lround(fs / su_.channelHz));
+                if (pd != pend.end() && clock < pd->second.next) continue;
                 c.offHz = fs - centre;
                 keep.push_back(c);
                 if (keep.size() >= 4) break;
@@ -1065,6 +1092,7 @@ bool Hunter::run(sweep::SweepSource& src, const std::atomic<bool>* cancel, HuntL
             const size_t nChunk = std::max<size_t>((size_t)(0.025 * rate), 4096);
             const size_t nMax = nLook + nProof;
             bool locked = false;
+            std::vector<char> isPend(keep.size(), 0);
             while (!locked) {
                 const size_t take = std::min(nChunk, nMax > proof.size() ? nMax - proof.size() : (size_t)0);
                 if (take == 0) break;
@@ -1075,6 +1103,7 @@ bool Hunter::run(sweep::SweepSource& src, const std::atomic<bool>* cancel, HuntL
                 for (size_t ci = 0; ci < keep.size() && !locked; ci++) {
                     const auto& c = keep[ci];
                     const Proof pr = proveTarget(*t, proof.data(), proof.size(), rate, c.offHz);
+                    isPend[ci] = pr.pending ? 1 : 0;
                     if (!pr.ok) continue;
                     double off = c.offHz, bestE = channelEnergy(proof.data(), proof.size(), rate, off, su_.channelHz);
                     for (double dOff : {-su_.channelHz, su_.channelHz}) {
@@ -1102,7 +1131,14 @@ bool Hunter::run(sweep::SweepSource& src, const std::atomic<bool>* cancel, HuntL
                 }
             }
             if (locked) return true;
-            for (const auto& c : keep) {
+            for (size_t ci = 0; ci < keep.size(); ci++) {
+                const auto& c = keep[ci];
+                if (isPend[ci]) {   // carrier without modulation: wait, then look again (the delay doubles up to 30 s)
+                    Pend& pd = pend[(long)std::lround((centre + c.offHz) / su_.channelHz)];
+                    pd.next = clock + pd.step;
+                    pd.step = std::min(pd.step * 2, 30.0);
+                    continue;
+                }
                 st_.candidates++;
                 st_.falseCandidates++;
                 const long key = (long)std::lround((centre + c.offHz) / su_.channelHz);
