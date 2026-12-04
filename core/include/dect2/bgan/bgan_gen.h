@@ -25,6 +25,8 @@ struct GenConfig {
     uint32_t seed = 1;
     TxSig sig;
     bool signalling = true;
+    std::vector<uint8_t> data;     // user data: IP packets back to back, sent once in connection PDUs (TBCN 17) from the first frame on; empty = none
+    int dataFrom = 0;              // first frame that carries data (earlier frames: signalling only)
 };
 
 class Generator {
@@ -38,6 +40,7 @@ private:
     std::vector<float> rrc_;
     std::vector<cf32> sym_;                      // symbols of the current frame and history of 16
     int frame_ = 0, fn_ = 0;
+    size_t dataPos_ = 0;
     double t_ = 0;                               // in symbols, into the symbol stream
     double ph_ = 0, phFade_ = 0, drift_ = 0, sinceStart_ = 0;
     std::vector<cf32> stream_;

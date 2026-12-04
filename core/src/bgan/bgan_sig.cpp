@@ -327,7 +327,7 @@ void connPdu(std::vector<uint8_t>& o, int tbcn, int contentBytes) {
 }
 }
 
-void buildBlock(const TxSig& tx, int frameNo, int block, std::vector<uint8_t>& out, size_t bytes) {
+void buildBlock(const TxSig& tx, int frameNo, int block, std::vector<uint8_t>& out, size_t bytes, const std::vector<uint8_t>* data, size_t* dataPos, int dataTbcn) {
     out.clear();
     if (block == 0) {
         std::vector<uint8_t> avps;
@@ -350,7 +350,19 @@ void buildBlock(const TxSig& tx, int frameNo, int block, std::vector<uint8_t>& o
         sdu(body, false, 2, rs);
         pdu(out, body, 1, 0);
     }
-    if (!tx.emptyLaterBlocks && block % 2 == 1) {
+    if (data && dataPos) {
+        while (*dataPos < data->size() && out.size() + 8 <= bytes) {
+            const size_t n = std::min<size_t>({ bytes - out.size() - 5, 255, data->size() - *dataPos });
+            const size_t base = out.size();
+            out.push_back(uint8_t(0x40 | 0x10 | (dataTbcn >> 8 & 15)));   // length present, connection address (TBCN), no BCtSDU
+            out.push_back(uint8_t(dataTbcn));
+            out.push_back(uint8_t(n));
+            out.insert(out.end(), data->begin() + long(*dataPos), data->begin() + long(*dataPos + n));
+            *dataPos += n;
+            const uint16_t c = crcX25(out.data() + base, out.size() - base);
+            out.push_back(uint8_t(c & 255)); out.push_back(uint8_t(c >> 8));
+        }
+    } else if (!tx.emptyLaterBlocks && block % 2 == 1) {
         const int room = int(bytes > out.size() + 12 ? bytes - out.size() - 12 : 0);
         if (room > 0) connPdu(out, 100 + block, std::min(room, 80));
     }

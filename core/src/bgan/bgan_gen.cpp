@@ -58,7 +58,10 @@ void Generator::nextFrame() {
     } else {
         for (int b = 0; b < b_.blocks; b++) {
             std::vector<uint8_t> bytes;
-            if (c_.signalling) buildBlock(c_.sig, fn_, b, bytes, t->dataBytes());
+            if (c_.signalling) {
+                const bool withData = !c_.data.empty() && frame_ >= c_.dataFrom;
+                buildBlock(c_.sig, fn_, b, bytes, t->dataBytes(), withData ? &c_.data : nullptr, withData ? &dataPos_ : nullptr);
+            }
             else bytes.assign(t->dataBytes(), 0);
             blockSyms[b].resize(t->symbols);
             encodeBlock(*t, b_.mod, bytes.data(), blockSyms[b].data());

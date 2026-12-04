@@ -71,6 +71,18 @@ void header(App& a) {
         if (kit::exportButton(tr("Save signalling..."), tr("The network, satellites, spot beams and log as plain text"), "bgan-signalling", ".txt", [&] { return dect2::xport::bganText(a.rx.bgan); }, note) < 0) DIAG(481215, "The BGAN signalling text could not be written (%s).", note.c_str());
         if (!note.empty()) { flowNext(6 * gUi); ImGui::TextDisabled("%s", note.c_str()); }
     }
+    {
+        static bool cap = false;
+        flowNext(10 * gUi);
+        if (ImGui::Checkbox(tr("Keep user data##bgan"), &cap)) a.engine.bgan().setCaptureData(cap);
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Off by default. Keeps the IP packets found in decoded forward-bearer data so you can save them as a pcap file. Only counts are shown here; nobody's content is displayed."));
+        if (cap) {
+            static std::string pnote;
+            flowNext(4 * gUi);
+            if (kit::exportButton(tr("Save packets (pcap)..."), tr("The IPv4 packets found, as a pcap file you can open in Wireshark"), "bgan-packets", ".pcap", [&] { return a.engine.bgan().dataPcap(); }, pnote) < 0) DIAG(481222, "The BGAN packet file could not be written (%s).", pnote.c_str());
+            if (!pnote.empty()) { flowNext(6 * gUi); ImGui::TextDisabled("%s", pnote.c_str()); }
+        }
+    }
     flowNext(10 * gUi);
     if (live(a)) {
         const dect2::BganTelemetry& t = a.rx.bgan;
@@ -109,6 +121,7 @@ void carriersTable(App& a) {
 void logList(App& a) {
     if (!live(a)) return;
     const dect2::BganTelemetry& t = a.rx.bgan;
+    if (t.dataCapture && !t.dataSummary.empty()) { ImGui::TextDisabled("%s", tr("User data (counts only)")); ImGui::TextWrapped("%s", t.dataSummary.c_str()); ImGui::Spacing(); }
     ImGui::TextDisabled("%s", tr("What the network broadcasts"));
     if (ImGui::BeginChild("##bganlog", ImVec2(0, 0), true)) {
         for (const auto& l : t.log) ImGui::TextUnformatted(l.c_str());

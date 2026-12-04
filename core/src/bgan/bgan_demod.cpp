@@ -4,6 +4,7 @@
 // BGAN forward-bearer demodulator (bgan_demod.h). ETSI TS 102 744-2-1 frame structure; the method: comb correlation of the pilots finds timing and the
 // fine frequency, the unique word gives the frame start and subtype, then every frame is demodulated with a pilot-based channel estimate.
 #include "dect2/bgan/bgan_demod.h"
+#include "dect2/bgan/bgan_data.h"
 #include <algorithm>
 #include <cmath>
 #include <cstring>
@@ -91,6 +92,8 @@ struct BearerDemod::Impl {
     DemodStatus st;
     std::vector<std::string> lines;
     bool decodeAll = true;
+    DataSink* sink = nullptr;                   // user data of the decoded blocks (off unless the sink is enabled)
+    int sinkId = 0;
     int force = -1;
     std::vector<int> cand;                      // candidate bearers
     std::vector<uint64_t> uwSigns[1];           // unused
@@ -451,6 +454,7 @@ struct BearerDemod::Impl {
             CarrierSig trial = st.sig;
             std::vector<std::string> ln;
             int goodBlocks = 0, empties = 0, badBlocks = 0, attempted = 0;
+            std::vector<std::vector<uint8_t>> goodBytes;
             // the scaling of eq assumed bearer B0's pilot power; for a different axis, rescale
             const float scale = B.uwAxis / Bp.uwAxis;
             for (int blk = 0; blk < (decodeAll ? B.blocks : 1); blk++) {
@@ -474,7 +478,7 @@ struct BearerDemod::Impl {
                 attempted++;
                 dec.decode(*t, llr.data(), bytes, 8, [&](const std::vector<uint8_t>& o) { return blockLooksValid(o.data(), o.size()); });
                 const int k = parseBlock(bytes.data(), bytes.size(), trial, &ln);
-                if (k == 1) goodBlocks++;
+                if (k == 1) { goodBlocks++; if (sink && sink->enabled()) goodBytes.push_back(bytes); }
                 else if (k == 2) empties++;
                 else badBlocks++;
             }
@@ -483,6 +487,7 @@ struct BearerDemod::Impl {
             if (ok || (decided == c && (goodBlocks + empties) > 0)) {
                 decodedOk = true; okFrom = c;
                 st.sig = trial;
+                if (sink) for (const auto& gb : goodBytes) sink->addBlock(sinkId, gb.data(), gb.size(), double(st.frames) * 0.08);
                 for (auto& l : ln) { lines.push_back(l); if (lines.size() > 200) lines.erase(lines.begin()); }
                 st.blocksOk += goodBlocks; st.blocksBad += badBlocks; st.blocksEmpty += empties;
                 if (st.sig.haveBb) st.seenBb = 0;
@@ -592,6 +597,7 @@ void BearerDemod::feed(const cf32* x, size_t n) { p_->feed(x, n); }
 const DemodStatus& BearerDemod::status() const { return p_->st; }
 void BearerDemod::takeLines(std::vector<std::string>& out) { out = std::move(p_->lines); p_->lines.clear(); }
 void BearerDemod::setDecodeAll(bool on) { p_->decodeAll = on; }
+void BearerDemod::setDataSink(DataSink* sink, int carrierId) { p_->sink = sink; p_->sinkId = carrierId; }
 void BearerDemod::setForceBearer(int idx) { p_->force = idx; if (idx >= 0) { p_->bearerIdx = idx; p_->decided = idx; } else p_->decided = -1; }
 
 } // namespace dect2::bgan

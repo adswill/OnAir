@@ -66,6 +66,8 @@ struct TxSig {
     bool emptyLaterBlocks = false;
 };
 // FEC block `block` of frame `frameNo` (12 bits); `bytes` octets of content, zero padded. Block 0 carries the bulletin board and AVPs.
-void buildBlock(const TxSig& tx, int frameNo, int block, std::vector<uint8_t>& out, size_t bytes);
+// `data` (optional): a byte stream (IP packets back to back) sent as connection PDUs of TBCN `dataTbcn` that fill what is left of the block;
+// `*dataPos` is advanced by what was sent. The synthetic filler connection PDU is not used then.
+void buildBlock(const TxSig& tx, int frameNo, int block, std::vector<uint8_t>& out, size_t bytes, const std::vector<uint8_t>* data = nullptr, size_t* dataPos = nullptr, int dataTbcn = 17);
 
 } // namespace dect2::bgan

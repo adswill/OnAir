@@ -29,6 +29,8 @@ public:
     bool telemetry(BganTelemetry& out, uint64_t lastSeq);
     void setLogCallback(std::function<void(const std::string&)> cb);
     void setScanStatus(bool scanning, int step, int steps);
+    void setCaptureData(bool on);                 // user data of forward bearers: counts and a pcap the user saves; off by default
+    std::string dataPcap() const;                 // the carved IPv4 packets as a pcap file (link type RAW)
 private:
     struct Impl;
     std::unique_ptr<Impl> p_;

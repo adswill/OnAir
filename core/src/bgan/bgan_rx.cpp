@@ -35,6 +35,8 @@ void BganReceiver::reset() { p_->mgr.reset(); }
 void BganReceiver::clearResults() { p_->mgr.clearResults(); }
 void BganReceiver::setLogCallback(std::function<void(const std::string&)> cb) { p_->mgr.setLogCallback(std::move(cb)); }
 void BganReceiver::setScanStatus(bool s, int a, int b) { p_->mgr.setScanStatus(s, a, b); }
+void BganReceiver::setCaptureData(bool on) { p_->mgr.setCaptureData(on); }
+std::string BganReceiver::dataPcap() const { return p_->mgr.dataPcap(); }
 
 void BganReceiver::feed(const std::complex<float>* x, size_t n) {
     p_->mgr.feed(x, n);

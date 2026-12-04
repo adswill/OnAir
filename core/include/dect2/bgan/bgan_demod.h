@@ -28,6 +28,7 @@ struct DemodStatus {
     CarrierSig sig;
 };
 
+class DataSink;
 class BearerDemod {
 public:
     BearerDemod();
@@ -39,6 +40,7 @@ public:
     const DemodStatus& status() const;
     void takeLines(std::vector<std::string>& out);      // new plain-language lines since the last call
     void setDecodeAll(bool on);                         // decode every FEC block (default) or only the first
+    void setDataSink(DataSink* sink, int carrierId);   // the decoded blocks' user data goes there while the sink is enabled
     void setForceBearer(int idx);                       // Advanced: -1 automatic
 private:
     struct Impl;

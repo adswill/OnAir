@@ -30,6 +30,8 @@ public:
     void clearResults();
     void feed(const cf32* x, size_t n);
     bool snapshot(BganTelemetry& out, uint64_t lastSeq);
+    void setCaptureData(bool on);                 // keep the user data of decoded blocks (off by default); counts only are shown
+    std::string dataPcap() const;                 // the carved IPv4 packets as a pcap file (link type RAW)
     void setCenter(double hz);
     void setScanStatus(bool scanning, int step, int steps);
     void setLogCallback(std::function<void(const std::string&)> cb);
