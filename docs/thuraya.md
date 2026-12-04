@@ -44,6 +44,9 @@ every carrier of the spot beam you are in, and the receiver works on all of them
     the width at half power is the symbol rate, and an even-width carrier sits 15.625 kHz above the grid), an NB-IoT / NB-NTN
     carrier, a narrow tone (also one right next to a carrier), or unknown. Two GMR-1 carriers side by side are told apart by the notch
     between them. No GMR-1 carrier is tried inside a wide signal. Found down to about 2 dB over the floor.
+  - GMR-1 3G broadcast carriers: a carrier on the grid with nothing decoded is searched for the GMR-1 3G frequency correction burst
+    (FCCH3: the same chirp, twelve timeslots long; TS 101 376-5-4 V3.2.1 clause 8.2.1) every 10 s. One that has it is listed under "not
+    known to the decoder" (found down to about 0.5 dB over the floor).
   - GPS check: each GPS satellite's position from the GPS broadcast channel's orbit, against the position from the almanac sent in the
     paging slots. A fresh almanac agrees to a few km; a large difference is flagged.
   - Not known to the decoder: broadcast segments and control channel message types the decoder does not know, counted. Broadcast ones keep

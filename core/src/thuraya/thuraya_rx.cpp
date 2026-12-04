@@ -133,6 +133,59 @@ FcchHit fcchSearchFast(const std::vector<cf>& x, int periods) {
     return h;
 }
 
+// GMR-1 3G FCCH3 (TS 101 376-5-4 V3.2.1 clause 8.2.1): the same real chirp over +-7.488 kHz, but spanning twelve slots (468 symbols), four
+// times slower. One burst carries four times the energy of the GMR-1 FCCH, so one is enough: the up and the down chirp correlations,
+// paired within +-1.5 kHz of frequency error, against the median + MAD of the pairing score over the whole buffer. Returns the peak in
+// units of the noise spread (0 when the buffer is too short).
+float fcch3Search(const std::vector<cf>& x) {
+    static std::vector<cf> up, dn;
+    static std::once_flag once;
+    std::call_once(once, [] {
+        for (int i = (int)std::ceil(2.5 * kSps); i <= (int)std::floor(465.5 * kSps); i++) {
+            const double t = (double)i / kSps - 234.0;
+            const double p = 2 * kPi * 0.32 * t * t / 468.0;
+            up.push_back(cf((float)std::cos(p), (float)std::sin(p)));
+            dn.push_back(cf((float)std::cos(p), (float)-std::sin(p)));
+        }
+    });
+    const size_t L = up.size();
+    if (x.size() < 4 * L) return 0;
+    int N = 1;
+    while ((size_t)N < x.size() + L) N <<= 1;
+    Fft fft(N);
+    std::vector<cf> X(x.begin(), x.end()); X.resize((size_t)N);
+    fft.forward(X.data());
+    auto corr = [&](const std::vector<cf>& ref) {
+        std::vector<cf> R((size_t)N);
+        for (size_t i = 0; i < L; i++) R[i] = ref[i];
+        fft.forward(R.data());
+        for (int i = 0; i < N; i++) R[(size_t)i] = X[(size_t)i] * std::conj(R[(size_t)i]);
+        fft.inverse(R.data());
+        return R;
+    };
+    const auto cu = corr(up), cd = corr(dn);
+    const size_t n = x.size() - L;
+    // 1.5 kHz of frequency error moves each peak by 1.5e3 / chirp rate (0.749 MHz/s) = 2 ms = 187 samples
+    const size_t kPair = (size_t)std::ceil(1500.0 / (0.64 / 468.0 * kSymRate * kSymRate) * kChanRate);
+    std::vector<float> fd(n), score(n);
+    for (size_t j = 0; j < n; j++) fd[j] = (float)std::abs(cd[j]);
+    std::deque<size_t> dq;
+    size_t hi = 0;
+    for (size_t j = 0; j < n; j++) {
+        const size_t lo = j >= kPair ? j - kPair : 0;
+        while (hi < n && hi <= j + kPair) { while (!dq.empty() && fd[dq.back()] <= fd[hi]) dq.pop_back(); dq.push_back(hi); hi++; }
+        while (!dq.empty() && dq.front() < lo) dq.pop_front();
+        score[j] = (float)std::abs(cu[j]) + fd[dq.front()];
+    }
+    std::vector<float> tmp(score);
+    std::nth_element(tmp.begin(), tmp.begin() + (long)tmp.size() / 2, tmp.end());
+    const float med = tmp[tmp.size() / 2];
+    for (auto& v : tmp) v = std::fabs(v - med);
+    std::nth_element(tmp.begin(), tmp.begin() + (long)tmp.size() / 2, tmp.end());
+    const float mad = std::max(tmp[tmp.size() / 2], 1e-12f);
+    return (*std::max_element(score.begin(), score.end()) - med) / (1.4826f * mad);
+}
+
 // burst types tried in the slot scan, the strongest unique words first
 const BurstType kScanTypes[] = {BurstType::Nt9Facch, BurstType::Nt9Data, BurstType::Nt6Facch, BurstType::Nt6Data, BurstType::Dc6,
                                 BurstType::Sdcch0, BurstType::Sdcch1, BurstType::Sdcch2, BurstType::Sdcch3, BurstType::Dc2,
@@ -231,6 +284,8 @@ struct Chan {
     double driftPerFrame = 0;    // how far the frames move per frame (samples): the radio's sample clock error, learnt by the timing loop
     int64_t nextFrame = 0;       // next frame (relative to frameRef) to work on
     int fcchMiss = 0, acqTries = 0;
+    bool fcch3 = false;
+    double next3Sec = 0;          // a GMR-1 3G frequency correction burst (FCCH3) was found on it
     double lastGoodSec = 0;      // the last block that passed its CRC
     int leader = -1;             // traffic carriers: the broadcast carrier (grid index) whose timing, frame number and frequency error they follow
     bool provisional = false;    // FCCH found, not confirmed yet (by more FCCHs or a BCCH block)
@@ -749,6 +804,18 @@ struct ThurayaReceiver::Impl {
                 }
             }
             if (!c.locked && c.role == 2) followBeamTiming(c);
+        }
+        // a carrier with nothing decoded for a while: is it a GMR-1 3G broadcast carrier (FCCH3)? Tried every 10 s, on the last second.
+        if (c.role != 1 && !c.fcch3 && c.lastGoodSec == 0 && c.lastBusySec < 0 && now - c.addedSec > 3 && now >= c.next3Sec) {
+            const size_t len = (size_t)(kAcqPeriods * kFcchPeriod + 1024);
+            if (c.buf.size() >= len) {
+                c.next3Sec = now + 10;
+                const float pk = fcch3Search(std::vector<cf>(c.buf.end() - (long)len, c.buf.end()));
+                if (pk > 14.f) {
+                    c.fcch3 = true;
+                    noteUnknown(c.arfcn, "a GMR-1 3G broadcast carrier (FCCH3 chirp) on carrier " + std::to_string(c.arfcn), "");
+                }
+            }
         }
         if (c.locked && c.leader >= 0) {
             // follow the broadcast carrier: its timing (the sample clock drifts), its frame number and its frequency error
