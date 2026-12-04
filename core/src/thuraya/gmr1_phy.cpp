@@ -231,7 +231,7 @@ float uwScore(const std::vector<cf>& x, double start, BurstType t, int search, i
     return best;
 }
 
-BurstResult demodBurst(const std::vector<cf>& x, double start, BurstType t, int search, float minCorr, double cfoHintHz) {
+BurstResult demodBurst(const std::vector<cf>& x, double start, BurstType t, int search, float minCorr, double cfoHintHz, bool atStart) {
     BurstResult r;
     const BurstFormat& f = burstFormat(t);
     int off = 0;
@@ -243,7 +243,7 @@ BurstResult demodBurst(const std::vector<cf>& x, double start, BurstType t, int 
     double frac = 0;
     const float den = sm - 2 * sc + sp;
     if (den < 0) frac = std::clamp(0.5 * (sm - sp) / den, -0.5, 0.5);
-    const double s0 = start + off + frac;
+    const double s0 = atStart ? start : start + off + frac;
     r.timingSyms = (float)((off + frac) / kSps);
     const int nsym = 39 * f.slots + 1;
     const int len = (int)f.map.size();

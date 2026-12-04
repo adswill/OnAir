@@ -155,6 +155,9 @@ bool namedDcch(const std::string& d) {
 
 constexpr int kListSize = 16;   // CRC-aided list decoding where a burst is clearly there (about 0.6 dB, gmr1_l1.h)
 
+// bursts whose blocks are decoded (the rest are only counted: speech, data)
+bool decodedType(BurstType t) { return t != BurstType::Nt3Speech && t != BurstType::Nt6Data && t != BurstType::Nt9Data; }
+
 // burst families a busy timeslot keeps (a call stays on NT3, a data channel on NT6 / NT9); 0 = not tracked
 int slotFamily(BurstType t) {
     switch (t) {
@@ -224,6 +227,9 @@ struct Chan {
     float powerDb = -200, snrDb = 0;
     double lastActiveSec = 0;
     double addedSec = 0;
+    double lockedSec = 0;        // when the broadcast lock was confirmed
+    double timOff = 0;           // traffic bursts: this carrier's own timing against the frame timing (samples), smoothed over strong bursts
+    int timUpdates = 0;
     double lastBusySec = -100;   // a timeslot of this carrier was busy (tracked traffic) or a clear block decoded
     ThurayaCarrier tel;
     SlotState slots[24];
@@ -616,6 +622,7 @@ struct ThurayaReceiver::Impl {
     void confirmBroadcast(Chan& c) {
         if (!c.provisional) return;
         c.provisional = false;
+        c.lockedSec = now;
         c.tel.role = 1;
         tel.fcchBursts++;
         // the grid now follows the measured offset: every other carrier is placed again (unlocked ones start their buffers afresh); this one
@@ -646,6 +653,9 @@ struct ThurayaReceiver::Impl {
         for (auto& o : chans) if (o.get() != &c && !o->locked && o->role == 2) followBeamTiming(*o);
     }
 
+    // demodulate at the timing loop's prediction once the loop has settled (a confirmed lock some seconds old): at low SNR one burst's own
+    // timing estimate is noisier than the loop's, which averages many
+    bool atLoop(const Chan& c) const { return c.role == 1 && !c.provisional && now - c.lockedSec > 3; }
     double hintFor(const Chan& c, double absIdx) const { return absIdx < c.cfoFixAt ? c.cfoBefore : 0.0; }
 
     void runFrames(Chan& c, int64_t endIdx) {
@@ -694,7 +704,7 @@ struct ThurayaReceiver::Impl {
             return;
         }
         if (m8 == 2) {
-            const BurstResult r = demodBurst(c.buf, s, BurstType::Bcch, 6, 0.2f, hintFor(c, fStart));
+            const BurstResult r = demodBurst(c.buf, s, BurstType::Bcch, 6, 0.2f, hintFor(c, fStart), atLoop(c));
             c.tel.bursts++;
             if (!r.found) { c.tel.crcBad++; tel.blocksBad++; return; }
             Decoded d;
@@ -737,7 +747,7 @@ struct ThurayaReceiver::Impl {
         }
         // PCH / AGCH (DC6) in the other frames of the PC6d
         // the timing is known: every slot is decoded and the CRC decides (an empty frame only counts as bad when a burst was clearly there)
-        const BurstResult r = demodBurst(c.buf, s, BurstType::Dc6, 4, 0.2f, hintFor(c, fStart));
+        const BurstResult r = demodBurst(c.buf, s, BurstType::Dc6, 4, 0.2f, hintFor(c, fStart), atLoop(c));
         if (!r.found) return;
         Decoded d;
         { ListDecoding ld(r.uwCorr >= 0.65f ? kListSize : 1); d = decodeDc6(r.soft); }   // frames may be empty: list decoding only with a clear burst
@@ -835,7 +845,7 @@ struct ThurayaReceiver::Impl {
         for (int tn = 0; tn < 24; tn++) {
             if (tn <= skipUntil) continue;
             if (c.role == 1 && tn < 6) continue;
-            const double s = fStart + tn * kSlotSamples - (double)c.base;
+            const double s = fStart + tn * kSlotSamples - (double)c.base + c.timOff;
             SlotState& st = c.slots[tn];
             const bool tracked = st.family > 0 && st.strong * std::exp2(-(now - st.strongAt) / 0.5) > 2.5;
             BurstType bestT = BurstType::Count; float best = 0, bestTh = 0;
@@ -846,11 +856,13 @@ struct ThurayaReceiver::Impl {
                 if (sc >= th && sc - th > best) { best = sc - th; bestT = t; bestTh = th; }
             }
             if (bestT == BurstType::Count) { facchCandidate(c, f, tn, s, fStart); continue; }
-            const BurstResult r = demodBurst(c.buf, s, bestT, 3, bestTh, hintFor(c, fStart + tn * kSlotSamples));
+            const BurstResult r = demodBurst(c.buf, s, bestT, 3, bestTh, hintFor(c, fStart + tn * kSlotSamples),
+                                             c.timUpdates >= 30 && decodedType(bestT));   // blocks that are decoded: at the predicted place
             if (!r.found) { facchCandidate(c, f, tn, s, fStart); continue; }
             // strict: the scan threshold, and an SNR bar where noise passes that threshold often (the long data unique words take 0.72)
             const bool strict = r.snrDb >= (slotFamily(bestT) == 1 ? 0 : 4) && best + bestTh >= scanThreshold(bestT);
             if (!strict && !(tracked && slotFamily(bestT) == st.family)) { facchCandidate(c, f, tn, s, fStart); continue; }
+            if (strict) { c.timOff += 0.05 * std::clamp((double)r.timingSyms * kSps, -3.0, 3.0); c.timUpdates++; }
             if (strict && slotFamily(bestT)) {
                 st.strong = st.strong * std::exp2(-(now - st.strongAt) / 0.5) + 1; st.strongAt = now; st.family = slotFamily(bestT);
             }

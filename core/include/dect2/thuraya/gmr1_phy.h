@@ -80,7 +80,10 @@ struct BurstResult {
 // x: matched-filtered channel samples at kSps; start: the expected sample index of the burst's symbol 0; search: +- samples to look;
 // minCorr: unique word threshold; cfoHintHz: the carrier's known residual offset (removed before the burst's own estimate, which covers
 // about +-130 Hz around it on bursts with several unique word segments)
-BurstResult demodBurst(const std::vector<cf>& x, double start, BurstType t, int search, float minCorr = 0.55f, double cfoHintHz = 0);
+BurstResult demodBurst(const std::vector<cf>& x, double start, BurstType t, int search, float minCorr = 0.55f, double cfoHintHz = 0,
+                       bool atStart = false);
+// atStart: demodulate at `start` (a timing loop's prediction, better than one weak burst's own estimate); timingSyms still reports the
+// burst's own estimate for that loop
 // Unique word correlation only (cheap detection), best over +- search samples
 float uwScore(const std::vector<cf>& x, double start, BurstType t, int search, int* bestOff = nullptr);
 

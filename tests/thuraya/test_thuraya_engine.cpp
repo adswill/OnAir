@@ -76,6 +76,12 @@ int main() {
               "Es/N0 -1 dB: state %d, %.0f Hz, %llu BCCH blocks (%llu combined)", t.state, t.cfoHz, (unsigned long long)t.bcchBlocks, (unsigned long long)t.bcchCombined);
         CHECK(t.voiceBursts == 0 && t.cipheredBlocks == 0, "Es/N0 -1 dB: no traffic made up on the broadcast carrier (%llu voice)", (unsigned long long)t.voiceBursts);
     }
+    {   // Es/N0 1 dB: once the lock has settled, the broadcast carrier's blocks are demodulated where the timing loop puts them (one weak burst's
+        // own timing estimate is noisier): more paging and assignment blocks come through
+        const ThurayaTelemetry t = run(1000000.0, 300, 1, 20, 1);
+        CHECK(t.state == 3 && t.blocksOk >= 110, "Es/N0 1 dB: %llu good blocks (%llu pages, %llu assignments)", (unsigned long long)t.blocksOk,
+              (unsigned long long)t.pages, (unsigned long long)t.assignments);
+    }
     {   // weak calls: Es/N0 2 dB, the call setup in the clear still decodes (FACCH3 blocks of a call's first frames, before its slot is tracked)
         const ThurayaTelemetry t = run(1000000.0, 500, 2, 20, 0);
         CHECK(t.state == 3 && hasEvent(t, 5, "FACCH3 in the clear") && t.clearSignalling >= 8 && t.voiceBursts >= 800,
