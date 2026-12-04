@@ -141,7 +141,7 @@ struct Fake {
         while (run) {
             if (dropNow.exchange(0)) return;
             if (timeLimit.exchange(0)) { wsSend(c, 2, msgFrame("inactivity_timeout=1")); std::this_thread::sleep_for(std::chrono::milliseconds(50)); return; }
-            if (hugeFrame.exchange(0)) wsSend(c, 2, std::string(70000, 'x'));
+            if (hugeFrame.exchange(0)) wsSend(c, 2, std::string((4u << 20) + 4096, 'x'));   // past the 4 MiB message limit (real MSG config is 25-40 KiB)
             if (junk.exchange(0)) {
                 wsSend(c, 2, "SN");                                         // shorter than a tag + header
                 wsSend(c, 2, sndFrame(seq++, 8, 1, 1).substr(0, 15));       // header cut in the GPS block
