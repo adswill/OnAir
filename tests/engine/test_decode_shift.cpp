@@ -7,6 +7,8 @@
 // the wrong one and a second click jumped to the other side (#262, DAB with a wide capture).
 #include "dect2/engine/engine.h"
 #include "dect2/engine/engine_testkit.h"
+#include "dect2/pager/pager_gen.h"
+#include "dect2/pager/pager_rx.h"
 #include <cmath>
 #include <complex>
 #include <cstdio>
@@ -39,6 +41,33 @@ static bool peakHz(Engine& e, double rate, double& hz) {
     for (size_t k = 1; k < acc.size(); k++) if (acc[k] > acc[best]) best = k;
     hz = ((double)best - (double)acc.size() / 2) * rate / (double)acc.size();
     return true;
+}
+
+// #757: a whole-span bank covers the capture, so a click shift must not slide it: the rows keep their frequencies (the shift used to move
+// every row by the shift while the UI's centre excluded it). Synthetic POCSAG, Whole span on, then a 50 kHz decode shift.
+static void wideRowsStay() {
+    const ModeTuning mt = pagerTuning();
+    Engine e;
+    DeviceInfo dev;
+    TuneSettings t;
+    t.centerHz = 466.075e6; t.bandwidthMhz = mt.bandwidthMhz; t.sampleRate = mt.sampleRate;
+    t.synth.mode = 25; t.synth.snrDb = 25; t.synth.cfoHz = 300; t.synth.pace = enginetest::kFastPace; t.synth.modeOpt[2] = kPocsag512 + 1;
+    FileOptions fo;
+    e.setStandard(25);
+    e.setWideVoice(true);
+    if (!e.start(dev, t, fo)) { fails++; printf("FAIL: wide: the engine did not start\n"); return; }
+    RxTelemetry rx; uint64_t seq = 0;
+    enginetest::waitFor(60, [&] { if (e.latestRx(rx, seq)) seq = rx.seq; return !rx.wide.empty(); });
+    CHECK(!rx.wide.empty(), "wide: no row before the shift");
+    if (rx.wide.empty()) { e.stop(); return; }
+    const double hz0 = rx.wide[0].hz;
+    e.setDecodeShiftHz(50e3);
+    const double t0 = enginetest::signalSecs(e);
+    enginetest::waitFor(30, [&] { return enginetest::signalSecs(e) > t0 + 3.0; });
+    seq = 0; e.latestRx(rx, 0);
+    CHECK(!rx.wide.empty(), "wide: no row after the shift");
+    for (const auto& r : rx.wide) CHECK(std::fabs(r.hz - hz0) < 5e3, "wide: a row at %+.0f Hz after a 50 kHz decode shift, the carrier was at %+.0f Hz", r.hz, hz0);
+    e.stop();
 }
 
 int main() {
@@ -77,6 +106,7 @@ int main() {
     CHECK(std::fabs(e.decodeShiftHz() - shiftHz) < 1, "decodeShiftHz %.0f", e.decodeShiftHz());
     e.stop();
     std::remove(path.c_str());
+    wideRowsStay();
     if (fails) { printf("%d check(s) failed\n", fails); return 1; }
     printf("decode shift: the spectrum stays around the radio's centre\n");
     return 0;

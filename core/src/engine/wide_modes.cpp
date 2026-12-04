@@ -233,6 +233,15 @@ struct WideModes::Impl {
                     if (std::find(ids.begin(), ids.end(), e.mode) != ids.end() && std::fabs((double)e.hz - centerHz) < bk->rate / 2) v.push_back((double)e.hz);
                 for (double f : extraPriors) if (std::fabs(f - centerHz) < bk->rate / 2) v.push_back(f);
             }
+            // the reported row frequency snaps to a known channel even when "Known channels first" is off (#757)
+            std::vector<double> known;
+            if (!tuning.usePriors && bk->rate > 0 && centerHz > 0) {
+                const std::vector<std::string> ids = freqDbModes(m);
+                for (const FreqEntry& e : db)
+                    if (std::find(ids.begin(), ids.end(), e.mode) != ids.end() && std::fabs((double)e.hz - centerHz) < bk->rate / 2) known.push_back((double)e.hz);
+                for (double f : extraPriors) if (std::fabs(f - centerHz) < bk->rate / 2) known.push_back(f);
+            }
+            bk->setKnownAbs(std::move(known));
             bk->setPriorsAbs(std::move(v), tuning.usePriors && tuning.priorsOnly);
         }
     }

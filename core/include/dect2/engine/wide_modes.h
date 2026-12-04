@@ -53,7 +53,7 @@ public:
     static const std::vector<int>& modes();      // all of them
     static CarrierCfg cfgFor(int stdMode);       // the raster and limits of the mode
     static std::vector<std::string> freqDbModes(int stdMode);   // the frequency database's mode ids of the mode
-    // Sets the span rate; gridOriginHz: the tuned channel's offset from the span centre (the raster passes through it)
+    // Sets the span rate; gridOriginHz: the tuned channel's offset from the span centre (a reported row snaps to a known channel; else, if the tuned channel is known, to the raster through it; else to the absolute raster)
     void configure(int stdMode, double spanRate, double gridOriginHz);
     void reset();
     void clearResults();

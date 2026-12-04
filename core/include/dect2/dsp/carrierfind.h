@@ -28,7 +28,8 @@ namespace dect2 {
 
 struct CarrierCfg {
     double stepHz = 12500;          // channel raster (6250, 12500, 25000 or any)
-    double gridOriginHz = 0;        // a channel centre sits at gridOriginHz + k * stepHz (relative to the span centre)
+    double gridOriginHz = 0;        // the detection cells sit at gridOriginHz + k * stepHz (relative to the span centre). Cells only partition the span; the frequency a row
+                                    // REPORTS is chosen by the bank (wideReportedHz: known channel, else the raster through a known dial, else the absolute raster)
     double onDb = 9;                // a cell must be this far above the noise floor to count as a carrier
     double offDb = 5;               // and it counts as quiet only below this (hysteresis)
     double holdSec = 8;             // a carrier stays tracked this long after it went quiet

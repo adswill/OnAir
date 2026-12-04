@@ -4,6 +4,7 @@
 // Frequency helpers of the whole-span banks (wide_bank.h): small and dependency-free so the engine and the tests can use them.
 #pragma once
 #include <cmath>
+#include <vector>
 
 namespace dect2 {
 
@@ -20,12 +21,27 @@ inline double snapToRaster(double hz, double origin, double step) {
 // samples are mixed back by offHz, so the centre of the samples the bank sees is LO + offHz).
 inline double wideSpanCentreHz(double radioLoHz, double offHz) { return radioLoHz + offHz; }
 
-// A carrier's reported frequency (relative to the span centre): snapped to the ABSOLUTE channel raster (multiples of step in RF) when the
-// span's absolute centre is known (#757: a raster through the dial put every row off the real channel grid whenever the dial was not a
-// channel centre); otherwise the raster through the span centre + gridOriginHz as before.
-inline double wideReportedHz(double relHz, double centreHz, bool centreKnown, double gridOriginHz, double step) {
-    if (centreKnown && centreHz > 0) return snapToRaster(centreHz + relHz, 0.0, step) - centreHz;
-    return snapToRaster(relHz, gridOriginHz, step);
+// A carrier's reported frequency (relative to the span centre), in this order (#757):
+//  (a) the nearest KNOWN channel (frequency database / band plan, absolute Hz) within a quarter of the step: a real channel keeps its true
+//      frequency whatever grid it sits on (P25 155.7525, PMR446 / dPMR446 on 6.25 kHz);
+//  (b) else, when the dial (the span centre + gridOriginHz) is itself a known channel, the raster through the dial: the grid of that service;
+//  (c) else, only as a last fallback, the absolute raster from 0 Hz (multiples of step in RF), once the span's absolute centre is known;
+// with no known centre the raster through the span centre + gridOriginHz as before.
+inline double wideReportedHz(double relHz, double centreHz, bool centreKnown, double gridOriginHz, double step,
+                             const std::vector<double>& knownAbs = std::vector<double>()) {
+    if (!(centreKnown && centreHz > 0)) return snapToRaster(relHz, gridOriginHz, step);
+    if (step > 0) {
+        const double abs = centreHz + relHz, dial = centreHz + gridOriginHz;
+        double best = 0, d = 1e18; bool dialKnown = false;
+        for (double f : knownAbs) {
+            const double e = std::fabs(abs - f);
+            if (e < d) { d = e; best = f; }
+            if (std::fabs(dial - f) <= 0.25 * step) dialKnown = true;
+        }
+        if (d <= 0.25 * step) return best - centreHz;                       // (a)
+        if (dialKnown) return snapToRaster(relHz, gridOriginHz, step);      // (b)
+    }
+    return snapToRaster(centreHz + relHz, 0.0, step) - centreHz;            // (c)
 }
 
 } // namespace dect2
