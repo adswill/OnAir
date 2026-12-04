@@ -476,7 +476,9 @@ std::unique_ptr<ModeSynth> makeTxPayloadSynth(const TxModeSpec& m, const TxReque
             std::vector<uint8_t> rgb;
             if (!loadPpm(r.file, info.width, info.height, rgb)) sstvTestPicture(info.width, info.height, rgb);
             const std::string cap = !r.callsign.empty() ? r.callsign : r.text;
-            if (!cap.empty()) sstvStampText(info.width, info.height, rgb, cap);
+            // the editor's own picture (app/panels/sstv_editor_ui.cpp) already carries its header and texts: no second callsign on it
+            const bool editorPic = r.file.size() >= 19 && r.file.compare(r.file.size() - 19, 19, "sstv_editor_out.ppm") == 0;
+            if (!cap.empty() && !editorPic) sstvStampText(info.width, info.height, rgb, cap);
             auto audio = makeSstvTx(r.variant, rgb);
             return makeHfdigSynthFromAudio(std::move(audio), s, rate, false);
         }

@@ -225,6 +225,7 @@ void kawsPanel(TxUi& s, bool running);                // KAWS: callsign, recipie
 void kappPanel(TxUi& s, bool running);                // KAPP: callsign, message or file, profile, passes (kapp_ui.cpp)
 void kaftPanel(TxUi& s, bool running);                // KAFT: callsign, file, width, profile, passes (kaft_ui.cpp)
 void kaalPanel(TxUi& s, bool running);                // KAAL: callsign, grid, position, power, bio text, beacon (kaal_tx_ui.cpp)
+void sstvEditorPanel(TxUi& s, bool running);          // SSTV picture editor under "Picture editor" (sstv_editor_ui.cpp)
 void kaitPanel(TxUi& s, bool running);                // KAIT: callsign, picture file, profile (app/kait/kait_ui.cpp)
 std::string kaitPictureFile(const std::string& path); // the file the KAIT generator reads: PNG / PPM as they are, other pictures converted to a PPM
 void txNoticePopup(TxUi& s);                           // the one-time notice before the first transmission
