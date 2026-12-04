@@ -21,6 +21,7 @@
 #include <exception>
 #include <deque>
 #include <map>
+#include <set>
 #include <mutex>
 #include <thread>
 #include "dect2/common/timecompat.h"
@@ -252,7 +253,8 @@ struct IridiumReceiver::Impl {
                 if (f.ok && f.type == IridiumType::IRA) {
                     IridiumRingAlert ra;
                     ra.time = bb.timeSec; ra.sat = f.satId; ra.beam = f.beamId; ra.hasPos = f.hasPosition;
-                    ra.lat = f.lat; ra.lon = f.lon; ra.altKm = f.altKm; ra.paged = f.paged; ra.freqHz = bb.freqHz; ra.tmsis = f.tmsis;
+                    ra.lat = f.lat; ra.lon = f.lon; ra.altKm = f.altKm; ra.paged = f.paged; ra.freqHz = bb.freqHz;
+                    notePaged(f.satId, f.beamId, bb.timeSec, f.tmsis);
                     t.ringAlerts.push_back(ra);
                     if (t.ringAlerts.size() > 100) t.ringAlerts.erase(t.ringAlerts.begin());
                     t.pagedTotal += std::max(0, f.paged);
@@ -288,6 +290,23 @@ struct IridiumReceiver::Impl {
                 }
             }
             for (const auto& m : done) {
+                if (m.burst) {
+                    IridiumBurstRec br;
+                    br.serial = ++t.burstSerial; br.time = m.timeSec; br.wall = (int64_t)wallNow(); br.ric = m.ric; br.seq = m.seq;
+                    br.length = (uint32_t)m.burstBytes.size();
+                    br.hex = iridiumHexDump(m.burstBytes, 256); br.ascii = iridiumAsciiDump(m.burstBytes, 256);
+                    // SafetyCast may travel in a Burst: try the payload (CRC cut off) as an SBD packet, else as a bare payload
+                    IridiumIdaPacket pk; pk.timeSec = m.timeSec; pk.downlink = true;
+                    pk.data.assign(m.burstBytes.begin(), m.burstBytes.end() - 2);
+                    IridiumSbd sbd = iridiumParseSbd(pk.data, true);
+                    if (!sbd.valid) { sbd = IridiumSbd(); sbd.valid = true; sbd.payload = pk.data; }
+                    const int sc = iridiumSafetyCastIngest(t.safetycast, t.safetycastSerial, pk, sbd, br.wall);
+                    br.safetycast = sc != 0;
+                    t.burstMsgs.push_back(br);
+                    if (t.burstMsgs.size() > 200) t.burstMsgs.erase(t.burstMsgs.begin());
+                    logs.push_back("Iridium Burst " + std::to_string(br.length) + " bytes" + (sc ? ", SafetyCast" : ""));
+                    continue;
+                }
                 IridiumPagerMsg pm;
                 pm.time = m.timeSec; pm.ric = m.ric; pm.seq = m.seq; pm.text = m.text.substr(0, 400); pm.complete = m.complete; pm.fmt = m.fmt;
                 t.messages.push_back(pm);
@@ -412,6 +431,24 @@ struct IridiumReceiver::Impl {
         const size_t from = dots.size() > 2000 ? dots.size() - 2000 : 0;
         for (size_t i = from; i < dots.size(); i++) t.scatter.push_back(IridiumBurstDot{(float)std::max(0.0, now - dots[i].t), dots[i].fk, dots[i].kind});
     }
+    // paged TMSIs of the last 60 s per sat/beam: kept here only to count distinct ones, never shown or exported (mu)
+    std::map<std::pair<int, int>, std::deque<std::pair<double, uint32_t>>> pageLog;
+    void notePaged(int sat, int beam, double now, const std::vector<uint32_t>& ids) {
+        auto& q = pageLog[{sat, beam}];
+        for (uint32_t id : ids) q.emplace_back(now, id);
+        tel.pagedBeams.clear();
+        for (auto it = pageLog.begin(); it != pageLog.end();) {
+            auto& d = it->second;
+            while (!d.empty() && d.front().first < now - 60.0) d.pop_front();
+            if (d.empty()) { it = pageLog.erase(it); continue; }
+            std::set<uint32_t> u;
+            for (const auto& e : d) u.insert(e.second);
+            IridiumPagedBeam pb;
+            pb.sat = it->first.first; pb.beam = it->first.second; pb.pagesPerMin = (int)d.size(); pb.distinctPerMin = (int)u.size(); pb.last = d.back().first;
+            tel.pagedBeams.push_back(pb);
+            ++it;
+        }
+    }
     uint64_t burstsFound = 0;   // (mu)
     double lastReportAt = 0;    // (mu)
 
@@ -419,15 +456,16 @@ struct IridiumReceiver::Impl {
         to.ringAlerts = std::move(from.ringAlerts); to.ibc = std::move(from.ibc); to.messages = std::move(from.messages);
         to.positions = std::move(from.positions); to.acars = std::move(from.acars);
         to.aircraft = std::move(from.aircraft); to.packets = std::move(from.packets); to.frameDump = std::move(from.frameDump);
-        to.pagedTotal = from.pagedTotal; to.sbdPackets = from.sbdPackets;
+        to.pagedTotal = from.pagedTotal; to.burstMsgs = std::move(from.burstMsgs); to.burstSerial = from.burstSerial; to.pagedBeams = std::move(from.pagedBeams); to.sbdPackets = from.sbdPackets;
         to.acarsSerial = from.acarsSerial; to.acarsDuplicates = from.acarsDuplicates; to.acarsCrcBad = from.acarsCrcBad; to.acarsParityBad = from.acarsParityBad;
         from.ringAlerts.clear(); from.ibc.clear(); from.messages.clear(); from.positions.clear(); from.acars.clear();
-        from.aircraft.clear(); from.packets.clear(); from.frameDump.clear();
+        from.aircraft.clear(); from.packets.clear(); from.frameDump.clear(); from.burstMsgs.clear(); from.pagedBeams.clear();
     }
     void shiftTimes(IridiumTelemetry& t, double dt) {
         for (auto& r : t.ringAlerts) r.time += dt;
         for (auto& b : t.ibc) b.time += dt;
         for (auto& m : t.messages) m.time += dt;
+        for (auto& m : t.burstMsgs) m.time += dt;
         for (auto& p : t.positions) p.time += dt;
         for (auto& a : t.acars) { a.time += dt; a.updated += dt; }
         for (auto& a : t.aircraft) { a.lastHeard += dt; a.posTime += dt; }

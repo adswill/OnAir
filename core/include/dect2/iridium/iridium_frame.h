@@ -69,7 +69,15 @@ struct IridiumPagerMessage {
     bool complete = false;              // all parts received and the checksum of the whole text matches
     int fmt = -1;                       // 5 alphanumeric (ASCII), 3 numeric (BCD)
     double timeSec = 0;
+    bool burst = false;                 // Iridium Burst (toolkit "GDB"): the text is base64 (with * for / and - for =) of bytes that end in a CRC-16/XMODEM
+    std::vector<uint8_t> burstBytes;    // the decoded bytes, CRC included, when burst
 };
+
+// The Iridium Burst test of the pager text: '*' -> '/', '-' -> '=', base64 decode, CRC-16/XMODEM over all decoded bytes is 0.
+// Needs at least 3 decoded bytes. Returns true and the bytes when it is one.
+bool iridiumDecodeBurstText(const std::string& text, std::vector<uint8_t>& bytes);
+// Test signal: the pager text of an Iridium Burst carrying payload (the XMODEM CRC is appended before the base64).
+std::string iridiumBuildBurstText(const std::vector<uint8_t>& payload);
 
 // Joins the parts of pager messages; returns the messages that completed (or timed out incomplete) with this frame.
 class IridiumMsgAssembler {
