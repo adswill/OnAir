@@ -606,7 +606,14 @@ private:
             if (dp) {
                 put(dp->rspDxParams.rfNotchEnable, rf, why1, sp::Update_RspDx_RfNotchControl);
                 put(dp->rspDxParams.rfDabNotchEnable, dab, why1, sp::Update_RspDx_RfDabNotchControl);
-                put(dp->rspDxParams.hdrEnable, radioFlag(s, "hdr") && f < kHdrBelowHz, why1, sp::Update_RspDx_HdrEnable);
+                const bool hdr = radioFlag(s, "hdr") && f < kHdrBelowHz;
+                put(dp->rspDxParams.hdrEnable, hdr, why1, sp::Update_RspDx_HdrEnable);
+                if (hdr) {   // its own filter follows the channel, not the API's last value (issue #790)
+                    double offHz = 0;
+                    { auto it = s.radio.find("tune_offset_hz"); if (it != s.radio.end()) offHz = atof(it->second.c_str()); }
+                    const sp::RspDx_HdrModeBwT hb = sp::hdrBandwidth(s.bandwidthMhz * 1e6 + 2 * std::fabs(offHz), s.basebandFilterHz, rate_);
+                    if (ch.rspDxTunerParams.hdrBw != hb) { ch.rspDxTunerParams.hdrBw = hb; why1 |= sp::Update_RspDx_HdrBw; }
+                }
             }
             break;
         default: break;
