@@ -295,9 +295,51 @@ BurstResult demodBurst(const std::vector<cf>& x, double start, BurstType t, int 
     // phase from the unique word
     cf acc;
     for (size_t q = 0; q < f.uwSyms.size(); q++) acc += z[(size_t)f.uwSyms[q]] * std::conj(f.uwRef0[q]);
-    const float A = std::abs(acc) / (float)std::max<size_t>(1, f.uwSyms.size());
+    float A = std::abs(acc) / (float)std::max<size_t>(1, f.uwSyms.size());
     if (A <= 0) return r;
     cf rot = std::conj(acc) / std::abs(acc);
+    {
+        // decision-directed refinement over the whole burst: the unique word segments are short (3 symbols at the ends of a 6-slot burst), so
+        // their phase slope is noisy at low SNR. Every symbol against its decision (the unique word against its reference), in windows of
+        // 24 symbols: a phase per window, a weighted straight line through them, twice.
+        for (int k = 0; k < nsym; k++) z[(size_t)k] *= rot / A;
+        rot = cf(1, 0);
+        std::vector<int> uwAtSym((size_t)nsym, -1);
+        for (size_t q = 0; q < f.uwSyms.size(); q++) uwAtSym[(size_t)f.uwSyms[q]] = (int)q;
+        for (int it = 0; it < 2; it++) {
+            std::vector<double> kc, phs, wt;
+            const int W = 24;
+            for (int k0 = 0; k0 < nsym; k0 += W) {
+                cf a2; double ks = 0, n2 = 0;
+                for (int k = k0; k < std::min(nsym, k0 + W); k++) {
+                    if (!active[(size_t)k] && uwAtSym[(size_t)k] < 0) continue;
+                    const cf v = z[(size_t)k];
+                    cf d;
+                    if (uwAtSym[(size_t)k] >= 0) d = f.uwRef0[(size_t)uwAtSym[(size_t)k]] * 2.f;   // known: counts double
+                    else if (f.bpsk) d = cf(v.real() >= 0 ? 1.f : -1.f, 0);
+                    else d = std::fabs(v.real()) >= std::fabs(v.imag()) ? cf(v.real() >= 0 ? 1.f : -1.f, 0) : cf(0, v.imag() >= 0 ? 1.f : -1.f);
+                    a2 += v * std::conj(d); ks += k * std::abs(d); n2 += std::abs(d);
+                }
+                if (n2 > 0) { kc.push_back(ks / n2); phs.push_back(std::arg(a2)); wt.push_back(std::abs(a2)); }
+            }
+            if (kc.size() < 2) break;
+            for (size_t i = 1; i < phs.size(); i++) {
+                double d = phs[i] - phs[i - 1];
+                while (d > kPi) d -= 2 * kPi;
+                while (d < -kPi) d += 2 * kPi;
+                phs[i] = phs[i - 1] + d;
+            }
+            double sw = 0, sk = 0, sp = 0;
+            for (size_t i = 0; i < kc.size(); i++) { sw += wt[i]; sk += wt[i] * kc[i]; sp += wt[i] * phs[i]; }
+            const double km = sk / sw, pm = sp / sw;
+            double num = 0, den2 = 0;
+            for (size_t i = 0; i < kc.size(); i++) { num += wt[i] * (kc[i] - km) * (phs[i] - pm); den2 += wt[i] * (kc[i] - km) * (kc[i] - km); }
+            const double dw = den2 > 0 ? num / den2 : 0;
+            for (int k = 0; k < nsym; k++) { const double p = pm + dw * (k - km); z[(size_t)k] *= cf((float)std::cos(-p), (float)std::sin(-p)); }
+            w += dw;
+        }
+        A = 1;
+    }
     // decision-directed phase tracking (first order), and the error vector
     double ph = 0, err2 = 0; int nerr = 0;
     const double g = 0.05;

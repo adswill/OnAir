@@ -12,7 +12,7 @@
 // The carriers sit on the 31.25 kHz grid around the dial frequency 1540 MHz (carrier 480), the broadcast carrier on carrier 478.
 //
 // SynthConfig: snrDb = Es/N0 per carrier (symbol energy over the noise density); cfoHz = frequency error of the whole capture (the receiver's
-// clock error); modeOpt[0] = scenario: 0 the full beam, 1 broadcast carrier only, 2 silence (noise only); modeOpt[1] = the BCCH carrier
+// clock error); sroPpm = sample clock error of the receiver; modeOpt[0] = scenario: 0 the full beam, 1 broadcast carrier only, 2 silence (noise only); modeOpt[1] = the BCCH carrier
 // offset from carrier 480 in channels (0 = -2).
 #pragma once
 #include "dect2/engine/mode_synth.h"

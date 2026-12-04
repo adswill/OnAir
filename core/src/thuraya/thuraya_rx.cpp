@@ -207,6 +207,7 @@ struct Chan {
     int role = 0;
     bool locked = false;
     double frameRef = 0;         // absolute sample index of the PC6d start of an FCCH frame (BCCH carriers) / a frame start (others)
+    double driftPerFrame = 0;    // how far the frames move per frame (samples): the radio's sample clock error, learnt by the timing loop
     int64_t nextFrame = 0;       // next frame (relative to frameRef) to work on
     int fcchMiss = 0, acqTries = 0;
     double lastGoodSec = 0;      // the last block that passed its CRC
@@ -655,6 +656,7 @@ struct ThurayaReceiver::Impl {
             if (c.role == 1) broadcastFrame(c, c.nextFrame, fStart);
             trafficFrame(c, c.nextFrame, fStart);
             c.nextFrame++;
+            if (c.role == 1) c.frameRef += std::clamp(c.driftPerFrame, -0.5, 0.5);   // 0.5 samples per frame: about 130 ppm
         }
     }
 
@@ -671,6 +673,7 @@ struct ThurayaReceiver::Impl {
                 const double err = h.start - s;
                 const double w = std::clamp((double)h.peak, 0.3, 1.0);
                 c.frameRef += 0.3 * w * std::clamp(err, -4.0, 4.0);
+                c.driftPerFrame += 0.004 * w * std::clamp(err, -4.0, 4.0);   // second order: the radio's sample clock error
                 const double hint = hintFor(c, fStart);
                 const double d = h.cfoHz - hint;
                 if (std::fabs(d) < 400) { const double g = 0.4 * w * d; c.cfoHz += g; c.cfoBefore = g; c.cfoFixAt = (double)(c.base + (int64_t)c.buf.size()); }
@@ -707,6 +710,7 @@ struct ThurayaReceiver::Impl {
             lastBcchOk = now; bestSnr = std::max(bestSnr * 0.9f, r.snrDb);
             lastSyms = r.syms;
             c.frameRef += 0.2 * r.timingSyms * kSps;
+            if (d.ok) c.driftPerFrame += 0.003 * std::clamp((double)r.timingSyms * kSps, -4.0, 4.0);
             if (c.beam >= 0) {
                 ThurayaBeam& bm = beams[(size_t)c.beam];
                 const bool had3A = bm.si.has3A;
@@ -747,6 +751,8 @@ struct ThurayaReceiver::Impl {
         c.tel.crcOk++; tel.blocksOk++;
         c.lastGoodSec = now;
         confirmBroadcast(c);
+        // a good block's timing feeds the timing loop too (six frames in eight: many more updates than the FCCH and BCCH alone)
+        { const double e = std::clamp((double)r.timingSyms * kSps, -4.0, 4.0); c.frameRef += 0.1 * e; c.driftPerFrame += 0.0015 * e; }
         handleCcch(c, d.octets.data(), f);
     }
 

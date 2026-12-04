@@ -227,7 +227,8 @@ public:
             // stages of at most 4x up to the output rate
             double r = kChanRate;
             while (r * 4 < rate) { ExactResampler s; s.configure(r, r * 4, 8); c.stages.push_back(s); r *= 4; }
-            ExactResampler s; s.configure(r, rate, 8); c.stages.push_back(s);
+            // sroPpm: the receiver's sample clock runs that much fast (its samples come closer together in time: more of them per symbol)
+            ExactResampler s; s.configure(r, rate * (1 + cfg.sroPpm * 1e-6), 8); c.stages.push_back(s);
             roles_.push_back(p.role);
             carriers_.push_back(std::move(c));
         }

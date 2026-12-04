@@ -14,8 +14,8 @@
 using namespace dect2;
 #include "../common/test_util.h"
 
-static ThurayaTelemetry run(double rate, double cfo, double snr, double secs, int scenario = 0, ThurayaReceiver* keep = nullptr) {
-    SynthConfig c; c.cfoHz = cfo; c.snrDb = snr; c.modeOpt[0] = scenario;
+static ThurayaTelemetry run(double rate, double cfo, double snr, double secs, int scenario = 0, ThurayaReceiver* keep = nullptr, double sroPpm = 0) {
+    SynthConfig c; c.cfoHz = cfo; c.snrDb = snr; c.modeOpt[0] = scenario; c.sroPpm = sroPpm;
     auto syn = makeThurayaSynth(c, rate);
     ThurayaReceiver local; ThurayaReceiver& rx = keep ? *keep : local;
     rx.configure(rate);
@@ -80,6 +80,11 @@ int main() {
         const ThurayaTelemetry t = run(1000000.0, 500, 2, 20, 0);
         CHECK(t.state == 3 && hasEvent(t, 5, "FACCH3 in the clear") && t.clearSignalling >= 8 && t.voiceBursts >= 800,
               "Es/N0 2 dB: %llu clear blocks, %llu voice bursts", (unsigned long long)t.clearSignalling, (unsigned long long)t.voiceBursts);
+    }
+    {   // the radio's sample clock 50 ppm off: the timing loop learns the drift, the traffic carriers' clear blocks still decode
+        const ThurayaTelemetry t = run(2000000.0, 1000, 6, 15, 0, nullptr, 50);
+        CHECK(t.state == 3 && siOk(t) && t.clearSignalling >= 15 && t.pages >= 35, "50 ppm sample clock: %llu clear blocks, %llu pages",
+              (unsigned long long)t.clearSignalling, (unsigned long long)t.pages);
     }
     {   // noise only: nothing
         const ThurayaTelemetry t = run(1000000.0, 0, 10, 8, 2);
