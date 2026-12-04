@@ -3,12 +3,15 @@
 
 // Battery state and the process's load per thread (power.h). The macOS window and App Nap parts are in power_cocoa.mm.
 #include "power.h"
+#include "session_gate.h"
 #include <algorithm>
 #include <chrono>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <map>
+#include <mutex>
+#include <thread>
 #if defined(__APPLE__)
 #include <CoreFoundation/CoreFoundation.h>
 #include <IOKit/ps/IOPowerSources.h>
@@ -26,6 +29,7 @@
 #define NOMINMAX
 #endif
 #include <windows.h>
+#include <wtsapi32.h>
 #else
 #include <dirent.h>
 #include <fstream>
@@ -81,18 +85,50 @@ bool windowOccluded(GLFWwindow*) { return false; }
 void setReceiving(bool) {}
 #endif
 
+#if defined(_WIN32)
+namespace {
+sessgate::Gate gGate;
+
+LRESULT CALLBACK sessionWndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
+    switch (m) {
+    case WM_WTSSESSION_CHANGE:
+        switch (w) {
+        case WTS_CONSOLE_DISCONNECT: case WTS_REMOTE_DISCONNECT: case WTS_SESSION_LOCK:
+            gGate.event(sessgate::Event::Away, nowSec()); break;
+        case WTS_CONSOLE_CONNECT: case WTS_REMOTE_CONNECT: case WTS_SESSION_UNLOCK:
+            gGate.event(sessgate::Event::Back, nowSec()); break;
+        }
+        return 0;
+    case WM_DISPLAYCHANGE: gGate.event(sessgate::Event::DisplayChange, nowSec()); return 0;
+    }
+    return DefWindowProcW(h, m, w, l);
+}
+
+// A hidden top-level window on its own thread (it must be top-level to get the display broadcasts), so that the events reach the gate
+// the moment they happen and not when the main loop next polls.
+void sessionWatchThread() {
+    WNDCLASSW wc{};
+    wc.lpfnWndProc = sessionWndProc;
+    wc.hInstance = GetModuleHandleW(nullptr);
+    wc.lpszClassName = L"OnAirSessionWatch";
+    RegisterClassW(&wc);
+    HWND h = CreateWindowExW(WS_EX_TOOLWINDOW, wc.lpszClassName, L"", WS_POPUP, 0, 0, 0, 0, nullptr, nullptr, wc.hInstance, nullptr);
+    if (!h) return;
+    WTSRegisterSessionNotification(h, NOTIFY_FOR_THIS_SESSION);
+    MSG msg;
+    while (GetMessageW(&msg, nullptr, 0, 0) > 0) { TranslateMessage(&msg); DispatchMessageW(&msg); }
+}
+}   // namespace
+#endif
+
 bool sessionAway() {
 #if defined(_WIN32)
-    // a disconnected Remote Desktop session or a locked screen has no input desktop to open; asked at most four times a second
-    static double at = -1e9;
-    static bool away = false;
-    const double t = nowSec();
-    if (t - at >= 0.25) {
-        at = t;
-        if (HDESK d = OpenInputDesktop(0, FALSE, DESKTOP_SWITCHDESKTOP)) { CloseDesktop(d); away = false; }
-        else away = true;
-    }
-    return away;
+    static std::once_flag once;
+    std::call_once(once, [] { std::thread(sessionWatchThread).detach(); });
+    // asked again every call (a few microseconds): a disconnected Remote Desktop session or a locked screen has no input desktop to open
+    if (HDESK d = OpenInputDesktop(0, FALSE, DESKTOP_SWITCHDESKTOP)) { CloseDesktop(d); gGate.probe(true, nowSec()); }
+    else gGate.probe(false, nowSec());
+    return gGate.away(nowSec());
 #else
     return false;
 #endif
