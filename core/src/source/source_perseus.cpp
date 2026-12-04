@@ -53,7 +53,7 @@ namespace {
 constexpr double kMinFreqHz = 10e3, kMaxFreqHz = 40e6;   // the DDC covers 0 to half the 80 MHz converter clock
 constexpr double kGainMaxDb = 30;                        // the attenuator: 0, -10, -20, -30 dB; the top of the gain slider is no attenuation
 const int kDefaultRates[] = {48000, 95000, 96000, 125000, 192000, 250000, 500000, 1000000, 1600000, 2000000};
-constexpr uint32_t kBufBytes = 6 * 1024 * 6;             // the library suggests 6 * 1024 (bytes); a multiple of one sample (6 bytes)
+// stream buffer sizes: perseus_logic.h (kPerseusBufTries, #746)
 
 std::string rateText(double hz) {
     char b[32];
@@ -166,7 +166,9 @@ protected:
             std::lock_guard<std::mutex> lk(api_);
             if (!dev_ || !run_) return;
             stopping_ = false;
-            if (const int r = perseus().start_async_input(dev_, kBufBytes, &PerseusSource::callback, this); r != 0) {
+            int r = -1;
+            for (const uint32_t bytes : kPerseusBufTries) if ((r = perseus().start_async_input(dev_, bytes, &PerseusSource::callback, this)) == 0) break;
+            if (r != 0) {
                 DIAG(630418, "Starting the Perseus sample stream failed with library code %d (%s), so the source stops.", r, libError().c_str());
                 return;
             }

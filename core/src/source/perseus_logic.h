@@ -12,6 +12,12 @@
 namespace dect2 {
 namespace native {
 
+// Stream buffer sizes to try, largest first. Each is a whole number of the Perseus's 1020-byte USB packets (170 samples of 6 bytes). libperseus 0.8.2 on
+// Linux refuses more than 16320 bytes (libusb's bulk limit, 16 packets) with code -22: the old 36864 failed at every start, the source reopened the radio
+// every half second, and each reopen re-initialised it, so the attenuator relays clicked on and off without end (#746, debug dump of 2026-11-30).
+constexpr uint32_t kPerseusMaxBulkBytes = 16320;
+constexpr uint32_t kPerseusBufTries[] = {16320, 8160, 4080};
+
 // The Perseus delivers 24-bit signed samples, little-endian: 3 bytes I then 3 bytes Q for each complex sample. Output: float I/Q pairs
 // scaled so that full scale of the 24-bit value is 1.0. Returns the number of complex samples written (a partial sample at the end is dropped).
 inline size_t perseusConvert(const uint8_t* in, size_t bytes, float* out) {

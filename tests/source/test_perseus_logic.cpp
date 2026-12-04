@@ -19,6 +19,8 @@ struct FakeCtl {
     int set_ddc_center_freq(int*, double, int) { tune++; return 0; }
 };
 int main() {
+    // #746: every stream buffer size fits libperseus's bulk limit and is whole USB packets and whole samples (36864 failed at every start on Linux)
+    for (const uint32_t b : kPerseusBufTries) CHECK(b <= kPerseusMaxBulkBytes && b % 1020 == 0 && b % 6 == 0, "buffer size %u", (unsigned)b);
     // I = 0x000001 (+1), Q = 0xFFFFFF (-1); I = 0x7FFFFF (max), Q = 0x800000 (min); I = 0x400000 (+0.5), Q = 0xC00000 (-0.5); a half sample left over
     const uint8_t in[] = {0x01, 0x00, 0x00, 0xFF, 0xFF, 0xFF,
                           0xFF, 0xFF, 0x7F, 0x00, 0x00, 0x80,
