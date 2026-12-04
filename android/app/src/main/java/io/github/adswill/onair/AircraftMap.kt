@@ -155,6 +155,12 @@ private object TileStore {
     }
 }
 
+/** Map zoom limits. The walk-around DF map starts at zoom 17: capping the zoom at 12 (the old limit) snapped it back to 12 on the first touch, where a whole walk is a few pixels under the home dot (#777). */
+internal const val MAP_MIN_ZOOM = 3f
+internal const val MAP_MAX_ZOOM = 19f
+internal fun clampMapZoom(z: Float) = z.coerceIn(MAP_MIN_ZOOM, MAP_MAX_ZOOM)
+internal fun mapTileZoom(z: Float) = floor(clampMapZoom(z)).toInt()
+
 private fun mercX(lon: Double) = (lon + 180.0) / 360.0
 private fun mercY(lat: Double): Double {
     val s = sin(Math.toRadians(lat.coerceIn(-85.0, 85.0)))
@@ -266,7 +272,7 @@ private fun SlippyMap(list: List<Ac>, trails: Map<String, List<Pair<Double, Doub
         val span = (pts.maxOfOrNull { max(abs(it.first - c.first), abs(it.second - c.second)) } ?: 0.0) * 2.4
         z = if (pts.isEmpty()) (if (home != null) (startZoom ?: 8f) else 3f)
             else if (span <= 1e-7) 8f
-            else log2(min(size.width, size.height) / (256.0 * dens) / span).toFloat().coerceIn(3f, 12f)
+            else log2(min(size.width, size.height) / (256.0 * dens) / span).toFloat().let(::clampMapZoom)
     }
     fun toScreen(lat: Double, lon: Double): Offset {
         val w = worldPx()
@@ -284,7 +290,7 @@ private fun SlippyMap(list: List<Ac>, trails: Map<String, List<Pair<Double, Doub
                 detectTransformGestures { cen, d, zf, _ ->
                     touched = true
                     val oldW = worldPx()
-                    val nz = (z + log2(zf.toDouble()).toFloat()).coerceIn(3f, 12f)
+                    val nz = clampMapZoom(z + log2(zf.toDouble()).toFloat())
                     val nw = worldPx(nz)
                     val dx = cen.x - size.width / 2.0; val dy = cen.y - size.height / 2.0
                     val fx = cx + dx / oldW; val fy = cy + dy / oldW
@@ -302,7 +308,7 @@ private fun SlippyMap(list: List<Ac>, trails: Map<String, List<Pair<Double, Doub
             }) {
             size = IntSize(this.size.width.toInt(), this.size.height.toInt())
             @Suppress("UNUSED_VARIABLE") val t = TileStore.tick // redraw when a tile arrives
-            val tz = floor(z).toInt().coerceIn(3, 12)
+            val tz = mapTileZoom(z)
             val ts = (256.0 * dens * 2.0.pow((z - tz).toDouble()))
             val w = worldPx()
             val n = 1 shl tz
