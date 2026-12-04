@@ -18,7 +18,8 @@
 // every 10 s, as an inclined satellite's would (much faster, for tests); modeOpt[3] = the access classes of segment 1A (a set bit bars a
 // class; 0, every class allowed, by default); modeOpt[4] = 1: a 3GPP NB-IoT / NB-NTN downlink (180 kHz: NPSS, NSSS, NPBCH, SIB1) 625 kHz
 // above the dial frequency (needs 2 Msps or more), physical cell ID kThurayaGenNbCellId; 2: a second one beside it, 200 kHz higher, cell
-// ID kThurayaGenNbCellId + 1.
+// ID kThurayaGenNbCellId + 1; modeOpt[5] = 1: a 5G NR cell (15 kHz subcarriers, 3.84 MHz) with its SS_REF at kThurayaGenNrSsRefHz, PCI
+// kThurayaGenNrPci (needs 10 Msps).
 #pragma once
 #include "dect2/engine/mode_synth.h"
 #include <memory>
@@ -28,7 +29,9 @@ namespace dect2 {
 constexpr int kThurayaGenNbCellId = 301;
 constexpr int kThurayaGenNbValueTag = 7;
 constexpr const char* kThurayaGenNbPlmn = "001-01";   // its SIB1-NB network: the 3GPP test network, band 255, tracking area 4321
-constexpr int kThurayaGenNbTac = 4321;   // its MIB-NB system information value tag (standalone, access barring off)   // the NB-IoT test carrier's physical cell ID (q = 2: a cover sequence other than all ones)
+constexpr int kThurayaGenNbTac = 4321;
+constexpr double kThurayaGenNrSsRefHz = 1542.25e6;   // on the global sync raster (1285 x 1.2 MHz + 250 kHz)
+constexpr int kThurayaGenNrPci = 517;   // its MIB-NB system information value tag (standalone, access barring off)   // the NB-IoT test carrier's physical cell ID (q = 2: a cover sequence other than all ones)
 
 constexpr double kThurayaGenDialHz = 1540.0e6;   // carrier 480
 constexpr int kThurayaGenBcchArfcn = 478;

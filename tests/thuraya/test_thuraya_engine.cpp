@@ -138,6 +138,21 @@ int main() {
         CHECK(both == 1, "two NB-NTN carriers side by side, both read (%s)", t.otherSignals.empty() ? "" : t.otherSignals[0].fit.c_str());
         CHECK(t.state == 3, "beam decoded beside two NB-NTN carriers (state %d)", t.state);
     }
+    {   // a 5G NR cell beside the beam (as NR-NTN on Thuraya-4 would be): the wide signal is searched for SS blocks on the sync raster
+        SynthConfig c; c.snrDb = 12; c.modeOpt[0] = 1; c.modeOpt[5] = 1;
+        const double rate = 10e6;
+        auto syn = makeThurayaSynth(c, rate);
+        ThurayaReceiver rx; rx.configure(rate); rx.setDialFreqHz(kThurayaGenDialHz);
+        std::vector<cf32> b(65536);
+        for (size_t n = 0; n < (size_t)(6 * rate); n += b.size()) { syn->generate(b.data(), b.size()); rx.feed(b.data(), b.size()); }
+        ThurayaTelemetry t; rx.telemetry(t, 0);
+        int nrOk = 0;
+        char want[80];
+        snprintf(want, sizeof want, "PCI %d, SS block at %.3f MHz, 15 kHz subcarriers; MIB", kThurayaGenNrPci, kThurayaGenNrSsRefHz / 1e6);
+        for (const auto& o : t.otherSignals) if (o.confirmed.find(want) != std::string::npos) nrOk++;
+        CHECK(nrOk == 1, "5G NR cell found in a wide signal (%s)", t.otherSignals.empty() ? "" : t.otherSignals[0].fit.c_str());
+        CHECK(t.state == 3, "beam decoded beside a 5G NR cell (state %d)", t.state);
+    }
     {   // ordinary phones barred, three special classes open: one event says which
         SynthConfig c; c.snrDb = 12; c.modeOpt[0] = 1; c.modeOpt[3] = 0xA7FF;   // classes 0 - 9, emergency calls, 13 and 15 barred
         auto syn = makeThurayaSynth(c, 1e6);

@@ -6,6 +6,7 @@
 #include "dect2/thuraya/gmr1_l1.h"
 #include "dect2/thuraya/gmr1_phy.h"
 #include "dect2/thuraya/nb_ntn.h"
+#include "dect2/nr/nr_phy.h"
 #include "dect2/dsp/exact_resampler.h"
 #include "dect2/dsp/gen_util.h"
 #include <algorithm>
@@ -311,7 +312,8 @@ public:
         scenario_ = std::clamp(cfg.modeOpt[0], 0, 3);
         inclined_ = cfg.modeOpt[2] != 0;
         access_ = (unsigned)cfg.modeOpt[3] & 0xFFFF;
-        nbIot_ = std::clamp(cfg.modeOpt[4], 0, 2);   // NB-IoT cells: 0, 1 or 2 (side by side, 200 kHz apart)
+        nbIot_ = std::clamp(cfg.modeOpt[4], 0, 2);
+        nr_ = cfg.modeOpt[5] != 0;   // NB-IoT cells: 0, 1 or 2 (side by side, 200 kHz apart)
         const int bOff = cfg.modeOpt[1] ? cfg.modeOpt[1] : -2;
         const int base = 480;
         struct Plan { int off; int role; };
@@ -358,6 +360,7 @@ public:
             }
         }
         if (nbIot_) addNbIot(out, n);
+        if (nr_) addNr(out, n);
         if (sigma_ > 0.f) {
             // the shared noise table, turned by a new random frequency every 4096 samples: read from a table alone, the averaged spectrum keeps
             // the table's own ripple (a few per cent per bin), which real noise does not have
@@ -377,6 +380,32 @@ public:
         }
     }
 private:
+    // a 5G NR cell (as an NR-NTN carrier would be): 15 kHz subcarriers, 4 SSBs every 20 ms, the rest of its 256 subcarriers loaded,
+    // made at 3.84 Msps one frame at a time, moved to SS_REF kThurayaGenNrSsRefHz, about 8 dB over the noise per Hz
+    void addNr(cf32* out, size_t n) {
+        if (!nrRs_) {
+            nrRs_ = std::make_unique<ExactResampler>();
+            nrRs_->configure(256 * 15e3, rate_, 8);
+        }
+        while (nrBuf_.size() - nrPos_ < n) {
+            nr::GenCell g;
+            g.pci = kThurayaGenNrPci; g.scsKhz = 15; g.lmax = 4; g.ssbMask = 0xF; g.load = true; g.seed = (uint32_t)(nrFrame_ + 1);
+            g.mib.sfn = (int)(nrFrame_ % 1024); g.mib.lmax = 4; g.mib.kSsb = 0; g.mib.coreset0 = 1; g.mib.ss0 = 0; g.mib.barred = false;
+            const std::vector<cf32> f = nr::generate(g, 2);
+            nrFrame_++;
+            std::vector<cf32> o;
+            nrRs_->process(f.data(), f.size(), o);
+            nrBuf_.insert(nrBuf_.end(), o.begin(), o.end());
+        }
+        const double w = 2 * kPi * (kThurayaGenNrSsRefHz - kThurayaGenDialHz + cfg_.cfoHz) / rate_;
+        const cf32 step((float)std::cos(w), (float)std::sin(w));
+        const float g = sigma_ * 2.5f / 0.2f * (float)std::sqrt(3.84e6 / rate_);
+        for (size_t i = 0; i < n; i++) { out[i] += nrBuf_[nrPos_ + i] * nrRot_ * g; nrRot_ *= step; }
+        nrRot_ /= std::abs(nrRot_);
+        nrPos_ += n;
+        if (nrPos_ > 1 << 20) { nrBuf_.erase(nrBuf_.begin(), nrBuf_.begin() + (long)nrPos_); nrPos_ = 0; }
+    }
+
     // 3GPP NB-IoT downlinks: cell kThurayaGenNbCellId 625 kHz above the dial frequency, with modeOpt[4] = 2 a second (cell ID + 1) 200 kHz
     // above it (36.211 clause 10.2.7: 12 subcarriers at (k + 1/2) x 15 kHz, 1.92 Msps symbol timing; NPBCH, SIB1, NPSS, NSSS, random
     // QPSK elsewhere), each about 3 times one GMR-1 carrier's power
@@ -611,6 +640,12 @@ private:
     int nbIot_ = 0;
     int64_t nbK_ = 0;
     std::vector<NbCell> nbCells_;
+    bool nr_ = false;
+    std::unique_ptr<ExactResampler> nrRs_;
+    std::vector<cf32> nrBuf_;
+    size_t nrPos_ = 0;
+    int64_t nrFrame_ = 0;
+    cf32 nrRot_{1.f, 0.f};
     std::vector<Carrier> carriers_;
     std::vector<int> roles_;
     float amp_ = 0.12f, sigma_ = 0.f;

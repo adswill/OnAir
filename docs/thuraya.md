@@ -69,6 +69,10 @@ every carrier of the spot beam you are in, and the receiver works on all of them
     Several NB-NTN carriers side by side merge into one wider signal (N x 180 kHz, or 180 kHz plus (N - 1) x 200 kHz): it is labelled
     so, and each carrier is probed and read in turn; the results are listed by frequency. The reader was checked against the NB-IoT
     mode's own test cell (written separately): every deployment mode, SIB1 repetition count and one or two antenna ports.
+  - 5G NR (NR-NTN, band n255 lies in this L-band): a signal 3 MHz or wider that fits nothing else is captured once for 0.1 s and
+    searched for SS blocks at every point of the global sync raster inside it (N x 1.2 MHz + 50 / 150 / 250 kHz, 38.104 5.4.3.1),
+    15 and 30 kHz subcarriers, with the NR mode's own search: PCI, where the SS block is, and its MIB (frame number, barred, whether
+    a SIB1 is announced). Needs a sample rate that holds the signal (10 Msps for a 5 MHz carrier).
   - GMR-1 3G broadcast carriers: a carrier on the grid with nothing decoded is searched for the GMR-1 3G frequency correction burst
     (FCCH3: the same chirp, twelve timeslots long; TS 101 376-5-4 V3.2.1 clause 8.2.1) every 10 s. One that has it is listed under "not
     known to the decoder" (found down to about 0.5 dB over the floor).

@@ -6,6 +6,7 @@
 #include "dect2/thuraya/gmr1_l1.h"
 #include "dect2/thuraya/gmr1_phy.h"
 #include "dect2/thuraya/nb_ntn.h"
+#include "dect2/nr/nr_phy.h"
 #include "dect2/dsp/exact_resampler.h"
 #include "dect2/dsp/fftutil.h"
 #include "dect2/results/results_io.h"
@@ -491,13 +492,13 @@ struct ThurayaReceiver::Impl {
         gridKnown = false; gridShift = 0; gridCand = 1e9; addDb = 0.6f;
         noLockUntil.clear();
         pendingAssign.clear(); shiftVotes.clear(); chanShift = 0; invert = false; invertFlips = 0; mirrorProven = false;
-        otherSeen.clear(); wideRanges.clear(); std::fill(std::begin(gpsWarned), std::end(gpsWarned), false); segSeen.clear(); accessNoted.clear(); nb.active = false; nb.buf.clear(); nbTried.clear(); nbQueue.clear();
+        otherSeen.clear(); wideRanges.clear(); std::fill(std::begin(gpsWarned), std::end(gpsWarned), false); segSeen.clear(); accessNoted.clear(); nb.active = false; nb.buf.clear(); nbTried.clear(); nbQueue.clear(); nrp.active = false; nrp.buf.clear(); nrTried.clear();
     }
 
     void clearResults() {
         beams.clear(); events.clear(); cbchTexts.clear();
         ThurayaTelemetry z; tel = z;
-        otherSeen.clear(); std::fill(std::begin(gpsWarned), std::end(gpsWarned), false); segSeen.clear(); accessNoted.clear(); nb.active = false; nb.buf.clear(); nbTried.clear(); nbQueue.clear();
+        otherSeen.clear(); std::fill(std::begin(gpsWarned), std::end(gpsWarned), false); segSeen.clear(); accessNoted.clear(); nb.active = false; nb.buf.clear(); nbTried.clear(); nbQueue.clear(); nrp.active = false; nrp.buf.clear(); nrTried.clear();
         for (auto& c : chans) {
             ThurayaCarrier z2; z2.role = c->tel.role; c->tel = z2;
             c->beam = -1;
@@ -544,6 +545,46 @@ struct ThurayaReceiver::Impl {
     std::vector<ThurayaOtherSignal> otherSeen;          // every candidate, shown once seen in three scans
     // the NB-NTN sync search on one candidate: its signal moved to 0 Hz (less the receiver's measured error) and resampled to 1.92 Msps
     struct NbProbe { bool active = false; double offHz = 0, ph = 0; ExactResampler rs; std::vector<cf> buf; } nb;
+    // the 5G NR search on a wide signal: 0.1 s of the raw input, then every point of the global sync raster (N x 1.2 MHz + 50, 150 or
+    // 250 kHz, 38.104 5.4.3.1; NR-NTN band n255 lies on it) whose SS block fits inside the signal, 15 and 30 kHz subcarriers
+    struct NrProbe { bool active = false; double lo = 0, hi = 0; std::vector<cf32> buf; } nrp;
+    std::vector<double> nrTried;
+    void nrFeed(const cf32* x, size_t n) {
+        for (size_t i = 0; i < n && nrp.buf.size() < (size_t)(0.1 * fs); i++) nrp.buf.push_back(invert ? std::conj(x[i]) : x[i]);
+        if (nrp.buf.size() < (size_t)(0.1 * fs)) return;
+        nrp.active = false;
+        const double absLo = dialHz + nrp.lo - sigOff, absHi = dialHz + nrp.hi - sigOff;
+        std::string found;
+        std::set<int> pcis;
+        for (int scs : {15, 30}) {
+            const double half = 120 * scs * 1e3;
+            for (long N = (long)std::floor(absLo / 1.2e6); N <= (long)std::ceil(absHi / 1.2e6); N++)
+                for (int M : {1, 3, 5}) {
+                    const double f = (double)N * 1.2e6 + M * 50e3;
+                    if (f - half < absLo - 150e3 || f + half > absHi + 150e3) continue;
+                    nr::SearchOpts o;
+                    o.scsKhz = scs; o.maxCfoHz = 20e3;
+                    for (const auto& cr : nr::searchDecode(nrp.buf.data(), nrp.buf.size(), fs, f - dialHz + sigOff, o)) {
+                        if (cr.pci < 0 || !pcis.insert(cr.pci).second) continue;
+                        char t[320];
+                        if (cr.hasMib)
+                            snprintf(t, sizeof t, "a 5G NR cell (as NR-NTN would be): PCI %d, SS block at %.3f MHz, %d kHz subcarriers; MIB: frame %d, cell %s, "
+                                     "%s", cr.pci, (f + cr.cfoHz) / 1e6, scs, cr.mib.sfn, cr.mib.barred ? "BARRED" : "open",
+                                     cr.mib.kSsb >= 24 ? "no SIB1 here (a cell for data only, or one that points elsewhere)" : "SIB1 announced");
+                        else snprintf(t, sizeof t, "a 5G NR cell (as NR-NTN would be): PCI %d, SS block at %.3f MHz, %d kHz subcarriers", cr.pci,
+                                      (f + cr.cfoHz) / 1e6, scs);
+                        found += (found.empty() ? "" : " | ") + std::string(t);
+                    }
+                }
+        }
+        nrp.buf.clear(); nrp.buf.shrink_to_fit();
+        if (found.empty()) return;
+        for (auto& e : otherSeen)
+            if (std::fabs(e.offsetHz - 0.5 * (nrp.lo + nrp.hi)) < 100e3 && e.widthKhz > 1000) {
+                e.confirmed = found; e.fit = found;
+                addEvent(0, 0, found.substr(0, 600));
+            }
+    }
     std::vector<double> nbTried, nbQueue;
     // n carriers of 180 kHz side by side, 180 kHz (in-band grid) or 200 kHz (standalone channels) apart: their width at half power
     static bool nbSideBySide(double w, int& n, int& spacing) {
@@ -700,6 +741,7 @@ struct ThurayaReceiver::Impl {
                 else if (int nc = 0, sp = 0; nbSideBySide(w, nc, sp))
                     snprintf(t, sizeof t, "the width of %d NB-IoT / NB-NTN carriers side by side (%d kHz apart)", nc, sp / 1000);
                 else if (m3g) snprintf(t, sizeof t, "the width of a GMR-1 3G packet carrier (%d channels), but %.1f kHz off its grid", m3g, gridOff / 1000);
+                else if (w >= 3.0e6) snprintf(t, sizeof t, "unknown, the size of an LTE or 5G NR carrier (searched for 5G sync blocks)");
                 else snprintf(t, sizeof t, "unknown");
             }
             o.fit = t;
@@ -729,6 +771,15 @@ struct ThurayaReceiver::Impl {
                     bool tried = false;
                     for (double f : nbTried) if (std::fabs(f - c) < 20e3) tried = true;
                     if (!tried) { nbTried.push_back(c); nbQueue.push_back(c); }
+                }
+            }
+            // a signal the size of an LTE or 5G NR carrier: look for 5G SS blocks once
+            if (m->scans >= 3 && m->widthKhz >= 3000 && m->confirmed.empty() && dialHz > 0 && !nrp.active) {
+                bool tried = false;
+                for (double f : nrTried) if (std::fabs(f - m->offsetHz) < 1e6) tried = true;
+                if (!tried) {
+                    nrTried.push_back(m->offsetHz);
+                    nrp.active = true; nrp.lo = m->offsetHz - m->widthKhz * 500; nrp.hi = m->offsetHz + m->widthKhz * 500; nrp.buf.clear();
                 }
             }
             if (!nb.active && !nbQueue.empty()) {
@@ -885,6 +936,7 @@ struct ThurayaReceiver::Impl {
     void feed(const cf32* x, size_t n) {
         if (!isReady) return;
         if (nb.active) nbFeed(x, n);
+        if (nrp.active) nrFeed(x, n);
         while (n > 0) {
             const size_t need = (size_t)NF - inFill;
             const size_t take = std::min(need, n);
