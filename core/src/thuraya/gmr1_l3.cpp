@@ -145,6 +145,7 @@ bool parseBcch(const uint8_t* b, SystemInfo& si) {
     const int rand = (int)r.u(2);
     r.u(1);
     si.blocks++;
+    si.block2A = false;
     if (type1) {
         static const int rp[4] = {7, 15, 23, 31};
         si.randomisationFrames = rp[rand];
@@ -222,7 +223,7 @@ bool parseBcch(const uint8_t* b, SystemInfo& si) {
             si.imsiAttach = r.u(1); si.ecsc = r.u(1); si.siUpdate = r.u(1);
             const int n = bis ? 1 : 3;
             for (int i = 0; i < n; i++) readNeighbour(r, si.neighbours[(size_t)i]);
-            si.has2A = true; si.hasNeighbours = true; si.segmentsSeen |= 1u << S2A;
+            si.has2A = true; si.block2A = true; si.hasNeighbours = true; si.segmentsSeen |= 1u << S2A;
         } else if (st == 1) {
             const int first = bis ? 1 : 3, n = bis ? 5 : 3;
             for (int i = 0; i < n; i++) readNeighbour(r, si.neighbours[(size_t)(first + i)]);

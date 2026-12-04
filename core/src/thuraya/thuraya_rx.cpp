@@ -227,6 +227,7 @@ struct Chan {
     double cfoFixAt = 0;         // samples before this index were mixed with the old offset
     double cfoBefore = 0;
     int64_t fnBase = -1;         // FN of frame 0 (relative to frameRef), from segment 2A
+    bool fnDirect = false;       // fnBase came from a 2A block decoded on its own (a combined one may hold an older repeat's number)
     float powerDb = -200, snrDb = 0;
     double lastActiveSec = 0;
     double addedSec = 0;
@@ -619,6 +620,7 @@ struct ThurayaReceiver::Impl {
         c.fcchMiss = 0;
         c.lastGoodSec = now;
         c.bcchHist.clear(); c.gbchHist[0].clear(); c.gbchHist[1].clear(); c.gbchPar = -1;
+        c.fnBase = -1; c.fnDirect = false;   // frames now count from the new reference
     }
 
     // a provisional lock is real: the beam, its events, and the carriers waiting for frame timing
@@ -716,7 +718,8 @@ struct ThurayaReceiver::Impl {
             Decoded d;
             { ListDecoding ld(r.uwCorr >= 0.5f ? kListSize : 1); d = decodeBcch(r.soft); }   // a BCCH block is always sent: list decoding once a burst shows
             c.tel.burstSnrDb = r.snrDb;
-            if (!d.ok) d = combineBcch(c, r.soft);
+            bool combined = false;
+            if (!d.ok) { d = combineBcch(c, r.soft); combined = d.ok; }
             c.bcchHist.push_front(r.soft);
             if (c.bcchHist.size() > 32) c.bcchHist.pop_back();
             if (!d.ok) { c.tel.crcBad++; tel.blocksBad++; return; }
@@ -734,8 +737,8 @@ struct ThurayaReceiver::Impl {
                 const bool had2A = bm.si.has2A;
                 parseBcch(d.octets.data(), bm.si);
                 bm.lastSec = now;
-                const int fn = frameNumber(bm.si);
-                if (bm.si.has2A && fn >= 0) { bm.fn = fn; c.fnBase = ((int64_t)fn - f % 313344 + 313344 * 4) % 313344; }
+                // a combined 2A block may hold an older repeat's frame number: it is used only until a 2A block decodes on its own
+                if (bm.si.block2A && (!combined || !c.fnDirect)) { c.fnDirect |= !combined; const int fn = frameNumber(bm.si); bm.fn = fn; c.fnBase = ((int64_t)fn - f % 313344 + 313344 * 4) % 313344; }
                 char b[200];
                 if (!had3A && bm.si.has3A) {
                     snprintf(b, sizeof b, "system information: network %03d-%02d, location area %d, satellite %d at %.1f E, beam centre %.1f %s %.1f %s",
@@ -744,7 +747,8 @@ struct ThurayaReceiver::Impl {
                     addEvent(c.arfcn, 0, b);
                 }
                 if (!had2A && bm.si.has2A) {
-                    snprintf(b, sizeof b, "frame number %d, BCCH in timeslot %d, paging config %d", fn, bm.si.bcchStn, bm.si.pchConfig);
+                    if (bm.fn >= 0) snprintf(b, sizeof b, "frame number %d, BCCH in timeslot %d, paging config %d", bm.fn, bm.si.bcchStn, bm.si.pchConfig);
+                    else snprintf(b, sizeof b, "BCCH in timeslot %d, paging config %d", bm.si.bcchStn, bm.si.pchConfig);
                     addEvent(c.arfcn, 0, b);
                 }
                 if (had3A && (v2 != bm.si.class2Version || v3 != bm.si.class3Version)) addEvent(c.arfcn, 0, "system information changed");

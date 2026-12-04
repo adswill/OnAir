@@ -37,6 +37,7 @@ struct SystemInfo {
     int randomisationFrames = 0;
     // segment 2A / 2Abis (class 2)
     bool has2A = false;
+    bool block2A = false;      // the last block parsed carried segment 2A (its frame number belongs to that block's frame)
     int class4Version = 0, sirfnDelay = 0, bcchStn = 0, superframe = 0, multiframe = 0, mffnHigh = 0;
     double rxlevSelectMinDb = 0, sbSelectionPowerDb = 0;
     int pchConfig = 0, bachConfig = 0, rachTsOffset = 0, nPageOccurrences = 0;
