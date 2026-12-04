@@ -146,6 +146,7 @@ bool parseBcch(const uint8_t* b, SystemInfo& si) {
     r.u(1);
     si.blocks++;
     si.block2A = false;
+    si.unknownSegment.clear();
     if (type1) {
         static const int rp[4] = {7, 15, 23, 31};
         si.randomisationFrames = rp[rand];
@@ -210,7 +211,7 @@ bool parseBcch(const uint8_t* b, SystemInfo& si) {
             si.segmentsSeen |= 1u << S3J;
             break;
         }
-        default: return true;
+        default: si.unknownSegment = "class 3 segment type " + std::to_string(st); return true;
         }
     } else if (r.u(1) == 0) {   // "10": class 2
         const unsigned st = r.u(4);
@@ -228,7 +229,7 @@ bool parseBcch(const uint8_t* b, SystemInfo& si) {
             const int first = bis ? 1 : 3, n = bis ? 5 : 3;
             for (int i = 0; i < n; i++) readNeighbour(r, si.neighbours[(size_t)(first + i)]);
             si.hasNeighbours = true; si.segmentsSeen |= 1u << S2B;
-        }
+        } else si.unknownSegment = "class 2 segment type " + std::to_string(st);
     } else if (r.u(1) == 0) {   // "110": class 4
         const unsigned st = r.u(4);
         switch (st) {
@@ -247,9 +248,9 @@ bool parseBcch(const uint8_t* b, SystemInfo& si) {
         case 3: si.bcchFullBits[1] = r.bits(60); si.segmentsSeen |= 1u << S4D; break;
         case 4: si.bcchFullBits[2] = r.bits(60); si.segmentsSeen |= 1u << S4E; break;
         case 5: si.bcchFullBits[3] = r.bits(60); si.segmentsSeen |= 1u << S4F; break;
-        default: break;
+        default: si.unknownSegment = "class 4 segment type " + std::to_string(st); break;
         }
-    }
+    } else si.unknownSegment = "segment class \"111\" (not decoded)";
     (void)segStart; (void)segBits;
     finishLists(si);
     return true;
@@ -324,6 +325,20 @@ static const char* estCauseGroup(int g) {
     }
 }
 
+const char* rejectCauseName(int c) {
+    switch (c) {
+    case 0x00: return "lack of resources";
+    case 0x11: return "invalid position for the selected location area";
+    case 0x12: return "invalid position for the selected spot beam";
+    case 0x13: return "invalid position";
+    case 0x15: return "position too old";
+    case 0x16: return "invalid position for the service provider";
+    case 0x17: return "redirect to a new satellite";
+    case 0x3F: return "reported position acceptable";
+    default: return "reserved cause";
+    }
+}
+
 CcchMessage parseCcch(const uint8_t* o) {
     CcchMessage m;
     // L2 pseudo length (bits 8..3, bits 2..1 = 01), then skip indicator / protocol discriminator 0110 (RR), then the message type
@@ -392,8 +407,54 @@ CcchMessage parseCcch(const uint8_t* o) {
         break;
     }
     case 0x3A: case 0x3B: {
-        snprintf(b, sizeof b, "access refused, reject cause %d, wait %d s", o[6], o[7]);
-        m.text = b;
+        // 10.1.20.1 / 10.1.20.2: request reference (2), GPS discriminator (2, a hash of the terminal's reported position: never shown),
+        // reject cause (11.5.2.56: cause in bits 8-3, "BCCH carrier present" in bit 1), then for type 1 the wait indication (only with
+        // "lack of resources"), the other three terminals' references and waits, the idle mode position update information, and when
+        // redirected a BCCH carrier and an MSC id. Type 2 has a country / region name instead (from the reported position: counted only).
+        const int c = o[7] >> 2;
+        const bool bcch = o[7] & 1;
+        m.rejectCause = c;
+        std::string s = std::string("access refused: ") + rejectCauseName(c);
+        int p = 8;
+        if (m.type == 0x3A) {
+            if (c == 0) { snprintf(b, sizeof b, ", wait %d s", o[8]); s += b; p = 9; }
+            // the other terminals' parts are mandatory in the table; the L2 pseudo length says whether they are there
+            const int fixed = 2 + 2 + 2 + 1 + (c == 0) + 2 + (bcch ? 2 : 0) + (c == 0x17 ? 1 : 0);
+            if (l2len >= fixed + 9) p += 9;
+            if (p + 2 <= 24) {
+                const int dist = o[p] >> 1, tmr = o[p + 1];
+                if (!(o[p] & 1) && (dist || tmr)) { snprintf(b, sizeof b, "; position updates every %d min or %d km", tmr, dist); s += b; m.posTimerMin = tmr; m.posDistKm = dist; }
+                p += 2;
+            }
+            if (bcch && p + 2 <= 24) {
+                const int arfcn = (o[p] << 3) | (o[p + 1] >> 5);
+                const bool other = (o[p + 1] >> 4) & 1, resel = (o[p + 1] >> 3) & 1;
+                snprintf(b, sizeof b, "; go to broadcast carrier %d (%.5f MHz) on %s%s", arfcn, (1525.0e6 + 31250.0 * arfcn) / 1e6,
+                         other ? "another satellite" : "this satellite", resel ? ", reselect spot beam" : "");
+                s += b; m.redirectArfcn = arfcn; m.redirectOtherSat = other;
+                p += 2;
+            }
+            if (c == 0x17 && p < 24) { snprintf(b, sizeof b, ", switching centre (MSC) %d", o[p] >> 2); s += b; m.redirectMsc = o[p] >> 2; }
+        } else {
+            if (p + 2 <= 24) {
+                const int dist = o[p] >> 1, tmr = o[p + 1];
+                if (!(o[p] & 1) && (dist || tmr)) { snprintf(b, sizeof b, "; position updates every %d min or %d km", tmr, dist); s += b; m.posTimerMin = tmr; m.posDistKm = dist; }
+            }
+            if (((o[10] >> 4) & 0xF) == 2) { s += "; a country / region name was sent (not shown)"; m.regionText = true; }
+        }
+        m.text = s;
+        break;
+    }
+    case 0x39: {
+        // 10.1.20.4: the network can serve the terminal at the position it reported (request reference, GPS discriminator, then the
+        // country / region name from that position: counted only, never shown)
+        m.rejectCause = 0x3F;
+        m.text = "position accepted: the terminal may use the network where it is";
+        if (((o[7] >> 4) & 0xF) == 2) { m.text += " (a country / region name was sent, not shown)"; m.regionText = true; }
+        if (l2len > 2 + 2 + 2 + 11 && o[18] == 0x78) {
+            const int dist = o[19] >> 1, tmr = o[20];
+            if (!(o[19] & 1) && (dist || tmr)) { snprintf(b, sizeof b, "; position updates every %d min or %d km", tmr, dist); m.text += b; m.posTimerMin = tmr; m.posDistKm = dist; }
+        }
         break;
     }
     default: m.text = ""; break;
@@ -686,4 +747,19 @@ std::string gpsWeekTime(double tow) {
     return b;
 }
 
+} // namespace dect2::gmr1
+
+namespace dect2::gmr1 {
+// the GBCH orbit polynomial's position (at its curve fit time) against the almanac's position of the same satellite at the same time,
+// both earth-fixed: km apart. A fresh almanac is good to a few km; a large difference means stale, wrong or altered GPS assistance.
+bool gpsCrossCheck(const GpsSat& s, const AlmanacSat& a, double fitTowSec, double& diffKm) {
+    if (!s.posKnown || !a.valid || s.prn != a.prn) return false;
+    double lat, lon, alt;
+    if (!almanacPosition(a, fitTowSec, lat, lon, alt)) return false;
+    const double d2r = 3.14159265358979 / 180, ra = 6371.0 + alt;
+    const double xa = ra * std::cos(lat * d2r) * std::cos(lon * d2r), ya = ra * std::cos(lat * d2r) * std::sin(lon * d2r), za = ra * std::sin(lat * d2r);
+    const double dx = s.x0 / 1000 - xa, dy = s.y0 / 1000 - ya, dz = s.z0 / 1000 - za;
+    diffKm = std::sqrt(dx * dx + dy * dy + dz * dz);
+    return true;
+}
 } // namespace dect2::gmr1

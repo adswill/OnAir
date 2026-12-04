@@ -208,10 +208,33 @@ void ccchAssignment(uint8_t o[24], int arfcn, int tn, int ct) {
     o[14] = 0x80 | 0; o[15] = (uint8_t)(12 << 3);   // frequency offset valid, 12 Hz
 }
 
-void ccchReject(uint8_t o[24]) {
+// IMMEDIATE ASSIGNMENT REJECT TYPE 1 (04.008 10.1.20.1): request reference, GPS discriminator, reject cause (11.5.2.56), the wait only
+// with "lack of resources", three more terminals' references and waits, idle mode position update information (11.5.2.54), and with a
+// redirect a BCCH carrier (11.5.2.55) and an MSC id (11.5.2.100). kind 0: lack of resources, 1: invalid position for the spot beam,
+// 2: redirect to another satellite's carrier
+void ccchReject(uint8_t o[24], int kind) {
     for (int i = 0; i < 24; i++) o[i] = 0x2B;
-    o[0] = (uint8_t)((8 << 2) | 1); o[1] = 0x06; o[2] = 0x3A; o[3] = 0; o[4] = 0x23; o[5] = 0x11;
-    o[6] = 2; o[7] = 15;
+    o[1] = 0x06; o[2] = 0x3A; o[3] = 0; o[4] = 0x23; o[5] = 0x11; o[6] = 0x5A;
+    const int cause = kind == 0 ? 0x00 : kind == 1 ? 0x12 : 0x17;
+    const bool bcch = kind == 2;
+    o[7] = (uint8_t)((cause << 2) | (bcch ? 1 : 0));
+    int p = 8;
+    if (cause == 0) o[p++] = 15;
+    for (int k = 0; k < 3; k++) { o[p++] = 0; o[p++] = 0x23; o[p++] = 0; }   // the other terminals' parts: the first one repeated
+    o[p++] = (uint8_t)(10 << 1); o[p++] = 60;                                 // position updates: 10 km or 60 minutes
+    if (bcch) { const int a = 480; o[p++] = (uint8_t)(a >> 3); o[p++] = (uint8_t)(((a & 7) << 5) | 0x10); }   // on another satellite
+    if (cause == 0x17) o[p++] = (uint8_t)(5 << 2);                             // MSC 5
+    o[0] = (uint8_t)(((p - 1) << 2) | 1);                                    // L2 pseudo length: everything after it
+}
+
+// POSITION VERIFICATION NOTIFY (10.1.20.4): reference, discriminator, position display (a made-up region name, flag 2 = 7-bit text)
+void ccchPositionOk(uint8_t o[24]) {
+    for (int i = 0; i < 24; i++) o[i] = 0x2B;
+    o[1] = 0x06; o[2] = 0x39; o[3] = 0; o[4] = 0x31; o[5] = 0x22; o[6] = 0x6B;
+    o[7] = 0x20;
+    for (int i = 8; i < 18; i++) o[i] = 0x41;
+    o[18] = 0x78; o[19] = (uint8_t)(10 << 1); o[20] = 60;
+    o[0] = (uint8_t)((20 << 2) | 1);
 }
 
 // GSM 7-bit packing (the characters used are all in the basic set at their ASCII codes)
@@ -388,7 +411,8 @@ private:
         if (m8 == 4) { if (cycle % 2) ccchPaging3(o, rng_, almIdx_); else ccchPaging(o, rng_); have = true; }
         else if (m8 == 6 && cycle % 4 == 1) { ccchAssignment(o, 485, 6, 1); have = true; }
         else if (m8 == 6 && cycle % 4 == 3) { ccchAssignment(o, 492, 2, 13); have = true; }
-        else if (m8 == 5 && cycle % 16 == 7) { ccchReject(o); have = true; }
+        else if (m8 == 5 && cycle % 8 == 7) { ccchReject(o, (int)((cycle / 8) % 3)); have = true; }
+        else if (m8 == 5 && cycle % 8 == 3) { ccchPositionOk(o); have = true; }
         else if (m8 == 1 || m8 == 3) {
             // the cell broadcast: four blocks per page over two cycles, two pages, then a pause of four cycles
             const int64_t k = (cycle % 8) * 2 + (m8 == 3 ? 1 : 0);   // 0 .. 15

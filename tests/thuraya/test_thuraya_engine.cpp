@@ -55,7 +55,15 @@ int main() {
         CHECK(t.bcchBlocks >= 20 && t.pages >= 20 && t.assignments >= 10 && t.rejects >= 1, "blocks: %llu BCCH, %llu pages, %llu assignments, %llu rejects",
               (unsigned long long)t.bcchBlocks, (unsigned long long)t.pages, (unsigned long long)t.assignments, (unsigned long long)t.rejects);
         CHECK(hasEvent(t, 2, "TCH3 (voice) on carrier 485") && hasEvent(t, 2, "SDCCH (frames xx00) on carrier 492"), "assignments decoded");
-        CHECK(hasEvent(t, 3, "reject cause 2, wait 15 s"), "reject decoded");
+        CHECK(hasEvent(t, 3, "access refused: lack of resources, wait 15 s; position updates every 60 min or 10 km"), "reject decoded");
+        CHECK(hasEvent(t, 3, "access refused: invalid position for the selected spot beam"), "position reject decoded");
+        CHECK(hasEvent(t, 3, "redirect to a new satellite; position updates every 60 min or 10 km; go to broadcast carrier 480 (1540.00000 MHz) on another satellite, switching centre (MSC) 5"),
+              "redirect decoded");
+        CHECK(hasEvent(t, 3, "position accepted") && hasEvent(t, 3, "(a country / region name was sent, not shown)"), "position check decoded");
+        for (const auto& e : t.events) CHECK(e.text.find("AAAA") == std::string::npos, "region text never shown");
+        CHECK(t.rejectCauses.count("invalid position for the selected spot beam") && t.rejectCauses.count("lack of resources") && t.positionAccepted >= 1 &&
+              t.regionTexts >= 1 && t.redirects >= 1, "position policy counted: %zu causes, %llu accepted", t.rejectCauses.size(), (unsigned long long)t.positionAccepted);
+        CHECK(t.otherSignals.empty() && t.unknowns.empty(), "nothing unusual in the made-up beam: %zu other signals, %zu unknown", t.otherSignals.size(), t.unknowns.size());
         CHECK(t.cbchTexts.size() == 2 && hasEvent(t, 4, "page 1/2") && hasEvent(t, 4, "page 2/2") && hasEvent(t, 4, "Nothing here is real"), "cell broadcast: %zu texts", t.cbchTexts.size());
         CHECK(hasEvent(t, 5, "FACCH9 in the clear") && hasEvent(t, 5, "CC RELEASE, cause 16 normal call clearing"), "FACCH9 release in the clear");
         CHECK(hasEvent(t, 5, "SDCCH in the clear") && hasEvent(t, 5, "MM AUTHENTICATION REQUEST") && hasEvent(t, 5, "RR CIPHERING MODE COMMAND"), "SDCCH in the clear");

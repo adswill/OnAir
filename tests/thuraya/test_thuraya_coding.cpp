@@ -122,9 +122,10 @@ int main() {
         o[12] = 0; o[13] = 0; o[14] = 0; o[15] = 0;
         p = parseCcch(o);
         CHECK(p.valid && p.assignArfcn == 485 && p.assignRxTn == 6 && p.assignChanType == 1 && p.kabLocation == 5, "assignment: %s", p.text.c_str());
-        o[2] = 0x3A; o[6] = 3; o[7] = 20;
+        // reject (10.1.20.1): request reference, GPS discriminator (o[5], o[6]), then the cause; the wait only with "lack of resources"
+        o[2] = 0x3A; o[6] = 3; o[7] = 0x00; o[8] = 20;
         p = parseCcch(o);
-        CHECK(p.valid && p.text.find("cause 3, wait 20 s") != std::string::npos, "reject: %s", p.text.c_str());
+        CHECK(p.valid && p.rejectCause == 0 && p.text.find("lack of resources, wait 20 s") != std::string::npos, "reject: %s", p.text.c_str());
         // paging type 3 with the TMSI availability mask 0101: identities in slots 1 and 3 (counted, not read), GPS almanac words in 2 and 4
         std::memset(o, 0x2B, 24);
         o[0] = (23 << 2) | 1; o[1] = 0x06; o[2] = 0x24; o[3] = 0x50;
@@ -216,6 +217,65 @@ int main() {
             stitched |= a2.push(b, out, s == 0 ? 10.0 : 12.5 + 0.3 * s);
         }
         CHECK(!stitched, "cell broadcast: blocks far apart are not stitched into a page");
+    }
+    {   // assignment rejects (04.008 10.1.20.1): the cause sits after the request reference and the GPS discriminator, not before it
+        uint8_t o[24];
+        std::memset(o, 0x2B, 24);
+        // invalid position for the spot beam, no wait (only "lack of resources" has one), three more terminals, position update 10 km / 60 min
+        o[1] = 0x06; o[2] = 0x3A; o[3] = 0; o[4] = 0x23; o[5] = 0x02; o[6] = 0x5A; o[7] = 0x12 << 2;
+        for (int i = 8; i < 17; i++) o[i] = 0;
+        o[17] = 10 << 1; o[18] = 60;
+        o[0] = (18 << 2) | 1;
+        dect2::gmr1::CcchMessage m = dect2::gmr1::parseCcch(o);
+        CHECK(m.valid && m.rejectCause == 0x12 && m.posTimerMin == 60 && m.posDistKm == 10 &&
+              m.text == "access refused: invalid position for the selected spot beam; position updates every 60 min or 10 km",
+              "position reject: '%s'", m.text.c_str());
+        CHECK(m.text.find("90") == std::string::npos, "the GPS discriminator (0x5A = 90) is not shown");
+        // redirect to another satellite: BCCH carrier 480 on another satellite, MSC 5
+        std::memset(o, 0x2B, 24);
+        o[1] = 0x06; o[2] = 0x3A; o[3] = 0; o[4] = 0x23; o[5] = 0x02; o[6] = 0x5A; o[7] = (0x17 << 2) | 1;
+        for (int i = 8; i < 17; i++) o[i] = 0;
+        o[17] = 0; o[18] = 0; o[19] = 480 >> 3; o[20] = ((480 & 7) << 5) | 0x10; o[21] = 5 << 2;
+        o[0] = (21 << 2) | 1;
+        m = dect2::gmr1::parseCcch(o);
+        CHECK(m.rejectCause == 0x17 && m.redirectArfcn == 480 && m.redirectOtherSat && m.redirectMsc == 5, "redirect: '%s'", m.text.c_str());
+        // the other terminals' parts left out (a shorter L2 pseudo length): the position update follows the cause directly
+        std::memset(o, 0x2B, 24);
+        o[1] = 0x06; o[2] = 0x3A; o[3] = 0; o[4] = 0x23; o[5] = 0x02; o[6] = 0x5A; o[7] = 0x15 << 2; o[8] = 7 << 1; o[9] = 30;
+        o[0] = (9 << 2) | 1;
+        m = dect2::gmr1::parseCcch(o);
+        CHECK(m.rejectCause == 0x15 && m.posTimerMin == 30 && m.posDistKm == 7, "short reject: '%s'", m.text.c_str());
+        // position verification notify: accepted, the region name counted, never shown
+        std::memset(o, 0x2B, 24);
+        o[1] = 0x06; o[2] = 0x39; o[3] = 0; o[4] = 0x31; o[5] = 0x22; o[6] = 0x6B; o[7] = 0x20;
+        for (int i = 8; i < 18; i++) o[i] = 0x41;
+        o[18] = 0x78; o[19] = 10 << 1; o[20] = 60; o[0] = (20 << 2) | 1;
+        m = dect2::gmr1::parseCcch(o);
+        CHECK(m.valid && m.regionText && m.posTimerMin == 60 && m.text.find("position accepted") == 0, "position check: '%s'", m.text.c_str());
+    }
+    {   // an unknown broadcast segment is reported, a known one is not
+        uint8_t b[24] = {};
+        b[0] = 0x00;           // protocol version 0, type 2 block (no 1A)
+        b[1] = 0xE0 | 0x0F;    // class "111" (not decoded)
+        dect2::gmr1::SystemInfo si;
+        CHECK(dect2::gmr1::parseBcch(b, si) && !si.unknownSegment.empty(), "unknown segment: '%s'", si.unknownSegment.c_str());
+    }
+    {   // GPS check: a GBCH position made from the almanac's own orbit agrees; moved by 500 km it does not
+        dect2::gmr1::AlmanacSat a;
+        a.valid = true; a.prn = 7; a.toaSec = 100000; a.e = 0.01; a.inclDeg = 55; a.sqrtA = 5153.6; a.omega0Rad = 1.0; a.argPerigeeRad = 0.5; a.m0Rad = 0.3;
+        a.omegaDotRad = -8e-9;
+        double la, lo, h;
+        CHECK(dect2::gmr1::almanacPosition(a, 101000, la, lo, h), "almanac position");
+        const double d2r = 3.14159265358979 / 180, r = (6371.0 + h) * 1000;
+        dect2::gmr1::GpsSat s;
+        s.prn = 7; s.posKnown = true;
+        s.x0 = r * std::cos(la * d2r) * std::cos(lo * d2r); s.y0 = r * std::cos(la * d2r) * std::sin(lo * d2r); s.z0 = r * std::sin(la * d2r);
+        double dk = -1;
+        CHECK(dect2::gmr1::gpsCrossCheck(s, a, 101000, dk) && dk < 0.01, "GPS check agrees: %.3f km", dk);
+        s.z0 += 500e3;
+        CHECK(dect2::gmr1::gpsCrossCheck(s, a, 101000, dk) && std::fabs(dk - 500) < 1, "GPS check 500 km apart: %.1f km", dk);
+        s.prn = 8;
+        CHECK(!dect2::gmr1::gpsCrossCheck(s, a, 101000, dk), "GPS check needs the same satellite");
     }
     return testSummary("thuraya_coding");
 }

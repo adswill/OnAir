@@ -74,6 +74,7 @@ struct SystemInfo {
     // raw list partitions (kept until every part has arrived)
     std::string ccchBits[3], agchBits[3], bcchFullBits[4], concBits[2];
     uint32_t segmentsSeen = 0;   // bit per segment (see segmentName)
+    std::string unknownSegment;  // the last block parsed held a segment the decoder does not know (empty: none)
     uint64_t blocks = 0;
 };
 
@@ -95,10 +96,17 @@ struct CcchMessage {
     // immediate assignment: the dedicated channel handed out (for following the call setup on that carrier)
     int assignArfcn = -1, assignRxTn = -1, assignChanType = -1, kabLocation = -1;
     std::string chanTypeName;
+    // rejects and position checks (10.1.20): the cause (11.5.2.56), the position reporting the network asks for, a redirect
+    int rejectCause = -1;
+    int posTimerMin = -1, posDistKm = -1;
+    int redirectArfcn = -1, redirectMsc = -1;
+    bool redirectOtherSat = false;
+    bool regionText = false;   // a country / region name worked out from the terminal's position was sent (never shown)
 };
 CcchMessage parseCcch(const uint8_t* b24);
 
 const char* rrMessageName(int type);
+const char* rejectCauseName(int cause);
 const char* chanTypeName(int t);
 
 // ---- CBCH (cell broadcast; GSM 03.41 pages carried in four DC6 blocks of 22 octets) ----
@@ -180,6 +188,8 @@ struct GpsAlmanac {
 };
 // where an almanac satellite is at GPS time tow (seconds of the week): sub-satellite point and height
 bool almanacPosition(const AlmanacSat& s, double tow, double& latDeg, double& lonEastDeg, double& altKm);
+// the GBCH orbit polynomial's position at its fit time against the almanac's for the same satellite: km apart (false: not comparable)
+bool gpsCrossCheck(const GpsSat& s, const AlmanacSat& a, double fitTowSec, double& diffKm);
 
 // ---- dedicated signalling seen in the clear (FACCH3 / SDCCH / FACCH9 / FACCH6 blocks that passed their CRC) ----
 // GMR-1 encrypts these channels once ciphering starts; a block whose CRC passes was sent in the clear (call setup before ciphering,
