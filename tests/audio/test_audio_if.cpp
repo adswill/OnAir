@@ -5,6 +5,7 @@
 // audioIfProcess) and must land at (tone - IF offset) Hz in the IQ the decoders get; sideband inversion mirrors it; the rates 8k..192k work;
 // an FT8-like and an RTTY-like signal shifted by the offset are seen at the right frequency; DC removal, channel choice, gain.
 #include "dect2/source/audio_if.h"
+#include "dect2/source/audio_stall.h"
 #include "dect2/common/mathconst.h"
 #include <chrono>
 #include <filesystem>
@@ -178,7 +179,34 @@ static void testProcess() {
     CHECK(std::fabs(iq[100].real() - st[200]) < 1e-6 && std::fabs(iq[100].imag() - st[201]) < 1e-6, "I/Q stereo untouched");
 }
 
+// #736: a card that opens deaf (zeros, or no callback at all) is reopened within about 2 s; a card that works is left alone
+static void testStallWatch() {
+    {   // zeros for 3 s, then real samples: reopen once at ~2 s, nothing after the signal is seen
+        AudioStallWatch w; w.reset(0);
+        int64_t reopenAt = -1; int count = 0;
+        for (int64_t t = 0; t <= 6000; t += 20) {
+            const bool real = t >= 3000 && count > 0;
+            if (w.update(t, 960, real)) { count++; if (reopenAt < 0) reopenAt = t; }
+        }
+        CHECK(count == 1 && reopenAt >= 1900 && reopenAt <= 2100, "zeros: reopened %d time(s), first at %lld ms", count, (long long)reopenAt);
+    }
+    {   // the callback never delivers: reopened after 1.5 s, and again while it stays dead, but not for ever
+        AudioStallWatch w; w.reset(0);
+        int count = 0; int64_t first = -1;
+        for (int64_t t = 0; t <= 30000; t += 20) if (w.update(t, 0, false)) { count++; if (first < 0) first = t; }
+        CHECK(first >= 1400 && first <= 1600, "stall: first reopen at %lld ms", (long long)first);
+        CHECK(count == AudioStallWatch::kMaxReopens, "stall: %d reopens (the limit is %d)", count, AudioStallWatch::kMaxReopens);
+    }
+    {   // a working card, quiet or loud, is never reopened
+        AudioStallWatch w; w.reset(0);
+        int count = 0;
+        for (int64_t t = 0; t <= 60000; t += 20) if (w.update(t, 960, t > 100)) count++;
+        CHECK(count == 0, "working card reopened %d time(s)", count);
+    }
+}
+
 int main() {
+    testStallWatch();
     testShiftAndSideband();
     testClamp();
     testRates();
