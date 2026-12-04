@@ -424,22 +424,36 @@ struct ThurayaReceiver::Impl {
             floorBin = std::max(b[b.size() / 2], 1e-30);
         }
         const double half = fs / 2 - 40e3;
-        const int nb = std::max(1, (int)std::lround(2000 / binHz));
         const int b0 = (int)std::ceil(-half / binHz), b1 = (int)std::floor(half / binHz);
-        std::vector<double> ex((size_t)(b1 - b0 + 1));
-        for (int b = b0; b <= b1; b++) {
-            double a = 0; int n = 0;
-            for (int j = -nb / 2; j <= nb / 2; j++) { a += psd[(size_t)(((b + j) % NF + NF) % NF)]; n++; }
-            ex[(size_t)(b - b0)] = a / n / floorBin - 1;
-        }
+        // the excess over the floor, smoothed over 2 kHz (notches, tones, widths) and over 8 kHz (finding weak wide signals)
+        auto smooth = [&](double hz) {
+            const int nb = std::max(1, (int)std::lround(hz / binHz));
+            std::vector<double> e((size_t)(b1 - b0 + 1));
+            for (int b = b0; b <= b1; b++) {
+                double a = 0; int n = 0;
+                for (int j = -nb / 2; j <= nb / 2; j++) { a += psd[(size_t)(((b + j) % NF + NF) % NF)]; n++; }
+                e[(size_t)(b - b0)] = a / n / floorBin - 1;
+            }
+            return e;
+        };
+        const std::vector<double> ex = smooth(2000), ex8 = smooth(8000);
         auto exAt = [&](double f) { const long b = std::lround(f / binHz) - b0; return b >= 0 && b < (long)ex.size() ? ex[(size_t)b] : 0.0; };
+        // a run starts 6 x the spread of the 8 kHz excess on empty spectrum over the floor (at least 0.5 dB, at most 3 dB)
+        double runBar;
+        {
+            std::vector<double> lo;
+            for (double v : ex8) if (v < 0) lo.push_back(-v);
+            std::sort(lo.begin(), lo.end());
+            const double sigma = lo.empty() ? 0.1 : 1.4826 * lo[lo.size() / 2];
+            runBar = std::clamp(6 * sigma, 0.12, 1.0);
+        }
         // the grid edge near a frequency, and the channel centre on each side of it
         auto nearestCentre = [&](double f) { const double c0 = chanCentre(0); return c0 + std::round((f - c0) / kChanSpacing) * kChanSpacing; };
         std::vector<std::pair<double, double>> segs;   // start, end (Hz)
         for (size_t i = 0; i < ex.size();) {
-            if (ex[i] <= 1.0) { i++; continue; }
+            if (ex8[i] <= runBar) { i++; continue; }
             size_t j = i;
-            while (j + 1 < ex.size() && ex[j + 1] > 1.0) j++;
+            while (j + 1 < ex8.size() && ex8[j + 1] > runBar) j++;
             double s0 = (b0 + (double)i) * binHz;
             const double s1 = (b0 + (double)j) * binHz;
             for (double e = nearestCentre(s0) + kChanSpacing / 2; e < s1; e += kChanSpacing) {
@@ -452,32 +466,56 @@ struct ThurayaReceiver::Impl {
         }
         std::vector<ThurayaOtherSignal> found;
         for (auto [a, b] : segs) {
-            // the width where the signal stands 10 dB under its peak (or 3 dB over the floor, whichever is narrower)
-            double pk = 0, pkF = a;
-            for (double f = a; f <= b; f += binHz) if (exAt(f) > pk) { pk = exAt(f); pkF = f; }
-            const double bar = std::max(1.0, 0.1 * pk);
+            // the width where the excess is half its peak: for a root raised cosine signal that is its symbol rate, at any SNR (the 8 kHz
+            // smoothing finds the peak of a weak wide signal, the 2 kHz one keeps a tone narrow)
+            auto ex8At = [&](double f) { const long k = std::lround(f / binHz) - b0; return k >= 0 && k < (long)ex8.size() ? ex8[(size_t)k] : 0.0; };
+            // narrow peaks (a tone next to a carrier) first: 7 dB or more and twice the 8 kHz average; reported on their own and left out below
+            std::vector<double> tones;
+            for (double f = a; f <= b; f += binHz) {
+                const double v = exAt(f);
+                if (v > 4 && v > 2 * ex8At(f) && v >= exAt(f - binHz) && v > exAt(f + binHz) && (tones.empty() || f - tones.back() > 6e3)) tones.push_back(f);
+            }
+            auto nearTone = [&](double f) { for (double t : tones) if (std::fabs(f - t) < 5e3) return true; return false; };
+            for (double t : tones) {
+                if (std::fabs(t - sigOff) < 3000) continue;                     // the radio's own DC spike
+                ThurayaOtherSignal o;
+                o.offsetHz = t; o.widthKhz = (float)(2 * binHz / 1000); o.snrDb = (float)(10 * std::log10(exAt(t) + 1));
+                o.freqMhz = ((dialHz > 0 ? dialHz : 0) + t - sigOff) / 1e6;
+                o.fit = "narrow (a tone, a beacon or a spur)";
+                found.push_back(o);
+            }
+            double pk = 0, pk2 = 0;
+            for (double f = a; f <= b; f += binHz) if (!nearTone(f)) { pk = std::max(pk, ex8At(f)); pk2 = std::max(pk2, exAt(f)); }
+            const double bar = 0.5 * pk;
             double lo = b, hi = a;
-            for (double f = a; f <= b; f += binHz) if (exAt(f) > bar) { lo = std::min(lo, f); hi = std::max(hi, f); }
-            if (hi < lo) continue;
+            for (double f = a; f <= b; f += binHz) if (!nearTone(f) && exAt(f) > bar && ex8At(f) > bar) { lo = std::min(lo, f); hi = std::max(hi, f); }
+            if (hi < lo || pk < runBar) continue;
             const double w = hi - lo + binHz, mid = 0.5 * (lo + hi);
             if (std::fabs(mid - sigOff) < 3000 && w < 8000) continue;          // the radio's own DC spike
             const double offGrid = std::fabs(mid - nearestCentre(mid));
-            if (w >= 12e3 && w <= 36e3 && offGrid < 4000) continue;             // one GMR-1 carrier
-            if (w < 12e3 && pk < 4) continue;                                   // narrow: 7 dB or more (noise peaks on a raised floor reach 3 dB)
+            if (w >= 12e3 && w <= 32e3 && offGrid < 4000) continue;             // one GMR-1 carrier (23.4 kHz at half power)
+            if (w < 12e3 && pk2 < 4) continue;                                  // narrow: 7 dB or more (noise peaks on a raised floor reach 3 dB)
             ThurayaOtherSignal o;
-            o.offsetHz = mid; o.widthKhz = w / 1000; o.snrDb = (float)(10 * std::log10(pk + 1));
+            o.offsetHz = mid; o.widthKhz = w / 1000; o.snrDb = (float)(10 * std::log10(std::max(pk, pk2) + 1));
             o.freqMhz = ((dialHz > 0 ? dialHz : 0) + mid - sigOff) / 1e6;
-            const double n = w / kChanSpacing;
             char t[120];
             if (w < 8000) snprintf(t, sizeof t, "narrow (a tone, a beacon or a spur)");
-            else if (w <= 36e3) snprintf(t, sizeof t, "carrier-sized but %.1f kHz off the 31.25 kHz grid", offGrid / 1000);
-            else if (w >= 150e3 && w <= 230e3) snprintf(t, sizeof t, "the width of an NB-IoT / NB-NTN carrier (180 kHz)");
-            else if (std::fabs(n - std::round(n)) < 0.2 && (std::lround(n) == 2 || std::lround(n) == 4 || std::lround(n) == 5))
-                snprintf(t, sizeof t, "the width of a GMR-1 3G packet carrier (%ld channels)", std::lround(n));
-            else snprintf(t, sizeof t, "unknown");
+            else if (w <= 32e3) snprintf(t, sizeof t, "carrier-sized but %.1f kHz off the 31.25 kHz grid", offGrid / 1000);
+            else {
+                // GMR-1 3G packet carriers (TS 101 376-5-5 table 4.3): m x 23.4 ksymbol/s in m x 31.25 kHz, m = 2, 4, 5 or 10. The width at half
+                // power is the symbol rate. A carrier of an even m sits 15.625 kHz above the grid.
+                int m3g = 0;
+                for (int m : {2, 4, 5, 10}) if (std::fabs(w / (kSymRate * m) - 1) < 0.12) m3g = m;
+                const double gridOff = std::fabs(mid - (m3g % 2 ? 0.0 : 15625.0) - nearestCentre(mid - (m3g % 2 ? 0.0 : 15625.0)));
+                if (m3g && gridOff < 4000)
+                    snprintf(t, sizeof t, "a GMR-1 3G packet carrier: %.1f kHz, %.1f ksymbol/s", m3g * kChanSpacing / 1000, m3g * kSymRate / 1000);
+                else if (w >= 160e3 && w <= 200e3) snprintf(t, sizeof t, "the width of an NB-IoT / NB-NTN carrier (180 kHz)");
+                else if (m3g) snprintf(t, sizeof t, "the width of a GMR-1 3G packet carrier (%d channels), but %.1f kHz off its grid", m3g, gridOff / 1000);
+                else snprintf(t, sizeof t, "unknown");
+            }
             o.fit = t;
             found.push_back(o);
-            if (w > 40e3) wideRanges.push_back({lo - 16e3, hi + 16e3});
+            if (w > 40e3) wideRanges.push_back({lo - 8e3, hi + 8e3});
         }
         auto& list = otherSeen;
         for (const auto& o : found) {
@@ -604,6 +642,7 @@ struct ThurayaReceiver::Impl {
         // drop carriers quiet for 15 s (not broadcast carriers); a weak one with no busy timeslot for 20 s waits a minute before another try
         chans.erase(std::remove_if(chans.begin(), chans.end(), [&](const std::unique_ptr<Chan>& c) {
             if (c->role != 1 && c->snrDb < 0.6f && now - c->addedSec > 20 && now - c->lastBusySec > 20) { noLockUntil[c->idx] = now + 60; return true; }
+            if (c->role != 1 && c->lastGoodSec == 0 && c->lastBusySec < 0 && inWide(c->idx)) return true;   // part of a wider signal
             return c->role != 1 && now - c->lastActiveSec > 15;
         }), chans.end());
     }

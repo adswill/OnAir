@@ -280,6 +280,22 @@ void cbView(const App& a, const dect2::ThurayaTelemetry& t) {
 // ---- Investigate: what can be measured about the network itself (no person behind any of it) ----
 
 
+// segment 1A access classes (GSM 04.08 10.5.2.29: a set bit bars the class): ordinary subscribers 0-9, emergency calls, and the special
+// classes GSM reserves for the operator (11), security services (12), public utilities (13), emergency services (14) and operator staff (15)
+std::string accessText(int ac, bool barredCell, bool priority) {
+    if (barredCell) return "the whole beam is barred";
+    std::string ord, spec;
+    for (int i = 0; i <= 9; i++) if ((ac >> i) & 1) { if (!ord.empty()) ord += ","; ord += std::to_string(i); }
+    static const char* nm[5] = {"operator use (11)", "security services (12)", "public utilities (13)", "emergency services (14)", "operator staff (15)"};
+    for (int i = 11; i <= 15; i++) if ((ac >> i) & 1) { if (!spec.empty()) spec += ", "; spec += nm[i - 11]; }
+    std::string s = ac == 0 ? "every class may access" : "barred:";
+    if (!ord.empty()) s += " ordinary classes " + ord + (ord.size() == 19 ? " (all ordinary subscribers)" : "");
+    if ((ac >> 10) & 1) s += " emergency calls";
+    if (!spec.empty()) s += " " + spec;
+    if (priority) s += "; priority access is on";
+    return s;
+}
+
 // everything in the Investigate view as plain text, for the clipboard
 std::string investigateText(const dect2::ThurayaTelemetry& t) {
     std::string s;
@@ -293,6 +309,7 @@ std::string investigateText(const dect2::ThurayaTelemetry& t) {
         snprintf(b, sizeof b, "  carrier %d: satellite %d (system %d) at %.2f N %.1f E radius %.1f km; beam centre %.1f %.1f; network %03d-%02d LAC %d (MSC %d, beam %d)\n",
                  bm.arfcn, si.satId, si.systemId, si.satLat, si.satLonEast, si.satRadiusKm, si.beamLat, si.beamLonEast, si.mcc, si.mnc, si.lac, si.lac >> 10, si.lac & 0x3FF);
         s += b;
+        if (si.has1A) { snprintf(b, sizeof b, "    access: %s (classes 0x%04X)\n", accessText(si.accessClasses, si.cellBarred, si.priorityAccess).c_str(), si.accessClasses); s += b; }
         if (si.has3I) {
             snprintf(b, sizeof b, "    position reporting %s; update every %d min or %d km; position age %d min (paging %d min)\n", reportingName(si.positionReporting),
                      si.gpsUpdateTimerMin, si.gpsUpdateDistKm, si.gpsPositionAgeMin, si.pageGpsPositionAgeMin);
@@ -331,6 +348,7 @@ void investigateView(const App& a, const dect2::ThurayaTelemetry& t) {
         kvRow(a, "satellite", "%d (system %d) at %.1f E, %.2f N, radius %.1f km  [carrier %d]", si.satId, si.systemId, si.satLonEast, si.satLat, si.satRadiusKm, bm.arfcn);
         kvRow(a, "beam", "centre %s %s, location area %d (read as switching centre %d, spot beam %d: a community finding, not in the specification)",
               latText(si.beamLat).c_str(), lonText(si.beamLonEast).c_str(), si.lac, si.lac >> 10, si.lac & 0x3FF);
+        if (si.has1A) kvRow(a, "access", "%s", accessText(si.accessClasses, si.cellBarred, si.priorityAccess).c_str());
         for (const auto& c : si.concurrent) kvRow(a, "also here", "broadcast carrier %d of satellite %d, network %03d-%02d", c.arfcn, c.satId, c.mcc, c.mnc);
     }
     ImGui::SeparatorText(tr("Position policy"));

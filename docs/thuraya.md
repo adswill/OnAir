@@ -40,8 +40,10 @@ every carrier of the spot beam you are in, and the receiver works on all of them
     The country / region name the network sends a phone (worked out from that phone's position) is counted, never shown. The GPS
     discriminator (a short value worked out from a phone's position) is never shown.
   - Signals that are not GMR-1 carriers: anything in the capture that is not one 31.25 kHz carrier on the grid, with its frequency, width
-    and what the width fits (a GMR-1 3G packet carrier of 2, 4 or 5 channels, an NB-IoT / NB-NTN carrier, a narrow tone, or unknown).
-    Two GMR-1 carriers side by side are told apart by the notch between them. No GMR-1 carrier is tried inside a wide signal.
+    and what it fits: a GMR-1 3G packet carrier (62.5, 125, 156.25 or 312.5 kHz at 2, 4, 5 or 10 x 23.4 ksymbol/s, TS 101 376-5-5;
+    the width at half power is the symbol rate, and an even-width carrier sits 15.625 kHz above the grid), an NB-IoT / NB-NTN
+    carrier, a narrow tone (also one right next to a carrier), or unknown. Two GMR-1 carriers side by side are told apart by the notch
+    between them. No GMR-1 carrier is tried inside a wide signal. Found down to about 2 dB over the floor.
   - GPS check: each GPS satellite's position from the GPS broadcast channel's orbit, against the position from the almanac sent in the
     paging slots. A fresh almanac agrees to a few km; a large difference is flagged.
   - Not known to the decoder: broadcast segments and control channel message types the decoder does not know, counted. Broadcast ones keep
