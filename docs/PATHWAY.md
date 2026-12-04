@@ -2662,3 +2662,11 @@ New mode Thuraya (Satellites; family 911, standard 913): receive only, every car
   (10.2.7.2) at 1.92 Msps; the physical cell ID is shown. 180 kHz RRC data scores 5.9 vs 14. ID correct to ~1 dB over the floor.
 - Bug found: a strong 180 kHz carrier pulled the GMR-1 grid half a channel off, so the broadcast carrier never locked. The grid score
   now compares the centre with the stronger edge, not the mean of both.
+- NB-NTN master block (MIB-NB) and SIB1-NB read after the cell ID, from 0.8 s: deployment mode, access barring, SI version,
+  frame number, antenna ports; then network (MCC-MNC), band (255 = satellite L-band), tracking area, cell identity, barred.
+  Found ~1.5 dB over the floor in the test signal (which now sends a real NPBCH and SIB1 for the test network 001-01).
+- Cross-checked against a public NB-IoT implementation (read only): the SIB1 scrambling seed I had read from the PDF text was wrong
+  (Release 14+: 0xFFFF*2^15 + (ID+1)((nf mod 61)+1)); the NRS seed takes the slot within the frame. Both fixed; Release 13 forms
+  (SI-RNTI seed, no NPBCH rotation) are tried as well. Self-made test signals cannot catch this kind of error: a lesson.
+- Not fixed (other mode): core/src/nbiot reads only the Release 13 forms (no NPBCH rotation, SI-RNTI SIB1 seed), so it may miss
+  Release 14+ cells. Left for a separate change.
