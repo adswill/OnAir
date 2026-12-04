@@ -2670,3 +2670,7 @@ New mode Thuraya (Satellites; family 911, standard 913): receive only, every car
   (SI-RNTI seed, no NPBCH rotation) are tried as well. Self-made test signals cannot catch this kind of error: a lesson.
 - Not fixed (other mode): core/src/nbiot reads only the Release 13 forms (no NPBCH rotation, SI-RNTI SIB1 seed), so it may miss
   Release 14+ cells. Left for a separate change.
+- Cross-check test: the NB-NTN reader decodes cells made by OnAir's own NB-IoT generator (modes 0-3, 1 and 2 ports, SNR 3 and 10).
+- Several NB carriers side by side (n = 2..8, 180 or 200 kHz apart) are named as such, and each centre is probed in turn.
+- 5G NR probe: unknown signals 3 MHz or wider, empty and seen in three scans, are searched for SS blocks on the global sync raster
+  (15 and 30 kHz subcarriers); PCI, SSB frequency and MIB shown. Test signal adds an NR cell (PCI 517 at 1542.25 MHz).
