@@ -2618,3 +2618,6 @@ Transmit > Send to has two new outputs. "Network (to RX)" sends the IQ as OnAir 
 
 ## 2026-12-04 - PACTOR-II/III decoders (#781)
 - Re-researched the public record: coding parameters (polynomials, puncturing, interleaver, CRC polynomial, header, status byte) are still unpublished; a Viterbi guess could not be told from noise. No decoder code added; docs/PACTOR-RESEARCH.md updated with the findings and the next lead (SCS technical descriptions, PMON_LZH zip from the issue, needs the owner to download).
+
+## 2026-12-04 - DVB-T file sound checked through the whole chain (#722, fix51-dvbt-tx-audio)
+Cause of "video fine, sound repeating garbage": the file's packets were handed to the DVB-T generator back to back, so a file below the channel's bit rate played too fast (core/src/tx/tx.cpp loopingTsFile before 4.8; the fix, TsFileLoop spacing by PCR, is already in 4.8 and later). No new defect found in the DVB-T generator or the PES path. New test tx_dvbt_file_audio runs file -> makeTxGenerator("dvbt") -> IQ -> DvbtReceiver -> TS and checks the PMT audio entry, rising audio PTS, differing payloads and the 997 Hz tone before and after the loop.

@@ -3344,6 +3344,9 @@ if(DECT2_BUILD_TESTS)
   add_executable(test_tx_file_pace tests/tx/test_tx_file_pace.cpp)   # #722: a transport stream file is spaced by its own PCR on the channel and loops without a jump
   target_link_libraries(test_tx_file_pace PRIVATE dect2core ${CMAKE_DL_LIBS})
   add_test(NAME tx_file_pace COMMAND test_tx_file_pace)
+  add_executable(test_tx_dvbt_file_audio tests/tx/test_tx_dvbt_file_audio.cpp)   # #722: a file's sound through the whole DVB-T chain (TX -> RX) is the tone, not a repeating fragment
+  target_link_libraries(test_tx_dvbt_file_audio PRIVATE dect2core ${CMAKE_DL_LIBS})
+  add_test(NAME tx_dvbt_file_audio COMMAND test_tx_dvbt_file_audio)
   add_executable(test_hw_guard tests/tv/test_hw_guard.cpp)
   target_link_libraries(test_hw_guard PRIVATE dect2core)
   add_test(NAME hw_guard COMMAND test_hw_guard)
