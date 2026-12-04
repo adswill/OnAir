@@ -194,6 +194,7 @@ struct SlotState {               // per carrier and timeslot: blocks waiting for
 
 struct Chan {
     int idx = 0;                 // grid index (channel k of the capture)
+    int bcchFound = 0, bcchStrong = 0;   // BCCH bursts found, and found 4 dB or more over the noise (for the inverted spectrum check)
     int arfcn = 0;
     double offHz = 0;            // centre against the capture centre
     int bin = 0;
@@ -270,6 +271,9 @@ struct ThurayaReceiver::Impl {
     std::deque<PendingAssign> pendingAssign;
     std::map<int, int> shiftVotes;
     int chanShift = 0;           // our grid index minus the network's carrier number
+    // I and Q swapped (some radios and file settings): the spectrum is a mirror image. The FCCH chirps still lock, but no block passes its CRC.
+    bool invert = false;
+    int invertFlips = 0;
     std::map<int, double> noLockUntil;   // grid index -> time: tried, never locked, too weak to be traffic (not tried again until then)
     double now = 0, nextScan = kScanSec, nextPublish = kPublishSec;
     std::vector<std::unique_ptr<Chan>> chans;
@@ -330,7 +334,7 @@ struct ThurayaReceiver::Impl {
         now = 0; nextScan = kScanSec; nextPublish = kPublishSec;
         gridKnown = false; gridShift = 0; gridCand = 1e9; addDb = 0.6f;
         noLockUntil.clear();
-        pendingAssign.clear(); shiftVotes.clear(); chanShift = 0;
+        pendingAssign.clear(); shiftVotes.clear(); chanShift = 0; invert = false; invertFlips = 0;
     }
 
     void clearResults() {
@@ -498,7 +502,8 @@ struct ThurayaReceiver::Impl {
         while (n > 0) {
             const size_t need = (size_t)NF - inFill;
             const size_t take = std::min(need, n);
-            std::copy(x, x + take, inBuf.begin() + (long)inFill);
+            if (invert) for (size_t i = 0; i < take; i++) inBuf[inFill + i] = std::conj(x[i]);
+            else std::copy(x, x + take, inBuf.begin() + (long)inFill);
             inFill += take; x += take; n -= take;
             if (inFill == (size_t)NF) {
                 block();
@@ -722,6 +727,7 @@ struct ThurayaReceiver::Impl {
             const BurstResult r = demodBurst(c.buf, s, BurstType::Bcch, 6, 0.2f, hintFor(c, fStart), atLoop(c));
             c.tel.bursts++;
             if (!r.found) { c.tel.crcBad++; tel.blocksBad++; return; }
+            c.bcchFound++; c.bcchStrong += r.snrDb >= 4;
             Decoded d;
             { ListDecoding ld(r.uwCorr >= 0.5f ? kListSize : 1); d = decodeBcch(r.soft); }   // a BCCH block is always sent: list decoding once a burst shows
             c.tel.burstSnrDb = r.snrDb;
@@ -1152,8 +1158,26 @@ struct ThurayaReceiver::Impl {
 
     int netArfcn(int a) const { return a > 0 ? a - chanShift : a; }
 
+    // a broadcast carrier well over the noise whose blocks never pass, and nothing else passing either: the spectrum is mirrored. Start again on
+    // the mirror image (once back too, if that fails as well)
+    void checkInversion() {
+        if (tel.blocksOk > 0 || invertFlips >= 2) return;
+        bool bad = false;
+        for (auto& c : chans) if (c->locked && c->role == 1 && (c->bcchStrong >= 12 || c->bcchFound >= 60)) bad = true;
+        if (!bad) return;
+        invert = !invert; invertFlips++;
+        chans.clear(); beams.clear();
+        psdN = 0; std::fill(psd.begin(), psd.end(), 0.0);
+        gridKnown = false; gridShift = 0; gridCand = 1e9;
+        noLockUntil.clear(); pendingAssign.clear(); shiftVotes.clear(); chanShift = 0;
+        { ThurayaTelemetry z; tel = z; }   // nothing was decoded: the counts so far were noise
+        addEvent(0, 0, invert ? "a clear broadcast carrier but no block passes: the spectrum looks inverted (I and Q swapped), decoding its mirror image"
+                              : "the mirror image does not decode either: back to the spectrum as received");
+    }
+
     void publish() {
         checkAssignments();
+        checkInversion();
         ThurayaTelemetry& t = tel;
         t.timeSec = now; t.inputRate = fs; t.dialMhz = dialHz / 1e6;
         t.dataValid = now - lastBcchOk < 5;

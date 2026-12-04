@@ -89,6 +89,10 @@ off the numbers are. After three that agree, every carrier number and the freque
 set as the radio's LO correction). With no calls in the beam the numbers stay as measured. If the carriers are elsewhere in the band, a
 quick look at the waterfall shows them: about 30 kHz wide, in groups, with the broadcast carrier always on.
 
+Some radios and file formats swap I and Q, which mirrors the spectrum. Then the broadcast carrier is found and its bursts are clear, but
+no block passes. After about 20 s of that the receiver mirrors its input back and starts again (an event says so). If the mirror image
+does not decode either, it goes back to the spectrum as received.
+
 ## Test signal
 
 The synthetic source plays one made-up spot beam:

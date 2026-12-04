@@ -14,14 +14,16 @@
 using namespace dect2;
 #include "../common/test_util.h"
 
-static ThurayaTelemetry run(double rate, double cfo, double snr, double secs, int scenario = 0, ThurayaReceiver* keep = nullptr, double sroPpm = 0) {
+static ThurayaTelemetry run(double rate, double cfo, double snr, double secs, int scenario = 0, ThurayaReceiver* keep = nullptr, double sroPpm = 0,
+                             bool swapIq = false) {
     SynthConfig c; c.cfoHz = cfo; c.snrDb = snr; c.modeOpt[0] = scenario; c.sroPpm = sroPpm;
     auto syn = makeThurayaSynth(c, rate);
     ThurayaReceiver local; ThurayaReceiver& rx = keep ? *keep : local;
     rx.configure(rate);
     rx.setDialFreqHz(kThurayaGenDialHz);
     std::vector<cf32> b(32768);
-    for (size_t n = 0; n < (size_t)(secs * rate); n += b.size()) { syn->generate(b.data(), b.size()); rx.feed(b.data(), b.size()); }
+    for (size_t n = 0; n < (size_t)(secs * rate); n += b.size()) { syn->generate(b.data(), b.size()); if (swapIq) for (auto& v : b) v = std::conj(v);
+        rx.feed(b.data(), b.size()); }
     ThurayaTelemetry t; rx.telemetry(t, 0); return t;
 }
 
@@ -102,6 +104,12 @@ int main() {
         for (const auto& c : t.carriers) if (c.arfcn == 485 && c.voiceBursts > 100) voice485 = true;
         CHECK(siOk(t) && voice485 && std::fabs(t.cfoHz - cfo) < 100 && hasEvent(t, 0, "carrier numbers corrected"),
               "cfo %.0f: beam on carrier %d, measured %.0f Hz, voice on 485 %d", cfo, t.beams.empty() ? -1 : t.beams.front().arfcn, t.cfoHz, (int)voice485);
+    }
+    {   // I and Q swapped (an inverted spectrum): no block passes on the broadcast carrier, so the receiver decodes the mirror image
+        const ThurayaTelemetry t = run(2000000.0, 3000, 15, 32, 0, nullptr, 0, true);
+        CHECK(siOk(t) && t.voiceBursts > 100 && std::fabs(t.cfoHz - 3000) < 100 && hasEvent(t, 0, "spectrum looks inverted"),
+              "I/Q swapped: beam on carrier %d, %.0f Hz, %llu voice bursts", t.beams.empty() ? -1 : t.beams.front().arfcn, t.cfoHz,
+              (unsigned long long)t.voiceBursts);
     }
     {   // weak: Es/N0 -1 dB and 4 kHz off at 2 Msps: the carrier is found (0.4 dB over the floor), locked, and the system information comes from
         // combining repeats
