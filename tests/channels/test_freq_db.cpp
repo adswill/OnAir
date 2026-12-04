@@ -5,6 +5,7 @@
 // frequency, frequencies inside each mode's band, categories from the fixed list, a source on every entry, small), search and filters, the
 // conversion to a Memory, and the import / export round trip of the user's entries.
 #include "dect2/channels/freq_db.h"
+#include "dect2/engine/mode_tuning.h"
 #include <cstdio>
 #include <cstring>
 #include <map>
@@ -148,7 +149,11 @@ static void testSaqGrimeton() {
         if (e.name.rfind("SAQ Grimeton", 0) == 0) {
             found = true;
             CHECK(e.hz == 17200 && e.bwHz == 250, "SAQ is 17.2 kHz with a 250 Hz filter (%llu Hz, %.0f Hz)", (unsigned long long)e.hz, e.bwHz);
-            CHECK(e.mode == "general" && e.notes.find("CW") != std::string::npos && e.notes.find("not MSK") != std::string::npos, "SAQ is CW through the General demodulator, not an MSK mode");
+            CHECK(e.mode == "cw" && e.notes.find("not MSK") != std::string::npos, "SAQ recalls the CW decoder, not an MSK mode (%s)", e.mode.c_str());
+            const Memory m = freqToMemory(e);
+            CHECK(m.mode == "cw" && m.freqHz == 17200 && m.bandwidthHz == 250, "SAQ memory: CW decoder, 17.2 kHz, 250 Hz");
+            const ModeTuning* mt = modeTuningById("cw"), *gt = modeTuningById("general");
+            CHECK(mt && gt && mt->minMhz <= 0.0172 && mt->maxMhz >= 0.0172 && gt->minMhz <= 0.0172 && gt->maxMhz >= 0.0172, "CW and General accept 17.2 kHz (cw min %g MHz, general min %g MHz)", mt ? mt->minMhz : -1, gt ? gt->minMhz : -1);
         }
     CHECK(found, "SAQ Grimeton is in the frequency database");
 }

@@ -230,4 +230,4 @@
 28.140|ROS 28.140 MHz|2.25|USB; ROS, identified only (not decoded)|general|GLOBAL|
 50.245|ROS 50.245 MHz|2.25|USB; ROS, identified only (not decoded)|general|GLOBAL|
 144.980|ROS 144.980 MHz|2.25|USB; ROS, identified only (not decoded)|general|GLOBAL|
-0.0172|SAQ Grimeton 17.2 kHz (VLF, CW)|0.25|Alexanderson alternator, Grimeton, Sweden (57.1069 N, 12.3953 E), UNESCO site. Sends Morse (CW, not MSK) about twice a year: Alexanderson Day in early July and Christmas Eve. Listen with the CW demodulator and a 250 Hz filter; needs a radio that reaches VLF|general|SE|beacon
+0.0172|SAQ Grimeton 17.2 kHz (VLF, CW)|0.25|Alexanderson alternator, Grimeton, Sweden (57.1069 N, 12.3953 E), UNESCO site. Sends Morse (CW, not MSK) about twice a year: Alexanderson Day in early July and Christmas Eve. Opens the CW decoder (Morse to text) with a 250 Hz filter; needs a radio or sound card that reaches VLF|cw|SE|beacon
