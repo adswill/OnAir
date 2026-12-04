@@ -145,6 +145,12 @@ struct GpsBroadcast {
     double fitTowSec = 0;              // the orbit polynomials' reference time, s of the week
     int frameNumber = -1;              // the TDMA frame the time belongs to
     GpsSat sats[12];
+    // where the last half octet sits (the specification leaves its order to layer 1): the low half of octet 14 unless the signal says
+    // otherwise. Satellites 5 and 11 have their Doppler last in T2 / T3 and again in the middle of T6 / T4: the reading that agrees wins.
+    bool halfHigh = false;
+    int halfVotes[2] = {0, 0};         // [low, high]
+    bool dopPend[12] = {};
+    double dopLow[12] = {}, dopHigh[12] = {};
     int visible() const { int n = 0; for (const auto& s : sats) n += s.prn > 0; return n; }
 };
 // one decoded GBCH block (108 bits as layer 1 gives them: 13 octets and the low half of the 14th); false when it is not a GBCH message

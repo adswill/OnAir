@@ -540,12 +540,30 @@ void gbchPosition(GpsSat& s) {
 }
 
 bool parseGbch(const uint8_t* o, GpsBroadcast& g) {
-    uint8_t b[14];   // fields read most significant bit first, as in the other blocks; the half octet at the end is octet 14's low half
+    uint8_t b[14];   // fields read most significant bit first, as in the other blocks; the half octet at the end: see halfHigh
     std::memcpy(b, o, 14);
-    b[13] = (uint8_t)(b[13] << 4);
+    b[13] = g.halfHigh ? (uint8_t)(b[13] & 0xF0) : (uint8_t)(b[13] << 4);
     Br r(b, 108);
     if (r.u(1)) return false;   // escape: another (later) format
     const int seq = (int)r.u(2), msg = (int)r.u(5);
+    // the last field of T2 (satellite 5) and T3 (satellite 11) is a Doppler: keep both readings of it
+    auto lastDoppler = [&](int idx) {
+        auto sx = [](int v) { return (v & 0x80 ? v - 256 : v) * 40.0; };
+        g.dopLow[idx] = sx(((o[12] & 15) << 4) | (o[13] & 15)); g.dopHigh[idx] = sx(((o[12] & 15) << 4) | (o[13] >> 4)); g.dopPend[idx] = true;
+    };
+    // a Doppler of the same satellite in the middle of another message decides (both readings the same: nothing learnt)
+    auto check = [&](int idx, double dop) {
+        if (!g.dopPend[idx] || g.dopLow[idx] == g.dopHigh[idx]) return;
+        g.dopPend[idx] = false;
+        const bool lo = std::fabs(g.dopLow[idx] - dop) <= 80, hi = std::fabs(g.dopHigh[idx] - dop) <= 80;
+        if (lo == hi) return;
+        g.halfVotes[hi ? 1 : 0]++;
+        const int a = g.halfVotes[1], b2 = g.halfVotes[0];
+        if (!g.halfHigh && a >= 3 && a >= 3 * b2) g.halfHigh = true;
+        else if (g.halfHigh && b2 >= 3 && b2 >= 3 * a) g.halfHigh = false;
+    };
+    if (msg == 1) lastDoppler(4);
+    if (msg == 17) lastDoppler(10);
     if (g.sequence >= 0 && seq != g.sequence) {   // a new data set: the old satellite list no longer holds
         for (auto& s : g.sats) s = GpsSat{};
         g.messagesSeen = 0;
@@ -582,9 +600,9 @@ bool parseGbch(const uint8_t* o, GpsBroadcast& g) {
         g.towSec = time40(); g.fitTowSec = time40(); r.u(1); g.frameNumber = (int)r.u(19); g.hasTime = true; break;
     case 1: vis(1, 10); dop(1, 5); break;                 // T2
     case 17: vis(7, 6); vis(1, 4); dop(7, 5); break;      // T3: repeats
-    case 2: dop(6, 7); cph(1, 2); break;                  // T4
+    case 2: dop(6, 7); cph(1, 2); check(10, g.sats[10].dopplerHz); break;   // T4
     case 3: vis(11, 2); cph(3, 4); break;                 // T5
-    case 18: dop(12, 1); dop(1, 6); cph(7, 2); break;     // T6
+    case 18: dop(12, 1); dop(1, 6); cph(7, 2); check(4, g.sats[4].dopplerHz); break;   // T6
     case 19: vis(5, 2); cph(9, 4); break;                 // T7
     default: break;
     }

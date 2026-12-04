@@ -98,7 +98,9 @@ The synthetic source plays one made-up spot beam:
 - a signalling carrier: SDCCH and data bursts
 
 Scenarios: the whole beam, broadcast carrier only, noise only. Simulated signals only: no real Thuraya recording has been tested yet. The
-GPS broadcast channel's bit order inside its last half octet is my reading of the specification: a real recording will confirm it.
+specification leaves open where layer 1 puts the GPS broadcast channel's last half octet. The decoder learns it from the signal: satellites 5
+and 11 have their Doppler last in one message and again in the middle of another, and the reading that agrees is kept (it only touches the
+last few bits of each message).
 
 ## Sources
 

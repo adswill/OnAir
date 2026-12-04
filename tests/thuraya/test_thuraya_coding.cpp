@@ -175,6 +175,17 @@ int main() {
         W esc; esc.u(1, 1);
         CHECK(!P(esc), "escape bit set: not taken");
     }
+    for (int high = 0; high < 2; high++) {   // the last half octet's place is learnt: satellite 5's Doppler, last in T2, again in T6
+        struct W { uint8_t o[14] = {}; int pos = 0; void u(long v, int w) { for (int i = w - 1; i >= 0; i--, pos++) if ((v >> i) & 1) o[pos >> 3] |= (uint8_t)(0x80 >> (pos & 7)); } };
+        GpsBroadcast g;
+        auto P = [&](W w) { if (!high) w.o[13] >>= 4; return parseGbch(w.o, g); };
+        auto t2 = [&](int d5) { W w; w.u(0, 1); w.u(1, 2); w.u(1, 5); for (int i = 0; i < 10; i++) w.u(i < 6 ? 3 + i : 0, 6); for (int i = 0; i < 5; i++) w.u((i == 4 ? d5 : 1) & 0xFF, 8); return w; };
+        auto t6 = [&](int d5) { W w; w.u(0, 1); w.u(1, 2); w.u(18, 5); w.u(0, 8); for (int i = 0; i < 6; i++) w.u((i == 4 ? d5 : 2) & 0xFF, 8); w.u(0, 22); w.u(0, 22); return w; };
+        for (int k = 0; k < 4; k++) { P(t2(5 + k)); P(t6(5 + k)); }
+        P(t2(-7));
+        CHECK(g.halfHigh == (high == 1) && g.sats[4].dopplerHz == -280 && g.sats[0].dopplerHz == 40,
+              "GBCH half octet in the %s half: learnt %s, satellite 5 Doppler %.0f Hz", high ? "high" : "low", g.halfHigh ? "high" : "low", g.sats[4].dopplerHz);
+    }
     {   // cell broadcast: four blocks make a page
         CbchAssembler a;
         uint8_t page[88] = {};
