@@ -180,6 +180,11 @@ void networksView(App& a) {
         auto add = [&](const std::string& x) { if (!x.empty()) { if (!det.empty()) det += "; "; det += x; } };
         if (!d.akms.empty()) add(d.akms + (d.pmf == 2 ? ", PMF required" : d.pmf == 1 ? ", PMF" : ""));
         if (!d.country.empty()) add("country " + d.country);
+        if (!d.chanLimits.empty()) add("power limits " + d.chanLimits);
+        if (d.bssStations >= 0) add(std::to_string(d.bssStations) + " stations, channel " + std::to_string(d.bssUtilPct) + "% busy");
+        if (d.mdid >= 0) add("fast roaming (802.11r)");
+        if (d.pmf) add(d.pmf == 2 ? "protected management frames required (802.11w)" : "protected management frames supported (802.11w)");
+        if (d.twt && !d.caps.empty() && d.caps.find("TWT") == std::string::npos) add("TWT (scheduled wake-up)");
         if (d.powerConstraint >= 0) add("power constraint " + std::to_string(d.powerConstraint) + " dB");
         if (d.mdid >= 0) { char m[24]; snprintf(m, sizeof m, "mobility domain %04X", d.mdid); add(m); }
         if (d.he6Reg >= 0) add(d.he6Reg == 0 ? "indoor AP" : d.he6Reg == 1 ? "standard power AP" : "very low power AP");

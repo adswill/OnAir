@@ -548,10 +548,22 @@ struct WifiReceiver::Impl {
             a.interval = f.interval; a.cap = f.cap;
             const wifi::Elems& e = f.el;
             a.widthMhz = e.widthMhz; a.standard = e.standard; a.caps = wifi::capsText(e); a.akms = e.akms; a.pmf = e.pmf;
-            a.bssColor = e.bssColor; a.twt = e.heTwtReq || e.heTwtResp; a.eht = e.eht;
+            a.bssColor = e.bssColor; a.twt = e.heTwtReq || e.heTwtResp || e.extTwtReq || e.extTwtResp; a.eht = e.eht;
             if (!e.country.empty()) a.country = e.country;
             if (e.powerConstraint >= 0) a.powerConstraint = e.powerConstraint;
             if (e.mobility) a.mdid = e.mdid;
+            if (e.bssLoad) { a.bssStations = e.bssStations; a.bssUtilPct = (e.bssUtil * 100 + 127) / 255; a.bssAdmission = e.bssAdmission; }
+            if (e.extTwtReq || e.extTwtResp) { a.twtExt = true; a.twt = true; }
+            if (!e.chanLimits.empty()) {
+                std::string t;
+                for (const auto& c : e.chanLimits) {
+                    char bf[48];
+                    if (c.count > 1) snprintf(bf, sizeof bf, "%sch %d-%d %d dBm", t.empty() ? "" : ", ", c.first, c.first + c.count - 1, c.maxDbm);
+                    else snprintf(bf, sizeof bf, "%sch %d %d dBm", t.empty() ? "" : ", ", c.first, c.maxDbm);
+                    t += bf;
+                }
+                a.chanLimits = t;
+            }
             if (e.he6) a.he6Reg = e.he6Reg;
             if (!e.rnr.empty()) {
                 std::string t;
