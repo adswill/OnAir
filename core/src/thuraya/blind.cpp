@@ -1,0 +1,160 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
+
+#include "dect2/thuraya/blind.h"
+#include "dect2/dsp/fftutil.h"
+#include <algorithm>
+#include <cmath>
+#include <cstdio>
+#include <cstdlib>
+
+namespace dect2::blind {
+namespace {
+
+// the power spectrum of y (Hann window), length a power of two
+std::vector<double> powerSpectrum(std::vector<cf32> y) {
+    const size_t n = y.size();
+    for (size_t i = 0; i < n; i++) y[i] *= (float)(0.5 - 0.5 * std::cos(2 * M_PI * (double)i / (double)n));
+    Fft f((int)n);
+    f.forward(y.data());
+    std::vector<double> p(n);
+    for (size_t i = 0; i < n; i++) p[i] = std::norm(y[i]);
+    return p;
+}
+
+double median(std::vector<double> v) {
+    if (v.empty()) return 0;
+    std::nth_element(v.begin(), v.begin() + (long)v.size() / 2, v.end());
+    return v[v.size() / 2];
+}
+
+struct Peak { double hz = 0; double ratio = 0; };
+
+// the strongest bin of p between lo and hi Hz (signed, bins wrapped), as the sum of it and its two neighbours (a line between bins counts
+// in full) over the median of the bins within refHz of it (its own five left out): a line stands out of the local spectrum, a smooth
+// spectral shape does not. Noise alone gives about 10-12 dB at the best of a few thousand bins.
+Peak peak(const std::vector<double>& p, double rate, double lo, double hi, double refHz) {
+    const long n = (long)p.size();
+    const double bin = rate / (double)n;
+    auto at = [&](long k) { return p[(size_t)(((k % n) + n) % n)]; };
+    Peak best;
+    long bk = 0;
+    double bv = -1;
+    for (long k = (long)std::ceil(lo / bin); k <= (long)std::floor(hi / bin); k++)
+        if (at(k) > bv) { bv = at(k); bk = k; }
+    if (bv < 0) return best;
+    const long rw = std::max(16L, (long)(refHz / bin));
+    std::vector<double> ref;
+    for (long k = bk - rw; k <= bk + rw; k++) if (std::labs(k - bk) > 2) ref.push_back(at(k));
+    const double med = std::max(median(ref), 1e-30);
+    const double a = at(bk - 1), b = at(bk), c = at(bk + 1);
+    const double den = a - 2 * b + c;
+    const double d = den != 0 ? std::clamp(0.5 * (a - c) / den, -0.5, 0.5) : 0;
+    best.hz = (bk + d) * bin;
+    best.ratio = (a + b + c) / med;
+    return best;
+}
+
+std::vector<cf32> power(const std::vector<cf32>& x, int k) {
+    std::vector<cf32> y(x.size());
+    for (size_t i = 0; i < x.size(); i++) {
+        std::complex<double> v = x[i], r = 1;
+        for (int j = 0; j < k; j++) r *= v;
+        y[i] = cf32((float)r.real(), (float)r.imag());
+    }
+    return y;
+}
+
+}  // namespace
+
+Result measure(const std::vector<cf32>& xin, double rate, double widthHz) {
+    Result r;
+    size_t n = 1;
+    while (n * 2 <= xin.size()) n *= 2;
+    if (n < 4096) return r;
+    std::vector<cf32> x(xin.begin(), xin.begin() + (long)n);
+    {   // unit power, so the powers of x stay in range
+        double pw = 0;
+        for (auto v : x) pw += std::norm(v);
+        const float g = (float)(1.0 / std::sqrt(std::max(pw / (double)n, 1e-30)));
+        for (auto& v : x) v *= g;
+    }
+    const double nyq = rate / 2;
+    // 1) the symbol rate: a line in the spectrum of |x|^2 between 0.4 and 1.8 times the width
+    {
+        std::vector<cf32> e(n);
+        double m = 0;
+        for (size_t i = 0; i < n; i++) m += std::norm(x[i]);
+        m /= (double)n;
+        for (size_t i = 0; i < n; i++) e[i] = cf32((float)(std::norm(x[i]) - m), 0.f);
+        const auto p = powerSpectrum(e);
+        const double lo = 0.4 * widthHz, hi = std::min(1.8 * widthHz, 0.95 * nyq);
+        const Peak pk = peak(p, rate, lo, hi, 0.1 * widthHz);
+        r.rateDb = (float)(10 * std::log10(std::max(pk.ratio, 1e-9)));
+        if (pk.ratio > 80) { r.rateFound = true; r.symRate = pk.hz; }
+    }
+    // 2) the order: the lowest power with a line (search where k x a carrier offset of up to 0.15 x the width can put it)
+    const double offMax = std::max(0.15 * widthHz, 200.0);
+    for (int k : {2, 4, 8}) {
+        const auto p = powerSpectrum(power(x, k));
+        const double span = std::min(k * offMax, 0.95 * nyq);
+        const Peak pk = peak(p, rate, -span, span, 0.1 * widthHz);
+        if (pk.ratio > 100) {
+            r.order = k; r.offHz = pk.hz / k; r.orderDb = (float)(10 * std::log10(pk.ratio));
+            if (k == 4 && r.rateFound) {   // pi/4-QPSK: twin lines in x^4, the symbol rate apart (4 x the offset +- half the rate)
+                const double tol = 0.03 * r.symRate;
+                Peak side[2];
+                for (int i = 0; i < 2; i++) {
+                    const double c = pk.hz + (i ? 1.0 : -1.0) * r.symRate;
+                    side[i] = peak(p, rate, c - tol, c + tol, 0.1 * widthHz);
+                }
+                // the strongest x^4 line of QPSK sits at 4 x the offset with weaker lines on both sides; of pi/4-QPSK, two equal lines a rate
+                // apart, and on the far side of each only the much weaker ones
+                const Peak& best = side[0].ratio > side[1].ratio ? side[0] : side[1];
+                const Peak& other = side[0].ratio > side[1].ratio ? side[1] : side[0];
+                if (best.ratio > 100 && best.ratio > pk.ratio / 4 && other.ratio < best.ratio / 10) { r.pi4 = true; r.offHz = (pk.hz + best.hz) / 8; }
+            }
+            break;
+        }
+        if (k == 2) {   // MSK / GMSK: two lines in x^2 (2 x offset +- half the rate); |x|^2 is flat, so no rate line is expected
+            const double s2 = std::min(2 * offMax + 1.2 * widthHz, 0.95 * nyq);
+            const Peak a = peak(p, rate, -s2, s2, 0.1 * widthHz);
+            if (a.ratio > 100) {
+                const double lo = 0.3 * widthHz, hi = 1.6 * widthHz;
+                Peak b;
+                const Peak b1 = peak(p, rate, a.hz + lo, std::min(a.hz + hi, 0.95 * nyq), 0.1 * widthHz);
+                const Peak b2 = peak(p, rate, std::max(a.hz - hi, -0.95 * nyq), a.hz - lo, 0.1 * widthHz);
+                b = b1.ratio > b2.ratio ? b1 : b2;
+                if (b.ratio > 100 && b.ratio > a.ratio / 6) {
+                    r.msk = true; r.order = 2; r.symRate = std::fabs(a.hz - b.hz); r.rateFound = true;
+                    r.offHz = (a.hz + b.hz) / 4; r.orderDb = (float)(10 * std::log10(std::min(a.ratio, b.ratio)));
+                    break;
+                }
+            }
+        }
+    }
+    return r;
+}
+
+std::string text(const Result& r) {
+    char rs[64] = "";
+    if (r.rateFound) {
+        if (r.symRate >= 1e6) snprintf(rs, sizeof rs, "%.3f Msymbol/s", r.symRate / 1e6);
+        else if (r.symRate >= 1e4) snprintf(rs, sizeof rs, "%.2f ksymbol/s", r.symRate / 1e3);
+        else snprintf(rs, sizeof rs, "%.0f symbol/s", r.symRate);
+    }
+    std::string mod;
+    if (r.msk) mod = "MSK or GMSK";
+    else if (r.pi4) mod = "pi/4-QPSK";
+    else if (r.order == 2) mod = "BPSK";
+    else if (r.order == 4) mod = "QPSK (or square QAM)";
+    else if (r.order == 8) mod = "8PSK (or pi/4-QPSK)";
+    std::string t = "measured from the signal: ";
+    if (!mod.empty() && r.rateFound) t += mod + " at " + rs;
+    else if (!mod.empty()) t += mod + ", symbol rate not found";
+    else if (r.rateFound) t += std::string(rs) + ", no phase line (16QAM or higher, FSK, or too weak)";
+    else return "measured from the signal: no symbol-rate or phase line (noise-like: OFDM, spread spectrum, analogue, or too weak)";
+    return t;
+}
+
+} // namespace dect2::blind

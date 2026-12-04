@@ -6,6 +6,7 @@
 #include "dect2/thuraya/gmr1_l1.h"
 #include "dect2/thuraya/gmr1_phy.h"
 #include "dect2/thuraya/nb_ntn.h"
+#include "dect2/thuraya/blind.h"
 #include "dect2/nr/nr_phy.h"
 #include "dect2/dsp/exact_resampler.h"
 #include "dect2/dsp/fftutil.h"
@@ -492,13 +493,13 @@ struct ThurayaReceiver::Impl {
         gridKnown = false; gridShift = 0; gridCand = 1e9; addDb = 0.6f;
         noLockUntil.clear();
         pendingAssign.clear(); shiftVotes.clear(); chanShift = 0; invert = false; invertFlips = 0; mirrorProven = false;
-        otherSeen.clear(); wideRanges.clear(); std::fill(std::begin(gpsWarned), std::end(gpsWarned), false); segSeen.clear(); accessNoted.clear(); nb.active = false; nb.buf.clear(); nbTried.clear(); nbQueue.clear(); nrp.active = false; nrp.buf.clear(); nrTried.clear();
+        otherSeen.clear(); wideRanges.clear(); std::fill(std::begin(gpsWarned), std::end(gpsWarned), false); segSeen.clear(); accessNoted.clear(); nb.active = false; nb.buf.clear(); nbTried.clear(); nbQueue.clear(); nrp.active = false; nrp.buf.clear(); nrTried.clear(); bp.active = false; bp.buf.clear(); bp.pre.clear(); bpTried.clear();
     }
 
     void clearResults() {
         beams.clear(); events.clear(); cbchTexts.clear();
         ThurayaTelemetry z; tel = z;
-        otherSeen.clear(); std::fill(std::begin(gpsWarned), std::end(gpsWarned), false); segSeen.clear(); accessNoted.clear(); nb.active = false; nb.buf.clear(); nbTried.clear(); nbQueue.clear(); nrp.active = false; nrp.buf.clear(); nrTried.clear();
+        otherSeen.clear(); std::fill(std::begin(gpsWarned), std::end(gpsWarned), false); segSeen.clear(); accessNoted.clear(); nb.active = false; nb.buf.clear(); nbTried.clear(); nbQueue.clear(); nrp.active = false; nrp.buf.clear(); nrTried.clear(); bp.active = false; bp.buf.clear(); bp.pre.clear(); bpTried.clear();
         for (auto& c : chans) {
             ThurayaCarrier z2; z2.role = c->tel.role; c->tel = z2;
             c->beam = -1;
@@ -586,6 +587,53 @@ struct ThurayaReceiver::Impl {
             }
     }
     std::vector<double> nbTried, nbQueue;
+    // the blind measurement of one unknown carrier (symbol rate and modulation order, nothing of its content): moved to 0 Hz and resampled
+    // to about 4 x its width, 2^16 samples or more
+    // (first a triangle-window decimation by d to 8 x that rate or more, so the resampler's filter stays short)
+    struct BlindProbe { bool active = false; double offHz = 0, ph = 0, rate = 0, widthHz = 0; size_t need = 0; int d = 1; ExactResampler rs;
+                        std::vector<cf32> pre, buf; } bp;
+    std::vector<double> bpTried;
+    void bpFeed(const cf32* x, size_t n) {
+        const double w = -2 * kPi * bp.offHz / fs;
+        std::vector<cf32> m(n);
+        for (size_t i = 0; i < n; i++) {
+            const cf32 v = invert ? std::conj(x[i]) : x[i];
+            m[i] = v * cf32((float)std::cos(bp.ph), (float)std::sin(bp.ph));
+            bp.ph = std::remainder(bp.ph + w, 2 * kPi);
+        }
+        if (bp.d > 1) {
+            bp.pre.insert(bp.pre.end(), m.begin(), m.end());
+            const size_t d = (size_t)bp.d, len = 2 * d - 1;
+            std::vector<cf32> dec;
+            size_t i = 0;
+            for (; i + len <= bp.pre.size(); i += d) {
+                cf32 a(0.f, 0.f);
+                for (size_t j = 0; j < len; j++) a += bp.pre[i + j] * (float)(j < d ? j + 1 : len - j);
+                dec.push_back(a / (float)(d * d));
+            }
+            bp.pre.erase(bp.pre.begin(), bp.pre.begin() + (long)i);
+            m.swap(dec);
+        }
+        if (bp.rs.passthrough()) bp.buf.insert(bp.buf.end(), m.begin(), m.end());
+        else bp.rs.process(m.data(), m.size(), bp.buf);
+        if (bp.buf.size() < bp.need) return;
+        bp.active = false;
+        const blind::Result r = blind::measure(bp.buf, bp.rate, bp.widthHz);
+        bp.buf.clear(); bp.buf.shrink_to_fit();
+        std::string t = blind::text(r);
+        // forms worth naming: a GMR-1 carrier off the grid, an Inmarsat-C carrier
+        if (r.rateFound && std::fabs(r.symRate / kSymRate - 1) < 0.015) t += " (the GMR-1 symbol rate)";
+        else if (r.order == 2 && !r.msk && std::fabs(r.symRate / 1200 - 1) < 0.02) t += " (the form of an Inmarsat-C carrier)";
+        for (auto& e : otherSeen)
+            if (std::fabs(e.offsetHz - bp.offHz) < 0.25 * bp.widthHz + 2e3 && e.confirmed.empty()) {
+                e.confirmed = e.fit + "; " + t;
+                e.fit = e.confirmed;
+                char b[400];
+                snprintf(b, sizeof b, "unknown signal at %.4f MHz, %s", ((dialHz > 0 ? dialHz : 0) + bp.offHz + r.offHz - sigOff) / 1e6, t.c_str());
+                addEvent(0, 0, b);
+                break;
+            }
+    }
     // n carriers of 180 kHz side by side, 180 kHz (in-band grid) or 200 kHz (standalone channels) apart: their width at half power
     static bool nbSideBySide(double w, int& n, int& spacing) {
         for (int nn = 2; nn <= 8; nn++)
@@ -782,6 +830,23 @@ struct ThurayaReceiver::Impl {
                     nrp.active = true; nrp.lo = m->offsetHz - m->widthKhz * 500; nrp.hi = m->offsetHz + m->widthKhz * 500; nrp.buf.clear();
                 }
             }
+            // anything else not yet known (and not a tone): measure its symbol rate and modulation once, one at a time
+            if (m->scans >= 3 && m->confirmed.empty() && !bp.active && m->widthKhz >= 1.5 && m->widthKhz < 3000 &&
+                m->fit.find("a tone") == std::string::npos && m->fit.find("NB-IoT") == std::string::npos &&
+                m->fit.rfind("a GMR-1 3G packet carrier", 0) != 0) {
+                bool tried = false;
+                for (double f : bpTried) if (std::fabs(f - m->offsetHz) < std::max(3e3, 0.3 * m->widthKhz * 1000)) tried = true;
+                if (!tried) {
+                    bpTried.push_back(m->offsetHz);
+                    bp.active = true; bp.offHz = m->offsetHz; bp.ph = 0; bp.buf.clear();
+                    bp.widthHz = m->widthKhz * 1000;
+                    bp.rate = std::min(fs, std::max(4 * bp.widthHz, 8000.0));
+                    bp.need = (size_t)std::clamp(4 * bp.rate, 65536.0, 262144.0);
+                    bp.d = std::max(1, (int)std::floor(fs / (8 * bp.rate)));
+                    bp.pre.clear();
+                    bp.rs.configure(fs / bp.d, bp.rate, 8);
+                }
+            }
             if (!nb.active && !nbQueue.empty()) {
                 nb.active = true; nb.offHz = nbQueue.front(); nb.ph = 0; nb.buf.clear();
                 nbQueue.erase(nbQueue.begin());
@@ -808,7 +873,8 @@ struct ThurayaReceiver::Impl {
         bool locked = false;
         for (auto& c : chans) if (c->locked && c->role == 1) locked = true;
         if (!locked) {
-            double best = -1, bestShift = 0, cur = -1;
+            double best = -1e30, bestShift = 0, cur = -1e30, sum = 0;
+            int nsh = 0;
             const double saved = gridShift;
             const double step = std::max(binHz, 250.0);
             // each channel weighted by how far its whole width stands over the floor: in a wide capture most channels are empty, and their
@@ -826,25 +892,32 @@ struct ThurayaReceiver::Impl {
                 // a carrier's power sits in its middle (RRC, 0.35 roll-off: 15.8 kHz each side), the gaps between carriers are low: the centre
                 // against the higher of its two edges (symmetric, so no shift is favoured). A channel on the edge of a wide flat signal (an
                 // NB-NTN carrier) has one edge low and one high: against the higher one it counts for nothing, where against their mean it
-                // pulled the grid half a channel off
+                // pulled the grid half a channel off. Each carrier votes about equally (its weight stops growing at 3 dB over the floor, its
+                // contrast is taken relative to its own power; under 0.4 dB over the floor it has no vote): weighted by power, one strong carrier off the grid (a 36 kHz one 11.7 kHz off)
+                // outvoted the broadcast carrier and pulled the grid with it
                 for (int k = k0; k <= k1; k++) {
                     const double cc = chanCentre(k);
-                    const double w = std::max(0.0, binPower(cc, 12e3) / floorBin - 1);
-                    pw.push_back(w * (binPower(cc, 8e3) - std::max(binPower(cc + 15625, 2.5e3), binPower(cc - 15625, 2.5e3))));
+                    const double w = std::clamp((binPower(cc, 12e3) / floorBin - 1.1) / 0.9, 0.0, 1.0);   // empty channels (the max of two noisy edges is biased high) get no vote
+                    const double c8 = binPower(cc, 8e3), e = std::max(binPower(cc + 15625, 2.5e3), binPower(cc - 15625, 2.5e3));
+                    pw.push_back(w * (c8 - e) / std::max(c8 + e, 1e-30));
                 }
                 double sh = 0;
                 for (double v : pw) sh += v;   // not clipped: a linear high-pass of the spectrum, zero on noise and on slow ripple
+                sum += sh; nsh++;
                 if (sh > best) { best = sh; bestShift = s; }
                 if (std::fabs(s - saved) < step / 2) cur = sh;
             }
             // weak carriers make the best offset wander; every change empties the unlocked channels, so a new offset has to win clearly in two
             // scans running (the FCCH search covers a few kHz of error anyway)
             gridShift = saved;
-            if (best > 0 && (!gridKnown || best > 1.15 * cur)) {
+            // each centred carrier adds up to about 1: the grid is known once the best offset stands a third of a carrier over the average
+            // offset, and a new one has to beat the current one by a tenth of a carrier (or 15 %)
+            const bool clear = nsh > 0 && best - sum / nsh > 0.3;
+            if (clear && (!gridKnown || best > cur + std::max(0.1, 0.15 * std::fabs(cur)))) {
                 if (!gridKnown || std::fabs(bestShift - gridCand) < 1.5 * step) { gridShift = bestShift; gridCand = 1e9; }
                 else gridCand = bestShift;
             } else gridCand = 1e9;
-            gridKnown = gridKnown || best > 0;
+            gridKnown = gridKnown || clear;
             if (std::fabs(gridShift - saved) > 1.0)
                 for (auto& c : chans) if (!c->locked) { retune(*c); c->base += (int64_t)c->buf.size(); c->buf.clear(); }   // old samples were mixed elsewhere
         }
@@ -937,6 +1010,7 @@ struct ThurayaReceiver::Impl {
         if (!isReady) return;
         if (nb.active) nbFeed(x, n);
         if (nrp.active) nrFeed(x, n);
+        if (bp.active) bpFeed(x, n);
         while (n > 0) {
             const size_t need = (size_t)NF - inFill;
             const size_t take = std::min(need, n);

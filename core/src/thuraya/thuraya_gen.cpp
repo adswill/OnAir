@@ -9,6 +9,7 @@
 #include "dect2/nr/nr_phy.h"
 #include "dect2/dsp/exact_resampler.h"
 #include "dect2/dsp/gen_util.h"
+#include "dect2/dsp/rrc.h"
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -313,7 +314,8 @@ public:
         inclined_ = cfg.modeOpt[2] != 0;
         access_ = (unsigned)cfg.modeOpt[3] & 0xFFFF;
         nbIot_ = std::clamp(cfg.modeOpt[4], 0, 2);
-        nr_ = cfg.modeOpt[5] != 0;   // NB-IoT cells: 0, 1 or 2 (side by side, 200 kHz apart)
+        nr_ = cfg.modeOpt[5] != 0;
+        unk_ = cfg.modeOpt[6] != 0;
         const int bOff = cfg.modeOpt[1] ? cfg.modeOpt[1] : -2;
         const int base = 480;
         struct Plan { int off; int role; };
@@ -361,6 +363,7 @@ public:
         }
         if (nbIot_) addNbIot(out, n);
         if (nr_) addNr(out, n);
+        if (unk_) addUnknown(out, n);
         if (sigma_ > 0.f) {
             // the shared noise table, turned by a new random frequency every 4096 samples: read from a table alone, the averaged spectrum keeps
             // the table's own ripple (a few per cent per bin), which real noise does not have
@@ -380,6 +383,43 @@ public:
         }
     }
 private:
+    // an unknown carrier for the blind measurement: QPSK at kThurayaGenUnkRate, root raised cosine 0.35, made at sps samples per symbol
+    // (enough for the resampler's at most 4 x up), then moved to kThurayaGenUnkHz; about 12 dB over the noise in its band
+    void addUnknown(cf32* out, size_t n) {
+        const int span = 8;
+        if (!unkRs_) {
+            unkSps_ = std::max(4, (int)std::ceil(rate_ / (kThurayaGenUnkRate * 3.5)));
+            unkRs_ = std::make_unique<ExactResampler>();
+            unkRs_->configure(unkSps_ * kThurayaGenUnkRate, rate_, 8);
+            unkSym_.assign(2 * span + 1, cf32(0.f, 0.f));
+        }
+        const int sps = unkSps_;
+        while (unkBuf_.size() - unkPos_ < n) {
+            // one symbol at a time: the newest enters the history, and the sps samples of the pulse sum around the middle one come out
+            std::vector<cf32> sh;
+            sh.reserve((size_t)(256 * sps));
+            for (int k = 0; k < 256; k++) {
+                const int v = (int)(unkRng_() & 3);
+                unkSym_.erase(unkSym_.begin());
+                unkSym_.push_back(cf32(v & 1 ? -0.7071f : 0.7071f, v & 2 ? -0.7071f : 0.7071f));
+                for (int j = 0; j < sps; j++) {
+                    cf32 acc(0.f, 0.f);
+                    for (int m = 0; m <= 2 * span; m++) acc += unkSym_[(size_t)m] * (float)dsp::rrc((double)j / sps + span - m, 0.35);
+                    sh.push_back(acc);
+                }
+            }
+            std::vector<cf32> o;
+            unkRs_->process(sh.data(), sh.size(), o);
+            unkBuf_.insert(unkBuf_.end(), o.begin(), o.end());
+        }
+        const double w = 2 * kPi * (kThurayaGenUnkHz - kThurayaGenDialHz + cfg_.cfoHz) / rate_;
+        const cf32 step((float)std::cos(w), (float)std::sin(w));
+        const float g = sigma_ * (float)std::sqrt(32.0 * 1.35 * kThurayaGenUnkRate / rate_);
+        for (size_t i = 0; i < n; i++) { out[i] += unkBuf_[unkPos_ + i] * unkRot_ * g; unkRot_ *= step; }
+        unkRot_ /= std::abs(unkRot_);
+        unkPos_ += n;
+        if (unkPos_ > 1 << 20) { unkBuf_.erase(unkBuf_.begin(), unkBuf_.begin() + (long)unkPos_); unkPos_ = 0; }
+    }
     // a 5G NR cell (as an NR-NTN carrier would be): 15 kHz subcarriers, 4 SSBs every 20 ms, the rest of its 256 subcarriers loaded,
     // made at 3.84 Msps one frame at a time, moved to SS_REF kThurayaGenNrSsRefHz, about 8 dB over the noise per Hz
     void addNr(cf32* out, size_t n) {
@@ -641,6 +681,13 @@ private:
     int64_t nbK_ = 0;
     std::vector<NbCell> nbCells_;
     bool nr_ = false;
+    bool unk_ = false;
+    std::unique_ptr<ExactResampler> unkRs_;
+    std::vector<cf32> unkBuf_, unkSym_;
+    int unkSps_ = 4;
+    size_t unkPos_ = 0;
+    cf32 unkRot_{1.f, 0.f};
+    std::mt19937 unkRng_{99};
     std::unique_ptr<ExactResampler> nrRs_;
     std::vector<cf32> nrBuf_;
     size_t nrPos_ = 0;

@@ -9,6 +9,8 @@
 #include "dect2/thuraya/gmr1_l3.h"
 #include "dect2/thuraya/gmr1_phy.h"
 #include "dect2/thuraya/nb_ntn.h"
+#include "dect2/thuraya/blind.h"
+#include "dect2/dsp/rrc.h"
 #include "dect2/nbiot/nbiot_phy.h"
 #include <cmath>
 #include <cstring>
@@ -308,6 +310,49 @@ int main() {
         std::vector<std::complex<float>> x(1536000);
         for (auto& v : x) v = {n01(rng), n01(rng)};
         CHECK(dect2::nbntn::readCell(x).pci < 0, "NB reader on noise finds no cell");
+    }
+    {   // blind measurement of an unknown carrier: symbol rate and modulation order from the signal alone, at 3 dB in its band
+        const double rs = 10500, fsb = 4 * rs;
+        auto make = [&](int kind, double snrDb, unsigned seed) {   // 2 BPSK, 4 QPSK, 8 8PSK, 5 pi/4-QPSK, 1 MSK, 0 noise
+            std::mt19937 g(seed);
+            std::normal_distribution<double> nd(0, 1);
+            const size_t n = 131072, ns = n / 4 + 20;
+            std::vector<std::complex<double>> s(n), sy(ns);
+            double ph = 0, rot = 0;
+            for (size_t k = 0; k < ns; k++) {
+                const int v = (int)(g() & 7);
+                rot += M_PI / 4;
+                sy[k] = kind == 5 ? std::polar(1.0, (v % 4) * M_PI / 2 + rot) : std::polar(1.0, kind > 1 ? (v % kind) * 2 * M_PI / kind : 0.0);
+            }
+            for (size_t i = 0; i < n; i++) {
+                if (kind == 1) continue;
+                const double t = i / 4.0;
+                for (long k = (long)t - 8; k <= (long)t + 8; k++) if (k >= 0) s[i] += sy[(size_t)k] * dect2::dsp::rrc(t - (double)k, 0.35);
+            }
+            if (kind == 1) {   // MSK: +-pi/2 per symbol
+                int b = 1;
+                ph = 0;
+                for (size_t i = 0; i < n; i++) { if (i % 4 == 0) b = (g() & 1) ? 1 : -1; ph += b * M_PI / 8; s[i] = std::polar(1.0, ph); }
+            }
+            std::vector<dect2::cf32> x(n);
+            const double nsd = std::sqrt(std::pow(10, -snrDb / 10) * 0.125);
+            for (size_t i = 0; i < n; i++) {
+                const std::complex<double> v = (kind ? s[i] * std::polar(1.0, 2 * M_PI * 700 * (double)i / fsb) : 0.0) + std::complex<double>(nd(g), nd(g)) * (kind ? nsd : 1.0);
+                x[i] = dect2::cf32((float)v.real(), (float)v.imag());
+            }
+            return dect2::blind::measure(x, fsb, rs);
+        };
+        const struct { int kind; const char* want; } cases[] = {
+            {2, "BPSK at 10.50 ksymbol/s"}, {4, "QPSK (or square QAM) at 10.50 ksymbol/s"}, {8, "8PSK (or pi/4-QPSK) at 10.50 ksymbol/s"},
+            {5, "pi/4-QPSK at 10.50 ksymbol/s"}, {1, "MSK or GMSK at 10.50 ksymbol/s"}};
+        for (const auto& c : cases) {
+            const auto r = make(c.kind, 3, 11 + (unsigned)c.kind);
+            const std::string t = dect2::blind::text(r);
+            CHECK(t.find(c.want) != std::string::npos && std::fabs(r.offHz - 700) < 30, "blind: kind %d -> %s (offset %.0f Hz)", c.kind, t.c_str(), r.offHz);
+        }
+        int falseHits = 0;
+        for (unsigned sd = 0; sd < 10; sd++) { const auto r = make(0, 0, 200 + sd); if (r.rateFound || r.order) falseHits++; }
+        CHECK(falseHits == 0, "blind: noise alone shows no line (%d of 10)", falseHits);
     }
     return testSummary("thuraya_coding");
 }

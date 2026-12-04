@@ -73,6 +73,11 @@ every carrier of the spot beam you are in, and the receiver works on all of them
     searched for SS blocks at every point of the global sync raster inside it (N x 1.2 MHz + 50 / 150 / 250 kHz, 38.104 5.4.3.1),
     15 and 30 kHz subcarriers, with the NR mode's own search: PCI, where the SS block is, and its MIB (frame number, barred, whether
     a SIB1 is announced). Needs a sample rate that holds the signal (10 Msps for a 5 MHz carrier).
+  - Any other unknown carrier (1.5 kHz to 3 MHz wide, seen in three scans): measured once from the signal alone, nothing of its
+    content read. The symbol rate is the spectral line of |x|^2; the modulation order is the lowest power of x with a line (x^2 BPSK,
+    x^4 QPSK or square QAM, x^8 8PSK); twin lines a symbol rate apart in x^4 mark pi/4-QPSK, twin lines in x^2 MSK / GMSK. Tested
+    down to 0 dB in the carrier's band; noise alone shows no line. The GMR-1 rate (23.4 ksymbol/s) and the Inmarsat-C form (BPSK,
+    1200 symbol/s) are named.
   - GMR-1 3G broadcast carriers: a carrier on the grid with nothing decoded is searched for the GMR-1 3G frequency correction burst
     (FCCH3: the same chirp, twelve timeslots long; TS 101 376-5-4 V3.2.1 clause 8.2.1) every 10 s. One that has it is listed under "not
     known to the decoder" (found down to about 0.5 dB over the floor).

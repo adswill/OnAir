@@ -2674,3 +2674,11 @@ New mode Thuraya (Satellites; family 911, standard 913): receive only, every car
 - Several NB carriers side by side (n = 2..8, 180 or 200 kHz apart) are named as such, and each centre is probed in turn.
 - 5G NR probe: unknown signals 3 MHz or wider, empty and seen in three scans, are searched for SS blocks on the global sync raster
   (15 and 30 kHz subcarriers); PCI, SSB frequency and MIB shown. Test signal adds an NR cell (PCI 517 at 1542.25 MHz).
+- Blind measurement of unknown carriers (core/src/thuraya/blind.cpp): symbol rate from the |x|^2 line, modulation order from x^2 / x^4 /
+  x^8 lines, pi/4-QPSK and MSK from twin lines. Lines judged against the local spectrum, not the whole band (a shaped x^2 spectrum of
+  QPSK looked like a line against the global median). Correct for BPSK, QPSK, 8PSK, pi/4-QPSK, MSK down to 0 dB; 16QAM reads as QPSK.
+- Bug found by the new test carrier (36 kHz QPSK, 11.7 kHz off the grid, 7 dB stronger than the broadcast carrier): the grid search
+  weighted channels by power, so the strong off-grid carrier pulled the grid and the beam never locked. Each carrier now votes about
+  equally (weight capped at 3 dB, contrast (c - e) / (c + e)); the grid counts as known when the best offset beats the average one.
+- Test-signal lesson: the resampler refuses more than 4x up, so a carrier made at 144 kHz came out unresampled at 1 Msps; the blind
+  measurement read it correctly as 250 ksymbol/s, which is how it was found.

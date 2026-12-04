@@ -153,6 +153,25 @@ int main() {
         CHECK(nrOk == 1, "5G NR cell found in a wide signal (%s)", t.otherSignals.empty() ? "" : t.otherSignals[0].fit.c_str());
         CHECK(t.state == 3, "beam decoded beside a 5G NR cell (state %d)", t.state);
     }
+    {   // an unknown carrier beside the beam: its symbol rate and modulation measured from the signal (nothing of its content)
+        SynthConfig c; c.snrDb = 12; c.modeOpt[0] = 1; c.modeOpt[6] = 1;
+        auto syn = makeThurayaSynth(c, 1e6);
+        ThurayaReceiver rx; rx.configure(1e6); rx.setDialFreqHz(kThurayaGenDialHz);
+        std::vector<cf32> b(32768);
+        for (size_t n = 0; n < (size_t)(16 * 1e6); n += b.size()) { syn->generate(b.data(), b.size()); rx.feed(b.data(), b.size()); }
+        ThurayaTelemetry t; rx.telemetry(t, 0);
+        int ok = 0;
+        std::string seen;
+        for (const auto& o : t.otherSignals) {
+            seen += o.fit + " / ";
+            if (o.confirmed.find("measured from the signal: QPSK (or square QAM) at 36.0") != std::string::npos && std::fabs(o.freqMhz - kThurayaGenUnkHz / 1e6) < 0.01) ok++;
+        }
+        CHECK(ok == 1, "unknown carrier measured: QPSK at 36 ksymbol/s (%s)", seen.c_str());
+        int ev = 0;
+        for (const auto& e : t.events) if (e.text.rfind("unknown signal at 1539.70", 0) == 0) ev++;
+        CHECK(ev == 1, "one event for the measured carrier (%d)", ev);
+        CHECK(t.state == 3, "beam decoded beside an unknown carrier (state %d)", t.state);
+    }
     {   // ordinary phones barred, three special classes open: one event says which
         SynthConfig c; c.snrDb = 12; c.modeOpt[0] = 1; c.modeOpt[3] = 0xA7FF;   // classes 0 - 9, emergency calls, 13 and 15 barred
         auto syn = makeThurayaSynth(c, 1e6);
