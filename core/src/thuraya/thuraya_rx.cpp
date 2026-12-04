@@ -5,7 +5,7 @@
 #include "dect2/thuraya/thuraya_rx.h"
 #include "dect2/thuraya/gmr1_l1.h"
 #include "dect2/thuraya/gmr1_phy.h"
-#include "dect2/thuraya/nbiot.h"
+#include "dect2/thuraya/nb_ntn.h"
 #include "dect2/dsp/exact_resampler.h"
 #include "dect2/dsp/fftutil.h"
 #include "dect2/results/results_io.h"
@@ -283,7 +283,7 @@ int nsssCellId(const std::vector<cf>& x, int sub5, double& fHz, float& score) {
 // (one antenna port assumed), then every place of the first frame in the 64-frame cycle is tried (piece and phase pattern follow from
 // it); each 640 ms block in the buffer is decoded on its own. Decoded = CRC passes (1 or 2 antenna ports) and over 75 % of the hard
 // decisions agree with the re-encoded block (noise: never in tests). sfn: the first frame's number when found.
-bool mibNbRead(const std::vector<cf>& x, int sub5, double fHz, int cellId, nbiot::MibNb& out, int& ports, int& sfn) {
+bool mibNbRead(const std::vector<cf>& x, int sub5, double fHz, int cellId, nbntn::MibNb& out, int& ports, int& sfn) {
     constexpr double fsN = 1.92e6;
     static const int st[14] = {0, 138, 275, 412, 549, 686, 823, 960, 1098, 1235, 1372, 1509, 1646, 1783};
     const size_t T = 19200;
@@ -294,7 +294,7 @@ bool mibNbRead(const std::vector<cf>& x, int sub5, double fHz, int cellId, nbiot
     std::vector<cf> sym(128);
     std::complex<float> ref[14][12];
     for (int l = 0; l < 14; l++)
-        for (int k = 0; k < 12; k++) ref[l][k] = nbiot::nrsRe(l, k, cellId) ? nbiot::nrsValue(l, k, cellId, 0) : std::complex<float>(0);
+        for (int k = 0; k < 12; k++) ref[l][k] = nbntn::nrsRe(l, k, cellId) ? nbntn::nrsValue(l, k, cellId, 0) : std::complex<float>(0);
     for (size_t s0 = sub0; s0 + 1920 <= x.size(); s0 += T) {
         std::complex<float> g[14][12];
         for (int l = 3; l <= 13; l++) {
@@ -315,7 +315,7 @@ bool mibNbRead(const std::vector<cf>& x, int sub5, double fHz, int cellId, nbiot
         for (int l = 3; l <= 13; l++) {
             const std::complex<float> hl = h[0] + (h[1] - h[0]) * (float)((l - 5.5) / 7.0);
             for (int k = 0; k < 12; k++)
-                if (nbiot::npbchDataRe(l, k, cellId)) d[(size_t)i++] = g[l][k] * std::conj(hl);
+                if (nbntn::npbchDataRe(l, k, cellId)) d[(size_t)i++] = g[l][k] * std::conj(hl);
         }
         fr.push_back(d);
     }
@@ -323,12 +323,12 @@ bool mibNbRead(const std::vector<cf>& x, int sub5, double fHz, int cellId, nbiot
     float scale = 0;
     for (auto& d : fr) for (auto& v : d) scale += std::fabs(v.real()) + std::fabs(v.imag());
     scale = 200.f * (float)fr.size() / std::max(scale, 1e-30f);
-    const auto c = nbiot::gold((uint32_t)cellId, 1600);
+    const auto c = nbntn::gold((uint32_t)cellId, 1600);
     std::array<std::array<std::complex<float>, 100>, 8> th;
     float bestAgree = 0;
     for (int rot = 1; rot >= 0; rot--) {   // the per-frame rotation (Release 14 on), then none (early Release 13 cells)
         for (int f = 0; f < 8; f++) {
-            th[(size_t)f] = nbiot::npbchTheta(cellId, f);
+            th[(size_t)f] = nbntn::npbchTheta(cellId, f);
             if (!rot) th[(size_t)f].fill(std::complex<float>(1.f, 0.f));
         }
         for (int h64 = 0; h64 < 64; h64++) {
@@ -353,9 +353,9 @@ bool mibNbRead(const std::vector<cf>& x, int sub5, double fHz, int cellId, nbiot
                 std::vector<uint8_t> mib;
                 int p = 0;
                 float agree = 0;
-                if (nbiot::npbchDecode(soft, mib, p, agree) && agree > 0.75f && agree > bestAgree) {
+                if (nbntn::npbchDecode(soft, mib, p, agree) && agree > 0.75f && agree > bestAgree) {
                     bestAgree = agree;
-                    out = nbiot::parseMibNb(mib);
+                    out = nbntn::parseMibNb(mib);
                     ports = p;
                     // the buffer's first frame is frame h64 of a cycle whose high bits are those of group gi
                     sfn = ((out.sfnMsb - gi) & 15) * 64 + h64;
@@ -370,14 +370,14 @@ bool mibNbRead(const std::vector<cf>& x, int sub5, double fHz, int cellId, nbiot
 // SIB1-NB (36.213 16.4.1.3 - 16.4.1.5.2): with the MIB read (frame number, schedule, deployment, one antenna port), every subframe 4 that
 // carries it is taken: 8 parts per repetition (every other frame for 16 frames), each repetition descrambled from its own first frame,
 // all summed, then CRC24A and the network fields (BCCH-DL-SCH-Message-NB up to the band). sfn0: the buffer's first frame.
-bool sib1NbRead(const std::vector<cf>& x, int sub5, double fHz, int cellId, const nbiot::MibNb& mib, int ports, int sfn0, nbiot::Sib1Nb& out) {
+bool sib1NbRead(const std::vector<cf>& x, int sub5, double fHz, int cellId, const nbntn::MibNb& mib, int ports, int sfn0, nbntn::Sib1Nb& out) {
     constexpr double fsN = 1.92e6;
     static const int st[14] = {0, 138, 275, 412, 549, 686, 823, 960, 1098, 1235, 1372, 1509, 1646, 1783};
-    const int reps = nbiot::sib1Reps(mib.sib1Sched), tbs = nbiot::sib1Tbs(mib.sib1Sched);
+    const int reps = nbntn::sib1Reps(mib.sib1Sched), tbs = nbntn::sib1Tbs(mib.sib1Sched);
     if (ports != 1 || reps == 0 || tbs == 0 || sfn0 < 0) return false;
     const int dataStart = mib.opMode <= 1 ? 3 : 0;
     int nRe = 0;
-    for (int l = 0; l < 14; l++) for (int k = 0; k < 12; k++) nRe += nbiot::sib1DataRe(l, k, cellId, 1, dataStart);
+    for (int l = 0; l < 14; l++) for (int k = 0; k < 12; k++) nRe += nbntn::sib1DataRe(l, k, cellId, 1, dataStart);
     const int E = 8 * 2 * nRe;
     const size_t T = 19200;
     const size_t sub0 = (size_t)((sub5 - 9600 + (int)T) % (int)T);
@@ -390,7 +390,7 @@ bool sib1NbRead(const std::vector<cf>& x, int sub5, double fHz, int cellId, cons
         for (size_t f = 0; sub0 + f * T + 5 * 1920 <= x.size(); f++) {
             const int nf = (int)((sfn0 + (int)f) % 1024);
             int rep = 0, sfi = 0;
-            if (!nbiot::sib1Frame(nf, reps, cellId, rep, sfi)) continue;
+            if (!nbntn::sib1Frame(nf, reps, cellId, rep, sfi)) continue;
             const size_t s4 = sub0 + f * T + 4 * 1920;
             std::complex<float> g[14][12];
             for (int l = 0; l <= 13; l++) {
@@ -405,10 +405,10 @@ bool sib1NbRead(const std::vector<cf>& x, int sub5, double fHz, int cellId, cons
             std::complex<float> h[2] = {0, 0};
             for (int l = 5; l <= 13; l++)
                 for (int k = 0; k < 12; k++)
-                    if (nbiot::nrsRe(l, k, cellId)) h[l / 7] += g[l][k] * std::conj(nbiot::nrsValue(l, k, cellId, 4));
+                    if (nbntn::nrsRe(l, k, cellId)) h[l / 7] += g[l][k] * std::conj(nbntn::nrsValue(l, k, cellId, 4));
             const int first = (nf - 2 * sfi + 1024) % 1024;
             auto it = scr.find(first);
-            if (it == scr.end()) it = scr.emplace(first, nbiot::gold(nbiot::sib1ScramblingInit(cellId, first, rel13), E)).first;
+            if (it == scr.end()) it = scr.emplace(first, nbntn::gold(nbntn::sib1ScramblingInit(cellId, first, rel13), E)).first;
             const auto& c = it->second;
             int i = 0;
             float mag = 0;
@@ -416,7 +416,7 @@ bool sib1NbRead(const std::vector<cf>& x, int sub5, double fHz, int cellId, cons
             for (int l = 0; l <= 13; l++) {
                 const std::complex<float> hl = h[0] + (h[1] - h[0]) * (float)((l - 5.5) / 7.0);
                 for (int k = 0; k < 12; k++)
-                    if (nbiot::sib1DataRe(l, k, cellId, 1, dataStart)) { d.push_back(g[l][k] * std::conj(hl)); mag += std::abs(d.back()); }
+                    if (nbntn::sib1DataRe(l, k, cellId, 1, dataStart)) { d.push_back(g[l][k] * std::conj(hl)); mag += std::abs(d.back()); }
             }
             const float sc = (float)d.size() * 1.41f / std::max(mag, 1e-30f);
             for (const auto& v : d) {
@@ -430,7 +430,7 @@ bool sib1NbRead(const std::vector<cf>& x, int sub5, double fHz, int cellId, cons
         if (parts < 8) return false;
         std::vector<uint8_t> tb;
         float agree = 0;
-        if (nbiot::npdschDecode(soft, tbs, tb, agree) && nbiot::parseSib1Nb(tb, out)) return true;
+        if (nbntn::npdschDecode(soft, tbs, tb, agree) && nbntn::parseSib1Nb(tb, out)) return true;
     }
     return false;
 }
@@ -867,10 +867,10 @@ struct ThurayaReceiver::Impl {
         double fFine = fo;
         const int sub5 = ((pos - 412) % 19200 + 19200) % 19200;
         if (pk >= 14.f) pci = nsssCellId(head, sub5, fFine, pciScore);
-        nbiot::MibNb mib;
+        nbntn::MibNb mib;
         int ports = 0, sfn = -1;
         const bool haveMib = pci >= 0 && mibNbRead(nb.buf, sub5, fFine, pci, mib, ports, sfn);
-        nbiot::Sib1Nb sib1;
+        nbntn::Sib1Nb sib1;
         const bool haveSib1 = haveMib && sib1NbRead(nb.buf, sub5, fFine, pci, mib, ports, sfn, sib1);
         nb.buf.clear(); nb.buf.shrink_to_fit();
         if (pk < 14.f) return;
@@ -879,14 +879,14 @@ struct ThurayaReceiver::Impl {
                 char t[1024];
                 if (haveMib)
                     snprintf(t, sizeof t, "a 3GPP NB-IoT / NB-NTN carrier: physical cell ID %d, master block read (%d antenna port%s, frame %d): %s%s%s", pci,
-                             ports, ports == 1 ? "" : "s", sfn, nbiot::mibNbText(mib).c_str(), haveSib1 ? "; SIB1: " : "",
-                             haveSib1 ? nbiot::sib1NbText(sib1).c_str() : "");
+                             ports, ports == 1 ? "" : "s", sfn, nbntn::mibNbText(mib).c_str(), haveSib1 ? "; SIB1: " : "",
+                             haveSib1 ? nbntn::sib1NbText(sib1).c_str() : "");
                 else if (pci >= 0) snprintf(t, sizeof t, "a 3GPP NB-IoT / NB-NTN carrier: its sync signals (NPSS, NSSS) found, physical cell ID %d", pci);
                 else snprintf(t, sizeof t, "a 3GPP NB-IoT / NB-NTN carrier: its sync signal (NPSS) found, every 10 ms");
                 e.confirmed = t; e.fit = t;
                 char w2[1024];
                 if (haveMib) snprintf(w2, sizeof w2, "3GPP narrowband carrier (NB-IoT / NB-NTN, as Skylo uses) at %.4f MHz: physical cell ID %d, %s%s%s", e.freqMhz, pci,
-                                      nbiot::mibNbText(mib).c_str(), haveSib1 ? "; " : "", haveSib1 ? nbiot::sib1NbText(sib1).c_str() : "");
+                                      nbntn::mibNbText(mib).c_str(), haveSib1 ? "; " : "", haveSib1 ? nbntn::sib1NbText(sib1).c_str() : "");
                 else if (pci >= 0) snprintf(w2, sizeof w2, "3GPP narrowband carrier (NB-IoT / NB-NTN, as Skylo uses) at %.4f MHz: sync signals found, physical cell ID %d", e.freqMhz, pci);
                 else snprintf(w2, sizeof w2, "3GPP narrowband carrier (NB-IoT / NB-NTN, as Skylo uses) at %.4f MHz: its sync signal found", e.freqMhz);
                 addEvent(0, 0, w2);

@@ -5,7 +5,7 @@
 #include "dect2/thuraya/thuraya_gen.h"
 #include "dect2/thuraya/gmr1_l1.h"
 #include "dect2/thuraya/gmr1_phy.h"
-#include "dect2/thuraya/nbiot.h"
+#include "dect2/thuraya/nb_ntn.h"
 #include "dect2/dsp/exact_resampler.h"
 #include "dect2/dsp/gen_util.h"
 #include <algorithm>
@@ -422,7 +422,7 @@ private:
     // subframe 0 of frame fr: MIB-NB (standalone, SFN high bits from fr, value tag kThurayaGenNbValueTag), piece (fr mod 64) / 8 of the
     // 1600 scrambled bits, rotated by theta_f; NRS of port 2000
     void nbSubframe0(int64_t fr) {
-        namespace nb = dect2::nbiot;
+        namespace nb = dect2::nbntn;
         const int id = kThurayaGenNbCellId;
         nbFr_ = fr;
         nbSf0_.fill(0);
@@ -447,7 +447,7 @@ private:
     // subframe 4 of frame fr, if it carries SIB1-NB (8 repetitions, TBS 328: schedulingInfoSIB1 4; standalone, one port: 160 REs from
     // symbol 0); the repetition is scrambled from its first frame
     bool nbSib1(int64_t fr) {
-        namespace nb = dect2::nbiot;
+        namespace nb = dect2::nbntn;
         const int id = kThurayaGenNbCellId, nf = (int)(fr % 1024);
         int rep = 0, sfi = 0;
         if (!nb::sib1Frame(nf, 8, id, rep, sfi)) return false;

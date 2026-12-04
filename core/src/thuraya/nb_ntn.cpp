@@ -1,10 +1,13 @@
-#include "dect2/thuraya/nbiot.h"
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
+
+#include "dect2/thuraya/nb_ntn.h"
 
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
 
-namespace dect2::nbiot {
+namespace dect2::nbntn {
 
 std::vector<uint8_t> gold(uint32_t cinit, int len) {
     constexpr int Nc = 1600;
@@ -348,4 +351,4 @@ std::string sib1NbText(const Sib1Nb& s) {
     return t;
 }
 
-}  // namespace dect2::nbiot
+}  // namespace dect2::nbntn

@@ -1,5 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
+
 #pragma once
-// 3GPP NB-IoT / NB-NTN broadcast channel (NPBCH) coding, shared by the Thuraya receiver (which finds NB-NTN carriers on Thuraya-4) and
+// 3GPP NB-IoT / NB-NTN broadcast reading (MIB-NB, SIB1-NB) for the Thuraya receiver. Separate from core/src/nbiot because it also
+// takes the Release 14+ forms (NPBCH per-frame rotation, BCCH scrambling seed) real NTN cells use. Shared by the Thuraya receiver (which finds NB-NTN carriers on Thuraya-4) and
 // its test signal. 36.212 clauses 5.1.1 (CRC16), 5.1.3.1 (tail-biting convolutional code), 5.1.4.2 (rate matching), 6.4.1 (BCH: 34 bits,
 // 640 ms); 36.211 clauses 7.2 (Gold sequence), 10.2.4 (NPBCH: 1600 bits, 8 blocks of 100 QPSK symbols in subframe 0) and 10.2.6 (NRS);
 // 36.331 MasterInformationBlock-NB.
@@ -9,7 +13,7 @@
 #include <string>
 #include <vector>
 
-namespace dect2::nbiot {
+namespace dect2::nbntn {
 
 // c(n), n = 0 .. len-1, of the length-31 Gold sequence (36.211 clause 7.2, Nc = 1600)
 std::vector<uint8_t> gold(uint32_t cinit, int len);
@@ -68,4 +72,4 @@ bool parseSib1Nb(const std::vector<uint8_t>& bits, Sib1Nb& s);   // the BCCH-DL-
 std::vector<uint8_t> buildSib1Nb(const Sib1Nb& s, int tbs);       // for the test signal
 std::string sib1NbText(const Sib1Nb& s);
 
-}  // namespace dect2::nbiot
+}  // namespace dect2::nbntn
