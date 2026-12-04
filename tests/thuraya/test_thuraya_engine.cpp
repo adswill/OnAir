@@ -112,11 +112,14 @@ int main() {
         CHECK(siOk(t) && voice485 && std::fabs(t.cfoHz - cfo) < 100 && hasEvent(t, 0, "carrier numbers corrected"),
               "cfo %.0f: beam on carrier %d, measured %.0f Hz, voice on 485 %d", cfo, t.beams.empty() ? -1 : t.beams.front().arfcn, t.cfoHz, (int)voice485);
     }
-    {   // I and Q swapped (an inverted spectrum): no block passes on the broadcast carrier, so the receiver decodes the mirror image
-        const ThurayaTelemetry t = run(2000000.0, 3000, 15, 32, 0, nullptr, 0, true);
-        CHECK(siOk(t) && t.voiceBursts > 100 && std::fabs(t.cfoHz - 3000) < 100 && hasEvent(t, 0, "spectrum looks inverted"),
-              "I/Q swapped: beam on carrier %d, %.0f Hz, %llu voice bursts", t.beams.empty() ? -1 : t.beams.front().arfcn, t.cfoHz,
-              (unsigned long long)t.voiceBursts);
+    {   // I and Q swapped (an inverted spectrum): the broadcast carrier's bursts decode from their mirror image, so the receiver turns the input
+        // round within seconds
+        const ThurayaTelemetry t = run(2000000.0, 3000, 15, 20, 0, nullptr, 0, true);
+        double flipAt = -1;
+        for (const auto& e : t.events) if (e.kind == 0 && e.text.find("I and Q swapped") != std::string::npos) flipAt = e.timeSec;
+        CHECK(siOk(t) && t.voiceBursts > 100 && std::fabs(t.cfoHz - 3000) < 100 && flipAt >= 0 && flipAt < 5,
+              "I/Q swapped: beam on carrier %d, %.0f Hz, %llu voice bursts, turned round at %.1f s", t.beams.empty() ? -1 : t.beams.front().arfcn,
+              t.cfoHz, (unsigned long long)t.voiceBursts, flipAt);
     }
     {   // the radio drifting 20 Hz/s (warming up): the carriers follow it, and so does the frequency error shown
         const ThurayaTelemetry t = run(2000000.0, 1000, 6, 30, 0, nullptr, 0, false, 20);

@@ -275,6 +275,7 @@ struct ThurayaReceiver::Impl {
     // I and Q swapped (some radios and file settings): the spectrum is a mirror image. The FCCH chirps still lock, but no block passes its CRC.
     bool invert = false;
     int invertFlips = 0;
+    bool mirrorProven = false;   // a broadcast block decoded from the mirror image of the input: flip at the next publish
     std::map<int, double> noLockUntil;   // grid index -> time: tried, never locked, too weak to be traffic (not tried again until then)
     double now = 0, nextScan = kScanSec, nextPublish = kPublishSec;
     std::vector<std::unique_ptr<Chan>> chans;
@@ -335,7 +336,7 @@ struct ThurayaReceiver::Impl {
         now = 0; nextScan = kScanSec; nextPublish = kPublishSec;
         gridKnown = false; gridShift = 0; gridCand = 1e9; addDb = 0.6f;
         noLockUntil.clear();
-        pendingAssign.clear(); shiftVotes.clear(); chanShift = 0; invert = false; invertFlips = 0;
+        pendingAssign.clear(); shiftVotes.clear(); chanShift = 0; invert = false; invertFlips = 0; mirrorProven = false;
     }
 
     void clearResults() {
@@ -727,7 +728,19 @@ struct ThurayaReceiver::Impl {
         if (m8 == 2) {
             const BurstResult r = demodBurst(c.buf, s, BurstType::Bcch, 6, 0.2f, hintFor(c, fStart), atLoop(c));
             c.tel.bursts++;
-            if (!r.found) { c.tel.crcBad++; tel.blocksBad++; return; }
+            // nothing decoded yet anywhere: try this burst's mirror image too (I and Q swapped). One clean decode that parses proves it
+            const auto tryMirror = [&] {
+                if (tel.blocksOk > 0 || invertFlips >= 2 || mirrorProven) return;
+                std::vector<cf> m(c.buf.size());
+                for (size_t i = 0; i < m.size(); i++) m[i] = std::conj(c.buf[i]);
+                const BurstResult rm = demodBurst(m, s, BurstType::Bcch, 6, 0.3f, -hintFor(c, fStart), atLoop(c));
+                if (!rm.found) return;
+                Decoded dm;
+                { ListDecoding ld(1); dm = decodeBcch(rm.soft); }
+                gmr1::SystemInfo si;
+                if (dm.ok && dm.octets.size() >= 24 && gmr1::parseBcch(dm.octets.data(), si)) mirrorProven = true;
+            };
+            if (!r.found) { tryMirror(); c.tel.crcBad++; tel.blocksBad++; return; }
             c.bcchFound++; c.bcchStrong += r.snrDb >= 4;
             Decoded d;
             { ListDecoding ld(r.uwCorr >= 0.5f ? kListSize : 1); d = decodeBcch(r.soft); }   // a BCCH block is always sent: list decoding once a burst shows
@@ -736,7 +749,7 @@ struct ThurayaReceiver::Impl {
             if (!d.ok) { d = combineBcch(c, r.soft); combined = d.ok; }
             c.bcchHist.push_front(r.soft);
             if (c.bcchHist.size() > 32) c.bcchHist.pop_back();
-            if (!d.ok) { c.tel.crcBad++; tel.blocksBad++; return; }
+            if (!d.ok) { tryMirror(); c.tel.crcBad++; tel.blocksBad++; return; }
             confirmBroadcast(c);
             c.tel.crcOk++; tel.blocksOk++; tel.bcchBlocks++;
             c.lastGoodSec = now;
@@ -1174,17 +1187,21 @@ struct ThurayaReceiver::Impl {
     // the mirror image (once back too, if that fails as well)
     void checkInversion() {
         if (tel.blocksOk > 0 || invertFlips >= 2) return;
-        bool bad = false;
+        bool bad = mirrorProven;
         for (auto& c : chans) if (c->locked && c->role == 1 && (c->bcchStrong >= 12 || c->bcchFound >= 60)) bad = true;
         if (!bad) return;
+        const bool proven = mirrorProven;
+        mirrorProven = false;
         invert = !invert; invertFlips++;
         chans.clear(); beams.clear();
         psdN = 0; std::fill(psd.begin(), psd.end(), 0.0);
         gridKnown = false; gridShift = 0; gridCand = 1e9;
         noLockUntil.clear(); pendingAssign.clear(); shiftVotes.clear(); chanShift = 0;
         { ThurayaTelemetry z; tel = z; }   // nothing was decoded: the counts so far were noise
-        addEvent(0, 0, invert ? "a clear broadcast carrier but no block passes: the spectrum looks inverted (I and Q swapped), decoding its mirror image"
-                              : "the mirror image does not decode either: back to the spectrum as received");
+        addEvent(0, 0, proven ? (invert ? "the broadcast carrier decodes from its mirror image: the spectrum is inverted (I and Q swapped), decoding the mirror"
+                                        : "the broadcast carrier decodes as received after all: back to the spectrum as received")
+                              : invert ? "a clear broadcast carrier but no block passes: the spectrum looks inverted (I and Q swapped), decoding its mirror image"
+                                       : "the mirror image does not decode either: back to the spectrum as received");
     }
 
     void publish() {
