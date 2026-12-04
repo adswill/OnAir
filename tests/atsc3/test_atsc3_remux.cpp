@@ -664,6 +664,98 @@ int main(int argc, char** argv) {
         // end, at the latest. On a clock of its own (topOut + a few seconds) it would start seconds after the picture has ended.
         CHECK(fa != INT64_MIN && lv != INT64_MIN && fa >= fv && fa <= lv + 1000, "late sound: the sound is in step with the picture (starts before the picture's end + 1 s)");
     }
+    {   // a service that has played, then two changes inside the start-up wait, then a late sound: the clock of the new service starts from the
+        // service change (serviceEpoch), so the late sound finds the picture's clock instead of one of its own
+        Atsc3Remux r;
+        r.setStartupWaitMs(1500);
+        std::vector<uint8_t> out;
+        std::mutex om;
+        std::thread rd([&] {
+            uint8_t b[8192];
+            for (;;) { int k = r.read(b, sizeof b); if (k <= 0) break; std::lock_guard<std::mutex> l(om); out.insert(out.end(), b, b + k); }
+        });
+        auto outSize = [&] { std::lock_guard<std::mutex> l(om); return out.size(); };
+        // until `ready`, then until the output has not grown for 600 ms; false after 30 s
+        auto settle = [&](const std::function<bool()>& ready) {
+            const auto t0 = std::chrono::steady_clock::now();
+            size_t last = SIZE_MAX; int quiet = 0;
+            while (std::chrono::steady_clock::now() - t0 < std::chrono::seconds(30)) {
+                std::this_thread::sleep_for(std::chrono::milliseconds(50));
+                const size_t sz = outSize();
+                if (ready() && sz == last) { if (++quiet >= 12) return true; } else quiet = 0;
+                last = sz;
+            }
+            return false;
+        };
+        // the version of the PAT starting in the TS packet at `at` of `d`, or -1
+        auto patVersionIn = [](const std::vector<uint8_t>& d, size_t at) -> int {
+            const uint8_t* p = d.data() + at;
+            if (p[0] != 0x47 || !(p[1] & 0x40) || (((p[1] & 0x1f) << 8) | p[2]) != 0) return -1;
+            size_t o = 4;
+            if (p[3] & 0x20) o += 1 + p[4];
+            if (!(p[3] & 0x10) || o + 7 >= 188) return -1;
+            o += 1 + p[o];
+            return o + 5 < 188 && p[o] == 0x00 ? (p[o + 5] >> 1) & 31 : -1;
+        };
+        r.addComponent(1);
+        r.addComponent(2);
+        r.push(1, vinit);
+        r.push(2, ainit);
+        for (size_t i = 0; i < n; i++) {
+            if (i < vseg.size()) r.push(1, vseg[i]);
+            if (i < aseg.size()) r.push(2, aseg[i]);
+            std::this_thread::sleep_for(std::chrono::milliseconds(2));
+        }
+        CHECK(settle([&] { return r.streamCount() == 2; }), "played service: the first output started");
+        const size_t first = outSize();
+        const int g1 = r.newService();
+        r.addComponent(1, g1);
+        r.push(1, vinit, g1);                // the picture of a service whose sound is not there: the output waits for it (waitFirst)
+        std::this_thread::sleep_for(std::chrono::milliseconds(300));
+        const int g2 = r.newService();       // another change inside that wait
+        r.addComponent(1, g2);
+        r.push(1, vinit, g2);
+        for (size_t i = 0; i < vseg.size(); i++) { r.push(1, vseg[i], g2); std::this_thread::sleep_for(std::chrono::milliseconds(2)); }
+        std::this_thread::sleep_for(std::chrono::milliseconds(2500));   // the wait for a sound track runs out: the output goes on with the picture
+        r.addComponent(2, g2);               // the sound, late
+        r.push(2, ainit, g2);
+        for (size_t i = 0; i < aseg.size(); i++) { r.push(2, aseg[i], g2); std::this_thread::sleep_for(std::chrono::milliseconds(2)); }
+        CHECK(settle([&] { return r.streamCount() == 2; }), "played service: the late sound joined the output");
+        r.stop();
+        rd.join();
+        // the new service's part starts at the first PAT with another version than the first part's last
+        int lastV = -1;
+        for (size_t at = 0; at + 188 <= first; at += 188) { const int v = patVersionIn(out, at); if (v >= 0) lastV = v; }
+        size_t cut = first - first % 188;
+        for (size_t at = cut; at + 188 <= out.size(); at += 188) { const int v = patVersionIn(out, at); if (v >= 0 && v != lastV) { cut = at; break; } }
+        int64_t fv = INT64_MIN, fa = INT64_MIN, la = INT64_MIN, lv = INT64_MIN;
+        MemIn mm{out.data() + cut, out.size() - cut};
+        unsigned char* bb = (unsigned char*)av_malloc(1 << 16);
+        AVIOContext* io = avio_alloc_context(bb, 1 << 16, 0, &mm, memRead, nullptr, nullptr);
+        AVFormatContext* c = avformat_alloc_context();
+        c->pb = io;
+        if (avformat_open_input(&c, "", av_find_input_format("mpegts"), nullptr) >= 0) {
+            AVPacket* q = av_packet_alloc();
+            while (av_read_frame(c, q) >= 0) {
+                AVStream* st = c->streams[q->stream_index];
+                if (q->pts != AV_NOPTS_VALUE) {
+                    const int64_t t = av_rescale_q(q->pts, st->time_base, AVRational{1, 1000});
+                    if (st->codecpar->codec_type == AVMEDIA_TYPE_VIDEO) { if (fv == INT64_MIN) fv = t; lv = t; }
+                    if (st->codecpar->codec_type == AVMEDIA_TYPE_AUDIO) { if (fa == INT64_MIN) fa = t; la = t; }
+                }
+                av_packet_unref(q);
+            }
+            av_packet_free(&q);
+            avformat_close_input(&c);
+        } else avformat_free_context(c);
+        av_freep(&io->buffer);
+        avio_context_free(&io);
+        printf("  late sound after a played service and two changes: picture %lld..%lld ms, sound %lld..%lld ms\n", (long long)fv, (long long)lv, (long long)fa, (long long)la);
+        CHECK(fv != INT64_MIN && fa != INT64_MIN, "played service: the new part has the picture and the sound");
+        // The sound's early packets are older than what the picture has written and are dropped, so it ends with the picture. On a clock of its
+        // own (topOut + a few seconds, as when the epoch is moved after the picture's) all of it comes after the picture's end.
+        CHECK(fa != INT64_MIN && lv != INT64_MIN && fa >= fv && la <= lv + 1000, "played service: the late sound is in step with the picture (ends with it, not seconds after)");
+    }
     printf(fails ? "atsc3 remux: FAILED\n" : "atsc3 remux: ok\n");
     return fails ? 1 : 0;
 }
