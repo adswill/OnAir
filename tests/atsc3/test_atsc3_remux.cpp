@@ -552,6 +552,25 @@ int main(int argc, char** argv) {
         CHECK(after == 1 && v2 == 0 && a2 >= 1, "another service: the old picture has left the output, the new sound is in it");
         CHECK(f2 != INT64_MIN && l1 != INT64_MIN && f2 >= l1 - 100 && l2 - f2 > 1000, "another service: its time goes on from the first one's and runs");
     }
+    {   // fast service changes that reuse the ids (newService with the reaper, #650): no crash, no thread joined twice, stop() returns
+        Atsc3Remux r;
+        r.setStartupWaitMs(100);
+        for (int svc = 0; svc < 12; svc++) {
+            r.addComponent(1);
+            r.push(1, ainit);
+            for (size_t k = 0; k < aseg.size() && k < 2; k++) r.push(1, aseg[k]);
+            r.newService();                 // the same id is used again by the next service
+            r.push(1, aseg[0]);             // late data of the service that has just left: ignored, and it starts no thread of its own
+        }
+        r.addComponent(1);
+        r.push(1, ainit);
+        for (auto& sg : aseg) r.push(1, sg);
+        const auto t0 = std::chrono::steady_clock::now();
+        r.stop();
+        const auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - t0).count();
+        printf("  12 quick service changes under one id, stop took %lld ms\n", (long long)ms);
+        CHECK(ms < 10000, "quick service changes under a reused id: stop returns");
+    }
     printf(fails ? "atsc3 remux: FAILED\n" : "atsc3 remux: ok\n");
     return fails ? 1 : 0;
 }
