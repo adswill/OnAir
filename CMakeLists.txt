@@ -356,7 +356,7 @@ list(APPEND DECT2_MODES pactor)   # PACTOR-I monitor (family 203): core/src/pact
   list(APPEND DECT2_MODES rpr)   # Robust Packet (RPR, family 899), physical layer only: core/src/rpr, app/rpr, tests/rpr (docs/rpr.md)
   list(APPEND DECT2_MODES pactorhf)   # PACTOR-II (family 237), -III (238) and -IV (239), physical layer only: core/src/pactorhf, app/pactorhf, tests/pactorhf (docs/pactorhf.md)
   list(APPEND DECT2_MODES sensors)   # Sub-GHz sensors (family 241, docs/SENSORS-3.7.md): core/src/sensors, app/sensors, tests/sensors; decoders vendored from rtl_433 (third_party/rtl_433)
-  list(APPEND DECT2_MODES bgan)   # Inmarsat BGAN forward bearers, signalling only (family 245, docs/BGAN-3.7.md): core/src/bgan, app/bgan, tests/bgan
+  list(APPEND DECT2_MODES bgan)   # Inmarsat BGAN forward bearers, signalling plus opt-in user-data capture (family 245, docs/BGAN-3.7.md): core/src/bgan, app/bgan, tests/bgan
   list(APPEND DECT2_MODES hamsci)   # ham science (families 460 - 465 and 500 - 502, docs/HAM-SCIENCE-3.8.md): QRSS, DFCW, FSK441, ISCAT, PI4, Throb, SuperSID, riometer, pulsar: core/src/hamsci, app/hamsci, tests/hamsci
   list(APPEND DECT2_MODES sferics)   # Sferics / lightning (family 243): core/src/sferics, app/sferics, tests/sferics
   list(APPEND DECT2_MODES btc)   # Bluetooth Classic discovery (family 380, docs/IOT-3.8.md): core/src/btc, app/btc, tests/btc

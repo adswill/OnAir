@@ -3,7 +3,8 @@
 
 // BGAN forward-bearer signalling (ETSI TS 102 744-3-1): the broadcast Bearer Control PDUs of a FEC block, to plain language.
 // Only broadcast system information is read. PDUs addressed to one terminal (common-signalling addresses carrying IMSI / TMSI / IMEI, connection PDUs,
-// ConnPDU, SpecificAVPList, StatusAckList) are counted and never parsed or stored; no user data and no subscriber identity leaves this file.
+// ConnPDU, SpecificAVPList, StatusAckList) are counted and never parsed here; no subscriber identity leaves this file. The connection PDU payloads are
+// handed on to the opt-in user-data capture (bgan_data.h, off by default); this file itself never stores or shows user data.
 // The generator side (buildBlock*) makes synthetic blocks for the test signal only.
 #pragma once
 #include <cstddef>
