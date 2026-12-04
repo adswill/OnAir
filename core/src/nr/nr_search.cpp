@@ -253,7 +253,7 @@ std::vector<CellResult> searchDecode(const cf32* x, size_t n, double fs, double 
     const double toIn = fs / fsD;
     const size_t wlen = 4 * (kNs + 18) + 2 * 40;
     int tried = 0;
-    struct Anchor { std::vector<double> pss; double cfo = 0, noise = 1; bool ok = false; };   // where the decoded SSB of each result sits
+    struct Anchor { std::vector<double> pss; double cfo = 0, noise = 1; bool ok = false; Mib mib; };   // where the decoded SSB of each result sits
     std::vector<Anchor> anchors;
     for (const Peak& pk : peaks) {
         if (tried++ >= o.maxCells * 4) break;
@@ -365,7 +365,7 @@ std::vector<CellResult> searchDecode(const cf32* x, size_t n, double fs, double 
         r.sinrDb = (float)(10 * std::log10(rsrp / std::max(1e-15, noise)));
         Anchor an;
         if (r.hasMib) {
-            an.ok = true; an.cfo = cfo; an.noise = noise;
+            an.ok = true; an.cfo = cfo; an.noise = noise; an.mib = r.mib;
             for (size_t m = 0; m < at.size(); m++) an.pss.push_back(at[m] + (double)(u0s[m] - 40) * fs / fsS);
         }
         if (r.hasMib) r.beams.push_back({r.mib.ssbIdx, r.rsrpDb});
@@ -428,6 +428,9 @@ std::vector<CellResult> searchDecode(const cf32* x, size_t n, double fs, double 
             pw /= np;
             if (pw > an.noise * 0.125) q.beams.push_back({j, (float)(10 * std::log10(pw))});   // SS-SINR above -9 dB: noise alone stays near -20 dB
         }
+    }
+    for (size_t qi = 0; qi < out.size(); qi++) {
+        if (anchors[qi].ok) { out[qi].hasAnchor = true; out[qi].pssPos = anchors[qi].pss; out[qi].anchorCfo = anchors[qi].cfo; out[qi].anchorMib = anchors[qi].mib; }
     }
     for (auto& q : out) {
         // beams known from their DMRS index only: the SSB index under the cell's Lmax (dropped when no MIB gave it)

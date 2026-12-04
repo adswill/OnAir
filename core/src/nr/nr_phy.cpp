@@ -3,6 +3,7 @@
 
 // 5G NR cells: SSB sequences, the PBCH chain, the MIB, bands and the sync raster, and the test signal (nr_phy.h).
 #include "dect2/nr/nr_phy.h"
+#include "dect2/nr/nr_sib1.h"
 #include "dect2/dsp/fftutil.h"
 #include <algorithm>
 #include <array>
@@ -302,7 +303,7 @@ int Numerology::symStart(int l) const {
 
 // ---------------------------------------------------------------------------------------------------------------- test signal
 std::vector<cf32> generate(const GenCell& g, int nHalf) {
-    Numerology nm; nm.scsKhz = g.scsKhz; nm.nfft = 256;
+    Numerology nm; nm.scsKhz = g.scsKhz; nm.nfft = g.nfft;
     const int H = nm.halfLen(), N = nm.nfft;
     std::vector<cf32> out((size_t)H * (size_t)nHalf, cf32(0, 0));
     std::mt19937 rng(g.seed);
@@ -332,14 +333,18 @@ std::vector<cf32> generate(const GenCell& g, int nHalf) {
         std::vector<int> ssbAt(nm.symsPerHalf(), -1);   // symbol -> SSB index starting there
         if (hf % perPeriod == 0)
             for (int i = 0; i < g.lmax; i++) if (g.ssbMask >> i & 1) ssbAt[(size_t)ssbFirstSymbol(i, g.lmax)] = i;
+        const std::vector<PdcchSym> pd = g.dciOn ? sib1Generate(g, sfn, hrf, g.seed * 7919u + (uint32_t)h) : std::vector<PdcchSym>();
         for (int l = 0; l < nm.symsPerHalf(); l++) {
             if (ssbAt[(size_t)l] < 0) {
-                if (!g.load) continue;
+                const PdcchSym* pds = nullptr;
+                for (const auto& p : pd) if (p.l == l) pds = &p;
+                if (!g.load && !pds) continue;
                 bool inSsb = false;
                 for (int d = 1; d < 4; d++) if (l - d >= 0 && ssbAt[(size_t)(l - d)] >= 0) inSsb = true;
                 if (inSsb) continue;
                 std::fill(grid.begin(), grid.end(), cf32(0, 0));
-                for (int k = -8; k < 248; k++) grid[bin(k)] = qpsk() * 0.7f;   // other channels of the carrier (within the SSB's band and 8 subcarriers each side)
+                if (g.load) for (int k = -8; k < 248; k++) grid[bin(k)] = qpsk() * 0.7f;   // other channels of the carrier (within the SSB's band and 8 subcarriers each side)
+                if (pds) for (const auto& r : pds->re) grid[bin(r.first)] = r.second;   // CORESET#0 with the SIB1 DCI
                 putSym(h, l);
                 continue;
             }

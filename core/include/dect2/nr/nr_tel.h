@@ -34,6 +34,8 @@ struct NrCell {
     int ssbIdx = 0;               // the strongest SSB's index
     bool sib1Scheduled = false;   // k_SSB <= 23: a CORESET#0 for SIB1 exists
     int cs0Rbs = 0, cs0Syms = 0, cs0OffRb = 0;   // CORESET#0 from 38.213 Tables 13-1 to 13-4 (0: unknown / reserved)
+    bool sib1DciFound = false;    // the SIB1 scheduling DCI (SI-RNTI) was found in CORESET#0: the fields below
+    int sib1RbStart = 0, sib1RbLen = 0, sib1Mcs = 0, sib1Slot = 0, sib1Al = 0, sib1Time = 0;
     std::vector<NrBeamSeen> beams;                // every SSB index heard, with its RSRP
     // measurements (dBFS per resource element: relative to the radio's full scale, not calibrated)
     float rsrpDb = -200, rsrqDb = -99, sinrDb = -99, pssDb = 0;

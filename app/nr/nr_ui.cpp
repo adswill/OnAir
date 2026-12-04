@@ -190,6 +190,7 @@ void detail(App& a) {
         if (c.cs0Rbs) ImGui::Text("SIB1: CORESET#0 index %d (%d RBs, %d symbol%s, %d RB offset), search space 0 index %d (SIB1 is not decoded)", c.coreset0, c.cs0Rbs, c.cs0Syms, c.cs0Syms == 1 ? "" : "s",
                                   c.cs0OffRb, c.ss0);
         else ImGui::Text("SIB1: CORESET#0 index %d, search space 0 index %d (SIB1 is not decoded)", c.coreset0, c.ss0);
+        if (c.sib1DciFound) ImGui::Text("SIB1 scheduled: RBs %d-%d, MCS %d, slot %d", c.sib1RbStart, c.sib1RbStart + c.sib1RbLen - 1, c.sib1Mcs, c.sib1Slot);
     } else ImGui::Text("No SIB1 on this SSB (k_SSB %d > 23): an SSB for measurements or for a non-standalone (EN-DC) carrier", c.kSsb);
     ImGui::Text("Strongest SSB %d of Lmax %d, %llu PBCH decoded", c.ssbIdx, c.lmax, (unsigned long long)c.mibs);
 }

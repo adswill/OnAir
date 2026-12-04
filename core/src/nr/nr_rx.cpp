@@ -6,6 +6,7 @@
 #include "dect2/nr/nr_rx.h"
 #include "dect2/results/results_io.h"
 #include "dect2/nr/nr_phy.h"
+#include "dect2/nr/nr_sib1.h"
 #include "dect2/nr/nr_tel.h"
 #include <algorithm>
 #include <atomic>
@@ -141,6 +142,7 @@ struct NrReceiver::Impl {
             nr::SearchOpts o;
             o.scsKhz = cd.scs; o.maxCfoHz = cd.maxCfo;
             auto r = nr::searchDecode(x.data(), x.size(), fs, cd.off, o);
+            for (auto& cr : r) if (cr.hasMib && cr.hasAnchor) cr.sib1 = nr::sib1FindDci(x.data(), x.size(), fs, cd.off, cr);
             if (!r.empty()) found.push_back({cd, std::move(r)});
         }
         std::lock_guard<std::mutex> lk(mu);
@@ -192,6 +194,7 @@ struct NrReceiver::Impl {
             int rb = 0, sy = 0, of = 0;
             if (t->sib1Scheduled && nr::coreset0Info(r.scsKhz, t->scsCommonKhz, m.coreset0, rb, sy, of)) { t->cs0Rbs = rb; t->cs0Syms = sy; t->cs0OffRb = of; }
             else t->cs0Rbs = t->cs0Syms = t->cs0OffRb = 0;
+            if (r.sib1.found) { t->sib1DciFound = true; t->sib1RbStart = r.sib1.rbStart; t->sib1RbLen = r.sib1.rbLen; t->sib1Mcs = r.sib1.dci.mcs; t->sib1Slot = r.sib1.slot; t->sib1Al = r.sib1.al; t->sib1Time = r.sib1.dci.time; }
             t->mibs += (uint64_t)r.pbchOk;
             tel.blocksOk += (uint64_t)r.pbchOk;
         }

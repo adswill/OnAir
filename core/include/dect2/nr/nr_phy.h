@@ -89,6 +89,17 @@ struct Numerology {
     int halfLen() const { return (int)(rate() * 0.005 + 0.5); }
 };
 
+// ---------------------------------------------------------------------------------------------------------------- SIB1 scheduling DCI (nr_sib1.h)
+// DCI format 1_0 scrambled by SI-RNTI (38.212 7.3.1.2.1), the fields as sent; `freq` is the resource indication value
+struct Sib1Dci { int freq = 0, time = 0, vrb = 0, mcs = 0, rv = 0, siInd = 0; };
+struct Sib1Info {
+    bool found = false;
+    int al = 0, cce = 0;         // aggregation level and first CCE of the candidate that passed its CRC
+    int slot = 0, sym0 = 0;      // slot within the frame and first symbol of the monitoring occasion
+    int rbStart = 0, rbLen = 0;  // the PDSCH allocation (RBs of CORESET#0, from the resource indication value)
+    Sib1Dci dci;
+};
+
 // ---------------------------------------------------------------------------------------------------------------- test signal
 struct GenCell {
     int pci = 0;
@@ -100,6 +111,11 @@ struct GenCell {
     Mib mib;                     // sfn / hrf / ssbIdx are set per burst
     bool load = true;            // fill the SSB symbols around the SSB and the other symbols with random QPSK (other channels)
     uint32_t seed = 1;
+    int nfft = 256;              // FFT size of the generated rate (nfft * scs): 512 is needed to carry a CORESET#0 wider than the SSB
+    bool dciOn = false;          // a SIB1 scheduling DCI in CORESET#0 (the PDCCH of the SSBs in ssbMask, in the frames that 38.213 13 names)
+    Sib1Dci dci;
+    uint32_t dciRnti = 0xFFFF;   // the 16 bit RNTI the DCI CRC is scrambled with (SI-RNTI = 0xFFFF)
+    int dciAl = 4, dciCce = 4;   // aggregation level and first CCE
 };
 // nHalf half frames from the SFN in mib.sfn at rate 256 * scs, rms about 0.2 on the SSB symbols
 std::vector<cf32> generate(const GenCell& g, int nHalf);
@@ -116,6 +132,13 @@ struct CellResult {
     float rsrpDb = -200, rsrqDb = -99, sinrDb = -99;   // of the strongest beam, dBFS per RE / dB
     std::vector<Beam> beams;     // every SSB of the burst that was found (only when the MIB gave the index)
     int pbchOk = 0, pbchTried = 0;
+    // where the decoded SSB sat in the block (for the SIB1 search, nr_sib1.h): PSS useful starts in input samples, the carrier offset
+    // there, the MIB of that SSB
+    std::vector<double> pssPos;
+    double anchorCfo = 0;
+    Mib anchorMib;
+    bool hasAnchor = false;
+    Sib1Info sib1;               // filled by sib1FindDci
 };
 struct SearchOpts { double maxCfoHz = 30000; int scsKhz = 30; float minPssDb = 10.0f; int maxCells = 6; };
 // Search a block (rate fs, the candidate SS_REF at offsetHz from 0 Hz) for SSBs of one subcarrier spacing and decode their PBCH
