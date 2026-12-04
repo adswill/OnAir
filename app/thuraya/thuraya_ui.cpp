@@ -331,7 +331,7 @@ void receiver(App& a) {
     kvRow(a, "traffic", "%d busy channels; %llu voice and %llu data bursts", t.activeCalls, (unsigned long long)t.voiceBursts, (unsigned long long)t.dataBursts);
     kvRow(a, "signalling", "%llu blocks in the clear, %llu ciphered (not decoded)", (unsigned long long)t.clearSignalling, (unsigned long long)t.cipheredBlocks);
     kvRow(a, "blocks", "%llu passed the CRC, %llu failed", (unsigned long long)t.blocksOk, (unsigned long long)t.blocksBad);
-    kvRow(a, "signal", "%.1f dB (best broadcast burst), level %.1f dB", t.snrDb, t.levelDb);
+    kvRow(a, "signal", "%.1f dB (broadcast carrier, Es/N0), level %.1f dB", t.snrDb, t.levelDb);
     kvRow(a, "input", "%.3f Msps", t.inputRate / 1e6);
     ImGui::Spacing();
     constellation(t);

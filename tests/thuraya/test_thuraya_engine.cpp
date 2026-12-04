@@ -126,6 +126,15 @@ int main() {
         CHECK(siOk(t) && t.voiceBursts > 100 && std::fabs(t.cfoHz - 1600) < 60, "drift 20 Hz/s: %.0f Hz after 30 s (1600 expected), %llu voice bursts",
               t.cfoHz, (unsigned long long)t.voiceBursts);
     }
+    {   // a wide capture (10 Msps, about 320 channels, nearly all empty) at Es/N0 -2 dB: the grid offset comes from the few carriers, not the
+        // noise of the empty channels, so the beam locks within seconds; the Es/N0 shown is the true one (every burst averaged, bias taken out)
+        const ThurayaTelemetry t = run(10000000.0, 1500, -2, 12, 1);
+        CHECK(t.state == 3 && std::fabs(t.cfoHz - 1500) < 100 && t.bcchBlocks >= 5 && std::fabs(t.snrDb - (-2)) < 1.5,
+              "10 Msps, Es/N0 -2 dB: state %d, %.0f Hz, %llu BCCH blocks, Es/N0 shown %.1f dB", t.state, t.cfoHz, (unsigned long long)t.bcchBlocks,
+              t.snrDb);
+        const ThurayaTelemetry h = run(2000000.0, 1500, 12, 8, 1);
+        CHECK(std::fabs(h.snrDb - 12) < 1, "Es/N0 12 dB shown as %.1f dB", h.snrDb);
+    }
     {   // weak: Es/N0 -1 dB and 4 kHz off at 2 Msps: the carrier is found (0.4 dB over the floor), locked, and the system information comes from
         // combining repeats
         const ThurayaTelemetry t = run(2000000.0, 4000, -1, 30, 1);

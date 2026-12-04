@@ -169,6 +169,19 @@ int slotFamily(BurstType t) {
 }
 // on a timeslot that carries a call the question is which burst type, not whether there is one: the unique word scores of the right type sit
 // well above these down to about 0 dB Es/N0 (noise alone: median 0.41 - 0.56)
+// The error vector against hard decisions reads high at low SNR (a wrong decision lands nearer the noisy symbol). Measured on this receiver
+// chain in white noise: the BCCH bursts' average (in dB) against the true Es/N0, inverted here
+float esN0FromEvmDb(double m) {
+    static const double tab[][2] = {{-0.67, -3}, {0.13, -2}, {0.95, -1}, {1.69, 0}, {2.41, 1}, {3.13, 2}, {3.83, 3}, {5.35, 5},
+                                     {7.94, 8}, {11.86, 12}, {19.85, 20}};
+    const int n = (int)(sizeof tab / sizeof tab[0]);
+    if (m <= tab[0][0]) return (float)(tab[0][1] + (m - tab[0][0]));
+    if (m >= tab[n - 1][0]) return (float)(tab[n - 1][1] + (m - tab[n - 1][0]));
+    int k = 1;
+    while (tab[k][0] < m) k++;
+    const double f = (m - tab[k - 1][0]) / (tab[k][0] - tab[k - 1][0]);
+    return (float)(tab[k - 1][1] + f * (tab[k][1] - tab[k - 1][1]));
+}
 float trackedThreshold(BurstType t) { return slotFamily(t) == 1 ? 0.62f : 0.64f; }
 
 struct SlotState {               // per carrier and timeslot: blocks waiting for their partners
@@ -195,6 +208,8 @@ struct SlotState {               // per carrier and timeslot: blocks waiting for
 
 struct Chan {
     int idx = 0;                 // grid index (channel k of the capture)
+    double snrAvgDb = 0;         // its BCCH bursts' SNR against hard decisions, averaged in dB (every burst found, not only those that decode)
+    int snrAvgN = 0;
     int bcchFound = 0, bcchStrong = 0;   // BCCH bursts found, and found 4 dB or more over the noise (for the inverted spectrum check)
     int arfcn = 0;
     double offHz = 0;            // centre against the capture centre
@@ -285,7 +300,6 @@ struct ThurayaReceiver::Impl {
     CbchAssembler cbch;
     ThurayaTelemetry tel;        // counters live here
     std::vector<cf> lastSyms;
-    float bestSnr = 0;
     double lastBcchOk = -100;
     std::vector<float> spectrumDb;
     double spectrumStart = 0;
@@ -390,6 +404,14 @@ struct ThurayaReceiver::Impl {
             double best = -1, bestShift = 0, cur = -1;
             const double saved = gridShift;
             const double step = std::max(binHz, 250.0);
+            // each channel weighted by how far its whole width stands over the floor: in a wide capture most channels are empty, and their
+            // noise would swamp the few carriers (equal for every shift on average, so no shift is favoured)
+            double floorBin = 0;
+            {
+                std::vector<double> b(psd.begin(), psd.end());
+                std::nth_element(b.begin(), b.begin() + (long)b.size() / 2, b.end());
+                floorBin = std::max(b[b.size() / 2], 1e-30);
+            }
             for (double s = -15625; s < 15625; s += step) {
                 gridShift = s;
                 int k0, k1; gridRange(k0, k1);
@@ -398,7 +420,8 @@ struct ThurayaReceiver::Impl {
                 // against both edges, symmetric so that no shift is favoured
                 for (int k = k0; k <= k1; k++) {
                     const double cc = chanCentre(k);
-                    pw.push_back(binPower(cc, 8e3) - 0.5 * (binPower(cc + 15625, 2.5e3) + binPower(cc - 15625, 2.5e3)));
+                    const double w = std::max(0.0, binPower(cc, 12e3) / floorBin - 1);
+                    pw.push_back(w * (binPower(cc, 8e3) - 0.5 * (binPower(cc + 15625, 2.5e3) + binPower(cc - 15625, 2.5e3))));
                 }
                 double sh = 0;
                 for (double v : pw) sh += v;   // not clipped: a linear high-pass of the spectrum, zero on noise and on slow ripple
@@ -742,6 +765,10 @@ struct ThurayaReceiver::Impl {
             };
             if (!r.found) { tryMirror(); c.tel.crcBad++; tel.blocksBad++; return; }
             c.bcchFound++; c.bcchStrong += r.snrDb >= 4;
+            if (c.bcchFound > 5) {   // (the first few come before the timing loop has settled)
+                c.snrAvgN = std::min(c.snrAvgN + 1, 20);   // a running mean, then the last 20 or so
+                c.snrAvgDb += (r.snrDb - c.snrAvgDb) / c.snrAvgN;
+            }
             Decoded d;
             { ListDecoding ld(r.uwCorr >= 0.5f ? kListSize : 1); d = decodeBcch(r.soft); }   // a BCCH block is always sent: list decoding once a burst shows
             c.tel.burstSnrDb = r.snrDb;
@@ -753,7 +780,7 @@ struct ThurayaReceiver::Impl {
             confirmBroadcast(c);
             c.tel.crcOk++; tel.blocksOk++; tel.bcchBlocks++;
             c.lastGoodSec = now;
-            lastBcchOk = now; bestSnr = std::max(bestSnr * 0.9f, r.snrDb);
+            lastBcchOk = now;
             lastSyms = r.syms;
             c.frameRef += 0.2 * r.timingSyms * kSps;
             if (d.ok) c.driftPerFrame += 0.003 * std::clamp((double)r.timingSyms * kSps, -4.0, 4.0);
@@ -1210,7 +1237,9 @@ struct ThurayaReceiver::Impl {
         ThurayaTelemetry& t = tel;
         t.timeSec = now; t.inputRate = fs; t.dialMhz = dialHz / 1e6;
         t.dataValid = now - lastBcchOk < 5;
-        t.snrDb = bestSnr;
+        t.snrDb = 0;
+        for (auto& c : chans)   // Es/N0 of the broadcast carrier: every burst's error vector averaged, its decision bias at low SNR taken out
+            if (c->locked && c->role == 1 && !c->provisional && c->snrAvgN > 0) { t.snrDb = esN0FromEvmDb(c->snrAvgDb); break; }
         for (auto& c : chans)   // the receiver's error as it is now (a radio warming up drifts; the carriers' loops follow it)
             if (c->locked && c->role == 1 && !c->provisional) { t.cfoHz = c->cfoHz + gridShift; if (dialHz > 0) t.ppm = t.cfoHz / dialHz * 1e6; break; }
         int st = chans.empty() ? 0 : 1;

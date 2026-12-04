@@ -54,7 +54,7 @@ struct ThurayaTelemetry {
     uint64_t seq = 0;
     int state = 0;               // 0 nothing, 1 carriers seen, 2 an FCCH found (frame lock), 3 system information decoded
     double cfoHz = 0;            // the receiver's frequency error (from the FCCH), Hz at the tuned frequency
-    float snrDb = 0;             // best BCCH burst
+    float snrDb = 0;             // Es/N0 of the broadcast carrier (its BCCH bursts averaged)
     float levelDb = -200;
     bool dataValid = false;      // a BCCH block passed its CRC in the last 5 s
     uint64_t blocksOk = 0;       // CRC passed (all channels)

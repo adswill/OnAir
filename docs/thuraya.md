@@ -33,8 +33,9 @@ break the A5-GMR ciphers.
 - FCCH (the frequency correction chirp) is found by correlation with the up and down chirps, folded over three repeats, with a CFAR
   threshold. A carrier is added once it stands 6 times the spread of the empty channels over the noise floor (about 0.15 dB after a few
   seconds), unless it is only the leakage of a much stronger neighbour. A weak carrier that shows nothing for 20 s is set aside for a minute.
-- The receiver's frequency error comes from where the spectrum's power sits on the 31.25 kHz grid. A new estimate has to win clearly in two
-  scans running, so weak carriers are not retuned (and emptied) again and again.
+- The receiver's frequency error comes from where the spectrum's power sits on the 31.25 kHz grid, each channel weighted by how far it
+  stands over the floor (in a 10 Msps capture nearly all of the 320 channels are empty, and their noise would otherwise hide the few
+  carriers). A new estimate has to win clearly in two scans running, so weak carriers are not retuned (and emptied) again and again.
 - A carrier is first locked provisionally. It becomes a broadcast carrier after three more chirps at the predicted place or one block with
   a good CRC.
 - BCCH blocks that fail are summed with earlier ones that repeat the same segment (every 8 or 16 blocks). Failed paging blocks are summed
@@ -52,7 +53,10 @@ break the A5-GMR ciphers.
 - Timing: a second-order loop on the FCCH, BCCH and good paging blocks follows the radio's sample clock error (tested to 100 ppm at 6 dB, to 50 ppm at
   -1 dB; good GPS broadcast blocks feed it too).
 
-On the test signal (Es/N0 per carrier):
+The signal figure shown is the broadcast carrier's Es/N0: every burst's error against the nearest symbols, averaged, with the bias of that
+measure at low SNR taken out (within about 1 dB of the truth from -3 to 20 dB).
+
+On the test signal (Es/N0 per carrier, 2 to 10 Msps):
 
 | What | Works down to |
 |---|---|
