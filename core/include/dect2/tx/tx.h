@@ -180,6 +180,7 @@ struct TxRequest {
     double toneHz = 1000;          // analog test tone
     double lat = 0, lon = 0;       // AIS / APRS position
     bool reverse = false;          // RTTY: mark is the upper tone
+    bool basebandSink = false;     // set by the session from the sink (TxSink::basebandOnly): the minimum rate is the mode's own bandwidth, not an SDR radio's
     bool carrierTune = false;      // unmodulated carrier at DC (IF centre); payload generator is bypassed. Not persisted.
     int audioSrc = 2;              // 0 microphone, 1 file (WAV/MP3), 2 1 kHz tone, 3 silence. Mic is opened only when transmitting.
     std::string audioDevice;       // empty = default input
@@ -249,6 +250,9 @@ std::unique_ptr<TxGenerator> makeTxGenerator(const TxModeSpec& mode, const TxReq
 // The sample rate to ask the radio for: explicit tune.sampleRate, or the mode's own kept within the radio's limits.
 // Explicit requests are not clamped; TxSession rejects invalid or unsupported rates before opening the sink.
 double txRequestRate(const TxModeSpec& mode, const TxRequest& r, const TxRateLimits& lim);
+// The lowest sample rate the mode works at: for a radio its generator minimum; for a baseband sink (sound card, IQ file, network) only what its
+// own bandwidth needs (SSTV about 3 kHz, C-QUAM 20 kHz), never more than the radio minimum
+double txMinRateHz(const TxModeSpec& mode, const TxRequest& r, bool baseband);
 
 // The transmitter's radio. It is independent of the receivers: a radio a receiver (Engine) has open is refused here, in plain words, unless it is
 // genuinely full duplex (DeviceInfo::txFullDuplex: then nothing is claimed and both may use it); and a radio the transmitter holds is refused to the

@@ -53,6 +53,7 @@ public:
     double sampleRate() const override { return rate_; }
     bool realtime() const override { return cfg_.paced; }
     std::string name() const override { return "IQ file"; }
+    bool basebandOnly() const override { return true; }
     uint64_t samplesWritten() const { return samples_.load(); }
     uint64_t bytesWritten() const { return bytes_.load(); }
     double seconds() const { return rate_ > 0 ? (double)samples_.load() / rate_ : 0.0; }

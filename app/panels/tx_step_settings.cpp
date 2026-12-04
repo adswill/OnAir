@@ -122,6 +122,7 @@ namespace txui {
 // rate of the file, and what has been written so far.
 void destinationPanel(TxUi& s, const TxModeSpec& mode, bool running) {
     plat::Prefs& pr = plat::basePrefs();
+    const double bbMin = txMinRateHz(mode, TxRequest{}, true);   // what the mode's own bandwidth needs: a file, the network and a sound card are not an SDR radio
     ImGui::BeginDisabled(running);
     if (s.destKind == 1) {
         ImGui::SetNextItemWidth(std::max(160.f * gUi, ImGui::GetContentRegionAvail().x - 190 * gUi));
@@ -142,7 +143,7 @@ void destinationPanel(TxUi& s, const TxModeSpec& mode, bool running) {
         ImGui::SetNextItemWidth(160 * gUi);
         if (ImGui::BeginCombo("Sample rate", cur)) {
             for (int i = 0; i < nr; i++) {
-                if (rates[i] < mode.minRateHz - 1 || (rates[i] < 13000 && mode.minRateHz <= 0)) continue;   // below what the mode's generator works at
+                if (rates[i] < bbMin - 1 || (rates[i] < 13000 && bbMin <= 0)) continue;   // below what the mode's generator works at
                 char lab[48];
                 snprintf(lab, sizeof lab, "%g ksps", rates[i] / 1e3);
                 if (ImGui::Selectable(lab, std::fabs(s.ifRateHz - rates[i]) < 1)) { s.ifRateHz = rates[i]; pr.setD("tx.ifRateHz", s.ifRateHz); }
@@ -172,7 +173,7 @@ void destinationPanel(TxUi& s, const TxModeSpec& mode, bool running) {
             int nr = 0;
             const double* rates = iqFileRates(nr);
             for (int i = 0; i < nr; i++) {
-                if (rates[i] < mode.minRateHz - 1 || (rates[i] < 13000 && mode.minRateHz <= 0)) continue;
+                if (rates[i] < bbMin - 1 || (rates[i] < 13000 && bbMin <= 0)) continue;
                 char lab[48];
                 snprintf(lab, sizeof lab, "%g ksps", rates[i] / 1e3);
                 if (ImGui::Selectable(lab, std::fabs(s.netRateHz - rates[i]) < 1)) { s.netRateHz = rates[i]; pr.setD("tx.netRateHz", s.netRateHz); }
@@ -196,8 +197,8 @@ void destinationPanel(TxUi& s, const TxModeSpec& mode, bool running) {
         char cur[32];
         snprintf(cur, sizeof cur, "%g kHz", s.soundRateHz / 1e3);
         if (ImGui::BeginCombo("Sample rate##sndtx", cur)) {
-            for (int r : {44100, 48000, 96000, 192000}) {
-                if (r < mode.minRateHz - 1) continue;   // below what the mode's generator works at
+            for (int r : {8000, 11025, 16000, 22050, 32000, 44100, 48000, 88200, 96000, 176400, 192000, 352800, 384000}) {
+                if (r < bbMin - 1) continue;   // below what the mode's own bandwidth needs
                 snprintf(cur, sizeof cur, "%g kHz", r / 1e3);
                 if (ImGui::Selectable(cur, s.soundRateHz == r)) { s.soundRateHz = r; pr.setI("tx.soundRateHz", r); }
             }

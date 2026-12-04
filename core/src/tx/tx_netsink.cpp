@@ -93,6 +93,7 @@ public:
     double sampleRate() const override { return rate_; }
     std::string name() const override { return cfg_.udp ? "network (UDP)" : "network (TCP)"; }
     bool takesIq() const override { return true; }
+    bool basebandOnly() const override { return true; }
 private:
     TxNetConfig cfg_;
     double rate_ = 1e6, centre_ = 0;
@@ -139,6 +140,7 @@ public:
     void close() override { if (out_) { out_->stop(); out_.reset(); } }
     double sampleRate() const override { return rate_; }
     std::string name() const override { return "sound card"; }
+    bool basebandOnly() const override { return true; }
     bool takesIq() const override { return false; }   // the mode's tuning offset is a radio's: the cable carries the signal as made
 private:
     TxAudioConfig cfg_;
