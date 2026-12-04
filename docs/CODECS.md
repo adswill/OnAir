@@ -443,7 +443,9 @@ support AVS+ and DRA decoding"): a patch `ffmpeg-7.1.2_cavs_dra.patch` for FFmpe
    `--arch=x86_64 --target-os=mingw32` if configure does not guess it.
 3. Take `libavcodec` and `libavutil` from the build (`libavcodec.62.dylib`-style names on macOS, `libavcodec.so.61` on Linux, `avcodec-61.dll`
    on Windows) together with the libraries they depend on (`libswresample`, ...) and put them side by side in the codecs folder. Press
-   **Look again**.
+   **Look again**. On Android that is three files: `libavcodec.so`, `libavutil.so` and, when your build made it, `libswresample.so`. The import
+   button accepts all three; OnAir loads them in dependency order (libavutil, libswresample, libavcodec). OnAir never closes the add-on's decoder
+   (it is flushed and reused), because the close function of a user-built FFmpeg crashed the app (issues #753, #743).
 
 **Not verified.** Tested here with a stock decoder standing in for the add-on (loading, calling, picture times, hot pickup) and with a synthetic
 transport stream; **never with a real AVS+ broadcast or the real add-on**. Open points: whether the patched decoder is named `cavs`, whether its

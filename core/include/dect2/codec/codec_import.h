@@ -53,6 +53,8 @@ struct ImportCheck {
     std::string problem;       // plain words when !ok
 };
 // The name part alone (ok, id, name, usedFor, file set when the name is acceptable).
+// The order a set of FFmpeg libraries must be loaded in: 0 libavutil, 1 libswresample, 2 libavcodec and anything else (sort ascending)
+int codecLoadRank(const std::string& fileName);
 ImportCheck checkCodecName(const std::string& fileName);
 // `head` is the start of the file (a few hundred bytes are plenty).
 ImportCheck checkCodecImport(const std::string& fileName, const unsigned char* head, size_t size);
