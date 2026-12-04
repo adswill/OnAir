@@ -8,6 +8,7 @@
 #pragma once
 #include "dect2/gsmr/gsmr_si.h"
 #include "dect2/gsmr/gsmr_si_cbq.h"
+#include "dect2/gsmr/gsmr_si_ext.h"
 #include <cstdint>
 #include <cstdio>
 #include <string>
@@ -52,6 +53,7 @@ struct GsmrCell {
     std::vector<RawSi> rawSi;     // the last frame of SI13, SI2ter and SI2quater as received: shown as hex, their contents are not decoded
     bool hasSi13 = false;         // the last SI13 frame is parsed into si13 (GPRS cells)
     gsmr::Si13Rest si13;
+    gsmr::SiExt ext;              // the rest octets of SI1 / 3 / 4 / 7 / 8, SI2ter / 2quater, the GPRS options of SI13, the CBCH description of SI4
     // measurements (dBFS: relative to the radio's full scale, not calibrated)
     float levelDb = -200, snrDb = -99;
     double cfoHz = 0;
