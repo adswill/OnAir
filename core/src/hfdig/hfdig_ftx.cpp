@@ -1083,6 +1083,7 @@ private:
             for (int i = 0; i < 77; i++) b77[i] = (uint8_t)(cw[i] ^ (j_.mode == kFt8 ? 0 : kFt4Rvec[i]));
             const std::string msg = unpack77(b77, &hash_);
             if (msg.empty()) return false;
+            if (mir && !messageCallsPlausible(msg)) return false;   // #776: the mirrored spectrum gave a noise word with a call no one holds
             tones = ftxTones(j_.mode, b77);
             d.msg = msg;
             d.how = lastHow_;

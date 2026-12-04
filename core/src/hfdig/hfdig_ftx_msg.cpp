@@ -532,6 +532,21 @@ std::string unpack77(const uint8_t* b, CallHash* hash) {
     return "";
 }
 
+bool messageCallsPlausible(const std::string& msg) {
+    std::istringstream is(msg);
+    std::string w;
+    int n = 0;
+    while (is >> w && n++ < 2) {   // the two calls of a standard message (the rest is a grid, report or R)
+        if (w == "CQ" || w == "DE" || w == "QRZ" || w[0] == '<') continue;
+        const size_t slash = w.find('/');
+        if (slash != std::string::npos && slash >= 3) w.resize(slash);   // /R, /P: the call; a prefix (PJ4/K1ABC) is the other way round
+        if (w.size() >= 3 && std::isalpha((unsigned char)w[0]) && std::isdigit((unsigned char)w[1]) && std::isdigit((unsigned char)w[2]) &&
+            !std::strchr("ACDEHJPSTVZ", w[0]))
+            return false;
+    }
+    return true;
+}
+
 void callAndGrid(const std::string& msg, std::string& call, std::string& grid) {
     call.clear(); grid.clear();
     std::vector<std::string> t = split(msg);
