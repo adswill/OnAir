@@ -7,6 +7,7 @@
 #include "dect2/cw/cw_gen.h"
 #include "dect2/cw/cw_rx.h"
 #include "dect2/cw/cw_tel.h"
+#include "dect2/dsp/exact_resampler.h"
 #include <cmath>
 #include <cstdio>
 #include <string>
@@ -66,7 +67,37 @@ static void expect(const char* name, const CwTelemetry& t, double hz, const std:
     CHECK(wpm <= 0 || std::fabs(s->wpm - wpm) < 0.12 * wpm, "%s %+.0f Hz: %.1f WPM, sent %.0f", name, hz, s->wpm, wpm);
 }
 
+// VLF through a sound card: a 48 kHz capture is interpolated up (x2, x3 to 288 kHz) to the rate the receiver needs, as the engine does for audio sources.
+// The decoder works on the baseband, so the same Morse decodes whatever the RF frequency (SAQ Grimeton, 17.2 kHz, is just a carrier at the dial).
+static void vluSoundCard() {
+    CwGenConfig c;
+    c.rate = 48000; c.dialOffsetHz = kOff; c.signals = {sig(1000, 18, "CQ CQ DE SAQ SAQ SAQ", 30)}; c.seed = 5;
+    CwGenerator g(c);
+    ExactResampler r1, r2;
+    CHECK(r1.configure(48000, 96000) && r2.configure(96000, 288000), "resamplers");
+    CwReceiver r;
+    r.setSilent(true);
+    r.configure(288000);
+    r.setSignalOffset(kOff);
+    CHECK(r.ready(), "288 kHz is enough for the receiver");
+    std::vector<cf32> x(4800), a, b;
+    CwTelemetry last;
+    uint64_t seq = 0;
+    for (int i = 0; i < 400; i++) {
+        g.generate(x.data(), x.size());
+        a.clear(); b.clear();
+        r1.process(x.data(), x.size(), a);
+        r2.process(a.data(), a.size(), b);
+        r.feed(b.data(), b.size());
+        CwTelemetry tt;
+        if (r.telemetry(tt, seq)) { seq = tt.seq; last = std::move(tt); }
+    }
+    const CwSignal* s = nearBy(last, 1000);
+    CHECK(s && s->text.find("DE SAQ SAQ") != std::string::npos, "48 kHz sound card: \"%s\"", s ? s->text.c_str() : "(no signal)");
+}
+
 int main() {
+    vluSoundCard();
     const ModeTuning mt = cwTuning();
     CHECK(mt.stdMode == 36 && std::string(mt.id) == "cw", "tuning");
     int nb = 0;

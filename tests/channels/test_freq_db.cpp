@@ -5,6 +5,7 @@
 // frequency, frequencies inside each mode's band, categories from the fixed list, a source on every entry, small), search and filters, the
 // conversion to a Memory, and the import / export round trip of the user's entries.
 #include "dect2/channels/freq_db.h"
+#include "dect2/engine/mode_tuning.h"
 #include <cstdio>
 #include <cstring>
 #include <map>
@@ -141,6 +142,22 @@ static void testSearch() {
     CHECK(freqModeIdValid("meshtastic") && freqModeIdValid("fm") && freqModeIdValid("ft8") && !freqModeIdValid("mesh") && !freqModeIdValid("pager") && !freqModeIdValid("nonsense"), "mode id validity");
 }
 
+static void testSaqGrimeton() {
+    const auto& db = builtinFrequencies();
+    bool found = false;
+    for (const FreqEntry& e : db)
+        if (e.name.rfind("SAQ Grimeton", 0) == 0) {
+            found = true;
+            CHECK(e.hz == 17200 && e.bwHz == 250, "SAQ is 17.2 kHz with a 250 Hz filter (%llu Hz, %.0f Hz)", (unsigned long long)e.hz, e.bwHz);
+            CHECK(e.mode == "cw" && e.notes.find("not MSK") != std::string::npos, "SAQ recalls the CW decoder, not an MSK mode (%s)", e.mode.c_str());
+            const Memory m = freqToMemory(e);
+            CHECK(m.mode == "cw" && m.freqHz == 17200 && m.bandwidthHz == 250, "SAQ memory: CW decoder, 17.2 kHz, 250 Hz");
+            const ModeTuning* mt = modeTuningById("cw"), *gt = modeTuningById("general");
+            CHECK(mt && gt && mt->minMhz <= 0.0172 && mt->maxMhz >= 0.0172 && gt->minMhz <= 0.0172 && gt->maxMhz >= 0.0172, "CW and General accept 17.2 kHz (cw min %g MHz, general min %g MHz)", mt ? mt->minMhz : -1, gt ? gt->minMhz : -1);
+        }
+    CHECK(found, "SAQ Grimeton is in the frequency database");
+}
+
 static void testParser() {
     FreqParseReport rep;
     const std::string t = "# c\n@mode ft8\n@region EU\n@category amateur\n@source test\n14.074|FT8 20 m|3|usb\n\n"
@@ -244,6 +261,7 @@ int main() {
     testVdesAsmChannels();
     testData();
     testSearch();
+    testSaqGrimeton();
     testParser();
     testIo();
     if (fails) { printf("%d FAILED\n", fails); return 1; }
