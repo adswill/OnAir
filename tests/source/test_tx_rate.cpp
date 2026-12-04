@@ -24,6 +24,7 @@
 #include <memory>
 #include <iostream>
 #include <thread>
+#include "dect2/ham/ham_sstv.h"
 using namespace dect2;
 static int failures = 0;
 #define CHECK(c, message) do { if (!(c)) { std::cerr << "FAIL: " << message << '\n'; ++failures; } } while (0)
