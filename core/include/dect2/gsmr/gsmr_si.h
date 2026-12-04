@@ -50,6 +50,9 @@ bool parseBcch(const uint8_t* m23, Bcch& out);
 // 128 range formats (the tree of offsets W(1) ...), and the variable bit map. The ARFCNs come out sorted; false for a format that is not one
 // of these.
 bool decodeFreqList(const uint8_t* cd16, std::vector<int>& arfcns);
+// The range formula of Annex J (the tree of W values, w[1] the root, index 1 based, w.size() > k): the k-th value of a tree whose root has
+// rootBits bits (10 for the 1024 formats and the 3G FDD cell lists, 9 for the 3G TDD cell lists). 1 .. 2^rootBits - 1.
+int rangeFormulaValue(const std::vector<int>& w, int k, int rootBits);
 // The extended neighbour list of SI2ter (44.018 10.5.2.22a): the 16 octets at message index 3 - 18, in the Cell Channel Description format.
 // The multiband reporting and BA-IND bits (0x70 of the first octet) are cleared, then the list is decoded as above.
 bool decodeSi2terList(const uint8_t* m23, std::vector<int>& arfcns);

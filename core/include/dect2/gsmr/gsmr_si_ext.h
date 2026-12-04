@@ -48,13 +48,41 @@ struct Si2terRest {
     bool hasMeas = false; int qsearchI = 0; bool hasFddPar = false; int fddQoffset = 0, fddQmin = 0; bool hasTddPar = false; int tddQoffset = 0;
 };
 
+// One cell of a 3G neighbour frequency (SI2quater 3G neighbour cell description, 44.018 10.5.2.33b)
+struct ThreeGCell {
+    int code = 0;                     // FDD: scrambling code 0 - 511; TDD: cell parameter 0 - 127
+    bool diversity = false;           // FDD / TDD: diversity
+    bool syncCase = false;            // TDD only: SYNC_CASE_TSTD
+};
+struct ThreeGFreq {
+    bool tdd = false;
+    int uarfcn = 0;
+    bool hasBandwidth = false; int bandwidth = 0;   // the bandwidth of the description (3 bits), valid when hasBandwidth
+    bool indic0 = false;              // FDD_Indic0 / TDD_Indic0: the cell with code 0 and no diversity is part of the list (it is the first one)
+    std::vector<ThreeGCell> cells;
+};
+// A group of E-UTRAN neighbour frequencies with their reselection parameters (Rel-8 priority and E-UTRAN parameters description)
+struct EutranFreq { int earfcn = 0; bool hasBandwidth = false; int bandwidth = 0; };
+struct EutranGroup {
+    std::vector<EutranFreq> freqs;
+    bool hasPriority = false; int priority = 0;
+    int threshHigh = 0;
+    bool hasThreshLow = false; int threshLow = 0;
+    bool hasQrxlevmin = false; int qrxlevmin = 0;
+};
+
 struct Si2quaterRest {
     bool present = false;
     int baInd = 0, threeGBaInd = 0, mpChangeMark = 0, index = 0, count = 0;
     bool hasMeasParam = false; int gsmReportType = 0, servingBandReporting = 0;
     bool hasNc = false; int ncOrder = 0;
-    bool has3gNeighbours = false;     // a 3G neighbour cell description follows (UARFCNs: see uarfcns)
-    std::vector<int> fddUarfcn, tddUarfcn;
+    bool has3gNeighbours = false;     // a 3G neighbour cell description is present
+    bool hasIndexStart3g = false; int indexStart3g = 0;
+    std::vector<ThreeGFreq> threeG;   // FDD and TDD frequencies in the order of the message
+    std::vector<int> fddUarfcn, tddUarfcn;   // the same UARFCNs without the cells
+    std::vector<EutranGroup> eutran;  // 4G neighbours (Rel-8 additions), empty when the message carries none
+    bool truncated = false;           // the tree ran past the end of the message: the lists hold what was read before
+    bool has3gMeas = false; int qsearchI = 0;          // 3G measurement parameters description
 };
 
 struct GprsCellOptions {

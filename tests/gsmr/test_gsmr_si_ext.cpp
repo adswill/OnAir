@@ -134,6 +134,160 @@ int main() {
         CHECK(r.baInd == 1 && r.threeGBaInd == 0 && r.mpChangeMark == 1 && r.index == 3 && r.count == 6, "SI2quater header");
         CHECK(r.hasMeasParam && r.gsmReportType == 1 && r.servingBandReporting == 2, "SI2quater measurement parameters");
     }
+    // SI2quater: the GPRS trees ahead of the 3G lists are walked (RTD6, BSIC, report priority, measurement parameters, NC, extension) and a
+    // one cell FDD frequency is read behind them
+    {
+        W w(3, kSi2quater);
+        w.put(1, 1); w.put(0, 1); w.put(1, 1); w.put(2, 4); w.put(5, 4);
+        w.bit(0);                                                          // no measurement parameters
+        w.bit(1); w.bit(1); w.bit(0); w.bit(0); w.put(12, 6); w.bit(1); w.bit(1); w.bit(0);   // RTD6: no start index, one RTD, last; RTD12 absent
+        w.bit(1); w.bit(0); w.put(33, 6); w.put(2, 7); w.bit(0); w.put(1, 6); w.bit(1); w.put(2, 6);   // BSIC: no start, BSIC 33, two more
+        w.bit(1); w.put(3, 7); w.put(5, 3);                                // report priority, 3 cells
+        w.bit(1); w.put(5, 3); w.bit(1); w.put(2, 2); w.bit(0); w.put(1, 2); w.bit(1); w.put(40, 6); w.bit(0); w.bit(0); w.bit(0); w.bit(0);   // GPRS measurement parameters
+        w.bit(1); w.put(2, 2); w.bit(1); w.put(0x155, 9);                  // NC measurement parameters
+        w.bit(1); w.put(3, 8); w.put(0xA, 4);                              // extension information: 4 bits follow
+        w.bit(1); w.bit(0); w.bit(0);                                      // 3G neighbour cells, no index start, no absolute index start
+        w.bit(1); w.bit(0); w.bit(1); w.bit(0); w.put(10700, 14); w.bit(0); w.put(1, 5); w.put(321, 10); w.bit(0);   // FDD: one frequency, one cell (code 321)
+        w.bit(0);                                                          // no TDD
+        w.bit(0); w.bit(0);                                                // no 3G measurement parameters, no GPRS 3G parameters
+        w.hl(false);                                                       // no Rel-5 additions
+        CHECK(w.pos <= 23 * 8, "frame A fits: %d", w.pos);
+        Si2quaterRest r = parseRestSi2quater(w.f.data());
+        CHECK(r.index == 2 && r.count == 5 && r.baInd == 1 && r.mpChangeMark == 1, "SI2quater A header");
+        CHECK(r.hasNc && r.ncOrder == 2, "SI2quater A NC order %d", r.ncOrder);
+        CHECK(r.has3gNeighbours && !r.truncated && r.threeG.size() == 1, "SI2quater A one frequency (%zu, truncated %d)", r.threeG.size(), (int)r.truncated);
+        if (!r.threeG.empty()) {
+            const ThreeGFreq& f = r.threeG[0];
+            CHECK(!f.tdd && f.uarfcn == 10700 && !f.hasBandwidth && !f.indic0 && f.cells.size() == 1, "SI2quater A frequency");
+            if (f.cells.size() == 1) CHECK(f.cells[0].code == 321 && !f.cells[0].diversity, "SI2quater A cell code %d", f.cells[0].code);
+        }
+        CHECK(r.fddUarfcn.size() == 1 && r.fddUarfcn[0] == 10700 && r.tddUarfcn.empty() && r.eutran.empty(), "SI2quater A lists");
+    }
+    // SI2quater FDD: bandwidth 4, index start 9, frequency 10700 with Indic0 and three cells (W 100, 50, 7: codes 100, 661 = 149 with diversity, 107),
+    // frequency 10725 with one cell (W 321). Range formula by hand: cell 2 = (100 - 512 + 50) mod 1023 -> 661, cell 3 = 100 + 7 = 107
+    {
+        W w(3, kSi2quater);
+        w.put(0, 1); w.put(1, 1); w.put(0, 1); w.put(0, 4); w.put(0, 4);
+        for (int i = 0; i < 7; i++) w.bit(0);
+        w.bit(1); w.bit(1); w.put(9, 7); w.bit(0);                         // 3G neighbour cells, index start 9
+        w.bit(1); w.bit(1); w.put(4, 3);                                   // FDD description with bandwidth 4
+        w.bit(1); w.bit(0); w.put(10700, 14); w.bit(1); w.put(3, 5); w.put(100, 10); w.put(50, 9); w.put(7, 9);
+        w.bit(1); w.bit(0); w.put(10725, 14); w.bit(0); w.put(1, 5); w.put(321, 10);
+        w.bit(0);
+        w.bit(0);                                                          // no TDD
+        w.bit(1); w.put(7, 4); w.bit(0); w.bit(0); w.bit(0);               // 3G measurement parameters: Qsearch_I 7
+        w.bit(0);
+        w.hl(false);
+        CHECK(w.pos <= 23 * 8, "frame B fits: %d", w.pos);
+        Si2quaterRest r = parseRestSi2quater(w.f.data());
+        CHECK(!r.truncated && r.hasIndexStart3g && r.indexStart3g == 9 && r.threeG.size() == 2, "SI2quater B frequencies %zu", r.threeG.size());
+        CHECK(r.has3gMeas && r.qsearchI == 7, "SI2quater B Qsearch_I");
+        if (r.threeG.size() == 2) {
+            const ThreeGFreq& f = r.threeG[0];
+            CHECK(f.uarfcn == 10700 && f.hasBandwidth && f.bandwidth == 4 && f.indic0 && f.cells.size() == 4, "SI2quater B first frequency (%zu cells)", f.cells.size());
+            if (f.cells.size() == 4) {
+                CHECK(f.cells[0].code == 0 && !f.cells[0].diversity, "Indic0 cell is code 0");
+                CHECK(f.cells[1].code == 100 && !f.cells[1].diversity, "cell 1: %d", f.cells[1].code);
+                CHECK(f.cells[2].code == 149 && f.cells[2].diversity, "cell 2: %d div %d", f.cells[2].code, (int)f.cells[2].diversity);
+                CHECK(f.cells[3].code == 107 && !f.cells[3].diversity, "cell 3: %d", f.cells[3].code);
+            }
+            const ThreeGFreq& g = r.threeG[1];
+            CHECK(g.uarfcn == 10725 && g.hasBandwidth && g.bandwidth == 4 && !g.indic0 && g.cells.size() == 1 && g.cells[0].code == 321, "SI2quater B second frequency");
+        }
+        CHECK(r.fddUarfcn.size() == 2 && r.fddUarfcn[1] == 10725, "SI2quater B UARFCN list");
+    }
+    // SI2quater TDD: frequency 10050 (no bandwidth) with three cells (W 200, 30, 9 on a 9 bit root: parameters 72 sync 1 / 101 sync 1 diversity 1 /
+    // 81 sync 1) and frequency 10080 with Indic0 and one cell (W 13)
+    {
+        W w(3, kSi2quater);
+        w.put(0, 1); w.put(0, 1); w.put(0, 1); w.put(0, 4); w.put(0, 4);
+        for (int i = 0; i < 7; i++) w.bit(0);
+        w.bit(1); w.bit(0); w.bit(0);                                      // 3G neighbour cells
+        w.bit(0);                                                          // no FDD
+        w.bit(1); w.bit(0);                                                // TDD description, no bandwidth
+        w.bit(1); w.bit(0); w.put(10050, 14); w.bit(0); w.put(3, 5); w.put(200, 9); w.put(30, 8); w.put(9, 8);
+        w.bit(1); w.bit(0); w.put(10080, 14); w.bit(1); w.put(1, 5); w.put(13, 9);
+        w.bit(0);
+        w.bit(0); w.bit(0);
+        w.hl(false);
+        CHECK(w.pos <= 23 * 8, "frame C fits: %d", w.pos);
+        Si2quaterRest r = parseRestSi2quater(w.f.data());
+        CHECK(!r.truncated && r.threeG.size() == 2 && r.fddUarfcn.empty() && r.tddUarfcn.size() == 2, "SI2quater C frequencies %zu", r.threeG.size());
+        if (r.threeG.size() == 2) {
+            const ThreeGFreq& f = r.threeG[0];
+            CHECK(f.tdd && f.uarfcn == 10050 && !f.hasBandwidth && f.cells.size() == 3, "SI2quater C first frequency");
+            if (f.cells.size() == 3) {
+                CHECK(f.cells[0].code == 72 && f.cells[0].syncCase && !f.cells[0].diversity, "TDD cell 1: %d", f.cells[0].code);
+                CHECK(f.cells[1].code == 101 && f.cells[1].syncCase && f.cells[1].diversity, "TDD cell 2: %d", f.cells[1].code);
+                CHECK(f.cells[2].code == 81 && f.cells[2].syncCase && !f.cells[2].diversity, "TDD cell 3: %d", f.cells[2].code);
+            }
+            const ThreeGFreq& g = r.threeG[1];
+            CHECK(g.tdd && g.uarfcn == 10080 && g.indic0 && g.cells.size() == 2 && g.cells[0].code == 0 && g.cells[1].code == 13, "SI2quater C second frequency");
+        }
+    }
+    // SI2quater E-UTRAN: Rel-5 .. Rel-8 additions, two groups of neighbour frequencies with their reselection parameters
+    {
+        W w(3, kSi2quater);
+        w.put(0, 1); w.put(0, 1); w.put(0, 1); w.put(0, 4); w.put(0, 4);
+        for (int i = 0; i < 7; i++) w.bit(0);
+        w.bit(0);                                                          // no 3G neighbour cells
+        w.bit(0); w.bit(0);                                                // no 3G measurement / GPRS 3G parameters
+        w.hl(true); w.bit(0); w.bit(0);                                    // Rel-5 (nothing)
+        w.hl(true); w.bit(1);                                              // Rel-6
+        w.hl(true); w.bit(0); w.bit(0);                                    // Rel-7
+        w.hl(true);                                                        // Rel-8
+        w.bit(1);                                                          // priority and E-UTRAN parameters
+        w.bit(0); w.bit(0);                                                // no serving cell priority, no 3G priority
+        w.bit(1); w.put(0, 3); w.bit(0); w.bit(0);                         // E-UTRAN parameters, no measurement descriptions
+        w.bit(1);                                                          // repeated neighbour cells: group 1
+        w.bit(1); w.put(1300, 16); w.bit(1); w.put(3, 3);
+        w.bit(1); w.put(3050, 16); w.bit(0);
+        w.bit(0);
+        w.bit(1); w.put(5, 3); w.put(14, 5); w.bit(1); w.put(8, 5); w.bit(0);
+        w.bit(1);                                                          // group 2
+        w.bit(1); w.put(6200, 16); w.bit(0);
+        w.bit(0);
+        w.bit(0); w.put(20, 5); w.bit(0); w.bit(1); w.put(11, 5);
+        w.bit(0);
+        w.bit(0); w.bit(0);                                                // no CSG descriptions
+        CHECK(w.pos <= 23 * 8, "frame D fits: %d", w.pos);
+        Si2quaterRest r = parseRestSi2quater(w.f.data());
+        CHECK(!r.truncated && r.eutran.size() == 2 && !r.has3gNeighbours, "SI2quater D groups %zu", r.eutran.size());
+        if (r.eutran.size() == 2) {
+            const EutranGroup& g = r.eutran[0];
+            CHECK(g.freqs.size() == 2 && g.freqs[0].earfcn == 1300 && g.freqs[0].hasBandwidth && g.freqs[0].bandwidth == 3 && g.freqs[1].earfcn == 3050 && !g.freqs[1].hasBandwidth, "E-UTRAN group 1 frequencies");
+            CHECK(g.hasPriority && g.priority == 5 && g.threshHigh == 14 && g.hasThreshLow && g.threshLow == 8 && !g.hasQrxlevmin, "E-UTRAN group 1 parameters");
+            const EutranGroup& h = r.eutran[1];
+            CHECK(h.freqs.size() == 1 && h.freqs[0].earfcn == 6200 && !h.hasPriority && h.threshHigh == 20 && !h.hasThreshLow && h.hasQrxlevmin && h.qrxlevmin == 11, "E-UTRAN group 2");
+        }
+    }
+    // SI2quater E-UTRAN behind a serving cell priority, a 3G priority description and E-UTRAN measurement parameters (all skipped correctly)
+    {
+        W w(3, kSi2quater);
+        w.put(0, 1); w.put(0, 1); w.put(0, 1); w.put(0, 4); w.put(0, 4);
+        for (int i = 0; i < 7; i++) w.bit(0);
+        w.bit(0); w.bit(0); w.bit(0);
+        w.hl(true); w.bit(0); w.bit(0);
+        w.hl(true); w.bit(0);
+        w.hl(true); w.bit(0); w.bit(0);
+        w.hl(true);
+        w.bit(1);
+        w.bit(1); w.put(0x5A5A, 15);                                       // serving cell priority parameters
+        w.bit(1); w.put(0, 2); w.bit(1); w.put(0x1ABC, 13); w.bit(0);      // 3G priority: default parameters, no repeated ones
+        w.bit(1); w.put(0, 3);                                             // E-UTRAN parameters
+        w.bit(1); w.put(5, 4); w.bit(1); w.put(1, 2); w.bit(0);            // measurement parameters: reporting flag 0 ...
+        w.bit(1); w.put(4, 3); w.bit(1); w.put(9, 6); w.bit(0);            //   FDD reporting with threshold 2
+        w.bit(0);                                                          //   no TDD reporting
+        w.bit(0);                                                          // no GPRS E-UTRAN parameters
+        w.bit(1);
+        w.bit(1); w.put(9210, 16); w.bit(0);
+        w.bit(0);
+        w.bit(0); w.put(9, 5); w.bit(0); w.bit(0);
+        w.bit(0);
+        CHECK(w.pos <= 23 * 8, "frame E fits: %d", w.pos);
+        Si2quaterRest r = parseRestSi2quater(w.f.data());
+        CHECK(!r.truncated && r.eutran.size() == 1 && r.eutran[0].freqs.size() == 1 && r.eutran[0].freqs[0].earfcn == 9210 && r.eutran[0].threshHigh == 9, "SI2quater E E-UTRAN after the skipped trees");
+    }
     // SI13 GPRS options: L/H, change mark 5, change field 10, no mobile allocation, no PBCCH, RAC 170, SPGC 1, thr 6, NCO 2;
     // options NMO 1, T3168 4, T3192 3, DRX max 5, access burst 1, control ack 0, BS_CV_MAX 12, PAN (1, 2, 3), no extension;
     // power control alpha 6, T_AVG_W 10, T_AVG_T 12, PC_MEAS_CHAN 1, N_AVG_I 7

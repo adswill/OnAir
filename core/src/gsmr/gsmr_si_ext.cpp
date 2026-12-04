@@ -130,13 +130,199 @@ Si2terRest parseRestSi2ter(const uint8_t* m) {
     return r;
 }
 
+namespace {
+
+// The variable length trees of the SI2quater rest octets ahead of the 3G lists (44.018 10.5.2.33b; structure after the field layout of the
+// specification, nothing copied). Each one only has to be walked: the values are not used. Loops stop when the message ends.
+void skipRtd(Bits& b) {
+    if (b.flag()) {                                            // RTD6
+        if (b.flag()) b.get(5);
+        bool more = b.flag();                                  // 0 = RTD values follow
+        while (!more && !b.over) { b.get(6); more = b.flag(); }
+        bool done = b.flag();                                  // 0 = another frequency follows
+        while (!done && !b.over) {
+            more = b.flag();
+            while (!more && !b.over) { b.get(6); more = b.flag(); }
+            done = b.flag();
+        }
+    }
+    if (b.flag() && b.flag()) {                                // RTD12
+        if (b.flag()) b.get(5);
+        while (!b.over && !b.flag()) b.get(12);
+        while (!b.over && !b.flag()) { while (!b.over && !b.flag()) b.get(12); }
+    }
+}
+
+void skipBsic(Bits& b) {
+    if (b.flag()) b.get(5);
+    b.get(6);
+    int n = b.get(7);
+    while (n-- > 0 && !b.over) b.get(7);
+}
+
+void skipReportPriority(Bits& b) { int n = b.get(7); while (n-- > 0 && !b.over) b.get(1); }
+
+void skipGprsMeasParam(Bits& b) {
+    b.get(3);
+    if (b.flag()) b.get(2);
+    if (b.flag()) b.get(2);
+    b.get(2);
+    for (int i = 0; i < 5; i++) if (b.flag()) b.get(6);       // 900, 1800, 400, 1900, 850
+}
+
+const int kNtoP[32] = {0, 10, 19, 28, 36, 44, 52, 60, 67, 74, 81, 88, 95, 102, 109, 116, 122};          // FDD: bits of the cell field for n cells
+const int kNtoQ[32] = {0, 9, 17, 25, 32, 39, 46, 53, 59, 65, 71, 77, 83, 89, 95, 101, 106, 111, 116, 121, 126};   // TDD
+
+// FDD / TDD cell information: Indic0, the cell count code n (= the number of cells in the field) and the field of W values. P(n) bits.
+bool threeGCells(Bits& b, ThreeGFreq& f) {
+    f.indic0 = b.flag();
+    const int n = b.get(5);
+    const int maxN = f.tdd ? 20 : 16;
+    if (n > maxN) return false;                                // reserved count: the field length is not known
+    const int bits = f.tdd ? kNtoQ[n] : kNtoP[n];
+    const int start = b.pos, rootBits = f.tdd ? 9 : 10;
+    if (f.indic0) f.cells.push_back(ThreeGCell{});
+    std::vector<int> w(1, 0);
+    int wsize = rootBits, nwi = 1, jwi = 0;
+    for (int i = 0; i < n && !b.over && wsize > 0; i++) {
+        const int v = b.get(wsize);
+        if (v == 0) break;
+        w.push_back(v);
+        if (++jwi == nwi) { jwi = 0; nwi <<= 1; wsize--; }
+    }
+    for (int k = 1; k < (int)w.size(); k++) {
+        const int v = rangeFormulaValue(w, k, rootBits) % 1024;
+        ThreeGCell c;
+        if (f.tdd) { c.code = v & 0x7F; c.syncCase = ((v >> 7) & 1) != 0; c.diversity = ((v >> 8) & 1) != 0; }
+        else { c.code = v & 0x1FF; c.diversity = ((v >> 9) & 1) != 0; }
+        f.cells.push_back(c);
+    }
+    b.pos = start + bits;
+    return !b.over;
+}
+
+// UTRAN FDD / TDD description: an optional bandwidth, then the repeated frequencies (a reserved bit, the 14 bit UARFCN and the cells)
+void threeGDescription(Bits& b, Si2quaterRest& r, bool tdd) {
+    bool hasBw = false; int bw = 0;
+    if (b.flag()) { hasBw = true; bw = b.get(3); }
+    while (!b.over && b.flag()) {
+        ThreeGFreq f; f.tdd = tdd; f.hasBandwidth = hasBw; f.bandwidth = bw;
+        b.get(1);                                              // reserved for earlier versions
+        f.uarfcn = b.get(14);
+        const bool ok = threeGCells(b, f);
+        if (b.over) { r.truncated = true; return; }
+        (tdd ? r.tddUarfcn : r.fddUarfcn).push_back(f.uarfcn);
+        r.threeG.push_back(f);
+        if (!ok) { r.truncated = true; return; }
+    }
+}
+
+void eutranMeasParam(Bits& b) {                                // E-UTRAN measurement parameters description
+    b.get(4); b.get(1); b.get(2);                              // Qsearch_C_E-UTRAN_Initial, reporting quantity, multirat reporting
+    auto threshold = [&]() { if (b.flag()) { b.get(6); } if (b.flag()) b.get(3); };   // threshold 2, offset
+    if (!b.flag()) {
+        if (b.flag()) { b.get(3); threshold(); }               // FDD reporting
+        if (b.flag()) { b.get(3); threshold(); }               // TDD reporting
+    } else {
+        if (b.flag()) { b.get(6); threshold(); }
+        if (b.flag()) { b.get(6); threshold(); }
+        b.get(1);                                              // reporting granularity
+    }
+}
+
+void gprsEutranMeasParam(Bits& b) {
+    b.get(4); b.get(1); b.get(2);
+    if (b.flag()) { b.get(3); if (b.flag()) b.get(6); if (b.flag()) b.get(3); }
+    if (b.flag()) { b.get(3); if (b.flag()) b.get(6); if (b.flag()) b.get(3); }
+}
+
+void eutranNeighbours(Bits& b, Si2quaterRest& r) {             // priority and E-UTRAN parameters description
+    if (b.flag()) b.get(15);                                   // serving cell priority parameters
+    if (b.flag()) {                                            // 3G priority parameters
+        b.get(2);
+        if (b.flag()) b.get(13);
+        while (!b.over && b.flag()) {
+            while (!b.over && b.flag()) b.get(5);
+            if (b.flag()) b.get(3);
+            b.get(5);
+            if (b.flag()) b.get(5);
+            if (b.flag()) b.get(5);
+        }
+    }
+    if (!b.flag()) return;                                     // E-UTRAN parameters description
+    b.get(3);                                                  // CCN active, start, stop
+    if (b.flag()) eutranMeasParam(b);
+    if (b.flag()) gprsEutranMeasParam(b);
+    while (!b.over && b.flag()) {
+        EutranGroup g;
+        while (!b.over && b.flag()) {
+            EutranFreq f; f.earfcn = b.get(16);
+            if (b.flag()) { f.hasBandwidth = true; f.bandwidth = b.get(3); }
+            g.freqs.push_back(f);
+        }
+        if (b.flag()) { g.hasPriority = true; g.priority = b.get(3); }
+        g.threshHigh = b.get(5);
+        if (b.flag()) { g.hasThreshLow = true; g.threshLow = b.get(5); }
+        if (b.flag()) { g.hasQrxlevmin = true; g.qrxlevmin = b.get(5); }
+        if (b.over) { r.truncated = true; return; }
+        r.eutran.push_back(g);
+    }
+}
+
+} // namespace
+
 Si2quaterRest parseRestSi2quater(const uint8_t* m) {
     Si2quaterRest r; Bits b = at(m, 3);
     r.present = true;
     r.baInd = b.get(1); r.threeGBaInd = b.get(1); r.mpChangeMark = b.get(1); r.index = b.get(4); r.count = b.get(4);
     if (b.flag()) { r.hasMeasParam = true; r.gsmReportType = b.get(1); r.servingBandReporting = b.get(2); }
-    // The GPRS RTD / BSIC / report priority / measurement parameter descriptions and the 3G lists are variable length trees: not decoded
-    // beyond this point (the raw octets stay available).
+    if (b.flag()) skipRtd(b);                                  // GPRS real time difference description
+    if (b.flag()) skipBsic(b);                                 // GPRS BSIC description
+    if (b.flag()) skipReportPriority(b);                       // GPRS report priority description
+    if (b.flag()) skipGprsMeasParam(b);                        // GPRS measurement parameters description
+    if (b.flag()) {                                            // NC measurement parameters
+        r.hasNc = true; r.ncOrder = b.get(2);
+        if (b.flag()) b.get(9);
+    }
+    if (b.flag()) { const int n = b.get(8); b.get(n + 1); }    // SI2quater extension information (CCN support): n + 1 bits follow
+    if (b.over) { r.truncated = true; return r; }
+    if (b.flag()) {                                            // 3G neighbour cell description
+        r.has3gNeighbours = true;
+        if (b.flag()) { r.hasIndexStart3g = true; r.indexStart3g = b.get(7); }
+        if (b.flag()) b.get(7);                                // absolute index start EMR
+        if (b.flag()) threeGDescription(b, r, false);
+        if (!r.truncated && b.flag()) threeGDescription(b, r, true);
+    }
+    if (r.truncated || b.over) { r.truncated = true; return r; }
+    if (b.flag()) {                                            // 3G measurement parameters description
+        r.has3gMeas = true; r.qsearchI = b.get(4); b.get(1);
+        if (b.flag()) b.get(10);
+        if (b.flag()) b.get(6);
+    }
+    if (b.flag()) {                                            // GPRS 3G measurement parameters description
+        b.get(5);
+        if (b.flag()) { b.get(1); b.get(2); }
+        if (b.flag()) b.get(6);
+        if (b.flag()) b.get(2);
+        if (b.flag()) b.get(6);
+    }
+    if (b.over) { r.truncated = true; return r; }
+    // Additions in Rel-5 .. Rel-8 follow behind null breakpoints (an L / H bit: L, or the end of the message, ends the message)
+    if (b.left() && b.hl()) {                                  // Rel-5
+        if (b.flag()) b.get(7);
+        if (b.flag()) { if (b.flag()) b.get(6); }
+        if (b.left() && b.hl()) {                              // Rel-6
+            b.get(1);
+            if (b.left() && b.hl()) {                          // Rel-7
+                if (b.flag()) b.get(6);
+                if (b.flag()) b.get(6);
+                if (b.left() && b.hl()) {                      // Rel-8
+                    if (b.flag()) eutranNeighbours(b, r);
+                }
+            }
+        }
+    }
+    if (b.over) r.truncated = true;
     return r;
 }
 
