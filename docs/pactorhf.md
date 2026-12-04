@@ -1,4 +1,4 @@
-# PACTOR-II, PACTOR-III and PACTOR-IV (physical layer only)
+# PACTOR-II, PACTOR-III and PACTOR-IV (PACTOR-II text; the rest physical layer)
 
 Three mode-list entries (families 237, 238, 239; engine standards 239 to 241; poll slots 197 to 199), receive only, upper sideband on HF
 (starting point 14.072 MHz dial; the buttons jump to the digital part of each band, PACTOR has no calling frequency). They are one receiver
@@ -7,9 +7,19 @@ and the other way round.
 
 ## What it does
 
-PACTOR-II, -III and -IV are proprietary protocols of SCS (Special Communications Systems). The channel coding of all three (convolutional code,
-puncturing, interleaver, scrambler, frame header, compression) is not published, and OnAir does not reverse engineer proprietary protocols, so
-these modes do not produce text (the coding is not decoded). They measure what the signal itself shows:
+PACTOR-II, -III and -IV are protocols of SCS (Special Communications Systems). SCS publishes technical descriptions of PACTOR-2, PACTOR-3 and the
+PACTOR-2/3/4 compression (https://www.scs-pactor.com/assets/downloads/). From those OnAir decodes the text of **PACTOR-II packets (and PACTOR-III
+level 1, the same signal)**: convolutional code K = 9 with the published polynomials and puncturing, the block interleaver, the CRC-16, the status byte
+(packet counter, data type, flags) and the ASCII / Huffman / PMC decompression, in the standard (1.25 s) and the data (3.75 s) cycle, speed levels 1 to 4 in the frame library (levels 1 and 2 reach it from a live signal).
+The Text view shows the decoded text with the header fields of the newest packet.
+
+**Live-signal decoding is unvalidated.** The descriptions do not give a few bit-order conventions (which end of a generator polynomial is the newest
+bit, bit order inside a byte, how coded bits are dealt out to the two tones, phase-step labelling, CRC preset); the default is the most usual choice of
+each and the code tries them as a set of hypotheses (`FrameHyp`). The tests only prove the transmit and receive chain is consistent with itself;
+the owner's recording (poor channel) did not confirm the conventions. Treat text from a real signal as experimental.
+
+PACTOR-III levels 2 to 6 and PACTOR-IV are **physical layer** only: their channel coding is not implemented. The modes then measure what the signal
+itself shows:
 
 | | PACTOR-II | PACTOR-III | PACTOR-IV |
 |---|---|---|---|
@@ -44,24 +54,24 @@ and `test_pactorhf_real` checks the structure on it.
 
 Not decoded:
 
-* The channel coding, hence no text and no CRC check. What is missing to read the data: the convolutional code (generator polynomials; the public SCS
-  descriptions only give "constraint length 9 or 7, rate 1/2, punctured to 2/3, 3/4, 7/8 and 8/9"), the puncturing patterns, the full-frame
-  interleaver, the scrambler or whitening (if any) and the frame header and status byte layout. With those the symbols this mode already extracts
-  could go through a Viterbi decoder (plan B: the 22 copies of a repeating frame can be combined to improve the symbols, and a decoder can be
-  written the day the description is published or the owner supplies it).
+* Speed levels 3 and 4 of PACTOR-II (D-8PSK, D-16PSK): the frame library codes and decodes them (round trip tested), but the physical layer cannot yet
+  recover 8 / 16-PSK symbols (no 4th power line to find the carrier; the 100 baud pulses blur 135 and 180 degree steps), so text works at levels 1 and 2 only.
+* The channel coding of PACTOR-III levels 2 to 6 and PACTOR-IV (the multi-carrier and 1800 baud forms), hence no text for them.
 * Memory ARQ, speed changes and the control signals (40-bit D-BPSK words) of the ARQ link: the mode shows a continuous stream, not a link.
-* PACTOR-III level 1 is the same two-carrier signal as PACTOR-II and is reported as PACTOR-II.
+* PACTOR-III level 1 is the same two-carrier signal as PACTOR-II and is reported (and decoded) as PACTOR-II.
 * The PACTOR-III carrier sets of levels 3 to 6 are taken as the centred ones; the receiver only needs the grid and the count.
 
 ## Tests
 
 `tests/pactorhf`: the physical layer against the generator with the exact symbols known (every order of PACTOR-II, all PACTOR-III levels, PACTOR-IV
 constellations), tuning errors of +-20 Hz, clocks off by up to 300 ppm, noise down to 12 dB in 2.5 kHz, slow fading, noise and a tone alone (nothing may be
-found), the receiver through the front end at 250 ksps, the engine with the built-in test signal, and the owner's recording. The generator's frames are not
-real PACTOR frames: a constant 40-symbol pattern plus random symbols, repeated every 362 symbols.
+found), the receiver through the front end at 250 ksps, the engine with the built-in test signal, and the owner's recording. The generator's default frames are a constant 40-symbol pattern plus random symbols repeated every 362 symbols;
+`test_pactorhf_frames` uses its `frames` option, which sends real coded packets (levels 1 to 4, ASCII / Huffman / PMC, both cycles, noise, tuning offset)
+and checks the text comes back and that noise or random symbols never produce a packet.
 
 ## Sources
 
-Facts only, no code: the SCS technical descriptions "PACTOR-3 Protocol" (2004) and "PACTOR-4 Protocol" (2011), the ARRL pages "PACTOR-II" and "PACTOR-III",
+Facts only, no code: the SCS technical descriptions "The PACTOR-2 Protocol" (1996), "The PACTOR-3 Protocol" (2004) and "PACTOR-2/3/4 Advanced Data Compression" (2018),
+SCS PDFs from https://www.scs-pactor.com/assets/downloads/ (the coding parameters and the Huffman / PMC tables come from them), the SCS "PACTOR-4 Protocol" (2011), the ARRL pages "PACTOR-II" and "PACTOR-III",
 the Wavecom decoder notes for PACTOR-II / -III / -IV, "Pactor Series Overview" (Korean Institute of Navigation and Port Research). See THIRD_PARTY.md
-and Help > Credits. No open implementation or reverse-engineering paper of the PACTOR-II / -III / -IV coding was found.
+and Help > Credits. 

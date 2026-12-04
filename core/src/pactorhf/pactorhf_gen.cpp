@@ -4,6 +4,7 @@
 // PACTOR-II / -III / -IV test signals (see pactorhf_gen.h).
 #include "dect2/pactorhf/pactorhf_gen.h"
 #include "dect2/pactorhf/pactorhf_dsp.h"
+#include "dect2/pactorhf/pactorhf_frame.h"
 #include "dect2/common/mathconst.h"
 #include <algorithm>
 #include <cmath>
@@ -53,11 +54,43 @@ struct PactorHfGenerator::Impl {
         if (c.variant == 2) carriers = {c.audioCentreHz - 100, c.audioCentreHz + 100};
         else if (c.variant == 3) for (int i : pactor3Carriers(c.level)) carriers.push_back(480.0 + 120.0 * i);
         else carriers = {1500.0};
-        sync.resize((size_t)c.syncSyms);
+        sync.resize((size_t)std::max(c.syncSyms, 9));
         std::mt19937 sr(12345);
         const size_t order = (size_t)std::max(2, c.order);
         for (auto& s : sync) s = (uint8_t)(sr() % (unsigned)order);
-        if (c.variant != 4) {
+        if (c.variant == 2 && c.frames) {
+            // real packets: cycle = 9 pulse header + data pulses + control signal gap (random); the two tones swap every cycle
+            const int sl = std::max(1, std::min(4, c.sl));
+            const bool dm = c.dataMode;
+            const size_t order2 = (size_t)pactorhf::p2Level(sl).order;
+            const size_t cyc = (size_t)pactorhf::p2Cycle(dm), pl = (size_t)pactorhf::p2Pulses(dm);
+            const size_t total = (100 * 400 / cyc) * cyc;
+            symbols.assign(2, std::vector<uint8_t>(total));
+            cum.assign(2, std::vector<double>(total + 2));
+            const double stp = 2 * kPi / (double)order2;
+            for (auto& s : sync) s = (uint8_t)(sr() % order2);
+            size_t tpos = 0;
+            const std::string msg = c.text.empty() ? std::string("CQ ") : c.text;
+            for (size_t cy = 0; cy * cyc < total; cy++) {
+                for (size_t i = 0; i < cyc; i++) for (int k = 0; k < 2; k++) symbols[(size_t)k][cy * cyc + i] = (uint8_t)(rng() % order2);
+                for (size_t i = 0; i < 9; i++) for (int k = 0; k < 2; k++) symbols[(size_t)k][cy * cyc + i] = (uint8_t)((sync[i] + (size_t)k) % order2);
+                // the next stretch of the message, as many characters as fit the data field
+                std::string chunk;
+                for (size_t q = 0; q < 400; q++) chunk.push_back(msg[(tpos + q) % msg.size()]);
+                size_t used = 0;
+                const std::vector<uint8_t> field = pactorhf::p2Compress(chunk, c.dataType, (size_t)pactorhf::p2DataBytes(sl, dm), &used);
+                tpos += used;
+                std::vector<uint8_t> tone[2];
+                pactorhf::p2Encode(field, (uint8_t)((cy & 3) | ((c.dataType & 7) << 2)), sl, dm, pactorhf::FrameHyp(), tone);
+                const int sw = (int)(cy & 1);
+                for (size_t i = 0; i < pl; i++) for (int k = 0; k < 2; k++) symbols[(size_t)k][cy * cyc + 9 + i] = tone[k ^ sw][i];
+            }
+            for (size_t k = 0; k < 2; k++) {
+                double p = 0;
+                for (size_t i = 0; i < total; i++) { p += (double)symbols[k][i] * stp; cum[k][i] = p; }
+                cum[k][total] = p; cum[k][total + 1] = p;
+            }
+        } else if (c.variant != 4) {
             const size_t total = 100 * 400;   // 400 s of symbols, then they wrap
             symbols.assign(carriers.size(), std::vector<uint8_t>(total));
             cum.assign(carriers.size(), std::vector<double>(total + 2));

@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
 // PACTOR-II / -III / -IV wiring: the tunings are registered under their engine standards, the mode rows, family and poll-slot counts, the engine cases,
-// the panel hooks, the help page and the panel say "physical layer only" and that the coding is proprietary and not decoded.
+// the panel hooks, the help page and the panel say that PACTOR-II text is unvalidated on live signals and the rest is physical layer only.
 #include <cstdio>
 #include <cstdlib>
 #include <fstream>
@@ -30,7 +30,7 @@ int main() {
     CHECK(dect2::modeTuningById("pactor4") && dect2::modeTuningById("pactor4")->stdMode == 241 && dect2::modeTuning(241), "PACTOR-IV tuning table");
     const std::string tbl = readFile("app/ui/mode_table.cpp");
     CHECK(has(tbl, "{237, \"PACTOR-II\", 27,") && has(tbl, "{238, \"PACTOR-III\", 27,") && has(tbl, "{239, \"PACTOR-IV\", 27,"), "mode rows");
-    CHECK(has(tbl, "proprietary (SCS) and not published, so no text is produced"), "mode rows name the limit");
+    CHECK(has(tbl, "unvalidated on live signals") && has(tbl, "so no text is produced"), "mode rows name the limits");
     const std::string mu = readFile("app/panels/modeui.cpp");
     CHECK(has(mu, "case 237: return &kPactor2Ui;") && has(mu, "case 238: return &kPactor3Ui;") && has(mu, "case 239: return &kPactor4Ui;"), "panel hooks");
     { const std::string a = readFile("app/app.h"); const size_t q = a.find("constexpr int kNumFamilies = "); CHECK(q != std::string::npos && atoi(a.c_str() + q + 29) >= 240, "kNumFamilies"); }
@@ -40,9 +40,9 @@ int main() {
     const std::string modes = readFile("core/src/engine/modes.cpp");
     CHECK(has(modes, "pactor2Tuning(), pactor3Tuning(), pactor4Tuning()") && has(modes, "case 239: return makePactorHfSynth(2") && has(modes, "case 241: return makePactorHfSynth(4") && has(modes, "case 238: case 239: case 240: return pactorHfSummary"), "modes.cpp wiring");
     const std::string doc = readFile("docs/pactorhf.md");
-    CHECK(has(doc, "physical layer") && has(doc, "proprietary") && has(doc, "not decoded"), "the help page says physical layer only and names the limit");
+    CHECK(has(doc, "physical layer") && has(doc, "unvalidated") && has(doc, "SCS"), "the help page names the physical-layer scope, the SCS source and that live decoding is unvalidated");
     const std::string ui = readFile("app/pactorhf/pactorhf_ui.cpp");
-    CHECK(has(ui, "Physical layer only") && has(ui, "proprietary"), "the panel says physical layer only");
+    CHECK(has(ui, "Physical layer; PACTOR-II text unvalidated") && has(ui, "assumed"), "the panel says what is validated");
     const std::string md = readFile("docs/MODE-NUMBERS.md");
     CHECK(has(md, "| PACTOR-II | 237 | 239 | 238 | 197 |") && has(md, "| PACTOR-III | 238 | 240 | 239 | 198 |") && has(md, "| PACTOR-IV | 239 | 241 | 240 | 199 |"), "numbers table");
     std::printf(fails ? "pactorhf mode: %d FAILED\n" : "pactorhf mode: all passed\n", fails);

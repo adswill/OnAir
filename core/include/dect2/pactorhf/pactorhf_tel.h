@@ -47,6 +47,10 @@ struct PactorHfTelemetry {
     double timeSec = 0, inputRate = 0;
     std::vector<PactorHfEvent> events;   // newest first
     std::vector<float> levelHist;
+    // PACTOR-II data frames (and PACTOR-III level 1): decoded packets, newest text last
+    uint64_t packetsOk = 0;      // packets whose CRC matched
+    std::string packetInfo;      // header fields of the newest packet: speed level, cycle, packet number, data type, flags
+    std::string text;            // decoded text (rolling, newest last)
     std::vector<std::complex<float>> symbols;   // PACTOR-IV: the newest symbols (timing recovered, power normalised, no equaliser), copied on poll
 };
 
