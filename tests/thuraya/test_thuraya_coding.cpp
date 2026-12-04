@@ -195,6 +195,16 @@ int main() {
             done = a.push(b, out);
         }
         CHECK(done && out.messageId == 50 && out.page == 1 && out.pages == 1 && out.text.rfind("HELLO", 0) == 0, "cell broadcast: '%s'", out.text.c_str());
+        // block 0, then blocks 1 - 3 long after (missed blocks between): not one page
+        CbchAssembler a2;
+        bool stitched = false;
+        for (int s = 0; s < 4; s++) {
+            uint8_t b[24] = {};
+            b[0] = (uint8_t)(0x20 | (s == 3 ? 0x10 : 0) | s);
+            std::memcpy(b + 1, page + s * 22, 22);
+            stitched |= a2.push(b, out, s == 0 ? 10.0 : 12.5 + 0.3 * s);
+        }
+        CHECK(!stitched, "cell broadcast: blocks far apart are not stitched into a page");
     }
     return testSummary("thuraya_coding");
 }

@@ -108,11 +108,14 @@ struct CbchPage {
 };
 class CbchAssembler {
 public:
-    // one decoded CBCH block (24 octets, 23 used); returns true when a page was completed into out
-    bool push(const uint8_t* b24, CbchPage& out);
+    // one decoded CBCH block (24 octets, 23 used) received at time tSec; returns true when a page was completed into out. The four blocks
+    // of a page come one after the other: a block more than 1.5 s after the previous one starts again (missed blocks must not stitch
+    // two pages together)
+    bool push(const uint8_t* b24, CbchPage& out, double tSec = -1);
 private:
     uint8_t buf_[88] = {};
     int have_ = 0;
+    double last_ = -1e9;
 };
 
 // ---- GBCH (GPS broadcast channel, 04.008 clause 10.1.46): GPS time, the GPS satellites in view of the spot beam with their Doppler and

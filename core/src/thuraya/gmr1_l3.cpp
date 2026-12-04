@@ -400,10 +400,14 @@ CcchMessage parseCcch(const uint8_t* o) {
     return m;
 }
 
-bool CbchAssembler::push(const uint8_t* o, CbchPage& out) {
+bool CbchAssembler::push(const uint8_t* o, CbchPage& out, double tSec) {
     // block type (GSM 04.12): bits 7-6 LPD = 01, bit 5 last block, bits 4-1 sequence number 0 .. 3
     const int seq = o[0] & 0x0F;
     if (((o[0] >> 5) & 3) != 1 || seq > 3) return false;
+    if (tSec >= 0) {
+        if (tSec - last_ > 1.5) have_ = 0;
+        last_ = tSec;
+    }
     if (seq == 0) have_ = 0;
     if (seq != have_) { have_ = 0; return false; }
     std::memcpy(buf_ + seq * 22, o + 1, 22);

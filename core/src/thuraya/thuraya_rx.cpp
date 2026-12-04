@@ -854,7 +854,7 @@ struct ThurayaReceiver::Impl {
         if (!m.valid) {
             // the cell broadcast uses its own block format
             CbchPage pg;
-            if (cbch.push(o, pg)) {
+            if (cbch.push(o, pg, now)) {
                 tel.cbchPages++;
                 // a page repeats every few seconds: list each text once (the newest first)
                 const auto it = std::find(cbchTexts.begin(), cbchTexts.end(), pg.text);
