@@ -18,6 +18,7 @@
 #include "dect2/astro/astro_rx.h"
 #include "dect2/atv/atv_rx.h"
 #include "dect2/avroad/avroad_rx.h"
+#include "dect2/bgan/bgan_rx.h"
 #include "dect2/bletrk/bletrk_live.h"
 #include "dect2/cell/cell_rx.h"
 #include "dect2/cmmb/cmmb_rx.h"
@@ -840,6 +841,12 @@ static bool set_245(Engine& e, const std::string& n, double v) {
     if (n == "setSoftDecisions") { call(r, &Rx<decltype(r)>::setSoftDecisions, v); return true; }
     return false;
 }
+static const char kOpt_246[] = R"JSON([{"n":"setCaptureData","k":"bool","l":"Capture Data","h":"user data of forward bearers: counts and a pcap the user saves; off by default","t":"s"}])JSON";
+static bool set_246(Engine& e, const std::string& n, double v) {
+    auto& r = e.bgan();
+    if (n == "setCaptureData") { call(r, &Rx<decltype(r)>::setCaptureData, v); return true; }
+    return false;
+}
 static const char kOpt_301[] = R"JSON([{"n":"setExpiry","k":"num","l":"Expiry","h":"an aircraft silent this long leaves the table (default 60)","t":"s"}])JSON";
 static bool set_301(Engine& e, const std::string& n, double v) {
     auto& r = e.adsl();
@@ -1557,6 +1564,7 @@ const OptEntry kOpt[] = {
     {242, kOpt_242, set_242},
     {244, kOpt_244, set_244},
     {245, kOpt_245, set_245},
+    {246, kOpt_246, set_246},
     {301, kOpt_301, set_301},
     {321, kOpt_321, set_321},
     {331, kOpt_331, set_331},

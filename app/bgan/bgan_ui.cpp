@@ -10,6 +10,7 @@
 #include "dect2/bgan/bgan_gen.h"
 #include "platform/platform.h"
 #include "ui/kit/kit.h"
+#include "ui/ui_common.h"
 #include "ui/kit/mode_frame.h"
 #include "ui/kit/mode_panel.h"
 #include "ui/kit/mode_export_ui.h"
@@ -33,7 +34,7 @@ bool live(const App& a) { return a.rx.standard == 246; }
 void notRunning(const App& a) { ImGui::TextDisabled("%s", a.engine.running() ? tr("starting") : tr("stopped")); }
 
 void intro() {
-    ImGui::TextWrapped("%s", tr("BGAN is the Inmarsat data service. This lists its forward carriers (the satellite to terminal side) and reads the system information each one broadcasts: which satellite, which spot beam, which network, how busy the return channels are. It does not decode voice or data, does not show who is connected, and has only been tested on signals made by the test generator, never on a real BGAN recording."));
+    helpHint(tr("About BGAN"), tr("BGAN is the Inmarsat data service. This lists its forward carriers (the satellite to terminal side) and reads the system information each one broadcasts: which satellite, which spot beam, which network, how busy the return channels are. It does not decode voice or data, does not show who is connected, and has only been tested on signals made by the test generator, never on a real BGAN recording."));
 }
 
 void startScan(App& a) {
