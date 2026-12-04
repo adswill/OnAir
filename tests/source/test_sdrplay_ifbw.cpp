@@ -25,5 +25,13 @@ int main() {
         CHECK(lowIfPlan(2048, 10e3, BW_0_200).decimation == 32);       // never more than 32
         CHECK(lowIfPlan(0, 2e6, BW_0_200).ifType == IF_Zero);           // zero IF: not planned here
     }
+    {   // the RSPdx's HDR filter follows the channel (issue #790): the narrowest that holds it, never wider than the sample rate
+        CHECK(hdrBandwidth(12.5e3, 0, 2e6) == RspDx_HDRMODE_BW_0_200);
+        CHECK(hdrBandwidth(300e3, 0, 2e6) == RspDx_HDRMODE_BW_0_500);
+        CHECK(hdrBandwidth(1e6, 0, 2e6) == RspDx_HDRMODE_BW_1_200);
+        CHECK(hdrBandwidth(1.6e6, 0, 8e6) == RspDx_HDRMODE_BW_1_700);
+        CHECK(hdrBandwidth(1.6e6, 0, 1e6) == RspDx_HDRMODE_BW_0_500);   // not wider than the rate
+        CHECK(hdrBandwidth(10e3, 450e3, 2e6) == RspDx_HDRMODE_BW_0_500);   // the app's filter counts
+    }
     return failures ? 1 : 0;
 }
