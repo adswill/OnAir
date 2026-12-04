@@ -635,25 +635,14 @@ int main(int argc, char** argv) {
         const int streams = r.streamCount();
         r.stop();
         rd.join();
-        // the last tables (the output that has both streams): first picture and first sound
-        int lastV = -1; size_t cut = 0;
-        for (size_t at = 0; at + 188 <= out.size(); at += 188) {
-            const uint8_t* p = out.data() + at;
-            if (p[0] != 0x47 || !(p[1] & 0x40) || (((p[1] & 0x1f) << 8) | p[2]) != 0) continue;
-            size_t o = 4;
-            if (p[3] & 0x20) o += 1 + p[4];
-            if (!(p[3] & 0x10) || o + 7 >= 188) continue;
-            o += 1 + p[o];
-            const int v = o + 5 < 188 && p[o] == 0x00 ? (p[o + 5] >> 1) & 31 : -1;
-            if (v >= 0 && v != lastV) { if (lastV >= 0) cut = at; lastV = v; }
-        }
+        // the whole output: first picture and first sound (the sound's stream joins at a new version of the tables)
         int64_t fv = INT64_MIN, fa = INT64_MIN;
-        MemIn mm{out.data() + cut, out.size() - cut};
+        MemIn mm{out.data(), out.size()};
         unsigned char* bb = (unsigned char*)av_malloc(1 << 16);
         AVIOContext* io = avio_alloc_context(bb, 1 << 16, 0, &mm, memRead, nullptr, nullptr);
         AVFormatContext* c = avformat_alloc_context();
         c->pb = io;
-        if (avformat_open_input(&c, "", av_find_input_format("mpegts"), nullptr) >= 0 && avformat_find_stream_info(c, nullptr) >= 0) {
+        if (avformat_open_input(&c, "", av_find_input_format("mpegts"), nullptr) >= 0) {
             AVPacket* q = av_packet_alloc();
             while (av_read_frame(c, q) >= 0) {
                 AVStream* st = c->streams[q->stream_index];
