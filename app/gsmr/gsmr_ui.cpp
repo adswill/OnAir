@@ -7,6 +7,7 @@
 #include "app.h"
 #include "../d40/d40_ui.h"
 #include "state/results_export.h"
+#include "dect2/gsmr/gsmr_cbch.h"
 #include "dect2/gsmr/gsmr_rx.h"
 #include "dect2/gsmr/gsmr_si.h"
 #include "dect2/gsmr/gsmr_tel.h"
@@ -210,6 +211,38 @@ void listsView(App& a) {
     ImGui::EndChild();
 }
 
+// Cell broadcast: the public SMSCB messages of combined BCCH + SDCCH/4 cells, newest first
+void cbchView(App& a) {
+    const dect2::GsmrTelemetry& t = a.rx.gsmr;
+    struct Row { const dect2::GsmrCell* c; const dect2::gsmr::CbMessage* m; };
+    std::vector<Row> rows;
+    int combined = 0, other = 0;
+    for (const auto& c : t.cells) {
+        if (c.cbchCombined) combined++; else if (c.hasSi3) other++;
+        for (const auto& m : c.cb.messages) rows.push_back({&c, &m});
+    }
+    std::stable_sort(rows.begin(), rows.end(), [](const Row& x, const Row& y) { return x.m->wall > y.m->wall; });
+    ImGui::PushTextWrapPos(0);
+    ImGui::TextDisabled("%s", tr("Cell broadcast: public messages (warnings, area information) that a cell sends to every mobile. They are readable only on a cell whose control channel is combined with its SDCCH/4; a cell broadcast channel on another timeslot cannot be read."));
+    if (other) ImGui::TextDisabled(tr("%d cell(s) have no combined control channel here: their cell broadcast channel, if any, is on another timeslot and cannot be read."), other);
+    if (!combined) ImGui::TextDisabled("%s", tr("No combined cell found yet."));
+    ImGui::PopTextWrapPos();
+    for (const auto& c : t.cells) if (c.cbchCombined)
+        ImGui::TextDisabled(tr("ARFCN %d: %llu blocks, %llu idle, %llu messages"), c.arfcn, (unsigned long long)c.cb.blocks, (unsigned long long)c.cb.nulls, (unsigned long long)c.cb.messages.size());
+    if (!ImGui::BeginChild("##gcb")) { ImGui::EndChild(); return; }
+    for (const auto& r : rows) {
+        const dect2::gsmr::CbMessage& m = *r.m;
+        const dect2::gsmr::CbSerial sn = dect2::gsmr::splitSerial(m.serial);
+        const char* cat = dect2::gsmr::cbCategory(m.msgId);
+        ImGui::Text("ARFCN %d  id %u  %s  %s", r.c->arfcn, (unsigned)m.msgId, *cat ? cat : tr("other"), ago(m.wall).c_str());
+        ImGui::TextDisabled(tr("serial: %s, message code %d, update %d, %d page(s), seen %d time(s)%s%s"), dect2::gsmr::cbScopeName(sn.scope), sn.code, sn.update, m.pages, m.count, m.lang.empty() ? "" : ", language ", m.lang.c_str());
+        ImGui::PushTextWrapPos(0); ImGui::TextUnformatted(m.text.c_str()); ImGui::PopTextWrapPos();
+        ImGui::Separator();
+    }
+    if (rows.empty()) ImGui::TextDisabled("%s", tr("no cell broadcast message received yet"));
+    ImGui::EndChild();
+}
+
 void carrierView(App& a) {
     const dect2::GsmrTelemetry& t = a.rx.gsmr;
     if (t.carriers.empty()) { ImGui::TextDisabled("no carriers in the last block"); return; }
@@ -239,7 +272,7 @@ void tab(App& a) {
     ImGui::PushTextWrapPos(0);
     ImGui::TextDisabled("Receive only: the public information every GSM / GSM-R base station broadcasts to all mobiles (identity, operator code, location area). Nothing addressed to a mobile is decoded.");
     ImGui::PopTextWrapPos();
-    subNav("gsmrv", S.view, {"Cells", "Channel lists", "Carriers", "Log"});
+    subNav("gsmrv", S.view, {"Cells", "Channel lists", "Carriers", "Log", "Cell broadcast"});
     if (!live(a)) { ImGui::TextDisabled("%s", a.engine.running() ? "starting" : "start the receiver to find the railway cells around you"); return; }
     if (S.view == 0) {
         const float h = ImGui::GetContentRegionAvail().y;
@@ -248,7 +281,8 @@ void tab(App& a) {
         detail(a);
     } else if (S.view == 1) listsView(a);
     else if (S.view == 2) carrierView(a);
-    else logView(a);
+    else if (S.view == 3) logView(a);
+    else cbchView(a);
 }
 
 void list(App& a) {
