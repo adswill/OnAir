@@ -76,8 +76,11 @@ cell broadcast texts, counters) are saved with the other results files.
 
 ## Recording
 
-Any L-band patch for 1525 - 1559 MHz (an Inmarsat patch works; a GPS antenna filters this band out), pointed at the satellite. Thuraya-4
-is at 44 E. For example, with a HackRF:
+An antenna for 1525 - 1559 MHz pointed at the satellite (Thuraya-4 is at 44.3 E; a GPS antenna filters this band out). Thuraya is
+reported to be left-hand circular (osmocom); Inmarsat and Iridium are right-hand, so an Inmarsat patch may lose a lot, while a vertical
+whip loses only 3 dB against either. Where the carriers are depends on your spot beam: anywhere in 1525 - 1559 MHz (beams seen in Europe
+sit at 1533 and 1553 - 1557 MHz). Look first: a waterfall over the band shows them, about 30 kHz wide, in groups, with the broadcast
+carrier always on. Then record around them, for example with a HackRF (here 1540 MHz; put your beam's frequency instead):
 
 ```bash
 hackrf_transfer -r thuraya.cs8 -f 1540015625 -s 10000000 -a 1 -l 32 -g 20 -n 600000000
@@ -91,8 +94,7 @@ step by the spectrum alone: the carriers are still found and decoded, but at fir
 assignments fix this: an assignment names a carrier and a timeslot, and the carrier near that number with that timeslot busy shows how far
 off the numbers are (the timeslot must carry the kind of channel assigned: voice or data; anywhere in the capture, so a dial frequency
 entered wrongly is caught too). After three that agree, every carrier number and the frequency error are corrected (an event says so, with the error to
-set as the radio's LO correction). With no calls in the beam the numbers stay as measured. If the carriers are elsewhere in the band, a
-quick look at the waterfall shows them: about 30 kHz wide, in groups, with the broadcast carrier always on.
+set as the radio's LO correction). With no calls in the beam the numbers stay as measured.
 
 Some radios and file formats swap I and Q, which mirrors the spectrum. Then the broadcast carrier is still found, but no block passes. Until
 something decodes, each failed broadcast burst is also tried mirrored: one that passes its CRC and parses turns the input round (within a
