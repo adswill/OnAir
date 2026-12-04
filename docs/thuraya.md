@@ -39,6 +39,9 @@ break the A5-GMR ciphers.
   slot that is not tracked count as nothing, so noise does not make up calls.
 - A call's first FACCH blocks come before its timeslot is tracked: they are kept by frame number and decoded when four are in, and only a
   block that passes its CRC and parses into a known message is shown.
+- CRC-aided list decoding: when the best Viterbi path fails its CRC, the next 15 are tried (about 0.6 dB). Only where a burst is clearly
+  there (BCCH frames, DC6 bursts with a clear unique word, busy traffic slots), because every extra path is another chance for a false pass.
+- Timing: a second-order loop on the FCCH, BCCH and good paging blocks follows the radio's sample clock error (tested to 100 ppm).
 
 On the test signal (Es/N0 per carrier):
 
@@ -48,7 +51,7 @@ On the test signal (Es/N0 per carrier):
 | System information (combined repeats) | about -2 dB |
 | Clear call setup and release | about 0 to 2 dB |
 | Assignments | about 0 dB |
-| Paging | 2 - 3 dB (every page is different, so nothing to combine) |
+| Paging | about 2 dB (every page is different, so nothing to combine) |
 
 ## In the app
 
@@ -62,10 +65,14 @@ Any L-band patch for 1525 - 1559 MHz (an Inmarsat patch works; a GPS antenna fil
 is at 44 E. For example, with a HackRF:
 
 ```bash
-hackrf_transfer -r thuraya.cs8 -f 1540000000 -s 10000000 -a 1 -l 32 -g 20 -n 600000000
+hackrf_transfer -r thuraya.cs8 -f 1540015625 -s 10000000 -a 1 -l 32 -g 20 -n 600000000
 ```
 
-This takes 60 s at 10 Msps, centre 1540 MHz. Then open the file in OnAir with the file source. If the carriers are elsewhere in the band, a
+This takes 60 s at 10 Msps, centred half a channel above 1540 MHz so that the radio's DC spike falls between two carriers. Then open the
+file in OnAir with the file source and set the dial frequency to 1540.015625 MHz.
+
+A frequency error over about 15 kHz (10 ppm at 1.5 GHz) cannot be told apart from a whole channel step: the carriers are still found and
+decoded, but their numbers can be one off. If the radio's clock is that far off, measure and set its LO correction first (Radio panel). If the carriers are elsewhere in the band, a
 quick look at the waterfall shows them: about 30 kHz wide, in groups, with the broadcast carrier always on.
 
 ## Test signal
