@@ -3,6 +3,7 @@
 
 // 5G NR cells test signal (nr_gen.h).
 #include "dect2/nr/nr_gen.h"
+#include "dect2/nr/nr_sib1.h"
 #include "dect2/common/stable_random.h"
 #include "dect2/cell/cell_dsp.h"
 #include "dect2/dsp/fir_dot.h"
@@ -27,6 +28,13 @@ std::vector<NrTestCell> nrTestScene(int scene) {
     };
     if (scene == 1) v.push_back({cellOf(222, 15, 4, 100, 3, 0, 6, false), 0});
     else if (scene == 2) v.push_back({cellOf(17, 30, 8, 900, 0, 0, 31, true), 0});
+    else if (scene == 3) {   // n28 with a SIB1 scheduling DCI: CORESET#0 index 3 (24 RBs, 3 symbols), search space 0, an even SFN, beam 2 only
+        v.push_back({cellOf(222, 15, 4, 100, 3, 0, 0, false), 0});
+        nr::GenCell& g = v.back().g;
+        g.ssbMask = 0x4; g.nfft = 512; g.dciOn = true;
+        g.dci.freq = nr::sib1Riv(5, 10, 24); g.dci.time = 3; g.dci.vrb = 0; g.dci.mcs = 7; g.dci.rv = 0; g.dci.siInd = 0;
+        g.dciAl = 4; g.dciCce = 4;
+    }
     else {
         v.push_back({cellOf(501, 30, 8, 512, 12, 2, 4, false), -4.32e6});   // GSCN 7872 at the default 3541.44 MHz
         v.push_back({cellOf(1007, 30, 8, 33, 6, 0, 18, false), 4.32e6});    // GSCN 7878
@@ -76,7 +84,7 @@ public:
         for (const auto& tc : nrTestScene(c.modeOpt[0])) {
             Src s;
             s.g = tc.g; s.off = tc.offsetHz;
-            s.native = 256e3 * tc.g.scsKhz;
+            s.native = 1e3 * tc.g.nfft * tc.g.scsKhz;
             s.step = s.native / out_;
             const double cut = std::min(0.5, 0.5 * out_ / s.native) * 0.97;
             s.rs.reset(new cell::Resampler(cut));
@@ -85,7 +93,7 @@ public:
             src_.push_back(std::move(s));
         }
         cfo_ = c.cfoHz;
-        const double nat = src_.empty() ? out_ : src_[0].native;
+        const double nat = src_.empty() ? out_ : 256e3 * src_[0].g.scsKhz;   // the noise stays calibrated to the 256 point rate
         // the generator's rms is 0.2 over its native band: noise over the whole output band for snrDb inside the SSB
         noise_ = (float)std::sqrt(0.04 * std::max(1.0, out_ / nat) / std::pow(10.0, c.snrDb / 10) / 2);
         if (c.snrDb >= 99) noise_ = 0;
