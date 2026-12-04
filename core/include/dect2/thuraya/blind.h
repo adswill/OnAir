@@ -23,6 +23,7 @@ struct Result {
     bool pi2 = false;        // pi/2-BPSK (twin x^2 lines and a |x|^2 line at the same rate)
     double offHz = 0;        // carrier offset from the line (when one was found)
     float orderDb = 0;
+    double frameHz = 0;      // a comb of lines this far apart: the frame rate of a TDMA carrier (known symbols, or bursts on and off)
 };
 
 // x: the carrier at baseband (roughly centred), at `rate` samples per second; widthHz: its width at half power (a guess for the rate).

@@ -352,6 +352,27 @@ int main() {
             const std::string t = dect2::blind::text(r);
             CHECK(t.find(c.want) != std::string::npos && std::fabs(r.offHz - 700) < 30, "blind: kind %d -> %s (offset %.0f Hz)", c.kind, t.c_str(), r.offHz);
         }
+        {   // a TDMA carrier (BPSK bursts of 10 ms every 40 ms): the bursts turn every line into a comb; its spacing is the frame
+            auto x0 = [&] {
+                std::mt19937 g(5);
+                std::normal_distribution<double> nd(0, 1);
+                std::vector<dect2::cf32> x(262144);
+                std::vector<double> sy(x.size() / 4 + 20);
+                for (auto& v : sy) v = (g() & 1) ? 1.0 : -1.0;
+                for (size_t i = 0; i < x.size(); i++) {
+                    double a = 0;
+                    const double t = i / 4.0;
+                    for (long k = (long)t - 8; k <= (long)t + 8; k++) if (k >= 0) a += sy[(size_t)k] * dect2::dsp::rrc(t - (double)k, 0.35);
+                    const bool on = std::fmod((double)i / fsb, 0.040) < 0.010;
+                    const std::complex<double> v = (on ? a : 0.0) * std::polar(1.0, 2 * M_PI * 700 * (double)i / fsb) + std::complex<double>(nd(g), nd(g)) * 0.1;
+                    x[i] = dect2::cf32((float)v.real(), (float)v.imag());
+                }
+                return x;
+            }();
+            const auto r = dect2::blind::measure(x0, fsb, rs);
+            CHECK(std::fabs(r.frameHz - 25) < 0.5 && std::fabs(r.symRate - rs) < 50, "blind: TDMA carrier framed every %.1f ms at %.0f symbol/s (%s)",
+                  r.frameHz > 0 ? 1000 / r.frameHz : 0.0, r.symRate, dect2::blind::text(r).c_str());
+        }
         int falseHits = 0;
         for (unsigned sd = 0; sd < 10; sd++) { const auto r = make(0, 0, 200 + sd); if (r.rateFound || r.order) falseHits++; }
         CHECK(falseHits == 0, "blind: noise alone shows no line (%d of 10)", falseHits);

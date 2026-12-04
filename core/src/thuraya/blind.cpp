@@ -55,6 +55,30 @@ Peak peak(const std::vector<double>& p, double rate, double lo, double hi, doubl
     return best;
 }
 
+// the strongest bin within halfHz of f, its own +-3 bins left out, over the bin at f: a line of the modulation stands alone, a comb of
+// lines at the frame rate (known symbols repeated in every burst of a TDMA carrier, or the bursts going on and off) has neighbours of
+// about its own strength. *spacing: the nearest neighbour of at least half the strongest one's power (the comb's spacing, the frame rate).
+double neighbour(const std::vector<double>& p, double rate, double f, double halfHz, double* spacing = nullptr) {
+    const long n = (long)p.size();
+    const double bin = rate / (double)n;
+    auto at = [&](long k) { return p[(size_t)(((k % n) + n) % n)]; };
+    const long c = std::lround(f / bin), w = (long)(halfHz / bin);
+    double top = 0;
+    for (long k = c - w; k <= c + w; k++) if (std::labs(k - c) > 3) top = std::max(top, at(k));
+    if (spacing) {
+        *spacing = 0;
+        for (long d = 4; d <= w && *spacing == 0; d++)
+            for (long k : {c - d, c + d})
+                if (at(k) >= 0.5 * top && at(k) >= at(k - 1) && at(k) >= at(k + 1)) {
+                    const double a = at(k - 1), b = at(k), e = at(k + 1), den = a - 2 * b + e;
+                    const double fk = (double)k + (den != 0 ? std::clamp(0.5 * (a - e) / den, -0.5, 0.5) : 0.0);
+                    *spacing = std::fabs(fk * bin - f);
+                    break;
+                }
+    }
+    return top / std::max(std::max(at(c), std::max(at(c - 1), at(c + 1))), 1e-30);
+}
+
 std::vector<cf32> power(const std::vector<cf32>& x, int k) {
     std::vector<cf32> y(x.size());
     for (size_t i = 0; i < x.size(); i++) {
@@ -99,7 +123,10 @@ Result measure(const std::vector<cf32>& xin, double rate, double widthHz) {
         const auto p = powerSpectrum(power(x, k));
         const double span = std::min(k * offMax, 0.95 * nyq);
         const Peak pk = peak(p, rate, -span, span, 0.1 * widthHz);
-        if (pk.ratio > 100) {
+        double sp = 0;
+        const double nb = pk.ratio > 100 ? neighbour(p, rate, pk.hz, 2000, &sp) : 0;
+        if (pk.ratio > 100 && nb >= 0.25 && sp > 0 && r.frameHz == 0) r.frameHz = sp;   // a comb: the carrier is framed
+        if (pk.ratio > 100 && nb < 0.25) {
             r.order = k; r.offHz = pk.hz / k; r.orderDb = (float)(10 * std::log10(pk.ratio));
             if (k == 4 && r.rateFound) {   // pi/4-QPSK: twin lines in x^4, the symbol rate apart (4 x the offset +- half the rate)
                 const double tol = 0.03 * r.symRate;
@@ -119,13 +146,13 @@ Result measure(const std::vector<cf32>& xin, double rate, double widthHz) {
         if (k == 2) {   // MSK / GMSK: two lines in x^2 (2 x offset +- half the rate); |x|^2 is flat, so no rate line is expected
             const double s2 = std::min(2 * offMax + 1.2 * widthHz, 0.95 * nyq);
             const Peak a = peak(p, rate, -s2, s2, 0.1 * widthHz);
-            if (a.ratio > 100) {
+            if (a.ratio > 100 && neighbour(p, rate, a.hz, 2000) < 0.25) {
                 const double lo = 0.3 * widthHz, hi = 1.6 * widthHz;
                 Peak b;
                 const Peak b1 = peak(p, rate, a.hz + lo, std::min(a.hz + hi, 0.95 * nyq), 0.1 * widthHz);
                 const Peak b2 = peak(p, rate, std::max(a.hz - hi, -0.95 * nyq), a.hz - lo, 0.1 * widthHz);
                 b = b1.ratio > b2.ratio ? b1 : b2;
-                if (b.ratio > 100 && b.ratio > a.ratio / 6) {
+                if (b.ratio > 100 && b.ratio > a.ratio / 6 && neighbour(p, rate, b.hz, 2000) < 0.25) {
                     const double sp = std::fabs(a.hz - b.hz);
                     // a shaped pi/2-BPSK carrier also has the |x|^2 line at that rate; MSK, constant in amplitude, has none
                     if (r.rateFound && std::fabs(r.symRate / sp - 1) < 0.03) r.pi2 = true;
@@ -155,11 +182,15 @@ std::string text(const Result& r) {
     else if (r.order == 4) mod = "QPSK (or square QAM)";
     else if (r.order == 8) mod = "8PSK (or pi/4-QPSK)";
     std::string t = "measured from the signal: ";
+    char fr[96] = "";
+    if (r.frameHz > 0) snprintf(fr, sizeof fr, "; framed: a pattern repeats every %.1f ms (TDMA bursts, or a broadcast schedule)", 1000.0 / r.frameHz);
     if (!mod.empty() && r.rateFound) t += mod + " at " + rs;
     else if (!mod.empty()) t += mod + ", symbol rate not found";
+    else if (r.rateFound && r.frameHz > 0) t += std::string(rs) + ", modulation not read";
     else if (r.rateFound) t += std::string(rs) + ", no phase line (16QAM / 16APSK or higher, FSK, or too weak)";
-    else return "measured from the signal: no symbol-rate or phase line (noise-like: OFDM, spread spectrum, analogue, or too weak)";
-    return t;
+    else if (r.frameHz == 0) return "measured from the signal: no symbol-rate or phase line (noise-like: OFDM, spread spectrum, analogue, or too weak)";
+    else t += "no symbol-rate line";
+    return t + fr;
 }
 
 } // namespace dect2::blind

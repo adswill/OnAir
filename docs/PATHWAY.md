@@ -2682,3 +2682,7 @@ New mode Thuraya (Satellites; family 911, standard 913): receive only, every car
   equally (weight capped at 3 dB, contrast (c - e) / (c + e)); the grid counts as known when the best offset beats the average one.
 - Test-signal lesson: the resampler refuses more than 4x up, so a carrier made at 144 kHz came out unresampled at 1 Msps; the blind
   measurement read it correctly as 250 ksymbol/s, which is how it was found.
+- Blind measurement checked on the test signal's own GMR-1 broadcast carrier: it read "BPSK" from an x^2 line at 75 Hz, a comb at
+  the frame rate made by the unique words repeated in every burst. Lines with neighbours of their own strength are now a comb: the
+  frame period is shown (a 10 ms-in-40 ms burst carrier reads 40.0 ms) and the modulation is not claimed. pi/2-BPSK is told from MSK
+  by its |x|^2 line (both have twin x^2 lines).

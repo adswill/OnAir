@@ -76,7 +76,9 @@ every carrier of the spot beam you are in, and the receiver works on all of them
   - Any other unknown carrier (1.5 kHz to 3 MHz wide, seen in three scans): measured once from the signal alone, nothing of its
     content read. The symbol rate is the spectral line of |x|^2; the modulation order is the lowest power of x with a line (x^2 BPSK,
     x^4 QPSK or square QAM, x^8 8PSK); twin lines a symbol rate apart in x^4 mark pi/4-QPSK, twin lines in x^2 MSK / GMSK, or
-    pi/2-BPSK when |x|^2 also has a line (MSK is constant in amplitude). Tested
+    pi/2-BPSK when |x|^2 also has a line (MSK is constant in amplitude). A line with neighbours of its own strength is a comb (TDMA
+    bursts, or known symbols repeated in each frame): its spacing is shown as the frame ("a pattern repeats every 40.0 ms") and the
+    modulation is then not read (the test signal's own GMR-1 broadcast carrier showed such a comb in x^2 and read as BPSK before). Tested
     down to 0 dB in the carrier's band; noise alone shows no line. The GMR-1 rate (23.4 ksymbol/s) and the Inmarsat-C form (BPSK,
     1200 symbol/s) are named.
   - GMR-1 3G broadcast carriers: a carrier on the grid with nothing decoded is searched for the GMR-1 3G frequency correction burst
