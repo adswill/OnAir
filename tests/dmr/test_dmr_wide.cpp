@@ -262,7 +262,55 @@ static void testLocations() {
     CHECK(capped.locations.size() == 512 && capped.locations.front().unixSec == 88, "cap keeps the newest 512");
 }
 
+// #757: the frequency a whole-span row reports is the carrier's true RF: a known channel first, else the raster through a known dial, else the absolute raster
+static double rep(double dialHz, double carrierHz, double step, const std::vector<double>& known) { return dialHz + wideReportedHz(carrierHz - dialHz, dialHz, true, 0, step, known); }
+static void testAbsoluteFrequency() {
+    const double dial = 446.0031e6, off = 50e3;
+    const double centre = wideSpanCentreHz(dial - off, off);          // offset tuning: the radio sits off below the channel
+    CHECK(std::fabs(centre - dial) < 1e-6, "span centre = LO + offset = the dial, not 50 kHz away");
+    const std::vector<double> none;
+    // (c) nothing known: the absolute 12.5 kHz grid; a signal half-way between two channels stays as measured
+    CHECK(std::fabs(rep(dial, 446.00625e6, 12500, none) - 446.00625e6) < 1e-3, "unknown off-grid carrier reported as it is");
+    CHECK(std::fabs(rep(dial, 446.0140e6, 12500, none) - 446.0125e6) < 1e-3, "unknown: snaps to the absolute 12.5 kHz grid, not to a raster through the dial");
+    CHECK(std::fabs(rep(dial, 446.0125e6 + 3100, 12500, none) - 446.0125e6) < 1e-3, "unknown: 3.1 kHz off a channel snaps to it");
+    // centre unknown: the old raster through the span centre
+    CHECK(std::fabs(wideReportedHz(38300, 0, false, 0, 12500) - 37500) < 1e-6, "no centre: relative raster");
+    // (a) a known channel keeps its true frequency, whatever grid it sits on (dial on the channel)
+    struct T { const char* what; double dial, carrier, step, want; std::vector<double> known; };
+    const std::vector<T> tab = {
+        {"P25 US VHF 155.7525, dial on it", 155.7525e6, 155.7536e6, 12500, 155.7525e6, {155.7525e6}},
+        {"DMR 151.0025, dial on it", 151.0025e6, 151.0031e6, 12500, 151.0025e6, {151.0025e6}},
+        {"POCSAG 152.4800, 25 kHz step", 152.4800e6, 152.4811e6, 25000, 152.4800e6, {152.4800e6}},
+        {"PMR446 446.00625 (6.25 kHz off the 12.5 grid)", 446.0031e6, 446.00625e6 + 1500, 12500, 446.00625e6, {446.00625e6}},
+        {"dPMR446 446.103125 with 1.6 kHz drift", 446.1e6, 446.103125e6 + 1600, 12500, 446.103125e6, {446.103125e6}},
+        {"dPMR446 446.103125 with 1.6 kHz drift, dial elsewhere", 446.0031e6, 446.103125e6 - 1600, 12500, 446.103125e6, {446.103125e6}},
+        // (b) the carrier is not a known channel but the dial is: the raster through the dial (the old behaviour)
+        {"unknown carrier, dial 151.0025 known", 151.0025e6, 151.0150e6 + 700, 12500, 151.0150e6, {151.0025e6}},
+        {"unknown carrier, dial 155.7525 known", 155.7525e6, 155.7650e6 - 900, 12500, 155.7650e6, {155.7525e6}},
+        // (c) only the absolute grid when neither is known
+        {"nothing known, 155.7525 falls back to the 0 Hz grid", 155.7525e6, 155.7525e6, 12500, 155.7500e6, {}},
+    };
+    for (const T& c : tab) { const double got = rep(c.dial, c.carrier, c.step, c.known); CHECK(std::fabs(got - c.want) < 1e-3, "%s: reported %.6f MHz, want %.6f", c.what, got / 1e6, c.want / 1e6); }
+}
+
+// the same through a real bank: centre set (as the engine does), a DMR carrier 1.5 kHz off the 446.0125 channel -> its row is at 446.0125
+static void testBankAbsoluteRow() {
+    const double centre = 446.0031e6, chan = 446.0125e6;
+    DmrGenConfig g; g.rate = kFs; g.cc = 1; g.seed = 5; g.cfoHz = chan + 1500 - centre; g.rms = 0.1; g.snrDb = 35; g.traffic = 2;
+    DmrSignal sig(g);
+    WideModes wm;
+    wm.configure(10, kFs, 0);
+    wm.setCenterHz(centre);
+    std::vector<cf32> b((size_t)(kFs * 0.1));
+    uint64_t seq = 0; RxTelemetry t;
+    for (double s = 0; s < 6.0; s += 0.1) { sig.generate(b.data(), b.size()); wm.feed(10, b.data(), b.size()); wm.telemetry(10, t, seq); }
+    CHECK(t.wide.size() == 1, "bank: %zu rows, want 1", t.wide.size());
+    for (auto& r : t.wide) CHECK(std::fabs(centre + r.hz - chan) < 1.0, "bank: row at %.6f MHz, want %.6f", (centre + r.hz) / 1e6, chan / 1e6);
+}
+
 int main() {
+    testAbsoluteFrequency();
+    testBankAbsoluteRow();
     testLocations();
     for (double st : {12.5, 6.25, 25.0}) for (double o : {0.0, 6250.0, -4300.0}) testDmrGrid(st, o);
     testDmrTalking();

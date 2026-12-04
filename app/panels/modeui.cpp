@@ -590,7 +590,7 @@ void wideSettingsPopup(App& a) {
             for (int i = 0; i < 4; i++) if (ImGui::Selectable(tr(kNames[i]), i == cur)) { w.rasterKhz = kSteps[i]; ch = true; }
             ImGui::EndCombo();
         }
-        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Channel spacing of the search. Automatic uses the mode's own (12.5 kHz for DMR). The raster passes through the channel you are tuned to."));
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Channel spacing of the search. Automatic uses the mode's own (12.5 kHz for DMR). A carrier on a known channel is shown on that channel; otherwise the raster passes through the channel you are tuned to when it is a known one, else the absolute channel grid."));
         if (ImGui::Checkbox(tr("Snap found frequencies to the raster"), &w.snapFreq)) ch = true;
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Show each carrier on its channel centre instead of the measured frequency, which wanders a few hundred Hz with the transmitter's drift."));
     }
