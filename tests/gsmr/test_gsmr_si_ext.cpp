@@ -320,5 +320,28 @@ int main() {
         SiExt st; applySiExt(w.f.data(), st); applySiExt(v.f.data(), st);
         CHECK(st.hasSi9 && st.hasSi21, "SI9 and SI21 kept raw");
     }
+    // SI9: RACH control parameters (max retransmissions code 2, tx-integer 11, cell barred, re-establishment not allowed, classes 3 and 12 barred)
+    {
+        W w(3, kSi9);
+        w.put(2, 2); w.put(11, 4); w.bit(1); w.bit(1); w.put((1 << 3) | (1 << 12), 16);
+        SiExt st; CHECK(applySiExt(w.f.data(), st) && st.hasSi9, "SI9 applied");
+        const Si9Info& r = st.si9Info;
+        CHECK(r.present && r.maxRetrans == 2 && r.txInteger == 11 && r.cellBarAccess && r.reestablishmentNotAllowed && r.acBarred == ((1 << 3) | (1 << 12)),
+              "SI9 RACH: %d %d %d %d 0x%04X", r.maxRetrans, r.txInteger, (int)r.cellBarAccess, (int)r.reestablishmentNotAllowed, r.acBarred);
+        W v(3, kSi9); v.put(0, 2); v.put(15, 4); v.bit(0); v.bit(0); v.put(0, 16);
+        SiExt s2; applySiExt(v.f.data(), s2);
+        CHECK(s2.si9Info.maxRetrans == 0 && s2.si9Info.txInteger == 15 && !s2.si9Info.cellBarAccess && !s2.si9Info.reestablishmentNotAllowed && s2.si9Info.acBarred == 0, "SI9 open cell");
+    }
+    // SI21: change mark 2, index 5, count 6, EAB authorization mask 0x2A5, subcategory 3; and one without EAB parameters
+    {
+        W w(3, kSi21);
+        w.put(2, 2); w.put(5, 3); w.put(6, 3); w.bit(1); w.put(0x2A5, 10); w.put(3, 2);
+        SiExt st; CHECK(applySiExt(w.f.data(), st) && st.hasSi21, "SI21 applied");
+        const Si21Rest& r = st.si21Rest;
+        CHECK(r.present && r.changeMark == 2 && r.index == 5 && r.count == 6 && r.hasEab && r.eabMask == 0x2A5 && r.eabSubcategory == 3, "SI21 fields: %d %d %d 0x%X %d", r.changeMark, r.index, r.count, r.eabMask, r.eabSubcategory);
+        W v(3, kSi21); v.put(1, 2); v.put(0, 3); v.put(1, 3); v.bit(0);
+        SiExt s2; applySiExt(v.f.data(), s2);
+        CHECK(s2.si21Rest.present && s2.si21Rest.changeMark == 1 && s2.si21Rest.count == 1 && !s2.si21Rest.hasEab, "SI21 without EAB");
+    }
     return testSummary("gsmr si ext");
 }

@@ -326,6 +326,23 @@ Si2quaterRest parseRestSi2quater(const uint8_t* m) {
     return r;
 }
 
+Si9Info parseSi9(const uint8_t* m) {
+    Si9Info r; r.present = true;
+    r.maxRetrans = m[3] >> 6; r.txInteger = (m[3] >> 2) & 15;
+    r.cellBarAccess = (m[3] & 2) != 0; r.reestablishmentNotAllowed = (m[3] & 1) != 0;
+    r.acBarred = (uint16_t)((m[4] << 8) | m[5]);
+    return r;
+}
+
+Si21Rest parseRestSi21(const uint8_t* m) {
+    Si21Rest r; Bits b = at(m, 3);
+    r.present = true;
+    r.changeMark = b.get(2); r.index = b.get(3); r.count = b.get(3);
+    if (b.flag()) { r.hasEab = true; r.eabMask = b.get(10); r.eabSubcategory = b.get(2); }
+    if (b.over) r = Si21Rest();
+    return r;
+}
+
 bool parseSi13Gprs(const uint8_t* m, GprsCellOptions& o, GprsPowerControl& p) {
     // Only when the SI13 rest octets carry no GPRS mobile allocation and no PBCCH (the layout up to the options is then fixed): octet 3 has the
     // L/H bit, the change mark and the change field; octet 4 the two absent flags and the RAC; the options start after the 14 bits that follow
@@ -365,8 +382,8 @@ bool applySiExt(const uint8_t* m, SiExt& st) {
     case kSi2ter: st.si2ter = parseRestSi2ter(m); return true;
     case kSi2quater: st.si2q = parseRestSi2quater(m); return true;
     case kSi13: { GprsCellOptions o; GprsPowerControl p; if (parseSi13Gprs(m, o, p)) { st.gprsOpts = o; st.gprsPower = p; } return true; }
-    case kSi9: std::copy(m, m + 23, st.si9.begin()); st.hasSi9 = true; return true;
-    case kSi21: std::copy(m, m + 23, st.si21.begin()); st.hasSi21 = true; return true;
+    case kSi9: std::copy(m, m + 23, st.si9.begin()); st.hasSi9 = true; st.si9Info = parseSi9(m); return true;
+    case kSi21: std::copy(m, m + 23, st.si21.begin()); st.hasSi21 = true; st.si21Rest = parseRestSi21(m); return true;
     case kSi23: std::copy(m, m + 23, st.si23.begin()); st.hasSi23 = true; return true;
     default: return false;
     }

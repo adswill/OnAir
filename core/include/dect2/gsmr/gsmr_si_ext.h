@@ -85,6 +85,21 @@ struct Si2quaterRest {
     bool has3gMeas = false; int qsearchI = 0;          // 3G measurement parameters description
 };
 
+// SI9 (0x04): the RACH control parameters (octets 4 - 6, the layout of SI1 / SI3); the rest octets (6 - 22) stay raw
+struct Si9Info {
+    bool present = false;
+    int maxRetrans = 0;               // code 0 - 3 (1, 2, 4, 7 retransmissions)
+    int txInteger = 0;                // code 0 - 15
+    bool cellBarAccess = false, reestablishmentNotAllowed = false;
+    uint16_t acBarred = 0;            // access control classes 0 - 15 (bit set: barred); bit 10 is reserved
+};
+// SI21 (0x46) rest octets: change mark, index / count and the extended access barring parameters
+struct Si21Rest {
+    bool present = false;
+    int changeMark = 0, index = 0, count = 0;
+    bool hasEab = false; int eabMask = 0, eabSubcategory = 0;   // EAB authorization mask (10 bits, one per access class 0 - 9), subcategory 0 - 3
+};
+
 struct GprsCellOptions {
     bool present = false;
     int nmo = 0, t3168 = 0, t3192 = 0, drxTimerMax = 0, accessBurstType = 0, controlAckType = 0, bsCvMax = 0;
@@ -100,8 +115,10 @@ struct SiExt {
     Si2quaterRest si2q;
     GprsCellOptions gprsOpts;
     GprsPowerControl gprsPower;
-    bool hasSi9 = false; Frame23 si9{};   // SI9 (RACH control) and SI21 / SI23 are kept as raw octets
+    bool hasSi9 = false; Frame23 si9{};   // SI9, SI21 and SI23 are also kept as raw octets
+    Si9Info si9Info;
     bool hasSi21 = false; Frame23 si21{};
+    Si21Rest si21Rest;
     bool hasSi23 = false; Frame23 si23{};
     bool hasSi7 = false, hasSi8 = false; RestFlags si7, si8;
     CellRest cellRest;                // SI3 / SI4 (SI4 with the CBCH elements skipped)
@@ -117,6 +134,8 @@ RestFlags parseRestSi4(const uint8_t* m23, int at);         // SI4 at the index 
 RestFlags parseRestSi1(const uint8_t* m23);                 // octet 19
 Si2terRest parseRestSi2ter(const uint8_t* m23);             // octet 19
 Si2quaterRest parseRestSi2quater(const uint8_t* m23);       // octet 3
+Si9Info parseSi9(const uint8_t* m23);                         // octets 3 - 5
+Si21Rest parseRestSi21(const uint8_t* m23);                 // octet 3
 bool parseSi13Gprs(const uint8_t* m23, GprsCellOptions& o, GprsPowerControl& p);
 
 } // namespace dect2::gsmr
