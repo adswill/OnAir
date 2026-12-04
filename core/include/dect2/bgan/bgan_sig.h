@@ -3,7 +3,8 @@
 
 // BGAN forward-bearer signalling (ETSI TS 102 744-3-1): the broadcast Bearer Control PDUs of a FEC block, to plain language.
 // Only broadcast system information is read. PDUs addressed to one terminal (common-signalling addresses carrying IMSI / TMSI / IMEI, connection PDUs,
-// ConnPDU, SpecificAVPList, StatusAckList) are counted and never parsed or stored; no user data and no subscriber identity leaves this file.
+// ConnPDU, SpecificAVPList, StatusAckList) are counted and never parsed here; no subscriber identity leaves this file. The connection PDU payloads are
+// handed on to the opt-in user-data capture (bgan_data.h, off by default); this file itself never stores or shows user data.
 // The generator side (buildBlock*) makes synthetic blocks for the test signal only.
 #pragma once
 #include <cstddef>
@@ -66,6 +67,8 @@ struct TxSig {
     bool emptyLaterBlocks = false;
 };
 // FEC block `block` of frame `frameNo` (12 bits); `bytes` octets of content, zero padded. Block 0 carries the bulletin board and AVPs.
-void buildBlock(const TxSig& tx, int frameNo, int block, std::vector<uint8_t>& out, size_t bytes);
+// `data` (optional): a byte stream (IP packets back to back) sent as connection PDUs of TBCN `dataTbcn` that fill what is left of the block;
+// `*dataPos` is advanced by what was sent. The synthetic filler connection PDU is not used then.
+void buildBlock(const TxSig& tx, int frameNo, int block, std::vector<uint8_t>& out, size_t bytes, const std::vector<uint8_t>* data = nullptr, size_t* dataPos = nullptr, int dataTbcn = 17);
 
 } // namespace dect2::bgan

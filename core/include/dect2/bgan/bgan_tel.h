@@ -49,6 +49,9 @@ struct BganTelemetry {
     bool scanning = false;                // the Scan button's walk across 1525 - 1559 MHz
     int scanStep = 0, scanSteps = 0;
     std::string note;
+    bool dataCapture = false;   // user data capture is on (the owner's choice; off by default)
+    uint64_t dataPackets = 0;   // IPv4 packets carved so far
+    std::string dataSummary;    // counts only: PDUs, packets, protocols, hosts, ports
 };
 
 } // namespace dect2

@@ -35,7 +35,8 @@ Signalling (TS 102 744-3-1): BCt PDUs carry broadcast BulletinBoard (RNC, net ve
 - Acquires by pilot comb correlation (timing and fine frequency) then the Unique Word (frame start, coding level, polarity). Pilot-aided channel estimate per frame, LLRs, turbo decoder (8 iterations, early stop on CRC), block parse.
 - Tells F80T1Q-4B / F80T1X-4B / F80T1Q-1B apart by UW polarity and by which tables decode with CRC.
 - Reads: bearer type and level, satellite (id and longitude), spot beam and beam type, RNC, BCt ID, network (PLMN), primary bearer list, GPS time, return schedule load, FEC block occupancy.
-- Never reads: common-signalling PDUs addressed to one terminal (they carry IMSI / TMSI / IMEI), connection PDUs, ConnPDU, StatusAckList or SpecificAVPList. Those are counted, not parsed or stored. No user data or voice path exists. The mode has no decrypt step and no subscriber display.
+- Never reads: common-signalling PDUs addressed to one terminal (they carry IMSI / TMSI / IMEI), connection PDUs, ConnPDU, StatusAckList or SpecificAVPList. Those are counted, not parsed. No voice path exists. The mode has no decrypt step and no subscriber display.
+- User data (opt-in, off by default): the "Keep user data" checkbox keeps the connection PDU payloads per connection (TBCN) of the decoded FEC blocks (CRC checked). IPv4 packets are found by header checksum within each connection's stream, because the payload framing above the connection PDU is not known; a candidate is accepted only when its checksum holds. The panel shows counts only (packets, protocols, hosts, ports); packet content is never shown. A pcap file can be saved by the user. Nothing is kept or written unless the box is ticked and Save is pressed.
 - One click: **Scan 1525 - 1559 MHz** walks the band with the radio's own bandwidth (7 s per step); results stay in the table.
 - A carrier 130 - 225 kHz wide that does not lock is tested for the spectrum lines of filtered OQPSK (GMR-2 class, IsatPhone type). No decoding.
 - It is a separate mode entry (family 245), not folded into "Inmarsat (all carriers)": that manager's windows and its 40 kHz width limit fit the narrow Aero / C carriers, BGAN carriers are up to 190 kHz with 80 ms frames. The detector class is shared.
@@ -97,4 +98,4 @@ Generated with a 3 ppm clock error in the AWGN sweep, no phase noise, floating p
 - Bit-level details taken from figures (UW MSB-first order, PLMN nibbles, the 32QAM / 64QAM UW points, the X4/16 "Mean symbol power = 1" pilots) are unconfirmed against a real carrier.
 - GMR-2 class is a spectrum-shape guess, not an identification; "IsatPhone" is a family label, not verified.
 - The FR bearers' ±50 ppm clock tolerance is limited (see the table); typical TCXO radios are fine, cheap uncalibrated radios may need a ppm correction.
-- SpecificAVPList, addressed common signalling and traffic content are deliberately not displayed.
+- SpecificAVPList and addressed common signalling are deliberately not displayed; traffic content is only in the opt-in pcap, never on screen.

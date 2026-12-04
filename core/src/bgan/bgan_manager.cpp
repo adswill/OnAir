@@ -4,6 +4,7 @@
 // BGAN mode manager (bgan_manager.h).
 #include "dect2/bgan/bgan_manager.h"
 #include "dect2/bgan/bgan_demod.h"
+#include "dect2/bgan/bgan_data.h"
 #include "dect2/bgan/bgan_phy.h"
 #include "dect2/inmsat/inmsat_detect.h"
 #include "dect2/mesh/mesh_lora.h"
@@ -93,6 +94,7 @@ struct Chan {
 } // namespace
 
 struct Manager::Impl {
+    DataSink data;                                 // before chans: the demodulators point at it
     ManagerConfig cfg;
     inmsat::CarrierDetector det;
     bool detReady = false;
@@ -143,7 +145,7 @@ struct Manager::Impl {
             chans[i]->buf.clear(0);
             chans[i]->cursor = 0;
             // a new channeliser: samples restart, but the demodulator keeps its counts and tables (acquisition restarts)
-            if (!chans[i]->demod) chans[i]->demod = std::make_unique<BearerDemod>();
+            if (!chans[i]->demod) { chans[i]->demod = std::make_unique<BearerDemod>(); chans[i]->demod->setDataSink(&data, chans[i]->id); }
             const int r = chans[i]->rates[chans[i]->rateIdx];
             if (!chans[i]->demod->configure(chans[i]->outRate, r)) { }
         }
@@ -346,6 +348,8 @@ struct Manager::Impl {
         for (const auto& kv : beams) s.beams.push_back(kv.second);
         s.log = log;
         s.blocksOk = ok; s.blocksBad = bad;
+        s.dataCapture = data.enabled(); s.dataPackets = data.packets();
+        if (s.dataCapture) s.dataSummary = data.summary();
         for (auto& c : chans) if (c->demod) { s.cfoHz = c->demod->status().cfoHz; break; }
         std::lock_guard<std::mutex> lk(mu);
         s.seq = ++seq;
@@ -362,7 +366,7 @@ void Manager::reset() {
     p_->chans.clear(); p_->chz.reset(); p_->det.reset(); p_->lastSearches = 0; p_->lastPublish = -1;
 }
 void Manager::clearResults() {
-    p_->archive.clear(); p_->beams.clear(); p_->log.clear();
+    p_->archive.clear(); p_->beams.clear(); p_->log.clear(); p_->data.clear();
     for (auto& c : p_->chans) if (c->demod) c->demod->reset();
 }
 void Manager::feed(const cf32* x, size_t n) { p_->feed(x, n); }
@@ -372,6 +376,8 @@ bool Manager::snapshot(BganTelemetry& out, uint64_t lastSeq) {
     out = p_->snap;
     return true;
 }
+void Manager::setCaptureData(bool on) { p_->data.setEnabled(on); }
+std::string Manager::dataPcap() const { return p_->data.pcapBytes(); }
 void Manager::setCenter(double hz) { p_->cfg.centerHz = hz; }
 void Manager::setScanStatus(bool scanning, int step, int steps) { p_->scanning = scanning; p_->scanStep = step; p_->scanSteps = steps; }
 void Manager::setLogCallback(std::function<void(const std::string&)> cb) { p_->logCb = std::move(cb); }
