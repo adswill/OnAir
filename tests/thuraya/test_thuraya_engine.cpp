@@ -69,10 +69,17 @@ int main() {
         CHECK(t.state == 3 && std::fabs(t.cfoHz - cfo) < 80 && siOk(t), "cfo %.0f: state %d, measured %.0f", cfo, t.state, t.cfoHz);
     }
     { const ThurayaTelemetry t = run(250000.0, 1500, 15, 6, 0); CHECK(t.state == 3 && siOk(t), "250 ksps: state %d", t.state); }
-    {   // weak: Es/N0 1 dB, the system information comes from combining repeats
-        const ThurayaTelemetry t = run(1000000.0, 800, 1, 24, 1);
-        CHECK(t.state == 3 && t.bcchBlocks >= 15 && t.bcchCombined >= 5 && siOk(t), "Es/N0 1 dB: state %d, %llu BCCH blocks (%llu combined)", t.state,
-              (unsigned long long)t.bcchBlocks, (unsigned long long)t.bcchCombined);
+    {   // weak: Es/N0 -1 dB and 4 kHz off at 2 Msps: the carrier is found (0.4 dB over the floor), locked, and the system information comes from
+        // combining repeats
+        const ThurayaTelemetry t = run(2000000.0, 4000, -1, 30, 1);
+        CHECK(t.state == 3 && std::fabs(t.cfoHz - 4000) < 80 && t.bcchBlocks >= 25 && t.bcchCombined >= 20 && siOk(t),
+              "Es/N0 -1 dB: state %d, %.0f Hz, %llu BCCH blocks (%llu combined)", t.state, t.cfoHz, (unsigned long long)t.bcchBlocks, (unsigned long long)t.bcchCombined);
+        CHECK(t.voiceBursts == 0 && t.cipheredBlocks == 0, "Es/N0 -1 dB: no traffic made up on the broadcast carrier (%llu voice)", (unsigned long long)t.voiceBursts);
+    }
+    {   // weak calls: Es/N0 2 dB, the call setup in the clear still decodes (FACCH3 blocks of a call's first frames, before its slot is tracked)
+        const ThurayaTelemetry t = run(1000000.0, 500, 2, 20, 0);
+        CHECK(t.state == 3 && hasEvent(t, 5, "FACCH3 in the clear") && t.clearSignalling >= 8 && t.voiceBursts >= 800,
+              "Es/N0 2 dB: %llu clear blocks, %llu voice bursts", (unsigned long long)t.clearSignalling, (unsigned long long)t.voiceBursts);
     }
     {   // noise only: nothing
         const ThurayaTelemetry t = run(1000000.0, 0, 10, 8, 2);

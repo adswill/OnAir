@@ -253,7 +253,23 @@ public:
                 if (c.outPos > 1 << 20) { c.outBuf.erase(c.outBuf.begin(), c.outBuf.begin() + (long)c.outPos); c.outPos = 0; }
             }
         }
-        if (sigma_ > 0.f) noise_.add(out, n, sigma_);
+        if (sigma_ > 0.f) {
+            // the shared noise table, turned by a new random frequency every 4096 samples: read from a table alone, the averaged spectrum keeps
+            // the table's own ripple (a few per cent per bin), which real noise does not have
+            noiseBuf_.assign(n, cf(0.f, 0.f));
+            noise_.add(noiseBuf_.data(), n, sigma_);
+            for (size_t i = 0; i < n; i++) {
+                if (noiseLeft_ == 0) {
+                    const double th = std::uniform_real_distribution<double>(-3.14159265358979, 3.14159265358979)(noiseRng_);
+                    noiseStep_ = cf((float)std::cos(th), (float)std::sin(th));
+                    noiseRot_ /= std::abs(noiseRot_);
+                    noiseLeft_ = 4096;
+                }
+                out[i] += noiseBuf_[i] * noiseRot_;
+                noiseRot_ *= noiseStep_;
+                noiseLeft_--;
+            }
+        }
     }
 private:
     void put(Carrier& c, int tn, const std::vector<cf>& b) {
@@ -363,6 +379,10 @@ private:
     double rate_;
     SynthConfig cfg_;
     genutil::NoiseSource noise_;
+    std::vector<cf> noiseBuf_;
+    std::mt19937 noiseRng_{99};
+    cf noiseRot_{1.f, 0.f}, noiseStep_{1.f, 0.f};
+    size_t noiseLeft_ = 0;
     std::mt19937 rng_;
     int scenario_ = 0;
     std::vector<Carrier> carriers_;

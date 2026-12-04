@@ -25,16 +25,30 @@ break the A5-GMR ciphers.
 ## Weak signals
 
 - FCCH (the frequency correction chirp) is found by correlation with the up and down chirps, folded over three repeats, with a CFAR
-  threshold. A carrier is added once it stands 0.6 dB over the noise.
+  threshold. A carrier is added once it stands 6 times the spread of the empty channels over the noise floor (about 0.15 dB after a few
+  seconds), unless it is only the leakage of a much stronger neighbour. A weak carrier that shows nothing for 20 s is set aside for a minute.
+- The receiver's frequency error comes from where the spectrum's power sits on the 31.25 kHz grid. A new estimate has to win clearly in two
+  scans running, so weak carriers are not retuned (and emptied) again and again.
 - A carrier is first locked provisionally. It becomes a broadcast carrier after three more chirps at the predicted place or one block with
   a good CRC.
 - BCCH blocks that fail are summed with earlier ones that repeat the same segment (every 8 or 16 blocks). Failed paging blocks are summed
   the same way. A sum is accepted only when the CRC passes, the message parses, and the re-encoded bits agree with every burst that went
   into it.
 - Traffic carriers take their timing, frame number and frequency error from their beam's broadcast carrier. They need no FCCH of their own.
+- A timeslot with a steady stream of clear bursts is tracked: its weaker bursts are taken too, on a lower unique word threshold. Bursts on a
+  slot that is not tracked count as nothing, so noise does not make up calls.
+- A call's first FACCH blocks come before its timeslot is tracked: they are kept by frame number and decoded when four are in, and only a
+  block that passes its CRC and parses into a known message is shown.
 
-On the test signal (Es/N0 per carrier), the FCCH and the system information come through at about -1 dB, assignments at about 0 dB and
-paging at 3 - 4 dB.
+On the test signal (Es/N0 per carrier):
+
+| What | Works down to |
+|---|---|
+| Finding and locking the broadcast carrier | about -3 dB |
+| System information (combined repeats) | about -2 dB |
+| Clear call setup and release | about 0 to 2 dB |
+| Assignments | about 0 dB |
+| Paging | 2 - 3 dB (every page is different, so nothing to combine) |
 
 ## In the app
 

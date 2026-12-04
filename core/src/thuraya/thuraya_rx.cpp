@@ -147,6 +147,24 @@ float scanThreshold(BurstType t) {
     }
 }
 
+// a LAPSat frame that parsed into a known message or a named unnumbered frame (a block that passed its CRC by chance rarely does)
+bool namedDcch(const std::string& d) {
+    for (const char* k : {": CC ", ": MM ", ": RR ", ": SS ", "(SABM)", "(UA)", "(DISC)", "(DM)", "(UI)", "short message"}) if (d.find(k) != std::string::npos) return true;
+    return false;
+}
+
+// burst families a busy timeslot keeps (a call stays on NT3, a data channel on NT6 / NT9); 0 = not tracked
+int slotFamily(BurstType t) {
+    switch (t) {
+    case BurstType::Nt3Speech: case BurstType::Nt3Facch0: case BurstType::Nt3Facch1: return 1;
+    case BurstType::Nt6Data: case BurstType::Nt6Facch: case BurstType::Nt9Data: case BurstType::Nt9Facch: return 2;
+    default: return 0;
+    }
+}
+// on a timeslot that carries a call the question is which burst type, not whether there is one: the unique word scores of the right type sit
+// well above these down to about 0 dB Es/N0 (noise alone: median 0.41 - 0.56)
+float trackedThreshold(BurstType t) { return slotFamily(t) == 1 ? 0.62f : 0.64f; }
+
 struct SlotState {               // per carrier and timeslot: blocks waiting for their partners
     std::vector<Soft> facch;     // FACCH3 blocks (96 bits each), same unique word type
     int facchType = -1;
@@ -157,6 +175,13 @@ struct SlotState {               // per carrier and timeslot: blocks waiting for
     double hits = 0;             // bursts seen lately (decays by half a second): a slot is busy only with a steady stream of them
     double hitsAt = 0;
     int kind = 0;                // 1 voice, 2 data, 3 signalling
+    // strong bursts (strict threshold, 4 dB or more) lately, decaying by half a second: a slot with a steady stream of them is tracked, and its
+    // weaker bursts are taken too. Noise alone passes the strict test too rarely to keep a slot tracked.
+    double strong = 0, strongAt = 0;
+    int family = 0;              // slotFamily of the strong bursts
+    bool lastStrong = false;     // the burst being handled passed the strict test
+    bool busy = false;           // the slot is tracked (a steady stream of strong bursts)
+    bool grpStrong[4] = {};
     Soft grp[4];    // FACCH3 blocks by B = FN mod 4 (when the frame number is known)
     int64_t grpFrame[4] = {-10, -10, -10, -10};
 };
@@ -195,6 +220,8 @@ struct Chan {
     int64_t fnBase = -1;         // FN of frame 0 (relative to frameRef), from segment 2A
     float powerDb = -200, snrDb = 0;
     double lastActiveSec = 0;
+    double addedSec = 0;
+    double lastBusySec = -100;   // a timeslot of this carrier was busy (tracked traffic) or a clear block decoded
     ThurayaCarrier tel;
     SlotState slots[24];
     int beam = -1;               // index into beams (BCCH carriers)
@@ -222,6 +249,9 @@ struct ThurayaReceiver::Impl {
     int psdN = 0;
     double gridShift = 0;        // measured offset of the carrier grid (receiver frequency error), Hz
     bool gridKnown = false;
+    double gridCand = 1e9;       // a better grid offset seen in the last scan (it is taken when the next scan agrees)
+    float addDb = 0.6f;          // a carrier is this far over the floor: from the spread of the empty channels
+    std::map<int, double> noLockUntil;   // grid index -> time: tried, never locked, too weak to be traffic (not tried again until then)
     double now = 0, nextScan = kScanSec, nextPublish = kPublishSec;
     std::vector<std::unique_ptr<Chan>> chans;
     std::vector<ThurayaBeam> beams;
@@ -279,7 +309,8 @@ struct ThurayaReceiver::Impl {
         std::fill(psd.begin(), psd.end(), 0.0);
         chans.clear();
         now = 0; nextScan = kScanSec; nextPublish = kPublishSec;
-        gridKnown = false; gridShift = 0;
+        gridKnown = false; gridShift = 0; gridCand = 1e9; addDb = 0.6f;
+        noLockUntil.clear();
     }
 
     void clearResults() {
@@ -330,9 +361,10 @@ struct ThurayaReceiver::Impl {
         bool locked = false;
         for (auto& c : chans) if (c->locked && c->role == 1) locked = true;
         if (!locked) {
-            double best = -1, bestShift = 0;
+            double best = -1, bestShift = 0, cur = -1;
             const double saved = gridShift;
-            for (double s = -15625; s < 15625; s += std::max(binHz, 250.0)) {
+            const double step = std::max(binHz, 250.0);
+            for (double s = -15625; s < 15625; s += step) {
                 gridShift = s;
                 int k0, k1; gridRange(k0, k1);
                 std::vector<double> pw;
@@ -343,11 +375,18 @@ struct ThurayaReceiver::Impl {
                     pw.push_back(binPower(cc, 8e3) - 0.5 * (binPower(cc + 15625, 2.5e3) + binPower(cc - 15625, 2.5e3)));
                 }
                 double sh = 0;
-                for (double v : pw) sh += std::max(0.0, v);
+                for (double v : pw) sh += v;   // not clipped: a linear high-pass of the spectrum, zero on noise and on slow ripple
                 if (sh > best) { best = sh; bestShift = s; }
+                if (std::fabs(s - saved) < step / 2) cur = sh;
             }
-            gridShift = best > 0 ? bestShift : saved;
-            gridKnown = best > 0;
+            // weak carriers make the best offset wander; every change empties the unlocked channels, so a new offset has to win clearly in two
+            // scans running (the FCCH search covers a few kHz of error anyway)
+            gridShift = saved;
+            if (best > 0 && (!gridKnown || best > 1.15 * cur)) {
+                if (!gridKnown || std::fabs(bestShift - gridCand) < 1.5 * step) { gridShift = bestShift; gridCand = 1e9; }
+                else gridCand = bestShift;
+            } else gridCand = 1e9;
+            gridKnown = gridKnown || best > 0;
             if (std::fabs(gridShift - saved) > 1.0)
                 for (auto& c : chans) if (!c->locked) { retune(*c); c->base += (int64_t)c->buf.size(); c->buf.clear(); }   // old samples were mixed elsewhere
         }
@@ -366,13 +405,33 @@ struct ThurayaReceiver::Impl {
         std::vector<double> sorted = all;
         std::sort(sorted.begin(), sorted.end());
         const double floor = sorted[sorted.size() / 5];
+        // the detection bar: 6 x the spread of the lower half of the channels (empty ones; the spectrum is averaged over about 2 s, so the spread
+        // is a few hundredths of a dB) and at least 0.15 dB
+        {
+            std::vector<double> low;
+            for (size_t i = 0; i < (sorted.size() + 1) / 2; i++) low.push_back(10 * std::log10(std::max(sorted[i] / std::max(floor, 1e-30), 1e-6)));
+            std::vector<double> dev;
+            const double med = low[low.size() / 2];
+            for (double v : low) dev.push_back(std::fabs(v - med));
+            std::sort(dev.begin(), dev.end());
+            const double sigma = 1.4826 * dev[dev.size() / 2];
+            addDb = (float)std::clamp(6 * sigma, 0.15, 0.6);
+        }
+        // a strong carrier leaks about -26 dB of its excess power into the next channels: a neighbour counts only above -17 dB of that
+        for (size_t i = 0; i < pw.size(); i++) {
+            const double ex = pw[i].first / std::max(floor, 1e-30) - 1;
+            double nb = 0;
+            if (i > 0) nb = std::max(nb, all[i - 1] / std::max(floor, 1e-30) - 1);
+            if (i + 1 < pw.size()) nb = std::max(nb, all[i + 1] / std::max(floor, 1e-30) - 1);
+            if (ex < 0.02 * nb) pw[i].first = std::min(pw[i].first, floor);
+        }
         int active = 0;
         for (auto& [p, k] : pw) {
             const double snr = 10 * std::log10(std::max(p / std::max(floor, 1e-30), 1e-6));
             Chan* c = find(k);
             // the spectrum is averaged over about 2 s (thousands of FFTs): a carrier 0.5 dB above the floor is already certain
             if (snr > 1) active++;
-            if (c) { c->powerDb = (float)(10 * std::log10(p + 1e-30)); c->snrDb = (float)snr; if (snr > 0.6) c->lastActiveSec = now; }
+            if (c) { c->powerDb = (float)(10 * std::log10(p + 1e-30)); c->snrDb = (float)snr; if (snr > addDb) c->lastActiveSec = now; }
         }
         tel.carriersSeen = (int)pw.size();
         tel.carriersActive = active;
@@ -381,12 +440,14 @@ struct ThurayaReceiver::Impl {
         for (auto& [p, k] : pw) {
             if ((int)chans.size() >= maxCarriers) break;
             const double snr = 10 * std::log10(std::max(p / std::max(floor, 1e-30), 1e-6));
-            if (snr < 0.6) break;
+            if (snr < addDb) break;
             if (find(k)) continue;
+            { auto it = noLockUntil.find(k); if (it != noLockUntil.end() && now < it->second) continue; }
             addChan(k, (float)snr);
         }
-        // drop carriers quiet for 15 s (not broadcast carriers)
+        // drop carriers quiet for 15 s (not broadcast carriers); a weak one with no busy timeslot for 20 s waits a minute before another try
         chans.erase(std::remove_if(chans.begin(), chans.end(), [&](const std::unique_ptr<Chan>& c) {
+            if (c->role != 1 && c->snrDb < 0.6f && now - c->addedSec > 20 && now - c->lastBusySec > 20) { noLockUntil[c->idx] = now + 60; return true; }
             return c->role != 1 && now - c->lastActiveSec > 15;
         }), chans.end());
     }
@@ -395,7 +456,7 @@ struct ThurayaReceiver::Impl {
 
     void addChan(int k, float snr) {
         auto c = std::make_unique<Chan>();
-        c->idx = k; c->arfcn = arfcnOf(k);
+        c->idx = k; c->arfcn = arfcnOf(k); c->addedSec = now;
         retune(*c);
         c->rs.configure(fo, kChanRate, 8);
         c->t0 = (int64_t)std::llround(absPos);
@@ -765,16 +826,28 @@ struct ThurayaReceiver::Impl {
             if (tn <= skipUntil) continue;
             if (c.role == 1 && tn < 6) continue;
             const double s = fStart + tn * kSlotSamples - (double)c.base;
-            BurstType bestT = BurstType::Count; float best = 0;
+            SlotState& st = c.slots[tn];
+            const bool tracked = st.family > 0 && st.strong * std::exp2(-(now - st.strongAt) / 0.5) > 2.5;
+            BurstType bestT = BurstType::Count; float best = 0, bestTh = 0;
             for (BurstType t : kScanTypes) {
                 if (c.role == 1 && burstFormat(t).slots + tn > 24 + 6) continue;
                 const float sc = uwScore(c.buf, s, t, 3);
-                const float th = scanThreshold(t);
-                if (sc >= th && sc - th > best) { best = sc - th; bestT = t; }
+                const float th = tracked && slotFamily(t) == st.family ? trackedThreshold(t) : scanThreshold(t);
+                if (sc >= th && sc - th > best) { best = sc - th; bestT = t; bestTh = th; }
             }
-            if (bestT == BurstType::Count) continue;
-            const BurstResult r = demodBurst(c.buf, s, bestT, 3, scanThreshold(bestT), hintFor(c, fStart + tn * kSlotSamples));
-            if (!r.found || r.snrDb < 4) continue;
+            if (bestT == BurstType::Count) { facchCandidate(c, f, tn, s, fStart); continue; }
+            const BurstResult r = demodBurst(c.buf, s, bestT, 3, bestTh, hintFor(c, fStart + tn * kSlotSamples));
+            if (!r.found) { facchCandidate(c, f, tn, s, fStart); continue; }
+            // strict: the scan threshold, and an SNR bar where noise passes that threshold often (the long data unique words take 0.72)
+            const bool strict = r.snrDb >= (slotFamily(bestT) == 1 ? 0 : 4) && best + bestTh >= scanThreshold(bestT);
+            if (!strict && !(tracked && slotFamily(bestT) == st.family)) { facchCandidate(c, f, tn, s, fStart); continue; }
+            if (strict && slotFamily(bestT)) {
+                st.strong = st.strong * std::exp2(-(now - st.strongAt) / 0.5) + 1; st.strongAt = now; st.family = slotFamily(bestT);
+            }
+            st.lastStrong = strict;
+            // counted as traffic only on a busy slot: noise passes the strict test now and then, alone (a decode with a good CRC counts anywhere)
+            st.busy = st.family > 0 && st.strong * std::exp2(-(now - st.strongAt) / 0.5) > 2.5;
+            if (st.busy) c.lastBusySec = now;
             skipUntil = tn + burstFormat(bestT).slots - 1;
             handleTraffic(c, f, tn, bestT, r);
         }
@@ -782,6 +855,30 @@ struct ThurayaReceiver::Impl {
         int act = 0;
         for (auto& st : c.slots) if (now - st.lastTraffic < 2 && st.hits * std::exp2(-(now - st.hitsAt) / 0.5) > 8) act++;
         c.tel.activeSlots = act;
+    }
+
+    // A FACCH3 block that did not pass as traffic (a call's first frames, before its timeslot is tracked): kept by B = FN mod 4 and decoded
+    // when four are in. Only a block that passes the CRC and parses says anything; nothing is counted otherwise, so noise costs one decode.
+    void facchCandidate(Chan& c, int64_t f, int tn, double s, double fStart) {
+        const int64_t fn = fnOf(c, f);
+        if (fn < 0 || (c.role == 1 && tn < 6)) return;
+        const float s0 = uwScore(c.buf, s, BurstType::Nt3Facch0, 3), s1 = uwScore(c.buf, s, BurstType::Nt3Facch1, 3);
+        const BurstType t = s0 >= s1 ? BurstType::Nt3Facch0 : BurstType::Nt3Facch1;
+        if (std::max(s0, s1) < 0.70f) return;
+        const BurstResult r = demodBurst(c.buf, s, t, 3, 0.70f, hintFor(c, fStart + tn * kSlotSamples));
+        if (!r.found) return;
+        SlotState& st = c.slots[tn];
+        const int B = (int)(fn % 4);
+        st.grp[B] = nt3FacchStrip(r.soft); st.grpFrame[B] = f; st.grpStrong[B] = false;
+        if (B != 3) return;
+        for (int i = 0; i < 4; i++) if (st.grpFrame[i] != f - 3 + i) return;
+        const Soft* p[4] = {&st.grp[0], &st.grp[1], &st.grp[2], &st.grp[3]};
+        const Decoded d = decodeFacch3(p);
+        if (!d.ok || !namedDcch(describeDcch(d.octets, 76))) return;
+        clearSignalling(c, "FACCH3", d.octets, 76);
+        // the slot carries a call: track it from here
+        st.strong = st.strong * std::exp2(-(now - st.strongAt) / 0.5) + 2; st.strongAt = now; st.family = 1; st.kind = 3;
+        st.lastTraffic = now; c.lastActiveSec = now; c.lastBusySec = now;
     }
 
     void handleTraffic(Chan& c, int64_t f, int tn, BurstType t, const BurstResult& r) {
@@ -794,23 +891,23 @@ struct ThurayaReceiver::Impl {
         const int arf = c.arfcn;
         switch (t) {
         case BurstType::Nt3Speech:
-            c.tel.voiceBursts++; tel.voiceBursts++; st.kind = 1;
+            if (st.busy) { c.tel.voiceBursts++; tel.voiceBursts++; st.kind = 1; }
             return;
-        case BurstType::Nt6Data: c.tel.data6++; tel.dataBursts++; st.kind = 2; return;
-        case BurstType::Nt9Data: c.tel.data9++; tel.dataBursts++; st.kind = 2; return;
+        case BurstType::Nt6Data: if (st.busy) { c.tel.data6++; tel.dataBursts++; st.kind = 2; } return;
+        case BurstType::Nt9Data: if (st.busy) { c.tel.data9++; tel.dataBursts++; st.kind = 2; } return;
         case BurstType::Nt3Facch0: case BurstType::Nt3Facch1: {
             const int64_t fn = fnOf(c, f);
             if (fn >= 0) {
                 // B = FN mod 4 orders the four blocks of a FACCH3 message (05.003 clause 4.5)
                 const int B = (int)(fn % 4);
-                st.grp[B] = nt3FacchStrip(r.soft); st.grpFrame[B] = f;
+                st.grp[B] = nt3FacchStrip(r.soft); st.grpFrame[B] = f; st.grpStrong[B] = st.lastStrong;
                 st.kind = 3;
                 if (B != 3) return;
                 for (int i = 0; i < 4; i++) if (st.grpFrame[i] != f - 3 + i) return;   // a block is missing: nothing to say
                 const Soft* p[4] = {&st.grp[0], &st.grp[1], &st.grp[2], &st.grp[3]};
                 const Decoded d = decodeFacch3(p);
                 if (d.ok) clearSignalling(c, "FACCH3", d.octets, 76);
-                else { c.tel.facchCiphered++; tel.cipheredBlocks++; }
+                else if (st.busy && st.grpStrong[0] && st.grpStrong[1] && st.grpStrong[2] && st.grpStrong[3]) { c.tel.facchCiphered++; tel.cipheredBlocks++; }   // weak blocks may just be noisy
                 return;
             }
             const int ty = t == BurstType::Nt3Facch0 ? 0 : 1;
@@ -826,7 +923,7 @@ struct ThurayaReceiver::Impl {
                 const Decoded d = decodeFacch3(p);
                 if (d.ok) { ok = true; clearSignalling(c, "FACCH3", d.octets, 76); }
             }
-            if (!ok) { c.tel.facchCiphered++; tel.cipheredBlocks++; }
+            if (!ok && st.busy) { c.tel.facchCiphered++; tel.cipheredBlocks++; }
             st.facch.clear();
             st.kind = 3;
             return;
@@ -836,7 +933,7 @@ struct ThurayaReceiver::Impl {
             const Soft x = ntnStrip(r.soft, N);
             const Decoded d = N == 6 ? decodeFacch6(x) : decodeFacch9(x);
             if (d.ok) clearSignalling(c, N == 6 ? "FACCH6" : "FACCH9", d.octets, N == 6 ? 188 : 300);
-            else { c.tel.facchCiphered++; tel.cipheredBlocks++; }
+            else if (st.busy && st.lastStrong) { c.tel.facchCiphered++; tel.cipheredBlocks++; }
             st.kind = 3;
             return;
         }
@@ -877,7 +974,7 @@ struct ThurayaReceiver::Impl {
     }
 
     void clearSignalling(Chan& c, const char* ch, const std::vector<uint8_t>& o, int bits) {
-        c.tel.facchClear++; tel.clearSignalling++; tel.blocksOk++;
+        c.tel.facchClear++; tel.clearSignalling++; tel.blocksOk++; c.lastBusySec = now;
         const std::string s = describeDcch(o, bits);
         c.tel.lastText = s;
         addEvent(c.arfcn, 5, std::string(ch) + " in the clear: " + s);
