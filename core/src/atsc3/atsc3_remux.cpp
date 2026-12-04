@@ -166,7 +166,7 @@ struct Atsc3Remux::Impl {
         std::deque<Chunk> chunks;
         size_t pos = 0;                 // read position in chunks.front()
         bool ended = false;
-        std::atomic<bool> retired{false};   // ended for good by retireBefore(): later data is ignored and the output no longer holds it
+        std::atomic<bool> retired{false};   // ended for good by newService(): later data is ignored and the output no longer holds it
         // media segments with samples that the demuxer has read to the end since it gave its last packet: a demuxer that has lost the box
         // boundaries reads on and gives nothing, and is started again on the next segment
         std::atomic<int> segsNoPacket{0};
@@ -198,7 +198,7 @@ struct Atsc3Remux::Impl {
     std::mutex pmu;
     std::condition_variable pcv;
     int opens = 0;                      // components opened so far (guarded by pmu): the muxer looks for new ones when it changes
-    int gen = 0;                        // services so far (newService; guarded by pmu): the output starts again when it changes
+    int gen = 0;                        // services so far (newService; written under pmu and mu): the output starts again when it changes
     std::vector<std::unique_ptr<Comp>> retired;   // components of services before (guarded by mu): their threads end, freed in stop()
 
     // output bytes
@@ -446,6 +446,7 @@ struct Atsc3Remux::Impl {
         struct CompClock { int64_t lastRaw = INT64_MIN; int epoch = 0; };
         std::map<Comp*, CompClock> clocks;
         std::vector<int64_t> epochBases;
+        int gen = 0;                        // the service (Impl::gen) the output ran for last; a run for another one moves serviceEpoch
         size_t serviceEpoch = 0;            // the first of epochBases that belongs to the service playing now (newService): the clocks of the
                                             // services before are not looked at, so a new service's time cannot pass for an old one's
         std::map<Comp*, int64_t> lastOut;   // the output time of the last packet taken from each component
@@ -459,15 +460,12 @@ struct Atsc3Remux::Impl {
     void muxLoop() {
         if (!waitFirst()) return;
         Timeline tl;
-        int seenGen = 0;
-        { std::lock_guard<std::mutex> lk(pmu); seenGen = gen; }
         for (int run = 0;; run++) {
             const RunEnd e = runOutput(run, tl);
             if (e == RunEnd::Ended) break;
             bool another = false;
-            { std::lock_guard<std::mutex> lk(pmu); another = gen != seenGen; seenGen = gen; }
-            if (another) {   // another service: its picture and sound, as at the start, on a clock of their own
-                tl.serviceEpoch = tl.epochBases.size();
+            { std::lock_guard<std::mutex> lk(pmu); another = gen != tl.gen; }
+            if (another) {   // another service: its picture and sound, as at the start (runOutput gives them a clock of their own)
                 DIAG_DEBUG_EVERY(474387, 10.0, "The ATSC 3.0 service changed, so the transport stream output starts again with the new service's components (output %d).", run + 2);
                 if (!waitFirst()) break;
                 continue;
@@ -492,6 +490,9 @@ struct Atsc3Remux::Impl {
             std::lock_guard<std::mutex> lk(pmu);
             std::lock_guard<std::mutex> l2(mu);
             runGen = gen;
+            // the clock of a service is decided here, with the components this output takes: a change that came during waitFirst or the wait
+            // for a component is seen too (it would otherwise give a late sound track an epoch of its own, seconds off the picture)
+            if (runGen != tl.gen) { tl.serviceEpoch = tl.epochBases.size(); tl.gen = runGen; }
             for (auto& c : comps) if (c.second->opened && !c.second->retired) { cs.push_back(c.second.get()); if (c.second->outStream.empty()) fresh.push_back(c.second.get()); }
             // the demuxer of a component may be replaced while this runs (restartDemuxer): its streams are the same, and the old one is kept
             for (Comp* c : cs) ics[c] = c->ic;
@@ -785,8 +786,10 @@ struct Atsc3Remux::Impl {
         ocv.notify_all();
     }
 
-    Comp* find(int id, bool create) {
+    // `forGen` >= 0: the service the caller's data belongs to; data of another one (a service change came in between) finds and creates nothing
+    Comp* find(int id, bool create, int forGen = -1) {
         std::lock_guard<std::mutex> lk(mu);
+        if (forGen >= 0 && forGen != gen) return nullptr;
         auto it = comps.find(id);
         if (it != comps.end()) return it->second.get();
         if (!create) return nullptr;
@@ -802,10 +805,17 @@ Atsc3Remux::Atsc3Remux() : p_(new Impl) {}
 
 Atsc3Remux::~Atsc3Remux() { stop(); }
 
-void Atsc3Remux::addComponent(int id) { p_->find(id, true); }
+size_t Atsc3Remux::componentCount() const { std::lock_guard<std::mutex> lk(p_->mu); return p_->comps.size(); }
 
-void Atsc3Remux::push(int id, const std::vector<uint8_t>& data) {
-    Impl::Comp* c = p_->find(id, true);
+void Atsc3Remux::addComponent(int id) { p_->find(id, true); }
+void Atsc3Remux::addComponent(int id, int service) { p_->find(id, true, service); }
+
+void Atsc3Remux::push(int id, const std::vector<uint8_t>& data) { pushTo(id, data, -1); }
+void Atsc3Remux::push(int id, const std::vector<uint8_t>& data, int service) { pushTo(id, data, service); }
+
+void Atsc3Remux::pushTo(int id, const std::vector<uint8_t>& data, int service) {
+    Impl::Comp* c = p_->find(id, true, service);
+    if (!c) return;   // data of a service that was left
     {
         std::lock_guard<std::mutex> lk(c->mu);
         if (c->retired) return;
@@ -872,25 +882,8 @@ int Atsc3Remux::readTimed(uint8_t* buf, int size, int timeoutMs) {
     return p_->outEnded ? -1 : 0;
 }
 
-void Atsc3Remux::retireBefore(int id) {
-    std::vector<std::thread> old;
-    {
-        std::lock_guard<std::mutex> lk(p_->mu);
-        for (auto& c : p_->comps) {
-            if (c.first >= id) continue;
-            std::lock_guard<std::mutex> l2(c.second->mu);
-            if (c.second->retired) continue;
-            c.second->retired = true; c.second->ended = true;
-            c.second->chunks.clear(); c.second->pos = 0;
-            c.second->cv.notify_all();
-            if (c.second->th.joinable()) old.push_back(std::move(c.second->th));
-        }
-    }
-    p_->pcv.notify_all();
-    p_->reapLater(old);
-}
-
-void Atsc3Remux::newService() {
+int Atsc3Remux::newService() {
+    int newGen = 0;
     std::vector<std::thread> old;
     {
         std::lock_guard<std::mutex> lk(p_->pmu);   // the muxer's order: pmu, then mu
@@ -911,10 +904,11 @@ void Atsc3Remux::newService() {
             p_->retired.push_back(std::move(c.second));
         }
         p_->comps.clear();
-        p_->gen++;
+        newGen = ++p_->gen;
     }
     p_->pcv.notify_all();
     p_->reapLater(old);
+    return newGen;
 }
 
 void Atsc3Remux::stop() {

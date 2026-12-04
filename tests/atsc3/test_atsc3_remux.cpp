@@ -10,6 +10,7 @@
 #include <array>
 #include <chrono>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <fstream>
 #include <functional>
@@ -472,15 +473,28 @@ int main(int argc, char** argv) {
             uint8_t b[8192];
             for (;;) { int k = r.read(b, sizeof b); if (k <= 0) break; std::lock_guard<std::mutex> l(om); out.insert(out.end(), b, b + k); }
         });
-        // until the output has grown past `from` and then stays the same for 300 ms (at most 15 s)
-        auto settle = [&](size_t from) {
-            size_t last = 0; int quiet = 0;
-            for (int i = 0; i < 150; i++) {
-                std::this_thread::sleep_for(std::chrono::milliseconds(100));
-                std::lock_guard<std::mutex> l(om);
-                if (out.size() > from && out.size() == last) { if (++quiet >= 3) break; } else quiet = 0;
-                last = out.size();
+        // the version of the PAT starting in the TS packet at `at` of `d`, or -1
+        auto patVersionIn = [](const std::vector<uint8_t>& d, size_t at) -> int {
+            const uint8_t* p = d.data() + at;
+            if (p[0] != 0x47 || !(p[1] & 0x40) || (((p[1] & 0x1f) << 8) | p[2]) != 0) return -1;
+            size_t o = 4;
+            if (p[3] & 0x20) o += 1 + p[4];
+            if (!(p[3] & 0x10) || o + 7 >= 188) return -1;
+            o += 1 + p[o];   // pointer field
+            return o + 5 < 188 && p[o] == 0x00 ? (p[o + 5] >> 1) & 31 : -1;
+        };
+        // Waits for `ready` (a real condition: the streams of the output, a PAT with a new version), then until the output has not grown for
+        // 600 ms, so that what the muxer had in hand is written. Fails (returns false) after 30 s.
+        auto settle = [&](const std::function<bool()>& ready) {
+            const auto t0 = std::chrono::steady_clock::now();
+            size_t last = SIZE_MAX; int quiet = 0;
+            while (std::chrono::steady_clock::now() - t0 < std::chrono::seconds(30)) {
+                std::this_thread::sleep_for(std::chrono::milliseconds(50));
+                size_t sz; { std::lock_guard<std::mutex> l(om); sz = out.size(); }
+                if (ready() && sz == last) { if (++quiet >= 12) return true; } else quiet = 0;
+                last = sz;
             }
+            return false;
         };
         r.push(1, vinit);
         r.push(2, ainit);
@@ -489,19 +503,26 @@ int main(int argc, char** argv) {
             if (i < aseg.size()) r.push(2, aseg[i]);
             std::this_thread::sleep_for(std::chrono::milliseconds(2));
         }
-        settle(0);
+        CHECK(settle([&] { return r.streamCount() == 2; }), "another service: the first output started");
         const int before = r.streamCount();
-        size_t first; { std::lock_guard<std::mutex> l(om); first = out.size(); }
+        size_t first; int firstVer = -1;
+        { std::lock_guard<std::mutex> l(om); first = out.size(); for (size_t at = 0; at + 188 <= first; at += 188) { const int v = patVersionIn(out, at); if (v >= 0) firstVer = v; } }
         r.newService();
         r.addComponent(1);   // the new service: sound only, under the id the old picture had
         r.push(1, ainit);
         for (auto& sg : aseg) { r.push(1, sg); std::this_thread::sleep_for(std::chrono::milliseconds(2)); }
-        settle(first);
+        // the new service's tables: a PAT with a version other than the first output's last
+        CHECK(settle([&] {
+            if (r.streamCount() != 1) return false;
+            std::lock_guard<std::mutex> l(om);
+            for (size_t at = first - first % 188; at + 188 <= out.size(); at += 188) { const int v = patVersionIn(out, at); if (v >= 0 && v != firstVer) return true; }
+            return false;
+        }), "another service: the new tables were written");
         const int after = r.streamCount();
         r.stop();
         rd.join();
         // the second part on its own: new tables with the sound alone, and its time after the first part's
-        auto streamsAndLastPts = [&](const uint8_t* d, size_t sz, int& nv, int& na, int64_t& firstA, int64_t& lastA) {
+        auto streamsAndLastPts = [&](const uint8_t* d, size_t sz, int& nv, int& na, int64_t& firstA, int64_t& lastA, std::set<int>& pids) {
             nv = na = 0; firstA = lastA = INT64_MIN;
             MemIn mm{d, sz};
             unsigned char* bb = (unsigned char*)av_malloc(1 << 16);
@@ -509,7 +530,7 @@ int main(int argc, char** argv) {
             AVFormatContext* c = avformat_alloc_context();
             c->pb = io;
             if (avformat_open_input(&c, "", av_find_input_format("mpegts"), nullptr) >= 0 && avformat_find_stream_info(c, nullptr) >= 0) {
-                for (unsigned i = 0; i < c->nb_streams; i++) { if (c->streams[i]->codecpar->codec_type == AVMEDIA_TYPE_VIDEO) nv++; if (c->streams[i]->codecpar->codec_type == AVMEDIA_TYPE_AUDIO) na++; }
+                for (unsigned i = 0; i < c->nb_streams; i++) { pids.insert(c->streams[i]->id); if (c->streams[i]->codecpar->codec_type == AVMEDIA_TYPE_VIDEO) nv++; if (c->streams[i]->codecpar->codec_type == AVMEDIA_TYPE_AUDIO) na++; }
                 AVPacket* q = av_packet_alloc();
                 while (av_read_frame(c, q) >= 0) {
                     AVStream* st = c->streams[q->stream_index];
@@ -528,48 +549,129 @@ int main(int argc, char** argv) {
         };
         int v1, a1, v2, a2;
         int64_t f1, l1, f2, l2;
-        streamsAndLastPts(out.data(), first, v1, a1, f1, l1);
+        std::set<int> pids1, pids2;
+        streamsAndLastPts(out.data(), first, v1, a1, f1, l1, pids1);
         // the second part starts at the first PAT with another version than the first part's last: the first output's trailer, written
         // when the service changed, may still flush a few of its packets after `first`
-        auto patVersion = [&](size_t at) -> int {   // the version of the PAT starting in the TS packet at `at`, or -1
-            const uint8_t* p = out.data() + at;
-            if (p[0] != 0x47 || !(p[1] & 0x40) || (((p[1] & 0x1f) << 8) | p[2]) != 0) return -1;
-            size_t o = 4;
-            if (p[3] & 0x20) o += 1 + p[4];
-            if (!(p[3] & 0x10) || o + 7 >= 188) return -1;
-            o += 1 + p[o];   // pointer field
-            return o + 5 < 188 && p[o] == 0x00 ? (p[o + 5] >> 1) & 31 : -1;
-        };
         int lastV = -1;
-        for (size_t at = 0; at + 188 <= first; at += 188) { const int v = patVersion(at); if (v >= 0) lastV = v; }
+        for (size_t at = 0; at + 188 <= first; at += 188) { const int v = patVersionIn(out, at); if (v >= 0) lastV = v; }
         size_t cut = first - first % 188;
-        for (size_t at = cut; at + 188 <= out.size(); at += 188) { const int v = patVersion(at); if (v >= 0 && v != lastV) { cut = at; break; } }
-        streamsAndLastPts(out.data() + cut, out.size() - cut, v2, a2, f2, l2);
+        for (size_t at = cut; at + 188 <= out.size(); at += 188) { const int v = patVersionIn(out, at); if (v >= 0 && v != lastV) { cut = at; break; } }
+        streamsAndLastPts(out.data() + cut, out.size() - cut, v2, a2, f2, l2, pids2);
         printf("  another service: %d streams before (%d video, %d audio, audio %lld..%lld ms), %d after (%d video, %d audio, audio %lld..%lld ms)\n", before, v1, a1,
                (long long)f1, (long long)l1, after, v2, a2, (long long)f2, (long long)l2);
         CHECK(before == 2 && v1 == 1 && a1 == 1, "another service: the first one has a picture and a sound track");
         // (the bytes after the cut also hold the old output's last packets, so the old sound track may be listed beside the new one)
         CHECK(after == 1 && v2 == 0 && a2 >= 1, "another service: the old picture has left the output, the new sound is in it");
-        CHECK(f2 != INT64_MIN && l1 != INT64_MIN && f2 >= l1 - 100 && l2 - f2 > 1000, "another service: its time goes on from the first one's and runs");
+        CHECK(f2 != INT64_MIN && l1 != INT64_MIN && f2 >= l1 - 100 && f2 <= l1 + 500 && l2 - f2 > 1000, "another service: its time goes on from the first one's and runs");
+        // each service its own PIDs (mpegts_start_pid): the new service's streams are on PIDs the first one did not use
+        bool freshPid = false;
+        for (int pid : pids2) if (!pids1.count(pid)) freshPid = true;
+        CHECK(!pids1.empty() && freshPid, "another service: its streams are on PIDs of their own");
     }
     {   // fast service changes that reuse the ids (newService with the reaper, #650): no crash, no thread joined twice, stop() returns
         Atsc3Remux r;
         r.setStartupWaitMs(100);
+        int gen = 0;
+        bool lateMadeComponent = false;
         for (int svc = 0; svc < 12; svc++) {
-            r.addComponent(1);
-            r.push(1, ainit);
-            for (size_t k = 0; k < aseg.size() && k < 2; k++) r.push(1, aseg[k]);
-            r.newService();                 // the same id is used again by the next service
-            r.push(1, aseg[0]);             // late data of the service that has just left: ignored, and it starts no thread of its own
+            r.addComponent(1, gen);
+            r.push(1, ainit, gen);
+            for (size_t k = 0; k < aseg.size() && k < 2; k++) r.push(1, aseg[k], gen);
+            const int left = gen;
+            gen = r.newService();           // the same id is used again by the next service
+            // late data of the service that has just left (carrying its number): dropped, and it makes no component and no thread
+            r.push(1, aseg[0], left);
+            r.push(1, ainit, left);
+            r.addComponent(1, left);
+            if (r.componentCount() != 0) lateMadeComponent = true;
         }
-        r.addComponent(1);
-        r.push(1, ainit);
-        for (auto& sg : aseg) r.push(1, sg);
+        CHECK(!lateMadeComponent, "quick service changes: late data of the service left makes no component");
+        r.addComponent(1, gen);
+        r.push(1, ainit, gen);
+        for (auto& sg : aseg) r.push(1, sg, gen);
         const auto t0 = std::chrono::steady_clock::now();
         r.stop();
         const auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - t0).count();
         printf("  12 quick service changes under one id, stop took %lld ms\n", (long long)ms);
         CHECK(ms < 10000, "quick service changes under a reused id: stop returns");
+    }
+    {   // two service changes inside the start-up wait, then the sound comes late: its clock is the picture's (no epoch of its own, seconds off)
+        Atsc3Remux r;
+        r.setStartupWaitMs(1500);
+        std::vector<uint8_t> out;
+        std::mutex om;
+        std::thread rd([&] {
+            uint8_t b[8192];
+            for (;;) { int k = r.read(b, sizeof b); if (k <= 0) break; std::lock_guard<std::mutex> l(om); out.insert(out.end(), b, b + k); }
+        });
+        r.addComponent(1);
+        r.push(1, vinit);                    // the first service: the output waits for its sound (waitFirst)
+        std::this_thread::sleep_for(std::chrono::milliseconds(300));
+        const int g1 = r.newService();       // changes inside the wait
+        std::this_thread::sleep_for(std::chrono::milliseconds(200));
+        const int g2 = r.newService();
+        CHECK(g2 != g1 && r.componentCount() == 0, "late sound: two service changes, nothing is left of the services before");
+        r.push(1, vinit, g1);                // late data of the middle service: nothing is made for it
+        CHECK(r.componentCount() == 0, "late sound: late data of the service left makes no component");
+        r.addComponent(1, g2);
+        r.push(1, vinit, g2);
+        for (size_t i = 0; i < vseg.size(); i++) { r.push(1, vseg[i], g2); std::this_thread::sleep_for(std::chrono::milliseconds(2)); }
+        std::this_thread::sleep_for(std::chrono::milliseconds(2500));   // the wait for a sound track runs out: the output starts with the picture
+        r.addComponent(2, g2);               // the sound, late
+        r.push(2, ainit, g2);
+        for (size_t i = 0; i < aseg.size(); i++) { r.push(2, aseg[i], g2); std::this_thread::sleep_for(std::chrono::milliseconds(2)); }
+        // until the tables with both streams are there, then until the output stops growing
+        {
+            const auto t0 = std::chrono::steady_clock::now();
+            size_t last = SIZE_MAX; int quiet = 0;
+            while (std::chrono::steady_clock::now() - t0 < std::chrono::seconds(30)) {
+                std::this_thread::sleep_for(std::chrono::milliseconds(50));
+                size_t sz; { std::lock_guard<std::mutex> l(om); sz = out.size(); }
+                if (r.streamCount() == 2 && sz == last) { if (++quiet >= 12) break; } else quiet = 0;
+                last = sz;
+            }
+        }
+        const int streams = r.streamCount();
+        r.stop();
+        rd.join();
+        // the last tables (the output that has both streams): first picture and first sound
+        int lastV = -1; size_t cut = 0;
+        for (size_t at = 0; at + 188 <= out.size(); at += 188) {
+            const uint8_t* p = out.data() + at;
+            if (p[0] != 0x47 || !(p[1] & 0x40) || (((p[1] & 0x1f) << 8) | p[2]) != 0) continue;
+            size_t o = 4;
+            if (p[3] & 0x20) o += 1 + p[4];
+            if (!(p[3] & 0x10) || o + 7 >= 188) continue;
+            o += 1 + p[o];
+            const int v = o + 5 < 188 && p[o] == 0x00 ? (p[o + 5] >> 1) & 31 : -1;
+            if (v >= 0 && v != lastV) { if (lastV >= 0) cut = at; lastV = v; }
+        }
+        int64_t fv = INT64_MIN, fa = INT64_MIN;
+        MemIn mm{out.data() + cut, out.size() - cut};
+        unsigned char* bb = (unsigned char*)av_malloc(1 << 16);
+        AVIOContext* io = avio_alloc_context(bb, 1 << 16, 0, &mm, memRead, nullptr, nullptr);
+        AVFormatContext* c = avformat_alloc_context();
+        c->pb = io;
+        if (avformat_open_input(&c, "", av_find_input_format("mpegts"), nullptr) >= 0 && avformat_find_stream_info(c, nullptr) >= 0) {
+            AVPacket* q = av_packet_alloc();
+            while (av_read_frame(c, q) >= 0) {
+                AVStream* st = c->streams[q->stream_index];
+                if (q->pts != AV_NOPTS_VALUE) {
+                    const int64_t t = av_rescale_q(q->pts, st->time_base, AVRational{1, 1000});
+                    if (st->codecpar->codec_type == AVMEDIA_TYPE_VIDEO && fv == INT64_MIN) fv = t;
+                    if (st->codecpar->codec_type == AVMEDIA_TYPE_AUDIO && fa == INT64_MIN) fa = t;
+                }
+                av_packet_unref(q);
+            }
+            av_packet_free(&q);
+            avformat_close_input(&c);
+        } else avformat_free_context(c);
+        av_freep(&io->buffer);
+        avio_context_free(&io);
+        printf("  late sound after two quick service changes: %d streams, first picture %lld ms, first sound %lld ms\n", streams, (long long)fv, (long long)fa);
+        CHECK(streams == 2 && fv != INT64_MIN && fa != INT64_MIN, "late sound: the output has the picture and the sound");
+        CHECK(fv != INT64_MIN && fa != INT64_MIN && std::llabs(fa - fv) < 2500, "late sound: sound and picture start within 2.5 s of each other");
     }
     printf(fails ? "atsc3 remux: FAILED\n" : "atsc3 remux: ok\n");
     return fails ? 1 : 0;

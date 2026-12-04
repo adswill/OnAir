@@ -440,7 +440,6 @@ void Atsc3Receiver::onUdp(const UdpDatagram& d, int plpId) {
 }
 
 bool Atsc3Receiver::selectService(int id) {
-    int retire = 0;
     {
         std::lock_guard<std::mutex> lk(mu_);
         selected_ = id;
@@ -451,16 +450,16 @@ bool Atsc3Receiver::selectService(int id) {
         mmtp_.reset();
         remuxIds_.clear();
         lastInit_.clear();
-        retire = lastRemuxId_ + 1;
+        // under mu_ with the clearing above, so that data read under mu_ before this carries the old number and the remux drops it (the remux
+        // takes no lock of the receiver); the old service's components leave the output and their demuxer threads end, and the output starts again
+        remuxGen_ = remux_.newService();
     }
-    remux_.newService();   // the old service's components leave the output and their demuxer threads end; the output starts again (ids are not reused, #650)
     startRoute();
     std::lock_guard<std::mutex> lk(mu_);
     return routeStarted_;
 }
 
 bool Atsc3Receiver::selectServiceIfNone(int id) {
-    int retire = 0;
     {
         std::lock_guard<std::mutex> lk(mu_);
         if (selected_ >= 0) return routeStarted_;   // the receiver chose one itself from the signaling while the caller looked: do not restart its route
@@ -472,9 +471,10 @@ bool Atsc3Receiver::selectServiceIfNone(int id) {
         mmtp_.reset();
         remuxIds_.clear();
         lastInit_.clear();
-        retire = lastRemuxId_ + 1;
+        // under mu_ with the clearing above, so that data read under mu_ before this carries the old number and the remux drops it (the remux
+        // takes no lock of the receiver); the old service's components leave the output and their demuxer threads end, and the output starts again
+        remuxGen_ = remux_.newService();
     }
-    remux_.newService();   // the old service's components leave the output and their demuxer threads end; the output starts again (ids are not reused, #650)
     startRoute();
     std::lock_guard<std::mutex> lk(mu_);
     return routeStarted_;
@@ -492,9 +492,14 @@ void Atsc3Receiver::startRoute() {
             auto key = [ip, port](uint16_t pid) { char k[64]; snprintf(k, sizeof k, "%08x:%d:p%u", ip, port, (unsigned)pid); return std::string(k); };
             const uint64_t gen = ++routeGen_;
             // as for a route: what the service that was just left still delivers is dropped
-            auto current = [this, gen]() { std::lock_guard<std::mutex> lk(mu_); return gen == routeGen_ && mmtp_; };
-            m->onObject = [this, key, current](uint16_t pid, const std::string&, bool init, const std::vector<uint8_t>& data) { if (current()) deliver(key(pid), init, false, data); };
-            m->onAsset = [this, key, current](uint16_t pid, const MmtpAsset&) { if (current()) remux_.addComponent(componentId(key(pid))); };
+            auto current = [this, gen](int& rg) { std::lock_guard<std::mutex> lk(mu_); rg = remuxGen_; return gen == routeGen_ && mmtp_; };
+            m->onObject = [this, key, current](uint16_t pid, const std::string&, bool init, const std::vector<uint8_t>& data) { int rg = 0; if (current(rg)) deliver(key(pid), init, false, data, rg); };
+            m->onAsset = [this, key, current](uint16_t pid, const MmtpAsset&) {
+                int rg = 0;
+                if (!current(rg)) return;
+                const int id = componentId(key(pid), rg);
+                if (id > 0) remux_.addComponent(id, rg);
+            };
             mmtp_ = m;
             routeStarted_ = true;
             return;
@@ -512,34 +517,38 @@ void Atsc3Receiver::startRoute() {
 }
 
 void Atsc3Receiver::onObject(uint64_t gen, const RouteComponent& c, const RouteObject& o) {
+    int rg = 0;   // the remux's service number of this object, read with the check below: a service change after it makes the remux drop the object
     {
         std::lock_guard<std::mutex> lk(mu_);
         if (gen != routeGen_ || !route_) return;   // an object of the service that was just left: its component numbers would mix into the new service
         st_.routeObjects++;
+        rg = remuxGen_;
     }
     char key[64];
     snprintf(key, sizeof key, "%08x:%d:%u", c.dstIp, c.dstPort, c.tsi);
     // an initialization segment: by its code point, or (not every sender uses the code points of the S-TSID) by its first box
     const bool boxInit = o.data.size() >= 8 && (memcmp(o.data.data() + 4, "ftyp", 4) == 0 || memcmp(o.data.data() + 4, "moov", 4) == 0);
     const bool init = (o.codePoint >= 5 && o.codePoint <= 7) || boxInit;
-    deliver(key, init, o.codePoint == 7, o.data);
+    deliver(key, init, o.codePoint == 7, o.data, rg);
 }
 
-int Atsc3Receiver::componentId(const std::string& key) {
+int Atsc3Receiver::componentId(const std::string& key, int service) {
     std::lock_guard<std::mutex> lk(mu_);
+    if (service != remuxGen_) return 0;   // a late object of a service that was left: it gets no id and nothing is made for it
     auto it = remuxIds_.find(key);
     if (it != remuxIds_.end()) return it->second;
-    // never reused after a service change: the remux keeps its component for an id (its demuxer is open on that init segment), and the new
-    // service's init segment of other codecs on the same id was read by that demuxer mid-stream (#650)
+    // ids are not reused after a service change either (they only count up): a new service's component never meets the old one's id
     const int id = ++lastRemuxId_;
     remuxIds_[key] = id;
     return id;
 }
 
-void Atsc3Receiver::deliver(const std::string& key, bool init, bool repeatedInit, const std::vector<uint8_t>& data) {
-    const int id = componentId(key);
+void Atsc3Receiver::deliver(const std::string& key, bool init, bool repeatedInit, const std::vector<uint8_t>& data, int service) {
+    const int id = componentId(key, service);
+    if (id <= 0) return;
     {
         std::lock_guard<std::mutex> lk(mu_);
+        if (service != remuxGen_) return;   // the service changed after the id was taken
         if (init) {
             if (repeatedInit && lastInit_.count(id)) return;   // a repeat of the init segment
             if (lastInit_.count(id) && lastInit_[id] == data) return;
@@ -550,8 +559,8 @@ void Atsc3Receiver::deliver(const std::string& key, bool init, bool repeatedInit
         }
         st_.objectsDelivered++;
     }
-    remux_.addComponent(id);
-    remux_.push(id, data);
+    remux_.addComponent(id, service);   // dropped by the remux if the service changed since (newService)
+    remux_.push(id, data, service);
 }
 
 // ---- PLP selection
