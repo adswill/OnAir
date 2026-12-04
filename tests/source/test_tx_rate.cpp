@@ -187,7 +187,9 @@ static void sstvAt48k() {
     TxRequest r; r.callsign = "K1ABC"; r.variant = best;
     hfdigRoundTrip("sstv", r, bestT / 1000.0 + 8, 2, [&](HfdigReceiver& rx) {
         HfdigTelemetry tel; rx.telemetry(tel, 0);
-        const auto& im = tel.sstv.image;
+        // The generator repeats the picture, so by the end of the feed the receiver is some lines into the next copy (telemetry's current image):
+        // the picture to judge is the newest finished one in the history.
+        const auto im = tel.sstv.history.empty() ? tel.sstv.image : tel.sstv.history.front();
         CHECK(im && im->complete && tel.sstv.picturesDone >= 1, "SSTV " << mi.name << " at 48 kHz: no complete picture (lines " << tel.sstv.lines << ")");
         if (!im) return;
         std::vector<uint8_t> ref; sstvTestPicture(mi.width, mi.height, ref); sstvStampText(mi.width, mi.height, ref, "K1ABC");
