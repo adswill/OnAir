@@ -162,6 +162,22 @@ int main() {
         CHECK(t.carriers.size() <= 6, "no carriers on the 5G cell's skirt (%zu watched)", t.carriers.size());
         CHECK(voice >= 2, "voice carriers beside the 5G cell kept (%d)", voice);
     }
+    {   // BACH alert bursts (6PSK, three per frame in place of a paging block) are counted, not read; none are counted without them,
+        // and paging still decodes beside them
+        for (int bach = 0; bach < 2; bach++) {
+            SynthConfig c; c.snrDb = 3; c.modeOpt[0] = 1; c.modeOpt[7] = bach;
+            const double rate = 1e6;
+            auto syn = makeThurayaSynth(c, rate);
+            ThurayaReceiver rx; rx.configure(rate); rx.setDialFreqHz(kThurayaGenDialHz);
+            std::vector<cf32> b(32768);
+            for (size_t n = 0; n < (size_t)(20 * rate); n += b.size()) { syn->generate(b.data(), b.size()); rx.feed(b.data(), b.size()); }
+            ThurayaTelemetry t; rx.telemetry(t, 0);
+            if (bach) CHECK(t.alertBursts >= 42 && t.alertBursts <= 66 && t.alertBursts % 3 == 0, "BACH alert bursts counted (%llu, about 50 sent)",
+                            (unsigned long long)t.alertBursts);
+            else CHECK(t.alertBursts == 0, "no alert bursts counted without them (%llu)", (unsigned long long)t.alertBursts);
+            CHECK(t.pages > 30, "paging decoded beside the alert bursts (%llu)", (unsigned long long)t.pages);
+        }
+    }
     {   // a retune starts the spectrum and the probes afresh: the same NB-NTN cell, seen again after the dial moved 5 MHz, is read again at
         // its new frequency (before, the probe list kept its offset as tried and the old spectrum stayed in the average)
         SynthConfig c; c.snrDb = 12; c.modeOpt[0] = 1; c.modeOpt[4] = 1;

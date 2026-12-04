@@ -25,6 +25,10 @@ every carrier of the spot beam you are in, and the receiver works on all of them
   - call setup and release in the clear: SDCCH, FACCH3, FACCH6, FACCH9 and TACCH LAPSat frames, call control, mobility and radio resource
     messages, causes in words
 - **Cell broadcast**: the texts, page by page (GSM 7-bit alphabet).
+- **Alerts (BACH)**: the high-penetration alert bursts a beam sends to a handset that cannot hear normal paging (indoors, in a pocket).
+  They are 6PSK, three to a frame in place of a paging block, each one of 16 sequences; 15 bursts make one alert. They are counted,
+  in all and per minute; what they say is never read, because it is the address of one handset. A frame counts when its three bursts
+  together match the sequences (in tests: 99 % found at -2 dB, none falsely in 6000 paging and noise frames).
 
 - **Investigate** (a page of its own, with a Copy report button): what can be measured about the network itself.
   - Satellites: each beam's satellite number and the position the network broadcasts for it, and broadcast carriers of other satellites
@@ -177,6 +181,7 @@ The synthetic source plays one made-up spot beam:
   broadcast channel (eight made-up GPS satellites), and a small made-up GPS almanac in paging slots
 - two voice carriers: calls with setup and release in the clear, then ciphered
 - a signalling carrier: SDCCH and data bursts
+- with "alert bursts" ticked: one BACH alert (15 bursts with random sequences) every 5.12 s on the broadcast carrier
 
 Scenarios: the whole beam, broadcast carrier only, noise only. Simulated signals only: no real Thuraya recording has been tested yet. The
 specification leaves open where layer 1 puts the GPS broadcast channel's last half octet. The decoder learns it from the signal: satellites 5

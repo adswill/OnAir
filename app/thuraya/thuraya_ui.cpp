@@ -347,10 +347,10 @@ std::string investigateText(const dect2::ThurayaTelemetry& t) {
     }
     s += "\nGPS broadcast orbit against the almanac:\n";
     for (const auto& g : t.gpsChecks) { snprintf(b, sizeof b, "  PRN %d: %.1f km\n", g.prn, g.diffKm); s += b; }
-    s += "\nActivity per minute (pages, terminals paged, assignments, refusals, busiest timeslots):\n";
+    s += "\nActivity per minute (pages, terminals paged, assignments, refusals, busiest timeslots, alert bursts):\n";
     for (size_t i = 0; i + 1 < t.activity.size(); i++) {
         const auto& m = t.activity[i];
-        snprintf(b, sizeof b, "  %.0f s: %u %u %u %u %d\n", m.startSec, m.pages, m.pagedTerminals, m.assignments, m.rejects, m.busySlots);
+        snprintf(b, sizeof b, "  %.0f s: %u %u %u %u %d %u\n", m.startSec, m.pages, m.pagedTerminals, m.assignments, m.rejects, m.busySlots, m.alertBursts);
         s += b;
     }
     s += "\nBroadcast changes:\n";
@@ -460,8 +460,8 @@ void investigateView(const App& a, const dect2::ThurayaTelemetry& t) {
             hi = std::max(hi, pa.back()); hb = std::max(hb, bs.back());
         }
         const auto& last = t.activity[t.activity.size() - 2];
-        kvRow(a, "last minute", "%u pages (%u terminals), %u assignments, %u refusals, up to %d timeslots busy", last.pages, last.pagedTerminals, last.assignments,
-              last.rejects, last.busySlots);
+        kvRow(a, "last minute", "%u pages (%u terminals), %u assignments, %u refusals, up to %d timeslots busy, %u alert bursts", last.pages, last.pagedTerminals,
+              last.assignments, last.rejects, last.busySlots, last.alertBursts);
         ImGui::PlotLines("##thact", pa.data(), (int)pa.size(), 0, tr("pages + assignments per minute"), 0, hi * 1.1f, ImVec2(-1, 60));
         ImGui::PlotHistogram("##thbusy", bs.data(), (int)bs.size(), 0, tr("busiest timeslots per minute"), 0, hb * 1.1f, ImVec2(-1, 40));
     }
@@ -563,6 +563,8 @@ void receiver(App& a) {
     if (t.gbchBlocks > 0) kvRow(a, "GPS broadcast", "%llu blocks (%llu by combining repeats)", (unsigned long long)t.gbchBlocks, (unsigned long long)t.gbchCombined);
     kvRow(a, "paging / access", "%llu pages (%llu terminals), %llu assignments, %llu rejects (%llu by combining)", (unsigned long long)t.pages,
           (unsigned long long)t.pagedTerminals, (unsigned long long)t.assignments, (unsigned long long)t.rejects, (unsigned long long)t.dc6Combined);
+    if (t.alertBursts > 0) kvRow(a, "alerts (BACH)", "%llu bursts, about %llu alerts (15 bursts each; who they are for is not read)", (unsigned long long)t.alertBursts,
+                                 (unsigned long long)(t.alertBursts / 15));
     kvRow(a, "traffic", "%d busy channels; %llu voice and %llu data bursts", t.activeCalls, (unsigned long long)t.voiceBursts, (unsigned long long)t.dataBursts);
     kvRow(a, "signalling", "%llu blocks in the clear, %llu ciphered (not decoded)", (unsigned long long)t.clearSignalling, (unsigned long long)t.cipheredBlocks);
     kvRow(a, "blocks", "%llu passed the CRC, %llu failed", (unsigned long long)t.blocksOk, (unsigned long long)t.blocksBad);
@@ -608,7 +610,7 @@ void synth(App& a, bool& changed) {
     ImGui::SetNextItemWidth(200 * gUi);
     if (ImGui::Combo("##thsyn", &v, items, 3)) { sc.modeOpt[0] = v; changed = true; }
     // the other systems the Investigate page looks for, each beside the beam
-    bool nb = sc.modeOpt[4] != 0, nr = sc.modeOpt[5] != 0, unk = sc.modeOpt[6] != 0;
+    bool nb = sc.modeOpt[4] != 0, nr = sc.modeOpt[5] != 0, unk = sc.modeOpt[6] != 0, bach = sc.modeOpt[7] != 0;
     if (ImGui::Checkbox(tr("an NB-NTN cell"), &nb)) { sc.modeOpt[4] = nb ? 1 : 0; changed = true; }
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("A 3GPP narrowband cell (as Skylo uses on Thuraya-4) 625 kHz above 1540 MHz; needs 2 Msps or more."));
     flowNext();
@@ -617,6 +619,9 @@ void synth(App& a, bool& changed) {
     flowNext();
     if (ImGui::Checkbox(tr("an unknown carrier"), &unk)) { sc.modeOpt[6] = unk ? 1 : 0; changed = true; }
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("A QPSK carrier at 36 ksymbol/s off the channel grid, for the blind measurement."));
+    flowNext();
+    if (ImGui::Checkbox(tr("alert bursts"), &bach)) { sc.modeOpt[7] = bach ? 1 : 0; changed = true; }
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("BACH alert bursts on the broadcast carrier: one alert (15 bursts) every 5 s."));
 }
 
 void status(App& a) {

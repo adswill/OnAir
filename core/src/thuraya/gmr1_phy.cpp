@@ -129,6 +129,64 @@ inline cf at(const std::vector<cf>& x, double pos) {
 
 } // namespace
 
+namespace {
+// 05.004 tables 7.1 and 7.2
+constexpr uint8_t kBachSeq[16][18] = {
+    {0,3,0,3,0,3,0,3,0,3,0,3,0,3,0,3,0,3}, {0,0,1,1,2,2,0,0,1,1,2,2,0,0,1,1,2,2}, {0,3,1,5,2,4,0,3,1,5,2,4,0,3,1,5,2,4},
+    {0,0,2,2,1,1,0,0,2,2,1,1,0,0,2,2,1,1}, {0,3,2,4,1,5,0,3,2,4,1,5,0,3,2,4,1,5}, {0,0,0,0,0,0,1,1,1,1,1,1,2,2,2,2,2,2},
+    {0,3,0,3,0,3,1,5,1,5,1,5,2,4,2,4,2,4}, {0,0,1,1,2,2,1,1,2,2,0,0,2,2,0,0,1,1}, {0,3,1,5,2,4,1,5,2,4,0,3,2,4,0,3,1,5},
+    {0,0,2,2,1,1,1,1,0,0,2,2,2,2,1,1,0,0}, {0,3,2,4,1,5,1,5,0,3,2,4,2,4,1,5,0,3}, {0,0,0,0,0,0,2,2,2,2,2,2,1,1,1,1,1,1},
+    {0,3,0,3,0,3,2,4,2,4,2,4,1,5,1,5,1,5}, {0,0,1,1,2,2,2,2,0,0,1,1,1,1,2,2,0,0}, {0,3,1,5,2,4,2,4,0,3,1,5,1,5,2,4,0,3},
+    {0,0,2,2,1,1,2,2,1,1,0,0,1,1,0,0,2,2}};
+cf hpsk(int v) {
+    static const double ph[6] = {0, 2 * kPi / 3, -2 * kPi / 3, kPi, kPi / 3, -kPi / 3};
+    return cf((float)std::cos(ph[v]), (float)std::sin(ph[v]));
+}
+} // namespace
+
+std::vector<cf> bachBurst(int seq) {
+    const int nsym = 79, nOut = 78 * kSps;
+    const auto& h = rrcTaps();
+    const int half = (int)h.size() / 2;
+    std::vector<cf> out((size_t)nOut);
+    for (int k = 0; k < nsym; k++) {
+        const cf a = (k >= 3 && k <= 74) ? hpsk(kBachSeq[seq & 15][(k - 3) / 4]) : hpsk(0);
+        for (int j = 0; j < (int)h.size(); j++) {
+            const int n = k * kSps + j - half;
+            if (n >= 0 && n < nOut) out[(size_t)n] += a * (h[(size_t)j] * (float)std::sqrt((double)kSps));
+        }
+    }
+    return out;
+}
+
+float bachScore(const std::vector<cf>& x, double start, double cfoHintHz, int search, int* seq) {
+    const double w = 2 * kPi * cfoHintHz / kSymRate;
+    float best = 0;
+    int bs = 0;
+    for (int off = -search; off <= search; off++) {
+        cf c[18];
+        double e = 0;
+        for (int i = 0; i < 18; i++) {
+            cf acc;
+            for (int q = 0; q < 4; q++) {
+                const int k = 3 + 4 * i + q;
+                acc += at(x, start + off + (double)k * kSps) * cf((float)std::cos(-w * k), (float)std::sin(-w * k));
+            }
+            c[i] = acc;
+            e += std::norm(acc);
+        }
+        if (e <= 0) continue;
+        for (int j = 0; j < 16; j++) {
+            cf m;
+            for (int i = 0; i < 18; i++) m += c[i] * std::conj(hpsk(kBachSeq[j][i]));
+            const float sc = (float)(std::abs(m) / std::sqrt(18.0 * e));
+            if (sc > best) { best = sc; bs = j; }
+        }
+    }
+    if (seq) *seq = bs;
+    return best;
+}
+
 const BurstFormat& burstFormat(BurstType t) {
     static const auto f = makeFormats();
     return f[(size_t)t];

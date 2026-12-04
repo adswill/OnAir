@@ -2706,3 +2706,9 @@ New mode Thuraya (Satellites; family 911, standard 913): receive only, every car
   roll-off. Channels within a tenth of a wide signal's width outside it, with no block and no traffic burst in 20 s, are now dropped
   for 5 minutes. The first version (no CRC-good block) also dropped a real voice carrier, since voice bursts carry no CRC; now any
   traffic burst keeps a carrier. Test: at most 6 carriers and both voice carriers kept after 28 s (14 watched without the fix).
+- BACH alert bursts counted: 05.004 clause 7 (16 sequences of 18 6PSK values, each sent for 4 symbols) and 05.002 table 8.8 (three
+  2-slot bursts per frame in place of the paging block). A frame whose paging block fails is matched against the sequences: the 18
+  four-symbol sums correlated with each sequence, phase unknown, mean of the three bursts over 0.70. Harness: 99 % found at -2 dB,
+  0 false in 6000 paging and noise frames (one burst alone was too close: noise reached 0.72). Shown in all and per minute, never
+  read (a handset address). Checked before the paging repeats are combined, so alert samples stay out of that history. Test signal
+  option, engine test (0 counted without the fix).

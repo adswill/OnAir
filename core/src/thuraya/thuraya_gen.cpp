@@ -316,6 +316,7 @@ public:
         nbIot_ = std::clamp(cfg.modeOpt[4], 0, 2);
         nr_ = cfg.modeOpt[5] != 0;
         unk_ = cfg.modeOpt[6] != 0;
+        bach_ = cfg.modeOpt[7] != 0;
         const int bOff = cfg.modeOpt[1] ? cfg.modeOpt[1] : -2;
         const int base = 480;
         struct Plan { int off; int role; };
@@ -590,6 +591,10 @@ private:
         }
         if (m8 == 0) { put(c, 0, fcchBurst()); return; }
         if (m8 == 2) { siBlock((int)(cycle % 8), fn, o, lac, inclined_ ? (int)std::min<int64_t>(F / 250, 120) : 0, access_); put(c, 0, modulateBurst(BurstType::Bcch, encodeBcch(o))); return; }
+        if (bach_ && m8 == 7 && cycle % 16 < 5) {   // BACH: three 2-slot alert bursts (05.002 table 8.8 places them in odd frames)
+            for (int j = 0; j < 3; j++) put(c, 2 * j, bachBurst((int)(rng_() % 16)));
+            return;
+        }
         bool have = false;
         if (m8 == 4) { if (cycle % 2) ccchPaging3(o, rng_, almIdx_); else ccchPaging(o, rng_); have = true; }
         else if (m8 == 6 && cycle % 4 == 1) { ccchAssignment(o, 485, 6, 1); have = true; }
@@ -682,6 +687,7 @@ private:
     std::vector<NbCell> nbCells_;
     bool nr_ = false;
     bool unk_ = false;
+    bool bach_ = false;
     std::unique_ptr<ExactResampler> unkRs_;
     std::vector<cf32> unkBuf_, unkSym_;
     int unkSps_ = 4;

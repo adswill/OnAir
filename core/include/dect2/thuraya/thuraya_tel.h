@@ -101,6 +101,7 @@ struct ThurayaSiChange {
 struct ThurayaMinute {
     double startSec = 0;
     uint32_t pages = 0, pagedTerminals = 0, assignments = 0, rejects = 0;
+    uint32_t alertBursts = 0;    // BACH bursts (high-penetration alerts to handsets that cannot hear paging; counted, never read)
     int busySlots = 0;           // the most traffic timeslots busy at once in that minute
 };
 
@@ -118,6 +119,7 @@ struct ThurayaTelemetry {
     int carriersSeen = 0, carriersActive = 0;
     uint64_t bcchBlocks = 0, pages = 0, pagedTerminals = 0, assignments = 0, rejects = 0, cbchPages = 0, clearSignalling = 0, cipheredBlocks = 0;
     uint64_t voiceBursts = 0, keepAliveBursts = 0, dataBursts = 0, fcchBursts = 0;
+    uint64_t alertBursts = 0;    // BACH bursts on the broadcast carrier: 15 make one alert to one handset (counted, never read)
     uint64_t dc6Combined = 0;    // paging / access grant / cell broadcast blocks recovered the same way
     uint64_t bcchCombined = 0;   // BCCH blocks recovered by adding repeats (below the single-block threshold)
     uint64_t gbchBlocks = 0;     // GPS broadcast channel blocks

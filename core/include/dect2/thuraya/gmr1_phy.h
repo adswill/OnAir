@@ -63,6 +63,9 @@ cf symbolPoint(int k, int b1, int b2, bool bpsk);
 // The burst's complex samples at kSps, length 39N * kSps, RRC shaped (the filter tails spill into the guard)
 std::vector<cf> modulateBurst(BurstType t, const std::vector<uint8_t>& ebits);
 std::vector<cf> fcchBurst();    // 3 slots, the dual (real) chirp of 05.004 clause 8
+// BACH (the alerting channel, 05.004 clause 7): two timeslots of 6PSK; symbols 3 .. 74 hold one of 16 sequences of 18 values, each
+// value sent for 4 symbols. seq 0 .. 15 (the burst's 4 coded bits)
+std::vector<cf> bachBurst(int seq);
 // RRC taps at kSps, roll-off 0.35, +-8 symbols, unit energy
 const std::vector<float>& rrcTaps();
 
@@ -86,6 +89,11 @@ BurstResult demodBurst(const std::vector<cf>& x, double start, BurstType t, int 
 // burst's own estimate for that loop
 // Unique word correlation only (cheap detection), best over +- search samples
 float uwScore(const std::vector<cf>& x, double start, BurstType t, int search, int* bestOff = nullptr);
+
+// BACH detection: the 18 four-symbol sums correlated with each of the 16 sequences (phase unknown), best over +- search samples.
+// 1: a clean BACH burst; a normal burst or noise gives well under 0.6. *seq: the best sequence. Only the presence is used: the
+// sequences carry a terminal's address
+float bachScore(const std::vector<cf>& x, double start, double cfoHintHz, int search, int* seq = nullptr);
 
 // FCCH: correlate x (matched-filtered channel samples) with the up and the down halves of the chirp. Returns the start sample of the burst
 // and the frequency offset; peak: normalised correlation. Works for offsets up to about +-3 kHz.

@@ -407,17 +407,18 @@ struct ThurayaReceiver::Impl {
     }
 
     // activity minute by minute, and an event when a minute is far above the usual or activity stops
-    uint64_t actBase[4] = {};
+    uint64_t actBase[5] = {};
     int actBusy = 0;
     void noteActivity(int busyNow) {
         auto& A = tel.activity;
-        const uint64_t cur[4] = {tel.pages, tel.pagedTerminals, tel.assignments, tel.rejects};
+        const uint64_t cur[5] = {tel.pages, tel.pagedTerminals, tel.assignments, tel.rejects, tel.alertBursts};
         actBusy = std::max(actBusy, busyNow);
-        if (tel.state < 3) { std::copy(cur, cur + 4, actBase); actBusy = 0; return; }   // count from the first system information
-        if (A.empty()) { A.push_back({}); A.back().startSec = now; std::copy(cur, cur + 4, actBase); actBusy = 0; return; }
+        if (tel.state < 3) { std::copy(cur, cur + 5, actBase); actBusy = 0; return; }   // count from the first system information
+        if (A.empty()) { A.push_back({}); A.back().startSec = now; std::copy(cur, cur + 5, actBase); actBusy = 0; return; }
         ThurayaMinute& m = A.back();
         m.pages = (uint32_t)(cur[0] - actBase[0]); m.pagedTerminals = (uint32_t)(cur[1] - actBase[1]);
         m.assignments = (uint32_t)(cur[2] - actBase[2]); m.rejects = (uint32_t)(cur[3] - actBase[3]);
+        m.alertBursts = (uint32_t)(cur[4] - actBase[4]);
         m.busySlots = actBusy;
         if (now - m.startSec < 60) return;
         // the minute is over: against the minutes before it (at least 10)
@@ -436,7 +437,7 @@ struct ThurayaReceiver::Impl {
             }
         }
         A.push_back({}); A.back().startSec = now;
-        std::copy(cur, cur + 4, actBase); actBusy = 0;
+        std::copy(cur, cur + 5, actBase); actBusy = 0;
         if (A.size() > 1440) A.erase(A.begin());
     }
 
@@ -1384,9 +1385,16 @@ struct ThurayaReceiver::Impl {
         // PCH / AGCH (DC6) in the other frames of the PC6d
         // the timing is known: every slot is decoded and the CRC decides (an empty frame only counts as bad when a burst was clearly there)
         const BurstResult r = demodBurst(c.buf, s, BurstType::Dc6, 4, 0.2f, hintFor(c, fStart), atLoop(c));
-        if (!r.found) return;
         Decoded d;
-        { ListDecoding ld(r.uwCorr >= 0.65f ? kListSize : 1); d = decodeDc6(r.soft); }   // frames may be empty: list decoding only with a clear burst
+        if (r.found) { ListDecoding ld(r.uwCorr >= 0.65f ? kListSize : 1); d = decodeDc6(r.soft); }   // frames may be empty: list decoding only with a clear burst
+        // BACH: three 2-slot alert bursts (6PSK, 05.004 clause 7) in place of the paging / access block; counted, never read (each
+        // carries part of one handset's address). Checked before the repeats are added, so its samples never enter that history
+        if (!d.ok) {
+            float m = 0;
+            for (int j = 0; j < 3; j++) m += bachScore(c.buf, s + j * 2 * kSlotSamples, hintFor(c, fStart), 6) / 3;
+            if (m > 0.70f) { tel.alertBursts += 3; return; }
+        }
+        if (!r.found) return;
         if (!d.ok && r.snrDb > -2) {
             d = combineDc6(c, r.soft);
             c.dc6Hist.push_front(r.soft);

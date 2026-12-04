@@ -20,7 +20,8 @@
 // above the dial frequency (needs 2 Msps or more), physical cell ID kThurayaGenNbCellId; 2: a second one beside it, 200 kHz higher, cell
 // ID kThurayaGenNbCellId + 1; modeOpt[5] = 1: a 5G NR cell (15 kHz subcarriers, 3.84 MHz) with its SS_REF at kThurayaGenNrSsRefHz, PCI
 // kThurayaGenNrPci (needs 10 Msps); modeOpt[6] = 1: an unknown QPSK carrier (kThurayaGenUnkRate symbols/s, root raised cosine 0.35) at
-// kThurayaGenUnkHz, off the GMR-1 grid, about 12 dB over the noise.
+// kThurayaGenUnkHz, off the GMR-1 grid, about 12 dB over the noise; modeOpt[7] = 1: BACH alert bursts on the broadcast carrier (three in
+// frame 7 of every 8-frame cycle for 5 cycles in 16: one 15-burst alert every 5.12 s, random sequences).
 #pragma once
 #include "dect2/engine/mode_synth.h"
 #include <memory>
