@@ -371,6 +371,31 @@ void decodeBc(const Bits& d, IridiumFrame& f, double ref, bool guessed) {
     f.satId = int(rd(b, 0, 7));
     f.beamId = int(rd(b, 7, 6));
     if (guessed && (f.beamId > 47 || rd(b, 42, 6) > 2)) f.ok = false;   // 48 spot beams; block types 0 to 2
+    f.hasBc = true;
+    f.bcSlot = int(rd(b, 14, 1)); f.svBlocking = int(rd(b, 15, 1));
+    f.acqClasses = rd(b, 16, 16); f.acqSubband = int(rd(b, 32, 5)); f.acqChannels = int(rd(b, 37, 3));
+    f.bcInfoType = int(rd(b, 42, 6));
+    if (f.bcInfoType == 0) {
+        f.maxUlPower = int(rd(b, 78, 6));
+        for (int i = 48; i < 78; i++) f.bcUnknown += char('0' + b[size_t(i)]);
+    } else if (f.bcInfoType == 2) {
+        f.hasTmsiExpiry = true;
+        f.tmsiExpiryUnix = iridiumTimeFromLbfc(rd(b, 52, 32), ref);
+    }
+    for (size_t o = 84; o + 42 <= b.size() && f.assignments.size() < 2; o += 42) {
+        IridiumAssignment a;
+        a.type = int(rd(b, o, 3));
+        bool zeros = true;
+        for (int i = 3; i < 42; i++) if (b[o + size_t(i)]) zeros = false;
+        if (a.type == 7 && zeros) a.empty = true;
+        else if (a.type == 0) {
+            a.randomId = int(rd(b, o + 3, 8)); a.timeslot = 1 + int(rd(b, o + 11, 2));
+            a.ulSubband = int(rd(b, o + 13, 5)); a.dlSubband = int(rd(b, o + 18, 5)); a.access = 1 + int(rd(b, o + 23, 3));
+            a.dtoa = int(rd(b, o + 26, 8)); if (a.dtoa > 128) a.dtoa -= 256;
+            a.dfoa = int(rd(b, o + 34, 6));
+        } else for (int i = 3; i < 42; i++) a.raw += char('0' + b[o + size_t(i)]);
+        f.assignments.push_back(a);
+    }
     if (rd(b, 42, 6) == 1) {   // type 1: the Iridium time
         uint32_t t = rd(b, 52, 32);
         f.lbfc = int(t);
@@ -553,6 +578,182 @@ bool rs6Ok(const Bits& d, size_t off) {
     return true;
 }
 
+// Reed-Solomon with the last nErase symbols erased (toolkit rs.py / rs6.py: reedsolo rs_correct_msg). r is the whole word (sent symbols, then
+// zeros for the erased ones). Errors are found with Berlekamp-Massey on the erasure-modified syndromes, then every unknown value (erasures and
+// errors) is solved from the syndromes by Gaussian elimination; the result must have all syndromes zero. Returns false when it cannot be repaired.
+bool rsCorrect(const Gf& g, std::vector<int>& r, int nsym, int fcr, int nErase) {
+    const int N = (1 << g.bits) - 1, n = int(r.size());
+    auto mul = [&](int a, int b) { return (a && b) ? g.ex[size_t(g.lg[size_t(a)] + g.lg[size_t(b)])] : 0; };
+    auto inv = [&](int a) { return g.ex[size_t(N - g.lg[size_t(a)])]; };
+    auto pw = [&](long e) { return g.ex[size_t(((e % N) + N) % N)]; };
+    auto synd = [&](const std::vector<int>& w, std::vector<int>& S) {
+        S.assign(size_t(nsym), 0);
+        bool any = false;
+        for (int j = 0; j < nsym; j++) {
+            const int a = pw(fcr + j);
+            int s = 0;
+            for (int i = 0; i < n; i++) s = mul(s, a) ^ w[size_t(i)];
+            S[size_t(j)] = s;
+            any |= s != 0;
+        }
+        return any;
+    };
+    std::vector<int> S;
+    if (!synd(r, S)) return true;
+    std::vector<int> pos;
+    for (int i = n - nErase; i < n; i++) pos.push_back(i);
+    std::vector<int> gam{1};
+    for (int e : pos) {
+        const int X = pw(n - 1 - e);
+        std::vector<int> t(gam.size() + 1, 0);
+        for (size_t k = 0; k < gam.size(); k++) { t[k] ^= gam[k]; t[k + 1] ^= mul(X, gam[k]); }
+        gam = t;
+    }
+    std::vector<int> T(size_t(nsym), 0);
+    for (int k = 0; k < nsym; k++)
+        for (size_t j = 0; j < gam.size() && int(j) <= k; j++) T[size_t(k)] ^= mul(S[size_t(k) - j], gam[j]);
+    const int nu = nErase, Nn = nsym - nu;
+    std::vector<int> C{1}, B{1};
+    int L = 0, m = 1, b = 1;
+    for (int k = 0; k < Nn; k++) {
+        int d = T[size_t(nu + k)];
+        for (int i = 1; i <= L && i < int(C.size()); i++) d ^= mul(C[size_t(i)], T[size_t(nu + k - i)]);
+        if (d == 0) { m++; continue; }
+        std::vector<int> Tc = C;
+        const int f = mul(d, inv(b));
+        if (C.size() < B.size() + size_t(m)) C.resize(B.size() + size_t(m), 0);
+        for (size_t i = 0; i < B.size(); i++) C[i + size_t(m)] ^= mul(f, B[i]);
+        if (2 * L <= k) { L = k + 1 - L; B = Tc; b = d; m = 1; } else m++;
+    }
+    if (2 * L > Nn) return false;
+    int found = 0;
+    for (int p = 0; p < n - nErase; p++) {
+        int v = 0;
+        for (size_t k = 0; k < C.size(); k++) v ^= mul(C[k], pw(-long(k) * (n - 1 - p)));
+        if (v == 0) { pos.push_back(p); found++; }
+    }
+    if (found != L) return false;
+    const int M = int(pos.size());
+    if (M > nsym) return false;
+    std::vector<std::vector<int>> A(size_t(M), std::vector<int>(size_t(M + 1), 0));
+    for (int j = 0; j < M; j++) {
+        for (int k = 0; k < M; k++) A[size_t(j)][size_t(k)] = pw(long(j) * (n - 1 - pos[size_t(k)]));
+        A[size_t(j)][size_t(M)] = S[size_t(j)];
+    }
+    for (int c = 0; c < M; c++) {
+        int pv = -1;
+        for (int i = c; i < M; i++) if (A[size_t(i)][size_t(c)]) { pv = i; break; }
+        if (pv < 0) return false;
+        std::swap(A[size_t(pv)], A[size_t(c)]);
+        const int iv = inv(A[size_t(c)][size_t(c)]);
+        for (auto& x : A[size_t(c)]) x = mul(x, iv);
+        for (int i = 0; i < M; i++) {
+            if (i == c || !A[size_t(i)][size_t(c)]) continue;
+            const int f = A[size_t(i)][size_t(c)];
+            for (int k = c; k <= M; k++) A[size_t(i)][size_t(k)] ^= mul(f, A[size_t(c)][size_t(k)]);
+        }
+    }
+    std::vector<int> w = r;
+    for (int k = 0; k < M; k++) w[size_t(pos[size_t(k)])] ^= mul(A[size_t(k)][size_t(M)], pw(-long(fcr) * (n - 1 - pos[size_t(k)])));
+    if (synd(w, S)) return false;
+    r = w;
+    return true;
+}
+// Toolkit checksum_16 over the 31-byte message of an RS8 frame (0 = good).
+unsigned checksum16(const std::vector<int>& m) {
+    unsigned s = 0;
+    for (int i = 0; i < 28; i += 2) s += unsigned(m[size_t(i)] | (m[size_t(i + 1)] << 8));
+    s += unsigned(m[28]);
+    s += unsigned(m[29] | (m[30] << 8));
+    s = (s & 0xffff) + (s >> 16);
+    return s ^ 0xffff;
+}
+// RS8 of a 39-byte data slot: true when it decodes; msg gets the 31 corrected bytes, repaired says a sent byte changed.
+bool rs8Fix(const std::vector<uint8_t>& pf, std::vector<int>& msg, bool& repaired) {
+    static const Gf g = makeGf(8, 0x11d);
+    if (pf.size() < 39) return false;
+    std::vector<int> r(pf.begin(), pf.begin() + 39);
+    r.insert(r.end(), 8, 0);
+    if (!rsCorrect(g, r, 16, 0, 8)) return false;
+    repaired = false;
+    for (int i = 0; i < 39; i++) if (r[size_t(i)] != pf[size_t(i)]) repaired = true;
+    msg.assign(r.begin(), r.begin() + 31);
+    return true;
+}
+bool rs6Fix(const Bits& d, size_t off, std::vector<int>& msg, bool& repaired) {
+    static const Gf g = makeGf(6, 0x43);
+    if (d.size() < off + 312) return false;
+    std::vector<int> r, o;
+    for (int i = 0; i < 52; i++) r.push_back(int(rd(d, off + 6 * size_t(i), 6)));
+    o = r;
+    if (!rsCorrect(g, r, 10, 54, 0)) return false;
+    repaired = r != o;
+    msg.assign(r.begin(), r.begin() + 42);
+    return true;
+}
+std::string hexInts(const std::vector<int>& v, size_t from, size_t to) {
+    std::vector<uint8_t> b;
+    for (size_t i = from; i < to && i < v.size(); i++) b.push_back(uint8_t(v[i]));
+    return hexOf(b);
+}
+
+// ---- IAQ: uplink acquisition request, BPSK ----
+uint32_t iaqCrc(int flags, int byte1) {
+    uint32_t c = 0;
+    for (int v : {flags & 15, byte1 & 255}) {
+        c ^= uint32_t(v) << 8;
+        for (int i = 0; i < 8; i++) c = (c & 0x8000) ? ((c << 1) ^ 0x15101) : (c << 1);
+        c &= 0xffff;
+    }
+    return c >> 2;
+}
+void decodeAq(const Bits& d, IridiumFrame& f) {
+    f.type = IridiumType::Unknown; f.typeName = "IAQ"; f.ok = false;
+    std::vector<int> sym;
+    for (size_t i = 0; i + 1 < d.size(); i += 2) {
+        const int v = d[i] * 2 + d[i + 1];
+        sym.push_back(v == 0 ? 0 : v == 3 ? 1 : -1);
+    }
+    if (sym.size() < 26) return;
+    for (int i = 0; i < 12; i++) if (sym[size_t(i)] < 0) return;   // not BPSK
+    int flags = 0, byte1 = 0, rid = 0;
+    for (int i = 0; i < 4; i++) flags = flags * 2 + sym[size_t(i)];
+    for (int i = 4; i < 12; i++) byte1 = byte1 * 2 + sym[size_t(i)];
+    for (int i : {4, 6, 8, 10, 5, 7, 9, 11}) rid = rid * 2 + sym[size_t(i)];
+    bool bpsk = true;
+    uint32_t crc = 0;
+    for (size_t i = 12; i < sym.size(); i++) { if (sym[i] < 0) bpsk = false; crc = crc * 2 + uint32_t(sym[i] > 0); }
+    f.type = IridiumType::IAQ;
+    f.aqFlags = flags; f.aqRid = rid;
+    f.crcOk = bpsk && sym.size() == 26 && crc == iaqCrc(flags, byte1);
+    f.ok = f.crcOk;
+}
+
+// ---- link control word: what it means ----
+void lcwMeaning(IridiumFrame& f, int l2, uint32_t l3) {
+    auto g = [&](int a, int b) { return int((l3 >> (21 - b)) & ((1u << (b - a)) - 1)); };
+    const int ft = (l2 >> 4) & 3, code = l2 & 15;
+    if (ft == 0) {
+        if (code == 6) f.lcwName = "geoloc";
+        else if (code == 15) f.lcwName = "silent";
+        else if (code == 12) { f.lcwName = "maint"; f.lcwLqi = g(19, 21); f.lcwPower = g(16, 19); }
+        else if (code == 0) { f.lcwName = "sync"; f.lcwSyncCorr = true; f.lcwDtoa = g(3, 13); f.lcwDfoa = g(13, 21); }
+        else if (code == 3) { f.lcwName = "maint"; f.lcwLqi = g(1, 3); f.lcwPower = g(3, 6); f.lcwSyncCorr = true; f.lcwDtoa = g(6, 13); f.lcwDfoa = g(13, 20); }
+        else if (code == 1) { f.lcwName = "switch"; f.lcwSyncCorr = true; f.lcwDtoa = g(3, 13); f.lcwDfoa = g(13, 21); }
+        else f.lcwName = "reserved";
+    } else if (ft == 1) {
+        f.lcwName = code == 1 ? "acchl" : "reserved";
+    } else if (ft == 2) {
+        if (code == 12) f.lcwName = "handoff_cand";
+        else if (code == 15) f.lcwName = "silent";
+        else if (code == 3) {
+            f.lcwName = "handoff_resp";
+            f.hoSecondary = g(2, 3) != 0; f.hoDenied = g(3, 4) != 0;
+            f.hoSlot = 1 + g(6, 8); f.hoSbUp = g(8, 13); f.hoSbDown = g(13, 18); f.hoAccess = 1 + g(18, 21);
+        } else f.lcwName = "reserved";
+    } else f.lcwName = "reserved";
+}
+
 void decodeIda(const Bits& d, IridiumFrame& f) {
     f.type = IridiumType::IDA; f.typeName = "IDA";
     size_t off = 46;
@@ -607,6 +808,7 @@ void decodeLw(const Bits& d, IridiumFrame& f) {
     f.lcw2 = int(l.l2); f.lcw3 = int64_t(l.l3);
     f.corrected = l.err < 0 ? 0 : l.err;
     f.ok = l.ok;
+    lcwMeaning(f, f.lcw2, uint32_t(f.lcw3));
     bool full = d.size() >= 46 + 312;
     switch (l.ft) {
     case 0: case 1: {
@@ -629,8 +831,23 @@ void decodeLw(const Bits& d, IridiumFrame& f) {
                 if (pf[35] == 0 && pf[36] == 0 && pf[37] == 0 && (sum & 255) == 0) f.typeName = f.vtype = "VOZ";
             }
         } else {
-            f.type = IridiumType::IIU; f.typeName = "IIU";    // IIQ/IIR need the toolkit's Reed-Solomon code (not implemented)
-            f.hex = hexOf(payloadBytes(d, 46, 39, false));
+            const auto pf = payloadBytes(d, 46, 39, false);
+            std::vector<int> msg;
+            bool rep = false;
+            if (rs8Fix(pf, msg, rep)) {   // toolkit IridiumIPMessage: RS8, then the checksum tells IIR from IIQ
+                f.rsState = rep ? 2 : 1;
+                f.ok = true;
+                if (checksum16(msg) == 0) { f.type = IridiumType::IIR; f.typeName = "IIR"; f.hex = hexInts(msg, 0, 29); }
+                else {
+                    f.type = IridiumType::IIQ; f.typeName = "IIQ";
+                    const int v = msg[0] | (msg[1] << 8);
+                    f.iiqFlags = v & 7; f.iiqCounter = v >> 3;
+                    f.hex = hexInts(msg, 2, 31);
+                }
+            } else {
+                f.type = IridiumType::IIU; f.typeName = "IIU";
+                f.hex = hexOf(pf);
+            }
         }
         break;
     }
@@ -639,6 +856,27 @@ void decodeLw(const Bits& d, IridiumFrame& f) {
         decodeIda(d, f);
         f.lcwFt = 2;
         break;
+    case 3: {
+        f.type = IridiumType::Unknown; f.typeName = "U3";
+        if (!full) break;
+        std::vector<int> msg;
+        bool rep = false;
+        if (rs8Fix(payloadBytes(d, 46, 39, false), msg, rep)) {
+            f.type = IridiumType::I38; f.typeName = "I38"; f.rsState = rep ? 2 : 1; f.ok = l.ok;
+            f.hex = hexInts(msg, 0, 31);
+        } else if (rs6Fix(d, 46, msg, rep)) {
+            f.type = IridiumType::I36; f.typeName = "I36"; f.rsState = rep ? 2 : 1; f.ok = l.ok;
+            Bits bits;
+            for (int x : msg) wr(bits, uint32_t(x), 6);
+            while (bits.size() % 8) bits.push_back(0);
+            std::vector<uint8_t> by;
+            for (size_t k = 0; k < bits.size(); k += 8) by.push_back(uint8_t(rd(bits, k, 8)));
+            f.hex = hexOf(by);
+        } else {
+            f.hex = hexOf(payloadBytes(d, 46, 39, false));
+        }
+        break;
+    }
     case 7: {
         f.type = IridiumType::ISY; f.typeName = "ISY";
         size_t n = d.size() - 46, errs = 0;
@@ -775,7 +1013,7 @@ IridiumFrame decodeHard(const IridiumBurstBits& b, Kind& kOut) {
     IridiumFrame f;
     f.uplink = !b.downlink;
     Bits d = swapPairs(b.bits);
-    if (d.size() < 64) { f.typeName = "short"; return f; }
+    if (d.size() < 64 && !(f.uplink && d.size() >= 52)) { f.typeName = "short"; return f; }   // (an acquisition request is 52 bits)
     int ec = 0;
     Kind k = classify(d, f.uplink, ec);
     kOut = k;
@@ -788,7 +1026,7 @@ IridiumFrame decodeHard(const IridiumBurstBits& b, Kind& kOut) {
     case Kind::BC: decodeBc(d, f, b.refUnixTime, ec > 0); break;
     case Kind::LW: decodeLw(d, f); break;
     case Kind::RA: decodeRa(d, f, ec > 0); break;
-    case Kind::AQ: f.type = IridiumType::Unknown; f.typeName = "IAQ"; f.ok = false; break;
+    case Kind::AQ: decodeAq(d, f); break;
     case Kind::None: f.typeName = "unknown"; break;
     }
     return f;
@@ -1065,6 +1303,76 @@ std::vector<uint8_t> iridiumBuildIra(int satId, int beamId, double lat, double l
     for (uint32_t t : tmsis) { IridiumPage p; p.tmsi = t; pages.push_back(p); }
     return iridiumBuildIraRaw(satId, beamId, q(r * std::cos(la) * std::cos(lo)), q(r * std::cos(la) * std::sin(lo)), q(r * std::sin(la)),
                               48, 1, 0, 7, pages);
+}
+
+std::vector<uint8_t> iridiumBuildIbcFull(int satId, int beamId, int slot, int svBlocking, uint32_t acqClasses, int acqSubband, int acqChannels,
+                                         int info, double unixTime, int maxPwr, const std::vector<IridiumAssignment>& as) {
+    Bits b;
+    wr(b, uint32_t(satId) & 127, 7); wr(b, uint32_t(beamId) & 63, 6);
+    wr(b, 0, 1); wr(b, uint32_t(slot) & 1, 1); wr(b, uint32_t(svBlocking) & 1, 1);
+    wr(b, acqClasses & 0xffff, 16); wr(b, uint32_t(acqSubband) & 31, 5); wr(b, uint32_t(acqChannels) & 7, 3); wr(b, 0, 2);
+    wr(b, uint32_t(info), 6);
+    if (info == 0) { wr(b, 0, 30); wr(b, uint32_t(maxPwr) & 63, 6); }
+    else { wr(b, 0, 4); wr(b, iridiumLbfcFromTime(unixTime), 32); }
+    for (int i = 0; i < 2; i++) {
+        if (size_t(i) < as.size() && !as[size_t(i)].empty && as[size_t(i)].type == 0) {
+            const IridiumAssignment& a = as[size_t(i)];
+            wr(b, 0, 3); wr(b, uint32_t(a.randomId) & 255, 8); wr(b, uint32_t(a.timeslot - 1) & 3, 2);
+            wr(b, uint32_t(a.ulSubband) & 31, 5); wr(b, uint32_t(a.dlSubband) & 31, 5); wr(b, uint32_t(a.access - 1) & 7, 3);
+            wr(b, uint32_t(a.dtoa) & 255, 8); wr(b, uint32_t(a.dfoa) & 63, 6); wr(b, 0, 2);
+        } else { wr(b, 7, 3); wr(b, 0, 16); wr(b, 0, 16); wr(b, 0, 7); }
+    }
+    Bits d;
+    wr(d, 0, 6);
+    for (int g = 0; g < 4; g++) {
+        Bits gr = group64(b, size_t(42 * g), bch1207());
+        d.insert(d.end(), gr.begin(), gr.end());
+    }
+    return swapPairs(d);
+}
+
+std::vector<uint8_t> iridiumBuildIaq(int flags, int randomId) {
+    int sym[26] = {};
+    for (int i = 0; i < 4; i++) sym[i] = (flags >> (3 - i)) & 1;
+    // the random id is sent as symbols 4,6,8,10 (high nibble) then 5,7,9,11 (low nibble); byte1 is symbols 4..11 in order
+    const int order[8] = {4, 6, 8, 10, 5, 7, 9, 11};
+    int byte1 = 0;
+    for (int i = 0; i < 8; i++) sym[order[i]] = (randomId >> (7 - i)) & 1;
+    for (int i = 4; i < 12; i++) byte1 = byte1 * 2 + sym[i];
+    const uint32_t crc = iaqCrc(flags, byte1);
+    for (int i = 0; i < 14; i++) sym[12 + i] = (crc >> (13 - i)) & 1;
+    Bits d;
+    for (int i = 0; i < 26; i++) { d.push_back(uint8_t(sym[i])); d.push_back(uint8_t(sym[i])); }
+    return d;
+}
+
+std::vector<uint8_t> iridiumRs8Encode(const std::vector<uint8_t>& msg31) {
+    static const Gf g = makeGf(8, 0x11d);
+    std::vector<int> m(msg31.begin(), msg31.end());
+    m.resize(31, 0);
+    const std::vector<int> par = rsParity(g, m, 16, 0);
+    std::vector<uint8_t> out(m.begin(), m.end());
+    for (int i = 0; i < 8; i++) out.push_back(uint8_t(par[size_t(i)]));
+    return out;
+}
+std::vector<uint8_t> iridiumRs6Encode(const std::vector<uint8_t>& sym42) {
+    static const Gf g = makeGf(6, 0x43);
+    std::vector<int> m(sym42.begin(), sym42.end());
+    m.resize(42, 0);
+    for (int& x : m) x &= 63;
+    const std::vector<int> par = rsParity(g, m, 10, 54);
+    Bits bits;
+    for (int x : m) wr(bits, uint32_t(x), 6);
+    for (int x : par) wr(bits, uint32_t(x), 6);
+    return bits;
+}
+std::vector<uint8_t> iridiumRs8Seal(std::vector<uint8_t> m) {
+    m.resize(31, 0);
+    for (uint32_t w = 0; w < 65536; w++) {
+        m[29] = uint8_t(w & 255); m[30] = uint8_t(w >> 8);
+        if (checksum16(std::vector<int>(m.begin(), m.end())) == 0) break;
+    }
+    return m;
 }
 
 std::vector<uint8_t> iridiumBuildIbc(int satId, int beamId, double unixTime) {
