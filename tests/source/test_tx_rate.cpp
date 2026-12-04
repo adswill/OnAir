@@ -102,7 +102,7 @@ static void fft(std::vector<std::complex<double>>& a) {
     }
 }
 static TxRequest narrowRequest(const TxModeSpec& m) {
-    TxRequest r; r.modeId = m.id; r.loop = true; r.callsign = "K1ABC"; r.grid = "FN42"; r.text = "HELLO"; r.tune.sampleRate = kAudioRate;
+    TxRequest r; r.modeId = m.id; r.loop = true; r.callsign = "K1ABC"; r.grid = "FN42"; r.text = "HELLO"; r.tune.sampleRate = kAudioRate; r.basebandSink = true;
     return r;
 }
 // every admitted mode: generator exists at 48 kHz, finite samples, where its power sits (the share within 10 % of the band edge is the aliasing warning)
@@ -144,7 +144,7 @@ static void admittedModes() {
 static std::unique_ptr<TxGenerator> narrowGen(const char* id, TxRequest r, std::string& err) {
     const TxModeSpec* m = txModeById(id);
     if (!m) { err = "no such mode"; return nullptr; }
-    r.modeId = id; r.loop = false;
+    r.modeId = id; r.loop = false; r.basebandSink = true;
     return makeTxGenerator(*m, r, kAudioRate, err);
 }
 template <class Rx> static void feedSeconds(TxGenerator& g, Rx& rx, double secs) {
