@@ -1819,6 +1819,9 @@ if(DECT2_BUILD_TESTS)
   add_executable(test_hunt tests/fastscan/test_hunt.cpp)   # hunt: setup from the mode, hop-rate bench, two-stage confirm (sync proof), confusers (TETRA next to DMR, spurs, noise bursts, FM voice)
   target_link_libraries(test_hunt PRIVATE dect2core)
   add_test(NAME hunt COMMAND test_hunt)
+  add_executable(test_hunt_volmet tests/fastscan/test_hunt_volmet.cpp)   # hunt on AM airband (#767): a 30 s voice broadcast with speech pauses is found, short PTT bursts too, an unmodulated carrier is not
+  target_link_libraries(test_hunt_volmet PRIVATE dect2core)
+  add_test(NAME hunt_volmet COMMAND test_hunt_volmet)
   add_executable(test_scan_hitlog tests/scan/test_scan_hitlog.cpp)   # scan hit log: audio file names, UTC text, JSON lines and CSV round trips, the in-memory index, size rotation
   target_link_libraries(test_scan_hitlog PRIVATE dect2core)
   add_test(NAME scan_hitlog COMMAND test_scan_hitlog)
