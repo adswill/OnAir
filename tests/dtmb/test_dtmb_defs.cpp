@@ -251,6 +251,19 @@ int main() {
             CHECK(differ < (int)(n * (size_t)bps / 200), "%s: table demapper differs from the direct one in %d of %d LLRs", mappingName(m), differ, (int)(n * (size_t)bps));
         }
     }
+    {   // 32QAM as on the air (#725): the first bit of the stream is the most significant bit of the label. Written out here, not read from the
+        // tables: label 00001 is (-7.5, -4.5), 10000 is (-1.5, -4.5), 00010 is (1.5, -1.5), 11111 is (4.5, 7.5), all over sqrt(45)
+        struct L { const char* bits; float re, im; };
+        const L ls[] = {{"00000", -1.5f, -1.5f}, {"00001", -7.5f, -4.5f}, {"10000", -1.5f, -4.5f}, {"00010", 1.5f, -1.5f}, {"11111", 4.5f, 7.5f}, {"01000", -1.5f, 1.5f}};
+        const float norm = std::sqrt(45.f);
+        for (const L& l : ls) {
+            uint8_t b[5]; for (int i = 0; i < 5; i++) b[i] = (uint8_t)(l.bits[i] - '0');
+            cf32 out; mapSymbols(Mapping::Qam32, b, 1, &out);
+            CHECK(std::fabs(out.real() - l.re / norm) < 1e-5f && std::fabs(out.imag() - l.im / norm) < 1e-5f, "32QAM label %s maps to (%.3f, %.3f)", l.bits, out.real() * norm, out.imag() * norm);
+            float llr[5]; demapSymbol(Mapping::Qam32, cf32(l.re / norm, l.im / norm), 0.01f, llr);
+            for (int i = 0; i < 5; i++) CHECK((llr[i] > 0) == (b[i] == 0), "32QAM label %s: bit %d demaps wrong", l.bits, i);
+        }
+    }
     printf(failures ? "dtmb_defs: %d FAILED\n" : "dtmb_defs: all passed\n", failures);
     return failures ? 1 : 0;
 }
