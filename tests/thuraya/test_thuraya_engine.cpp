@@ -94,12 +94,20 @@ int main() {
         ThurayaTelemetry t; rx.telemetry(t, 0);
         int nbFound = 0;
         for (const auto& o : t.otherSignals)
-            if (o.confirmed.find("NPSS") != std::string::npos) { nbFound++; CHECK(std::fabs(o.freqMhz - (kThurayaGenDialHz + 625e3) / 1e6) < 0.01 && o.widthKhz > 150 && o.widthKhz < 200,
+            if (o.confirmed.find("3GPP NB-IoT") != std::string::npos) { nbFound++; CHECK(std::fabs(o.freqMhz - (kThurayaGenDialHz + 625e3) / 1e6) < 0.01 && o.widthKhz > 150 && o.widthKhz < 200,
                                                                          "NB-NTN carrier at %.4f MHz, %.1f kHz", o.freqMhz, o.widthKhz); }
         CHECK(nbFound == 1, "NB-NTN carrier proved by its NPSS (%d of %zu other signals)", nbFound, t.otherSignals.size());
         int idOk = 0;
         for (const auto& o : t.otherSignals) if (o.confirmed.find("physical cell ID " + std::to_string(kThurayaGenNbCellId)) != std::string::npos) idOk++;
         CHECK(idOk == 1, "NB-NTN physical cell ID %d from the NSSS", kThurayaGenNbCellId);
+        // its master block (MIB-NB) from the NPBCH: standalone, value tag kThurayaGenNbValueTag, barring off, one antenna port
+        int mibOk = 0;
+        const std::string tag = "system information version " + std::to_string(kThurayaGenNbValueTag) + ",";
+        for (const auto& o : t.otherSignals)
+            if (o.confirmed.find("master block read (1 antenna port") != std::string::npos && o.confirmed.find("standalone") != std::string::npos &&
+                o.confirmed.find(tag) != std::string::npos && o.confirmed.find("access barring off") != std::string::npos &&
+                o.confirmed.find("SIB1 sent 8 times") != std::string::npos) mibOk++;
+        CHECK(mibOk == 1, "NB-NTN master block read (%s)", t.otherSignals.empty() ? "" : t.otherSignals[0].confirmed.c_str());
         // its flat 180 kHz must not pull the 31.25 kHz grid half a channel off (it did: the broadcast carrier then never locked)
         CHECK(t.state == 3 && t.beams.size() == 1 && t.beams[0].si.has3A, "beam decoded beside an NB-NTN carrier (state %d)", t.state);
     }

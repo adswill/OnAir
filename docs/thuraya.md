@@ -59,6 +59,10 @@ every carrier of the spot beam you are in, and the receiver works on all of them
     one that has it is named so, with an event, and its physical cell ID (0 - 503, a network setting) is read from the secondary sync
     signal (NSSS, clause 10.2.7.2) in the same 0.2 s; a clear winner only. Both found down to about 1 dB over the floor (2 Msps or more). Such a carrier next to the
     GMR-1 ones no longer pulls the receiver's channel grid off (the grid is scored on the centre against the higher channel edge).
+    Its master block (MIB-NB, on the NPBCH in subframe 0: 36.211 clause 10.2.4, 36.212 clause 6.4.1) is then read from 0.7 s (one
+    640 ms block): frame number, how it is deployed (standalone, LTE guard band or inside an LTE carrier), access barring on or off,
+    system information version, SIB1 repetitions, antenna ports (1 or 2, from the CRC mask), and whether spare bits are set (a newer
+    release's field). Channel from the reference signal of port 2000 (one port assumed); read down to about 1.5 dB over the floor.
   - GMR-1 3G broadcast carriers: a carrier on the grid with nothing decoded is searched for the GMR-1 3G frequency correction burst
     (FCCH3: the same chirp, twelve timeslots long; TS 101 376-5-4 V3.2.1 clause 8.2.1) every 10 s. One that has it is listed under "not
     known to the decoder" (found down to about 0.5 dB over the floor).

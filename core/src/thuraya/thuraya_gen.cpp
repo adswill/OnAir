@@ -5,9 +5,11 @@
 #include "dect2/thuraya/thuraya_gen.h"
 #include "dect2/thuraya/gmr1_l1.h"
 #include "dect2/thuraya/gmr1_phy.h"
+#include "dect2/thuraya/nbiot.h"
 #include "dect2/dsp/exact_resampler.h"
 #include "dect2/dsp/gen_util.h"
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstring>
 #include <deque>
@@ -393,7 +395,10 @@ private:
             std::complex<double> v = 0;
             for (int k = 0; k < 12; k++) {
                 std::complex<double> a;
-                if (sf == 5 && l >= 3) { if (k == 11) continue; a = (double)S[l - 3] * std::polar(1.0, -kPi * 5 * k * (k + 1) / 11.0); }
+                if (sf == 0) {   // NPBCH and port 2000's NRS (36.211 10.2.4, 10.2.6); the CRS places stay empty (standalone)
+                    if (fr != nbFr_) nbSubframe0(fr);
+                    a = nbSf0_[(size_t)(l * 12 + k)];
+                } else if (sf == 5 && l >= 3) { if (k == 11) continue; a = (double)S[l - 3] * std::polar(1.0, -kPi * 5 * k * (k + 1) / 11.0); }
                 else if (sf == 9 && l >= 3 && fr % 2 == 0) {   // NSSS, cell ID kThurayaGenNbCellId (36.211 clause 10.2.7.2)
                     static const int hrow[4] = {0, 31, 63, 127};
                     const int id = kThurayaGenNbCellId, u = id % 126 + 3, q = id / 126, nn = 12 * (l - 3) + k, np = nn % 131, m = nn % 128;
@@ -410,6 +415,31 @@ private:
             v *= std::polar(g, 2 * kPi * f0 * t);
             out[i] += cf32((float)v.real(), (float)v.imag());
         }
+    }
+
+    // subframe 0 of frame fr: MIB-NB (standalone, SFN high bits from fr, value tag kThurayaGenNbValueTag), piece (fr mod 64) / 8 of the
+    // 1600 scrambled bits, rotated by theta_f; NRS of port 2000
+    void nbSubframe0(int64_t fr) {
+        namespace nb = dect2::nbiot;
+        const int id = kThurayaGenNbCellId;
+        nbFr_ = fr;
+        nbSf0_.fill(0);
+        nb::MibNb m;
+        m.sfnMsb = (int)((fr >> 6) & 15); m.hsfnLsb = 1; m.sib1Sched = 4; m.valueTag = kThurayaGenNbValueTag; m.opMode = 3;
+        const auto e = nb::npbchEncode(nb::buildMibNb(m), 1);
+        const auto c = nb::gold((uint32_t)id, 1600);
+        const auto th = nb::npbchTheta(id, (int)(fr % 8));
+        const int j = (int)((fr % 64) / 8);
+        int i = 0;
+        for (int l = 3; l <= 13; l++)
+            for (int k = 0; k < 12; k++) {
+                if (nb::nrsRe(l, k, id)) { nbSf0_[(size_t)(l * 12 + k)] = nb::nrsValue(l, k, id); continue; }
+                if (!nb::npbchDataRe(l, k, id)) continue;
+                const size_t q = (size_t)(200 * j + 2 * i);
+                const double re = (e[q] ^ c[q]) ? -0.70710678 : 0.70710678, im = (e[q + 1] ^ c[q + 1]) ? -0.70710678 : 0.70710678;
+                nbSf0_[(size_t)(l * 12 + k)] = std::complex<double>(th[(size_t)i]) * std::complex<double>(re, im);
+                i++;
+            }
     }
 
     void put(Carrier& c, int tn, const std::vector<cf>& b) {
@@ -536,7 +566,8 @@ private:
     bool inclined_ = false;
     unsigned access_ = 0;
     bool nbIot_ = false;
-    int64_t nbK_ = 0;
+    int64_t nbK_ = 0, nbFr_ = -1;
+    std::array<std::complex<double>, 168> nbSf0_{};
     std::vector<Carrier> carriers_;
     std::vector<int> roles_;
     float amp_ = 0.12f, sigma_ = 0.f;

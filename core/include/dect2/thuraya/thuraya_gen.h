@@ -24,7 +24,8 @@
 
 namespace dect2 {
 
-constexpr int kThurayaGenNbCellId = 301;   // the NB-IoT test carrier's physical cell ID (q = 2: a cover sequence other than all ones)
+constexpr int kThurayaGenNbCellId = 301;
+constexpr int kThurayaGenNbValueTag = 7;   // its MIB-NB system information value tag (standalone, access barring off)   // the NB-IoT test carrier's physical cell ID (q = 2: a cover sequence other than all ones)
 
 constexpr double kThurayaGenDialHz = 1540.0e6;   // carrier 480
 constexpr int kThurayaGenBcchArfcn = 478;

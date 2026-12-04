@@ -5,10 +5,12 @@
 #include "dect2/thuraya/thuraya_rx.h"
 #include "dect2/thuraya/gmr1_l1.h"
 #include "dect2/thuraya/gmr1_phy.h"
+#include "dect2/thuraya/nbiot.h"
 #include "dect2/dsp/exact_resampler.h"
 #include "dect2/dsp/fftutil.h"
 #include "dect2/results/results_io.h"
 #include <algorithm>
+#include <array>
 #include <chrono>
 #include <cmath>
 #include <deque>
@@ -274,6 +276,89 @@ int nsssCellId(const std::vector<cf>& x, int sub5, double& fHz, float& score) {
     const int best = (int)(std::max_element(tot.begin(), tot.end()) - tot.begin());
     score = (float)((tot[(size_t)best] - med) / (1.4826 * mad));
     return score > 12 ? best : -1;
+}
+
+// The NB-IoT master information block (MIB-NB) on the NPBCH (36.211 clause 10.2.4, 36.212 clause 6.4.1): subframe 0 of every frame, 100
+// QPSK symbols, one eighth of the 1600 coded bits per 8 frames, a new block every 64 frames (640 ms). The channel from port 2000's NRS
+// (one antenna port assumed), then every place of the first frame in the 64-frame cycle is tried (piece and phase pattern follow from
+// it); each 640 ms block in the buffer is decoded on its own. Decoded = CRC passes (1 or 2 antenna ports) and over 75 % of the hard
+// decisions agree with the re-encoded block (noise: never in tests). sfn: the first frame's number when found.
+bool mibNbRead(const std::vector<cf>& x, int sub5, double fHz, int cellId, nbiot::MibNb& out, int& ports, int& sfn) {
+    constexpr double fsN = 1.92e6;
+    static const int st[14] = {0, 138, 275, 412, 549, 686, 823, 960, 1098, 1235, 1372, 1509, 1646, 1783};
+    const size_t T = 19200;
+    const size_t sub0 = (size_t)((sub5 - 9600 + (int)T) % (int)T);
+    // every frame's 100 equalised data symbols
+    std::vector<std::array<std::complex<float>, 100>> fr;
+    Fft fft(128);
+    std::vector<cf> sym(128);
+    std::complex<float> ref[14][12];
+    for (int l = 0; l < 14; l++)
+        for (int k = 0; k < 12; k++) ref[l][k] = nbiot::nrsRe(l, k, cellId) ? nbiot::nrsValue(l, k, cellId) : std::complex<float>(0);
+    for (size_t s0 = sub0; s0 + 1920 <= x.size(); s0 += T) {
+        std::complex<float> g[14][12];
+        for (int l = 3; l <= 13; l++) {
+            const int cp = l == 7 ? 10 : 9;
+            for (int i = 0; i < 128; i++) {
+                const size_t at = s0 + (size_t)st[l] + (size_t)cp + (size_t)i;
+                sym[(size_t)i] = x[at] * std::polar(1.0f, (float)(-2 * kPi * fHz * (double)at / fsN - 2 * kPi * 7500.0 * i / fsN));
+            }
+            fft.forward(sym.data());
+            for (int k = 0; k < 12; k++) g[l][k] = sym[(size_t)((k - 6 + 128) % 128)];
+        }
+        std::complex<float> h[2] = {0, 0};
+        for (int l = 5; l <= 13; l++)
+            for (int k = 0; k < 12; k++)
+                if (ref[l][k] != std::complex<float>(0)) h[l / 7] += g[l][k] * std::conj(ref[l][k]);
+        std::array<std::complex<float>, 100> d{};
+        int i = 0;
+        for (int l = 3; l <= 13; l++) {
+            const std::complex<float> hl = h[0] + (h[1] - h[0]) * (float)((l - 5.5) / 7.0);
+            for (int k = 0; k < 12; k++)
+                if (nbiot::npbchDataRe(l, k, cellId)) d[(size_t)i++] = g[l][k] * std::conj(hl);
+        }
+        fr.push_back(d);
+    }
+    if (fr.size() < 8) return false;
+    float scale = 0;
+    for (auto& d : fr) for (auto& v : d) scale += std::fabs(v.real()) + std::fabs(v.imag());
+    scale = 200.f * (float)fr.size() / std::max(scale, 1e-30f);
+    const auto c = nbiot::gold((uint32_t)cellId, 1600);
+    std::array<std::array<std::complex<float>, 100>, 8> th;
+    for (int f = 0; f < 8; f++) th[(size_t)f] = nbiot::npbchTheta(cellId, f);
+    float bestAgree = 0;
+    for (int h64 = 0; h64 < 64; h64++) {
+        const int groups = (int)((h64 + (int)fr.size() - 1) / 64) + 1;
+        for (int gi = 0; gi < groups; gi++) {
+            std::vector<float> soft(1600, 0.f);
+            int used = 0;
+            for (size_t f = 0; f < fr.size(); f++) {
+                const int nf = h64 + (int)f;
+                if (nf / 64 != gi) continue;
+                const int j = (nf % 64) / 8;
+                const auto& t = th[(size_t)(nf % 8)];
+                for (int i = 0; i < 100; i++) {
+                    const std::complex<float> v = fr[f][(size_t)i] * std::conj(t[(size_t)i]) * scale;
+                    const size_t q = (size_t)(200 * j + 2 * i);
+                    soft[q] += c[q] ? -v.real() : v.real();
+                    soft[q + 1] += c[q + 1] ? -v.imag() : v.imag();
+                }
+                used++;
+            }
+            if (used < 8) continue;
+            std::vector<uint8_t> mib;
+            int p = 0;
+            float agree = 0;
+            if (nbiot::npbchDecode(soft, mib, p, agree) && agree > 0.75f && agree > bestAgree) {
+                bestAgree = agree;
+                out = nbiot::parseMibNb(mib);
+                ports = p;
+                // the buffer's first frame is frame h64 of a cycle whose high bits are those of group gi
+                sfn = ((out.sfnMsb - gi) & 15) * 64 + h64;
+            }
+        }
+    }
+    return bestAgree > 0;
 }
 
 // GMR-1 3G FCCH3 (TS 101 376-5-4 V3.2.1 clause 8.2.1): the same real chirp over +-7.488 kHz, but spanning twelve slots (468 symbols), four
@@ -697,25 +782,35 @@ struct ThurayaReceiver::Impl {
         std::vector<cf32> out;
         nb.rs.process(m.data(), n, out);
         nb.buf.insert(nb.buf.end(), out.begin(), out.end());
-        if (nb.buf.size() < (size_t)(0.2 * 1.92e6)) return;
+        if (nb.buf.size() < (size_t)(0.7 * 1.92e6)) return;   // the sync search on the first 0.2 s, the MIB-NB on all of it
         nb.active = false;
         double fo = 0;
         int pos = 0;
-        const float pk = npssSearch(nb.buf, fo, pos);
+        const std::vector<cf> head(nb.buf.begin(), nb.buf.begin() + (long)(0.2 * 1.92e6));
+        const float pk = npssSearch(head, fo, pos);
         int pci = -1;
         float pciScore = 0;
         double fFine = fo;
-        if (pk >= 14.f) pci = nsssCellId(nb.buf, ((pos - 412) % 19200 + 19200) % 19200, fFine, pciScore);
+        const int sub5 = ((pos - 412) % 19200 + 19200) % 19200;
+        if (pk >= 14.f) pci = nsssCellId(head, sub5, fFine, pciScore);
+        nbiot::MibNb mib;
+        int ports = 0, sfn = -1;
+        const bool haveMib = pci >= 0 && mibNbRead(nb.buf, sub5, fFine, pci, mib, ports, sfn);
         nb.buf.clear(); nb.buf.shrink_to_fit();
         if (pk < 14.f) return;
         for (auto& e : otherSeen)
             if (std::fabs(e.offsetHz - nb.offHz) < 20e3 && e.widthKhz > 100) {
-                char t[160];
-                if (pci >= 0) snprintf(t, sizeof t, "a 3GPP NB-IoT / NB-NTN carrier: its sync signals (NPSS, NSSS) found, physical cell ID %d", pci);
+                char t[512];
+                if (haveMib)
+                    snprintf(t, sizeof t, "a 3GPP NB-IoT / NB-NTN carrier: physical cell ID %d, master block read (%d antenna port%s, frame %d): %s", pci,
+                             ports, ports == 1 ? "" : "s", sfn, nbiot::mibNbText(mib).c_str());
+                else if (pci >= 0) snprintf(t, sizeof t, "a 3GPP NB-IoT / NB-NTN carrier: its sync signals (NPSS, NSSS) found, physical cell ID %d", pci);
                 else snprintf(t, sizeof t, "a 3GPP NB-IoT / NB-NTN carrier: its sync signal (NPSS) found, every 10 ms");
                 e.confirmed = t; e.fit = t;
-                char w2[240];
-                if (pci >= 0) snprintf(w2, sizeof w2, "3GPP narrowband carrier (NB-IoT / NB-NTN, as Skylo uses) at %.4f MHz: sync signals found, physical cell ID %d", e.freqMhz, pci);
+                char w2[640];
+                if (haveMib) snprintf(w2, sizeof w2, "3GPP narrowband carrier (NB-IoT / NB-NTN, as Skylo uses) at %.4f MHz: physical cell ID %d, %s", e.freqMhz, pci,
+                                      nbiot::mibNbText(mib).c_str());
+                else if (pci >= 0) snprintf(w2, sizeof w2, "3GPP narrowband carrier (NB-IoT / NB-NTN, as Skylo uses) at %.4f MHz: sync signals found, physical cell ID %d", e.freqMhz, pci);
                 else snprintf(w2, sizeof w2, "3GPP narrowband carrier (NB-IoT / NB-NTN, as Skylo uses) at %.4f MHz: its sync signal found", e.freqMhz);
                 addEvent(0, 0, w2);
             }
