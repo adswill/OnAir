@@ -191,6 +191,25 @@ int main() {
     }
     fclose(f);
     printf("audio PID %d, %d PES starts, %zu distinct payloads, PTS jumps %d\n", audioPid, pesCount, payloadHashes.size(), ptsBad);
+    {   // the stream's own clock must run at real time: the PCR span against the 5 s of signal (unpaced, the 3 Mbit/s file ran about 8 times too fast)
+        FILE* g2 = fopen(outPath, "rb");
+        int pcrPid = -1;
+        int64_t first = -1, prev = -1, unwrap = 0, last = 0;
+        const int64_t wrap = (1LL << 33) * 300;
+        while (g2 && fread(pk, 1, 188, g2) == 188) {
+            if (!(pk[3] & 0x20) || pk[4] < 7 || !(pk[5] & 0x10)) continue;
+            const int pid = ((pk[1] & 0x1F) << 8) | pk[2];
+            if (pcrPid < 0) pcrPid = pid;
+            if (pid != pcrPid) continue;
+            int64_t t = (((int64_t)pk[6] << 25) | ((int64_t)pk[7] << 17) | ((int64_t)pk[8] << 9) | ((int64_t)pk[9] << 1) | (pk[10] >> 7)) * 300 + (((pk[10] & 1) << 8) | pk[11]);
+            if (prev >= 0 && t + unwrap < prev - wrap / 2) unwrap += wrap;
+            t += unwrap; prev = t; if (first < 0) first = t; last = t;
+        }
+        if (g2) fclose(g2);
+        const double span = first >= 0 ? (double)(last - first) / 27e6 : 0;
+        printf("PCR span %.2f s in %.1f s of signal\n", span, seconds);
+        CHECK(span > 0.85 * (seconds - 1.2) && span < 1.02 * seconds, "the PCR clock runs at real time: %.2f s in %.1f s of signal", span, seconds);
+    }
     CHECK(pmtAudio, "the PMT lists the audio stream");
     CHECK(pesCount > 50, "audio PES packets arrive: %d", pesCount);
     CHECK(ptsBad == 0, "audio PTS rises steadily: %d jumps", ptsBad);
@@ -219,11 +238,13 @@ int main() {
     if (!aud.empty()) {
         CHECK(aud[0].size() > 48000u * 3, "audio decoded for most of the run: %zu samples", aud[0].size());
         if (aud[0].size() > 48000u * 3) {
-            const size_t n = aud[0].size();
-            const double r1 = residual(aud[0], rates[0], 4800, n / 2), r2 = residual(aud[0], rates[0], n / 2, n - 4800);
-            printf("share not at %.0f Hz: first half %.4f, second half %.4f (the file loops after 2 s)\n", kHz, r1, r2);
-            CHECK(r1 < 0.05, "the sound is the tone in the first half (%.3f of its energy is something else)", r1);
-            CHECK(r2 < 0.05, "the sound is the tone in the second half, after the loop (%.3f of its energy is something else)", r2);
+            // the tone is judged in windows of 0.1 s, each with its own phase: the file's 2 s hold no whole number of MP2 frames, so the tone
+            // restarts at a new phase at every loop seam (an unbroken sine over the whole run cannot fit that, whatever the stream does)
+            const size_t n = aud[0].size(), win = (size_t)rates[0] / 10;
+            size_t bad = 0, total = 0;
+            for (size_t a = 4800; a + win <= n - 4800; a += win) { total++; if (residual(aud[0], rates[0], a, a + win) > 0.05) bad++; }
+            printf("windows of 0.1 s that are not the %.0f Hz tone: %zu of %zu (a loop seam spoils at most one in %d)\n", kHz, bad, total, 20);
+            CHECK(total > 20 && bad * 8 <= total, "the sound is the tone: %zu of %zu windows are something else", bad, total);
         }
     }
     std::remove(wav); std::remove(inPath); std::remove(outPath);
